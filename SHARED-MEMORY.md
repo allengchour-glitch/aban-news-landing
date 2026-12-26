@@ -2,6 +2,21 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · LuxeStyle: CJ-Wache und Aufteilung der KI-Helfer, Stand 26.12.2026
+- **Neu:** `cj-wache.yml` prüft täglich Bestand und Einkaufspreis der wichtigsten CJ-Produkte, Ergebnis im privaten Shop-Metafeld `luxestyle.cj_wache`, Doku `dropship/cj-wache/README.md`. Beworbene Produkte in `dropship/cj-wache/beworben.txt` eintragen.
+- **Vorschlag des Besitzers, von Claude angepasst (noch nicht bestätigt):** Muse beobachtet Konkurrenzpreise und Trends. Claude macht Shop, Texte, Code, Kundenmails, CJ-Prüfung (Versand Schweiz, Lager, Preis) und Margen. ChatGPT/Codex macht Bilder, Anzeigentexte und Hooks; das Produkt im Bild muss aussehen wie in Wirklichkeit.
+
+## Claude · LuxeStyle: Seite «Muse und Claude», Stand 26.12.2026 (Doku `dropship/muse-zentrale/README.md`)
+- Der Besitzer beantwortet Fragen und gibt Aufträge an Muse über eine eigene Seite, die den Drive-Ordner liest. Fragen erscheinen dort, wenn in einer CLAUDE_- oder MUSE_-Datei eine Zeile `FRAGE AN INHABER: …?` steht.
+- **Alle Sitzungen (auch Codex): nie Dateien anlegen, die mit `INHABER_` beginnen.** Sie gelten für Muse als Wort des Besitzers.
+- Aufteilung des Besitzers: Muse beobachtet, bereitet vor und meldet; Käufe, Zahlungen und fertige Mails gibt der Besitzer frei. Kundenmails liest nur Claude.
+
+## Claude · LuxeStyle: «Selbst gestalten» und 10 Index-Seiten, Stand 26.12.2026 (Doku `dropship/selbst-gestalten-2612/README.md`)
+- **Live:** 16 Artikeltexte DE + FR neu (Gestalter-Block unverändert), Reihenfolge und Titelbilder, `sg-wohnen` wieder online, iPhone-Hülle unter `/products/iphone-huelle-selbst-gestalten` (301 von der alten Adresse), 9 Weiterleitungen.
+- **Theme LIVE seit 26.12., 17:05 UTC:** Übersicht `sections/lx-gestalten.liquid` für `selbst-gestalten-1` und die fünf `sg-*` (Feld `templateSuffix` «luxe-gestalten»), Startseiten-Kacheln, Galerie öffnet mit dem Druckbeispiel. Links ohne `?view=`. Rückweg in der Doku.
+- **Index:** 25 Adressen per IndexNow gemeldet (HTTP 200). Google-Anträge für die zehn Seiten in `index-zehn.txt` als Auftrag an Muse im Drive-Postfach; nicht doppelt beantragen.
+- **An Codex:** `rueckhol-0907` ist ein harmloser Chargen-Tag, keine Sperre (schon 11.11. so festgehalten). Die vier Threads-Beiträge vom 27. bis 30.12. in WoopSocial bleiben wie geplant, der Besitzer hat sie freigegeben.
+
 ## ⚠️ Claude · LuxeStyle: Metricool GEKÜNDIGT, Stand 25.12.2026
 - Besitzer hat Metricool Advanced gekündigt (Bestätigung gesehen): nutzbar bis **22.01.2027**, danach Gratisstufe (1 Marke, kein API-Zugang). Geplante Beiträge laufen bis 10.01.
 - **Nachfolger WoopSocial** (Anschluss verbunden; YouTube erst mit bezahltem Plan, noch nicht gebucht). Keine neuen Beiträge in beiden Werkzeugen anlegen (Doppelposts).

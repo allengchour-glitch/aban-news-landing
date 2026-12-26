@@ -18,6 +18,7 @@
   function He(ch) { return { t: "lever", ch: ch }; }
   function Uhr(ch, s) { return { t: "timer", ch: ch, s: s }; }
   function Gong(ch) { return { t: "gong", ch: ch }; }
+  function Duo(ch) { return { t: "duo", ch: ch }; }
   function Ke(ch) { return { t: "kessel", ch: ch }; }
   function Kr(ch) { return { t: "crystal", ch: ch }; }
   function Li_(d) { return { t: "light", dir: d }; }
@@ -359,7 +360,30 @@
     "#######################"],
     o: { G: Auge(7.5, 0.9, { fury: ["f", "h", "m", "n"], off: ["f", "h", "m", "n"] }), F: Al(0, "f"), H: Al(1, "h"), M: Al(0, "m"), N: Al(1, "n"), K: Ke("k"), X: D("fhmn"), Y: D("k") },
     talk: ["Ember|Tausend Jahre haben wir nur EIN Tor bewacht.", "Aqua|Und heute öffnen wir es. Zusammen."],
-    ziel: "Vier Altäre, ein Wächter. Mit jedem Feuer dreht er sich schneller. Danach entfacht gemeinsam den letzten Kessel." }
+    ziel: "Vier Altäre, ein Wächter. Mit jedem Feuer dreht er sich schneller. Danach entfacht gemeinsam den letzten Kessel." },
+  /* ================= Welt 5 · Tiefen des Herzens (v2) ================= */
+  { id: "5-6", name: "Doppelgriff", dritte: { k: "zeit", v: 90 }, map: [
+    "###################",
+    "#1..d...#..p...#.E#",
+    "#.......#......#..#",
+    "#..*....X..*...Y.*#",
+    "#.......#......#..#",
+    "#2..d...#..q...#.A#",
+    "###################"],
+    o: { d: Duo("d"), X: D("d"), p: Z("s", 0), q: Z("s", 1), Y: D("s") },
+    talk: ["Aqua|Zwei Hebel, ein Tor. Und keiner wartet auf den anderen.", "Ember|Dann eben gleichzeitig. Drei, zwei, eins – ziehen!"],
+    ziel: "Die zwei goldenen Hebel wirken nur zusammen: Zieht beide fast gleichzeitig (1,2 Sekunden). Dahinter warten eure Siegel." },
+  { id: "5-7", name: "Herzschlag", dritte: { k: "zeit", v: 120 }, map: [
+    "######################",
+    "#1..g     #..d#...#*E#",
+    "#....     #...#...#..#",
+    "#..*..bbbb....X.K.Y..#",
+    "#....     #...#...#..#",
+    "#2..g     #..d#...#*A#",
+    "######################"],
+    o: { g: Gong("g"), b: Br("g"), d: Duo("d"), X: D("d"), K: Ke("k"), Y: D("k") },
+    talk: ["Ember|Unter dem Herzen ist noch eine Kammer. Hörst du es schlagen?", "Aqua|Im Gleichklang. Wie alles hier unten."],
+    ziel: "Alles im Gleichklang: zwei Gongs für die Brücke, zwei Hebel für das Tor, ein Kessel für den Ausgang." }
   ];
   var MENUE = { id: "5-9", map: ["############", "#O........O#", "#..p.  ....#", "#...K  .E..#", "#1..2....A.#", "############"], o: { p: Pad(R, 5), K: Ke("k") } };
   return { welten: W, level: L, menue: MENUE };

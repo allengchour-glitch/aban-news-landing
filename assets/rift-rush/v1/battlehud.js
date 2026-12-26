@@ -26,8 +26,8 @@ const BattleHUD=(()=>{
     row=document.createElement('div');
     row.className='rivals';
     row.setAttribute('role','group');
-    row.setAttribute('aria-label','Gegner');
-    for(const f of foes){
+    row.setAttribute('aria-label','Lebenspunkte');
+    for(const f of controls.width >= (foes.length+1)*88 ? [me,...foes] : foes){
       const card=document.createElement('div');
       card.className='rival';
       card.style.setProperty('--tint',f.seat.tint);
@@ -35,7 +35,7 @@ const BattleHUD=(()=>{
       portrait.alt='';
       portrait.src=img(f.hero.index);
       const name=document.createElement('b');
-      name.textContent=f.seat.profile||f.hero.name;
+      name.textContent=(f===me?'Du · ':'')+(f.seat.profile||f.hero.name);
       const value=document.createElement('span');
       const track=document.createElement('div');
       const bar=document.createElement('i');

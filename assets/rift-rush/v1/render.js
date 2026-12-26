@@ -424,9 +424,9 @@ const View=(()=>{
   function fourTag(f,local){
     return f.i===local?'DU':f.seat.tag==='CPU'?'CPU '+(f.i+1):f.seat.tag
   }
-  function fourMarkers(game,zoom,cx,cy){
+  function fourMarkers(game,zoom,cx,cy,height){
     const local=mySeat(game);
-    const used=[],top=cy-188/zoom,bottom=cy+280/zoom-34,edge=620/zoom;
+    const used=[],top=cy-188/zoom,bottom=cy+(height-440)/zoom-34,edge=620/zoom;
     const loaded=document.fonts.status==='loaded';
     const first=local>=0?local:0;
     // Der eigene Name bleibt auch im Gedränge direkt am Helden.
@@ -485,18 +485,31 @@ const View=(()=>{
       box(l+2,y+27,(w-4)*hp,5,color,1)
     }
   }
-  function markers(game,zoom=game.zoom,cx=game.cameraX,cy=game.cameraY){
-    if(game.units.length===4)return fourMarkers(game,zoom,cx,cy);
+  function markers(game,zoom=game.zoom,cx=game.cameraX,cy=game.cameraY,height=720){
+    // Bodenring in Sitzfarbe unter dem eigenen Kämpfer, in jedem Modus und
+    // auch dann sichtbar, wenn Effekte die Figur kurz überdecken.
+    const local=mySeat(game),me=local>=0?game.units[local]:null;
+    if(me&&me.hp){
+      ctx.save();
+      ctx.globalAlpha=.5+.22*Math.sin(game.t*5);
+      ctx.strokeStyle=me.seat.tint;ctx.lineWidth=3/zoom;
+      ctx.beginPath();ctx.ellipse(me.x,me.y+3,37,11,0,0,TAU);ctx.stroke();
+      ctx.globalAlpha=.16;
+      ctx.fillStyle=me.seat.tint;
+      ctx.beginPath();ctx.ellipse(me.x,me.y+3,37,11,0,0,TAU);ctx.fill();
+      ctx.restore()
+    }
+    if(game.units.length===4)return fourMarkers(game,zoom,cx,cy,height);
     const used=[];
     for(const f of game.units)if(f.hp){
       const text=f.seat.display,c=f.seat.tint;
       ctx.font='700 15px Barlow';
       const w=Math.min(140,Math.ceil(ctx.measureText(text).width)+19);
-      const x=clamp(f.x,game.cameraX-634/game.zoom+w/2,game.cameraX+634/game.zoom-w/2);
+      const x=clamp(f.x,cx-634/zoom+w/2,cx+634/zoom-w/2);
       let y=f.y-(f.boss?184:152);
       while(used.some(o=>Math.abs(o.y-y)<25&&Math.abs(o.x-x)<(o.w+w)/2))y-=28;
       used.push({x,y,w});
-      if(y<game.cameraY-244/game.zoom)continue;
+      if(y<cy-244/zoom)continue;
       box(x-w/2,y,w,21,'#090b13ec',4);
       label(text,x+2,y+10,15,c,'center',0,'Barlow',w-8);
       poly(c,x-7,y+23,x+7,y+23,x,y+30)
@@ -574,7 +587,7 @@ const View=(()=>{
     }
     ctx.restore()
   }
-  function hud(game){
+  function hud(game,height=720){
     const n=game.units.length;
     const grad=ctx.createLinearGradient(0,0,0,151);grad.addColorStop(0,'#050511bf');grad.addColorStop(1,'#06091100');box(0,0,1280,151,grad);
     const positions=n===2?[[40,509,0],[1240,509,1]]:n===3?[[36,258,0],[310,258,0],[1243,430,1]]:[[36,258,0],[310,258,0],[970,258,1],[1244,258,1]];
@@ -599,7 +612,7 @@ const View=(()=>{
       }
     }
     const humans=game.options.online?[game.units[game.options.localSeat]]:game.units.filter(f=>f.device>=0);
-    const bottom=ctx.createLinearGradient(0,640,0,720);bottom.addColorStop(0,'#07081200');bottom.addColorStop(1,'#070812ed');box(0,640,1280,80,bottom);
+    const bottom=ctx.createLinearGradient(0,height-80,0,height);bottom.addColorStop(0,'#07081200');bottom.addColorStop(1,'#070812ed');box(0,height-80,1280,80,bottom);
     if(!game.options.touch){
       if(humans.length===1){
         const f=humans[0],keys=f.seat.keys;
@@ -799,26 +812,55 @@ const View=(()=>{
     label(text,0,0,28,c,'center',0,'Drive',w-26);
     ctx.restore()
   }
+  let tracked,frameZoom,frameX,lastTime;
+  // Lokaler Bildausschnitt ohne Eingriff in Simulation, Netzwerk oder Replay.
+  function portraitFrame(game,height){
+    let left=1280,right=0;
+    for(const f of game.units)if(f.hp>0||game.phase==='end'){
+      left=Math.min(left,f.x);
+      right=Math.max(right,f.x);
+    }
+    if(right<left){left=0;right=1280}
+    const limit=Math.max(1,1280/(right-left+230));
+    const target=Math.min(height/720,limit,2.05);
+    const middle=(left+right)/2;
+    const blend=tracked===game&&game.t>=lastTime?Math.min(1,(game.t-lastTime)*5):1;
+    frameZoom=Math.min(height/720,limit,(frameZoom||target)*(1-blend)+target*blend);
+    frameX=(frameX??middle)*(1-blend)+middle*blend;
+    tracked=game;lastTime=game.t;
+    const half=640/frameZoom;
+    frameX=clamp(clamp(frameX,right+105-half,left-105+half),half,1280-half);
+    return {zoom:frameZoom,x:frameX};
+  }
   function draw(game){
     const largeParty=game.units.length>2;
     detail=FramePacer.detail(game);
-    const scale=prefs.full?clamp(canvas.clientWidth*(devicePixelRatio||1)/1280,1,largeParty?1.18:1.5):FramePacer.scale;
-    if(canvas.width!==Math.round(1280*scale)){canvas.width=Math.round(1280*scale);canvas.height=Math.round(720*scale)}
-    ctx.setTransform(canvas.width/1280,0,0,canvas.height/720,0,0);
+    const width=canvas.clientWidth;
+    const height=width?Math.max(720,Math.round(canvas.clientHeight*1280/width)):720;
+    const tall=height>728;
+    const scale=tall?clamp(width*(devicePixelRatio||1)/1280,.65,prefs.full?1.18:FramePacer.scale):
+      prefs.full?clamp(width*(devicePixelRatio||1)/1280,1,largeParty?1.18:1.5):FramePacer.scale;
+    const w=Math.round(1280*scale),h=Math.round((tall?height:720)*scale);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    ctx.setTransform(w/1280,0,0,h/(tall?height:720),0,0);
+    const frame=tall?portraitFrame(game,height):null;
+    if(!frame)tracked=null;
     const t=game.t;
     const shake=prefs.shake?game.shake:0;
     ctx.save();
-    ctx.translate(640+sin(t*277)*shake,360+cos(t*191)*shake*.65);
+    if(!frame)ctx.translate(640+sin(t*277)*shake,360+cos(t*191)*shake*.65);
     // Zoom bleibt innerhalb der Arena. Die Wiederholung benutzt dieselbe Effektzeit.
     const strike=prefs.shake&&!prefs.low&&game.fx.find(e=>e.type==='recoil'&&e.ko);
     const punch=strike?Math.sin(Math.PI*(strike.life/strike.duration)**2)*.23:0;
-    const zoom=game.zoom+shake*.0018+punch;
-    const focusX=strike?clamp(game.cameraX+(strike.x-game.cameraX)*punch*2,640/zoom,1280-640/zoom):game.cameraX;
-    const focusY=strike?clamp(game.cameraY+(strike.y-game.cameraY)*punch*2,360/zoom,720-360/zoom):game.cameraY;
+    const zoom=frame?frame.zoom:game.zoom+shake*.0018+punch;
+    const focusX=frame?frame.x:strike?clamp(game.cameraX+(strike.x-game.cameraX)*punch*2,640/zoom,1280-640/zoom):game.cameraX;
+    const focusY=frame?720-height/(2*zoom):strike?clamp(game.cameraY+(strike.y-game.cameraY)*punch*2,360/zoom,720-360/zoom):game.cameraY;
+    if(frame)ctx.translate(640,height/2);
     ctx.scale(zoom,zoom);
     ctx.translate(-focusX,-focusY);
-    Stage.draw(ctx,game.stage,stageImage(game.stage),game.platforms,t,prefs.low||detail>=2);
-    if(game.dark){ctx.globalAlpha=game.dark*.71;box(0,0,1280,720,'#08071b');ctx.globalAlpha=1}
+    const sky=frame?Math.max(0,height/zoom-720)+1:0;
+    Stage.draw(ctx,game.stage,stageImage(game.stage),game.platforms,t,prefs.low||detail>=2,sky);
+    if(game.dark){ctx.globalAlpha=game.dark*.71;box(0,-sky,1280,720+sky,'#08071b');ctx.globalAlpha=1}
     if(game.options.blood&&game.ink)InkFX.draw(ctx,game,false,detail);
     for(const e of game.fx)if(behind.has(e.type))effect(e,t);
     if(!prefs.low)for(const e of game.ghosts){
@@ -831,18 +873,24 @@ const View=(()=>{
     for(const s of game.shots)shot(s,t);
     if(game.options.blood&&game.ink)InkFX.draw(ctx,game,true,detail);
     frontEffects(game,t);
-    markers(game,zoom,focusX,focusY);
+    markers(game,zoom,focusX,frame?720-(height-360)/zoom:focusY,frame?height:720);
     ctx.restore();
+    if(frame)ctx.scale(1,height/720);
     if(!prefs.low){
       if(game.dark>.12||game.light>.07)impactLines(Math.max(game.light*3,game.dark),t,game.callout?.f.color);
       if(game.light){ctx.globalAlpha=game.light;box(0,0,1280,720,'#fff');ctx.globalAlpha=1}
     }
+    if(frame)ctx.scale(1,720/height);
     if(breaks?.length&&!game.callout){
       const e=breaks.find(b=>b.focus);
-      if(e)FractureFX.closeup(ctx,e,detail)
+      ctx.save();
+      if(frame)ctx.translate(0,(height-720)/2);
+      if(e)FractureFX.closeup(ctx,e,detail);
+      ctx.restore()
     }
-    hud(game);
+    hud(game,frame?height:720);
     if(game.rift)riftHUD(game);
+    if(frame)ctx.translate(0,(height-720)/2);
     if(game.callout)cutin(game.callout);
     if(game.phase==='intro'||game.phase==='end'||!game.practice&&game.elapsed<.41){
       const intro=game.phase==='intro',end=game.phase==='end';

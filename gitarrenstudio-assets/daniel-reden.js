@@ -31,6 +31,7 @@ class DanielStimme {
       (typeof SpeechSynthesisUtterance !== 'undefined' ? SpeechSynthesisUtterance : null);
     this.speicher = umgebung.speicher || (() => { const m = new Map(); return {
       getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) }; })();
+    this.stufeId = umgebung.stufeId || null;   // für Stimm-Profile je Stufe (fortgeschrittene.js)
     this.an = this.speicher.getItem(STIMME_SCHLUESSEL) !== 'aus';
     this.spieltGerade = false;   // Schüler spielt → Daniel hält sich zurück
     this.warteschlange = [];
@@ -67,7 +68,12 @@ class DanielStimme {
     }
     if (!this.verfuegbar()) return { text, gesprochen: false, grund: 'keine-tts-verfuegbar' };
     const u = new this.Utterance(text);
-    u.lang = 'de-DE'; u.rate = TTS_RATE; u.pitch = TTS_PITCH;
+    /* Stimme in allen Tönen (fortgeschrittene.js): Melodie/Betonung/Tempo je
+     * Situation + Stufe variieren (ruhig erklären, ermutigen, streng bei
+     * Profi+, begeistert bei Erfolg) – keine Cartoon-Verstellung. Ohne das
+     * Modul gelten die bisherigen Konstanten. */
+    const profil = (typeof stimmProfil === 'function') ? stimmProfil(art, this.stufeId) : null;
+    u.lang = 'de-DE'; u.rate = profil ? profil.rate : TTS_RATE; u.pitch = profil ? profil.pitch : TTS_PITCH;
     const stimme = this.stimmeWaehlen(); if (stimme) u.voice = stimme;
     this.synth.speak(u);
     return { text, gesprochen: true, grund: 'ok' };

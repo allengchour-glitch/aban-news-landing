@@ -143,7 +143,7 @@ select {
   position: absolute;
   inset: 0;
   background: linear-gradient(120deg, #0c1e2d, #554442);
-  background-image: url("/assets/neon-flug/aether-cover-v1.webp");
+  background-image: url("/assets/neon-flug/perihelion-v1.webp");
   background-size: cover;
   background-position: center;
   animation: arrival 2s ease-out both;
@@ -1801,3 +1801,18 @@ body:has(#hud:not([hidden])):not(:has(#pauseScreen:not([hidden]))) .mast-right {
 body:has(#pauseScreen:not([hidden])) #hud > * {visibility:hidden}
 a.secondary {text-decoration:none}
 .narrow > :is(.primary, .secondary) {margin:0 10px 10px 0}
+
+#beamWarning {
+  position:absolute;
+  top:26%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:#fff5de;
+  background:linear-gradient(90deg,transparent,#8a0c20f5 14% 86%,transparent);
+  padding:8px 32px;
+  width:max-content;
+  letter-spacing:.09em;
+  font-size:clamp(10px,1.6vw,16px);
+  font-weight:900;
+}
+#hud:has(#beamWarning:not([hidden])) #notice { visibility:hidden }

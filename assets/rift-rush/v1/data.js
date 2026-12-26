@@ -101,11 +101,11 @@ const roster = [
   index,id:name.toLowerCase(),name,color,title,icon,speed,power,reach,
   moves:moves.map(([id,name,info])=>({id,name,info})),flip:index%2
 }));
-const eyeX=[58,46,55,54,59,50,57,53,55,54,55,61,63,57,61,58,59,64,58,54,55,56,61,57,60,51,62,55,57,64,56,57,54,51,55,53];
+const eyeX=[58,46,55,54,59,50,57,53,55,54,55,61,63,57,61,58,59,64,58,54,55,56,61,57,60,51,62,55,57,64,56,57,54,51,55,53,57];
 const stages=['Abendtempel','Neon City','Frostgipfel','Lavakessel','Lichterfest','Bambushain','Blutmond','Himmelspalast'];
 const modes=['Duell','Jeder gegen jeden','Jeder gegen jeden','Teamkampf','Bosskampf'];
 const sizes=[2,3,4,4,4];
-const diffs=['Leicht','Mittel','Schwer','Extrem'];
+const diffs=['Leicht','Mittel','Schwer','Extrem','Alptraum'];
 const slotColors=['#27caff','#ff4944','#6dec98','#ffcb37'];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const pick=list=>list[Math.floor(Math.random()*list.length)];
@@ -115,7 +115,7 @@ function artImage(key){
   if(!artCache.has(key)){
     const image=new Image();
     image.decoding='async';
-    image.src='/assets/rift-rush/v1/'+key+'.webp';
+    image.src='/assets/rift-rush/v1/'+key+'.webp?stil=2';
     artCache.set(key,image);
   }
   return artCache.get(key)

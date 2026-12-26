@@ -26,7 +26,7 @@
     z = objekt(x.z); Object.keys(z).slice(0, 60).forEach(function (k) { if (/^[a-z0-9]{2,14}$/i.test(k)) s.z[k] = zahl(z[k], 0, 1e9, 0); }); s.zeit = zahl(x.zeit, 0, 1e9, 0); s.neu = zahl(x.neu, 0, 1e14, s.neu); s.zuletzt = zahl(x.zuletzt, 0, 1e14, 0); return s;
   }
   function liesGruppe(x) { x = objekt(x); var n = Array.isArray(x.namen) ? x.namen.slice(0, 4).map(function (a, i) { return text(a, 14, "Spieler " + (i + 1)); }) : []; while (n.length < 2) n.push("Spieler " + (n.length + 1)); var g = gruppe(n, n.map(function (_, i) { return zahl(x.art && x.art[i], 0, 3, i) | 0; })), s = lies(x); g.id = text(x.id, 20, g.id); ["lv", "halt", "weit", "film", "z", "zeit", "neu", "zuletzt"].forEach(function (k) { g[k] = s[k]; }); if (x.netz) g.netz = 1; return g; }
-  var EINST = { musik: 0.8, effekte: 0.9, stimmen: 0.8, stufe: -1, ruhig: 0, links: 0, beben: 1, filme: 1, geist: 1 };
+  var EINST = { musik: 0.8, effekte: 0.9, stimmen: 0.8, stufe: -1, ruhig: 0, links: 0, beben: 1, filme: 1, geist: 1, wild: 0 };
 
   function Profil(sp) {
     var P = { G: null, neuDabei: false, voll: false };

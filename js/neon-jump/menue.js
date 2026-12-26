@@ -123,7 +123,7 @@
       function schalter(n, unter, k, w) { w = w || [[1, "An"], [0, "Aus"]]; var z = E("div", "wahlzeile" + (w.length > 2 ? " breit" : ""), "<div><b>" + n + "</b><small>" + unter + "</small></div>", f); teilung(z, w, g[k], n, function (x) { g[k] = x; N.P.sichere(); N.wende(); M.neuMalen(); }); }
       fach("ton", "Ton"); regler("Musik", "musik"); regler("Effekte", "effekte"); regler("Stimmen", "stimmen");
       fach("film", "Bild"); schalter("Grafik", "Auto misst mit und passt sich an", "stufe", [[-1, "Auto"], [2, "Hoch"], [1, "Mittel"], [0, "Leicht"]]); schalter("Kamera wackelt", "Bei Treffern und Endgegnern", "beben"); schalter("Weniger Bewegung", "Ruhiges Bild, kürzere Übergänge", "ruhig"); if (!N.spiel.lauf) knopf(f, { t: "Vollbild", z: "plus", k: "matt", f: function () { if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(function () {}); } });
-      fach("figur", "Spiel"); schalter("Filme", "Vor neuen Gebieten und Endgegnern", "filme"); schalter("Rekordstern", "Zeigt deinen besten Lauf als blauen Stern", "geist"); schalter("Daumen tauschen", "Laufen rechts, springen links", "links");
+      fach("figur", "Spiel"); schalter("Filme", "Vor neuen Gebieten und Endgegnern", "filme"); schalter("Rekordstern", "Zeigt deinen besten Lauf als blauen Stern", "geist"); schalter("Sturm-Modus", "Die schwere Stufe: Endgegner schneller und ab halbem Leben wütend, Gegner flinker, Truhenfrist knapper", "wild"); schalter("Daumen tauschen", "Laufen rechts, springen links", "links");
     });
 
     /* ---------- Steuerung: acht Züge als Bilder, dazu die Tasten des Geräts ---------- */

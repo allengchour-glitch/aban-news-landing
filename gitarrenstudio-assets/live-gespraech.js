@@ -153,6 +153,10 @@ class LiveGespraech {
     const antwort = (intent, satz, aktion = null, optionen = null) =>
       ({ intent, text: this._danielSagt(satz), aktion, optionen });
 
+    if (/^(weiter|nächste|naechste|nächste übung|weiter gehts|next)\b/.test(t)) {
+      /* Schnell-Lerner-Fluss (Fortgeschrittene): nächste Übung ohne Menü-Weg. */
+      return antwort('weiter', 'Weiter geht es – nächste Übung. Ein sauberer Lauf am Ziel-Tempo zählt, dann sind wir schon weiter.', 'naechste-uebung');
+    }
     if (/(zeig|vormachen|vorzeigen|spiel.*vor)/.test(t)) {
       this.zustand = 'vormachen';
       return antwort('vormachen', 'Gern – ich spiele es langsam vor. Schau auf meine Griffhand.', 'vormachen');
@@ -176,6 +180,28 @@ class LiveGespraech {
         ? `Zuletzt ist mir aufgefallen: ${this.gedaechtnis.letzterFehler}.`
         : 'Beim letzten Durchlauf ist mir kein Fehler aufgefallen, den ich sicher benennen könnte.';
       return antwort('bewertung', `${bezug} Aktuelles Tempo: ${this.gedaechtnis.tempo} BPM${this.gedaechtnis.letzterAkkord ? `, letzter Akkord: ${this.gedaechtnis.letzterAkkord}` : ''}.`, null);
+    }
+    /* Erklär-Intents für Fortgeschrittene (erklaerung.js, 26.12.2026):
+       Daniel antwortet mit der passenden Erklär-Schicht (Warum / Technik /
+       Fehler-Kontrolle) – gesprochen über die Stimme (via _danielSagt) + Text.
+       Ohne geladenes Erklär-Modul: ehrliche Kurzantwort statt Schweigen. */
+    if (typeof erklaerIntent !== 'undefined' && typeof erklaerAntwort !== 'undefined') {
+      const eIntent = erklaerIntent(roh);
+      if (eIntent) {
+        const ctx = {
+          typ: (this.lektion && this.lektion.typ) || 'wechsel',
+          akkorde: this.lektion && this.lektion.akkord ? [this.lektion.akkord, 'Am'] : ['Em', 'Am'],
+          folge: this.lektion && this.lektion.akkord ? [this.lektion.akkord, 'Am'] : ['Em', 'Am'],
+          bpm: this.gedaechtnis.tempo || (this.lektion && this.lektion.bpm) || 68,
+          muster: (this.lektion && this.lektion.muster) || 'Schlag',
+        };
+        const text = erklaerAntwort(eIntent, ctx, {
+          saetze: this.saetze || undefined,
+          gemessen: this.gedaechtnis.durchlaeufe > 0,
+          letzterFehler: this.gedaechtnis.letzterFehler || undefined,
+        });
+        return antwort('erklaer-' + eIntent, text, null);
+      }
     }
     if (/(toncheck|stimm|tuner|prüf.*ton|hoer.*zu|zuhören)/.test(t)) {
       this.zustand = 'spielen';

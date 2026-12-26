@@ -6,7 +6,10 @@
   else root.TempelKern = make();
 })(typeof window === "undefined" ? this : window, function () {
   "use strict";
-  var SPEED = 4.8, HALF = 0.27, GONG = 1.8, KESSEL = 5, FLUG = 0.95;
+  var SPEED = 4.8, HALF = 0.27, GONG = 1.8, KESSEL = 5, FLUG = 0.95, DUO = 1.2;
+  /* Fenster-Faktoren für die Stufe «Fluch des Tempels» (1 = normal). Das Duo-Fenster bleibt immer 1,2 s, sonst wäre es solo unlösbar. */
+  var FEN = { gong: 1, kessel: 1 };
+  function setFenster(g, k) { FEN.gong = g; FEN.kessel = k; }
   var DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   /* Zeichen, die in jeder Karte dasselbe bedeuten */
   var FEST = {
@@ -15,8 +18,8 @@
     E: { t: "exit", who: 0 }, A: { t: "exit", who: 1 }, "*": { t: "shard" }
   };
   /* Felder, auf denen man nie steht */
-  var SOLID = { mirror: 1, grate: 1, lever: 1, timer: 1, gong: 1, kessel: 1, crystal: 1, light: 1, altar: 1, eye: 1, seed: 1 };
-  var USABLE = { vines: 1, ice: 1, crust: 1, mirror: 1, lever: 1, timer: 1, gong: 1, kessel: 1, altar: 1, seed: 1 };
+  var SOLID = { mirror: 1, grate: 1, lever: 1, duo: 1, timer: 1, gong: 1, kessel: 1, crystal: 1, light: 1, altar: 1, eye: 1, seed: 1 };
+  var USABLE = { vines: 1, ice: 1, crust: 1, mirror: 1, lever: 1, duo: 1, timer: 1, gong: 1, kessel: 1, altar: 1, seed: 1 };
   var NURFEUER = { vines: 1, ice: 1 }, NURWASSER = { crust: 1, seed: 1 };
 
   function parse(def) {
@@ -39,6 +42,7 @@
       } else if (c !== ".") throw Error("Unbekanntes Zeichen «" + c + "» in " + def.id);
       L.base.push(b);
     }
+    L.duos = {}; L.objs.forEach(function (o) { if (o.t === "duo") (L.duos[o.ch] = L.duos[o.ch] || []).push(o.k); });
     L.eyes = L.objs.filter(function (o) { return o.t === "eye"; });
     L.doors = L.objs.filter(function (o) { return o.t === "door" || o.t === "bridge"; });
     L.seeds = L.objs.filter(function (o) { return o.t === "seed"; });
@@ -53,7 +57,7 @@
     return L;
   }
   function create(L) {
-    var st = { t: 0, h: [], dead: {}, on: {}, timer: {}, gong: {}, heat: {}, blocks: L.blocks.map(function (b) { return b.slice(); }),
+    var st = { t: 0, h: [], dead: {}, on: {}, timer: {}, gong: {}, duo: {}, heat: {}, blocks: L.blocks.map(function (b) { return b.slice(); }),
       filled: {}, mir: {}, got: [], open: {}, lit: {}, eyes: L.eyes.map(function (e) { return { a: e.a0 || 0, p: 0, cold: 0 }; }),
       hits: 0, acts: 0, pushes: 0, won: false, ev: [] };
     for (var i = 0; i < 2; i++) st.h.push({ x: L.start[i][0], y: L.start[i][1], safe: L.start[i].slice(), cd: 0, fly: null, push: 0, tp: 0 });
@@ -237,7 +241,7 @@
     if (!USABLE[o.t]) return false;
     if (o.t === "mirror") return !o.fix;
     if (o.t === "timer") return true;
-    if (o.t === "lever" || o.t === "altar" || o.t === "gong" || o.t === "kessel") return !st.on[o.ch];
+    if (o.t === "lever" || o.t === "duo" || o.t === "altar" || o.t === "gong" || o.t === "kessel") return !st.on[o.ch];
     return !st.dead[o.k];
   }
   function landing(L, st, i) {
@@ -272,11 +276,15 @@
     } else if (a.t === "five") { st.ev.push(e); return a; }
     else if (o.t === "mirror") st.mir[o.k] = st.mir[o.k] ? 0 : 1;
     else if (o.t === "timer") st.timer[o.ch] = o.s;
+    else if (o.t === "duo") {
+      st.duo[o.k] = DUO;
+      if ((L.duos[o.ch] || []).every(function (k) { return st.duo[k] > 0; })) { st.on[o.ch] = 1; st.ev.push({ k: "duos", ch: o.ch, o: L.duos[o.ch] }); }
+    }
     else if (o.t === "gong") {
-      st.gong[o.k] = GONG;
+      st.gong[o.k] = GONG * FEN.gong;
       if (L.groups["gong" + o.ch].every(function (k) { return st.gong[k] > 0; })) { st.on[o.ch] = 1; st.ev.push({ k: "gongs", ch: o.ch, o: L.groups["gong" + o.ch] }); }
     } else if (o.t === "kessel") {
-      var q = st.heat[o.k] = st.heat[o.k] || [0, 0]; q[i] = KESSEL;
+      var q = st.heat[o.k] = st.heat[o.k] || [0, 0]; q[i] = KESSEL * FEN.kessel;
       if (q[0] > 0 && q[1] > 0) { st.on[o.ch] = 1; st.ev.push({ k: "dampf", x: o.x, y: o.y, o: o.k }); }
     } else if (o.t === "lever" || o.t === "altar") st.on[o.ch] = 1;
     else st.dead[o.k] = 1;
@@ -295,6 +303,7 @@
     var c, i, k;
     for (c in st.timer) if (st.timer[c] > 0) { st.timer[c] -= dt; if (st.timer[c] <= 0) st.ev.push({ k: "timeout", ch: c }); }
     for (c in st.gong) if (st.gong[c] > 0) st.gong[c] -= dt;
+    for (c in st.duo) if (st.duo[c] > 0) st.duo[c] -= dt;
     for (c in st.heat) for (i = 0; i < 2; i++) if (st.heat[c][i] > 0) st.heat[c][i] -= dt;
     for (i = 0; i < 2; i++) {
       var h = st.h[i]; if (h.cd > 0) h.cd -= dt;
@@ -358,14 +367,14 @@
   }
   /* Der Teil des Zustands, den Netz, Rückgängig und Löser brauchen */
   function pack(st) {
-    return JSON.parse(JSON.stringify({ t: st.t, h: st.h, dead: st.dead, on: st.on, timer: st.timer, gong: st.gong, heat: st.heat, blocks: st.blocks, filled: st.filled, mir: st.mir, got: st.got, eyes: st.eyes, hits: st.hits, acts: st.acts, pushes: st.pushes, won: st.won }));
+    return JSON.parse(JSON.stringify({ t: st.t, h: st.h, dead: st.dead, on: st.on, timer: st.timer, gong: st.gong, duo: st.duo, heat: st.heat, blocks: st.blocks, filled: st.filled, mir: st.mir, got: st.got, eyes: st.eyes, hits: st.hits, acts: st.acts, pushes: st.pushes, won: st.won }));
   }
   function unpack(L, st, p, keep) {
     var h = st.h; for (var k in p) if (k !== "h") st[k] = p[k];
     st.h = p.h.map(function (n, i) { return keep === i && h[i] ? h[i] : n; });
     var ev = st.ev; settle(L, st); st.ev = ev;
   }
-  return { SPEED: SPEED, HALF: HALF, GONG: GONG, KESSEL: KESSEL, FLUG: FLUG, DIRS: DIRS, parse: parse, create: create, walk: walk, free: free, blockAt: blockAt, active: active, settle: settle, beams: beams,
+  return { SPEED: SPEED, HALF: HALF, GONG: GONG, KESSEL: KESSEL, DUO: DUO, FLUG: FLUG, setFenster: setFenster, DIRS: DIRS, parse: parse, create: create, walk: walk, free: free, blockAt: blockAt, active: active, settle: settle, beams: beams,
     danger: danger, lured: lured, sight: sight, eyeOff: eyeOff, patrolPos: patrolPos, patrolOff: patrolOff, onPatrol: onPatrol, move: move, canPush: canPush, push: push, target: target, act: act, landing: landing, tick: tick,
     spiegeln: spiegeln, weg: weg, pack: pack, unpack: unpack, useful: useful, tile: tile, idx: idx, SOLID: SOLID, NURFEUER: NURFEUER, NURWASSER: NURWASSER };
 });

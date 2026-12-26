@@ -234,7 +234,9 @@ if (typeof document !== 'undefined') {
         '<div id="lgVerlauf" class="lg-verlauf" aria-live="polite"></div>' +
         '<div class="lg-schnell"><button type="button" data-lg="Zeig mir das">Zeig mir das</button>' +
         '<button type="button" data-lg="Langsamer">Langsamer</button><button type="button" data-lg="Noch einmal">Noch einmal</button>' +
-        '<button type="button" data-lg="War das richtig?">War das richtig?</button></div>' +
+        '<button type="button" data-lg="War das richtig?">War das richtig?</button>' +
+        '<button type="button" data-lg="Warum ist das so?">Warum ist das so?</button>' +
+        '<button type="button" data-lg="Was mache ich falsch?">Was mache ich falsch?</button></div>' +
         '<form class="lg-eingabe" id="lgForm"><input id="lgText" type="text" autocomplete="off" placeholder="Daniel etwas sagen oder fragen …" aria-label="Nachricht an Daniel">' +
         '<button type="submit">Senden</button></form>' +
         '<div class="lg-steuerung"><button type="button" id="lgStart">Gespräch starten</button>' +
@@ -272,6 +274,14 @@ if (typeof document !== 'undefined') {
               'Gemessen: ' + b.takteGemessen + ' Takte. Timing ' + b.timing.ok + '/' + b.timing.von + ' im Fenster. ' +
               (b.griff.ok === null ? b.griff.hinweis : 'Griff ' + b.griff.ok + '/' + b.griff.von + ' richtig. ') +
               (b.buehnenreif ? 'Bühnenreif für diese Etappe.' : 'Noch nicht bühnenreif – die nächsten Schritte stehen in «Deine Stunde heute».');
+            /* Fortgeschrittene Stufe: Daniel begründet die Bewertung mit dem
+               Warum (Erklär-Schicht 2, erklaerung.js) statt nur «richtig/falsch». */
+            try {
+              if (b.bewertet && typeof erklaerungFuer === 'function' && typeof kontextAusEtappe === 'function') {
+                const etappe = mkSitzung.etappe || mkSitzung.lektionen[1] || mkSitzung.lektionen[0];
+                if (etappe) $('mkFeedback').textContent += ' Warum das zählt: ' + erklaerungFuer(kontextAusEtappe(etappe)).warum;
+              }
+            } catch (_) { /* Begründung optional */ }
             const schritte = $('stundeSchritte');
             if (schritte && b && Array.isArray(b.naechsteSchritte) && b.naechsteSchritte.length) {
               schritte.replaceChildren(...b.naechsteSchritte.map(s => { const li = document.createElement('li'); li.textContent = s; return li; }));
@@ -318,7 +328,19 @@ if (typeof document !== 'undefined') {
         const stand = new StufenStand(speicher);
         const daten = profilSammeln(speicher);
         const schwaechen = schwaechenRanking(daten.fehlerMuster).length ? ['akkorde'] : [];
-        const empfehlung = empfehleJetzt(uebungsPool().uebungen, { stufe: stand.daten.aktuell, schwaechen });
+        let empfehlung = empfehleJetzt(uebungsPool().uebungen, { stufe: stand.daten.aktuell, schwaechen });
+        /* Könnens-Check (fortgeschrittene.js): Gekonntes wird NICHT serviert –
+           «Für dich jetzt» überspringt Themen, die der Check als gekonnt misst. */
+        try {
+          const checkRoh = JSON.parse(speicher.getItem('beatstudio.koennenscheck.1') || 'null');
+          if (checkRoh && checkRoh.messungen && typeof bewerteCheck === 'function' && typeof gekonnteThemen === 'function') {
+            const gekonnt = gekonnteThemen(bewerteCheck(checkRoh.messungen));
+            if (gekonnt.length && empfehlung && empfehlung.uebung && gekonnt.includes(empfehlung.uebung.thema)) {
+              const naechste = uebungsPool().uebungen.find(u => u.stufe === stand.daten.aktuell && !gekonnt.includes(u.thema) && u.id !== empfehlung.uebung.id);
+              if (naechste) empfehlung = { ...empfehlung, uebung: naechste, grund: 'Daniel überspringt, was dein Check als gekonnt gemessen hat – weiter geht es hier.' };
+            }
+          }
+        } catch (_) { /* Check-Filter optional */ }
         if (empfehlung && empfehlung.uebung) {
           const karte = document.createElement('div');
           karte.className = 'fdj-karte'; karte.id = 'fdjKarte';
@@ -344,6 +366,13 @@ if (typeof document !== 'undefined') {
         '<p>' + zeilen + '</p>' +
         (schwach.length ? '<p><strong>Woran Daniel mit dir arbeitet:</strong> ' + schwach.slice(0, 3).map(s => s.name + ' (' + s.anzahl + '×)').join(', ') + '</p>' : '<p>Noch keine Mess-Muster gespeichert – spiele eine Lektion mit Toncheck, dann zeigt Daniel hier deine Schwerpunkte.</p>') +
         '<p>Meisterklasse: ' + daten.meisterklasse.bestanden + ' Etappe(n) bestanden.</p>' +
+        (() => { try {
+          const checkRoh = JSON.parse(speicher.getItem('beatstudio.koennenscheck.1') || 'null');
+          if (checkRoh && checkRoh.messungen && typeof bewerteCheck === 'function') {
+            const b = bewerteCheck(checkRoh.messungen);
+            if (b.gekonnt.length) return '<p><strong>Kannst du schon</strong> (im Check gemessen, wird nicht mehr serviert): ' + b.gekonnt.map(id => ({ wechsel: 'Wechsel-Geschwindigkeit', timing: 'Timing-Genauigkeit', rhythmus: 'Rhythmus halten', gehoer: 'Nach Gehör nachspielen' }[id] || id)).join(', ') + '</p>';
+          } } catch (_) {}
+          return '<p><strong>Kannst du schon:</strong> Noch kein Könnens-Check gespeichert – sobald der Check gemessen hat, führt Daniel Gekonntes hier und serviert es nicht mehr als Übung.</p>'; })() +
         '<p class="profil-hinweis">Alles bleibt lokal in diesem Browser – kein Konto, kein Server.</p>' +
         '<div class="row"><button type="button" id="profilExport">Daten exportieren (JSON)</button>' +
         '<button type="button" id="profilLoeschen">Alle Daten löschen</button></div><p role="status" id="profilDatenStatus"></p>';

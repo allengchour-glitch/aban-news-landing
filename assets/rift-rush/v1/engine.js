@@ -8,7 +8,8 @@ const botLevels=[
   {delay:.255,pause:.14},
   {delay:.31,pause:.23,ult:.17,nova:.03,close:.13,approach:.26,range:.16,dash:.12},
   {delay:.125,pause:.08,ult:.58,nova:.123,close:.20,approach:.42,range:.34,dash:.22},
-  {delay:.082,pause:.02,ult:.58,nova:.157,close:.20,approach:.42,range:.43,dash:.22}
+  {delay:.082,pause:.02,ult:.58,nova:.157,close:.20,approach:.42,range:.43,dash:.22},
+  {delay:.055,pause:.01,ult:.62,nova:.19,close:.24,approach:.5,range:.5,dash:.3}
 ];
 // Im Kampf zählen nur die Eingaben und der Startwert des Raums. Audio,
 // Partikel und andere lokale Effekte dürfen unabhängig Math.random nutzen.
@@ -60,7 +61,7 @@ class Fight{
     this.phase=this.practice?'play':'intro';
     this.count=2.4;
     this.time=this.options.time||Infinity;
-    this.elapsed=this.stop=this.shake=this.light=this.dark=0;
+    this.elapsed=this.stop=this.shake=this.light=this.dark=this.slowmo=0;
     const four=this.options.tab===0&&this.options.mode===2&&this.roster.length===4;
     this.rift=four&&(!this.options.online||this.options.rift===true)
       ?{opened:0,next:4.5,core:null,duel:false,notice:null,hits:[[],[],[],[]]}:null;
@@ -112,6 +113,7 @@ class Fight{
     this.effect('sigil',f.x,f.y-54,f.color,.38,{size:92});
     this.dark=Math.max(this.dark,kind?.23:.31);
     this.rumble(5,.037);
+    if(kind)this.word(f,'KONTER!','#ffde28');
     AudioFX.play(kind?'counter':'nova');
     Nova.cast(this,f,g,kind)
   }
@@ -189,7 +191,7 @@ class Fight{
       if(parried){
         this.word(g,'PARADE!','#ffde28');
         g.inv=.16;g.energy=Math.min(100,g.energy+17);g.seat.parries++;
-        this.rumble(4,.065);
+        this.rumble(4.5,.085);
         if(f.hp&&!g.cd.nova)g.riposte={source:f,deadline:this.t+.12,armed:!!g.inputs.skill||g.queue.skill>0||g.counterIntent>this.t};
         this.impact(x,y,g.color,-dir,.77,f.color);
         if(!opts.ranged && f.hp>0){
@@ -226,7 +228,7 @@ class Fight{
         this.effect('shock',g.x,g.y-49,f.color,ko?.72:.46,{dir,ko});
         this.chip(g.x,g.y-16,ko?158:91,ko?121:62,ko?3:1)
       }
-      if(!ko){this.rumble(11,.068,.115);AudioFX.play('crusher')}
+      if(!ko){this.rumble(11,.09,.13);AudioFX.play('crusher')}
     }
     f.seat.damage+=real;f.seat.hits++;
     g.energy=Math.min(100,g.energy+damage*(this.turbo?.81:.53));
@@ -274,18 +276,21 @@ class Fight{
     this.burst(x,y,f.color,hard?1.42:.8);
     if(!g.hp||hard||f.combo===5||f.combo===10)this.impact(x,y,f.color,dir,!g.hp?1.85:ultimate?1.17:.84);
     if(this.options.numbers)this.effect('number',x+dir*24,y-40,hard?'#ffe358':'#fff',.55,{text:damage,dir,hard});
-    this.rumble(hard?8:3.7,opts.fast?.017:hard?.061:.034,hard?.09:0);
+    this.rumble(hard?8.5:4.2,opts.fast?.024:hard?.082:.048,hard?.1:0);
     if(!crush)AudioFX.play(hard?'smash':'hit');
     if(g.hp<=0){
       if(this.options.chaos){
         AudioFX.play('overkill');
-        this.effect('comic',g.x,g.y-144,'#ff423d',.79,{text:ultimate?'KABOOM!':f.combo>4?'ZACK!':'BÄM!',dir,finisher:true});
+        this.effect('comic',g.x,g.y-144,'#ff423d',.79,{text:ultimate?'KABOOM!':f.combo>=8?'MEGA-KOMBO!':f.combo>4?'ZACK!':'BÄM!',dir,finisher:true});
         this.effect('rifts',g.x,g.y-58,f.color,.46,{dir,finisher:true});
       }
       g.rebound=g.bowling=null;
       g.action=null;g.stun=0;g.boost=0;g.frozen=0;g.pose='ko';g.block=false;
       g.vx=dir*520;g.vy=-440;g.ground=false;g.death=.001;
       f.seat.kos++;this.rumble(15,.11,.28);this.burst(x,y,'#fff',2);AudioFX.play('ko');
+      // Kurzer Zeitlupen-Moment am K. o. Die Dauer läuft über die feste
+      // Schrittzahl ab, bleibt also im Online-Lockstep synchron.
+      this.slowmo=Math.max(this.slowmo,.34);
       if(this.rift){
         g.outAt=this.elapsed;
         f.multi=this.elapsed-f.lastKO<=2?f.multi+1:1;
@@ -415,7 +420,7 @@ class Fight{
     if(this.raid&&!f.boss&&!f.cd.dash&&this.fx.some(e=>e.type==='danger'&&e.life<.46&&Math.abs(f.x-e.x)<110)&&rand()<.4*lv){
       a[f.x>640?'left':'right']=true;a.dash=true;return a
     }
-    if(lv===3&&near&&!f.cd.dash&&target.action?.melee&&rand()<.38){a.dash=true;return a}
+    if(lv>=3&&near&&!f.cd.dash&&target.action?.melee&&rand()<(lv===3?.38:.55)){a.dash=true;return a}
     if(f.guard<.7&&!f.action&&rand()<.14*lv&&((near&&target.action)||this.shots.some(s=>s.owner.team!==f.team&&Math.abs(s.x-f.x)<175&&Math.abs(s.y-f.y+50)<80))){
       a.guard=true;if(!f.cd.nova&&rand()<lv*.23)a.skill=true;
       return a
@@ -1155,6 +1160,7 @@ class Fight{
       if(!this.options.blood||this.options.fractures===false||(e.age+=dt)>=e.duration)this.fractures.splice(i,1)
     }
     if(this.stop>0){this.stop-=dt;return}
+    if(this.slowmo>0){this.slowmo-=dt;dt*=.42}
     this.t+=dt;
     if(this.options.blood)InkFX.step(this,dt);
     this.camera(dt);

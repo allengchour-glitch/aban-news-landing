@@ -1,6 +1,6 @@
 /* Wer ist online, Einladungen und Grüsse. Läuft auf der Spieleseite und, wenn man online sichtbar ist, auch in den
    Spielen. Gesendet wird nur, was auf der Spieleseite freigegeben wurde: Spielname, Figur und welches Spiel offen ist.
-   Freien Text gibt es nicht. Gegenstelle: functions/api/arcade-online.js. Oberfläche: js/arcade-hub.js */
+   Private Chats sind nach Zustimmung möglich. Gegenstelle: functions/api/arcade-online.js. Oberfläche: js/arcade-hub.js */
 (() => {
   "use strict";
   if (window.parent !== window || window.AbanOnline) return;
@@ -34,6 +34,7 @@
     try {
       const r = await fetch("/api/arcade-online", {
         method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: ab.signal,
+        keepalive: action === "post" && mehr?.art === "ja",
         body: JSON.stringify({ action, token: s?.token, ...mehr }),
       });
       if (!r.ok) throw Object.assign(new Error("offline"), { status: r.status });
@@ -46,6 +47,10 @@
   const A = {
     SPIELE, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
+    async kontakte() {
+      const stumm = new Set(A.stumme().map(q => q.id));
+      return (await ruf("list")).players.filter(q => !q.self && !stumm.has(q.id));
+    },
     // Räume: der Code entsteht hier, damit Einladung und Raum zusammenpassen.
     raum: (spiel) => Array.from(crypto.getRandomValues(new Uint32Array(SPIELE[spiel].c)), (n) => BUCHSTABEN[n % BUCHSTABEN.length]).join(""),
     adresse(spiel, raum, gast, von) {
@@ -69,6 +74,22 @@
       if (s) await ruf("leave", { token: s.token }).catch(() => {});
       listeUm = 0;
       takt();
+    },
+    async suche(spiel = "", art) {
+      const s = sichtbar();
+      if (!s) throw new Error("nicht online");
+      const r = await ruf("suche", {spiel, art});
+      if (!r.ok || r.suche === undefined || sichtbar()?.token !== s.token) throw new Error("Profil gewechselt");
+      listeUm = 0;
+      takt();
+      return r.suche;
+    },
+    async chat(an, art, kanal, text) {
+      const s = sichtbar();
+      if (!s || A.stumme().some(q => q.id === an)) throw new Error("privat");
+      const r = await ruf("post",{an,art,kanal,text});
+      if (!r.ok || !r.kanal || sichtbar()?.token !== s.token) throw new Error("Profilwechsel");
+      return r;
     },
     async sende(an, art, spiel, raum) {
       const s = sichtbar();
@@ -118,7 +139,7 @@
     }
     dran = false;
     const ruhig = Date.now() - tatUm > 600000;
-    uhr = setTimeout(takt, fehler ? Math.min(60000, 5000 * 2 ** fehler) : ruhig ? 30000 : hub ? 5000 : 9000);
+    uhr = setTimeout(takt, fehler ? Math.min(60000, 5000 * 2 ** fehler) : window.ArcadeChat?.offen() ? 2200 : ruhig ? 30000 : hub ? 5000 : 9000);
   }
   for (const e of ["pointerdown", "keydown"]) addEventListener(e, () => { tatUm = Date.now(); }, { capture: true, passive: true });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) takt(); });
@@ -129,6 +150,10 @@
   /* ---------- Post ---------- */
   function empfang(b) {
     const alt = lies(GELESEN) || [];
+    if (b?.art?.startsWith("chat")) {
+      if (!A.stumme().some(q => q.id === b.von)) window.ArcadeChat?.empfang(b);
+      return;
+    }
     if (!b || alt.includes(b.id) || A.stumme().some((p) => p.id === b.von)) return;
     leg(GELESEN, [...alt, b.id].slice(-60));
     const s = SPIELE[b.spiel], von = { id: b.von, name: b.name };
@@ -139,7 +164,7 @@
         knoepfe: [
           ["Mitspielen", async () => {
             // Die Antwort darf den Start nicht aufhalten.
-            await Promise.race([antwort("ja"), new Promise((r) => setTimeout(r, 1200))]);
+            await Promise.race([antwort("ja"), new Promise((r) => setTimeout(r, 2300))]);
             const ziel = A.adresse(b.spiel, b.raum, true, b.name);
             if (s.t && hub) location.hash = ziel.split("#")[1];
             else location.href = ziel;
@@ -222,6 +247,17 @@
     kasten.prepend(z);
     while (kasten.children.length > 3) kasten.lastChild.remove();
     return weg;
+  }
+  // Einzelne Minispiele laden die gemeinsamen Funktionen dynamisch.
+  if (!hub && sichtbar() && !document.querySelector('script[src^="/js/arcade-chat.js"]')) {
+    const laden = () => {
+      if (window.ArcadeChat) return;
+      const script = document.createElement("script");
+      script.src = "/js/arcade-chat.js?v=1";
+      document.head.append(script);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", laden, {once:true});
+    else laden();
   }
   takt();
 })();

@@ -43,7 +43,7 @@
   /* Wer den Code verschickt, ist meist kurz in WhatsApp: sein Raum ist dann für ein paar Sekunden nicht erreichbar.
      So lange sucht der Gast weiter, statt gleich aufzugeben. */
   var GEDULD = 60000;
-  var NETZ = "Dein Mitspieler ist da, aber eure Netze lassen keine direkte Verbindung zu. Geht beide ins gleiche WLAN, dann klappt es.";
+  var NETZ = "Dein Mitspieler ist da, aber eure Netze lassen keine direkte Verbindung zu. Versucht es über ein anderes Netz oder im selben WLAN.";
   function startBroker() {
     try { return Number(localStorage.getItem("aban_broker")) === 1 ? 1 : 0; } catch (e) { return 0; }
   }
@@ -237,7 +237,7 @@
         if (c !== main) return;
         if (isHost && S.status !== "connected") { main = null; return; }
         if (ever) lost();
-        else if (beantwortet(c)) { S._netz = true; fail(NETZ); }
+        else if (beantwortet(c)) netzFehler();
         else fail("Verbindung fehlgeschlagen — Code prüfen und nochmal versuchen.");
       });
     }
@@ -287,10 +287,21 @@
     /* Gast: Raum noch nicht da. Nach kurzer Pause nochmals versuchen, abwechselnd bei beiden Vermittlern.
        Ein Vermittler, der selbst nicht antwortet, fällt dabei weg. */
     var stumm = [];
-    function weiterSuchen(vermittlerStumm) {
+    // Die Gegenstelle hat geantwortet. Nur den Datenkanal neu aushandeln,
+    // auf demselben Vermittler und mit inzwischen geladenen TURN-Zugängen.
+    var netzNeu = false;
+    function netzFehler() {
+      if (!netzNeu) {
+        netzNeu = true;
+        if (weiterSuchen(false, true)) return;
+      }
+      S._netz = true;
+      fail(NETZ);
+    }
+    function weiterSuchen(vermittlerStumm, gleicherServer) {
       if (isHost || byUs || ever || !S._bis || Date.now() > S._bis) return false;
       if (vermittlerStumm) stumm[S._broker] = true;
-      var naechster = pinned ? S._broker : (S._broker + 1) % MP_BROKERS.length;
+      var naechster = pinned || gleicherServer ? S._broker : (S._broker + 1) % MP_BROKERS.length;
       if (stumm[naechster]) naechster = S._broker;
       if (stumm[naechster]) return false;
       clearTimeout(tmo);
@@ -314,7 +325,7 @@
         if (!aktiv() || S.status === "connected") return;
         if (beantwortet(main)) {
           if (!verlaengert) { verlaengert = true; tmo = setTimeout(frist, 6000); return; }
-          S._netz = true; fail(NETZ); return;
+          netzFehler(); return;
         }
         if (weiterSuchen(!angemeldet)) return;
         if (andererServer()) return;

@@ -1,16 +1,21 @@
 // Wer ist online, und kurze Post zwischen Spielern (Einladung, Gruss, Antwort).
 // Nur ausdrücklich freigegebene Spielnamen. Getrennter Namensraum ohne Spielstände.
-// Es gibt keinen freien Text: alles, was andere sehen, ausser dem Namen, kommt aus festen Listen.
+// Freier Text nur nach beidseitiger Zustimmung. Die öffentliche Liste enthält keine Chatdaten.
+const CHAT = "arcade:dialog:v1:", DAUER = 1800;
+const CHATART = ["chatfrage", "chatja", "chatnein", "chat", "chatende"];
 const DA = "arcade:live:v2:", POST = "arcade:post:v1:";
 const FRIST = 300;      // so lange gilt jemand nach dem letzten Lebenszeichen als online (Sekunden)
 /* Der KV-Speicher erlaubt je nach Tarif nur rund 1000 Schreibvorgänge am Tag, für die ganze Website zusammen.
    Darum steht das Lebenszeichen vor allem im Zwischenspeicher am Standort; KV bekommt es nur alle zehn Minuten. */
 const KV_TAKT = 600, KV_FRIST = 900;
 const POST_FRIST = 180; // so lange wartet eine Einladung
-const ARTEN = ["einladung", "gruss", "ja", "nein", "gleich"];
+const ARTEN = ["einladung", "gruss", "ja", "nein", "gleich", ...CHATART];
 const SPIEL = /^[a-z]{2,16}$/;
 const RAUM = /^(?:[A-HJ-NP-Z]{4}|[A-HJ-NP-Z]{6}|[a-z0-9]{20})$/; // Raumcode oder Nummer eines Zweierteams
-const kosten = { list: 1, holen: 1, join: 3, leave: 3, post: 6 };
+// Eine zeitlich begrenzte Suche pro Online-Profil. Keine Raumcodes im öffentlichen Verzeichnis.
+const SPIELE = ["wacht","rallye","jump","tempel","rift","lebenspfad","flug","survivor","traumhaus","minis"];
+const STILE = ["locker","lernen","rekord"];
+const kosten = { suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
 const clients = new Map();
 let minute = 0;
 
@@ -65,18 +70,31 @@ async function anwesende(kv, lager) {
   // «kv» trägt nur, wen dieser Standort selbst kennt: dort gilt die kurze Frist.
   return [...alle.values()].filter(p => p.name && (!p.kv || p.seen > jetzt - FRIST * 1000));
 }
-async function merke(lager, person) {
+// Parallele Anmeldungen am selben Standort dürfen sich in der Liste nicht überschreiben.
+let speichern = Promise.resolve();
+function merke(lager, person) {
+  speichern = speichern.catch(() => {}).then(() => eintragen(lager, person));
+  return speichern;
+}
+async function eintragen(lager, person) {
   const neu = await lager.lies("neu") || {}, alt = Date.now() - KV_FRIST * 1000;
   for (const id in neu) if (neu[id].seen < alt) delete neu[id];
   neu[person.id] = person;
   await lager.leg("neu", neu, KV_FRIST);
 }
 
+async function warteAufSchreibfenster(zeit) {
+  const pause = 1100 - (Date.now() - zeit);
+  if (pause > 0) await new Promise(r => setTimeout(r, Math.min(1100,pause)));
+}
+
 function briefe(...listen) {
   const jetzt = Date.now(), alle = new Map();
   for (const liste of listen) for (const b of Array.isArray(liste) ? liste : [])
     if (b?.id && b.zeit > jetzt - POST_FRIST * 1000) alle.set(b.id, b);
-  return [...alle.values()].sort((a, b) => a.zeit - b.zeit).slice(-10);
+  const neu = [...alle.values()].sort((a, b) => b.zeit - a.zeit);
+  let post = 0, chat = 0;
+  return neu.filter(b => CHATART.includes(b.art) ? ++chat <= 24 : ++post <= 10).reverse();
 }
 async function kasten(kv, lager, wer) {
   const [nah, eben] = await Promise.all([lager.lies("post-" + wer), lager.lies("geholt-" + wer)]);
@@ -111,15 +129,21 @@ export async function onRequest({ request, env }) {
   try { data = JSON.parse(new TextDecoder().decode(buf.subarray(0, length))); }
   catch { return reply({}, 400); }
   const { action, token, name, bild, spiel, an, art, raum } = data || {};
-  if (!Object.hasOwn(kosten, String(action)) ||
+  if (action === "suche" && !(spiel === "" || (SPIELE.includes(spiel) && STILE.includes(art)))) return reply({}, 400);
+  if (typeof action !== "string" || !Object.hasOwn(kosten, action) ||
       (!(action === "list" && token === undefined) &&
        (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)))) return reply({}, 400);
-  if ((action === "join" || action === "post") && !nameOk(name)) return reply({}, 400);
+  if ((action === "join" || (action === "post" && !CHATART.includes(art))) && !nameOk(name)) return reply({}, 400);
   if (spiel !== undefined && spiel !== "" && (typeof spiel !== "string" || !SPIEL.test(spiel))) return reply({}, 400);
   if (action === "post" && (typeof an !== "string" || !/^[0-9a-f]{16}$/.test(an) || !ARTEN.includes(art) ||
       (raum !== undefined && (typeof raum !== "string" || !RAUM.test(raum))) ||
       (art === "einladung" && !(spiel && raum)))) return reply({}, 400);
 
+  const dialog = action === "post" && CHATART.includes(art);
+  if (dialog && (raum || spiel ||
+      (art !== "chatfrage" && (typeof data.kanal !== "string" || !/^[a-f0-9-]{36}$/.test(data.kanal))) ||
+      (art === "chat" && (typeof data.text !== "string" || !data.text.trim() ||
+        data.text.length > 96 || /[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(data.text))))) return reply({}, 400);
   const kv = env.RIFT_KV;
   if (!kv) return reply({}, 503);
   try {
@@ -136,6 +160,7 @@ export async function onRequest({ request, env }) {
     if (action === "list") return reply({
       players: (await anwesende(kv, lager)).map(p => ({
         id: p.id, name: p.name, bild: bildOk(p.bild), spiel: p.spiel || "", self: p.id === ich,
+        suche: p.suche?.bis > Date.now() ? p.suche : null,
       })),
     });
     if (action === "holen") return reply({ post: await kasten(kv, lager, ich) });
@@ -144,10 +169,27 @@ export async function onRequest({ request, env }) {
       await merke(lager, { id: ich, name: "", seen: Date.now(), kv: 1 });
       return reply({ ok: true });
     }
-    if (action === "join") {
+    const profil = async () => (await lager.lies("neu"))?.[ich] ||
+      (await kv.getWithMetadata?.(DA + lang).catch(() => null))?.metadata;
+    async function gesuch(alt, suche) {
+      const person = {name:alt.name, bild:alt.bild, spiel:alt.spiel, seen:Date.now(), suche};
+      // KV erlaubt nur einen Schreibzugriff pro Schlüssel und Sekunde.
+      const pause = 1100 - (Date.now() - (alt.kv || alt.seen));
+      if (pause > 0) await new Promise(r => setTimeout(r, Math.min(1100,pause)));
+      await kv.put(DA + lang,"1",{expirationTtl: KV_FRIST, metadata:person});
+      await merke(lager,{...person,id:ich,kv:Date.now()});
+    }
+    if (action === "suche" || action === "join") {
+      const alt = await profil();
+      if (action === "suche") {
+        if (!alt?.name) return reply({},409);
+        const suche = spiel ? {spiel, art, bis: Date.now() + 600000} : null;
+        await gesuch(alt,suche);
+        return reply({ok:true, suche});
+      }
       const person = { name: name.trim(), bild: bildOk(bild), spiel: spiel || "", seen: Date.now() };
-      const alt = (await lager.lies("neu"))?.[ich];
-      let stand = alt?.name === person.name ? alt.kv : 0;
+      if (alt?.suche?.bis > Date.now()) person.suche = alt.suche;
+      let stand = alt?.name === person.name && alt.bild === person.bild ? alt.kv : 0;
       if (!(stand > Date.now() - KV_TAKT * 1000)) {
         await kv.put(DA + lang, "1", { expirationTtl: KV_FRIST, metadata: person }).catch(() => {});
         stand = Date.now();
@@ -157,9 +199,50 @@ export async function onRequest({ request, env }) {
     }
     if (an === ich) return reply({}, 400);
     // Eine neue Nachricht derselben Art vom selben Absender ersetzt die alte.
-    const brief = { id: crypto.randomUUID().slice(0, 13), von: ich, name: name.trim(), bild: bildOk(bild), art,
+    const brief = { id: crypto.randomUUID().slice(0, 13), von: ich, name: dialog ? "" : name.trim(), bild: bildOk(bild), art,
       spiel: spiel || "", raum: raum || "", zeit: Date.now() };
-    const neu = [...(await kasten(kv, lager, an)).filter(b => b.von !== ich || b.art !== art), brief].slice(-10);
+    if (dialog) {
+      const profilDaten = await profil();
+      if (!profilDaten?.name) return reply({}, 409);
+      brief.name = profilDaten.name;
+      brief.bild = bildOk(profilDaten.bild);
+      brief.kanal = art === "chatfrage" ? crypto.randomUUID() : data.kanal;
+      const paar = [ich, an].sort().join("-");
+      const key = CHAT + paar + ":" + brief.kanal;
+      const zustimmung = art === "chatfrage" ? null : await lager.lies(key) || await kv.get(key, "json");
+      if (art === "chatja" || art === "chatnein") {
+        if (zustimmung?.bis === 0) return reply({},403);
+        const eingang = await kasten(kv, lager, ich);
+        if (!eingang.some(b => b.von === an && b.art === "chatfrage" && b.kanal === data.kanal)) return reply({},409);
+      }
+      if (art === "chat" || art === "chatende") {
+        if (zustimmung?.kanal !== data.kanal || zustimmung.bis <= Date.now()) return reply({},403);
+        if (art === "chat") brief.text = data.text.trim();
+      }
+      if (art === "chatja" || art === "chatende" || art === "chatnein") {
+        if (zustimmung) await warteAufSchreibfenster(zustimmung.zeit);
+        const eintrag = {kanal:data.kanal, zeit: Date.now(), bis:art === "chatja" ? Date.now() + DAUER * 1000 : 0};
+        await kv.put(key, JSON.stringify(eintrag), {expirationTtl:DAUER});
+        await lager.leg(key, eintrag, 20);
+      }
+    }
+    // Nur das eigene Gesuch zum angenommenen Spiel beenden, nie das des Einladenden.
+    if (art === "ja" && spiel) {
+      const alt = await profil();
+      if (alt?.suche?.spiel === spiel && alt.suche.bis > Date.now()) {
+        // Auch wenn KV gerade drosselt, muss die private Antwort ankommen.
+        await gesuch(alt, null).catch(() => merke(lager, {...alt,id:ich,suche:null,seen:Date.now(),kv:0}));
+      }
+    }
+    const vorher = await kasten(kv, lager, an);
+    const neu = briefe(vorher.filter(b => art === "chat" || b.von !== ich || b.art !== art), [brief]);
+    if (dialog) {
+      // Ein Datensatz pro Postfach. Bei einer Drosselung keine erfolgreiche Zustellung vortäuschen.
+      await warteAufSchreibfenster(vorher.at(-1)?.zeit);
+      await kv.put(POST + an, JSON.stringify(neu), {expirationTtl:POST_FRIST});
+      await lager.leg("post-" + an, neu, POST_FRIST);
+      return reply({ok:true, kanal:brief.kanal, zeit:brief.zeit});
+    }
     await Promise.all([
       kv.put(POST + an, JSON.stringify(neu), { expirationTtl: POST_FRIST }).catch(() => {}),
       lager.leg("post-" + an, neu, POST_FRIST),

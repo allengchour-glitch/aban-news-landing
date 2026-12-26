@@ -6,6 +6,7 @@ class KV { // wie Cloudflare KV, wahlweise mit blindem Fleck für einen anderen 
   constructor() { this.m = new Map(); this.blind = false; }
   async put(k, v, o = {}) { this.m.set(k, { v, metadata: o.metadata, ttl: o.expirationTtl }); }
   async get(k, art) { const e = this.blind ? null : this.m.get(k); return e ? art === "json" ? JSON.parse(e.v) : e.v : null; }
+  async getWithMetadata(k) { return {metadata:this.blind ? null : this.m.get(k)?.metadata}; }
   async delete(k) { this.m.delete(k); }
   async list({ prefix }) { return { list_complete: true, keys: this.blind ? [] : [...this.m].filter(([k]) => k.startsWith(prefix)).map(([name, e]) => ({ name, metadata: e.metadata })) }; }
 }
@@ -84,4 +85,51 @@ for (const k of ["put", "get", "list", "delete"]) delete kv[k];
 // Bremse
 ip = "2.2.2.2"; zeit += 60e3; let s = 200, i = 0; while (s === 200 && i++ < 60) s = (await ruf({ ...p, art: "gruss" })).s; gleich([s, i], [429, 26]);
 ip = "3.3.3.3"; gleich((await ruf({ action: "list" })).s, 200);
+// Gleichzeitige Gesuche. Nur die Annahme für das gesuchte Spiel beendet die eigene Suche.
+zeit += 60000;
+setzeLager(new Lager());
+const duo = await Promise.all([A,B].map((token,i)=>ruf({action:"join",token,name:i ? "Tom" : "Mia"})));
+zeit += 2000;
+const suche = {action:"suche", spiel:"tempel", art:"locker"};
+for (const token of [A,B]) gleich((await ruf({...suche,token})).s,200);
+const offen = async () => (await ruf({action:"list"})).players.filter(q => q.suche).map(q => q.id).sort();
+const zusage = {action:"post", art:"ja", token:A, name:"Mia", an:duo[1].id};
+zeit += 2000;
+gleich((await ruf({...zusage,spiel:"jump"})).s,200);
+gleich(await offen(),duo.map(q => q.id).sort());
+gleich((await ruf({...zusage,spiel:"tempel"})).s,200);
+gleich(await offen(),[duo[1].id]);
+setzeLager(new Lager());
+gleich(await offen(),[duo[1].id]);
+zeit += 600000;
+gleich(await offen(),[]);
+// Privater Chat. Beide müssen zustimmen, ein dritter Token darf weder lesen noch schreiben.
+zeit += 60000;
+const paar = await Promise.all([A,B,C].map((token,i)=>ruf({action:"join",token,name:["Mia","Tom","Eva"][i]})));
+const chat = async (i,j,art,kanal,text) => {
+  zeit += 2000;
+  return ruf({action:"post", token:[A,B,C][i], an:paar[j].id, art, kanal, text});
+};
+const frage = await chat(0,1,"chatfrage");
+gleich(frage.s,200);
+const kanal = frage.kanal;
+gleich((await chat(0,1,"chat",kanal,"Hallo")).s,403);
+gleich((await chat(2,0,"chatja",kanal)).s,409);
+gleich((await chat(1,0,"chatja",kanal)).s,200);
+gleich((await chat(0,1,"chat",kanal,"Hallo")).s,200);
+gleich((await chat(0,1,"chat",kanal,"Zweite Nachricht")).s,200);
+gleich((await chat(1,0,"chat",kanal,"Bereit")).s,200);
+gleich((await chat(2,1,"chat",kanal,"Fremd")).s,403);
+gleich((await chat(0,1,"chat",kanal,"a".repeat(97))).s,400);
+gleich((await ruf({action:"holen",token:B})).post.filter(b=>b.art==="chat").map(b=>b.text),["Hallo","Zweite Nachricht"]);
+gleich((await ruf({action:"holen",token:C})).post.filter(b=>b.text).length,0);
+ok(!JSON.stringify(await ruf({action:"list"})).includes(kanal),"Kein Kanal im Verzeichnis");
+gleich((await chat(0,1,"chatende",kanal)).s,200);
+gleich((await chat(1,0,"chat",kanal,"Noch da?")).s,403);
+gleich((await chat(1,0,"chatja",kanal)).s,403);
+const frage2 = await chat(0,1,"chatfrage");
+gleich((await chat(1,0,"chatnein",frage2.kanal)).s,200);
+gleich((await chat(0,1,"chat",frage2.kanal,"Abgelehnt")).s,403);
+zeit += 181000;
+gleich((await ruf({action:"holen",token:B})).post.length,0);
 console.log("arcade-online: " + n + " Prüfungen grün");

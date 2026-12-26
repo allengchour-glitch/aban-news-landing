@@ -30,7 +30,7 @@ const fighterRig = (() => {
   const bladeTrail=join(rim,edge),coreTrail=join(rim,hot);
   const tail=strip(24),locks=strip(9),spark=strip(5);
   const armed = new Set(['ryujin','ren','zero','wukong','athena','susanoo','arthur','loki',
-    'hayate','shin','rei','tsubaki','kaede','aoi']);
+    'hayate','shin','rei','tsubaki','kaede','aoi','rin']);
   const casters = new Set(['vex','yuki','nami','akari','anubis','medusa','hades','amaterasu','merlin','ra',
     'hikari','hotaru','shiro','yoru']);
   const egyptian = new Set(['anubis','ra']);

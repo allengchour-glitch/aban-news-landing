@@ -532,6 +532,93 @@ function zupfen(z,phase,speed){
   if(z.vorlauf!=null)return pose(z.von||null,null,z.seit,10,speed,{from:q,blend:rampe(z.vorlauf)});
   return pose(null,z.zu||null,10,z.bis??10,speed,{from:q,blend:ausklang});
 }
+// Freier Anschlag in den Etüden. Je Finger und Saite ein Punkt im
+// geglätteten Hautnetz, drei Kontaktwinkel und zwei Gelenkbewegungen
+// in Grad. Am Kontakt zeigt die erste tangential über die Saite,
+// die zweite hebt die Fingerbeere an. Alle vier Finger teilen eine
+// Handwurzel, auch wenn der Daumen bis zur G-Saite greift.
+const zupfziele={
+  p3:[4537, 7.3292, 4.9820,-27.6467, -2.25,2.87,-5.28, -1.82,-4.33,2.80],
+  p4:[4505,14.5567,-3.1691,-21.2348, -3.40,3.93,-6.47, -1.87,-4.30,1.77],
+  p5:[4505,16.9852,-6.6708,-11.6812, -2.74,3.18,-5.06, -2.04,-4.04,1.03],
+  p6:[4505,18.4700,-9.3120, -3.2828, -2.41,2.81,-4.39, -2.14,-3.88,.60],
+  i2:[3562,27.2094,81.9248,33.5265, 4.31,5.22,1.87, -5.87,6.86,3.07],
+  i3:[ 778,34.6398,88.3899,36.5265, 6.37,3.25,.95, -5.27,7.23,2.96],
+  i4:[ 778,43.4455,90.0031,39.3127, 8.09,1.08,-.01, -4.39,7.26,3.01],
+  m2:[2649,29.7905,88.5405,35.6442, 5.39,3.24,1.00, -5.40,6.72,2.78],
+  m3:[2649,37.4215,90.5073,38.3161, 7.05,1.38,.17, -4.69,6.72,2.84],
+  a1:[1626,21.7496,75.1864,34.9761, 3.23,5.87,2.26, -6.53,6.87,3.48],
+  a2:[1607,28.4870,80.7471,41.5854, 5.55,3.88,1.15, -5.96,7.16,3.46]
+};
+const auslauf={p:.19,i:.182,m:.20,a:.207};
+const zupfhand=[8.736,9.156,6.162,-9.927,-.133,12.925,
+  29.4,95.6,39.5, 24.4,95.25,38.4, 15.2,82.1,38.45,
+  13,55,32, 14.94,-10.71,-10.65,.797];
+function etude(aktionen){
+  const q=zupfhand.slice(),kontakte=[];
+  let impuls=0,ruhe=1;
+  const frei={i:1,m:1,a:1},beugung={i:0,m:0,a:0};
+  for(const finger of 'pima'){
+    let alt,neu;
+    for(const a of aktionen){
+      if(a.finger!==finger||!zupfziele[finger+a.nr])continue;
+      if(a.alter>=0)alt=a;
+      else{neu=a;break;}
+    }
+    if(!alt&&!neu)continue;
+    const j=finger==='p'?18:finger==='i'?6:finger==='m'?9:12;
+    const seit=alt?alt.alter:1,bis=neu?-neu.alter:1;
+    // Jede Kuppe wechselt unabhängig. Zwischen dichten Wiederholungen
+    // geht sie direkt zur nächsten Saite, in Pausen zur Ruhehaltung.
+    const a=rampe(seit/.38),b=rampe(bis/.31),summe=a+b-a*b;
+    ruhe*=rampe(Math.min(seit,bis)/.16);
+    if(finger!=='p')frei[finger]=rampe((Math.min(seit,bis)-.022)/.085);
+    function weg(ton,gewicht,fenster){
+      if(!ton||!gewicht)return;
+      const {nr,alter,kraft=.83}=ton,ziel=zupfziele[finger+nr];
+      const u=alter/fenster,f=Math.abs(u)<1?(1-u*u)**3*(1+u*u):0;
+      // Dieselbe tangentiale Geschwindigkeit beidseits der Auslösung.
+      // Der Rückweg führt über die Nachbarsaite. Nur der Daumen zieht
+      // zu den dünnen Saiten, alle anderen Finger in die Handfläche.
+      const energie=.42+.58*kraft;
+      const zug=17.5*alter*f*energie;
+      // Die Kuppe löst sich auf einem Bogen. Bis zur Rückkehr in die
+      // Ruhehaltung bleibt sie oben, statt ein zweites Mal abzutauchen.
+      const nach=alter>=0;
+      const hub=rampe(Math.abs(alter)/Math.min(nach ? .119 : .10,(seit+bis)*.83))*
+        (nach?1.05:.78)*(.65+.35*energie);
+      if(finger!=='p')beugung[finger]+=gewicht*zug;
+      for(let k=0;k<3;k++){
+        q[j+k]+=gewicht*(ziel[1+k]-zupfhand[j+k]+zug*ziel[4+k]+hub*ziel[7+k]);
+      }
+      impuls+=gewicht*hub*f;
+      if(Math.abs(alter)<=.016)kontakte.push({nr,finger});
+    }
+    weg(alt,(1-a)*b/summe,Math.min(auslauf[finger],seit+bis));
+    weg(neu,(1-b)*a/summe,Math.min(.093,seit+bis));
+  }
+  // Freie Nachbarfinger beugen sich leicht mit, besonders Mittel- und
+  // Ringfinger. Beim Anlegen an die Saite führt jeder Finger wieder allein.
+  function mitnehmen(finger,nr,j,anriss){
+    const t=zupfziele[finger+nr];
+    for(let k=0;k<3;k++)q[j+k]+=frei[finger]*anriss*t[4+k];
+  }
+  mitnehmen('i',3,6,.045*beugung.m);
+  mitnehmen('m',2,9,.06*beugung.i+.09*beugung.a);
+  mitnehmen('a',1,12,.16*beugung.m);
+  // Leichter Nachlauf des kleinen Fingers und Entlastung des Handgelenks.
+  q[15]+=.18*(q[12]-zupfhand[12]);
+  q[16]+=.42*(q[13]-zupfhand[13])+1.7*impuls;
+  q[17]+=.35*(q[14]-zupfhand[14]);
+  q[2]+=.14*ruhe*impuls/(1+.5*impuls);
+  const haut=clear(skin(q),false);
+  for(const k of kontakte){
+    const i=3*zupfziele[k.finger+k.nr][0];
+    k.x=haut[i];k.y=haut[i+1];k.z=haut[i+2];
+  }
+  haut.kontakte=kontakte;
+  return haut;
+}
 // ---- Spiel mit dem Plektrum ----
 // Der Daumenballen liegt auf der Seite des eingerollten Zeigefingers, das
 // Blatt steht quer zur Schlagrichtung. Winkel gegen die Gelenkkette bestimmt
@@ -616,7 +703,7 @@ function plektrum(k,n,seit,rest){
     spitze:[ziel[0],ziel[1],ziel[2]+hub],hub};
   return v;
 }
-window.Rechts=Object.freeze({pose,snap,zupfen,plektrum});
+window.Rechts=Object.freeze({pose,snap,zupfen,plektrum,etude});
 })();
 
 /* MIT License

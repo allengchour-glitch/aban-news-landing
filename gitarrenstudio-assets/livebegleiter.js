@@ -121,7 +121,7 @@ window.Livebegleiter=(()=>{
     if(m.ctx&&m.ctx.state!=='closed')m.ctx.close().catch(()=>{});
   }
   async function starten(einmal=false){
-    if(document.getElementById('stuecke')?.open)return;
+    if(document.getElementById('stuecke')?.open||document.getElementById('studien')?.open)return;
     if(mic||anfrage)return;
     if(pausen){trainer?.mikro('Beende zuerst den anderen Mikrofontest.');return}
     const lauf=anfrage={einmal};
@@ -234,7 +234,8 @@ window.Livebegleiter=(()=>{
     const params=new URL(location.href).searchParams;
     const stuecke=document.getElementById('stuecke');
     stuecke?.addEventListener('close',fortsetzen);
-    if(!params.has('akkord')&&!params.has('live')&&!stuecke?.open)fortsetzen();
+    document.addEventListener('close',e=>{if(e.target.id==='studien')fortsetzen()},true);
+    if(params.get('studien')!=='1'&&!params.has('akkord')&&!params.has('live')&&!stuecke?.open)fortsetzen();
   }
   if(typeof document!=='undefined'){
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bauen);else bauen();

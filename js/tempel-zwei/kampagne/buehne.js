@@ -8,7 +8,7 @@
     { boden: ["#6f5a53", "#5f4c48", "#7b645a"], wand: "#46363a", kante: "#8a5a40", tief: "#2a0c08", nebel: "#b8431c", himmel: "#ffd0b0", sonne: "#ffc08a", glut: "#ff8a3c", deko: ["dk2_rocks", "dk2_stones", "gy_urn", "gy_lantern"], saeule: "bk_column", staub: "#ff9a4c" },
     { boden: ["#66789a", "#586a8c", "#7486a8"], wand: "#3c4a70", kante: "#7fa8d8", tief: "#081430", nebel: "#3a6fc4", himmel: "#cfe0ff", sonne: "#dfeaff", glut: "#9fe0ff", deko: ["nf_crystal", "nf_crystal_large", "nf_crystal", "dk2_stones"], saeule: "cc0_pillar", staub: "#9fd4ff" },
     { boden: ["#6b6283", "#5d5575", "#776e90"], wand: "#3b3452", kante: "#7f6ba6", tief: "#120a26", nebel: "#6a3fa8", himmel: "#d6c8f5", sonne: "#cbb8ff", glut: "#c79bff", deko: ["gy_lantern", "gy_urn", "gy_obelisk", "hd_lantern"], saeule: "gy_obelisk", staub: "#c4a0ff" },
-    { boden: ["#cbb98f", "#bba97f", "#d8c79d"], wand: "#8d7750", kante: "#e8cf90", tief: "#2a1c08", nebel: "#d6963a", himmel: "#fff0d0", sonne: "#fff0c8", glut: "#ffe08a", deko: ["th_vase3", "gy_urn", "dk2_banner", "th_farn"], saeule: "cc0_pillar", staub: "#ffe6a0" }
+    { boden: ["#bfa87e", "#ae9a6f", "#c9b489"], wand: "#8d7750", kante: "#e8cf90", tief: "#2a1c08", nebel: "#cf8c33", himmel: "#fbe7bd", sonne: "#fff0c8", glut: "#ffe08a", deko: ["th_vase3", "gy_urn", "dk2_banner", "th_farn"], saeule: "cc0_pillar", staub: "#ffe6a0" }
   ];
   var BOSS = { katze: ["th_katzenstatue", 3.4], geist: ["mn_ghost", 3.2] }; /* Koloss, Wachkugel und Seraph baut waechter() im Stil der Figuren */
   /* Farbe je Schaltkanal: Schalter und Tor tragen dieselbe Farbe und dasselbe Zeichen */
@@ -188,10 +188,14 @@
         x = new T.Mesh(new T.PlaneGeometry(0.95, 0.95), zeichen((o.need || o.any)[0], farbe((o.need || o.any)[0]))); x.rotation.x = -Math.PI / 2; x.position.y = 2.0; v.blatt.add(x);
         (o.need || o.any).slice(1).forEach(function (c, n) { var y = new T.Mesh(new T.PlaneGeometry(0.45, 0.45), zeichen(c, farbe(c))); y.rotation.x = -Math.PI / 2; y.position.set(0.42 * (n % 2 ? -1 : 1), 2.01, 0.24 * (n < 2 ? 1 : -1)); v.blatt.add(y); });
       } else if (t === "bridge") { for (k = 0, v.planken = []; k < 3; k++) { m = mesh(new Box(U * 0.98, 0.18, U * 0.3), lam("#d8c89a", "#a8842c", 0.25), 0, 0, (k - 1) * U * 0.33, g); v.planken.push(m); } v.a = st.open[o.k] ? 1 : 0; }
-      else if (t === "lever" || t === "timer") {
+      else if (t === "lever" || t === "timer" || t === "duo") {
         mesh(new Cyl(0.42, 0.55, 0.75, 8), stein, 0, 0.37, 0, g); mesh(new Cyl(0.5, 0.46, 0.12, 8), gold, 0, 0.8, 0, g);
-        if (t === "lever") { v.hebel = new T.Group(); v.hebel.position.y = 0.85; g.add(v.hebel); mesh(new Cyl(0.05, 0.06, 0.85, 6), gold, 0, 0.42, 0, v.hebel); mesh(new T.SphereGeometry(0.16, 12, 8), lam(col, col, 0.8), 0, 0.88, 0, v.hebel); }
-        else { v.uhr = mesh(new T.OctahedronGeometry(0.34), lam(col, col, 0.7), 0, 1.35, 0, g); v.bogen = new T.Mesh(new T.RingGeometry(0.62, 0.78, 40, 1, 0, 6.283), glow(col, 0.95)); v.bogen.rotation.x = -Math.PI / 2; v.bogen.position.y = 1.35; g.add(v.bogen); }
+        if (t === "lever" || t === "duo") { v.hebel = new T.Group(); v.hebel.position.y = 0.85; g.add(v.hebel); mesh(new Cyl(0.05, 0.06, 0.85, 6), gold, 0, 0.42, 0, v.hebel); mesh(new T.SphereGeometry(0.16, 12, 8), lam(col, col, 0.8), 0, 0.88, 0, v.hebel); }
+        if (t === "duo") { /* Doppelhebel: zweiter, gespiegelter Hebel plus Verbindungsring – man sieht: hier braucht es zwei */
+          v.hebel2 = new T.Group(); v.hebel2.position.y = 0.85; v.hebel2.position.x = 0.34; g.add(v.hebel2); mesh(new Cyl(0.05, 0.06, 0.85, 6), gold, 0, 0.42, 0, v.hebel2); mesh(new T.SphereGeometry(0.16, 12, 8), lam(col, col, 0.8), 0, 0.88, 0, v.hebel2); v.hebel.position.x = -0.34;
+          var rg = mesh(new T.TorusGeometry(0.52, 0.045, 8, 32), lam(col, col, 0.55), 0, 0.86, 0, g); rg.rotation.x = Math.PI / 2; v.ring2 = rg;
+        }
+        else if (t === "timer") { v.uhr = mesh(new T.OctahedronGeometry(0.34), lam(col, col, 0.7), 0, 1.35, 0, g); v.bogen = new T.Mesh(new T.RingGeometry(0.62, 0.78, 40, 1, 0, 6.283), glow(col, 0.95)); v.bogen.rotation.x = -Math.PI / 2; v.bogen.position.y = 1.35; g.add(v.bogen); }
         v.sym = tafel(0.4, 0.55, false, 0.5);
       } else if (t === "gong") {
         for (k = -1; k < 2; k += 2) mesh(new Cyl(0.07, 0.09, 2, 6), stein, k * 0.68, 1, 0, g); mesh(new Box(1.65, 0.14, 0.18), gold, 0, 2, 0, g);
@@ -309,11 +313,12 @@
         case "crust": B.anim(1, "zauber", 0.7, p); fx.strom(hand, { x: p.x, y: 0.8, z: p.z }, 40, 1); setTimeout(function () { fx.dampf(p.x, 0.6, p.z, 22, 1.2); fx.funken(p.x, 0.5, p.z, 12, "#ff7a2c"); }, 190); break;
         case "seed": B.anim(1, "zauber", 0.7, p); fx.strom(hand, { x: p.x, y: 0.7, z: p.z }, 40, 1); fx.ring(p.x, 0.5, p.z, "#a6f0a0", 3, 0.8); break;
         case "altar": B.anim(i, "zauber", 0.8, p); fx.strom(hand, { x: p.x, y: 1.6, z: p.z }, 40, i); setTimeout(function () { if (i) fx.wasser(p.x, 1.5, p.z, 40, 1.4); else fx.feuer(p.x, 1.4, p.z, 46, 1.4); fx.ring(p.x, 0.1, p.z, c, 6, 0.9); fx.blitz(p.x, 2, p.z, c, 3); fx.wackeln(0.6); L.eyes.forEach(function (y) { var g = P(y.x, y.y); fx.funken(g.x, 1.8, g.z, 30, ["#ff5040", "#ffb090"]); fx.ring(g.x, 0.2, g.z, "#ff5040", 5, 0.8); }); }, 230); break;
-        case "lever": case "timer": B.anim(i, "zug", 0.5, p); fx.funken(p.x, 1.5, p.z, 12, farbe(L.objs[e.o].ch)); break;
+        case "lever": case "timer": case "duo": B.anim(i, "zug", 0.5, p); fx.funken(p.x, 1.5, p.z, 12, farbe(L.objs[e.o].ch)); break;
+        case "duos": var da2 = objs[e.o[0]].g.position, db2 = objs[e.o[1]].g.position; setTimeout(function () { fx.band({ x: da2.x, y: 1.4, z: da2.z }, { x: db2.x, y: 1.4, z: db2.z }, FEUER, WASSER, 1.6); [da2, db2].forEach(function (g) { fx.ring(g.x, 1, g.z, "#fff3c0", 9, 1.1); fx.funken(g.x, 1.4, g.z, 26, [FEUER, WASSER, "#ffe08a"]); }); fx.wackeln(0.7); }, 260); break;
         case "mirror": B.anim(i, "zug", 0.5, p); fx.funken(p.x, 1.2, p.z, 10, "#dff6ff", 0.7); break;
         case "push": fx.staub(p.x, 0, p.z, 8, 0.8); fx.wackeln(0.06); break;
         case "sink": if (stBloecke[e.b]) stBloecke[e.b].ziel = [e.x, e.y]; fx.wackeln(0.4); setTimeout(function () { var w = L.base[e.y * L.w + e.x]; if (w === "L") { fx.feuer(p.x, 0, p.z, 30, 1.4); fx.dampf(p.x, 0.2, p.z, 14); } else if (w === "W") fx.wasser(p.x, 0, p.z, 46, 1.4); else fx.staub(p.x, 0, p.z, 16, 1.2); }, 260); break;
-        case "open": case "close": k = objs[e.o]; if (k && k.o.t === "door") { fx.staub(k.g.position.x, 0, k.g.position.z, 12, 1); if (e.k === "open") fx.funken(k.g.position.x, 1.2, k.g.position.z, 10, farbe((k.o.need || k.o.any)[0]), 0.7); fx.wackeln(0.12); } break;
+        case "open": case "close": k = objs[e.o]; if (k && k.o.t === "door") { fx.staub(k.g.position.x, 0, k.g.position.z, 12, 1); if (e.k === "open") { fx.funken(k.g.position.x, 1.2, k.g.position.z, 10, farbe((k.o.need || k.o.any)[0]), 0.7); fx.ring(k.g.position.x, 0.3, k.g.position.z, farbe((k.o.need || k.o.any)[0]), 4.5, 0.8); fx.blitz(k.g.position.x, 1.6, k.g.position.z, farbe((k.o.need || k.o.any)[0]), 1.6); } fx.wackeln(e.k === "open" ? 0.3 : 0.12); } break;
         case "lit": L.objs.forEach(function (o) { if (o.t === "crystal" && o.ch === e.ch) { var g = P(o.x, o.y); fx.ring(g.x, 0.8, g.z, farbe(e.ch), 5, 0.8); fx.funken(g.x, 1, g.z, 26, [farbe(e.ch), "#fff"]); } }); break;
         case "hit": var g2 = P(e.x, e.y); fx.funken(g2.x, 1, g2.z, 26, e.why === "eye" ? ["#ff5a48", "#ffd0b0"] : ["#9fd8ff", "#c9a2ff"]); fx.staub(g2.x, 0.6, g2.z, 14, 1.1); B.anim(i, "weg", 0.6); var g3 = P(e.x1, e.y1); setTimeout(function () { fx.ring(g3.x, 0.1, g3.z, c, 2.4, 0.5); fx.spirale(g3.x, 0, g3.z, 20, 2, 0.7, c, "#fff"); }, 280); fx.wackeln(0.5); break;
         case "zurueck": B.anim(i, "weg", 0.5); break;
@@ -337,6 +342,7 @@
       else if (t === "door") { v.a += ((st.open[o.k] ? 1 : 0) - v.a) * (1 - Math.exp(-dt * 6)); v.blatt.position.y = -v.a * 2.02; v.blatt.position.x = v.a > 0.03 && v.a < 0.96 ? Math.sin(zeit * 60) * 0.02 : 0; v.blatt.visible = v.a < 0.985; }
       else if (t === "bridge") { v.a = Math.max(0, Math.min(1.6, v.a + (st.open[o.k] ? dt : -dt) * 2.6)); v.planken.forEach(function (m, n) { var p = sm(v.a - n * 0.15 - ((o.x + o.y) % 3) * 0.08); m.position.y = -0.09 - (1 - p) * 4; m.visible = p > 0.01; m.rotation.z = (1 - p) * 1.4; }); if (st.filled[o.y * L.w + o.x]) v.planken.forEach(function (m) { m.visible = true; m.position.y = -0.09; }); }
       else if (t === "lever") { v.a += ((st.on[o.ch] ? 1 : 0) - v.a) * f; v.hebel.rotation.z = 0.7 - v.a * 1.4; }
+      else if (t === "duo") { var ziel = st.on[o.ch] ? 1 : st.duo[o.k] > 0 ? 0.55 : 0; v.a += (ziel - v.a) * f; v.hebel.rotation.z = 0.7 - v.a * 1.4; v.hebel2.rotation.z = -(0.7 - v.a * 1.4); if (v.ring2) v.ring2.material.emissiveIntensity = 0.55 + v.a * 1.3 + (st.duo[o.k] > 0 && !st.on[o.ch] ? Math.sin(zeit * 10) * 0.35 : 0); }
       else if (t === "timer") { z = Math.max(0, st.timer[o.ch] || 0) / o.s; v.uhr.rotation.y += dt * (z > 0 ? 9 : 1.2); v.uhr.scale.setScalar(1 + (z > 0 ? Math.sin(zeit * (22 - z * 12)) * 0.14 : 0)); v.bogen.visible = z > 0; if (z > 0) v.bogen.geometry.setDrawRange(0, Math.ceil(z * 40) * 6); }
       else if (t === "gong") { v.z = Math.max(0, v.z - dt * 0.5); v.gong.rotation.x = Math.sin(zeit * 13) * v.z * 0.5; v.top.material.emissiveIntensity = st.on[o.ch] ? 0.6 : 0.1 + v.z * 0.8; }
       else if (t === "kessel") { z = st.heat[o.k] || [0, 0]; an = st.on[o.ch]; v.top.material.emissiveIntensity = an ? 0.5 : z[0] > 0 ? 0.5 + Math.sin(zeit * 9) * 0.15 : 0; v.nass.visible = an || z[1] > 0; if (Math.random() < dt * 22) { if (an || z[0] > 0) fx.feuer(g.position.x, 0, g.position.z, 1, 0.8); if (an) fx.dampf(g.position.x, 1, g.position.z, 1, 0.8); } }
@@ -370,7 +376,7 @@
           var u = sm((K.t - 0.35) / 1.3), wi = K.w0 + i * Math.PI + (ruhig ? 0 : u * u * K.t * 2.1), ra = K.r0 + (1.25 - K.r0) * u; h.x = K.mitte.x + Math.cos(wi) * ra; h.z = K.mitte.z + Math.sin(wi) * ra; h.hoch = u * (2.5 + Math.sin(zeit * 1.7) * 0.25); h.sp = 0;
           if (u > 0.05 && !ruhig) for (var q = 0; q < 2; q++) fx.t(h.x, h.hoch + fx.r(0.2, 1.2), h.z, 0, -0.6, 0, 1.1, fx.r(0.4, 0.8), q ? "#fff6d0" : i ? WASSER : FEUER, i && q ? 2 : 0, 0, true, 0.05);
         } else h.hoch = 0;
-        h.g.userData.flug = !!s.fly; pose(i, dt); h.y += h.hoch; h.g.position.set(h.x, h.y, h.z); h.g.rotation.y = h.ry; h.g.visible = auf >= 1 || B.auftritt > 1.4; h.l.position.set(h.x, h.y + 1.7, h.z + 0.4); h.l.intensity = 0.5 + Math.sin(zeit * (i ? 3 : 11)) * 0.06; h.ring.position.set(h.x, 0.07, h.z); h.ring.visible = i === B.aktiv && K.mode === "spiel" && h.g.visible; h.ring.material.opacity = 0.55 + Math.sin(zeit * 4) * 0.2;
+        h.g.userData.flug = !!s.fly; pose(i, dt); h.y += h.hoch; h.g.position.set(h.x, h.y, h.z); h.g.rotation.y = h.ry; h.g.visible = auf >= 1 || B.auftritt > 1.4; h.l.position.set(h.x, h.y + 1.7, h.z + 0.4); h.l.intensity = 0.5 + Math.sin(zeit * (i ? 3 : 11)) * 0.06; h.ring.position.set(h.x, 0.07, h.z); h.ring.visible = K.mode === "spiel" && h.g.visible; h.ring.material.opacity = i === B.aktiv ? 0.55 + Math.sin(zeit * 4) * 0.2 : 0.3; h.ring.scale.setScalar(i === B.aktiv ? 1 : 0.82);
       });
       /* Nähe verbindet: Funken kreisen zwischen den beiden */
       var a = held[0], b = held[1], nah = Math.hypot(a.x - b.x, a.z - b.z); if (nah < 2.9 && Math.random() < dt * 14 && !ruhig) { var w = zeit * 5; for (var s2 = 0; s2 < 2; s2++) fx.t((a.x + b.x) / 2 + Math.cos(w + s2 * 3.14) * 1.35, 0.5 + Math.sin(w * 1.3 + s2 * 2) * 0.4 + 0.4, (a.z + b.z) / 2 + Math.sin(w + s2 * 3.14) * 1.35, 0, 0.25, 0, 0.8, 0.32, s2 ? WASSER : FEUER, 0, 0, true); }

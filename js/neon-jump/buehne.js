@@ -199,6 +199,7 @@
         case "ende": d.stoss(-4); E.ende(x, y, RF[B.nr]); d.ueberschlag(1, 0.5); if (h) h.neuSalto = 1; break;
         case "impuls": E.impuls(x, y); B.beben(0.55); if (!ruhig) lupe(0.35, 0.28); E.blitz("#fff2b0", 0.28); G.u.riss.value = 0.8; break;
         case "bosstreffer": if (chef) { chef.treffer = 1; chef.starr = 1; chef.schreien(0.9); chef.rueck = 8; E.einschlag(chef.x + 2, chef.y + 4, chef.farbe); E.einschlag(chef.x - 0.5, chef.y + 1.5, "#ffffff"); B.beben(0.9); steh(0.07); lupe(0.4, 0.5); } break;
+        case "wut": if (chef) { chef.treffer = 1; chef.starr = 1; chef.schreien(1.6); E.einschlag(chef.x + 1, chef.y + 3, chef.farbe); E.blitz("#ff5a3c", 0.5); B.beben(0.85); steh(0.06); lupe(0.45, 0.4); } break;
         case "bosstot": if (chef) { chef.treffer = 1; chef.starr = 1; chef.stirbt = 0.001; chef.schreien(2.2); B.beben(1); steh(0.12); lupe(0.25, 1.1); E.blitz("#ffffff", 0.9); B.portal.offen = 1; } break;
         case "gegner": o = liste.g[e.o]; if (o) o.weg = 1; E.gegner(x, y, e.w); B.beben(e.w === "hopp" ? 0.28 : 0.4); if (!ruhig) steh(e.w === "hopp" ? 0.045 : 0.06); if (e.w === "hopp") { d.stoss(-5); d.ueberschlag(1, 0.4); if (h) h.neuSalto = 1; } break;
         case "gegnerda": o = liste.g[e.o]; if (o) { o.weg = 0; o.k = 0; } break;

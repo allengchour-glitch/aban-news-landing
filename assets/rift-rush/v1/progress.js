@@ -22,7 +22,7 @@ const Progress=(()=>{
     ['heroes',6,80,'Wandelgeist','Siege mit 6 Helden.','orbit'],
     ['clears',1,100,'Legende','Schaffe die Arcade-Leiter.','trophy'],
     ['wins',25,150,'Siegesrausch','Gewinne 25 Kämpfe.','swords'],
-    ['heroes',36,360,'Meister der 36','Siege mit allen 36 Helden.','trophy']
+    ['heroes',roster.length,360,'Meister der '+roster.length,'Siege mit allen '+roster.length+' Helden.','trophy']
   ];
   const format=new Intl.NumberFormat('de-DE').format;
   function rank(stats){
@@ -31,7 +31,7 @@ const Progress=(()=>{
     for(const [key,points] of rewards){
       const n=stats?.[key];
       let amount=Number.isSafeInteger(n)&&n>0?Math.min(n,1e12):0;
-      if(key==='heroes')amount=Array.isArray(n)?Math.min(36,new Set(n).size):0;
+      if(key==='heroes')amount=Array.isArray(n)?Math.min(roster.length,new Set(n).size):0;
       if(key==='arcade')amount=Math.min(amount,5);
       counts[key]=amount;
       xp+=points*amount

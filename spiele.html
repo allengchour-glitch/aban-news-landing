@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script defer src="/js/arcade-net.js?v=2"></script>
-<script defer src="/js/arcade-check.js?v=1"></script>
+<script defer src="/js/arcade-check.js?v=2"></script>
 <title>Spiele online mit Freunden oder allein | aban Arcade</title>
 <meta name="description" content="Kostenlose Browserspiele: allein oder online zusammen, jeder am eigenen Gerät. Profil wählen, sehen wer online ist, einladen und losspielen.">
 <link rel="canonical" href="https://abannews.com/spiele.html">
@@ -28,11 +28,12 @@
 {"@context":"https://schema.org","@type":"CollectionPage","name":"aban Arcade","url":"https://abannews.com/spiele.html","inLanguage":"de","about":"Kostenlose Browser-Spiele","publisher":{"@type":"Organization","name":"aban news"}}
 </script>
 <script>try{if(!JSON.parse(localStorage.getItem("abanProfile")||"{}").aktiv)document.documentElement.classList.add("anmelden")}catch(e){}</script>
-<link rel="stylesheet" href="/assets/arcade/hub.css?v=1">
+<link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=3"></script>
-<script defer src="/js/arcade-team.js?v=3"></script>
-<script defer src="/js/arcade-hub.js?v=1"></script>
+<script defer src="/js/arcade-presence.js?v=6"></script>
+<script defer src="/js/arcade-team.js?v=4"></script>
+<script defer src="/js/arcade-hub.js?v=4"></script>
+<script defer src="/js/arcade-chat.js?v=1"></script>
 </head>
 <body data-menue="eigen">
 <div class="wrap">
@@ -41,25 +42,38 @@
     <button type="button" id="ich" aria-label="Mein Profil"></button>
   </header>
 
-  <section id="online" aria-labelledby="onlineTitel">
-    <div class="zeile"><h2 id="onlineTitel">Jetzt online</h2><span id="zahl" role="status"></span></div>
+  <nav class="treff" aria-label="Arcade-Menü">
+    <button id="treff" aria-expanded="false" aria-controls="online"><i></i><span id="zahl" role="status">Lobby</span><span id="aktiv"></span></button>
+    <button id="posten">＋ Mitspieler suchen</button>
+  </nav>
+  <section id="online" hidden aria-labelledby="onlineTitel">
+    <div class="zeile"><h2 id="onlineTitel">Jetzt online</h2><button id="aktuell" type="button">Aktualisieren ↻</button></div>
+    <input class="feld" id="personen" type="search" autocomplete="off" aria-label="Mitspieler oder Spiel suchen" placeholder="Spielname oder Spiel suchen">
+    <p id="meldung" role="status"></p>
+    <div id="brett"></div>
     <p id="leer"></p>
     <ul id="leute" hidden></ul>
     <button type="button" id="geh" class="knopf blau" hidden>Online gehen</button>
-    <div id="team" class="team" data-stand="allein">
-      <div class="team-text"><p>Schick einen Link. Danach seid ihr in jedem Spiel zusammen.</p></div>
-      <div class="team-knoepfe"><button type="button" class="haupt">Zu zweit spielen</button></div>
-    </div>
   </section>
+  <div id="team" class="team" data-stand="allein">
+    <div class="team-text"><p>Link teilen und gemeinsam das Spiel wechseln.</p></div>
+    <div class="team-knoepfe"><button type="button" class="haupt">Zu zweit spielen</button></div>
+  </div>
 
   <div id="contBar" hidden><a id="contLink" class="knopf" href="/spiele.html"><span>Weiter mit <b id="contName"></b></span></a></div>
 
+  <div class="finder" role="search">
+    <svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="finden" type="search" autocomplete="off" placeholder="Spiel oder Genre suchen" aria-label="Spiel oder Genre suchen">
+    <button id="lieblinge" aria-pressed="false" aria-label="Nur Favoriten anzeigen">★ <span>0</span></button>
+  </div>
   <nav class="auswahl" aria-label="Spiele auswählen">
     <a href="/spiele.html" data-g="">Alle Spiele</a>
     <a href="?spiele=online" data-g="online">Online</a>
     <a href="?spieler=4" data-g="vier">Zu viert</a>
     <a href="?spiele=allein" data-g="allein">Allein</a>
   </nav>
+  <div id="treffer" hidden><span role="status"></span><button id="reset">Alles anzeigen</button></div>
   <main class="library">
     <article class="spiel breit" data-spiel="wacht" data-vier data-allein>
       <a class="bild" href="/nexus-wacht.html" tabindex="-1" aria-hidden="true"><img src="/assets/nexus-wacht/titel.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>

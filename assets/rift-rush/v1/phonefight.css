@@ -265,8 +265,6 @@
 @media (orientation:portrait){
   #battle:not(.shared):has(#touch.joystick:not([hidden])){
     --key:min(96px,20vmin,max(48px,var(--view-h) * .135),(var(--view-w) - 2 * var(--rim) - 5 * var(--gap)) / 4);
-    --top:calc(var(--safe-t) + 58px + min(.48 * var(--slack),max(0px,var(--slack) + var(--rim) - 56px)));
-    --deck:calc(var(--safe-b) + var(--rim) + min(8dvh,max(0px,.52 * var(--slack) + var(--rim) - 56px)));
   }
 }
 @media (orientation:landscape) and (min-width:540px) and (aspect-ratio < 2/1){
@@ -282,4 +280,32 @@
   #battle:not(.shared) #touch.joystick:not([hidden]) button[data-touch=guard]{
     align-self:center;flex-direction:column;gap:.25em;height:calc(var(--key) * 1.33);
   }
+}
+
+/* Die Kamera nutzt die freie Höhe. Platz für Lebensleisten und Daumen reservieren. */
+@media (orientation:portrait){
+  #battle:not(.shared):has(#touch:not([hidden])){
+    --room:calc(var(--view-h) - 58px - var(--pad-h) - var(--rim));
+    --stats:clamp(6px,var(--room) - var(--view-w) * .5625,58px);
+    --arena-h:min(var(--view-w) * 1.14,var(--room) - var(--stats));
+    --free:calc(var(--room) - var(--arena-h) - var(--stats));
+    --top:calc(var(--safe-t) + 58px + var(--free) * .4);
+    --deck:calc(var(--safe-b) + var(--rim) + var(--free) * .6);
+  }
+  #battle:not(.shared):has(#touch:not([hidden])) #world{
+    width:min(var(--view-w),var(--arena-h) * 16 / 9);
+    aspect-ratio:auto;
+  }
+  #battle:not(.shared):has(#touch:not([hidden]))::after{content:none}
+  #battle:not(.shared):not([data-status]):has(#touch:not([hidden]))::before{top:calc(var(--top) - 40px)}
+  #battle:not(.shared):has(#touch:not([hidden])) #fps{top:calc(var(--top) - 40px)}
+}
+
+/* Bei zwölf Tasten liegen Rechts und Block unterhalb der Arena. */
+@media (orientation:landscape) and (aspect-ratio > 2/1){
+  #battle:not(.shared):has(#touch:not(.simple):not([hidden])){
+    --arena-h:min((var(--view-w) - 4 * var(--step) - 2 * var(--rim)) * .5625,var(--view-h) - var(--step) - var(--rim));
+  }
+  #battle:not(.shared) #touch:not(.simple):not([hidden]) [data-touch=right],
+  #battle:not(.shared) #touch:not(.simple):not([hidden]) [data-touch=left]{bottom:0}
 }
