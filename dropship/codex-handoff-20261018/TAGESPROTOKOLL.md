@@ -5833,3 +5833,21 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade und SOCIAL_WACHSTUM_1212 | Drive, Modell 1, Referenz und Suno A geprüft. Drei Schnittkontrollen mit Ringversatz ergänzt. Vier Breiten, 28 Ausschnittprüfungen und sechs Kanalziele getestet. | Drehkarte, keine MP4. Originale, Rechte und Abnahme fehlen. Einen Einstieg frühestens 72 Stunden nach Veröffentlichung auswerten. Tagesberichte aus R516 nicht wiederholt. |
 
 [LUXESTYLE_R518_20261222_ABEND]
+
+## 26.12.2026
+
+### 08.23 Uhr Zürich · R519 · Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| ADS-KAUFWEG | Meta-ID mit Ausnahme in §2 und Quelltext verglichen. [Pausenentwurf](https://app.hypd.ai/change-history?account=act_1009159934884793) für 120255225207170202 erstellt und einzeln zurückgelesen. | ACTIVE → PAUSED nur validiert, keine Warnungen. Noch aktiv. Ablauf 27.12. 08.20.52 Zürich. Ausnahme nur für archivierte 120255182798900202. Meta CHF 48.12/Tag, Google CHF 5/Tag. Geprüfte Budgets CHF 23.12 über CHF 30. Kosten getrennt. Keine Anwendung, kein Budgetwechsel. |
+| Kaufweg mobil | Zwei Vorschauen der Meta-Anzeige 120255223714130202 ohne Klick geprüft. Shopify-Lampe 15450836566401, Variante 55889781162369 mit Bild, Preis und Formular-ID in DE/FR mit Wechsel zur Krone geprüft. | «Jetzt kaufen» führt in beiden Vorschauen zu Messenger. Quadratisch CHF 21.90, Krone CHF 18.90. Zwei von 18 Optionen. rueckhol-0907. Keine Ausspielung oder Zieländerung. |
+| SEO-KAUFWEG | [Band Rosa](https://luxestyle.ch/fr/products/silikon-widerstandsband-331392?variant=67801504711047) 15524698358145, 67801504711047 und vier Farben in zehn mobilen Zuständen geprüft. 17 fehlende FR-Texte lokal mit beiden Liquid-Blöcken getestet. Kinderuhr 15524887167361 in acht Zuständen geprüft. | Ein Band-Ziel unverändert, CHF 26.90. DE-Details ca. 178 g, Inventar 198 g. Tatsächliches Gewicht offen. Uhr DE und FR inzwischen 180 g, alten R517-Ersatz aussetzen. Keine Live-Änderung. |
+| MERCHANT-CH | Hypd 5797470070 und Google Ads getrennt geprüft. Search Console CH und Windsor TikTok Ads versucht. | 10/10 kostenlose CH-Zeilen zugelassen, nicht für die Zielvarianten belegt. Eierkocher FR jetzt französisch in Shopping. GSC ohne gewählte Property, Wochenvergleich unbekannt. TikTok-Tarifsperre. |
+| VORLAUF und SOCIAL_WACHSTUM_1212 | [Übergabe mit UUIDs](https://github.com/allengchour-glitch/aban-news-landing/blob/b7272ddf84a8a42fcabe948eda96237570ff2da7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md) gespeichert und geprüft. 96 interne Fenster mit R518 verglichen, drei Medien und Sperrtags geprüft. Zwei Lücken in der TikTok-Prüfung lokal reproduziert und 23 Fälle getestet. | Metricool verlangt Anmeldung. 26.12.–02.01. alle sechs Live-Kanäle und Kennzahlen offen. Interne Karussells 01./02.01. 21.15 offen, Threads ohne Zeile. R518-Zuordnung 68/107. 26.12. 08.05 Yoga und 10.05 Rollkragen mit rueckhol-0907. Keine Terminänderung. |
+| FOTOTASSE-CH | Zusätzliche Theme-Fassung lx1 mit Produktskript und vier lokalen Formularfällen DE/FR für 325 und 444 ml geprüft. | Version abweichend, Zuordnung 1320/4830 in allen vier Proben korrekt. Originalabgleich, Kosten mit CH-Versand, Steuern und Kaufmessung offen. CHF 21 nur Szenario. Kein Start. |
+| LX1059 und Wächter | Shopify, Fortura, Mailverläufe und letzte Jobs geprüft. | UNFULFILLED, kein Versandbeleg. Nachfrage vom 24.12. bereits vorhanden. Fortura zuletzt Login 400, zwei neue Anmeldehinweise. Printful wieder erfolgreich. Keine neue UID-Antwort belegt. Nichts versendet. Beendete Kaufwache nicht abgefragt. |
+| Zugänge und DNS | Shopify 94368563585 bestätigt, Klaviyo und CJ-EU DE 67801504711047 geprüft, vier DNS-Werte öffentlich gelesen. | Klaviyo verlangt Anmeldung, CJ-Lesezugang fehlt. Flow- und Frachtwerte unbekannt. DNS 4/4 stimmen. |
+| Cascade | Drive, Produkt und Musik geprüft. WAV der Drehkarte mit R498 bytegenau wiederhergestellt. Vier Einblendungen und drei Schnittpaare lokal prüfbar gemacht. | Nur Drehkarte. Originale A/B/C, Rechte und Abnahme fehlen. Einstieg ab 72 h nach bestätigter Publikation messen. |
+
+[LUXESTYLE_R519_20261226_MORGEN]
