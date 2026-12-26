@@ -175,7 +175,7 @@ abschnitt("CSS/HTML-Abgleich");
   ok(css.indexOf(".name") >= 0, "Namensschild-Klasse .name in stil.css vorhanden");
   var html = fs.readFileSync(path.join(__dirname, "..", "..", "tempel-kampagne.html"), "utf8");
   ["name0", "name1", "bFluch", "fluchSub"].forEach(function (id) { ok(html.indexOf('id="' + id + '"') >= 0, "HTML enthält #" + id); });
-  ok(html.indexOf("kern.js?v=3") >= 0 && html.indexOf("level.js?v=2") >= 0 && html.indexOf("buehne.js?v=6") >= 0 && html.indexOf("spiel.js?v=6") >= 0 && html.indexOf("stil.css?v=4") >= 0, "HTML trägt die v2-Cache-Versionen");
+  ok(html.indexOf("kern.js?v=3") >= 0 && html.indexOf("level.js?v=3") >= 0 && html.indexOf("wege.js?v=3") >= 0 && html.indexOf("buehne.js?v=6") >= 0 && html.indexOf("spiel.js?v=6") >= 0 && html.indexOf("stil.css?v=4") >= 0, "HTML trägt die v2-Cache-Versionen");
   var spiel = fs.readFileSync(path.join(BASIS, "spiel.js"), "utf8");
   ok(spiel.indexOf("setFenster") >= 0 && spiel.indexOf("fluchKopie") >= 0, "spiel.js verdrahtet den Fluch (setFenster + fluchKopie)");
   ok(spiel.indexOf('"duo"') >= 0 || spiel.indexOf("duo:") >= 0, "spiel.js kennt die Duo-Aktion (Tastenbeschriftung)");

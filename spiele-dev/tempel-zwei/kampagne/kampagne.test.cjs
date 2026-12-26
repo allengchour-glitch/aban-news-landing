@@ -5,10 +5,10 @@ if (process.argv[2]) { /* ein Level in eigenem Prozess */
   const L = K.parse(K.spiegeln(D.level.find((l) => l.id === id))), s = solve(L); assert(!s.fail, id + " gespiegelt: " + s.fail); const b = bot(L, s.steps); assert(b.won && !b.hits, id + " gespiegelt nicht spielbar"); process.exit(0);
 }
 let n = 0; const ok = (b, t) => { n++; if (!b) { console.error("ROT", t); process.exitCode = 1; } };
-ok(D.level.length === 25 && D.welten.length === 5, "25 Level in 5 Welten");
+ok(D.level.length === 27 && D.welten.length === 5, "27 Level in 5 Welten");
 D.level.forEach((d, i) => {
-  const L = K.parse(d); ok(d.id === (i / 5 + 1 | 0) + "-" + (i % 5 + 1), d.id + " Nummer"); ok(L.shards.length === 3, d.id + " drei Splitter"); ok(!!d.boss === (i % 5 === 4), d.id + " Wächter nur am Ende"); ok(L.objs.filter((o) => o.t === "exit").length === 2, d.id + " zwei Ausgänge");
-  ok(d.talk.every((t) => /^(Ember|Aqua)\|.+/.test(t)) && !/ß/.test(JSON.stringify(d)), d.id + " Texte"); const m = W[d.id].m; ok(["zeit", "heil", "schub", "aktion"].includes(m.k) && (m.k === "heil" || m.v > 0), d.id + " Mission"); if (m.k === "zeit") ok(m.v >= W[d.id].bot * 1.8, d.id + " Zeit grosszügig");
+  const L = K.parse(d); ok(d.id === Math.min(5, (i / 5 + 1 | 0)) + "-" + (i >= 20 ? i - 19 : i % 5 + 1), d.id + " Nummer"); ok(L.shards.length === 3, d.id + " drei Splitter"); ok(!!d.boss === (i % 5 === 4), d.id + " Wächter nur am Ende"); ok(L.objs.filter((o) => o.t === "exit").length === 2, d.id + " zwei Ausgänge");
+  ok(d.talk.every((t) => /^(Ember|Aqua)\|.+/.test(t)) && !/ß/.test(JSON.stringify(d)), d.id + " Texte"); const m = d.dritte || W[d.id].m; ok(["zeit", "heil", "schub", "aktion"].includes(m.k) && (m.k === "heil" || m.v > 0), d.id + " Mission"); if (m.k === "zeit") ok(m.v >= W[d.id].bot * 1.8, d.id + " Zeit grosszügig");
   /* ohne Partner geht es nie: eine Figur allein erreicht mit stehender anderer keinen Sieg */ const st = K.create(L); ok(!st.won, d.id + " beginnt offen");
 });
 /* Regeln */
