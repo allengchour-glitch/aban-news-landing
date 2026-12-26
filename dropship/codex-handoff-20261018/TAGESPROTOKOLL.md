@@ -5864,3 +5864,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Versand und Mail | #1059 mit Fortura und BFS sowie neue Hinweise auf doppelte Rückgewinnung geprüft. | Shopify UNFULFILLED, Versand und neue UID-Antwort nicht belegt. Klaviyo verlangt Anmeldung. Keine doppelte Zustellung belegt, kein Versand oder Flow-Eingriff. |
 
 [LUXESTYLE_R520_20261226_MANUELL]
+
+### 12.42 Uhr Zürich · R521 · Verbindungstest auf Inhaberhinweis
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| WoopSocial | Projekt geöffnet und fünf verbundene LuxeStyle-Konten geprüft. Warteschlange, Entwürfe, Historie, Mediathek und 16 Pinterest-Boards abgerufen. Shopify 94368563585, luxestyle.ch, CHF und Zürich erneut bestätigt. | Instagram, TikTok und Threads luxestyle.ch, Facebook LuxeStyle CH mit passender Seiten-ID, Pinterest luxestyleCH. YouTube fehlt. Keine Beiträge oder Medien im Projekt zurückgegeben. Die frühere Board-ID gehört zu Herrenmode. |
+| VORLAUF | Den internen Plan, die Übergabe an Muse und die Halteliste auf main verglichen. | An sechs angekündigten Terminen nennt der Plan andere Produkte. Drei Muse-Entwürfe auf der Halteliste belassen. Metricool lux weiter UNAUTHORIZED. Keine Migration, keine Veröffentlichung und keine Änderung an den Aufgaben. |
+
+[LUXESTYLE_R521_20261226_WOOP]
