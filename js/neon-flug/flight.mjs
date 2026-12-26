@@ -1,9 +1,10 @@
+import { sectors } from "./fleet.mjs?v=4d8b2dca8f4b";
 import {
   frameTime,
   PresentationClock,
   predictPilot,
   SnapshotGate,
-} from "./timing.mjs?v=e9babc73b0aa";
+} from "./timing.mjs?v=96851205e8ca";
 import {
   ROLES,
   MODULES,
@@ -31,9 +32,9 @@ import {
   validSnapshot,
   routeCache,
   eventX,
-} from "./core.mjs?v=52234ce1467d";
-import { FlightView } from "./hybrid-view.mjs?v=c636042e8dc8";
-import { FlightAudio } from "./audio.mjs?v=e7c7cfafc0e9";
+} from "./core.mjs?v=fa2f351e1ba1";
+import { FlightView } from "./hybrid-view.mjs?v=28703f2a4176";
+import { FlightAudio } from "./audio.mjs?v=e11b53cd2090";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search),
   isStation = parent !== window && params.get("station") === "1";
@@ -1069,13 +1070,21 @@ function phaseUI() {
     $("chapterLabel").textContent =
       `KAPITEL 0${state.level + 1} / 03${training ? " · SOLO" : ""}`;
     $("chapterName").textContent =
-      l.name.toLowerCase().replace(/^./, (c) => c.toUpperCase()) + ".";
+      (state.mode === "assault"
+        ? sectors[state.level]
+        : l.name.toLowerCase().replace(/^./, (c) => c.toUpperCase())) + ".";
     $("chapterSubtitle").textContent =
       state.mode === "shoot"
         ? "60 Sekunden überleben. Drohnen mit F oder FEUER treffen (zwei Treffer). Wärme im Blick behalten. Ringe und Rettung bleiben aktiv."
         : state.mode === "assault"
-          ? "Ziele auf die roten Jäger. Deine Kanonen feuern automatisch. Mit Dash kannst du sogar Kreuzer rammen."
+          ? "Haltet die Jäger im Visier für automatisches Feuer. Beim Anflug auf den Reaktor in die Mitte ziehen oder ihn mit Dash rammen."
           : l.subtitle;
+    if (state.mode === "assault")
+      $("chapterLabel").textContent =
+        "ORBITALFLUG · 0" +
+        (state.level + 1) +
+        " / 03" +
+        (training ? " · SOLO" : "");
     if (state.mode === "shoot") {
       $("chapterLabel").textContent =
         "NEON-SCHIESSEN" + (training ? " · SOLO" : "");
@@ -1182,6 +1191,23 @@ function phaseUI() {
       $("resultTitle").textContent = "Drohnenflug geschafft.";
       $("resultDescription").textContent =
         "60 Sekunden gemeinsam überlebt. Zwei Treffer je Drohne; Abschüsse geben zusätzliche Flug-XP.";
+    }
+    if (state.mode === "assault" && !fail) {
+      const core = eventsFor(state).find((e) => e.core);
+      const cleared = state.destroyed.includes(core.id);
+      $("resultTag").textContent =
+        sectors[state.level].toUpperCase() +
+        " · " +
+        (cleared ? "REAKTOR ZERSTÖRT" : "REAKTOR PASSIERT");
+      $("resultTitle").textContent = win
+        ? "Blockade durchbrochen."
+        : "Sektor gesichert.";
+      $("resultDescription").textContent = cleared
+        ? "Volltreffer im Reaktorschacht. 1.500 Punkte für die Staffel."
+        : "Ihr seid entkommen. Haltet beim nächsten Anflug die Mitte für den Reaktorbonus.";
+      if (!win)
+        $("nextBtn").textContent =
+          "Weiter nach " + sectors[state.level + 1] + " →";
     }
     show("resultScreen");
     audio.effect(fail ? "hit" : "win");
@@ -1415,7 +1441,7 @@ function hud(dt) {
   $("hudChapter").textContent =
     state.mode === "shoot"
       ? "NEON-SCHIESSEN · " + state.kills + " DROHNEN"
-      : `0${state.level + 1} / ${LEVELS[state.level].name}`;
+      : `0${state.level + 1} / ${state.mode === "assault" ? sectors[state.level].toUpperCase() : LEVELS[state.level].name}`;
   const progress = Math.min(100, (state.t / duration(state)) * 100);
   $("distance").textContent =
     String(Math.floor(progress)).padStart(2, "0") + "%";
@@ -1436,7 +1462,9 @@ function hud(dt) {
   $("heatValue").textContent =
     state.mode === "assault"
       ? boss
-        ? "KREUZER · " + (boss.hp - (state.droneHits[boss.id] || 0)) + " HP"
+        ? (boss.core ? "REAKTOR · " : "KREUZER · ") +
+          (boss.hp - (state.droneHits[boss.id] || 0)) +
+          " HP"
         : "ABSCHÜSSE " + state.kills
       : p.overheated
         ? "ÜBERHITZT · ABKÜHLEN"
@@ -1512,6 +1540,14 @@ function hud(dt) {
     );
   if (danger && $("beamWarning").hidden) audio.effect("warning");
   $("beamWarning").hidden = !danger;
+  if (
+    state.mode === "assault" &&
+    duration(state) - state.t < 10 &&
+    duration(state) - state.t > 5 &&
+    !danger
+  ) {
+    notice("REAKTOR · IN DIE MITTE");
+  }
   if (trainingGuide && state.t > 1) {
     trainingGuide = false;
     if (state.mode === "assault") notice("ZIEL HALTEN · AUTOFEUER");
@@ -1731,7 +1767,7 @@ if (params.get("debug") === "1")
       sendSnapshot();
     },
     hit: async (i) => {
-      const { hit } = await import("./core.mjs?v=52234ce1467d");
+      const { hit } = await import("./core.mjs?v=fa2f351e1ba1");
       state.players[i].inv = 0;
       hit(state, i);
       sendSnapshot();

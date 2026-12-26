@@ -1,5 +1,6 @@
-import { FastFlightView } from "./fast-view.mjs?v=0dd02fc81152";
-import { FlightView as WebGLFlightView } from "./view.mjs?v=1f8c119e278f";
+import { fleet } from "./fleet.mjs?v=4d8b2dca8f4b";
+import { FastFlightView } from "./fast-view.mjs?v=e6c165c79795";
+import { FlightView as WebGLFlightView } from "./view.mjs?v=290514cfff9f";
 export class FlightView {
   constructor(container) {
     this.container = container;
@@ -38,6 +39,21 @@ export class FlightView {
   }
   update(...args) {
     this.active.reduced = this.reduced;
+    const [state, local] = args;
+    const space =
+      this.active === this.high &&
+      state?.mode === "assault" &&
+      state.phase !== "briefing";
+    const v = this.fast;
+    v.canvas.hidden = this.active !== v && !space;
+    if (space) {
+      v.reduced = this.reduced;
+      v.w = innerWidth;
+      v.h = innerHeight;
+      v.ctx.setTransform(v.ratio, 0, 0, v.ratio, 0, 0);
+      v.cameraX = state.players[local]?.x * 0.12 || 0;
+      fleet(v, state);
+    }
     this.active.update(...args);
   }
   burst(...args) {

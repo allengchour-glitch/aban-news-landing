@@ -4,7 +4,7 @@ import {
   TRAIL_LIMIT,
   cameraOffset,
 } from "./motion.mjs";
-import { AdaptiveScale } from "./timing.mjs?v=e9babc73b0aa";
+import { AdaptiveScale } from "./timing.mjs?v=96851205e8ca";
 import {
   LEVELS,
   eventsFor,
@@ -13,7 +13,7 @@ import {
   clamp,
   LANE_WIDTH,
   MAX_SHOTS,
-} from "./core.mjs?v=52234ce1467d";
+} from "./core.mjs?v=fa2f351e1ba1";
 const T = window.THREE;
 function mesh(g, m, x = 0, y = 0, z = 0) {
   const a = new T.Mesh(g, m);
@@ -255,7 +255,7 @@ export class FlightView {
     this.renderer = new T.WebGLRenderer({
       antialias: true,
       powerPreference: "high-performance",
-      alpha: false,
+      alpha: true,
     });
     this.renderer.outputEncoding = T.sRGBEncoding;
     this.renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -460,6 +460,7 @@ export class FlightView {
         mesh(new T.BoxGeometry(3, 25, 4), stone, side * 23, 2, -285),
       );
     this.scene.add(this.arch);
+    this.landscape = this.scene.children.filter((obj) => !obj.isLight);
     this.ships = [ship(0x80e9e3, this.tex), ship(0xffab69, this.tex)];
     for (const a of this.ships) this.scene.add(a);
     const linkGeo = new T.BufferGeometry();
@@ -675,6 +676,21 @@ export class FlightView {
           q.rotation.z = (j * Math.PI) / 2;
           g.add(q);
         }
+      } else if (e.core) {
+        g.add(mesh(new T.SphereGeometry(2.4, 18, 12), this.warnMat));
+        g.add(mesh(new T.TorusGeometry(3.4, 0.45, 6, 32), this.hazardMat));
+        for (let i = 0; i < 12; i++) {
+          const a = (i * Math.PI) / 6;
+          const fin = mesh(
+            new T.BoxGeometry(2.5, 1.6, 1.3),
+            this.warnMat,
+            4.6 * Math.cos(a),
+            4.6 * Math.sin(a),
+            0,
+          );
+          fin.rotation.z = a;
+          g.add(fin);
+        }
       } else if (e.type === "drone") {
         const hull = mesh(new T.OctahedronGeometry(1.5, 0), this.warnMat);
         hull.scale.y = 0.65;
@@ -785,6 +801,8 @@ export class FlightView {
     const playing =
       s &&
       ["playing", "paused", "result", "failed", "victory"].includes(s.phase);
+    const space = playing && s.mode === "assault";
+    for (const part of this.landscape) part.visible = !space;
     const tm = playing ? s.t : this.clock * 0.12;
     this.travel = tm * 22;
     this.skyUniforms.time.value = this.clock;
@@ -822,13 +840,20 @@ export class FlightView {
       g.visible =
         playing &&
         z < 8 &&
-        z > (e.type === "drone" ? -99 : e.type === "beam" ? -68 : -330) &&
+        z >
+          (e.core
+            ? -255
+            : e.type === "drone"
+              ? -99
+              : e.type === "beam"
+                ? -68
+                : -330) &&
         !s.collected.includes(e.id) &&
         !s.destroyed.includes(e.id);
       g.position.set(e.type === "duet" ? 0 : eventX(e, tm), 0.7 + e.y, z);
       if (e.type === "ring") g.rotation.z = this.reduced ? 0 : tm * 0.3 + e.id;
     });
-    this.beacon.visible = playing;
+    this.beacon.visible = playing && !space;
     this.beacon.position.set(0, -0.5, -Math.max(-20, (duration(s) - tm) * 22));
     this.beacon.rotation.y = this.reduced ? 0 : tm * 0.1;
     this.shots.forEach((m, i) => {
@@ -908,7 +933,7 @@ export class FlightView {
       this.link.material.opacity =
         s.overdrive > 0 ? 0.95 : 0.22 + (s.resonance || 0) * 0.005;
     }
-    this.rain.visible = this.level === 1 && !this.reduced;
+    this.rain.visible = !space && this.level === 1 && !this.reduced;
     this.dust.visible = !this.low && !this.reduced;
     if (this.rain.visible) {
       this.rain.position.y = -(this.clock * 18) % 12;
