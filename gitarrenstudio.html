@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/nachspielen.css?v=98156d60a0">
 <link rel="stylesheet" href="gitarrenstudio-assets/auswahl.css?v=38566b0a66">
 <link rel="stylesheet" href="gitarrenstudio-assets/atelier.css?v=29cbe7a54a">
+<link rel="stylesheet" href="gitarrenstudio-assets/kurswechsel.css?v=fb79f3f76e">
 <link rel="stylesheet" href="gitarrenstudio-assets/einzelstunde.css?v=d12e7808f7">
 <link rel="stylesheet" href="gitarrenstudio-assets/phrasen.css?v=6f7bad9162">
 <link rel="stylesheet" href="gitarrenstudio-assets/buehnencheck.css?v=d613e49c10">
@@ -192,7 +193,38 @@
 <button class="spot s" data-pad="S" aria-label="Daumen-Slap anhören" hidden>S</button>
 <button class="spot g" data-pad="g" aria-label="Leisen Tap anhören" hidden>g</button>
 <button id="listen" class="circle" aria-label="Groove abspielen"><svg><use href="#play"/></svg></button>
+<button id="kwStart" type="button" aria-controls="kurswechsel" aria-expanded="false" hidden><svg aria-hidden="true"><use href="#target"/></svg>Wechsel üben</button>
 </div>
+<section id="kurswechsel" aria-label="Wechsel in der Lektion" hidden>
+  <div class="kwKopf">
+    <button type="button" id="kwVor" aria-label="Voriger Wechsel"><svg><use href="#next"/></svg></button>
+    <span id="kwTitel" aria-live="polite"></span>
+    <button type="button" id="kwNach" aria-label="Nächster Wechsel"><svg><use href="#next"/></svg></button>
+    <button type="button" id="kwRat" aria-label="Daniels Tipp zum Wechsel anhören"><svg><use href="#speaker"/></svg></button>
+    <button type="button" id="kwZu" aria-label="Wechselübung schliessen"><svg><use href="#close"/></svg></button>
+  </div>
+  <div class="kwPaar">
+    <button type="button" id="kwVon"></button>
+    <button type="button" id="kwWeg" aria-label="Bewegung zwischen den Kontakten anhalten" title="Bewegung anhalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+    <button type="button" id="kwZuGriff"></button>
+  </div>
+  <p id="kwText"></p>
+  <div class="kwSpur">
+    <span id="kwMarken" aria-hidden="true"></span>
+    <input type="range" id="kwZeit" min="0" step="1" value="0" aria-label="Bewegung zwischen den Anschlägen">
+    <output id="kwUhr" for="kwZeit" aria-live="off"></output>
+  </div>
+  <div class="kwLeiste">
+    <div role="group" aria-label="Tempo des Wechsels">
+      <button type="button" data-kw-tempo="0.5" aria-label="Halbes Tempo">½×</button>
+      <button type="button" data-kw-tempo="0.75" aria-label="Dreivierteltempo">¾×</button>
+      <button type="button" data-kw-tempo="1" aria-label="Übetempo">1×</button>
+    </div>
+    <button type="button" id="kwBeat" aria-pressed="true">Mit Beat</button>
+    <button type="button" id="kwLoop" aria-pressed="false" aria-label="Wechsel wiederholen"><svg><use href="#loop"/></svg></button>
+    <button type="button" id="kwLos" aria-label="Wechsel abspielen"><svg><use href="#play"/></svg><span>Vorspielen</span></button>
+  </div>
+</section>
 <section id="trommel" aria-label="Drumming lernen" hidden>
   <div class="drHead">
     <button id="drPrev" aria-label="Schritt zurück"><svg><use href="#next"/></svg></button>
@@ -595,7 +627,7 @@
 <script src="gitarrenstudio-assets/begleitung.js?v=13b26596f9"></script>
 <script src="gitarrenstudio-assets/korpus.js?v=c3b178450e"></script>
 <script src="gitarrenstudio-assets/studioklang.js?v=a70e76015f"></script>
-<script src="gitarrenstudio-assets/audio.js?v=40f8d7cf85"></script>
+<script src="gitarrenstudio-assets/audio.js?v=eb130123e1"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=2c0143680a"></script>
@@ -606,7 +638,7 @@
 <script src="gitarrenstudio-assets/unterricht.js?v=233f233799"></script>
 <script src="gitarrenstudio-assets/saitenanzeige.js?v=1c66b38fc4"></script>
 <script src="gitarrenstudio-assets/ue5.js?v=4"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=e5de304f31"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=06d13c13b3"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=0d5e265dc1"></script>
 <script src="gitarrenstudio-assets/livelehrer.js?v=8aeea5ecf7"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
@@ -655,7 +687,8 @@
 <script src="gitarrenstudio-assets/livebegleiter.js?v=99a55ccbcc"></script>
 <script src="gitarrenstudio-assets/einzelstunde.js?v=aaa26e8112"></script>
 <script src="gitarrenstudio-assets/buehnencheck.js?v=656759a85e"></script>
-<script src="gitarrenstudio-assets/studio.js?v=4faca1fb83"></script>
+<script src="gitarrenstudio-assets/kurswechsel.js?v=d59ce6f2a9"></script>
+<script src="gitarrenstudio-assets/studio.js?v=08f7e256cb"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
@@ -663,14 +696,14 @@
 <script src="gitarrenstudio-assets/notenstimme.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
-<script src="gitarrenstudio-assets/links.js?v=7b849e66e3" defer></script>
+<script src="gitarrenstudio-assets/links.js?v=729b944b9c" defer></script>
 <script src="gitarrenstudio-assets/rechts.js?v=786deaf7ad" defer></script>
 <script src="gitarrenstudio-assets/nah.js?v=0f51181369" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=fef02f7c27" defer></script>
-<script src="gitarrenstudio-assets/vollbild.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/vollbild.js?v=f0c4c3cf94" defer></script>
 <script src="gitarrenstudio-assets/eigenklang.js?v=75a4d75a47" defer></script>
 <script src="gitarrenstudio-assets/danielansagen.js?v=a3f4dba740" defer></script>
-<script src="gitarrenstudio-assets/danielsteuerung.js?v=1e20d3893c" defer></script>
-<script src="gitarrenstudio-assets/danielcoach.js?v=f0455147a3" defer></script>
+<script src="gitarrenstudio-assets/danielsteuerung.js?v=6d0d015c6a" defer></script>
+<script src="gitarrenstudio-assets/danielcoach.js?v=3c467aa439" defer></script>
 </body>
 </html>

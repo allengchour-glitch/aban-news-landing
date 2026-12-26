@@ -339,6 +339,7 @@ window.DanielSteuerung=(()=>{
     const trainer=$('griffStudio')?.open;
     const aktion=kurz.get(s)||kurz.get(ziel);
     const bpm=tempo(s),bereich=takt(ziel);
+    if(!song&&!trainer&&!dialoge.some(auf=>$(auf)?.open)&&studio.wechsel?.(ziel,aktion))return true;
     if(aktion==='schliessen')return kursAktion(()=>{});
     if(aktion==='stopp'||aktion==='pause'){wartend=null;coach()?.ruhe()}
     if($('stuecke')?.open&&!$('musikraum').hidden){

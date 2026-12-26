@@ -216,6 +216,7 @@
       }).join('')+'</div>').join('');
     cells=all('#score .cell');
     Handbild.reset(pattern,bpm,steps);
+    wechsel?.planen(pattern,steps,bar,mode!=='test'&&l.slug!=='drumming');
     const band=$('notenband');
     band.hidden=!reise||!l.solo||mode==='test';
     if(band.hidden)band.replaceChildren();
@@ -468,8 +469,9 @@
     complete();store();chapters();
   };
   $('nextLesson').onclick=()=>nr===KURS.length-1?showCourse():select(nr+1);
-  let einzelstunde;
+  let einzelstunde,wechsel;
   function stop(){
+    wechsel?.schliessen();
     einzelstunde?.schliessen();
     drill.cancel();probe.cancel();
     if($('notenband').childElementCount)Notenband.light($('notenband'),-1);
@@ -680,7 +682,7 @@
   $('minus').onclick=()=>speed(pro?-4:-5);$('plus').onclick=()=>speed(pro?4:5);$('tempo').onclick=()=>speed(0);
   $('repeat').onclick=()=>{data.loop=!data.loop;store();controls();if(action==='beat')start()};
   $('click').onclick=()=>{data[l.slug==='drumming'?'drumClick':'click']=!clickOn();Sound.clicks(clickOn());store();controls()};
-  $('listen').onclick=()=>action?stop():drill.guided()?$('drGo').click():start();
+  $('listen').onclick=()=>action==='wechsel'?wechsel.spielen():action?stop():drill.guided()?$('drGo').click():start();
   function resetSong(){
     ++importNumber;
     songBuffer=null;
@@ -994,6 +996,7 @@
       index:cells.findIndex(c=>c.classList.contains('on'))})
   });
   window.Studio=Object.freeze({
+    wechsel:(ziel,aktion)=>wechsel?.befehl(ziel,aktion),
     stop,
     stand:()=>({kurs:kursName(),nr,action,mode,bar,bpm,maxBpm:maxTempo(),titel:l.title,slug:l.slug}),
     waehlen(k,i=null){
@@ -1051,6 +1054,17 @@
         close:perc,pro,second:row.zweiterTakt?row.pattern:l.b,fail,end});
     }
   });
+  wechsel=window.Kurswechsel?.init({
+    names,sign,stop,bpm:()=>bpm,pro:()=>pro,
+    beginnen(){
+      stop();reiseUI.stopMic();$('mehr').open=false;
+      action='wechsel';controls();
+    },
+    markieren(index){
+      cells.forEach((zelle,i)=>zelle.classList.toggle('on',i===index));
+      if(!$('notenband').hidden)Notenband.light($('notenband'),index);
+    }
+  });
   load(initial.id??nr);
   // Geteilte Übungen öffnen ein stummes Kontaktbild. Erst Antippen startet den Ton.
   const url=new URL(location.href),lupe=url.searchParams.get('lupe');
@@ -1061,6 +1075,18 @@
     },{once:true});
   }
   const live=url.searchParams.get('live')==='1',linksLupe=url.searchParams.get('hand')==='links';
+  const paar=url.searchParams.get('wechsel');
+  if(wechsel&&!lupe&&!live&&/^[1-9]\d?$/.test(paar)){
+    window.addEventListener('load',()=>{
+      if(action||document.querySelector('dialog[open]'))return;
+      // Geteilte Wechsel zählen über beide Takte, auch wenn zuletzt
+      // nur Takt 2 geübt wurde. Die gespeicherte Auswahl bleibt erhalten.
+      if(bar!=='ab'){bar='ab';restoreTempo();rhythm()}
+      wechsel.oeffnen(Number(paar)-1,false);
+    },{once:true});
+    url.searchParams.delete('wechsel');
+    history.replaceState(history.state,'',url);
+  }
   const saitenLupe=url.searchParams.get('welle')==='1';
   if(pro&&url.searchParams.get('check')==='1'&&window.Buehnencheck){
     window.addEventListener('load',()=>{

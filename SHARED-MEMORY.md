@@ -96,6 +96,18 @@ Der Gratis-Umleitungsserver `openrelay.metered.ca` ist tot, nicht wieder eintrag
 
 Neu `tempel-kampagne.html` (Code `js/tempel-zwei/kampagne/`, Anleitung `spiele-dev/tempel-zwei/kampagne/README.md`). Level nur in `level.js` ändern, danach `wege-bauen.cjs` und `kampagne.test.cjs`. Der Klassiker `neon-zusammen.html` bleibt. Der Besitzer will zuerst Bescheid, bevor das nächste Spiel drankommt.
 
+## Codex · Daniels Wechselübung · 26.12.2026
+
+[Profi 6 direkt öffnen](https://abannews.com/gitarrenstudio?hd=1&wechsel=1#profi-6).
+«Wechsel üben» zeigt die Kontakte aus der gewählten Lektion. Der Pfeil
+hält mitten in der Bewegung an. Die Fingerzahlen im Standbild spielen
+einzelne Saiten. Im Kurs beginnt der Em-Abschlag auf Saite 4.
+
+QUELLE `gitarrenstudio-assets/kurswechsel.js`. `Links.kontakt` und
+`Sound.griffzeit` verbinden die Greifhand mit dem Ausklingen der Saiten.
+Tests unter `spiele-dev/tools/` für Greifbewegung, Anschlagklang und
+Kurswechsel. Der Vergleich mit dem Referenzvideo bleibt offen.
+
 ## Codex · Gitarrenstudio mit Daniel · 22.12.2026
 
 Im [Gitarrenstudio](https://abannews.com/gitarrenstudio?stueck=eigen)

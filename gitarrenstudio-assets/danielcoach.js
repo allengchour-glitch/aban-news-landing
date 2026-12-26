@@ -289,8 +289,8 @@ window.DanielCoach=(()=>{
       .map($).find(d=>d?.open&&d.matches(':modal'));
     const gross=$('photo').classList.contains('grossBild');
     const platz=dialog||(gross?$('photo'):home);
-    const wechsel=bar.parentNode!==platz;
-    if(wechsel){
+    const ortGeaendert=bar.parentNode!==platz;
+    if(ortGeaendert){
       zeigePanel(false);
       if(platz===home||gross&&!dialog)platz.append(bar);
       else if(platz.id==='library')platz.prepend(bar);
@@ -298,10 +298,11 @@ window.DanielCoach=(()=>{
       if(spricht&&!song?.lernen)ruhe();
     }
     const vorher=ziel;
+    const wechsel=kurs.action==='wechsel'&&!dialog;
     const raum=wahl&&!$('musikraum').hidden;
     const video=raum&&$('slTitel')?.classList.contains('vbVideo');
     const datei=raum&&!$('mrSpiel')?.hidden;
-    ziel=griff?'griff':video?'vergleich':datei?'datei':raum?'eigen':song?'lied-'+song.id:wahl?'wahl':dialog?dialog.id:kurs.kurs+kurs.nr;
+    ziel=griff?'griff':video?'vergleich':datei?'datei':raum?'eigen':song?'lied-'+song.id:wahl?'wahl':dialog?dialog.id:wechsel?'wechsel-'+kurs.kurs+kurs.nr:kurs.kurs+kurs.nr;
     if(ziel!==vorher){
       if(!spricht){
         const text=griff?'Tippe einen Finger an, um die Saite zu hören.':
@@ -311,6 +312,7 @@ window.DanielCoach=(()=>{
           raum?'Wähle eine Aufnahme oder einen Songlink.':
           wahl?'Welches Stück möchtest du lernen?':
           dialog?'Wie kann ich dir helfen?':
+          wechsel?'Tippe auf den Pfeil, um die Bewegung anzuhalten.':
           vorher?kurs.titel+' · '+kurs.bpm+' BPM':'Ich zeige dir die Übung oder ein ganzes Stück.';
         hinweis(text);
         if(vorher&&!still()&&!kritisch()&&(!dialog||griff||wahl)) {
@@ -330,7 +332,7 @@ window.DanielCoach=(()=>{
     }
     if(!song)wechselStatus='';
     const stop=kurs.action&&!pause||song?.spielt||(griff&&$('gSpielen').textContent.includes('Stopp'));
-    const label=song?.lernen?'Einsatz erklären':stop?'Pause':pause?'Weiter':song?'Stück lernen':griff?'Vorspielen':
+    const label=wechsel?($('kurswechsel').dataset.spielt==='true'?'Pause':'Vorspielen'):song?.lernen?'Einsatz erklären':stop?'Pause':pause?'Weiter':song?'Stück lernen':griff?'Vorspielen':
       wahl?'Mit Daniel lernen':dialog?'Zurück zum Kurs':'Stück lernen';
     aktion=label;
     const b=$('dcAktion');
@@ -354,6 +356,7 @@ window.DanielCoach=(()=>{
     beobachten.observe($(id),{attributes:true,attributeFilter:['open']});
   }
   beobachten.observe($('musikraum'),{subtree:true,attributes:true,attributeFilter:['hidden']});
+  if($('kurswechsel'))beobachten.observe($('kurswechsel'),{attributes:true,attributeFilter:['data-spielt']});
   beobachten.observe($('photo'),{attributes:true,attributeFilter:['class']});
   beobachten.observe(document.body,{attributes:true,attributeFilter:['data-lehrer']});
   for(const id of ['title','stueckKopf','stueckStatus','gSpielen','pausePart','drTurn']){
