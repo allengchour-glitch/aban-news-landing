@@ -250,8 +250,19 @@ const TONART_ABDECKUNG = {
   regel: 'Transponieren nur mit Griffdaten aus dem Projekt. Fehlende Tonarten werden nicht erfunden, sondern hier als fehlend geführt.',
 };
 
+/* ---------- 5. Lehrer immer sichtbar (Besitzer 13:26) ---------- */
+/* Kompakt-Schwelle: Ab 320 px Scroll wird die Bühne kompakt + sticky,
+ * unter 80 px wieder gross. Ehrliche Technik-Wahl: Die grosse Bühne wird
+ * NICHT dauer-sticky gemacht (die Bestands-Sektion ist hoch; Dauer-Sticky
+ * würde auf dem Handy den Lern-Inhalt verdecken – Bruch-Risiko). Stattdessen:
+ * Sobald der Nutzer in den scrollbaren Lern-Bereich geht, bleibt Daniel als
+ * kompakte Sticky-Bühne oben sichtbar und ein Tap springt zurück. */
+const BUEHNE_KOMPAKT_AB = 320, BUEHNE_GROSS_AB = 80;
+function buehneModus(scrollY) { return scrollY > BUEHNE_KOMPAKT_AB ? 'kompakt' : 'gross'; }
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { CHECK_SCHLUESSEL, CHECK_AUFGABEN, aufgabeGekonnt, bewerteCheck, gekonnteThemen,
+    BUEHNE_KOMPAKT_AB, BUEHNE_GROSS_AB, buehneModus,
     fortgeschritteneUebungen, merkmalSchluessel, poolEindeutig, serieZusammenstellen, uebungGeschafft,
     lernTempoAuswerten, STIMM_PROFILE, stimmProfil, REFERENZ_TOENE, referenzTonSpielen, TONART_ABDECKUNG };
 }
@@ -316,6 +327,21 @@ if (typeof document !== 'undefined') {
         }
       });
       beobachter.observe(document.body, { childList: true, subtree: true });
+
+      /* Lehrer immer sichtbar: Kompakt-Sticky-Bühne (siehe buehneModus). */
+      const buehne = document.querySelector('section.stage');
+      if (buehne) {
+        let zustand = 'gross';
+        const pruefeScroll = () => {
+          const y = window.scrollY || 0;
+          if (zustand === 'gross' && buehneModus(y) === 'kompakt') { zustand = 'kompakt'; buehne.classList.add('gs-kompakt'); }
+          else if (zustand === 'kompakt' && y < BUEHNE_GROSS_AB) { zustand = 'gross'; buehne.classList.remove('gs-kompakt'); }
+        };
+        window.addEventListener('scroll', pruefeScroll, { passive: true });
+        buehne.addEventListener('click', () => {
+          if (zustand === 'kompakt') window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
     } catch (_) { /* Fortgeschrittenen-Block bleibt optional */ }
   });
 }

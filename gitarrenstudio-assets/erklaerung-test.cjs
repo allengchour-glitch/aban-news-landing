@@ -254,7 +254,17 @@ pruefe('handy-css-regeln', () => {
   assert.ok(css.includes('94vw'), 'Dialogbreite nicht handy-sicher');
   assert.ok(css.includes('font-size:.95rem'), 'Mindest-Schrift fehlt');
   const prem = fs.readFileSync(path.join(__dirname, 'premium.css'), 'utf8');
-  assert.ok(prem.includes('@media (max-width:560px)'), 'Premium-Handy-Query fehlt');
+  assert.ok(prem.includes('@media (max-width:420px)'), 'Premium-Handy-Query fehlt');
+});
+
+/* 20: Lehrer immer sichtbar – Kompakt-Bühne-Logik + CSS-Regeln */
+pruefe('buehne-kompakt-logik', () => {
+  assert.strictEqual(F.buehneModus(0), 'gross');
+  assert.strictEqual(F.buehneModus(200), 'gross');
+  assert.strictEqual(F.buehneModus(400), 'kompakt');
+  const css = fs.readFileSync(path.join(__dirname, 'erklaerung.css'), 'utf8');
+  assert.ok(css.includes('gs-kompakt'), 'Kompakt-Klasse fehlt im CSS');
+  assert.ok(css.includes('position:sticky'), 'Sticky-Regel fehlt');
 });
 
 console.log('ERKLAERUNG-TESTS: ' + ok + '/' + ok + ' OK');

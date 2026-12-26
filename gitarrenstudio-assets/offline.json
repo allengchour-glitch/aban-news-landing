@@ -1,6 +1,6 @@
 {
-  "version": "8d24afa431ec2051630d",
-  "bytes": 169517781,
+  "version": "2f56baf2f687ddb20812",
+  "bytes": 169519878,
   "count": 325,
   "files": [
     {
@@ -1620,13 +1620,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/erklaerung.css",
-      "bytes": 3103,
-      "sha256": "4c8b1524317397167b1b53f106617f57fb12d7b83d9e04e27f5b90b7c40bce96"
+      "bytes": 3711,
+      "sha256": "c6a2b21840b4b31551752f751571f8ece5ac4228a6d84ef334fe89f0f18412d5"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",
-      "bytes": 21702,
-      "sha256": "53baf140c43135ae554ed278b31830a7ea71f665b9eef95fc5cbf9b06f59ffd3"
+      "bytes": 23191,
+      "sha256": "5d21067ae080b82bcb04a2df0cdb5bdfc847cf0d7550c0cb238630f907f5d792"
     }
   ]
 }
