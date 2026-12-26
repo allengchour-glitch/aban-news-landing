@@ -58,6 +58,26 @@ dialog.innerHTML=`
     </div>
    </section>
    <div class="sdNoten">
+    <div id="sdZusatz">
+      <button id="sdTagBtn" aria-controls="sdTag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Tagesplan <span id="sdTagZahl"></span></button>
+      <button id="sdTonBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4m4-9v14m4-11v8m4-13v18m4-11v4"/></svg><span id="sdTonText"></span></button>
+    </div>
+    <section id="sdTonLauf" hidden aria-label="Ton für Ton">
+      <div class="sdTonKopf">
+        <strong id="sdTonNote"></strong>
+        <div><small id="sdTonTakt"></small><b id="sdTonOrt"></b></div>
+        <div id="sdTonZaehler"></div>
+      </div>
+      <progress id="sdTonBalken" aria-label="Erkannte Töne"></progress>
+      <p id="sdTonInfo" role="status"></p>
+      <div id="sdTonTasten">
+        <button id="sdTonMic" class="sdGruen" aria-pressed="false">Mikro an</button>
+        <button id="sdTonNeu" hidden>Neue Runde</button>
+        <button id="sdTonHilfe">Ton hören</button>
+        <button id="sdTonFehler" hidden></button>
+      </div>
+      <small>Das Mikro prüft die Tonhöhe auf deinem Gerät. Daniel zeigt einen passenden Griff.</small>
+    </section>
     <div id="sdLernweg">
       <div id="sdEinstieg">
         <button id="sdMitDaniel" aria-expanded="false" aria-controls="sdTraining">
@@ -135,6 +155,14 @@ dialog.innerHTML=`
   </div>
   <p id="sdSpeicher" role="status"></p>
  </div>
+ <section id="sdTag" hidden aria-label="Dein Tagesplan">
+   <div class="sdZeile"><button id="sdTagZu">‹ Zurück</button><span id="sdTagDatum"></span></div>
+   <h3 id="sdTagZiel"></h3>
+   <div id="sdTagListe"></div>
+   <p id="sdTagHilfe"></p>
+   <strong>Deine letzten sieben Tage</strong>
+   <div id="sdWoche"></div>
+ </section>
  <div id="sdMessung" hidden>
     <button id="sdZurueck">‹ Zur Etüde</button>
     <p id="sdTestinfo">Mit Kopfhörern spielen. Der Test prüft die Einsätze aller Stimmen zusammen. Gleichzeitige Töne zählen als ein Anschlag. Tonhöhe und Griff bleiben offen.</p>
@@ -152,7 +180,66 @@ const angebote=gruppen.flatMap(([name,items],g)=>items.flatMap((e,j)=>[null,...l
   n:song?song.teile.reduce((sum,t)=>sum+t.takte.length,0):e.takte.length
 }))));
 function takte(){return training?.bars||P.auswahl(u,wahlTakt)}
-function stimmeZumUeben(){return training?'alle':spur.value}
+function stimmeZumUeben(){return training||tonlauf.ziel()?'alle':spur.value}
+const tag=window.StudienPraxis.tagesplan({$,angebote,laden,taktnamen,
+  auswaehlen(a,bars){
+    tagZu();trainingZu();aufgabe(a.g,a.j,a.song);trainingOeffnen(bars);
+    dialog.scrollTop=0;
+  }
+});
+function tagZu(){
+  $('Tag').hidden=true;$('Main').hidden=false;
+  $('Titel').textContent=lied?'Musikstücke':'Etüden';
+  bilanz();dialog.scrollTop=0;
+}
+$('TagBtn').onclick=()=>{
+  stop();tag.zeige(u.id);dialog.scrollTop=0;
+};
+$('TagZu').onclick=()=>{
+  tagZu();bereit(cursor);$('TagBtn').focus({preventScroll:true});
+};
+const tonlauf=window.StudienPraxis.tonlauf({$,taktnamen,
+  zeigen(z){
+    if(z.bar!==bar||!raster.querySelector('.sdZielton'))tafel(z.bar,false);
+    zeige(z.i);bereit(z.i);
+    raster.querySelector('.sdZielton')?.classList.remove('sdZielton');
+    raster.children[z.i+1].children[z.nr].querySelector('b')?.classList.add('sdZielton');
+    $('Phase').textContent='Einzeln';
+    $('Ton').textContent=P.zaehlzeit(z.i)+' · '+beschreibung([z]);
+  },
+  abschliessen(tonprobe,bars,teil){
+    speichern({tonprobe});
+    if(!teil)tag.geuebt(u.id,bars);
+  }
+});
+let vorherigerBlick;
+function kamera(sicht){
+  blick=sicht;
+  for(const b of leiste.children)druck(b,b.dataset.sicht===blick);
+}
+function tonZu(){
+  if(!tonlauf.ziel())return;
+  tonlauf.schliessen();kamera(vorherigerBlick);
+  dialog.classList.remove('sdEinzelton');druck($('TonBtn'),false);
+  $('TonText').textContent='Ton für Ton';
+  const i=cursor;tafel(bar,false);zeige(i);
+}
+$('TonBtn').onclick=()=>{
+  if(gruppe===3){pruefen();return}
+  const offen=!!tonlauf.ziel();
+  stop();
+  if(offen){bereit(cursor);return}
+  vorherigerBlick=blick;kamera('links');
+  dialog.classList.add('sdEinzelton');
+  druck($('TonBtn'),true);$('TonText').textContent='‹ Zurück';
+  const bars=takte();
+  if(!tonlauf.oeffnen(u,bars,laden()[u.id]?.tonprobe)){
+    kamera(vorherigerBlick);dialog.classList.remove('sdEinzelton');
+    druck($('TonBtn'),false);$('TonText').textContent='Ton für Ton';
+    return;
+  }
+  $('TonMic').focus({preventScroll:true});
+};
 function terminText(tag){
   const diff=tag-T.heute();
   return diff<=0?'heute':diff===1?'morgen':'in '+diff+' Tagen';
@@ -267,6 +354,7 @@ function einschaetzen(sicher){
   const t=T.wertung(alt,bars,gespielt,u.bpm,sicher);
   const id=T.kennung(bars);
   speichern({stellen:{...laden()[u.id]?.stellen,[id]:t},zuletzt:id});
+  tag.geuebt(u.id,bars);
   training.alt=t;training.fertig=false;
   if(sicher)training.fokus=null;
   training.tempo=t.bpm;$('Anfang').value=t.bpm;
@@ -360,11 +448,12 @@ function bild3d(t=zeit,blind=verdeckt){
   zeit=t;verdeckt=blind;
   if(!film||!dialog.open||$('Main').hidden)return;
   const an=blind?[]:film.noten.filter(n=>t>=n.zeit-1e-7&&t<n.zeit+film.step-1e-7);
-  ansicht(an);
+  const saite=tonlauf.ziel()?.nr;
+  ansicht(saite?an.filter(n=>n.nr===saite):an);
   if(fehler3D)return;
   try{
     szene??=window.Nah.create(leinwand);
-    const {links,rechts,aktiv:klingend,aktuell,options}=window.StudienHand.haende(film,t,blind);
+    const {links,rechts,aktiv:klingend,aktuell,options}=window.StudienHand.haende(film,t,blind,saite);
     options.continuous=aktiv;options.makro=blick!=='lehrer';
     if(blick==='rechts'&&film.solo)options.solo=false;
     punkte.hidden=blind||blick==='lehrer'||film.perc;
@@ -387,6 +476,7 @@ function bereit(i=0){
   cursor=i;bild3d((i+umfeld.indexOf(bar)*16)*film.step,false);
 }
 function weiter(d){
+  if(tonlauf.ziel()){tonlauf.weiter(d);return}
   stop();
   const punkte=takte().flatMap(n=>P.taktDaten(u,n).flatMap((feld,i)=>
     feld.some(x=>P.stimme(x,stimmeZumUeben()))?[n*16+i]:[]));
@@ -399,8 +489,7 @@ function weiter(d){
 $('Frueher').onclick=()=>weiter(-1);
 $('Spaeter').onclick=()=>weiter(1);
 for(const btn of leiste.children)btn.onclick=()=>{
-  blick=btn.dataset.sicht;
-  for(const el of leiste.children)druck(el,btn===el);
+  kamera(btn.dataset.sicht);
   bild3d();
 };
 $('Zeitlupe').onchange=()=>{stop();bereit(cursor)};
@@ -496,6 +585,8 @@ function aufgabe(nr,index,wahlLied=lied){
     klick.value=wahlLied?'aus':'alle';modus.value='beispiel';$('Mix').value='beide';
   }
   lied=wahlLied;
+  tag.knopf();
+  $('TonText').textContent=gruppe===3?'Timing testen':'Ton für Ton';
   u=lied?window.StudienMusik.arrangieren(basis,lied):basis;
   wahl.replaceChildren();
   stuecke.forEach((x,j)=>option(wahl,j,(j+1)+' · '+x.titel));
@@ -609,6 +700,7 @@ function still(){
   $('Sprechen').textContent='Anhören';
 }
 function stop(){
+  tonZu();
   ++lauf;aktiv=false;
   cancelAnimationFrame(frame);
   still();window.Sound?.stop();
@@ -625,6 +717,7 @@ function plan(){
     begleitung:!!lied&&$('Mix').value!=='nur',ohneMich,einzaehlen:ohneMich});
 }
 async function einzeln(i){
+  if(tonlauf.ziel()){tonlauf.stelle(bar,i);return}
   stop();
   zeige(i);bereit(i);
   const token=lauf;
@@ -751,7 +844,7 @@ function pruefen(){
       }else{
         speichern({...info,takt:voll?-1:bars[0],...(sitzt&&voll?{best:d.bpm}:{})});
       }
-      bilanz();empfehlung();
+      tag.geuebt(u.id,bars);bilanz();empfehlung();
       const text=ergebnis.takte.map(t=>'Takt '+(t.bar+1)+' · '+t.genau+' von '+t.gesamt+
         (t.extra?' (+'+t.extra+')':'')).join(' / ');
       if(fokus){
@@ -819,7 +912,10 @@ function oeffnen(ziel){
   const g=gruppen.findIndex(([,list])=>list.includes(wunsch));
   aufgabe(g,gruppen[g][1].indexOf(wunsch),musik);
   dialog.showModal();dialog.scrollTop=0;bild3d();
-  if(new URLSearchParams(location.search).get('training')==='1')trainingOeffnen();
+  const params=new URLSearchParams(location.search);
+  if(params.get('training')==='1')trainingOeffnen();
+  if(params.get('tag')==='1')$('TagBtn').click();
+  else if(params.get('ton')==='1'&&gruppe!==3)$('TonBtn').click();
 }
 gruppen.forEach(([name],i)=>{
   const b=document.createElement('button');
@@ -860,8 +956,12 @@ $('Sprechen').onclick=sprich;
 $('Test').onclick=pruefen;
 $('Zurueck').onclick=()=>{testZu();dialog.scrollTop=0;$('Test').focus()};
 $('Zu').onclick=()=>dialog.close();
-dialog.addEventListener('cancel',e=>{if(!$('Messung').hidden){e.preventDefault();$('Zurueck').click()}});
-dialog.addEventListener('close',()=>{trainingZu();stop();szene?.dispose();szene=null;if(!$('Messung').hidden)testZu();window.Handbild?.wake?.()});
+dialog.addEventListener('cancel',e=>{
+  if(!$('Messung').hidden){e.preventDefault();$('Zurueck').click()}
+  else if(!$('Tag').hidden){e.preventDefault();$('TagZu').click()}
+  else if(tonlauf.ziel()){e.preventDefault();$('TonBtn').click();$('TonBtn').focus()}
+});
+dialog.addEventListener('close',()=>{trainingZu();stop();if(!$('Tag').hidden)tagZu();szene?.dispose();szene=null;if(!$('Messung').hidden)testZu();window.Handbild?.wake?.()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open)stop()});
 window.addEventListener('pagehide',()=>{if(dialog.open){stop();if(!$('Messung').hidden)testZu()}});
 window.DanielStudien=Object.freeze({oeffnen,fortschritt});

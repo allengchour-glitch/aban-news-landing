@@ -184,8 +184,10 @@ function treffer(blick,links,aktiv,aktuell){
   }
   return liste;
 }
-function haende(plan,t,blind=false){
-  const {noten,step,solo,perc,bpm}=plan;
+function haende(plan,t,blind=false,einzelsaite=0){
+  const {step,solo,perc,bpm}=plan;
+  // Beim Zerlegen bleibt der ganze Griff liegen. Nur die Zielsaite wird angezupft.
+  const noten=einzelsaite?plan.noten.filter(n=>n.nr===einzelsaite):plan.noten;
   const idx=noten.findIndex(n=>n.zeit>t+1e-7);
   const vor=noten[idx===-1?noten.length-1:idx-1],nach=noten[idx];
   const seit=vor?Math.max(0,t-vor.zeit):10,rest=nach?nach.zeit-t:10;

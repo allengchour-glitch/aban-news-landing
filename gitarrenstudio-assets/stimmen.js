@@ -7,7 +7,7 @@
   const notes = ['E', 'A', 'D', 'G', 'H', 'e'];
   let active = null;
 
-  function detector(rate, size) {
+  function detector(rate, size, obergrenze=510) {
     // Etwa 85 ms, auch bei 44,1/48/96 kHz. Dreiecksfilter vor der Dezimation.
     const step = Math.max(1, Math.floor(rate / 10000));
     const sr = rate / step;
@@ -76,7 +76,7 @@
         }
       }
       let hz = sr*weights/sum;
-      if (hz < 64 || hz > 515) return 0;
+      if (hz < 64 || hz > obergrenze+5) return 0;
       // Phasendifferenz des Grundtons zwischen zwei Hann-Fenstern.
       // Ein ganzzahliges Vielfaches der Periode dämpft benachbarte Teiltöne.
       const period = sr/hz;
@@ -96,7 +96,7 @@
         const correction = (ph/(2*Math.PI)-Math.round(ph/(2*Math.PI))) * sr/shift;
         if (Math.abs(correction) < .008*hz) hz += correction;
       }
-      return hz >= 65 && hz <= 510 ? hz : 0;
+      return hz >= 65 && hz <= obergrenze ? hz : 0;
     }
 
     return function read(buf) {
@@ -159,7 +159,7 @@
     }
   }
 
-  function start(onPitch, onError) {
+  function start(onPitch, onError, optionen) {
     stop();
     return new Promise(function (resolve) {
       const s = active = {resolve};
@@ -202,7 +202,8 @@
           const rate = ctx.sampleRate;
           analyser.fftSize = Math.min(32768, 2**Math.ceil(Math.log2(rate*.076)));
           const values = new Float32Array(analyser.fftSize);
-          const detect = detector(rate, values.length);
+          // Die Etüden reichen über den siebten Bund der hohen e-Saite hinaus.
+          const detect = detector(rate, values.length, optionen?.hoheToene===true ? 700 : 510);
           s.source = ctx.createMediaStreamSource(mic);
           s.source.connect(analyser); // Kein Anschluss an Lautsprecher.
           function tick() {
