@@ -5949,3 +5949,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Muse und Verkauf | Muse-Meldung 16.46, Shopify-Kaufwache und Fortura abgeglichen. Automationsstatus und WoopSocial neu gelesen. | Bis 17.17 Uhr keine Bestellung im Zeitfenster. #1059 ohne Versandnachweis. Separaten Anmeldehinweis gemeldet. Keine Social-Änderungen oder erneuten Tagesberichte. |
 
 [LUXESTYLE_R528_20261226_MANUELL]
+
+### 17.36 Uhr Zürich · R529 · Theme-Freigabe
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Editor | [Theme 217034654087](https://github.com/allengchour-glitch/aban-news-landing/blob/6ec8e212be062c1c7990b081fd278ef30d1314df/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L262) nach ausdrücklichem Ja und Gegenprobe veröffentlicht. Beide Dateien und alle drei Varianten in DE/FR mobil geprüft. | 17.37.54 Uhr live. FR-Druckvorschau für 325, 444 und 591 ml korrekt, ohne Upload oder Bestellung. |
+| Muse und Shop | Direkteinstieg und Kollektion geprüft. Zwei französische Produkttypen und einen Bildtext ergänzt. | «Gourdes» und «Tasses et mugs» führen zum richtigen Produkt. 591 ml im Kollektionsfilter nicht sichtbar, direkte Auswahl korrekt. |
+| Verkauf | Bestellung ab Start, #1059, Mail, Muse und WoopSocial gelesen. | Bis 17.37 Uhr kein Treffer. Versand weiterhin unbestätigt. Kein neuer Muse-Bericht. Keine Social-Änderung. |
+
+[LUXESTYLE_R529_20261226_MANUELL]
