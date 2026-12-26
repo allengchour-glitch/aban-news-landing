@@ -5906,3 +5906,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | Referenzbild, Variante, R498 und Eingang geprüft. Lokale Originalprüfung für A/B/C mit simulierten Metadaten und Lesefehlern getestet. | Kein neues Material. Kein Film. Rechte und Abnahme offen. |
 
 [LUXESTYLE_R524_20261226_NACHMITTAG]
+
+### 15.43 Uhr Zürich · R525 · Manuelle Fortsetzung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Kauf und Versand | Shopify 94368563585, WoopSocial 210007068004843520, Kaufwache, #1059, Gmail und Muse geprüft. | Bis 15.43.17 Uhr keine Bestellung nach 11.51.30, keine Folgeseite. KAUFZIEL_20261226 offen. #1059 ohne Versandnachweis, keine neue BFS-Antwort. |
+| SEO-KAUFWEG | [Paperang](https://luxestyle.ch/fr/products/mini-fotodrucker-c75644?variant=55881799729537) nach Diff um 23 leere FR-Felder ergänzt. Admin, öffentliche Seite und je 16 mobile Zustände vor und nach geprüft. SEO-30 DE/FR erneut gelesen. | 23/23 bestätigt. Papier allein CHF 20.90, Gerät ab CHF 31.90. Bild wechselt nicht. DE-FAQ CHF 7 zu CHF 4.90 nach Einzelentscheid. SEO-30 weiterhin zwei direkte Ziele. |
+| VORLAUF | Vier vorhandene Threads-Beiträge sowie alte Planung, Medien, Produkte, Musik und Sperren kontrolliert. [IDs und Nachweise](https://github.com/allengchour-glitch/aban-news-landing/blob/e194c5562bfaab0e789984a1d67c8f54809d6887/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L176). | 27.–30.12. je 11 Uhr NOT_STARTED. Drei Sperrtags, Entscheid zum Zurückstellen offen. Keine eigenen Posts. Sechs fällige alte IDs ungeklärt. 16.05 Flasche ohne Musiknachweis. 20.05 Geisterlampe offen. |
+| Muse und Meta | Neue Genehmigungsmail gezielt mit drei Anzeigen, Gruppe und Kampagne verglichen. | Alle effektiv aktiv. Ende, Auslieferung und Kaufwirkung offen. Keine Änderung, keine zweite Kostenabfrage. |
+| Cascade | Referenzfoto, R498 und Materialeingang geprüft. Vier Texteinblendungen als SRT auf Bildgrenzen geprüft. | Kein neuer Muse-Bericht, keine Originale A/B/C und keine Rechtebelege. Ein Drehbuch, kein fertiger Film. |
+
+[LUXESTYLE_R525_20261226_MANUELL]
