@@ -117,6 +117,7 @@ tar -cf - \
   --exclude='./monitor' \
   --exclude='./apps' \
   --exclude='./automation' \
+  --exclude='./bot-last-asylum' \
   --exclude='./server' \
   --exclude='./linkedin' \
   --exclude='./reports' \
