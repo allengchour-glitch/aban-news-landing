@@ -1,12 +1,12 @@
 {
-  "version": "95e3aa276f639da88cec",
-  "bytes": 169354120,
-  "count": 311,
+  "version": "aac44a8cf52ddd49c43e",
+  "bytes": 169445735,
+  "count": 322,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 52051,
-      "sha256": "999c71b10e410daca544634a7c23b8c060999781ccf1e70218748462203f8672"
+      "bytes": 52802,
+      "sha256": "004c9778103d33cbb76d696b5d63bcefeb677cbe430285d293e96957a54ac9e2"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -1557,6 +1557,61 @@
       "url": "/gitarrenstudio-kurs/unterricht.mp3",
       "bytes": 7230566,
       "sha256": "192b96154d66f53c9e56352b6d7d19fb1b553b05a45e30fa31d6037476bdd2e1"
+    },
+    {
+      "url": "/gitarrenstudio-assets/animationen.js",
+      "bytes": 6940,
+      "sha256": "34b4f9182f7f4aef542bbda3c86fc0a3c4a933e1f40ff3e6b6824abc073c40ae"
+    },
+    {
+      "url": "/gitarrenstudio-assets/verbesserungen.css",
+      "bytes": 3390,
+      "sha256": "877e4abc74ea44a6d172a35e3cc74fc8f6305dde60c5fab92d9dbe737e866111"
+    },
+    {
+      "url": "/gitarrenstudio-assets/meisterklasse.js",
+      "bytes": 11052,
+      "sha256": "19c1c81e3f02724f686b0217eaf2f98a408ae3b5e59b21902b8f983a6ae1dc27"
+    },
+    {
+      "url": "/gitarrenstudio-assets/meisterklasse.css",
+      "bytes": 1628,
+      "sha256": "1c149fe20fc7b647db63403ba60b3e47672d6cb500b8b100f21b510b5263ef5c"
+    },
+    {
+      "url": "/gitarrenstudio-assets/daniel-reden.js",
+      "bytes": 7550,
+      "sha256": "ac832bba246756c040931621228ea8a42d8a793021b201ecb02150fd5360cf4f"
+    },
+    {
+      "url": "/gitarrenstudio-assets/satz-varianten.js",
+      "bytes": 9394,
+      "sha256": "d78fb380819809c8f7a1e04c10dd2cd804d5cf30494f99276d797c1102e1eecc"
+    },
+    {
+      "url": "/gitarrenstudio-assets/live-gespraech.js",
+      "bytes": 10960,
+      "sha256": "e729cc30b863b446149be98cf2b061bce9f3e4e12f6d14ed637fa030470845b3"
+    },
+    {
+      "url": "/gitarrenstudio-assets/live-gespraech.css",
+      "bytes": 1876,
+      "sha256": "4aee98f1305f251ce29650a80ea80972d512176b38d6ae5fca7937550503514e"
+    },
+    {
+      "url": "/gitarrenstudio-assets/stufen.js",
+      "bytes": 10339,
+      "sha256": "b020ee51694acb3bcc4899746b5596c5b5b4bd1abf8e255197a1359080a24fa9"
+    },
+    {
+      "url": "/gitarrenstudio-assets/premium.js",
+      "bytes": 24731,
+      "sha256": "d4e733400cb2242ad10c342e7d9ea5aa79a3c86e25c6867f3a384a4be85aa540"
+    },
+    {
+      "url": "/gitarrenstudio-assets/premium.css",
+      "bytes": 3004,
+      "sha256": "1abd8e252fc84d6815a4ce5ab70b51510da6c27199aa78f5a2a80f852aeec82a"
     }
   ]
 }
