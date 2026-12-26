@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (09:43 UTC)",
-   "letzter_versuch": "2026-12-26T09:43:10Z",
+   "grund": "Vorrat leer (09:54 UTC)",
+   "letzter_versuch": "2026-12-26T09:54:21Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-26T09:43:10Z",
+   "reserviert_um": "2026-12-26T09:54:21Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 2
@@ -3308,19 +3308,22 @@
   "reel_igfb-20261230T1115": {
    "basis_utc": "2026-12-30T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Preis veraltet (mini-fotodrucker-c75644): Text ab 31.90 ≠ live 20.90–77.90",
-   "handle": "holographische-planner-sticker-14-stuck-615600",
+   "grund": "",
+   "handle": "handgelenk-trinkflasche-fur-sport-outdoor-746880",
    "handles": [
-    "holographische-planner-sticker-14-stuck",
-    "holographische-planner-sticker-14-stuck-615600",
-    "pid:16816225190279"
+    "handgelenk-trinkflasche-fur-sport-outdoor",
+    "handgelenk-trinkflasche-fur-sport-outdoor-746880",
+    "pid:15450849902977"
    ],
-   "letzter_versuch": "2026-12-22T00:22:12Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:22:12Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-26T09:54:02Z",
+   "mc_ids": [
+    486555540,
+    486555543
+   ],
+   "reserviert_um": "2026-12-26T09:54:02Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261230T1715": {
    "basis_utc": "2026-12-30T17:15:00Z",
@@ -4941,19 +4944,21 @@
   "tiktok-20261230T1905": {
    "basis_utc": "2026-12-30T19:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Preis veraltet (mini-fotodrucker-c75644): Text ab 31.90 ≠ live 20.90–77.90",
-   "handle": "smart-led-schranklicht-mit-uhr-und-sensor-254144",
+   "grund": "",
+   "handle": "smart-egg-lernspiel-formen-farben-345536",
    "handles": [
-    "pid:15450836664705",
-    "smart-led-schranklicht-mit-uhr-und-sensor",
-    "smart-led-schranklicht-mit-uhr-und-sensor-254144"
+    "pid:15450835648897",
+    "smart-egg-lernspiel-formen-farben",
+    "smart-egg-lernspiel-formen-farben-345536"
    ],
-   "letzter_versuch": "2026-12-22T01:54:06Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:54:06Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-26T09:53:31Z",
+   "mc_ids": [
+    486555306
+   ],
+   "reserviert_um": "2026-12-26T09:53:31Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T19:05:00Z",
-   "versuche": 0
+   "versuche": 2
   },
   "tiktok-20261231T0705": {
    "basis_utc": "2026-12-31T07:05:00Z",
@@ -6192,6 +6197,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-26T09:44:13Z",
+ "stand": "2026-12-26T09:54:31Z",
  "version": 1
 }

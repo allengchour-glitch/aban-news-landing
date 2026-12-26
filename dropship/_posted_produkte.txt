@@ -1782,3 +1782,9 @@ slug:2-in-1-auto-becherwarmer-kuhler
 name:busyboardlernspielzeugfürkleinkinder
 pid:15450837451137
 slug:busy-board-lernspielzeug-fur-kleinkinder
+name:smartegglernspiel
+pid:15450835648897
+slug:smart-egg-lernspiel-formen-farben
+slug:cjreel-cjjt176213801az
+pid:15450849902977
+slug:handgelenk-trinkflasche-fur-sport-outdoor
