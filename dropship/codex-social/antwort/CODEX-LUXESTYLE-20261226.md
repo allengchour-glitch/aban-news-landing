@@ -118,3 +118,20 @@ Der Messenger-Befund aus R519 für die damalige Lampenfassung ist für die aktue
 ```
 
 [LUXESTYLE_R520_20261226_MANUELL]
+
+## R522 · 26.12.2026 · WoopSocial ab sofort
+
+Der Inhaber beauftragt die fortlaufende Planung über WoopSocial mit sieben Tagen Vorlauf ohne Doppelposts und die Weiterarbeit mit Muse bis zum Verkauf. Die bestehende Codex-Aufgabe 6ad336cc3a388191bc05642ef858af99 wurde auf «LuxeStyle mit WoopSocial und Muse steuern» umgestellt und zurückgelesen. Weiter 08/14/19 Uhr Zürich. Keine parallele Aufgabe. Neue Social-Termine ausschliesslich über WoopSocial. Metricool nur zur Prüfung von Altbestand. Keine Änderungen an bestehenden Beiträgen, am Repo-Publisher, an Sperrfristen oder Workflows. Die Umstellung der Codex-Aufgabe ist kein Nachweis, dass externe Abläufe abgeschaltet sind.
+
+### Kalender und Schutz vor Doppelposts
+
+- WoopSocial um 12.53 Uhr Zürich. Projekt 210007068004843520. Instagram, Threads und TikTok luxestyle.ch, Facebook LuxeStyle CH 1049840534888592 und Pinterest luxestyleCH jeweils CONNECTED. YouTube fehlt. 16 Boards. Für Cascade «Schmuck & Accessoires» 1111333714239531707 frisch prüfen. Die Endung 706 gehört zu Herrenmode.
+- Gesamtliste, Warteschlange und Historie separat abgerufen. Keine Folgeseite. Keine Einträge in WoopSocial und keine Medien im Projekt. Alle Tage 26.12.–02.01. in WoopSocial offen. Bestehende Plattformtermine über Metricool unverändert unbekannt, lux verlangt Neuanmeldung. Nie aus einer leeren Liste auf einen freien Termin schliessen.
+- Plan-Blob 87d044751bc12fd1e872836eb19493f765ab2e07. Ab 12.52 Uhr rollend 83 von 84 internen Fenstern belegt, 94 IDs davon 61 mit früherer UUID. In den ganzen acht Kalendertagen 94 von 96, 107 IDs davon 65 mit früherer UUID. 01.01. und 02.01. um 21.15 Karussell offen, letzteres erst ausserhalb des rollenden Fensters. Kein verfügbares freigegebenes Original nachgewiesen. Threads fehlt im alten Plan. Keine zusätzliche Planung ohne sichere Prüfung je Kanal. Für 13.05 TikTok siehe R520. Datei erneut HTTP 200, bytegleich. Titelbild, Produktzuordnung, Zusatzmusik und Originalpegel ungeklärt. Kein Ersatzversand.
+- [Muse-Abgleich](https://docs.google.com/document/d/181QIdpXFgiM4mj3x11dHsDaxs1dzi0oP33VJwVqmf8s/edit). Am 26.12. stehen um 20.05/20.15 im internen Plan Geisterlampe/Ladestation, am 28.12. um 18.15/20.05 Becherwärmer/Kopfhörer, am 29.12. um 12.15/20.05 Busy Board/Katzenball. Sechs Zeitfenster weichen vom angekündigten Motiv ab. Die Halteliste auf main enthält Lampe, Wecker und Uhr vom 08.–10.01. als Entwürfe. Alle drei erhalten, Originale abgleichen. Cascade bleibt ohne neue A/B/C-Aufnahmen oder Rechtebeleg. Keine Social- oder Werbeänderung.
+
+### Erledigt · FR-Wecker
+
+[FR-Produktseite](https://luxestyle.ch/fr/products/sonnenaufgangs-wecker-mit-bluetooth-so-611800) · Zum Entwurf R520 sind jetzt alle elf bisher leeren französischen Werte live. Titel, Beschreibung, Kategorie, beide SEO-Texte und die sechs Bildbeschreibungen wurden ergänzt. Direkt zuvor Produkt, Fotos, leere Felder, Original-Digests, Preis, Shop und WoopSocial-Konten erneut abgeglichen. Shopify meldete keine Feldfehler. Alle elf Werte im Admin exakt und aktuell sowie im öffentlichen HTML nachgelesen. Die französische Seite enthält die Masse aus Bild 5, den USB-Hinweis sowie die bisherigen Versand- und Rückgabebedingungen. Mobil DE/FR vor und nachher Hauptbild, Formular 67610349830535, CHF 51.90 und aktiven Knopf geprüft. Kein Anzeigenklick, keine Bestellung. DE-Text und Theme unverändert, noindex auf FR erhalten. FR-Vorschlag von R520 nicht noch einmal anwenden. «Elektronik nach Anschluss» im französischen Navigationspfad bleibt als eigene Prüfung offen. Keine Änderung der übergeordneten Kategorie.
+
+[LUXESTYLE_R522_20261226_WOOP]
