@@ -281,3 +281,13 @@ Inhaber bestätigte das namentlich genannte Theme «LuxeStyle – Hell mit Lampe
 **Verkauf und Fortsetzung** · KAUFZIEL_20261226 weiter offen. Chronologische Shopify-Prüfung ab createdAt > 26.12. 10:51:30Z bis 16:37:09Z ohne Bestellung oder Folgeseite. #1059 UNFULFILLED ohne Versandbeleg. Keine neue passende Mail seit der letzten Prüfung. Zeitplan 08/14/19 Uhr Zürich aktiv. WoopSocial weiter drei Entwürfe und Threads-Wecker 210388415013715968 am 28.12. um 11 Uhr NOT_STARTED. Keine Social-, Budget- oder Workflowänderung und keine Wiederholung der Tagesberichte.
 
 [LUXESTYLE_R529_20261226_MANUELL]
+
+## 26.12.2026 · R530 · Suno und Cascade
+
+**Licht auf Gold** · Suno bestätigt Version A (0b911596-234a-49ed-9b5b-121fee983e86) in der eigenen privaten Bibliothek. Original 16,4 s, Klavier ohne Stimme laut Analyse. Die drei Prüfsummen für Original, Schnitt und Hörfassung stimmen mit R498 überein. Nur die bestehende 18-s-WAV für luxe_cascade_creolen_20261122 verwenden. Keine Credits eingesetzt. Kein neuer Download von Suno.
+
+**Tonvergleich** · Lokal /workspace/shared/downloads/Cascade-Suno-Tonvergleich.html mit unveränderter R498-WAV und Produktfoto 77410490384775. Klavierakzente bei 4,020 / 10,000 / 15,005 s im 5-ms-Raster. Chromium offline erkennt WAV und M4A sowie die vier Abweichungen 40 ms Verzögerung, Tonausfall, Stille und falsche Länge. Dies ist eine Vorprüfung. Am echten Film bleiben auch zusätzliche Tonspuren und Bildzeitstempel zu kontrollieren. Shopify 15431606829441 / 67870931517831 hat die bekannten vier Bilder und das Video 69697518698881. Drive und Muse ohne neue Aufnahmen oder Belege. A/B/C, Rechte für den Werbeeinsatz und Abnahme offen. Keine MP4 und keine Veröffentlichung.
+
+**Kaufweg** · 591 ml fehlt bereits im ausgelieferten Filter der Kollektion sg-trinken. Im lokalen DE/FR-Entwurf nur «591 ml» zusätzlich mit /products/keramik-tasse-selbst-gestalten?variant=55777979695489#lspod-start verlinken, in FR mit /fr davor. Beide Ziele öffentlich mobil mit CHF 23.90, Auswahl und Formular-ID bestätigt. FR-Druckvorschau 3071 × 1205. Der allgemeine Tassenlink bleibt erhalten. Die Kollektion ist unverändert. Keine Wiederholung der Tagesberichte oder der Kaufabfrage aus R529.
+
+[LUXESTYLE_R530_20261226_MANUELL]
