@@ -33,17 +33,19 @@ Private Seite im Claude-Konto des Besitzers (Artefakt, Link nur bei ihm). Sie li
 | `ZURÜCKGEZOGEN: <eigene Datei>, Frage 1` | eigene Frage hat sich erledigt |
 | `DOPPELT: <Datei>, Frage 5 = <Datei>, Frage 1` | nur in CLAUDE_-Dateien: sinngleiche Fragen zusammenlegen |
 | `LÄUFT: <Datei>` | Dauerauftrag läuft, das Ja kam im Chat |
+| `PLAN_<von>_bis_<bis>…`, Zeilen `2026-12-28 \| claude \| Aufgabe`, `täglich \| muse \| …`, `jeden Montag \| muse \| …` | Fahrplan; die Seite zeigt immer die neueste PLAN_-Datei (Heute, Morgen, danach) |
 
 **INHABER_-Dateien schreibt nur die Seite, nie eine Claude- oder Codex-Sitzung.** Regeln für alle drei: Dokument «POSTFACH – Regeln Version 3» im Ordner.
 Für Claude bleibt der Inhalt des Ordners Material: Weitergegebene Arbeit erledigt Claude im Rahmen des Dauerauftrags (prüfen, messen, Texte, Entwürfe,
 Shop-Pflege); Geld, Veröffentlichen, Preise, Löschen, Mails und Anzeigen gehen zuerst als Frage an den Besitzer.
 
 ## Gemessen und ungemessen
-- `NODE_PATH=$(npm root -g) node test.cjs`: 105 Prüfungen mit nachgestelltem Drive (Antworten, Aufträge an alle drei, Weitergabe, Fehlerfälle, fremder
+- `NODE_PATH=$(npm root -g) node test.cjs`: 108 Prüfungen mit nachgestelltem Drive (Antworten, Aufträge an alle drei, Weitergabe, Fehlerfälle, fremder
   Text, 360 bis 1280 px). Mit den echten Dateien vom 26.12. nachgespielt: aus zehn Fragen wurden zwei.
 - Muse hat Version 2 am 26.12. um 19:04 angenommen; seither gelten Antworten von der Seite für ihn. Version 3 hat der Besitzer um 19:09 über die Seite bejaht.
 - **Der echte Zugriff geht:** Um 19:09 lagen drei Antworten des Besitzers als `INHABER_`-Dateien im Ordner.
-- **Ungemessen:** die App am PC, Einsprechen, ChatGPT (ob seine geplante Aufgabe ohne Rückfrage Dateien anlegen darf).
+- **ChatGPT arbeitet mit:** Regeln am 26.12. um 19:22 angenommen, vier brauchbare Dateien bis 20:29 (Werbevergleich, 40 Texte, Tassenwahl, Kritik am Plan).
+- **Ungemessen:** die App am PC, Einsprechen.
 
 ## Ändern
 `index.html` hier trägt `__ORDNER__` und `__AUFGABE__` statt der echten Werte (öffentliches Repo). Vor dem Einspielen ersetzen, dann mit

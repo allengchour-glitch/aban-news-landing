@@ -31,7 +31,7 @@ import { cjToken } from './lib/cj_token.mjs';
 import { cjFetch, WEICHE_CODES } from './lib/cj_fetch.mjs';
 import { lieferurteil } from './lib/lieferbarkeit.mjs';
 import { strategien } from './lib/fakten_block.mjs';
-import { zerlegeOptionen, baueAuswahl, preisFuer, hinweisText } from './lib/cj_varianten.mjs';
+import { zerlegeOptionen, baueAuswahl, suitAlsSet, preisFuer, hinweisText } from './lib/cj_varianten.mjs';
 import { steckerUrteil } from './lib/stecker_cj.mjs';
 import { skuNachziehen } from './lib/sku_nachziehen.mjs';
 import { nachDeutsch, gleicheGrossschreibung } from './lib/uebersetzen.mjs';
@@ -40,7 +40,7 @@ import { ledgerGedaechtnis, veraendertSeitPlan, bilderUnbrauchbar, FRISCH, VORLA
 const KI_AUS = 'KI-Dienst aus';
 
 const LABEL_AUFTRAG = 'Übersetze diese Variantenbezeichnungen eines Online-Shops (Farben, Muster, Modelle) ins Deutsche. Kurz, wie auf einem Etikett, Substantive gross, '
-  + 'ohne Erklärung. Eigennamen und Zahlen unverändert lassen. Gib AUSSCHLIESSLICH ein JSON-Array von Strings in exakt gleicher Reihenfolge zurück.\n';
+  + 'ohne Erklärung. «Suit» heisst hier meist «Set», nicht «Anzug». Eigennamen und Zahlen unverändert lassen. Gib AUSSCHLIESSLICH ein JSON-Array von Strings in exakt gleicher Reihenfolge zurück.\n';
 
 const BASE = 'https://developers.cjdropshipping.com/api2.0/v1';
 const LIVE = process.env.LIVE === '1';
@@ -190,7 +190,7 @@ export async function plane({ q, cj, handle, tmp }) {
   if (aw.ok && aw.unsicher.length && !process.env.KEIN_KI_UEBERSETZEN) {
     const roh = [...new Set(aw.unsicher.map(u => u.wert))];
     const t = await nachDeutsch(roh, { auftrag: LABEL_AUFTRAG });
-    if (t.weg !== 'original') t.texte = t.texte.map((x, i) => gleicheGrossschreibung(roh[i], x));
+    if (t.weg !== 'original') t.texte = t.texte.map((x, i) => suitAlsSet(roh[i], gleicheGrossschreibung(roh[i], x), c.productNameEn));
     // weg='original' heisst: der Dienst hat NICHT geantwortet (402/429/5xx/Netz/kein Schlüssel). Das ist etwas anderes als «KI antwortete, Übersetzung nicht brauchbar».
     kiAusfall = t.weg === 'original';
     // Unverändert zurück ist nur bei einem einzelnen Wort ohne englische Wortform in Ordnung («Cyan», «Khaki»); «Oil Painting Blue» unverändert = nicht übersetzt.

@@ -29,15 +29,32 @@ Auftrag des Besitzers: «alles vorausplanen auch indexdierung» und «shop sache
 - 14 Titel an die neue Auswahl angepasst (zum Beispiel ist die «Hip-Hop Kette» mit 18 bis 24 cm ein Armband).
 - Fasnacht: ganze Kostüme vorn, Tracht und Nikolaus hinten (`dropship/fasnacht-reihenfolge-2612/`, Sicherung der alten Reihenfolge).
 
+## Zweite Runde am selben Abend
+
+- **Falsche «Sets»:** 16 Artikel versprachen ein Schmuckset, verkauft wurde ein Einzelteil (CJ-Kürzel am Ende: B = Armband, N = Halskette, E = Ohrringe, R = Ring; im Shop stand «Blau, Natur, Elfenbein, Rot»). Titel, Auswahl, Text und Suchtext neu, jedes Foto angesehen. Beim echten Dreierset (`schmuckset-mit-wassertropfen-anhanger-634400`) steht jetzt «Set, Ring US 7 (54 mm)»; drei Varianten «Ring» ohne Grösse gelöscht. Alte Fassungen: `dropship/sets-2612/vorher.json`.
+- **«Anzug» statt «Set»:** 405 Werte in 143 Artikeln ohne Kleidung («Roter Anzug» beim Nagelknipser), am CJ-Schlüssel («Suit») belegt. Alte Werte: `dropship/sets-2612/anzug-werte.json`. Kleidung ist nicht geprüft.
+- **Buchstaben-Armband** `vergoldetes-edelstahl-armband-mit-doppel-schic-608400`: hiess «Doppel-Schicht» mit Farben «Anthrazit, Blau, Creme», ist ein Armband mit A bis Z. Jeder Buchstabe mit seinem Foto geprüft (im ersten Versuch hatte ich drei Fotos vertauscht, erst das Handy-Bild zeigte es).
+- **Sieben Uhren** (`dropship/uhren-2612/vorher.json`): Marke, Masse, Wasserschutz, Akku, App aus dem CJ-Text und den Info-Bildern des Lieferanten. Die Damen-Smartwatch ist eine Zeblaze Lily 2 (App FitCloudPro). Bei der Senioren-Uhr steht oben, dass der Hersteller keine SOS-Taste nennt.
+- **Kontaktseite** mit Formular (Vorlage `contact` war im Theme schon da, nur `templateSuffix` gesetzt), Deutsch und Französisch. Versand des Formulars nicht getestet.
+- **Weihnacht nach hinten** in 26 anderen Kategorien, vier Fasnacht-Unterkategorien neu geordnet (Sicherungen in `dropship/weihnacht-nach-hinten-2612/` und `dropship/fasnacht-reihenfolge-2612/`).
+
+### Wie die Produktseite die Tabelle baut
+
+`templates/product.json` macht aus `<li><strong>Name:</strong> Wert</li>` in `<div class="ls-feed-details">…</div>` die Tabelle «Spezifikationen & Details» und nimmt den Block aus dem Text. Der Block muss geschlossen sein, sonst steht alles doppelt. Fehlt «Gewicht» im Block, zeigt die Tabelle das Versandgewicht der Variante (mit Verpackung): bei der nächsten Theme-Änderung die Beschriftung anpassen.
+
+### Quelle, die bisher niemand gelesen hat
+
+Die Info-Bilder im CJ-Text (`product/query`, Feld `description`, `<img>`) enthalten oft das ganze Datenblatt: App, Akku-Tage, Masse, Wasserschutz. Vor «nennt der Hersteller nicht» immer zuerst diese Bilder ansehen.
+
 ## Damit es nicht wieder passiert
 
-`kuerzel()` in `automation/lib/cj_varianten.mjs`: «A», «TN01», «C029 B», «color3» werden «Modell …» und gehen nie an die Übersetzungs-KI. Tests 102. Der nächtliche Lauf liest die Handliste mit (`auswahl-lauf.yml`, sparse-checkout).
+`kuerzel()` in `automation/lib/cj_varianten.mjs`: «A», «TN01», «C029 B», «color3» werden «Modell …» und gehen nie an die Übersetzungs-KI. `suitAlsSet()`: aus «Suit» wird «Set», echte Anzüge bleiben. Tests 104. Der nächtliche Lauf liest die Handliste mit (`auswahl-lauf.yml`, sparse-checkout).
 
 ## Offen
 
 - Artikel mit Wunschtext (Name, Gravur): der Shop nimmt keinen Text entgegen. Braucht ein Eingabefeld und einen geprüften Weg zu CJ.
 - `malen-nach-zahlen-kreatives-entspannungs-set-fb7bb3`: es sind Sternzeichen in Gold und Silber, «box» heisst vielleicht «mit Rahmen» (bei CJ nicht erklärt), der Titel passt nicht.
-- Prüfung aller 3 716 Artikel gegen den CJ-Schlüssel: läuft, Ergebnis folgt hier.
+- Prüfung der 3 636 Artikel, die Besucher zuerst sehen, gegen den CJ-Schlüssel: 3 372 stimmen, 111 kommen nicht von CJ, bei 4 antwortet CJ nicht, 149 Verdachtsfälle von Hand und mit einer zweiten Regel durchgesehen, davon 6 echte Fehler, alle behoben. Der übrige Katalog (rund 65 000) ist nur über Muster geprüft.
 - Ungemessen: Wirkung auf Käufe. Vergleich ab 09.01.2027 mit Warenkörben und Käufen über ChatGPT und Google.
 
 ## Rückweg

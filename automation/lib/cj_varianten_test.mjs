@@ -1,5 +1,5 @@
 // Tests für die reine Varianten-Logik. Gegenproben in beide Richtungen; die Zusammenfassung steht am ENDE.
-import { farbeDeutsch, groesseNormal, optionsArt, zerlegeOptionen, baueAuswahl, aufrunden90, preisFuer, hinweisText, einheitNormal, groessenSortieren, kuerzel } from './cj_varianten.mjs';
+import { farbeDeutsch, groesseNormal, optionsArt, zerlegeOptionen, baueAuswahl, aufrunden90, preisFuer, hinweisText, einheitNormal, groessenSortieren, kuerzel, suitAlsSet } from './cj_varianten.mjs';
 let ok = 0, fehl = 0;
 const ist = (name, wert, soll) => {
   const a = JSON.stringify(wert), b = JSON.stringify(soll);
@@ -143,6 +143,9 @@ ist('Codes: Werte', codes.optionen[0].werte, ['Modell A', 'Modell B', 'Modell C'
 ist('Gegenprobe: echte Farben bleiben Farbe', baueAuswahl(zerlegeOptionen('Color', ['Red', 'Blue', 'Black'].map((k, i) => ({ key: k, vid: String(i) })))).optionen[0].name, 'Farbe');
 ist('Gegenprobe: ein einzelner Code unter Farben ist keine Modell-Option', baueAuswahl(zerlegeOptionen('Color', ['Red', 'Blue', 'Black', 'A'].map((k, i) => ({ key: k, vid: String(i) })))).optionen[0].name, 'Farbe');
 
+// ---- 26.12.2026: «Suit» ist bei CJ meist ein Set
+ist('Suit wird Set', [['Red Suit', 'Roter Anzug'], ['Suit A', 'Anzug A'], ['Suit2', 'Anzug2'], ['White Suit 8mm', 'Weisser Anzug, 8 mm'], ['Red Plaid Suit', 'Roter Karo Anzug'], ['Green collar suit', 'Grüner Halsbandanzug'], ['Seven Piece Suit', 'Siebenteiliger Anzug'], ['Suit-USB', 'Anzug-USB']].map(([a, b]) => suitAlsSet(a, b)), ['Rotes Set', 'Set A', 'Set 2', 'Weisses Set, 8 mm', 'Rotes Karo-Set', 'Grünes Halsband-Set', 'Siebenteiliges Set', 'Set-USB']);
+ist('Echte Anzüge bleiben', [suitAlsSet('Bathing Suit', 'Badeanzug'), suitAlsSet('Sports Suit', 'Trainingsanzug'), suitAlsSet('Black Suit', 'Schwarzer Anzug', "Men's Suits Slim Fit Blazer"), suitAlsSet('Swimsuit', 'Badeanzug'), suitAlsSet('Red', 'Rot')], ['Badeanzug', 'Trainingsanzug', 'Schwarzer Anzug', 'Badeanzug', 'Rot']);
 // ---- 26.12.2026: Kürzel nie an die KI (sie machte daraus Farben)
 ist('Kürzel erkannt', ['A', 'AB', 'TN01', 'C029 B', '01A', 'color3', 'Style 12', 'G19', 'YBNG02001'].map(kuerzel), ['Modell A', 'Modell AB', 'Modell TN01', 'Modell C029 B', 'Modell 01A', 'Modell 3', 'Modell 12', 'Modell G19', 'Modell YBNG02001']);
 ist('kein Kürzel', ['EU', 'US', 'XL', 'Red', 'Set A1', 'Navy Blue', '2XL', 'USB', '40x50cm', 'Round Neck'].map(kuerzel), [null, null, null, null, null, null, null, null, null, null]);

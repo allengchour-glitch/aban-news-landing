@@ -201,6 +201,21 @@ export function groessenSortieren(werte) {
 // Nur Buchstaben: Zahlen unter «Color» sind oft Ringgrössen oder Stil-Nummern (Moissanit-Ring «5, 6, 7, 8»), nie blind «Modell» nennen.
 const istCode = x => /^[a-z]$/i.test(String(x).trim());
 /**
+ * «Suit» heisst in CJ-Varianten fast immer «Set», nicht «Anzug» («Red Suit» beim Nagelknipser). 26.12.2026: 404 Werte in 142 Artikeln live berichtigt.
+ * Echte Anzüge («men's suit», «bathing suit», «sports suit») bleiben. Rein, getestet.
+ */
+export function suitAlsSet(roh, neu, nameEn = '') {
+  const r = String(roh ?? ''), n = String(neu ?? '');
+  if (!/\bsuits?(?![a-z])/i.test(r) || !/anzug/i.test(n)) return n;
+  if (/\b(bathing|swim(ming)?|jogging|sports?|track|training|gym|ski(ing)?|diving|space|work|snow|rain|flight|fishing|cycling|yoga|sauna)[ -]suit/i.test(r)) return n;
+  if (/\b(blazer|tuxedo|groom|business suit|wedding suit|formal suit|men'?s suits?|suit (jacket|pants|vest))\b/i.test(nameEn)) return n;
+  return n.replace(/(\d)-?teiliger Anzug/gi, '$1-teiliges Set').replace(/([Tt])eiliger Anzug/g, '$1eiliges Set')
+    .replace(/\b([A-ZÄÖÜ][a-zäöüé-]*?)er ((?:[A-ZÄÖÜ][a-zäöü]+ )?)Anzug\b/g, (m, x, y) => /^(Silb|Kupf|Pud|Led)$/.test(x) ? `${x}er ${y}Set` : `${x}es ${y ? `${y.trim()}-` : ''}Set`)
+    .replace(/([a-zäöü])anzug\b/g, '$1-Set').replace(/\bAnzug(\d)/g, 'Set $1').replace(/\bAnzug\b/g, 'Set')
+    .replace(/\b([A-ZÄÖÜ][a-zäöü]+)er ([A-ZÄÖÜ][a-zäöü]+-Set)\b/g, '$1es $2').replace(/\s+/g, ' ').trim();
+}
+
+/**
  * Lieferanten-Kürzel («A», «AB», «TN01», «C029 B», «01A», «color3») → «Modell …», nie an die Übersetzungs-KI: die erfand dazu Farben und Kleiderwörter
  * («A, B, C» → «Anthrazit, Blau, Creme»; ein Nagellack hiess «Kapuze», eine Kettlebell «Hoodie»; 26.12.2026, 63 Produkte live). null = kein Kürzel.
  */
