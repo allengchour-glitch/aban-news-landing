@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T11:29:35Z",
+ "stand": "2026-12-26T10:56:46Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,19 +18,59 @@
  "fenster_h": 72,
  "items": [
   {
+   "t": "BDI: Lage der Indstrie spitzt sich zu, Produktion nimmt weiterhin ab",
+   "u": "https://www.golem.de/news/bdi-lage-der-indstrie-spitzt-sich-zu-produktion-nimmt-weiterhin-ab-2612-216735.html",
+   "q": "Golem",
+   "d": "2026-12-26T10:09:02Z",
+   "s": "Monatlich gehen laut BDI 15.000 Industriejobs verloren. Große Chancen für neues Wachstum sieht der Verband in Physical AI. (Wirtschaft, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "Anthropic: Wie Claude ausgerechnet durch Sicherheitsvorkehrungen zum Risiko wird",
+   "u": "https://www.golem.de/news/anthropic-wie-claude-ausgerechnet-durch-sicherheitsvorkehrungen-zum-risiko-wird-2612-216734.html",
+   "q": "Golem",
+   "d": "2026-12-26T09:54:02Z",
+   "s": "Claude Opus soll aus Sicherheitsbedenken wissenschaftliche Trainingsdaten verändert haben, ohne Nutzer zu informieren. (Anthropic, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "Was war, was wird: APS-C, KI und das echte Bild – die Fotonews des Jahres 2026",
+   "u": "https://www.heise.de/news/Was-war-was-wird-APS-C-KI-und-das-echte-Bild-die-Fotonews-des-Jahres-2026-11569221.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-26T09:00:00Z",
+   "s": "Das Fotojahr passte nicht unter einen Weihnachtsbaum: Neue APS-C-Kameras, KI-Werkzeuge und Streit um Trainingsdaten und Bildechtheit prägten 2026.",
+   "sprache": "de"
+  },
+  {
+   "t": "heise-Angebot: iX-Workshop: Multiagentensysteme entwickeln und in eigene Software integrieren",
+   "u": "https://www.heise.de/news/iX-Workshop-Multiagentensysteme-entwickeln-und-in-eigene-Software-integrieren-11544060.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-26T09:00:00Z",
+   "s": "Üben Sie direkt am Code, wie Sie aus spezialisierten KI-Agenten ein eigenes Multiagentensystem aufbauen, das komplexe Aufgaben automatisiert erledigen kann.",
+   "sprache": "de"
+  },
+  {
+   "t": "Meeting-Notizen: Warum die KI so oft falsch liegen – und wie ihr es vermeidet",
+   "u": "https://t3n.de/news/ki-meeting-notizen-fehler-1757464/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-26T07:00:00Z",
+   "s": "KI-generierte Meeting-Notizen sind enorm praktisch. Wirklich fehlerfrei arbeiten diese Systeme allerdings nicht. Das ist ein Problem.Egal ob Microsofts Teams, Gweiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "2026 was the year AI pace-quitting became a thing",
+   "u": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-25T23:25:29Z",
+   "s": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence i…",
+   "sprache": "en"
+  },
+  {
    "t": "„Du darfst nicht lügen“: Wie bringen wir der KI bei, was gut und was böse ist?",
    "u": "https://t3n.de/news/du-darfst-nicht-luegen-wie-bringen-wir-der-ki-bei-was-gut-und-was-boese-ist-1779603/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
    "d": "2026-12-25T09:30:55Z",
    "s": "Große KI-Entwickler treiben viel Aufwand, damit ihre Modelle nicht Amok laufen. Trotzdem hacken ihre Agenten fremde Systeme, sabotieren ihre mögliche Abschaltunweiterlesen auf t3n.de",
-   "sprache": "de"
-  },
-  {
-   "t": "Zur Überwachung von KI: OpenAI-CEO Sam Altman schlägt neue Bundesbehörde vor",
-   "u": "https://t3n.de/news/zur-ueberwachung-von-ki-openai-ceo-sam-altman-schlaegt-neue-bundesbehoerde-vor-1779983/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-25T09:12:43Z",
-   "s": "Lange hat sich OpenAI gegen eine staatliche Regulierung der KI-Entwicklung gesträubt. Das hat sich inzwischen geändert. Aber wie ernst meint der ChatGPT-Anbieter seine Sicherheitsbestrebungen wirklich…",
    "sprache": "de"
   },
   {
@@ -42,52 +82,12 @@
    "sprache": "de"
   },
   {
-   "t": "Nach knapp fünf Jahren geht eine millionenschwere VR-Welt offline",
-   "u": "https://www.heise.de/hintergrund/Zenith-VR-Was-aus-der-45-Millionen-Dollar-Wette-auf-das-Metaverse-wurde-11565062.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-24T23:00:00Z",
-   "s": "Ramen VR sammelte für ein VR-MMO Millionen ein und versprach eine Super-App. Während für die Spieler eine Welt zusammenbricht, setzt das Studio längst auf KI.",
-   "sprache": "de"
-  },
-  {
    "t": "In defense of OpenAI’s anti-capitalist poet AI agents",
    "u": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
    "q": "TechCrunch AI",
    "d": "2026-12-24T22:32:42Z",
    "s": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
    "sprache": "en"
-  },
-  {
-   "t": "Why tech made us feel insane this year",
-   "u": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-24T16:01:28Z",
-   "s": "The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
-   "sprache": "en"
-  },
-  {
-   "t": "(g+) Romane, Filme, Serien: Wir leben längst in der Zukunft, die sich Science-Fiction-Autoren ...",
-   "u": "https://www.golem.de/news/romane-filme-serien-wir-leben-laengst-in-der-zukunft-die-sich-science-fiction-autoren-ausmalten-2612-216703.html",
-   "q": "Golem",
-   "d": "2026-12-24T15:00:02Z",
-   "s": "Von den Jetsons bis James Bond: Die Financial Times geht der Frage nach, welche Zukunftsvisionen längst Alltag sind. Von John Thornhill (Science-Fiction, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "Kommentar zur KI-Kryptoanalyse: Nichts Genaues weiß man immer noch nicht",
-   "u": "https://www.heise.de/meinung/Kommentar-zur-KI-Kryptoanalyse-Nichts-Genaues-weiss-man-immer-noch-nicht-11570649.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-24T14:36:00Z",
-   "s": "Zwei KI-generierte Paper heizen die Gerüchteküche um möglicherweise gebrochene ECC weiter an. Kathrin Stoll fragt sich: Ist das die Zukunft der Forschung?",
-   "sprache": "de"
-  },
-  {
-   "t": "Anthropic Claude Code: Planen dauert bald länger als Programmieren",
-   "u": "https://www.golem.de/news/anthropic-claude-code-planen-dauert-bald-laenger-als-programmieren-2612-216711.html",
-   "q": "Golem",
-   "d": "2026-12-24T14:18:02Z",
-   "s": "Boris Cherny von Anthropic meint, das Programmieren könnte schon bald weniger Zeit kosten als die Beantwortung der Frage, was überhaupt gebaut werden soll. (Anthropic, KI)",
-   "sprache": "de"
   },
   {
    "t": "AI is giving people an extreme case of future shock",
