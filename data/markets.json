@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-26",
   "titel": "Märkte — Krypto & Aktien",
   "untertitel": "Live-Kurse, Finanz-News und KI-Sentiment auf einen Blick. Anti-Hype, mit Quellen.",
   "hinweis": "Keine Anlageberatung. Krypto-Kurse aktualisieren live im Browser (CoinGecko); Aktien, News und KI-Sentiment werden von aban news regelmäßig automatisch aktualisiert. KI-Einordnung ist experimentell und ersetzt keine eigene Recherche.",
@@ -12,38 +12,38 @@
       "name": "Bitcoin",
       "type": "crypto",
       "coingecko_id": "bitcoin",
-      "price": 50211,
-      "change_24h": 3.99,
+      "price": 49349,
+      "change_24h": -2.11,
       "currency": "usd",
       "sentiment": "bullish",
       "confidence": 0.8,
-      "rationale": "Bitcoin zeigt sich nach der Entschärfung von Quantenbedenken und starken ETF-Zuflüssen robust und überwindet die Marke von 48.000 USD.",
-      "signal": "Quantum-Bedenken lassen nach, ETF-Zuflüsse positiv.",
+      "rationale": "Berichte über eine Entspannung der Quantenbedrohungs-Bedenken und ein Anstieg über 48.000 USD stützen die positive Stimmung.",
+      "signal": "Quantenbedenken lassen nach, Preis steigt.",
       "spark": [
-        60374.1478,
         60510.3979,
         59871.6691,
         59331.4483,
-        59551.7276,
+        59962.5388,
         59632.824,
         58890.4875,
-        45365.0916,
+        52885.5829,
         43042.3858,
         46403.4591,
         47418.0428,
-        50425.1565,
+        47300.2762,
         46899.5361,
         46947.1386,
-        47577.0821,
+        47613.8549,
         45710.2975,
         44252.2512,
         43997.7283,
-        45715.3626,
+        44773.9324,
         47042.9018,
         46416.44,
-        48022.2567,
+        44995.4083,
         47005.3298,
-        49201.9575
+        49201.9575,
+        49860.8834
       ],
       "asset_news": [
         {
@@ -78,21 +78,21 @@
         }
       ],
       "stats": {
-        "market_cap": 1010464831671,
-        "volume": 38904234909,
-        "high_24h": 50633,
-        "low_24h": 48160,
+        "market_cap": 993112218050,
+        "volume": 21740394266,
+        "high_24h": 50371,
+        "low_24h": 48749,
         "ath": 126080,
-        "ath_change": -60.18,
-        "change_7d": 7.63,
-        "change_30d": -18.5,
+        "ath_change": -60.86,
+        "change_7d": 5.99,
+        "change_30d": -17.6,
         "high_30d": 60510.3979,
         "low_30d": 43042.3858
       },
       "analysis": [
-        "Treiber: Anthropic-Forschung entschärft Quantenbedenken, was zu Kursanstiegen führt.",
-        "Risiko: Fokus auf dreieckiges Muster deutet auf mögliche Konsolidierung oder Richtungsentscheidung hin.",
-        "Einordnung: Die Nachrichtenlage ist überwiegend positiv, gestützt durch die Entspannung bei technologischen Risiken und Kapitalzuflüssen."
+        "Treiber: Entspannung der Quantenbedrohungs-Bedenken nach Anthropic-Forschung.",
+        "Risiko: Fokus auf dreieckigem Chartmuster könnte auf Unsicherheit hindeuten.",
+        "Einordnung: Positive Nachrichtenlage überwiegt kurzfristige technische Muster."
       ]
     },
     {
@@ -101,140 +101,51 @@
       "name": "Ethereum",
       "type": "crypto",
       "coingecko_id": "ethereum",
-      "price": 1604.41,
-      "change_24h": 2.68,
+      "price": 1573.83,
+      "change_24h": -2.42,
       "currency": "usd",
-      "sentiment": "neutral",
-      "confidence": 0.6,
-      "rationale": "Die Nachrichtenlage zu Ethereum ist gemischt, mit Berichten über Kaufziele und Quantencomputer-Anpassungen, aber auch kontroversen Zahlungen.",
-      "signal": "Gemischte Signale, Anpassung an Quantencomputer.",
+      "sentiment": "bullish",
+      "confidence": 0.7,
+      "rationale": "Russlands größte Bank öffnet den Handel für alle Kunden, und der Markt zeigt Optimismus.",
+      "signal": "Russische Bank öffnet Handel, Markt optimistisch.",
       "spark": [
-        1690.5179,
         1687.9229,
         1661.109,
         1646.1343,
-        1663.6669,
+        1654.839,
         1661.8703,
         1645.4147,
-        1412.1916,
+        1614.4978,
         1328.5122,
         1431.2826,
         1443.47,
-        1509.9988,
+        1428.5799,
         1448.6456,
         1449.0855,
-        1469.0899,
+        1458.0204,
         1383.6217,
         1379.3266,
         1359.2633,
-        1514.8103,
+        1435.5028,
         1563.2465,
         1540.7105,
-        1546.2737,
+        1485.7776,
         1524.4036,
-        1560.6416
+        1560.6416,
+        1587.8991
       ],
       "asset_news": [
         {
-          "title": "Bitmine may be done buying ethereum after reaching 5% goal",
+          "title": "We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas",
           "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOaFByalpMTVo0dTFyekY5VVE5T0lJSW1KMEVwMVFXa2FXMlNWWmhaaURFR3p1bGJldlZEZnVhek9KR3RrdU4zeHltZHdkRmZFQzBueDAwS2VIMTFReEdVTDV4R2Vyd2E5c01DeVdiUV92a1R5NGgyMGpOMFVzZTZDVkNaRnVidw?oc=5",
-          "datum": "22 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPa2pqOVlkSFJ2cjMxaG84VDFITGhUcTFXaHUxeUlKYUZEbmFMZG5WaXJJV1g2ZUVScFQ1WVRtVWR3YkZRazlKckRKQ01IMmVTQmhBcm9UOW1kRVc1Q2RoeWJfSEdDbDdJaldGbk82SU5pamd2WTFSc2RXZWtJTmkwd3lrX0pITmRBRjByT3owR18?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
-          "title": "Ethereum's plan to survive quantum computers favors its biggest ETH stakers",
+          "title": "Russia’s largest bank opens bitcoin and ether trading to all clients",
           "source": "CoinDesk",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMHFiaXRDOHRSOThOeG9vUGdra2gzRFFQeHdkZVltd3dKOXVzd1JIV2w0VG9PYVliYUMwNUZTN3c2QjI2TG9VRV83QzJKZWk1MmlSTk5GSU1OTmxoODdiUGlrcU00b2NSeHlLd285Q0JzWHFNS0FrUnh3dDN2dDI0OWQzZHZGQXN4YlFjaTlUY0hzMlVwb1BvVm13M2tuVGV0TWFQNUFZSkg1cy1iS09SUlMxLV9HZm8?oc=5",
-          "datum": "23 Dec 2026"
-        },
-        {
-          "title": "Ethereum Foundation tests whether AI can handle the network's future upgrades",
-          "source": "The Block",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOLWQwNjF2eTdPRXFEejlJTGF1VEt1cEZuX0xiQm9QZzdHSFhsdkVGSk0tdFpDMG1kbTB1X0tHT2JSTFptQVpNT3NfRC02REZlcTVfZlZnX1MtMzJVX3pRSWdoZG1ibDJfSzJFeTBnaXBIb0prQ1pwUVlOSDYySjVwUU9OZmliSFlMOWdCT3B3eGZ2d19NeVNoaW1jTm5UQXBYOTg4eW0xTlA0czlnV3lzbmxfQ0FQOGR5SUZQX0JWVVNpSlY4cDY1azhB?oc=5",
-          "datum": "23 Dec 2026"
-        },
-        {
-          "title": "2026 Crypto vs. Stocks Scorecard: What $1,000 in BTC, ETH, XRP, DOGE, SPY, QQQ, Gold Is Worth Now",
-          "source": "TradingView",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNd1ZNWktnY2FnZ3VnM1hOZnRiSGdvU1RVTUlyVEotc2htUDVRdmZULTFCdlVKYWd3eTJkMWlXZmc3d1dWUXZWcTdFdF9Ec2xObXIyUFFWRlhrdVBTalFuWUh4cnFrZmpuYVRhakU5cDVYT2VRRG0tN1lhaTAydW0yYWVMOUxKU1VEelNXVjk1WGtjS3lKYW5YRnNYSkFvUkdRZ0EtaDVjQjAxOHdKU2VDNVFFN3c3MWhhbXV3eDJPSnBPMUt0NGRfNGhxVVdELXpVelFXakpJaXdyRmtRZ2p0TA?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "Eric Trump Said 'You Can Thank Me Later' Hours After $186M Ethereum Payout to Trump-Linked Wallets, ProPu",
-          "source": "Benzinga",
-          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPNzJzMTZFN3YwdEVlMDMxWWVGQmZ0ZENTTE80X3pPMy0zZXJUTDAwMTI4dkJCRmJuWV9wdDF3VGx1amc1T29BQWpXSzZEN25aMWp5NlhzOWNGTFdQdXF1SHRQSVZQMzZJamlsdUw2NWhKS0l3MUNkaFQ5TUhyakRHUkxLcDJBaXRmY3JqWlBpbU1jX0pSd3pSaUdrSDFZUjRzTWpXb2hERTRTRHV4UmpvR1lRYTdXRnZyMUxJTkQzY0tGdW0yc1NlQmNSU2RjcWNKY1NqS2h6bjRtc0FCTEtDcUF0RUgwcTlKLTZmaEJNeXhXQUV1OVUyVkd0bDM5YXlqWktkMQ?oc=5",
-          "datum": "23 Dec 2026"
-        }
-      ],
-      "stats": {
-        "market_cap": 196275305084,
-        "volume": 12589997930,
-        "high_24h": 1622.91,
-        "low_24h": 1528.54,
-        "ath": 4946.05,
-        "ath_change": -67.56,
-        "change_7d": 3.03,
-        "change_30d": -7.68,
-        "high_30d": 1690.5179,
-        "low_30d": 1328.5122
-      },
-      "analysis": [
-        "Treiber: Anpassungspläne für Quantencomputer und AI-Tests für Upgrades zeigen zukunftsorientierte Entwicklung.",
-        "Risiko: Berichte über Bitmines Kaufstopp nach Erreichen des Ziels und kontroverse Zahlungen könnten Unsicherheit schaffen.",
-        "Einordnung: Die technischen Entwicklungen sind positiv, jedoch wird die Stimmung durch Berichte über Kaufstopps und fragwürdige Transaktionen gedämpft."
-      ]
-    },
-    {
-      "id": "solana",
-      "symbol": "SOL",
-      "name": "Solana",
-      "type": "crypto",
-      "coingecko_id": "solana",
-      "price": 62.26,
-      "change_24h": 3.09,
-      "currency": "usd",
-      "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Solana zeigt sich trotz Verkäufen zur Schuldentilgung und eines brutalen Marktes widerstandsfähig, profitiert aber auch von allgemeinem Krypto-Optimismus.",
-      "signal": "Verkäufe zur Schuldentilgung, Marktoptimismus.",
-      "spark": [
-        70.3804,
-        70.9708,
-        71.5854,
-        70.4584,
-        72.4762,
-        72.4123,
-        70.4565,
-        57.5391,
-        56.5745,
-        61.1489,
-        59.1642,
-        62.3621,
-        57.9544,
-        57.2939,
-        57.4278,
-        55.8506,
-        54.8441,
-        54.1654,
-        57.6882,
-        60.2584,
-        59.4661,
-        60.3741,
-        59.1491,
-        61.2083
-      ],
-      "asset_news": [
-        {
-          "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
-          "source": "CoinDesk",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWmxwcXV0TWtULXhTWV84LXhuUEpXNl9hRjZpYWs0ekNQWTItVFV0em12Y0MtTWlPeWlCdTlPX2dkNS1QWUlRR0dJNzdYWkRLdWotX3VMRDJTVVVhd1lmRGZfYTZqcHJ1elBuYVEtUFVYZW1SRHVwY3hiMjB6TjdwVHQ0NTN4SnA3LUlUb2pSdGhZODJWQmFMb3VRTXB3U0FHTjFXTzRZemFqV0hZR1M0SjZaUkEwd2lPSTZWRTJ6bGM0cV9LQnRlSEVtOXA?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market",
-          "source": "Decrypt",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQTVh4QzNaNGxIaVRCUV95QTdDV2VUcGpqYTB0Q0tBb2J2NHlNS09acUNoWTczREdpYzNpbWJHem9RcG5LLTBNVFNYdUlqMUtJMEs2RkVyYU9lMHFSeFJFbEUtZGd4U3YzeTZFeXVJRFg1VFA2WWhQTjhtbG9LWW0tcVlB?oc=5",
-          "datum": "24 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPa1RENE9rVktaX1IxZHV4ZVk1VnRoSnI0Y2s1aF9KRGd5RTE5OUNyOU9rVU54dlpNdENhb2hUNjREbEV4TkQ1eHNfQUQtbmxkbTRiLWl2NXlGY2o2Z3JzQjlqZ2Q5OUhoZ25pSWxtengyWk0zMFBfaDNYQm9TNFhidU5xdzB5bmxDS3hmb3J4OUFNVm01dGRBNnotVW5PcGNDaTNNTlRnUGZTR1oyUm1VV0Y0OXFYMFR4ZEs0Rkpwb0tPSVNk?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
           "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
@@ -243,34 +154,123 @@
           "datum": "24 Dec 2026"
         },
         {
-          "title": "$10M Bitcoin Is 'a Function of Time,' Early Solana Investor Says",
-          "source": "Benzinga",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUkNkVHpvTFRXeGZUOS1nMVFYU3c4UUQ2T3lqOFlQWGhESHl6b1NqX2syRkZQYlc5NjhWNThIaGQ1X1UzZGRGX0RKSXVLckcxZkJVcThsZ0JtdWJwUWJJYk91cDY2bUh4RFVlQWRGVGZFbmdpdDZQYnJIb2ZqSldLWEE5ZFZFWEc2cHVPbDUwMWU0VEJ2ZWZ2SVF0MkVhSENYZFFQeXdMVkN6Y3NSQWVqeHFSQ2R0dUhfZWNkTFdiZw?oc=5",
+          "title": "2026 Crypto vs. Stocks Scorecard: What $1,000 in BTC, ETH, XRP, DOGE, SPY, QQQ, Gold Is Worth Now",
+          "source": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNd1ZNWktnY2FnZ3VnM1hOZnRiSGdvU1RVTUlyVEotc2htUDVRdmZULTFCdlVKYWd3eTJkMWlXZmc3d1dWUXZWcTdFdF9Ec2xObXIyUFFWRlhrdVBTalFuWUh4cnFrZmpuYVRhakU5cDVYT2VRRG0tN1lhaTAydW0yYWVMOUxKU1VEelNXVjk1WGtjS3lKYW5YRnNYSkFvUkdRZ0EtaDVjQjAxOHdKU2VDNVFFN3c3MWhhbXV3eDJPSnBPMUt0NGRfNGhxVVdELXpVelFXakpJaXdyRmtRZ2p0TA?oc=5",
           "datum": "24 Dec 2026"
         },
+        {
+          "title": "Current price of Ethereum for December 24, 2026",
+          "source": "Fortune",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1IWWVMVTJSZGhoU2tJUkdBdUhObExqeFdBU1RZb09ubFJTN3RfeTRiX3Q4U0tKZVpLMmZKZHEyRXpCc3hHWkdGZ1NZYW5uZGw0WlNleFdZY2Vod1Z1VkZOU0hUX2VMZzB1?oc=5",
+          "datum": "24 Dec 2026"
+        }
+      ],
+      "stats": {
+        "market_cap": 192539229718,
+        "volume": 7335173652,
+        "high_24h": 1613.03,
+        "low_24h": 1552.81,
+        "ath": 4946.05,
+        "ath_change": -68.18,
+        "change_7d": 1.58,
+        "change_30d": -5.93,
+        "high_30d": 1687.9229,
+        "low_30d": 1328.5122
+      },
+      "analysis": [
+        "Treiber: Russlands größte Bank ermöglicht Handel für alle Kunden.",
+        "Risiko: KI-Prognosen für zukünftigen Wert sind spekulativ und keine Garantie.",
+        "Einordnung: Die Ausweitung des Handelszugangs ist ein positives Signal für die Akzeptanz."
+      ]
+    },
+    {
+      "id": "solana",
+      "symbol": "SOL",
+      "name": "Solana",
+      "type": "crypto",
+      "coingecko_id": "solana",
+      "price": 60.16,
+      "change_24h": -3.56,
+      "currency": "usd",
+      "sentiment": "bearish",
+      "confidence": 0.6,
+      "rationale": "SOL Strategies hat 35% seiner Solana-Token verkauft, um Kreditgeber zu bezahlen, und Investoren ziehen Gelder ab.",
+      "signal": "Token-Verkäufe und Kapitalabzüge belasten.",
+      "spark": [
+        70.9708,
+        71.5854,
+        70.4584,
+        71.324,
+        72.4123,
+        70.4565,
+        68.7929,
+        56.5745,
+        61.1489,
+        59.1642,
+        59.6857,
+        57.9544,
+        57.2939,
+        57.0944,
+        55.8506,
+        54.8441,
+        54.1654,
+        56.016,
+        60.2584,
+        59.4661,
+        57.9814,
+        59.1491,
+        61.2083,
+        61.3421
+      ],
+      "asset_news": [
         {
           "title": "XRP and SOL dominate altcoin ETF flows in 2026 as ZEC, HYPE emerge as new contenders",
           "source": "The Block",
           "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPQkV0R0VHUjJaNDBRM193THdHWTRZblROdXlBb01EN0NYTEV6M0JRTFV4WmM0Y1VNQVRELXNRYzlrVXpQRDFUbFVQMTVFdHZ0MVRKRU9oSzV0Q3RCc1had09qeUpmX2hYdmpUMFVsNlpRZi11QVVxeTMyd2FkVm83MkdoSkhjSVVTejRXRS1NN3hCWDBOeUg3UkpQM3MxMFBPTWJDMFBYbTNRR3F4YURIY2JRV0hRS1BBX3JLU01kNDRWSXc?oc=5",
           "datum": "24 Dec 2026"
+        },
+        {
+          "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
+          "source": "CoinDesk",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWmxwcXV0TWtULXhTWV84LXhuUEpXNl9hRjZpYWs0ekNQWTItVFV0em12Y0MtTWlPeWlCdTlPX2dkNS1QWUlRR0dJNzdYWkRLdWotX3VMRDJTVVVhd1lmRGZfYTZqcHJ1elBuYVEtUFVYZW1SRHVwY3hiMjB6TjdwVHQ0NTN4SnA3LUlUb2pSdGhZODJWQmFMb3VRTXB3U0FHTjFXTzRZemFqV0hZR1M0SjZaUkEwd2lPSTZWRTJ6bGM0cV9LQnRlSEVtOXA?oc=5",
+          "datum": "24 Dec 2026"
+        },
+        {
+          "title": "Solana Wallet Guide: 10 Top Options Compared for 2026",
+          "source": "FinanceFeeds",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9LSXN5TEwzYXBEMkRhNzhBcFIwQ0VuVmZLbTcwazR2QmFEZ2JrYmVISTg5Q21wNXFPcEs2ZEVwRk5pcng5LU9SUzJlUU5RVnJ4THRVWHhpWXZueFFQSU1RcDJzMk9HMDhDNzJ4dFhrMA?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Solana Fund Feels the Chill as BSOL Investors Withdraw $6.5 Million",
+          "source": "TipRanks",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcGJ3Ni1PY0ljNHhuZVRIczYxZTBUZVdVSDQ1VEt5cEZwS1FTeU5mTWhLVlVMcmRXWVNBX3VFRnE4a3NSVGVlR01ZREVKWEs5TDJTb3UyaHNkd0VMY0JucE96RWUtV3R0dlVJX3EzTGNwU29RR3NlQl9CYk4zWkZLWnBVZ3M3ekNMOG9uN2pZZ0RwazAydG9nRUlXS1RfQjk2OVVZd1RKeDJLNTY3V09LazNhNA?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Ripple Is Bigger Than Ever: So Why Is XRP Losing Ground to Bitcoin, Solana?",
+          "source": "Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxORGdYcFFEV1Q0UTJPWXFleHFOdHNiWlhhUWQtRnB0Y0hiUHRHX293ZlE1T3BDb0Q3cmFpWDJKellPX0E0MzcxaEhnNHJIODlTVGw2US03X1FNeG4zd0lJeGZTbUduWHI2MHMwekVFT01zdi05QnRpcGJXdEpHMy1nTEJQZnJ1bEpVcElMTmVaT0VXcXRMbFFNQmJVX0ZwX19EWFNqMVNUYnFJMlFwa2RhMW51d0xDb3lQNWt1b285ejhXSW9WcXVSQlJQMzhRVDA?oc=5",
+          "datum": "25 Dec 2026"
         }
       ],
       "stats": {
-        "market_cap": 37141185771,
-        "volume": 3062290539,
-        "high_24h": 62.61,
-        "low_24h": 59.65,
+        "market_cap": 35892335699,
+        "volume": 1735713004,
+        "high_24h": 62.42,
+        "low_24h": 59.56,
         "ath": 293.31,
-        "ath_change": -78.77,
-        "change_7d": 6.1,
-        "change_30d": -13.03,
-        "high_30d": 72.4762,
+        "ath_change": -79.49,
+        "change_7d": 1.8,
+        "change_30d": -13.57,
+        "high_30d": 72.4123,
         "low_30d": 54.1654
       },
       "analysis": [
-        "Treiber: Allgemeine Marktstimmung und ETF-Zuflüsse stützen den Kurs trotz interner Verkäufe.",
-        "Risiko: SOL Strategies hat 35% der Token verkauft, um Gläubiger zu bezahlen, was auf finanziellen Druck hindeutet.",
-        "Einordnung: Die Widerstandsfähigkeit im Markt ist bemerkenswert, jedoch belasten die Verkäufe zur Schuldentilgung die Stimmung."
+        "Treiber: Dominanz bei Altcoin-ETF-Flows ist ein positives Zeichen.",
+        "Risiko: SOL Strategies verkauft Token zur Schuldentilgung, Investoren ziehen Gelder ab.",
+        "Einordnung: Trotz ETF-Flows überwiegen die Nachrichten über Token-Verkäufe und Kapitalabzüge."
       ]
     },
     {
@@ -283,8 +283,8 @@
       "currency": "usd",
       "sentiment": "bearish",
       "confidence": 0.7,
-      "rationale": "NVIDIA sieht sich einer Herabstufung und der Konkurrenz durch Broadcom gegenüber, was die Investorenstimmung trübt.",
-      "signal": "Herabstufung, Konkurrenz durch Broadcom.",
+      "rationale": "Analysten senken Kursziele, und es gibt Diskussionen über mögliche Kursrückgänge.",
+      "signal": "Analysten senken Kursziele, Rückgang möglich.",
       "yahoo_symbol": "NVDA",
       "spark": [
         149.3,
@@ -312,34 +312,34 @@
       "stooq_symbol": "nvda.us",
       "asset_news": [
         {
-          "title": "Here's the Price at Which Nvidia Stock Becomes a Screaming Buy for 2027",
+          "title": "Nvidia’s biggest bull resets his stock price target for 2027",
+          "source": "TheStreet",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUVh3aXZwLWIzZ0JIZW5OZXJzWkE3dkhncjZkS0x4c1ZOTG1jSGE4ZkNMYjdBMmt1QVhpbk12cUJ2ZGg2c1hkaV9hbVRCTjZCbmU0QlBVM3E5c1lqdno4b2p3WFZyUC15VlJCdEl6a0QtOWFNaWxHUWdvOVNYaW52UWxPWmVrSElvUlEwY1NlRC1VX0t6VnlYZldLdGViTm5qbmc2NQ?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Could Nvidia Stock Really Fall to $62 a Share?",
           "source": "The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQc3BidW9TR3ZXNk02eEptam5hUmFsaG1MTElTeHVOQjFwRHh1cjJmelF1Y3I4RmtSV0JyeWg0anRwYnZ0Mkd4aEw0QVJmcWJWMUhjY1JPa3VkYnRlYUVRV2l5dGpJUkI5YjVvdkdDVl9Xd1ZFQkhnNVk3YzNEUk55WHpvY05NZmlxUGJGVXI3TkV3REY1WnVlYkJNZnJuM0hoektaZTJkNUdtN3VMMF9YSUtKYw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcEFqQWp5QWs1RE01aXVIU1YyaXlWX2VmT1QtM21vdXctbHhkeFlWeHhyeDVJUEFRUDhjb0dzV3Z4MWhfVUtvNHJ2UGp0VUgzMjFuNVBIU1VBSXdBOC0zRmhQNHc1bVB3QmZrd0hqZlN5QU5ac3VGeEM3XzFHcHpFa3VEdmtZUEwzM0s1YzBEMFM?oc=5",
           "datum": "24 Dec 2026"
         },
         {
-          "title": "Nvidia Stock Cut Puts AI Data Center Financing In Focus",
+          "title": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell?",
           "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPa09SWnYwc3h6VFN2eW5WUmswVUpTTVM2cFgybFVyQ3FTWnhNeXdjU25xUG5ub01ZZGZkdWxvdjBMcDVOanpCSENfNjNxN0l4YlBTZjlWbU1wbm91TlFmZzQ1N1VkVkFjNExuUEFhVXBuY1ZqUVBuT0ViQmFjdVNHdUZmaFg5S2J3ZjdSbkIxWnI2Zw?oc=5",
-          "datum": "25 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdXdHOWI3NUJFTUhTN2FicENSRlFzY0JSS2owdXNjb19NQ2lwWGx5ZUVMSm9yYS1LNTV0aGZhTWYtcWZBZXBUVTVHZk5ueWJHYTFLSU5QUWtaN1JuZ09TYXpMNmlOeDFWd3NQR2t3UDk5dk9iSHo5N2liTUJqZUswMWd5T2gtTHdMZUVwRnZqT29meDRhT3QtZGQ5ckdwYms?oc=5",
+          "datum": "26 Dec 2026"
         },
         {
-          "title": "Is Nvidia Stock a Buy Right Now?",
+          "title": "Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead?",
           "source": "The Globe and Mail",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPR1BXOUxHV0NfckNPM05hNWI4OXpsbVpYdk1Ic25ydmJFeVZBWWVwcFItRW5mdzlOSHFtOFpvWWIzc1RkWWQ2YS1aX3p4YmJDcnFfSDA1eDR5b25tT2hNX3Jibi1aZXdrSUpfNnh1ZzI1MUF4ZWpkX1huRUtJaDlkM1dKVnJhQmJhWlF6OFlGV21ObzVmeWUzSjF2T1dvQjhISkpmd2FWMFRBVEJpY2VROGJlM1lyajJmTlE?oc=5",
-          "datum": "25 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNdkJzZ3ZtZ1FPSER6M0JWZHliaDhSOXdfS0tXV1piTl9nQ0s2M3ZieXVzSG5Hak1qS21pdEV0dVRqSTlmOThJS0RzNlozRWRWcEVoWDNuQW05Z3I1ZW9zZnc0ajlyd3BBbTRlUGtLejNzU2EwNXRXZDJWUkVGWGlaeGI5M1hIN0l6Y1ktVXRHWk5oQ3AzM1pBZ01nRzYzVWlZWmN5eHJ3QlNsdWNRbzVLOU5tYTJJc0xoTkxNeWctRWhDUjRrbGU3bjh2NlRRakd2RE9PUUUyS09jS0c5bUFNZEtnQUtWaGlX?oc=5",
+          "datum": "26 Dec 2026"
         },
         {
-          "title": "NVIDIA Stock And 2 AI Infrastructure Picks For Data Center Growth",
-          "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcDhoTmpEOWFlTzZ1UV9qOTlzNUVIcS1JRW9tbkhjaHZqY3BMZlpIWmJfdWhybFMyYTZKSElnbHVIOXBIWnhkVEJJcVd6a0hqeERRWEJFbHUtUC0yRGR0ejBtQk5lMzh4ZVhwRlJEZF9CYmQ4LWQ1VmhvQ00wX1E2X0FKOUdfWDVTdXl0SnFhNU02OFRBbTRncU1yNUo?oc=5",
-          "datum": "25 Dec 2026"
-        },
-        {
-          "title": "Michael Burry buys Broadcom, says it is ‘natural winner as Nvidia’s reign fades’",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY1JJemJJSmQ2S3N5M0NjVXRJN1B2UlhPQ2Zvc2drUEJsQjFnblRVMHlQekJyMXNTSnpGUnA2dW8zdy1vZnVvY3Z0OXFyNi04OVRoQmFJVTRhSmRIaDNTUmhmNjZLVVNwbEdTalI0WkQweGQ1R29yUkFWMnN3N3BlWGtndkF5RUhKXzJXUmdfeE1CeUM3eXFfamg1clFJV1pSZ2t6d2g2bFlBOHI5eXZ3ZEh0TQ?oc=5",
-          "datum": "24 Dec 2026"
+          "title": "I asked ChatGPT to find me the next ‘Nvidia stock’ and it gave me this…",
+          "source": "Yahoo Finance UK",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPSTdxcXcxaVZndGEwRVZLY3NvaVRReUxDTUU4WXZQcDZtU2RFUC1sb0hnVkpVZWQtRExIZFE4UjVPWWtxdHB4Z1ZMd1kwbWtMUlg3OFlYN0pjRXFnZ3ZJSkdncUF0enBIVGZiSGdaUzNTYzRzVWVhc1JTWi11MEhSYWRpcFd0emM?oc=5",
+          "datum": "26 Dec 2026"
         }
       ],
       "stats": {
@@ -352,9 +352,9 @@
         "change_30d": -5.0
       },
       "analysis": [
-        "Treiber: Fokus auf AI-Datencenter-Finanzierung und Wachstumspotenzial im AI-Infrastruktur-Bereich.",
-        "Risiko: Herabstufung der Aktie und Michael Burrys Kauf von Broadcom mit der Aussage, NVIDIAs 'Regentschaft verblasse', belasten die Stimmung.",
-        "Einordnung: Trotz des Wachstums im AI-Sektor gibt es zunehmende Bedenken hinsichtlich der Marktposition und Bewertung von NVIDIA."
+        "Treiber: Langfristige Bullen-Prognosen für 2027.",
+        "Risiko: Analysten senken Kursziele, Diskussionen über möglichen Rückgang auf 62 USD.",
+        "Einordnung: Die aktuelle Nachrichtenlage ist von gesenkten Kurszielen und Verkaufsdiskussionen geprägt."
       ]
     },
     {
@@ -367,8 +367,8 @@
       "currency": "usd",
       "sentiment": "bullish",
       "confidence": 0.8,
-      "rationale": "Apple wird als 'Mautsammler auf der AI-Autobahn' gesehen und plant weitere AI-Fortschritte, was Analysten optimistisch stimmt.",
-      "signal": "AI-Fokus, Analysten optimistisch.",
+      "rationale": "Analysten sehen Apple als 'Toll Collector on the AI Highway' mit erwartetem Aufwärtspotenzial und produktreichem Jahr 2027.",
+      "signal": "Analysten sehen Aufwärtspotenzial, produktreiches Jahr.",
       "yahoo_symbol": "AAPL",
       "spark": [
         355.58,
@@ -396,9 +396,27 @@
       "stooq_symbol": "aapl.us",
       "asset_news": [
         {
+          "title": "Apple Stock: 2027 Will Be a Product-Heavy Year",
+          "source": "Barron's",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSThXSlBKaENGdHNCek5xMlNESlJzTnZRVVQ1dFVDdU9scHkydHNlYmJBMzBOa1hFUFU5UlV6T0ZBZlF6cjBtNTRKc185OHZ6VkNCUjFmZEJvT1pCeE5Xd3hoM1hjNmZlS0RtMVctTTFRX3VlR0k0c0kzeHp6TllTZW04dw?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Prediction: A $12,000 Investment in Apple Now Will Be Worth This Much by the End of 2027",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNV3EwSFdUNFJLb1kzODJNVElzNll2SjdPUVZ6SElaVmFZRktFajRHUGNWRHdNZFJmSHNSYjZnZDNBOXRTZGpHb0hJOUltLVAxbk81XzE0c2wweWlmVUtzTGtGVGh5MlF0T3JMeUlGaWxUM2s3RVFnSzBqZzEzZjRYT0Vzc3BNODY1THlmRjZYLXI0RG1EMElZc0NVOUZ3OGJT?oc=5",
+          "datum": "24 Dec 2026"
+        },
+        {
           "title": "What Apple’s Stock Ascendancy Signals for AI Devices",
           "source": "The Information",
           "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQbWVCbWRoN1lIOVFtaVV3RVF5b290bU9EUXlCbXlPY1pZUEZjY2l4MUpfQXpzT0l1c05GbnF6S2xnTm9Pd1J2SlNkX2NibXpuUUxvQXRETWExRnA2TllDUXYtTG94NlFTZGtldkltdkRraDRSX1gyQ3dUa0dtU0dqRm1US3hIaUZDbnJtZ1loS3MzNkZicnVValF2ajJxS3M?oc=5",
+          "datum": "24 Dec 2026"
+        },
+        {
+          "title": "Apple Stock Forecast: Top Analyst Calls AAPL the ‘Toll Collector on the AI Highway,’ Sees 17% Upside Ahead",
+          "source": "TipRanks",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTGVQdFJXWHJfdEhmLWE3NXU1Rm9ydkt5ajJlNmJJZEdnUXB2T3B4WC1qNjJRbTVWb1dXMm1LdU5DRGN4Zlh4MXVpeXhfVGdwUXRoejdlNWZZXzVMUnBaa2wzS3RuaHFLNlpaNVN2WF8zOGxsT0J4ZDBBYmpsT01Zc2FjRGZWTjJFWjhoSm5XMXJXeU0?oc=5",
           "datum": "24 Dec 2026"
         },
         {
@@ -406,24 +424,6 @@
           "source": "Investor's Business Daily",
           "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTXU3TGtkMDlyUVRMT2NPZlR3UTZubmpFVy1IbDlrVk1Ld3ZKVjdoNko3blRXT0lHUE41Tm4zR09BTmhoWGItcXdjWll1RlI4N0hGTGlDc1NuZTZUMUxOemNaNEREbEZScjJZSVF3VlJTWDBIeWZGTG1vM1puSExtVUhib0FPZzNPV3VscFhhRGpIMlVFRm1jbEcwLVZHZlR1VV81Zg?oc=5",
           "datum": "23 Dec 2026"
-        },
-        {
-          "title": "Trump Accounts top Apple's App Store as SpaceX shares are dispersed",
-          "source": "Business Insider",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3X09malB0VXJQRzN2c0htTzBDMVpZZWNSLVZWUHpDQjVXRHJJRHNqODVuNmpMVVJ2OTljb05XT240aWhyaGRBNzc1SnB4dms5UjJQWk5lb2VYVlE3bkR6QjBWbEZKdE83VURicXBreWR0SzI5VTVnM1p1Qlh6b2s?oc=5",
-          "datum": "23 Dec 2026"
-        },
-        {
-          "title": "Why Apple Remains Matt Maley’s Favorite Big Tech Stock",
-          "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVWdHVWxsS1NCYlY4Rnp6ZlZyNjNmYnFOaHlsQmwtOE4xTjh3LU5JVkpWaFFqN3BkV0tRa1JheEZXV1RTcTRTN1hKYkNaOUt6ck9jQUd0Zk9pVkhIRmkzeHBKS0hybHF0UWc2WU1mdTFOVnBnQlFULVlrd05SbDNWWA?oc=5",
-          "datum": "22 Dec 2026"
-        },
-        {
-          "title": "Apple Stock Forecast: Top Analyst Calls AAPL the ‘Toll Collector on the AI Highway,’ Sees 17% Upside Ahead",
-          "source": "TipRanks",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTGVQdFJXWHJfdEhmLWE3NXU1Rm9ydkt5ajJlNmJJZEdnUXB2T3B4WC1qNjJRbTVWb1dXMm1LdU5DRGN4Zlh4MXVpeXhfVGdwUXRoejdlNWZZXzVMUnBaa2wzS3RuaHFLNlpaNVN2WF8zOGxsT0J4ZDBBYmpsT01Zc2FjRGZWTjJFWjhoSm5XMXJXeU0?oc=5",
-          "datum": "24 Dec 2026"
         }
       ],
       "stats": {
@@ -436,9 +436,9 @@
         "change_30d": -2.79
       },
       "analysis": [
-        "Treiber: Apples Rolle als 'Toll Collector on the AI Highway' und geplante AI-Fortschritte sowie Smart Glasses für 2027.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist sehr positiv, mit starkem Fokus auf zukünftiges AI-Wachstum und Analystenvertrauen."
+        "Treiber: Analysten sehen 17% Aufwärtspotenzial und Rolle als 'Toll Collector on the AI Highway'.",
+        "Risiko: Langfristige Investitionsprognosen sind spekulativ.",
+        "Einordnung: Die Nachrichtenlage ist überwiegend positiv, getragen von KI-Erwartungen und Produktplänen."
       ]
     },
     {
@@ -450,9 +450,9 @@
       "change_24h": 1.4,
       "currency": "usd",
       "sentiment": "neutral",
-      "confidence": 0.6,
-      "rationale": "Microsoft plant AI-Integration in Office, aber die Aktie gibt nach, und es gibt Berichte über eine ungepatchte Windows-Sicherheitslücke.",
-      "signal": "AI-Pläne, Aktie gibt nach, Sicherheitslücke.",
+      "confidence": 0.5,
+      "rationale": "Es gibt Bedenken bezüglich der Verlangsamung der OpenAI-Fähigkeitsgewinne und ungelöster Sicherheitslücken, aber auch Diskussionen über günstige Bewertungen.",
+      "signal": "Gemischte Signale: OpenAI-Bedenken, Sicherheitslücken, günstige Bewertung.",
       "yahoo_symbol": "MSFT",
       "spark": [
         489.93,
@@ -480,34 +480,34 @@
       "stooq_symbol": "msft.us",
       "asset_news": [
         {
-          "title": "This Magnificent Seven Stock Could Surprise Wall Street in 2027",
-          "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTWhHVUc5YUtLU3B4Yktmb1pZTFdlMDgtZUtNQkhQT2lNSFVTZllVc0UxMHYySVlkcFo0YVNDOFl1dnM1MWQ4cUhmWktjZElKNEUzaDJzZU96QlZWTmNDeTZSNk9uVm1CN04yaDJ2b3pYcTNrUjB0OHFHNEwtVFF3U1RiWXhiQkR1TmVjSDU4OVdfUFdCRDRLRDJ1T1FXWDZlcUVwWXh4OEtqbDg?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "Microsoft Plans for Office’s Future in an AI World, Microsoft Stock (NASDAQ:MSFT) Slips",
-          "source": "TipRanks",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRG4tY3R6M2VVdkl6RGdmMk5yczZqRjlXcURVTEI5Q1lqYzhDLWZCSEZHeGxUS1czamo5UDh3Z2VTREt5aGZuaVFtRVRUajNTWVlxM1lNeC0wLUZTcVB5SzZuaTJhcWkycHI2dm5BMS1zZWkyRWhQWGZEZ0Q1V1lKNzVSZlFQVTljcFB0akNrVEs0T1UzdG9XRlZLMlEtam4wcGlHZWJ6QUdQTS1SYl8xNEVn?oc=5",
-          "datum": "23 Dec 2026"
-        },
-        {
-          "title": "3 Ways a 78-Year-Old Can Cut the Risk in $800,000 of Microsoft Bought in 1996 Without Selling It and Handing the Kids a Tax Bill the Step-Up Would Have Erased",
+          "title": "Sam Altman: OpenAI Has “Substantially Slowed” Its Capability Gains. That’s a Problem for Microsoft",
           "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUFFQZG9LVmtDYnM5a0R2QXFZSWVRa0tPQnJkMGZZeDlBelU1U3oydUNIeXg4eUdLeHk1RlRrTHAtc1ZydUNwbWNRTEFUMmlRalBuRG1NMmZzYXp2Ul94Yjl2OW5sdHVZMVoxaWk2MHFBWXNrdTh3WXhqOHhMQnExQmxlRGk3YUJnajE0?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQjZhUm82Qlk1SWRZZVBhbU9EaEw5OVgyN3FfMGQ4SXRaWk9MMW9nTEoxcHMwdnVnamljTXRYaGFPY2lNd0UwRmNVVVQ3TkUwejdKUEZFb0g3UUlFQWRfXzZESFB4M2pwcnRjLUlYZXhwdTA2TkNHWTRlSXp6YXFNRnBaYm5BUzg5LU84QkpDblVoR2RES2tMS2VpUElCcjlyaGNmaw?oc=5",
           "datum": "25 Dec 2026"
-        },
-        {
-          "title": "1 Unstoppable Stock to Buy Before It Joins Apple, Nvidia, Alphabet, and Microsoft in the $3 Trillion Club",
-          "source": "The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNkp2cEs3RVlvMkhQeTM3TzhWcW1leXh0OWRxUkJ0VTNVZ3B1QlZZV0F5SHdYMWpOWHh5aURSY0J5ZU1nUExCNHNENGJUNFpNQTVqbmt3d3hfcUFUcmFzaUVvVDVOQzJ2RVZ5X2toRnN2bXF1VnVabmN2Mm1ZQkZtTkdRa1JwTk5NSjVkZnhELXBkMnFvT0JWWGZhSU55M3NqZjhnbjg3eVktRDJFNGpBQTRzRTluMk9sZUhCLTRiTGlNUQ?oc=5",
-          "datum": "23 Dec 2026"
         },
         {
           "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
           "source": "BleepingComputer",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSVFxOEh0Vml4V0NnLTRjcVJ2VTY1LVRTMTUwZWh6eUF1enZYbzJ2WlRQRmJSY0VCTXp0VXZQMGZJTzd0dkR5MjNQcURiV0s3dmlUZXI3eVBFZ2pWT1FQbFNLa3FYekUwQmxfQ3JMejBYWVJsR1p1MFNvenVCME1fVXZuVVpqcFFqa2xXcFNZYXFBamhxVkRzV0ZnTk5QN1VRU2lScW42S1l6SVnSAbABQVVfeXFMT0hRWFl2YmZtSEtlLTlVOWJqQ082RVNaZmtCSmxhajFnUDJkNWE1T3NoM09XX2lLVkhVZUZaeG5Sb3poS2Q3TnZtYTFCNkpEY0hCQlhFSTRXWkZBbWFPcWxleFl0aUxvTWV5N1VoN29HMGpJQ28tYmJBd0pULXBxYVFVcW4xZEhpU1F0SzhuR0ttUEhTeVVMZkkySFlxS2NwRHYyOXJXQUQ1bVhvc0Zzd2w?oc=5",
           "datum": "24 Dec 2026"
+        },
+        {
+          "title": "I Own Nvidia and Alphabet. Here's What It Would Take for Me to Buy Microsoft Stock in 2027.",
+          "source": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRDRTckJRVWREM3N5TVplRGcwVU1xSER0dFNqQkNVd3RHY1ppMGJfMjl2MjZaVUZocjFtSHJibXJONXIzcWR3U2lDc1ZGQmZFbTh1U0thZW05R0Y2WW9YRjFRT3NUYml5ZzFJX0M4eVZLLWhleExVb3VMMkczeFJiNDZQSUxxLUlDRnI2RXVfWmVfdjdIQkZRcGtPQjktR0tQZG5GTC1aTmZBbVJLc0NSSDBSR05KVGZfbTBuSUxlQkREQjZaWXN2TENFX2s?oc=5",
+          "datum": "24 Dec 2026"
+        },
+        {
+          "title": "3 Ways a 78-Year-Old Can Cut the Risk in $800,000 of Microsoft Bought in 1996 Without Selling It and Handing the Kids a Tax Bill the Step-Up Would Have Erased",
+          "source": "24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxOSHQwT2x5aW92S1lLVVRYWkxvRWROcEM2djdvZGR1RmpMZEllUmVQcllxbzExaEs5dVRKRjB0VXRaWC14WS1BeEdaMG53cTBYTlowOVhnU1FSSW40ZUtQVkhVRFJER1g2MmZ4TjBic25wcHVFWnRTcFNMQkRzSENKVjN3elVfY0UxRWhBZDJSV1ctbHh6eDlIcGJPbXVERlFxLTFOam5hOGhZWkJkaFJ0cjBNNjZoaXFTeExUYXpvbWNNQXBTckVzd3pyRFVkaU5SVS1OS09UTTRGUUZ4c1lvdWRXMFFKVnpKWFlVekc2RHg2X1NXT1kzWXhzemNzMzBLeFYzUlg3V1ZQNVhiZmQwbGo5NG4xVThTc0ZLUUV6VV9fQnJGc0l0bkpCbFRKMGxT?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Unusual Put Option Activity in Microsoft Ahead of Earnings Next Month - Is MSFT Too Cheap Here?",
+          "source": "Barchart.com",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUDF2UzNjQ3hGMWZRNTVxYlc1eHdxNWlESklhWld5OGl3MUVlbEl0RDFmeDliY1FZRVpkZWZHTVY5Z2xPMVprLXJEcmwwUHE0enVRZjdjQklvbUFaczdlcm1EWC1haHh2bjZWRUpEN1lESGNLaE04RWZSSWhjeG5MN0dfbzJBQUE5d0g5TDFhMGpOMGZBZUM3SVhxX19aU3NFNTdqejFqUkUzUC1QQkZPRENHVUNUM0FpWU9EZXFEOWpfbVVxdXlXa2RZRXFObjRpQUE?oc=5",
+          "datum": "23 Dec 2026"
         }
       ],
       "stats": {
@@ -520,9 +520,9 @@
         "change_30d": -4.76
       },
       "analysis": [
-        "Treiber: Pläne für die Zukunft von Office in einer AI-Welt zeigen Innovationsbereitschaft.",
-        "Risiko: Die Aktie ist leicht gefallen und es gibt eine ungepatchte Windows SMB-Schwachstelle.",
-        "Einordnung: Die AI-Strategie ist vielversprechend, jedoch dämpfen der leichte Kursrückgang und die Sicherheitslücke die Euphorie."
+        "Treiber: Diskussionen über mögliche Unterbewertung vor den Quartalszahlen.",
+        "Risiko: Sam Altmans Aussage über verlangsamte OpenAI-Fähigkeitsgewinne könnte Microsoft beeinflussen.",
+        "Einordnung: Die Nachrichtenlage ist gemischt, mit positiven und negativen Aspekten, die sich gegenseitig aufwiegen."
       ]
     },
     {
@@ -533,10 +533,10 @@
       "price": 393.52,
       "change_24h": -0.13,
       "currency": "usd",
-      "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Teslas Cybercab-Pläne sind vielversprechend, aber ein Unfall und die Notwendigkeit eines Neustarts in Texas sorgen für Unsicherheit.",
-      "signal": "Cybercab-Pläne, Unfall, Neustart nötig.",
+      "sentiment": "bearish",
+      "confidence": 0.7,
+      "rationale": "Cathie Wood reduziert ihren Tesla-Anteil, und es gibt Bedenken bezüglich der Produkthaftung für Cybercabs.",
+      "signal": "Cathie Wood reduziert Anteil, Produkthaftungs-Bedenken.",
       "yahoo_symbol": "TSLA",
       "spark": [
         380.14,
@@ -564,34 +564,34 @@
       "stooq_symbol": "tsla.us",
       "asset_news": [
         {
-          "title": "Elon Musk's $29,990 Tesla Cybercab could be a wake-up call for investors",
-          "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPc1hBNi1ka2xhQkMyY1NIYUpWR0ZxUHB3Y0w1U1p3ZzBsRXE3R0pELXVRRDYzUDJZZUlpNjVUZTZsMGxubUpETVRsVk9XSkpOaTcyd0lqWEhGdlRKM2VVaTE3US02VXoxZWtqZDdnYTRSQVk1ZmJnT2pESVk2Qk0ya0gxS0VEa0N5ZGVmNG5JOVEyZTJNLUpGQTM0OUpGbXpJbGlmTUtRXzZMUFNKS2NEamIzbXlGMHJLVWZuSUUwVW53MEN6UE80RkxjdHdrUQ?oc=5",
+          "title": "Should You Pay $400 for a Share of Tesla Before 2027?",
+          "source": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMklGbHRkZTc4SUNsamxDMF9TaEllNzlTT1BiS2lBZkhHTk9rcV9QaGFTU3Q3OXVieEhvWV9EaDBDNUI4Y2hDdjQ5ejZLajVSbFdyZ1pXWWJmaF9zVTR4eDk3OGduWEllcE1vNTZUVTNqZk9JTXR0UERJVTA0c0hHZ3hxRmhfV3lqdTcwdUY1cjNhMHJlc1ltelVkRHE1dw?oc=5",
           "datum": "24 Dec 2026"
         },
         {
-          "title": "Musk Calls Cybercab “Something Special.” Tesla Halted It in Two Texas Suburbs After a Crash. Bulls Need a Restart Date",
-          "source": "TIKR.com",
-          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPYm90N1BkLWY5V1Z6OXhfY3lXdXBleEdObFJoUHdlSTM3bUo0NnFTYkIwa08yTWtJVThtRlo5RGpYTGFONmViZ2FoaE9FZVBraWNSbV91dUk0MFAyYTNYRGhrSWdITW1HYkJXZFgwM2N1WnRlZjlBc1V0ZUpwYzJBWFl6Y0IyX1hMUG9tdEdsVUhjb3VWaUxfODk0V21SdFhMSXZoZUZqbE9GaE9ocU1JLTVqZmtmVWJ3akhZMnM0Y0FROWNIeTVSNjFMcjY0eWhHdUdDaVhaaw?oc=5",
-          "datum": "23 Dec 2026"
+          "title": "Cathie Wood Cuts Tesla Stake — But Loads Up on This Biotech Stock",
+          "source": "TipRanks",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPckZPRElxV0YwRE9oUXl0clhfRUJ5cWxiQnhPLXI5M3EzTDQ0VGgyamhqN3BhMUVTeE9LUzlEcGhnZEREVFcyaFYyMjRucEo2a3NKQVJ6bkFiQXdEVFVra0dncW1HVE14QmZUeGdOeXRja2tBQ1JzdjhXakdvdVVvTmNqaVA4SXVXVGZsQ09PbVB4Wk5ZMjRsZA?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
-          "title": "'Tesla Went From Zero to 2M Cars/Year,' Says Elon Musk. TSLA Has Jumped 12% in a Month but Is Still Down 14% This Year",
-          "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNN0dHNWlzZlFLTDJMN2Qxb2NhLXI0UklhZWZ6aEtqejdQSDhub3V2X2ltMlJLSjJGYmJ4aTBGaWdzRFc4TGJfNnRGMXF5T29JeUVHTU0tMHRKaGdkbEtkX2wxTW5pS1NJTjRzOVJCM2I2NEMxRG5SVHR4dW0yd1ROR2s1SEx5a0JRRWNHRTc4VmxKNTFmcEdFRlJvOFFWRzB4VXJENTNVY0VTdG1KQzhGaVg1Y09UenRtV3pmT1I0cENsMlFra3NoTXhDSTBmeE5HYkQ3ZXZYMU51X3RtRTFHWDdBUDFfR1lzTjl3Sg?oc=5",
-          "datum": "23 Dec 2026"
-        },
-        {
-          "title": "Elon Musk Predicts Al And Robotics Companies 'Will Be Bigger Than the U.S. Economy' And Says Tesla Shares",
-          "source": "Benzinga",
-          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPUkd2ZVlHRktyRElRLWlVZm1jMUJjOVdYY3ROVXdoc2k2dnJyZWx1OWNvNEo0N1Bja2ZHNXNyRVVmWlg1SzR3alNLbFdGMFFKU3AtQVd4S01PdnB6cnlqNUJReWYtWnZVNkFGRDZ1QlFTeWNhbUNiWC1QOGc5Z2FLcVZ4MzVZUk9qa3JSek9oWmg0WHVvckhpQ0lyY180Mjh4d2NSM1lWNnhRR0hheXlqXzMxLUZsb1l3bGVJNjVJcWZGWjEtNWxkLVlyUllqTThYTEd3ZlZkdHBzMkpwa2U1RzNGYkxYU3JFNlpYdFNpNkM2TENrY25DVjJzNA?oc=5",
-          "datum": "22 Dec 2026"
-        },
-        {
-          "title": "Tesla’s First Cybercab Delivery Highlights Lead Over Autonomous Vehicle Rivals, Says Gary Black — Sees SpaceX Merger Talks Resuming After New Year",
+          "title": "Tesla “Has Not Assumed Product Liability” for Privately Owned Cybercabs, per Jim Chanos. So Who Pays When One Crashes?",
           "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeEZ2RVBRMHhjeEJSdTB6bUphUzdTdHVDZHdHS0NqX2l6ZFpjcm9OeTJaandMUzZjLVNJQXdTTVF2NW53VzJkS0c2UmlUUUFwaVE1S0hhRmFWaDZKNVV2RERlcHBEOTBQWENRbDJhVlB0a0F1eXFSWlA5eE9SSkI4UzczenpJOU44YnpsVko3aW9mRWJPbXl1d3VRZGgzbXFkT3ZzTmhEN28?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOMDBqWmdoWTV1Q3RjdFJqUnhPVVJaaDBCTndzbW5BN0lvZGVXc3R0S0RuRWRBb2xqQWJJMHc5MERWazAtU3FPLVNmR1YxRmF0VFNxWWFZLW14UXFkWVJVcW5yWnlRaTU4NTVDWTVud3dzMlRKS3NaM1h5SlNCTE5LcmdJV0lSb18wbVhGTEtHeHBXUUJEbjdleVVkZVIzd0V6ekE?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Robinhood Plots a Tesla-Style Payout—How Many Billions the CEO Could Get",
+          "source": "Barron's",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUE1hbEc0UDlPQXZ3b3k2b1RYOTlZWnFNM1pwWG1ieldBRjRwZFgweHpjMWNaMEJ2QUtfRWV5X3JOcHlJdjZjU05MazR2anBSTDlaRTB4SEFnczVuVzBRNmhEeDRwbjhVUlNZbGJmYllmWEoxSWEzV3NfRzNGTEswZkctQQ?oc=5",
           "datum": "24 Dec 2026"
+        },
+        {
+          "title": "Bad News For Tesla Stock Investors",
+          "source": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbWx2anRVQk93TERqRndTdUNLTmxuLThGS2Rxczk0QXNlZ205UEhVQlg0NGNQYjhRTjFkdHExTEJ4MHNYX0U4Q3IxaU84V1VFYzBYRUhNM3kzRkIydDBNaW5TTE8xTGJLODhwZFZJQV8xemtsMWRGY29xaHg4ektnd01zOGhTUnN1LUdScENYWEMtWXVNUXNoR2Nn?oc=5",
+          "datum": "23 Dec 2026"
         }
       ],
       "stats": {
@@ -604,73 +604,67 @@
         "change_30d": 3.52
       },
       "analysis": [
-        "Treiber: Elon Musks Aussagen über Cybercab als 'etwas Besonderes' und die Führungsposition bei autonomen Fahrzeugen.",
-        "Risiko: Ein Unfall führte zur Einstellung des Cybercab-Dienstes in zwei texanischen Vorstädten, was einen Neustart erfordert.",
-        "Einordnung: Die langfristigen Visionen sind stark, aber kurzfristige operative Rückschläge schaffen Unsicherheit."
+        "Treiber: Robinhood-Auszahlungen könnten auf positive Entwicklungen hindeuten.",
+        "Risiko: Cathie Wood reduziert Tesla-Anteil, Bedenken bezüglich Produkthaftung für Cybercabs.",
+        "Einordnung: Die negativen Nachrichten über Anteilsreduzierungen und Haftungsfragen überwiegen."
       ]
     },
     {
-      "price": 0.825159,
-      "change_24h": 4.8,
+      "price": 0.805752,
+      "change_24h": -2.43,
       "currency": "usd",
-      "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "XRP steht im Fokus des Wall Street Journals und dominiert ETF-Flüsse, benötigt aber einen starken Rally, um ein schlechtes Quartal abzuwenden.",
-      "signal": "Medienfokus, ETF-Dominanz, Rally nötig.",
+      "sentiment": "bearish",
+      "confidence": 0.7,
+      "rationale": "XRP braucht einen deutlichen Anstieg, um das schlechteste vierte Quartal zu vermeiden, und es gibt einen Vorschlag zur Zerstörung von Ripple-Beständen.",
+      "signal": "Preisrückgang droht, Zerstörung von Beständen vorgeschlagen.",
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
       "type": "crypto",
       "coingecko_id": "ripple",
       "spark": [
-        0.9364,
         0.9428,
         0.9479,
         0.9391,
-        0.9422,
+        0.9387,
         0.9465,
         0.9261,
-        0.7344,
+        0.8506,
         0.7372,
         0.7695,
         0.787,
-        0.8151,
+        0.7888,
         0.7807,
         0.7746,
-        0.7855,
+        0.7774,
         0.7455,
         0.7408,
         0.7329,
-        0.7702,
+        0.7614,
         0.7931,
         0.7781,
-        0.7792,
+        0.754,
         0.7744,
-        0.811
+        0.811,
+        0.8185
       ],
       "asset_news": [
         {
-          "title": "XRP Takes Center Stage at The Wall Street Journal Amid Brutal Crypto Winter",
-          "source": "U.Today",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNYktZVld1T3VOMHZ6cHZVaXk0MUFUaDdrZGxhQmRGX1M2TlN2dkhacnhwbVNXdXlmTHI3NWo1ZGRQTndfOEMtOVVzS3hRcTdiTmJqczF6VE1FaDZUdjZLampESnRnQ1dMWVZnS0VRUkdoa3Z5Wm9LTzhicVc1WVZQNUozNVBRYm5kczlWZ1BGRk91OWZzYXfSAZsBQVVfeXFMTzlBSFB1dk9FWUF1TzJwa21mUHpVRVZlVkZOZ2ZBSWQ5X0NsLWhGX0tObngtOS1QZVBwLTFkYkdwem15VG1UWEZMUk9FNVJBWDZPbElHbWNUZ1RtQjlCb3NfUEVsU1lFa3FjOHdwNzNUSXNrQlQ2Vlp3cTRTRVkxa3ppMDIwWkhwQkNaLVVIbnVRVnVvZmZ3dk5XMm8?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "Prediction: How High Could XRP Realistically Go by 2030?",
+          "title": "We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas",
           "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbU5YNkZMM3p0bHVnOXVMLW84TWY5dDBjUjJobWNESk1oWnRYc3VfdnF2Qms5TVc1ZGFwaFEwZEFuY3Q0WWZHSldaMDc3eE8xb05ZcVN4NzRnWmJhSTI4WG5XbXBGNlYyNWhvd3dGa21YOGF6U3BQVmJucHo5VXhMMVZDTE5Xa0kwZFVzSjlvbVQxOF9lR1VJSFRhUTVMakltRmpVS1ZlMA?oc=5",
-          "datum": "23 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPa2pqOVlkSFJ2cjMxaG84VDFITGhUcTFXaHUxeUlKYUZEbmFMZG5WaXJJV1g2ZUVScFQ1WVRtVWR3YkZRazlKckRKQ01IMmVTQmhBcm9UOW1kRVc1Q2RoeWJfSEdDbDdJaldGbk82SU5pamd2WTFSc2RXZWtJTmkwd3lrX0pITmRBRjByT3owR18?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
-          "title": "BTC price analysis: Focus on triangular pattern",
+          "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
           "source": "CoinDesk",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQR29qc3JjRlNnNHpBeHdLcHFOcTZVMjB6Rk9kVUlUOExKWHhUOHBuY0hHT2tXamJ4Q2dPd3RyVDY5aE5idUJmWjQtc1NMaUhOYkdnOE03RV91U3N4TUd1VXJLYVVkTEtrMG5oTE9vS2c2X044R3ZxTkhaYUZueS02bG1BMmVIU254UDRLUzV1cjhPbGZXQ2w4WGVJWDJCbW8zd2VMWG92b3dQSWtkcGd3MkQ2TTZMVENwMF9BYU00NENHU0RnUFgyS0lrTlk4UHM?oc=5",
-          "datum": "24 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaHE4U1NnY2c4YjZTY2hMVWZqWVY3M0VHbkRnVmpNVmZYZmdGNjRrckFxY0JvN2N0NzlkWE93U3luLVVTUjhveDR2YmltYjc4cjNQQWhXd1gwX2VJRnBaMFN1aHcxNmFfSklQS3h4Q3BjUmNqbDZfOFpjanNFYXVMeGJJVS0zV3dZWk1xeTJxdmRuOGkwOGJlbDVVbGsydlhrVUlhRFRzajB4ZjBob0FvNHZiajFvQ2pkb1ppZEtR?oc=5",
+          "datum": "26 Dec 2026"
         },
         {
-          "title": "2026 Crypto vs. Stocks Scorecard: What $1,000 in BTC, ETH, XRP, DOGE, SPY, QQQ, Gold Is Worth Now",
-          "source": "TradingView",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNd1ZNWktnY2FnZ3VnM1hOZnRiSGdvU1RVTUlyVEotc2htUDVRdmZULTFCdlVKYWd3eTJkMWlXZmc3d1dWUXZWcTdFdF9Ec2xObXIyUFFWRlhrdVBTalFuWUh4cnFrZmpuYVRhakU5cDVYT2VRRG0tN1lhaTAydW0yYWVMOUxKU1VEelNXVjk1WGtjS3lKYW5YRnNYSkFvUkdRZ0EtaDVjQjAxOHdKU2VDNVFFN3c3MWhhbXV3eDJPSnBPMUt0NGRfNGhxVVdELXpVelFXakpJaXdyRmtRZ2p0TA?oc=5",
+          "title": "XRP and SOL dominate altcoin ETF flows in 2026 as ZEC, HYPE emerge as new contenders",
+          "source": "The Block",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPQkV0R0VHUjJaNDBRM193THdHWTRZblROdXlBb01EN0NYTEV6M0JRTFV4WmM0Y1VNQVRELXNRYzlrVXpQRDFUbFVQMTVFdHZ0MVRKRU9oSzV0Q3RCc1had09qeUpmX2hYdmpUMFVsNlpRZi11QVVxeTMyd2FkVm83MkdoSkhjSVVTejRXRS1NN3hCWDBOeUg3UkpQM3MxMFBPTWJDMFBYbTNRR3F4YURIY2JRV0hRS1BBX3JLU01kNDRWSXc?oc=5",
           "datum": "24 Dec 2026"
         },
         {
@@ -678,34 +672,40 @@
           "source": "BeInCrypto",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8ydzFjVDdGSGVNUmNyVVdISkZIQkJKNUJCMlZ5NWwzQXVaeHZvdUFLNHRFQ1p0c3VCR2tvUmhES3ZoaloxXzlwSW14V2FPb0xkaFM0bDlhaTFQU3ZBOTI4dG16RUhwdw?oc=5",
           "datum": "24 Dec 2026"
+        },
+        {
+          "title": "XRP’s brutal year ends with a proposal to destroy $25 billion of Ripple’s holdings",
+          "source": "CryptoSlate",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUjgxX2JvWnNKa2c3Slo1aGNxc2lzNXlISjI0Ym5XX2hZYlhTUE9ScmhOUy1FLTRPWjViNnUxYjN5WnFVUzBhVDFvRXpXX0tCNHo0ejJPbW1POHdMR3pTX2tDYXNhSTVBd2k0YXdCbHA2UGZnYUhQUzg5Q0J6dHhNT2tkUFZfYUhhRWE4elBpOC1zajE3RUFhZ2xzVzd2dkJMTWRFSWc1NA?oc=5",
+          "datum": "25 Dec 2026"
         }
       ],
       "stats": {
-        "market_cap": 52608009681,
-        "volume": 2356740544,
-        "high_24h": 0.830459,
-        "low_24h": 0.786675,
+        "market_cap": 51363979129,
+        "volume": 977677934,
+        "high_24h": 0.831703,
+        "low_24h": 0.799088,
         "ath": 3.65,
-        "ath_change": -77.37,
-        "change_7d": 5.3,
-        "change_30d": -13.39,
+        "ath_change": -77.9,
+        "change_7d": 3.2,
+        "change_30d": -13.18,
         "high_30d": 0.9479,
         "low_30d": 0.7329
       },
       "analysis": [
-        "Treiber: XRP nimmt eine zentrale Rolle im Wall Street Journal ein und dominiert Altcoin-ETF-Flüsse.",
-        "Risiko: XRP benötigt eine 15%ige Rally in einer Woche, um das schlechteste vierte Quartal zu vermeiden.",
-        "Einordnung: Trotz der erhöhten Aufmerksamkeit und ETF-Zuflüsse besteht kurzfristiger Druck, um die Performance zu verbessern."
+        "Treiber: Dominanz bei Altcoin-ETF-Flows ist ein positives Zeichen.",
+        "Risiko: XRP benötigt 15% Rallye, um schlechtestes Q4 zu vermeiden; Vorschlag zur Zerstörung von 25 Mrd. USD Ripple-Beständen.",
+        "Einordnung: Trotz ETF-Flows überwiegen die negativen Nachrichten über Preisdruck und Bestandsreduzierung."
       ]
     },
     {
-      "price": 470.7,
-      "change_24h": 2.04,
+      "price": 465.68,
+      "change_24h": -1.59,
       "currency": "usd",
       "sentiment": "neutral",
-      "confidence": 0.6,
-      "rationale": "BNB zeigt sich stabil, und der Hard Fork im Januar 2027 mit Post-Quanten-Signaturen deutet auf zukunftsorientierte Entwicklung hin.",
-      "signal": "Stabil, Post-Quanten-Signaturen geplant.",
+      "confidence": 0.5,
+      "rationale": "Es gibt Nachrichten über eine Partnerschaft zur Erforschung von tokenisiertem Banking, aber auch allgemeine Preisinformationen ohne klare Richtung.",
+      "signal": "Partnerschaft für tokenisiertes Banking, sonst neutral.",
       "id": "bnb",
       "symbol": "BNB",
       "name": "BNB",
@@ -716,7 +716,7 @@
           "title": "BNB price today, BNB to USD live price, marketcap and chart",
           "source": "CoinMarketCap",
           "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5IMjVMdjNhNHBEWFVBQ2cxbjY1NGdVeUlhdW1mNXk2ZXlzSk9fc1lIencwMGJxYUJaNEsxOWE2TFByUHhqclFWNWxNc2g5bUZkRGRR?oc=5",
-          "datum": "23 Dec 2026"
+          "datum": "26 Dec 2026"
         },
         {
           "title": "Changpeng Zhao (CZ) Sends a Big BNB Signal After Buying the Bitcoin Dip",
@@ -725,22 +725,22 @@
           "datum": "21 Dec 2026"
         },
         {
-          "title": "1 FCR to BNB - Federal Crypto Reserve to Binance Coin Live Exchange Rate",
-          "source": "Bleap",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5LblBtejcwWW1uZ2ZGRUdWZGhWTHpEaExoUTFlOUdESUc0TExiWUd4cTVfQUFrT2VRYWxMMVlqNVRpS2UybVJlWWZUVWdIQTRhUTNrdHZpbldPbk1KSGZvWi1iMUlfYldtN1I4amlzWl9UUjM0UC1CSw?oc=5",
-          "datum": "25 Dec 2026"
+          "title": "Sell BNB: Cash Out to a Bank or Card",
+          "source": "Bitcoin.com",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA5RmNyNzN2OGZFMTJ1R09QZVRMa2ZlOHNHcWRYUnVSbVl0cXNLNnRXbjZhcDZPVkxfSnlPb1JwSW14WVRDelJPeQ?oc=5",
+          "datum": "23 Dec 2026"
+        },
+        {
+          "title": "Binance, KGI Financial and BNB Chain sign agreement to explore tokenized banking and stablecoins",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRmZPRm1EeVVSbTFydXFyWGFBSWhNTVRfd2hpR1hOdjR2cWdLT2gxY0FHendLbW9nbF9tbmNGRmRFNXBtOTJHYV9UckFkSlc1QUVZUGt4cHNTLXo5cXI1YjFuQTlvUTE4MDF2SFg0RlBKTGhhd2txUm5DSXF4TXVjNXhsbHlmdTcyVDAxZUpIc3A4RGU2NW9wd3JqOFo?oc=5",
+          "datum": "23 Dec 2026"
         },
         {
           "title": "United States dollar - BNB (USD - BNB) price chart",
           "source": "Business Insider",
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE01a29CUUZNdmdpZTF5MFdNaTNoaHJjZWtfYnBEMkZBNGp6RmF5eU1yUFVIejJxN3YwanBJMU03TklpZXR0Vl96RFFlMWxMTks0Z2kzaHdVcXBPaEd0ajFYY24tX2M?oc=5",
           "datum": "24 Dec 2026"
-        },
-        {
-          "title": "BNB Chain Hooke Hard Fork (Jan 2027): What Post-Quantum Signatures Mean for BNB Holders",
-          "source": "Phemex",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOdmlVdF95aFpRQjI1dk41MHdQRlFfbzVyTTZKTWVCa0VRNG9jREk4WEN1c3F6WGdRWXgwcFJxWVhRYkdYQzd2UktmR1k4a296bjN6XzMwVEtFdGh0RVRmUEJQQ0tKXzlrajRkZ2dkZXVDYWo4QVpINWRKVFZwY2lfNE9fSnQyal9Ic0E?oc=5",
-          "datum": "25 Dec 2026"
         }
       ],
       "spark": [
@@ -770,31 +770,31 @@
         442.6383
       ],
       "stats": {
-        "market_cap": 61905258809,
-        "volume": 563323050,
-        "high_24h": 475.13,
-        "low_24h": 456.48,
+        "market_cap": 61240571250,
+        "volume": 360367756,
+        "high_24h": 472.53,
+        "low_24h": 458.5,
         "ath": 1369.99,
-        "ath_change": -65.64,
+        "ath_change": -66.01,
         "change_7d": -1.57,
         "change_30d": -23.63,
         "high_30d": 579.5883,
         "low_30d": 424.764
       },
       "analysis": [
-        "Treiber: Changpeng Zhaos 'Big BNB Signal' nach dem Bitcoin-Dip und der geplante Hooke Hard Fork mit Post-Quanten-Signaturen.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist stabil bis leicht positiv, mit Fokus auf technologische Weiterentwicklung."
+        "Treiber: Binance, KGI Financial und BNB Chain erforschen tokenisiertes Banking und Stablecoins.",
+        "Risiko: Allgemeine Preisinformationen ohne spezifische, kursbewegende Nachrichten.",
+        "Einordnung: Die Nachrichtenlage ist gemischt, mit einem potenziellen positiven Treiber, aber insgesamt dünn."
       ]
     },
     {
-      "price": 0.132441,
-      "change_24h": 1.37,
+      "price": 0.127438,
+      "change_24h": -4.27,
       "currency": "usd",
       "sentiment": "neutral",
-      "confidence": 0.6,
-      "rationale": "Cardano bittet ADA-Wähler um Verfassungsänderungen vor einem großen Upgrade, was auf aktive Entwicklung hindeutet.",
-      "signal": "Verfassungsänderung, großes Upgrade geplant.",
+      "confidence": 0.4,
+      "rationale": "Cardano bittet um Abstimmung zur Verfassungsaktualisierung, aber die meisten Nachrichten sind Preisprognosen und Vergleiche ohne konkrete, aktuelle Treiber.",
+      "signal": "Verfassungsaktualisierung, sonst Prognosen.",
       "id": "cardano",
       "symbol": "ADA",
       "name": "Cardano",
@@ -840,50 +840,50 @@
           "datum": "24 Dec 2026"
         },
         {
-          "title": "Cardano asks ADA voters to amend its constitution before the Dijkstra upgrade",
-          "source": "PrimeXBT",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQYmh0MU40azdvb1UyM3JrVEdDdnRpQ0VxSDdYb2FVZWVIRnZQVWtyUjVWLXlSVUZNVDRQYnNxTUhoXy02eGhrZGpLajhtSU9Gb2ZfOGJQN0dlU21IaUFicGZrUnNmNDlGWkJrczlPbFRCNUc5Yk1sRHpMOE9CbWpyLWdFV1kzemVJZ3VOTDVDaWZsZWU2ZXQyWFZnNjVJTmUwNG5Ja0tnYw?oc=5",
-          "datum": "25 Dec 2026"
-        },
-        {
           "title": "Stellar or Cardano: Which Crypto Is More Undervalued Right Now?",
           "source": "Webull",
           "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1CWXJreEYtQlZJTXlUdU9wTDNicXQ4eFJ5TU0yc2VubnRJelFBdURjTGlaWXlpN1c4WGRsMEdGSVQ4Y1J2Wk1ZZmlYcGFzMlE3Z01HUFhLRmg?oc=5",
           "datum": "22 Dec 2026"
         },
         {
-          "title": "Cardano leads way as large cryptocurrencies slump",
-          "source": "MarketWatch",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSXVrT3d1QlQwdWlFUXBDaUdzMEpQUjIyUlI2Ym9Jc28xQVhlcms5UVRCc3lEczJBMHY5ci1OVVhtbDFLeUkxQlI2S0ZQbDYySG1sSEcyU0tVMEN1Y3FpMEtpMUlwMElJT0c1ODk0bTdiYVpGeDNCVEFXdDNiYXRVMnlvQUpqbkR5VVdwQ3lITS14RDRqd2dkTjhPZmJEam5IUVBpeFgtVkEwT0tDMVE?oc=5",
-          "datum": "21 Dec 2026"
+          "title": "Can This Cryptocurrency Hit a Price of $1 in 2027? The Answer Might Shock You.",
+          "source": "Nasdaq",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcDFXbnNLVHJHNVAzaHJwZWhxZ0tBRFl2MFZPcHloTUhpY3JYWk9jSTNQT2NKQURYUWY5bGh1Y1JWSjZka3JtZ3A0aDVPcXVyM1ByV19uTTBOUEw4QlZWS2dMOTNRdUZCN3dQYXNvblZzbHRZMzZVWEhoVUt4XzJBeVA5MktXS0l4Y1FtT0NwNEdhczN1?oc=5",
+          "datum": "14 Dec 2026"
+        },
+        {
+          "title": "Cryptocurrencies Price Prediction: Cardano, Ripple & Zcash – Asian Wrap 24 December",
+          "source": "FXStreet",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQQllzNk9ralBPTVhxYTdDQjJ1S0JHZ1ZNZU9yVVJZbkxEX2lNME9uX19BbW1adVpSUmw4LUUtbzNZMVZSWnpQQ1dBT3p6Ym1tWkozbjhFTGh1eGxMaUNELWF5OGdhUkVjNTk1SkJvY3Z5M2JpUHRoSGFPMW9qWlNwa055RnRFRmdFeThrNXVmeVBuYWZDNm1DZnBQRExMTEIxSl92d05GRkNpaW1zbnBBSnRIcE5IRUJ6clV1RmxPdkp1MWZvSWhSTF9aVUFLZ2FFYWw4?oc=5",
+          "datum": "24 Dec 2026"
         }
       ],
       "stats": {
-        "market_cap": 4981826273,
-        "volume": 296352791,
-        "high_24h": 0.134159,
-        "low_24h": 0.127602,
+        "market_cap": 4794386047,
+        "volume": 233454318,
+        "high_24h": 0.133218,
+        "low_24h": 0.126601,
         "ath": 3.09,
-        "ath_change": -95.71,
+        "ath_change": -95.87,
         "change_7d": -4.26,
         "change_30d": -16.25,
         "high_30d": 0.1553,
         "low_30d": 0.1213
       },
       "analysis": [
-        "Treiber: Cardano bittet ADA-Wähler, die Verfassung vor dem Dijkstra-Upgrade zu aktualisieren, was auf aktive Entwicklung hindeutet.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten, außer dem allgemeinen Rückgang großer Kryptowährungen.",
-        "Einordnung: Die Entwicklung ist aktiv und zukunftsorientiert, aber der allgemeine Markttrend könnte die Stimmung beeinflussen."
+        "Treiber: Cardano bittet um Abstimmung zur Verfassungsaktualisierung vor einem großen Upgrade.",
+        "Risiko: Viele Nachrichten sind spekulative Preisprognosen und Vergleiche, keine konkreten, aktuellen Treiber.",
+        "Einordnung: Die Nachrichtenlage ist dünn, mit einem potenziellen zukünftigen Treiber, aber ohne unmittelbare, klare Richtung."
       ]
     },
     {
-      "price": 0.050761,
-      "change_24h": 1.44,
+      "price": 0.04937683,
+      "change_24h": -3.18,
       "currency": "usd",
       "sentiment": "bearish",
       "confidence": 0.6,
-      "rationale": "Dogecoin erlitt einen Verlust von 5 Millionen Dollar durch einen Angreifer, der gefälschte DOGE prägte, was die Stimmung trübt.",
-      "signal": "Sicherheitslücke, Verlust durch Angriff.",
+      "rationale": "Eine Dogecoin-Bridge verliert 5 Millionen USD durch einen Angriff, der gefälschte DOGE prägt.",
+      "signal": "Bridge-Angriff führt zu Verlusten.",
       "id": "dogecoin",
       "symbol": "DOGE",
       "name": "Dogecoin",
@@ -922,21 +922,21 @@
         }
       ],
       "stats": {
-        "market_cap": 7980253144,
-        "volume": 533396270,
-        "high_24h": 0.051446,
-        "low_24h": 0.04907583,
+        "market_cap": 7762263022,
+        "volume": 320068456,
+        "high_24h": 0.05113,
+        "low_24h": 0.04890212,
         "ath": 0.731578,
-        "ath_change": -93.06,
+        "ath_change": -93.25,
         "change_7d": -17.37,
         "change_30d": -31.56,
         "high_30d": 0.0716,
         "low_30d": 0.0445
       },
       "analysis": [
-        "Treiber: Claude AI prognostiziert einen Anstieg auf 0,95 USD, was kurzfristig Optimismus schüren könnte.",
-        "Risiko: Dogecoin-Bridge verliert 5 Millionen Dollar durch einen Angreifer, der gefälschte DOGE prägte.",
-        "Einordnung: Trotz positiver Prognosen belasten die Sicherheitslücke und der damit verbundene Verlust die aktuelle Stimmung erheblich."
+        "Treiber: KI-Prognosen sehen potenziellen Anstieg auf 0,95 USD.",
+        "Risiko: Dogecoin-Bridge verliert 5 Millionen USD durch Angriff und Prägung gefälschter DOGE.",
+        "Einordnung: Der Sicherheitsvorfall überschattet positive Prognosen und führt zu einer bärischen Stimmung."
       ],
       "spark": [
         0.0716,
@@ -969,10 +969,10 @@
       "price": 292.91,
       "change_24h": 1.21,
       "currency": "usd",
-      "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Alphabet wird als AI-Aktie für 2027 genannt, aber es gibt auch Debatten, ob es ein Kauf ist.",
-      "signal": "AI-Aktie, Kauf-Debatten.",
+      "sentiment": "bullish",
+      "confidence": 0.7,
+      "rationale": "Alphabet wird als 'Heads I Win, Tails I Win' beschrieben und von Citi als KI-Aktie zum Kauf empfohlen.",
+      "signal": "Alphabet als Gewinner, KI-Empfehlung.",
       "id": "alphabet",
       "symbol": "GOOGL",
       "name": "Alphabet",
@@ -1044,9 +1044,9 @@
         "change_30d": 7.25
       },
       "analysis": [
-        "Treiber: Alphabet wird als eine der AI-Aktien für 2027 genannt, was auf Wachstumspotenzial hindeutet.",
-        "Risiko: Es gibt unterschiedliche Meinungen darüber, ob die Aktie ein Kauf ist, und Berichte über neue 52-Wochen-Tiefs.",
-        "Einordnung: Die AI-Positionierung ist positiv, aber die gemischten Analystenmeinungen und Kursentwicklungen führen zu einer neutralen Einschätzung."
+        "Treiber: Alphabet wird als 'Heads I Win, Tails I Win' beschrieben und von Citi als Top-KI-Aktie empfohlen.",
+        "Risiko: Langfristige Preisprognosen sind spekulativ.",
+        "Einordnung: Die Nachrichtenlage ist überwiegend positiv, mit starkem Fokus auf KI-Potenzial."
       ]
     },
     {
@@ -1055,8 +1055,8 @@
       "currency": "usd",
       "sentiment": "neutral",
       "confidence": 0.5,
-      "rationale": "Amazon sieht sich einer Klage wegen Prime-Praktiken gegenüber, während AI-Ausgaben und Agentic Shopping im Fokus stehen.",
-      "signal": "Klage, AI-Fokus, Agentic Shopping.",
+      "rationale": "Es gibt eine Klage wegen 'Dark Patterns' und Debatten über KI-Ausgaben, aber auch positive langfristige Prognosen.",
+      "signal": "Klage, KI-Debatten, langfristige Prognosen.",
       "id": "amazon",
       "symbol": "AMZN",
       "name": "Amazon",
@@ -1128,9 +1128,9 @@
         "change_30d": 12.18
       },
       "analysis": [
-        "Treiber: Debatten über AI-Ausgaben und Agentic Shopping für 2027 zeigen zukünftige Wachstumsbereiche.",
-        "Risiko: Eine Aktionärsklage wegen angeblich überhöhter Preise durch Prime 'Dark Patterns' belastet die Stimmung.",
-        "Einordnung: Die Innovationskraft im AI-Bereich ist positiv, jedoch schaffen rechtliche Auseinandersetzungen Unsicherheit."
+        "Treiber: Debatten über KI-Ausgaben und agentic Shopping für 2027.",
+        "Risiko: Shareholder-Klage wegen angeblich überhöhter Aktienpreise durch 'Dark Patterns'.",
+        "Einordnung: Die Nachrichtenlage ist gemischt, mit rechtlichen Herausforderungen und langfristigen Wachstumsperspektiven."
       ]
     },
     {
@@ -1138,9 +1138,9 @@
       "change_24h": 0.91,
       "currency": "usd",
       "sentiment": "bullish",
-      "confidence": 0.7,
-      "rationale": "Metas Aktienkurs steigt nach der Einführung des Consumer AI Agent Muse, und Analysten sehen weiteres Potenzial.",
-      "signal": "AI-Agent Muse, Analysten optimistisch.",
+      "confidence": 0.8,
+      "rationale": "Meta hat nach der Einführung des Consumer AI Agent Muse zugelegt und wird von George Soros' Fonds aufgestockt.",
+      "signal": "AI-Agent-Launch, Soros stockt auf.",
       "id": "meta",
       "symbol": "META",
       "name": "Meta",
@@ -1172,10 +1172,16 @@
       ],
       "asset_news": [
         {
-          "title": "Price Prediction: Meta Stock Could Hit $1,000 on This Date",
-          "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZldTc3R5VXhqUTlVRDFBS1ZvdVNuTmZ4eFVKOF9SMERJOWZQeEJHbVNtS21udXlFZGpaR0pMdlpOOXR5N01hZnZENXhGZUpPekZVOGhBQk9hSE1LQUtHREo2TlRSaDhyNnUzMjBtX0RLNXRyYl9WZWR4YWdYQUtHa0pYS1luYVBiLTRERWJlX3dwbDV1ZTExTlBRaHJ2WUxR?oc=5",
-          "datum": "23 Dec 2026"
+          "title": "Billionaire George Soros’ Fund Increased Its Stake in One Magnificent Seven Stock by 596% While Cutting Another by 26%",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVFlTakZjNWZxV1BnWURpZHVja3JUMGJNUjlKMnRVN09lZi1TUzFteWMybGFRV0dZVWdBLW9aZjFLUVVXTnJVeWlhLWZReDUwdXllVHhWZWQ3TndtUldESU9PZVJJSXNfZm9YM3FKWDduYjJ6NFRNaXZYeldZQlZWQkR0Zmo0dk1FelFBQ3JfcHhiUlE5SWlQQUEySUU5cUVWdnc2Nm9PYw?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Meta Smart Glasses Sales Banned In Netherlands Over Privacy Concerns",
+          "source": "Investor's Business Daily",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRjhBdDY1djkydFZybXZheUpVYWtUckt5Z3ZtM0F3SV8zNGxLV1ZuNE8zMG5EZXlhenVnQU9IVGNCRFlRcG1XM1E0Ym5wcUNfSHJ5VnNlb1hmQ0RrS1FkcjRBNEx0WnNpSHNaNnBKdWx3bkpfLVUyclplMHUtaFEzZEJmQWdLYXVSaHdj?oc=5",
+          "datum": "24 Dec 2026"
         },
         {
           "title": "Meta Platforms (META) Shares Soared Following Launch of Consumer AI Agent Muse",
@@ -1184,22 +1190,16 @@
           "datum": "24 Dec 2026"
         },
         {
-          "title": "Meta Stock Rides Winning Streak. Why Analyst Says Rising Muse Costs Could Be Good Thing.",
-          "source": "Investor's Business Daily",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZ1QzbXA2bURsb1BmV0tKbkYtWUhuV0ZSRWZWZkR1NTJWS0JKblJWZndtY0U5dVlSLXZ0eDFUSVZfZ01sNFA0cVR6a0otWldwaXZBU0hJdFFDU0Q3S3FsdUxhQ2ZlblpjalhDb2lFZ0RKbEZSS1pRSE5GMk1EQXQ1M0pR?oc=5",
-          "datum": "22 Dec 2026"
+          "title": "The Long-Term Strong Buy Bull Case For Meta (NASDAQ:META)",
+          "source": "Seeking Alpha",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOc0tjc3dqZndJWGthbmxpUktUTG45N2VCXzBfdXBPdHR2M2U1eXpvd21kTVBJY0FnVWxIYVdzQ0wwTXA4OXhMVkhRSFZCQ2l0b2hfUjc1cWFWWE5SU1pIbDVwRWp0UkFnUmNCZWhRN0FYQ2QzNEU2VVVEUmNjdnQyNWdn?oc=5",
+          "datum": "26 Dec 2026"
         },
         {
-          "title": "Meta To $880? Here Are 10 Top Analyst Forecasts For Tuesday",
-          "source": "Benzinga",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZFBQUDBiNmpaNE9xZDRhdG9XeVBVVE02RzRuR3VtV3VOeVdFaXRKZGpoSk1Ta2F5NWpUVVRHUktDdFJldUg0ejQ3NEtfQUpiSVV3eWZrSXBlTkV6RmNaMm5hSy00WEJnMlR3YUZ2QjBCcEJ4akNGRml0SkZDNldfYmd3QlVKS3E4NW5lMzNBZnhuUERSQ1A4TldERHpHazR5S19XcEJKYnV5V0x0cnFDbnRObEdXMUVXSThtWnRuMmxXS19yemd0NHJibWc?oc=5",
-          "datum": "22 Dec 2026"
-        },
-        {
-          "title": "Meta Smart Glasses Sales Banned In Netherlands Over Privacy Concerns",
-          "source": "Investor's Business Daily",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRjhBdDY1djkydFZybXZheUpVYWtUckt5Z3ZtM0F3SV8zNGxLV1ZuNE8zMG5EZXlhenVnQU9IVGNCRFlRcG1XM1E0Ym5wcUNfSHJ5VnNlb1hmQ0RrS1FkcjRBNEx0WnNpSHNaNnBKdWx3bkpfLVUyclplMHUtaFEzZEJmQWdLYXVSaHdj?oc=5",
-          "datum": "24 Dec 2026"
+          "title": "Meta Just Gained 11% in a Week as AI Stocks Bounced: Take Profits, or Buy More?",
+          "source": "TIKR.com",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVElpSXZLOTVxdk1PUU9ZXzhFU1J5Nk85N2pBNzdkd1NQWGVzRkIyY0FUUldjQ3Y1V2hrWEd3ZnRWTnBCSXdodHI1N3RZN2I4MG56dF91VDNENmROeTVhM3hkcUthZ2dfZjZjN1NYSWZfSndITVNwT0hBNkJvMkRpbXQ0R0ZYMlJyZWFoT1h6aXdvTWpYenVpcmgzRElSVTZJa2Fn?oc=5",
+          "datum": "23 Dec 2026"
         }
       ],
       "stats": {
@@ -1212,9 +1212,9 @@
         "change_30d": 20.82
       },
       "analysis": [
-        "Treiber: Einführung des Consumer AI Agent Muse führt zu einem Anstieg der Aktienkurse und positiven Analystenprognosen.",
-        "Risiko: Verbot von Meta Smart Glasses in den Niederlanden wegen Datenschutzbedenken könnte zukünftige Produktakzeptanz beeinflussen.",
-        "Einordnung: Die AI-Entwicklungen sind ein starker positiver Treiber, aber Datenschutzbedenken stellen ein Risiko dar."
+        "Treiber: Einführung des Consumer AI Agent Muse führt zu Kursanstieg, George Soros' Fonds erhöht Anteil.",
+        "Risiko: Verbot von Smart Glasses in den Niederlanden wegen Datenschutzbedenken.",
+        "Einordnung: Die positiven Nachrichten über KI-Entwicklungen und Investitionen überwiegen die Datenschutzbedenken."
       ]
     },
     {
@@ -1222,9 +1222,9 @@
       "change_24h": -1.34,
       "currency": "usd",
       "sentiment": "bearish",
-      "confidence": 0.7,
-      "rationale": "AMD-Aktien fallen trotz eines erwarteten CPU-Booms, und es gibt Warnungen von Jim Cramer bezüglich der CEOs.",
-      "signal": "Aktie fällt, CEO-Warnungen, Tarife.",
+      "confidence": 0.6,
+      "rationale": "Jim Cramer warnt vor AMD-Aktien, und die Aktie fällt trotz eines CPU-Booms.",
+      "signal": "Cramer-Warnung, Aktie fällt trotz CPU-Boom.",
       "id": "amd",
       "symbol": "AMD",
       "name": "AMD",
@@ -1296,9 +1296,9 @@
         "change_30d": 18.49
       },
       "analysis": [
-        "Treiber: Jim Cramer sieht einen CPU-Boom, was langfristig positiv sein könnte.",
-        "Risiko: Die AMD-Aktie fällt, und es gibt Warnungen von Jim Cramer sowie Bedenken wegen Tarifen und Lieferdruck.",
-        "Einordnung: Trotz des Potenzials im CPU-Markt belasten der aktuelle Kursrückgang und externe Faktoren die Stimmung."
+        "Treiber: Jim Cramer sieht einen CPU-Boom.",
+        "Risiko: Jim Cramer warnt vor AMD-Aktien, Aktie fällt trotz positiver Aussichten.",
+        "Einordnung: Die negativen Kursbewegungen und Warnungen überwiegen die positiven Branchenaussichten."
       ]
     },
     {
@@ -1306,9 +1306,9 @@
       "change_24h": 0.71,
       "currency": "usd",
       "sentiment": "bullish",
-      "confidence": 0.8,
-      "rationale": "Der S&P 500 verzeichnete wöchentliche Gewinne und profitiert von einem 'Santa Claus Rally' sowie der Verlängerung des China-Waffenstillstands.",
-      "signal": "Wöchentliche Gewinne, Santa Claus Rally.",
+      "confidence": 0.7,
+      "rationale": "Der S&P 500 strebt nach zweiwöchigen Gewinnen, und es gibt Diskussionen über eine Santa Claus Rallye.",
+      "signal": "Zweiwöchige Gewinne, Santa Claus Rallye.",
       "id": "sp500",
       "symbol": "S&P 500",
       "name": "S&P 500",
@@ -1339,33 +1339,33 @@
       ],
       "asset_news": [
         {
-          "title": "Warren Buffett Wanted 90% of His Wife's Inheritance in an S&P 500 Index Fund. Here's Why.",
+          "title": "A 74-Year-Old Widow in Fresno, California Put $250,000 in an S&P 500 Index Fund, Moved Across Town and Never Touched It. The State Sold Her Shares, and the $146,000 They Have Gained Since Is Gone",
+          "source": "24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxNWE0wd24tRWNzZ2JHeDNBVjBOSEppOFM5LWdOVHpWQm91U05tdXpXdW4xR3R3ZGszcFhBQXcyZTgtVll5aDQzdlZNR05jTVU4U0ZTUWFCZEZJQzE2RC0xRUlDSHZaOWpNaU1lVTZyWUk1blNfM1FNODA1TzN4ZmhET0wzaXZ4ZXJSQlUwWnhyMjlCTGMzNWFkRGJhc0l6elZydmJYQVBDSlgtNkFKbkRLSFhLcDJKS1FkWVdleG1IZllPQ1RzaUxfcTdYdWpYT0JZWkREbTl1aGdHeXROUU5Db3FRMkswajR2MXNZS21yMGQ5TDd3bTVUdHdtX3ZBUUphcnlzUnVXZFlMMmtMQnNwSndnT1ZlTTRTc3FQSGtiekE2Y1ZiR3F1by1MeEhBTV8xb19tejc4Xzh3SkdRVlVWM3NWbnZuVEtyNFlvZ3Jpaw?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Stock Market News, Dec. 22, 2026: Dow ends flat, S&P 500 and Nasdaq snap 4-day win streaks as chip stocks come under pressure after Congress passes AI chip export controls",
+          "source": "MarketWatch",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONUlhYkZSYklOaUFZQ0JFakpFR296Y3MzQk5qVHZydEg0UkJBNHZWREdxNTZ1dlhnakN0RlYwOUluN0xYQ1c5eXlqc0ZnTzlveGYtZ05tR1Y1Wk5ING1XSTRDTml4OWZ2YUVTb2h4VFVrM2hQSFBTQXo5My1SaWRsaU1oSnd5OUFMbkplbm5nMEJnNS1zYlhseFBnTWlUajdUYVdlWFJGbGtEcjdCeHhSaXF0cnVfVlh3ZzFBdXZLSQ?oc=5",
+          "datum": "22 Dec 2026"
+        },
+        {
+          "title": "If a Bear Market Is Coming, History Says Investors Who Avoid This 1 Mistake Will Win Out",
           "source": "The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPVWhndkhGOTdvUkw2RWJ2NFkzcHNXV1N3bmRGNkhXRks2Y3ZDMkEyWnlPanNnTFZRNTJJY0hYSWFRZ0RnN0l1MXdXRDBfaE5hWkQ1YS0ybWd5dmNQQzdSYU1PUFUyWkNLV2hLazYyV0hKZTNFVFNOVDEzdUFyMFZ5ZmQ0NWh2bElaWVRmTDIwRDlZVG9QellwQUZSWWcyQkVYTkM3cEdDbjU3dGRyQVZDVndXT2MySFVoa3lKdkZfd2lPcEFqcUp4dkpBSQ?oc=5",
-          "datum": "24 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSHItU29nM3BGY1ZqOUJqbmlvTVAtRTAxdUJ3eWd3NFNIRmZYNUpwdmVCeWNZZUZqbUJjdnF3Z0F5dWdJM0NlY3ROMFdlcHZRSkRYMHVoYkN0VkJpQUt2M3pVVEhvZXVxQUpReGZwWjdKZGN0UV9ERVk4bGtPWTluR0dBZFFoa2MtNDdocExfaC1iNXBPakNfTU8xQXdha2Z5VWJnclYxVUxjVzVnTzg2NjJwWThrbld5Y3k1azBLakJDNkRhbkJWV2dB?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Santa Claus rally: When does it happen, and should investors trade on it?",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQV25KVnllR1B1UXBjbFF2OWJkYnpENDVrLWw1QVhCVXU1amd4cm5pb1h5N0JDX19YZ0FSdk9BeGRONVRtM3hvYW1seUdnMzRMNXVCeF9YcWxFYjBuODktc0V3ZGNVeW5KMmwzZzd0VkloNmtBRVJZS09QY2plbDhJVmhWTWFMZVlsYjZGdGVTUXUtNmhRRkF2WVgwMVRuLU5fUS1tM3VzR2p5OThwYjRfSnZZelpnOVdmQWxIV3lsM2pMWVZLTWNuTzdVanBNX1BBN1Q0UGJMeGl3WmEtSE5z?oc=5",
+          "datum": "23 Dec 2026"
         },
         {
           "title": "S&P 500 Eyes Back-to-Back Weekly Gains After China Truce Extends",
           "source": "Bloomberg.com",
           "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2JoYUxrNGZQc01mSjZYdHJidlJPbDh6VkZ2UXVLczNVWnNGX2gxZDEtRVV1aGhnaDVpSUo5LVZVTDJsNWZxUUd3U09Eenl5c2JsR0tRcDBpdkt3QjNfSkFiNVBHakRobUo2N21FaWR0eUhpT1QyeG1EVlR5SWk4TlZIa3hrNXBCVjFYLUF2dTc5emtXV0tSbGhTVjVwU0FhUEVKWlljZ3I5Wl9NLWZzdkV3YUJSdw?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "Stock market today: Dow, S&P 500, Nasdaq futures rise as investors eye Santa Claus rally",
-          "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORHVWTVdWOGQzUGpVeVNRUS1TdERKa0VBcEFWM2NLY05hUXB3NUhtQWs0WTZnbktzZk92YlB4bldzZUMwZzM3Ny10V2N0alZWV0dCYlVrQmtmWThVSFlrQ19BUm1WS2VpOXlrRFVRZFBmY2hyaHBtaHNXT0ZDcXRNTGg4SlJVbFRoa0psU01WY1Ftb0hqRVhCdEJqNnNHZGVGR0FRbnBZZ1RTOU9DdFRnbmp1NEZWLTA1SmZocWVrMEZxa1JVT1ZQbA?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "Stock Market News, Dec. 24, 2026: Dow ends up 430 points, S&P 500 and Nasdaq finish higher as ‘Santa Claus rally’ period begins; China trade-truce extension lifts sentiment",
-          "source": "MarketWatch",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPM1NVaFE0eVNmYXJGTFFGMXdxTGRrMTlyTnhZSE90a0RxWVpWcHdBZEFnODlOQ0lfWjR4dzljbHFnY010Tk1kbTh6M2Nwak01YnlSaTFyNjNYVXQ1ek9jLVI5aFlreExMM2lPeDFwSVl5ajQ4NDQzZVg0QWtHWkwxbzcyRFd4RTdBRnMxTHFqUkRhelBEUXVjMlNMZVFHdXhObDhjUlhfM1laYWRqcklLNERHZWtlNW84amlz?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "$SPX looks set to test early December peaks as the Santa Claus Rally period begins",
-          "source": "Fundstrat Direct",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQeEdoM3ZDVmlJdE1Bc2VzQ2hKaUphejd5X0NOcWcwcUNXMDktWE1hbzhwc1J6aDliZ1hGRWNMMHJvNV95MHpEYm5vaUZwR0FUVXNyWFF1ekVZSlhFTWlUdHI1UTF3ZlF0RlFpM0toNmt0NUZaZUlpb0hySkFDSng4UXlNbmJZN1haM2RQdlpPXzNaN3JtVWYwMjAwbkI3V3JjSVUtMHZucUNUZ0ctNVV6MThTMDdCeGk2dTJBTExPMU1hR2pkeXVvdjFtUHg3UQ?oc=5",
           "datum": "24 Dec 2026"
         }
       ],
@@ -1379,9 +1379,9 @@
         "change_30d": 3.45
       },
       "analysis": [
-        "Treiber: Der S&P 500 steuert auf aufeinanderfolgende wöchentliche Gewinne zu, gestützt durch den 'Santa Claus Rally' und die Verlängerung des China-Waffenstillstands.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist sehr positiv, mit klaren Anzeichen für eine Fortsetzung des Aufwärtstrends."
+        "Treiber: S&P 500 strebt nach zweiwöchigen Gewinnen, Diskussionen über Santa Claus Rallye.",
+        "Risiko: Chip-Aktien unter Druck nach Exportkontrollen.",
+        "Einordnung: Die allgemeine Marktstimmung ist positiv, trotz einiger sektorspezifischer Bedenken."
       ]
     },
     {
@@ -1389,9 +1389,9 @@
       "change_24h": 0.63,
       "currency": "usd",
       "sentiment": "bullish",
-      "confidence": 0.8,
-      "rationale": "Der Nasdaq Composite steigt aufgrund nachlassender Handelsspannungen und des 'Santa Claus Rally'.",
-      "signal": "Steigende Kurse, Handelsspannungen lassen nach.",
+      "confidence": 0.7,
+      "rationale": "Der Nasdaq Composite steigt stark an, angetrieben durch fallende Ölpreise und einen Feiertags-Markt-Rebound.",
+      "signal": "Nasdaq steigt stark, Ölpreise fallen.",
       "id": "nasdaq",
       "symbol": "Nasdaq",
       "name": "Nasdaq Composite",
@@ -1422,28 +1422,28 @@
       ],
       "asset_news": [
         {
-          "title": "E-mini Nasdaq-100 Futures",
-          "source": "CME Group",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA5NUZiY2xGajR3Mjd0LXVTR3VjRTBFNFdwSGgwV3ZKMFhBYkNHT2VHeDBYZTN0azgwRXVsTVRuTDhlbl9oOFhlM05mVTc4NUZoRmhVdXZsczBibjhmR2JLWjh0NmJFUlQ2LVRlZXZwN2hXVEtM?oc=5",
-          "datum": "22 Dec 2026"
-        },
-        {
-          "title": "Stock Market News for Dec 23, 2026",
+          "title": "Stock Market Today, Dec. 23: Dow Tops 50,000, Nasdaq Surges as Falling Oil Prices Fuel a Holiday Market Rebound",
           "source": "Nasdaq",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZdnY1Y1Y5cWdJYTlvR3JzeWRyamZYX3lnenpWbDdSb3g4blVVcmh6SG9yMDJXMFBUWjFWMExEa0tPb1Jod2JJVlBFNjMyWkl6MEZENklLRlhFWHBpYTk3V3d2N0pVVTFtWU5XdG9R?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQ2EtVGZOYU5NV1ZueE83bzZBRzduX0NQRmR3SUszWm5mT05BT21RT3lGem9INFg2QWRpeGRBRUUxdlZLdW5zbUFoMkh4aXN3Y0t0Q2I0dVpqMTBMV2dvUWJfUDE0UXBmRGwyRldKajhEeWZONGdjc3J1akFyU3hmU0NNUHRtbXNoMEJ5S3EwUWJ4NkFuVDdGNWdlazI0MzB4YWZSYXNhMnByalRSaTNseXZrM0FlUWpSV3c?oc=5",
           "datum": "23 Dec 2026"
         },
         {
-          "title": "Nasdaq Composite Today: Trade Truce Spurs Tech Before the Opening Bell",
-          "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOUNZRmZpa3ZVeGdWZlp1M21Ua2t6MWh3Zk1XU3BXMWJyQ1Z0cndkQWJTc1hLX1dKMHNrd1o5eDdOVzVxaVpxaXRvQ244R1lGNXpSSnZMbHNKUkRFTmdqVURhX1JVX2hZR0pXQl9Ea0xYYkY0TGxvWWhNNVhjbEpSekNjcXEyOGNnUkRmYmFWN1ZOaXVHcWctQ20yeFZURzFi?oc=5",
-          "datum": "24 Dec 2026"
+          "title": "E-mini Nasdaq-100 Futures",
+          "source": "CME Group",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA5NUZiY2xGajR3Mjd0LXVTR3VjRTBFNFdwSGgwV3ZKMFhBYkNHT2VHeDBYZTN0azgwRXVsTVRuTDhlbl9oOFhlM05mVTc4NUZoRmhVdXZsczBibjhmR2JLWjh0NmJFUlQ2LVRlZXZwN2hXVEtM?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
-          "title": "Stock Market Today, Dec. 24: Stocks Keep Climbing as Easing Trade Tensions Fuel a Santa Claus Rally",
+          "title": "The Stock Market Sounds an Alarm as Investors Get Bad News About President Trump’s Economy",
           "source": "The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPeXRvU3c2Vy12bENlWmlFWDlSelNEZjRJVm9CRWhqZXlHZHBGWURpbGpCYjhsRXM4SlRXWTR1LUl4MlZaRzAyWXUxbXZTQnF4OGQ4Ym1lRC1XZFdDa2E5TmQyR216dWc4WjFuX3pvNUZfcmkzZmQtdHZPWGFGcnRwY1RKZER2cWdxWEtqOGNOR0ZISW9UZjZHSWFFMUxUN21Ed3FiRk9MOTFCVExWVDBSVG5pQmtybzFGdWZsblFvR1NRNW9LRkpWdjU5QjExVGw0T2hsbmp2LThqQ3dFMVZ0MlVsTjM0ck1leWhyMktB?oc=5",
-          "datum": "24 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaUZoWHdMV2JrSWZRYVZJSGpjZ1VrMFFYeG1wWVF6QlpIMzZUYXh6dlBpREp2bm55TXdYLWRFclZabmk0bDdrTFBqVmg4ZDZINXAyOVp1cDZmRzZnTEh4am1ZdG9fZS1SeEtEeVd3MlZOaWhkUGcwdEs1SGVhMDZUWUZVT1pER0hvRXlYRkJha1BFd3A0QW5oazhxeVRZelhzWWc?oc=5",
+          "datum": "26 Dec 2026"
+        },
+        {
+          "title": "Nasdaq Stock Is Outperforming Its Namesake Index-and Its Dividend Keeps Growing",
+          "source": "NewsBreak: Local News & Alerts",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSm40SmJkSGFDdExleE5feW02OUQ5Z1hkUWQydF9YYTltWlVnczhfd1JXTVE5d2xVaVVuOW04Zk9CYmw3RTd3UFNVQ3RraThyWTU0WDltNWxtQzVMUE5odjIzeHlaTWdoTWtha2dmWVRBMFJVVXBUeVdWS2xDOTNUUElqUnIxS3VmZ3h1a24wQm1FYWdLR2EtZHpzSG5zVDhxZFctOTVWcldtdkR0Y3pVN1NJeHBQam1CcEhJdHZNazBvUzJNZE4wNlR3UWFaTmFDM2h6OWR0bw?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
           "title": "Should Fidelity Nasdaq Composite Index ETF (ONEQ) Be on Your Investing Radar?",
@@ -1462,9 +1462,9 @@
         "change_30d": 6.79
       },
       "analysis": [
-        "Treiber: Nachlassende Handelsspannungen und der 'Santa Claus Rally' treiben den Nasdaq Composite an.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist sehr positiv, mit klaren Anzeichen für eine Fortsetzung des Aufwärtstrends."
+        "Treiber: Nasdaq Composite steigt stark, angetrieben durch fallende Ölpreise und Feiertags-Rebound.",
+        "Risiko: Alarmzeichen im Markt durch schlechte Nachrichten über Trumps Wirtschaft.",
+        "Einordnung: Die aktuelle Dynamik ist positiv, trotz potenzieller langfristiger Bedenken."
       ]
     },
     {
@@ -1473,8 +1473,8 @@
       "currency": "eur",
       "sentiment": "bullish",
       "confidence": 0.8,
-      "rationale": "Der DAX erreicht ein Fünf-Wochen-Hoch im Weihnachts-Rally und nähert sich der Marke von 26.600.",
-      "signal": "Fünf-Wochen-Hoch, Santa Claus Rally.",
+      "rationale": "Der DAX setzt seine Gewinnserie fort, angeführt vom Verteidigungssektor, und nähert sich der Santa Claus Rallye.",
+      "signal": "Gewinnserie, Santa Claus Rallye naht.",
       "id": "dax",
       "symbol": "DAX",
       "name": "DAX",
@@ -1507,15 +1507,27 @@
       ],
       "asset_news": [
         {
-          "title": "DAX Chart Live",
-          "source": "Deutsche Börse Frankfurt",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5sc1FscFQ2eGZ2R3RNS1M4T3c1QWFtR2dld0psTFdsWGZ2d2d5Rm4xb1NWZ2lGTjNPZm1DNVhNWXU0T05GbmhOSFdxdWJxa2ZSMzFnOA?oc=5",
+          "title": "European shares extend winning run as defence sector leads broad-based gains",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPV2RaS2dVUVBzb0ZiQzRmaGhVbTNYamJvMjJYWjNidmkycHFZR1VPQldLUWhGeHhiZU9QSUY5RHVhY3QwY0JPc1ZRbVp5Vm8tcHJhWi0zRzl6SnVjU2paaGtYZXQ5QTJIbF9GeWZWLWtxbGxvbXVfaXIwLWJVTzlnN2h2ekJnRVlhT1o5VWh2Z0gxNzNfb2JOLXQzLXdYNlVJb3o3TlZR?oc=5",
           "datum": "23 Dec 2026"
         },
         {
-          "title": "DAX Index Jun 2029 Overview (DAXM29)",
-          "source": "Barron's",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA4WHVzaEVIRUNVdnVGYjFOQ1BMUUx2NWNGRHpUanFLTHlRVloxck5rYjNhT1J5RC1obU1ZLW9PM3ltMTlCMWJFcUpYOUlKTUhWVXlFYUtSZ2Fud1JyWkJ4SWhKVHItMDZGeE1fcG85UE84TjRQaVh1TjJQRlJmT1k?oc=5",
+          "title": "DAX forecast – Santa Claus rally nears 26,600",
+          "source": "IG Bank",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMV9VZU5wN0R4SmVyVFluaWtza2l6THVkNDV1YmJodDVndE5yR2lSck92Y2dZRmZtTnlydlBoeG1XblRDRDZ0Y1U3ZVFsbDY1T1Q2RkRzOEdJbXJXMy15RFFNejR5WkRJN3JwTkZrV1JHbzBWeDk5MHUyb0p1UEVXU3p2cWpid0FKY2thZ29xLW5PN2h6dFB1QmYxWmVyRUVsRVE?oc=5",
+          "datum": "23 Dec 2026"
+        },
+        {
+          "title": "DAX Index Dec '29 Futures Price History",
+          "source": "Barchart.com",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5YTFZzVkY0bmVrSjM1c2MzZDI3OFZYci1yeG5ncjd3UmFoZkpPNkZpa0hyQWtjVWpZRDZmMEpKbEwwd245MTBqQUR3NzFVMExNcUFSZjlGdWoxVzR2ZUhyY2Yzb0lTWEtYanFn?oc=5",
+          "datum": "23 Dec 2026"
+        },
+        {
+          "title": "German DAX Index Climbs; US Export Bill Pressures Tech Stocks",
+          "source": "marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZ2wxZUV5V2g4SkNLVmEzdEc5WVh1UlV0OVliQ3paa3Z5aHdLOTRiczZZY0gyNExsWlgyblAtYVVVaWx6cTFMMVlzWlhucHZGYnREN3BQbkhOTlRwamVjS0g1bENIU1JFZkdaS2wwVXB3UFpUcWZocy0yRnpQZW1nMmdtWmN5OFVyOGJoSDVDWVhUQTc0TDJrQWdDYTVpWFNhelBScHBORHUxVlI0ZV8xajlrSQ?oc=5",
           "datum": "22 Dec 2026"
         },
         {
@@ -1523,18 +1535,6 @@
           "source": "ThinkMarkets",
           "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE83ZkZteVVhLXljY0lxZDJaaWtrN3d0TWxUcTFyTF9xVWhVQkU5UVhEcjNrQTZlOWdTc3BQa2RReGdrWklLRURJMDhEa2hGalpwR1hnTG9oTWgxclF4LWhIaHAzTFkzRTlFd19qdGZKOERpS1k?oc=5",
           "datum": "24 Dec 2026"
-        },
-        {
-          "title": "European shares scale five-week peak in Christmas Eve rally",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbXdIS3BPSHJ3dzlfMWNyUmE0eS0tcmVqTHlSczY2UUdpUVowNzY4ZUtZandqejVjOUJPVGhtTUgtNklFTGd6Y1BKT2dQVENCbDVGRHBrcWlUMVVHRDR3aEVUUnQwaENKemtoMjNSNF9rNjAxSWwyV2JhbzdsakhtdnhXV1kxMER1UDlNMUdIMVZvLXRTRk9tenVoOEx0YVViM1J3Q3dmWFNzYjhJ?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "DAX forecast – Santa Claus rally nears 26,600",
-          "source": "IG Bank",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMV9VZU5wN0R4SmVyVFluaWtza2l6THVkNDV1YmJodDVndE5yR2lSck92Y2dZRmZtTnlydlBoeG1XblRDRDZ0Y1U3ZVFsbDY1T1Q2RkRzOEdJbXJXMy15RFFNejR5WkRJN3JwTkZrV1JHbzBWeDk5MHUyb0p1UEVXU3p2cWpid0FKY2thZ29xLW5PN2h6dFB1QmYxWmVyRUVsRVE?oc=5",
-          "datum": "23 Dec 2026"
         }
       ],
       "stats": {
@@ -1547,19 +1547,19 @@
         "change_30d": 3.82
       },
       "analysis": [
-        "Treiber: Europäische Aktien erreichen ein Fünf-Wochen-Hoch im Weihnachts-Rally, und der DAX nähert sich 26.600.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist sehr positiv, mit klaren Anzeichen für eine Fortsetzung des Aufwärtstrends."
+        "Treiber: Europäische Aktien setzen Gewinnserie fort, Verteidigungssektor führt, Santa Claus Rallye nähert sich.",
+        "Risiko: US-Exportgesetze könnten Tech-Aktien unter Druck setzen.",
+        "Einordnung: Die Nachrichtenlage ist klar positiv, mit anhaltenden Gewinnen und Rallye-Erwartungen."
       ]
     },
     {
       "price": 15090.84,
       "change_24h": 1.07,
       "currency": "chf",
-      "sentiment": "bullish",
-      "confidence": 0.7,
-      "rationale": "Der SMI schließt höher, da sich die Wirtschaftsstimmung verbessert und Sandoz in den Index aufgenommen wird.",
-      "signal": "Wirtschaftsstimmung verbessert, Sandoz-Aufnahme.",
+      "sentiment": "neutral",
+      "confidence": 0.5,
+      "rationale": "Sandoz steigt in den SMI auf, aber der Index startet die Feiertagswoche wenig verändert.",
+      "signal": "Sandoz steigt auf, Index wenig verändert.",
       "id": "smi",
       "symbol": "SMI",
       "name": "SMI",
@@ -1592,9 +1592,9 @@
       ],
       "asset_news": [
         {
-          "title": "Swiss Market Index SMI Net Retu (SMIN.SW) Charts, Data & News - Yahoo Finance",
-          "source": "Yahoo! Finance Canada",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5QR0ZQYUduQ2lxNXlnMFFxeE03elNiY0IyWjVrekpEd0FtNzFxcjdKc2c2b0xfREhwcm1WNHpTZkFKZnZQWFNXd1N4MmQydGhnZGNyRWF3?oc=5",
+          "title": "Swiss Market Index SMI Index Overview (SMI)",
+          "source": "Barron's",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9Qb3BhQTFNSEZkRS1kbTlDeXdpRllRZV9Wd0xjLXdzN1pqU05NVDg4T18tRHpnTUhZRy1RY3pxZTBRTXB6a0NZMDBwbWF6MXZrYzY5djJRM3ZlR1JpelFUQjY4WlQ2TDJRVkk4UXV5VQ?oc=5",
           "datum": "23 Dec 2026"
         },
         {
@@ -1604,9 +1604,9 @@
           "datum": "09 Jul 2026"
         },
         {
-          "title": "Swiss Market Index Closes Higher as Economic Sentiment Improves",
-          "source": "www.marketscreener.com",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN0hsTGY4NVNHanlVMlJqSFVFRWUyaUI0dEVmRFdYclNabVFrVE5zWVBQSnlWSTlaWUJaTlVTbFRfaVdQd2ZzZmJ4Z0lnaGNfaS1jTDNaaUI2V2EyX09pRHZVdnlZS1E3T2RvVV96UEhkTVNsd01jdk9odEpzclB6NXozUVZvaEFLTjROMVVRZm1iTEh0dDROMXg1YnpUSjdlVmFPcUlJTzNtRDJ2TVdUOGFtR0h4ajg?oc=5",
+          "title": "Swiss Market Index SMI Net Retu (SMIN.SW) Charts, Data & News - Yahoo Finance",
+          "source": "Yahoo! Finance Canada",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5QR0ZQYUduQ2lxNXlnMFFxeE03elNiY0IyWjVrekpEd0FtNzFxcjdKc2c2b0xfREhwcm1WNHpTZkFKZnZQWFNXd1N4MmQydGhnZGNyRWF3?oc=5",
           "datum": "23 Dec 2026"
         },
         {
@@ -1616,10 +1616,10 @@
           "datum": "23 Dec 2026"
         },
         {
-          "title": "New SMI constituents: More health care stocks make diversification even more important",
-          "source": "UBS",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbmhlQ0VpbU1WY3dqbXE1VmpoU01nM2Y0UXhlckUxdWtvVDFKWnRxWnRneTRleVBhalVlOTRJR0JpMXZqM3VCY2YxczN6cmpqUUJ5YW1uNUg3YTNFVDFSeDZuTjlkMU1fRlFzMnBWcWoyd0NpSDNaTEdUbE1paUZLTjhrWVRnbkc5aWdXbXpNOXk?oc=5",
-          "datum": "26 Aug 2026"
+          "title": "Swiss Market Index Starts Holiday Week Little Changed",
+          "source": "www.marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWjBaRVlkQ3VMNWFGVm5uV2dmVkxzajlIeTZ5dEFYQ3kwU2pIVXJhT1V3NlVDdk1idE1DZnQ2QUVyMGt3NUFTR1hRdEJrSmJUeURXaFFJbGlDZkM2MVBxcXZ4RUVGZ0habThiTE1sdWEwZHFFNERUdzBlZmk0ZVBKOXMyeGpaV1VXY0dqOWhTcnhfRHpHNk80ZDhsbzdvRWZYQ0d0dVdlQjlyZw?oc=5",
+          "datum": "21 Dec 2026"
         }
       ],
       "stats": {
@@ -1632,19 +1632,19 @@
         "change_30d": 2.41
       },
       "analysis": [
-        "Treiber: Der Swiss Market Index schließt höher, da sich die Wirtschaftsstimmung verbessert und Sandoz in den Index aufgenommen wird.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist positiv, gestützt durch verbesserte Wirtschaftsstimmung und Index-Anpassungen."
+        "Treiber: Sandoz steigt in den Swiss Market Index auf.",
+        "Risiko: Der Index startet die Feiertagswoche wenig verändert, keine klare Richtung.",
+        "Einordnung: Die Nachrichtenlage ist gemischt, mit einer positiven Einzelmeldung, aber ohne klare Gesamtrichtung."
       ]
     },
     {
       "price": 3646.7,
       "change_24h": 0.78,
       "currency": "usd",
-      "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Der Goldpreis fällt leicht, hält aber ein wichtiges Fibonacci-Niveau, während die US-Neubauverkäufe sinken.",
-      "signal": "Preis fällt leicht, Fibonacci-Niveau gehalten.",
+      "sentiment": "bearish",
+      "confidence": 0.6,
+      "rationale": "Der Goldpreis fällt auf 3.574 USD/oz, da die US-Hausverkäufe sinken, und Experten erwarten ein enttäuschendes Jahr 2026.",
+      "signal": "Goldpreis fällt, enttäuschendes Jahr erwartet.",
       "id": "gold",
       "symbol": "Gold",
       "name": "Gold",
@@ -1675,10 +1675,16 @@
       ],
       "asset_news": [
         {
-          "title": "Gold price today Dec. 24, 2026: Live spot rate and historical chart",
-          "source": "New York Post",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQzhmazdqam5IbjFuZ1E2cVpla3hwbzVfaWdIek81NzFZdDdVNkVyVWpZd0xkeVEtY1NpbG0xZnBFbkdNRm5uMGVnZXJkWTZrZ1lTb1dWRjE4dWUtTFV2OFE0Y29pNVZJMG8yWFJfemp6VEhpZ2R2UEV4cnQ3eXd5QVJWS1M5NnV5bHZVdmU2dkU4TDdPdzg5WA?oc=5",
-          "datum": "24 Dec 2026"
+          "title": "Gold Price Forecast 2027: More Downside Risk Before the Next Rally",
+          "source": "FXEmpire",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcEdLejBDdl94dXhSX2VYenlTQnk4dVMtdUhrRFREV19ia2FIWFNvVnM3X0RnSWNuR3h6R2hMQ05Ha2RlRnQtYnZacHo1WkFlVlBSVUxZUmxLdVJqaWtnSWdoRTVyb1E3a2s0Vng3WEdfMnU2b1ZwQVV4cmxEeUhhRXY0cDJnVjNsa1VJMFc0Yml5LXpMM1hPakJUa0d4Tm82OHNEM0V5U0R0eWFvUkk2c2hLR0ViT0k?oc=5",
+          "datum": "26 Dec 2026"
+        },
+        {
+          "title": "Gold, silver prices today 25 December, Friday: 24K, 22K gold rates, 999 silver in Delhi, Mumbai, Kolkata on Christmas",
+          "source": "Livemint",
+          "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMjl6cF9JdTQ1c1ltT0kyOVNMUTJHanNYTVJwQVc0OWwzckhISVJ6MWZxZXBlcHlFcVFKLXllQ0hsc2NFYUM1QTk4MjhtX3FFdUMwTGhZOTFOaGlnaGE2cm1haFJPWWdzSk81QkZhUW9qNFFNbzNJYWlvM0U4bXRvX2JVMEFoWm5leFZrZ3pwV0szT084bC12NkU3MkJzYjN4aEVXYjZrOUM1QXNjcDZseGl6WlJTc2o5TXRZOEJWbmJaVm80aHRPVlZ3emZiV010YVNQRm1YZVBraWFXTlpyV1gxYXltVTNHamxMeUhUdXVWSUZMX1ZHMmthUlhORnlqZDdQa2E3MEFYQdIBjwJBVV95cUxPR19STERBU3pGbm52STB4Z0dJSDY2YUYwZFNrUXdSX2RYdU53LWppVEdvSFdybXd4MnJmaGU5SG5Ydmw3RFVDdjVUXzhZclVBLTFjVHhtRF9LNDdwTEVWUmJLdVBkQ0pWZFVTN1JNVmhMRGdnYXVVS2h1dzEwMWhLZFljaGY0NEVuXzZ1b0dwTHNha3hWclc5U290WWJkZE5JZVJaZlZtQzk2LU9jTS1oWUF1UzRJMFctZzJnbEtHUHFSOGlNY2p0Y2NEd092anA1YUo4eVhCbTlwUEszYmtYZXlabURPNUFoNHZqczcxdGdvODE3SnUtVWpqLXAtbXRORTdkMjRJc2o1MVRZLWE4?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
           "title": "Gold price dips to $3,574/oz as U.S. new home sales fall 11.1% in November",
@@ -1687,22 +1693,16 @@
           "datum": "23 Dec 2026"
         },
         {
-          "title": "Gold Price Today on December 24, 2026",
-          "source": "USA Today",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONGVqM0pPWF83X1JpSG1JR25zYWpmLVBvR3lUVzdDQlFUQk9wUWlyM1EyeS0yOWVtMzNNWDRxbjh0NFZWc1Bya3hONkhJbEF4Wm83MkdENEhTOHdXVDN5V2RxNUtmellaMWVkbHZxbDV1Q3hJNUpJRUxmY1NaYnllbkFSV1R6QUhmQU9rU3BEZ3M2amUtcDJTQmZnbk54THktcFlj?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "Current price of gold as of December 23, 2026",
-          "source": "Fortune",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE84NHdSUnpnY1ppOHVkVThMdTlSei14eTRkYU42a1JsX2JIc0dCanhPdjhyUG5CM2VyQ253b1hkclRPX25RVldFS2k1emV6VTFpMzV6dWREWDU1WmV3bmpCcG5EY3E1YWhfeG0waXJR?oc=5",
+          "title": "Gold price today, Wednesday, December 23, 2026: Gold experts weigh in on next year after a disappointing 2026",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPWGVtZTlKdWl4V1FPTWd5bURSOGZRS3lRMXBPVGZYd0IyOGQ1d3ZkOFFxbGw3Y1ZYOC0zUjJpRVZ0MVlHSHJXY1ZRZ01LaHpxVVRSMEVONDFZSk90NkhORlRmTmttTzdOaFdzYmxXVmlLZDMxQW1BRUlEMlNFbzAtV0xrNUxLSm5ZendvVzVYdDdhek9KMDY2SjRpck5teGlUWHRBTUVHM0Rzb2lhdkhkaWhodkVXYU1GWnR1TlhTOEVrNE9aV3RPZFV2TnM5bGVIWHNZTzNVYzVLVld5R00tM2puRWZmcS1ldFExcEcwRlFWU200akFVR29YRVBxT0xjb190SlhFVkV4dkZ1MlE?oc=5",
           "datum": "23 Dec 2026"
         },
         {
-          "title": "Gold price breaks $3,635 support but holds key Fibonacci level",
-          "source": "Kitco",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQampHaHpfUUgxM3hfQ1JaM2VCcW4yaEx3NlhSSHF4eHhPSW9lendCU0I3N25uN09KZlItMXM0XzZxdW1BRmJ0N2YwVVlFbVEzZ3ZsbUhPcnFEemhnSjZGRU9wTGVyUHBkUHJ3ZkJkeDRMNEJvQkU2Y0ZjeHJVZGx1UHRLelFuUlhkVEhxTUZMaHNVa3I1czRmby1ZVEpndw?oc=5",
-          "datum": "22 Dec 2026"
+          "title": "Gold Price Today on December 23, 2026",
+          "source": "USA Today",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZEJWOXNTbGg1dmcyR094cEpHMU9saUhpN05BYlB5SElzai0yQ2ZZSldvQy04MkxENkQ1dzVyd1FXUWg2aWV1REdiQ3BQLWNTSFd0RjdyRUxkZ0NkMEhFZDYwTUNGdUFaM2g5WFFtZ18yb3o5TGFXRElCcTBYbnVCSWtjMDVmOUtnMGhVUW5lZXdqa2t2cnQwT2xRb3AtM00xQlJJ?oc=5",
+          "datum": "23 Dec 2026"
         }
       ],
       "stats": {
@@ -1715,9 +1715,9 @@
         "change_30d": 3.14
       },
       "analysis": [
-        "Treiber: Keine spezifischen positiven Treiber in den vorliegenden Daten.",
-        "Risiko: Der Goldpreis fällt leicht und die US-Neubauverkäufe sind im November um 11,1% gesunken.",
-        "Einordnung: Die Nachrichtenlage ist gemischt, mit einem leichten Preisrückgang, aber der Erhalt eines wichtigen Unterstützungsniveaus."
+        "Treiber: Keine klaren positiven Treiber in den aktuellen Nachrichten.",
+        "Risiko: Goldpreis fällt, US-Hausverkäufe sinken, Experten erwarten enttäuschendes Jahr 2026.",
+        "Einordnung: Die Nachrichtenlage ist negativ, mit Preisrückgängen und pessimistischen Prognosen."
       ]
     },
     {
@@ -1726,8 +1726,8 @@
       "currency": "usd",
       "sentiment": "bullish",
       "confidence": 0.7,
-      "rationale": "ING prognostiziert einen Anstieg des Silberpreises auf 54 USD bis Q4 2027, da die Märkte eine Fed-Lockerung einpreisen.",
-      "signal": "ING prognostiziert starken Preisanstieg.",
+      "rationale": "ING prognostiziert einen Silberpreis von 54 USD/oz bis Q4 2027, da die Märkte eine Fed-Lockerung einpreisen.",
+      "signal": "ING prognostiziert Preisanstieg, Fed-Lockerung.",
       "id": "silber",
       "symbol": "Silber",
       "name": "Silber",
@@ -1798,9 +1798,9 @@
         "change_30d": 5.92
       },
       "analysis": [
-        "Treiber: ING prognostiziert einen Anstieg des Silberpreises auf 54 USD bis Q4 2027, da die Märkte eine Fed-Lockerung einpreisen.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist positiv, gestützt durch optimistische Prognosen von Analysten."
+        "Treiber: ING prognostiziert Silberpreis von 54 USD/oz bis Q4 2027, da Märkte Fed-Lockerung einpreisen.",
+        "Risiko: Aktueller Preis liegt unter 41 USD, da Renditen über 5% liegen.",
+        "Einordnung: Die langfristige Prognose ist positiv, trotz kurzfristiger Preisdrucks."
       ]
     },
     {
@@ -1809,8 +1809,8 @@
       "currency": "usd",
       "sentiment": "bearish",
       "confidence": 0.7,
-      "rationale": "Die Ölpreise fallen, da Händler einen Überschuss an Angebot erwarten, obwohl die US-Rohölbestände sinken.",
-      "signal": "Preise fallen, Angebotsüberschuss erwartet.",
+      "rationale": "Die Ölpreise fallen, da Händler einen Überschuss an Angebot erwarten, und die Gaspreise sinken.",
+      "signal": "Ölpreise fallen, Angebotsüberschuss erwartet.",
       "id": "oel",
       "symbol": "Öl (WTI)",
       "name": "Rohöl WTI",
@@ -1844,7 +1844,7 @@
           "title": "Crude Oil Futures",
           "source": "CME Group",
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE91QktnQjlMV0dtQUE3Ry14c3FrcS13WGVBLTFHdkgzYUN3Q2dnYkdCbGZySTY1WDlpOXRZLXFzOWtsQW4xRkNMekdxTUt6NlB3YXhlVjR5Uk4wUUp1VENmZFFUYXNaZ0NkSlBuMzJuR3pfanBCb2c?oc=5",
-          "datum": "24 Dec 2026"
+          "datum": "23 Dec 2026"
         },
         {
           "title": "Oil prices tumble as traders weigh surplus supply outlook",
@@ -1881,19 +1881,19 @@
         "change_30d": -3.29
       },
       "analysis": [
-        "Treiber: EIA meldet einen Rückgang der US-Rohölbestände um fast 9 Millionen Barrel.",
-        "Risiko: Die Ölpreise fallen, da Händler einen Überschuss an Angebot erwarten.",
-        "Einordnung: Trotz des Rückgangs der US-Bestände überwiegen die Bedenken hinsichtlich eines globalen Angebotsüberschusses."
+        "Treiber: EIA meldet Rückgang der US-Rohölbestände um fast 9 Millionen Barrel.",
+        "Risiko: Ölpreise fallen, da Händler Angebotsüberschuss erwarten.",
+        "Einordnung: Die Nachrichtenlage ist negativ, mit fallenden Preisen und Angebotsbedenken."
       ]
     },
     {
-      "price": 7.99,
-      "change_24h": 1.4,
+      "price": 7.83,
+      "change_24h": -2.51,
       "currency": "usd",
       "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Chainlink gewinnt 10,8% in einer Woche, aber es wird diskutiert, ob es Ethereum braucht, um sich zu erholen.",
-      "signal": "Wöchentlicher Gewinn, Ethereum-Abhängigkeit.",
+      "confidence": 0.4,
+      "rationale": "Die Nachrichtenlage besteht hauptsächlich aus Preisprognosen und Vergleichen mit anderen Kryptowährungen, ohne konkrete, aktuelle Treiber.",
+      "signal": "Preisprognosen und Vergleiche, keine Treiber.",
       "id": "chainlink",
       "symbol": "LINK",
       "name": "Chainlink",
@@ -1927,10 +1927,10 @@
       ],
       "asset_news": [
         {
-          "title": "Does Chainlink Still Need Ethereum to Recover Before LINK Can Rally?",
+          "title": "Prediction: What Would It Take for Chainlink to Reach $100 or Solana $1,000?",
           "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQWG0tTWdJVVRhdGc0c3NfVkN3UXh2UUJiemF1bVhDMkVaZVcwZm04dHJmb0tqRmw0NTNfX1RFaHUyZE9sSms5VU43UWlhUHZJVjNGN0hFbzhpU2pQZml1OWJhZmpUMmdJcFdWRi1hWk9EY0dZbzBLNG1Lby1YVndWaVVFODJWVFl5YkZ2Vml1bXJUdkJjem02dkk3WjVya0JFand3dmR4UVBUNmdESEdPTGFMSm1LYVF0NzZRZEd5djNDTEhS?oc=5",
-          "datum": "24 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaHBzOHlLVzM4eEtYcmJ2X3l0dWpTLURpM0VtMkxRdXR3d01zTjg0T3hQTFM4dnFOSWZhZVg1RkFZXzNXMjVHdTZHWGQ4SXg2ZzJmSVNLTUZkdmVSYTNteEN6VWhaelhJWFVCQXpjSWpaNW9POWVRckxFYlZqYTdsU1dDM1hJaVhzb3R4UEVSNzZ5SlR1cUxKUTZxeHNHSWJ5MTdkbjhzaHhIMzRKSVhjQ0Zja3VtVmxoZHNVRElsaDFRQUZQcXJZWTR3?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
           "title": "Chainlink vs XRP Ledger | Blockworks Intel",
@@ -1939,50 +1939,50 @@
           "datum": "25 Dec 2026"
         },
         {
-          "title": "XRP, Stellar and Chainlink Have New Financial-Market Catalysts. Which Could Gain the Most in 2027?",
-          "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQ1VyYk1mVV9DT2c3aHM3d1l3RDBab2MxYnBNNFNYNEJjb2hiLVFJOUlVX2lkcFNHeklFOEZPcmpQOHFYLW9uZHMza0ZCS0l4U24xRGluaWF0RmdRRmpFRWg1eEl6Vmg0UzFSRlpnUkh1X0NYbmdYbC1EZUtUQ2hlUGRjeFhvMTNiYU16b3llXzFlSWY2Q0pXYm9kRjF3U3FMckI5d2d3?oc=5",
-          "datum": "20 Dec 2026"
-        },
-        {
           "title": "What is Chainlink (LINK)?",
           "source": "Fidelity Investments",
           "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQMk14VDZTbm1DYTd4ZmRlYi1NeW5RdXQtdDZ0NW1MVFlkZEIyYjYyN1hoU1QtTmpWbkQ2SmNfc0hZdmxTNDc4VHg3TkpKcWE3UGVUX3JLWHhNczhqMkpZN1dFYndhMHZyS2ZxMjhNdzJWSFdPenNZVzVEX3luR1BaSHd3?oc=5",
           "datum": "24 Nov 2026"
         },
         {
-          "title": "Chainlink gains 10.8% in a week as Binance futures exposure in LINK shrinks",
-          "source": "PrimeXBT",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNeGwzSS1URU00NXFBeHBVamc2NktDV3ZMdHFfeG5Yang3TUpKTWMtTU1qNnJUN0VBa3pONFd0dVJFdzhrb0pyd21TN2dURmt5cG1IaG9rNWxRNFF6OWNiLWl5b0hvTkxvY05EM3dXRHpDaU5aRG9MY1BfZk5RbW1PWlZaeHVTd0xjNHotM2JzNDZsMmhhUW1zdUZBXzNvQmVNQ2Fn?oc=5",
-          "datum": "24 Dec 2026"
+          "title": "XRP, Stellar and Chainlink Have New Financial-Market Catalysts. Which Could Gain the Most in 2027?",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQ1VyYk1mVV9DT2c3aHM3d1l3RDBab2MxYnBNNFNYNEJjb2hiLVFJOUlVX2lkcFNHeklFOEZPcmpQOHFYLW9uZHMza0ZCS0l4U24xRGluaWF0RmdRRmpFRWg1eEl6Vmg0UzFSRlpnUkh1X0NYbmdYbC1EZUtUQ2hlUGRjeFhvMTNiYU16b3llXzFlSWY2Q0pXYm9kRjF3U3FMckI5d2d3?oc=5",
+          "datum": "20 Dec 2026"
+        },
+        {
+          "title": "Prediction: What Could $5,000 in Chainlink or Stellar Be Worth by the End of 2027?",
+          "source": "24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcTJNbWFVelNkU2NwRDlUYWtvSFVfTUxQbnFEVGwybVFXU3dRYUp4YnJ0NFdKSTVlNWZFNlFNZ0dQYmhMRHRfQ0d4RFVvcXhrZjd5VTVtd28tbWpNc1ZpOGp3QmhUR3FGVmo1S0hfU2NWdlhPR1l0REhQdFBEaG9IOExabDFmNjZBc2RpNXlPQWp2WXRjTmhWZnNsV2pqX0wzTC1qUXZlUHhWV1c1MFRrWWxVeUs4aVNaUUpTM0xUemJIUDg1dGlCOTRPb3J2cXBNR1pv?oc=5",
+          "datum": "25 Dec 2026"
         }
       ],
       "stats": {
-        "market_cap": 6219271925,
-        "volume": 187910909,
-        "high_24h": 8.08,
-        "low_24h": 7.75,
+        "market_cap": 6090979836,
+        "volume": 124825164,
+        "high_24h": 8.04,
+        "low_24h": 7.76,
         "ath": 52.7,
-        "ath_change": -84.83,
+        "ath_change": -85.15,
         "change_7d": -6.81,
         "change_30d": -19.92,
         "high_30d": 13.3211,
         "low_30d": 10.6671
       },
       "analysis": [
-        "Treiber: Chainlink gewinnt 10,8% in einer Woche, was auf kurzfristige Stärke hindeutet.",
-        "Risiko: Die Frage, ob Chainlink Ethereum braucht, um sich zu erholen, deutet auf eine Abhängigkeit hin.",
-        "Einordnung: Die kurzfristige Performance ist positiv, aber die Abhängigkeit von anderen Ökosystemen könnte ein Risiko darstellen."
+        "Treiber: Neue Finanzmarkt-Katalysatoren für 2027 werden diskutiert.",
+        "Risiko: Die meisten Nachrichten sind spekulative Preisprognosen, keine konkreten, aktuellen Treiber.",
+        "Einordnung: Die Nachrichtenlage ist dünn und spekulativ, ohne klare Richtung."
       ]
     },
     {
-      "price": 0.574826,
-      "change_24h": 1.13,
+      "price": 0.538675,
+      "change_24h": -6.35,
       "currency": "usd",
-      "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Polkadot plant einen Coin-Design-Wettbewerb, aber die Nachrichtenlage ist dünn für eine klare Richtung.",
-      "signal": "Coin-Design-Wettbewerb, dünne Nachrichtenlage.",
+      "sentiment": "bearish",
+      "confidence": 0.6,
+      "rationale": "Polkadot-ETF-Zuflüsse liegen seit 52 Sitzungen bei Null, und der Preis fällt um 6%.",
+      "signal": "ETF-Zuflüsse bei Null, Preis fällt.",
       "id": "polkadot",
       "symbol": "DOT",
       "name": "Polkadot",
@@ -1996,46 +1996,46 @@
           "datum": "24 Dec 2026"
         },
         {
+          "title": "Polkadot (DOT) ETF Inflows Hit Zero for 52 Straight Sessions",
+          "source": "Cryptonews.net",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94Q0hhYUJwY2d6U0FpaU5ZTmtjY0lxUHZrLXJsaTJyTGxiTUFkQ3NQMWNNZ1NXRmlza1k5eEUzSVdnaWdhNFJubE1YdnNBd3FaR1VMTFpYak1aQQ?oc=5",
+          "datum": "25 Dec 2026"
+        },
+        {
           "title": "Polkadot Price Prediction 2026: Will DOT Reach New Highs?",
           "source": "Bitcoin Foundation",
           "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPLXNYSjdlTS1OelZNdTFVMG1ad1hnS1cxOExtY0xndjRISHlWWURzLWYzRTZBQWs5OWEzV1hnNGpXZE9WRDQtN1poUnVTWXpUV2RqcW16V1B0cFVJa2EyZW5KaU12bmlqcE1mNF8xdGRYWTRHUTdhdWZPMnVxTkZkbWtXM2xRUTJqd1VfTmMtMUZfS0pfS2VqNHhIaDhqZmljM2c?oc=5",
           "datum": "01 Dec 2026"
         },
         {
+          "title": "Polkadot Price Falls 6%: What Happens to Its $500 Million Staked Economy?",
+          "source": "CryptoRank",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQU1RON20tcXNjT2VJR3BpYXBIOGIwRXJnaklza1BPQmJvaE1PdDdEdDM5SjNmOGNTTFU0Q3FCZk5JN0NFUEpCYW1UZ3E5aXNoLWZ6a3RyM3FHV091LWQxNTl4X2YzTWpodldraTRpNFlPY2cteUdoc3Q3Q043eXV1dEZIT3dYS1JRSkRGajNsbUdhZkxJSXVtLXhEbWVkdmZwNFRKMmJFTTFSdFU?oc=5",
+          "datum": "21 Dec 2026"
+        },
+        {
           "title": "Polkadot BTC (DOT-BTC) Seasonal Returns Chart - Yahoo Finance",
           "source": "Yahoo! Finance Canada",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9vRlV3OG1CYTd2UmZraU5NNDlOaG1fSEFIVXFSTGNSbWhpUWlKMXJ3a3A5NVY0Y0kya1hrWUk0NHcta0dQVnowR2RhbkJlQ0phUEEtYmxBbTBkSE5GMklpSVpSOHVTZw?oc=5",
           "datum": "22 Dec 2026"
-        },
-        {
-          "title": "Polkadot to Open Coin Design Competition Entries on January 11",
-          "source": "TradingView",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWVhlMmcwRVNlM2dnS0FNczJxZHdVdjFhSkNOaF9QUXFQOWVpVmRuY193eUE2dXZzTzFsZnFscF9EemtfaWVaaXl1Szdxa3ZkTFVKTjQ1eHV6bTJCTDBxYmF4dVVBTjFnSy01UXdTbGFSRzZVTng3aG0zdmduMGd0N2NmVHhiaTJ2N09iaDFIT1VOUHh2N3NPWElVU1lhM1g0MXU4emFMbXdrY0ZXdWpPWGlvOXp5blBmOG5rdw?oc=5",
-          "datum": "22 Dec 2026"
-        },
-        {
-          "title": "Valour Polkadot SEK | CH1114178770 | A3GTFG",
-          "source": "extraETF",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE96Ny01aGREZmVoR1JyZnZNQ2FpeHVEUkZicHBYWkRwYnhwaERUeGloYXRTSHdJVXBiWTNHcEoxcHVtX1NBV202X1NQeU9FTVVoMUlBaV92cGxVZEZu?oc=5",
-          "datum": "18 Dec 2026"
         }
       ],
       "stats": {
-        "market_cap": 987842681,
-        "volume": 56347056,
-        "high_24h": 0.581669,
-        "low_24h": 0.546074,
+        "market_cap": 925703794,
+        "volume": 49722902,
+        "high_24h": 0.580471,
+        "low_24h": 0.532478,
         "ath": 54.98,
-        "ath_change": -98.95,
+        "ath_change": -99.02,
         "change_7d": -20.86,
         "change_30d": -41.79,
         "high_30d": 0.8973,
         "low_30d": 0.5087
       },
       "analysis": [
-        "Treiber: Polkadot eröffnet am 11. Januar einen Coin-Design-Wettbewerb, was auf Engagement in der Community hindeutet.",
-        "Risiko: Die Nachrichtenlage ist dünn und bietet wenig konkrete Anhaltspunkte für eine starke Kursbewegung.",
-        "Einordnung: Die Entwicklungsaktivitäten sind vorhanden, aber die allgemeine Nachrichtenlage ist zu dünn für eine klare Sentiment-Einschätzung."
+        "Treiber: Keine klaren positiven Treiber in den aktuellen Nachrichten.",
+        "Risiko: Polkadot-ETF-Zuflüsse seit 52 Sitzungen bei Null, Preis fällt um 6%.",
+        "Einordnung: Die Nachrichtenlage ist negativ, mit fehlenden Zuflüssen und Preisrückgang."
       ],
       "spark": [
         0.8973,
@@ -2065,13 +2065,13 @@
       ]
     },
     {
-      "price": 6.01,
-      "change_24h": 0.98,
+      "price": 5.73,
+      "change_24h": -5.13,
       "currency": "usd",
-      "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Avalanche fällt, aber die New York Stock Exchange plant, es für tokenisierte Aktien zu nutzen, was Potenzial birgt.",
-      "signal": "Fällt, NYSE-Nutzung geplant.",
+      "sentiment": "bearish",
+      "confidence": 0.6,
+      "rationale": "Avalanche fällt, und es gibt Diskussionen, ob es seine Verluste von 2026 im Jahr 2027 wieder aufholen kann.",
+      "signal": "Avalanche fällt, Erholung unsicher.",
       "id": "avalanche",
       "symbol": "AVAX",
       "name": "Avalanche",
@@ -2079,10 +2079,10 @@
       "coingecko_id": "avalanche-2",
       "asset_news": [
         {
-          "title": "Could $10,000 in These 3 Cryptos Be Worth $100,000 by 2028?",
+          "title": "Prediction: Can Avalanche or Sui Recover Its 2026 Losses in 2027?",
           "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWV9rZGNGaTFUc1BIQU5rOE1WZ3JGN0hxeDAxX0RySmlYOVNBUXNIREJXUGJaSXhnckZCUlFqRHQyUHVGTDYwNDZYejc1alNhdC1acTNoN0xHbDM1Z3VmMmdmVmhnZVdlZFREbHZjdTN3a0dyeGJnWHY4bEZMdG80dzNuZG9zM284YnZKMi0zWkt3UEJiS0tHMmJrN1g2TENLWXBROUxleUFTLU5tNFFocGRxRQ?oc=5",
-          "datum": "24 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcGJ5TjdXNV9ubjRaejgxQUF0MDVORFlPZW04M2YtM2NQUDRWMTRXQVQxMk5TZlZpWUd1VjZlUFlacG5SMmM3OHpvRk1QVTZIMkk2YnBlT1pNWnJsd3dNbThBc2RPVE5UYUk2TUFYSERMSkxSc3NDOTZTanFybzAtYnBpRTZmZUo0M1JVNjJiNlNNM1dzRzBIandWenFPd3RGZXc3ZnZvOFZ6bXRIa3hTVXoxUUl1THI4RmdzUXhnWQ?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
           "title": "Large cryptocurrencies mixed as Avalanche falls",
@@ -2091,40 +2091,40 @@
           "datum": "22 Dec 2026"
         },
         {
-          "title": "What $1,000 in Litecoin, Chainlink or Avalanche One Year Ago Is Worth Today",
-          "source": "Webull",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5qUW1yMUtJdTZ1c0lzMFJGTWlYbnZ1dkVRWm5EeHNYSldERklhMVVBeTBnaGlfdlViOTJUbkNLT2xuQm9QeWZjUjVGQUlJVjhpWG9rQ0pvRjA?oc=5",
-          "datum": "20 Dec 2026"
-        },
-        {
           "title": "The New York Stock Exchange Will Soon Use Avalanche for Tokenized Stocks. Is the Coin a Screaming Buy Right Now?",
           "source": "Yahoo Finance",
           "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPV0hKZlNBZl96aF8zbmtZSTN2TjlIeTBha0dQWmJFbTZLMFJidE10TUR2TWVfN2hZU1Vzb3dKeWRCb2FTeWkxR2lvcEx6ZnF2RFZZVy1iMEo0b2wzbTNPQU4xMmhiT1lWYXNrcWpjOW1QNDhYYWFBdDhuSnFQRk52ZUwwaTc0dE9tNGpDRHNlNUd4aEpwR2p3VEY2dU5PNlk4?oc=5",
           "datum": "17 Nov 2026"
         },
         {
-          "title": "Schwab favors Bitcoin, Ethereum over XRP Ledger, Avalanche heading into 2027",
-          "source": "Investing.com",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQV3RsZVNOVjRuci1yRTBuWEc5YnhiZkluRkNudmlUSDVoajlGZkhLdUpqTUY0WXJXN01WTFFUaHFQNEg1YXpzb3dBOW9JNC01bHNXUjIzQThCQnk3WUVZb194SXBZYUE0YlRmZEJCWXQ3XzAwY1FQRy1vODNWRWxia0lRTmlyUE5EeDd6VHd6eE1tbkc1YV81RkFDN0JHcGxXX3hPLUtqa3ZwS2RtNHdwc2xWUEpqaWFrZ3J1N1FpZ3JrNERObmNMUzV2aFJYdw?oc=5",
-          "datum": "23 Dec 2026"
+          "title": "AVAX Posts a -3.90% Move With Turnover at 0.56x Median in CMC Data",
+          "source": "CoinMarketCap",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5OeEs5UzNpQXROSmtHcUQwVVJveVdpRzhvVDNmWllLM1ZkZld5cFBwV2hacTA1YU85U3RwX1RJQUNna2FwMXFPbnVGRC1WdjFkcXFQY1BMQ1pQZHprQnVUaHhsTmYzMjAyNkhwQlpjZUQ?oc=5",
+          "datum": "26 Dec 2026"
+        },
+        {
+          "title": "What $1,000 in Litecoin, Chainlink or Avalanche One Year Ago Is Worth Today",
+          "source": "Webull",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5qUW1yMUtJdTZ1c0lzMFJGTWlYbnZ1dkVRWm5EeHNYSldERklhMVVBeTBnaGlfdlViOTJUbkNLT2xuQm9QeWZjUjVGQUlJVjhpWG9rQ0pvRjA?oc=5",
+          "datum": "20 Dec 2026"
         }
       ],
       "stats": {
-        "market_cap": 2685950889,
-        "volume": 132037426,
-        "high_24h": 6.11,
-        "low_24h": 5.87,
+        "market_cap": 2563795647,
+        "volume": 123716574,
+        "high_24h": 6.03,
+        "low_24h": 5.69,
         "ath": 144.96,
-        "ath_change": -95.85,
+        "ath_change": -96.04,
         "change_7d": 3.08,
         "change_30d": -19.08,
         "high_30d": 7.3076,
         "low_30d": 5.3533
       },
       "analysis": [
-        "Treiber: Die New York Stock Exchange wird Avalanche für tokenisierte Aktien nutzen, was ein starkes Signal ist.",
-        "Risiko: Avalanche fällt, was auf kurzfristigen Verkaufsdruck hindeutet.",
-        "Einordnung: Das langfristige Potenzial durch die NYSE-Integration ist hoch, aber der aktuelle Kursrückgang dämpft die Stimmung."
+        "Treiber: New York Stock Exchange wird Avalanche für tokenisierte Aktien nutzen.",
+        "Risiko: Avalanche fällt, Diskussionen über Erholung von 2026er Verlusten.",
+        "Einordnung: Trotz der NYSE-Nachricht überwiegt die negative Preisentwicklung und die Unsicherheit über die Erholung."
       ],
       "spark": [
         7.0978,
@@ -2154,13 +2154,13 @@
       ]
     },
     {
-      "price": 0.286029,
-      "change_24h": 0.1,
+      "price": 0.286112,
+      "change_24h": 0.06,
       "currency": "usd",
       "sentiment": "neutral",
       "confidence": 0.5,
-      "rationale": "HTX plant ein Token-Tracking für Tron Inc. Aktien, während TRUMP auf TRON expandiert, was auf neue Anwendungsfälle hindeutet.",
-      "signal": "Token-Tracking, TRUMP-Expansion.",
+      "rationale": "HTX plant das Debüt eines Tokens, der Tron Inc. Aktien verfolgt, aber die Nachrichtenlage ist ansonsten dünn.",
+      "signal": "HTX plant Token-Debüt, sonst dünn.",
       "id": "tron",
       "symbol": "TRX",
       "name": "Tron",
@@ -2174,21 +2174,9 @@
           "datum": "24 Dec 2026"
         },
         {
-          "title": "HTX sets Dec. 24 debut for a token tracking Tron Inc. stock",
-          "source": "PrimeXBT",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQWXY5SEJZUXFmSElvWEZTTVVGRWNHelVkTmdaNXh2RjZ1ZDk5VVZneTI4ZHBTVjVZZHFFMFd2c3JPTG5rZTFhbFFpVEE4TC1GV3lHMjlibUw2c2hWMFN0N0dSeXdGemhJcm5qbzlEcnYzdGh1dVhGSzlZZzVRcE9JTjdVdFpaekYySDZ4Yg?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
-          "title": "1 TRX to FCR - Tron to Federal Crypto Reserve Live Exchange Rate",
-          "source": "Bleap",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SRkNHQTdVenBqdzFoak5CdUw2M1Q2RHR4bElEOFJPbld6bi0zeExqMDE3VlJXQ21helo4Q0d0czdZSTAzX1cyNzAwRGx1T2dTcldKZEpUQ05BeVJTZXBnZmMxMEExYW9NTHEwMTlUeUpQc1pWNGhxTw?oc=5",
-          "datum": "25 Dec 2026"
-        },
-        {
-          "title": "TRUMP expands to TRON – Can buyers turn the 2% rebound into a recovery?",
-          "source": "AMBCrypto",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOLWxMVWZwNVBOT3o2c3BXY296SEZuR0E5MmNWM280dXZYQ0RQU19kcFhmdnVYXzJKSDVnS2FWTzJrS2NCZWltSko5ekVCYU05ZnNWS2xaZ044aVF5c29WYlR5X2JQRWxGQzMzNjNJVFNyVDVQSnpEMmN4ODhMQjVuRks4UW0xUHNVZWdtUTIxVWk3Rm52?oc=5",
+          "title": "Historical Data for Tron xStock in USD",
+          "source": "CryptoRank",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9RdS1fRURyMG1SOExnaS1SWFh1ZzZUcDlIamU2MzVDSHctTHBXTVZ5Y0l2VW93QlhuZXZKY1g5ZEdHZ2JBY0RfVmpMRldCT041WDB2Vkszcm9zWTZ2aEk2TENZakVEQQ?oc=5",
           "datum": "25 Dec 2026"
         },
         {
@@ -2196,6 +2184,18 @@
           "source": "CCN.com",
           "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA0RnF3ZWNPZ19HdEtWVHhhbFB1Ry1RQmIwQVc3VDAwZk44MTUzVUlDbFhpSUxpZDBDZ3hpLUk0Q19nS1k2MDFwVWZPQXdfdktiZkVtcGxfalJYd2FxRGFjRnVXanhhUmlZYWw1RXlPYWkzRTluaGg4WWJzOA?oc=5",
           "datum": "22 Dec 2026"
+        },
+        {
+          "title": "HTX sets Dec. 24 debut for a token tracking Tron Inc. stock",
+          "source": "PrimeXBT",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQWXY5SEJZUXFmSElvWEZTTVVGRWNHelVkTmdaNXh2RjZ1ZDk5VVZneTI4ZHBTVjVZZHFFMFd2c3JPTG5rZTFhbFFpVEE4TC1GV3lHMjlibUw2c2hWMFN0N0dSeXdGemhJcm5qbzlEcnYzdGh1dVhGSzlZZzVRcE9JTjdVdFpaekYySDZ4Yg?oc=5",
+          "datum": "24 Dec 2026"
+        },
+        {
+          "title": "Binance Sees 70.4M TRX Net Inflow, Up 7.4% in a Week",
+          "source": "shattered.io",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSEc0YnItZWZ5djhhZHNVQVFHbV9wSXNhY2JuOE5sMXVjSFhnYmZPMXpSU2xvRWtRbDF2LVpTNk1WRGJ0V2JtZ0NGZE5RTEIxdDJ3Zm9QZWtLeXFVcFhBNnFSSjlTb2p4ZjRwYzN0cE54Vm40YV9WTGNJN1NPN2Q1dHpkOGpUNWQ5R3dNcg?oc=5",
+          "datum": "26 Dec 2026"
         }
       ],
       "spark": [
@@ -2225,21 +2225,21 @@
         0.318
       ],
       "stats": {
-        "market_cap": 27204213379,
-        "volume": 248383119,
-        "high_24h": 0.287006,
-        "low_24h": 0.284523,
+        "market_cap": 27210797331,
+        "volume": 154321734,
+        "high_24h": 0.286606,
+        "low_24h": 0.285591,
         "ath": 0.431288,
-        "ath_change": -33.68,
+        "ath_change": -33.66,
         "change_7d": -3.23,
         "change_30d": -5.13,
         "high_30d": 0.3352,
         "low_30d": 0.3028
       },
       "analysis": [
-        "Treiber: HTX plant ein Token-Tracking für Tron Inc. Aktien, und TRUMP expandiert auf TRON, was neue Anwendungsfälle schafft.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist neutral, mit potenziellen neuen Anwendungsfällen, aber ohne klare Richtung."
+        "Treiber: HTX plant Debüt eines Tokens, der Tron Inc. Aktien verfolgt.",
+        "Risiko: Die Nachrichtenlage ist dünn, ohne weitere konkrete Treiber oder Risiken.",
+        "Einordnung: Die Nachrichtenlage ist neutral, mit einem potenziellen zukünftigen Treiber."
       ]
     },
     {
@@ -2247,9 +2247,9 @@
       "change_24h": 0.86,
       "currency": "usd",
       "sentiment": "bullish",
-      "confidence": 0.8,
-      "rationale": "Der Dow Jones steigt im Rahmen des 'Santa Claus Rally' und profitiert von der Verlängerung des US-China-Handelswaffenstillstands.",
-      "signal": "Steigt, Santa Claus Rally, Handelswaffenstillstand.",
+      "confidence": 0.7,
+      "rationale": "Der Dow Jones steigt, da Anthropic zurückschlägt und die Märkte die Woche mit Gewinnen beenden.",
+      "signal": "Dow steigt, Märkte beenden Woche mit Gewinnen.",
       "id": "dowjones",
       "symbol": "Dow Jones",
       "name": "Dow Jones",
@@ -2280,9 +2280,15 @@
       ],
       "asset_news": [
         {
-          "title": "Stock market today: Dow, S&P 500, Nasdaq futures rise as investors eye Santa Claus rally",
+          "title": "Stock Market Today: Dow Gains As Anthropic Fights Back; Nvidia's Jensen Huang Makes This Promise",
+          "source": "Investor's Business Daily",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMExwRl9ZbE1XMXpXR3dIcG9ZQUdXS0FFXy1ZYlhkRVNCVk14U0VMZi1uLWxTRWdzS2tRRHgtUXlTMEhJaXNTejBUbDl4RjVuNFE1QzNzUWpKaHJMYUdzeVRycENkc1JTeG5NVi1FUFZVNDFWQlp6dTJRbnNjRzlwNFpkZjZaelF3OGE5cEdvTXY3VGZOaGhWRU52TWo1aEszbVZ0bmplbHBwSTVvYzZwUTZnOHJkaHN3c1g0?oc=5",
+          "datum": "21 Dec 2026"
+        },
+        {
+          "title": "The Dow Wiped Out Its 2026 Gains in December. Here's Why the Smartest Investors Aren't Worried.",
           "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORHVWTVdWOGQzUGpVeVNRUS1TdERKa0VBcEFWM2NLY05hUXB3NUhtQWs0WTZnbktzZk92YlB4bldzZUMwZzM3Ny10V2N0alZWV0dCYlVrQmtmWThVSFlrQ19BUm1WS2VpOXlrRFVRZFBmY2hyaHBtaHNXT0ZDcXRNTGg4SlJVbFRoa0psU01WY1Ftb0hqRVhCdEJqNnNHZGVGR0FRbnBZZ1RTOU9DdFRnbmp1NEZWLTA1SmZocWVrMEZxa1JVT1ZQbA?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNelRuRHRZa3BXQlAtdGNnNkZvYXVzN1hycEJiU2hhLU15ZUNWS1djVTZtNXNpSmdKSEp4VWM2Uk5LN1dXWnd0cHhmQU9wVFQtSDRtYWt5aHVyZzZYTWtLalNJSXAwNWN5a3RjQVNkYThDbjV1SEdjWXdvQ09LR0tBMjBxcVNhbHAtYy1yck1MSVhkRjFxd2pQWUF3?oc=5",
           "datum": "24 Dec 2026"
         },
         {
@@ -2292,22 +2298,16 @@
           "datum": "24 Dec 2026"
         },
         {
-          "title": "Stock Market Today: Dow Climbs As U.S.-China Extend Trade Truce; Talen Leads Energy Plays",
-          "source": "Investor's Business Daily",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRDcyNUdadHlRcldoNDlhV09YdEsxdUFlUFNaZGdkU0FIMk01aC1lRC1NeV9ram1LeTl2Y0Z0eW1YbGhLTlRwM2lKN0ZINjY1ZUdveUFuWTJJUGNZeDdlX3BJdU8tZlFvN2liSlZ0bmZFTW4xU2dhRUZZQ2szTTFJRWRnVWwtVFRBVmVULUJQazAwVmktZFNXcllEdGFBZ002d1U3bktmLUZqUXppZDBpSw?oc=5",
-          "datum": "23 Dec 2026"
-        },
-        {
           "title": "Stock Market Today: Dow Rises To Start Santa Claus Rally; Visa, Shopify Test Buy Points",
           "source": "Investor's Business Daily",
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYkRSU3B5THlDeS1NS0FIUkhmck9ib2xTZExrV29nc2w4VWN6NjBnRVhLVnJZZ2I2RUtCUl9HRjZ6dzN2UHNVakp6RG1xMzdvUlk1U1VaRm1KcGJhWXh3LUtMMkpWREpJcVFDaHBXRm90Ny1nRzlhTjVwNVRqZlZRbTc2UmlvU3N0dFFEQXdWWVQzSlliRm4yUkNRYXU5aU1BMTNveTdOdmpvSnJ5MVQ1TWFFQWtZQzA?oc=5",
           "datum": "24 Dec 2026"
         },
         {
-          "title": "Nike risks removal from Dow Jones after stock plummets 50%. Who could replace it?",
-          "source": "Oninvest",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQci1TbElHT29wVjUtS3QxQThtV1RlalFvU0FNUWpxX09YZE1oZExYT3lPVm9LSFh2X29SVDlMTTBmWjBFNlZibTdfQXo5YnA4dHdwTktlaFB4NDJjTFRVQUpJSWxzeWhnd3UwYzRIYWZwQTdnRm1Wc211eDFZdWhIbzc2NkpYX2ZJajEwUGdieUdoVF9YT005cUV5NDBsWDhXcXN5WWRJRExOQzJxbGVn?oc=5",
-          "datum": "22 Dec 2026"
+          "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB4SmlPYVdCTWJ5WHN3RWdPcFNlOTdUTVlCNUp4RnQzc3M3eF9LbVJSWEYwYk94Und2SlZnSHdVMFlwVXVMWkVUeDViYmx0LXdTTDgwMjNBOXctOGtOYjl1eWRXUkx2TXltRUNpVDlZT3BsbVpYRzhZ0gF8QVVfeXFMT0U0U0FlRkZWZEtLNHB5REJpdG9fdnpzN1AtTUJ0N0VpY1pRZnV4ajh6NkJJakgxaThLMWdwcE05UFBUSUtYanVRMlBKb2g1bUdvZmRJdlVrb1VUTjNWQmN2TU9hUXYyV0VKZW5BX0hYUUY2ak5BZjd4cDQwNg?oc=5",
+          "datum": "18 Dec 2026"
         }
       ],
       "stats": {
@@ -2320,9 +2320,9 @@
         "change_30d": 0.71
       },
       "analysis": [
-        "Treiber: Der Dow Jones steigt im Rahmen des 'Santa Claus Rally' und profitiert von der Verlängerung des US-China-Handelswaffenstillstands.",
-        "Risiko: Nike riskiert die Entfernung aus dem Dow Jones nach einem Kursrückgang von 50%.",
-        "Einordnung: Die allgemeine Marktstimmung ist positiv, aber individuelle Komponenten können Risiken darstellen."
+        "Treiber: Dow steigt, Anthropic schlägt zurück, Märkte beenden Woche mit Gewinnen.",
+        "Risiko: Dow hat 2026er Gewinne im Dezember ausgelöscht.",
+        "Einordnung: Die aktuelle Dynamik ist positiv, trotz vergangener Rückschläge."
       ]
     },
     {
@@ -2330,9 +2330,9 @@
       "change_24h": 0.28,
       "currency": "gbp",
       "sentiment": "bullish",
-      "confidence": 0.7,
-      "rationale": "Der FTSE 100 beendet eine zweiwöchige Verlustserie und profitiert von einem 'Santa Rally' und einem Übernahmeangebot für Imperial Brands.",
-      "signal": "Verlustserie beendet, Santa Rally, Übernahmeangebot.",
+      "confidence": 0.8,
+      "rationale": "Der FTSE 100 beendet eine zweiwöchige Verlustserie und setzt die Santa Claus Rallye fort, angetrieben von Übernahmeaktivitäten.",
+      "signal": "Verlustserie beendet, Santa Claus Rallye.",
       "id": "ftse100",
       "symbol": "FTSE 100",
       "name": "FTSE 100",
@@ -2377,15 +2377,9 @@
           "datum": "24 Dec 2026"
         },
         {
-          "title": "Festive run continues as Altria ups Imperial bid",
+          "title": "FTSE 100 extends Santa rally amid takeover activity",
           "source": "Yahoo Finance UK",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMVZRWDdVVlhjRFlqOHlJaW9CcU9sMFZ5RDRaY0tPZDY2LXFCdURmMGRVcFlYOHdaY18xTnB3bzRJTUNxZ1YtQm12cThrTHExSzJmd1BLTGhIT2VpUFdBRlRHdnc0QmJvdGVOTXVfRHRwZERDY01oTjZ2RXZDT3dHazZKLTV0d3ZW?oc=5",
-          "datum": "23 Dec 2026"
-        },
-        {
-          "title": "MARKETS LIVE: Wall Street futures rise on six-month China trade truce extension",
-          "source": "Proactive financial news",
-          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPRENETmF2aVZfQkUzTUVkWk4ybGh0RHRuUUNKWWtRNVROanJiSjB6S2JROW1ZLUhEd3REemEtZTlQVzY3TWItMnhYRk52V01qXzF6c0ZkM0N6Ylc1eVNuR1BrZkMxVlo3cnl2TWppZ1BiX09qU1hqc1A1U2VndjdzZWZCREQ4UlhJbm5TZUdsT0IzWnRWc0hqb3Nha3dLbTlRRHp6Q1Z0TjdXZVg1ZjlfSE1RbmQzb1lZR3Q4R2Z5YW9BZE9zVUhHaGV5bndwU0Z1MlN0SnF4cmxhTVZucnZFUFN3?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPS3hCQmMxREd0ZUktQmFhcjNhd3E0eVM4cE5WT2ZwWWs3eFRmQkRJai0ydnJwbEhNV2lKN2VLUjZESzNlcXlUOW1NOWtDM0xCOVFsc3RVSjFBTXRYRjFmY1h2a1MyNHRDWU1UWVBHakVydDg4QjFmYXlNY2xJb0NOZjg1MA?oc=5",
           "datum": "24 Dec 2026"
         },
         {
@@ -2393,6 +2387,12 @@
           "source": "The Guardian",
           "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZWw5eXZpcU9rT0dDWU9ZT1cza1JSQWYwek5hOGt6eUcwdXh3cllwOFZlUHJJUnZkUWlWQ3F3cUJxelNFcU9MQ2RqSWswZmpmX0hTelJFazAtSmZOa0Nsd2Nydk5TenppaERHUE5PbU9ZVTcyQnNycGFLN1NILTR4WUIyeWRFZUFkUVRZRWdiRHIxQVE2cTViZmhURldOZGVld0hYbnF1MHZGZzdWN2p3X25Hc1M2aGlFZXdIRg?oc=5",
           "datum": "23 Dec 2026"
+        },
+        {
+          "title": "MARKETS LIVE: FTSE 100 closes in on record high as Imperial and miners rally",
+          "source": "Yahoo Finance UK",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOazJhajdORUd2ODVUX3RUdEdXSGc3R00xZUc0ZXh0aHNucXVaVjJVc09WNzQxbjk3cThEVDZ2Z2pDNTVsTnpnU1BEcHE0TmNqM2VVeXFsZmVBcG5fTm9JVlp4SGM0bldrZDEwcFgzZ194MGtCSXhmT1NYY0k2NlluVA?oc=5",
+          "datum": "24 Dec 2026"
         }
       ],
       "stats": {
@@ -2405,9 +2405,9 @@
         "change_30d": 4.5
       },
       "analysis": [
-        "Treiber: Der FTSE 100 beendet eine zweiwöchige Verlustserie und profitiert von einem 'Santa Rally' sowie einem Übernahmeangebot für Imperial Brands.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist positiv, gestützt durch das Ende der Verlustserie und positive Unternehmensnachrichten."
+        "Treiber: FTSE 100 beendet Verlustserie, setzt Santa Claus Rallye fort, angetrieben von Übernahmeaktivitäten.",
+        "Risiko: Keine klaren negativen Risiken in den aktuellen Nachrichten.",
+        "Einordnung: Die Nachrichtenlage ist klar positiv, mit einer starken Rallye und Übernahmeaktivitäten."
       ]
     },
     {
@@ -2415,9 +2415,9 @@
       "change_24h": -0.61,
       "currency": "jpy",
       "sentiment": "bearish",
-      "confidence": 0.6,
-      "rationale": "Der Nikkei 225 schließt niedriger, da die Rückgänge in Tokio überwiegen, trotz einer zweiten Gewinnwoche in den USA.",
-      "signal": "Schließt niedriger, Rückgänge überwiegen.",
+      "confidence": 0.7,
+      "rationale": "Der Nikkei 225 stürzt um fast 2.000 Punkte ab, da SoftBank und Chip-Aktien fallen.",
+      "signal": "Nikkei stürzt ab, SoftBank und Chip-Aktien fallen.",
       "id": "nikkei",
       "symbol": "Nikkei 225",
       "name": "Nikkei 225",
@@ -2450,34 +2450,34 @@
       ],
       "asset_news": [
         {
-          "title": "Shares fall in Japan and China after US stocks finish a second straight winning week - Seattle Post-Intelligencer",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa3VpUERhc1N0MEFWWi1JUkVWY1RsTDBRNl9TYjVnM0JLa05yS01kSEhvMDduWERNVzdRVVNNVmcyS1lIdWR3NjUwa1o2ZVlMcm8xcDVHZjJYX1gzbWVwcVcybDRmZHZrcVlfOGlJTHdlMkVNWGhMS281RU9XUGd4ZlAzcWFvX19qWGVHMVBpU1FodUF6TjJvWg?oc=5",
-          "datum": "25 Dec 2026"
-        },
-        {
-          "title": "Nikkei 225 closes 0.59% lower as Tokyo decliners edge out advancers",
-          "source": "PrimeXBT",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWlF1YjhQSE1xaWoxMmFiQkh2c3N6V1NQZjFnX3dSTDBqOHoyYlk2SUVFa2QtZWZnMUZzc0FSTGloWHQzcGczb1FqQ2VXUjktOWtqYm5MZk9ZWjBGM0JHRzFoUlEwR2dWSXk2emdmYndpeTgwSkRyemFxRko3bkVkUmwwRU80RGotYjZsZDZPVjZpRFJRYTBrUA?oc=5",
-          "datum": "25 Dec 2026"
-        },
-        {
           "title": "JPN225 Live Price and Chart: Trade Nikkei 225 CFDs",
           "source": "ThinkMarkets",
           "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE01Yk5wUjJUMGE4WDc2TnU3SHkzQl83bjAyV0h1OEV5NFpOeklUZ1RBZVdZa0xsUUxQLU1EZ0lyYXJrQ0FGeWlNbTYtZEV5ekxBQkNfeG5BOVRtSE1hLTFjZ0d3cS04clhpM3JqMWxkZEV6WEp6dTI4UQ?oc=5",
           "datum": "24 Dec 2026"
         },
         {
-          "title": "MAXIS Nikkei 225 Index Fund ETF (^NKY-EU) Forum & Discussion - Yahoo Finance",
-          "source": "Yahoo! Finance Canada",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1TdDUtcnY2ZHdOUlBpWnM4N0QwUmUwX3hZcHVkSnJfMDEzZU53X0hGNHAwVDdGZHhESnVVN2JPOUl2RzBUYTNic1B3cU1Od0VLZkpZRXZDV0NGZG5lRW1pdENzTENrdw?oc=5",
-          "datum": "23 Dec 2026"
+          "title": "Nikkei/Yen Futures",
+          "source": "CME Group",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcF9ReUtOVzJQMGxMSXE3TzRwV1JTS3UxUm9pc3JYazdPQmVfLWRDeXI5eGozWnQtVXI3cFhmSG45YnlGT2hHRS1LMDZ0T1N3Vk12a3ByS3M2UzBRWVdDYlEwaGVOMDkyOVRqRVJKdEJPT2k4bzhaQWdEN0ZicFp3cEUxQ1k?oc=5",
+          "datum": "13 Dec 2026"
+        },
+        {
+          "title": "ASIA NIGHT SESSION | Nikkei Futures Edge Lower Overnight; Korea, Hong Kong and Taiwan Night Sessions Closed",
+          "source": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPbXdkTWhCNHFyZm9tdjVXeFg4NVBuVlo4bjdWUWdOVHo3azRJWGVERXo5blY4Tm1VWld6M0FTNUl2MkI0Vkxmcmg0b29mb0Rjc3ZNNHBpd1IwcUxLcFk1Mi1RSFRGNENnUDlXNTBvUjg1WmpjWTgwUTh1aVpiaXFRa0YyODROUlpzVndnTWVHYUw2RWtVc3lxR09RMWE1bDMtSlFWZkdwUkJ6Q1F4SnJWWXE2N3BXdkJSOHVEMTJRZWtMZEo0ZEhkVzdfSUZwTjNrQlE2VW96VEFrUjdSZmR0Z3JrdEFDajdCM0E5dUFLVF9xb3JXdUxSeGN3?oc=5",
+          "datum": "26 Dec 2026"
         },
         {
           "title": "Nikkei 225 Index Futures (MAR7) Price Trend Today | Quotes & News",
           "source": "Moomoo",
           "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxQeXJyUEdxR2prMHlyTW9fTGwzRU1DajZwRTZVRnNDUjg3Rk1LbUJNcWxVSWhma1g3NmJaRkhsLXF4eEowZ1ZwcWJWNFdwalBWRWh4XzNZbkJEdDBlZlpyaWR1dHJxak9yODZfS2lsOG9GdXRQYnk0bEVHWGh0Wld5bnFUSjl3eHJGRzYxSElxUFp3MXZTakFSVjhZaUlnYnZHS1hnMkotdzJIT3Jua2FBZjZLMng0QXBRNFd1RVhScnFiOVRTa0V6ZU4xYlJ2OUNVQmlCZ2tTNkM5ajRtX3JYSWZ1bDBoLVhfX2I0MV9BSS1BNEJWbE5lZkFRZHVYY0JoX3AzUjhEX0QyejNoREMxZUJDRzhrcGhPRWdiSlU5MUZqWnpTNVBhbHZ6T20xTHJKSGFn?oc=5",
           "datum": "23 Dec 2026"
+        },
+        {
+          "title": "Japan Stock Market Today: Nikkei 225 Index Plunges Nearly 2,000 Points as SoftBank and Chip Stocks Fall",
+          "source": "Kotak Neo",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZGh0MHRGMWhoa1FEbnJDOUJNdFhQdW1LY01GcFVvTHYyOUR3MWNTcGxEM3RGTkZwa0dzaE9FaWtvRHRTcFJYNzdTc0kyZzJfQ1pZWUtkcUtmdmJxQUI3VU5xRHpvZEk2U0VqQXhFcFFlay0taDdVamx6U2xGOXBRVVZ0aFVDN3NEQWljbjRQNmRGSnAwQ0dqem1tQXB6RTBWdWlfeUd6YUJDUlZZdGZuNDUwU0NNcWQxd1V4bG5Jc3lvcjBWM0Q4aTE5cjdEVm0zTzJ1X1Y0Nkt5d0NOMXA0bS1IYlpvRWg1QURRRQ?oc=5",
+          "datum": "11 Dec 2026"
         }
       ],
       "stats": {
@@ -2490,9 +2490,9 @@
         "change_30d": 5.67
       },
       "analysis": [
-        "Treiber: Keine spezifischen positiven Treiber in den vorliegenden Daten.",
-        "Risiko: Der Nikkei 225 schließt 0,59% niedriger, da die Rückgänge in Tokio die Gewinne überwiegen.",
-        "Einordnung: Die Nachrichtenlage ist negativ, mit einem klaren Rückgang des Index."
+        "Treiber: Keine klaren positiven Treiber in den aktuellen Nachrichten.",
+        "Risiko: Nikkei 225 stürzt um fast 2.000 Punkte ab, SoftBank und Chip-Aktien fallen.",
+        "Einordnung: Die Nachrichtenlage ist klar negativ, mit einem deutlichen Indexrückgang."
       ]
     },
     {
@@ -2500,9 +2500,9 @@
       "change_24h": 0.25,
       "currency": "eur",
       "sentiment": "neutral",
-      "confidence": 0.6,
-      "rationale": "Der Euro Stoxx 50 wird ab 2027 methodische Änderungen erfahren, und Nokia wird wieder aufgenommen, während Volkswagen ausscheidet.",
-      "signal": "Methodenänderungen, Nokia rein, VW raus.",
+      "confidence": 0.5,
+      "rationale": "Nokia wird in den Euro Stoxx 50 aufgenommen, während Volkswagen ausscheidet, aber die Auswirkungen auf den Index sind noch unklar.",
+      "signal": "Nokia rein, VW raus, Methodenänderungen.",
       "id": "eurostoxx50",
       "symbol": "Euro Stoxx 50",
       "name": "Euro Stoxx 50",
@@ -2542,12 +2542,6 @@
           "datum": "06 Oct 2026"
         },
         {
-          "title": "Euro STOXX 50 Index Jun 2029 Overview (FESXM29)",
-          "source": "Barron's",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQ3dTcTZLWkpwU0RldzFaZU9NZWlPOHNaVVlUOVgyRWVXdVRNU0lXbV9jSXhYQmh6YmpleDF1TnhoLUQ4MnJ5b3JYVnhCcXc5aGtySUJfQW9oVTZKaFZvU1QtV2xEVy1XRThYWWtoNWhJTU5HaWxHMDFGNkhCMXU4VHJ0Q2g3RmJE?oc=5",
-          "datum": "22 Dec 2026"
-        },
-        {
           "title": "Nokia to Rejoin Euro Stoxx 50 Index as Volkswagen Loses Its Spot",
           "source": "Bloomberg.com",
           "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOFpGVTQ3MUN2b0lzcVNJc1NxZENjcmZCVFFOSVE4aG5wU1hZaENDaHY3NUdPemgxZG16R2gyWG54Q0J0UDgtRGxfYm5OTVF4TGpyQW9BclR0a2dYdklCRXpUQlpmTWlFWXRaWDNsZjY2VnF5QnlFNXVOVS1ITlF0aDA5anJBaEpNdlVYTFMwN1dvT2VqNVNIVWVOYVZlR204d0pnLWxoZWxIa2pkS2xDRnhySlo1dw?oc=5",
@@ -2564,6 +2558,12 @@
           "source": "Yahoo Finance Australia",
           "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4yRFU2dTB1aHY5NURpZThNUHNwN3lUbzJyWU85VG9ueEM1Z1ZCTjctOXBvLU9ycTJJWEtJV2syeW5ObUl3Rko4QWhBQ2RIZWNlOUhWS05tanhkNEhnako4WV9HYw?oc=5",
           "datum": "22 Dec 2026"
+        },
+        {
+          "title": "Volkswagen drops out of Euro Stoxx 50 index as pressure mounts",
+          "source": "Euronews.com",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQTkkzTHZ0eEpVd2YtNFN5ZU11VWloU1RNU051Z3R5Uk5iMW12X2Jid0JjRzYwM2wyck91c0tiNUk1ZExCWGUwRHFVcTN6cFA5dEg4T0ExVEttY3N5ZnR1aFFZbUtmdUJFV2ZFSE1SSThxaTBfdVNFNXpDQ1lqQ2YxSUxlWlhqbGU2VW1ycnlYYUp3b3RoV1JyeU5jc1cteEtVQ3VjVmZYRGZKQ0txdkFXRFVaMlJCYnJu?oc=5",
+          "datum": "21 Sep 2026"
         }
       ],
       "stats": {
@@ -2576,9 +2576,9 @@
         "change_30d": 3.01
       },
       "analysis": [
-        "Treiber: Nokia wird wieder in den Euro Stoxx 50 aufgenommen, was auf eine Neubewertung der Indexzusammensetzung hindeutet.",
-        "Risiko: Volkswagen scheidet aus dem Index aus, was auf eine schwächere Performance hindeuten könnte.",
-        "Einordnung: Die Nachrichtenlage ist neutral, da die Änderungen in der Indexzusammensetzung sowohl positive als auch negative Implikationen haben."
+        "Treiber: Nokia wird in den Euro Stoxx 50 aufgenommen.",
+        "Risiko: Volkswagen scheidet aus dem Index aus, Methodenänderungen ab 2027.",
+        "Einordnung: Die Nachrichtenlage ist neutral, mit Änderungen in der Indexzusammensetzung, deren Auswirkungen abzuwarten sind."
       ]
     },
     {
@@ -2586,9 +2586,9 @@
       "change_24h": -11.8,
       "currency": "usd",
       "sentiment": "bearish",
-      "confidence": 0.8,
-      "rationale": "Die europäischen Gaspreise fallen stark, da mildes Wetter die Angst vor Versorgungsengpässen lindert.",
-      "signal": "Preise fallen, mildes Wetter.",
+      "confidence": 0.7,
+      "rationale": "Die US-Gaspreise erreichen einen Rekordwert für Weihnachten, und die Öl- und Gaserträge Russlands werden auf einem Sechsjahrestief erwartet.",
+      "signal": "Gaspreise hoch, Russland-Einnahmen niedrig.",
       "id": "erdgas",
       "symbol": "Erdgas",
       "name": "Erdgas",
@@ -2619,10 +2619,10 @@
       ],
       "asset_news": [
         {
-          "title": "Natural gas price on Dec 28, 2026 at 5:00 PM EST",
-          "source": "Robinhood",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSzVyOE4tWlg1elNaaTN0NWNUdHNZcjBFamhNMVpHZVpiMGRpLTFZY0FyenFaMFNWZmVTX0pqNWVhUFpVZ2hTX1dqX09JWWo4cmRUUFhkMGgzQ19YSVRCdWczTmQ1YXJaaDN3RUtLVEsxMzM4WkNON25Sa25aXzhQSVJpaVRPdk02X0c2dVlTb0E3dVQtb0JwVWlKYVN3OG9EM2ZfWUZPZVVHelhtYXNKODlNWmFIc0J6dHpWMmtEM0hMMHNl?oc=5",
-          "datum": "25 Dec 2026"
+          "title": "US gas prices hit a record high for Christmas Day pricing",
+          "source": "Washington Examiner",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVlFDUEV0aDFsTXMzWTZ5SVBiZzNzMC1fU3JQNW1LSHl2U0p4OUR0UnNTWkdhUFVjYVBRanJoT0pvZzNQWmJLSll5bVUwT3hWOHdfRms4VXc2UFV2dEZ4ekU2REFaYTdKQklPczVXVlpRSXN0ekd5dGJkdXRYUlJZNEVFY2trT21iQ2tzRjFLWlVoTzZGYVJCUklyQlNFOXQ4UXJaeWZadGd5dw?oc=5",
+          "datum": "26 Dec 2026"
         },
         {
           "title": "Russia's oil and gas revenue seen at six-year low despite price surge",
@@ -2631,22 +2631,22 @@
           "datum": "23 Dec 2026"
         },
         {
-          "title": "Why the Price of Gas Is the Most Important Number in US Politics",
-          "source": "EnergyNow.com",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPclBpWFVtTzFiWEoyd0NfUzFodmxCcTlPaWxsdzVJUzN1SVI5OTBZbVZKdE9SWG0yVXRXM3BxdDI3LXh1LXBrY2JPR1hMU2JveGE0NXZxMmRoelJBTjVMSmpiRWhUR2JIclpybFV5SGJMeE11dndfNXVWVGtOWnhfRzVEVkg3NHhraVhabi1QQnBxWnMwU1B4bWhNNA?oc=5",
+          "title": "Natural Gas and Oil Prices Ease, but US Inflation Proves Stubbornly High",
+          "source": "Natural Gas Intelligence",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVWlDVzRXQ0RqTUlPdlcyaFMzOGJ1S3NXUFBwd3l6WVQtbFVPVG5VMENzZmxxWFRKY3hyNnVtM040MW1IOFphbktPaDdSaEt6ZUdFMFQyVnlPRkJiRkd3TVlqRHZETlRkRVVjMDZ6TkVWNXEzeDlYSmQ2QlZQUXhKT0JuTHRucnk1MjJIYkg4cXdSTFpqLUNOWW5VeURNeXBad1VsYVNkUkM?oc=5",
           "datum": "23 Dec 2026"
-        },
-        {
-          "title": "European gas prices tumble as mild weather eases fears of supply crunch",
-          "source": "Financial Times",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQR05Rc3lqaUpfQmY4RWZmQ3QtLS1XLUF2NW90TzJKZHJRLXp5amZfM0pkeGhldU1sdkZrWUJpUWY0U0JKZU45YVBWOEJ0eXZjX2ZGdFp3bUI2SFpkejU5TVhnZV9CRUVJYmt4YVhKbkdzcUhYSXBpeERtbGpMWUVFT1JxLXE?oc=5",
-          "datum": "21 Dec 2026"
         },
         {
           "title": "Gas prices unlikely to fall below $4 a gallon before midterms, some experts say - ABC News",
           "source": "Breaking News, Latest News and Videos",
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZ3Z1R3J5SWEtcnJqMGdDUDRNa1pFMG5rajNmMmo1a2hYNEtSWGc3ejlzc2FWaF9JYlI1ZC1QMURXY3g5aUxyd1VhdVJSZ2RiTzQ4aFFQekthN1pZTDdjdWE5MGtzNENpa3pNWUFvTDN0ZmxnemVsTTlyZUljeW1UZk9fZjZyRVlvdHpjRnZuaTlMWC1RbC1fRXJxa9IBoAFBVV95cUxPRjBNS2w5blRaN0NMdTJTLUF4WVQtdmZRanl5cHFIcXpiS3lsUnprWUpHZFhVSDh4QWoxclhIcW92NjJCSjYyZ016R2JJMEo0NzQ1NElGSThZSmplWXZGR1lLYnlGUkhTb2hmUGh4cFM4ME5XLWpQTHdVOVZRb29Ha0xGWXRtaTd2dEdVaFN4bzd3ZnQ0ZE1VRXJGakdvaU94?oc=5",
-          "datum": "24 Dec 2026"
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Why the Price of Gas Is the Most Important Number in US Politics",
+          "source": "EnergyNow.com",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPclBpWFVtTzFiWEoyd0NfUzFodmxCcTlPaWxsdzVJUzN1SVI5OTBZbVZKdE9SWG0yVXRXM3BxdDI3LXh1LXBrY2JPR1hMU2JveGE0NXZxMmRoelJBTjVMSmpiRWhUR2JIclpybFV5SGJMeE11dndfNXVWVGtOWnhfRzVEVkg3NHhraVhabi1QQnBxWnMwU1B4bWhNNA?oc=5",
+          "datum": "23 Dec 2026"
         }
       ],
       "stats": {
@@ -2659,19 +2659,19 @@
         "change_30d": 5.35
       },
       "analysis": [
-        "Treiber: Keine spezifischen positiven Treiber in den vorliegenden Daten.",
-        "Risiko: Die europäischen Gaspreise fallen stark, da mildes Wetter die Angst vor Versorgungsengpässen lindert.",
-        "Einordnung: Die Nachrichtenlage ist deutlich negativ, mit einem starken Preisrückgang aufgrund von Angebots- und Nachfragefaktoren."
+        "Treiber: Keine klaren positiven Treiber in den aktuellen Nachrichten.",
+        "Risiko: US-Gaspreise erreichen Rekordhoch, Russlands Öl- und Gaserträge auf Sechsjahrestief erwartet.",
+        "Einordnung: Die Nachrichtenlage ist negativ, mit hohen Preisen für Verbraucher und niedrigen Einnahmen für Produzenten."
       ]
     },
     {
       "price": 5.51,
       "change_24h": 1.89,
       "currency": "usd",
-      "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Kupfer steigt, aber die Preise für Industriemetalle sind gemischt, und Kupfer steuert auf den größten monatlichen Verlust seit 15 Jahren zu.",
-      "signal": "Steigt, aber größter Monatsverlust droht.",
+      "sentiment": "bearish",
+      "confidence": 0.6,
+      "rationale": "Der Kupferpreis steuert auf den größten monatlichen Verlust seit 15 Jahren zu, da die Lagerbestände belasten.",
+      "signal": "Kupferpreis fällt, Lagerbestände belasten.",
       "id": "kupfer",
       "symbol": "Kupfer",
       "name": "Kupfer",
@@ -2742,9 +2742,9 @@
         "change_30d": 2.3
       },
       "analysis": [
-        "Treiber: Kupfer steigt, und Industriemetalle wie Zinn zeigen Stärke.",
-        "Risiko: Kupfer steuert auf den größten monatlichen Verlust seit 15 Jahren zu, und hohe Lagerbestände belasten.",
-        "Einordnung: Die Nachrichtenlage ist gemischt, mit kurzfristigen Gewinnen, aber langfristigen Bedenken hinsichtlich der Preisentwicklung."
+        "Treiber: Zinn steigt auf 42.000 USD, was auf eine allgemeine Stärke bei Industriemetallen hindeuten könnte.",
+        "Risiko: Kupferpreis steuert auf größten monatlichen Verlust seit 15 Jahren zu, Lagerbestände belasten.",
+        "Einordnung: Trotz positiver Signale bei anderen Industriemetallen ist die Nachrichtenlage für Kupfer negativ."
       ]
     },
     {
@@ -2757,16 +2757,16 @@
       "stooq_symbol": "spy.us",
       "asset_news": [
         {
-          "title": "VYM Yields About 2.4%. This Invesco ETF Yields About 4.8%, Pays Monthly and Owns Only the S&P 500's Calmest Dividend Stocks",
-          "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxONTQtTmxaS3ppcnRXZm02U3BvYkhTZlFGMWZHSVJXY1d1eXBoUTNYampXUkI0aHBfS181UDRYVnp1NHczc3Q1bWk2ekZ5Um1UaTZ4NjJ1eFJudEx2RFBhTllwWTIyWFpBNkdkMEdfQ1A1LXNocmV0U0Via3lVRFVfaHYwdmVmYmtBZno0TE9xUjJSV0l4ckV5VWJJWkVKb1B4bXlUbjJ4Mlhfd28xSzRVNXVNRi1naXF4eDZpQ01hZXowdGViMHNvSHdlWDltdDBDVUdfaWNWTlRodHNQNkdsNnZiNWhEczdYa2FkYjIzdXY3ZW1hSU1yLQ?oc=5",
-          "datum": "23 Dec 2026"
+          "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+          "source": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMTFVaDV5X3RQNVcydi1oSWp6RDlITjVTQlBtaE9KdFQxdW9MRDFlM0kzX2hWUzJMSjNMeXJqb0ZjcmtBLUxjVnZpSS1NdnZHeUdBZmtKbmh4VloxeEVVYzhmYjFBMFlZT3MzY3U4OEJEeVFPNjVCeXFYeHlZUVUtbkhhN1Q5R2tfQXVNY3VhZFd4Y2NXVXdDYmZ1dms0SF9pakpnTExuXzhkRjR1cmNPR0RvSTRZbnZNT05TMEdOaGd0T28tODN4VFNfQ0pMVVVueWIyV2p6ZFM?oc=5",
+          "datum": "26 Dec 2026"
         },
         {
-          "title": "Is Owning Both VOO and VTI Actually Worth It? Here's My Honest Take.",
-          "source": "The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOU3RQaFRsdHp2YmZJQnBiTjBLeVBYcE9sal81eUhBZHZMTzBWN2g2UGRmLW0wX2thMUZwUGJPQmZHLU5MVXVBbERFV1paNjFPcHMtQkNPd0FHTEUtaUMxT2dVVDF1ZEcxM2c2ZjhfRllPLTRSU2RUN2JqdXlOYktnVWlFWlNpRTRoUHZUM0tmYjBUWlh6Vzl1bWJOeUxCUnFRbjFkMFBWSmRybndT?oc=5",
-          "datum": "24 Dec 2026"
+          "title": "S&P 500: Investors Load Up On This Type Of Value Stock",
+          "source": "Investor's Business Daily",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOWVzeDRoaDVLVy12N3pGVklGOV8zSTU2RlUxMEZzSFZVeElHNkpVM0dfYUN2X0NDWUlBTTlJNXdjMVNSaDk0bUZOb1dET3Vrc0NQOW1UNFlGbHc5dU1VS0JGMUVBUTRHWGxhaDZ5S0lkVGgtTUcyTkpDbjdwTERySGdlaHdpWFp2QURNWlNGbDVVaGVJc3B5d2o3UjZMNnlBS25peXN6a1lnMzNEb1hlOQ?oc=5",
+          "datum": "23 Dec 2026"
         },
         {
           "title": "The Hidden Risk in Owning an S&P 500 ETF Right Now",
@@ -2775,15 +2775,15 @@
           "datum": "23 Dec 2026"
         },
         {
-          "title": "5 Dividend ETFs That Beat the S&P 500 in 2026",
-          "source": "TradingView",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU3Qxa1VXaHNEOUVnb1NsLTNnWkhsbW1PWlFGOEFsOElkTTNJYTZ3c0dHcU85c2FzUjZ3SFdrTGk2eW5ORDEwQWhWYUtQZkhNeWw2REJHSF9LUDdmOWxZalVzWmI1VUx5UUlZVXZIQWpUcTY4YkFXTHRwb0ZnZEt2QmE0SlNNS0tKZnozYlN0NW81eUNjUy1RRnRUQk5obTYtTmlB?oc=5",
-          "datum": "22 Dec 2026"
+          "title": "Amundi S&P 500 Financials UCITS ETF Overview (SP5F)",
+          "source": "Barron's",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4tbmVYN1J2N0xTLTNXd2xGNXhtbXlLdlE3SHg3Vkhoa1VuSEZwQUNxVzZTR0Iwc2F2czc5UWVoZWZkUHFIMHRvRnU2dTFTSVFkbU1HT0VwUkc0RGt1NmJ4ZnBuTTFOS0xRWU5Oc2t3?oc=5",
+          "datum": "24 Dec 2026"
         },
         {
-          "title": "S&P 500: Investors Load Up On This Type Of Value Stock",
-          "source": "Investor's Business Daily",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOWVzeDRoaDVLVy12N3pGVklGOV8zSTU2RlUxMEZzSFZVeElHNkpVM0dfYUN2X0NDWUlBTTlJNXdjMVNSaDk0bUZOb1dET3Vrc0NQOW1UNFlGbHc5dU1VS0JGMUVBUTRHWGxhaDZ5S0lkVGgtTUcyTkpDbjdwTERySGdlaHdpWFp2QURNWlNGbDVVaGVJc3B5d2o3UjZMNnlBS25peXN6a1lnMzNEb1hlOQ?oc=5",
+          "title": "VYM Yields About 2.4%. This Invesco ETF Yields About 4.8%, Pays Monthly and Owns Only the S&P 500's Calmest Dividend Stocks",
+          "source": "24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxONTQtTmxaS3ppcnRXZm02U3BvYkhTZlFGMWZHSVJXY1d1eXBoUTNYampXUkI0aHBfS181UDRYVnp1NHczc3Q1bWk2ekZ5Um1UaTZ4NjJ1eFJudEx2RFBhTllwWTIyWFpBNkdkMEdfQ1A1LXNocmV0U0Via3lVRFVfaHYwdmVmYmtBZno0TE9xUjJSV0l4ckV5VWJJWkVKb1B4bXlUbjJ4Mlhfd28xSzRVNXVNRi1naXF4eDZpQ01hZXowdGViMHNvSHdlWDltdDBDVUdfaWNWTlRodHNQNkdsNnZiNWhEczdYa2FkYjIzdXY3ZW1hSU1yLQ?oc=5",
           "datum": "23 Dec 2026"
         }
       ],
@@ -2824,12 +2824,12 @@
       },
       "sentiment": "neutral",
       "confidence": 0.5,
-      "rationale": "Es gibt Debatten über das versteckte Risiko beim Besitz eines S&P 500 ETF, während einige Dividenden-ETFs den S&P 500 übertreffen.",
-      "signal": "Verstecktes Risiko, Dividenden-ETFs übertreffen.",
+      "rationale": "Es gibt Diskussionen über versteckte Risiken in S&P 500 ETFs und die Auswahl von Value-Aktien, aber keine klaren Richtungsgeber.",
+      "signal": "Versteckte Risiken, Value-Aktienfokus.",
       "analysis": [
-        "Treiber: Einige Dividenden-ETFs haben den S&P 500 im Jahr 2026 übertroffen, was auf alternative Anlagemöglichkeiten hindeutet.",
-        "Risiko: Es wird über ein 'verstecktes Risiko' beim Besitz eines S&P 500 ETF diskutiert.",
-        "Einordnung: Die Nachrichtenlage ist neutral, mit Bedenken hinsichtlich des Risikos und der Performance im Vergleich zu anderen ETFs."
+        "Treiber: Investoren laden Value-Aktien im S&P 500 auf.",
+        "Risiko: Versteckte Risiken beim Besitz eines S&P 500 ETF.",
+        "Einordnung: Die Nachrichtenlage ist neutral, mit sowohl positiven als auch negativen Aspekten."
       ]
     },
     {
@@ -2842,10 +2842,22 @@
       "stooq_symbol": "qqq.us",
       "asset_news": [
         {
+          "title": "5 Artificial Intelligence ETFs that Have Surpassed Nasdaq-100 in 2026",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcElVUUFaTUhPUkxscDB0VXFBck82bzc4d0lnNmtIZW5Ld080WlZrLXpDWThoc3ZIdHVFbGJWQmRyc1ZRRkJBY0FpQzdKM195TjBHYU5wRlhFQWtUbGRXZFFHSmxhVkFIa2ZHZU1pNEFTOG5CblFZU1RFU2EtSHNiQXNTWHh3ZWQ4RGczRHZwN2xZUUp5b0hJX0dEckNHXzlhNzJOSGlxazdCZw?oc=5",
+          "datum": "23 Dec 2026"
+        },
+        {
           "title": "Who’s in and who’s out in Nasdaq-100 reconstitution",
           "source": "Invesco",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9OaTd0elJncDEwWVlYaVE1ZnpnNFVlMVB6X3JEaHVtbl9yUldvLTlJVDlYVmVYQU9nUUxvYU1wbmtpRXRHelI0R3ZKOUtMbVdydzhaUElYeVhHRkxVWGhjVjhzckY0b1FhaUhxcm0ya1k1TS0zbHZSalVIbEdVZjg?oc=5",
           "datum": "21 Dec 2026"
+        },
+        {
+          "title": "Nasdaq-100 Rebalancing: What QQQ ETF Investors Should Know",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYk4zYkxWcnZrc3p4aEpXUUQ3Y0g0U3ZITmszeUhodldXYTlRQUdCeGlXNjlsdUFZRktsZGFCdVhXbWJCY201YmxhRU81YkxNMDI3RWgwcDF3VkdrdDFpbmcyb0pWRExnc21POG5Vc3FyUm1hakhkT1R6R1NXcGRwREZ6R3l5Wk9tbjc1YzlUVTVlbEk5UzB5MHRMRQ?oc=5",
+          "datum": "15 Dec 2026"
         },
         {
           "title": "If I Were in My 20s, I'd Buy This Nasdaq ETF on the Dip and Hold It Forever",
@@ -2854,22 +2866,10 @@
           "datum": "21 Dec 2026"
         },
         {
-          "title": "Why Passive Doesn’t Mean Static: Inside the 2026 Nasdaq-100 Reconstitution",
-          "source": "ETF Database",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQeUxMeWN4LW5DNG5hSHphT2Mxdm81TWlyMzZoN1AycmV2emlKQU1qakdfdElBY251YnVZeEllSUZVaWt6LXpabGFETnItaFhyNTdHZDVNbmpQNjFQTGpSNGktVDN6MUU3WGU2LVN0VURTRElzQ2pWdXFWOHdKMUdGbFVwN19PQQ?oc=5",
-          "datum": "21 Dec 2026"
-        },
-        {
           "title": "Invesco NASDAQ 100 ETF (QQQM) Stock Price, News, Quote & History",
           "source": "Yahoo! Finance Canada",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAzS3FzMnZ2SEJFMVpGRy1CSDlFMnkxSDd4RlExYmdnOWlmTjhDOFNXcjBXSHZQTUUyYk9EUC1IWXpIQkhtdnRYeFFSVS01Ry1JR3Q0WWhYbVpIZ0hfdUhKOEtB?oc=5",
           "datum": "24 Dec 2026"
-        },
-        {
-          "title": "IShares Nasdaq 100 ETF (IQQ) ETF Price and Holdings",
-          "source": "Business Insider",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPQU5OTWkwczlKQkpvcUlxMGJFdktIZ0Vsdkhyd2MxYjhMaDl1NXJRY1JqUVNwNS16MEFyeU5MQlFiQ05ScDIyTzJQelNSQ1NINFQ0X3E1ZlhqT25DM1JWVHBSTmVWZTB3R3cwZk93Nk1VY0FCUW5Na1BVS3ZIWnhHOHdsWkwzZ28?oc=5",
-          "datum": "22 Dec 2026"
         }
       ],
       "price": 693.69,
@@ -2909,12 +2909,12 @@
       },
       "sentiment": "neutral",
       "confidence": 0.5,
-      "rationale": "Der Nasdaq-100 wird neu zusammengestellt, und es gibt Empfehlungen, den ETF bei Rückgängen zu kaufen und langfristig zu halten.",
-      "signal": "Neuzusammensetzung, Kauf bei Rückgängen empfohlen.",
+      "rationale": "Es gibt Diskussionen über die Neugewichtung des Nasdaq-100 und KI-ETFs, die den Nasdaq-100 übertroffen haben, aber keine klare Richtung.",
+      "signal": "Neugewichtung, KI-ETFs übertreffen.",
       "analysis": [
-        "Treiber: Die Neuzusammensetzung des Nasdaq-100 und Empfehlungen, den ETF bei Rückgängen zu kaufen und langfristig zu halten.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist neutral, mit strukturellen Änderungen und langfristigen Kaufempfehlungen."
+        "Treiber: KI-ETFs haben den Nasdaq-100 übertroffen.",
+        "Risiko: Neugewichtung des Nasdaq-100 könnte Auswirkungen haben.",
+        "Einordnung: Die Nachrichtenlage ist neutral, mit Fokus auf Indexanpassungen und Performance-Vergleichen."
       ]
     },
     {
@@ -2927,10 +2927,10 @@
       "stooq_symbol": "urth.us",
       "asset_news": [
         {
-          "title": "Xtrackers MSCI World UCITS ETF (Acc) | IE00BJ0KDQ92 | A1XB5U",
+          "title": "iShares Edge MSCI World Minimum Volatility Advanced UCITS ETF (Acc) | IE00BKVL7778 | A2PY8C",
           "source": "extraETF",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5OOW94YnhxOG90TnQ1cXJCSTluUlh1UmZrTlM5c3c0RHpEbXMtRWpGLW5UMG1tMklvUUpfcEt2ZUU2V3lpbXJKaEhVenBZTjFueTRHV1NUdVZSZlRm?oc=5",
-          "datum": "21 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBPb3ZhZ0ljOGJXeHV2cXRrc3F5TGNWM3ZnTDU4Q0lUMVBpOGFNeEhibEx3VzBtVW53Q054R3BuMGFfNk9ybDJ2cmlONExfbFljLTdIbWpEU1ZXaXdx?oc=5",
+          "datum": "22 Dec 2026"
         },
         {
           "title": "iShares MSCI World ETF (URTH) options chain – Yahoo Finance",
@@ -2939,22 +2939,22 @@
           "datum": "22 Dec 2026"
         },
         {
-          "title": "This Gold-Rated MSCI Global ETF Protects Against Choppy Markets",
+          "title": "iShares MSCI World Minimum Volatility ETF: Less Risk, Less Reward",
           "source": "Morningstar",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSG5VeTVHMFBUUUxwLVhSMDQxTXROT1F4bHhfYzhzVWZQLWxxaGZyb0I5X2FfSFRiX3Fla1VjcUFmc2ZRV1RyTzlBblYzcHdsLTRqaWdHdzdkTFJyWTU5R3Z3WXp0ZUY4bG52MnJzaWFTUkJNenFwdmJaUGRtQy1JOGpZcXhIQjRKNlhBd0FuTlNwWUhzNXU4eDlNQUk3Rk9sZURfTHdhQ28?oc=5",
-          "datum": "16 Dec 2026"
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObzZ2ZzNvb2JmbGdkazZoV2JOZEwyR1NhejRaWGFBQUJLWE9LNjlXazRJRWNwMUN4OWV4Nl9nX21UYjhCZFpWQmptS1lzY0dnS0lEY0ZCZEc2dE9TalB4SENtNUJaU3NhaGsxRTFCbUJJUkh4V050UDM2NzR1X1Q5eU5mSEhCYTJDenZ3YXZXNVZGemJpNExBZnpBWFQxclduX0JlVUZ1SV8?oc=5",
+          "datum": "30 Nov 2026"
         },
         {
-          "title": "The Best ETF to Give a Grandchild for Christmas: VT Owns 10,206 Stocks Worldwide for 0.06%",
-          "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPUjhjQjJuM0JGbHZEaWlpMEV3dll1TmIyTWdSTURSRU5JM3YxcXRBa3FfdjhTdUd2TEgyUzU5dC1fUk1OU0FmSi1pbTFGZEhGTUkyYnFyR2ZnRWduYTQxdndjYmVGNGdXUXNORWJza0NzTWI1c095LVEtZXhkZy0tVEotWk02eTc4T1c0UllVczRZYVFmdWI5aXVhYXRPUF80ZDNjcS01QlNqNEthMXFuV1BiRVh0N2tKdEpKVkIzcXg4M1RkSVB3d09KSmZQdWE5?oc=5",
-          "datum": "24 Dec 2026"
+          "title": "iShares MSCI World ETF vs. iShares Core MSCI Total International Stock ETF: Which Is the Better Buy for the Next Decade?",
+          "source": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPVThIbk1xaEVzN0RyWEZIdklQOFFreDJVTVRmOC02eEZVQW1XWldRSzRmWmdCR0Q0dlRzS2s4aW12dm81anlBYmEyOTdaUU8xb1lsLWtuSlpCTTdPRnhIYzh0eFlTTEY2ZlpzV3gzYk1fcVhFVms0YngyeTlvbWQySVR6R1dnU0xmUXdxZFB5RkdCSW9RcVJlWHVGSXhHbHE1QjN6UDdUMUNmMVRUdG5zdThmakMwZWtuRUYzRHRWZ1p3aGVqOF85WHdPWnJpclhyNmwyM3llUk1sUlpIWTJZeWlYb1ZVcHhyYVZsVy14QU5hdEUyWjk4?oc=5",
+          "datum": "26 Oct 2026"
         },
         {
-          "title": "XMWIF ETF | Xtrackers MSCI World Industrials UCITS ETF",
-          "source": "GuruFocus",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ENmkzZnRUZndKbzJINDBVZDRWeWZXMGZDWm9ldVF1YjJNWDJ0cjYzN2xFYkxnZmc4cEpwanlsM0FYS1F0MVBkRmRxRm53OHd5djBKWHVn?oc=5",
-          "datum": "24 Dec 2026"
+          "title": "Xtrackers MSCI World UCITS ETF (Acc) | IE00BJ0KDQ92 | A1XB5U",
+          "source": "extraETF",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5OOW94YnhxOG90TnQ1cXJCSTluUlh1UmZrTlM5c3c0RHpEbXMtRWpGLW5UMG1tMklvUUpfcEt2ZUU2V3lpbXJKaEhVenBZTjFueTRHV1NUdVZSZlRm?oc=5",
+          "datum": "21 Dec 2026"
         }
       ],
       "price": 197.44,
@@ -2993,13 +2993,13 @@
         "change_30d": -1.71
       },
       "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Der iShares MSCI World ETF (URTH) bietet Optionen, und es gibt Empfehlungen für Gold-bewertete ETFs zum Schutz vor volatilen Märkten.",
-      "signal": "Optionen verfügbar, Schutz vor Volatilität.",
+      "confidence": 0.4,
+      "rationale": "Die Nachrichtenlage besteht hauptsächlich aus Vergleichen verschiedener MSCI World ETFs und deren Eigenschaften, ohne konkrete, aktuelle Treiber.",
+      "signal": "ETF-Vergleiche, keine Treiber.",
       "analysis": [
-        "Treiber: Gold-bewertete MSCI Global ETFs schützen vor volatilen Märkten, was auf eine defensive Strategie hindeutet.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist neutral, mit Fokus auf Schutz vor Marktvolatilität."
+        "Treiber: Keine klaren positiven Treiber in den aktuellen Nachrichten.",
+        "Risiko: Keine klaren negativen Risiken in den aktuellen Nachrichten.",
+        "Einordnung: Die Nachrichtenlage ist dünn und vergleichend, ohne klare Richtung."
       ]
     },
     {
@@ -3078,13 +3078,13 @@
         "change_30d": -1.54
       },
       "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Es gibt Empfehlungen, wie man das Portfolio vereinfachen kann, und Debatten über den Besitz von VOO und VTI.",
-      "signal": "Portfolio-Vereinfachung, VOO/VTI-Debatte.",
+      "confidence": 0.4,
+      "rationale": "Die Nachrichtenlage konzentriert sich auf die Vereinfachung von Portfolios und die besten Vanguard ETFs, ohne konkrete, aktuelle Treiber für VTI.",
+      "signal": "Portfolio-Vereinfachung, ETF-Vergleiche.",
       "analysis": [
-        "Treiber: Empfehlungen zur Vereinfachung des Anlageportfolios und die Diskussion über die Vorteile von VTI.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist neutral, mit Fokus auf Anlagestrategien und Portfolio-Optimierung."
+        "Treiber: Keine klaren positiven Treiber in den aktuellen Nachrichten.",
+        "Risiko: Keine klaren negativen Risiken in den aktuellen Nachrichten.",
+        "Einordnung: Die Nachrichtenlage ist dünn und fokussiert auf allgemeine Anlagestrategien, ohne klare Richtung für VTI."
       ]
     },
     {
@@ -3099,7 +3099,13 @@
           "title": "Litecoin Price (LTC - EUR) price chart",
           "source": "Business Insider",
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtQVdad25OaldOZkhWc05wOFA1dXF1Q2NqZ0ZqY2RzUkxfdTJpel9idGxxZ2U3aExWRVktQmE2UjUxbkNaTDZmY2xvWFUwNE9zMVd5UGlONE1kTFJqU3MwYmhDRkE?oc=5",
-          "datum": "24 Dec 2026"
+          "datum": "25 Dec 2026"
+        },
+        {
+          "title": "Sell Litecoin (LTC): Cash Out to a Bank or Card",
+          "source": "Bitcoin.com",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9SYnBWemNtNzNJYV94UlVvS0dyUC11bnV3NlRMa29TRjVPb1doV3h5VnlYUHRFanVZRVpxYmlnN3ZTMDF3c3hYdA?oc=5",
+          "datum": "23 Dec 2026"
         },
         {
           "title": "Litecoin Has Rallied 28% in Two Weeks. How Does It Compare With XRP and Stellar?",
@@ -3118,16 +3124,10 @@
           "source": "www.stonex.com",
           "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPM1UzNVdGVXRaQVdNbmNqNUlTYWduM2hUend4bG8xbHBZMWVIZ0FscEtub19QNHc1TUp0Yk02WkRBbVVWb0dld0VPSXVGdHFmVVlXRDhzOGJoMm1LN1NJXzBJbjlGVTh1UzFaaGk1VWdIOGlNUWpvZG1QQzZfQ0w3OC1lbjNITVJ2Mi05aFBzYW8tc202RTNiLXZoa3c1amdyVm5Pa1YtNA?oc=5",
           "datum": "13 Dec 2026"
-        },
-        {
-          "title": "Litecoin Price Prediction: Does LTC Have a Path Back to $200?",
-          "source": "Benzinga",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZTIteUJqWXNIMHhua1NVZ2hoOVhwcFcyVTBORVhyaTFyS0ZoS3ZTNEVzbFc3aVYxZFZvRlVhTWdVcTQ2R3ZydG5FY2s4YlgtNWYxSTRuU0RIRkVLbjlEN0FNaU90blB3WXp2NTk2djlrYjQ5cDFrZnhMMmJGYmlCajJPRFZKVkRmVTItZHZNYjI3UHkxU25OclRTWFM4anRucGlYQzdEb2VNS0FMNVNoRFcxNC0zMEFYSG9jOA?oc=5",
-          "datum": "23 Dec 2026"
         }
       ],
-      "price": 42.24,
-      "change_24h": -0.14,
+      "price": 42.1,
+      "change_24h": -0.83,
       "spark": [
         62.9351,
         61.8775,
@@ -3155,12 +3155,12 @@
         61.5353
       ],
       "stats": {
-        "market_cap": 3293879960,
-        "volume": 194649762,
-        "high_24h": 42.84,
-        "low_24h": 41.59,
+        "market_cap": 3282673665,
+        "volume": 141669271,
+        "high_24h": 42.55,
+        "low_24h": 41.37,
         "ath": 410.26,
-        "ath_change": -89.7,
+        "ath_change": -89.74,
         "change_7d": 0.91,
         "change_30d": -2.22,
         "high_30d": 72.5301,
@@ -3168,12 +3168,12 @@
       },
       "sentiment": "neutral",
       "confidence": 0.5,
-      "rationale": "Litecoin hat in zwei Wochen 28% zugelegt, aber Bitcoin kämpft, und es wird diskutiert, ob LTC wieder 200 USD erreichen kann.",
-      "signal": "28% Gewinn, Bitcoin-Kampf, 200 USD-Debatte.",
+      "rationale": "Litecoin hat in zwei Wochen 28% zugelegt, aber die Nachrichtenlage ist ansonsten dünn und vergleichend.",
+      "signal": "28% Anstieg in zwei Wochen, sonst dünn.",
       "analysis": [
-        "Treiber: Litecoin hat in zwei Wochen 28% zugelegt und sticht hervor, während Bitcoin kämpft.",
-        "Risiko: Die Frage, ob LTC wieder 200 USD erreichen kann, deutet auf Unsicherheit hin.",
-        "Einordnung: Die kurzfristige Performance ist positiv, aber die langfristige Richtung ist noch unklar."
+        "Treiber: Litecoin hat in zwei Wochen 28% zugelegt.",
+        "Risiko: Die Nachrichtenlage ist dünn und vergleichend, ohne weitere konkrete Treiber oder Risiken.",
+        "Einordnung: Die Nachrichtenlage ist neutral, mit einem positiven Preisanstieg, aber ohne weitere substanzielle Nachrichten."
       ]
     },
     {
@@ -3188,42 +3188,42 @@
           "title": "Polygon (MATIC) MATIC",
           "source": "Blockworks",
           "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9EU2ZDZ09hWEdDdTJvRmxQcG5WeU8yODdVdERqeU1EbE5oYi0wVVVYdENPektXWnpFTkNqWldWdG9xNlgwekVheGVLUV85cFl4bkVTc1JxdEgzejVudm1uQjM3Q1kyQVFKZHFzUg?oc=5",
-          "datum": "24 Dec 2026"
+          "datum": "26 Dec 2026"
         },
         {
-          "title": "Vender Polygon (POL, antes MATIC) a cambio de dinero en efectivo",
+          "title": "How to Buy Polygon (POL), formerly MATIC",
           "source": "Bitcoin.com",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5PemcxTTlVUXBYbGVVRHFDMmxmdGVTY1BkZGZHM2F2c1JnZzFudmZiOWdMYnFOQ25GX2pueW1FRC13c2phT01mWkhmWlE?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9yNUZ0RlA4OFVqV3RHdm9nSzNqUERVeU9zbFc2dFJLWWdzUGNNbGpSVnFNTXcySS1WZE9ibE54ejU2QXVZbG1V?oc=5",
           "datum": "23 Dec 2026"
         },
         {
-          "title": "Polygon CEO Triggers Crypto Community With Vacation Take and Schools Critics",
-          "source": "BeInCrypto",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE90WVM4WFhfVEd6bDRFUU9COGNsM2tCQVI5N2tvZjBoSVhLdk9JWHFOQ2l5UkRfbUJuUlh6QWd5SWdnb1JxSVltbFZOdjlyNjgtQVNaZzVyWHJVNWRlY2FLc2xzR2lxRmlIczZ6V19MNUs?oc=5",
-          "datum": "10 Dec 2026"
+          "title": "NFT sales rise 11.69% to $25.1M as Polygon sales soar",
+          "source": "Crypto News",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1Ka2NLYkotU3NvNjc4RHVORkRrbV9zWHdyb0tBY0tnWS1YWlJYOG1aU19VYjZnV0NISnI1QWVrNHViYTBZNUVySGVTMmZaNFpVcF96dWJWTXI5cUFlcHZ3VWo2SmVCaG1DXzJVWVVURlYyeGE0WG1JYw?oc=5",
+          "datum": "26 Dec 2026"
         },
         {
-          "title": "Polygon (POL) Price Forecast & Predictions for 2026, 2027, 2028–2030 and Beyond",
-          "source": "LiteFinance",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPWGZKVnVDclpYSndabTQzOG4xMkluMm1mYXRXU1BoWUo3TzlwbS1GMXUwZXp5d0s3YnlESlZQYzc4M0N4NVdpWi0zcC1tQ1ZEOEhOZmsxbmNNRVJidzZMVl9YNDl0R0lWSHJvaVJ1WDAtNGZMMWxyaWkxanlmX3gtbWVB?oc=5",
-          "datum": "22 Dec 2026"
+          "title": "Sifi Under Ongoing Attacks on Polygon, Optimism, and Ethereum; About $235,000 Drained",
+          "source": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPU0ZtNVJqeGxham9FQ191dU8zTTVndW1KcmNVckxoQTBmeWhla0ZMWnJaVVBGUUtYOW9fUjFHQmtMaTYzVVI1NGxMVGFxWDRhUWlNaE41OWJnOV9aNTJiUlYxX2hhLWxTWFVISzlDNWNIakxUX0NGZlFpOFVISDNnVXdiTVFFYlNEckozQVVJc19IY3BmclZmT0dEeDdkRUs0QU1jc3pMZ09Da1FwRmpDVVNtWVc2TzByUExMNzAyc0FQdVhmWURtTk55a1ZqM25OWXZmLU9VWlJuam1F?oc=5",
+          "datum": "25 Dec 2026"
         },
         {
-          "title": "Introducing crypto checkout in Polygon Open Money Stack",
-          "source": "Polygon Labs",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB1RzNRNjA0RXZvTlhBSHBOVnduVTdIN0xTMWpaRWxDb21MaFlkdXJpX1Ytek15N2xKZzJtZ3pISzJrQ3VvQ0VXMFNCQmtyeDR2Rnl3TXBZbTFFSlFGWmtoYmttd0pWSFBnSzdnOUFCS3pjZw?oc=5",
-          "datum": "30 Sep 2026"
+          "title": "Sell Polygon (POL, formerly MATIC) for Cash",
+          "source": "Bitcoin.com",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5HYTBDck9VcW1zMHd2MUxONURYTW1ic2hPOXJyU0FVUHZfZDZSbGN3ckZzdEluUXJrSGczQUo3S1JiZGFlcnFySA?oc=5",
+          "datum": "23 Dec 2026"
         }
       ],
-      "price": 0.057638,
-      "change_24h": 0.47,
+      "price": 0.056253,
+      "change_24h": -2.73,
       "stats": {
-        "market_cap": 610283020,
-        "volume": 33600129,
-        "high_24h": 0.058237,
-        "low_24h": 0.055808,
+        "market_cap": 595617019,
+        "volume": 25742689,
+        "high_24h": 0.057928,
+        "low_24h": 0.055938,
         "ath": 1.29,
-        "ath_change": -95.52,
+        "ath_change": -95.63,
         "change_7d": -17.42,
         "change_30d": -31.46,
         "high_30d": 0.0906,
@@ -3255,14 +3255,14 @@
         0.0588,
         0.0621
       ],
-      "sentiment": "neutral",
-      "confidence": 0.5,
-      "rationale": "Der Polygon-CEO löst mit einem Urlaubs-Take die Krypto-Community aus, und es gibt Prognosen für 2026 und darüber hinaus.",
-      "signal": "CEO-Kontroverse, Zukunftsprognosen.",
+      "sentiment": "bearish",
+      "confidence": 0.6,
+      "rationale": "Sifi wird auf Polygon, Optimism und Ethereum angegriffen, was zu einem Verlust von 235.000 USD führt.",
+      "signal": "Sifi-Angriffe führen zu Verlusten.",
       "analysis": [
-        "Treiber: Einführung von Krypto-Checkout im Polygon Open Money Stack zeigt praktische Anwendungsfälle.",
-        "Risiko: Der Polygon-CEO löst mit einem Urlaubs-Take die Krypto-Community aus, was zu negativer PR führen könnte.",
-        "Einordnung: Die Nachrichtenlage ist neutral, mit positiven Entwicklungen, aber auch kontroversen Aussagen des CEOs."
+        "Treiber: NFT-Verkäufe steigen um 11,69%, Polygon-Verkäufe steigen stark an.",
+        "Risiko: Sifi wird auf Polygon angegriffen, was zu einem Verlust von 235.000 USD führt.",
+        "Einordnung: Trotz positiver NFT-Verkaufszahlen überwiegt der Sicherheitsvorfall und führt zu einer bärischen Stimmung."
       ]
     },
     {
@@ -3274,9 +3274,9 @@
       "coingecko_id": "uniswap",
       "asset_news": [
         {
-          "title": "Uniswap UNI",
-          "source": "Blockworks",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1LSGtSWnBFdTlGVF9hazVTRXA0RkJhN3ZFRjFMNTQyZzhhTFE0MEFMblQtWEVVZEJHWWduTWJRWGx1YV9JRlVzMzlFU2piOXhmbGhsb1ZFNGRvTjFZWmxWeXhmc3VkczRr?oc=5",
+          "title": "Uniswap Price (UNI - USD) price chart",
+          "source": "Business Insider",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5IR3ZwNFZpT1V4UW5VZWJMNFBMamF0eGVuczhiZUo4NnpaZjVEVVptYzZRMUx1Ynp5Rk5aWXBydlVCMFpOaEJnUjM4eVdfMUU4Q2hpNmlDeVlQSG9RT0pfWHhYd3U?oc=5",
           "datum": "25 Dec 2026"
         },
         {
@@ -3289,30 +3289,30 @@
           "title": "SEC Just Made Regulation Easier For Governance Tokens Like Uniswap",
           "source": "BeInCrypto",
           "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE00NXozWjN2MnVZd0JQYXI3NEJiQ2FNQ1hXbkpGNmxITl9iSExzZU8xM01nNkx0V2k5Vmp4OFY1WTNmWVI3NUpXbnM5YzNOWThfd3U4QmxqWk15TEpEWXBPVVg5N19zM2wwTGo1V0FHMA?oc=5",
-          "datum": "21 Dec 2026"
-        },
-        {
-          "title": "Uniswap says Ink trading volume grew 22x in a year, hitting $500 million all time",
-          "source": "Crypto Briefing",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBIOWNuY3NOSjk2eGZOXzAwa29MQ1dmWnJmMEI4dXZ6bm02dl9Eb2lGQlRZNWpuTlZSWlM2NkNnUWYzV3FfNG5CSWVDcmNENExVUGNfTUZwZXdfZGxySUFKQl9LeUNzRXNNRU5Fb01BRQ?oc=5",
-          "datum": "24 Dec 2026"
+          "datum": "01 Jan 1970"
         },
         {
           "title": "Uniswap tops $690 billion in trades this year as UNI sits 61% below its September high",
           "source": "PrimeXBT",
           "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSGNMWUpobS12bXVtUVI1ZEswckV4T09LTlZJUzJIcFlMcGRZUXVJRVpiY3BoVzhhZ2Fna3JEUlF3QnFndnIxRlp5S09wcFBnZTl3ZENUZHhka1lJUWFXamhvWnBMRVhFdzE0TUJ2NUlRbXloMW9DbjNxSVkzdUx3dGhxVU1sWFN2VVh5Q1dMTFp2dUk4T0Q1MUR3akxaVUlwSWtLdjh5X2RDQQ?oc=5",
           "datum": "23 Dec 2026"
+        },
+        {
+          "title": "Uniswap UNI",
+          "source": "Blockworks",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1LSGtSWnBFdTlGVF9hazVTRXA0RkJhN3ZFRjFMNTQyZzhhTFE0MEFMblQtWEVVZEJHWWduTWJRWGx1YV9JRlVzMzlFU2piOXhmbGhsb1ZFNGRvTjFZWmxWeXhmc3VkczRr?oc=5",
+          "datum": "01 Jan 1970"
         }
       ],
-      "price": 4.54,
-      "change_24h": 1.54,
+      "price": 4.43,
+      "change_24h": -3.4,
       "stats": {
-        "market_cap": 2748092827,
-        "volume": 207184731,
-        "high_24h": 4.61,
-        "low_24h": 4.36,
+        "market_cap": 2684626522,
+        "volume": 167288130,
+        "high_24h": 4.57,
+        "low_24h": 4.35,
         "ath": 44.92,
-        "ath_change": -89.89,
+        "ath_change": -90.13,
         "change_7d": 0.37,
         "change_30d": -27.08,
         "high_30d": 10.2187,
@@ -3344,14 +3344,14 @@
         7.4313,
         7.4514
       ],
-      "sentiment": "bullish",
-      "confidence": 0.7,
-      "rationale": "Uniswap hat 690 Milliarden Dollar gehandelt und übertrifft alle Krypto-Börsen außer Binance, während die SEC die Regulierung vereinfacht.",
-      "signal": "Hohes Handelsvolumen, SEC-Regulierung vereinfacht.",
+      "sentiment": "neutral",
+      "confidence": 0.5,
+      "rationale": "Uniswap hat 690 Milliarden USD an Trades abgewickelt und übertrifft alle Krypto-Börsen außer Binance, aber der UNI-Preis liegt 61% unter dem September-Hoch.",
+      "signal": "Hohes Handelsvolumen, Preis unter Hoch.",
       "analysis": [
-        "Treiber: Uniswap handelt 690 Milliarden Dollar und übertrifft alle Krypto-Börsen außer Binance, und die SEC vereinfacht die Regulierung für Governance-Token.",
-        "Risiko: UNI liegt 61% unter seinem September-Hoch, was auf einen erheblichen Rückgang hindeutet.",
-        "Einordnung: Trotz des hohen Handelsvolumens und der positiven regulatorischen Entwicklung ist der Kursrückgang ein Faktor, der die Stimmung dämpft."
+        "Treiber: Uniswap wickelt 690 Milliarden USD an Trades ab, SEC erleichtert Regulierung für Governance-Token.",
+        "Risiko: UNI-Preis liegt 61% unter dem September-Hoch.",
+        "Einordnung: Die Nachrichtenlage ist gemischt, mit hohem Handelsvolumen und regulatorischer Erleichterung, aber auch einem deutlichen Preisrückgang vom Hoch."
       ]
     },
     {
@@ -3404,6 +3404,12 @@
           "datum": "24 Dec 2026"
         },
         {
+          "title": "Michael Burry Warns Netflix Could Make A 'Big Dumb Deal' After Warner Bros Discovery Setback — Turns Bullish On Broadcom",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQXzdCUkF3dVBkakVNYlRIWTBrM3hZV3BCVFVzM25zckc0bi1BcFRiMmxjRTBFc3RIZE83ejRlSkJRSW1fcWktU0luNFlVakdZLW9EcGRRY0RiM1FRQzZwRkktMmRRUXlpRy1ZS3VZS01lbDZHX3pxQXJRd1VnQS1YcVJMb0hpaUFIWEV2TFV5aWIxTlhPOUhjYmRPWjhoMDQ?oc=5",
+          "datum": "26 Dec 2026"
+        },
+        {
           "title": "Netflix Stock Fell 33% in 2026. Is It Finally a Buy?",
           "source": "The Motley Fool",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQY1FCWnNlNENrRGo3RkVxaVpra0dxOFlfTGowa05GZWpwVTVIODhlc203QzhIX1B1eEg0VkluR2lURWkxSkh3N1ZmblhRMW45ejVZT1dkUHh3ZERyVGNCWXpxYlFjcHMweEtTNVhVdTVGdmxKa0FBNklxVkQ2NXY0RGRnLVh5M29vTXBpSk4yTHNjaHZuSUJj?oc=5",
@@ -3416,26 +3422,20 @@
           "datum": "23 Dec 2026"
         },
         {
-          "title": "What's Going On With Netflix Stock Wednesday?",
-          "source": "Benzinga",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSnVlb3d4d2tTUXJ2Sm1Wb28zdlhrQmJVN3h6akZ1aV9uNlRhX3VnVEh0QzZ2NUd1UG03LVBKeTVneHRDX1VPbndRSEtDWHgyVi1Pa2x3MVhqN3NRbUdhVmpYMHFuVHFOLUpudnVuZEFuekt5R3ZIaFVvWkZ5aDYtUnZzSHRVNkliWWU0bGNhcFJYTmEwMUZWX3g4ZnpINUxUc0hhOWk5NmJ3Zw?oc=5",
+          "title": "Netflix cashing in on lucrative merchandising business -- Bloomberg (NFLX)",
+          "source": "Seeking Alpha",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPV3R4VUc3V1pkc2JtUlJUWXRGYUttMTlRV3pOT01UQUNXbjlET2ZyZjgwMS1nbXZyNm1jN2VBQzZwbm9kRjR3eUZ1amk0WmdCbkNWWTUtbVlTSWdMVnZRMWZTS3VvY3hsbllBTUx2MHVKVTY4SGM1a090ZFMyZGREd0lYbTc3SWJJRzBpaGNzU3FHbHVrTVlxMHNyUGdRUmUzeG1PcHBodw?oc=5",
           "datum": "23 Dec 2026"
-        },
-        {
-          "title": "Netflix stock looks cheap, but there’s a catch",
-          "source": "TheStreet",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSEtFMTk2d01QTXA5cHlnZmRkNkpyWnBUYkFXZnktWWFpSExFMTBidUpGTkppVnBoRzhOMng3SVNvQjFTTEM2WC1ONFBudDFXUmtXa1FqTkxsWjBfVzRVNE5jRkp0S3Zobl9xNVdQeDhSM3RQRG9LWVl6V000WFZPdUk2UVhGYWtvdGRjUVc1Y1I?oc=5",
-          "datum": "22 Dec 2026"
         }
       ],
       "sentiment": "neutral",
       "confidence": 0.5,
-      "rationale": "Netflix-Aktien fielen 2026 um 33%, aber es gibt Prognosen, dass es 2027 der nächste große Gewinner sein könnte.",
-      "signal": "Aktie gefallen, Prognosen für 2027 positiv.",
+      "rationale": "Netflix fiel 2026 um 33%, aber es gibt Prognosen, dass es 2027 ein großer Gewinner sein könnte, und es gibt Diskussionen über Merchandising.",
+      "signal": "Preisrückgang, zukünftige Gewinner-Prognose.",
       "analysis": [
-        "Treiber: Prognosen sehen Netflix als den nächsten großen Gewinner im Jahr 2027.",
-        "Risiko: Die Netflix-Aktie fiel 2026 um 33%, und es gibt einen 'Haken', der sie billig erscheinen lässt.",
-        "Einordnung: Die Nachrichtenlage ist gemischt, mit einem starken Rückgang in der Vergangenheit, aber optimistischen Zukunftsprognosen."
+        "Treiber: Prognosen sehen Netflix als potenziellen großen Gewinner 2027, Merchandising-Geschäft lukrativ.",
+        "Risiko: Netflix-Aktie fiel 2026 um 33%.",
+        "Einordnung: Die Nachrichtenlage ist gemischt, mit vergangenen Rückschlägen und zukünftigen Wachstumserwartungen."
       ]
     },
     {
@@ -3482,44 +3482,44 @@
       },
       "asset_news": [
         {
-          "title": "Not Nvidia. Not Broadcom. Here’s My Top AI Chip Stock to Buy Ahead of 2027",
-          "source": "The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQkFwdkQyQmtubWVXbzFaczlmbHRPQjlHejRqazJYNm1ocXViX0NweHBFd0ZGWmJEMzdOSzF3YlpYYnE1RDJwcUF6bGZMa1VVRVhJMHNmZ1ZNTkNCNDU3VjVEV054Wm5UdzVLZVE0MnVCRTI3WFpPc1hYSmhYZ1Bpbk9DTk9IMFNmeHJfZ3dNbUJ3QTVfdmd6ZFdndHplYmxxU2tzQ2VJcUo0Tk1hRllObXZiVkRHdw?oc=5",
-          "datum": "24 Dec 2026"
-        },
-        {
           "title": "Michael Burry Just Bought Broadcom Stock and Got Out of Nvidia. Here's What I Think About Broadcom.",
           "source": "The Motley Fool",
           "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbjF5WXNTQ3JabGpIalVLaHpDVWtLWGh1VWVtT1UyMWpwQUZTVTR6Q1ZONnVja2xQaGFqSHNqNGQ4YUtTX1Q4dEFCNGFKbnZyekhnTHM1RWtSaGxvX3M3dWxONUN5Q0pIRi1jTVZBQ0I3aGdvR2psb09NVWh5Z1FjM0hhY19MdGROT2k3NGRnWWlzTWZuYlNZMkV5Um9ReFVocU1OZy1vRnVSZFRKdnJBTC1EODNrcnQ1ZEo4NG9fbmpmeFRUUU52SnFkWW1QdGEySnJnMHd6aw?oc=5",
           "datum": "25 Dec 2026"
         },
         {
-          "title": "Broadcom: Downgrading To Hold Until I See A Clearer 2028 Picture",
-          "source": "Seeking Alpha",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYkNqN2U4cHJEcUtIX0RqT2hSZnlYQ001UWtqWlluT2ZFX2xFbnVHamFjWjRzcVRwbjQyZjh2dEN0QVRCZS1ZZUg0M3UyUm5lNGVrR3ZlM05wdVdNVlViYzhnSlVwd2NEbVBDTmZnVHBWVHQxZ0UzcUJrSDVLZ205RFlxS2ZjdURPcVJqdHByVTViYkdyWGJfcXp4OUNxN0RPZDVNa18zMA?oc=5",
+          "title": "Nvidia, Broadcom, and Micron Are Each Down Big From Their Highs. Here's the One I'd Buy for 2027.",
+          "source": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRjFzeWdJRXNxOGFRWVFNWHgzRVk5aFJIeVc3MFlDOWpmRU1ibFdFN0VGcjlRV2lHZEhlVlM4eXdhWWZYQTRwUERRdWF2RDJDc255WGtXMU9EV3NmcGF5THgyS1RwWTFnTUVoQUR3RnRoak5SMXlSWXdscVVSak93ZjNEOVo5RVpGTXVhaTBHMFJ6Vnl1c21KYVZQWi1raFVBNjQ4VlBfQVkzR3o2NVJFSVJKVC01OFVJRFhWOXZLSzZmR0pwTnUxdkJjcms3YlZZclE?oc=5",
           "datum": "23 Dec 2026"
         },
         {
-          "title": "SPCX vs. AVGO: Erste Group Upgrades SpaceX and Broadcom to Buy. Which AI Stock Has More Upside?",
+          "title": "Invesco QQQ ETF Rises on Christmas Eve as Nvidia, Meta, and SpaceX Offset Broadcom and Micron Dips",
           "source": "TipRanks",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUHFoNFlwOWxLaFdJLUJPMVg1ZENZM3Y2aXFlel9aSUt3YXFoY2pXRVJLcWIzYkEzVWtjdG5kanVlRzc5TkozXzlMZFVtOHVETTBpME0yWUNsM050NGJJeTJkZk9KRS1KZUk1VkpMbjF5eFQ4QnZIZGl6N2xoajQ3MU5nblh4bmhkT1NKWlFuSVpXZ3pqZmtob1p5NjdWWmcwYnNlSDRYd3RHNHFFY1pZZkMzWUJjXzlkNC0wOVFB?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNWWY0UkpsVUlqXzN0eHBxVnR4R0Uwd2ljVFFsZVVkU09PaGwxT3V2NTJLQzBNd2xXZ3UxR2hCdWpabDd1eTdRTmdhSDhmcEh4cjJrQkhTU1dSNmFuZmpWNHA5M0FBa3BjQUNwUUVaVkQ4LW94dUQzMHFZM09yU3pSWm41U2tQa1lsNkoxckpTTzFsODNUbWU2ZldUdVpIOTJYTUtuMlQ2dGdGRFBsdk1HQ2FCQzBaaWRxOUp4Vk5PVzdSMWc1?oc=5",
+          "datum": "24 Dec 2026"
+        },
+        {
+          "title": "3 Stocks Where Analyst Targets Point to More Gains Ahead",
+          "source": "24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ3JZQ3g0Z0VoTlI4alowTEtzRThyS1pNa0ZGLUxuWWJodGVqUHRiclRJRTFsYTNjSkIwV3pwdUlUTUlQYWJmQkwzSTh0T1g4UXJzMG5PSXZVU19Iang4TjJpS21haS1hNUhsUDlzUEtDTjI4NDNIcnBMMzN5bEdFNTRiNndHak1Nc3F1ejhYU1N0NkhuNXhOQjV6OVVFQVhic1E?oc=5",
           "datum": "23 Dec 2026"
         },
         {
-          "title": "Morgan Stanley sends strong signal to Broadcom stock investors",
-          "source": "TheStreet",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWDkwaUJQRG0zcWE2ZzdtRnpOam9oMlNZMmdGaWRud3ljWFZDREVNNUxnalRfMC1QWDR5RUo5SmQwTG03Nm1FUXJDNE5UNVNFYVZRUWFWYmlNWTU2Y3o1M2d1dUVUWndONkVFOTFTMEx5ZmdiWU9TdTJtQkdKWmJSaHdjZDZGbnY4UTFBTDZ5SkxnQ056MmtXUnVKYy1DbV9iNmZGa3Nwd1cwaFlXNlVQbllLS0E?oc=5",
-          "datum": "23 Dec 2026"
+          "title": "JPMorgan Says Broadcom Is a Top Semiconductor Pick for 2027. What This Means for AVGO Stock",
+          "source": "Barchart.com",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQbXNoOWdNOFpyd2RSTnRFV1E2eUF3d1VVOGlVNVFraHlfajBjNDQtd1d5U2Q0emNlRFZPUTFydGY0NXdQcmtUN0drSUhfTzFoN0lVdFBGUlpKeFlmR3gzZHBNNHlXUWFOVkRSek9PX01tYTY5dy1mci1sa1MxNEo3d2U0NTVKZnpaWGJsUXpzNURzSmpXQ2NleDNOTXpGSnczOUdQM0NhMWpiY21XQmNUS1hiYkF6NzU5a3lkTDBTMWdTT0ZwNElUSEptakN0cmM?oc=5",
+          "datum": "24 Dec 2026"
         }
       ],
-      "sentiment": "bullish",
-      "confidence": 0.7,
-      "rationale": "Michael Burry hat Broadcom-Aktien gekauft und sieht sie als 'natürlichen Gewinner', während Morgan Stanley ein starkes Signal sendet.",
-      "signal": "Burry kauft, Morgan Stanley positiv.",
+      "sentiment": "neutral",
+      "confidence": 0.5,
+      "rationale": "Michael Burry hat Broadcom-Aktien gekauft, aber es gibt auch Berichte über Kursrückgänge und Diskussionen über die besten Halbleiteraktien.",
+      "signal": "Burry kauft, Kursrückgänge, Top-Pick-Diskussion.",
       "analysis": [
-        "Treiber: Michael Burry hat Broadcom-Aktien gekauft und sieht sie als 'natürlichen Gewinner', während Morgan Stanley ein starkes Signal sendet.",
-        "Risiko: Eine Herabstufung auf 'Halten' bis 2028 könnte Unsicherheit schaffen.",
-        "Einordnung: Die Nachrichtenlage ist positiv, gestützt durch prominente Investoren und Analystenmeinungen."
+        "Treiber: Michael Burry hat Broadcom-Aktien gekauft, JPMorgan sieht Broadcom als Top-Halbleiter-Pick für 2027.",
+        "Risiko: Broadcom ist von seinen Höchstständen gefallen.",
+        "Einordnung: Die Nachrichtenlage ist gemischt, mit prominenten Käufen und positiven Analystenmeinungen, aber auch Kursrückgängen."
       ]
     },
     {
@@ -3597,12 +3597,12 @@
       ],
       "sentiment": "bullish",
       "confidence": 0.7,
-      "rationale": "Platin wird voraussichtlich einen Preisrückgang erleben, aber ein Überschuss hängt vom Fondsverkauf ab, was Raum für eine Preiserholung lässt.",
-      "signal": "Preisrückgang erwartet, Erholungspotenzial.",
+      "rationale": "Ein Platin-Überschuss hängt vom Fondsverkauf ab, was Raum für einen Preisanstieg lässt, und es gibt positive Prognosen für 2027.",
+      "signal": "Überschuss, Preisanstieg möglich, positive Prognosen.",
       "analysis": [
-        "Treiber: Ein Überschuss hängt vom Fondsverkauf ab, was Raum für eine Preiserholung lässt.",
-        "Risiko: Keine spezifischen negativen Nachrichten in den vorliegenden Daten.",
-        "Einordnung: Die Nachrichtenlage ist positiv, mit Potenzial für eine Preiserholung trotz eines erwarteten Überschusses."
+        "Treiber: Platin-Überschuss lässt Raum für Preisanstieg, positive Prognosen für 2027.",
+        "Risiko: Überschuss hängt vom Fondsverkauf ab.",
+        "Einordnung: Die Nachrichtenlage ist positiv, mit Potenzial für Preisanstiege, abhängig von Marktmechanismen."
       ]
     }
   ],
@@ -3636,18 +3636,25 @@
       "sentiment": "bearish"
     },
     {
-      "title": "Uzbek president promises banking privatisations and IPOs in 2027",
+      "title": "Japan Airlines, ANA cancel 117 flights amid Japan snowstorm",
       "source": "Investing.com",
-      "url": "https://www.investing.com/news/stock-market-news/uzbek-president-promises-banking-privatisations-and-ipos-in-2027-5104083",
-      "datum": "2026-12-25",
-      "sentiment": "bullish"
+      "url": "https://www.investing.com/news/stock-market-news/japan-airlines-ana-cancel-117-flights-amid-japan-snowstorm-5104136",
+      "datum": "2026-12-26",
+      "sentiment": "bearish"
     },
     {
-      "title": "China Merchants Bank says leaked data claim is fake- Caixin Global   Investing.com",
+      "title": "China’s lab-grown diamond boom, fading demand squeeze global industry",
       "source": "Investing.com",
-      "url": "https://www.investing.com/news/stock-market-news/china-merchants-bank-says-leaked-data-claim-is-fake-caixin-global---investingcom-5104079",
+      "url": "https://www.investing.com/news/stock-market-news/chinas-labgrown-diamond-boom-fading-demand-squeeze-global-industry-5104127",
+      "datum": "2026-12-26",
+      "sentiment": "bearish"
+    },
+    {
+      "title": "Russia stocks higher at close of trade; MOEX Russia Index up 1.08%",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/russia-stocks-higher-at-close-of-trade-moex-russia-index-up-108-5104120",
       "datum": "2026-12-25",
-      "sentiment": "neutral"
+      "sentiment": "bullish"
     },
     {
       "title": "Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation",
@@ -3657,25 +3664,18 @@
       "sentiment": "bearish"
     },
     {
-      "title": "Japan stocks lower at close of trade; Nikkei 225 down 0.59%",
-      "source": "Investing.com",
-      "url": "https://www.investing.com/news/stock-market-news/japan-stocks-lower-at-close-of-trade-nikkei-225-down-059-5104070",
-      "datum": "2026-12-25",
+      "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
+      "source": "Cointelegraph",
+      "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "datum": "Fri, 25 Dec 2026 21:50:46 +0000",
       "sentiment": "bearish"
     },
     {
-      "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
+      "title": "Bitcoin went mainstream, but can it stay revolutionary?",
       "source": "Cointelegraph",
-      "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "datum": "Fri, 25 Dec 2026 09:42:25 +0000",
-      "sentiment": "bullish"
-    },
-    {
-      "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
-      "source": "Cointelegraph",
-      "url": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "datum": "Fri, 25 Dec 2026 08:44:07 +0000",
-      "sentiment": "bullish"
+      "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "datum": "Fri, 25 Dec 2026 18:00:00 +0000",
+      "sentiment": "neutral"
     }
   ],
   "quellen": [
@@ -3688,7 +3688,7 @@
       "url": "https://finance.yahoo.com"
     }
   ],
-  "fetched_at": "2026-12-25T11:34:58+00:00",
+  "fetched_at": "2026-12-26T11:02:02+00:00",
   "fx": {
     "usd": 1.0,
     "chf": 0.8648,
