@@ -27,8 +27,11 @@ for (const pfad of kaufweg.filter(p => p.startsWith('/data/') || p.startsWith('/
   if (datei.startsWith('/data/')) {
     assert.ok(i > regeln.indexOf('/data/*'));
     assert.equal(regeln[++i].trim(), '! Cache-Control', datei);
+    assert.equal(regeln[++i].trim(), 'Cache-Control: no-cache, must-revalidate', datei);
+  } else {
+    assert.equal(regeln[++i].trim(), 'Cache-Control: private, no-store', datei);
+    assert.equal(regeln[++i].trim(), 'Cloudflare-CDN-Cache-Control: no-store', datei);
   }
-  assert.equal(regeln[++i].trim(), 'Cache-Control: no-cache, must-revalidate', datei);
 }
 
 const events = {};

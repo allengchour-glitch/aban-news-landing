@@ -91,17 +91,23 @@
   ! Cache-Control
   Cache-Control: no-cache, must-revalidate
 
+# Bei Skripten setzte die Hauptdomain trotz no-cache eine Frist von vier
+# Stunden. Diese Kaufdaten weder am Netzwerkrand noch im Browser speichern.
 /js/shop-config.js
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: private, no-store
+  Cloudflare-CDN-Cache-Control: no-store
 
 /js/shop-config-en.js
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: private, no-store
+  Cloudflare-CDN-Cache-Control: no-store
 
 /js/kit-preis.js
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: private, no-store
+  Cloudflare-CDN-Cache-Control: no-store
 
 /js/checkout-config.js
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: private, no-store
+  Cloudflare-CDN-Cache-Control: no-store
 
 # Markt-Daten ändern sich mehrmals täglich → kurz cachen (spätere Regel hat Vorrang)
 /data/markets.json

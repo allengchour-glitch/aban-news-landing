@@ -178,7 +178,7 @@ python3 -B tools/buero/projektstatus.py _site/ki-buero.html
 python3 -B tools/buero/auto_reparatur.py _site --anwenden --bericht _site/buero-reparatur.json
 
 # Browser und Spiele-Worker müssen dieselben geprüften Regeln für den Kaufweg erhalten.
-for datei in _headers sw.js functions/api/kit-download.js; do
+for datei in _headers sw.js js/kit-preis.js js/checkout-config.js functions/api/kit-download.js; do
   if ! cmp -s "$datei" "_site/$datei"; then
     echo "FEHLER: $datei fehlt oder weicht vom geprüften Kauf- und Lieferweg ab." >&2
     exit 1

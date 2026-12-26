@@ -251,7 +251,8 @@ class PreisabgleichTest(unittest.TestCase):
 
 
 class LieferTest(unittest.TestCase):
-    kaufweg_dateien = ('_headers', 'sw.js', 'functions/api/kit-download.js')
+    kaufweg_dateien = ('_headers', 'sw.js', 'js/kit-preis.js', 'js/checkout-config.js',
+                       'functions/api/kit-download.js')
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -261,11 +262,11 @@ class LieferTest(unittest.TestCase):
         (self.root / 'tools').mkdir()
         shutil.copyfile(check.__file__, self.root / 'tools/shop_selfcheck.py')
         shutil.copyfile(anzeigen.__file__, self.root / 'tools/shop_jsonld.py')
-        (self.site / 'js').mkdir(parents=True)
         for rel in ('shop.html', 'danke-kit.html', 'en/shop.html', 'en/danke-kit.html'):
             (self.site / rel).parent.mkdir(parents=True, exist_ok=True)
             (self.site / rel).touch()
         for basis in (self.root, self.site):
+            (basis / 'js').mkdir()
             (basis / 'functions/api').mkdir(parents=True)
             for rel in self.kaufweg_dateien:
                 (basis / rel).write_text('aktuell')
