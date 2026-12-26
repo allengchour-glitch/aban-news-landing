@@ -54,10 +54,16 @@ function zeige(titel,html){
 }
 dialog.oncancel=e=>{if(sperre)e.preventDefault()}
 $('zu').onclick=()=>dialog.close()
-dialog.onclose=()=>{feld.replaceChildren();hinweis('')}
+// Das Ereignis kann nach einem schnellen Start aus dem Cache eintreffen.
+dialog.onclose=()=>{
+ if(gestartet||dialog.open)return
+ feld.replaceChildren()
+ hinweis('')
+}
 async function aktualisieren(text){
  $('konto').querySelector('span').textContent=konto?.name||'Anmelden'
  welten=await liste(bank())
+ if(gestartet)return
  const r=welten[0]
  $('weiter').hidden=!r
  $('neu').classList.toggle('gold',!r)
@@ -183,7 +189,7 @@ lied.loop=true;lied.volume=.4
 $('ton').onclick=async()=>{
  if(!lied.paused){lied.pause();$('ton').innerHTML=icon('stumm')+'Musik an';return}
  if(!lied.src)lied.src=new URL('../v1/keim.mp3',import.meta.url)
- try{await lied.play();$('ton').innerHTML=icon('ton')+'Musik aus'}catch{info('Die Musik konnte nicht starten.')}
+ try{await lied.play();if(!gestartet)$('ton').innerHTML=icon('ton')+'Musik aus'}catch{if(!gestartet)info('Die Musik konnte nicht starten.')}
 }
 function spielen(key,modus='',titel=''){
  if(gestartet)return
