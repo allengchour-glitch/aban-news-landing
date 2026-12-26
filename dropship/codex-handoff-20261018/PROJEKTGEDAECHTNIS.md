@@ -1,3 +1,11 @@
+# R528 · 26.12.2026 · Ratgeber live, Tasseneditor zur Veröffentlichung bereit
+
+**SEO-30** · [Freigabe umgesetzt und öffentlich geprüft](https://github.com/allengchour-glitch/aban-news-landing/blob/cb754a39cfc35653e487cf35042f30429f856fec/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L237). DE und FR im bestehenden Artikel 1002368401793, je drei Varianten unter CHF 30. Keine erneute Freigabefrage zum Artikel. Keine erneute IndexNow-Meldung DE. FR noindex erhalten. CH-Vergleich frühestens 03.01.2027, sofern Daten vollständig.
+
+**Tasseneditor 15422823465345** · FR-Anleitung live, Bedienung und Kaufhinweis b570ebd00cfe418a282895afda397fc44a9a4603 in Shopify gespeichert. Nur nach ausdrücklicher Bestätigung von «LuxeStyle – Hell mit Lampe 26.12.2026» und erneuter Gegenprobe der zwei Dateien veröffentlichen. Keine fremden Änderungen. Nach Veröffentlichung öffentlich zurücklesen.
+
+**KAUFZIEL_20261226 OFFEN** · Ab 10:51:30Z bis 16:17:33Z keine Bestellung. Nächster regulärer Lauf ab Start. Muse 16.46 keine Google-Einreichung, Cascade-Eingang leer. #1059 UNFULFILLED. Tagesstand R519 und R524 nicht erneut abrufen. WoopSocial ein Threads-Termin, drei Entwürfe. Automation 08/14/19 Zürich aktiv.
+
 # R527 · 26.12.2026 · Bio-Auswahl und Geschenkideen
 
 **SEO-30** · [Vier Produktseiten im Shop](https://github.com/allengchour-glitch/aban-news-landing/blob/e5b679f77aeeb27a37a36235764aad0c95312e2a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L222) mit 43 vorher leeren FR-Feldern ergänzt und öffentlich belegt. Position 3 im Bio-Regal unverändert. Geschenkartikel 1002368401793 und Titelbild weiter offen. Drei direkte Varianten im Entwurf. 325 ml und 444 ml öffnen den passenden Editor, 6.4.0-lx1 verwendet auf FR deutsche Schaltflächen. Kein Theme-Write. Tasse 15422823465345 getrennt von FOTOTASSE-CH halten.
