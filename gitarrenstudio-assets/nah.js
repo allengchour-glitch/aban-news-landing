@@ -1823,10 +1823,10 @@ function aktualisiereSaiten(out,klang,reduce,ober,impuls,belichtung=.00365,breit
   out.fill(0);ober.fill(0);impuls.fill(0);breiten?.fill(0);
   let aktiv=false;
   if(!klang)return aktiv;
-  for(const {nr,bund=0,alter:t,stumm,slap,solo,kraft=1} of klang){
+  for(const {nr,bund=0,alter:t,stumm,slap,solo,kraft=1,kontakt,richtung} of klang){
     const ende=stumm?.12:.6;
     if(!(t>=0&&t<ende&&kraft>0&&nr>=1&&nr<=6&&bund>=0&&bund<=20))continue;
-    const j=(nr-1)*4,L=cfg.span*2**(-bund/12),x=kontaktX(nr,solo);
+    const j=(nr-1)*4,L=cfg.span*2**(-bund/12),x=kontakt??kontaktX(nr,solo);
     const rest=1-(t/ende)**3;
     const env=Math.exp(-t*(stumm?30:4.35-.22*nr))*rest*rest;
     out[j]=L;out[j+3]=Math.min(1,env*kraft);
@@ -1843,7 +1843,7 @@ function aktualisiereSaiten(out,klang,reduce,ober,impuls,belichtung=.00365,breit
 
     const hz=frequenz(nr,bund),winkel=2*Math.PI*hz*t;
     const punkt=Math.PI*x/L, norm=Math.sin(punkt);
-    const a=(solo?1:-1)*(.114+.010*nr)*kraft*env;
+    const a=(richtung??(solo?1:-1))*(.114+.010*nr)*kraft*env;
     // Leicht verschiedene Eigenfrequenzen parallel und senkrecht zur
     // Decke drehen die Schwingungsebene. Aus der Zeit seit dem Zupfen,
     // unabhängig von der Anzahl der tatsächlich gezeichneten Bilder.
@@ -2349,7 +2349,9 @@ function create(canvas){
        function show(part,matrix,mesh){
          gl.uniformMatrix4fv(u.pose,false,matrix);
          gl.uniform1i(u.part,part);
-         mesh.draw(full && (shadow || (!talking && quality>0) || quality>=2 && part===1));
+         // Beim Blick vom Griffbrett zum Schüler bleiben Lider, Pupillen und
+         // Haaransatz geschlossen, auch auf der kleinsten Renderstufe.
+         mesh.draw(full && (shadow || (part!==3 && !talking && quality>0) || quality>=2 && part===1));
        }
        if(full){
          show(3,actor.cranium,actor.face);

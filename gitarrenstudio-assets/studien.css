@@ -1,0 +1,188 @@
+/* Spielblatt für kleine und grosse Bildschirme */
+html:has(#studien[open]){overflow:hidden}
+dialog#studien{
+ --blatt:#f9f3df;--tinte:#17231e;--sdGruen:#c5f68c;--sdMeer:#90dfce;--sdRand:#39504a;--sdGrau:#b0c6bc;
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(740px,96vw);max-width:none;
+ max-height:96dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ border:1px solid #465951;border-radius:23px;padding:0 clamp(14px,3.7vw,28px) 22px;
+ background:#101d1a;color:#f1f7f2;color-scheme:dark;font:540 15px/1.45 Manrope,Arial,sans-serif;
+ box-shadow:0 20px 90px #000a;text-align:left
+}
+#studien::backdrop{background:#020807c9;backdrop-filter:blur(8px)}
+#studien [hidden]{display:none!important}
+#studien :where(h2,p,details,summary){margin:0}
+#studien *{box-sizing:border-box;min-width:0}
+#studien :is(button,select,summary){cursor:pointer;touch-action:manipulation}
+#studien :is(select,button):not(.bc *){border-radius:12px;font:730 14px/1.3 Manrope,Arial,sans-serif;min-height:44px;padding:6px 11px;box-shadow:none;border:1px solid transparent;background:#243730;color:inherit;margin:0;letter-spacing:-.01em}
+#studien :is(button,select,summary):focus-visible{outline:2px solid #ecb062;outline-offset:-3px}
+#studien button:disabled{opacity:.45}
+#studien .sdKopf,#studien .sdZeile,#studien .sdReihe,#studien .sdWechsel,#studien .sdTempo{display:flex;align-items:center;gap:8px}
+#studien .sdKopf{position:sticky;top:0;z-index:4;background:#101d1a;gap:12px;padding:14px 0}
+#studien .sdKopf h2{font:760 24px/1.14 Manrope,Arial,sans-serif;letter-spacing:-.045em}
+#studien .sdKopf small{display:block;font-size:11px;color:var(--sdMeer);font-weight:720;margin-bottom:3px}
+#studien .sdLogo{width:42px;height:42px;background:var(--sdGruen);color:#173a24;border-radius:14px;display:grid;place-items:center}
+#studien .sdLogo svg{display:block;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;width:25px;height:25px}
+#sdStand{margin-left:auto;font-size:13px;font-weight:720;color:var(--sdGruen)}
+#studien #sdZu,#studien #sdVor,#studien #sdNach{font-size:24px;line-height:1;min-width:42px;padding:0;justify-content:center;text-align:center}
+#studien #sdZu{border:1px solid var(--sdRand);border-radius:50%;background:transparent;font-weight:500;min-width:44px}
+#sdGruppen,#sdTakte,#studien .sdTempo{background:#0a1411;padding:3px;display:flex;gap:2px;border-radius:13px}
+#studien :is(#sdGruppen,#sdTakte) button{flex:1;white-space:nowrap;background:none;color:#d1dfd7;justify-content:center;padding:5px 6px}
+#studien #sdGruppen button[aria-pressed=true]{color:#132b25;background:var(--sdMeer)}
+#studien .sdWechsel{margin:14px 0 0}
+#studien #sdWahl{width:100%;padding:0 5px 0 0;border:0;background:transparent;white-space:nowrap;text-overflow:ellipsis;font:500 clamp(22px,4.9vw,32px)/1.3 Georgia,serif;letter-spacing:-.03em}
+#studien option{color:white;background:#1c302b;font:600 15px Manrope,sans-serif}
+#sdArt{color:var(--sdMeer);font-size:13px;font-weight:680;margin-top:1px}
+#studien #sdZiel{margin:10px 0 14px;font-size:15px;line-height:1.42}
+#sdPartitur{border-radius:17px;background:var(--blatt);color:var(--tinte);padding:12px 13px 10px}
+#studien .sdZeile,#studien .sdReihe{justify-content:space-between}
+#sdPartitur .sdZeile{padding:0 4px 6px;font-size:14px}
+#sdPhase{font-size:12px;font-weight:730;color:#38634f}
+#sdRaster{display:grid;grid-template-columns:18px repeat(16,minmax(0,1fr));font-variant-numeric:tabular-nums}
+#sdRaster.sdDrums{grid-template-columns:42px repeat(16,minmax(0,1fr))}
+#studien #sdRaster :is(button,.sdRand){display:flex;flex-direction:column;width:100%;padding:0;margin:0;gap:0;border:0;border-radius:0;background:none;cursor:pointer;outline-offset:-1px;color:var(--tinte)}
+#studien #sdRaster .sdRand{cursor:default;font-size:12px;font-weight:750}
+#studien #sdRaster .sdViertel{box-shadow:inset 1px 0 #1c442b46}
+#sdRaster span{position:relative;display:grid;place-items:center;width:100%;height:clamp(21px,4vw,25px);font-size:14px}
+#sdRaster span:first-child{color:#7b8273;font-size:11px}
+#sdRaster .sdViertel span:first-child{color:var(--tinte);font-size:14px;font-weight:840}
+#sdRaster button span:not(:first-child)::before{position:absolute;content:'';inset:50% 0 auto;height:1px;background:#a5aa96}
+#sdRaster b{position:relative;background:var(--blatt);font-weight:820;padding:0 2px;min-width:70%;line-height:1.3;text-align:center;border-radius:4px}
+#sdRaster b.sdBetont{color:#056d58}
+#sdRaster.sdBlind b{visibility:hidden}
+#sdRaster b.sdLeise{color:#939582}
+#studien #sdRaster .sdAktiv{background:#c3ef86;border-radius:5px;box-shadow:inset 0 0 0 1px #64974755}
+#sdRaster .sdAktiv b{background:#c3ef86}
+#sdRaster.sdDrums span:not(:first-child){height:35px}
+#sdRaster.sdDrums .sdRand span{font-size:11px}
+#sdRaster.sdDrums b{background:#89d8cd;min-width:95%}
+#sdRaster b[data-schlag=K]{background:#ffbc77}
+#sdRaster b:is([data-schlag=N],[data-schlag=S]){background:#fe9b91}
+#sdRaster b[data-schlag=X]{background:#a1ccf6}
+#sdRaster b[data-schlag=g]{background:#e0dfca}
+#sdTon{font-size:13px;font-weight:690;min-height:29px;padding:8px 3px 1px;border-top:1px solid #17271b24;margin-top:7px}
+#studien .sdReihe{margin-top:11px}
+#sdTakte{flex:1}
+#studien #sdTakte button{font-size:13px;min-height:38px}
+#studien #sdTakte button[aria-pressed=true]{background:#334d42;color:#e8fada}
+#studien #sdSpur{width:36%;font-size:13px;padding-inline:7px}
+#studien .sdTempo{flex:1;max-width:231px;justify-content:space-between}
+#studien .sdTempo button{background:none;min-height:42px;font-size:22px;padding:0;flex:1;text-align:center}
+#studien #sdBpm{font-size:14px;color:#f1f7ed;flex:1.9;white-space:nowrap}
+#studien #sdStart,#studien #sdTest{background:var(--sdGruen);color:#142410;font-weight:820;min-height:48px;justify-content:center;font-size:16px}
+#studien #sdStart{flex:1.15}
+#studien .sdPaar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 7px}
+#studien .sdPaar label{color:var(--sdGrau);font-size:12px;font-weight:680}
+#studien .sdPaar select{display:block;width:100%;margin-top:4px;padding-inline:8px;color:white}
+#studien #sdHinweis,#studien #sdSpeicher{font-size:13px;line-height:1.42;color:var(--sdGrau)}
+#studien .sdTipps,#sdBilanz{padding:14px 16px;background:#1b2d27;border-radius:16px;margin-top:14px}
+#studien .sdTipps b{color:var(--sdMeer)}
+#studien #sdSprechen{font-size:13px;min-height:39px;background:#2c463c}
+#studien #sdBilanz p,#studien .sdTipps p,#studien #sdMessung>p{margin:8px 0 12px;font-size:14px;line-height:1.52;color:#e2ebe4}
+#studien .sdTipps details{border-top:1px solid var(--sdRand);padding:0}
+#studien .sdTipps summary{display:list-item;padding:12px 0;min-height:42px;font-size:14px;font-weight:710}
+#studien #sdExtra{color:var(--sdGruen)}
+#studien #sdTest{width:100%}
+#stuecke #sdDirekt{display:flex;justify-content:space-between;width:100%;align-items:center;margin:14px 0;gap:6px;text-align:left;background:#233c32;color:#c4edcf;border:1px solid #375548;border-radius:14px;padding:10px 14px}
+#sdDirekt small{display:block;color:#bcd4c8;font-size:12px;font-weight:540;margin-top:4px}
+#sdDirekt span+span{font-size:24px}
+@media(hover:hover){
+ #studien :is(button,summary):hover,#stuecke #sdDirekt:hover{filter:brightness(1.16)}
+ #studien #sdRaster button:hover{background:#dce5ca}
+}
+@media(max-width:520px){
+ dialog#studien{width:100vw;max-height:100dvh;border:0;border-radius:0;padding:0 13px calc(15px + env(safe-area-inset-bottom))}
+ #studien .sdKopf{padding:12px 0;gap:9px}
+ #studien .sdKopf small{font-size:10px}
+ #studien .sdLogo{width:36px;height:36px;border-radius:11px}
+ #sdStand{font-size:11px}
+ #studien #sdGruppen button{flex:auto;padding:4px;font-size:clamp(11px,3.25vw,14px);min-height:39px}
+ #studien .sdWechsel{margin-top:10px}
+ #studien #sdWahl{font-size:clamp(19px,5.35vw,24px)}
+ #studien #sdVor,#studien #sdNach{min-width:37px;min-height:40px}
+ #sdArt{font-size:12px}
+ #studien #sdZiel{font-size:14px;margin:8px 0 12px}
+ #sdPartitur{padding:9px 7px 8px}
+ #sdPartitur .sdZeile{font-size:13px}
+ #sdRaster span{font-size:clamp(11px,3.35vw,14px)}
+ #sdRaster b{padding-inline:1px}
+ #sdTon{font-size:12px}
+ #studien #sdTakte button{padding:0 3px;font-size:12px}
+ #studien .sdTempo{flex:1.08}
+ #studien #sdSpur{font-size:12px}
+ #studien #sdStart{font-size:15px}
+ #studien .sdPaar select{font-size:13px}
+}
+@media(max-width:355px){
+ dialog#studien{padding-inline:9px}
+ #studien #sdBpm{font-size:12px}
+ #studien #sdSpur{font-size:11px;padding-inline:3px}
+ #studien .sdKopf .sdLogo{display:none}
+ #studien #sdGruppen button{padding:2px}
+ #sdRaster.sdDrums{grid-template-columns:35px repeat(16,minmax(0,1fr))}
+}
+
+@media(max-width:520px){#sdTon{min-height:44px}#sdRaster.sdDrums+#sdTon{min-height:29px}}
+
+/* Spielbild und Notenpult */
+dialog#studien{width:min(1136px,96vw)}
+#studien .sdPult{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(400px,1fr);align-items:start;gap:18px;margin-top:13px}
+#sdKamera{border-radius:16px;overflow:hidden;background:#0a1310;border:1px solid #34483f}
+#sdBlick,#sdSchritte{display:flex;align-items:center;padding:4px;gap:3px}
+#studien #sdBlick button{background:transparent;font-size:13px;padding:4px;flex:auto;min-height:38px;color:#c6d8d2}
+#studien #sdBlick button[aria-pressed=true]{background:#25453a;color:#ceffb3}
+#sdFilm{display:block;width:100%;height:auto;aspect-ratio:1.82;background:#142523}
+#sdSchritte{justify-content:space-between;gap:1px;padding:6px}
+#studien #sdSchritte button{font-size:25px;min-width:36px;min-height:42px;padding:0 6px}
+#sdFinger{display:flex;align-items:center;justify-content:space-around;text-align:center;flex:1;font-size:13px;color:#adc6b9}
+#sdFinger span{display:block;flex:auto}
+#sdFinger span+span{border-left:1px solid #32463d}
+#sdFinger strong,#sdFinger small{display:block;line-height:1.45}
+#sdFinger strong{color:#c9fa90;font-size:14px}
+#sdFinger small{color:#d9eee4;font-size:12px}
+#studien #sdZeitlupe{padding:2px 5px;font-size:15px;font-weight:800;min-height:46px}
+#sdErsatz{padding:12px 14px;color:var(--sdGrau);font-size:14px}
+#studien #sdZiel{margin-top:18px}
+#studien .sdNoten .sdSpiel{gap:6px}
+#studien #sdStart{padding:4px}
+#sdTon{min-height:44px}
+@media(max-width:925px){
+ dialog#studien{width:min(690px,97vw)}
+ #studien .sdPult{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+ #sdFilm{aspect-ratio:2}
+}
+@media(max-width:520px){
+ dialog#studien{width:100vw}
+ #studien .sdKopf{padding:7px 0}
+ #studien .sdKopf h2{font-size:20px}
+ #studien .sdWechsel{margin-top:4px}
+ #studien .sdPult{margin-top:7px;gap:8px}
+ #sdFilm{aspect-ratio:1.76}
+ #sdFinger strong{font-size:12px}
+ #sdFinger small{font-size:11px}
+ #sdFinger:has(>span:nth-child(4)) :is(strong,small){font-size:clamp(9px,2.63vw,11px)}
+ #sdSchritte{padding:4px}
+ #studien #sdBlick button{font-size:12px;min-height:35px}
+ #studien #sdZeitlupe{font-size:14px;padding-inline:3px}
+ #studien .sdReihe{margin-top:6px}
+ #studien #sdStart{font-size:14px}
+ #studien #sdBpm{font-size:12px}
+ #sdRaster span{height:19px}
+ #sdTon{min-height:27px;font-size:12px;padding-top:4px;margin-top:4px}
+}
+@media(max-width:355px){
+ #sdFinger:has(>span:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
+ #sdFinger:has(>span:nth-child(4)) :is(strong,small){font-size:11px}
+ #studien #sdStart{font-size:13px}
+}
+#sdBild{position:relative}
+#sdPunkte{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#sdPunkte i{position:absolute;transform:translate(-50%,-50%);font:830 13px/1 Manrope,Arial,sans-serif;width:21px;height:21px;display:grid;place-items:center;background:#e0ff93;color:#172513;border:1.5px solid #233828;border-radius:50%;box-shadow:0 1px 5px #0006}
+#sdPunkte .sdHalten{color:#ecfff6;border-color:#92e4d7;background:#11352ee6}
+@media(max-width:520px){
+ #sdPunkte i{font-size:11px;width:16px;height:16px}
+ #sdFinger span:has(~span):first-child,#sdFinger span:nth-child(2){line-height:1.2}
+ #sdFinger:has(>span:nth-child(2)):not(:has(>span:nth-child(3))) :is(strong,small){font-size:clamp(10px,2.84vw,12px)}
+}
+
+#stuecke #sdDirekt{flex:none;margin:4px 0 10px}
+#stuecke:has(#stueckListe[hidden]) #sdDirekt{display:none}

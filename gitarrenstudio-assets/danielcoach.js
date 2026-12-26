@@ -84,7 +84,7 @@ window.DanielCoach=(()=>{
     spricht?.ende();
   }
   function kritisch(){
-    return auf('pop')||auf('fragDaniel')||auf('lernprofil')||auf('downloads')||
+    return auf('studien')||auf('pop')||auf('fragDaniel')||auf('lernprofil')||auf('downloads')||
       window.Livebegleiter?.hoert||window.Livebegleiter?.wartet||window.GriffTrainer?.ausgabe||
       !!stand().action||document.body.dataset.lehrer==='talk'||!!stueck()?.spielt||
       document.querySelector('video:not([hidden])')?.paused===false||
