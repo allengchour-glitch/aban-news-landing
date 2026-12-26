@@ -34,6 +34,7 @@
     try {
       const r = await fetch("/api/arcade-online", {
         method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: ab.signal,
+        keepalive: action === "post" && mehr?.art === "ja",
         body: JSON.stringify({ action, token: s?.token, ...mehr }),
       });
       if (!r.ok) throw Object.assign(new Error("offline"), { status: r.status });
@@ -148,7 +149,7 @@
         knoepfe: [
           ["Mitspielen", async () => {
             // Die Antwort darf den Start nicht aufhalten.
-            await Promise.race([antwort("ja"), new Promise((r) => setTimeout(r, 1200))]);
+            await Promise.race([antwort("ja"), new Promise((r) => setTimeout(r, 2300))]);
             const ziel = A.adresse(b.spiel, b.raum, true, b.name);
             if (s.t && hub) location.hash = ziel.split("#")[1];
             else location.href = ziel;

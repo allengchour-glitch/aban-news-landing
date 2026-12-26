@@ -68,7 +68,13 @@ async function anwesende(kv, lager) {
   // «kv» trägt nur, wen dieser Standort selbst kennt: dort gilt die kurze Frist.
   return [...alle.values()].filter(p => p.name && (!p.kv || p.seen > jetzt - FRIST * 1000));
 }
-async function merke(lager, person) {
+// Parallele Anmeldungen am selben Standort dürfen sich in der Liste nicht überschreiben.
+let speichern = Promise.resolve();
+function merke(lager, person) {
+  speichern = speichern.catch(() => {}).then(() => eintragen(lager, person));
+  return speichern;
+}
+async function eintragen(lager, person) {
   const neu = await lager.lies("neu") || {}, alt = Date.now() - KV_FRIST * 1000;
   for (const id in neu) if (neu[id].seen < alt) delete neu[id];
   neu[person.id] = person;
@@ -149,18 +155,22 @@ export async function onRequest({ request, env }) {
       await merke(lager, { id: ich, name: "", seen: Date.now(), kv: 1 });
       return reply({ ok: true });
     }
+    const profil = async () => (await lager.lies("neu"))?.[ich] ||
+      (await kv.getWithMetadata?.(DA + lang).catch(() => null))?.metadata;
+    async function gesuch(alt, suche) {
+      const person = {name:alt.name, bild:alt.bild, spiel:alt.spiel, seen:Date.now(), suche};
+      // KV erlaubt nur einen Schreibzugriff pro Schlüssel und Sekunde.
+      const pause = 1100 - (Date.now() - (alt.kv || alt.seen));
+      if (pause > 0) await new Promise(r => setTimeout(r, Math.min(1100,pause)));
+      await kv.put(DA + lang,"1",{expirationTtl: KV_FRIST, metadata:person});
+      await merke(lager,{...person,id:ich,kv:Date.now()});
+    }
     if (action === "suche" || action === "join") {
-      const alt = (await lager.lies("neu"))?.[ich] ||
-        (await kv.getWithMetadata?.(DA + lang).catch(() => null))?.metadata;
+      const alt = await profil();
       if (action === "suche") {
         if (!alt?.name) return reply({},409);
         const suche = spiel ? {spiel, art, bis: Date.now() + 600000} : null;
-        const person = {name:alt.name, bild:alt.bild, spiel:alt.spiel, seen:Date.now(), suche};
-        // KV erlaubt nur einen Schreibzugriff pro Schlüssel und Sekunde.
-        const pause = 1100 - (Date.now() - (alt.kv || alt.seen));
-        if (pause > 0) await new Promise(r => setTimeout(r, Math.min(1100,pause)));
-        await kv.put(DA + lang,"1",{expirationTtl: KV_FRIST, metadata:person});
-        await merke(lager,{...person,id:ich,kv:Date.now()});
+        await gesuch(alt,suche);
         return reply({ok:true, suche});
       }
       const person = { name: name.trim(), bild: bildOk(bild), spiel: spiel || "", seen: Date.now() };
@@ -177,6 +187,14 @@ export async function onRequest({ request, env }) {
     // Eine neue Nachricht derselben Art vom selben Absender ersetzt die alte.
     const brief = { id: crypto.randomUUID().slice(0, 13), von: ich, name: name.trim(), bild: bildOk(bild), art,
       spiel: spiel || "", raum: raum || "", zeit: Date.now() };
+    // Nur das eigene Gesuch zum angenommenen Spiel beenden, nie das des Einladenden.
+    if (art === "ja" && spiel) {
+      const alt = await profil();
+      if (alt?.suche?.spiel === spiel && alt.suche.bis > Date.now()) {
+        // Auch wenn KV gerade drosselt, muss die private Antwort ankommen.
+        await gesuch(alt, null).catch(() => merke(lager, {...alt,id:ich,suche:null,seen:Date.now(),kv:0}));
+      }
+    }
     const neu = [...(await kasten(kv, lager, an)).filter(b => b.von !== ich || b.art !== art), brief].slice(-10);
     await Promise.all([
       kv.put(POST + an, JSON.stringify(neu), { expirationTtl: POST_FRIST }).catch(() => {}),

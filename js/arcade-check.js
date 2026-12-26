@@ -35,6 +35,27 @@
     }
   }
 
+  // Die Vermittlung kann funktionieren, obwohl WebRTC keine Route findet.
+  // Nur die Art prüfen, keine Adressen protokollieren oder weitergeben.
+  async function datenweg(signal) {
+    let rtc;
+    try {
+      const r = await fetch('/api/umleitung', {cache:'no-store', signal});
+      const server = r.ok ? (await r.json()).iceServers : [];
+      rtc = new RTCPeerConnection({iceServers: server || []});
+      const weg = new Promise(resolve => {
+        rtc.onicecandidate = e => {
+          if (e.candidate) resolve(true);
+          else resolve(false);
+        };
+      });
+      rtc.createDataChannel('probe');
+      await rtc.setLocalDescription(await rtc.createOffer());
+      return await Promise.race([weg, new Promise(resolve => setTimeout(() => resolve(null), 2800))]);
+    } catch { return null; }
+    finally { rtc?.close(); }
+  }
+
   async function check(signal) {
     if (navigator.onLine === false) return 'Du bist offline. Aktiviere WLAN oder mobile Daten.';
     try {
@@ -47,11 +68,12 @@
     const cancel = () => sockets.abort();
     const deadline = setTimeout(cancel, 4500);
     signal.addEventListener('abort', cancel);
-    const [main, backup] = await Promise.all(AbanNet.servers.map(host => probe(host, sockets.signal)));
+    const [main, backup, weg] = await Promise.all([...AbanNet.servers.map(host => probe(host, sockets.signal)), datenweg(sockets.signal)]);
     clearTimeout(deadline);
     signal.removeEventListener('abort', cancel);
     if (signal.aborted) return 'Test unterbrochen. Versuche es erneut.';
-    if (main && backup) return 'Beide Vermittlungsserver sind erreichbar. Ihr könnt einen Raum erstellen.';
+    if ((main || backup) && weg === false) return 'Die Lobby ist erreichbar, aber WebRTC findet keinen Datenweg. Versuche ein anderes Netz oder öffne das Spiel direkt im Browser.';
+    if (main && backup) return 'Beide Vermittlungsserver sind erreichbar. Die Verbindung zu deinem Mitspieler wird beim Beitritt geprüft.';
     if (main) return 'Der Hauptserver ist erreichbar. Der Ersatzserver antwortet gerade nicht.';
     if (backup) return 'Der Ersatzserver ist erreichbar. Der Beitritt kann etwas länger dauern.';
     try {
