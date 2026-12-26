@@ -1,5 +1,29 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kaufziele nach einem Katalogwechsel
+
+GEMESSEN am 26.12.2026 in Chromium mit lokalen Kopien der öffentlichen
+Seiten und ersetzten Kaufzielen. Nach dem Besuch der Spiele lieferte der
+Worker trotz frischem Katalogabruf die vorige Fassung. Nach simuliertem
+Rückzug blieben 32 deutsche und 20 englische Testlinks im Shop sichtbar.
+Auch Budgetrechner und Audit-Workbook zeigten das alte Ziel.
+
+GEMESSEN nach Aktivierung des geänderten Workers und Neuladen. Alle alten
+Testlinks verschwanden. Nach erneuter Freigabe erschienen alle neuen Ziele.
+Bei einem simulierten Katalogausfall blieb in beiden Shops der eingebettete
+Katalog verfügbar. Die Spiele blieben im Speicher. Keine Aussage über
+betroffene Käufer oder entgangene Verkäufe.
+
+Bei Abweichungen zuerst die ausgelieferten Kataloge und Kaufskripte mit dem
+Bau vergleichen. Der Browser soll sie vor Wiederverwendung abgleichen.
+Dann den aktiven Worker prüfen und die Seite neu laden. Zum lokalen Gegencheck
+im Projektordner ohne Stripe-Zugriff ausführen.
+
+```sh
+node functions/_kit_cache.test.mjs
+python3 -B -m unittest discover -s tools -p 'test_shop_selfcheck.py'
+```
+
 ## Kit-Download nach einer Dateistörung
 
 QUELLE [Stripe-Leselauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50942532408)

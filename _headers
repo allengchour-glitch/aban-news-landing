@@ -81,6 +81,28 @@
 /data/*
   Cache-Control: public, max-age=86400
 
+# Kaufziele vor jeder Wiederverwendung abgleichen. Für beide Kataloge
+# die Tagesfrist aus /data/* entfernen, damit der Browser nur eine Regel erhält.
+/data/shop-products.json
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/data/shop-products-en.json
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/js/shop-config.js
+  Cache-Control: no-cache, must-revalidate
+
+/js/shop-config-en.js
+  Cache-Control: no-cache, must-revalidate
+
+/js/kit-preis.js
+  Cache-Control: no-cache, must-revalidate
+
+/js/checkout-config.js
+  Cache-Control: no-cache, must-revalidate
+
 # Markt-Daten ändern sich mehrmals täglich → kurz cachen (spätere Regel hat Vorrang)
 /data/markets.json
   Cache-Control: public, max-age=300, must-revalidate

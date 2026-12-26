@@ -251,6 +251,8 @@ class PreisabgleichTest(unittest.TestCase):
 
 
 class LieferTest(unittest.TestCase):
+    kaufweg_dateien = ('_headers', 'sw.js', 'functions/api/kit-download.js')
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -265,7 +267,7 @@ class LieferTest(unittest.TestCase):
             (self.site / rel).touch()
         for basis in (self.root, self.site):
             (basis / 'functions/api').mkdir(parents=True)
-            for rel in ('sw.js', 'functions/api/kit-download.js'):
+            for rel in self.kaufweg_dateien:
                 (basis / rel).write_text('aktuell')
             (basis / 'data').mkdir()
             (basis / 'downloads/kits').mkdir(parents=True)
@@ -307,8 +309,8 @@ class LieferTest(unittest.TestCase):
     def test_nur_freigegebene_pakete_erforderlich(self):
         self.pruefe(0)
 
-    def test_fehlender_oder_veralteter_worker_und_downloadfunktion(self):
-        for rel in ('sw.js', 'functions/api/kit-download.js'):
+    def test_fehlende_oder_veraltete_datei_im_kaufweg(self):
+        for rel in self.kaufweg_dateien:
             with self.subTest(datei=rel):
                 kopie = self.site / rel
                 kopie.unlink()
