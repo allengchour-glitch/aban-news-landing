@@ -27,6 +27,9 @@
   <meta property="og:description" content="Mo–Fr 7:30 Uhr: 3 Updates, 1 Tool, 1 Prompt — in 5 Minuten.">
   <meta property="og:image" content="https://abannews.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abannews.com/">
+  <!-- aban-home-v2-premium-2026-12-26 -->
   <style>
     *,*::before,*::after{box-sizing:border-box}
     button,input,select,textarea{font-family:inherit}
@@ -275,6 +278,21 @@
     .share span{font-size:.85rem;color:var(--muted)}
     .share a{font-size:.85rem;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;color:var(--ink);background:#fff}
     .share a:hover{border-color:var(--amber);color:var(--amber-dk)}
+
+    /* ===== Premium v2 (2026-12-26): dunkle Kopfzeile, klares System ===== */
+    :root{--r:18px;--maxw:1160px}
+    .wrap{max-width:var(--maxw)}
+    .btn{min-height:44px}
+    header{background:#131c26;border-bottom:1px solid #131c26;color:#f6efe2}
+    header .brand{color:#fff}
+    .hnav a.lk{color:#c3cedb}.hnav a.lk:hover{color:#fff}
+    .lang{border-color:#334155}.lang a{color:#c3cedb}.lang a.on{background:var(--amber);color:#fff}
+    .hero{background:radial-gradient(900px 480px at 88% -8%,var(--grad2),transparent 60%),radial-gradient(700px 420px at 6% 0%,#f7e3ba,transparent 55%),linear-gradient(180deg,#fdf6e9,var(--bg))}
+    .sec{border-top:1px solid transparent}
+    #bereiche{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .bereiche-note{margin-top:1.2rem;font-size:.9rem;color:var(--muted)}
+    .bereiche-note a{color:var(--amber-dk);font-weight:700}
+    @media(max-width:600px){.hnav .btn--sm{min-height:44px;padding:.6rem .95rem}}
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"aban news","url":"https://abannews.com/","description":"Täglicher deutschsprachiger AI-Newsletter für DACH-Profis.","inLanguage":"de-CH","publisher":{"@id":"https://abannews.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://abannews.com/suche.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}
@@ -293,40 +311,20 @@
   <div class="wrap">
     <a href="/" class="brand"><span class="dot"></span> aban news</a>
     <nav class="hnav" aria-label="Hauptnavigation">
-      <a href="/marktplatz.html" class="lk lk--keep">Marktplatz</a>
+      <a href="#signup" class="lk lk--keep">Newsletter</a>
+      <a href="#bereiche" class="lk">Bereiche</a>
+      <a href="/spiele.html" class="lk">Spiele</a>
+      <a href="/gitarrenstudio" class="lk">Gitarrenstudio</a>
+      <a href="#preise" class="lk lk--keep">Preise</a>
+      <a href="#faq" class="lk">FAQ</a>
       <a href="/preview.html" class="lk lk--lo">Beispiel</a>
-      <a href="/dossiers.html" class="lk lk--keep">Dossiers</a>
-      <a href="/maerkte.html" class="lk">Märkte</a>
-      <a href="/ki-studio.html" class="lk">KI-Studio</a>
-      <a href="/ki-helfer?utm_source=startseite&amp;utm_medium=nav" class="lk">KI-Helfer</a>
-      <a href="/geld-und-ki.html" class="lk">Geld &amp; KI</a>
-      <a href="/online-tools.html" class="lk">Tools</a>
-      <a href="/spiele.html" class="lk lk--lo">Spiele</a>
-      <a href="/ki-ratgeber.html" class="lk">Ratgeber</a>
-      <a href="/founding.html" class="lk">Premium</a>
-      <a href="https://abannews.beehiiv.com" class="lk lk--lo" target="_blank" rel="noopener" title="Schon Premium? Anmelden per Magic-Link (beehiiv)">Pro-Login</a>
-      <a href="/shop.html" class="lk lk--lo">Shop</a>
       <span class="lang" role="group" aria-label="Sprache wählen"><a href="/" class="on" aria-current="page">DE</a><a href="/en/">EN</a><a href="/fr/">FR</a><a href="/it/">IT</a></span>
       <a href="#signup" class="btn btn--amber btn--sm"><span class="hide-xs">Gratis </span>abonnieren</a>
     </nav>
   </div>
 </header>
 
-<nav class="quicklinks" aria-label="Schnellzugriff auf alle Bereiche">
-  <div class="qwrap">
-    <span class="qlabel">Schnell:</span>
-    <a href="/suche.html">🔎 Suche</a>
-    <a href="/marktplatz.html" class="hot">🛒 Marktplatz</a>
-    <a href="/online-tools.html">🧰 Tools &amp; Rechner</a>
-    <a href="/maerkte.html">📈 Märkte</a>
-    <a href="/geld-und-ki.html">💶 Geld</a>
-    <a href="/spiele.html" class="hot">🎮 Spiele</a>
-    <a href="/gitarrenstudio">🎸 Gitarre lernen</a>
-    <a href="/ki-ratgeber.html">📚 Ratgeber</a>
-    <a href="/founding.html">⭐ Premium</a>
-    <a href="/angebote.html">🧭 Alles anzeigen</a>
-  </div>
-</nav>
+
 
 <main id="main" tabindex="-1">
   <!-- HERO -->
@@ -376,10 +374,11 @@
   </section>
 
   <!-- WEGWEISER: eine einfache Karte pro Bereich — fuer alle verstaendlich -->
-  <section class="sec" aria-label="Wegweiser" style="padding-top:1.6rem">
+  <section class="sec" id="bereiche" aria-label="Bereiche" style="padding-top:1.6rem">
     <div class="wrap center">
-      <h2 style="margin-bottom:.4rem">Was suchst du?</h2>
-      <p class="sub">Ein Klick — und du bist am richtigen Ort.</p>
+      <span class="eyebrow">Bereiche</span>
+      <h2 style="margin-bottom:.4rem">Alles von aban — in einem Überblick</h2>
+      <p class="sub">Der Newsletter ist das Herz. Daneben gibt es Werkzeuge, Märkte, Spiele und das Gitarrenstudio — ein Klick, und du bist am richtigen Ort.</p>
       <div class="cards wegw" style="text-align:left">
         <a class="card" style="text-decoration:none;color:inherit;display:block" href="#signup"><div class="ico">📰</div><h3>KI-News lesen</h3><p>Mo–Fr in 5 Minuten, gratis per E-Mail.</p></a>
         <a class="card" style="text-decoration:none;color:inherit;display:block" href="/online-tools.html"><div class="ico b">🧰</div><h3>Tools &amp; Rechner nutzen</h3><p>Rechnung, Mahnung, Rechner &amp; mehr — gratis, ohne Login.</p></a>
@@ -387,7 +386,11 @@
         <a class="card" style="text-decoration:none;color:inherit;display:block" href="/geld-und-ki.html"><div class="ico">💶</div><h3>Geld-Themen verstehen</h3><p>Sparen, ETF, Krypto, Steuern.</p></a>
         <a class="card" style="text-decoration:none;color:inherit;display:block" href="/spiele.html"><div class="ico b">🎮</div><h3>Spielen &amp; abschalten</h3><p>Kostenlose 3D-Spiele &amp; tägliche Rätsel.</p></a>
         <a class="card" style="text-decoration:none;color:inherit;display:block" href="/ki-themen.html"><div class="ico p">📚</div><h3>Ratgeber von A–Z</h3><p>459 ehrliche KI-Ratgeber im Überblick.</p></a>
+        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/marktplatz.html"><div class="ico">🛒</div><h3>Marktplatz Schweiz</h3><p>Jobs, Fahrzeuge, Immobilien &amp; Angebote — eine Suche.</p></a>
+        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/maerkte.html"><div class="ico b">📈</div><h3>Märkte im Blick</h3><p>Krypto, Aktien &amp; Finanz-News, ehrlich eingeordnet.</p></a>
+        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/gitarrenstudio"><div class="ico g">🎸</div><h3>Gitarrenstudio</h3><p>Gitarre lernen mit Daniel — von der ersten Saite bis zur Meisterklasse.</p></a>
       </div>
+      <p class="bereiche-note">Alles Weitere — Shop, Dossiers, <a href="/ki-helfer?utm_source=startseite&amp;utm_medium=nav">KI-Helfer</a>, Rechner &amp; Vorlagen — findest du gesammelt unter <a href="/angebote.html">Alle Tools &amp; Bereiche →</a></p>
     </div>
   </section>
 
