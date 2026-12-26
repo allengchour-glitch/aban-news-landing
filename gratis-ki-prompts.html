@@ -60,6 +60,16 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0;font-size
 footer a{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:8px;font-size:.86rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .toast.show{opacity:1}
+.faq{margin:26px 0 4px}
+.faq h2{font-size:1.3rem;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.6rem;padding:0}
+.faq summary{padding:.85rem 1rem;font-weight:600;cursor:pointer;list-style:none;position:relative;padding-right:2.4rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:1.3rem;font-weight:600;color:var(--amber);line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq .a{padding:0 1rem 1rem;color:var(--muted);font-size:.95rem}
+.faq .a p{margin-bottom:.6rem}
+.faq .a p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -91,6 +101,21 @@ footer a{color:var(--muted)}
   <p style="color:var(--ink2);font-size:.93rem;margin:.45rem auto .9rem;max-width:520px">Pro Ausgabe 1 Prompt zum Kopieren, dazu 3 KI-Updates mit Urteil und 1 selbst getestetes Tool. Für Selbstständige, werktäglich in 5 Minuten gelesen.<br><span style="font-size:.82rem;color:#6b7280">Gratis · 1-Klick-Abmeldung · kein Tracking-Pixel.</span></p>
   <a href="https://abannews.beehiiv.com/subscribe?utm_source=abannews&amp;utm_medium=tool&amp;utm_campaign=gratis-ki-prompts" class="btn">Neue Prompts holen →</a>
 </aside>
+  <section class="faq" aria-label="Häufige Fragen">
+    <h2>Häufige Fragen</h2>
+    <details>
+      <summary>Wie benutze ich die Prompts?</summary>
+      <div class="a"><p>Kopiere den Prompt, füge ihn in ChatGPT, Gemini, Claude oder ein anderes KI-Tool ein und ersetze die Platzhalter in eckigen Klammern durch deine Angaben. Lies das Ergebnis gegen, bevor du es verwendest — KI liefert Entwürfe, die fachliche Endkontrolle bleibt bei dir.</p></div>
+    </details>
+    <details>
+      <summary>Kosten die Prompts etwas?</summary>
+      <div class="a"><p>Nein, diese Sammlung ist gratis und ohne Anmeldung. Wer mehr will, findet im Shop größere Pakete (41 Prompts, fertige Text-Vorlagen, Branchen-Kits) zum einmaligen Kauf.</p></div>
+    </details>
+    <details>
+      <summary>Welche KI soll ich nehmen?</summary>
+      <div class="a"><p>Die Prompts funktionieren mit jeder gängigen KI. Für Deutsch liefern ChatGPT, Gemini und Claude gute Ergebnisse. Wichtiger als das Tool ist ein klarer Prompt mit konkreten Angaben.</p></div>
+    </details>
+  </section>
 </div>
 </main>
 <footer><div class="wrap">© 2026 aban news · Allen Chour · Belp (CH) ·

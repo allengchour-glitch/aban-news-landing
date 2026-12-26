@@ -64,6 +64,16 @@ input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:
 .cta{text-align:center;margin:22px 0 4px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0;font-size:.82rem;color:var(--muted)}
 footer a{color:var(--muted)}
+.faq{margin:26px 0 4px}
+.faq h2{font-size:1.3rem;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.6rem;padding:0}
+.faq summary{padding:.85rem 1rem;font-weight:600;cursor:pointer;list-style:none;position:relative;padding-right:2.4rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:1.3rem;font-weight:600;color:var(--amber);line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq .a{padding:0 1rem 1rem;color:var(--muted);font-size:.95rem}
+.faq .a p{margin-bottom:.6rem}
+.faq .a p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -99,6 +109,21 @@ footer a{color:var(--muted)}
   <p style="color:#374151;font-size:.93rem;margin:.45rem auto .9rem;max-width:520px">Jeden Werktag am Morgen: 3 KI-Updates mit klarem Urteil, 1 getestetes Tool, 1 Prompt zum Kopieren. Rund 5 Minuten.<br><span style="font-size:.82rem;color:#6b7280">Gratis · 1-Klick-Abmeldung · kein Tracking-Pixel.</span></p>
   <a href="https://abannews.beehiiv.com/subscribe?utm_source=abannews&amp;utm_medium=tool&amp;utm_campaign=alters-rechner" style="display:inline-block;background:#b45309;color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:8px;font-size:.95rem">Schau mal rein →</a>
 </aside>
+  <section class="faq" aria-label="Häufige Fragen">
+    <h2>Häufige Fragen</h2>
+    <details>
+      <summary>Wie berechne ich mein genaues Alter?</summary>
+      <div class="a"><p>Gib dein Geburtsdatum ein — der Rechner zeigt dein Alter in vollendeten Jahren, Monaten und Tagen, dazu die gesamte Anzahl gelebter Tage und Wochen. Optional kannst du auch ein anderes Stichdatum wählen.</p></div>
+    </details>
+    <details>
+      <summary>Wann ist mein nächster Geburtstag?</summary>
+      <div class="a"><p>Der Rechner nennt das Datum und den Wochentag deines nächsten Geburtstags sowie die verbleibenden Tage. Den 29. Februar behandelt er für Nicht-Schaltjahre am 1. März.</p></div>
+    </details>
+    <details>
+      <summary>Werden meine Eingaben gespeichert?</summary>
+      <div class="a"><p>Nein. Alles läuft lokal im Browser, es wird nichts gesendet oder gespeichert.</p></div>
+    </details>
+  </section>
 </div>
 </main>
 <footer><div class="wrap">© 2026 aban news · Allen Chour · Belp (CH) ·
