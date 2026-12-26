@@ -6,16 +6,16 @@
 <meta name="aban-nav" content="off">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Tempel der Zwei: Die Kampagne, 25 Level für zwei | aban news</title>
-<meta name="description" content="Koop-Abenteuer im Browser: 25 Rätsel-Level in fünf Welten, 75 Sterne, fünf Wächter. Online zu zweit oder allein mit Figurenwechsel.">
+<meta name="description" content="Koop-Abenteuer im Browser: 27 Rätsel-Level in fünf Welten, 81 Sterne, fünf Wächter. Online zu zweit oder allein mit Figurenwechsel.">
 <link rel="canonical" href="https://abannews.com/tempel-kampagne.html">
 <meta property="og:title" content="Tempel der Zwei: Die Kampagne">
-<meta property="og:description" content="25 Rätsel-Level in fünf Welten für zwei. Online oder allein.">
+<meta property="og:description" content="27 Rätsel-Level in fünf Welten für zwei. Online oder allein.">
 <meta property="og:image" content="https://abannews.com/assets/tempel-zwei/cover-v1.webp">
 <meta property="og:url" content="https://abannews.com/tempel-kampagne.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abannews.com/assets/tempel-zwei/cover-v1.webp">
-<link rel="stylesheet" href="/js/tempel-zwei/kampagne/stil.css?v=3">
+<link rel="stylesheet" href="/js/tempel-zwei/kampagne/stil.css?v=4">
 <script src="/js/arcade.js?v=2412"></script>
 </head>
 <body class="im-menue">
@@ -30,6 +30,8 @@
   <div id="netz" role="status" hidden></div>
   <div id="blase0" class="blase feuer" hidden></div>
   <div id="blase1" class="blase wasser" hidden></div>
+  <div id="name0" class="name feuer" hidden>Ember</div>
+  <div id="name1" class="name wasser" hidden>Aqua</div>
   <div id="pfeil" hidden aria-hidden="true">➤</div>
   <div id="meldung" role="status" aria-live="polite"></div>
   <div id="stick" aria-hidden="true"><i></i></div>
@@ -46,7 +48,7 @@
   <section id="start" class="blatt">
     <p class="reihe">Für zwei. Oder für dich allein.</p>
     <h1>Tempel<br><em>der Zwei</em></h1>
-    <p id="spruch">25 Level, fünf Wächter und ein Herz, das wieder schlagen soll.</p>
+    <p id="spruch">27 Level, fünf Wächter und ein Herz, das wieder schlagen soll.</p>
     <button id="bWeiter" class="gross" type="button"><span id="weiterText">Abenteuer beginnen</span><small id="weiterSub"></small></button>
     <div class="paar">
       <button id="bOnline" type="button" style="grid-column:1/-1">Online zu zweit<small>Code schicken, loslegen</small></button>
@@ -58,6 +60,9 @@
     <div class="paar">
       <button id="bSchrank" type="button">Schatzkammer<small id="schrankSub"></small></button>
       <button id="bTon" type="button">Ton<small id="tonSub"></small></button>
+    </div>
+    <div class="paar">
+      <button id="bFluch" type="button" style="grid-column:1/-1">Fluch des Tempels<small id="fluchSub"></small></button>
     </div>
     <p class="fuss"><a href="/neon-zusammen.html?station=1">Zum Klassiker mit vier Kammern</a> · <a href="/spiele.html">Alle Spiele</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>
   </section>
@@ -120,12 +125,12 @@
 <script src="/js/arcade-net.js?v=2"></script>
 <script src="/js/mp.js?v=duo5"></script>
 <script src="/js/tempel-zwei/heroes.js"></script>
-<script src="/js/tempel-zwei/kampagne/kern.js?v=2"></script>
-<script src="/js/tempel-zwei/kampagne/level.js?v=1"></script>
+<script src="/js/tempel-zwei/kampagne/kern.js?v=3"></script>
+<script src="/js/tempel-zwei/kampagne/level.js?v=2"></script>
 <script src="/js/tempel-zwei/kampagne/wege.js?v=2"></script>
 <script src="/js/tempel-zwei/kampagne/effekte.js?v=1"></script>
-<script src="/js/tempel-zwei/kampagne/buehne.js?v=5"></script>
+<script src="/js/tempel-zwei/kampagne/buehne.js?v=6"></script>
 <script src="/js/tempel-zwei/kampagne/klang.js?v=2"></script>
-<script src="/js/tempel-zwei/kampagne/spiel.js?v=5"></script>
+<script src="/js/tempel-zwei/kampagne/spiel.js?v=6"></script>
 </body>
 </html>

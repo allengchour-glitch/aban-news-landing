@@ -9,7 +9,8 @@
   catch (e) { document.body.textContent = "Dein Browser kann gerade kein 3D anzeigen. Schalte die Hardware-Beschleunigung ein oder nimm einen anderen Browser."; return; }
 
   /* ---------- Speicherstand ---------- */
-  var KEY = "tempel_kampagne_v1", P = { stern: {}, zeit: {}, spur: "funken", hut: "", tag: { am: "", serie: 0, gesamt: 0 }, zahl: {}, erfolg: {}, ton: true };
+  var KEY = "tempel_kampagne_v1", P = { stern: {}, zeit: {}, spur: "funken", hut: "", tag: { am: "", serie: 0, gesamt: 0 }, zahl: {}, erfolg: {}, ton: true, fluch: false };
+  var STERNE_GESAMT = D.level.length * 3;
   try { var g = JSON.parse(localStorage.getItem(KEY)); if (g && typeof g === "object") for (var k in P) if (g[k] !== undefined && typeof g[k] === typeof P[k]) P[k] = g[k]; } catch (e) {}
   function sichern() { try { P.sterne = sterne(); localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
   function sterne() { var n = 0; for (var k in P.stern) n += P.stern[k].filter(Boolean).length; return n; }
@@ -27,14 +28,14 @@
     ["welt", "Makellose Welt", "Hol alle 15 Sterne einer Welt.", function () { return [1, 2, 3, 4, 5].some(function (w) { return [1, 2, 3, 4, 5].every(function (l) { var s = P.stern[w + "-" + l]; return s && s[0] && s[1] && s[2]; }); }); }],
     ["online", "Fernverbindung", "Schafft ein Level online zu zweit.", function () { return !!P.zahl.online; }],
     ["serie", "Drei Tage Tempel", "Besteht die Tagesprüfung drei Tage in Folge.", function () { return P.tag.serie >= 3 || P.erfolg.serie; }],
-    ["alles", "Das Herz schlägt", "Hol alle 75 Sterne.", function () { return sterne() >= 75; }]
+    ["alles", "Das Herz schlägt", "Hol alle " + STERNE_GESAMT + " Sterne.", function () { return sterne() >= STERNE_GESAMT; }]
   ];
 
   /* ---------- Zustand ---------- */
   var L, st, def, nr = 0, tagLauf = null, art = "solo", aktiv = 0, modus = "menue", undo = [], tippN = 0, netz = null, rolle = null, verbunden = false, ruf = null, reden = [], redeT = 0, bereit = 0, menueT = 0, menueS = 0, wege = [null, null], schnell = Q.get("tempo") ? +Q.get("tempo") : 1, zurueckBenutzt = 0, warnT = 0;
   function ich() { return art === "online" ? (rolle === "guest" ? 1 : 0) : aktiv; }
   function gast() { return art === "online" && rolle === "guest"; }
-  function mission(d) { var m = d.dritte || WEGE[d.id].m; return m; }
+  function mission(d) { var m = d.dritte || (WEGE[d.id] && WEGE[d.id].m); return m || { k: "heil" }; }
   function missionText(d) { var m = mission(d), n = { zeit: "In " + m.v + " Sekunden ans Ziel", heil: "Ohne einen Treffer", schub: "Höchstens " + m.v + " Mal schieben", aktion: "Höchstens " + m.v + " Aktionen" }[m.k]; return ["Beide erreichen ihren Ausgang", "Alle drei Splitter einsammeln", n]; }
   function erfuellt(s, d) { var m = mission(d); return [s.won, s.got.length === L.shards.length, m.k === "zeit" ? s.t <= m.v : m.k === "heil" ? s.hits === 0 : m.k === "schub" ? s.pushes <= m.v : s.acts <= m.v]; }
   function liste(el, texte, da) { el.innerHTML = ""; texte.forEach(function (t, i) { var li = document.createElement("li"); li.textContent = t; if (da && da[i]) { li.className = "ja"; } el.appendChild(li); }); }
@@ -47,17 +48,18 @@
     L = K.parse(D.menue); st = K.create(L); menueS = 0; menueT = 0; wege = [null, null]; S.musik("thema"); B.lade(L, st, Math.min(5, Math.max(1, naechstes() / 5 + 1 | 0)), true); B.aktiv = 0;
     start(); zeige(b || "start");
   }
-  function naechstes() { for (var i = 0; i < 25; i++) if (!geschafft(D.level[i].id)) return i; return 24; }
+  function naechstes() { for (var i = 0; i < D.level.length; i++) if (!geschafft(D.level[i].id)) return i; return D.level.length - 1; }
   function start() {
     var n = naechstes(), s = sterne(), t = tagDef();
-    $("weiterText").textContent = s ? (geschafft("5-5") && s < 75 ? "Sterne holen" : "Weiterspielen") : "Abenteuer beginnen"; $("weiterSub").textContent = D.level[n].id + " " + D.level[n].name;
-    $("karteSub").textContent = s + " von 75 Sternen"; $("tagSub").textContent = P.tag.am === heute() ? "Heute bestanden, Serie " + P.tag.serie : t.name; $("schrankSub").textContent = "Spuren, Schmuck, Erfolge"; $("tonSub").textContent = P.ton ? "An" : "Aus";
+    $("weiterText").textContent = s ? (geschafft("5-5") && s < STERNE_GESAMT ? "Sterne holen" : "Weiterspielen") : "Abenteuer beginnen"; $("weiterSub").textContent = D.level[n].id + " " + D.level[n].name;
+    $("karteSub").textContent = s + " von " + STERNE_GESAMT + " Sternen"; $("tagSub").textContent = P.tag.am === heute() ? "Heute bestanden, Serie " + P.tag.serie : t.name; $("schrankSub").textContent = "Spuren, Schmuck, Erfolge"; $("tonSub").textContent = P.ton ? "An" : "Aus"; $("fluchSub").textContent = P.fluch ? "Aktiv: Wächter schneller, Zeitfenster enger" : "Aus. Für Könner: Alles wird schärfer";
   }
   function karte() {
-    var w = $("welten"); w.innerHTML = ""; $("sternSumme").textContent = sterne() + " / 75 ★"; var F = ["#9cc46f", "#e8794a", "#79b8f0", "#b08cf0", "#ecc566"], dran = naechstes();
+    var w = $("welten"); w.innerHTML = ""; $("sternSumme").textContent = sterne() + " / " + STERNE_GESAMT + " ★"; var F = ["#9cc46f", "#e8794a", "#79b8f0", "#b08cf0", "#ecc566"], dran = naechstes();
     D.welten.forEach(function (x, i) {
-      var d = document.createElement("div"); d.className = "welt" + (offen(i * 5) ? "" : " zu-welt"); d.style.setProperty("--w", F[i]); var t = document.createElement("div"), h = document.createElement("h3"), p = document.createElement("p"); h.textContent = x.name; p.textContent = x.text; t.append(h, p); var kn = document.createElement("div"); kn.className = "knoten";
-      for (var j = 0; j < 5; j++) (function (n) { var l = D.level[n], b = document.createElement("button"), s = P.stern[l.id] || [], c = document.createElement("b"), sp = document.createElement("span"), na = document.createElement("span"), a = document.createElement("span"); b.type = "button"; sp.textContent = n % 5 + 1; c.appendChild(sp); na.textContent = l.boss ? x.boss.replace(/^D(er|ie) /, "") : l.name; a.className = "sterne"; a.textContent = geschafft(l.id) ? [0, 1, 2].map(function (q) { return s[q] ? "★" : "☆"; }).join("") : ""; b.append(c, na, a); b.disabled = !offen(n) || gast(); b.className = (l.boss ? "boss " : "") + (geschafft(l.id) ? "fertig " : "") + (n === dran ? "dran" : ""); b.setAttribute("aria-label", "Level " + l.id + " " + l.name + (geschafft(l.id) ? ", " + s.filter(Boolean).length + " Sterne" : offen(n) ? "" : ", noch verschlossen")); b.onclick = function () { S.spiel("klick"); brief(n); }; kn.appendChild(b); })(i * 5 + j);
+      var stufen = D.level.map(function (l, n) { return +l.id[0] === i + 1 ? n : -1; }).filter(function (n) { return n >= 0; });
+      var d = document.createElement("div"); d.className = "welt" + (stufen.length && offen(stufen[0]) ? "" : " zu-welt"); d.style.setProperty("--w", F[i]); var t = document.createElement("div"), h = document.createElement("h3"), p = document.createElement("p"); h.textContent = x.name; p.textContent = x.text; t.append(h, p); var kn = document.createElement("div"); kn.className = "knoten";
+      stufen.forEach(function (n, j) { var l = D.level[n], b = document.createElement("button"), s = P.stern[l.id] || [], c = document.createElement("b"), sp = document.createElement("span"), na = document.createElement("span"), a = document.createElement("span"); b.type = "button"; sp.textContent = j + 1; c.appendChild(sp); na.textContent = l.boss ? x.boss.replace(/^D(er|ie) /, "") : l.name; a.className = "sterne"; a.textContent = geschafft(l.id) ? [0, 1, 2].map(function (q) { return s[q] ? "★" : "☆"; }).join("") : ""; b.append(c, na, a); b.disabled = !offen(n) || gast(); b.className = (l.boss ? "boss " : "") + (geschafft(l.id) ? "fertig " : "") + (n === dran ? "dran" : ""); b.setAttribute("aria-label", "Level " + l.id + " " + l.name + (geschafft(l.id) ? ", " + s.filter(Boolean).length + " Sterne" : offen(n) ? "" : ", noch verschlossen")); b.onclick = function () { S.spiel("klick"); brief(n); }; kn.appendChild(b); });
       d.append(t, kn); w.appendChild(d);
     });
   }
@@ -76,16 +78,25 @@
   /* ---------- Level ---------- */
   var briefDef = null;
   function brief(n, tag) {
-    nr = n; briefDef = tag || D.level[n]; tagLauf = tag || null; var w = D.welten[+briefDef.id[0] - 1]; $("bWelt").textContent = tag ? "Tagesprüfung" : w.name + ", Level " + briefDef.id[2]; $("bName").textContent = briefDef.name; $("bText").hidden = !(n % 5 === 0 || briefDef.boss) || !!tag; $("bText").textContent = briefDef.boss ? "Diese Prüfung bewacht: " + w.boss + "." : w.text; $("bZiel").textContent = briefDef.ziel; liste($("bMissionen"), missionText(briefDef), P.stern[briefDef.id] && !tag ? P.stern[briefDef.id] : null); zeige("brief");
+    nr = n; briefDef = tag || D.level[n]; tagLauf = tag || null; var w = D.welten[+briefDef.id[0] - 1]; $("bWelt").textContent = tag ? "Tagesprüfung" : w.name + ", Level " + briefDef.id.split("-")[1]; $("bName").textContent = briefDef.name; $("bText").hidden = !(briefDef.id.split("-")[1] === "1" || briefDef.boss) || !!tag; $("bText").textContent = briefDef.boss ? "Diese Prüfung bewacht: " + w.boss + "." : w.text; $("bZiel").textContent = briefDef.ziel; liste($("bMissionen"), missionText(briefDef), P.stern[briefDef.id] && !tag ? P.stern[briefDef.id] : null); zeige("brief");
+  }
+  var rohDef = null;
+  /* «Fluch des Tempels»: dieselbe Kammer, schärfere Werte. Die Karte bleibt gleich, nur Zeiten und Tempi ändern sich. */
+  function fluchKopie(d) {
+    var c = JSON.parse(JSON.stringify(d));
+    for (var k in c.o) { var o = c.o[k]; if (o.t === "eye") o.v = Math.round(o.v * 1.3 * 100) / 100; if (o.t === "timer") o.s = Math.round(o.s * 0.8 * 10) / 10; }
+    (c.patrols || []).forEach(function (p) { p.v = Math.round(p.v * 1.25 * 100) / 100; });
+    return c;
   }
   function los(d, zustand) {
-    def = d; L = K.parse(def); st = K.create(L); if (zustand) K.unpack(L, st, zustand); undo = []; tippN = 0; zurueckBenutzt = 0; ruf = null; aktiv = 0; wege = [null, null]; modus = "spiel"; bereit = ruhig ? 0.15 : 0.9; puffer = [0, 0];
+    rohDef = d; K.setFenster(P.fluch ? 0.65 : 1, P.fluch ? 0.7 : 1); def = P.fluch ? fluchKopie(d) : d; L = K.parse(def); st = K.create(L); if (zustand) K.unpack(L, st, zustand); undo = []; tippN = 0; zurueckBenutzt = 0; ruf = null; aktiv = 0; wege = [null, null]; modus = "spiel"; bereit = ruhig ? 0.15 : 0.9; puffer = [0, 0];
     document.body.className = "im-spiel" + (art === "solo" ? "" : " zwei"); $("hud").hidden = false; zeige(null); if (document.activeElement) document.activeElement.blur();
     B.kamera.mode = "spiel"; B.lade(L, st, +def.id[0]); B.aktiv = ich(); $("lName").textContent = (tagLauf ? "Tagesprüfung: " : def.id + " ") + def.name; $("lZiel").textContent = def.ziel; $("lZiel").style.opacity = 1; blasenWeg(); S.musik(def.boss ? "waechter" : "welt" + def.id[0]); S.spiel("anfang");
     reden = (def.talk || []).map(function (t) { t = t.split("|"); return { i: t[0] === "Ember" ? 0 : 1, t: t[1] }; }); redeT = bereit + 0.3; anzeige(true);
+    if (P.fluch) melde("Der Fluch des Tempels lastet auf euch: Wächter sind schneller, Zeitfenster enger.", 4);
     if (art === "online" && rolle === "host") senden({ k: "level", d: tagLauf ? { tag: heute() } : { n: nr }, p: K.pack(st) });
   }
-  function neu() { if (gast()) return senden({ k: "neu" }); los(def); }
+  function neu() { if (gast()) return senden({ k: "neu" }); los(rohDef); }
   function rueck() {
     if (modus !== "spiel" || st.won) return; if (gast()) return senden({ k: "zurueck" });
     var p = undo.pop(); if (!p) { melde("Es gibt noch nichts zurückzunehmen."); return; } zurueckBenutzt++; var t = st.t, hi = st.hits, tp = st.h.map(function (h) { return h.tp + 1; }); K.unpack(L, st, p); st.t = t; st.hits = hi; st.won = false; st.h.forEach(function (h, i) { h.tp = tp[i]; h.cd = 1; h.fly = null; B.fx.ring(h.x * B.U, 0.1, h.y * B.U, "#cbb8ff", 2.6, 0.5); }); S.spiel("zurueck"); ruf = null; schnapp([{ k: "undo" }]);
@@ -102,7 +113,7 @@
   function schub(i, w) { if (gast()) senden({ k: "schub", w: w }); else if (K.canPush(L, st, w[0], w[1], w[2], w[3])) { merken(); K.push(L, st, i, w[0], w[1], w[2], w[3]); } }
   function wechsel() { if (art !== "solo" || modus !== "spiel") return; aktiv = 1 - aktiv; B.aktiv = aktiv; ruf = null; S.spiel("wechsel", { n: aktiv }); var h = B.held[aktiv]; B.fx.ring(h.x, 0.1, h.z, aktiv ? "#59d0ff" : "#ff9a3c", 2.8, 0.45); anzeige(true); }
   function rufen() { if (art !== "solo" || modus !== "spiel") return; ruf = ruf ? null : { t: 0, p: null }; if (ruf) { B.anim(aktiv, "winken", 0.9); S.spiel("klick"); } }
-  function tipp() { if (modus !== "spiel") return; var l = WEGE[def.quelle || def.id].weg, t = l[Math.min(tippN, l.length - 1)]; if (def.quelle) t = t.replace(/links|rechts/g, function (m) { return m === "links" ? "rechts" : "links"; }); melde(Math.min(tippN + 1, l.length) + ". " + t, 6); tippN = Math.min(tippN + 1, l.length - 1); }
+  function tipp() { if (modus !== "spiel") return; var eintrag = WEGE[def.quelle || def.id]; if (!eintrag || !eintrag.weg) { melde(def.ziel, 6); return; } var l = eintrag.weg, t = l[Math.min(tippN, l.length - 1)]; if (def.quelle) t = t.replace(/links|rechts/g, function (m) { return m === "links" ? "rechts" : "links"; }); melde(Math.min(tippN + 1, l.length) + ". " + t, 6); tippN = Math.min(tippN + 1, l.length - 1); }
   var mT = 0; function melde(t, d) { $("meldung").textContent = t; $("meldung").classList.add("da"); mT = d || 3; }
   function sage(i, t, d) { var b = $("blase" + i); b.textContent = t; b.hidden = false; b.dataset.t = d || 2.4; }
   function blasenWeg() { $("blase0").hidden = $("blase1").hidden = true; reden = []; $("meldung").classList.remove("da"); }
@@ -111,7 +122,7 @@
   var KURZ = { gong: 1 };
   function ereignisse(l) {
     l.forEach(function (e) {
-      if (e.k === "undo") return; B.ereignis(e); S.spiel(e.k, e.k === "shard" ? { n: st.got.length } : e, seite(e));
+      if (e.k === "undo") return; B.ereignis(e); S.spiel(e.k === "duo" ? "lever" : e.k === "duos" ? "gongs" : e.k, e.k === "shard" ? { n: st.got.length } : e, seite(e));
       if (e.k === "wurf" || e.k === "five" || e.k === "dampf") { zaehl(e.k); erfolge(); }
       if (e.k === "hit") { if (!P.zahl.hit) melde(e.why === "eye" ? "Der Blick hat dich erwischt. Eine Schattenplatte lenkt ihn ab." : "Geister sind kalt. Warte, bis die Lücke gross genug ist.", 4); zaehl("hit"); sage(e.i, ["Autsch!", "Kalt!", "Das zählt nicht.", "Nochmal!"][Math.random() * 4 | 0], 1.4); }
       if (e.k === "timeout" && !st.on[e.ch]) melde("Die Zeit ist um.", 1.6);
@@ -130,17 +141,17 @@
     if (art === "online") zaehl("online"); var nach = sterne(); SPUREN.concat(HUETE).forEach(function (x) { if (x[2] > vor && x[2] <= nach) neuT.push("Neu in der Schatzkammer: " + x[1]); }); erfolge(); sichern();
     $("hud").hidden = true; blasenWeg();
     setTimeout(function () {
-      if (modus !== "sieg") return; var ende = id === "5-5" && !tagLauf; $("sTitel").textContent = tagLauf ? "Tagesprüfung bestanden" : ende ? "Das Herz schlägt wieder" : ["Geschafft", "Stark gespielt", "Perfekt"][Math.max(0, da.filter(Boolean).length - 1)];
+      if (modus !== "sieg") return; var ende = (id === "5-5" || id === D.level[D.level.length - 1].id) && !tagLauf; $("sTitel").textContent = tagLauf ? "Tagesprüfung bestanden" : ende ? "Das Herz schlägt wieder" : ["Geschafft", "Stark gespielt", "Perfekt"][Math.max(0, da.filter(Boolean).length - 1)];
       liste($("sMissionen"), missionText(def), da); [].forEach.call($("sSterne").children, function (e, i) { e.className = ""; void e.offsetWidth; var n = da.filter(Boolean).length; if (i < n) { e.className = "ja"; setTimeout(function () { S.spiel("stern", { n: i }); }, 200 + i * 280); } });
       $("sText").textContent = "Zeit " + uhr(st.t) + (P.zeit[id] && !tagLauf ? ", Bestzeit " + uhr(P.zeit[id]) : "") + "." + (tagLauf ? " Serie: " + P.tag.serie + (P.tag.serie === 1 ? " Tag." : " Tage.") : ende ? " Tausend Jahre standen Ember und Aqua Rücken an Rücken. Heute gehen sie zum ersten Mal hinaus ans Licht." : ""); $("sNeu").textContent = neuT.join(" · ");
-      $("bNaechstes").textContent = gast() ? "Warte auf den Gastgeber" : tagLauf || nr >= 24 ? "Zur Karte" : "Weiter zu " + D.level[nr + 1].id; $("bNaechstes").disabled = gast(); $("bNochmal").disabled = $("bSiegKarte").disabled = gast(); zeige("sieg");
+      $("bNaechstes").textContent = gast() ? "Warte auf den Gastgeber" : tagLauf || nr >= D.level.length - 1 ? "Zur Karte" : "Weiter zu " + D.level[nr + 1].id; $("bNaechstes").disabled = gast(); $("bNochmal").disabled = $("bSiegKarte").disabled = gast(); zeige("sieg");
     }, ruhig ? 500 : 2300);
   }
   function erfolge() { ERFOLGE.forEach(function (x) { if (!P.erfolg[x[0]] && x[3]()) { P.erfolg[x[0]] = 1; sichern(); if (modus === "spiel") melde("Erfolg: " + x[1], 3.5); } }); }
 
   /* ---------- Anzeige ---------- */
   function uhr(t) { t = Math.floor(t); return (t / 60 | 0) + ":" + ("0" + t % 60).slice(-2); }
-  var TUN = { vines: "Verbrennen", ice: "Schmelzen", crust: "Kühlen", mirror: "Drehen", lever: "Ziehen", timer: "Drücken", gong: "Schlagen", altar: "Entzünden", seed: "Giessen", wurf: "Werfen", five: "Abklatschen" }, letzt = "";
+  var TUN = { vines: "Verbrennen", ice: "Schmelzen", crust: "Kühlen", mirror: "Drehen", lever: "Ziehen", duo: "Ziehen", timer: "Drücken", gong: "Schlagen", altar: "Entzünden", seed: "Giessen", wurf: "Werfen", five: "Abklatschen" }, letzt = "";
   function anzeige(sofort) {
     var m = mission(def), z = m.k === "zeit" ? "bis " + uhr(m.v) : m.k === "heil" ? st.hits ? st.hits + " Treffer" : "ohne Treffer" : m.k === "schub" ? st.pushes + " von " + m.v + " Schüben" : st.acts + " von " + m.v + " Aktionen", weg = m.k === "zeit" ? st.t > m.v : m.k === "heil" ? st.hits > 0 : m.k === "schub" ? st.pushes > m.v : st.acts > m.v, a = K.target(L, st, ich()), s = [uhr(st.t), z, weg, st.got.length, a && a.t, a && a.no, aktiv, undo.length > 0].join("|");
     if (s !== letzt || sofort) { letzt = s; $("uhr").textContent = uhr(st.t); $("dritte").textContent = z; $("dritte").className = weg ? "weg" : ""; $("splitter").innerHTML = L.shards.map(function (_, i) { return i < st.got.length ? "<i>◆</i>" : "◆"; }).join(""); $("bTun").className = a ? a.no ? "nein" : "heiss" : ""; $("tunText").textContent = a ? a.t === "kessel" ? ich() ? "Füllen" : "Heizen" : TUN[a.t] : "Aktion"; document.body.classList.toggle("wasser-dran", ich() === 1); document.body.classList.toggle("feuer-dran", ich() === 0); $("bWechsel").textContent = "Wechsel zu " + (aktiv ? "Ember" : "Aqua"); $("bZurueck").disabled = false; }
@@ -149,6 +160,8 @@
   function blasen(dt) {
     if (modus === "spiel" && reden.length) { redeT -= dt; if (redeT <= 0) { var r = reden.shift(); $("blase" + (1 - r.i)).hidden = true; sage(r.i, r.t, 2.9); redeT = 2.3; } }
     [0, 1].forEach(function (i) { var b = $("blase" + i); if (b.hidden) return; b.dataset.t -= dt; if (b.dataset.t <= 0) { b.hidden = true; return; } var p = B.schirm(i, 2.35), w = b.offsetWidth, h = b.offsetHeight; if (!p.da) { b.style.visibility = "hidden"; return; } b.style.visibility = ""; b.style.transform = "translate(" + Math.max(8, Math.min(innerWidth - w - 8, p.x - w / 2)) + "px," + Math.max(70, p.y - h - 10) + "px)"; });
+    /* Namensschilder: beide Figuren sind immer benannt, die eigene trägt «Du» */
+    [0, 1].forEach(function (i) { var n = $("name" + i); if (modus !== "spiel" || !$("blase" + i).hidden) { n.hidden = true; return; } var p = B.schirm(i, 2.62); if (!p.da) { n.hidden = true; return; } n.hidden = false; n.textContent = (i ? "Aqua" : "Ember") + (i === ich() ? " · Du" : ""); n.style.transform = "translate(" + p.x + "px," + p.y + "px) translate(-50%,-100%)"; });
     if (mT > 0) { mT -= dt; if (mT <= 0) $("meldung").classList.remove("da"); }
     var o = B.schirm(1 - ich(), 1), pf = $("pfeil"); pf.hidden = o.da || modus !== "spiel"; if (!pf.hidden) { var dx = o.x - innerWidth / 2, dy = o.y - innerHeight / 2, q = Math.min((innerWidth / 2 - 34) / Math.abs(dx), (innerHeight / 2 - 130) / Math.abs(dy)); pf.style.transform = "translate(" + (innerWidth / 2 + dx * q - 13) + "px," + (innerHeight / 2 + dy * q - 18) + "px) rotate(" + Math.atan2(dy, dx) + "rad)"; }
     if (st.t > 14 && $("lZiel").style.opacity !== "0") $("lZiel").style.opacity = "0";
@@ -199,11 +212,11 @@
   knopf("bFort", fort); knopf("bNeu", function () { modus = "spiel"; zeige(null); neu(); }); knopf("bEnde", function () { trenne(); menue(); });
   knopf("bWeiter", function () { art = "solo"; brief(naechstes()); });
   knopf("bKarte", function () { karte(); zeige("karte"); }); knopf("bTag", function () { brief(0, tagDef()); }); knopf("bSchrank", function () { schrank(); zeige("schrank"); }); knopf("bOnline", function () { zeige("online"); });
-  knopf("bTon", function () { P.ton = !P.ton; S.an(P.ton); sichern(); start(); }); knopf("bLos", function () { if (art === "online" && rolle === "host" && !verbunden) { $("netzText").textContent = "Dein Partner ist noch nicht da."; zeige("online"); return; } los(briefDef); });
+  knopf("bTon", function () { P.ton = !P.ton; S.an(P.ton); sichern(); start(); }); knopf("bFluch", function () { P.fluch = !P.fluch; sichern(); start(); S.spiel(P.fluch ? "gong" : "klick"); }); knopf("bLos", function () { if (art === "online" && rolle === "host" && !verbunden) { $("netzText").textContent = "Dein Partner ist noch nicht da."; zeige("online"); return; } los(briefDef); });
   function schliesse() { if (!$("brief").hidden && !tagLauf) { karte(); zeige("karte"); } else { start(); zeige("start"); } }
   [].forEach.call(document.querySelectorAll(".zu"), function (b) { b.onclick = function () { S.spiel("klick"); schliesse(); }; });
-  knopf("bNaechstes", function () { if (tagLauf || nr >= 24) { menue(); karte(); zeige("karte"); } else { menueHinter(); brief(nr + 1); } }); knopf("bNochmal", function () { los(def); }); knopf("bSiegKarte", function () { menue(); karte(); zeige("karte"); });
-  function menueHinter() { modus = "menue"; document.body.className = "im-menue"; B.kamera.mode = "menue"; B.kamera.vers = innerWidth > 900 ? -4.4 : 0; S.musik("thema"); L = K.parse(D.menue); st = K.create(L); menueS = 0; menueT = 0; wege = [null, null]; B.lade(L, st, Math.min(5, ((nr + 1) / 5 | 0) + 1), true); }
+  knopf("bNaechstes", function () { if (tagLauf || nr >= D.level.length - 1) { menue(); karte(); zeige("karte"); } else { menueHinter(); brief(nr + 1); } }); knopf("bNochmal", function () { los(rohDef); }); knopf("bSiegKarte", function () { menue(); karte(); zeige("karte"); });
+  function menueHinter() { modus = "menue"; document.body.className = "im-menue"; B.kamera.mode = "menue"; B.kamera.vers = innerWidth > 900 ? -4.4 : 0; S.musik("thema"); L = K.parse(D.menue); st = K.create(L); menueS = 0; menueT = 0; wege = [null, null]; B.lade(L, st, Math.min(5, +D.level[nr + 1].id[0]), true); }
 
   /* ---------- Koop über das Netz: der Gastgeber rechnet, jeder bewegt seine Figur selbst ---------- */
   var sendT = 0, snapT = 0;
@@ -226,7 +239,7 @@
   function zahl(x) { return typeof x === "number" && isFinite(x); }
   function empfang(m) {
     if (rolle === "guest") {
-      if (m.k === "level" && m.d) { var d; if (m.d.tag) { d = tagDef(); tagLauf = d; } else { nr = Math.max(0, Math.min(24, m.d.n | 0)); d = D.level[nr]; tagLauf = null; } los(d, m.p); }
+      if (m.k === "level" && m.d) { var d; if (m.d.tag) { d = tagDef(); tagLauf = d; } else { nr = Math.max(0, Math.min(D.level.length - 1, m.d.n | 0)); d = D.level[nr]; tagLauf = null; } los(d, m.p); }
       else if (!st || modus === "menue") return;
       else if (m.k === "ev" || m.k === "snap") { var h = m.p.h[1], eig = st.h[1], nimm = h.tp !== eig.tp; var alt = st.h[0], ax = alt.x, ay = alt.y; K.unpack(L, st, m.p, nimm ? undefined : 1); if (!nimm) eig.cd = h.cd; if (!st.h[0].fly && Math.hypot(ax - st.h[0].x, ay - st.h[0].y) < 1.5) { st.h[0].zx = st.h[0].x; st.h[0].zy = st.h[0].y; st.h[0].x = ax; st.h[0].y = ay; } if (m.l) ereignisse(m.l); }
       else if (m.k === "ort" && zahl(m.x) && zahl(m.y) && !st.h[0].fly) { st.h[0].zx = m.x; st.h[0].zy = m.y; st.h[0].push = m.p; }
