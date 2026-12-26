@@ -94,7 +94,7 @@ function paintSelection(){
   const n=numPlayers();
   document.querySelectorAll('.slot').forEach((s,i)=>s.classList.toggle('active',i===selected));
   $('#players').innerHTML=cfg.tab===1?'':cfg.slots.slice(0,n).map((s,i)=>`<button ${dataAct('seat',i)} aria-pressed="${selected===i}" style="--tint:${seatColor(i)}" title="Kämpfer ${i+1} auswählen">${tag(i)}${!human(i)&&n>2&&tag(i)!=='BOSS'?' '+(i+1):''}</button>`).join('');
-  $('#pages').innerHTML=['Originale','Legenden','Japan'].map((v,i)=>'<button '+dataAct('page',i)+' aria-pressed="'+(page===i)+'">'+v+'</button>').join('');
+  $('#pages').innerHTML=['Originale','Legenden','Japan','Extra'].map((v,i)=>'<button '+dataAct('page',i)+' aria-pressed="'+(page===i)+'">'+v+'</button>').join('');
   $('#tiles').innerHTML=roster.slice(page*12,page*12+12).map(h=>{
     const ids=Array.from({length:n},(_,k)=>k).filter(k=>seat(k).hero===h.index);
     const i=ids.includes(selected)?selected:ids[0];
@@ -154,7 +154,7 @@ function buildLadder(){
   ladder=Array.from({length:5},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
   arc=0;applyStage();
 }
-const arcadeLevels=()=>prefs.hardArcade?[0,1,1,2,3]:[0,0,1,1,2];
+const arcadeLevels=()=>prefs.hardArcade?[0,1,2,3,4]:[0,0,1,1,2];
 function applyStage(){cfg.stage=[0,5,1,6,7][arc];cfg.slots[1]=cpu(ladder[arc],arcadeLevels()[arc])}
 // Rasterize the dry-brush VS emblem once, at 3× resolution.
 function inkLogo(){

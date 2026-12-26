@@ -17,7 +17,7 @@ const Career=(()=>{
     return '<div class="crBanner" style="--aura:'+h.color+'">'+avatar(h)+
       '<strong>Level '+number(level)+' · '+title+'</strong><bdi>'+escapeHTML(p.name)+'</bdi>'+
       '<span>'+fights(p.stats.played)+'</span>'+
-      (fav?'<b>Lieblingsheld · '+fav.name+'</b>':'')+'</div>'
+      (fav?'<b>Lieblingsheld · '+fav.name+'</b>':'')+'</div>'+Progress.bar(p.stats)
   }
   function score(s){
     const total=count(s.played),w=count(s.wins),l=count(s.losses),d=count(s.draws);

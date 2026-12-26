@@ -486,6 +486,19 @@ const View=(()=>{
     }
   }
   function markers(game,zoom=game.zoom,cx=game.cameraX,cy=game.cameraY){
+    // Bodenring in Sitzfarbe unter dem eigenen Kämpfer, in jedem Modus und
+    // auch dann sichtbar, wenn Effekte die Figur kurz überdecken.
+    const local=mySeat(game),me=local>=0?game.units[local]:null;
+    if(me&&me.hp){
+      ctx.save();
+      ctx.globalAlpha=.5+.22*Math.sin(game.t*5);
+      ctx.strokeStyle=me.seat.tint;ctx.lineWidth=3/zoom;
+      ctx.beginPath();ctx.ellipse(me.x,me.y+3,37,11,0,0,TAU);ctx.stroke();
+      ctx.globalAlpha=.16;
+      ctx.fillStyle=me.seat.tint;
+      ctx.beginPath();ctx.ellipse(me.x,me.y+3,37,11,0,0,TAU);ctx.fill();
+      ctx.restore()
+    }
     if(game.units.length===4)return fourMarkers(game,zoom,cx,cy);
     const used=[];
     for(const f of game.units)if(f.hp){

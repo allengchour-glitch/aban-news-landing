@@ -48,7 +48,11 @@ const Japan=(()=>{
     ['Yoru','#ae55ff','Seelensammler','flame',1,.98,10,
       ['Dämmerschritt','Springe in den Rücken des Gegners und greife mit einer Schattenklinge an.'],
       ['Geisterlicht','Ein violettes Irrlicht verfolgt dein Ziel und raubt Lebenskraft.'],
-      ['Nachtmahl','Sammle die Lebenskraft getroffener Gegner unter einem dunklen Mond.']]
+      ['Nachtmahl','Sammle die Lebenskraft getroffener Gegner unter einem dunklen Mond.']],
+    ['Rin','#a3e635','Kettenvirtuosin','blade',1.15,1.08,18,
+      ['Kettenpeitsche','Die Kette schießt nach vorn und trifft noch auf Distanz.'],
+      ['Kettenring','Ein schwerer Kettenring fliegt los und kehrt zu dir zurück.'],
+      ['Kettengewitter','Blitzketten springen achtmal von Gegner zu Gegner.']]
   ];
   for(const [name,color,title,icon,speed,power,reach,...list] of fighters){
     const id=name.toLowerCase(),index=roster.length;
@@ -248,6 +252,22 @@ const Japan=(()=>{
           game.area(f,f.x+f.dir*67,f.y-56,88,67,19,242,-354,{dir:f.dir,stun:.392});
         },{hover:true});break
       }
+      case 'rin':{
+        f.vx=d*430;f.inv=.12;
+        game.act(f,'punch',.44,.13,()=>{
+          const x=f.x+d*128,y=f.y-54;
+          line(game,f,f.x,f.y-54,x,y,13);
+          line(game,f,f.x,f.y-40,x,y+16,7);
+          slash(x,y,118);
+          game.area(f,x,y,104,64,13,388,-246,{dir:d});
+          game.later(.13,()=>{
+            if(!f.hp)return;
+            line(game,f,f.x,f.y-54,x,y,11);
+            slash(x,y,96);
+            game.area(f,x,y,104,64,13,300,-196,{dir:d});
+          });
+        });break
+      }
     }
   }
   function ranged(game,f,g){
@@ -304,6 +324,11 @@ const Japan=(()=>{
         case 'aoi':
           for(const s of [-1,1])shoot(game,f,'bolt',1180,0,17,10,{x:x-d*(1+s)*26,y:y+s*20,pierce:true,kx:435,ky:-176});
           break;
+        case 'rin':{
+          const edge=d>0?1280-x:x;
+          shoot(game,f,'ring',1120,0,36,13,{turn:clamp(edge/1120,.075,.58),pierce:true,kx:296,ky:-258});
+          break
+        }
         case 'yoru':shoot(game,f,'flame',690,0,35,16,{drain:true,home:1780,life:2.3});break;
       }
     })
@@ -501,6 +526,20 @@ const Japan=(()=>{
           const gain=Math.min(f.maxHP-f.hp,stolen,32);
           f.hp+=gain;
           if(gain)game.word(f,'+'+gain,'#65ff99');
+        });break
+      }
+      case 'rin':{
+        game.act(f,'cast',.8,2,null,{super:true,hover:true});
+        f.inv=.82;
+        let px=f.x,py=f.y-52,last=null;
+        pulse(8,.08,i=>{
+          const foes=enemies.filter(o=>o.hp&&o!==last);
+          if(!foes.length)return;
+          const o=foes.reduce((a,b)=>CombatMath.hypot(b.x-px,b.y-py)<CombatMath.hypot(a.x-px,a.y-py)?b:a);
+          line(game,f,px,py,o.x,o.y-52,15);
+          game.effect('slash',o.x,o.y-52,'#fff',.2,{size:96,dir:Math.sign(o.x-px)||d});
+          hit(o,i===7?18:10,220,-240,{dir:Math.sign(o.x-px)||d});
+          px=o.x;py=o.y-52;last=o;
         });break
       }
     }

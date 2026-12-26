@@ -37,7 +37,8 @@ const Nova=(()=>{
     kaede:['Purpurlaub','Schleudere Blätter in drei gekreuzten Bögen.','cross','Funkenwirbel','Eine Wolke aus Glut stößt Gegner zurück.','gust','leaf'],
     shiro:['Mondgezeiten','Bündele zwei Mondstrahlen über dem Ziel.','binary','Perlenbruch','Gebetsperlen schießen auseinander.','shard','prism'],
     aoi:['Himmelsbambus','Schwinge dich auf einen Halm und stürze mit der Klinge voran.','pole','Bambushagel','Feine Splitter jagen den Angreifer davon.','shard','leaf'],
-    yoru:['Seelenprisma','Lege ein Sogfeld aus violetten Lichtgittern.','grid','Seelenband','Reiße dein Ziel mit einer Schattenkette heran.','hook','soul']
+    yoru:['Seelenprisma','Lege ein Sogfeld aus violetten Lichtgittern.','grid','Seelenband','Reiße dein Ziel mit einer Schattenkette heran.','hook','soul'],
+    rin:['Kettenkarussell','Fünf Kettenglieder umkreisen dein Ziel und ziehen sich zu.','orbit','Ankerwurf','Reiße den Angreifer mit der Kette zu dir heran.','hook','leaf']
   };
   const list=hero=>{
     const [name,info,,reply,description]=book[hero.id];
