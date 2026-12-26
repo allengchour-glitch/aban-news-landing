@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 528,
-  "updatedAt": "2026-12-26T16:30:13Z",
+  "revision": 529,
+  "updatedAt": "2026-12-26T16:45:45Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -100887,6 +100887,193 @@
     },
     "LX1059": "UNFULFILLED. Keine Fulfillments. Versand unbestätigt.",
     "muse": "16.46 1XdBu2oXMu6Qwt8CaGDdqjGaQ8EvhqvK2 keine Google-Einreichung. Keine neuen Originale oder Rechte.",
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "script": "Cascade-Drehkarte-R519.html",
+      "sha256Html": "7acc15d55b212abb6d964c71284733cf374870041d0c1eb3fb4b455bb1aaf18d",
+      "status": "Originale A/B/C, Rechte und Abnahme fehlen. R518-Tonkopie nicht verwenden.",
+      "srt": "Cascade-Texte-R525.srt",
+      "srtSha256": "95ca70ce76fd257629fe14f91154beb9b75cf881fd8392126c56f6420d591c6d"
+    },
+    "adsChanges": false,
+    "workflowChanges": false
+  },
+  "addendum529": {
+    "run": "R529",
+    "manual": true,
+    "at": "2026-12-26T16:45:45Z",
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "checkedAt": "2026-12-26T16:37:09Z",
+      "orders": 0,
+      "hasNextPage": false,
+      "stop": false,
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "source": "R529",
+      "queriedThisCheck": true
+    },
+    "KAUFZIEL_20261220": {
+      "status": "ERREICHT",
+      "stop": true,
+      "reference": "addendum517",
+      "queried": false
+    },
+    "dailyRead": {
+      "date": "2026-12-26",
+      "zone": "Europe/Zurich",
+      "doneOrAttempted": [
+        "Metricool 19.–25.12. UNAUTHORIZED, keine Live-Kennzahlen",
+        "ADS-KAUFWEG Google und Meta",
+        "MERCHANT-CH 5797470070",
+        "GSC keine Property",
+        "Windsor TikTok Ads Free-Limit",
+        "Klaviyo UNAUTHORIZED vor Placed Order",
+        "CJ-EU DE 67801504711047 ohne Zugang",
+        "FOTOTASSE-CH",
+        "DNS 4/4",
+        "R524 WoopSocial Konten und Beiträge 19.–25.12. UTC Teilwerte"
+      ],
+      "noRepeat": true,
+      "source": "R519",
+      "delta": "R529 keine erneuten Tagesberichte."
+    },
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "schedule": "08/14/19 Europe/Zurich unverändert",
+      "newPosts": "WoopSocial only",
+      "readOnlyLegacy": "Metricool 6227837",
+      "verified": "active",
+      "source": "R529"
+    },
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/6ec8e212be062c1c7990b081fd278ef30d1314df/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L262",
+    "claudeReceipt": null,
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "VORLAUF": {
+      "source": "R529",
+      "project": "210007068004843520",
+      "connected": [
+        "FACEBOOK",
+        "INSTAGRAM",
+        "PINTEREST",
+        "THREADS",
+        "TIKTOK"
+      ],
+      "socialWrites": 0,
+      "states": [
+        {
+          "postId": "210388415013715968",
+          "channel": "210388415038881792",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "delivery": "NOT_STARTED"
+        },
+        {
+          "postId": "210388515735732224",
+          "channel": "210388515756703744",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "delivery": "NOT_STARTED"
+        },
+        {
+          "postId": "210388467115360256",
+          "channel": "210388467136331776",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "delivery": "NOT_STARTED"
+        },
+        {
+          "postId": "210388365420265472",
+          "channel": "210388365453819904",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "delivery": "NOT_STARTED"
+        }
+      ],
+      "youtube": "nicht verbunden"
+    },
+    "SEO_KAUFWEG": {
+      "id": "SEO-30",
+      "ref": "https://github.com/allengchour-glitch/aban-news-landing/blob/cb754a39cfc35653e487cf35042f30429f856fec/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L237",
+      "article": "1002368401793",
+      "url": "https://luxestyle.ch/blogs/ratgeber/geschenke-unter-30-franken-2026",
+      "directBefore": 2,
+      "directAfter": 3,
+      "under30": 3,
+      "live": [
+        "de",
+        "fr"
+      ],
+      "frNoIndex": true,
+      "frTranslated": 5,
+      "variantIds": [
+        "68480140771719",
+        "56104938733953",
+        "55777979629953"
+      ],
+      "deIndexNow": {
+        "urls": [
+          "https://luxestyle.ch/blogs/ratgeber/geschenke-unter-30-franken-2026"
+        ],
+        "date": "2026-12-26T17:25:31.102329+01:00",
+        "previous": "2026-11-23",
+        "state": "accepted",
+        "http": 200
+      },
+      "next": "CH 19.–25.12. vs 27.12.–02.01. ab 03.01.2027 im Tagesabruf prüfen.",
+      "source": "R528",
+      "sgTrinkenFR": {
+        "before": "Tassen & Becher",
+        "now": {
+          "Gourdes": "15422940447105",
+          "Tasses et mugs": "15422823465345"
+        },
+        "altFR": "78769229365639",
+        "readback": "17.45 Europe/Zurich",
+        "next": "Grössenfilter 591 ml DE/FR in sg-trinken fehlt, Direktwahl 55777979695489 bestätigt."
+      }
+    },
+    "editor": {
+      "product": "15422823465345",
+      "frInstructionsLive": true,
+      "themeId": "gid://shopify/OnlineStoreTheme/217034654087",
+      "themeName": "LuxeStyle – Hell mit Lampe 26.12.2026",
+      "live": true,
+      "confirmation": "Inhaber bestätigte das benannte Theme nach R528",
+      "version": "b570ebd00cfe418a282895afda397fc44a9a4603",
+      "files": [
+        "assets/lspod-designer-v6-6.4.0-lx1.js",
+        "blocks/buy-buttons.liquid"
+      ],
+      "md5Target": [
+        "3646b7f1d4ff67c484048877b33d629e",
+        "83e45ed3cff5825580ddbf8eb1b7da58"
+      ],
+      "publishedAt": "2026-12-26T16:37:54Z",
+      "verifiedMD5": [
+        "3646b7f1d4ff67c484048877b33d629e",
+        "83e45ed3cff5825580ddbf8eb1b7da58"
+      ],
+      "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/6ec8e212be062c1c7990b081fd278ef30d1314df/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L262",
+      "mobileVerified": "DE und FR, 325/444/591 ml, Vorschau FR je Grösse. Keine Bestellung."
+    },
+    "LX1059": "UNFULFILLED. Keine Fulfillments. Versand unbestätigt.",
+    "muse": "Postfach und Originale unverändert gegenüber R528. §B5 Kategorie geprüft.",
     "master": {
       "masterId": "luxe_cascade_creolen_20261122",
       "product": "15431606829441",
