@@ -5851,3 +5851,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | Drive, Produkt und Musik geprüft. WAV der Drehkarte mit R498 bytegenau wiederhergestellt. Vier Einblendungen und drei Schnittpaare lokal prüfbar gemacht. | Nur Drehkarte. Originale A/B/C, Rechte und Abnahme fehlen. Einstieg ab 72 h nach bestätigter Publikation messen. |
 
 [LUXESTYLE_R519_20261226_MORGEN]
+
+### 12.14 Uhr Zürich · R520 · Manuelle Folgeprüfung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261226 | Neuen Inhaberauftrag und lesende Muse-Prüfung in derselben Aufgabe gespeichert. Text, Aktivzustand und unveränderte Zeiten 08/14/19 Zürich zurückgelesen. Shop 94368563585, Domain, CHF und Zeitzone bestätigt. | Seit 11.51.30 bis 12.14.36 kein neuer Shopify-Auftrag, keine Folgeseite. Neue Wache offen, alte Wache abgeschlossen. |
+| Muse und Meta | [Muse](https://drive.google.com/open?id=1d1A3SYru9-7meNkmJsUni6cui4eg0iER) mit drei aktuellen Anzeigenversionen und sechs mobilen Vorschauen abgeglichen. | Facebook-Kaufknöpfe jetzt bei allen drei direkt zum Produkt. R519 zur Lampe dort überholt. Instagram-Ziel und Zuordnung der drei von Muse gemeldeten Änderungen offen. Pausenentwurf unverändert. Keine zweite Kostenmessung. |
+| ADS-KAUFWEG | Lampe, Wecker und Uhr in DE und FR mit 14 Formularzuständen geprüft. Wecker 67610349830535, CHF 51.90. Blase am Seitenanfang bei 390 × 844 gemessen. | Alle neun Prüfpunkte zeitweise verdeckt. Mit lokalem Diff neun frei, manuelle Hilfe sichtbar. 100 ergänzende Simulationen. Nur Vorschlag zur Freigabe, kein Eingriff ins Theme. |
+| SEO-KAUFWEG | Masse 18 × 11 × 15 cm aus Foto 5 des Weckers abgeglichen. DE-Absatz und elf FR-Werte entworfen. Versandabsatz im Liquid-Test wieder sichtbar gemacht. Mobil und gegen Negativfälle geprüft. Bandentwurf R519 gegen neue Vorlagen getestet. | [Übergabe mit Diff](https://github.com/allengchour-glitch/aban-news-landing/blob/719bd0885f5213878814d5fa1c93aea6b730c4ac/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L34) gespeichert und zurückgelesen. Marke offen, keine Live-Übernahme. Nach Neuanmeldung Identitäten, Quellen, Zielwerte und Digests erneut prüfen. |
+| VORLAUF und Cascade | Drei Metricool-Verbindungen, Plan 11.39 Uhr, historische UUIDs und Medien geprüft. Rechnerfilm mit 20 Shopbildern verglichen. Cascade-Medien und Drive-Eingang abgeglichen. | Neuanmeldung nötig. 94/96 interne Zeitfenster, 01./02.01. 21.15 und Threads offen. 12.15 Rechner rosa statt schwarz. 13.05 Nachtlicht und Ton ungeklärt. Keine eigene Publikation. Keine neuen Cascade-Originale belegt. |
+| Versand und Mail | #1059 mit Fortura und BFS sowie neue Hinweise auf doppelte Rückgewinnung geprüft. | Shopify UNFULFILLED, Versand und neue UID-Antwort nicht belegt. Klaviyo verlangt Anmeldung. Keine doppelte Zustellung belegt, kein Versand oder Flow-Eingriff. |
+
+[LUXESTYLE_R520_20261226_MANUELL]
