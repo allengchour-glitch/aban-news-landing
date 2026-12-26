@@ -5884,3 +5884,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Muse und Kauf | Zwei Muse-Berichte und privaten Cascade-Eingang geprüft. Enge Shopify-Abfrage ab 11.51.30 Uhr sowie Versand- und Maileingang kontrolliert. | Bis 12.53.04 kein neuer Auftrag, keine Folgeseite. KAUFZIEL_20261226 offen. Kein neues Cascade-Material oder Versandbeleg zu #1059. [Übergabe](https://github.com/allengchour-glitch/aban-news-landing/blob/af37e75be3d69999048ef4da90bb4ac30e8831fd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L122) gespeichert und gelesen. |
 
 [LUXESTYLE_R522_20261226_WOOP]
+
+### 13.58 Uhr Zürich · R523 · Manuelle Fortsetzung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shopify | Am Widerstandsband sieben Bilder geprüft, 17 fehlende FR-Felder ergänzt und im Admin sowie öffentlich geprüft. | Alle vier Farben zu CHF 26.90. DE/FR mobil je fünf Zustände mit richtigem Foto und Formular. Gewicht ungeklärt. [Nachweis](https://github.com/allengchour-glitch/aban-news-landing/blob/87e0df08c2006ee1b1300506710f4cd7b00ad47d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L139). |
+| Muse und WoopSocial | Armband v2 und die Anzeigenhypothese geprüft. Projekt und fünf Konten, Kalender und Altplan abgeglichen. | Bei 5 s schlechter Kontrast. Nur Foto-Zooms. Ursache der Klickdifferenz offen. Kein neuer Post. Alte Termine wegen UNAUTHORIZED unbekannt. 20.05 TikTok 485711407 vor Freigabe klären. |
+| Kauf und Versand | Shopify chronologisch seit 11.51.30 Uhr und #1059 samt Mailstand gelesen. | Bis 13.50.58 Uhr keine neue Bestellung. KAUFZIEL_20261226 offen. Versandbeleg fehlt. Keine Tagesberichte wiederholt. |
+
+[LUXESTYLE_R523_20261226_MANUELL]
