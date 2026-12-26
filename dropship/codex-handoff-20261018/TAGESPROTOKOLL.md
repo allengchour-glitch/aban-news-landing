@@ -5929,3 +5929,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufwache | Shopify, Gmail, Muse- und Materialeingang sowie aktive Automation geprüft. | Bis 16.11.38 Uhr kein neuer Auftrag seit 11.51.30. #1059 ohne Versandbeleg. Kein neuer BFS-Bescheid. Nächster regulärer Lauf um 19 Uhr. |
 
 [LUXESTYLE_R526_20261226_MANUELL]
+
+### 16.24 Uhr Zürich · R527 · Manueller Arbeitsauftrag
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Bio-Auswahl | Smartphone-Ladestation FR übersetzt und mobil USB und Adapter in DE/FR hin und zurück geprüft. | 13 Angaben live. Kartenposition 3, je 36 Produkte in gleicher Reihenfolge. Foto, Preis und Formular-ID passend. |
+| Geschenke | 10 französische Bildtexte am Uhrenladegerät, 5 am Kartenetui und 15 an der Tasse ergänzt. Bestehende Felder geschont. | Shopify und öffentliche Galerien geprüft. Insgesamt 43 FR-Ergänzungen auf vier Produktseiten inkl. Bio-Auswahl. |
+| SEO-30 | [Artikel und Produktbelege](https://github.com/allengchour-glitch/aban-news-landing/blob/e5b679f77aeeb27a37a36235764aad0c95312e2a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L222) für drei Varianten unter CHF 30 geprüft. DE/FR-Entwurf mobil getestet. | Öffentlich weiter zwei direkte Produktziele, davon eines laut Artikel unter der Grenze. Ratgeber und Titelbild zur Freigabe offen. FR-Editor zeigt DE-Bedienung. Kein Theme-Eingriff. |
+
+[LUXESTYLE_R527_20261226_MANUELL]
