@@ -1,0 +1,4 @@
+// Galerie und Variantenbilder ausgewaehlter Artikel laden: node gross.mjs <ordner> handle...
+import {g} from './g.mjs';import {writeFileSync,mkdirSync} from 'fs';const [Z,...H]=process.argv.slice(2);mkdirSync(Z,{recursive:true});const L=[];
+await Promise.all(H.map(async h=>{const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id title status descriptionHtml media(first:12){nodes{... on MediaImage{id image{url}}}} variants(first:100){nodes{id title price image{url} selectedOptions{name value}}}}}',{h});const s=new Set();const V=[];for(const v of p.variants.nodes){const f=v.selectedOptions[0].value;if(s.has(f))continue;s.add(f);V.push([f,v.image?.url,v.price])}L.push({h,t:p.title,st:p.status,V,M:p.media.nodes.map(m=>m.image?.url).filter(Boolean),d:p.descriptionHtml})}));
+writeFileSync(Z+'/liste.json',JSON.stringify(L,null,1));for(const l of L)console.log(l.h,'|',l.t,'|',l.st,'|',l.V.map(v=>v[0]+' '+v[2]).join(' ; ').slice(0,300));
