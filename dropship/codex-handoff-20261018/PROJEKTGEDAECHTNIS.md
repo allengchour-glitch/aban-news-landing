@@ -1,3 +1,15 @@
+# R519 · 26.12.2026 · Morgen
+
+[Übergabe mit Werbeprüfung, Terminen, UUIDs und Aufgaben](https://github.com/allengchour-glitch/aban-news-landing/blob/b7272ddf84a8a42fcabe948eda96237570ff2da7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md) gespeichert und zurückgelesen. Kenntnisnahme offen. Kaufwache seit R517 beendet lassen. LX1059 unversendet gemäss Shopify, physischer Versand offen. Die Nachfrage vom 24.12. stammt nicht aus diesem Lauf. Fortura-Anmeldungen 05.12 und 07.37 Uhr Zürich prüfen, falls unbekannt. Keine neue BFS-Antwort belegt.
+
+**ADS-KAUFWEG** · Nur der Hypd-Entwurf ns75881g379v79m6jv3ym2rmcd8mvmkj wartet auf ein ausdrückliches Ja. Autopilot 120255225207170202 ACTIVE → PAUSED. Validiert ohne Warnungen, kein Live-Eingriff. Bis 27.12. 08.20.52 Zürich. Frühere Ausnahme auf 120255182798900202 nicht übertragen. Keine Doppelanlage. In den beiden mobilen Meta-Vorschauen der Wasserwellen-Lampe öffnet der Kaufknopf Messenger. Optisch passend ist 55889781162369 zu CHF 21.90, aber rueckhol-0907. Kein Zielwechsel.
+
+**VORLAUF** · Nach Neuanmeldung zuerst alle sechs Identitäten und die konkret gemeldeten UUIDs erneut kontrollieren. 26.12. TikTok 08.05, YouTube 10.05, TikTok 13.05 und neue ID 485711407 um 20.05 beachten. Fehler 472112705 und 474353641 am Original prüfen. Kein Ersatz. Siehe Kalender-Abgleich.tsv in /workspace/luxestyle-review/r519. Kein Publikationsregister. Alle Tagesabrufe vom 26.12. durchgeführt oder versucht. Ohne neuen Befund keine zweite Messung.
+
+**SEO-KAUFWEG** · R517-Kinderuhr-Ersatz zurückstellen. DE und FR heute 180 g, alte Grundlage geändert. Bei der Bürste Quelle ebenfalls neu prüfen. Für 15524698358145 liegen lokal Band-Vorschlag.diff und band-test.cjs vor. Die FR-Ausgabe im Shop und der FR-Shopping-Titel zur Variante 67801504711047 sind deutsch. CHF 26.90. Gewicht nur Übersetzung des DE-Textes, tatsächliches Gewicht offen. Keine Übernahme ohne neuen Abgleich von Quelle, Markenidentität, Medien, Preisen, Digests und Zielwerten. Eierkocher FR in Shopping geändert, Vergleich ab 30.12. Fototasse lx1 mit freigegebenem Quellstand vergleichen.
+
+**Cascade** · R519 ersetzt die Drehkarte R518, deren eingebetteter Ton um zwei Bytes von R498 abwich. Prüfsummen siehe Arbeitsstand. Keine Änderung des Einstiegs aus R516. A/B/C und Rechte fehlen. Nur Suno A R498. Keine MP4 oder Publikation.
+
 # R518 · 22.12.2026 · Abend
 
 [Übergabe mit UUIDs, Shopify-Nachweisen und Wächtertests](https://github.com/allengchour-glitch/aban-news-landing/blob/865d5630decb7fedbb6dc32de8049eb78d0a530d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md) gespeichert und zurückgelesen. Kenntnisnahme offen. KAUFZIEL_20261220 seit R517 beendet. Nur LX1059 weiter auf Versandbeleg prüfen. Keine neue UID-Antwort gefunden. Die gemeldete Fortura-Anmeldung passt zum Netz des früheren Abgleichs, Zuordnung offen.
