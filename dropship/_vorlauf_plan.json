@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (06:40 UTC)",
-   "letzter_versuch": "2026-12-26T06:40:14Z",
+   "grund": "Vorrat leer (08:13 UTC)",
+   "letzter_versuch": "2026-12-26T08:13:24Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-26T06:40:14Z",
+   "reserviert_um": "2026-12-26T08:13:24Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 2
@@ -3308,7 +3308,7 @@
   "reel_igfb-20261230T1115": {
    "basis_utc": "2026-12-30T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "Ersatz adoptiert [479573079, 479573085]→[486460637, 486460671]",
    "handle": "holographische-planner-sticker-14-stuck-615600",
    "handles": [
     "holographische-planner-sticker-14-stuck",
@@ -3317,8 +3317,8 @@
    ],
    "letzter_versuch": "2026-12-22T00:22:12Z",
    "mc_ids": [
-    479573079,
-    479573085
+    486460637,
+    486460671
    ],
    "reserviert_um": "2026-12-22T00:22:12Z",
    "status": "geplant",
@@ -4944,7 +4944,7 @@
   "tiktok-20261230T1905": {
    "basis_utc": "2026-12-30T19:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "Ersatz adoptiert [479656155]→[486460594]",
    "handle": "smart-led-schranklicht-mit-uhr-und-sensor-254144",
    "handles": [
     "pid:15450836664705",
@@ -4953,7 +4953,7 @@
    ],
    "letzter_versuch": "2026-12-22T01:54:06Z",
    "mc_ids": [
-    479656155
+    486460594
    ],
    "reserviert_um": "2026-12-22T01:54:06Z",
    "status": "geplant",
@@ -6197,6 +6197,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-26T06:41:24Z",
+ "stand": "2026-12-26T08:13:34Z",
  "version": 1
 }
