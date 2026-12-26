@@ -60,6 +60,7 @@ export function route(level) {
   return a;
 }
 export function eventX(e, time) {
+  if (e.flank) return e.x + e.flank * clamp((e.t - time - 2) / 1.6, 0, 1) ** 2;
   return e.x + (e.moving ? Math.sin(time * 1.4 + e.phase) * 1.6 : 0);
 }
 const pilot = (i, setup) => ({
@@ -82,7 +83,9 @@ export function createState(level = 0, setups = [], options = {}) {
   return {
     version: VERSION,
     runId: options.runId || globalThis.crypto.randomUUID(),
-    mode: options.mode === "shoot" ? "shoot" : "classic",
+    mode: ["shoot", "assault"].includes(options.mode)
+      ? options.mode
+      : "classic",
     training: options.training === true,
     collected: [],
     destroyed: [],
@@ -166,7 +169,11 @@ export function hit(s, i) {
 export const duration = (s) =>
   s.mode === "shoot" ? 60 : LEVELS[s.level].duration;
 export const eventsFor = (s) =>
-  s.mode === "shoot" ? combatRoute : routeCache[s.level];
+  s.mode === "shoot"
+    ? combatRoute
+    : s.mode === "assault"
+      ? assaults[s.level]
+      : routeCache[s.level];
 export const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export function movePilot(p, v, dt) {
   const speed = ROLES[p.role].speed + (p.mod === "vector" ? 2 : 0);
@@ -206,7 +213,7 @@ function combo(s) {
 export function fire(s, i) {
   const p = s.players[i];
   if (
-    s.mode !== "shoot" ||
+    s.mode === "classic" ||
     s.phase !== "playing" ||
     p.hp <= 0 ||
     p.overheated ||
@@ -215,40 +222,79 @@ export function fire(s, i) {
   )
     return false;
   s.shots.push({ id: ++s.shotSerial, owner: i, x: p.x, y: p.y, z: 0 });
-  p.shotCooldown = Math.max(0, p.shotCooldown + 0.22);
-  p.heat = Math.min(1, p.heat + 0.24);
+  p.shotCooldown = Math.max(
+    0,
+    p.shotCooldown + (s.mode === "assault" ? 0.145 : 0.22),
+  );
+  p.heat = Math.min(1, p.heat + (s.mode === "assault" ? 0 : 0.24));
   if (p.heat >= 1) p.overheated = true;
   return true;
 }
+export function locked(p, e, eta) {
+  return (
+    p.hp > 0 &&
+    eta > 0 &&
+    eta <= (e.boss ? 3 : 1.65) &&
+    distance(p, e) < (e.boss ? 2.65 : 1.8)
+  );
+}
+function strike(s, e, z, ram = false) {
+  const hp = e.hp || 2;
+  const damage = ram ? hp : s.mode === "assault" && s.overdrive > 0 ? 2 : 1;
+  s.droneHits[e.id] = Math.min(hp, (s.droneHits[e.id] || 0) + damage);
+  const killed = s.droneHits[e.id] === hp;
+  const points = killed ? (e.boss ? 1500 : ram ? 400 : 250) : 0;
+  if (killed) {
+    s.destroyed.push(e.id);
+    s.kills++;
+    combo(s);
+    s.score += points;
+    charge(s, e.boss ? 30 : 8);
+    s.notice =
+      (e.boss ? "KREUZER" : ram ? "RAMMSTOSS" : "DROHNE") +
+      " +" +
+      points +
+      " · KETTE ×" +
+      s.combo;
+  }
+  feedback(s, killed ? "destroy" : "hit", e.x, e.y, points, z);
+}
 function combat(s, inputs, dt, old) {
+  const targets = eventsFor(s).filter(
+    (e) =>
+      e.type === "drone" &&
+      e.t > old &&
+      (s.mode === "shoot" || e.t < s.t + 3.1) &&
+      !s.destroyed.includes(e.id),
+  );
   for (let i = 0; i < 2; i++) {
     const p = s.players[i];
     p.shotCooldown = Math.max(-dt, p.shotCooldown - dt);
     p.heat = Math.max(0, p.heat - dt * 0.25);
     if (p.heat <= 0.3) p.overheated = false;
-    if (inputs[i]?.fire) fire(s, i);
+    if (
+      s.mode === "assault"
+        ? targets.some((e) => locked(p, e, e.t - s.t))
+        : inputs[i]?.fire
+    )
+      fire(s, i);
   }
   // Swept-Z-Prüfung: auch ein langsamer Frame überspringt kein Ziel.
   s.shots = s.shots.filter((shot) => {
     const before = shot.z;
     shot.z -= dt * 100;
-    for (const e of combatRoute) {
+    for (const e of targets) {
       if (e.type !== "drone" || s.destroyed.includes(e.id) || e.t <= old)
         continue;
       const z = -(e.t - s.t) * 22,
         oldZ = -(e.t - old) * 22;
-      if (before >= oldZ && shot.z <= z && distance(shot, e) < 1.8) {
-        s.droneHits[e.id] = (s.droneHits[e.id] || 0) + 1;
-        const killed = s.droneHits[e.id] >= 2;
-        if (killed) {
-          s.destroyed.push(e.id);
-          s.kills++;
-          combo(s);
-          s.score += 250;
-          charge(s, 8);
-          s.notice = "DROHNE +250 · KETTE ×" + s.combo;
-        }
-        feedback(s, killed ? "destroy" : "hit", e.x, e.y, killed ? 250 : 0, z);
+      if (
+        before >= oldZ &&
+        shot.z <= z &&
+        distance(shot, e) < (e.boss ? 2.65 : 1.8) &&
+        (s.mode === "shoot" || e.t - s.t <= (e.boss ? 3 : 2))
+      ) {
+        strike(s, e, z);
         return false;
       }
     }
@@ -302,7 +348,7 @@ export function step(s, inputs, dt) {
     s.phase = "failed";
     return;
   }
-  if (s.mode === "shoot") combat(s, inputs, dt, old);
+  if (s.mode !== "classic") combat(s, inputs, dt, old);
   for (const e of eventsFor(s)) {
     if (e.t <= old || e.t > s.t || s.events.includes(e.id)) continue;
     s.events.push(e.id);
@@ -357,9 +403,22 @@ export function step(s, inputs, dt) {
         feedback(s, e.bonus ? "bonus" : "ring", x, y, s.score - before);
       }
     } else if (!s.destroyed.includes(e.id)) {
+      if (
+        s.mode === "assault" &&
+        e.type === "drone" &&
+        s.players.some((p) => p.hp > 0 && p.dash > 0 && distance(p, e) < 3.5)
+      ) {
+        strike(s, e, 0, true);
+        continue;
+      }
       for (let i = 0; i < 2; i++) {
         const p = s.players[i];
-        if (Math.hypot((p.x - x) / 2.8, (p.y - y) / 2.1) < 1) hit(s, i);
+        if (
+          e.type === "beam"
+            ? Math.abs(p.x - x) < 1.85
+            : Math.hypot((p.x - x) / 2.8, (p.y - y) / 2.1) < 1
+        )
+          hit(s, i);
       }
     }
   }
@@ -387,6 +446,55 @@ export function step(s, inputs, dt) {
   }
 }
 export const routeCache = LEVELS.map((_, i) => route(i));
+// Each wave approaches from the flanks and settles before weapons lock.
+const assaults = routeCache.map((route, level) => {
+  const events = [...route];
+  const end = LEVELS[level].duration;
+  function spawn(t, x, y, boss = false) {
+    events.push({
+      id: events.length,
+      type: "drone",
+      t,
+      x,
+      y,
+      boss,
+      hp: boss ? 9 + level * 2 : 3,
+      flank: boss ? 0 : Math.sign(x || 1) * 14,
+    });
+  }
+  spawn(2.55, -3.2, 0);
+  spawn(2.85, 3.2, 0);
+  const pattern = [
+    [-7, 0],
+    [0, 2],
+    [6, -1.8],
+    [-4, 1.7],
+    [4, 0],
+    [0, -2],
+  ];
+  for (let i = 0, t = 5.8; t < end - 6; t += 2.85 - level * 0.22, i++) {
+    if (route.some((e) => Math.abs(e.t - t) < 0.72 && e.type === "duet"))
+      continue;
+    const [x, y] = pattern[(i + level) % pattern.length];
+    const boss = i % 8 === 6;
+    spawn(t, boss ? 0 : x, boss ? 0 : y, boss);
+    if (!boss && i % 3 === 2) spawn(t + 0.35, -x || -6, -y);
+  }
+  // Plasma fences leave at least one clear exit on either side.
+  for (let t = 7.3, n = 0; t < end - 5; t += 9.5 - level, n++) {
+    if (
+      events.some(
+        (e) => Math.abs(t - e.t) < 1.1 && (e.type === "duet" || e.boss),
+      )
+    )
+      continue;
+    for (const x of n % 2 ? [-7, 0, 7] : [-3.2, 3.2]) {
+      events.push({ id: events.length, t, type: "beam", x, y: 0 });
+    }
+  }
+  spawn(end - 1.6, 0, 0, true);
+  return events.sort((a, b) => a.t - b.t);
+});
 export const combatRoute = Array.from({ length: 25 }, (_, id) => ({
   id,
   t: 5 + id * 2.1,
@@ -414,13 +522,18 @@ export function validSnapshot(s) {
     typeof s.runId === "string" &&
     s.runId.length > 0 &&
     s.runId.length <= 100 &&
-    ["classic", "shoot"].includes(s.mode) &&
+    ["classic", "shoot", "assault"].includes(s.mode) &&
     typeof s.training === "boolean" &&
     ["events", "collected", "destroyed"].every(
       (k) =>
         Array.isArray(s[k]) &&
-        s[k].length <= 60 &&
-        s[k].every((id) => Number.isInteger(id) && id >= 0 && id < 60),
+        s[k].length <= (s.mode === "assault" ? 128 : 60) &&
+        s[k].every(
+          (id) =>
+            Number.isInteger(id) &&
+            id >= 0 &&
+            id < (s.mode === "assault" ? 128 : 60),
+        ),
     ) &&
     Array.isArray(s.shots) &&
     s.shots.length <= MAX_SHOTS &&

@@ -15,7 +15,7 @@
     />
     <link rel="canonical" href="https://abannews.com/neon-flug" />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=b36d121d10d4" />
+    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=6695128aa7e9" />
     <style>
       @media(max-width:600px){
         .menu-screen .hero-copy h1{font-size:min(20vw,92px)}
@@ -66,11 +66,10 @@
         </p>
         <h1>AETHER<br /><span>RUN.</span></h1>
         <p class="hero-description">
-          Allein ein Flug.<br />Zusammen eine Reise.
+          Jäger im Anflug.<br />Haltet die Formation.
         </p>
         <p class="hero-detail">
-          Zwei Gleiter. Drei Leuchtfeuer. Und jemand,<br />der dich auffängt,
-          wenn es darauf ankommt.
+          Nimm die Drohnen ins Visier, weiche den Laserbarrieren aus und ramme die Kreuzer mit deinem Dash.
         </p>
         <div id="levelPicker" class="campaign-select" hidden>
           <label for="startChapter">EURE FLUGROUTE</label
@@ -83,6 +82,7 @@
         <label class="mode-picker"
           >DEIN FLUG
           <select id="flightMode">
+            <option value="assault">Angriffsflug · 3 Kapitel</option>
             <option value="classic">Klassische Kampagne · 3 Kapitel</option>
             <option value="shoot">Neon-Schießen · 60 Sekunden</option>
           </select>
@@ -287,13 +287,14 @@
         <span id="resonanceHint">RESONANZ</span> <strong id="resonanceValue"></strong>
         <div id="heatValue" hidden></div>
       </div>
-      <div id="notice" role="status"></div>
+      <div id="beamWarning" hidden>LASER · AUSWEICHEN ODER DASH</div>
+        <div id="notice" role="status"></div>
       <div id="touchStick" aria-hidden="true" hidden><i></i></div>
       <div id="rescueNotice" hidden role="status"></div>
       <div class="thrusters">
         <span id="controlHint"
           >WASD / PFEILE &nbsp; LENKEN <span class="key">SPACE</span> DASH
-          <span class="key">E</span> RETTEN · F FEUER</span
+          <span class="key">E</span> RETTEN <span id="fireHint">· F FEUER</span></span
         >
         <div class="flight-actions">
           <button type="button" id="fireBtn" class="rescue-button" hidden>
@@ -503,6 +504,6 @@
 <script src="/js/mp.js?v=duo6"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/koop-wechsel.js?v=5"></script>
-    <script type="module" src="/js/neon-flug/flight.mjs?v=195293fdda64"></script>
+    <script type="module" src="/js/neon-flug/flight.mjs?v=8ed52ebe45d5"></script>
   </body>
 </html>

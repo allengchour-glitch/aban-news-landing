@@ -27,14 +27,23 @@ export class FlightAudio extends window.ArcadeMixer {
   effect(kind) {
     if (!this.enabled || !this.ctx) return;
     const n = this.note.bind(this);
-    if (kind === "ring") {
+    if(kind==="warning"){
+      n(560,880,.13,.14,"sine");
+      n(560,880,.13,.14,"sine",.19);
+    } else if (kind === "ring") {
       for (const [i,f] of [880,1320,1760].entries()) n(f,f,.38,.21/(i+1),"sine",.054*i);
     } else if (kind === "hit" || kind === "kill") {
+      if(kind==="kill"){
+        n(145,34,.58,.68,"sine");
+        n(2000,130,.44,.38,"noise",.09);
+        n(850,78,.38,.27,"noise",.17);
+      }
       n(210,38,.4,.58,"triangle");
       n(3200,130,.52,.79,"noise");
       n(650,80,.28,.3,"noise",.08);
     } else if (kind === "shoot") {
-      n(1320,135,.145,.17,"triangle");
+      n(880,105,.145,.135,"triangle");
+      n(210,64,.105,.22,"sine");
       n(5400,720,.105,.28,"noise");
     } else if (kind === "dash" || kind === "launch") {
       n(140,4900,.68,.85,"noise");

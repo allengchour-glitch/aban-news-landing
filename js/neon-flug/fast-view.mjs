@@ -1,6 +1,7 @@
+import { enemy, rush, shockwaves, barrier } from "./intercept.mjs?v=6abdd205083f";
 import { FlightMotion, EFFECT_LIMIT, cameraOffset } from "./motion.mjs";
 import { Orbit, interceptor, mine } from "./orbit.mjs?v=94b7801d50a4";
-import { eventsFor, duration, eventX, clamp, LANE_WIDTH } from "./core.mjs";
+import { eventsFor, duration, eventX, clamp, LANE_WIDTH } from "./core.mjs?v=52234ce1467d";
 
 // Perspektivischer Canvas-Renderer: vorberechnete Motive statt teurer Echtzeit-Shader.
 function canvas(w, h) {
@@ -138,7 +139,10 @@ export class FastFlightView {
       Math.min(1, dt * 4);
     this.orbit.draw(this, travel);
     if (playing) {
-      for (const e of eventsFor(s)) {
+      if (s.mode === "assault") rush(this, s);
+      const route = eventsFor(s);
+      for (let idx = route.length - 1; idx >= 0; idx--) {
+        const e = route[idx];
         const z = -(e.t - t) * 22;
         if (
           z > 8 ||
@@ -147,27 +151,14 @@ export class FastFlightView {
           s.destroyed.includes(e.id)
         )
           continue;
-        if (e.type === "duet") {
+        if (e.type === "beam") barrier(this, e, z);
+        else if (e.type === "duet") {
           this.ring(-LANE_WIDTH, z, "#9aeee0", e.y);
           this.ring(LANE_WIDTH, z, "#ffb77e", e.y);
         } else if (e.type === "ring")
           this.ring(eventX(e, t), z, e.bonus ? "#ffd786" : "#b8f2dd", e.y);
         else if (e.type === "drone") {
-          const p = this.project(e.x, 0.7 + e.y, z);
-          if (!p) continue;
-          g.fillStyle = s.droneHits[e.id] ? "#ffcc8a" : "#ea777c";
-          g.strokeStyle = "#ffddb8";
-          g.lineWidth = Math.max(1, p.k * 0.08);
-          g.beginPath();
-          g.moveTo(p.x - 1.5 * p.k, p.y);
-          g.lineTo(p.x, p.y - p.k);
-          g.lineTo(p.x + 1.5 * p.k, p.y);
-          g.lineTo(p.x, p.y + p.k);
-          g.closePath();
-          g.fill();
-          g.stroke();
-          g.fillStyle = "#203242";
-          g.fillRect(p.x - 0.4 * p.k, p.y - 0.2 * p.k, 0.8 * p.k, 0.4 * p.k);
+          enemy(this, s, e, z, s.players[local]);
         } else {
           const x = eventX(e, t),
             a = this.project(x - 1.35, e.y + 0.7 - 1.7, z),
@@ -223,16 +214,29 @@ export class FastFlightView {
       g.globalAlpha = 1;
     }
     // Projektile und Trails benutzen dieselbe Weltachse wie Ringe und Kollisionen.
+    if (playing) shockwaves(this, s);
     for (const shot of s?.shots || []) {
       const a = this.project(shot.x, 0.7 + shot.y, shot.z),
-        b = this.project(shot.x, 0.7 + shot.y, shot.z + 4);
+        b = this.project(shot.x, 0.7 + shot.y, Math.min(0, shot.z + 8));
       if (!a || !b) continue;
-      g.strokeStyle = shot.owner ? "#ffd194" : "#9cffee";
-      g.lineWidth = Math.max(2, a.k * 0.1);
-      g.beginPath();
-      g.moveTo(a.x, a.y);
-      g.lineTo(b.x, b.y);
-      g.stroke();
+      g.save();
+      g.lineCap = "round";
+      for (const sign of [-1, 1]) {
+        g.beginPath();
+        g.moveTo(a.x + sign * a.k * 0.58, a.y);
+        g.lineTo(b.x + sign * b.k * 0.58, b.y);
+        g.strokeStyle = shot.owner ? "#ff882d" : "#24ffed";
+        g.globalAlpha = 0.32;
+        g.lineWidth = 7;
+        g.stroke();
+        g.globalAlpha = 1;
+        g.lineWidth = 3.5;
+        g.stroke();
+        g.strokeStyle = "#fff";
+        g.lineWidth = 1.5;
+        g.stroke();
+      }
+      g.restore();
     }
     if (!this.reduced && playing)
       this.motion.trails.forEach((trail, i) => {
@@ -287,7 +291,7 @@ export class FastFlightView {
       const p = s?.players[i],
         pos = points[i];
       if (!pos) continue;
-      const size = pos.k * 4.8,
+      const size = pos.k * (this.w < this.h ? 5.65 : 4.8),
         boost = p?.dash > 0 || s?.overdrive > 0;
       g.save();
       g.translate(pos.x, pos.y);

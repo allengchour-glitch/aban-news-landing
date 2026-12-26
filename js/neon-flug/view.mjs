@@ -4,7 +4,7 @@ import {
   TRAIL_LIMIT,
   cameraOffset,
 } from "./motion.mjs";
-import { AdaptiveScale } from "./timing.mjs";
+import { AdaptiveScale } from "./timing.mjs?v=e9babc73b0aa";
 import {
   LEVELS,
   eventsFor,
@@ -13,7 +13,7 @@ import {
   clamp,
   LANE_WIDTH,
   MAX_SHOTS,
-} from "./core.mjs";
+} from "./core.mjs?v=52234ce1467d";
 const T = window.THREE;
 function mesh(g, m, x = 0, y = 0, z = 0) {
   const a = new T.Mesh(g, m);
@@ -679,7 +679,33 @@ export class FlightView {
         const hull = mesh(new T.OctahedronGeometry(1.5, 0), this.warnMat);
         hull.scale.y = 0.65;
         g.add(hull);
-        g.add(mesh(new T.BoxGeometry(3.4, 0.15, 0.3), this.hazardMat));
+        for (const side of [-1, 1]) {
+          const wing = mesh(
+            new T.BoxGeometry(2.2, 0.45, 0.9),
+            this.hazardMat,
+            side * 1.3,
+            0.28,
+            0,
+          );
+          wing.rotation.z = side * 0.42;
+          g.add(wing);
+          g.add(
+            mesh(
+              new T.BoxGeometry(0.24, 1.3, 0.5),
+              this.warnMat,
+              side * 2,
+              0.6,
+              0,
+            ),
+          );
+        }
+        if (e.boss) g.scale.setScalar(1.85);
+      } else if (e.type === "beam") {
+        g.add(mesh(new T.BoxGeometry(0.6, 10, 0.6), this.warnMat));
+        for (const y of [-5, 5])
+          g.add(
+            mesh(new T.BoxGeometry(3.5, 0.7, 0.8), this.hazardMat, 0, y, 0),
+          );
       } else {
         g.add(
           mesh(
@@ -796,7 +822,7 @@ export class FlightView {
       g.visible =
         playing &&
         z < 8 &&
-        z > -330 &&
+        z > (e.type === "drone" ? -99 : e.type === "beam" ? -68 : -330) &&
         !s.collected.includes(e.id) &&
         !s.destroyed.includes(e.id);
       g.position.set(e.type === "duet" ? 0 : eventX(e, tm), 0.7 + e.y, z);
