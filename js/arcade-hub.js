@@ -356,7 +356,8 @@
       k.disabled = true;
       try { await O.sende(q.id, "gruss"); k.textContent = "Gewinkt"; } catch { k.disabled = false; k.textContent = "Nochmals winken"; }
     }), knopf(q.name + " stumm schalten", () => { O.stumm(q); zu(); }, "leise"));
-    blatt(kopf, el("h3", "", "Was spielt ihr?"), g, fehler, st);
+    const chat = knopf("Chat öffnen", () => { zu(); window.ArcadeChat.zeige(q); }, "knopf blau");
+    blatt(kopf, chat, el("h3", "", "Was spielt ihr?"), g, fehler, st);
   }
 
   /* ---------- Einladen: Einladung verschicken und selbst den Raum öffnen ---------- */

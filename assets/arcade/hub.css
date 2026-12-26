@@ -250,3 +250,11 @@ dialog::backdrop{background:#0b0519d9}
  #team[data-stand=allein]:has(input){padding-left:10px}
  #team[data-stand=allein]:has(input)::before{display:none}
 }
+.kopf h1{margin-right:auto}
+#blatt .person+.knopf{margin-top:14px;width:100%}
+@media(max-width:420px){
+ .kopf{gap:6px}
+ .kopf .marke{font-size:clamp(17px,5.5vw,23px)}
+ .kopf #ich{gap:6px;padding-right:8px}
+ .kopf #ich b,.kopf #ich small{max-width:21vw}
+}
