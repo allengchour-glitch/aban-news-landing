@@ -195,3 +195,26 @@ Gewicht im DE-Text ca. 178 g, im Shopify-Inventar 198 g. Produktgewicht ungeklä
 **Cascade** · Bild Modell 1 und WAV R498 identisch. Vier Einblendungen auf den Bildern 6–83, 138–221, 330–395 und 450–539 als lokale Schnittkontrolle Cascade-Texte-R525.srt geprüft. Nicht über bestehende Titel legen. A/B/C, Rechte und Filmabnahme fehlen. Kein Videoexport.
 
 [LUXESTYLE_R525_20261226_MANUELL]
+
+## 26.12.2026 · R526 · Beide Einzelentscheide ausgeführt
+
+**Inhaberentscheid nach R525** · «ja mach beides» gilt für die drei Threads-Termine und eine deutsche FAQ beim Mini-Drucker. Kein Anzeigenwechsel und keine Freigabe der Uhrbeschreibung oder neuer Videos.
+
+**WoopSocial** · Projekt 210007068004843520, Threads 210009771783225344. Vor jeder Änderung Shopify 94368563585 und die fünf CONNECTED-Konten geprüft. Jeweils nur schedule des Kanalbeitrags von SCHEDULE_FOR_LATER auf DRAFT gestellt. Sofort im jeweiligen Original und danach in der vollständigen Liste zurückgelesen. Identische IDs, Medien und Texte. Alle vier NOT_STARTED. Der Zeitstempel am übergeordneten Beitrag ist ein Standardwert und löst beim zurückgestellten Kanal keine Auslieferung aus.
+
+| Motiv | Bisher Zürich | postId / Kanalbeitrag | Medium | Neuer Kanalzustand |
+|---|---|---|---|---|
+| Wasserwellen-Lampe | 27.12. 11.00 | 210388365420265472 / 210388365453819904 | 210388284382117888 | DRAFT · zurückgestellt |
+| Wecker | 28.12. 11.00 | 210388415013715968 / 210388415038881792 | 210388288668696576 | SCHEDULE_FOR_LATER · unverändert |
+| Smartwatch | 29.12. 11.00 | 210388467115360256 / 210388467136331776 | 210388294133874688 | DRAFT · zurückgestellt |
+| Mini-Drucker | 30.12. 11.00 | 210388515735732224 / 210388515756703744 | 210388299028627456 | DRAFT · zurückgestellt |
+
+**VORLAUF** · Keine neuen Beiträge. Nur Threads 28.12. 11 Uhr ist in WoopSocial terminiert. Threads 26./27. und 29.12.–02.01. offen. Instagram, Facebook, Pinterest und TikTok 26.12.–02.01. offen. YouTube nicht verbunden. Kein PUBLISHED, SENDING oder FAILED im WoopSocial-Projekt. Metricool UNAUTHORIZED, sieben fällige Alt-IDs ungeklärt. Intern ab 16.11 bis 02.01. 16.11 sind 83/84 Fenster belegt, bis Tagesende 88/90. Keine Aussage zur Auslieferung. Halte-IDs auf main und heutige Konflikte schützen. TikTok 20.05 intern ID 485711407, Geisterlampe 16741846253959 weiterhin auswahl-offen. UUID und Tonzustand unbekannt. Ohne Original keine neue Ausspielung.
+
+**Kaufweg** · [Paperang](https://luxestyle.ch/products/mini-fotodrucker-c75644) 15449432162689. Genau die bestehende deutsche Antwort zu CHF 7 ersetzt durch «Der Standardversand innerhalb der Schweiz kostet CHF 4.90. Ab CHF 50 Bestellwert nach Rabatt ist er gratis.» Abgleich Kaufbereich, Lieferseite und Richtlinie. Unveränderte FR-Beschreibung nach dem DE-Wechsel auf aktuelle Quellversion bestätigt. Keine Tarife, Preise oder Einstellungen geändert. Admin und öffentlich bestätigt, 16 mobile Zustände inklusive Papier und Rückwechsel. [IndexNow](https://www.indexnow.org/) nahm um 16.21.39 Uhr Zürich nur die geänderte kanonische DE-URL mit HTTP 200 an. Letzter vorheriger Beleg 05.10. Keine erneute Meldung, Suchaufnahme unbekannt.
+
+**Muse und SEO** · [Muse-Vorschläge](https://drive.google.com/open?id=1mZ7hIYbDnetC1EiPY1qIrO6_tOJN041W) geprüft. Titel Wecker und Katzenhängematte inzwischen vollständig. Auf [der FR-Seite](https://luxestyle.ch/fr/products/faltbare-katzenhangematte-mit-saugnapfen-639500) 16610153759111 für 77468684484999, 77468684550535, 78733401784711 jeweils fr/alt ergänzt. Alle drei zuvor deutsch im französischen Shop. Zehn Fotos abgeglichen, drei Übersetzungen am jeweiligen Foto zurückgelesen. Je zehn mobile Zustände vor und nach dem Eingriff mit Grösse und Ausführung, Foto, Formular-ID und Preis. FR noindex erhalten. SEO-30 unverändert zwei redaktionelle Direktziele. Keine neue redaktionelle Auswahl.
+
+**Master und Kaufwache** · Muse-Postfach unverändert, Armband v2 nicht freigegeben. Cascade Modell 1 in Shopify mit unveränderten Medien, private Ablage ohne Originale A/B/C und Rechtebelege. Keine übertragene Freigabe aus dem Muse-Bericht zum Drucker. Kaufwache ab 26.12. 10:51:30Z bis 15:11:38Z ohne neue Bestellung und ohne Folgeseite. #1059 UNFULFILLED, kein neuer Versandbeleg oder BFS-Bescheid. Automation aktiv, unverändert 08/14/19 Uhr Zürich.
+
+[LUXESTYLE_R526_20261226_MANUELL]
