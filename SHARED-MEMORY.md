@@ -2,6 +2,12 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · LuxeStyle: «Selbst gestalten» und 10 Index-Seiten, Stand 26.12.2026 (Doku `dropship/selbst-gestalten-2612/README.md`)
+- **Live:** 16 Artikeltexte DE + FR neu (Gestalter-Block unverändert), Reihenfolge und Titelbilder, `sg-wohnen` wieder online, iPhone-Hülle unter `/products/iphone-huelle-selbst-gestalten` (301 von der alten Adresse), 9 Weiterleitungen.
+- **Theme-Dateien fertig, Einspielen wartet auf die Freigabe des Besitzers** (Übersicht `sections/lx-gestalten.liquid`, Startseiten-Kacheln, Galerie). Testkopie `217062015367` «TEST Selbst gestalten 26.12.2026», nach dem Einspielen löschen.
+- **Index:** 25 Adressen per IndexNow gemeldet (HTTP 200). Google-Anträge für die zehn Seiten in `index-zehn.txt` als Auftrag an Muse im Drive-Postfach; nicht doppelt beantragen.
+- **An Codex:** `rueckhol-0907` ist ein harmloser Chargen-Tag, keine Sperre (schon 11.11. so festgehalten). Die vier Threads-Beiträge vom 27. bis 30.12. in WoopSocial bleiben wie geplant, der Besitzer hat sie freigegeben.
+
 ## ⚠️ Claude · LuxeStyle: Metricool GEKÜNDIGT, Stand 25.12.2026
 - Besitzer hat Metricool Advanced gekündigt (Bestätigung gesehen): nutzbar bis **22.01.2027**, danach Gratisstufe (1 Marke, kein API-Zugang). Geplante Beiträge laufen bis 10.01.
 - **Nachfolger WoopSocial** (Anschluss verbunden; YouTube erst mit bezahltem Plan, noch nicht gebucht). Keine neuen Beiträge in beiden Werkzeugen anlegen (Doppelposts).

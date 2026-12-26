@@ -1,0 +1,204 @@
+{%- comment -%}
+  LX-GESTALTEN-2612 (26.12.2026): Übersicht «Selbst gestalten». Zuerst die bestellbaren Artikel mit Druckbeispiel und Preis,
+  danach kurze Antworten; der Modellkatalog (luxe-clothing) folgt zugeklappt als eigener Abschnitt.
+  Gilt für selbst-gestalten-1 und die fünf Unterseiten sg-*. Nur Artikel mit Gestalter (lspod-designzwang) und verfügbar.
+  Rückweg: templates/collection.luxe-gestalten.json aus dropship/selbst-gestalten-2612/sicherung/ zurückschreiben.
+{%- endcomment -%}
+{%- liquid
+  assign lxg_s = request.locale.iso_code | slice: 0, 2
+  assign lxg_handles = 'selbst-gestalten-1,sg-bekleidung,sg-trinken,sg-accessoires,sg-wohnen,sg-taschen' | split: ','
+  assign lxg_haupt = collections['selbst-gestalten-1']
+  assign lxg_quelle = lxg_haupt
+  if lxg_handles contains collection.handle
+    assign lxg_quelle = collection
+  endif
+  case lxg_s
+    when 'fr'
+      assign lxg_namen = 'Tout,T-shirts et sweats,Tasses et gourdes,Coques et stickers,Posters et carnets,Sacs' | split: ','
+      assign lxg_bereich = 'À personnaliser'
+      assign lxg_start = 'Accueil'
+      assign lxg_lead = 'Ajouter une photo ou un texte, vérifier l’aperçu, commander. Impression dès une pièce.'
+      assign lxg_schritte = 'Choisir le produit|Ajouter photo ou texte|Vérifier l’aperçu et commander' | split: '|'
+      assign lxg_ab = 'Dès'
+      assign lxg_cta = 'Personnaliser'
+      assign lxg_auswahl = 'Choisir une catégorie'
+      assign lxg_wissen = 'Bon à savoir'
+      assign lxg_vorteile = 'Aperçu avant l’achat|Livraison offerte en Suisse dès CHF 50 après rabais|Remplacement en cas de défaut d’impression' | split: '|'
+      assign lxg_fragen = 'Peut-on commander une seule pièce ?|Quelles images peut-on importer ?|Quel est le délai de livraison ?|Peut-on retourner l’article ?' | split: '|'
+      assign lxg_antworten = 'Oui. Chaque article est imprimé dès une pièce, uniquement après la commande.|JPG, PNG ou WebP jusqu’à 10 Mo. Une photo originale donne une impression plus nette qu’une capture d’écran. L’aperçu montre l’emplacement du motif.|En Suisse, en général 10 à 20 jours ouvrés, car l’article est d’abord imprimé. Au Liechtenstein, 15 à 45 jours. La date prévue figure sur la page du produit et à la caisse.|Non, les articles personnalisés sont fabriqués sur demande et exclus du retour. En cas de défaut d’impression, de dommage ou d’erreur de livraison, l’article est remplacé gratuitement ou remboursé.' | split: '|'
+    when 'it'
+      assign lxg_namen = 'Tutto,T-shirt e felpe,Tazze e borracce,Cover e adesivi,Poster e quaderni,Borse' | split: ','
+      assign lxg_bereich = 'Da personalizzare'
+      assign lxg_start = 'Home'
+      assign lxg_lead = 'Aggiungere una foto o un testo, controllare l’anteprima, ordinare. Stampa da un solo pezzo.'
+      assign lxg_schritte = 'Scegliere il prodotto|Aggiungere foto o testo|Controllare l’anteprima e ordinare' | split: '|'
+      assign lxg_ab = 'Da'
+      assign lxg_cta = 'Personalizza'
+      assign lxg_auswahl = 'Scegliere una categoria'
+      assign lxg_wissen = 'Buono a sapersi'
+      assign lxg_vorteile = 'Anteprima prima dell’acquisto|Spedizione gratuita in Svizzera da CHF 50 dopo lo sconto|Sostituzione in caso di errori di stampa' | split: '|'
+      assign lxg_fragen = 'Si può ordinare un solo pezzo?|Quali immagini si possono caricare?|Quanto dura la consegna?|Si può restituire l’articolo?' | split: '|'
+      assign lxg_antworten = 'Sì. Ogni articolo viene stampato da un solo pezzo, soltanto dopo l’ordine.|JPG, PNG o WebP fino a 10 MB. Una foto originale dà una stampa più nitida di uno screenshot. L’anteprima mostra la posizione del motivo.|In Svizzera di solito da 10 a 20 giorni lavorativi, perché l’articolo viene prima stampato. In Liechtenstein da 15 a 45 giorni. La data prevista è indicata nella pagina del prodotto e alla cassa.|No, gli articoli personalizzati sono prodotti su richiesta ed esclusi dal reso. In caso di errori di stampa, danni o consegna errata l’articolo viene sostituito gratuitamente o rimborsato.' | split: '|'
+    else
+      assign lxg_namen = 'Alle,T-Shirts & Hoodies,Tassen & Flaschen,Handyhüllen & Sticker,Poster & Notizbuch,Taschen' | split: ','
+      assign lxg_bereich = 'Selbst gestalten'
+      assign lxg_start = 'Home'
+      assign lxg_lead = 'Foto oder Text drauf, Vorschau ansehen, bestellen. Gedruckt wird ab einem Stück, nur für dich.'
+      assign lxg_schritte = 'Produkt wählen|Foto oder Text einfügen|Vorschau prüfen und bestellen' | split: '|'
+      assign lxg_ab = 'Ab'
+      assign lxg_cta = 'Jetzt gestalten'
+      assign lxg_auswahl = 'Kategorie wählen'
+      assign lxg_wissen = 'Gut zu wissen'
+      assign lxg_vorteile = 'Vorschau vor dem Kauf|Gratis Versand in der Schweiz ab CHF 50 nach Rabatt|Ersatz bei Druckfehlern' | split: '|'
+      assign lxg_fragen = 'Kann ich ein einzelnes Stück bestellen?|Welche Bilder kann ich hochladen?|Wie lange dauert die Lieferung?|Kann ich mein Stück zurückgeben?' | split: '|'
+      assign lxg_antworten = 'Ja. Jeder Artikel wird ab einem Stück gedruckt, erst nach deiner Bestellung.|JPG, PNG oder WebP bis 10 MB. Mit dem Originalfoto wird der Druck schärfer als mit einem Screenshot. Die Vorschau zeigt dir, wie dein Motiv sitzt.|In die Schweiz in der Regel 10 bis 20 Werktage, weil dein Artikel zuerst gedruckt wird. Nach Liechtenstein kann es 15 bis 45 Tage dauern. Das voraussichtliche Datum steht auf der Produktseite und in der Kasse.|Nein, selbst gestaltete Artikel werden nur für dich gemacht und sind von der Rückgabe ausgenommen. Bei Druckfehlern, Schäden oder falscher Lieferung ersetzen wir den Artikel kostenlos oder erstatten den Kaufbetrag.' | split: '|'
+  endcase
+  assign lxg_zahl = 0
+-%}
+{%- capture lxg_karten -%}
+  {%- for item in lxg_quelle.products limit: 50 -%}
+    {%- unless item.available -%}{%- continue -%}{%- endunless -%}
+    {%- capture lxg_ok -%}{%- render 'lspod-designzwang', product: item -%}{%- endcapture -%}
+    {%- assign lxg_ok = lxg_ok | strip -%}
+    {%- unless lxg_ok == '1' and item.featured_image -%}{%- continue -%}{%- endunless -%}
+    {%- liquid
+      assign lxg_zahl = lxg_zahl | plus: 1
+      assign lxg_name = item.title | split: ' · ' | first
+      if lxg_s == 'de'
+        assign lxg_name = lxg_name | remove: ' bedrucken & selbst gestalten' | remove: ' – Selbst gestalten' | remove: ' zum Selbstgestalten' | remove: ' selbst gestalten' | remove: ' bedrucken'
+      endif
+      assign lxg_info = ''
+      if lxg_s == 'de'
+        for lxg_option in item.options_with_values
+          assign lxg_menge = lxg_option.values.size
+          assign lxg_wort = ''
+          if lxg_menge > 1
+            case lxg_option.name
+              when 'Farbe'
+                assign lxg_wort = 'Farben'
+              when 'Grösse'
+                assign lxg_wort = 'Grössen'
+              when 'Handymodell'
+                assign lxg_wort = 'Modelle'
+              when 'Modell'
+                assign lxg_wort = 'Modelle'
+              when 'Material'
+                assign lxg_wort = 'Ausführungen'
+            endcase
+          endif
+          if lxg_wort != ''
+            if lxg_info != ''
+              assign lxg_info = lxg_info | append: ' · '
+            endif
+            assign lxg_info = lxg_info | append: lxg_menge | append: ' ' | append: lxg_wort
+          endif
+        endfor
+      endif
+      assign lxg_laden = 'lazy'
+      assign lxg_vorrang = 'auto'
+      if lxg_zahl < 3
+        assign lxg_laden = 'eager'
+        assign lxg_vorrang = 'high'
+      endif
+      assign lxg_alt = item.featured_image.alt | default: item.title
+    -%}
+    <li class="lxg-karte">
+      <a class="lxg-bild" href="{{ item.url }}#lspod-start" tabindex="-1" aria-hidden="true">
+        {{ item.featured_image | image_url: width: 720 | image_tag: widths: '180, 240, 360, 480, 720', sizes: '(min-width: 1100px) 23vw, (min-width: 750px) 31vw, 46vw', loading: lxg_laden, fetchpriority: lxg_vorrang, alt: lxg_alt }}
+      </a>
+      <div class="lxg-text">
+        <h2 class="lxg-name"><a href="{{ item.url }}">{{ lxg_name | escape }}</a></h2>
+        <p class="lxg-preis">{% if item.price_varies %}{{ lxg_ab }} {% endif %}{{ item.price_min | money_with_currency }}</p>
+        {%- if lxg_info != '' %}<p class="lxg-info">{{ lxg_info }}</p>{% endif -%}
+        <a class="lxg-knopf" href="{{ item.url }}#lspod-start" aria-label="{{ lxg_cta }}: {{ lxg_name | escape }}">{{ lxg_cta }}</a>
+      </div>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="lxg" id="lx-gestalten" aria-labelledby="lxg-titel">
+  <nav class="lxg-pfad" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">{{ lxg_start }}</a><span aria-hidden="true">›</span>
+    {%- if collection.handle == 'selbst-gestalten-1' -%}
+      <span aria-current="page">{{ lxg_bereich }}</span>
+    {%- else -%}
+      <a href="{{ lxg_haupt.url }}">{{ lxg_bereich }}</a><span aria-hidden="true">›</span><span aria-current="page">{{ collection.title | escape }}</span>
+    {%- endif -%}
+  </nav>
+  <h1 class="lxg-titel" id="lxg-titel">{{ collection.title | escape }}</h1>
+  <p class="lxg-lead">{{ lxg_lead }}</p>
+  <ol class="lxg-schritte">
+    {%- for lxg_schritt in lxg_schritte -%}<li><span aria-hidden="true">{{ forloop.index }}</span>{{ lxg_schritt }}</li>{%- endfor -%}
+  </ol>
+  <nav class="lxg-wahl" aria-label="{{ lxg_auswahl }}">
+    {%- for lxg_h in lxg_handles -%}
+      <a href="{{ routes.collections_url }}/{{ lxg_h }}"{% if lxg_quelle.handle == lxg_h %} aria-current="page"{% endif %}>{{ lxg_namen[forloop.index0] }}</a>
+    {%- endfor -%}
+  </nav>
+  <ul class="lxg-raster" role="list">{{ lxg_karten }}</ul>
+  <ul class="lxg-vorteile" role="list">
+    {%- for lxg_vorteil in lxg_vorteile -%}<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>{{ lxg_vorteil }}</li>{%- endfor -%}
+  </ul>
+  <div class="lxg-unten">
+    <div class="lxg-fragen">
+      <h2>{{ lxg_wissen }}</h2>
+      {%- for lxg_frage in lxg_fragen -%}
+        <details><summary>{{ lxg_frage }}<span aria-hidden="true"></span></summary><p>{{ lxg_antworten[forloop.index0] }}</p></details>
+      {%- endfor -%}
+    </div>
+    {%- if collection.description != blank -%}<div class="lxg-beschreibung rte">{{ collection.description }}</div>{%- endif -%}
+  </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":{{ lxg_start | json }},"item":{{ shop.url | append: routes.root_url | json }}},
+{"@type":"ListItem","position":2,"name":{{ lxg_bereich | json }},"item":{{ shop.url | append: lxg_haupt.url | json }}}{% unless collection.handle == 'selbst-gestalten-1' %},
+{"@type":"ListItem","position":3,"name":{{ collection.title | json }},"item":{{ shop.url | append: collection.url | json }}}{% endunless %}
+]}
+</script>
+{% stylesheet %}
+  .lxg{--lxg-tinte:#292725;--lxg-leise:#645f57;--lxg-linie:#ded6c9;--lxg-gold:#8a6a35;box-sizing:border-box;max-width:1400px;margin:0 auto;padding:14px 16px 28px;color:var(--lxg-tinte);font-family:var(--font-body--family,Inter,sans-serif)}
+  .lxg *{box-sizing:border-box}
+  .lxg a:focus-visible,.lxg summary:focus-visible{outline:2px solid var(--lxg-gold);outline-offset:3px}
+  .lxg-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;line-height:1.4;margin:0 0 12px;color:var(--lxg-leise)}
+  .lxg-pfad a{color:#6b4f1d;text-decoration:none;font-weight:600}
+  .lxg .lxg-titel{font-family:var(--font-heading--family,Georgia,serif);font-size:clamp(28px,4.2vw,48px);line-height:1.12;font-weight:600;margin:0 0 8px;color:var(--lxg-tinte);text-wrap:balance;overflow-wrap:break-word}
+  .lxg-lead{font-size:clamp(15px,1.3vw,18px);line-height:1.5;margin:0 0 14px;max-width:62ch;color:var(--lxg-leise)}
+  .lxg-schritte{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px;padding:0}
+  .lxg-schritte li{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.35;background:#f3ede2;border-radius:10px;padding:10px}
+  .lxg-schritte span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lxg-tinte);color:#fff;font-size:12px;font-weight:700}
+  .lxg-wahl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:2px 16px}
+  .lxg-wahl::-webkit-scrollbar{display:none}
+  .lxg-wahl a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--lxg-linie);border-radius:999px;background:#fff;color:var(--lxg-tinte);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+  .lxg-wahl a[aria-current]{background:var(--lxg-tinte);border-color:var(--lxg-tinte);color:#fff}
+  .lxg-raster{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0}
+  .lxg-karte{display:flex;flex-direction:column;min-width:0;margin:0;background:#fff;border:1px solid #ebe4d8;border-radius:12px;overflow:hidden}
+  .lxg-bild{display:block;aspect-ratio:1;background:#f3ede2;overflow:hidden}
+  .lxg-bild img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+  .lxg-text{display:flex;flex-direction:column;flex:1;padding:10px 12px 12px}
+  .lxg .lxg-name{font-family:var(--font-body--family,Inter,sans-serif)!important;font-size:15px;line-height:1.3;font-weight:600;margin:0 0 4px;letter-spacing:0;overflow-wrap:break-word;hyphens:auto}
+  .lxg-name a{color:inherit;text-decoration:none}
+  .lxg-preis{font-size:15px;line-height:1.3;font-weight:700;margin:0 0 4px}
+  .lxg-info{font-size:12px;line-height:1.4;margin:0 0 4px;color:var(--lxg-leise)}
+  .lxg-knopf{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:auto;border-radius:8px;border:1px solid var(--lxg-tinte);color:var(--lxg-tinte);font-size:14px;font-weight:700;text-decoration:none;text-align:center}
+  .lxg-info,.lxg-preis:last-of-type{padding-bottom:6px}
+  .lxg-vorteile{list-style:none;display:grid;gap:8px;margin:20px 0 0;padding:14px;border-radius:12px;background:#f3ede2;font-size:14px;line-height:1.4}
+  .lxg-vorteile li{display:flex;align-items:flex-start;gap:8px;margin:0}
+  .lxg-vorteile svg{flex:0 0 auto;color:var(--lxg-gold);margin-top:1px}
+  .lxg-unten{display:grid;gap:24px;margin-top:26px}
+  .lxg .lxg-unten h2,.lxg .lxg-unten h3{font-family:var(--font-heading--family,Georgia,serif);font-size:22px;line-height:1.25;font-weight:600;margin:0 0 8px;color:var(--lxg-tinte)}
+  .lxg-fragen details{border-bottom:1px solid var(--lxg-linie)}
+  .lxg-fragen summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none}
+  .lxg-fragen summary::-webkit-details-marker{display:none}
+  .lxg-fragen summary span::before{content:'+';font-size:20px;font-weight:400;color:var(--lxg-gold)}
+  .lxg-fragen details[open] summary span::before{content:'–'}
+  .lxg-fragen p{margin:0 0 14px;font-size:15px;line-height:1.55;color:var(--lxg-leise)}
+  .lxg-beschreibung{font-size:15px;line-height:1.6;color:var(--lxg-leise)}
+  .lxg-beschreibung a{color:#6b4f1d}
+  @media (hover:hover){.lxg-karte:hover .lxg-bild img{transform:scale(1.03)}.lxg-knopf:hover{background:var(--lxg-tinte);color:#fff}}
+  @media (min-width:750px){.lxg{padding:20px 32px 40px}.lxg-raster{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.lxg-wahl{margin-inline:0;padding-inline:0;flex-wrap:wrap}.lxg-schritte{max-width:760px}.lxg-schritte li{flex-direction:row;align-items:center;font-size:14px}.lxg-schritte span{flex:0 0 auto}.lxg-vorteile{grid-template-columns:repeat(3,minmax(0,1fr))}.lxg-unten{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.lxg .lxg-name{font-size:16px}}
+  @media (min-width:1100px){.lxg-raster{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+  @media (prefers-reduced-motion:reduce){.lxg-bild img{transition:none}}
+{% endstylesheet %}
+{% schema %}
+{"name":"Selbst gestalten","settings":[],"enabled_on":{"templates":["collection"]}}
+{% endschema %}
