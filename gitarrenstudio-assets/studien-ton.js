@@ -64,5 +64,45 @@ function pruefer(){
   }
   return {hoere,reset};
 }
-g.StudienTon=Object.freeze({folge,pruefer,name});
+// Eine Sekunde mit gedämpften Saiten liefert den Raumpegel. Sobald der
+// Schüler spielt, bleibt die Schwelle fest. So wird der eigene Ton nicht
+// als Hintergrund eingelernt. Alle Messwerte verfallen beim Mikrofonstopp.
+function mikrotest(vorab){
+  let messen=vorab,ruhe=[],letzte=-Infinity,schwelle=.0018,grund=.0001,seit=0,art='';
+  return function pruefe(pegel,hz,zeit){
+    const rms=pegel?.rms;
+    if(!Number.isFinite(rms)||rms<0||!Number.isFinite(zeit)||zeit<=letzte){
+      return {status:'fehlt',wert:0,hz:NaN};
+    }
+    if(zeit-letzte>200){ruhe=[];art=''}
+    letzte=zeit;
+    const wert=Math.min(100,Math.max(0,Math.round(100+25*Math.log10(Math.max(.0001,rms)))));
+    const laut=pegel.amLimit||rms>.5;
+    if(messen){
+      // Kein Dauerton beim Start, auch dann nicht, wenn er dem Ziel entspricht.
+      if(laut||rms>.012||hz>0){
+        ruhe=[];
+        return {status:laut?'laut':hz>0?'daempfen':'raum',wert,hz:NaN};
+      }
+      ruhe.push(rms);
+      if(ruhe.length===1)seit=zeit;
+      if(zeit-seit<1000||ruhe.length<12)return {status:'messen',wert,hz:NaN};
+      ruhe.sort((a,b)=>a-b);
+      // Rund 10 dB über dem gemessenen Hintergrund für die Wertung,
+      // 3 dB für die Unterscheidung von Pausen und sehr leisem Spiel.
+      const raum=ruhe[Math.floor(ruhe.length/2)];
+      grund=Math.max(grund,raum*Math.SQRT2);
+      schwelle=Math.max(schwelle,raum*Math.sqrt(10));
+      ruhe=[];messen=false;
+      return {status:'start',wert,hz:0};
+    }
+    // Ein zu lauter Anschlag ist kein falscher Griff und keine Spielpause.
+    const zustand=laut?'laut':rms<grund?'still':rms<schwelle?'leise':hz>0?'klar':'unklar';
+    if(art!==zustand){art=zustand;seit=zeit}
+    const wartezeit={still:2400,leise:420,unklar:550}[art]||0;
+    const status=zeit-seit<wartezeit?'bereit':art;
+    return {status,wert,hz:laut?NaN:rms<schwelle?0:hz};
+  };
+}
+g.StudienTon=Object.freeze({folge,pruefer,name,mikrotest});
 })(globalThis);

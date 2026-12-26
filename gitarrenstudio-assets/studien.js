@@ -70,6 +70,11 @@ dialog.innerHTML=`
       </div>
       <progress id="sdTonBalken" aria-label="Erkannte Töne"></progress>
       <p id="sdTonInfo" role="status"></p>
+      <label id="sdTonOption"><input type="checkbox" id="sdTonCheck"> Mikro vor dem Spielen prüfen</label>
+      <div id="sdTonPegel" hidden>
+        <div aria-hidden="true"><span id="sdTonAusschlag"></span></div>
+        <span id="sdTonPegelText" role="status"></span>
+      </div>
       <div id="sdTonTasten">
         <button id="sdTonMic" class="sdGruen" aria-pressed="false">Mikro an</button>
         <button id="sdTonNeu" hidden>Neue Runde</button>
@@ -913,9 +918,10 @@ function oeffnen(ziel){
   aufgabe(g,gruppen[g][1].indexOf(wunsch),musik);
   dialog.showModal();dialog.scrollTop=0;bild3d();
   const params=new URLSearchParams(location.search);
+  if(params.get('mikro')==='1')$('TonCheck').checked=true;
   if(params.get('training')==='1')trainingOeffnen();
   if(params.get('tag')==='1')$('TagBtn').click();
-  else if(params.get('ton')==='1'&&gruppe!==3)$('TonBtn').click();
+  else if((params.get('ton')==='1'||params.get('mikro')==='1')&&gruppe!==3)$('TonBtn').click();
 }
 gruppen.forEach(([name],i)=>{
   const b=document.createElement('button');

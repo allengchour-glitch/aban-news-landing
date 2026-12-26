@@ -122,6 +122,20 @@
     };
   }
 
+  // Dieselbe Messung wie für die Tonhöhe, auch wenn noch kein Ton feststeht.
+  // Nur den Wechselanteil der letzten 70 ms und die Aussteuerung weitergeben.
+  function pegel(buf,rate) {
+    const n=Math.min(buf.length,Math.round(.070*rate));
+    let summe=0,energie=0,grenze=0;
+    for(let i=buf.length-n;i<buf.length;i++){
+      const v=buf[i];
+      summe+=v;
+      energie+=v*v;
+      if(Math.abs(v)>=.99)grenze++;
+    }
+    return {rms:Math.sqrt(Math.max(0,energie/n-(summe/n)**2)),amLimit:grenze>=3};
+  }
+
   function stopTracks(stream) {
     if (stream) for (const track of stream.getTracks()) {
       try { track.stop(); } catch (_) {}
@@ -212,7 +226,10 @@
               analyser.getFloatTimeDomainData(values);
             } catch (error) { fail(message(error)); return; }
             if (active === s) s.timer = setTimeout(tick, 40);
-            if (typeof onPitch === 'function') onPitch(detect(values));
+            if (typeof onPitch !== 'function') return;
+            const ton=detect(values);
+            if (optionen?.pegel===true) onPitch(ton,pegel(values,rate));
+            else onPitch(ton);
           }
           if (ctx.state === 'suspended' && ctx.resume) return ctx.resume().then(ready);
           return resume.then(ready);
