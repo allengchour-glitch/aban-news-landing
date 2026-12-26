@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 518,
-  "updatedAt": "2026-12-22T18:22:17Z",
+  "revision": 519,
+  "updatedAt": "2026-12-26T07:23:35Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -98571,6 +98571,140 @@
       "test": "Nur im Arbeitszweig. Leere und rueckhol-Tags durchgelassen. Acht Zeitpunkte geprüft. Öffnen des ersten von 40 Slots kann TikTok-Sperrzeile beseitigen.",
       "next": "Regulären Trackinglauf und Schrittzusammenfassung prüfen."
     },
+    "adsChanges": false,
+    "workflowChanges": false
+  },
+  "addendum519": {
+    "run": "R519",
+    "at": "2026-12-26T07:23:35Z",
+    "manual": false,
+    "KAUFZIEL_20261220": {
+      "status": "ERREICHT",
+      "stop": true,
+      "reference": "addendum517",
+      "queried": false
+    },
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/b7272ddf84a8a42fcabe948eda96237570ff2da7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md",
+    "claudeReceipt": "unknown",
+    "shop": "94368563585 luxestyle.ch CHF Europe/Zurich",
+    "LX1059": {
+      "shop": "UNFULFILLED",
+      "shipment": null,
+      "inquiry": "2026-12-24 SENT vor diesem Lauf",
+      "watch": "Versandbeleg weiterhin offen"
+    },
+    "dailyRead": {
+      "date": "2026-12-26",
+      "zone": "Europe/Zurich",
+      "doneOrAttempted": [
+        "Metricool 19.–25.12. UNAUTHORIZED, keine Live-Kennzahlen",
+        "ADS-KAUFWEG Google und Meta",
+        "MERCHANT-CH 5797470070",
+        "GSC keine Property",
+        "Windsor TikTok Ads Free-Limit",
+        "Klaviyo UNAUTHORIZED vor Placed Order",
+        "CJ-EU DE 67801504711047 ohne Zugang",
+        "FOTOTASSE-CH",
+        "DNS 4/4"
+      ],
+      "noRepeat": true
+    },
+    "ADS_KAUFWEG": {
+      "account": "act_1009159934884793",
+      "draft": "ns75881g379v79m6jv3ym2rmcd8mvmkj",
+      "status": "validated",
+      "expires": "2026-12-27T07:20:52.518Z",
+      "only": "120255225207170202 ACTIVE → PAUSED",
+      "warnings": [],
+      "execution": false,
+      "exemptArchived": "120255182798900202",
+      "budgetCHFperDay": {
+        "meta": [
+          20,
+          28.12
+        ],
+        "google": 5,
+        "policy": 30
+      },
+      "lamp": {
+        "ad": "120255223714130202",
+        "creative": "1846990546584917",
+        "preview": [
+          "MOBILE_FEED_STANDARD",
+          "INSTAGRAM_STANDARD"
+        ],
+        "button": "MESSENGER",
+        "product": "15450836566401",
+        "sample": [
+          "55889781162369",
+          "55889781227905"
+        ],
+        "block": "rueckhol-0907"
+      }
+    },
+    "SEO_KAUFWEG": {
+      "targetsBefore": 1,
+      "targetsAfter": 1,
+      "product": "15524698358145",
+      "variant": "67801504711047",
+      "link": "https://luxestyle.ch/fr/products/silikon-widerstandsband-331392?variant=67801504711047",
+      "priceCHF": "26.90",
+      "local": "/workspace/luxestyle-review/r519/Band-Vorschlag.diff",
+      "fields": 17,
+      "changed": false,
+      "tests": "10 mobile Zustände DE/FR und Liquid-Gegenprobe 178/198 g. Echtes Gewicht offen.",
+      "hold": "R517 Uhr nicht übernehmen, Quelle geändert, beide Seiten 180 g. Bürste vor jedem Ersatz neu prüfen."
+    },
+    "FOTOTASSE_CH": {
+      "test": "4/4 isoliert 1320,4830 DE/FR. lx1 vor zweitem Skript.",
+      "themeSHA256": "9878671d008e4e2d897d99dae1cff6f52a729b101caa18fe34866fd9fa37e4c4",
+      "open": "Freigegebene Quelle, variable Kosten, Kaufmessung. CHF 21 nur Szenario."
+    },
+    "MERCHANT_CH": {
+      "free": "10/10 CH in Auswahl, Zielprodukte unbekannt",
+      "gsc": null,
+      "review": "2026-12-30 R518, falls Daten vollständig"
+    },
+    "VORLAUF": {
+      "brand": "6227837 nicht neu bestätigt, UNAUTHORIZED",
+      "from": "2026-12-26",
+      "through": "2027-01-02",
+      "live": null,
+      "plan": "cf7268a4bf · 94/96 Fenster intern, 107 IDs, R518 68 identische IDs und Zeiten",
+      "pastErrors": [
+        "472112705",
+        "474353641"
+      ],
+      "check": [
+        "477597316",
+        "479543121",
+        "475792443",
+        "485711407"
+      ],
+      "blocked": "Ohne Anmeldung keine Neubewertung oder Ersatzposts",
+      "writes": false
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-26",
+      "channel": "instagram",
+      "format": "Reel",
+      "subject": "Cascade",
+      "compare": "18.12. Wanduhr 112 Aufrufe Ø 3.165 s, Rosen 23 Ø 2.039 s, keine Speicherungen oder Teilungen. Impressionen unbekannt.",
+      "onlyChange": "Erster Einblender «Was hält den Tropfen?»",
+      "next": "Tagesabruf frühestens 72 h nach PUBLISHED",
+      "status": "Entwurf, Vergleich aus R516. Heute keine neuen Kennzahlen."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "script": "Cascade-Drehkarte-R519.html",
+      "sha256Html": "7acc15d55b212abb6d964c71284733cf374870041d0c1eb3fb4b455bb1aaf18d",
+      "status": "Originale A/B/C, Rechte und Abnahme fehlen. R518-Tonkopie nicht verwenden.",
+      "tested": "R498 WAV bytegleich. Vier Einblendungen, drei Schnittpaare, vier Negativfälle, 28 Geometrieprüfungen, sechs UTM-Ziele."
+    },
+    "guards": "Printful wieder erfolgreich, Fortura fünfter Loginfehler, TikTok 23 lokale Tests",
     "adsChanges": false,
     "workflowChanges": false
   }
