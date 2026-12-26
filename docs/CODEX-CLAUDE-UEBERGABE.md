@@ -2,6 +2,14 @@
 
 ## Kaufziele nach einem Katalogwechsel
 
+GEMESSEN nach [PR 3565](https://github.com/allengchour-glitch/aban-news-landing/pull/3565)
+am 26.12.2026. Auf der Hauptdomain bestanden die Kataloge die Gegenprobe.
+Für die vier Kaufskripte erlaubte die Hauptdomain noch vier Stunden im
+Browser, obwohl die Pages-Adresse eine erneute Prüfung verlangte.
+Deshalb nach jedem betroffenen Bau die Antwort auf der Hauptdomain
+prüfen. Die Skripte sollen dort das Speichern ausdrücklich ausschliessen.
+Bereits gespeicherte Skripte können bis zum Ablauf ihrer alten Frist bleiben.
+
 GEMESSEN am 26.12.2026 in Chromium mit lokalen Kopien der öffentlichen
 Seiten und ersetzten Kaufzielen. Nach dem Besuch der Spiele lieferte der
 Worker trotz frischem Katalogabruf die vorige Fassung. Nach simuliertem
