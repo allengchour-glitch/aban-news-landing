@@ -31,6 +31,7 @@ const ERK_SCHICHTEN = [
   { nr: 4, key: 'musikalitaet', name: 'Musikalität' },
   { nr: 5, key: 'fehler', name: 'Profi-Fehler & Kontrolle' },
   { nr: 6, key: 'ueben', name: 'So üben Profis' },
+  { nr: 7, key: 'feinschliff', name: 'Feinschliff (nur Ultra Profi)' },
 ];
 const ERK_TYPEN = ['wechsel', 'einzelsaiten', 'rhythmus', 'anschlag', 'profi-etuede', 'dynamik'];
 
@@ -120,20 +121,33 @@ const ERK_TEXTE = {
   },
 };
 
-/** Alle 6 Schichten zu einem Kontext bauen. Unbekannter Typ → Wechsel/Anschlag-Fallback. */
+/* Schicht 7 «Feinschliff» – nur Ultra Profi: Mikro-Timing, Klang-Details,
+ * Ökonomie. Daniel setzt hier das Basiswissen voraus (keine Grundlagen). */
+const ERK_FEINSCHLIFF = {
+  wechsel: c => 'Feinschliff: Miss deine Wechsel-Lücke in Millisekunden statt nach Gefühl – unter 30 ms Lücke hört kein Publikum mehr einen Wechsel, nur noch Fluss. Arbeite an der Gleichzeitigkeit: Der Block landet als EIN Ereignis, nicht als zwei Finger nacheinander; das prüfst du in der Aufnahme bei halber Geschwindigkeit. Klang-Detail: Die Bass-Saite des Zielakkords darf einen Hauch vor den übrigen Saiten kommen (angedeutetes Arpeggio), das gibt dem Wechsel Richtung, ohne das Timing zu brechen.',
+  einzelsaiten: c => 'Feinschliff: Dein Mikro-Timing pro Saite entscheidet, ob es wie eine Linie oder wie Perlen auf einer Schnur klingt – Ziele auf ±20 ms um die Unterteilung. Klang-Detail: Fingerkuppe erzeugt den warmen Ton, Nagelkante den hellen; mische bewusst pro Phrase statt zufällig. Ökonomie: Der ruhende Finger auf der Saite ist dein Anker – jede überflüssige Abhebe-Bewegung kostet dich bei Tempo Genauigkeit.',
+  rhythmus: c => 'Feinschliff: Lege dein inneres Raster offen: Spiele das Muster gegen ein Metronom, das nur alle 4 Takte einmal klickt – deine Drift in Millisekunden pro Takt ist deine ehrlichste Zahl. Klang-Detail: Gedämpfte Schläge haben eine eigene Tonhöhe aus dem Dämpf-Zeitpunkt; konstanter Dämpf-Druck macht sie zum Instrument statt zum Geräusch. Ökonomie: Die Geisterschläge werden mit steigendem Tempo kleiner, nie grösser.',
+  anschlag: c => 'Feinschliff: Dein Daumen hat zwei Klang-Register – Fleisch (rund) und Nagelansatz (definiert); der Wechsel dazwischen ist eine bewusste Farb-Entscheidung pro Abschnitt. Mikro-Timing: Der Bass darf im Verse minimal hinter dem Beat liegen und im Refrain exakt darauf – dieser Kontrast ist Profi-Handschrift. Ökonomie: Miss deine Anschlag-Amplitude in Zeitlupe; alles über ca. 2 cm Weg pro Schlag ist bei ' + _bpm(c) + ' BPM verschenkte Zeit.',
+  'profi-etuede': c => 'Feinschliff: Baue eine Tempo-Kurve in die Form: Abschnitte dürfen ±2 BPM atmen, solange die Nähte exakt sitzen – Starrheit ist nicht dasselbe wie Präzision. Klang-Detail: Wiederhole Teil A beim zweiten Mal mit einer einzigen bewussten Änderung (Anschlagposition oder Dynamik-Stufe), so wird Form zur Interpretation. Ökonomie: Dein Übungs-Verhältnis sollte jetzt 1:3 sein – ein Teil Schleifen-Arbeit, drei Teile Durchläufe unter Konzert-Bedingungen.',
+  dynamik: c => 'Feinschliff: Ein Profi-Crescendo ist linear im GEFÜHL, nicht im Pegel – die ersten Takte brauchen mehr Zurückhaltung, als du denkst, damit der letzte noch Steigerung hat. Mikro-Dynamik: Akzente sitzen nicht nur lauter, sondern 5–10 ms PRÄZISER als unbetonte Schläge; Ungenauigkeit frisst Ausdruck. Klang-Detail: Leise Stellen über dem Schallloch, laute Richtung Steg – so verstärkt die Klangfarbe deine Dynamik, statt dagegen zu arbeiten.',
+};
+
+/** Alle Schichten zu einem Kontext bauen. Unbekannter Typ → Wechsel/Anschlag-Fallback. */
 function erklaerungFuer(ctx) {
   const c = ctx || {};
   let typ = ERK_TYPEN.includes(c.typ) ? c.typ : (Array.isArray(c.folge) && c.folge.length > 1 ? 'wechsel' : 'anschlag');
   const t = ERK_TEXTE[typ];
   let musikalitaet = t.musikalitaet(c);
   if (c.dynamik && typ !== 'dynamik') musikalitaet += ' Deine Dynamik-Aufgabe dabei: ' + c.dynamik + ' – regle die Lautstärke über die Schlaghand, nicht über den Griffdruck.';
-  return { typ, ziel: _ziel(c), warum: t.warum(c), technik: t.technik(c), musikalitaet, fehler: t.fehler(c), ueben: t.ueben(c) };
+  return { typ, ziel: _ziel(c), warum: t.warum(c), technik: t.technik(c), musikalitaet, fehler: t.fehler(c), ueben: t.ueben(c), feinschliff: ERK_FEINSCHLIFF[typ](c) };
 }
 
 /* ---------- Stufen-Logik: welche Schichten wie gezeigt werden ---------- */
 function schichtenPlan(stufeId) {
   switch (stufeId) {
-    case 'meisterklasse': case 'ultra-profi':
+    case 'ultra-profi':
+      return { offen: [1, 2, 3, 4], aufklappbar: [5, 6, 7], tief: true, hinweis: 'Ultra Profi: Daniel setzt das Basiswissen voraus und geht direkt in die Tiefe – inklusive Feinschliff (Mikro-Timing, Klang-Details, Ökonomie) als Schicht 7.' };
+    case 'meisterklasse':
       return { offen: [1, 2, 3, 4], aufklappbar: [5, 6], tief: true, hinweis: 'Daniel erklärt auf deiner Stufe tief – inklusive Musikalität. Fehler-Kontrolle und Profi-Übungsstrategie klappst du bei Bedarf auf.' };
     case 'profi':
       return { offen: [1, 2, 3], aufklappbar: [4, 5, 6], tief: true, hinweis: 'Ab Profi erklärt Daniel mit Theorie und Technik im Detail. Musikalität, Fehler-Kontrolle und Übungsstrategie sind aufklappbar.' };

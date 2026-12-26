@@ -18,9 +18,23 @@ details.erk-schicht summary{min-height:44px;display:flex;align-items:center;curs
 .erk-auszug summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--gs-akzent,#a8e063)}
 .erk-auszug p{line-height:1.55;margin:.35rem 0}
 
+/* --- Fortgeschrittene: Check, Serien, Referenz-Töne --- */
+#fortDialog{max-width:min(680px,94vw);border-radius:.8rem}
+#fortDialog .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+#fortDialog button{min-height:44px}
+#fortDialog select{min-height:44px;max-width:100%}
+.fort-block{margin:.8rem 0;padding:.7rem .8rem;border-radius:.6rem;background:rgba(255,255,255,.04)}
+.fort-block h3{margin:.1rem 0 .4rem;color:var(--gs-akzent,#a8e063)}
+.fort-uebung{margin:.35rem 0;padding:.45rem .6rem;border-radius:.5rem;background:rgba(255,255,255,.03)}
+.fort-uebung.aktiv{border:1px solid var(--gs-akzent,#a8e063)}
+.fort-uebung small{display:block;opacity:.85}
+.fort-toene{display:flex;flex-wrap:wrap;gap:.45rem}
+.fort-toene button{min-height:44px}
+
 @media (max-width:420px){
   #erkDialog{padding:.8rem}
   .erk-schicht{padding:.6rem}
+  #fortDialog{padding:.8rem}
 }
 @media (prefers-reduced-motion:reduce){
   .erk-schicht,.erk-auszug{transition:none}
