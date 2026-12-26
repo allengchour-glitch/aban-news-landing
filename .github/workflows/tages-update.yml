@@ -270,6 +270,14 @@ jobs:
       INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
       GOOGLE_SEARCH_CONSOLE_CREDENTIALS: ${{ secrets.GOOGLE_SEARCH_CONSOLE_CREDENTIALS }}
 
+  # Probeausgabe des Newsletters (Entwurf und Prüfung, kein Versand). Aus, solange die Repo-Variable
+  # NEWSLETTER_AUTOMAT nicht auf «an» steht.
+  newsletter-automat:
+    needs: ki-news
+    if: ${{ !cancelled() && vars.NEWSLETTER_AUTOMAT == 'an' }}
+    uses: ./.github/workflows/newsletter-automat.yml
+    secrets: inherit
+
   lauf-bilanz:
     # Ein Eintrag im Tagesprotokoll, wenn ein Zeitplan-Workflow dauerhaft rot ist oder ausbleibt (nur lesend).
     if: always()

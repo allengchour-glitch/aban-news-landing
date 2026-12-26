@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""aban news — Versand-Sperren S1–S5 des Newsletter-Automaten (Weg B, Job D).
+"""aban news — Versand-Sperren S1–S6 des Newsletter-Automaten (Weg B, Job D).
 
 Wertet die Tor-Status-JSON (newsletter_gate.py) + die Schritt-Ergebnisse des
 Workflow-Laufs aus und schreibt das Endergebnis ins Prüf-Protokoll und in die
@@ -13,6 +13,7 @@ gesperrter Entwurf mit Begründung.
   S3 Fehler-Sperre        — irgendein Schritt (A/B/C) endete mit Fehler
   S4 Plausibilitäts-Sperre — Selbstcheck/Tor fand nicht belegbare Aussagen
                             (Zahlen-Verstösse oder [FEHLT]-Markierungen)
+  S6 Tor-Sperre           — das Qualitäts-Tor ist nicht bestanden, egal warum
   S5 Stopp-Sperre         — Notbremse aktiv: Datei automation/VERSAND-STOP
                             existiert (oder --stopp gesetzt)
 
@@ -34,7 +35,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 STOPP_DATEI = ROOT / "VERSAND-STOP"
 
-FEHLER_WERTE = {"fehler", "failure", "failed", "cancelled", "abgebrochen"}
+OK_WERTE = {"erfolg", "success"}
+PFLICHT_SCHRITTE = ("A", "B", "C")
 
 
 def main() -> int:
@@ -73,9 +75,10 @@ def main() -> int:
             name, wert = eintrag.split("=", 1)
             schritte[name.strip().upper()] = wert.strip().lower()
 
-    # S3 — Schritt-Fehler (übersprungene Schritte zählen nur ohne Stopp als Fehler)
-    fehler_schritte = [f"{n}={w}" for n, w in schritte.items()
-                       if w in FEHLER_WERTE]
+    # S3 — alles, was nicht ausdrücklich gelungen ist, zählt als Fehler
+    # (auch übersprungen, abgebrochen oder gar nicht gemeldet)
+    fehler_schritte = [f"{n}={w}" for n, w in schritte.items() if w not in OK_WERTE]
+    fehler_schritte += [f"{n}=nicht gemeldet" for n in PFLICHT_SCHRITTE if n not in schritte]
     if status is None:
         fehler_schritte.append("Tor-Status fehlt/unlesbar")
     if status is not None and status.get("fehler"):
@@ -107,7 +110,13 @@ def main() -> int:
     sperre("S4", checks.get(7) == "fail" or verst > 0,
            f"{verst} nicht belegbare Zahlen/Aussagen" if verst
            else ("Zahlen-Check des Tors nicht bestanden"
-                 if checks.get(7) == "fail" else "alles belegt"))
+                 if checks.get(7) == "fail" else "Zahlen in den Quellen gefunden"))
+
+    # S6 — das Tor als Ganzes: jede durchgefallene Prüfung sperrt
+    durch = [str(c.get("id")) for c in status.get("checks", []) if c.get("status") == "fail"]
+    tor = status.get("tor_bestanden") is True
+    sperre("S6", not tor, "Tor bestanden" if tor else
+           "Tor nicht bestanden" + (f" (Prüfung {', '.join(durch)})" if durch else ""))
 
     aktiv = [s for s in sperren if s["aktiv"]]
     status["sperren"] = sperren
@@ -123,7 +132,7 @@ def main() -> int:
     if args.protokoll:
         p = Path(args.protokoll)
         with p.open("a", encoding="utf-8") as f:
-            f.write("\n## Versand-Sperren S1–S5 (Job D)\n\n")
+            f.write("\n## Versand-Sperren S1–S6 (Job D)\n\n")
             for s in sperren:
                 f.write(f"- **{s['id']}**: {'AKTIV ⛔' if s['aktiv'] else 'offen'} "
                         f"— {s['grund']}\n")

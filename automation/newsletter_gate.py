@@ -14,12 +14,17 @@ Checks (Pflicht = Tor fällt bei Verletzung):
   5  Längen: Ausgabe 600–900 Wörter, Meldung ≤140 Wörter, Satz-Ø ≤18 Wörter
   6  Prompt vorhanden: Code-Block, [Platzhalter], Erwarteter Output,
      Aufwand- und Anpassen-Zeile
-  7  Keine erfundenen Zahlen: jede Zahl einer Meldung steht in ihrer Quelle
-     (Plausibilitäts-Selbstcheck, deterministischer Teil; [FEHLT] = Verstoß)
+  7  Zahlen: jede Zahl einer Meldung steht in ihrer Quelle, jede Zahl in Betreff,
+     Kurzbox und Tool-Abschnitt in einer der Quellen oder im Rohmaterial
+     ([FEHLT] = Verstoss). GRENZE: Geprüft werden Ziffern und Links, nicht der
+     Sinn der Sätze. Eine falsche Aussage ohne Zahl findet dieses Tor nicht.
   8  Fachbegriffe bei Erstnennung erklärt (Begriffsliste, ≤10-Wörter-Regel
      wird über Erklärungs-Muster im selben Satz geprüft)
+  9  Preis-Check (aban-Preise falsch = Verstoss)
+ 11  Links: jeder Link der Ausgabe steht im Rohmaterial von heute, und die drei
+     Meldungen haben verschiedene Quellen
 Zusatz (nur Warnung):
-  9  Preis-Check: €-Beträge neben Abo-Worten müssen €0/9/89/19/190/69 sein;
+     Preis-Check, Rest: €-Beträge neben Abo-Worten müssen €0/9/89/19/190/69 sein;
      andere €-Beträge werden zur Sichtung gelistet (Tool-Preise sind erlaubt)
  10  Dubletten-Check: Titel-Ähnlichkeit zu den Archiv-Ausgaben (archive/*.html)
 
@@ -61,6 +66,7 @@ ALT_VERSPRECHEN = [
 FACHBEGRIFFE = ["GPAI", "LLM", "Reasoning", "Inference", "Agent", "Token", "API",
                 "Machine Learning", "Deep Learning", "Neuronales Netz"]
 
+MIN_QUELLTEXT = 500  # Zeichen
 PREISE_OK = {"0", "9", "89", "19", "190", "69"}
 URTEILE = ("lohnt sich", "abwarten", "ignorieren")
 
@@ -117,11 +123,14 @@ def satz_schnitt(s: str) -> float:
 
 
 def zahlen(s: str) -> set[str]:
-    """Zahlen normalisiert: Tausender-Trennzeichen raus, Dezimal-Komma = Punkt."""
-    out = set()
-    for z in re.findall(r"\d[\d'’]*(?:[.,]\d+)?", s):
-        out.add(z.replace("'", "").replace("’", "").replace(",", "."))
-    return out
+    """Zahlen normalisiert, Links zählen nicht mit: 100'000 = 100.000 = 100,000; 2,5 = 2.5."""
+    s = re.sub(r"https?://\S+", " ", s)
+    s = re.sub(r"(?<=\d)['’.,\u00a0\u202f](?=\d{3}(?!\d))", "", s)
+    return {z.replace(",", ".") for z in re.findall(r"\d+(?:[.,]\d+)?", s)}
+
+
+def links(s: str) -> set[str]:
+    return {u.rstrip(").,;*_»\"'") for u in re.findall(r"https?://[^\s<>\]]+", s)}
 
 
 def fetch_text(url: str, timeout: int = 12) -> tuple[int, str]:
@@ -136,7 +145,7 @@ def fetch_text(url: str, timeout: int = 12) -> tuple[int, str]:
 
 
 # ---------------------------------------------------------------- Checks
-def pruefe(entwurf_pfad: Path, offline: bool) -> dict:
+def pruefe(entwurf_pfad: Path, offline: bool, roh: str = "") -> dict:
     text = entwurf_pfad.read_text(encoding="utf-8")
     d = parse_entwurf(text)
     checks: list[dict] = []
@@ -158,7 +167,9 @@ def pruefe(entwurf_pfad: Path, offline: bool) -> dict:
         try:
             status, inhalt = fetch_text(u["quelle"])
             seiten[u["quelle"]] = inhalt
-            if status == 200:
+            if status == 200 and len(inhalt.strip()) < MIN_QUELLTEXT:
+                det1.append(f"Update {i}: {u['quelle']} → kaum Text (Cookie-Wand oder leere Seite?)")
+            elif status == 200:
                 quellen_ok += 1
                 det1.append(f"Update {i}: {u['quelle']} → HTTP 200")
             else:
@@ -263,8 +274,26 @@ def pruefe(entwurf_pfad: Path, offline: bool) -> dict:
             if z not in quell_zahlen:
                 verstoss += 1
                 det7.append(f"Update {i}: Zahl «{z}» steht NICHT in der Quelle")
-    add(7, "Keine erfundenen Zahlen (Abgleich mit Quellen)",
-        "fail" if verstoss else "pass", det7 or ["alle Zahlen durch Quellen gedeckt"])
+    # Betreff, Kurzbox und Tool-Abschnitt: Zahlen müssen in einer Quelle oder im Rohmaterial stehen
+    if not offline:
+        erlaubt = zahlen(roh).union(*[zahlen(x) for x in seiten.values()])
+        rest = d["betreff"]
+        for kopf in ("Heute in 20 Sekunden", "Tool des Tages, vorgestellt"):
+            km = re.search(rf"^## {kopf}(.*?)(?=^## |\Z)", text, re.M | re.S)
+            rest += "\n" + (km.group(1) if km else "")
+        for z in sorted(zahlen(rest) - erlaubt):
+            verstoss += 1
+            det7.append(f"Betreff, Kurzbox oder Tool: Zahl «{z}» steht in keiner Quelle")
+    add(7, "Zahlen stehen in den Quellen",
+        "fail" if verstoss else "pass", det7 or ["alle Zahlen in den Quellen gefunden"])
+
+    # 11 — Links nur aus dem Rohmaterial, drei verschiedene Quellen
+    bekannt = links(roh)
+    det11 = [f"Link nicht im Rohmaterial: {u}" for u in sorted(links(text) - bekannt)]
+    if len({u["quelle"] for u in d["updates"] if u["quelle"]}) < len(d["updates"]):
+        det11.append("Mehrere Meldungen mit derselben Quelle")
+    add(11, "Links aus dem Rohmaterial, verschiedene Quellen",
+        "fail" if det11 else "pass", det11 or ["alle Links bekannt"])
 
     # 8 — Fachbegriffe erklärt
     det8 = []
@@ -317,7 +346,9 @@ def pruefe(entwurf_pfad: Path, offline: bool) -> dict:
     add(10, "Dubletten-Check (Archiv, nur Warnung)", "pass",
         det10 or ["keine auffällige Titel-Ähnlichkeit"])
 
-    tor = all(c["status"] == "pass" for c in checks if c["id"] <= 9)
+    if offline:
+        checks[0]["details"].append("offline: Quellen nicht geprüft, Tor kann nicht bestehen")
+    tor = not offline and all(c["status"] == "pass" for c in checks if c["id"] != 10)
     return {
         "datum": dt.date.today().isoformat(),
         "entwurf": entwurf_pfad.name,
@@ -348,7 +379,9 @@ def protokoll(status: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--entwurf", default=None,
-                    help="Pfad zum Entwurf (sonst neuester entwurf-automat-*.md)")
+                    help="Pfad zum Entwurf (sonst der von heute)")
+    ap.add_argument("--roh", default=None,
+                    help="Rohmaterial (sonst news-roh-aktuell.md)")
     ap.add_argument("--offline", action="store_true",
                     help="keine Link-Abrufe (Trockenlauf ohne Netz)")
     ap.add_argument("--out-status", default=None)
@@ -358,8 +391,8 @@ def main() -> int:
     if args.entwurf:
         pfad = Path(args.entwurf)
     else:
-        files = sorted(glob.glob(str(ROOT / "entwurf-automat-*.md")))
-        pfad = Path(files[-1]) if files else None
+        # Nur der Entwurf von heute: ein alter dürfte nie als heutige Ausgabe durchgehen
+        pfad = ROOT / f"entwurf-automat-{dt.date.today().isoformat()}.md"
     today = dt.date.today().isoformat()
     status_pfad = Path(args.out_status) if args.out_status \
         else ROOT / f"automat-status-{today}.json"
@@ -382,7 +415,9 @@ def main() -> int:
         print("::warning::Kein Entwurf — Status + Protokoll mit Fehlervermerk geschrieben.")
         return 0
 
-    status = pruefe(pfad, args.offline)
+    roh_pfad = Path(args.roh) if args.roh else ROOT / "news-roh-aktuell.md"
+    roh = roh_pfad.read_text(encoding="utf-8") if roh_pfad.exists() else ""
+    status = pruefe(pfad, args.offline, roh)
     status_pfad.write_text(json.dumps(status, ensure_ascii=False, indent=2),
                            encoding="utf-8")
     protokoll_pfad.write_text(protokoll(status), encoding="utf-8")
