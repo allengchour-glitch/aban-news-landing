@@ -234,7 +234,9 @@ if (typeof document !== 'undefined') {
         '<div id="lgVerlauf" class="lg-verlauf" aria-live="polite"></div>' +
         '<div class="lg-schnell"><button type="button" data-lg="Zeig mir das">Zeig mir das</button>' +
         '<button type="button" data-lg="Langsamer">Langsamer</button><button type="button" data-lg="Noch einmal">Noch einmal</button>' +
-        '<button type="button" data-lg="War das richtig?">War das richtig?</button></div>' +
+        '<button type="button" data-lg="War das richtig?">War das richtig?</button>' +
+        '<button type="button" data-lg="Warum ist das so?">Warum ist das so?</button>' +
+        '<button type="button" data-lg="Was mache ich falsch?">Was mache ich falsch?</button></div>' +
         '<form class="lg-eingabe" id="lgForm"><input id="lgText" type="text" autocomplete="off" placeholder="Daniel etwas sagen oder fragen …" aria-label="Nachricht an Daniel">' +
         '<button type="submit">Senden</button></form>' +
         '<div class="lg-steuerung"><button type="button" id="lgStart">Gespräch starten</button>' +
@@ -272,6 +274,14 @@ if (typeof document !== 'undefined') {
               'Gemessen: ' + b.takteGemessen + ' Takte. Timing ' + b.timing.ok + '/' + b.timing.von + ' im Fenster. ' +
               (b.griff.ok === null ? b.griff.hinweis : 'Griff ' + b.griff.ok + '/' + b.griff.von + ' richtig. ') +
               (b.buehnenreif ? 'Bühnenreif für diese Etappe.' : 'Noch nicht bühnenreif – die nächsten Schritte stehen in «Deine Stunde heute».');
+            /* Fortgeschrittene Stufe: Daniel begründet die Bewertung mit dem
+               Warum (Erklär-Schicht 2, erklaerung.js) statt nur «richtig/falsch». */
+            try {
+              if (b.bewertet && typeof erklaerungFuer === 'function' && typeof kontextAusEtappe === 'function') {
+                const etappe = mkSitzung.etappe || mkSitzung.lektionen[1] || mkSitzung.lektionen[0];
+                if (etappe) $('mkFeedback').textContent += ' Warum das zählt: ' + erklaerungFuer(kontextAusEtappe(etappe)).warum;
+              }
+            } catch (_) { /* Begründung optional */ }
             const schritte = $('stundeSchritte');
             if (schritte && b && Array.isArray(b.naechsteSchritte) && b.naechsteSchritte.length) {
               schritte.replaceChildren(...b.naechsteSchritte.map(s => { const li = document.createElement('li'); li.textContent = s; return li; }));

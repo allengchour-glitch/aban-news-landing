@@ -177,6 +177,28 @@ class LiveGespraech {
         : 'Beim letzten Durchlauf ist mir kein Fehler aufgefallen, den ich sicher benennen könnte.';
       return antwort('bewertung', `${bezug} Aktuelles Tempo: ${this.gedaechtnis.tempo} BPM${this.gedaechtnis.letzterAkkord ? `, letzter Akkord: ${this.gedaechtnis.letzterAkkord}` : ''}.`, null);
     }
+    /* Erklär-Intents für Fortgeschrittene (erklaerung.js, 26.12.2026):
+       Daniel antwortet mit der passenden Erklär-Schicht (Warum / Technik /
+       Fehler-Kontrolle) – gesprochen über die Stimme (via _danielSagt) + Text.
+       Ohne geladenes Erklär-Modul: ehrliche Kurzantwort statt Schweigen. */
+    if (typeof erklaerIntent !== 'undefined' && typeof erklaerAntwort !== 'undefined') {
+      const eIntent = erklaerIntent(roh);
+      if (eIntent) {
+        const ctx = {
+          typ: (this.lektion && this.lektion.typ) || 'wechsel',
+          akkorde: this.lektion && this.lektion.akkord ? [this.lektion.akkord, 'Am'] : ['Em', 'Am'],
+          folge: this.lektion && this.lektion.akkord ? [this.lektion.akkord, 'Am'] : ['Em', 'Am'],
+          bpm: this.gedaechtnis.tempo || (this.lektion && this.lektion.bpm) || 68,
+          muster: (this.lektion && this.lektion.muster) || 'Schlag',
+        };
+        const text = erklaerAntwort(eIntent, ctx, {
+          saetze: this.saetze || undefined,
+          gemessen: this.gedaechtnis.durchlaeufe > 0,
+          letzterFehler: this.gedaechtnis.letzterFehler || undefined,
+        });
+        return antwort('erklaer-' + eIntent, text, null);
+      }
+    }
     if (/(toncheck|stimm|tuner|prüf.*ton|hoer.*zu|zuhören)/.test(t)) {
       this.zustand = 'spielen';
       return antwort('toncheck', 'Ich höre zu – der Toncheck läuft. Spiel, wenn du bereit bist.', 'toncheck-starten');

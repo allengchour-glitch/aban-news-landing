@@ -1,0 +1,27 @@
+/* Erklär-System für Fortgeschrittene (NEU, Muse, 26.12.2026)
+   Gleiches Design-System wie der Bestand: dunkles Premium,
+   grüner Akzent var(--gs-akzent,#a8e063), Touch ≥44 px.
+   Fokus-Regel: Erklärungen erscheinen nur im Dialog / auf Aufklappen,
+   nichts wird dauerhaft über die Bühne gelegt. */
+
+#erkTief{border:1px solid var(--gs-akzent,#a8e063);min-height:44px}
+#erkDialog{max-width:min(680px,94vw);border-radius:.8rem}
+#erkDialog select{min-height:44px;max-width:100%}
+#erkDialog .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+#erkDialog button{min-height:44px}
+.erk-hinweis{font-size:.9rem;opacity:.85}
+.erk-schicht{margin:.7rem 0;padding:.7rem .8rem;border-radius:.6rem;background:rgba(255,255,255,.04)}
+.erk-schicht h3{margin:.1rem 0 .35rem;font-size:1rem;color:var(--gs-akzent,#a8e063)}
+.erk-schicht p{margin:.2rem 0;line-height:1.55}
+details.erk-schicht summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--gs-akzent,#a8e063)}
+.erk-auszug{margin-top:.4rem}
+.erk-auszug summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--gs-akzent,#a8e063)}
+.erk-auszug p{line-height:1.55;margin:.35rem 0}
+
+@media (max-width:420px){
+  #erkDialog{padding:.8rem}
+  .erk-schicht{padding:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .erk-schicht,.erk-auszug{transition:none}
+}
