@@ -7,6 +7,7 @@
   /* Endgegner: Figur und Anzug */
   var CHEF = root.RallyeChefs = { 1: [2, "wald"], 2: [0, "nacht"], 3: [1, "frost"], 4: [2, "zucker"], 5: [3, "frost"], 6: [0, "schwarz"] };
   var LOB = ["Sauber!", "Stark!", "Wow!", "Perfekt!"];
+  var TREFF = ["Getroffen!", "Volltreffer!", "Erwischt!", "Da fliegt er!", "Genau erwischt!"], OPFER = ["Autsch!", "Alles dreht sich …", "Uff!", "Der zahlt zurück!", "Nicht mit mir!"];
 
   root.RallyeSpiel = function (N) {
     var G = { lage: "leer", lauf: null, z: null, ich: 0, rest: 0, langsam: 0, zeit: 0 }, B = N.B, A = N.A, I = N.I, geist = null, spur = null, letzter = false, hilf = {}, endT = 0, kmin = 0;
@@ -46,11 +47,11 @@
     function polNah(z, k) { return z.S.dinge.some(function (o) { var x = z.S.mod(o.s - k.s); return (o.a === "band" || o.a === "tor") && x < 90; }); }
 
     function ereignis(e, z) {
-      B.ereignis(e, z); ton("ereignis", { e: e, z: z, ich: G.ich }); if (e.i !== G.ich) { if (e.a === "panzer") { A.spruch(e.x === 1 ? "Noch einer!" : "Panzer geknackt!", "#ffd84a", 1); G.langsam = 0.35; } if (e.a === "panzeraus") { A.spruch("Alle Panzer weg!", "#ff6fc0", 1); G.langsam = 0.9; } return; } var k = z.karts[G.ich];
+      B.ereignis(e, z); ton("ereignis", { e: e, z: z, ich: G.ich }); if (e.i !== G.ich) { if (e.a === "panzer") { A.spruch(e.x === 1 ? "Noch einer!" : "Panzer geknackt!", "#ffd84a", 1); G.langsam = 0.35; } if (e.a === "panzeraus") { A.spruch("Alle Panzer weg!", "#ff6fc0", 1); G.langsam = 0.9; } if (e.a === "getroffen" && e.x === G.ich) { A.spruch(TREFF[z.karts[G.ich].zahl.treff % TREFF.length], "#ffe14d", 1); I.ruettle(0.3, 35); } return; } var k = z.karts[G.ich];
       switch (e.a) {
         case "los": break; case "blitzstart": A.spruch("Blitzstart!", "#ffd84a", 1); I.ruettle(0.6, 60); break; case "turbo": A.spruch(["", "Turbo!", "Super-Turbo!", "Prisma-Turbo!"][e.x], STUFE[e.x], e.x > 2); I.ruettle(0.25 + e.x * 0.2, 25 + e.x * 15); break; case "trickland": A.spruch(LOB[k.zahl.tricks % 4], "#ffe14d"); break;
         case "richtig": A.spruch(e.x > 1 ? "Farbe ×" + e.x : "Richtige Farbe!", root.RallyePol[k.pol], e.x > 4); if (z.art === "prisma") A.spruch("+3 Sekunden", "#a2ee4a"); break; case "falsch": A.spruch("Falsche Farbe", "#cbbce8"); I.ruettle(0.5, 60); break; case "wind": A.spruch("Windschatten!", "#bfefff"); break; case "ring": A.spruch("Durch den Ring!", "#ffd84a"); I.ruettle(0.4, 40); break; case "wappen": A.spruch("Schild!", "#8fe9ff"); break; case "kombo": A.spruch("Kombo!", "#ff8ff0", 1); I.ruettle(0.8, 90); break; case "getroffen": break;
-        case "punkte": if (G.lauf.art === "drift") A.spruch("+" + e.x, "#ffe14d", e.x > 250); break; case "dreher": I.ruettle(1, 160); break; case "wand": I.ruettle(0.4, 40); break; case "umpol": A.spruch("Pol umgedreht!", "#ff5b6e", 1); break; case "runde": A.zahl(e.x === z.runden ? "Letzte Runde!" : "Runde " + e.x, e.x === z.runden ? "#ff6fc0" : "#fff"); if (k.bestrunde) A.spruch(L.uhr(z.t - k.rstart > 1 ? k.bestrunde : k.bestrunde), "#cbf4ff"); break;
+        case "punkte": if (G.lauf.art === "drift") A.spruch("+" + e.x, "#ffe14d", e.x > 250); break; case "dreher": I.ruettle(1, 160); A.spruch(OPFER[k.zahl.treffer % OPFER.length], "#ff8fa8"); G.langsam = M.max(G.langsam, 0.22); break; case "wand": I.ruettle(0.4, 40); break; case "umpol": A.spruch("Pol umgedreht!", "#ff5b6e", 1); break; case "runde": A.zahl(e.x === z.runden ? "Letzte Runde!" : "Runde " + e.x, e.x === z.runden ? "#ff6fc0" : "#fff"); if (k.bestrunde) A.spruch(L.uhr(z.t - k.rstart > 1 ? k.bestrunde : k.bestrunde), "#cbf4ff"); break;
         case "tick": A.zahl(e.x + "", "#ff7a88"); break; case "ziel": G.ende(true); break; case "zeitaus": G.ende(false); break;
       }
     }
@@ -70,7 +71,7 @@
     /* Geist: fünf Bilder je Sekunde, dazwischen fliessend */
     function geistzeigen(z) { if (!geist || !B.geist) return; var t = M.max(0, z.t) * 5, i = M.floor(t), u = t - i, w = geist.w, a = i * 4, b = a + 4; if (b + 3 >= w.length) { B.geist.sicht(false); return; } B.geist.sicht(z.t > 0.2); B.geist.setze(w[a] + (w[b] - w[a]) * u, w[a + 1] + (w[b + 1] - w[a + 1]) * u, (w[a + 2] + (w[b + 2] - w[a + 2]) * u), (w[a + 3] + (w[b + 3] - w[a + 3]) * u)); }
     function schritt() {
-      var z = G.z, k = z.karts[G.ich], e, vt = z.t; B.merke(z); e = G.lage === "ampel" || G.lage === "fahrt" ? (G.fahrer ? G.fahrer(z, k) : I.hol()) : {}; if (e.h !== undefined) B.kamera.zurueck = e.h && B.kamera.art === "fahrt"; G.letzte = e; var ein = {}, ev; ein[G.ich] = e; ev = R.schritt(z, ein); if (N.netz && N.netz.aktiv()) ev = N.netz.nach(z, ev); ev.forEach(function (x) { ereignis(x, z); });
+      var z = G.z, k = z.karts[G.ich], e, vt = z.t; B.merke(z); e = G.lage === "ampel" || G.lage === "fahrt" ? (G.fahrer ? G.fahrer(z, k) : I.hol()) : {}; if (e.h !== undefined) B.kamera.zurueck = e.h && B.kamera.art === "fahrt"; G.letzte = e; var ein = {}, ev; ein[G.ich] = e; ev = R.schritt(z, ein); if (e.g && z.t > 0 && z.t > (G.hupBis || 0)) { G.hupBis = z.t + 0.9; ev.push({ a: "hupe", i: G.ich }); } if (N.netz && N.netz.aktiv()) ev = N.netz.nach(z, ev); ev.forEach(function (x) { ereignis(x, z); });
       if (z.t < 0) { var n = M.ceil(-z.t); if (n <= 3 && n !== M.ceil(-vt) || vt > z.t) { A.zahl(M.min(3, n) + "", "#ffd84a"); if (B.A.zeigeAmpel) B.A.zeigeAmpel(4 - M.min(3, n)); ton("zaehl", n); } } else if (vt < 0) { if (B.A.zeigeAmpel) B.A.zeigeAmpel(4); A.zahl("Los!", "#a2ee4a"); ton("zaehl", 0); G.lage = "fahrt"; }
       if (spur && z.t >= 0 && !k.fertig && spur.length < 8800 && M.floor(z.t * 5 + 1e-6) * 4 >= spur.length) spur.push(M.round(k.s * 100) / 100, M.round(k.q * 100) / 100, M.round(k.z * 100) / 100, M.round((k.psi + (k.drift || 0) * 0.46) * 1000) / 1000); if (z.karts.length > 3 && k.platz === z.karts.length && z.t > 8) letzter = true;
       if (!k.fertig) { var s = -1e9; z.karts.forEach(function (a) { if (a !== k && a.s > s) s = a.s; }); G.vor = (k.s - s) / 38; } if (G.lage === "fahrt" && !G.fahrer) hilfe(k, z);

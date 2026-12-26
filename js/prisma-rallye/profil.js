@@ -3,7 +3,7 @@
   "use strict";
   var KEY = "prisma_rallye_v1", MAX = 4, Z = {};
   /* Karts gibt es für Prismen, Lacke und Anzüge für Kristalle */
-  Z.KART = { funke: 0, flitzer: 4, welle: 9, libelle: 22, pfeil: 38, brocken: 56, komet: 80 };
+  Z.KART = { funke: 0, flitzer: 4, welle: 9, libelle: 22, pfeil: 38, brocken: 56, wirbel: 64, komet: 80 };
   Z.LACK = { feuer: 0, meer: 0, limette: 60, rose: 100, nacht: 160, minze: 220, schnee: 280, honig: 360, lava: 450, koenig: 600, chrom: 800, prisma: "alle 108 Prismen" };
   Z.ANZUG = { funke: 0, zucker: 120, wald: 220, frost: 360, nacht: 550, gold: "alle sechs Pokale" };
   Z.RANG = [[0, "Neuling"], [6, "Freizeitfahrer"], [14, "Kurvenkind"], [24, "Funkenflieger"], [36, "Driftkünstler"], [50, "Farbenjäger"], [66, "Pokalheld"], [82, "Prismaprofi"], [96, "Lichtpilot"], [108, "Legende des Prismas"]];
@@ -14,7 +14,7 @@
   function menge(x, p) { var r = {}; Object.keys(obj(x)).slice(0, 200).forEach(function (k) { if (x[k] && p(k)) r[k] = zahl(x[k], 0, 1e13, 1) || 1; }); return r; }
   /* auch ein beschädigter Stand darf nichts kaputt machen */
   function lies(x) {
-    x = obj(x); var p = neu(text(x.name, 14, "Fahrer"), zahl(x.art, 0, 3, 0) | 0), k; p.id = text(x.id, 20, p.id); if (Z.KART[x.kart] !== undefined) p.kart = x.kart; if (Z.LACK[x.lack] !== undefined) p.lack = x.lack; if (Z.ANZUG[x.anzug] !== undefined) p.anzug = x.anzug; p.kr = zahl(x.kr, 0, 1e7, 0) | 0; p.stufe = zahl(x.stufe, 0, 2, 1) | 0;
+    x = obj(x); var p = neu(text(x.name, 14, "Fahrer"), zahl(x.art, 0, 3, 0) | 0), k; p.id = text(x.id, 20, p.id); if (Z.KART[x.kart] !== undefined) p.kart = x.kart; if (Z.LACK[x.lack] !== undefined) p.lack = x.lack; if (Z.ANZUG[x.anzug] !== undefined) p.anzug = x.anzug; p.kr = zahl(x.kr, 0, 1e7, 0) | 0; p.stufe = zahl(x.stufe, 0, 3, 1) | 0;
     Object.keys(obj(x.lv)).forEach(function (k) { if (L.nach[k]) { var o = obj(x.lv[k]); p.lv[k] = { s: zahl(o.s, 0, 7, 0) | 0, z: zahl(o.z, 0, 999, 0), p: zahl(o.p, 0, 1e6, 0), n: zahl(o.n, 0, 1e5, 0) | 0 }; } }); Object.keys(obj(x.best)).forEach(function (k) { if (S[k.replace("~", "")]) p.best[k] = [zahl(x.best[k][0], 0, 999, 0), zahl(x.best[k][1], 0, 999, 0)]; });
     p.hat = menge(x.hat, function (k) { return /^(lack|anzug|kart):[a-z]+$/.test(k); }); p.film = menge(x.film, function (k) { return /^[a-z0-9-]{1,16}$/.test(k); }); p.erf = menge(x.erf, function (k) { return Z.ERFOLGE[k]; }); Z.POKALE.forEach(function (q) { var v = obj(x.pokal)[q.id]; if (v) p.pokal[q.id] = zahl(v, 1, 3, 3) | 0; });
     k = obj(x.tag); p.tag = { d: text(k.d, 10, ""), serie: zahl(k.serie, 0, 9999, 0) | 0, best: zahl(k.best, 0, 1e6, 0) }; k = obj(x.z); Object.keys(p.z).forEach(function (n) { p.z[n] = zahl(k[n], 0, 1e12, 0); }); return p;

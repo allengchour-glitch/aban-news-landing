@@ -8,9 +8,9 @@
   function wuerfel(z) { z.w = (z.w + 0x6D2B79F5) | 0; var t = M.imul(z.w ^ z.w >>> 15, 1 | z.w); t = t + M.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   R.grenz = grenz; R.wuerfel = wuerfel;
   /* Werte: alles in Metern und Sekunden */
-  var W = R.W = { v: 40, zieh: 17, brems: 46, roll: 9, lenk: 1.75, wiese: 0.55, g: 34, hopp: 4.2, breit: 1.25, lang: 1.9, stufen: [0.5, 1.15, 1.95], turbo: [0.75, 1.25, 1.95], plus: 1.36, pol: 0.18, kristall: 60 };
+  var W = R.W = { v: 40, zieh: 19, brems: 46, roll: 9, lenk: 1.85, wiese: 0.55, g: 34, hopp: 4.2, breit: 1.25, lang: 1.9, stufen: [0.5, 1.15, 1.95], turbo: [0.75, 1.25, 1.95], plus: 1.36, pol: 0.18, kristall: 60 };
   /* Karts: v Spitze, a Zug, l Lenkung, d Drift, w Wiese, m Masse */
-  R.KARTS = { funke: ["Funke", 1, 1, 1, 1, 1, 1], pfeil: ["Pfeil", 1.035, 0.88, 0.94, 0.95, 0.85, 0.9], welle: ["Welle", 0.985, 1.05, 1.1, 1.12, 1, 0.9], brocken: ["Brocken", 1.015, 0.86, 0.92, 0.96, 1.25, 1.4], libelle: ["Libelle", 0.975, 1.22, 1.08, 1.02, 1.05, 0.75], komet: ["Komet", 1.03, 1.04, 1.02, 1.06, 0.9, 1.05], flitzer: ["Flitzer", 1.03, 1.12, 0.96, 1.02, 0.8, 1] };
+  R.KARTS = { funke: ["Funke", 1, 1, 1, 1, 1, 1], pfeil: ["Pfeil", 1.035, 0.88, 0.94, 0.95, 0.85, 0.9], welle: ["Welle", 0.985, 1.05, 1.1, 1.12, 1, 0.9], brocken: ["Brocken", 1.015, 0.86, 0.92, 0.96, 1.25, 1.4], libelle: ["Libelle", 0.975, 1.22, 1.08, 1.02, 1.05, 0.75], komet: ["Komet", 1.03, 1.04, 1.02, 1.06, 0.9, 1.05], flitzer: ["Flitzer", 1.03, 1.12, 0.96, 1.02, 0.8, 1], wirbel: ["Wirbel", 0.99, 1.08, 1.12, 1.14, 0.95, 0.85] };
 
   /* ---------- Strecke: geschlossene Kurve durch Punkte [x, z, Höhe, halbe Breite] ---------- */
   R.strecke = function (def) {
@@ -80,7 +80,7 @@
     /* Tempo */
     vmax = W.v * w[1] * k.tempo * (1 + M.min(10, k.kr) * 0.006); if (k.wiese && !k.turbo && !k.luft) vmax *= M.min(1, W.wiese * w[5]); if (k.matsch && !k.turbo) vmax *= 0.6; if (k.turbo > 0) { k.turbo -= DT; vmax *= k.plus; if (k.turbo <= 0) { k.turbo = 0; k.plus = 1; } } if (k.wind >= 0.5) vmax *= 1.07; vmax -= ge * 16;
     if (k.dreh > 0) { k.dreh -= DT; k.v = nah(k.v, 8, 40 * DT); if (k.dreh < 0) k.dreh = 0; }
-    else if (z.t < 0) k.v = 0; else if (e.b) k.v = nah(k.v, 0, W.brems * DT); else if (k.v < vmax) k.v = M.min(vmax, k.v + (k.turbo > 0 ? 58 : W.zieh * w[2] * (1.25 - 0.8 * k.v / vmax)) * DT); else k.v = nah(k.v, vmax, (k.wiese ? 30 : W.roll) * DT);
+    else if (z.t < 0) k.v = 0; else if (e.b) k.v = nah(k.v, 0, W.brems * DT); else if (k.v < vmax) k.v = M.min(vmax, k.v + (k.turbo > 0 ? 64 : W.zieh * w[2] * (1.25 - 0.8 * k.v / vmax)) * DT); else k.v = nah(k.v, vmax, (k.wiese ? 30 : W.roll) * DT);
     /* Drift: beginnt mit einem Hüpfer, lädt drei Stufen, gibt beim Loslassen Schub */
     if (e.d && !k.dalt && !k.luft && fest(k) && k.v > 16) { k.vz = W.hopp; k.luft = true; k.hopp = 1; k.will = M.abs(k.lenk) > 0.25 ? M.sign(k.lenk) : 0; melde(z, "hopp", k); }
     if (e.d && k.luft && k.hopp && !k.will && M.abs(k.lenk) > 0.3) k.will = M.sign(k.lenk);
@@ -100,7 +100,7 @@
     /* Rand */
     k.wiese = M.abs(k.q) > b; x = b + S.rand; if (M.abs(k.q) > x - W.breit) {
       if (S.def.offen && !k.luft) { if (M.abs(k.q) > x + 0.6) { heim(z, k); return; } }
-      else { t = M.sign(k.q); k.q = t * (x - W.breit); if (k.psi * t > 0) { if (k.v * M.sin(M.abs(k.psi)) > 7) { k.zahl.wand++; k.topf = 0; k.v *= 0.72; melde(z, "wand", k, t); } else k.v *= 0.996; k.psi = -k.psi * 0.35; } } }
+      else { t = M.sign(k.q); k.q = t * (x - W.breit); if (k.psi * t > 0) { if (k.v * M.sin(M.abs(k.psi)) > 7) { k.zahl.wand++; k.topf = 0; k.v *= 0.8; melde(z, "wand", k, t); } else k.v *= 0.996; k.psi = -k.psi * 0.35; } } }
     dinge(z, k);
     /* Runde */
     var r = M.floor(k.s / S.lang); if (r > k.runde - 1 && k.s >= 0) { if (r >= k.runde && k.runde > 0) { t = z.t - k.rstart; if (!k.bestrunde || t < k.bestrunde) k.bestrunde = t; } if (r + 1 > k.runde) { k.runde = r + 1; k.rstart = z.t; if (k.runde > z.runden) { if (!k.fertig) { k.fertig = z.t; k.ziel = ++z.platz; melde(z, "ziel", k, k.ziel); } } else if (k.runde > 1) melde(z, "runde", k, k.runde); } }
@@ -120,7 +120,7 @@
         case "loch": if (k.z <= 0 && k.q > o.q0 && k.q < o.q1 && k.fall <= 0) heim(z, k); break;
         case "eis": if (brei && k.z <= 0) k.eis = 0.25; break;
         case "matsch": if (brei && k.z <= 0) k.matsch = true; break;
-        case "insel": if (k.q > o.q0 - W.breit && k.q < o.q1 + W.breit && k.z < 3) { q = k.q < o.q ? -1 : 1; k.q = q < 0 ? o.q0 - W.breit : o.q1 + W.breit; if (k.psi * q < 0) { if (k.v * M.abs(M.sin(k.psi)) > 8) { k.v *= 0.75; melde(z, "wand", k, -q); } k.psi = q * M.abs(k.psi) * 0.4 + q * 0.04; } } break;
+        case "insel": if (k.q > o.q0 - W.breit && k.q < o.q1 + W.breit && k.z < 3) { q = k.q < o.q ? -1 : 1; k.q = q < 0 ? o.q0 - W.breit : o.q1 + W.breit; if (k.psi * q < 0) { if (k.v * M.abs(M.sin(k.psi)) > 8) { k.v *= 0.82; melde(z, "wand", k, -q); } k.psi = q * M.abs(k.psi) * 0.4 + q * 0.04; } } break;
         case "kiste": if (M.abs(k.q - q) < 1.9 && k.z < 2.6 && !(z.weg[o.id] > z.t)) { z.weg[o.id] = z.t + 2.2; var neu = null; if (k.dingT <= 0 && (!k.ding || !k.res)) { neu = los(z, k); k.dingT = 0.7; if (k.ding) k.res = neu; else k.ding = neu; } melde(z, "kiste", k, neu); } break;
         case "kristall": if (M.abs(k.q - q) < (k.magnet > 0 ? 7 : 1.75) && k.z < 3.4 && !(z.weg[o.id] > z.t)) { z.weg[o.id] = z.t + (z.art === "jagd" ? 1e9 : 12); k.kr = M.min(10, k.kr + 1); k.zahl.kr++; melde(z, "kristall", k, o.id); } break;
         case "ring": if (M.abs(k.q - q) < 2.3 && k.z > 0.35 && k.z < 5 && einmal(z, k, o)) { turbo(k, 1.3, 1.36); k.zahl.ringe++; k.kr = M.min(10, k.kr + 1); melde(z, "ring", k, k.zahl.ringe); kombo(z, k, "ring"); } break;
@@ -131,16 +131,16 @@
   function x0(z, k, o) { var S = z.S, d = S.mod(k.s) - o.s; k.z = 0; if (d > o.l - k.v * DT * 1.6) { k.luft = true; k.hopp = 0; k.vz = o.h * grenz(k.v / 36, 0.55, 1.15); k.z = 0.05; k.trick = 0; melde(z, "rampe", k); } }
 
   /* ---------- Dinge aus den Kisten ---------- */
-  R.DINGE = { schub: "Lichtschub", drei: "Dreifachschub", schild: "Prismaschild", blitz: "Funkenball", falle: "Klebstern", magnet: "Kristallmagnet", welle: "Schockwelle", jaeger: "Sternjäger" };
+  R.DINGE = { schub: "Lichtschub", drei: "Dreifachschub", schild: "Prismaschild", blitz: "Funkenball", falle: "Klebstern", magnet: "Kristallmagnet", welle: "Schockwelle", jaeger: "Sternjäger", kette: "Kettenblitz" };
   /* wer hinten liegt, bekommt Stärkeres */
-  var LOSE = [["falle", "falle", "schild", "schub", "magnet"], ["falle", "schild", "schub", "blitz", "magnet"], ["schub", "blitz", "blitz", "schild", "welle"], ["drei", "blitz", "drei", "welle", "schub", "jaeger"]];
+  var LOSE = [["falle", "falle", "schild", "schub", "magnet", "welle"], ["falle", "schild", "schub", "blitz", "magnet", "kette"], ["schub", "blitz", "blitz", "schild", "welle", "kette"], ["drei", "blitz", "drei", "welle", "schub", "jaeger", "kette"]];
   function los(z, k) { var d = wurf(z, k); return d === "jaeger" && (z.stufe < 1 && k.ki || z.art === "chef") ? "schub" : d; }
-  function wurf(z, k) { var n = z.karts.length, l = z.art === "chef" && !k.ki && k.platz > 1 ? ["blitz", "blitz", "schub", "drei"] : LOSE[n < 2 ? 0 : M.min(3, M.floor((k.platz - 1) / n * 4))]; if (n < 2) return ["schub", "schild", "magnet"][M.floor(wuerfel(z) * 3)]; return l[M.floor(wuerfel(z) * l.length)]; }
+  function wurf(z, k) { var n = z.karts.length, l = z.art === "chef" && !k.ki && k.platz > 1 ? ["blitz", "blitz", "schub", "drei", "kette"] : LOSE[n < 2 ? 0 : M.min(3, M.floor((k.platz - 1) / n * 4))]; if (n < 2) return ["schub", "schild", "magnet"][M.floor(wuerfel(z) * 3)]; return l[M.floor(wuerfel(z) * l.length)]; }
   function benutze(z, k) {
     var d = k.ding; if (!d || k.dingT > 0) return; k.dingT = 0.25;
     if (d === "schub" || d === "drei") { turbo(k, 1.25, 1.42); k.drei = d === "drei" ? 2 : k.drei; k.ding = d === "drei" ? "drei2" : null; }
     else if (d === "drei2") { turbo(k, 1.25, 1.42); k.ding = "drei1"; } else if (d === "drei1") { turbo(k, 1.25, 1.42); k.ding = null; }
-    else { k.ding = null; if (d === "schild") k.schild = 1; if (d === "magnet") k.magnet = 7; if (d === "falle") z.fallen.push({ id: z.nid++, s: k.s - 4, q: k.q, i: k.i, t: z.t }); if (d === "blitz") z.geschosse.push({ id: z.nid++, s: k.s + 3, q: k.q, i: k.i, v: M.max(62, k.v + 22), t: 0, ziel: vorne(z, k) }); if (d === "jaeger") { var e = erster(z, k); z.geschosse.push({ id: z.nid++, s: k.s + 3, q: k.q, i: k.i, v: 72, t: 0, ziel: e, art: 1 }); } if (d === "welle") { melde(z, "welle", k); z.karts.forEach(function (a) { if (a !== k && !a.fern && M.abs(a.s - k.s) < 22 && prall(z, a, 0.7)) k.zahl.treff++; }); } }
+    else { k.ding = null; if (d === "schild") k.schild = 1; if (d === "magnet") k.magnet = 7; if (d === "falle") z.fallen.push({ id: z.nid++, s: k.s - 4, q: k.q, i: k.i, t: z.t }); if (d === "blitz") z.geschosse.push({ id: z.nid++, s: k.s + 3, q: k.q, i: k.i, v: M.max(62, k.v + 22), t: 0, ziel: vorne(z, k) }); if (d === "jaeger") { var e = erster(z, k); z.geschosse.push({ id: z.nid++, s: k.s + 3, q: k.q, i: k.i, v: 72, t: 0, ziel: e, art: 1 }); } if (d === "welle") { melde(z, "welle", k); z.karts.forEach(function (a) { if (a !== k && !a.fern && M.abs(a.s - k.s) < 22 && prall(z, a, 0.7)) k.zahl.treff++; }); } if (d === "kette") { melde(z, "kette", k); z.karts.forEach(function (a) { if (a !== k && !a.fern && a.s > k.s && a.s - k.s < 46 && prall(z, a, 0.65)) k.zahl.treff++; }); } }
     melde(z, "benutzt", k, d); if (!k.ding && k.res) { k.ding = k.res; k.res = null; }
   }
   R.benutze = benutze;
@@ -178,7 +178,7 @@
     if (k.drift) { e.d = true; e.l = grenz((x + 0.13 * k.drift) * 4.5 - 0.35 * k.drift + kn * 14, -1, 1); if (M.abs(kn) < 0.0055 && k.stufe || kn * k.drift < -0.004 || (k.q * k.drift < -b * 0.75) || k.psi * k.drift > 0.55 || k.q * k.drift > b * 0.85 || S.def.offen && M.abs(k.q) > b * 0.68) e.d = false; }
     else if (w.klug > 0.15 && M.abs(kn) > 0.0125 && M.abs(kv) > 0.0105 && kn * kv > 0 && (!S.def.offen || M.abs(k.q) < b * 0.4) && k.v > 24 && best < 8 && k.eis <= 0 && !k.luft) { e.d = !k.dalt || !!k.will; e.l = M.sign(kn); }
     if (k.luft && k.hopp) { e.d = true; e.l = M.sign(k.will || kn); } if (k.luft && !k.hopp && k.z > 0.6 && w.klug > 0.4) e.d = true;
-    if (k.ding && k.dingT <= 0 && z.t > 4) { var warte = (k.i * 37 + M.floor(z.t * 2)) % 9; if (/schub|drei/.test(k.ding) ? M.abs(kv) < 0.008 && !k.turbo : k.ding === "blitz" ? vorne(z, k) >= 0 && warte < 2 : k.ding === "welle" ? z.karts.some(function (a) { return a !== k && M.abs(a.s - k.s) < 14; }) : warte < 1) e.x = true; }
+    if (k.ding && k.dingT <= 0 && z.t > 4) { var warte = (k.i * 37 + M.floor(z.t * 2)) % 9; if (/schub|drei/.test(k.ding) ? M.abs(kv) < 0.008 && !k.turbo : k.ding === "blitz" ? vorne(z, k) >= 0 && warte < 2 : k.ding === "falle" ? M.abs(kv) < 0.012 || warte < 1 : k.ding === "kette" ? z.karts.some(function (a) { return a !== k && a.s > k.s && a.s - k.s < 46; }) && warte < 3 : k.ding === "welle" ? z.karts.some(function (a) { return a !== k && M.abs(a.s - k.s) < 14; }) : warte < 1) e.x = true; }
     return e;
   };
   /* Gummiband: Gegner richten sich sanft nach dem besten Menschen */
@@ -202,7 +202,7 @@
       if (art === 5) { melde(z, "welle", k); z.karts.forEach(function (a) { if (a !== k && !a.fern && M.abs(a.s - k.s) < 17) prall(z, a, 0.7); }); }
       if (c.nr === 6 && c.n % 3 === 0) melde(z, "umpolen", k); if (c.nr === 6 && c.n % 3 === 0) z.karts.forEach(function (a) { if (!a.ki && !a.fern && a.schild <= 0) { a.pol = 1 - a.pol; a.polT = 0.4; melde(z, "umpol", a, a.pol); } });
       melde(z, "chefschlag", k, art); return; }
-    c.t -= DT * (c.leben ? 1 : 0.5); if (c.t <= 0 && h && M.abs(h.s - k.s) < 90) { c.t = (z.stufe > 1 ? 5.2 : 6.6) + wuerfel(z) * 2; c.lade = 0.95; melde(z, "cheflade", k, c.nr); }
+    c.t -= DT * (c.leben ? 1 : 0.5); if (c.t <= 0 && h && M.abs(h.s - k.s) < 90) { c.t = (z.stufe > 2 ? 4.4 : z.stufe > 1 ? 5.2 : 6.6) + wuerfel(z) * 2; c.lade = 0.95; melde(z, "cheflade", k, c.nr); }
   }
   /* Uhr der Sonderläufe */
   function uhr(z) { if (z.t < 0 || z.aus || !z.uhr) return; var k = z.mein === undefined ? z.karts.filter(function (a) { return !a.ki; })[0] : z.karts[z.mein]; if (k && k.fertig) return; var v = z.uhr; z.uhr = M.max(0, z.uhr - DT); if (M.ceil(z.uhr) < M.ceil(v) && z.uhr < 5) melde(z, "tick", k, M.ceil(z.uhr)); if (!z.uhr) { z.aus = "zeit"; melde(z, "zeitaus", k); } }

@@ -13,7 +13,8 @@
     falle: pfad('<path style="fill:#ff7ac0" d="M24 4c4 0 5 9 8 11s12 0 13 4-7 7-8 11 3 12 0 14-10-5-13-5-10 7-13 5 1-10 0-14-9-7-8-11 10-2 13-4 4-11 8-11z"/><circle class="zd" cx="19" cy="24" r="2.600"/><circle class="zd" cx="29" cy="24" r="2.600"/>'),
     magnet: pfad('<path style="fill:#ff5b6e" d="M8 6h11v18a5 5 0 0 0 10 0V6h11v18a16 16 0 0 1-32 0z"/><path class="zh" d="M8 6h11v8H8zM29 6h11v8H29z"/>'),
     welle: pfad('<circle style="fill:#a98bff" cx="24" cy="24" r="19"/><circle class="zk" cx="24" cy="24" r="11"/><circle class="zd" cx="24" cy="24" r="4"/>'),
-    jaeger: pfad('<path style="fill:#5ff0ff" d="M4 24l13-5v10zM10 12l12 4-6 6zM10 36l12-4-6-6z"/><path style="fill:#ffe14d" d="M30 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>')
+    jaeger: pfad('<path style="fill:#5ff0ff" d="M4 24l13-5v10zM10 12l12 4-6 6zM10 36l12-4-6-6z"/><path style="fill:#ffe14d" d="M30 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>'),
+    kette: pfad('<path style="fill:#ffe14d" d="M27 2L12 27h8l-4 19L34 19h-9z"/><path style="fill:#5ff0ff" d="M38 8l-8 13h5l-2 10 11-15h-6zM10 10L4 20h4l-1 8 8-11h-4z"/>')
   }; DING.drei2 = DING.drei1 = DING.drei;
   root.RallyePolZeichen = function (p) { return pfad(p ? '<path style="fill:#2fd8ff" d="M8 18h32v12H8z"/>' : '<path style="fill:#ff5b6e" d="M18 8h12v10h10v12H30v10H18V30H8V18h10z"/>'); };
   var KRISTALL = root.RallyeKristall = pfad('<path style="fill:#ffd84a" d="M24 3l13 15-13 27L11 18z"/><path class="zk" d="M11 18h26M24 3v15"/>');
@@ -43,7 +44,7 @@
       var i, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (i = 0; i < S.n; i++) { x0 = Math.min(x0, S.x[i]); x1 = Math.max(x1, S.x[i]); z0 = Math.min(z0, S.z[i]); z1 = Math.max(z1, S.z[i]); } var k = 252 / Math.max(x1 - x0, z1 - z0), ox = 150 - (x0 + x1) / 2 * k, oz = 150 - (z0 + z1) / 2 * k, c = d.createElement("canvas"), g = c.getContext("2d"); c.width = c.height = 300; g.lineJoin = g.lineCap = "round"; g.beginPath(); for (i = 0; i < S.n; i += 2) g.lineTo(S.x[i] * k + ox, S.z[i] * k + oz); g.closePath(); g.strokeStyle = "#170d2b"; g.lineWidth = 25; g.stroke(); g.strokeStyle = "#fff6ff"; g.lineWidth = 13; g.stroke();
       var h = S.h[0], X = S.x[0] * k + ox, Y = S.z[0] * k + oz; g.beginPath(); g.moveTo(X - Math.cos(h) * 13, Y - Math.sin(h) * 13); g.lineTo(X + Math.cos(h) * 13, Y + Math.sin(h) * 13); g.strokeStyle = "#ff4457"; g.lineWidth = 7; g.stroke(); kd = { c: c, k: k, ox: ox, oz: oz };
     }
-    var p = []; function karte(z) { var g = dom.karte.getContext("2d"); g.clearRect(0, 0, 300, 300); g.drawImage(kd.c, 0, 0); z.karts.map(function (k, i) { return i; }).sort(function (a) { return a === ich ? 1 : -1; }).forEach(function (i) { var k = z.karts[i], n = namen[i]; z.S.ort(k.s, k.q, p); g.beginPath(); g.arc(p[0] * kd.k + kd.ox, p[2] * kd.k + kd.oz, i === ich ? 15 : k.chef ? 14 : 10, 0, 7); g.fillStyle = i === ich ? "#ffd84a" : n.farbe || (k.chef ? "#ff4457" : "#a98bff"); g.fill(); g.lineWidth = 5; g.strokeStyle = "#170d2b"; g.stroke(); }); }
+    var p = []; function karte(z) { var g = dom.karte.getContext("2d"); g.clearRect(0, 0, 300, 300); g.drawImage(kd.c, 0, 0); z.karts.map(function (k, i) { return i; }).sort(function (a, b) { return (a === ich ? 1 : 0) - (b === ich ? 1 : 0); }).forEach(function (i) { var k = z.karts[i], n = namen[i]; z.S.ort(k.s, k.q, p); g.beginPath(); g.arc(p[0] * kd.k + kd.ox, p[2] * kd.k + kd.oz, i === ich ? 15 : k.chef ? 14 : 10, 0, 7); g.fillStyle = i === ich ? "#ffd84a" : n.farbe || (k.chef ? "#ff4457" : "#a98bff"); g.fill(); g.lineWidth = 5; g.strokeStyle = "#170d2b"; g.stroke(); }); }
     A.zeige = function (an) { A.an = an; hud.hidden = !an; if (!an) { dom.an.hidden = true; ansageT = 0; } };
 
     A.tick = function (dt, z) {

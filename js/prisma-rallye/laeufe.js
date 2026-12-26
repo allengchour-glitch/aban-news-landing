@@ -45,7 +45,7 @@
     if (l.spiegel) e = S.spiegel(e); e.nr = l.strecke; return e;
   };
   /* Gegner werden je Gebiet besser */
-  L.gegner = function (l, stufe, zahl) { var g = [], w = l.welt || 3, i, K = Object.keys(R.KARTS), n = zahl === undefined ? { rennen: 7, chef: 4 }[l.art] || 0 : zahl, p = [0.915, 0.95, 0.985][stufe === undefined ? 1 : stufe] + (w - 1) * 0.0075; for (i = 0; i < n; i++) { var u = n > 1 ? i / (n - 1) : 0.5; g.push({ kart: K[(i * 5 + (l.n || 0) + 1) % 6], ki: { klug: 0.35 + 0.5 * u + w * 0.02, lage: (i % 3) - 1, grund: p - 0.055 * (1 - u), zug: stufe > 1 ? 0.05 : stufe < 1 ? 0.10 : 0.075 }, platz: i }); }
+  L.gegner = function (l, stufe, zahl) { var g = [], w = l.welt || 3, i, K = Object.keys(R.KARTS), n = zahl === undefined ? { rennen: 7, chef: 4 }[l.art] || 0 : zahl, p = [0.915, 0.95, 0.985, 1.03][stufe === undefined ? 1 : stufe] + (w - 1) * 0.0075; for (i = 0; i < n; i++) { var u = n > 1 ? i / (n - 1) : 0.5; g.push({ kart: K[(i * 5 + (l.n || 0) + 1) % 6], ki: { klug: Math.min(1, 0.35 + 0.5 * u + w * 0.02 + (stufe > 2 ? 0.08 : 0)), lage: (i % 3) - 1, grund: p - 0.055 * (1 - u), zug: stufe > 2 ? 0.04 : stufe > 1 ? 0.05 : stufe < 1 ? 0.10 : 0.075 }, platz: i }); }
     if (l.art === "chef") g[n - 1] = { chef: l.welt, kart: L.CHEFS[l.welt].kart, ki: { klug: 0.9, lage: 0, grund: p - 0.004, zug: 0.09 }, platz: n - 1 }; return g; };
   L.uhrzeit = { prisma: 30, jagd: 75 };
   L.TAGZIEL = { rennen: [["platz", 3], ["platz", 1], ["kr", 15]], zeit: [["ziel", 1], ["turbo", 8], ["sauber", 1]], prisma: [["pol", 12], ["ziel", 1], ["ohne", 1]], drift: [["punkte", 1000], ["punkte", 2500], ["drei", 5]], jagd: [["kr", 25], ["kr", 35], ["kr", 45]] };

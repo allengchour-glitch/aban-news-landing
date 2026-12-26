@@ -4,12 +4,12 @@
 (function (root) {
   "use strict";
   var R = root.RallyeKern, L = root.RallyeLaeufe, ST = root.RallyeStrecken, DT = R.DT, M = Math, MAX = 4, FARBE = ["#ffd84a", "#4fd8ff", "#a2ee4a", "#ff8fd0"], PUNKTE = [15, 12, 10, 8, 6, 4, 2, 1];
-  var MELDET = /^(hopp|drift|stufe|turbo|pol|benutzt|schildweg|panzer|panzeraus|dreher|sturz|zurueck|trick|trickland|land|wand|runde|ziel|richtig|falsch|pad|rampe|wind|blitzstart|welle|getroffen|cheflade|chefschlag|umpolen|ramme|ring|wappen|kombo)$/;
+  var MELDET = /^(hopp|drift|stufe|turbo|pol|benutzt|schildweg|panzer|panzeraus|dreher|sturz|zurueck|trick|trickland|land|wand|runde|ziel|richtig|falsch|pad|rampe|wind|blitzstart|welle|kette|hupe|getroffen|cheflade|chefschlag|umpolen|ramme|ring|wappen|kombo)$/;
   function klemm(x, a, b) { return x < a ? a : x > b ? b : x; } function zahl(x) { return typeof x === "number" && isFinite(x); } function ganz(x, a, b) { return zahl(x) && x === M.floor(x) && x >= a && x <= b; } function r2(x) { return M.round(x * 100) / 100; } function r3(x) { return M.round(x * 1000) / 1000; }
   function text(x, v) { return typeof x === "string" && x.trim() ? x.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 14) : v; }
   function kennung() { var k = ""; try { k = root.sessionStorage.getItem("pr_wer") || ""; } catch (e) {} if (!k) { k = M.random().toString(36).slice(2, 10) + Date.now().toString(36); try { root.sessionStorage.setItem("pr_wer", k); } catch (e) {} } return k; }
   function person(o, k) { o = o || {}; return { k: k, w: String(o.w || "").slice(0, 24), n: text(o.n, "Spieler"), a: ganz(o.a, 0, 3) ? o.a : 0, kart: R.KARTS[o.kart] ? o.kart : "funke", lack: root.RallyeLacke[o.lack] ? o.lack : "feuer", s: /^(funke|zucker|wald|frost|nacht|gold)$/.test(o.s) ? o.s : "funke", h: ganz(o.h, 0, 2) ? o.h : 1 }; }
-  function wahl(o) { o = o || {}; var art = /^(rennen|chef|jagd|drift)$/.test(o.art) ? o.art : "rennen"; return { art: art, s: ST[o.s] && ST[o.s].punkte ? o.s : "bucht", w: ganz(o.w, 1, 6) ? o.w : 1, st: ganz(o.st, 0, 2) ? o.st : 1 }; }
+  function wahl(o) { o = o || {}; var art = /^(rennen|chef|jagd|drift)$/.test(o.art) ? o.art : "rennen"; return { art: art, s: ST[o.s] && ST[o.s].punkte ? o.s : "bucht", w: ganz(o.w, 1, 6) ? o.w : 1, st: ganz(o.st, 0, 3) ? o.st : 1 }; }
   /* die Wahl als Lauf; gibt es ihn in der Kampagne, zählen dort auch die Missionen */
   function lauf(q) { if (q.art === "chef") return L.nach[q.w + "-6"]; var l = L.liste.filter(function (x) { return x.strecke === q.s && x.art === q.art && !x.spiegel; })[0]; return l || L.frei(q.s, false, q.art); }
 
@@ -131,6 +131,7 @@
       var k = z.karts[e.i], n = z.e.length; switch (e.a) {
         case "getroffen": z.geschosse = z.geschosse.filter(function (g) { return g.id !== e.g; }); z.fallen = z.fallen.filter(function (g) { return g.id !== e.g; }); if (e.x === rl.ich) { z.karts[rl.ich].zahl.treff++; R.kombo(z, z.karts[rl.ich], "treffer"); } break;
         case "welle": z.karts.forEach(function (a) { if (!a.fern && M.abs(a.s - k.s) < (k.chef ? 17 : 22) && R.prall(z, a, 0.7)) { z.e.push({ a: "getroffen", i: a.i, x: k.i, g: 0 }); } }); break;
+        case "kette": z.karts.forEach(function (a) { if (!a.fern && a !== k && a.s > k.s && a.s - k.s < 46 && R.prall(z, a, 0.65)) { z.e.push({ a: "getroffen", i: a.i, x: k.i, g: 0 }); } }); break;
         case "umpolen": z.karts.forEach(function (a) { if (!a.ki && !a.fern && a.schild <= 0) { a.pol = 1 - a.pol; a.polT = 0.4; aus.push({ a: "umpol", i: a.i, x: a.pol }); } }); return;
         case "ramme": var c = z.karts[e.x]; if (c && c.chef && !c.fern && R.prall(z, c, 0.6)) z.e.push({ a: "getroffen", i: c.i, x: k.i, g: 0 }); return;
         case "ziel": case "runde": break;
@@ -174,7 +175,7 @@
       var q = X.wahl, p = N.P.aktiv(); m.schau(q.art === "chef" ? L.nach[q.w + "-6"].strecke : q.s, "flug"); m.kopf(e, "Strecke", WAS[q.art]); m.teilung(e, ARTEN, q.art, "Art", function (v) { X.nimm({ art: v }); m.neuMalen({}); }); var r = E("div", "rolle r-strecken", "", e);
       function wahl(name, klein, farbe, an, off, f) { var b = E("button", (an ? "an" : "") + (off ? "" : " zu"), (off ? "" : m.Z("schloss")) + "<b>" + name + "</b><small>" + klein + "</small>", r); b.type = "button"; b.disabled = !off; b.style.setProperty("--f", farbe); b.addEventListener("click", function () { f(); m.neuMalen({}); }); }
       if (q.art === "chef") L.GEBIETE.forEach(function (g) { wahl(g.chef, g.name, g.farbe, q.w === g.nr, N.P.gebiet(g.nr, p), function () { X.nimm({ w: g.nr }); }); }); else Object.keys(ST).filter(function (n) { return ST[n] && ST[n].punkte; }).sort(function (a, b) { return ST[a].welt - ST[b].welt; }).forEach(function (n) { var g = L.GEBIETE[ST[n].welt - 1]; wahl(ST[n].name, g.name, g.farbe, q.s === n, N.P.gebiet(ST[n].welt, p), function () { X.nimm({ s: n }); }); });
-      if (/rennen|chef/.test(q.art)) m.teilung(e, [[0, "Leicht"], [1, "Mittel"], [2, "Schwer"]], q.st, "Stärke der Gegner", function (v) { X.nimm({ st: v }); }); knopf(e, { t: "Fertig", z: "haken", k: "gross", f: function () { m.zurueck(); } });
+      if (/rennen|chef/.test(q.art)) m.teilung(e, [[0, "Leicht"], [1, "Mittel"], [2, "Schwer"], [3, "Alptraum"]], q.st, "Stärke der Gegner", function (v) { X.nimm({ st: v }); }); knopf(e, { t: "Fertig", z: "haken", k: "gross", f: function () { m.zurueck(); } });
     });
     m.blatt("netzergebnis", function (e) {
       m.platz(1); var l = N.spiel.lauf, art = l.art; e.style.setProperty("--f", L.GEBIETE[l.welt - 1].farbe); var t = E("div", "e-titel", '<p>' + esc(l.name) + '</p><h2 id="blattname"></h2>', e), ol = E("ol", "r-tabelle", "", e), st = E("p", "r-stand", "", e), r = E("div", "stapel", "", e), alt = "", kn = "";

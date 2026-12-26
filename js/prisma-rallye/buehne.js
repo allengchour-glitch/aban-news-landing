@@ -16,11 +16,12 @@
     /* läuft es zu langsam, wird das Bild gröber */
     var lang = 0, gut = 0; B.guete = function (ms) { if (soft || opt.fest) return; lang = lang * 0.95 + (ms > 24 && ms < 200 ? 1 : 0) * 0.05; if (lang > 0.6 && gut-- < 0) { lang = 0; gut = 240; if (PR > 1) { PR = M.max(1, PR - 0.35); B.groesse(); } else if (stufe > 0) B.setzeStufe(stufe - 1); } };
 
-    B.weg = function () { karts.forEach(function (k) { k.K.weg(); k.spur.weg(); k.licht.weg(); }); karts.length = 0; if (B.geist) { B.geist.K.weg(); B.geist = null; } if (A) A.weg(); if (E) E.weg(); A = E = scene = null; };
+    B.weg = function () { karts.forEach(function (k) { k.K.weg(); k.spur.weg(); k.licht.weg(); }); karts.length = 0; if (marke) { marke.geometry.dispose(); marke.material.dispose(); marke = null; } if (B.geist) { B.geist.K.weg(); B.geist = null; } if (A) A.weg(); if (E) E.weg(); A = E = scene = null; };
     /* def: Strecke, liste: [{kart, lack, fahrer, anzug}], ich: eigener Platz oder -1 */
     B.lade = function (strecke, liste, ich, gd) {
       B.weg(); scene = B.scene = new T.Scene(); St = B.St = strecke; A = B.A = root.RallyeWelt(T, W, D, scene, strecke, { klein: klein }); E = B.E = root.RallyeEffekte(T, W, scene, { klein: klein }); G.u.kraft.value = A.F.kraft; G.u.ecke.value = 0.6; B.ich = ich === undefined ? 0 : ich;
       liste.forEach(function (l, i) { var K = root.RallyeKart(T, W, scene, { kart: l.kart, lack: l.lack, fahrer: l.fahrer, anzug: l.anzug, nr: i, fern: i !== B.ich && klein }); if (l.chef) chefschmuck(K, l.chef); karts.push({ gr: l.chef ? 1.34 : 1, chef: l.chef, K: K, spur: E.spur(46, 0.92, false), licht: E.spur(20, 0.75, true), s: 0, q: 0, h: 0, y: 0, hebe: 0, roll: 0, x: 0, z: 0, an: 0 }); });
+      marke = null; if (karts[B.ich]) { marke = new T.Mesh(new T.OctahedronGeometry(0.34, 0), W.licht("#ffd84a", "float f=pow(1.-abs(dot(normalize(vN),normalize(cameraPosition-vP))),1.2);c.a=.55+f*.45;", {})); marke.material.depthTest = false; marke.renderOrder = 95; marke.frustumCulled = false; marke.scale.set(1, 1.7, 1); scene.add(marke); }
       B.geist = gd ? geist(gd) : null; kopf = null; geschosse.forEach(function (m) { m.visible = false; }); geschosse = []; fallen = {}; B.groesse(); return A;
     };
 
@@ -43,13 +44,14 @@
     var L_ = { 1: "#ff7a3a", 2: "#ff4fa8", 3: "#2fe0d0", 4: "#ff7ab8", 5: "#5ab4ff", 6: "#8a5fff" };
 
     /* ---------- Karts setzen ---------- */
-    var kopf = null, geschosse = [], fallen = {}, gkugel = new T.SphereGeometry(0.75, 16, 12), gstoff = null;
+    var kopf = null, marke = null, geschosse = [], fallen = {}, gkugel = new T.SphereGeometry(0.75, 16, 12), gstoff = null;
     function rampe(k) { var f = St.fach[M.floor(St.mod(k.s) / 24)] || [], i; for (i = 0; i < f.length; i++) if (f[i].a === "rampe") { var d = St.mod(k.s - f[i].s); if (d <= f[i].l && k.q > f[i].q0 - 1 && k.q < f[i].q1 + 1) return d / f[i].l * 1.7; } return 0; }
     function setze(dt, k, a, alpha, z) {
       var s = k.s, q = k.q, zh = k.z, psi = k.psi; if (a.vs !== undefined && M.abs(s - a.vs) < 5) { s = a.vs + (s - a.vs) * alpha; q = a.vq + (q - a.vq) * alpha; zh = a.vz + (zh - a.vz) * alpha; psi = a.vp + (psi - a.vp) * alpha; }
       St.ort(s, q, o); var re = k.luft && !k.hopp ? 0 : rampe(k); if (re > 0 || !k.luft) a.hebe = re > a.hebe || re === 0 && a.hebe < 0.05 ? re : M.max(re, a.hebe - dt * 9); else a.hebe = M.max(0, a.hebe - dt * (k.vz < 0 ? 2.4 : 0.4));
       var g = St.bei(St.g, s), h = o[3] + psi; a.x = o[0]; a.y = o[1] + zh + a.hebe; a.z = o[2]; a.h = h; a.o = o[1]; a.sicht = !(k.fall > 0 && k.fall < 0.35);
       var r = a.K.g.rotation, st = M.atan(g) * C(psi) + (re > 0 ? 0.18 : 0); a.st = (a.st || 0) + (st - (a.st || 0)) * M.min(1, dt * 12); a.K.g.position.set(a.x, a.y, a.z); r.set(-a.st, PI - h, 0, "YXZ"); a.K.g.scale.setScalar(a.gr);
+      if (a.platzAlt === undefined) a.platzAlt = k.platz; else if (k.platz !== a.platzAlt && z.t > 1 && !k.fertig) { a.pose = k.platz < a.platzAlt ? "kart_lachen" : "kart_schreck"; a.poseT = 0.7; a.platzAlt = k.platz; } if (a.poseT > 0) { a.poseT -= dt; if (a.poseT <= 0) a.pose = undefined; }
       a.K.tick(dt, { l: k.lenk, v: k.v, drift: k.drift, turbo: k.turbo, plus: k.plus, luft: k.luft, pol: k.pol, schild: k.schild, dreh: k.dreh, trick: k.trick, wiese: k.wiese, unver: k.unver, z: zh + a.hebe, jubel: k.fertig || a.jubel > 0, pose: a.pose, blick: a.blick, kd: a.kd || 0 }, B.zeit); if (a.jubel > 0) a.jubel -= dt;
       /* Funken beim Driften, Staub, Turbolicht, Spuren */
       var fx = S(h), fz = -C(h), rx = C(h), rz = S(h), hx = a.x - fx * 0.95, hz = a.z - fz * 0.95, da = v3.set(a.x, a.y, a.z).distanceTo(kam.position) < 90, R = M.random;
@@ -66,12 +68,13 @@
     B.merke = function (z) { z.karts.forEach(function (k, i) { var a = karts[i]; if (a) { a.vs = k.s; a.vq = k.q; a.vz = k.z; a.vp = k.psi; } }); };
 
     /* ---------- Kamera ---------- */
-    B.kamera = { art: "fahrt" }; var fov = 66, kh = 0, ky = 0, kq = 0, seit = 0, erste = true, blick = new T.Vector3();
+    B.kamera = { art: "fahrt" }; var fov = 66, kh = 0, ky = 0, kq = 0, seit = 0, erste = true, blick = new T.Vector3(), letzteArt = null, wechsel = 0, altPos = new T.Vector3(), tmpPos = new T.Vector3();
     B.schnitt = function () { erste = true; };
     /* schiebt das Bild zur Seite, damit neben einem Menü Platz bleibt (Anteil der Breite und Höhe) */
     B.versatz = function (x, y) { if (B.vx === x && B.vy === y) return; B.vx = x; B.vy = y; if (x || y) kam.setViewOffset(BW, BH, x * BW, y * BH, BW, BH); else kam.clearViewOffset(); };
     function kamera(dt, z) {
       var K = B.kamera, k, a, f = function (r) { return erste ? 1 : 1 - M.exp(-dt * r); };
+      var modus = K.f ? "film" : K.art || "fahrt"; if (modus !== letzteArt) { if (letzteArt !== null && (kam.position.x || kam.position.y || kam.position.z)) { altPos.copy(kam.position); wechsel = 0.55; } letzteArt = modus; }
       if (K.f) { K.t = (K.t || 0) + dt; K.f(kam, K.t, blick, B); kam.up.set(S(K.roll || 0), 1, 0); kam.lookAt(blick); if (K.fov && kam.fov !== K.fov) { kam.fov = K.fov; kam.updateProjectionMatrix(); } erste = true; B.E.linien.material.uniforms.k.value = K.linien || 0; }
       else if (K.art === "kreis") { K.t = (K.t || 0) + dt; a = karts[K.i === undefined ? B.ich : K.i]; var w = K.t * (K.tempo || 0.45) + (K.w || 0), ab = K.ab || 5.4; kam.position.set(a.x + C(w) * ab, a.y + (K.h || 1.9), a.z + S(w) * ab); blick.set(a.x, a.y + 1, a.z); kam.up.set(0, 1, 0); kam.lookAt(blick); if (kam.fov !== 50) { kam.fov = 50; kam.updateProjectionMatrix(); } fov = 50; B.E.linien.material.uniforms.k.value = 0; erste = true; }
       else {
@@ -79,8 +82,9 @@
         kh = erste ? hz : kh + winkel(hz - kh) * f(k.drift ? 5.2 : 7.5); var di = (hoch ? 7.2 : 5.9) + (k.turbo > 0 ? 1.0 : 0) + k.v * 0.018, ho = hoch ? 3.6 : 2.75; seit = erste ? di : seit + (di - seit) * f(4); if (K.zurueck) { kam.position.set(a.x + S(a.h) * 6, a.y + 2.4, a.z - C(a.h) * 6); blick.set(a.x - S(a.h) * 6, a.y + 1, a.z + C(a.h) * 6); }
         else { ky = erste ? a.y : ky + (a.y - ky) * f(k.luft ? 5 : 11); ort.set(a.x - S(kh) * seit, ky + ho - (k.luft ? 0.25 : 0), a.z + C(kh) * seit); kam.position.copy(ort); blick.set(a.x + S(kh) * 7, ky + 1.15 + (a.y - ky) * 0.5, a.z - C(kh) * 7); }
         if (B.wackel > 0) { var q = B.wackel * (opt.ruhig ? 0 : 1); kam.position.x += (M.random() - 0.5) * q; kam.position.y += (M.random() - 0.5) * q * 0.7; B.wackel = M.max(0, B.wackel - dt * 1.6); }
-        kam.up.set(S(-(k.drift || 0) * 0.035 - a.K.steuer * 0.02) * C(kh), 1, S(-(k.drift || 0) * 0.035 - a.K.steuer * 0.02) * S(kh)); kam.lookAt(blick); var zf = (hoch ? 78 : 64) + klemm(k.v - 30, 0, 14) * 0.4 + (k.turbo > 0 ? 11 : 0); if (opt.ruhig) zf = 68; fov = erste ? zf : fov + (zf - fov) * f(k.turbo > 0 ? 7 : 3); kam.fov = fov; kam.updateProjectionMatrix(); var lk = E.linien.material.uniforms.k; lk.value += ((opt.ruhig ? 0 : k.turbo > 0 ? 1 : k.wind > 0.5 ? 0.35 : 0) - lk.value) * f(6); erste = false;
+        kam.up.set(S(-(k.drift || 0) * 0.035 - a.K.steuer * 0.02) * C(kh), 1, S(-(k.drift || 0) * 0.035 - a.K.steuer * 0.02) * S(kh)); kam.lookAt(blick); var zf = (hoch ? 78 : 64) + klemm(k.v - 30, 0, 14) * 0.4 + (k.turbo > 0 ? 14 : 0); if (opt.ruhig) zf = 68; fov = erste ? zf : fov + (zf - fov) * f(k.turbo > 0 ? 7 : 3); kam.fov = fov; kam.updateProjectionMatrix(); var lk = E.linien.material.uniforms.k; lk.value += ((opt.ruhig ? 0 : k.turbo > 0 ? 1 : k.wind > 0.5 ? 0.35 : k.v > 35 ? 0.3 : 0) - lk.value) * f(6); erste = false;
       }
+      if (wechsel > 0) { wechsel -= dt; var wq = klemm(wechsel / 0.55, 0, 1); wq = wq * wq * (3 - 2 * wq); tmpPos.copy(kam.position); kam.position.lerpVectors(tmpPos, altPos, wq); }
       kam.updateMatrixWorld(true); G.u.riss.value = M.max(0, G.u.riss.value - dt * 2.4);
     }
 
@@ -101,6 +105,7 @@
         case "kombo": ["#ff5b6e", "#ffe14d", "#2fd8ff"].forEach(function (c, i) { E.ring(x, y + 0.3 + i * 0.7, zz, c, 9 - i * 2, 0.55 + i * 0.12, i ? 1 : 0); }); E.burst(x, y + 1, zz, 60, ["#ff5b6e", "#ffb03a", "#ffe14d", "#a2ee4a", "#2fd8ff", "#c77dff"], { v: 14, art: 1, gross: 0.85, dauer: 1, vx: fx, vz: fz }); a.jubel = 1.2; if (ich) { B.wackel = 0.2; if (!opt.ruhig) G.u.riss.value = 0.7; } break;
         case "wand": E.burst(x + C(a.h) * e.x, y + 0.5, zz + S(a.h) * e.x, 14, ["#ffd24a", "#ffffff"], { v: 7, vx: fx * 0.7, vz: fz * 0.7, gross: 0.35 }); a.K.stoss(1.6); if (ich) B.wackel = 0.2; break; case "rempler": E.burst(x, y + 0.6, zz, 6, ["#ffffff", "#ffe14d"], { v: 5, vx: fx, vz: fz, gross: 0.35 }); break;
         case "welle": E.ring(x, y + 0.4, zz, "#ff6fe0", 24, 0.7); E.ring(x, y + 0.9, zz, "#ffffff", 18, 0.6); E.burst(x, y + 0.8, zz, 34, ["#ff6fe0", "#a98bff", "#ffffff"], { v: 18, flach: 1, gross: 0.7 }); if (ich) B.wackel = 0.3; break; case "zurueck": E.ring(x, y + 1, zz, "#8fe9ff", 4, 0.5, 1); E.burst(x, y + 1, zz, 18, ["#8fe9ff", "#ffffff"], { v: 5 }); break;
+        case "kette": E.ring(x, y + 0.9, zz, "#5ff0ff", 12, 0.5, 1); E.burst(x, y + 1, zz, 30, ["#5ff0ff", "#ffe14d", "#ffffff"], { v: 13, art: 1, gross: 0.6, vx: fx, vz: fz }); if (ich) B.wackel = M.max(B.wackel, 0.18); break; case "hupe": E.ring(x, y + 1.9, zz, "#ffffff", 2.8, 0.35, 1); E.burst(x, y + 1.9, zz, 8, ["#ffffff", F[4]], { v: 4, gross: 0.35, dauer: 0.35 }); break;
         case "cheflade": E.ring(x, y + 0.3, zz, L_[e.x], 5, 0.9); E.burst(x, y + 2.4, zz, 16, [L_[e.x], "#ffffff"], { v: 4, gross: 0.5, vx: fx * 1.5, vz: fz * 1.5 }); a.K.stoss(3); break; case "chefschlag": E.ring(x, y + 0.8, zz, "#ffffff", 7, 0.4, 1); E.burst(x, y + 0.8, zz, 30, [L_[a.chef] || "#ff6fe0", "#ffffff"], { v: 11, gross: 0.7, vx: fx, vz: fz }); a.K.stoss(-3); B.wackel = M.max(B.wackel, 0.14); break;
         case "panzer": case "panzeraus": E.ring(x, y + 1, zz, "#ffd24a", e.a === "panzer" ? 9 : 18, 0.6, 1); E.ring(x, y + 0.3, zz, "#ffffff", 12, 0.5); E.burst(x, y + 1.2, zz, e.a === "panzer" ? 40 : 90, ["#ffd24a", "#ffffff", L_[a.chef] || "#ff6fe0"], { v: 16, art: 2, gross: 0.8, dauer: 1, fall: 9, vx: fx, vz: fz }); B.wackel = 0.35; if (!opt.ruhig) G.u.riss.value = 0.8; break;
         case "umpol": E.ring(x, y + 1, zz, root.RallyePol[k.pol], 6, 0.5, 1); E.burst(x, y + 1.2, zz, 26, [root.RallyePol[k.pol], "#6a3fff"], { v: 9, vx: fx, vz: fz, gross: 0.6 }); if (ich) B.wackel = 0.3; break;
@@ -116,7 +121,7 @@
     /* eine Bildzeit. z: Rennzustand, alpha: Anteil zum nächsten Rechenschritt */
     B.tick = function (dt, z, alpha) {
       B.zeit += dt; B.dt = dt; U.t.value = B.zeit; U.puls.value *= M.exp(-dt * 6); U.linie.value = BH * PR * 1.1; if (B.takt) { B.takt(dt); }
-      z.karts.forEach(function (k, i) { if (karts[i]) setze(dt, k, karts[i], alpha === undefined ? 1 : alpha, z); }); var e = karts[B.ich] || karts[0]; if (e) U.held.value[0].set(e.x, e.y + 0.5, e.z);
+      z.karts.forEach(function (k, i) { if (karts[i]) setze(dt, k, karts[i], alpha === undefined ? 1 : alpha, z); }); if (marke) { var mk = karts[B.ich] || karts[0]; if (mk) { marke.visible = !!mk.sicht; marke.position.set(mk.x, mk.y + 3.15 + M.sin(B.zeit * 3.2) * 0.16, mk.z); marke.rotation.y = B.zeit * 2.4; } } var e = karts[B.ich] || karts[0]; if (e) U.held.value[0].set(e.x, e.y + 0.5, e.z);
       kamera(dt, z); A.tick(dt, B.zeit, z, kam.position); flug(z); E.tick(dt);
     };
     B.male = function () { G.male(scene, kam); };
