@@ -138,6 +138,7 @@ dialog#studien{width:min(1136px,96vw)}
 #sdFinger span+span{border-left:1px solid #32463d}
 #sdFinger strong,#sdFinger small{display:block;line-height:1.45}
 #sdFinger strong{color:#c9fa90;font-size:14px}
+#sdFinger.sdHalten strong{color:#92e4d7}
 #sdFinger small{color:#d9eee4;font-size:12px}
 #studien #sdZeitlupe{padding:2px 5px;font-size:15px;font-weight:800;min-height:46px}
 #sdErsatz{padding:12px 14px;color:var(--sdGrau);font-size:14px}
