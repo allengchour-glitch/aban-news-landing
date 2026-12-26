@@ -1,3 +1,11 @@
+# R526 · 26.12.2026 · Inhaberentscheid ausgeführt
+
+**KAUFZIEL_20261226 OFFEN** · Shopify ab createdAt > 2026-12-26T10:51:30Z bis 15:11:38Z ohne Bestellung oder Folgeseite. Im nächsten bestehenden Lauf ab Start prüfen. #1059 unverändert ohne Versandnachweis. Tagesabrufe R519 und R524 nicht wiederholen. Automation aktiv 08/14/19 Europe/Zurich. Keine neue Muse-Datei oder neue Originale für Cascade.
+
+**VORLAUF** · [R526 mit den vier unveränderten IDs](https://github.com/allengchour-glitch/aban-news-landing/blob/c5f54a7d76d9158827de222834af5b4b75aa0c0c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L199) bestätigt. Die drei Threads-Einträge mit rueckhol-0907 sind auf ausdrücklichen Entscheid DRAFT, keine erneute Freigabe oder Rückfrage. Nur Wecker 28.12. 11 Uhr in WoopSocial terminiert. Kanalzustand massgebend. Kein neuer Post. Weitere Tage bis 02.01. offen. Metricool UNAUTHORIZED. ID 485711407 vor 20.05 am Original prüfen. Keine Kopien.
+
+**SEO-KAUFWEG** · Mini-Drucker 15449432162689 deutsche FAQ auf CHF 4.90 korrigiert, FR unverändert auf aktuelle Quelle bestätigt. IndexNow DE 16.21.39 Uhr HTTP 200, keine Doppelmeldung. Mit Muse abgeglichen und drei fehlende französische Bildbeschreibungen der Katzenhängematte 16610153759111 ergänzt. SEO-30 weiterhin zwei direkte Ziele, ältere Entscheide zu Uhr und Ratgeber bleiben offen. Vergleich 19.–25.12. und 27.12.–02.01. im regulären Tagesabruf frühestens 03.01.2027. FR noindex beibehalten.
+
 # R525 · 26.12.2026 · Manuelle Fortsetzung
 
 **KAUFZIEL_20261226 OFFEN** · Shopify ab createdAt > 2026-12-26T10:51:30Z bis 14:43:17Z ohne Bestellung oder Folgeseite. Im nächsten bestehenden Lauf ab Start prüfen. #1059 ohne Fulfillment oder Fortura-Versandnachweis. Keine neue BFS-Antwort. Tagesabfragen R519 und R524 erhalten. Neue Meta-Mail der drei Videoanzeigen gegengeprüft, effektiv aktiv, keine Belege für tatsächliche Auslieferung. Keine neue Muse-Datei.
