@@ -1,3 +1,9 @@
+# R530 · 26.12.2026 · Suno
+
+[«Licht auf Gold» A geprüft](https://github.com/allengchour-glitch/aban-news-landing/blob/39289a1f125a3e5783aac255148904dd0f0710ee/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L285). Die unveränderte R498-WAV liegt in /workspace/shared/downloads/Cascade-Suno-Tonvergleich.html. Die Seite vergleicht künftig den Export lokal mit der Referenz. A/B/C und Nachweise für den Werbeeinsatz fehlen weiter. Bild und Ton am fertigen Film abnehmen. Keine neue Musik oder Stimme hinzufügen.
+
+**KAUFZIEL_20261226 OFFEN** · R529 bis 16:37:09Z. Dieser manuelle Musikauftrag wiederholt weder die Kauf- noch die Tagesabfragen. WoopSocial unverändert. **SEO-30** · DE/FR-Ziele zu 591 ml in sg-trinken geprüft. Der Filter bietet nur zwei Grössen. Entwurf einer zusätzlichen Verlinkung der vorhandenen 591-ml-Angabe zum Editor der Variante 55777979695489, allgemeiner Keramik-Link bleibt bestehen. Vor Änderung die konkrete Freigabe zur Kollektion 688590094721 und beide Fassungen prüfen.
+
 # R529 · 26.12.2026 · Theme live
 
 **Tasseneditor 15422823465345** · [Inhaberfreigabe ausgeführt](https://github.com/allengchour-glitch/aban-news-landing/blob/6ec8e212be062c1c7990b081fd278ef30d1314df/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L262). Shopify 217034654087 am 26.12. um 17.37.54 Uhr Zürich veröffentlicht. Beide Dateiprüfsummen, sechs mobile Zustände und drei französische Druckvorschauen bestätigt. R528 erledigt, keine erneute Theme-Freigabe oder Veröffentlichung.
