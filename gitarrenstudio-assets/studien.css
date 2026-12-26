@@ -349,3 +349,53 @@ dialog#studien:has(#sdTag:not([hidden])){width:min(590px,97vw)}
  #studien .sdTonKopf{gap:6px}
  #sdTonOrt{font-size:12px}
 }
+
+/* Timing pro Percussion-Schlag. Die Mitte der Spur ist immer die Zählzeit. */
+#studien:has(#sdMessung:not([hidden])){width:min(670px,100vw)}
+#sdTaktcoach{border-radius:18px;background:#19312a;border:1px solid #335348;padding:14px}
+#sdTaktName{display:block;font-size:16px;line-height:1.3}
+#sdTaktWahl,#sdTaktAudio{display:flex;gap:6px;align-items:stretch}
+#sdTaktWahl{margin-bottom:10px}
+#sdTaktAudio{margin:10px 0 6px}
+#studien #sdTaktcoach button{flex:1;padding:5px 7px;background:#2a463d;font-size:14px;white-space:normal}
+#studien #sdTaktcoach #sdHalbtakt{flex:0 0 50px}
+#studien #sdTaktAudio :is(#sdVorbild,#sdNachklang):not([aria-pressed=true])::before{content:'';display:inline-block;border:5px solid transparent;border-left:8px solid currentColor;vertical-align:baseline}
+#studien #sdTaktcoach #sdVorbild{background:var(--sdGruen);color:#132719}
+#studien #sdTaktcoach #sdNachklang{background:var(--sdMeer);color:#142c29}
+#studien #sdTaktcoach #sdTaktAudio button[aria-pressed=true]{background:#fff2d4;color:#34220e}
+#studien #sdTaktWahl button[aria-pressed=true]{color:var(--sdGruen);border-color:#a1e48b;background:#10251e}
+#sdTaktStatus{display:block;color:#c7dbd1;font-size:12px}
+#sdTaktLauf{display:block;height:5px;width:100%;margin:8px 0;accent-color:var(--sdMeer)}
+#sdTaktSkala{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;color:#bbd0c9;font-weight:700;margin:13px 0 6px}
+#sdTaktFenster{color:var(--sdGruen)}
+#sdTaktZeilen{display:grid;gap:3px;max-height:270px;overflow:auto;scrollbar-width:thin}
+#studien #sdTaktZeilen button{display:grid;grid-template-columns:30px 78px 1fr 97px;align-items:center;text-align:left;gap:6px;font-size:13px;font-variant-numeric:tabular-nums;min-height:42px;background:#0e211c;border-radius:9px;--mark:#ffbd80}
+#studien #sdTaktZeilen [data-art=passt]{--mark:var(--sdGruen)}
+#studien #sdTaktZeilen [data-art=fehlt]{--mark:#ff9f99}
+#studien #sdTaktZeilen button[aria-pressed=true]{border-color:var(--mark);background:#243d34}
+#sdTaktZeilen b{color:#d4e7dd}
+#sdTaktZeilen button span:last-child{text-align:right;color:var(--mark)}
+#sdTaktZeilen .sdZeitspur{position:relative;background:#4f655b;height:2px}
+.sdZeitspur::before,.sdZeitspur::after,.sdZeitspur i{position:absolute;content:'';left:50%;top:50%;transform:translate(-50%,-50%)}
+.sdZeitspur::before{width:var(--fenster);height:20px;border-radius:4px;background:#a4ff821e}
+.sdZeitspur::after{height:25px;width:1px;background:#b8dbbd9e}
+.sdZeitspur i{z-index:1;width:10px;height:10px;box-shadow:0 0 0 2px #0e211c;border-radius:50%;background:var(--mark)}
+#sdTaktZeilen [data-art=fehlt] .sdZeitspur i{background:#13271f;border:2px solid var(--mark)}
+#sdTaktZeilen [data-art=extra] .sdZeitspur i{border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}
+#sdTaktRat{font-size:14px;line-height:1.5;color:#f3f6ed;margin:12px 0}
+#sdTaktWeiter{display:flex;gap:6px}
+#studien #sdTaktcoach #sdTakt3d{background:var(--sdGruen);color:#152b1f}
+#studien #sdTaktcoach #sdTaktNeu{flex:0 0 33%;color:#e8fff5}
+#studien #sdMessung #sdZwischen{background:#203e36;border-radius:11px;color:#c8ffde;padding:10px;font-weight:700;font-size:14px}
+@media(max-width:520px){
+ #sdTaktcoach{padding:11px}
+ #studien #sdTaktcoach button{font-size:13px}
+ #studien #sdTaktZeilen button{grid-template-columns:26px 69px 1fr 82px;gap:4px;font-size:12px}
+ #studien #sdTaktcoach #sdHalbtakt{flex-basis:44px}
+ #sdTaktRat{font-size:13px}
+ #studien #sdMessung>p{font-size:13px}
+}
+@media(max-width:355px){
+ #studien #sdTaktZeilen button{grid-template-columns:23px 51px 1fr 77px;font-size:11px}
+ #studien #sdTaktAudio button{font-size:12px}
+}
