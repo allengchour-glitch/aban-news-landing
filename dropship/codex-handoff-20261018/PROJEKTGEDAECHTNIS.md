@@ -1,3 +1,13 @@
+# R525 · 26.12.2026 · Manuelle Fortsetzung
+
+**KAUFZIEL_20261226 OFFEN** · Shopify ab createdAt > 2026-12-26T10:51:30Z bis 14:43:17Z ohne Bestellung oder Folgeseite. Im nächsten bestehenden Lauf ab Start prüfen. #1059 ohne Fulfillment oder Fortura-Versandnachweis. Keine neue BFS-Antwort. Tagesabfragen R519 und R524 erhalten. Neue Meta-Mail der drei Videoanzeigen gegengeprüft, effektiv aktiv, keine Belege für tatsächliche Auslieferung. Keine neue Muse-Datei.
+
+**VORLAUF** · [R525 mit allen vier IDs](https://github.com/allengchour-glitch/aban-news-landing/blob/e194c5562bfaab0e789984a1d67c8f54809d6887/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L176) auf dem Übergabebranch bestätigt. WoopSocial 210007068004843520 mit bestehenden Threads-Terminen vom 27.–30.12. um 11 Uhr. Ausdrückliche Entscheidung zu DRAFT für 27./29./30. wegen rueckhol-0907 ausstehend. 28.12. Wecker erhalten. Kein neuer Post. Metricool nur lesend, derzeit UNAUTHORIZED. 476001422 ohne Pflichtmusikbeleg. 485711407 um 20.05 vor Fälligkeit am Original prüfen. Keine Kopien.
+
+**SEO-KAUFWEG** · 23 fehlende FR-Texte für Paperang 15449432162689 ergänzt und 23/23 öffentlich bestätigt. Nur die deutsche FAQ nach konkretem Ja auf den publizierten Standardversand CHF 4.90 unter CHF 50 nach Rabatt korrigieren. Papierfoto bei Auswahl weiterhin offen. Die Bestätigung für die FR-Beschreibung der Uhr und frühere SEO-30-Vorschläge bleiben offen. Erste vollständige Vergleichsfenster frühestens am 03.01. prüfen. FR noindex erhalten.
+
+**SOCIAL_WACHSTUM_1212** · R524-Messung und genau eine geplante Änderung am Einstieg beibehalten. Cascade Modell 1 mit vier SRT-Zeitmarken geprüft. Erst echte Originale, Rechte und Abnahme, dann WoopSocial.
+
 # R524 · 26.12.2026 · Nachmittag
 
 **KAUFZIEL_20261226 OFFEN** · Shopify nach createdAt > 2026-12-26T10:51:30Z bis 13:00:20Z ohne Bestellung oder weitere Seite. Ab Start gemäss §22 weiterprüfen. #1059 UNFULFILLED. Keine neue Fortura- oder BFS-Antwort. Alte Wachen beendet. R519-Tagesabrufe und R524 WoopSocial heute nicht wiederholen.
