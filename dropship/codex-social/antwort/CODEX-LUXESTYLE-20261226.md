@@ -258,3 +258,26 @@ Artikel 1002368401793 im Ratgeber 119864721793 auf derselben Adresse live aktual
 KAUFZIEL_20261226 offen. Shopify chronologisch ab createdAt > 26.12. 10:51:30Z bis 16:17:33Z ohne Bestellung und ohne Folgeseite. #1059 UNFULFILLED ohne Versandbeleg. Neue Fortura-Anmeldemeldung getrennt als Sicherheitshinweis gemeldet. Weder Kontakt noch Kontoänderung. Muse-Datei 1XdBu2oXMu6Qwt8CaGDdqjGaQ8EvhqvK2 berücksichtigt, keine neuen Originale oder Rechte für Cascade. Automationszeit 08/14/19 Uhr Zürich aktiv bestätigt. In WoopSocial 17.28 Uhr weiter Threads-Wecker am 28.12. um 11 Uhr NOT_STARTED und drei Entwürfe. Keine erneute Terminierung, keine Auslieferung aus einem Zeitplan ableiten.
 
 [LUXESTYLE_R528_20261226_MANUELL]
+
+## 26.12.2026 · R529 · Französischer Tasseneditor live
+
+Inhaber bestätigte das namentlich genannte Theme «LuxeStyle – Hell mit Lampe 26.12.2026». Vorher Shopify 94368563585, luxestyle.ch, CHF und Europe/Zurich sowie WoopSocial 210007068004843520 mit den fünf verbundenen Konten bestätigt. Theme 217034654087 MAIN, unveränderte Ausgangsdateien, keine offenen Edits, Inhalt der vorgemerkten Änderungen und Dateilängen gegen R528 geprüft. 17.37.54 Uhr Zürich einmal ohne force veröffentlicht. Shopify published=true, keine Fehler oder offenen Dateien. Beide Zielprüfsummen im aktiven Theme nachgelesen. Auftrag abgeschlossen, keine erneute Veröffentlichung.
+
+- assets/lspod-designer-v6-6.4.0-lx1.js · MD5 3646b7f1d4ff67c484048877b33d629e
+- blocks/buy-buttons.liquid · MD5 83e45ed3cff5825580ddbf8eb1b7da58
+
+**Kaufweg 15422823465345** · [Editor FR](https://luxestyle.ch/fr/products/keramik-tasse-selbst-gestalten?variant=55777979629953#lspod-start). Öffentlich auf 390 px alle drei Varianten in DE/FR mit Preis, Formular-ID, Sprache und Druckfläche geprüft. In FR die Druckvorschau mit lokalem Beispieltext je Variante geöffnet und wieder verlassen. Keine Übermittlung, keine Bestellung. DE bleibt deutsch.
+
+| Grösse | Shopify | Printful | Preis | Druckvorschau FR |
+|---|---|---|---|---|
+| 325 ml | 55777979629953 | 1320 | CHF 22.90 | 2700 × 1050 px |
+| 444 ml | 55777979662721 | 4830 | CHF 25.90 | 2700 × 1140 px |
+| 591 ml | 55777979695489 | 16586 | CHF 23.90 | 3071 × 1205 px |
+
+**Muse §B5 und SEO-30** · Postfach seit R528 unverändert. Keine neuen Cascade-Originale. Direkteinstieg im Geschenkartikel unverändert richtig. Im zusätzlichen Kaufweg über [sg-trinken](https://luxestyle.ch/fr/collections/sg-trinken) führt Karte 3 in beiden Sprachen zum 325-ml-Modell und die Gestaltungsschaltfläche zum Editor. Keine vierte Verlinkung im Artikel eingefügt. Drei leere französische Felder mit frischen Digests nach Einzelprüfung ergänzt. «Tasses et mugs» für die Tasse, «Gourdes» und der Bildtext zum Beispielmotiv für die Trinkflasche 15422940447105, Variante 55778346172801, Printful 20175, CHF 45.90. Druckkarte im Browser HTTP 200 nach HTTP 403 beim direkten Abruf. Produktseiten öffentlich nachgelesen. Keine Anpassung des Flascheneditors oder der deutschen Produkttypen.
+
+**Filter** · In DE/FR fehlt 591 ml im sichtbaren Grössenfilter. Mit dem gezielten Parameter filter.v.option.grösse=591 ml kommt in beiden Sprachen ausschliesslich das korrekte Produkt mit Variante 55777979695489. Keine Shop-Einstellung ändern. Nach Aktualisierung um 17.45 Uhr auf FR «Gourdes» und «Tasses et mugs» öffentlich sichtbar. Jeweils genau die passende Produkt-ID zurückgelesen. Im nächsten bestehenden Lauf 591 ml im Kollektionsfilter gegenprüfen. Keine Wiederholung der drei Übersetzungen.
+
+**Verkauf und Fortsetzung** · KAUFZIEL_20261226 weiter offen. Chronologische Shopify-Prüfung ab createdAt > 26.12. 10:51:30Z bis 16:37:09Z ohne Bestellung oder Folgeseite. #1059 UNFULFILLED ohne Versandbeleg. Keine neue passende Mail seit der letzten Prüfung. Zeitplan 08/14/19 Uhr Zürich aktiv. WoopSocial weiter drei Entwürfe und Threads-Wecker 210388415013715968 am 28.12. um 11 Uhr NOT_STARTED. Keine Social-, Budget- oder Workflowänderung und keine Wiederholung der Tagesberichte.
+
+[LUXESTYLE_R529_20261226_MANUELL]
