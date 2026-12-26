@@ -70,7 +70,7 @@ test('Wackler, fehlende Zeit und Pausen ergeben keinen Treffer',()=>{
 
 // Nur die Audioquelle und Zeitsteuerung ersetzen. Das Stimmgerät wertet
 // echte Abtastwerte mit Grundton und zwei Obertönen aus.
-async function signal(midi,rate,optionen){
+async function signal(midi,rate,optionen,probe){
   const track=new EventTarget(),mic={getAudioTracks:()=>[track],getTracks:()=>[track]};
   const browser=new EventTarget();
   let tick,zeit=0;
@@ -80,6 +80,7 @@ async function signal(midi,rate,optionen){
     createMediaStreamSource(){return {connect(){},disconnect(){}}}
     createAnalyser(){
       return {disconnect(){},getFloatTimeDomainData(v){
+        if(probe)return probe(v);
         const f=hz(midi)*2*Math.PI;
         for(let i=0;i<v.length;i++){
           const a=f*(zeit/1000+i/rate);
@@ -91,7 +92,10 @@ async function signal(midi,rate,optionen){
   const src=fs.readFileSync(require.resolve('../../gitarrenstudio-assets/stimmen.js'),'utf8');
   vm.runInNewContext(src,{window:browser,document:new EventTarget(),setTimeout:fn=>{tick=fn},clearTimeout(){}});
   const p=pruefer(),werte=[];
-  assert.equal(await browser.Tuner.start(v=>werte.push(p.hoere(v?.hz||0,midi,zeit)),assert.fail,optionen),true);
+  assert.equal(await browser.Tuner.start((v,pegel)=>{
+    if(!optionen?.pegel)assert.equal(pegel,undefined);
+    werte.push(probe?pegel:p.hoere(v?.hz||0,midi,zeit));
+  },assert.fail,optionen),true);
   for(;zeit<320;zeit+=40)tick();
   browser.Tuner.stop();
   return werte;
@@ -126,4 +130,70 @@ test('Beim Einzelton bleibt der Griff liegen und nur die gewählte Saite schwing
       }
     }
   }
+});
+
+test('Pegel aus demselben Mikrofonfenster, auch ohne messbare Tonhöhe',async()=>{
+  for(const rate of [44100,48000,96000]){
+    const opt={pegel:true};
+    const still=await signal(45,rate,opt,v=>v.fill(.01));
+    assert.ok(still.every(x=>x.rms<1e-6&&!x.amLimit));
+    const rand=await signal(45,rate,opt,v=>{v.fill(0);v.fill(1,0,3);v[v.length-1]=1});
+    assert.ok(rand.every(x=>x.rms>0&&!x.amLimit));
+    const zuLaut=await signal(45,rate,opt,v=>{v.fill(0);v.fill(-1,-5)});
+    assert.ok(zuLaut.every(x=>x.amLimit));
+  }
+});
+
+test('Ein klingender Zielton beim Start kann den Kurztest nicht bestehen',()=>{
+  const m=StudienTon.mikrotest(true),p=pruefer();
+  for(let t=0;t<2200;t+=40){
+    const x=m({rms:.02},110,t);
+    assert.equal(x.status,'daempfen');
+    assert.equal(p.hoere(x.hz,45,t).status,'still');
+  }
+  for(let t=2200;t<3200;t+=40)assert.equal(m({rms:.001},0,t).status,'messen');
+  assert.equal(m({rms:.001},0,3200).status,'start');
+  let treffer=0;
+  for(let t=3240;t<4320;t+=40){
+    const x=m({rms:.05},110,t);
+    if(p.hoere(x.hz,45,t).status==='passt')treffer++;
+  }
+  assert.equal(treffer,1);
+});
+
+test('Hintergrund und Übersteuerung geben keinen Treffer, saubere Töne danach schon',()=>{
+  const m=StudienTon.mikrotest(true);
+  assert.equal(m({rms:.03},0,0).status,'raum');
+  for(let t=40;t<=1040;t+=40)m({rms:t===80?.011:.003},0,t);
+  const p=pruefer();
+  for(let t=1080;t<=2200;t+=40){
+    const laut=t>=1680;
+    const x=m({rms:laut?.22:.007,amLimit:laut},110,t);
+    if(t>=1520)assert.equal(x.status,laut?'laut':'leise');
+    assert.notEqual(p.hoere(x.hz,45,t).status,'passt');
+  }
+  const x=m({rms:.011},110,2240);
+  assert.equal(x.status,'klar');
+  assert.equal(x.hz,110);
+  assert.ok(x.wert>0&&x.wert<100);
+});
+
+test('Ohne Kurztest ist der erste Ton sofort verfügbar. Hinweise warten kurze Pausen ab',()=>{
+  const m=StudienTon.mikrotest(false);
+  assert.equal(m({rms:.03},110,0).hz,110);
+  assert.equal(m({rms:0},0,40).status,'bereit');
+  let x;
+  for(let t=80;t<=2480;t+=40)x=m({rms:0},0,t);
+  assert.equal(x.status,'still');
+  for(let t=2520;t<=3120;t+=40)x=m({rms:.03},0,t);
+  assert.equal(x.status,'unklar');
+  assert.equal(m({rms:.03},110,3160).status,'klar');
+});
+
+test('Eine lange Unterbrechung ersetzt keine Umgebungsprobe',()=>{
+  const m=StudienTon.mikrotest(true);
+  for(let t=0;t<=960;t+=40)m({rms:.002},0,t);
+  assert.equal(m({rms:0},0,2200).status,'messen');
+  assert.equal(m(null,110,2240).status,'fehlt');
+  assert.ok(Number.isNaN(m({rms:NaN},110,2280).hz));
 });

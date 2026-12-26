@@ -87,11 +87,20 @@ function tonlauf({$,zeigen,abschliessen,taktnamen}){
     if(el.textContent!==text)el.textContent=text;
     el.dataset.art=art;
   }
+  const check=$('TonCheck'),anzeige=$('TonPegel');
+  function startText(){
+    $('TonMic').textContent=check.checked?'Mikro testen':'Mikro an';
+  }
+  check.onchange=()=>{
+    startText();
+    meldung(check.checked?'Dämpfe beim Start alle Saiten für eine Sekunde. Dann spielen wir los.':
+      'Spiel die markierte Saite einzeln. Ich warte auf dich.');
+  };
   function mikroAus(){
     ++kennung;
     if(mikro)g.Tuner.stop();
     mikro=false;
-    $('TonMic').textContent='Mikro an';
+    anzeige.hidden=true;$('TonOption').hidden=false;startText();
     $('TonMic').setAttribute('aria-pressed','false');
   }
   function fortschritt(){
@@ -114,7 +123,8 @@ function tonlauf({$,zeigen,abschliessen,taktnamen}){
     erkannt=new Set();schwierig=new Set();pruefer=N.pruefer();
     $('TonMic').hidden=false;$('TonNeu').hidden=true;$('TonFehler').hidden=true;
     waehlen(0);
-    meldung(nurFehler?'Nur die schwierigen Stellen. Spiel jede Saite einzeln.':
+    meldung(check.checked?'Dämpfe beim Start alle Saiten für eine Sekunde. Dann spielen wir los.':
+      nurFehler?'Nur die schwierigen Stellen. Spiel jede Saite einzeln.':
       taktnamen(bars)+' · Spiel die markierte Saite einzeln. Ich warte auf dich.');
   }
   function oeffnen(u,bereich,alt){
@@ -138,13 +148,35 @@ function tonlauf({$,zeigen,abschliessen,taktnamen}){
     mikroAus();fortschritt();
     const fehl=[...schwierig].sort((a,b)=>a-b);
     abschliessen({bereich:T.kennung(bars),anzahl:noten.length,fehl},bars,nurFehler);
-    $('TonMic').hidden=true;$('TonNeu').hidden=false;
+    $('TonMic').hidden=true;$('TonNeu').hidden=false;$('TonOption').hidden=true;
     if(fehl.length)wiederholen(fehl);
     meldung(fehl.length?'Alle Töne gefunden. Vertiefe die Stellen, bei denen du nachkorrigiert hast.':
       'Alle Töne getroffen! Jetzt im Rhythmus spielen.','gut');
   }
-  function hoeren(hz){
-    const z=ziel(),r=pruefer.hoere(hz,z.midi,performance.now());
+  const hilfe={
+    messen:'Raumpegel · Saiten dämpfen',
+    daempfen:'Saiten dämpfen · Musik oder Brummen prüfen',
+    raum:'Umgebung zu laut · Musik kurz pausieren',
+    start:'Bereit zum Spielen',
+    bereit:'Mikro aktiv',
+    klar:'Einzelton erkannt',
+    still:'Kein Ton · Mikrofon und Abstand prüfen',
+    leise:'Zu leise · Handy näher zur Gitarre',
+    laut:'Zu laut · Mehr Abstand zur Gitarre',
+    unklar:'Ton unklar · Andere Saiten dämpfen',
+    fehlt:'Mikrofon erneut starten'
+  };
+  function zeigePegel({status,wert}){
+    $('TonAusschlag').style.transform='scaleX('+wert/100+')';
+    if(anzeige.dataset.status===status)return;
+    anzeige.dataset.status=status;
+    $('TonPegelText').textContent=hilfe[status];
+    if(status==='start'){
+      meldung('Jetzt '+N.name(ziel().midi)+' spielen. Der erste Treffer zählt.','gut');
+    }
+  }
+  function hoeren(hz,zeit){
+    const z=ziel(),r=pruefer.hoere(hz,z.midi,zeit);
     if(r.status==='passt'){
       erkannt.add(idx);
       if(erkannt.size===folge.length){fertig();return}
@@ -164,20 +196,28 @@ function tonlauf({$,zeigen,abschliessen,taktnamen}){
   $('TonMic').onclick=async()=>{
     if(mikro){mikroAus();meldung('Mikro aus · Deine Stelle bleibt erhalten.');return}
     g.Sound?.stop();pruefer.reset();
-    const id=++kennung;mikro=true;
+    const id=++kennung,vorab=check.checked,messen=N.mikrotest(vorab);
+    mikro=true;$('TonOption').hidden=true;
     $('TonMic').textContent='Abbrechen';
     meldung('Warte auf die Mikrofonfreigabe …');
-    const ok=await g.Tuner.start(p=>{if(kennung===id)hoeren(p?.hz||0)},text=>{
+    const ok=await g.Tuner.start((p,pegel)=>{
+      if(kennung!==id)return;
+      const zeit=performance.now(),eingang=messen(pegel,p?.hz||0,zeit);
+      zeigePegel(eingang);
+      hoeren(eingang.hz,zeit);
+    },text=>{
       if(kennung===id){mikroAus();meldung(text,'daneben')}
-    },{hoheToene:true});
+    },{hoheToene:true,pegel:true});
     if(id!==kennung)return;
     if(!ok){mikroAus();meldung('Kein Mikrofon verfügbar. Du kannst jeden Ton anhören.');return}
     $('TonMic').textContent='Mikro aus';$('TonMic').setAttribute('aria-pressed','true');
-    meldung('Ich höre zu. Lass nur die markierte Saite klingen.');
+    zeigePegel({status:vorab?'messen':'bereit',wert:0});anzeige.hidden=false;
+    meldung(vorab?'Eine Sekunde Ruhe, bitte. Ich prüfe die Umgebung.':'Ich höre zu. Lass nur die markierte Saite klingen.');
   };
   $('TonHilfe').onclick=async()=>{
     const z=ziel();mikroAus();g.Sound?.stop();
     const id=kennung;
+    $('TonOption').hidden=$('TonMic').hidden;
     meldung('Vorbild '+N.name(z.midi)+' · Mikro aus');
     try{
       await g.Sound.vorspiel([{zeit:0,bis:.82,griff:[[z.nr,z.bund]],pegel:.88,plektrum:solo}],[],null,{etude:true});

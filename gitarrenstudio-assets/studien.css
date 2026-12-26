@@ -301,6 +301,14 @@ dialog#studien{width:min(1136px,96vw)}
 #sdTonInfo{font-size:14px;min-height:2.9em;font-weight:660}
 #sdTonInfo[data-art=daneben]{color:#ffbf91}
 #sdTonInfo[data-art=gut]{color:var(--sdGruen)}
+#sdTonOption,#sdTonPegel{display:flex;gap:9px;align-items:center;min-height:40px;font-size:13px;color:#d3e8de}
+#sdTonOption{cursor:pointer}
+#sdTonCheck{margin:0;accent-color:var(--sdGruen);width:18px;height:18px}
+#sdTonPegel>div{height:8px;flex:0 0 24%;border-radius:9px;overflow:hidden;background:#081b16}
+#sdTonAusschlag{display:block;height:100%;transform-origin:left;background:var(--sdMeer)}
+#sdTonPegel[data-status=klar] #sdTonAusschlag{background:var(--sdGruen)}
+#sdTonPegel:is([data-status=laut],[data-status=leise],[data-status=raum],[data-status=fehlt]){color:#ffcc9f}
+#sdTonPegel[data-status=laut] #sdTonAusschlag{background:#ffac82}
 #sdTonTasten{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 #studien #sdTonTasten button{flex:1 0 auto;padding-inline:10px;background:#344f44}
 #studien #sdTonTasten :is(#sdTonMic,#sdTonFehler){background:var(--sdGruen);color:#172a20}
