@@ -25,10 +25,14 @@ self.addEventListener("install", function (e) {
   );
 });
 
-// Der Spiele-Worker gilt für die ganze Website. Rückkehr, Zahlungsprüfung
-// und ZIP gehören weder in den Offline-Speicher noch in den Spiele-Fallback.
-function istKitLieferung(url) {
+// Der Spiele-Worker gilt für die ganze Website. Sein Speicher kann sogar bei
+// fetch mit no-store ein zurückgezogenes Kaufziel vor dem Netz liefern.
+function istKitKaufOderLieferung(url) {
   return url.searchParams.has("session_id") ||
+    /^\/(?:en\/)?shop(?:\.html)?\/?$/.test(url.pathname) ||
+    /^\/(?:ki-sichtbarkeit-audit|notfall-ordner)(?:\.html)?\/?$/.test(url.pathname) ||
+    /^\/data\/shop-products(?:-en)?\.json$/.test(url.pathname) ||
+    /^\/js\/(?:shop-config(?:-en)?|kit-preis|checkout-config)\.js$/.test(url.pathname) ||
     /^\/(?:en\/)?danke-kit(?:\.html)?\/?$/.test(url.pathname) ||
     /^\/api\/kit-download\/?$/.test(url.pathname) ||
     url.pathname.startsWith("/downloads/kits/");
@@ -41,11 +45,11 @@ async function spielespeicherBereinigen() {
       await caches.delete(name);
       continue;
     }
-    // Aus der aktuellen Version nur frühere Lieferdaten entfernen.
+    // Spiele in der aktuellen Version bleiben offline verfügbar.
     const cache = await caches.open(name);
     const eintraege = await cache.keys();
-    const privat = eintraege.filter(req => istKitLieferung(new URL(req.url)));
-    await Promise.all(privat.map(req => cache.delete(req, {ignoreVary:true})));
+    const shop = eintraege.filter(req => istKitKaufOderLieferung(new URL(req.url)));
+    await Promise.all(shop.map(req => cache.delete(req, {ignoreVary:true})));
   }
 }
 
@@ -63,7 +67,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // fremde Hosts unangetastet
-  if (istKitLieferung(url)) return;
+  if (istKitKaufOderLieferung(url)) return;
   if (url.pathname.startsWith("/gitarrenstudio")) return; // eigener Offline-Speicher
   if (url.pathname === "/api/spielserver") return; // Netzwerkdiagnose braucht aktuelle Daten
   if (url.pathname === "/api/umleitung") return; // kurzlebige Zugänge nie zwischenspeichern

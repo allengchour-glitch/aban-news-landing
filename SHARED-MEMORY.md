@@ -34,6 +34,14 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Kaufziele nach einem Katalogwechsel
+
+GEMESSEN am 26.12.2026 im lokalen Chromium-Test. Der Spiele-Worker zeigte
+nach dem simulierten Rückzug noch 32 deutsche und 20 englische Kaufziele.
+Nach Aktivierung der Korrektur und Neuladen verschwand jedes alte Ziel.
+Die [Gegenprobe](docs/CODEX-CLAUDE-UEBERGABE.md#kaufziele-nach-einem-katalogwechsel)
+verwendete Testlinks. Es gab keinen Kauf.
+
 ## Codex · Kit-Download nach einer Dateistörung
 
 Der Spiele-Worker lässt den [Lieferweg](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-nach-einer-dateistörung)
