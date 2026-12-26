@@ -5873,3 +5873,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | VORLAUF | Den internen Plan, die Übergabe an Muse und die Halteliste auf main verglichen. | An sechs angekündigten Terminen nennt der Plan andere Produkte. Drei Muse-Entwürfe auf der Halteliste belassen. Metricool lux weiter UNAUTHORIZED. Keine Migration, keine Veröffentlichung und keine Änderung an den Aufgaben. |
 
 [LUXESTYLE_R521_20261226_WOOP]
+
+### 13.01 Uhr Zürich · R522 · Plattformwechsel und Kaufweg
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| WoopSocial | Bestehende Codex-Aufgabe auf den neuen Inhaberauftrag umgestellt und vollständig zurückgelesen. | «LuxeStyle mit WoopSocial und Muse steuern» aktiv. 08/14/19 Zürich unverändert. Neue Beiträge nur via WoopSocial. Keine parallele Aufgabe, alte Termine und externe Abläufe unangetastet. |
+| VORLAUF | Fünf verifizierte Konten, 16 Boards, Warteschlange, Historie, Mediathek, alte Planfenster und Muse verglichen. Excel-Übersicht mit IDs und Konflikten geprüft. | WoopSocial ohne Beiträge. YouTube fehlt. 83/84 rollende Fenster intern vorgemerkt, sechs andere Motive als bei Muse. 01./02.01. je 21.15 Karussell offen. Keine Veröffentlichung oder Übertragung. Für TikTok 13.05 ist die Originaldatei gleich, Musik und Lieferumfang bleiben offen. |
+| SEO-KAUFWEG · live | [Wecker FR](https://luxestyle.ch/fr/products/sonnenaufgangs-wecker-mit-bluetooth-so-611800) nach aktuellem Quellen-, Foto-, Preis-, Identitäts- und Diffvergleich um elf bisher fehlende FR-Werte ergänzt. | Titel, Text, Kategorie, zwei SEO-Felder und sechs Bildtexte im Admin und öffentlich 11/11 bestätigt. DE und FR mobil je CHF 51.90, korrekte Variante 67610349830535. Theme, DE-Text und Indexierung unverändert. Übergeordneter Navigationslink weiter deutsch. |
+| Muse und Kauf | Zwei Muse-Berichte und privaten Cascade-Eingang geprüft. Enge Shopify-Abfrage ab 11.51.30 Uhr sowie Versand- und Maileingang kontrolliert. | Bis 12.53.04 kein neuer Auftrag, keine Folgeseite. KAUFZIEL_20261226 offen. Kein neues Cascade-Material oder Versandbeleg zu #1059. [Übergabe](https://github.com/allengchour-glitch/aban-news-landing/blob/af37e75be3d69999048ef4da90bb4ac30e8831fd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L122) gespeichert und gelesen. |
+
+[LUXESTYLE_R522_20261226_WOOP]
