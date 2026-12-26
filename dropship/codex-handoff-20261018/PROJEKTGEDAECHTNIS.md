@@ -1,3 +1,11 @@
+# R523 · 26.12.2026 · Manueller Zwischenstand
+
+**KAUFZIEL_20261226 OFFEN** · Enge Abfrage ab createdAt > 2026-12-26T10:51:30Z bis 12:50:58Z ohne Bestellung oder Folgeseite. Nach §22 ab Start prüfen. Alte Ziele beendet. #1059 UNFULFILLED, kein neuer Fortura- oder BFS-Beleg. R519-Tagesgrenze erhalten.
+
+**SEO-KAUFWEG** · [Übergabe und Prüfnachweis](https://github.com/allengchour-glitch/aban-news-landing/blob/87e0df08c2006ee1b1300506710f4cd7b00ad47d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L139) gespeichert und zurückgelesen. 17 leere FR-Felder bei 15524698358145 ergänzt und geprüft. R519-Vorschlag erledigt. DE ca. 178 g und Inventar 198 g getrennt lassen. Originalbeleg fehlt. Keine Änderung an Anzeigen, Theme oder Google.
+
+**VORLAUF und Muse** · WoopSocial allein für neue Beiträge. Fünf Konten verbunden, YouTube fehlt. 26.12.–02.01. keine bestätigten WoopSocial-Termine. Altstatus unbekannt. Sechs Motivabweichungen aus R522 beachten. 20.05 TikTok 485711407, UUID, Originalton und Musik ungeklärt, auswahl-offen bestätigt. Muse Armband v2 ohne englische Schrift, weiter Foto-Zooms ohne Ton und mit Kontrastproblem bei 5 s. Keine Freigabe. Cascade-Eingang ohne neue Originale. Die ausgelieferte Anzeigenversion vom 25.12. je Platzierung prüfen, bevor aus dem Klickabstand auf «Collection» geschlossen wird.
+
 # R522 · 26.12.2026 · WoopSocial und Muse
 
 **Plattformwechsel auf Inhaberauftrag** · Die bestehende Aufgabe 6ad336cc3a388191bc05642ef858af99 heisst «LuxeStyle mit WoopSocial und Muse steuern». Titel, kompletter Auftrag, Aktivstatus und gleich gebliebener Zeitplan 08/14/19 Uhr Zürich bestätigt. Ab sofort nur WoopSocial für neue Termine. Metricool 6227837 ausschliesslich zur lesenden Prüfung des Altbestands. Fehlender Altzugang blockiert unklare Doppelposts. Für verifizierte Shopkorrekturen gilt die neue WoopSocial-Identität gemäss §1. Kein Eingriff in fremde Publisher oder bestehende Termine. [Nachweis und Übergabe](https://github.com/allengchour-glitch/aban-news-landing/blob/af37e75be3d69999048ef4da90bb4ac30e8831fd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L122) frisch zurückgelesen. Kenntnisnahme offen.
