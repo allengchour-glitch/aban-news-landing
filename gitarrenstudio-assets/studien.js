@@ -114,20 +114,30 @@ const linksName=['leer','Zeige','Mittel','Ring','Klein'];
 const rechtsName={p:'Daumen',i:'Zeige',m:'Mittel',a:'Ring',d:'↓ Abschlag',u:'↑ Aufschlag'};
 const schlagTipp={K:'Ballen am Steg',N:'Zwei Kuppen',g:'Leise antippen',T:'Heller Fingertipp',S:'Daumen auf die Saiten',X:'Tiefe E-Saite lösen'};
 let breite=0,hoehe=0,blick='lehrer',szene,film,cursor=0,zeit=0,verdeckt=false,vorigeAnzeige='',fehler3D=false;
+const fingernamen=['','Zeigefinger','Mittelfinger','Ringfinger','Kleiner Finger'];
 function ansicht(a){
-  const id=a.map(n=>n.schlag||[n.nr,n.bund,n.d,n.finger].join('/')).join();
-  const key=verdeckt?'blind':id||'pause';
+  // In den Lücken zwischen den Anschlägen die tatsächlich gedrückten
+  // Finger zeigen. Pro Barré genügt eine Angabe für alle seine Saiten.
+  const halten=!a.length&&!verdeckt&&!film.perc&&zeit>=0;
+  if(halten)a=film.griffe.map(l=>l.find(n=>n.zeit<=zeit&&zeit<=n.ab)).filter(Boolean);
+  const id=a.map(n=>n.schlag||[n.nr,n.bund,n.d,n.finger,n.breite].join('/')).join();
+  const key=verdeckt?'blind':zeit<0?'bereit':halten?'halten'+id:id||'pause';
   if(key===vorigeAnzeige)return;
   vorigeAnzeige=key;
   const host=$('Finger');host.replaceChildren();
+  host.classList.toggle('sdHalten',halten);
   if(!a.length){host.textContent=verdeckt?'Du bist dran':zeit<0?'Bereit':'Kein neuer Anschlag';return}
   for(const n of a){
     const el=document.createElement('span'),k=document.createElement('strong'),v=document.createElement('small');
     if(n.schlag){k.textContent=P.klang[n.schlag];v.textContent=schlagTipp[n.schlag]}
-    else{
+    else if(halten){
+      const nr=n.breite?Math.min(...n.nrs)+'–'+Math.max(...n.nrs):n.nr;
+      k.textContent=(a.length>2?'S':n.breite?'Saiten ':'Saite ')+nr+' · Bund '+n.bund;
+      v.textContent=a.length===1?fingernamen[n.d]+' halten':'Finger '+n.d+' halten';
+    }else{
       k.textContent=(a.length<=2?'Saite '+n.nr+' · ':'')+labels[n.nr]+(n.bund?' · Bund '+n.bund:' · leer');
       v.textContent=(a.length<=2?'L '+linksName[n.d]+'  ·  R '+rechtsName[n.finger]:(n.d?linksName[n.d]:'–')+' / '+rechtsName[n.finger]);
-      el.title='Saite '+n.nr+' · '+(n.d?linksName[n.d]+'finger':'leer')+' · '+rechtsName[n.finger];
+      el.title='Saite '+n.nr+' · '+(n.d?fingernamen[n.d]:'leer')+' · '+rechtsName[n.finger];
     }
     el.append(k,v);host.append(el);
   }

@@ -1,12 +1,12 @@
 {
-  "version": "64eb39d53a53ddc9c30b",
-  "bytes": 169645749,
+  "version": "067ae94a3e8a11a3e267",
+  "bytes": 169650698,
   "count": 341,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 54914,
-      "sha256": "31b45a71b3663ce74922de9c4963e26910163938538432ec5d816e955eaaeda3"
+      "sha256": "b64c64c76f42f56a6da5b75f1ad1385e43bb64492842f0c376625d4e3387aa0c"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -300,8 +300,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fingersatz-schlag.js",
-      "bytes": 1768,
-      "sha256": "117eb1f01f0efbdf8b1307591406f48f4a225686e671f1e895d938d76ea97cdd"
+      "bytes": 2724,
+      "sha256": "0dac79a3776a22df5be19ca1d4a907f3d80cd76c48ac57dbbc4592efe67d8f0c"
     },
     {
       "url": "/gitarrenstudio-assets/fingersatz-solo.js",
@@ -640,8 +640,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/rechts.js",
-      "bytes": 125013,
-      "sha256": "170c5f0d37fb34c3795fafe7a6d8a794fb2e355faaa987d778adbcb3783ad26f"
+      "bytes": 125917,
+      "sha256": "d7ca6fa0840eae40a77355e94755ead4b42f8df0bfdef7bfef18a8add82722f1"
     },
     {
       "url": "/gitarrenstudio-assets/reise.css",
@@ -790,8 +790,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/studien-3d.js",
-      "bytes": 9199,
-      "sha256": "651b27643410d0f15c008d6e3ae5401cdfe23f913c3d3f05ded435be37323175"
+      "bytes": 11520,
+      "sha256": "fdd62943ee033c1df70d9d0de3521e62d3bf6e4496da6b4a9e1c244555dfc972"
     },
     {
       "url": "/gitarrenstudio-assets/studien-begleitung.js",
@@ -835,13 +835,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/studien.css",
-      "bytes": 14246,
-      "sha256": "70255826af7ec615b191dedf9c552f5a16767552a2e25a9f081bf42560af22ca"
+      "bytes": 14287,
+      "sha256": "9749bcc34a27acf84f35e603184ce987864358d06ee46b74d3c7008fb11d9248"
     },
     {
       "url": "/gitarrenstudio-assets/studien.js",
-      "bytes": 29469,
-      "sha256": "2872ceb12626fc6d091f32f822736c1605f4c7106297bf703a95a51751823b0f"
+      "bytes": 30196,
+      "sha256": "197b0a6c54b355763459f0a948567ff270306fd8d323a8b3f7089c5e09c4f4cd"
     },
     {
       "url": "/gitarrenstudio-assets/studio-192.png",

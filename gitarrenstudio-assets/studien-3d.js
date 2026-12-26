@@ -66,49 +66,98 @@ function planen(u,plan,spur='alle'){
         return a.d===4?a.y+.68+.19*x*x:a.y-(a.d===3?1.37:1.73)+.09*x*x;
       })),-.79,2.35);
       const dy=Math.min(hoehe,.28);
-      lagen.push({zeit,dx,dy,roll:hoehe-dy});
+      // Am letzten Anschlag bleibt das Handgelenk noch in der alten Lage.
+      // Den freien Weg in einer Pause für den Lagenwechsel ausnutzen.
+      const alt=lagen.at(-1);
+      const ende=zeit-Math.min(.016,step*.10);
+      const sprung=alt?Math.hypot(dx-alt.dx,hoehe-alt.dy-alt.roll):0;
+      const letzte=noten.findLast(n=>n.zeit<zeit-1e-6)?.zeit??-Infinity;
+      const beginn=Math.max(letzte+step*.22,ende-Math.min(.32,.117+.029*sprung));
+      lagen.push({zeit,dx,dy,roll:hoehe-dy,beginn,ende,sprung});
     }
   }
-  return {noten,griffe,lagen,step,perc,solo,bpm:15/step};
+  const film={noten,griffe,lagen,step,perc,solo,bpm:15/step};
+  for(const liste of griffe)for(let i=0;i<liste.length;i++){
+    const a=liste[i],b=liste[i+1];
+    // Auch bei wiederholt gezupften Tönen erst nach dem letzten Anschlag lösen.
+    const letzte=noten.findLast(n=>n.zeit<a.ende-1e-6).zeit;
+    const wechsel=lagen.find(l=>l.sprung>.04&&l.beginn<a.ende&&l.zeit>=a.ende-1e-6);
+    const abstand=b?Math.hypot(a.x-b.x,a.y-b.y):0;
+    const nahe=b&&abstand<.01&&a.breite===b.breite&&b.zeit-a.ende<=.24&&
+      !noten.some(n=>n.zeit>=a.ende-1e-6&&n.zeit<b.zeit-1e-6&&a.nrs.includes(n.nr));
+    const weg=nahe?.065:Math.min(.185,.072+abstand*.015);
+    a.hub=nahe?.095:Math.min(.52,.26+.04*abstand+.017*a.d);
+    a.an=a.zeit-Math.min(.018-.002*a.d,step*.10);
+    a.ab=Math.max(letzte+step*.14,Math.min(a.ende-.046,
+      b?b.zeit-weg-.016:Infinity,wechsel?wechsel.beginn-.024:Infinity));
+    a.start=relativ(a,handlage(film,a.ab));
+    a.ziel=relativ(a,handlage(film,a.an));
+  }
+  return film;
+}
+// x und y bei freien Fingern relativ zur Handwurzel. Die Achsen folgen
+// derselben Drehung wie die Gelenke im Hautnetz von Links.etude.
+const facher=[.02,.285,.61,.93];
+function relativ(a,l){
+  return {x:a.x-l.dx,y:a.y-l.dy-facher[a.d-1]*l.roll,z:a.z,breite:a.breite};
+}
+function handlage(plan,t){
+  let l=plan.lagen[0]||{dx:-.5,dy:-.4,roll:0};
+  for(const b of plan.lagen){
+    if(t>=b.ende){l=b;continue}
+    if(t<=b.beginn)break;
+    const f=weich((t-b.beginn)/(b.ende-b.beginn));
+    return {dx:mix(l.dx,b.dx,f),dy:mix(l.dy,b.dy,f),roll:mix(l.roll,b.roll,f)};
+  }
+  return l;
 }
 function ziel(plan,t){
-  let l=plan.lagen[0]||{dx:-.5,dy:-.4};
-  for(const b of plan.lagen){
-    if(t>=b.zeit){l=b;continue}
-    const f=weich(1+(t-b.zeit+.014)/Math.min(plan.step*.92,.17));
-    l={dx:mix(l.dx,b.dx,f),dy:mix(l.dy,b.dy,f),roll:mix(l.roll,b.roll,f)};break;
-  }
-  const {dx,dy,roll=0}=l;
+  const {dx,dy,roll}=handlage(plan,t);
+  const frei=[0,0,0,0];
   const ziele=plan.griffe.map((liste,d)=>{
     const i=liste.findIndex(a=>a.zeit>t+1e-7);
     const a=liste[i===-1?liste.length-1:i-1],b=liste[i];
-    const ruhe={x:basis[d]+dx,y:[.1,.25,-.03,-.96][d]+dy+roll*d/3,z:1.65+d*.07,breite:0};
-    if(!a&&!b)return ruhe;
-    const gap=a&&b?b.zeit-a.zeit:2;
-    const kippen=a&&b&&a.bund===b.bund&&Math.abs(a.nr-b.nr)===1;
-    const dauer=Math.min(kippen?.083:.145,gap*.66),an=b?b.zeit-Math.min(.013,gap*.08):Infinity;
-    const ab=a?Math.min(a.ende-.032,an-dauer):-Infinity;
-    if(a&&t<=ab)return a;
-    if(b&&t>=an)return b;
-    const von=a||ruhe,zu=b||ruhe;
-    const f=weich((t-Math.max(ab,an-.29))/(Math.min(.29,an-ab)||1));
-    const hoch=a?weich((t-ab)/Math.min(.09,(an-ab)*.43)):1;
-    const runter=b?weich((an-t)/Math.min(.10,(an-ab)*.47)):1;
-    const druck=hoch*runter;
-    const frei=weich(Math.min(t-ab,an-t)/.48);
-    const u=!a?1:!b?0:f;
-    const rest=!a&&!b?1:frei;
-    const punkt=k=>mix(mix(von[k],zu[k],u),ruhe[k],rest);
-    // Freie Finger reisen mit der Handfläche, auch über weite Sprünge.
-    const dxF=punkt('x')-ruhe.x,dyF=punkt('y')-ruhe.y;
-    const folge=druck*weich((Math.hypot(dxF,dyF)-1.7)/2.3);
-    const x=mix(punkt('x'),ruhe.x+clamp(dxF,-1.55,1.55),folge);
-    const y0=mix(punkt('y'),ruhe.y+clamp(dyF,-1.2,1.2),folge);
-    // Beim Zurückrollen zur hohen e-Saite den kleinen Finger mitnehmen,
-    // bevor die Handwurzel sinkt. So bleibt die freie Kuppe über den Drähten.
-    const y=d===3?mix(y0,Math.min(y0,ruhe.y+.25),druck):y0;
-    return {x,y,breite:punkt('breite'),z:mix(punkt('z'),kippen?1.35:1.54+.06*d,druck*(1-rest))};
+    if(a&&t<=a.ab)return a;
+    if(b&&t>=b.an)return b;
+    const ab=a?.ab??-Infinity,an=b?.an??Infinity;
+    const ruhe={x:basis[d],y:[.1,.25,-.03,-.96][d],z:1.65+d*.07,breite:0};
+    const von=a?.start||ruhe,zu=b?.ziel||ruhe;
+    // Erst abheben, dann die Saite wechseln und senkrecht landen.
+    // Lange Pausen und die Ränder des Stücks führen in die Ruhehaltung.
+    const dauer=an-ab,rand=Math.min(.034,dauer*.19);
+    const hoch=weich((t-ab)/Math.min(.087,dauer*.42)),runter=weich((an-t)/Math.min(.094,dauer*.44));
+    const pause=weich((dauer-.16)/.46)*weich((t-ab)/.28)*weich((an-t)/.26);
+    const u=!a?1:!b?0:weich((t-Math.max(ab+rand,an-.32))/(Math.min(dauer-rand,.32)-rand));
+    const punkt=k=>mix(mix(von[k],zu[k],u),ruhe[k],pause);
+    frei[d]=weich(hoch*runter*1.6);
+    const z=punkt('z')+(a?.hub??.35)*hoch*runter*(1-pause);
+    return {x:punkt('x')+dx,y:punkt('y')+dy+roll*facher[d],z,breite:punkt('breite')*(1-hoch*runter)};
   });
+  // Freie Kuppen weichen gehaltenen Griffen aus. Druckpunkte bleiben fest.
+  for(let r=0;r<3;r++)for(let d=1;d<4;d++){
+    const a=ziele[d-1],b=ziele[d],sum=frei[d-1]+frei[d];
+    if(!sum)continue;
+    const platz=Math.sqrt(Math.max(.72**2,1.22**2-(a.y-b.y)**2-(a.z-b.z)**2));
+    const weg=Math.max(0,platz-a.x+b.x)/Math.max(1,sum);
+    if(frei[d-1])a.x+=weg*frei[d-1];
+    if(frei[d])b.x-=weg*frei[d];
+  }
+  // Fehlt zwischen zwei stehenden Fingern der Platz, den freien Finger
+  // einziehen, statt ihn durch eine benachbarte Kuppe zu schieben.
+  for(let d=1;d<=2;d++)if(frei[d]){
+    const a=ziele[d-1],b=ziele[d+1],k=ziele[d];
+    const eng=weich((2.45-a.x+b.x)/.95)*frei[d];
+    k.x=mix(k.x,(a.x+b.x)/2,eng);
+    k.z+=.48*eng;
+  }
+  // Der kurze kleine Finger kann im gestreckten Zustand nicht gleichzeitig
+  // hoch über die Saiten und weit zur Bassseite reichen.
+  const k=ziele[3];
+  if(frei[3]){
+    const r=clamp(k.x-dx-basis[3],-2.82,2.82);
+    k.x=basis[3]+dx+r;
+    k.y=Math.min(k.y,dy+facher[3]*roll-.52-.195*r*r-.75*Math.max(0,k.z-1.16));
+  }
   return {dx,dy,roll,ziele};
 }
 // Länge des schwingenden Abschnitts und Auslenkung basieren auf demselben

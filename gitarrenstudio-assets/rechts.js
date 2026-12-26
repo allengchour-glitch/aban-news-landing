@@ -550,12 +550,14 @@ const zupfziele={
   a1:[1626,21.7496,75.1864,34.9761, 3.23,5.87,2.26, -6.53,6.87,3.48],
   a2:[1607,28.4870,80.7471,41.5854, 5.55,3.88,1.15, -5.96,7.16,3.46]
 };
+const auslauf={p:.19,i:.182,m:.20,a:.207};
 const zupfhand=[8.736,9.156,6.162,-9.927,-.133,12.925,
   29.4,95.6,39.5, 24.4,95.25,38.4, 15.2,82.1,38.45,
   13,55,32, 14.94,-10.71,-10.65,.797];
 function etude(aktionen){
   const q=zupfhand.slice(),kontakte=[];
   let impuls=0,ruhe=1;
+  const frei={i:1,m:1,a:1},beugung={i:0,m:0,a:0};
   for(const finger of 'pima'){
     let alt,neu;
     for(const a of aktionen){
@@ -570,30 +572,45 @@ function etude(aktionen){
     // geht sie direkt zur nächsten Saite, in Pausen zur Ruhehaltung.
     const a=rampe(seit/.38),b=rampe(bis/.31),summe=a+b-a*b;
     ruhe*=rampe(Math.min(seit,bis)/.16);
+    if(finger!=='p')frei[finger]=rampe((Math.min(seit,bis)-.022)/.085);
     function weg(ton,gewicht,fenster){
       if(!ton||!gewicht)return;
       const {nr,alter,kraft=.83}=ton,ziel=zupfziele[finger+nr];
-      const u=alter/fenster,f=Math.abs(u)<1?(1-u*u)**2:0;
+      const u=alter/fenster,f=Math.abs(u)<1?(1-u*u)**3*(1+u*u):0;
       // Dieselbe tangentiale Geschwindigkeit beidseits der Auslösung.
       // Der Rückweg führt über die Nachbarsaite. Nur der Daumen zieht
       // zu den dünnen Saiten, alle anderen Finger in die Handfläche.
       const energie=.42+.58*kraft;
       const zug=17.5*alter*f*energie;
-      const hub=6.75*u*u*f*energie*Math.min(1,fenster/.19);
+      // Die Kuppe löst sich auf einem Bogen. Bis zur Rückkehr in die
+      // Ruhehaltung bleibt sie oben, statt ein zweites Mal abzutauchen.
+      const nach=alter>=0;
+      const hub=rampe(Math.abs(alter)/Math.min(nach ? .119 : .10,(seit+bis)*.83))*
+        (nach?1.05:.78)*(.65+.35*energie);
+      if(finger!=='p')beugung[finger]+=gewicht*zug;
       for(let k=0;k<3;k++){
         q[j+k]+=gewicht*(ziel[1+k]-zupfhand[j+k]+zug*ziel[4+k]+hub*ziel[7+k]);
       }
-      impuls+=gewicht*hub;
+      impuls+=gewicht*hub*f;
       if(Math.abs(alter)<=.016)kontakte.push({nr,finger});
     }
-    weg(alt,(1-a)*b/summe,Math.min(.20,seit+bis));
+    weg(alt,(1-a)*b/summe,Math.min(auslauf[finger],seit+bis));
     weg(neu,(1-b)*a/summe,Math.min(.093,seit+bis));
   }
+  // Freie Nachbarfinger beugen sich leicht mit, besonders Mittel- und
+  // Ringfinger. Beim Anlegen an die Saite führt jeder Finger wieder allein.
+  function mitnehmen(finger,nr,j,anriss){
+    const t=zupfziele[finger+nr];
+    for(let k=0;k<3;k++)q[j+k]+=frei[finger]*anriss*t[4+k];
+  }
+  mitnehmen('i',3,6,.045*beugung.m);
+  mitnehmen('m',2,9,.06*beugung.i+.09*beugung.a);
+  mitnehmen('a',1,12,.16*beugung.m);
   // Leichter Nachlauf des kleinen Fingers und Entlastung des Handgelenks.
   q[15]+=.18*(q[12]-zupfhand[12]);
   q[16]+=.42*(q[13]-zupfhand[13])+1.7*impuls;
   q[17]+=.35*(q[14]-zupfhand[14]);
-  q[2]+=.16*ruhe*impuls;
+  q[2]+=.14*ruhe*impuls/(1+.5*impuls);
   const haut=clear(skin(q),false);
   for(const k of kontakte){
     const i=3*zupfziele[k.finger+k.nr][0];
