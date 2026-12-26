@@ -55,7 +55,7 @@ main{display:grid;gap:36px;padding-top:28px;padding-bottom:64px}
 .neu .reihe{margin-top:12px}
 #bezug{display:flex;gap:4px 12px;align-items:center;justify-content:space-between;border-left:4px solid var(--rand);padding-left:12px;margin-bottom:12px}#bezug span{overflow-wrap:anywhere}#zumAuftrag{display:none}@media(max-width:899px){#zumAuftrag{display:inline-block}}
 .neu .klein{margin:10px 0 0}.neu #werHilfe{margin:0 0 14px}.neu .vorT{margin:12px 0 6px;font-weight:600;color:var(--ink);font-size:16px}.neu .chips{margin-bottom:14px}
-#dauer{margin-top:34px}.dauer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:2px solid var(--rand)}.dauer p{margin:0}.dauer b{display:block}.dauer button{flex:none}
+#plan{margin-top:34px}#plan h3{font-size:16px;margin:16px 0 2px}#plan p{margin:0;padding:7px 0;border-top:1px solid var(--rand);line-height:1.4}#plan b.muse{color:var(--musep)}#plan b.claude{color:var(--claudep)}#plan b.chatgpt{color:var(--gptp)}#dauer{margin-top:34px}.dauer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:2px solid var(--rand)}.dauer p{margin:0}.dauer b{display:block}.dauer button{flex:none}
 #entwurfFeld{margin-top:18px;padding-top:18px;border-top:2px solid var(--rand)}
 #entwurf{min-height:230px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
@@ -117,6 +117,7 @@ main{display:grid;gap:36px;padding-top:28px;padding-bottom:64px}
 <div class="chips" id="anWahl" role="group" aria-labelledby="anT"></div>
 <div class="reihe"><button id="senden" type="button">Abschicken</button><button id="weg" type="button" class="zweit">Verwerfen</button></div>
 </div>
+<div id="plan" hidden><h2>Plan</h2><div id="planListe"></div><button id="planMehr" type="button" class="still">Ganzen Plan zeigen</button></div>
 <div id="dauer" hidden><h2>Läuft dauernd</h2><div id="dauerListe"></div></div>
 </section>
 <section aria-labelledby="verlaufT">
@@ -157,11 +158,11 @@ const kern=b=>b.replace(/^(CLAUDE|MUSE|CHATGPT|INHABER|WISSEN_MUSE)_/i,'').repla
 const datei=f=>{
   const titel=String(f.title??''),mime=String(f.mimeType??''),basis=titel.replace(/\.(md|txt|docx?|mp4|mov|webm|png|jpe?g|webp|json|csv)$/i,'');
   const video=mime.startsWith('video/'),bild=mime.startsWith('image/');
-  const wer=/^CLAUDE_/i.test(titel)?'claude':/^CHATGPT_/i.test(titel)?'chatgpt':/^INHABER_/i.test(titel)?'du':/^(MUSE_|WISSEN_MUSE)/i.test(titel)||video||bild?'muse':'datei';
+  const wer=/^(CLAUDE|PLAN)_/i.test(titel)?'claude':/^CHATGPT_/i.test(titel)?'chatgpt':/^INHABER_/i.test(titel)?'du':/^(MUSE_|WISSEN_MUSE)/i.test(titel)||video||bild?'muse':'datei';
   const a=basis.match(ANTWORT),s=basis.match(STOPP),w=basis.match(DAUER);
   const link=/^https:\/\//.test(f.viewUrl??'')?f.viewUrl:null;
   return{id:String(f.id),titel,basis,mime,video,bild,wer,link,wann:new Date(f.createdTime||f.modifiedTime||0),an:(basis.match(AN)?.[1]??'').toLowerCase(),antwort:a&&{art:a[1].toLowerCase(),nr:+a[2],zu:a[3]},stopp:s&&s[1],dauer:w&&{oft:(w[2]||'').toLowerCase(),name:lesbar(w[3]),vorschlag:w[1].toUpperCase()!=='INHABER'},
-    name:s?'Stopp: '+lesbar(kern(s[1])):a?ART[a[1].toLowerCase()]+': '+lesbar(kern(a[3])):(video?'Video ':bild?'Bild ':'')+(video||bild?lesbar(kern(basis).replace(/^(bild|video)[-_ ]+/i,'')).toLowerCase():lesbar(kern(basis))||titel)};
+    name:/^PLAN_/i.test(titel)?'Plan':s?'Stopp: '+lesbar(kern(s[1])):a?ART[a[1].toLowerCase()]+': '+lesbar(kern(a[3])):(video?'Video ':bild?'Bild ':'')+(video||bild?lesbar(kern(basis).replace(/^(bild|video)[-_ ]+/i,'')).toLowerCase():lesbar(kern(basis))||titel)};
 };
 const istText=d=>!d.video&&!d.bild&&(d.mime===DOC||d.mime.startsWith('text/'));
 const klar=(t,mime)=>{
@@ -217,8 +218,9 @@ async function laden(leise){
     const neu=sortiert().filter(d=>istText(d)&&d.wer!=='datei').slice(0,VORSCHAU);
     let mitFrage=[],luecke=false;
     await Promise.all([suche(" and (fullText contains 'FRAGE AN INHABER' or fullText contains 'ZURÜCKGEZOGEN' or fullText contains 'DOPPELT')").then(q=>{merke(q);mitFrage=(q.files??[]).map(f=>st.dateien.get(String(f.id))).filter(istText)}),
-      suche(" and (title contains 'INHABER' or title contains 'dauerauftrag' or title contains 'angenommen')",{pageSize:100}).then(merke)].map(x=>x.catch(()=>{luecke=true})));
-    const alle=[...new Set([...neu,...mitFrage])].filter(d=>!st.texte.has(d.id));
+      suche(" and (title contains 'INHABER' or title contains 'dauerauftrag' or title contains 'angenommen' or title contains 'PLAN')",{pageSize:100}).then(merke)].map(x=>x.catch(()=>{luecke=true})));
+    const plan=sortiert().find(x=>/^PLAN_/i.test(x.titel)&&istText(x));
+    const alle=[...new Set([...(plan?[plan]:[]),...neu,...mitFrage])].filter(d=>!st.texte.has(d.id));
     await nacheinander(alle,3,d=>holText(d).then(zeichne,()=>{}));
     zeichne();melden();
     if(luecke)melde('Ein Teil des Ordners liess sich nicht laden. Lade neu, bevor du antwortest.',true);
@@ -241,6 +243,20 @@ async function schreiben(titel,text){
 const schreibFehler=e=>e?.code==='unklar'?(e.da===false?'Nicht angekommen. Tippe noch einmal.':'Ich weiss nicht, ob es angekommen ist. Lade neu, bevor du es noch einmal schickst.'):warum(e);
 
 /* ---------- Anzeige ---------- */
+/* ---------- Plan: neueste PLAN_-Datei, Zeilen «2026-12-28 | claude | Anzeigen auswerten» ---------- */
+const planIn=t=>[...t.matchAll(/^\s*(\d{4}-\d{2}-\d{2}|t(?:ä|ae)glich|jeden \S+)\s*\|\s*(muse|claude|chatgpt|inhaber)\s*\|\s*(.+?)\s*$/gim)].map(m=>({tag:m[1].toLowerCase(),wer:m[2].toLowerCase(),was:m[3]}));
+const planTag=k=>k===tagKey(new Date())?'Heute':k===tagKey(new Date(Date.now()+864e5))?'Morgen':teile(new Date(k+'T12:00:00Z'),{weekday:'long',day:'numeric',month:'long'});
+function zeichnePlan(){
+  const d=sortiert().find(x=>/^PLAN_/i.test(x.titel)),l=planIn(d&&st.texte.get(d.id)||''),heute=tagKey(new Date()),bis=tagKey(new Date(Date.now()+4*864e5));
+  $('plan').hidden=!l.length;if(!l.length)return;
+  const punkt=x=>el('p',{},el('b',{class:x.wer},x.wer==='inhaber'?'Du':WER[x.wer]),': '+x.was);
+  const kommt=l.filter(x=>/^\d/.test(x.tag)&&x.tag>=heute&&(st.planGanz||x.tag<=bis)),oft=l.filter(x=>!/^\d/.test(x.tag)),r=[];let tag='';
+  for(const x of kommt){if(x.tag!==tag){tag=x.tag;r.push(el('h3',{},planTag(tag)))}r.push(punkt(x))}
+  if(st.planGanz)for(const x of oft){const n=x.tag[0].toUpperCase()+x.tag.slice(1);if(n!==tag){tag=n;r.push(el('h3',{},n))}r.push(punkt(x))}
+  $('planListe').replaceChildren(...r);$('planMehr').textContent=st.planGanz?'Nur die nächsten Tage':'Ganzen Plan zeigen';
+}
+$('planMehr').addEventListener('click',()=>{st.planGanz=!st.planGanz;zeichnePlan()});
+
 const mit=w=>sortiert().filter(d=>d.wer===w);
 // Wann wurde welche Frage beantwortet oder vom Fragenden zurückgezogen?
 const geschlossen=()=>{const m=new Map(),neu=(k,t)=>{if(!(m.get(k)>=t))m.set(k,t)};for(const d of st.dateien.values()){if(d.antwort)neu((d.antwort.zu+'#'+d.antwort.nr).toLowerCase(),+d.wann);else if(HELFER.includes(d.wer))for(const z of zurueckIn(st.texte.get(d.id)??''))if(z.von===d.wer)neu(z.key,+d.wann)}return m};
@@ -364,7 +380,7 @@ function zeichneVerlauf(){
     ['chatgpt','Macht Bilder, Werbetexte und Ideen.',letzte.chatgpt?wann(letzte.chatgpt):'Noch nicht dabei'],
     ['claude','Arbeitet im Shop und prüft alles.',`${wann(letzte.claude)}, schaut ${naechsterClaude().replace(/um | Uhr/g,'')} nach`+(wartet?`. ${wartet===1?'Eine Datei wartet':wartet+' Dateien warten'} auf ihn.`:'')]].map(([w,was,wann])=>el('li',{class:w},el('b',{},WER[w]),el('span',{class:'was'},was),el('span',{},wann),w==='claude'&&weckKnopf)));
 }
-function zeichne(){zeichneFragen();zeichneVerlauf();zeichneDauer()}
+function zeichne(){zeichneFragen();zeichneVerlauf();zeichneDauer();zeichnePlan()}
 
 /* ---------- Auftrag ---------- */
 const KANN={muse:'Muse macht Videos und Anzeigen, beobachtet Preise und Trends, liest Zahlen ab und bedient Webseiten.',chatgpt:'ChatGPT macht Bilder und Werbebanner, schreibt Werbetexte und gibt eine zweite Meinung.',claude:'Claude arbeitet direkt im Shop: Produkte, Texte, Bestellungen, Lager und Kundenmails.'};
