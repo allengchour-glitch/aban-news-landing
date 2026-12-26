@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muse und Claude</title>
-<meta name="claude:search" content="Gemeinsame Zentrale für zwei KI-Helfer: zeigt ihren Austausch aus einem Google-Drive-Ordner als Verlauf, sammelt offene Fragen zum Beantworten mit Ja oder Nein und nimmt neue Aufträge entgegen. Dunkler Kopf, gelbes Feld für offene Fragen, farbige Sprechblasen. Auch: Postfach, Auftragsliste, Freigaben.">
+<title>Muse, Claude und ChatGPT</title>
+<meta name="claude:search" content="Gemeinsame Zentrale für drei KI-Helfer: zeigt ihren Austausch aus einem Google-Drive-Ordner als Verlauf, sammelt offene Fragen zum Beantworten mit Ja oder Nein und verteilt neue Aufträge an den passenden Helfer. Dunkler Kopf mit Teamliste, gelbes Feld für offene Fragen, farbige Sprechblasen. Auch: Postfach, Auftragsliste, Freigaben.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#14110f);--ink:light-dark(#241f1b,#f4efe9);--leise:light-dark(#665d55,#b8aea4);--rand:light-dark(#d9d2ca,#40382f);--band:light-dark(#241f1b,#241d18);--gelb:#ffd84a;--karte:light-dark(#fff,#1e1915);--muse:light-dark(#e3ecff,#1b2b52);--musep:light-dark(#1b56cf,#9dbcff);--claude:light-dark(#fce8da,#4a2f1d);--claudep:light-dark(#a24a14,#ffb98c);--grau:light-dark(#f1eeea,#26201b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14110f);--ink:light-dark(#241f1b,#f4efe9);--leise:light-dark(#665d55,#b8aea4);--rand:light-dark(#d9d2ca,#40382f);--band:light-dark(#241f1b,#241d18);--gelb:#ffd84a;--karte:light-dark(#fff,#1e1915);--muse:light-dark(#e3ecff,#1b2b52);--musep:light-dark(#1b56cf,#9dbcff);--gpt:light-dark(#dff3ea,#17392c);--gptp:light-dark(#0b6b4a,#8fe0bd);--claude:light-dark(#fce8da,#4a2f1d);--claudep:light-dark(#a24a14,#ffb98c);--grau:light-dark(#f1eeea,#26201b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -17,10 +17,16 @@ header{background:var(--band);color:#fff}
 .kopf{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-top:28px;padding-bottom:24px}
 h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
 #stand{margin:0;color:#e2d8ce;max-width:46ch}
+.team{flex:1 1 100%;list-style:none;margin:0;padding:0;display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.team li{border-top:2px solid #54483e;padding:11px 0 9px}.team b{font-size:17px}.team span{display:block;font-size:14.5px;line-height:1.4;color:#e2d8ce}
+.team li{position:relative}.team button{position:absolute;right:0;top:50%;transform:translateY(-50%);min-height:44px;padding:6px 14px}.team li.claude{padding-right:104px}@media(max-width:599px){.team .was{display:none}}
+.team .muse b{color:#9dbcff}.team .chatgpt b{color:#8fe0bd}.team .claude b{color:#ffb98c}
 h2{font-size:22px;line-height:1.2;font-weight:800;margin:0 0 14px}
 .reihe{display:flex;flex-wrap:wrap;gap:10px}
 button{font:inherit;font-weight:700;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 button.zweit{background:transparent;color:var(--ink)}
+a.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;color:var(--ink);font-weight:700;text-decoration:none;flex:1 1 100px}
+button.still{background:transparent;border-color:transparent;color:inherit;font-weight:600;font-size:15px;min-height:44px;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
 header button{border-color:#fff;background:#fff;color:#241f1b}
 header button.zweit{background:transparent;color:#fff}
 button:disabled{opacity:.5;cursor:default}
@@ -35,7 +41,10 @@ button:disabled{opacity:.5;cursor:default}
 .frage p{margin:0}
 .frage .was{font-weight:700;font-size:17px;line-height:1.35}
 .frage .reihe{margin-top:auto}
-.frage .reihe button{flex:1 1 100px}
+.frage .reihe button,.frage .reihe a{flex:1 1 100px;padding-left:10px;padding-right:10px;white-space:nowrap}
+.frage .mehr{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:space-between;margin:-4px 0 -8px}
+.frage ol{margin:0;padding-left:20px}.frage details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.frage textarea{min-height:150px;font-size:14.5px}
 .klein{font-size:14px;color:var(--leise)}
 label{font-weight:600;display:block;margin-bottom:6px}
 textarea,input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--rand);border-radius:12px;padding:11px 13px}
@@ -44,7 +53,8 @@ input,select{min-height:46px}
 main{display:grid;gap:36px;padding-top:28px;padding-bottom:64px}
 @media(min-width:900px){main{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px}.neu{position:sticky;top:20px;align-self:start}}
 .neu .reihe{margin-top:12px}
-.neu .klein{margin:10px 0 0}.neu .vorT{margin:12px 0 6px;font-weight:600;color:var(--ink);font-size:16px}.neu .chips{margin-bottom:14px}
+#bezug{display:flex;gap:4px 12px;align-items:center;justify-content:space-between;border-left:4px solid var(--rand);padding-left:12px;margin-bottom:12px}#bezug span{overflow-wrap:anywhere}#zumAuftrag{display:none}@media(max-width:899px){#zumAuftrag{display:inline-block}}
+.neu .klein{margin:10px 0 0}.neu #werHilfe{margin:0 0 14px}.neu .vorT{margin:12px 0 6px;font-weight:600;color:var(--ink);font-size:16px}.neu .chips{margin-bottom:14px}
 #dauer{margin-top:34px}.dauer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:2px solid var(--rand)}.dauer p{margin:0}.dauer b{display:block}.dauer button{flex:none}
 #entwurfFeld{margin-top:18px;padding-top:18px;border-top:2px solid var(--rand)}
 #entwurf{min-height:230px}
@@ -54,12 +64,13 @@ main{display:grid;gap:36px;padding-top:28px;padding-bottom:64px}
 .tag{margin:22px 0 10px;font-weight:700;color:var(--leise);font-size:15px}
 .n{border-radius:16px;margin:0 9% 10px 0;background:var(--grau)}
 .n.muse{background:var(--muse)}
+.n.chatgpt{background:var(--gpt)}
 .n.claude{background:var(--claude);margin:0 0 10px 9%}
 .n.du{background:var(--ink);color:var(--bg);margin:0 0 10px 9%}
 .n summary,.n .datei{list-style:none;cursor:pointer;padding:12px 16px;display:block;border-radius:16px}
 .n summary::-webkit-details-marker{display:none}
 .n .wer{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;font-weight:700}
-.n.muse .wer b{color:var(--musep)}.n.claude .wer b{color:var(--claudep)}
+.n.muse .wer b{color:var(--musep)}.n.claude .wer b{color:var(--claudep)}.n.chatgpt .wer b{color:var(--gptp)}
 .n .wer span{font-weight:400;opacity:.85}
 .n .titel{font-weight:700;margin-top:2px}
 .n .vor{margin:4px 0 0;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.9}
@@ -68,7 +79,7 @@ main{display:grid;gap:36px;padding-top:28px;padding-bottom:64px}
 .n .text p{margin:0 0 7px}
 .n .text h3{font-size:16px;margin:14px 0 5px;line-height:1.3}
 .n a{color:inherit;font-weight:700;text-underline-offset:3px}
-.n .aendern{border-color:currentColor;background:transparent;color:inherit}
+.n .aendern{border-color:currentColor;background:transparent;color:inherit}.n .unten{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:0 16px 12px}
 .n a.ansehen{display:inline-flex;align-items:center;min-height:44px}
 #mehr{margin-top:14px;width:100%}
 @media(prefers-reduced-motion:no-preference){button{transition:transform .12s}button:active:not(:disabled){transform:scale(.98)}}
@@ -76,16 +87,23 @@ main{display:grid;gap:36px;padding-top:28px;padding-bottom:64px}
 </head>
 <body>
 <header><div class="wrap kopf">
-<div><h1>Muse und Claude</h1><p id="stand">Der Ordner wird geladen. Beim ersten Mal fragt Claude, ob die Seite Google Drive nutzen darf.</p></div>
-<div class="reihe"><button id="neuladen" type="button">Neu laden</button><button id="wecken" type="button" class="zweit" hidden>Claude wecken</button><button id="app" type="button" class="zweit" hidden>Als App installieren</button></div>
+<div><h1>Muse, Claude und ChatGPT</h1><p id="stand">Der Ordner wird geladen. Beim ersten Mal fragt Claude, ob die Seite Google Drive nutzen darf.</p></div>
+<div class="reihe"><button id="zumAuftrag" type="button">Neuer Auftrag</button><button id="neuladen" type="button" class="zweit">Neu laden</button><button id="app" type="button" class="zweit" hidden>Als App installieren</button></div>
+<ul class="team" id="team" hidden></ul>
+<div hidden><button id="wecken" type="button" class="zweit" aria-label="Claude wecken" hidden>Wecken</button></div>
 </div></header>
 <p id="meldung" class="wrap" role="status" hidden></p>
 <section id="offen" class="leer" aria-labelledby="offenT"><div class="wrap"><h2 id="offenT">Wartet auf dich</h2><div id="fragen">Offene Fragen erscheinen hier.</div></div></section>
 <main class="wrap">
 <section class="neu" aria-labelledby="neuT">
-<h2 id="neuT">Auftrag an Muse</h2>
-<label for="auftrag">Was soll Muse machen?</label>
-<textarea id="auftrag" maxlength="4000" placeholder="Zum Beispiel: Video über die Tasse mit eigenem Foto"></textarea>
+<h2 id="neuT">Neuer Auftrag</h2>
+<div id="bezug" hidden><span></span><button id="bezugWeg" type="button" class="still">Weglassen</button></div>
+<label for="auftrag">Was soll gemacht werden?</label>
+<textarea id="auftrag" maxlength="4000" placeholder="Zum Beispiel: Werbebild für die Lampe"></textarea>
+<button id="sprechen" type="button" class="still" hidden>Einsprechen</button>
+<p class="klein vorT" id="werT">Wer macht es?</p>
+<div class="chips" id="werWahl" role="group" aria-labelledby="werT"></div>
+<p class="klein" id="werHilfe"></p>
 <p class="klein vorT" id="vorT">Vorlagen</p>
 <div class="chips" id="vorlagen" role="group" aria-labelledby="vorT"></div>
 <label for="oft">Wie oft?</label>
@@ -95,6 +113,8 @@ main{display:grid;gap:36px;padding-top:28px;padding-bottom:64px}
 <div id="entwurfFeld" hidden>
 <label for="entwurf">So geht er raus (du kannst ihn ändern)</label>
 <textarea id="entwurf" maxlength="8000"></textarea>
+<p class="klein vorT" id="anT">Geht an</p>
+<div class="chips" id="anWahl" role="group" aria-labelledby="anT"></div>
 <div class="reihe"><button id="senden" type="button">Abschicken</button><button id="weg" type="button" class="zweit">Verwerfen</button></div>
 </div>
 <div id="dauer" hidden><h2>Läuft dauernd</h2><div id="dauerListe"></div></div>
@@ -113,8 +133,8 @@ const DRIVE='Google Drive',REMOTE='Claude Code Remote',ORDNER='__ORDNER__',AUFGA
 const DOC='application/vnd.google-apps.document',ZONE='Europe/Zurich',MUSE_MINUTE=46,VORSCHAU=10;
 const $=id=>document.getElementById(id);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v==null||v===false)continue;if(n==='class')e.className=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?'':v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c);return e};
-const st={dateien:new Map(),texte:new Map(),laeuft:new Map(),filter:'alle',auf:new Set(),wieder:new Set(),bem:{},seite:'',thema:'',geladen:false,bereit:null};
-let mcp=null,sample=null,desktop=null,beschaeftigt=false,fragenBild='',bekannt=null;
+const st={dateien:new Map(),texte:new Map(),laeuft:new Map(),filter:'alle',auf:new Set(),wieder:new Set(),bem:{},bemAuf:new Set(),seite:'',thema:'',wer:'',an:'',bezug:null,geladen:false,bereit:null};
+let mcp=null,sample=null,desktop=null,diktat=null,ki=true,beschaeftigt=false,fragenBild='',bekannt=null;
 
 /* ---------- Zeit und Namen ---------- */
 const teile=(d,o)=>new Intl.DateTimeFormat('de-CH',{timeZone:ZONE,...o}).format(d);
@@ -122,22 +142,26 @@ const uhr=d=>teile(d,{hour:'2-digit',minute:'2-digit'});
 const tagKey=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const tagName=d=>{const h=tagKey(new Date()),g=tagKey(new Date(Date.now()-864e5)),k=tagKey(d);return k===h?'Heute':k===g?'Gestern':teile(d,{weekday:'long',day:'numeric',month:'long'})};
 const stempel=()=>{const d=new Date();return tagKey(d)+'_'+uhr(d).replace(/\D/g,'')};
+const weckKnopf=$('wecken'),tagKlein=d=>{const t=tagName(d);return/^(Heute|Gestern)$/.test(t)?t.toLowerCase():t};
+const CLAUDE_UHR=['09:43','13:43','18:43'];const naechsterClaude=()=>{const j=uhr(new Date());const n=CLAUDE_UHR.find(t=>t>j);return n?`um ${n} Uhr`:`morgen um ${CLAUDE_UHR[0]} Uhr`};
 const naechsterCheck=()=>{const d=new Date();if(d.getMinutes()>=MUSE_MINUTE)d.setHours(d.getHours()+1);d.setMinutes(MUSE_MINUTE,0,0);return uhr(d)};
 const slug=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48).replace(/-+$/,'')||'auftrag';
-const ANTWORT=/^INHABER_\d{4}-\d{2}-\d{2}_\d{4}_(ja|nein)_frage(\d+)_zu_(.+)$/i;
-const STOPP=/^INHABER_\d{4}-\d{2}-\d{2}_\d{4}_stopp_zu_(.+)$/i,DAUER=/^(CLAUDE|INHABER)_\d{4}-\d{2}-\d{2}_\d{4}_dauerauftrag[-_](?:(taeglich|woechentlich)[-_])?(.+)$/i;
+const HELFER=['muse','chatgpt','claude'],WER={claude:'Claude',muse:'Muse',chatgpt:'ChatGPT',du:'Du',datei:'Datei',inhaber:'dich',alle:'alle'};
+const ANTWORT=/^INHABER_\d{4}-\d{2}-\d{2}_\d{4}_(ja|nein|erledigt)_frage(\d+)_zu_(.+)$/i,ART={ja:'Ja',nein:'Nein',erledigt:'Nicht mehr nötig'};
+const AN=/^[A-Z]+_\d{4}-\d{2}-\d{2}(?:_\d{4})?_an-(muse|claude|chatgpt|alle|inhaber)(?=[-_])/i;
+const STOPP=/^INHABER_\d{4}-\d{2}-\d{2}_\d{4}_stopp_zu_(.+)$/i,DAUER=/^(CLAUDE|INHABER|MUSE|CHATGPT)_\d{4}-\d{2}-\d{2}_\d{4}_(?:an-[a-z]+[-_])?dauerauftrag[-_](?:(taeglich|woechentlich)[-_])?(.+)$/i;
 const OFT={taeglich:'jeden Tag',woechentlich:'jede Woche'};
-const UMLAUT=[[/naechst/gi,'nächst'],[/fuehr/gi,'führ'],[/fuer\b/gi,'für'],[/ueber/gi,'über'],[/pruef/gi,'prüf'],[/loesch/gi,'lösch'],[/koenn/gi,'könn'],[/taeglich/gi,'täglich'],[/woechentlich/gi,'wöchentlich'],[/huelle/gi,'hülle'],[/aender/gi,'änder'],[/beitraeg/gi,'beiträg'],[/auftraeg/gi,'aufträg']];
+const UMLAUT=[[/naechst/gi,'nächst'],[/fuehr/gi,'führ'],[/fuer\b/gi,'für'],[/ueber/gi,'über'],[/pruef/gi,'prüf'],[/loesch/gi,'lösch'],[/koenn/gi,'könn'],[/taeglich/gi,'täglich'],[/woechentlich/gi,'wöchentlich'],[/huelle/gi,'hülle'],[/aender/gi,'änder'],[/beitraeg/gi,'beiträg'],[/auftraeg/gi,'aufträg'],[/zurueck/gi,'zurück'],[/moegl/gi,'mögl'],[/schoen/gi,'schön'],[/bestaetig/gi,'bestätig'],[/raeum/gi,'räum'],[/waehl/gi,'wähl'],[/erklaer/gi,'erklär'],[/gespraech/gi,'gespräch']];
 const lesbar=t=>{let s=t.replace(/[-_]+/g,' ').trim();for(const[a,b]of UMLAUT)s=s.replace(a,b);return s?s[0].toUpperCase()+s.slice(1):'Ohne Titel'};
-const kern=b=>b.replace(/^(CLAUDE|MUSE|INHABER|WISSEN_MUSE)_/i,'').replace(/^\d{4}-\d{2}-\d{2}(_\d{4})?_?/,'').replace(/^dauerauftrag[-_](?:(?:taeglich|woechentlich)[-_])?/i,'Dauerauftrag ');
+const kern=b=>b.replace(/^(CLAUDE|MUSE|CHATGPT|INHABER|WISSEN_MUSE)_/i,'').replace(/^\d{4}-\d{2}-\d{2}(_\d{4})?_?/,'').replace(/^an-(muse|claude|chatgpt|alle|inhaber)[-_]/i,'').replace(/^dauerauftrag[-_](?:(?:taeglich|woechentlich)[-_])?/i,'Dauerauftrag ');
 const datei=f=>{
   const titel=String(f.title??''),mime=String(f.mimeType??''),basis=titel.replace(/\.(md|txt|docx?|mp4|mov|webm|png|jpe?g|webp|json|csv)$/i,'');
   const video=mime.startsWith('video/'),bild=mime.startsWith('image/');
-  const wer=/^CLAUDE_/i.test(titel)?'claude':/^INHABER_/i.test(titel)?'du':/^(MUSE_|WISSEN_MUSE)/i.test(titel)||video||bild?'muse':'datei';
+  const wer=/^CLAUDE_/i.test(titel)?'claude':/^CHATGPT_/i.test(titel)?'chatgpt':/^INHABER_/i.test(titel)?'du':/^(MUSE_|WISSEN_MUSE)/i.test(titel)||video||bild?'muse':'datei';
   const a=basis.match(ANTWORT),s=basis.match(STOPP),w=basis.match(DAUER);
   const link=/^https:\/\//.test(f.viewUrl??'')?f.viewUrl:null;
-  return{id:String(f.id),titel,basis,mime,video,bild,wer,link,wann:new Date(f.createdTime||f.modifiedTime||0),antwort:a&&{ja:a[1].toLowerCase()==='ja',nr:+a[2],zu:a[3]},stopp:s&&s[1],dauer:w&&{oft:(w[2]||'').toLowerCase(),name:lesbar(w[3]),vorschlag:w[1].toUpperCase()==='CLAUDE'},
-    name:s?'Stopp: '+lesbar(kern(s[1])):a?(a[1].toLowerCase()==='ja'?'Ja: ':'Nein: ')+lesbar(kern(a[3])):(video?'Video ':bild?'Bild ':'')+(video||bild?lesbar(kern(basis)).toLowerCase():lesbar(kern(basis))||titel)};
+  return{id:String(f.id),titel,basis,mime,video,bild,wer,link,wann:new Date(f.createdTime||f.modifiedTime||0),an:(basis.match(AN)?.[1]??'').toLowerCase(),antwort:a&&{art:a[1].toLowerCase(),nr:+a[2],zu:a[3]},stopp:s&&s[1],dauer:w&&{oft:(w[2]||'').toLowerCase(),name:lesbar(w[3]),vorschlag:w[1].toUpperCase()!=='INHABER'},
+    name:s?'Stopp: '+lesbar(kern(s[1])):a?ART[a[1].toLowerCase()]+': '+lesbar(kern(a[3])):(video?'Video ':bild?'Bild ':'')+(video||bild?lesbar(kern(basis).replace(/^(bild|video)[-_ ]+/i,'')).toLowerCase():lesbar(kern(basis))||titel)};
 };
 const istText=d=>!d.video&&!d.bild&&(d.mime===DOC||d.mime.startsWith('text/'));
 const klar=(t,mime)=>{
@@ -145,7 +169,18 @@ const klar=(t,mime)=>{
   t=(mime===DOC?t.split('\n\n').join('\n'):t).split('\n').map(z=>z.trimEnd()).join('\n');
   return t.replace(/\n{3,}/g,'\n\n').trim();
 };
-const fragenIn=t=>[...t.matchAll(/^[^\wÄÖÜ]*FRAGE AN (?:DEN )?INHABER:?\s*(.+)$/gim)].map((m,i)=>({nr:i+1,text:m[1].replace(/\*\*/g,'').trim()}));
+// Geht eine Frage über mehrere Zeilen, die folgenden bis zum Fragezeichen dazunehmen (höchstens drei)
+const ganzeFrage=(erste,rest)=>{let f=erste;for(const z of rest.split('\n').slice(1,4)){if(f.includes('?')||!z.trim())break;f+=' '+z}return f.replace(/\*\*/g,'').replace(/\s*>\s*/g,' ').replace(/\s+/g,' ').trim()};
+const fragenIn=t=>[...t.matchAll(/^[^\wÄÖÜ]*FRAGE AN (?:DEN )?INHABER:?\s*(.+)$/gim)].map((m,i)=>({nr:i+1,text:ganzeFrage(m[1],t.slice(m.index+m[0].length))}));
+const zurueckIn=t=>[...t.matchAll(/^[^\wÄÖÜ]*ZUR(?:Ü|UE)CKGEZOGEN:?\s*((CLAUDE|MUSE|CHATGPT)_[^\s,]+?)(?:\.md)?,?\s+Frage\s+(\d+)/gim)].map(m=>({von:m[2].toLowerCase(),key:(m[1]+'#'+m[3]).toLowerCase()}));
+// Sinngleiche Fragen kann Claude als dieselbe markieren: «DOPPELT: Datei, Frage 5 = Datei, Frage 1»
+const doppeltIn=t=>[...t.matchAll(/^[^\wÄÖÜ]*DOPPELT:?\s*([A-Z]+_[^\s,]+?)(?:\.md)?,?\s+Frage\s+(\d+)\s*=\s*([A-Z]+_[^\s,]+?)(?:\.md)?,?\s+Frage\s+(\d+)/gim)].map(m=>[(m[1]+'#'+m[2]).toLowerCase(),(m[3]+'#'+m[4]).toLowerCase()]);
+// Wer führt aus, was in der Datei steht? Ohne «an-…» gilt die alte Regel: Dateien von Claude und vom Inhaber gehen an Muse.
+const ziel=d=>HELFER.includes(d.an)?d.an:d.an||d.wer==='muse'||d.wer==='chatgpt'?d.wer:'muse';
+// Dieselbe Frage zweimal? Streng, weil ein Ja dann für beide gilt: gleiche Zahlen, gleich viele Verneinungen, und bis auf Füllwörter genau dieselben Wörter.
+const FUELL=new Set('der die das den dem des ein eine einen einem einer eines dein deine deinen deinem deiner mein meine meinen meinem meiner sein seine ihr ihre ihren unser unsere unseren zur zum ist bist sind sie wir ich dir dich mir mich luxestyle'.split(' '));
+const woerter=t=>new Set(t.toLowerCase().split(/[^\wäöüéèà]+/).filter(w=>w.length>2&&!FUELL.has(w))),zahlen=t=>(t.match(/\d+(?:[.,:]\d+)*/g)??[]).sort().join(' '),neins=t=>(t.match(/(?<![\wäöü])(?:nicht|kein\w*|nie|ohne)(?![\wäöü])/gi)??[]).length;
+const gleich=(a,b)=>{if(zahlen(a)!==zahlen(b)||neins(a)!==neins(b))return false;const x=woerter(a),y=woerter(b);return x.size>0&&x.size===y.size&&[...x].every(w=>y.has(w))};
 
 /* ---------- Meldungen ---------- */
 const melde=(t,fehler)=>{const m=$('meldung');m.textContent=t||'';m.hidden=!t;m.classList.toggle('fehler',!!fehler)};
@@ -180,12 +215,13 @@ async function laden(leise){
     const p=await suche('');merke(p);if(!st.geladen)st.seite=p.nextPageToken??'';
     st.geladen=true;if(!leise)melde('');zeichne();
     const neu=sortiert().filter(d=>istText(d)&&d.wer!=='datei').slice(0,VORSCHAU);
-    let mitFrage=[];
-    try{const q=await suche(" and fullText contains 'FRAGE AN INHABER'",{pageSize:20});merke(q);mitFrage=(q.files??[]).map(f=>st.dateien.get(String(f.id))).filter(istText)}catch{}
-    try{merke(await suche(" and (title contains 'dauerauftrag' or title contains 'stopp')",{pageSize:50}))}catch{}
+    let mitFrage=[],luecke=false;
+    await Promise.all([suche(" and (fullText contains 'FRAGE AN INHABER' or fullText contains 'ZURÜCKGEZOGEN' or fullText contains 'DOPPELT')").then(q=>{merke(q);mitFrage=(q.files??[]).map(f=>st.dateien.get(String(f.id))).filter(istText)}),
+      suche(" and (title contains 'INHABER' or title contains 'dauerauftrag' or title contains 'angenommen')",{pageSize:100}).then(merke)].map(x=>x.catch(()=>{luecke=true})));
     const alle=[...new Set([...neu,...mitFrage])].filter(d=>!st.texte.has(d.id));
     await nacheinander(alle,3,d=>holText(d).then(zeichne,()=>{}));
     zeichne();melden();
+    if(luecke)melde('Ein Teil des Ordners liess sich nicht laden. Lade neu, bevor du antwortest.',true);
   }catch(e){
     if(!st.geladen)$('stand').textContent='Der Ordner konnte nicht geladen werden.';
     if(!leise||!st.geladen)melde(warum(e),true);
@@ -205,67 +241,107 @@ async function schreiben(titel,text){
 const schreibFehler=e=>e?.code==='unklar'?(e.da===false?'Nicht angekommen. Tippe noch einmal.':'Ich weiss nicht, ob es angekommen ist. Lade neu, bevor du es noch einmal schickst.'):warum(e);
 
 /* ---------- Anzeige ---------- */
-const beantwortet=()=>new Set([...st.dateien.values()].filter(d=>d.antwort).map(d=>d.antwort.zu.toLowerCase()+'#'+d.antwort.nr));
-const offene=()=>{const fertig=beantwortet(),r=[];for(const d of sortiert()){if(d.wer!=='claude'&&d.wer!=='muse')continue;const t=st.texte.get(d.id);if(!t)continue;for(const f of fragenIn(t)){const key=d.basis+'#'+f.nr,k=key.toLowerCase();if(!fertig.has(k)||st.wieder.has(k))r.push({...f,key,d})}}return r};
-const WER={claude:'Claude',muse:'Muse',du:'Du',datei:'Datei'};
+const mit=w=>sortiert().filter(d=>d.wer===w);
+// Wann wurde welche Frage beantwortet oder vom Fragenden zurückgezogen?
+const geschlossen=()=>{const m=new Map(),neu=(k,t)=>{if(!(m.get(k)>=t))m.set(k,t)};for(const d of st.dateien.values()){if(d.antwort)neu((d.antwort.zu+'#'+d.antwort.nr).toLowerCase(),+d.wann);else if(HELFER.includes(d.wer))for(const z of zurueckIn(st.texte.get(d.id)??''))if(z.von===d.wer)neu(z.key,+d.wann)}return m};
+const offene=()=>{
+  const zu=geschlossen(),alle=[],r=[],paar=new Set();
+  for(const d of mit('claude'))for(const[a,b]of doppeltIn(st.texte.get(d.id)??'')){paar.add(a+'='+b);paar.add(b+'='+a)}
+  const selbe=(f,g)=>paar.has(f.k+'='+g.k)||gleich(f.text,g.text);
+  for(const d of sortiert().reverse())if(HELFER.includes(d.wer))for(const f of fragenIn(st.texte.get(d.id)??'')){const key=d.basis+'#'+f.nr;alle.push({...f,key,k:key.toLowerCase(),d,auch:[]})}
+  const seit=f=>st.wieder.has(f.k)?0:zu.get(f.k)??0;
+  for(const f of alle){
+    if(seit(f)||alle.some(g=>g!==f&&seit(g)>=+f.d.wann&&selbe(f,g)))continue;
+    const erste=r.find(g=>selbe(f,g));erste?erste.auch.push(f):r.push(f);
+  }
+  return r.sort((a,b)=>b.d.wann-a.d.wann||a.nr-b.nr);
+};
+const sieht=w=>w==='muse'?`Muse sieht es etwa um ${naechsterCheck()} Uhr.`:w==='chatgpt'?mit('chatgpt').length?'ChatGPT sieht es beim nächsten Blick in den Ordner.':'ChatGPT ist noch nicht eingerichtet, folge zuerst der Karte «ChatGPT dazuholen».':w==='claude'?`Claude sieht es spätestens ${naechsterClaude()}.`:'Alle sehen es beim nächsten Blick in den Ordner.';
+
+/* ---------- Einmal einrichten ---------- */
+const ORDNERLINK='https://drive.google.com/drive/folders/'+ORDNER;
+const EINRICHTEN={
+  chatgpt:{titel:'ChatGPT dazuholen',punkte:['Verbinde in ChatGPT unter Einstellungen die App Google Drive mit dem Google-Konto, in dem der Ordner liegt.','Kopiere den Text und schick ihn ChatGPT in einem neuen Chat.'],link:'https://chatgpt.com/',
+    fertig:()=>mit('chatgpt').length>0,text:`Du arbeitest ab jetzt mit Claude und Muse an meinem Onlineshop LuxeStyle.ch. Ihr redet über einen Ordner in meinem Google Drive:\n${ORDNERLINK}\n\n1. Lies dort die Datei «POSTFACH – Regeln Version 3». Ich sage Ja zu diesen Regeln.\n2. Leg im Ordner eine neue Datei an, zum Beweis, dass es geht. Name: CHATGPT_JJJJ-MM-TT_HHMM_regeln-3-angenommen (Datum und Uhrzeit in Schweizer Zeit). Schreib hinein, ob du auch Bilder in den Ordner legen kannst.\n3. Richte eine geplante Aufgabe ein, jede Stunde oder so oft es mein Paket erlaubt: Schau im Ordner nach neuen Dateien mit «an-chatgpt» oder «an-alle» im Namen, erledige sie nach den Regeln und antworte mit einer neuen CHATGPT_-Datei. Ist nichts Neues da, melde dich nicht.\n4. Wenn ich dir hier etwas schreibe, das besser zu Claude oder Muse passt, gib diesen Teil selbst über den Ordner weiter und bring mir das Ergebnis hierher zurück.\n\nWenn etwas davon nicht geht, sag mir genau, was ich einschalten muss.`}};
+function einrichten(w){
+  const e=EINRICHTEN[w],feld=el('textarea',{readonly:true,'aria-label':'Text für '+WER[w]});feld.value=e.text;
+  const auf=el('details',{},el('summary',{},'Text ansehen'),feld);
+  const b=el('button',{type:'button',onclick:async()=>{try{await navigator.clipboard.writeText(e.text);b.textContent='Kopiert';melde(`Text kopiert. Schick ihn jetzt ${WER[w]} im Chat.`);setTimeout(()=>{b.textContent='Text kopieren'},4e3)}catch{auf.open=true;feld.focus();feld.select();melde('Der Text ist markiert. Kopiere ihn jetzt selbst.')}}},'Text kopieren');
+  return el('div',{class:'frage',id:'ein-'+w},el('p',{class:'was'},e.titel),el('ol',{},e.punkte.map(x=>el('li',{},x))),auf,el('div',{class:'reihe'},b,e.link&&el('a',{class:'knopf',href:e.link,target:'_blank',rel:'noopener'},WER[w]+' öffnen')));
+}
 
 function zeichneFragen(){
-  const o=offene(),bild=JSON.stringify(o.map(f=>f.key+f.text));
+  const o=offene(),ein=st.geladen?Object.keys(EINRICHTEN).filter(w=>!EINRICHTEN[w].fertig()):[],bild=JSON.stringify([o.map(f=>[f.key,f.text,f.auch.length,st.bemAuf.has(f.key)]),ein]);
   if(bild===fragenBild&&$('fragen').dataset.fertig)return;
   fragenBild=bild;const kasten=$('fragen');kasten.dataset.fertig='1';
-  $('offen').classList.toggle('leer',!o.length);
-  if(!o.length){kasten.textContent=st.geladen?'Im Moment wartet nichts auf dich.':'Offene Fragen erscheinen hier.';return}
-  kasten.replaceChildren(...o.map((f,i)=>{
-    const feld=el('input',{id:'bem'+i,maxlength:'400',autocomplete:'off',placeholder:'Bemerkung (freiwillig)','aria-label':'Bemerkung zu: '+f.text,oninput:e=>{st.bem[f.key]=e.target.value}});feld.value=st.bem[f.key]??'';
-    const knoepfe=[el('button',{type:'button',onclick:()=>antworten(f,true,karte)},'Ja'),el('button',{type:'button',class:'zweit',onclick:()=>antworten(f,false,karte)},'Nein')];
-    const karte=el('div',{class:'frage'},el('p',{class:'was'},f.text),el('p',{class:'klein'},`${WER[f.d.wer]}, ${tagName(f.d.wann)} ${uhr(f.d.wann)}`),feld,el('div',{class:'reihe'},knoepfe));
+  $('offen').classList.toggle('leer',!o.length&&!ein.length);
+  if(!o.length&&!ein.length){kasten.textContent=st.geladen?'Im Moment wartet nichts auf dich.':'Offene Fragen erscheinen hier.';return}
+  kasten.replaceChildren(...ein.map(einrichten),...o.map((f,i)=>{
+    const feld=el('input',{id:'bem'+i,maxlength:'400',autocomplete:'off',placeholder:'Bemerkung','aria-label':'Bemerkung zu: '+f.text,oninput:e=>{st.bem[f.key]=e.target.value}});feld.value=st.bem[f.key]??'';feld.hidden=!st.bemAuf.has(f.key);
+    const knopf=(art,cl)=>el('button',{type:'button',class:cl,onclick:()=>antworten(f,art,karte)},ART[art]);
+    const dazu=feld.hidden&&el('button',{type:'button',class:'still',onclick:()=>{st.bemAuf.add(f.key);feld.hidden=false;dazu.remove();feld.focus()}},'Bemerkung dazu');
+    const karte=el('div',{class:'frage'},el('p',{class:'was'},f.text),el('p',{class:'klein'},`${WER[f.d.wer]}, ${tagKlein(f.d.wann)} ${uhr(f.d.wann)}`),feld,el('div',{class:'reihe'},knopf('ja'),knopf('nein','zweit')),el('div',{class:'mehr'},dazu||el('span'),knopf('erledigt','still')));
     return karte;
   }));
 }
-async function antworten(f,ja,karte){
+async function antworten(f,art,karte){
   const k=[...karte.querySelectorAll('button,input')];k.forEach(x=>x.disabled=true);
-  const bem=(st.bem[f.key]??'').trim();
-  const titel=`INHABER_${stempel()}_${ja?'ja':'nein'}_frage${f.nr}_zu_${f.d.basis}`;
+  const bem=(st.bem[f.key]??'').trim(),titel=`INHABER_${stempel()}_${art}_frage${f.nr}_zu_${f.d.basis}`;
+  const inhalt=`Frage: ${f.text}\nAus der Datei: ${f.d.titel}\n${f.auch.length?`Gilt auch für dieselbe Frage in: ${f.auch.map(x=>`${x.d.titel}, Frage ${x.nr}`).join('; ')}\n`:''}${bem?`Bemerkung: ${bem}\n`:''}`;
+  const kopf=art==='erledigt'?'NICHT MEHR NÖTIG, sagt der Inhaber. Zu dieser Frage bitte nichts tun.':`ANTWORT DES INHABERS: ${art.toUpperCase()}`;
   try{
-    await schreiben(titel,`ANTWORT DES INHABERS: ${ja?'JA':'NEIN'}\n\nFrage: ${f.text}\nAus der Datei: ${f.d.titel}\n${bem?`Bemerkung: ${bem}\n`:''}`);
-    neuDazu(titel,`Antwort: ${ja?'Ja':'Nein'}\nFrage: ${f.text}${bem?`\nBemerkung: ${bem}`:''}`);
-    delete st.bem[f.key];st.wieder.delete(f.key.toLowerCase());melde(`«${ja?'Ja':'Nein'}» ist gespeichert. Muse sieht es etwa um ${naechsterCheck()} Uhr.`);zeichne();
+    await schreiben(titel,`${kopf}\n\n${inhalt}`);
+    neuDazu(titel,`${kopf}\n${inhalt}`);
+    delete st.bem[f.key];st.bemAuf.delete(f.key);st.wieder.delete(f.k);
+    const z=ziel(f.d);if(z==='claude')wecke(`Der Inhaber hat auf seiner Seite geantwortet:\n${kopf}\n${inhalt}`);
+    melde(`«${ART[art]}» ist gespeichert. ${sieht(z)}`);zeichne();
   }catch(e){k.forEach(x=>x.disabled=false);melde(schreibFehler(e),true)}
 }
+// Claude wecken und den Text gleich mitgeben. Mehrere Antworten kurz nacheinander gehen zusammen raus.
+const post=[];let postUhr=0;
+const raus=async()=>{clearTimeout(postUhr);if(!post.length)return true;const text=post.splice(0).join('\n\n');try{await mcp.callTool(REMOTE,'fire_trigger',{trigger_id:AUFGABE,text});return true}catch{return false}};
+const fuerClaude=()=>sortiert().filter(d=>(d.wer==='muse'||d.wer==='chatgpt')&&d.an==='claude');
+let geweckt=0;
+// Gibt Muse oder ChatGPT etwas an Claude weiter, während die Seite offen ist, bekommt er es sofort (höchstens alle 10 Minuten).
+const weitergeben=neu=>{if(!neu.length||Date.now()-geweckt<6e5)return;geweckt=Date.now();wecke('Neu für dich im Ordner: '+neu.map(d=>d.titel).join('; '))};
+const wecke=t=>{post.push(t);clearTimeout(postUhr);postUhr=setTimeout(raus,6e3)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)raus()});
 const mitLinks=t=>t.split(/(https:\/\/[^\s<>"«»)]+)/).map((s,i)=>i%2?el('a',{href:s,target:'_blank',rel:'noopener'},s.length>60?s.slice(0,57)+'…':s):s);
 const absatz=z=>{const h=z.match(/^#+\s+(.*)$/),s=(h?h[1]:z.replace(/^\s*[-*]\s+/,'• ')).replace(/\*\*|`/g,'');return h?el('h3',{},s):el('p',{},mitLinks(s))};
-const vorschau=t=>t.split('\n').map(z=>z.replace(/^[#\-*\s]+/,'').replace(/\*\*|`/g,'').trim()).filter(z=>z&&!/^(Datum|Von|Bezug|Stand|Datum\/Zeit):/i.test(z)).slice(0,3).join(' ');
-function eintrag(d,erledigt){
-  const zeile=el('div',{class:'wer'},el('b',{},WER[d.wer]),el('span',{},uhr(d.wann)),erledigt!=null&&el('span',{},erledigt?'Muse hat geantwortet':'noch keine Antwort'));
+const vorschau=t=>t.split('\n').map(z=>z.replace(/^[#\-*\s]+/,'').replace(/\*\*|`/g,'').replace(/^FRAGE AN (DEN )?INHABER:/i,'Frage:').replace(/^ZURÜCKGEZOGEN:/i,'Zurückgezogen:').replace(/^LÄUFT:/i,'Läuft:').trim()).filter(z=>z&&!/^(Datum|Von|Bezug|Stand|Datum\/Zeit):/i.test(z)).slice(0,3).join(' ');
+function eintrag(d,status){
+  const zeile=el('div',{class:'wer'},el('b',{},WER[d.wer]+(d.an&&d.an!==d.wer?' an '+WER[d.an]:'')),el('span',{},uhr(d.wann)),status&&el('span',{},status));
   if(!istText(d))return el('div',{class:'n '+d.wer},el('div',{class:'datei',style:'cursor:default'},zeile,el('div',{class:'titel'},d.name),d.link&&el('a',{class:'ansehen',href:d.link,target:'_blank',rel:'noopener'},d.video?'Video ansehen':d.bild?'Bild ansehen':'Datei öffnen')));
   const t=st.texte.get(d.id),text=el('div',{class:'text'});
-  const fuelle=s=>text.replaceChildren(...s.split('\n').filter(z=>z.trim()).map(absatz),...(d.link?[el('a',{class:'ansehen',href:d.link,target:'_blank',rel:'noopener'},'In Google Drive öffnen')]:[]));
+  const fuelle=s=>text.replaceChildren(...s.split('\n').filter(z=>z.trim()).map(absatz));
   if(t)fuelle(t);
-  const aendern=d.antwort&&el('div',{class:'text'},el('button',{type:'button',class:'aendern',onclick:async()=>{
+  const antwort=HELFER.includes(d.wer)&&el('button',{type:'button',class:'still',onclick:()=>{st.bezug={basis:d.basis,name:d.name,wer:d.wer};st.wer=d.wer;zeichneWahl();zumAuftrag()}},'Antworten');
+  const aendern=d.antwort&&el('button',{type:'button',class:'aendern',onclick:async()=>{
     const q=[...st.dateien.values()].find(x=>x.basis.toLowerCase()===d.antwort.zu.toLowerCase());
     if(!q){melde('Die Frage dazu ist nicht mehr geladen.',true);return}
-    try{await holText(q);st.wieder.add(d.antwort.zu.toLowerCase()+'#'+d.antwort.nr);zeichne();$('offen').scrollIntoView({block:'start'})}catch(e){melde(warum(e),true)}}},'Antwort ändern'));
-  const n=el('details',{class:'n '+d.wer,open:st.auf.has(d.id)},el('summary',{},zeile,el('div',{class:'titel'},d.name),t&&el('p',{class:'vor'},vorschau(t))),text,aendern);
+    try{await holText(q);st.wieder.add(d.antwort.zu.toLowerCase()+'#'+d.antwort.nr);zeichne();$('offen').scrollIntoView({block:'start'})}catch(e){melde(warum(e),true)}}},'Antwort ändern');
+  const n=el('details',{class:'n '+d.wer,open:st.auf.has(d.id)},el('summary',{},zeile,el('div',{class:'titel'},d.name),t&&el('p',{class:'vor'},vorschau(t))),text,el('div',{class:'unten'},antwort,aendern,d.link&&el('a',{class:'ansehen',href:d.link,target:'_blank',rel:'noopener'},'In Google Drive öffnen')));
   n.addEventListener('toggle',()=>{if(!n.open){st.auf.delete(d.id);return}st.auf.add(d.id);if(st.texte.has(d.id))return;text.textContent='Wird geladen …';holText(d).then(fuelle,e=>{text.textContent=warum(e)})});
   return n;
 }
-const FILTER=[['alle','Alles'],['muse','Muse'],['claude','Claude'],['du','Du'],['medien','Videos und Bilder']];
+const FILTER=[['alle','Alles'],['muse','Muse'],['chatgpt','ChatGPT'],['claude','Claude'],['du','Du'],['medien','Videos und Bilder']];
 const laufend=()=>{
-  const alle=[...st.dateien.values()],aus=new Set(alle.filter(d=>d.stopp).map(d=>d.stopp.toLowerCase())),r=new Map();
+  const alle=[...st.dateien.values()],aus=new Set(alle.filter(d=>d.stopp).map(d=>d.stopp.toLowerCase())),r=new Map(),laeuft=new Set();
+  for(const d of alle)if(HELFER.includes(d.wer))for(const m of(st.texte.get(d.id)??'').matchAll(/^[^\wÄÖÜ]*LÄUFT:?\s*([A-Z]+_\S+?)(?:\.md)?\s*$/gim))laeuft.add(m[1].toLowerCase());
   for(const d of sortiert()){
     if(!d.dauer||aus.has(d.basis.toLowerCase()))continue;
-    if(d.dauer.vorschlag){const a=sortiert().find(x=>x.antwort&&x.antwort.zu.toLowerCase()===d.basis.toLowerCase());if(!a?.antwort.ja)continue}
+    if(d.dauer.vorschlag&&!laeuft.has(d.basis.toLowerCase())){const a=sortiert().find(x=>x.antwort&&x.antwort.zu.toLowerCase()===d.basis.toLowerCase());if(a?.antwort.art!=='ja')continue}
     r.set(d.basis.toLowerCase(),r.get(d.basis.toLowerCase())??d);
   }
   return[...r.values()];
 };
 function zeichneDauer(){
   const l=laufend();$('dauer').hidden=!l.length;
-  $('dauerListe').replaceChildren(...l.map(d=>el('div',{class:'dauer'},el('p',{},el('b',{},d.dauer.name),el('span',{class:'klein'},`${OFT[d.dauer.oft]??'regelmässig'}, seit ${teile(d.wann,{day:'numeric',month:'long'})}`)),el('button',{type:'button',class:'zweit','aria-label':'Stoppen: '+d.dauer.name,onclick:e=>stoppen(d,e.currentTarget)},'Stoppen'))));
+  $('dauerListe').replaceChildren(...l.map(d=>el('div',{class:'dauer'},el('p',{},el('b',{},d.dauer.name),el('span',{class:'klein'},`${WER[ziel(d)]}, ${OFT[d.dauer.oft]??'regelmässig'}, seit ${teile(d.wann,{day:'numeric',month:'long'})}`)),el('button',{type:'button',class:'zweit','aria-label':'Stoppen: '+d.dauer.name,onclick:e=>stoppen(d,e.currentTarget)},'Stoppen'))));
 }
 async function stoppen(d,b){
   b.disabled=true;const titel=`INHABER_${stempel()}_stopp_zu_${d.basis}`;
-  try{await schreiben(titel,`STOPP VOM INHABER\n\nDiesen Dauerauftrag ab sofort nicht mehr ausführen: ${d.titel}\n`);neuDazu(titel,'Dauerauftrag gestoppt: '+d.dauer.name);melde(`Gestoppt. Muse sieht es etwa um ${naechsterCheck()} Uhr.`);zeichne()}
+  try{await schreiben(titel,`STOPP VOM INHABER\n\nDiesen Dauerauftrag ab sofort nicht mehr ausführen: ${d.titel}\n`);neuDazu(titel,'Dauerauftrag gestoppt: '+d.dauer.name);const z=ziel(d);if(z==='claude')wecke('Der Inhaber hat auf seiner Seite geschrieben:\nDauerauftrag stoppen: '+d.titel);melde('Gestoppt. '+sieht(z));zeichne()}
   catch(e){b.disabled=false;melde(schreibFehler(e),true)}
 }
 const neuDazu=(titel,text)=>{st.dateien.set('neu:'+titel,datei({id:'neu:'+titel,title:titel,mimeType:DOC,createdTime:new Date().toISOString()}));st.texte.set('neu:'+titel,text)};
@@ -273,23 +349,37 @@ function zeichneVerlauf(){
   $('chips').replaceChildren(...FILTER.map(([k,n])=>el('button',{type:'button','aria-pressed':String(st.filter===k),onclick:()=>{st.filter=k;zeichneVerlauf()}},n)));
   const alle=sortiert().filter(d=>!d.id.startsWith('neu:')||![...st.dateien.values()].some(x=>x.titel===d.titel&&x!==d));
   const zeig=alle.filter(d=>st.filter==='alle'?true:st.filter==='medien'?d.video||d.bild:d.wer===st.filter&&istText(d));
-  const museTexte=alle.filter(d=>d.wer==='muse'&&istText(d)).map(d=>d.titel+'\n'+(st.texte.get(d.id)??'')).join('\n');
-  const neuesteMuse=alle.find(d=>d.wer==='muse');
-  const status=d=>{if(d.wer!=='claude'||Date.now()-d.wann>1728e5)return null;const k=d.basis.match(/^CLAUDE_\d{4}-\d{2}-\d{2}_\d{4}/i)?.[0];return k&&museTexte.includes(k)?true:neuesteMuse&&d.wann>neuesteMuse.wann?false:null};
+  const texte={},letzte={};for(const w of HELFER){const m=alle.filter(d=>d.wer===w);texte[w]=m.filter(istText).map(d=>d.titel+'\n'+(st.texte.get(d.id)??'')).join('\n');letzte[w]=m[0]}
+  const status=d=>{const z=ziel(d),k=d.wer==='claude'||d.wer==='du'||d.an?d.basis.match(/^[A-Z]+_\d{4}-\d{2}-\d{2}_\d{4}/i)?.[0]:'';if(!k||d.antwort||d.stopp||z===d.wer||!istText(d)||Date.now()-d.wann>1728e5)return'';return texte[z].includes(k)?WER[z]+' hat geantwortet':!letzte[z]||d.wann>letzte[z].wann?'noch keine Antwort':''};
   const l=$('liste'),teileListe=[];let tag='';
   for(const d of zeig){const k=tagKey(d.wann);if(k!==tag){tag=k;teileListe.push(el('p',{class:'tag'},tagName(d.wann)))}teileListe.push(eintrag(d,status(d)))}
   if(!teileListe.length)teileListe.push(el('p',{class:'klein'},st.geladen?'Hier ist noch nichts.':'Der Verlauf erscheint, sobald der Ordner geladen ist.'));
   l.replaceChildren(...teileListe);$('mehr').hidden=!st.seite;
-  if(st.geladen){const m=neuesteMuse;$('stand').textContent=(m?`Muse hat zuletzt ${tagName(m.wann).toLowerCase()} um ${uhr(m.wann)} Uhr geschrieben`:'Muse hat noch nichts geschrieben')+` und schaut etwa um ${naechsterCheck()} Uhr wieder nach.`}
+  if(!st.geladen)return;
+  const wartet=fuerClaude().filter(d=>!letzte.claude||d.wann>letzte.claude.wann).length;
+  const wann=d=>d?`Zuletzt ${tagKlein(d.wann)} ${uhr(d.wann)}`:'Hat noch nichts geschrieben',o=offene().length;
+  $('stand').textContent=o?`${o===1?'Eine Frage wartet':o+' Fragen warten'} auf dich.`:'Im Moment wartet keine Frage auf dich.';
+  $('team').hidden=false;$('team').replaceChildren(...[
+    ['muse','Macht Videos und Anzeigen, beobachtet Preise.',`${wann(letzte.muse)}, schaut etwa ${naechsterCheck()} nach`],
+    ['chatgpt','Macht Bilder, Werbetexte und Ideen.',letzte.chatgpt?wann(letzte.chatgpt):'Noch nicht dabei'],
+    ['claude','Arbeitet im Shop und prüft alles.',`${wann(letzte.claude)}, schaut ${naechsterClaude().replace(/um | Uhr/g,'')} nach`+(wartet?`. ${wartet===1?'Eine Datei wartet':wartet+' Dateien warten'} auf ihn.`:'')]].map(([w,was,wann])=>el('li',{class:w},el('b',{},WER[w]),el('span',{class:'was'},was),el('span',{},wann),w==='claude'&&weckKnopf)));
 }
 function zeichne(){zeichneFragen();zeichneVerlauf();zeichneDauer()}
 
 /* ---------- Auftrag ---------- */
-const AUFGABENTEXT=t=>`Du schreibst Aufträge für Muse, einen KI-Agenten von Meta. Muse erstellt Videos und Bilder, liest Werbezahlen ab und bedient Webseiten im Browser des Inhabers.
-Der Inhaber von LuxeStyle.ch, einem Schweizer Onlineshop, hat in eigenen Worten geschrieben, was er will. Mach daraus einen klaren Auftrag auf Deutsch in Schweizer Schreibweise (ss statt ß), höchstens 150 Wörter: zuerst das Ziel in einem Satz, dann die Schritte als kurze Liste mit Bindestrichen, zum Schluss, was Muse zurückmelden soll.
+const KANN={muse:'Muse macht Videos und Anzeigen, beobachtet Preise und Trends, liest Zahlen ab und bedient Webseiten.',chatgpt:'ChatGPT macht Bilder und Werbebanner, schreibt Werbetexte und gibt eine zweite Meinung.',claude:'Claude arbeitet direkt im Shop: Produkte, Texte, Bestellungen, Lager und Kundenmails.'};
+const AUFGABENTEXT=(t,wer)=>`Du verteilst Aufträge an drei KI-Helfer von LuxeStyle.ch, einem Schweizer Onlineshop, und formulierst sie klar.
+MUSE macht kurze Videos, legt Anzeigen bei Meta als Entwurf an, beobachtet Preise, Angebote und Trends im Netz, liest Zahlen in Werbe- und Google-Konten ab und bedient Webseiten im Browser des Inhabers.
+CHATGPT macht Produktbilder und Werbebanner, schreibt Werbetexte und Ideen und gibt eine zweite Meinung.
+CLAUDE arbeitet direkt im Shop: Produkte, Produkttexte, Kategorien, Suche, Technik, Bestellungen, Kundenmails, Lager und Einkaufspreise beim Lieferanten CJ. Claude prüft auch fertige Videos und Bilder.
+${wer?`Der Inhaber hat ${WER[wer]} gewählt. Der Auftrag geht an ${WER[wer]}.`:'Wähle den Helfer, der am besten passt.'}
+Der Inhaber hat in eigenen Worten geschrieben, was er will. Mach daraus einen klaren Auftrag auf Deutsch in Schweizer Schreibweise (ss statt ß), höchstens 150 Wörter: zuerst das Ziel in einem Satz, dann die Schritte als kurze Liste mit Bindestrichen, zum Schluss, was der Helfer zurückmelden soll.
 Ändere die Absicht nicht und erweitere sie nicht. Erfinde keine Preise, Produktdetails, Fristen oder Links. Fehlt etwas Wichtiges, schreib eine Zeile «Noch offen: ...».
 Nur wenn es um ein Video geht: 1080x1920, 10 bis 14 Sekunden, ohne Ton, kein Preis im Bild, nur echte Shopfotos, als Datei in den Ordner legen und nicht veröffentlichen.
+Nur wenn es um eine Anzeige geht: zuerst als Entwurf in die bestehende Kampagne, einschalten erst nach dem Ja des Inhabers, Budget nicht ändern.
+Nur wenn es um ein Bild oder Banner geht: echte Shopfotos als Vorlage, das Produkt bleibt genau gleich, kein Preis, kein Versprechen, kein fremdes Logo, als Datei in den Ordner legen und nicht veröffentlichen.
 Antworte genau in diesem Format und ohne weitere Sätze:
+AN: MUSE, CHATGPT oder CLAUDE
 THEMA: zwei bis vier Wörter
 AUFTRAG:
 (Text)
@@ -299,38 +389,56 @@ Text des Inhabers:
 ${t}
 >>>`;
 async function formulieren(){
-  const t=$('auftrag').value.trim();if(!t){melde('Schreib zuerst, was Muse machen soll.',true);$('auftrag').focus();return}
+  const t=$('auftrag').value.trim();if(!t){melde('Schreib zuerst, was gemacht werden soll.',true);$('auftrag').focus();return}
   const b=$('formulieren');b.disabled=true;b.textContent='Claude schreibt …';melde('');
   try{
-    const r=await sample(AUFGABENTEXT(t),{modelTier:'default'});
-    const m=String(r.text).match(/THEMA:\s*(.+?)\s*\n+\s*AUFTRAG:\s*([\s\S]+)/i);
-    st.thema=slug(m?m[1]:t.split(/\s+/).slice(0,5).join(' '));
-    $('entwurf').value=(m?m[2]:String(r.text)).trim().replace(/ß/g,'ss');$('entwurfFeld').hidden=false;$('entwurf').focus();
+    const r=await sample(AUFGABENTEXT(t,st.wer),{modelTier:'default'}),x=String(r.text);
+    const m=x.match(/THEMA:\s*(.+?)\s*\n+\s*AUFTRAG:\s*([\s\S]+)/i),an=x.match(/^\W*AN:\W*(MUSE|CHATGPT|CLAUDE)\b/im)?.[1].toLowerCase();
+    st.an=st.wer||an||'';st.thema=slug(m?m[1]:t.split(/\s+/).slice(0,5).join(' '));
+    $('entwurf').value=(m?m[2]:x).trim().replace(/ß/g,'ss');$('entwurfFeld').hidden=false;zeichneWahl();$('entwurf').focus();
   }catch(e){
-    if(e?.code==='not_granted'){sample=null;$('formulieren').hidden=true;$('hilfe').textContent='Dein Text geht so raus, wie du ihn schreibst.'}
+    if(e?.code==='not_granted')ohneSample();
     melde(e?.code==='rate_limited'?'Claude ist gerade ausgelastet. Warte kurz oder tippe auf «So abschicken».':'Das Ausformulieren hat nicht geklappt. Du kannst den Text auch direkt abschicken.',true);
   }finally{b.disabled=false;b.textContent='Ausformulieren'}
 }
-async function abschicken(text,thema,knopf){
+const ohneSample=()=>{sample=null;ki=false;$('formulieren').hidden=true;$('hilfe').textContent='Dein Text geht so raus, wie du ihn schreibst.';zeichneWahl()};
+async function abschicken(text,thema,an,knopf){
   text=text.trim();if(!text){melde('Der Auftrag ist noch leer.',true);return}
-  knopf.disabled=true;const oft=$('oft').value,titel=`INHABER_${stempel()}_${oft?`dauerauftrag_${oft}_`:''}${thema}`;
-  const dazu=oft?`\n\nWIEDERHOLEN: ${OFT[oft]}, bis der Inhaber Stopp sagt. Melde dich nur, wenn sich etwas geändert hat oder etwas nicht geht.`:'';
+  if(!an){melde('Tippe zuerst an, wer es machen soll: Muse, ChatGPT oder Claude.',true);return}
+  knopf.disabled=true;const oft=$('oft').value,titel=`INHABER_${stempel()}_an-${an}_${oft?`dauerauftrag_${oft}_`:''}${thema}`;
+  const ganz=`AUFTRAG VOM INHABER AN ${WER[an].toUpperCase()}\n${st.bezug?`Antwort auf: ${st.bezug.basis}\n`:''}\n${text}${oft?`\n\nWIEDERHOLEN: ${OFT[oft]}, bis der Inhaber Stopp sagt. Melde dich nur, wenn sich etwas geändert hat oder etwas nicht geht.`:''}\n`;
   try{
-    await schreiben(titel,`AUFTRAG VOM INHABER AN MUSE\n\n${text}${dazu}\n`);
-    neuDazu(titel,text+dazu);
-    $('auftrag').value='';$('oft').value='';$('entwurf').value='';$('entwurfFeld').hidden=true;st.thema='';
-    melde(`Abgeschickt. Muse sieht es etwa um ${naechsterCheck()} Uhr.`);zeichne();
+    await schreiben(titel,ganz);neuDazu(titel,ganz);
+    let nach=sieht(an);if(an==='claude'){post.push('Der Inhaber hat auf seiner Seite geschrieben:\n'+ganz);nach=await raus()?'Claude fängt gleich an und antwortet in eurem Chat.':nach}
+    $('auftrag').value='';$('oft').value='';$('entwurf').value='';$('entwurfFeld').hidden=true;st.thema=st.an=st.wer='';st.bezug=null;zeichneWahl();
+    melde(`Abgeschickt an ${WER[an]}. ${nach}`);zeichne();
   }catch(e){melde(schreibFehler(e),true)}finally{knopf.disabled=false}
 }
 const VORLAGEN=[
-  ['Preise beobachten','woechentlich','Vergleiche die Preise dieser Produkte mit Galaxus, Digitec, MediaMarkt und Amazon. Melde nur, wo jemand billiger ist als wir, mit Link.\nProdukte: '],
-  ['Trends suchen','woechentlich','Such 5 Produkte, die gerade auf TikTok und Instagram in der Schweiz gut laufen und in unseren Shop passen. Je ein Link und ein Satz, warum.'],
-  ['Werbezahlen','taeglich','Lies die Zahlen der laufenden Anzeigen ab: Ausgaben, Klicks, Landingpage-Aufrufe, Warenkörbe und Käufe. Nichts ändern.'],
-  ['Video','','Mach ein Video über dieses Produkt: ']];
-$('vorlagen').append(...VORLAGEN.map(([n,oft,t])=>el('button',{type:'button',onclick:()=>{const a=$('auftrag');a.value=t;$('oft').value=oft;a.focus();a.setSelectionRange(t.length,t.length)}},n)));
+  ['Preise beobachten','muse','woechentlich','Vergleiche die Preise dieser Produkte mit Galaxus, Digitec, MediaMarkt und Amazon. Melde nur, wo jemand billiger ist als wir, mit Link.\nProdukte: ',1],
+  ['Trends suchen','muse','woechentlich','Such 5 Produkte, die gerade auf TikTok und Instagram in der Schweiz gut laufen und in unseren Shop passen. Je ein Link und ein Satz, warum.'],
+  ['Werbezahlen','muse','taeglich','Lies die Zahlen der laufenden Anzeigen ab: Ausgaben, Klicks, Landingpage-Aufrufe, Warenkörbe und Käufe. Nichts ändern.'],
+  ['Video','muse','','Mach ein Video über dieses Produkt: ',1],
+  ['Anzeige','muse','','Mach eine neue Meta-Anzeige für dieses Produkt. Zuerst Video und Text, dann als Entwurf in die bestehende Kampagne legen und mich fragen. Budget nicht ändern.\nProdukt: ',1],
+  ['Werbebild','chatgpt','','Mach 3 verschiedene Werbebilder (1080x1080) für dieses Produkt. Nimm die echten Shopfotos als Vorlage.\nProdukt: ',1],
+  ['Werbetexte','chatgpt','','Schreib 5 kurze Werbetexte mit verschiedenen Einstiegen für dieses Produkt: '],
+  ['Zweite Meinung','chatgpt','','Prüf diesen Plan kritisch und sag mir, was daran falsch sein könnte: '],
+  ['Produkttext','claude','','Verbessere Titel und Text auf dieser Produktseite: ',1],
+  ['Lieferbar?','claude','','Prüf bei CJ Lager, Einkaufspreis und Versand in die Schweiz für dieses Produkt: ']];
+const chip=(text,an,tun)=>el('button',{type:'button','aria-pressed':an==null?null:String(an),onclick:tun},text);
+function zeichneWahl(){
+  $('werWahl').replaceChildren(ki?chip('Such du aus',!st.wer,()=>{st.wer='';zeichneWahl()}):'',...HELFER.map(w=>chip(WER[w],st.wer===w,()=>{st.wer=w;zeichneWahl()})));
+  $('werHilfe').textContent=KANN[st.wer]??(ki?'Claude liest deinen Text und schlägt vor, wer es macht.':'Tippe an, wer es machen soll.');
+  $('anWahl').replaceChildren(...HELFER.map(w=>chip(WER[w],st.an===w,()=>{st.an=w;zeichneWahl()})));
+  $('vorlagen').replaceChildren(...VORLAGEN.filter(v=>st.wer?v[1]===st.wer:v[4]).map(([n,w,oft,t])=>chip(n,null,()=>{const a=$('auftrag');a.value=t;$('oft').value=oft;st.wer=w;zeichneWahl();a.focus();a.setSelectionRange(t.length,t.length)})));
+  $('bezug').hidden=!st.bezug;if(st.bezug)$('bezug').firstElementChild.textContent=`Antwort auf «${st.bezug.name}» von ${WER[st.bezug.wer]}`;
+}
+const zumAuftrag=()=>{document.querySelector('.neu').scrollIntoView({block:'start'});$('auftrag').focus({preventScroll:true})};
+$('zumAuftrag').addEventListener('click',zumAuftrag);
+$('bezugWeg').addEventListener('click',()=>{st.bezug=null;zeichneWahl()});
 $('formulieren').addEventListener('click',formulieren);
-$('direkt').addEventListener('click',e=>{const t=$('auftrag').value;abschicken(t,slug(t.trim().split(/\s+/).slice(0,5).join(' ')),e.currentTarget)});
-$('senden').addEventListener('click',e=>abschicken($('entwurf').value,st.thema||'auftrag',e.currentTarget));
+$('direkt').addEventListener('click',e=>{const t=$('auftrag').value;abschicken(t,slug(t.trim().split(/\s+/).slice(0,5).join(' ')),st.wer,e.currentTarget)});
+$('senden').addEventListener('click',e=>abschicken($('entwurf').value,st.thema||'auftrag',st.an,e.currentTarget));
 $('weg').addEventListener('click',()=>{$('entwurf').value='';$('entwurfFeld').hidden=true;$('auftrag').focus()});
 $('neuladen').addEventListener('click',()=>mcp?laden():start());
 $('mehr').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{const p=await suche('',{pageToken:st.seite});merke(p);st.seite=p.nextPageToken??'';zeichne()}catch(x){melde(warum(x),true)}finally{b.disabled=false}});
@@ -340,12 +448,21 @@ $('wecken').addEventListener('click',async e=>{
   catch(x){b.disabled=false;if(['server_not_connected','blocked_by_policy','not_in_manifest','server_not_found'].includes(x?.code)){b.hidden=true;melde('Das geht von hier aus nicht. Schreib Claude im Chat «Postfach».',true)}else melde('Claude liess sich gerade nicht wecken. Schreib im Chat «Postfach».',true)}
 });
 
+/* ---------- Einsprechen (nur in Chrome am PC und in der Claude-App am PC) ---------- */
+function sprechen(){
+  const b=$('sprechen'),a=$('auftrag');let laut=false;b.hidden=false;
+  diktat.onFinal(({text})=>{a.value+=a.value.trim()?text:text.trimStart()});
+  diktat.onState(({state,reason})=>{laut=state!=='idle';b.textContent=state==='listening'?'Fertig gesprochen':laut?'Moment …':'Einsprechen';if(reason==='unavailable'||reason==='not_granted')b.hidden=true});
+  b.addEventListener('click',()=>{if(laut){diktat.stop();return}diktat.start({language:'de'}).catch(e=>{if(e?.code==='not_granted'||e?.code==='unavailable'){b.hidden=true;melde('Einsprechen geht hier nicht. Tippen geht immer.')}else if(e?.code!=='dismissed'&&e?.code!=='stopped')melde('Das Mikrofon hat nicht reagiert. Versuche es noch einmal.',true)})});
+}
+
 /* ---------- App am PC ---------- */
 const melden=()=>{
-  const jetzt=new Map([...sortiert()].filter(d=>d.wer==='muse').map(d=>[d.id,d.name])),fragen=offene().length;
+  const jetzt=new Map(sortiert().filter(d=>d.wer==='muse'||d.wer==='chatgpt').map(d=>[d.id,d])),fragen=offene().length;
+  if(bekannt)weitergeben(fuerClaude().filter(d=>!bekannt.ids.has(d.id)));
   if(bekannt&&desktop?.notification){
     const neu=[...jetzt].filter(([id])=>!bekannt.ids.has(id)).map(([,n])=>n);
-    const text=neu.length?`Muse hat geschrieben: ${neu[0]}${neu.length>1?` und ${neu.length-1} weitere`:''}`:fragen>bekannt.fragen?'Eine neue Frage wartet auf dich.':'';
+    const text=neu.length?`${WER[neu[0].wer]} hat geschrieben: ${neu[0].name}${neu.length>1?` und ${neu.length-1} weitere`:''}`:fragen>bekannt.fragen?'Eine neue Frage wartet auf dich.':'';
     if(text)desktop.permissions.state('notifications').then(z=>z==='granted'&&desktop.notification.show({body:text.slice(0,300)})).catch(()=>{});
   }
   bekannt={ids:new Set(jetzt.keys()),fragen};
@@ -355,7 +472,7 @@ async function app(){
   const b=$('app');
   if(desktop?.notification){
     desktop.app?.dock?.setIcon(symbol()).catch(()=>{});
-    if(await desktop.permissions.state('notifications').catch(()=>'')==='prompt'){b.textContent='Meldungen einschalten';b.hidden=false;b.onclick=async()=>{const z=await desktop.permissions.request(['notifications']).catch(()=>null);b.hidden=true;melde(z?.notifications==='granted'?'Du bekommst eine Meldung, sobald Muse schreibt.':'Ohne Meldungen. Der Verlauf lädt trotzdem alle paar Minuten neu.')}}
+    if(await desktop.permissions.state('notifications').catch(()=>'')==='prompt'){b.textContent='Meldungen einschalten';b.hidden=false;b.onclick=async()=>{const z=await desktop.permissions.request(['notifications']).catch(()=>null);b.hidden=true;melde(z?.notifications==='granted'?'Du bekommst eine Meldung, sobald Muse oder ChatGPT schreibt.':'Ohne Meldungen. Der Verlauf lädt trotzdem alle paar Minuten neu.')}}
     return;
   }
   const i=desktop?.install,z=await i?.state().catch(()=>'')??'';
@@ -368,7 +485,8 @@ async function start(){
   if(st.bereit)return st.bereit;
   return st.bereit=(async()=>{
     const hol=async n=>{try{return await window.claude?.use?.(n)??null}catch{return null}};
-    hol('sample').then(s=>{sample=s;if(!s){$('formulieren').hidden=true;$('hilfe').textContent='Dein Text geht so raus, wie du ihn schreibst.'}});
+    hol('sample').then(s=>{sample=s;s?zeichneWahl():ohneSample()});
+    hol('dictation').then(d=>{diktat=d;if(d)sprechen()});
     hol('desktop').then(d=>{desktop=d;return app()}).catch(()=>{});
     mcp=await hol('mcp');
     if(!mcp){st.bereit=null;$('stand').textContent='Diese Ansicht kann Google Drive nicht nutzen.';melde('Öffne die Seite in Claude, damit sie den Ordner lesen kann.',true);return}
@@ -377,9 +495,9 @@ async function start(){
     setInterval(()=>{if(!document.hidden||desktop?.notification)laden(true)},18e4);
   })();
 }
-zeichne();
-const zurueck=d=>{if(d){st.filter=d.filter??'alle';st.bem=d.bem??{};st.thema=d.thema??'';if(d.auftrag)$('auftrag').value=d.auftrag;if(d.oft)$('oft').value=d.oft;if(d.entwurf){$('entwurf').value=d.entwurf;$('entwurfFeld').hidden=false}zeichneVerlauf()}start()};
-window.claude?.hot?.snapshot?.(()=>({filter:st.filter,bem:st.bem,thema:st.thema,oft:$('oft').value,auftrag:$('auftrag').value,entwurf:$('entwurf').value}));
+zeichneWahl();zeichne();
+const zurueck=d=>{if(d){st.filter=d.filter??'alle';st.bem=d.bem??{};st.bemAuf=new Set(Object.keys(st.bem));st.thema=d.thema??'';st.wer=d.wer??'';st.an=d.an??'';st.bezug=d.bezug??null;zeichneWahl();if(d.auftrag)$('auftrag').value=d.auftrag;if(d.oft)$('oft').value=d.oft;if(d.entwurf){$('entwurf').value=d.entwurf;$('entwurfFeld').hidden=false}zeichneVerlauf()}start()};
+window.claude?.hot?.snapshot?.(()=>({filter:st.filter,bem:st.bem,thema:st.thema,wer:st.wer,an:st.an,bezug:st.bezug,oft:$('oft').value,auftrag:$('auftrag').value,entwurf:$('entwurf').value}));
 window.claude?.hot?.ready?window.claude.hot.ready(zurueck):zurueck(window.claude?.hot?.data);
 }
 </script>

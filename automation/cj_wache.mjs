@@ -17,7 +17,7 @@ import { cjFetch, WEICHE_CODES } from './lib/cj_fetch.mjs';
 import { shopifyGql } from './lib/shopify_gql.mjs';
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
 import { normalizeShopifyHost } from './lib/shopify_host.mjs';
-import { abfrageWeg, bestandJeVid, istCj, neuerStand, pruefe } from './lib/cj_wache.mjs';
+import { abfrageWeg, bestandJeVid, einpassen, istCj, neuerStand, pruefe } from './lib/cj_wache.mjs';
 
 const API = '2026-07', CJ = 'https://developers.cjdropshipping.com/api2.0/v1/', FELD = { namespace: 'luxestyle', key: 'cj_wache' };
 const TROCKEN = /^(1|true|ja)$/i.test(process.env.TROCKEN || ''), BESUCHT = Math.min(300, Math.max(0, Number(process.env.BESUCHT ?? 150) || 0));
@@ -91,7 +91,8 @@ async function main() {
     }
     ergebnisse.push(e);
   }
-  const stand = neuerStand(alt, ergebnisse, am), text = JSON.stringify(stand);
+  const stand = neuerStand(alt, ergebnisse, am), gekuerzt = einpassen(stand), text = JSON.stringify(stand);
+  if (gekuerzt) console.log(`::warning::Zu viele Ausführungen, Preisvergleich für ${gekuerzt} selten besuchte Produkte weggelassen`);
   const zahl = (art) => stand.befunde.filter((b) => b.befunde.some((x) => x.art === art)).length;
   const zeilen = [`Geprüft: ${stand.geprueft} von ${produkte.length} · nicht lesbar: ${stand.nichtLesbar.length}`,
     `Ausverkauft: ${zahl('ausverkauft')} · teilweise: ${zahl('teilweise')} · bei CJ weg: ${zahl('weg')} · teurer: ${zahl('teurer')} · Marge zu klein: ${zahl('marge')}`,

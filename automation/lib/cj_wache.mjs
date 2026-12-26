@@ -39,6 +39,14 @@ export function passende(variante, cjVarianten, einzige) {
   return null;
 }
 
+/**
+ * Preisbasis klein halten: ein Shopify-Metafeld fasst höchstens 131 072 Byte (GEMESSEN 26.12.2026: der erste Lauf mit 4 819 Ausführungen brauchte 152 385).
+ * Gespeichert wird je Produkt {Preis: 'kurz kurz …'}. «kurz» sind die letzten fünf Zeichen der Ausführungsnummer zur Basis 36.
+ */
+export const kurz = (id) => Number(String(id).split('/').pop()).toString(36).slice(-5);
+export function packen(preise) { const m = {}; for (const [k, p] of Object.entries(preise || {})) m[p] = m[p] ? `${m[p]} ${k}` : k; return m; }
+export function auspacken(p) { const m = {}; for (const [preis, liste] of Object.entries(p || {})) for (const k of String(liste).split(' ')) if (k) m[k] = Number(preis); return m; }
+
 const rund = (x) => Math.round(x * 100) / 100;
 const usd = (x) => { const m = String(x ?? '').match(/\d+(?:\.\d+)?/); return m ? Number(m[0]) : null; };
 
@@ -47,10 +55,10 @@ const usd = (x) => { const m = String(x ?? '').match(/\d+(?:\.\d+)?/); return m 
  * @param {{handle:string,varianten:{id:string,sku:string,titel:string,vk:number,ek:number|null,kaufbar:boolean}[]}} produkt
  * @param {{gefunden:boolean,status?:string,varianten?:object[]}} cj   Antwort von product/query (gefunden=false: CJ kennt das Produkt nicht mehr)
  * @param {Map<string,number>} bestand  je vid; leer = unbekannt
- * @param {{p?:Record<string,number>}|undefined} alt  Preise vom letzten Lauf
+ * @param {{p?:Record<string,string>}|undefined} alt  Preise vom letzten Lauf, gepackt
  */
 export function pruefe(produkt, cj, bestand, alt, opt = {}) {
-  const o = { ...VORGABE, ...opt }, befunde = [], preise = {};
+  const o = { ...VORGABE, ...opt }, befunde = [], preise = {}, frueher = auspacken(alt?.p);
   const kaufbar = produkt.varianten.filter((v) => v.kaufbar && istCj(v.sku));
   if (!kaufbar.length) return { befunde, preise };
   if (!cj.gefunden) return { befunde: [{ art: 'weg', wieviele: kaufbar.length, von: kaufbar.length }], preise };
@@ -63,7 +71,7 @@ export function pruefe(produkt, cj, bestand, alt, opt = {}) {
     const lager = t.liste.map((x) => bestand.get(String(x.vid))).filter((x) => x !== undefined);
     if (lager.length === t.liste.length && lager.every((x) => x <= 0)) leer.push(v.titel);
     if (jetzt === null) continue;
-    const key = String(v.id).split('/').pop(), vorher = alt?.p?.[key];
+    const key = kurz(v.id), vorher = frueher[key];
     preise[key] = jetzt;
     const mehr = vorher === undefined ? 0 : jetzt - vorher;
     if (mehr >= o.teurerUsd && mehr / vorher * 100 >= o.teurerProzent) teurer.push({ titel: v.titel, von: vorher, auf: jetzt });
@@ -77,6 +85,16 @@ export function pruefe(produkt, cj, bestand, alt, opt = {}) {
   return { befunde, preise };
 }
 
+/** Wird der Stand trotzdem zu gross, fällt die Preisbasis der unwichtigsten Produkte weg (hinten in der Liste: am wenigsten besucht). Befunde bleiben. */
+export function einpassen(stand, grenze = 125000) {
+  let gekuerzt = 0; const reihe = Object.keys(stand.produkte), gross = () => new TextEncoder().encode(JSON.stringify(stand)).length;
+  for (let zuviel = gross() - grenze; zuviel > 0 && reihe.length; zuviel = gross() - grenze) while (zuviel > 0 && reihe.length) {
+    const p = stand.produkte[reihe.pop()]; if (!p.p) continue;
+    zuviel -= JSON.stringify(p.p).length; delete p.p; gekuerzt++;
+  }
+  return gekuerzt;
+}
+
 export const schwere = (b) => ({ ausverkauft: 0, weg: 1, marge: 2, teurer: 3, teilweise: 4 }[b.art] ?? 5);
 
 /** Neuer Stand. Nicht gelesene Produkte behalten ihren alten Preis, damit eine Störung keine Preisbasis löscht. */
@@ -85,7 +103,7 @@ export function neuerStand(alt, ergebnisse, am) {
   for (const e of ergebnisse) {
     const a = alt?.produkte?.[e.handle];
     if (e.fehler) { if (a) produkte[e.handle] = a; continue; }
-    produkte[e.handle] = { p: e.preise, ...(e.befunde.length ? { b: e.befunde, seit: a?.b?.length ? a.seit : am } : {}) };
+    produkte[e.handle] = { p: packen(e.preise), ...(e.befunde.length ? { b: e.befunde, seit: a?.b?.length ? a.seit : am } : {}) };
   }
   const liste = ergebnisse.filter((e) => !e.fehler && e.befunde.length)
     .map((e) => ({ handle: e.handle, warum: e.warum, seit: produkte[e.handle].seit, befunde: e.befunde }))

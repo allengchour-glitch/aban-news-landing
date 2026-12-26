@@ -14,7 +14,11 @@ Fortura, `printful-lager` Printful. Über die CJ-Schnittstelle geht es genauer a
 - Neue Anzeige oder neues Video: Handle in `beworben.txt` ergänzen.
 
 **Gemessen 26.12.2026 (von Hand, nur lesend):** 43 beworbene und verkaufte Produkte, 300 kaufbare Ausführungen, keine bei CJ ausverkauft,
-kein Einkauf über dem hinterlegten Wert. Tests: `node automation/cj_wache_test.mjs` 59 Prüfungen, 27 von 27 eingebauten Fehlern erkannt.
+kein Einkauf über dem hinterlegten Wert. Danach 179 Produkte mit den meistbesuchten: ebenfalls nichts ausverkauft oder teurer.
+**Gefunden und behoben:** Bei sechs Produkten trugen alle Ausführungen dieselbe CJ-Produktnummer (Flanell-Pyjama 96 Ausführungen, dazu Rucksack, Haustier-Kragen,
+Kartenetui, Langarm-Pyjama, Spielkonsole, 27). Eine Bestellung hätte sich nicht eindeutig zuordnen lassen. Im ganzen Shop (68 620 aktive Produkte) gab es nur diese sechs.
+**Erster Lauf in GitHub Actions rot:** 152 385 Byte, ein Metafeld fasst 131 072. Seither wird die Preisbasis gepackt gespeichert (`packen`, `einpassen`).
+Tests: `node automation/cj_wache_test.mjs` 64 Prüfungen, 32 von 32 eingebauten Fehlern erkannt.
 
 **Grenzen:** Der Bestand ist die Angabe von CJ (meist Lager des Herstellers). Einzelprodukte ohne gewählte CJ-Ausführung werden über alle
 Ausführungen zusammen beurteilt. Versandkosten prüft die Wache nicht.
