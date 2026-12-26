@@ -1,0 +1,65 @@
+/* aban Motion: Bewegungen der Startseite. Nur transform/opacity, keine Bibliothek,
+   hoechstens 300 ms. Ohne JS und bei Reduced Motion bleibt alles sichtbar. */
+
+/* (03) Golden CTA — goldener Rand (Innenring, kein Layout-Versatz)
+   + leichter Farbwechsel an Anmelde-/Kaufbuttons, 150 ms */
+.btn--amber{box-shadow:inset 0 0 0 1px rgba(146,64,14,.35),0 12px 26px rgba(217,119,6,.34);
+  transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+@media (hover:hover) and (pointer:fine){
+  .btn--amber:hover{box-shadow:inset 0 0 0 1px rgba(146,64,14,.7),0 16px 32px rgba(217,119,6,.4)}
+}
+
+/* (04) Card Lift — Hover: Karten heben sich 2 px, 180 ms */
+.card,.issue{transition:transform .18s ease,box-shadow .18s ease}
+@media (hover:hover) and (pointer:fine){
+  .card:hover,.issue:hover{transform:translateY(-2px)}
+}
+
+/* (06) Premium Selection — Rahmen/Hintergrund wechselt sanft
+   bei Paket-Auswahl (Hover/Fokus), 150 ms */
+.price{transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+@media (hover:hover) and (pointer:fine){
+  .price:hover{border-color:var(--amber,#d97706)}
+}
+.price:focus-within{border-color:var(--amber,#d97706)}
+
+/* (07) Smooth FAQ — sanftes Oeffnen + dezente Icon-Drehung, 180 ms.
+   Das Plus-Zeichen dreht sich beim Oeffnen um 45 Grad (wird zum x). */
+.faq summary::after{transition:transform .18s ease}
+.faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+.faq details p{animation-duration:.18s}
+#faq details p{animation-duration:.18s}
+
+/* (01) Morning Glow — sanfter goldener Lichtverlauf im Hero,
+   blendet einmalig in 300 ms ein und bleibt dann ruhig stehen */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(620px 330px at 78% 16%,rgba(251,191,36,.30),rgba(251,191,36,0) 70%)}
+@media (prefers-reduced-motion: no-preference){
+  .hero::before{animation:mv-glow .3s ease-out .05s forwards}
+}
+@keyframes mv-glow{from{opacity:0}to{opacity:1}}
+
+/* (02) Soft Reveal — nutzt das vorhandene Scroll-Reveal der Startseite
+   (.jsrv .rv), nur kuerzer und mit weniger Weg. Bewusst kein zweites System:
+   ein eigenes transform auf den Karten wuerde deren Hover ausschalten. */
+.jsrv .rv{transform:translateY(6px);transition-duration:.25s}
+
+/* (05) Intelligent Flow — goldene Verbindungslinie erscheint
+   nacheinander (Sweep, total 300 ms), wenn der Ablauf in Sicht kommt.
+   Die Linie laeuft hinter den Karten und wird in den Luecken sichtbar. */
+.mv-flow{position:relative}
+.mv-flow::before{content:"";position:absolute;height:2px;pointer-events:none;opacity:.55;
+  top:var(--mv-flow-y,1px);left:var(--mv-flow-x,2rem);right:var(--mv-flow-x,2rem);
+  background:linear-gradient(90deg,var(--amber-lt,#fde9c8),var(--amber,#d97706));
+  transform:scaleX(0);transform-origin:left center}
+.mv-flow.mv-in::before{transform:scaleX(1);transition:transform .3s ease}
+.steps:has(> .stepc){--mv-flow-y:calc(1.5rem + 19px);--mv-flow-x:calc(1.4rem + 19px)}
+.steps:has(> .step){--mv-flow-y:1px;--mv-flow-x:33px}
+@media (max-width:860px){.mv-flow::before{display:none}}
+
+/* Reduced Motion — Global-Regel: keine Animationen, keine Uebergaenge.
+   Inhalte bleiben in jedem Fall voll sichtbar. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
