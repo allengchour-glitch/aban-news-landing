@@ -352,6 +352,103 @@
   .faq details p{animation:none}
 }
 </style>
+<style>
+/* Design Startseite: Abstände, Bildkarten, Bild/Text-Bereiche, Preise, Fussbereich. */
+
+/* --- Sektions-Rhythmus: hell/dunkel abwechseln, mehr Luft --- */
+.sec{padding:clamp(3.6rem,7vw,5.8rem) 0}
+#demo{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#preise{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#faq{background:#fff}
+.democard{border-radius:24px}
+
+/* --- Hero: groessere Typo, Gold-Rahmen ums echte Bild --- */
+.hero h1{font-size:clamp(2.6rem,5.9vw,4.9rem);line-height:1.02;letter-spacing:-.035em}
+.hero .hm-img{border:1px solid rgba(240,169,58,.5);box-shadow:0 44px 90px rgba(0,0,0,.5),0 0 0 6px rgba(240,169,58,.07)}
+.hero .mock{box-shadow:0 34px 70px rgba(6,10,16,.45)}
+
+/* --- Kennzahlen-Band: Gold-Naht + groessere Zahlen --- */
+.stats{border-top:3px solid var(--amber)}
+.stat b{font-size:2.1rem}
+
+/* --- Schritte: mehr Tiefe --- */
+.stepc{border-radius:22px;box-shadow:0 14px 34px rgba(28,37,48,.08)}
+
+/* --- Karten allgemein: runder + ruhiger Schatten --- */
+.card{border-radius:22px;box-shadow:0 14px 34px rgba(28,37,48,.07)}
+
+/* --- Bereiche: Bento-Grid mit echten Fotos statt Emoji-Kacheln --- */
+#bereiche .card{padding:0;overflow:hidden}
+#bereiche .card h3{padding:1.05rem 1.3rem 0}
+#bereiche .card p{padding:.15rem 1.3rem 1.3rem}
+#bereiche .bimg{display:block;aspect-ratio:4/3;overflow:hidden;background:#e8e2d2}
+#bereiche .bimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+#bereiche .card:hover .bimg img{transform:scale(1.045)}
+@media(min-width:1024px){
+  #bereiche .cards{grid-template-columns:repeat(4,1fr)}
+  #bereiche .b-w1,#bereiche .b-w2,#bereiche .b-w3{grid-column:span 2}
+  #bereiche .b-w1 .bimg,#bereiche .b-w2 .bimg,#bereiche .b-w3 .bimg{aspect-ratio:16/7.4}
+}
+@media(max-width:860px){
+  #bereiche .card h3{padding:.75rem .8rem .85rem;margin:0}
+  #bereiche .b-w1{grid-column:1/-1}
+}
+@media(max-width:560px){
+  #bereiche .bimg{aspect-ratio:16/10}
+}
+
+/* --- Bild/Text-Split (Automation-Panel + Beispielausgaben) --- */
+.sub+.splitx{margin-top:2rem}
+.splitx{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(1.5rem,3.5vw,2.8rem);align-items:center;text-align:left}
+.splitx-img{margin:0;aspect-ratio:4/3;border-radius:20px;overflow:hidden}
+.splitx-img img{width:100%;height:100%;object-fit:cover;display:block}
+#ki-automation .splitx-img{border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#ki-automation .splitx-txt a:not(.btn){display:inline-block;margin-top:.9rem}
+.splitx--light .splitx-img{border:1px solid var(--line);box-shadow:0 24px 50px rgba(28,37,48,.14)}
+@media(max-width:860px){
+  .splitx{grid-template-columns:1fr}
+  .splitx-img{aspect-ratio:16/10}
+}
+
+/* --- Grosse Typo-Momente --- */
+.sec h2{font-size:clamp(1.9rem,4.2vw,2.95rem)}
+.sec h2.bigtype{font-size:clamp(2.3rem,5.8vw,4.5rem);line-height:1.03;letter-spacing:-.03em;max-width:15ch;margin-inline:auto}
+#preise h2{font-size:clamp(2.1rem,4.9vw,3.4rem)}
+.band h2{font-size:clamp(1.9rem,4.4vw,3.05rem)}
+
+/* --- Preis-Karten: Tiefe, groessere Zahlen, ruhigere Buttons --- */
+.price{border-radius:24px;padding:2.1rem 1.7rem;box-shadow:0 20px 44px rgba(28,37,48,.09)}
+.price .pp{font-size:2.7rem}
+.price ul{text-align:left}
+.price .btn{min-height:52px;padding:.85rem 1.1rem}
+.price.feat{background:linear-gradient(180deg,#fffdf4,#fff)}
+
+/* --- FAQ: zweispaltig auf Desktop --- */
+@media(min-width:1024px){
+  .faq{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;align-items:start}
+}
+
+/* --- Fussbereich: dunkles Ink-Blau als Abschluss, Gold-Kante --- */
+footer{background:#131c26;color:#d7e0ec;border-top:4px solid var(--amber)}
+footer .wrap{padding-top:3.4rem;padding-bottom:2.6rem}
+.footcols .brand{display:flex;color:#fff}
+.footcols{grid-template-columns:1.2fr repeat(5,minmax(0,1fr))}
+.footcols a{overflow-wrap:anywhere}
+@media(max-width:860px){.footcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.footcols h4{color:#fff}
+.footcols a{color:#a9bccd}
+.footcols a:hover{color:#f0a93a}
+.footcols .sub{color:#9fb0c4;opacity:1}
+.footcols p{color:#a9bccd!important}
+.footbar{border-top:1px solid #263242;color:#8496ac}
+.footbar a{color:#8496ac}
+
+/* --- Bewegungs-Ruhe respektieren --- */
+@media (prefers-reduced-motion:reduce){
+  #bereiche .bimg img{transition:none}
+}
+
+</style>
   <link rel="stylesheet" href="/assets/motion.css?v=1">
 </head>
 <body>
@@ -447,15 +544,15 @@
       <h2 style="margin-bottom:.4rem">Mehr als ein Newsletter: alles im Überblick</h2>
       <p class="sub">Der Newsletter ist das Herz von aban. Rundherum: Werkzeuge, die Arbeit abnehmen, ehrliche Kaufberatung, Märkte, Spiele und das Gitarrenstudio. Ein Klick — und du bist am richtigen Ort.</p>
       <div class="cards wegw" style="text-align:left">
-        <a class="card" style="text-decoration:none;color:inherit;display:block" href="#signup"><div class="ico">📰</div><h3>KI-News lesen</h3><p>Mo–Fr in 5 Minuten, gratis per E-Mail.</p></a>
-        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/online-tools.html"><div class="ico b">🧰</div><h3>Tools &amp; Rechner nutzen</h3><p>Rechnung, Mahnung, Rechner &amp; mehr — gratis, ohne Login.</p></a>
-        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/kaufberater-schweiz.html"><div class="ico p">🛍️</div><h3>Kauf-Beratung holen</h3><p>Ehrliche Ratgeber: was kaufen, was nicht.</p></a>
-        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/geld-und-ki.html"><div class="ico">💶</div><h3>Geld-Themen verstehen</h3><p>Sparen, ETF, Krypto, Steuern.</p></a>
-        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/spiele.html"><div class="ico b">🎮</div><h3>Spielen &amp; abschalten</h3><p>Kostenlose 3D-Spiele &amp; tägliche Rätsel.</p></a>
-        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/ki-themen.html"><div class="ico p">📚</div><h3>Ratgeber von A–Z</h3><p>459 ehrliche KI-Ratgeber im Überblick.</p></a>
-        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/marktplatz.html"><div class="ico">🛒</div><h3>Marktplatz Schweiz</h3><p>Jobs, Fahrzeuge, Immobilien &amp; Angebote — eine Suche.</p></a>
-        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/maerkte.html"><div class="ico b">📈</div><h3>Märkte im Blick</h3><p>Krypto, Aktien &amp; Finanz-News, ehrlich eingeordnet.</p></a>
-        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/gitarrenstudio"><div class="ico g">🎸</div><h3>Gitarrenstudio</h3><p>Gitarre lernen mit Daniel — von der ersten Saite bis zur Meisterklasse.</p></a>
+        <a class="card b-w1" style="text-decoration:none;color:inherit;display:block" href="#signup"><span class="bimg"><img src="/assets/newsletter-morgen-640.webp" srcset="/assets/newsletter-morgen-640.webp 640w, /assets/newsletter-morgen.webp 1280w" sizes="(min-width:1024px) 570px, (min-width:861px) 33vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="960"></span><h3>KI-News lesen</h3><p>Mo–Fr in 5 Minuten, gratis per E-Mail.</p></a>
+        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/online-tools.html"><span class="bimg"><img src="/assets/ki-studio-640.webp" srcset="/assets/ki-studio-640.webp 640w, /assets/ki-studio.webp 1280w" sizes="(min-width:1024px) 280px, (min-width:861px) 33vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="960"></span><h3>Tools &amp; Rechner nutzen</h3><p>Rechnung, Mahnung, Rechner &amp; mehr — gratis, ohne Login.</p></a>
+        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/kaufberater-schweiz.html"><span class="bimg"><img src="/assets/faq-beratung-640.webp" srcset="/assets/faq-beratung-640.webp 640w, /assets/faq-beratung.webp 1280w" sizes="(min-width:1024px) 280px, (min-width:861px) 33vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="960"></span><h3>Kauf-Beratung holen</h3><p>Ehrliche Ratgeber: was kaufen, was nicht.</p></a>
+        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/geld-und-ki.html"><span class="bimg"><img src="/assets/geld-themen-neu-640.webp" srcset="/assets/geld-themen-neu-640.webp 640w, /assets/geld-themen-neu.webp 1280w" sizes="(min-width:1024px) 280px, (min-width:861px) 33vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="960"></span><h3>Geld-Themen verstehen</h3><p>Sparen, ETF, Krypto, Steuern.</p></a>
+        <a class="card b-w2" style="text-decoration:none;color:inherit;display:block" href="/spiele.html"><span class="bimg"><img src="/assets/spiele-arcade-640.webp" srcset="/assets/spiele-arcade-640.webp 640w, /assets/spiele-arcade.webp 1280w" sizes="(min-width:1024px) 570px, (min-width:861px) 33vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="960"></span><h3>Spielen &amp; abschalten</h3><p>Kostenlose 3D-Spiele &amp; tägliche Rätsel.</p></a>
+        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/ki-themen.html"><span class="bimg"><img src="/assets/ueber-belp-640.webp" srcset="/assets/ueber-belp-640.webp 640w, /assets/ueber-belp.webp 1280w" sizes="(min-width:1024px) 280px, (min-width:861px) 33vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="960"></span><h3>Ratgeber von A–Z</h3><p>459 ehrliche KI-Ratgeber im Überblick.</p></a>
+        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/marktplatz.html"><span class="bimg"><img src="/assets/marktplatz-neu-640.webp" srcset="/assets/marktplatz-neu-640.webp 640w, /assets/marktplatz-neu.webp 1280w" sizes="(min-width:1024px) 280px, (min-width:861px) 33vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="960"></span><h3>Marktplatz Schweiz</h3><p>Jobs, Fahrzeuge, Immobilien &amp; Angebote — eine Suche.</p></a>
+        <a class="card" style="text-decoration:none;color:inherit;display:block" href="/maerkte.html"><span class="bimg"><img src="/assets/automation-buero-640.webp" srcset="/assets/automation-buero-640.webp 640w, /assets/automation-buero.webp 1280w" sizes="(min-width:1024px) 280px, (min-width:861px) 33vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="960"></span><h3>Märkte im Blick</h3><p>Krypto, Aktien &amp; Finanz-News, ehrlich eingeordnet.</p></a>
+        <a class="card b-w3" style="text-decoration:none;color:inherit;display:block" href="/gitarrenstudio"><span class="bimg"><img src="/assets/gitarrenstudio-640.webp" srcset="/assets/gitarrenstudio-640.webp 640w, /assets/gitarrenstudio.webp 1280w" sizes="(min-width:1024px) 570px, (min-width:861px) 33vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="960"></span><h3>Gitarrenstudio</h3><p>Gitarre lernen mit Daniel — von der ersten Saite bis zur Meisterklasse.</p></a>
       </div>
       <p class="bereiche-note">Alles Weitere — Shop, Dossiers, <a href="/ki-helfer?utm_source=startseite&amp;utm_medium=nav">KI-Helfer</a>, Rechner &amp; Vorlagen — findest du gesammelt unter <a href="/angebote.html">Alle Tools &amp; Bereiche →</a></p>
     </div>
@@ -464,7 +561,7 @@
   <!-- MARKTPLATZ (Jobs, Auto, Immobilien, Angebote & Inserate — Schweiz/DACH) -->
   <section class="sec" id="marktplatz" style="padding-top:0">
     <div class="wrap">
-      <div style="border-radius:14px;overflow:hidden;background:radial-gradient(120% 140% at 10% 12%,#2a221a,#161310 58%,#0f0d0b);color:#f6efe2;padding:28px 24px;position:relative">
+      <div style="border-radius:24px;overflow:hidden;background:radial-gradient(120% 140% at 10% 12%,#2a221a,#161310 58%,#0f0d0b);color:#f6efe2;padding:clamp(1.6rem,3.5vw,2.8rem);position:relative">
         <span class="eyebrow" style="color:#f0a93a">🛒 Marktplatz Schweiz · neu</span>
         <h2 style="color:#fff;margin:.3rem 0 .4rem">Jobs, Fahrzeuge, Immobilien &amp; Angebote — eine Suche</h2>
         <p style="color:#f4e7d3;margin:0 0 1rem;max-width:560px">Stellen, Autos, Wohnungen und Schnäppchen aus der Schweiz und der ganzen DACH-Region — an einem Ort durchsuchbar, statt dich durch zehn Portale zu klicken.</p>
@@ -523,7 +620,8 @@
   <!-- LEISTUNG: KI-Automation für KMU (Verdien-Kanal) -->
   <section class="sec" id="ki-automation" style="padding-top:0">
     <div class="wrap">
-      <div style="border-radius:14px;overflow:hidden;background:radial-gradient(120% 140% at 90% 10%,#23304a,#1b2335 55%,#141a28);color:#eef2f8;padding:28px 24px">
+      <div style="border-radius:24px;overflow:hidden;background:radial-gradient(120% 140% at 90% 10%,#23304a,#1b2335 55%,#141a28);color:#eef2f8;padding:clamp(1.6rem,3.5vw,2.8rem)">
+      <div class="splitx"><div class="splitx-txt">
         <span class="eyebrow" style="color:#7cc0ff">Weg 2 · Für Schweizer KMU · KI-Automation</span>
         <h2 style="color:#fff;margin:.3rem 0 .4rem">Anfragen beantworten, Termine vergeben, Leads einsammeln — automatisch, rund um die Uhr</h2>
         <p style="color:#d7deea;margin:0 0 1rem;max-width:600px">Eigenes Angebot für Firmen, getrennt vom Newsletter: Gleiche Fragen jeden Tag, Termine per Telefon-Pingpong, Anfragen, die liegen bleiben? Wir bauen Schweizer KMU KI-Helfer, die das übernehmen — du gewinnst Zeit fürs Geschäft, wir kümmern uns um Aufbau, Anbindung und Betrieb. Preise stehen offen auf der Seite, das Erstgespräch ist kostenlos.</p>
@@ -536,6 +634,7 @@
         </details>
         <a href="/ki-automation.html" class="btn btn--amber" style="text-decoration:none">Leistungen &amp; Preise ansehen →</a>
         <a href="/ki-automation.html#anfrage" style="margin-left:10px;color:#cfe0ff;font-weight:700;text-decoration:none">Kostenloses Erstgespräch</a>
+      </div><figure class="splitx-img"><img src="/assets/automation-buero-640.webp" srcset="/assets/automation-buero-640.webp 640w, /assets/automation-buero.webp 1280w" sizes="(min-width:861px) 560px, 92vw" alt="Modernes Büro eines Schweizer KMU mit Monitor und Chat-Oberfläche" loading="lazy" decoding="async" width="1280" height="960"></figure></div>
       </div>
     </div>
   </section>
@@ -637,7 +736,7 @@
   <section class="sec">
     <div class="wrap center">
       <span class="eyebrow">Warum aban news</span>
-      <h2>Du hast keine Zeit für KI-Hype. Wir auch nicht.</h2>
+      <h2 class="bigtype">Du hast keine Zeit für KI-Hype. Wir auch nicht.</h2>
       <p class="sub">Jeden Tag erscheinen Dutzende KI-News — die meisten betreffen dein Geschäft nicht. Eine KI liest sie für dich, sortiert aus und schickt dir nur, was im DACH-Raum wirklich zählt: in 5 Minuten, ehrlich eingeordnet, jede Meldung mit verlinkter Quelle.</p>
       <details class="mehr"><summary>Was im Newsletter steht</summary>
       <div class="cards">
@@ -840,7 +939,7 @@
      Preistabelle) und der 3D-Demo-Block (Technik-Vorfuehrung mit einem Link). Gemessen vorher: der
      Newsletter wurde auf der Seite viermal angeboten, plus Bodenleiste. -->
 <!-- PRICING -->
-  <section class="sec" id="preise" style="padding-top:0">
+  <section class="sec" id="preise">
     <div class="wrap center">
       <span class="eyebrow">Preise</span>
       <h2>Starte gratis. Wachse nur, wenn es sich für dich lohnt.</h2>
@@ -922,11 +1021,12 @@
   </section>
 
   <!-- AUS DEM ARCHIV -->
-  <section class="sec" style="padding-top:0">
+  <section class="sec">
     <div class="wrap center">
       <span class="eyebrow">Reinlesen statt raten</span>
       <h2>So sieht eine Ausgabe aus</h2>
       <p class="sub">Kein Risiko: lies erst echte Ausgaben, dann entscheide. Jede in rund 5 Minuten.</p>
+      <div class="splitx splitx--light"><figure class="splitx-img"><img src="/assets/newsletter-morgen-640.webp" srcset="/assets/newsletter-morgen-640.webp 640w, /assets/newsletter-morgen.webp 1280w" sizes="(min-width:861px) 560px, 92vw" alt="Morgen-Briefing am Küchentisch: Tablet mit Newsletter-Karten, Kaffee und Alpenblick" loading="lazy" decoding="async" width="1280" height="960"></figure><div class="splitx-txt">
       <details class="mehr"><summary>Drei Beispielausgaben ansehen</summary>
       <div class="issues">
         <a class="issue" href="/archive/025-2026-07-03-werkzeugkasten-h1-bilanz-quantensprung-entlarvt.html"><span class="no">Ausgabe 025</span><h3>Werkzeugkasten H1-Bilanz — Quantensprung entlarvt</h3><span class="rd">Lesen →</span></a>
@@ -934,12 +1034,12 @@
         <a class="issue" href="/archive/023-2026-07-01-ki-ersetzt-deine-mitarbeiter-die.html"><span class="no">Ausgabe 023</span><h3>„KI ersetzt deine Mitarbeiter" — die ehrlichen Zahlen</h3><span class="rd">Lesen →</span></a>
       </div>
       </details>
-      <p style="margin-top:1.3rem"><a class="btn btn--ghost" href="/preview.html">Komplette Beispielausgabe ansehen →</a></p>
+      <p style="margin-top:1.3rem"><a class="btn btn--ghost" href="/preview.html">Komplette Beispielausgabe ansehen →</a></p></div></div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="sec" id="faq" style="padding-top:0">
+  <section class="sec" id="faq">
     <div class="wrap center">
       <span class="eyebrow">FAQ</span>
       <h2>Häufige Fragen</h2>
@@ -981,7 +1081,7 @@
   </section>
 
   <!-- GRÜNDER + TEILEN -->
-  <section class="sec" style="padding-top:0">
+  <section class="sec">
     <div class="wrap center">
       <div class="founder">
         <span class="av" aria-hidden="true">A</span>
