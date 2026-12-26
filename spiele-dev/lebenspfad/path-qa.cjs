@@ -19,8 +19,8 @@ function freeze(v){if(v&&typeof v==='object'){Object.values(v).forEach(freeze);O
 function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function load(seed){
  const math=Object.create(Math);math.random=seeded(seed);
- const ctx={THREE:T,Math:math,scene:new T.Scene(),mat:(color,emissive=0,intensity=0)=>new T.MeshStandardMaterial({color,emissive,emissiveIntensity:intensity}),
-  document:{createElement(tag){assert.equal(tag,'canvas');return {getContext(){return new Proxy({},{get:()=>()=>{}});}};}},crispTex:()=>new T.Texture(),console};
+ const ctx={THREE:T,Math:math,IS_COARSE:false,scene:new T.Scene(),mat:(color,emissive=0,intensity=0)=>new T.MeshStandardMaterial({color,emissive,emissiveIntensity:intensity}),
+  document:{createElement(tag){assert.equal(tag,'canvas');return {getContext(){return new Proxy({},{get:(t,k)=>k==='createRadialGradient'||k==='createLinearGradient'?()=>({addColorStop(){}}):()=>{}});}};}},crispTex:()=>new T.Texture(),console};
  ctx.window=ctx;vm.createContext(ctx);vm.runInContext(moduleSource,ctx);
  vm.runInContext(extract('var CHAPTERS=','function chapterOf'),ctx);
  vm.runInContext(extract('var FTYPE_COL=','/* Nur fertig aufgebaute'),ctx);

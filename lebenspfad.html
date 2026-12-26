@@ -262,6 +262,8 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
   <div style="font-size:.85rem;color:#9fb2ff">Wie viele spielen mit (ein Gerät, reihum)?</div>
   <label id="botRow" style="display:none;align-items:center;gap:8px;background:#fffdf6;border:2px solid #cbb8e8;border-radius:14px;padding:8px 14px;font-size:.82rem;color:#3a4252;cursor:pointer;font-weight:700;margin:6px auto 0;width:max-content">
     <input type="checkbox" id="botChk" checked style="width:18px;height:18px;accent-color:#8a5acf"> 🤖 Gegen Robo spielen (empfohlen)</label>
+  <label id="botProfiRow" style="display:none;align-items:center;gap:8px;background:#fffdf6;border:2px solid #e8c87a;border-radius:14px;padding:8px 14px;font-size:.82rem;color:#3a4252;cursor:pointer;font-weight:700;margin:6px auto 0;width:max-content">
+    <input type="checkbox" id="botProfiChk" style="width:18px;height:18px;accent-color:#e8a33a"> 🧠 Robo spielt schlau — die Profi-Herausforderung</label>
   <div class="pselect" id="pselect"></div>
   <div id="nameRow" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0"></div>
   <div id="charRow" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px"></div>
@@ -441,7 +443,7 @@ function softDotTex(){var cv=document.createElement("canvas");cv.width=cv.height
 var actx=null,muted=lsGet("lp_muted")==="1";
 var OPT=(function(){try{return JSON.parse(lsGet("lp_opt")||"{}");}catch(e){return {};}})();
 if(OPT.music===undefined)OPT.music=true;if(OPT.sfx===undefined)OPT.sfx=true;
-if(OPT.tempo===undefined)OPT.tempo=1;if(OPT.motion===undefined)OPT.motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;if(!OPT.graphics)OPT.graphics="auto";
+if(OPT.tempo===undefined)OPT.tempo=1;if(OPT.botProfi===undefined)OPT.botProfi=false;if(OPT.motion===undefined)OPT.motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;if(!OPT.graphics)OPT.graphics="auto";
 function saveOpt(){lsSet("lp_opt",JSON.stringify(OPT));}
 // 🔊 Batch 7/7: gemeinsamer SFX-Master-Bus (leichter Limiter) buendelt beep/cardRustle
 var sfxBus=null;
@@ -484,10 +486,15 @@ var GOALS=[
   {k:"freunde",n:22,ic:"👥",label:"Sammle 22 Freunde"}
 ];
 function goalMet(p){return !!(G&&G.goal&&p[G.goal.k]>=G.goal.n);}
+var LP_RANKS=[[0,"🌱 Neuling"],[1,"🚶 Entdecker:in"],[2,"🧭 Weggefährte"],[4,"🎓 Lebenskenner:in"],[6,"🏅 Lebensgeniesser:in"],[9,"👑 Lebenskünstler:in"]];
+function lpRank(){var g=(typeof LPSTATS!=="undefined"&&LPSTATS.games)||0,cur=LP_RANKS[0],stufe=1,next=null;
+  for(var i=0;i<LP_RANKS.length;i++){if(g>=LP_RANKS[i][0]){cur=LP_RANKS[i];stufe=i+1;}else{next=LP_RANKS[i];break;}}
+  return {stufe:stufe,name:cur[1],next:next,fehlt:next?next[0]-g:0};}
 function renderStartStats(){var el=document.getElementById("startStats");if(!el)return;
   var best=LPSTATS.bestScore?("🏆 Bestleistung: "+LPSTATS.bestScore+" Punkte"+(LPSTATS.bestName?" ("+LPSTATS.bestName+")":"")):"🏆 Noch keine Bestleistung — spiel dein erstes Leben!";
   var lives=(LPSTATS.games||0)+" Spiel"+((LPSTATS.games||0)===1?"":"e")+" · "+(LPSTATS.lives||0)+" Leben gelebt";
-  el.innerHTML="<div style='font-weight:800;color:#c9821a;font-size:.9rem'>"+best+"</div><div style='font-size:.78rem;color:#7a8a9a;margin:2px 0 8px'>"+lives+"</div>"+achGalleryHTML()+freischaltHTML();}
+  var rk=lpRank();
+  el.innerHTML="<div style='font-weight:800;color:#c9821a;font-size:.9rem'>"+best+"</div><div style='font-size:.78rem;color:#7a8a9a;margin:2px 0 8px'>"+lives+"</div><div style='font-size:.82rem;color:#8a5a2a;font-weight:800;margin:0 0 8px'>Stufe "+rk.stufe+" · "+rk.name+(rk.next?(" — noch "+rk.fehlt+" Spiel"+(rk.fehlt===1?"":"e")+" bis "+rk.next[1]):" — höchste Stufe erreicht!")+"</div>"+achGalleryHTML()+freischaltHTML();}
 (function(){var mb=document.getElementById("muteBtn");function ap(){mb.textContent=muted?"🔇":"🔊";lsSet("lp_muted",muted?"1":"0");
   try{if(muted){if(!MUS.paused)MUS.pause();}else if(running&&OPT.music&&music.on){MUS.play().catch(function(){});}}catch(e){}}
   ap();mb.onclick=function(){muted=!muted;ap();};addEventListener("keydown",function(e){if(e.key&&e.key.toLowerCase()==="m"){muted=!muted;ap();}});})();
@@ -526,6 +533,7 @@ var FORKS=[
   bL:"🌍 Weltreise",bSub:"8 Felder · Erinnerungen fürs Leben · 🧾 kostet etwas"}
 ];
 FORKS.forEach(function(fk){fk.pts=lpRoute.addFork(fk);Array.prototype.push.apply(pathPts,fk.pts);});
+var FORK_BFX={6:{a:{},b:{glueck:4,freunde:3}},39:{a:{glueck:3,freunde:2,geld:-1},b:{wissen:6,geld:2}},93:{a:{glueck:4,freunde:3},b:{geld:7,wissen:1,glueck:-1}},129:{a:{glueck:2},b:{glueck:5,wissen:1,geld:-2}}}; // 🧠 Profi-Robo: Routen-Profile je Weggabel (aus den aSub/bSub-Beschreibungen) — nur Bot-Bewertung, keine Spieldaten
 function chapterOf(tile){var bf=fields&&fields[tile]; // Neben-Routen-Felder kennen ihr Kapitel selbst
   if(bf&&bf.mchap!==undefined)return bf.mchap;
   return Math.min(CHAPTERS.length-1,Math.floor(tile/FIELDS_PER));}
@@ -1865,8 +1873,14 @@ var turnArrow=(function(){var cv=document.createElement("canvas");cv.width=cv.he
   sp.scale.setScalar(1.5);sp.visible=false;scene.add(sp);return sp;})();
 var turnRing=(function(){var r=new THREE.Mesh(new THREE.TorusGeometry(0.85,0.09,8,26),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.85}));
   r.rotation.x=Math.PI/2;r.visible=false;scene.add(r);return r;})();
+var selfRing=(function(){var r=new THREE.Mesh(new THREE.TorusGeometry(1.02,0.045,8,30),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.55}));
+  r.rotation.x=Math.PI/2;r.visible=false;scene.add(r);return r;})(); // 🌐 eigener Ring: die EIGENE Figur bleibt online immer auffindbar
 function updTurnMarker(dt){
-  if(!G||!running){turnArrow.visible=false;turnRing.visible=false;return;}
+  if(!G||!running){turnArrow.visible=false;turnRing.visible=false;selfRing.visible=false;return;}
+  var _selfPw=(typeof NET!=="undefined"&&NET.on&&NET.my>=0&&pawns[NET.my]&&G.players[NET.my]&&!G.players[NET.my].done)?pawns[NET.my]:null;
+  if(_selfPw){selfRing.visible=true;selfRing.material.color.setHex(G.players[NET.my].col);
+    selfRing.position.set(_selfPw.position.x,_selfPw.position.y+0.07,_selfPw.position.z);
+    var ss=1+0.07*Math.sin(performance.now()*0.004);selfRing.scale.set(ss,ss,1);}else selfRing.visible=false;
   var p=G.players[G.turn];if(p.done){turnArrow.visible=false;turnRing.visible=false;return;}
   if(markerPop>0)markerPop-=dt*2.2;var mp=Math.max(0,markerPop); // 🔄 Zug-Übergabe: Marker ploppt kurz auf
   var pop=OPT.motion?Math.sin(mp*Math.PI)*0.55:0;
@@ -1940,7 +1954,7 @@ function updPlayers(){updProgMap();updJourney();
     var chips=ST.map(function(st){var v=p[st[0]]|0,cls=(pv[st[0]]!==undefined&&v!==pv[st[0]])?(v>pv[st[0]]?" class='up'":" class='dn'"):"";
       pv[st[0]]=v;
       return "<span"+cls+" style='--sc:"+st[2]+"' data-exp=\""+st[3].replace(/"/g,"&quot;")+"\">"+st[1]+" <b>"+v+"</b></span>";}).join("");
-    d.innerHTML="<div class='nm'><span style='flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#"+("00000"+p.col.toString(16)).slice(-6)+";box-shadow:0 1px 2px #0006'></span>"+(i===_lead?"👑 ":"")+(p.dead?"⚰️ ":(p.done?"🏁 ":""))+lpEsc(p.name)+(p.job?" <span style='font-weight:600;color:#6a72a0'>"+p.job.i+" "+p.job.n+"</span>":"")+"<span style='margin-left:auto;font-size:.72rem;color:#c9921a;font-weight:800'>⭐"+lifeScore(p)+"</span></div>"+
+    d.innerHTML="<div class='nm'><span style='flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#"+("00000"+p.col.toString(16)).slice(-6)+";box-shadow:0 1px 2px #0006'></span>"+(i===_lead?"👑 ":"")  +(p.dead?"⚰️ ":(p.done?"🏁 ":""))+lpEsc(p.name)+(NET.on&&i===NET.my?" <span style='font-size:.66rem;color:#2a6ab0;font-weight:900;letter-spacing:.04em'>DU</span>":"")+(p.job?" <span style='font-weight:600;color:#6a72a0'>"+p.job.i+" "+p.job.n+"</span>":"")+"<span style='margin-left:auto;font-size:.72rem;color:#c9921a;font-weight:800'>⭐"+lifeScore(p)+"</span></div>"+
       "<div class='st'>"+chips+"</div>";
     d.querySelectorAll(".st span").forEach(function(sp2){sp2.onclick=function(ev){ev.stopPropagation();
       showHint(sp2.getAttribute("data-exp"),4200);beep(660,.05,"triangle",.03);};});
@@ -2078,8 +2092,8 @@ function calcNext(){ // nächstes Feld im Pfad-Graphen; -1 = Gabel-Wahl offen
 function showForkUI(f){var fk=f.fork,p=G.players[G.turn];
   cardEl.style.borderColor="#a86aff";beep(660,.1,"triangle",.05);
   showCard("Weggabelung · "+p.name+" wählt","🛤️ "+fk.title,fk.txt,[
-    {l:fk.aL,sub:fk.aSub,big:1,fn:function(){forkSel=fk.a;G.phase="moving";snap(G.turn,"🧭",fk.aL);announce(fk.aL,"#fff");beep(740,.1,"triangle",.05);}},
-    {l:fk.bL,sub:fk.bSub,big:1,fn:function(){forkSel=fk.b;G.phase="moving";snap(G.turn,"🧭",fk.bL);announce(fk.bL,"#fff");beep(740,.1,"triangle",.05);}}]);}
+    {l:fk.aL,sub:fk.aSub,big:1,fx:(FORK_BFX[fk.at]||{}).a,fn:function(){forkSel=fk.a;G.phase="moving";snap(G.turn,"🧭",fk.aL);announce(fk.aL,"#fff");beep(740,.1,"triangle",.05);}},
+    {l:fk.bL,sub:fk.bSub,big:1,fx:(FORK_BFX[fk.at]||{}).b,fn:function(){forkSel=fk.b;G.phase="moving";snap(G.turn,"🧭",fk.bL);announce(fk.bL,"#fff");beep(740,.1,"triangle",.05);}}]);}
 function roll(){
   if(!running||menuOpen||G.phase!=="idle")return;
   if(NET.on){if(G.turn!==NET.my)return;
@@ -2152,8 +2166,21 @@ function startMove(n){
   var p=G.players[G.turn];hopFrom={x:fields[p.tile].x,z:fields[p.tile].z};
   announce(G.players[G.turn].name+" dreht eine "+n+"!","#fff");
 }
-// 🤖 Robo-Gegner: würfelt nach kurzer Denkpause, wählt Karten-Optionen (leicht Glück-gewichtet)
+// 🤖 Robo-Gegner: würfelt nach kurzer Denkpause, wählt Karten-Optionen zufällig —
+//    im Profi-Modus (G.botProfi) bewertet er sie stattdessen nach Nutzen (botEval)
 var _botT=0;
+function botEval(o,p){ // 🧠 Profi-Robo: Nutzen einer Karten-Option schaetzen (null = nicht bewertbar)
+  if(!o||o.hidden)return null;
+  if(o.gut!==undefined)return o.gut?1000:-1000; // Quiz: richtige Antwort schlaegt alles
+  var fx=o.fx;if(!fx)return 0; // unbekannte Karte -> neutral (Bot bleibt fair)
+  var w={geld:1,glueck:1.15,wissen:1.05,freunde:1};
+  if(G&&G.goal)w[G.goal.k]=2.4; // Rundenziel-Wert zaehlt mehr als doppelt
+  var sc=0;for(var k in fx)sc+=(fx[k]||0)*(w[k]||1);
+  if(o.jobMult)sc+=(o.jobMult-1)*30; // Beruf: Einkommens-Faktor wirkt das ganze Leben
+  var kurz=Math.max(0,-(fx.geld||0)-p.geld); // Pleite-Umwandlung wie in applyFx (Rest kostet Glueck)
+  if(kurz>0)sc-=kurz*1.15+4;else if(fx.geld<0&&p.geld+fx.geld<3)sc-=3; // nicht leichtfertig pleite gehen
+  if(o.r)sc-=o.r*220; // Todesrisiko: 5 % kosten 11 Punkte — Profi-Robo spielt nicht mit dem Leben
+  return sc;}
 function updBot(dt){
   if(!G||!running)return;
   if(NET.on&&!NET.host)return; // online steuert NUR der Host den Robo
@@ -2161,10 +2188,14 @@ function updBot(dt){
   _botT+=dt;
   if(window._cardOpts){ // Karte offen -> nach 1.6s eine Option wählen
     if(_botT>1.6){_botT=0;
-      var opts=window._cardOpts,best=0,idx=[];
+      var opts=window._cardOpts,idx=[];
       for(var i=0;i<opts.length;i++)if(!opts[i].hidden)idx.push(i); /* 🩹 Schwarm-P3: Bot wählte die versteckte „ZEIT UM"-Option */
       if(!idx.length)idx.push(0);
-      var k=idx[(Math.random()*idx.length)|0]; // simpel & fair: zufällig
+      var k;
+      if(G.botProfi){ // 🧠 Profi: beste sichtbare Option nach botEval (Wahl laeuft ueber sendPick -> Lockstep-sicher, kein srand-Verbrauch)
+        var bp=G.players[G.turn],bsc=-Infinity;k=idx[0];
+        for(var bi=0;bi<idx.length;bi++){var bsc2=botEval(opts[idx[bi]],bp);if(bsc2!==null&&bsc2>bsc){bsc=bsc2;k=idx[bi];}}}
+      else k=idx[(Math.random()*idx.length)|0]; // Normal: simpel & fair: zufällig
       sendPick(k);}
     return;}
   if(G.phase==="idle"&&_botT>1.3){_botT=0;
@@ -3035,10 +3066,12 @@ var PV_W=Math.round(PV_CSS_W*PV_SS),PV_H=Math.round(PV_CSS_H*PV_SS);
 var selN=1; /* 🌐 Online-Koop = jeder wählt nur SEINEN 1 Charakter (User); mehr Spieler per Zahl-Auswahl bleibt möglich */
 (function(){var ps=document.getElementById("pselect");
   for(var i=1;i<=4;i++)(function(n){var b=document.createElement("button");b.textContent=n;if(n===selN)b.className="on";
-    b.onclick=function(){selN=n;ps.querySelectorAll("button").forEach(function(x){x.className="";});b.className="on";renderNames();var br=document.getElementById("botRow");if(br)br.style.display=(n===1)?"flex":"none";};
+    b.onclick=function(){selN=n;ps.querySelectorAll("button").forEach(function(x){x.className="";});b.className="on";renderNames();var br=document.getElementById("botRow");if(br)br.style.display=(n===1)?"flex":"none";var bp=document.getElementById("botProfiRow");if(bp)bp.style.display=(n===1)?"flex":"none";};
     ps.appendChild(b);})(i);
   renderNames();
   var br0=document.getElementById("botRow");if(br0)br0.style.display=(selN===1)?"flex":"none";
+  var bp0=document.getElementById("botProfiRow");if(bp0)bp0.style.display=(selN===1)?"flex":"none";
+  var bpc=document.getElementById("botProfiChk");if(bpc){bpc.checked=!!OPT.botProfi;bpc.onchange=function(){OPT.botProfi=!!bpc.checked;saveOpt();};}
   renderStartStats();
   if(loadGame())document.getElementById("contBtn").classList.remove("hide");
 })();
@@ -4169,8 +4202,8 @@ function netLaunch(){ // Host: Runde starten / neue Runde — Init an alle + sel
   NET.conns.forEach(function(c){
     if(c._idx==null){try{c.send(JSON.stringify({t:"spaet"}));}catch(e){}
       setTimeout(function(){try{c.close();}catch(e){}},250);return;}
-    try{c.send(JSON.stringify({t:"init",seed:seed,names:NET.names,adult:!!adult,you:c._idx,mode:kurz?"kurz":"voll",cfgs:NET.cfgs,bots:NET.bots||[],vids:netVidList()}));}catch(e){}});
-  beginNet({seed:seed,names:NET.names,adult:!!adult,you:0,mode:kurz?"kurz":"voll",cfgs:NET.cfgs,bots:NET.bots||[]});}
+    try{c.send(JSON.stringify({t:"init",seed:seed,names:NET.names,adult:!!adult,you:c._idx,mode:kurz?"kurz":"voll",cfgs:NET.cfgs,bots:NET.bots||[],botProfi:!!OPT.botProfi,vids:netVidList()}));}catch(e){}});
+  beginNet({seed:seed,names:NET.names,adult:!!adult,you:0,mode:kurz?"kurz":"voll",cfgs:NET.cfgs,bots:NET.bots||[],botProfi:!!OPT.botProfi});}
 document.getElementById("netStartBtn").onclick=netLaunch;
 function beginNet(init){
   /* ⚠️ Sicherheitsnetz zum Fix in netLaunch: ein fehlendes `you` darf NIE
@@ -4184,6 +4217,7 @@ function beginNet(init){
   g0.goal=null; // 🎯 zufälliges freshState-Ziel verwerfen -> begin() setzt es seed-deterministisch (sonst hat jeder Client ein anderes Rundenziel)
   for(var i=0;i<g0.players.length;i++){g0.players[i].name=init.names[i];
     if(init.bots&&init.bots[i])g0.players[i].bot=true;} // 🤖 Robo-Sitze auf ALLEN Clients markieren
+  g0.botProfi=!!init.botProfi; // 🧠 Robo-Staerke kommt vom Host (alle Clients gleich)
   begin(g0,true);lpKanal();   /* frische Online-Runde, keine Fortsetzung */
   document.getElementById("chatToggle").style.display="block";
   chatAdd("System","Online-Spiel gestartet — viel Glück! Du bist "+init.names[NET.my]+".");
@@ -4333,6 +4367,7 @@ function begin(saved,frisch){
   G=saved||freshState(useBot?2:selN,document.getElementById("adultChk")&&document.getElementById("adultChk").checked,
     (document.getElementById("kurzChk")&&document.getElementById("kurzChk").checked)?"kurz":"voll");
   if(useBot&&G.players[1]){G.players[1].name="Robo";G.players[1].bot=true;} // 🤖 Solo-Gegner
+  if(!NET.on)G.botProfi=!!OPT.botProfi; // 🧠 Robo-Staerke lokal aus den Einstellungen (Online: Host-Init entscheidet)
   if(G.mode!=="kurz")G.mode="voll"; // alte v3-Saves defensiv
   if(!G.goal)G.goal=GOALS[(NET.on?(NET.seed>>>3)%GOALS.length:(Math.random()*GOALS.length))|0]; // online: seed-deterministisch (sonst Ziel-Desync)
   forkSel=null;moveTo=-1;moveQ=0;hopT=0;window._prevStats={};   /* 🩹 sonst blinkt die neue Runde mit den Auf-/Ab-Pfeilen der alten */window._moveSeq=(window._moveSeq||0)+1; // Schwarm-4: laufende Rad-Callbacks entwerten (Resync baut alles neu)
@@ -4399,6 +4434,11 @@ function renderMenu(){
       if(o[1]==="music"){try{if(!OPT.music){if(!MUS.paused)MUS.pause();}else if(running&&!muted){music.on=true;if(!lpLocalPaused())MUS.play().catch(function(){});}}catch(e){}}
       renderMenu();};r.appendChild(d);});
   var graphicsButton=document.createElement("button");graphicsButton.className="lp-graphics";graphicsButton.textContent="Grafik: "+({auto:"Automatisch",light:"Sparsam",details:"Volle Details"}[lpMode]||"Automatisch");graphicsButton.onclick=function(){var modes=["auto","light","details"];OPT.graphics=modes[(modes.indexOf(lpMode)+1)%3];saveOpt();applyGraphics(OPT.graphics);renderMenu();};r.appendChild(graphicsButton);
+  if(G&&G.players&&G.players.some(function(p){return p.bot;})){
+    var bt=document.createElement("button");
+    bt.style.cssText="border:2px solid #e8d8b0;background:#fffdf6;color:#3a4252;border-radius:14px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:.9rem;display:flex;justify-content:space-between;box-shadow:0 3px 0 #e8d8b0";
+    bt.innerHTML="<span>🤖 Robo-Stärke</span><span>"+(G.botProfi?"PROFI 🧠":"NORMAL")+"</span>";
+    bt.onclick=function(){var v=!G.botProfi;G.botProfi=v;OPT.botProfi=v;saveOpt();renderMenu();};r.appendChild(bt);}
   var t=document.createElement("button");
   t.style.cssText="border:2px solid #e8d8b0;background:#fffdf6;color:#3a4252;border-radius:14px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:.9rem;display:flex;justify-content:space-between;box-shadow:0 3px 0 #e8d8b0";
   t.innerHTML="<span>⏩ Zug-Tempo</span><span>"+(OPT.tempo>1?"SCHNELL":"NORMAL")+"</span>";
@@ -4676,7 +4716,7 @@ function quizCard(p){ // ❓ 15s-Sanduhr (Balken); reduzierte Bewegung: ohne Zei
       if(p.quizStreak>=3)unlockAch("quiz-genie");}
     else{p.quizStreak=0;announce(toolate?"⏳ ZEIT UM!":"❌ KNAPP DANEBEN","#ffb37a");showHint("Die richtige Antwort: "+right,3200);beep(300,.18,"sine",.05);}
     updPlayers();endTurnSoon();}
-  var opts=Q.a.map(function(al,k){return {l:["🅰","🅱","🅲"][k]+" "+al,fn:function(){fin(k===Q.c,false);}};});
+  var opts=Q.a.map(function(al,k){return {l:["🅰","🅱","🅲"][k]+" "+al,gut:(k===Q.c)?1:0,fn:function(){fin(k===Q.c,false);}};});
   opts.push({l:"",hidden:1,fn:function(){fin(false,true);}}); // Timeout-Wahl (unsichtbar, lockstep-gesynct)
   showCard("Quiz-Karte · richtig = +2 🧠 +2 💰","❓ "+Q.q,
     timed?'⏳ 22 Sekunden!<div id="qTimer"><div id="qBar"></div></div>':"Überleg in Ruhe — kein Zeitdruck.",opts);
@@ -4696,8 +4736,8 @@ function tauschCard(p){ // 🔄 Kurs schwankt: 3–5 💰 gegen 2 ❤️ oder 2 
     showCard("Tausch-Event","🔄 Der fliegende Händler","Er bietet 2 "+gl+" für "+cost+" 💰 — aber dein Geldbeutel ist zu leicht. Vielleicht beim nächsten Mal!",
       [{l:"Weiterziehen ▶",fn:function(){endTurnSoon();}}]);return;}
   showCard("Tausch-Event · der Kurs schwankt!","🔄 Tausche "+cost+" 💰 gegen 2 "+gl+"?","Ein fliegender Händler steht am Wegesrand und klimpert mit seiner Ware. Guter Deal — oder lieber sparen?",
-   [{l:"🤝 Ja, tauschen!",sub:"−"+cost+" 💰 · +2 "+gl,fn:function(){applyFx(p,fx);lpBioAdd(p,"machte einen Deal mit dem fliegenden Händler");beep(700,.08,"triangle",.05);updPlayers();endTurnSoon();}},
-    {l:"🙅 Nein danke",sub:"alles bleibt, wie es ist",fn:function(){endTurnSoon();}}]);
+   [{l:"🤝 Ja, tauschen!",sub:"−"+cost+" 💰 · +2 "+gl,fx:fx,fn:function(){applyFx(p,fx);lpBioAdd(p,"machte einen Deal mit dem fliegenden Händler");beep(700,.08,"triangle",.05);updPlayers();endTurnSoon();}},
+    {l:"🙅 Nein danke",sub:"alles bleibt, wie es ist",fx:{},fn:function(){endTurnSoon();}}]);
 }
 function raceCard(p){ // 🏁 alle würfeln gleichzeitig 1× — höchster Wurf +2 💰 (Online: Lockstep-srand)
   cardEl.style.borderColor="#ff7a2a";
@@ -4729,26 +4769,26 @@ function raceCard(p){ // 🏁 alle würfeln gleichzeitig 1× — höchster Wurf 
 function jobCard(p,done){
   var picks=[];while(picks.length<3){var j=JOBS[(srand()*JOBS.length)|0];if(picks.indexOf(j)<0)picks.push(j);}
   showCard("Meilenstein · Berufswahl","💼 Was willst du werden?","Drei Türen stehen offen. Hinter jeder ein anderes Leben — Gehalt ist nicht alles.",
-    picks.map(function(j){return {l:j.i+" "+j.n,sub:j.d,fn:function(){p.job={i:j.i,n:j.n,mult:j.mult};applyFx(p,j.fx);
+    picks.map(function(j){return {l:j.i+" "+j.n,sub:j.d,fx:j.fx,jobMult:j.mult,fn:function(){p.job={i:j.i,n:j.n,mult:j.mult};applyFx(p,j.fx);
       lpBioAdd(p,"wurde "+j.n+" — und bereute es nie");unlockAch("selfmade");updPlayers();done();}};}));}
 function autoCard(p,done){
   showCard("Meilenstein · Das erste Auto","🚗 Ein eigenes Auto?","Beim Händler glänzt ein kleines Cabrio in deiner Lieblingsfarbe. Der Schlüssel liegt schon fast in deiner Hand.",
-    [{l:"🚗 Kaufen — ab jetzt wird gefahren!",sub:"−6 💰 · +2 ❤️ · deine Figur fährt Auto · Turbo: 6 = +1 Feld",fn:function(){if(!p.items)p.items={};p.items.auto=true;applyFx(p,{geld:-6,glueck:2});lpBioAdd(p,"kaufte das erste eigene Auto — Freiheit auf vier Rädern");enableCar(G.turn);snap(G.turn,"🚗","Das erste Auto");announce("🚗 BRUMM BRUMM!","#ffd166");beep(90,.35,"sawtooth",.06);setTimeout(function(){beep(140,.25,"sawtooth",.05);},200);updPlayers();done();}},
-     {l:"🚲 Erstmal das Fahrrad",sub:"+1 ❤️ · +1 🧠 · spart Geld",fn:function(){applyFx(p,{glueck:1,wissen:1});lpBioAdd(p,"blieb beim Fahrrad — sportlich und schlau");updPlayers();done();}}]);}
+    [{l:"🚗 Kaufen — ab jetzt wird gefahren!",sub:"−6 💰 · +2 ❤️ · deine Figur fährt Auto · Turbo: 6 = +1 Feld",fx:{geld:-6,glueck:2},fn:function(){if(!p.items)p.items={};p.items.auto=true;applyFx(p,{geld:-6,glueck:2});lpBioAdd(p,"kaufte das erste eigene Auto — Freiheit auf vier Rädern");enableCar(G.turn);snap(G.turn,"🚗","Das erste Auto");announce("🚗 BRUMM BRUMM!","#ffd166");beep(90,.35,"sawtooth",.06);setTimeout(function(){beep(140,.25,"sawtooth",.05);},200);updPlayers();done();}},
+     {l:"🚲 Erstmal das Fahrrad",sub:"+1 ❤️ · +1 🧠 · spart Geld",fx:{glueck:1,wissen:1},fn:function(){applyFx(p,{glueck:1,wissen:1});lpBioAdd(p,"blieb beim Fahrrad — sportlich und schlau");updPlayers();done();}}]);}
 function wedCard(p,done){
   showCard("Meilenstein · Die große Frage","💍 Willst du heiraten?","Ihr steht am See, die Sonne geht unter, und die Frage liegt in der Luft. Dein Herz klopft bis zum Hals.",
-    [{l:"💒 Ja — große Hochzeit!",sub:"−8 💰 · +6 ❤️ · +4 👥 · Partner:in zieht mit",fn:function(){p.fam.partner=true;applyFx(p,{geld:-8,glueck:6,freunde:4});lpBioAdd(p,"heiratete die große Liebe mit einem rauschenden Fest");snap(G.turn,"💍","Die große Hochzeit");weddingScene(G.turn);syncFam(G.turn);updPlayers();done();}},
-     {l:"💕 Ja — klein und heimlich",sub:"−2 💰 · +4 ❤️ · Partner:in zieht mit",fn:function(){p.fam.partner=true;applyFx(p,{geld:-2,glueck:4});lpBioAdd(p,"heiratete still am Standesamt — und war überglücklich");snap(G.turn,"💍","Heimlich verheiratet");weddingScene(G.turn);syncFam(G.turn);updPlayers();done();}},
-     {l:"🕊 Noch nicht — die Freiheit ruft",sub:"+2 🧠 · +1 ❤️",fn:function(){applyFx(p,{wissen:2,glueck:1});lpBioAdd(p,"wählte die Freiheit — vorerst");updPlayers();done();}}]);}
+    [{l:"💒 Ja — große Hochzeit!",sub:"−8 💰 · +6 ❤️ · +4 👥 · Partner:in zieht mit",fx:{geld:-8,glueck:6,freunde:4},fn:function(){p.fam.partner=true;applyFx(p,{geld:-8,glueck:6,freunde:4});lpBioAdd(p,"heiratete die große Liebe mit einem rauschenden Fest");snap(G.turn,"💍","Die große Hochzeit");weddingScene(G.turn);syncFam(G.turn);updPlayers();done();}},
+     {l:"💕 Ja — klein und heimlich",sub:"−2 💰 · +4 ❤️ · Partner:in zieht mit",fx:{geld:-2,glueck:4},fn:function(){p.fam.partner=true;applyFx(p,{geld:-2,glueck:4});lpBioAdd(p,"heiratete still am Standesamt — und war überglücklich");snap(G.turn,"💍","Heimlich verheiratet");weddingScene(G.turn);syncFam(G.turn);updPlayers();done();}},
+     {l:"🕊 Noch nicht — die Freiheit ruft",sub:"+2 🧠 · +1 ❤️",fx:{wissen:2,glueck:1},fn:function(){applyFx(p,{wissen:2,glueck:1});lpBioAdd(p,"wählte die Freiheit — vorerst");updPlayers();done();}}]);}
 function kidsCard(p,done){
   showCard("Meilenstein · Nachwuchs?","👶 Ein Kinderzimmer voller Träume","Ihr streicht die Wände bunt, nur für den Fall. Nachts flüstert ihr über Namen.",
-    [{l:"👶 Ein Kind",sub:"+5 ❤️ · +1 👥 · laufende Kosten steigen",fn:function(){p.fam.kids=1;applyFx(p,{glueck:5,freunde:1});lpBioAdd(p,"bekam "+KIDNAMES[(srand()*KIDNAMES.length)|0]+" — das Haus wurde nie wieder still");snap(G.turn,"👶","Ein Kind kommt");storkScene(G.turn,1);updPlayers();done();}},
-     {l:"👶👶 Zwillinge!",sub:"+8 ❤️ · −4 💰 · doppelte Kosten",fn:function(){p.fam.kids=2;applyFx(p,{glueck:8,geld:-4});lpBioAdd(p,"bekam Zwillinge — Chaos und Glück im Doppelpack");snap(G.turn,"👶","Zwillinge!");storkScene(G.turn,2);unlockAch("zwillinge");updPlayers();done();}},
-     {l:"🐕 Erstmal ein Hund",sub:"+3 ❤️ · +2 👥 · Hund läuft mit!",fn:function(){p.fam.dog=true;applyFx(p,{glueck:3,freunde:2});lpBioAdd(p,"holte einen Hund — der beste Kompromiss aller Zeiten");snap(G.turn,"🐕","Ein Hund zieht ein");syncFam(G.turn);unlockAch("tierfreund");beep(520,.1,"square",.05);setTimeout(function(){beep(660,.1,"square",.05);},130);updPlayers();done();}}]);}
+    [{l:"👶 Ein Kind",sub:"+5 ❤️ · +1 👥 · laufende Kosten steigen",fx:{glueck:5,freunde:1},fn:function(){p.fam.kids=1;applyFx(p,{glueck:5,freunde:1});lpBioAdd(p,"bekam "+KIDNAMES[(srand()*KIDNAMES.length)|0]+" — das Haus wurde nie wieder still");snap(G.turn,"👶","Ein Kind kommt");storkScene(G.turn,1);updPlayers();done();}},
+     {l:"👶👶 Zwillinge!",sub:"+8 ❤️ · −4 💰 · doppelte Kosten",fx:{glueck:8,geld:-4},fn:function(){p.fam.kids=2;applyFx(p,{glueck:8,geld:-4});lpBioAdd(p,"bekam Zwillinge — Chaos und Glück im Doppelpack");snap(G.turn,"👶","Zwillinge!");storkScene(G.turn,2);unlockAch("zwillinge");updPlayers();done();}},
+     {l:"🐕 Erstmal ein Hund",sub:"+3 ❤️ · +2 👥 · Hund läuft mit!",fx:{glueck:3,freunde:2},fn:function(){p.fam.dog=true;applyFx(p,{glueck:3,freunde:2});lpBioAdd(p,"holte einen Hund — der beste Kompromiss aller Zeiten");snap(G.turn,"🐕","Ein Hund zieht ein");syncFam(G.turn);unlockAch("tierfreund");beep(520,.1,"square",.05);setTimeout(function(){beep(660,.1,"square",.05);},130);updPlayers();done();}}]);}
 function hausCard(p,done){
   showCard("Meilenstein · Eigenheim","🏠 Ein eigenes Haus?","Das Schild am Gartenzaun sagt „Zu verkaufen“. Der Rasen ist verwildert — aber du siehst schon Lichterketten auf der Veranda.",
-    [{l:"🏠 Kaufen — Wurzeln schlagen",sub:"−10 💰 · +3 ❤️ · dauerhaft: +2 ❤️ an jedem Meilenstein",fn:function(){if(!p.items)p.items={};p.items.haus=true;applyFx(p,{geld:-10,glueck:3});lpBioAdd(p,"kaufte ein Haus mit Veranda — und nannte es für immer Zuhause");snap(G.turn,"🏠","Das eigene Haus");confetti(fields[p.tile].x,fields[p.tile].z,0xffd166,14);unlockAch("eigenheim");updPlayers();done();}},
-     {l:"🏕 Weiter zur Miete — flexibel bleiben",sub:"+2 🧠 · +1 💰",fn:function(){applyFx(p,{wissen:2,geld:1});lpBioAdd(p,"blieb zur Miete — die Welt war das Zuhause");updPlayers();done();}}]);}
+    [{l:"🏠 Kaufen — Wurzeln schlagen",sub:"−10 💰 · +3 ❤️ · dauerhaft: +2 ❤️ an jedem Meilenstein",fx:{geld:-10,glueck:3},fn:function(){if(!p.items)p.items={};p.items.haus=true;applyFx(p,{geld:-10,glueck:3});lpBioAdd(p,"kaufte ein Haus mit Veranda — und nannte es für immer Zuhause");snap(G.turn,"🏠","Das eigene Haus");confetti(fields[p.tile].x,fields[p.tile].z,0xffd166,14);unlockAch("eigenheim");updPlayers();done();}},
+     {l:"🏕 Weiter zur Miete — flexibel bleiben",sub:"+2 🧠 · +1 💰",fx:{wissen:2,geld:1},fn:function(){applyFx(p,{wissen:2,geld:1});lpBioAdd(p,"blieb zur Miete — die Welt war das Zuhause");updPlayers();done();}}]);}
 function shortMileChain(p){ // ⚡ Kurz-Modus: das große Lebens-Kapitel — Hochzeit → Kinder → Haus hintereinander
   if(p.fam.partner&&!p.fam.askedK){p.fam.askedK=true;kidsCard(p,function(){shortMileChain(p);});return;}
   if(!(p.items&&p.items.haus)&&!p.fam.askedH){p.fam.askedH=true;hausCard(p,endTurnSoon);return;}
@@ -4793,10 +4833,10 @@ function handleField(p,f){
         floatStat("+3 💰 +3 ❤️","#7ad9a0",fields[p.tile].x,fields[p.tile].z,400);
         lpBioAdd(p,"bekam spät im Leben eine zweite Chance — und ergriff sie");}}
     var mg=2+Math.min(4,ch); // ⭐ Meilenstein-Glück wächst mit dem Lebensabschnitt
-    var mOpts=[{l:"Weiter auf dem Pfad ▶",sub:"+"+mg+" ❤️ Glück",fn:function(){p.glueck+=mg;lpBioAdd(p,"schloss das Kapitel "+(LP_CHAP_NAME[ch]||CHAPTERS[ch].n)+" ab") /* 🩹 Schwarm-P3: off-by-one */;endTurnSoon();}}];
+    var mOpts=[{l:"Weiter auf dem Pfad ▶",sub:"+"+mg+" ❤️ Glück",fx:{glueck:mg},fn:function(){p.glueck+=mg;lpBioAdd(p,"schloss das Kapitel "+(LP_CHAP_NAME[ch]||CHAPTERS[ch].n)+" ab") /* 🩹 Schwarm-P3: off-by-one */;endTurnSoon();}}];
     var humans=G.players.filter(function(pp){return !pp.bot;}).length;
     if(!NET.on&&humans>=2&&Math.random()<0.9){ /* 🎮 Bonus-Minispiel fast immer anbieten — Minispiele leben jetzt IM Spiel (User-Wunsch), nur lokal + echte Menschen */
-      mOpts.push({l:"🎮 Bonus-Minispiel!",sub:"zu zweit spielen · danach +2 ❤️ für ALLE",fn:function(){
+      mOpts.push({l:"🎮 Bonus-Minispiel!",sub:"zu zweit spielen · danach +2 ❤️ für ALLE",fx:{glueck:2},fn:function(){
         openMiniGame(function(){G.players.forEach(function(pp){if(!pp.dead)pp.glueck+=2;});
           announce("🎮 Bonus-Runde! +2 ❤️ für alle","#ff9ad9");lpBioAdd(p,"forderte alle zu einem Minispiel heraus");endTurnSoon();});}});}
     showCard("Meilenstein · "+CHAPTERS[ch].n,"✨ Ein neues Kapitel",MILESTONES[ch]||"Der Pfad geht weiter.",mOpts);
@@ -4845,7 +4885,7 @@ function handleField(p,f){
   cardEl.style.borderColor="#"+("00000"+CHAPTERS[ch].accent.toString(16)).slice(-6);
   showCard("Ereignis · "+CHAPTERS[ch].n,domEmo+" "+ev.t,ev.x,ev.o.map(function(o){
     var risky=(o.r||0)>0;
-    return {l:(risky?"⚠️ ":"")+o.l,sub:fxLabel(o.fx)+(risky?" · ⚰️ Risiko "+Math.round(o.r*100)+"%":""),fn:function(){
+    return {l:(risky?"⚠️ ":"")+o.l,sub:fxLabel(o.fx)+(risky?" · ⚰️ Risiko "+Math.round(o.r*100)+"%":""),fx:o.fx,r:o.r||0,fn:function(){
       if(risky&&srand()<o.r){playerDeath(p,"«"+ev.t+"» ging nicht gut aus");return;}
       applyFx(p,o.fx);if(o.bio)lpBioAdd(p,o.bio);
       updPlayers();endTurnSoon();}};}));
