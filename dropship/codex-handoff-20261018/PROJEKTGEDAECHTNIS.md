@@ -1,3 +1,13 @@
+# R520 · 26.12.2026 · Manuell ab 11.51 Uhr Zürich
+
+**KAUFZIEL_20261226 OFFEN** · Neuer Auftrag «bis zum Verkauf». In derselben aktiven Aufgabe 08/14/19 Zürich zurückgelesen. Nur createdAt > 2026-12-26T10:51:30Z chronologisch ab Anfang prüfen. Bis 12.14.36 Uhr keine Zeile, hasNextPage=false. Kriterien im Aufgabenauftrag. Frühere Wachen bleiben beendet. Kein zusätzlicher Tagesabruf. [Übergabe und geprüfte Diffs](https://github.com/allengchour-glitch/aban-news-landing/blob/719bd0885f5213878814d5fa1c93aea6b730c4ac/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L34) gespeichert und zurückgelesen. Kenntnisnahme offen.
+
+**ADS-KAUFWEG und SEO-KAUFWEG** · Muse im Drive-Postfach 14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9 lesend einbeziehen. Facebook-Mobilvorschauen aller drei aktuellen Versionen mit direktem Produktziel. Messenger-Befund zur alten Lampe dort überholt. Instagram-Ziel offen. Weder die von Muse gemeldeten drei Änderungen noch den Pausenentwurf anwenden. Letzterer nur mit ausdrücklicher Einzelentscheidung bis 27.12. 08.20.52. Keine zweite Anlage. Mögliche Überschneidung von Shopify Messaging und Klaviyo offen. LX1059 weiterhin ohne Versandbeleg. Keine neue BFS-Antwort belegt.
+
+**Wecker** · Lokaler Test belegt zeitweilige Überlagerung des Warenkorbknopfs, 0/9 → 9/9 nach Korrektur. Theme nur mit Einzelentscheid. Auf FR elf fehlende Werte und Masse aus Bild 5, Diff in Übergabe und /workspace/luxestyle-review/r520. Bei verifizierten Identitäten und unveränderten Quellen zuerst DE, dann FR mit frischen Digests und öffentlicher Gegenprobe. FR-Versandabsatz in einfachem div erhalten. Band R519 lokal mit aktuellem Theme geprüft. Keine Live-Änderung.
+
+**VORLAUF** · Metricool alle drei Zugänge UNAUTHORIZED. Nach Neuanmeldung IDs und Kanalstatus gemäss Übergabe einzeln nachlesen. 12.15 Rechner 475750918 und 475750923 in Rosa, 20 Galerieaufnahmen zeigen schwarzes Modell und Details, keine Farbwahl. 13.05 Nachtlicht 475792443. Aktuellen Ton, Produkt und Sperrtags kontrollieren. Keine Ersatzposts. Keine bestätigten Änderungen am Cascade-Ausgangsmaterial. Weitere Tagesprüfungen aus R519 übernehmen.
+
 # R519 · 26.12.2026 · Morgen
 
 [Übergabe mit Werbeprüfung, Terminen, UUIDs und Aufgaben](https://github.com/allengchour-glitch/aban-news-landing/blob/b7272ddf84a8a42fcabe948eda96237570ff2da7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md) gespeichert und zurückgelesen. Kenntnisnahme offen. Kaufwache seit R517 beendet lassen. LX1059 unversendet gemäss Shopify, physischer Versand offen. Die Nachfrage vom 24.12. stammt nicht aus diesem Lauf. Fortura-Anmeldungen 05.12 und 07.37 Uhr Zürich prüfen, falls unbekannt. Keine neue BFS-Antwort belegt.
