@@ -21,24 +21,27 @@
 .arcade-bar~#lobby{margin-top:0}
 #lobby{--freie-hoehe:calc(100dvh - var(--arcade-height,0px) - env(safe-area-inset-top))}
 
-/* Touchflächen und Spielernamen, auch bei langen Profilnamen. */
+/* Touchflächen und Spielernamen, auch bei langen Profilnamen.
+   v2.1: Berührflächen in den Haupt-Touch-Layouts auf mindestens 44 px Höhe
+   angehoben (vorher 27–34 px). Die Extrem-Querformate weiter unten behalten
+   ihre knappen Masse, weil dort die Gesamthöhe des Geräts sonst nicht reicht. */
 @media (max-width:1100px),(pointer:coarse){
   #lobby{--pad:max(3.3vw,env(safe-area-inset-left),env(safe-area-inset-right))}
   .arcade-bar{padding-inline:max(3.2vw,env(safe-area-inset-left),env(safe-area-inset-right))}
   #lobby header{padding-inline:var(--pad)}
   #lobby .tools{gap:0}
-  #lobby .tools button{min-width:clamp(32px,4.4vw,44px);min-height:34px;font-size:clamp(12px,1.55vw,17px)}
+  #lobby .tools button{min-width:clamp(32px,4.4vw,44px);min-height:44px;font-size:clamp(12px,1.55vw,17px)}
   #lobby .tools .line{display:none}
   #lobby .profile{gap:.35em}
   #lobby .player b{font:clamp(15px,2vw,19px)/1 Drive;display:grid;place-items:center;align-self:stretch;padding:0 .5em}
-  #lobby .player{min-height:clamp(30px,4vw,40px);background:#080910eb}
+  #lobby .player{min-height:44px;background:#080910eb}
   #lobby .player span{
     position:relative;display:block;padding:0 1.65em 0 .6em;max-width:none;
     font-size:clamp(12px,1.5vw,16px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
   }
   #lobby .player .icon:first-child{display:none}
   #lobby .player .icon:last-child{position:absolute;top:0;right:.38em;width:1em;height:100%}
-  #players button,#pages button,#lobby .right button{height:clamp(32px,4.6vw,44px)}
+  #players button,#pages button,#lobby .right button{height:44px}
   #players button{white-space:nowrap;min-width:clamp(34px,4.8vw,50px);padding:0 .32em;font-size:clamp(14px,1.8vw,19px)}
   #lobby .right button,#pages button{font-size:clamp(12px,1.5vw,16px)}
   #bottom .cell,#bottom:has(.party) .cell{gap:.42em;padding:0 .75em}
@@ -62,14 +65,14 @@
     grid-template-rows:auto minmax(172px,1fr) auto auto;overflow:visible;
   }
   #lobby header{flex-wrap:wrap;align-items:center}
-  #lobby .brand,#lobby .tools{height:clamp(41px,6.2dvh,68px)}
+  #lobby .brand,#lobby .tools{height:clamp(44px,6.2dvh,68px)}
   #lobby .brand{font-size:clamp(19px,5.6vw,36px)}
   #lobby .tools button{min-width:clamp(32px,9vw,48px);font-size:clamp(13px,3.5vw,18px)}
-  #lobby nav{position:relative;top:auto;left:auto;transform:none;order:3;height:clamp(34px,4.8dvh,50px);margin-inline:calc(-1 * var(--pad));width:100vw}
+  #lobby nav{position:relative;top:auto;left:auto;transform:none;order:3;height:clamp(44px,4.8dvh,50px);margin-inline:calc(-1 * var(--pad));width:100vw}
   #lobby nav button{font-size:clamp(14px,3.9vw,22px)}
   #lobby nav button::before{inset-inline:5%}
   #lobby .size2 .profile{max-width:41vw}
-  #lobby .size2 .player{min-height:clamp(32px,4.6dvh,42px)}
+  #lobby .size2 .player{min-height:44px}
   #lobby .size2 .slot .name.long{font-size:min(7vw,5.9dvh);transform:skew(-5deg)}
   #lobby .size2 .slot .element{font-size:clamp(10.5px,2.9vw,17px)}
   #slots:not(.size2){grid-template-rows:repeat(2,minmax(0,1fr))}
@@ -80,7 +83,7 @@
   #slots:not(.size2) .profile button{pointer-events:auto}
   #slots:not(.size2) .slot .name{font-size:clamp(23px,min(7.5vw,4dvh),55px)}
   #slots:not(.size2) .art::after{background:linear-gradient(180deg,#090a0f7d,transparent 35% 52%,#090a0fe3)}
-  #slots:not(.size2) .slot .player{min-height:clamp(28px,4.1dvh,41px)}
+  #slots:not(.size2) .slot .player{min-height:44px}
   #slots:not(.size2) .player span{font-size:clamp(12px,3.2vw,17px)}
   #duel:has(#banner span) #slots:not(.size2){row-gap:1.8em}
   #slots:not(.size2)~#banner{top:50%;transform:translate(-50%,-50%)}
@@ -95,7 +98,7 @@
   #pages{gap:0;margin:0}
   #pages button{padding-inline:.57em}
   #players button{min-width:clamp(34px,9.6vw,56px);font-size:clamp(14px,3.8vw,20px)}
-  #players button,#pages button,#lobby .right button{height:clamp(30px,4.5dvh,44px)}
+  #players button,#pages button,#lobby .right button{height:44px}
   #lobby .right button,#pages button{font-size:clamp(12px,3.2vw,17px)}
   #tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2dvh,20px) 1.35vw}
   #tiles .tile{height:clamp(39px,min(13.5vw,8dvh),115px);aspect-ratio:auto}
@@ -179,7 +182,7 @@
 }
 @media (max-height:610px) and (orientation:portrait){
   #lobby{grid-template-rows:auto minmax(165px,1fr) auto auto}
-  #lobby .brand,#lobby .tools{height:38px}
+  #lobby .brand,#lobby .tools{height:44px}
   #select{padding-block:4px 10px}
   #tiles .tile{height:39px}
   #lobby #bottom,#lobby #bottom:has(.party){padding-block:6px max(6px,env(safe-area-inset-bottom))}

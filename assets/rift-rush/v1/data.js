@@ -111,14 +111,11 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const pick=list=>list[Math.floor(Math.random()*list.length)];
 // Nur sichtbare Helden und Arenen laden. Der Renderer nutzt dieselben Bilder.
 const artCache=new Map();
-// Für Rin (Held 36) gibt es noch kein gemaltes Portrait. Bis hero36.webp
-// vorliegt, trägt sie ein Emblem in ihrer Farbe, damit keine Anzeige leer bleibt.
-const rinEmblem='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480"><rect width="480" height="480" fill="#101208"/><circle cx="240" cy="240" r="150" fill="none" stroke="#a3e635" stroke-width="26"/><circle cx="240" cy="240" r="104" fill="none" stroke="#a3e635" stroke-width="10" opacity=".55"/><text x="240" y="292" font-family="Arial,sans-serif" font-size="150" font-weight="700" fill="#a3e635" text-anchor="middle">R</text></svg>');
 function artImage(key){
   if(!artCache.has(key)){
     const image=new Image();
     image.decoding='async';
-    image.src=key==='hero36'?rinEmblem:'/assets/rift-rush/v1/'+key+'.webp';
+    image.src='/assets/rift-rush/v1/'+key+'.webp?stil=2';
     artCache.set(key,image);
   }
   return artCache.get(key)

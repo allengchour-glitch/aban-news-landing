@@ -173,7 +173,10 @@ const Nova=(()=>{
           prevX=xx;prevY=yy;
           if(end)pulse(tx,ty,146);
           const finish=f.hero.id==='mika'?-738:-342;
-          zone(tx,ty,106,zip?(end?20:11):(end?14:7),end?904:15,end?finish:-92,{dir,hard:end});
+          // Rin (v2.1): Ihre Orbit-Treffer zählen etwas mehr, damit sie im
+          // Bot-Feld nicht abfällt – gleiche Art von Ausnahme wie Mikas Finish.
+          const schaden=f.hero.id==='rin'&&!zip?(end?16:9):(zip?(end?20:11):(end?14:7));
+          zone(tx,ty,106,schaden,end?904:15,end?finish:-92,{dir,hard:end});
         });
         break
       }

@@ -259,12 +259,12 @@ const Japan=(()=>{
           line(game,f,f.x,f.y-54,x,y,13);
           line(game,f,f.x,f.y-40,x,y+16,7);
           slash(x,y,118);
-          game.area(f,x,y,104,64,13,388,-246,{dir:d});
+          game.area(f,x,y,104,64,14,388,-246,{dir:d});
           game.later(.13,()=>{
             if(!f.hp)return;
             line(game,f,f.x,f.y-54,x,y,11);
             slash(x,y,96);
-            game.area(f,x,y,104,64,13,300,-196,{dir:d});
+            game.area(f,x,y,104,64,14,300,-196,{dir:d});
           });
         });break
       }
@@ -532,13 +532,20 @@ const Japan=(()=>{
         game.act(f,'cast',.8,2,null,{super:true,hover:true});
         f.inv=.82;
         let px=f.x,py=f.y-52,last=null;
+        const treffer=new Map();
         pulse(8,.08,i=>{
-          const foes=enemies.filter(o=>o.hp&&o!==last);
+          // Bevorzugt neue Ziele; bleibt nur das letzte Ziel übrig (z. B. im
+          // Duell), springt der Blitz mit verringertem Schaden zu ihm zurück,
+          // statt wirkungslos zu verpuffen.
+          let foes=enemies.filter(o=>o.hp&&o!==last);
+          if(!foes.length)foes=enemies.filter(o=>o.hp);
           if(!foes.length)return;
           const o=foes.reduce((a,b)=>CombatMath.hypot(b.x-px,b.y-py)<CombatMath.hypot(a.x-px,a.y-py)?b:a);
+          const n=treffer.get(o)||0;treffer.set(o,n+1);
+          const dmg=n?(i===7?9:5):(i===7?18:10);
           line(game,f,px,py,o.x,o.y-52,15);
           game.effect('slash',o.x,o.y-52,'#fff',.2,{size:96,dir:Math.sign(o.x-px)||d});
-          hit(o,i===7?18:10,220,-240,{dir:Math.sign(o.x-px)||d});
+          hit(o,dmg,220,-240,{dir:Math.sign(o.x-px)||d});
           px=o.x;py=o.y-52;last=o;
         });break
       }
