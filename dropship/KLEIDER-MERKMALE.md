@@ -1,4 +1,4 @@
-# Kleider-Merkmale Länge/Ärmel (2026-12-25 04:41 UTC, SCHARF)
+# Kleider-Merkmale Länge/Ärmel (2026-12-26 04:13 UTC, SCHARF)
 
 Werkzeug `automation/kleider_merkmale.py`. Filter einschalten: Search & Discovery → Filter → «Rock-/Kleiderlänge», «Ärmellänge».
 
