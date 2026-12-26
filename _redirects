@@ -333,3 +333,7 @@
 # Neon Realm: seit 24.12.2026 nicht mehr auf der Webseite, Datei bleibt im Repo (spiele-dev/WILDNIS-PARK-ARCHIV.md).
 /neon-realm       /spiele.html  302
 /neon-realm.html  /spiele.html  302
+
+# Alter Entwurf der Startseite
+/v2.html          /                     301
+/v2               /                     301
