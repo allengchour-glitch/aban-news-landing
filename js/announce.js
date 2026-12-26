@@ -18,7 +18,7 @@
   ] : [
     { t: "🔎 Wirst du von KI empfohlen? <b>Gratis prüfen</b> →", h: "/ki-erwaehnungs-check.html" },
     { t: "✍️ Gratis KI-Werkzeug — Texte &amp; Fahrplan in Minuten →", h: "/ki-werkzeug.html" },
-    { t: "📬 Täglich 5-Min-KI-Briefing — <b>gratis abonnieren</b> →", h: SUB }
+    { t: "📬 5-Min-KI-Briefing, bald neu — <b>gratis abonnieren</b> →", h: SUB }
   ];
 
   var css = document.createElement("style");
