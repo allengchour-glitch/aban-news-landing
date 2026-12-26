@@ -5968,3 +5968,17 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufweg | Muse-Eingang und Shopify geprüft. DE/FR-Direktlinks aus dem Entwurf zur 591-ml-Tasse mobil getestet. | Muse unverändert. Auswahl, Formular-ID und CHF 23.90 bestätigt. Kein Eingriff in die Kollektion. |
 
 [LUXESTYLE_R530_20261226_MANUELL]
+
+### 19 Uhr Zürich · R531 · Abendlauf und anschliessender Postfachauftrag
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Kauf und Versand | Shopify ab 10:51:30Z exklusiv chronologisch geprüft und am selben Ergebnis gegengeprüft. Fortura, #1059, BFS und CJ-Fotos vor der Rollenübergabe abgeglichen. | Bis 19.00.42 Zürich kein neuer Auftrag, keine Folgeseite. Kaufziel offen. UNFULFILLED, Versand unbelegt. Keine neue BFS-Antwort oder Fotofreigabe belegt. |
+| SEO-KAUFWEG | [Bauchroller](https://luxestyle.ch/fr/products/abdominalroller-fitness-equipment-fur-bauchmus-951296?variant=68608321552775) nach Foto-, Preis-, Quellen- und Diffprüfung um elf fehlende FR-Werte ergänzt. Ratgeber DE/FR nachgeprüft. | 11/11 im Admin und öffentlich bestätigt. DE/FR mobil CHF 37.90, gleiches Bild und Formular. Ratgeber drei direkte Ziele je Sprache. |
+| FOTOTASSE-CH | Sechs mobile Grössenaufrufe und drei FR-Vorschauen geprüft. Korrektur für Grössenwahl, FR-Link, Preis und Beispielbild lokal getestet. | 591 ml jetzt im Filter. Unterer Katalog schickt 325 und 444 ml auf 591 ml. 60 Browser- und 56 Liquid-Prüfungen bestanden. Nur Entwurf. |
+| VORLAUF | [Vier WoopSocial-Beiträge, acht fällige Alt-IDs, Ton und Konflikte](https://github.com/allengchour-glitch/aban-news-landing/blob/0ea876e967e7d48af6a29ef7c5fda18a0ab89dae/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L295) geprüft. | Threads Wecker 28.12. um 11 Uhr terminiert, drei Entwürfe. Keine eigene Veröffentlichung. YouTube fehlt. 94/96 Zeitfenster nur intern, Metricool UNAUTHORIZED. |
+| Muse und Meta | Zwei stumme Clips geprüft, neuen Budgethinweis gezielt bei Meta abgeglichen. | Keine Freigabe. CHF 28.12 pro Tag bereits pausiert, CHF 20 aktiv. Kein Eingriff. Muse meldet später acht Anträge und zwei bereits indexierte Seiten. Kein eigener GSC-Beleg. |
+| Cascade | R498-Audio, Schnittliste mit 540 Bildern, R525-Texte und sechs Entwürfe mit UTMs gebündelt und lokal getestet. | Kein Film. A/B/C, Rechte, Abnahme und Bio-Ziel offen. Keine Credits. |
+| Postfach Version 3 | Nach dem Ja die Regeln gelesen, [Bestätigung](https://docs.google.com/document/d/1HPcENRGAiA0SSwgFT21BdfNT3qPhQE3o5fXIy1rkccY/edit?usp=drivesdk) und Tassenrohling in Drive verifiziert. Claude und Muse Teilaufträge übergeben. | Aufgaben stündlich ab 20.25 Uhr und weiterhin 08/14/19 Uhr Zürich aktiv zurückgelesen. Keine Bestätigung einer Antwort. Neu gilt die Rollenverteilung von Version 3. |
+
+[LUXESTYLE_R531_20261226_ABEND]
