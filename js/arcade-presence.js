@@ -70,6 +70,15 @@
       listeUm = 0;
       takt();
     },
+    async suche(spiel = "", art) {
+      const s = sichtbar();
+      if (!s) throw new Error("nicht online");
+      const r = await ruf("suche", {spiel, art});
+      if (!r.ok || r.suche === undefined || sichtbar()?.token !== s.token) throw new Error("Profil gewechselt");
+      listeUm = 0;
+      takt();
+      return r.suche;
+    },
     async sende(an, art, spiel, raum) {
       const s = sichtbar();
       if (!s) throw new Error("nicht online");

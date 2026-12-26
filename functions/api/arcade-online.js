@@ -10,7 +10,10 @@ const POST_FRIST = 180; // so lange wartet eine Einladung
 const ARTEN = ["einladung", "gruss", "ja", "nein", "gleich"];
 const SPIEL = /^[a-z]{2,16}$/;
 const RAUM = /^(?:[A-HJ-NP-Z]{4}|[A-HJ-NP-Z]{6}|[a-z0-9]{20})$/; // Raumcode oder Nummer eines Zweierteams
-const kosten = { list: 1, holen: 1, join: 3, leave: 3, post: 6 };
+// Eine zeitlich begrenzte Suche pro Online-Profil. Keine Raumcodes im öffentlichen Verzeichnis.
+const SPIELE = ["wacht","rallye","jump","tempel","rift","lebenspfad","flug","survivor","traumhaus","minis"];
+const STILE = ["locker","lernen","rekord"];
+const kosten = { suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
 const clients = new Map();
 let minute = 0;
 
@@ -111,7 +114,8 @@ export async function onRequest({ request, env }) {
   try { data = JSON.parse(new TextDecoder().decode(buf.subarray(0, length))); }
   catch { return reply({}, 400); }
   const { action, token, name, bild, spiel, an, art, raum } = data || {};
-  if (!Object.hasOwn(kosten, String(action)) ||
+  if (action === "suche" && !(spiel === "" || (SPIELE.includes(spiel) && STILE.includes(art)))) return reply({}, 400);
+  if (typeof action !== "string" || !Object.hasOwn(kosten, action) ||
       (!(action === "list" && token === undefined) &&
        (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)))) return reply({}, 400);
   if ((action === "join" || action === "post") && !nameOk(name)) return reply({}, 400);
@@ -136,6 +140,7 @@ export async function onRequest({ request, env }) {
     if (action === "list") return reply({
       players: (await anwesende(kv, lager)).map(p => ({
         id: p.id, name: p.name, bild: bildOk(p.bild), spiel: p.spiel || "", self: p.id === ich,
+        suche: p.suche?.bis > Date.now() ? p.suche : null,
       })),
     });
     if (action === "holen") return reply({ post: await kasten(kv, lager, ich) });
@@ -144,10 +149,23 @@ export async function onRequest({ request, env }) {
       await merke(lager, { id: ich, name: "", seen: Date.now(), kv: 1 });
       return reply({ ok: true });
     }
-    if (action === "join") {
+    if (action === "suche" || action === "join") {
+      const alt = (await lager.lies("neu"))?.[ich] ||
+        (await kv.getWithMetadata?.(DA + lang).catch(() => null))?.metadata;
+      if (action === "suche") {
+        if (!alt?.name) return reply({},409);
+        const suche = spiel ? {spiel, art, bis: Date.now() + 600000} : null;
+        const person = {name:alt.name, bild:alt.bild, spiel:alt.spiel, seen:Date.now(), suche};
+        // KV erlaubt nur einen Schreibzugriff pro Schlüssel und Sekunde.
+        const pause = 1100 - (Date.now() - (alt.kv || alt.seen));
+        if (pause > 0) await new Promise(r => setTimeout(r, Math.min(1100,pause)));
+        await kv.put(DA + lang,"1",{expirationTtl: KV_FRIST, metadata:person});
+        await merke(lager,{...person,id:ich,kv:Date.now()});
+        return reply({ok:true, suche});
+      }
       const person = { name: name.trim(), bild: bildOk(bild), spiel: spiel || "", seen: Date.now() };
-      const alt = (await lager.lies("neu"))?.[ich];
-      let stand = alt?.name === person.name ? alt.kv : 0;
+      if (alt?.suche?.bis > Date.now()) person.suche = alt.suche;
+      let stand = alt?.name === person.name && alt.bild === person.bild ? alt.kv : 0;
       if (!(stand > Date.now() - KV_TAKT * 1000)) {
         await kv.put(DA + lang, "1", { expirationTtl: KV_FRIST, metadata: person }).catch(() => {});
         stand = Date.now();

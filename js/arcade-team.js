@@ -467,7 +467,7 @@
         "",
         warte
           ? "Schick einen Link. Sobald ihr verbunden seid, startet " + warte + " bei euch beiden."
-          : "Schick einen Link. Danach seid ihr in jedem Spiel zusammen.",
+          : "Link teilen und gemeinsam das Spiel wechseln.",
       ],
       einladung: ["Warte auf deinen Partner", "Sobald der Link geöffnet ist, seid ihr verbunden."],
       suche: [team?.name ? "Suche " + n + " …" : "Verbinde …", ""],
