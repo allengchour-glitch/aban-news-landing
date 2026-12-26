@@ -233,3 +233,28 @@ Manueller Auftrag «andere Sachen» ab 16.24 Uhr Zürich. Shop 94368563585, luxe
 **SEO-30** · [Artikel 1002368401793](https://luxestyle.ch/blogs/ratgeber/geschenke-unter-30-franken-2026) hat weiterhin zwei direkte Produktziele. Eines liegt laut Artikel unter CHF 30. Rouge wird dort mit CHF 38.90 aufgeführt. Etui führt zur Kollektion. Vorschauen DE/FR enden bei «Verlegenheit» und «geschütz», Zusammenfassung behauptet «überall ausverkauft». DE/FR-Entwurf mit drei geprüften Varianten, kürzerem Einstieg, ohne pauschales Ladeversprechen, mit FR-Hilfe zu «Bild» und «Vorschau». Redaktion und Titelbild bleiben offen. Die geänderten FR-Produktseiten sind noindex. Keine Einreichung. Im nächsten regulären Lauf den offenen Redaktionseintrag übernehmen und nur nach Freigabe Artikel, Vorschau und Titelbild neu prüfen. Stand der Kaufwache und der übrigen Aufgaben aus R526, keine Wiederholung der Tagesabfragen.
 
 [LUXESTYLE_R527_20261226_MANUELL]
+
+## 26.12.2026 · R528 · Geschenkideen veröffentlicht und Tasseneditor übersetzt
+
+Manueller Inhaberauftrag nach R527. Shopify 94368563585, luxestyle.ch, CHF und Europe/Zurich vor den Eingriffen bestätigt. WoopSocial 210007068004843520 mit den fünf bekannten Konten verbunden. Keine Änderung an Social, Budget, Preisen oder Automationen.
+
+### SEO-30
+
+Artikel 1002368401793 im Ratgeber 119864721793 auf derselben Adresse live aktualisiert, bestehendes Veröffentlichungsdatum erhalten. [Deutsch](https://luxestyle.ch/blogs/ratgeber/geschenke-unter-30-franken-2026) und [Französisch](https://luxestyle.ch/fr/blogs/ratgeber/geschenke-unter-30-franken-2026) ab 17.21 Uhr Zürich. Titel, Zusammenfassung, Haupttext und beide SEO-Felder gepflegt. FR fünf aktuelle Übersetzungen. Die alte RFID-Abbildung durch das Shopfoto der schwarzen Variante mit brauner Lasche ersetzt. Unveränderte Auswahl aus R527. Die Anleitung zur Bildvorschau ist sprachunabhängig formuliert.
+
+- Vorher zwei direkte Produktziele, davon laut Artikel eines unter CHF 30. Neu drei von drei unter CHF 30 je Sprache. Entspricht Muse 25.12. §B5.
+- Etui 16778001187207 / 68480140771719 CHF 16.90, Ladegerät 15499490951553 / 56104938733953 CHF 18.90, Tasse 15422823465345 / 55777979629953 CHF 22.90. Beide Sprachfassungen, alle sechs Variantenziele, Produktfoto und Kaufknopf bzw. 325-ml-Editor mit #lspod-start geprüft. Kein Absenden.
+- Shopantwort und Browser 390 px geprüft. Korrekte kanonische Adressen, Titel, OG, strukturierte Zusammenfassungen, richtiges Titelbild. IndexNow für DE am 26.12. 17.25.31 Uhr Zürich einmal HTTP 200, vorheriger Eintrag 23.11. Keine Wiederholung. FR weiterhin noindex, follow. Keine Google-Anmeldung oder belegte Aufnahme. Muse 16.46 meldete für zehn andere Ziele keine Google-Einreichung. CH-Vergleich je URL 19.–25.12. und 27.12.–02.01. frühestens am 03.01.2027 bei vollständigen Daten.
+
+### Französischer Editor 15422823465345
+
+[Produkt mit Gestaltung](https://luxestyle.ch/fr/products/keramik-tasse-selbst-gestalten?variant=55777979629953#lspod-start) · FR-Produktanweisung bereits öffentlich korrigiert. Für die drei Grössen 325/444/591 ml ist die Übersetzung der Bedienung, Druckkontrolle und Fehlerhinweise mit zugehörigem Kaufhinweis in der Shopify-Version b570ebd00cfe418a282895afda397fc44a9a4603 gespeichert und noch nicht live. Theme «LuxeStyle – Hell mit Lampe 26.12.2026» 217034654087. Ausschliesslich assets/lspod-designer-v6-6.4.0-lx1.js und blocks/buy-buttons.liquid awaitingPublish. Keine offenen Bearbeitungen oder zurückgewiesenen Dateien. Keine Freigabe anderer Themes oder Apps. Vor Veröffentlichung ausdrückliches Ja zum benannten Theme erforderlich. Nicht mit FOTOTASSE-CH 15427282633089 verwechseln.
+
+- Ziele im Entwurf MD5 3646b7f1d4ff67c484048877b33d629e und 83e45ed3cff5825580ddbf8eb1b7da58. Bisher live d1c756e21b9f82291cfe2be3e65ec8a7 und cf8cc27aa8b649167aae673131e42f41. Bei Änderungen neu vergleichen. Keine pauschale Übernahme.
+- Shopify-Vorschau 390/1440 px sowie lokale FR-/DE-/EN- und Fremdproduktprobe. Druckmasse für 55777979629953 / 55777979662721 / 55777979695489 geprüft. Vergleich der Druckpixel bei 325 ml. Keine echte Bestellung. Nach bestätigter Veröffentlichung öffentliche Gegenprüfung je Grösse und Sprache.
+
+### Fortsetzung
+
+KAUFZIEL_20261226 offen. Shopify chronologisch ab createdAt > 26.12. 10:51:30Z bis 16:17:33Z ohne Bestellung und ohne Folgeseite. #1059 UNFULFILLED ohne Versandbeleg. Neue Fortura-Anmeldemeldung getrennt als Sicherheitshinweis gemeldet. Weder Kontakt noch Kontoänderung. Muse-Datei 1XdBu2oXMu6Qwt8CaGDdqjGaQ8EvhqvK2 berücksichtigt, keine neuen Originale oder Rechte für Cascade. Automationszeit 08/14/19 Uhr Zürich aktiv bestätigt. In WoopSocial 17.28 Uhr weiter Threads-Wecker am 28.12. um 11 Uhr NOT_STARTED und drei Entwürfe. Keine erneute Terminierung, keine Auslieferung aus einem Zeitplan ableiten.
+
+[LUXESTYLE_R528_20261226_MANUELL]
