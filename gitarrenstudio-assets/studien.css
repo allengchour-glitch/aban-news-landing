@@ -282,3 +282,62 @@ dialog#studien{width:min(1136px,96vw)}
  #sdCoachTitel{font-size:14px}
  #studien #sdTraining .sdZeile{gap:4px}
 }
+
+/* Ein Ton ohne Zeitdruck oder eine Aufgabe aus dem Tagesplan */
+#sdZusatz{order:-6;display:grid;grid-template-columns:1.1fr 1fr;gap:7px;margin-bottom:9px}
+#studien #sdZusatz button{display:flex;align-items:center;justify-content:center;gap:7px;color:#def4eb;background:#172a24;border:1px solid var(--sdRand);padding:6px}
+#sdZusatz svg{width:18px;height:18px;stroke:var(--sdMeer);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#sdTagZahl{color:var(--sdGruen);font-variant-numeric:tabular-nums}
+#studien #sdZusatz :is(.sdFertig,[aria-pressed=true]){background:#213e35;border-color:#7ab8a4}
+#studien.sdEinzelton :is(#sdLernweg,.sdSpiel,#sdStimmen,#sdBereich,.sdPaar,#sdBilanz,#sdHinweis,.sdTipps,#sdZiel,#sdQuelle){display:none}
+#sdTonLauf{order:-5;background:#1b312a;border-radius:17px;padding:14px;margin-bottom:10px}
+#studien .sdTonKopf{display:flex;align-items:center;gap:12px}
+#sdTonNote{color:var(--sdGruen);font:700 30px/1.15 Manrope,Arial,sans-serif;letter-spacing:-.05em}
+#sdTonLauf small,#sdTonZaehler{display:block;color:#bdd4ca;font-size:12px}
+#sdTonZaehler{margin-left:auto;font-variant-numeric:tabular-nums;text-align:right}
+#sdTonBalken{display:block;width:100%;height:5px;margin:10px 0;accent-color:var(--sdGruen);border-radius:5px;overflow:hidden;border:0;background:#0a1b16}
+#sdTonBalken::-webkit-progress-bar{background:#0a1b16}
+#sdTonBalken::-webkit-progress-value{background:var(--sdGruen)}
+#sdTonInfo{font-size:14px;min-height:2.9em;font-weight:660}
+#sdTonInfo[data-art=daneben]{color:#ffbf91}
+#sdTonInfo[data-art=gut]{color:var(--sdGruen)}
+#sdTonTasten{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#studien #sdTonTasten button{flex:1 0 auto;padding-inline:10px;background:#344f44}
+#studien #sdTonTasten :is(#sdTonMic,#sdTonFehler){background:var(--sdGruen);color:#172a20}
+#studien #sdTonTasten #sdTonMic[aria-pressed=true]{background:#ffcfaf;color:#381c0a}
+#studien.sdEinzelton #sdRaster button b.sdZielton{background:#132922;color:white;box-shadow:0 0 0 2px #132922;opacity:1;border-radius:5px}
+dialog#studien:has(#sdTag:not([hidden])){width:min(590px,97vw)}
+#sdTag .sdZeile{justify-content:space-between;color:var(--sdMeer);font-size:13px}
+#sdTag h3{font:600 clamp(25px,5.5vw,33px)/1.15 Georgia,serif;letter-spacing:-.035em;margin:20px 0 15px}
+#sdTagListe{display:grid;gap:9px}
+#studien #sdTagListe button{display:grid;align-items:center;grid-template-columns:38px 1fr auto;gap:13px;text-align:left;border-radius:17px;padding:14px;background:#1a2d27;font-size:16px;line-height:1.4}
+#sdTagListe button:after{content:'›';font-size:25px}
+#sdTagListe button span:first-child{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#0d1c16;font-weight:800}
+#sdTagListe button span{white-space:normal;overflow-wrap:anywhere}
+#sdTagListe small{display:block;color:var(--sdMeer);font-size:12px;font-weight:700;margin-bottom:4px}
+#studien #sdTagListe button[aria-current]{background:#c5f68c;color:#132e21}
+#sdTagListe button[aria-current] span:first-child{color:var(--sdGruen)}
+#sdTagListe button[aria-current] small{color:#33512c}
+#sdTagListe .sdFertig span:first-child{color:var(--sdGruen)}
+#sdTagHilfe{font-size:13px;color:#c0d2c8;margin:16px 0 20px}
+#sdWoche{margin-top:10px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#sdWoche div{padding:8px 1px 12px;background:#192b25;border-radius:10px;font-size:12px;text-align:center;font-weight:700}
+#sdWoche div[aria-current]{background:#29473c;color:var(--sdGruen)}
+#sdWoche :is(b,i){display:inline-block;border-radius:50%;background:#435c53;width:6px;height:6px;margin:0 1px}
+#sdWoche div::first-line{line-height:2}
+#sdWoche b{background:var(--sdGruen)}
+#sdWoche div span{display:block}
+@media(max-width:520px){
+ #studien #sdZusatz button{font-size:13px;min-height:40px;gap:6px}
+ #sdTonLauf{padding:11px}
+ #sdTonNote{font-size:25px}
+ #sdTonOrt{font-size:14px}
+ #sdTonZaehler{max-width:68px}
+ #studien #sdTonTasten button{font-size:13px}
+ #studien #sdTagListe button{padding:13px 10px;font-size:15px;gap:10px;grid-template-columns:32px 1fr auto}
+}
+@media(max-width:355px){
+ #sdZusatz svg{display:none}
+ #studien .sdTonKopf{gap:6px}
+ #sdTonOrt{font-size:12px}
+}
