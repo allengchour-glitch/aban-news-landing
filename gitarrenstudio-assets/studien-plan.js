@@ -102,7 +102,34 @@
       message:!messbar?'Zu wenige klare Anschläge. Spiele einzeln und nutze Kopfhörer.':
         genau+' von '+result.length+' in ±'+Math.round(exact*1000)+' ms. '+rat};
   }
-  const api=Object.freeze({klang,zahlen,zaehlzeit,ton,taktDaten,stimme,auswahl,ablauf,pruefung,bilanziere});
+  // Die gesamte Aufnahme muss messbar sein. Danach jeden Takt einzeln
+  // werten, auch wenn z. B. im Schlusstakt nur ein Einsatz vorgesehen ist.
+  // bars enthält die absoluten Taktindizes, Beatcheck zählt ab der Auswahl.
+  function taktBilanz(d,bars){
+    const messbar=bilanziere(d).messbar,step=15/d.bpm;
+    // Dieselbe nächste Rasterzelle wie die Plusmarke im Timing-Test.
+    const zusatz=d.extra.map(t=>Math.max(0,Math.min(bars.length*16-1,Math.round(t/step))));
+    let fokus=null,schwaechster=.9;
+    const takte=bars.map((bar,n)=>{
+      const hier=i=>Math.floor(i/16)===n;
+      const soll=d.result.filter(x=>hier(x.index)),plus=zusatz.filter(hier);
+      const gesamt=soll.length,extra=plus.length;
+      const genau=soll.filter(x=>Number.isFinite(x.delta)&&Math.abs(x.delta)<=d.exact).length;
+      const anteil=genau/(gesamt+extra||1);
+      // Den niedrigsten ungerundeten Anteil wählen, bei Gleichstand den
+      // früheren Takt. Erst Lücken, dann grösste Abweichung, dann Zusätze.
+      if(messbar&&anteil<schwaechster&&gesamt+extra){
+        schwaechster=anteil;
+        const fehler=soll.find(x=>x.delta===null)||soll.filter(x=>Math.abs(x.delta)>d.exact)
+          .sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0];
+        const grund=!fehler?'extra':fehler.delta===null?'fehlt':fehler.delta<0?'frueh':'spaet';
+        fokus={bar,i:(fehler?.index??plus[0])%16,grund,delta:fehler?.delta??null};
+      }
+      return {bar,prozent:Math.round(100*anteil),sitzt:messbar&&anteil>=.9,gesamt,genau,extra};
+    });
+    return {takte,fokus,sitzt:takte.length>0&&takte.every(t=>t.sitzt)};
+  }
+  const api=Object.freeze({klang,zahlen,zaehlzeit,ton,taktDaten,stimme,auswahl,ablauf,pruefung,bilanziere,taktBilanz});
   g.StudienPlan=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(globalThis);

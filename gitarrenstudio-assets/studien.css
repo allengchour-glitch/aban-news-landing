@@ -224,3 +224,61 @@ dialog#studien{width:min(1136px,96vw)}
  #studien.sdMitLied #sdBereich{margin-bottom:7px}
  #studien.sdMitLied #sdStand{font-size:11px}
 }
+
+/* Eine Übestelle von Daniels Vorspiel bis zur eigenen Antwort. */
+#studien .sdNoten{display:flex;flex-direction:column}
+#sdLernweg{order:-1;margin:0 0 10px}
+#studien.sdMitLied #sdLernweg{order:-3}
+#sdEinstieg,#sdAktionen,#sdLeiter,#sdUrteil,#sdSchritteTempo{display:flex;align-items:center;gap:7px}
+#studien #sdMitDaniel,#studien #sdHeute{background:#193a35;color:#bdf5e6;border:1px solid #346258;min-height:42px}
+#studien #sdMitDaniel{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:1;font-weight:800}
+#sdMitDaniel svg{fill:none;stroke:#a9f4dd;stroke-width:3;stroke-linecap:round;width:21px;height:21px}
+#sdEmpfehlung{margin-left:auto;font-size:12px;color:#b1d0c8}
+#sdMitDaniel span:last-child{font-size:22px;line-height:1}
+#studien #sdHeute{color:#ffda9e;background:#382f22;border-color:#685238}
+#sdFaellig{display:grid;gap:5px;margin-top:6px}
+#studien #sdFaellig button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;align-items:center;background:#21352e;text-align:left}
+#sdFaellig span{color:var(--sdMeer);font-size:12px}
+#studien.sdGefuehrt :is(#sdEinstieg,#sdFaellig,#sdBereich,#sdStimmen,.sdSpiel,.sdPaar,#sdHinweis){display:none}
+#studien.sdGefuehrt #sdLernweg{order:-4}
+#sdTraining{padding:9px 14px 12px;background:linear-gradient(125deg,#1d3b35,#152922);border:1px solid #396256;border-radius:16px}
+#sdCoachTitel{font-size:16px;color:#f0fcf6}
+#studien #sdTrainingZu{background:transparent;min-height:34px;width:34px;font-size:25px;line-height:1;padding:0;color:#d7e9e5}
+#sdAuftrag{color:#bce8dd;font-size:13px;line-height:1.35;margin:0 0 10px}
+#sdStelle{display:grid;grid-template-columns:1fr 1fr 1.43fr;gap:8px}
+#sdStelle label{display:grid;gap:3px;font-size:12px;line-height:1.4;color:#cce5de;font-weight:710}
+#studien #sdStelle select{background:#0c201d;color:#f0fcf7;border:1px solid #38564f;padding:4px 7px;min-height:39px;width:100%;font-weight:760}
+#sdLeiter{justify-content:space-between;flex-wrap:wrap;margin:3px 0 5px;gap:3px}
+#sdLeiter label{color:#e5f8ee;display:flex;align-items:center;gap:6px;min-height:36px;font-size:13px;cursor:pointer;font-weight:700}
+#sdAuto{width:17px;height:17px;margin:0;accent-color:var(--sdGruen)}
+#sdStufen{color:var(--sdMeer);font-weight:720;font-size:12px;font-variant-numeric:tabular-nums}
+#sdSchritteTempo,#sdUrteil{margin:9px 0}
+#sdSchritteTempo span{flex:1;text-align:center;border-radius:7px;color:#a4c5bc;background:#0f251f;padding:6px 0;font-size:14px;font-weight:800}
+#sdSchritteTempo .sdJetzt{background:var(--sdMeer);color:#103930}
+#sdAktionen button,#sdUrteil button{flex:1;padding:6px 5px}
+#studien #sdTrainStart,#studien #sdSicher{background:var(--sdGruen);color:#172415;font-weight:820}
+#studien #sdTrainStart{font-size:16px}
+#studien #sdAnlauf,#studien #sdNochmal,#studien #sdTraining:has(#sdUrteil:not([hidden])) #sdTrainStart{background:#2c4941;color:#edf8f3;font-size:14px}
+#sdEigen{display:block;margin-top:7px;font-size:12px;color:#b1d0c3}
+#studien #sdRaster:not(.sdBlind) button.sdUeben{box-shadow:inset 0 0 0 2px #b94d24;border-radius:5px;background:#ffd6a6}
+#sdRaster:not(.sdBlind) .sdUeben b{background:#ffd6a6}
+@media(max-width:520px){
+ #sdTraining{padding:6px 10px 10px}
+ #sdStelle{gap:5px}
+ #sdCoachTitel{font-size:15px}
+ #sdAuftrag{margin-bottom:7px}
+ #sdEigen{font-size:11px}
+ #studien #sdMitDaniel{padding-inline:8px;gap:5px}
+ #studien #sdMitDaniel,#studien #sdHeute{font-size:13px}
+ #studien #sdLeiter label{font-size:12px}
+ #studien #sdNochmal,#studien #sdSicher{font-size:13px}
+}
+#sdFaellig{max-height:208px;overflow-y:auto;scrollbar-width:thin}
+#studien #sdOhr{margin-left:auto;min-height:34px;flex:none;font-size:12px;padding:3px 10px;color:#d5f4e7;background:#112921;border:1px solid #527465;border-radius:17px}
+#studien #sdOhr[aria-pressed=true]{background:var(--sdMeer);color:#10342e}
+#studien.sdNurOhr :is(#sdGriff,#sdDanach){visibility:hidden}
+#studien #sdTrainingZu{flex:none}
+@media(max-width:355px){
+ #sdCoachTitel{font-size:14px}
+ #studien #sdTraining .sdZeile{gap:4px}
+}
