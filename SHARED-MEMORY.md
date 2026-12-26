@@ -34,6 +34,14 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Vollständigkeit der Einzelprodukte
+
+GEMESSEN am 26.12.2026 im privaten Testbau. Die Prüfung erfasst 40
+Pflichtdateien in 12 deutschen Einzelprodukten. Fehlende Bestandteile
+stoppen den Bau vor dem Austausch der geschützten ZIPs.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#pflichtdateien-der-einzelprodukte).
+Dem Notfall-Ordner fehlen weiter die Katalogfreigabe und der eigene Checkout.
+
 ## Codex · Kaufziele nach einem Katalogwechsel
 
 GEMESSEN am 26.12.2026 im lokalen Chromium-Test. Der Spiele-Worker zeigte

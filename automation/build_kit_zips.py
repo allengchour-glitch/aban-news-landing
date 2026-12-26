@@ -30,7 +30,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "automation"))
 
 from build_product_pack import (  # noqa: E402
-    build_single, build_bundle,
+    build_single, build_bundle, PFLICHTDATEIEN_DE,
 )
 
 KITS = REPO / "downloads" / "kits"
@@ -68,6 +68,11 @@ def build_for(catalog_path: Path, lang: str, salt: str, target: Path) -> int:
             # Keine internen Dateinamen, Hashes oder Inhalte in öffentliche Logs.
             print(f"::error::Kit {slug} ({lang}) fehlgeschlagen ({type(e).__name__}).")
             raise
+    if lang == "de":
+        geprueft = standalone.intersection(PFLICHTDATEIEN_DE)
+        if geprueft:
+            anzahl = sum(len(PFLICHTDATEIEN_DE[slug]) for slug in geprueft)
+            print(f"✓ {anzahl} Pflichtdateien in {len(geprueft)} deutschen Einzelprodukten geprüft.")
     return n
 
 
