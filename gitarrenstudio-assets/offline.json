@@ -1,12 +1,12 @@
 {
-  "version": "aac44a8cf52ddd49c43e",
-  "bytes": 169445735,
-  "count": 322,
+  "version": "9a86bae96e7b6daaf5d8",
+  "bytes": 169479401,
+  "count": 324,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 52802,
-      "sha256": "004c9778103d33cbb76d696b5d63bcefeb677cbe430285d293e96957a54ac9e2"
+      "bytes": 52938,
+      "sha256": "9a11e9a7696f9995a3ae2f5a751da800d3386aab0873cd6bb7b4e9f072f9d9a2"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -1590,8 +1590,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/live-gespraech.js",
-      "bytes": 10960,
-      "sha256": "e729cc30b863b446149be98cf2b061bce9f3e4e12f6d14ed637fa030470845b3"
+      "bytes": 12177,
+      "sha256": "b4289fc7975ded59a46d5832c2264e2e888772819d77e87ef469d07df9f4f493"
     },
     {
       "url": "/gitarrenstudio-assets/live-gespraech.css",
@@ -1605,13 +1605,23 @@
     },
     {
       "url": "/gitarrenstudio-assets/premium.js",
-      "bytes": 24731,
-      "sha256": "d4e733400cb2242ad10c342e7d9ea5aa79a3c86e25c6867f3a384a4be85aa540"
+      "bytes": 25520,
+      "sha256": "30ddc5d23b6a69a439b11ce61f26f5bcf678c78d31598e612b2138d56f919b32"
     },
     {
       "url": "/gitarrenstudio-assets/premium.css",
       "bytes": 3004,
       "sha256": "1abd8e252fc84d6815a4ce5ab70b51510da6c27199aa78f5a2a80f852aeec82a"
+    },
+    {
+      "url": "/gitarrenstudio-assets/erklaerung.js",
+      "bytes": 30131,
+      "sha256": "dc5e9089158e62a80ee7ff3d648043519ffb85aa62aa617984f3934d7a4488af"
+    },
+    {
+      "url": "/gitarrenstudio-assets/erklaerung.css",
+      "bytes": 1393,
+      "sha256": "d7b47f0fdde6d07bda8ba5bb1d4a41b47b0140a588f60582161b33f3d0f7ac6c"
     }
   ]
 }
