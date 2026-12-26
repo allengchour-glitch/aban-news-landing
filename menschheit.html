@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="aban-nav" content="off">
+<meta name="theme-color" content="#102f2b">
+<title>Menschheit · Dein Aufbauspiel auf aban Arcade</title>
+<meta name="description" content="Führe deine Siedlung durch zehn Epochen. Spiele als Gast oder nimm deine Welt mit einem privaten Spielercode auf andere Geräte mit.">
+<link rel="canonical" href="https://abannews.com/menschheit">
+<meta property="og:title" content="Menschheit · Vom ersten Feuer zur Metropole">
+<meta property="og:image" content="https://abannews.com/assets/menschheit/v1/feuerhain.webp">
+<meta property="og:url" content="https://abannews.com/menschheit">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/menschheit/v1/feuerhain.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/assets/menschheit/v1/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link id="startstil" rel="stylesheet" href="/assets/menschheit/v1/start.css">
+<script type="module" src="/assets/menschheit/v1/start.js"></script>
+</head>
+<body>
+<div id="eingang">
+<header>
+ <a class="glas marke" href="/spiele.html"><i data-icon="links"></i>aban Arcade</a>
+ <button type="button" class="glas" id="konto"><i data-icon="person"></i><span>Anmelden</span></button>
+</header>
+<main>
+ <div class="zeichen" aria-hidden="true"><span></span><i data-icon="sonne"></i><span></span></div>
+ <h1>Menschheit</h1>
+ <p class="motiv">Vom ersten Feuer bis zur Metropole</p>
+ <nav aria-label="Hauptmenü">
+  <button type="button" id="weiter" class="gold" hidden><i data-icon="play"></i><span>Weiterspielen<small></small></span><i data-icon="rechts"></i></button>
+  <button type="button" id="neu" class="gold"><i data-icon="welt"></i>Neue Welt<i data-icon="rechts"></i></button>
+  <button type="button" id="staende"><i data-icon="ordner"></i>Spielstände<span class="anzahl" hidden></span><i data-icon="rechts"></i></button>
+  <button type="button" id="hilfe"><i data-icon="buch"></i>Spielhilfe<i data-icon="rechts"></i></button>
+ </nav>
+ <p id="status" role="status">Spielstände werden geladen …</p>
+ <noscript>Aktiviere JavaScript, um Menschheit zu spielen.</noscript>
+</main>
+<footer><a href="/impressum.html">Impressum</a><span>·</span><a href="/datenschutz.html">Datenschutz</a><button type="button" id="ton"><i data-icon="stumm"></i>Musik an</button></footer>
+<dialog aria-labelledby="dialogtitel" id="fenster"><div class="leiste"><h2 id="dialogtitel"></h2><button type="button" id="zu" aria-label="Schliessen"><i data-icon="ende"></i></button></div><div id="formen"></div><p role="alert" id="fehler" hidden></p></dialog>
+<section id="laden" hidden aria-live="polite"><i data-icon="sonne"></i><h2>Deine Welt erwacht</h2><p>Das Spiel wird geladen …</p><div class="spur"></div><button type="button" hidden>Zurück zum Hauptmenü</button></section>
+</div>
+</body></html>

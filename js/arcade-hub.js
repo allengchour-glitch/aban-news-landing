@@ -139,7 +139,8 @@
     rallye:"kart racing auto rennen coast rush", jump:"jump and run platformer hüpfen",
     wacht:"tower defense strategie", tempel:"puzzle rätsel plattform", rift:"kampf fighting",
     lebenspfad:"brettspiel würfel", minis:"minispiele duell", flug:"neon flug fliegen shooter",
-    survivor:"action survival shooter", traumhaus:"bauen simulation"
+    survivor:"action survival shooter", traumhaus:"bauen simulation",
+    "/menschheit.html":"aufbau stadtbau strategie simulation geschichte steinzeit mittelalter gegenwart"
   };
   const karten = [...document.querySelectorAll(".spiel")].map(k => {
     const id = k.dataset.spiel || k.querySelector(".bild").pathname;
