@@ -4,7 +4,7 @@
 (function (root) {
   "use strict";
   var R = root.WachtKern, L = root.WachtEinsaetze, DT = R.DT, M = Math, MAX = 4, FARBE = ["#ffd84a", "#4fd8ff", "#a2ee4a", "#ff8fd0"], TL = R.TURMLISTE, GL = Object.keys(R.GEGNER);
-  var HOST = /^(da|schildab|tot|cheftot|nesttot|saeule|bauautsch|bauweg|verloren|gewonnen|zelleda|gebaut|ausgebaut|verkauft|arm|welle|frueh|welleweg|zelle|abgabe|brut|kernpuls|rang|matt|krach|grab|auftauch|speit|ruft|holtaus|schildhoch|phase|wirft|heil)$/, EIGEN = /^(schuss|rolle|kraft|autsch|um|auf|karte|gruss)$/;
+  var HOST = /^(da|schildab|tot|team|wunschok|cheftot|nesttot|saeule|bauautsch|bauweg|verloren|gewonnen|zelleda|gebaut|ausgebaut|verkauft|arm|welle|frueh|welleweg|zelle|abgabe|brut|kernpuls|rang|matt|krach|grab|auftauch|speit|ruft|holtaus|schildhoch|phase|wirft|heil)$/, EIGEN = /^(schuss|rolle|kraft|autsch|um|auf|karte|gruss|ping|wunsch)$/; /* v2: ping|wunsch laufen wie gruss von Gast zu Gastgeber und weiter */
   function klemm(x, a, b) { return x < a ? a : x > b ? b : x; } function zahl(x) { return typeof x === "number" && isFinite(x); } function ganz(x, a, b) { return zahl(x) && x === M.floor(x) && x >= a && x <= b; } function r1(x) { return M.round(x * 10) / 10; } function r2(x) { return M.round(x * 100) / 100; } function winkel(w) { while (w > M.PI) w -= 2 * M.PI; while (w < -M.PI) w += 2 * M.PI; return w; }
   function text(x, v) { return typeof x === "string" && x.trim() ? x.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 14) : v; }
   function kennung() { var k = ""; try { k = root.sessionStorage.getItem("nw_wer") || ""; } catch (e) {} if (!k) { k = M.random().toString(36).slice(2, 10) + Date.now().toString(36); try { root.sessionStorage.setItem("nw_wer", k); } catch (e) {} } return k; }
@@ -167,6 +167,8 @@
         if (!h.fern) return; switch (e.a) {
           case "schuss": if (zahl(e.w)) { h.h = e.w; R.schuss(z, h, e.w); } return; case "rolle": h.rx = M.cos(e.w); h.ry = M.sin(e.w); h.roll = 0.24; break; case "kraft": h.x = +e.x || h.x; h.y = +e.y || h.y; R.kraftZone(z, h, { x: 0, y: 0 }); if (e.art === 3 && zahl(e.sx) && zahl(e.sy)) { h.sx = klemm(e.sx, -12, 12); h.sy = klemm(e.sy, -12, 12); } return;
           case "karte": if (!R.KARTEN[e.k]) return; h.k[e.k] = M.min(R.KARTEN[e.k][0], h.k[e.k] + 1); if (e.k === "kern" && !gast) R.schild(z, 60); break; case "um": h.hp = 0; h.zahl.um++; if (rl.pk[e.i]) rl.pk[e.i][7] = 0; if (h.zelle && !gast) { h.zelle = 0; z.zellen.forEach(function (c) { if (c.wer === h.i) c.wer = -1; }); } break; case "auf": h.hp = h.max * 0.6; if (rl.pk[e.i]) rl.pk[e.i][7] = h.hp; paar(z, h, 2.8); break; case "gruss": zeigGruss(z, e.i, e.p); break;
+          case "ping": if (zahl(e.x) && zahl(e.y)) { z.pings = z.pings || []; z.pings.push({ i: e.i, x: Math.max(1, Math.min(z.K.w - 1, e.x)), y: Math.max(1, Math.min(z.K.t - 1, e.y)), art: e.art === "gefahr" ? "gefahr" : "hier", t: z.t }); } break; /* v2: Marke des anderen übernehmen, Anzeige läuft über aus */
+          case "wunsch": if (ganz(e.platz, 0, z.tuerme.length - 1) && R.TUERME[e.art]) R.wunsch(z, e.i, e.platz, e.art, 1); break; /* v2: Bau-Wunsch des anderen still übernehmen */
         } aus.push(e); return;
       }
       if (!gast || rl.solo || !HOST.test(e.a) && e.a !== "knall") return;
@@ -197,7 +199,7 @@
 
   /* ---------- Blätter: Raum, Einsatzwahl, Ergebnis ---------- */
   function blaetter(N, X) {
-    var m = N.menue, d = document, E = m.E, knopf = m.knopf, esc = m.esc, STUFEN = ["Leicht", "Normal", "Schwer"];
+    var m = N.menue, d = document, E = m.E, knopf = m.knopf, esc = m.esc, STUFEN = ["Leicht", "Normal", "Schwer", "Alptraum"]; /* v2 */
     function name(l) { return (l.nr ? l.id + " " : "") + l.name; }
     function link() { var z = X.zustand().s; return root.location.origin + root.location.pathname + "?raum=" + X.code + (z && z._broker !== undefined && z._broker !== null ? "&server=" + z._broker : ""); }
     m.blatt("raum", function (e, q) {
