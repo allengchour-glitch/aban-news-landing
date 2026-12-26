@@ -6,11 +6,15 @@
 <title>KI-Automation für Schweizer KMU — Chatbots, Termine &amp; Prozesse</title>
 <meta name="description" content="Wir automatisieren wiederkehrende Aufgaben für Schweizer KMU: 24/7-Kundensupport per KI-Chatbot, Terminbuchung, Lead-Erfassung und Backoffice. Weniger Aufwand, schnellere Antworten, mehr Anfragen — fair und transparent.">
 <meta name="robots" content="index,follow">
+<!-- v3: eigene Kopfzeile statt injizierter globaler Nav (Opt-out wie auf der Startseite;
+     inject-engine.mjs und site-nav.js respektieren dieses Meta). Andere Seiten unveraendert. -->
+<meta name="aban-nav" content="off">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://abannews.com/ki-automation.html">
 <meta property="og:title" content="KI-Automation für Schweizer KMU — weniger Handarbeit, mehr Anfragen">
 <meta property="og:description" content="KI-Chatbots, Termin- &amp; Lead-Automation und Prozess-Automatisierung für Schweizer Betriebe. Transparent, DSGVO-bewusst, ohne Schnickschnack.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://abannews.com/ki-automation.html">
 <meta property="og:image" content="https://abannews.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -104,18 +108,49 @@ footer a{color:#fcd34d}
 #abot .inp input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:9px 11px;font-size:.9rem;font-family:inherit}
 #abot .inp button{background:var(--amber-dk);color:#fff;border:none;border-radius:14px;padding:0 15px;font-weight:800;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){#abot.open{animation:abrise .25s ease both}}
+
+/* ===== v3 (2026-12-26): Premium-Kopfzeile, Bewegung, weiche FAQ, Wert-Box ===== */
+.top{background:#131c26;border-bottom:1px solid #131c26}
+.top .brand{color:#fff;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+.top .brand::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 5px rgba(217,119,6,.25)}
+.top .lnk a{color:#c3cedb;border-color:#334155;min-height:44px;display:inline-flex;align-items:center;padding:6px 13px}
+.top .lnk a:hover{color:#fff;border-color:var(--amber)}
+.top .lnk a.cta2{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:800}
+.top .lnk a.cta2:hover{background:var(--amber-dk)}
+.hero .net .drift{animation:netdrift 26s ease-in-out infinite alternate}
+.hero .net .ndot{animation:npulse 3.6s ease-in-out infinite}
+.hero .net .ndot.d2{animation-delay:1.2s}.hero .net .ndot.d3{animation-delay:2.1s}
+@keyframes netdrift{from{transform:translate(0,0)}to{transform:translate(-16px,8px)}}
+@keyframes npulse{0%,100%{opacity:.4}50%{opacity:1}}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;animation:abrise .6s ease .32s both}
+.hero .chips span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 13px;font-size:.82rem;color:#e8e6e1;font-weight:600}
+.jsrv .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.jsrv .rv.in{opacity:1;transform:none}
+details p{animation:faqin .3s ease}
+@keyframes faqin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.wert{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:16px 18px;margin-top:16px;font-size:.95rem;color:var(--ink2)}
+.wert b{color:var(--ink)}
+summary{min-height:44px;display:flex;align-items:center}
+#abot-launch{min-height:44px}
+@media (prefers-reduced-motion:reduce){
+  .hero .net .drift,.hero .net .ndot{animation:none}
+  .hero .chips{animation:none}
+  .jsrv .rv{opacity:1;transform:none;transition:none}
+  details p{animation:none}
+}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <a class="brand" href="/">aban</a>
-  <span class="lnk"><a href="/marktplatz.html">Marktplatz</a><a href="/suchmaschine.html">Suche</a><a href="/kontakt.html">Kontakt</a></span>
+  <span class="lnk"><a href="/">Start</a><a href="#preise">Preise</a><a href="#faq">FAQ</a><a href="/kontakt.html">Kontakt</a><a class="cta2" href="#anfrage">Erstgespräch</a></span>
 </div></div>
 
-<div class="hero"><svg class="net" viewBox="0 0 480 220" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><g stroke="#fbbf24" stroke-width="1.2" fill="none"><path d="M60 40 140 90 110 165 240 60 320 130 410 45 380 185 320 130"/><path d="M140 90 240 60M140 90 110 165M320 130 410 45"/></g><g fill="#fde68a"><circle cx="60" cy="40" r="4"/><circle cx="140" cy="90" r="5"/><circle cx="110" cy="165" r="4"/><circle cx="240" cy="60" r="5"/><circle cx="320" cy="130" r="6"/><circle cx="410" cy="45" r="4"/><circle cx="380" cy="185" r="4"/></g></svg><div class="wrap">
+<div class="hero"><svg class="net" viewBox="0 0 480 220" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><g class="drift"><g stroke="#fbbf24" stroke-width="1.2" fill="none"><path d="M60 40 140 90 110 165 240 60 320 130 410 45 380 185 320 130"/><path d="M140 90 240 60M140 90 110 165M320 130 410 45"/></g><g fill="#fde68a"><circle class="ndot" cx="60" cy="40" r="4"/><circle class="ndot d2" cx="140" cy="90" r="5"/><circle cx="110" cy="165" r="4"/><circle class="ndot d3" cx="240" cy="60" r="5"/><circle class="ndot" cx="320" cy="130" r="6"/><circle cx="410" cy="45" r="4"/><circle cx="380" cy="185" r="4"/></g></g></svg><div class="wrap">
   <h1>KI-Automation für Schweizer KMU</h1>
-  <p>Wiederkehrende Aufgaben kosten Zeit und Nerven. Wir bauen dir KI-gestützte Helfer, die rund um die Uhr Anfragen beantworten, Termine annehmen und Leads erfassen — damit du dich aufs Geschäft konzentrierst statt aufs Abarbeiten.</p>
+  <p>Gleiche Fragen jeden Tag, Termine per Telefon-Pingpong, Anfragen, die liegen bleiben? Wir bauen dir KI-Helfer, die Anfragen rund um die Uhr beantworten, Termine vergeben und Leads einsammeln — du konzentrierst dich aufs Geschäft, wir kümmern uns um Technik und Betrieb.</p>
   <a class="cta" href="#anfrage">Kostenloses Erstgespräch →</a>
+  <div class="chips"><span>🇨🇭 Für Schweizer Betriebe</span><span>💰 Preise offen auf dieser Seite</span><span>🤝 Erstgespräch kostenlos &amp; unverbindlich</span></div>
   <div class="sub">Unverbindlich · auf Schweizer Betriebe zugeschnitten · DSGVO-bewusst · <a href="/ki-automation-checkliste.html" style="color:#cfe0ff;font-weight:700">Gratis-Checkliste: Was lohnt sich? →</a> · <a href="/ki-automation-rechner.html" style="color:#cfe0ff;font-weight:700">Spar-Rechner →</a></div>
 </div></div>
 
@@ -140,6 +175,7 @@ footer a{color:#fcd34d}
     <div class="step"><h3>Aufbau</h3><p>Wir bauen die Automation, testen sie mit echten Beispielen aus deinem Betrieb und stimmen den Ton auf dich ab.</p></div>
     <div class="step"><h3>Start &amp; Betreuung</h3><p>Die Automation geht live. Wir überwachen, verbessern laufend und passen an, wenn sich etwas ändert.</p></div>
   </div>
+  <p class="muted-note" style="margin-top:14px">Dein Aufwand bleibt klein: ein Erstgespräch und Beispiele deiner häufigsten Anfragen. Aufbau, Tests und die kurze Einweisung übernehmen wir.</p>
 </div></section>
 
 <section style="background:var(--cream)"><div class="wrap">
@@ -183,6 +219,7 @@ footer a{color:#fcd34d}
       <a class="pick" href="#anfrage">Gespräch buchen</a>
     </div>
   </div>
+  <div class="wert"><b>Ein Rechenbeispiel — kein Versprechen:</b> Beantwortet der Bot pro Woche nur 5 Anfragen à 6 Minuten selbst, spart das rund 2 Stunden im Monat. Die Betreuung des Starter-Pakets kostet ab CHF 149 im Monat. Ob sich das bei dir rechnet, rechnen wir im kostenlosen Erstgespräch mit deinen echten Zahlen durch — ehrlich, auch wenn die Antwort Nein lautet.</div>
   <p class="muted-note">Hinweis: Richtpreise zur Orientierung. Verbindliche Offerte nach dem kostenlosen Erstgespräch.</p>
 </div></section>
 
@@ -246,25 +283,23 @@ footer a{color:#fcd34d}
   <p class="muted-note">📩 Lieber direkt? Schreib uns an <a href="mailto:hallo@abannews.com">hallo@abannews.com</a>.</p>
 </div></section>
 
-<section style="background:var(--cream)"><div class="wrap">
+<section style="background:var(--cream)" id="faq"><div class="wrap">
   <h2>Häufige Fragen</h2>
   <details><summary>Brauche ich technisches Wissen?</summary><p>Nein. Du sagst uns, was nervt — wir kümmern uns um Aufbau, Anbindung und Betrieb. Du bekommst eine fertige Lösung und eine kurze Einweisung.</p></details>
   <details><summary>Wie lange dauert die Umsetzung?</summary><p>Ein einfacher FAQ-Chatbot ist oft in wenigen Tagen startklar. Grössere Automationen (Termine, Leads, Prozesse) dauern je nach Umfang ein bis mehrere Wochen.</p></details>
-  <details><summary>Was kostet es wirklich?</summary><p>Die Richtpreise oben dienen der Orientierung. Den verbindlichen Preis nennen wir nach dem kostenlosen Erstgespräch — abhängig von Umfang und angebundenen Tools. Keine versteckten Kosten.</p></details>
+  <details><summary>Was kostet es wirklich?</summary><p>Die Richtpreise oben dienen der Orientierung: Starter ab CHF 900 einmalig plus ab CHF 149 pro Monat Betreuung, Wachstum ab CHF 2’900 plus ab CHF 390 pro Monat. Den verbindlichen Preis nennen wir nach dem kostenlosen Erstgespräch — abhängig von Umfang und angebundenen Tools. Keine versteckten Kosten.</p></details>
   <details><summary>Wie steht es um den Datenschutz?</summary><p>Wir arbeiten datenschutzbewusst und besprechen mit dir, welche Daten verarbeitet werden. Sensible Abläufe richten wir so ein, dass nur das Nötige genutzt wird.</p></details>
   <details><summary>Ersetzt die KI meine Mitarbeitenden?</summary><p>Nein — sie nimmt ihnen die stupide Wiederholungsarbeit ab. Routinefragen und Standardabläufe laufen automatisch, dein Team kümmert sich um das, was wirklich Menschen braucht.</p></details>
+  <details><summary>Was passiert, wenn der Bot eine Frage nicht beantworten kann?</summary><p>Dann rät er nicht herum: Er leitet die Anfrage sauber an dich weiter — so ist der Support-Bot von Anfang an angelegt. Was er nicht weiss, landet bei dir, statt falsch beantwortet zu werden.</p></details>
+  <details><summary>Läuft der Bot auf meiner bestehenden Website?</summary><p>Ja. Der Chatbot wird auf deiner bestehenden Website eingebaut — du brauchst keine neue Website und kein Technik-Wissen. Einbau und Anbindung übernehmen wir.</p></details>
+  <details><summary>Was muss ich für den Start bereitstellen?</summary><p>Wenig: ein kostenloses Erstgespräch und Beispiele deiner häufigsten Anfragen (z. B. Öffnungszeiten, Preise, Ablauf). Aufbau, Anbindung, Tests und die kurze Einweisung übernehmen wir.</p></details>
+  <details><summary>Bin ich an einen Vertrag gebunden?</summary><p>Nein — kein Knebelvertrag. Du startest mit einem klar umrissenen Paket zu offen gelegten Richtpreisen und behältst die Kontrolle über deine Daten und Tools. Die genauen Konditionen der laufenden Betreuung legen wir vor dem Start schriftlich fest — du entscheidest erst dann.</p></details>
 </div></section>
 
 <footer><div class="wrap">aban news · KI-Automation für Schweizer KMU · <a href="mailto:hallo@abannews.com">hallo@abannews.com</a> · <a href="/marktplatz.html">Marktplatz</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></div></footer>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Brauche ich technisches Wissen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Du sagst uns, was nervt — wir kümmern uns um Aufbau, Anbindung und Betrieb. Du bekommst eine fertige Lösung und eine kurze Einweisung."}},
-{"@type":"Question","name":"Wie lange dauert die Umsetzung?","acceptedAnswer":{"@type":"Answer","text":"Ein einfacher FAQ-Chatbot ist oft in wenigen Tagen startklar. Grössere Automationen (Termine, Leads, Prozesse) dauern je nach Umfang ein bis mehrere Wochen."}},
-{"@type":"Question","name":"Was kostet es wirklich?","acceptedAnswer":{"@type":"Answer","text":"Die Richtpreise dienen der Orientierung. Den verbindlichen Preis nennen wir nach dem kostenlosen Erstgespräch — abhängig von Umfang und angebundenen Tools. Keine versteckten Kosten."}},
-{"@type":"Question","name":"Wie steht es um den Datenschutz?","acceptedAnswer":{"@type":"Answer","text":"Wir arbeiten datenschutzbewusst und besprechen mit dir, welche Daten verarbeitet werden. Sensible Abläufe richten wir so ein, dass nur das Nötige genutzt wird."}},
-{"@type":"Question","name":"Ersetzt die KI meine Mitarbeitenden?","acceptedAnswer":{"@type":"Answer","text":"Nein — sie nimmt ihnen die Wiederholungsarbeit ab. Routinefragen und Standardabläufe laufen automatisch, das Team kümmert sich um das, was wirklich Menschen braucht."}}
-]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Brauche ich technisches Wissen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Du sagst uns, was nervt — wir kümmern uns um Aufbau, Anbindung und Betrieb. Du bekommst eine fertige Lösung und eine kurze Einweisung."}},{"@type":"Question","name":"Wie lange dauert die Umsetzung?","acceptedAnswer":{"@type":"Answer","text":"Ein einfacher FAQ-Chatbot ist oft in wenigen Tagen startklar. Grössere Automationen (Termine, Leads, Prozesse) dauern je nach Umfang ein bis mehrere Wochen."}},{"@type":"Question","name":"Was kostet es wirklich?","acceptedAnswer":{"@type":"Answer","text":"Die Richtpreise oben dienen der Orientierung: Starter ab CHF 900 einmalig plus ab CHF 149 pro Monat Betreuung, Wachstum ab CHF 2’900 plus ab CHF 390 pro Monat. Den verbindlichen Preis nennen wir nach dem kostenlosen Erstgespräch — abhängig von Umfang und angebundenen Tools. Keine versteckten Kosten."}},{"@type":"Question","name":"Wie steht es um den Datenschutz?","acceptedAnswer":{"@type":"Answer","text":"Wir arbeiten datenschutzbewusst und besprechen mit dir, welche Daten verarbeitet werden. Sensible Abläufe richten wir so ein, dass nur das Nötige genutzt wird."}},{"@type":"Question","name":"Ersetzt die KI meine Mitarbeitenden?","acceptedAnswer":{"@type":"Answer","text":"Nein — sie nimmt ihnen die stupide Wiederholungsarbeit ab. Routinefragen und Standardabläufe laufen automatisch, dein Team kümmert sich um das, was wirklich Menschen braucht."}},{"@type":"Question","name":"Was passiert, wenn der Bot eine Frage nicht beantworten kann?","acceptedAnswer":{"@type":"Answer","text":"Dann rät er nicht herum: Er leitet die Anfrage sauber an dich weiter — so ist der Support-Bot von Anfang an angelegt. Was er nicht weiss, landet bei dir, statt falsch beantwortet zu werden."}},{"@type":"Question","name":"Läuft der Bot auf meiner bestehenden Website?","acceptedAnswer":{"@type":"Answer","text":"Ja. Der Chatbot wird auf deiner bestehenden Website eingebaut — du brauchst keine neue Website und kein Technik-Wissen. Einbau und Anbindung übernehmen wir."}},{"@type":"Question","name":"Was muss ich für den Start bereitstellen?","acceptedAnswer":{"@type":"Answer","text":"Wenig: ein kostenloses Erstgespräch und Beispiele deiner häufigsten Anfragen (z. B. Öffnungszeiten, Preise, Ablauf). Aufbau, Anbindung, Tests und die kurze Einweisung übernehmen wir."}},{"@type":"Question","name":"Bin ich an einen Vertrag gebunden?","acceptedAnswer":{"@type":"Answer","text":"Nein — kein Knebelvertrag. Du startest mit einem klar umrissenen Paket zu offen gelegten Richtpreisen und behältst die Kontrolle über deine Daten und Tools. Die genauen Konditionen der laufenden Betreuung legen wir vor dem Start schriftlich fest — du entscheidest erst dann."}}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","serviceType":"KI-Automation für KMU","name":"KI-Automation für Schweizer KMU","description":"KI-gestützte Automation für Schweizer Klein- und Mittelbetriebe: 24/7-Kundensupport per Chatbot, Termin- und Buchungs-Automation, Lead-Erfassung sowie Backoffice-Prozesse.","provider":{"@type":"Organization","name":"aban news","url":"https://abannews.com/"},"areaServed":{"@type":"Country","name":"Schweiz"},"url":"https://abannews.com/ki-automation.html","hasOfferCatalog":{"@type":"OfferCatalog","name":"KI-Automation Leistungen","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"FAQ-Chatbot (Starter)","description":"KI-Chatbot auf der Website, der häufige Fragen rund um die Uhr beantwortet und bei Bedarf weiterleitet."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Support + Termine + Leads (Wachstum)","description":"24/7-Support-Bot plus Termin-/Buchungs-Automation und automatische Lead-Erfassung mit Nachfassen."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Prozess-Automation (Individuell)","description":"Massgeschneiderte Backoffice- und Workflow-Automation mit Anbindung mehrerer Tools."}}]}}
@@ -336,6 +371,19 @@ footer a{color:#fcd34d}
   launch.addEventListener("click",open);
   document.getElementById("abot-x").addEventListener("click",close);
   form.addEventListener("submit",function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;inp.value="";send(v);});
+})();
+</script>
+<script>
+/* v3: Scroll-Reveal wie auf der Startseite — einmalig weich einblenden,
+   ohne JS oder mit Reduced-Motion sofort sichtbar. */
+(function(){
+  document.documentElement.classList.add('jsrv');
+  var els=[].slice.call(document.querySelectorAll('section .wrap'));
+  els.forEach(function(e){e.classList.add('rv');});
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.06,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(e){io.observe(e);});
 })();
 </script>
 </body>

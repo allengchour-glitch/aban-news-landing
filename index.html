@@ -6,6 +6,10 @@
   <title>KI-Newsletter für DACH – täglich in 5 Min | aban news</title>
   <meta name="description" content="Täglicher deutschsprachiger KI-Newsletter für DACH-Profis. Mo–Fr 7:30 Uhr: 3 relevante Updates, 1 getestetes Tool, 1 Prompt — in 5 Minuten.">
   <meta name="robots" content="index,follow">
+  <!-- v3: KEINE globale Nav-Injektion auf der Startseite. automation/inject-engine.mjs
+       und js/site-nav.js respektieren dieses Opt-out; die Startseite hat ihre eigene
+       Kopfzeile. Andere Seiten behalten die injizierte Navigation unveraendert. -->
+  <meta name="aban-nav" content="off">
   <link rel="canonical" href="https://abannews.com/">
   <link rel="alternate" hreflang="de" href="https://abannews.com/">
   <link rel="alternate" hreflang="en" href="https://abannews.com/en/">
@@ -29,7 +33,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abannews.com/">
-  <!-- aban-home-v2-premium-2026-12-26 -->
+  <!-- aban-home-v3-fix-2026-12-26 -->
   <style>
     *,*::before,*::after{box-sizing:border-box}
     button,input,select,textarea{font-family:inherit}
@@ -301,9 +305,52 @@
   {"@context":"https://schema.org","@type":"Organization","@id":"https://abannews.com/#organization","name":"aban news","url":"https://abannews.com/","logo":"https://abannews.com/og-image.png","founder":{"@type":"Person","name":"Allen Chour"},"foundingLocation":"Belp, CH","address":{"@type":"PostalAddress","addressCountry":"CH","addressRegion":"Bern"},"areaServed":{"@type":"Country","name":"Schweiz","sameAs":"https://www.wikidata.org/wiki/Q39"},"sameAs":["https://www.linkedin.com/in/aban-news-019b21239"]}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Newsletter wirklich kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die tägliche Ausgabe (Mo–Fr) ist und bleibt gratis — ohne versteckte Kosten. Premium und Founding sind optionale Upgrades: werbefrei, das durchsuchbare Voll-Archiv und die Tool-Datenbank."}}, {"@type": "Question", "name": "Wie oft kommt die E-Mail — und wie lang ist sie?", "acceptedAnswer": {"@type": "Answer", "text": "Jeden Werktag um 7:30 Uhr, in rund 5 Minuten gelesen: 3 relevante KI-Updates, 1 getestetes Tool und 1 Prompt zum Kopieren. Am Wochenende ist Ruhe."}}, {"@type": "Question", "name": "Kann ich jederzeit kündigen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, mit einem Klick über den Abmelde-Link in jeder E-Mail. Die Anmeldung läuft per Double-Opt-in, deine Daten werden DSGVO-konform behandelt — kein Tracking-Pixel."}}, {"@type": "Question", "name": "Was unterscheidet Premium von Founding?", "acceptedAnswer": {"@type": "Answer", "text": "Premium kostet €9 pro Monat oder €89 pro Jahr und bringt das durchsuchbare Voll-Archiv, die Tool-Datenbank und werbefreies Lesen. Founding ist eine einmalige Zahlung von €69 und sichert dir alle Premium-Inhalte auf Lebenszeit plus den direkten Draht zu mir."}}, {"@type": "Question", "name": "Wer steckt hinter aban news?", "acceptedAnswer": {"@type": "Answer", "text": "aban news wird von Allen Chour in Belp (Schweiz) kuratiert — kein anonymes Netzwerk. Impressum und Datenschutz sind im Footer verlinkt, Hintergründe findest du auf der Über-Seite."}}]}
-  </script>
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Newsletter wirklich kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die tägliche Ausgabe (Mo–Fr) ist und bleibt gratis — ohne versteckte Kosten und ohne Kreditkarte. Premium, Pro und Founding sind freiwillige Upgrades für alle, die mehr wollen."}}, {"@type": "Question", "name": "Wie oft kommt die E-Mail — und wie lang ist sie?", "acceptedAnswer": {"@type": "Answer", "text": "Jeden Werktag um 7:30 Uhr, in rund 5 Minuten gelesen. Am Wochenende ist Ruhe — keine Samstags- und keine Sonntagsausgabe."}}, {"@type": "Question", "name": "Was bekomme ich in jeder Ausgabe konkret?", "acceptedAnswer": {"@type": "Answer", "text": "3 KI-Updates, die dein Business betreffen — jedes mit klarem Urteil: lohnt sich, abwarten oder ignorieren. Dazu 1 ehrlich getestetes Tool und 1 Prompt zum Kopieren."}}, {"@type": "Question", "name": "Wie melde ich mich wieder ab?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 1 Klick über den Abmelde-Link in jeder E-Mail — ohne Begründung, ohne Rückfragen. Die Anmeldung läuft per Double-Opt-in, damit dich niemand fremd einträgt."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Free, Premium, Pro und Founding?", "acceptedAnswer": {"@type": "Answer", "text": "Free ist der tägliche Newsletter mit dem Archiv der letzten 30 Tage. Premium (€9/Monat oder €89/Jahr) gibt dir das durchsuchbare Voll-Archiv, die Tool-Datenbank und werbefreies Lesen. Pro (€19/Monat oder €190/Jahr) schaltet zusätzlich die Live-KI-Tools im KI-Studio frei. Founding (€69 einmalig) sichert dir alle Premium-Inhalte auf Lebenszeit."}}, {"@type": "Question", "name": "Wie bezahle ich Premium oder Pro — und wie kündige ich?", "acceptedAnswer": {"@type": "Answer", "text": "Die Zahlung läuft sicher über den Anbieter und wird in deiner Landeswährung abgerechnet (Preise in € oder CHF, Richtwert 1:1). Premium und Pro sind jederzeit kündbar — kein Mindestabo, keine Kündigungsfristen-Fallen."}}, {"@type": "Question", "name": "Was passiert mit meiner E-Mail-Adresse?", "acceptedAnswer": {"@type": "Answer", "text": "Sie wird nur für den Newsletter gebraucht: DSGVO-konform, Bestätigung per Double-Opt-in, kein Tracking-Pixel in den E-Mails. Details stehen in der Datenschutzerklärung."}}, {"@type": "Question", "name": "Wer steckt hinter aban news?", "acceptedAnswer": {"@type": "Answer", "text": "aban news wird von Allen Chour in Belp (Schweiz) kuratiert — kein anonymes Netzwerk. Impressum und Datenschutz sind im Footer verlinkt, Hintergründe findest du auf der Über-Seite."}}]}</script>
 <style>@media(max-width:860px){#homeShop>*:nth-child(n+5){display:none}.cards.wegw{grid-template-columns:1fr 1fr;gap:.7rem}.wegw .card{padding:.9rem .8rem}.wegw .card p{display:none}.wegw .card h3{font-size:.95rem;margin:.3rem 0 0}.hgrid .mock{display:none}.prices.zu .price.extra{display:none}}.prices-mehr{display:none;margin:1rem auto 0}@media(max-width:860px){.prices.zu+.prices-mehr{display:block}.prices-mehr[hidden]{display:none}}.mehr{margin-top:1rem}.mehr>summary{cursor:pointer;display:inline-block;padding:.7rem 1.2rem;min-height:44px;border:1px solid var(--line,#d8d8d8);border-radius:999px;font-weight:700;list-style:none}.mehr>summary::-webkit-details-marker{display:none}.mehr[open]>summary{margin-bottom:1rem}</style>
+
+<style>
+/* ===== v3 (2026-12-26): dunkler lebendiger Hero, echtes Bild, Scroll-Leben, weiche FAQ ===== */
+.hero{background:radial-gradient(900px 520px at 88% -10%,#2a3a57,transparent 60%),radial-gradient(700px 460px at 4% 0%,rgba(217,119,6,.20),transparent 55%),linear-gradient(180deg,#141a28,#1b2335 70%,#131c26);color:#eef2f8}
+.hero h1{color:#fff}
+.hero .lead{color:#d7deea}.hero .lead b{color:#fff}
+.hero .pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fde9c8;box-shadow:none}
+.hero .cta input{border-color:rgba(255,255,255,.25)}
+.hero .subcta{color:#aeb9c8}.hero .subcta b{color:#fff}
+.hero .consent{color:#9fb0c0}.hero .consent a{color:#fcd34d}
+.hero .leadmag{color:#aeb9c8}.hero .leadmag a{color:#f0a93a;border-color:rgba(240,169,58,.4)}
+.hero .track{color:#aeb9c8}.hero .track b{color:#fff}
+.hero-net{position:absolute;inset:0;width:100%;height:100%;opacity:.15;pointer-events:none}
+.hero-net .drift{animation:netdrift 26s ease-in-out infinite alternate}
+.hero-net .ndot{animation:npulse 3.6s ease-in-out infinite}
+.hero-net .ndot.d2{animation-delay:1.2s}.hero-net .ndot.d3{animation-delay:2.1s}
+@keyframes netdrift{from{transform:translate(0,0)}to{transform:translate(-16px,8px)}}
+@keyframes npulse{0%,100%{opacity:.4}50%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .hero .hgrid>div:first-child>*{animation:fadeUp .65s ease both}
+  .hero .hgrid>div:first-child>*:nth-child(2){animation-delay:.07s}
+  .hero .hgrid>div:first-child>*:nth-child(3){animation-delay:.14s}
+  .hero .hgrid>div:first-child>*:nth-child(4){animation-delay:.21s}
+  .hero .hgrid>div:first-child>*:nth-child(5){animation-delay:.28s}
+  .hero .hgrid>div:first-child>*:nth-child(6){animation-delay:.35s}
+  .hero .hgrid>div:first-child>*:nth-child(7){animation-delay:.42s}
+  .hero .hgrid>div:first-child>*:nth-child(8){animation-delay:.49s}
+  .hm-media{animation:fadeUp .7s ease .18s both}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hm-media{position:relative}
+.hm-img{width:100%;height:auto;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
+.hm-media .mock{margin:-64px 0 0 -26px;width:92%;position:relative}
+@media(max-width:860px){.hm-img{border-radius:16px}}
+.jsrv .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.jsrv .rv.in{opacity:1;transform:none}
+.faq details p{animation:faqin .3s ease}
+@keyframes faqin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .hero-net .drift,.hero-net .ndot{animation:none}
+  .jsrv .rv{opacity:1;transform:none;transition:none}
+  .faq details p{animation:none}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -329,23 +376,26 @@
 <main id="main" tabindex="-1">
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap hgrid">
+    <svg class="hero-net" viewBox="0 0 480 220" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><g class="drift"><g stroke="#fbbf24" stroke-width="1.2" fill="none"><path d="M60 40 140 90 110 165 240 60 320 130 410 45 380 185 320 130"/><path d="M140 90 240 60M140 90 110 165M320 130 410 45"/></g><g fill="#fde68a"><circle class="ndot" cx="60" cy="40" r="4"/><circle class="ndot d2" cx="140" cy="90" r="5"/><circle class="ndot d3" cx="240" cy="60" r="5"/><circle class="ndot" cx="320" cy="130" r="6"/><circle class="ndot d2" cx="410" cy="45" r="4"/></g></g></svg>
+    <div class="wrap hgrid" style="position:relative">
       <div>
-        <span class="pill"><span class="pulse"></span> Mo–Fr · kuratiert von Aban in der Schweiz</span>
-        <h1>Die wichtigsten <span class="hl">KI-Updates</span> für DACH-Profis — jeden Morgen in 5&nbsp;Minuten.</h1>
-        <p class="lead">Jeden Werktag 7:30 Uhr die 3 KI-Entwicklungen, die dein Business heute betreffen — jede mit klarem Urteil: <b>lohnt sich, abwarten oder ignorieren</b>. Plus 1 getestetes Tool und 1 Prompt.</p>
+        <span class="pill"><span class="pulse"></span> Mo–Fr, 7:30 Uhr · von Hand kuratiert in der Schweiz</span>
+        <h1>KI-News ohne Lärm. <span class="hl">Jeden Morgen in 5 Minuten durch.</span></h1>
+        <p class="lead">Jeden Werktag um 7:30 Uhr bekommst du die 3 KI-Entwicklungen, die für dein Geschäft wirklich zählen — jede mit klarem Urteil: <b>lohnt sich, abwarten oder ignorieren</b>. Dazu 1 ehrlich getestetes Tool und 1 Prompt zum Kopieren.</p>
         <form class="cta" id="signup" action="https://abannews.beehiiv.com/subscribe" method="get" novalidate>
           <input type="email" name="email" placeholder="deine@mail.ch" required autocomplete="email" inputmode="email" aria-label="E-Mail-Adresse">
-          <button type="submit" class="btn btn--amber">5-Min-Briefing gratis →</button>
+          <button type="submit" class="btn btn--amber">Gratis abonnieren →</button>
         </form>
         <label class="consent"><input type="checkbox" name="consent" value="1" required>
           <span>Ich willige ein, Mo–Fr eine E-Mail zu erhalten. Bestätigung per Double-Opt-in, Abmeldung jederzeit per Klick. <a href="/datenschutz.html">Datenschutz</a>.</span></label>
         <div class="subcta"><span><b>DSGVO</b>-konform</span><span><b>1-Klick</b>-Abmeldung</span><span>kein Tracking-Pixel</span><span>kein Affiliate-Müll</span></div>
-        <p class="leadmag">Gratis-Geschenk zum Reinkommen: <a href="/downloads/10-ki-prompts.pdf">10 erprobte KI-Prompts (PDF) →</a></p>
-        <p class="leadmag">Lieber erst reinschauen? <a href="/preview.html">Echte Beispiel-Ausgabe lesen →</a></p>
-        <p class="track">📈 <span><b>Über 25 Ausgaben</b> erschienen · täglich Mo–Fr · von einem Menschen kuratiert</span></p>
+        <p class="leadmag">Zum Start schenke ich dir: <a href="/downloads/10-ki-prompts.pdf">10 erprobte KI-Prompts (PDF) →</a></p>
+        <p class="leadmag">Erst überzeugen? <a href="/preview.html">Echte Beispiel-Ausgabe lesen →</a></p>
+        <p class="track">📈 <span><b>Über 25 Ausgaben</b> erschienen · Mo–Fr · von einem Menschen kuratiert, nicht von einem Bot</span></p>
       </div>
-      <!-- mail mock -->
+      <!-- echtes Bild + rotierende Ausgaben-Vorschau -->
+      <div class="hm-media">
+        <img class="hm-img" src="/assets/hero-morgen.webp" onerror="this.style.display='none'" alt="Arbeitsplatz am Morgen: Laptop mit E-Mail-Postfach, Kaffeetasse und Blick über Schweizer Hügel, See und Alpen" width="688" height="516" fetchpriority="high" decoding="async">
       <div class="mock" aria-hidden="true">
         <div class="mockbar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="mockmeta">Posteingang · 7:30 Uhr</span></div>
         <div class="mockbody">
@@ -360,6 +410,7 @@
           </ul>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -373,12 +424,26 @@
     </div>
   </section>
 
+
+  <!-- SO FUNKTIONIERT ES: 3 Schritte -->
+  <section class="sec" style="padding-top:2.4rem;padding-bottom:0" aria-label="So funktioniert es">
+    <div class="wrap center">
+      <span class="eyebrow">So funktioniert es</span>
+      <h2>In 30 Sekunden dabei — morgen um 7:30 im Postfach</h2>
+      <div class="steps" style="text-align:left">
+        <div class="stepc"><h3>E-Mail eintragen</h3><p>Adresse oben ins Feld, Knopf klicken. Kein Konto, kein Passwort, keine Kreditkarte.</p></div>
+        <div class="stepc"><h3>Einmal bestätigen</h3><p>Du bekommst eine Bestätigungs-Mail (Double-Opt-in) — ein Klick genügt. So trägt dich niemand ohne dein Zutun ein.</p></div>
+        <div class="stepc"><h3>Morgens 5 Minuten lesen</h3><p>Mo–Fr um 7:30 Uhr: 3 Updates mit Urteil, 1 getestetes Tool, 1 Prompt. Abmeldung jederzeit mit 1 Klick.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- WEGWEISER: eine einfache Karte pro Bereich — fuer alle verstaendlich -->
   <section class="sec" id="bereiche" aria-label="Bereiche" style="padding-top:1.6rem">
     <div class="wrap center">
       <span class="eyebrow">Bereiche</span>
-      <h2 style="margin-bottom:.4rem">Alles von aban — in einem Überblick</h2>
-      <p class="sub">Der Newsletter ist das Herz. Daneben gibt es Werkzeuge, Märkte, Spiele und das Gitarrenstudio — ein Klick, und du bist am richtigen Ort.</p>
+      <h2 style="margin-bottom:.4rem">Mehr als ein Newsletter: alles im Überblick</h2>
+      <p class="sub">Der Newsletter ist das Herz von aban. Rundherum: Werkzeuge, die Arbeit abnehmen, ehrliche Kaufberatung, Märkte, Spiele und das Gitarrenstudio. Ein Klick — und du bist am richtigen Ort.</p>
       <div class="cards wegw" style="text-align:left">
         <a class="card" style="text-decoration:none;color:inherit;display:block" href="#signup"><div class="ico">📰</div><h3>KI-News lesen</h3><p>Mo–Fr in 5 Minuten, gratis per E-Mail.</p></a>
         <a class="card" style="text-decoration:none;color:inherit;display:block" href="/online-tools.html"><div class="ico b">🧰</div><h3>Tools &amp; Rechner nutzen</h3><p>Rechnung, Mahnung, Rechner &amp; mehr — gratis, ohne Login.</p></a>
@@ -400,7 +465,7 @@
       <div style="border-radius:14px;overflow:hidden;background:radial-gradient(120% 140% at 10% 12%,#2a221a,#161310 58%,#0f0d0b);color:#f6efe2;padding:28px 24px;position:relative">
         <span class="eyebrow" style="color:#f0a93a">🛒 Marktplatz Schweiz · neu</span>
         <h2 style="color:#fff;margin:.3rem 0 .4rem">Jobs, Fahrzeuge, Immobilien &amp; Angebote — eine Suche</h2>
-        <p style="color:#f4e7d3;margin:0 0 1rem;max-width:560px">Durchsuche Stellen, Autos, Wohnungen, Schnäppchen und Kleinanzeigen an einem Ort — für die Schweiz &amp; die ganze DACH-Region.</p>
+        <p style="color:#f4e7d3;margin:0 0 1rem;max-width:560px">Stellen, Autos, Wohnungen und Schnäppchen aus der Schweiz und der ganzen DACH-Region — an einem Ort durchsuchbar, statt dich durch zehn Portale zu klicken.</p>
         <form id="mpSearch" onsubmit="return false" style="display:flex;gap:8px;flex-wrap:wrap;max-width:600px;background:#fff;border-radius:14px;padding:8px">
           <input id="mpQ" type="search" placeholder="🔍 Was suchst du? z. B. Handy, Wohnung Bern, Lehrstelle …" aria-label="Marktplatz-Suche" style="flex:1;min-width:180px;border:0;background:transparent;padding:11px;font-size:15px;color:#1f2937">
           <button class="btn btn--amber" type="submit" style="white-space:nowrap">Alles durchsuchen →</button>
@@ -457,9 +522,9 @@
   <section class="sec" id="ki-automation" style="padding-top:0">
     <div class="wrap">
       <div style="border-radius:14px;overflow:hidden;background:radial-gradient(120% 140% at 90% 10%,#23304a,#1b2335 55%,#141a28);color:#eef2f8;padding:28px 24px">
-        <span class="eyebrow" style="color:#7cc0ff">Für Unternehmen · KI-Automation</span>
-        <h2 style="color:#fff;margin:.3rem 0 .4rem">Lass die KI die Fleissarbeit machen — du kümmerst dich ums Geschäft</h2>
-        <p style="color:#d7deea;margin:0 0 1rem;max-width:600px">Wir bauen Schweizer KMU massgeschneiderte KI-Helfer, die rund um die Uhr Anfragen beantworten, Termine annehmen und keine Anfrage mehr liegen lassen. Weniger Telefon, weniger Tipparbeit, mehr gewonnene Kund:innen — fair und transparent.</p>
+        <span class="eyebrow" style="color:#7cc0ff">Für Schweizer KMU · KI-Automation</span>
+        <h2 style="color:#fff;margin:.3rem 0 .4rem">Anfragen beantworten, Termine vergeben, Leads einsammeln — automatisch, rund um die Uhr</h2>
+        <p style="color:#d7deea;margin:0 0 1rem;max-width:600px">Gleiche Fragen jeden Tag, Termine per Telefon-Pingpong, Anfragen, die liegen bleiben? Wir bauen Schweizer KMU KI-Helfer, die das übernehmen — du gewinnst Zeit fürs Geschäft, wir kümmern uns um Aufbau, Anbindung und Betrieb. Preise stehen offen auf der Seite, das Erstgespräch ist kostenlos.</p>
         <details class="mehr"><summary style="color:#fff;border-color:rgba(255,255,255,.35)">Was die KI übernimmt</summary>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:680px;margin:0 0 16px">
           <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 15px"><b style="color:#fff">💬 24/7-Support-Bot</b><br><span style="color:#c4cdde;font-size:.88rem">Beantwortet häufige Fragen sofort — Tag und Nacht.</span></div>
@@ -467,7 +532,7 @@
           <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 15px"><b style="color:#fff">🎯 Lead-Erfassung</b><br><span style="color:#c4cdde;font-size:.88rem">Jede Anfrage erfasst, sortiert und nachgefasst.</span></div>
         </div>
         </details>
-        <a href="/ki-automation.html" class="btn btn--amber" style="text-decoration:none">KI-Automation entdecken →</a>
+        <a href="/ki-automation.html" class="btn btn--amber" style="text-decoration:none">Leistungen &amp; Preise ansehen →</a>
         <a href="/ki-automation.html#anfrage" style="margin-left:10px;color:#cfe0ff;font-weight:700;text-decoration:none">Kostenloses Erstgespräch</a>
       </div>
     </div>
@@ -480,8 +545,8 @@
   <section class="sec" id="demo">
     <div class="wrap center">
       <span class="eyebrow">Neu · KI-Studio</span>
-      <h2>KI gratis testen — ohne Anmeldung</h2>
-      <p class="sub">Wähl eine Art, schreib 1–2 Stichworte, sieh ein echtes KI-Ergebnis. Kostenlos, kein Konto.</p>
+      <h2>Probier es aus: ein echtes KI-Ergebnis in 30 Sekunden</h2>
+      <p class="sub">Art wählen, 1–2 Stichworte schreiben, Ergebnis sehen. Gratis, ohne Anmeldung, ohne Konto.</p>
       <div class="card" style="max-width:560px;margin:1.1rem auto 0;text-align:left">
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <div style="flex:1;min-width:150px">
@@ -536,8 +601,8 @@
   <section class="sec">
     <div class="wrap center">
       <span class="eyebrow">Neu · Video</span>
-      <h2>KI-Reels — ehrlich in 20 Sekunden</h2>
-      <p class="sub">Kurze, ehrliche Tool-Checks &amp; Faktenchecks als Video — täglich neu, ohne Hype.</p>
+      <h2>20 Sekunden Video statt 20 Minuten Recherche</h2>
+      <p class="sub">Die KI-Reels: kurze, ehrliche Tool-Checks und Faktenchecks als Video — täglich neu, ohne Hype.</p>
       <details class="mehr"><summary>Vorschau ansehen</summary>
       <div style="display:flex;justify-content:center;margin:1.2rem 0">
         <a id="reelteaserwrap" href="/reels" style="display:none;width:248px;max-width:80vw;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 26px rgba(0,0,0,.10);background:#000">
@@ -570,11 +635,11 @@
   <section class="sec">
     <div class="wrap center">
       <span class="eyebrow">Warum aban news</span>
-      <h2>KI-Überblick statt KI-Lärm</h2>
-      <p class="sub">Kein Hype, keine 50-Tabs-Recherche. Wir filtern den KI-Lärm und liefern dir nur, was dein Business im DACH-Raum heute betrifft — in 5 Minuten, ehrlich eingeordnet, von einem Menschen kuratiert.</p>
+      <h2>Du hast keine Zeit für KI-Hype. Wir auch nicht.</h2>
+      <p class="sub">Jeden Tag erscheinen Dutzende KI-News — die meisten betreffen dein Geschäft nicht. Ich lese sie, sortiere aus und schicke dir nur, was im DACH-Raum wirklich zählt: in 5 Minuten, ehrlich eingeordnet, von einem Menschen kuratiert.</p>
       <details class="mehr"><summary>Was im Newsletter steht</summary>
       <div class="cards">
-        <div class="card"><div class="ico">📰</div><h3>3–5 relevante Updates</h3><p>Die wichtigsten KI-Entwicklungen des Tages — Klartext-Einordnung statt Schlagzeile.</p></div>
+        <div class="card"><div class="ico">📰</div><h3>3 relevante Updates</h3><p>Die wichtigsten KI-Entwicklungen des Tages — Klartext-Einordnung statt Schlagzeile.</p></div>
         <div class="card"><div class="ico b">🛠</div><h3>1 getestetes Tool</h3><p>Ein KI-Werkzeug pro Ausgabe, ehrlich geprüft mit Datenschutz-Blick — Urteil statt Affiliate-Lob.</p></div>
         <div class="card"><div class="ico p">💡</div><h3>1 Prompt zum Kopieren</h3><p>Ein praxiserprobter Prompt — sofort nutzbar statt grauer Theorie, spart dir jeden Tag Zeit.</p></div>
       </div>
@@ -701,7 +766,7 @@
   <section class="sec" style="padding-top:0">
     <div class="wrap center">
       <span class="eyebrow">Neu · aban Pro</span>
-      <h2>KI-Tools, die dir wirklich Arbeit abnehmen</h2>
+      <h2>Wenn du KI nicht nur lesen, sondern nutzen willst</h2>
       <p class="sub">Das <b>KI-Studio</b>: Texte &amp; Fahrpläne, Hype-Umschreiber unbegrenzt, Frag-aban Pro, KI-Sichtbarkeits-Check, Übersetzen &amp; Markt-Briefing — an einem Ort, serverseitige KI, kein Tracking. €19/Monat (oder €190/Jahr), jederzeit kündbar.</p>
       <p style="margin-top:1.2rem"><a href="/ki-studio.html" class="btn btn--amber">aban Pro &amp; KI-Studio ansehen →</a> <a href="/founding.html" class="btn btn--ghost" style="margin-left:.4rem">Premium €9 →</a></p>
     </div>
@@ -731,7 +796,7 @@
   <section class="sec" style="padding-top:0">
     <div class="wrap center">
       <span class="eyebrow">Gratis &amp; ohne Login</span>
-      <h2>Werkzeuge, die sofort helfen</h2>
+      <h2>Gratis-Werkzeuge: sofort loslegen, ohne Login</h2>
       <p class="sub">Kein Abo-Zwang, kein Upload — alles läuft in deinem Browser.</p>
       <details class="mehr"><summary>Die sechs Gratis-Werkzeuge ansehen</summary>
       <div class="cards">
@@ -776,7 +841,7 @@
   <section class="sec" id="preise" style="padding-top:0">
     <div class="wrap center">
       <span class="eyebrow">Preise</span>
-      <h2>Gratis lesen — oder mehr herausholen</h2>
+      <h2>Starte gratis. Wachse nur, wenn es sich für dich lohnt.</h2>
       <p class="sub">Der tägliche Newsletter ist und bleibt kostenlos. Premium gibt dir Tiefe &amp; werbefrei; <b>Pro</b> schaltet die Live-KI-Tools im KI-Studio frei; Founding sichert dir Premium einmalig auf Lebenszeit.</p>
       <div class="toggle" role="group" aria-label="Abrechnungszeitraum für Premium">
         <button type="button" id="t-mo" class="on" aria-pressed="true">Monatlich</button>
@@ -875,19 +940,31 @@
       <div class="faq">
         <details>
           <summary>Ist der Newsletter wirklich kostenlos?</summary>
-          <p>Ja. Die tägliche Ausgabe (Mo–Fr) ist und bleibt gratis — ohne versteckte Kosten. Premium und Founding sind optionale Upgrades: werbefrei, das durchsuchbare Voll-Archiv und die Tool-Datenbank.</p>
+          <p>Ja. Die tägliche Ausgabe (Mo–Fr) ist und bleibt gratis — ohne versteckte Kosten und ohne Kreditkarte. Premium, Pro und Founding sind freiwillige Upgrades für alle, die mehr wollen.</p>
         </details>
         <details>
           <summary>Wie oft kommt die E-Mail — und wie lang ist sie?</summary>
-          <p>Jeden Werktag um 7:30 Uhr, in rund 5 Minuten gelesen: 3 relevante KI-Updates, 1 getestetes Tool und 1 Prompt zum Kopieren. Am Wochenende ist Ruhe.</p>
+          <p>Jeden Werktag um 7:30 Uhr, in rund 5 Minuten gelesen. Am Wochenende ist Ruhe — keine Samstags- und keine Sonntagsausgabe.</p>
         </details>
         <details>
-          <summary>Kann ich jederzeit kündigen?</summary>
-          <p>Ja, mit einem Klick über den Abmelde-Link in jeder E-Mail. Die Anmeldung läuft per Double-Opt-in, deine Daten werden DSGVO-konform behandelt — kein Tracking-Pixel.</p>
+          <summary>Was bekomme ich in jeder Ausgabe konkret?</summary>
+          <p>3 KI-Updates, die dein Business betreffen — jedes mit klarem Urteil: lohnt sich, abwarten oder ignorieren. Dazu 1 ehrlich getestetes Tool und 1 Prompt zum Kopieren.</p>
         </details>
         <details>
-          <summary>Was unterscheidet Premium von Founding?</summary>
-          <p>Premium kostet €9 pro Monat oder €89 pro Jahr und bringt das durchsuchbare Voll-Archiv, die Tool-Datenbank und werbefreies Lesen. Founding ist eine einmalige Zahlung von €69 und sichert dir alle Premium-Inhalte auf Lebenszeit plus den direkten Draht zu mir.</p>
+          <summary>Wie melde ich mich wieder ab?</summary>
+          <p>Mit 1 Klick über den Abmelde-Link in jeder E-Mail — ohne Begründung, ohne Rückfragen. Die Anmeldung läuft per Double-Opt-in, damit dich niemand fremd einträgt.</p>
+        </details>
+        <details>
+          <summary>Was ist der Unterschied zwischen Free, Premium, Pro und Founding?</summary>
+          <p>Free ist der tägliche Newsletter mit dem Archiv der letzten 30 Tage. Premium (€9/Monat oder €89/Jahr) gibt dir das durchsuchbare Voll-Archiv, die Tool-Datenbank und werbefreies Lesen. Pro (€19/Monat oder €190/Jahr) schaltet zusätzlich die Live-KI-Tools im KI-Studio frei. Founding (€69 einmalig) sichert dir alle Premium-Inhalte auf Lebenszeit.</p>
+        </details>
+        <details>
+          <summary>Wie bezahle ich Premium oder Pro — und wie kündige ich?</summary>
+          <p>Die Zahlung läuft sicher über den Anbieter und wird in deiner Landeswährung abgerechnet (Preise in € oder CHF, Richtwert 1:1). Premium und Pro sind jederzeit kündbar — kein Mindestabo, keine Kündigungsfristen-Fallen.</p>
+        </details>
+        <details>
+          <summary>Was passiert mit meiner E-Mail-Adresse?</summary>
+          <p>Sie wird nur für den Newsletter gebraucht: DSGVO-konform, Bestätigung per Double-Opt-in, kein Tracking-Pixel in den E-Mails. Details stehen in der Datenschutzerklärung.</p>
         </details>
         <details>
           <summary>Wer steckt hinter aban news?</summary>
@@ -917,11 +994,7 @@
 
   <!-- CTA BAND -->
   
-  <section id="aban-hub-sec" style="padding:6px 0 34px">
-    <h2 style="text-align:center;font-size:1.5rem;margin:14px 0 4px">Alle Tools &amp; Bereiche</h2>
-    <p style="text-align:center;color:#6b7280;margin:0 0 6px">Such dir was aus — Rechner, KI-Tools, Business-Cockpit, Dossiers.</p>
-    <div id="aban-hub"></div>
-  </section>
+  <!-- v3: #aban-hub-Sektion entfernt — sie wurde von site-nav.js gefuellt (jetzt per Opt-out deaktiviert) und doppelte den #bereiche-Block. Alle Ziele stehen in #bereiche und im Footer. -->
 </main>
 
 <!-- sticky Mobile-CTA -->
@@ -1041,6 +1114,19 @@
       }
     }
   })();
+</script>
+<script>
+/* v3: Scroll-Reveal — Sektionen blenden einmalig weich ein. Ohne JS oder mit
+   Reduced-Motion bleibt alles sofort sichtbar (Klasse jsrv kommt nur per JS). */
+(function(){
+  document.documentElement.classList.add('jsrv');
+  var els=[].slice.call(document.querySelectorAll('.sec .wrap,.stats .wrap'));
+  els.forEach(function(e){e.classList.add('rv');});
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.06,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(e){io.observe(e);});
+})();
 </script>
 <script defer src="/js/analytics.js"></script>
 <!-- Abo-Bodenleiste (#stickySub) entfernt 2026-09-02: sie lag als ZWEITE Bodenleiste unter #mcta,
