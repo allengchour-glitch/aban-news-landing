@@ -1,3 +1,9 @@
+# R527 · 26.12.2026 · Bio-Auswahl und Geschenkideen
+
+**SEO-30** · [Vier Produktseiten im Shop](https://github.com/allengchour-glitch/aban-news-landing/blob/e5b679f77aeeb27a37a36235764aad0c95312e2a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L222) mit 43 vorher leeren FR-Feldern ergänzt und öffentlich belegt. Position 3 im Bio-Regal unverändert. Geschenkartikel 1002368401793 und Titelbild weiter offen. Drei direkte Varianten im Entwurf. 325 ml und 444 ml öffnen den passenden Editor, 6.4.0-lx1 verwendet auf FR deutsche Schaltflächen. Kein Theme-Write. Tasse 15422823465345 getrennt von FOTOTASSE-CH halten.
+
+**KAUFZIEL_20261226 OFFEN** · Letzte Abfrage R526 bis 15:11:38Z. Dieser manuelle Zusatzauftrag enthält keine neue Bestell- oder Tagesabfrage. Im nächsten bestehenden Lauf ab Start prüfen. WoopSocial, Muse, #1059 und Master gemäss R526 fortsetzen, keine Social-Änderungen in R527.
+
 # R526 · 26.12.2026 · Inhaberentscheid ausgeführt
 
 **KAUFZIEL_20261226 OFFEN** · Shopify ab createdAt > 2026-12-26T10:51:30Z bis 15:11:38Z ohne Bestellung oder Folgeseite. Im nächsten bestehenden Lauf ab Start prüfen. #1059 unverändert ohne Versandnachweis. Tagesabrufe R519 und R524 nicht wiederholen. Automation aktiv 08/14/19 Europe/Zurich. Keine neue Muse-Datei oder neue Originale für Cascade.
