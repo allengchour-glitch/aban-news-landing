@@ -1,0 +1,5 @@
+import { shopifyClientSecret } from '/home/user/aban-news-landing/automation/lib/shopify_secret.mjs';
+export const S='au3j0y-hq.myshopify.com';
+export const t=(await (await fetch(`https://${S}/admin/oauth/access_token`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client_id:process.env.SHOPIFY_CLIENT_ID.trim(),client_secret:shopifyClientSecret(),grant_type:'client_credentials'})})).json()).access_token;
+export const g=async(q,v)=>{const r=await (await fetch(`https://${S}/admin/api/2025-10/graphql.json`,{method:'POST',headers:{'X-Shopify-Access-Token':t,'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v})})).json();if(r.errors)throw new Error(JSON.stringify(r.errors).slice(0,600));return r.data};
+export const lies=async(id,namen)=>{const o={};for(let i=0;i<namen.length;i+=20){const d=await g(`query($i:ID!,$f:[String!]){theme(id:$i){files(first:50,filenames:$f){nodes{filename checksumMd5 body{... on OnlineStoreThemeFileBodyText{content}}}}}}`,{i:`gid://shopify/OnlineStoreTheme/${id}`,f:namen.slice(i,i+20)});for(const n of d.theme.files.nodes)o[n.filename]=n}return o};
