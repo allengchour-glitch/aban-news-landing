@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 526,
-  "updatedAt": "2026-12-26T15:23:14Z",
+  "revision": 527,
+  "updatedAt": "2026-12-26T15:40:42Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -100597,6 +100597,138 @@
       "delta": "Eingang unverändert, keine Freigabe für neue Medien. Titel Wecker und Hängematte vollständig."
     },
     "shopChanges": "Paperang Versand-FAQ DE und Bestätigung des unveränderten FR-Texts. Hängematte drei bisher leere FR-ALT.",
+    "adsChanges": false,
+    "workflowChanges": false
+  },
+  "addendum527": {
+    "run": "R527",
+    "manual": true,
+    "at": "2026-12-26T15:40:42Z",
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "checkedAt": "2026-12-26T15:11:38Z",
+      "orders": 0,
+      "hasNextPage": false,
+      "stop": false,
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "source": "R526",
+      "queriedThisCheck": false
+    },
+    "KAUFZIEL_20261220": {
+      "status": "ERREICHT",
+      "stop": true,
+      "reference": "addendum517",
+      "queried": false
+    },
+    "dailyRead": {
+      "date": "2026-12-26",
+      "zone": "Europe/Zurich",
+      "doneOrAttempted": [
+        "Metricool 19.–25.12. UNAUTHORIZED, keine Live-Kennzahlen",
+        "ADS-KAUFWEG Google und Meta",
+        "MERCHANT-CH 5797470070",
+        "GSC keine Property",
+        "Windsor TikTok Ads Free-Limit",
+        "Klaviyo UNAUTHORIZED vor Placed Order",
+        "CJ-EU DE 67801504711047 ohne Zugang",
+        "FOTOTASSE-CH",
+        "DNS 4/4",
+        "R524 WoopSocial Konten und Beiträge 19.–25.12. UTC Teilwerte"
+      ],
+      "noRepeat": true,
+      "source": "R519",
+      "delta": "R527 keine neue Tagesabfrage. R526 und Tagesblock übernehmen."
+    },
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "schedule": "08/14/19 Europe/Zurich unverändert",
+      "newPosts": "WoopSocial only",
+      "readOnlyLegacy": "Metricool 6227837",
+      "verified": "active",
+      "source": "R526"
+    },
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/e5b679f77aeeb27a37a36235764aad0c95312e2a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L222",
+    "claudeReceipt": null,
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "VORLAUF": {
+      "source": "addendum526",
+      "project": "210007068004843520",
+      "connected": [
+        "FACEBOOK",
+        "INSTAGRAM",
+        "PINTEREST",
+        "THREADS",
+        "TIKTOK"
+      ],
+      "socialWrites": 0
+    },
+    "SEO_KAUFWEG": {
+      "id": "SEO-30",
+      "ref": "https://github.com/allengchour-glitch/aban-news-landing/blob/e5b679f77aeeb27a37a36235764aad0c95312e2a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L222",
+      "article": "1002368401793",
+      "url": "https://luxestyle.ch/blogs/ratgeber/geschenke-unter-30-franken-2026",
+      "directBefore": 2,
+      "directAfter": 2,
+      "under30AccordingToArticle": 1,
+      "draftUnder30": 3,
+      "newFrenchFields": 43,
+      "updates": [
+        [
+          "16825937494407",
+          [
+            "68778366861703",
+            "68778366894471"
+          ],
+          13
+        ],
+        [
+          "15499490951553",
+          [
+            "56104938733953"
+          ],
+          10
+        ],
+        [
+          "16778001187207",
+          [
+            "68480140771719"
+          ],
+          5
+        ],
+        [
+          "15422823465345",
+          [
+            "55777979629953",
+            "55777979662721"
+          ],
+          15
+        ]
+      ],
+      "verified": "Admin und öffentliche Seiten DE/FR. 36 Bildtexte und 7 Produkt- und Auswahlfelder. FR noindex.",
+      "editor": "Deutsch auch auf FR, kein Theme-Eingriff",
+      "draft": "LuxeStyle-Geschenke-R527.html",
+      "sha256": "642998c9581b8bc61c3b042ce3e6616e54cf462dc1d63aaede0a860065697026",
+      "next": "Im bestehenden Lauf Übernahme. Vor Änderung redaktionelle Freigabe und aktuelles Titelbild prüfen. Bei Freigabe Vorschauen DE/FR nachprüfen."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "script": "Cascade-Drehkarte-R519.html",
+      "sha256Html": "7acc15d55b212abb6d964c71284733cf374870041d0c1eb3fb4b455bb1aaf18d",
+      "status": "Originale A/B/C, Rechte und Abnahme fehlen. R518-Tonkopie nicht verwenden.",
+      "srt": "Cascade-Texte-R525.srt",
+      "srtSha256": "95ca70ce76fd257629fe14f91154beb9b75cf881fd8392126c56f6420d591c6d"
+    },
     "adsChanges": false,
     "workflowChanges": false
   }
