@@ -218,3 +218,18 @@ Gewicht im DE-Text ca. 178 g, im Shopify-Inventar 198 g. Produktgewicht ungeklä
 **Master und Kaufwache** · Muse-Postfach unverändert, Armband v2 nicht freigegeben. Cascade Modell 1 in Shopify mit unveränderten Medien, private Ablage ohne Originale A/B/C und Rechtebelege. Keine übertragene Freigabe aus dem Muse-Bericht zum Drucker. Kaufwache ab 26.12. 10:51:30Z bis 15:11:38Z ohne neue Bestellung und ohne Folgeseite. #1059 UNFULFILLED, kein neuer Versandbeleg oder BFS-Bescheid. Automation aktiv, unverändert 08/14/19 Uhr Zürich.
 
 [LUXESTYLE_R526_20261226_MANUELL]
+
+## 26.12.2026 · R527 · Bio-Link und Geschenke
+
+Manueller Auftrag «andere Sachen» ab 16.24 Uhr Zürich. Shop 94368563585, luxestyle.ch, CHF, Europe/Zurich und WoopSocial 210007068004843520 mit fünf verbundenen Konten vor den Schreibvorgängen bestätigt. Nur vorher leere FR-Felder mit frischen Digests ergänzt, ohne Überschreiben. Shopify und öffentlicher Shop nachgelesen. Keine Social-, Theme-, Preis- oder Kampagnenänderungen.
+
+| Öffentlicher Kaufweg | Prüfung und Ergebnis |
+|---|---|
+| [Bio-Auswahl FR](https://luxestyle.ch/fr/collections/aus-tiktok-und-instagram) · 16825937494407 | Position 3. Reihenfolge DE/FR je 36 Karten der ersten Seite unverändert. [Station de charge avec lampe pour smartphone](https://luxestyle.ch/fr/products/ladestation-mit-integrierter-leuchte-fur-smart-924224?variant=68778366894471) mit 13 Ergänzungen einschliesslich sechs Bildtexten. Wechsel USB 68778366861703 CHF 36.90 zu Avec adaptateur 68778366894471 CHF 39.90 und zurück mit korrektem Bild, Preis und Formular-ID DE/FR. |
+| [Uhrenladegerät](https://luxestyle.ch/fr/products/mobil-portable-ladestation-639900?variant=56104938733953) · 15499490951553 | 56104938733953 CHF 18.90. Zehn FR-Bildtexte. Die Bilder zeigen Apple Watch, keine universelle Kompatibilität ableiten. |
+| [Schwarzes Etui](https://luxestyle.ch/fr/products/kartenetui-aus-echtem-leder-621900?variant=68480140771719) · 16778001187207 | 68480140771719 CHF 16.90. Fünf FR-Bildtexte. Sechs bestehende Farbangaben unverändert. DE/FR am Etui und Uhrenladegerät Foto, Auswahl, aktiven Kaufknopf und Formular-ID ohne Absenden geprüft. |
+| [Tasse selbst gestalten](https://luxestyle.ch/fr/products/keramik-tasse-selbst-gestalten?variant=55777979629953#lspod-start) · 15422823465345 | 15 neue FR-Bildtexte für Beispielmotive und unbedruckte Tassen. Vier vorhandene erhalten. 325 ml 55777979629953 CHF 22.90 und 444 ml 55777979662721 CHF 25.90 auf DE/FR mobil bis zum Editor geprüft. Printful 1320/4830, Druckdatei 2700 × 1050 bzw. 2700 × 1140 px. FR-Editor 6.4.0-lx1 verwendet deutsche Schaltflächen. Kein Upload, kein Warenkorbtest mit Motiv. Anderes Produkt als FOTOTASSE-CH. |
+
+**SEO-30** · [Artikel 1002368401793](https://luxestyle.ch/blogs/ratgeber/geschenke-unter-30-franken-2026) hat weiterhin zwei direkte Produktziele. Eines liegt laut Artikel unter CHF 30. Rouge wird dort mit CHF 38.90 aufgeführt. Etui führt zur Kollektion. Vorschauen DE/FR enden bei «Verlegenheit» und «geschütz», Zusammenfassung behauptet «überall ausverkauft». DE/FR-Entwurf mit drei geprüften Varianten, kürzerem Einstieg, ohne pauschales Ladeversprechen, mit FR-Hilfe zu «Bild» und «Vorschau». Redaktion und Titelbild bleiben offen. Die geänderten FR-Produktseiten sind noindex. Keine Einreichung. Im nächsten regulären Lauf den offenen Redaktionseintrag übernehmen und nur nach Freigabe Artikel, Vorschau und Titelbild neu prüfen. Stand der Kaufwache und der übrigen Aufgaben aus R526, keine Wiederholung der Tagesabfragen.
+
+[LUXESTYLE_R527_20261226_MANUELL]
