@@ -65,3 +65,6 @@ body.ruhig .w-karte,body.ruhig .w-pfeile i{animation:none}@media(prefers-reduced
 .w-hud .h-hinweis{top:auto;bottom:calc(var(--ru) + 158px)}
 /* Mindest-Schriftgrössen auf kleinen Bildschirmen */
 @media(max-width:700px){.w-hp b{font-size:16px}.w-kern b{font-size:14px}.w-bk b{font-size:14px}.w-bs{font-size:14px}.w-ruf{font-size:15px}.h-name.ich b{font-size:17px}}
+
+/* v2.1: Hochformat – die v2-Regel oben (bottom:158px+ru) schlug per Kaskade die Hochformat-Regel (top:35%); Hinweiszeile jetzt über dem Bau-Menü, wenn der Bildschirm hoch genug ist */
+@media(max-aspect-ratio:1/1) and (min-height:700px){.w-hud .h-hinweis{bottom:calc(366px + var(--u))}}

@@ -34,9 +34,10 @@
   R.TUERME = {
     bolzen: { name: "Bolzenturm", satz: "Schiesst schnell auf einen Gegner.", k: [40, 45, 75], w: [9, 10, 11.5], d: [10, 17, 27], r: [2.4, 2.9, 3.6], hp: 160 }, frost: { name: "Frostturm", satz: "Bremst alle ringsum.", k: [45, 50, 80], w: [6, 6.8, 7.8], d: [3, 6, 11], r: [1.1, 1.3, 1.6], hp: 180, brems: [0.42, 0.52, 0.62] },
     moerser: { name: "Mörser", satz: "Trifft ganze Gruppen, aber nichts in der Luft.", k: [65, 70, 110], w: [13, 14, 15.5], d: [30, 52, 85], r: [0.5, 0.58, 0.7], hp: 170, knall: [2.3, 2.6, 3.1] }, blitz: { name: "Blitzturm", satz: "Der Funke springt weiter.", k: [70, 80, 120], w: [8, 9, 10], d: [16, 27, 42], r: [1.05, 1.25, 1.5], hp: 150, kette: [3, 4, 6] },
-    sonne: { name: "Sonnenturm", satz: "Heilt und macht euch stärker.", k: [55, 60, 90], w: [6.5, 7.5, 9], d: [3, 5, 8], r: [1, 1, 1], hp: 200, plus: [0.15, 0.25, 0.4] }
+    sonne: { name: "Sonnenturm", satz: "Heilt und macht euch stärker.", k: [55, 60, 90], w: [6.5, 7.5, 9], d: [3, 5, 8], r: [1, 1, 1], hp: 200, plus: [0.15, 0.25, 0.4] },
+    lanze: { name: "Lanzenturm", satz: "Fern, langsam, trifft hart. Auch in der Luft.", k: [80, 90, 140], w: [16, 17.5, 19], d: [55, 95, 150], r: [0.45, 0.5, 0.55], hp: 140 }
   };
-  R.TURMLISTE = ["bolzen", "frost", "moerser", "blitz", "sonne"];
+  R.TURMLISTE = ["bolzen", "frost", "moerser", "blitz", "sonne", "lanze"];
   /* Helden: gleiche Grundwerte, jeder mit eigener Kraft */
   R.HELDEN = [{ name: "Pico", kraft: "Feuerring", satz: "Eine Flammenwelle rund um Pico.", l: 22 }, { name: "Luma", kraft: "Zeitblase", satz: "Darin laufen alle Gegner langsam.", l: 24 }, { name: "Bo", kraft: "Schutzkuppel", satz: "Hält Geschosse ab und heilt.", l: 26 }, { name: "Ria", kraft: "Sternensprung", satz: "Springt hoch und schlägt alles nieder.", l: 20 }];
   /* Karten beim Stufenaufstieg: höchste Stufe, Name, Text */
@@ -76,6 +77,7 @@
   /* def: Einsatz aus einsaetze.js. o: {helden: [{art, waffe, plus: {…}}], stufe 0..3 (3 = Alptraum, v2), saat} */
   R.neu = function (def, o) {
     var K = R.karte(def.karte, def.spiegel, { doppel: def.art === "doppel" }), z = { def: def, K: K, t: 0, n: 0, art: def.art, stufe: o.stufe === undefined ? 1 : o.stufe, saat: (o.saat || 7) >>> 0, ev: [], helden: [], gegner: [], schuesse: [], boese: [], gefahr: [], beute: [], tuerme: [], barr: [], kerne: [], nester: [], zellen: [], zonen: [], pings: [], wunsch: null, teamN: 0, teamWer: -1, teamT: -9, nr: 1, welle: 0, wellen: def.wellen, pause: 7, ruf: [], schrott: def.schrott || 90, xp: 0, rang: 1, tot: 0, serie: 0, serieT: 0, serieMax: 0, gebaut: 0, turmtot: 0, ende: null, wagen: null, chef: null, geholt: 0, brauch: def.brauch || 0, turmart: def.tuerme || R.TURMLISTE, dT: 0 };
+    z.eile = def.eile || (K.b >= 27 ? 1.1 : 1); /* v2.1: grosse Karten – die Wege sind länger, dafür laufen die Gegner etwas schneller */
     var p = o.helden.length; z.leute = p; z.hart = R.HART[z.stufe] * (1 + 0.62 * (p - 1)); z.wucht = R.WUCHT[z.stufe];
     var kernHp = (def.kern || 420) * 2; K.kerne.forEach(function (q, i) { z.kerne.push({ i: i, x: q.x, y: q.y, r: 1.5, hp: kernHp, max: kernHp, schild: 0, ruhe: 0, puls: 4 }); });
     if (def.art === "geleit") { var tor = K.tore[def.start || "1"], D = K.feld([z.kerne[0]]), weg = [[tor.x, tor.y]], x = tor.x, y = tor.y, q = [0, 0]; for (var i = 0; i < 900; i++) { if (M.hypot(x - z.kerne[0].x, y - z.kerne[0].y) < 3) break; richtung(K, D, x, y, q); x += q[0] * 0.25; y += q[1] * 0.25; if (i % 4 === 3) weg.push([x, y]); } var lang = 0; weg.forEach(function (a, i) { if (i) lang += M.hypot(a[0] - weg[i - 1][0], a[1] - weg[i - 1][1]); a[2] = lang; }); z.wagen = { x: tor.x, y: tor.y, r: 1.25, hp: kernHp, max: kernHp, puls: 4, s: 0, lang: lang, weg: weg, v: 0, h: 0, schild: 0, ruhe: 0, wagen: 1 }; z.start = weg[M.min(weg.length - 1, 3)]; }
@@ -208,7 +210,7 @@
     var zeit = 1 - g.brems; z.zonen.forEach(function (q) { if (q.a === "zeit" && M.hypot(q.x - g.x, q.y - g.y) < q.r) zeit = M.min(zeit, 0.26); }); if (g.schlaf > 0) { g.schlaf -= dt; zeit = 0; }
     var ziel = null, dz = 1e9, bau = z.wagen || null; if (!z.wagen) { var kd = 1e9; z.kerne.forEach(function (k) { var d = weit(k, g); if (k.hp > 0 && d < kd) { kd = d; bau = k; } }); } if (!bau) return;
     /* wen greift er an? Helden in der Nähe, sonst den Reaktor */
-    var sehn = G.jagt ? 60 : G.fern ? G.fern : 4.2; z.helden.forEach(function (h) { if (h.hp <= 0) return; var d = weit(h, g); if (d < sehn && d < dz) { dz = d; ziel = h; } }); if (G.knall && !G.jagt || G.schwer) ziel = null; var v = G.v * (g.welleV || 1) * zeit * (g.elite ? 0.82 : 1) * (g.wut > z.t ? 1.35 : 1) * (z.def.eile || 1), vx = 0, vy = 0;
+    var sehn = G.jagt ? 60 : G.fern ? G.fern : 4.2; z.helden.forEach(function (h) { if (h.hp <= 0) return; var d = weit(h, g); if (d < sehn && d < dz) { dz = d; ziel = h; } }); if (G.knall && !G.jagt || G.schwer) ziel = null; var v = G.v * (g.welleV || 1) * zeit * (g.elite ? 0.82 : 1) * (g.wut > z.t ? 1.35 : 1) * (z.eile || 1), vx = 0, vy = 0;
     var gerade = G.fliegt || G.huepft, db = weit(bau, g) - bau.r - g.r; g.lade -= dt * zeit;
     if (G.fern && (ziel || db < G.fern - 1 || g.turmziel)) { /* Werfer: Abstand halten und schiessen */
       var t = ziel || bau, dt2 = weit(t, g); if (dt2 < G.fern && (sicht(z, g, t) || t === bau)) { g.h = drehe(g.h, M.atan2(t.y - g.y, t.x - g.x), dt * 8); if (dt2 < 4.5 && ziel) { vx = -M.cos(g.h) * v * 0.7; vy = -M.sin(g.h) * v * 0.7; } if (g.lade <= 0) { g.lade = 2.3; ev(z, "wirft", { nr: g.nr, x: g.x, y: g.y, w: g.h }); R.kugel(z, g.x, g.y, g.h, 8.5, G.d, 0.28, g.nr); } } else { richtung(K, z.feld, g.x, g.y, o2); vx = o2[0] * v; vy = o2[1] * v; }
@@ -258,6 +260,7 @@
       if (t.art === "frost") { if (t.lade <= 0 && naechster(z, t.x, t.y, w)) { t.lade = 1 / T.r[s]; ev(z, "frost", { i: t.i, x: t.x, y: t.y, r: w }); if (!z.gast) nah(z, t.x, t.y, w + 1, function (g) { if (weit(g, t) - g.r < w) R.treffe(z, g, T.d[s] * plusD, -2, { w: 0, durch: 1, brems: T.brems[s], bremsT: 1.5 }); }); } return; }
       if (z.n % 5 === t.i % 5 || t.ziel && t.ziel.hp <= 0) t.ziel = naechster(z, t.x, t.y, w, { boden: t.art === "moerser", kern: 1 }); var g = t.ziel; if (!g || g.hp <= 0) return; t.h = drehe(t.h, vorhalt(t, g, 22), DT * 9); if (t.lade > 0) return; t.lade = 1 / T.r[s]; var a = M.atan2(g.y - t.y, g.x - t.x);
       if (t.art === "bolzen") { ev(z, "turmschuss", { i: t.i, art: t.art, x: t.x, y: t.y, w: t.h }); z.schuesse.push({ nr: z.nr++, a: "bolzen", x: t.x + M.cos(a) * 1.1, y: t.y + M.sin(a) * 1.1, vx: M.cos(t.h) * 24, vy: M.sin(t.h) * 24, w: t.h, d: T.d[s] * plusD, t: 0, max: w / 24 + 0.05, p: t.st > 2 ? 1 : 0, wer: -2, hat: [], stoss: 1 }); }
+      if (t.art === "lanze") { ev(z, "turmschuss", { i: t.i, art: t.art, x: t.x, y: t.y, w: t.h }); z.schuesse.push({ nr: z.nr++, a: "lanze", x: t.x + M.cos(a) * 1.1, y: t.y + M.sin(a) * 1.1, vx: M.cos(t.h) * 40, vy: M.sin(t.h) * 40, w: t.h, d: T.d[s] * plusD, t: 0, max: w / 40 + 0.05, p: 0, wer: -2, hat: [], stoss: 1 }); }
       if (t.art === "blitz") { ev(z, "turmschuss", { i: t.i, art: t.art, x: t.x, y: t.y, w: a }); kette(z, t, g, T.d[s] * plusD, -2, T.kette[s], { durch: 1 }); }
       if (t.art === "moerser") { var fl = 0.95; ev(z, "turmschuss", { i: t.i, art: t.art, x: t.x, y: t.y, w: a, zx: g.x + g.vx * fl, zy: g.y + g.vy * fl, fl: fl }); if (!z.gast) z.ruf.push({ t: z.t + fl, bombe: 1, x: g.x + g.vx * fl, y: g.y + g.vy * fl, r: T.knall[s], d: T.d[s] * plusD }); }
     });

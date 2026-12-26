@@ -1,12 +1,12 @@
 {
-  "version": "274bda9f7a16c1cd4ce2",
-  "bytes": 169383477,
-  "count": 313,
+  "version": "4faed22a423d61800126",
+  "bytes": 169475092,
+  "count": 324,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 54322,
-      "sha256": "9078f648792cfda4f42b69c4c74641b3a69a0d697604a2b66b9bac4bbf6c8cc6"
+      "bytes": 55073,
+      "sha256": "5072b3928e248b63bcb56f07fc9530ff7d8a97d824b397d270bdb7b79208c59e"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -52,6 +52,11 @@
       "url": "/gitarrenstudio-assets/akustik.js",
       "bytes": 1655216,
       "sha256": "8588e6db3ef6a3c604804b42d77caeeaa5eb43ccf50fc9679974b0b3d47067af"
+    },
+    {
+      "url": "/gitarrenstudio-assets/animationen.js",
+      "bytes": 6940,
+      "sha256": "34b4f9182f7f4aef542bbda3c86fc0a3c4a933e1f40ff3e6b6824abc073c40ae"
     },
     {
       "url": "/gitarrenstudio-assets/anschlag.js",
@@ -207,6 +212,11 @@
       "url": "/gitarrenstudio-assets/daniel-p5.js",
       "bytes": 337514,
       "sha256": "f37f73f957e1a3fe9dd9197e6b4a732f690e0561e0e50e13823ec5e10b76c33d"
+    },
+    {
+      "url": "/gitarrenstudio-assets/daniel-reden.js",
+      "bytes": 7550,
+      "sha256": "ac832bba246756c040931621228ea8a42d8a793021b201ecb02150fd5360cf4f"
     },
     {
       "url": "/gitarrenstudio-assets/daniel-z.js",
@@ -379,6 +389,16 @@
       "sha256": "00de6f32a448db6bcefc67433c6f3c2db1c4f03c86e5c3a5b742060a4cf7cd3c"
     },
     {
+      "url": "/gitarrenstudio-assets/live-gespraech.css",
+      "bytes": 1876,
+      "sha256": "4aee98f1305f251ce29650a80ea80972d512176b38d6ae5fca7937550503514e"
+    },
+    {
+      "url": "/gitarrenstudio-assets/live-gespraech.js",
+      "bytes": 10960,
+      "sha256": "e729cc30b863b446149be98cf2b061bce9f3e4e12f6d14ed637fa030470845b3"
+    },
+    {
       "url": "/gitarrenstudio-assets/livebegleiter.js",
       "bytes": 12899,
       "sha256": "99a55ccbcc6475ab06c27e96d0cc51727dbb2e9de250c98cfccd58eec63f3c44"
@@ -432,6 +452,16 @@
       "url": "/gitarrenstudio-assets/meister.js",
       "bytes": 8646,
       "sha256": "f4adfafc3e64f5172c2e43c3b356c235b64a8f47447e32113ba0a5765f535b23"
+    },
+    {
+      "url": "/gitarrenstudio-assets/meisterklasse.css",
+      "bytes": 1628,
+      "sha256": "1c149fe20fc7b647db63403ba60b3e47672d6cb500b8b100f21b510b5263ef5c"
+    },
+    {
+      "url": "/gitarrenstudio-assets/meisterklasse.js",
+      "bytes": 11052,
+      "sha256": "19c1c81e3f02724f686b0217eaf2f98a408ae3b5e59b21902b8f983a6ae1dc27"
     },
     {
       "url": "/gitarrenstudio-assets/meisterstimme.js",
@@ -544,6 +574,16 @@
       "sha256": "1e4e7ff61ecd742754acbc1f3f0bdd9951079a570761952ef604da4d49efb25c"
     },
     {
+      "url": "/gitarrenstudio-assets/premium.css",
+      "bytes": 3004,
+      "sha256": "1abd8e252fc84d6815a4ce5ab70b51510da6c27199aa78f5a2a80f852aeec82a"
+    },
+    {
+      "url": "/gitarrenstudio-assets/premium.js",
+      "bytes": 24731,
+      "sha256": "d4e733400cb2242ad10c342e7d9ea5aa79a3c86e25c6867f3a384a4be85aa540"
+    },
+    {
       "url": "/gitarrenstudio-assets/profi.js",
       "bytes": 7906,
       "sha256": "c0b0594f9b6f5cc4f81fd3cf8dc9522d08cad90f069fb0ce9a4c84bcee474754"
@@ -637,6 +677,11 @@
       "url": "/gitarrenstudio-assets/salzluft.mp3",
       "bytes": 1681823,
       "sha256": "3a49353f80294fe004efaace5cdb5a823a749350f2559a71f12bb41717eb1fca"
+    },
+    {
+      "url": "/gitarrenstudio-assets/satz-varianten.js",
+      "bytes": 9394,
+      "sha256": "d78fb380819809c8f7a1e04c10dd2cd804d5cf30494f99276d797c1102e1eecc"
     },
     {
       "url": "/gitarrenstudio-assets/schlagmuster.js",
@@ -767,6 +812,11 @@
       "url": "/gitarrenstudio-assets/stueckstimme.js",
       "bytes": 1273399,
       "sha256": "d553682f6b95a95468868b3334e6911a3856da08c3c6e784b01d990310fc6a40"
+    },
+    {
+      "url": "/gitarrenstudio-assets/stufen.js",
+      "bytes": 10339,
+      "sha256": "b020ee51694acb3bcc4899746b5596c5b5b4bd1abf8e255197a1359080a24fa9"
     },
     {
       "url": "/gitarrenstudio-assets/stundenstimme.js",
@@ -1447,6 +1497,11 @@
       "url": "/gitarrenstudio-assets/unterricht.js",
       "bytes": 15326,
       "sha256": "233f2337994af7528ca19bc71899b8e438cc20447d41d63a2888dc4f51eb2919"
+    },
+    {
+      "url": "/gitarrenstudio-assets/verbesserungen.css",
+      "bytes": 3390,
+      "sha256": "877e4abc74ea44a6d172a35e3cc74fc8f6305dde60c5fab92d9dbe737e866111"
     },
     {
       "url": "/gitarrenstudio-assets/videopuls.js",
