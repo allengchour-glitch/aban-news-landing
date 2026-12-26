@@ -720,7 +720,7 @@ const Stage = (() => {
       }
     }
   }
-  function weather(c,k,t,low) {
+  function weather(c,k,t,low,sky) {
     if(k>=4) {
       if(!low) driftingParticles(c,k,t);
       return;
@@ -731,7 +731,7 @@ const Stage = (() => {
       if(!leaf) leaf=paint(24,24,maple);
       ends(c,W,i=>{
         const x=49+(low?0:Math.sin(t*1.6+i)*4), y=i?180:211;
-        line(c,'#391124',2,45,0,x,y-26);
+        line(c,'#391124',2,45,-sky,x,y-26);
         c.drawImage(lamp,x-70,y-70);
       });
     }
@@ -776,9 +776,15 @@ const Stage = (() => {
       }
     }
   }
-  function draw(ctx,index,img,pieces,t,low) {
+  function draw(ctx,index,img,pieces,t,low,sky=0) {
     ctx.save();
-    ctx.drawImage(scenery(index,img),0,0);
+    const scene=scenery(index,img);
+    if(sky>0){
+      // Hintergrund proportional bis zur Bodenlinie aufziehen.
+      const span=W*floor/(floor+sky);
+      ctx.drawImage(scene,(W-span)/2,0,span,floor,0,-sky,W,floor+sky);
+      ctx.drawImage(scene,0,floor-1,W,H-floor+1,0,floor-1,W,H-floor+1);
+    }else ctx.drawImage(scene,0,0);
     if(!low) {
       if(index===4) festivalSky(ctx,t);
       if(index===5) forestSky(ctx,t);
@@ -786,7 +792,7 @@ const Stage = (() => {
       if(index===7) nightSky(ctx,t);
     }
     for(const p of pieces) platform(ctx,index,p,t,low);
-    weather(ctx,index,t,low);
+    weather(ctx,index,t,low,sky);
     ctx.restore();
   }
   return {layout,draw};
