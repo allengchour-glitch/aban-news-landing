@@ -1,12 +1,12 @@
 {
-  "version": "2f56baf2f687ddb20812",
-  "bytes": 169519878,
-  "count": 325,
+  "version": "f7a5fa1bf7294f316be9",
+  "bytes": 169526655,
+  "count": 326,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 53008,
-      "sha256": "34bf5f53996e64f8a5757b1c57464521e46581e5528cd0261c2f9586806514a7"
+      "bytes": 53072,
+      "sha256": "45a8d536a144f43f203e1e9ee173a3af188dece19a3f3ca6dcd3f1a401ee30e6"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -1620,13 +1620,18 @@
     },
     {
       "url": "/gitarrenstudio-assets/erklaerung.css",
-      "bytes": 3711,
-      "sha256": "c6a2b21840b4b31551752f751571f8ece5ac4228a6d84ef334fe89f0f18412d5"
+      "bytes": 4042,
+      "sha256": "a3ecbc7a79a539550a6c50a2ba1e579f0b344250aa1fabe601d6e723a507c649"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",
       "bytes": 23191,
       "sha256": "5d21067ae080b82bcb04a2df0cdb5bdfc847cf0d7550c0cb238630f907f5d792"
+    },
+    {
+      "url": "/gitarrenstudio-assets/live-agent.js",
+      "bytes": 6382,
+      "sha256": "0356fb45f203730fe6571b15e947e70074358c09466ae37a8f3671fc7dddb4d0"
     }
   ]
 }
