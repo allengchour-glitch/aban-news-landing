@@ -1,0 +1,90 @@
+name: CJ-Wache (Bestand und Einkaufspreis)
+
+# Prüft täglich die wichtigsten CJ-Produkte (beworben, verkauft, oft besucht): bei CJ noch da, auf Lager, Einkauf teurer geworden?
+# Schreibt nur das private Shop-Metafeld luxestyle.cj_wache, das die Claude-Sitzung morgens auswertet. Keine Meldung aufs Handy,
+# keine Änderung an Produkten. Im Protokoll stehen Handles und Art des Befunds, keine Einkaufspreise (öffentliches Repo).
+# Skript: automation/cj_wache.mjs · Logik: automation/lib/cj_wache.mjs · Doku: dropship/cj-wache/README.md
+# Zeitplan 1x täglich, 03:47 UTC (04:47 Schweizer Winterzeit), damit das Ergebnis vor dem Morgenblick um 09:43 da ist.
+
+on:
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+    inputs:
+      trocken:
+        description: 'Trockenlauf: prüfen, aber nichts speichern'
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'automation/cj_wache*'
+      - 'automation/lib/cj_wache.mjs'
+      - '.github/workflows/cj-wache.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cj-wache-${{ github.event_name == 'pull_request' && github.ref || 'lauf' }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            automation/cj_wache.mjs
+            automation/cj_wache_test.mjs
+            automation/lib/cj_wache.mjs
+            automation/lib/cj_token.mjs
+            automation/lib/cj_fetch.mjs
+            automation/lib/cj_response.mjs
+            automation/lib/shopify_gql.mjs
+            automation/lib/shopify_host.mjs
+            automation/lib/shopify_secret.mjs
+            dropship/cj-wache/beworben.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests (kein Netz, nachgestelltes Shopify und CJ)
+        run: node automation/cj_wache_test.mjs
+
+  wache:
+    needs: tests
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            automation/cj_wache.mjs
+            automation/lib/cj_wache.mjs
+            automation/lib/cj_token.mjs
+            automation/lib/cj_fetch.mjs
+            automation/lib/cj_response.mjs
+            automation/lib/shopify_gql.mjs
+            automation/lib/shopify_host.mjs
+            automation/lib/shopify_secret.mjs
+            dropship/cj-wache/beworben.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bestand und Einkaufspreis prüfen
+        env:
+          CJ_EMAIL: ${{ secrets.CJ_EMAIL }}
+          CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          TROCKEN: ${{ inputs.trocken }}
+        run: node automation/cj_wache.mjs

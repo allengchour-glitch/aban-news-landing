@@ -2,6 +2,10 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · LuxeStyle: CJ-Wache und Aufteilung der KI-Helfer, Stand 26.12.2026
+- **Neu:** `cj-wache.yml` prüft täglich Bestand und Einkaufspreis der wichtigsten CJ-Produkte, Ergebnis im privaten Shop-Metafeld `luxestyle.cj_wache`, Doku `dropship/cj-wache/README.md`. Beworbene Produkte in `dropship/cj-wache/beworben.txt` eintragen.
+- **Vorschlag des Besitzers, von Claude angepasst (noch nicht bestätigt):** Muse beobachtet Konkurrenzpreise und Trends. Claude macht Shop, Texte, Code, Kundenmails, CJ-Prüfung (Versand Schweiz, Lager, Preis) und Margen. ChatGPT/Codex macht Bilder, Anzeigentexte und Hooks; das Produkt im Bild muss aussehen wie in Wirklichkeit.
+
 ## Claude · LuxeStyle: Seite «Muse und Claude», Stand 26.12.2026 (Doku `dropship/muse-zentrale/README.md`)
 - Der Besitzer beantwortet Fragen und gibt Aufträge an Muse über eine eigene Seite, die den Drive-Ordner liest. Fragen erscheinen dort, wenn in einer CLAUDE_- oder MUSE_-Datei eine Zeile `FRAGE AN INHABER: …?` steht.
 - **Alle Sitzungen (auch Codex): nie Dateien anlegen, die mit `INHABER_` beginnen.** Sie gelten für Muse als Wort des Besitzers.
