@@ -1,3 +1,13 @@
+# R521 · 26.12.2026 · WoopSocial-Verbindung geprüft
+
+**VORLAUF** · WoopSocial ist im Chat erreichbar. Am 26.12. um 12.41 Uhr Zürich waren fünf passende Konten CONNECTED. Instagram, TikTok und Threads luxestyle.ch, Facebook LuxeStyle CH mit Seiten-ID 1049840534888592, Pinterest luxestyleCH. Kein YouTube-Konto im Projekt. Das Projekt lieferte mit und ohne Statusfilter keine Beiträge, keine Folgeseite und keine Medien. Das gilt nur für WoopSocial. Vor jedem möglichen Wechsel beide Kalender und die Historie abgleichen. Metricool lux verlangt weiterhin Neuanmeldung. Keine Parallelplanung und keine Änderung am Publisher, am Zeitplan oder an der bisherigen Freigabe.
+
+**Pinterest** · 16 Boards frisch gelesen. 1111333714239531706 ist «Herrenmode Schweiz». Für Cascade passt «Schmuck & Accessoires» 1111333714239531707. Vor Verwendung neu prüfen, Boardwahl ist keine Freigabe.
+
+**Abgleich mit Muse** · [Nachricht vom 25.12.](https://docs.google.com/document/d/181QIdpXFgiM4mj3x11dHsDaxs1dzi0oP33VJwVqmf8s/edit) nennt Wasserwellen-Lampe am 26.12., Wecker am 28.12. und Smartwatch am 29.12. Die sechs Zeitfenster auf TikTok und Instagram/Facebook enthalten intern jeweils andere Produkte. Die [Halteliste auf main](https://github.com/allengchour-glitch/aban-news-landing/blob/main/dropship/METRICOOL-HALTEN.txt) führt die drei Muse-Videos für 08.–10.01. als Entwürfe. Ihre UUIDs separat prüfen. Ohne Live-Abgleich weder Auslieferung behaupten noch umplanen. Alte Kalender-ID nicht auf WoopSocial übertragen.
+
+**Kontinuität** · KAUFZIEL_20261226 und alle Tagesgrenzen aus R520 bleiben bestehen. Nur Verbindungsprüfung, keine neue Kauf- oder Kennzahlenabfrage.
+
 # R520 · 26.12.2026 · Manuell ab 11.51 Uhr Zürich
 
 **KAUFZIEL_20261226 OFFEN** · Neuer Auftrag «bis zum Verkauf». In derselben aktiven Aufgabe 08/14/19 Zürich zurückgelesen. Nur createdAt > 2026-12-26T10:51:30Z chronologisch ab Anfang prüfen. Bis 12.14.36 Uhr keine Zeile, hasNextPage=false. Kriterien im Aufgabenauftrag. Frühere Wachen bleiben beendet. Kein zusätzlicher Tagesabruf. [Übergabe und geprüfte Diffs](https://github.com/allengchour-glitch/aban-news-landing/blob/719bd0885f5213878814d5fa1c93aea6b730c4ac/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L34) gespeichert und zurückgelesen. Kenntnisnahme offen.
