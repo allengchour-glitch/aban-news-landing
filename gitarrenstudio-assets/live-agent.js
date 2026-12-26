@@ -20,7 +20,7 @@
 
 /* EINZIGE Konfig-Stelle: öffentliche ElevenLabs-Agent-ID hier eintragen,
  * sobald der Agent im Konto des Besitzers erstellt ist. Leer = nicht eingerichtet. */
-const LIVE_AGENT_ID = '';
+const LIVE_AGENT_ID = 'agent_3401mas5ah6feky9a0ysz19e4zd8';
 const LIVE_AGENT_WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
 
 /** Zustand aus der Konfiguration ableiten (testbar, ohne DOM). */

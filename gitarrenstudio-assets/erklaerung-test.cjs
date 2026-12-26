@@ -267,13 +267,13 @@ pruefe('buehne-kompakt-logik', () => {
   assert.ok(css.includes('position:sticky'), 'Sticky-Regel fehlt');
 });
 
-/* 21: Live-Agent (API) – Leerzustand ehrlich, kein Key im Code, Fallback vorhanden */
+/* 21: Live-Agent (API) – Agent-ID eingetragen (Besitzer-Ja 13:38), kein Key im Code, Fallback vorhanden */
 pruefe('live-agent-konfig-und-fallback', () => {
   const LA = require(A('live-agent.js'));
-  assert.strictEqual(LA.LIVE_AGENT_ID, '');
+  assert.strictEqual(LA.LIVE_AGENT_ID, 'agent_3401mas5ah6feky9a0ysz19e4zd8');
   const z = LA.agentZustand();
-  assert.strictEqual(z.bereit, false);
-  assert.ok(z.text.includes('noch nicht eingerichtet'));
+  assert.strictEqual(z.bereit, true);
+  assert.ok(z.text.includes('bereit'));
   const code = fs.readFileSync(path.join(__dirname, 'live-agent.js'), 'utf8');
   assert.ok(!/api[_-]?key\s*[:=]\s*['"][^'"]+/i.test(code), 'API-Key im Frontend gefunden!');
   assert.ok(code.includes('elevenlabs-convai'), 'Widget-Einbettung fehlt');
