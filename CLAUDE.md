@@ -111,6 +111,13 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-26 abends («andere session soll weiter machen speichere»; nur Gedächtnis; Zweig `claude/uebergabe-2612`): Übergabe der Sitzung, die bis 23.12. an Koop, Tempel-Klassiker und Archiv gearbeitet hat. Sie macht hier nicht weiter, jeder darf übernehmen:**
+- **Umleitungsserver für Koop (TURN):** gebaut, wartet auf `TURN_KEY_ID` und `TURN_KEY_API_TOKEN` im Pages-Projekt (Besitzer: «cloudflare später», nicht drängen). Sagt er «Schlüssel ist drin»: nach dem nächsten Deploy `/api/umleitung` messen, Anleitung im Block vom 23.12. mittags.
+- **Bot für das Aufbauspiel in BlueStacks (PR #3446, Entwurf):** wartet darauf, dass der Besitzer in BlueStacks ADB einschaltet; danach nach `bot-last-asylum/README.md` weiter. Die Zeile in `build-pages.sh`, die den Ordner vom Hochladen ausnimmt, muss bleiben.
+- **Index-Liste vom 19.12. (PR #3447, Entwurf):** nicht zusammenführen. Der Zweig trägt auch die Bot-Dateien, der Google-Stand der zehn Seiten war nie gemessen, und seit 26.12. gibt es den neuen Weg (Block darunter).
+- **ElevenLabs:** legt der Besitzer einen neuen Schlüssel als Secret `ELEVENLABS_API_KEY` ab («Schlüssel neu»), kommt er nur mit einem Handstart von `cf-deploy-mainsite.yml` (`einrichten=true`) auf die Seite; danach `/api/gitarre-frage` auf `stimme` prüfen. PR #3562 (Klänge aufnehmen) ist nach «mach keine musik mehr» geschlossen, nicht neu öffnen: Musik und Geräusche macht der Besitzer mit ChatGPT.
+- **Frage ohne Antwort:** Soll Traumhaus auf `spiele.html` in die Archiv-Zeile?
+- **Arbeiten in anderen, privaten Repos** haben dort ihre eigene Übergabe. Dieses Repo ist öffentlich, darum steht hier nichts dazu.
 **📌 2026-12-26 («selbstgestalten und 10 index heute diesmal du machen», «mache eine tool für perfekte komunikation», «installiere alles mögliche», «speichere auch für andere session»; Zweige `claude/selbst-gestalten-2612`, `claude/muse-zentrale-2612`):**
 - **Live-Theme ist `217034654087`** «LuxeStyle – Hell mit Lampe 26.12.2026» (Rückweg `214565814663`), Startseite `sections/lx-home-hell.liquid`, Doku `dropship/helle-startseite-2612/README.md`. Vor Theme-Arbeit trotzdem `themes(roles:MAIN)` lesen. Schreiben ins Live-Theme braucht in Claude-Sitzungen die Freigabe des Besitzers im Dialog.
 - **«Selbst gestalten» neu und live:** Übersicht zeigt zuerst die 16 Artikel mit Druckbeispiel und Preis, alle Texte DE und FR neu, `sg-wohnen` war seit 24.11. ausgeblendet und ist wieder online. Doku `dropship/selbst-gestalten-2612/README.md`. Links ohne `?view=`.
