@@ -377,6 +377,43 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                     generieren.assert_called_once()
                 self.unveraendert(pack, archive, vorher)
 
+    def test_cli_teilmenge_ersetzt_kein_gesamtpaket(self):
+        for lang, prefix in [('de', ''), ('en', 'en-')]:
+            with self.subTest(lang=lang), patch.object(produktbau, 'REPO', self.root), \
+                 patch.dict(sys.modules, {'gemini_text': None}), redirect_stdout(io.StringIO()):
+                eins, zwei, bundle = (prefix + name for name in ('eins', 'zwei', 'alle-kits'))
+                katalog = self.katalog(lang, [
+                    demo_branche(self.root, eins, lang), demo_branche(self.root, zwei, lang),
+                    {'slug': bundle, 'bundle': True}, {'slug': 'extra', 'standalone': True},
+                    {'slug': 'gesperrt', 'available': False},
+                ], self.root / 'auswahl.json')
+                pack, archiv, vorher = self.altstand(bundle, lang)
+
+                def bauen(*auswahl):
+                    argv = ['build_product_pack.py', '--lang', lang, '--catalog', str(katalog),
+                            '--slugs', ','.join(auswahl)]
+                    with patch.object(sys, 'argv', argv):
+                        return produktbau.main()
+
+                for auswahl in [(eins, bundle), (bundle,), (eins, eins, bundle), (eins, zwei, eins, bundle)]:
+                    with self.assertRaises(ValueError):
+                        bauen(*auswahl)
+                    self.unveraendert(pack, archiv, vorher)
+                    self.assertFalse((pack.parent / (eins + '.zip')).exists())
+                self.assertEqual(bauen(eins), 0)
+                self.unveraendert(pack, archiv, vorher)
+                self.assertEqual(bauen(bundle, zwei, 'gesperrt', eins), 0)
+                with zipfile.ZipFile(archiv) as z:
+                    self.assertEqual({name.split('/')[0] for name in z.namelist()},
+                                     {eins, zwei, 'LIESMICH.txt'})
+                # Ein gesperrter Doppeleintrag darf eine aktive Branche nicht ausblenden.
+                vorher = archiv.read_bytes()
+                zeilen = json.loads(katalog.read_text(encoding='utf-8'))
+                self.katalog(lang, zeilen + [{'slug': zwei, 'available': False}], katalog)
+                with self.assertRaises(ValueError):
+                    bauen(eins, bundle)
+                self.assertEqual(archiv.read_bytes(), vorher)
+
     def test_katalogtitel_spickzettel_und_wiederanlauf_beider_sprachen(self):
         kits = self.root / 'downloads/kits'
         with patch.object(produktbau, 'REPO', self.root), patch.object(bau, 'REPO', self.root), \

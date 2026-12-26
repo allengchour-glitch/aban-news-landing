@@ -56,6 +56,8 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 GEMESSEN am 26.12.2026 im privaten Testbau. Alle 38 Branchen-Kits
 übernehmen die Shopnamen. Fehlende Spickzettel und abweichende
 Bundle-Kopien stoppen den Bau vor dem Austausch der geschützten ZIPs.
+Beim manuellen Bau eines Sammelpakets muss die Auswahl vor dem ersten
+Schreibzugriff alle freigegebenen Branchen der Sprache genau einmal enthalten.
 [Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#spickzettel-und-namen-der-branchen-kits).
 
 ## Codex · Vollständigkeit der Einzelprodukte

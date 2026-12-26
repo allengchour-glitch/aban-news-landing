@@ -351,6 +351,13 @@ def main() -> int:
     singles = [s for s in all_slugs if s not in bundles]
     # Branchen-Bundle enthält nur die Branchen-Kits, NICHT die eigenständigen Premium-Produkte.
     bundle_members = [s for s in singles if s not in standalone]
+    if bundles.intersection(all_slugs):
+        # Eine Teilauswahl darf kein vollständiges Sammelpaket überschreiben.
+        # Vor dem ersten Bau prüfen, auch wenn noch alte Branchenordner existieren.
+        erwartet = Counter(k["slug"] for k in rows if k.get("available", True) is True
+                           and not k.get("bundle") and not k.get("standalone"))
+        if not erwartet or Counter(bundle_members) != erwartet:
+            raise ValueError("Für das Bundle alle freigegebenen Branchen genau einmal auswählen.")
     products = {k["slug"]: k for k in rows}
     sub = (args.lang + "/") if args.lang != "de" else ""
     built = 0
