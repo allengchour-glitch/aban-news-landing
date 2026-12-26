@@ -3,6 +3,8 @@
  * Bei Stücken nummeriert firstBar ab dem gewählten Takt. onStep erhält den
  * lokalen Rasterindex ab 0 und beim Beenden der Messung -1. Mit anzeige
  * {felder, takte} stehen eigene Zeichen in den Feldern und Namen am Takt.
+ * onStart meldet einen neuen Versuch, onTakt einen vorläufigen Stand
+ * nach dem ersten von zwei Takten. Nur onGrade zählt für den Lernstand.
  * Optional liefert onGrade({result, extra, exact, bpm}) nach der Messung
  * synchron null oder {message, nextBpm}. Die Zeitwerte sind in Sekunden.
  * Erst der Startknopf fragt nach dem Mikrofon. Beatcheck.close() beendet sie.
@@ -203,7 +205,7 @@
   const colors={N:'#ff97c7',X:'#80dafe',K:'#ffba68',T:'#61decd',g:'#8bbab1',S:'#ff9780',E:'#c2b0ff',A:'#c2b0ff',D:'#c2b0ff'};
   const nameOf = key => /[0-6]/.test(key) ? window.SAITE?.[key]?.name || 'HCDEFGA'[key] : ({E:'Em',A:'Am','.':'·'})[key] || key;
 
-  function open(container,{pattern,bpm,steps,title='',click=true,onGrade,coach,training,firstBar,onStep,anzeige}) {
+  function open(container,{pattern,bpm,steps,title='',click=true,onGrade,coach,training,firstBar,onStep,anzeige,onStart,onTakt}) {
     close();
     if (typeof pattern!=='string'||!/^[KTgSNXEAD0-6.]+$/.test(pattern)||!/[KTgSNXEAD0-6]/.test(pattern)||
         ![8,12,16].includes(steps)||![steps,2*steps].includes(pattern.length)||!Number.isFinite(bpm)||bpm<30||bpm>140) {
@@ -528,6 +530,15 @@
       }
       if(!final){
         if(ohr)r.ziele=result;
+        // Die Eins des Folgetakts kann nahe an der letzten Sechzehntel
+        // liegen. Erst nach ihrem Zuordnungsfenster eine Vorschau zeigen.
+        if(onTakt&&bars===2&&!r.zwischen&&elapsed>=steps*step+windowSize&&r.vorlauf.size<3){
+          r.zwischen=true;
+          const erster=result.filter(x=>x.index<steps);
+          if(erster.length&&erster.filter(x=>x.delta!==null).length>=Math.min(3,erster.length)){
+            try{onTakt({result:erster,extra:extra.filter(t=>Math.round(t/step)<steps),exact,bpm})}catch(_){}
+          }
+        }
         if((teacher||ladder) && r.hits.length && r.displayed!==r.hits.length){
           r.displayed=r.hits.length;
           const last=r.hits[r.hits.length-1];
@@ -774,6 +785,7 @@
       }else r.frame=requestAnimationFrame(()=>paint(r));
     }
     async function start() {
+      try{onStart?.()}catch(_){}
       const continuing=nextBpm!==null;
       if(continuing){
         setTempo(nextBpm);

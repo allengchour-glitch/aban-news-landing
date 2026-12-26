@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="aban-nav" content="off">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Aether Run 3D: Endlos-Lauf in Ego-Sicht | aban news</title>
+<meta name="description" content="Endlos-Runner in Ego-Perspektive: schwebende Inseln, Portale, drei Schwierigkeits-Stufen bis zum Äthersturm. Geist-Rennen gegen deine Bestleistung – lokal, ohne Anmeldung.">
+<link rel="canonical" href="https://abannews.com/aether-run.html">
+<meta property="og:title" content="Aether Run 3D">
+<meta property="og:description" content="Endlos-Lauf in Ego-Sicht über schwebende Inseln. Wie weit kommst du, bevor der Äther dich holt?">
+<meta property="og:image" content="https://abannews.com/assets/neon-flug/aether-cover-v1.webp">
+<meta property="og:url" content="https://abannews.com/aether-run.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abannews.com/assets/neon-flug/aether-cover-v1.webp">
+<link rel="stylesheet" href="/js/aether-run/stil.css?v=1">
+<script src="/js/vendor/three.min.js?v=128"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="fatal" hidden>
+  <h2>WebGL geht hier nicht</h2>
+  <p>Aether Run 3D braucht WebGL für die Ego-Sicht. Dein Browser/Gerät stellt es nicht bereit.</p>
+  <button type="button" onclick="location.reload()">Nochmal versuchen</button>
+</div>
+
+<div id="hud" hidden>
+  <div id="kopf">
+    <div id="werte">
+      <b id="hDistanz">0 m</b>
+      <span id="hPunkte">0</span>
+      <span id="hTempo">TEMPO 14</span>
+      <span id="hLeben"></span>
+    </div>
+    <button id="bPause" type="button" aria-label="Pause">❚❚</button>
+  </div>
+  <div id="hStufe"></div>
+  <div id="hResonanz"><div id="hResonanzFuell"></div></div>
+  <div id="banner" hidden></div>
+  <div id="nah" hidden></div>
+</div>
+
+<main id="menue">
+  <section class="blatt">
+    <p class="reihe">Endlos. Ego-Sicht. Kein Netz, kein Warten.</p>
+    <h1>Aether<br><em>Run 3D</em></h1>
+    <p id="spruch">STAY CLOSE. GO FURTHER. — Renn über schwebende Inseln, spring durch Portale, und lass den Äther hinter dir. Ein Fehler genügt … ausser der Overdrive schützt dich.</p>
+    <button id="bLaufen" class="gross" type="button">LAUFEN<small>Stufe Runner · 1 Leben · Tempo steigt ehrlich</small></button>
+    <div class="stufen">
+      <button class="stufe-btn" data-stufe="gleiter" type="button">Gleiter<small>Sanft · 2 Leben</small><span class="best" id="best-gleiter"></span></button>
+      <button class="stufe-btn" data-stufe="runner" type="button">Runner<small>Standard · 1 Leben</small><span class="best" id="best-runner"></span></button>
+      <button class="stufe-btn" data-stufe="sturm" type="button">Äthersturm<small>Top-Stufe · Punkte ×2</small><span class="best" id="best-sturm"></span></button>
+    </div>
+    <p id="medaillenText" class="klein"></p>
+    <p id="wochenText" class="klein"></p>
+    <div class="paar">
+      <button id="bHilfe" type="button">So geht’s<small>Steuerung &amp; Regeln</small></button>
+      <a class="knopf" href="neon-flug.html">Neon-Flug<small>Das Koop-Spiel für zwei</small></a>
+    </div>
+    <p class="klein ehrlich">Geist-Rennen und Wochen-Distanz sind <b>lokal auf diesem Gerät</b> – keine Server, keine fremden Zahlen. Für echtes Zusammenspiel zur gleichen Zeit gibt es Neon-Flug.</p>
+  </section>
+</main>
+
+<section id="hilfe" class="blatt deck" hidden>
+  <h2>So geht’s</h2>
+  <ul class="regeln">
+    <li><b>Spur wechseln:</b> A/D oder ←/→ · Wischen links/rechts</li>
+    <li><b>Springen:</b> Leertaste/W · Wischen hoch · Tipp rechts unten</li>
+    <li><b>Gleiten/Ducken:</b> S/↓ · Wischen runter · Tipp links unten</li>
+    <li><b>Äther-Dash:</b> Umschalt – kostet 3 Resonanz, gibt Schub</li>
+    <li><b>Pause:</b> P oder Esc</li>
+  </ul>
+  <p>Barrieren überspringen, unter Balken durchgleiten, Lücken im Sprung oder per Rampe im Gleitflug nehmen. Wände und Schwebesteine: ausweichen. Ringe und knappe Manöver füllen die <b>Resonanz</b> – voll heisst 5 Sekunden <b>Overdrive</b>: doppelte Punkte und ein Schild gegen genau einen Fehler.</p>
+  <p>Alle 500 m wechselt ein Portal die Welt (Basalt → Orbit → Perihelion). Das Tempo steigt sichtbar im HUD – keine versteckten Tricks.</p>
+  <button id="bHilfeZu" class="gross" type="button">Verstanden</button>
+</section>
+
+<section id="pause" class="blatt deck" hidden>
+  <h2>Pause</h2>
+  <button id="bWeiter" class="gross" type="button">Weiter</button>
+  <button id="bNeustart" type="button">Neustart</button>
+  <button id="bMenueP" type="button">Zum Menü</button>
+  <div class="einstellungen">
+    <label><input type="checkbox" id="chkTon"> Ton</label>
+    <label><input type="checkbox" id="chkTipp"> Tipp-Zonen (Handy)</label>
+    <label><input type="checkbox" id="chkNeigung"> Neigung steuert Spur (Handy, Standard aus)</label>
+  </div>
+  <p id="grafikText" class="klein"></p>
+</section>
+
+<section id="ergebnis" class="blatt deck" hidden>
+  <p class="reihe">Lauf vorbei</p>
+  <h2 id="eDistanz">0 m</h2>
+  <p id="eGrund"></p>
+  <div class="zahlen">
+    <div><b id="ePunkte">0</b><span>Punkte</span></div>
+    <div><b id="eRinge">0</b><span>Ringe</span></div>
+    <div><b id="eNah">0</b><span>Nah dran</span></div>
+  </div>
+  <p id="eMedaille" class="auszeichnung"></p>
+  <p id="eRekord" class="auszeichnung"></p>
+  <p id="eWoche" class="klein"></p>
+  <button id="bNochmal" class="gross" type="button">Nochmal<small>Leertaste geht auch</small></button>
+  <button id="bMenueE" type="button">Zum Menü</button>
+</section>
+
+<script type="module" src="/js/aether-run/spiel.mjs?v=1"></script>
+</body>
+</html>

@@ -171,6 +171,27 @@ dialog.innerHTML=`
  <div id="sdMessung" hidden>
     <button id="sdZurueck">‹ Zur Etüde</button>
     <p id="sdTestinfo">Mit Kopfhörern spielen. Der Test prüft die Einsätze aller Stimmen zusammen. Gleichzeitige Töne zählen als ein Anschlag. Tonhöhe und Griff bleiben offen.</p>
+    <p id="sdZwischen" role="status" hidden></p>
+    <section id="sdTaktcoach" aria-label="Rhythmusvergleich" hidden>
+      <div id="sdTaktWahl" role="group" aria-label="Takt zum Anhören und Üben"></div>
+      <strong id="sdTaktName"></strong>
+      <div id="sdTaktAudio">
+        <button id="sdVorbild" aria-pressed="false">Vorbild</button>
+        <button id="sdNachklang" aria-pressed="false" hidden>Dein Timing</button>
+        <button id="sdHalbtakt" aria-label="Vergleich in halbem Tempo" aria-pressed="false">½×</button>
+      </div>
+      <progress id="sdTaktLauf" aria-label="Wiedergabe im Takt" hidden></progress>
+      <small id="sdTaktStatus" role="status"></small>
+      <div id="sdTaktVergleich" hidden>
+        <div id="sdTaktSkala"><span>← Früh</span><span id="sdTaktFenster"></span><span>Spät →</span></div>
+        <div id="sdTaktZeilen" role="group" aria-label="Anschlag für Daniels Tipp wählen"></div>
+        <p id="sdTaktRat" role="status"></p>
+        <div id="sdTaktWeiter">
+          <button id="sdTakt3d"></button>
+          <button id="sdTaktNeu">Neu messen</button>
+        </div>
+      </div>
+    </section>
     <div id="sdCheck"></div>
  </div>`;
 document.body.append(dialog);
@@ -705,7 +726,7 @@ function still(){
   $('Sprechen').textContent='Anhören';
 }
 function stop(){
-  tonZu();
+  taktcoach?.stop();tonZu();
   ++lauf;aktiv=false;
   cancelAnimationFrame(frame);
   still();window.Sound?.stop();
@@ -815,7 +836,9 @@ async function spielen(){
     $(training?'Auftrag':'Hinweis').textContent='Audio konnte nicht gestartet werden. Bitte erneut versuchen.';
   }
 }
+let taktcoach;
 function testZu(){
+  taktcoach?.schliessen();taktcoach=null;
   ++messId;window.Beatcheck?.close();$('Check').replaceChildren();
   $('Messung').hidden=true;$('Main').hidden=false;$('Titel').textContent=lied?'Musikstücke':'Etüden';
   if(training){
@@ -825,16 +848,36 @@ function testZu(){
   }
   bilanz();empfehlung();
 }
+function schlagUeben(n,e,tempo){
+  testZu();trainingZu();
+  wahlTakt=n;if(lied)bereichWaehlen(n);
+  spur.value='alle';modus.value='beispiel';$('Zeitlupe').value='1';
+  kamera('rechts');trainingOeffnen([n]);
+  // Der angetippte Schlag hat Vorrang vor dem gespeicherten Vorschlag.
+  training.fokus=e.art==='passt'?null:{bar:n,i:e.i,grund:e.art,delta:e.delta};
+  training.tempo=tempo;$('Anfang').value=tempo;
+  tafel(n,false);zeige(e.i);bereit(e.i);trainingAnzeigen();dialog.scrollTop=0;
+}
 function pruefen(){
   stop();
   if(training){training.fertig=false;training.hinweis='';trainingAnzeigen()}
   const bars=probe();
   const id=++messId,def=P.pruefung(u,bars);
+  $('Testinfo').hidden=false;
   $('Testinfo').textContent=taktnamen(bars)+(lied?' · '+u.rolle:'')+'. '+
     'Mit Kopfhörern spielen. Der Test prüft alle Anschläge in deinen Tabs. Gleichzeitige Töne zählen als ein Anschlag. Tonhöhe und Griff bleiben offen.';
   $('Main').hidden=true;$('Messung').hidden=false;$('Titel').textContent='Timing-Test';
   $('Zurueck').focus();dialog.scrollTop=0;
-  window.Beatcheck.open($('Check'),{...def,bpm:training?.tempo??bpm,title:u.titel,click:true,
+  const tempo=training?.tempo??bpm;
+  if(gruppe===3){
+    const legende=Array.from(new Set(def.pattern)).filter(k=>k!=='.').map(k=>k+' = '+P.klang[k]);
+    $('Testinfo').textContent=legende.join(' · ')+'. Mit Kopfhörern spielen. Das Mikro misst den Zeitpunkt, die Schlagart gibt Daniel vor.';
+    taktcoach=window.StudienTaktcoach.oeffnen({$,def,bars,bpm:tempo,zeigen:schlagUeben});
+  }
+  const coach=taktcoach;
+  window.Beatcheck.open($('Check'),{...def,bpm:tempo,title:u.titel,click:true,
+    onStart:coach?.start,onTakt:coach?.zwischen,
+    onStep:i=>{if(i===-1&&id===messId)coach?.ende()},
     onGrade(d){
       if(!dialog.open||id!==messId)return;
       const x=P.bilanziere(d,def.firstBar);
@@ -850,6 +893,7 @@ function pruefen(){
         speichern({...info,takt:voll?-1:bars[0],...(sitzt&&voll?{best:d.bpm}:{})});
       }
       tag.geuebt(u.id,bars);bilanz();empfehlung();
+      coach?.ergebnis(d,fokus);
       const text=ergebnis.takte.map(t=>'Takt '+(t.bar+1)+' · '+t.genau+' von '+t.gesamt+
         (t.extra?' (+'+t.extra+')':'')).join(' / ');
       if(fokus){
@@ -913,11 +957,17 @@ function oeffnen(ziel){
   window.DanielCoach?.mikroAus?.();
   window.FragDaniel?.stumm?.();
   const data=laden(),wunsch=katalog.find(x=>x.id===ziel?.uebung)||katalog.find(x=>x.id===data.aktuell)||katalog[0];
-  const musik=lieder.find(x=>x.id===(ziel?.lied||data.lied))||null;
+  const rhythmus=ziel?.rhythmus==='1'||ziel?.rhythmus==='beide';
+  const musik=lieder.find(x=>x.id===(ziel?.lied||(rhythmus?'':data.lied)))||null;
   const g=gruppen.findIndex(([,list])=>list.includes(wunsch));
   aufgabe(g,gruppen[g][1].indexOf(wunsch),musik);
   dialog.showModal();dialog.scrollTop=0;bild3d();
   const params=new URLSearchParams(location.search);
+  if(rhythmus&&gruppe===3){
+    wahlTakt=ziel.rhythmus==='1'?0:-1;
+    if(lied)bereichWaehlen(wahlTakt);
+    regler();tafel(0);pruefen();return;
+  }
   if(params.get('mikro')==='1')$('TonCheck').checked=true;
   if(params.get('training')==='1')trainingOeffnen();
   if(params.get('tag')==='1')$('TagBtn').click();
@@ -975,7 +1025,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   for(const id of ['sdDirekt','sdKurs','sdMehrStart'])document.getElementById(id).onclick=oeffnen;
   const params=new URLSearchParams(location.search);
   if(params.get('studien')==='1')window.addEventListener('load',()=>oeffnen({
-    uebung:params.get('uebung'),lied:params.get('lied')
+    uebung:params.get('uebung'),lied:params.get('lied'),rhythmus:params.get('rhythmus')
   }),{once:true});
 });
 })();
