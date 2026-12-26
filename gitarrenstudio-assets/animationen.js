@@ -136,9 +136,187 @@ function tunerWinkelGrad(cent) {
   return c * 0.8;
 }
 
+/* ---- Anatomie & Gesicht (Besitzer 13:17/13:19: «perfekte hände, arme,
+ * handgelenke» + «gesicht auch perfekt und kopf und alles») ----
+ * EHRLICHKEIT ZUM RIG: Das eigentliche 3D-Rig Daniels liegt in den
+ * Bestands-Dateien des Studios (Bewegungs-/Hand-Module) und in Claudes
+ * PR #3570 (kurswechsel.js, Finger-Lift) – hier wird NICHT behauptet,
+ * welche Knochen das Modell hat. Dieses Modul liefert die anatomischen
+ * SOLL-Werte und Prüf-Funktionen als Parameter, die ein Renderer auf
+ * seine vorhandenen Knoten abbildet:
+ *  - Hat das Rig Finger-Glieder (Grund/Mitte/Ende), gelten die Posen unten.
+ *  - Hat es nur einen Kiefer-Knoten, gilt die Kiefer-Annäherung beim Sprechen
+ *    (sprechMund) – KEINE Lippensynchron-Behauptung.
+ *  - Fehlt ein Knoten (z. B. Augenlider), ist die zugehörige Funktion der
+ *    Soll-Wert für den Tag, an dem das Rig ihn bekommt – Grenze im Bericht.
+ * Fein-Clipping am echten Rendering entscheidet nur das Auge (Geräte-Test). */
+
+/* Gelenk-Grenzen in Grad [min, max] – anatomisch plausibel, keine Überstreckung. */
+const GELENK_GRENZEN = {
+  griffHandgelenkBeugung: [-15, 25],   // weitgehend neutral, kein «Schwanenhals»
+  griffHandgelenkSeite: [-10, 10],
+  fingerGrundgelenk: [0, 90],
+  fingerMittelgelenk: [0, 100],
+  fingerEndgelenk: [0, 70],
+  daumenBeugung: [0, 50],
+  schlagHandgelenkBeugung: [-20, 20],
+  schlagHandgelenkNachlauf: [0, 8],    // Follow-Through in Grad
+  ellbogenBeugung: [15, 120],
+  schulterHeben: [0, 8],               // Schulter bleibt unten (max. 8° «Heben»)
+  kopfNicken: [-12, 18],
+  kopfDrehen: [-55, 55],
+  kopfNeigen: [-18, 18],
+  kieferOeffnung: [0, 1],              // normiert
+  halsVerzoegerungMs: [40, 90],        // Hals folgt dem Kopf minimal verzögert
+};
+
+/* Griff-Posen (Soll): Winkel je Finger [grund, mittel, ende] in Grad,
+ * Daumen hinter dem Hals gegenüber Zeige-/Mittelfinger, Handgelenk neutral.
+ * Em: Mittel A-Saite Bund 2, Ring D-Saite Bund 2 (Standardgriff, Kurs-Material).
+ * Am: Zeige B-Saite Bund 1, Mittel D-Saite Bund 2, Ring G-Saite Bund 2. */
+const GRIFF_POSEN = {
+  Em: { handgelenk: 5, daumen: { position: 'hinter-hals', gegenueber: 'mittel', beugung: 15 },
+    finger: { zeige: [8, 10, 5], mittel: [55, 40, 20], ring: [55, 40, 20], klein: [20, 15, 10] } },
+  Am: { handgelenk: 5, daumen: { position: 'hinter-hals', gegenueber: 'zeige-mittel', beugung: 15 },
+    finger: { zeige: [50, 35, 15], mittel: [55, 40, 20], ring: [55, 40, 20], klein: [20, 15, 10] } },
+};
+
+/** Pose gegen die Gelenk-Grenzen prüfen → Liste der Verletzungen (leer = ok). */
+function posePruefen(pose) {
+  const fehler = [];
+  if (!pose) return ['keine-pose'];
+  const g = GELENK_GRENZEN;
+  if (pose.handgelenk < g.griffHandgelenkBeugung[0] || pose.handgelenk > g.griffHandgelenkBeugung[1]) fehler.push('handgelenk-ausserhalb-neutral');
+  for (const [name, w] of Object.entries(pose.finger || {})) {
+    if (w[0] < g.fingerGrundgelenk[0] || w[0] > g.fingerGrundgelenk[1]) fehler.push(name + '-grundgelenk');
+    if (w[1] < g.fingerMittelgelenk[0] || w[1] > g.fingerMittelgelenk[1]) fehler.push(name + '-mittelgelenk');
+    if (w[2] < g.fingerEndgelenk[0] || w[2] > g.fingerEndgelenk[1]) fehler.push(name + '-endgelenk');
+  }
+  if (pose.daumen && pose.daumen.position !== 'hinter-hals') fehler.push('daumen-nicht-hinter-hals');
+  return fehler;
+}
+
+/** Wechsel-Bewegung als EINE zusammenhängende Bewegung: Arm/Handgelenk führen
+ *  (easeInOut auf t), Finger folgen minimal verzögert (t um 0.08 verschoben) –
+ *  wie echt: erst bewegt sich der Arm, die Finger formen sich unterwegs. */
+function poseZwischen(poseA, poseB, t) {
+  const arm = easeInOut(t);
+  const fingerT = easeInOut(Math.min(1, Math.max(0, (t - 0.08) / 0.92)));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const out = { handgelenk: lerp(poseA.handgelenk, poseB.handgelenk, arm),
+    daumen: { ...poseB.daumen, beugung: lerp(poseA.daumen.beugung, poseB.daumen.beugung, arm) }, finger: {} };
+  for (const name of Object.keys(poseA.finger)) {
+    out.finger[name] = poseA.finger[name].map((w, i) => lerp(w, poseB.finger[name][i], fingerT));
+  }
+  return out;
+}
+
+/** Sprung-Prüfung: grösste Gelenk-Änderung zwischen zwei Frames (Grad).
+ *  Schwelle SETZUNG: 25° pro Frame bei 10 Zwischenframes = kein sichtbarer Sprung. */
+function wechselMaxSprung(poseA, poseB, frames = 10) {
+  let max = 0; let vorher = poseZwischen(poseA, poseB, 0);
+  for (let i = 1; i <= frames; i++) {
+    const p = poseZwischen(poseA, poseB, i / frames);
+    for (const name of Object.keys(p.finger)) {
+      for (let g = 0; g < 3; g++) max = Math.max(max, Math.abs(p.finger[name][g] - vorher.finger[name][g]));
+    }
+    max = Math.max(max, Math.abs(p.handgelenk - vorher.handgelenk));
+    vorher = p;
+  }
+  return max;
+}
+
+/* Schlaghand-Kinematik: Bewegung aus Unterarm-Drehung + lockerem Handgelenk,
+ * Ellbogen-Anteil klein, symmetrisch für Ab-/Aufschlag, Nachlauf inklusive. */
+const ANSCHLAG_KINEMATIK = {
+  quelle: 'unterarm-rotation', ellbogenAnteilMax: 0.15, handgelenkAnteil: 0.35, unterarmAnteil: 0.5,
+  nachlaufGrad: 6, nachlaufMs: 90, ruheposition: 'ueber-schallloch', schulterMaxHebenGrad: 8,
+};
+/** Anschlag-Winkel (Grad) zur Phase 0..1 eines Schlags; aufschlag = gespiegelt. */
+function anschlagWinkel(phase, richtung = 'ab') {
+  const basis = Math.sin(Math.min(1, Math.max(0, phase)) * Math.PI) * 22;
+  return richtung === 'auf' ? -basis : basis;
+}
+
+/* ---- Gesicht & Kopf ---- */
+/* Blinzeln: unregelmässige Intervalle (2.2–5.4 s, deterministisch geseedet),
+ * Schliessung 120 ms. Rückgabe: Lid-Schluss 0..1 zur Zeit tMs. */
+function _blinzelIntervalle() {
+  const out = []; let seed = 42;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  let t = 1200;
+  for (let i = 0; i < 64; i++) { out.push(t); t += 2200 + Math.floor(rnd() * 3200); }
+  return out;
+}
+const BLINZEL_STARTS = _blinzelIntervalle();
+function blinzelZustand(tMs) {
+  for (const start of BLINZEL_STARTS) {
+    if (tMs >= start && tMs <= start + 240) {
+      const ph = (tMs - start) / 240;
+      return ph < 0.5 ? ph * 2 : (1 - ph) * 2;   // 120 ms zu, 120 ms auf
+    }
+    if (start > tMs) break;
+  }
+  return 0;
+}
+
+/* Blickführung: Blick wechselt VOR der Hand (Vorlauf 100–200 ms, SETZUNG 150). */
+const BLICK_ZIELE = {
+  erklaeren: { ziel: 'schueler', vorlaufMs: 0 },
+  vormachen: { ziel: 'griffhand', vorlaufMs: 0 },
+  zuhoeren: { ziel: 'schueler', vorlaufMs: 0 },
+  feedback: { ziel: 'schueler', vorlaufMs: 0 },
+  akkordwechsel: { ziel: 'griffbrett', vorlaufMs: 150 },
+};
+function blickZiel(zustand) { return BLICK_ZIELE[zustand] || BLICK_ZIELE.zuhoeren; }
+
+/* Sprechen: Kiefer-Öffnung 0..1 folgt einem Silben-Rhythmus, NUR solange TTS
+ * aktiv ist; in Sprech-Pausen (alle ~1.4 s für 180 ms) schliesst der Mund
+ * vollständig. Ohne TTS immer 0 (kein Dauer-Offen, kein Flattern).
+ * Annäherung über EINEN Kiefer-Knoten – keine Lippensynchron-Behauptung. */
+function sprechMund(ttsAktiv, tMs) {
+  if (!ttsAktiv) return 0;
+  const zyklus = tMs % 1400;
+  if (zyklus > 1220) return 0;                       // Sprech-Pause: Mund zu
+  const silbe = Math.abs(Math.sin(tMs / 95));        // ~Silben-Takt
+  const huelle = 0.55 + 0.45 * Math.sin((zyklus / 1220) * Math.PI);
+  return Math.min(1, silbe * huelle + 0.08);
+}
+
+/* Mimik-Basis je Zustand (dosiert, keine Grimassen): Werte 0..1, die UI
+ * überblendet weich (zustandUebergangMs). */
+const MIMIK = {
+  erklaeren: { laecheln: 0.25, konzentration: 0.2 },
+  vormachen: { laecheln: 0.1, konzentration: 0.6 },
+  zuhoeren: { laecheln: 0.15, konzentration: 0.8 },
+  erfolg: { laecheln: 0.6, konzentration: 0.2 },
+  korrektur: { laecheln: 0.2, konzentration: 0.65 },
+  feedback: { laecheln: 0.3, konzentration: 0.4 },
+};
+function mimik(zustand) { return MIMIK[zustand] || MIMIK.erklaeren; }
+
+/* Kopf: dezentes Nicken im Takt (aus dem Nacken, max. 1.5°), beim Erklären aus.
+ * Hals folgt verzögert – der Renderer nutzt halsVerzoegerungMs aus den Grenzen. */
+function kopfNicken(bpm, tMs, zustand) {
+  if (zustand === 'erklaeren' || reduzierteBewegung()) return 0;
+  return Math.sin((2 * Math.PI * tMs) / (schlagMs(bpm) * 2)) * 1.5;
+}
+/** Kopf-Winkel gegen Grenzen prüfen (für Zustandswechsel-Posen). */
+function kopfPruefen({ nicken = 0, drehen = 0, neigen = 0 } = {}) {
+  const fehler = [];
+  const g = GELENK_GRENZEN;
+  if (nicken < g.kopfNicken[0] || nicken > g.kopfNicken[1]) fehler.push('kopf-nicken');
+  if (drehen < g.kopfDrehen[0] || drehen > g.kopfDrehen[1]) fehler.push('kopf-drehen');
+  if (neigen < g.kopfNeigen[0] || neigen > g.kopfNeigen[1]) fehler.push('kopf-neigen');
+  return fehler;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { SAITEN_HZ, SAITEN_TAU, schlagMs, fingerVorlaufMs, easeInOut,
     fingerZwischen, saitenAuslenkung, atmungPx, aufDemBeat, DANIEL_UNSICHER,
     weicherWert, metronomPuls, taktFortschritt, wechselSichtbar, wechselVoranzeigeAb,
-    zustandUebergangMs, haltungGrad, leistungReduzieren, tunerWinkelGrad };
+    zustandUebergangMs, haltungGrad, leistungReduzieren, tunerWinkelGrad,
+    GELENK_GRENZEN, GRIFF_POSEN, posePruefen, poseZwischen, wechselMaxSprung,
+    ANSCHLAG_KINEMATIK, anschlagWinkel, blinzelZustand, BLICK_ZIELE, blickZiel,
+    sprechMund, MIMIK, mimik, kopfNicken, kopfPruefen };
 }
