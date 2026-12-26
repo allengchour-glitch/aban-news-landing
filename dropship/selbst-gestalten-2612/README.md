@@ -31,10 +31,12 @@ Besitzer 26.12.: «selbstgestalten und 10 index heute diesmal du machen». Ausle
 - `templates/collection.luxe-gestalten.json`: neue Reihenfolge. Danach `templateSuffix` «luxe-gestalten» für die sechs Sammlungen setzen,
   damit die saubere Adresse dieselbe Ansicht zeigt.
 - Geprüft im Test-Theme `217062015367`: erster Artikel bei 604 px, Höhe 4 422 px, Farbwechsel wie bisher, DE/FR/IT, 390 und 1280 px, 0 JS-Fehler.
-- **Stand steht in `SHARED-MEMORY.md`.** Rückweg: Dateien aus `sicherung/` ins Live-Theme schreiben, `templateSuffix` leeren.
+- **LIVE 26.12.2026, 17:05 UTC** (Freigabe des Besitzers für genau diesen Schreiblauf): `live_sg.mjs`, sechs Dateien zurückgelesen GLEICH, danach `suffix.mjs`
+  für die sechs Sammlungen. Live geprüft: Startseite → Kachel → Kategorie → Artikel → Gestalter, 390 und 1280 px, DE und FR, 0 JS-Fehler.
+- Rückweg: Dateien aus `sicherung/` ins Live-Theme schreiben, `ZURUECK=1 node suffix.mjs`.
 
 ## Zehn Index-Seiten (`index-zehn.txt`)
-- **Bing, ChatGPT-Suche, DuckDuckGo:** 25 Adressen per IndexNow gemeldet, HTTP 200 (26.12. ca. 15:40 UTC).
+- **Bing, ChatGPT-Suche, DuckDuckGo:** 25 Adressen per IndexNow gemeldet, HTTP 200 (26.12. ca. 15:20 UTC), die sechs Übersichten und die Startseite nach dem Umbau noch einmal.
 - **Google:** Der Knopf «Indexierung beantragen» hat keine Schnittstelle. Auftrag für Muse liegt im Drive-Postfach
   (`CLAUDE_2026-12-26_1700_google-indexierung-10-seiten`), Muse braucht dafür das Ja des Besitzers im Hauptchat.
 - **Messweg ohne Search Console:** Firecrawl-Suche `site:luxestyle.ch selbst gestalten` zeigt Google-Treffer (Adressen mit `srsltid`).
