@@ -1,3 +1,13 @@
+# R524 · 26.12.2026 · Nachmittag
+
+**KAUFZIEL_20261226 OFFEN** · Shopify nach createdAt > 2026-12-26T10:51:30Z bis 13:00:20Z ohne Bestellung oder weitere Seite. Ab Start gemäss §22 weiterprüfen. #1059 UNFULFILLED. Keine neue Fortura- oder BFS-Antwort. Alte Wachen beendet. R519-Tagesabrufe und R524 WoopSocial heute nicht wiederholen.
+
+**SEO-KAUFWEG** · [R524 mit IDs, Links und Konflikten](https://github.com/allengchour-glitch/aban-news-landing/blob/cb644eebf2960c37930be10169190b947d7991cf/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L151) im Commit und auf dem Branch bestätigt. FR Tastatur 14 und Uhr sieben Ergänzungen erledigt. Die eine FR-Beschreibung 15479417635201 wartet auf Ja zu Gewicht und doppelter Laufzeit. Lokaler Test r524/test.cjs. SEO-30 unverändert. Keine Ads- oder Themeänderung.
+
+**VORLAUF** · Nur WoopSocial. Fünf verbundene Konten ohne Einträge, YouTube fehlt. 26.12.–02.01. alle Kanäle dort offen, Altstatus unbekannt. Alte Termine nie aus dem Plan als ausgeliefert werten. 475886852 mit Bild Black, gespeichertes Ziel unbekannt. Vor 20.05 Geisterlampe 485711407 mit auswahl-offen und Muse-Konflikt nachlesen. R522-Motivkonflikte und drei gehaltene Entwürfe bleiben offen. Seit R523 keine neuen Muse-Dateien im Postfach. Heute zwischen 09.24 und 09.27 Änderungen an den drei Meta-Creatives belegt, damit keine sichere Übertragung auf gestern.
+
+**SOCIAL_WACHSTUM_1212** · WoopSocial 19.–25.12. UTC nur Teilwerte. Pinterest 19.–22.12. 1,57 Speicherungen und 18,02 Klicks je 1’000 Impressionen auf Kontoebene. Keine Einzelpostwerte. 26.12. Instagram Reel Cascade, Vergleich aus R516 Wanduhr 112 Aufrufe Ø 3,165 s und Rosen 23 Ø 2,039 s. Nur ersten Einblender «Was hält den Tropfen?» testen. Entscheidung erst im ersten Tagesabruf ab 72 Stunden nach PUBLISHED. R524-Prüfwerkzeug für Originale lokal. R519-Drehkarte bleibt.
+
 # R523 · 26.12.2026 · Manueller Zwischenstand
 
 **KAUFZIEL_20261226 OFFEN** · Enge Abfrage ab createdAt > 2026-12-26T10:51:30Z bis 12:50:58Z ohne Bestellung oder Folgeseite. Nach §22 ab Start prüfen. Alte Ziele beendet. #1059 UNFULFILLED, kein neuer Fortura- oder BFS-Beleg. R519-Tagesgrenze erhalten.
