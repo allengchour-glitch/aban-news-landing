@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-24 12:27 UTC, Stand 2026-12-25 21:46 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-24 12:27 UTC, Stand 2026-12-26 00:14 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **58'822**
-- Optionen mit englischen Werten (Kandidaten): 1'685
+- Produkte gesehen: **59'420**
+- Optionen mit englischen Werten (Kandidaten): 1'712
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 5'021
+- Werte mit unbekanntem Wort (unverändert): 5'120
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 54
+- übersprungen «kleidungsstueck-im-wert»: 55
 - übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -157,5 +157,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 131, `inner` 98, `high` 91, `core` 89, `light` 86, `french` 84, `size` 74, `elegant` 73, `one` 66, `opp` 66, `of` 57, `cherry` 56, `color` 54, `×` 54, `powder` 51, `four` 50, `⟨satzbau:nomen-vor-farbe⟩` 48, `carbon` 48, `⟨satzbau:nomen-nomen⟩` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `lotus` 44, `shell` 43, `bear` 41, `avocado` 40, `chain` 39, `basic` 38, `star` 37, `dark` 36, `full` 35, `two` 33, `to` 33, `space` 33, `⟨satzbau:material-vor-farbe⟩` 31, `tc` 31, `old` 31, `three` 30, `sky` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `li` 30, `fabric` 29, `end` 29, `royal` 28, `diamond` 28, `bicolor` 28, `about` 28, `code` 27, `tea` 27, `blossom` 27, `water` 27, `gel` 26, `stickers` 26, `happy` 25, `decoration` 24, `⟨satzbau:praeposition⟩` 24, `you` 24, `high5cm` 24, `inside` 23, `eyelashes` 23, `cover` 22, `cool` 22
+`⟨satzbau:adjektiv-vor-nomen⟩` 131, `inner` 99, `core` 91, `high` 91, `light` 86, `french` 84, `elegant` 76, `size` 76, `one` 66, `opp` 66, `of` 57, `cherry` 56, `color` 55, `×` 54, `four` 51, `powder` 51, `⟨satzbau:nomen-vor-farbe⟩` 48, `carbon` 48, `⟨satzbau:nomen-nomen⟩` 46, `lotus` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `bear` 41, `avocado` 40, `chain` 39, `basic` 39, `dark` 37, `star` 37, `full` 35, `yards` 35, `⟨satzbau:material-vor-farbe⟩` 34, `two` 34, `to` 34, `space` 33, `tc` 31, `old` 31, `li` 31, `three` 30, `sky` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `fabric` 29, `end` 29, `royal` 28, `diamond` 28, `bicolor` 28, `about` 28, `code` 27, `tea` 27, `blossom` 27, `water` 27, `gel` 26, `stickers` 26, `happy` 25, `decoration` 24, `inside` 24, `⟨satzbau:praeposition⟩` 24, `you` 24, `high5cm` 24, `the` 23, `eyelashes` 23
 
