@@ -6,6 +6,7 @@ class KV { // wie Cloudflare KV, wahlweise mit blindem Fleck für einen anderen 
   constructor() { this.m = new Map(); this.blind = false; }
   async put(k, v, o = {}) { this.m.set(k, { v, metadata: o.metadata, ttl: o.expirationTtl }); }
   async get(k, art) { const e = this.blind ? null : this.m.get(k); return e ? art === "json" ? JSON.parse(e.v) : e.v : null; }
+  async getWithMetadata(k) { return {metadata:this.blind ? null : this.m.get(k)?.metadata}; }
   async delete(k) { this.m.delete(k); }
   async list({ prefix }) { return { list_complete: true, keys: this.blind ? [] : [...this.m].filter(([k]) => k.startsWith(prefix)).map(([name, e]) => ({ name, metadata: e.metadata })) }; }
 }
@@ -84,4 +85,22 @@ for (const k of ["put", "get", "list", "delete"]) delete kv[k];
 // Bremse
 ip = "2.2.2.2"; zeit += 60e3; let s = 200, i = 0; while (s === 200 && i++ < 60) s = (await ruf({ ...p, art: "gruss" })).s; gleich([s, i], [429, 26]);
 ip = "3.3.3.3"; gleich((await ruf({ action: "list" })).s, 200);
+// Gleichzeitige Gesuche. Nur die Annahme für das gesuchte Spiel beendet die eigene Suche.
+zeit += 60000;
+setzeLager(new Lager());
+const duo = await Promise.all([A,B].map((token,i)=>ruf({action:"join",token,name:i ? "Tom" : "Mia"})));
+zeit += 2000;
+const suche = {action:"suche", spiel:"tempel", art:"locker"};
+for (const token of [A,B]) gleich((await ruf({...suche,token})).s,200);
+const offen = async () => (await ruf({action:"list"})).players.filter(q => q.suche).map(q => q.id).sort();
+const zusage = {action:"post", art:"ja", token:A, name:"Mia", an:duo[1].id};
+zeit += 2000;
+gleich((await ruf({...zusage,spiel:"jump"})).s,200);
+gleich(await offen(),duo.map(q => q.id).sort());
+gleich((await ruf({...zusage,spiel:"tempel"})).s,200);
+gleich(await offen(),[duo[1].id]);
+setzeLager(new Lager());
+gleich(await offen(),[duo[1].id]);
+zeit += 600000;
+gleich(await offen(),[]);
 console.log("arcade-online: " + n + " Prüfungen grün");

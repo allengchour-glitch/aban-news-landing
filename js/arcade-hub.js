@@ -230,7 +230,7 @@
         fehler.textContent = e.status === 429 ? "Zu viele Änderungen. Warte kurz und versuche es erneut." : "Änderung fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.";
       } finally { for (const b of st.querySelectorAll("button,select")) b.disabled = false; }
     };
-    st.append(vorschau,el("p","", "Dein Spitzname und deine Figur sind online sichtbar. Das Gesuch ist 10 Minuten öffentlich. Wer mitspielen möchte, schickt dir eine private Einladung."),fehler,
+    st.append(vorschau,el("p","", "Dein Spitzname und deine Figur sind online sichtbar. Die Suche endet nach 10 Minuten oder sobald du eine Einladung für dieses Spiel annimmst."),fehler,
       knopf(!O.sichtbar ? "Online gehen und posten" : alt ? "Suche aktualisieren" : "Suche posten",()=>senden(false),"knopf gelb"));
     if (alt) st.append(knopf("Suche beenden",()=>senden(true)));
     blatt(el("h2","",alt ? "Deine Suche" : "Mitspieler suchen"),st);
@@ -247,7 +247,12 @@
         if (q.self) return entwurf();
         const fehler = el("p","fehler"), st = el("div","stapel");
         st.append(el("p","",s.n + " · " + stile[art]), fehler,knopf(O.sichtbar ? "Einladen und starten" : "Online gehen und einladen",async () => {
-          if (O.sichtbar || await online_an()) einladen(spiel,[q],fehler);
+          const frisch = O.leute?.find(a => a.id === q.id);
+          if (!aktuell(frisch) || frisch.suche.bis !== bis) {
+            fehler.textContent = "Die Suche ist abgelaufen oder wurde geändert. Öffne die Liste erneut.";
+            return;
+          }
+          if (O.sichtbar || await online_an()) einladen(spiel,[frisch],fehler);
         },"knopf gelb"), knopf("Profil ansehen",()=>person(q)));
         blatt(el("h2","",q.name),st);
       },"angebot");

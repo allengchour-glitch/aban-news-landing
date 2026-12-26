@@ -35,6 +35,7 @@ const ART = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".m
 // Die echte Funktion functions/api/arcade-online.js mit einem Speicher im Arbeitsspeicher.
 const speicher = new Map();
 const KV = {
+  getWithMetadata: async (k) => ({ metadata: speicher.get(k)?.bis > Date.now() ? speicher.get(k).metadata : null }),
   put: async (k, v, o = {}) => void speicher.set(k, { v, metadata: o.metadata, bis: Date.now() + (o.expirationTtl || 1e6) * 1000 }),
   get: async (k) => (speicher.get(k)?.bis > Date.now() ? JSON.parse(speicher.get(k).v) : null),
   delete: async (k) => void speicher.delete(k),
