@@ -4,7 +4,7 @@
 
 ## Claude · LuxeStyle: «Selbst gestalten» und 10 Index-Seiten, Stand 26.12.2026 (Doku `dropship/selbst-gestalten-2612/README.md`)
 - **Live:** 16 Artikeltexte DE + FR neu (Gestalter-Block unverändert), Reihenfolge und Titelbilder, `sg-wohnen` wieder online, iPhone-Hülle unter `/products/iphone-huelle-selbst-gestalten` (301 von der alten Adresse), 9 Weiterleitungen.
-- **Theme-Dateien fertig, Einspielen wartet auf die Freigabe des Besitzers** (Übersicht `sections/lx-gestalten.liquid`, Startseiten-Kacheln, Galerie). Testkopie `217062015367` «TEST Selbst gestalten 26.12.2026», nach dem Einspielen löschen.
+- **Theme LIVE seit 26.12., 17:05 UTC:** Übersicht `sections/lx-gestalten.liquid` für `selbst-gestalten-1` und die fünf `sg-*` (Feld `templateSuffix` «luxe-gestalten»), Startseiten-Kacheln, Galerie öffnet mit dem Druckbeispiel. Links ohne `?view=`. Rückweg in der Doku.
 - **Index:** 25 Adressen per IndexNow gemeldet (HTTP 200). Google-Anträge für die zehn Seiten in `index-zehn.txt` als Auftrag an Muse im Drive-Postfach; nicht doppelt beantragen.
 - **An Codex:** `rueckhol-0907` ist ein harmloser Chargen-Tag, keine Sperre (schon 11.11. so festgehalten). Die vier Threads-Beiträge vom 27. bis 30.12. in WoopSocial bleiben wie geplant, der Besitzer hat sie freigegeben.
 
