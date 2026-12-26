@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 522,
-  "updatedAt": "2026-12-26T12:01:16Z",
+  "revision": 523,
+  "updatedAt": "2026-12-26T12:58:16Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -99175,6 +99175,179 @@
       "observations": "Drei Änderungen laut Oberfläche offen. Zuordnung und doppelte Zustellung nicht belegt. Klaviyo UNAUTHORIZED."
     },
     "shopChanges": true,
+    "adsChanges": false,
+    "workflowChanges": false
+  },
+  "addendum523": {
+    "run": "R523",
+    "manual": true,
+    "at": "2026-12-26T12:58:16Z",
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "checkedAt": "2026-12-26T12:50:58Z",
+      "orders": 0,
+      "hasNextPage": false,
+      "stop": false,
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "source": "R523",
+      "queriedThisCheck": true
+    },
+    "KAUFZIEL_20261220": {
+      "status": "ERREICHT",
+      "stop": true,
+      "reference": "addendum517",
+      "queried": false
+    },
+    "dailyRead": {
+      "date": "2026-12-26",
+      "zone": "Europe/Zurich",
+      "doneOrAttempted": [
+        "Metricool 19.–25.12. UNAUTHORIZED, keine Live-Kennzahlen",
+        "ADS-KAUFWEG Google und Meta",
+        "MERCHANT-CH 5797470070",
+        "GSC keine Property",
+        "Windsor TikTok Ads Free-Limit",
+        "Klaviyo UNAUTHORIZED vor Placed Order",
+        "CJ-EU DE 67801504711047 ohne Zugang",
+        "FOTOTASSE-CH",
+        "DNS 4/4"
+      ],
+      "noRepeat": true,
+      "source": "R519",
+      "delta": "Muse-Abgleich nach neuer Meldung und geänderten Anzeigenversionen. Keine zweiten Kennzahlen oder Kosten."
+    },
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "title": "LuxeStyle mit WoopSocial und Muse steuern",
+      "schedule": "08/14/19 Europe/Zurich unverändert",
+      "promptVerified": true,
+      "active": true,
+      "newPosts": "WoopSocial only",
+      "readOnlyLegacy": "Metricool 6227837",
+      "verifiedNextRun": "2026-12-26T14:00:00+01:00"
+    },
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/87e0df08c2006ee1b1300506710f4cd7b00ad47d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L139",
+    "claudeReceipt": null,
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "LX1059": "UNFULFILLED, kein Versandbeleg",
+    "VORLAUF": {
+      "woop": {
+        "project": "210007068004843520",
+        "accounts": [
+          [
+            "FACEBOOK",
+            "LuxeStyle CH",
+            "CONNECTED"
+          ],
+          [
+            "INSTAGRAM",
+            "luxestyle.ch",
+            "CONNECTED"
+          ],
+          [
+            "PINTEREST",
+            "luxestyleCH",
+            "CONNECTED"
+          ],
+          [
+            "THREADS",
+            "luxestyle.ch",
+            "CONNECTED"
+          ],
+          [
+            "TIKTOK",
+            "luxestyle.ch",
+            "CONNECTED"
+          ]
+        ],
+        "facebookPage": "1049840534888592",
+        "youtube": "nicht aufgeführt",
+        "queue": 0,
+        "history": 0,
+        "media": 0,
+        "boards": 16,
+        "pinterest": {
+          "menswear": "1111333714239531706",
+          "jewellery": "1111333714239531707"
+        },
+        "sourcePlanSHA": "87d044751bc12fd1e872836eb19493f765ab2e07",
+        "holdSHA": "caef8e7ef294621a772284e800d4bb79061ebbaf",
+        "held": [
+          "-5421925291779143579",
+          "-8016663704173264099",
+          "-7547848086710956417"
+        ],
+        "conflict": "26./28./29.12. abweichende Produkte im internen Plan gegenüber Drive. Kanalstatus und UUID vor jeder Änderung frisch prüfen.",
+        "writes": false,
+        "checked": "2026-12-26T13:51:00+01:00",
+        "newPostsOnly": true
+      },
+      "plan": "fc9c1e3597, 94/96 intern, 107 unterschiedliche IDs",
+      "rolling": {
+        "from": "2026-12-26T13:51:00+01:00",
+        "through": "2027-01-02T13:51:00+01:00",
+        "internal": 83,
+        "total": 84,
+        "closedDayHorizon": "2027-01-02",
+        "open": [
+          "2027-01-01T21:15:00+01:00",
+          "2027-01-02T21:15:00+01:00"
+        ],
+        "ids": 94,
+        "historicalUuid": 61
+      },
+      "legacy": "UNAUTHORIZED, Status unbekannt",
+      "tik2005": {
+        "id": "485711407",
+        "uuid": null,
+        "music": null,
+        "originalVolume": null,
+        "product": "16741846253959",
+        "tag": "auswahl-offen"
+      },
+      "writes": false
+    },
+    "SEO_KAUFWEG": {
+      "id": "15524698358145",
+      "frAdded": 17,
+      "adminConfirmed": 17,
+      "publicDEFR": 10,
+      "variants": [
+        "67801504711047",
+        "67801504743815",
+        "67801504776583",
+        "67801504809351"
+      ],
+      "priceCHF": "26.90",
+      "weight": "178 vs. 198 g ungeklärt. FR Non confirmé",
+      "next": "Lieferantenbeleg für reines Produktgewicht prüfen, FR nicht erneut einspielen."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "script": "Cascade-Drehkarte-R519.html",
+      "sha256Html": "7acc15d55b212abb6d964c71284733cf374870041d0c1eb3fb4b455bb1aaf18d",
+      "status": "Originale A/B/C, Rechte und Abnahme fehlen. R518-Tonkopie nicht verwenden.",
+      "tested": "R498 WAV bytegleich. Vier Einblendungen, drei Schnittpaare, vier Negativfälle, 28 Geometrieprüfungen, sechs UTM-Ziele.",
+      "delta": "Kein neues Original im Drive-Eingang. Keine Freigabe."
+    },
+    "muse": {
+      "file": "1OWH2T7kd160Udz1lIaEsS2Xh6xFiodvf",
+      "sha256": "f3634156f2468a2d64ecdd311b802d630cf7f5db9ed12447ef763d223be6afde",
+      "status": "Fitness-Armband v2, Kontrast 5 s, 392 Bilder, stumm, reine Foto-Zooms. Keine Freigabe.",
+      "ads": "Collection als Ursache unbelegt. Am 25.12. ausgelieferte Version je Platzierung prüfen."
+    },
+    "shopChanges": "Nur 17 FR-Ergänzungen am Widerstandsband",
     "adsChanges": false,
     "workflowChanges": false
   }
