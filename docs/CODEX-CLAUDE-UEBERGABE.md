@@ -1,5 +1,33 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Spickzettel und Namen der Branchen-Kits
+
+QUELLE Die [deutsche](../shop.html) und die [englische Shopseite](../en/shop.html)
+nennen für jedes Branchen-Kit einen Spickzettel als PDF, Prompts und eine Checkliste.
+
+GEMESSEN am 26.12.2026 im privaten Testbau. Ohne das PDF für Arztpraxen
+oder mit einer abgeschnittenen Kopie meldete der bisherige Bau in beiden
+Sprachen Erfolg. Bei 14 deutschen und 19 englischen Kits wichen die
+Überschriften in Anleitung und Standardprompts vom Katalog ab.
+
+Der Katalogbau übernimmt den Titel und prüft die Pflichtdateien im ZIP.
+Für das PDF prüft er Kennung, Endmarke und Übereinstimmung mit der
+Sprachquelle. Der geschützte Bau vergleicht zusätzlich alle Dateien der
+Branchenordner im Bundle mit den geprüften Einzelpaketen.
+
+GEMESSEN im lokalen Wiederanlauf mit Testschlüssel. Bei den vier
+PDF-Fehlern blieben die bisherigen 52 geschützten ZIPs bytegleich.
+Nach Wiederherstellung stimmten alle 38 Branchentitel und beide Bundles.
+Der Abgleich der kopierten Ausgabe bestätigte 32 deutsche und 20 englische
+Paketzuordnungen. PDF-Inhalt, echte Zahlungen und Zustellung sind damit
+nicht geprüft.
+
+Bei einem Abbruch zuerst Titel und Spickzettel der gemeldeten Branche
+unter `downloads/branchen` oder `downloads/branchen/en` prüfen.
+Bei einer Abweichung im Bundle auch die Einzelpakete prüfen. Nach Korrektur
+`python3 -B -m unittest discover -s tools -p 'test_kit_build.py'`
+und den regulären Seitenbau erneut ausführen. Keine Testarchive hochladen.
+
 ## Pflichtdateien der Einzelprodukte
 
 GEMESSEN am 26.12.2026. Im lokalen Test ersetzte ein ZIP mit einer Anleitung

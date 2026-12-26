@@ -24,7 +24,11 @@ mkdir -p _site
 if command -v python3 >/dev/null 2>&1; then
   # Wie bei der privaten Lieferprüfung nur mit den Projektmodulen und der
   # Standardbibliothek bauen. Eine fehlende Pflichtdatei stoppt vor dem Kopieren.
-  python3 -I -B automation/build_kit_zips.py
+  python3 -I -B automation/build_kit_zips.py || {
+    rc=$?
+    echo "Paketbau gestoppt. Beim gemeldeten Kit die Quelle und Sprache prüfen, bei Bundles die Einzelpakete abgleichen. Nach Korrektur den Seitenbau erneut starten." >&2
+    exit "$rc"
+  }
 elif [ -n "${DOWNLOAD_SALT:-}" ]; then
   echo "FEHLER: Geschützte Kit-ZIPs benötigen Python — Deploy abgebrochen." >&2
   exit 1

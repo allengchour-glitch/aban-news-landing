@@ -20,6 +20,13 @@ spec.loader.exec_module(bau)
 produktbau = sys.modules[bau.build_bundle.__module__]
 
 
+def demo_branche(root, slug, lang, title="Demo"):
+    pdf = root / produktbau.branchen_pdf(slug, lang)
+    pdf.parent.mkdir(parents=True, exist_ok=True)
+    pdf.write_bytes(b"%PDF-1.4\nNUR TEST " + slug.encode() + b"\n%%EOF\n")
+    return {"slug": slug, "title": title}
+
+
 class EinzelpaketFrischTest(unittest.TestCase):
     def test_entfernte_quellinhalte_bleiben_nicht_im_neuen_paket(self):
         for lang in ('de', 'en'):
@@ -261,7 +268,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                     self.assertIn('checkliste.md', z.namelist())
 
     def test_direktaufruf_leitet_pflicht_aus_richtiger_sprache_ab(self):
-        self.katalog('de', [{'slug': 'demo', 'standalone': False}])
+        self.katalog('de', [demo_branche(self.root, 'demo', 'de')])
         self.katalog('en', [{'slug': 'demo', 'standalone': True}])
         with patch.object(produktbau, 'REPO', self.root), patch.object(produktbau, 'gen_prompts', return_value='NUR DEMOPROMPTS') as generieren:
             archive = produktbau.build_single('demo', 'de')
@@ -337,7 +344,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
         for lang in ('de', 'en'):
             with self.subTest(lang=lang):
                 self.katalog(lang, [{'slug': 'demo', 'standalone': True}])
-                custom = self.katalog(lang, [{'slug': 'demo'}], self.root / 'gewaehlt-generisch.json')
+                custom = self.katalog(lang, [demo_branche(self.root, 'demo', lang)], self.root / 'gewaehlt-generisch.json')
                 argv = ['build_product_pack.py', '--lang', lang, '--slugs', 'demo', '--catalog', str(custom)]
                 with patch.object(produktbau, 'REPO', self.root), patch.object(sys, 'argv', argv), \
                      patch.object(produktbau, 'gen_prompts', return_value='NUR DEMOPROMPTS'), redirect_stdout(io.StringIO()):
@@ -361,7 +368,8 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                         with self.assertRaises(ValueError):
                             produktbau.main()
                     generieren.assert_not_called()
-                self.katalog(lang, [{'slug': slug, 'standalone': True, 'available': False}, {'slug': 'freigegeben'}])
+                self.katalog(lang, [{'slug': slug, 'standalone': True, 'available': False},
+                                    demo_branche(self.root, 'freigegeben', lang)])
                 with patch.object(produktbau, 'REPO', self.root), \
                      patch.object(produktbau, 'gen_prompts', return_value='NUR FREIGEGEBENE DEMOPROMPTS') as generieren, \
                      patch.object(sys, 'argv', argv[:-1] + [slug + ',freigegeben']), redirect_stdout(io.StringIO()):
@@ -369,13 +377,52 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                     generieren.assert_called_once()
                 self.unveraendert(pack, archive, vorher)
 
+    def test_katalogtitel_spickzettel_und_wiederanlauf_beider_sprachen(self):
+        kits = self.root / 'downloads/kits'
+        with patch.object(produktbau, 'REPO', self.root), patch.object(bau, 'REPO', self.root), \
+             patch.object(bau, 'KITS', kits), patch.dict(os.environ, {'DOWNLOAD_SALT': 'nur-demo'}, clear=True), \
+             patch.dict(sys.modules, {'gemini_text': None}), redirect_stdout(io.StringIO()):
+            for lang, slug, title, label, datei in (
+                ('de', 'aerzte', 'KI-Starter-Kit für Ärzte & Praxen', 'Ärzte & Praxen', 'ki-schnellstart-aerzte.pdf'),
+                ('en', 'en-aerzte', 'AI Starter Kit for Doctors & Practices', 'Doctors & Practices', 'en/ki-quickstart-aerzte.pdf'),
+            ):
+                with self.subTest(lang=lang):
+                    bundle = 'bundle-' + lang
+                    rows = [demo_branche(self.root, slug, lang, title), {'slug': bundle, 'bundle': True}]
+                    self.katalog('de', rows if lang == 'de' else [])
+                    self.katalog('en', rows if lang == 'en' else [])
+                    pdf = self.root / 'downloads/branchen' / datei
+                    original = pdf.read_bytes()
+                    self.assertEqual(bau.main(), 0)
+                    vorher = {p.name: p.read_bytes() for p in kits.iterdir()}
+                    for defekt in (None, b'', b'HTML statt PDF', original[:-6]):
+                        if defekt is None:
+                            pdf.unlink()
+                        else:
+                            pdf.write_bytes(defekt)
+                        self.assertEqual(bau.main(), 1)
+                        self.assertEqual({p.name: p.read_bytes() for p in kits.iterdir()}, vorher)
+                        with patch.object(sys, 'argv', ['build_product_pack.py', '--lang', lang, '--slugs', slug]):
+                            with self.assertRaises((FileNotFoundError, ValueError)):
+                                produktbau.main()
+                    neu = original.replace(b'NUR TEST', b'NEUER TEST')
+                    pdf.write_bytes(neu)
+                    self.assertEqual(bau.main(), 0)
+                    for key, prefix in [(slug, ''), (bundle, slug + '/')]:
+                        with zipfile.ZipFile(kits / (bau.dl_hash(key, 'nur-demo') + '.zip')) as z:
+                            self.assertEqual(z.read(prefix + pdf.name), neu)
+                            anleitung = z.read(prefix + 'LIESMICH.txt').decode()
+                            self.assertTrue(anleitung.startswith(title + ' — '))
+                            self.assertIn(pdf.name, anleitung)
+                            self.assertIn(label, z.read(prefix + 'prompts.md').decode().splitlines()[0])
+
     def test_gesperrtes_produkt_fehlt_im_echten_bundle_und_im_freigegebenen_satz(self):
         for lang in ('de', 'en'):
             with self.subTest(lang=lang):
                 blocked = 'gesperrt-' + lang
                 members = ['branche-eins-' + lang, 'branche-zwei-' + lang]
                 bundle = 'bundle-' + lang
-                rows = [{'slug': m} for m in members] + [
+                rows = [demo_branche(self.root, m, lang) for m in members] + [
                     {'slug': blocked, 'standalone': True, 'available': False}, {'slug': bundle, 'bundle': True}]
                 self.katalog('de', rows if lang == 'de' else [])
                 self.katalog('en', rows if lang == 'en' else [])
@@ -404,7 +451,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
         for lang in ('de', 'en'):
             with self.subTest(lang=lang):
                 blocked = 'gesperrt-' + lang
-                rows = [{'slug': 'branche-' + lang}, {'slug': blocked, 'standalone': True, 'available': False},
+                rows = [demo_branche(self.root, 'branche-' + lang, lang), {'slug': blocked, 'standalone': True, 'available': False},
                         {'slug': 'defekte-pflichtquelle-' + lang, 'standalone': True}]
                 self.katalog('de', rows if lang == 'de' else [])
                 self.katalog('en', rows if lang == 'en' else [])
@@ -426,7 +473,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
             for zustand in ('fehlt', 'leer', 'nullbyte', 'nur-anleitung'):
                 with self.subTest(lang=lang, zustand=zustand):
                     slug = 'eigen-' + lang + '-' + zustand
-                    self.katalog('de', [{'slug': 'branche'}] + ([{'slug': slug, 'standalone': True}] if lang == 'de' else []))
+                    self.katalog('de', [demo_branche(self.root, 'branche', 'de')] + ([{'slug': slug, 'standalone': True}] if lang == 'de' else []))
                     self.katalog('en', [{'slug': slug, 'standalone': True}] if lang == 'en' else [])
                     curated = self.root / 'content/packs' / lang / slug
                     if zustand != 'fehlt':
@@ -511,19 +558,31 @@ class KitBauTest(unittest.TestCase):
 
     def catalog(self, de, en):
         for lang, rows in [("", de), ("-en", en)]:
+            if isinstance(rows, list):
+                for row in rows:
+                    if isinstance(row, dict) and isinstance(row.get("slug"), str) and row["slug"]:
+                        row.setdefault("title", "Demo")
             (self.root / f"data/kit-catalog{lang}.json").write_text(json.dumps(rows))
 
-    def archive(self, slug, lang, **kwargs):
+    def archive(self, slug, lang, members=None, **kwargs):
         out = self.root / "fixtures" / (lang + "-" + slug + ".zip")
         with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_STORED) as z:
-            z.writestr("DEMO.txt", "NUR-ERFUNDENE-TESTDATEN")
+            if members:
+                z.writestr("LIESMICH.txt", "TEST-BUNDLE")
+            for member in members or [slug]:
+                demo_branche(self.root, member, lang)
+                pdf = self.root / produktbau.branchen_pdf(member, lang)
+                prefix = member + "/" if members else ""
+                z.write(pdf, prefix + pdf.name)
+                for name in ("prompts.md", "checkliste.md", "LIESMICH.txt"):
+                    z.writestr(prefix + name, "NUR-ERFUNDENE-TESTDATEN")
         return out
 
     def run_build(self, single=None, bundle=None, salt=" demo-salt\n"):
         stdout = io.StringIO()
         with patch.object(bau, "REPO", self.root), patch.object(bau, "KITS", self.kits), \
              patch.object(bau, "build_single", side_effect=single or self.archive), \
-             patch.object(bau, "build_bundle", side_effect=bundle or (lambda s, members, lang: self.archive(s, lang))), \
+             patch.object(bau, "build_bundle", side_effect=bundle or (lambda s, members, lang: self.archive(s, lang, members))), \
              patch.dict(os.environ, {"DOWNLOAD_SALT": salt}, clear=True), redirect_stdout(stdout):
             rc = bau.main()
         self.assertFalse(list((self.root / "automation").glob(".kit-bau-*")))
@@ -554,15 +613,38 @@ class KitBauTest(unittest.TestCase):
     def test_bundle_kommt_nach_einzelpaketen_ohne_standalone_im_bundle(self):
         self.catalog([{"slug": "bundle", "bundle": True}, {"slug": "demo"}, {"slug": "eigen", "standalone": True}], [])
         order = []
-        def single(slug, lang, *, require_curated=None):
+        def single(slug, lang, *, require_curated=None, kit_title=None):
             self.assertEqual(require_curated, slug == 'eigen')
+            self.assertEqual(kit_title, None if require_curated else "Demo")
             order.append(slug)
             return self.archive(slug, lang)
         def bundle(slug, members, lang):
             self.assertEqual(order, ["demo", "eigen"])
             self.assertEqual(members, ["demo"])
-            return self.archive(slug, lang)
+            return self.archive(slug, lang, members)
         self.assertEqual(self.run_build(single=single, bundle=bundle)[0], 0)
+
+    def test_lesbares_bundle_mit_vertauschter_oder_fehlender_datei_stoppt(self):
+        self.catalog([{"slug": "demo"}, {"slug": "bundle", "bundle": True}], [])
+        def abweichung(slug, members, lang):
+            pfad = self.archive(slug, lang, members)
+            with zipfile.ZipFile(pfad) as z:
+                dateien = {name: z.read(name) for name in z.namelist()}
+            if ersatz is None:
+                del dateien["demo/ki-schnellstart-demo.pdf"]
+            elif ersatz == b"ZUSATZ":
+                dateien["gesperrt/prompts.md"] = ersatz
+            else:
+                dateien["demo/prompts.md"] = ersatz
+            with zipfile.ZipFile(pfad, "w") as z:
+                for name, daten in dateien.items():
+                    z.writestr(name, daten)
+            return pfad
+        for ersatz in [None, b" ", b"PROMPTS EINER ANDEREN BRANCHE", b"ZUSATZ"]:
+            with self.subTest(ersatz=ersatz):
+                self.assertEqual(self.run_build(bundle=abweichung)[0], 1)
+                self.old_unchanged()
+        self.assertEqual(self.run_build()[0], 0)
 
     def test_fehler_nach_erster_zip_gibt_keinen_teilbestand_frei(self):
         self.catalog([{"slug": "demo"}, {"slug": "kaputt"}], [])
@@ -704,6 +786,7 @@ class DeploySperreTest(unittest.TestCase):
             proc = subprocess.run([shutil.which("bash"), "-c", self.prefix()], cwd=root,
                 env={"PATH": str(bin_dir) + os.pathsep + os.environ["PATH"], "DOWNLOAD_SALT": "nur-demo"}, capture_output=True, timeout=10)
             self.assertEqual(proc.returncode, 17, proc.stderr)
+            self.assertIn(b"Paketbau gestoppt", proc.stderr)
             self.assertFalse((root / "weiter").exists())
 
     def test_python_fehlend_blockiert_nur_mit_konfiguriertem_salt(self):
