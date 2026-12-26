@@ -5918,3 +5918,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | Referenzfoto, R498 und Materialeingang geprüft. Vier Texteinblendungen als SRT auf Bildgrenzen geprüft. | Kein neuer Muse-Bericht, keine Originale A/B/C und keine Rechtebelege. Ein Drehbuch, kein fertiger Film. |
 
 [LUXESTYLE_R525_20261226_MANUELL]
+
+### 16.11 Uhr Zürich · R526 · Inhaberentscheid nach R525
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| WoopSocial | Nach «ja mach beides» drei bestehende Threads-Kanalbeiträge einzeln auf Entwurf gesetzt. Konto, Zeit, Text, Foto und IDs vor und nach geprüft. [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/c5f54a7d76d9158827de222834af5b4b75aa0c0c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L199). | Lampe, Uhr und Drucker DRAFT. Nur Wecker 28.12. 11 Uhr weiterhin terminiert. Kein neuer Post. Altzugriff UNAUTHORIZED. Sieben fällige Alt-IDs ungeklärt. |
+| Kaufweg | Deutsche Versandantwort am Mini-Drucker korrigiert, FR-Text unverändert mit neuer Quelle abgeglichen. 16 mobile Zustände geprüft. | CHF 4.90 unter CHF 50 nach Rabatt öffentlich bestätigt. IndexNow DE HTTP 200, Aufnahme unbekannt. Keine Tarifänderung. |
+| SEO und Muse | Muse-Hinweise am Wecker und an der Katzenhängematte geprüft. Drei fehlende FR-Bildtexte der Hängematte ergänzt. Zehn mobile Zustände vor und nach verglichen. | 3/3 öffentlich bestätigt. Beide Titel bereits vollständig. SEO-30 bleibt bei zwei direkten Zielen. Kein neuer Film oder Rechtebeleg. |
+| Kaufwache | Shopify, Gmail, Muse- und Materialeingang sowie aktive Automation geprüft. | Bis 16.11.38 Uhr kein neuer Auftrag seit 11.51.30. #1059 ohne Versandbeleg. Kein neuer BFS-Bescheid. Nächster regulärer Lauf um 19 Uhr. |
+
+[LUXESTYLE_R526_20261226_MANUELL]
