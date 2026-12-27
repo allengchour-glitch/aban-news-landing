@@ -1,3 +1,11 @@
+# R533 · 27.12.2026 · Hundeflasche und Fototasse
+
+[Prüfmappe mit Texten und Kalender](https://docs.google.com/spreadsheets/d/1530jCrbzt0yMrno5aTKGHhK4gJSmPLme/edit) · [Übergabe an Claude und Muse](https://docs.google.com/document/d/1fJH-3vMxaz-yIPb7qWfcbYWXMeThPuHWfF7eX3lpRTc/edit). Beide Dateien im Postfach zurückgelesen. Empfang offen. Die Inhaberfrage zu 769920 steht einmal in der Übergabe. Sie betrifft nur DE-Titel und DE/FR-Beschreibung. Die Variante Blau 550 ml hat die richtige Formular-ID 68359138017671, aber beide Beschreibungen nennen nur 350 ml. Richtigen FR-Titel erhalten. Prüfauftrag an Muse für den heutigen Profilweg des archivierten Instagram-Beitrags 471877812. Keine Wiederholung.
+
+**Stand** · 505856 und 606900 in den geprüften Varianten DE/FR öffentlich bestätigt. Fototasse 15427282633089 lädt zwei Skripte mit deutschen Texten bei FR. Wörterbuch mit 157 geprüften Vorschlägen im Entwurf. Die 3-Grössen-Tasse 15422823465345 bleibt separat. Kaufziel und #1059 bei Claude noch ohne neuen Beleg. Keine zweite Abfrage. Threads 28.12. 11 Uhr terminiert, Zustellung offen. Metricool und Klaviyo meldeten UNAUTHORIZED. Tagesabruf in addendum533 beachten.
+
+[LUXESTYLE_R533_20261227_MORGEN]
+
 # R532 · 26.12.2026 · Webseite und alte Beiträge
 
 **Inhaberauftrag** · Durchgängig prüfen, Entwürfe liefern, im Postfach aufteilen und nach der Umsetzung gegenprüfen. Rollen und Ja-Regeln von Version 3 bleiben erhalten. Der Postfachlauf meldet nur Ergebnisse, neue Hindernisse oder offene Entscheidungen. Abgleich der ersten Bio-Seite nach Produkt-ID und FR-Pfad im täglichen Shoplauf. [Claude hat eine Übergabe mit 35 Übersetzungsvorschlägen](https://docs.google.com/document/d/1Ig5ntl7yHj7g2BB6ufDrbjEy0GsXp0LJgQsTNEEky6E/edit?usp=drivesdk). Nr. 5 bereits französisch. [Muse hat einen Prüfauftrag für Altbeiträge](https://docs.google.com/document/d/1Ij16qOO2dHYadVw1Lw1E6JJD_fxBasa5tHL5lx0l1Rw/edit?usp=drivesdk). Keine Empfangsbestätigung belegt. Bestehende Aufträge zum mobilen Checkout, Uhren, Startseite und Fasnacht sowie die fünf Google-Wochenpläne gehören zu Claude und Muse. Nicht doppeln.
