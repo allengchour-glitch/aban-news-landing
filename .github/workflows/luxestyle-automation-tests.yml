@@ -276,6 +276,8 @@ jobs:
           node automation/lib/gold_angaben_test.mjs
           node automation/lib/auswahl_deutsch_test.mjs
           node automation/neuimport_pruefen_test.mjs
+          node automation/lib/nur_zubehoer_test.mjs
+          node automation/nur_zubehoer_pruefen_test.mjs
           node automation/kategorien_nachziehen_test.mjs
           node dropship/silber-bazg-1711/melden_test.mjs
           node dropship/silber-bazg-1711/abgleich_test.mjs

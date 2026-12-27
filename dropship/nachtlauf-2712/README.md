@@ -113,6 +113,18 @@ Preise gegen Einkauf geprüft: keine einzige kaufbare Ausführung unter dem Eink
 
 Warenkorb: falscher Betrag bis zum Gratisversand gefunden, Korrektur fertig, noch nicht im echten Design (`dropship/warenkorb-2712/README.md`).
 
+## Nachmittag 27.12., Teil 4: englische Reste, Kissen, Wächter gegen «nur ein Teil»
+
+| Was | Umfang | Womit |
+| --- | --- | --- |
+| Englische Reste in der Auswahl («Light Grau-132cmX183cm-2pcs», «Upgrade», «66black») | 571 Artikel, rund 2 400 Werte | neue Regeln in `automation/lib/auswahl_deutsch.mjs`, gilt auch für neue Artikel |
+| Kissen: «Kissenbezug» gegen «Kissen» heisst jetzt «nur Bezug» gegen «mit Füllung» | 141 Artikel, 472 Werte | dieselbe Datei, nur wenn beides zur Wahl steht |
+| Artikelseiten der ChatGPT-Besucher, Rest | 22 Artikel | Namen, Texte, Bild je Ausführung |
+| Titan-«Teeset», das nur einzeln verkauft wird; «hängender Napf», der am Boden steht; Mixer mit 72 namenlosen «Sets» | 5 Artikel | Namen, Texte, Auswahl |
+| Ein Teil war vorausgewählt (Tragetasche, Ersatz-Pads, Klammern) | 7 Artikel | Hauptprodukt steht vorn |
+
+**Neuer Wächter:** `automation/nur_zubehoer_pruefen.mjs` liest montags alle Ausführungen. Ist das Hauptprodukt ausverkauft und nur noch ein Teil kaufbar, geht der Artikel auf Entwurf (höchstens 15 je Lauf). Ist ein Teil nur vorausgewählt, bekommt er den Tag `auswahl-pruefen`. Regel in `automation/lib/nur_zubehoer.mjs`, an 737 000 Ausführungen geeicht: 13 Treffer, 11 davon echt; die zwei falschen («Einzelne Bratpfanne», «Schwarz Akku») sind ausgenommen. Stopp: `dropship/NUR-ZUBEHOER-FREI.txt` löschen.
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -156,3 +168,5 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 31. **Ausverkauft heisst nicht verschwunden:** Fällt das Hauptprodukt weg, springt die Seite auf die nächste kaufbare Auswahl, also auf das Zubehör. Bestand immer je Ausführung denken.
 32. **Buchstaben sind keine Grössen, nur weil M und L vorkommen.** Bei Mustern A, B, C … gehören auch M und L zu den Mustern.
 33. **Aussagen von Helfern nachmessen:** Von fünf gemeldeten Punkten im Kaufweg stimmte einer ganz (Betrag im Warenkorb); «Lieferung in 5–10 Werktagen» steht nirgends auf der Seite, und das Lieferdatum steht im Warenkorb sehr wohl.
+34. **«Kissen» und «Kissenbezug» nebeneinander versteht niemand auf den ersten Blick.** Gleiche Wörter in jeder Auswahl («nur Bezug», «mit Füllung») sparen Rückfragen.
+35. **Ein Wort bedeutet je nach Ware etwas anderes:** «Three» ist beim Sofabezug ein 3-Sitzer, «Ginger» bei Schuhen eine Farbe und beim Duftöl der Geruch. Regeln darum immer mit der Kategorie prüfen.
