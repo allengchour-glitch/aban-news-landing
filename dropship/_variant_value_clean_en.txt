@@ -27422,3 +27422,4 @@ gid://shopify/Product/15450850460033	Ausführung	gid://shopify/ProductOptionValu
 gid://shopify/Product/15450850460033	Ausführung	gid://shopify/ProductOptionValue/12046709686657	Für iPhone, 1m, Rot, mit Datenübertragung	Für iPhone, 1 m, Rot, mit Datenübertragung	2026-12-27T12:47Z
 gid://shopify/Product/15453825696129	Ausführung	gid://shopify/ProductOptionValue/58883801547143	Set1	Set 1	2026-12-27T15:44Z
 gid://shopify/Product/15466024305025	Farbe	gid://shopify/ProductOptionValue/12151534092673	Polka Dot	Gepunktet	2026-12-27T16:28Z
+gid://shopify/Product/15484389982593	Farbe	gid://shopify/ProductOptionValue/58624515441031	Olive und Beige	Oliv und Beige	2026-12-27T20:07Z
