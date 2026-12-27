@@ -5,7 +5,8 @@ const LAUFZEIT = 6 * 3600;   // so lange gilt ein Zugang
 const TEILEN = 1800;         // so lange teilen sich Besucher am gleichen Cloudflare-Standort einen Zugang
 const ERLAUBT = /^turns?:turn\.cloudflare\.com:(3478\?transport=udp|80\?transport=tcp|443\?transport=tcp)$/;
 
-const antwort = (iceServers, status = 200) => Response.json({ iceServers }, {
+// «grund» sagt, warum die Liste leer ist, nie einen Schlüssel: fremd, schluessel-fehlt, cloudflare-<Status>, netz, leer.
+const antwort = (iceServers, grund, status = 200) => Response.json({ iceServers, grund }, {
   status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
 });
 
@@ -31,13 +32,13 @@ export function auswahl(daten) {
 }
 
 export async function onRequestGet({ request, env, waitUntil }) {
-  if (!eigeneSeite(request)) return antwort([], 403);
-  if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) return antwort([]);
+  if (!eigeneSeite(request)) return antwort([], 'fremd', 403);
+  if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) return antwort([], 'schluessel-fehlt');
   const key = new Request(new URL('/api/umleitung?ablage=1', request.url));
   const cache = globalThis.caches?.default;
   const hit = await cache?.match(key).catch(() => null);
-  if (hit) return antwort((await hit.json()).iceServers);
-  let liste = [];
+  if (hit) return antwort((await hit.json()).iceServers, 'ok');
+  let liste = [], grund = 'netz';
   try {
     const r = await fetch('https://rtc.live.cloudflare.com/v1/turn/keys/' + encodeURIComponent(env.TURN_KEY_ID.trim())
       + '/credentials/generate-ice-servers', {
@@ -45,8 +46,13 @@ export async function onRequestGet({ request, env, waitUntil }) {
       headers: { Authorization: 'Bearer ' + env.TURN_KEY_API_TOKEN.trim(), 'Content-Type': 'application/json' },
       body: JSON.stringify({ ttl: LAUFZEIT }),
     });
-    if (r.ok) liste = auswahl(await r.json());
-    else console.error('umleitung: Cloudflare antwortet mit', r.status);
+    if (r.ok) {
+      liste = auswahl(await r.json());
+      grund = liste.length ? 'ok' : 'leer';
+    } else {
+      grund = 'cloudflare-' + r.status;
+      console.error('umleitung: Cloudflare antwortet mit', r.status);
+    }
   } catch (e) {
     console.error('umleitung:', e?.name);
   }
@@ -55,5 +61,5 @@ export async function onRequestGet({ request, env, waitUntil }) {
       headers: { 'Cache-Control': 'public, max-age=' + TEILEN },
     })).catch(() => {}));
   }
-  return antwort(liste);
+  return antwort(liste, grund);
 }

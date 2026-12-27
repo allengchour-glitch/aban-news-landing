@@ -105,6 +105,9 @@ DNS-Dienste nennen `192.0.2.1`). Ersatz ist **Cloudflare Realtime TURN**, Ja des
 - **Einschalten (Besitzer):** Cloudflare → Realtime → TURN Server → Schlüssel erstellen. Dann Workers & Pages →
   Projekt der Hauptseite → Einstellungen → Variablen und Secrets: `TURN_KEY_ID` und `TURN_KEY_API_TOKEN` als Secret eintragen.
   Wirkt ab dem nächsten Deploy. **Ausschalten:** Schlüssel bei Cloudflare löschen.
+- **Nachmessen:** `curl -s -H 'Sec-Fetch-Site: same-origin' https://abannews.com/api/umleitung` und nur `grund` lesen, die Zugänge
+  nicht ablegen. `schluessel-fehlt` = im Pages-Projekt fehlt mindestens eines der zwei Secrets, `cloudflare-401`/`-403`/`-404` =
+  Kennung und Token passen nicht zusammen, `netz` = keine Antwort. Ein Aufruf ohne diese Kopfzeile bekommt immer 403 (`fremd`).
 - **Kosten:** die ersten 1 000 GB im Monat gratis, danach 0,05 Dollar je GB (gelesen 23.12.2026). Eine feste
   Obergrenze gibt es bei uns nicht: Der Zugang geht nur an unsere eigenen Seiten, ein Skript kann das aber vortäuschen.
   Darum den Verbrauch bei Cloudflare ab und zu ansehen.

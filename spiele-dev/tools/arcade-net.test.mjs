@@ -157,6 +157,7 @@ test('Umleitungs-Zugang: nur eigene Seite, nur mit Schlüssel, geteilt, nie der 
     async put(k, v) { ablage.set(k.url, v); },
   } };
   t.after(() => { globalThis.caches = old; });
+  const gruende = [];
   const env = { TURN_KEY_ID: 'kennung', TURN_KEY_API_TOKEN: 'geheim' };
   const hol = async (headers, e = env) => {
     const r = await umleitung({ request: new Request('https://abannews.com/api/umleitung', { headers }), env: e, waitUntil: j => tasks.push(j) });
@@ -164,7 +165,9 @@ test('Umleitungs-Zugang: nur eigene Seite, nur mit Schlüssel, geteilt, nie der 
     const text = await r.text();
     assert.ok(!text.includes('geheim'));
     assert.equal(r.headers.get('cache-control'), 'no-store');
-    return { status: r.status, liste: JSON.parse(text).iceServers };
+    const { iceServers: liste, grund } = JSON.parse(text);
+    gruende.push(grund);
+    return { status: r.status, liste };
   };
   const eigen = { 'sec-fetch-site': 'same-origin' };
   assert.equal((await hol({})).status, 403);
@@ -184,4 +187,11 @@ test('Umleitungs-Zugang: nur eigene Seite, nur mit Schlüssel, geteilt, nie der 
   assert.equal(JSON.parse(rufe[1].init.body).ttl, 21600);
   assert.deepEqual((await hol(eigen)).liste, erste.liste);
   assert.equal(rufe.length, 2, 'zweiter Besucher nutzt denselben Zugang');
+  assert.deepEqual(gruende, ['fremd', 'fremd', 'fremd', 'schluessel-fehlt', 'cloudflare-500', 'ok', 'ok']);
+  ablage.clear();
+  t.mock.method(globalThis, 'fetch', async () => { throw new TypeError('weg'); });
+  assert.deepEqual((await hol(eigen)).liste, []);
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ iceServers: [] }));
+  assert.deepEqual((await hol(eigen)).liste, []);
+  assert.deepEqual(gruende.slice(-2), ['netz', 'leer']);
 });
