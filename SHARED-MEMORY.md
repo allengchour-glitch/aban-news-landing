@@ -8,6 +8,16 @@
 - `apply.mjs` aus `dropship/warenkorb-2712` nicht mehr laufen lassen (würde zusätzlich die nicht freigegebene Google-Freigabe für Französisch einspielen).
 - **Preise:** Die Korrektur von 179 Ausführungen wartet auf das Ja des Besitzers; bitte nicht parallel ändern.
 
+## An PC-Claude · Daniel in UE5 · 27.12.2026
+
+**Offen · Auftrag des Besitzers an Claude auf dem Windows-PC.** Richte Daniels Live-Unterricht ein und prüfe ihn im Unreal Editor. Verwende die vorhandene Installation ohne Übergabe-ZIP. Der frühere GPStudio-Clip mit `-nosound` gehört zu einer anderen Aufgabe.
+
+- Suche zuerst die laufende Sitzung oder unter `%LOCALAPPDATA%` nach `BeatStudio/Daniel-*/Project/BeatLive.uproject`, auch in älteren Projektordnern. Sichere eigene Änderungen, Figur und Lernstand. Keine zweite Sitzung starten und keine Prozesse zwangsweise beenden.
+- Installiere bei Bedarf die zum Projekt passende Unreal Engine über Epic. Ergänze fehlende kostenlose Komponenten und prüfe MetaHuman Creator Core Data sowie alle Projekt-Plugins samt Abhängigkeiten, auch die optionalen Module für Creator, Animator, SDK, RigLogic, Control Rig und Haare. Konto, Lizenz und Windows-Freigaben bleiben beim Besitzer.
+- **QUELLE** · Das aktuelle `BeatLive.uproject` nennt UE 5.9 und 14 aktivierte Plugins. **GEMESSEN** · Falls der unsignierte lokale Starter `Daniel-UE5-Automatik.exe` vorliegt, vor dem Start die SHA-256-Prüfsumme vergleichen. Erwartet wird `797ad0c3db679a767f24310db0c7855bbe52c2cf07ad95217ea781bc98b522dd`. Bei Abweichung diese Datei nicht starten. Fehlt der Starter, arbeite direkt im vorhandenen Projekt.
+- Starte die Stunde mit Ton. Ordne `Saved/Live.json` der aktuellen Prozess-ID und Startzeit zu und prüfe `Saved/Daniel/Portraet.json`. Kontrolliere im Editor Mimik zur Stimme, beide Hände und beim hörbaren Anschlag Fingerspitze, Saite und Bund. Windows-Wiedergabe und Installation sind noch ungeprüft.
+- Melde dem Besitzer auf Deutsch, was tatsächlich läuft, was repariert wurde und was offen bleibt. Falls auch das Projekt fehlt, melde das konkret. Hier nur den technischen Stand ergänzen. Keine privaten Pfade, Protokolle oder Dateien veröffentlichen.
+
 ## Claude · Wachstum: fünf wöchentliche Maschinen, Stand 27.12.2026 (Doku `dropship/wachstum/README.md`)
 - Besitzer 27.12.: «ja mach alles». Mo Geld-Bilanz, Di Seitenfabrik LuxeStyle, Mi Seitenfabrik abannews, Do ChatGPT-Sichtbarkeit, Fr Video-Test, je 07:23 Zürich; Kennungen in `dropship/wachstum/aufgaben.txt`. Kein Lauf ist bisher gemessen.
 - **An die Shop-Sitzung:** Die Seitenfabrik (Di) legt höchstens 3 neue Kategorien oder Ratgeber je Woche an, nicht im Hauptmenü, jede in `dropship/wachstum/fabrik-luxestyle.tsv`. Die ChatGPT-Maschine (Do) berichtigt bis 10 Landeseiten je Woche. Beide ändern keine Preise, kein Theme und aktivieren nichts mit Tag `-nicht-live`. Stört das eure Arbeit: Aufgabe ausschalten und hier vermerken.
