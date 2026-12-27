@@ -1,0 +1,139 @@
+--- a/automation/shopify_schranke.sh
++++ b/automation/shopify_schranke.sh
+@@ -2,8 +2,8 @@
+ # Schranke: hoechstens ZWEI Shopify-Waechter zugleich (21.09.2026, gemessen 09:44: drei
+ # Reiniger hielten den Eimer bei 15/2000, ein vierter starb mit «12x gedrosselt»).
+ # Aufruf:  bash automation/shopify_schranke.sh <befehl …>
+-# Nimmt Platz 1 oder 2 (flock ohne Warten); ist keiner frei, wartet er bis 15 min auf
+-# Platz 1. Der Platz haengt am Datei-Deskriptor und wird per `exec` an den Befehl
++# Nimmt Platz 1 oder 2 (flock ohne Warten); ist keiner frei, stellt er sich in die Reihe
++# und nimmt den ERSTEN frei werdenden Platz. Der Platz haengt am Datei-Deskriptor und wird per `exec` an den Befehl
+ # VERERBT — der Kernel gibt ihn beim Prozessende frei, keine PID-Datei, keine Ruine.
+ #
+ # ⚠️ WARUM EINE EIGENE DATEI (teuer gelernt 21.09.2026, 10:11–16:20): dieselbe Logik stand
+@@ -47,10 +47,27 @@
+     echo "$(date -u +%H:%M) Schranke voll, Aufrufer haelt die Text-Sperre — kein Warten (Deadlock-Schutz): $*"
+     exit 75
+   fi
+-  exec 21>"/tmp/${_NAME}_1.lock"
+-  if ! flock -w "${SCHRANKE_WARTE:-2700}" 21; then
++  # ⚠️ 27.12.2026 (GEMESSEN 20:28 UTC): bis hier wartete JEDER nur auf Platz 1. shopify_slot_1 hielt ein 25-min-Lauf, dahinter 31–34
++  # Waechter — shopify_slot_2 war die ganze Zeit FREI, der Shopify-Eimer voll (Median 1998 von 2000). Seit dem 24.12. erreichten taeglich
++  # nur 22–32 statt 70 Waechter ihr FERTIG. Jetzt: die Wartenden stehen in EINER Reihe (Reihen-Sperre auf fd 23, der Kernel weckt sie
++  # nacheinander); wer vorne steht, versucht reihum ALLE Plaetze. Die Frist gilt fuer Reihe und Platz zusammen.
++  _ENDE=$(( $(date +%s) + ${SCHRANKE_WARTE:-2700} ))
++  exec 23>"/tmp/${_NAME}_reihe.lock"
++  if flock -w "${SCHRANKE_WARTE:-2700}" 23; then
++    while [ -z "${_SLOT:-}" ]; do
++      for _s in $(seq 1 "$_N"); do
++        if flock -n $((20+_s)); then _SLOT=$_s; break; fi
++      done
++      [ -n "${_SLOT:-}" ] || [ "$(date +%s)" -ge "$_ENDE" ] && break
++      sleep "${SCHRANKE_TAKT:-2}" 23>&-   # sleep erbt die Reihe nicht: stirbt der Wartende, rueckt der naechste sofort nach
++    done
++  fi
++  exec 23>&-   # Reihe frei fuer den naechsten; der Befehl selbst darf sie nicht erben
++  if [ -z "${_SLOT:-}" ]; then
+     echo "$(date -u +%H:%M) Schranke 45 min voll — naechster Lauf: $*"
+     exit 75
+   fi
+ fi
++# Nur den EIGENEN Platz vererben: die beim Suchen geoeffneten Deskriptoren der anderen Plaetze schliessen.
++for _s in $(seq 1 "$_N"); do [ "$_s" = "$_SLOT" ] || eval "exec $((20+_s))>&-"; done
+ exec "$@"
+--- a/automation/shopify_schranke_test.sh
++++ b/automation/shopify_schranke_test.sh
+@@ -24,6 +24,30 @@
+ f=$(bash automation/shopify_schranke.sh touch /tmp/_schr_test_lief >/dev/null 2>&1 && echo FERTIG)
+ chk "Wrapper: kein FERTIG bei voller Schranke" "$f" ""
+ kill $p1 $p2 2>/dev/null; wait $p1 $p2 2>/dev/null
++# 27.12.2026 (GEMESSEN: 31–34 Waechter warteten auf Platz 1, Platz 2 war frei): wird irgendein Platz frei, rueckt der naechste nach
++export SCHRANKE_TAKT=0.2 SCHRANKE_WARTE=6
++( exec 21>/tmp/schranke_selbsttest_1.lock; flock -n 21; exec sleep 10 ) & p1=$!
++( exec 22>/tmp/schranke_selbsttest_2.lock; flock -n 22; exec sleep 1 ) & p2=$!
++sleep 0.3
++rm -f /tmp/_schr_test_lief; bash automation/shopify_schranke.sh touch /tmp/_schr_test_lief >/dev/null 2>&1; rc=$?
++chk "Platz 2 wird frei, Platz 1 bleibt belegt: laeuft" "$rc$([ -e /tmp/_schr_test_lief ] && echo ja)" 0ja
++# drei Wartende hinter EINEM kreisenden Platz: alle kommen dran, nie zwei zugleich, die Reihe ist waehrend des Befehls frei
++SP=/tmp/_schr_test_spur; : > "$SP"
++for i in 1 2 3; do bash automation/shopify_schranke.sh bash -c "echo an >> $SP; [ -e /proc/\$\$/fd/23 ] && echo erbt-reihe >> $SP; [ -e /proc/\$\$/fd/21 ] && echo erbt-fremden-platz >> $SP; sleep 0.5; echo aus >> $SP" >/dev/null 2>&1 & done
++sleep 4
++chk "drei Wartende laufen alle, nacheinander" "$(tr '\n' ' ' < "$SP")" "an aus an aus an aus "
++# ein getoeteter Wartender blockiert die Reihe nicht
++( exec 22>/tmp/schranke_selbsttest_2.lock; flock -n 22; exec sleep 2 ) & p2=$!
++sleep 0.2; bash automation/shopify_schranke.sh true >/dev/null 2>&1 & w=$!
++sleep 0.7; kill -9 $w; wait $w 2>/dev/null
++rm -f /tmp/_schr_test_lief; bash automation/shopify_schranke.sh touch /tmp/_schr_test_lief >/dev/null 2>&1
++chk "getoeteter Wartender: der naechste kommt dran" "$([ -e /tmp/_schr_test_lief ] && echo ja)" ja
++# die Frist gilt auch fuer den Vordersten: beide belegt -> Exit 75 nach ~SCHRANKE_WARTE
++( exec 22>/tmp/schranke_selbsttest_2.lock; flock -n 22; exec sleep 8 ) & p2=$!
++sleep 0.2; t0=$(date +%s); SCHRANKE_WARTE=2 bash automation/shopify_schranke.sh true >/dev/null 2>&1; rc=$?; d=$(( $(date +%s) - t0 ))
++chk "Frist des Vordersten: Exit 75 nach 2-4 s" "$rc $([ $d -ge 2 ] && [ $d -le 4 ] && echo ok)" "75 ok"
++kill $p1 $p2 2>/dev/null; wait 2>/dev/null
++rm -f "$SP"
+ rm -f /tmp/schranke_selbsttest_*.lock /tmp/_schr_test_lief /tmp/_schr_test_txt
+ echo "shopify_schranke Selbsttest: $((N-F))/$N"
+ [ "$F" -eq 0 ]
+--- a/automation/fixer_keepalive.sh
++++ b/automation/fixer_keepalive.sh
+@@ -251,6 +251,14 @@
+   # darum ZUERST, jede Runde; die Gates der neun Blöcke fragen zusätzlich absturz_nachholen (Traceback/Error in den letzten Zeilen, ≥ 1 h, ≤ 3×/Tag).
+   if [ -f "$REPO/automation/shop_token_refresh.sh" ]; then bash "$REPO/automation/shop_token_refresh.sh" > /dev/null 2>&1
+   elif [ -f /tmp/shop_token_refresh.sh ]; then bash /tmp/shop_token_refresh.sh > /dev/null 2>&1; fi
++  # 🗓️ TERMINE (27.12.2026): Der Weihnachts-Rueckbau war am 25.12. faellig und geschah am 27.12. abends — die Termine hingen an der Sitzung, und die
++  # stand. Faellige Befehle aus automation/termine.json fuehrt jetzt der Aufseher aus (hoechstens einmal erfolgreich, 3 Versuche, eigene Sperre;
++  # Regeln im Kopf von termine_lauf.py). VORN, weil spaete Bloecke vor dem naechsten Neustart oft nicht erreicht werden; alle 15 min, im Hintergrund.
++  TML=/tmp/termine_lauf.log
++  if [ -f "$REPO/automation/termine_lauf.py" ] && [ $(( $(date +%s) - $(stat -c %Y "$TML" 2>/dev/null || echo 0) )) -gt 900 ]; then
++    touch "$TML"
++    ( cd "$REPO" && setsid bash -c "exec 8>&- 9>&-; exec timeout 2700 python3 automation/termine_lauf.py --lauf" >> "$TML" 2>&1 & )
++  fi
+   # 06.10.2026: FORTURA-BESTAND ZUERST. Gemessen: Claim 16:37, PAUSE 16:42 (Shopify antwortete nicht), danach 3,5 h kein
+   # zweiter Versuch — der Aufseher loggte je Container-Stunde nur ~5 min (18:09–18:13, 19:08–19:12) und erreichte den Block
+   # bei Zeile ~2260 nie vor dem nächsten Neustart. Bestand ist Kundenschutz; der Block selbst ist billig (Start im Hintergrund).
+@@ -649,6 +657,12 @@
+     fi
+   fi
+ 
++  # Bestell-/Fulfill-Runner (Shell) mitlaufen lassen
++  # 01.09.: REPO-Fassung starten, nicht /tmp — ein /tmp-Wipe hat den Bestell-Runner sonst
++  # dauerhaft still gelegt («No such file or directory» im Log), und niemand merkte es.
++  pgrep -f "cj_fulfill_runner.sh" >/dev/null || { setsid bash "$REPO/automation/cj_fulfill_runner.sh" >> /tmp/cj_fulfill_runner.log 2>&1 9>&- & echo "$(date -u +%H:%M) restart cj_fulfill_runner (Repo-Fassung)"; }
++  # 27.12.2026: VOR die Reiniger-Schleife gezogen. Gemessen nach dem Neustart 20:02 UTC: 13 Reiniger im 10-s-Abstand, der Bestell-Runner
++  # erst um 20:04 — Bestellungen warten nie auf Hygiene.
+   for p in default_variant_fix textbild_fix bild_klein_fix cj_verfuegbarkeit cj_varianten_wache coll_live_check sku_dup_scan promo_aus_beschreibung gfeed_restore farbe_metafeld cj_versand_ch_guard seo_versandschwelle_fix versandschwelle_blog_kollektion google_sperrtags_durchsetzen helvetismen_tags unpublizierte_finden lagerstand_hygiene; do
+     [ -f /tmp/$p.py ] || continue
+     pgrep -f "$p.py" >/dev/null && continue
+@@ -686,10 +700,6 @@
+     DRY=$GDRY SCHRANKE_NAME=reiniger_slot SCHRANKE_PLAETZE=1 setsid bash "$REPO/automation/shopify_schranke.sh" python3 /tmp/$p.py >> /tmp/$p.log 2>&1 9>&- & echo "$(date -u +%H:%M) restart $p"
+     sleep 10
+   done
+-  # Bestell-/Fulfill-Runner (Shell) mitlaufen lassen
+-  # 01.09.: REPO-Fassung starten, nicht /tmp — ein /tmp-Wipe hat den Bestell-Runner sonst
+-  # dauerhaft still gelegt («No such file or directory» im Log), und niemand merkte es.
+-  pgrep -f "cj_fulfill_runner.sh" >/dev/null || { setsid bash "$REPO/automation/cj_fulfill_runner.sh" >> /tmp/cj_fulfill_runner.log 2>&1 9>&- & echo "$(date -u +%H:%M) restart cj_fulfill_runner (Repo-Fassung)"; }
+   # Website-Hygiene (Lieferanten-Leaks aus Kundentexten) mitlaufen lassen
+   [ -f /tmp/website_hygiene_runner.sh ] && { pgrep -f "/tmp/website_hygiene_runner.sh" >/dev/null || { setsid bash /tmp/website_hygiene_runner.sh >> /tmp/website_hygiene_runner.log 2>&1 9>&- & echo "$(date -u +%H:%M) restart website_hygiene"; }; }
+   # Social-Autopilot + Reel-Motor: liegen jetzt IM REPO (nicht mehr nur /tmp), überleben also
+@@ -926,6 +936,11 @@
+     case " produkttexte_du_form variant_value_clean kategorie_wache preis_verlustschutz " in
+       *" $L "*) SPUR="SCHRANKE_NAME=massen_slot SCHRANKE_PLAETZE=1" ;;
+     esac
++    # 27.12.2026: KI-gebundene Laeufe (Bild-Jury ueber Gemini, OCR) in eine EIGENE Spur. Gemessen 20:26–20:39 UTC: social_queue_saeubern hielt
++    # Tages-Platz 1 seit ueber 30 min, wartete auf Gemini (bis 400 s je Aufruf) und nutzte Shopify kaum; dahinter standen 31–34 Waechter.
++    case " social_queue_saeubern jury_nachbessern " in
++      *" $L "*) SPUR="SCHRANKE_NAME=ki_slot SCHRANKE_PLAETZE=1" ;;
++    esac
+     # 24.09.2026: Sechs Tageswächter sind nach EINEM sauberen Durchgang fertig, schreiben aber keine FERTIG-Zeile — das Tor
+     # oben hielt sie deshalb für unfertig und startete sie bei JEDEM Tick neu (Log-Enden identisch dreifach, OCR stündlich).
+     # Für diese Liste setzt der Aufseher die Zeile nach Exit 0 selbst. NICHT für Wächter, die FERTIG bewusst weglassen,
+--- a/automation/engine_keepalive.sh
++++ b/automation/engine_keepalive.sh
+@@ -794,6 +794,7 @@
+ # 19.10.2026: Dauerauftrag Hype-Produkte — Reihe/Aufnahme/Recherche-Alter als eine Zeile (⚠️ → Recherche, VORSCHLAG=1, Bogen ansehen, scharf). Rein lesend.
+ [ -f "$REPO_AUTO/hype_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/hype_wache.py" 2>/dev/null || echo "HYPE: unklar (Wache abgebrochen)"; }
+ [ -f "$REPO_AUTO/saison_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/saison_wache.py" 2>/dev/null || echo "SAISON: unklar (Wache abgebrochen)"; }   # 29.11.: Saison-Autopilot, schweigt wenn nichts fällig
++timeout 20 python3 "$REPO_AUTO/termine_lauf.py" --zeile 2>/dev/null || echo "⚠️ TERMINE: unklar (Skript fehlt oder abgebrochen)"   # 27.12.2026: Termine mit Datum (automation/termine.json); liest nur Dateien. ⚠️ nur, wenn jemand etwas tun muss
+ # 29.11.: Paket-Wächter NACH dem Versand — Messung (CJ-Takt, langsam) im Hintergrund, höchstens alle 12 h; die Ampel-Zeile kommt aus dem Stand
+ [ -f "$REPO_AUTO/paket_waechter.py" ] && {
+   if ! find "$REPO/dropship/_paket_stand.json" -mmin -720 2>/dev/null | grep -q .; then

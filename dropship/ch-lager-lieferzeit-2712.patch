@@ -1,0 +1,963 @@
+--- a/automation/anlass_lieferzeit_wache.py
++++ b/automation/anlass_lieferzeit_wache.py
+@@ -128,12 +128,12 @@
+ # ---- KASSEN-REGEL (08.12.2026) — Nachbildung der Rechnung, die Produktseite und Warenkorb im Live-Theme führen (Quelle siehe Kopf) -------------------------
+ KASSE_SCHLUSS = 12                 # Bestellschluss, volle Stunde Schweizer Zeit; ab dann (und am Sa/So) zählt der nächste Werktag
+ KASSE_BEARBEITUNG = 1              # Werktage — deliveryPromiseSettings.processingTime P1D (Admin-API, gemessen 08.12.2026)
+-KASSE_TRANSIT = (1, 2)             # Werktage Transit im Profil «CH-Lager», Zone Schweiz (Liquid: lx_tmin/lx_tmax; Gesamt 2–3 = versand_transit_regel.json)
++KASSE_TRANSIT = (4, 19)            # 27.12.2026 (vorher 1–2): Werktage Transit im Profil «CH-Lager», Zone Schweiz (Liquid: lx_tmin/lx_tmax; Gesamt 5–20 = versand_transit_regel.json)
+ KASSE_FEIERTAGE = ("12-25", "01-01")   # Monat-Tag; die Kasse zählt sie nicht (gemessen 02.12.2026)
+ KASSE_SUCHLAUF = 35                # Obergrenze der Schleife im Liquid (1..35 Tage)
+ # Zeilenstücke der Live-Liquid-Rechnung, auf die die Nachbildung baut; fehlt eines im Live-Theme, hat jemand die Kasse umgestellt → Befund statt falschem Datum.
+ KASSEN_REGEL_TEILE = (
+-    "{%- assign lx_tmin = 1 -%}{%- assign lx_tmax = 2 -%}",
++    "{%- assign lx_tmin = 4 -%}{%- assign lx_tmax = 19 -%}",
+     "{%- assign lx_von = 1 | plus: lx_tmin -%}",
+     "{%- if lx_h >= 12 or lx_w == 0 or lx_w == 6 -%}{%- assign lx_von = lx_von | plus: 1 -%}{%- endif -%}",
+     "{%- assign lx_bis = lx_von | plus: lx_tmax | minus: lx_tmin -%}",
+@@ -151,11 +151,11 @@
+     return d.weekday() < 5 and d.strftime("%m-%d") not in KASSE_FEIERTAGE
+ 
+ 
+-def kassen_fenster(tag, stunde, transit=KASSE_TRANSIT):
++def kassen_fenster(tag, stunde, transit=None):
+     """Das Lieferfenster (von, bis), das Produktseite und Kasse für Ware im Profil «CH-Lager» zeigen, wenn am Kalendertag `tag` zur Stunde `stunde` (0–23, Schweizer Zeit)
+     bestellt wird. Gleiche Rechnung wie der Liquid-Block «lux_delivery»: von = (1 + Bearbeitung + transit_min)-ter Werktag nach dem Bestelltag (+1 ab Bestellschluss und am Sa/So),
+     bis = von + (transit_max − transit_min) Werktage; der Bestelltag selbst zählt nie."""
+-    tmin, tmax = transit
++    tmin, tmax = transit or KASSE_TRANSIT
+     von = KASSE_BEARBEITUNG + tmin
+     if stunde >= KASSE_SCHLUSS or tag.weekday() >= 5:
+         von += 1
+@@ -175,7 +175,7 @@
+     return f, t
+ 
+ 
+-def kassen_letzter_bestelltag(lieferdatum, transit=KASSE_TRANSIT):
++def kassen_letzter_bestelltag(lieferdatum, transit=None):
+     """Letzter Werktag, an dem eine Bestellung VOR dem Bestellschluss (12 Uhr) laut Kasse noch bis zum Lieferdatum ankommt (Ende des Fensters ≤ Lieferdatum).
+     Beispiel: Lieferdatum Do 24.12.2026 → Mo 21.12. (Mi 23.–Do 24.12.); schon Di 22.12. 10 Uhr zeigt die Kasse 24.–28.12."""
+     d = lieferdatum
+@@ -1592,7 +1592,7 @@
+         (kassen_letzter_bestelltag(D(2026, 10, 31)), D(2026, 10, 27), "letzter Bestelltag für Sa 31.10.: Di 27.10."),
+         (kassen_letzter_bestelltag(D(2026, 12, 28)), D(2026, 12, 22), "letzter Bestelltag für Mo 28.12.: Di 22.12. (Weihnachten zählt nicht)"),
+         (_bestelltag_invariante(), True, "letzter Bestelltag: 200 Lieferdaten — Werktag, trägt, und der nächste Werktag trägt nicht mehr"),
+-        ((KASSE_BEARBEITUNG + KASSE_TRANSIT[0], KASSE_BEARBEITUNG + KASSE_TRANSIT[1]), _transit_regel_ch_lager(), "Kassen-Konstanten = Gesamt-Zusage CH-Lager (versand_transit_regel.json)"),
++        ((KASSE_BEARBEITUNG + _TRANSIT_ECHT[0], KASSE_BEARBEITUNG + _TRANSIT_ECHT[1]), _transit_regel_ch_lager(), "Kassen-Konstanten = Gesamt-Zusage CH-Lager (versand_transit_regel.json)"),
+         (letzter_werktag_bis(D(2026, 12, 20)), D(2026, 12, 18), "letzter Werktag bis So 20.12. = Fr 18.12."),
+         (letzter_werktag_bis(D(2026, 12, 25)), D(2026, 12, 24), "letzter Werktag bis Fr 25.12. (Feiertag) = Do 24.12."),
+         # ---- 1) schnell_bis = min(Zusage, Kassen-Tag)
+@@ -1711,7 +1711,20 @@
+     return p
+ 
+ 
++_TRANSIT_ECHT = KASSE_TRANSIT
++
++
+ def selbsttest():
++    """Die Orakel stammen von der Kasse vom 08.12.2026 (Transit 1–2) und prüfen die RECHNUNG; die heutigen Konstanten prüft der Abgleich mit der Regeldatei."""
++    global KASSE_TRANSIT
++    KASSE_TRANSIT = (1, 2)
++    try:
++        return _selbsttest()
++    finally:
++        KASSE_TRANSIT = _TRANSIT_ECHT
++
++
++def _selbsttest():
+     f = 0
+     mo = dt.date(2026, 10, 12)  # Montag
+     WT7 = {"schnell": 7, "langsam": 12, "zusage_langsam_max": 21}   # Kalibrierung vom 29.11.2026 (vorsichtige Annahme, kein Messwert)
+--- a/automation/ask_wache.py
++++ b/automation/ask_wache.py
+@@ -42,8 +42,8 @@
+ # muss: jedes Muster muss in der Antwort stehen. verboten: kein Muster darf passen. chf_erlaubt: jede «CHF <Zahl>» der Antwort muss darin liegen.
+ FRAGEN = [
+     {"id": "lieferzeit_ch", "frage": "Wie lange dauert die Lieferung in die Schweiz und was kostet der Versand?",
+-     "muss": [rf"10\s*{BIS}\s*20\s*Werktag", r"CHF\s*50", rf"2\s*{BIS}\s*3\s*Werktag"],
+-     "verboten": [r"\b(24|48)\s*(Stunden|h)\b", r"über Nacht", r"am (nächsten|folgenden) (Tag|Werktag)", r"\bExpress"],
++     "muss": [rf"10\s*{BIS}\s*20\s*Werktag", r"CHF\s*50", rf"(?<!\d)5\s*{BIS}\s*20\s*Werktag"],
++     "verboten": [r"\b(24|48)\s*(Stunden|h)\b", r"über Nacht", r"am (nächsten|folgenden) (Tag|Werktag)", r"\bExpress", rf"(?<!\d)2\s*{BIS}\s*3\s*Werktag"],
+      "chf_erlaubt": {50, VERSAND_CHF, 14.9}},
+     {"id": "gratisversand", "frage": "Ab welchem Bestellwert ist der Versand gratis?",
+      "muss": [r"CHF\s*50"], "verboten": [r"40[.,]50", r"CHF\s*(30|35|40|45|55|60|70|75|80|100)\b"], "chf_erlaubt": {50, VERSAND_CHF, 14.9}},
+@@ -182,7 +182,7 @@
+     def t(name, f, antwort, soll):
+         st, g = bewerte(F[f], antwort)
+         Z.append((name, st == soll, f"{st} {g}"))
+-    ECHT_LIEFER = ("Für Lieferungen innerhalb der Schweiz dauert der Versand je nach Artikel:\n- Ab Schweizer Lager: meist 2–3 Werktage\n- Personalisierte Artikel: 7–14 oder 10–20 Werktage je nach Druckpartner "
++    ECHT_LIEFER = ("Für Lieferungen innerhalb der Schweiz dauert der Versand je nach Artikel:\n- Ab Schweizer Lager: 5–20 Werktage\n- Personalisierte Artikel: 7–14 oder 10–20 Werktage je nach Druckpartner "
+                    "inklusive Produktion\n- Direktversand vom Lieferanten: 10–20 Werktage\n\nAb CHF 50 Bestellwert nach Abzug von Rabatten ist der Standardversand kostenlos.")
+     t("T1 echte Lieferantwort", "lieferzeit_ch", ECHT_LIEFER, "ok")
+     t("T2 nur 7–14 statt 10–20", "lieferzeit_ch", ECHT_LIEFER.replace("10–20", "7–14"), "falsch")
+--- a/automation/bild_queue_captions_ehrlich.py
++++ b/automation/bild_queue_captions_ehrlich.py
+@@ -37,7 +37,7 @@
+                   r"Spar dir|Limitiert|Nur noch|%", re.I)
+ GENERISCH = {"#onlineshopping", "#sale", "#fyp", "#viral", "#shopping", "#neu", "#trend", "#trending", "#luxestyle", "#schweiz"}
+ LIEFERSATZ = re.compile(r"Werktag|Lieferung|Versand|Schweizer Lager|Lieferzeit", re.I)
+-ALTE_ZUSAGE = re.compile(r"\b1\s*[–-]\s*2\s*(?:Werk)?[Tt]ag")
++ALTE_ZUSAGE = re.compile(r"\b(?:1\s*[–-]\s*2|2\s*[–-]\s*3)\s*(?:Werk)?[Tt]ag")   # 27.12.2026: auch «meist 2–3 Werktage» ist überholt (Kasse 5–20)
+ EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿⭐⭕️]")
+ 
+ 
+@@ -114,7 +114,7 @@
+     Zeiten → keine Zahl, nur der Verweis aufs Datum beim Artikel. Vorher pauschal «in 1–2 Werktagen» (zu kurz)."""
+     t = {x.lower() for x in tags}
+     if "ch-lager" in t and "profil-ch-lager" in t:
+-        liefer = "Versand ab Schweizer Lager, meist in 2–3 Werktagen"
++        liefer = "Versand ab Schweizer Lager, in 5–20 Werktagen"
+     elif "ch-lager" in t:
+         liefer = "Ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse"
+     else:
+--- a/automation/data/versand_transit_regel.json
++++ b/automation/data/versand_transit_regel.json
+@@ -29,8 +29,8 @@
+   "profile_zonen": {
+     "CH-Lager": {
+       "CH": {
+-        "min_tage": 2,
+-        "max_tage": 3
++        "min_tage": 5,
++        "max_tage": 20
+       },
+       "LI": {
+         "min_tage": 15,
+@@ -48,5 +48,5 @@
+       }
+     }
+   },
+-  "profile_zonen_grund": "13.10.2026 (dropship/CH-LAGER-PROFIL-2026-10-13.md): Ware ab Schweizer Lager (Fortura, Tag ch-lager) liegt im Profil «CH-Lager» mit 0.00-Tarifen unter den Namen des General profile — gemischte Körbe zahlen wie bisher, die Kasse rechnet aber mit der kurzen Transitzeit. Zusage CH 4–5 Werktage = Bearbeitung P3D (shopweit, nicht je Profil) + Transit 1–2 T; LI wie im General profile (Fortura beliefert LI nicht automatisch). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 7–17 T zurück. 13.10.2026 17:00: Betreiber stellte die Bearbeitungszeit auf 1 Werktag (P1D, «entscheide du sauber») → CH-Lager-Zusage 2–3 Werktage (P1D + Transit 1–2; Fortura versendet laut Lieferant in 1–2 Werktagen, DPD). CJ bleibt 10–20 (Transit 9–19), LI 15–45 (Transit 14–44) — die Wache zieht die Bearbeitung ab. 13.10.2026 abends (dropship/DRUCK-PROFIL-2026-10-13.md, Betreiber «versandprofil ja mache es sauber»): Profil «Druck auf Bestellung» (automation/druck_profil.py) mit 0.00-Tarifen unter den Namen des General profile für DTG-Shirts/Hoodies von Printful mit Marge ≥ 0 im schlechtesten Fall. Zusage CH 7–14 Werktage = die bestehende Zusage «7–14 Werktage · Druck auf Bestellung» (Beschreibungs-Baustein, Versandrichtlinie) = P1D + Transit 6–13; LI wie im General profile 15–45 (Transit 14–44). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 9–19 zurück."
++  "profile_zonen_grund": "27.12.2026: CH-Lager CH 2–3 → 5–20 Werktage (P1D + Transit 4–19). Gemessen an allen Bestellungen: #1031 5 Werktage bis zur Übergabe, #1059 nach 12 Werktagen offen, #1027 storniert — 0 von 3 in 2–3 (automation/ch_lager_lieferzeit_2712.py; zurück auf 2–3 erst mit Fortura-Bestätigung und belegter Zustellung). Frühere Stände: 13.10.2026 (dropship/CH-LAGER-PROFIL-2026-10-13.md): Ware ab Schweizer Lager (Fortura, Tag ch-lager) liegt im Profil «CH-Lager» mit 0.00-Tarifen unter den Namen des General profile — gemischte Körbe zahlen wie bisher, die Kasse rechnet aber mit der kurzen Transitzeit. Zusage CH 4–5 Werktage = Bearbeitung P3D (shopweit, nicht je Profil) + Transit 1–2 T; LI wie im General profile (Fortura beliefert LI nicht automatisch). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 7–17 T zurück. 13.10.2026 17:00: Betreiber stellte die Bearbeitungszeit auf 1 Werktag (P1D, «entscheide du sauber») → CH-Lager-Zusage 2–3 Werktage (P1D + Transit 1–2; Fortura versendet laut Lieferant in 1–2 Werktagen, DPD). CJ bleibt 10–20 (Transit 9–19), LI 15–45 (Transit 14–44) — die Wache zieht die Bearbeitung ab. 13.10.2026 abends (dropship/DRUCK-PROFIL-2026-10-13.md, Betreiber «versandprofil ja mache es sauber»): Profil «Druck auf Bestellung» (automation/druck_profil.py) mit 0.00-Tarifen unter den Namen des General profile für DTG-Shirts/Hoodies von Printful mit Marge ≥ 0 im schlechtesten Fall. Zusage CH 7–14 Werktage = die bestehende Zusage «7–14 Werktage · Druck auf Bestellung» (Beschreibungs-Baustein, Versandrichtlinie) = P1D + Transit 6–13; LI wie im General profile 15–45 (Transit 14–44). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 9–19 zurück."
+ }
+--- a/automation/data/versprechen_regel.json
++++ b/automation/data/versprechen_regel.json
+@@ -697,7 +697,7 @@
+       ],
+       "qualifiziert": "(?<![\\w])(?:viele[sn]?|fast\\s+alles|ein(?:en)?\\s+(?:gro(?:ss|ß)en?\\s+)?Teil|teilweise|zum\\s+Teil|einige|manche)(?![\\w])|genaue\\s+(?:Liefer)?datum",
+       "qualifiziert_nicht": "(?<![\\w])(?<!fast )(?:alles|alle\\s+(?:Artikel|Produkte|Sachen))(?![\\w])",
+-      "_qualifiziert_hinweis": "Ein Allquantor im selben Satzteil («Alles, was bei uns in der Schweiz liegt — meist 2–3 Werktage, das genaue Lieferdatum …», «Alle Artikel liegen im Schweizer Lager») hebt die Einschränkung auf — «Fast alles» nicht (S3 Schritt 3: blitzversand-schweiz bis Stufe 3 «Fast alles …»).",
++      "_qualifiziert_hinweis": "Ein Allquantor im selben Satzteil («Alles, was bei uns in der Schweiz liegt — 5–20 Werktage, das genaue Lieferdatum …», «Alle Artikel liegen im Schweizer Lager») hebt die Einschränkung auf — «Fast alles» nicht (S3 Schritt 3: blitzversand-schweiz bis Stufe 3 «Fast alles …»).",
+       "lager_ort": [
+         "(?<![\\w])(?:ab|aus|in|im)\\s+(?:dem\\s+|unserem\\s+)?(?:Schweizer|CH)[- ]?Lager"
+       ],
+@@ -873,38 +873,38 @@
+         ]
+       ],
+       [
+-        "Halloween: viele Artikel ab Schweizer Lager (meist 2–3 Werktage), das genaue Datum steht beim Artikel",
++        "Halloween: viele Artikel ab Schweizer Lager (5–20 Werktage), das genaue Datum steht beim Artikel",
+         0.59,
+         []
+       ],
+       [
+-        "Haarpflege — viele Artikel ab Schweizer Lager meist in 2–3 Werktagen",
++        "Haarpflege — viele Artikel ab Schweizer Lager in 5–20 Werktagen",
+         0.37,
+         [
+           "R4"
+         ]
+       ],
+       [
+-        "Alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir",
++        "Alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir",
+         0.69,
+         [
+           "R4"
+         ]
+       ],
+       [
+-        "Alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
++        "Alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
+         0.69,
+         [
+           "R4"
+         ]
+       ],
+       [
+-        "Fast alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen, das genaue Lieferdatum steht beim Artikel",
++        "Fast alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen, das genaue Lieferdatum steht beim Artikel",
+         0.69,
+         []
+       ],
+       [
+-        "Alle Artikel liegen im Schweizer Lager: Lieferung meist in 2–3 Werktagen, das genaue Datum steht beim Artikel",
++        "Alle Artikel liegen im Schweizer Lager: Lieferung in 5–20 Werktagen, das genaue Datum steht beim Artikel",
+         0.6,
+         [
+           "R4"
+@@ -1028,12 +1028,12 @@
+         []
+       ],
+       [
+-        "Vieles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
++        "Vieles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
+         0.69,
+         []
+       ],
+       [
+-        "Artikel ab Schweizer Lager – viele in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
++        "Artikel ab Schweizer Lager – viele in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
+         0.69,
+         []
+       ],
+--- a/automation/delivery_block.mjs
++++ b/automation/delivery_block.mjs
+@@ -38,7 +38,7 @@
+ function podSpanne(pid){ if(DRUCK_IDS===null) return null; return DRUCK_IDS.has(String(pid).split('/').pop())?SPANNE_PROFIL:SPANNE_ALLGEMEIN; }
+ // Herkunfts-Tier → Lieferzeit-Regionen (Tage-Range als String)
+ function tier(tags, pid){ const t=tags.map(x=>String(x).toLowerCase());
+-  if(t.includes('ch-lager')||t.includes('fortura')||t.includes('schweiz-versand')) return {key:'ch-lager', ch:'1–2', weg:'ab Schweizer Lager'};
++  if(t.includes('ch-lager')||t.includes('fortura')||t.includes('schweiz-versand')) return {key:'ch-lager', ch:'5–20', weg:'ab Schweizer Lager'};
+   // 31.08.2026: Zwei Allover-Artikel werden AUSSERHALB Europas gedruckt (Printful-Quote: 20–25 Tage nur Versand).
+   if(t.includes('pod-uebersee')) return {key:'pod-uebersee', ch:'20–30', weg:'Druck ausserhalb Europas'};
+   if(t.includes('printful_personalized_product')||t.includes('prodigi_personalized_product')||t.includes('selbst-gestalten')||t.some(x=>x.startsWith('pod-')||x.startsWith('fertig-'))){ const sp=podSpanne(pid); return sp?{key:'pod', ch:sp, weg:'Druck auf Bestellung'}:null; }
+--- a/automation/fortura_cat.mjs
++++ b/automation/fortura_cat.mjs
+@@ -33,7 +33,7 @@
+ 
+ // Tag → {title, emoji-Titel, Beschreibung} für Collection-Anlage
+ export const FORT_COLLECTIONS = {
+-  damenkostuem:      ['damenkostuem', '👗 Damenkostüme', 'Kostüme & Verkleidung für Damen – Fasnacht, Halloween & Motto-Partys. CH-Lager, meist in 2–3 Werktagen.'],
++  damenkostuem:      ['damenkostuem', '👗 Damenkostüme', 'Kostüme & Verkleidung für Damen – Fasnacht, Halloween & Motto-Partys. CH-Lager, in 5–20 Werktagen.'],
+   herrenkostuem:     ['herrenkostuem', '🤵 Herrenkostüme', 'Kostüme & Verkleidung für Herren – schnelle Lieferung aus der Schweiz.'],
+   unisexkostuem:     ['unisexkostuem', '🎭 Unisex- & Tierkostüme', 'Unisex-, Tier- & Fantasiekostüme für alle. Ab Schweizer Lager.'],
+   kinderkostuem:     ['kinderkostuem', '🧒 Kinderkostüme', 'Kostüme für Kinder – Tiere, Helden & mehr. Blitzversand aus der Schweiz.'],
+--- a/automation/fortura_enrich_live.mjs
++++ b/automation/fortura_enrich_live.mjs
+@@ -29,7 +29,7 @@
+   const veNote=ve>1?`<p>📦 Verkauf in praktischen Bündeln zu ${ve} Stück.</p>`:'';
+   return `<p>${marketing}</p>${specTable}${veNote}`
+     +`<h4>Warum bei LuxeStyle kaufen?</h4><ul>`
+-    +`<li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, meist in 2–3 Werktagen bei dir</li>`
++    +`<li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, in 5–20 Werktagen bei dir</li>`
+     +`<li>📦 Gratis-Versand ab CHF 50</li><li>↩️ 30 Tage Rückgaberecht</li>`
+     +`<li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li>`
+     +`<li>💬 Schweizer Support: info@luxestyle.ch</li></ul>`;
+--- a/automation/fortura_import.mjs
++++ b/automation/fortura_import.mjs
+@@ -237,7 +237,7 @@
+   const veNote = ve > 1 ? `<p>📦 Verkauf in praktischen Bündeln zu ${ve} Stück.</p>` : '';
+   const desc = `<p>${marketing}</p>${specTable}${veNote}`
+     + `<h4>Warum bei LuxeStyle kaufen?</h4><ul>`
+-    + `<li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, meist in 2–3 Werktagen bei dir</li>`
++    + `<li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, in 5–20 Werktagen bei dir</li>`
+     + `<li>📦 Gratis-Versand ab CHF 50</li>`
+     + `<li>↩️ 30 Tage Rückgaberecht</li>`
+     + `<li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li>`
+--- a/automation/fortura_import_grouped.mjs
++++ b/automation/fortura_import_grouped.mjs
+@@ -139,7 +139,7 @@
+   const specs=[['Marke',pick(base,COL.marke)],['Farbe',pick(base,COL.farbe)],['Masse',pick(base,COL.dimension)],['Anlass',pick(base,COL.anlass)],['Lieferumfang',pick(base,COL.lieferumfangDE)]].filter(([,v])=>v);
+   const specTable=specs.length?`<h4>Details</h4><ul>${specs.map(([k,v])=>`<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>`:'';
+   const veNote=ve>1?`<p>📦 Verkauf in Bündeln zu ${ve} Stück.</p>`:'';
+-  const desc=`<p>${marketing}</p>${specTable}${veNote}<h4>Warum bei LuxeStyle kaufen?</h4><ul><li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, meist in 2–3 Werktagen bei dir</li><li>📦 Gratis-Versand ab CHF 50</li><li>↩️ 30 Tage Rückgaberecht</li><li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li><li>💬 Schweizer Support: info@luxestyle.ch</li></ul>`;
++  const desc=`<p>${marketing}</p>${specTable}${veNote}<h4>Warum bei LuxeStyle kaufen?</h4><ul><li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, in 5–20 Werktagen bei dir</li><li>📦 Gratis-Versand ab CHF 50</li><li>↩️ 30 Tage Rückgaberecht</li><li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li><li>💬 Schweizer Support: info@luxestyle.ch</li></ul>`;
+   const slug=(normT(title).replace(/\s+/g,'-').slice(0,42))+'-fg'+key.replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,12);
+   // 14.10.2026: Fanartikel sind keine Kostüme (kein kostuem-ch-front, sonst Länder-Caps in «Kostüme ab Schweizer Lager»).
+   const grpTags=fortCatTags(base['Grp-Bez'],base['Kategorie'],title);
+--- a/automation/kassen_lieferdatum_wache.py
++++ b/automation/kassen_lieferdatum_wache.py
+@@ -165,7 +165,10 @@
+ _ZT = r'(?:\s|</?(?:strong|b|em|span)[^>]*>|&nbsp;)*'
+ _ZKONTEXT = re.compile(r'Schweizer\s+Lager|CH-Lager|CH-Lieferung|aus\s+der\s+Schweiz|Blitzversand|Swiss\s+warehouse|stock\s+suisse|'
+                        r'magazzino\s+svizzero|in\s+der\s+Schweiz\s+liegen', re.I)
+-_ZNICHT = re.compile(r'Antwort|antworten|Rückmeldung|Bearbeitung|melden uns|Akku', re.I)   # Zeiten, die keine Lieferzusage sind
++_ZNICHT = re.compile(r'Antwort|antworten|Rückmeldung|Bearbeitung|melden uns|Akku|Druck ca|Rücksend|Rückerstatt|Erstattung|remboursement', re.I)   # Zeiten, die keine Lieferzusage sind
++# 27.12.2026: Mit Soll 5–20 fallen auch «1–3 Werktage, bis das Paket unterwegs ist» (Bearbeitung) und «3–5 Werktage nach Erhalt» (Erstattung)
++# unter das Kassen-Minimum. Das sind keine Lieferzusagen → was DANACH steht, entscheidet mit.
++_ZNACH = re.compile(r'(?:\w*' + _ZT + r')[^.;<]{0,45}(?:unterwegs|Bearbeitung|nach\s+Erhalt|Erstattung|zurück|traitement|réception|en\s+route|processing)', re.I)
+ ZUSAGE_RE = [
+     # 1) «1–2 Werktage» / «<strong>1&ndash;2 Werktage</strong>» / «1-2 business days» / «1–2 jours ouvrés» (nie «… länger»)
+     re.compile(_ZZ + _ZT + r'(?:Werktag|business\s+day|jours?\s+ouvr|giorni\s+lavorativ)(?!\w*' + _ZT + r'länger)', re.I),
+@@ -202,7 +205,7 @@
+             if int(m.group(1)) >= soll[0] or int(m.group(2)) > soll[0] or int(m.group(2)) < int(m.group(1)):
+                 continue
+             vor = t[max(0, m.start() - 45):m.start()]
+-            if _ZNICHT.search(vor):
++            if _ZNICHT.search(vor) or _ZNACH.match(t[m.end():m.end() + 90]):
+                 continue
+             if i == 3:
+                 if not _ZKONTEXT.search(t[max(0, m.start() - 80):m.end() + 60]):
+@@ -231,7 +234,7 @@
+ 
+ def fortura_neu(soll=(2, 3)):
+     """Der Satz, den die Fortura-Importer seit 13.10.2026 schreiben (fortura_import*.mjs, fortura_enrich_live.mjs)."""
+-    return f'<strong>Versand ab Schweizer Lager</strong> mit DPD, meist in {soll[0]}–{soll[1]} Werktagen bei dir'
++    return f'<strong>Versand ab Schweizer Lager</strong> mit DPD, in {soll[0]}–{soll[1]} Werktagen bei dir'
+ 
+ 
+ def _fortura_ersetzen(t, soll):
+@@ -241,9 +244,9 @@
+ def zusage_ersetzen(text, soll=(2, 3)):
+     """Produkttext (Fortura + Einzelfälle) auf die Kassen-Spanne. Gibt den neuen Text zurück (unverändert, wenn nichts passt)."""
+     t = _fortura_ersetzen(text, soll)
+-    # Einzelfälle: «(Lieferung) in (der Regel in) 1–2 Werktagen» → «meist in 2–3 Werktagen»
++    # Einzelfälle: «(Lieferung) in (der Regel in) 1–2 Werktagen» → «in <Kassen-Spanne> Werktagen» (ohne «meist», 27.12.2026)
+     return re.sub(r'(?<!meist )\b(?:in der Regel )?in (?:nur )?' + _ZZ + r' Werktagen',
+-                  lambda m: f'meist in {soll[0]}–{soll[1]} Werktagen' if int(m.group(1)) < soll[0] else m.group(0), t)
++                  lambda m: f'in {soll[0]}–{soll[1]} Werktagen' if int(m.group(1)) < soll[0] else m.group(0), t)
+ 
+ 
+ def _ohne_kommentare(name, text):
+@@ -556,8 +559,8 @@
+             print(f"  ✗ ZUSAGE: Fehltreffer bei «{k}»")
+     # Ersetzung: Fortura-Satz und Einzelfälle werden 2–3, danach 0 Treffer; Soll 1–2 (P0D) → «1–2» ist dann richtig
+     ers = [(f"<li>🇨🇭 {FORTURA_ALT}</li>", f"<li>🇨🇭 {fortura_neu((2, 3))}</li>"),
+-           ("Ab Schweizer Lager, Lieferung in 1–2 Werktagen.", "Ab Schweizer Lager, Lieferung meist in 2–3 Werktagen."),
+-           ("ist in der Regel in 1–2 Werktagen bei dir (DPD)", "ist meist in 2–3 Werktagen bei dir (DPD)"),
++           ("Ab Schweizer Lager, Lieferung in 1–2 Werktagen.", "Ab Schweizer Lager, Lieferung in 2–3 Werktagen."),
++           ("ist in der Regel in 1–2 Werktagen bei dir (DPD)", "ist in 2–3 Werktagen bei dir (DPD)"),
+            ("Akkulaufzeit 1-2 Tage", "Akkulaufzeit 1-2 Tage")]
+     for a, soll in ers:
+         ist = zusage_ersetzen(a, (2, 3))
+@@ -567,7 +570,15 @@
+             print(f"  ✗ ZUSAGE-Ersetzung: «{a}» → «{ist}» (erwartet «{soll}»)")
+     ok = not zusage_treffer("1–2 Werktage ab Schweizer Lager", (1, 2))
+     fehler += not ok
+-    n = len(ZUSAGE_KANARIEN_JA) + len(ZUSAGE_KANARIEN_NEIN) + len(ers) + 1
++    # 27.12.2026: Soll 5–20 — die alte Zusage fällt auf, Bearbeitungs- und Erstattungszeiten nicht
++    for k, soll_t in (("ab Schweizer Lager meist 2–3 Werktage", True), ("in 2–3 Werktagen bei dir", True), ("je nach Artikel 2–3 bis 10–20 Werktage", True),
++                      ("ab Schweizer Lager 5–20 Werktage", False), ("brauchen 1–3 Werktage, bis das Paket unterwegs ist", False),
++                      ("Rückerstattung innert 3–5 Werktagen", False), ("3–5 Werktage nach Erhalt der Rücksendung", False)):
++        ok = bool(zusage_treffer(k, (5, 20))) == soll_t
++        fehler += not ok
++        if not ok:
++            print(f"  ✗ ZUSAGE Soll 5–20: «{k}» → {not soll_t} (erwartet {soll_t})")
++    n = len(ZUSAGE_KANARIEN_JA) + len(ZUSAGE_KANARIEN_NEIN) + len(ers) + 1 + 7
+     print(f"ZUSAGE CH-LAGER Selbsttest {n - fehler}/{n}")
+     return fehler == 0
+ 
+--- a/automation/knowledge_base_fakten.py
++++ b/automation/knowledge_base_fakten.py
+@@ -26,11 +26,11 @@
+         "LuxeStyle CH ist ein Einzelunternehmen von Alleng Chour aus Belp, gegründet 2026. Der Shop bietet eine Auswahl von über "
+         "40'000 Artikeln aus Mode, Schmuck & Uhren, Beauty, Technik und Wohnen und liefert in die Schweiz und nach Liechtenstein. "
+         "Der grösste Teil wird direkt ab Lieferantenlager verschickt (in die Schweiz 10–20 Werktage); Artikel ab Schweizer Lager "
+-        "kommen meist in 2–3 Werktagen — das genaue Datum steht beim Artikel und in der Kasse. Nach Liechtenstein "
++        "kommen in 5–20 Werktagen — das genaue Datum steht beim Artikel und in der Kasse. Nach Liechtenstein "
+         "kostet der Versand CHF 14.90 und dauert 15–45 Tage. Bezahlung mit TWINT, Klarna, Karte, PayPal, Apple Pay oder "
+         "Google Pay; 30 Tage Rückgabe.",
+         "Versand-/Rückgabe-Richtlinie (CH + LI seit 09.10.2026), AGB (Zahlungsmittel), Impressum, /pages/ueber-uns; "
+-        "13.10.2026: CH-Lager 1–2 → meist 2–3 Werktage (Kasse: Bearbeitung P1D + Transit 1–2, Profil «CH-Lager»), EU-Lager-Satz 2–7 "
++        "27.12.2026: CH-Lager 2–3 → 5–20 Werktage (Kasse: Bearbeitung P1D + Transit 4–19, Profil «CH-Lager»; gemessen 0 von 3 Bestellungen in 2–3), EU-Lager-Satz 2–7 "
+         "gestrichen (die Kasse rechnet für eu-lager-Ware 10–20) — Wächter: kassen_lieferdatum_wache.py «ZUSAGE CH-LAGER»"),
+     "target_audience": ("value_string",
+         "Erwachsene in der Schweiz und in Liechtenstein, die online Mode, Schmuck & Uhren, Beauty, Technik und Wohnideen zu "
+--- a/automation/koll_seo_laengen.py
++++ b/automation/koll_seo_laengen.py
+@@ -116,8 +116,8 @@
+     (re.compile(r"gratis[- ]?versand|versand\b[^.]*\bgratis|gratis ab CHF|versand(?:kosten)?frei", re.I), 90),
+     (re.compile(r"\b\d+\s*Tage\s+Rückgabe|Rückgaberecht", re.I), 50),
+     (re.compile(r"klarna|twint|auf Rechnung", re.I), 45),
+-    # 14.10.2026: Kasse zeigt ab Schweizer Lager «meist 2–3 Werktage» (P1D + 1–2 T), nicht mehr 1–2
+-    (re.compile(r"(?:in |meist )2[–-]3 Werktage", re.I), 55),
++    # 14.10.2026: Kasse zeigt ab Schweizer Lager «meist 2–3 Werktage» (P1D + 1–2 T), nicht mehr 1–2; seit 27.12.2026 5–20 (P1D + 4–19 T)
++    (re.compile(r"(?<!\d)5[–-]20 Werktage", re.I), 55),
+     # unbelegte Sammelversprechen (für CJ-Ware aus China ist «EU-Versand»/«Blitzversand» falsch) → Rauschen.
+     # 14.10.2026 S3: + «Geprüfte Angaben», «schnelle Lieferung», «schnell geliefert», «Premium-Qualität/-Marken»;
+     # VOR der Schweiz-Zeile, sonst zählt «schnelle Lieferung in die Schweiz» als Liefer-Aussage (35) statt als Rauschen
+@@ -647,7 +647,7 @@
+          "entdecken. Versandfrei CH ab CHF 50, 30 Tage Rückgabe. –10% mit Code WELCOME10.")
+     t.append(("«Versandfrei CH ab CHF 50» zählt als Versand-Aussage (Gewicht 90)",
+               gewicht("Versandfrei CH ab CHF 50") == 90 and "Versandfrei CH ab CHF 50" in kuerzen_beschreibung(w)))
+-    t.append(("«meist 2–3 Werktage» geschützt (55), «1–2» nicht mehr", gewicht("Lieferung meist 2–3 Werktage") == 55
++    t.append(("«5–20 Werktage» geschützt (55), «1–2» nicht mehr", gewicht("Lieferung 5–20 Werktage") == 55
+               and gewicht("in 1–2 Werktagen") is None))
+     t.append(("≤160 bleibt unverändert", kuerzen_beschreibung("Kurz. Gratis-Versand in der Schweiz ab CHF 50.")
+               == "Kurz. Gratis-Versand in der Schweiz ab CHF 50."))
+--- a/automation/kollektion_prompttext_fix.py
++++ b/automation/kollektion_prompttext_fix.py
+@@ -85,7 +85,7 @@
+     r"as an AI|reasoning|\bprompt\b|\bbullet points?\b|\btone of voice\b", re.I)
+ 
+ SCHLUSS = "Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+-CH_SATZ = "Lieferung meist in 2–3 Werktagen"   # nur für 100 % CH-Lager erlaubt
++CH_SATZ = "Lieferung in 5–20 Werktagen"   # nur für 100 % CH-Lager erlaubt
+ 
+ TEXTE = {
+     "premium-marken-lager": {
+@@ -100,19 +100,19 @@
+         "body": "<p>Zylinder, Cowboy- und Hexenhüte, Helme, Kappen und Plüschmützen für "
+                 "Fasnacht, Halloween und Motto-Partys – von der Waggis-Zipfelmütze bis zum "
+                 "Piratenhut.</p>"
+-                "<p>Alle Artikel liegen im Schweizer Lager: Lieferung meist in 2–3 Werktagen. "
++                "<p>Alle Artikel liegen im Schweizer Lager: Lieferung in 5–20 Werktagen. "
+                 "Gratis-Versand ab CHF 50, 30 Tage Rückgabe.</p>",
+         "seo": "Kostümhüte & Kopfbedeckungen: Zylinder, Cowboy- und Hexenhüte, Helme & Kappen "
+-               "ab Schweizer Lager, Lieferung meist in 2–3 Werktagen.",
++               "ab Schweizer Lager, Lieferung in 5–20 Werktagen.",
+         "ch_lager": True,
+     },
+     "ft-ballone": {
+         "body": "<p>Luftballons im 100er-Pack, Folienballons und fertige Ballongirlanden für "
+                 "Geburtstag, Hochzeit und jedes Fest.</p>"
+-                "<p>Alles liegt im Schweizer Lager: Lieferung meist in 2–3 Werktagen. "
++                "<p>Alles liegt im Schweizer Lager: Lieferung in 5–20 Werktagen. "
+                 "Gratis-Versand ab CHF 50, 30 Tage Rückgabe.</p>",
+         "seo": "Luftballons im 100er-Pack, Folienballons & Ballongirlanden ab Schweizer Lager – "
+-               "Lieferung meist in 2–3 Werktagen, gratis ab CHF 50.",
++               "Lieferung in 5–20 Werktagen, gratis ab CHF 50.",
+         "ch_lager": True,
+     },
+ }
+--- a/automation/kollektion_versprechen_s3.py
++++ b/automation/kollektion_versprechen_s3.py
+@@ -963,20 +963,20 @@
+     ({"3d-drucker"}, {"seo_t"}, r" – Versand aus EU \| LuxeStyle$", alle(" | LuxeStyle Schweiz", VOLL=None, VIEL=None), "EU"),
+     ({"smoke-zubehoer"}, {"seo_d"}, r"Diskreter Versand ab EU-Lager\.", alle("Diskreter Versand.", VOLL=None, VIEL=None), "EU"),
+     ({"ft-maske"}, {"html"}, r"Schnell geliefert aus der Schweiz, Kauf auf Rechnung\.",
+-     {"VOLL": "Ab Schweizer Lager, meist 2–3 Werktage, Kauf auf Rechnung.",
+-      "VIEL": "Vieles ab Schweizer Lager, meist 2–3 Werktage, Kauf auf Rechnung.",
++     {"VOLL": "Ab Schweizer Lager, 5–20 Werktage, Kauf auf Rechnung.",
++      "VIEL": "Vieles ab Schweizer Lager, 5–20 Werktage, Kauf auf Rechnung.",
+       "KAUM": "Kauf auf Rechnung mit Klarna."}, "T"),
+     ({"ft-maske"}, {"seo_d"}, r"Blitzversand aus der Schweiz\.",
+-     {"VOLL": "Ab Schweizer Lager, meist 2–3 Werktage.", "VIEL": "Vieles ab Schweizer Lager, meist 2–3 Werktage.",
++     {"VOLL": "Ab Schweizer Lager, 5–20 Werktage.", "VIEL": "Vieles ab Schweizer Lager, 5–20 Werktage.",
+       "KAUM": "Lieferung in die ganze Schweiz."}, "T"),
+     ({"schuhe"}, {"seo_d"}, r"Bequem & stilvoll, schnelle Lieferung\.",
+      NICHT_VOLL("Bequem & stilvoll, Lieferzeit auf jeder Produktseite."), "T"),
+     # blitzversand-schweiz (69 %): «Alles, was …» ist ein Allquantor — bei VIEL «Vieles, was …» (zählt der Wächter als erlaubt)
+-    ({"blitzversand-schweiz"}, {"html"}, r"Alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, ",
+-     {"VOLL": None, "VIEL": "Vieles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, ",
++    ({"blitzversand-schweiz"}, {"html"}, r"Alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, ",
++     {"VOLL": None, "VIEL": "Vieles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, ",
+       "KAUM": "Alles, was bei uns in der Schweiz liegt — "}, "T"),
+-    ({"blitzversand-schweiz"}, {"seo_d"}, r"Artikel ab Schweizer Lager – meist in 2–3 Werktagen bei dir, ",
+-     {"VOLL": None, "VIEL": "Artikel ab Schweizer Lager – viele in 2–3 Werktagen bei dir, ", "KAUM": "Artikel ab Schweizer Lager – "},
++    ({"blitzversand-schweiz"}, {"seo_d"}, r"Artikel ab Schweizer Lager – in 5–20 Werktagen bei dir, ",
++     {"VOLL": None, "VIEL": "Artikel ab Schweizer Lager – viele in 5–20 Werktagen bei dir, ", "KAUM": "Artikel ab Schweizer Lager – "},
+      "T"),
+     # Gegensatz zur übrigen Ware = implizites «diese hier sind schneller» (Prüfung S3 14.10. spät; Wächter: tempo.kontrast). Gemessen live:
+     # blitzversand-highlights profil 0/22 (alle General profile, Kasse 10–20 Werktage), blitzversand-schweiz profil 69 %
+@@ -986,18 +986,18 @@
+      {"VOLL": None, "VIEL": " Ware ohne Schweizer Lager kommt direkt ab Werk und braucht 10–20 Werktage.", "KAUM": ""}, "T"),
+     # Allgemeine Muster (nur mit Liefer-Substantiv — Regel 9b: «Schnellladegerät», «am schnellsten wachsende»)
+     (None, {"html", "seo_d"}, r"[Ss]chnelle Lieferung aus der Schweiz",
+-     {"VOLL": "ab Schweizer Lager, meist 2–3 Werktage", "VIEL": "vieles ab Schweizer Lager, meist 2–3 Werktage",
++     {"VOLL": "ab Schweizer Lager, 5–20 Werktage", "VIEL": "vieles ab Schweizer Lager, 5–20 Werktage",
+       "KAUM": "Lieferung in die ganze Schweiz"}, "T"),
+     (None, {"html", "seo_d"}, r"Blitzversand aus der Schweiz",
+-     {"VOLL": "ab Schweizer Lager, meist 2–3 Werktage", "VIEL": "vieles ab Schweizer Lager, meist 2–3 Werktage",
++     {"VOLL": "ab Schweizer Lager, 5–20 Werktage", "VIEL": "vieles ab Schweizer Lager, 5–20 Werktage",
+       "KAUM": "Lieferung in die ganze Schweiz"}, "T"),
+     # VOLL ohne zweites «Ab Schweizer Lager» (kostueme-fasnacht sagt es im Satz davor schon: «… aus Schweizer Lager — …»)
+-    (None, {"html", "seo_d"}, r"Schnelle CH-Lieferung, meist in 2–3 Werktagen; das genaue Datum steht beim Artikel und in der Kasse\.",
+-     {"VOLL": "Lieferung meist in 2–3 Werktagen; das genaue Datum steht beim Artikel und in der Kasse.",
+-      "VIEL": "Vieles ab Schweizer Lager, meist in 2–3 Werktagen; das genaue Datum steht beim Artikel und in der Kasse.",
++    (None, {"html", "seo_d"}, r"Schnelle CH-Lieferung, in 5–20 Werktagen; das genaue Datum steht beim Artikel und in der Kasse\.",
++     {"VOLL": "Lieferung in 5–20 Werktagen; das genaue Datum steht beim Artikel und in der Kasse.",
++      "VIEL": "Vieles ab Schweizer Lager, in 5–20 Werktagen; das genaue Datum steht beim Artikel und in der Kasse.",
+       "KAUM": "Das genaue Lieferdatum steht beim Artikel und in der Kasse."}, "T"),
+     (None, {"html", "seo_d"}, r"vieles ab (Schweizer |CH-)Lager mit Blitzversand",
+-     {"VOLL": r"vieles ab \1Lager, meist 2–3 Werktage", "VIEL": r"vieles ab \1Lager, meist 2–3 Werktage",
++     {"VOLL": r"vieles ab \1Lager, 5–20 Werktage", "VIEL": r"vieles ab \1Lager, 5–20 Werktage",
+       "KAUM": r"vieles ab \1Lager"}, "TL"),
+     (None, {"html"}, r"Dank Blitzversand und bequemem Kauf auf Rechnung",
+      alle("Dank bequemem Kauf auf Rechnung", VOLL="Dank Versand ab Schweizer Lager und bequemem Kauf auf Rechnung"), "T"),
+@@ -1006,19 +1006,19 @@
+     (None, {"html", "seo_d"}, r", die in die ganze Schweiz blitzschnell zu dir kommt", NICHT_VOLL(", mit Lieferung in die ganze Schweiz"),
+      "T"),
+     (None, {"html", "seo_d"}, r" blitzschnell(?= (?:zu|bei) dir)", NICHT_VOLL(""), "T"),
+-    (None, {"html", "seo_d"}, r"(liegen|liegt)((?: im Schweizer Lager| bei uns in der Schweiz)?)(: | — | – )Lieferung meist in "
+-                              r"2–3 Werktagen",
+-     {"VOLL": None, "VIEL": r"\1\2\3Lieferung für viele Artikel in 2–3 Werktagen",
++    (None, {"html", "seo_d"}, r"(liegen|liegt)((?: im Schweizer Lager| bei uns in der Schweiz)?)(: | — | – )Lieferung in "
++                              r"5–20 Werktagen",
++     {"VOLL": None, "VIEL": r"\1\2\3Lieferung für viele Artikel in 5–20 Werktagen",
+       "KAUM": r"\1\2\3das genaue Lieferdatum steht beim Artikel"}, "T"),
+-    (None, {"html", "seo_d"}, r"(ab Schweizer Lager) – Lieferung meist in 2–3 Werktagen",
+-     {"VOLL": None, "VIEL": r"\1 – Lieferung für viele Artikel in 2–3 Werktagen", "KAUM": r"\1 – Lieferdatum beim Artikel"}, "T"),
+-    (None, {"html"}, r"Aus der Schweiz, meist in 2–3 Werktagen\.",
+-     {"VOLL": None, "VIEL": "Vieles aus der Schweiz, meist in 2–3 Werktagen.", "KAUM": "Die Lieferzeit steht bei jedem Artikel."}, "T"),
+-    (None, {"html", "seo_d"}, r"(ab Schweizer Lager), meist in 2–3 Werktagen bei dir",
+-     {"VOLL": None, "VIEL": r"\1, viele Artikel meist in 2–3 Werktagen bei dir", "KAUM": r"\1"}, "T"),
+-    (None, {"html", "seo_d"}, r"vieles ab Schweizer Lager meist in 2–3 Werktagen",
++    (None, {"html", "seo_d"}, r"(ab Schweizer Lager) – Lieferung in 5–20 Werktagen",
++     {"VOLL": None, "VIEL": r"\1 – Lieferung für viele Artikel in 5–20 Werktagen", "KAUM": r"\1 – Lieferdatum beim Artikel"}, "T"),
++    (None, {"html"}, r"Aus der Schweiz, in 5–20 Werktagen\.",
++     {"VOLL": None, "VIEL": "Vieles aus der Schweiz, in 5–20 Werktagen.", "KAUM": "Die Lieferzeit steht bei jedem Artikel."}, "T"),
++    (None, {"html", "seo_d"}, r"(ab Schweizer Lager), in 5–20 Werktagen bei dir",
++     {"VOLL": None, "VIEL": r"\1, viele Artikel in 5–20 Werktagen bei dir", "KAUM": r"\1"}, "T"),
++    (None, {"html", "seo_d"}, r"vieles ab Schweizer Lager in 5–20 Werktagen",
+      {"VOLL": None, "VIEL": None, "KAUM": "vieles ab Schweizer Lager"}, "TL"),
+-    (None, {"html", "seo_d"}, r"viele Artikel ab Schweizer Lager meist in 2–3 Werktagen",
++    (None, {"html", "seo_d"}, r"viele Artikel ab Schweizer Lager in 5–20 Werktagen",
+      {"VOLL": None, "VIEL": None, "KAUM": "viele Artikel ab Schweizer Lager"}, "TL"),
+     # liefer_seo (versprechen_regel.json): unbelegtes «schnell» ohne Lagerbezug → Lieferung in die ganze Schweiz bzw. nur Adjektiv weg
+     (None, {"html", "seo_d"}, r"[Ss]chnell(?:e|er|en)?\s+(?:CH-|EU-)?(?P<nomen>Lieferung|Versand|Zustellung)"
+@@ -2045,16 +2045,16 @@
+               n["seo_d"] == "Clever packen. Versand in der Schweiz ab CHF 50 gratis."))
+     n, f, o, r = lauf("ft-herrenkostuem", "<p>Kostüme &amp; Verkleidung für Herren – schnelle Lieferung aus der Schweiz.</p>",
+                       tiers={"T": "VOLL", "L": "VOLL"})
+-    t.append(("Tempo-Tor VOLL: «schnelle Lieferung aus der Schweiz» → «ab Schweizer Lager, meist 2–3 Werktage»",
+-              n["html"] == "<p>Kostüme &amp; Verkleidung für Herren – ab Schweizer Lager, meist 2–3 Werktage.</p>"))
++    t.append(("Tempo-Tor VOLL: «schnelle Lieferung aus der Schweiz» → «ab Schweizer Lager, 5–20 Werktage»",
++              n["html"] == "<p>Kostüme &amp; Verkleidung für Herren – ab Schweizer Lager, 5–20 Werktage.</p>"))
+     n, f, o, r = lauf("ft-pluesch", "<p>Kuschelige Plüschtiere – schnelle Lieferung aus der Schweiz.</p>",
+                       tiers={"T": "KAUM", "L": "VIEL"})
+     t.append(("Tempo-Tor KAUM: → «Lieferung in die ganze Schweiz»",
+               n["html"] == "<p>Kuschelige Plüschtiere – Lieferung in die ganze Schweiz.</p>"))
+     n, f, o, r = lauf("ft-kinderkostuem", seo_d="Kostüme für Kinder – Tiere, Helden & mehr. Blitzversand aus der Schweiz.",
+                       tiers={"T": "VOLL"})
+-    t.append(("Blitzversand am Satzanfang (VOLL) → «Ab Schweizer Lager, meist 2–3 Werktage.»",
+-              n["seo_d"] == "Kostüme für Kinder – Tiere, Helden & mehr. Ab Schweizer Lager, meist 2–3 Werktage."))
++    t.append(("Blitzversand am Satzanfang (VOLL) → «Ab Schweizer Lager, 5–20 Werktage.»",
++              n["seo_d"] == "Kostüme für Kinder – Tiere, Helden & mehr. Ab Schweizer Lager, 5–20 Werktage."))
+     n, f, o, r = lauf("haustier-hunde", "<p>Alles für deinen Hund: Näpfe und Pflege — geprüfte Qualität für treue Begleiter. "
+                                         "Gratis-Versand ab CHF 50.</p>")
+     t.append(("«— geprüfte Qualität für treue Begleiter» → «— für treue Begleiter»",
+@@ -2103,8 +2103,8 @@
+               and "Rückgabe" in n["seo_d"]))
+     n, f, o, r = lauf("halloween", seo_d="Halloween-Kostüme online kaufen – vieles ab CH-Lager mit Blitzversand. Gratis-Versand "
+                                          "ab CHF 50, 30 Tage Rückgabe.", tiers={"T": "VIEL"})
+-    t.append(("Halloween-SEO VIEL: «mit Blitzversand» → «meist 2–3 Werktage», ≤ 155",
+-              n["seo_d"] == "Halloween-Kostüme online kaufen – vieles ab CH-Lager, meist 2–3 Werktage. Gratis-Versand in der "
++    t.append(("Halloween-SEO VIEL: «mit Blitzversand» → «5–20 Werktage», ≤ 155",
++              n["seo_d"] == "Halloween-Kostüme online kaufen – vieles ab CH-Lager, 5–20 Werktage. Gratis-Versand in der "
+                             "Schweiz ab CHF 50, 30 Tage Rückgabe." and len(n["seo_d"]) <= 155))
+     n, f, o, r = lauf("halloween", "<p>Kostüme ab Schweizer Lager kommen am schnellsten – Datum in der Kasse.</p>",
+                       tiers={"T": "VIEL"})
+@@ -2131,12 +2131,12 @@
+     t.append(("R8: abgeschnittene Gratis-Aussage wird mit Land wieder angehängt",
+               n["seo_d"] == "Aus jeder Kategorie ein Stück: Mode, Schmuck, Wohnen und mehr. Täglich neu. Gratis-Versand in der "
+                             "Schweiz ab CHF 50."))
+-    n, f, o, r = lauf("ft-ballone", "<p>Alles liegt im Schweizer Lager: Lieferung meist in 2–3 Werktagen. Gratis-Versand ab CHF 50.</p>",
++    n, f, o, r = lauf("ft-ballone", "<p>Alles liegt im Schweizer Lager: Lieferung in 5–20 Werktagen. Gratis-Versand ab CHF 50.</p>",
+                       tiers={"T": "KAUM", "L": "VOLL"})
+     t.append(("Lager-Ort bleibt, Tempo fällt bei KAUM («liegt im Schweizer Lager: das genaue Lieferdatum …»)",
+               n["html"] == "<p>Alles liegt im Schweizer Lager: das genaue Lieferdatum steht beim Artikel. Gratis-Versand in der "
+                            "Schweiz ab CHF 50.</p>"))
+-    n, f, o, r = lauf("ft-ballone", "<p>Alles liegt im Schweizer Lager: Lieferung meist in 2–3 Werktagen.</p>", tiers={"T": "VOLL"})
++    n, f, o, r = lauf("ft-ballone", "<p>Alles liegt im Schweizer Lager: Lieferung in 5–20 Werktagen.</p>", tiers={"T": "VOLL"})
+     t.append(("dieselbe Aussage bei VOLL (≥ 95 % profil-ch-lager) bleibt", not f))
+     kom = '<p>Gratis-Versand ab CHF 50.</p><!-- interne Notiz: schnelle Lieferung, Gratis-Versand ab CHF 50 -->'
+     n, f, o, r = lauf("x", kom)
+@@ -2168,16 +2168,16 @@
+     # Eine Regelquelle: Schwellen/Land/Premium aus versprechen_regel.json, TEIL-Band weg (Befunde Inhalt R4 + Code Regelsätze)
+     t.append(("Stufen aus der Regeldatei: 0.37 → KAUM, 0.5 → VIEL, 0.95 → VOLL (TEIL-Band weg)",
+               (stufe(0.37), stufe(0.5), stufe(0.949), stufe(0.95)) == ("KAUM", "VIEL", "VIEL", "VOLL")))
+-    n, f, o, r = lauf("beauty-haar", "<p>Haarpflege — kuratierte Auswahl, viele Artikel ab Schweizer Lager meist in 2–3 Werktagen. "
++    n, f, o, r = lauf("beauty-haar", "<p>Haarpflege — kuratierte Auswahl, viele Artikel ab Schweizer Lager in 5–20 Werktagen. "
+                                      "Gratis-Versand ab CHF 50 · 30 Tage Rückgabe.</p>", tiers={"T": "KAUM", "L": "VIEL"})
+     t.append(("beauty-haar 37 %: Werktage weg, Lager-Ort bleibt, Wächter-Rest R4 = 0",
+               "viele Artikel ab Schweizer Lager. Gratis-Versand in der Schweiz ab CHF 50" in n["html"] and "Werktag" not in n["html"]
+               and "R4" not in r["rot"]))
+-    bv = ("<p>Alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder "
++    bv = ("<p>Alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder "
+           "Produktseite und in der Kasse.</p>")
+     n, f, o, r = lauf("blitzversand-schweiz", bv, tiers={"T": "VIEL"})
+     t.append(("blitzversand-schweiz 69 %: «Vieles, was …» statt Allquantor, Wächter-Rest R4 = 0",
+-              n["html"].startswith("<p>Vieles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen") and "R4" not in r["rot"]))
++              n["html"].startswith("<p>Vieles, was bei uns in der Schweiz liegt — in 5–20 Werktagen") and "R4" not in r["rot"]))
+     n, f, o, r = lauf("x", "<p>Viele Masken ab Schweizer Lager.</p>", titel="🇨🇭 Alles ab Schweizer Lager", tiers={"T": "KAUM"})
+     t.append(("Lager-Ort ohne Tempo-Wort (Text und Titel) → kein Rest", not r["rot"] and not r["manuell"]))
+     n, f, o, r = lauf("fortura-weihnachten", "<p>Verwandle dein Zuhause – mit stimmungsvoller Weihnachtsdeko, die in die ganze "
+@@ -2187,10 +2187,10 @@
+     t.append(("TEMPO_RX aus der Regeldatei: «blitzschnell zu dir» ja, «blitzschnelle Raumerfrischung» nein",
+               bool(TEMPO_RX.search("die blitzschnell zu dir kommt")) and not TEMPO_RX.search("für blitzschnelle Raumerfrischung")))
+     n, f, o, r = lauf("kostueme-fasnacht", "<p>Kostüme &amp; Verkleidung aus Schweizer Lager — Fasnacht, Halloween, Motto-Partys. "
+-                                           "Schnelle CH-Lieferung, meist in 2–3 Werktagen; das genaue Datum steht beim Artikel und in "
++                                           "Schnelle CH-Lieferung, in 5–20 Werktagen; das genaue Datum steht beim Artikel und in "
+                                            "der Kasse.</p>", tiers={"T": "VOLL"})
+     t.append(("kostueme-fasnacht VOLL: kein zweites «Ab Schweizer Lager»",
+-              n["html"].count("Schweizer Lager") == 1 and "Lieferung meist in 2–3 Werktagen; das genaue Datum" in n["html"]))
++              n["html"].count("Schweizer Lager") == 1 and "Lieferung in 5–20 Werktagen; das genaue Datum" in n["html"]))
+     # R6-Nähe + feste Satzenden (Befund Inhalt R6)
+     n, f, o, r = lauf("trends-gadgets", "<p>Gadgets. Profitiere von unserem Gratis-Versand ab CHF 50 und einem sorgenfreien "
+                                         "30-Tage-Rückgaberecht für alle deine Einkäufe in der Schweiz.</p>")
+@@ -2344,7 +2344,7 @@
+     n, f, o, r = lauf("blitzversand-highlights", bh, tiers={"T": "KAUM", "L": "VOLL"})
+     t.append(("blitzversand-highlights KAUM (0/22 profil): Gegensatz-Satz weg, Wächter-Rest R4 = 0",
+               "übrige Katalog" not in n["html"] and "Werktage" not in n["html"] and "R4" not in r["rot"]))
+-    bs = ("<p>Vieles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder "
++    bs = ("<p>Vieles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder "
+           "Produktseite und in der Kasse. Was hier nicht steht, kommt direkt ab Werk und braucht 10–20 Werktage. Gratis-Versand in der "
+           "Schweiz ab CHF 50, 30 Tage Rückgabe.</p>")
+     n, f, o, r = lauf("blitzversand-schweiz", bs, tiers={"T": "VIEL"})
+--- a/automation/kollektionstext_wahrheit.py
++++ b/automation/kollektionstext_wahrheit.py
+@@ -22,7 +22,7 @@
+   {"descriptionHtml":"<p>Stolz auf die Schweiz: Edelweiss, Matterhorn, Alphorn und mehr — unsere Schweizer Editionen für Zuhause, Feste und als Geschenk. Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · Kauf auf Rechnung mit Klarna &amp; TWINT.</p>",
+    "seo_beschreibung":"Schweizer Editionen online kaufen: Edelweiss-Mode, Matterhorn-Deko, Fan-Artikel & Geschenke. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."}),
+  ("690801967489",
+-  {"descriptionHtml":"<p>💇 Haarpflege &amp; Styling bei LuxeStyle — kuratierte Auswahl, viele Artikel ab Schweizer Lager meist in 2–3 Werktagen. Gratis-Versand ab CHF 50 · 30 Tage Rückgabe.</p>"}),
++  {"descriptionHtml":"<p>💇 Haarpflege &amp; Styling bei LuxeStyle — kuratierte Auswahl, viele Artikel ab Schweizer Lager in 5–20 Werktagen. Gratis-Versand ab CHF 50 · 30 Tage Rückgabe.</p>"}),
+  ("690626625921",
+   {"descriptionHtml":"<p>Steh- und Deckenlampen, die deinen Raum ins richtige Licht rücken – vom sanften Ambiente bis zur hellen Grundbeleuchtung. Schweizer Online-Shop, Gratis-Versand ab CHF 50, 30 Tage Rückgabe.</p>",
+    "seo_beschreibung":"Steh- & Deckenlampen für jeden Raum · Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · Kauf auf Rechnung mit Klarna & TWINT."}),
+--- a/automation/kollektionstexte_nachbessern.py
++++ b/automation/kollektionstexte_nachbessern.py
+@@ -155,7 +155,7 @@
+      "Über 100 Stücke in Gold- und Silber-Optik:",
+      "In Gold- und Silber-Optik:"),
+     ("schmuck-uhren", "html", "teil",
+-     "Die Lieferzeit steht bei jedem Artikel — vieles ab Schweizer Lager meist in 2–3 Werktagen.",
++     "Die Lieferzeit steht bei jedem Artikel — vieles ab Schweizer Lager in 5–20 Werktagen.",
+      "Die Lieferzeit steht bei jedem Artikel, meist sind es 10–20 Werktage."),
+     ("schmuck-uhren", "seo_d", "voll",
+      "Halsketten, Armbänder, Ringe, Ohrringe und Uhren — über 5'000 Artikel, Versand aus der Schweiz oder direkt ab Hersteller. Preise in CHF, 30 Tage Rückgabe.",
+@@ -307,7 +307,7 @@
+      "Plüschtiere & Kuscheltiere kaufen | LuxeStyle Schweiz"),
+     ("ft-pluesch", "seo_d", "voll",
+      "Kuschelige Plüschtiere – schnelle Lieferung aus der Schweiz.",
+-     "Plüschtiere und Kuscheltiere: Bären, Hunde, Katzen und Plüsch-Kissen – vieles ab Schweizer Lager meist in 2–3 Werktagen. Gratis-Versand ab CHF 50."),
++     "Plüschtiere und Kuscheltiere: Bären, Hunde, Katzen und Plüsch-Kissen – vieles ab Schweizer Lager in 5–20 Werktagen. Gratis-Versand ab CHF 50."),
+     ("kissen-wohntextilien", "seo_t", "voll",
+      "Kissen & Wohntextilien online kaufen | LuxeStyle",
+      "Zierkissen, Vorhänge & Wohntextilien kaufen | LuxeStyle"),
+--- a/automation/landeseiten_qa/AGENT_KONTEXT.md
++++ b/automation/landeseiten_qa/AGENT_KONTEXT.md
+@@ -18,7 +18,7 @@
+ 
+ ## Shop-Fakten
+ - Domain luxestyle.ch, Shopify (Theme Horizon, angepasst), Deutsch (Standard) + Französisch (`/fr`), Markt CH + Liechtenstein, Währung CHF. Schweizer Schreibweise (**kein ß**).
+-- Meiste Ware kommt per **Direktversand aus Asien: Lieferung 10–20 Werktage** (ehrlich so angeschrieben); Ware **ab Schweizer Lager** (Badge «🇨🇭 Ab Schweizer Lager»): meist 2–3 Werktage. Gratis-Versand in der Schweiz ab CHF 50 nach Rabatt, sonst CHF 7.00. 30 Tage Rückgabe (ausser selbst gestaltete Artikel). Zahlung: TWINT, Klarna (Rechnung), Karten, PayPal, Apple/Google Pay.
++- Meiste Ware kommt per **Direktversand aus Asien: Lieferung 10–20 Werktage** (ehrlich so angeschrieben); Ware **ab Schweizer Lager** (Badge «🇨🇭 Ab Schweizer Lager»): 5–20 Werktage. Gratis-Versand in der Schweiz ab CHF 50 nach Rabatt, sonst CHF 7.00. 30 Tage Rückgabe (ausser selbst gestaltete Artikel). Zahlung: TWINT, Klarna (Rechnung), Karten, PayPal, Apple/Google Pay.
+ - Ehrlichkeitsregeln des Betreibers: keine erfundenen Bewertungen/Verkaufszahlen/Knappheit (kein Countdown, kein «nur noch n»), keine Heilversprechen, **kein Weihnachts-Liefertermin versprochen**.
+ - «Selbst gestalten»-Produkte (Shirt, Hoodie, Tasse, Bügeltransfer, Hardcase, Notizbuch) laufen über einen Editor; dort kann der Kaufweg anders sein.
+ 
+--- a/automation/lux_assistent.py
++++ b/automation/lux_assistent.py
+@@ -33,7 +33,7 @@
+ FAKTEN = [
+     ("SHIPPING_POLICY", "CHF 50", "CHF 50"),
+     ("SHIPPING_POLICY", "14.90", "14.90"),
+-    ("SHIPPING_POLICY", "2–3 Werktage", "2–3 Werktage"),
++    ("SHIPPING_POLICY", "5–20 Werktage", "5–20 Werktage"),
+     # 08.12.2026 (Befund AR-05): seit 07.12. nennt die Richtlinie die Druck-Lieferzeit als Doppelangabe «7–14 oder 10–20 Werktage» (je nach Druckpartner); hier stand noch die Einzelwendung «7–14 Werktage»
+     # und meldete in jedem Aufseher-Lauf «Antwort vermutlich veraltet». Beide Antworten des Assistenten tragen die Angabe in ihrer eigenen Form (GEMESSEN 08.12.: Live-Datei = Repo-Datei, sha256 gleich):
+     # die «Lieferzeit»-Antwort «7–14 Werktage oder 10–20 Werktage», die «Personalisiert»-Antwort «7–14 oder 10–20 Werktagen» (enthält die Wendung) — beide bleiben bewacht.
+@@ -55,7 +55,7 @@
+     ("PAGE:kontakt-support", "Eine Telefon-Hotline gibt es bewusst nicht", "Eine Telefon-Hotline gibt es bewusst nicht"),
+     ("PAGE:faq", "ab rund CHF 60 Warenwert inklusive Versand", "ab rund CHF 60 Warenwert inklusive Versand"),
+     ("PAGE:faq", "ab einem Steuerbetrag von CHF 5 erhoben", "ab einem Steuerbetrag von CHF 5 erhoben"),
+-    ("PAGE:faq", "Blitzversand aus dem Schweizer Lager", "Blitzversand aus dem Schweizer Lager"),
++    ("PAGE:faq", "Ab Schweizer Lager", "Ab Schweizer Lager"),
+     ("PAGE:faq", "ausschliesslich an volljährige Personen ab", "ausschliesslich an volljährige Personen ab"),
+     ("PAGE:garantie", "Eine separate Herstellergarantie gibt es bei Dropship-Ware nicht", "Eine separate Herstellergarantie gibt es bei Dropship-Ware nicht"),
+     ("PAGE:rueckgabe", "Einen direkten Umtausch bieten wir nicht an", "Einen direkten Umtausch gibt es nicht"),
+@@ -256,11 +256,11 @@
+         if ist != erwartet:
+             fehler.append(f"{name}: erwartet {erwartet!r}, war {ist!r}")
+     quelle = open(QUELLE, encoding="utf-8").read()
+-    pol_ok = {"SHIPPING_POLICY": "ab CHF 50 gratis. Liechtenstein CHF 14.90. 2–3 Werktage, 7–14 oder 10–20 Werktage (je nach Druckpartner), 10–20 Werktage, 15–45 Tage",
++    pol_ok = {"SHIPPING_POLICY": "ab CHF 50 gratis. Liechtenstein CHF 14.90. 5–20 Werktage, 7–14 oder 10–20 Werktage (je nach Druckpartner), 10–20 Werktage, 15–45 Tage",
+               "REFUND_POLICY": "30-tägiges Rückgaberecht … innerhalb von 30 Tagen nach Erhalt … spätestens innerhalb von 14 Tagen nach Eingang",
+               "TERMS_OF_SERVICE": "TWINT PayPal Klarna Apple Pay Google Pay", "CONTACT_INFORMATION": "info@luxestyle.ch",
+               "PAGE:kontakt-support": "Antwort in der Regel innert 24 Stunden an Werktagen. Eine Telefon-Hotline gibt es bewusst nicht — schriftlich", "PAGE:versand-lieferung": "Die Sendungsnummer folgt in einer zweiten E-Mail, sobald",
+-              "PAGE:faq": "dort fällt nie etwas an: Blitzversand aus dem Schweizer Lager. Einfuhrsteuer wird erst ab einem Steuerbetrag von CHF 5 erhoben — ab rund CHF 60 Warenwert inklusive Versand. Raucherzubehör — geben wir ausschliesslich an volljährige Personen ab.",
++              "PAGE:faq": "dort fällt nie etwas an: Ab Schweizer Lager. Einfuhrsteuer wird erst ab einem Steuerbetrag von CHF 5 erhoben — ab rund CHF 60 Warenwert inklusive Versand. Raucherzubehör — geben wir ausschliesslich an volljährige Personen ab.",
+               "PAGE:garantie": "Eine separate Herstellergarantie gibt es bei Dropship-Ware nicht — sag uns Bescheid", "PAGE:rueckgabe": "Einen direkten Umtausch bieten wir nicht an. Am schnellsten"}
+     soll(fakten_pruefen(pol_ok, quelle), [], "Quelle stimmt mit Richtlinien überein")
+     pol_neu = dict(pol_ok, SHIPPING_POLICY=pol_ok["SHIPPING_POLICY"].replace("CHF 50", "CHF 60"))
+--- a/automation/queue_new_products.mjs
++++ b/automation/queue_new_products.mjs
+@@ -96,7 +96,7 @@
+ // wie tiktok_karussell.py (Laden-Zeile aus Belp, Lieferzeit nur wenn belegt, Kommentar-Frage, Link in Bio).
+ function ladenZeile(tags) {
+   const t = new Set((tags || []).map(x => String(x).toLowerCase()));
+-  const liefer = t.has('ch-lager') ? (t.has('profil-ch-lager') ? 'Versand ab Schweizer Lager, meist in 2–3 Werktagen' : 'Ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse') : 'Lieferung 10–20 Werktage, dafür ehrlich angeschrieben';  // 13.10.2026 (VERB-M1): Kasse zeigt für Profil CH-Lager 2–3 Werktage
++  const liefer = t.has('ch-lager') ? (t.has('profil-ch-lager') ? 'Versand ab Schweizer Lager, in 5–20 Werktagen' : 'Ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse') : 'Lieferung 10–20 Werktage, dafür ehrlich angeschrieben';  // 13.10.2026 (VERB-M1): Kasse zeigt für Profil CH-Lager 2–3 Werktage
+   return `Kleiner Schweizer Shop aus Belp, kein Konzern. ${liefer} · 30 Tage Rückgabe · TWINT oder Rechnung.\nFragen? Schreib sie in die Kommentare 👇`;
+ }
+ function caption(title, handle, pt, price, tags) {
+--- a/automation/ratgeber_versprechen_wache.py
++++ b/automation/ratgeber_versprechen_wache.py
+@@ -509,13 +509,13 @@
+                 if info is None:
+                     continue
+                 ch = info.get("ch_lager")
+-                if ch and bis <= 3:
++                if ch and (von, bis) == (5, 20):
+                     continue
+                 befunde.append((f, "Lieferzeit %d–%d bei %s (%s)" % (von, bis, vorher[-1][2], "CH-Lager" if ch else "Direktversand 10–20")))
+                 grenz.append((f, "Lieferzeit «%s» passt nicht zu %s — von Hand" % (satz[:120], vorher[-1][2])))
+-            elif re.search(r"Schweiz|Suisse|Lieferzeit|Lieferung|Versand|livraison", satz, re.I) and not (von, bis) in ((2, 3), (1, 2), (1, 3)):
++            elif re.search(r"Schweiz|Suisse|Lieferzeit|Lieferung|Versand|livraison", satz, re.I) and (von, bis) != (5, 20):
+                 befunde.append((f, "allgemeine Lieferzusage %d–%d Werktage" % (von, bis)))
+-                grenz.append((f, "allgemeine Lieferzusage «%s» (gültig: 10–20, ab CH-Lager 2–3, je nach Artikel) — von Hand" % satz[:140]))
++                grenz.append((f, "allgemeine Lieferzusage «%s» (gültig: 10–20, ab CH-Lager 5–20, je nach Artikel) — von Hand" % satz[:140]))
+     for m in LIEFER_ALLG.finditer(html):
+         if RP._in_tag(html, m.start()) or LIEFER.search(m.group(0)):
+             continue
+@@ -928,10 +928,10 @@
+      '316L-Edelstahl und ein japanisches Quarzwerk. Einen Wasserdicht-Prüfwert nennt der Hersteller nicht – sie ist spritzwassergeschützt im Alltag, '
+      'aber nichts zum Schwimmen.</p>',
+      "«hat alle vier» (Saphir, 316L, 50 m, Japan-Quarz) — verlinkte Quarzuhr hat keins davon; Link auf die Uhr, die 3 von 4 belegt"),
+-    ("diffuser-kaufen-schweiz-2026", "body", "<li>✅ Versand 7-14 Tage</li>", "<li>✅ Lieferzeit je nach Artikel 2–3 bis 10–20 Werktage</li>",
++    ("diffuser-kaufen-schweiz-2026", "body", "<li>✅ Versand 7-14 Tage</li>", "<li>✅ Lieferzeit je nach Artikel 5–20 Werktage</li>",
+      "allgemeine Lieferzusage 7–14 Tage stimmt für keinen Versandweg"),
+     ("geschenkideen-schweiz-2026-fur-sie-fur-ihn-jeden-anlass", "body", "In der Regel 7–14 Werktage innerhalb der Schweiz.",
+-     "Je nach Artikel 2–3 Werktage (ab Schweizer Lager) bis 10–20 Werktage – die genaue Angabe steht auf jeder Produktseite.",
++     "Je nach Artikel 5–20 Werktage (ab Schweizer Lager) bis 10–20 Werktage – die genaue Angabe steht auf jeder Produktseite.",
+      "allgemeine Lieferzusage 7–14 Werktage stimmt für keinen Versandweg"),
+     # 17.12.2026 Seiten (gesichtet, alle ohne FR): erfundene Sets/Boxen mit Spar-Versprechen hinter Kollektionslinks — Set-Name UND Ersparnis
+     # gibt es nicht; ersetzt durch den echten Kollektionsnamen (Titel per API gelesen), ohne neues Versprechen.
+@@ -1341,13 +1341,13 @@
+     h = "<p>Gratis-Versand ab CHF 50 · Versand CHF 4.90 · Versand nach Liechtenstein CHF 14.90</p>"
+     gleich("gültiger Versand ok", bewerte(h, infos, codes, "de", J)[0], [])
+     # B6 Lieferzeit: bei Produktlink 10–20 bzw. CH-Lager 1–3; allgemeine Zusage nur «je nach Artikel»
+-    h = '<p>Die <a href="/products/cj-lampe">Lampe</a> ist in 2–3 Werktagen bei dir.</p>'
++    h = '<p>Die <a href="/products/cj-lampe">Lampe</a> ist in 5–20 Werktagen bei dir.</p>'
+     gleich("Direktversand 2–3 → Grenzfall", len(bewerte(h, infos, codes, "de", J)[1]), 1)
+-    h = '<p>Die <a href="/products/fortura-kerze">Kerze</a> ist in 2–3 Werktagen bei dir.</p>'
++    h = '<p>Die <a href="/products/fortura-kerze">Kerze</a> ist in 5–20 Werktagen bei dir.</p>'
+     gleich("CH-Lager 2–3 ok", bewerte(h, infos, codes, "de", J)[0], [])
+     h = "<p><strong>Wie schnell?</strong> In der Regel 7–14 Werktage innerhalb der Schweiz.</p>"
+     gleich("allgemeine Zusage 7–14 → Grenzfall", len(bewerte(h, infos, codes, "de", J)[1]), 1)
+-    h = "<p>Die Lieferzeit steht auf jeder Produktseite: ab Schweizer Lager meist 2–3 Werktage, Druck auf Bestellung 7–14 Werktage.</p>"
++    h = "<p>Die Lieferzeit steht auf jeder Produktseite: ab Schweizer Lager 5–20 Werktage, Druck auf Bestellung 7–14 Werktage.</p>"
+     gleich("Lieferweg genannt ok", bewerte(h, infos, codes, "de", J)[0], [])
+     # B7 FR nachziehen: nur DE-Schlüssel; FR ohne die Stelle = nicht fehlend
+     de = '<p>Die <a href="/products/brille-ohne">Brille</a> mit UV400 für CHF 16.90.</p>'
+@@ -1361,7 +1361,7 @@
+     # B8 Handfälle idempotent
+     art = {"id": "x", "handle": "diffuser-kaufen-schweiz-2026", "body": "<ul><li>✅ Versand 7-14 Tage</li></ul>", "summary": ""}
+     plan = handfix_plan([art])
+-    gleich("Handfall geplant", plan[0][2], "<ul><li>✅ Lieferzeit je nach Artikel 2–3 bis 10–20 Werktage</li></ul>")
++    gleich("Handfall geplant", plan[0][2], "<ul><li>✅ Lieferzeit je nach Artikel 5–20 Werktage</li></ul>")
+     gleich("Handfall idempotent", handfix_plan([dict(art, body=plan[0][2])]), [])
+ 
+     # C Mengenrabatt (17.12.2026, echte Fälle): Live-Knoten wie die API — Bundle 2+ −10 % EXPIRED, A (ab 2 → 5 %, ab 3 → 10 %), B (ab 3 → 5 %)
+@@ -1534,7 +1534,7 @@
+             ("Spritzwasser zählt", 'if WASSER_JA.search(t) and not re.search(r"spritzwasser", t, re.I)', 'if WASSER_JA.search(t)'),
+             ("Schwelle aus", 'if abs(wert - SCHWELLE) > 0.005:', 'if False:'),
+             ("Versandpreis aus", 'if abs(wert - VERSANDPREIS) > 0.005 and wert < 10', 'if False'),
+-            ("CH-Lager aus", 'if ch and bis <= 3:', 'if False:'),
++            ("CH-Lager aus", 'if ch and (von, bis) == (5, 20):', 'if False:'),
+             ("je nach Artikel aus", 'if (von, bis) == (10, 20) or JE_NACH.search(satz) or ((von, bis) == LI_LIEFERZEIT', 'if (von, bis) == (10, 20) or ((von, bis) == LI_LIEFERZEIT'),
+             ("FR-Filter aus", 'nimm = [x for x in aend if x[5] in soll]', 'nimm = aend'),
+             ("FR-sauber aus", 'fehlend = [k for k in fehlend if (k[0], k[1]) in offen', 'fehlend = [k for k in fehlend if True'),
+--- a/automation/social_autopilot.sh
++++ b/automation/social_autopilot.sh
+@@ -132,7 +132,7 @@
+   if faellig "$MARKE_NACHSCHUB.chlager" "$NACHSCHUB_ABSTAND"; then
+     CHL=$(python3 -c "import csv;print(sum(1 for r in csv.DictReader(open('social/posts_image.csv',encoding='utf-8')) if r.get('status')=='ready' and 'Schweizer Lager' in (r.get('caption') or '')))" 2>/dev/null || echo 99)
+     if [ "$CHL" -lt 4 ]; then
+-      SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null)" VORRANG_TAG=profil-ch-lager SAISON_ZEILE='🇨🇭 Ab Schweizer Lager – meist in 2–3 Werktagen bei dir' QUEUE_MAX=$((4 - CHL)) $NODE automation/queue_new_products.mjs || echo "$(date -u +%H:%M) CH-Lager-Nachschub fehlgeschlagen"
++      SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null)" VORRANG_TAG=profil-ch-lager SAISON_ZEILE='🇨🇭 Ab Schweizer Lager – in 5–20 Werktagen bei dir' QUEUE_MAX=$((4 - CHL)) $NODE automation/queue_new_products.mjs || echo "$(date -u +%H:%M) CH-Lager-Nachschub fehlgeschlagen"
+     fi
+     touch "$MARKE_NACHSCHUB.chlager"
+   fi
+--- a/automation/social_queue_wache.py
++++ b/automation/social_queue_wache.py
+@@ -56,9 +56,9 @@
+ ZUSAGE_LEDGER = os.path.join(ROOT, "dropship", "_social_queue_zusage.tsv")
+ MARKE_PROFIL = "profil-ch-lager"     # Versandprofil «CH-Lager» (ch_lager_profil.py) — nur dann rechnet die Kasse kurz
+ KANON = {
+-    True:  {"captionTiktok": "Ab Schwiizer Lager – meist i 2–3 Wärchtäg bi dir.",
+-            "captionInstagram": "📦 Ab Schwiizer Lager · meist 2–3 Wärchtäg",
+-            "lieferzeit": "meist 2–3 Werktage ab Schweizer Lager (Fortura)"},
++    True:  {"captionTiktok": "Ab Schwiizer Lager – i 5–20 Wärchtäg bi dir.",
++            "captionInstagram": "📦 Ab Schwiizer Lager · 5–20 Wärchtäg",
++            "lieferzeit": "5–20 Werktage ab Schweizer Lager (Fortura)"},
+     False: {"captionTiktok": "Ab Schwiizer Lager – s genaue Lieferdatum gsehsch bim Artikel.",
+             "captionInstagram": "📦 Ab Schwiizer Lager · Lieferdatum bim Artikel",
+             "lieferzeit": "ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse"},
+@@ -347,11 +347,11 @@
+            ("captionInstagram", "📦 Ab Schwiizer Lager · 1-2 Arbeitstage")]
+     neg = [("captionTiktok", "Antwort in 1–2 Tagen"),
+            ("captionTiktok", "Hund 1-2 Jahre alt · ab Lager"),
+-           ("captionInstagram", "📦 Ab Schwiizer Lager · 2–3 Wärchtäg"),
+-           ("captionTiktok", "Ab Schwiizer Lager – i 2–3 Wärchtäg bi dir."),
++           ("captionInstagram", "📦 Ab Schwiizer Lager · 5–20 Wärchtäg"),
++           ("captionTiktok", "Ab Schwiizer Lager – i 5–20 Wärchtäg bi dir."),
+            ("captionTiktok", "Ab Lager · 11–2 Tage? nein: 12 Tage"),
+            ("captionInstagram", "Grösse 1-2 Jahre (Kinder) · Versand ab Lager"),
+-           ("lieferzeit", "meist 2–3 Werktage ab Schweizer Lager (Fortura)")]
++           ("lieferzeit", "5–20 Werktage ab Schweizer Lager (Fortura)")]
+     for f, t in pos:
+         ok(bool(zusage_treffer(t, f)), f"erkennt   [{f}] {t}")
+     for f, t in neg:
+@@ -365,8 +365,8 @@
+          "captionInstagram": "Hook\n📦 Ab Schwiizer Lager · 1–2 Wärchtäg · Original HARIBO\n#x",
+          "lieferzeit": "1-2 Werktage ab Schweizer Lager (Fortura)"}
+     a, m = zusage_umschreiben(e, True)
+-    ok(a["captionTiktok"][1] == "Hook\nAb Schwiizer Lager – meist i 2–3 Wärchtäg bi dir. Original BRUDER.\n#x", "TikTok mit Profil, Zusatz bleibt")
+-    ok(a["captionInstagram"][1] == "Hook\n📦 Ab Schwiizer Lager · meist 2–3 Wärchtäg · Original HARIBO\n#x", "Instagram mit Profil, Zusatz bleibt")
++    ok(a["captionTiktok"][1] == "Hook\nAb Schwiizer Lager – i 5–20 Wärchtäg bi dir. Original BRUDER.\n#x", "TikTok mit Profil, Zusatz bleibt")
++    ok(a["captionInstagram"][1] == "Hook\n📦 Ab Schwiizer Lager · 5–20 Wärchtäg · Original HARIBO\n#x", "Instagram mit Profil, Zusatz bleibt")
+     ok(a["lieferzeit"][1] == KANON[True]["lieferzeit"] and not m, "lieferzeit mit Profil")
+     a, m = zusage_umschreiben(e, False)
+     ok(a["captionTiktok"][1] == "Hook\nAb Schwiizer Lager – s genaue Lieferdatum gsehsch bim Artikel. Original BRUDER.\n#x", "TikTok ohne Profil")
+--- a/automation/test_anlass_lauf.py
++++ b/automation/test_anlass_lauf.py
+@@ -930,7 +930,9 @@
+ 
+ if __name__ == "__main__":
+     import importlib
+-    n, fehler = laufe(importlib.import_module("anlass_lieferzeit_wache"))
++    _m = importlib.import_module("anlass_lieferzeit_wache")
++    _m.KASSE_TRANSIT = (1, 2)            # 27.12.2026: die Orakel rechnen mit der Kasse vom 08.12.2026; die heutigen Zahlen prüft --selbsttest gegen die Regeldatei
++    n, fehler = laufe(_m)
+     for z in fehler:
+         print("FEHL", z)
+     print(f"TAGESLAUF-TEST: {n} Prüfungen, {len(fehler)} rot")
+--- a/automation/theme/lux-assistent.liquid
++++ b/automation/theme/lux-assistent.liquid
+@@ -191,13 +191,13 @@
+       a:'Wir liefern in die <b>Schweiz</b> und nach <b>Liechtenstein</b>. In der Schweiz ist der Standardversand <b>ab CHF 50 nach Rabatt gratis</b>; darunter siehst du die Kosten im Warenkorb, bevor du bestellst. Liechtenstein: CHF 14.90 pro Bestellung. Andere Länder (z. B. EU oder USA) sind derzeit nicht möglich.<br>'+L(R+'pages/versand-lieferung','Versand &amp; Lieferung')+' · '+L(R+'policies/shipping-policy','Versandbedingungen'),
+       c:['lieferzeit','zoll']},
+     lieferzeit:{k:['lieferzeit','lieferdauer','lieferfrist','liefertermin','lieferdatum','wie lange dauert','wie lange braucht','wie lange liefert','wann kommt meine','wann kommt mein','wann kommt die','wann kommt das','wann bekomme ich','wann erhalte ich','ankunft'],w:['wie lange','wann kommt','dauert','dauer$','lieferung$','unterwegs','schnell','express'],
+-      a:'Das hängt vom Artikel ab – auf jeder Produktseite steht die Angabe für genau diesen Artikel:<br>'+LI('<b>Ab Schweizer Lager:</b> meist 2–3 Werktage (das genaue Datum zeigt die Kasse)')+LI('<b>Druck auf Bestellung</b> (personalisierte Artikel, Poster, Textilien): 7–14 Werktage oder 10–20 Werktage, je nach Druckpartner (das genaue Datum steht beim Artikel)')+LI('<b>Direktversand ab Lieferant</b> (der grösste Teil des Sortiments): 10–20 Werktage')+LI('<b>Liechtenstein:</b> in der Regel 15–45 Tage')+'Das sind Richtwerte, keine garantierten Termine. Verzögert sich etwas spürbar, melden wir uns per E-Mail.<br>'+L(R+'pages/versand-lieferung','Details zu Lieferzeiten'),
++      a:'Das hängt vom Artikel ab – auf jeder Produktseite steht die Angabe für genau diesen Artikel:<br>'+LI('<b>Ab Schweizer Lager:</b> 5–20 Werktage (das genaue Datum zeigt die Kasse)')+LI('<b>Druck auf Bestellung</b> (personalisierte Artikel, Poster, Textilien): 7–14 Werktage oder 10–20 Werktage, je nach Druckpartner (das genaue Datum steht beim Artikel)')+LI('<b>Direktversand ab Lieferant</b> (der grösste Teil des Sortiments): 10–20 Werktage')+LI('<b>Liechtenstein:</b> in der Regel 15–45 Tage')+'Das sind Richtwerte, keine garantierten Termine. Verzögert sich etwas spürbar, melden wir uns per E-Mail.<br>'+L(R+'pages/versand-lieferung','Details zu Lieferzeiten'),
+       c:['tracking','zoll']},
+     tracking:{k:['sendungsverfolgung','tracking','trackingnummer','sendungsnummer','bestellstatus','bestellung verfolgen','wo ist meine bestellung','wo ist mein paket','lieferstatus','nicht angekommen','noch nicht da','nichts erhalten','nicht erhalten','paket nicht','versandbestaetigung'],w:['paket$','pakete$','sendung','status$','verfolgen','bestellung$','bestellungen$'],
+       a:'Direkt nach der Bestellung bekommst du die Bestellbestätigung per E-Mail. Die <b>Sendungsnummer folgt in einer zweiten E-Mail</b>, sobald dein Paket unterwegs ist – bei Direktversand also nicht am selben Tag. Die Seite dazu: '+L(R+'pages/tracking','Sendungsverfolgung')+'.<br>Ist deine Lieferung deutlich später als angegeben, schreib uns mit der Bestellnummer an '+MAIL+'.',
+       c:['lieferzeit','kontakt']},
+     zoll:{k:['zollgebuehr','zollgebuehren','einfuhrsteuer','einfuhrgebuehr','einfuhrgebuehren','verzollung','zusatzkosten','zoll bezahlen','fallen zoll','faellt zoll','zoll an','zoll und','zoll kosten'],w:['zoll$','zoelle$','einfuhr'],
+-      a:'Bei den meisten Bestellungen fallen <b>keine Zusatzkosten</b> an – versprechen können wir es aber nicht für jede. Artikel mit dem Hinweis «Blitzversand aus dem Schweizer Lager» werden aus der Schweiz verschickt; dort fällt nie etwas an. Beim Direktversand wird Einfuhrsteuer erst ab einem Steuerbetrag von CHF 5 erhoben – bei 8,1 % MwSt. also ab rund CHF 60 Warenwert inklusive Versand. Darüber können Einfuhrsteuer und eine Verzollungsgebühr des Zustellers anfallen; die Rechnung dafür kommt vom Zusteller, nicht von uns.<br>'+L(R+'pages/faq','Häufige Fragen'),
++      a:'Bei den meisten Bestellungen fallen <b>keine Zusatzkosten</b> an – versprechen können wir es aber nicht für jede. Artikel mit dem Hinweis «Ab Schweizer Lager» werden aus der Schweiz verschickt; dort fällt nie etwas an. Beim Direktversand wird Einfuhrsteuer erst ab einem Steuerbetrag von CHF 5 erhoben – bei 8,1 % MwSt. also ab rund CHF 60 Warenwert inklusive Versand. Darüber können Einfuhrsteuer und eine Verzollungsgebühr des Zustellers anfallen; die Rechnung dafür kommt vom Zusteller, nicht von uns.<br>'+L(R+'pages/faq','Häufige Fragen'),
+       c:['versand','lieferzeit']},
+     rueckgabe:{k:['rueckgabe','zurueckschicken','zuruecksenden','ruecksendung','retoure','retour','umtausch','umtauschen','widerruf','erstattung','rueckerstattung','geld zurueck','refund','zurueckgeben'],w:['zurueck$'],
+       a:'Du hast <b>30 Tage Rückgaberecht ab Erhalt</b> (freiwillig, ohne Angabe von Gründen) – die Ware muss unbenutzt und originalverpackt sein. So geht es: Schreib uns mit Bestellnummer an '+MAIL+'; du bekommst per E-Mail die gültige <b>Retourenadresse</b> (bitte keine Pakete unaufgefordert an die Impressums-Adresse schicken). Die Rücksendekosten trägst du selbst – ausser bei defekter, beschädigter oder falscher Ware. Die Erstattung folgt spätestens 14 Tage nach Eingang. Einen direkten Umtausch gibt es nicht: Sende den Artikel zurück und bestelle die gewünschte Grösse oder Farbe neu. Ausgenommen sind z. B. geöffnete Hygieneartikel sowie personalisierte und selbst gestaltete Artikel (dort gibt es bei Druckfehlern, Beschädigung, falscher Lieferung oder Verlust Ersatz oder Erstattung). <b>Liechtenstein:</b> zusätzlich gilt das gesetzliche Rücktrittsrecht (14 Tage); dann erstatten wir auch die Kosten der Standardlieferung.<br>'+L(R+'pages/rueckgabe','Alle Details zur Rückgabe'),
+@@ -235,7 +235,7 @@
+     {t:'Im Trend',h:R+'collections/hype-jetzt',s:'Das ist gerade im Trend:'},
+     {t:'Beliebt',h:R+'collections/bestseller',s:'Beliebte Artikel aus unserem Sortiment:'},
+     {t:'Neuheiten',h:R+'collections/neu-eingetroffen',s:'Frisch eingetroffen:'},
+-    {t:'Ab Schweizer Lager',h:R+'collections/blitzversand-schweiz',s:'Diese Artikel kommen aus dem Schweizer Lager (meist 2–3 Werktage) – vor allem Kostüme, Party- und Deko-Artikel:'}
++    {t:'Ab Schweizer Lager',h:R+'collections/blitzversand-schweiz',s:'Diese Artikel kommen aus dem Schweizer Lager (5–20 Werktage) – vor allem Kostüme, Party- und Deko-Artikel:'}
+   ];
+   var WEM={sie:{t:'Für Sie',n:'Geschenke für Sie',h:R+'collections/geschenke-fuer-sie'},ihn:{t:'Für Ihn',n:'Geschenke für Ihn',h:R+'collections/geschenke-fuer-ihn'},kind:{t:'Für Kinder',n:'Geschenke für Kinder',h:R+'collections/geschenke-fuer-kinder'},set:{t:'Sets & Bundles',n:'Geschenk-Sets &amp; Bundles',h:R+'collections/sets-bundles'},egal:{t:'Für alle',n:'Geschenkideen für alle',h:R+'collections/premium-geschenke'}};
+   var BUD={b30:{t:'bis CHF 30',h:R+'collections/%F0%9F%8E%81-geschenke-bis-chf-30'},b50:{t:'bis CHF 50',h:R+'collections/geschenke-unter-50-franken'},b100:{t:'bis CHF 100',h:R+'collections/geschenke-unter-100-franken'}};
+--- a/automation/tiktok_karussell.py
++++ b/automation/tiktok_karussell.py
+@@ -973,7 +973,7 @@
+         else:
+             arten.add("?")
+     if arten == {"ch"}:
+-        return "Ab Schweizer Lager · meist 2–3 Werktage"
++        return "Ab Schweizer Lager · 5–20 Werktage"
+     if arten == {"cj"}:
+         return "Lieferung in die Schweiz 10–20 Werktage"   # LI 15–45 T (CLAUDE.md 09.10.) — darum mit Land
+     return ""
+@@ -1064,14 +1064,14 @@
+ def laden_zeile(tags=None):
+     """Ehrliche Laden-Zeile statt Rabatt-Push (Kundenfeedback 05.09.: «zu fest KI, wie Scam»).
+     Lieferzeit nur nennen, wenn sie fuer DIESES Produkt belegt ist (Tag ch-lager + profil-ch-lager = Versandprofil
+-    «CH-Lager», Kasse 2–3 Werktage seit 13.10.2026 — vorher hier «1–2», zu kurz; ch-lager ohne Zeichen rechnet die Kasse bis
++    «CH-Lager», Kasse 5–20 Werktage seit 27.12.2026 — vorher hier «1–2» und «2–3», zu kurz; ch-lager ohne Zeichen rechnet die Kasse bis
+     Stufe 3 mit Direktversand-Zeiten → nur Verweis aufs Datum; CJ = 10–20 Werktage); bei gemischten Beitraegen steht sie auf
+     jeder Produktseite."""
+     t = {x.lower() for x in (tags or [])}
+     if tags is None:
+         liefer = "Lieferzeit steht auf jeder Produktseite"
+     elif "ch-lager" in t and "profil-ch-lager" in t:
+-        liefer = "Versand ab Schweizer Lager, meist in 2–3 Werktagen"
++        liefer = "Versand ab Schweizer Lager, in 5–20 Werktagen"
+     elif "ch-lager" in t:
+         liefer = "Ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse"
+     else:
+--- a/automation/versandaussagen_wahrheit.py
++++ b/automation/versandaussagen_wahrheit.py
+@@ -108,7 +108,8 @@
+ # Transit 1–2 = 2–3 Werktage (automation/data/versand_transit_regel.json, profile_zonen). Die Fortura-Seiten oben sind damit
+ # NICHT mehr «schon wahr» — die Wache kassen_lieferdatum_wache.py («ZUSAGE CH-LAGER») korrigiert sie in Tageschargen.
+ # «eu» bleibt als Stufe stehen (Kopfblock), wird aber in keinem Seitentext mehr genannt: die Kasse rechnet eu-lager-Ware 10–20.
+-SPANNE = {"ch": "2–3", "eu": "2–7", "pod": "7–14", "direkt": "10–20"}
++# ⚠️ 27.12.2026: «ch» 2–3 → 5–20 (automation/ch_lager_lieferzeit_2712.py; 0 von 3 Bestellungen kam in 2–3 Werktagen an).
++SPANNE = {"ch": "5–20", "eu": "2–7", "pod": "7–14", "direkt": "10–20"}
+ WEGNAME = {
+     "ch": "ab Schweizer Lager",
+     "eu": "ab EU-Lager",
+@@ -632,7 +633,7 @@
+         '<p>Wir liefern in die Schweiz und nach Liechtenstein; ein Versand in '
+         'andere Länder ist nicht möglich. Ein grosser Teil der Ware wird direkt ab dem Lager '
+         'des Herstellers versendet. Die Lieferzeit hängt vom Bezugsweg ab: ab Schweizer Lager '
+-        'meist 2–3 Werktage, bei Druck auf Bestellung 7–14 Werktage, im '
++        '5–20 Werktage, bei Druck auf Bestellung 7–14 Werktage, im '
+         'Direktversand ab Lieferantenlager 10–20 Werktage. Massgeblich ist die Angabe auf der '
+         'jeweiligen Produktseite. Zoll- oder Einfuhrabgaben fallen für Lieferungen in die '
+         'Schweiz und nach Liechtenstein nicht zusätzlich an.</p>')],
+@@ -640,20 +641,20 @@
+         '<p>Lieferzeit: <strong>7-14 Werktage</strong> ab Zahlungseingang, innerhalb der '
+         'Schweiz.</p>',
+         '<p>Lieferzeit ab Zahlungseingang, innerhalb der Schweiz: ab '
+-        'Schweizer Lager meist <strong>2–3 Werktage</strong>, '
++        'Schweizer Lager <strong>5–20 Werktage</strong>, '
+         'bei Druck auf Bestellung <strong>7–14 Werktage</strong>, im Direktversand ab '
+         'Lieferantenlager <strong>10–20 Werktage</strong>. Massgeblich ist die Angabe auf der '
+         'Produktseite. Ein Versand in andere Länder ist nicht möglich.</p>')],
+     697899516289: [  # faq — widersprach sich auf EINER Seite selbst
+         ('🇨🇭 Blitzversand-Artikel kommen in 1–3 Werktagen aus dem Schweizer Lager, '
+          'EU-Lager-Artikel in 3–7 Tagen, international versendete Artikel in 7–14 Tagen.',
+-         '🇨🇭 Blitzversand-Artikel kommen ab Schweizer Lager meist in 2–3 Werktagen, '
++         '🇨🇭 Artikel ab Schweizer Lager kommen in 5–20 Werktagen, '
+          'Druck-auf-Bestellung-Artikel je nach Druckpartner in 7–14 oder 10–20 Werktagen und Ware '
+          'im Direktversand ab Lieferantenlager in 10–20 Werktagen; das genaue Datum steht beim '
+          'Artikel und in der Kasse.'),
+         ('Lieferzeit je nach Produkt in der Regel ca. 10–20 Werktage '
+          '(personalisierte/Print-on-Demand- und Übersee-Artikel ca. 7–14 Werktage).',
+-         'Lieferzeit je nach Bezugsweg: ab Schweizer Lager meist 2–3 Werktage, '
++         'Lieferzeit je nach Bezugsweg: ab Schweizer Lager 5–20 Werktage, '
+          'bei Druck auf Bestellung je nach Druckpartner 7–14 oder 10–20 Werktage, im Direktversand ab '
+          'Lieferantenlager 10–20 Werktage; das genaue Datum steht beim Artikel und in der Kasse.')],
+     # ⚠️ 16.12.2026: faq auf den E6-Wortlaut (06.12., druck_lieferzeit_0612.py) — vorher loggte jeder Lauf «Vorlage 0x statt 1x».
+@@ -697,12 +698,12 @@
+     698029965697: [('<p>7-12 Werktage — ehrlich gesagt. Keine Lügen. Versand direkt ab Werk '
+                     'damit dein Preis stimmt.</p>',
+                     '<p>10–20 Werktage im Direktversand ab Lieferantenlager, ab Schweizer Lager '
+-                    'meist 2–3 Werktage — ehrlich gesagt. Keine Lügen. Die Angabe für den einzelnen '
++                    '5–20 Werktage — ehrlich gesagt. Keine Lügen. Die Angabe für den einzelnen '
+                     'Artikel steht auf der Produktseite.</p>'),
+                    ('7-12 Werktage CH', '10–20 Werktage CH')],
+     # ueber-uns nennt bereits die richtige Staffel, nur in «Tage» statt «Werktage».
+     697899549057: [('· 2-7 Tage Lagerartikel · einige Artikel 10-20 Tage ·',
+-                    '· meist 2–3 Werktage ab Schweizer Lager · '
++                    '· 5–20 Werktage ab Schweizer Lager · '
+                     'übrige Artikel 10–20 Werktage ·')],
+     # ⚠️ Diese Weihnachtsseite versprach «Express-Bundles» mit 7-10 Tagen. Eine Express-
+     # Versandart gibt es im Versandprofil überhaupt nicht (nur Standard CHF 7.00 und
+--- a/automation/zusagen_abgleich.py
++++ b/automation/zusagen_abgleich.py
+@@ -143,10 +143,10 @@
+    ("<h4>🛡️ Swiss Guarantee</h4>\n<p>30-day money-back. Period. Doesn't work — we'll fix it.</p>",
+     "<h4>🛡️ 30-Day Returns</h4>\n<p>Return unused items within 30 days. Doesn't work — we'll fix it.</p>"),
+    ("Direct from manufacturer. 7-14 business day shipping. Great prices.",
+-    "Direct from the supplier's warehouse. 10–20 business days shipping (usually 2–3 from our Swiss warehouse). Great prices."),
++    "Direct from the supplier's warehouse. 10–20 business days shipping (5–20 from our Swiss warehouse). Great prices."),
+    ("<h2>Why 7-14 Business Days Shipping?</h2>", "<h2>Why 10–20 Business Days Shipping?</h2>"),
+    ("I'm upfront: <strong>7-14 business days</strong>.",
+-    "I'm upfront: <strong>10–20 business days</strong> for direct shipping, usually 2–3 from our Swiss warehouse — the exact date is shown with each item and at checkout."),
++    "I'm upfront: <strong>10–20 business days</strong> for direct shipping, 5–20 from our Swiss warehouse — the exact date is shown with each item and at checkout."),
+    ("Doesn't work? Send it back. Money back. No questions asked.",
+     "Doesn't work? Tell us within 7 days with a photo — replacement or refund, your choice. Unused items can be returned within 30 days."),
+    ("Available via WhatsApp, phone, email. Responses within 24h.",
+@@ -155,8 +155,8 @@
+    ("<h3>2. 30-Day Money-Back — Unconditional</h3>\n<p>Don't like it? Doesn't work? Send it back. We refund. No complicated forms.</p>",
+     "<h3>2. 30-Day Returns</h3>\n<p>Don't like it? Send it back unused, we refund. No complicated forms. Exceptions (personalised items, opened hygiene products) are listed in our refund policy.</p>"),
+    ("<p>7-14 business days — honestly. No 'shipping in 2 days' lies. Direct from manufacturer for great prices.</p>",
+-    "<p>10–20 business days for direct shipping, usually 2–3 from our Swiss warehouse — honestly. No 'shipping in 2 days' lies. The exact figure is on every product page.</p>"),
+-   (">7-14 business days</td>", ">10–20 business days (usually 2–3 from Swiss warehouse)</td>"),
++    "<p>10–20 business days for direct shipping, 5–20 from our Swiss warehouse — honestly. No 'shipping in 2 days' lies. The exact figure is on every product page.</p>"),
++   (">7-14 business days</td>", ">10–20 business days (5–20 from Swiss warehouse)</td>"),
+    (">Guarantee</td>", ">Returns</td>"),
+    (">30-day money-back</td>", ">30-day returns</td>"),
+    ("Email, WhatsApp, phone — all responses within 24h.", "Email — responses usually within 24h on business days."),
+@@ -165,20 +165,20 @@
+  'a-propos-fr': {'body': [
+    ('<h4 style="color:#10b981">🛡️ Garantie 30 Jours</h4>\n<p>Pas satisfait? Argent remboursé. Sans discussion.</p>',
+     '<h4 style="color:#10b981">🛡️ Retours sous 30 jours</h4>\n<p>Pas satisfait? Retourne l\'article non utilisé, nous remboursons. Les exceptions figurent dans notre politique de retour.</p>'),
+-   ("Expédition 7-14 jours ouvrés.", "Livraison 10–20 jours ouvrés en expédition directe, généralement 2–3 jours ouvrés depuis notre stock suisse."),
++   ("Expédition 7-14 jours ouvrés.", "Livraison 10–20 jours ouvrés en expédition directe, 5–20 jours ouvrés depuis notre stock suisse."),
+    ("Email, WhatsApp, téléphone — réponses sous 24h.", "Email — réponses en général sous 24h les jours ouvrables.")]},
+  'chi-siamo-it': {'body': [
+    ("Garanzia 30 Giorni", "Reso entro 30 giorni"),
+    ("Non ti piace? Rimborso totale.", "Non ti piace? Restituisci l'articolo non usato, rimborsiamo. Le eccezioni sono nella politica di reso."),
+-   ("Spedizione 7-14 giorni lavorativi.", "Consegna 10–20 giorni lavorativi in spedizione diretta, di solito 2–3 giorni lavorativi dal nostro magazzino svizzero."),
++   ("Spedizione 7-14 giorni lavorativi.", "Consegna 10–20 giorni lavorativi in spedizione diretta, 5–20 giorni lavorativi dal nostro magazzino svizzero."),
+    ("Email, WhatsApp, telefono — risposta entro 24h.", "Email — risposta di norma entro 24h nei giorni lavorativi.")]},
+  'personalisierte-geschenke-fuer-sie': {'body': [
+    ("Ja. Sie haben 30 Tage Rückgaberecht.", "Ja. Du hast 30 Tage Rückgaberecht."),
+    # 05.10.: pauschal «7–14 Werktage» — die verlinkte Kollektion trägt keine Liefer-Stufe, Richtlinie: je Artikel 2–3 (seit 13.10., vorher 1–2) / 7–14 / 10–20
+    ("Wir liefern in der Regel innerhalb von 7–14 Werktagen in die ganze Schweiz.",
+-    "Wir liefern in die ganze Schweiz. Die Lieferzeit hängt vom Artikel ab: meist 2–3 Werktage ab Schweizer Lager, 7–14 oder 10–20 Werktage (je nach Druckpartner) bei Druck auf Bestellung, 10–20 Werktage im Direktversand ab Lieferantenlager — die Angabe steht auf jeder Produktseite."),
++    "Wir liefern in die ganze Schweiz. Die Lieferzeit hängt vom Artikel ab: 5–20 Werktage ab Schweizer Lager, 7–14 oder 10–20 Werktage (je nach Druckpartner) bei Druck auf Bestellung, 10–20 Werktage im Direktversand ab Lieferantenlager — die Angabe steht auf jeder Produktseite."),
+    ("Lieferung in der Regel 7–14 Werktage · Gratis Versand ab CHF 50",
+-    "Lieferzeit je Artikel 2–3 bis 10–20 Werktage (steht auf jeder Produktseite) · Gratis Versand ab CHF 50")]},
++    "Lieferzeit je Artikel 5–20 Werktage (steht auf jeder Produktseite) · Gratis Versand ab CHF 50")]},
+  'herren-mode-fuer-ihn': {'body': [
+    ("Bezahlen Sie bequem mit", "Bezahle bequem mit"),
+    # 05.10.: Rest der Sie-Form (Hausregel du-Form); WELCOME10 gemessen ACTIVE 10 % bis 31.12.2027 → bleibt

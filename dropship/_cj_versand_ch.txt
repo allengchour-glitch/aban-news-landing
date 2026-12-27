@@ -3848,3 +3848,5 @@ gid://shopify/Product/15481691668865	ok	3D Hologramm Projektor
 gid://shopify/Product/15493366874497	ok	Fotorucksack für DSLR-Kameras
 gid://shopify/Product/15499781276033	ok	Multifunktionales Wireless-Ladegerät
 gid://shopify/Product/15500511412609	ok	Weilanda Schnellladegerät fürs Auto
+gid://shopify/Product/15516155707777	ok	Kinder-Smartwatch E7 mit 4G, Videoanruf und GPS
+gid://shopify/Product/16652091752839	ok	Smartwatch mit Kamera und Sportfunktionen

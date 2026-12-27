@@ -27437,3 +27437,5 @@ gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/1233
 gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963396481	Beige Schwarz, Gr. 33	Beige-Schwarz, Gr. 33	2026-12-27T20:30Z
 gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963429249	Beige Schwarz, Gr. 34	Beige-Schwarz, Gr. 34	2026-12-27T20:30Z
 gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963462017	Beige Schwarz, Gr. 35	Beige-Schwarz, Gr. 35	2026-12-27T20:30Z
+gid://shopify/Product/15509386035585	Modell	gid://shopify/ProductOptionValue/60360995635591	Olive B20272	Oliv B20272	2026-12-27T20:50Z
+gid://shopify/Product/15509386035585	Modell	gid://shopify/ProductOptionValue/60360995668359	Olive B20271	Oliv B20271	2026-12-27T20:50Z

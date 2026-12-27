@@ -1,0 +1,158 @@
+SELBSTTEST OK
+
+===== pc-gaming
+  KOPF DE vorher : Hier findest du PC-Gaming-Zubehör für Eingabe, Kommunikation und Audio: Mäuse, Tastaturen, Mikrofone und Headsets. Wähle zuerst die Produktart und ver
+  KOPF DE nachher: Ab CHF 15.90, Lieferung in 10–20 Werktagen. Zubehör für deinen Gaming-PC: Mäuse, Tastaturen, Headsets, Mikrofone und Mauspads. Der Versand in die Schweiz kostet CHF 4.90, ab CHF 50 Bestellwert nach Abzug von Rabatten ist er gratis.
+  KOPF FR vorher : FEHLT (Seite /fr zeigt deutschen Text)
+  KOPF FR nachher: Dès CHF 15.90, livraison en 10 à 20 jours ouvrables. Accessoires pour votre PC de jeu : souris, claviers, casques, micros et tapis de souris. La livraison en Suisse coûte CHF 4.90 et elle est offerte dès CHF 50 de commande après déduction des rabais.
+  Text DE: 2890 → 3174 Zeichen
+  Text FR: 0 → 3402 Zeichen
+  META DE vorher : PC-Gaming-Zubehör vergleichen: Mäuse, Tastaturen, Mikrofone und Headsets. Auswahlhilfe zu Verbindung, Anschlüssen, Ausführung und Lieferumfang.
+  META DE nachher: PC-Gaming-Zubehör ab CHF 15.90: Mäuse, Tastaturen, Headsets, Mikrofone und Mauspads. Lieferung in 10–20 Werktagen, gratis ab CHF 50 nach Rabatt. (144)
+  META FR vorher : FEHLT
+  META FR nachher: Accessoires de jeu pour PC dès CHF 15.90 : souris, claviers, casques et micros. Livraison en 10 à 20 jours ouvrables, gratuite dès CHF 50 après rabais. (151)
+  REIHE 14 Züge
+    1. Gaming-Maus A867 mit Kabel, 7 Tasten und RGB 18.9      → Gaming-Maus A867 mit Kabel, 7 Tasten und RGB 18.9
+    2. Kabelloses Over-Ear-Gaming-Headset 43.9                → Creative Gaming-Headset mit Beleuchtung 28.9
+    3. RGB-Tastatur mit Kabel und Bluetooth 45.9              → USB-Gaming-Tastatur AK-600 – Layout prüfen 24.9
+    4. Gaming-Mauspad XXL mit Motiv zur Wahl 22.9             → USB-Mikrofon SF-666R mit RGB-Licht, Popschut 21.9
+    5. USB-Mikrofon SF-666R mit RGB-Licht, Popschut 21.9      → Kabelloses Over-Ear-Gaming-Headset 43.9
+    6. HK8100 Kabellose Gaming-Tastatur-Maus-Kombi 34.9       → Gaming-Mauspad XXL mit Motiv zur Wahl 22.9
+    7. Tuner K1 7.1 RGB Gaming Headset 24.9                   → HK8100 Kabellose Gaming-Tastatur-Maus-Kombi 34.9
+    8. Kabelgebundene Gaming-Maus 17.9                        → Kabelgebundene Gaming-Maus 17.9
+    9. USB-Gaming-Tastatur AK-600 – Layout prüfen 24.9        → RGB Computer-Mikrofon für Live-Calls und Gam 25.9
+   10. XXL-Mauspad mit LED-Rand und kabelloser Hand 34.9      → XXL-Mauspad mit LED-Rand und kabelloser Hand 34.9
+   11. Gaming Headset mit Mikrofon für PS4, PC & TV 24.9      → Gaming Headset mit Mikrofon für PS4, PC & TV 24.9
+   12. Gaming-Maus mit Kabel 30.9                             → RGB-Tastatur mit Kabel und Bluetooth 45.9
+
+===== kochutensilien-sets
+  KOPF DE vorher : Küchenhelfer-Sets und Kochlöffel-Sets zum Rühren, Wenden und Schöpfen. Viele Sets bestehen aus Silikon, einige davon mit Holzgriff. Dazu kommen Sets a
+  KOPF DE nachher: Ab CHF 15.90, Lieferung in 10–20 Werktagen. Küchenhelfer-Sets aus Silikon, Holz oder Edelstahl. Der Versand in die Schweiz kostet CHF 4.90, ab CHF 50 Bestellwert nach Abzug von Rabatten ist er gratis.
+  KOPF FR vorher : FEHLT (Seite /fr zeigt deutschen Text)
+  KOPF FR nachher: Dès CHF 15.90, livraison en 10 à 20 jours ouvrables. Sets d’ustensiles de cuisine en silicone, en bois ou en acier inoxydable. La livraison en Suisse coûte CHF 4.90 et elle est offerte dès CHF 50 de commande après déduction des rabais.
+  Text DE: 2633 → 2886 Zeichen
+  Text FR: 0 → 3143 Zeichen
+  META DE vorher : Kochlöffel, Zangen & Utensilien-Sets online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.
+  META DE nachher: Küchenhelfer-Sets ab CHF 15.90 aus Silikon, Holz oder Edelstahl. Lieferung in 10–20 Werktagen, Versand CHF 4.90, gratis ab CHF 50 nach Rabatt. (142)
+  META FR vorher : FEHLT
+  META FR nachher: Sets d’ustensiles de cuisine dès CHF 15.90, en silicone, bois ou acier inoxydable. Livraison en 10 à 20 jours ouvrables, gratuite dès CHF 50 après rabais. (154)
+  REIHE 12 Züge
+    1. Marmoriertes Silikon Küchenhelfer-Set 41.9             → 24-teiliges Silikon Küchenhelfer-Set 38.9
+    2. 12-teiliges Küchenhelfer-Set mit drehbarem S 35.9      → Küchenhelfer-Set Teakholz 19.9
+    3. Küchenhelfer-Set Teakholz 19.9                         → 6-teiliges Kochbesteck-Set aus Edelstahl 29.9
+    4. 7-teiliges Küchenhelfer-Set mit Aufhängeösen 34.9      → 7-teiliges Küchenhelfer-Set mit Aufhängeösen 34.9
+    5. 44-teiliges Küchenhelfer-Set mit Holzgriff 51.9        → Marmoriertes Silikon Küchenhelfer-Set 41.9
+    6. Küchenhelfer aus Holz – 7-teiliges Set 36.9            → 5-teiliges Küchenhelfer-Set aus Akazienholz 29.9
+    7. 23-teiliges Silikon-Küchenhelfer-Set 39.9              → Küchenhelfer-Set aus Edelstahl 32.9
+    8. Küchenhelfer-Set aus Silikon, 12-, 17- oder  44.9      → 12-teiliges Küchenhelfer-Set mit drehbarem S 35.9
+    9. 5-teiliges Küchenhelfer-Set aus Akazienholz 29.9       → 23-teiliges Silikon-Küchenhelfer-Set 39.9
+   10. Küchenhelfer-Set aus Edelstahl 32.9                    → Küchenhelfer aus Holz – 7-teiliges Set 36.9
+   11. Silikon Küchenhelfer-Set mit Holzgriff · 9-t 40.9      → Küchenutensilien-Set aus Edelstahl 44.9
+   12. 10-teiliges Holz Küchenhelfer-Set 36.9                 → Küchenhelfer-Set mit ergonomischem Griff 29.9
+
+===== damen-jacken-kunstfell
+  KOPF DE vorher : Fell- und Plüschjacken für Damen, von der kurzen Jacke bis zum langen Mantel. Viele Modelle haben einen Fellkragen oder eine Fellkapuze, darunter gefü
+  KOPF DE nachher: Ab CHF 18.90, Lieferung in 10–20 Werktagen. Fell- und Plüschjacken für Damen, kurz bis lang. Der Versand in die Schweiz kostet CHF 4.90, ab CHF 50 Bestellwert nach Abzug von Rabatten ist er gratis.
+  KOPF FR vorher : Vestes en fourrure et en peluche pour femme, de la veste courte au long manteau. De nombreux modèles ont un col ou une capuche en fourrure, dont des m
+  KOPF FR nachher: Dès CHF 18.90, livraison en 10 à 20 jours ouvrables. Vestes effet fourrure et en peluche pour femme, courtes ou longues. La livraison en Suisse coûte CHF 4.90 et elle est offerte dès CHF 50 de commande après déduction des rabais.
+  Text DE: 2259 → 2509 Zeichen
+  Text FR: 2472 → 2754 Zeichen
+  META DE vorher : Fell- und Plüschjacken für Damen: Mäntel mit Fellkragen oder Fellkapuze, Parkas und Plüschjacken. Lieferung in die Schweiz, gratis ab CHF 50 nach Rabatt.
+  META DE nachher: Fell- und Plüschjacken für Damen ab CHF 18.90: kurze Jacken, Parkas und lange Mäntel. Lieferung in 10–20 Werktagen, gratis ab CHF 50 nach Rabatt. (145)
+  META FR vorher : Comparez vestes courtes, parkas à capuche et manteaux longs pour femme. Repérez la coupe, le type de col et la doublure qui vous conviennent.
+  META FR nachher: Vestes effet fourrure et en peluche pour femme dès CHF 18.90, courtes ou longues. Livraison en 10 à 20 jours ouvrables, gratuite dès CHF 50 après rabais. (153)
+
+===== kinder-familien-looks
+  KOPF DE vorher : Partnerlook für Eltern und Kinder ab CHF 14.90. Meist gilt der Preis für ein Teil in einer Grösse: Für jede Person wählst du die eigene Grösse im Ausw
+  KOPF DE nachher: Ab CHF 14.90, Lieferung in 10–20 Werktagen. Partnerlook für Eltern und Kinder: Der Preis gilt meist für ein Teil in einer Grösse. Für jede Person wählst du die eigene Grösse im Auswahlfeld (zum Beispiel «Mama M» oder «Kinder 2Y») und legst sie einzeln in den Warenkorb, die Masstabelle steht auf der Produktseite. Der Versand in die Schweiz kostet CHF 4.90, ab CHF 50 Bestellwert nach Abzug von Rabatten ist er gratis. Die Artikel kommen im Direktversand, das voraussichtliche Lieferdatum steht bei jedem Artikel.
+  KOPF FR vorher : Looks assortis pour parents et enfants dès CHF 14.90. Le prix s’entend le plus souvent pour une pièce dans une taille : choisissez la taille de chaque
+  KOPF FR nachher: Dès CHF 14.90, livraison en 10 à 20 jours ouvrables. Looks assortis pour parents et enfants : le prix s’entend le plus souvent pour une pièce dans une taille. Choisissez la taille de chaque personne dans le sélecteur (par exemple maman M ou enfant 2 ans) et ajoutez-la séparément au panier ; le guide des tailles figure sur la fiche produit. La livraison en Suisse coûte CHF 4.90 et elle est offerte dès CHF 50 de commande après déduction des rabais. Les articles arrivent en envoi direct, la date de livraison estimée figure sur chaque article.
+  Text DE: 877 → 981 Zeichen
+  Text FR: 923 → 1041 Zeichen
+  SATZ DE: «Dazu viele Weihnachts-Looks.» → «Motive für das nächste Fest stehen bei den Weihnachts-Looks .»
+  SATZ FR: «, dont de nombreux looks de Noël.» → «. Les motifs pour la prochaine fête se trouvent sous Looks de Noël .»
+  Tageswächter kollektion_landing_1612.py liest die Vorlage aus dieser Datei: NEIN → SCHARF verweigert diese Seite (erst Patch)
+  META DE vorher : Familien-Looks online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.
+  META DE nachher: Partnerlook für Eltern und Kinder ab CHF 14.90 pro Teil: Pyjamas, Pullover und T-Shirts. Lieferung in 10–20 Werktagen, gratis ab CHF 50 nach Rabatt. (148)
+  META FR vorher : FEHLT
+  META FR nachher: Looks assortis parents-enfants dès CHF 14.90 la pièce : pyjamas, pulls, t-shirts. Livraison en 10 à 20 jours ouvrables, gratuite dès CHF 50 après rabais. (153)
+  REIHE 17 Züge
+    1. Partnerlook Pullover für Mutter und Tochter 20.9       → Elastischer Pyjama für Kinder & Erwachsene 20.9
+    2. Damen- und Kind-Freizeitanzug mit Print 23.9           → Cartoon Mutter-Tochter T-Shirt 15.9
+    3. Herz-Print Pyjama-Set für Eltern & Kind 19.9           → Herz-Print Pyjama-Set für Eltern & Kind 19.9
+    4. Familien-Pyjama-Set mit Tiermotiven 15.9               → Partnerlook Pullover für Mutter und Tochter 20.9
+    5. Freizeit Cheongsam Familien-Set im China-Sti 24.9      → Partnerlook T-Shirt für die ganze Familie 17.9
+    6. Pullover für Mutter und Kind im Camouflage-B 17.9      → Partnerlook-Pullover für Mutter und Tochter 19.9
+    7. Pyjama-Set für die ganze Familie 17.9                  → Familien-Outfits für Eltern und Kinder 18.9
+    8. Hawaii-Look für die ganze Familie 17.9                 → Familien-Sweatshirts und Baby-Onesies 23.9
+    9. Elastischer Pyjama für Kinder & Erwachsene 20.9        → Sweatshirt mit Bärchen für Mutter und Kind 19.9
+   10. Weihnachtspyjama im Norweger-Muster für die  16.9      → Bambus-Baumwoll-Pyjama für Eltern & Kind 21.9
+   11. Partnerlook Hausanzug für die ganze Familie 16.9       → Partnerlook-Outfits für die ganze Familie 26.9
+   12. Karierter Familien-Pyjama mit Rentier 16.9             → Pyjama-Set aus Baumwollgaze für Kinder und E 27.9
+
+===== kinder-familie-weihnachten
+  KOPF DE vorher : Weihnachts-Partnerlooks ab CHF 14.90: Pyjamas, Hausanzüge und Hoodies im gleichen Muster für Eltern und Kinder. Für jede Person wählst du die eigene G
+  KOPF DE nachher: Ab CHF 14.90, Lieferung in 10–20 Werktagen. Weihnachts-Partnerlooks für das nächste Fest: Pyjamas, Hausanzüge und Hoodies im gleichen Muster für Eltern und Kinder. Für jede Person wählst du die eigene Grösse im Auswahlfeld und legst sie einzeln in den Warenkorb. Der Versand in die Schweiz kostet CHF 4.90, ab CHF 50 Bestellwert nach Abzug von Rabatten ist er gratis. Die Looks kommen im Direktversand.
+  KOPF FR vorher : Looks de Noël assortis dès CHF 14.90 : pyjamas, ensembles d’intérieur et sweats à capuche au même motif pour parents et enfants. Choisissez la taille 
+  KOPF FR nachher: Dès CHF 14.90, livraison en 10 à 20 jours ouvrables. Looks de Noël assortis pour la prochaine fête : pyjamas, ensembles d’intérieur et sweats à capuche au même motif pour parents et enfants. Choisissez la taille de chaque personne dans le sélecteur et ajoutez-la séparément au panier. La livraison en Suisse coûte CHF 4.90 et elle est offerte dès CHF 50 de commande après déduction des rabais. Les looks arrivent en envoi direct.
+  Text DE: 523 → 629 Zeichen
+  Text FR: 557 → 656 Zeichen
+  SATZ DE: «Weihnachts-Looks aus unserer Auswahl «Familien-Looks» für Kinder.» → «Partnerlooks für das ganze Jahr, ohne Weihnachtsmotiv, findest du bei den Familien-Looks .»
+  SATZ FR: «Looks de Noël issus de notre sélection « Looks de famille » pour enfants.» → «Pour des looks assortis toute l’année, sans motif de Noël, voyez les Looks de famille .»
+  Tageswächter kollektion_landing_1612.py liest die Vorlage aus dieser Datei: NEIN → SCHARF verweigert diese Seite (erst Patch)
+  META DE vorher : Weihnachts-Looks für Kinder online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.
+  META DE nachher: Weihnachts-Partnerlooks ab CHF 14.90 pro Teil: Pyjamas und Hoodies für Eltern und Kinder. Lieferung in 10–20 Werktagen, gratis ab CHF 50 nach Rabatt. (149)
+  META FR vorher : FEHLT
+  META FR nachher: Looks de Noël assortis dès CHF 14.90 la pièce, pour parents et enfants. Livraison en 10 à 20 jours ouvrables, gratuite dès CHF 50 après rabais. (143)
+  REIHE 18 Züge, Sortierung BEST_SELLING → MANUAL
+    1. Weihnachts-Set: Baby-Body und Shirts für die 16.9      → Karierter Weihnachts-Pyjama im Familien-Look 16.9
+    2. Gestreifter Weihnachtspyjama im Familien-Par 16.9      → Gestreifter Weihnachtspyjama im Familien-Par 16.9
+    3. Weihnachtspyjama für die ganze Familie 15.9            → Weihnachts-Pyjama-Set für die ganze Familie 15.9
+    4. Gestreifter Weihnachtspyjama für die Familie 16.9      → Weihnachtspyjama für die ganze Familie 15.9
+    5. Weihnachts-Elch Pyjama für die ganze Familie 15.9      → Weihnachts-Elch Pyjama für die ganze Familie 15.9
+    6. Karierter Weihnachts-Pyjama im Familien-Look 16.9      → Weihnachts-Homewear für die ganze Familie 16.9
+    7. Dino-Weihnachtsbaum-Pyjama für die ganze Fam 15.9      → Weihnachts-Hausanzug für die ganze Familie 16.9
+    8. Weihnachts Pyjama-Set mit Elch-Muster für di 14.9      → Weihnachts-Partnerlook für die ganze Familie 15.9
+    9. Weihnachtliches Familien-Outfit im Hirsch-De 17.9      → Karierter Familien-Pyjama mit Rentier 16.9
+   10. Weihnachtspyjama im Norweger-Muster für die  16.9      → Gestreifter Weihnachtspyjama für die Familie 16.9
+   11. Weihnachts-Pyjama für Mutter & Tochter 25.9            → Dino-Weihnachtsbaum-Pyjama für die ganze Fam 15.9
+   12. Karierter Familien-Pyjama mit Rentier 16.9             → Weihnachts-Pyjama für die ganze Familie 17.9
+
+===== personalisierte-ketten
+  KOPF DE vorher : Personalisierte Ketten mit deinem Buchstaben ab CHF 15.90. Bei den meisten Modellen wählst du den Buchstaben direkt auf der Produktseite, und das Foto
+  KOPF DE nachher: Ab CHF 15.90, Lieferung in 10–20 Werktagen. Personalisierte Ketten mit deinem Buchstaben: Bei den meisten Modellen wählst du ihn direkt auf der Produktseite, und das Foto wechselt mit. Der Versand in die Schweiz kostet CHF 4.90, ab CHF 50 Bestellwert nach Abzug von Rabatten ist er gratis.
+  KOPF FR vorher : Colliers personnalisés avec votre lettre dès CHF 15.90. Pour la plupart des modèles, vous choisissez la lettre directement sur la page du produit, et 
+  KOPF FR nachher: Dès CHF 15.90, livraison en 10 à 20 jours ouvrables. Colliers personnalisés avec votre lettre : pour la plupart des modèles, vous la choisissez directement sur la page du produit, et la photo change avec votre choix. La livraison en Suisse coûte CHF 4.90 et elle est offerte dès CHF 50 de commande après déduction des rabais.
+  Text DE: 2313 → 2333 Zeichen
+  Text FR: 1908 → 1957 Zeichen
+  Tageswächter koll_seo_1712.py liest die Vorlage aus dieser Datei: NEIN → SCHARF verweigert diese Seite (erst Patch)
+
+===== TAGS (8)
+  Platz 46 kinder-familien-looks: −sort-kinder-familien-looks [nur-kinder] Weihnachts-Set: Baby-Body und Shirts für die Eltern
+  Platz 50 kinder-familien-looks: −sort-kinder-familien-looks [nur-erwachsene] Loose-fit T-Shirt für Paare & Familie
+  Platz 54 kinder-familien-looks: −sort-kinder-familien-looks [nur-erwachsene] Eltern-Kind Baumwoll-Set für Herbst
+  Platz 55 kinder-familien-looks: −sort-kinder-familien-looks [nur-kinder] Weihnachts-Pyjama für Mutter & Tochter
+  Platz 59 kinder-familien-looks: −sort-kinder-familien-looks [nur-kinder] Familien-Set: Eltern- und Kind-Tops in Hip-Hop-Print
+  Platz 60 kinder-familien-looks: −sort-kinder-familien-looks [nur-kinder] Familien-Look mit Blumenprint: Kleid, Hemd oder Hose
+  Platz  1 kinder-familie-weihnachten: −sort-kinder-familie-weihnachten [nur-kinder] Weihnachts-Set: Baby-Body und Shirts für die Eltern
+  Platz 11 kinder-familie-weihnachten: −sort-kinder-familie-weihnachten [nur-kinder] Weihnachts-Pyjama für Mutter & Tochter
+
+===== HAUPTBILD
+  [tun] 24-teiliges Silikon-Set: einzelner Wender → alle Teile: Media 70614549234049 → 70614549201281
+  [tun] 6-teiliges Kochbesteck-Set: nur Griffe → alle 6 Teile (Gold = erste Variante; das Silber-Bild zeigt nur 5): Media 70615410147713 → 77830151471495
+
+===== RATGEBER rizinusoel-wickel-anwendung-anleitung
+  DE oben vorher : Rizinusöl-Wickel — im Englischen «castor oil packs» — sind seit einigen Jahren ein fester Bestandteil vieler A
+  DE oben nachher: Direkt zum Produkt: Rizinusöl-Wickel ab CHF 16.90 , Lieferung in die Schweiz in 10–20 Werktagen. Rizinusöl-Wickel — im Englischen «castor oil packs» — sind seit einigen J
+  DE Karte vorher : Das Öl ist nicht im Lieferumfang. Lieferung in die Schweiz und nach Liechtenstein.
+  DE Karte nachher: Lieferzeit Schweiz 10–20 Werktage, Versand CHF 4.90, ab CHF 50 nach Abzug von Rabatten gratis. Das Öl ist nicht im Lieferumfang. Lieferung in die Schweiz und nach Liechtenstein.
+  DE Kartenbild:  style="border-radius:8px;object-fit:contain;background:#fff" →  style="width:110px;min-width:110px;height:110px;border-radius:8px;object-fit:contain;background:#fff" · Text 14530 → 14890 Zeichen
+  FR oben vorher : Les compresses à l'huile de ricin — « castor oil packs » en anglais — font depuis quelques années partie de no
+  FR oben nachher: Directement au produit : compresses à l'huile de ricin dès CHF 16.90 , livraison en Suisse en 10 à 20 jours ouvrables. Les compresses à l'huile de ricin — « castor oil pa
+  FR Karte vorher : L'huile n'est pas comprise dans la livraison. Livraison en Suisse et au Liechtenstein.
+  FR Karte nachher: Délai pour la Suisse 10 à 20 jours ouvrables, livraison CHF 4.90, gratuite dès CHF 50 après déduction des rabais. L'huile n'est pas comprise dans la livraison. Livraison en Suisse et au Liechtenstein.
+  FR Kartenbild:  style="border-radius:8px;object-fit:contain;background:#fff" →  style="width:110px;min-width:110px;height:110px;border-radius:8px;object-fit:contain;background:#fff" · Text 15562 → 15966 Zeichen
+
+FEHLER: keine
+PROBELAUF — nichts geschrieben (SCHARF=1 schreibt)
+exit 0
