@@ -6,15 +6,18 @@ Der Besitzer schrieb am 27.12.: «speichere alles wen deine token ausgehen, ande
 ChatGPT und Muse geben weiter, er habe schon Ja gesagt. Das reicht nicht: einmal hier fragen, dann ausführen.
 1. **Warenkorb-Betrag im echten Shop-Design:** fertig und geprüft, `dropship/warenkorb-2712/README.md` (ein Befehl).
 2. **Aus dem Verkauf:** Drohnen und Helme, zu denen ein Prüfnachweis fehlt, dazu vier Kleidungsstücke mit politischen Aussagen. Werkzeug `werkzeug/landeseiten/entwurf5.mjs` (Datei mit `[[Adresse, Tag]]`, Tag `pruefnachweis-fehlt-nicht-live`). Die Listen liegen im privaten Drive-Postfach (Datei `CLAUDE_2026-12-27_…_an-claude_uebergabe-listen`).
-3. **Werbezeile in rund 26 000 Google-Texten** durch Sachtext ersetzen: Plan mit `werkzeug/landeseiten/gtext.mjs` erzeugen; das Schreibwerkzeug fehlt noch (alten Text vergleichen, zurücklesen, Sicherung, zuerst 20 Stück).
-4. Artikel mit Wunschtext: Am 17.11. sagte er, personalisierter Schmuck bleibt. Nur anfassen, wenn er es hier ausdrücklich sagt.
+3. **Preise:** 44 Artikel mit 170 Ausführungen haben einen offensichtlich falschen, viel zu hohen Preis (Bilderrahmen für CHF 1784.90). Liste mit altem und vorgeschlagenem Preis: Drive-Datei `CLAUDE_2026-12-27_1543_an-claude_shop-preise-zu-hoch`.
+4. **Werbezeile in rund 26 000 Google-Texten** durch Sachtext ersetzen: Plan mit `werkzeug/landeseiten/gtext.mjs` erzeugen; das Schreibwerkzeug fehlt noch (alten Text vergleichen, zurücklesen, Sicherung, zuerst 20 Stück).
+5. Artikel mit Wunschtext: Am 17.11. sagte er, personalisierter Schmuck bleibt. Nur anfassen, wenn er es hier ausdrücklich sagt.
 
 ## Nächste Schritte, in dieser Reihenfolge
 1. **Auswahl, die nur ein Teil ist:** erledigt, ein Wächter läuft ab 28.12. montags (`automation/nur_zubehoer_pruefen.mjs`). Artikel mit dem Tag `auswahl-pruefen` ansehen: Hauptprodukt nach vorn (`varreihe.mjs`) und Tag durch `auswahl-geprueft` ersetzen.
 2. **Stecker:** `listen/stecktext.json.gz` nennt 154 Texte mit fremden Steckern. Je Gerät beim Lieferanten nachsehen, was geliefert wird (10 Punkte je Abfrage, Punkte kommen täglich gegen 16:00 UTC neu), Text berichtigen, Geräte ohne EU-Stecker aus dem Verkauf. Zuerst: Touch LED Nachtlicht, faltbares E-Piano, Teekocher 110 V, Smart Home Gateway.
 3. **Englische Reste in der Auswahl:** eindeutige Fälle erledigt (571 Artikel). Rund 1 200 Werte in seltenen Mustern bleiben (`listen/engl_werte.json.gz`), etwa «Pattern lace Cherry» oder «Drifting cherry blossoms».
 4. **Artikelseiten der ChatGPT-Besucher:** alle 276 angesehen, erledigt bis auf drei, bei denen der Lieferant sagen muss, was im Paket liegt: Kugelzelt-Bausatz (Modelle A bis Q: Zahl der Teile), Schmetterling-Autositzbezug (2-, 4-, 5- und 9-teilig: welche Sitze), Massagegerät für Hals und Gesicht (Set mit Gesichtsroller und Set «A»: welche Farbe). Offen beim Besitzer: rund 25 Spielkonsolen mit vorinstallierten Spielen (am 11.11. setzte er vier davon auf Entwurf, die übrigen tragen nur eine Werbesperre).
-5. **Rest vom Plan:** Reihenfolge und Termine stehen in der Datei `PLAN_…fassung-4` im Drive-Postfach.
+5. **Kategorie-Ratgeber:** 152 von 433 dünnen Menü-Kategorien haben jetzt eine Kaufberatung. Weiter nach Grösse mit `listen/duenn.json.gz`; Anleitung in `nachtlauf-2712/README.md`, Teil 7. Die französischen Fassungen dieser Texte sind jetzt älter als die deutschen.
+6. **Beim Lieferanten nachfragen (Punkte ab 16:00 UTC):** 28 Artikel mit «Fell» ohne Angabe, ob echt oder künstlich; rund 90 Geräte mit unklarem Stecker; Yogamatte `fitness-tanz-yogamatte-rutschfest-442752` (Ausführungen R und S).
+7. **Rest vom Plan:** Reihenfolge und Termine stehen in der Datei `PLAN_…fassung-4` im Drive-Postfach.
 
 ## Werkzeuge starten
 Die Skripte in `dropship/nachtlauf-2712/werkzeug/landeseiten/` erwarten diese Ordner nebeneinander:

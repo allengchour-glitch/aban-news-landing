@@ -151,6 +151,19 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 
 **Wartet auf das Ja des Besitzers (Preise):** 44 Artikel mit 170 Ausführungen haben einen offensichtlich falschen, viel zu hohen Preis, zum Beispiel ein Bilderrahmen 10 × 15 cm für CHF 1784.90 oder eine Hantel mit 2,5 kg für CHF 961.90. Ursache: Beim Import bekam jede Ausführung den Preis der teuersten. Die Liste mit Vorschlägen liegt nicht im öffentlichen Repo, sondern im Drive-Postfach.
 
+## Nachmittag 27.12., Teil 7: Kategorie-Ratgeber für das ganze Menü, Plüschtiere
+
+433 Menü-Kategorien hatten eine Beschreibung unter 50 Wörtern, meist nur einen Satz («Hundeleinen für jeden Geschmack.»). Besucherinnen und Google fanden dort nichts, was beim Kaufen hilft.
+
+| Was | Umfang | Stand |
+| --- | --- | --- |
+| Kaufratgeber für Kategorien (Einleitung, vier Punkte, eine Frage, eigener Suchtext) | 152 bis 15 Uhr UTC, siehe `listen/kattext*.json.gz` | live, zurückgelesen |
+| Fasnacht 2027 mit den Daten von Luzern, Bern und Basel | 14 Kategorien | live |
+| Plüsch- und Kuscheltiere: 233 Fortura-Tiere und Kuschelkissen standen in keiner Tier-Kategorie | 211 eingetragen, 19 Fremde (Lenkradbezug, Wandtuch, Etui, Baumdecke) in ihre richtige Kategorie | live |
+| Kategorie `ft-pluesch` | heisst jetzt «Plüschtiere ab Schweizer Lager» | live |
+
+**So geht der nächste Ratgeber:** In `werkzeug/kategorietexte/` eine neue Datei `tN.py` mit Zeilen `F('adresse',einleitung,überschrift,[(punkt,text) × 4],frage,antwort,suchtext 95 bis 160 Zeichen,titel)` anlegen, dann `python3 bau2.py ../kattextN.json tN.py` (meldet zu lange Titel) und `LIVE=1 node ../kattext.mjs ../kattextN.json`. Das Werkzeug prüft jeden Link, lässt eingebaute Blöcke (`<!-- lx-…`) stehen und sichert den alten Text. `fakt3.mjs adresse…` zeigt vorher, was in der Kategorie wirklich liegt: Ein Ratgeber darf nichts versprechen, was dort fehlt. Offen: `listen/duenn.json.gz`, sortiert nach Grösse.
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -200,3 +213,5 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 37. **Pflichtangaben je Warengruppe:** Tastatur → Tastenbeschriftung, Ersatzteil → wofür es passt, Elektrogerät → Stecker, Bausatz → was fehlt. Fehlt die Angabe, ist die Rücksendung programmiert.
 38. **Preise nach oben prüfen, nicht nur nach unten.** Kein Artikel lag unter dem Einkauf, aber 170 Ausführungen lagen beim Doppelten bis Vierzigfachen des Üblichen. Vergleich: der mittlere Preis aller Ausführungen mit gleichem Einkauf.
 39. **«Pferdefell», «Bach», «Fell»: Wörter ohne Zusammenhang übersetzt.** Crazy-Horse-Leder ist gewachstes Rindsleder, der «Johann Sebastian Bach» im Malset war ein Bach im Herbstwald. Bei einem überraschenden Wort zuerst das Foto ansehen.
+40. **Eine falsche Shopify-Kategorie zieht den Artikel überall mit:** «Stuffed Animals» trugen auch Lenkradbezüge, Wandtücher und Stiftetuis. Wer eine Kategorie nach diesem Feld füllt, zuerst die Titel aller Treffer lesen.
+41. **Ein Kategorie-Text hält nur, was die Kategorie führt.** Vor dem Schreiben sieben Beispiele quer durch die Liste ansehen; «Werkzeugsets» waren zur Hälfte Einzelwerkzeuge.
