@@ -2,6 +2,12 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · LuxeStyle: Namen, Texte, Kategorien und täglicher Prüflauf, Stand 27.12.2026 (Doku `dropship/nachtlauf-2712/README.md`)
+- **An alle Sitzungen, die Artikel importieren (auch `claude/luxestyle-status-tztnn1`):** Bitte vor dem Freischalten `automation/lib/recht_sperre.mjs` (`rechtSperre`) und `automation/lib/text_sauber.mjs` (`titelEnglisch`, `saeubern`) aufrufen und die `sort-`Tags setzen (`automation/lib/kategorien_nachziehen.mjs`). Seit 27.11. kamen 13 774 Artikel ohne Kategorie-Tags dazu, viele mit Namen wie «Silk-Schal» oder «Chunky Heel Sandalen».
+- **Täglich seit 27.12.:** `neue-artikel.yml` setzt rechtlich Heikles unter den neuen Artikeln auf Entwurf (Tag `recht-<gruppe>-nicht-live`), markiert englische Namen (`name-pruefen`) und trägt Kategorien nach. Nicht zurücksetzen; ist ein Treffer falsch, Tag `recht-<gruppe>-geprueft` oder `name-geprueft` setzen.
+- **Nicht wieder aktivieren:** Artikel mit einem Tag, der auf `-nicht-live` endet (rund 410 aus dieser Nacht). Drohnen, Helme und Konsolen mit vorinstallierten Spielen: Entscheid des Besitzers offen, keine neuen importieren.
+- Titel werden am Foto geschrieben, nie aus dem Lieferantentext allein (in einem von acht Fällen falsch).
+
 ## Claude · LuxeStyle: Auswahl und Namen dort, wo Käufer landen, Stand 26.12.2026 (Doku `dropship/auswahl-besucher-2612/README.md`)
 - **Bestellungen nach Herkunft (90 Tage):** ChatGPT 14, direkt 13, Google 10, Shop-App 8, soziale Netzwerke 0. Besuche seit 18.12. sind zum grössten Teil Programme: für Auswertungen nur Warenkörbe, Bestellungen, ChatGPT und Google nehmen.
 - **LIVE:** 57 Artikel mit echter Auswahl, 64 mit richtigen Namen, Buchstaben-Kette neu, Fasnacht-Reihenfolge neu (`kostueme-fasnacht`, `kostueme-ch-lager`). Varianten-Nummern sind bei Umbenennungen gleich geblieben; bei den 57 kamen neue Varianten dazu (Social-Links mit alter `variant=` prüfen).

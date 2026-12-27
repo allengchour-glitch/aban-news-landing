@@ -1,0 +1,8 @@
+// Alle Kategorien, ganzer Katalog: welche sort-Tags fehlen (plus) oder passen nicht mehr (minus)? node voll.mjs ziel.json
+import fs from 'fs';const {KATEGORIEN,gehoertIn}=await import('../wtsg/automation/lib/kategorien.mjs');const S='/tmp/claude-0/s/427061884732/scratchpad/';const V=JSON.parse(fs.readFileSync(S+'kat/voll.json','utf8')).produkte;const T=JSON.parse(fs.readFileSync(S+'gmc/titel_jetzt.json','utf8'));
+const G={};for(const f of ['kat_job.json','kat_job2.json'])for(const j of JSON.parse(fs.readFileSync(S+'gmc/'+f,'utf8')))G[j.h]=j.g;
+const E=new Set();for(const f of fs.readdirSync(S+'gmc'))if(/^marke_entwurf.*\.json$/.test(f))for(const x of JSON.parse(fs.readFileSync(S+'gmc/'+f,'utf8')))E.add(x[0]);
+const O={},C={};const P=V.filter(p=>!E.has(p.handle)).map(p=>({...p,title:T[p.handle]||p.title,g:G[p.handle]||p.g}));
+for(const k of KATEGORIEN){const c=C[k.tag]??={n:0,plus:[],minus:[]};for(const p of P){const hat=p.tags.includes(k.tag),soll=gehoertIn(k,p);if(hat)c.n++;if(hat===soll)continue;const o=O[p.handle]??={id:p.id,t:p.title,plus:[],minus:[]};if(soll){c.plus.push(p.title);o.plus.push(k.tag)}else{c.minus.push(p.title);o.minus.push(k.tag)}}}
+fs.writeFileSync(process.argv[2],JSON.stringify(O));fs.writeFileSync(process.argv[2]+'.c',JSON.stringify(C));const X=Object.entries(C);console.log(KATEGORIEN.length,'Artikel',Object.keys(O).length,'plus',X.reduce((a,[,c])=>a+c.plus.length,0),'minus',X.reduce((a,[,c])=>a+c.minus.length,0));
+console.log(X.filter(([,c])=>c.plus.length>=60||c.plus.length>c.n*.25&&c.plus.length>12).sort((a,b)=>b[1].plus.length-a[1].plus.length).slice(0,60).map(([t,c])=>`${t.replace('sort-','')} ${c.n}+${c.plus.length}-${c.minus.length}`).join(' · '));

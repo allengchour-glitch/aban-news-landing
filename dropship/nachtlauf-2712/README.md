@@ -14,7 +14,21 @@ Auftrag des Besitzers (26.12.): «shop sachen, webseite optimierung das wichtigs
 | Titelbild zeigt Karton, Grössentabelle, Stoffausschnitt oder Rückseite | 1 134 von 3 196 geprüften | alle, je ein besseres Bild aus der eigenen Galerie |
 | Artikel ab Schweizer Lager ohne Beschreibung | 346 | 331 mit eigenem Text, 88 BRUDER-Modelle mit Massen und Funktionen laut Hersteller |
 | Google-Kurztext leer, abgeschnitten oder mit altem Namen | rund 620 | alle gefundenen |
-| nachgemachte Marken, geschützte Figuren, Waffen, Hoheitszeichen, Tierhalsbänder | rund 220 | auf Entwurf, der Grund steht als Tag am Artikel |
+| nachgemachte Marken, geschützte Figuren, Waffen, Hoheitszeichen, Tierhalsbänder, Geräte ohne Nachweis | rund 410 | auf Entwurf, der Grund steht als Tag am Artikel |
+
+**Vormittag 27.12. (Taschen, Schuhe, Schmuck, Uhren und alles, was dabei auffiel):**
+
+| Fehler | Umfang | behoben |
+|---|---|---|
+| Name aus dem Wörterbuch statt vom Foto | rund 2 000 weitere | alle gefundenen, jeder am Foto geprüft |
+| Beschreibung redet nach der Umbenennung noch vom falschen Ding («Grusskarten» sind Lesezeichen, der «Gürtel» ein Armband) | 798 | 798, Einleitung, Punkte und Suchtext neu |
+| Artikel steht in keiner oder der falschen Kategorie, weil Importe keine Kategorie-Tags setzen | 12 781 Artikel, 24 215 Zuordnungen | alle eingetragen (`werkzeug/kategorien/`) |
+| Shopify- und Google-Kategorie grob falsch (Herrenhemd unter Nagelpflege) | 616 | 616 |
+| Farbe und Grösse in einem Feld («Marineblau-40/41») | 114 Artikel | alle getrennt, Nummern der Ausführungen unverändert |
+| Strass als «Diamant», «Rubin», «Smaragd» | 67 Texte, 114 Artikel mit falscher Auswahl | alle |
+| «Schweizer Quarzwerk», «Schweizer Souvenir» bei Ware aus China | 212 Texte | alle |
+| Uhren mit fremdem Modellnamen, falschem «Swiss made» oder falschem Zertifikat auf dem Zifferblatt | 66 | auf Entwurf |
+| Fasnacht auf Französisch (Übersetzung ChatGPT, geprüft) | 120 Artikel | Titel, Text, Suchtext, Auswahl |
 
 Dazu 964 Grössentabellen als echter Text statt als Bild und zehn Artikel mit Grössen unter «Farbe».
 
@@ -27,7 +41,9 @@ Dazu 964 Grössentabellen als echter Text statt als Bild und zehn Artikel mit Gr
 ## Damit es nicht wieder passiert
 
 - `automation/lib/text_sauber.mjs` (mit `text_vokabular.mjs`): `grind_freigabe.mjs` säubert jede Beschreibung vor der Veröffentlichung, `cj_import_guard.mjs` hält englische Reste im Titel auf. Test 38 Prüfungen, zehn von zwölf Handmutanten erkannt, die zwei übrigen führten zu einem Test und einer Vereinfachung.
-- `automation/lib/recht_sperre.mjs`: neue Gruppen (Schlagringe, Imitationswaffen, Kupierzangen, Inhalatoren, Gasumfüller, Lachgas-Zubehör, Funkangriff, Bleichcremen, Tierpräparate, US-Stecker) und Halsbänder gegen Bellen. Test 150 Prüfungen, abgeglichen mit allen aktiven Titeln.
+- `automation/lib/recht_sperre.mjs`: neue Gruppen (Schlagringe, Imitationswaffen, Kupierzangen, Inhalatoren, Gasumfüller, Lachgas-Zubehör, Funkangriff, Bleichcremen, Tierpräparate, US-Stecker, elektrische Wasserhähne, Sonnenschutzmittel, Tritium, Autoladestationen, Babynester, Uhrenkopien) und Halsbänder gegen Bellen. Test 222 Prüfungen, abgeglichen mit allen aktiven Titeln.
+- **Täglicher Lauf `neue-artikel.yml`** (aufgerufen aus `tages-update.yml`): liest die Artikel der letzten Tage, egal welcher Importer sie angelegt hat. `neuimport_pruefen.mjs` setzt rechtlich Heikles auf Entwurf (höchstens 25, sonst nichts und roter Lauf) und markiert englische Namen mit `name-pruefen`; `kategorien_nachziehen.mjs` trägt fehlende Kategorie-Tags ein, entfernt aber nie. Stopp: `dropship/NEUIMPORT-PRUEFEN-FREI.txt` bzw. `KATEGORIEN-NACHZIEHEN-FREI.txt` löschen.
+- Die Sortierregeln (`lib/kategorien.mjs`, `mode-taxonomie-2610/ALLES.json`) kennen jetzt Zusammensetzungen («Hundeleine», «Katzengeschirr») und die deutschen Wörter für Camisole, Distressed und Flyknit. Artikel für Hund und Katze stehen in beiden Kategorien, vorher in keiner.
 
 ## Rücknahme
 
@@ -45,3 +61,9 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 4. Rohtext des Lieferanten nicht verachten: Er ist die einzige Quelle, die den Artikel kennt.
 5. Händlernamen sind oft nach rund 30 Zeichen abgeschnitten. Über den Strichcode kommt man zur Artikelnummer des Herstellers und damit zu den echten Angaben.
 6. Ein Zusammenführen in einem schmalen Checkout (sparse) räumt Ordner weg, die nicht auf seiner Liste stehen. Nichts ist verloren, der Ordner muss auf die Liste: `git sparse-checkout add /pfad/`.
+7. **Ein Name aus dem Text allein ist in einem von acht Fällen falsch.** Foto ansehen, und zwar die ganze Galerie: «Inner Ring 15 mm» in der Auswahl macht aus dem Armreif einen Ring.
+8. **Umbenennen heisst vier Stellen:** Titel, Beschreibung, Suchtext, Kategorie. Nach 2 900 neuen Namen redeten 798 Beschreibungen noch vom alten Ding, und 616 Kategorien waren falsch.
+9. **Vor dem Umbenennen an die Regeln denken:** «Trägertop» flog aus der Top-Kategorie, weil die Regel nur «Cami» kannte. `werkzeug/kategorien/katdiff.mjs` zeigt vorher, was ein Artikel verliert.
+10. **Nur eintragen, nie automatisch entfernen:** Von 2 950 Vorschlägen zum Entfernen war ein Teil falsch (Kleider ohne das Wort «Damen»). Entfernt wurde nur bei den 66 Artikeln mit berichtigter Kategorie.
+11. **Wer importiert, ordnet ein:** Seit dem letzten Lauf über den ganzen Katalog kamen 13 774 Artikel ohne Kategorie-Tags dazu. Ein Lauf, der nur auf Zuruf fährt, ist kein Schutz.
+12. Kopien von Uhren verraten sich im Kleingedruckten auf dem Zifferblatt. Auf dichten Bögen sieht man es nicht; Texterkennung bei 1000 Pixeln findet es.
