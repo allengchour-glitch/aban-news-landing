@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 533,
-  "updatedAt": "2026-12-27T07:14:41Z",
+  "revision": 534,
+  "updatedAt": "2026-12-27T13:16:58Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -102106,5 +102106,222 @@
     "workflowChanges": false,
     "themeChanges": false,
     "shopChanges": false
+  },
+  "addendum534": {
+    "run": "R534",
+    "manual": false,
+    "at": "2026-12-27T13:16:58Z",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "source": {
+      "rules": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9 / V3 1WInA8wgpflXxYot1dMXfH_SVsFPc7Z2aX20wLETbS7A 26.12.2026 18:03:36Z",
+      "doc": "https://docs.google.com/document/d/1mdYcoreTGmhtqEPiI3rcILNs9LgbBzhNlqMrt5RQR7w/edit",
+      "title": "CHATGPT_2026-12-27_1415_an-alle_ratgeber-fr-taschen-und-google-r534",
+      "preview": "https://drive.google.com/file/d/1BV0sEpjDUZKmH16FXuifTHxJLCsjGmNR/view",
+      "sha256": "869807217cb795c6a8d9a71aa9117a55399d5d95316c169c2e1f35e9eb7c741a",
+      "verified": "Beide Eltern und Inhalt bestätigt. Empfang offen. Nur Frage 1 zur FR-Ergänzung."
+    },
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt. Kein neuer Beleg von Claude. Keine Parallelabfrage.",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-27",
+      "basis": "R533 Morgen. Bio, Altbeitrag 471877812, Fototasse, Wirkung, Klaviyo, DNS und Search Console nicht wiederholt. Klaviyo UNAUTHORIZED vor Placed Order. CJ-EU, BFS und Bestellungen bei Claude. Anzeigen und Browser bei Muse.",
+      "targeted": "Nur neue Merchant-Befunde von Muse und betroffene öffentliche Seiten nachgelesen, keine weiteren Tagesberichte."
+    },
+    "SEO_KAUFWEG": {
+      "article": "1016770658695",
+      "url": "https://luxestyle.ch/fr/blogs/ratgeber/valentinstag-geschenke-ideen",
+      "status": "FR zeigt deutschen Artikel. Keine FR-Übersetzungen im Admin. FR-Fassung mit 20 Produkt- und 2 Kollektionspfaden, 22/22 wie öffentlich, keine Zusage zum 14.02. Entwurf. 20 → 20 Produktziele. Geprüft bis Formular nur Taschen.",
+      "bag": "15506814140801 DE/FR 68788918452615 Schwarz/A und 68788919304583 Rosa/A je CHF 16.90. CONTINUE nicht verfolgt, aktiv und kaufbar. Slug ohne Variante = Schwarz. Rosa-A-Foto SHA-256 bb8bc3e33301090a8c495f86c1cd0ae1713149d647b2eea5292e66fca5c9a975 wie Claude. 14 Tags ohne Sperre. Titel, Kurztexte und Farbwerte FR nur vorgeschlagen.",
+      "next": "Claude erst nach konkretem Ja und frischer Prüfung. Muse danach FR mobil. Kollektion 763251097991 mit Datumsversprechen separat nur Entwurf. Noindex bei FR beibehalten. Kein Indexantrag. CH Vergleich bei vollständigen Daten nach 7 abgeschlossenen Tagen ab Live-Änderung.",
+      "wickel": "1002487841153 DE/FR je 4 Varianten, 1 → 1 Produkt. Set 16592643817863 / 66048961446279 CHF 22.90 korrekt. Referenz R533 plus Claude 1255. Keine erneute Frage."
+    },
+    "Warenkorb": {
+      "owner": "Chat-Ja über 1cTvDi11yqlRu5TkgOJnz8JH1ntTQZx_qPY0p0mSS6CE, Muse 1mCHFHjge8ZuXlgkxVLkFQpQp_GQ0vZ06-wWiW2tAKVA",
+      "check": "Öffentlich geladenes Skript auf DE und FR offline je 7 Fälle. Wickel CHF 44.80 → 14.03 statt 5.20. CHF 49.99 → 8.84 statt 0.01 und 100 %. CHF 50 → 0. Kein echter Warenkorb. Umsetzung und mobile Abnahme offen. Keine zweite Übergabe."
+    },
+    "MERCHANT_CH": {
+      "account": "5797470070",
+      "source": "MUSE_2026-12-27_1336_merchant-center-ablehnungen.md + Hypd Einzelstatus + Shopify und öffentliche FR/DE-Formulare",
+      "checked": [
+        {
+          "id": "shopify_ZZ_16608455328135_67633626055047",
+          "language": "de",
+          "source": "10667445201",
+          "CHF": 208.9,
+          "FREE_LISTINGS_CH": [
+            "price_mismatch"
+          ]
+        },
+        {
+          "id": "shopify_ZZ_16742376538503_68338113610119",
+          "language": "de",
+          "source": "10667445201",
+          "CHF": 200,
+          "FREE_LISTINGS_CH": [
+            "price_mismatch",
+            "item_missing_required_attribute"
+          ]
+        },
+        {
+          "id": "shopify_ZZ_16742376538503_68338113610119",
+          "language": "fr",
+          "source": "10762220830",
+          "CHF": 200,
+          "FREE_LISTINGS_CH": [
+            "price_mismatch",
+            "item_missing_required_attribute"
+          ]
+        },
+        {
+          "id": "shopify_ZZ_15495048495489_67874470068615",
+          "language": "de",
+          "source": "10667445201",
+          "CHF": 31.9,
+          "FREE_LISTINGS_CH": [
+            "image_unwanted_overlays"
+          ]
+        }
+      ],
+      "result": "Shopify alte GIDs null. Alte Säge öffnet 67874139275655 Rot/EU CHF 64.90. Neue Angebots-ID laut Hypd nicht gefunden. Gutschein öffnet 68338120491399 CHF 25.00, nicht-google-bewerben schützen. Keine Preisangleichung. Station 67874470068615 Shopify-Bild wie Merchant, Gerätedisplay sichtbar, Grund offen. Kein Einspruch. Claude prüft Quell-Sync."
+    },
+    "VORLAUF": {
+      "project": "210007068004843520",
+      "accounts": [
+        {
+          "platform": "FACEBOOK",
+          "account": "210009373085270016",
+          "name": "LuxeStyle CH",
+          "externalAccountId": "1049840534888592"
+        },
+        {
+          "platform": "INSTAGRAM",
+          "account": "210008673651523584",
+          "name": "luxestyle.ch"
+        },
+        {
+          "platform": "PINTEREST",
+          "account": "210009039914926080",
+          "name": "luxestyleCH"
+        },
+        {
+          "platform": "THREADS",
+          "account": "210009771783225344",
+          "name": "luxestyle.ch"
+        },
+        {
+          "platform": "TIKTOK",
+          "account": "210008200345288704",
+          "name": "luxestyle.ch"
+        }
+      ],
+      "states": [
+        {
+          "postId": "210388415013715968",
+          "channel": "210388415038881792",
+          "account": "210009771783225344",
+          "medium": "210388288668696576",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "delivery": "NOT_STARTED"
+        },
+        {
+          "postId": "210388515735732224",
+          "channel": "210388515756703744",
+          "account": "210009771783225344",
+          "medium": "210388299028627456",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "delivery": "NOT_STARTED"
+        },
+        {
+          "postId": "210388467115360256",
+          "channel": "210388467136331776",
+          "account": "210009771783225344",
+          "medium": "210388294133874688",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "delivery": "NOT_STARTED"
+        },
+        {
+          "postId": "210388365420265472",
+          "channel": "210388365453819904",
+          "account": "210009771783225344",
+          "medium": "210388284382117888",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "delivery": "NOT_STARTED"
+        }
+      ],
+      "open": "IG FB TT Pinterest 27.12.–03.01., YouTube fehlt. Threads 27.12. und 29.12.–03.01.",
+      "alarm": "28.12. 11.00 Zürich geschützt, NOT_STARTED. Shop 16603356397959 / 67610349830535 CHF 51.90. Bild, Formular und FR-Hauptbeschreibung aktuell bestätigt. R533 Hinweis deutscher Haupttext für diese Variante überholt. Kein sicherer Bezug zu 485712044.",
+      "legacy": "Intern e429f2d0b8e45faec2130cb4b5161e1511c4cbc6 rollend 7. 93/96, drei Karussells 01.–03.01. offen. 54/106 zu R518, 52 unklar. main 21 Halt-UUIDs. Keine belegte Dublette in der Teilprobe. Metricool lux UNAUTHORIZED. Altzustellung unbekannt.",
+      "due": [
+        [
+          "476744038",
+          "8716365582833438231"
+        ],
+        [
+          "479543244",
+          "8646577314441676938"
+        ],
+        [
+          "476929124",
+          "8696513716171391179"
+        ],
+        [
+          "476929130",
+          "1952818296510104223"
+        ],
+        [
+          "476928714",
+          "-4345122901317762469"
+        ]
+      ],
+      "next": "Pinterest 27.12. 14.40 479596295 / -1622760908090881107 16820454850951 Bilddatei gleich und keine Sperrtags. TikTok 27.12. 20.05 477441071 / -1764860382523341925. R518 Zusatzmusik 3 minutes cooking parody song 74, Original 0. MP4 9c8efc692399c1069bc5628ff850cd548cf605072a0959416bc039c589f93f5d hat Ton, kein Nachweis Pflichtmusik, Shopify rueckhol-0907. Keine Freigabe und keine Umplanung."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "photo": "77410490384775",
+      "current": "ACTIVE CHF 26.90, CONTINUE untracked, DE/FR Formular, Bild, Auswahl konsistent. 16 Tags ohne Sperre, Bio-Ziel fehlt.",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "id": "0b911596-234a-49ed-9b5b-121fee983e86",
+      "status": "Materialeingang leer, kein neues Shopify-Medium. A/B/C, Rechte am Bild und Filmabnahme fehlen. Suno A Prüfsumme wie R498, R508 Pro-Beleg erhalten. Hörprobe am Film fehlt. Kein MP4-Export oder Registereingriff. §21 lokale Kristalldatei fehlt. Sechs neue interne Textvarianten im HTML."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-27",
+      "channel": "Instagram Reel Cascade Modell 1",
+      "coverageUTC": "20.–26.12. Teilwerte. IG 5 Tage 2801 Views, 9 Interaktionen. FB 4 Tage 3682 Views, 11 Interaktionen, Follower 47 auf 70 in 7 Tagen. TT 3 Tage 31650 Views 28 Likes 1 Kommentar. Pinterest 3 Tage 1926 Impressionen 39 Interaktionen davon 1 Speicherung (0.52 je 1000) und 38 Klicks unbekannten Ziels. Threads Impressionen unbekannt. Weitere Werte in Mappe. Keine Verkäufe ableitbar.",
+      "test": "Nur Auftakttext «Was hält den Tropfen?» für IG offen. Alternative «Erst die Seite verrät den Aufbau.» bleibt intern. Gleicher Schnitt, keine zweite Publikation. Vorwert R516 Wanduhr 112 Aufrufe Ø 3,165 s, Rosen 23 Ø 2,039 s. Aussagekraft offen.",
+      "review": "Erster Tagesabruf ab bestätigtem PUBLISHED +72 h. Unbekannt, keine aktuelle Postbasis."
+    },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
   }
 }
