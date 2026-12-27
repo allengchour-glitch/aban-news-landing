@@ -125,6 +125,18 @@ Warenkorb: falscher Betrag bis zum Gratisversand gefunden, Korrektur fertig, noc
 
 **Neuer Wächter:** `automation/nur_zubehoer_pruefen.mjs` liest montags alle Ausführungen. Ist das Hauptprodukt ausverkauft und nur noch ein Teil kaufbar, geht der Artikel auf Entwurf (höchstens 15 je Lauf). Ist ein Teil nur vorausgewählt, bekommt er den Tag `auswahl-pruefen`. Regel in `automation/lib/nur_zubehoer.mjs`, an 737 000 Ausführungen geeicht: 13 Treffer, 11 davon echt; die zwei falschen («Einzelne Bratpfanne», «Schwarz Akku») sind ausgenommen. Stopp: `dropship/NUR-ZUBEHOER-FREI.txt` löschen.
 
+## Nachmittag 27.12., Teil 5: Name passt nicht zur Ware
+
+| Was | Umfang | Wie gefunden |
+| --- | --- | --- |
+| Artikel aus abgebrochenen Einkäufen (Shopify, seit November) | 14 Seiten: Auswahl mit Farben statt «9 Stil», neue Texte | `abandonedCheckouts`, nur Artikel und Betrag gelesen |
+| Tastaturen: US-Tasten ohne ä, ö, ü standen nirgends | 88 mit Hinweis | `tastlayout.mjs` |
+| «Tastatur», die keine ist: einzelne Tastenkappe für CHF 31.90, zwei Bausätze ohne Schalter und Tasten, Ziffernblock, Makro-Tasten, Fernbedienung | 10 Namen und Texte, 1 Notebook-Ersatzteil auf Entwurf | Bildtafel aller 104 Tastaturen |
+| Name nennt ein Gerät, das Bild zeigt nur ein Teil | 945 Treffer, die ersten 800 angesehen, 21 Namen und Texte berichtigt, 8 auf Entwurf | `werkzeug/bildmodell/teilbild.py` mit den fertigen Bildzahlen vom 27.12. |
+
+Beispiele: Der «Dreiweg-Lautsprecher» ist eine Frequenzweiche, das «Zuggeschirr» ein Halsband, das «Hunde-Gstältli mit Leine» eine Leine mit zwei Beuteln, der «Luftfilter» ein Ersatzteil ohne Gerätebezeichnung.
+Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, wozu das Teil passt), `stecker-unklar-nicht-live`, `sicherheit-kinder-nicht-live` (Heizkissen für den Kindersitz), `zulassung-fehlt-nicht-live` (Anhängerkupplung nach US-Mass), `recht-waffenzubehoer-nicht-live`, `recht-funk-nicht-live` (Videosender mit 1,2 GHz).
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -170,3 +182,5 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 33. **Aussagen von Helfern nachmessen:** Von fünf gemeldeten Punkten im Kaufweg stimmte einer ganz (Betrag im Warenkorb); «Lieferung in 5–10 Werktagen» steht nirgends auf der Seite, und das Lieferdatum steht im Warenkorb sehr wohl.
 34. **«Kissen» und «Kissenbezug» nebeneinander versteht niemand auf den ersten Blick.** Gleiche Wörter in jeder Auswahl («nur Bezug», «mit Füllung») sparen Rückfragen.
 35. **Ein Wort bedeutet je nach Ware etwas anderes:** «Three» ist beim Sofabezug ein 3-Sitzer, «Ginger» bei Schuhen eine Farbe und beim Duftöl der Geruch. Regeln darum immer mit der Kategorie prüfen.
+36. **Der Preis passt oft zum Teil, der Name zum Gerät.** «Mechanische Tastatur im Kirschblüten-Design» für CHF 31.90 war eine einzige Tastenkappe. Wer eine ganze Warengruppe als Bildtafel ansieht, findet das in zwei Minuten; am Text allein fällt es nicht auf.
+37. **Pflichtangaben je Warengruppe:** Tastatur → Tastenbeschriftung, Ersatzteil → wofür es passt, Elektrogerät → Stecker, Bausatz → was fehlt. Fehlt die Angabe, ist die Rücksendung programmiert.

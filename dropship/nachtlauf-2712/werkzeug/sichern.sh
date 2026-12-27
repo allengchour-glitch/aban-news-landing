@@ -74,3 +74,9 @@ for f in opt1-vorher.jsonl bildzu-vorher.jsonl varweg-vorher.jsonl varreihe-vorh
 for f in englprobe.mjs kissenprobe.mjs teilprobe.mjs mixlive.mjs wahlvoll.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
 for f in l200_opt.json l201_opt.json l201_q.json l201_teil.json l201_reihe.json l201_bild.json l201_opt1.json fuenf_opt.json fuenf_q.json fuenf_reihe.json fuenf_bild.json ems_weg.json mix_weg.json mix_bildweg.json timer_opt.json timer_q.json engl_werte.json kissen.json teilprobe.json wahlvoll_plan.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in optname-vorher.jsonl teilen-vorher.jsonl opt1-vorher.jsonl varweg-vorher.jsonl bildjeausf-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 15 Uhr: abgebrochene Einkaeufe, Tastaturen, «Bild zeigt nur ein Teil»
+for f in galreihe.py bildkurz.mjs tastlayout.mjs tastbild.py tastalle.py sql.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+cp $S/bildmodell/skripte/teilbild.py $S/bildmodell/skripte/teilblatt.py $Z/werkzeug/bildmodell/ 2>/dev/null
+for f in ab1_opt.json ab1_q.json ab2_opt.json ab2_q.json ab2_bild.json ab2_reihe.json tastfix_opt.json tastfix_q.json tastfix_weg.json t87_opt.json t87_q.json layout.json v1_opt.json v1_q.json v1_reihe.json v1_weg.json v1_bildweg.json v2_opt.json v2_q.json v2_weg.json v2_bw.json v3_q.json v3_weg.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+gzip -9 -n -c $S/bildmodell/teilbild.json > $Z/listen/teilbild.json.gz
+for f in layout-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
