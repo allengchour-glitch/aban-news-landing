@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 20:12 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 20:16 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **21'653**
-- Optionen mit englischen Werten (Kandidaten): 557
-- Optionen übersetzt: **8** · Werte übersetzt: **15**
+- Produkte gesehen: **22'849**
+- Optionen mit englischen Werten (Kandidaten): 571
+- Optionen übersetzt: **9** · Werte übersetzt: **16**
 - Optionen nur codebereinigt: 2
-- Werte mit unbekanntem Wort (unverändert): 1'226
+- Werte mit unbekanntem Wort (unverändert): 1'243
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 12
 - übersprungen «kleidungsstueck-im-wert»: 7
@@ -77,5 +77,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`high` 44, `space` 33, `shell` 33, `⟨satzbau:adjektiv-vor-nomen⟩` 32, `one` 32, `elegant` 26, `end` 25, `carbon` 24, `french` 24, `eyelashes` 23, `cherry` 21, `powder` 18, `basic` 18, `tea` 17, `full` 17, `line` 16, `four` 15, `tc` 15, `speed` 15, `hard` 15, `disk` 15, `lotus` 14, `⟨satzbau:nomen-vor-farbe⟩` 13, `two` 13, `ink` 13, `schnittstelle` 13, `×` 12, `avocado` 12, `dragon` 12, `blossom` 12, `starlight` 12, `watch` 12, `water` 11, `eins` 11, `deep` 10, `perforated` 10, `ding` 10, `rock` 10, `sunflower` 10, `oxford` 10, `cloud` 10, `obsidian` 9, `stone` 9, `zu` 9, `twin` 9, `queen` 9, `king` 9, `degrees` 8, `rope` 8, `fog` 8, `plum` 8, `night` 8, `ice` 8, `cocoa` 8, `sport` 8, `button` 8, `you` 8, `skin` 7, `⟨satzbau:material-vor-farbe⟩` 7, `raw` 7
+`high` 44, `space` 33, `shell` 33, `⟨satzbau:adjektiv-vor-nomen⟩` 32, `one` 32, `elegant` 28, `carbon` 25, `end` 25, `french` 24, `eyelashes` 23, `cherry` 21, `basic` 20, `powder` 18, `tea` 17, `full` 17, `line` 16, `four` 15, `tc` 15, `speed` 15, `hard` 15, `disk` 15, `lotus` 14, `⟨satzbau:nomen-vor-farbe⟩` 13, `avocado` 13, `two` 13, `ink` 13, `schnittstelle` 13, `×` 12, `dragon` 12, `blossom` 12, `starlight` 12, `watch` 12, `water` 11, `rock` 11, `eins` 11, `deep` 10, `perforated` 10, `ding` 10, `sunflower` 10, `oxford` 10, `cloud` 10, `obsidian` 9, `night` 9, `stone` 9, `zu` 9, `twin` 9, `queen` 9, `king` 9, `degrees` 8, `rope` 8, `fog` 8, `plum` 8, `ice` 8, `cocoa` 8, `fiber` 8, `sport` 8, `button` 8, `you` 8, `skin` 7, `⟨satzbau:material-vor-farbe⟩` 7
 
