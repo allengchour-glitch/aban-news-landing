@@ -1,7 +1,8 @@
-import { SpaceView } from "./space-view.mjs?v=7fa29d836ef4";
-import { fleet } from "./fleet.mjs?v=f3c3dd3f92d1";
-import { FastFlightView } from "./fast-view.mjs?v=dc134e55ad67";
-import { FlightView as WebGLFlightView } from "./view.mjs?v=eb91e80742ef";
+import { AdaptiveScale } from "./timing.mjs?v=d93656917cec";
+import { SpaceView } from "./space-view.mjs?v=3b94d57b6767";
+import { fleet } from "./fleet.mjs?v=4adeebcf4442";
+import { FastFlightView } from "./fast-view.mjs?v=7dc8e5110fac";
+import { FlightView as WebGLFlightView } from "./view.mjs?v=c3c0f01c98f2";
 export class FlightView {
   constructor(container) {
     this.container = container;
@@ -18,6 +19,7 @@ export class FlightView {
     return this.active === this.fast ? this.fast.backend : null;
   }
   quality(mode) {
+    this.scale = new AdaptiveScale();
     this.mode = mode;
     this.warning = "";
     {
@@ -61,11 +63,21 @@ export class FlightView {
       r.domElement.hidden = false;
       if (!this.orbit) this.orbit = new SpaceView(r);
       this.orbit.overlay.hidden = false;
-      const cap = this.mode === "high" ? 1.4 : this.mode === "low" ? 0.65 : 1;
+      this.orbit.low = this.mode === "low";
+      if (this.mode === "auto") this.scale.sample(args[3]);
+      const cap =
+        this.mode === "high"
+          ? 2
+          : this.mode === "low"
+            ? 0.65
+            : this.scale.scale;
       const ratio = Math.min(
         cap,
         devicePixelRatio,
-        Math.sqrt(1380000 / (innerWidth * innerHeight)),
+        Math.sqrt(
+          (this.mode === "high" ? 3686400 : 1600000) /
+            (innerWidth * innerHeight),
+        ),
       );
       if (r.getPixelRatio() !== ratio) r.setPixelRatio(ratio);
       this.orbit.update(args[0], args[1], args[3], this.reduced);

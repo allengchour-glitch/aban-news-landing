@@ -99,6 +99,11 @@ export function initSpace(s) {
     fx: [],
     serial: 0,
   };
+  if (s.duel) {
+    s.space.foes = [];
+    s.space.cores = [];
+    lineup(s);
+  }
   return s;
 }
 export function validSpace(s) {
@@ -110,6 +115,17 @@ export function validSpace(s) {
     Array.isArray(l) && l.length <= max && l.every(fn);
   return (
     !!b &&
+    (!s.duel ||
+      (s.level === 0 &&
+        list(
+          s.duel.points,
+          2,
+          (n) => Number.isInteger(n) && n >= 0 && n <= 3,
+        ) &&
+        s.duel.points.length === 2 &&
+        Number.isFinite(s.duel.restart) &&
+        s.duel.restart >= 0 &&
+        s.duel.restart <= 2)) &&
     Number.isInteger(b.serial) &&
     b.serial >= 0 &&
     s.level >= 0 &&
@@ -120,6 +136,8 @@ export function validSpace(s) {
       2,
       (p) =>
         vec(p) &&
+        (!s.duel ||
+          (Number.isFinite(p.pulse) && p.pulse >= 0 && p.pulse <= 5)) &&
         axis(p.f) &&
         axis(p.up) &&
         Math.abs(dot(p.f, p.up)) < 0.02 &&
@@ -127,14 +145,14 @@ export function validSpace(s) {
         [p.steer, p.pitch, p.speed, p.roll].every(Number.isFinite),
     ) &&
     list(b.cores, 4, (x) => Number.isInteger(x) && x >= 0 && x <= 14) &&
-    b.cores.length === s.level + 2 &&
+    b.cores.length === (s.duel ? 0 : s.level + 2) &&
     list(
       b.foes,
       6,
       (p) =>
         vec(p) && axis(p.f) && Number.isInteger(p.hp) && p.hp >= 0 && p.hp <= 4,
     ) &&
-    b.foes.length === 4 + s.level &&
+    b.foes.length === (s.duel ? 0 : 4 + s.level) &&
     list(
       b.bolts,
       36,
@@ -142,7 +160,7 @@ export function validSpace(s) {
         vec(q) &&
         vec(q.v) &&
         Number.isFinite(q.life) &&
-        [0, 1, 2].includes(q.team),
+        (s.duel ? [0, 1] : [0, 1, 2]).includes(q.team),
     ) &&
     list(
       b.fx,
@@ -208,13 +226,22 @@ export function fly(p, input, dt) {
 function bounce(p, n, depth) {
   place(p, plus(p, n, depth + 0.05));
   const impact = dot(p.f, n);
+  const normal = dot(p.vel, n);
+  const tangent = plus(p.vel, n, -normal);
   if (impact < 0) orient(p, plus(p.f, n, -2 * impact));
-  p.vel = plus(V(), p.f, 10);
-  p.speed = 10;
+  p.vel = plus(plus(V(), tangent, 0.92), n, Math.max(2, -normal * 0.54));
+  p.speed = clamp(len(p.vel), 5, 91);
 }
 export function target(s, p) {
   const a = s.space,
     items = [];
+  if (s.duel) {
+    const q = s.players[1 - s.players.indexOf(p)],
+      offset = diff(q, p);
+    if (p.hp && q.hp && len(offset) < 160 && dot(unit(offset), p.f) > 0.989)
+      return { pos: q };
+    return;
+  }
   field(s.level).cores.forEach((c, i) => {
     if (a.cores[i]) items.push({ pos: c, index: i, core: true });
   });
@@ -267,11 +294,17 @@ function destroy(s, i) {
   reward(s, 250, "JÄGER");
   emit(s, f, "kill");
 }
-function shoot(s, p, dir, team) {
+function shoot(s, p, dir, team, pulse = false) {
   const a = s.space;
   if (a.bolts.length >= 36) return;
-  const v = plus(V(), dir, team === 2 ? 65 : 168);
-  a.bolts.push({ ...plus(p, dir, 2), v, team, life: team === 2 ? 2.3 : 1.1 });
+  const v = plus(V(), dir, team === 2 ? 65 : pulse ? 236 : 168);
+  a.bolts.push({
+    ...plus(p, dir, 2),
+    v,
+    team,
+    ...(pulse ? { pulse: true } : {}),
+    life: team === 2 ? 2.3 : 1.1,
+  });
   if (team !== 2) s.shotSerial++;
 }
 function enemies(s, dt) {
@@ -324,6 +357,10 @@ function enemies(s, dt) {
 export function stepSpace(s, inputs, dt, api) {
   const a = s.space,
     world = field(s.level);
+  if (s.duel) {
+    a.fx = a.fx.filter((e) => s.t - e.t < 1.35);
+    return duelStep(s, inputs, dt, api);
+  }
   s.t = Math.min(api.duration(s), s.t + dt);
   s.overdrive = Math.max(0, s.overdrive - dt);
   a.fx = a.fx.filter((e) => s.t - e.t < 1.35);
@@ -460,4 +497,143 @@ export function stepSpace(s, inputs, dt, api) {
     s.phase = s.level === 2 ? "victory" : "result";
     s.medal = a.cores.every((x) => !x) ? 3 : a.cores.some((x) => !x) ? 2 : 1;
   }
+}
+// Gleiche Schiffe, gleiche Startdistanz. Nur der Host wertet die Runde aus.
+function lineup(s) {
+  const a = s.space;
+  a.bolts = [];
+  a.fx = [];
+  s.players.forEach((p, i) => {
+    const sign = i ? 1 : -1;
+    Object.assign(p, V(sign * 7, 0, -72 - sign * 66), {
+      f: V(0, 0, sign),
+      up: V(0, 1, 0),
+      vel: V(0, 0, sign * 22),
+      speed: 22,
+      pulse: 0,
+      steer: 0,
+      pitch: 0,
+      roll: 0,
+      inv: 1.1,
+      shotCooldown: 0.75,
+      hp: 3,
+      dash: 0,
+      cooldown: 0,
+      down: 0,
+    });
+  });
+}
+function duelStep(s, inputs, dt, api) {
+  const a = s.space,
+    d = s.duel;
+  if (d.restart > 0) {
+    s.t = Math.min(api.duration(s), s.t + dt);
+    if (s.t >= api.duration(s)) {
+      s.phase = "result";
+      return;
+    }
+    d.restart = Math.max(0, d.restart - dt);
+    if (!d.restart) lineup(s);
+    return;
+  }
+  s.t = Math.min(api.duration(s), s.t + dt);
+  function strike(i, bolt) {
+    const p = s.players[i];
+    if (!api.hit(s, i)) return;
+    if (bolt?.pulse) {
+      if (p.hp) {
+        p.inv = 0;
+        api.hit(s, i);
+      }
+      p.vel = plus(p.vel, unit(bolt.v), 24);
+    }
+    p.inv = 0.58;
+    emit(s, p, p.hp ? "impact" : "kill");
+    s.notice = "P" + (i + 1) + " · SCHILD " + p.hp + "/3";
+    s.feedbackSerial++;
+  }
+  for (const [i, p] of s.players.entries()) {
+    const q = s.players[1 - i];
+    for (const k of ["dash", "inv", "cooldown", "shotCooldown", "pulse"])
+      p[k] = Math.max(0, p[k] - dt);
+    let controls = inputs[i] || {};
+    if (controls.wingman || controls.rescue) {
+      const ahead = obstruction(plus(p, p.f, 13), 0);
+      const aim = ahead ? ahead.n : unit(diff(q, p));
+      const x = dot(aim, right(p)),
+        y = dot(aim, p.up);
+      controls = {
+        axis: dot(aim, p.f) < 0 ? (x < 0 ? -1 : 1) : clamp(x * 2, -1, 1),
+        vertical: clamp(y * 2, -1, 1),
+        brake: len(diff(q, p)) < 25,
+      };
+    }
+    fly(p, controls, dt);
+    const wall = obstruction(p, 0);
+    if (wall) {
+      if (-dot(p.vel, wall.n) > 17) strike(i);
+      bounce(p, wall.n, wall.depth);
+    }
+    const back = diff(V(0, 0, -72), p);
+    if (len(back) > 220) bounce(p, unit(back), len(back) - 220);
+  }
+  const [one, two] = s.players,
+    sep = diff(one, two),
+    dist = len(sep);
+  if (dist < 4) {
+    const n = dist ? unit(sep) : V(1, 0, 0);
+    const impulse = Math.max(0, -dot(diff(one.vel, two.vel), n)) * 0.86;
+    for (const [i, p] of s.players.entries()) {
+      const dir = i ? -1 : 1;
+      place(p, plus(p, n, dir * (4 - dist) * 0.5));
+      p.vel = plus(p.vel, n, dir * impulse);
+      if (impulse > 24) strike(i);
+    }
+  }
+  for (const [i, p] of s.players.entries()) {
+    const pulse = inputs[i]?.fire && !p.pulse;
+    if (!p.hp || (p.shotCooldown && !pulse)) continue;
+    const lock = target(s, p);
+    if (lock || pulse) {
+      const rel = diff(s.players[1 - i], p);
+      const lead = plus(
+        rel,
+        s.players[1 - i].vel,
+        len(rel) / (pulse ? 236 : 168),
+      );
+      shoot(s, p, lock ? unit(lead) : p.f, i, pulse);
+      if (pulse) {
+        p.pulse = 5;
+        p.vel = plus(p.vel, p.f, -6);
+      }
+      p.shotCooldown = pulse ? 0.46 : 0.26;
+    }
+  }
+  a.bolts = a.bolts.filter((b) => {
+    if ((b.life -= dt) <= 0) return false;
+    const delta = plus(V(), b.v, dt),
+      i = 1 - b.team;
+    if (
+      obstruction(plus(b, delta, 0.5), 0, 0) ||
+      obstruction(plus(b, delta), 0, 0)
+    ) {
+      emit(s, b, "spark");
+      return false;
+    }
+    if (sweep(b, delta, s.players[i], b.pulse ? 2.8 : 2.2)) {
+      strike(i, b);
+      return false;
+    }
+    place(b, plus(b, delta));
+    return true;
+  });
+  if (!one.hp || !two.hp) {
+    if (one.hp || two.hp) d.points[one.hp ? 0 : 1]++;
+    d.restart = 2;
+    a.bolts = [];
+    s.notice =
+      one.hp || two.hp ? "PUNKT · P" + (one.hp ? 1 : 2) : "DOPPELTREFFER";
+    s.feedbackSerial++;
+  }
+  if (Math.max(...d.points) >= 3 || s.t >= api.duration(s)) s.phase = "result";
 }

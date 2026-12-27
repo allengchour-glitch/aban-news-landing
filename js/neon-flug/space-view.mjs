@@ -1,5 +1,12 @@
-import { field, target, diff, len, right, obstruction } from "./space.mjs?v=34595cdd9764";
-import { ship, glowTexture, compact } from "./view.mjs?v=eb91e80742ef";
+import {
+  field,
+  target,
+  diff,
+  len,
+  right,
+  obstruction,
+} from "./space.mjs?v=3f9388df0744";
+import { ship, glowTexture, compact } from "./view.mjs?v=c3c0f01c98f2";
 const T = window.THREE;
 const v = (p) => new T.Vector3(p.x, p.y, p.z);
 const tau = 2 * Math.PI;
@@ -182,7 +189,14 @@ function carrier(world, tex) {
     }
   });
   panels.repeat.set(3, 1);
-  const skin = new T.MeshLambertMaterial({ map: panels }),
+  panels.anisotropy = 4;
+  const skin = new T.MeshPhongMaterial({
+      map: panels,
+      bumpMap: panels,
+      bumpScale: 0.22,
+      specular: 0x536784,
+      shininess: 18,
+    }),
     iron = mat(0x101927),
     edge = mat(0x354052),
     orange = mat(0xb94b21),
@@ -268,12 +282,31 @@ function carrier(world, tex) {
         );
         mesh(
           group,
-          new T.CircleGeometry(r * 0.62, 14),
+          new T.CircleGeometry(r * 0.62, 32),
           side > 0 ? blue : iron,
           px,
           y,
           face + side * 1.18,
         ).rotation.y = side > 0 ? 0 : Math.PI;
+        if (side > 0) {
+          for (let k = 0; k < 12; k++) {
+            const t = (k * tau) / 12;
+            box(
+              group,
+              iron,
+              px + Math.cos(t) * r * 0.73,
+              y + Math.sin(t) * r * 0.73,
+              face + 1.24,
+              r * 0.28,
+              r * 0.09,
+              0.32,
+            ).rotation.z = t;
+          }
+          if (h > 20 && w > 30) {
+            const plume = glow(group, tex, 0x42beff, r * 5, px, y, face + 2);
+            plume.material.opacity = 0.7;
+          }
+        }
       }
       for (let i = 0; i < 12; i++) {
         const h1 = rnd() * 2 + 0.5;
@@ -331,16 +364,39 @@ export class SpaceView {
     this.foes = objectPool(6, fighter);
     this.hull = carrier(field(0), tex);
     root.add(this.hull, ...this.ships, ...this.foes);
-    const stone = mat(0x584d50),
+    const grain = surface(512, (g, n) => {
+      const r = random(947);
+      g.fillStyle = "#554940";
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 27000; i++) {
+        const size = 1 + 28 * r() ** 7,
+          x = r() * n,
+          y = r() * n;
+        g.fillStyle = i % 3 ? "#100d1838" : "#e8d1ba47";
+        g.fillRect(x, y, size, 0.6 * size);
+      }
+    });
+    grain.repeat.set(4, 2);
+    const stone = new T.MeshPhongMaterial({
+        map: grain,
+        bumpMap: grain,
+        bumpScale: 0.16,
+        shininess: 5,
+        specular: 0x282329,
+      }),
       rnd = random(73);
     this.rocks = objectPool(4, () => {
-      const geo = new T.IcosahedronGeometry(1, 1),
+      const geo = new T.IcosahedronGeometry(1, 4),
         a = geo.attributes.position;
       for (let j = 0; j < a.count; j++) {
         const x = a.getX(j),
           y = a.getY(j),
           z = a.getZ(j),
-          r = 1 + 0.14 * Math.sin(x * 14 + z * 9 + y * 7);
+          r =
+            1 +
+            0.12 * Math.sin(x * 5 + z * 3 + y * 4) +
+            0.055 * Math.sin(x * 17 - y * 11 + z * 9) +
+            0.029 * Math.sin(z * 39 - y * 47);
         a.setXYZ(j, x * r, y * r, z * r);
       }
       geo.computeVertexNormals();
@@ -391,6 +447,7 @@ export class SpaceView {
     );
     this.spray.frustumCulled = false;
     root.add(this.spray);
+    this.pulse = hot(0xff72fa);
     this.plasma = plasma;
     this.overlay = document.createElement("canvas");
     this.overlay.className = "orbitHUD";
@@ -415,6 +472,59 @@ export class SpaceView {
     );
     lines.frustumCulled = false;
     root.add(lines);
+    this.flash = new T.PointLight(0xff7724, 0, 52, 1.6);
+    this.drive = new T.PointLight(0x68ddff, 1, 15, 2);
+    root.add(this.flash, this.drive);
+    this.waves = objectPool(8, () =>
+      mesh(
+        root,
+        new T.RingGeometry(0.91, 1, 64),
+        new T.MeshBasicMaterial({
+          transparent: true,
+          depthWrite: false,
+          blending: T.AdditiveBlending,
+          side: T.DoubleSide,
+        }),
+      ),
+    );
+    this.trails = objectPool(4, (i) => {
+      const g = new T.BufferGeometry(),
+        col = [];
+      for (let j = 0; j < 25; j++) {
+        const k = (1 - j / 24) ** 2;
+        for (let side = 0; side < 2; side++)
+          col.push(
+            k * (i < 2 ? 0.22 : 1),
+            k * (i < 2 ? 0.91 : 0.39),
+            k * (i < 2 ? 1 : 0.08),
+          );
+        if (j < 24) {
+          const a = 2 * j;
+          g.userData.faces ??= [];
+          g.userData.faces.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
+        }
+      }
+      g.setIndex(g.userData.faces);
+      g.setAttribute("color", new T.Float32BufferAttribute(col, 3));
+      g.setAttribute(
+        "position",
+        new T.BufferAttribute(new Float32Array(150), 3),
+      );
+      const o = mesh(
+        root,
+        g,
+        new T.MeshBasicMaterial({
+          vertexColors: true,
+          transparent: true,
+          side: T.DoubleSide,
+          depthWrite: false,
+          blending: T.AdditiveBlending,
+        }),
+      );
+      o.frustumCulled = false;
+      o.history = [];
+      return o;
+    });
   }
   update(s, me, dt, reduced) {
     const a = s.space,
@@ -441,9 +551,77 @@ export class SpaceView {
         m.instanceMatrix.needsUpdate = true;
       });
     }
+    const clock = s.t;
+    this.drive.position.copy(p).addScaledVector(p.f, -3);
+    this.drive.color.setHex(me ? 0xff7632 : 0x31adff);
+    this.drive.intensity = this.low ? 0 : p.dash ? 1.15 : 0.21;
+    this.flash.intensity = 0;
+    this.waves.forEach((o, i) => {
+      const e = a.fx[a.fx.length - 1 - i];
+      o.visible = false;
+      if (!e || e.kind === "spark" || reduced) return;
+      const age = clock - e.t,
+        big = e.kind === "core",
+        u = age / (big ? 1.16 : 0.57);
+      if (u < 0 || u > 1) return;
+      o.visible = true;
+      o.position.copy(e);
+      o.quaternion.copy(cam.quaternion);
+      o.rotateX(1.19);
+      o.rotateY(0.22);
+      const r = (big ? 48 : e.kind === "kill" ? 16 : 6) * Math.sqrt(u);
+      o.scale.setScalar(r);
+      o.material.opacity = (1 - u) ** 2 * 0.88;
+      o.material.color.setHex(
+        e.kind === "gate"
+          ? 0x52ffff
+          : e.kind === "impact"
+            ? 0x63aaff
+            : 0xffb956,
+      );
+      if (!this.low && this.flash.intensity === 0) {
+        this.flash.position.copy(e);
+        this.flash.color.copy(o.material.color);
+        this.flash.intensity = (1 - u) ** 4 * (big ? 12 : 6);
+      }
+    });
+    this.trails.forEach((o, i) => {
+      const ship = s.players[i >> 1],
+        side = right(ship),
+        h = o.history;
+      const pos = v(ship)
+        .addScaledVector(side, i % 2 ? 0.63 : -0.63)
+        .addScaledVector(ship.up, -0.1)
+        .addScaledVector(ship.f, -1.5);
+      if (
+        this.run !== s.runId ||
+        h[0]?.pos.distanceTo(pos) > 16 ||
+        !ship.hp ||
+        reduced
+      )
+        h.length = 0;
+      if (!h.length || s.t > h[0].t + 0.011) h.unshift({ pos, t: s.t, side });
+      if (h.length > 25) h.pop();
+      const attr = o.geometry.attributes.position;
+      let j = 0;
+      for (const sample of h) {
+        const age = s.t - sample.t;
+        if (age > (ship.dash ? 0.45 : 0.23)) break;
+        const w = (ship.dash ? 0.145 : 0.073) * (1 - j / 25);
+        const a = sample.pos,
+          u = sample.side;
+        attr.setXYZ(2 * j, a.x - u.x * w, a.y - u.y * w, a.z - u.z * w);
+        attr.setXYZ(2 * j + 1, a.x + u.x * w, a.y + u.y * w, a.z + u.z * w);
+        j++;
+      }
+      attr.needsUpdate = true;
+      o.geometry.setDrawRange(0, Math.max(0, j - 1) * 6);
+      o.visible = !reduced && ship.hp > 0 && j > 1;
+    });
     const boost = p.dash > 0 || s.overdrive > 0;
     for (const [i, o] of this.ships.entries()) {
       const q = s.players[i];
+      o.visible = q.hp > 0 || !s.duel;
       o.position.copy(q);
       o.up.copy(q.up);
       o.lookAt(v(q).sub(q.f));
@@ -454,7 +632,7 @@ export class SpaceView {
         if (part.name === "flame")
           part.scale.y = q.dash ? 3 : 0.9 + q.speed / 65;
         if (part.name === "engineGlow")
-          part.scale.setScalar(q.dash ? 4.8 : 2.2);
+          part.scale.setScalar(q.dash ? 3.5 : 1.6);
         if (part.name === "engineGlow" || part.name === "flame")
           part.visible = q.hp > 0;
       }
@@ -475,14 +653,17 @@ export class SpaceView {
         o.rotation.set(s.t * 0.41, s.t * 1.7, i);
       }
     });
-    this.gates.forEach((o, i) => (o.visible = !s.collected.includes(i)));
+    this.gates.forEach(
+      (o, i) => (o.visible = !s.duel && !s.collected.includes(i)),
+    );
     this.bolts.forEach((o, i) => {
       const b = a.bolts[i];
       o.visible = !!b;
       if (!b) return;
       o.position.copy(b);
       o.lookAt(v(b).add(b.v));
-      o.material = this.plasma[b.team];
+      o.material = b.pulse ? this.pulse : this.plasma[b.team];
+      o.scale.x = o.scale.y = b.pulse ? 4 : 1;
       o.scale.z = b.team === 2 ? 0.68 : 1;
     });
     let count = 0;
@@ -490,7 +671,7 @@ export class SpaceView {
       const f = a.fx[i];
       o.visible = !!f;
       if (!f) return;
-      const u = Math.max(0, s.t - f.t) / (f.kind === "core" ? 1.3 : 0.69);
+      const u = Math.max(0, clock - f.t) / (f.kind === "core" ? 1.3 : 0.69);
       const r = f.kind === "core" ? 42 : f.kind === "kill" ? 14 : 5;
       o.position.copy(f);
       o.scale.setScalar(r * (0.42 + u) * 1.7);
@@ -535,10 +716,22 @@ export class SpaceView {
     cam.updateProjectionMatrix();
     cam.lookAt(v(p).addScaledVector(forward, 45));
     cam.rotateZ(reduced ? 0 : -p.steer * 0.16);
+    if (!reduced) {
+      const impact = a.fx.find(
+        (e) =>
+          e.kind === "impact" && clock - e.t < 0.32 && len(diff(e, p)) < 14,
+      );
+      if (impact)
+        cam.rotateX(
+          0.021 *
+            Math.sin((clock - impact.t) * 55) *
+            (1 - (clock - impact.t) / 0.32),
+        );
+    }
     this.renderer.render(this.scene, cam);
-    this.hud(s, me, w, h);
+    this.hud(s, me, w, h, reduced);
   }
-  hud(s, me, w, h) {
+  hud(s, me, w, h, reduced) {
     const c = this.ctx,
       p = s.players[me],
       a = s.space;
@@ -547,6 +740,26 @@ export class SpaceView {
       this.overlay.height = h;
     }
     c.clearRect(0, 0, w, h);
+    const hit = a.fx.find(
+      (e) => e.kind === "impact" && s.t - e.t < 0.45 && len(diff(e, p)) < 20,
+    );
+    if (hit && !reduced) {
+      const shade = c.createRadialGradient(
+        w / 2,
+        h / 2,
+        h * 0.15,
+        w / 2,
+        h / 2,
+        Math.hypot(w, h) * 0.5,
+      );
+      shade.addColorStop(0, "#ff421300");
+      shade.addColorStop(1, "#ff4213cc");
+      c.save();
+      c.globalAlpha = Math.max(0, 1 - (s.t - hit.t) / 0.45);
+      c.fillStyle = shade;
+      c.fillRect(0, 0, w, h);
+      c.restore();
+    }
     const cam = this.camera;
     const lock = target(s, p);
     const aim = v(p).addScaledVector(p.f, 45).project(cam);
@@ -624,8 +837,8 @@ export class SpaceView {
     const mate = s.players[1 - me];
     marker(
       mate,
-      mate.hp ? "P" + (2 - me) : "SOS",
-      mate.hp ? "#81fff6" : "#ff9a6e",
+      s.duel ? "P" + (2 - me) : mate.hp ? "P" + (2 - me) : "SOS",
+      s.duel ? (lock ? "#ffda74" : "#ff6750") : mate.hp ? "#81fff6" : "#ff9a6e",
       true,
     );
     let nearest = Infinity,

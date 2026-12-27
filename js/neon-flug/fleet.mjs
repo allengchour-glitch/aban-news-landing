@@ -1,5 +1,5 @@
 // The orbital sky is static. Hull plates, interceptors and fire have independent trajectories.
-import { duration } from "./core.mjs?v=75382582c8fc";
+import { duration } from "./core.mjs?v=804ee8b3473c";
 const panorama = new Image();
 panorama.src = "/assets/neon-flug/perihelion-v1.webp";
 export const sectors = ["Sonnenwache", "Eisenhafen", "Kernbruch"];

@@ -1,4 +1,4 @@
-import { initSpace, stepSpace, validSpace } from "./space.mjs?v=34595cdd9764";
+import { initSpace, stepSpace, validSpace } from "./space.mjs?v=3f9388df0744";
 import { ROLES, MODULES, loadout } from "./profile.mjs?v=363645c9b892";
 // Autoritative, zeitbasierte Koop-Simulation. Darstellung und Netzwerk bleiben getrennt.
 export const VERSION = 4;
@@ -81,12 +81,20 @@ const pilot = (i, setup) => ({
   rescue: 0,
 });
 export function createState(level = 0, setups = [], options = {}) {
+  const duel = options.mode === "duel";
+  if (duel) {
+    level = 0;
+    setups = [null, null];
+  }
   const s = {
+    ...(duel ? { duel: { points: [0, 0], restart: 0 } } : {}),
     version: VERSION,
     runId: options.runId || globalThis.crypto.randomUUID(),
-    mode: ["orbit", "shoot", "assault"].includes(options.mode)
-      ? options.mode
-      : "classic",
+    mode: duel
+      ? "orbit"
+      : ["orbit", "shoot", "assault"].includes(options.mode)
+        ? options.mode
+        : "classic",
     training: options.training === true,
     collected: [],
     destroyed: [],
@@ -120,13 +128,20 @@ export function start(s) {
 }
 export function dash(s, i) {
   const p = s.players[i];
-  if (s.phase !== "playing" || p.hp <= 0 || p.cooldown > 0) return false;
+  if (
+    s.phase !== "playing" ||
+    p.hp <= 0 ||
+    p.cooldown > 0 ||
+    s.duel?.restart > 0
+  )
+    return false;
   const role = ROLES[p.role];
   p.dash = role.dash;
   p.inv = Math.max(p.inv, role.dash);
   p.cooldown =
     role.cooldown - (p.mod === "coil" ? 1.2 : p.mod === "capacitor" ? 0.7 : 0);
   p.lastDash = s.t;
+  if (s.duel) return true;
   const partner = s.players[1 - i];
   if (partner.hp > 0 && s.t - partner.lastDash <= 0.35) {
     s.syncs++;
@@ -538,6 +553,7 @@ export function validSnapshot(s) {
     s.runId.length > 0 &&
     s.runId.length <= 100 &&
     ["classic", "shoot", "assault", "orbit"].includes(s.mode) &&
+    (!s.duel || s.mode === "orbit") &&
     (s.mode !== "orbit" || validSpace(s)) &&
     typeof s.training === "boolean" &&
     ["events", "collected", "destroyed"].every(

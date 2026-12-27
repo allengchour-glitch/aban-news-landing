@@ -1824,3 +1824,11 @@ a.secondary {text-decoration:none}
 .freeOrbit #hud .orbitButton:active{background:#256f90}
 @media(min-width:1390px) and (pointer:fine){.freeOrbit .freeKeys{display:block!important;font-size:10px;color:#c8dbe7}}
 @media(max-width:650px){.freeOrbit #hud .power{bottom:calc(var(--base) + 73px)}.freeOrbit #hud .flight-actions button{width:clamp(46px,14vw,59px);height:clamp(46px,14vw,59px)}}
+#duelBtn {width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#ffcfad;border:1px solid #ffab7666;background:linear-gradient(105deg,#3c2132dc,#301935ba 55%,#101830);padding:13px 17px;margin-top:10px;border-radius:12px;letter-spacing:.11em;font-size:12px}
+#duelBtn span{font-size:10px;color:#ffe3cd}
+#duelBtn:hover{border-color:#ffd6b0;background:#4e272e}
+.inDuel .result-stats,.inDuel .flightManual,.inDuel .freeKeys,body.inDuel.freeOrbit .flightManual,body.inDuel.freeOrbit .freeKeys{display:none!important}
+.inDuel #rescueBtn{color:#ffcc97;border-color:#ff924f}
+.inDuel #medal{letter-spacing:.12em;color:#ffd8b1}
+.inDuel .brief-grid{display:none!important}
+@media(max-width:420px){body.inDuel #hud .flight-actions {gap:5px}body.inDuel.freeOrbit #hud .flight-actions button {width:clamp(42px,15vw,55px);height:clamp(42px,15vw,55px);font-size:9px}}

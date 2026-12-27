@@ -1,4 +1,4 @@
-import { clamp, movePilot } from "./core.mjs?v=75382582c8fc";
+import { clamp, movePilot } from "./core.mjs?v=804ee8b3473c";
 
 // Begrenzte Nachholung statt Zeitverlust bei Frames unter 20 FPS.
 export function frameTime(elapsed) {
