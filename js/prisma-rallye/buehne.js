@@ -8,7 +8,7 @@
     opt = opt || {}; var B = { zeit: 0, wackel: 0, wechsel: 0 }, handy = !!opt.handy, soft = false;
     var ren = new T.WebGLRenderer({ canvas: canvas, antialias: !handy, powerPreference: "high-performance", alpha: false, stencil: false }); ren.setClearColor("#120a24", 1);
     try { var gl = ren.getContext(), inf = gl.getExtension("WEBGL_debug_renderer_info"); soft = !!(inf && /swiftshader|llvmpipe|software/i.test(gl.getParameter(inf.UNMASKED_RENDERER_WEBGL))); } catch (e) {}
-    var W = root.RallyeWerk(T), U = W.U, D = root.JumpDinge(T, W), G = root.JumpGlanz(T, ren), kam = new T.PerspectiveCamera(66, 1.78, 0.35, 1400), scene, A, E, St, karts = [], BW = 1280, BH = 720, o = [], o2 = [], ziel = new T.Vector3(), ort = new T.Vector3(), v3 = new T.Vector3();
+    var W = root.RallyeWerk(T, { echt: !!opt.echt }); W.ren = ren; var U = W.U, D = root.JumpDinge(T, W), G = W.glanz ? W.glanz() : root.JumpGlanz(T, ren), kam = new T.PerspectiveCamera(66, 1.78, 0.35, 1400), scene, A, E, St, karts = [], BW = 1280, BH = 720, o = [], o2 = [], ziel = new T.Vector3(), ort = new T.Vector3(), v3 = new T.Vector3();
     var stufe = opt.stufe !== undefined ? opt.stufe : soft ? 0 : handy ? 1 : 2, PR = M.min(root.devicePixelRatio || 1, handy ? 1.6 : 2), klein = handy || soft || stufe < 1; if (soft) PR = M.min(PR, 1);
     B.ren = ren; B.W = W; B.D = D; B.G = G; B.kam = kam; B.T = T; B.soft = soft; B.karts = karts; B.klein = klein;
     B.groesse = function (w, h) { BW = w || BW; BH = h || BH; ren.setPixelRatio(PR); ren.setSize(BW, BH, false); kam.aspect = BW / BH; if (B.vx || B.vy) kam.setViewOffset(BW, BH, B.vx * BW, B.vy * BH, BW, BH); kam.updateProjectionMatrix(); G.groesse(M.round(BW * PR), M.round(BH * PR), stufe); if (E) { E.px.value = BH * PR * 0.9; E.linien.material.uniforms.asp.value = BW / BH; } if (A) A.luft.material.uniforms.px.value = BH * PR; };
@@ -24,7 +24,7 @@
       St = B.St = strecke; A = B.A = root.RallyeWelt(T, W, D, scene, strecke, { klein: klein }); E = B.E = root.RallyeEffekte(T, W, scene, { klein: klein }); G.u.kraft.value = A.F.kraft; G.u.ecke.value = 0.6; B.ich = ich === undefined ? 0 : ich;
       liste.forEach(function (l, i) { var K = root.RallyeKart(T, W, scene, { kart: l.kart, lack: l.lack, fahrer: l.fahrer, anzug: l.anzug, nr: i, fern: i !== B.ich && klein }); if (l.chef) chefschmuck(K, l.chef); karts.push({ gr: l.chef ? 1.34 : 1, chef: l.chef, K: K, spur: E.spur(46, 0.92, false), licht: E.spur(20, 0.75, true), s: 0, q: 0, h: 0, y: 0, hebe: 0, roll: 0, x: 0, z: 0, an: 0 }); });
       marke = null; if (karts[B.ich]) { marke = new T.Mesh(new T.OctahedronGeometry(0.34, 0), W.licht("#ffd84a", "float f=pow(1.-abs(dot(normalize(vN),normalize(cameraPosition-vP))),1.2);c.a=.55+f*.45;", {})); marke.material.depthTest = false; marke.renderOrder = 95; marke.frustumCulled = false; marke.scale.set(1, 1.7, 1); scene.add(marke); }
-      B.geist = gd ? geist(gd) : null; kopf = null; geschosse.forEach(function (m) { m.visible = false; }); geschosse = []; fallen = {}; B.groesse(); return A;
+      B.geist = gd ? geist(gd) : null; kopf = null; geschosse.forEach(function (m) { m.visible = false; }); geschosse = []; fallen = {}; B.groesse(); if (W.fertig) W.fertig(ren, scene, A.himmel); return A;
     };
 
     /* Geist der Bestzeit: dasselbe Kart, nur aus Licht */
@@ -84,7 +84,7 @@
         kh = erste ? hz : kh + winkel(hz - kh) * f(k.drift ? 5.2 : 7.5); var di = (hoch ? 7.2 : 5.9) + (k.turbo > 0 ? 1.0 : 0) + k.v * 0.018, ho = hoch ? 3.6 : 2.75; seit = erste ? di : seit + (di - seit) * f(4); if (K.zurueck) { kam.position.set(a.x + S(a.h) * 6, a.y + 2.4, a.z - C(a.h) * 6); blick.set(a.x - S(a.h) * 6, a.y + 1, a.z + C(a.h) * 6); }
         else { ky = erste ? a.y : ky + (a.y - ky) * f(k.luft ? 5 : 11); ort.set(a.x - S(kh) * seit, ky + ho - (k.luft ? 0.25 : 0), a.z + C(kh) * seit); kam.position.copy(ort); blick.set(a.x + S(kh) * 7, ky + 1.15 + (a.y - ky) * 0.5, a.z - C(kh) * 7); }
         if (B.wackel > 0) { var q = B.wackel * (opt.ruhig ? 0 : 1); kam.position.x += (M.random() - 0.5) * q; kam.position.y += (M.random() - 0.5) * q * 0.7; B.wackel = M.max(0, B.wackel - dt * 1.6); }
-        kam.up.set(S(-(k.drift || 0) * 0.035 - a.K.steuer * 0.02) * C(kh), 1, S(-(k.drift || 0) * 0.035 - a.K.steuer * 0.02) * S(kh)); kam.lookAt(blick); var zf = (hoch ? 78 : 64) + klemm(k.v - 30, 0, 14) * 0.4 + (k.turbo > 0 ? 14 : 0); if (opt.ruhig) zf = 68; fov = erste ? zf : fov + (zf - fov) * f(k.turbo > 0 ? 7 : 3); kam.fov = fov; kam.updateProjectionMatrix(); var lk = E.linien.material.uniforms.k; lk.value += ((opt.ruhig ? 0 : k.turbo > 0 ? 1 : k.wind > 0.5 ? 0.35 : k.v > 35 ? 0.3 : 0) - lk.value) * f(6); erste = false;
+        kam.up.set(S(-(k.drift || 0) * 0.035 - a.K.steuer * 0.02) * C(kh), 1, S(-(k.drift || 0) * 0.035 - a.K.steuer * 0.02) * S(kh)); kam.lookAt(blick); var zf = (hoch ? 78 : 64) + klemm(k.v - 30, 0, 14) * 0.4 + (k.turbo > 0 ? 14 : 0); if (opt.ruhig) zf = 68; fov = erste ? zf : fov + (zf - fov) * f(k.turbo > 0 ? 7 : 3); kam.fov = fov; kam.updateProjectionMatrix(); var lk = E.linien.material.uniforms.k; lk.value += ((opt.ruhig ? 0 : k.turbo > 0 ? 1 : k.wind > 0.5 ? 0.35 : k.v > 35 ? 0.3 : 0) * (opt.echt ? 0.3 : 1) - lk.value) * f(6); erste = false;
       }
       if (wechsel > 0) { wechsel -= dt; var wq = klemm(wechsel / 0.55, 0, 1); wq = wq * wq * (3 - 2 * wq); tmpPos.copy(kam.position); kam.position.lerpVectors(tmpPos, altPos, wq); }
       kam.updateMatrixWorld(true); G.u.riss.value = M.max(0, G.u.riss.value - dt * 2.4);
@@ -126,7 +126,7 @@
       z.karts.forEach(function (k, i) { if (karts[i]) setze(dt, k, karts[i], alpha === undefined ? 1 : alpha, z); }); if (marke) { var mk = karts[B.ich] || karts[0]; if (mk) { marke.visible = !!mk.sicht; marke.position.set(mk.x, mk.y + 3.15 + M.sin(B.zeit * 3.2) * 0.16, mk.z); marke.rotation.y = B.zeit * 2.4; } } var e = karts[B.ich] || karts[0]; if (e) U.held.value[0].set(e.x, e.y + 0.5, e.z);
       kamera(dt, z); A.tick(dt, B.zeit, z, kam.position); flug(z); E.tick(dt);
     };
-    B.male = function () { G.male(scene, kam); };
+    B.male = function () { if (W.vor) { var a = karts[B.ich] || karts[0]; W.vor(ren, scene, kam, a && v3.set(a.x, a.o || 0, a.z), stufe, M.round(BW * PR), M.round(BH * PR)); } G.male(scene, kam); };
     B.punkt = function (i, hoch) { var a = karts[i]; v3.set(a.x, a.y + (hoch || 2.6), a.z).project(kam); return { x: (v3.x + 1) / 2 * BW, y: (1 - v3.y) / 2 * BH, da: v3.z < 1 && M.abs(v3.x) < 1.1 && M.abs(v3.y) < 1.1, fern: kam.position.distanceTo(karts[i].K.g.position) }; };
     return B;
   };

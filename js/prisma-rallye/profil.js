@@ -22,7 +22,7 @@
   Z.lies = lies; Z.neu = neu;
   function bits(n) { return (n & 1) + (n >> 1 & 1) + (n >> 2 & 1); } Z.bits = bits;
   Z.Profil = function (sp) {
-    var P = { G: { profile: [], aktiv: "", einst: null } }, EIN = { musik: 0.8, effekte: 0.9, stimmen: 0.8, stufe: -1, hilfe: 1, links: false, beben: true, ruhig: false };
+    var P = { G: { profile: [], aktiv: "", einst: null } }, EIN = { musik: 0.8, effekte: 0.9, stimmen: 0.8, stufe: -1, hilfe: 1, links: false, beben: true, ruhig: false, echt: true };
     P.lade = function () { var x; try { x = JSON.parse(sp.getItem(KEY) || "{}"); } catch (e) { x = {}; } x = obj(x); P.G.profile = (Array.isArray(x.profile) ? x.profile : []).slice(0, MAX).map(lies); P.G.aktiv = text(x.aktiv, 20, ""); if (!P.aktiv() && P.G.profile[0]) P.G.aktiv = P.G.profile[0].id; var e = obj(x.einst); P.G.einst = {}; Object.keys(EIN).forEach(function (k) { P.G.einst[k] = typeof EIN[k] === "boolean" ? (e[k] === undefined ? EIN[k] : !!e[k]) : zahl(e[k], k === "stufe" ? -1 : 0, k === "stufe" || k === "hilfe" ? 2 : 1, EIN[k]); }); return P.G; };
     P.sichere = function () { P.G.prismen = P.G.profile.reduce(function (n, p) { return Math.max(n, P.prismen(p)); }, 0); try { sp.setItem(KEY, JSON.stringify(P.G)); return true; } catch (e) { return false; } };
     P.aktiv = function () { return P.G.profile.filter(function (p) { return p.id === P.G.aktiv; })[0] || null; };

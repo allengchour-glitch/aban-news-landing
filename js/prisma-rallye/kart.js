@@ -13,7 +13,7 @@
   if (root.JumpFigur && root.JumpFigur.H) ["winken", "zeigen", "lachen", "denken", "schreck", "hoch", "salut"].forEach(function (n) { root.JumpFigur.H["kart_" + n] = function (z) { var o = root.JumpFigur.H.fahren(z), p = root.JumpFigur.H[n](z); ["kn", "kr", "kd", "a1", "a2", "s1", "s2", "e1", "e2", "twist"].forEach(function (k) { o[k] = p[k]; }); o.tilt = -0.04; return o; }; });
 
   root.RallyeKart = function (T, W, scene, o) {
-    var K = { g: new T.Group(), innen: new T.Group(), art: o.kart || "funke" }, F = LACK[o.lack] || LACK.feuer, stoff = W.stoff({ rand: 0.6 }), kont = W.kontur(0.035, "#1a0d2e"), i;
+    var K = { g: new T.Group(), innen: new T.Group(), art: o.kart || "funke" }, F = LACK[o.lack] || LACK.feuer, stoff = W.stoff({ rand: 0.6, glanz: 0.92 }), kont = W.kontur(0.035, "#1a0d2e"), i;
     var KU = new T.SphereGeometry(1, 18, 13), TO = new T.TorusGeometry(1, 0.34, 10, 22), Z = new T.CylinderGeometry(1, 1, 1, 16);
     scene.add(K.g); K.g.add(K.innen);
     function teil(b, eltern) { var geo = b.fertig(), m = new T.Mesh(geo, stoff), k = new T.Mesh(geo, kont); m.add(k); (eltern || K.innen).add(m); return m; }
