@@ -5992,3 +5992,20 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Automation | Die beiden bestehenden Aufgaben um laufende Gegenprüfung, Übergabe und Abschlusskontrolle ergänzt. Text und Zeitpläne erneut abgerufen. | Aktiv. Postfach ab 20.25 Uhr stündlich, Shop 08/14/19 Uhr Zürich. Keine dritte Aufgabe. Ergebnisse der Helfer stehen aus. |
 
 [LUXESTYLE_R532_20261226_MANUELL]
+
+## 27.12.2026
+
+### 08.14 Uhr Zürich · R533 · Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Postfach und Kaufziel | V3, Muse 00.46 Uhr, Claude 00.22 Uhr und offene Übergaben verglichen. [Prüfmappe](https://docs.google.com/spreadsheets/d/1530jCrbzt0yMrno5aTKGHhK4gJSmPLme/edit) und [Ergänzung](https://docs.google.com/document/d/1fJH-3vMxaz-yIPb7qWfcbYWXMeThPuHWfF7eX3lpRTc/edit) angelegt und zurückgelesen. | Kaufziel und #1059 bei Claude. Aktueller Kauf und Versand unbekannt. Keine Kundenmails, Shop-, Social- oder Anzeigenänderungen. |
+| Eigene Entwürfe seit R532 | [120 FR-Texte](https://drive.google.com/open?id=116A9wDNJFGadCYG0LmxADT9_3-DQVPa7) und [sechs Vorlagen](https://docs.google.com/document/d/1UvVkQFY4OmctNVvxndS9EliG0aQRnMNJvaPQTT4prng/edit) aus den Nachtübergaben abgeglichen. | Zur Prüfung. Keine Veröffentlichung. Herzring gesperrt, rosa A-Tasche braucht Originalfoto. |
+| Shopify und Ratgeber | Shop 94368563585 und Artikel 1002368401793 geprüft. Öffentliche DE/FR-Direktlinks zu Flasche 505856 und Ladestation 606900 nach Claudes Meldung verglichen. | Je drei korrekte Ratgeberpfade. Bei 505856 Blau 350 ml CHF 27.90 und 606900 Weiss für Apple Watch CHF 31.90 sind Übersetzung und Auswahl bestätigt. |
+| Bio und Altbeitrag | Erste 36 DE/FR-Karten, vier Kurzlinks und Instagram 471877812 aus R506 mit 16745120989575 verglichen. | 33 alte Entwürfe passen zur Quelle. Textentwurf für die Reisetasche angepasst, zwei Übersetzungen geschützt. Hundeflasche 350 und 550 ml je CHF 30.90 auf DE/FR mit richtigem Foto und Formular. Beschreibung nur 350 ml und auf FR deutsch. Vorschlag wartet auf Ja. |
+| FOTOTASSE-CH | 15427282633089 in vier DE/FR-Einstiegen, SKU, Druckkarte, Vorschau und beide Skripte geprüft. 157 französische Texte mit Platzhaltern abgeglichen. | Preis und Formular 325/444 ml korrekt. Zweites Skript weicht vom Prüfer ab. Formularsimulation, Kosten, Kaufmessung und Budget offen. Mobilprüfung an Muse und Shopprüfung an Claude übergeben. |
+| WoopSocial und VORLAUF | 210007068004843520, fünf verbundene Konten, alle vier Beiträge und Plan bis 03.01. geprüft. TikTok 477441071 mit Archivton abgeglichen. | Nur Threads am 28.12. 11 Uhr terminiert, drei Entwürfe. Andere Tage offen. IG, FB, TT und Pinterest ohne WoopSocial-Termin, YouTube fehlt. Intern 93 von 96 Fenstern geplant. Metricool UNAUTHORIZED. Rückholtag bei allen drei TikToks vom 27.12. |
+| Wirkung und Cascade | WoopSocial 20.–26.12. UTC, Referenzbild, Produkt und R498-WAV geprüft. Sechs Kanaltexte, Ziele und Schnitt in der Mappe. | Teilwerte ohne belastbare Motivrangfolge. 1 Speicherung je 1 926 Pinterest-Impressionen in drei Tagen. Keine Kaufzuordnung. Originale, Rechte und Filmabnahme fehlen. |
+| MERCHANT-CH, Klaviyo und DNS | Hypd 5797470070, Search Console, Klaviyo-Kontozugriff und vier öffentliche DNS-Einträge geprüft. | Drei Stichproben CH Free Listings zugelassen. 4 organische Klicks bei 1 700 Impressionen ohne Länderfilter. GSC ohne ausgewählte Property. Klaviyo UNAUTHORIZED vor Placed Order. DNS 4/4. CJ und Anzeigen gemäss Rollen offen. |
+
+[LUXESTYLE_R533_20261227_MORGEN]
