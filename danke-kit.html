@@ -68,9 +68,15 @@
     }
     function pruefen(){
       if(erneut.disabled)return;
+      box.textContent='Zahlung wird geprüft …';
+      // Vor dem Ausblenden den Fokus vor dem Ergebnis halten. So führt Tab
+      // zum Download oder zurück zur Prüftaste, ohne später Fokus zu stehlen.
+      if(document.activeElement===erneut){
+        box.tabIndex=-1;
+        box.focus();
+      }
       erneut.hidden=true;erneut.disabled=true;
       erneut.textContent=prueftext;erneut.className='btn';
-      box.textContent='Zahlung wird geprüft …';
       var httpOk=false, status;
       var timer;
       // Auch ein synchroner Startfehler löst die Sperre. Die Frist gilt bis

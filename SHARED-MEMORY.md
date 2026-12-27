@@ -60,6 +60,12 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Kit nach erneuter Prüfung herunterladen
+
+GEMESSEN am 27.12.2026 mit simulierten Antworten auf Deutsch und Englisch.
+Nach der erneuten Prüfung führt Tab zum freigegebenen Download oder zurück
+zur Prüftaste. [Gegenprobe mit Seitennavigation](docs/CODEX-CLAUDE-UEBERGABE.md#kit-nach-erneuter-prüfung-per-tastatur-herunterladen).
+
 ## Codex · Kaufzielwechsel im deutschen und englischen Shop
 
 GEMESSEN am 27.12.2026 im lokalen Browser mit simulierten Katalogwechseln.
