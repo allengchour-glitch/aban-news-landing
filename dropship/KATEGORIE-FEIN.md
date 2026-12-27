@@ -1,41 +1,42 @@
-# Feinkategorie (automatisch, 2026-12-27 00:12 UTC)
+# Feinkategorie (automatisch, 2026-12-27 04:12 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 43928 |
-| shopify-feiner | 19611 |
-| anderer-zweig | 2574 |
-| rueckfall-grob | 1276 |
-| kein-google | 1128 |
-| ohne-kategorie | 59 |
-| titelprobe-nein | 23 |
-| kreuz | 13 |
+| gleich | 42608 |
+| shopify-feiner | 19416 |
+| anderer-zweig | 3125 |
+| rueckfall-grob | 1231 |
+| kein-google | 1124 |
+| ohne-kategorie | 58 |
+| titelprobe-nein | 19 |
+| kreuz | 15 |
 | schon-im-ledger | 13 |
+| verfeinern | 5 |
 | keine-zuordnung | 1 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 5 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 2 → Jewelry > Bracelets
+- 2 → Handbags, Wallets & Cases > Handbags
+- 1 → Decor > Piggy Banks & Money Jars
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
-- 11 × Bracelets
+- 9 × Bracelets
 - 4 × Dresses
 - 3 × Activewear
 - 2 × Necklaces
 - 1 × Pants
-- 1 × Shorts
-- 1 × Skirts
   - «Damen- und Kind-Freizeitanzug mit Print» → Activewear
   - «Blaues Denim für Herren» → Pants
   - «Kristall-Handschmeichler» → Bracelets
-  - «Akryl-Blechlinge» → Bracelets
   - «Farbenfrohes Körperkreuz» → Dresses
   - «Mesh Maxi Cape mit Fledermausärmeln» → Dresses
   - «Acryl-Hängeornament» → Necklaces
   - «Langarm-Base-Layer für Herren» → Activewear
   - «Herren-Baselayer mit Reissverschluss, Langarm» → Activewear
-  - «Mini-Short mit Rüschen aus Denim» → Shorts
+  - «Abstrakter A-Linien-Maxi mit Batwing-Ärmeln» → Dresses
+  - «Eleganter Off-Shoulder-Maxi mit offenem Rücken» → Dresses
