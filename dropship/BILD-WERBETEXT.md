@@ -1,8 +1,8 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-27T21:43:08Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-27T21:46:28Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5057** in 1340 Produkten
+- Medien geprüft: **5058** in 1340 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
@@ -114,7 +114,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Elegantes Sommerkleid aus Baumwolle `15453768483201` | [69926688260481](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a178311c-f643-4dd1-a3cc-9ff55d1b9b63_trans.jpg) | 8 | Where deep bamboo woods and insects chirp Wind | offen |
 | Apricot-Peach Rouge `15453767172481` | [69926686359937](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/60cb8b04-2a3f-4c3b-9e70-eb3272169993_water_trans.jpg) | 8 | Floating Dot Dot Blush Mud Fidoo Floating Pond | offen |
 | Entspannte Sporthose für Herren `15453771858305` | [69926697861505](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/93eceeb9-6b24-4106-a88f-eb8ae0ceadbf_trans.jpg) | 8 | WATER REPELLENT VENTILATE Breathability WEAR RESISTANT fear Resistance | ENTFERNT |
-| Elektrisches Lichttherapiegerät zur Hautverjüngu `15501006209409` | [70551637721473](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/24dd1c96-9e2a-41ff-962f-d2eae9739428_trans.jpg) | 8 | Beauty and hairdressing set Source Factory Fully qualified | ENTFERNT |
+| LED-Lichtgerät fürs Gesicht `15501006209409` | [70551637721473](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/24dd1c96-9e2a-41ff-962f-d2eae9739428_trans.jpg) | 8 | Beauty and hairdressing set Source Factory Fully qualified | ENTFERNT |
 | Katzen Diamond Painting Set `15500982747521` | [70551398777217](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f98c7cb0-6d42-431a-ad1d-1b4b12421f6f.jpg) | 8 | The Larger The Size The Better The Effect | ENTFERNT |
 | Leine für grosse Hunde `15453789913473` | [69926760939905](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bad9a91c-e656-473e-8577-8c6cf28b0447_trans.jpg) | 8 | Effectively absorbs the impact force when the dog | ENTFERNT |
 | Wasserfeste Maniküre `15452675244417` | [69904212427137](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/902ad0f8-1c30-4901-a481-7ad3fd8ad5a6.jpg) | 8 | ZESUNMEI Alcohol Pad Ethyl Alcohol For Disinfection Use | offen |

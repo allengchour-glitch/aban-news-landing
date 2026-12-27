@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-27T21:29:24Z",
+ "pruefer_stand": "2026-12-27T21:46:44Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (21:24 UTC)",
-   "letzter_versuch": "2026-12-27T21:23:58Z",
+   "grund": "Vorrat leer (21:46 UTC)",
+   "letzter_versuch": "2026-12-27T21:46:31Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-27T21:23:58Z",
+   "reserviert_um": "2026-12-27T21:46:31Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 2
@@ -3445,7 +3445,7 @@
   "reel_igfb-20270102T1715": {
    "basis_utc": "2027-01-02T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Reel gesperrt: fremdmarke-skip: TYMO",
    "handle": "glatteisen-mit-lockenfunktion-und-kaltluft-626100",
    "handles": [
     "glatteisen-mit-lockenfunktion-und-kaltluft",
@@ -3453,14 +3453,11 @@
     "pid:15448931729793"
    ],
    "letzter_versuch": "2026-12-22T04:52:08Z",
-   "mc_ids": [
-    479804972,
-    479804974
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T04:52:08Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-02T17:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20270103T1115": {
    "basis_utc": "2027-01-03T11:15:00Z",
@@ -3505,20 +3502,21 @@
   "reel_igfb-20270104T1115": {
    "basis_utc": "2027-01-04T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Gleicher Film doppelt belegt: Ware schon in tiktok-20270102T1205",
-   "handle": "diy-diamantmalerei-untersetzer-set-935874",
+   "grund": "",
+   "handle": "elektrisches-gesichtsmassagegerat-mit-display-010560",
    "handles": [
-    "diy-diamantmalerei-untersetzer-set",
-    "diy-diamantmalerei-untersetzer-set-935874",
-    "pid:15452706898305",
-    "pid:2007341429081935874"
+    "elektrisches-gesichtsmassagegerat-mit-display",
+    "elektrisches-gesichtsmassagegerat-mit-display-010560",
+    "pid:16826204258695"
    ],
-   "letzter_versuch": "2026-12-23T01:59:07Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-23T01:59:07Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-27T21:46:11Z",
+   "mc_ids": [
+    488873420
+   ],
+   "reserviert_um": "2026-12-27T21:46:11Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270104T1715": {
    "basis_utc": "2027-01-04T17:15:00Z",
@@ -4959,30 +4957,40 @@
   "tiktok-20261231T0705": {
    "basis_utc": "2026-12-31T07:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Gleicher Film doppelt belegt: Ware schon in reel_igfb-20261224T1115; Reel gesperrt: anderes-produkt-skip: Film «Diamond-Painting-Untersetzer mit Halter; runde Untersetzer mit bunten ornamentalen bzw. ",
+   "grund": "",
+   "handle": "schmuckset-zirkon-halskette-ohrringe-ring-472960",
+   "handles": [
+    "pid:15450839449985",
+    "schmuckset-zirkon-halskette-ohrringe-ring",
+    "schmuckset-zirkon-halskette-ohrringe-ring-472960"
+   ],
    "letzter_versuch": "2026-12-27T21:44:02Z",
-   "mc_ids": [],
+   "mc_ids": [
+    488871027
+   ],
    "reserviert_um": "2026-12-27T21:44:02Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-31T07:05:00Z",
    "versuche": 1
   },
   "tiktok-20261231T1205": {
    "basis_utc": "2026-12-31T12:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Reel gesperrt: fremdmarke-skip: KINFOLK",
-   "handle": "flammen-aroma-diffusor-fur-zuhause-910208",
+   "grund": "",
+   "handle": "rutschfeste-silikonhulle-fur-haarschneidemasch-631680",
    "handles": [
-    "flammen-aroma-diffusor-fur-zuhause",
-    "flammen-aroma-diffusor-fur-zuhause-910208",
-    "pid:15450853245313"
+    "pid:16825212993927",
+    "rutschfeste-silikonhulle-fur-haarschneidemasch",
+    "rutschfeste-silikonhulle-fur-haarschneidemasch-631680"
    ],
-   "letzter_versuch": "2026-12-22T00:11:40Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:11:40Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-27T21:44:56Z",
+   "mc_ids": [
+    488871925
+   ],
+   "reserviert_um": "2026-12-27T21:44:56Z",
+   "status": "geplant",
    "termin_utc": "2026-12-31T12:05:00Z",
-   "versuche": 0
+   "versuche": 3
   },
   "tiktok-20261231T1905": {
    "basis_utc": "2026-12-31T19:05:00Z",
@@ -5177,36 +5185,38 @@
   "tiktok-20270104T0705": {
    "basis_utc": "2027-01-04T07:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Reel gesperrt: Film zeigt eine Geburtstagskarte mit Ballons, das Produkt ist ein Oma-Motiv (von Hand geprueft 27.12.)",
-   "handle": "diy-diamantpuzzle-karte-mit-oma-motiv-256450",
+   "grund": "",
+   "handle": "baby-strampler-mit-blumenstickerei-aus-baumwol-765760",
    "handles": [
-    "diy-diamantpuzzle-karte-mit-oma-motiv",
-    "diy-diamantpuzzle-karte-mit-oma-motiv-256450",
-    "pid:15452706374017"
+    "baby-strampler-mit-blumenstickerei-aus-baumwol",
+    "baby-strampler-mit-blumenstickerei-aus-baumwol-765760",
+    "pid:16825958957447"
    ],
-   "letzter_versuch": "2026-12-22T00:16:19Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:16:19Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-27T21:45:30Z",
+   "mc_ids": [
+    488872711
+   ],
+   "reserviert_um": "2026-12-27T21:45:30Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T07:05:00Z",
-   "versuche": 0
+   "versuche": 2
   },
   "tiktok-20270104T1205": {
    "basis_utc": "2027-01-04T12:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Reel gesperrt: Film zeigt eine Geburtstagskarte mit Ballons, das Produkt sind Karten mit Frauen und Torte (von Hand geprueft 27.12.)",
+   "grund": "reserviert ohne Planer-Eintrag freigegeben",
    "handle": "diy-diamant-malerei-karte-geburtstag-fest-hand-389185",
    "handles": [
     "diy-diamant-malerei-karte-geburtstag-fest-hand",
     "diy-diamant-malerei-karte-geburtstag-fest-hand-389185",
     "pid:15452706406785"
    ],
-   "letzter_versuch": "2026-12-22T00:16:40Z",
+   "letzter_versuch": "2026-12-27T21:45:52Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:16:40Z",
+   "reserviert_um": "2026-12-27T21:45:52Z",
    "status": "offen",
    "termin_utc": "2027-01-04T12:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20270104T1905": {
    "basis_utc": "2027-01-04T19:05:00Z",
@@ -6184,6 +6194,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-27T21:44:02Z",
+ "stand": "2026-12-27T21:46:45Z",
  "version": 1
 }
