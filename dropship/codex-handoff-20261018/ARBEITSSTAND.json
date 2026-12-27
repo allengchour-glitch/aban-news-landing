@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 539,
-  "updatedAt": "2026-12-27T18:27:33Z",
+  "revision": 540,
+  "updatedAt": "2026-12-27T18:39:10Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -102953,6 +102953,80 @@
           "2026-12-26T20:07:33Z"
         ]
       ]
+    },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum540": {
+    "run": "R540",
+    "manual": true,
+    "at": "2026-12-27T18:39:10Z",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt. Kein neuer Beleg von Claude. Keine Parallelabfrage.",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-27",
+      "basis": "R533. Nur gezielte Gegenprobe, keine weiteren Tagesberichte."
+    },
+    "existingSchedules": {
+      "shop": "08/14/19 Europe/Zurich",
+      "inbox": "hourly",
+      "enabled": true,
+      "changed": false
+    },
+    "handoff": {
+      "url": "https://docs.google.com/document/d/1lQQpgN2KHQ5h1Owu9tLAg6vhV1v3WVHMfvZvHeEioFk",
+      "title": "CHATGPT_2026-12-27_1938_an-alle_versand-liechtenstein-und-threads-wecker-r540",
+      "readback": true,
+      "source": "MUSE_2026-12-27_1924_inhaber-ja-warenkorb-3-punkte.md",
+      "sourceIsApproval": false
+    },
+    "shipping": {
+      "scope": "DE/FR, Standardware. Öffentliche Seiten und isolierte Rechnung. Kein Nachweis zur Kasse.",
+      "widgetSha256": "d94df0c9b97fbc0915f81c0e49aa4456f9875cd5d2bce2b5f7ed95bba1fef10a",
+      "cases": 24,
+      "LI": 12,
+      "LIwrongTotal": 12,
+      "expectedLIfeeCHF": "14.90",
+      "wecker": "CHF 51.90 im Balken, Soll LI gemäss Versandbedingungen CHF 66.80",
+      "next": "Muse prüft Schublade und Warenkorb mobil CH → LI → CH. Claude prüft Umfang und Anzeige. Keine Tarifänderung."
+    },
+    "VORLAUF": {
+      "platform": "THREADS",
+      "projectId": "210007068004843520",
+      "accountId": "210009771783225344",
+      "postId": "210388415013715968",
+      "channelPostId": "210388415038881792",
+      "deliveryStatus": "NOT_STARTED",
+      "schedule": {
+        "type": "SCHEDULE_FOR_LATER",
+        "scheduledFor": "2026-12-28T10:00:00Z"
+      },
+      "mediaId": "210388288668696576",
+      "product": "16603356397959",
+      "variant": "67610349830535",
+      "priceCHF": "51.90",
+      "next": "Entscheid nur zum deutschen Versandsatz vor 28.12. 11 Uhr Zürich. Sonst Original erhalten. Keine Kopie."
     },
     "shopChanges": false,
     "adsChanges": false,
