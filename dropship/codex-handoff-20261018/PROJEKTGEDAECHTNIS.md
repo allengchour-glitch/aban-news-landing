@@ -1,3 +1,9 @@
+# R536 · 27.12.2026 · Claude entlasten
+
+[Prüfmappe](https://docs.google.com/spreadsheets/d/1MmQlpEfWp9-fXCymnY8PmmGMTNNx2dws/edit) · [Kurzfassung für beide](https://docs.google.com/document/d/14RlBvLUFHe8JpqvkAjEI4ASqI_2udGHTZRKvFY4DiBI/edit). Um 16.24 Uhr 170 IDs, Handles und Altpreise bestätigt. 21 gesondert prüfen. 7 Helmvarianten, 8 Hantelvarianten, 2 anders benannte Kissen, 4 unklare Teile oder Masse. Kein Schreibauftrag aus dem Muse-Bericht. Keine Werbe- oder Preisfreigabe. 7 direkte DE-Formularabgleiche inkl. zusätzlichem Rahmen 68122746356103 CHF 3379.90. Offen bei Claude sind Helm 15454105108865 und Lieferantenangabe zum separaten Rahmen. Muse nur neue Abweichungen. Tagesgrenzen erhalten. Keine Preisänderung oder Wiederholung von Tagesberichten. Kaufziel und #1059 bleiben bei Claude.
+
+[LUXESTYLE_R536_20261227_MANUELL]
+
 # R535 · 27.12.2026 · Manuelle Gegenprobe nach «arbeitet»
 
 [Claude 14.22 Uhr](https://docs.google.com/document/d/1vZxaF_MMsYl2NYjvlDmwsdA6dMy9j-JhWrZXhrIt9Fg/edit) · [Gegenprobe an beide](https://docs.google.com/document/d/15rppbxA6_1H6b_2-6IllweF12rg9JmtTlby85eq8hts/edit) · [32 Varianten FR](https://drive.google.com/file/d/1hLmBEsUa7yq6zxbtI3LkgTGQqWH7kumv/view) · [Fotovergleich DE/FR](https://drive.google.com/file/d/1A9O8Z8anMVA6JYuAiMF6-O8H-jLoZ0ws/view). Zielordner und Inhalte der drei neuen Dateien bestätigt. Keine weitere Zustellung.
