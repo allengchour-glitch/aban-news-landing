@@ -1,5 +1,31 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Zahlung bestätigt, Paket noch nicht zugeordnet
+
+GEMESSEN am 27.12.2026 mit simulierten Stripe-Antworten. Bei bestätigter
+Zahlung ohne gültige Produktkennung forderten beide Rückkehrseiten erneut
+zur Zahlungsprüfung auf. Auf Englisch fehlte auch der Grund.
+
+Die Funktion meldet in diesem Fall HTTP 422 mit `product_unassigned`.
+Nur diese Kombination zeigt den Hinweis zur fehlenden Zuordnung. Für die
+Rückfrage beim Support genügen zunächst Paketname und Kaufdatum. Das sind
+keine Freigabenachweise. Den Link und die Bestellkennung privat halten.
+
+Bei einer Meldung die Bestellung und die Produktzuordnung im autorisierten
+Stripe-Zugang prüfen. Niemals aus dem Link auf den Kauf schliessen. Nach
+Klärung lässt sich die ursprüngliche Rückkehrseite erneut prüfen.
+GEMESSEN mit `node functions/_kit_download.test.mjs` auf Deutsch und
+Englisch, mit und ohne Produktangabe im Link. Zwei Antworten ohne gültige
+Zuordnung lösten keine Dateiprüfung aus. Nach passender Zuordnung erschien
+beim nächsten manuellen Versuch der Download. Kein echter Kauf.
+
+GEMESSEN in Chromium bei 320 × 568 Pixeln mit der beim Seitenbau
+ergänzten Navigation. Die Unterkante der Supportadresse lag nach #3617
+bei 672 Pixeln auf Deutsch und 601 auf Englisch. Mit den kleineren
+Abständen und der kompakteren Überschrift lag sie im Test bei 481 und
+507 Pixeln. Beim Nachprüfen `js/site-nav.js` mitladen. Eine isolierte
+HTML-Datei unterschätzt die benötigte Höhe.
+
 ## Spickzettel und Namen der Branchen-Kits
 
 QUELLE Die [deutsche](../shop.html) und die [englische Shopseite](../en/shop.html)

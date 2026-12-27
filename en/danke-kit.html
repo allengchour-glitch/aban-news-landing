@@ -19,6 +19,12 @@
     .starthilfe p:last-child{margin-bottom:0}
     .muted{color:#6b7280;font-size:.9rem}
     .box{background:#fff;border:1px solid #ece3d4;border-radius:14px;padding:1.6rem;margin:1.4rem 0}
+    @media(max-width:480px){
+      body{padding:0.75rem}
+      h1{font-size:1.5rem;margin:0.5rem 0}
+      .box{margin:0.75rem 0;padding:1rem}
+      button.btn{margin-bottom:0}
+    }
   </style>
 </head>
 <body>
@@ -26,6 +32,7 @@
   <h1>Your kit download</h1>
   <div class="box" id="box" role="status" aria-live="polite"><p>Open this page in an up-to-date browser with JavaScript enabled or contact support below. If you have already paid, please do not buy again.</p></div>
   <button class="btn" id="erneut" type="button" hidden>Check payment again</button>
+  <p class="muted">Support <a href="mailto:hallo@abannews.com" style="color:#92400e">hallo@abannews.com</a></p>
   <details class="starthilfe">
     <summary>New to ZIP files? Start here.</summary>
     <ol>
@@ -36,7 +43,6 @@
     </ol>
     <p class="muted">Download trouble? Check again above or contact support below. If you have already paid, do not buy again. Keep your download link and order reference private.</p>
   </details>
-  <p class="muted">Trouble with the download? Email me: <a href="mailto:hallo@abannews.com" style="color:#b45309">hallo@abannews.com</a></p>
   <p class="muted"><a href="/en/" style="color:#6b7280">← home</a> · <a href="/en/shop.html" style="color:#6b7280">more kits</a></p>
 <script>
   (function(){
@@ -82,6 +88,9 @@
         .then(function(d){
           if(d&&(d.code==='product_mismatch'||(httpOk&&d.ok===true&&!passt(d)))){
             box.textContent='We could not match the package to your order. Reopen the original link from your payment or contact support below. Please do not buy again.';
+          } else if(status===422&&d&&d.code==='product_unassigned'){
+            box.textContent='Payment confirmed. We could not match a package to your order. Please do not buy again. Tell support the package name and purchase date. Keep this link private.';
+            erneut.textContent='Check order again';
           } else if(status===503&&d&&d.code==='file_unavailable'){
             box.textContent='Payment confirmed. Your ZIP file is temporarily unavailable. Check the download again later or contact support. Please do not buy again.';
             erneut.textContent='Check download again';

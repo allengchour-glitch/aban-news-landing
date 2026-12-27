@@ -19,6 +19,12 @@
     .starthilfe li+li{margin-top:.6rem}
     .starthilfe p:last-child{margin-bottom:0}
     .box{background:#fff;border:1px solid #ece3d4;border-radius:14px;padding:1.6rem;margin:1.4rem 0}
+    @media(max-width:480px){
+      body{padding:0.75rem}
+      h1{font-size:1.5rem;margin:0.5rem 0}
+      .box{margin:0.75rem 0;padding:1rem}
+      button.btn{margin-bottom:0}
+    }
   </style>
 </head>
 <body>
@@ -26,6 +32,7 @@
   <h1>Dein Kit-Download</h1>
   <div class="box" id="box" role="status" aria-live="polite"><p>Öffne diese Seite in einem aktuellen Browser mit aktiviertem JavaScript oder kontaktiere den Support unten. Falls du schon bezahlt hast, bitte nicht nochmals kaufen.</p></div>
   <button class="btn" id="erneut" type="button" hidden>Zahlung erneut prüfen</button>
+  <p class="muted">Support <a href="mailto:hallo@abannews.com" style="color:#92400e">hallo@abannews.com</a></p>
   <details class="starthilfe">
     <summary>Zum ersten Mal ein ZIP-Paket? So startest du.</summary>
     <ol>
@@ -36,7 +43,6 @@
     </ol>
     <p class="muted">Klappt der Download nicht? Prüfe ihn oben erneut oder kontaktiere den Support. Wenn du bereits bezahlt hast, bitte nicht nochmals kaufen. Teile den Downloadlink und deine Bestellkennung nicht öffentlich.</p>
   </details>
-  <p class="muted">Problem mit dem Download? Schreib mir: <a href="mailto:hallo@abannews.com" style="color:#b45309">hallo@abannews.com</a></p>
   <p class="muted"><a href="/" style="color:#6b7280">← zur Startseite</a> · <a href="/shop.html" style="color:#6b7280">weitere Kits</a></p>
 <script>
   (function(){
@@ -82,6 +88,9 @@
         .then(function(d){
           if(d&&(d.code==='product_mismatch'||(httpOk&&d.ok===true&&!passt(d)))){
             box.textContent='Wir konnten das Paket deiner Bestellung nicht eindeutig zuordnen. Öffne den ursprünglichen Link nach der Zahlung oder kontaktiere den Support unten. Bitte nicht nochmals kaufen.';
+          } else if(status===422&&d&&d.code==='product_unassigned'){
+            box.textContent='Zahlung bestätigt. Dein Paket ist noch nicht zugeordnet. Bitte nicht nochmals kaufen. Nenne dem Support Paketname und Kaufdatum. Behalte den Link für dich.';
+            erneut.textContent='Zuordnung erneut prüfen';
           } else if(status===503&&d&&d.code==='file_unavailable'){
             box.textContent='Zahlung bestätigt. Deine ZIP-Datei ist gerade nicht abrufbar. Prüfe den Download später erneut oder kontaktiere den Support. Bitte nicht nochmals kaufen.';
             erneut.textContent='Download erneut prüfen';
