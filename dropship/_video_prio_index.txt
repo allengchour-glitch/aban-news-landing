@@ -29,7 +29,6 @@ gid://shopify/Product/16741400478087
 gid://shopify/Product/16741617467783
 gid://shopify/Product/16741638275463
 gid://shopify/Product/16741761974663
-gid://shopify/Product/16741763187079
 gid://shopify/Product/16741840454023
 gid://shopify/Product/16741846253959
 gid://shopify/Product/16742219874695
@@ -38,7 +37,6 @@ gid://shopify/Product/16743242334599
 gid://shopify/Product/16743247413639
 gid://shopify/Product/16743501955463
 gid://shopify/Product/16743863386503
-gid://shopify/Product/16743985414535
 gid://shopify/Product/16744057438599
 gid://shopify/Product/16744368832903
 gid://shopify/Product/16744384627079

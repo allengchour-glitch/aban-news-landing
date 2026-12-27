@@ -395,6 +395,10 @@ PRUEFUNGEN = [
     # 22.12.2026 Wickel-Kombi (dropship/WICKEL-KOMBI-2212.md): Rabatte 2 Stück −10 % / ab 3 Stück −15 %, Anzeige im Theme, Tag und Ratgeber passen zusammen. Liest nur.
     ("WICKEL-KOMBI-TEST", ["python3", "automation/wickel_kombi_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("WICKEL-KOMBI", ["python3", "automation/wickel_kombi_wache.py"], "wache", "wickel_kombi_wache.py"),
+    # 27.12.2026 Landeseiten der ChatGPT-Besuche (automation/chatgpt_landeseiten_2712.py): Kopf «Ab CHF x, Lieferung in 10–20 Werktagen» da und Preis wahr, Meta-Preise, Beträge DE = FR,
+    # Artikel ohne Erwachsenen- oder Kindergrösse auf den Familien-Seiten. Liest nur; nachziehen von Hand mit FIX=1. Erst eintragen, wenn der SCHARF-Lauf durch ist.
+    ("CHATGPT-LANDESEITEN-2712-TEST", ["python3", "automation/chatgpt_landeseiten_2712.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("CHATGPT-LANDESEITEN-2712", ["python3", "automation/chatgpt_landeseiten_2712.py", "--wache"], "exit", "--wache"),
     # 21.12.2026 Verschluckte Tabellen/Absätze (dropship/TABELLEN-SICHTBAR-2112.md, Codex R510): das Live-Theme schneidet Detailblöcke zur Laufzeit aus der Beschreibung
     # (custom-liquid lux_beschreibung) und zeigt daraus nur <li>-Zeilen mit </strong> (lux_spezifikationen). Wache = Nachbau beider Blöcke über einen frischen Bulk-Export ALLER
     # aktiven Produkte (auch Neuimporte; Cache 20 h, ~3–5 min) + md5 der beiden Blöcke in den drei Produkt-Vorlagen; Kandidaten live bestätigt; schreibt nie (SCHARF fliegt hier

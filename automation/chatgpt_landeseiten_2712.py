@@ -203,6 +203,19 @@ def preise(s):
     return sorted(re.findall(r"CHF (\d+(?:\.\d\d)?)", klar(s)))
 
 
+BETRAG = re.compile(r"CHF[ \u00a0\u202f]?(\d+(?:\.\d\d)?)")
+
+
+def betraege_angleichen(de, fr):
+    """FR übernimmt die Beträge aus DE, Stelle für Stelle. Anlass 27.12.2026: faq_preise_nachziehen.py pflegt nur DE, FR blieb bei den alten
+    Zahlen. Nur bei gleicher Anzahl und wenn mindestens zwei Drittel der Stellen schon gleich sind — sonst ist die Reihenfolge eine andere."""
+    a, b = BETRAG.findall(de or ""), BETRAG.findall(fr or "")
+    if len(a) != len(b) or a == b or 3 * sum(x == y for x, y in zip(a, b)) < 2 * len(a):
+        return fr
+    it = iter(a)
+    return BETRAG.sub(lambda m: m[0][:m.start(1) - m.start()] + next(it), fr)
+
+
 def ab_preis(mit, muster=".", nicht="(?!)"):
     pr = [float(p["priceRangeV2"]["minVariantPrice"]["amount"]) for p in mit if p["status"] == "ACTIVE" and re.search(muster, p["title"], re.I) and not re.search(nicht, p["title"], re.I)]
     return min(pr) if pr else None
@@ -307,9 +320,9 @@ def kopf_soll(h, de, fr, mit):
         if not fr:
             rest_de = BLOCK.sub("", de, count=1)
             form = lambda t: (preise(t), len(re.findall("<h[23]>", t)), sorted(re.findall(r'href="([^"]+)"', t)))
-            if h not in FR_BODY or form(rest_de) != form(FR_BODY[h].replace('"/fr/', '"/')):
+            if h not in FR_BODY or form(rest_de) != form(betraege_angleichen(rest_de, FR_BODY[h]).replace('"/fr/', '"/')):
                 raise ValueError(f"{h}: DE-Text hat sich geändert, die FR-Fassung passt nicht mehr (Beträge/Überschriften/Links)")
-        rest_fr = BLOCK.sub("", fr, count=1) if fr else FR_BODY[h]
+        rest_fr = betraege_angleichen(BLOCK.sub("", de, count=1), BLOCK.sub("", fr, count=1) if fr else FR_BODY[h])
         return ab, b["de"] + BLOCK.sub("", de, count=1), b["fr"] + rest_fr
     ab = ab_preis(mit)
     if h == "personalisierte-ketten":
@@ -671,8 +684,12 @@ def wache(gql, fix):
                 seo_schreiben(gql, e, h); n += 1
             else:
                 bef.append(f"{h}: Meta weicht ab")
-        if e["fr"] and preise(e["fr"]) != preise(e["descriptionHtml"]):
-            bef.append(f"{h}: Beträge DE und FR verschieden")
+        if h not in KOPF and e["fr"] and preise(e["fr"]) != preise(e["descriptionHtml"]):   # KOPF-Seiten gleicht kopf_soll schon an
+            neu = betraege_angleichen(e["descriptionHtml"], e["fr"])
+            if fix and preise(neu) == preise(e["descriptionHtml"]):
+                fr_schreiben(gql, e["id"], {"body_html": neu}); n += 1
+            else:
+                bef.append(f"{h}: Beträge DE und FR verschieden")
     bef += [f"{t['h']}: {t['grund']} «{t['titel'][:40]}»" for t in p["tags"] if t["status"] == "ACTIVE"] + p["fehler"]
     print(f"CHATGPT-LANDESEITEN-2712: {len(p['koll'])} geprüft · {n} nachgezogen · {len(bef)} Befunde" + (" ⚠️ " + " · ".join(bef[:5]) if bef else ""))
     return 1 if bef else 0
@@ -703,6 +720,9 @@ def selbsttest():
         g(f"fr_body {h} kein ß", "ß" in b, False)
         for tag in ("p", "h2", "h3", "ul", "li", "a", "strong"):
             g(f"fr_body {h} <{tag}>", len(re.findall(rf"<{tag}[ >]", b)), b.count(f"</{tag}>"))
+    g("angleichen: 2 von 6 neu", betraege_angleichen("CHF 4.90 CHF 9 CHF 23.90 CHF 50. CHF 50 CHF 4.90.", "CHF 15.90 à CHF 9, CHF 23.40; CHF 50. CHF 50 CHF 4.90."), "CHF 4.90 à CHF 9, CHF 23.90; CHF 50. CHF 50 CHF 4.90.")
+    g("angleichen: andere Reihenfolge bleibt", betraege_angleichen("CHF 1 CHF 2 CHF 3", "CHF 3 CHF 1 CHF 2"), "CHF 3 CHF 1 CHF 2")
+    g("angleichen: andere Anzahl bleibt", betraege_angleichen("CHF 1 CHF 2", "CHF 1"), "CHF 1")
     ids = list("abcdef")
     g("vorn", "".join(umsortiert(ids, zuege(ids, ["d", "b"]))), "dbacef")
     g("spaeter hinten", umsortiert(ids, zuege(ids, ["d"], [("a", 5)])).index("a") >= 4)
