@@ -1,5 +1,20 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kit nach erneuter Prüfung per Tastatur herunterladen
+
+GEMESSEN am 27.12.2026 in Chromium mit lokalen Kopien von `/danke-kit`
+und `/en/danke-kit` samt Seitennavigation. Nach einer fehlenden Zuordnung
+und erfolgreicher Wiederholung übersprang Tab den Download und führte
+direkt zum Support. Der Fokus bleibt jetzt beim Ausblenden der Prüftaste
+auf dem Statusfeld. Die Antwort selbst verschiebt ihn nicht.
+
+Gegenprobe mit `node functions/_kit_download.test.mjs` und im Browser
+bei 320, 390 und 1440 Pixeln Breite. Lokal HTTP 422 mit
+`product_unassigned` simulieren, die Prüftaste mit Enter auslösen und
+mit passender Paketkennung antworten. Tab führt zum Download. Bei HTTP 503
+mit `file_unavailable` führt Tab wieder zur Prüftaste. Wer vor der Antwort
+zum Support wechselt, bleibt dort. Keine Zahlung oder Datei abgerufen.
+
 ## Produktkarte nach einem Wechsel des Kaufziels
 
 GEMESSEN am 27.12.2026 mit lokalen Kopien beider Shopseiten in Chromium.

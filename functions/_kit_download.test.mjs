@@ -147,13 +147,19 @@ const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 function page(replies,search='?session_id=cs_test_demo',statuses=[],browser={}){
  const box={
+  focus(){
+   assert.equal(button.hidden,false);
+   assert.equal(button.disabled,false);
+   assert.equal(this.tabIndex,-1);
+   context.document.activeElement=this;
+  },
   set textContent(t){this.innerHTML='';this.text=t;},get textContent(){return this.text;}
  };
  box.textContent=html.match(/<div [^>]*id="box"[^>]*>(.*?)<\/div>/s)[1].replace(/<[^>]+>/g,'');
  const button={textContent:html.match(/<button[^>]*id="erneut"[^>]*>(.*?)<\/button>/)[1],
   hidden:true,disabled:!!browser.gesperrt,addEventListener(type,fn){this.click=fn;}};
  let calls=0;const timers=new Map();let timerId=0;
- const context={document:{getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,AbortController,
+ const context={document:{activeElement:null,getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,AbortController,
   setTimeout:(fn,ms)=>{assert.equal(ms,15000);timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),
   fetch(url,opts){
    assert.equal(opts.cache,'no-store');assert.equal(opts.referrerPolicy,'no-referrer');
@@ -165,7 +171,7 @@ function page(replies,search='?session_id=cs_test_demo',statuses=[],browser={}){
  };
  if(browser.fehlt)context[browser.fehlt]=undefined;
  vm.runInNewContext((browser.ohneFinally?'Promise.prototype.finally=undefined;':'')+script,context);
- return {box,button,calls:()=>calls,expire:()=>{for(const fn of [...timers.values()])fn();},timers};
+ return {box,button,document:context.document,calls:()=>calls,expire:()=>{for(const fn of [...timers.values()])fn();},timers};
 }
 {
  const p=page([{error:'Zahlung noch nicht bestätigt.'},{ok:true,url:'/downloads/kits/'+ 'a'.repeat(24)+'.zip'}]);
@@ -207,6 +213,33 @@ for(const extra of unklar){
 const erwartet=lang==='de'?'demo-kit':'en-demo-kit';
 const rueckkehr='?slug='+erwartet+'&'+bestellung+'&quelle=demo';
 const passend={ok:true,slug:erwartet,url:'/downloads/kits/'+'a'.repeat(24)+'.zip'};
+// Der Download steht vor der Prüftaste. Beim Ausblenden der Taste muss
+// der Fokus vor dem Ergebnis bleiben, auch wenn erst der nächste Lauf gelingt.
+{
+ const p=page([{code:'product_unassigned'},{code:'file_unavailable'},passend],rueckkehr,[422,503,200]);
+ await settle();assert.equal(p.document.activeElement,null);
+ for(const bereit of [false,true]){
+  p.document.activeElement=p.button;
+  p.button.click();
+  assert.equal(p.document.activeElement,p.box);
+  await settle();
+  assert.equal(p.document.activeElement,p.box);
+  assert.equal(p.box.innerHTML.includes('download="'),bereit);
+  assert.equal(p.button.hidden,false);checks++;
+ }
+}
+// Wer während des Wartens zum Support wechselt, behält den Fokus dort.
+{
+ const p=page([new Error('offline'),passend,passend],rueckkehr);
+ await settle();
+ p.document.activeElement=p.button;p.button.click();
+ const support={};p.document.activeElement=support;
+ await settle();assert.match(p.box.innerHTML,downloadWort);
+ assert.equal(p.document.activeElement,support);checks++;
+ // Auch ein Aufruf ohne Fokus auf der Taste darf ihn nicht versetzen.
+ p.button.click();await settle();
+ assert.equal(p.document.activeElement,support);checks++;
+}
 // Die Rückkehradresse mit Bestellkennung gehört auch bei internen Links
 // und beim Laden der Navigation nicht in den Herkunftsverweis.
 assert.match(html.split(/<script\b/i)[0],/<meta name="referrer" content="no-referrer">/);checks++;
