@@ -1,0 +1,10 @@
+import {hochladen} from '../tk/hoch.mjs';import fs from 'fs';const m=await hochladen(['mixer-rosa.jpg','mixer-gelb.jpg','mixer-blau.jpg']);console.log(Object.keys(m));
+const {g}=await import('../tk/g.mjs');const h='portabler-usb-ladefruchtsaftzerstauber-mit-meh-787392';
+const q='query($h:String!){p:productByHandle(handle:$h){id variants(first:20){nodes{id title sku media(first:1){nodes{id}}}} media(first:60){nodes{id status alt}} options{id name optionValues{id name}}}}';let {p}=await g(q,{h});
+const N={'Pink-USB':['Rosa','mixer-rosa.jpg'],'Gelb-USB':['Gelb','mixer-gelb.jpg'],'Blau-USB':['Blau','mixer-blau.jpg'],'Grün-USB':['Grün',null]};
+const r=(await g('mutation($i:ID!,$m:[CreateMediaInput!]!){r:productCreateMedia(productId:$i,media:$m){media{id alt}mediaUserErrors{message}}}',{i:p.id,m:Object.values(N).filter(x=>x[1]).map(x=>({originalSource:m[x[1]],mediaContentType:'IMAGE',alt:'Tragbarer USB-Mixer in '+x[0]}))})).r;console.log(r.mediaUserErrors);
+for(let i=0;i<40;i++){p=(await g(q,{h})).p;if(p.media.nodes.every(x=>x.status!=='PROCESSING'&&x.status!=='UPLOADED'))break;await new Promise(r=>setTimeout(r,2000))}
+const bild=f=>f?p.media.nodes.find(x=>x.alt==='Tragbarer USB-Mixer in '+f)?.id:p.media.nodes.find(x=>x.id.endsWith('54881'))?.id;
+const v=p.variants.nodes.map(x=>({id:x.id,mediaId:bild(N[x.title][1]?N[x.title][0]:null)}));const u=(await g('mutation($i:ID!,$v:[ProductVariantsBulkInput!]!){r:productVariantsBulkUpdate(productId:$i,variants:$v){userErrors{message}}}',{i:p.id,v})).r;console.log(u.userErrors);
+const o=p.options[0];const w=(await g('mutation($p:ID!,$o:OptionUpdateInput!,$v:[OptionValueUpdateInput!]){r:productOptionUpdate(productId:$p,option:$o,optionValuesToUpdate:$v){userErrors{message}}}',{p:p.id,o:{id:o.id,name:'Farbe'},v:o.optionValues.map(y=>({id:y.id,name:N[y.name][0]}))})).r;console.log(w.userErrors);
+p=(await g(q,{h})).p;console.log(JSON.stringify(p.variants.nodes.map(x=>[x.title,x.media.nodes[0]?.id.slice(-5)])),p.media.nodes.length);process.exit(0);
