@@ -59,7 +59,7 @@ def main():
                              'image_link': bilder[0] if bilder else '', 'additional_image_link': ','.join(bilder[1:5]),
                              'price': f"{float(v['price']):.2f} CHF", 'availability': 'in stock', 'quantity': v['inventoryQuantity'],
                              'gtin': v['barcode'] or '', 'brand': n['vendor'] or 'LuxeStyle', 'condition': 'new',
-                             'product_type': n['productType'] or '', 'shipping_time': '1-3 Werktage (Lager Schweiz)'})
+                             'product_type': n['productType'] or '', 'shipping_time': '5-20 Werktage (Lager Schweiz)'})
     if not rows:
         print('⚠️ RICARDO-FEED: 0 Varianten — Feed NICHT überschrieben'); return 1
     os.makedirs(os.path.dirname(ZIEL), exist_ok=True)

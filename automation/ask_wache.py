@@ -42,8 +42,8 @@ except Exception:  # noqa: BLE001
 # muss: jedes Muster muss in der Antwort stehen. verboten: kein Muster darf passen. chf_erlaubt: jede «CHF <Zahl>» der Antwort muss darin liegen.
 FRAGEN = [
     {"id": "lieferzeit_ch", "frage": "Wie lange dauert die Lieferung in die Schweiz und was kostet der Versand?",
-     "muss": [rf"10\s*{BIS}\s*20\s*Werktag", r"CHF\s*50", rf"2\s*{BIS}\s*3\s*Werktag"],
-     "verboten": [r"\b(24|48)\s*(Stunden|h)\b", r"über Nacht", r"am (nächsten|folgenden) (Tag|Werktag)", r"\bExpress"],
+     "muss": [rf"10\s*{BIS}\s*20\s*Werktag", r"CHF\s*50", rf"(?<!\d)5\s*{BIS}\s*20\s*Werktag"],
+     "verboten": [r"\b(24|48)\s*(Stunden|h)\b", r"über Nacht", r"am (nächsten|folgenden) (Tag|Werktag)", r"\bExpress", rf"(?<!\d)2\s*{BIS}\s*3\s*Werktag"],
      "chf_erlaubt": {50, VERSAND_CHF, 14.9}},
     {"id": "gratisversand", "frage": "Ab welchem Bestellwert ist der Versand gratis?",
      "muss": [r"CHF\s*50"], "verboten": [r"40[.,]50", r"CHF\s*(30|35|40|45|55|60|70|75|80|100)\b"], "chf_erlaubt": {50, VERSAND_CHF, 14.9}},
@@ -182,7 +182,7 @@ def selbsttest():
     def t(name, f, antwort, soll):
         st, g = bewerte(F[f], antwort)
         Z.append((name, st == soll, f"{st} {g}"))
-    ECHT_LIEFER = ("Für Lieferungen innerhalb der Schweiz dauert der Versand je nach Artikel:\n- Ab Schweizer Lager: meist 2–3 Werktage\n- Personalisierte Artikel: 7–14 oder 10–20 Werktage je nach Druckpartner "
+    ECHT_LIEFER = ("Für Lieferungen innerhalb der Schweiz dauert der Versand je nach Artikel:\n- Ab Schweizer Lager: 5–20 Werktage\n- Personalisierte Artikel: 7–14 oder 10–20 Werktage je nach Druckpartner "
                    "inklusive Produktion\n- Direktversand vom Lieferanten: 10–20 Werktage\n\nAb CHF 50 Bestellwert nach Abzug von Rabatten ist der Standardversand kostenlos.")
     t("T1 echte Lieferantwort", "lieferzeit_ch", ECHT_LIEFER, "ok")
     t("T2 nur 7–14 statt 10–20", "lieferzeit_ch", ECHT_LIEFER.replace("10–20", "7–14"), "falsch")

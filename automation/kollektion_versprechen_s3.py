@@ -963,20 +963,20 @@ R4 = [
     ({"3d-drucker"}, {"seo_t"}, r" – Versand aus EU \| LuxeStyle$", alle(" | LuxeStyle Schweiz", VOLL=None, VIEL=None), "EU"),
     ({"smoke-zubehoer"}, {"seo_d"}, r"Diskreter Versand ab EU-Lager\.", alle("Diskreter Versand.", VOLL=None, VIEL=None), "EU"),
     ({"ft-maske"}, {"html"}, r"Schnell geliefert aus der Schweiz, Kauf auf Rechnung\.",
-     {"VOLL": "Ab Schweizer Lager, meist 2–3 Werktage, Kauf auf Rechnung.",
-      "VIEL": "Vieles ab Schweizer Lager, meist 2–3 Werktage, Kauf auf Rechnung.",
+     {"VOLL": "Ab Schweizer Lager, 5–20 Werktage, Kauf auf Rechnung.",
+      "VIEL": "Vieles ab Schweizer Lager, 5–20 Werktage, Kauf auf Rechnung.",
       "KAUM": "Kauf auf Rechnung mit Klarna."}, "T"),
     ({"ft-maske"}, {"seo_d"}, r"Blitzversand aus der Schweiz\.",
-     {"VOLL": "Ab Schweizer Lager, meist 2–3 Werktage.", "VIEL": "Vieles ab Schweizer Lager, meist 2–3 Werktage.",
+     {"VOLL": "Ab Schweizer Lager, 5–20 Werktage.", "VIEL": "Vieles ab Schweizer Lager, 5–20 Werktage.",
       "KAUM": "Lieferung in die ganze Schweiz."}, "T"),
     ({"schuhe"}, {"seo_d"}, r"Bequem & stilvoll, schnelle Lieferung\.",
      NICHT_VOLL("Bequem & stilvoll, Lieferzeit auf jeder Produktseite."), "T"),
     # blitzversand-schweiz (69 %): «Alles, was …» ist ein Allquantor — bei VIEL «Vieles, was …» (zählt der Wächter als erlaubt)
-    ({"blitzversand-schweiz"}, {"html"}, r"Alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, ",
-     {"VOLL": None, "VIEL": "Vieles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, ",
+    ({"blitzversand-schweiz"}, {"html"}, r"Alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, ",
+     {"VOLL": None, "VIEL": "Vieles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, ",
       "KAUM": "Alles, was bei uns in der Schweiz liegt — "}, "T"),
-    ({"blitzversand-schweiz"}, {"seo_d"}, r"Artikel ab Schweizer Lager – meist in 2–3 Werktagen bei dir, ",
-     {"VOLL": None, "VIEL": "Artikel ab Schweizer Lager – viele in 2–3 Werktagen bei dir, ", "KAUM": "Artikel ab Schweizer Lager – "},
+    ({"blitzversand-schweiz"}, {"seo_d"}, r"Artikel ab Schweizer Lager – in 5–20 Werktagen bei dir, ",
+     {"VOLL": None, "VIEL": "Artikel ab Schweizer Lager – viele in 5–20 Werktagen bei dir, ", "KAUM": "Artikel ab Schweizer Lager – "},
      "T"),
     # Gegensatz zur übrigen Ware = implizites «diese hier sind schneller» (Prüfung S3 14.10. spät; Wächter: tempo.kontrast). Gemessen live:
     # blitzversand-highlights profil 0/22 (alle General profile, Kasse 10–20 Werktage), blitzversand-schweiz profil 69 %
@@ -986,18 +986,18 @@ R4 = [
      {"VOLL": None, "VIEL": " Ware ohne Schweizer Lager kommt direkt ab Werk und braucht 10–20 Werktage.", "KAUM": ""}, "T"),
     # Allgemeine Muster (nur mit Liefer-Substantiv — Regel 9b: «Schnellladegerät», «am schnellsten wachsende»)
     (None, {"html", "seo_d"}, r"[Ss]chnelle Lieferung aus der Schweiz",
-     {"VOLL": "ab Schweizer Lager, meist 2–3 Werktage", "VIEL": "vieles ab Schweizer Lager, meist 2–3 Werktage",
+     {"VOLL": "ab Schweizer Lager, 5–20 Werktage", "VIEL": "vieles ab Schweizer Lager, 5–20 Werktage",
       "KAUM": "Lieferung in die ganze Schweiz"}, "T"),
     (None, {"html", "seo_d"}, r"Blitzversand aus der Schweiz",
-     {"VOLL": "ab Schweizer Lager, meist 2–3 Werktage", "VIEL": "vieles ab Schweizer Lager, meist 2–3 Werktage",
+     {"VOLL": "ab Schweizer Lager, 5–20 Werktage", "VIEL": "vieles ab Schweizer Lager, 5–20 Werktage",
       "KAUM": "Lieferung in die ganze Schweiz"}, "T"),
     # VOLL ohne zweites «Ab Schweizer Lager» (kostueme-fasnacht sagt es im Satz davor schon: «… aus Schweizer Lager — …»)
-    (None, {"html", "seo_d"}, r"Schnelle CH-Lieferung, meist in 2–3 Werktagen; das genaue Datum steht beim Artikel und in der Kasse\.",
-     {"VOLL": "Lieferung meist in 2–3 Werktagen; das genaue Datum steht beim Artikel und in der Kasse.",
-      "VIEL": "Vieles ab Schweizer Lager, meist in 2–3 Werktagen; das genaue Datum steht beim Artikel und in der Kasse.",
+    (None, {"html", "seo_d"}, r"Schnelle CH-Lieferung, in 5–20 Werktagen; das genaue Datum steht beim Artikel und in der Kasse\.",
+     {"VOLL": "Lieferung in 5–20 Werktagen; das genaue Datum steht beim Artikel und in der Kasse.",
+      "VIEL": "Vieles ab Schweizer Lager, in 5–20 Werktagen; das genaue Datum steht beim Artikel und in der Kasse.",
       "KAUM": "Das genaue Lieferdatum steht beim Artikel und in der Kasse."}, "T"),
     (None, {"html", "seo_d"}, r"vieles ab (Schweizer |CH-)Lager mit Blitzversand",
-     {"VOLL": r"vieles ab \1Lager, meist 2–3 Werktage", "VIEL": r"vieles ab \1Lager, meist 2–3 Werktage",
+     {"VOLL": r"vieles ab \1Lager, 5–20 Werktage", "VIEL": r"vieles ab \1Lager, 5–20 Werktage",
       "KAUM": r"vieles ab \1Lager"}, "TL"),
     (None, {"html"}, r"Dank Blitzversand und bequemem Kauf auf Rechnung",
      alle("Dank bequemem Kauf auf Rechnung", VOLL="Dank Versand ab Schweizer Lager und bequemem Kauf auf Rechnung"), "T"),
@@ -1006,19 +1006,19 @@ R4 = [
     (None, {"html", "seo_d"}, r", die in die ganze Schweiz blitzschnell zu dir kommt", NICHT_VOLL(", mit Lieferung in die ganze Schweiz"),
      "T"),
     (None, {"html", "seo_d"}, r" blitzschnell(?= (?:zu|bei) dir)", NICHT_VOLL(""), "T"),
-    (None, {"html", "seo_d"}, r"(liegen|liegt)((?: im Schweizer Lager| bei uns in der Schweiz)?)(: | — | – )Lieferung meist in "
-                              r"2–3 Werktagen",
-     {"VOLL": None, "VIEL": r"\1\2\3Lieferung für viele Artikel in 2–3 Werktagen",
+    (None, {"html", "seo_d"}, r"(liegen|liegt)((?: im Schweizer Lager| bei uns in der Schweiz)?)(: | — | – )Lieferung in "
+                              r"5–20 Werktagen",
+     {"VOLL": None, "VIEL": r"\1\2\3Lieferung für viele Artikel in 5–20 Werktagen",
       "KAUM": r"\1\2\3das genaue Lieferdatum steht beim Artikel"}, "T"),
-    (None, {"html", "seo_d"}, r"(ab Schweizer Lager) – Lieferung meist in 2–3 Werktagen",
-     {"VOLL": None, "VIEL": r"\1 – Lieferung für viele Artikel in 2–3 Werktagen", "KAUM": r"\1 – Lieferdatum beim Artikel"}, "T"),
-    (None, {"html"}, r"Aus der Schweiz, meist in 2–3 Werktagen\.",
-     {"VOLL": None, "VIEL": "Vieles aus der Schweiz, meist in 2–3 Werktagen.", "KAUM": "Die Lieferzeit steht bei jedem Artikel."}, "T"),
-    (None, {"html", "seo_d"}, r"(ab Schweizer Lager), meist in 2–3 Werktagen bei dir",
-     {"VOLL": None, "VIEL": r"\1, viele Artikel meist in 2–3 Werktagen bei dir", "KAUM": r"\1"}, "T"),
-    (None, {"html", "seo_d"}, r"vieles ab Schweizer Lager meist in 2–3 Werktagen",
+    (None, {"html", "seo_d"}, r"(ab Schweizer Lager) – Lieferung in 5–20 Werktagen",
+     {"VOLL": None, "VIEL": r"\1 – Lieferung für viele Artikel in 5–20 Werktagen", "KAUM": r"\1 – Lieferdatum beim Artikel"}, "T"),
+    (None, {"html"}, r"Aus der Schweiz, in 5–20 Werktagen\.",
+     {"VOLL": None, "VIEL": "Vieles aus der Schweiz, in 5–20 Werktagen.", "KAUM": "Die Lieferzeit steht bei jedem Artikel."}, "T"),
+    (None, {"html", "seo_d"}, r"(ab Schweizer Lager), in 5–20 Werktagen bei dir",
+     {"VOLL": None, "VIEL": r"\1, viele Artikel in 5–20 Werktagen bei dir", "KAUM": r"\1"}, "T"),
+    (None, {"html", "seo_d"}, r"vieles ab Schweizer Lager in 5–20 Werktagen",
      {"VOLL": None, "VIEL": None, "KAUM": "vieles ab Schweizer Lager"}, "TL"),
-    (None, {"html", "seo_d"}, r"viele Artikel ab Schweizer Lager meist in 2–3 Werktagen",
+    (None, {"html", "seo_d"}, r"viele Artikel ab Schweizer Lager in 5–20 Werktagen",
      {"VOLL": None, "VIEL": None, "KAUM": "viele Artikel ab Schweizer Lager"}, "TL"),
     # liefer_seo (versprechen_regel.json): unbelegtes «schnell» ohne Lagerbezug → Lieferung in die ganze Schweiz bzw. nur Adjektiv weg
     (None, {"html", "seo_d"}, r"[Ss]chnell(?:e|er|en)?\s+(?:CH-|EU-)?(?P<nomen>Lieferung|Versand|Zustellung)"
@@ -2045,16 +2045,16 @@ def selbsttest(laut=True):
               n["seo_d"] == "Clever packen. Versand in der Schweiz ab CHF 50 gratis."))
     n, f, o, r = lauf("ft-herrenkostuem", "<p>Kostüme &amp; Verkleidung für Herren – schnelle Lieferung aus der Schweiz.</p>",
                       tiers={"T": "VOLL", "L": "VOLL"})
-    t.append(("Tempo-Tor VOLL: «schnelle Lieferung aus der Schweiz» → «ab Schweizer Lager, meist 2–3 Werktage»",
-              n["html"] == "<p>Kostüme &amp; Verkleidung für Herren – ab Schweizer Lager, meist 2–3 Werktage.</p>"))
+    t.append(("Tempo-Tor VOLL: «schnelle Lieferung aus der Schweiz» → «ab Schweizer Lager, 5–20 Werktage»",
+              n["html"] == "<p>Kostüme &amp; Verkleidung für Herren – ab Schweizer Lager, 5–20 Werktage.</p>"))
     n, f, o, r = lauf("ft-pluesch", "<p>Kuschelige Plüschtiere – schnelle Lieferung aus der Schweiz.</p>",
                       tiers={"T": "KAUM", "L": "VIEL"})
     t.append(("Tempo-Tor KAUM: → «Lieferung in die ganze Schweiz»",
               n["html"] == "<p>Kuschelige Plüschtiere – Lieferung in die ganze Schweiz.</p>"))
     n, f, o, r = lauf("ft-kinderkostuem", seo_d="Kostüme für Kinder – Tiere, Helden & mehr. Blitzversand aus der Schweiz.",
                       tiers={"T": "VOLL"})
-    t.append(("Blitzversand am Satzanfang (VOLL) → «Ab Schweizer Lager, meist 2–3 Werktage.»",
-              n["seo_d"] == "Kostüme für Kinder – Tiere, Helden & mehr. Ab Schweizer Lager, meist 2–3 Werktage."))
+    t.append(("Blitzversand am Satzanfang (VOLL) → «Ab Schweizer Lager, 5–20 Werktage.»",
+              n["seo_d"] == "Kostüme für Kinder – Tiere, Helden & mehr. Ab Schweizer Lager, 5–20 Werktage."))
     n, f, o, r = lauf("haustier-hunde", "<p>Alles für deinen Hund: Näpfe und Pflege — geprüfte Qualität für treue Begleiter. "
                                         "Gratis-Versand ab CHF 50.</p>")
     t.append(("«— geprüfte Qualität für treue Begleiter» → «— für treue Begleiter»",
@@ -2103,8 +2103,8 @@ def selbsttest(laut=True):
               and "Rückgabe" in n["seo_d"]))
     n, f, o, r = lauf("halloween", seo_d="Halloween-Kostüme online kaufen – vieles ab CH-Lager mit Blitzversand. Gratis-Versand "
                                          "ab CHF 50, 30 Tage Rückgabe.", tiers={"T": "VIEL"})
-    t.append(("Halloween-SEO VIEL: «mit Blitzversand» → «meist 2–3 Werktage», ≤ 155",
-              n["seo_d"] == "Halloween-Kostüme online kaufen – vieles ab CH-Lager, meist 2–3 Werktage. Gratis-Versand in der "
+    t.append(("Halloween-SEO VIEL: «mit Blitzversand» → «5–20 Werktage», ≤ 155",
+              n["seo_d"] == "Halloween-Kostüme online kaufen – vieles ab CH-Lager, 5–20 Werktage. Gratis-Versand in der "
                             "Schweiz ab CHF 50, 30 Tage Rückgabe." and len(n["seo_d"]) <= 155))
     n, f, o, r = lauf("halloween", "<p>Kostüme ab Schweizer Lager kommen am schnellsten – Datum in der Kasse.</p>",
                       tiers={"T": "VIEL"})
@@ -2131,12 +2131,12 @@ def selbsttest(laut=True):
     t.append(("R8: abgeschnittene Gratis-Aussage wird mit Land wieder angehängt",
               n["seo_d"] == "Aus jeder Kategorie ein Stück: Mode, Schmuck, Wohnen und mehr. Täglich neu. Gratis-Versand in der "
                             "Schweiz ab CHF 50."))
-    n, f, o, r = lauf("ft-ballone", "<p>Alles liegt im Schweizer Lager: Lieferung meist in 2–3 Werktagen. Gratis-Versand ab CHF 50.</p>",
+    n, f, o, r = lauf("ft-ballone", "<p>Alles liegt im Schweizer Lager: Lieferung in 5–20 Werktagen. Gratis-Versand ab CHF 50.</p>",
                       tiers={"T": "KAUM", "L": "VOLL"})
     t.append(("Lager-Ort bleibt, Tempo fällt bei KAUM («liegt im Schweizer Lager: das genaue Lieferdatum …»)",
               n["html"] == "<p>Alles liegt im Schweizer Lager: das genaue Lieferdatum steht beim Artikel. Gratis-Versand in der "
                            "Schweiz ab CHF 50.</p>"))
-    n, f, o, r = lauf("ft-ballone", "<p>Alles liegt im Schweizer Lager: Lieferung meist in 2–3 Werktagen.</p>", tiers={"T": "VOLL"})
+    n, f, o, r = lauf("ft-ballone", "<p>Alles liegt im Schweizer Lager: Lieferung in 5–20 Werktagen.</p>", tiers={"T": "VOLL"})
     t.append(("dieselbe Aussage bei VOLL (≥ 95 % profil-ch-lager) bleibt", not f))
     kom = '<p>Gratis-Versand ab CHF 50.</p><!-- interne Notiz: schnelle Lieferung, Gratis-Versand ab CHF 50 -->'
     n, f, o, r = lauf("x", kom)
@@ -2168,16 +2168,16 @@ def selbsttest(laut=True):
     # Eine Regelquelle: Schwellen/Land/Premium aus versprechen_regel.json, TEIL-Band weg (Befunde Inhalt R4 + Code Regelsätze)
     t.append(("Stufen aus der Regeldatei: 0.37 → KAUM, 0.5 → VIEL, 0.95 → VOLL (TEIL-Band weg)",
               (stufe(0.37), stufe(0.5), stufe(0.949), stufe(0.95)) == ("KAUM", "VIEL", "VIEL", "VOLL")))
-    n, f, o, r = lauf("beauty-haar", "<p>Haarpflege — kuratierte Auswahl, viele Artikel ab Schweizer Lager meist in 2–3 Werktagen. "
+    n, f, o, r = lauf("beauty-haar", "<p>Haarpflege — kuratierte Auswahl, viele Artikel ab Schweizer Lager in 5–20 Werktagen. "
                                      "Gratis-Versand ab CHF 50 · 30 Tage Rückgabe.</p>", tiers={"T": "KAUM", "L": "VIEL"})
     t.append(("beauty-haar 37 %: Werktage weg, Lager-Ort bleibt, Wächter-Rest R4 = 0",
               "viele Artikel ab Schweizer Lager. Gratis-Versand in der Schweiz ab CHF 50" in n["html"] and "Werktag" not in n["html"]
               and "R4" not in r["rot"]))
-    bv = ("<p>Alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder "
+    bv = ("<p>Alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder "
           "Produktseite und in der Kasse.</p>")
     n, f, o, r = lauf("blitzversand-schweiz", bv, tiers={"T": "VIEL"})
     t.append(("blitzversand-schweiz 69 %: «Vieles, was …» statt Allquantor, Wächter-Rest R4 = 0",
-              n["html"].startswith("<p>Vieles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen") and "R4" not in r["rot"]))
+              n["html"].startswith("<p>Vieles, was bei uns in der Schweiz liegt — in 5–20 Werktagen") and "R4" not in r["rot"]))
     n, f, o, r = lauf("x", "<p>Viele Masken ab Schweizer Lager.</p>", titel="🇨🇭 Alles ab Schweizer Lager", tiers={"T": "KAUM"})
     t.append(("Lager-Ort ohne Tempo-Wort (Text und Titel) → kein Rest", not r["rot"] and not r["manuell"]))
     n, f, o, r = lauf("fortura-weihnachten", "<p>Verwandle dein Zuhause – mit stimmungsvoller Weihnachtsdeko, die in die ganze "
@@ -2187,10 +2187,10 @@ def selbsttest(laut=True):
     t.append(("TEMPO_RX aus der Regeldatei: «blitzschnell zu dir» ja, «blitzschnelle Raumerfrischung» nein",
               bool(TEMPO_RX.search("die blitzschnell zu dir kommt")) and not TEMPO_RX.search("für blitzschnelle Raumerfrischung")))
     n, f, o, r = lauf("kostueme-fasnacht", "<p>Kostüme &amp; Verkleidung aus Schweizer Lager — Fasnacht, Halloween, Motto-Partys. "
-                                           "Schnelle CH-Lieferung, meist in 2–3 Werktagen; das genaue Datum steht beim Artikel und in "
+                                           "Schnelle CH-Lieferung, in 5–20 Werktagen; das genaue Datum steht beim Artikel und in "
                                            "der Kasse.</p>", tiers={"T": "VOLL"})
     t.append(("kostueme-fasnacht VOLL: kein zweites «Ab Schweizer Lager»",
-              n["html"].count("Schweizer Lager") == 1 and "Lieferung meist in 2–3 Werktagen; das genaue Datum" in n["html"]))
+              n["html"].count("Schweizer Lager") == 1 and "Lieferung in 5–20 Werktagen; das genaue Datum" in n["html"]))
     # R6-Nähe + feste Satzenden (Befund Inhalt R6)
     n, f, o, r = lauf("trends-gadgets", "<p>Gadgets. Profitiere von unserem Gratis-Versand ab CHF 50 und einem sorgenfreien "
                                         "30-Tage-Rückgaberecht für alle deine Einkäufe in der Schweiz.</p>")
@@ -2344,7 +2344,7 @@ def selbsttest(laut=True):
     n, f, o, r = lauf("blitzversand-highlights", bh, tiers={"T": "KAUM", "L": "VOLL"})
     t.append(("blitzversand-highlights KAUM (0/22 profil): Gegensatz-Satz weg, Wächter-Rest R4 = 0",
               "übrige Katalog" not in n["html"] and "Werktage" not in n["html"] and "R4" not in r["rot"]))
-    bs = ("<p>Vieles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder "
+    bs = ("<p>Vieles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder "
           "Produktseite und in der Kasse. Was hier nicht steht, kommt direkt ab Werk und braucht 10–20 Werktage. Gratis-Versand in der "
           "Schweiz ab CHF 50, 30 Tage Rückgabe.</p>")
     n, f, o, r = lauf("blitzversand-schweiz", bs, tiers={"T": "VIEL"})

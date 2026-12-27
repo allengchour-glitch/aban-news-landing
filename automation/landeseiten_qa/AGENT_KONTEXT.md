@@ -18,7 +18,7 @@ Du prüfst **Kunden-Landeseiten eines Schweizer Onlineshops** so, wie eine Kundi
 
 ## Shop-Fakten
 - Domain luxestyle.ch, Shopify (Theme Horizon, angepasst), Deutsch (Standard) + Französisch (`/fr`), Markt CH + Liechtenstein, Währung CHF. Schweizer Schreibweise (**kein ß**).
-- Meiste Ware kommt per **Direktversand aus Asien: Lieferung 10–20 Werktage** (ehrlich so angeschrieben); Ware **ab Schweizer Lager** (Badge «🇨🇭 Ab Schweizer Lager»): meist 2–3 Werktage. Gratis-Versand in der Schweiz ab CHF 50 nach Rabatt, sonst CHF 7.00. 30 Tage Rückgabe (ausser selbst gestaltete Artikel). Zahlung: TWINT, Klarna (Rechnung), Karten, PayPal, Apple/Google Pay.
+- Meiste Ware kommt per **Direktversand aus Asien: Lieferung 10–20 Werktage** (ehrlich so angeschrieben); Ware **ab Schweizer Lager** (Badge «🇨🇭 Ab Schweizer Lager»): 5–20 Werktage. Gratis-Versand in der Schweiz ab CHF 50 nach Rabatt, sonst CHF 7.00. 30 Tage Rückgabe (ausser selbst gestaltete Artikel). Zahlung: TWINT, Klarna (Rechnung), Karten, PayPal, Apple/Google Pay.
 - Ehrlichkeitsregeln des Betreibers: keine erfundenen Bewertungen/Verkaufszahlen/Knappheit (kein Countdown, kein «nur noch n»), keine Heilversprechen, **kein Weihnachts-Liefertermin versprochen**.
 - «Selbst gestalten»-Produkte (Shirt, Hoodie, Tasse, Bügeltransfer, Hardcase, Notizbuch) laufen über einen Editor; dort kann der Kaufweg anders sein.
 

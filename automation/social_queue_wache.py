@@ -56,9 +56,9 @@ IMMER_FALSCH = re.compile(r"(link in (der )?bio|#fyp\b|#foryou\b|#viral\b)", re.
 ZUSAGE_LEDGER = os.path.join(ROOT, "dropship", "_social_queue_zusage.tsv")
 MARKE_PROFIL = "profil-ch-lager"     # Versandprofil «CH-Lager» (ch_lager_profil.py) — nur dann rechnet die Kasse kurz
 KANON = {
-    True:  {"captionTiktok": "Ab Schwiizer Lager – meist i 2–3 Wärchtäg bi dir.",
-            "captionInstagram": "📦 Ab Schwiizer Lager · meist 2–3 Wärchtäg",
-            "lieferzeit": "meist 2–3 Werktage ab Schweizer Lager (Fortura)"},
+    True:  {"captionTiktok": "Ab Schwiizer Lager – i 5–20 Wärchtäg bi dir.",
+            "captionInstagram": "📦 Ab Schwiizer Lager · 5–20 Wärchtäg",
+            "lieferzeit": "5–20 Werktage ab Schweizer Lager (Fortura)"},
     False: {"captionTiktok": "Ab Schwiizer Lager – s genaue Lieferdatum gsehsch bim Artikel.",
             "captionInstagram": "📦 Ab Schwiizer Lager · Lieferdatum bim Artikel",
             "lieferzeit": "ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse"},
@@ -347,11 +347,11 @@ def selbsttest():
            ("captionInstagram", "📦 Ab Schwiizer Lager · 1-2 Arbeitstage")]
     neg = [("captionTiktok", "Antwort in 1–2 Tagen"),
            ("captionTiktok", "Hund 1-2 Jahre alt · ab Lager"),
-           ("captionInstagram", "📦 Ab Schwiizer Lager · 2–3 Wärchtäg"),
-           ("captionTiktok", "Ab Schwiizer Lager – i 2–3 Wärchtäg bi dir."),
+           ("captionInstagram", "📦 Ab Schwiizer Lager · 5–20 Wärchtäg"),
+           ("captionTiktok", "Ab Schwiizer Lager – i 5–20 Wärchtäg bi dir."),
            ("captionTiktok", "Ab Lager · 11–2 Tage? nein: 12 Tage"),
            ("captionInstagram", "Grösse 1-2 Jahre (Kinder) · Versand ab Lager"),
-           ("lieferzeit", "meist 2–3 Werktage ab Schweizer Lager (Fortura)")]
+           ("lieferzeit", "5–20 Werktage ab Schweizer Lager (Fortura)")]
     for f, t in pos:
         ok(bool(zusage_treffer(t, f)), f"erkennt   [{f}] {t}")
     for f, t in neg:
@@ -365,8 +365,8 @@ def selbsttest():
          "captionInstagram": "Hook\n📦 Ab Schwiizer Lager · 1–2 Wärchtäg · Original HARIBO\n#x",
          "lieferzeit": "1-2 Werktage ab Schweizer Lager (Fortura)"}
     a, m = zusage_umschreiben(e, True)
-    ok(a["captionTiktok"][1] == "Hook\nAb Schwiizer Lager – meist i 2–3 Wärchtäg bi dir. Original BRUDER.\n#x", "TikTok mit Profil, Zusatz bleibt")
-    ok(a["captionInstagram"][1] == "Hook\n📦 Ab Schwiizer Lager · meist 2–3 Wärchtäg · Original HARIBO\n#x", "Instagram mit Profil, Zusatz bleibt")
+    ok(a["captionTiktok"][1] == "Hook\nAb Schwiizer Lager – i 5–20 Wärchtäg bi dir. Original BRUDER.\n#x", "TikTok mit Profil, Zusatz bleibt")
+    ok(a["captionInstagram"][1] == "Hook\n📦 Ab Schwiizer Lager · 5–20 Wärchtäg · Original HARIBO\n#x", "Instagram mit Profil, Zusatz bleibt")
     ok(a["lieferzeit"][1] == KANON[True]["lieferzeit"] and not m, "lieferzeit mit Profil")
     a, m = zusage_umschreiben(e, False)
     ok(a["captionTiktok"][1] == "Hook\nAb Schwiizer Lager – s genaue Lieferdatum gsehsch bim Artikel. Original BRUDER.\n#x", "TikTok ohne Profil")

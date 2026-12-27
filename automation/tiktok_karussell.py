@@ -973,7 +973,7 @@ def liefer_zeile(produkte):
         else:
             arten.add("?")
     if arten == {"ch"}:
-        return "Ab Schweizer Lager · meist 2–3 Werktage"
+        return "Ab Schweizer Lager · 5–20 Werktage"
     if arten == {"cj"}:
         return "Lieferung in die Schweiz 10–20 Werktage"   # LI 15–45 T (CLAUDE.md 09.10.) — darum mit Land
     return ""
@@ -1064,14 +1064,14 @@ def preistext(produkt, mit_variantenhinweis=False):
 def laden_zeile(tags=None):
     """Ehrliche Laden-Zeile statt Rabatt-Push (Kundenfeedback 05.09.: «zu fest KI, wie Scam»).
     Lieferzeit nur nennen, wenn sie fuer DIESES Produkt belegt ist (Tag ch-lager + profil-ch-lager = Versandprofil
-    «CH-Lager», Kasse 2–3 Werktage seit 13.10.2026 — vorher hier «1–2», zu kurz; ch-lager ohne Zeichen rechnet die Kasse bis
+    «CH-Lager», Kasse 5–20 Werktage seit 27.12.2026 — vorher hier «1–2» und «2–3», zu kurz; ch-lager ohne Zeichen rechnet die Kasse bis
     Stufe 3 mit Direktversand-Zeiten → nur Verweis aufs Datum; CJ = 10–20 Werktage); bei gemischten Beitraegen steht sie auf
     jeder Produktseite."""
     t = {x.lower() for x in (tags or [])}
     if tags is None:
         liefer = "Lieferzeit steht auf jeder Produktseite"
     elif "ch-lager" in t and "profil-ch-lager" in t:
-        liefer = "Versand ab Schweizer Lager, meist in 2–3 Werktagen"
+        liefer = "Versand ab Schweizer Lager, in 5–20 Werktagen"
     elif "ch-lager" in t:
         liefer = "Ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse"
     else:

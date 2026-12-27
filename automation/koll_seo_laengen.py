@@ -116,8 +116,8 @@ AUSSAGEN = [
     (re.compile(r"gratis[- ]?versand|versand\b[^.]*\bgratis|gratis ab CHF|versand(?:kosten)?frei", re.I), 90),
     (re.compile(r"\b\d+\s*Tage\s+Rückgabe|Rückgaberecht", re.I), 50),
     (re.compile(r"klarna|twint|auf Rechnung", re.I), 45),
-    # 14.10.2026: Kasse zeigt ab Schweizer Lager «meist 2–3 Werktage» (P1D + 1–2 T), nicht mehr 1–2
-    (re.compile(r"(?:in |meist )2[–-]3 Werktage", re.I), 55),
+    # 14.10.2026: Kasse zeigt ab Schweizer Lager «meist 2–3 Werktage» (P1D + 1–2 T), nicht mehr 1–2; seit 27.12.2026 5–20 (P1D + 4–19 T)
+    (re.compile(r"(?<!\d)5[–-]20 Werktage", re.I), 55),
     # unbelegte Sammelversprechen (für CJ-Ware aus China ist «EU-Versand»/«Blitzversand» falsch) → Rauschen.
     # 14.10.2026 S3: + «Geprüfte Angaben», «schnelle Lieferung», «schnell geliefert», «Premium-Qualität/-Marken»;
     # VOR der Schweiz-Zeile, sonst zählt «schnelle Lieferung in die Schweiz» als Liefer-Aussage (35) statt als Rauschen
@@ -647,7 +647,7 @@ def selbsttest():
          "entdecken. Versandfrei CH ab CHF 50, 30 Tage Rückgabe. –10% mit Code WELCOME10.")
     t.append(("«Versandfrei CH ab CHF 50» zählt als Versand-Aussage (Gewicht 90)",
               gewicht("Versandfrei CH ab CHF 50") == 90 and "Versandfrei CH ab CHF 50" in kuerzen_beschreibung(w)))
-    t.append(("«meist 2–3 Werktage» geschützt (55), «1–2» nicht mehr", gewicht("Lieferung meist 2–3 Werktage") == 55
+    t.append(("«5–20 Werktage» geschützt (55), «1–2» nicht mehr", gewicht("Lieferung 5–20 Werktage") == 55
               and gewicht("in 1–2 Werktagen") is None))
     t.append(("≤160 bleibt unverändert", kuerzen_beschreibung("Kurz. Gratis-Versand in der Schweiz ab CHF 50.")
               == "Kurz. Gratis-Versand in der Schweiz ab CHF 50."))

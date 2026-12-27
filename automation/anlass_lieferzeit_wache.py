@@ -128,12 +128,12 @@ MONAT_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", 
 # ---- KASSEN-REGEL (08.12.2026) — Nachbildung der Rechnung, die Produktseite und Warenkorb im Live-Theme führen (Quelle siehe Kopf) -------------------------
 KASSE_SCHLUSS = 12                 # Bestellschluss, volle Stunde Schweizer Zeit; ab dann (und am Sa/So) zählt der nächste Werktag
 KASSE_BEARBEITUNG = 1              # Werktage — deliveryPromiseSettings.processingTime P1D (Admin-API, gemessen 08.12.2026)
-KASSE_TRANSIT = (1, 2)             # Werktage Transit im Profil «CH-Lager», Zone Schweiz (Liquid: lx_tmin/lx_tmax; Gesamt 2–3 = versand_transit_regel.json)
+KASSE_TRANSIT = (4, 19)            # 27.12.2026 (vorher 1–2): Werktage Transit im Profil «CH-Lager», Zone Schweiz (Liquid: lx_tmin/lx_tmax; Gesamt 5–20 = versand_transit_regel.json)
 KASSE_FEIERTAGE = ("12-25", "01-01")   # Monat-Tag; die Kasse zählt sie nicht (gemessen 02.12.2026)
 KASSE_SUCHLAUF = 35                # Obergrenze der Schleife im Liquid (1..35 Tage)
 # Zeilenstücke der Live-Liquid-Rechnung, auf die die Nachbildung baut; fehlt eines im Live-Theme, hat jemand die Kasse umgestellt → Befund statt falschem Datum.
 KASSEN_REGEL_TEILE = (
-    "{%- assign lx_tmin = 1 -%}{%- assign lx_tmax = 2 -%}",
+    "{%- assign lx_tmin = 4 -%}{%- assign lx_tmax = 19 -%}",
     "{%- assign lx_von = 1 | plus: lx_tmin -%}",
     "{%- if lx_h >= 12 or lx_w == 0 or lx_w == 6 -%}{%- assign lx_von = lx_von | plus: 1 -%}{%- endif -%}",
     "{%- assign lx_bis = lx_von | plus: lx_tmax | minus: lx_tmin -%}",
@@ -151,11 +151,11 @@ def ist_kassen_werktag(d):
     return d.weekday() < 5 and d.strftime("%m-%d") not in KASSE_FEIERTAGE
 
 
-def kassen_fenster(tag, stunde, transit=KASSE_TRANSIT):
+def kassen_fenster(tag, stunde, transit=None):
     """Das Lieferfenster (von, bis), das Produktseite und Kasse für Ware im Profil «CH-Lager» zeigen, wenn am Kalendertag `tag` zur Stunde `stunde` (0–23, Schweizer Zeit)
     bestellt wird. Gleiche Rechnung wie der Liquid-Block «lux_delivery»: von = (1 + Bearbeitung + transit_min)-ter Werktag nach dem Bestelltag (+1 ab Bestellschluss und am Sa/So),
     bis = von + (transit_max − transit_min) Werktage; der Bestelltag selbst zählt nie."""
-    tmin, tmax = transit
+    tmin, tmax = transit or KASSE_TRANSIT
     von = KASSE_BEARBEITUNG + tmin
     if stunde >= KASSE_SCHLUSS or tag.weekday() >= 5:
         von += 1
@@ -175,7 +175,7 @@ def kassen_fenster(tag, stunde, transit=KASSE_TRANSIT):
     return f, t
 
 
-def kassen_letzter_bestelltag(lieferdatum, transit=KASSE_TRANSIT):
+def kassen_letzter_bestelltag(lieferdatum, transit=None):
     """Letzter Werktag, an dem eine Bestellung VOR dem Bestellschluss (12 Uhr) laut Kasse noch bis zum Lieferdatum ankommt (Ende des Fensters ≤ Lieferdatum).
     Beispiel: Lieferdatum Do 24.12.2026 → Mo 21.12. (Mi 23.–Do 24.12.); schon Di 22.12. 10 Uhr zeigt die Kasse 24.–28.12."""
     d = lieferdatum
@@ -1592,7 +1592,7 @@ def _neue_pruefungen():
         (kassen_letzter_bestelltag(D(2026, 10, 31)), D(2026, 10, 27), "letzter Bestelltag für Sa 31.10.: Di 27.10."),
         (kassen_letzter_bestelltag(D(2026, 12, 28)), D(2026, 12, 22), "letzter Bestelltag für Mo 28.12.: Di 22.12. (Weihnachten zählt nicht)"),
         (_bestelltag_invariante(), True, "letzter Bestelltag: 200 Lieferdaten — Werktag, trägt, und der nächste Werktag trägt nicht mehr"),
-        ((KASSE_BEARBEITUNG + KASSE_TRANSIT[0], KASSE_BEARBEITUNG + KASSE_TRANSIT[1]), _transit_regel_ch_lager(), "Kassen-Konstanten = Gesamt-Zusage CH-Lager (versand_transit_regel.json)"),
+        ((KASSE_BEARBEITUNG + _TRANSIT_ECHT[0], KASSE_BEARBEITUNG + _TRANSIT_ECHT[1]), _transit_regel_ch_lager(), "Kassen-Konstanten = Gesamt-Zusage CH-Lager (versand_transit_regel.json)"),
         (letzter_werktag_bis(D(2026, 12, 20)), D(2026, 12, 18), "letzter Werktag bis So 20.12. = Fr 18.12."),
         (letzter_werktag_bis(D(2026, 12, 25)), D(2026, 12, 24), "letzter Werktag bis Fr 25.12. (Feiertag) = Do 24.12."),
         # ---- 1) schnell_bis = min(Zusage, Kassen-Tag)
@@ -1711,7 +1711,20 @@ def _neue_pruefungen():
     return p
 
 
+_TRANSIT_ECHT = KASSE_TRANSIT
+
+
 def selbsttest():
+    """Die Orakel stammen von der Kasse vom 08.12.2026 (Transit 1–2) und prüfen die RECHNUNG; die heutigen Konstanten prüft der Abgleich mit der Regeldatei."""
+    global KASSE_TRANSIT
+    KASSE_TRANSIT = (1, 2)
+    try:
+        return _selbsttest()
+    finally:
+        KASSE_TRANSIT = _TRANSIT_ECHT
+
+
+def _selbsttest():
     f = 0
     mo = dt.date(2026, 10, 12)  # Montag
     WT7 = {"schnell": 7, "langsam": 12, "zusage_langsam_max": 21}   # Kalibrierung vom 29.11.2026 (vorsichtige Annahme, kein Messwert)

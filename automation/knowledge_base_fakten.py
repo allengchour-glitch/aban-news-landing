@@ -26,11 +26,11 @@ FAKTEN = {   # handle → (feld, wert, beleg)
         "LuxeStyle CH ist ein Einzelunternehmen von Alleng Chour aus Belp, gegründet 2026. Der Shop bietet eine Auswahl von über "
         "40'000 Artikeln aus Mode, Schmuck & Uhren, Beauty, Technik und Wohnen und liefert in die Schweiz und nach Liechtenstein. "
         "Der grösste Teil wird direkt ab Lieferantenlager verschickt (in die Schweiz 10–20 Werktage); Artikel ab Schweizer Lager "
-        "kommen meist in 2–3 Werktagen — das genaue Datum steht beim Artikel und in der Kasse. Nach Liechtenstein "
+        "kommen in 5–20 Werktagen — das genaue Datum steht beim Artikel und in der Kasse. Nach Liechtenstein "
         "kostet der Versand CHF 14.90 und dauert 15–45 Tage. Bezahlung mit TWINT, Klarna, Karte, PayPal, Apple Pay oder "
         "Google Pay; 30 Tage Rückgabe.",
         "Versand-/Rückgabe-Richtlinie (CH + LI seit 09.10.2026), AGB (Zahlungsmittel), Impressum, /pages/ueber-uns; "
-        "13.10.2026: CH-Lager 1–2 → meist 2–3 Werktage (Kasse: Bearbeitung P1D + Transit 1–2, Profil «CH-Lager»), EU-Lager-Satz 2–7 "
+        "27.12.2026: CH-Lager 2–3 → 5–20 Werktage (Kasse: Bearbeitung P1D + Transit 4–19, Profil «CH-Lager»; gemessen 0 von 3 Bestellungen in 2–3), EU-Lager-Satz 2–7 "
         "gestrichen (die Kasse rechnet für eu-lager-Ware 10–20) — Wächter: kassen_lieferdatum_wache.py «ZUSAGE CH-LAGER»"),
     "target_audience": ("value_string",
         "Erwachsene in der Schweiz und in Liechtenstein, die online Mode, Schmuck & Uhren, Beauty, Technik und Wohnideen zu "

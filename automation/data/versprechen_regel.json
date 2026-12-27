@@ -697,7 +697,7 @@
       ],
       "qualifiziert": "(?<![\\w])(?:viele[sn]?|fast\\s+alles|ein(?:en)?\\s+(?:gro(?:ss|ß)en?\\s+)?Teil|teilweise|zum\\s+Teil|einige|manche)(?![\\w])|genaue\\s+(?:Liefer)?datum",
       "qualifiziert_nicht": "(?<![\\w])(?<!fast )(?:alles|alle\\s+(?:Artikel|Produkte|Sachen))(?![\\w])",
-      "_qualifiziert_hinweis": "Ein Allquantor im selben Satzteil («Alles, was bei uns in der Schweiz liegt — meist 2–3 Werktage, das genaue Lieferdatum …», «Alle Artikel liegen im Schweizer Lager») hebt die Einschränkung auf — «Fast alles» nicht (S3 Schritt 3: blitzversand-schweiz bis Stufe 3 «Fast alles …»).",
+      "_qualifiziert_hinweis": "Ein Allquantor im selben Satzteil («Alles, was bei uns in der Schweiz liegt — 5–20 Werktage, das genaue Lieferdatum …», «Alle Artikel liegen im Schweizer Lager») hebt die Einschränkung auf — «Fast alles» nicht (S3 Schritt 3: blitzversand-schweiz bis Stufe 3 «Fast alles …»).",
       "lager_ort": [
         "(?<![\\w])(?:ab|aus|in|im)\\s+(?:dem\\s+|unserem\\s+)?(?:Schweizer|CH)[- ]?Lager"
       ],
@@ -873,38 +873,38 @@
         ]
       ],
       [
-        "Halloween: viele Artikel ab Schweizer Lager (meist 2–3 Werktage), das genaue Datum steht beim Artikel",
+        "Halloween: viele Artikel ab Schweizer Lager (5–20 Werktage), das genaue Datum steht beim Artikel",
         0.59,
         []
       ],
       [
-        "Haarpflege — viele Artikel ab Schweizer Lager meist in 2–3 Werktagen",
+        "Haarpflege — viele Artikel ab Schweizer Lager in 5–20 Werktagen",
         0.37,
         [
           "R4"
         ]
       ],
       [
-        "Alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir",
+        "Alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir",
         0.69,
         [
           "R4"
         ]
       ],
       [
-        "Alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
+        "Alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
         0.69,
         [
           "R4"
         ]
       ],
       [
-        "Fast alles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen, das genaue Lieferdatum steht beim Artikel",
+        "Fast alles, was bei uns in der Schweiz liegt — in 5–20 Werktagen, das genaue Lieferdatum steht beim Artikel",
         0.69,
         []
       ],
       [
-        "Alle Artikel liegen im Schweizer Lager: Lieferung meist in 2–3 Werktagen, das genaue Datum steht beim Artikel",
+        "Alle Artikel liegen im Schweizer Lager: Lieferung in 5–20 Werktagen, das genaue Datum steht beim Artikel",
         0.6,
         [
           "R4"
@@ -1028,12 +1028,12 @@
         []
       ],
       [
-        "Vieles, was bei uns in der Schweiz liegt — meist in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
+        "Vieles, was bei uns in der Schweiz liegt — in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
         0.69,
         []
       ],
       [
-        "Artikel ab Schweizer Lager – viele in 2–3 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
+        "Artikel ab Schweizer Lager – viele in 5–20 Werktagen bei dir, das genaue Lieferdatum steht auf jeder Produktseite",
         0.69,
         []
       ],

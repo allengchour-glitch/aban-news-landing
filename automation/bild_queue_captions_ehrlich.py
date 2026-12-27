@@ -37,7 +37,7 @@ SCAM = re.compile(r"WELCOME10|Designer-Preis|Schreib LINK|#fyp\b|nur heute|Rabat
                   r"Spar dir|Limitiert|Nur noch|%", re.I)
 GENERISCH = {"#onlineshopping", "#sale", "#fyp", "#viral", "#shopping", "#neu", "#trend", "#trending", "#luxestyle", "#schweiz"}
 LIEFERSATZ = re.compile(r"Werktag|Lieferung|Versand|Schweizer Lager|Lieferzeit", re.I)
-ALTE_ZUSAGE = re.compile(r"\b1\s*[–-]\s*2\s*(?:Werk)?[Tt]ag")
+ALTE_ZUSAGE = re.compile(r"\b(?:1\s*[–-]\s*2|2\s*[–-]\s*3)\s*(?:Werk)?[Tt]ag")   # 27.12.2026: auch «meist 2–3 Werktage» ist überholt (Kasse 5–20)
 EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿⭐⭕️]")
 
 
@@ -114,7 +114,7 @@ def laden_zeile(tags):
     Zeiten → keine Zahl, nur der Verweis aufs Datum beim Artikel. Vorher pauschal «in 1–2 Werktagen» (zu kurz)."""
     t = {x.lower() for x in tags}
     if "ch-lager" in t and "profil-ch-lager" in t:
-        liefer = "Versand ab Schweizer Lager, meist in 2–3 Werktagen"
+        liefer = "Versand ab Schweizer Lager, in 5–20 Werktagen"
     elif "ch-lager" in t:
         liefer = "Ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse"
     else:

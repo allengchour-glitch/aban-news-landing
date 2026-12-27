@@ -930,7 +930,9 @@ def laufe(m):
 
 if __name__ == "__main__":
     import importlib
-    n, fehler = laufe(importlib.import_module("anlass_lieferzeit_wache"))
+    _m = importlib.import_module("anlass_lieferzeit_wache")
+    _m.KASSE_TRANSIT = (1, 2)            # 27.12.2026: die Orakel rechnen mit der Kasse vom 08.12.2026; die heutigen Zahlen prüft --selbsttest gegen die Regeldatei
+    n, fehler = laufe(_m)
     for z in fehler:
         print("FEHL", z)
     print(f"TAGESLAUF-TEST: {n} Prüfungen, {len(fehler)} rot")

@@ -33,7 +33,7 @@ DRY = os.environ.get("DRY") == "1"
 FAKTEN = [
     ("SHIPPING_POLICY", "CHF 50", "CHF 50"),
     ("SHIPPING_POLICY", "14.90", "14.90"),
-    ("SHIPPING_POLICY", "2–3 Werktage", "2–3 Werktage"),
+    ("SHIPPING_POLICY", "5–20 Werktage", "5–20 Werktage"),
     # 08.12.2026 (Befund AR-05): seit 07.12. nennt die Richtlinie die Druck-Lieferzeit als Doppelangabe «7–14 oder 10–20 Werktage» (je nach Druckpartner); hier stand noch die Einzelwendung «7–14 Werktage»
     # und meldete in jedem Aufseher-Lauf «Antwort vermutlich veraltet». Beide Antworten des Assistenten tragen die Angabe in ihrer eigenen Form (GEMESSEN 08.12.: Live-Datei = Repo-Datei, sha256 gleich):
     # die «Lieferzeit»-Antwort «7–14 Werktage oder 10–20 Werktage», die «Personalisiert»-Antwort «7–14 oder 10–20 Werktagen» (enthält die Wendung) — beide bleiben bewacht.
@@ -55,7 +55,7 @@ FAKTEN = [
     ("PAGE:kontakt-support", "Eine Telefon-Hotline gibt es bewusst nicht", "Eine Telefon-Hotline gibt es bewusst nicht"),
     ("PAGE:faq", "ab rund CHF 60 Warenwert inklusive Versand", "ab rund CHF 60 Warenwert inklusive Versand"),
     ("PAGE:faq", "ab einem Steuerbetrag von CHF 5 erhoben", "ab einem Steuerbetrag von CHF 5 erhoben"),
-    ("PAGE:faq", "Blitzversand aus dem Schweizer Lager", "Blitzversand aus dem Schweizer Lager"),
+    ("PAGE:faq", "Ab Schweizer Lager", "Ab Schweizer Lager"),
     ("PAGE:faq", "ausschliesslich an volljährige Personen ab", "ausschliesslich an volljährige Personen ab"),
     ("PAGE:garantie", "Eine separate Herstellergarantie gibt es bei Dropship-Ware nicht", "Eine separate Herstellergarantie gibt es bei Dropship-Ware nicht"),
     ("PAGE:rueckgabe", "Einen direkten Umtausch bieten wir nicht an", "Einen direkten Umtausch gibt es nicht"),
@@ -256,11 +256,11 @@ def selbsttest():
         if ist != erwartet:
             fehler.append(f"{name}: erwartet {erwartet!r}, war {ist!r}")
     quelle = open(QUELLE, encoding="utf-8").read()
-    pol_ok = {"SHIPPING_POLICY": "ab CHF 50 gratis. Liechtenstein CHF 14.90. 2–3 Werktage, 7–14 oder 10–20 Werktage (je nach Druckpartner), 10–20 Werktage, 15–45 Tage",
+    pol_ok = {"SHIPPING_POLICY": "ab CHF 50 gratis. Liechtenstein CHF 14.90. 5–20 Werktage, 7–14 oder 10–20 Werktage (je nach Druckpartner), 10–20 Werktage, 15–45 Tage",
               "REFUND_POLICY": "30-tägiges Rückgaberecht … innerhalb von 30 Tagen nach Erhalt … spätestens innerhalb von 14 Tagen nach Eingang",
               "TERMS_OF_SERVICE": "TWINT PayPal Klarna Apple Pay Google Pay", "CONTACT_INFORMATION": "info@luxestyle.ch",
               "PAGE:kontakt-support": "Antwort in der Regel innert 24 Stunden an Werktagen. Eine Telefon-Hotline gibt es bewusst nicht — schriftlich", "PAGE:versand-lieferung": "Die Sendungsnummer folgt in einer zweiten E-Mail, sobald",
-              "PAGE:faq": "dort fällt nie etwas an: Blitzversand aus dem Schweizer Lager. Einfuhrsteuer wird erst ab einem Steuerbetrag von CHF 5 erhoben — ab rund CHF 60 Warenwert inklusive Versand. Raucherzubehör — geben wir ausschliesslich an volljährige Personen ab.",
+              "PAGE:faq": "dort fällt nie etwas an: Ab Schweizer Lager. Einfuhrsteuer wird erst ab einem Steuerbetrag von CHF 5 erhoben — ab rund CHF 60 Warenwert inklusive Versand. Raucherzubehör — geben wir ausschliesslich an volljährige Personen ab.",
               "PAGE:garantie": "Eine separate Herstellergarantie gibt es bei Dropship-Ware nicht — sag uns Bescheid", "PAGE:rueckgabe": "Einen direkten Umtausch bieten wir nicht an. Am schnellsten"}
     soll(fakten_pruefen(pol_ok, quelle), [], "Quelle stimmt mit Richtlinien überein")
     pol_neu = dict(pol_ok, SHIPPING_POLICY=pol_ok["SHIPPING_POLICY"].replace("CHF 50", "CHF 60"))

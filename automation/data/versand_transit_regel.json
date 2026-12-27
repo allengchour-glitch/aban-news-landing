@@ -29,8 +29,8 @@
   "profile_zonen": {
     "CH-Lager": {
       "CH": {
-        "min_tage": 2,
-        "max_tage": 3
+        "min_tage": 5,
+        "max_tage": 20
       },
       "LI": {
         "min_tage": 15,
@@ -48,5 +48,5 @@
       }
     }
   },
-  "profile_zonen_grund": "13.10.2026 (dropship/CH-LAGER-PROFIL-2026-10-13.md): Ware ab Schweizer Lager (Fortura, Tag ch-lager) liegt im Profil «CH-Lager» mit 0.00-Tarifen unter den Namen des General profile — gemischte Körbe zahlen wie bisher, die Kasse rechnet aber mit der kurzen Transitzeit. Zusage CH 4–5 Werktage = Bearbeitung P3D (shopweit, nicht je Profil) + Transit 1–2 T; LI wie im General profile (Fortura beliefert LI nicht automatisch). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 7–17 T zurück. 13.10.2026 17:00: Betreiber stellte die Bearbeitungszeit auf 1 Werktag (P1D, «entscheide du sauber») → CH-Lager-Zusage 2–3 Werktage (P1D + Transit 1–2; Fortura versendet laut Lieferant in 1–2 Werktagen, DPD). CJ bleibt 10–20 (Transit 9–19), LI 15–45 (Transit 14–44) — die Wache zieht die Bearbeitung ab. 13.10.2026 abends (dropship/DRUCK-PROFIL-2026-10-13.md, Betreiber «versandprofil ja mache es sauber»): Profil «Druck auf Bestellung» (automation/druck_profil.py) mit 0.00-Tarifen unter den Namen des General profile für DTG-Shirts/Hoodies von Printful mit Marge ≥ 0 im schlechtesten Fall. Zusage CH 7–14 Werktage = die bestehende Zusage «7–14 Werktage · Druck auf Bestellung» (Beschreibungs-Baustein, Versandrichtlinie) = P1D + Transit 6–13; LI wie im General profile 15–45 (Transit 14–44). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 9–19 zurück."
+  "profile_zonen_grund": "27.12.2026: CH-Lager CH 2–3 → 5–20 Werktage (P1D + Transit 4–19). Gemessen an allen Bestellungen: #1031 5 Werktage bis zur Übergabe, #1059 nach 12 Werktagen offen, #1027 storniert — 0 von 3 in 2–3 (automation/ch_lager_lieferzeit_2712.py; zurück auf 2–3 erst mit Fortura-Bestätigung und belegter Zustellung). Frühere Stände: 13.10.2026 (dropship/CH-LAGER-PROFIL-2026-10-13.md): Ware ab Schweizer Lager (Fortura, Tag ch-lager) liegt im Profil «CH-Lager» mit 0.00-Tarifen unter den Namen des General profile — gemischte Körbe zahlen wie bisher, die Kasse rechnet aber mit der kurzen Transitzeit. Zusage CH 4–5 Werktage = Bearbeitung P3D (shopweit, nicht je Profil) + Transit 1–2 T; LI wie im General profile (Fortura beliefert LI nicht automatisch). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 7–17 T zurück. 13.10.2026 17:00: Betreiber stellte die Bearbeitungszeit auf 1 Werktag (P1D, «entscheide du sauber») → CH-Lager-Zusage 2–3 Werktage (P1D + Transit 1–2; Fortura versendet laut Lieferant in 1–2 Werktagen, DPD). CJ bleibt 10–20 (Transit 9–19), LI 15–45 (Transit 14–44) — die Wache zieht die Bearbeitung ab. 13.10.2026 abends (dropship/DRUCK-PROFIL-2026-10-13.md, Betreiber «versandprofil ja mache es sauber»): Profil «Druck auf Bestellung» (automation/druck_profil.py) mit 0.00-Tarifen unter den Namen des General profile für DTG-Shirts/Hoodies von Printful mit Marge ≥ 0 im schlechtesten Fall. Zusage CH 7–14 Werktage = die bestehende Zusage «7–14 Werktage · Druck auf Bestellung» (Beschreibungs-Baustein, Versandrichtlinie) = P1D + Transit 6–13; LI wie im General profile 15–45 (Transit 14–44). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 9–19 zurück."
 }

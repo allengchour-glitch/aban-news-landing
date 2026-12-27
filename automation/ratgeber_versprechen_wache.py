@@ -509,18 +509,18 @@ def versprechen_bewerten(html, infos, lang="de"):
                 if info is None:
                     continue
                 ch = info.get("ch_lager")
-                if ch and bis <= 3:
+                if ch and (von, bis) == (5, 20):
                     continue
                 befunde.append((f, "Lieferzeit %d–%d bei %s (%s)" % (von, bis, vorher[-1][2], "CH-Lager" if ch else "Direktversand 10–20")))
                 grenz.append((f, "Lieferzeit «%s» passt nicht zu %s — von Hand" % (satz[:120], vorher[-1][2])))
-            elif re.search(r"Schweiz|Suisse|Lieferzeit|Lieferung|Versand|livraison", satz, re.I) and not (von, bis) in ((2, 3), (1, 2), (1, 3)):
+            elif re.search(r"Schweiz|Suisse|Lieferzeit|Lieferung|Versand|livraison", satz, re.I) and (von, bis) != (5, 20):
                 befunde.append((f, "allgemeine Lieferzusage %d–%d Werktage" % (von, bis)))
-                grenz.append((f, "allgemeine Lieferzusage «%s» (gültig: 10–20, ab CH-Lager 2–3, je nach Artikel) — von Hand" % satz[:140]))
+                grenz.append((f, "allgemeine Lieferzusage «%s» (gültig: 10–20, ab CH-Lager 5–20, je nach Artikel) — von Hand" % satz[:140]))
     for m in LIEFER_ALLG.finditer(html):
         if RP._in_tag(html, m.start()) or LIEFER.search(m.group(0)):
             continue
         von, bis = int(m.group(1)), int(m.group(2))
-        if (von, bis) in ((10, 20), (2, 3), (1, 2), (1, 3)):
+        if (von, bis) in ((10, 20), (5, 20)):
             continue
         satz = RP._text(html[max(0, m.start() - 80):m.end() + 40])
         if JE_NACH.search(satz) or ((von, bis) == LI_LIEFERZEIT and re.search(r"Liechtenstein", RP._text(html[max(0, m.start() - 250):m.start()]))):
@@ -928,10 +928,10 @@ HANDFIX = [
      '316L-Edelstahl und ein japanisches Quarzwerk. Einen Wasserdicht-Prüfwert nennt der Hersteller nicht – sie ist spritzwassergeschützt im Alltag, '
      'aber nichts zum Schwimmen.</p>',
      "«hat alle vier» (Saphir, 316L, 50 m, Japan-Quarz) — verlinkte Quarzuhr hat keins davon; Link auf die Uhr, die 3 von 4 belegt"),
-    ("diffuser-kaufen-schweiz-2026", "body", "<li>✅ Versand 7-14 Tage</li>", "<li>✅ Lieferzeit je nach Artikel 2–3 bis 10–20 Werktage</li>",
+    ("diffuser-kaufen-schweiz-2026", "body", "<li>✅ Versand 7-14 Tage</li>", "<li>✅ Lieferzeit je nach Artikel 5–20 Werktage</li>",
      "allgemeine Lieferzusage 7–14 Tage stimmt für keinen Versandweg"),
     ("geschenkideen-schweiz-2026-fur-sie-fur-ihn-jeden-anlass", "body", "In der Regel 7–14 Werktage innerhalb der Schweiz.",
-     "Je nach Artikel 2–3 Werktage (ab Schweizer Lager) bis 10–20 Werktage – die genaue Angabe steht auf jeder Produktseite.",
+     "Ab Schweizer Lager 5–20 Werktage, im Direktversand 10–20 Werktage – die genaue Angabe steht auf jeder Produktseite.",
      "allgemeine Lieferzusage 7–14 Werktage stimmt für keinen Versandweg"),
     # 17.12.2026 Seiten (gesichtet, alle ohne FR): erfundene Sets/Boxen mit Spar-Versprechen hinter Kollektionslinks — Set-Name UND Ersparnis
     # gibt es nicht; ersetzt durch den echten Kollektionsnamen (Titel per API gelesen), ohne neues Versprechen.
@@ -1341,13 +1341,13 @@ def selbsttest():
     h = "<p>Gratis-Versand ab CHF 50 · Versand CHF 4.90 · Versand nach Liechtenstein CHF 14.90</p>"
     gleich("gültiger Versand ok", bewerte(h, infos, codes, "de", J)[0], [])
     # B6 Lieferzeit: bei Produktlink 10–20 bzw. CH-Lager 1–3; allgemeine Zusage nur «je nach Artikel»
-    h = '<p>Die <a href="/products/cj-lampe">Lampe</a> ist in 2–3 Werktagen bei dir.</p>'
+    h = '<p>Die <a href="/products/cj-lampe">Lampe</a> ist in 5–20 Werktagen bei dir.</p>'
     gleich("Direktversand 2–3 → Grenzfall", len(bewerte(h, infos, codes, "de", J)[1]), 1)
-    h = '<p>Die <a href="/products/fortura-kerze">Kerze</a> ist in 2–3 Werktagen bei dir.</p>'
+    h = '<p>Die <a href="/products/fortura-kerze">Kerze</a> ist in 5–20 Werktagen bei dir.</p>'
     gleich("CH-Lager 2–3 ok", bewerte(h, infos, codes, "de", J)[0], [])
     h = "<p><strong>Wie schnell?</strong> In der Regel 7–14 Werktage innerhalb der Schweiz.</p>"
     gleich("allgemeine Zusage 7–14 → Grenzfall", len(bewerte(h, infos, codes, "de", J)[1]), 1)
-    h = "<p>Die Lieferzeit steht auf jeder Produktseite: ab Schweizer Lager meist 2–3 Werktage, Druck auf Bestellung 7–14 Werktage.</p>"
+    h = "<p>Die Lieferzeit steht auf jeder Produktseite: ab Schweizer Lager 5–20 Werktage, Druck auf Bestellung 7–14 Werktage.</p>"
     gleich("Lieferweg genannt ok", bewerte(h, infos, codes, "de", J)[0], [])
     # B7 FR nachziehen: nur DE-Schlüssel; FR ohne die Stelle = nicht fehlend
     de = '<p>Die <a href="/products/brille-ohne">Brille</a> mit UV400 für CHF 16.90.</p>'
@@ -1361,7 +1361,7 @@ def selbsttest():
     # B8 Handfälle idempotent
     art = {"id": "x", "handle": "diffuser-kaufen-schweiz-2026", "body": "<ul><li>✅ Versand 7-14 Tage</li></ul>", "summary": ""}
     plan = handfix_plan([art])
-    gleich("Handfall geplant", plan[0][2], "<ul><li>✅ Lieferzeit je nach Artikel 2–3 bis 10–20 Werktage</li></ul>")
+    gleich("Handfall geplant", plan[0][2], "<ul><li>✅ Lieferzeit je nach Artikel 5–20 Werktage</li></ul>")
     gleich("Handfall idempotent", handfix_plan([dict(art, body=plan[0][2])]), [])
 
     # C Mengenrabatt (17.12.2026, echte Fälle): Live-Knoten wie die API — Bundle 2+ −10 % EXPIRED, A (ab 2 → 5 %, ab 3 → 10 %), B (ab 3 → 5 %)
@@ -1534,7 +1534,7 @@ def selbsttest():
             ("Spritzwasser zählt", 'if WASSER_JA.search(t) and not re.search(r"spritzwasser", t, re.I)', 'if WASSER_JA.search(t)'),
             ("Schwelle aus", 'if abs(wert - SCHWELLE) > 0.005:', 'if False:'),
             ("Versandpreis aus", 'if abs(wert - VERSANDPREIS) > 0.005 and wert < 10', 'if False'),
-            ("CH-Lager aus", 'if ch and bis <= 3:', 'if False:'),
+            ("CH-Lager aus", 'if ch and (von, bis) == (5, 20):', 'if False:'),
             ("je nach Artikel aus", 'if (von, bis) == (10, 20) or JE_NACH.search(satz) or ((von, bis) == LI_LIEFERZEIT', 'if (von, bis) == (10, 20) or ((von, bis) == LI_LIEFERZEIT'),
             ("FR-Filter aus", 'nimm = [x for x in aend if x[5] in soll]', 'nimm = aend'),
             ("FR-sauber aus", 'fehlend = [k for k in fehlend if (k[0], k[1]) in offen', 'fehlend = [k for k in fehlend if True'),

@@ -165,7 +165,10 @@ _ZZ = r'(?<!\d)(?<!\d[.,])([1-9])\s*' + _ZB + r'\s*([1-9])(?!\d|[.,]\d)'
 _ZT = r'(?:\s|</?(?:strong|b|em|span)[^>]*>|&nbsp;)*'
 _ZKONTEXT = re.compile(r'Schweizer\s+Lager|CH-Lager|CH-Lieferung|aus\s+der\s+Schweiz|Blitzversand|Swiss\s+warehouse|stock\s+suisse|'
                        r'magazzino\s+svizzero|in\s+der\s+Schweiz\s+liegen', re.I)
-_ZNICHT = re.compile(r'Antwort|antworten|Rückmeldung|Bearbeitung|melden uns|Akku', re.I)   # Zeiten, die keine Lieferzusage sind
+_ZNICHT = re.compile(r'Antwort|antworten|Rückmeldung|Bearbeitung|melden uns|Akku|Druck ca|Rücksend|Rückerstatt|Erstattung|remboursement', re.I)   # Zeiten, die keine Lieferzusage sind
+# 27.12.2026: Mit Soll 5–20 fallen auch «1–3 Werktage, bis das Paket unterwegs ist» (Bearbeitung) und «3–5 Werktage nach Erhalt» (Erstattung)
+# unter das Kassen-Minimum. Das sind keine Lieferzusagen → was DANACH steht, entscheidet mit.
+_ZNACH = re.compile(r'(?:\w*' + _ZT + r')[^.;<]{0,45}(?:unterwegs|Bearbeitung|nach\s+Erhalt|Erstattung|zurück|traitement|réception|en\s+route|processing)', re.I)
 ZUSAGE_RE = [
     # 1) «1–2 Werktage» / «<strong>1&ndash;2 Werktage</strong>» / «1-2 business days» / «1–2 jours ouvrés» (nie «… länger»)
     re.compile(_ZZ + _ZT + r'(?:Werktag|business\s+day|jours?\s+ouvr|giorni\s+lavorativ)(?!\w*' + _ZT + r'länger)', re.I),
@@ -202,7 +205,7 @@ def zusage_treffer(text, soll=(2, 3)):
             if int(m.group(1)) >= soll[0] or int(m.group(2)) > soll[0] or int(m.group(2)) < int(m.group(1)):
                 continue
             vor = t[max(0, m.start() - 45):m.start()]
-            if _ZNICHT.search(vor):
+            if _ZNICHT.search(vor) or _ZNACH.match(t[m.end():m.end() + 90]):
                 continue
             if i == 3:
                 if not _ZKONTEXT.search(t[max(0, m.start() - 80):m.end() + 60]):
@@ -231,7 +234,7 @@ FORTURA_ALT = '<strong>Versand aus der Schweiz</strong> – Lieferung in nur 1�
 
 def fortura_neu(soll=(2, 3)):
     """Der Satz, den die Fortura-Importer seit 13.10.2026 schreiben (fortura_import*.mjs, fortura_enrich_live.mjs)."""
-    return f'<strong>Versand ab Schweizer Lager</strong> mit DPD, meist in {soll[0]}–{soll[1]} Werktagen bei dir'
+    return f'<strong>Versand ab Schweizer Lager</strong> mit DPD, in {soll[0]}–{soll[1]} Werktagen bei dir'
 
 
 def _fortura_ersetzen(t, soll):
@@ -241,9 +244,9 @@ def _fortura_ersetzen(t, soll):
 def zusage_ersetzen(text, soll=(2, 3)):
     """Produkttext (Fortura + Einzelfälle) auf die Kassen-Spanne. Gibt den neuen Text zurück (unverändert, wenn nichts passt)."""
     t = _fortura_ersetzen(text, soll)
-    # Einzelfälle: «(Lieferung) in (der Regel in) 1–2 Werktagen» → «meist in 2–3 Werktagen»
+    # Einzelfälle: «(Lieferung) in (der Regel in) 1–2 Werktagen» → «in <Kassen-Spanne> Werktagen» (ohne «meist», 27.12.2026)
     return re.sub(r'(?<!meist )\b(?:in der Regel )?in (?:nur )?' + _ZZ + r' Werktagen',
-                  lambda m: f'meist in {soll[0]}–{soll[1]} Werktagen' if int(m.group(1)) < soll[0] else m.group(0), t)
+                  lambda m: f'in {soll[0]}–{soll[1]} Werktagen' if int(m.group(1)) < soll[0] else m.group(0), t)
 
 
 def _ohne_kommentare(name, text):
@@ -556,8 +559,8 @@ def zusage_selbsttest():
             print(f"  ✗ ZUSAGE: Fehltreffer bei «{k}»")
     # Ersetzung: Fortura-Satz und Einzelfälle werden 2–3, danach 0 Treffer; Soll 1–2 (P0D) → «1–2» ist dann richtig
     ers = [(f"<li>🇨🇭 {FORTURA_ALT}</li>", f"<li>🇨🇭 {fortura_neu((2, 3))}</li>"),
-           ("Ab Schweizer Lager, Lieferung in 1–2 Werktagen.", "Ab Schweizer Lager, Lieferung meist in 2–3 Werktagen."),
-           ("ist in der Regel in 1–2 Werktagen bei dir (DPD)", "ist meist in 2–3 Werktagen bei dir (DPD)"),
+           ("Ab Schweizer Lager, Lieferung in 1–2 Werktagen.", "Ab Schweizer Lager, Lieferung in 2–3 Werktagen."),
+           ("ist in der Regel in 1–2 Werktagen bei dir (DPD)", "ist in 2–3 Werktagen bei dir (DPD)"),
            ("Akkulaufzeit 1-2 Tage", "Akkulaufzeit 1-2 Tage")]
     for a, soll in ers:
         ist = zusage_ersetzen(a, (2, 3))
@@ -567,7 +570,15 @@ def zusage_selbsttest():
             print(f"  ✗ ZUSAGE-Ersetzung: «{a}» → «{ist}» (erwartet «{soll}»)")
     ok = not zusage_treffer("1–2 Werktage ab Schweizer Lager", (1, 2))
     fehler += not ok
-    n = len(ZUSAGE_KANARIEN_JA) + len(ZUSAGE_KANARIEN_NEIN) + len(ers) + 1
+    # 27.12.2026: Soll 5–20 — die alte Zusage fällt auf, Bearbeitungs- und Erstattungszeiten nicht
+    for k, soll_t in (("ab Schweizer Lager meist 2–3 Werktage", True), ("in 2–3 Werktagen bei dir", True), ("je nach Artikel 2–3 bis 10–20 Werktage", True),
+                      ("ab Schweizer Lager 5–20 Werktage", False), ("brauchen 1–3 Werktage, bis das Paket unterwegs ist", False),
+                      ("Rückerstattung innert 3–5 Werktagen", False), ("3–5 Werktage nach Erhalt der Rücksendung", False)):
+        ok = bool(zusage_treffer(k, (5, 20))) == soll_t
+        fehler += not ok
+        if not ok:
+            print(f"  ✗ ZUSAGE Soll 5–20: «{k}» → {not soll_t} (erwartet {soll_t})")
+    n = len(ZUSAGE_KANARIEN_JA) + len(ZUSAGE_KANARIEN_NEIN) + len(ers) + 1 + 7
     print(f"ZUSAGE CH-LAGER Selbsttest {n - fehler}/{n}")
     return fehler == 0
 

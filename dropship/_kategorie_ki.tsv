@@ -272,3 +272,45 @@
 2026-12-23	wanduhr-aus-holz-35-x-35-cm-473856	Büro & Home Office	Wanduhr aus Holz 35 x 35 cm	openai/gpt-oss-20b:hg-3	gpt-5.5:hg-3	GESETZT
 2026-12-23	set-mit-farbpigmenten-in-kleinen-glasern-132032	Büro & Home Office	Set mit Farbpigmenten in kleinen Gläsern	openai/gpt-oss-20b:0	gpt-5.5:ae-2-1	UNEINIG
 2026-12-23	magnettafel-mit-pinguin-motiv-zum-beschreiben-4b6faf	Büro & Home Office	Magnettafel mit Pinguin-Motiv zum Beschreiben	openai/gpt-oss-20b:0	gpt-5.5:os	UNEINIG
+2026-12-27	kurzer-kleiderhanger-mit-rutschfesten-schulter-679900	Trend-Produkt	Kurzer Kleiderhänger mit rutschfesten Schulterpolstern	qwen/qwen3.8-27b:0	gpt-5.5:hg-10-16	UNEINIG
+2026-12-27	tpe-unterkoffer-fur-tesla-model-y-trocken-wett-617000	Trend-Produkt	TPE Unterkoffer für Tesla Model Y Trocken/Wettreich	qwen/qwen3.8-27b:vp-1	gpt-5.5:vp-1	GESETZT
+2026-12-27	schlusselkappe-aus-silikon-mit-tiermotiv-238912	Büro & Home Office	Schlüsselkappe aus Silikon mit Tiermotiv	qwen/qwen3.8-27b:0	gpt-5.5:0	KEINER
+2026-12-27	elektronik-lernset-uno-r3-mit-rfid-703936	Büro & Home Office	Elektronik-Lernset UNO R3 mit RFID	qwen/qwen3.8-27b:el	gpt-5.5:el	GESETZT
+2026-12-27	elektroden-set-mit-zink-und-kupferblech-738560	Büro & Home Office	Elektroden-Set mit Zink- und Kupferblech	qwen/qwen3.8-27b:0	gpt-5.5:tg-5-9	UNEINIG
+2026-12-27	digitales-diktiergerat-mit-mp3-aufnahme-471232	Büro & Home Office	Digitales Diktiergerät mit MP3-Aufnahme	qwen/qwen3.8-27b:el	gpt-5.5:el-2	GESETZT
+2026-12-27	kompaktes-diktiergerat-mit-sprachaktivierung-748736	Büro & Home Office	Kompaktes Diktiergerät mit Sprachaktivierung	qwen/qwen3.8-27b:el	gpt-5.5:el-2	GESETZT
+2026-12-27	q51-sprachrekorder-33b699	Büro & Home Office	Q51 Sprachrekorder	qwen/qwen3.8-27b:el	gpt-5.5:el-2	GESETZT
+2026-12-27	externer-dvd-brenner-mit-kartenleser-befa68	Büro & Home Office	Externer DVD-Brenner mit Kartenleser	qwen/qwen3.8-27b:el	gpt-5.5:el	GESETZT
+2026-12-27	linierpinsel-aus-holz-fur-feine-linien-70f992	Büro & Home Office	Linierpinsel aus Holz für feine Linien	qwen/qwen3.8-27b:0	gpt-5.5:ae-2-1	UNEINIG
+2026-12-27	mikroskop-set-fur-entdeckungen-253888	Büro & Home Office	Mikroskop-Set für Entdeckungen	qwen/qwen3.8-27b:0	gpt-5.5:tg-5-9	UNEINIG
+2026-12-27	kreatives-federpen-set-mit-lackstempel-959680	Büro & Home Office	Kreatives Federpen-Set mit Lackstempel	qwen/qwen3.8-27b:0	gpt-5.5:os-11-11-7-3	UNEINIG
+2026-12-27	digitales-mikroskop-mit-1000-facher-vergrosser-a70de2	Büro & Home Office	Digitales Mikroskop mit 1000-facher Vergrösserung	qwen/qwen3.8-27b:0	gpt-5.5:el	UNEINIG
+2026-12-27	uv-geldscheinprufer-4-w-mit-eu-stecker-13eec8	Büro & Home Office	UV-Geldscheinprüfer 4 W mit EU-Stecker	qwen/qwen3.8-27b:0	gpt-5.5:os	UNEINIG
+2026-12-27	reisepasshulle-aus-leder-mit-schnitzung-c46df3	Büro & Home Office	Reisepasshülle aus Leder mit Gravur-Muster	qwen/qwen3.8-27b:0	gpt-5.5:0	KEINER
+2026-12-27	nylon-kabelklemme-13-mm-10-stuck-37689a	Büro & Home Office	Nylon-Kabelklemme 13 mm – 10 Stück	qwen/qwen3.8-27b:hg-10-16	gpt-5.5:0	UNEINIG
+2026-12-27	brettspiel-holzmagnetisches-3-in-1-schach-set-838400	Büro & Home Office	Brettspiel: Holzmagnetisches 3-in-1 Schach-Set	qwen/qwen3.8-27b:tg-2-6	gpt-5.5:0	UNEINIG
+2026-12-27	display-halterung-fur-vr-532288	Büro & Home Office	Display-Halterung für VR	qwen/qwen3.8-27b:0	gpt-5.5:el-18	UNEINIG
+2026-12-27	ohrstopsel-zur-gerauschreduzierung-1-paar-720640	Büro & Home Office	Ohrstöpsel zur Geräuschreduzierung – 1 Paar	qwen/qwen3.8-27b:hb-1	gpt-5.5:hb-1	GESETZT
+2026-12-27	malset-mit-zeichenbrett-fur-kinder-241344	Büro & Home Office	Malset für Kinder mit 50 Malvorlagen	qwen/qwen3.8-27b:tg-5-2	gpt-5.5:tg-5-2	GESETZT
+2026-12-27	kalligrafiepinsel-4er-set-7f9ef9	Büro & Home Office	Kalligrafiepinsel · 4er-Set	qwen/qwen3.8-27b:os-11-11	gpt-5.5:ae-2-1	UNEINIG
+2026-12-27	magnetische-acryl-plantafel-fur-den-kuhlschran-617100	Büro & Home Office	Magnetische Acryl-Plantafel für den Kühlschrank	qwen/qwen3.8-27b:hg-10-16	gpt-5.5:os-3-5	UNEINIG
+2026-12-27	signalpfeife-aus-titan-fur-unterwegs-612100	Büro & Home Office	Signalpfeife aus Titan für unterwegs	qwen/qwen3.8-27b:sg	gpt-5.5:sg	GESETZT
+2026-12-27	silikonform-fuer-buecherstaender-schmetterling-624000	Büro & Home Office	Silikonform für Bücherständer Schmetterling	qwen/qwen3.8-27b:ae-2-1	gpt-5.5:ae-2-1	GESETZT
+2026-12-27	physik-lehrmittel-fur-optik-mit-eisenplatte-817088	Büro & Home Office	Physik-Lehrmittel für Optik mit Eisenplatte	qwen/qwen3.8-27b:bi-19-8	gpt-5.5:0	UNEINIG
+2026-12-27	tb6560-schrittmotortreiber-3a-8cc08e	Büro & Home Office	TB6560 Schrittmotortreiber 3A	qwen/qwen3.8-27b:el	gpt-5.5:el	GESETZT
+2026-12-27	programmierbares-filtermodul-max262-232640	Büro & Home Office	Programmierbares Filtermodul MAX262	qwen/qwen3.8-27b:el	gpt-5.5:el	GESETZT
+2026-12-27	lcd-schreibtafel-fur-kinder-im-baren-design-953280	Büro & Home Office	LCD-Schreibtafel für Kinder im Bären-Design	qwen/qwen3.8-27b:tg-5-2	gpt-5.5:tg-5-2	GESETZT
+2026-12-27	falt-tischdeko-aus-karton-634700	Büro & Home Office	Falt-Tischdeko aus Karton	qwen/qwen3.8-27b:hg-3	gpt-5.5:hg-3	GESETZT
+2026-12-27	grossformatige-spielkarten-1-satz-447040	Büro & Home Office	Grossformatige Spielkarten – 1 Satz	qwen/qwen3.8-27b:tg-2-6	gpt-5.5:0	UNEINIG
+2026-12-27	einladungskarten-aus-schwefelsaurepapier-gold-998464	Büro & Home Office	Transparente Umschläge mit Blumen in Gold und Roségold	qwen/qwen3.8-27b:0	gpt-5.5:ae-3-2	UNEINIG
+2026-12-27	gehorschutzstopsel-dackel-aus-silikon-45057c	Büro & Home Office	Gehörschutzstöpsel Dackel aus Silikon	qwen/qwen3.8-27b:0	gpt-5.5:hb-1	UNEINIG
+2026-12-27	elektronische-digitaluhr-mit-thermometer-494336	Büro & Home Office	Elektronische Digitaluhr mit Thermometer	qwen/qwen3.8-27b:hg-3	gpt-5.5:hg-3	GESETZT
+2026-12-27	a6-lederheft-lychee-muster-da324a	Büro & Home Office	A6 Lederheft Lychee-Muster	qwen/qwen3.8-27b:os-3-2-2	gpt-5.5:os-4-9-9	UNEINIG
+2026-12-27	memo-block-set-mit-6-heften-982336	Büro & Home Office	Memo-Block Set mit 6 Heften	qwen/qwen3.8-27b:os-4-9-14	gpt-5.5:os-4-9-14	GESETZT
+2026-12-27	automatischer-sparschwein-mit-fingerabdruck-fu-635900	Trend-Produkt	Automatischer Sparschwein mit Fingerabdruck für Kinder	qwen/qwen3.8-27b:0	gpt-5.5:hg-3	UNEINIG
+2026-12-27	handgewebtes-kolibrihaus-aus-schilfrohr-11-24-615300	Trend-Produkt	Handgewebtes Kolibrihaus aus Schilfrohr 11×24 cm	qwen/qwen3.8-27b:hg-3	gpt-5.5:hg-3	GESETZT
+2026-12-27	zweikomponentenkleber-fur-metall-keramik-forme-621700	Trend-Produkt	Zweikomponentenkleber für Metall, Keramik & Formen	qwen/qwen3.8-27b:0	gpt-5.5:0	KEINER
+2026-12-27	4k-ultra-hd-nachtsicht-dashcam-mit-front-und-r-620900	Trend-Produkt	4K Ultra HD Nachtsicht Dashcam mit Front- und Rückaufnahme	qwen/qwen3.8-27b:vp-1	gpt-5.5:vp-1	GESETZT
+2026-12-27	lcd-schreibtafel-6-5-zoll-655744	Büro & Home Office	LCD-Schreibtafel 6,5 Zoll	qwen/qwen3.8-27b:0	gpt-5.5:el	UNEINIG
+2026-12-27	experimentierset-technik-aus-holz-16-teile-019776	Büro & Home Office	Experimentierset Technik aus Holz · 16 Teile	qwen/qwen3.8-27b:tg-5-9	gpt-5.5:tg-5-9	GESETZT
+2026-12-27	kasseneinsatz-mit-5-fachern-f60e66	Büro & Home Office	Kasseneinsatz mit 5 Fächern	qwen/qwen3.8-27b:0	gpt-5.5:os	UNEINIG

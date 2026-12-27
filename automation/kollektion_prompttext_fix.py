@@ -85,7 +85,7 @@ PROMPT_MUSTER = re.compile(
     r"as an AI|reasoning|\bprompt\b|\bbullet points?\b|\btone of voice\b", re.I)
 
 SCHLUSS = "Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
-CH_SATZ = "Lieferung meist in 2–3 Werktagen"   # nur für 100 % CH-Lager erlaubt
+CH_SATZ = "Lieferung in 5–20 Werktagen"   # nur für 100 % CH-Lager erlaubt
 
 TEXTE = {
     "premium-marken-lager": {
@@ -100,19 +100,19 @@ TEXTE = {
         "body": "<p>Zylinder, Cowboy- und Hexenhüte, Helme, Kappen und Plüschmützen für "
                 "Fasnacht, Halloween und Motto-Partys – von der Waggis-Zipfelmütze bis zum "
                 "Piratenhut.</p>"
-                "<p>Alle Artikel liegen im Schweizer Lager: Lieferung meist in 2–3 Werktagen. "
+                "<p>Alle Artikel liegen im Schweizer Lager: Lieferung in 5–20 Werktagen. "
                 "Gratis-Versand ab CHF 50, 30 Tage Rückgabe.</p>",
         "seo": "Kostümhüte & Kopfbedeckungen: Zylinder, Cowboy- und Hexenhüte, Helme & Kappen "
-               "ab Schweizer Lager, Lieferung meist in 2–3 Werktagen.",
+               "ab Schweizer Lager, Lieferung in 5–20 Werktagen.",
         "ch_lager": True,
     },
     "ft-ballone": {
         "body": "<p>Luftballons im 100er-Pack, Folienballons und fertige Ballongirlanden für "
                 "Geburtstag, Hochzeit und jedes Fest.</p>"
-                "<p>Alles liegt im Schweizer Lager: Lieferung meist in 2–3 Werktagen. "
+                "<p>Alles liegt im Schweizer Lager: Lieferung in 5–20 Werktagen. "
                 "Gratis-Versand ab CHF 50, 30 Tage Rückgabe.</p>",
         "seo": "Luftballons im 100er-Pack, Folienballons & Ballongirlanden ab Schweizer Lager – "
-               "Lieferung meist in 2–3 Werktagen, gratis ab CHF 50.",
+               "Lieferung in 5–20 Werktagen, gratis ab CHF 50.",
         "ch_lager": True,
     },
 }

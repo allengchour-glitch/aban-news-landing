@@ -132,7 +132,7 @@ while true; do
   if faellig "$MARKE_NACHSCHUB.chlager" "$NACHSCHUB_ABSTAND"; then
     CHL=$(python3 -c "import csv;print(sum(1 for r in csv.DictReader(open('social/posts_image.csv',encoding='utf-8')) if r.get('status')=='ready' and 'Schweizer Lager' in (r.get('caption') or '')))" 2>/dev/null || echo 99)
     if [ "$CHL" -lt 4 ]; then
-      SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null)" VORRANG_TAG=profil-ch-lager SAISON_ZEILE='🇨🇭 Ab Schweizer Lager – meist in 2–3 Werktagen bei dir' QUEUE_MAX=$((4 - CHL)) $NODE automation/queue_new_products.mjs || echo "$(date -u +%H:%M) CH-Lager-Nachschub fehlgeschlagen"
+      SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null)" VORRANG_TAG=profil-ch-lager SAISON_ZEILE='🇨🇭 Ab Schweizer Lager – in 5–20 Werktagen bei dir' QUEUE_MAX=$((4 - CHL)) $NODE automation/queue_new_products.mjs || echo "$(date -u +%H:%M) CH-Lager-Nachschub fehlgeschlagen"
     fi
     touch "$MARKE_NACHSCHUB.chlager"
   fi

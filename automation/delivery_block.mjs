@@ -38,7 +38,7 @@ let DRUCK_IDS=null;
 function podSpanne(pid){ if(DRUCK_IDS===null) return null; return DRUCK_IDS.has(String(pid).split('/').pop())?SPANNE_PROFIL:SPANNE_ALLGEMEIN; }
 // Herkunfts-Tier → Lieferzeit-Regionen (Tage-Range als String)
 function tier(tags, pid){ const t=tags.map(x=>String(x).toLowerCase());
-  if(t.includes('ch-lager')||t.includes('fortura')||t.includes('schweiz-versand')) return {key:'ch-lager', ch:'1–2', weg:'ab Schweizer Lager'};
+  if(t.includes('ch-lager')||t.includes('fortura')||t.includes('schweiz-versand')) return {key:'ch-lager', ch:'5–20', weg:'ab Schweizer Lager'};
   // 31.08.2026: Zwei Allover-Artikel werden AUSSERHALB Europas gedruckt (Printful-Quote: 20–25 Tage nur Versand).
   if(t.includes('pod-uebersee')) return {key:'pod-uebersee', ch:'20–30', weg:'Druck ausserhalb Europas'};
   if(t.includes('printful_personalized_product')||t.includes('prodigi_personalized_product')||t.includes('selbst-gestalten')||t.some(x=>x.startsWith('pod-')||x.startsWith('fertig-'))){ const sp=podSpanne(pid); return sp?{key:'pod', ch:sp, weg:'Druck auf Bestellung'}:null; }

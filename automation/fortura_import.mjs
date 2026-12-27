@@ -237,7 +237,7 @@ for (const rec of recs.slice(0, LIMIT)) {
   const veNote = ve > 1 ? `<p>📦 Verkauf in praktischen Bündeln zu ${ve} Stück.</p>` : '';
   const desc = `<p>${marketing}</p>${specTable}${veNote}`
     + `<h4>Warum bei LuxeStyle kaufen?</h4><ul>`
-    + `<li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, meist in 2–3 Werktagen bei dir</li>`
+    + `<li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, in 5–20 Werktagen bei dir</li>`
     + `<li>📦 Gratis-Versand ab CHF 50</li>`
     + `<li>↩️ 30 Tage Rückgaberecht</li>`
     + `<li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li>`

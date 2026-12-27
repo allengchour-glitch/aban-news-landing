@@ -33,17 +33,17 @@ export function fortCatTags(grpBez, kategorie, title = '') {
 
 // Tag → {title, emoji-Titel, Beschreibung} für Collection-Anlage
 export const FORT_COLLECTIONS = {
-  damenkostuem:      ['damenkostuem', '👗 Damenkostüme', 'Kostüme & Verkleidung für Damen – Fasnacht, Halloween & Motto-Partys. CH-Lager, meist in 2–3 Werktagen.'],
-  herrenkostuem:     ['herrenkostuem', '🤵 Herrenkostüme', 'Kostüme & Verkleidung für Herren – schnelle Lieferung aus der Schweiz.'],
+  damenkostuem:      ['damenkostuem', '👗 Damenkostüme', 'Kostüme & Verkleidung für Damen – Fasnacht, Halloween & Motto-Partys. CH-Lager, in 5–20 Werktagen.'],
+  herrenkostuem:     ['herrenkostuem', '🤵 Herrenkostüme', 'Kostüme & Verkleidung für Herren – ab Schweizer Lager, in 5–20 Werktagen.'],
   unisexkostuem:     ['unisexkostuem', '🎭 Unisex- & Tierkostüme', 'Unisex-, Tier- & Fantasiekostüme für alle. Ab Schweizer Lager.'],
-  kinderkostuem:     ['kinderkostuem', '🧒 Kinderkostüme', 'Kostüme für Kinder – Tiere, Helden & mehr. Blitzversand aus der Schweiz.'],
+  kinderkostuem:     ['kinderkostuem', '🧒 Kinderkostüme', 'Kostüme für Kinder – Tiere, Helden & mehr. CH-Lager, in 5–20 Werktagen.'],
   trachten:          ['trachten', '🇨🇭 Trachten & Edelweiss', 'Edelweisshemden, Trachten & Schweizer Klassiker – perfekt für den 1. August.'],
   peruecke:          ['peruecke', '💇 Perücken', 'Perücken für jeden Look & jedes Kostüm. Aus dem CH-Lager.'],
   'kostuem-hut':     ['kostuem-hut', '🎩 Hüte & Kopfbedeckung', 'Hüte, Kappen & Kopfbedeckungen für dein Kostüm.'],
   maske:             ['maske', '😷 Masken', 'Masken für Fasnacht, Halloween & Motto-Partys.'],
   'kostuem-accessoire':['kostuem-accessoire', '🧤 Kostüm-Accessoires', 'Accessoires & Scherzartikel, die dein Kostüm komplett machen.'],
   fanartikel:        ['fanartikel', '⚽ Fanartikel & Länder', 'Fan- & Länder-Artikel für Sport, Party & Nationalstolz.'],
-  pluesch:           ['pluesch', '🧸 Plüschtiere', 'Kuschelige Plüschtiere – schnelle Lieferung aus der Schweiz.'],
+  pluesch:           ['pluesch', '🧸 Plüschtiere', 'Kuschelige Plüschtiere – ab Schweizer Lager, in 5–20 Werktagen.'],
   bruder:            ['bruder', '🚜 BRUDER Fahrzeuge', 'BRUDER Traktoren, Bagger & LKW – hochwertiges Spielzeug ab CH-Lager.'],
   'wohndeko-ft':     ['wohndeko-ft', '🏠 Wohndeko', 'Dekoration & Wohnaccessoires für jeden Anlass.'],
   ballone:           ['ballone', '🎈 Ballone & Deko', 'Ballone, Girlanden & Partydeko für deine Feier.'],

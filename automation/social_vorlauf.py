@@ -1176,8 +1176,77 @@ def doppel_befunde(plan, ids_je_slot, jetzt_utc, ausser=()):
             grund = f"Ware schon in {behalten}"
         for n in offen:
             if n != behalten:
-                b.setdefault(n, []).append(f"Produkt {pid} doppelt belegt: {grund}")
+                b.setdefault(n, []).append(f"{'Gleicher Film' if str(pid).startswith('film:') else 'Produkt ' + str(pid)} doppelt belegt: {grund}")
     return b
+
+
+FILM_PAARE = "/tmp/film_paare.json"   # Zwischenspeicher «gleicher Film ja/nein» je Reel-Paar; darf jederzeit fehlen
+REEL_SPERRE = os.path.join(REPO, "social", "_reel_sperre.tsv")   # schreibt reel/planer_karte.py: Fremdmarke oder anderes Produkt im Film
+
+
+def reel_je_slot(slots, zeilen):
+    """{slot: Reel-Kennung} über die Metricool-Nummer in reels_seed.csv (reine Funktion, 27.12.2026)."""
+    je = {}
+    for z in zeilen:
+        for n in re.findall(r"\d{8,10}", z.get("post_url") or ""):
+            je[n] = z.get("id")
+    aus = {}
+    for name, s in slots.items():
+        for i in s.get("mc_ids") or []:
+            if je.get(str(i)):
+                aus[name] = je[str(i)]
+    return aus
+
+
+def film_gruppen(abdruecke, anteil, schwelle, nur=None, speicher=None):
+    """Reels mit demselben Film zusammenfassen → {Reel-Kennung: Gruppen-Schlüssel}, nur Gruppen ab 2 (reine Funktion, 27.12.2026).
+    Verglichen wird jedes geplante Reel (`nur`) gegen ALLE Abdrücke: zwei Schnitte desselben Films ähneln sich oft nur über einen dritten.
+    `speicher` merkt sich geprüfte Paare (Abdrücke ändern sich nicht), sonst kostet jede Runde ~12 s."""
+    speicher = {} if speicher is None else speicher
+    L = list(abdruecke)
+    el = {r: r for r, _ in L}
+    def wurzel(x):
+        while el[x] != x:
+            x = el[x]
+        return x
+    for k, (r1, a1) in enumerate(L):
+        for r2, a2 in L[k + 1:]:
+            if (nur is not None and r1 not in nur and r2 not in nur) or wurzel(r1) == wurzel(r2):
+                continue
+            k_ = "|".join(sorted((r1, r2)))
+            if k_ not in speicher:
+                speicher[k_] = bool(anteil(a1, a2) >= schwelle)
+            if speicher[k_]:
+                el[wurzel(r2)] = wurzel(r1)
+    zahl = Counter(wurzel(r) for r, _ in L)
+    return {r: "film:" + wurzel(r) for r, _ in L if zahl[wurzel(r)] > 1 and (nur is None or r in nur)}
+
+
+def film_ids(geplant):
+    """{slot: {Film-Schlüssel}} für die Doppelbelegungs-Prüfung. Fehlt etwas (numpy, Abdrücke, Queue) → leer: die übrigen Prüfungen laufen weiter."""
+    try:
+        sys.path.insert(0, os.path.join(HIER, "reel"))
+        import gleicher_film as GF
+        reel = reel_je_slot(geplant, list(csv.DictReader(open(os.path.join(HIER, "reels_seed.csv"), encoding="utf-8"))))
+        try:
+            paare = json.load(open(FILM_PAARE, encoding="utf-8"))
+        except (OSError, ValueError):
+            paare = {}
+        vorher = len(paare)
+        gruppe = film_gruppen([(r, a) for r, _, a in GF.abdruecke()], GF.anteil, GF.ANTEIL, set(reel.values()), paare)
+        if len(paare) != vorher:
+            atomar(FILM_PAARE, json.dumps(paare))
+        return {n: {gruppe[r]} for n, r in reel.items() if r in gruppe}, reel
+    except Exception as e:
+        print(f"⚠️ Film-Vergleich nicht möglich ({str(e)[:80]}) → gleiche Filme dieser Runde ungeprüft")
+        return {}, {}
+
+
+def reel_sperren():
+    try:
+        return {s[1]: s[2] for s in (z.rstrip("\n").split("\t") for z in open(REEL_SPERRE, encoding="utf-8")) if len(s) >= 3 and s[1] != "id"}
+    except OSError:
+        return {}
 
 
 def befunde_fuer(plan, planer, jetzt_utc):
@@ -1212,6 +1281,8 @@ def befunde_fuer(plan, planer, jetzt_utc):
         plan["pruefer_shop_blind"] = f"{iso(jetzt())} Storefront nicht lesbar ({str(e)[:60]})"
         print(f"⚠️ Shop nicht lesbar ({str(e)[:80]}) → Verfügbarkeit/Preis dieser Runde ungeprüft")
     b = {}
+    filme, reel = film_ids(geplant)
+    sperren = reel_sperren()
     for n, s in zukunft.items():
         gruende = []
         for i in s["mc_ids"]:
@@ -1244,8 +1315,13 @@ def befunde_fuer(plan, planer, jetzt_utc):
             for m_ in (p.get("media") or [])[:1]:
                 if m_.startswith("http") and not medium_ok(m_):
                     gruende.append("Medium-Adresse antwortet nicht")
+        if reel.get(n) in sperren:
+            gruende.append(f"Reel gesperrt: {sperren[reel[n]][:120]}")
         if gruende:
             b[n] = sorted(set(gruende))
+    # 27.12.2026: Lieferanten hängen denselben Film an mehrere Produkte. 13 Beiträge im Plan zeigten nur drei Filme (Betreiber 06.07.: nie dasselbe Video zweimal).
+    for n, gr in doppel_befunde(plan, filme, jetzt_utc, ausser=set(b)).items():
+        b[n] = sorted(set(b.get(n, [])) | set(gr))
     if not blind:
         # Slots, für die der Prüfer KEIN Produkt im Shop kennt, sind blind (19.10. gemessen: 12 von 110, die Zeile zählte nur 6) — sichtbar machen, nicht löschen.
         # Auch wenn gar kein Handle ableitbar war (`shop` leer, kein Storefront-Aufruf): dann sind ALLE Zukunfts-Slots ohne Urteil — nicht stumm lassen (Prüfung 19.10.).
@@ -1272,7 +1348,7 @@ def befunde_fuer(plan, planer, jetzt_utc):
 def massen_klasse(gruende):
     """Klasse eines beanstandeten Slots nach dem ersten Grund (reine Funktion, 17.12.2026)."""
     g = (gruende or [""])[0]
-    for muster, name in (("Social-Tor", "Social-Tor"), ("Preis veraltet", "Preis veraltet"), ("nicht kaufbar", "nicht kaufbar"), ("doppelt belegt", "doppelt belegt"),
+    for muster, name in (("Reel gesperrt", "Reel gesperrt"), ("Gleicher Film", "Gleicher Film"), ("Social-Tor", "Social-Tor"), ("Preis veraltet", "Preis veraltet"), ("nicht kaufbar", "nicht kaufbar"), ("doppelt belegt", "doppelt belegt"),
                          ("Social-Pause", "Pause"), ("Medium", "Medium"), ("Entwurf", "Entwurf"), ("Fehler", "Planer-Fehler"), ("fehlt", "Planer-Eintrag fehlt")):
         if muster in g:
             return name
@@ -1600,6 +1676,15 @@ def selbsttest():
     z8["k1"] = ["Produkt a nicht kaufbar/nicht veröffentlicht"]
     g_, e_ = massen_klassen(z8, 79)
     ok(len(g_) == 8 and list(e_) == ["k1"], f"grosse Klasse nicht gesperrt / kleine nicht frei: {len(g_)} {list(e_)}")
+    # 27.12.2026: gleicher Film bei mehreren Produkten, gesperrte Reels
+    rz_ = [{"id": "cjreel-A", "post_url": "metricool:478410541 fb:478410546"}, {"id": "cjreel-B", "post_url": "metricool:479543336"}, {"id": "cjreel-C", "post_url": ""}]
+    sl2_ = {"ig": {"mc_ids": [478410541, 478410546]}, "yt": {"mc_ids": [479543336]}, "leer": {"mc_ids": []}, "fremd": {"mc_ids": [999999999]}}
+    ok(reel_je_slot(sl2_, rz_) == {"ig": "cjreel-A", "yt": "cjreel-B"}, "reel_je_slot")
+    fg_ = film_gruppen([("a", 1), ("b", 1.1), ("c", 5), ("d", 1.2)], lambda x, y: 1 - abs(x - y), 0.85)
+    ok(fg_.get("a") == fg_.get("b") == fg_.get("d") and "c" not in fg_, "film_gruppen: a~b~d über Kette, c allein")
+    fg_ = film_gruppen([("a", 1), ("m", 1.1), ("b", 1.2)], lambda x, y: 1 - abs(x - y), 0.85, nur={"a", "b"})
+    ok(set(fg_) == {"a", "b"} and fg_["a"] == fg_["b"], "film_gruppen: verwandt über einen nicht geplanten Abdruck")
+    ok(massen_klasse(["Reel gesperrt: Fremdmarke"]) == "Reel gesperrt" and massen_klasse(["Gleicher Film doppelt belegt: Ware schon in x"]) == "Gleicher Film", "massen_klasse Film")
     ok(massen_klasse([]) == "sonstige" and massen_klasse(["Planer-Status Fehler"]) == "Planer-Fehler", "massen_klasse")
     # 13. Handle-Ableitung aus dem Produkt-Ledger
     ok(produkt_neu({"a"}) is not None, "produkt_neu läuft")
