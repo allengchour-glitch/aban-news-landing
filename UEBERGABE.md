@@ -1,6 +1,6 @@
 # Übergabe an Claude – Arcade Layout, Menüs, Eingaben (27.12.2026)
 
-**Nur Review-Branch. Kein PR durch Astra, kein Merge, kein Deployment.** Freigabe des Inhabers vor jeder Spieländerung live. Basis: main `5d10e75fb773a658b93a4ebd5ca424ccdc0e3c19`. Die separate TURN-Abnahme (`codex/arcade-turn-abnahme-2712`) ist nicht Teil dieses Branches und die Cloudflare-Produktion ist noch nicht repariert.
+**Nur Review-Branch. Kein PR durch Astra, kein Merge, kein Deployment.** Freigabe des Inhabers vor jeder Spieländerung live. Geprüfter Spielcode: main `5d10e75fb773a658b93a4ebd5ca424ccdc0e3c19`. Branch-Elterncommit: neuer main `650f8afceb28bd03f866721c272471f6b8c92363` (nur zwischenzeitliche, unabhängige Shop-/Dokumentationsänderungen; keine Arcade-Dateien betroffen). Die separate TURN-Abnahme (`codex/arcade-turn-abnahme-2712`) ist nicht Teil dieses Branches und die Cloudflare-Produktion ist noch nicht repariert.
 
 ## Auftrag und Grenzen
 
