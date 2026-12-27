@@ -273,6 +273,7 @@ jobs:
           node automation/lib/recht_sperre_test.mjs
           node automation/lib/text_sauber_test.mjs
           node automation/lib/gold_angaben_test.mjs
+          node automation/lib/auswahl_deutsch_test.mjs
           node automation/neuimport_pruefen_test.mjs
           node automation/kategorien_nachziehen_test.mjs
           node dropship/silber-bazg-1711/melden_test.mjs

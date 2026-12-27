@@ -72,6 +72,12 @@ Neu: Kategorie «Valentinstag» (116 Artikel, Deutsch und Französisch, im Menü
 | Beauty-Geräte, Nagellampen und Hemden mit Wirkversprechen («Hautverjüngung», «Therapie», «gegen Falten») | 192 | 81 neu geschrieben, bei 111 die Sätze mit dem Versprechen entfernt, 115 sachliche Namen |
 | neuer Schmuck mit Karatzahl, «goldplattiert» oder «Echtgold» auf vergoldeter Ware (seit der Bereinigung vom 17.11. wieder dazugekommen) | 76 | 75 berichtigt (28 davon mit neuem Text nach dem Foto), 1 behauptet ganzes 18K-Weissgold: Entwurf, wie am 17.11. entschieden |
 | kaputte Sätze («Das Design ist und elegant», «ca.. 60 cm») | 26 | 26 |
+| Auswahl mit wörtlich übersetzten Farben («Lotuswurzel-Beige», «Haqing», «Lochblau», «Waffengrau») und Lichtfarben («Warmlicht») | 610 Artikel, 885 Werte | alle, die Farben am Foto geprüft |
+| Uhren: Auswahl wie «Silberhülle blaue Oberfläche» oder «Gold Weiss Nudeln» | 564 Artikel, 2 029 Werte | alle: «Silberfarbenes Gehäuse, blaues Zifferblatt» |
+| Gewichte und Zugkraft in amerikanischen Pfund | 88 Texte | in Kilogramm; sieben Texte nannten 3,5 kg für Schuhe, Pyjama oder Taschen: gestrichen |
+| Malen nach Zahlen: Text verspricht ein fertiges, handgemaltes Ölbild | 113 | 113 neu, 38 Namen mit dem echten Motiv, 7 Titelbilder zeigen jetzt das Motiv statt der Farbtöpfe |
+| Artikelseiten, auf denen Besucherinnen von ChatGPT direkt landen (die ersten 90) | rund 30 | Namen, Texte, Auswahl oder Titelbild berichtigt |
+| Ware, die etwas anderes ist als ihr Name: Ring ohne Stein als «mit Moissanit», Handgelenk-Laser als «Sensor für die Handtasche», Malset ohne erkennbares Motiv | 3 | Entwurf |
 
 ## Wie es ging
 
@@ -88,6 +94,7 @@ Neu: Kategorie «Valentinstag» (116 Artikel, Deutsch und Französisch, im Menü
 - `automation/menu_eintrag_einfuegen.mjs` setzt Menüpunkte an jede Stelle, entfernt sie (`WEG="A > B|C > D"`) und holt verlorene französische Namen zurück. Test 24 Prüfungen.
 - Die Sortierregeln (`lib/kategorien.mjs`, `mode-taxonomie-2610/ALLES.json`) kennen jetzt Zusammensetzungen («Hundeleine», «Katzengeschirr») und die deutschen Wörter für Camisole, Distressed und Flyknit. Artikel für Hund und Katze stehen in beiden Kategorien, vorher in keiner.
 - `automation/neuimport_pruefen.mjs` berichtigt jetzt auch Goldangaben auf neuem Schmuck (`lib/gold_angaben.mjs`, Regeln vom 17.11. plus Wendungen, bei denen sie schlechtes Deutsch ergäben) und markiert Namen mit Wirkversprechen (`name-pruefen`). Grenze: `GOLDMAX=60` je Lauf, mehr heisst nichts schreiben und Exit 2.
+- `automation/lib/auswahl_deutsch.mjs`: übersetzt wörtliche Farbnamen und Uhrenteile, rechnet amerikanische Pfund in Kilogramm um. Die tägliche Prüfung wendet es auf neue Artikel an (`WAHLMAX=300`). Geändert wird nur, was die Regel ganz versteht; gibt es den neuen Namen in der Auswahl schon, bleibt der alte.
 
 ## Rücknahme
 
@@ -126,3 +133,5 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 25. Eine Bereinigung hält nur, wenn die tägliche Prüfung sie kennt: sechs Wochen nach der Karat-Runde standen wieder 76 solche Artikel im Verkauf.
 26. Wo Besucherinnen wirklich landen, zeigt die Shopify-Auswertung (`landing_page_path`, `utm_source = 'chatgpt.com'`); die ersten 14 Artikel dieser Seiten am Bild anzusehen findet mehr als jede Textsuche: ein «Ring · 18 cm» war ein Tennisarmband, eine «Schmetterlings-Brosche» eine Biene.
 27. Wirkversprechen nicht per Muster herausschneiden, wenn danach nur Reste stehen: unter 130 Zeichen neu schreiben.
+28. **Ein Farbwort kann je nach Ware etwas anderes heissen:** «Milan» ist bei Schuhen Beige-Blau (米蓝), bei Uhren das Milanaise-Band. Neun Schuhe hiessen kurz falsch, bis das Foto es zeigte: vor einer Massenregel je Wort zwei, drei Fotos aus verschiedenen Warengruppen ansehen.
+29. **«Leertablett» war eine Ringfassung ohne Stein.** Unverständliche Auswahlnamen verbergen manchmal, dass die Ware nicht hält, was der Name verspricht.

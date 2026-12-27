@@ -1,0 +1,3 @@
+// Ein Textstück in einem Artikel ersetzen: node ersetz1.mjs handle alt neu
+import {g} from '../tk/g.mjs';import fs from 'fs';const [h,a,b]=process.argv.slice(2);const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id handle descriptionHtml}}',{h});if(!p||!p.descriptionHtml.includes(a)){console.log('nicht gefunden',h);process.exit(0)}
+fs.appendFileSync('text-vorher.jsonl',JSON.stringify({h,alt:p.descriptionHtml})+'\n');const r=await g('mutation($p:ProductUpdateInput!){r:productUpdate(product:$p){userErrors{message}}}',{p:{id:p.id,descriptionHtml:p.descriptionHtml.split(a).join(b)}});console.log(h,JSON.stringify(r.r.userErrors));process.exit(0)
