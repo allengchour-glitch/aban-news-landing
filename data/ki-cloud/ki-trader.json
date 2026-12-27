@@ -1128,6 +1128,34 @@
     "btc": 49856.12890625,
     "eth": 1587.82470703125
    }
+  },
+  {
+   "stand": "2026-12-26",
+   "zeit": "2026-12-27T11:17:06+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 715,
+   "kosten_usd": 0.021466,
+   "stufe": "opus",
+   "eskaliert": {
+    "von": "claude-haiku-5-5",
+    "grund": "Haiku nur 0.35 sicher bei Bitcoin"
+   },
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Langfristig klarer Abwärtstrend: -29,6 % unter dem 150-Tage-Schnitt, -41,6 % in 90 Tagen. Kurzfristig hat sich der Kurs aber vom Tief bei rund 44'000 auf 49'298 erholt (+4,8 % in 7 Tagen). Angst&Gier 15 und MVRV 1,00 sprechen für Kapitulation bzw. eine faire Bewertung, das Funding ist neutral. Ich halte die kleine Long-Position unverändert, damit keine Gebühr anfällt. Bei 87 % Schwankung kommt keine Erhöhung in Frage.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.15,
+    "begruendung": "Mit -4,3 % liegt ETH relativ nah am 50-Tage-Schnitt und hat sich vom Tief bei 1'359 gefangen. MVRV 0,83 deutet auf eine Unterbewertung hin, das Funding ist leicht negativ, der Markt also nicht überhebelt long. Der Langfristtrend bleibt negativ. Ich halte +0,15 unverändert.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Extreme Angst und niedrige MVRV-Werte treffen auf eine Stabilisierung nach dem Einbruch Anfang Dezember. Die Trendfilter bleiben aber klar bärisch. Deshalb behalte ich die kleinen Long-Positionen ohne Umschichtung und baue erst aus, wenn der Kurs nachhaltig über den 50-Tage-Schnitt steigt.",
+   "kurse": {
+    "btc": 49297.64453125,
+    "eth": 1578.08056640625
+   }
   }
  ]
 }
