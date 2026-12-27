@@ -243,10 +243,19 @@ export async function onRequest({ request, env }) {
       await lager.leg("post-" + an, neu, POST_FRIST);
       return reply({ok:true, kanal:brief.kanal, zeit:brief.zeit});
     }
-    await Promise.all([
-      kv.put(POST + an, JSON.stringify(neu), { expirationTtl: POST_FRIST }).catch(() => {}),
-      lager.leg("post-" + an, neu, POST_FRIST),
-    ]);
+    // Standortübergreifende Einladungen brauchen den gemeinsamen Speicher.
+    // Bei einem Schreibfehler darf der Gastgeber nicht allein ins Spiel wechseln.
+    if (art === "einladung") await warteAufSchreibfenster(vorher.at(-1)?.zeit);
+    try {
+      await kv.put(POST + an, JSON.stringify(neu), { expirationTtl: POST_FRIST });
+    } catch (e) {
+      // Der lokale Briefkasten erreicht nur Spieler an diesem Standort.
+      if (art === "einladung") {
+        const ziel = (await lager.lies("neu"))?.[an];
+        if (!ziel?.name || ziel.seen <= Date.now() - FRIST * 1000) throw e;
+      }
+    }
+    await lager.leg("post-" + an, neu, POST_FRIST);
     return reply({ ok: true });
   } catch { return reply({}, 503); }
 }

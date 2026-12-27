@@ -276,11 +276,18 @@
     const andere = treffer.filter(q => !q.self);
     if (!lobbyGewählt && O.sichtbar && andere.length) lobby(true);
     brett(treffer);
+    fenster.aktualisiereSuche?.();
+    for (const {k} of karten) {
+      const online = k.querySelector("[data-online]");
+      if (!online) continue;
+      const n = liste.filter(q => !q.self && aktuell(q) && q.suche.spiel === k.dataset.spiel).length;
+      online.textContent = n ? "Online · " + n + (n === 1 ? " sucht" : " suchen") : "Online";
+    }
     $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" : (liste.filter(q => !q.self).length + Number(O.sichtbar)) + " online";
     $("leute").hidden = !andere.length;
     $("leute").replaceChildren(...andere.sort((x, y) => x.name.localeCompare(y.name, "de")).slice(0, 80).map((q) => {
       const li = el("li"), k = knopf("", () => person(q), "");
-      k.append(O.gesicht(q.bild), el("b", "", q.name), el("small", q.spiel ? "spielt" : "", O.SPIELE[q.spiel]?.n || "Spieleseite"));
+      k.append(O.gesicht(q.bild), el("b", "", q.name), el("small", q.spiel ? "spielt" : "", aktuell(q) ? "Sucht · " + O.SPIELE[q.suche.spiel].n : O.SPIELE[q.spiel]?.n || "Spieleseite"));
       k.setAttribute("aria-label", q.name + " einladen");
       li.append(k);
       return li;
@@ -327,6 +334,7 @@
   const zu = () => fenster.close();
   fenster.addEventListener("click", (e) => { if (e.target === fenster) zu(); });
   function blatt(...teile) {
+    fenster.aktualisiereSuche = null;
     const x = knopf("×", zu, "zu");
     x.setAttribute("aria-label", "Schliessen");
     fenster.setAttribute("aria-label", teile[0]?.querySelector("h2")?.textContent || teile[0]?.textContent || "Arcade");
@@ -407,8 +415,35 @@
     }
     geheZu(spiel, raum);
   }
+  // Eine laufende Suche im passenden Spiel direkt anbieten, auch bei geschlossener Lobby.
+  function passende(spiel, feld, fehler) {
+    const offen = (O.leute || []).filter(q => !q.self && aktuell(q) && q.suche.spiel === spiel);
+    const stand = JSON.stringify([O.sichtbar,...offen.map(q => [q.id,q.name,q.bild,q.suche.bis])]);
+    if (feld.dataset.stand === stand) return;
+    feld.dataset.stand = stand;
+    feld.hidden = !offen.length;
+    feld.replaceChildren();
+    for (const q of offen.slice(0, 4)) {
+      const b = knopf("", async () => {
+        const neu = O.leute?.find(v => v.id === q.id);
+        if (!aktuell(neu) || neu.suche.spiel !== spiel || neu.suche.bis !== q.suche.bis) {
+          fehler.textContent = "Diese Suche ist beendet. Wähle eine andere Person.";
+          passende(spiel,feld,fehler);
+          return;
+        }
+        if (O.sichtbar || await online_an()) einladen(spiel,[neu],fehler);
+      }, "angebot");
+      const text = el("span");
+      text.append(el("b","",q.name + " sucht"), el("small","",stile[q.suche.art]));
+      b.append(O.gesicht(q.bild), text, el("strong","", O.sichtbar ? "Einladen" : "Online & einladen"));
+      feld.append(b);
+    }
+  }
   function zusammen(spiel) {
     const s = O.SPIELE[spiel], fehler = el("p", "fehler"), teile = [el("h2", "", s.n), el("p", "", s.max === 2 ? "Zu zweit, jeder am eigenen Gerät." : "Zwei bis " + ["", "", "", "drei", "vier", "", "", "", "acht"][s.max] + ", jeder am eigenen Gerät.")];
+    const angebote = el("div","stapel");
+    passende(spiel,angebote,fehler);
+    teile.push(angebote);
     if (mitTeam(spiel)) {
       const st = el("div", "stapel");
       st.append(knopf("Mit " + (AbanTeam.team.name || "deinem Partner") + " starten", () => { zu(); AbanTeam.spiele(spiel); }, "knopf gelb gross"));
@@ -456,6 +491,10 @@
       teile.push(st, el("h3", "", "Du hast einen Code?"), f);
     } else teile.push(st);
     blatt(...teile);
+    fenster.aktualisiereSuche = () => {
+      if (fenster.open && angebote.isConnected) passende(spiel,angebote,fehler);
+    };
+    O.auffrischen();
   }
   for (const b of document.querySelectorAll("[data-online]")) b.onclick = () => zusammen(b.closest("[data-spiel]").dataset.spiel);
 

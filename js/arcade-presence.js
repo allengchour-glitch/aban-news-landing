@@ -43,7 +43,7 @@
   }
 
   /* ---------- Takt: anmelden, Liste, Post ---------- */
-  let uhr, dran = false, listeUm = 0, tatUm = Date.now(), fehler = 0;
+  let uhr, dran = false, erneut = false, listeUm = 0, tatUm = Date.now(), fehler = 0;
   const A = {
     SPIELE, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
@@ -112,7 +112,9 @@
 
   async function takt() {
     clearTimeout(uhr);
-    if (document.hidden || dran) return;
+    if (document.hidden) return;
+    if (dran) { erneut = true; return; }
+    erneut = false;
     const s = sichtbar();
     if (!s && !hub) return;
     dran = true;
@@ -124,13 +126,21 @@
         const neu = sichtbar();
         if (neu?.token === s.token) leg(SICHTBAR, { ...neu, spiel: hier, time: jetzt });
       }
-      if (hub && jetzt - listeUm > 14000) {
-        const weg = new Set(A.stumme().map((p) => p.id));
-        A.leute = (await ruf("list")).players.filter((p) => !weg.has(p.id));
-        listeUm = Date.now();
-        melde();
+      // Post darf nicht hinter einer langsamen oder fehlgeschlagenen Liste warten.
+      if (s && sichtbar()?.token === s.token) {
+        const eingang = await ruf("holen", {token:s.token});
+        if (sichtbar()?.token === s.token) for (const b of eingang.post) empfang(b);
       }
-      if (s) for (const b of (await ruf("holen")).post) empfang(b);
+      if (hub && jetzt - listeUm > 9000) {
+        const weg = new Set(A.stumme().map((p) => p.id));
+        const liste = (await ruf("list")).players;
+        if (!erneut && sichtbar()?.token === s?.token) {
+          A.leute = liste.filter((p) => !weg.has(p.id));
+          listeUm = Date.now();
+          melde();
+        }
+      }
+
       fehler = 0;
       if (A.gestoert) { A.gestoert = false; melde(); }
     } catch {
@@ -138,6 +148,7 @@
       if (hub && !A.gestoert) { A.gestoert = true; melde(); }
     }
     dran = false;
+    if (erneut) { listeUm = 0; return takt(); }
     const ruhig = Date.now() - tatUm > 600000;
     uhr = setTimeout(takt, fehler ? Math.min(60000, 5000 * 2 ** fehler) : window.ArcadeChat?.offen() ? 2200 : ruhig ? 30000 : hub ? 5000 : 9000);
   }

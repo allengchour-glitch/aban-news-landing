@@ -747,7 +747,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=2"></script>
-<script src="/js/mp.js?v=duo4"></script>
+<script src="/js/mp.js?v=duo8"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/traumhaus-profil.js?v=1"></script>
@@ -21352,7 +21352,7 @@ document.getElementById("sucheBtn").onclick=function(){
                " style='display:block;width:100%;margin:0 0 6px;font-size:.92rem;padding:9px 14px;text-align:left"+(r.voll?";opacity:.45":"")+"'>"+
                "🎮 "+String(r.name).replace(/[<>&]/g,"")+" · Raum "+r.code+" · "+r.spieler+"/"+MAX_SP+(r.voll?" (voll)":"")+"</button>";}).join("");
     Array.prototype.forEach.call(box.querySelectorAll("button[data-i]"),function(b){
-      b.onclick=function(){var r=gefunden[+b.getAttribute("data-i")];if(!r.voll)beitreten(r.code);};});}
+      b.onclick=function(){var r=gefunden[+b.getAttribute("data-i")];if(!r.voll)beitreten(r.code,r.broker);};});}
   MP.suche("traumhaus",{fund:function(r){gefunden.push(r);zeichne();},
                         fertig:function(){zeichne();}});};
 function raumEroeffnen(belegt){
