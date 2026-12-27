@@ -22472,3 +22472,4 @@ gid://shopify/Product/15449390154113	84->0	Polka-Dot Bluse · Damen
 gid://shopify/Product/15449483248001	11->3	Verstellbares Katzengeschirr mit Leine
 gid://shopify/Product/15449504285057	24->0	Bequeme Stretch-Hosen mit Gummizug
 gid://shopify/Product/15449568641409	30->0	Kleid in Wildleder-Optik mit Fransen
+gid://shopify/Product/15450829095297	42->1	Fidget Spinner Schlüsselanhänger – der Stresskiller
