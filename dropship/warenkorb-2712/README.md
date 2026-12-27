@@ -12,7 +12,7 @@ Korb Wickel-Set 22.90 + Lampe 21.90 = CHF 44.80. Leiste, Zeile und Reihe zeigten
 | `snippets/cart-summary.liquid` (Zeile) | gleiche alte Rechnung | gleiche neue Rechnung |
 | `snippets/lx-warenkorb-ergaenzung.liquid` (Reihe) | «Für CHF 14.03 mehr gratis liefern» | «Mit einem dieser Artikel liefern wir gratis» oder «Kleine Artikel zum Dazulegen» |
 | Leiste und Zeile, Liechtenstein (Marke `LX-LI-2712`) | CHF 4.90, gratis ab CHF 50 | CHF 14.90 je Bestellung, keine Gratisgrenze, dazu «Geschätzter Gesamtbetrag inkl. Versand»; nur ein Korb ganz ab Schweizer Lager ist auch dort gratis |
-| `templates/cart.json`, Abschnitt `lux_cart_trust` (live seit 22:12 UTC) | Schweizer Lieferdatum auch für Liechtenstein | «Lieferung nach Liechtenstein in der Regel 15–45 Tage» |
+| `templates/cart.json`, Abschnitt `lux_cart_trust` (live seit 22:10 UTC) | Schweizer Lieferdatum auch für Liechtenstein | «Lieferung nach Liechtenstein in der Regel 15–45 Tage» |
 | `layout/theme.liquid` (Suche), **nicht eingespielt** | alle französischen Artikel, Kategorien und Ratgeber für Google gesperrt | frei, wenn das Metafeld `luxestyle.fr_fertig` = `ja` steht (Marke `LX-FR-FERTIG-2712`, in `patch.mjs` mit `OHNE_FR` weglassbar) |
 
 Schwelle, Versandpreise, Rabatte, Kasse und Sprachen bleiben gleich: Es ändert sich nur die Anzeige. Tarife für Liechtenstein GEMESSEN 27.12. in den Versandprofilen: allgemeines Profil CHF 14.90 ohne Gratisgrenze, «CH-Lager» und «Druck auf Bestellung» CHF 0.
@@ -20,7 +20,7 @@ Schwelle, Versandpreise, Rabatte, Kasse und Sprachen bleiben gleich: Es ändert 
 ## Geprüft
 - `patch_test.mjs` (in der CI mit LiquidJS): Betrag, Balken, Reihe, Liechtenstein, Französisch, Einspielen, Rücknahme.
 - Entwurf im echten Shopify-Design: 20 Fälle (Schweiz und Liechtenstein, Deutsch und Französisch, je fünf Körbe), alle richtig. Leiste: 44.80 → «noch CHF 5.20», Total 49.70; Liechtenstein 44.80 → Total 59.70.
-- **Live mit echtem Artikel im Korb (27.12., 22:07 UTC):** Wickel-Set 22.90 → «noch CHF 27.10», Total 27.80. Prüfsummen der Dateien live gleich dem geprüften Entwurf.
+- **Live mit echtem Artikel im Korb (27.12., 22:07 UTC):** Wickel-Set 22.90 → «noch CHF 27.10», Total 27.80. Liechtenstein (22:12 UTC): Total 37.80, «in der Regel 15–45 Tage», nur eine Lieferzeile. Prüfsummen der Dateien live gleich dem geprüften Entwurf.
 - **Ungemessen:** Wirkung auf Käufe, echtes Handy.
 - Bekannte Ungenauigkeit (schon vorher): Ein Korb nur aus Druckartikeln kostet an der Kasse keinen Versand, die Leiste zeigt trotzdem einen (kein Zeichen am Artikel).
 
