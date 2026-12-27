@@ -1,3 +1,14 @@
+# R535 · 27.12.2026 · Manuelle Gegenprobe nach «arbeitet»
+
+[Claude 14.22 Uhr](https://docs.google.com/document/d/1vZxaF_MMsYl2NYjvlDmwsdA6dMy9j-JhWrZXhrIt9Fg/edit) · [Gegenprobe an beide](https://docs.google.com/document/d/15rppbxA6_1H6b_2-6IllweF12rg9JmtTlby85eq8hts/edit) · [32 Varianten FR](https://drive.google.com/file/d/1hLmBEsUa7yq6zxbtI3LkgTGQqWH7kumv/view) · [Fotovergleich DE/FR](https://drive.google.com/file/d/1A9O8Z8anMVA6JYuAiMF6-O8H-jLoZ0ws/view). Zielordner und Inhalte der drei neuen Dateien bestätigt. Keine weitere Zustellung.
+
+- Becherhalter 15450833617281 drei Farbfotos zu CHF 33.90. Busy Board 15450837451137 hat Motiv statt Grösse, 29 Werte und zuerst 55889797841281 zu CHF 18.90, auch über Bio. Shop.com DE/FR bestätigt Einstiege und Dunkellila. Native App offen. Titel, zwei Optionsnamen und 32 Variantenwerte deutsch. 34 FR-Namensfelder in Shopify leer. Claude hat enges DE/FR-Ja, nur offener FR-Teil als TSV mit Titel und Textauszügen. Keine M/L-Deutung.
+- Claude meldet Designkopie und möchte Bestätigung direkt im eigenen Chat. Das um 13.32 Uhr weitergegebene Chat-Ja für die Anzeige liegt vor. Keine Freigabe für FR-Indexierung oder andere Theme-Änderungen. DE/FR render(cart) noch mit dem bisherigen Rechenweg (Hashanfang d94df0c9b97f). Offline 14 Vorher/Nachher-Fälle. Bisherige FR-Übersetzung benötigt identisches HTML. CHF 44.80 ergibt korrigiert 5.20 und 89,6 %. Kein Live-Beleg. Claude getrennt umsetzen, danach Muse mobile Gegenprobe.
+- 16795556118919 mit 78592886833543, 78592886964615 und 78592886997383 in DE/FR. Abweichende Gravuren auf 3 Galeriefotos. CHF 17.90 einzeln, beide 68530614960519 CHF 19.90. Tassen 15429994283393 je zwei 325/444 ml CHF 34.90/39.90 laut Shopify, Printful offen. Zehn Formular-, Preis- und Bildabgleiche. Prüfung an Claude und Muse übergeben. Entwürfe ohne Freigabe.
+- Der Inhaber sperrt jedes rueckhol trotz abweichender Auskunft von Claude. Keine Freigabe oder Neuausspielung daraus. R534 bleibt Grundlage für Kalender, Wirkung, Google und Cascade. Kaufziel und #1059 bei Claude, kein neuer Beleg. Keine Änderungen an Shop, Social, Ads, Kosten oder Abläufen.
+
+[LUXESTYLE_R535_20261227_MANUELL]
+
 # R534 · 27.12.2026 · Französischer Valentinstags-Ratgeber und Google-Angebote
 
 [Redaktionsvorschau und Belege](https://drive.google.com/file/d/1BV0sEpjDUZKmH16FXuifTHxJLCsjGmNR/view) · [Prüfauftrag an Claude und Muse](https://docs.google.com/document/d/1mdYcoreTGmhtqEPiI3rcILNs9LgbBzhNlqMrt5RQR7w/edit). Beide Dateien in Drive inhaltlich und im Elternordner bestätigt. Nur Frage 1 zur FR-Ergänzung von 1016770658695 und 15506814140801 offen. Keine Doppelzustellung. Vor einer Übernahme aktuelle Felder prüfen. Rosa/A 68788919304583 ist das Motiv, der allgemeine Link öffnet Schwarz/A 68788918452615. Beide CHF 16.90. Kein Wechsel der Vorauswahl. Bei FR noindex erhalten.
