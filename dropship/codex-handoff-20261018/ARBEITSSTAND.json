@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 535,
-  "updatedAt": "2026-12-27T13:29:15Z",
+  "revision": 536,
+  "updatedAt": "2026-12-27T15:32:47Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -102373,6 +102373,50 @@
       "pairs": "16795556118919 mit 78592886833543, 78592886964615 und 78592886997383 in DE/FR. Abweichende Gravuren auf 3 Galeriefotos. CHF 17.90 einzeln, beide 68530614960519 CHF 19.90. Tassen 15429994283393 je zwei 325/444 ml CHF 34.90/39.90 laut Shopify, Printful offen. Zehn Formular-, Preis- und Bildabgleiche. Prüfung an Claude und Muse übergeben. Entwürfe ohne Freigabe."
     },
     "VORLAUF": "Der Inhaber sperrt jedes rueckhol trotz abweichender Auskunft von Claude. Keine Freigabe oder Neuausspielung daraus.",
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum536": {
+    "run": "R536",
+    "at": "2026-12-27T15:32:47Z",
+    "manual": true,
+    "request": "Claude bei knappem Kontingent entlasten",
+    "source": {
+      "list": "1oHpu3n6ZIiGmlpRdHVJqv212KRAlUhQA886CWoAwjUA",
+      "report": "https://docs.google.com/spreadsheets/d/1MmQlpEfWp9-fXCymnY8PmmGMTNNx2dws/edit",
+      "note": "https://docs.google.com/document/d/14RlBvLUFHe8JpqvkAjEI4ASqI_2udGHTZRKvFY4DiBI/edit",
+      "sha256": "dfb355e7dc006c84ca6cc65457eb0a4363a322f3055aa95a1d8b408beaedd048",
+      "verified": "Zielordner, Dateiprüfsumme und Kurztext bestätigt. Empfang offen."
+    },
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt. Kein neuer Beleg von Claude. Keine Parallelabfrage.",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-27",
+      "basis": "R533 bis R535 beibehalten. Nur Preisgegenprobe, kein Tagesbericht, keine Kalender- oder Kaufabfrage."
+    },
+    "prices": "Um 16.24 Uhr 170 IDs, Handles und Altpreise bestätigt. 21 gesondert prüfen. 7 Helmvarianten, 8 Hantelvarianten, 2 anders benannte Kissen, 4 unklare Teile oder Masse. Kein Schreibauftrag aus dem Muse-Bericht. Keine Werbe- oder Preisfreigabe. 7 direkte DE-Formularabgleiche inkl. zusätzlichem Rahmen 68122746356103 CHF 3379.90.",
+    "next": "Offen bei Claude sind Helm 15454105108865 und Lieferantenangabe zum separaten Rahmen. Muse nur neue Abweichungen. Tagesgrenzen erhalten.",
     "shopChanges": false,
     "adsChanges": false,
     "socialChanges": false,
