@@ -16,8 +16,36 @@
 <link rel="preload" href="/assets/menschheit/v1/feuerhain.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/menschheit/v1/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link id="startstil" rel="stylesheet" href="/assets/menschheit/v1/start.css">
-<script type="module" src="/assets/menschheit/v8/start.js"></script>
+<script type="module" src="/assets/menschheit/v9/start.js"></script>
 <style>
+#inselzeit{font:inherit;color:inherit;min-width:0;width:100%;background:white;border:1px solid #abc5bc;border-radius:12px;padding:12px 14px;cursor:pointer;color-scheme:light}
+@media(max-height:900px){
+ #fenster:has(#epocheWahl){padding:14px}
+ #fenster:has(#epocheWahl) .leiste{margin-bottom:10px}
+ #formen form:has(#epocheWahl){gap:10px}
+ #formen [data-wahl]{padding:8px 11px}
+ #formen .liste:has([data-wahl]){gap:6px}
+}
+@media(max-height:750px){
+ #formen [data-wahl]:not([aria-pressed=true]) small{display:none}
+ #formen [data-wahl]{padding-block:5px;min-height:44px}
+ #formen [data-wahl] i:first-child{width:32px;height:32px;padding:5px}
+ #formen form:has(#epocheWahl) label{gap:3px;font-size:.88rem}
+ #formen #titel,#inselzeit{padding:9px 11px;min-height:42px}
+}
+@media(max-height:610px){
+ #fenster:has(#epocheWahl){padding:10px;max-height:96dvh}
+ #fenster:has(#epocheWahl) .leiste{margin-bottom:6px}
+ #formen form:has(#epocheWahl){gap:7px}
+ #formen [data-wahl] small{display:none}
+}
+@media(min-width:540px) and (max-height:540px){
+ #fenster:has(#epocheWahl){width:min(680px,97vw)}
+ #formen form:has(#epocheWahl){grid-template-columns:1fr 1fr;align-items:center;gap:8px 16px}
+ #formen form:has(#epocheWahl) .liste{grid-row:1/4;gap:3px}
+ #formen [data-wahl]{padding:3px 9px}
+ #formen form:has(#epocheWahl) :is(label,.aktion){grid-column:2}
+}
 #eingang .duo{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
 #eingang .duo button{justify-content:center;gap:8px;padding-inline:7px}
 #eingang .duo button i{margin:0;opacity:1}
