@@ -55,6 +55,7 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } f
 import { istSchusswaffenZubehoer, kanarienFehler as swzKanarienFehler } from './schusswaffen_zubehoer.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
 import { wimpernTor } from './lib/wimpernchemie_tor.mjs';   // 22.12.2026: Wimpernfarbe/-Dauerwelle nur für gewerbliche Verwendung → nicht anlegen (data/wimpernchemie_regel.json)
+import { rechtTor, textSauber } from './lib/neuware_tore.mjs';   // ⚖️ 27.12.2026: verbotene/nachweispflichtige Ware nicht anlegen, Lieferantentext säubern (Regeln wortgleich mit main)
 import { istErotikCj, erotikTor, kanarienFehler as eroKanarienFehler } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 // 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json). Kanal-Liste: cj_publish.pubsNurLaden().
 const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
@@ -489,6 +490,10 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // 🥈 21.12.2026 Silber-Feingehalt (automation/lib/silber_tor.mjs): deutscher Text inkl. Faktenblock UND CJ-Quelle; Treffer = nicht anlegen (Grund «silber-feingehalt»).
   { const sv = silberSperre({ title, html: g.html + '\n' + produktdetails(d, title), quelleName: d.productNameEn || '', quelleText: [d.description || '', d.materialNameEn || ''].join('\n'), varianten: (d.variants || []).map(v => v.variantNameEn || v.variantKey || '') });
     if (sv) { console.log('  ⛔ skip(silber-feingehalt)', sv.beleg.slice(0, 80), '|', title.slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
+  // ⚖️ 27.12.2026 Rechts-Tor (automation/lib/neuware_tore.mjs → recht_sperre.mjs, gemeinsam mit main): verboten oder nur mit Nachweis verkäuflich → nicht anlegen. Danach Text säubern.
+  { const rg = rechtTor({ titel: title, text: g.html || '' });
+    if (rg) { console.log('  ⛔ skip(recht-tor) pid=' + pid, rg.slice(0, 110), '|', title.slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
+  g = { ...g, html: textSauber(g.html, { typ: d.categoryName || '' }) };
   // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
   { const tw=technikWache(title, g.html||'');
     if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

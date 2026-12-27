@@ -105,6 +105,11 @@ def klingen_tor(titel, tags):
             return True, f"Sperr-Tag {SPERR_TAG}"
     if ist_handklinge(titel or ""):
         return True, "Handklinge nach Hausregel (klingenregel.ist_handklinge)"
+    # 27.12.2026: rechtlich gesperrte Ware der zweiten Sitzung («recht-…-nicht-live», «lizenz-nicht-live» …) — nicht_live.py
+    from nicht_live import sperr_tag
+    t = sperr_tag(tags)
+    if t:
+        return True, f"Tag {t} (nicht wieder aktivieren)"
     return False, ""
 
 

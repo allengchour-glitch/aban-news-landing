@@ -35,7 +35,7 @@ function lauf(env, code, pre, opt = {}) {
   const dir = path.join(TMP, 'f' + (++nr)); fs.mkdirSync(dir);
   const p = { dir, tpd: path.join(dir, 'tpd.json'), kont: path.join(dir, 'kont.json') };
   if (pre) pre(p);
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...(opt.ohneUmleitung ? {} : { GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont }), GROQ_ORG_DATEI: path.join(dir, 'karte.json'), GROQ_TMP_DIR: dir, ...env };      // K4 (06.12.): die Konten-Karte nie aus /tmp lesen — sonst hängt jeder Fall am Inhalt der ECHTEN Karte      // ohneUmleitung: nur für den Attrappen-Schutz (3f), fs-Aufrufe werden dort aufgezeichnet
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', BILD_FRAGE: '0', ...(opt.ohneUmleitung ? {} : { GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont }), GROQ_ORG_DATEI: path.join(dir, 'karte.json'), GROQ_TMP_DIR: dir, ...env };      // K4 (06.12.): die Konten-Karte nie aus /tmp lesen — sonst hängt jeder Fall am Inhalt der ECHTEN Karte      // ohneUmleitung: nur für den Attrappen-Schutz (3f), fs-Aufrufe werden dort aufgezeichnet
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\nimport fs from 'node:fs';\n${code}`],
     { env: e, encoding: 'utf8', timeout: Number(process.env.GROQ_TEST_FALL_TIMEOUT_MS || 90000) });      // je Fall; die Mutationsprobe setzt weniger
   if (r.status !== 0) { n++; fehler++; console.log('FEHLER Prozess:', (r.stderr || r.error || '').toString().slice(0, 400)); return { ...p, out: null }; }

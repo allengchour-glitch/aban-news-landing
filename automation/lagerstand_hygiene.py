@@ -231,7 +231,7 @@ def main():
 SPERR_TAGS = ("duplikat", "waffe", "klinge", "handklinge", "nicht-lieferbar", "keine-lieferanten-ref",
               "heilversprechen", "medizin", "verdeckte-ueberwachung", "tierschutz", "verlust",
               "fremde-variante", "lizenz-sperre", "erotik", "adult", "bb-versand", "kein-ch-versand",
-              "cj-nicht-mehr", "manuell", "betreiber", "zusammengefuehrt", "ersetzt", "sperre")
+              "cj-nicht-mehr", "manuell", "betreiber", "zusammengefuehrt", "ersetzt", "sperre", "nicht-live")   # 27.12.2026: «…-nicht-live» = rechtlich gesperrt (nicht_live.py)
 
 
 def rueckholen():

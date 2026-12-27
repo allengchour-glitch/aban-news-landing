@@ -97,7 +97,7 @@ function lauf(env, code, { vorab = '', karte = null } = {}) {
   const dir = path.join(TMP, 'f' + (++nr)); fs.mkdirSync(dir);
   const kd = path.join(dir, 'karte.json');
   if (karte) fs.writeFileSync(kd, JSON.stringify({ orgs: Object.fromEntries(Object.entries(karte).map(([k, o]) => [kennung(voll(k)), o])) }));
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', GROQ_TPD_DATEI: path.join(dir, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(dir, 'kont.json'), GROQ_ORG_DATEI: kd, GROQ_TMP_DIR: dir,
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', BILD_FRAGE: '0', GROQ_TPD_DATEI: path.join(dir, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(dir, 'kont.json'), GROQ_ORG_DATEI: kd, GROQ_TMP_DIR: dir,
     GEMINI_FREI_DATEI: path.join(dir, 'frei.json'), KIMI_LOG_DATEI: path.join(dir, 'kimi.tsv'), KIMI_SPERRE_DATEI: path.join(dir, 'kimi_sperre.json'), KIMI_TMP_DIR: dir, ...env };
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import fs from 'node:fs';\n${vorab}\nconst m = await import(${JSON.stringify(MOD)});\n${code}`],
     { env: e, encoding: 'utf8', timeout: Number(process.env.GROQ_TEST_FALL_TIMEOUT_MS || 90000) });

@@ -28,7 +28,7 @@ function pruefe(name, ist, soll) {
 }
 
 function lauf(env, code) {
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', GROQ_TPD_DATEI: path.join(TMP, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(TMP, 'kont.json'), GROQ_ORG_DATEI: path.join(TMP, 'karte.json'), GROQ_TMP_DIR: TMP, ...env };
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', BILD_FRAGE: '0', GROQ_TPD_DATEI: path.join(TMP, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(TMP, 'kont.json'), GROQ_ORG_DATEI: path.join(TMP, 'karte.json'), GROQ_TMP_DIR: TMP, ...env };
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\n${code}`],
     { env: e, encoding: 'utf8', timeout: 60000 });
   if (r.status !== 0) { n++; fehler++; console.log('FEHLER Prozess:', (r.stderr || r.error || '').toString().slice(0, 300)); return null; }
@@ -49,6 +49,16 @@ pruefe('gpt-oss-120b behält alle fünf', lauf(K5, liste('openai/gpt-oss-120b'))
 pruefe('reserviert(qwen, k3)', lauf(K5, `console.log(JSON.stringify(m.reserviert(${JSON.stringify(QWEN)}, 'k3')))`), true);
 pruefe('reserviert(qwen, k1)', lauf(K5, `console.log(JSON.stringify(m.reserviert(${JSON.stringify(QWEN)}, 'k1')))`), false);
 pruefe('reserviert(gpt-oss, k3)', lauf(K5, `console.log(JSON.stringify(m.reserviert('openai/gpt-oss-20b', 'k3')))`), false);
+// 1b) 27.12.2026: ist bei Google kein Bildmodell offen, prüft dasselbe Groq-Modell die Importbilder (lib/bild_frage.mjs) → kein Text läuft darüber; gpt-oss bleibt unberührt, GROQ_VORRANG=1 hebt es auf
+const ZU = path.join(TMP, 'bild_zu.json'), OFFEN = path.join(TMP, 'bild_offen.json');
+fs.writeFileSync(ZU, JSON.stringify({ tage: {}, zu: Object.fromEntries(['gemini-a', 'gemini-b'].map(k => [k, { bis: Date.now() + 9e6, grund: 'guthaben leer (HTTP 402)' }])) }));
+fs.writeFileSync(OFFEN, JSON.stringify({ tage: {}, zu: { 'gemini-a': { bis: Date.now() + 9e6, grund: 'x' } } }));
+const BILD = { BILD_FRAGE: '', GEMINI_API_KEY_TEXT: 'g1', BILD_FRAGE_MODELLE: 'gemini-a:5,gemini-b:5,groq/qwen/qwen3.8-27b:5', BILD_FRAGE_AUS_DATEI: path.join(TMP, 'aus.txt') };
+pruefe('Google zu → qwen gehört den Bildern', lauf({ ...K5, ...BILD, BILD_FRAGE_ZUSTAND: ZU }, liste(QWEN)), []);
+pruefe('Google zu → gpt-oss unverändert', lauf({ ...K5, ...BILD, BILD_FRAGE_ZUSTAND: ZU }, liste('openai/gpt-oss-20b')), ['k1', 'k2', 'k3', 'k4', 'k5']);
+pruefe('ein Google-Modell offen → qwen wieder für Texte', lauf({ ...K5, ...BILD, BILD_FRAGE_ZUSTAND: OFFEN }, liste(QWEN)), ['k1', 'k2', 'k4', 'k5']);
+pruefe('Bildfrage ohne Groq-Stufe → qwen für Texte', lauf({ ...K5, ...BILD, BILD_FRAGE_MODELLE: 'gemini-a:5', BILD_FRAGE_ZUSTAND: ZU }, liste(QWEN)), ['k1', 'k2', 'k4', 'k5']);
+pruefe('Vorrang-Lauf darf trotzdem', lauf({ ...K5, ...BILD, BILD_FRAGE_ZUSTAND: ZU, GROQ_VORRANG: '1' }, liste(QWEN)), ['k1', 'k2', 'k3', 'k4', 'k5']);
 // 2) Vorrang-Lauf hebt die Reserve auf
 pruefe('GROQ_VORRANG=1', lauf({ ...K5, GROQ_VORRANG: '1' }, liste(QWEN)), ['k1', 'k2', 'k3', 'k4', 'k5']);
 // 3) Alternative Schreibweise des Schlüssel-3-Namens

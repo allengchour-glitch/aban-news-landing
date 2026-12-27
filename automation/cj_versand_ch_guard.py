@@ -308,6 +308,12 @@ def main():
         if zustand:
             ok += 1
             print(f"  ✅ CHF {preis:>6.2f} {titel[:40]} — {warum}", flush=True)
+            if REVIVE:      # 27.12.2026: dasselbe Tor wie in cj_versand_ch_revive.py (Klinge, Sperr-Tag, «…-nicht-live»)
+                from klinge_ch_wache import klingen_tor
+                gesperrt, grund = klingen_tor(titel, _tags)
+                if gesperrt:
+                    print(f"  ⛔ bleibt Entwurf: {titel[:44]} — {grund}", flush=True)
+                    continue
             if REVIVE and not DRY:
                 gql('mutation($i:ProductInput!){productUpdate(input:$i){userErrors{message}}}',
                     {"i": {"id": gid, "status": "ACTIVE"}})

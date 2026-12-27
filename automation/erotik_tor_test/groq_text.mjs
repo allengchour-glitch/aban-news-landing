@@ -5,7 +5,7 @@ export function kontingentFrei() { return true; }
 export function textKiDa() { return true; }
 export async function textErzeugen(prompt) {
   const p = String(prompt);
-  const neu = p.includes('widerspricht dem Foto');   // 22.12.2026: zweiter Versuch nach der Bildfrage (Szenario «titel2»)
+  const neu = /widerspricht dem Foto|Fehler im Namen/.test(p);   // 22.12.2026: zweiter Versuch nach der Bildfrage (Szenario «titel2»)
   for (const [en, de1] of Object.entries(SZ.titel)) {
     if (p.includes(en)) {
       const de = (neu && SZ.titel2?.[en]) || de1;

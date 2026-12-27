@@ -182,6 +182,14 @@ PRUEFUNGEN = [
     ("BILD-FRAGE-TEST", [NODE, "automation/lib/bild_frage_test.mjs"], "exit", "_test.mjs"),
     ("BILD-FRAGE-MUTATION", [NODE, "automation/lib/bild_frage_test.mjs", "--mutation"], "exit", "--mutation"),
     ("BILD-FRAGE-IMPORTER-TEST", [NODE, "automation/bild_frage_importer_test.mjs"], "exit", "_test.mjs"),
+    # 27.12.2026 Groq als Ersatz-Bildprüfer (Google meldet HTTP 402): eigener Takt, Deckel, Raster; die Mutationsprobe enthält eine unveränderte Kopie, die grün bleiben muss.
+    ("BILD-FRAGE-GROQ-TEST", [NODE, "automation/lib/bild_frage_groq_test.mjs"], "exit", "_test.mjs"),
+    ("BILD-FRAGE-GROQ-MUTATION", [NODE, "automation/lib/bild_frage_groq_test.mjs", "--mutation"], "exit", "--mutation"),
+    # 27.12.2026 Rechts- und Namens-Tor für Neuware (Regeln wortgleich mit main) und Schutz vor dem Wiederbeleben gesperrter Ware («…-nicht-live»). Lesen nur git bzw. den Export der Klingen-Wache.
+    ("NEUWARE-TORE-TEST", [NODE, "automation/lib/neuware_tore_test.mjs"], "exit", "_test.mjs"),
+    ("NEUWARE-REGELN", [NODE, "automation/lib/neuware_tore_test.mjs", "--main"], "wache", "--main"),
+    ("NICHT-LIVE", ["python3", "automation/nicht_live.py", "--wache"], "wache", "--wache"),
+    ("NICHT-LIVE-TEST", ["python3", "automation/nicht_live.py", "--selbsttest"], "exit", "--selbsttest"),
     # 22.12.2026 Keramik-Stein (dropship/keramik-stein-2212/): CJ «Stone» ≠ Stein bei Keramik-Ware. Liest nur (Bulk ≤ 6 h); ⚠️ = Keramik-Titel mit «Material: Stein».
     ("KERAMIK-STEIN", ["python3", "automation/keramik_stein_wache.py", "--wache"], "wache", "--wache"),
     ("KERAMIK-STEIN-TEST", ["python3", "automation/keramik_stein_wache.py", "--selbsttest"], "exit", "--selbsttest"),

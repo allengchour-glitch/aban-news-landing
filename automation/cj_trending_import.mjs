@@ -39,6 +39,7 @@ const LEDGER='dropship/cj_niche_done.txt';
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör = nur Onlineshop + Shop
 import { wimpernTor } from './lib/wimpernchemie_tor.mjs';   // 22.12.2026: Wimpernfarbe/-Dauerwelle nur für gewerbliche Verwendung → nicht anlegen (data/wimpernchemie_regel.json)
+import { rechtTor, textSauber } from './lib/neuware_tore.mjs';   // ⚖️ 27.12.2026: verbotene/nachweispflichtige Ware nicht anlegen, Lieferantentext säubern (Regeln wortgleich mit main)
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
 // nurLaden = Desinfektions-/Sterilisationsgerät (Biozid-Aussage) → nur Onlineshop + Shop (cj_publish.pubsNurLaden; Klasse dropship/DESINFEKTION-KLASSE-0512.md)
@@ -372,6 +373,10 @@ for(const p of cand){
  // 👁️ 22.12.2026 Wimpernchemie (automation/lib/wimpernchemie_tor.mjs, VO (EG) 1223/2009 Anhang III): Wimpernfarbe/-Dauerwelle nur gewerblich → nicht anlegen.
  { const wg=wimpernTor({titel:title, text:g.html||'', cjName:[p.productNameEn,d?.productNameEn].filter(Boolean).join(' | '), cjText:d?.description||''});
    if(wg){ console.log('  ⛔ skip(wimpernchemie) pid='+p.pid, wg, '|', title.slice(0,50), '|', nm.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
+ // ⚖️ 27.12.2026 Rechts-Tor (automation/lib/neuware_tore.mjs → recht_sperre.mjs, gemeinsam mit main): verboten oder nur mit Nachweis verkäuflich → nicht anlegen. Danach Text säubern.
+ { const rg=rechtTor({titel:title, text:g.html||''});
+   if(rg){ console.log('  ⛔ skip(recht-tor) pid='+p.pid, rg.slice(0,110), '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
+ g={...g, html:textSauber(g.html,{typ:d?.categoryName||''})};
  // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
  { const tw=technikWache(title, g.html||'');
    if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

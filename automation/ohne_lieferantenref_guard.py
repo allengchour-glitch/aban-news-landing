@@ -140,7 +140,7 @@ def wiederbeleben():
     cur, n = None, 0
     while True:
         d = gql('query($c:String){products(first:100,after:$c,query:"status:DRAFT AND tag:'
-                + TAG + '"){pageInfo{hasNextPage endCursor} nodes{id title '
+                + TAG + '"){pageInfo{hasNextPage endCursor} nodes{id title tags '
                 'variants(first:50){nodes{sku}}}}}', {"c": cur})
         pg = (d.get("data") or {}).get("products")
         if not pg:
@@ -148,6 +148,11 @@ def wiederbeleben():
         for p in pg["nodes"]:
             if not hat_quelle(p):
                 continue          # immer noch keine (formgültige) Quelle -> bleibt draussen
+            from klinge_ch_wache import klingen_tor          # 27.12.2026: Klinge, Sperr-Tag oder «…-nicht-live» → nie zurück
+            gesperrt, grund = klingen_tor(p["title"], p.get("tags"))
+            if gesperrt:
+                print(f"  ⛔ bleibt Entwurf: {p['title'][:50]} — {grund}", flush=True)
+                continue
             n += 1
             print(f"  ♻️ zurück: {p['title'][:56]}", flush=True)
             if DRY:

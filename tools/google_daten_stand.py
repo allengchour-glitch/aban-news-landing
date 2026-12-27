@@ -42,7 +42,7 @@ EINGABE STAND.json (Dateipfade absolut; «DATEI@N» = Antwort ab startRow N, «e
                 "leistung_tage": [["JJJJ-MM-TT","ORGANIC"|"ADS",klicks,impr], …] oder {"datei": …}   performance [date, marketing_method], heute−14 … gestern
                 "leistung_summe": {"7t": [["ORGANIC",klicks,impr], ["ADS",klicks,impr]], "vorwoche": […]}   performance [marketing_method] je 7-T-Fenster
                                   (Pflicht, wenn leistung_tage abgeschrieben ist; Klicks exakt, Impressionen ± max(2; 0,1 %) — gemessen 21.12.:
-                                  Tageszeilen ADS 7'584 gegen Summe 7'585)
+                                  Tageszeilen ADS 7'584 gegen Summe 7'585; fehlt ein Gratis-Tag ganz, darf die Summe je Leertag 25 höher sein)
                 "versand_veraltet_prozent": x oder null,                           wöchentliche Feed-Stichprobe (sonst null)
                 "sperren": {"datei": "<AUS.json von --merchant-sperren>"},
                 "angebote_28t": [["shopify_zz_<pid>_<vid>","Titel","ORGANIC",impr,klicks], …] oder {"datei": …},
@@ -151,6 +151,7 @@ IMPORTER_ANTEIL = 0.8
 FEED_LABEL_STANDARD = "CHF_99383214465"   # einziges Label bis zum DE-Markt (gemessen 21.12.: 1'042 von 1'042 Zeilen)
 BOT_VORLAUF_STAENDE = 21   # so viele frühere Tagesdateien liefern ruhige Referenztage (eine Welle kann länger als das 14-T-Fenster dauern)
 M_IMPR_TOLERANZ = (2, 0.001)   # Merchant-Quersumme Impressionen: |Δ| ≤ max(2; 0,1 %) — gemessen 21.12.: ADS-Tageszeilen 7'584, Summe 7'585
+M_LEERTAG_IMPR = 25   # Google lässt einen Tag mit sehr wenig Gratis-Einblendungen ganz weg (gemessen 27.12.: 21.12. ohne ORGANIC-Zeile, Summe 1'154 gegen 1'138)
 PREIS_BERICHT = "PREIS-BENCHMARK-1612.md"   # Trockenlauf-Bericht von automation/preis_benchmark.py (fester Name im Werkzeug)
 PREIS_MAX_TAGE = 7         # Preis-Kandidaten nur aus einem Trockenlauf dieser Woche
 
@@ -865,9 +866,12 @@ def merchant_leistung(x, gestern, quersumme=None):
             if fenster not in quersumme:
                 raise Fehler(f"merchant.leistung_summe.{fenster} fehlt")
             soll = _methoden_summe(quersumme[fenster], f"merchant.leistung_summe.{fenster}")
+            tage = [(w7 if fenster == "7t" else w0) + dt.timedelta(days=n) for n in range(7)]
             for methode in ("ORGANIC", "ADS"):
                 k, im = summe[methode][i], summe[methode][i + 1]
-                if k != soll[methode][0] or not _impr_passt(im, soll[methode][1]):
+                leer = sum((t, methode) not in gesehen for t in tage) if methode == "ORGANIC" else 0
+                klein = 0 < soll[methode][1] - im <= M_LEERTAG_IMPR * leer
+                if k != soll[methode][0] or not (_impr_passt(im, soll[methode][1]) or klein):
                     abweichung.append(f"Leistung {fenster} {methode}: Tageszeilen {k} Klicks/{im} Impr. ≠ Summe {soll[methode][0]}/{soll[methode][1]}")
     return ({"gratis_klicks_7t": [g[0], g[2]], "gratis_impr_7t": [g[1], g[3]], "bezahlt_klicks_7t": [a[0], a[2]]}, [w7.isoformat(), gestern.isoformat()],
             abweichung)
@@ -1036,10 +1040,10 @@ def ga4_tage(tage, summe, datum, vorlauf=None):
     gestern = datum - dt.timedelta(days=1)
     sieben = [(gestern - dt.timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
     if zeilen[-1][0] > gestern.isoformat():
-        raise Fehler(f"ga4.tage: {zeilen[-1][0]} liegt nach gestern ({gestern}) — endDate yesterday")
+        raise Fehler(f"ga4.tage: {zeilen[-1][0]} liegt nach gestern ({gestern}) — feste Daten verlangen (GA4 rechnet in Zürcher Zeit, «yesterday» ist ab 23 UTC schon der nächste Tag)")
     fehlen = [d for d in sieben if d not in gesehen]
     if fehlen:
-        raise Fehler(f"ga4.tage: es fehlen {', '.join(fehlen)} (dateRanges 14daysAgo…yesterday, keepEmptyRows true)")
+        raise Fehler(f"ga4.tage: es fehlen {', '.join(fehlen)} (dateRanges als feste Daten heute−14 … gestern UTC, keepEmptyRows true)")
     vor = [s for d, s in sorted((vorlauf or {}).items()) if d < zeilen[0][0]]
     urteil = bot_tage(zeilen, vor)
     letzte = [z for z in zeilen if z[0] in sieben]
@@ -2276,6 +2280,15 @@ def selbsttest():
         enthaelt("Quersumme Impressionen: 3 daneben (bei 993) ist ein Abschreibfehler", abw_l(impr=996), "Leistung 7t ORGANIC")
         gleich("Quersumme Impressionen: 0,1 % Toleranz bei grossen Zahlen (7'584 gegen 7'591)", abw_l(methode="ADS", impr=7591), [])
         enthaelt("Quersumme Impressionen: 7'584 gegen 7'592 liegt darüber", abw_l(methode="ADS", impr=7592), "Leistung 7t ADS")
+        ohne16 = [z for z in fx["leistung"] if z[:2] != ["2026-12-16", "ORGANIC"]]      # Google lässt den Tag weg (43 Einblendungen fehlen in den Zeilen)
+
+        def abw_o(impr, klicks=None, zeilen=ohne16):
+            return merchant_leistung(zeilen, dt.date(2026, 12, 20), ls(impr=impr, klicks=klicks))[2]
+        gleich("Leertag: Gratis-Tag ohne Zeile, Summe 16 bzw. 25 höher → angenommen", (abw_o(966), abw_o(975)), ([], []))
+        enthaelt("Leertag: 26 höher ist mehr als ein weggelassener Kleintag", abw_o(976), "Leistung 7t ORGANIC")
+        enthaelt("Leertag: Summe KLEINER als die Zeilen bleibt ein Fehler", abw_o(940), "Leistung 7t ORGANIC")
+        enthaelt("Leertag: ein Klick Unterschied bleibt ein Fehler", abw_o(966, klicks=4), "Leistung 7t ORGANIC")
+        enthaelt("Leertag: alle Tage da, 16 höher → Abschreibfehler", abw_o(1009, zeilen=fx["leistung"]), "Leistung 7t ORGANIC")
         wirft("Quersumme fehlt bei abgeschriebenen Tageszeilen", lambda: merchant_leistung(fx["leistung"], dt.date(2026, 12, 20)), "leistung_summe fehlt")
         wirft("Quersumme ohne 7-T-Fenster", lambda: merchant_leistung(fx["leistung"], dt.date(2026, 12, 20), {"vorwoche": fx["leistung_summe"]["vorwoche"]}), "leistung_summe.7t fehlt")
         wirft("Quersumme mit fremder Methode", lambda: merchant_leistung(fx["leistung"], dt.date(2026, 12, 20), dict(fx["leistung_summe"], **{"7t": [["FREE", 3, 993]]})), "ORGANIC")
@@ -2891,6 +2904,10 @@ def selbsttest():
 ECHT_MARKE = "<<ECHTER_BAUM>>"
 
 MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGRAMMCODE stehen (nicht in Selbsttest/Fixture/Mutationsprobe)
+    ("Leertag-Regel auch für Anzeigen", 'for t in tage) if methode == "ORGANIC" else 0', 'for t in tage)'),
+    ("Leertag-Grenze 26 statt 25", "M_LEERTAG_IMPR = 25", "M_LEERTAG_IMPR = 26"),
+    ("Leertag: auch ohne fehlenden Tag", "<= M_LEERTAG_IMPR * leer", "<= M_LEERTAG_IMPR * max(1, leer)"),
+    ("Leertag: Summe darf auch kleiner sein", "klein = 0 < soll[methode][1] - im <=", "klein = soll[methode][1] - im <="),
     # Search Console
     ("Überlappung wird nicht abgeschnitten", "        zeilen += d[\"rows\"][weg:]", "        zeilen += d[\"rows\"]"),
     ("doppelte Zeile wird hingenommen", "        if k in gesehen:\n            raise Fehler(f\"{was}: Zeile doppelt", "        if False:\n            raise Fehler(f\"{was}: Zeile doppelt"),

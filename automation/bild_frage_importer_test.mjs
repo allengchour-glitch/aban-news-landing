@@ -15,6 +15,11 @@ titel: { 'Temperament Garment Solid Color': 'Sommerrock mit hohem Bund und Schli
 titel2: { 'Temperament Garment Solid Color': 'Kurzes Kleid mit hohem Bund' },
 bild: { 'Temperament Garment Solid Color': F('Kleid', ['Minikleid'], { gruppe: 'Kleid', laenge: 'mini', aermel: 'ohne' }), 'Bedside Balcony Cover Soft': F('Sitzauflage', ['Fellauflage']), 'Matte Pencil Suit Four Pieces': F('Lipliner', ['Lippenkonturstift'], { marke: 'Too Faced', marke_ort: 'ware' }),
   'Metal Meeting Pen Gold Grey': F('Kugelschreiber', ['Stift'], { tarnung: 'kamera' }), 'Creative Wooden Ornament Home': F('Holzfigur', ['Dekofigur'], { sicher: 'mittel' }) } };
+// ⚖️ 27.12.2026 Rechts- und Namens-Tor (lib/neuware_tore.mjs): zwei verbotene Waren (nicht anlegen, quittieren), ein englischer Name (zweiter Text), einer, der englisch bleibt (Marke name-pruefen), eine normale Ware
+const RECHT = { seite: 1, einzel: [], liste: [W('R-LASER', 'Rechargeable Beam Zeiger Outdoor', 'Office Supplies'), W('R-HELM', 'City Riding Gear Safety', 'Cycling'), W('R-SILK', 'Square Neckwear Flower Pattern', 'Scarves'), W('R-SAMT', 'Soft Home Seat Pad Square', 'Cushion Covers'), W('R-OK', 'Creative Wooden Ornament Bird', 'Figurines')],
+titel: { 'Rechargeable Beam Zeiger Outdoor': 'Laserpointer mit USB-Ladefunktion', 'City Riding Gear Safety': 'Velohelm für Erwachsene mit Visier', 'Square Neckwear Flower Pattern': 'Silk-Schal mit Blumenmuster', 'Soft Home Seat Pad Square': 'Velvet-Kissenbezug mit Quasten', 'Creative Wooden Ornament Bird': 'Holzfigur mit Vogel und Ast' },
+titel2: { 'Square Neckwear Flower Pattern': 'Schal mit Blumenmuster' },
+bild: { 'Rechargeable Beam Zeiger Outdoor': F('Laserpointer', ['Lichtzeiger']), 'City Riding Gear Safety': F('Velohelm', ['Fahrradhelm']), 'Square Neckwear Flower Pattern': F('Schal', ['Halstuch']), 'Soft Home Seat Pad Square': F('Kissenbezug', ['Kissenhülle']), 'Creative Wooden Ornament Bird': F('Holzfigur', ['Dekofigur']) } };
 let fehler = 0;
 function lauf(datei, env, sz) {
   const dir = fs.mkdtempSync(path.join(tmpdir(), 'bildimp-')); fs.mkdirSync(path.join(dir, 'dropship', '_cj_pages'), { recursive: true });
@@ -48,8 +53,15 @@ await Promise.all(IMP.map(async ([n, env]) => {
   if (l.log.filter(x => x.art === 'bildfrage').length > 3) w.push('leeres Kontingent weiter befragt');
   if (n !== 'cj_trending_import' && ![3, 4].includes(l.code)) w.push('Exit ' + l.code + ' statt Pause');
   melde(n + ' (Kontingent leer)', w, l);
+  const q = await lauf(n + '.mjs', { ...env, ...(env.ITEMS ? { ITEMS: RECHT.liste.map(p => 'pid:' + p.pid).join(',') } : {}) }, RECHT), y = [], c = angelegt(q), da = (t) => c.find(z => z.titel === t);
+  if (c.length !== 3) y.push(`${c.length} statt 3 angelegt (${c.map(z => z.titel)})`);
+  for (const pid of ['R-LASER', 'R-HELM']) { if (!q.ledger.includes('cj:' + pid)) y.push(pid + ' nicht quittiert'); if (!q.aus.includes('skip(recht-tor) pid=' + pid)) y.push(pid + ' ohne Protokollzeile'); }
+  if (!da('Schal mit Blumenmuster') || da('Schal mit Blumenmuster').tags.includes('name-pruefen')) y.push('englischer Name nicht durch den zweiten Text ersetzt');
+  if (!da('Velvet-Kissenbezug mit Quasten')?.tags?.includes('name-pruefen')) y.push('bleibt englisch: Marke name-pruefen fehlt');
+  if (!da('Holzfigur mit Vogel und Ast') || da('Holzfigur mit Vogel und Ast').tags.includes('name-pruefen')) y.push('normale Ware betroffen');
+  melde(n + ' (Rechts- und Namens-Tor)', y, q);
   const o = await lauf(n + '.mjs', { ...env, BILD_FRAGE: '0' }, SZ), x = [];
   if (o.log.some(y => y.art === 'bildfrage') || angelegt(o).length !== 5) x.push('Schalter BILD_FRAGE=0 wirkt nicht: ' + angelegt(o).length);
   melde(n + ' (ausgeschaltet)', x, o);
 }));
-console.log(fehler ? `BILDFRAGE-IMPORTER: ${fehler} Fehler` : 'BILDFRAGE-IMPORTER: 9/9 ok'); process.exit(fehler ? 1 : 0);
+console.log(fehler ? `BILDFRAGE-IMPORTER: ${fehler} Fehler` : 'BILDFRAGE-IMPORTER: 12/12 ok'); process.exit(fehler ? 1 : 0);

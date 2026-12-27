@@ -16,6 +16,7 @@ import crypto from 'node:crypto';
 import { floskelZaehler, VERBOTEN, beginntMitDies } from './cj_copy_prompt.mjs';
 import { erfundeneZahlen, quelleAusPrompt, zahlenHinweis } from './lib/zahlen_wache.mjs';
 import { karteLesen, karteMischen } from './lib/groq_org_karte.mjs';
+import { groqFuerBilder } from './lib/bild_frage.mjs';
 // 26.11.2026: alle fünf Schlüssel (KEY4/KEY5 lagen ungenutzt im Env). Gemessen: je Schlüssel 8'000 Tokens/Minute und
 // ~1'000 Anfragen/Tag je Modell — 4 parallele Runner sprengten mit 3 Schlüsseln die Minutengrenze → «skip(gemini)», CJ-Punkte verloren.
 // 06.12.2026 MEHR SCHLÜSSEL (Betreiber «habe doch mehrere groq api»): Plätze 1–5 wie bisher (GROQ_API_KEY, …2, …3 [Alias GROQ_API_KEY_3], …4, …5), dazu GROQ_API_KEY6 … GROQ_API_KEY20
@@ -54,7 +55,8 @@ export const RESERVE_LEER = String(process.env.GROQ_RESERVE_SCHLUESSEL ?? '').tr
 if (RESERVE_LEER) console.warn(`  ⚠️ groq_text: GROQ_RESERVE_SCHLUESSEL=${/^\d{1,3}$/.test(String(process.env.GROQ_RESERVE_SCHLUESSEL).trim()) ? String(process.env.GROQ_RESERVE_SCHLUESSEL).trim() : '(keine Zahl)'} zeigt auf keinen belegten Platz — die Vorrang-Reserve für das Bildmodell entfällt`);
 // true = dieses Modell auf diesem Schlüssel ist für Vorrang-Aufrufer reserviert und hier tabu (GROQ_VORRANG=1 hebt es für Vorrang-Läufe auf).
 export function reserviert(model, key) {
-  return !!RESERVE_KEY && key === RESERVE_KEY && model === RESERVE_MODELL && process.env.GROQ_VORRANG !== '1';
+  if (model !== RESERVE_MODELL || process.env.GROQ_VORRANG === '1') return false;
+  return (!!RESERVE_KEY && key === RESERVE_KEY) || groqFuerBilder();   // 27.12.2026: seit Google 402 meldet, prüft dieses Modell auf Konto 1 die Importbilder (lib/bild_frage.mjs) — ein Text kostet dort so viele Tokens wie eine Bildfrage
 }
 export function schluesselFuer(model, keys = KEYS) { return keys.filter(k => !reserviert(model, k)); }
 // Für groq_schluessel_status.mjs (06.12.2026): Plätze (1-basiert, Reihenfolge wie beim Fragen) und Kennungen. Die Schlüssel verlassen den Prozess nie; ausgegeben wird nur Platz + Kennung.
