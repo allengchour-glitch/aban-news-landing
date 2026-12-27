@@ -27408,3 +27408,4 @@ gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/6025
 gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775799175	Style-XXXXL (SH219)	Stil-XXXXL (SH219)	2026-12-27T06:45Z
 gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775831943	Style (SH220)	Stil (SH220)	2026-12-27T06:45Z
 gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775864711	Style-XXXXL (SH220)	Stil-XXXXL (SH220)	2026-12-27T06:45Z
+gid://shopify/Product/16825958105479	Farbe	gid://shopify/ProductOptionValue/60269429588359	Apricot · gefüttert	Aprikose · gefüttert	2026-12-27T08:15Z
