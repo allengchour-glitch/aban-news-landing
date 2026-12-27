@@ -1,8 +1,8 @@
-import { AdaptiveScale } from "./timing.mjs?v=76d3d44dcfe2";
-import { SpaceView } from "./space-view.mjs?v=36a2fceed4ff";
+import { AdaptiveScale } from "./timing.mjs?v=ee99b5d9a1ea";
+import { SpaceView } from "./space-view.mjs?v=ca59bbb40efe";
 import { fleet } from "./fleet.mjs?v=4adeebcf4442";
 import { FastFlightView } from "./fast-view.mjs?v=7dc8e5110fac";
-import { FlightView as WebGLFlightView } from "./view.mjs?v=e09ec9656cec";
+import { FlightView as WebGLFlightView } from "./view.mjs?v=506140f8b914";
 export class FlightView {
   constructor(container) {
     this.container = container;
@@ -20,6 +20,7 @@ export class FlightView {
   }
   quality(mode) {
     this.scale = new AdaptiveScale();
+    if (mode === "auto" && navigator.maxTouchPoints) this.scale.scale = 0.85;
     this.mode = mode;
     this.warning = "";
     {
@@ -59,10 +60,10 @@ export class FlightView {
       }
       const r = this.high.renderer;
       this.active = this.high;
-      this.fast.canvas.hidden = true;
-      r.domElement.hidden = false;
+      if (!this.fast.canvas.hidden) this.fast.canvas.hidden = true;
+      if (r.domElement.hidden) r.domElement.hidden = false;
       if (!this.orbit) this.orbit = new SpaceView(r);
-      this.orbit.overlay.hidden = false;
+      if (this.orbit.overlay.hidden) this.orbit.overlay.hidden = false;
       this.orbit.full = this.mode === "high";
       this.orbit.low =
         this.mode === "low" ||
@@ -73,7 +74,7 @@ export class FlightView {
         this.mode === "high"
           ? 2
           : this.mode === "low"
-            ? 0.65
+            ? 0.55
             : this.scale.scale;
       const ratio = Math.min(
         cap,

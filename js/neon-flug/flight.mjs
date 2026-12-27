@@ -6,7 +6,7 @@ import {
   PresentationClock,
   predictPilot,
   SnapshotGate,
-} from "./timing.mjs?v=76d3d44dcfe2";
+} from "./timing.mjs?v=ee99b5d9a1ea";
 import {
   ROLES,
   MODULES,
@@ -40,7 +40,7 @@ import {
   routeCache,
   eventX,
 } from "./core.mjs?v=804ee8b3473c";
-import { FlightView } from "./hybrid-view.mjs?v=9d7c59334464";
+import { FlightView } from "./hybrid-view.mjs?v=75145ca2c272";
 import { FlightAudio } from "./audio.mjs?v=dbad602ebdad";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search),
@@ -372,11 +372,14 @@ function sendSnapshot(fast = false) {
   if (fast && session.sendFast) session.sendFast(packet);
   else session.send(packet);
 }
+// Der Schnellstart gilt nur für diesen Aufruf, bis die Grafik manuell geändert wird.
+let quickStart = params.get("smooth") === "1";
 function saveSettings() {
   write("aether-settings", settings);
   document.body.classList.toggle("reduced-motion", !!settings.reduced);
   view.reduced = !!settings.reduced;
-  view.quality(settings.quality);
+  const quality = quickStart ? "low" : settings.quality;
+  if (view.mode !== quality) view.quality(quality);
   if (!view.high) {
     const modes = $("flightMode");
     modes.querySelector('[value="orbit"]').disabled = true;
@@ -433,8 +436,9 @@ for (const [id, key] of [
     saveSettings();
   };
 }
-$("quality").value = settings.quality;
+$("quality").value = quickStart ? "low" : settings.quality;
 $("quality").onchange = () => {
+  quickStart = false;
   settings.quality = $("quality").value;
   saveSettings();
 };
@@ -885,7 +889,7 @@ function receive(m) {
         (screen === "pauseScreen" && state.phase !== "paused")
       )
         phaseUI();
-      else updateReadyLabels();
+      else if (state.phase !== "playing") updateReadyLabels();
     }
   }
 }
@@ -1607,13 +1611,26 @@ function autopilot() {
     fire: state.mode === "shoot",
   };
 }
+function hudText(id, text) {
+  const el = $(id);
+  if (el.textContent !== text) el.textContent = text;
+}
+function hudFlag(id, key, value) {
+  const el = $(id);
+  if (el[key] !== value) el[key] = value;
+}
 function hud(dt) {
   const over = state.overdrive > 0;
   document.body.classList.toggle("overdrive", over);
-  $("resonanceFill").style.width = (over ? 100 : state.resonance) + "%";
-  $("resonanceValue").textContent = over
-    ? "OVERDRIVE " + Math.ceil(state.overdrive) + "s"
-    : Math.floor(state.resonance) + "%";
+  if (!state.duel)
+    $("resonanceFill").style.width = (over ? 100 : state.resonance) + "%";
+  if (!state.duel)
+    hudText(
+      "resonanceValue",
+      over
+        ? "OVERDRIVE " + Math.ceil(state.overdrive) + "s"
+        : Math.floor(state.resonance) + "%",
+    );
   const noticeKey =
     state.notice +
     ":" +
@@ -1635,25 +1652,27 @@ function hud(dt) {
 
   const p = state.players[local],
     q = state.players[1 - local];
-  $("hudChapter").textContent =
-    state.mode === "shoot"
-      ? "NEON-SCHIESSEN · " + state.kills + " DROHNEN"
-      : `0${state.level + 1} / ${state.mode === "assault" ? sectors[state.level].toUpperCase() : LEVELS[state.level].name}`;
+  if (state.mode !== "orbit")
+    hudText(
+      "hudChapter",
+      state.mode === "shoot"
+        ? "NEON-SCHIESSEN · " + state.kills + " DROHNEN"
+        : `0${state.level + 1} / ${state.mode === "assault" ? sectors[state.level].toUpperCase() : LEVELS[state.level].name}`,
+    );
   const progress = Math.min(100, (state.t / duration(state)) * 100);
-  $("distance").textContent =
-    String(Math.floor(progress)).padStart(2, "0") + "%";
+  if (state.mode !== "orbit")
+    hudText("distance", String(Math.floor(progress)).padStart(2, "0") + "%");
   $("progressFill").style.width = progress + "%";
-  $("comboValue").textContent = "KETTE ×" + state.combo;
-  $("fireHint").hidden = state.mode !== "shoot";
-  $("fireBtn").hidden = !state.duel && state.mode !== "shoot";
+  if (state.mode !== "orbit") hudText("comboValue", "KETTE ×" + state.combo);
+  hudFlag("fireHint", "hidden", state.mode !== "shoot");
+  hudFlag("fireBtn", "hidden", !state.duel && state.mode !== "shoot");
   const fireLabel = state.duel
     ? p.pulse > 0
       ? Math.ceil(p.pulse) + " s"
       : "IMPULS"
     : "FEUER · F";
-  if ($("fireBtn").textContent !== fireLabel)
-    $("fireBtn").textContent = fireLabel;
-  $("heatValue").hidden = state.mode === "classic";
+  if ($("fireBtn").textContent !== fireLabel) hudText("fireBtn", fireLabel);
+  hudFlag("heatValue", "hidden", state.mode === "classic");
   const boss =
     state.mode === "assault" &&
     eventsFor(state).find(
@@ -1663,16 +1682,19 @@ function hud(dt) {
         e.t - state.t < 4 &&
         !state.destroyed.includes(e.id),
     );
-  $("heatValue").textContent =
-    state.mode === "assault"
-      ? boss
-        ? (boss.core ? "REAKTOR · " : "KREUZER · ") +
-          (boss.hp - (state.droneHits[boss.id] || 0)) +
-          " HP"
-        : "ABSCHÜSSE " + state.kills
-      : p.overheated
-        ? "ÜBERHITZT · ABKÜHLEN"
-        : "WÄRME " + Math.round(p.heat * 100) + "%";
+  if (state.mode !== "orbit")
+    hudText(
+      "heatValue",
+      state.mode === "assault"
+        ? boss
+          ? (boss.core ? "REAKTOR · " : "KREUZER · ") +
+            (boss.hp - (state.droneHits[boss.id] || 0)) +
+            " HP"
+          : "ABSCHÜSSE " + state.kills
+        : p.overheated
+          ? "ÜBERHITZT · ABKÜHLEN"
+          : "WÄRME " + Math.round(p.heat * 100) + "%",
+    );
   $("fireBtn").setAttribute(
     "aria-label",
     state.duel
@@ -1681,15 +1703,19 @@ function hud(dt) {
         ? "Waffe kühlt ab"
         : "Feuern (F gedrückt halten)",
   );
-  $("score").textContent = state.score.toLocaleString("de-CH");
-  $("youLabel").textContent = local === 0 ? "DU" : "PARTNER";
-  $("partnerLabel").textContent = local === 1 ? "DU" : "PARTNER";
+  if (!state.duel) hudText("score", state.score.toLocaleString("de-CH"));
+  if (!state.duel) hudText("youLabel", local === 0 ? "DU" : "PARTNER");
+  if (!state.duel) hudText("partnerLabel", local === 1 ? "DU" : "PARTNER");
   for (let i = 0; i < 2; i++) {
-    $("hp" + i).textContent =
+    hudText(
+      "hp" + i,
       state.players[i].hp > 0
         ? "◆ ".repeat(state.players[i].hp) +
-          "◇ ".repeat(3 - state.players[i].hp)
-        : "RETTEN " + Math.ceil(state.players[i].down) + "s";
+            "◇ ".repeat(3 - state.players[i].hp)
+        : state.duel
+          ? "◇ ◇ ◇"
+          : "RETTEN " + Math.ceil(state.players[i].down) + "s",
+    );
     if (state.players[i].rings > oldRings[i]) {
       audio.effect("ring");
       view.burst(
@@ -1700,7 +1726,7 @@ function hud(dt) {
     }
     if (state.players[i].hp < oldHp[i]) {
       audio.effect("hit");
-      if (i === local && !settings.reduced)
+      if (i === local && !settings.reduced && state.mode !== "orbit")
         $("vignette").animate?.(
           [
             { boxShadow: "inset 0 0 12vmin #ff543ea1" },
@@ -1722,48 +1748,60 @@ function hud(dt) {
     (p.mod === "coil" ? 1.2 : p.mod === "capacitor" ? 0.7 : 0);
   $("dashFill").style.width =
     Math.max(0, 1 - p.cooldown / fullCooldown) * 100 + "%";
-  $("dashText").textContent =
-    p.cooldown > 0 ? Math.ceil(p.cooldown) + "s" : "DASH";
-  $("dashBtn").disabled = p.cooldown > 0 || p.hp <= 0;
+  hudText("dashText", p.cooldown > 0 ? Math.ceil(p.cooldown) + "s" : "DASH");
+  hudFlag("dashBtn", "disabled", p.cooldown > 0 || p.hp <= 0);
   const help = q.hp <= 0 || p.hp <= 0;
-  $("rescueNotice").hidden = !help;
-  if (help)
-    $("rescueNotice").textContent =
+  if (!state.duel) hudFlag("rescueNotice", "hidden", !help);
+  if (!state.duel && help)
+    hudText(
+      "rescueNotice",
       p.hp <= 0
         ? `Dein Partner kann dich retten. Noch ${Math.ceil(p.down)} Sekunden.`
-        : `Flieg zum Partner und halte E / RETTEN · ${Math.floor((q.rescue / ROLES[p.role].rescue) * 100)}%`;
+        : `Flieg zum Partner und halte E / RETTEN · ${Math.floor((q.rescue / ROLES[p.role].rescue) * 100)}%`,
+    );
   if (noticeTimer > 0) {
     noticeTimer -= dt;
     if (noticeTimer <= 0) $("notice").style.opacity = 0;
   }
   if (state.mode === "orbit") {
-    $("hudChapter").textContent =
-      "0" + (state.level + 1) + " / " + missions[state.level].toUpperCase();
-    $("distance").textContent = Math.ceil(duration(state) - state.t) + "s";
-    $("heatValue").textContent =
-      Math.round(p.speed) + " m/s · " + state.kills + " K.O.";
-    $("comboValue").textContent =
-      "KERNE " +
-      state.space.cores.filter((x) => !x).length +
-      "/" +
-      state.space.cores.length;
-    $("beamWarning").hidden = true;
+    if (!state.duel)
+      hudText(
+        "hudChapter",
+        "0" + (state.level + 1) + " / " + missions[state.level].toUpperCase(),
+      );
+    hudText("distance", Math.ceil(duration(state) - state.t) + "s");
+    if (!state.duel)
+      hudText(
+        "heatValue",
+        Math.round(p.speed) + " m/s · " + state.kills + " K.O.",
+      );
+    if (!state.duel)
+      hudText(
+        "comboValue",
+        "KERNE " +
+          state.space.cores.filter((x) => !x).length +
+          "/" +
+          state.space.cores.length,
+      );
+    hudFlag("beamWarning", "hidden", true);
     if (state.duel) {
       const d = state.duel;
-      $("youLabel").textContent = local === 0 ? "DU" : "RIVALE";
-      $("partnerLabel").textContent = local === 1 ? "DU" : "RIVALE";
-      $("hudChapter").textContent = training ? "DUELL · KI" : "DUELL · PvP";
-      $("score").textContent = d.points.join(" : ");
-      $("heatValue").textContent = Math.round(p.speed) + " m/s";
-      $("comboValue").textContent = "ZIEL · 3";
+      hudText("youLabel", local === 0 ? "DU" : "RIVALE");
+      hudText("partnerLabel", local === 1 ? "DU" : "RIVALE");
+      hudText("hudChapter", training ? "DUELL · KI" : "DUELL · PvP");
+      hudText("score", d.points.join(" : "));
+      hudText("heatValue", Math.round(p.speed) + " m/s");
+      hudText("comboValue", "ZIEL · 3");
       $("resonanceFill").style.width = (p.hp / 3) * 100 + "%";
-      $("resonanceValue").textContent = p.hp + "/3";
-      $("rescueNotice").hidden = !d.restart;
+      hudText("resonanceValue", p.hp + "/3");
+      hudFlag("rescueNotice", "hidden", !d.restart);
       if (d.restart) {
-        $("rescueNotice").textContent =
-          "Neuer Anflug in " + Math.ceil(d.restart) + " s";
+        hudText(
+          "rescueNotice",
+          "Neuer Anflug in " + Math.ceil(d.restart) + " s",
+        );
         for (const i of [0, 1])
-          if (!state.players[i].hp) $("hp" + i).textContent = "◇ ◇ ◇";
+          if (!state.players[i].hp) hudText("hp" + i, "◇ ◇ ◇");
       }
       return;
     }
@@ -1893,7 +1931,24 @@ function frame(now) {
   } else document.body.classList.remove("overdrive");
   audio.update(screen === "game" && state.phase === "playing", state, local);
   let renderState = state;
-  if (!host && state.phase === "playing") {
+  if (
+    host &&
+    state.phase === "playing" &&
+    state.mode === "orbit" &&
+    accumulator > 0
+  ) {
+    // Die 60-Hz-Simulation bleibt maßgeblich. Nur die Ansicht nutzt die Restzeit.
+    const p = state.players[local];
+    const visual = input.rescue
+      ? {
+          ...p,
+          x: p.x + p.vel.x * accumulator,
+          y: p.y + p.vel.y * accumulator,
+          z: p.z + p.vel.z * accumulator,
+        }
+      : predictOrbit(p, input, accumulator * 1000);
+    renderState = orbitFrame(state, local, visual, state.t + accumulator);
+  } else if (!host && state.phase === "playing") {
     const time = Math.min(
       duration(state),
       presentationClock.sample(state, lastSnapshot, now),
@@ -1903,7 +1958,11 @@ function frame(now) {
         ? orbitFrame(
             state,
             local,
-            predictOrbit(state.players[local], input, now - lastSnapshot),
+            predictOrbit(
+              state.players[local],
+              input,
+              Math.max(0, time - state.t) * 1000,
+            ),
             time,
           )
         : {

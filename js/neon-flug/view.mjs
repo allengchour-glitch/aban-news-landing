@@ -4,7 +4,7 @@ import {
   TRAIL_LIMIT,
   cameraOffset,
 } from "./motion.mjs";
-import { AdaptiveScale } from "./timing.mjs?v=76d3d44dcfe2";
+import { AdaptiveScale } from "./timing.mjs?v=ee99b5d9a1ea";
 import {
   LEVELS,
   eventsFor,

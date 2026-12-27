@@ -1,3 +1,4 @@
+import { followCamera } from "./timing.mjs?v=ee99b5d9a1ea";
 import {
   field,
   target,
@@ -6,7 +7,7 @@ import {
   right,
   obstruction,
 } from "./space.mjs?v=3f9388df0744";
-import { ship, glowTexture, compact } from "./view.mjs?v=e09ec9656cec";
+import { ship, glowTexture, compact } from "./view.mjs?v=506140f8b914";
 const T = window.THREE;
 const v = (p) => new T.Vector3(p.x, p.y, p.z);
 const tau = 2 * Math.PI;
@@ -234,13 +235,42 @@ function carrier(world, tex, full) {
     orange = mat(0xb94b21),
     light = hot(0xffad55),
     blue = hot(0x7cdeff);
+  // Ein zusammenhängender Lichtstreifen ersetzt viele kleine Fenster und Stege.
+  const band = full
+    ? null
+    : new T.MeshBasicMaterial({
+        map: surface(256, (g, n) => {
+          g.fillStyle = "#081422";
+          g.fillRect(0, 0, n, n);
+          for (let i = 0; i < 8; i++) {
+            const x = i * 32;
+            g.fillStyle = "#26384c";
+            g.fillRect(x, 0, 29, n);
+            g.fillStyle = "#101a28";
+            g.fillRect(x + 1, 15, 27, 44);
+            g.fillRect(x + 1, 190, 27, 48);
+            g.fillStyle = i % 3 ? "#fec075" : "#6ce4ff";
+            g.fillRect(x + 3, 109, 22, 8);
+            for (let j = 0; j < 4; j++) g.fillRect(x + 3 + j * 6, 199, 3, 9);
+            g.fillStyle = "#465366";
+            g.fillRect(x + 2, 127, 25, 38);
+          }
+        }),
+      });
   for (const b of world.boxes) {
     const { x, y, z, w, h, d } = b;
     box(group, skin, x, y, z, w, h, d);
     for (const side of [-1, 1]) {
       const u = x + side * w * 0.5;
       box(group, iron, u, y, z, 1.2, h * 0.28, d);
-      for (let k = 0; k < d - 10; k += full ? 12 : 24) {
+      if (!full) {
+        const plate = new T.PlaneGeometry(d, h * 0.5);
+        const uv = plate.attributes.uv;
+        for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) * d) / 78);
+        mesh(group, plate, band, u + side * 0.64, y, z).rotation.y =
+          (side * Math.PI) / 2;
+      }
+      for (let k = 0; k < d - 10; k += full ? 12 : 32) {
         const t = z - d / 2 + k + 5;
         box(group, skin, u + side * 0.68, y - h * 0.062, t, 0.25, h * 0.11, 10);
         box(
@@ -254,43 +284,45 @@ function carrier(world, tex, full) {
           0.55,
         );
         box(group, iron, u, y - h * 0.32, t, 1.4, 1.8, 9);
-        for (let l = 0; l < (full ? 5 : 3); l++)
-          if (rnd() > 0.28)
-            box(
-              group,
-              k % 5 ? light : blue,
-              u + side * 0.72,
-              y - h * 0.32,
-              t - 3 + l * 1.4,
-              0.12,
-              0.36,
-              0.82,
-            );
+        if (full)
+          for (let l = 0; l < 5; l++)
+            if (rnd() > 0.28)
+              box(
+                group,
+                k % 5 ? light : blue,
+                u + side * 0.72,
+                y - h * 0.32,
+                t - 3 + l * 1.4,
+                0.12,
+                0.36,
+                0.82,
+              );
       }
       box(group, edge, u, y + h * 0.17, z, 1.4, 0.6, d);
-      for (let j = 0; j < d - 4; j += 7) {
-        const depth = z - d * 0.5 + j;
-        box(
-          group,
-          j % 3 ? light : blue,
-          u + side * 0.68,
-          y + 0.4,
-          depth,
-          0.2,
-          0.38,
-          4,
-        );
-        box(
-          group,
-          iron,
-          u,
-          y + h * 0.33,
-          depth,
-          1 + rnd(),
-          h * 0.22,
-          1 + rnd() * 3,
-        );
-      }
+      if (full)
+        for (let j = 0; j < d - 4; j += 7) {
+          const depth = z - d * 0.5 + j;
+          box(
+            group,
+            j % 3 ? light : blue,
+            u + side * 0.68,
+            y + 0.4,
+            depth,
+            0.2,
+            0.38,
+            4,
+          );
+          box(
+            group,
+            iron,
+            u,
+            y + h * 0.33,
+            depth,
+            1 + rnd(),
+            h * 0.22,
+            1 + rnd() * 3,
+          );
+        }
       const face = z + side * (d * 0.5 + 0.3);
       box(group, iron, x, y, face, w * 0.94, h * 0.82, 0.8);
       for (let j = 0; j < 4; j++) {
@@ -600,6 +632,10 @@ export class SpaceView {
     }
     for (const hull of this.hulls)
       if (hull) hull.visible = hull === this.hulls[detail];
+    if (this.warmed !== detail) {
+      this.renderer.compile(this.scene, cam);
+      this.warmed = detail;
+    }
     const clock = s.t;
     this.drive.position.copy(p).addScaledVector(p.f, -3);
     this.drive.color.setHex(me ? 0xff7632 : 0x31adff);
@@ -635,6 +671,11 @@ export class SpaceView {
       }
     });
     this.trails.forEach((o, i) => {
+      if (this.low && !s.players[i >> 1].dash) {
+        o.visible = false;
+        o.history.length = 0;
+        return;
+      }
       const ship = s.players[i >> 1],
         side = right(ship),
         h = o.history;
@@ -739,7 +780,9 @@ export class SpaceView {
     this.spray.geometry.attributes.position.needsUpdate = true;
     this.spray.geometry.setDrawRange(0, count / 3);
     const dr = this.dust.attributes.position.array;
-    for (let i = 0; i < dr.length; i += 6)
+    const limit = this.low ? 900 : dr.length;
+    this.dust.setDrawRange(0, limit / 3);
+    for (let i = 0; i < limit; i += 6)
       for (let j = 0; j < 3; j++) {
         const k = ["x", "y", "z"][j];
         dr[i + j] = ((dr[i + j] - p[k] + 5555) % 110) - 55 + p[k];
@@ -751,9 +794,15 @@ export class SpaceView {
       forward = v(p.f);
     const back = w < h ? 12 : 8.7;
     const pos = v(p).addScaledVector(forward, -back).addScaledVector(up, 2.55);
-    if (this.run !== s.runId || reduced || cam.position.distanceTo(pos) > 24)
+    if (
+      !this.lastGoal ||
+      this.run !== s.runId ||
+      reduced ||
+      cam.position.distanceTo(pos) > 24
+    )
       cam.position.copy(pos);
-    else cam.position.lerp(pos, 1 - Math.exp(-dt * 14));
+    else followCamera(cam.position, this.lastGoal, pos, dt);
+    this.lastGoal = pos;
     this.run = s.runId;
     if (obstruction(cam.position, s.level, 0))
       cam.position.copy(p).addScaledVector(forward, -4).addScaledVector(up, 1);
