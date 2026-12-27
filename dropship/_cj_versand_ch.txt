@@ -3830,3 +3830,21 @@ gid://shopify/Product/15449123586433	ok	LED-Maske aus Silikon für Gesicht und H
 gid://shopify/Product/15448935367041	ok	LED-Gesichtsmaske aus Silikon, Schwarz oder Kaffeebraun
 gid://shopify/Product/15454350868865	ok	LED-Maske aus Silikon für Gesicht und Hals
 gid://shopify/Product/15447918608769	ok	Smart-Brille «MT5 Ultra» mit Kamera, Übersetzung und Ladeetui
+gid://shopify/Product/15496389525889	ok	LED-Beleuchtungsset für Klemmbaustein-Modelle
+gid://shopify/Product/15525189517697	ok	Schminkspiegel mit LED-Lampen und Bluetooth
+gid://shopify/Product/16804665196935	ok	Mehrfarbige LED-Ringe für Autoräder mit App-Steuerung
+gid://shopify/Product/15453617881473	ok	100-W-GaN-Ladegerät mit ausziehbarem Kabel
+gid://shopify/Product/15519869206913	ok	Wasserdichter LED-Rucksack, 20–35 Liter
+gid://shopify/Product/15448935104897	ok	LED-Gesichtsmaske für zu Hause
+gid://shopify/Product/15453764714881	ok	Futterautomat mit Kamera für Katzen und Hunde
+gid://shopify/Product/16770147090823	ok	LED-Wandlampe Elster, ein- oder zweiflammig
+gid://shopify/Product/16827373158791	ok	LED-Lichtgerät mit Ladestation für die Gesichtspflege
+gid://shopify/Product/15493863178625	ok	Kabelloses Ladegerät mit Leuchtring, faltbarer Ständer
+gid://shopify/Product/15500461310337	ok	Nacken- und Schultermassagegerät mit Wärme
+gid://shopify/Product/15481700876673	nicht-versendbar	Bluetooth-Lautsprecher mit Mikrofon und Lichteffekten
+gid://shopify/Product/16805645320583	ok	Augenmassagegerät mit EMS und Farblicht, drei Stufen
+gid://shopify/Product/15452706308481	ok	Programmierbare Controller-Griffe mit LED-Licht
+gid://shopify/Product/15481691668865	ok	3D Hologramm Projektor
+gid://shopify/Product/15493366874497	ok	Fotorucksack für DSLR-Kameras
+gid://shopify/Product/15499781276033	ok	Multifunktionales Wireless-Ladegerät
+gid://shopify/Product/15500511412609	ok	Weilanda Schnellladegerät fürs Auto

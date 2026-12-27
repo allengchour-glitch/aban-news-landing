@@ -1,0 +1,36 @@
+--- a/automation/kollektion_landing_1612.py
++++ b/automation/kollektion_landing_1612.py
+@@ -73,6 +73,10 @@
+                "sur chaque article.</p>"),
+     },
+ }
++# 27.12.2026: Vorlagen der zwei Familien-Seiten («Ab CHF x, Lieferung in 10–20 Werktagen» vorn, Weihnachten zeitlos) stehen in chatgpt_landeseiten_2712.py
++from chatgpt_landeseiten_2712 import LANDING_INTRO as _NEU  # noqa: E402
++for _h, _t in _NEU.items():
++    INTRO[_h] = {**INTRO[_h], **_t}
+ XMAS_DE, XMAS_FR = ", eine Lieferung vor Weihnachten ist damit nicht garantiert", ", une livraison avant Noël n’est donc pas garantie"
+ 
+ 
+@@ -315,7 +319,7 @@
+     b = intro_soll("kinder-familie-weihnachten", "de", 14.9, dt.date(2026, 12, 27))
+     g("xmas bis 24.12.", "Weihnachten" in a.split("Direktversand")[1], True)
+     g("xmas weg ab 25.12.", "vor Weihnachten" in b, False)
+-    g("ab CHF", "ab CHF 14.90" in a, True)
++    g("ab CHF", "ab chf 14.90" in a.lower(), True)
+     rest = "<p>Alt</p>"
+     eins = mit_intro(rest, a)
+     g("rest bleibt", eins.endswith(rest), True)
+--- a/automation/koll_seo_1712.py
++++ b/automation/koll_seo_1712.py
+@@ -73,6 +73,11 @@
+     },
+ }
+ 
++# 27.12.2026: personalisierte-ketten — Text und Meta der Live-Fassung vom 27.12. (sonst setzt FIX=1 die alte Vorlage wieder ein), Lieferzeit vorn.
++sys.path.insert(0, HIER)
++from chatgpt_landeseiten_2712 import KETTEN as _KETTEN  # noqa: E402
++PLAN["personalisierte-ketten"].update({"titel": _KETTEN["titel"], "meta": _KETTEN["meta"], "intro": _KETTEN["de"], "saetze": []})
++
+ VERBOTEN = re.compile(r"ß|!|\b(beste[nr]?|perfekte?n?|top|günstigste|hochwertig\w*|premium|garantiert|blitz\w*|schnell\w*)\b", re.I)
+ 
+ 
