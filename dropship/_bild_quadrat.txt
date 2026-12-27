@@ -390,3 +390,24 @@
 15470019150209	tag-veraltet 529x529	BRUDER Zubehör: Logistik-Set
 15470019412353	tag-veraltet 582x582	Set Holztruhen
 15470021050753	tag-veraltet 604x604	BRUDER Case IH CVX 170 mit Fassanhänger
+15470022164865	tag-veraltet 577x577	BRUDER John Deere Mähdrescher T670i
+15470022427009	tag-veraltet 577x577	BRUDER Cat Teleskoplader
+15470022820225	tag-veraltet 577x577	BRUDER Claas Xerion
+15470022852993	tag-veraltet 577x577	BRUDER Amazone Anhängefeldspritze UX
+15470027407745	tag-veraltet 546x546	BRUDER Fendt 1050 Vario mit Mechaniker und Werksta
+15470029504897	tag-veraltet 515x515	BRUDER Watercraft mit Fahrer
+15470029603201	tag-veraltet 617x617	BRUDER Massey Ferguson 7600 mit Frontlader
+15470030487937	tag-veraltet 577x577	Lottokarten aus Papier, gelb
+15470031405441	tag-veraltet 537x537	BRUDER Fendt 1050 Vario
+15470032781697	tag-veraltet 574x574	BRUDER bworld Kommunalarbeiter
+15470036648321	tag-veraltet 640x640	Plüsch-Delfin, 23 cm
+15470074134913	tag-veraltet 577x577	Lottokarten aus Papier, grün
+15470074200449	tag-veraltet 577x577	Lottokarten aus Papier, rosa
+15470076264833	tag-veraltet 577x577	Lottokarten aus Papier, blau
+15470076330369	tag-veraltet 577x577	Lottokarte Prestige, orange-grün
+16810381443463	740x457 -> 740x740	Weihnachtsfigur alter Mann ohne Gesicht
+16812106580359	764x434 -> 764x764	Elektrische Gesichtsbürste
+16815735964039	344x800 -> 800x800	Rutschfeste Yogamatte aus Gummi
+16816960471431	499x500 -> 500x500	Eingabestift für Grafiktablett CTL-471
+16817770627463	609x441 -> 609x609	Digitale Küchenwaage bis 5 kg
+16822562259335	tag-veraltet 660x600	Bremskolbenrücksteller mit Ratsche

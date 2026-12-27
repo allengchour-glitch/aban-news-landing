@@ -5,7 +5,7 @@
 > Im Bio steht die Adresse als **Text** (`luxestyle.ch`), aber **kein klickbarer
 > Link**. Der Abschluss-Slide sagt «Link in Bio»: ungenau, aber niemand läuft
 > mehr ins Leere — die Zuschauerin findet den Shop im Bio.
-> Gemessen: 568 Follower · 285 Videos · 525 Likes.
+> Gemessen: 568 Follower · 297 Videos · 530 Likes.
 >
 > **Was den klickbaren Link bringt** (lohnt sich, ist aber kein Blocker):
 > Das Website-Feld gibt es im Privatkonto nicht — live geprüft, «Profil
@@ -20,7 +20,7 @@
 **Automatisch fortgeschrieben.** Alle Dateien liegen öffentlich auf dem Shopify-CDN;
 Cowork kann sie direkt herunterladen, es braucht keinen Repo-Zugriff.
 
-**Profil am 2026-12-23 gemessen:** 568 Follower · 285 Videos · 525 Likes · Bio-Link: **keiner**
+**Profil am 2026-12-27 gemessen:** 568 Follower · 297 Videos · 530 Likes · Bio-Link: **keiner**
 
 ## So vorgehen (gilt für jeden Beitrag)
 1. **Zuerst das Profil ansehen:** tiktok.com/@luxestyle.ch — steht das Produkt dort schon,
@@ -356,7 +356,9 @@ Code WELCOME10 für −10%
 
 ---
 
-## 14. `hardcase-iphone-hulle-mit-magsafe-selbst-gestalten`
+## 14. `hardcase-iphone-hulle-mit-magsafe-selbst-gestalten`  ⛔ GESPERRT
+
+⛔ **Nicht posten.** Das Produkt ist nicht mehr ACTIVE oder nicht im Onlineshop — der Beitrag würde auf eine tote Seite führen.
 
 **Caption:**
 

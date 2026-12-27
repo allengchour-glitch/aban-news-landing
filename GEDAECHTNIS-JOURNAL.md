@@ -7,19 +7,12 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+## 🎹 «US-Layout» behauptet, russische Tastatur geliefert (27.12.2026, 22:00 UTC)
+- **Fund beim Durchsehen der 20 Seiten, auf die ChatGPT am häufigsten schickt** (`/collections/pc-gaming`, 14 Besuche in 30 T): Position 3 hiess «USB-Gaming-Tastatur AK-600 – Layout prüfen» — eine interne Notiz im Kundentitel (von der anderen KI). Sonst sind die 20 Seiten sauber (je 8 erste Produkte angesehen).
+- **CJ-Datenblatt:** einzige Ausführung «Color Special: AK-600 Russian Version», Bewertungen aus Krasnojarsk. Unser Text behauptete zugleich «Tastenbeschriftung: US-Layout». → Entwurf, Marke `gesperrt-layout-fremd`, Sicherung `dropship/tastatur-layout-2712/sicherung.jsonl`.
+- **Klasse:** 85 von 194 Tastatur-Texten tragen den US-Layout-Satz, ohne dass das Datenblatt je gelesen wurde. `automation/tastatur_layout_lesen.py` liest die Datenblätter von 124 Tastaturen (Termin 28.12. 01:40 UTC, rund 1'240 Punkte), danach Regel + Kanarie im Datenblatt-Tor.
+- **Lieferzeit fertig:** 1'003 Produkttexte + Entwürfe + Wissensdatenbank + 63 Zeilen der Social-Warteschlange + 2 unveröffentlichte Seiten (Express-Angebot, das es nicht gab); `kassen_lieferdatum_wache.py` meldet 0 Stellen unter 5–20 Werktagen.
+- **ChatGPT misst sich so (60 T):** 1'320 Besuche, 90 Körbe (6,8 %), 40 an der Kasse, 10 Käufe; 351 Kollektionen und 327 Produkte als Landeseite, jede nur wenige Male. Je Woche 101–193. Werbung im selben Fenster seit 21.12.: 68 Besuche, 0 Körbe.
 
 ## 2026-12-27 · 🔢 Drei Tage kein neues Video-Reel: die CJ-Nummer steckte in der Produktadresse, und eine Reserve hielt Gratis-Fragen an
 

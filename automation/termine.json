@@ -3,6 +3,34 @@
  "_regeln": "Zeiten in UTC. Jeder Eintrag braucht eine Fundstelle (quelle). «befehl» nur, wenn das Skript idempotent ist, seine Wirkung mit «pruefen» selbst gemessen wird und es weder zahlt, mailt, postet noch wirbt. Nach der Erledigung durch die Sitzung: python3 automation/termine_lauf.py --erledigt <id> \"<Beleg>\". Anlässe rechnet saison_wache.py, laufende Ampeln (Bestellungen, Konnektoren) stehen nicht hier. Keine Personendaten: öffentliches Repo.",
  "termine": [
   {
+   "id": "tastatur-layout-lesen",
+   "titel": "CJ-Datenblätter der 124 Tastaturen lesen (fremde Beschriftung?)",
+   "ab": "2026-12-28T01:40Z",
+   "bis": "2026-12-31T20:00Z",
+   "art": "befehl",
+   "befehl": [
+    "python3",
+    "automation/tastatur_layout_lesen.py"
+   ],
+   "pruefen": [
+    "python3",
+    "automation/tastatur_layout_lesen.py",
+    "--pruefen"
+   ],
+   "zeitlimit_s": 1500,
+   "hinweis": "Nur lesen, rund 10 Punkte je Produkt, nach dem Vorrang-Fenster. Ergebnis dropship/tastatur-layout-2712/cj.jsonl.",
+   "quelle": "dropship/tastatur-layout-2712/liste.json"
+  },
+  {
+   "id": "tastatur-layout-urteil",
+   "titel": "Tastaturen mit fremder Beschriftung beurteilen",
+   "ab": "2026-12-28T03:00Z",
+   "bis": "2027-01-04T20:00Z",
+   "art": "sitzung",
+   "hinweis": "python3 automation/tastatur_layout_lesen.py --treffer; Treffer mit nur fremder Ausführung auf Entwurf (Marke gesperrt-layout-fremd), bei gemischten die Ausführung entfernen, echte Fälle als Regel + Kanarie in automation/data/datenblatt_regel.json (dann --mutation).",
+   "quelle": "dropship/tastatur-layout-2712/liste.json"
+  },
+  {
    "id": "cj-reserve-nachmessung",
    "titel": "CJ-Reserve nachmessen (Punkte je Tag)",
    "ab": "2026-12-28T08:10Z",
