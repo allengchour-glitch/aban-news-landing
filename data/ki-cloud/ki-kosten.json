@@ -2,18 +2,18 @@
  "version": 1,
  "summen": {
   "claude-opus-5-5": {
-   "n": 33,
-   "ein": 54838,
-   "aus": 25750,
-   "usd": 0.734352,
-   "usd_opus": 0.734352
+   "n": 46,
+   "ein": 76575,
+   "aus": 36081,
+   "usd": 1.02792,
+   "usd_opus": 1.02792
   },
   "claude-haiku-5-5": {
-   "n": 11,
-   "ein": 18403,
-   "aus": 5869,
-   "usd": 0.004775,
-   "usd_opus": 0.190992
+   "n": 13,
+   "ein": 21749,
+   "aus": 7030,
+   "usd": 0.00569,
+   "usd_opus": 0.227596
   }
  },
  "tage": {
@@ -181,6 +181,66 @@
    "n": 2,
    "usd": 0.021079,
    "usd_opus": 0.037724
+  },
+  "2026-12-16": {
+   "n": 2,
+   "usd": 0.050224,
+   "usd_opus": 0.050224
+  },
+  "2026-12-17": {
+   "n": 1,
+   "usd": 0.021692,
+   "usd_opus": 0.021692
+  },
+  "2026-12-18": {
+   "n": 1,
+   "usd": 0.021452,
+   "usd_opus": 0.021452
+  },
+  "2026-12-19": {
+   "n": 1,
+   "usd": 0.02644,
+   "usd_opus": 0.02644
+  },
+  "2026-12-20": {
+   "n": 1,
+   "usd": 0.022536,
+   "usd_opus": 0.022536
+  },
+  "2026-12-21": {
+   "n": 2,
+   "usd": 0.022313,
+   "usd_opus": 0.039504
+  },
+  "2026-12-22": {
+   "n": 1,
+   "usd": 0.024232,
+   "usd_opus": 0.024232
+  },
+  "2026-12-23": {
+   "n": 1,
+   "usd": 0.022132,
+   "usd_opus": 0.022132
+  },
+  "2026-12-24": {
+   "n": 1,
+   "usd": 0.017312,
+   "usd_opus": 0.017312
+  },
+  "2026-12-25": {
+   "n": 1,
+   "usd": 0.022672,
+   "usd_opus": 0.022672
+  },
+  "2026-12-26": {
+   "n": 1,
+   "usd": 0.022012,
+   "usd_opus": 0.022012
+  },
+  "2026-12-27": {
+   "n": 2,
+   "usd": 0.021466,
+   "usd_opus": 0.039964
   }
  },
  "zeilen": [
@@ -535,6 +595,126 @@
    "ein": 1673,
    "aus": 698,
    "usd": 0.020652
+  },
+  {
+   "zeit": "2026-12-16T00:30:20+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 904,
+   "usd": 0.024772
+  },
+  {
+   "zeit": "2026-12-16T15:30:51+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 938,
+   "usd": 0.025452
+  },
+  {
+   "zeit": "2026-12-17T11:06:25+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 750,
+   "usd": 0.021692
+  },
+  {
+   "zeit": "2026-12-18T10:40:00+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 738,
+   "usd": 0.021452
+  },
+  {
+   "zeit": "2026-12-19T10:11:58+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1665,
+   "aus": 989,
+   "usd": 0.02644
+  },
+  {
+   "zeit": "2026-12-20T10:16:25+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1669,
+   "aus": 793,
+   "usd": 0.022536
+  },
+  {
+   "zeit": "2026-12-21T11:54:52+00:00",
+   "aufgabe": "ruhetag",
+   "modell": "claude-haiku-5-5",
+   "ein": 1673,
+   "aus": 547,
+   "usd": 0.000441
+  },
+  {
+   "zeit": "2026-12-21T11:55:00+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 759,
+   "usd": 0.021872
+  },
+  {
+   "zeit": "2026-12-22T11:37:47+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 877,
+   "usd": 0.024232
+  },
+  {
+   "zeit": "2026-12-23T11:36:23+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 772,
+   "usd": 0.022132
+  },
+  {
+   "zeit": "2026-12-24T11:37:25+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 531,
+   "usd": 0.017312
+  },
+  {
+   "zeit": "2026-12-25T11:39:25+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 799,
+   "usd": 0.022672
+  },
+  {
+   "zeit": "2026-12-26T11:05:55+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 766,
+   "usd": 0.022012
+  },
+  {
+   "zeit": "2026-12-27T11:16:59+00:00",
+   "aufgabe": "ruhetag",
+   "modell": "claude-haiku-5-5",
+   "ein": 1673,
+   "aus": 614,
+   "usd": 0.000474
+  },
+  {
+   "zeit": "2026-12-27T11:17:06+00:00",
+   "aufgabe": "entscheid",
+   "modell": "claude-opus-5-5",
+   "ein": 1673,
+   "aus": 715,
+   "usd": 0.020992
   }
  ]
 }

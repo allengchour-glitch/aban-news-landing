@@ -15,8 +15,20 @@
     />
     <link rel="canonical" href="https://abannews.com/neon-flug" />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="/js/neon-flug/flight.css" />
-  </head>
+    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=d380c2764ff5" />
+    <style>
+      @media(max-width:600px){
+        .menu-screen .hero-copy h1{font-size:min(20vw,92px)}
+        .menu-screen .hero-copy{padding-top:clamp(80px,13vh,140px)}
+      }
+      .mode-picker select{width:min(100%,86vw)}
+      #andereWege{margin-top:14px;max-width:420px}
+      #andereWege summary{cursor:pointer;padding:11px 0;font-size:14px;color:#c9d6e2}
+    </style>
+    <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+    <script src="/js/arcade.js?v=2612"></script>
+<script defer src="/js/arcade-chat.js?v=1"></script>
+</head>
   <body>
     <div id="scene" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
@@ -31,10 +43,10 @@
           type="button"
           id="soundBtn"
           class="icon"
-          aria-label="Ton einschalten"
+          aria-label="Ton ausschalten"
           title="Ton ein/aus"
         >
-          ♪<span id="soundState"> AUS</span></button
+          ♪<span id="soundState"> AN</span></button
         ><button
           type="button"
           id="settingsBtn"
@@ -54,11 +66,10 @@
         </p>
         <h1>AETHER<br /><span>RUN.</span></h1>
         <p class="hero-description">
-          Allein ein Flug.<br />Zusammen eine Reise.
+          Durchbrecht die Blockade.<br />Trefft den Reaktor.
         </p>
         <p class="hero-detail">
-          Zwei Gleiter. Drei Leuchtfeuer. Und jemand,<br />der dich auffängt,
-          wenn es darauf ankommt.
+          Zwei Gleiter gegen eine ganze Flotte. Durchquert das Kreuzfeuer und fliegt gemeinsam in den Reaktorschacht.
         </p>
         <div id="levelPicker" class="campaign-select" hidden>
           <label for="startChapter">EURE FLUGROUTE</label
@@ -71,19 +82,31 @@
         <label class="mode-picker"
           >DEIN FLUG
           <select id="flightMode">
+            <option value="orbit">Freiflug · 3D-Kampagne</option>
+            <option value="duel">Duell · PvP 1 gegen 1</option>
+            <option value="assault">Angriffsflug · Orbitalkrieg</option>
             <option value="classic">Klassische Kampagne · 3 Kapitel</option>
             <option value="shoot">Neon-Schießen · 60 Sekunden</option>
           </select>
           <span
-            >Der Gastgeber wählt. Training nutzt denselben Modus ohne XP.</span
+            >Solo mit Autopilot oder zu zweit online. Flug-XP gibt es im Koop.</span
           >
         </label>
         <div class="hero-actions">
-          <button type="button" id="findBtn" class="primary">
+          <button type="button" id="trainingBtn" class="primary">Allein fliegen <span>→</span></button>
+          <button type="button" class="secondary" data-zweit id="pairBtn">
+            Zu zweit fliegen <span>→</span>
+          </button>
+        </div>
+        <button id="duelBtn" data-zweit type="button"><b>◎　ORBITALDUELL</b><span>1 GEGEN 1　↗</span></button>
+        <details id="andereWege" data-zweit>
+        <summary>Mit Fremden oder Raumcode</summary>
+        <div class="hero-actions">
+          <button type="button" id="findBtn" class="secondary">
             Mitspieler finden <span>→</span>
           </button>
-          <button type="button" id="hostBtn" class="primary">
-            Freunde einladen <span>→</span></button
+          <button type="button" id="hostBtn" class="secondary">
+            Raum öffnen <span>→</span></button
           ><button type="button" id="joinToggle" class="secondary">
             Raum beitreten <span>＋</span>
           </button>
@@ -104,12 +127,15 @@
             /><button class="primary" type="submit">Beitreten →</button>
           </div>
         </form>
+        </details>
+        <script>
+          // Alte Einladungslinks tragen den Raumcode: dann das Feld gleich zeigen.
+          if (/[?&]room=/.test(location.search)) document.getElementById("andereWege").open = true;
+        </script>
         <button type="button" id="hangarBtn" class="text-btn">
           Dein Pilot · <span id="pilotRank">Rang 1</span> →
         </button>
-        <button type="button" id="trainingBtn" class="text-btn">
-          Erst die Steuerung kennenlernen <span>→</span>
-        </button>
+
       </section>
       <div class="hero-side">
         <span>01 — 03</span>
@@ -162,7 +188,7 @@
     <section id="lobby" class="screen panel-screen" hidden>
       <div class="panel lobby-panel">
         <p class="eyebrow">DER FLUG BEGINNT ZU ZWEIT</p>
-        <h2>Dein Flügelmann<br />fehlt noch.</h2>
+        <h2 id="lobbyHeadline">Dein Flügelmann fehlt noch.</h2>
         <p id="lobbyMode" class="small">KLASSISCHE KAMPAGNE</p>
         <p id="lobbyStatus" class="muted" role="status">Raum wird erstellt …</p>
         <div class="room-code" id="roomCode">····</div>
@@ -229,6 +255,7 @@
             </p>
           </div>
         </div>
+        <p class="flightManual">WASD oder ziehen zum Steuern. Q / R rollen, Umschalt bremst, Leertaste gibt Schub. Zum Bergen des Partners RETTEN oder E halten.</p>
         <p class="brief-note">
           Doppelringe: teilt euch auf beide Seiten auf. Dash fast gleichzeitig:
           Zwillingsschub. Bei voller Resonanz fliegt ihr im gemeinsamen
@@ -244,77 +271,51 @@
       </div>
     </section>
     <div id="hud" hidden>
-      <div class="hud-top">
-        <div class="chapter-hud">
-          <span id="hudChapter" class="tiny-label">01 / LICHTSCHLUCHT</span
-          ><strong id="distance">00%</strong>
+      <div class="telemetry">
+        <div class="route">
+          <span id="hudChapter"></span><strong id="distance"></strong>
+          <div class="course"><i id="progressFill"></i></div>
         </div>
-        <div class="progress-track">
-          <i id="progressFill"></i><span>LEUCHTFEUER</span>
+        <div class="crew">
+          <div><span id="youLabel"></span><strong id="hp0"></strong></div>
+          <div><span id="partnerLabel"></span><strong id="hp1"></strong></div>
         </div>
-        <button
-          type="button"
-          id="pauseBtn"
-          class="glass-button"
-          aria-label="Spiel pausieren"
-        >
-          II
-        </button>
+        <div class="points"><span id="scoreLabel">TEAM</span><strong id="score">0</strong></div>
       </div>
-      <div class="team-hud">
-        <div class="health-block">
-          <span class="pilot-tag cyan">1</span>
-          <div>
-            <span id="youLabel" class="tiny-label">DU</span
-            ><strong id="hp0">◆ ◆ ◆</strong>
-          </div>
-        </div>
-        <span class="team-divider"></span>
-        <div class="health-block">
-          <span class="pilot-tag amber">2</span>
-          <div>
-            <span id="partnerLabel" class="tiny-label">PARTNER</span
-            ><strong id="hp1">◆ ◆ ◆</strong>
-          </div>
-        </div>
-        <div class="score-hud">
-          <span class="tiny-label">TEAM-PUNKTE</span
-          ><strong id="score">0</strong>
-        </div>
-      </div>
-      <div class="resonance-hud">
-        <div>
-          <span class="tiny-label">TEAM-RESONANZ</span
-          ><strong id="resonanceValue">0%</strong>
-        </div>
+      <button type="button" id="pauseBtn" aria-label="Spiel pausieren">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1h3v14H3zm7 0h3v14h-3z"/></svg>
+      </button>
+      <div class="power">
+        <span id="comboValue"></span>
         <div class="resonance-track"><i id="resonanceFill"></i></div>
-        <span id="resonanceHint">Doppelringe · Zwillingsschub · Rettung</span>
-        <div class="flight-feedback">
-          <span id="comboValue">KETTE ×0</span
-          ><span id="heatValue" hidden></span>
-        </div>
+        <span id="resonanceHint">RESONANZ</span> <strong id="resonanceValue"></strong>
+        <div id="heatValue" hidden></div>
       </div>
-      <div id="notice" role="status"></div>
+      <div id="beamWarning" hidden>LASER · AUSWEICHEN ODER DASH</div>
+        <div id="notice" role="status"></div>
       <div id="touchStick" aria-hidden="true" hidden><i></i></div>
       <div id="rescueNotice" hidden role="status"></div>
-      <div class="bottom-hud">
+      <div class="thrusters">
         <span id="controlHint"
           >WASD / PFEILE &nbsp; LENKEN <span class="key">SPACE</span> DASH
-          <span class="key">E</span> RETTEN · F FEUER</span
+          <span class="key">E</span> RETTEN <span id="fireHint">· F FEUER</span></span
         >
+        <span class="freeKeys">WASD · LENKEN　 Q / R · ROLLEN　 ⇧ · BREMSEN　 E · RETTEN　 SPACE · DASH</span>
         <div class="flight-actions">
+          <button id="rollBtn" class="orbitButton" aria-label="Rollen halten">↻<small>ROLLEN</small></button>
+          <button id="brakeBtn" class="orbitButton" aria-label="Bremsen halten">Ⅱ<small>BREMSE</small></button>
           <button type="button" id="fireBtn" class="rescue-button" hidden>
             FEUER · F
           </button>
           <button type="button" id="rescueBtn" class="rescue-button">
-            ↟ <span>RETTEN</span></button
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 7v9q-2 9-12 14Q6 25 4 16V7Z M10 15h12M16 9v12"/></svg><span>RETTEN</span></button
           ><button type="button" id="dashBtn" class="dash-button">
-            <span id="dashText">DASH</span><i id="dashFill"></i>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 19 13-14 13 14-13-7zM6 26l10-8 10 8"/></svg><span id="dashText">DASH</span><i id="dashFill"></i>
           </button>
         </div>
       </div>
       <span id="trainingLabel" hidden
-        >TRAININGSFLUG · PARTNER IM AUTOPILOT</span
+        >SOLO · PARTNER IM AUTOPILOT</span
       >
     </div>
     <section id="pauseScreen" class="screen panel-screen" hidden>
@@ -326,7 +327,8 @@
         </p>
         <button type="button" id="resumeBtn" class="primary">
           Gemeinsam weiter →</button
-        ><button type="button" class="text-btn exitBtn">Flug verlassen</button>
+        ><a class="secondary" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
+        <button type="button" class="text-btn exitBtn" data-zweit>Flug verlassen</button>
       </div>
     </section>
     <section id="resultScreen" class="screen panel-screen" hidden>
@@ -358,9 +360,10 @@
           Pilot verbessern →
         </button>
         <p id="resultReady" class="small muted" role="status"></p>
-        <button type="button" class="text-btn exitBtn">
+        <button type="button" class="text-btn exitBtn" data-zweit>
           Zurück zum Hangar
         </button>
+        <a class="secondary" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
       </div>
     </section>
     <dialog id="hangar" class="hangar-dialog">
@@ -426,7 +429,7 @@
           type="range"
           min="0"
           max="100"
-          value="35" /></label
+          value="47" /></label
       ><label
         >Effekte
         <input
@@ -434,13 +437,13 @@
           type="range"
           min="0"
           max="100"
-          value="55" /></label
+          value="70" /></label
       ><label
         >Grafik
         <select id="quality">
-          <option value="auto">Schnell · empfohlen</option>
+          <option value="auto">Adaptiv · empfohlen</option>
           <option value="low">Schnell · sparsam</option>
-          <option value="high">3D · hohe Grafiklast</option>
+          <option value="high">Ultra · Licht und Details</option>
         </select></label
       ><label class="check-label"
         ><input id="reduceMotion" type="checkbox" /> Weniger Kamerabewegung und
@@ -473,7 +476,7 @@
         erhaltet eine Fehlermeldung statt eines gestarteten Spiels.
       </p>
       <p>
-        Grafik und prozedurale Klänge: ABAN Arcade. 3D-Darstellung: Three.js
+        Musik „Nachthimmel“, Grafik und Klänge von ABAN Arcade. 3D-Darstellung: Three.js
         (MIT). Verbindung: PeerJS (MIT). Hintergrundmotiv mit KI erstellt.
       </p>
       <p>
@@ -504,7 +507,10 @@
     </div>
     <script src="/js/vendor/three.min.js"></script>
     <script src="/js/vendor/peerjs.min.js"></script>
-    <script src="/js/mp.js"></script>
-    <script type="module" src="/js/neon-flug/flight.mjs"></script>
+    <script src="/js/arcade-net.js?v=2"></script>
+<script src="/js/mp.js?v=duo6"></script>
+<script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
+<script src="/js/koop-wechsel.js?v=5"></script>
+    <script type="module" src="/js/neon-flug/flight.mjs?v=f41b8a2409b0"></script>
   </body>
 </html>

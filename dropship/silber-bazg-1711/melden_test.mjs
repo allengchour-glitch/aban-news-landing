@@ -1,5 +1,5 @@
-// Test für melden.mjs (Telegram-Meldung des Silber-Wächters). Lauf: node dropship/silber-bazg-1711/melden_test.mjs
-import { meldung, sende, RUECKNAHME } from './melden.mjs';
+// Test für melden.mjs (Protokoll des Silber-Wächters). Lauf: node dropship/silber-bazg-1711/melden_test.mjs
+import { meldung, RUECKNAHME } from './melden.mjs';
 import { createServer } from 'node:http';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -41,17 +41,6 @@ const ledger = (art, n) => Array.from({ length: n }, (_, i) => `2026-11-18T05:30
   const m = meldung({ liste: L(12), ledgerZeilen: ledger('ENTWURF', 12), modus: 'live', applyRc: '0' });
   pruefe('mehr als 8 Handles werden gekürzt und gezählt', /ring-8 … \(\+4\)/.test(m.text) && !/ring-9/.test(m.text));
 }
-// Senden
-{
-  const aufrufe = [];
-  const holen = async (url, opt) => { aufrufe.push([url, JSON.parse(opt.body)]); return { ok: true }; };
-  pruefe('sende: ohne Zugangsdaten nichts gesendet', (await sende('x', { token: '', chat: '', holen })) === false && aufrufe.length === 0);
-  const r = await sende('Hallo', { token: 'T', chat: 'C', basis: 'https://tg.test', holen });
-  pruefe('sende: richtige Adresse und Nutzlast', r === true && aufrufe[0][0] === 'https://tg.test/botT/sendMessage' && aufrufe[0][1].chat_id === 'C' && aufrufe[0][1].text === 'Hallo');
-  pruefe('sende: HTTP-Fehler → false', (await sende('x', { token: 'T', chat: 'C', holen: async () => ({ ok: false }) })) === false);
-  pruefe('sende: Ausnahme → false, kein Absturz', (await sende('x', { token: 'T', chat: 'C', holen: async () => { throw new Error('Netz'); } })) === false);
-}
-
 // Fail-closed: ohne Ergebnis des Lese-Schritts ist es ein Fehler, kein ruhiger Tag
 {
   const m = meldung({ liste: null, listeRc: '', applyRc: '', modus: 'lesen' });
@@ -71,14 +60,14 @@ const ledger = (art, n) => Array.from({ length: n }, (_, i) => `2026-11-18T05:30
   const m = meldung({ liste: L(3), ledgerZeilen: [], modus: 'live', applyRc: '0' });
   pruefe('Live mit 0 gesetzten Produkten: eigene Meldung statt «0 von 3 gesetzt»', m.senden && !m.rot && /keiner wurde auf Entwurf gesetzt/.test(m.text) && !/0 von 3/.test(m.text), m.text);
 }
-// Der Aufruf von der Kommandozeile: Telegram-Fehler machen den Lauf rot
+// Der Aufruf von der Kommandozeile: Prüffehler machen den Lauf rot, auch dann bleibt Telegram still.
 {
   const dir = mkdtempSync(join(tmpdir(), 'melden-'));
   const listeDatei = join(dir, 'liste.json'); writeFileSync(listeDatei, JSON.stringify(L(2)));
   const leer = join(dir, 'leer.json'); writeFileSync(leer, JSON.stringify(L(0)));
   const skript = fileURLToPath(new URL('./melden.mjs', import.meta.url));
-  let antwort = 200; const aufrufe = [];
-  const srv = createServer((req, res) => { let b = ''; req.on('data', (d) => (b += d)); req.on('end', () => { aufrufe.push(req.url); res.statusCode = antwort; res.end('{}'); }); });
+  const aufrufe = [];
+  const srv = createServer((req, res) => { let b = ''; req.on('data', (d) => (b += d)); req.on('end', () => { aufrufe.push(req.url); res.statusCode = 500; res.end('{}'); }); });
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
   const basis = `http://127.0.0.1:${srv.address().port}`;
   const lauf = (env) => new Promise((resolve) => {
@@ -88,14 +77,14 @@ const ledger = (art, n) => Array.from({ length: n }, (_, i) => `2026-11-18T05:30
     });
   });
   const mitTreffern = { LISTE: listeDatei, LISTE_RC: '0', MODUS: 'lesen', TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHAT_ID: 'C', TELEGRAM_BASIS: basis };
-  antwort = 200; let r = await lauf(mitTreffern);
-  pruefe('CLI: Treffer, Telegram nimmt an → Exit 0 und genau ein Aufruf', r.code === 0 && aufrufe.length === 1 && aufrufe[0] === '/botT/sendMessage', `${r.code} ${aufrufe}`);
-  antwort = 500; r = await lauf(mitTreffern);
-  pruefe('CLI: Treffer, Telegram antwortet 500 → Exit 1 (nicht still verloren)', r.code === 1 && /NICHT gesendet/.test(r.out), `${r.code} ${r.out.slice(-200)}`);
+  let r = await lauf(mitTreffern);
+  pruefe('CLI: Treffer, Exit 0 und keine Telegram-Nachricht', r.code === 0 && aufrufe.length === 0 && /nur gelesen/.test(r.out), r.out);
+  r = await lauf({ ...mitTreffern, LISTE_RC: '2', ALWAYS_NOTIFY: '1' });
+  pruefe('CLI: Fehler, Exit 1 ohne Telegram-Nachricht', r.code === 1 && aufrufe.length === 0 && /FEHLER/.test(r.out), r.out);
   r = await lauf({ ...mitTreffern, TELEGRAM_BOT_TOKEN: '', TELEGRAM_CHAT_ID: '' });
-  pruefe('CLI: Treffer ohne Telegram-Zugangsdaten → Exit 1', r.code === 1 && /NICHT gesendet/.test(r.out), `${r.code}`);
-  r = await lauf({ ...mitTreffern, DRY: '1', TELEGRAM_BOT_TOKEN: '' });
-  pruefe('CLI: DRY=1 sendet nichts und endet mit 0', r.code === 0 && /Keine Telegram-Meldung \(DRY\)/.test(r.out), `${r.code}`);
+  pruefe('CLI: Treffer auch ohne Telegram-Zugangsdaten grün', r.code === 0 && aufrufe.length === 0, r.out);
+  r = await lauf({ ...mitTreffern, DRY: '1' });
+  pruefe('CLI: DRY=1 sendet nichts und endet mit 0', r.code === 0 && aufrufe.length === 0, r.out);
   const vorher = aufrufe.length;
   r = await lauf({ LISTE: leer, LISTE_RC: '0', MODUS: 'lesen', TELEGRAM_BOT_TOKEN: '', TELEGRAM_CHAT_ID: '' });
   pruefe('CLI: 0 Treffer ohne Zugangsdaten → Exit 0 (nichts zu melden)', r.code === 0 && /Nichts zu melden/.test(r.out) && aufrufe.length === vorher, `${r.code}`);

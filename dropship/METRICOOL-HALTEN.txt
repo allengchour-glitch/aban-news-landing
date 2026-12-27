@@ -33,3 +33,7 @@
 # Besitzer 29.11. «metricool bilder löschen, nur videos»: zwei Bild-Pins vom 30.11. auf Entwurf gestellt (Claude, 29.11. 23:17 UTC).
 -3672750528184169697   # Claude 29.11.: Pin Weihnachtsdeko 30.11. 19:10, Bild
 -3377774544048468147   # Claude 29.11.: Pin Kartenetui 30.11. 20:00, Bild
+# Claude 25.12.2026: drei Muse-Videos als Entwurf (Lampe 8.1., Wecker 9.1., Smartwatch 10.1., KI-erzeugt). Halten, bis der Besitzer ausdrücklich Ja sagt.
+-5421925291779143579   # Wasserwellen-Lampe, Muse-Video
+-8016663704173264099   # Sonnenaufgangs-Wecker, Muse-Video
+-7547848086710956417   # Damen-Smartwatch, Muse-Video

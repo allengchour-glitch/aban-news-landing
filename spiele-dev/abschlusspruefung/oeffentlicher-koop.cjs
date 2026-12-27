@@ -35,9 +35,11 @@ const base = process.env.NEON_TEST_URL || "http://127.0.0.1:8113";
       });
     }
     await a.goto(base + "/neon-flug?debug=1");
+    await a.locator("#andereWege").evaluate((e) => (e.open = true));
     await a.locator("#hostBtn").click();
     const code = await a.locator("#roomCode").innerText();
     await d.goto(base + "/neon-flug?debug=1");
+    await d.locator("#andereWege").evaluate((e) => (e.open = true));
     await d.locator("#joinToggle").click();
     await d.locator("#roomInput").fill(code);
     await d.locator("#joinForm button").click();

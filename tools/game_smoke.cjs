@@ -20,7 +20,7 @@ const os = require("os");
 const { chromium } = require("playwright");
 
 const ROOT = process.cwd();
-const PORT = 8099;
+const PORT = Number(process.env.SMOKE_PORT) || 8099; // eigener Port, damit mehrere Teile zugleich laufen können
 const OUT = process.env.SMOKE_OUT || path.join(os.tmpdir(), "aban-smoke");
 /* ⚠️ EINE FESTE LISTE VERALTET STILL. Hier standen neun Spiele — im Repo liegen
    fuenfzehn. Acht davon (neon-abyss, -colossus, -dungeon, -duo, -jump, -park, -racer,
@@ -29,7 +29,7 @@ const OUT = process.env.SMOKE_OUT || path.join(os.tmpdir(), "aban-smoke");
    verlinkt nur neun (Stations-Spiele wie neon-jump werden aus einem anderen Spiel
    heraus gestartet und stehen dort nicht).
    Darum: im Dateisystem nachsehen. Ein neues Spiel ist ab dem ersten Tag mitgeprueft. */
-const SPIELMUSTER = /^(neon-[a-z]+|lebenspfad|wort[a-z-]*|traumhaus|spiele)\.html$/;
+const SPIELMUSTER = /^(neon-[a-z]+|[a-z]+-rush|tempel-kampagne|lebenspfad|wort[a-z-]*|traumhaus|spiele)\.html$/;
 const ENTDECKT = fs.readdirSync(ROOT).filter((f) => SPIELMUSTER.test(f)).sort();
 /* ⚠️ Eine Null ist ein Verdacht, kein Ergebnis. Findet die Suche fast nichts, ist das
    Muster kaputt oder das Arbeitsverzeichnis falsch — dann lieber laut abbrechen, als
@@ -38,10 +38,13 @@ if (!process.argv.slice(2).length && ENTDECKT.length < 8) {
   console.error(`Nur ${ENTDECKT.length} Spiele gefunden (erwartet >= 8) — Muster oder Verzeichnis pruefen.`);
   process.exit(2);
 }
-const GAMES = process.argv.slice(2).length ? process.argv.slice(2) : ENTDECKT;
+// Stationen direkt prüfen. Ohne Parameter würde nur die Wildnis geladen.
+const STATION = /^neon-(dungeon|flug|jump|racer|realm|survivor|zusammen)\.html$/;
+const MINIS = fs.readdirSync("minispiele").filter(f=>f.endsWith(".html")).map(f=>"minispiele/"+f);
+const GAMES = process.argv.slice(2).length ? process.argv.slice(2) : ENTDECKT.concat(MINIS);
 
 const MIME = {
-  ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
+  ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
   ".json": "application/json", ".wav": "audio/wav", ".mp3": "audio/mpeg",
   ".glb": "model/gltf-binary", ".svg": "image/svg+xml", ".png": "image/png",
 };
@@ -49,6 +52,7 @@ const MIME = {
 function findChrome() {
   if (process.env.PW_CHROME && fs.existsSync(process.env.PW_CHROME)) return process.env.PW_CHROME;
   const base = "/opt/pw-browsers";
+  if (fs.existsSync(base + "/chromium")) return base + "/chromium"; // Verweis auf den vorinstallierten Browser
   if (fs.existsSync(base)) {
     for (const d of fs.readdirSync(base)) {
       const p = path.join(base, d, "chrome-linux", "chrome");
@@ -83,15 +87,20 @@ function serve() {
     const errors = [];
     const page = await browser.newPage({ viewport: { width: 900, height: 600 } });
     page.on("pageerror", (e) => errors.push(String(e.message)));
-    const tag = game.replace(/\.html$/, "");
+    const tag = game.replace("/", "_").replace(/\.html$/, "");
     try {
       /* traumhaus laedt ~640 GLB-Modelle (~55 s) — "networkidle" in 15 s ist dort
          unerreichbar und liess den Smoke als Harness-Fehler durchfallen, obwohl das
          Spiel fehlerfrei lief. Schwere Seiten: nur "load" abwarten, dann Puffer. */
       const schwer = /traumhaus/.test(game);
-      await page.goto(`http://localhost:${PORT}/${game}`,
+      await page.goto(`http://localhost:${PORT}/${game}${STATION.test(game) ? "?station=1" : ""}`,
         schwer ? { waitUntil: "load", timeout: 60000 } : { waitUntil: "networkidle", timeout: 15000 });
       await page.waitForTimeout(schwer ? 8000 : 700);
+      if (!/^(spiele|neon-(abyss|colossus|duo)|minispiele\/online)\.html$/.test(game)) { // Weiterleitungen haben kein Menü
+        // Rift Rush hat eine eigene Kopfzeile, alle anderen die gemeinsame Leiste.
+        if (!/rift-rush/.test(game) && !await page.$("#arcHome")) errors.push("Spielmenü fehlt");
+        if (await page.evaluate(() => window.MP && !window.Peer)) errors.push("PeerJS fehlt");
+      }
       await page.screenshot({ path: path.join(OUT, `${tag}_menu.png`), timeout: schwer ? 90000 : 30000 });
       await page.keyboard.press("Space"); // Start (bei den meisten Spielen)
       // Spiele mit explizitem Start-Knopf (z. B. neon-realm #startBtn): zusätzlich klicken

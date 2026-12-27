@@ -1,5 +1,534 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Lieferumfang der deutschen Textprodukte
+
+GEMESSEN am 27.12.2026 im lokalen ZIP-Bau mit Testschlüssel. Die Bibliothek
+enthält 41 Prompts, das Textset 16 Vorlagen. Bonusregeln und Tipps zählen
+nicht mit. Shop, Suchdaten und 347 Ratgeber zeigten bisher 100+ und 40.
+In den beiden ZIPs ändert sich allein die Mengenangabe in der Einleitung.
+Preise und Kaufziele bleiben gleich. Kein Kauf, Ertragswirkung offen.
+
+Bei fehlenden, leeren oder doppelten Einträgen stoppt der Bau vor dem
+Austausch. Die freigegebene Fassung in der geschützten Bauumgebung
+wiederherstellen und den Paketbau erneut prüfen. Für die Shopangaben
+`python3 -B tools/shop_jsonld.py --pruefen` und für die Kaufkästen
+`python3 -B tools/add_product_crosslink.py --dry` verwenden.
+Zum Aktualisieren den jeweiligen Schalter weglassen.
+
+## Kit nach erneuter Prüfung per Tastatur herunterladen
+
+GEMESSEN am 27.12.2026 in Chromium mit lokalen Kopien von `/danke-kit`
+und `/en/danke-kit` samt Seitennavigation. Nach einer fehlenden Zuordnung
+und erfolgreicher Wiederholung übersprang Tab den Download und führte
+direkt zum Support. Der Fokus bleibt jetzt beim Ausblenden der Prüftaste
+auf dem Statusfeld. Die Antwort selbst verschiebt ihn nicht.
+
+Gegenprobe mit `node functions/_kit_download.test.mjs` und im Browser
+bei 320, 390 und 1440 Pixeln Breite. Lokal HTTP 422 mit
+`product_unassigned` simulieren, die Prüftaste mit Enter auslösen und
+mit passender Paketkennung antworten. Tab führt zum Download. Bei HTTP 503
+mit `file_unavailable` führt Tab wieder zur Prüftaste. Wer vor der Antwort
+zum Support wechselt, bleibt dort. Keine Zahlung oder Datei abgerufen.
+
+## Produktkarte nach einem Wechsel des Kaufziels
+
+GEMESSEN am 27.12.2026 mit lokalen Kopien beider Shopseiten in Chromium.
+Bei verspäteter Katalogantwort und Umsortierung verlor ein sichtbarer
+Kaufbutton den Tastaturfokus, wenn der Link wechselte, entfiel oder doppelt
+belegt war. Die Karte rutschte aus dem Bild. Ein unverändertes Ziel blieb
+erreichbar. Die Katalogänderungen und Kaufziele waren simuliert.
+
+Die Karte desselben Produkts erhält in diesem Fall den Fokus. Ihr Name
+und der aktuelle Kaufstatus sind zusammen beschriftet. Enter öffnet auf
+der Karte keinen Checkout. Ein neuer Kaufbutton ist über Tab erreichbar.
+Wer schon weitergelesen hat, wird nicht zurückgeholt.
+
+GEMESSEN im lokalen Browser bei 320, 390 und 1440 Pixeln Breite.
+Für die Gegenprobe die Katalogantwort verzögern, einen Kaufbutton
+fokussieren und das Produkt mit geändertem Ziel ans Listenende stellen.
+Auch den Rückzug und eine entfernte Karte prüfen. Bei einem Fehler
+die Zuordnung in beiden Shopseiten prüfen und
+`node functions/_kit_preis.test.mjs` erneut ausführen.
+
+## Zahlung bestätigt, Paket noch nicht zugeordnet
+
+GEMESSEN am 27.12.2026 mit simulierten Stripe-Antworten. Bei bestätigter
+Zahlung ohne gültige Produktkennung forderten beide Rückkehrseiten erneut
+zur Zahlungsprüfung auf. Auf Englisch fehlte auch der Grund.
+
+Die Funktion meldet in diesem Fall HTTP 422 mit `product_unassigned`.
+Nur diese Kombination zeigt den Hinweis zur fehlenden Zuordnung. Für die
+Rückfrage beim Support genügen zunächst Paketname und Kaufdatum. Das sind
+keine Freigabenachweise. Den Link und die Bestellkennung privat halten.
+
+Bei einer Meldung die Bestellung und die Produktzuordnung im autorisierten
+Stripe-Zugang prüfen. Niemals aus dem Link auf den Kauf schliessen. Nach
+Klärung lässt sich die ursprüngliche Rückkehrseite erneut prüfen.
+GEMESSEN mit `node functions/_kit_download.test.mjs` auf Deutsch und
+Englisch, mit und ohne Produktangabe im Link. Zwei Antworten ohne gültige
+Zuordnung lösten keine Dateiprüfung aus. Nach passender Zuordnung erschien
+beim nächsten manuellen Versuch der Download. Kein echter Kauf.
+
+GEMESSEN in Chromium bei 320 × 568 Pixeln mit der beim Seitenbau
+ergänzten Navigation. Die Unterkante der Supportadresse lag nach #3617
+bei 672 Pixeln auf Deutsch und 601 auf Englisch. Mit den kleineren
+Abständen und der kompakteren Überschrift lag sie im Test bei 481 und
+507 Pixeln. Beim Nachprüfen `js/site-nav.js` mitladen. Eine isolierte
+HTML-Datei unterschätzt die benötigte Höhe.
+
+## Spickzettel und Namen der Branchen-Kits
+
+QUELLE Die [deutsche](../shop.html) und die [englische Shopseite](../en/shop.html)
+nennen für jedes Branchen-Kit einen Spickzettel als PDF, Prompts und eine Checkliste.
+
+GEMESSEN am 26.12.2026 im privaten Testbau. Ohne das PDF für Arztpraxen
+oder mit einer abgeschnittenen Kopie meldete der bisherige Bau in beiden
+Sprachen Erfolg. Bei 14 deutschen und 19 englischen Kits wichen die
+Überschriften in Anleitung und Standardprompts vom Katalog ab.
+
+Der Katalogbau übernimmt den Titel und prüft die Pflichtdateien im ZIP.
+Für das PDF prüft er Kennung, Endmarke und Übereinstimmung mit der
+Sprachquelle. Der geschützte Bau vergleicht zusätzlich alle Dateien der
+Branchenordner im Bundle mit den geprüften Einzelpaketen.
+
+GEMESSEN am 26.12.2026 abends im privaten Test. Die manuelle Auswahl
+`--slugs aerzte,alle-kits` oder `--lang en --slugs en-aerzte,en-alle-kits`
+ersetzte das vollständige Sammelpaket durch ein ZIP mit einer von 19 Branchen.
+Der Bau prüft jetzt vor dem ersten Schreibzugriff, ob die Auswahl für das
+Bundle alle freigegebenen Branchen der Sprache genau einmal enthält.
+Bei einem Abbruch die Auswahl vervollständigen und erneut bauen.
+Einzelne Kits lassen sich weiterhin ohne Bundle bauen.
+
+GEMESSEN im lokalen Wiederanlauf mit Testschlüssel. Bei den vier
+PDF-Fehlern blieben die bisherigen 52 geschützten ZIPs bytegleich.
+Nach Wiederherstellung stimmten alle 38 Branchentitel und beide Bundles.
+Der Abgleich der kopierten Ausgabe bestätigte 32 deutsche und 20 englische
+Paketzuordnungen. PDF-Inhalt, echte Zahlungen und Zustellung sind damit
+nicht geprüft.
+
+Bei einem Abbruch zuerst Titel und Spickzettel der gemeldeten Branche
+unter `downloads/branchen` oder `downloads/branchen/en` prüfen.
+Bei einer Abweichung im Bundle auch die Einzelpakete prüfen. Nach Korrektur
+`python3 -B -m unittest discover -s tools -p 'test_kit_build.py'`
+und den regulären Seitenbau erneut ausführen. Keine Testarchive hochladen.
+
+## Pflichtdateien der Einzelprodukte
+
+GEMESSEN am 26.12.2026. Im lokalen Test ersetzte ein ZIP mit einer Anleitung
+den bisherigen Stand, obwohl das Audit-Workbook fehlte. Der Paketbau prüft
+jetzt im fertigen Archiv, ob jede vorgesehene Datei genau einmal vorkommt
+und Inhalt hat. Die Liste in `automation/build_product_pack.py` gilt auch,
+wenn die Inhaltsliste des Finanz-Kompasses versehentlich fehlt.
+
+GEMESSEN im privaten Gesamtbau. Bei 52 Paketen prüfte der Bau 40 Pflichtdateien
+in 12 deutschen Einzelprodukten. Einzeln entfernte Testkopien von Workbook,
+Inhaltsliste und Excel-Vorlage stoppten den Bau. Die geschützten ZIPs blieben
+bytegleich. Nach dem Wiederherstellen gelang der Bau erneut.
+
+QUELLE [Stripe-Leselauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/51907777297).
+Stripe bestätigte 32 deutsche und 20 englische Kaufziele mit Produkt,
+Einmalpreis und Rückkehrseite. Der schreibende Job blieb aus.
+Keine echte Zahlung oder Zustellung geprüft.
+
+Bei einem Fehler die Quelle des gemeldeten Produkts und bei Gesamtpaketen
+die Inhaltsliste prüfen. Fehlende Dateien wiederherstellen, dann die Tests
+und den regulären Bau erneut ausführen. Keine privaten Testarchive hochladen.
+Die Prüfung beurteilt weder den fachlichen Inhalt noch die Bedienbarkeit.
+
+```sh
+python3 -B -m unittest discover -s tools -p 'test_kit_build.py'
+python3 -I -B tools/pruefe_notfall_lieferung.py
+```
+
+Beim Notfall-Ordner reichen Anleitung und Leseprobe im privaten Test
+nicht zur Freigabe. Die [Anfrage](#anfrage-zum-notfall-ordner) bleibt
+bis zur eigenen Katalogfreigabe und Checkout-Zuordnung bestehen.
+
+## Kaufziele nach einem Katalogwechsel
+
+GEMESSEN nach [PR 3565](https://github.com/allengchour-glitch/aban-news-landing/pull/3565)
+am 26.12.2026. Auf der Hauptdomain bestanden die Kataloge die Gegenprobe.
+Für die vier Kaufskripte erlaubte die Hauptdomain noch vier Stunden im
+Browser, obwohl die Pages-Adresse eine erneute Prüfung verlangte.
+Deshalb nach jedem betroffenen Bau die Antwort auf der Hauptdomain
+prüfen. Die Skripte sollen dort das Speichern ausdrücklich ausschliessen.
+Bereits gespeicherte Skripte können bis zum Ablauf ihrer alten Frist bleiben.
+
+GEMESSEN am 26.12.2026 in Chromium mit lokalen Kopien der öffentlichen
+Seiten und ersetzten Kaufzielen. Nach dem Besuch der Spiele lieferte der
+Worker trotz frischem Katalogabruf die vorige Fassung. Nach simuliertem
+Rückzug blieben 32 deutsche und 20 englische Testlinks im Shop sichtbar.
+Auch Budgetrechner und Audit-Workbook zeigten das alte Ziel.
+
+GEMESSEN nach Aktivierung des geänderten Workers und Neuladen. Alle alten
+Testlinks verschwanden. Nach erneuter Freigabe erschienen alle neuen Ziele.
+Bei einem simulierten Katalogausfall blieb in beiden Shops der eingebettete
+Katalog verfügbar. Die Spiele blieben im Speicher. Keine Aussage über
+betroffene Käufer oder entgangene Verkäufe.
+
+Bei Abweichungen zuerst die ausgelieferten Kataloge und Kaufskripte mit dem
+Bau vergleichen. Der Browser soll sie vor Wiederverwendung abgleichen.
+Dann den aktiven Worker prüfen und die Seite neu laden. Zum lokalen Gegencheck
+im Projektordner ohne Stripe-Zugriff ausführen.
+
+```sh
+node functions/_kit_cache.test.mjs
+python3 -B -m unittest discover -s tools -p 'test_shop_selfcheck.py'
+```
+
+## Kit-Download nach einer Dateistörung
+
+QUELLE [Stripe-Leselauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50942532408)
+vom 22.12.2026. Stripe bestätigte 32 deutsche und 20 englische Kaufziele
+mit Preis und Rückkehrseite. Der schreibende Job blieb aus.
+GEMESSEN Beide öffentlichen Kataloge stimmen mit diesem Stand überein.
+
+GEMESSEN In Chromium zeigte die bisherige Seite mit aktivem Spiele-Worker
+nach einem simulierten Dateiausfall beim Neuladen noch die alte Freigabe.
+Nach erfolgreicher Aktivierung entfernt der aktualisierte Worker die alten
+Liefereinträge aus seinem Speicher. Beide Rückkehrseiten lassen die Bestellung
+auch nach einer Freigabe erneut prüfen. Die bisherige Freigabe verschwindet
+sofort. Nur wenn Stripe die Zahlung bestätigt hat und die Datei fehlt oder
+nicht prüfbar ist, meldet die Seite eine bestätigte Zahlung ohne Download.
+
+Zur Gegenprobe im Projektordner ohne Anbieterzugriff ausführen.
+
+```sh
+node functions/_kit_cache.test.mjs
+node functions/_kit_download.test.mjs
+python3 -B -m unittest tools.test_shop_selfcheck.LieferTest
+```
+
+Wenn der Bau abbricht, die Kopien des Workers und der Downloadfunktion
+in der Website mit dem geprüften Stand vergleichen. Bei einer Dateistörung
+zuerst die Paketzuordnung und den Bau prüfen. Dann dieselbe Bestellung
+erneut prüfen. Keine Bestellkennung oder Downloadadresse in Protokolle
+übernehmen. Eine echte Zahlung und Zustellung bleiben ungeprüft.
+
+## Einzelbuch zur KI-Sichtbarkeit
+
+GEMESSEN am 22.12.2026. Ohne JavaScript blieb der Kaufknopf auf der Seite
+stehen. Mit JavaScript ersetzte im Test auch der Link zum Anti-Hype-Buch die
+Anfrage. Der PDF-Bau lieferte keine EPUBs. QUELLE für die beiden Sprachen,
+Formate und den Einmalpreis von 9,99 EUR ist die [Buchseite](../ki-sichtbarkeit-buch.html).
+
+Im vollständigen Projekt mit Node, Python, ReportLab, Pillow und pypdf prüfen.
+
+```sh
+python3 -B -m unittest discover -s tools -p 'test_shop_buch.py'
+python3 -I -B tools/sichtbarkeit_buch.py
+```
+
+Der zweite Aufruf baut die Vollausgaben in einem privaten Arbeitsordner.
+Er prüft beide Buchkennungen, die Kapitel und die Dateien im Einzelpaket.
+Die Downloadfunktion erhält nur simulierte Zahlungsantworten. Bei fehlender
+Datei bleibt die Freigabe gesperrt. Nach der Korrektur denselben Test
+erneut ausführen. Mit `--ausgabe` und einem privaten Zielordner außerhalb
+von Git bleibt das geprüfte Archiv erhalten. Eine vorhandene Datei bleibt
+unverändert.
+
+Vor Verkauf die Buchquelle privat absichern, das Einzelpaket der geschützten
+Lieferung zuordnen und einen eigenen Kaufweg samt Rückkehr prüfen. Den
+Kaufweg des Anti-Hype-Buchs, des Workbooks oder des Monitors nicht verwenden.
+Die Leseproben bleiben frei.
+
+## Paketanfrage und geschützte Buchausgaben
+
+GEMESSEN am 22.12.2026. Auf der öffentlichen Paket-Seite war das Kaufziel
+leer. Im lokalen Test verdrängten sowohl der Workbook-Link als auch der
+Abo-Link die Anfrage. Die Seite übernimmt jetzt keinen dieser Links.
+Sie zeigt den Entwurf auch für Webmail. QUELLE für einmalig 29 EUR
+ist die [Paket-Seite](../ki-sichtbarkeit-paket.html).
+
+Für die Gegenprobe im vollständigen Projekt
+`python3 -B -m unittest discover -s tools/entwicklerbuero -p 'test_verbund.py' -k paketanfrage`
+ausführen. Mit `python3 -B -m unittest discover -s tools -p 'test_kit_build.py' -k sichtbarkeit`
+den Seitenbau mit Testdateien prüfen. Der Buchgenerator und die Vollausgaben
+bleiben außerhalb der Website. Beide Leseproben bleiben zugänglich.
+
+Vor einem Verkauf die geschützte Auslieferung von Buch und Maßnahmen-Vorlage,
+Beginn und Ende der drei Monitor-Monate und die Zustellung der Berichte
+mit Testdaten nachweisen. Dann ein eigenes Kaufziel zuordnen und die
+Prüfung für diese Kombination anpassen. Bis dahin bleibt `PAKET_BUY_URL` leer.
+
+## Kaufziele beider Shopsprachen prüfen
+
+QUELLE [Workbook-Lauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50699105770).
+Am 21.12.2026 bestätigte Stripe das Workbook. Der schreibende Job blieb aus.
+Die übrigen Kaufziele waren in diesem Lauf nur lokal abgeglichen.
+
+GEMESSEN am 22.12.2026. Die öffentlichen Shopseiten stimmen mit den
+Exporten überein. 32 deutsche und 20 englische Kaufziele, davon 38 ohne
+gespeicherte Link-ID. Mit simulierten Antworten erkannte der Lesetest alle
+52 vertauschten Rückkehrseiten und bestand jeweils nach der Korrektur.
+
+Für den Kontonachweis auf `main` den [Lesemodus](STRIPE-SHOP.md#vorhandenen-kaufweg-nur-lesen)
+`kaufziele-pruefen` wählen. Die Ausgabe im Job `pruefen` und den
+übersprungenen Job `shop` prüfen. Bei einem Abbruch erst die Ursache
+klären. Der Lauf löst weder Zahlungen noch Downloads aus.
+
+## Anfrage zum Notfall-Ordner
+
+GEMESSEN am 21.12.2026. Ein fremder Testlink ersetzte bisher in der
+lokalen Gegenprobe die Anfrage, auch ohne eigenen Katalogeintrag.
+Öffentlich war das Feld leer. Die deutsche Seite behält die E-Mail
+und zeigt die Angaben zum Kopieren auch ohne JavaScript.
+Die unbelegte Lagerangabe entfällt.
+
+Im Projektordner mit `node tools/pruefe_notfall_kaufziel.mjs` prüfen.
+Der Test liest auch die echte Konfiguration und den Shopkatalog lokal.
+QUELLE für die Preisprüfung ist die deutsche Produktseite mit einmalig
+19 EUR. Für den zusätzlichen Kaufknopf müssen `NOTFALL_BUY_URL` und
+der eindeutige Eintrag `notfall-ordner` in `data/shop-products.json`
+denselben eigenen Stripe-Link haben. Bei einem Fehler die Zuordnung
+prüfen und den Test wiederholen. Nach einem Katalogausfall genügt
+ein erneuter Seitenaufruf. Die Prüfung belegt keine Zahlung oder
+Zustellung. Vor Freigabe auch den geschützten Lieferweg prüfen.
+
+## Notfall-Ordner privat prüfen
+
+GEMESSEN am 21.12.2026. Der frühere Handaufruf mit `--slugs notfall-ordner`
+meldete allgemeine Branchentexte als fertiges Paket. Das PDF fehlte.
+Jetzt prüft der Aufruf vor dem ersten Bau die gesamte Auswahl.
+Der Website-Bau schliesst die Produktquellen sowie lokale Vollversionen
+aus. Die öffentliche Leseprobe bleibt unter der bisherigen Adresse.
+
+Im Projektordner mit Node, Python, ReportLab und pypdf ausführen.
+
+```sh
+python3 -I -B tools/pruefe_notfall_lieferung.py
+```
+
+Die Prüfung erzeugt einen temporären Einzelartikel ausserhalb des Projekts.
+GEMESSEN Die Vollversion mit 15 A4-Seiten und 233 Formularfeldern lag
+bytegleich im Testpaket. Die Download-Funktion fand es nur bei passender
+simulierter Zahlung. Bei einem Fehler die gemeldete Ursache beheben und
+denselben Test erneut starten. Kein Archiv aus diesem Lauf hochladen.
+
+Für einen Verkauf fehlen die Freigabe der eigenen Lieferquelle im
+Shopkatalog und ein separater passender Checkout. Die E-Mail-Anfrage
+bleibt bestehen. Kein echter Kauf und keine echte Zustellung geprüft.
+
+## Audit-Workbook im Stripe-Shop prüfen
+
+GEMESSEN am 21.12.2026. Lokal endet der Einzelcheck ohne Stripe-Zugang
+mit Status 2. Der bisherige Handstart hätte auch den Shop abgeglichen.
+Im selben [Workflow](../.github/workflows/stripe-shop.yml) auf `main`
+jetzt `workbook-pruefen` wählen. Die [Anleitung](STRIPE-SHOP.md#vorhandenen-kaufweg-nur-lesen)
+beschreibt den Wiederanlauf. Keinen alten Abgleich wiederholen.
+
+Die Gegenprobe mit simulierten Antworten erkannte falsche Rückkehrseiten
+und akzeptierte die korrigierten Ziele. Für eine Bestätigung durch Stripe
+im jeweiligen Lauf die Ausgabe von `pruefen` und den übersprungenen Job
+`shop` kontrollieren. Kauf und geschützte Zustellung bleiben offen.
+
+## Drumming mit Daniel
+
+QUELLE Die bestehende Percussion-Lektion «Drei Kicks, eine Snare» hat
+einen [eigenen Einstieg](https://abannews.com/gitarrenstudio#drumming).
+Das Songfeld heisst jetzt `drumSong`, damit der Browser am Anfang der
+Lektion bleibt. Auf kleinen Geräten steht oben «Drums». «Freies Spiel»
+öffnet den bisherigen Unterricht mit Zeitlupe und eigener Songdatei.
+
+- SETZUNG Sechs Schritte in `gitarrenstudio-assets/trommel.js`.
+  Kick auf eins, Snare auf vier, drei Kicks mit Daniels Snare und der
+  ganze Takt beginnen bei 48 BPM. Der Wechsel zurück zur Eins läuft bei
+  60 BPM. Zum Schluss spielt Daniel zwei Takte bei 72 BPM mit, danach
+  bleibt der Klick. «Ganzen Beat üben» überspringt die ersten drei Schritte.
+- Die beiden Antworttakte nutzen dieselbe Audiouhr wie die Demonstration.
+  Die Tasten prüfen auch Kick oder Snare. Ohne Tasteneingabe läuft die
+  Folge ohne Bewertung. `aban.drumming.schritte.v1` trennt die abgespielten
+  Schritte unter `played` von fehlerfreien Tastenrunden unter `pads`.
+  Der Mikrofontest misst separat und gibt vor dem Öffnen die Sprachsteuerung frei.
+- QUELLE Die Ansagen in `trommelstimme.js` stammen aus dem lokalen
+  Daniel-Bestand des Songkurses. Sie laden erst beim Start. Die vorhandenen
+  Befehle verstehen im Drumming auch «Kick», «Snare» und «Ganzer Beat».
+- GEMESSEN Im Chromium-Test mit einem simulierten Audiosignal lagen
+  sieben Schläge im Takt und die erste Vier absichtlich 140 ms dahinter.
+  AudioWorklet und ScriptProcessor erkannten alle acht und meldeten die Vier.
+  Wenn der Browser ScriptProcessor braucht, pausiert die 3D-Animation
+  während der Messung. Sonst gingen im Test Schläge verloren. Die
+  Zählanzeige bleibt aktiv. Sehr leise Schläge können untergehen.
+- Im separaten Windows-Paket `Drumming-UE5-Windows.zip` öffnet
+  `STARTEN.cmd` das Projekt `BeatStudio.uproject`. Der Browser nutzt
+  weiterhin WebGL. Der Test mit einem echten Handy und der Import im
+  Unreal Editor stehen aus. Nur in UE5 gerenderte Videos für YouTube
+  verwenden. Es wurde kein Video hochgeladen.
+
+## Bandprobe mit Daniel
+
+QUELLE Ausgangsstand #3465 mit WebP und Begleitung. In der
+[Übungsreise](https://abannews.com/gitarrenstudio#reise-1) startet die
+Taste «Bandprobe» oder der gleichnamige Sprachbefehl die Runde. Daniel
+spielt vor, wartet auf die Antwort und nimmt die Band dazu. Im Finale
+spielt die Band ohne seine Gitarre weiter. Der gespeicherte Schalter
+für normales Mitspielen bleibt unverändert.
+
+- `gitarrenstudio-assets/bandprobe.js` plant die Teile. QUELLE für das
+  Tempo sind 80, 80, 90 und 100 Prozent der gewählten BPM, mindestens 30.
+  `aban.uebungsreise.v1` speichert unter `proben` die abgespielten Teile
+  und Runden, ohne die Spielqualität zu bewerten.
+- `bandstimme.js` und `hoerstimme.js` laden erst auf Anforderung.
+  GEMESSEN enthalten sie 55 neue Ansagen. `mitlesen.js` liefert kurze
+  Untertitel. `reisehilfe.js` erklärt nach einer Antwort die erste
+  Abweichung und spielt auf Wunsch die beiden Takte direkt nacheinander.
+- Die Begleitung folgt auch Wechseln zwischen den Vierteln. Der Toncheck
+  und der Takt-Test bleiben ohne Band. Vor dem Mikrofontest stoppt die
+  Sprachsteuerung. Für weitere Änderungen an der Begleitung
+  `node spiele-dev/tools/gitarre-begleitung.test.mjs` ausführen.
+
+GEMESSEN im lokalen Chromium-Test wurden alle 144 Teile mit simulierter
+Audiouhr durchlaufen. Der Hörvergleich lief mit echter Audiozeit.
+Ein Neuladen nach dem ersten Teil bot die Fortsetzung bei Teil zwei an.
+Offen sind Safari und der Test mit echter Gitarre und Sprachbefehlen auf
+dem Handy. Dabei besonders die Balance zwischen Bass und Gitarre prüfen.
+
+## Gitarrenstudio mit Daniel
+
+QUELLE [Änderung #3461](https://github.com/allengchour-glitch/aban-news-landing/pull/3461),
+Stand `099b95d7e` vom 20.12.2026. Ergänzung zum Lesestand bis #3460 in
+`CLAUDE.md`. Der [Hauptseitenlauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50676074698)
+war erfolgreich. GEMESSEN stimmen alle 16 geänderten Dateien für Skripte,
+Stil und Übungsheft auf Abannews mit dem veröffentlichten Stand überein.
+
+GEMESSEN bietet `gitarrenstudio.html` vier Kurse mit 115 Lektionen.
+Im Verzeichnis `gitarrenstudio-assets/` stehen 40 in `kurs.js`, 31 in
+`percussion.js`, 8 in `meister.js` und 36 in `reise.js`. Die
+[Übungsreise](https://abannews.com/gitarrenstudio#reise-1) beginnt mit
+drei Kicks und der Snare auf vier. Im zweiten Takt bleibt die Drei frei.
+[Übungsheft](../gitarrenstudio-assets/Uebungsreise.pdf) und
+[Songübung](https://abannews.com/gitarrenstudio-song) sind separat verfügbar.
+
+- `studio.js` steuert Kurswechsel und lokales Speichern. Der Schlüssel
+  `aban.uebungsreise.v1` enthält Fortschritt, Tempo und Hörtestergebnisse.
+- `reisehilfe.js` lädt die sechs Gruppen aus `reise1.js` bis `reise6.js`
+  bei Bedarf. GEMESSEN gibt es 72 Ansagen mit Lippenbewegungen. Die frühere
+  Messung zur Ladegrösse vor weiteren Optimierungen wiederholen.
+- `unterricht.js` und `notenband.js` wechseln beim Vorspielen die Notenzeile
+  im Takt. `toncheck.js` prüft bei den Übungen 25 bis 36 einzelne Töne.
+  Die Songseite nutzt ebenfalls `gitarrenstudio-kurs/sprachbefehl.js`.
+
+GEMESSEN in Chromium liefen Kurswechsel, Wiederholen, Pausieren, Hörfragen
+und erneutes Laden mit gespeichertem Fortschritt. Mikrofontöne und Befehle
+waren simuliert. Als Nächstes auf einem echten Handy mit Kopfhörern testen.
+In [Übung 25](https://abannews.com/gitarrenstudio#reise-25) im Toncheck H,
+C, E spielen und absichtlich einen falschen Ton einfügen. Danach die
+Sprachsteuerung aktivieren, «Unterricht», «Pause», «Weiter» und «Mikro aus»
+prüfen. Die Spracherkennung kann Ton an den Dienst des Browsers senden.
+
+## Stripe-Rückkehr vor Linkwechsel prüfen · 20.12.2026 abends
+
+QUELLE Main 8a12b88ec und Übergabe R502. GEMESSEN stimmen 32 deutsche und
+20 englische Ziele in den öffentlichen Karten mit den Exporten überein.
+Bei 38 davon fehlt die Link-ID im Status. Der letzte nachgewiesene
+[Shop-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/49164923021)
+lief am 13.12. Dieser Lauf hat ihn nicht erneut gestartet.
+
+GEMESSEN mit simulierten Antworten übernahm der Abgleich bislang vier
+fehlerhafte Links. Jetzt bleiben ein inaktiver Link, ein fremdes Paket,
+ein falsches Rückkehrprodukt und eine fehlende Bestellkennung gesperrt.
+Die richtige Antwort wird weiterhin übernommen. Vor einem Wechsel wird die
+Kaufposition geprüft, bevor der bisherige Link abgeschaltet werden kann.
+
+Der [Einzelcheck](STRIPE-SHOP.md) sucht ältere Links über die Shopadresse.
+GEMESSEN mit simulierten Stripe-Antworten zu allen 52 Kaufzielen erkannte
+er jede vertauschte Rückkehr und bestand nach jeder Korrektur wieder.
+Der reale Einzelcheck für das Workbook endete mit Status 2. Hier fehlt
+`STRIPE_API_KEY`, das Plugin lieferte keine Kontoliste. Sobald Lesezugriff
+vorliegt, denselben Einzelcheck ausführen. Keine Zahlung oder Auslieferung
+ausgelöst. Die finanzielle Wirkung ist offen.
+
+## Audit-Workbook bei Katalogausfall · 20.12.2026 mittags
+
+QUELLE Main 7c43e6cf7, Übergabe R492, öffentliche Verkaufsseite, Shop und
+Katalog. GEMESSEN ein eigenes Ziel für das Workbook zu 29 EUR, passend
+zum gespeicherten Stripe-Status. Die zentrale Einzelzuordnung ist leer.
+Bei simuliertem HTTP 503 oder ausbleibender Antwort blieb vor der Änderung
+nur eine E-Mail-Anfrage. Ein Ausfall im laufenden Betrieb ist nicht belegt.
+
+SETZUNG Nach acht Sekunden bricht die Seite den Katalogabruf ab. Bei
+technischen Störungen führen die Shopkarte und eine manuelle Wiederholung
+weiter. Bei Drosselung oder widersprüchlichen Angaben bleibt die Anfrage.
+Eine verspätete Antwort kann das neu geprüfte Ziel nicht ersetzen.
+Der Projektabgleich prüft den eingebetteten Shopkatalog und dessen Anzeige
+vor dem Netzabruf. Der separate Katalogexport muss weiterhin übereinstimmen.
+
+GEMESSEN 831 Prüfungen des Kaufknopfs bestanden. In Chromium bestanden
+zwölf Fälle bei 390 und 1440 Pixeln mit lokal beantworteten Anfragen.
+Für den nächsten Abgleich den aktiven Zahlungslink und seine Rückkehrseite
+im zugehörigen Stripe-Konto lesend prüfen. Keine echte Zahlung oder Lieferung
+getestet. Der finanzielle Effekt ist offen.
+
+## Preis und Kaufziel vor dem Upload · 20.12.2026 morgens
+
+QUELLE Main 6e643a87f, Übergabe R479 und die öffentlichen Shopseiten samt
+Exporten und Ersatzkatalogen. GEMESSEN stimmten 32 deutsche und 20 englische
+Kaufziele mit den gespeicherten Angaben überein. Zwei englische Ziele blieben
+bewusst leer. Der Stripe-Zugang lieferte keine Kontoliste.
+
+GEMESSEN in einer temporären Kopie mit unveränderten Links. Der Selbsttest
+erkannte vorher keine der 52 Betrags- und 52 Währungsabweichungen im
+gespeicherten Status. Jetzt erkannte er alle 104. Nach jeder Korrektur
+bestand der Abgleich wieder. Auch der Ratgebergenerator prüft diese Angaben.
+
+Der Build vergleicht die eingebetteten Karten und die Ersatzkataloge in
+`_site` mit den Shop-Exporten. Bei Abweichungen erst die Preisbelege prüfen,
+dann die Anzeigen aus dem bestätigten Export neu erzeugen. Mit
+`python3 -B tools/shop_selfcheck.py --vorschau` lässt sich die fertige
+Ausgabe ohne Paketprüfung bei fehlendem Salt prüfen. Für den regulären
+Paketabgleich bleibt `--deploy` mit Salt erforderlich. Kein Kauf ausgelöst,
+keine Preise geändert. Finanzielle Wirkung noch nicht gemessen.
+
+## Paketlieferung nach dem Kauf · 20.12.2026
+
+QUELLE Main 6f722e1e7, Übergabe R479 und öffentliche Kopien von
+`/danke-kit` und `/en/danke-kit`. GEMESSEN mit Testbestellungen im
+lokalen Chromium bei 390 und 1440 Pixeln. Vorher enthielten acht von
+acht ZIP-Abrufen die Bestellkennung im Herkunftsverweis. Im geänderten
+Stand waren es null von acht. Der Browser speicherte alle acht Testdateien
+unter ihrem Paketnamen. Zwölf unpassende Antworten blieben gesperrt.
+
+GEMESSEN mit einzeln entfernten Testpaketen erkannte der Selbsttest
+vorher 32 von 32 deutschen und 0 von 20 englischen Lücken. Jetzt erkannte
+er alle 52, ohne interne ZIP-Namen auszugeben. Bei gesetztem Salt prüft
+`build-pages.sh` zusätzlich die fertigen Kopien gegen die geprüften Originale.
+Bei einem Fehler die Zuordnung und die Kopie berichtigen und erneut bauen.
+Echte Zahlung, Kundenlieferung und Ertragswirkung sind offen.
+
+## Kaufkarten bei gestörtem Abruf · 16.12.2026
+
+QUELLE Main fa127d799, Übergabe R476 und die öffentlichen Seiten
+`/shop` und `/en/shop`. Beide warteten auf ein externes Katalogskript.
+GEMESSEN im lokalen Chromium-Test mit absichtlich hängendem Skript
+erschien vorher kein Kaufbutton. Ein Ausfall im Betrieb ist nicht belegt.
+
+`tools/shop_jsonld.py` bettet die vorhandenen Kataloge in beide Seiten
+ein. Beim Nachladen prüft der Shop die Zuordnung der Kaufziele weiter.
+Verschiebt sich ein sichtbarer, fokussierter Link aus dem Bild, folgt
+ihm die Ansicht nur bei unverändertem Ziel im selben Produkt.
+
+GEMESSEN im Browser vorher 84 von 132 Fällen bestanden, danach alle 132.
+Auch bei blockierten Folgeabrufen waren alle 32 deutschen und 20 englischen
+Kaufziele erreichbar. Keine echte Zahlung oder Lieferung geprüft.
+
+## KI-Monitor vor der Übergabe einzeln prüfen · 16.12.2026
+
+QUELLE Main fc188d883, PR #3409 und Übergabe R476. GEMESSEN mit
+Testdaten blieb nach einem Auftragswechsel die alte Datei neben der
+neuen liegen. Nach einem Schreibabbruch enthielt der Verlauf bereits die
+Messung, während die Datei noch ein Entwurf war.
+
+Der [private Aufruf](../monitor/README.md) mit `--stripe uebergabe` und
+`--auftrag` gleicht die gewählte Datei mit dem aktuellen Monatsbericht
+ab. Er kontrolliert die Eindeutigkeit der lokalen Zuordnungen und liest
+nur für den gewählten Auftrag Checkout und Abo erneut. Die Prüfkopie
+entsteht in einem eigenen Ordner. Frühere Kopien bleiben erhalten.
+Kein Versand und keine Modellanfrage bei der Übergabe.
+
+GEMESSEN mit simulierten Daten 18 Übergabefälle bestanden. Mit dem
+Stripe-SDK ergaben 14 weitere Fälle eine gültige Kopie und 13 Sperren.
+Echte Kontozuordnung, Zustellung und finanzielle Wirkung bleiben offen.
+
 ## KI-Monitor bei unterbrochener Antwortreihe · 15.12.2026
 
 QUELLE Main be86fb6cf, Übergabe R468 und Abgleich aus PR #3401.

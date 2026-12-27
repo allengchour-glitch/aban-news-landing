@@ -27,15 +27,15 @@ test('Netz-Render-Fixture unterdrückt nur Zeichnung, lässt Spielzeit laufen un
   assert.ok(g.evaluate('renderer.info.render.calls')>calls);assert.ok(g.evaluate('S.t')>time);
 });
 
-test('Versionierter Namensraum isoliert Host, Code-Einladung, offene Suche und festen Peer von alten Tabs',()=>{
-  const g=createGame(),calls=[],peers=[];
+test('Versionierter Namensraum isoliert Host, Code-Einladung, offene Suche und festen Peer von alten Tabs',async()=>{
+  const g=createGame(),calls=[];
   function session(){return {code:'ABCD',ready:new Promise(()=>{}),onStatus(){},onMessage(){},close(){}};}
-  g.window.MP={localMode:true,host(game){calls.push(['host',game]);return session();},join(game,code){calls.push(['join',game,code]);return session();}};
-  g.window.Peer=class {constructor(id){peers.push(id);}on(){}destroy(){}};
+  g.window.MP={localMode:true,host(game){calls.push(['host',game]);return session();},join(game,code){calls.push(['join',game,code]);return code==='OFEN'?{...session(),ready:Promise.reject(Error('frei'))}:session();},_hostFixed(game,code){calls.push(['fixed',game,code]);return session();}};
+
   g.elements.get('mpMakeBtn').onclick();g.elements.get('mpCodeIn').value='ABCD';g.elements.get('mpGoBtn').onclick();g.elements.get('mpOpenBtn').onclick();
-  g.evaluate('hostFixed("OFEN")');
-  assert.deepEqual(calls,[['host','survivor-reactor1'],['join','survivor-reactor1','ABCD'],['join','survivor-reactor1','OFEN']]);
-  assert.deepEqual(peers,['aban-survivor-reactor1-OFEN']);assert.notEqual(peers[0],'aban-nsurv-OFEN');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(calls,[['host','survivor-reactor1'],['join','survivor-reactor1','ABCD'],['join','survivor-reactor1','OFEN'],['fixed','survivor-reactor1','OFEN']]);
+
   const matchmakers=[...html.matchAll(/MP\.(?:host|join|quick|search)\(([^,)]+)/g)];assert.equal(matchmakers.length,3);
   for(const match of matchmakers)assert.equal(match[1],'SURVIVOR_NET_GAME');
   g.start();g.evaluate('saveCores(37)');assert.equal(g.window.localStorage.getItem('ns_cores'),'37');
@@ -45,11 +45,11 @@ test('Teilen öffnet direkt die Reaktor-Arena; Clipboard und echtes iframe-Stati
   const g=createGame(),shares=[],copies=[];g.start();g.evaluate('S.t=91;S.lvl=4;S.kills=12');
   g.window.navigator.share=data=>{shares.push(data);return Promise.resolve();};
   g.elements.get('shareBtn').onclick();g.elements.get('winShareBtn').onclick();
-  for(const item of shares){assert.equal(item.url,'https://abannews.com/neon-survivor.html?station=1');assert.match(item.title,/Reaktor-Verteidigung/);assert.doesNotMatch(item.text,/neon-wildnis/);}
+  for(const item of shares){assert.equal(item.url,'https://abannews.com/neon-survivor.html');assert.match(item.title,/Reaktor-Verteidigung/);assert.doesNotMatch(item.text,/neon-wildnis/);}
   assert.match(shares[0].text,/91s gehalten/);assert.match(shares[1].text,/Reaktor gesichert! NEXUS besiegt/);
   delete g.window.navigator.share;g.window.navigator.clipboard={writeText:text=>{copies.push(text);return Promise.resolve();}};
   g.elements.get('shareBtn').onclick();g.elements.get('winShareBtn').onclick();await Promise.resolve();
-  assert.equal(copies.length,2);for(const text of copies)assert.ok(text.endsWith('\nhttps://abannews.com/neon-survivor.html?station=1'));
+  assert.equal(copies.length,2);for(const text of copies)assert.ok(text.endsWith('\nhttps://abannews.com/neon-survivor.html'));
   assert.equal(g.elements.get('shareBtn').textContent,'Kopiert 📋');assert.equal(g.elements.get('winShareBtn').textContent,'Kopiert 📋');
   assert.equal(g.evaluate('STATION'),false);assert.equal(g.messages.length,0);
   const station=createGame({station:true});assert.equal(station.evaluate('STATION'),true);station.evaluate('damageReactor(9999)');
@@ -94,7 +94,7 @@ test('VM: raiders marschieren zum Reaktor statt zur nächsten beliebigen Struktu
   assert.ok(g.evaluate('Math.hypot(raider.m.position.x,raider.m.position.z)')<before-2);
   assert.equal(g.evaluate('raider._tstruct.reactor'),true);
   g.evaluate('raider.m.position.set(0,0.7,3.5);player.position.set(40,0.9,40)');g.step(1);
-  assert.ok(g.evaluate('S.reactor.hp')<300);assert.ok(g.elements.get('reactorStatus').textContent.includes('UNTER ANGRIFF'));
+  assert.ok(g.evaluate('S.reactor.hp')<300);assert.match(g.elements.get('hudHinweis').textContent,/Reaktor unter Angriff/);
 });
 
 test('VM: Mauer blockiert Angreifer tatsächlich',()=>{

@@ -10,7 +10,8 @@ der Browser holt die Kurse direkt bei Binance (öffentliche Marktdaten, ohne Sch
 Es lauscht nur auf diesem PC (127.0.0.1), nicht im Netzwerk. Einzige Ausnahme: die HANDY-ANSICHT (fernsicht.py) — ein zweiter, NUR LESENDER Server mit Zugangsschlüssel für
 das Heimnetz und einen privaten Tunnel (Tailscale). Sie ist ab Werk AUS und wird nur hier am PC (Karte «Handy-Ansicht») eingeschaltet.
 
-Telegram-Steuerung (läuft mit, wenn TELEGRAM_BOT_TOKEN und TELEGRAM_CHAT_ID gesetzt sind). Befehle nur aus deinem Chat:
+Telegram-Steuerung (läuft mit, wenn TELEGRAM_BOT_TOKEN und TELEGRAM_CHAT_ID gesetzt sind). Im privaten Chat öffnet /start das Menü.
+Die folgenden Auskünfte kommen nur auf Knopfdruck. Steuerbefehle wie /stop bleiben direkt verfügbar.
   /profit  Gewinn + offene Positionen · /status  Pilot heute · /konto  Wochenbericht · /ki  Claude-Einschätzung · /lage  Markt-Infos
   /news    die letzten News-Alarme (der News-Wächter läuft mit dem Cockpit alle 30 Minuten und meldet Hacks, gestoppte
            Abhebungen, Insolvenzen, Depegs, SEC/ETF und BTC/ETH-Delistings — nur Info, der Bot handelt nicht nach News)
@@ -25,6 +26,7 @@ import ntpath
 import queue
 import os
 import re
+import secrets
 import subprocess
 import sys
 import threading
@@ -179,7 +181,7 @@ def notaus_an(schliessen=True, ausfuehren=None):
     try:  # wie stop.bat: blieb bei Pilot 2.0 etwas unklar oder offen, versucht es die Nachkontrolle in jedem Takt nochmals
         if nachkontrolle_starten():
             zeilen.append("Nachkontrolle Pilot 2.0 läuft im Hintergrund (bis ~11 Minuten: klärt Unklares, schliesst nochmals) — "
-                          "sie meldet sich per Telegram.")
+                          "Status im Cockpit prüfen.")
     except Exception as ex:  # noqa: BLE001
         zeilen.append(f"⚠️ Nachkontrolle Pilot 2.0 nicht gestartet ({type(ex).__name__}) — zusätzlich stop.bat ausführen!")
     return ("🛑 Not-Aus aktiv." if alles_zu else "🛑 Not-Aus aktiv — ⚠️ NICHT ALLES GESCHLOSSEN!") + "\n" + "\n".join(zeilen)
@@ -187,8 +189,7 @@ def notaus_an(schliessen=True, ausfuehren=None):
 
 def nachkontrolle_starten():
     """Wie stop.bat: nach dem Not-Aus die Nachkontrolle von Pilot 2.0 als eigenen Prozess im Hintergrund (bis ~11 Minuten:
-    unklare Aufträge klären, in jedem Takt nochmals schliessen) — nur, wenn Pilot 2.0 einen Bestand hat. Sie meldet sich selbst
-    per Telegram. → True = gestartet"""
+    unklare Aufträge klären, in jedem Takt nochmals schliessen) — nur, wenn Pilot 2.0 einen Bestand hat. True = gestartet"""
     import pilot2_live as P2L
     if not Path(P2L.BESTAND).exists():
         return False
@@ -800,9 +801,9 @@ def aktion(name, starter=None, befehl=None, update=None):
             import pilot as PI
             import signale as SG
             t = PI.wochenbericht(PI.lies(), datetime.now(timezone.utc).date().isoformat(), erzwingen=True)
-            ok, text = (True, t + "\n\n→ gesendet (Telegram/ntfy, falls eingerichtet)") if t else (False, "Noch kein Kontostand — erst ein Lauf mit Futures-Schlüssel.")
-            if t:
-                SG.push(t + "\nKeine Anlageberatung.")
+            ok, text = bool(t), t or "Noch kein Kontostand — erst ein Lauf mit Futures-Schlüssel."
+            if t and SG.push(t + "\nKeine Anlageberatung."):
+                text += "\n\n→ Über ntfy gesendet."
         else:
             ok, text = starter(args, zeit)
             if name == "handeln":  # (16. Prüfung) wie krypto-auto.bat: danach die Nachkontrolle von Pilot 2.0 (klärt Unklares, holt fehlende Stops nach, auch nach einem Zeitlimit-Abbruch)
@@ -1152,16 +1153,16 @@ def gesundheit(env, lb, ki, heute=None):
     else:
         p("Claude (KI-Trader)", None, "nicht gesetzt (optional)")
     tg_token, tg_chat, ntfy = bool(env.get("TELEGRAM_BOT_TOKEN")), bool(env.get("TELEGRAM_CHAT_ID")), bool(env.get("KI_BOT_NTFY"))
-    if tg_token and tg_chat:
-        p("Handy-Nachrichten", True, "Telegram" + (" und ntfy" if ntfy else ""))
+    if echt_f and not ntfy:
+        p("Handy-Nachrichten", False, "Mit ECHTEM Geld fehlt der automatische Warnkanal. Telegram antwortet nur auf Anfrage.")
+    elif tg_token and tg_chat:
+        p("Handy-Nachrichten", True if ntfy else None, ("ntfy · " if ntfy else "") + "Telegram nur auf Anfrage über /start")
     elif ntfy:
         p("Handy-Nachrichten", True, "ntfy" + (f" (Telegram ist nur halb eingerichtet: {'Chat-Nummer' if tg_token else 'Token'} fehlt, telegram-einrichten.bat nochmals starten)" if tg_token or tg_chat else ""))
     elif tg_token or tg_chat:  # z. B. der Einrichter brach nach dem Token ab: der Token allein schickt und empfängt nichts
         p("Handy-Nachrichten", None, f"Telegram ist nur halb eingerichtet: {'Chat-Nummer' if tg_token else 'Token'} fehlt — telegram-einrichten.bat nochmals doppelklicken (2 Minuten)", warnung=True)
-    elif echt_f:
-        p("Handy-Nachrichten", False, "nicht eingerichtet — mit ECHTEM Geld ohne Handy-Nachricht nicht erlaubt: telegram-einrichten.bat doppelklicken (2 Minuten)")
     else:
-        p("Handy-Nachrichten", None, "nicht eingerichtet (optional): telegram-einrichten.bat doppelklicken, 2 Minuten, dann kommen Meldungen und /uebersicht aufs Handy")
+        p("Handy-Nachrichten", None, "nicht eingerichtet (optional): telegram-einrichten.bat doppelklicken, 2 Minuten, danach Telegram-Menü über /start")
     letzte = max((e.get("stand", "") for e in lb.get("entscheide", [])), default="")
     if letzte:
         alt = (heute - datetime.fromisoformat(letzte).date()).days
@@ -1543,55 +1544,100 @@ def befehl(text):
     return None
 
 
-SOFORT = {"/stop", "/weiter", "/hilfe", "/help", "/start", "/handy"}  # Not-Aus nie hinter langsamen Info-Befehlen einreihen
+SOFORT = {"/stop", "/weiter", "/handy"}  # Not-Aus nie hinter langsamen Info-Befehlen einreihen
 
 
-def _tg_senden(url, chat, text):
-    daten = urllib.parse.urlencode({"chat_id": chat, "text": text[:4000]}).encode()
+# Nur lesende Abfragen. Steuerbefehle dürfen nie aus frei gewählten Callback-Daten entstehen.
+_TG_INFOS = {"uebersicht": "Übersicht", "status": "Status", "konto": "Wochenbericht",
+             "profit": "Positionen", "news": "News", "lage": "Marktlage", "ki": "KI",
+             "calls": "Calls", "scalp": "Scalping", "handy": "Handy-Ansicht"}
+_TG_UPDATES = json.dumps(["message", "callback_query"])
+
+
+def _tg_api(url, methode, **daten):
     try:
-        urllib.request.urlopen(urllib.request.Request(f"{url}/sendMessage", data=daten), timeout=15).close()
-    except Exception:  # noqa: BLE001
+        req = urllib.request.Request(f"{url}/{methode}", data=urllib.parse.urlencode(daten).encode())
+        with urllib.request.urlopen(req, timeout=10) as r:
+            antwort = json.load(r)
+        if antwort.get("ok") is True:
+            return antwort.get("result")
+    except Exception:  # Keine Wiederholung bei unklarer Zustellung.
         pass
+    return None
 
 
-def _rueckstau_ueberspringen(url, chat):
-    """Was ankam, während das Cockpit aus war, wird NICHT ausgeführt (ein altes /weiter dürfte sonst einen Not-Aus
-    aufheben) — unabhängig von der PC-Uhr: der letzte Eintrag (offset=-1) gibt die Stelle, ab der gelesen wird.
-    Wirft bei Netzfehler: dann wird es später nochmals versucht und bis dahin NICHTS ausgeführt."""
-    with urllib.request.urlopen(f"{url}/getUpdates?{urllib.parse.urlencode({'offset': -1, 'timeout': 0})}", timeout=20) as r:
-        letzte = json.load(r).get("result", [])
-    if not letzte:
-        return None
-    m = letzte[-1].get("message") or {}
-    if str((m.get("chat") or {}).get("id")) == chat and (m.get("text") or "").startswith("/"):
-        _tg_senden(url, chat, f"⏳ «{m['text'][:40]}» kam, als das Cockpit aus war — aus Sicherheit NICHT ausgeführt. "
-                              "Bitte jetzt nochmals senden.")
-    return letzte[-1]["update_id"] + 1
+def _tg_eigen(von, chat):
+    return (isinstance(von, dict) and von.get("is_bot") is False
+            and type(von.get("id")) is int and str(von["id"]) == chat)
+
+
+def _tg_privat(m, chat):
+    if not isinstance(m, dict) or any(k.startswith("forward_") or k in ("via_bot", "sender_chat", "is_automatic_forward") for k in m):
+        return False
+    ziel = m.get("chat")
+    return isinstance(ziel, dict) and ziel.get("type") == "private" and str(ziel.get("id")) == chat
+
+
+def _rueckstau_ueberspringen(url):
+    """Alte Befehle beim Start lautlos überspringen. Bei Netzfehler bleibt das Cockpit gesperrt."""
+    q = {"offset": -1, "timeout": 0, "allowed_updates": _TG_UPDATES}
+    with urllib.request.urlopen(f"{url}/getUpdates?{urllib.parse.urlencode(q)}", timeout=20) as r:
+        letzte = json.load(r)["result"]
+    return letzte[-1]["update_id"] + 1 if letzte else None
 
 
 def telegram_schleife(env=None, basis="https://api.telegram.org", runden=None, warte=50):
-    """Liest Befehle per getUpdates. Nur Nachrichten aus TELEGRAM_CHAT_ID; der Rückstau vor dem Start wird übersprungen.
-    /stop und /weiter laufen sofort; Info-Befehle (/lage, /status, /profit …) nebenher, einer nach dem anderen."""
+    """Keine automatischen Meldungen. Der private Start-Knopf öffnet die Auswahl.
+    /stop und /weiter laufen sofort. Abfragen können die Notbremse nicht blockieren."""
     env = os.environ if env is None else env
     token, chat = env.get("TELEGRAM_BOT_TOKEN", ""), str(env.get("TELEGRAM_CHAT_ID", ""))
-    if not token or not chat:
+    if not token or not re.fullmatch(r"[1-9][0-9]*", chat):
         return
     url = f"{basis.rstrip('/')}/bot{token}"
     offset, n, bereit = None, 0, False
     nebenher = runden is None  # in Tests alles der Reihe nach
     arbeit = queue.Queue()
+    menue, gesehen = None, deque(maxlen=100)
 
-    def ausfuehren(text):
+    def ausfuehren(text, klick=None):
+        nonlocal menue
+        if text == "/start":
+            nonce = secrets.token_hex(12)
+            tasten = [{"text": titel, "callback_data": f"{nonce}:{name}"} for name, titel in _TG_INFOS.items()]
+            tastatur = {"inline_keyboard": [tasten[i:i+2] for i in range(0, len(tasten), 2)]}
+            m = _tg_api(url, "sendMessage", chat_id=chat, text="Cockpit · Auskunft wählen. Steuerung wie bisher über /stop, /weiter, /handy aus oder /handy erneuern.",
+                        reply_markup=json.dumps(tastatur))
+            if (_tg_privat(m, chat) and type(m.get("message_id")) is int and m["message_id"] > 0
+                    and m.get("from", {}).get("is_bot") is True and type(m["from"].get("id")) is int):
+                menue = (nonce, m["message_id"], m["from"]["id"])
+            return
+        if klick is not None:
+            m = klick.get("message")
+            ident = klick.get("id")
+            if (not menue or not _tg_eigen(klick.get("from"), chat) or not _tg_privat(m, chat)
+                    or not isinstance(ident, str) or not ident or ident in gesehen or "inline_message_id" in klick):
+                return
+            nonce, mid, bot = menue
+            von = m.get("from") or {}
+            prefix, _, aktion = str(klick.get("data", "")).partition(":")
+            if (prefix != nonce or aktion not in _TG_INFOS or m.get("message_id") != mid
+                    or von.get("is_bot") is not True or von.get("id") != bot):
+                return
+            gesehen.append(ident)
+            # Nur einen von Telegram bestätigten, noch aktuellen Klick beantworten.
+            if _tg_api(url, "answerCallbackQuery", callback_query_id=ident) is not True:
+                return
+            text = "/" + aktion
         try:
             antwort = befehl(text)
         except Exception as ex:  # noqa: BLE001
             antwort = f"Fehler: {type(ex).__name__}"
         if antwort:
-            _tg_senden(url, chat, antwort)
+            _tg_api(url, "sendMessage", chat_id=chat, text=antwort[:4000])
 
     def arbeiter():
         while True:
-            ausfuehren(arbeit.get())
+            ausfuehren(*arbeit.get())
 
     if nebenher:
         threading.Thread(target=arbeiter, daemon=True).start()
@@ -1599,28 +1645,40 @@ def telegram_schleife(env=None, basis="https://api.telegram.org", runden=None, w
         n += 1
         if not bereit:
             try:
-                offset, bereit = _rueckstau_ueberspringen(url, chat), True
-            except Exception:  # noqa: BLE001 — Netz noch nicht da: warten, NICHTS ausführen
+                offset, bereit = _rueckstau_ueberspringen(url), True
+            except Exception:  # Netz noch nicht da. Nichts ausführen.
                 time.sleep(5 if runden is None else 0)
                 continue
         try:
-            q = {"timeout": warte} | ({"offset": offset} if offset is not None else {})
+            q = {"timeout": warte, "allowed_updates": _TG_UPDATES} | ({"offset": offset} if offset is not None else {})
             with urllib.request.urlopen(f"{url}/getUpdates?{urllib.parse.urlencode(q)}", timeout=warte + 15) as r:
-                updates = json.load(r).get("result", [])
-        except Exception:  # noqa: BLE001 — Netz weg: kurz warten, weiter
+                updates = json.load(r)["result"]
+        except Exception:
             time.sleep(5 if runden is None else 0)
             continue
         for u in updates:
-            offset = u["update_id"] + 1
-            m = u.get("message") or {}
-            if str((m.get("chat") or {}).get("id")) != chat:
+            if offset is not None and u["update_id"] < offset:
                 continue
-            text = m.get("text", "") or ""
-            b = text.strip().split()[0].split("@")[0].lower() if text.strip() else ""
-            if b in SOFORT or not nebenher:
-                ausfuehren(text)
+            offset = u["update_id"] + 1
+            klick = u.get("callback_query")
+            if isinstance(klick, dict):
+                text = None
             else:
-                arbeit.put(text)
+                m = u.get("message")
+                if not _tg_privat(m, chat) or not _tg_eigen(m.get("from"), chat):
+                    continue
+                text = (m.get("text") or "").strip()
+                teile = text.lower().split()
+                b = teile[0].split("@")[0] if teile else ""
+                if b in SOFORT and (b != "/handy" or teile[1:2] in (["aus"], ["erneuern"])):
+                    ausfuehren(text)
+                    continue
+                if text != "/start" or type(m.get("date")) is not int or not 0 <= time.time() - m["date"] <= 300:
+                    continue
+            if nebenher:
+                arbeit.put((text, klick))
+            else:
+                ausfuehren(text, klick)
 
 
 def pflege_beim_start(warte=4.0, stunden=6.0, runden=None, schlafen=time.sleep, ausfuehren=None):
@@ -1673,11 +1731,11 @@ def main():
     print(f"Krypto-Cockpit läuft: {adresse}  (Fenster schliessen = Cockpit aus; die Bots laufen unabhängig davon)")
     if os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID") and not a.ohne_telegram:
         threading.Thread(target=telegram_schleife, daemon=True).start()
-        print("Telegram-Steuerung aktiv: /status /konto /ki /lage /stop /weiter")
+        print("Telegram-Steuerung aktiv. /start öffnet das Menü. /stop und /weiter bleiben direkt verfügbar.")
     f = None if a.ohne_fern else fern_server()
     if f is not None and FS.eingeschaltet(DATA):
         if f.starten():
-            print(f"Handy-Ansicht (nur lesen) läuft auf Port {f.port} — Adressen und Schlüssel: Karte «Handy-Ansicht» im Cockpit; Telegram: /handy")
+            print(f"Handy-Ansicht (nur lesen) läuft auf Port {f.port} — Adressen und Schlüssel: Karte «Handy-Ansicht» im Cockpit; Telegram über /start")
         else:
             print(f"⚠️ Die Handy-Ansicht ließ sich nicht starten: {f.fehler}")
     if not a.ohne_news:

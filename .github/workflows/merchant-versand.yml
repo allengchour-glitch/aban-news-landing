@@ -2,7 +2,7 @@ name: Merchant-Versand Liechtenstein
 
 # Versanddienst «Standard Liechtenstein» (CHF 14.90) im Google Merchant Center.
 # - Zeitplan (täglich): Modus «waechter», legt den Dienst nur an, wenn er fehlt, liest mit Wartezeit zurück und meldet
-#   einen Eingriff oder Fehler per Telegram. Anlass: am 15.11.2026 war der am 11.11. angelegte Dienst wieder weg
+#   einen Eingriff oder Fehler im Laufprotokoll. Anlass: am 15.11.2026 war der am 11.11. angelegte Dienst wieder weg
 #   (Hypothese: die Google-App in Shopify schreibt die Versanddienste neu). Entscheid des Besitzers 15.11.: «a».
 #   Schalter: dropship/merchant-versand-1111/WAECHTER («an» = scharf, alles andere oder Datei fehlt = nur Trockenlauf).
 # - Handstart: Eingabe «modus»; «datei» nimmt den Modus aus dropship/merchant-versand-1111/MODUS (Vorgabe pruefen).
@@ -55,8 +55,6 @@ jobs:
     concurrency:
       group: merchant-versand
       cancel-in-progress: false
-    outputs:
-      skript: ${{ steps.lauf.outputs.gelaufen }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,14 +84,9 @@ jobs:
           if [ "$EREIGNIS" = "schedule" ]; then echo "ZEITPLAN=1" >> "$GITHUB_ENV"; fi
           echo "Modus: $M"
       - name: Versand
-        id: lauf
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          echo "gelaufen=1" >> "$GITHUB_OUTPUT"
-          python3 automation/merchant_versand.py
+        run: python3 automation/merchant_versand.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -101,23 +94,3 @@ jobs:
           path: versand_vorher.json
           if-no-files-found: ignore
           retention-days: 30
-
-  # Meldet per Telegram, wenn der tägliche Lauf scheitert, bevor das Skript lief (Test rot, Paket-Installation).
-  # Ist das Skript gelaufen, hat es im Wächter-Modus selbst gemeldet; dann keine zweite Meldung. Nennt keine Merchant-Nummer.
-  meldung:
-    if: failure() && github.event_name == 'schedule' && needs.versand.outputs.skript != '1'
-    needs: [test, versand]
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - name: Telegram
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          LAUF: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "keine Telegram-Zugangsdaten"; exit 0; fi
-          curl -sS -o /dev/null -w "Telegram HTTP %{http_code}\n" "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=⚠️ Merchant-Versand Liechtenstein: der tägliche Lauf ist gescheitert. ${LAUF}" \
-            --data-urlencode "disable_web_page_preview=true"

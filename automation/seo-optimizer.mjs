@@ -2,13 +2,12 @@
 /* LuxeStyle — seo-optimizer.mjs  (wöchentlich via .github/workflows/seo-optimizer.yml)
  * Findet aktive Produkte mit FEHLENDEM SEO-Titel/-Meta und füllt sie automatisch
  * (deutsch, Schweiz, Preis-Anker-Stil) — für besseren Google-Traffic.
- * Meldet ausserdem Produkte mit FAILED-Bildern (Bild-QA) per Telegram.
+ * Meldet ausserdem Produkte mit FAILED-Bildern (Bild-QA) im Protokoll.
  * No-op-safe: ohne Shopify-Credentials passiert nichts.
  *
  * ENV: SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET (oder SHOPIFY_ADMIN_TOKEN),
  *      LIMIT (max Produkte/Lauf, default 120), DRY_RUN=1,
  *      PQUERY="status:active AND tag:…", SORT=UPDATED_AT|CREATED_AT, REVERSE=0 (älteste zuerst),
- *      TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
  */
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
 import { seoOffen, seoNachtrag, titelDeutschGenug } from './lib/seo_titel.mjs';
@@ -17,8 +16,6 @@ const SHOP = process.env.SHOPIFY_SHOP || '';
 const TOK_STATIC = process.env.SHOPIFY_ADMIN_TOKEN || '';
 const CID = process.env.SHOPIFY_CLIENT_ID || '';
 const CSECRET = shopifyClientSecret(process.env.SHOPIFY_CLIENT_SECRET) || '';
-const TG_T = process.env.TELEGRAM_BOT_TOKEN || '';
-const TG_C = process.env.TELEGRAM_CHAT_ID || '';
 const LIMIT = parseInt(process.env.LIMIT || '120', 10);
 // PQUERY/SORT/REVERSE: der Lauf durchsucht sonst IMMER die zuletzt geaenderten Produkte zuerst —
 // und genau die hat der vorige Lauf schon versorgt. Gemessen 2026-10-17: der zweite Lauf brauchte
@@ -123,8 +120,4 @@ const msg = `🔎 SEO-Optimizer: ${scanned} Produkte gescannt (${PQUERY}, ${SORT
   + (!BILDCHECK ? `\n· Bilder nicht geprueft (BILDCHECK=0)`
      : failedImgs.length ? `\n⚠️ ${failedImgs.length} Produkt(e) mit FAILED-Bild: ${failedImgs.slice(0,8).join(', ')}` : `\n✅ keine FAILED-Bilder`);
 console.log(msg);
-if(TG_T && TG_C && (updated>0 || failedImgs.length || sprachBlockiert.length)){
-  try{ await fetch(`https://api.telegram.org/bot${TG_T}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({chat_id:TG_C,text:msg,disable_web_page_preview:true})}); }catch(e){}
-}
 process.exit(0);

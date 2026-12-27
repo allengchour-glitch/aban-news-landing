@@ -1,10 +1,8 @@
 #!/usr/bin/env node
-/* LuxeStyle — reel-analytics.mjs  (täglicher Telegram-Report + Tagesreel als Video)
+/* LuxeStyle — reel-analytics.mjs  (täglicher Report im Protokoll)
  * Läuft via .github/workflows/reel-analytics.yml (täglich).
  *  1) Shop-Kennzahlen (Bestellungen heute + letzte N Tage + Umsatz) via Shopify Admin GraphQL.
  *  2) Reel-Queue-Status aus reels_seed.csv.
- *  3) Schickt den Text-Report per Telegram (sendMessage).
- *  4) Schickt zusätzlich EIN Reel als Video (sendVideo, rotiert täglich) — „nebst video reels".
  * Alles no-op-safe: fehlende Secrets => nur Konsolen-Log, kein harter Fehler.
  *
  * ENV (alle optional):
@@ -13,7 +11,6 @@
  *   ODER (Shopify 2026, empfohlen) Client-Credentials der Custom-App:
  *       SHOPIFY_CLIENT_ID=...   SHOPIFY_CLIENT_SECRET=shpss_...
  *     -> der Token wird pro Lauf frisch geholt (gültig ~24h), kein manuelles shpat_ mehr nötig.
- *   TELEGRAM_BOT_TOKEN=...  TELEGRAM_CHAT_ID=...
  *   DAYS=7  (Vergleichszeitraum)  ·  BASEURL=https://abannews.com/reels
  */
 import fs from 'node:fs';
@@ -24,8 +21,6 @@ const SHOP = process.env.SHOPIFY_SHOP || '';
 const TOK_STATIC = process.env.SHOPIFY_ADMIN_TOKEN || '';
 const CID = process.env.SHOPIFY_CLIENT_ID || '';
 const CSECRET = shopifyClientSecret(process.env.SHOPIFY_CLIENT_SECRET) || '';
-const TG_T = process.env.TELEGRAM_BOT_TOKEN || '';
-const TG_C = process.env.TELEGRAM_CHAT_ID || '';
 const BASE = (process.env.BASEURL || 'https://abannews.com/reels').replace(/\/$/, '');
 const today = new Date().toISOString().slice(0, 10);
 
@@ -37,16 +32,16 @@ function parse(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i
 
 // --- 1) Queue-Status + Reel-Auswahl (täglich rotierend) ---
 let qLine='Reels-Queue: (reels_seed.csv nicht gefunden)';
-let pickUrl='', pickCap='';
+let pickUrl='';
 try{
   const rows=parse(fs.readFileSync(new URL('./reels_seed.csv',import.meta.url).pathname,'utf8'));
-  const h=rows[0], si=h.indexOf('status'), vi=h.indexOf('video_url'), ci=h.indexOf('caption');
+  const h=rows[0], si=h.indexOf('status'), vi=h.indexOf('video_url');
   const c={posted:0,ready:0,pending:0};
   const vids=[];
-  rows.slice(1).forEach(r=>{const s=(r[si]||'').trim();if(s in c)c[s]++; if((r[vi]||'').trim())vids.push({u:r[vi].trim(),cap:r[ci]||''});});
+  rows.slice(1).forEach(r=>{const s=(r[si]||'').trim();if(s in c)c[s]++; if((r[vi]||'').trim())vids.push({u:r[vi].trim()});});
   qLine=`Reels-Queue: ${c.posted} gepostet · ${c.ready} bereit · ${c.pending} in Vorbereitung`;
   if(vids.length){ const doy=Math.floor((Date.now()-Date.UTC(new Date().getUTCFullYear(),0,0))/864e5);
-    const p=vids[doy%vids.length]; pickUrl=p.u; pickCap=p.cap; }
+    const p=vids[doy%vids.length]; pickUrl=p.u; }
 }catch(e){}
 
 // --- 2) Shop-Kennzahlen via Admin GraphQL (Bestellungen heute + N Tage) ---
@@ -88,20 +83,3 @@ const msg=[`📊 LuxeStyle — Tagesreport ${today}`,...shopLines,qLine,
   `ℹ️ TikTok-Ads-Zahlen (Impressionen/CTR/ATC) im TikTok Ads Manager; Reel-Views in den App-Insights.`].join('\n');
 console.log(msg);
 if(pickUrl) console.log('Tagesreel:',pickUrl);
-
-// --- 3) + 4) Telegram: Report + ein Reel als Video ---
-if(TG_T && TG_C){
-  try{
-    await fetch(`https://api.telegram.org/bot${TG_T}/sendMessage`,{method:'POST',
-      headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TG_C,text:msg,disable_web_page_preview:true})});
-    console.log('Telegram-Report gesendet.');
-  }catch(e){ console.error('Telegram sendMessage-Fehler:',e.message); }
-  if(pickUrl){
-    try{
-      const cap=(pickCap?pickCap+'\n':'')+'🎬 Reel des Tages';
-      const res=await fetch(`https://api.telegram.org/bot${TG_T}/sendVideo`,{method:'POST',
-        headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TG_C,video:pickUrl,caption:cap.slice(0,1000)})});
-      console.log(res.ok?'Telegram-Reel gesendet.':'Telegram sendVideo HTTP '+res.status);
-    }catch(e){ console.error('Telegram sendVideo-Fehler:',e.message); }
-  }
-} else { console.log('(Kein Telegram-Secret → Report nur im Log.)'); }

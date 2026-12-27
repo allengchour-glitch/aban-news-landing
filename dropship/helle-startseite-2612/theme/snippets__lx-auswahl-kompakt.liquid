@@ -1,0 +1,35 @@
+{%- comment -%}LX-AUSWAHL-KOMPAKT-2612: Am Handy zeigt eine Option mit zehn oder mehr langen Textfeldern (z. B. Wasserwellen-Lampe, 18 Ausführungen) zuerst nur die ersten sechs ohne Ausverkauftes, dazu immer die gewählte. Knopf «Alle … anzeigen» öffnet den Rest. Kurze Werte (Grössen), Farb- und Bildfelder bleiben unverändert; ohne JavaScript ist alles sichtbar. Rückweg: render-Zeile in layout/theme.liquid entfernen.{%- endcomment -%}
+{%- liquid
+  assign lx_ak_text = 'Alle [n] Ausführungen anzeigen'
+  if request.locale.iso_code == 'fr'
+    assign lx_ak_text = 'Afficher les [n] versions'
+  elsif request.locale.iso_code == 'en'
+    assign lx_ak_text = 'Show all [n] options'
+  endif
+-%}
+<style>
+.lx-ak-knopf{display:none}
+@media(max-width:749px){
+  fieldset[data-lx-ak="zu"]>label:nth-of-type(n+7):not(:has(input:checked)),fieldset[data-lx-ak="zu"]>label:has(input[data-option-available="false"]):not(:has(input:checked)){display:none!important}
+  fieldset[data-lx-ak="zu"]>.lx-ak-knopf{display:flex;grid-column:1/-1;align-items:center;justify-content:center;width:100%;min-height:46px;margin:2px 0 0;padding:8px 14px;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+}
+</style>
+<script>
+(()=>{
+  const text={{ lx_ak_text | json }},offen=new Set();
+  const lauf=()=>document.querySelectorAll('variant-picker fieldset.variant-option--buttons').forEach(f=>{
+    const l=[...f.querySelectorAll(':scope>label')],id=f.dataset.optionId||f.dataset.fieldsetIndex;
+    const lang=l.some(x=>(x.querySelector('.variant-option__button-label__text')?.textContent||'').trim().length>11);
+    const soll=l.length>=10&&lang&&!f.querySelector('label img')?(offen.has(id)?'offen':'zu'):null;
+    if(!soll)return;
+    if(f.dataset.lxAk!==soll)f.dataset.lxAk=soll;
+    if(!f.querySelector(':scope>.lx-ak-knopf')){
+      const b=document.createElement('button');b.type='button';b.className='lx-ak-knopf';b.textContent=text.replace('[n]',l.length);
+      b.addEventListener('click',()=>{offen.add(id);f.dataset.lxAk='offen';l.find(x=>x.querySelector('input:checked'))?.querySelector('input')?.focus({preventScroll:true})});
+      f.append(b);
+    }
+  });
+  lauf();
+  let t=0;new MutationObserver(()=>{if(!t)t=requestAnimationFrame(()=>{t=0;lauf()})}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
+})();
+</script>

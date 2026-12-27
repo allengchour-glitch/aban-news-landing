@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   frameTime,
+  followCamera,
+  orbitFrame,
   PresentationClock,
   predictPilot,
   AdaptiveScale,
@@ -103,4 +105,51 @@ test("Vorhersage verwendet dieselbe Vektordüsen-Geschwindigkeit wie die Simulat
   const predicted = predictPilot(s.players[0], { axis: 1 }, 0.05);
   step(s, [{ axis: 1 }, {}], 0.05);
   assert(Math.abs(predicted.x - s.players[0].x) < 1e-9);
+});
+test("Gast sieht Gegner und Geschosse zwischen Paketen ohne die Simulation zu ändern", () => {
+  const s = createState(0, [], { mode: "orbit" });
+  s.space.bolts.push({ x: 1, y: 0, z: 0, v: { x: 0, y: 0, z: -100 }, life: 1 });
+  const before = structuredClone(s);
+  const sample = (dt) => orbitFrame(s, 1, s.players[1], dt);
+  const halfway = sample(0.025);
+  assert.equal(halfway.space.bolts[0].z, -2.5);
+  assert.equal(halfway.players[0].z, -0.5);
+  assert.notEqual(halfway.space.foes[0].z, s.space.foes[0].z);
+  assert.deepEqual(sample(0.07).players, sample(1).players);
+  assert.deepEqual(s, before);
+});
+test("In der Rundenpause wird kein Schiff weiterbewegt", () => {
+  const s = createState(0, [], { mode: "duel" });
+  s.duel.restart = 1;
+  const frame = orbitFrame(s, 1, { ...s.players[1], x: 99 }, 0.05);
+  assert.deepEqual(frame.players, s.players);
+});
+test("Wechselnde Bildabstände verändern die Verfolgerkamera nicht", () => {
+  const at = (t) => ({ x: 10 * t, y: -2 * t, z: -32 * t });
+  const simulate = (frames) => {
+    const pos = at(0);
+    let t = 0;
+    for (const dt of frames) {
+      followCamera(pos, at(t), at(t + dt), dt);
+      t += dt;
+    }
+    return pos;
+  };
+  const a = simulate(Array(120).fill(1 / 120)),
+    b = simulate(
+      Array(20)
+        .fill([1 / 60, 1 / 30])
+        .flat(),
+    );
+  for (const axis of ["x", "y", "z"])
+    assert.ok(Math.abs(a[axis] - b[axis]) < 1e-8);
+  assert.ok(a.z > -32 && a.z < -28);
+});
+test("Regelmäßige Aussetzer senken die Auflösung auch zwischen schnellen Bildern", () => {
+  const scale = new AdaptiveScale();
+  for (let i = 0; i < 120; i++) {
+    scale.sample(1 / 60);
+    scale.sample(1 / 30);
+  }
+  assert.ok(scale.scale < 1);
 });

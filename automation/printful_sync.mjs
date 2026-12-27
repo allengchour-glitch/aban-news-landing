@@ -14,20 +14,21 @@
  *   3. Entwurf nachlesen (bis zu ~2 Minuten, 7 Lesungen): Dateistatus (Printful prüft die Dateien selbst), Kosten gegen den Shop-Erlös samt bezahltem Versand (Verlust oder weniger als der Mindestgewinn → kein Bestätigen).
  *   4. Nur ohne jeden Befund UND mit PRINTFUL_AUTO_CONFIRM an: POST /orders/<id>/confirm, danach den Status NACHLESEN. «BESTÄTIGT» steht nur, wenn Printful pending/inprocess/… meldet;
  *      failed (Zahlung der Karte), onhold, canceled, draft → Befund, nie «bestätigt».
- *   Befunde: Tags `printful-review` + `printful-review-<art>` (wie `printful-problem-<art>` in printful_tracking.mjs): dieselbe Befundart wird nur EINMAL per Telegram gemeldet.
+ *   Befunde: Tags `printful-review` + `printful-review-<art>` (wie `printful-problem-<art>` in printful_tracking.mjs): eine Markierung je Befundart.
  *   Eine Bestellung mit Tag `printful-review` wird nicht mehr gelesen. Bei HARTEN Befunden (kein Auftrag angelegt) entfernt man nach der Behebung das Tag: der nächste Lauf versucht es neu. Bei WEICHEN
  *   Befunden gibt es schon einen Entwurf bei Printful (Tag `printful-synced`): den prüft und bestätigt man im Printful-Dashboard, das Entfernen des Tags bewirkt dort nichts.
  *   Vorübergehende Fehler (Netz, 429, 5xx): kein Tag ausser `printful-versuch-<n>`; nach 3 Läufen wird daraus ein Befund.
  * Gelesen werden alle Seiten der offenen Bestellungen (nicht nur die ersten MAX): Nicht-POD-Bestellungen verdrängen POD-Bestellungen nicht mehr.
- * Exit 1 bei technischem Fehler (Zugangsdaten fehlen, Shopify/Printful nicht erreichbar, Markieren gescheitert, Telegram-Meldung nicht zugestellt, Zeitlimit). Befunde sind KEIN Exit 1.
+ * Exit 1 bei technischem Fehler (Zugangsdaten fehlen, Shopify/Printful nicht erreichbar, Markieren gescheitert, Zeitlimit). Befunde sind KEIN Exit 1.
  * ENV: PRINTFUL_API_KEY (zwingend), [PRINTFUL_STORE_ID], [PRINTFUL_AUTO_CONFIRM=0 schaltet das Bestätigen ab], SHOPIFY_SHOP, SHOPIFY_CLIENT_ID/SECRET (oder SHOPIFY_ADMIN_TOKEN),
  *      [PRINTFUL_KI_KONTROLLE=pflicht|aus (Vorgabe pflicht: ohne GEMINI_API_KEY oder bei Fehler der KI bleibt der Auftrag Entwurf)], [GEMINI_API_KEY], [PRINTFUL_KI_MODELL],
- *      [TELEGRAM_BOT_TOKEN/CHAT_ID], [MAX=20 POD-Bestellungen je Lauf], [PRINTFUL_MIN_NETTO_CHF=4: Mindestgewinn je Auftrag in CHF, 0 = nur Verluste halten], [PRINTFUL_STITCH_COLOR=white|black: Nahtfarbe-Vorgabe
+ *      [MAX=20 POD-Bestellungen je Lauf], [PRINTFUL_MIN_NETTO_CHF=4: Mindestgewinn je Auftrag in CHF, 0 = nur Verluste halten], [PRINTFUL_STITCH_COLOR=white|black: Nahtfarbe-Vorgabe
  *      für Produkte mit Option stitch_color (Entscheid des Besitzers; ohne sie bleiben diese Aufträge Entwurf)], [PRINTFUL_DATEI_HOSTS=weitere erlaubte Hosts], [RUN_LIMIT_MS=600000],
  *      [PF_PAUSE_MS=2500: Grundpause; die Wartezeit auf Dateien und Kosten ist 48 × PF_PAUSE_MS = 120 s],
  *      [PRINTFUL_LOG_DETAIL=1: Befundtexte auch in Log und Zusammenfassung (nur für Läufe auf dem eigenen Rechner: das Repo ist öffentlich, Actions-Protokolle sind es auch; sonst steht dort nur die Befundart)],
  *      [DRY_RUN: alles ausser ''/0/false/no/nein/off ist Trockenlauf: es wird gelesen, nichts geschrieben, nichts gemeldet]
  */
+import { channel } from 'node:diagnostics_channel';
 import { appendFileSync } from 'node:fs';
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
 import { neuerPlatzierungsCache } from './lib/printful_platzierung.mjs';
@@ -47,8 +48,6 @@ const AUTO_CONFIRM = !AUS.includes(String(process.env.PRINTFUL_AUTO_CONFIRM == n
 const KI = String(process.env.PRINTFUL_KI_KONTROLLE || 'pflicht').trim().toLowerCase() === 'aus' ? 'aus' : 'pflicht';
 const GEMINI = (process.env.GEMINI_API_KEY || '').trim();
 const KI_MODELL = (process.env.PRINTFUL_KI_MODELL || 'gemini-2.5-flash').trim();   // Name aus der alten Fassung; ob Google ihn noch anbietet, ist nicht geprüft (bei Fehler bleibt der Auftrag Entwurf)
-const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
-const TG_CHAT = (process.env.TELEGRAM_CHAT_ID || '').trim();
 const MAX = Math.max(1, parseInt(process.env.MAX || '20', 10) || 20);
 // Mindestgewinn je Auftrag (CHF, nach MWST, Gebühr und Printful-Kosten): Vorgabe 4 = das Ziel der Preisformel (werkzeuge/preisformel.mjs); 0 hält nur Verluste an.
 const NETTO_MIN = Number.isFinite(Number(process.env.PRINTFUL_MIN_NETTO_CHF)) && process.env.PRINTFUL_MIN_NETTO_CHF !== undefined && process.env.PRINTFUL_MIN_NETTO_CHF !== '' ? Number(process.env.PRINTFUL_MIN_NETTO_CHF) : 4;
@@ -71,8 +70,8 @@ if (!/myshopify\.com$/.test(SHOP)) SHOP = 'au3j0y-hq.myshopify.com';
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 // Das Repo und seine Actions-Protokolle sind ÖFFENTLICH. Log und Step-Summary tragen darum nur Bestellnummer und Befundart; Texte von Printful, der KI (sie beschreibt Kundenbilder) und Kundenangaben
-// gehen nur an Telegram (privater Chat). Mit PRINTFUL_LOG_DETAIL=1 (eigener Rechner) steht alles auch im Log.
-const fehler = [];          // technische Fehler (Exit 1): {kurz (öffentlich), detail (nur Telegram bzw. DETAIL)}
+// bleiben im laufenden Prozess. Mit PRINTFUL_LOG_DETAIL=1 (eigener Rechner) steht alles auch im Log.
+const fehler = [];          // technische Fehler (Exit 1): {kurz (öffentlich), detail (nur im Prozess bzw. DETAIL)}
 const zeilen = [];          // Zusammenfassung je Bestellung (öffentlich: Nummer + Art)
 const fehlerAdd = (kurz, detail = '') => { fehler.push({ kurz, detail: String(detail || '') }); };
 const fehlerLog = (f) => f.kurz + (DETAIL && f.detail ? ' | ' + f.detail : '');
@@ -82,14 +81,11 @@ const zaehler = { gelesen: 0, bestaetigt: 0, entwuerfe: 0, ohneAuftrag: 0, vorha
 if (!PF_KEY) { console.error('❌ Kein PRINTFUL_API_KEY: der Bestellweg kann nichts tun (früher stiller No-op mit Exit 0, jetzt sichtbar).'); process.exit(1); }
 if (!ADMIN_TOKEN && !(CID && CSEC)) { console.error('❌ Keine Shopify-Zugangsdaten (SHOPIFY_CLIENT_ID/SECRET oder SHOPIFY_ADMIN_TOKEN): der Bestellweg kann nichts tun.'); process.exit(1); }
 
-// ───────────────────────────────────────────── Telegram: true = zugestellt, false = Zustellung gescheitert, null = nicht konfiguriert oder Trockenlauf
-async function tg(text) {
-  if (DRY) { console.log('[DRY] Telegram würde senden' + (DETAIL ? ': ' + String(text).replace(/<[^>]+>/g, '').slice(0, 300) : ` (${String(text).length} Zeichen; der Text steht nur im privaten Chat, das Protokoll ist öffentlich)`)); return null; }
-  if (!TG_TOKEN || !TG_CHAT) return null;
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TG_CHAT, text, parse_mode: 'HTML', disable_web_page_preview: true }), signal: AbortSignal.timeout(15000) });
-    return !!r.ok;
-  } catch { return false; }
+// Privater Bericht nur im laufenden Prozess. Kein Versand, keine Speicherung im öffentlichen Protokoll.
+const bericht = channel('luxestyle.bestellweg.befund');
+function befundText(text) {
+  if (DRY) { console.log('[DRY] Bericht' + (DETAIL ? ': ' + String(text).replace(/<[^>]+>/g, '').slice(0, 300) : ' (Details privat)')); return; }
+  if (bericht.hasSubscribers) bericht.publish(text);
 }
 
 // ───────────────────────────────────────────── Shopify
@@ -231,15 +227,14 @@ async function kontrolle(url) {
 }
 const io = { produkt: variantProdukt, druckdaten: holeDruckdaten, kopf: holeKopf, kontrolle };
 
-// ───────────────────────────────────────────── Befunde melden: Tags + EINE Telegram-Meldung je neuer Befundart
+// ───────────────────────────────────────────── Befunde melden: Tags und lokale Diagnose je neuer Befundart
 async function befundMelden(tok, o, befunde, kopf) {
   const plan = befundPlan({ tags: o.tags || [], befunde });
   for (const b of befunde) zeilen.push(`${o.name}: [${b.art}]${DETAIL ? ' ' + b.text : ''}`);
   if (plan.alarm) {
-    // Telegram nimmt höchstens 4096 Zeichen: je Zeile 300 Zeichen (VOR dem Maskieren gekürzt, sonst entstünde ein halbes «&amp;»), höchstens 10 Zeilen
+    // Kurzbericht mit höchstens 4096 Zeichen: je Zeile 300 Zeichen (VOR dem Maskieren gekürzt, sonst entstünde ein halbes «&amp;»), höchstens 10 Zeilen
     const texte = plan.neu.slice(0, 10).map((b) => '• ' + esc(String(b.text).slice(0, 300))).join('\n') + (plan.neu.length > 10 ? `\n… und ${plan.neu.length - 10} weitere` : '');
-    const ok = await tg(`${befunde.some((b) => b.hart) ? '🔴' : '🟡'} LuxeStyle POD: Bestellung <b>${esc(o.name)}</b> ${esc(kopf)}:\n${texte}`);
-    if (ok === false) { fehlerAdd(`${o.name}: Telegram-Meldung nicht zugestellt (${plan.neu.map((b) => b.art).join(', ')})`); return false; }   // ohne Tag: der nächste Lauf meldet erneut
+    befundText(`${befunde.some((b) => b.hart) ? '🔴' : '🟡'} LuxeStyle POD: Bestellung <b>${esc(o.name)}</b> ${esc(kopf)}:\n${texte}`);
   }
   if (plan.hinzu.length && !(await tagsSetzen(tok, o, plan.hinzu))) { fehlerAdd(`${o.name}: Tags ${plan.hinzu.join(', ')} nicht gesetzt (Befund: ${befunde.map((b) => b.art).join(', ')})`); return false; }
   return true;
@@ -378,7 +373,7 @@ const hatDruckdatei = (li) => (li.customAttributes || []).some((a) => /Druckdate
 
 (async function main() {
   const tok = await resolveToken();
-  if (!tok) { console.error('❌ Keine funktionierende Shopify-Auth.'); await tg('🔴 LuxeStyle POD-Sync: keine funktionierende Shopify-Anmeldung, der Bestellweg läuft nicht.'); process.exit(1); return; }
+  if (!tok) { console.error('❌ Keine funktionierende Shopify-Auth.'); befundText('🔴 LuxeStyle POD-Sync: keine funktionierende Shopify-Anmeldung, der Bestellweg läuft nicht.'); process.exit(1); return; }
   // Bezahlt, unversendet, noch nicht synchronisiert, nicht in der Prüfung. ALLE Seiten lesen, bis MAX POD-Bestellungen da sind (Nicht-POD-Bestellungen verdrängen sie nicht mehr).
   const q = 'status:open financial_status:paid fulfillment_status:unfulfilled -tag:printful-synced -tag:printful-review';
   const kandidaten = []; let cursor = null, seiten = 0, mehr = false;
@@ -407,7 +402,7 @@ const hatDruckdatei = (li) => (li.customAttributes || []).some((a) => /Druckdate
   }
   const summary = `Printful-Sync fertig: ${zaehler.bestaetigt} bestätigt, ${zaehler.entwuerfe} Entwurf/Review, ${zaehler.ohneAuftrag} ohne Auftrag (harter Befund), ${zaehler.vorhanden} schon vorhanden, ${zaehler.spaeter} später wieder, ${fehler.length} Fehler${DRY ? ` (DRY_RUN: ${zaehler.anstehend} Bestellung(en) würden angelegt)` : ''}.`;
   if (process.env.GITHUB_STEP_SUMMARY) { try { appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Printful-Sync\n\n${summary}\n\n${zeilen.length ? zeilen.map((z) => '- ' + z).join('\n') + '\n' : ''}${fehler.length ? '\n**Fehler:**\n' + fehler.map((f) => '- ' + fehlerLog(f)).join('\n') + '\n' : ''}`); } catch { /* Zusammenfassung ist Zugabe */ } }
-  if (fehler.length) { fehler.forEach((f) => console.error('✗', fehlerLog(f))); await tg(`🔴 LuxeStyle POD-Sync Fehler:\n${fehler.slice(0, 8).map((f) => esc(fehlerTg(f))).join('\n')}`); process.exitCode = 1; }
-  if ((zaehler.bestaetigt || zaehler.entwuerfe) && !DRY) await tg(`✅ LuxeStyle POD: ${esc(summary)}`);
+  if (fehler.length) { fehler.forEach((f) => console.error('✗', fehlerLog(f))); befundText(`🔴 LuxeStyle POD-Sync Fehler:\n${fehler.slice(0, 8).map((f) => esc(fehlerTg(f))).join('\n')}`); process.exitCode = 1; }
+  if ((zaehler.bestaetigt || zaehler.entwuerfe) && !DRY) befundText(`✅ LuxeStyle POD: ${esc(summary)}`);
   console.log(summary);
-})().catch(async (e) => { console.error('Fataler Fehler:', e); await tg(`🔴 LuxeStyle POD-Sync: fataler Fehler ${esc(e && e.message)}`); process.exit(1); });
+})().catch(async (e) => { console.error('Fataler Fehler:', e); befundText(`🔴 LuxeStyle POD-Sync: fataler Fehler ${esc(e && e.message)}`); process.exit(1); });

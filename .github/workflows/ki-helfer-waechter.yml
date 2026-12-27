@@ -3,7 +3,7 @@ name: KI-Helfer Wächter
 # Täglich: Angebotsseite, Cache-Version, Bezahllinks, Demo- und Zugangsfunktion live prüfen.
 # Kein eigener Zeitplan (Regel des Repos: Crons nur einzeln und höchstens 1x täglich; ein eigener Cron
 # alle 3 Stunden hat am 03./04.12.2026 nie gefeuert): hängt als Aufruf am Tages-Update (tages-update.yml).
-# Nur lesend. Telegram nur bei Fehler (erster Fehler, dann jeder 8. Lauf) und bei Erholung.
+# Nur lesend. Fehler und Erholung stehen im Laufprotokoll.
 # Aus dem Tages-Update kommt echt=true: zusätzlich eine echte Demo-Anfrage (ein KI-Aufruf).
 on:
   workflow_call:
@@ -58,8 +58,6 @@ jobs:
           restore-keys: ki-helfer-waechter-
       - name: Prüfen
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ECHT: ${{ inputs.echt && '1' || '0' }}
         run: |
           if [ "$(date -u +%H)" = "06" ]; then export ECHT=1; fi

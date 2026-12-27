@@ -1,0 +1,26 @@
+6|bl|Lange Bluse mit Puffärmeln|Weit geschnittene Bluse mit Knopfleiste und Puffärmeln. Sie reicht über die Hüfte und geht auch als kurzes Kleid.
+7|ca|Kurzer Strick-Cardigan mit V-Ausschnitt|Kurz geschnittener Cardigan mit langen Ärmeln. Geliefert wird das Oberteil, ohne Hose.
+10|Hja:hemdjacke|Hemdjacke mit zwei Brusttaschen|Langärmliges Hemd mit Kragen und Brusttaschen, das du auch offen als leichte Jacke trägst.
+53|ju:playsuit|Kurzer Jumpsuit mit Knoten und Cut-out|Sommerlicher Einteiler mit V-Ausschnitt, Knoten vorne und Shorts.|v2
+60|Hwe|Wärmende Weste zum Unterziehen|Leichte, eng anliegende Weste, die unter Hemd und Pullover warm hält.
+64|bl|Lange Bluse mit grosser Blüte|Bluse mit Kragen und halblangen Ärmeln: vorne kürzer, hinten länger.
+86|kl:strick|Ärmelloses Strickkleid mit V-Ausschnitt|Feines, ärmelloses Strickkleid, das du solo oder über einer Bluse trägst.
+117|ba|Badekleid mit Raffung und breiten Trägern|Figurbetontes Badekleid mit seitlicher Raffung für Strand und Badi.
+130|to:crop|Kurzes Oberteil mit Kunstfell-Besatz|Tailliertes, kurzes Oberteil mit V-Ausschnitt und Kunstfell an Kragen und Ärmeln.
+181|he|Lange Hemdbluse mit Taschen|Lange Hemdbluse mit Knopfleiste: vorne kürzer, hinten länger. Sie geht auch als kurzes Kleid.
+187|ja|Lange Spitzenjacke mit Dreiviertelärmeln|Leichte, lange Jacke aus Spitze zum Überziehen über Kleid oder Top.
+193|kl:mini,gemustert|Kurzes Kleid im Kimono-Stil mit V-Ausschnitt|Leichtes, kurzes Kleid mit tiefem Ausschnitt und weiten Ärmeln.|v2
+218|to:cami|Trägertop im USA-Look mit Sternen und Streifen|Kurzes Top mit verstellbaren Trägern. Geliefert wird das Top, ohne Shorts.|v4
+226|kl:mini,langarm|Lockeres Kleid mit V-Ausschnitt und Rüschensaum|Kurzes, weites Kleid mit langen Ärmeln, Spitze und Volant.
+229|he|Lange Hemdbluse mit Bindegürtel|Lang geschnittene Hemdbluse mit Knopfleiste, die auch als Kleid geht.|m=Länge zwischen 80 und 100 cm
+243|kl:mini,freizeit|Lockeres Kleid mit V-Ausschnitt und Ethno-Print|Kurzes Kleid mit Dreiviertelärmeln und Taschen.
+256|ja:winter|Kurze Plüschjacke, weit geschnitten|Kuschelige, kurze Jacke aus Plüsch mit weiten Ärmeln.
+269|kl:maxi,langarm|Lange Abaya mit weiten Ärmeln|Bodenlanges, weites Kleid mit langen Ärmeln. Geliefert wird das Kleid.
+288|bl|Lange Bluse in A-Linie mit halblangen Ärmeln|Weite Bluse mit Kragen und V-Ausschnitt, die auch als kurzes Kleid geht.|v2
+328|Hpo:kurzarm|Poloshirt mit Struktur für Herren, Kurzarm|Weiches Poloshirt mit Knopfleiste. Geliefert wird das Shirt, ohne Shorts.
+346|kl:maxi,langarm|Langes Mantelkleid mit Knopfleiste und Gürtel|Tailliertes, langes Kleid im Mantel-Stil mit weitem Rock.
+350|kl:strand|Boho-Tuch mit Fransen: Kleid und Überwurf|Grosses Tuch mit Paisley-Muster und Fransen, das du als trägerloses Kleid oder als Cape trägst.|v4
+378|kl:mini,figurbetont|Kurzes zweifarbiges Kleid mit Reverskragen|Ärmelloses, figurbetontes Kleid mit hellem Oberteil und farbigem Rockteil.|v1
+366|kl:maxi,blumen|Langes Blumenkleid und schwarzer Cardigan, einzeln|Schmales, langes Kleid mit V-Ausschnitt, ärmellos oder mit kurzen Ärmeln. Den passenden schwarzen Cardigan wählst du separat.|w=Farbe:Schwarz Cardigan, Übergrösse=Nur Cardigan Schwarz (grosse Grössen);;Schwarz Cardigan=Nur Cardigan Schwarz;;Ärmelloser Blumenrock, Übergrösse=Kleid ärmellos (grosse Grössen);;Sleeveless Floral Skirt=Kleid ärmellos;;Kurzarm Blumenrock, Übergrösse=Kleid Kurzarm (grosse Grössen);;Kurzarm Blumenrock=Kleid Kurzarm|on=Farbe:Teil
+98|Hsw|Pullover mit Patchwork-Print in Strick-Optik|Bequemer Pullover mit Rundhals. Das Patchwork-Muster ist aufgedruckt.
+240|sw|Halloween-Sweatshirt mit Katze und Mond|Buntes Sweatshirt mit schwarzer Katze, Mond und Kürbis als Print.

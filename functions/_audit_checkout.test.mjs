@@ -24,7 +24,7 @@ function pruefe(wert, name) {
   else { fehler++; console.error('FEHLER: ' + name); }
 }
 
-async function lauf(katalog, { zentral = '', ohneConfig = false, status = 200, netzfehler = false, jsonfehler = false,
+async function lauf(katalog, { zentral = '', ohneConfig = false, status = 200, netzfehler = false, jsonfehler = false, antwort,
                                config = {}, angebot = produkt, sichtbar = boxPreis } = {}) {
   const b = { target: '', rel: '', textContent: initialText, _href: new URL(initialHref, base).href,
     setAttribute(name, value) { this[name] = String(value); },
@@ -39,13 +39,20 @@ async function lauf(katalog, { zentral = '', ohneConfig = false, status = 200, n
   });
   const hint = { textContent: initialNote }, calls = [];
   const window = ohneConfig ? {} : { ABAN_CHECKOUT: { ...config, AUDIT_BUY_URL: zentral } };
-  vm.runInNewContext(source, { window, URL,
-    document: { querySelector: sel => sel === '.buybox .price' && sichtbar ? {firstChild:{nodeValue:sichtbar}} : null,
-      getElementById: id => id === 'buybtn' ? b : id === 'bestellhinweis' ? hint :
-      id === 'workbook-produkt' && angebot ? {textContent:angebot} : null },
+  const zeit = new Map(), hilfe = { hidden: true }, bestellung = { hidden: false }, meldung = {};
+  const knopf = { setAttribute: b.setAttribute, addEventListener(name, fn) { this[name] = fn; } };
+  hilfe.contains = el => el === knopf;
+  const elemente = { buybtn:b, bestellhinweis:hint, kaufhilfe:hilfe, bestellung, erneut:knopf, pruefstatus:meldung,
+    'workbook-produkt': angebot ? {textContent:angebot} : null };
+  const document = { getElementById: id => elemente[id],
+    querySelector: sel => sel === '.buybox .price' && sichtbar ? {firstChild:{nodeValue:sichtbar}} : null };
+  b.focus = () => { document.activeElement = b; };
+  vm.runInNewContext(source, { window, URL, document, AbortController,
+    setTimeout(fn, ms) { zeit.set(fn, ms); return fn; }, clearTimeout(fn) { zeit.delete(fn); },
     fetch: async (url, options) => {
       calls.push({ url, options });
       if (url !== '/data/shop-products.json') throw new Error('Nur die lokale Demo-Katalogantwort ist erlaubt.');
+      if (antwort) return antwort(calls.length);
       if (netzfehler) throw new Error('Synthetischer Netzfehler');
       return { ok: status >= 200 && status < 300, status, json: async () => {
         if (jsonfehler) throw new Error('Synthetischer JSON-Fehler');
@@ -54,7 +61,7 @@ async function lauf(katalog, { zentral = '', ohneConfig = false, status = 200, n
     },
   });
   for (let i = 0; i < 4; i++) await weiter();
-  return { b, hint, calls };
+  return { b, hint, calls, zeit, hilfe, bestellung, meldung, knopf, document };
 }
 
 function anfrage(h, name) {
@@ -166,6 +173,7 @@ anfrage(await lauf([{...own, price:'CHF 29'}], {angebot:'{"offers":{"price":"29"
 for (const [buy, fremd] of [
   [own.buy, own.buy], [own.buy, ' HTTPS://DEMO.invalid:443/a/../audit-workbook '],
   ['https://buy.stripe.com/Demo1?utm_source=test', 'https://buy.stripe.com/Demo1#info'],
+  ['https://buy.stripe.com/Demo1', 'https://buy.stripe.com/Demo1/?utm_source=test'],
 ]) {
   const zeile = {...own, buy}, andere = {slug:'anderes', buy:fremd};
   for (const liste of [[zeile, andere], [andere, zeile]]) {
@@ -182,6 +190,50 @@ checkout(await lauf([own], {config:{MONITOR_ABO_URL:own.buy+'-abo'}}), own.buy, 
 for (const status of [401, 403, 404, 429, 500]) anfrage(await lauf([own], { status }), 'HTTP' + status);
 anfrage(await lauf([own], { netzfehler: true }), 'Netzfehler');
 anfrage(await lauf([own], { jsonfehler: true }), 'JSON-Fehler');
+
+pruefe(/<div id="kaufhilfe" hidden>[^]*?href="\/shop#kit-ki-sichtbarkeit-audit"[^]*?<button [^>]*id="erneut"[^>]*>[^]*?<\/div>/.test(html),
+  'Zunächst verborgene Hilfe mit passender Shopkarte und manueller Wiederholung');
+for (const optionen of [{netzfehler:true}, {jsonfehler:true}, {status:503}]) {
+  const h = await lauf([own], optionen);
+  pruefe(!h.hilfe.hidden && !h.bestellung.hidden && h.meldung.textContent && !h.zeit.size,
+    'Bei technischer Störung sind Shop, Anfrage und Wiederholung erreichbar');
+}
+for (const status of [401, 403, 404, 429]) {
+  const h = await lauf([own], {status});
+  pruefe(h.hilfe.hidden && !h.bestellung.hidden && !h.zeit.size, 'Keine Ausweichroute bei HTTP ' + status);
+}
+for (const katalog of [[], [own, own], [{...own, price:'€19'}], [own, {...own, slug:'fremd'}]]) {
+  const h = await lauf(katalog);
+  pruefe(h.hilfe.hidden && !h.bestellung.hidden && !h.zeit.size, 'Keine Ausweichroute bei unklarer Zuordnung');
+}
+for (const [name, neu] of [['Erholung', [own]], ['Preiswechsel', [{...own, price:'€19'}]],
+                           ['Doppelte Zuordnung', [own, own]], ['Drosselung', null]]) {
+  let spaet;
+  const h = await lauf([], { antwort: nr => nr === 1
+    ? {ok:true, json:() => new Promise(resolve => { spaet = resolve; })}
+    : neu ? {ok:true, json:async () => neu} : {ok:false, status:429} });
+  const [[timeout, ms] = []] = h.zeit;
+  pruefe(h.zeit.size === 1 && ms === 8000 && h.bestellung.hidden && h.hilfe.hidden,
+    name + ': begrenzte Wartezeit auch beim Lesen des Antworttexts');
+  pruefe(typeof h.knopf.click === 'function', name + ': Wiederholung ist bedienbar');
+  if (!timeout || !h.knopf.click) continue;
+  timeout();
+  await weiter();
+  anfrage(h, name + ': Zeit abgelaufen');
+  pruefe(h.calls[0].options.signal.aborted && !h.hilfe.hidden && !h.bestellung.hidden, name + ': Abbruch und Hilfe');
+  h.document.activeElement = h.knopf;
+  h.knopf.click();
+  h.knopf.click();
+  await weiter();
+  pruefe(h.calls.length === 2 && !h.calls[1].options.signal.aborted && h.calls[1].options.cache === 'no-cache',
+    name + ': Doppelklick startet genau einen neuen Abruf');
+  pruefe(!h.zeit.size && h.hilfe.hidden && !h.bestellung.hidden && h.document.activeElement === h.b,
+    name + ': Fokus folgt dem Ergebnis und Zeitlimit ist aufgehoben');
+  spaet([{...own, buy:'https://demo.invalid/veraltet'}]);
+  await weiter();
+  if (neu?.length === 1 && neu[0] === own) checkout(h, own.buy, name, own.price);
+  else pruefe(h.b.href === initialHref && h.hint.textContent === initialNote, name + ': alte Antwort ersetzt die Anfrage nicht');
+}
 
 console.log(`${ok} ok, ${fehler} Fehler`);
 process.exitCode = fehler ? 1 : 0;

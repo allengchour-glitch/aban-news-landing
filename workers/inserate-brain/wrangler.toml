@@ -16,6 +16,4 @@ id = "a7595b320f774fffa5aa75c4cde8719c"
 
 # Secrets per CLI setzen (NICHT hier eintragen):
 #   npx wrangler secret put ADMIN_TOKEN         # gleicher Wert wie beim Pages-Projekt -> zählt offene Freigaben
-#   npx wrangler secret put TELEGRAM_BOT_TOKEN  # Alarm aufs Handy
-#   npx wrangler secret put TELEGRAM_CHAT_ID
 #   npx wrangler secret put TRIGGER_KEY         # optional: schützt /?run=1

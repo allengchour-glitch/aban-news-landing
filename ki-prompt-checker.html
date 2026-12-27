@@ -79,12 +79,13 @@ footer a{color:var(--muted)}
 
   <div class="app">
     <label for="txt" style="font-weight:600;display:block;margin-bottom:8px">Dein Prompt:</label>
-    <textarea id="txt" placeholder="z. B. Schreib mir einen Text über unser neues Produkt."></textarea>
+    <textarea id="txt" maxlength="5000" placeholder="z. B. Schreib mir einen Text über unser neues Produkt."></textarea>
     <div class="row">
       <button class="btn" id="go" type="button">Prompt prüfen →</button>
       <button class="btn ghost" id="demo" type="button">Beispiel laden</button>
       <span class="muted" id="wc"></span>
     </div>
+    <p id="leer" role="alert" style="display:none;color:var(--bad);font-weight:600;margin-top:10px">Bitte füge zuerst oben einen Prompt ein — oder lade das Beispiel, um zu sehen, wie die Prüfung aussieht.</p>
 
     <div class="result" id="result" aria-live="polite">
       <div class="gauge">
@@ -97,6 +98,8 @@ footer a{color:var(--muted)}
       <p class="muted" id="summary"></p>
       <ul class="checks" id="checks"></ul>
       <div class="tmpl" id="tmpl"></div>
+      <button class="btn ghost" id="copyTmpl" type="button" style="display:none;margin-top:10px;min-height:44px">Gerüst kopieren</button>
+      <span class="muted" id="copyOk" aria-live="polite"></span>
     </div>
   </div>
 
@@ -192,18 +195,39 @@ footer a{color:var(--muted)}
       return '<li><span class="ic">'+(d.ok?"✅":"⬜")+'</span><span><b>'+esc(d.name)+'</b>'+(d.ok?'':' — '+esc(d.tip))+'</span></li>';
     }).join("");
     var missing=r.res.filter(function(d){return !d.ok;});
+    var cb=$("copyTmpl");
     if(missing.length){
       $("tmpl").style.display="block";
-      $("tmpl").textContent="Verbessertes Gerüst (fehlende Bausteine ergänzt — Platzhalter ausfüllen):\n\n"+
-        r.res.map(function(d){ return d.ph; }).join("\n");
+      $("tmpl").textContent="Verbessertes Gerüst (nur die fehlenden Bausteine — Platzhalter ausfüllen und an deinen Prompt anhängen):\n\n"+
+        missing.map(function(d){ return d.ph; }).join("\n");
+      if(cb) cb.style.display="inline-block";
     } else {
       $("tmpl").style.display="block";
       $("tmpl").textContent="Top — alle Bausteine drin. Letzter Schliff: prüf, ob jedes Detail wirklich konkret ist (echte Zahlen, echtes Beispiel).";
+      if(cb) cb.style.display="none";
     }
+    var co=$("copyOk"); if(co) co.textContent="";
   }
 
-  function run(){ render(analyze($("txt").value||"")); }
+  function run(){
+    var v=$("txt").value||"";
+    var leer=$("leer");
+    if(!v.trim()){ if(leer) leer.style.display="block"; $("result").classList.remove("show"); return; }
+    if(leer) leer.style.display="none";
+    render(analyze(v));
+  }
   $("go").addEventListener("click", run);
+  $("copyTmpl").addEventListener("click", function(){
+    var text=$("tmpl").textContent||"";
+    function ok(){ $("copyOk").textContent=" ✓ Kopiert — jetzt in deinen Prompt einfügen."; }
+    function fail(){ $("copyOk").textContent=" Kopieren ging nicht — bitte Text oben markieren und von Hand kopieren."; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok, fail); }
+    else{
+      var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy")?ok():fail(); }catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
   $("txt").addEventListener("input", function(){
     var n=(this.value.trim().match(/\S+/g)||[]).length; $("wc").textContent=n?n+" Wörter":"";
   });

@@ -40,6 +40,9 @@ jobs:
         run: |
           python3 tools/shop_jsonld.py --pruefen
           python3 -B -m unittest discover -s tools -p 'test_shop_fallback.py'
+          node tools/pruefe_notfall_kaufziel.mjs
+          python3 -B -m unittest discover -s tools/entwicklerbuero -p 'test_verbund.py' -k paketanfrage
+          python3 -B -m unittest discover -s tools -p 'test_shop_buch.py'
 
       - name: Monitor-Beispiel ohne Anbieteraufrufe prüfen
         run: python3 -B -m unittest discover -s monitor -p 'test_generate_report.py'
@@ -61,6 +64,42 @@ jobs:
 
       - name: KI-Helfer-Stichprobe, Prüfregeln offline testen
         run: node automation/ki_helfer_stichprobe_test.mjs
+      - name: Traumhaus-Profile pruefen (Speicherstand je Profil)
+        run: node spiele-dev/tools/th-profil.test.mjs
+      - name: Tempel der Zwei, Kampagne pruefen (alle 25 Level loesbar, auch gespiegelt)
+        run: node spiele-dev/tempel-zwei/kampagne/kampagne.test.cjs
+      - name: Neon Jump, Kampagne pruefen (Regeln, alle 42 Level loesbar, Bausteine, Profile)
+        run: sh spiele-dev/neon-jump/alle.sh
+      - name: Prisma Rallye, Kampagne pruefen (Strecken, alle 36 Laeufe schaffbar, Profile, Toene)
+        run: sh spiele-dev/prisma-rallye/alle.sh
+      - name: Nexus-Wacht, Kampagne pruefen (Karten, alle 30 Einsaetze schaffbar, Speicherpunkte, Profile, Toene)
+        run: sh spiele-dev/nexus-wacht/alle.sh
+      - name: Tempel-Klassiker, Bildschärfe folgt der Bildrate
+        run: node spiele-dev/tempel-zwei/schaerfe.test.cjs
+      - name: Online-Spiele, Vermittlung und Umleitungsserver pruefen (Rechnung)
+        run: node --test spiele-dev/tools/arcade-net.test.mjs
+      - name: Gitarrenstudio, Begleitung pruefen (Rechnung und Verdrahtung)
+        run: node spiele-dev/tools/gitarre-begleitung.test.mjs
+      - name: Gitarrenstudio, Live-Lehrer pruefen (Timing und Einschaetzung)
+        run: node spiele-dev/tools/gitarre-livebegleiter.test.mjs
+      - name: Gitarrenstudio, Griffplan pruefen (verteiltes und gemischtes Ueben)
+        run: node spiele-dev/tools/gitarre-griffplan.test.mjs
+      - name: Gitarrenstudio, Plektrum und Zupfhand pruefen (Spitze trifft die Saite zum Ton)
+        run: node spiele-dev/tools/gitarre-plektrum.test.mjs
+      - name: Gitarrenstudio, Schlagmuster pruefen (Ab- und Aufschlag)
+        run: node spiele-dev/tools/gitarre-schlagmuster.test.mjs
+      - name: Gitarrenstudio, Daniel-Sprachpakete pruefen
+        run: node automation/gitarre_daniel_bauen_test.mjs
+      - name: Gitarrenstudio, ganze Stücke pruefen
+        run: node spiele-dev/tools/gitarre-stuecke.test.mjs
+      - name: Gitarrenstudio, UE5-Lehrer pruefen
+        run: node spiele-dev/tools/gitarre-ue5.test.mjs
+      - name: Gitarrenstudio, Frag Daniel pruefen
+        run: node functions/_gitarre_frage.test.mjs
+      - name: Spieleseite, Online-Liste und Einladungen pruefen
+        run: node functions/_arcade_online.test.mjs
+      - name: Gitarrenstudio, Lehrertipps pruefen
+        run: node automation/gitarre_tipps_aufnahme_test.mjs
 
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py

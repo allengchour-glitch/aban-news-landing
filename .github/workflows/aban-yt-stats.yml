@@ -3,7 +3,7 @@ name: ABAN Files — YouTube-Aufrufe auswerten
 # Zieht täglich die echten viewCounts aller hochgeladenen ABAN-Files-Folgen und schreibt
 # einen sortierten Report (reports/aban-yt-stats-<datum>.md + -latest.md). So sieht man
 # datenbasiert, welches FORMAT zieht (Gewinner-Analyse) — inkl. Trend über die Tage.
-# Manuell startbar + täglich. Braucht Secret YT_API_KEY (sonst no-op). Optional Telegram.
+# Manuell startbar + täglich. Braucht Secret YT_API_KEY (sonst no-op).
 
 on:
   workflow_dispatch:
@@ -29,8 +29,6 @@ jobs:
       - name: Aufrufe ziehen + Report schreiben
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node automation/aban_yt_stats.mjs
       - name: Report committen
         run: |

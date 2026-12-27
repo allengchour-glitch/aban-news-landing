@@ -1,0 +1,2 @@
+import {g} from './g.mjs';
+for(const h of ['einteiliger-allover-badeanzug-selbst-gestalten','laptop-sleeve-selbst-gestalten']){const q=await g(`mutation($u:UrlRedirectInput!){urlRedirectCreate(urlRedirect:$u){urlRedirect{id} userErrors{message}}}`,{u:{path:'/products/'+h,target:'/collections/selbst-gestalten'}});console.log(h,q.urlRedirectCreate.urlRedirect?.id?.split('/').pop()??JSON.stringify(q.urlRedirectCreate.userErrors))}

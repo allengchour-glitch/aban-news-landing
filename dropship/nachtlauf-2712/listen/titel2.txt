@@ -1,0 +1,108 @@
+253|kl:midi,figurbetont,blumen|Ärmelloses Midikleid mit Blüten und Volantsaum|Figurbetontes Kleid ohne Ärmel mit grossen Blüten und ausgestelltem Volant am Saum.
+254|kl:maxi,abend|Langes schulterfreies Kleid mit Flechtausschnitt|Langes, luftiges Kleid mit geflochtenem Ausschnitt, freien Schultern und offenem Rücken.|v2
+256|pu|Flauschiger Plüschpullover, weit geschnitten|Kuscheliger, weiter Pullover aus Plüsch mit weiten Ärmeln.
+257|ho|Kapuzenpullover mit Katzen-Motiv|Kuscheliger Hoodie mit Kapuze und einer kleinen Katze, die über die Naht schaut.
+258|kl:maxi|Langes Chiffonkleid mit V-Ausschnitt, ärmellos|Weit schwingendes, langes Kleid mit tiefem V-Ausschnitt, ohne Ärmel.
+259|se:rock|Zweiteiler: Neckholder-Top und langer Rock|Leichtes Set aus Neckholder-Top und passendem langem Rock.|v3
+260|he|Weite Hemdbluse mit Kragen zum Binden|Locker fallende Hemdbluse mit weiten Ärmeln, die du vorne binden kannst.|v4
+262|to|Tunika mit Knopfleiste und langen Ärmeln|Locker fallende Tunika mit Rundhals, kurzer Knopfleiste und Taschen.
+263|kl:midi|Midikleid in Zweiteiler-Optik, grosse Grössen|Kleid mit einfarbigem Oberteil, Zierknöpfen und gemustertem, weitem Rock.|v2
+265|kl:maxi,schulterfrei|Langes Bandeau-Kleid mit Spitze, vorne kurz|Romantisches Kleid mit Spitze und Rüschen: vorne kurz, hinten lang.|v3
+266|sw|Sweatshirt mit Skelett- oder Winter-Print|Langärmliges Sweatshirt mit fotorealistischem Print. Skelett, Mumie, Weihnachtsmann und mehr: Du wählst dein Motiv.|v3
+267|kl:midi,freizeit|Knielanges Kleid mit V-Ausschnitt und Taschen|Schwingendes Kleid mit V-Ausschnitt in Wickeloptik, kurzen Ärmeln und Seitentaschen.
+269|kl:maxi,langarm|Lange Abaya mit Kopftuch|Bodenlanges, weites Kleid mit langen Ärmeln und passendem Kopftuch.
+270|kl:strand,mini|Neckholder-Strandkleid mit Volants, Weiss|Kurzes Strandkleid mit Neckholder, Cut-out und Volants.|v4
+271|kl:midi,blumen,traeger|Midi-Trägerkleid mit Blumenprint|Luftiges Kleid mit schmalen Trägern, betonter Taille und Blumen.
+272|se:hose|Zweiteiler: Shirt und gestreifte weite Hose|Set aus lockerem Shirt mit V-Ausschnitt und gestreifter Hose mit weitem Bein.
+274|kl:maxi,figurbetont,traeger|Langes figurbetontes Trägerkleid|Schlichtes, langes Kleid mit feinen Trägern, das eng am Körper liegt.
+275|Hhe:kurzarm,hawaii-strand|Kurzarmhemd mit buntem Patchwork-Print|Lockeres Kurzarmhemd mit Kragen und buntem Muster aus Farbflächen.|v4
+276|kl:maxi|Langes rückenfreies Kleid|Schmales, langes Kleid mit offenem, geschnürtem Rücken.
+277|le|Yoga-Leggings mit hohem Bund und Print|Lange, dehnbare Leggings mit hohem Bund und Print.|v1
+278|kl:mini,traeger|Kurzes Trägerkleid mit kleinem Blumenmuster|Kurzes Kleid mit schmalen Trägern und feinem Muster.|v5
+279|sw|Sweatshirt mit Frosch-Print im Used-Look|Weites Sweatshirt mit verwaschener Optik und einem Frosch als Krieger.
+280|kl:maxi,traeger|Langes Trägerkleid mit Kontrastkante|Schmales, langes Kleid mit feinen Trägern und dunkler Kante an Ausschnitt und Saum.
+281|kl:maxi|Langes ärmelloses Kleid, weit geschnitten|Schlichtes, langes Kleid ohne Ärmel mit viel Bewegungsfreiheit.
+282|kl:midi,langarm|Midikleid mit grosser Knopfleiste|Langes Blusenkleid mit Puffärmeln und auffälligen Knöpfen.
+284|kl:abend,maxi|Langes Abendkleid aus Tüll mit Stickerei|Festliches, langes Kleid mit transparentem Ausschnitt und Stickerei.
+285|?he|Kariertes Langarmhemd im Patchwork-Look|Hemd mit Kragen und Knopfleiste aus verschiedenen Karo-Flächen.
+287|Hpo:langarm|Langarm-Poloshirt für Herren|Schmales Poloshirt mit Kragen, kurzer Knopfleiste und langen Ärmeln.
+288|kl:mini,freizeit|Weites Hemdblusenkleid mit V-Ausschnitt|Kurzes, weites Kleid mit Hemdkragen und halblangen Ärmeln.|v2
+291|ro:mini|Minirock mit Rüschen-Stufen|Kurzer Rock mit hohem Bund und mehreren Lagen Rüschen.
+292|Hts:henley,langarm|Henley-Shirt mit Knopfleiste, Langarm|Lockeres Langarmshirt mit kurzer Knopfleiste im Vintage-Look.
+294|x|Maid-Kostüm im Anime-Stil mit Haarschleife|Süsses Kostüm mit Rüschen, Schürze und Schleife für Fasnacht, Cosplay und Mottoparty. Perücke und Zubehör auf den Bildern sind nicht dabei.
+295|Hhe:kurzarm|Kurzarmhemd mit Brusttasche|Schlichtes Hemd mit Kragen, Knopfleiste und Brusttasche.
+296|bl|Lange Bluse, vorne offen, grosse Grössen|Auffällige Bluse mit Blumenprint und knöchellangem, vorne offenem Schoss. Du trägst sie über Hose oder Shorts.|v5
+297|bl|Kurze Bluse mit besticktem Kragen|Kurz geschnittene, ärmellose Bluse mit Knopfleiste und Stickerei.
+298|Hpo:kurzarm|Strick-Poloshirt für Herren, Kurzarm|Weiches Poloshirt aus feinem Strick mit Kragen und V-Ausschnitt.
+299|bl|Bluse mit Schösschen und Knebelknöpfen|Taillierte Langarmbluse mit asiatisch inspirierten Verschlüssen und Schösschen.
+300|ts:langarm,print|Langarmshirt mit Skelett-Print|Eng geschnittenes Shirt mit Knochen als Print, ein schnelles Kostüm für Halloween und Fasnacht.
+301|Hhe:kurzarm,freizeit|Gestreiftes Kurzarmhemd|Lockeres Kurzarmhemd mit Kragen, Brusttasche und Längsstreifen.
+302|kl:schulterfrei,spitze|Schulterfreies Kleid mit Spitze, vorne kurz|Asymmetrisches Kleid mit weiten Ärmeln und Spitze: vorne kurz, hinten länger.
+303|bl:satin|Satinbluse mit langen Ärmeln|Glänzende Bluse mit Kragen und Knopfleiste für Büro und Abend.|v4
+304|je:flare,highwaist|Weite Jeans mit hoher Taille|Jeans mit hohem Bund und langem, weitem Bein.
+305|Hpo:langarm|Strick-Poloshirt für Herren, Langarm|Weiches Poloshirt aus Rippstrick mit Kragen und V-Ausschnitt.|v6
+306|kl:strand|Strandkleid in Häkel-Optik, Langarm|Luftiges Überziehkleid mit Lochmuster und langen Ärmeln.
+309|Hja|Herrenjacke im Biker-Look mit Kragen|Kurze Jacke mit Kragen, Reissverschluss und Brusttaschen.|w=Farbe:Pumpkin Orange=Kürbisorange
+310|kl:maxi,langarm|Langes Hemdblusenkleid mit V-Ausschnitt|Langes Kleid mit durchgehender Knopfleiste und weiten Ärmeln.
+311|se:rock|Zweiteiler: Bluse und langer Rock mit Print|Set aus dunkler Bluse und weitem Rock mit grossem Muster.
+312|kl:maxi,gemustert,langarm|Langes Kleid mit buntem Print und Schlitz|Farbenfrohes, langes Kleid mit Knopfleiste, Gürtel und Beinschlitz.
+314|kl:midi,traeger|Weisses Midikleid mit Trägern|Schlichtes Kleid mit Herz-Ausschnitt, schmalen Trägern und weitem Rock.
+315|ro:plissee,maxi|Langer Plisseerock im Farbverlauf|Fliessender, langer Rock mit feinen Falten und elastischem Bund.
+316|kl:mini|Kurzes schwarzes Kleid mit Zierknöpfen|Gerade geschnittenes, ärmelloses Kleid mit Knöpfen im Marine-Stil.|v2
+318|Hhe:langarm,freizeit|Herrenhemd mit Paradiesblumen-Print|Langarmhemd mit Blüten auf dunklem Grund.
+319|kl:midi,business|Blazerkleid mit Faltenrock|Kleid mit Reverskragen, kurzen Ärmeln und ausgestelltem Rock fürs Büro.
+320|bo|Langarm-Body mit eckigem Ausschnitt|Enger, dehnbarer Body mit langen Ärmeln, der unter Jeans und Rock nicht verrutscht.
+324|he|Hemdbluse im Western-Stil mit Fransen|Taillierte Hemdbluse mit Knopfleiste und Fransen an der Brust.
+325|bl:rueschen|Bluse mit Herzen und Rüschen|Leichte Bluse mit weiten Ärmeln, Rüschen und kleinen Herzen.
+326|kl:samt,mini,langarm|Kurzes Samtkleid mit Kragen und Reissverschluss|Langärmliges Kleid aus samtigem Stoff mit Reissverschluss vorne.
+328|Hse|Sommer-Set für Herren: Poloshirt und Shorts|Zweiteiler aus Poloshirt und passenden kurzen Hosen.
+329|Hpo:kurzarm|Strick-Poloshirt mit kurzer Knopfleiste|Feines Poloshirt aus Strick mit abgesetzten Bündchen.
+330|kl:maxi,boho,traeger|Langes Trägerkleid mit Volants im Western-Stil|Weit schwingendes, langes Kleid mit Trägern und vielen Volants.
+333|?ho|Kapuzenpullover mit Pilz-Print|Auffälliger Hoodie mit bunten Pilzen und Farbflächen.
+335|Hts:langarm|Langarmshirt mit Stehkragen für Herren|Schlichtes Langarmshirt mit kleinem Stehkragen, allein oder unter dem Pullover.|v3
+336|bl|Samtbluse mit Stehkragen|Langärmlige Bluse aus samtigem Stoff mit gerafftem Kragen.
+338|to|Langer Kimono mit Print, vorne offen|Leichter, langer Überwurf für Strand, Festival und Sommerabend.|v4
+339|kl:jeans,mini|Ärmelloses Jeanskleid mit Volantsaum|Kurzes Kleid in Jeans-Optik mit V-Ausschnitt, Knopfleiste und Volant.
+341|Hhe:kariert,langarm|Kariertes Langarmhemd|Klassisches Karohemd mit Kragen und Knopfleiste.
+343|Hts:langarm|Langarmshirt mit Herz-Stickerei|Weites Langarmshirt mit kleinem Herz auf der Brust.
+344|kl:maxi,figurbetont,langarm|Langes figurbetontes Kleid, Langarm|Schmales, langes Kleid mit eckigem Ausschnitt und Rüschen an der Naht.
+345|Hhe:kurzarm,business|Kurzarmhemd mit Stretch für Herren|Klassisches Kurzarmhemd mit Kragen. Der Stoff gibt bei jeder Bewegung nach.
+346|kl:maxi,langarm|Langes Kleid mit Kragen und weitem Rock|Langärmliges Kleid mit Knopfleiste, betonter Taille und weitem Rock.
+347|Hho:zip|Kapuzenjacke mit Reissverschluss|Weite Sweatjacke mit Kapuze und aufgesticktem Muster.
+348|he|Oversize-Hemdbluse mit langen Ärmeln|Weite Hemdbluse, die du offen als leichte Jacke oder geschlossen trägst.
+350|to|Boho-Überwurf mit Fransen und Paisley-Muster|Grosszügiger Poncho mit Fransen, der über Kleid, Top und Jeans passt.|v2
+351|Hhe:langarm|Zweifarbiges Langarmhemd für Herren|Leichtes Hemd mit abgesetzter Schulterpartie und Knopfleiste.
+352|se:rock|Zweiteiler: Wickelbluse und langer Rock|Set aus kurzer Wickelbluse und langem Rock mit Volant.|v1
+353|bl|Bluse mit V-Ausschnitt und Ballonärmeln|Leichte Bluse mit Kragen und bauschigen, halblangen Ärmeln.
+354|sc|Pailletten-Cape im Stil der 20er-Jahre|Durchsichtiges Cape mit Pailletten und Perlen für Hochzeit, Ball und Mottoparty.|v1
+355|kl:langarm,midi|Weites Hemdblusenkleid mit langen Ärmeln|Lockeres Kleid mit Hemdkragen, das du auch offen als Mantel tragen kannst.|v3
+357|kl:maxi|Langes Kleid mit Cape-Überwurf|Fliessendes Kleid, dazu ein passendes Cape. Du wählst nur das Kleid oder beides zusammen.|v1|w=Farbe:Aprikose Kleid=Nur Kleid;;Aprikose, Zweiteiliges Set=Kleid und Cape|on=Farbe:Teile
+359|ho:zip|Weiter Kapuzenpullover mit halbem Reissverschluss|Übergrosses Oberteil mit Kapuze, Kordelzug und kurzen, weiten Ärmeln.
+360|kl:maxi|Langes weites Kleid mit Rundhals|Lässiges, langes Kleid mit überschnittenen Ärmeln.
+361|kl:mini,gemustert|Kurzes Kleid mit Leopardenmuster|Leichtes, kurzes Kleid mit freier Schulter und Volantsaum.
+362|Hhe:kurzarm|Kurzarmhemd aus Strick mit Lochmuster|Luftiges Strickhemd mit Kontraststreifen an Kragen und Saum.
+363|Hhe|Häkel-Hemd mit Blumen-Quadraten|Hemd im Retro-Look mit gehäkelten Quadraten und Knopfleiste.
+364|ju|Jumpsuit mit weitem Bein und Trägern|Luftiger Einteiler mit schmalen Trägern und sehr weitem Bein.
+365|se|Kurze Strickjacke und langes Kleid, einzeln oder als Set|Feine Strickjacke mit Knöpfen und passendes langes Kleid. Du wählst Jacke, Kleid oder beides.|v2|w=Farbe:Suit=Set aus Jacke und Kleid,Top=Nur Jacke,Kleid=Nur Kleid|on=Farbe:Teile
+366|kl:maxi,blumen|Langes ärmelloses Kleid mit Blumenmuster|Schmales, langes Kleid mit V-Ausschnitt und Blüten.
+367|Hhe:langarm|Transparentes Herrenhemd mit Blumen|Durchscheinendes Langarmhemd mit dunklen Blüten.
+368|to:strick|Häkel-Oberteil mit Lochmuster|Luftiges Oberteil in Häkel-Optik, schön über einem Top.
+374|kl:maxi|Langes gestreiftes Kleid mit V-Ausschnitt|Weites, langes Kleid im Kaftan-Schnitt mit Streifen.
+375|kl:midi|Lockeres Kleid mit Netz-Saum|Ärmelloses, leichtes Kleid mit transparentem Saum.
+376|bl|Hemdbluse mit Vogel-Print|Leichte Bluse mit Kragen, Knopfleiste und kleinen Vögeln.
+377|?ho|Kurzer Kapuzenpullover mit Rückenprint|Weiter, kurz geschnittener Hoodie mit kleinem Schriftzug.
+378|ro:mini|Kurzer Rock mit hoher Taille und Raffung|Eng geschnittener Minirock mit hohem Bund.|v5
+379|ro:maxi|Langer Stufenrock mit Spitze|Weit schwingender, langer Rock mit mehreren Stufen.|v5
+381|Hpo:kurzarm|Poloshirt mit farbigem Kragen für Herren|Leichtes Poloshirt mit Kragen und Bündchen in Kontrastfarbe.|v3
+382|bl:rueschen|Bluse in Jeans-Optik mit Rüschen|Lockere Bluse mit Rüschen am Ausschnitt und weiten Ärmeln.
+384|Hhe:langarm|Langarmhemd mit Streifen-Patchwork|Hemd aus gestreiften und einfarbigen Flächen mit Knopfleiste.|v8
+386|kl:maxi,wickel|Langes Wickelkleid mit Linien-Print|Langes Kleid mit V-Ausschnitt, betonter Taille und Dreiviertelärmeln.
+387|bl|Kurze Bluse mit Puffärmeln|Kurze, dunkle Bluse mit Stehkragen und weiten Ärmeln.
+388|kl:maxi,blumen,traeger|Langes Chiffonkleid mit Trägern und Blumen|Leichtes, langes Sommerkleid mit Volantsaum.
+389|kl:midi,aline|Midikleid mit V-Ausschnitt und weitem Rock|Leuchtendes Kleid mit kurzen Ärmeln, Knopfleiste und schwingendem Rock.|v4
+390|kl:samt,langarm|Samtkleid mit hellem Kragen|Elegantes Kleid aus samtigem Stoff mit Reverskragen und seitlicher Knopfleiste.
+392|kl:maxi,langarm,figurbetont|Langes Kleid mit drapiertem Kragen|Schmales, langes Kleid mit breitem, asymmetrischem Kragen.
+393|?ts:print|T-Shirt mit «Yahweh»-Print|Weites T-Shirt mit grossem Schriftzug auf der Brust.
+394|bl|Kurzarm-Bluse mit Polokragen|Leichte Bluse mit V-Ausschnitt und Kragen, zur Jeans oder ins Büro.
+395|Hhe:jeans-cord,langarm|Cordhemd mit Brusttasche|Robustes Langarmhemd aus Cord mit Kragen und Knopfleiste.|v4
+399|kl:strick,mini,langarm|Kurzes Strickkleid mit Volantärmeln|Geripptes Kleid mit Volants an Ärmeln und Saum.

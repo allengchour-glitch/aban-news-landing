@@ -1,0 +1,178 @@
+/* Akkordtrainer · dicke E-Saite links, erster Bund oben */
+#griffAuf{margin-top:10px;width:100%;background:#17322d;border:1px solid #396256;color:#c3f9e9}
+#griffAuf span{margin-left:auto;color:var(--tap);font-variant-numeric:tabular-nums}
+.teaching #griffAuf{display:none}
+#griffStudio{--treffer:var(--tap);width:min(94vw,450px);padding:clamp(12px,4vw,20px);background:linear-gradient(160deg,#1f322e,#15221e 36%,#111a17);box-shadow:0 20px 80px #0009;line-height:1.35}
+#griffStudio[data-treffer=ja]{--treffer:var(--green)}
+#griffStudio[data-treffer=probe]{--treffer:var(--gold)}
+#griffStudio[data-treffer=offen]{--treffer:#c3cfc9}
+.griffReihe{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.griffKopf{font-size:11px;letter-spacing:.16em;color:var(--tap);font-weight:800}
+#griffTitel{font-size:23px;margin:1px 0 0;line-height:1.2}
+.griffWerte{margin-top:14px}
+.griffWerte>*{flex:1;min-width:0;color:#bfcdc7;font-size:12px;font-weight:650}
+#griffZiel,#griffIst{display:block;box-sizing:border-box;width:100%;height:43px;line-height:41px;background:#0c1513;border:1px solid #39524a;border-radius:10px;font-size:19px;font-weight:760;color:var(--text);padding:0 10px;margin-top:4px}
+#griffIst{color:var(--treffer);border-color:#2b413a}
+#griffBild{display:grid;grid-template-columns:repeat(6,1fr);margin:11px 0 4px;background:#0e1815;border:1px solid var(--line);border-radius:13px;padding:5px 7px 9px}
+#griffBild button{--saite:2px;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;border-radius:7px;color:#e3eeea}
+#griffBild button:nth-child(n+4){--saite:1px}
+#griffBild button:disabled{opacity:.58}
+#griffBild button:enabled:is(:hover,:active){background:#274940}
+#griffBild button.pruefen{background:#f8ba6529;color:var(--gold);outline:1px solid var(--gold)}
+#griffBild span{line-height:16px;height:19px;color:#abd5c8;font-size:16px;font-weight:500;border-bottom:3px solid #d7ccb2}
+#griffBild i{position:relative;display:grid;place-items:center;height:clamp(25px,4dvh,34px);border-bottom:1px solid #82958d}
+#griffBild i:before{content:"";position:absolute;inset-block:0;width:var(--saite);background:#adc7ba}
+#griffBild em{position:relative;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--green);color:#102115;font-style:normal;font-weight:800;box-shadow:0 1px 3px #07120c}
+.griffReferenz button,.griffAktion button{flex:1 1 auto;gap:5px;min-width:0;padding:0 6px;background:#253630;color:#e6f5ee;border:1px solid #3a5048}
+#griffTipp[aria-pressed=true],#griffWeiter{color:#112b22;background:var(--tap)}
+.griffAntwort{margin:13px 0;padding-left:12px;border-left:3px solid var(--treffer);font-size:15px}
+#griffBefund{color:var(--treffer);font-size:16px}
+#griffRat{margin:3px 0 0}
+#griffStart{color:#0d2317;background:var(--green);font-size:16px}
+#griffStop{color:#ffc2a4;background:#392822;border-color:#694337}
+.griffAktion button{min-height:47px}
+.griffOptionen{font-size:13px;font-weight:650;color:#d2e6dc;flex-wrap:wrap}
+.griffOptionen label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer}
+#griffAuto{width:18px;height:18px;accent-color:var(--green);margin:0}
+#griffSerie{color:var(--green);font-variant-numeric:tabular-nums}
+.griffHinweis{font-size:12px;color:var(--grey);margin:5px 0 0}
+#griffStatus{color:#c6d8cf;margin-top:0}
+#liveLeiste{padding:3px 5px 3px 10px;gap:3px}
+#liveLeiste button{font:inherit;color:inherit;padding:3px;white-space:normal;text-align:left}
+#liveLeiste button:last-child{width:40px;flex:none;font-size:24px}
+#liveLeiste[data-an=nein] i{animation:none;background:var(--gold)}
+@media(max-width:365px){
+ .griffReihe{gap:5px}
+ .griffReferenz button,.griffAktion button{font-size:12px;padding:0 4px}
+ .griffAntwort{font-size:14px}
+ .griffOptionen{font-size:12px}
+}
+@media(max-height:720px){
+ .griffWerte,#griffBild,.griffAntwort{margin-block:8px}
+ #griffTitel{font-size:20px}
+}
+
+.griffLegende{margin-bottom:10px;font-size:clamp(11px,3.3vw,13px);color:#c3d5ca;text-align:center}
+#griffBild em[data-finger="1"]{background:#7cebd1}
+#griffBild em[data-finger="2"]{background:#9cdbf3}
+#griffBild em[data-finger="3"]{background:#f4a8bb}
+#griffBild button.pruefen em{background:var(--gold)}
+.griffLegende b{color:#7cebd1}
+.griffLegende b:nth-child(2){color:#9cdbf3}
+.griffLegende b:nth-child(3){color:#f4a8bb}
+#griffTitel:focus{outline:none}
+
+/* Der Griff, seine Saiten und das Mikrofon bleiben in einer Ansicht. */
+#griffStudio{width:min(954px,96vw);max-width:100%;max-height:96dvh;padding:0;background:#131c19;border:1px solid #384540;overflow:auto}
+#griffStudio .gKopf{position:sticky;top:0;z-index:8;background:#131c19;padding:15px 20px;border-bottom:1px solid #36413b}
+#griffTitel{font-size:clamp(18px,2.2vw,24px);letter-spacing:-.035em}
+#griffStudio .dismiss{position:static;flex:none;min-width:38px;min-height:38px}
+.gLayout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(304px,1fr);gap:20px;padding:20px}
+.gLinks,.gRechts{min-width:0}
+#griffStudio .gUmschalter{display:flex;gap:3px;padding:3px;background:#0a110fed;border-radius:12px}
+#griffStudio .gUmschalter button{background:none;color:#c7d2cc;border:0;min-height:32px;font-size:14px;padding:0 14px;border-radius:9px}
+#griffStudio .gUmschalter button[aria-pressed=true]{background:#354740;color:#fff}
+#griffStudio .gKopf .gUmschalter{margin-left:auto;margin-right:12px}
+#gKamera{position:relative;background:#0b1514;border-radius:16px;isolation:isolate;overflow:hidden}
+#gHand{height:clamp(260px,39dvh,390px);position:relative;overflow:hidden}
+#griffStudio #nah{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#griffStudio #gKamera .gUmschalter{position:absolute;top:10px;left:10px;z-index:4}
+#griffStudio #gKamera .gUmschalter button{padding:0 11px;font-size:13px}
+#griffStudio #gZoom{position:absolute;top:10px;right:10px;z-index:4;min-height:38px;padding:0;width:38px;border-radius:50%;background:#0a110feb;border:1px solid #63776e}
+#griffStudio #gZoom[aria-pressed=true]{background:var(--green);color:#0c2018}
+#gZoom svg{width:20px;height:20px}
+#gHand button[data-finger="1"]{--punkt:#7cebd1}
+#gHand button[data-finger="2"]{--punkt:#9cdbf3}
+#gHand button[data-finger="3"]{--punkt:#f4a8bb}
+#gHand button[data-finger="4"]{--punkt:#ffc778}
+#griffBild em[data-finger="4"]{background:#ffc778}
+#griffStudio .griffLegende b:nth-child(4){color:#ffc778}
+#gHand #griffOrte button b{height:26px;min-width:26px;font-size:15px}
+#gHand #griffOrte button.gewaehlt b{box-shadow:0 0 0 3px #fff,0 0 0 6px #17291ede}
+#gAkkorde{display:flex;gap:5px;margin-bottom:10px}
+#griffStudio #gAkkorde button{transition:none;flex:1;position:relative;min-width:0;min-height:40px;background:#202d28;border:1px solid #37443f;color:#d1dbd6;font-size:17px;padding:0;border-radius:10px}
+#griffStudio #gAkkorde button[aria-pressed=true]{background:var(--green);color:#152410;border-color:var(--green);font-weight:800}
+#griffStudio #gAkkorde button.gFertig{color:#83edd5;border-color:#54937f}
+#gWahl,#gPaar,.gDemo{display:flex;align-items:stretch;gap:7px}
+#gWahl,#gPaar{margin-bottom:10px}
+#gPaar{align-items:center}
+#gPaar select{flex:1}
+#griffStudio :is(#gWahl,#gPaar,.gDemo) :is(button,select),#griffLupe{min-height:42px;background:#1e2d28;border:1px solid #405049;border-radius:11px;font:inherit;font-size:14px;font-weight:700;color:#e3ece7;min-width:0;padding:0 10px}
+#griffStudio #gSequenz{flex:1}
+#griffStudio #gTempo{width:106px}
+#griffStudio #gSpielen{flex:1;background:#bdf682;color:#142019;border-color:transparent}
+#griffStudio #gLoop{width:44px;flex:none}
+#griffStudio #gLoop[aria-pressed=true]{background:#285348;color:var(--tap);border-color:#5fa597}
+#gHinweis{padding:12px 0;font-size:15px;color:#deebe5;min-height:46px}
+#gMuster{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:10px}
+#gMuster[hidden]{display:none}
+#gMuster span{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:9px;background:#1f2a25;color:#a9bab1}
+#gMuster b{font-size:18px;line-height:1.15;color:#deebe5}
+#gMuster small{font-size:12px}
+#gMuster .an{background:#c1f67d;color:#152018}
+#gMuster .an b{color:#152018}
+#griffStudio #gHoeren{width:100%;min-height:42px;margin-top:8px;background:#285348;border:1px solid #5fa597;border-radius:11px;color:#eafff6;font:inherit;font-size:14px;font-weight:700}
+#gHoeren[hidden],#gMessung[hidden]{display:none}
+#gHoeren svg{width:18px;height:18px;margin-right:7px;vertical-align:-4px}
+#gMessung{margin-top:12px;container-type:inline-size}
+.gZeile{display:flex;align-items:center;gap:16px;margin:0 0 12px}
+.gZeile>div{text-align:center;flex:1;min-width:0}
+#gTakt{font-size:14px;font-variant-numeric:tabular-nums}
+/* Takt und nächstes Ziel kommen aus derselben Uhr wie der Ton. */
+#gPuls{display:flex;gap:5px;margin:0 auto 6px}
+#gPuls i{flex:1;height:5px;background:#34473e;border-radius:4px}
+#gPuls i.an{background:var(--tap)}
+#griffStudio .gZeile>button{font-size:25px;border:1px solid #384c43;line-height:1;background:#202e28;min-width:42px;min-height:42px;padding:0}
+#griffStudio .griffWerte{margin:0}
+#griffStudio #griffZiel:disabled{color:#f4faf7;opacity:1}
+#griffStudio .griffAktion{flex-wrap:wrap;gap:6px}
+#griffStudio .griffAktion button{font-size:14px;min-height:42px}
+#griffStudio .griffAktion button#griffWeiter{order:5;flex-basis:100%}
+#griffStudio .griffAktion #griffStart{background:#a6efd9;color:#0e241f}
+#griffStudio .griffAntwort{margin:14px 0}
+#griffStudio .griffAntwort p{font-size:14px;line-height:1.4}
+#griffStudio #griffStatus{font-size:12px;margin:8px 0;color:#abbfb6}
+#griffStudio .griffOptionen label{min-height:33px}
+#griffStudio #gSchema{margin:6px 0 12px;padding:0;border:0;border-top:1px solid #35433c;border-radius:0;background:transparent}
+#gSchema summary{font-size:14px;font-weight:700;cursor:pointer;padding:10px 0 3px;color:#d5e0da}
+#griffStudio #griffBild{margin-top:6px}
+#griffStudio #griffBild .gKlingt{background:#26483c;color:#bdf682}
+#griffStudio #griffBild i{height:26px}
+#griffStudio #griffLupe{min-height:35px;font-size:13px;width:100%}
+#griffStudio .griffHinweis{line-height:1.4}
+#griffStudio button:focus-visible,#griffStudio select:focus-visible{outline:2px solid white;outline-offset:-3px}
+@media(max-width:760px){
+ #griffStudio{width:min(98vw,535px);border-radius:18px}
+ .gLayout{display:block;padding:12px}
+ #griffStudio .gKopf{padding:8px 12px}
+ #griffStudio .gKopf .gUmschalter{margin:0 0 0 auto}
+ #griffStudio .gUmschalter button{padding:0 9px;font-size:13px}
+ #gHand{height:clamp(177px,53vw,257px)}
+ #gHinweis{font-size:13px;padding:9px 0;min-height:34px}
+ .gRechts{margin-top:5px}
+ #gAkkorde,#gWahl,.gZeile{margin-bottom:8px}
+ .gDemo{margin-bottom:10px}
+ #griffStudio #gAkkorde button{min-height:34px;font-size:15px}
+ #griffStudio .griffWerte>*{display:flex;align-items:center;gap:5px;font-size:11px;white-space:nowrap}
+ #griffStudio :is(#griffZiel,#griffIst){min-width:0;height:34px;line-height:32px;padding:0 5px;font-size:14px}
+ #griffStudio .griffAntwort{margin:9px 0}
+ #griffStudio .griffAntwort p,#griffStudio #gTakt{font-size:13px}
+ #griffStudio :is(#gWahl,#gPaar,.gDemo) :is(button,select){font-size:13px;padding:0 6px}
+ #griffStudio #gTempo{width:95px}
+ #griffStudio #gKamera .gUmschalter{top:5px;left:5px}
+ #griffStudio #gZoom{top:5px;right:5px}
+ #griffStudio #gKamera .gUmschalter button{min-height:29px;font-size:12px}
+}
+@media(max-width:405px){
+ #griffStudio #griffTitel{font-size:16px}
+ #griffStudio .gKopf{padding:7px;gap:5px}
+ #griffStudio .gKopf .gUmschalter button{font-size:12px;padding:0 6px}
+ #griffStudio .griffAktion button{font-size:13px}
+ #griffStudio .gLayout{padding:9px}
+ #griffStudio .gDemo #gArt{width:97px}
+}
+@media(max-width:355px){#griffTitel{position:absolute;clip-path:inset(100%)}#griffStudio .gKopf .gUmschalter{margin-right:auto}}
+@media(max-width:355px){
+ #griffStudio #gKamera .gUmschalter button{padding-inline:7px;font-size:11px}
+ #griffStudio .gKopf .gUmschalter{margin-inline:0 auto}
+}

@@ -22,7 +22,13 @@ mkdir -p _site
 # So funktioniert der Kauf-Download mit JEDEM dauerhaften Salt, ganz ohne GitHub Actions.
 # Ohne Salt weiterhin no-op; mit Salt darf ein unvollständiger Kit-Satz nicht live.
 if command -v python3 >/dev/null 2>&1; then
-  python3 automation/build_kit_zips.py
+  # Wie bei der privaten Lieferprüfung nur mit den Projektmodulen und der
+  # Standardbibliothek bauen. Eine fehlende Pflichtdatei stoppt vor dem Kopieren.
+  python3 -I -B automation/build_kit_zips.py || {
+    rc=$?
+    echo "Paketbau gestoppt. Beim gemeldeten Kit die Quelle und Sprache prüfen, bei Bundles die Einzelpakete abgleichen. Nach Korrektur den Seitenbau erneut starten." >&2
+    exit "$rc"
+  }
 elif [ -n "${DOWNLOAD_SALT:-}" ]; then
   echo "FEHLER: Geschützte Kit-ZIPs benötigen Python — Deploy abgebrochen." >&2
   exit 1
@@ -104,6 +110,12 @@ tar -cf - \
   --exclude='./mediakit' \
   --exclude='./tools' \
   --exclude='./content' \
+  --exclude='./produkt-imperium' \
+  --exclude='generate_sichtbarkeit_buch.*' \
+  --exclude='./downloads/ki-sichtbarkeit-buch.pdf' \
+  --exclude='./downloads/ki-sichtbarkeit-buch-en.pdf' \
+  --exclude='ki-sichtbarkeit-buch*.epub' \
+  --exclude='ki-sichtbarkeit-buch.zip' \
   --exclude='./downloads/packs' \
   --exclude='./buero' \
   --exclude='./monitor' \
@@ -144,6 +156,17 @@ test -f _site/_headers   && echo "_headers ok"
 # Bezahlte Produkt-Quellen (content/packs) dürfen NIE öffentlich werden — sie werden nur als
 # geschützte ZIPs (downloads/kits, gehashter Name) nach verifizierter Zahlung ausgeliefert.
 if [ -e _site/content ]; then echo "FEHLER: content/ ist im Deploy (bezahlte Produkte öffentlich) — Abbruch." >&2; exit 1; fi
+# Der Generator und lokal erzeugte Vollversionen bleiben ausserhalb der Website.
+# Die freigegebenen Leseproben liegen getrennt unter downloads/.
+for privat in _site/produkt-imperium _site/generate_sichtbarkeit_buch.* \
+              _site/__pycache__/generate_sichtbarkeit_buch.* \
+              _site/downloads/ki-sichtbarkeit-buch.pdf _site/downloads/ki-sichtbarkeit-buch-en.pdf \
+              _site/downloads/ki-sichtbarkeit-buch*.epub _site/downloads/ki-sichtbarkeit-buch.zip; do
+  if [ -e "$privat" ] || [ -L "$privat" ]; then
+    echo "FEHLER: Interne Produktquellen in der Website. Veröffentlichung abgebrochen." >&2
+    exit 1
+  fi
+done
 # downloads/packs/ = ungeschützte Zwischenstufe von build_kit_zips.py (Klartext-Namen wie schulden-plan.zip).
 # Bis 01.10.2026 lag sie im Deploy: alle bezahlten Pakete waren unter /downloads/packs/<slug>.zip frei abrufbar.
 if [ -e _site/downloads/packs ]; then echo "FEHLER: downloads/packs/ ist im Deploy (bezahlte Produkte öffentlich) — Abbruch." >&2; exit 1; fi
@@ -160,6 +183,27 @@ python3 -B tools/buero/projektstatus.py _site/ki-buero.html
 # Begrenzte technische Reparatur mit Gegenprüfung; Fehler stoppen die Veröffentlichung.
 python3 -B tools/buero/auto_reparatur.py _site --anwenden --bericht _site/buero-reparatur.json
 
+# Browser und Spiele-Worker müssen dieselben geprüften Regeln für den Kaufweg erhalten.
+for datei in _headers sw.js js/kit-preis.js js/checkout-config.js functions/api/kit-download.js; do
+  if ! cmp -s "$datei" "_site/$datei"; then
+    echo "FEHLER: $datei fehlt oder weicht vom geprüften Kauf- und Lieferweg ab." >&2
+    exit 1
+  fi
+done
+
+# Erst die fertige Ausgabe abgleichen. Die Kaufkarten müssen auch in
+# der Vorschau ohne geschützte Pakete zum gespeicherten Preis passen.
+if [ -n "${DOWNLOAD_SALT:-}" ]; then
+  python3 -B tools/shop_selfcheck.py --deploy
+else
+  python3 -B tools/shop_selfcheck.py --vorschau
+fi
+
+# Die Offline-Liste enthält die endgültigen Fassungen der Kursdateien.
+if [ -f _site/gitarrenstudio.html ]; then
+  python3 -B tools/gitarre_offline.py _site
+fi
+
 echo "Dateien im Deploy: $(find _site -type f | wc -l)"
 echo "Dateien > 24 MiB (müssen 0 sein):"
-find _site -type f -size +24M -printf '%s  %p\n' | sort -rn | head || true
+find _site -type f -size +24M -printf '%s  %p\n' | sed -E 's|_site/downloads/kits/.*|_site/downloads/kits/[geschützt]|' | sort -rn | head || true

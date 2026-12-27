@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "Category": "Neon Jump",
+  "Description": "Trailer und Titelbilder",
+  "Plugins": [
+    { "Name": "PythonScriptPlugin", "Enabled": true },
+    { "Name": "EditorScriptingUtilities", "Enabled": true },
+    { "Name": "SequencerScripting", "Enabled": true },
+    { "Name": "MovieRenderPipeline", "Enabled": true },
+    { "Name": "Interchange", "Enabled": true },
+    { "Name": "InterchangeEditor", "Enabled": true }
+  ]
+}

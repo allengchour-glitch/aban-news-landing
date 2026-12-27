@@ -1,0 +1,4 @@
+// node medien.mjs handles.json ziel.json : Titel, Auswahl, Medien, Text je Artikel
+import {g as g0} from '../../tk/g.mjs';import {readFileSync,writeFileSync} from 'fs';const g=async(q,v)=>{for(let i=0;i<90;i++)try{return await g0(q,v)}catch(e){if(!/THROTTLED|fetch failed/i.test(e.message))throw e;await new Promise(r=>setTimeout(r,1500))}};
+const H=JSON.parse(readFileSync(process.argv[2],'utf8'));const o={};for(let i=0;i<H.length;i+=8){const r=await g('{'+H.slice(i,i+8).map((h,j)=>`a${j}:productByHandle(handle:${JSON.stringify(h)}){id handle title status productType tags descriptionHtml options{id name optionValues{id name}} media(first:24){nodes{id ... on MediaImage{image{url width height}}}} variants(first:100){nodes{id title sku price image{url}}}}`).join(' ')+'}');for(const p of Object.values(r))if(p)o[p.handle]=p}
+writeFileSync(process.argv[3],JSON.stringify(o));console.log(Object.keys(o).length);

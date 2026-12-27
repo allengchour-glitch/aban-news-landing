@@ -1,0 +1,78 @@
+/* Gitarrenstudio – Verbesserungs-Overlay (NEU, von Muse, 26.12.2026)
+   Zweck: Layout-Stabilität, weiche Übergänge, Reduced-Motion, Touch-Ziele.
+   Einbindung (Vorschlag, siehe LIVE-LISTE.md):
+   <link rel="stylesheet" href="gitarrenstudio-assets/verbesserungen.css?v=1">
+   Stil bleibt: dunkles Premium-Design, grüner Akzent wie Bestand. */
+
+:root{
+  --gs-akzent:#a8e063; /* an bestehenden Grün-Akzent angelehnt, nicht neu erfunden */
+  --gs-uebergang:220ms ease;
+}
+
+/* 1. Kein Layout-Shift: Bühne reserviert ihr Format, bevor Canvas/Avatar lädt */
+.stage #photo{
+  aspect-ratio:16/10;
+  contain:layout paint;
+}
+.stage #photo canvas{max-width:100%;height:auto;display:block}
+
+/* Akkord-Anzeige darf die Figur nicht verdecken: unten angedockt, halbtransparent */
+.stage #treffer{pointer-events:none}
+
+/* 2. Weiche Übergänge statt hartem Umspringen (nur Opacity/Transform = kein Layout-Thrashing) */
+.stage,.guide,#sidebar .box,#proCoach,#detail{
+  transition:opacity var(--gs-uebergang);
+}
+button{transition:transform 120ms ease,opacity 120ms ease}
+button:active{transform:scale(.97)}
+
+/* Treffer-Puls für Toncheck-Feedback (wird per Klasse .gs-treffer gesetzt) */
+@keyframes gs-puls{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+.gs-treffer{animation:gs-puls 280ms ease-out}
+
+/* 3. Handy: einspaltig, sinnvolle Reihenfolge Bühne → Steuerung → Stunde → Lektionen */
+@media (max-width:820px){
+  .layout{display:flex;flex-direction:column}
+  .layout .left{order:1}
+  .layout #sidebar{order:2;width:auto}
+  /* Touch-Ziele mindestens 44 px, Mindest-Schrift 14 px in Bedienelementen */
+  .layout button,.layout select,.layout a.medium{min-height:44px}
+  .layout .controls button,.layout .speed button{min-width:44px}
+  .paths{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .paths::-webkit-scrollbar{display:none}
+}
+
+/* 4. Sichtbarer Fokus für Tastatur (Barrierefreiheit) */
+:focus-visible{outline:2px solid var(--gs-akzent);outline-offset:2px}
+
+/* 4b. FOKUS-MODUS (Besitzer-Regel 12:38: nur das Nötigste anzeigen)
+   Beim Spielen (body.gs-fokus) bleibt sichtbar: Bühne (Daniel/Gitarre),
+   Akkord-Anzeige, Takt/Tempo, Live-Status, wenige Steuer-Knöpfe.
+   Alles andere ist da, aber eingeklappt/auf Abruf. */
+body.gs-fokus #sidebar,
+body.gs-fokus .guide,
+body.gs-fokus #chapters,
+body.gs-fokus .songLinks,
+body.gs-fokus footer{display:none}
+body.gs-fokus .stage{max-width:100%}
+/* Nebeninfos grundsätzlich als Aufklapp-Elemente führen (progressive Offenlegung) */
+details.gs-mehr{margin-top:.5rem}
+details.gs-mehr>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+
+/* Dialoge/Karten: weiches Einblenden ohne Layout-Springen */
+dialog[open]{animation:gs-einblenden 200ms ease}
+@keyframes gs-einblenden{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Fortschrittsbalken animiert statt springend */
+.track>i{transition:width 600ms ease}
+/* Tuner-Nadel/Pegel: Übergang statt Sprung (Werte führt weicherWert() in animationen.js) */
+#treffer svg{transition:transform 90ms linear}
+
+/* 5. Reduced Motion respektieren: keine Puls-/Übergangs-Animationen */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}

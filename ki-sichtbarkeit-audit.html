@@ -40,8 +40,12 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .auswahl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
 #kaufen{scroll-margin-top:6rem}
 #buywrap{margin-top:16px}
+#kaufhilfe .btn{margin:10px 4px 0;min-height:44px}
+#erneut{font-family:inherit;line-height:inherit;border-color:currentColor}
+#erneut[aria-disabled="true"]{cursor:wait}
+#pruefstatus{color:var(--ink2)}
 .buybox h2{margin:0 0 6px}
-@media(max-width:520px){.auswahl .btn,#buybtn{width:100%;padding-inline:12px}.buybox{padding:18px 14px}}
+@media(max-width:520px){.auswahl .btn,#buybtn,#kaufhilfe .btn{width:100%;padding-inline:12px;margin-inline:0}.buybox{padding:18px 14px}}
 .hero{padding:46px 0 18px;text-align:center}
 .hero h1{font-size:clamp(25px,4.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.13;margin-bottom:12px}
 .hero h1 .a{color:var(--amber)}
@@ -147,8 +151,15 @@ footer a{color:var(--muted)}</style>
       <h2 id="workbook-titel">KI-Sichtbarkeit selbst prüfen</h2>
       <div class="price">29 €<small> · einmalig · digitale Ausgabe</small></div>
       <p>Du erhältst ein <strong>deutschsprachiges Workbook</strong> für den Browser mit zwölf Fragevorlagen, Prüfprotokoll, 90-Tage-Plan und Anleitung. Du stellst die Fragen selbst und trägst die Antworten ein. Kein Abo und kein automatisch erstellter Bericht.</p>
-      <p id="buywrap"><!--email_off--><a class="btn" id="buybtn" href="mailto:hallo@abannews.com?subject=KI-Sichtbarkeits-Audit&amp;body=Hallo%20Aban%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20KI-Sichtbarkeits-Audit-Workbook.%20Bitte%20best%C3%A4tige%20Verf%C3%BCgbarkeit%2C%20Zahlungsweg%20und%20Lieferung.">Per E-Mail anfragen</a><!--/email_off--></p>
-      <p class="note" id="bestellhinweis">Der Knopf öffnet eine vorbereitete E-Mail. Verfügbarkeit, Abrechnungswährung, Zahlungsweg und Lieferung werden vor der Zahlung bestätigt.</p>
+      <p class="note" id="pruefstatus" role="status"></p>
+      <div id="kaufhilfe" hidden>
+        <a class="btn" href="/shop#kit-ki-sichtbarkeit-audit">Workbook im Shop ansehen</a>
+        <button type="button" id="erneut" class="btn ghost">Kauflink erneut prüfen</button>
+      </div>
+      <div id="bestellung">
+        <p id="buywrap"><!--email_off--><a class="btn" id="buybtn" href="mailto:hallo@abannews.com?subject=KI-Sichtbarkeits-Audit&amp;body=Hallo%20Aban%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20KI-Sichtbarkeits-Audit-Workbook.%20Bitte%20best%C3%A4tige%20Verf%C3%BCgbarkeit%2C%20Zahlungsweg%20und%20Lieferung.">Per E-Mail anfragen</a><!--/email_off--></p>
+        <p class="note" id="bestellhinweis">„Per E-Mail anfragen“ öffnet eine vorbereitete E-Mail. Verfügbarkeit, Abrechnungswährung, Zahlungsweg und Lieferung werden vor der Zahlung bestätigt.</p>
+      </div>
     </div>
     <div class="warn">⚠️ <strong>Ehrlich:</strong> KI-Antworten schwanken — niemand kann garantieren, dass du genannt wirst. Das Workbook fasst deine eingetragenen Tests zusammen und schlägt Prüfpunkte vor. Es verspricht weder eine Platzierung noch zusätzliche Kunden oder Umsatz.</div>
   </section>
@@ -171,7 +182,10 @@ function kennung(u){
   var adresse=kaufziel(u);if(!adresse)return "";
   var ziel=new URL(adresse);
   ziel.hash="";
-  if(ziel.hostname==="buy.stripe.com")ziel.search="";
+  if(ziel.hostname==="buy.stripe.com"){
+    ziel.search="";
+    ziel.pathname=ziel.pathname.replace(/\/$/,"");
+  }
   return ziel.href;
 }
 function preisGleich(preis,angebot){
@@ -203,11 +217,48 @@ function scharf(u,preis,katalog){
   document.getElementById("bestellhinweis").textContent="Der Checkout für das Audit-Workbook öffnet sich in einem neuen Tab. Lade nach bestätigter Zahlung auf der Rückkehrseite die ZIP-Datei herunter. Entpacke sie und öffne die HTML-Datei im Browser.";
 }
 if(URL_){scharf(URL_);return;}
-fetch('/data/shop-products.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){
-  if(!Array.isArray(l))return;
-  var treffer=l.filter(function(x){return x&&typeof x==="object"&&!Array.isArray(x)&&x.slug==='ki-sichtbarkeit-audit'});
-  if(treffer.length===1)scharf(treffer[0].buy,treffer[0].price,l);
-}).catch(function(){});})();
+var hilfe=document.getElementById("kaufhilfe"), erneut=document.getElementById("erneut");
+var bestellung=document.getElementById("bestellung"), meldung=document.getElementById("pruefstatus");
+var laeuft=false;
+async function katalog(signal){
+  var r=await fetch('/data/shop-products.json',{cache:'no-cache',signal:signal});
+  // Eine Sperre oder ein zurückgezogenes Angebot nicht über den Shop umgehen.
+  if(!r.ok){if(r.status>=500)throw new Error("Katalog nicht erreichbar");return [];}
+  return r.json();
+}
+async function pruefen(){
+  if(laeuft)return;
+  laeuft=true;
+  bestellung.hidden=true;
+  erneut.setAttribute("aria-disabled","true");
+  meldung.textContent="Kauflink für das Workbook wird geprüft …";
+  var timer,l,stoerung=false;
+  try{
+    var abruf=new AbortController();
+    // Das Zeitlimit umfasst den Antworttext. Verspätete Daten dürfen den Knopf nicht ändern.
+    var frist=new Promise(function(_,ablehnen){
+      timer=setTimeout(function(){abruf.abort();ablehnen(new Error("Zeitlimit"));},8000);
+    });
+    l=await Promise.race([katalog(abruf.signal),frist]);
+  }catch(e){stoerung=true;}
+  finally{
+    clearTimeout(timer);
+    laeuft=false;
+    erneut.setAttribute("aria-disabled","false");
+  }
+  if(Array.isArray(l)){
+    var treffer=l.filter(function(x){return x&&typeof x==="object"&&!Array.isArray(x)&&x.slug==='ki-sichtbarkeit-audit'});
+    if(treffer.length===1)scharf(treffer[0].buy,treffer[0].price,l);
+  }
+  var fokus=hilfe.contains(document.activeElement);
+  hilfe.hidden=!stoerung||!preisPasst("");
+  meldung.textContent=hilfe.hidden?"":"Der Kauflink konnte nicht geladen werden. Du kannst das Workbook direkt im Shop ansehen oder es hier erneut versuchen.";
+  bestellung.hidden=false;
+  if(fokus&&hilfe.hidden)b.focus();
+}
+erneut.addEventListener("click",pruefen);
+pruefen();
+})();
 </script>
 </div></main>
 <footer><div class="wrap">© 2026 aban news · Allen Chour · Belp (CH) ·

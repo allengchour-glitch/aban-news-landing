@@ -1,0 +1,12 @@
+Neon Jump: Trailer mit Unreal Engine 5
+
+1. Diese ZIP-Datei ganz entpacken (Rechtsklick, Alle extrahieren).
+2. trailer.bat doppelklicken. Unreal öffnet sich, rendert und schliesst sich selbst.
+3. Danach liegt alles in C:\NeonJump:
+   neon-jump-trailer.mp4   der Trailer, etwa 43 Sekunden
+   titelbilder             zwölf Bilder in 3840 x 2160
+
+Fehlt ffmpeg, einmal in der Eingabeaufforderung: winget install Gyan.FFmpeg
+Danach schneiden.bat doppelklicken.
+
+Geht etwas schief, steht der Grund in C:\NeonJump\protokoll.txt. Den Text an Claude geben.

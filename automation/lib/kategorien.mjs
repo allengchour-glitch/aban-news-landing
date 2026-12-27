@@ -107,7 +107,7 @@ export function istBastelWare(p) {
 
 const KIND_RE = /(^|[^a-zäöüß])(kinder|mädchen|jungen|jungs|kleinkind(er)?|baby|babys|kids?|teenager)([^a-zäöüß]|$)|(kinder|mädchen|baby)-/i;
 const SCHULE_RE = anfang('schulrucksack|schulranzen|schultasche|federmäppchen|federtasche|etui für stifte|stiftebox|stifthalter|schreibhilfe|schreiblern|radiergummi|bleistiftspitzer|anspitzer|schulheft|schulbedarf|schuleinführung|einschulung|zuckertüte|znünibox|brotdose|kindergartentasche|kindergartenrucksack|lernuhr|lerntafel|malblock');
-const TIER_TECH_RE = /(^|[^a-zäöüß])(elektrisch\w*|smart\w*|intelligent\w*|automatisch\w*|gps|tracker\w*|kamera\w*|usb\w*|wiederaufladbar\w*|led|ultraschall\w*|fernbedien\w*|futterautomat\w*|trinkbrunnen|katzenbrunnen|wasserspender|bluetooth)([^a-zäöüß]|$)|app-steuerung|katzentoilette/i;
+const TIER_TECH_RE = /(^|[^a-zäöüß])(elektrisch\w*|smart\w*|intelligent\w*|automatisch\w*|gps|tracker\w*|kamera\w*|usb\w*|wiederaufladbar\w*|led|ultraschall\w*|fernbedien\w*|futterautomat\w*|trinkbrunnen|katzenbrunnen|wasserspender|bluetooth|selbstrollend\w*)([^a-zäöüß]|$)|app-steuerung|katzentoilette/i;
 const KARTEN_RE = anfang('kartenhalter|kartenetui|kartentasche|kartenhülle|card ?holder|ausweishülle|ausweisetui|visitenkartenetui|kartenportemonnaie|kreditkartenetui|kartenbörse');
 const istGeldbeutel = p => gp(p, 'Apparel & Accessories > Handbags, Wallets & Cases > Wallets', 'Apparel & Accessories > Handbags, Wallets & Cases > Badge');
 const istKartenhalter = p => istGeldbeutel(p) && KARTEN_RE.test(p.title) || gp(p, 'Apparel & Accessories > Handbags, Wallets & Cases > Badge');
@@ -384,9 +384,9 @@ const BASIS_KATEGORIEN = [
   { id: 'haustier', handle: 'sub-haustier', titel: 'Haustierwelt', tag: 'sort-haustier', min: 15, bestehend: true,
     passt: p => gp(p, 'Animals & Pet Supplies') || anfang('haustier|hundebett|katzenbett|hundeleine|katzenklo|kratzbaum|hundenapf|katzennapf').test(p.title) },
   { id: 'hunde', handle: 'haustier-hunde', titel: 'Hunde', tag: 'sort-hunde', min: 15, bestehend: true,
-    passt: p => gp(p, 'Animals & Pet Supplies > Pet Supplies > Dog Supplies') || (gp(p, 'Animals & Pet Supplies') && ende_('hund|hunde|hunden|welpe|welpen').test(p.title) && !/katze|katzen/i.test(p.title)) },
+    passt: p => gp(p, 'Animals & Pet Supplies > Pet Supplies > Dog Supplies') || (gp(p, 'Animals & Pet Supplies') && (ende_('hund|hunde|hunden|welpe|welpen').test(p.title) || /(^|[^a-zäöüß])(hunde|welpen)-?[a-zäöü]{3,}/i.test(p.title))) },
   { id: 'katzen', handle: 'haustier-katzen', titel: 'Katzen', tag: 'sort-katzen', min: 15, bestehend: true,
-    passt: p => gp(p, 'Animals & Pet Supplies > Pet Supplies > Cat Supplies') || (gp(p, 'Animals & Pet Supplies') && ende_('katze|katzen|kater|kitten').test(p.title) && !/hund/i.test(p.title)) },
+    passt: p => gp(p, 'Animals & Pet Supplies > Pet Supplies > Cat Supplies') || (gp(p, 'Animals & Pet Supplies') && (ende_('katze|katzen|kater|kitten').test(p.title) || /(^|[^a-zäöüß])katzen-?[a-zäöü]{3,}/i.test(p.title))) },
   { id: 'tier-spielzeug', handle: 'tierspielzeug', titel: 'Tierspielzeug', tag: 'sort-tier-spielzeug', min: 15, bestehend: true,
     passt: p => gp(p, 'Animals & Pet Supplies > Pet Supplies > Dog Supplies > Dog Toys', 'Animals & Pet Supplies > Pet Supplies > Cat Supplies > Cat Toys') },
   { id: 'tier-naepfe', handle: 'tier-naepfe-fuettern', titel: 'Näpfe & Füttern', tag: 'sort-tier-naepfe', min: 15, bestehend: true,

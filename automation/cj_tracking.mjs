@@ -11,19 +11,20 @@
  *   1. CJ-Auftrag `LX<Nr>` in der CJ-Liste suchen und sein Detail lesen (Status, Sendungsnummer, Stückzahl).
  *   2. lib/cj_tracking.mjs entscheidet: melden (CJ führt SHIPPED/DELIVERED, Nummer da, Stückzahl passt) / nachtragen (Lieferung ohne Nummer) / warten / Befund.
  *   3. «Befund» (Mensch muss hinsehen: kein CJ-Auftrag nach 24 h, CJ-Auftrag unbezahlt, über 7 Tage im CJ-Lager, storniert, ohne Nummer, Stückzahl weicht ab,
- *      nicht meldbar, unbekannter Status): Telegram EINMAL je Befundart + Tags cj-problem und cj-problem-<art>; WECHSELT die Art, wird neu alarmiert;
+ *      nicht meldbar, unbekannter Status): Tags cj-problem und cj-problem-<art>; WECHSELT die Art, wechselt das Tag;
  *      verschwindet der Befund, werden die Problem-Tags entfernt.
  *   4. Alles gemeldet → Tag cj-shipped (die Bestellung wird nicht mehr gelesen).
  * Kundenmails: NUR wenn DRY_RUN ausdrücklich aus ist UND KUNDIN_MAILEN nicht «0» ist. Eine bereits zugestellte Sendung (CJ: DELIVERED) wird still gemeldet.
  * Vorgabe ist der TROCKENLAUF: ohne DRY_RUN=0 (oder false/no/nein/off) wird nichts geschrieben, nichts gesendet, nur der Plan ausgegeben.
  * NUR=#1029,#1034 schränkt einen Lauf auf diese Bestellungen ein (kontrollierter erster Einsatz).
  * fulfillmentCreate und fulfillmentTrackingInfoUpdate werden NIE wiederholt (eine Zeitüberschreitung kann «gelang» heissen = doppelte Kundenmail).
- * Exit 1 bei technischem Fehler (CJ oder Shopify nicht lesbar, Schreiben abgelehnt oder Ausgang unbekannt, Alarm nicht zugestellt, Zugangsdaten fehlen,
- * Gesamtzeitlimit überschritten). Befunde sind KEIN Exit 1 (sie stehen in der Zusammenfassung und gehen einmal per Telegram raus).
- * ENV: SHOPIFY_SHOP, SHOPIFY_CLIENT_ID/SECRET (oder SHOPIFY_ADMIN_TOKEN), CJ_EMAIL, CJ_API_KEY, [TELEGRAM_*], [DRY_RUN], [KUNDIN_MAILEN], [NUR],
+ * Exit 1 bei technischem Fehler (CJ oder Shopify nicht lesbar, Schreiben abgelehnt oder Ausgang unbekannt, Zugangsdaten fehlen,
+ * Gesamtzeitlimit überschritten). Befunde sind KEIN Exit 1 (sie stehen in der Zusammenfassung).
+ * ENV: SHOPIFY_SHOP, SHOPIFY_CLIENT_ID/SECRET (oder SHOPIFY_ADMIN_TOKEN), CJ_EMAIL, CJ_API_KEY, [DRY_RUN], [KUNDIN_MAILEN], [NUR],
  *      [MAX=50], [FENSTER_TAGE=45], [RUN_LIMIT_MS=480000], [CJ_PAUSE_MS=1200], [CJ_TOKEN_CACHE]
  * Logik (rein, getestet): automation/lib/cj_tracking.mjs; Verhalten: automation/cj_tracking_test.mjs.
  */
+import { channel } from 'node:diagnostics_channel';
 import { appendFileSync } from 'node:fs';
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
 import { cjToken } from './lib/cj_token.mjs';
@@ -37,8 +38,6 @@ const CID = (process.env.SHOPIFY_CLIENT_ID || '').trim();
 const CSEC = (shopifyClientSecret(process.env.SHOPIFY_CLIENT_SECRET) || '').trim();
 const CJ_EMAIL = (process.env.CJ_EMAIL || '').trim();
 const CJ_KEY = (process.env.CJ_API_KEY || '').trim();
-const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
-const TG_CHAT = (process.env.TELEGRAM_CHAT_ID || '').trim();
 const MAX = Math.max(1, parseInt(process.env.MAX || '50', 10) || 50);
 const FENSTER_TAGE = Math.max(1, parseInt(process.env.FENSTER_TAGE || '45', 10) || 45);
 // Bestellungen je Abfrage (Kosten der verschachtelten Abfrage: am 09.11.2026 mit 10 je Seite gegen den echten Shop gelesen; nicht erhöhen, ohne neu zu messen)
@@ -63,14 +62,11 @@ if (!/myshopify\.com$/.test(SHOP)) SHOP = 'au3j0y-hq.myshopify.com';
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// ---------- Telegram: true = zugestellt, false = Zustellung gescheitert, null = nicht konfiguriert oder Trockenlauf ----------
-async function tg(text) {
-  if (DRY) { console.log('[DRY] Telegram: ' + String(text).replace(/<[^>]+>/g, '').slice(0, 200)); return null; }
-  if (!TG_TOKEN || !TG_CHAT) return null;
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TG_CHAT, text, parse_mode: 'HTML', disable_web_page_preview: true }), signal: AbortSignal.timeout(15000) });
-    return !!r.ok;
-  } catch { return false; }
+// Privater Bericht nur im laufenden Prozess. Kein Versand, keine Speicherung im öffentlichen Protokoll.
+const bericht = channel('luxestyle.bestellweg.befund');
+function befundText(text) {
+  if (DRY) { console.log('[DRY] Bericht: ' + String(text).replace(/<[^>]+>/g, '').slice(0, 200)); return; }
+  if (bericht.hasSubscribers) bericht.publish(text);
 }
 
 // ---------- Shopify ----------
@@ -211,7 +207,7 @@ function baueShop(o) {
 }
 
 // Befund {art, text} melden oder aufheben. Die ART steckt im Tag (cj-problem-<art>): wechselt der Befund, wird neu alarmiert; derselbe Befund nur einmal.
-// Telegram-Ausfall → kein Tag, damit der nächste Lauf den Alarm wiederholt. Rückgabe false = ein Schreiben ist gescheitert.
+// Rückgabe false = ein Schreiben ist gescheitert.
 async function befundBehandeln(tok, o, befund) {
   const tags = o.tags || [];
   const vorhanden = tags.filter((t) => t === 'cj-problem' || t.startsWith('cj-problem-'));
@@ -220,8 +216,7 @@ async function befundBehandeln(tok, o, befund) {
   zusammenfassung.push(`${o.name}: ${befund.text}`);
   const artTag = 'cj-problem-' + befund.art;
   if (tags.includes(artTag)) return true; // diese Art schon gemeldet
-  const ok = await tg(`🔴 LuxeStyle CJ: Bestellung <b>${esc(o.name)}</b>: ${esc(befund.text)}.`);
-  if (ok === false) { fehler.push(`${o.name}: Telegram-Alarm nicht zugestellt (Befund: ${befund.text})`); return false; }
+  befundText(`🔴 LuxeStyle CJ: Bestellung <b>${esc(o.name)}</b>: ${esc(befund.text)}.`);
   const hinzu = await tagsHinzu(tok, o, ['cj-problem', artTag]);
   const alt = vorhanden.filter((t) => t !== 'cj-problem' && t !== artTag);
   if (alt.length) await tagsWeg(tok, o, alt); // Tags einer früheren Befundart aufräumen
@@ -249,14 +244,14 @@ async function verarbeite(tok, listeMap, o) {
     const trackingInfo = { number: a.nummer, ...(a.url ? { url: a.url } : {}), company: a.firma };
     if (a.art === 'nachtragen') {
       const res = await schreibe(tok, `${o.name}: Sendungsnummer nachtragen (${a.nummer})`, TRACK_M, { id: a.lieferungId, t: trackingInfo, n: notify }, versandPruefung('fulfillmentTrackingInfoUpdate'), false);
-      if (!res.ok) { meldungFehler = true; await tg(ausgangText(o, a, res)); break; }
+      if (!res.ok) { meldungFehler = true; befundText(ausgangText(o, a, res)); break; }
       zaehler.nachgetragen++;
     } else {
       const gruppen = nachOrtUndFulfillmentOrder(a.positionen);
       for (const [i, lineItemsByFulfillmentOrder] of gruppen.entries()) {
         const input = { notifyCustomer: i === 0 && notify, trackingInfo, lineItemsByFulfillmentOrder };
         const res = await schreibe(tok, `${o.name}: als versendet melden (${a.nummer})`, FULFILL_M, { f: input }, versandPruefung('fulfillmentCreate'), false);
-        if (!res.ok) { meldungFehler = true; await tg(ausgangText(o, a, res)); break; }
+        if (!res.ok) { meldungFehler = true; befundText(ausgangText(o, a, res)); break; }
       }
       if (meldungFehler) break;
       zaehler.gemeldet++;
@@ -264,7 +259,7 @@ async function verarbeite(tok, listeMap, o) {
     const was = a.art === 'nachtragen' ? 'Sendungsnummer nachgetragen' : 'versendet gemeldet';
     zusammenfassung.push(`${o.name}: ${DRY ? '[DRY] ' : ''}${was}, ${a.firma} ${a.nummer}, Kundenmail ${notify ? 'ja' : 'nein'}${DRY && a.notify ? ' (nach Freigabe)' : ''}`);
     console.log(`${o.name}: ${DRY ? '[DRY] ' : ''}${was} (${a.firma} ${a.nummer}, Kundenmail ${notify ? 'ja' : 'nein'}${a.positionen ? ', ' + a.positionen.length + ' Position(en)' : ''})`);
-    if (!DRY) await tg(`📦 LuxeStyle CJ: <b>${esc(o.name)}</b> ${a.art === 'nachtragen' ? 'Sendungsnummer nachgetragen' : 'versendet'} (${esc(a.firma)} ${esc(a.nummer)}). ${notify ? 'Kundenmail ausgelöst.' : 'Ohne Kundenmail.'}`);
+    if (!DRY) befundText(`📦 LuxeStyle CJ: <b>${esc(o.name)}</b> ${a.art === 'nachtragen' ? 'Sendungsnummer nachgetragen' : 'versendet'} (${esc(a.firma)} ${esc(a.nummer)}). ${notify ? 'Kundenmail ausgelöst.' : 'Ohne Kundenmail.'}`);
   }
   if (meldungFehler) return;
 
@@ -284,18 +279,18 @@ async function ende(zeile) {
   if (process.env.GITHUB_STEP_SUMMARY) {
     try { appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### CJ-Rückmeldung${DRY ? ' (Trockenlauf)' : ''}\n\n${zeile}\n\n${zusammenfassung.map((x) => '- ' + x).join('\n')}\n${fehler.length ? '\n**Fehler:**\n' + fehler.map((x) => '- ' + x).join('\n') + '\n' : ''}`); } catch { /* Zusammenfassung ist Zugabe */ }
   }
-  if (fehler.length) { await tg(`🔴 LuxeStyle CJ-Rückmeldung Fehler:\n${fehler.slice(0, 8).map(esc).join('\n')}`); process.exit(1); }
+  if (fehler.length) { befundText(`🔴 LuxeStyle CJ-Rückmeldung Fehler:\n${fehler.slice(0, 8).map(esc).join('\n')}`); process.exit(1); }
 }
 
 (async function main() {
   if (!CJ_EMAIL || !CJ_KEY || (!ADMIN_TOKEN && !(CID && CSEC))) {
     const fehlt = [(!CJ_EMAIL || !CJ_KEY) && 'CJ_EMAIL/CJ_API_KEY', (!ADMIN_TOKEN && !(CID && CSEC)) && 'Shopify-Zugang'].filter(Boolean).join(' und ');
     console.error(`❌ Zugangsdaten fehlen (${fehlt}): die Rückmeldung läuft NICHT.`);
-    await tg(`🔴 LuxeStyle CJ-Rückmeldung: ${esc(fehlt)} fehlt, die Rückmeldung läuft nicht.`);
+    befundText(`🔴 LuxeStyle CJ-Rückmeldung: ${esc(fehlt)} fehlt, die Rückmeldung läuft nicht.`);
     process.exit(1); return;
   }
   const tok = await resolveToken();
-  if (!tok) { console.error('❌ Keine funktionierende Shopify-Auth.'); await tg('🔴 LuxeStyle CJ-Rückmeldung: keine funktionierende Shopify-Anmeldung, die Rückmeldung läuft nicht.'); process.exit(1); return; }
+  if (!tok) { console.error('❌ Keine funktionierende Shopify-Auth.'); befundText('🔴 LuxeStyle CJ-Rückmeldung: keine funktionierende Shopify-Anmeldung, die Rückmeldung läuft nicht.'); process.exit(1); return; }
   try { cjTok = await cjToken({ email: CJ_EMAIL, key: CJ_KEY }); } catch (e) { fehler.push('CJ-Anmeldung: ' + e.message); }
   if (!cjTok) { if (!fehler.length) fehler.push('CJ-Anmeldung: keine Zugangsmarke erhalten'); await ende('CJ-Rückmeldung abgebrochen: keine CJ-Anmeldung.'); return; }
 
@@ -332,4 +327,4 @@ async function ende(zeile) {
   }
   if (apiVersionGesehen && apiVersionGesehen !== API) zusammenfassung.push(`Hinweis: Shopify antwortete mit API-Version ${apiVersionGesehen} statt ${API}`);
   await ende(`CJ-Rückmeldung fertig: ${zaehler.offen} Bestellung(en) zu prüfen, ${zaehler.gelesen} bei CJ gelesen, ${zaehler.gemeldet} gemeldet, ${zaehler.nachgetragen} Nummer(n) nachgetragen, ${zaehler.fertig} abgeschlossen, ${zaehler.wartet} warten, ${zaehler.befunde} Befund(e), ${zaehler.uebersprungen} übersprungen, ${fehler.length} Fehler${DRY ? ' (Trockenlauf)' : ''}.`);
-})().catch(async (e) => { console.error('Fataler Fehler:', e); await tg(`🔴 LuxeStyle CJ-Rückmeldung: fataler Fehler ${esc(e && e.message)}`); process.exit(1); });
+})().catch(async (e) => { console.error('Fataler Fehler:', e); befundText(`🔴 LuxeStyle CJ-Rückmeldung: fataler Fehler ${esc(e && e.message)}`); process.exit(1); });

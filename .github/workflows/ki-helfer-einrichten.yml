@@ -5,7 +5,7 @@ name: KI-Helfer einrichten
 #   stripe      Stripe-Produkte, Preise, Bezahllinks, Kundenportal anlegen (automation/stripe_abo_sync.py),
 #               data/ki-helfer-stripe.json committen, Deploy starten
 #   cloudflare  KV-Namespace HELFER_KV anlegen und an das Pages-Projekt binden (bestehende Bindungen bleiben),
-#               STRIPE_API_KEY und Telegram-Secrets ins Pages-Projekt schreiben (Werte nie ausgegeben)
+#               STRIPE_API_KEY und KLAVIYO_PRIVATE_KEY ins Pages-Projekt schreiben (Werte nie ausgegeben)
 
 on:
   workflow_dispatch:
@@ -121,11 +121,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_KV_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           KLAVIYO_PRIVATE_KEY: ${{ secrets.KLAVIYO_PRIVATE_KEY }}
         run: |
-          for n in STRIPE_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID KLAVIYO_PRIVATE_KEY; do
+          for n in STRIPE_API_KEY KLAVIYO_PRIVATE_KEY; do
             v="${!n}"
             if [ -n "$v" ]; then printf '%s' "$v" | npx --yes wrangler@3 pages secret put "$n" --project-name="$PROJECT" >/dev/null && echo "$n gesetzt (Wert nie ausgegeben)"; else echo "$n: kein GitHub-Secret, übersprungen"; fi
           done

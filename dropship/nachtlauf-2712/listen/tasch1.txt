@@ -1,0 +1,403 @@
+0|ak|Aktentasche aus Rindsleder für Herren
+1|ak|Business-Tasche aus Leder mit Laptopfach
+2|la|Laptoptasche mit Griff und Schultergurt, wasserabweisend
+3|ak|Aktentasche aus Leder mit geprägtem Muster
+4|ak|Retro-Aktentasche aus Leder mit Überschlag
+5|ak|Vintage-Aktentasche aus Leder
+6|ak|Herren-Aktentasche aus Crazy-Horse-Leder
+7|ak|Retro-Aktentasche aus Rindsleder mit Fronttaschen
+9|la|Laptop- und Dokumententasche, wasserabweisend
+10|ak|Herren-Aktentasche aus Rindsleder
+11|-||v3
+12|la|Gepolsterte Laptoptasche mit Griff, stossfest
+13|ak|Herren-Aktentasche mit Schultergurt
+14|rl|Business-Rucksack aus Leder, auch als Aktentasche
+15|-||v1
+16|-||v4
+17|ge|Kurzes Herren-Portemonnaie in Carbon-Optik mit Geldclip
+19|ka|Mini-Kartenetui mit RFID-Schutz
+20|ge|Kurzes Damen-Portemonnaie in weicher Lederoptik
+21|ge|Langes Damen-Portemonnaie mit Rautenmuster
+22|ge|Flaches Herren-Portemonnaie mit RFID-Schutz
+23|ge|Langes Damen-Portemonnaie mit Reissverschluss
+24|ge|Langes Damen-Portemonnaie aus genarbtem Leder
+25|ge|Damen-Portemonnaie aus glänzendem Leder
+26|ge|Leder-Portemonnaie mit Katzen-Prägung
+27|ge|Mini-Münzbörse aus Leder mit Kulleraugen, 10 × 10 cm
+28|ka|Kartenetui mit Perlen-Armband und Schlüsselring
+29|ge|Langes Damen-Portemonnaie aus Leder mit Blumen
+31|ge|Kurzes Herren-Portemonnaie mit Reissverschluss
+32|ge|Langes Portemonnaie mit Prägung und Handyfach
+33|ge|Leder-Portemonnaie mit Handyfach und Kartenfächern
+34|ge|Kleines Damen-Portemonnaie aus weichem Leder
+35|ge|Langes Portemonnaie mit handbemalter Blumen-Prägung
+36|ge|Langes Portemonnaie aus Rindsleder, leicht
+37|ge|Kurzes Damen-Portemonnaie aus Rindsleder
+38|ge|Kurzes Portemonnaie mit 8 Karten- und 2 Fotofächern
+39|ge|Langes Damen-Portemonnaie aus Leder mit RFID-Schutz
+40|ge|Langes Portemonnaie mit Reissverschluss, 19 × 10 × 2 cm
+41|ge|Damen-Portemonnaie aus Rindsleder mit Blumen
+42|ge|Kleines Damen-Portemonnaie aus Leder zum Falten
+43|ge|Langes Damen-Portemonnaie in Lederoptik
+44|ge|Langes Retro-Portemonnaie mit Blumen-Prägung
+45|deko|Deko-Oldtimer mit Glitzersteinen für den Schreibtisch
+46|cl|Abend-Clutch mit Glitzersteinen
+47|um|Kleine Schultertasche im Jeans-Look
+48|um|Herren-Umhängetasche aus Rindsleder, Braun
+49|um|Umhängetasche aus Nylon mit Schnallen
+50|um|Umhängetasche aus Oxford-Stoff mit viel Platz
+51|um|Flache Herren-Umhängetasche mit Überschlag
+52|um|Canvas-Umhängetasche im Street-Style
+54|ha|Geflochtene Handtasche aus Leder
+55|ha|Schultertasche mit zwei Griffen, geräumig
+56|um|Herren-Umhängetasche aus Canvas mit Laptopfach
+57|um|Herren-Umhängetasche aus Leder im Hochformat
+58|ha|Damen-Handtasche aus Leder mit Schultergurt
+59|um|Kleine Umhängetasche für Handy und Reise
+60|um|Halbrunde Umhängetasche in Lackoptik
+61|ha|Damen-Handtasche in Lederoptik, 30 × 21 × 13 cm
+62|ha|Kleine Henkeltasche mit Schultergurt, 21 × 17 × 10 cm
+63|um|Kleine Herren-Umhängetasche aus Nylon, Grau
+64|um|Damen-Umhängetasche aus Rindsleder im Querformat
+65|um|Herren-Umhängetasche aus Leder mit viel Platz
+66|ha|Henkeltasche in Stroh-Optik mit Schultergurt
+67|um|Retro-Umhängetasche für Herren mit Überschlag
+69|ha|Henkeltasche in Lederoptik, auch als Rucksack
+70|um|Retro-Umhängetasche aus Canvas für Herren
+71|um|Umhängetasche aus Rindsleder im Hochformat
+72|um|Herren-Umhängetasche aus Leder, mittelgross
+73|um|Retro-Umhängetasche aus Canvas mit Fronttasche
+74|um|Robuste Umhängetasche aus Canvas, Khaki
+75|um|Retro-Kuriertasche für Herren mit viel Platz
+76|um|Retro-Kuriertasche aus Canvas für Herren
+77|wt|Kleine Wickeltasche für den Kinderwagen
+78|ha|Damen-Schultertasche im Shopper-Format
+79|um|Schultertasche und Rucksack in einem, Braun
+80|um|Beuteltasche mit Kordelzug, 26 cm, auch als Rucksack
+81|um|Herren-Umhängetasche aus Rindsleder
+82|hy|Handytasche aus Leder für den Gürtel
+83|hy|Kleine Leder-Umhängetasche fürs Handy
+85|br|Taktische Zusatztasche mit Klappe (MOLLE)
+86|x|Helm-Zusatztasche aus Nylon für Akku und Kabel
+87|be|Lippenstift-Täschchen in Eichelform
+88|hy|Handy-Umhängetasche mit Kartenfächern
+92|hy|Handytasche zum Umhängen oder für den Gürtel
+93|hu|Leder-Beutel mit Kordelzug für den Gürtel
+95|hy|Karierte Handytasche aus Canvas mit Gurt
+96|hy|Handy-Umhängetasche mit Klappe, wasserabweisend
+100|x|Leichte Laufweste mit Handy- und Flaschenfach
+102|hu|Kleine Leder-Hüfttasche, auch zum Umhängen
+103|x|Tauchgurt für Blei und Werkzeug
+104|hu|Outdoor-Hüfttasche mit vielen Fächern
+105|hu|Flache Hüfttasche zum Joggen, wasserabweisend
+106|hu|Retro-Hüfttasche mit Nieten
+107|bt|Motorrad-Beintasche mit Hartschale
+108|hu|Hüfttasche mit Flaschenhalter für Outdoor
+109|hu|Taktische Hüfttasche mit vielen Fächern
+110|hu|Sportliche Hüft- und Umhängetasche
+111|bt|Retro-Bein- und Hüfttasche aus Rindsleder
+112|hu|Retro-Hüfttasche mit verstellbarem Gurt
+113|hu|Gürtel mit zwei kleinen Taschen
+114|hu|Sport-Hüfttasche mit Reflektor, wasserabweisend
+115|bt|Taktische Beintasche für Outdoor
+117|hu|Outdoor-Hüfttasche zum Wandern und Klettern
+118|hu|Hüftgurt mit mehreren Taschen
+119|bt|Bein- und Hüfttasche im Retro-Look
+120|hu|Hüfttasche mit Diebstahlschutz, wasserabweisend
+121|hu|Hüfttasche aus Leder mit zwei Fächern
+122|werk|Werkzeugschürze aus Leder und Oxford für den Garten
+123|ka|Ausweis- und Kartenhülle aus Leder
+124|x|Reisepasshülle mit RFID-Schutz
+126|tr|Leichter Handgepäck-Trolley
+127|tr|Rucksack-Trolley mit Rollen, wasserabweisend
+129|tr|Business-Rucksack mit Rollen
+130|ko|Schlichter Kulturbeutel für Herren
+131|ko|Grosse Kosmetiktasche für die Reise
+132|ko|Kulturbeutel mit wasserabweisendem Innenfach
+134|ko|Herren-Kulturbeutel aus Leder
+135|ko|Herren-Kulturbeutel für Rasierer und Pflege
+144|ko|Kulturbeutel aus Rindsleder mit zwei Reissverschlüssen
+145|ko|Vintage-Kulturbeutel aus Crazy-Horse-Leder
+147|ko|Kulturtasche aus Rindsleder mit Tragegriff
+148|rr|Reiserucksack zum Aufhängen mit vielen Fächern|v3
+149|-||v1
+150|ko|Kleiner Kulturbeutel aus Canvas
+151|re|Grosse Business- und Reisetasche|v4
+152|ko|Kulturbeutel in Lederoptik mit viel Platz
+157|ku|Leichte Lunchtasche mit Augen-Motiv
+158|kr|Grosser Kühlrucksack für Picknick, wasserabweisend
+159|kr|Kühlrucksack mit 30 Litern
+162|kr|Kühlrucksack für Outdoor, 28 × 22 × 40 cm
+163|ku|Kühltasche für Babyflaschen und Milchpumpe
+164|ku|Grosse Kühltasche mit Schultergurt
+168|ku|Kühltasche im Shopper-Format
+169|ku|Kühltasche mit zwei Fächern aus Oxford-Stoff
+174|kr|Kühlrucksack aus Nylon, 33 × 16 × 45 cm
+179|kr|Kühlrucksack aus Oxford-Stoff
+182|kr|Geräumiger Kühlrucksack
+186|kr|Kühlrucksack mit Reflektoren
+188|kr|Grosser Kühlrucksack, faltbar
+190|ku|Lunchtasche mit Isolierung, Marineblau
+191|sp|Sport- und Fitnesstasche in Lederoptik
+193|re|Reisetasche aus Rindsleder
+194|sp|Leichte Sporttasche mit Schuhfach
+195|re|Grosse Outdoor-Reisetasche, 90 Liter
+196|re|Geräumige Reisetasche für Business und Freizeit
+200|re|Grosse Reisetasche mit Nass- und Trockenfach
+201|sp|Faltbare Sporttasche, 3-in-1
+202|re|Weekender aus Leder
+203|sp|Sporttasche für Yoga und Fitness
+204|re|Grosse Reisetasche aus Leder mit Schultergurt
+205|re|Grosse Herren-Reisetasche, wasserabweisend
+206|re|Reisetasche mit Nassfach fürs Handgepäck
+207|sp|Sporttasche im Farbblock-Look
+208|re|Grosse Reisetasche aus Leder, geräumig
+209|re|Grosse robuste Outdoor-Reisetasche
+210|re|Leichte Reisetasche in Lederoptik
+211|sp|Grosse Bade- und Sporttasche
+213|re|Gesteppte Reisetasche mit zwei kleinen Taschen
+214|re|Reisetasche aus Leder mit Schuhfach
+216|sp|Herren-Sporttasche für Fitness und Reise
+217|re|Reisetasche aus Leder, 20 Liter
+218|re|Reisetasche aus Rindsleder, 45 × 25 × 25 cm
+219|re|Grosse Retro-Reisetasche aus Leder für Herren
+220|sp|Sporttasche aus Nylon mit Schuhfach
+221|sp|Geräumige Trainingstasche in Lederoptik
+222|re|Grosse Reisetasche in Lederoptik
+224|sp|Grosse Sporttasche für Outdoor, 54 × 29 × 26 cm
+225|re|Retro-Reisetasche aus Leder
+226|re|Retro-Reisetasche in Lederoptik
+227|re|Reisetasche mit Schuhfach
+228|re|Grosse Reisetasche in dunkler Lederoptik
+229|re|Grosse Reisetasche mit getrenntem Nassfach
+230|re|Grosse Reisetasche mit viel Platz
+231|sp|Sneaker- und Sporttasche mit Schriftzug|v2
+232|sp|Sport- und Freizeittasche in Lederoptik
+233|re|Vielseitige Reisetasche mit mehreren Fächern
+234|re|Reisetasche und Kleidersack, 2-in-1
+236|re|Retro-Reisetasche aus Canvas für Herren
+237|sp|Herren-Sporttasche für Reise und Freizeit
+238|re|Herren-Reisetasche mit Retro-Prägung
+239|re|Dunkelbraune Reisetasche aus Leder
+241|re|Grosse Herren-Reisetasche in Lederoptik
+242|re|Reisetasche in Krokodil-Optik
+243|sp|Sporttasche mit Schuhfach, wasserabweisend
+244|re|Grosse Reisetasche mit schlichtem Design
+245|re|Reisetasche aus gewachstem Canvas, wasserabweisend
+246|sp|Sport- und Businesstasche, 36–55 Liter
+247|re|Weekender aus gewachstem Canvas
+248|re|Herren-Reisetasche aus Leder, 20–35 Liter
+249|re|Geräumige Reisetasche mit Schultergurt
+250|sp|Grosse Sporttasche mit Schultergurt
+251|re|Reisetasche mit Schuhfach, auch als Rucksack
+252|re|Reisetasche aus Canvas mit Schultergurt
+253|re|Reisetasche mit Schultergurt
+254|sp|Sporttasche mit Schuhfach für Kurztrips
+255|re|Reisetasche aus Oxford-Stoff, bis 20 Liter
+256|re|Reisetasche mit Ausweis- und Handyfach
+257|sp|Kleine Sport- und Reisetasche, bis 20 Liter
+258|sp|Sporttasche mit Nass- und Trockenfach
+259|re|Grosse Business-Reisetasche aus Leder
+260|re|Retro-Reisetasche aus Leder, 51 cm
+261|re|Reisetasche aus Rindsleder, 20–35 Liter
+262|re|Handgepäck-Reisetasche, 20–35 Liter
+263|re|Reisetasche aus Canvas, bis 20 Liter
+264|re|Reisetasche in Lederoptik, 36–55 Liter
+265|re|Grosse Reisetasche aus Segeltuch
+266|re|Reisetasche aus Segeltuch und Leder
+267|re|Herren-Reisetasche aus Rindsleder
+268|sp|Sporttasche in Lederoptik mit Schuhfach
+269|re|Grosse Reisetasche aus Canvas
+270|re|Schlichte Reisetasche für Herren
+271|re|Geräumige Herren-Reisetasche aus Leder
+272|ak|Herren-Business-Tasche mit Laptopfach|v4
+273|rc|Canvas-Seesack im Retro-Look
+274|sp|Grosse Sporttasche in Jeans-Optik
+275|re|Wasserabweisende Reisetasche in Tarnoptik
+277|re|Reisetasche in Lederoptik, wasserabweisend
+278|re|Reisetasche mit Schuhfach und vielen Fächern
+279|sp|Fitnesstasche mit Nass- und Trockenfach
+280|re|Grosse taktische Reisetasche
+281|re|Grosse Reisetasche, auch als Rucksack
+282|re|Reisetasche mit Anzug- und Schuhfach
+284|sp|Sporttasche mit Schultergurt für Outdoor
+286|re|Reisetasche mit Nassfach, 50 × 28 × 20 cm
+287|sp|Leichte Sporttasche mit Nassfach
+288|sp|Sporttasche mit Nassfach, 20–35 Liter
+289|re|Grosse Sport- und Reisetasche mit vielen Fächern
+290|re|Robuste Outdoor-Reisetasche, 36–55 Liter
+291|rt|Grosser taktischer Rucksack, auch als Reisetasche|v3
+292|re|Grosse Reisetasche mit wasserabweisender Oberfläche
+293|sp|Sport- und Reisetasche mit Schuhfach, 45 Liter
+294|re|Geräumige Herren-Reisetasche aus Canvas
+295|re|Runde Reisetasche aus Leder
+296|sp|Sporttasche mit Nassfach, 36–55 Liter
+297|sp|Sporttasche mit Nassfach und Schriftzug
+298|sp|Sporttasche mit Schuhfach und vielen Fächern
+299|sp|Sport- und Fitnesstasche mit Schuhfach
+300|sp|Wasserabweisende Sporttasche mit Innenfach
+301|sp|Grosse Sporttasche mit Nassfach und Schuhfach
+302|re|Grosse Reisetasche und Rucksack in einem
+303|re|Reisetasche aus Oxford-Stoff, 52 cm
+304|re|Reisetasche mit Griffen, auch als Rucksack
+307|sp|Reise- und Sporttasche mit Nassfach
+308|re|Grosse Herren-Reisetasche mit vielen Fächern
+310|sp|Grosse Sporttasche für Training und Freizeit
+311|re|Grosse Reisetasche mit Kordelgriffen
+313|sp|Sporttasche mit Reissverschluss, 20–35 Liter
+314|re|Grosse Reisetasche aus Canvas mit Tragegriff
+315|re|Grosser Canvas-Seesack, auch als Rucksack
+316|re|Reisetasche aus Crazy-Horse-Leder
+317|re|Grosse Reisetasche aus Baumwoll-Canvas
+318|rj|Leichter Rucksack für Schule und Studium
+319|rl|Geräumiger Business-Rucksack
+320|rw|Trekkingrucksack mit 70 Litern
+321|rr|Grosser Reiserucksack in drei Grössen
+322|rl|Anti-Diebstahl-Rucksack mit USB-Anschluss
+323|rl|Laptop-Rucksack für Büro und Reise
+324|rr|Geräumiger Rucksack für Geschäftsreisen
+325|rr|Reiserucksack im Street-Style
+326|rr|Wasserabweisender Reiserucksack
+327|rs|Herren-Rucksack aus Nylon
+328|rj|Schlichter Schulrucksack
+329|rl|Leichter Business-Rucksack
+330|rt|Camouflage-Rucksack mit Zusatztaschen
+331|rc|Grosser Canvas-Reiserucksack
+332|rc|Rucksack aus Canvas und Leder
+333|rl|Business-Rucksack mit vielen Fächern
+334|rs|City-Rucksack für den Alltag
+335|rt|Taktischer Wanderrucksack
+336|rc|Retro-Rucksack aus Canvas für Herren
+337|rb|Wickelrucksack, wasserabweisend und robust
+338|rl|Laptop-Rucksack mit Trolley-Schlaufe
+339|rs|Vielseitiger Rucksack für Freizeit und Schule
+340|rl|Notebook-Rucksack fürs Büro
+341|rs|Leuchtender Rucksack mit USB-Anschluss
+342|rw|Outdoor-Rucksack zum Wandern
+343|rs|Schwarzer Rucksack in Lederoptik|v3
+344|rb|Wickelrucksack mit vielen Fächern
+345|rl|Laptop-Rucksack mit USB-Anschluss, wasserabweisend
+346|rs|Friseur-Rucksack für Werkzeug und Zubehör
+347|rs|Freizeit-Rucksack in Lederoptik
+348|rl|Business-Laptop-Rucksack aus Nylon, 47 × 32 × 13 cm
+349|rk|Kamerarucksack aus Canvas und Leder
+350|rc|Reiserucksack aus Canvas mit Lederdetails
+351|rc|Reiserucksack aus Canvas und Rindsleder
+352|rw|Leichter Trekkingrucksack, 11 Liter
+353|rl|Business-Laptop-Rucksack mit USB-Anschluss
+354|rs|Vielseitiger Rucksack mit vielen Fächern
+355|rl|Laptop-Rucksack mit Rückenpolster
+356|rs|Rucksack und Tasche für Zauberwürfel|v2
+357|rl|Herren-Rucksack für Laptop und Sport
+358|rw|Wasserabweisender Wanderrucksack
+359|rk|Kamerarucksack aus Canvas
+360|rj|Schulrucksack mit Leuchtstreifen|v4
+361|rk|Grosser Kamerarucksack für Spiegelreflexkameras
+362|rl|Laptop-Rucksack für Geschäft und Reise
+363|rl|Sportlicher Business-Rucksack in Lederoptik
+364|rl|Reise- und Business-Rucksack in Lederoptik
+365|rl|Laptop-Rucksack bis 15,6 Zoll
+366|rl|Schlanker Laptop-Rucksack
+367|rl|Laptop-Rucksack für Reisen und Freizeit
+368|rs|Rucksack mit 3D-Eule in Lederoptik
+369|rl|Anti-Diebstahl-Laptop-Rucksack
+370|rl|Wasserabweisender Business-Laptop-Rucksack
+371|rl|Geräumiger Laptop-Rucksack, wasserabweisend
+372|rl|Rucksack für Büro und Freizeit
+373|rl|Rucksack mit Laptopfach und viel Platz
+374|rl|Umhängerucksack mit einem Gurt, bis 13,6 Zoll
+375|rl|Anti-Diebstahl-Rucksack mit USB, wasserabweisend
+376|rs|Schlichter Herren-Rucksack aus Nylon
+377|le|Vintage-Lederrucksack mit Fronttaschen|v2
+378|rc|Rucksack aus Canvas in Tarnoptik
+379|ri|Schulrucksack für Kinder aus Nylon
+380|rl|Schlichter Laptop-Rucksack aus Nylon
+381|rc|Herren-Rucksack aus Canvas mit Überschlag
+382|rk|Kamerarucksack mit Laptopfach|v4
+383|rt|Grosser Tarn-Rucksack für Outdoor
+384|rc|Herren-Rucksack aus gewachstem Canvas
+385|rt|Outdoor-Rucksack für Abenteuer und Reisen
+386|rl|Business-Rucksack im Casual-Look
+387|rw|Faltbarer Outdoor-Rucksack
+388|rl|Rucksack mit USB-Ladeanschluss
+389|rc|Canvas-Rucksack mit Lederdetails
+390|rs|Grosser Rucksack aus Oxford-Stoff, 20–35 Liter
+391|rs|Sportrucksack mit Schlägerfach, 45 Liter
+392|rl|Business-Laptop-Rucksack, 20–35 Liter
+393|rl|Herren-Rucksack mit Hartschale
+394|le|Retro-Lederrucksack mit Trolley-Schlaufe|v1
+395|rc|Grosser Rucksack aus Canvas
+396|rw|Rucksack für Fitness und Wandern
+397|rr|Outdoor-Reiserucksack mit viel Stauraum
+399|rt|Taktischer Rucksack mit vielen Fächern
+400|rr|Grosser Reiserucksack
+401|rw|Leichter Outdoor-Rucksack mit USB-Anschluss
+402|rr|Reiserucksack mit Laptopfach
+403|rs|Freizeit- und Reiserucksack in Lederoptik
+404|rw|Faltbarer Sportrucksack, wasserabweisend
+405|rr|Reiserucksack aus Oxford-Stoff
+406|rr|Geräumiger Reiserucksack in Lederoptik
+407|rr|Reise- und Sportrucksack, 18 Liter
+408|rw|Geräumiger Rucksack zum Wandern und Reisen
+409|rc|Retro-Reiserucksack aus Canvas
+410|rr|Grosser Herren-Reiserucksack mit Überschlag
+411|rw|Leichter Outdoor-Rucksack, 20–35 Liter
+412|ri|Kinderrucksack mit Stern, wasserabweisend
+413|le|Rucksack aus Leder für Reise und Büro
+414|rr|Faltbarer Reiserucksack
+415|rr|Grosser Reiserucksack aus Oxford-Stoff
+416|rs|Schlichter Rucksack mit viel Platz
+417|rl|Geräumiger Laptop- und Reiserucksack
+418|rs|Faltbarer Rucksack für Freizeit und Reisen
+419|rc|Klassischer Canvas-Rucksack
+420|rc|Damen-Rucksack aus Canvas im College-Stil
+421|rc|Grosser Canvas-Rucksack im Street-Style
+423|x|Grosse Organizer-Tasche für Strickzeug
+424|sh|Shopper mit transparenter Hülle|v3
+426|br|Brusttasche aus Leder, Schwarz|v1
+427|br|Brusttasche für Herren
+428|br|Taktische Brusttasche für Outdoor
+432|br|Brusttasche mit zwei Gurten im Hip-Hop-Stil
+433|br|Dreieckige Brusttasche mit mehreren Fächern
+434|br|Brusttasche mit USB-Anschluss, wasserabweisend
+436|br|Angel-Umhängerucksack mit einem Gurt|v2
+437|br|Wasserabweisende Herren-Brusttasche
+438|br|Angel-Umhängerucksack aus Nylon, 39 × 23 × 15 cm
+440|br|Taktische Brusttasche mit verstellbaren Gurten
+441|hu|Sportliche Hüft- und Brusttasche
+442|br|Einfarbige Brusttasche für Herren
+443|br|Herren-Brusttasche aus Nylon, wasserabweisend
+445|br|Umhängerucksack mit einem Gurt für Outdoor
+446|br|Herren-Umhängerucksack mit einem Gurt|v1
+447|br|Kleine taktische Brusttasche
+448|br|Brusttasche für Herren mit mehreren Fächern
+449|hy|Reflektierender Laufgurt mit Handyfach
+450|hu|Motorrad-Hüfttasche im Punk-Look|v3
+452|br|Leichte Outdoor-Brusttasche
+453|br|Sportliche Herren-Brusttasche
+454|br|Umhängerucksack aus Oxford-Stoff für die Reise
+455|br|Kleine Brusttasche aus Leder
+456|br|Damen-Umhängerucksack mit einem Gurt
+460|br|Lässige Herren-Brusttasche aus Leder
+461|br|Schlichte Brusttasche für Sport und Freizeit
+462|br|Leichte Brusttasche fürs Studium
+464|br|Brusttasche mit Hartschale
+465|br|Taktische Brusttasche aus Nylon mit Reflektoren
+467|br|Brusttasche für Ausflug und Freizeit
+468|hu|Outdoor-Hüfttasche mit Schultergurten, Schwarz
+469|br|Angel-Umhängerucksack mit viel Stauraum
+470|br|Herren-Brusttasche mit USB-Anschluss
+471|br|Hip-Hop-Brusttasche mit Innenfach
+472|br|Brusttasche für Outdoor und Laufen
+473|br|Herren-Brusttasche in Lederoptik, 28 × 18 × 8 cm
+475|br|Herren-Brusttasche mit Klappfach
+476|br|Taktische Sport-Brusttasche, wasserabweisend
+478|br|Brusttasche mit Reflektoren
+479|br|Schlichte Herren-Brusttasche aus Leder
+481|br|Brusttasche aus Oxford-Stoff
+483|br|Brusttasche mit Flaschenfach
+484|br|Funktionale Outdoor-Brusttasche
+485|br|Kleine taktische Brusttasche, Camouflage
+486|br|Kleine Brusttasche aus Rindsleder
+487|br|Retro-Brusttasche aus Leder
+488|br|Vielseitige taktische Brusttasche

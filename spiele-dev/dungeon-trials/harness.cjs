@@ -18,6 +18,7 @@ class Element {
   addEventListener(k, f) { (this.listeners[k] ||= []).push(f); }
   querySelector(k) { return this.children.find(c => c.tagName === k) || null; }
   closest() { return null; }
+  focus() {}
   getContext() { return { createRadialGradient() { return { addColorStop() {} }; }, fillRect() {}, fillText() {} }; }
 }
 function game({ level = 0, station = false, master = false, clock = 0 } = {}) {
@@ -61,7 +62,7 @@ function game({ level = 0, station = false, master = false, clock = 0 } = {}) {
 function pair(host, guest) {
   const queue = [], sessions = [];
   for (const [i, g] of [host, guest].entries()) {
-    const session = { role: i === 0 ? 'host' : 'guest', code: 'ABCD', statusHandlers: [], messageHandlers: [],
+    const session = { role: i === 0 ? 'host' : 'guest', code: 'ABCD', ready: Promise.resolve(), statusHandlers: [], messageHandlers: [],
       onStatus(f) { this.statusHandlers.push(f); }, onMessage(f) { this.messageHandlers.push(f); },
       send(d) { queue.push({ from: i, data: JSON.parse(JSON.stringify(d)) }); } };
     sessions.push(session);

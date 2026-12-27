@@ -47,6 +47,17 @@ for (const titel of [
 }
 
 assert.equal(pruefeCjImportText({ ...deutsch, title: '' }).status, 'BLOCKED');
+// 27.12.2026: verbotene oder nachweispflichtige Geräte blockieren den Import (recht_sperre.mjs), auch wenn nur der Lieferantentitel sie verrät
+for (const [title, sourceTitle, html] of [
+  ['Radarwarner mit LED-Anzeige', 'Car LED Display', '<p>Das Gerät ist für das Auto und zeigt Signale auf der Anzeige.</p>'],
+  ['Haarentferner für den ganzen Körper', 'IPL Laser Hair Removal Device', '<p>Das Gerät ist für die Anwendung zu Hause und liegt gut in der Hand.</p>'],
+]) {
+  const r = pruefeCjImportText({ ...deutsch, title, sourceTitle, html });
+  assert.equal(r.status, 'BLOCKED', title);
+  assert.ok(r.gruende.some((g) => /Rechtssperre/.test(g)), title + ' ' + JSON.stringify(r.gruende));
+}
+assert.equal(pruefeCjImportText(deutsch).gruende.some((g) => /Rechtssperre/.test(g)), false);
+
 // 17.11.2026: Silber-Feingehaltsangaben blockieren den Import (Edelmetallkontrolle)
 for (const [title, html] of [
   ['Silberring mit Zirkonia', '<p>Der Ring ist aus 925 Sterlingsilber gefertigt und passt zu jedem Anlass.</p>'],

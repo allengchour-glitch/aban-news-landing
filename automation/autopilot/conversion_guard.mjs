@@ -2,12 +2,11 @@
 /* 🛡️ conversion_guard.mjs — READ-ONLY Funnel-Wächter: hält den Kaufweg 24/7 intakt
  *
  * Mehr Käufe = (a) mehr qualifizierter Traffic [User: Pixel/Kampagne/Pinterest] UND (b) ein Funnel
- * ohne Lecks. Dieses Tool sichert (b): prüft täglich, ob etwas KÄUFE BLOCKIERT, und schlägt per
- * Telegram Alarm. Prüft: aktive Rabatte (WELCOME10), alle 6 Policies, Landing-Collections
+ * ohne Lecks. Dieses Tool sichert (b): prüft täglich, ob etwas KÄUFE BLOCKIERT. Prüft: aktive Rabatte (WELCOME10), alle 6 Policies, Landing-Collections
  * (vorhanden + Produkte + im Onlineshop), aktive Produkte. NUR LESEN, ändert nichts. No-op ohne Creds.
  *
- * ENV: SHOPIFY_CLIENT_ID+SECRET (+SHOPIFY_SHOP) ODER SHOPIFY_ADMIN_TOKEN · [TELEGRAM_BOT_TOKEN+CHAT_ID]
- * Output: automation/autopilot/CONVERSION-GUARD.md (+ Telegram NUR bei Blocker).
+ * ENV: SHOPIFY_CLIENT_ID+SECRET (+SHOPIFY_SHOP) ODER SHOPIFY_ADMIN_TOKEN
+ * Output: automation/autopilot/CONVERSION-GUARD.md.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -73,9 +72,3 @@ ${ok.map(o => `- ${o}`).join('\n')}
 fs.writeFileSync(OUT, report);
 console.log(`${status} — ${blockers.length} Blocker, ${ok.length} ok.`);
 blockers.forEach(b => console.log('   🔴 ' + b));
-
-// Telegram NUR bei Blocker (kein Spam)
-const TT = process.env.TELEGRAM_BOT_TOKEN, CH = process.env.TELEGRAM_CHAT_ID;
-if (TT && CH && blockers.length) {
-  try { await fetch(`https://api.telegram.org/bot${TT}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: CH, text: `🛡️ Conversion-Guard ${today}: ${blockers.length} KAUF-BLOCKER!\n` + blockers.map(b => '• ' + b).join('\n'), disable_web_page_preview: true }) }); console.log('⚠️ Blocker-Alarm an Telegram gesendet.'); } catch {}
-}

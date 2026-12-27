@@ -1,0 +1,13 @@
+/* Prüft jede Strecke: Radien, Abstand zu sich selbst, Gefälle, Lage der Dinge. Zeichnet mit BILD=datei.svg einen Plan. */
+const R = require("../../js/prisma-rallye/kern.js"), D = require("../../js/prisma-rallye/strecken.js"); let rot = 0, svg = "", nr = 0;
+for (const n of Object.keys(D)) {
+  const S = R.strecke(D[n]), f = [], rad = Math.min(...S.k.map((k, i) => 1 / Math.max(1e-6, Math.abs(k)) - S.b[i])); let nah = 1e9, wo = 0;
+  for (let i = 0; i < S.n; i++) for (let j = i + 24; j < S.n; j++) { const w = Math.min(j - i, S.n - j + i) * S.ds; if (w < 60) continue; if (Math.abs(S.y[i] - S.y[j]) > 7) continue; const d = Math.hypot(S.x[i] - S.x[j], S.z[i] - S.z[j]) - S.b[i] - S.b[j] - 2 * S.rand; if (d < nah) nah = d, wo = i / S.n; }
+  const g = Math.max(...S.g.map(Math.abs)); if (rad < 7) f.push("zu eng: Innenradius " + rad.toFixed(1) + " bei " + (S.k.findIndex((k, i) => 1 / Math.abs(k) - S.b[i] === rad) / S.n).toFixed(2)); if (nah < 2) f.push("zu nah an sich selbst: " + nah.toFixed(1) + " bei " + wo.toFixed(2)); if (g > 0.2) f.push("zu steil " + g.toFixed(2));
+  for (const o of S.dinge) if (o.a === "rampe") { for (let s = o.s - 5; s < o.s + 52; s += 4) if (Math.abs(S.bei(S.k, s)) > 0.021) { f.push("Sprung in der Kurve bei " + (s / S.lang).toFixed(3) + " Radius " + (1 / Math.abs(S.bei(S.k, s))).toFixed(0)); break; } }
+  if (f.length) rot++; console.log(f.length ? "ROT  " : "gut  ", n.padEnd(13), Math.round(S.lang) + " m", "Innenradius", rad.toFixed(1), "Abstand", nah > 1e8 ? "-" : nah.toFixed(0), f.join(" | "));
+  const ox = 300 + (nr % 4) * 560, oz = 300 + Math.floor(nr / 4) * 520, F = { band: "#f0f", tor: "#f0f", pad: "#0c0", rampe: "#f80", loch: "#000", kiste: "#08f", kristall: "#0bb", insel: "#840", block: "#840", pendel: "#840", walze: "#840", eis: "#8df", matsch: "#a62" }; nr++;
+  svg += `<g transform="translate(${ox},${oz})"><path d="M${[...S.x].map((x, i) => x.toFixed(0) + " " + S.z[i].toFixed(0)).join("L")}Z" fill="none" stroke="#bbb" stroke-width="18"/><text x="-60" y="-240" font-size="24">${D[n].name}</text>` + S.dinge.map((o) => { const p = S.ort(o.s, o.q); return `<circle cx="${p[0].toFixed(0)}" cy="${p[2].toFixed(0)}" r="4" fill="${F[o.a]}"/>`; }).join("") + [...Array(20)].map((_, i) => { const p = S.ort(i / 20 * S.lang, 22); return `<text x="${p[0].toFixed(0)}" y="${p[2].toFixed(0)}" font-size="13">${i * 5}</text>`; }).join("") + "</g>";
+}
+if (process.env.BILD) require("fs").writeFileSync(process.env.BILD, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2300 1600"><rect width="2300" height="1600" fill="#fff"/>${svg}</svg>`);
+process.exitCode = rot ? 1 : 0;

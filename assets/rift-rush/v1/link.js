@@ -22,16 +22,19 @@ const RoomLink=(()=>{
       return extended
     }catch{return config}
   }
+  // Einladung von der Spieleseite: ?gastgeber=CODE öffnet einmal genau diesen Raum.
+  let vorgabe=(/[?&]gastgeber=([A-HJ-NP-Z]{6})(?:&|$)/.exec(location.search)||[])[1]||'';
   function connect(code,handlers){
     const hosting=code==='';
     const local=['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('mp')==='local';
     const servers=local?[{host:'127.0.0.1',port:9012,secure:false,config:{iceServers:[]}}]:
       ['0.peerjs.com','peerjs.92k.de'].map(host=>({host,port:443,secure:true}));
     const channels=new Map();
-    let peer,server=0,timer,retry,opened=false,closed=false,collisions=0,miss=false;
+    let peer,unwatch,server=0,timer,retry,opened=false,closed=false,collisions=0,miss=false;
 
     function dispose(){
       clearTimeout(timer);clearTimeout(retry);
+      unwatch?.();unwatch=null;
       const old=peer;peer=null;
       channels.clear();
       if(old)old.destroy()
@@ -48,6 +51,18 @@ const RoomLink=(()=>{
       dispose();
       if(++server<servers.length)start();
       else fail(miss?'Raum nicht gefunden. Prüfe den Code.':'Verbindung fehlgeschlagen. Prüfe dein Netz und versuche es erneut.')
+    }
+    // Bei einem kurz unterbrochenen Beitritt einmal neu verbinden.
+    // Nach der Platzvergabe und beim Verlassen nie automatisch neu beitreten.
+    // Ist der Raum noch nicht da, verschickt der Gastgeber meist gerade den Link: eine Minute weitersuchen.
+    let retried=false;
+    const bis=Date.now()+60000;
+    function joinFailed(delay=450){
+      if(hosting||retried&&!(miss&&Date.now()<bis)){tryNext();return}
+      if(retried)server=(server+1)%servers.length;
+      retried=true;
+      dispose();
+      retry=setTimeout(start,delay)
     }
     function send(id,obj){
       if(closed||!opened||!obj||typeof obj!=='object')return;
@@ -116,15 +131,15 @@ const RoomLink=(()=>{
       if(!window.Peer||!window.RTCPeerConnection){
         fail('Online spielen erfordert einen Browser mit WebRTC.');return
       }
-      if(hosting)code=randomId(6);
+      if(hosting){code=vorgabe||randomId(6);vorgabe=''}
       if(!/^[A-Z]{6}$/.test(code)){fail('Der Raumcode hat sechs Buchstaben.');return}
       let source;
       try{
-        const options=local?servers[server]:{...servers[server],config:iceConfig()};
+        const options=local?servers[server]:window.AbanNet?AbanNet.options(servers[server]):{...servers[server],config:iceConfig()};
         source=peer=new Peer(prefix+(hosting?code:randomId(18)),options)
       }
       catch{fail('Der Browser konnte die Online-Verbindung nicht starten.');return}
-      timer=setTimeout(tryNext,hosting?9000:12000);
+      timer=setTimeout(joinFailed,hosting?9000:12000);
       source.on('open',()=>{
         if(source!==peer||opened)return;
         if(hosting){opened=true;clearTimeout(timer);handlers.open(code,0)}
@@ -140,11 +155,22 @@ const RoomLink=(()=>{
       source.on('error',err=>{
         if(source!==peer||opened)return;
         if(err.type==='unavailable-id'&&collisions++<2){dispose();start();return}
-        if(err.type==='peer-unavailable')miss=true;
+        if(err.type==='network'||err.type==='webrtc'){joinFailed();return}
+        // Der Gastgeber kann nach dem Teilen gerade denselben Code neu anmelden.
+        if(err.type==='peer-unavailable'&&!hosting){
+          miss=true;
+          if(!retried)handlers.retry?.();
+          joinFailed(1800);return
+        }
         tryNext()
       });
       // Ein Ausfall der Vermittlung beendet laufende Direktverbindungen nicht.
-      source.on('disconnected',()=>{
+      if(window.AbanNet){
+        unwatch=AbanNet.watch(source,{
+          active:()=>source===peer&&!closed,
+          status:online=>{if(hosting&&opened)handlers.signal?.(online)}
+        })
+      }else source.on('disconnected',()=>{
         if(source!==peer||!opened)return;
         clearTimeout(retry);
         retry=setTimeout(()=>{

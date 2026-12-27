@@ -1,0 +1,109 @@
+name: Neue Artikel prüfen und einordnen
+
+# Jeden Tag über alle Artikel der letzten Tage, egal welcher Importer sie angelegt hat:
+#   1. rechtlich Heikles (Laser, Störsender, Medizin, Schutzausrüstung …) auf Entwurf, englische Namen und Wirkversprechen mit dem Tag «name-pruefen» markieren,
+#      Karat und «goldplattiert» auf vergoldetem Schmuck zu «vergoldet» berichtigen, wörtlich übersetzte Auswahlnamen («Lotuswurzel») ersetzen
+#   2. fehlende Kategorie-Tags nachtragen, damit die Artikel auf den Kategorieseiten erscheinen
+#   3. Produktlisten in den Ratgebern pflegen (jeder Ratgeber einmal pro Woche)
+#   4. montags: Ist bei einem Artikel nur noch ein Zubehörteil kaufbar oder vorausgewählt? (automation/nur_zubehoer_pruefen.mjs, Stopp: dropship/NUR-ZUBEHOER-FREI.txt löschen)
+# Aufruf aus tages-update.yml (kein eigener Zeitplan) oder von Hand. Stopp: dropship/NEUIMPORT-PRUEFEN-FREI.txt bzw. KATEGORIEN-NACHZIEHEN-FREI.txt bzw. RATGEBER-LISTEN-FREI.txt löschen.
+# Skripte: automation/neuimport_pruefen.mjs, automation/kategorien_nachziehen.mjs, automation/ratgeber_listen.mjs · Doku: dropship/nachtlauf-2712/README.md
+
+on:
+  workflow_call:
+    inputs:
+      live:
+        description: 'schreiben'
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'schreiben (sonst Trockenlauf)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neue-artikel
+  cancel-in-progress: false
+
+jobs:
+  neue-artikel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /automation/*.mjs
+            /automation/lib/
+            /dropship/mode-taxonomie-2610/
+            /dropship/taxonomie-2610-b/
+            /dropship/gold-bazg-1711/karat-werkzeug/regeln.mjs
+            /dropship/NEUIMPORT-PRUEFEN-FREI.txt
+            /dropship/KATEGORIEN-NACHZIEHEN-FREI.txt
+            /dropship/ratgeber-listen/
+            /dropship/RATGEBER-LISTEN-FREI.txt
+            /dropship/NUR-ZUBEHOER-FREI.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests (nachgestelltes Shopify, kein Netz)
+        run: |
+          node automation/lib/gold_angaben_test.mjs
+          node automation/lib/auswahl_deutsch_test.mjs
+          node automation/neuimport_pruefen_test.mjs
+          node automation/kategorien_nachziehen_test.mjs
+          node automation/ratgeber_listen_test.mjs
+          node automation/lib/nur_zubehoer_test.mjs
+          node automation/nur_zubehoer_pruefen_test.mjs
+      - name: Rechte und Namen
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ inputs.live && '1' || '0' }}
+        run: node automation/neuimport_pruefen.mjs
+      - name: Kategorien (Mode, Schuhe, Taschen, Schmuck und alles Übrige)
+        if: always()
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ inputs.live && '1' || '0' }}
+          MODE_BEREICHE: bekleidung,schuhe,taschen,accessoires
+          SCHMUCK: '1'
+        run: node automation/kategorien_nachziehen.mjs
+      - name: Kategorien (Beauty, Wohnen, Tiere, Spielzeug, Sport, Auto, Elektronik, Rucksäcke …)
+        if: always()
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ inputs.live && '1' || '0' }}
+          BEREICHE: alle
+        run: node automation/kategorien_nachziehen.mjs
+      - name: Produktlisten in den Ratgebern (ein Siebtel je Tag)
+        if: always()
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ inputs.live && '1' || '0' }}
+          TEIL: auto
+        run: node automation/ratgeber_listen.mjs
+      - name: Nur noch Zubehör kaufbar? (montags, alle Artikel)
+        if: always()
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ inputs.live && '1' || '0' }}
+          NUR_MONTAG: '1'
+        run: node --max-old-space-size=6000 automation/nur_zubehoer_pruefen.mjs

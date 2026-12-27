@@ -20,8 +20,8 @@ const SONDE = `function(was,arg){
   function geh(x0,z0,x1,z1){camA=0;s.x=x0;s.z=z0;s.state="steer";
     for(var n=0;n<400;n++){var dx=x1-s.x,dz=z1-s.z,d=Math.hypot(dx,dz);if(d<0.3)break;steerMove(s,{x:dx/d,z:dz/d},0.05,false);}
     return +Math.hypot(x1-s.x,z1-s.z).toFixed(2);}
-  if(was==="bauen"){propsBauen();return PROP_ZAHL;}
-  if(was==="stadt"){propsBauen();var out={stamm:[],mast:[],klein:[],gross:[]};
+  if(was==="bauen"){gruenRetten();propsBauen();if(unterholzRetten()>0)propsBauen();return PROP_ZAHL;}
+  if(was==="stadt"){gruenRetten();propsBauen();if(unterholzRetten()>0)propsBauen();var out={stamm:[],mast:[],klein:[],gross:[]};
     PROP_LISTE.forEach(function(e){out[e[1]].push(e);});
     var erg={namen:{}};PROP_LISTE.forEach(function(e){if(e[1]==="gross")erg.namen[e[0]]=1;});erg.namen=Object.keys(erg.namen);
     Object.keys(out).forEach(function(art){var L=out[art],schritt=Math.max(1,Math.floor(L.length/(arg*1.6))),r={zahl:L.length,geprueft:0,haelt:0,durch:[],raus:0,rausRot:[]};
@@ -49,7 +49,7 @@ const SONDE = `function(was,arg){
       for(var i=-1;i<=3&&ok;i++){if(furnAt(x+i,y))ok=false;["0","1"].forEach(function(dd){if(walls[(x+i)+","+y+","+dd]||walls[(x+i)+","+(y+1)+","+dd])ok=false;});}
       if(ok&&!inSolid(cx(x),cz(y))&&!imWasser(cx(x),cz(y)))return [x,y];}
     return null;}
-  if(was==="strasse"){propsBauen();var n=0,rot=[];
+  if(was==="strasse"){gruenRetten();propsBauen();if(unterholzRetten()>0)propsBauen();var n=0,rot=[];
     STADT.plan.roads.forEach(function(r,ri){var dx=r.b[0]-r.a[0],dz=r.b[1]-r.a[1],len=Math.hypot(dx,dz),ux=dx/len,uz=dz/len;
       /* Achse und beide Spurmitten, alle 3 m */
       [0,-r.w/4,r.w/4].forEach(function(o){for(var t=0;t<=len;t+=3){var x=r.a[0]+ux*t-uz*o,z=r.a[1]+uz*t+ux*o;n++;if(imProp(x,z))rot.push(ri+"@"+x.toFixed(0)+"|"+z.toFixed(0));}});});

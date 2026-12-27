@@ -2,7 +2,7 @@
 function musicURL(key){return '/audio/rift-rush/v1/'+key+'.mp3'}
 const AudioFX = (() => {
   let ctx,master,fx,music,noise,current,pending=0,serial=0
-  let mode='off',fxLevel=.68,musicLevel=.68,stage=0,selection=0,intensity=0
+  let mode='off',fxLevel=.68,musicLevel=0,stage=0,selection=0,intensity=0
   const tracks=Object.freeze(['Auto','Stormbreak','Overdrive','Crimson Eclipse','Dawn of Rivals','Hikari no Saki e'])
   const files=['','stormbreak','overdrive','eclipse','dawn','opening']
   const arenaSong=[5,2,3,2,5,3,3,1]
@@ -21,6 +21,8 @@ const AudioFX = (() => {
     }
   }
   const last = new Map()
+  const boneSounds = new Map()
+  let nextCrack = 0
   const clamp = v => Math.max(0, Math.min(1, Number(v) || 0))
   const hz = n => 440 * Math.pow(2, (n - 69) / 12)
   const now = () => ctx.currentTime
@@ -32,6 +34,56 @@ const AudioFX = (() => {
     g.gain.value = level
     g.connect(dest)
     return g
+  }
+
+  // Die kurzen Impulse beim Freischalten einmal zusammenmischen.
+  // Auch im Viererkampf braucht ein Bruch nur eine einzige Audioquelle.
+  function boneSound(name, grain) {
+    const rate = 24000
+    const finish = name === 'shatter', bounce = name === 'crunch'
+    const length = finish ? 350 : bounce ? 153 : 218
+    const buffer = ctx.createBuffer(1, length * 24, rate)
+    const samples = buffer.getChannelData(0)
+    // Kurzer harter Anriss, dann zwei unharmonische, absinkende Resonanzen.
+    function snap(ms, pitch, decay, gain, roughness = .57) {
+      const start = Math.round(ms * 24), frames = Math.round(decay * 24)
+      const fade = Math.exp(-7 / frames), step = 2 * Math.PI * pitch / rate
+      let phase = 0, env = 1, low = 0
+      for (let j = 0; j < frames && j+start < samples.length; j++) {
+        const n = grain[start+j]
+        low += (n-low)*.42
+        const grit = (n-low)*env + low*.65
+        phase += step*(.82 + .53*env*env)
+        const shell = Math.sin(phase) + Math.sin(phase*2.31)*env*.52
+        samples[start+j] += Math.min(1,j/10)*env*gain*(shell*.55 + grit*roughness)
+        env *= fade
+      }
+    }
+    if (finish) {
+      // Versetzte Bruchfolge, tiefer Nachschlag und auslaufende Splitter.
+      snap(0,1180,47,.58)
+      snap(12,435,103,.54)
+      snap(52,2050,32,.51,.96)
+      snap(77,820,95,.78,.85)
+      snap(85,187,265,.45,.23)
+      ;[96,109,131,160,198,251].forEach((ms,i)=>snap(ms,1690-i*197,41,.43/(1+i*.51),1))
+    } else if (bounce) {
+      // Enges, raues Knirschen beim Abprall.
+      snap(0,365,153,.53,.43)
+      ;[2,9,19,27,41,61,74].forEach((ms,i)=>snap(ms,1370-i*155,38,.47/(1+i*.22),1.12))
+    } else {
+      // Trockener Doppelknack mit einer klaren Pause vor dem zweiten Riss.
+      snap(0,1380,42,.63,.92)
+      snap(5,490,84,.46)
+      snap(19,2020,27,.34)
+      snap(48,905,62,.82,.85)
+      snap(54,267,164,.41,.25)
+      snap(68,1770,33,.39)
+      snap(94,748,40,.23,.97)
+    }
+    // Spitzen vor dem gemeinsamen Limiter weich abfangen.
+    for (let i=0; i<samples.length; i++) samples[i] = .69*Math.tanh(samples[i]*1.38)
+    return buffer
   }
 
   function unlock() {
@@ -54,6 +106,7 @@ const AudioFX = (() => {
       noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate)
       const data = noise.getChannelData(0)
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
+      for (const name of ['fracture','crunch','shatter']) boneSounds.set(name,boneSound(name,data))
       document.addEventListener('visibilitychange', () => {
         glide(master, document.hidden ? 0 : .91)
         balance()
@@ -136,8 +189,22 @@ const AudioFX = (() => {
     if (suppressed) return
     if (!ctx || !fxLevel || document.hidden) return
     const t = now() + .004
+    const crack = boneSounds.get(name)
+    if (crack) {
+      // Gleichzeitig getroffene Gegner teilen sich den Ton. Ein K. o. hat Vorrang.
+      const finish = name === 'shatter'
+      if (finish ? t - (last.get(name) ?? -1) < .25 : t < nextCrack) return
+      nextCrack = t + (finish ? .18 : .08)
+      last.set(name,t)
+      const source = ctx.createBufferSource()
+      source.buffer = crack
+      source.playbackRate.value = .94 + Math.random()*.12
+      source.connect(fx)
+      source.start(t)
+      return
+    }
     const gap = name === 'hover' ? .075 : name === 'hit' ? .032 :
-      name === 'crusher' ? .076 : name === 'rupture' ? .16 : name === 'overkill' ? .32 : .05
+      name === 'crusher' ? .076 : name === 'rupture' || name === 'breakout' ? .16 : name === 'overkill' ? .32 : .05
     if (last.has(name) && t - last.get(name) < gap) return
     last.set(name, t)
     const r = .93 + .14 * Math.random()
@@ -151,7 +218,7 @@ const AudioFX = (() => {
       tone(d, 'triangle', hz(note), 0, len, level)
       tone(d, 'sine', hz(note)*2.01, 0, len*.55, level*.45)
     }
-    if (['go', 'smash', 'clash', 'ult', 'ko', 'win', 'lose', 'nova', 'counter', 'ascend', 'crusher', 'rupture'].includes(name) && current?.duck) {
+    if (['go', 'smash', 'clash', 'ult', 'ko', 'win', 'lose', 'nova', 'counter', 'ascend', 'crusher', 'rupture', 'showdown'].includes(name) && current?.duck) {
       const duck = current.duck
       const short = name === 'smash' || name === 'crusher'
       duck.gain.cancelScheduledValues(t)
@@ -246,6 +313,35 @@ const AudioFX = (() => {
         tone(0, 'triangle', 147, 880, .66, .15, { attack: .42 })
         tone(0, 'sine', 222, 887, .62, .115, { attack: .34 })
         air(0, 150, 4900, .78, .25, { attack: .52 })
+        break
+      case 'riftOpen':
+        // Der Kern zieht Luft ein und rastet mit einem hellen Klirren ein.
+        air(0,260,4850,.39,.37,{attack:.24})
+        tone(0,'triangle',118,710,.37,.23,{attack:.23,knee:[.26,705]})
+        tone(.24,'sine',732,702,.31,.17,{hold:.032})
+        tone(.249,'sine',1730,1690,.23,.099)
+        break
+      case 'riftTake':
+        // Schneller Energieschub mit dem Oberton des Kerns.
+        tone(0,'sine',215,66,.205,.4,{knee:[.04,93]})
+        air(0,930,6100,.18,.34,{attack:.034})
+        tone(.008,'triangle',255,1870,.18,.25,{knee:[.084,1610],hold:.078})
+        tone(.088,'sine',1675,1700,.25,.15,{hold:.026})
+        break
+      case 'breakout':
+        // Breite Druckwelle mit rauer Mitte für kleine Lautsprecher.
+        air(0,5100,380,.25,.61,{hold:.012})
+        tone(.004,'sine',192,39,.36,.55,{knee:[.046,81],hold:.039})
+        tone(.008,'sawtooth',337,75,.29,.26,{filter:[2050,195],hold:.033})
+        air(.052,370,2790,.31,.47,{attack:.049})
+        break
+      case 'showdown':
+        // Zwei gegenläufige Schnitte treffen sich im Schlussakzent.
+        air(0,670,7050,.17,.49,{attack:.056,pan:-.58})
+        air(.108,6400,310,.35,.55,{hold:.027,pan:.58})
+        tone(.112,'sine',178,40,.46,.52,{knee:[.073,67],hold:.081})
+        tone(.119,'sawtooth',267,64,.39,.24,{filter:[1510,133],hold:.065})
+        tone(.126,'triangle',2330,723,.414,.18,{knee:[.025,910],hold:.046})
         break
       case 'shot':
         tone(0, 'sawtooth', 915*r, 48, .28, .185, { filter: [2400, 181] })

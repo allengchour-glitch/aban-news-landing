@@ -31,6 +31,7 @@ async function cross(p, z) {
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto("http://localhost:8120/neon-zusammen.html?mp=local");
   await wait(p, () => window.__zs);
+  await p.locator("#andereWege").evaluate((e) => (e.open = true));
   await p.click("#tHostBtn");
   await p.click("#copyInvite");
   const link = await p.evaluate(() => navigator.clipboard.readText());
@@ -148,47 +149,7 @@ async function cross(p, z) {
     "Nochmal führt in eine frische Lobby ohne alte Raum-Einladung",
     !new URL(p.url()).searchParams.has("raum"),
   );
-  // Kleine Portrait- und Querformate: Ziele lassen Platz für Daumen und Figuren.
-  const mc = await browser.newContext({
-    viewport: { width: 360, height: 640 },
-    isMobile: true,
-    hasTouch: true,
-    deviceScaleFactor: 1,
-  });
-  const m = await mc.newPage();
-  await m.goto("http://localhost:8120/neon-zusammen.html");
-  await wait(m, () => window.__zs);
-  await m.click("#startBtn");
-  await m.waitForTimeout(300);
-  await m.screenshot({ path: OUT + "/after-mobile-small.png" });
-  check(
-    "360×640: Aufgabenpanel liegt über den Figurenlabels",
-    await m.evaluate(
-      () =>
-        document.getElementById("objective").getBoundingClientRect().bottom <
-        document.getElementById("playerEmber").getBoundingClientRect().top,
-    ),
-  );
-  await m.setViewportSize({ width: 844, height: 390 });
-  await m.waitForTimeout(300);
-  await m.screenshot({ path: OUT + "/after-mobile-landscape.png" });
-  check(
-    "844×390: Aufgabenpanel verdeckt weder Steuerung noch Figurenlabels",
-    await m.evaluate(() => {
-      const o = document.getElementById("objective").getBoundingClientRect();
-      const overlaps = (a, b) =>
-        a.left < b.right && a.right > b.left &&
-        a.top < b.bottom && a.bottom > b.top;
-      return o.left >= 0 && o.top >= 0 &&
-        o.right <= innerWidth && o.bottom <= innerHeight &&
-        ["stick", "bAct", "bSwap", "bPing", "playerEmber", "playerAqua"].every((id) => {
-          const el = document.getElementById(id);
-          return getComputedStyle(el).display === "none" ||
-            !overlaps(o, el.getBoundingClientRect());
-        });
-    }),
-  );
-  await mc.close();
+  // Hochkant und quer: das Spielfeld bleibt frei, siehe layout.cjs für alle Lagen und Kammern.
   const fallback = await c.newPage();
   await fallback.route("**/assets/tempel-zwei/cover-v1.webp", (r) => r.abort());
   await fallback.goto("http://localhost:8120/neon-zusammen.html");

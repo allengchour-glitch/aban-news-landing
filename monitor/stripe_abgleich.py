@@ -86,16 +86,22 @@ def passt(abo, session, vertrag, link, jetzt):
     )
 
 
-def pruefen(abos, client, link, jetzt=None):
+def pruefen(abos, client, link, jetzt=None, *, auftrag=None):
+    """Lokal immer die ganze Liste prüfen, bei Einzelübergabe nur das gewählte Abo abrufen."""
     gesehen = set()
+    auswahl = []
     for nr, abo in enumerate(abos, 1):
         sid = abo.get("stripe_abo")
         if (not isinstance(sid, str) or not re.fullmatch(r"sub_[A-Za-z0-9]+", sid)
                 or sid in gesehen or not re.fullmatch(r"[^@\s]+@[^@\s]+", abo.get("email", ""))):
             raise ValueError(f"Stripe-Zuordnung oder E-Mail bei Eintrag {nr} fehlt oder ist uneindeutig.")
         gesehen.add(sid)
+        if auftrag is None or abo.get("id") == auftrag:
+            auswahl.append((nr, abo))
 
-    for nr, abo in enumerate(abos, 1):
+    if auftrag is not None and len(auswahl) != 1:
+        raise ValueError("Auftrag fehlt in der aktuellen Aboliste oder ist uneindeutig.")
+    for nr, abo in auswahl:
         sid = abo["stripe_abo"]
         try:
             sessions = client.v1.checkout.sessions.list(params={

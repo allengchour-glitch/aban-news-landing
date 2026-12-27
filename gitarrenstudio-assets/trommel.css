@@ -1,0 +1,101 @@
+/* Drumming im Gitarrenstudio */
+.paths #drumPath{color:var(--gold);gap:5px}
+.paths #drumPath[aria-pressed=true]{background:var(--gold);color:#24190b}
+#drumPath i{display:none;font-style:normal}
+#drumPath b{font-weight:800}
+#drumPath b span{display:inline}
+.trommeln #snapLevels,.trommeln #nowPlaying,.drSpielt #photo :is(.spot,#listen,#voice),
+.trommeln .studying #trommel,.trommeln .teaching #trommel{display:none}
+.drSpielt #unterricht,.drSpielt .controls,.drSpielt .sheet{display:none}
+.trommeln #category{color:var(--gold)}
+.trommeln #photo #listen{background:var(--gold)}
+#trommel{padding:14px 20px 10px;background:linear-gradient(150deg,#222925,#171e1b 80%);border-bottom:1px solid #424a43}
+#trommel button{min-height:42px}
+.drHead,.drStatus,.drTempo,.drActions,#drFoot,#drEnd{display:flex;align-items:center;gap:8px}
+.drHead>*{background:#131916;border:1px solid #38413b;border-radius:11px}
+.drHead button{width:44px;padding:0}
+.drHead button svg{width:16px}
+#drPrev svg{transform:rotate(180deg)}
+#drStep{font-weight:800;min-width:0;padding:0 10px;height:42px;flex:1}
+#drProgress,#drGrid,#drPads{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+#drProgress{margin:10px 0 4px;gap:4px}
+#drProgress i{border-radius:3px;height:3px;background:#424e48}
+#drProgress .played{background:#b8f672}
+#drProgress .selected{background:var(--gold)}
+.drStatus,#drFoot{justify-content:space-between}
+#drTurn{font-size:17px;line-height:1.18}
+.drTempo{gap:0;white-space:nowrap}
+.drTempo button{padding:0 3px;min-width:38px;font-size:19px}
+#drBpm{font-size:13px;font-variant-numeric:tabular-nums;color:#d0dbd4}
+#drGrid>div{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 0;background:#303833;border:1px solid #455049;border-radius:13px;color:#bec8c1;min-height:57px}
+#drGrid [data-sound=K],#drPads [data-drum=K]{--tint:#ffba68;--shade:#3e3020}
+#drGrid [data-sound=N],#drPads [data-drum=N]{--tint:#ffa0ce;--shade:#402737}
+#drGrid:not(.count)>div[data-sound=K],#drGrid:not(.count)>div[data-sound=N],#drPads button{background:var(--shade);color:var(--tint);border:1px solid color-mix(in srgb,var(--tint) 34%,transparent)}
+#drGrid b{font-size:22px;line-height:1.04;font-weight:800}
+#drGrid span{font-weight:750;font-size:14px}
+#drGrid small{font-size:11px;font-weight:750}
+#drGrid>div.active{box-shadow:0 0 0 2px currentColor inset}
+#drGrid:not(.count)>div.active[data-sound=K],#drGrid:not(.count)>div.active[data-sound=N],#drPads button.tap{background:var(--tint);color:#171310;box-shadow:none}
+#drTip{font-size:14px;line-height:1.45;padding:10px 1px;color:#dae2dc;min-height:60px}
+.drActions>button,.drHead button{background:#303b35}
+#drAgain{min-width:44px;padding:0}
+#drGo{flex:1;background:var(--green);color:#16200f}
+#drPads{margin-top:10px;touch-action:manipulation}
+#drPads button{min-height:65px;user-select:none;-webkit-user-select:none;cursor:pointer;font-size:18px;gap:8px;touch-action:manipulation;transition:none}
+#drPads svg{width:36px;height:30px;stroke-width:2.5px}
+#drPads small{font-size:12px;font-weight:650}
+#drFoot{font-size:13px;color:#c0cfc3;line-height:1.3}
+#drMic button{font-size:12px;color:var(--green);padding:0 1px;gap:4px}
+#drMic svg{width:16px}
+#drVoice #reiseMeldung{color:var(--green)}
+#drEnd{flex-wrap:wrap}
+#drEnd button{flex:auto;background:#2a3831}
+#drTrip{color:var(--green)}
+@media(max-width:1150px){
+  .paths button svg,.paths #percPath span,.paths #proPath span{display:none}
+  .paths button{padding:0 5px}
+}
+@media(max-width:600px){
+  .paths{gap:1px}
+  .paths button{font-size:12px;padding:0 4px}
+  #trommel{padding:10px 12px 5px}
+  #drGrid{gap:6px}
+  #drGrid>div{flex-direction:column;gap:0;padding:8px 0;line-height:1.3}
+  #drGrid span{font-size:12px}
+  #drGrid small{font-size:10px}
+  #drTip{font-size:13px;padding:8px 0;min-height:66px}
+  #drTurn{font-size:15px}
+  #drFoot{font-size:12px;min-height:48px}
+  #drStep{font-size:14px;padding:0 6px}
+  #drPads button{display:grid;grid-template-columns:auto auto;justify-items:start;gap:0 8px;padding:5px;font-size:17px}
+  #drPads svg{grid-row:span 2;width:28px}
+  #drPads small{font-size:11px}
+  .drActions button{font-size:13px;gap:5px;padding:0 10px}
+  .drActions,.drHead{gap:6px}
+}
+@media(max-width:470px){
+  #drumPath b span{display:none}
+  #drumPath b i{display:inline}
+  .paths button{flex:auto;padding:0 2px}
+}
+@media(max-width:375px){
+  .paths button{font-size:11px;padding:0 1px}
+  .drActions #drGo svg{display:none}
+  #drStep{font-size:13px}
+  #drTip{min-height:78px}
+}
+@media(max-width:345px){
+  #drPads button{gap:0 5px}
+  #drPads button svg{width:22px}
+  .drActions #drCheck svg{display:none}
+  #drStep{font-size:12px}
+  .paths button{font-size:10.5px}
+}
+#drMode{width:100%;border-radius:0;color:var(--tap);font-size:13px;min-height:46px}
+#drMode svg{width:16px;transform:rotate(90deg)}
+#drMode[aria-expanded=true] svg{transform:rotate(-90deg)}
+.trommeln:not(.drFree) .stage>:is(.sheet,.controls,#unterricht),.trommeln:not(.drFree) #photo #voice,
+.drSpielt #drMode,.drFree #trommel,.trommeln .teaching #drMode,.trommeln .studying #drMode{display:none}
+@media(max-width:345px){#drMode{font-size:12px}}
+#drGoal{color:var(--tap);padding:0;font-size:14px}
+@media(max-width:365px){#drGoal{font-size:12px}.drTempo button{min-width:34px}}

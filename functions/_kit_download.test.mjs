@@ -64,7 +64,7 @@ assert.equal((await request({fail:true})).status,502);checks++;
 for(const body of [null,{},'kein Objekt']){assert.equal((await request({body})).status,502);checks++;}
 assert.equal((await request({body:{...paid,metadata:{}}})).status,422);checks++;
 for(const slug of [123,{},[],true]){
- const r=await request({body:{...paid,metadata:{slug}}});assert.equal(r.status,422);assert.equal(r.assetCalls,0);assert.ok(!r.data.url);checks++;
+ const r=await request({body:{...paid,metadata:{slug}}});assert.equal(r.status,422);assert.equal(r.data.code,'product_unassigned');assert.equal(r.assetCalls,0);assert.ok(!r.data.url);checks++;
 }
 {
  const r=await request({body:{...paid,metadata:{slug:'Demo_Kit'}}});assert.equal(r.status,200);assert.equal(r.assetCalls,1);checks++;
@@ -73,7 +73,7 @@ for(const slug of [123,{},[],true]){
  const r=await request({config:{...env,ASSETS:null}});assert.equal(r.status,503);assert.equal(r.calls,0);assert.equal(r.assetCalls,0);checks++;
 }
 for(const fileStatus of [301,302,404,429,500]){
- const r=await request({fileStatus});assert.equal(r.status,503);assert.equal(r.calls,1);assert.equal(r.assetCalls,1);assert.ok(!r.data.url);checks++;
+ const r=await request({fileStatus});assert.equal(r.status,503);assert.equal(r.data.code,"file_unavailable");assert.equal(r.calls,1);assert.equal(r.assetCalls,1);assert.ok(!r.data.url);checks++;
 }
 for(const fileType of ['text/html','application/json',null]){
  const r=await request({fileType});assert.equal(r.status,503);assert.ok(!r.data.url);checks++;
@@ -85,10 +85,10 @@ for(const fileType of ['application/zip','application/x-zip-compressed','applica
  const r=await request({fileType,fileSize:null});assert.equal(r.status,200);assert.equal(r.assetCalls,1);assert.ok(r.data.url);checks++;
 }
 {
- const r=await request({fileFail:true});assert.equal(r.status,503);assert.equal(r.assetCalls,1);assert.ok(!r.data.url);checks++;
+ const r=await request({fileFail:true});assert.equal(r.status,503);assert.equal(r.data.code,"file_unavailable");assert.equal(r.assetCalls,1);assert.ok(!r.data.url);checks++;
 }
 {
- const start=Date.now(),r=await request({fileHang:true});assert.equal(r.status,503);assert.ok(Date.now()-start<6000);assert.equal(r.assetCalls,1);assert.ok(!r.data.url);checks++;
+ const start=Date.now(),r=await request({fileHang:true});assert.equal(r.status,503);assert.equal(r.data.code,"file_unavailable");assert.ok(Date.now()-start<6000);assert.equal(r.assetCalls,1);assert.ok(!r.data.url);checks++;
 }
 {
  const r=await request({id:'../fremd'});assert.equal(r.status,400);assert.equal(r.calls,0);checks++;
@@ -146,27 +146,37 @@ const downloadWort=lang==='de'?/Kit herunterladen/:/Download kit/;
 const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 function page(replies,search='?session_id=cs_test_demo',statuses=[],browser={}){
- const box={textContent:html.match(/<div [^>]*id="box"[^>]*>(.*?)<\/div>/s)[1].replace(/<[^>]+>/g,''),innerHTML:''};
- const button={hidden:true,disabled:!!browser.gesperrt,addEventListener(type,fn){this.click=fn;}};
+ const box={
+  focus(){
+   assert.equal(button.hidden,false);
+   assert.equal(button.disabled,false);
+   assert.equal(this.tabIndex,-1);
+   context.document.activeElement=this;
+  },
+  set textContent(t){this.innerHTML='';this.text=t;},get textContent(){return this.text;}
+ };
+ box.textContent=html.match(/<div [^>]*id="box"[^>]*>(.*?)<\/div>/s)[1].replace(/<[^>]+>/g,'');
+ const button={textContent:html.match(/<button[^>]*id="erneut"[^>]*>(.*?)<\/button>/)[1],
+  hidden:true,disabled:!!browser.gesperrt,addEventListener(type,fn){this.click=fn;}};
  let calls=0;const timers=new Map();let timerId=0;
- const context={document:{getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,AbortController,
+ const context={document:{activeElement:null,getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,AbortController,
   setTimeout:(fn,ms)=>{assert.equal(ms,15000);timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),
   fetch(url,opts){
    assert.equal(opts.cache,'no-store');assert.equal(opts.referrerPolicy,'no-referrer');
    assert.equal('signal' in opts,browser.fehlt!=='AbortController');
    const status=statuses[calls]??200;const data=replies[calls++];if(data instanceof Error)return Promise.reject(data);
    if(typeof data==='function')return Promise.resolve(data(url));
-   return Promise.resolve({ok:status>=200&&status<300,json:async()=>data});
+   return Promise.resolve({status,ok:status>=200&&status<300,json:async()=>data});
   }
  };
  if(browser.fehlt)context[browser.fehlt]=undefined;
  vm.runInNewContext((browser.ohneFinally?'Promise.prototype.finally=undefined;':'')+script,context);
- return {box,button,calls:()=>calls,expire:()=>{for(const fn of [...timers.values()])fn();},timers};
+ return {box,button,document:context.document,calls:()=>calls,expire:()=>{for(const fn of [...timers.values()])fn();},timers};
 }
 {
  const p=page([{error:'Zahlung noch nicht bestätigt.'},{ok:true,url:'/downloads/kits/'+ 'a'.repeat(24)+'.zip'}]);
  await settle();assert.equal(p.calls(),1);assert.equal(p.button.hidden,false);assert.match(p.box.textContent,kaufWarnung);
- p.button.click();assert.equal(p.button.disabled,true);await settle();assert.equal(p.calls(),2);assert.equal(p.button.hidden,true);assert.match(p.box.innerHTML,downloadWort);checks++;
+ p.button.click();assert.equal(p.button.disabled,true);await settle();assert.equal(p.calls(),2);assert.equal(p.button.hidden,false);assert.match(p.box.innerHTML,downloadWort);checks++;
 }
 {
  const p=page([new Error('Demo offline')]);await settle();assert.equal(p.button.hidden,false);assert.equal(p.button.disabled,false);checks++;
@@ -203,6 +213,72 @@ for(const extra of unklar){
 const erwartet=lang==='de'?'demo-kit':'en-demo-kit';
 const rueckkehr='?slug='+erwartet+'&'+bestellung+'&quelle=demo';
 const passend={ok:true,slug:erwartet,url:'/downloads/kits/'+'a'.repeat(24)+'.zip'};
+// Der Download steht vor der Prüftaste. Beim Ausblenden der Taste muss
+// der Fokus vor dem Ergebnis bleiben, auch wenn erst der nächste Lauf gelingt.
+{
+ const p=page([{code:'product_unassigned'},{code:'file_unavailable'},passend],rueckkehr,[422,503,200]);
+ await settle();assert.equal(p.document.activeElement,null);
+ for(const bereit of [false,true]){
+  p.document.activeElement=p.button;
+  p.button.click();
+  assert.equal(p.document.activeElement,p.box);
+  await settle();
+  assert.equal(p.document.activeElement,p.box);
+  assert.equal(p.box.innerHTML.includes('download="'),bereit);
+  assert.equal(p.button.hidden,false);checks++;
+ }
+}
+// Wer während des Wartens zum Support wechselt, behält den Fokus dort.
+{
+ const p=page([new Error('offline'),passend,passend],rueckkehr);
+ await settle();
+ p.document.activeElement=p.button;p.button.click();
+ const support={};p.document.activeElement=support;
+ await settle();assert.match(p.box.innerHTML,downloadWort);
+ assert.equal(p.document.activeElement,support);checks++;
+ // Auch ein Aufruf ohne Fokus auf der Taste darf ihn nicht versetzen.
+ p.button.click();await settle();
+ assert.equal(p.document.activeElement,support);checks++;
+}
+// Die Rückkehradresse mit Bestellkennung gehört auch bei internen Links
+// und beim Laden der Navigation nicht in den Herkunftsverweis.
+assert.match(html.split(/<script\b/i)[0],/<meta name="referrer" content="no-referrer">/);checks++;
+function pruefeDateiname(p,url,name){
+ const a=p.box.innerHTML.match(/<a\b[^>]*>/)?.[0]||'';
+ assert.ok(a.includes('href="'+url+'"'));
+ assert.ok(a.includes('download="'+name+'"'));
+ assert.ok(p.box.innerHTML.includes('<bdi>'+name+'</bdi>'));
+ assert.doesNotMatch(p.box.innerHTML,/cs_test_demo|session_id/);
+ assert.equal(p.button.textContent,lang==='de'?'Download erneut prüfen':'Check download again');
+ assert.equal(p.calls(),1);assert.equal(p.button.hidden,false);checks++;
+}
+// Alte Links ohne Produktangabe verwenden nur die bestätigte Antwort.
+for(const slug of [undefined,erwartet,'Demo_Kit']){
+ const p=page([{...passend,slug}]);await settle();
+ pruefeDateiname(p,passend.url,slug?'aban-'+slug+'.zip':'aban-kit.zip');
+}
+for(const slug of ['../falsch','falsch" onclick="test','<img>',[erwartet],null]){
+ const p=page([{...passend,slug}]);await settle();
+ assert.equal(p.box.innerHTML,'');assert.equal(p.button.hidden,false);checks++;
+}
+// Alle freigeschalteten Kennungen durch Funktion und Seite führen.
+// Nur der Katalog ist echt. Zahlung und Dateikopf bleiben simuliert.
+const katalog=JSON.parse(readFileSync(new URL(lang==='de'?'../data/shop-products.json':'../data/shop-products-en.json',import.meta.url)));
+const namen=new Set();
+for(const {slug,buy} of katalog){
+ if(!buy)continue;
+ let lauf;
+ const p=page([url=>{
+   lauf=request({query:url.split('?')[1],body:{...paid,metadata:{slug}}});
+   return lauf.then(r=>Response.json(r.data,{status:r.status}));
+ }],'?'+bestellung+'&slug='+slug);
+ const r=await lauf;await settle();
+ assert.equal(r.status,200);assert.equal(r.assetCalls,1);
+ const name='aban-'+slug+'.zip';
+ pruefeDateiname(p,r.data.url,name);
+ assert.ok(!namen.has(name.toLowerCase()));namen.add(name.toLowerCase());
+}
+assert.ok(namen.size>0);checks++;
 // Eingebettete Browser können den Knopfzustand wiederherstellen oder
 // einzelne Funktionen vermissen. Keine lokale Freigabe und keine Dauerschleife.
 for(const fehlt of ['fetch','Promise','URLSearchParams']){
@@ -265,7 +341,68 @@ for(const alt of [false,true]){
  const fertig=await laeufe.at(-1).lauf;await settle();
  assert.equal(fertig.status,200);assert.equal(fertig.assetCalls,1);assert.equal(fertig.data.slug,erwartet);
  assert.match(p.box.innerHTML,downloadWort);assert.ok(p.box.innerHTML.includes(fertig.data.url));
- assert.equal(p.button.hidden,true);assert.equal(p.timers.size,0);checks++;
+ assert.equal(p.button.hidden,false);assert.equal(p.timers.size,0);checks++;
+
+ // Auch ein vorhandener Rückkehr-Slug kann fehlende Stripe-Metadaten nicht ersetzen.
+ const ohnePaket=page([antwort(undefined),antwort(' '),antwort(erwartet)],alt?'?'+bestellung:rueckkehr);
+ assert.equal(laeufe.at(-1).url,ziel);
+ for(let i=0;i<2;i++){
+  const r=await laeufe.at(-1).lauf;await settle();
+  assert.equal(r.status,422);assert.equal(r.assetCalls,0);assert.ok(!r.data.url);
+  assert.equal(ohnePaket.box.innerHTML,'');assert.match(ohnePaket.box.textContent,kaufWarnung);
+  assert.match(ohnePaket.box.textContent,lang==='de'?/Zahlung bestätigt.*Support.*Kaufdatum/:/Payment confirmed.*support.*purchase date/);
+  assert.doesNotMatch(ohnePaket.box.textContent,/cs_test_demo|session_id|kurz warten|wait a moment/);
+  assert.equal(ohnePaket.button.textContent,lang==='de'?'Zuordnung erneut prüfen':'Check order again');
+  assert.equal(ohnePaket.button.hidden,false);assert.equal(ohnePaket.button.disabled,false);assert.equal(ohnePaket.timers.size,0);
+  assert.equal(ohnePaket.calls(),i+1);
+  ohnePaket.button.click();ohnePaket.button.click();assert.equal(laeufe.at(-1).url,ziel);checks++;
+ }
+ const zugeordnet=await laeufe.at(-1).lauf;await settle();
+ assert.equal(zugeordnet.status,200);assert.equal(zugeordnet.assetCalls,1);assert.equal(zugeordnet.data.slug,erwartet);
+ assert.equal(ohnePaket.calls(),3);
+ assert.equal(ohnePaket.button.textContent,lang==='de'?'Download erneut prüfen':'Check download again');
+ assert.match(ohnePaket.box.innerHTML,downloadWort);assert.ok(ohnePaket.box.innerHTML.includes(zugeordnet.data.url));
+ assert.equal(ohnePaket.button.hidden,false);assert.equal(ohnePaket.timers.size,0);checks++;
+}
+// Nur Status und Fehlercode zusammen belegen eine bezahlte, nicht zugeordnete Bestellung.
+for(const [status,code] of [[422,undefined],[422,'file_unavailable'],[402,'product_unassigned'],[503,'product_unassigned']]){
+ const p=page([{code}],rueckkehr,[status]);await settle();
+ assert.equal(p.box.innerHTML,'');assert.doesNotMatch(p.box.textContent,/Zahlung bestätigt|Payment confirmed/);
+ assert.equal(p.button.textContent,lang==='de'?'Zahlung erneut prüfen':'Check payment again');checks++;
+}
+// Nach der Freigabe fällt die Datei aus. Beim erneuten Prüfen darf der alte Link
+// nicht stehen bleiben. Nur bei bestätigter Zahlung die Dateistörung melden.
+{
+ const bezahlt=lang==='de'?/Zahlung bestätigt/:/Payment confirmed/;
+ const links=[];
+ let lauf;
+ function pruefung(optionen){
+  return url=>{
+   links.push(url);
+   lauf=request({query:url.split('?')[1],body:{...paid,metadata:{slug:erwartet}},...optionen});
+   return lauf.then(r=>Response.json(r.data,{status:r.status}));
+  };
+ }
+ const p=page([passend,pruefung({fileStatus:404}),pruefung({status:503}),pruefung({})],rueckkehr);
+ await settle();
+ assert.ok(p.box.innerHTML.includes(passend.url));assert.equal(p.button.hidden,false);
+ for(const status of ['Datei','Stripe','bereit']){
+  p.button.click();p.button.click();
+  assert.equal(p.button.disabled,true);assert.equal(p.box.innerHTML,'');
+  const r=await lauf;await settle();
+  assert.equal(p.button.disabled,false);assert.equal(p.button.hidden,false);
+  if(status==='bereit'){
+   assert.equal(r.status,200);assert.ok(p.box.innerHTML.includes(r.data.url));
+   assert.ok(!p.box.innerHTML.includes(passend.url));
+  }else{
+   assert.equal(r.status,503);assert.equal(p.box.innerHTML,'');
+   assert.equal(bezahlt.test(p.box.textContent),status==='Datei');
+   assert.equal(p.box.textContent.split(kaufWarnung).length,2);
+  }
+  checks++;
+ }
+ assert.equal(p.calls(),4);assert.equal(links.length,3);assert.equal(new Set(links).size,1);
+ assert.equal(p.timers.size,0);checks++;
 }
 // Widersprüchliche Transport-/Inhaltsantworten geben keinen Link frei.
 for(const status of [402,429,500]){
@@ -274,7 +411,7 @@ for(const status of [402,429,500]){
  await settle();assert.equal(p.box.innerHTML,'','HTTP '+status+' darf keinen Download zeigen');
  assert.equal(p.button.hidden,false);assert.equal(p.calls(),1);assert.equal(p.timers.size,0);
  p.button.click();await settle();assert.match(p.box.innerHTML,downloadWort);
- assert.equal(p.calls(),2);assert.equal(p.button.hidden,true);checks++;
+ assert.equal(p.calls(),2);assert.equal(p.button.hidden,false);checks++;
 }
 for(const ok of ['false','true',1,{}]){
  const p=page([{ok,url:'/downloads/kits/'+'f'.repeat(24)+'.zip'}]);

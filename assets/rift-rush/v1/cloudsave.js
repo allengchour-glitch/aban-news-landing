@@ -16,7 +16,10 @@ const CloudSave=(()=>{
   function load(id){
     try{
       const item=JSON.parse(localStorage.getItem(prefix+id));
-      if(/^[A-HJ-NP-Z2-9]{24}$/.test(item?.code)&&Number.isSafeInteger(item.version))return item
+      if(/^[A-HJ-NP-Z2-9]{24}$/.test(item?.code)&&Number.isSafeInteger(item.version)){
+        for(const profile of [item.base,item.pending?.profile])if(profile?.stats)profile.stats=Profiles.scores(profile.stats);
+        return item
+      }
     }catch{}
     return null
   }
@@ -44,7 +47,10 @@ const CloudSave=(()=>{
   async function unseal(aes,data){
     const bytes=decode(data);
     const json=await subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},aes,bytes.slice(12));
-    return JSON.parse(new TextDecoder().decode(json))
+    const item=JSON.parse(new TextDecoder().decode(json));
+    if(!item?.profile?.stats)throw error(400);
+    item.profile.stats=Profiles.scores(item.profile.stats);
+    return item
   }
   async function request(action,key,version,data){
     const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),9000);
@@ -63,10 +69,7 @@ const CloudSave=(()=>{
   function combine(remote,base,local){
     const out={...remote,stats:{...remote.stats}};
     for(const field of ['name','hero'])if(local[field]!==base[field])out[field]=local[field];
-    for(const k of ['played','wins','kos','ults','parries','clears'])
-      out.stats[k]+=Math.max(0,local.stats[k]-base.stats[k]);
-    for(const k of ['combo','arcade'])out.stats[k]=Math.max(local.stats[k],remote.stats[k]);
-    out.stats.heroes=[...new Set([...remote.stats.heroes,...local.stats.heroes])];
+    out.stats=Profiles.mergeScores(remote.stats,base.stats,local.stats);
     return out
   }
   function apply(id,profile){
@@ -106,12 +109,20 @@ const CloudSave=(()=>{
         if(result.version>item.version){
           const remote=await unseal(aes,result.data);
           profile=current();if(!profile)return;
-          if(item.pending?.op===remote.op){
-            // Die vorige Anfrage war erfolgreich, nur die Antwort ging verloren.
-            item.base=item.pending.profile
+          const pending=item.pending?.profile;
+          if(pending&&item.pending.op===remote.op){
+            item.base=pending
           }else{
-            if(game||typeof Room!=='undefined'&&Room.active){queue(id,8000);return}
-            const merged=item.base?combine(remote.profile,item.base,profile):remote.profile;
+            if(game||typeof Room!=='undefined'&&Room.active){
+              status(id,'Lokal gespeichert · Abgleich nach Verlassen des Kampfes oder Raums');
+              queue(id,8000);return
+            }
+            // Auch wenn die Bestätigung verloren ging und schon ein weiteres
+            // Gerät gespeichert hat, zählt der angekommene Kampf nur einmal.
+            const received=pending?.stats.history.some(e=>
+              !item.base?.stats.history.some(b=>b.id===e.id)&&remote.profile.stats.history.some(r=>r.id===e.id));
+            const base=received?pending:item.base;
+            const merged=base?combine(remote.profile,base,profile):remote.profile;
             profile=apply(id,merged);
             item.base=remote.profile;
             if(profile.name!==merged.name)item.base.name=profile.name
@@ -126,7 +137,7 @@ const CloudSave=(()=>{
     profile=current();if(!profile)return;
     if(!same(item.base,profile)){
       const op=secret();
-      const data=await seal(aes,{op,profile});
+      const data=await seal(aes,{op,profile:{...profile,stats:Profiles.packed(profile.stats)}});
       if(!current())return;
       item.pending={op,profile};store(id,item);
       const result=await request(item.version?'save':'create',key,item.version||undefined,data);
@@ -162,7 +173,11 @@ const CloudSave=(()=>{
     if(!id||!available())return;
     try{
       if(!load(id))store(id,{code:secret(),version:0});
-      sync(id)
+      if(jobs.has(id))jobs.get(id).then(()=>{
+        const item=load(id);
+        if(item&&!timers.has(id)&&!same(item.base,Profiles.byId(id)))queue(id,1200)
+      });
+      else sync(id)
     }catch{status(id,'Speicher blockiert · nur lokal')}
   }
   function forget(id){

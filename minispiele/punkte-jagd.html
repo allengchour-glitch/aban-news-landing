@@ -119,6 +119,14 @@
   .hidden { display: none !important; }
   .go-label { font-size: 15px; color:#8090a5; font-weight:700; }
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+.field{background-image:radial-gradient(#fff9 1px,transparent 1.6px),radial-gradient(#2b628827 1px,transparent 2px),radial-gradient(ellipse at center,#fff4,transparent);background-size:37px 43px,59px 65px,100% 100%}
+.field .star{filter:drop-shadow(0 3px 1px #b65f0f9c) drop-shadow(0 0 10px #fff494)}
+</style>
+<link rel="preload" href="/assets/minispiele/figuren/stern.png" as="image">
 </head>
 <body>
 <button class="backbtn" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -163,10 +171,13 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
-  var STARS = ["⭐","🌟","✨","💫"];
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
+
   var GAME_SECONDS = 30;
 
   var fieldTop = document.getElementById("fieldTop");
@@ -199,7 +210,7 @@
     }
     var el = document.createElement("div");
     el.className = "star pop";
-    el.textContent = STARS[Math.floor(Math.random()*STARS.length)];
+    el.innerHTML='<img draggable="false" style="pointer-events:none" width="100%" height="100%" src="/assets/minispiele/figuren/stern.png" alt="Stern">';
     var w = field.clientWidth, h = field.clientHeight;
     var m = 42; // margin so star stays fully inside
     var x = rand(m, Math.max(m+1, w-m));
@@ -221,7 +232,7 @@
   }
 
   function hit(player, x, y){
-    state.score[player]++;
+    state.score[player]++; window.MiniSound?.cue("point");
     updateScores();
     showFloat(player, x, y);
     showSparks(player, x, y);
@@ -336,7 +347,7 @@
   document.getElementById("againBtn").addEventListener("click", startGame);
 
   // Safety: pause loop if tab hidden, resume by recomputing endAt offset
-  document.addEventListener("visibilitychange", function(){
+  if(!window.DuoClock)document.addEventListener("visibilitychange", function(){
     if(document.hidden && state.running){
       state._pausedRemain = state.endAt - performance.now();
       cancelAnimationFrame(state.rafId);

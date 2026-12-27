@@ -5,7 +5,7 @@
  *   1) Ist die Datenbank live? (/api/inserate-list -> demo:true = noch nicht verbunden)
  *   2) Wie viele freigegebene Inserate sind öffentlich sichtbar?
  *   3) Wie viele NEUE warten auf Freigabe? (braucht ADMIN_TOKEN)
- * Vergleicht mit dem letzten Stand (KV) und meldet Änderungen per Telegram:
+ * Vergleicht mit dem letzten Stand (KV) und gibt Änderungen im Prüfergebnis zurück.
  *   • „DB ist live" (erstes Mal demo:false)
  *   • „X neue Inserate warten auf Freigabe → /inserate-admin.html"
  *   • „erstes echtes Inserat ist da"
@@ -15,17 +15,6 @@
  */
 
 const SITE = "https://abannews.com";
-
-async function tg(env, text) {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
-  try {
-    await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: text.slice(0, 3900), disable_web_page_preview: true }),
-    });
-  } catch (_) {}
-}
 
 async function run(env) {
   const out = { ts: new Date().toISOString() };
@@ -56,7 +45,6 @@ async function run(env) {
     const neu = out.pending - (prev.pending || 0);
     alerts.push("📥 " + neu + " neue(s) Inserat(e) warten auf Freigabe (" + out.pending + " offen) → " + SITE + "/inserate-admin.html");
   }
-  if (alerts.length) await tg(env, "aban Inserate-Brain:\n" + alerts.join("\n"));
 
   if (env.INS_KV) {
     await env.INS_KV.put("last", JSON.stringify({ dbLive: out.dbLive, approved: out.approved, pending: out.pending }));

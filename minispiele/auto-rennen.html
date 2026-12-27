@@ -88,6 +88,9 @@
   .pad.held{filter:brightness(.83);transform:translateY(2px);}
   @media(max-height:550px){#app{gap:4px;padding:4px}.title{font-size:17px}.title small{font-size:11px}.driver{padding:4px}.controls .pad,.shift{min-height:48px;font-size:13px}.drive-feedback{min-height:16px;font-size:11px}#overlay{gap:10px;padding:14px}#overlay p{font-size:14px}.trophy{font-size:32px}}
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <div id="app">
@@ -149,9 +152,12 @@ var GameLogic = (function(){
   return {car:car,step:step,shift:shift};
 }());
 </script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var canvas = document.getElementById('track');
   var ctx = canvas.getContext('2d');
   var msg = document.getElementById('msg');
@@ -202,7 +208,7 @@ var GameLogic = (function(){
   }
   function shift(which){
     if(!running) return;
-    GameLogic.shift(cars[which]); updateScores();
+    if(GameLogic.shift(cars[which])) window.MiniSound?.cue(cars[which].feedback==="Sauber geschaltet!"?"shift":"miss"); updateScores();
   }
   function updateScores(){
     ['red','blue'].forEach(function(which){
@@ -245,8 +251,8 @@ var GameLogic = (function(){
     keys.add(k); if(k==='s') shift('red'); if(k==='l') shift('blue'); syncGas();
   });
   window.addEventListener('keyup',function(e){keys.delete(e.key.toLowerCase());syncGas();});
-  window.addEventListener('blur',release);
-  document.addEventListener('visibilitychange',function(){if(document.hidden) release();});
+  if(!window.DuoClock)window.addEventListener('blur',release);
+  if(!window.DuoClock)document.addEventListener('visibilitychange',function(){if(document.hidden) release();});
   startBtn.addEventListener('click',startGame);
 
   // Drawing
@@ -378,7 +384,27 @@ var GameLogic = (function(){
     ctx.ellipse(0, size*0.44, size*0.46, size*0.13, 0, 0, Math.PI*2);
     ctx.fill();
     ctx.restore();
-    ctx.fillText(car.emoji, 0, 0);
+    // Zweisitzer mit Lackkante, Scheibe und hinterleuchteten Felgen.
+    ctx.scale(size/60,size/60);
+    var red=car===cars.red;
+    if(running && car.p>0){
+      ctx.fillStyle=red?"#ffbe5e88":"#a6faff88";
+      for(var i=0;i<3;i++)ctx.fillRect(-56+i*4,-7+i*7,27-i*4,2);
+    }
+    ctx.fillStyle="#142638";
+    ctx.beginPath();ctx.moveTo(-22,5);ctx.lineTo(-9,-15);ctx.lineTo(7,-15);ctx.lineTo(22,5);ctx.fill();
+    ctx.fillStyle="#93e5ff";
+    ctx.beginPath();ctx.moveTo(1,-13);ctx.lineTo(6,-13);ctx.lineTo(17,0);ctx.lineTo(1,0);ctx.fill();
+    ctx.fillRect(-9,-11,7,11);
+    var paint=ctx.createLinearGradient(0,-6,0,15);
+    paint.addColorStop(0,red?"#ff907a":"#62ddff");paint.addColorStop(.4,red?"#f83430":"#1580f8");paint.addColorStop(1,red?"#8a1437":"#132c97");
+    ctx.fillStyle=paint;roundRect(-29,-4,58,20,7);ctx.fill();
+    ctx.fillStyle="#fffcd3";ctx.fillRect(20,0,8,4);ctx.fillRect(-4,-4,6,16);
+    ctx.fillStyle="#ffbc57";ctx.fillRect(-29,0,4,6);
+    for(var j=-1;j<=1;j+=2){
+      ctx.fillStyle="#152238";ctx.beginPath();ctx.arc(j*17,14,9,0,7);ctx.fill();
+      ctx.strokeStyle="#d6eeff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(j*17,14,5,0,7);ctx.stroke();
+    }
     ctx.restore();
   }
 

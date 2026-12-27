@@ -1,0 +1,5 @@
+// Fakten zu Kategorien: node fakt2.mjs handle…  (Titelbeispiele, haeufige Woerter, Groessen)
+import {g} from '../tk/g.mjs';
+for(const h of process.argv.slice(2)){const {c}=await g('query($h:String!){c:collectionByHandle(handle:$h){title productsCount{count} products(first:120){nodes{title status options{name optionValues{name}}}}}}',{h});if(!c){console.log('## FEHLT',h);continue}const P=c.products.nodes.filter(p=>p.status==='ACTIVE');const W={},V={};
+for(const p of P){for(const w of new Set(p.title.toLowerCase().match(/[a-zäöüéà-]{4,}/g)||[]))W[w]=(W[w]||0)+1;for(const o of p.options)if(!/title/i.test(o.name))for(const v of o.optionValues.slice(0,10))V[v.name]=(V[v.name]||0)+1}
+const S=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);console.log(`## ${h} | ${c.title} | ${c.productsCount.count}\n W: ${S(W).filter(x=>!/^(mit|für|und|aus|oder|damen|herren|eine|zum|ohne|sowie|kinder)$/.test(x[0])).slice(0,24).map(x=>x[0]+x[1]).join(' ')}\n V: ${S(V).slice(0,10).map(x=>x[0]).join(' ; ')}\n B: ${P.filter((_,j)=>j%Math.max(1,Math.floor(P.length/8))===0).slice(0,8).map(p=>p.title.slice(0,55)).join(' · ')}`)}process.exit(0)

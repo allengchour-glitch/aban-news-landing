@@ -2,16 +2,12 @@
 # =============================================================================
 #  deploy.sh — montiert das Site-Brain (Cloudflare-Cron-Worker, gratis).
 # -----------------------------------------------------------------------------
-#  Das "zweite Gehirn": überwacht abannews.com alle 6 h (Health-Score, Alarm).
+#  Das "zweite Gehirn": überwacht abannews.com alle 6 h (Health-Score).
 #  Es fixt/deployt NICHTS an der Seite — es ist nur das Auge.
 #
 #  Voraussetzung (nur du): ein Cloudflare-Token mit  Workers Scripts: Edit
 #  (für KV-Verlauf zusätzlich  Workers KV Storage: Edit), von erlaubter IP:
 #     export CLOUDFLARE_API_TOKEN=...     ODER   npx wrangler login
-#
-#  Optional Alarm per Telegram (vor dem Deploy einmalig):
-#     npx wrangler secret put TELEGRAM_BOT_TOKEN
-#     npx wrangler secret put TELEGRAM_CHAT_ID
 #
 #  Aufruf:  bash workers/site-brain/deploy.sh
 # =============================================================================

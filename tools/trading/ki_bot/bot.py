@@ -395,19 +395,21 @@ def wochenbericht(lb, heute=None, signale_lb=None, broker=None):
 
 
 def bericht_senden(lb, erzwingen=False, heute=None):
-    """Höchstens einmal pro 7 Tage (oder sofort mit erzwingen); Push über Telegram und/oder ntfy."""
+    """Höchstens einmal pro 7 Tage (oder sofort mit erzwingen); Lokal und optional per ntfy."""
     heute = heute or datetime.now(timezone.utc).date().isoformat()
-    zuletzt = lb.get("bericht_gesendet")
+    zuletzt = lb.get("bericht_erstellt", lb.get("bericht_gesendet"))
     if not erzwingen and zuletzt and (datetime.fromisoformat(heute) - datetime.fromisoformat(zuletzt)).days < 7:
         return False
     import signale as SG
     bp = ROOT / "data" / "ki-bot-broker.json"
     text = wochenbericht(lb, heute, SG.lies() if SG.LOGBUCH.exists() else None,
                          json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else None)
-    SG.push(text)
-    lb["bericht_gesendet"] = heute
+    gesendet = SG.push(text)
+    lb["bericht_erstellt"] = heute
+    if gesendet:
+        lb["bericht_gesendet"] = heute
     LOGBUCH.write_text(json.dumps(lb, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return True
+    return gesendet
 
 
 def pruefen():

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="aban-nav" content="off">
+<meta name="theme-color" content="#102f2b">
+<title>Menschheit · Dein Aufbauspiel auf aban Arcade</title>
+<meta name="description" content="Führe deine Siedlung durch zehn Epochen. Spiele als Gast oder nimm deine Welt mit einem privaten Spielercode auf andere Geräte mit.">
+<link rel="canonical" href="https://abannews.com/menschheit">
+<meta property="og:title" content="Menschheit · Vom ersten Feuer zur Metropole">
+<meta property="og:image" content="https://abannews.com/assets/menschheit/v1/feuerhain.webp">
+<meta property="og:url" content="https://abannews.com/menschheit">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/menschheit/v1/feuerhain.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/assets/menschheit/v1/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link id="startstil" rel="stylesheet" href="/assets/menschheit/v1/start.css">
+<script type="module" src="/assets/menschheit/v16/start.js"></script>
+<style>
+#inselzeit{font:inherit;color:inherit;min-width:0;width:100%;background:white;border:1px solid #abc5bc;border-radius:12px;padding:12px 14px;cursor:pointer;color-scheme:light}
+@media(max-height:900px){
+ #fenster:has(#epocheWahl){padding:14px}
+ #fenster:has(#epocheWahl) .leiste{margin-bottom:10px}
+ #formen form:has(#epocheWahl){gap:10px}
+ #formen [data-wahl]{padding:8px 11px}
+ #formen .liste:has([data-wahl]){gap:6px}
+}
+@media(max-height:750px){
+ #formen [data-wahl]:not([aria-pressed=true]) small{display:none}
+ #formen [data-wahl]{padding-block:5px;min-height:44px}
+ #formen [data-wahl] i:first-child{width:32px;height:32px;padding:5px}
+ #formen form:has(#epocheWahl) label{gap:3px;font-size:.88rem}
+ #formen #titel,#inselzeit{padding:9px 11px;min-height:42px}
+}
+@media(max-height:610px){
+ #fenster:has(#epocheWahl){padding:10px;max-height:96dvh}
+ #fenster:has(#epocheWahl) .leiste{margin-bottom:6px}
+ #formen form:has(#epocheWahl){gap:7px}
+ #formen [data-wahl] small{display:none}
+}
+@media(min-width:540px) and (max-height:540px){
+ #fenster:has(#epocheWahl){width:min(680px,97vw)}
+ #formen form:has(#epocheWahl){grid-template-columns:1fr 1fr;align-items:center;gap:8px 16px}
+ #formen form:has(#epocheWahl) .liste{grid-row:1/4;gap:3px}
+ #formen [data-wahl]{padding:3px 9px}
+ #formen form:has(#epocheWahl) :is(label,.aktion){grid-column:2}
+}
+#eingang .duo{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
+#eingang .duo button{justify-content:center;gap:8px;padding-inline:7px}
+#eingang .duo button i{margin:0;opacity:1}
+#eingang #koop{background:linear-gradient(155deg,#1d7467,#0e4841);color:#ffedbb;border-color:#c4ddac91}
+@media(max-width:365px){#eingang .duo button{font-size:14px}}
+:is(#kampagne,#bach) span{display:flex;flex-direction:column;min-width:0}
+:is(#kampagne,#bach):not(.gold) small{color:#ffe09b}
+@media(max-height:780px){#eingang nav{gap:8px;margin-top:18px}#eingang nav button{min-height:45px;padding-block:8px}}
+@media(max-height:490px) and (orientation:landscape){#eingang nav{gap:6px;margin-top:9px}#eingang nav button{min-height:37px;padding-block:4px}#kampagne small{display:none}}
+</style>
+<style data-spielfeld>
+/* Feiner Kompassrand und Licht zum Kartenrand, unter den Bedienelementen. */
+body:has(> #view)::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 46%,transparent 56%,#10272629 100%)}
+body #menuKey{box-shadow:inset 0 0 0 1px #f5cc816b,inset 0 2px 3px #fff3,0 5px 14px #1d160b45}
+body #splash{background-image:radial-gradient(ellipse at center,#ffb24824,transparent 65%)}
+#eingang .zeichen i,#laden i{filter:drop-shadow(0 0 10px #ffb250)}
+#eingang .gold{background-image:linear-gradient(112deg,#ffdc89,#ffedb8 39%,#efb563 72%,#ffda89);box-shadow:inset 0 2px #fff9,0 3px #815530,0 8px 25px #120a075e}
+#eingang .zeichen{position:relative}
+#eingang .zeichen::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:repeating-conic-gradient(#ffe3a377 0 1deg,transparent 1deg 12deg);mask-image:radial-gradient(transparent 39%,black 41%,transparent 69%);pointer-events:none}
+</style>
+</head>
+<body>
+<div id="eingang">
+<header>
+ <a class="glas marke" href="/spiele.html"><i data-icon="links"></i>aban Arcade</a>
+ <button type="button" class="glas" id="konto"><i data-icon="person"></i><span>Anmelden</span></button>
+</header>
+<main>
+ <div class="zeichen" aria-hidden="true"><span></span><i data-icon="sonne"></i><span></span></div>
+ <h1>Menschheit</h1>
+ <p class="motiv">Vom ersten Feuer bis zur Metropole</p>
+ <nav aria-label="Hauptmenü">
+  <button type="button" id="weiter" class="gold" hidden><i data-icon="play"></i><span>Weiterspielen<small></small></span><i data-icon="rechts"></i></button>
+  <button type="button" id="bach" class="gold"><i data-icon="kompass"></i><span>Ego-Abenteuer<small>Am Mühlbach · 9 Missionen</small></span><i data-icon="rechts"></i></button>
+  <button type="button" id="kampagne"><i data-icon="feuer"></i><span>Kampagne<small>Das Feuer von Feuerhain</small></span><i data-icon="rechts"></i></button>
+  <div class="duo"><button type="button" id="neu"><i data-icon="welt"></i>Neue Welt</button>
+   <button type="button" id="koop"><i data-icon="team"></i>Koop</button></div>
+  <button type="button" id="staende"><i data-icon="ordner"></i>Spielstände<span class="anzahl" hidden></span><i data-icon="rechts"></i></button>
+  <button type="button" id="hilfe"><i data-icon="buch"></i>Spielhilfe<i data-icon="rechts"></i></button>
+ </nav>
+ <p id="status" role="status">Spielstände werden geladen …</p>
+ <noscript>Aktiviere JavaScript, um Menschheit zu spielen.</noscript>
+</main>
+<footer><a href="/impressum.html">Impressum</a><span>·</span><a href="/datenschutz.html">Datenschutz</a><button type="button" id="ton"><i data-icon="stumm"></i>Musik an</button></footer>
+<dialog aria-labelledby="dialogtitel" id="fenster"><div class="leiste"><h2 id="dialogtitel">Spielmenü</h2><button type="button" id="zu" aria-label="Schliessen"><i data-icon="ende"></i></button></div><div id="formen"></div><p role="alert" id="fehler" hidden></p></dialog>
+<section id="laden" hidden aria-live="polite"><i data-icon="sonne"></i><h2>Deine Welt erwacht</h2><p>Das Spiel wird geladen …</p><div class="spur"></div><button type="button" hidden>Zurück zum Hauptmenü</button></section>
+</div>
+</body></html>

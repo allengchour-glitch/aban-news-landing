@@ -125,6 +125,13 @@
     .overlay h2{font-size:24px;}.overlay .btn{padding:10px 24px;min-height:46px;font-size:18px;}
   }
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+#track::before{content:"";position:absolute;inset:calc(50% - 6px) 0 auto;height:12px;background:linear-gradient(#fff7,#fff0 38%,#40230ca8),repeating-linear-gradient(55deg,#673419 0 2px,#ca884a 3px 5px,#ffda91 6px 8px);box-shadow:0 3px 4px #4e331638}
+#flag{filter:drop-shadow(0 2px 2px #3a202c6b)}
+</style>
 </head>
 <body>
   <button type="button" class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -205,9 +212,12 @@ var GameLogic = (function(){
   return {state:state,step:step};
 }());
 </script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var $=function(id){return document.getElementById(id);};
   var game=GameLogic.state(),wins=[0,0],phase='idle',phaseEnd=0,lastTs=0;
   var pointers=[new Set(),new Set()],keys=new Set();
@@ -236,7 +246,7 @@ var GameLogic = (function(){
   }
   function roundEnd(){
     var result=game.result; phase='pause'; release();
-    if(result) wins[result-1]++;
+    if(result) wins[result-1]++; window.MiniSound?.cue("point");
     render();
     if(wins[0]>=2 || wins[1]>=2){
       phase='idle'; $('endTitle').textContent='Spieler '+(wins[0]>wins[1]?'1 (Rot)':'2 (Blau)')+' gewinnt!';
@@ -280,8 +290,8 @@ var GameLogic = (function(){
     e.preventDefault(); if(e.repeat) return; keys.add(k);sync();
   });
   window.addEventListener('keyup',function(e){keys.delete(e.key.toLowerCase());sync();});
-  window.addEventListener('blur',release);
-  document.addEventListener('visibilitychange',function(){if(document.hidden) release();});
+  if(!window.DuoClock)window.addEventListener('blur',release);
+  if(!window.DuoClock)document.addEventListener('visibilitychange',function(){if(document.hidden) release();});
   $('startBtn').addEventListener('click',reset); $('againBtn').addEventListener('click',reset);
   render(); requestAnimationFrame(loop);
 })();

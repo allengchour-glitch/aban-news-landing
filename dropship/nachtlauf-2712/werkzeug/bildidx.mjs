@@ -1,0 +1,2 @@
+// Titelbild per Galerie-Index: node bildidx.mjs handle:index … → schreibt Auftrag für titelbild.mjs
+import {g} from '../tk/g.mjs';import fs from 'fs';const O=[];for(const a of process.argv.slice(3)){const [h,i]=a.split(':');const {p}=await g('query($h:String!){p:productByHandle(handle:$h){media(first:30){nodes{id mediaContentType}}}}',{h});const M=p.media.nodes;if(!M[+i]){console.log('kein Bild',h,i);continue}O.push({h,alt:M[0].id.split('/').pop(),neu:M[+i].id.split('/').pop()})}fs.writeFileSync(process.argv[2],JSON.stringify(O));console.log(O.length)

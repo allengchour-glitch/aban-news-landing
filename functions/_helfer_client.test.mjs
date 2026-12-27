@@ -8,6 +8,7 @@ const names = ['firma', 'branche', 'ort', 'ton', 'leistungen', 'oeffnungszeiten'
 const tasks = ['offerte', 'mail', 'nachfassen', 'zahlung', 'einwand', 'bewertung', 'social'];
 { // Die echte App-Seite führt für jede Aufgabe Menüknopf und Reiter (der Rest des Tests baut sein eigenes DOM)
   const seite = readFileSync(new URL('../ki-helfer-app.html', import.meta.url), 'utf8');
+  if (seite.includes('id="wunsch-senden"') || !seite.includes('href="/kontakt.html"')) throw Error('Wunschformular muss auf die Kontaktseite verweisen.');
   for (const t of tasks) if (!seite.includes('data-ziel="' + t + '"') || !seite.includes('data-aufgabe="' + t + '"')) { console.error('App-Seite ohne Menüknopf oder Reiter für ' + t); process.exit(1); }
   // Einfachere Oberfläche: Startkarten führen zur Aufgabe, seltene Profilfelder und Sprach-Chips liegen in <details>
   { // TWINT nur als Zahlweg auf Anfrage (kein Stripe-Versprechen), in HTML und JSON-LD

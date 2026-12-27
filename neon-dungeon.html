@@ -5,18 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="aban-nav" content="off">
 <title>🏰 Neon Dungeon — Katakomben des Koloss | aban news</title>
+<meta name="robots" content="noindex"> <!-- Archiv seit 23.12.2026: spiele-dev/WILDNIS-PARK-ARCHIV.md -->
 <link rel="canonical" href="https://abannews.com/neon-dungeon.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Neon-Dungeon: Runden-Dungeon im Browser — Räume erkunden, Gegner besiegen, Beute sammeln.">
 <meta property="og:title" content="🏰 Neon Dungeon — Katakomben des Koloss | aban news">
 <meta property="og:image" content="https://abannews.com/og-arcade.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="Neon-Dungeon: Runden-Dungeon im Browser — Räume erkunden, Gegner besiegen, Beute sammeln.">
+<meta property="og:description" content="Fackel-Parcours mit Doppelsprung, dann wartet der Koloss. Solo oder zu zweit online.">
 <meta property="og:url" content="https://abannews.com/neon-dungeon.html">
 <meta property="og:type" content="website">
-<meta name="description" content="Steig hinab in die Katakomben: Fackel-Parcours mit Doppelsprung, dann wartet der KOLOSS. Teil der Neon-Wildnis.">
-<script>/* Fusion: Direktbesuch -> Wildnis-Welt; als Station (iframe/?station=1) laeuft das Spiel normal */
-if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){location.replace("/neon-wildnis.html?von="+location.pathname.replace(/\W/g,""));} /* 🩹 Schwarm-P1: ?lvl= (Rematch-URLs) nicht mehr wegleiten */</script>
+<meta name="description" content="Steig hinab in die Katakomben: Fackel-Parcours mit Doppelsprung, dann wartet der KOLOSS. Solo oder zu zweit online, gratis im Browser.">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#0a0812;font-family:system-ui,-apple-system,sans-serif;color:#e8e0ff;
@@ -52,6 +50,8 @@ if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){
   #ov p{color:#b8a8d8;max-width:460px;margin:12px 0;line-height:1.5;font-size:.95rem}
   #ov .big{border:0;cursor:pointer;font-weight:900;font-size:1.1rem;padding:14px 38px;border-radius:14px;color:#140a20;margin:5px;
     background:#ffce8a;box-shadow:0 10px 34px rgba(201,139,255,.35);pointer-events:auto}
+  @media(max-width:600px){#ovChips .chip{display:none}} /* steht schon im Text, dafür passen die Knöpfe aufs erste Bild */
+  #ov{padding-bottom:58px!important} /* Platz für die feste Fusszeile */
   #ov .big.sec{background:rgba(20,14,32,.7);color:#e6d8ff;border:2px solid #6a4a9a;box-shadow:none;font-size:1rem;padding:11px 26px}
   #ov .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 16px}
   #ov .chip{background:rgba(255,255,255,.07);border:1px solid rgba(201,139,255,.3);border-radius:14px;padding:5px 12px;font-size:.78rem;font-weight:700;color:#cfc0ff}
@@ -61,10 +61,16 @@ if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){
   @media(max-width:430px){#stageTag{top:calc(44px + env(safe-area-inset-top));font-size:.74rem;max-width:88vw;overflow:hidden;text-overflow:ellipsis}#bossBar{top:calc(76px + env(safe-area-inset-top))}} /* P2+#4 (Beauty-Sweep): Block MUSS nach den Basis-Regeln stehen (gleiche Spezifität, Quellreihenfolge) — Pill verdeckte 💎-Zähler+Herzen auf 360px → unter die topBar */
 @media(max-width:560px) and (min-height:480px){#hint{bottom:calc(286px + env(safe-area-inset-bottom));width:94vw}}
 #pauseBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));right:12px;z-index:21;width:44px;height:44px;border:1px solid #7d6a99;border-radius:50%;background:#1b1530;color:#fff;font-size:1.1rem;cursor:pointer;display:none}
-#pauseLayer{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;background:rgba(10,8,18,.9)}
-#pauseLayer[hidden]{display:none}#resumeBtn{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
+#pauseLayer{position:fixed;inset:0;z-index:22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:rgba(10,8,18,.9)}
+#ov[style*="none"]~#aban-recht{display:none} /* im Spiel liegt dort der Joystick */
+#pauseLayer[hidden]{display:none}#pauseLayer strong{font-size:1.7rem;color:#c98bff}#pauseLayer span{color:#cfc0ff}
+#pauseLayer :is(button,a){box-sizing:border-box;width:min(280px,100%);min-height:48px;padding:13px 20px;border-radius:14px;font:700 1rem/1.3 system-ui;cursor:pointer;text-decoration:none}
+#resumeBtn{border:0;background:#ffce8a;color:#140a20}#pauseLayer a{border:2px solid #6a4a9a;color:#e6d8ff}
 </style>
 <link rel="stylesheet" href="/css/dungeon-trials.css?v=71aca788e383">
+<script src="/js/arcade.js?v=2412"></script>
+<link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 <div id="hud">
@@ -75,31 +81,36 @@ if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){
   <div id="announce"></div><div id="hint"></div>
   <div class="btn" id="bJump">⤴</div>
   <div class="btn" id="bHit" style="display:none">⚔️</div>
-  <div class="btn" id="bWpn" style="right:calc(112px + env(safe-area-inset-right));bottom:calc(196px + env(safe-area-inset-bottom));width:52px;height:52px;font-size:1.3rem">🔄</div>
-  <div id="wpTag" style="position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(258px + env(safe-area-inset-bottom));background:rgba(20,14,40,.7);border:1px solid rgba(160,140,220,.4);border-radius:8px;padding:3px 9px;font-size:.8rem;font-weight:800;color:#c8b8ff;pointer-events:none">⚔️ Schwert</div>
+  <div class="btn" id="bWpn" style="display:none;right:calc(112px + env(safe-area-inset-right));bottom:calc(196px + env(safe-area-inset-bottom));width:52px;height:52px;font-size:1.3rem">🔄</div>
+  <div id="wpTag" style="display:none;position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(258px + env(safe-area-inset-bottom));background:rgba(20,14,40,.7);border:1px solid rgba(160,140,220,.4);border-radius:8px;padding:3px 9px;font-size:.8rem;font-weight:800;color:#c8b8ff;pointer-events:none">⚔️ Schwert</div>
   <div id="stick"><div id="knob"></div></div>
 </div>
-<div id="ov">
-  <h1>🏰 NEON DUNGEON</h1>
+<div id="ov" class="edition" data-game="neon-dungeon" style="--scene:url('/assets/arcade/neon-dungeon.svg')">
+  <h1>Neon Dungeon</h1>
   <p>Meistere den Fackel-Parcours mit <b>Doppelsprung</b>. Dann wartet der Koloss: drei Ebenen, drei eigene Bossprüfungen.</p>
   <div id="trialBrief"></div>
   <div class="chips" id="ovChips"><span class="chip">⤴ Doppelsprung</span><span class="chip">💎 Kristalle sammeln</span><span class="chip">🗿 Schockwellen überspringen</span><span class="chip">⚔️ Glühende Fäuste treffen</span></div>
-  <button class="big" id="startBtn">Hinabsteigen ▶</button>
-  <button class="big" id="dCoopBtn" style="background:#ffb066;margin-top:8px">🤝 Zu zweit hinabsteigen — 1 Tipp</button>
-  <details style="margin:6px auto;max-width:340px;text-align:center;color:#c8b8ff;font-size:.9rem"><summary style="cursor:pointer;opacity:.85">oder gezielt mit einem Freund ▾</summary>
+  <button class="big" id="startBtn">Allein hinabsteigen ▶</button>
+  <details data-zweit style="margin:6px auto;max-width:340px;text-align:center;color:#c8b8ff;font-size:.9rem"><summary style="cursor:pointer;opacity:.85;padding:8px">Zu zweit mit Raum-Code</summary>
     <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+      <button class="big sec" id="dCoopBtn" style="margin:0;font-size:.9rem;padding:9px 13px">⚡ Mitspieler suchen</button>
       <button class="big sec" id="dHostBtn" style="margin:0;font-size:.9rem;padding:9px 13px">🏠 Raum erstellen</button>
       <input id="dCode" maxlength="4" placeholder="CODE" autocomplete="off" style="width:80px;text-align:center;text-transform:uppercase;letter-spacing:3px;font-weight:800;border-radius:8px;border:1px solid #4a3a70;background:rgba(255,255,255,.92);color:#212;padding:6px">
       <button class="big sec" id="dJoinBtn" style="margin:0;font-size:.9rem;padding:9px 13px">🚪 Beitreten</button>
     </div></details>
+  <a class="big sec" id="ovSpiele" data-koop-menue href="/spiele.html" style="display:none;text-decoration:none">‹ Andere Spiele</a>
   <div id="dCoopStatus" style="color:#9fd0ff;font-weight:800;font-size:.9rem;min-height:1.2em;margin-top:4px"></div>
 </div>
 <button id="stationBack" style="display:none">← Wildnis</button>
 <button id="pauseBtn" title="Pause (Esc/P)" aria-label="Pause">⏸</button>
-<div id="pauseLayer" hidden><strong>⏸ Pause</strong><button id="resumeBtn">Weiterspielen ▶</button><span>Esc / P</span></div>
+<div id="pauseLayer" role="dialog" aria-modal="true" aria-labelledby="pauseT" hidden><strong id="pauseT">Pause</strong><span id="pauseInfo"></span><button id="resumeBtn">Weiterspielen ▶</button><a data-koop-menue href="/spiele.html">‹ Andere Spiele</a></div>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
-<script src="/js/mp.js"></script>
+<script src="/js/vendor/peerjs.min.js"></script>
+<script src="/js/arcade-net.js?v=2"></script>
+<script src="/js/mp.js?v=duo4"></script>
+<script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
+<script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/dungeon-trials/state.js?v=1c52bbf044bc"></script>
 <script src="/js/dungeon-trials/view.js?v=13b2c678b33b"></script>
 <script>
@@ -121,7 +132,8 @@ function trialAuthority(){return !NETON||!dnet||dnet.role==="host";}
 function trialSample(){return TR.sample(_dlv,trial.time+(!trialAuthority()&&trial.active?Math.min(0.2,Math.max(0,(performance.now()-trialRecv)/1000)):0),trial.active);}
 function trialBrief(){var e=document.getElementById("trialBrief");e.textContent=TR.definitions[_dlv].name+" — "+TR.definitions[_dlv].rule+(NG?" Meister: nur 3 Start-Herzen.":"");
   try{var record=TR.record(localStorage,_dlv,NG,!!NETON,0,0,false).value;if(record)e.textContent+=" Bestzeit "+Math.floor(record.time/60)+":"+("0"+Math.round(record.time%60)).slice(-2)+" · Bestscore "+record.score+" ("+(NETON?"Koop":"Solo")+").";}catch(e){}
-  document.querySelectorAll(".trial-levels button").forEach(function(b,i){b.setAttribute("aria-pressed",i===_dlv?"true":"false");b.disabled=NETON;});}
+  document.querySelectorAll(".trial-levels button").forEach(function(b,i){b.setAttribute("aria-pressed",i===_dlv?"true":"false");b.disabled=NETON&&!(trialAuthority()&&finish._done);b.style.display=NETON&&!trialAuthority()?"none":"";});
+  var cap=document.getElementById("levelCap");if(cap)cap.textContent=NETON&&!trialAuthority()?"Die Ebene wählt dein Mitspieler.":"Wähle deine Ebene:";}
 function navigateTrial(level,master){var u=location.pathname+"?lvl="+level+"&station=1"+(master?"&ng=1":"");
   if(STATION&&finish._done){stationPost({t:"stationRematch"});setTimeout(function(){location.href=u;},250);}else location.href=u;}
 var TOUCH=(navigator.maxTouchPoints>0)||matchMedia("(pointer:coarse)").matches;
@@ -132,10 +144,12 @@ if(STATION){var sb=document.getElementById("stationBack");sb.style.display="bloc
 if(!TOUCH){var _oc=document.getElementById("ovChips");if(_oc)_oc.innerHTML='<span class="chip">WASD laufen</span><span class="chip">LEER ×2 = Doppelsprung</span><span class="chip">E = zuschlagen</span><span class="chip">💎 Kristalle sammeln</span>';}
 /* 🏰 Level-Auswahl (3 Ebenen) im Startscreen */
 (function(){var ov=document.getElementById("ov"),sb=document.getElementById("startBtn");if(!ov||!sb)return;
-  var cap=document.createElement("div");cap.textContent="Wähle deine Ebene:";cap.style.cssText="color:#b8a8e0;font-weight:800;font-size:.9rem;margin-top:6px";
+  var cap=document.createElement("div");cap.id="levelCap";cap.textContent="Wähle deine Ebene:";cap.style.cssText="color:#b8a8e0;font-weight:800;font-size:.9rem;margin-top:6px";
   var row=document.createElement("div");row.className="trial-levels";
   DLEVELS.forEach(function(L,i){var b=document.createElement("button");b.textContent=L.name;b.type="button";
-    b.onclick=function(){if(i===_dlv||NETON)return;try{localStorage.setItem("nd_level",""+i);}catch(e){}navigateTrial(i,NG);};
+    b.onclick=function(){if(i===_dlv||NETON&&!(trialAuthority()&&finish._done))return;try{localStorage.setItem("nd_level",""+i);}catch(e){}
+      if(NETON){applyTrialLevel(i,NG);return;} // gilt ab der nächsten Runde, der Gast bekommt sie mit trialConfig
+      navigateTrial(i,NG);};
     row.appendChild(b);});
   ov.insertBefore(cap,sb);ov.insertBefore(row,sb);trialBrief();})();
 
@@ -147,7 +161,9 @@ renderer.setPixelRatio(DPR);renderer.setSize(W,H);
 renderer.outputEncoding=THREE.sRGBEncoding;document.body.insertBefore(renderer.domElement,document.getElementById("hud"));
 renderer.domElement.addEventListener("webglcontextlost",function(e){e.preventDefault();},false);
 renderer.domElement.addEventListener("webglcontextrestored",function(){location.reload();},false);
-var scene=new THREE.Scene();scene.background=new THREE.Color(TH.bg);scene.fog=new THREE.Fog(TH.fog,TH.fN,TH.fF); /* 🏰 Theme */
+var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-dungeon");
+scene.background=new THREE.Color(TH.bg);scene.fog=new THREE.Fog(TH.fog,TH.fN,TH.fF); /* 🏰 Theme */
 var camera=new THREE.PerspectiveCamera(58,W/H,0.1,90);
 addEventListener("resize",function(){W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);});
 scene.add(new THREE.HemisphereLight(0x5a4a8e,0x140c20,0.42));
@@ -172,7 +188,11 @@ function M(c,e,i){return new THREE.MeshLambertMaterial({color:c,emissive:e||0x00
 /* 🪨 Echte Stein-Textur (CC0, /textures) statt flacher Farben — Farben ~1.8x aufgehellt, weil Lambert map*color multipliziert */
 var _tl=new THREE.TextureLoader();
 function gtex(u,rx,ry){var t=_tl.load(u);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||rx||1);return t;}
-function MT(c,tex,e,i){var m=new THREE.MeshLambertMaterial({color:c,emissive:e||0x000000,emissiveIntensity:i||0});m.map=tex;return m;}
+function MT(c,tex,e,i){var stone=tex===stoneT||tex===stoneT2, cobble=tex===cobT;
+  var m=stone||cobble?new THREE.MeshStandardMaterial({roughness:cobble ? .56:.87,
+    normalMap:gtex(cobble?"/textures/tex_cobble_n.png":"/textures/tex_stone_n.png",tex.repeat.x,tex.repeat.y),
+    normalScale:new THREE.Vector2(.54,.54)}):new THREE.MeshLambertMaterial();
+  m.color.set(c);m.emissive.set(e||0);m.emissiveIntensity=i||0;m.map=tex;return m;}
 var stoneT=gtex("/textures/tex_stone.png",2,2),stoneT2=gtex("/textures/tex_stone.png",3,3),cobT=gtex("/textures/tex_cobble.png",14,14);
 var STONE=MT(TH.stone,stoneT),STONE_M=MT(TH.stone,gtex("/textures/tex_stone.png",4,4)),COBBLE_FLOOR=MT(TH.floor,cobT),STONE2=MT(TH.stone2,stoneT2),EDGE=M(TH.edge,TH.edgeE,0.55),MOSS=M(0x35503e,0x122416,0.22); /* #6 + 🏰 Theme-Farben */
 
@@ -348,7 +368,7 @@ function updCoop(dt){
   if(!NETON)return;
   /* Senden (throttled) */
   _netT-=dt;if(_netT<=0&&dnet){_netT=0.06;var il=Math.hypot(kx,kz)||((keys.a||keys.d||keys.w||keys.s)?1:0);
-    try{dnet.send({t:"p",x:+px.toFixed(2),y:+py.toFixed(2),z:+pz.toFixed(2),il:il>0.1?1:0});}catch(e){}}
+    try{dnet.sendFast({t:"p",x:+px.toFixed(2),y:+py.toFixed(2),z:+pz.toFixed(2),il:il>0.1?1:0});}catch(e){}}
   /* Partner interpolieren + Anim */
   if(remote.on&&remote.grp){
     var ox=remote.x;remote.x+=(remote.tx-remote.x)*Math.min(1,dt*10);remote.y+=(remote.ty-remote.y)*Math.min(1,dt*10);remote.z+=(remote.tz-remote.z)*Math.min(1,dt*10);
@@ -416,15 +436,17 @@ function trialRetryRequest(){
 function checkTrialRetry(){if(!trialAuthority()||!finish._done||!trialRetry[0]||!trialRetry[1])return;
   trialRound++;trial=TR.create(_dlv,trial.run+"-"+trialRound);resetDungeonRun();publishTrial(true);}
 function wireDungeonNet(){
+  var session=dnet;
+  session.ready.catch(function(e){if(session===dnet&&!_dcCancel)dcStatus(e.message||"Raum nicht erreichbar.");});
   dnet.onStatus(function(st){
-    if(_dcCancel)return;
+    if(_dcCancel||session!==dnet)return;
     if(st==="connected"){NETON=true;trialOnline=true;coopWait=false;dcStatus("");
       buildRemoteAvatar();buildCoopExtras();remote.on=true;if(remote.grp)remote.grp.visible=true;
       trialBrief();
       if(trialAuthority()){trialReady=true;publishTrial(true);if(!running&&!finish._done)start();}
       else sendTrial({t:"trialHello",v:1});
       announce("🤝 Partner verbunden · gemeinsame Bossprüfung","#7dffc8");
-    }else if(st==="waiting")dcStatus((dnet.code&&dnet.role==="host")?("🏠 Raum-Code: "+dnet.code+" — Link kopiert 📋"):"⏳ Warte auf Mitspieler …");
+    }else if(st==="waiting")dcStatus((dnet.code&&dnet.role==="host")?("🏠 Raum-Code: "+dnet.code+" · Warte auf Mitspieler"):"⏳ Warte auf Mitspieler …");
     else if(st==="lost")hint("📡 Verbindung wackelt · Gast wartet auf die Prüfungsuhr",2400);
     else if(st==="closed"){NETON=false;trialReady=true;remote.on=false;coopWait=false;if(remote.grp)remote.grp.visible=false;
       for(var i=0;i<coopPlates.length;i++){coopPlates[i].bridge.off=true;coopPlates[i].bridge.g.visible=false;}
@@ -445,8 +467,8 @@ function _dcPre(){if(!window.MP){dcStatus("Koop-Lib fehlt");return false;}
 function dQuick(){if(!_dcPre())return;try{dnet=MP.quick("dungeon-trials1");}catch(e){dcStatus("Fehler: "+e.message);coopWait=false;return;}wireDungeonNet();}
 function dHost(){if(!_dcPre())return;try{dnet=MP.host("dungeon-trials1");}catch(e){dcStatus("Fehler: "+e.message);coopWait=false;return;}
   wireDungeonNet();var code=dnet.code||"",link=location.origin+location.pathname+"?raum="+code+"&lvl="+_dlv+(NG?"&ng=1":"");
-  try{if(navigator.clipboard&&code)navigator.clipboard.writeText(link);}catch(e){}
-  dcStatus("🏠 Raum-Code: "+code+" — Link kopiert 📋, Freund tippt Beitreten");}
+  try{if(!location.search.includes("duo=1")&&navigator.clipboard&&code)navigator.clipboard.writeText(link).catch(function(){});}catch(e){}
+  dcStatus("🏠 Raum-Code: "+code+" · Verbinde …");}
 function dJoin(code){code=(code||"").toUpperCase().replace(/[^A-Z]/g,"");
   if(code.length<4){dcStatus("Bitte 4-stelligen Code eingeben.");return;}
   if(!_dcPre())return;dcStatus("🚪 Trete Raum "+code+" bei …");
@@ -465,6 +487,7 @@ function heroAtk(){if(!heroRig||!heroRig.acts.attack)return;var a=heroRig.acts.a
   if(from&&from!==a&&from.isRunning&&from.isRunning())from.fadeOut(0.04);
   heroRig.cur="attack";heroRig.lock=0.5;}
 var px=0,py=0,pz=0,vy=0,onG=true,jumps=0,coyote=0,jBuf=0,ckpt=0,invT=0,gy=0,stepT=0,secFound=false;
+if(window.AbanArcade)AbanArcade.soundtrack(function(){return !wechselBeendet&&running&&!dead&&!won&&!paused;});
 var hearts=NG?3:4,gemN=0,stage=1,running=false,paused=false,won=false,dead=false,runT=0;
 var kx=0,kz=0; /* Eingabe */
 
@@ -584,19 +607,22 @@ function updHud(){document.getElementById("hearts").textContent="❤️".repeat(
   document.getElementById("stageTag").textContent=(bossOn?"🗿 KOLOSS-KAMMER":TH.name+" · Abschnitt "+stage+"/3")+(NG?" · MEISTER":""); /* #71 · 🏰 Theme-Name */
   document.getElementById("bossBar").style.display=bossOn?"block":"none";
   document.getElementById("bossFill").style.width=Math.max(0,bossHp/bossMax*100)+"%"; /* 🏰 Max-HP je Ebene (Koop: Host-Max) */
-  document.getElementById("bHit").style.display=bossOn?"flex":"none";}
+  ["bHit","bWpn","wpTag"].forEach(function(id){document.getElementById(id).style.display=bossOn?"":"none";});}
 
 var clearDungeonInput=function(){};
+/* Menü: allein steht die Zeit still, zu zweit läuft sie weiter. */
+var menueOffen=false;
 function setPaused(value){if(!running||dead||won)return;
-  if(NETON){if(value)hint("Online läuft die Welt weiter · keine gemeinsame Pause",2500);return;}
-  paused=value;clearDungeonInput();lastT=performance.now();document.getElementById("pauseLayer").hidden=!paused;
-  document.getElementById("pauseBtn").textContent=paused?"▶":"⏸";
+  menueOffen=value;clearDungeonInput();document.getElementById("pauseLayer").hidden=!value;
+  if(value){document.getElementById("pauseT").textContent=NETON?"Menü":"Pause";document.getElementById("pauseInfo").textContent=NETON?"Zu zweit läuft die Zeit weiter.":"Die Zeit steht still.";document.getElementById("resumeBtn").focus();}
+  if(NETON)return;
+  paused=value;lastT=performance.now();
   if(paused){stopAmbience();try{if(AC)AC.suspend();}catch(e){}}else{try{if(AC)AC.resume();}catch(e){}startAmbience();}}
-document.getElementById("pauseBtn").onclick=function(){setPaused(!paused);};
+document.getElementById("pauseBtn").onclick=function(){setPaused(true);};
 document.getElementById("resumeBtn").onclick=function(){setPaused(false);};
 /* ---------- Eingabe: Joystick + Sprung + Schlag + Tastatur ---------- */
 (function(){var st=document.getElementById("stick"),knob=document.getElementById("knob"),id=null,cx0=0,cy0=0;
-  function begin(e){if(id!=null||paused||!running)return; /* #30 Floating-Joystick: springt zum Daumen (linke Bildhälfte) */
+  function begin(e){if(id!=null||paused||menueOffen||!running)return; /* #30 Floating-Joystick: springt zum Daumen (linke Bildhälfte) */
     for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];
       if(t.clientX>innerWidth*0.55)continue; /* rechte Hälfte = Sprung/Schlag */
       if(t.target&&t.target.closest&&t.target.closest("button,#bJump,#bHit,#bWpn,#stationBack,#ov"))continue;
@@ -616,7 +642,7 @@ document.getElementById("resumeBtn").onclick=function(){setPaused(false);};
   function clearInput(){keys={};jBuf=0;jHeld=false;id=null;kx=0;kz=0;st.style.left="";st.style.top="";st.style.bottom="";knob.style.transform="translate(-50%,-50%)";} /* 🧯 Stuck-Input-Schutz */
   clearDungeonInput=clearInput;
   addEventListener("blur",function(){clearInput();if(!NETON)setPaused(true);});
-  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){clearInput();if(!NETON)setPaused(true);}else{try{if(!paused&&AC&&AC.state!=="running"&&AC.resume)AC.resume();}catch(e){}}});
+  document.addEventListener("visibilitychange",function(){if(wechselBeendet)return;if(document.visibilityState==="hidden"){clearInput();if(!NETON)setPaused(true);}else{try{if(!paused&&AC&&AC.state!=="running"&&AC.resume)AC.resume();}catch(e){}}});
 })();
 var jHeld=false;
 function doJump(){if(paused||!running)return;jBuf=0.12;jHeld=true;}
@@ -636,7 +662,7 @@ document.getElementById("bHit").addEventListener("click",doHit);
 var keys={};
 addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest("input,textarea,select,[contenteditable=true]"))return;
   if(e.repeat)return;var k=e.key.toLowerCase();
-  if(k==="escape"||k==="p"){if(running){e.preventDefault();setPaused(!paused);}return;}
+  if(k==="escape"||k==="p"){if(running){e.preventDefault();setPaused(!menueOffen);}return;}
   if(paused)return;keys[k]=1; /* 🩹 Schwarm-P3: Key-Auto-Repeat verheizte den Doppelsprung */
   if(e.key>="1"&&e.key<="4"){equipWeapon(+e.key-1);} /* ⚔️ Waffe 1-4 */
   if(e.key.toLowerCase()==="q")cycleWeapon(1);
@@ -674,7 +700,7 @@ function winGame(){if(won||dead)return;won=true;trialView.hide();bossOn=false;sh
     scene.add(vg);fallGems.push({m:vg,vy:0});
     gemN++;updHud();sfx(700+k*60,0.1,"triangle",0.04,1000+k*80);},k*160);})(vi);})();
   setTimeout(function(){finish(true);},2600);}
-function finish(win){if(finish._done)return;finish._done=true;running=false;trialView.hide();document.getElementById("pauseBtn").style.display="none";
+function finish(win){if(finish._done)return;finish._done=true;running=false;trialView.hide();menueOffen=false;document.getElementById("pauseLayer").hidden=true;document.getElementById("pauseBtn").style.display="none";
   stopAmbience(); /* #21 Ambiente ausblenden */
   var score=Math.round((gemN*8+Math.max(0,hearts)*12+(win?120:0))*(NG?1.5:1)); /* #63 Sieg-Min 212, Tod-Max 56 · #71 NG+ ×1.5 */
   if(STATION)stationPost({t:"stationDone",score:score,win:win?1:0}); /* #65 win-Flag für die Koloss-Quest */
@@ -687,7 +713,8 @@ function finish(win){if(finish._done)return;finish._done=true;running=false;tria
   var timeLine=" · "+TR.definitions[_dlv].name+" · "+(trialOnline?"Koop":"Solo")+(NG?" · Meister":"")+" · ⏱️ "+fmt(runT)+(isBest?' · 🏆 NEUE BESTZEIT!':(best?' · Best '+fmt(best):""));
   ov.querySelector("p").textContent="💎 "+gemN+" Kristalle · ❤️ "+Math.max(0,hearts)+" übrig · Score "+score+timeLine;
   var sb=document.getElementById("startBtn");sb.textContent=NETON?"Nochmal zusammen ▶":"Nochmal auf dieser Ebene ▶";sb.onclick=trialRetryRequest;
-  document.getElementById("ovChips").textContent=TR.definitions[_dlv].rule;
+  document.getElementById("ovChips").textContent="";document.getElementById("ovSpiele").style.display=STATION?"none":"";var leiste=ov.querySelector("nav");if(leiste)leiste.style.display="none";
+  document.querySelectorAll("[data-zweit]").forEach(function(e){e.style.display="none";});
   trialBrief();
   var box=sb.parentNode;
   if(STATION&&!document.getElementById("againBtn")){var ab=document.createElement("button");ab.id="againBtn";ab.className="big sec";ab.textContent="← Wildnis";ab.onclick=function(){stationPost("mini-back");};box.appendChild(ab);}
@@ -702,7 +729,9 @@ document.getElementById("startBtn").onclick=start;
 
 /* ---------- Frame-Loop ---------- */
 var lastT=performance.now(),sceneT=0;
-function frame(now){requestAnimationFrame(frame);
+var wechselBeendet=false;
+addEventListener("koopwechsel",function(){wechselBeendet=true;running=false;stopAmbience();if(AC)AC.close();AC=null;renderer.dispose();},{once:true});
+function frame(now){if(wechselBeendet)return;requestAnimationFrame(frame);
   var dt=Math.max(0,Math.min(0.05,(now-lastT)/1000));lastT=now;
   if(paused){renderer.render(scene,camera);return;}
   sceneT+=dt;var t=sceneT;
@@ -823,7 +852,7 @@ window.__nd={state:function(){return {px:px,py:py,pz:pz,hearts:hearts,gems:gemN,
     NETON=false;remote.on=false;return out;}};
 })();
 </script>
-<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html">Suche</a>
+<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html" style="color:inherit;text-decoration:none">Suche</a> ·
 <a href="/impressum.html" style="color:inherit;text-decoration:none">Impressum</a> · <a href="/datenschutz.html" style="color:inherit;text-decoration:none">Datenschutz</a></div>
 </body>
 </html>

@@ -20,14 +20,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="de" href="https://abannews.com/notfall-ordner.html">
 <link rel="alternate" hreflang="en" href="https://abannews.com/emergency-binder.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Der Notfall-Ordner — Vorsorge-Dossier zum Ausfüllen", "description": "Ausfüllbares PDF-Dossier (A4, 15 Seiten, 230+ Formularfelder): Notfall-Kontakte, Konten, Verträge, Versicherungen, Vollmachten, digitaler Nachlass — für Deutschland, Österreich und die Schweiz.", "brand": {"@type": "Organization", "name": "aban news"}, "url": "https://abannews.com/notfall-ordner.html", "offers": {"@type": "Offer", "price": "19", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://abannews.com/notfall-ordner.html"}}</script>
+<script type="application/ld+json" id="ordner-produkt">{"@context": "https://schema.org", "@type": "Product", "name": "Der Notfall-Ordner — Vorsorge-Dossier zum Ausfüllen", "description": "Ausfüllbares PDF-Dossier (A4, 15 Seiten, 230+ Formularfelder): Notfall-Kontakte, Konten, Verträge, Versicherungen, Vollmachten, digitaler Nachlass — für Deutschland, Österreich und die Schweiz.", "brand": {"@type": "Organization", "name": "aban news"}, "url": "https://abannews.com/notfall-ordner.html", "offers": {"@type": "Offer", "price": "19", "priceCurrency": "EUR", "url": "https://abannews.com/notfall-ordner.html"}}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--amber:#d97706;--amber-dk:#b45309;--amber-lt:#fde9c8;--cream:#fef3c7;--ink:#1f2937;--ink2:#374151;--muted:#6b7280;--line:#ece3d4;--bg:#fffbf5;--card:#fff;--ok:#059669}
 @media(prefers-color-scheme:dark){:root{--amber:#f0a93a;--amber-dk:#fbbf24;--amber-lt:#5a4422;--cream:#3a2f1c;--ink:#f3ede2;--ink2:#d6cdbd;--muted:#9c9384;--line:#3a352d;--bg:#1a1712;--card:#231f19}}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;color:var(--ink);background:var(--bg)}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px;overflow-wrap:anywhere}
 a{color:var(--amber-dk)}
 :focus-visible{outline:3px solid var(--amber-dk);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--amber-dk);color:#fff;padding:10px;border-radius:8px}
@@ -42,13 +42,23 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .hero h1 .a{color:var(--amber)}
 .hero p.lead{font-size:clamp(16px,2.2vw,18px);color:var(--ink2);max-width:620px;margin:0 auto}
 .langtag{display:inline-block;background:var(--cream);color:var(--amber-dk);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;margin:10px 0}
+.vorschau{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 4px}
+@media(max-width:480px){.vorschau{grid-template-columns:minmax(0,1fr)}}
 section{padding:14px 0}h2{font-size:1.3rem;margin:18px 0 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
 .cardlet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .cardlet b{display:block;margin-bottom:4px}.cardlet span{font-size:.9rem;color:var(--ink2)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
 ul{margin:8px 0 8px 20px}li{margin:5px 0}
+#kaufen{scroll-margin-top:80px}
 .buybox{background:var(--cream);border:1px solid var(--amber-lt);border-radius:14px;padding:24px;text-align:center;margin:22px 0}
+#buywrap,#direktkauf{margin-top:12px}
+.buybox details{max-width:32rem;margin:12px auto;text-align:left;padding:0 14px;background:var(--card);border-radius:10px}
+.buybox summary{cursor:pointer;padding:12px 0;color:var(--amber-dk);font-weight:700}
+.buybox details p{padding-bottom:10px}
+.buybox details button{cursor:pointer;min-height:44px;color:var(--amber-dk);background:var(--card);border:1px solid currentColor;border-radius:8px;padding:6px 10px;font:inherit;margin:4px 0}
+.buybox textarea{width:100%;display:block;box-sizing:border-box;background:var(--bg);color:var(--ink);font:inherit;padding:8px;border:1px solid var(--muted);border-radius:6px}
+@media(prefers-color-scheme:dark){.buybox .btn,.hero .btn:not(.ghost){color:var(--bg)}}
 .price{font-size:2rem;font-weight:800}.price small{font-size:.9rem;color:var(--muted);font-weight:600}
 .note{font-size:.85rem;color:var(--muted);margin-top:10px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;font-size:.82rem;color:var(--muted)}
@@ -68,13 +78,13 @@ footer a{color:var(--muted)}
     <p class="lead">Wenn dir etwas zustösst: Wüsste deine Familie, wo die Versicherungen liegen, welche Konten es gibt, wen sie anrufen muss? Der Notfall-Ordner ist das ausfüllbare Vorsorge-Dossier, das genau diese Fragen beantwortet — einmal anlegen, einmal im Jahr aktualisieren, fertig.</p>
     <p><span class="langtag">🇩🇪 🇦🇹 🇨🇭 für Deutschland, Österreich &amp; die Schweiz</span></p>
     <p>
-      <a class="btn" href="#kaufen">Ordner holen — 19 €</a>
+      <a class="btn" href="#kaufen">Ordner anfragen — 19 €</a>
       <a class="btn ghost" href="/downloads/notfall-ordner-leseprobe.pdf" download>Gratis-Leseprobe (PDF) ↓</a>
     </p>
   </section>
 
   <section aria-label="Blick ins Produkt">
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 4px">
+    <div class="vorschau">
       <img src="/media/produkte/notfall-ordner-titel.png" alt="Titelseite des Notfall-Ordners mit dem Grundsatz: keine Passwörter, nur Ablageorte" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)">
       <img src="/media/produkte/notfall-ordner-notfall.png" alt="Seite ‚Im Notfall zuerst' mit Notrufnummern-Tabelle für Deutschland, Österreich und die Schweiz" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)">
       <img src="/media/produkte/notfall-ordner-digital.png" alt="Seite ‚Digitaler Nachlass' mit ausfüllbaren Formularfeldern" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)">
@@ -112,12 +122,25 @@ footer a{color:var(--muted)}
   <section id="kaufen">
     <div class="buybox">
       <div class="price">19 €<small> · ausfüllbares PDF · A4 · einmalig</small></div>
-      <p>Digitale Ausgabe für die ganze Familie. Lieferweg und Verfügbarkeit werden vor der Zahlung bestätigt.</p>
+      <p>Digitale Ausgabe für die ganze Familie. Frag nach Verfügbarkeit, Zahlungsweg und Lieferung.</p>
       <p id="buywrap"><!--email_off--><a class="btn" id="buybtn" href="mailto:hallo@abannews.com?subject=Der%20Notfall-Ordner&amp;body=Hallo%20Aban%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Notfall-Ordner.%20Bitte%20best%C3%A4tige%20Verf%C3%BCgbarkeit%2C%20Zahlungsweg%20und%20Lieferung.">Per E-Mail anfragen</a><!--/email_off--></p>
+      <p class="note" id="bestellhinweis">Die Anfrage öffnet eine vorbereitete E-Mail. Damit bestellst und bezahlst du noch nichts.</p>
+      <details>
+        <summary>Kein Mailprogramm? Anfrage kopieren</summary>
+        <p>Öffne dein Postfach im Browser und kopiere die Angaben in eine neue E-Mail.</p>
+        <p>An <!--email_off--><strong id="empfaenger">hallo@abannews.com</strong><!--/email_off--><br>
+          <button type="button" data-kopie="empfaenger" hidden>Adresse kopieren</button></p>
+        <p>Betreff <strong>Der Notfall-Ordner</strong></p>
+        <label for="anfragetext">Nachricht</label>
+        <textarea id="anfragetext" readonly rows="5">Hallo Aban, ich interessiere mich für den Notfall-Ordner. Bitte bestätige Verfügbarkeit, Zahlungsweg und Lieferung.</textarea>
+        <button type="button" data-kopie="anfragetext" hidden>Nachricht kopieren</button>
+        <p role="status" id="kopierstatus"></p>
+        <p>Bitte sende keine Gesundheitsdaten, Kontodaten oder ausgefüllten Formulare mit.</p>
+      </details>
+      <p id="direktkauf" hidden><a class="btn" id="checkout">Notfall-Ordner über Stripe kaufen</a></p>
       <p style="margin-top:10px">
         <a href="/downloads/notfall-ordner-leseprobe.pdf" download>Gratis-Leseprobe mit der kompletten Notfall-Seite ↓</a>
       </p>
-      <p class="note" id="bestellhinweis">Der Knopf öffnet eine vorbereitete E-Mail. Noch keine Zahlung oder Bestellung: Verfügbarkeit, Zahlungsweg und Lieferung werden zuerst geklärt.</p>
     </div>
     <p class="note">Also available in English (made for expats in DACH): <a href="/emergency-binder.html">The Emergency Binder</a>.</p>
     <p class="note">Passt dazu: die <a href="/vorlagen-set.html">Klartext-Vorlagen</a> für Selbstständige und der kostenlose <a href="/online-tools.html">Werkzeugkasten</a>.</p>
@@ -130,15 +153,55 @@ footer a{color:var(--muted)}
   <a href="/suchmaschine.html">Suche</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a>
 </div></footer>
 
+<script>
+for (const knopf of document.querySelectorAll('[data-kopie]')) {
+  knopf.hidden = false;
+  knopf.addEventListener('click', async () => {
+    const feld = document.getElementById(knopf.dataset.kopie);
+    const status = document.getElementById('kopierstatus');
+    try {
+      await navigator.clipboard.writeText(feld.value ?? feld.textContent);
+      status.textContent = feld.id === 'empfaenger' ? 'Adresse kopiert.' : 'Nachricht kopiert.';
+    } catch {
+      status.textContent = 'Bitte kopiere den markierten Text von Hand.';
+      if (feld.select) feld.select();
+      else window.getSelection().selectAllChildren(feld);
+    }
+  });
+}
+</script>
 <script src="/js/checkout-config.js"></script>
 <script>
-var NOTFALL_BUY_URL = (window.ABAN_CHECKOUT && window.ABAN_CHECKOUT.NOTFALL_BUY_URL) || "";
-(function(){
-  var b=document.getElementById("buybtn");
-  if(NOTFALL_BUY_URL){
-    b.href=NOTFALL_BUY_URL; b.target="_blank"; b.rel="noopener";
-    b.textContent="Zum Checkout";
-    document.getElementById("bestellhinweis").textContent="Der Knopf öffnet den Checkout für den Notfall-Ordner. Bitte prüfe die Zahlungs- und Lieferangaben vor dem Kauf.";
+// Ein einzelner Konfigurationseintrag darf die Anfrage nie ersetzen.
+(async function(){
+  const config = window.ABAN_CHECKOUT;
+  const ziel = config && window.ABAN_CHECKOUT.NOTFALL_BUY_URL;
+  if (typeof ziel !== 'string' || !/^https:\/\/buy\.stripe\.com\/[a-zA-Z0-9]+$/.test(ziel)) return;
+  const pfad = new URL(ziel).pathname;
+  function gleicherLink(wert) {
+    if (typeof wert !== 'string' || !wert) return false;
+    try {
+      const url = new URL(wert);
+      return url.origin === 'https://buy.stripe.com' && url.pathname.replace(/\/$/, '') === pfad;
+    } catch { return false; }
+  }
+  if (Object.keys(config).some(k => k !== 'NOTFALL_BUY_URL' && gleicherLink(config[k]))) return;
+  try {
+    const angebot = JSON.parse(document.getElementById('ordner-produkt').textContent).offers;
+    const preis = document.querySelector('.buybox .price').firstChild.nodeValue.trim();
+    if (angebot.priceCurrency !== 'EUR' || angebot.price !== '19' || preis !== angebot.price + ' €') return;
+    const antwort = await fetch('/data/shop-products.json', {cache:'no-cache', signal:AbortSignal.timeout(8000)});
+    if (!antwort.ok || antwort.redirected) return;
+    const liste = await antwort.json();
+    if (!Array.isArray(liste) || liste.some(p => !p || typeof p.slug !== 'string' || typeof p.buy !== 'string')) return;
+    const ordner = liste.filter(p => p.slug === 'notfall-ordner');
+    if (ordner.length !== 1 || ordner[0].buy !== ziel || ordner[0].price !== '€' + angebot.price) return;
+    if (typeof ordner[0].title !== 'string' || !ordner[0].title.trim()) return;
+    if (liste.some(p => p.slug !== 'notfall-ordner' && gleicherLink(p.buy))) return;
+    document.getElementById('checkout').href = ziel;
+    document.getElementById('direktkauf').hidden = false;
+  } catch {
+    // Kein gesichertes Angebot. Bei erneutem Seitenaufruf wird neu geprüft.
   }
 })();
 </script>

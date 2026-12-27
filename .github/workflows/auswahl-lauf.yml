@@ -62,6 +62,7 @@ jobs:
           sparse-checkout: |
             /automation/
             /dropship/cj_varianten_ledger.txt
+            /dropship/auswahl-handuebersetzt.json
             /dropship/AUSWAHL-ACTIONS-FREI.txt
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4

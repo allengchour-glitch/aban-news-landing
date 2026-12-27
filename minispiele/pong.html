@@ -67,6 +67,9 @@
   .btn:active { transform: translateY(3px); box-shadow: 0 3px 8px rgba(255,140,42,.4); }
   .winP1 { color: #ffb0a6; } .winP2 { color: #a5cbf7; }
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <div id="app">
@@ -88,9 +91,12 @@
   </div>
 </div>
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
   var ov = document.getElementById("ov"), startBtn = document.getElementById("startBtn");
   var ptsEl = { 1: document.getElementById("ptsP1"), 2: document.getElementById("ptsP2") };
@@ -164,7 +170,7 @@
     }
   }
 
-  function point(to){
+  function point(to){ window.MiniSound?.cue("point");
     burst(clamp(ball.x, ballR, W - ballR), clamp(ball.y, ballR, H - ballR), COL[to]);
     score[to]++; updateScore();
     if (score[to] >= WIN){ winner = to; endGame(); return; }
@@ -230,7 +236,7 @@
     }
   }
 
-  function bounce(p, snapY){
+  function bounce(p, snapY){ window.MiniSound?.cue("bounce");
     ball.y = snapY;
     ball.vy = -ball.vy;
     /* add angle based on where it hit the paddle */
@@ -267,6 +273,14 @@
     ctx.beginPath(); ctx.arc(W/2, H/2, 34, 0, Math.PI*2);
     ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 2; ctx.stroke();
 
+    // Licht wandert mit dem Ball an der Bande entlang.
+    for(var side=0;side<2;side++){
+      var edge=side?W:0, power=1-Math.min(1,Math.abs(edge-ball.x)/Math.max(1,W*.46));
+      if(!power)continue;
+      var flash=ctx.createRadialGradient(edge,ball.y,0,edge,ball.y,80);
+      flash.addColorStop(0,"rgba(255,191,48,"+power*.62+")");flash.addColorStop(1,"rgba(255,201,72,0)");
+      ctx.fillStyle=flash;ctx.fillRect(edge-80,ball.y-80,160,160);
+    }
     /* paddles */
     drawPaddle(1); drawPaddle(2);
 
@@ -348,7 +362,7 @@
     draw();
     raf = requestAnimationFrame(loop);
   }
-  document.addEventListener("visibilitychange",function(){ lastFrame=null; active={}; });
+  if(!window.DuoClock)document.addEventListener("visibilitychange",function(){ lastFrame=null; active={}; });
 
   /* ---- Input: pointer/touch. Top half controls P2, bottom half controls P1 ---- */
   var active = {}; /* pointerId -> player */

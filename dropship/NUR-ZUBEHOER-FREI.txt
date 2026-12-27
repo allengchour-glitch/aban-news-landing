@@ -1,0 +1,3 @@
+Freigabe für automation/nur_zubehoer_pruefen.mjs (montags, im täglichen Lauf «Neue Artikel»).
+Datei löschen = der Wächter schreibt nichts mehr.
+Grundlage: Dauerauftrag des Besitzers für den Shop; am 27.12.2026 «keinen fehler» und «shop sachen, webseite optimierung das wichtigste».

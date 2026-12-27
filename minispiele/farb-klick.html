@@ -128,6 +128,14 @@
     .mitte b{font-size:12px;text-align:center}
   }
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+.fbtn{position:relative;box-shadow:inset 0 -6px 0 #0002,inset 0 0 0 2px #ffffff63,0 6px 9px #253e6226}
+.fbtn:before{content:"";position:absolute;inset:7% 6% 52%;border-radius:12px 12px 45% 45%;background:linear-gradient(#fffb,#fff0);pointer-events:none}
+.zielwort{letter-spacing:.055em;text-shadow:0 2px white,0 4px 7px #1a365329}
+</style>
 </head>
 <body>
 <button class="zurueck" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -185,9 +193,12 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var FARBEN=[
     {key:"rot",   name:"ROT",   css:"#ff5a6e"},
     {key:"blau",  name:"BLAU",  css:"#3e8bff"},
@@ -270,7 +281,7 @@
       infoF.textContent="⏳ Warte auf das Wort!";
       return;
     }
-    if(key===state.ziel){
+    if(key===state.ziel){ window.MiniSound?.cue("point");
       /* Punkt */
       if(spieler===1){ state.p1++; flash(flUnten,"#3fcf7a"); }
       else { state.p2++; flash(flOben,"#ff9a3d"); }

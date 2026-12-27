@@ -1,0 +1,26 @@
+header {position:relative;padding:12px 0;flex-wrap:wrap}
+.lieder {max-width:none}
+.lieder summary {list-style:none;display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0 14px;border-radius:22px;background:#25332d;color:var(--mint);font-size:14px}
+.lieder summary::-webkit-details-marker {display:none}
+.lieder summary::after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.lieder[open] summary::after {transform:translateY(2px) rotate(225deg)}
+.lieder summary:focus-visible {outline:2px solid var(--mint);outline-offset:2px}
+.liedliste {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0 0}
+.liedliste a {display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:44px;border-radius:11px;padding:10px 14px;background:var(--surface);text-decoration:none}
+.liedliste small {font-weight:600;color:var(--muted)}
+.liedliste a:nth-last-child(-n+2) {color:var(--mint)}
+.liedliste a:hover,.lieder summary:hover {text-decoration:none;background:#304339}
+.wahlart {font-size:14px;margin:0 4px 9px;font-weight:700;color:var(--muted)}
+@supports (display:contents) {
+  .lieder {display:contents}
+  .lieder summary {margin-left:auto}
+  .liedliste {flex-basis:100%}
+  .lieder::details-content {flex-basis:100%}
+}
+@media(max-width:550px) {
+  .liedliste {grid-template-columns:1fr}
+  .liedliste a {font-size:14px}
+  .liedliste small {font-size:12px}
+  .lieder summary {padding:0 11px;gap:7px;font-size:13px}
+}
+.right:has(#methods[hidden]) .wahlart {display:none}

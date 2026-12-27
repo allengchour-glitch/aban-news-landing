@@ -6,7 +6,7 @@
 #  - holt die neuesten cj-real-Produkte
 #  - setzt fehlende SEO (Titel + Beschreibung) automatisch
 #  - setzt fehlende Produkt-Kategorie (Shopify-Taxonomie -> Google-Feed)
-#  - schreibt einen kurzen Status nach KV (+ optional Telegram)
+#  - schreibt einen kurzen Status nach KV
 # => neue Importe sind immer sauber, ohne dass jemand etwas tun muss.
 
 name = "luxestyle-shop-brain"
@@ -32,5 +32,3 @@ MANUAL_ENABLED = "1"       # Test-Trigger per ?key=<TRIGGER_KEY>
 #   npx wrangler secret put SHOPIFY_CLIENT_ID
 #   npx wrangler secret put SHOPIFY_CLIENT_SECRET
 #   npx wrangler secret put TRIGGER_KEY             # optional (Test-Schutz)
-#   npx wrangler secret put TELEGRAM_BOT_TOKEN      # optional (Status-Push)
-#   npx wrangler secret put TELEGRAM_CHAT_ID        # optional

@@ -1,0 +1,217 @@
+# Nachtlauf 26./27.12.2026: Namen, Texte, Titelbilder, Rechte
+
+Auftrag des Besitzers (26.12.): «shop sachen, webseite optimierung das wichtigste», «alles vorausplanen», «weiter» (zweimal). Auslegung (meine, nicht bestätigt): im bestehenden Dauerauftrag die Fehler beheben, die Kundinnen beim Stöbern sehen. Keine Preise, keine Werbung, kein Theme.
+
+## Was die Suche gefunden hat (GEMESSEN über 67 600 aktive Artikel)
+
+| Fehler | Umfang | behoben |
+|---|---|---|
+| Block «Details auf einen Blick» wiederholt den ersten Absatz, dazu «gemäss Shop-Angaben» und ein nie geschlossener Kasten | 11 667 | 11 648 |
+| wörtlich falsch übersetzte Fachwörter («Autonaht», «Fischmaul», «Zertifikatsposition») | rund 7 700 Texte | alle gefundenen |
+| englische oder falsche Namen | rund 1 150, dann nochmals 620 («Suede Pumps», «Blumen-Dress») | 1 765 |
+| Name passt gar nicht zum Artikel («Schwebfliegen-Abwehr-System», «Weites Sonnenhut-Armband») | 223, dazu 80 Modeartikel | alle gefundenen |
+| Text beginnt mit dem englischen Lieferantennamen («Das Printed V-Neck Dress ist …») | 519 | alle gefundenen |
+| Titelbild zeigt Karton, Grössentabelle, Stoffausschnitt oder Rückseite | 1 134 von 3 196 geprüften | alle, je ein besseres Bild aus der eigenen Galerie |
+| Artikel ab Schweizer Lager ohne Beschreibung | 346 | 331 mit eigenem Text, 88 BRUDER-Modelle mit Massen und Funktionen laut Hersteller |
+| Google-Kurztext leer, abgeschnitten oder mit altem Namen | rund 620 | alle gefundenen |
+| nachgemachte Marken, geschützte Figuren, Waffen, Hoheitszeichen, Tierhalsbänder, Geräte ohne Nachweis | rund 410 | auf Entwurf, der Grund steht als Tag am Artikel |
+
+**Vormittag 27.12. (Taschen, Schuhe, Schmuck, Uhren und alles, was dabei auffiel):**
+
+| Fehler | Umfang | behoben |
+|---|---|---|
+| Name aus dem Wörterbuch statt vom Foto | rund 2 000 weitere | alle gefundenen, jeder am Foto geprüft |
+| Beschreibung redet nach der Umbenennung noch vom falschen Ding («Grusskarten» sind Lesezeichen, der «Gürtel» ein Armband) | 798 | 798, Einleitung, Punkte und Suchtext neu |
+| Artikel steht in keiner oder der falschen Kategorie, weil Importe keine Kategorie-Tags setzen | 12 781 Artikel, 24 215 Zuordnungen | alle eingetragen (`werkzeug/kategorien/`) |
+| Shopify- und Google-Kategorie grob falsch (Herrenhemd unter Nagelpflege) | 616 | 616 |
+| Farbe und Grösse in einem Feld («Marineblau-40/41») | 114 Artikel | alle getrennt, Nummern der Ausführungen unverändert |
+| Strass als «Diamant», «Rubin», «Smaragd» | 67 Texte, 114 Artikel mit falscher Auswahl | alle |
+| «Schweizer Quarzwerk», «Schweizer Souvenir» bei Ware aus China | 212 Texte | alle |
+| Uhren mit fremdem Modellnamen, falschem «Swiss made» oder falschem Zertifikat auf dem Zifferblatt | 66 | auf Entwurf |
+| Fasnacht auf Französisch (Übersetzung ChatGPT, geprüft) | 120 Artikel | Titel, Text, Suchtext, Auswahl |
+
+Dazu 964 Grössentabellen als echter Text statt als Bild und zehn Artikel mit Grössen unter «Farbe».
+
+**Nachmittag 27.12. (Name gegen Foto, Auswahl, Farben, Bereiche):**
+
+| Fehler | Umfang | behoben |
+|---|---|---|
+| Name passt nicht zum Foto («Hundepullover» ist eine Grillpfanne, «Tragbarer Härter» eine Dockingstation), Text ebenso | 388 von 2 613 geprüften, dazu 96 Kleidungsstücke (56 «Röcke» waren Kleider) | alle, Name, Text, Kategorie und meist ein besseres Titelbild |
+| Name nennt eine Farbe, obwohl mehrere wählbar sind | 648 | 648, Farbe aus dem Namen genommen |
+| Auswahl aus Codes («SKU7», «Modell 13», «Star6») | rund 90 Artikel | am Bild der Ausführung benannt («Lavendel, Papier hellgrün») |
+| **Bereiche Beauty, Wohnen, Tiere, Spielzeug, Sport, Auto, Handy, Computer nie nachgetragen:** der Lauf vom Vormittag deckte nur Mode, Schmuck und Rucksäcke | 4 776 Artikel, 6 629 Zuordnungen | alle eingetragen, der tägliche Lauf nimmt sie jetzt mit (`BEREICHE: alle`) |
+| Artikel ganz ohne Menü-Kategorie | 1 402 von 67 398 | 407 über die nächsten Nachbarn (Titel und Bild) eingeordnet, Rest offen |
+| Google- und Shop-Kategorie widersprechen sich grob | 434 von 1 558 Widersprüchen | 434 |
+| Bestellnummer ohne Stecker-Angabe bei Geräten mit US- und EU-Variante | 4 | 4 auf die EU-Ausführung gestellt |
+
+
+**Mittag 27.12. (Ratgeber, alte Seiten, Kategorien, Valentinstag):**
+
+| Fehler | Umfang | behoben |
+|---|---|---|
+| Liste «Passend dazu im Shop» in den Ratgebern zeigt Artikel, die es nicht mehr gibt oder die nichts mit dem Thema zu tun haben | 172 Ratgeber | 172, die Liste kommt jetzt aus der passenden Kategorie und wird täglich nachgeführt |
+| Ratgeber mit erfundenen Zahlen, Studien oder Wirkungen («73 % der Schweizer Eltern», «Heilstollen in Davos», «killt Bakterien») | 27 | 17 neu geschrieben, 10 berichtigt |
+| Titel und Suchtexte der Ratgeber mit «2026» oder reiner Werbung | 130 | 130 |
+| «2026» im sichtbaren Text | 60 Ratgeber, 98 Stellen | alle, «Stand …» bleibt stehen |
+| dünne alte Seiten mit erfundenen Statistiken, drei Ratgeber zur vergangenen Fussball-WM, eine Fan-Trikot-Seite | 40 | aus dem Netz genommen, jede Adresse führt zum besseren Ratgeber oder Artikel |
+| Seiten, deren eigenes CSS den Seitenkopf zusammendrückt | 8 | 8 |
+| Kategorien, in denen fast nur Entwürfe liegen («Premium», «Top 5», «Damenparfüm», «Wallets») | 17 | geschlossen, Adresse führt zur gefüllten Kategorie |
+| Kategorien mit «2026» im Namen oder Text | 8 | 8 |
+| Projektoren mit Laser als Artikel für Kinder angeboten | 15 | Sicherheitshinweis, Kinderbezug entfernt, nicht mehr bewerben |
+| Rizinusöl-Ratgeber: «Zum Wickel-Set» öffnete den Einzelwickel, das Foto zeigte kein Set | DE und FR | Link und Foto zeigen das Set (Hinweis von ChatGPT, selbst nachgemessen) |
+| Rizinusöl-Wickel und Wasserwellen-Lampe auf Französisch mit deutschem Text | 2 | 2 |
+
+Neu: Kategorie «Valentinstag» (116 Artikel, Deutsch und Französisch, im Menü) und der Ratgeber dazu. **Der Satz zur Bestellfrist gilt bis Mitte Januar** und muss danach geändert werden.
+
+**Nachmittag 27.12. (Seiten, auf denen Besucherinnen von ChatGPT landen, Versprechen, Goldangaben):**
+
+| Fehler | Umfang | behoben |
+|---|---|---|
+| Google meldet Text auf dem Hauptbild (Reifenpumpe, Camping-Lampe) | 2 | Bilder getauscht, Name und Text neu |
+| erste 14 Artikel der 22 Kategorien, auf denen am meisten Besucherinnen von ChatGPT landen: falscher Name, Hauptbild zeigt etwas anderes, Auswahl als Lieferantencode, Artikel in der falschen Kategorie | rund 50 | Name, Text, Hauptbild und Auswahl berichtigt; in «Partnerlook» stehen echte Partner-Sets vorn |
+| Beauty-Geräte, Nagellampen und Hemden mit Wirkversprechen («Hautverjüngung», «Therapie», «gegen Falten») | 192 | 81 neu geschrieben, bei 111 die Sätze mit dem Versprechen entfernt, 115 sachliche Namen |
+| neuer Schmuck mit Karatzahl, «goldplattiert» oder «Echtgold» auf vergoldeter Ware (seit der Bereinigung vom 17.11. wieder dazugekommen) | 76 | 75 berichtigt (28 davon mit neuem Text nach dem Foto), 1 behauptet ganzes 18K-Weissgold: Entwurf, wie am 17.11. entschieden |
+| kaputte Sätze («Das Design ist und elegant», «ca.. 60 cm») | 26 | 26 |
+| Auswahl mit wörtlich übersetzten Farben («Lotuswurzel-Beige», «Haqing», «Lochblau», «Waffengrau») und Lichtfarben («Warmlicht») | 610 Artikel, 885 Werte | alle, die Farben am Foto geprüft |
+| Uhren: Auswahl wie «Silberhülle blaue Oberfläche» oder «Gold Weiss Nudeln» | 564 Artikel, 2 029 Werte | alle: «Silberfarbenes Gehäuse, blaues Zifferblatt» |
+| Gewichte und Zugkraft in amerikanischen Pfund | 88 Texte | in Kilogramm; sieben Texte nannten 3,5 kg für Schuhe, Pyjama oder Taschen: gestrichen |
+| Malen nach Zahlen: Text verspricht ein fertiges, handgemaltes Ölbild | 113 | 113 neu, 38 Namen mit dem echten Motiv, 7 Titelbilder zeigen jetzt das Motiv statt der Farbtöpfe |
+| Artikelseiten, auf denen Besucherinnen von ChatGPT direkt landen (die ersten 90) | rund 30 | Namen, Texte, Auswahl oder Titelbild berichtigt |
+| Ware, die etwas anderes ist als ihr Name: Ring ohne Stein als «mit Moissanit», Handgelenk-Laser als «Sensor für die Handtasche», Malset ohne erkennbares Motiv | 3 | Entwurf |
+
+## Wie es ging
+
+- **Bildmodell statt Augen:** SigLIP2 (mehrsprachig, läuft ohne Netz) hat 68 571 Titelbilder in Zahlen übersetzt. Damit findet man in Minuten «Bild sieht aus wie ein Karton», «Titel sagt Rock, Bild zeigt Kleid» oder «ähnelt Marke X». Jeder Treffer wurde danach am Bild angesehen. Werkzeuge: `werkzeug/bildmodell/`.
+- **Titelbild wählen:** `galerien.mjs` (Galerie lesen), `galladen.py`, `galrechnen.py`, `galwahl.py` (gut minus schlecht plus Ähnlichkeit zum deutschen Titel), `paare.py` (alt neben neu ansehen), `titelbild.mjs` (umstellen, Sicherung). Ab 0,05 Abstand stimmte fast jeder Vorschlag, zwischen 0,03 und 0,05 rund zwei von drei. Fehlgriffe: Rückenansichten, Schuhsohlen, gleiche Ware in anderer Farbe.
+- **Der englische Name im Text verrät den Artikel:** Wo der Titel Unsinn war, stand im ersten Satz oft noch der Lieferantenname. `engsubj.py` listet beide nebeneinander.
+
+## Damit es nicht wieder passiert
+
+- `automation/lib/text_sauber.mjs` (mit `text_vokabular.mjs`): `grind_freigabe.mjs` säubert jede Beschreibung vor der Veröffentlichung, `cj_import_guard.mjs` hält englische Reste im Titel auf. Test 38 Prüfungen, zehn von zwölf Handmutanten erkannt, die zwei übrigen führten zu einem Test und einer Vereinfachung.
+- `automation/lib/recht_sperre.mjs`: neue Gruppen (Schlagringe, Imitationswaffen, Kupierzangen, Inhalatoren, Gasumfüller, Lachgas-Zubehör, Funkangriff, Bleichcremen, Tierpräparate, US-Stecker, elektrische Wasserhähne, Sonnenschutzmittel, Tritium, Autoladestationen, Babynester, Uhrenkopien) und Halsbänder gegen Bellen. Test 222 Prüfungen, abgeglichen mit allen aktiven Titeln.
+- **Täglicher Lauf `neue-artikel.yml`** (aufgerufen aus `tages-update.yml`): liest die Artikel der letzten Tage, egal welcher Importer sie angelegt hat. `neuimport_pruefen.mjs` setzt rechtlich Heikles auf Entwurf (höchstens 25, sonst nichts und roter Lauf) und markiert englische Namen mit `name-pruefen`; `kategorien_nachziehen.mjs` trägt fehlende Kategorie-Tags ein, entfernt aber nie. Stopp: `dropship/NEUIMPORT-PRUEFEN-FREI.txt` bzw. `KATEGORIEN-NACHZIEHEN-FREI.txt` löschen.
+- **Produktlisten in den Ratgebern:** `automation/ratgeber_listen.mjs` (Schritt in `neue-artikel.yml`) prüft je Tag ein Siebtel der Ratgeber und ersetzt Artikel, die nicht mehr lieferbar sind. Zuordnung Ratgeber zu Kategorie: `dropship/ratgeber-listen/zuordnung.json`. Stopp: `dropship/RATGEBER-LISTEN-FREI.txt` löschen. Test 36 Prüfungen; 29 eingebaute Fehler, 28 bemerkt, für den 29. gibt es jetzt einen Test.
+- `automation/menu_eintrag_einfuegen.mjs` setzt Menüpunkte an jede Stelle, entfernt sie (`WEG="A > B|C > D"`) und holt verlorene französische Namen zurück. Test 24 Prüfungen.
+- Die Sortierregeln (`lib/kategorien.mjs`, `mode-taxonomie-2610/ALLES.json`) kennen jetzt Zusammensetzungen («Hundeleine», «Katzengeschirr») und die deutschen Wörter für Camisole, Distressed und Flyknit. Artikel für Hund und Katze stehen in beiden Kategorien, vorher in keiner.
+- `automation/neuimport_pruefen.mjs` berichtigt jetzt auch Goldangaben auf neuem Schmuck (`lib/gold_angaben.mjs`, Regeln vom 17.11. plus Wendungen, bei denen sie schlechtes Deutsch ergäben) und markiert Namen mit Wirkversprechen (`name-pruefen`). Grenze: `GOLDMAX=60` je Lauf, mehr heisst nichts schreiben und Exit 2.
+- `automation/lib/auswahl_deutsch.mjs`: übersetzt wörtliche Farbnamen und Uhrenteile, rechnet amerikanische Pfund in Kilogramm um. Die tägliche Prüfung wendet es auf neue Artikel an (`WAHLMAX=300`). Geändert wird nur, was die Regel ganz versteht; gibt es den neuen Namen in der Auswahl schon, bleibt der alte.
+
+## Nachmittag 27.12., Teil 3: Auswahl, die nur ein Teil ist
+
+Neue Fehlerart, gefunden über die Artikelseiten der ChatGPT-Besucher: Beim Katzennapf war der leere Karton für CHF 14.90 vorausgewählt. Danach mit Preis und Gewicht den ganzen Bestand (737 000 Ausführungen) durchsucht.
+
+| Was | Artikel | Erledigt |
+| --- | --- | --- |
+| Hauptprodukt ausverkauft, nur Pumpe, Bezug, Kaminrohr oder Patrone kaufbar (Heissluftfritteuse «für CHF 15.90») | 10 | Entwurf mit Umleitung, Tag `hauptware-ausverkauft-nicht-live` |
+| Zubehör war vorausgewählt oder hiess wie das Produkt («Weiss» war die Filterpackung, «3.5L Pot Lid» nur der Deckel) | 26 | Namen beginnen mit «Nur …», Hauptprodukt steht vorn |
+| Leere Kartons und doppelte Ausführungen | 9 Ausführungen | entfernt |
+| Busy Board: «Grösse M/L» gab es nicht, das waren Motivbuchstaben | 1 | 29 Motive mit Namen und Foto |
+| Weitere Artikelseiten der ChatGPT-Besucher (alle 276 angesehen) | rund 25 | Namen, Texte, Auswahl; Rest in `dropship/UEBERGABE-2712.md` |
+| Google: Endkappe für Waffenlampen in den Werbekanälen | 1 | nur noch im eigenen Shop |
+
+Preise gegen Einkauf geprüft: keine einzige kaufbare Ausführung unter dem Einkaufspreis.
+
+Warenkorb: falscher Betrag bis zum Gratisversand gefunden, Korrektur fertig, noch nicht im echten Design (`dropship/warenkorb-2712/README.md`).
+
+## Nachmittag 27.12., Teil 4: englische Reste, Kissen, Wächter gegen «nur ein Teil»
+
+| Was | Umfang | Womit |
+| --- | --- | --- |
+| Englische Reste in der Auswahl («Light Grau-132cmX183cm-2pcs», «Upgrade», «66black») | 571 Artikel, rund 2 400 Werte | neue Regeln in `automation/lib/auswahl_deutsch.mjs`, gilt auch für neue Artikel |
+| Kissen: «Kissenbezug» gegen «Kissen» heisst jetzt «nur Bezug» gegen «mit Füllung» | 141 Artikel, 472 Werte | dieselbe Datei, nur wenn beides zur Wahl steht |
+| Artikelseiten der ChatGPT-Besucher, Rest | 22 Artikel | Namen, Texte, Bild je Ausführung |
+| Titan-«Teeset», das nur einzeln verkauft wird; «hängender Napf», der am Boden steht; Mixer mit 72 namenlosen «Sets» | 5 Artikel | Namen, Texte, Auswahl |
+| Ein Teil war vorausgewählt (Tragetasche, Ersatz-Pads, Klammern) | 7 Artikel | Hauptprodukt steht vorn |
+
+**Neuer Wächter:** `automation/nur_zubehoer_pruefen.mjs` liest montags alle Ausführungen. Ist das Hauptprodukt ausverkauft und nur noch ein Teil kaufbar, geht der Artikel auf Entwurf (höchstens 15 je Lauf). Ist ein Teil nur vorausgewählt, bekommt er den Tag `auswahl-pruefen`. Regel in `automation/lib/nur_zubehoer.mjs`, an 737 000 Ausführungen geeicht: 13 Treffer, 11 davon echt; die zwei falschen («Einzelne Bratpfanne», «Schwarz Akku») sind ausgenommen. Stopp: `dropship/NUR-ZUBEHOER-FREI.txt` löschen.
+
+## Nachmittag 27.12., Teil 5: Name passt nicht zur Ware
+
+| Was | Umfang | Wie gefunden |
+| --- | --- | --- |
+| Artikel aus abgebrochenen Einkäufen (Shopify, seit November) | 14 Seiten: Auswahl mit Farben statt «9 Stil», neue Texte | `abandonedCheckouts`, nur Artikel und Betrag gelesen |
+| Tastaturen: US-Tasten ohne ä, ö, ü standen nirgends | 88 mit Hinweis | `tastlayout.mjs` |
+| «Tastatur», die keine ist: einzelne Tastenkappe für CHF 31.90, zwei Bausätze ohne Schalter und Tasten, Ziffernblock, Makro-Tasten, Fernbedienung | 10 Namen und Texte, 1 Notebook-Ersatzteil auf Entwurf | Bildtafel aller 104 Tastaturen |
+| Name nennt ein Gerät, das Bild zeigt nur ein Teil | 945 Treffer, die ersten 800 angesehen, 21 Namen und Texte berichtigt, 8 auf Entwurf | `werkzeug/bildmodell/teilbild.py` mit den fertigen Bildzahlen vom 27.12. |
+
+Beispiele: Der «Dreiweg-Lautsprecher» ist eine Frequenzweiche, das «Zuggeschirr» ein Halsband, das «Hunde-Gstältli mit Leine» eine Leine mit zwei Beuteln, der «Luftfilter» ein Ersatzteil ohne Gerätebezeichnung.
+Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, wozu das Teil passt), `stecker-unklar-nicht-live`, `sicherheit-kinder-nicht-live` (Heizkissen für den Kindersitz), `zulassung-fehlt-nicht-live` (Anhängerkupplung nach US-Mass), `recht-waffenzubehoer-nicht-live`, `recht-funk-nicht-live` (Videosender mit 1,2 GHz).
+
+## Nachmittag 27.12., Teil 6: Tierhalsbänder mit Strom, Fell, Kategorie-Texte
+
+| Was | Umfang | Stand |
+| --- | --- | --- |
+| Geräte mit Stromimpuls für Hunde («Drahtloser Zaun», «Bellentstörer», «Hunde-Trainer», «Hundezündung») | 4 | Entwurf, `recht-hundehalsband-nicht-live` (Art. 76 TSchV); die Importsperre kennt die Namen jetzt |
+| «Fellkragen» und «Fellmantel» ohne Angabe, ob echt oder künstlich | 80 gelesen | 46 heissen jetzt Kunstfell, Plüsch oder anders, wo Text oder Foto es belegen; 28 warten auf das Datenblatt des Lieferanten (`fell_cj.json`, nur lokal) |
+| Bessere Titelbilder aus der eigenen Galerie | 220 | live (`tb2`, `tb3`, `tb4`) |
+| Auswahl «Q17», «Q · 1 Stück», «Variante F» | 18 Artikel, 91 Werte | live, je am Foto benannt |
+| Kaufberatung für Kategorien, auf die ChatGPT Leute schickt und die bisher rund zehn Wörter hatten | 63 | live: Einleitung, vier Punkte, eine Frage, eigener Suchtext (`werkzeug/landeseiten/kattext.mjs`, Sicherung `kattext-vorher.jsonl`) |
+
+**Nicht ausgeführt:** Bei 44 Artikeln kostet die grössere Packung gleich viel wie die kleinere («1 Stück» und «2 Stück» je CHF 16.90). Das Löschen der kleineren Packung wurde vom Berechtigungssystem abgelehnt. Umkehrbarer Ersatz: die bessere Packung an die erste Stelle setzen.
+
+**Wartet auf das Ja des Besitzers (Preise):** 44 Artikel mit 170 Ausführungen haben einen offensichtlich falschen, viel zu hohen Preis, zum Beispiel ein Bilderrahmen 10 × 15 cm für CHF 1784.90 oder eine Hantel mit 2,5 kg für CHF 961.90. Ursache: Beim Import bekam jede Ausführung den Preis der teuersten. Die Liste mit Vorschlägen liegt nicht im öffentlichen Repo, sondern im Drive-Postfach.
+
+## Nachmittag 27.12., Teil 7: Kategorie-Ratgeber für das ganze Menü, Plüschtiere
+
+433 Menü-Kategorien hatten eine Beschreibung unter 50 Wörtern, meist nur einen Satz («Hundeleinen für jeden Geschmack.»). Besucherinnen und Google fanden dort nichts, was beim Kaufen hilft.
+
+| Was | Umfang | Stand |
+| --- | --- | --- |
+| Kaufratgeber für Kategorien (Einleitung, vier Punkte, eine Frage, eigener Suchtext) | 152 bis 15 Uhr UTC, siehe `listen/kattext*.json.gz` | live, zurückgelesen |
+| Fasnacht 2027 mit den Daten von Luzern, Bern und Basel | 14 Kategorien | live |
+| Plüsch- und Kuscheltiere: 233 Fortura-Tiere und Kuschelkissen standen in keiner Tier-Kategorie | 211 eingetragen, 19 Fremde (Lenkradbezug, Wandtuch, Etui, Baumdecke) in ihre richtige Kategorie | live |
+| Kategorie `ft-pluesch` | heisst jetzt «Plüschtiere ab Schweizer Lager» | live |
+
+**So geht der nächste Ratgeber:** In `werkzeug/kategorietexte/` eine neue Datei `tN.py` mit Zeilen `F('adresse',einleitung,überschrift,[(punkt,text) × 4],frage,antwort,suchtext 95 bis 160 Zeichen,titel)` anlegen, dann `python3 bau2.py ../kattextN.json tN.py` (meldet zu lange Titel) und `LIVE=1 node ../kattext.mjs ../kattextN.json`. Das Werkzeug prüft jeden Link, lässt eingebaute Blöcke (`<!-- lx-…`) stehen und sichert den alten Text. `fakt3.mjs adresse…` zeigt vorher, was in der Kategorie wirklich liegt: Ein Ratgeber darf nichts versprechen, was dort fehlt. Offen: `listen/duenn.json.gz`, sortiert nach Grösse.
+
+## Rücknahme
+
+Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
+
+## Ungemessen
+
+Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und Texte übernimmt (Anfang Januar mit `merchant-beschreibung.yml` nachsehen); Titelbilder jenseits der 3 196 auffälligsten; Marken, die nur auf einem hinteren Galeriebild zu sehen sind (Beispiel aus dieser Nacht: Badeshorts, deren Titelbild die unbedruckte Rückseite zeigte).
+
+## Lehren
+
+1. **`currentBulkOperation` gehört nicht dir.** Es zeigt den neuesten Export der App, auch den einer anderen Sitzung. Beinahe hätte ein fremdes Ergebnis die Textdatei überschrieben. Immer die eigene Nummer abfragen (`bulkid.mjs`).
+2. Ein Lauf mit fünf Arbeitern verbraucht das ganze Abfrage-Budget: Grosse Einzelabfragen daneben warten ewig. Kleine Portionen nehmen.
+3. Ein Wortfilter ist erst fertig, wenn er mit frischen Augen über alle Titel gelaufen ist: Nach zwei Durchgängen fehlten noch 620 («Suede», «Dress», «Bracelet»).
+4. Rohtext des Lieferanten nicht verachten: Er ist die einzige Quelle, die den Artikel kennt.
+5. Händlernamen sind oft nach rund 30 Zeichen abgeschnitten. Über den Strichcode kommt man zur Artikelnummer des Herstellers und damit zu den echten Angaben.
+6. Ein Zusammenführen in einem schmalen Checkout (sparse) räumt Ordner weg, die nicht auf seiner Liste stehen. Nichts ist verloren, der Ordner muss auf die Liste: `git sparse-checkout add /pfad/`.
+7. **Ein Name aus dem Text allein ist in einem von acht Fällen falsch.** Foto ansehen, und zwar die ganze Galerie: «Inner Ring 15 mm» in der Auswahl macht aus dem Armreif einen Ring.
+8. **Umbenennen heisst vier Stellen:** Titel, Beschreibung, Suchtext, Kategorie. Nach 2 900 neuen Namen redeten 798 Beschreibungen noch vom alten Ding, und 616 Kategorien waren falsch.
+9. **Vor dem Umbenennen an die Regeln denken:** «Trägertop» flog aus der Top-Kategorie, weil die Regel nur «Cami» kannte. `werkzeug/kategorien/katdiff.mjs` zeigt vorher, was ein Artikel verliert.
+10. **Nur eintragen, nie automatisch entfernen:** Von 2 950 Vorschlägen zum Entfernen war ein Teil falsch (Kleider ohne das Wort «Damen»). Entfernt wurde nur bei den 66 Artikeln mit berichtigter Kategorie.
+11. **Wer importiert, ordnet ein:** Seit dem letzten Lauf über den ganzen Katalog kamen 13 774 Artikel ohne Kategorie-Tags dazu. Ein Lauf, der nur auf Zuruf fährt, ist kein Schutz.
+12. Kopien von Uhren verraten sich im Kleingedruckten auf dem Zifferblatt. Auf dichten Bögen sieht man es nicht; Texterkennung bei 1000 Pixeln findet es.
+13. **«Alle Kategorien eingetragen» war falsch:** Die Regeln liegen in zwei Teilen, der zweite (Bereichsdateien) braucht einen eigenen Schalter. Nach dem Eintragen immer zählen, wie viele Artikel noch in keiner Menü-Kategorie stehen (`werkzeug/kategorien/ohneheim.py`), nicht nur, wie viele man eingetragen hat.
+14. **Codes in der Auswahl lassen sich lesen:** Jede Ausführung hat ein eigenes Bild. `varblatt.py` stellt sie nebeneinander, danach heisst «SKU7» «Vergissmeinnicht, Papier beige».
+15. Die Nummer im Bild kann der Nummer der Ausführung widersprechen (Rouge Nr. 1 und Nr. 3 vertauscht): zuerst Bild und Bestellnummer vergleichen, dann benennen.
+16. Ein Helfer schlägt auch dann einen Wert vor, wenn ihm ein Bild fehlt (Gusseisentopf, drei von vierzehn Grössen falsch). Vorschläge für die Auswahl immer gegen die Bestellnummer prüfen.
+17. **Alte Ratgeber lesen, bevor man an ihnen schraubt.** Zwei von drei Fehlern (erfundene Studien, falsche Sets, ein eingestellter Artikel) standen im Fliesstext, nicht in der Liste, die ich prüfen wollte.
+18. **Listen nach Titelwörtern sind falsch.** Jeder Ratgeber braucht eine von Hand festgelegte Kategorie; danach kann der tägliche Lauf sie pflegen.
+19. **Ein Ratgeber kann den ganzen Seitenkopf zerstören,** wenn sein Text ein globales `body{…}` mitbringt. Regel nur auf den eigenen Behälter anwenden.
+20. Shopify unterscheidet bei Tags keine Gross- und Kleinschreibung: beim Zählen immer klein schreiben, sonst gelten volle Kategorien als leer. Und «Woll» steckt auch in «Baumwolle», «PLA» in «Platte»: Wortgrenzen setzen.
+21. **Vor dem Schliessen einer Kategorie die früheren Entscheide des Besitzers lesen.** «Silberketten» war schon zu, als mir seine Antwort vom 17.11. («stehenlassen») wieder einfiel. Zurückgeholt, samt Menüpunkt und französischem Namen.
+22. **Ein Link ohne Ausführung öffnet die erste Ausführung.** Wer «Set» schreibt, muss auf die Nummer des Sets verlinken (`?variant=…`) und dessen Foto zeigen.
+23. Wird ein deutscher Text berichtigt, bleibt der französische stehen: Auf der französischen Seite stand noch «pureté 18K», obwohl der Satz auf Deutsch seit November weg war. Nach jeder Rechtskorrektur die Übersetzungen mitprüfen (`werkzeug/ratgeber/frbody.mjs`, `fr18k.mjs`).
+24. Viele Testaufrufe an Warenkorb und Versand sperren den eigenen Rechner beim Shop für eine Weile (HTTP 429). Versandpreise über die Admin-Schnittstelle lesen (`versand.mjs`), nicht über den Warenkorb.
+25. Eine Bereinigung hält nur, wenn die tägliche Prüfung sie kennt: sechs Wochen nach der Karat-Runde standen wieder 76 solche Artikel im Verkauf.
+26. Wo Besucherinnen wirklich landen, zeigt die Shopify-Auswertung (`landing_page_path`, `utm_source = 'chatgpt.com'`); die ersten 14 Artikel dieser Seiten am Bild anzusehen findet mehr als jede Textsuche: ein «Ring · 18 cm» war ein Tennisarmband, eine «Schmetterlings-Brosche» eine Biene.
+27. Wirkversprechen nicht per Muster herausschneiden, wenn danach nur Reste stehen: unter 130 Zeichen neu schreiben.
+28. **Ein Farbwort kann je nach Ware etwas anderes heissen:** «Milan» ist bei Schuhen Beige-Blau (米蓝), bei Uhren das Milanaise-Band. Neun Schuhe hiessen kurz falsch, bis das Foto es zeigte: vor einer Massenregel je Wort zwei, drei Fotos aus verschiedenen Warengruppen ansehen.
+29. **«Leertablett» war eine Ringfassung ohne Stein.** Unverständliche Auswahlnamen verbergen manchmal, dass die Ware nicht hält, was der Name verspricht.
+30. **Ein auffällig billiger Preis ist oft ein Teil, kein Schnäppchen.** Name und Foto verraten es nicht immer, das Gewicht schon: 109 Gramm für einen 3,5-Liter-Topf ist der Deckel.
+31. **Ausverkauft heisst nicht verschwunden:** Fällt das Hauptprodukt weg, springt die Seite auf die nächste kaufbare Auswahl, also auf das Zubehör. Bestand immer je Ausführung denken.
+32. **Buchstaben sind keine Grössen, nur weil M und L vorkommen.** Bei Mustern A, B, C … gehören auch M und L zu den Mustern.
+33. **Aussagen von Helfern nachmessen:** Von fünf gemeldeten Punkten im Kaufweg stimmte einer ganz (Betrag im Warenkorb); «Lieferung in 5–10 Werktagen» steht nirgends auf der Seite, und das Lieferdatum steht im Warenkorb sehr wohl.
+34. **«Kissen» und «Kissenbezug» nebeneinander versteht niemand auf den ersten Blick.** Gleiche Wörter in jeder Auswahl («nur Bezug», «mit Füllung») sparen Rückfragen.
+35. **Ein Wort bedeutet je nach Ware etwas anderes:** «Three» ist beim Sofabezug ein 3-Sitzer, «Ginger» bei Schuhen eine Farbe und beim Duftöl der Geruch. Regeln darum immer mit der Kategorie prüfen.
+36. **Der Preis passt oft zum Teil, der Name zum Gerät.** «Mechanische Tastatur im Kirschblüten-Design» für CHF 31.90 war eine einzige Tastenkappe. Wer eine ganze Warengruppe als Bildtafel ansieht, findet das in zwei Minuten; am Text allein fällt es nicht auf.
+37. **Pflichtangaben je Warengruppe:** Tastatur → Tastenbeschriftung, Ersatzteil → wofür es passt, Elektrogerät → Stecker, Bausatz → was fehlt. Fehlt die Angabe, ist die Rücksendung programmiert.
+38. **Preise nach oben prüfen, nicht nur nach unten.** Kein Artikel lag unter dem Einkauf, aber 170 Ausführungen lagen beim Doppelten bis Vierzigfachen des Üblichen. Vergleich: der mittlere Preis aller Ausführungen mit gleichem Einkauf.
+39. **«Pferdefell», «Bach», «Fell»: Wörter ohne Zusammenhang übersetzt.** Crazy-Horse-Leder ist gewachstes Rindsleder, der «Johann Sebastian Bach» im Malset war ein Bach im Herbstwald. Bei einem überraschenden Wort zuerst das Foto ansehen.
+40. **Eine falsche Shopify-Kategorie zieht den Artikel überall mit:** «Stuffed Animals» trugen auch Lenkradbezüge, Wandtücher und Stiftetuis. Wer eine Kategorie nach diesem Feld füllt, zuerst die Titel aller Treffer lesen.
+41. **Ein Kategorie-Text hält nur, was die Kategorie führt.** Vor dem Schreiben sieben Beispiele quer durch die Liste ansehen; «Werkzeugsets» waren zur Hälfte Einzelwerkzeuge.

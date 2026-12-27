@@ -12,7 +12,9 @@ function loadGame(name, { mix = true } = {}) {
   const html = fs.readFileSync(filename, 'utf8');
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   assert.equal(scripts.filter(s => s[1].includes('/js/minispiele-mix/result.js')).length, 1);
-  assert.match(scripts[0][1], /src="\/js\/minispiele-mix\/result\.js(?:\?v=[a-f0-9]+)?"/);
+  assert.deepEqual(scripts.slice(0,3).map(s => s[1].match(/src="([^"?]+)/)?.[1]),
+    ['/js/arcade.js','/js/arcade-audio.js','/js/minispiele-mix/sound.js']);
+  assert.match(scripts[3][1], /src="\/js\/minispiele-mix\/result\.js(?:\?v=[a-f0-9]+)?"/);
 
   let now = 0, nextId = 0;
   const timers = new Map(), frames = new Map(), nodes = [], byId = new Map();

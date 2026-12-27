@@ -1,9 +1,10 @@
 // Tests für die Rückmeldung Printful → Shopify: automation/lib/printful_tracking.mjs (reine Logik) und automation/printful_tracking.mjs (Verhalten).
 // Das Skript läuft im KINDPROZESS gegen ein gefälschtes fetch (kein Netz, kein Shopify, kein Printful, kein Telegram). Geprüft wird, was GESENDET wird:
-// fulfillmentCreate (Sendungsnummer, Firma, Positionen, notifyCustomer), Tags, Telegram-Texte, Exit-Code, API-Version, Abfragetexte.
+// fulfillmentCreate (Sendungsnummer, Firma, Positionen, notifyCustomer), Tags, lokale Berichtstexte, Exit-Code, API-Version, Abfragetexte.
 // Der Fake-Shopify liefert NUR die Felder, die die Abfrage verlangt (und antwortet mit einem GraphQL-Fehler bei unbekannten Feldern oder falschen
 // Variablentypen): sonst blieben kaputte oder zu schmale Abfragen grün (Lehre aus der Mutationsprobe 03.11.2026: 84 von 151 Mutanten überlebten).
 // Lauf: /opt/node22/bin/node automation/printful_tracking_test.mjs
+import { channel } from 'node:diagnostics_channel';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
@@ -30,7 +31,7 @@ if (process.argv[2] === '--szenario') {
   if (sz.ohneStoreId) delete process.env.PRINTFUL_STORE_ID;
   if (sz.shop !== undefined) process.env.SHOPIFY_SHOP = sz.shop;
   if (sz.csecret !== undefined) process.env.SHOPIFY_CLIENT_SECRET = sz.csecret;
-  const prot = { fulfills: [], tagsAdd: [], tagsRemove: [], tg: [], tgMeta: [], pfGets: [], pfHeader: [], queries: [], versionen: [], oauth: 0, anmeldungen: [], exit: null, log: [], err: [], gqlMeta: [], ns: [], pfAuth: [], pfStore: [], tgNachExit: 0, tgDetails: [], oauthBody: [], hosts: [] };
+  const prot = { fulfills: [], tagsAdd: [], tagsRemove: [], tg: [], pfGets: [], pfHeader: [], queries: [], versionen: [], oauth: 0, anmeldungen: [], exit: null, log: [], err: [], gqlMeta: [], ns: [], pfAuth: [], pfStore: [], berichtNachExit: 0, oauthBody: [], hosts: [] };
   let fertig; const ende = new Promise((r) => { fertig = r; });
   let ordersAufrufe = 0, fulfillAufrufe = 0, tagAufrufe = 0; const pf429 = { ...(sz.pf429 || {}) };
 
@@ -83,6 +84,11 @@ if (process.argv[2] === '--szenario') {
     } })) },
   });
 
+  // tg enthält nur lokale Berichtstexte. Jeder Telegram-HTTP-Aufruf ist ein Testfehler.
+  channel('luxestyle.bestellweg.befund').subscribe((text) => {
+    prot.tg.push(text);
+    if (prot.exit !== null) prot.berichtNachExit++;
+  });
   globalThis.fetch = async (url, o = {}) => {
     url = String(url);
     if (url.includes('/admin/oauth/access_token')) { prot.oauth++; prot.oauthBody.push(JSON.parse(o.body)); return mk(200, { access_token: 'oauth-token' }); }
@@ -152,12 +158,8 @@ if (process.argv[2] === '--szenario') {
       return mk(200, { code: 200, result: a });
     }
     if (url.includes('api.telegram.org')) {
-      const body = JSON.parse(o.body); prot.tg.push(body.text); prot.tgMeta.push({ parse_mode: body.parse_mode, chat_id: body.chat_id, url: url.split('/bot')[1].split('/')[0] });
-      prot.tgDetails.push({ endpunkt: url.split('/bot')[1].split('/')[1], method: o.method, ct: (o.headers || {})['Content-Type'], vorschau: body.disable_web_page_preview });
-      if (prot.exit !== null) prot.tgNachExit++;
-      if (sz.tgWirft) throw new Error('Netz weg');
-      if (sz.tgFehler) return mk(400, { ok: false });
-      return mk(200, { ok: true });
+      process.stderr.write('Unerlaubter Telegram-Aufruf');
+      process.reallyExit(2);
     }
     return mk(200, {});
   };
@@ -167,7 +169,7 @@ if (process.argv[2] === '--szenario') {
   console.error = (...a) => { prot.err.push(a.join(' ')); };
   await import('./printful_tracking.mjs');
   await Promise.race([ende, new Promise((r) => setTimeout(r, 20000))]);
-  await new Promise((r) => setTimeout(r, 40)); // Telegram-Nachlauf nach dem Exit-Aufruf
+  await new Promise((r) => setTimeout(r, 40)); // Nachlauf nach dem Exit-Aufruf
   prot.ordersAufrufe = ordersAufrufe;
   process.stdout.write('\nPT_ERGEBNIS ' + JSON.stringify(prot) + '\n', () => echtesExit(0));
   await new Promise(() => {});
@@ -362,7 +364,7 @@ let r = lauf({ main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 
 ist('V1 Exit', r.prot && r.prot.exit, null);
 ist('V1 fulfillmentCreate', r.prot.fulfills, [{ notifyCustomer: true, trackingInfo: { number: 'LY076164335LV', url: 'https://t/LY076164335LV', company: 'Latvian Postal Services' }, lineItemsByFulfillmentOrder: [{ fulfillmentOrderId: 'fo1', fulfillmentOrderLineItems: [{ id: 'l1', quantity: 1 }] }] }]);
 ist('V1 Tag shipped', tagListen(r.prot), [['printful-shipped']]);
-wahr('V1 Telegram genau eine Erfolgsmeldung mit Nummer, HTML, richtiger Chat und Bot', r.prot.tg.length === 1 && /versendet/.test(r.prot.tg[0]) && /LY076164335LV/.test(r.prot.tg[0]) && r.prot.tgMeta[0].parse_mode === 'HTML' && r.prot.tgMeta[0].chat_id === 'c' && r.prot.tgMeta[0].url === 't');
+wahr('V1 lokaler Erfolgsbericht nennt Nummer', r.prot.tg.length === 1 && /versendet/.test(r.prot.tg[0]) && /LY076164335LV/.test(r.prot.tg[0]));
 ist('V1 Abfrage: synced, ohne shipped und ohne storniert, mit Datum von vor 45 Tagen', [/^tag:printful-synced -tag:printful-shipped -tag:printful-storniert created_at:>=\d{4}-\d\d-\d\d$/.test(r.prot.queries[0]), r.prot.queries[0].split('>=')[1] >= vorTagen(46) && r.prot.queries[0].split('>=')[1] <= vorTagen(44)], [true, true]);
 ist('V1 alle Aufrufe mit API 2026-01', [...new Set(r.prot.versionen)], ['2026-01']);
 ist('V1 Printful-Abfrage mit Store-Header', [r.prot.pfGets, r.prot.pfHeader], [['100'], ['777']]);
@@ -392,13 +394,13 @@ ist('V3e fehlgeschlagene Lieferungen (ERROR/FAILURE) zählen nicht als gemeldet'
 r = lauf({ main: [bestellung()], printful: { 100: pfA('inprocess', [[1, 10, 1]], []) } });
 ist('V4 jung: nichts geschrieben', [r.prot.fulfills.length, r.prot.tagsAdd.length, r.prot.tg.length, r.prot.exit], [0, 0, 0, null]);
 r = lauf({ main: [bestellung({ createdAt: new Date(Date.now() - 20 * 86400000).toISOString() })], printful: { 100: pfA('inprocess', [[1, 10, 1]], []) } });
-ist('V4b 20 Tage in Arbeit → einmal Befund (Tag + Telegram), Exit grün', [tagListen(r.prot), r.prot.tg.length, /14 Tagen/.test(r.prot.tg[0] || ''), r.prot.exit], [[PT('zu-lange')], 1, true, null]);
+ist('V4b 20 Tage in Arbeit → einmal Befund (Tag + Bericht), Exit grün', [tagListen(r.prot), r.prot.tg.length, /14 Tagen/.test(r.prot.tg[0] || ''), r.prot.exit], [[PT('zu-lange')], 1, true, null]);
 r = lauf({ main: [bestellung({ createdAt: new Date(Date.now() - 30 * 3600 * 1000).toISOString() })], printful: { 100: pfA('draft', [[1, 10, 1]], []) } });
 ist('V4c Entwurf nach 30 h nie bestätigt → Befund', [tagListen(r.prot), /Entwurf/.test(r.prot.tg[0] || '')], [[PT('entwurf')], true]);
 
 // V5: Zahlung gescheitert → einmal melden, nicht wiederholen
 r = lauf({ main: [bestellung()], printful: { 100: pfA('failed', [[1, 10, 1]], []) } });
-ist('V5 failed: Tag problem + eine Telegram', [r.prot.fulfills.length, tagListen(r.prot), r.prot.tg.length, /failed/.test(r.prot.tg[0] || ''), r.prot.exit], [0, [PT('status-failed')], 1, true, null]);
+ist('V5 failed: Tag problem + ein Bericht', [r.prot.fulfills.length, tagListen(r.prot), r.prot.tg.length, /failed/.test(r.prot.tg[0] || ''), r.prot.exit], [0, [PT('status-failed')], 1, true, null]);
 r = lauf({ main: [bestellung({ tags: MIT_ART('status-failed') })], printful: { 100: pfA('failed', [[1, 10, 1]], []) } });
 ist('V5b failed, dieselbe Befundart schon gemeldet: keine Wiederholung', [r.prot.tagsAdd.length, r.prot.tg.length], [0, 0]);
 
@@ -433,7 +435,7 @@ ist('V9b unklar, dieselbe Art schon gemeldet: keine Wiederholung, Tags bleiben',
 
 // V10: Shopify lehnt die Meldung ab / liefert keine Meldung
 r = lauf({ fulfillFehler: true, main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
-ist('V10 userErrors: kein shipped, Exit 1, Telegram «abgelehnt, von Hand eintragen», nur 1 Versuch', [r.prot.tagsAdd.length, r.prot.exit, r.prot.tg.some((t) => /von Shopify abgelehnt/.test(t)), r.prot.fulfills.length], [0, 1, true, 1]);
+ist('V10 userErrors: kein shipped, Exit 1, Bericht «abgelehnt, von Hand eintragen», nur 1 Versuch', [r.prot.tagsAdd.length, r.prot.exit, r.prot.tg.some((t) => /von Shopify abgelehnt/.test(t)), r.prot.fulfills.length], [0, 1, true, 1]);
 r = lauf({ fulfillNull: true, main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
 ist('V10b Antwort fulfillmentCreate=null → NICHT als gemeldet gezählt', [r.prot.tagsAdd.length, r.prot.exit, r.prot.tg.some((t) => /versendet \(/.test(t) && /Kundenmail/.test(t))], [0, 1, false]);
 r = lauf({ fulfillLeer: true, main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
@@ -460,7 +462,7 @@ ist('V11c DRY: auch kein Telegram und kein Tag bei Befund', [r.prot.tg.length, r
 
 // V12: Printful-Auftrag nicht lesbar
 r = lauf({ main: [bestellung({ pfId: 555 })], printful: {} });
-ist('V12 Printful 404 → Befund (Tag + Telegram), NICHT Exit 1', [r.prot.fulfills.length, tagListen(r.prot), /404/.test(r.prot.tg[0] || ''), r.prot.exit], [0, [PT('printful-404')], true, null]);
+ist('V12 Printful 404 → Befund (Tag + Bericht), NICHT Exit 1', [r.prot.fulfills.length, tagListen(r.prot), /404/.test(r.prot.tg[0] || ''), r.prot.exit], [0, [PT('printful-404')], true, null]);
 r = lauf({ main: [bestellung()], printful: { 100: { __status: 500 } } });
 ist('V12b Printful 500 bleibend → Fehler Exit 1, kein Tag, drei Versuche', [r.prot.tagsAdd.length, r.prot.exit, r.prot.pfGets.length], [0, 1, 3]);
 r = lauf({ pf429: { 100: 2 }, main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
@@ -495,7 +497,7 @@ ist('V15f remainingQuantity null → wie 0', r.prot.fulfills.length, 0);
 // V16: Wächter
 const alter = (h) => new Date(Date.now() - h * 3600 * 1000).toISOString();
 r = lauf({ main: [], waechter: [{ name: '#W1', createdAt: alter(20), tags: [], fos: [{ id: 'fo9', lines: [pod('w1', '9000001_10')] }] }] });
-ist('V16 Wächter: alte unsynchronisierte POD-Bestellung → Telegram + Tag wartet; der Text nennt den Weg (Dashboard, external_id) und behauptet keinen Doppelauftrag mehr', [r.prot.tg.length, /Printful-Dashboard/.test(r.prot.tg[0] || ''), /external_id/.test(r.prot.tg[0] || ''), /sonst doppelter Auftrag/.test(r.prot.tg[0] || ''), tagListen(r.prot)], [1, true, true, false, [['printful-wartet']]]);
+ist('V16 Wächter: alte unsynchronisierte POD-Bestellung → Bericht + Tag wartet; der Text nennt den Weg (Dashboard, external_id) und behauptet keinen Doppelauftrag mehr', [r.prot.tg.length, /Printful-Dashboard/.test(r.prot.tg[0] || ''), /external_id/.test(r.prot.tg[0] || ''), /sonst doppelter Auftrag/.test(r.prot.tg[0] || ''), tagListen(r.prot)], [1, true, true, false, [['printful-wartet']]]);
 r = lauf({ main: [], waechter: [{ name: '#W2', createdAt: alter(20), tags: ['printful-review', 'printful-review-ohne-variante'], fos: [{ id: 'fo9', lines: [pod('w1', '9000001_10')] }] }] });
 ist('V16d Wächter: vom Sync angehaltene Bestellung (Tag printful-review) → anderer Text: Ursache beheben, Tag entfernen, kein «Sync starten»', [r.prot.tg.length, /Tag printful-review entfernen/.test(r.prot.tg[0] || ''), /«Printful-Sync» starten/.test(r.prot.tg[0] || '')], [1, true, false]);
 r = lauf({ main: [], waechter: [{ name: '#W1', createdAt: alter(11), tags: [], fos: [{ id: 'fo9', lines: [pod('w1', '9000001_10')] }] }] });
@@ -516,7 +518,7 @@ const wq = r.prot.queries.find((q) => q.includes('-tag:printful-wartet')) || '';
 ist('V16i Wächter-Abfrage: alle Bestandteile', ['financial_status:paid', 'fulfillment_status:unfulfilled', '-tag:printful-synced', '-tag:printful-wartet'].map((t) => wq.includes(t)), [true, true, true, true]);
 ist('V16j Wächter-Abfrage: NICHT «-tag:printful-review», Datum vor 45 Tagen', [wq.includes('-tag:printful-review'), /created_at:>=\d{4}-\d\d-\d\d$/.test(wq), wq.split('>=')[1] >= vorTagen(46) && wq.split('>=')[1] <= vorTagen(44)], [false, true, true]);
 r = lauf({ main: [], tgFehler: true, waechter: [{ name: '#W1', createdAt: alter(20), tags: [], fos: [{ id: 'fo9', lines: [pod('w1', '9000001_10')] }] }] });
-ist('V16k Wächter: Telegram scheitert → KEIN Tag (Alarm wird nächstes Mal wiederholt), Exit 1', [r.prot.tagsAdd.length, r.prot.exit], [0, 1]);
+ist('V16k kein Telegram-Aufruf, Tag bleibt unabhängig vom Netz', [r.prot.tagsAdd.length, r.prot.exit], [1, null]);
 
 // V17: zwei Bestellungen, die zweite hat einen Fehler → die erste wird trotzdem fertig, Exit 1
 r = lauf({ main: [bestellung(), bestellung({ name: '#T2', pfId: 777, id: 'gid://shopify/Order/T2' })], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]), 777: { __status: 500 } } });
@@ -534,27 +536,27 @@ ist('V18c MAX=2 begrenzt', r.prot.fulfills.length, 2);
 
 // V19: Start und Anmeldung
 r = lauf({ ohnePrintfulKey: true, main: [bestellung()] });
-ist('V19 ohne PRINTFUL_API_KEY → Exit 1, Telegram, keine Abfrage', [r.prot.exit, r.prot.tg.length, r.prot.queries.length], [1, 1, 0]);
+ist('V19 ohne PRINTFUL_API_KEY → Exit 1, lokaler Bericht, keine Abfrage', [r.prot.exit, r.prot.tg.length, r.prot.queries.length], [1, 1, 0]);
 r = lauf({ ohneShopify: true, main: [bestellung()] });
-ist('V19b ohne Shopify-Zugang → Exit 1, Telegram, keine Abfrage', [r.prot.exit, r.prot.tg.length, r.prot.queries.length], [1, 1, 0]);
+ist('V19b ohne Shopify-Zugang → Exit 1, lokaler Bericht, keine Abfrage', [r.prot.exit, r.prot.tg.length, r.prot.queries.length], [1, 1, 0]);
 r = lauf({ authFehler: true, main: [bestellung()] });
-ist('V19c Shopify-Anmeldung scheitert → Exit 1, Telegram, KEINE Bestellabfrage', [r.prot.exit, r.prot.tg.length, r.prot.queries.length], [1, 1, 0]);
+ist('V19c Shopify-Anmeldung scheitert → Exit 1, lokaler Bericht, KEINE Bestellabfrage', [r.prot.exit, r.prot.tg.length, r.prot.queries.length], [1, 1, 0]);
 r = lauf({ clientCredentials: true, main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
 ist('V19d Client-Credentials-Anmeldung: Token geholt und benutzt', [r.prot.oauth, [...new Set(r.prot.anmeldungen)], r.prot.fulfills.length, r.prot.exit], [1, ['oauth-token'], 1, null]);
 r = lauf({ ohneTelegram: true, main: [bestellung()], printful: { 100: pfA('failed', [[1, 10, 1]], []) } });
-ist('V19e ohne Telegram: Befund wird trotzdem getaggt, Exit grün', [tagListen(r.prot), r.prot.tg.length, r.prot.exit], [[PT('status-failed')], 0, null]);
+ist('V19e auch ohne Telegram: lokaler Befund und Tag, Exit grün', [tagListen(r.prot), r.prot.tg.length, r.prot.exit], [[PT('status-failed')], 1, null]);
 
 // V20: Telegram-Ausfall bei Befund
 r = lauf({ tgFehler: true, main: [bestellung()], printful: { 100: pfA('failed', [[1, 10, 1]], []) } });
-ist('V20 Telegram HTTP-Fehler → KEIN Tag (Wiederholung nächstes Mal), Exit 1', [r.prot.tagsAdd.length, r.prot.exit], [0, 1]);
+ist('V20 kein Telegram-Aufruf, Tag bleibt unabhängig vom Netz', [r.prot.tagsAdd.length, r.prot.exit], [1, null]);
 r = lauf({ tgWirft: true, main: [bestellung()], printful: { 100: pfA('failed', [[1, 10, 1]], []) } });
-ist('V20b Telegram wirft → KEIN Tag, Exit 1', [r.prot.tagsAdd.length, r.prot.exit], [0, 1]);
+ist('V20b kein Telegram-Aufruf, Tag bleibt unabhängig vom Netz', [r.prot.tagsAdd.length, r.prot.exit], [1, null]);
 r = lauf({ tgFehler: true, main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
 ist('V20c Telegram-Ausfall bei Erfolgsmeldung → Meldung und shipped trotzdem, Exit grün', [r.prot.fulfills.length, tagListen(r.prot), r.prot.exit], [1, [['printful-shipped']], null]);
 
 // V21: HTML-Zeichen werden maskiert
 r = lauf({ main: [bestellung({ name: '#A&B<1>' })], printful: { 100: pfA('failed', [[1, 10, 1]], []) } });
-wahr('V21 Telegram-Text maskiert & < >', /#A&amp;B&lt;1&gt;/.test(r.prot.tg[0] || '') && !/<1>/.test(r.prot.tg[0]));
+wahr('V21 Berichtstext maskiert & < >', /#A&amp;B&lt;1&gt;/.test(r.prot.tg[0] || '') && !/<1>/.test(r.prot.tg[0]));
 
 // V22: Empfänger passt nicht
 r = lauf({ main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])], { name: 'Anna Meier', zip: '3000' }) } });
@@ -723,7 +725,7 @@ ist('V3-Verhalten: storniert + Printful canceled, aber Problem-Tags nicht entfer
 r = lauf({ main: [bestellung({ name: '#A<1>', pfId: 555 })], printful: { 555: { __status: 500 } } });
 ist('V3-Verhalten: Fehlerbericht maskiert HTML-Zeichen, Exit 1', [r.prot.exit, r.prot.tg.some((x) => /#A&lt;1&gt;/.test(x) && !/#A<1>/.test(x))], [1, true]);
 r = lauf({ runLimit: -1, main: [bestellung(), bestellung({ name: '#T2', pfId: 777, id: 'gid://shopify/Order/T2' })], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
-ist('V3-Verhalten: Zeitlimit erreicht → keine Bestellung bearbeitet, Fehler «Zeitlimit», Exit 1, Telegram', [r.prot.pfGets.length, r.prot.fulfills.length, r.prot.exit, r.prot.tg.some((x) => /Zeitlimit/.test(x) && /2 Bestellung/.test(x))], [0, 0, 1, true]);
+ist('V3-Verhalten: Zeitlimit erreicht → keine Bestellung bearbeitet, Fehler «Zeitlimit», Exit 1, lokaler Bericht', [r.prot.pfGets.length, r.prot.fulfills.length, r.prot.exit, r.prot.tg.some((x) => /Zeitlimit/.test(x) && /2 Bestellung/.test(x))], [0, 0, 1, true]);
 r = lauf({ runLimit: 600000, main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
 ist('V3-Verhalten: großzügiges Zeitlimit → normal', [r.prot.fulfills.length, r.prot.exit], [1, null]);
 
@@ -763,9 +765,9 @@ ist('Lücke: Empfänger nur Name vorhanden und gleich → passt', empfaengerPass
 
 // ───────────────────────── Verhalten: Lese- und Schreibfehler dürfen NIE still bleiben
 r = lauf({ ordersTransient: 3, main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
-ist('Lücke: Hauptabfrage scheitert (3× 503), Wächter geht durch → Exit 1 + Telegram «Bestellungen lesen», nichts gemeldet', [r.prot.exit, r.prot.fulfills.length, r.prot.tg.some((x) => /Bestellungen lesen/.test(x))], [1, 0, true]);
+ist('Lücke: Hauptabfrage scheitert (3× 503), Wächter geht durch → Exit 1 + Bericht «Bestellungen lesen», nichts gemeldet', [r.prot.exit, r.prot.fulfills.length, r.prot.tg.some((x) => /Bestellungen lesen/.test(x))], [1, 0, true]);
 r = lauf({ waechterAus: true, main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]])]) } });
-ist('Lücke: Wächter-Abfrage scheitert → Exit 1 + Telegram «Wächter», die normale Meldung ging trotzdem raus', [r.prot.exit, r.prot.fulfills.length, r.prot.tg.some((x) => /Wächter/.test(x))], [1, 1, true]);
+ist('Lücke: Wächter-Abfrage scheitert → Exit 1 + Bericht «Wächter», die normale Meldung ging trotzdem raus', [r.prot.exit, r.prot.fulfills.length, r.prot.tg.some((x) => /Wächter/.test(x))], [1, 1, true]);
 r = lauf({ main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], {}) } });
 ist('Lücke: unerwartete Ausnahme in einer Bestellung (shipments kein Array) → Fehler, Exit 1, nichts gemeldet/getaggt', [r.prot.fulfills.length, r.prot.tagsAdd.length, r.prot.exit, r.prot.tg.some((x) => /#T1/.test(x))], [0, 0, 1, true]);
 r = lauf({ orders403LeerBody: true, main: [bestellung()], printful: {} });
@@ -788,15 +790,14 @@ r = lauf({ main: [bestellung({ adresse: { name: 'Meier & Söhne <AG>', zip: '100
 wahr('Lücke: Befundtext mit & und < im Kundennamen wird maskiert', /Meier &amp; Söhne &lt;AG&gt;/.test(r.prot.tg[0] || '') && !/<AG>/.test(r.prot.tg[0]));
 r = lauf({ main: [bestellung()], printful: { 100: pfA('fulfilled', [[1, 10, 1]], [sh(7, 'LY1', [[1, 1]], { carrier: 'ACME', service: 'Hermes & Partner Express' })]) } });
 wahr('Lücke: Erfolgsmeldung maskiert die Firma und nennt «Kundenmail ausgelöst»', /Hermes &amp; Partner LY1\)\. Kundenmail ausgelöst\./.test(r.prot.tg[0] || ''));
-ist('Lücke: Telegram-Aufruf: Endpunkt sendMessage, POST, JSON, Vorschau aus', r.prot.tgDetails[0], { endpunkt: 'sendMessage', method: 'POST', ct: 'application/json', vorschau: true });
 r = lauf({ ohnePrintfulKey: true, main: [bestellung()] });
-ist('Lücke: fehlende Zugangsdaten → Telegram geht VOR dem Exit raus', [r.prot.tg.length, r.prot.tgNachExit], [1, 0]);
+ist('Lücke: fehlende Zugangsdaten → Bericht VOR dem Exit', [r.prot.tg.length, r.prot.berichtNachExit], [1, 0]);
 r = lauf({ authFehler: true, main: [bestellung()] });
-ist('Lücke: Shopify-Anmeldung scheitert → Telegram VOR dem Exit', [r.prot.tg.length, r.prot.tgNachExit], [1, 0]);
+ist('Lücke: Shopify-Anmeldung scheitert → Bericht VOR dem Exit', [r.prot.tg.length, r.prot.berichtNachExit], [1, 0]);
 r = lauf({ main: [bestellung({ pfId: 555 })], printful: { 555: { __status: 500 } } });
-ist('Lücke: Fehlerbericht am Ende → Telegram VOR dem Exit', [r.prot.tg.length > 0, r.prot.tgNachExit, r.prot.exit], [true, 0, 1]);
+ist('Lücke: Fehlerbericht am Ende → Bericht VOR dem Exit', [r.prot.tg.length > 0, r.prot.berichtNachExit, r.prot.exit], [true, 0, 1]);
 r = lauf({ main: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => bestellung({ name: '#E' + n, pfId: 300 + n, id: 'gid://shopify/Order/E' + n })), printful: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => [300 + n, { __status: 500 }])) });
-ist('Lücke: Fehler-Telegram zeigt höchstens 8 Fehlerzeilen', [r.prot.exit, (r.prot.tg.find((x) => /Fehler:/.test(x)) || '').split('\n').length - 1], [1, 8]);
+ist('Lücke: Fehlerbericht zeigt höchstens 8 Fehlerzeilen', [r.prot.exit, (r.prot.tg.find((x) => /Fehler:/.test(x)) || '').split('\n').length - 1], [1, 8]);
 r = lauf({ ohneTelegram: true, main: [], waechter: [{ name: '#W1', createdAt: alter(20), tags: [], fos: [{ id: 'fo9', lines: [pod('w1', '9000001_10')] }] }] });
 ist('Lücke: Wächter ohne Telegram → Tag trotzdem, Exit grün', [tagListen(r.prot), r.prot.exit], [[['printful-wartet']], null]);
 r = lauf({ main: [bestellung({ tags: ['printful-synced', 'printful-wartet'] })], printful: { 100: pfA('failed', [[1, 10, 1]], []) } });

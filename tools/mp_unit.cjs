@@ -4,7 +4,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
 
-function freshMP() {
+function freshMP(clock = {}) {
   // Frische mp.js-Instanz je Testfall (eigener window/Peer-Stub-Kontext)
   const code = fs.readFileSync(path.join(__dirname, "..", "js", "mp.js"), "utf8");
   const created = []; // alle erzeugten Peer-Stubs
@@ -33,15 +33,16 @@ function freshMP() {
     return p;
   }
   const sandbox = {
-    window: {}, location: { search: "" },
+    window: new EventTarget(), document: Object.assign(new EventTarget(), {hidden:false}), location: { search: "" },
     localStorage: { getItem: () => null, setItem: () => {} },
     setTimeout, clearTimeout, setInterval, clearInterval, Date, Math, JSON, Promise, console, Error, String
   };
+  Object.assign(sandbox, clock);
   sandbox.window.Peer = StubPeer;
   vm.createContext(sandbox);
   vm.runInContext(code, sandbox);
   sandbox.MP = sandbox.window.MP; // Browser: window.MP ist global sichtbar — im vm-Kontext nachbilden (quick ruft bare `MP.join`)
-  return { MP: sandbox.window.MP, created, StubConn };
+  return { MP: sandbox.window.MP, created, StubConn, doc:sandbox.document, win:sandbox.window };
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -49,6 +50,94 @@ const results = [];
 function check(name, cond, detail) { results.push({ name, ok: !!cond, detail }); console.log((cond ? "PASS" : "FAIL"), name, detail || ""); }
 
 (async () => {
+  // Neue Anmeldung am Vermittler darf laufende Datenkanaele nicht ersetzen.
+  for (const host of [true, false]) {
+    const { MP, created, StubConn } = freshMP();
+    const S = host ? MP.host("t") : MP.join("t", "ABCD");
+    const p = created[0];
+    p.emit("open");
+    const c = host ? StubConn("GAST") : p.conns[0];
+    if (host) p.emit("connection", c);
+    c.open_();
+    p.emit("open");
+    check("Erneute Anmeldung " + S.role, S.status === "connected" && p.conns.length === (host ? 0 : 2));
+    S.close();
+  }
+  // Der Browser kann beim Aufwachen noch „open“ melden, obwohl ICE gescheitert ist.
+  {
+    const { MP, created, doc } = freshMP();
+    const s = MP.join("t", "ABCD"), p = created[0];
+    p.emit("open");
+    const c = p.conns[0], sent = [];
+    c.send = d => sent.push(d);
+    c.open_();
+    c.emit("data", {t:"__ka", ping:true, away:false});
+    check("Empfang bestätigt ohne Ping-Schleife", sent.length === 1 && sent[0].away === false && !sent[0].ping);
+    doc.hidden = true;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    c.peerConnection = {connectionState:"failed"};
+    doc.hidden = false;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    check("Defekter ICE-Kanal beim Aufwachen sofort erkannt", s.status === "lost" && c.closeCalled);
+    s.close();
+  }
+  // Nach dem Wechsel kann nur der unzuverlässige Positionskanal weiterlaufen.
+  for (const ack of [false, true]) {
+    let now = 1000, tick;
+    const { MP, created, doc } = freshMP({
+      Date: {now: () => now},
+      setInterval(fn) { tick = fn; return 1; }, clearInterval() {}
+    });
+    const s = MP.join("t", "ABCD"), p = created[0];
+    p.emit("open");
+    const c = p.conns[0];
+    c.peerConnection = {connectionState:"connected"};
+    c.open_();
+    doc.hidden = true;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    now += 45000;
+    tick();
+    doc.hidden = false;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    if (ack) c.emit("data", {t:"__ka",away:false});
+    for (let i = 0; i < 5; i++) {
+      now += 2000;
+      p.conns[1].emit("data", {t:"pos"});
+      tick();
+    }
+    check(ack ? "Bestätigter Hauptkanal bleibt" : "Stummer Hauptkanal trotz Positionen erkannt",
+      s.status === (ack ? "connected" : "lost"));
+    s.close();
+  }
+  // App-Wechsel, Kanalverlust im Hintergrund, Rückkehr und bewusstes Beenden.
+  {
+    const {MP, created, doc, win} = freshMP();
+    const s = MP.join("t","ABCD"), p = created[0];
+    p.emit("open");
+    const c = p.conns[0], sent = [];
+    c.send = d => sent.push(d);
+    c.open_();
+    doc.hidden = true;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    check("Pause angekündigt", sent.some(d => d.t === "__ka" && d.away));
+    c.emit("close");
+    s.send({punkt:1});
+    await sleep(800);
+    check("Im Hintergrund kein Neuversuch", p.conns.length === 2);
+    doc.hidden = false;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    win.dispatchEvent(new Event("pageshow"));
+    await sleep(850);
+    check("Genau ein neuer Hauptkanal", p.conns.length === 3);
+    const next = p.conns[2];
+    next.send = d => sent.push(d);
+    next.open_();
+    check("Punkt einmal nachgeliefert", sent.filter(d => d.punkt === 1).length === 1);
+    s.close();
+    win.dispatchEvent(new Event("online"));
+    check("Kein Wiederbeleben nach Ende", s.status === "closed" && p.conns.length === 4);
+  }
+
   // ---- A1: Stale-close eines Zombie-Kanals darf die neue Verbindung nicht töten ----
   {
     const { MP, created, StubConn } = freshMP();
@@ -102,7 +191,7 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail });
     check("A2 peer.destroy() gerufen (kein Zombie im Raum)", peer.destroyed === true);
   }
 
-  // ---- A3a: zweite main-Connection wird abgelehnt, solange die erste PENDING ist ----
+  // ---- A3a: Der erste offene Kanal gewinnt, ein hängendes Angebot sperrt keinen Platz ----
   {
     const { MP, created, StubConn } = freshMP();
     const S = MP.host("t");
@@ -110,7 +199,14 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail });
     peer.emit("open");
     const connA = StubConn("GUEST1"); peer.emit("connection", connA);   // pending (nie geöffnet)
     const connB = StubConn("GUEST2"); peer.emit("connection", connB);   // zweiter Gast
-    check("A3a zweiter Gast bei pending main abgelehnt", connB.closeCalled === true);
+    connB.open_();
+    check("A3a erster offener Kanal erhält Platz", S.status === "connected" && !connB.closeCalled);
+    let refused = false;
+    connA.send = d => { refused = d.t === "__voll"; };
+    connA.open_();
+    await sleep(750);
+    check("A3a verspäteter Gast abgelehnt", refused && connA.closeCalled && !connB.closeCalled);
+    S.close();
   }
 
   // ---- A3b: fast-Kanal von fremder Peer-ID wird abgelehnt ----

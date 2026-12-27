@@ -1,0 +1,12 @@
+// Raucherartikel kennzeichnen (18plus, raucher, smoke-zubehoer) und auf Onlineshop, Shop-App und Headless beschraenken: node raucherfix.mjs [LIVE=1]
+import {g} from '../tk/g.mjs';import fs from 'fs';const LIVE=process.env.LIVE==='1';
+const q=async s=>{let c=null,r=[];do{const d=await g('query($q:String!,$c:String){products(first:60,after:$c,query:$q){pageInfo{hasNextPage endCursor} nodes{id handle title tags resourcePublicationsV2(first:20){nodes{publication{id catalog{title}} isPublished}}}}}',{q:s,c});r.push(...d.products.nodes);c=d.products.pageInfo.hasNextPage?d.products.pageInfo.endCursor:null}while(c);return r};
+const JA=/zigarett|zigarre|tabak|shisha|wasserpfeif|kr(ä|ae)uterm(ü|ue)hle|aschenbecher|zigarrenasch|metall grinder/i,NEIN=/zigarettenanz(ü|ue)nder|leinwandbild|mixer/i,ERL=/Online Store|for Shop$|Headless|Point of Sale/;
+const M=new Map();for(const w of ['Zigarette','Zigaretten','Zigarre','Zigarren','Tabak','Shisha','Wasserpfeife','Wasserpfeifen','Grinder','Kräutermühle','Aschenbecher','Zigarettenstopfer','Zigarettenetui','Feuerzeug'])for(const p of await q('status:active title:*'+w+'*'))if(JA.test(p.title)&&!NEIN.test(p.title))M.set(p.handle,p);
+for(const h of (process.env.PLUS||'').split(',').filter(Boolean)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id handle title tags resourcePublicationsV2(first:20){nodes{publication{id catalog{title}} isPublished}}}}',{h});if(p)M.set(h,p)}
+let n=0,k=0,f=0;for(const p of M.values()){const t=['18plus','raucher','smoke-zubehoer'].filter(x=>!p.tags.includes(x));const ab=p.resourcePublicationsV2.nodes.filter(x=>x.isPublished&&!ERL.test(x.publication.catalog?.title||''));if(!t.length&&!ab.length)continue;
+ console.log(p.handle,'|',p.title.slice(0,50),'| +',t.join(','),'| Kanäle weg',ab.map(x=>(x.publication.catalog?.title||'?').replace(/.* for /,'')).join(','));if(!LIVE)continue;
+ fs.appendFileSync('raucher-vorher.jsonl',JSON.stringify({h:p.handle,tags:p.tags,ab:ab.map(x=>x.publication.id)})+'\n');
+ if(t.length){const r=await g('mutation($i:ID!,$t:[String!]!){tagsAdd(id:$i,tags:$t){userErrors{message}}}',{i:p.id,t});r.tagsAdd.userErrors.length?f++:n++}
+ if(ab.length){const r=await g('mutation($i:ID!,$p:[PublicationInput!]!){publishableUnpublish(id:$i,input:$p){userErrors{message}}}',{i:p.id,p:ab.map(x=>({publicationId:x.publication.id}))});r.publishableUnpublish.userErrors.length?f++:k++}}
+console.log({artikel:M.size,tags:n,kanaele:k,fehler:f});

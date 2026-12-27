@@ -1,0 +1,61 @@
+/* Gitarrenstudio Premium-Einbau (NEU, Muse, 26.12.2026)
+   Menü-Ergänzungen, Live-Gespräch, «Für dich jetzt», Profil-Daten,
+   Übungsstücke. Gleiches Design-System wie der Bestand:
+   dunkles Premium, grüner Akzent var(--gs-akzent,#a8e063), Touch ≥44 px. */
+
+/* --- Menü: neue Pfade im gleichen Stil wie die Bestands-Pfade --- */
+.paths #lgPath{border:1px solid var(--gs-akzent,#a8e063)}
+.paths #lgPath[aria-pressed="true"],
+.paths #mkPath[aria-pressed="true"]{background:var(--gs-akzent,#a8e063);color:#101815}
+.studioNav #navProfil[aria-haspopup="dialog"]{font-weight:600}
+
+/* --- Panels allgemein --- */
+.mk-panel,.lg-panel{margin-top:1rem;padding:1rem;border-radius:.8rem;background:rgba(255,255,255,.04)}
+.mk-etappen{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.mk-etappen button,.mk-aktionen button{min-height:44px}
+.mk-aktionen{display:flex;gap:.5rem;margin:.5rem 0}
+
+/* --- Live-Gespräch (Videocall-Ordnung: Bühne, Status, Verlauf, Steuerung) --- */
+.lg-kennzeichnung{font-size:.85rem;opacity:.85;margin:0 0 .6rem}
+.lg-buehne{position:relative}
+.lg-buehne video{position:absolute;right:.6rem;bottom:.6rem;width:28%;max-width:180px;aspect-ratio:3/4;object-fit:cover;border-radius:.6rem;border:2px solid var(--gs-akzent,#a8e063);background:#000}
+.lg-status{min-height:44px;display:flex;align-items:center;font-weight:600}
+.lg-verlauf{max-height:16rem;overflow:auto;margin:.5rem 0}
+.lg-verlauf p{margin:.3rem 0}
+.lg-verlauf .lg-daniel{border-left:3px solid var(--gs-akzent,#a8e063);padding-left:.6rem}
+.lg-schnell{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.lg-schnell button,.lg-eingabe button,.lg-steuerung button{min-height:44px}
+.lg-eingabe{display:flex;gap:.5rem}
+.lg-eingabe input{flex:1;min-height:44px}
+.lg-steuerung{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.lg-beenden{background:#b3352c;color:#fff;border-color:#b3352c;font-weight:700}
+
+/* --- «Für dich jetzt»-Karte --- */
+.fdj-karte{margin-top:.8rem;padding:.7rem;border:1px solid var(--gs-akzent,#a8e063);border-radius:.7rem;display:flex;flex-direction:column;gap:.2rem}
+.fdj-karte small{opacity:.8}
+.fdj-karte strong{font-size:1rem}
+
+/* --- Profil-Daten --- */
+.profil-daten{margin-top:1rem}
+.profil-daten .row{display:flex;gap:.5rem;flex-wrap:wrap}
+.profil-daten button{min-height:44px}
+.profil-hinweis{font-size:.85rem;opacity:.8}
+
+/* --- Übungsstücke --- */
+.etueden-liste{margin-top:.8rem;display:flex;flex-direction:column;gap:.5rem}
+.etuede{margin:0;padding:.6rem;border-radius:.6rem;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:.15rem}
+.etuede small{opacity:.85}
+#etueden select{min-height:44px}
+.practiceLink{min-height:44px}
+
+/* --- 360-px-Sicherheit: nichts quetscht sich über den Rand --- */
+@media (max-width:420px){
+  .lg-eingabe{flex-direction:column}
+  .lg-buehne video{width:36%}
+  .mk-etappen button{flex:1 1 100%}
+  .paths button{white-space:nowrap}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .fdj-karte,.etuede{transition:none}
+}

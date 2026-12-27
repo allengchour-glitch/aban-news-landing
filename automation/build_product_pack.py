@@ -3,7 +3,7 @@
 """aban news — Digital-Produkt-Pakete bauen (Grundgerüst, no-op-sicher).
 
 Bündelt pro Branche ein verkaufbares Paket nach downloads/packs/<slug>/:
-  - ki-schnellstart-<slug>.pdf  (aus generate_branchen_pdfs.py, falls vorhanden)
+  - Spickzettel-PDF           (aus generate_branchen_pdfs.py, Pflicht für Katalog-Kits)
   - prompts.md                  (erprobte Prompts; via Gemini, sonst ehrlicher Fallback)
   - checkliste.md               (kurze Umsetz-Checkliste)
   - LIESMICH.txt                (was drin ist + Lizenzhinweis)
@@ -21,6 +21,8 @@ import re
 import shutil
 import sys
 import tempfile
+import zipfile
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -98,15 +100,6 @@ def gen_prompts(label: str, lang: str = "de") -> str:
     return tmpl.format(label=label)
 
 
-def _bundle_slugs(catalog: Path) -> set:
-    """Slugs aus dem Katalog, die als Bundle (bundle:true) markiert sind."""
-    import json
-    try:
-        return {k["slug"] for k in json.loads(catalog.read_text(encoding="utf-8")) if k.get("bundle")}
-    except Exception:  # noqa: BLE001
-        return set()
-
-
 def _catalog_rows(catalog: Path) -> list:
     """Unbekannte Katalogzuordnung ist keine Fallback-Freigabe."""
     import json
@@ -117,14 +110,24 @@ def _catalog_rows(catalog: Path) -> list:
     return rows
 
 
-def _standalone_slugs(catalog: Path) -> set:
-    """Eigenständige Produkte gehören nicht ins Branchen-Bundle."""
-    return {k["slug"] for k in _catalog_rows(catalog) if k.get("standalone")}
-
-
 def _base_slug(slug: str, lang: str) -> str:
     """EN-Slugs sind 'en-<branche>' → Branchen-Slug für Quell-PDF/Label."""
     return slug[3:] if (lang == "en" and slug.startswith("en-")) else slug
+
+
+def branchen_pdf(slug: str, lang: str) -> Path:
+    """Sprachabhängige Quelle relativ zum Projektordner."""
+    base = _base_slug(slug, lang)
+    if lang == "en":
+        return Path("downloads/branchen/en") / f"ki-quickstart-{base}.pdf"
+    return Path("downloads/branchen") / f"ki-schnellstart-{base}.pdf"
+
+
+def branchen_titel(row: dict) -> str:
+    title = row.get("title")
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("Branchen-Kit ohne Katalogtitel")
+    return title.strip()
 
 
 def _curated_dir(slug: str, lang: str) -> Path:
@@ -132,7 +135,83 @@ def _curated_dir(slug: str, lang: str) -> Path:
     return REPO / "content" / "packs" / lang / slug
 
 
-def build_single(slug: str, lang: str = "de", *, require_curated: bool | None = None) -> Path:
+# Lieferumfang unabhängig vom Quellordner festhalten. Auch ein versehentlich
+# entferntes INHALT.json darf kein kleineres Finanzpaket zur Folge haben.
+PFLICHTDATEIEN_DE = {
+    slug: (f"{slug}.html", "ANLEITUNG.md")
+    for slug in ("budget-plan", "schulden-plan", "mietzins-paket", "umzugs-paket",
+                 "krankenkasse-wechsel", "pensions-check", "ki-sichtbarkeit-audit")
+}
+PFLICHTDATEIEN_DE.update({
+    "hochzeits-budget": ("hochzeits-budget.html", "Hochzeits-Budget.xlsx", "ANLEITUNG.md"),
+    "strategie-pruefstand": ("pruefstand.py", "meine_regel.py", "daytrading_test.py", "ANLEITUNG.md"),
+    "vorlagen-set": ("vorlagen.md", "checkliste.md"),
+    "prompt-bibliothek": ("prompts.md", "checkliste.md"),
+    "notfall-ordner": ("notfall-ordner.pdf",),
+})
+PFLICHTDATEIEN_DE["finanz-kompass"] = (
+    "finanz-kompass.html", "ANLEITUNG.md",
+    "1 Budget/Budget-Plan-Schweiz.xlsx", "1 Budget/Budget-Plan-Anleitung.pdf",
+    "3 Schulden/Schulden-Plan-Schweiz.xlsx", "3 Schulden/Schulden-Plan-Anleitung.pdf",
+    *(f"{ordner}/{datei}" for ordner, produkt in (
+        ("1 Budget", "budget-plan"), ("2 Mietzins", "mietzins-paket"),
+        ("3 Schulden", "schulden-plan"), ("4 Bonus Hochzeit", "hochzeits-budget"),
+    ) for datei in PFLICHTDATEIEN_DE[produkt]),
+)
+
+
+def textpaket_abgleichen(pack: Path, slug: str) -> None:
+    """Nur die Mengenangabe in der Lieferkopie erneuern. Fehlende Texte stoppen den Bau."""
+    if slug == "prompt-bibliothek":
+        datei = pack / "prompts.md"
+        einheit = "Prompts"
+        erwartet = [str(i) for i in range(1, 42)]
+        # Die Regeln im Bonus sind eine eigene nummerierte Liste.
+        muster = r"^(\d+)\. \*\*.+?\*\* \S"
+    elif slug == "vorlagen-set":
+        datei = pack / "vorlagen.md"
+        einheit = "Vorlagen"
+        erwartet = [f"{gruppe}{i}" for gruppe, zahl in zip("ABCDE", (3, 5, 3, 2, 3))
+                    for i in range(1, zahl + 1)]
+        # Nur Vorlagen mit Text unter der Überschrift, keine Anwendungstipps.
+        muster = r"^\*\*([A-Z]\d+) .+?\*\*\r?\n> \S"
+    else:
+        return
+    if not datei.is_file():
+        raise ValueError("Textsammlung fehlt")
+    text = datei.read_bytes().decode("utf-8")
+    kennungen = re.findall(muster, text.partition("\n## Bonus")[0], re.MULTILINE)
+    if kennungen != erwartet:
+        raise ValueError(f"{einheit} unvollständig oder falsch nummeriert")
+    neu, anzahl = re.subn(
+        rf"^> \d+\+? (?:erprobte |sofort nutzbare )?{einheit}\b",
+        f"> {len(kennungen)} {einheit}", text, flags=re.MULTILINE)
+    if anzahl != 1:
+        raise ValueError("Mengenangabe der Textsammlung nicht eindeutig")
+    datei.write_bytes(neu.encode("utf-8"))
+
+
+def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...], spickzettel: Path | None = None) -> None:
+    """Das fertige ZIP vor dem Austausch prüfen. Keine internen Pfade ausgeben."""
+    with zipfile.ZipFile(archiv) as paket:
+        dateien = Counter(e.filename for e in paket.infolist() if not e.is_dir())
+        for name in pflichtdateien:
+            if dateien[name] != 1 or not paket.read(name).strip():
+                raise ValueError("Produktdatei fehlt, ist leer oder mehrfach enthalten")
+        if spickzettel is not None:
+            daten = paket.read(spickzettel.name)
+            if not (daten.startswith(b"%PDF-") and daten.rstrip().endswith(b"%%EOF")
+                    and daten == spickzettel.read_bytes()):
+                raise ValueError("Spickzettel unvollständig oder abweichend")
+        if not pflichtdateien and not any(
+            Path(name).name.lower() not in {"liesmich.txt", "anleitung.md", "checkliste.md", "readme.md"}
+            and paket.read(name).strip() for name in dateien
+        ):
+            raise ValueError("Kuratierte Produktquelle ohne Produktdatei")
+
+
+def build_single(slug: str, lang: str = "de", *, require_curated: bool | None = None,
+                 kit_title: str | None = None) -> Path:
     """Jedes Paket frisch bauen; entfernte Quellen dürfen nicht weiterleben."""
     if require_curated is None:
         catalog = REPO / "data" / ("kit-catalog-en.json" if lang == "en" else "kit-catalog.json")
@@ -142,12 +221,27 @@ def build_single(slug: str, lang: str = "de", *, require_curated: bool | None = 
         if products[0].get("available", True) is not True:
             raise ValueError("Produktquelle nicht zur Lieferung freigegeben")
         require_curated = bool(products[0].get("standalone"))
+        if not require_curated:
+            kit_title = branchen_titel(products[0])
+    pflicht = PFLICHTDATEIEN_DE.get(slug, ()) if lang == "de" else ()
+    if pflicht and not require_curated:
+        raise ValueError("Eigenständiges Produkt darf nicht als Branchen-Kit gebaut werden")
+    # Auch der manuelle Katalogbau muss bei fehlendem Spickzettel stoppen.
+    # Nur eine explizite lokale Probe ohne Katalogtitel darf ohne PDF laufen.
+    pdf = None
+    if not require_curated and kit_title is not None:
+        pdf = REPO / branchen_pdf(slug, lang)
+        if not pdf.is_file():
+            raise ValueError("Spickzettel fehlt")
+        pflicht = (pdf.name, "prompts.md", "checkliste.md", "LIESMICH.txt")
     pack = REPO / "downloads" / "packs" / (lang if lang != "de" else "") / slug
     pack.parent.mkdir(parents=True, exist_ok=True)
     target = Path(str(pack) + ".zip")
     with tempfile.TemporaryDirectory(prefix=".pack-bau-", dir=pack.parent) as tmp:
         stage = Path(tmp) / "neu"
-        archive = _build_single(slug, lang, stage, require_curated=require_curated)
+        archive = _build_single(slug, lang, stage, require_curated=require_curated, kit_title=kit_title)
+        if require_curated or pflicht:
+            pruefe_paketinhalt(archive, pflicht, pdf)
         backup = Path(tmp) / "vorher"
         installed = False
         try:
@@ -165,9 +259,8 @@ def build_single(slug: str, lang: str = "de", *, require_curated: bool | None = 
     return target
 
 
-def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool) -> Path:
-    base = _base_slug(slug, lang)
-    label = label_from_slug(base)
+def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool,
+                  kit_title: str | None) -> Path:
     pack.mkdir(parents=True, exist_ok=True)
 
     # Premium-Produkte: kuratierte Inhalte 1:1 übernehmen (nicht neu generieren),
@@ -193,9 +286,8 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool) ->
             for zieldatei, quelle in spec.get("dateien", {}).items():
                 (pack / zieldatei).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(REPO / quelle, pack / zieldatei)
-        # Ein automatisch ergänztes README ist kein Ersatz für bezahlte Produktinhalte.
-        if require_curated and not any(f.is_file() and f.stat().st_size > 0 for f in pack.rglob("*")):
-            raise ValueError("Kuratierte Produktquelle ist leer")
+        if lang == "de":
+            textpaket_abgleichen(pack, slug)
         if not (pack / "LIESMICH.txt").exists():
             (pack / "LIESMICH.txt").write_text(
                 f"{label_from_slug(slug)} — aban news\n\n"
@@ -204,28 +296,35 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool) ->
                 "Ergebnisse von KI immer selbst prüfen. © aban news, abannews.com\n",
                 encoding="utf-8")
         return Path(shutil.make_archive(str(pack), "zip", str(pack)))
+    # Die technische Kennung ist auch bei englischen Kits deutsch.
+    prefix = "AI Starter Kit for " if lang == "en" else "KI-Starter-Kit für "
+    title = kit_title or prefix + label_from_slug(_base_slug(slug, lang))
+    label = title.removeprefix(prefix)
+    pdf = REPO / branchen_pdf(slug, lang)
+    files = ["prompts.md", "checkliste.md"]
+    if pdf.is_file():
+        shutil.copy(pdf, pack / pdf.name)
+        files.insert(0, pdf.name)
     if lang == "en":
-        pdf = REPO / "downloads" / "branchen" / "en" / f"ki-quickstart-{base}.pdf"
-        checklist, readme_title = CHECKLIST_EN, f"AI Starter Kit for {label} — aban news"
-        readme_body = ("Contents: cheat-sheet PDF (if included), prompts.md, checkliste.md.\n"
+        checklist = CHECKLIST_EN
+        readme_body = (f"Contents: {', '.join(files)}.\n"
                        "Use: personal & commercial allowed. Reselling not permitted.\n"
                        "Always check AI results yourself. © aban news, abannews.com\n")
     else:
-        pdf = REPO / "downloads" / "branchen" / f"ki-schnellstart-{base}.pdf"
-        checklist, readme_title = CHECKLIST, f"KI-Starter-Kit für {label} — aban news"
-        readme_body = ("Inhalt: Spickzettel-PDF (falls beigelegt), prompts.md, checkliste.md.\n"
+        checklist = CHECKLIST
+        readme_body = (f"Inhalt: {', '.join(files)}.\n"
                        "Nutzung: privat & geschäftlich erlaubt. Weiterverkauf nicht gestattet.\n"
                        "Ergebnisse von KI immer selbst prüfen. © aban news, abannews.com\n")
-    if pdf.exists():
-        shutil.copy(pdf, pack / pdf.name)
     (pack / "prompts.md").write_text(gen_prompts(label, lang), encoding="utf-8")
     (pack / "checkliste.md").write_text(checklist, encoding="utf-8")
-    (pack / "LIESMICH.txt").write_text(readme_title + "\n\n" + readme_body, encoding="utf-8")
+    (pack / "LIESMICH.txt").write_text(f"{title} — aban news\n\n" + readme_body, encoding="utf-8")
     return Path(shutil.make_archive(str(pack), "zip", str(pack)))
 
 
 def build_bundle(slug: str, member_slugs: list[str], lang: str = "de") -> Path:
     """Bündelt alle Einzel-Packs (je als Unterordner) in EIN ZIP."""
+    if lang == "de" and (slug in PFLICHTDATEIEN_DE or any(m in PFLICHTDATEIEN_DE for m in member_slugs)):
+        raise ValueError("Eigenständiges Produkt ist kein Branchen-Bundle oder dessen Mitglied")
     sub = (lang if lang != "de" else "")
     bundle = REPO / "downloads" / "packs" / sub / slug
     # Eine lesbare ZIP mit weniger Produkten wäre trotzdem eine falsche Lieferung.
@@ -262,14 +361,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--slugs", default="aerzte,handwerker,steuerberater")
     ap.add_argument("--lang", default="de", choices=["de", "en"])
-    ap.add_argument("--catalog", default=None, help="Katalog für Bundle-Erkennung (sonst sprachabh.)")
+    ap.add_argument("--catalog", default=None, help="Produktkatalog (sonst sprachabhängig)")
     args = ap.parse_args()
     catalog = Path(args.catalog) if args.catalog else (
         REPO / "data" / ("kit-catalog-en.json" if args.lang == "en" else "kit-catalog.json"))
-    bundles = _bundle_slugs(catalog)
-    standalone = _standalone_slugs(catalog)
+    # Die gesamte Auswahl vor dem ersten Bau klären. Sonst wird eine unbekannte
+    # Kennung als Branche behandelt und ein falsches Paket als fertig gemeldet.
+    rows = _catalog_rows(catalog)
     all_slugs = [s.strip() for s in args.slugs.split(",") if s.strip()]
-    gesperrt = {k["slug"] for k in _catalog_rows(catalog) if k.get("available", True) is not True}
+    counts = Counter(k["slug"] for k in rows)
+    if any(counts[s] != 1 for s in all_slugs):
+        raise ValueError("Produktauswahl nicht eindeutig im Katalog zugeordnet")
+    bundles = {k["slug"] for k in rows if k.get("bundle")}
+    standalone = {k["slug"] for k in rows if k.get("standalone")}
+    gesperrt = {k["slug"] for k in rows if k.get("available", True) is not True}
     for slug in all_slugs:
         if slug in gesperrt:
             print(f"::warning::Paket {slug}: Quelle nicht freigegeben, kein Ersatzbau.")
@@ -279,18 +384,27 @@ def main() -> int:
     singles = [s for s in all_slugs if s not in bundles]
     # Branchen-Bundle enthält nur die Branchen-Kits, NICHT die eigenständigen Premium-Produkte.
     bundle_members = [s for s in singles if s not in standalone]
+    if bundles.intersection(all_slugs):
+        # Eine Teilauswahl darf kein vollständiges Sammelpaket überschreiben.
+        # Vor dem ersten Bau prüfen, auch wenn noch alte Branchenordner existieren.
+        erwartet = Counter(k["slug"] for k in rows if k.get("available", True) is True
+                           and not k.get("bundle") and not k.get("standalone"))
+        if not erwartet or Counter(bundle_members) != erwartet:
+            raise ValueError("Für das Bundle alle freigegebenen Branchen genau einmal auswählen.")
+    products = {k["slug"]: k for k in rows}
     sub = (args.lang + "/") if args.lang != "de" else ""
     built = 0
     for slug in singles:
-        zip_path = build_single(slug, args.lang, require_curated=(slug in standalone))
+        title = None if slug in standalone else branchen_titel(products[slug])
+        zip_path = build_single(slug, args.lang, require_curated=(slug in standalone), kit_title=title)
         built += 1
-        print(f"✓ Paket gebaut: downloads/packs/{sub}{slug}/  →  {zip_path.name} (upload-fertig)")
+        print(f"✓ Paket gebaut: downloads/packs/{sub}{slug}/  →  {zip_path.name}")
     # Bundles ZULETZT (brauchen die fertigen Einzel-Packs). Mitglieder = nur Branchen-Kits.
     for slug in [s for s in all_slugs if s in bundles]:
         zip_path = build_bundle(slug, bundle_members, args.lang)
         built += 1
         print(f"✓ Bundle gebaut: downloads/packs/{sub}{slug}/  →  {zip_path.name} ({len(bundle_members)} Kits)")
-    print(f"Fertig: {built} [{args.lang}] Paket(e). ZIPs werden vom Stripe-Workflow gehasht abgelegt + verkauft.")
+    print(f"Fertig: {built} [{args.lang}] Paket(e). Kaufziel und Auslieferung separat prüfen.")
     return 0
 
 

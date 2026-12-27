@@ -1,4 +1,8 @@
 # Traumhaus – dauerhafte Übergabe an Claude Code
+> **ARCHIVIERT am 22.12.2026** (Besitzer: «traumhaus in archiv, simulation wird besser aber noch
+> ned fertig»). Diese Datei ist vom 16.11.2026 und **nicht der aktuelle Stand**. Aktueller Einstieg:
+> [TRAUMHAUS-ARCHIV.md](TRAUMHAUS-ARCHIV.md).
+
 
 Stand: 16. November 2026, UTC. Diese Datei ist der Einstieg für die nächste Sitzung und wird nach abgeschlossenen Arbeitspaketen aktualisiert. Ein Eintrag hier ist keine Bestätigung, dass Claude Code ihn bereits gelesen hat.
 

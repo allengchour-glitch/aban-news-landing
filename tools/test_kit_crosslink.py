@@ -37,12 +37,14 @@ class TestKatalog(unittest.TestCase):
             daten = k.ROOT / "data"
             daten.mkdir()
             (daten / "stripe-state.json").write_text(json.dumps({
-                p["slug"]: {"link": p["buy"]} for p in [P_KAUF, zwei]
+                p["slug"]: {"link": p["buy"], "cents": 1200, "currency": "chf"} for p in [P_KAUF, zwei]
             }))
             for fall, liste in (
                 ("Tausch", [{**P_KAUF, "buy": zwei["buy"]}, {**zwei, "buy": P_KAUF["buy"]}]),
                 ("Doppeltes Ziel", [P_KAUF, {**zwei, "buy": P_KAUF["buy"]}]),
                 ("Doppelte Kennung", [P_KAUF, {**P_KAUF, "buy": ""}]),
+                ("Abweichender Betrag", [{**P_KAUF, "price": "CHF 12.01"}]),
+                ("Abweichende Währung", [{**P_KAUF, "price": "€12"}]),
             ):
                 with self.subTest(fall=fall):
                     (daten / "shop-products.json").write_text(json.dumps(liste))
@@ -333,6 +335,8 @@ class TestSeitenImRepo(unittest.TestCase):
                 if not pr:
                     falsch.append(f"{p.name}: {slug} fehlt im Katalog")
                     continue
+                if slug in ("prompt-bibliothek", "vorlagen-set") and _h.escape(pr["desc"]) not in kasten:
+                    falsch.append(f"{p.name}: Lieferumfang weicht ab")
                 for feld, wert in (("Preis", pr.get("price")),
                                    ("Kauf-Link", pr.get("buy")),
                                    ("Titel", _h.escape(pr["title"]))):

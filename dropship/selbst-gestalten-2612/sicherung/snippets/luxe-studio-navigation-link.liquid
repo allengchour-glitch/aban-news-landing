@@ -1,0 +1,84 @@
+{%- doc -%}
+  Renders the LuxeStyle design collection once when the current menu omits it.
+  @param {linklist} menu - The existing header menu.
+  @param {string} variant - desktop, drawer or navigation_bar.
+  @param {object} [block_settings] - Existing drawer appearance settings.
+{%- enddoc -%}
+
+{%- liquid
+  assign design_collection = collections['selbst-gestalten-1']
+  assign has_design_link = false
+  assign design_path = '/collections/selbst-gestalten-1'
+  for menu_link in menu.links
+    assign link_path = menu_link.url | split: '?' | first | split: '#' | first | remove_first: request.origin
+    if menu_link.object.id == design_collection.id or link_path == design_path or link_path == design_collection.url
+      assign has_design_link = true
+      break
+    endif
+    for child_link in menu_link.links
+      assign link_path = child_link.url | split: '?' | first | split: '#' | first | remove_first: request.origin
+      if child_link.object.id == design_collection.id or link_path == design_path or link_path == design_collection.url
+        assign has_design_link = true
+        break
+      endif
+      for grandchild_link in child_link.links
+        assign link_path = grandchild_link.url | split: '?' | first | split: '#' | first | remove_first: request.origin
+        if grandchild_link.object.id == design_collection.id or link_path == design_path or link_path == design_collection.url
+          assign has_design_link = true
+          break
+        endif
+      endfor
+      if has_design_link
+        break
+      endif
+    endfor
+    if has_design_link
+      break
+    endif
+  endfor
+-%}
+
+{%- if design_collection.id == 688427434369 and has_design_link == false -%}
+  {%- case variant -%}
+    {%- when 'drawer' -%}
+      <li class="menu-drawer__list-item{% if block_settings.drawer_dividers %} menu-drawer__list-item--divider{% endif %}" style="--menu-drawer-animation-index: 0;">
+        <a
+          href="{{ design_collection.url }}?view=luxe-gestalten"
+          class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset"
+          data-luxe-studio-navigation="drawer"
+          {% if request.path == design_collection.url %}aria-current="page"{% endif %}
+        >
+          <span class="menu-drawer__menu-item-text wrap-text">{{ 'luxe_studio.navigation_title' | t }}</span>
+        </a>
+      </li>
+    {%- when 'navigation_bar' -%}
+      <li>
+        <a
+          href="{{ design_collection.url }}?view=luxe-gestalten"
+          class="menu-list__item"
+          data-luxe-studio-navigation="navigation_bar"
+          {% if request.path == design_collection.url %}aria-current="page"{% endif %}
+        >{{ 'luxe_studio.navigation_title' | t }}</a>
+      </li>
+    {%- when 'desktop' -%}
+      <li
+        role="presentation"
+        class="menu-list__list-item"
+        on:focus="/activate"
+        on:blur="/deactivate"
+        on:pointerenter="/activate"
+        on:pointerleave="/deactivate"
+      >
+        <a
+          href="{{ design_collection.url }}?view=luxe-gestalten"
+          data-skip-node-update="true"
+          class="menu-list__link{% if request.path == design_collection.url %} menu-list__link--active{% endif %}"
+          data-luxe-studio-navigation="desktop"
+          ref="menuitem"
+          {% if request.path == design_collection.url %}aria-current="page"{% endif %}
+        >
+          <span class="menu-list__link-title">{{ 'luxe_studio.navigation_title' | t }}</span>
+        </a>
+      </li>
+  {%- endcase -%}
+{%- endif -%}

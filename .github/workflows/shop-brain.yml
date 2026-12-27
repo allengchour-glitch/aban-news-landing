@@ -7,7 +7,6 @@ name: Shop-Brain (Produkt-Veredelung SEO + Kategorie)
 #
 # Benötigte Secrets (Settings → Secrets → Actions):
 #   SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET
-#   (optional) TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 
 on:
   workflow_dispatch:
@@ -40,8 +39,6 @@ jobs:
           SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: KI-SEO statt Template
           DRY: ${{ github.event.inputs.dry }}
         run: node automation/shop_brain.mjs

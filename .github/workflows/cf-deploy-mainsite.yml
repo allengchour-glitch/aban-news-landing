@@ -107,6 +107,18 @@ jobs:
             echo "Kein GitHub-Secret ANTHROPIC_API_KEY — KI-Tools bleiben im 503-Fallback."
           fi
 
+      - name: ElevenLabs-Schlüssel ins Pages-Projekt schreiben (Daniels Stimme in Frag Daniel)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.einrichten == true }}
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ -n "$ELEVENLABS_API_KEY" ]; then
+            printf '%s' "$ELEVENLABS_API_KEY" | npx --yes wrangler@3.114.17 pages secret put ELEVENLABS_API_KEY --project-name="${{ env.PROJECT }}"
+            echo "ELEVENLABS_API_KEY ins Pages-Projekt geschrieben (Wert nie ausgegeben)."
+          else
+            echo "Kein GitHub-Secret ELEVENLABS_API_KEY — Frag Daniel spricht mit der Browserstimme."
+          fi
+
       - name: Etsy-Schlüssel ins Pages-Projekt schreiben (für /api/etsy-auth, falls gesetzt)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.einrichten == true }}
         env:
@@ -146,10 +158,14 @@ jobs:
           ZONE=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/zones?name=abannews.com" | python3 -c "import json,sys;r=json.load(sys.stdin).get('result') or [];print(r[0]['id'] if r else '')")
           if [ -z "$ZONE" ]; then echo "::warning::Zone abannews.com nicht lesbar (Token ohne Zone:Read) — Cache nicht geleert."; exit 0; fi
-          # Auch frühere Monitorquellen können nach dem Ausschluss im Cache liegen.
-          git ls-files '*.md' 'content/*' 'monitor/*' | grep -v '^downloads/' | python3 -c "
+          # Auch frühere Monitor- und Produktquellen können noch im Cache liegen.
+          git ls-files '*.md' 'content/*' 'monitor/*' 'produkt-imperium/*' | grep -v '^downloads/' | python3 -c "
           import json,sys
           urls=['https://abannews.com/'+l.strip() for l in sys.stdin if l.strip()]
+          # Auch lokal erzeugte Vollausgaben stehen nicht in der Git-Dateiliste.
+          urls.extend('https://abannews.com/'+pfad for pfad in (
+              'generate_sichtbarkeit_buch.py', 'downloads/ki-sichtbarkeit-buch.pdf',
+              'downloads/ki-sichtbarkeit-buch-en.pdf'))
           # Bis 01.10.2026 lagen die bezahlten Pakete ungeschützt unter /downloads/packs/ (Klartext-Namen) und stecken
           # noch im Rand-Cache (max-age 4 h). Alle möglichen Paket-URLs mitleeren: <slug>.zip, Dateien, .html ohne Endung.
           import pathlib

@@ -10,7 +10,7 @@
  *   3) Bild-QA: aktive Produkte ohne Bild werden erkannt + gemeldet (kein Auto-Löschen).
  *
  * Env: SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET
- *      [SHOPIFY_API_VERSION=2025-01] [SCAN_LIMIT=50] [TELEGRAM_BOT_TOKEN] [TELEGRAM_CHAT_ID] [DRY=1]
+ *      [SHOPIFY_API_VERSION=2025-01] [SCAN_LIMIT=50] [DRY=1]
  * Aufruf:  node automation/shop_brain.mjs
  */
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
@@ -207,8 +207,4 @@ async function runMutations(token,items,build){
 
   const status=`🧠 Shop-Brain v3: ${prodFixes.length} veredelt (${aiUsed} KI) · ${cDone} Cover · ${csDone} Coll-SEO · ⚠️ ${noImage.length} ohne Bild, ${uDupes.length} Dubletten, ${uZero.length} Preis-0 · ${new Date().toISOString()}`;
   console.log(status);
-  if(process.env.TELEGRAM_BOT_TOKEN&&process.env.TELEGRAM_CHAT_ID&&!DRY&&(prodFixes.length||cDone||csDone||noImage.length||uDupes.length||uZero.length)){
-    await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,{method:"POST",
-      headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:process.env.TELEGRAM_CHAT_ID,text:status})}).catch(()=>{});
-  }
 })().catch(e=>{console.error("Fehler:",e.message);process.exit(1);});

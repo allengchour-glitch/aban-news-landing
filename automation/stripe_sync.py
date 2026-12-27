@@ -12,7 +12,8 @@ Die Download-Datei wird unter einem mit DOWNLOAD_SALT gehashten Namen ausgeliefe
 (unrätbar) — die Cloudflare-Function functions/api/kit-download.js gibt sie erst nach
 verifizierter Stripe-Zahlung frei.
 
-No-op ohne STRIPE_API_KEY (Exit 0).
+Ohne STRIPE_API_KEY nur lokaler Export. Einzelprüfung ohne Änderung mit
+python3 -B tools/shop_selfcheck.py --stripe-link ki-sichtbarkeit-audit
 
     python3 automation/stripe_sync.py
 """
@@ -41,8 +42,11 @@ def dl_hash(slug: str, salt: str) -> str:
 
 
 def stripe_get(path: str, key: str) -> dict:
-    req = urllib.request.Request(f"{API}{path}", headers={"Authorization": f"Bearer {key}"})
+    req = urllib.request.Request(f"{API}{path}")
+    req.add_unredirected_header("Authorization", f"Bearer {key}")
     with urllib.request.urlopen(req, timeout=30) as r:
+        if r.geturl() != req.full_url:
+            raise ValueError("Unerwartete Weiterleitung bei Stripe")
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -56,8 +60,66 @@ def link_id_finden(url: str, key: str) -> str:
                 return pl["id"]
         if not seite.get("has_more") or not seite.get("data"):
             return ""
-        nach = seite["data"][-1]["id"]
+        weiter = seite["data"][-1]["id"]
+        if not isinstance(weiter, str) or not re.fullmatch(r"plink_[A-Za-z0-9]+", weiter) or nach == weiter:
+            raise ValueError("Ungültige Folgeseite bei Stripe")
+        nach = weiter
     return ""
+
+
+def pruefe_kaufweg(link, slug, danke, status, *, bestand=False):
+    """Die vollständige Stripe-Antwort prüfen, bevor ein neuer Link den alten ersetzt."""
+    if (not isinstance(link, dict) or link.get("object") != "payment_link"
+            or not re.fullmatch(r"plink_[a-zA-Z0-9]+", str(link.get("id")))
+            or not re.fullmatch(r"https://buy\.stripe\.com/[A-Za-z0-9]+", str(link.get("url")))):
+        raise ValueError("Zahlungslink nicht eindeutig")
+    if link.get("active") is not True or link.get("livemode") is not True:
+        raise ValueError("Aktiver Live-Link nicht bestätigt")
+    if not isinstance(link.get("metadata"), dict) or link["metadata"].get("slug") != slug:
+        raise ValueError("Paketkennung fehlt oder weicht ab")
+    abschluss = link.get("after_completion")
+    if (not isinstance(abschluss, dict) or abschluss.get("type") != "redirect"
+            or not isinstance(abschluss.get("redirect"), dict)):
+        raise ValueError("Weiterleitung fehlt")
+    ziel = abschluss["redirect"].get("url")
+    session = "session_id={CHECKOUT_SESSION_ID}"
+    # Ältere Rückkehrseiten dürfen die Paketkennung allein aus der Sitzung beziehen.
+    erlaubt = {f"{SITE}{danke}?slug={slug}&{session}"}
+    if bestand:
+        erlaubt.update((f"{SITE}{danke}?{session}", f"{SITE}{danke}?{session}&slug={slug}"))
+    if not isinstance(ziel, str) or ziel not in erlaubt:
+        raise ValueError("Falsche Rückkehrseite oder Bestellkennung")
+    positionen = link.get("line_items")
+    if (not isinstance(positionen, dict) or positionen.get("has_more") is not False
+            or not isinstance(positionen.get("data"), list) or len(positionen["data"]) != 1):
+        raise ValueError("Keine eindeutige Kaufposition")
+    artikel = positionen["data"][0]
+    if (not isinstance(artikel, dict) or type(artikel.get("quantity")) is not int
+            or artikel["quantity"] != 1 or not isinstance(artikel.get("price"), dict)):
+        raise ValueError("Menge oder Preis fehlt")
+    if (artikel.get("currency", status["currency"]) != status["currency"]
+            or "amount_subtotal" in artikel and (type(artikel["amount_subtotal"]) is not int
+                                                 or artikel["amount_subtotal"] != status["cents"])):
+        raise ValueError("Zwischensumme oder Währung der Kaufposition weicht ab")
+    preis = artikel["price"]
+    if (preis.get("type") != "one_time" or preis.get("active") is not True
+            or not status.get("product") or preis.get("product") != status["product"]
+            or not status.get("price") or preis.get("id") != status["price"]
+            or type(preis.get("unit_amount")) is not int or preis["unit_amount"] != status["cents"]
+            or preis.get("currency") != status["currency"]):
+        raise ValueError("Produkt oder Einmalpreis weicht ab")
+
+
+def neuer_link(slug, danke, produkt, preis, cents, waehrung, key):
+    # Die Position wird in derselben Stripe-Antwort mitgeliefert.
+    link = stripe("/payment_links", [
+        ("line_items[0][price]", preis), ("line_items[0][quantity]", "1"),
+        ("metadata[slug]", slug), ("after_completion[type]", "redirect"),
+        ("after_completion[redirect][url]", f"{SITE}{danke}?slug={slug}&session_id={{CHECKOUT_SESSION_ID}}"),
+        ("expand[]", "line_items")], key)
+    status = {"product": produkt, "price": preis, "cents": cents, "currency": waehrung}
+    pruefe_kaufweg(link, slug, danke, status)
+    return dict(status, link=link["url"], link_id=link["id"])
 
 
 def stripe(path: str, params: list[tuple], key: str) -> dict:
@@ -119,6 +181,10 @@ def main() -> int:
     catalog_path, out_path, state_path = Path(args.catalog), Path(args.out), Path(args.state)
 
     key = os.environ.get("STRIPE_API_KEY", "").strip()
+    danke = {"kit-catalog.json": "/danke-kit.html", "kit-catalog-en.json": "/en/danke-kit.html"}
+    if key and catalog_path.name in danke and args.danke != danke[catalog_path.name]:
+        print("Rückkehrseite passt nicht zur Katalogsprache. Kein Stripe-Aufruf.")
+        return 1
     if not catalog_path.exists():
         print(f"Kein {catalog_path} — nichts zu tun.")
         return 0
@@ -156,43 +222,31 @@ def main() -> int:
                                                ("currency", cur)], key)
                     # Zahlarten kommen automatisch aus den Dashboard-Einstellungen
                     # (Karte immer; TWINT erscheint bei CHF, sobald im Stripe-Dashboard aktiviert).
-                    link = stripe("/payment_links", [
-                        ("line_items[0][price]", price["id"]), ("line_items[0][quantity]", "1"),
-                        ("metadata[slug]", slug),
-                        ("after_completion[type]", "redirect"),
-                        ("after_completion[redirect][url]",
-                         f"{SITE}{args.danke}?slug={slug}&session_id={{CHECKOUT_SESSION_ID}}")], key)
-                    state[slug] = {"product": prod["id"], "price": price["id"],
-                                   "link": link["url"], "link_id": link.get("id", ""), "cents": cents, "currency": cur}
+                    state[slug] = neuer_link(slug, args.danke, prod["id"], price["id"], cents, cur, key)
                     created += 1
-                    print(f"✓ Stripe angelegt: {slug} ({cur.upper()}) → {link['url']}")
+                    print(f"✓ Stripe angelegt: {slug} ({cur.upper()})")
                 elif int(state[slug].get("cents", cents)) != cents:
                     # Preis geändert → neuer Preis + neuer Link auf dasselbe Produkt, alter Link wird abgeschaltet.
                     # (Sonst zeigt die Seite den neuen Preis, die Kasse verlangt aber weiter den alten.)
                     alt = state[slug]
                     price = stripe("/prices", [("product", alt["product"]), ("unit_amount", str(cents)),
                                                ("currency", cur)], key)
-                    link = stripe("/payment_links", [
-                        ("line_items[0][price]", price["id"]), ("line_items[0][quantity]", "1"),
-                        ("metadata[slug]", slug),
-                        ("after_completion[type]", "redirect"),
-                        ("after_completion[redirect][url]",
-                         f"{SITE}{args.danke}?slug={slug}&session_id={{CHECKOUT_SESSION_ID}}")], key)
+                    neu = neuer_link(slug, args.danke, alt["product"], price["id"], cents, cur, key)
                     alte_id = alt.get("link_id") or link_id_finden(alt.get("link", ""), key)
+                    if alte_id == neu["link_id"] or alt.get("link") == neu["link"] or alt.get("price") == neu["price"]:
+                        raise ValueError("Neuer und alter Checkout nicht getrennt")
                     if alte_id:
                         stripe(f"/payment_links/{alte_id}", [("active", "false")], key)
                     if alt.get("price"):
                         stripe(f"/prices/{alt['price']}", [("active", "false")], key)
-                    state[slug] = {"product": alt["product"], "price": price["id"], "link": link["url"],
-                                   "link_id": link.get("id", ""), "cents": cents, "currency": cur}
-                    print(f"✓ Preis geändert: {slug} {alt.get('cents')} → {cents} ({cur.upper()}), neuer Link {link['url']}"
+                    state[slug] = neu
+                    print(f"✓ Preis geändert: {slug} {alt.get('cents')} → {cents} ({cur.upper()})"
                           + ("" if alte_id else " — ⚠ alten Link nicht gefunden, bitte im Stripe-Dashboard deaktivieren"))
                 else:
                     print(f"• schon da: {slug}")
             except urllib.error.HTTPError as e:
                 # NICHT mehr 'continue' → Produkt bleibt als 'bald verfügbar' gelistet (nicht entfernt).
-                print(f"::warning::Stripe {slug} HTTP {e.code}: {e.read().decode('utf-8','ignore')[:160]} "
-                      "(bleibt als 'bald verfügbar' gelistet)")
+                print(f"::warning::Stripe {slug} HTTP {e.code} (bleibt als 'bald verfügbar' gelistet)")
             except Exception as e:  # noqa: BLE001
                 print(f"::warning::Stripe {slug}: {e} (bleibt als 'bald verfügbar' gelistet)")
         sym = SYM.get(cur, cur.upper() + " ")

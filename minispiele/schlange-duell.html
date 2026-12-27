@@ -68,6 +68,9 @@
   .hint { font-size: 14px; color: #6d8ba1; }
   .hidden { display: none !important; }
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <div id="app">
@@ -105,9 +108,12 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var cv = document.getElementById('cv');
   var ctx = cv.getContext('2d');
   var board = document.getElementById('board');
@@ -254,7 +260,7 @@
       for(var a=0;a<apples.length;a++){ if(apples[a].x===head.x && apples[a].y===head.y){ ate=a; break; } }
       if(ate>=0){
         apples.splice(ate,1);
-        s3.score++;
+        s3.score++; window.MiniSound?.cue("point");
         s3.grow += 2;
         spawnApple();
       }
@@ -324,6 +330,14 @@
       ctx.fillStyle = (i===0)? c.head : c.body;
       rr(px(seg.x)+pad, py(seg.y)+pad, cell-2*pad, cell-2*pad, Math.floor(cell*0.32));
       ctx.fill();
+      // Glanzkante und abwechselnde Schuppen.
+      var x=px(seg.x), y=py(seg.y);
+      ctx.fillStyle="#ffffff75";
+      ctx.fillRect(x+.25*cell,y+.18*cell,.39*cell,.105*cell);
+      if(i%2){
+        ctx.fillStyle="#16275436";
+        ctx.beginPath();ctx.arc(x+cell*.54,y+cell*.57,.15*cell,0,7);ctx.fill();
+      }
     }
     // eyes on head
     var head = s.body[0];

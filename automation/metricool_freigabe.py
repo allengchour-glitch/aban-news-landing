@@ -33,7 +33,7 @@ Aufruf:
   --planer-datei X.json --produkte-datei Y.json             offline (Vorschau/Test), nie live
 
 ENV: METRICOOL_USER_TOKEN (Pflicht), METRICOOL_USER_ID (4801419), METRICOOL_BLOG_ID (6227837),
-     SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID,
+     SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET,
      METRICOOL_ALERT_STATE (Datei für Telegram-Deduplizierung), MAX_JE_LAUF (12), HORIZONT_TAGE (10).
 """
 import copy
@@ -549,19 +549,6 @@ def medium_erreichbar(url):
         return False
 
 
-def telegram(text, token, chat):
-    if not token or not chat:
-        return None
-    req = urllib.request.Request(f'https://api.telegram.org/bot{token}/sendMessage', method='POST',
-                                 data=json.dumps({'chat_id': chat, 'text': text, 'disable_web_page_preview': True}).encode(),
-                                 headers={'Content-Type': 'application/json'})
-    try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            return r.status == 200 and json.load(r).get('ok') is True
-    except Exception:
-        return False
-
-
 def melde_status(befunde, jetzt, zustand_datei, sende):
     """Schickt pro Lauf höchstens eine Sammelmeldung für neue Kanalbefunde."""
     if not zustand_datei:
@@ -626,7 +613,6 @@ def main(argv):
     token = os.environ.get('METRICOOL_USER_TOKEN', '')
     mc = Metricool(token, os.environ.get('METRICOOL_USER_ID') or '4801419', os.environ.get('METRICOOL_BLOG_ID') or '6227837')
     jetzt = jetzt_lokal()
-    tg = (os.environ.get('TELEGRAM_BOT_TOKEN', '').strip(), os.environ.get('TELEGRAM_CHAT_ID', '').strip())
 
     if planer_datei:
         planer = json.load(open(planer_datei, encoding='utf-8'))
@@ -643,8 +629,6 @@ def main(argv):
         befunde = status_befunde(planer, jetzt)
         for b in befunde:
             print(f"BEFUND {b['zeit']:%d.%m. %H:%M} {b['netz']} Status {b['status']}/{b['detail']} id {b['id']} {b['text']}")
-        if live and all(tg):
-            melde_status(befunde, jetzt, os.environ.get('METRICOOL_ALERT_STATE'), lambda text: telegram(text, *tg))
         print(f'Status: {len(befunde)} Befund(e)')
         return 0
 
@@ -688,7 +672,6 @@ def main(argv):
             print(f"PUT {e['id']} HTTP {s} Kontrolle: {'OK' if not f else f}")
             if s != 200 or f:
                 print('STOPP: Abweichung, bitte von Hand im Planer prüfen (Kopien möglich).')
-                telegram(f"Metricool-Freigabe gestoppt bei id {e['id']}: HTTP {s} {f or ''}. Bitte im Planer auf Kopien prüfen.", *tg)
                 fehler_lauf = True
                 break
             eingeplant += 1

@@ -430,5 +430,79 @@ for (const [liste, fehler] of [[[], null], [null, null], [[null, 1, {}], null], 
   pruefe(kaufziele(h.ende).join() === intakt.buy, 'EN Konflikt mit fremdsprachiger Zuordnung wird erkannt');
 }
 
+// Die echte Seite muss alle vorhandenen Ziele schon vor der JSON-Antwort zeigen.
+for (const [name, code, variable, produkte] of [
+  ['shop', shopQuelle, 'ABAN_SHOP', [beispiel, zwei]],
+  ['en/shop', englisch, 'ABAN_SHOP_EN', [enA, enB]],
+]) {
+  const html = seite(name);
+  const katalog = /<script id="shop-katalog">([\s\S]*?)<\/script>/.exec(html);
+  pruefe(katalog && katalog.index < html.indexOf(code) && !html.includes('src="/js/shop-config'),
+    name + ' lädt den Katalog vor dem Client ohne Skriptabruf');
+  if (katalog) {
+    const grid = { contains: () => false };
+    let aufrufe = 0;
+    const ctx = vm.createContext({
+      window: {}, location: { hash: '' },
+      document: { getElementById: id => id === 'shop' ? grid : null },
+      fetch: () => { aufrufe++; return new Promise(() => {}); },
+    });
+    vm.runInContext(katalog[1], ctx);
+    vm.runInContext(code, ctx);
+    const ziele = ctx.window[variable].map(p => p.buy).filter(Boolean);
+    const sofort = kaufziele(grid.innerHTML).filter(h => h.startsWith('https://buy.stripe.com/'));
+    pruefe(ziele.length && sofort.join() === ziele.join() && aufrufe === 1,
+      name + ' zeigt alle Kaufziele bei hängendem Abruf');
+  }
+
+  // Gleicher Link bleibt fokussiert. Ein Ersatzziel muss bewusst gewählt werden.
+  const produkt = produkte[0], id = 'kit-' + produkt.slug;
+  for (const [fall, buy, vorher, nachher, erwartet, spruenge] of [
+    ['gleicher Link verschoben', produkt.buy, 100, 920, 'Link', 1],
+    ['gleicher Link im Bild', produkt.buy, 100, 420, 'Link', 0],
+    ['gleicher Link ausserhalb', produkt.buy, -200, 980, 'Link', 0],
+    ['neues Ziel', 'https://buy.stripe.com/Neu42', 100, 920, 'Karte', 1],
+    ['zurückgezogen', '', 100, 920, 'Karte', 1],
+    ['weiterhin im Bild', '', 100, 200, 'Karte', 0],
+    ['weitergelesen', '', -200, 920, null, 0],
+    ['Karte entfernt', null, 100, 920, null, 0],
+  ]) {
+    let renders = 0, bewegung = 0;
+    const fokus = [];
+    const alt = {
+      tagName: 'A', getAttribute: () => produkt.buy, closest: () => ({ id }),
+      getBoundingClientRect: () => ({ top: vorher, bottom: vorher + 40, height: 40 }),
+    };
+    const knopf = {
+      textContent: buy ? 'Demo-Kauf' : 'Demo-Pause', getAttribute: () => buy,
+      getBoundingClientRect: () => ({ top: nachher, bottom: nachher + 40, height: 40 }),
+      focus: opts => { fokus.push(opts.preventScroll && 'Link'); },
+      scrollIntoView: () => { bewegung++; },
+    };
+    const karte = {
+      querySelectorAll: () => buy ? [knopf] : [],
+      querySelector: s => s === '.btn' ? knopf : { textContent: produkt.title },
+      setAttribute(k, v) { this[k] = v; },
+      focus: opts => { fokus.push(opts.preventScroll && 'Karte'); },
+    };
+    const grid = { contains: a => renders === 1 ? a === alt : a === karte, set innerHTML(_) { renders++; } };
+    const frisch = buy === null ? [produkte[1]] : [produkte[1], { ...produkt, buy }];
+    vm.runInNewContext(code, {
+      window: { [variable]: produkte, innerHeight: 568 }, location: { hash: '' },
+      document: {
+        activeElement: alt,
+        getElementById: key => key === 'shop' ? grid : key === id && buy !== null ? karte : null,
+      },
+      fetch: async () => ({ ok: true, json: async () => frisch }),
+    });
+    await weiter();
+    pruefe(renders === 2 && fokus.length === Number(!!erwartet) && (fokus[0] ?? null) === erwartet && bewegung === spruenge,
+      name + ' sichere Fokusposition bei ' + fall);
+    if (erwartet === 'Karte') pruefe(karte.tabIndex === -1 && karte.role === 'group' &&
+      karte['aria-label']?.includes(produkt.title) && karte['aria-label'].includes(knopf.textContent),
+      name + ' Produkt und aktueller Kaufstatus bei ' + fall);
+  }
+}
+
 console.log(`${anzahl - fehler} ok, ${fehler} Fehler`);
 process.exitCode = fehler ? 1 : 0;

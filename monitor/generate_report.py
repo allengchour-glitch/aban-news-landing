@@ -4,6 +4,7 @@
 --beispiel läuft offline. Für private Berichte --datenordner ausserhalb
 des Repositorys verwenden. --stripe pruefen gleicht nur die Zuordnung ab.
 --stripe berichte kann danach kostenpflichtige Modellanfragen auslösen.
+--stripe uebergabe prüft einen vorhandenen Monatsbericht ohne Modellanfrage.
 Der Generator versendet keine Berichte.
 """
 import argparse
@@ -274,10 +275,45 @@ def messen(abo, env):
     return None
 
 
-def bauen(abos, datei, out, beispiel, stripe_modus=None):
+def uebergabe(plan, auftrag, ym, basis):
+    """Den gewählten Bericht lokal prüfen und nach frischem Stripe-Abgleich bereitstellen."""
+    eintrag = next((p for p in plan if p[0]["id"] == auftrag), None)
+    if eintrag is None:
+        raise ValueError("Auftrag fehlt in der aktuellen Aboliste.")
+    abo, _, stand, ziel, _ = eintrag
+    if stand.get("monat") != ym:
+        raise ValueError("Aktuelle Monatsmessung fehlt. Monatslauf prüfen.")
+
+    # Der Verlauf wird vor der HTML-Datei gespeichert. Nach einem Abbruch
+    # kann dort noch ein Entwurf oder eine fremde Datei liegen.
+    html = render(abo, ym, stand["messung"], stand.get("vergleich"))
+    erwartet = html.replace("\n", os.linesep).encode("utf-8")
+    if (ziel.is_symlink() or not ziel.is_file() or ziel.stat().st_size != len(erwartet)
+            or ziel.read_bytes() != erwartet):
+        raise ValueError("Bericht fehlt oder weicht ab. Datei prüfen und mit --stripe berichte neu bauen.")
+
+    link = stripe_abgleich.monitor_link()
+    stripe_abgleich.pruefen([p[0] for p in plan], stripe_abgleich.leser(), link, auftrag=auftrag)
+    if date.today().strftime("%Y-%m") != ym:
+        raise ValueError("Monatswechsel beim Abgleich. Monatslauf prüfen.")
+    # Nur den überprüften Inhalt schreiben. Die Quelldatei nicht erneut öffnen.
+    ordner = Path(tempfile.mkdtemp(prefix="uebergabe-", dir=basis))
+    bericht = ordner / f"bericht-{ym.replace('-', '')}.html"
+    try:
+        atomar(bericht, html)
+    except OSError:
+        ordner.rmdir()
+        raise
+    print(f"Private Prüfkopie im Datenordner unter {ordner.name}/{bericht.name}. Kein Versand.")
+
+
+def bauen(abos, datei, out, beispiel, stripe_modus=None, auftrag=None):
     ym = date.today().strftime("%Y-%m")
     verlauf = json.loads(datei.read_text(encoding="utf-8")) if not beispiel and datei.exists() else {}
     plan = list(auftraege(abos, verlauf, ym, out, beispiel, stripe_modus))
+    if stripe_modus == "uebergabe":
+        uebergabe(plan, auftrag, ym, datei.parent)
+        return
     if stripe_modus:
         link = stripe_abgleich.monitor_link()
         stripe_abgleich.pruefen(abos, stripe_abgleich.leser(), link)
@@ -318,17 +354,28 @@ def bauen(abos, datei, out, beispiel, stripe_modus=None):
         print("Kein Abgleich mit Stripe und kein Versand.")
 
 
+class Einmal(argparse.Action):
+    """Eine wiederholte Option darf die Auswahl nicht still überschreiben."""
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            parser.error(f"{option_string} nur einmal angeben.")
+        setattr(namespace, self.dest, values)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modus = parser.add_mutually_exclusive_group()
     modus.add_argument('--beispiel', action='store_true',
                        help='Offline-Beispiel ohne Anbieteraufruf oder Änderung des Aboverlaufs')
-    modus.add_argument('--datenordner', type=Path, help='Privater Ordner ausserhalb des Repositorys')
-    parser.add_argument('--stripe', choices=('pruefen', 'berichte'),
-                        help='Abos lesend prüfen, mit berichte danach Monatsberichte bauen')
+    modus.add_argument('--datenordner', type=Path, action=Einmal, help='Privater Ordner ausserhalb des Repositorys')
+    parser.add_argument('--stripe', action=Einmal, choices=('pruefen', 'berichte', 'uebergabe'),
+                        help='Abos prüfen, Berichte bauen oder einen geprüften Bericht privat bereitstellen')
+    parser.add_argument('--auftrag', action=Einmal, metavar='ID', help='Lokale Auftrags-ID für --stripe uebergabe')
     args = parser.parse_args(argv)
     if args.stripe and not args.datenordner:
         parser.error("--stripe erfordert einen privaten --datenordner.")
+    if (args.stripe == "uebergabe") != (args.auftrag is not None):
+        parser.error("--stripe uebergabe und --auftrag ID nur gemeinsam verwenden.")
     abos, datei, out = ABOS, VERLAUF, OUT
     if args.datenordner:
         basis = args.datenordner.resolve()
@@ -344,7 +391,7 @@ def main(argv=None):
         parser.error("Abodatei fehlt. Abbruch ohne Anbieteraufruf. Offline testen mit --beispiel.")
     try:
         with lauf_sperren(abos.parent):
-            bauen(json.loads(abos.read_text(encoding="utf-8")), datei, out, args.beispiel, args.stripe)
+            bauen(json.loads(abos.read_text(encoding="utf-8")), datei, out, args.beispiel, args.stripe, args.auftrag)
     except (json.JSONDecodeError, UnicodeError):
         parser.error("Ungültige JSON-Datei. Bitte Abodatei und Verlauf prüfen.")
     except ValueError as fehler:

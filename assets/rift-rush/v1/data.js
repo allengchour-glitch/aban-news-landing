@@ -101,11 +101,11 @@ const roster = [
   index,id:name.toLowerCase(),name,color,title,icon,speed,power,reach,
   moves:moves.map(([id,name,info])=>({id,name,info})),flip:index%2
 }));
-const eyeX=[58,46,55,54,59,50,57,53,55,54,55,61,63,57,61,58,59,64,58,54,55,56,61,57,60,51,62,55,57,64,56,57,54,51,55,53];
+const eyeX=[58,46,55,54,59,50,57,53,55,54,55,61,63,57,61,58,59,64,58,54,55,56,61,57,60,51,62,55,57,64,56,57,54,51,55,53,57];
 const stages=['Abendtempel','Neon City','Frostgipfel','Lavakessel','Lichterfest','Bambushain','Blutmond','Himmelspalast'];
 const modes=['Duell','Jeder gegen jeden','Jeder gegen jeden','Teamkampf','Bosskampf'];
 const sizes=[2,3,4,4,4];
-const diffs=['Leicht','Mittel','Schwer','Extrem'];
+const diffs=['Leicht','Mittel','Schwer','Extrem','Alptraum'];
 const slotColors=['#27caff','#ff4944','#6dec98','#ffcb37'];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const pick=list=>list[Math.floor(Math.random()*list.length)];
@@ -115,7 +115,7 @@ function artImage(key){
   if(!artCache.has(key)){
     const image=new Image();
     image.decoding='async';
-    image.src='/assets/rift-rush/v1/'+key+'.webp';
+    image.src='/assets/rift-rush/v1/'+key+'.webp?stil=2';
     artCache.set(key,image);
   }
   return artCache.get(key)
@@ -138,5 +138,10 @@ function keyLabel(code){
 const loadData=(id,def)=>{try{return JSON.parse(localStorage.getItem('rift.'+id))??def}catch{return def}};
 const saveData=(id,val)=>{try{localStorage.setItem('rift.'+id,JSON.stringify(val))}catch{}};
 let bindings=loadData('keys',defaults.map(row=>row.slice()));
-const prefs={sfx:64,music:68,fps:true,smooth:true,full:false,chaos:true,track:0,mute:false,shake:true,low:false,touch:'auto',numbers:true,blood:true,...loadData('prefs',{})};
+const prefs={sfx:64,music:0,fps:true,smooth:true,full:false,chaos:true,track:0,mute:false,shake:true,low:false,touch:'auto',simple:true,joystick:true,numbers:true,blood:true,fractures:true,...loadData('prefs',{})};
+// Die alte Version speicherte auch ohne Musikauswahl automatisch 68 % auf „Auto“.
+if(!prefs.audioVersion){
+  if(prefs.track===0&&prefs.music===68)prefs.music=0;
+  prefs.audioVersion=1;
+}
 const stats={played:0,wins:0,kos:0,combo:0,arcade:0,clears:0,ults:0,parries:0,heroes:[],...loadData('stats',{})};

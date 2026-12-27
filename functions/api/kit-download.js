@@ -77,7 +77,7 @@ export async function onRequestGet(context) {
   if (session.payment_status !== "paid") return json({ error: "Zahlung nicht abgeschlossen.", status: session.payment_status }, 402);
   const slug = (session.metadata && session.metadata.slug) || "";
   if (typeof slug !== "string" || !productCode.test(slug)) {
-    return json({ error: "Kein gültiges Produkt zugeordnet." }, 422);
+    return json({ error: "Kein gültiges Produkt zugeordnet.", code: "product_unassigned" }, 422);
   }
   // Das Rückkehrziel darf die Freigabe nur einschränken. Für die Datei
   // zählt ausschliesslich das Produkt aus der bestätigten Stripe-Sitzung.
@@ -101,10 +101,10 @@ export async function onRequestGet(context) {
     const size = file.headers.get("Content-Length");
     if (file.status !== 200 || !["application/zip", "application/x-zip-compressed", "application/octet-stream"].includes(type)
         || (size !== null && (!/^\d+$/.test(size) || Number(size) < 22))) {
-      return json({ error: "Die bezahlte Datei ist derzeit nicht verfügbar. Bitte nicht nochmals kaufen und den Support kontaktieren." }, 503);
+      return json({ code: "file_unavailable", error: "Die bezahlte Datei ist derzeit nicht verfügbar. Bitte nicht nochmals kaufen und den Support kontaktieren." }, 503);
     }
   } catch {
-    return json({ error: "Die bezahlte Datei ist derzeit nicht prüfbar. Bitte später erneut prüfen oder den Support kontaktieren." }, 503);
+    return json({ code: "file_unavailable", error: "Die bezahlte Datei ist derzeit nicht prüfbar. Bitte später erneut prüfen oder den Support kontaktieren." }, 503);
   } finally {
     clearTimeout(fileTimeout);
   }

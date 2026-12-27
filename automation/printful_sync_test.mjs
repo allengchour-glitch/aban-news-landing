@@ -2,8 +2,9 @@
 // Der Bestellweg läuft in einem KINDPROZESS gegen ein gefälschtes fetch (kein Netz, kein Shopify, kein Printful, kein Telegram, keine KI): Shopify liefert Bestellungen (auch seitenweise),
 // Printful antwortet je Szenario (echte Mitschnitte der Platzierung aus dropship/pod-auswahl/platzierung_mitschnitte.json, echter Katalogauszug mit Optionen, Druckdateien und
 // Konflikten aus dropship/pod-auswahl/bestellweg_katalog_auszug.json; Fehler 503, 429, 404, Netzfehler, Zahlung gescheitert). Geprüft wird, was an Printful
-// GESENDET wird (Entwurf anlegen, bestätigen, external_id, files[].type, options), welche Tags die Bestellung bekommt, was an Telegram geht und der Exit-Code.
+// GESENDET wird (Entwurf anlegen, bestätigen, external_id, files[].type, options), welche Tags die Bestellung bekommt, lokale Berichtstexte und der Exit-Code.
 // Warum so: vorher prüfte ein Test nur per Regex den Quelltext; fünf von fünf Mutanten an der Platzierung überlebten. Lauf: /opt/node22/bin/node automation/printful_sync_test.mjs
+import { channel } from 'node:diagnostics_channel';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -38,6 +39,10 @@ if (process.argv[2] === '--szenario') {
     const pl = Object.fromEntries(ids.map((i) => [i, 1]));
     return { printfiles: { printfiles: [{ printfile_id: 1, width: 3000, height: 3000, dpi: 150, fill_mode: 'fit' }], variant_printfiles: [{ variant_id: sz.vid, placements: pl }] }, templates: { min_dpi: 75, conflicting_placements: [] } };
   };
+  // tg enthält nur lokale Berichtstexte. Jeder Telegram-HTTP-Aufruf ist ein Testfehler.
+  channel('luxestyle.bestellweg.befund').subscribe((text) => {
+    prot.tg.push(text);
+  });
   globalThis.fetch = async (url, o = {}) => {
     url = String(url);
     if (url.includes('myshopify.com') && url.includes('graphql')) {
@@ -62,7 +67,10 @@ if (process.argv[2] === '--szenario') {
       if (q.includes('metafieldsSet')) { prot.shopOps.push('metafieldsSet'); prot.mf.push(b.variables.mf[0]); return mk(200, { data: { metafieldsSet: { userErrors: sz.mfFehler ? [{ message: 'x' }] : [] } } }); }
       return mk(200, { data: {} });
     }
-    if (url.startsWith('https://api.telegram.org')) { prot.tg.push(JSON.parse(o.body).text); return sz.tgFehler ? mk(500, {}) : mk(200, { ok: true }); }
+    if (url.includes('api.telegram.org')) {
+      process.stderr.write('Unerlaubter Telegram-Aufruf');
+      process.reallyExit(2);
+    }
     if (url.includes('generativelanguage.googleapis.com')) {
       prot.gemini.push({ url, schluesselImKopf: !!(o.headers && o.headers['x-goog-api-key']), schluesselInUrl: /key=/.test(url) });
       if (sz.ki === 'wirft') throw new Error('ETIMEDOUT');
@@ -216,7 +224,7 @@ for (const [name, sz, soll] of [
   ist('Netzfehler, Shop-Art «Handy-Zubehör»: dreimal versucht, Rückfall front, Auftrag als ENTWURF (kein Bestätigen), Tags printful-synced + printful-review, KEIN printful-confirmed, Log «ENTWURF (Review)»',
     [netz.prot.variantGets.length, gesendet(netz), tags(netz).includes('printful-review'), tags(netz).includes('printful-confirmed'), netz.prot.log.some((l) => /ENTWURF \(Review\)/.test(l))], [3, [[false, [['front']], [20688]]], true, false, true]);
   const nw = lauf(alt({ pt: 'Handy-Zubehör', sku: '3615382_20688', seiten: ['Vorne'], variant: [{ wirft: 'ECONNRESET' }], telegram: true }));
-  ist('…die Meldung an Telegram nennt Auftrag, Vorderseite und den Grund «derzeit nicht lesbar (Netzfehler)»', nw.prot.tg.some((t) => /#T1/.test(t) && /Vorderseite nicht gesichert/.test(t) && /derzeit nicht lesbar \(Netzfehler\)/.test(t)), true);
+  ist('…der lokale Bericht nennt Auftrag, Vorderseite und den Grund «derzeit nicht lesbar (Netzfehler)»', nw.prot.tg.some((t) => /#T1/.test(t) && /Vorderseite nicht gesichert/.test(t) && /derzeit nicht lesbar \(Netzfehler\)/.test(t)), true);
   const h404 = lauf(alt({ pt: 'Handy-Zubehör', sku: '3615382_20688', seiten: ['Vorne'], variant: [{ status: 404, body: { error: { message: 'nicht da' } } }] }));
   ist('HTTP 404: endgültig, KEINE Wiederholung (eine Abfrage), Rückfall front, Entwurf', [h404.prot.variantGets.length, gesendet(h404), tags(h404).includes('printful-review')], [1, [[false, [['front']], [20688]]], true]);
   const h502 = lauf(alt({ pt: 'Handy-Zubehör', sku: '3615382_20688', seiten: ['Vorne'], variant: [{ status: 502, roh: '<html>Bad gateway</html>' }, antwort(798)] }));
@@ -431,9 +439,9 @@ for (const [name, sz, soll] of [
   const halb = lauf(sz1([zeile(), zeile({ id: 'gid://shopify/LineItem/9003', title: 'Tasse', sku: 'zzz', variant: { sku: 'zzz' } })], { telegram: true }));
   ist('Zwei Editor-Positionen, eine ohne Variante: KEIN Teilauftrag bei Printful (sonst bestätigt jemand einen halben Auftrag), eine Meldung', [halb.prot.posts.length, tgAnzahl(halb)], [0, 1]);
   const html = lauf(sz1([zeile({ customAttributes: [A('🖼️ Druckdatei (Vorne)', V('v'))], title: '<script>alert(1)</script>' }), zeile({ id: 'gid://shopify/LineItem/9004', title: 'Y<b>', sku: 'zzz', variant: { sku: 'zzz' } })], { telegram: true }));
-  ist('Fremdtext (Produkttitel mit HTML) wird in der Telegram-Meldung maskiert', [/<script>/.test(html.prot.tg[0]), /&lt;b&gt;/.test(html.prot.tg[0])], [false, true]);
+  ist('Fremdtext (Produkttitel mit HTML) wird in der Berichtsmeldung maskiert', [/<script>/.test(html.prot.tg[0]), /&lt;b&gt;/.test(html.prot.tg[0])], [false, true]);
   const tgf = lauf(sz1([zeile({ sku: 'kaputt', variant: { sku: 'k' } })], { telegram: true, tgFehler: true }));
-  ist('Telegram nicht zustellbar (HTTP 500): Fehler gemeldet, Exit 1, die Befund-Tags werden NICHT gesetzt (der nächste Lauf meldet erneut)', [tags(tgf).includes('printful-review-ohne-variante'), tgf.prot.exitCode], [false, 1]);
+  ist('Kein Telegram-Aufruf, Befund wird trotzdem getaggt', [tags(tgf).includes('printful-review-ohne-variante'), tgf.prot.exitCode], [true, 0]);
   const e1 = lauf(sz1([zeile({ customAttributes: [A('🖼️ Druckdatei (front)', V('v'))], product: { productType: 'T', tags: ['wunschdesign'], metafield: null } })], { telegram: true, datei: { px: [100, 100] }, order: { tags: ['printful-review-aufloesung'] } }));
   ist('Befundart schon gemeldet (Tag «printful-review-aufloesung»): keine zweite Meldung zur Auflösung, aber der Entwurf entsteht', [e1.prot.posts.length, e1.prot.tg.filter((t) => /Auflösung|dpi/.test(t)).length], [1, 0]);
 }
@@ -452,7 +460,7 @@ for (const [name, sz, soll] of [
   const storno = lauf(sz1([zeile()], { order: { cancelledAt: '2026-11-05T10:00:00Z' }, telegram: true }));
   ist('Stornierte (noch nicht erstattete) Bestellung: wird NIE an Printful übergeben, keine Tags, keine Meldung, Log nennt den Grund', [storno.prot.posts.length, storno.prot.tags.length, storno.prot.tg.length, storno.prot.log.some((l) => /in Shopify storniert/.test(l))], [0, 0, 0, true]);
   const viel = lauf(sz1([zeile({ customAttributes: [A('🖼️ Druckdatei (hood)', V('a'))], title: 'x'.repeat(2000) })], { telegram: true }));
-  ist('Telegram-Meldung bleibt unter dem Limit von 4096 Zeichen, auch bei sehr langem Fremdtext', [viel.prot.tg.every((t) => t.length < 4096), viel.prot.tg.length > 0], [true, true]);
+  ist('Berichtsmeldung bleibt unter dem Limit von 4096 Zeichen, auch bei sehr langem Fremdtext', [viel.prot.tg.every((t) => t.length < 4096), viel.prot.tg.length > 0], [true, true]);
   const viele = lauf({ vid: 4025, variant: [{ kat: 71 }], shopSeiten: Array.from({ length: 31 }, (_, i) => ({ orders: [nichtPod(i)], weiter: true })) });
   ist('Mehr als 30 Seiten: Abbruch mit Fehlermeldung «Seitenlimit», Exit 1', [viele.prot.shop.length, viele.prot.err.some((x) => /Seitenlimit/.test(x)), viele.prot.exitCode], [30, true, 1]);
   const zwei = lauf({ vid: 4025, variant: [{ kat: 71 }], shopSeiten: [{ orders: [knoten([zeile({ sku: 'k', variant: { sku: 'k' } })], { id: 'gid://shopify/Order/1', name: '#P1' }), pod(2)] }] });
@@ -577,13 +585,13 @@ for (const [name, sz, soll] of [
   const fail = lauf(sz1([zeile()], { ki: 'fail', telegram: true, env: { GITHUB_STEP_SUMMARY: ds } }));
   const text = readFileSync(ds, 'utf8'); try { rmSync(ds); } catch { /* egal */ }
   const log = [...fail.prot.log, ...fail.prot.warn, ...fail.prot.err].join('\n') + '\n' + text;
-  ist('KI-Befund (beschreibt das Kundenbild): im Telegram-Text vollständig, im Log und in der Zusammenfassung nur Nummer und Art', [/FAIL/.test(fail.prot.tg[0]), /leer/.test(fail.prot.tg[0]), /#T1: \[kontrolle-fail\]/.test(text), /leer/.test(log)], [true, true, true, false]);
+  ist('KI-Befund (beschreibt das Kundenbild): im Berichtstext vollständig, im Log und in der Zusammenfassung nur Nummer und Art', [/FAIL/.test(fail.prot.tg[0]), /leer/.test(fail.prot.tg[0]), /#T1: \[kontrolle-fail\]/.test(text), /leer/.test(log)], [true, true, true, false]);
   const p400 = lauf(sz1([zeile()], { post: [{ status: 400, meldung: geheim }], telegram: true }));
-  ist('Fehlertext von Printful (kann Adressdaten enthalten): nur im Telegram-Text, nicht im Log', [p400.prot.tg.some((t) => t.includes(geheim)), [...p400.prot.log, ...p400.prot.warn, ...p400.prot.err].some((t) => t.includes(geheim))], [true, false]);
+  ist('Fehlertext von Printful (kann Adressdaten enthalten): nur im Berichtstext, nicht im Log', [p400.prot.tg.some((t) => t.includes(geheim)), [...p400.prot.log, ...p400.prot.warn, ...p400.prot.err].some((t) => t.includes(geheim))], [true, false]);
   const p503 = lauf(sz1([zeile()], { post: [{ status: 503, meldung: geheim }], lookup: [{ status: 404 }], telegram: true }));
-  ist('Technischer Fehler mit Printful-Text: Log öffentlich ohne den Text, Telegram-Fehlermeldung mit', [[...p503.prot.log, ...p503.prot.warn, ...p503.prot.err].some((t) => t.includes(geheim)), p503.prot.tg.some((t) => t.includes(geheim))], [false, true]);
+  ist('Technischer Fehler mit Printful-Text: Log öffentlich ohne den Text, Fehlermeldung mit', [[...p503.prot.log, ...p503.prot.warn, ...p503.prot.err].some((t) => t.includes(geheim)), p503.prot.tg.some((t) => t.includes(geheim))], [false, true]);
   const dry = lauf(sz1([zeile({ sku: 'kaputt', variant: { sku: 'k' } })], { telegram: true, env: { DRY_RUN: '1' } }));
-  ist('Trockenlauf mit hartem Befund: «[DRY] Telegram würde senden» nennt keinen Befundtext (der Zeitplan ohne Freigabedatei läuft öffentlich), die Art steht in der Warnung', [dry.prot.log.some((l) => /^\[DRY\] Telegram würde senden/.test(l)), [...dry.prot.log, ...dry.prot.warn].some((l) => /SKU ohne Printful-Variante/.test(l)), dry.prot.warn.some((l) => /ohne-variante/.test(l))], [true, false, true]);
+  ist('Trockenlauf mit hartem Befund: «[DRY] Bericht» nennt keinen Befundtext (der Zeitplan ohne Freigabedatei läuft öffentlich), die Art steht in der Warnung', [dry.prot.log.some((l) => /^\[DRY\] Bericht/.test(l)), [...dry.prot.log, ...dry.prot.warn].some((l) => /SKU ohne Printful-Variante/.test(l)), dry.prot.warn.some((l) => /ohne-variante/.test(l))], [true, false, true]);
   const detail = lauf(sz1([zeile()], { ki: 'fail', telegram: true, env: { PRINTFUL_LOG_DETAIL: '1', DRY_RUN: '1' } }));
   ist('PRINTFUL_LOG_DETAIL=1 (eigener Rechner): die Befundtexte stehen auch im Log', detail.prot.log.some((l) => /FAIL/.test(l)), true);
 }
@@ -592,7 +600,7 @@ for (const [name, sz, soll] of [
   const e = lauf(sz1([zeile()], { order: { shippingAddress: { name: 'T', address1: 'x', city: 'Los Angeles', countryCodeV2: 'US', provinceCode: 'CA', zip: '90001', phone: '+1 555 0100' } } }));
   ist('Empfänger: state_code (Bundesland), Telefon und E-Mail gehen an Printful', [e.prot.posts[0].body.recipient.state_code, e.prot.posts[0].body.recipient.phone, e.prot.posts[0].body.recipient.email, e.prot.posts[0].body.recipient.country_code], ['CA', '+1 555 0100', 'a@b.ch', 'US']);
 }
-// Mutant «Telegram-Text ohne Maskieren des Bestellnamens»
+// Mutant «Berichtstext ohne Maskieren des Bestellnamens»
 {
   const e = lauf(sz1([zeile({ sku: 'kaputt', variant: { sku: 'k' } })], { order: { name: '#<b>X' }, telegram: true }));
   ist('Telegram: der Bestellname (Fremdtext) wird maskiert', [/<b>X/.test(e.prot.tg[0]), /&lt;b&gt;X/.test(e.prot.tg[0])], [false, true]);

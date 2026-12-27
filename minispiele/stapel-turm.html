@@ -56,6 +56,9 @@
   .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d97a1e}
   .big{font-size:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.15))}
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
   <div class="top">
@@ -79,9 +82,13 @@
   </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+  if(window.DuoClock)window.DuoClock.turn=()=>current;
+
   var cv=document.getElementById("cv"), ctx=cv.getContext("2d");
   var hint=document.getElementById("hint");
   var ov=document.getElementById("ov"), ovEmoji=document.getElementById("ovEmoji"),
@@ -179,7 +186,7 @@
       if(curX+curW>right){ falling.push({x:right,w:(curX+curW)-right,y:curY,vy:0,vx:2,c:pl,rot:0}); }
       t.push({x:left,w:overlap,c:pl});
     }
-    flash=1;
+    flash=1; window.MiniSound?.cue("drop");
     moving=false;
     afterPlace(pl,false);
   }
@@ -271,6 +278,15 @@
     drawCloud(W*0.2,H*0.1,1);
     drawCloud(W*0.62,H*0.2,0.7);
 
+    // Stadt in zwei Tiefenebenen hinter den Türmen.
+    for(var layer=0;layer<2;layer++){
+      for(var house=0;house<15;house++){
+        var left=house*W/14-layer*8, roof=H*(.64+layer*.12+.15*Math.sin(house*13.7+layer));
+        ctx.fillStyle=layer?"#5378a463":"#92b3ce8c";ctx.fillRect(left,roof,W/14+1,H-roof);
+        ctx.fillStyle="#fff6c999";
+        for(var row=0;row<4;row++)ctx.fillRect(left+4,roof+7+row*9,Math.max(2,W/42),4);
+      }
+    }
     /* Boden mit Verlauf */
     var bg=ctx.createLinearGradient(0,H-26,0,H);
     bg.addColorStop(0,"#9adb8f"); bg.addColorStop(1,"#6cc97e");

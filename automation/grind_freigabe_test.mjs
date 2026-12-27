@@ -112,6 +112,10 @@ await t('Tor: zu wenige Bilder, Bild nicht READY, Hauptbild zu klein', () => {
   rot(p => { p.media.nodes[0].image.width = 699; }, 'Hauptbild');
   rot(p => { p.media.nodes[0].image.height = 400; }, 'Hauptbild');
 });
+await t('Tor: verbotene oder nachweispflichtige Geräte blockieren (recht_sperre.mjs, 27.12.2026)', () => {
+  rot(p => { p.title = 'IPL-Haarentfernungsgerät für Damen'; }, 'Rechtssperre');
+  rot(p => { p.descriptionHtml += '<p>Funktioniert auch als Radarwarner.</p>'; }, 'Rechtssperre');
+});
 await t('Tor: Silber-Feingehaltsangabe im Text blockiert (Edelmetallkontrolle, 17.11.2026)', () => {
   rot(p => { p.descriptionHtml += '<p>Material: 925 Sterling Silber</p>'; }, 'Silber-Feingehalt');
   rot(p => { p.title = 'S925 Armband'; }, 'Silber-Feingehalt');

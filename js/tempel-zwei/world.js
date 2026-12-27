@@ -141,7 +141,9 @@
       var stone = stoneMap(),
         floor = floorMap();
       var materials = {
-        floor: new T.MeshLambertMaterial({ map: floor, color: 0xffffff }),
+        floor: new T.MeshStandardMaterial({
+          map: floor, bumpMap: floor, bumpScale: 0.034, roughness: 0.76,
+        }),
         basalt: new T.MeshLambertMaterial({
           map: stone,
           color: 0x596473,
@@ -152,7 +154,9 @@
           color: 0xc7ad81,
           vertexColors: true,
         }),
-        copper: new T.MeshLambertMaterial({
+        copper: new T.MeshStandardMaterial({
+          roughness: 0.38,
+          metalness: 0.42,
           color: 0xbb8050,
           emissive: 0x382016,
           emissiveIntensity: 0.16,

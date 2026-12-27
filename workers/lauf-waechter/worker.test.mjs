@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import w, { bewerten, pruefen, melden, MAX_ALTER_H } from './worker.js';
+import w, { bewerten, pruefen, MAX_ALTER_H } from './worker.js';
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 const T = Date.parse('2026-12-06T12:41:00Z'), h = (x) => new Date(T - x * 3600e3).toISOString();
 const run = (alt, c = 'success', st = 'completed') => ({ status: st, conclusion: c, created_at: h(alt), html_url: 'https://x/run' });
@@ -21,21 +21,19 @@ ok((await pruefen({}, { fetchFn: gh(200, { workflow_runs: [run(5)] }), jetzt: T 
 ok((await pruefen({}, { fetchFn: gh(403, { message: 'rate' }), jetzt: T })).ok === false, 'HTTP 403 gemeldet');
 ok((await pruefen({}, { fetchFn: async () => { throw new Error('netz'); }, jetzt: T })).ok === false, 'Netzfehler gemeldet');
 ok((await pruefen({ MAX_ALTER_H: '1' }, { fetchFn: gh(200, { workflow_runs: [run(5)] }), jetzt: T })).ok === false, 'Variable MAX_ALTER_H wirkt');
-// melden
-let tg = [];
-const tgf = async (u, o) => { tg.push([String(u), JSON.parse(o.body)]); return new Response('{}'); };
-ok(await melden({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHAT_ID: '7' }, 'hallo', tgf) === true && tg[0][1].chat_id === '7' && /bott\/sendMessage/.test(tg[0][0]), 'Telegram gesendet');
-ok(await melden({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHAT_ID: '7' }, 'x', async () => new Response('{}', { status: 500 })) === false, 'Telegram HTTP 500 -> false');
-ok(await melden({}, 'x', tgf) === false && tg.length === 1, 'ohne Secrets nichts gesendet');
-ok(await melden({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHAT_ID: '7' }, 'x', async () => { throw new Error('n'); }) === false, 'Telegram-Fehler -> false');
-// scheduled: meldet bei Problem, schweigt bei Erfolg
+// Der Zeitplan prüft weiterhin, auch mit alten Telegram-Zugangsdaten ohne Versand.
 const orig = globalThis.fetch; let tgn = 0;
 const mit = (body) => { globalThis.fetch = async (u, o) => { if (String(u).includes('telegram')) { tgn++; return new Response('{}'); } return new Response(JSON.stringify(body), { status: 200 }); }; };
 const env = { TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHAT_ID: '7' }; const ps = [];
-mit({ workflow_runs: [run(40)] }); await w.scheduled({}, env, { waitUntil: (p) => ps.push(p) }); await Promise.all(ps);
-ok(tgn === 1, 'Zeitplan meldet bei altem Lauf');
-tgn = 0; ps.length = 0; mit({ workflow_runs: [{ ...run(1), created_at: new Date().toISOString() }] }); await w.scheduled({}, env, { waitUntil: (p) => ps.push(p) }); await Promise.all(ps);
-ok(tgn === 0, 'Zeitplan schweigt bei grünem Lauf');
+mit({ workflow_runs: [{ ...run(40), created_at: new Date(Date.now() - 40 * 3600e3).toISOString() }] });
+await w.scheduled({}, env, { waitUntil: (p) => ps.push(p) });
+const [alt] = await Promise.all(ps);
+ok(!alt.ok && alt.gemeldet === false && tgn === 0, 'alter Lauf erkannt, keine Telegram-Meldung');
+ps.length = 0;
+mit({ workflow_runs: [{ ...run(1), created_at: new Date().toISOString() }] });
+await w.scheduled({}, env, { waitUntil: (p) => ps.push(p) });
+const [frisch] = await Promise.all(ps);
+ok(frisch.ok && tgn === 0, 'grüner Lauf erkannt, keine Telegram-Meldung');
 globalThis.fetch = orig;
 ok((await w.fetch(new Request('https://x/'), { MANUAL_ENABLED: '0' })).status === 403, 'Abruf von aussen aus');
 ok((await w.fetch(new Request('https://x/?key=falsch'), { MANUAL_ENABLED: '1', TRIGGER_KEY: 'k' })).status === 403, 'falscher Schlüssel');

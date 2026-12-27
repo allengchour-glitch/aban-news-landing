@@ -1,17 +1,31 @@
 // Ein Gastgeber ordnet alle Eingaben. Jeder Browser zeichnet den Kampf selbst.
-// Die Profile, Statistiken und Grafikeinstellungen bleiben auf dem eigenen Gerät.
+// Als Profilwerte teilen wir im Raum nur Spitzname, Held, Level und Siege.
 const Room=(()=>{
   let renaming='',nextLobby=null,link=null,code='',id=-1,phase='',players=[],rules,watch,epoch=0;
   let message='',choosing=false,chosenPage=0,me=0;
-  const seen=new Map();
+  const seen=new Map(),late=new Set();
+  let signalOnline=true,lastBeat=0;
+  function connectionHint(){
+    if(late.size){
+      const names=players.filter(p=>late.has(p.id)).map(p=>p.name);
+      return 'Warte auf '+(names.join(', ')||'den Gastgeber')+' … Der Platz bleibt kurz reserviert.'
+    }
+    return signalOnline?'':'Raumcode wird neu verbunden. Bereits verbundene Spieler können weiterspielen.'
+  }
+  function updateConnection(){
+    if(phase==='lobby')refresh();
+    if(phase==='match'&&host()&&paused)showPause()
+  }
   const host=()=>id===0;
   const mine=()=>players.find(p=>p.id===id);
   const validHero=h=>Number.isInteger(h)&&h>=0&&h<roster.length;
   const validId=k=>Number.isInteger(k)&&k>=0&&k<4;
   const send=(m,to=0)=>link?.send(to,m);
   const level=()=>Progress.rank(Profiles.get(playerNames[0])?.stats).level;
+  const wins=()=>Profiles.get(playerNames[0])?.stats.wins||0;
+  const safeWins=n=>Number.isSafeInteger(n)&&n>=0?n:null;
   const safeLevel=n=>Number.isInteger(n)&&n>0&&n<=999999?n:1;
-  const player=k=>({id:k,hero:seat(0).hero,name:playerNames[0],ready:k===0,level:level(),wins:0});
+  const player=k=>({id:k,rift:true,hero:seat(0).hero,name:playerNames[0],ready:k===0,level:level(),total:wins(),wins:0});
   const validPerson=p=>p&&validId(p.id)&&validHero(p.hero)&&typeof p.name==='string'&&p.name.length<=14&&!!Profiles.clean(p.name);
   const validRoster=ps=>Array.isArray(ps)&&ps.length<=4&&ps.every(validPerson)&&
     ps[0]?.id===0&&ps.some(p=>p.id===id)&&new Set(ps.map(p=>p.id)).size===ps.length;
@@ -27,9 +41,10 @@ const Room=(()=>{
     refresh()
   }
   function refresh(){
-    if(phase!=='lobby'||choosing||currentModal==='result')return;
+    if(phase!=='lobby'||choosing||game?.phase==='done')return;
     const p=mine();if(!p)return;
-    const ready=players.length>=2&&players.every(x=>x.ready);
+    const four=players.length===4&&players.every(p=>p.rift);
+    const ready=!late.size&&players.length>=2&&players.every(x=>x.ready);
     const label=host()?(players.length<2?'Auf Mitspieler warten':ready?'Kampf starten':'Noch nicht alle bereit'):p.ready?'Bereit ✓ · Ändern':'Bereit';
     const list=Array.from({length:4},(_,i)=>{
       const u=players[i];
@@ -37,18 +52,23 @@ const Room=(()=>{
       const you=u.id===id;
       return '<div class="member'+(you?' mine':'')+'" style="--who:'+slotColors[i]+'"><img alt="" src="'+img(u.hero)+'">'+
         '<div><b>'+escapeHTML(u.name)+(you?' · Du':'')+'</b><small>P'+(i+1)+' · Lv. '+u.level+' · '+roster[u.hero].name+'</small>'+
-        (players.some(x=>x.wins)?'<span class="roomWins">'+icon('trophy')+u.wins+(u.wins===1?' Sieg':' Siege')+'</span>':'')+'</div>'+
+        '<div class="memberScore">'+(players.some(x=>x.wins)?'<span class="roomWins">'+icon('trophy')+u.wins+(u.wins===1?' Sieg':' Siege')+'</span>':'')+
+        (u.total===null?'':'<span class="roomTotal">'+u.total+(players.some(x=>x.wins)?' gesamt':u.total===1?' Sieg gesamt':' Siege gesamt')+'</span>')+'</div></div>'+
         (you?btn('roomHero','Held ändern',0,'mini'):host()?btn('roomKick','Entfernen',u.id,'mini'):'')+
         '<span class="'+(u.ready?'yes':'')+'">'+(i===0?'Host':u.ready?'Bereit':'Wählt')+'</span></div>'
     }).join('');
+    const total=wins();
     panel('room','Alle gegen alle',
       '<div class="roomHeading"><div><small>Raumcode</small><b id="roomPin">'+code+'</b></div>'+
-      btn('roomQR','QR-Code',0,'mini')+btn('roomCopy','Link kopieren',0,'mini')+'</div>'+
-      '<p class="roomMessage" role="status">'+escapeHTML(message)+'</p>'+
+      btn('roomQR','QR-Code',0,'mini')+'</div>'+InviteQR.sharing(code)+
+      '<p class="roomMessage" role="status">'+escapeHTML(connectionHint()||message)+'</p>'+
       '<div class="roomCount">'+icon('user')+players.length+' / 4 · '+stages[rules.stage]+' · '+rules.hp+' HP · '+(rules.time?rules.time+' s':'∞')+'</div>'+
       '<div class="members">'+list+'</div>'+
+      (four?'<p class="roomSession">Schnapp dir den goldenen Kern für Ultimate und Nova. Im Finalduell bekommen beide volle Energie.</p>':'')+
+      (players.some(p=>p.wins)?'<p class="roomSession">Pokale zählen Siege in diesem Raum.</p>':'')+
       '<button class="primary" data-act="'+(host()?'roomStart':'roomReady')+'" '+(host()&&!ready?'disabled':'')+'>'+label+'</button>'+
-      '<div class="roomTools">'+btn('roomName','Name ändern')+btn('roomLevel','Level '+level())+btn('roomExit',host()?'Raum schließen':'Raum verlassen')+'</div>',false,true);
+      '<div class="roomTools">'+btn('roomName','Name ändern')+btn('roomLevel','Level '+level())+btn('roomExit',host()?'Raum schließen':'Raum verlassen')+'</div>'+
+      btn('roomBalance',icon('trophy')+'Meine Bilanz · '+total+(total===1?' Sieg gesamt':' Siege gesamt')),false,true);
     modal.classList.add('partyDialog')
   }
   function editName(){
@@ -74,8 +94,8 @@ const Room=(()=>{
     choosing=true;
     panel('roomQR','Raum teilen',
       '<div class="roomTicket"><canvas id="inviteQR" aria-label="Einladung zur Gruppe"></canvas>'+
-      '<div><small>Raumcode</small><b>'+code+'</b><p>Scanne den Code mit der Handykamera. Gib im Spiel deinen Namen ein und tippe auf Beitreten.</p>'+
-      btn('roomCopy','Link kopieren')+'<p class="roomMessage" role="status"></p></div></div>'+foot('Zurück zum Raum'));
+      '<div><small>Raumcode</small><b>'+code+'</b><p>Scanne den QR-Code. Wähle dein Profil oder erstelle eins und tritt dem Raum bei.</p>'+
+      InviteQR.sharing(code)+'</div></div>'+foot('Zurück zum Raum'));
     modal.classList.add('partyDialog');
     if(!InviteQR.draw($('#inviteQR'),code))$('#inviteQR').hidden=true
   }
@@ -92,14 +112,17 @@ const Room=(()=>{
   }
   function shutdown(reason=''){
     const old=link,invite=!host()?code:'';
-    link=null;clearInterval(watch);seen.clear();old?.close();
+    link=null;clearInterval(watch);seen.clear();late.clear();signalOnline=true;old?.close();
     phase='';id=-1;players=[];choosing=false;renaming='';
     if(game?.options.online)leaveFight();
     if(!game){modal.close();currentModal=''}
-    if(reason)Party.open(invite,reason)
+    if(reason){
+      if(InviteQR.url(invite))Party.invitation(invite,Profiles.idOf(playerNames[0]),reason);
+      else Party.open('',reason)
+    }
   }
   function onLeave(k){
-    seen.delete(k);
+    seen.delete(k);late.delete(k);
     if(!host())return;
     const p=players.find(p=>p.id===k);
     if(!p)return;
@@ -113,14 +136,26 @@ const Room=(()=>{
     announce()
   }
   function heartbeat(){
+    if(!link||id<0)return;
     const now=performance.now();
+    // Nach einem eingefrorenen Browser zuerst Pakete und Pings nachholen.
+    if(now-lastBeat>3500)for(const k of seen.keys())seen.set(k,now);
+    lastBeat=now;
+    send({t:'ping'});
+    if(document.hidden)return;
     for(const [k,t] of seen){
-      if(now-t>12500){
+      // Nur bestätigte Plätze über einen kurzen App-Wechsel hinweg reservieren.
+      const joined=players.some(p=>p.id===k);
+      if(now-t>(joined?60000:12500)){
         if(!host())return shutdown('Verbindung verloren. Du kannst mit dem Code erneut beitreten.');
         link.kick(k)
+      }else if(joined&&now-t>3000&&!late.has(k)){
+        late.add(k);
+        // Den geordneten Eingabepuffer der Gäste nicht überlaufen lassen.
+        if(phase==='match'&&!paused)pause();
+        else updateConnection()
       }
     }
-    send({t:'ping'})
   }
   function open(invite){
     if(link||game||!playerNames[0])return;
@@ -137,30 +172,33 @@ const Room=(()=>{
           refresh()
         }else{
           seen.set(0,performance.now());
-          send({t:'hello',level:level(),name:playerNames[0],hero:seat(0).hero});
+          send({t:'hello',analog:true,rift:true,level:level(),total:wins(),name:playerNames[0],hero:seat(0).hero});
           waiting('Platz wird reserviert …')
         }
-        watch=setInterval(heartbeat,1000)
+        lastBeat=performance.now();watch=setInterval(heartbeat,1000)
       },
       join(k){
         if(phase!=='lobby'){link.kick(k);return}
         seen.set(k,performance.now())
       },
+      retry(){waiting('Gastgeber noch nicht erreichbar. Neuer Versuch …')},
+      signal(online){signalOnline=online;if(phase==='lobby')refresh()},
       leave:onLeave,message:receive,error:reason=>shutdown(reason||'Der Raum konnte nicht verbunden werden.')
     })
   }
   function receive(k,m){
     if(!link||!m||typeof m!=='object'||!seen.has(k))return;
     seen.set(k,performance.now());
+    if(late.delete(k))updateConnection();
     if(m.t==='ping')return;
     if(host()){
       const p=players.find(u=>u.id===k);
       if(phase==='lobby'){
         if(m.t==='hello'&&!p&&players.length<4&&validPerson({id:k,hero:m.hero,name:m.name})){
-          players.push({id:k,hero:m.hero,name:Profiles.clean(m.name),ready:false,level:safeLevel(m.level),wins:0});
+          players.push({id:k,rift:m.rift===true,analog:m.analog===true,hero:m.hero,name:Profiles.clean(m.name),ready:false,level:safeLevel(m.level),total:safeWins(m.total),wins:0});
           message='';announce()
-        }else if(p&&m.t==='level'&&safeLevel(m.level)!==p.level){
-          p.level=safeLevel(m.level);announce()
+        }else if(p&&m.t==='level'&&(safeLevel(m.level)!==p.level||safeWins(m.total)!==p.total)){
+          p.level=safeLevel(m.level);p.total=safeWins(m.total);announce()
         }else if(p&&m.t==='rename'&&typeof m.name==='string'&&m.name.length<=14&&Profiles.clean(m.name)){
           p.name=Profiles.clean(m.name);p.ready=false;announce()
         }else if(p&&m.t==='pick'&&validHero(m.hero)){
@@ -172,7 +210,7 @@ const Room=(()=>{
         if(m.t==='keys'&&!paused&&validMask(m.keys)){
           const i=players.indexOf(p);
           // Ein sehr kurzer Tap darf nicht zwischen zwei Bildern verschwinden.
-          edges[i]|=m.keys&~held[i];held[i]=m.keys;lastInput[i]=performance.now()
+          edges[i]|=m.keys&~held[i]&buttonMask;held[i]=m.keys;lastInput[i]=performance.now()
         }else if(m.t==='pause')pause();
         else if(m.t==='desync')abortMatch()
       }
@@ -184,7 +222,7 @@ const Room=(()=>{
       if(phase==='match'){nextLobby=m;return}
       if(renaming&&m.players.find(p=>p.id===id).name!==renaming)return;
       renaming='';
-      players=m.players.map(p=>({id:p.id,name:Profiles.clean(p.name),hero:p.hero,ready:!!p.ready,level:safeLevel(p.level),
+      players=m.players.map(p=>({id:p.id,rift:p.rift===true,name:Profiles.clean(p.name),hero:p.hero,ready:!!p.ready,level:safeLevel(p.level),total:safeWins(p.total),
         wins:Number.isSafeInteger(p.wins)&&p.wins>0?p.wins:0}));
       if(mine().name!==playerNames[0])return shutdown('Spielername stimmt nicht überein. Bitte erneut beitreten.');
       rules=m.rules;phase='lobby';
@@ -192,7 +230,7 @@ const Room=(()=>{
       refresh()
     }else if(m.t==='start'&&phase==='lobby'&&mine()?.ready&&players.length>1&&
       Number.isSafeInteger(m.epoch)&&m.epoch>epoch&&Number.isInteger(m.seed)){
-      epoch=m.epoch;begin(m.seed)
+      epoch=m.epoch;begin(m.seed,m.analog===true,m.rift===true)
     }else if(phase==='match'&&m.epoch===epoch){
       if(m.t==='frame')receiveFrame(m);
       if(m.t==='paused')setPaused(true);
@@ -212,19 +250,25 @@ const Room=(()=>{
     endMatch();announce()
   }
   function start(){
-    if(!host()||phase!=='lobby'||players.length<2||!players.every(p=>p.ready))return;
+    if(!host()||phase!=='lobby'||late.size||players.length<2||!players.every(p=>p.ready))return;
     const seed=crypto.getRandomValues(new Uint32Array(1))[0];
     epoch++;message='';
-    send({t:'start',epoch,seed});
-    begin(seed)
+    // Ältere Spielseiten verstehen nur die elf Tasten. Bei gemischten
+    // Versionen bleiben die Richtungen für die ganze Runde digital.
+    const analog=players.every(p=>p.id===0||p.analog);
+    // Ein noch geöffneter älterer Tab spielt mit den bisherigen Regeln.
+    const rift=players.length===4&&players.every(p=>p.rift);
+    send({t:'start',epoch,seed,analog,rift});
+    begin(seed,analog,rift)
   }
-  function begin(seed){
+  function begin(seed,analog,rift){
+    usePace=analog;
     phase='match';choosing=false;nextLobby=null;
     me=players.findIndex(p=>p.id===id);
     resetInputs();frameNo=0;buffer=[];received=0;
     Replay.reset();FramePacer.reset();
-    enterBattle({...rules,tab:0,mode:players.length-2,arc:0,seed,online:true,localSeat:me,
-      low:prefs.low,numbers:prefs.numbers,blood:prefs.blood,
+    enterBattle({...rules,tab:0,mode:players.length-2,arc:0,seed,rift,online:true,localSeat:me,
+      low:prefs.low,numbers:prefs.numbers,blood:prefs.blood,fractures:prefs.fractures,
       slots:players.map((p,i)=>({
         profile:p.name,hero:p.hero,device:i,level:1,tag:'P'+(i+1),tint:slotColors[i],
         display:'P'+(i+1)+' · '+p.name,keys:getKeys(seat(0).device)
@@ -233,10 +277,19 @@ const Room=(()=>{
     battle.style.setProperty('--who',slotColors[me])
   }
   // Pro Schritt eine Bitmaske je Platz. Wiederholte Tasten brauchen kein zweites Ereignis.
-  const validMask=x=>Number.isInteger(x)&&x>=0&&x<(1<<actions.length);
+  // Drei weitere Bits kodieren die Laufgeschwindigkeit in Achteln.
+  // Null entspricht dem normalen Tempo der digitalen Richtungstasten.
+  let usePace=false;
+  const buttonMask=(1<<actions.length)-1;
+  const validMask=x=>Number.isInteger(x)&&x>=0&&x<(1<<(actions.length+(usePace?3:0)));
   const masks=new Map();
   function decode(mask){
-    if(!masks.has(mask))masks.set(mask,Object.fromEntries(actions.map((a,i)=>[a,!!(mask&(1<<i))])));
+    if(!masks.has(mask)){
+      const input=Object.fromEntries(actions.map((a,i)=>[a,!!(mask&(1<<i))]));
+      const pace=mask>>actions.length;
+      if(pace)input.pace=pace;
+      masks.set(mask,input)
+    }
     return masks.get(mask)
   }
   let frameNo=0,received=0,buffer=[],previous=-1,sent=0;
@@ -250,6 +303,7 @@ const Room=(()=>{
     let mask=0;
     for(let i=0;i<actions.length;i++)if(keys[actions[i]])mask|=1<<i;
     if(game.phase==='play'){pending.clear();taps.clear()}
+    if(usePace&&keys.pace)mask|=keys.pace<<actions.length;
     return mask
   }
   function step(row){
@@ -320,8 +374,8 @@ const Room=(()=>{
     if(game.phase==='done'){
       if(players[game.winner])players[game.winner].wins++;
       clearKeys();result();phase='lobby';
-      mine().level=level();
-      if(!host())send({t:'level',level:level()});
+      mine().level=level();mine().total=wins();
+      if(!host())send({t:'level',level:level(),total:wins()});
       players.forEach(p=>p.ready=p.id===0);
       if(host())announce();
       else if(nextLobby){receive(0,nextLobby);nextLobby=null}
@@ -332,10 +386,14 @@ const Room=(()=>{
     paused=value;resetInputs();
     if(value){
       AudioFX.scene('pause');
-      panel('roomPause','Online-Pause',
-        (host()?btn('roomResume','Weiterkämpfen',0,'primary'):'<p>Der Gastgeber kann den Kampf fortsetzen.</p>')+
-        btn('roomExit',host()?'Raum schließen':'Raum verlassen'),false,true)
+      showPause()
     }else{modal.close();currentModal='';AudioFX.scene('fight')}
+  }
+  function showPause(){
+    if(phase!=='match'||!paused)return;
+    panel('roomPause','Online-Pause',
+      (host()&&late.size?'<p role="status">'+escapeHTML(connectionHint())+'</p>':host()?btn('roomResume','Weiterkämpfen',0,'primary'):'<p>Der Gastgeber kann den Kampf fortsetzen.</p>')+
+      assistOptions()+btn('roomExit',host()?'Raum schließen':'Raum verlassen'),false,true)
   }
   function pause(){
     if(paused||phase!=='match')return;
@@ -345,27 +403,23 @@ const Room=(()=>{
   function action(a,n){
     if(!link)return;
     if(a==='roomExit'){shutdown();return}
-    if(a==='roomResume'&&host()&&paused){send({t:'resume',epoch});setPaused(false);return}
+    if(a==='roomResume'&&host()&&paused&&!late.size){send({t:'resume',epoch});setPaused(false);return}
     if(phase!=='lobby')return;
     const p=mine();
     switch(a){
-      case 'roomCopy':{
-        const url=new URL(location.href);
-        url.hash='raum='+code;
-        const msg=modal.querySelector('.roomMessage');
-        const fallback=()=>{msg.textContent='Teile den Code '+code+' mit deinen Freunden.'};
-        if(!navigator.clipboard)fallback();
-        else navigator.clipboard.writeText(url.href).then(()=>{msg.textContent='Einladungslink kopiert.'},fallback);
-        break
-      }
+      case 'roomCopy':InviteQR.copy(code);break;
       case 'roomQR':qr();break;
+      case 'roomBalance':
+        choosing=true;
+        if(!host()&&p.ready)send({t:'ready',ready:false});
+        Career.show(Profiles.get(playerNames[0]),'close');break;
       case 'roomLevel':
         choosing=true;
         if(!host()&&p.ready)send({t:'ready',ready:false});
         Progress.show(Profiles.get(playerNames[0]),'close');break;
       case 'roomName':editName();break;
       case 'roomNameSave':saveName();break;
-      case 'roomReturn':leaveFight();if(!host())send({t:'level',level:level()});refresh();break;
+      case 'roomReturn':leaveFight();if(!host())send({t:'level',level:level(),total:wins()});refresh();break;
       case 'roomStart':start();break;
       case 'roomReady':if(!host())send({t:'ready',ready:!p.ready});break;
       case 'roomKick':if(host()&&n)link.kick(n);break;
@@ -383,17 +437,34 @@ const Room=(()=>{
   }
   function closePanel(){
     if(choosing){choosing=false;refresh();return}
+    // Den offenen Raum nur über die Schaltfläche verlassen.
+    if(phase==='lobby'&&currentModal==='room')return;
     if(phase==='connecting'||phase==='lobby')shutdown();
     else if(host()&&paused)action('roomResume')
   }
   function invite(){
     const m=/^#raum=([a-z]{6})$/i.exec(location.hash);
-    if((!m&&location.hash!=='#online')||link||game)return;
-    history.replaceState(null,'',location.pathname+location.search);
-    Party.open(m?m[1].toUpperCase():'')
+    if(link||game)return;
+    const raum=/[?&]gastgeber=([A-HJ-NP-Z]{6})(?:&|$)/.test(location.search);
+    if(raum){
+      history.replaceState(history.state,'',location.pathname);
+      if(playerNames[0]&&navigator.onLine!==false){open('');return}
+      Party.open('','Gib deinen Namen ein und erstelle den Raum. Deine Einladung ist schon unterwegs.');return
+    }
+    if(m&&/[?&]sofort=1/.test(location.search)&&playerNames[0]){
+      history.replaceState(history.state,'',location.pathname);
+      open(m[1].toUpperCase());return
+    }
+    if(m){Party.invitation(m[1].toUpperCase());return}
+    if(location.hash!=='#online'&&!/^#raum=/i.test(location.hash))return;
+    const invalid=location.hash!=='#online';
+    history.replaceState(history.state,'',location.pathname+location.search);
+    Party.open('',invalid?'Ungültiger Link. Bitte gib den Raumcode mit sechs Buchstaben ein.':'')
   }
   addEventListener('hashchange',invite);
-  addEventListener('pagehide',()=>{if(link)shutdown()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat()});
+  addEventListener('pageshow',e=>{if(e.persisted)heartbeat()});
+  addEventListener('pagehide',e=>{if(link&&!e.persisted)shutdown()});
   queueMicrotask(invite);
-  return {open,frame,pause,action,closePanel,get active(){return !!link}}
+  return {open,frame,pause,showPause,action,closePanel,get active(){return !!link}}
 })();

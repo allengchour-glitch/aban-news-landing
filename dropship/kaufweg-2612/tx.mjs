@@ -1,0 +1,10 @@
+import {g} from './g.mjs';import fs from 'node:fs';const LIVE=process.env.LIVE==='1';
+const H=['rizinusol-wickel-wiederverwendbar-bauch-nacken','herren-uhr-mit-automatikwerk-614000','fitness-tracker-activeband-herzfrequenz-schrit-635800','herren-quarzuhr-mit-chronograph-und-kalender-712256','herren-quarz-armbanduhr-quadratisch-996672','multifunktionale-sport-chronograph-uhr-693120','edle-quarzuhr-aus-edelstahl-eca88d','herrenuhr-executive-business-quarz','mahagoni-automatik-taschenuhr-633300','quarz-edelstahl-uhr-mit-kalenderfunktion-721024','sonnenaufgangs-wecker-mit-bluetooth-so-611800','smartwatch-fur-damen-mit-bluetooth-telefonie-645200','led-wasserwellen-projektionsleuchte-677504','faltbare-katzenhangematte-mit-saugnapfen-639500'];
+const txt=s=>s.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/[^\p{L}\p{N}]+/gu,' ').toLowerCase().trim();
+const S=[];for(const h of H){const p=(await g(`{productByHandle(handle:"${h}"){id descriptionHtml tags}}`)).productByHandle;let d=p.descriptionHtml;const m=d.match(/<h3>Details auf einen Blick<\/h3>\s*<ul>([\s\S]*?)<\/ul>/);
+ let aktion='kein Block';if(m){const rest=txt(d.replace(m[0],' '));const li=[...m[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x=>txt(x[1]));const neu=li.filter(x=>{const w=x.split(' ').filter(y=>y.length>3);return w.filter(y=>!rest.includes(y)).length>0});
+  if(!neu.length){d=d.replace(m[0],'');aktion='Doppel entfernt'}else aktion='bleibt, neu: '+neu.join(' / ').slice(0,150)}
+ d=d.replace(/<h3><h3>([\s\S]*?)<\/h3><\/h3>/g,'<h3>$1</h3>');
+ console.log(h.slice(0,45),p.descriptionHtml.length,'→',d.length,aktion);if(d!==p.descriptionHtml)S.push({id:p.id,h,alt:p.descriptionHtml,neu:d})}
+fs.writeFileSync('texte_sicherung.json',JSON.stringify(S));
+if(LIVE)for(const x of S){const u=(await g(`mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{descriptionHtml} userErrors{message}}}`,{p:{id:x.id,descriptionHtml:x.neu}})).productUpdate;console.log('LIVE',x.h.slice(0,40),u.userErrors.length?JSON.stringify(u.userErrors):txt(u.product.descriptionHtml)===txt(x.neu))}

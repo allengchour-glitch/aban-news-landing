@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const out=process.env.LP_OUT||'/tmp/lp-figur-portrait';
 (async()=>{fs.mkdirSync(out,{recursive:true});const report={errors:[]};
- const b=await chromium.launch({executablePath:'/tmp/aban-browsers/chromium-1255/chrome-linux64/chrome',args:['--no-sandbox','--enable-unsafe-swiftshader']});
+ const b=await chromium.launch({executablePath:process.env.LP_CHROME||(fs.existsSync('/tmp/aban-browsers/chromium-1255/chrome-linux64/chrome')?'/tmp/aban-browsers/chromium-1255/chrome-linux64/chrome':undefined),args:['--no-sandbox','--enable-unsafe-swiftshader']});
  try{const p=await b.newPage({viewport:{width:1280,height:900}});p.on('pageerror',e=>report.errors.push(e.message));p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
   await p.addInitScript(()=>{localStorage.clear();localStorage.setItem('lp_tut_seen','1');localStorage.setItem('lp_opt',JSON.stringify({music:false,sfx:false,motion:false,graphics:'light'}));});
   await p.route('**/lebenspfad.html',async route=>{const r=await route.fetch();let h=process.env.LP_HTML?fs.readFileSync(process.env.LP_HTML,'utf8'):await r.text();const i=h.lastIndexOf('})();');

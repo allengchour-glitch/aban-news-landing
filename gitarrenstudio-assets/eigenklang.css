@@ -1,0 +1,26 @@
+#mehr .mehrListe #eigenStart{color:var(--tap);font-size:14px}
+#eigenDialog h2{font-size:clamp(18px,4.8vw,23px);line-height:1.2}
+#eigenDialog .dismiss{flex:none}
+#eigenDialog p{font-size:14px;color:#c1d0c9;line-height:1.52;margin:12px 0}
+#eigenDialog button{white-space:normal;min-height:44px;line-height:1.25}
+#eigenDialog .ekWahl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 12px}
+#eigenDialog .ekWahl button{flex-direction:column;font-size:16px;padding:10px 3px;gap:5px;color:var(--text);background:var(--soft);border:1px solid var(--line)}
+#eigenDialog .ekWahl small{font-size:11px;font-weight:600}
+#eigenDialog .ekWahl [aria-pressed=true]{color:var(--ink);background:var(--tap)}
+#eigenDialog .ekFeld{padding:14px 16px;border-radius:16px;background:#101715;border:1px solid var(--line)}
+#eigenDialog #ekAktiv{font-size:15px}
+#eigenDialog #ekHoeren,#eigenDialog #ekProbe{background:#283731;color:var(--tap);padding:8px 12px}
+#eigenDialog #ekDauer,#eigenDialog #ekWelle{display:block;width:100%;accent-color:var(--tap)}
+#eigenDialog #ekWelle{background:#09100d;border-radius:10px}
+#eigenDialog #ekStand{color:var(--tap)}
+#eigenDialog .ekLeiste{display:flex;gap:7px;flex-wrap:wrap}
+#eigenDialog .ekLeiste button{flex:1 1 auto;padding:10px 12px}
+#eigenDialog #ekSpeichern,#eigenDialog #ekAufnahme{background:var(--green);color:var(--ink)}
+#eigenDialog .ekLeiste:has(#ekProbe:not([hidden])) #ekAufnahme{background:var(--soft);color:var(--text)}
+#eigenDialog #ekLoeschen{color:var(--gold);padding:0;margin-top:8px}
+#eigenDialog .ekInfo{font-size:13px;color:var(--grey);margin-bottom:0}
+@media(max-width:480px){
+ #eigenDialog .ekWahl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #eigenDialog .ekWahl button{padding:7px}
+ #eigenDialog .ekFeld{padding:12px}
+}

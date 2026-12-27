@@ -26,7 +26,15 @@ class S(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0)); body = parse_qs(self.rfile.read(n).decode())
         aufrufe.append(("POST", self.path, body))
         if self.path == "/v1/prices": return self.antwort({"id": "price_neu"})
-        if self.path == "/v1/payment_links": return self.antwort({"id": "plink_neu", "url": "https://buy.stripe.com/neu-12"})
+        if self.path == "/v1/payment_links":
+            return self.antwort({
+                "object": "payment_link", "id": "plink_neu", "url": "https://buy.stripe.com/neu12",
+                "active": True, "livemode": True, "metadata": {"slug": "budget-plan"},
+                "after_completion": {"type": "redirect", "redirect": {"url": body["after_completion[redirect][url]"][0]}},
+                "line_items": {"has_more": False, "data": [{"quantity": 1, "price": {
+                    "id": "price_neu", "active": True, "product": "prod_b", "type": "one_time",
+                    "currency": "chf", "unit_amount": 1200}}]} if body.get("expand[]") == ["line_items"] else None,
+            })
         self.antwort({"id": self.path.rsplit("/", 1)[-1], "active": False})
 
 srv = HTTPServer(("127.0.0.1", 0), S); threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -43,8 +51,9 @@ r = subprocess.run([sys.executable, str(ROOT / "automation/stripe_sync.py"), "--
 print(r.stdout[-600:], r.stderr[-400:])
 st = json.loads((d / "state.json").read_text()); out = {p["slug"]: p for p in json.loads((d / "out.json").read_text())}
 pruef = [
-    (st["budget-plan"]["link"] == "https://buy.stripe.com/neu-12" and st["budget-plan"]["cents"] == 1200, "neuer Link + Preis im Status"),
-    (out["budget-plan"]["price"] == "CHF 12" and out["budget-plan"]["buy"].endswith("neu-12"), "Shop zeigt CHF 12 MIT dem neuen Link (kein Preis-Widerspruch)"),
+    (r.returncode == 0, "Anbieterantwort vollständig geprüft"),
+    (st["budget-plan"]["link"] == "https://buy.stripe.com/neu12" and st["budget-plan"]["cents"] == 1200, "neuer Link + Preis im Status"),
+    (out["budget-plan"]["price"] == "CHF 12" and out["budget-plan"]["buy"].endswith("neu12"), "Shop zeigt CHF 12 MIT dem neuen Link (kein Preis-Widerspruch)"),
     (("POST", "/v1/payment_links/plink_alt", {"active": ["false"]}) in aufrufe, "alter Link (per URL gefunden) abgeschaltet"),
     (("POST", "/v1/prices/price_alt", {"active": ["false"]}) in aufrufe, "alter Preis archiviert"),
     (not any(a[1] == "/v1/payment_links/plink_andere" for a in aufrufe), "Gegenprobe: fremder Link nicht angefasst"),

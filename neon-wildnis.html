@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Neon Wildnis — Sammeln & Bauen im Browser | aban Arcade</title>
 <meta name="description" content="Neon Wildnis: riesige Survival-Welt im Browser. Fälle Bäume, sammle Holz, Stein & Kristalle, baue deine Basis und überlebe die Nacht. Gratis, kein Download.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex"> <!-- Archiv seit 22.12.2026: spiele-dev/WILDNIS-PARK-ARCHIV.md -->
 <link rel="canonical" href="https://abannews.com/neon-wildnis.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Neon Wildnis — Sammeln & Bauen">
@@ -195,6 +195,9 @@ canvas{display:block;touch-action:none}
 }
 </style>
 <link rel="stylesheet" href="/css/wildnis.css?v=510431116396">
+<script src="/js/arcade.js?v=2412"></script>
+<link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 <div id="hud" class="hide">
@@ -245,12 +248,12 @@ canvas{display:block;touch-action:none}
 </div>
 <div id="nightVig"></div>
 <div id="floatLayer"></div>
-<div id="ov">
+<div id="ov" class="edition" data-game="neon-wildnis" style="--scene:url('/assets/arcade/neon-wildnis.svg')">
   <div class="sub">aban Arcade · Survival</div>
-  <h1>NEON WILDNIS</h1>
-  <p>Eine riesige leuchtende Wildnis gehört dir. <b>Fälle Bäume</b>, sammle Holz, Stein und Kristalle, <b>baue deine Basis</b> — und überlebe, wenn nachts die Kreaturen kommen.</p>
+  <h1>Neon Wildnis</h1>
+  <p>Die Sonne sinkt. Sammle Holz für dein Lager, suche nach Kristallen und verteidige deine Basis bis zum Morgen.</p>
   <div id="recBar" class="hide" style="margin:6px auto 10px;max-width:420px;padding:8px 12px;border:1px solid rgba(255,209,102,.4);border-radius:14px;background:rgba(40,32,10,.45);color:#ffd166;font-weight:800;font-size:14px"></div>
-  <div style="margin:4px auto 8px;max-width:460px;padding:7px 12px;border:1px solid rgba(125,227,255,.45);border-radius:14px;background:rgba(10,40,60,.5);color:#7de3ff;font-weight:800;font-size:13.5px">✨ NEU in der Welt: 🤝 Tempel der Zwei (Koop-Rätsel!) · 🏰 Dungeon (KOLOSS!) · ✈️ Flugfeld · 🏃 Parcours · 🏎️ Rennstrecke · ⚔️ Arena — folge den Wegweisern am Quest-Brett!</div>
+  <p style="margin:4px auto 10px;font-size:14px;color:var(--accent)">Am Questbrett weisen dir Schilder den Weg zu Tempel, Dungeon und Arena.</p>
   <div class="ctl">
     <span class="chip"><b>Ziehen</b> laufen</span>
     <span class="chip"><b>🪓</b> Sammeln/Kämpfen</span>
@@ -262,7 +265,7 @@ canvas{display:block;touch-action:none}
   <canvas id="charPrev" width="300" height="368"></canvas>
   <div id="charPick"></div>
   <label id="nwGraphicsRow" for="nwGraphics"><span>Grafik</span><select id="nwGraphics"><option value="auto">Automatisch</option><option value="light">Sparsam</option><option value="detail">Details</option></select></label>
-  <button class="big" id="startBtn">▶ Los geht's</button>
+  <button class="big" id="startBtn">Allein starten</button>
   <button class="ghost hide" id="newBtn">Neue Welt starten</button>
   <div id="coopBox" style="margin-top:12px;padding:12px;border:2px solid #2a6a8a;border-radius:14px;background:rgba(10,30,45,.5)">
     <div style="font-weight:900;color:#7de3ff;margin-bottom:8px">🌐 Koop (2 Spieler)</div>
@@ -297,7 +300,10 @@ canvas{display:block;touch-action:none}
   };})();
 </script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js"></script>
+<script src="/js/arcade-net.js?v=2"></script>
+<script src="/js/mp.js?v=duo4"></script>
+<script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
+<script src="/js/koop-wechsel.js?v=5"></script>
 <script>
 "use strict";
 (function(){
@@ -350,6 +356,8 @@ nwApplyGraphics(nwGraphics,false);
 document.getElementById("nwGraphics").onchange=function(){nwApplyGraphics(this.value,true);};
 var GFX_HI=!SOFT_GPU&&!IS_MOB; /* Desktop mit echter GPU: Bloom + Terrain-Normalmap erlaubt */
 var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-wildnis");
+
 /* 🎨 Tageskurve satter: Tagblau minimal wärmer, Nachtblau tiefer/satter, plus Abendrot-Ton */
 var SKY_DAY=new THREE.Color(0x4a74b8),SKY_NIGHT=new THREE.Color(0x081234),SKY_DUSK=new THREE.Color(0xd97b52);
 scene.background=SKY_DAY.clone();
@@ -640,6 +648,8 @@ function mkWaterTex(){
 function waterize(mat,rep,spd){
   if(!_waterTexBase)_waterTexBase=mkWaterTex();
   var t=_waterTexBase.clone();t.needsUpdate=true;t.repeat.set(rep,rep);
+  // Die Treibwellen lenken auch das Umgebungslicht ab.
+  if(nwGraphics!=="light" && !SOFT_GPU){mat.bumpMap=t;mat.bumpScale=.044;}
   mat.map=t;mat.roughness=0.10;mat.metalness=0.45;mat.envMapIntensity=0.6;mat.needsUpdate=true;
   _waterMats.push({t:t,vx:spd,vy:spd*0.37});
 }
@@ -3408,6 +3418,7 @@ var hp=100,maxHp=100,dead=false;
 var xp=0,level=1; // ⭐ RPG-Progression (Fusion Survival+RPG)
 var kills=0; // 🗡️ Gesamt-Abschüsse (für Rekord/Sucht-Faktor)
 var day=1,dayT=0,DAYLEN=240,NIGHTLEN=90,isNight=false,nights=0,duskWarned=false,ambNight=0,dayAmt=1;
+if(window.AbanArcade)AbanArcade.soundtrack(function(){return !wechselBeendet&&running&&!muted&&!paused&&!stationOpen&&!dead;});
 var running=false,paused=false,muted=false;
 var buildMode=false,ghost=null,ghostType=null,ghostValid=false;
 var felled=[]; // Regrow-Timer
@@ -4524,35 +4535,6 @@ function updAmbience(dt){
     if(near){sfx(320+Math.random()*260,0.03+Math.random()*0.03,"sawtooth",0.01);_crackT=0.18+Math.random()*0.4;}
     else _crackT=0.5;}
 }
-/* 🎵 Prozedurale Hintergrundmusik: Tag-Pad / Nacht-Moll / Wellen-Puls — kein Asset, koop-sicher (Math.random, nie rnd) */
-var _musT=0,_musPluckT=3,_musPulseT=0,_musGains=[],_musIdx=0;
-var _MUS_DAY=[[261.6,392.0],[220.0,329.6],[174.6,261.6],[196.0,293.7]],_MUS_NIGHT=[[220.0,329.6],[174.6,261.6],[146.8,220.0],[164.8,246.9]];
-function updMusic(dt){try{
-  if(muted){for(var mi=_musGains.length-1;mi>=0;mi--){try{_musGains[mi].gain.linearRampToValueAtTime(0.0001,_AC.currentTime+0.1);}catch(e){}_musGains.splice(mi,1);}return;}
-  if(!running||paused||!_AC)return;
-  _musT-=dt;
-  if(_musT<=0){_musT=8;
-    var prog=isNight?_MUS_NIGHT:_MUS_DAY,chd=prog[_musIdx%prog.length];_musIdx++;
-    for(var c=0;c<chd.length;c++){
-      var o=_AC.createOscillator(),ga=_AC.createGain();o.type="sine";o.frequency.value=chd[c];
-      ga.gain.setValueAtTime(0.0001,_AC.currentTime);
-      ga.gain.linearRampToValueAtTime(0.018,_AC.currentTime+1.6);
-      ga.gain.linearRampToValueAtTime(0.0001,_AC.currentTime+6.5);
-      o.connect(ga);ga.connect(_MB||_AC.destination);o.start();o.stop(_AC.currentTime+6.8);
-      _musGains.push(ga);(function(g2){setTimeout(function(){var gi=_musGains.indexOf(g2);if(gi>=0)_musGains.splice(gi,1);},7000);})(ga);}}
-  _musPluckT-=dt;
-  if(_musPluckT<=0){_musPluckT=2+Math.random()*3;
-    var pf=[523.3,587.3,659.3,784.0,880.0][(Math.random()*5)|0]*(isNight?0.5:1);
-    var o2=_AC.createOscillator(),g3=_AC.createGain();o2.type="triangle";o2.frequency.value=pf;
-    g3.gain.setValueAtTime(0.0001,_AC.currentTime);g3.gain.linearRampToValueAtTime(0.014,_AC.currentTime+0.03);g3.gain.linearRampToValueAtTime(0.0001,_AC.currentTime+0.4);
-    o2.connect(g3);g3.connect(_MB||_AC.destination);o2.start();o2.stop(_AC.currentTime+0.45);}
-  var _boss=false;for(var bi=0;bi<monsters.length;bi++)if(monsters[bi].boss){_boss=true;break;}
-  if(waveActive||_boss){_musPulseT-=dt;
-    if(_musPulseT<=0){_musPulseT=Math.max(0.25,0.5-waveNum*0.02);
-      var o3=_AC.createOscillator(),g4=_AC.createGain();o3.type="square";o3.frequency.value=55+(waveNum%3)*5;
-      g4.gain.setValueAtTime(0.0001,_AC.currentTime);g4.gain.linearRampToValueAtTime(0.022,_AC.currentTime+0.01);g4.gain.linearRampToValueAtTime(0.0001,_AC.currentTime+0.15);
-      o3.connect(g4);g4.connect(_MB||_AC.destination);o3.start();o3.stop(_AC.currentTime+0.2);}}
-}catch(e){}}
 function sfxSeq(seq){seq.forEach(function(sq,i){setTimeout(function(){sfx(sq[0],sq[1]||0.12,sq[2]||"triangle",sq[3]||0.05);},i*95);});}
 function toggleMute(){muted=!muted;lsSet("nw_mute",muted?"1":"0");
   var mb=document.getElementById("muteBtn2");if(mb)mb.textContent=muted?"🔇":"🔊";
@@ -4608,10 +4590,10 @@ function flashSaved(txt){
   clearTimeout(_saveInd._t);_saveInd._t=setTimeout(function(){_saveInd.style.opacity="0";},1200);
 }
 // Beim Verlassen/Tab-Wechsel immer sichern (nichts geht verloren)
-function saveOnLeave(){try{saveGame();}catch(e){}}
+function saveOnLeave(){if(wechselBeendet)return;try{saveGame();}catch(e){}}
 addEventListener("pagehide",saveOnLeave);
 addEventListener("beforeunload",saveOnLeave);
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")saveOnLeave();else{NET.rt.tLast=0;NET.rt.vx=0;NET.rt.vz=0;NET.sendT=0;try{if(_AC&&_AC.state!=="running")_AC.resume();}catch(e){}}});
+document.addEventListener("visibilitychange",function(){if(wechselBeendet)return;if(document.visibilityState==="hidden")saveOnLeave();else{NET.rt.tLast=0;NET.rt.vx=0;NET.rt.vz=0;NET.sendT=0;try{if(_AC&&_AC.state!=="running")_AC.resume();}catch(e){}}});
 
 // ---------- Quest ----------
 var _nxT=0;
@@ -4846,7 +4828,9 @@ function fastTravel(h){ /* 🚀 Schnellreise zu einem bekannten Ort (User: „ri
   mm.addEventListener("click",function(){openWorldMap();});
   mm.addEventListener("touchend",function(e){if(performance.now()-_mmt>400){e.preventDefault();openWorldMap();}},{passive:false});
   mm.addEventListener("touchstart",function(){_mmt=performance.now();},{passive:true});}})();
-function frame(now){
+var wechselBeendet=false;
+addEventListener("koopwechsel",function(){saveOnLeave();wechselBeendet=true;running=false;hbStop();removeEventListener("beforeunload",saveOnLeave);removeEventListener("pagehide",saveOnLeave);mapOpen=false;if(_AC)_AC.close();renderer.dispose();},{once:true});
+function frame(now){if(wechselBeendet)return;
   requestAnimationFrame(frame);
   var rawFrameMs=now-lastT;var dt=Math.min(0.05,rawFrameMs/1000)||0.016;lastT=now;perfNow=now;
   if(IS_MOB){_shTick^=1;if(_shTick===0)renderer.shadowMap.needsUpdate=true;}
@@ -4878,7 +4862,7 @@ function frame(now){
   else{_stepT=0;}
   player.position.y=groundH(player.position.x,player.position.z);
 
-  updDayNight(dt);updAmbience(dt);updMusic(dt);updMonsters(dt);updResources(dt);updParticles(dt);updStructures(dt);updSkill(dt);updShock(dt);updMotes(dt);updDowned(dt);updEmotes(dt);updThrow(dt);updDodge(dt);updBolt2(dt);updLoot(dt);updBossBar();updWaveHud();updProps(dt);netTick(dt);_mmT+=dt;if(_mmT>0.15){_mmT=0;updMinimap();}updSmoke(dt);updDucks(dt);updPotions(dt);updNPCs(dt);updHub(dt);if(PERK.regen>0&&hp<maxHp&&!dead){hp=Math.min(maxHp,hp+PERK.regen*dt);hpUpd();}
+  updDayNight(dt);updAmbience(dt);updMonsters(dt);updResources(dt);updParticles(dt);updStructures(dt);updSkill(dt);updShock(dt);updMotes(dt);updDowned(dt);updEmotes(dt);updThrow(dt);updDodge(dt);updBolt2(dt);updLoot(dt);updBossBar();updWaveHud();updProps(dt);netTick(dt);_mmT+=dt;if(_mmT>0.15){_mmT=0;updMinimap();}updSmoke(dt);updDucks(dt);updPotions(dt);updNPCs(dt);updHub(dt);if(PERK.regen>0&&hp<maxHp&&!dead){hp=Math.min(maxHp,hp+PERK.regen*dt);hpUpd();}
   updAnimals(dt);updAnimalSpawns(dt);updAmbient(dt);updSway(dt);updGrassTufts(dt);updWater(dt);updCritters(dt);updLively(dt);
   _fnT+=dt;if(_fnT>0.12){_fnT=0;findNear();}updPrompt(); /* G9: findNear ~8×/s statt jeden Frame (Tap/Fire rufen weiterhin direkt) */
   if(buildMode)updGhost();
@@ -5348,7 +5332,7 @@ function startGame(fresh){
     })();
   };
   var _pl=performance.now();
-  (function loop(now){requestAnimationFrame(loop);
+  (function loop(now){if(wechselBeendet)return;requestAnimationFrame(loop);
     var ov=document.getElementById("ov");if(!pr||!ov||ov.classList.contains("hide")||paused){_pl=now;return;}
     var dt=Math.min(0.05,(now-_pl)/1000);_pl=now;
     if(pmix)pmix.update(dt);
@@ -5408,7 +5392,7 @@ function startGame(fresh){
       wrap.appendChild(b);
     });
     if(window.setCharPreview)window.setCharPreview(curId);
-    var sb=document.getElementById("startBtn");if(sb&&!lsGet("nw_save1")&&!paused)sb.textContent="▶ Los als "+C0.emo+" "+C0.name; /* Einfach-los-Signal */
+    var sb=document.getElementById("startBtn");if(sb&&!lsGet("nw_save1")&&!paused)sb.textContent="Solo als "+C0.emo+" "+C0.name; /* Einfach-los-Signal */
   }
   render();
   var _sb=document.getElementById("startBtn"),_nb=document.getElementById("newBtn"); /* ▶ Start-Knopf ÜBER das Helden-Grid (mobil ohne Scrollen startbar) */
@@ -5531,7 +5515,7 @@ window.__nw={
 requestAnimationFrame(frame);
 })();
 </script>
-<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html">Suche</a>
+<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html" style="color:inherit;text-decoration:none">Suche</a> ·
 <a href="/impressum.html" style="color:inherit;text-decoration:none">Impressum</a> · <a href="/datenschutz.html" style="color:inherit;text-decoration:none">Datenschutz</a></div>
 </body>
 </html>

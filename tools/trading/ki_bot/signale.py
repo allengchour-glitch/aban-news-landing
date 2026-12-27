@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daytrading-Signale per Telegram — für Plattformen ohne Schnittstelle wie Plus500. Löst KEINEN Auftrag aus.
+"""Daytrading-Signale lokal und optional per ntfy — für Plattformen ohne Schnittstelle wie Plus500. Löst KEINEN Auftrag aus.
 
 Warum nur Signale? Plus500 bietet für CFD-Konten weder eine API noch MetaTrader; die Webseite per Skript
 fernzusteuern verstösst gegen die Nutzungsbedingungen. Der Bot rechnet, du entscheidest und klickst.
@@ -20,9 +20,9 @@ Ablauf pro Prüfung (z. B. alle 15 Minuten während der Handelszeiten, siehe REA
     python3 tools/trading/ki_bot/signale.py --einmal            # eine Prüfung (für Aufgabenplanung/cron)
     python3 tools/trading/ki_bot/signale.py --dauer --minuten 15 # läuft, bis du ihn stoppst (PC)
     python3 tools/trading/ki_bot/signale.py --rueckblick         # Bilanz der gesendeten Signale
-    python3 tools/trading/ki_bot/signale.py --test-push          # Test-Nachricht an Telegram
+    python3 tools/trading/ki_bot/signale.py --test-push          # Test-Nachricht an ntfy
 
-Einstellungen über Umgebungsvariablen: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID und/oder KI_BOT_NTFY (ohne → nur Bildschirm),
+Einstellungen über Umgebungsvariablen: KI_BOT_NTFY (ohne → nur Bildschirm),
 KI_BOT_KONTO (Kontogrösse, Standard 1000), KI_BOT_WAEHRUNG (CHF/EUR/USD, Standard CHF), KI_BOT_RISIKO
 (Prozent pro Trade, Standard 1). Keine Anlageberatung.
 """
@@ -151,7 +151,7 @@ def groesse(einstieg, stop_abstand, konto, risiko_pct, usd_in_konto, hebel):
             "nominal": round(nominal, 2), "margin": round(nominal / hebel, 2), "hebel_effektiv": round(nominal / konto, 1) if konto else None}
 
 
-# ───────────── Telegram ─────────────
+# ───────────── Meldungen ─────────────
 def push_ntfy(text, env=None):
     """Gratis-Push über ntfy.sh — ohne Konto: App „ntfy“ installieren, Thema abonnieren, KI_BOT_NTFY=<thema> setzen.
     Themen sind öffentlich lesbar, wer den Namen kennt: einen langen, zufälligen Namen wählen."""
@@ -171,26 +171,15 @@ def push_ntfy(text, env=None):
 
 
 def push_kanaele(text):
-    """Die Nachricht an alle eingerichteten Kanäle → {"ntfy": bool oder None, "telegram": bool oder None}; None = nicht eingerichtet (beide Kanäle gleich)."""
-    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
+    """Telegram hat keinen automatischen Versand. None bedeutet inaktiv."""
     print("\n" + text + "\n")
     ntfy = push_ntfy(text) if os.environ.get("KI_BOT_NTFY", "").strip() else None
-    if not token or not chat:
-        return {"ntfy": ntfy, "telegram": None}
-    daten = urllib.parse.urlencode({"chat_id": chat, "text": text, "disable_web_page_preview": "true"}).encode()
-    telegram = False
-    try:
-        with urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=daten), timeout=15) as r:
-            telegram = bool(json.load(r).get("ok", False))
-    except Exception as e:  # noqa: BLE001
-        print(f"Telegram-Fehler: {type(e).__name__}")
-    return {"ntfy": ntfy, "telegram": telegram}
+    return {"ntfy": ntfy, "telegram": None}
 
 
 def push(text):
-    """True, sobald EIN Kanal die Nachricht angenommen hat (20. Prüfung, klein 5) — vorher zählte bei eingerichtetem Telegram nur dessen Antwort, ein Fehler dort liess eine über ntfy angekommene Meldung als
-    «nicht zugestellt» gelten. Den Einrichtungstest (`--test-push`) fragt das nicht: er verlangt ALLE eingerichteten Kanäle (`push_kanaele`)."""
-    return any(v is True for v in push_kanaele(text).values())
+    """Nur eine bestätigte Zustellung zählt."""
+    return push_kanaele(text)["ntfy"] is True
 
 
 # ───────────── Logbuch ─────────────
@@ -269,41 +258,44 @@ def pruefe(jetzt=None, offline=False):
         g = groesse(einstieg, stop_abstand, konto, risiko, usd_in_konto, hebel)
         s = {"id": sid, "zeit": jetzt.isoformat(timespec="minutes"), "tag": heute_tag.isoformat(), "symbol": sym, "markt": name,
              "regel": regel, "richtung": richtung, "einstieg": einstieg, "stop_abstand": stop_abstand, "kerze": j,
-             "groesse": g, "siegel": siegel, "gesendet": bool(siegel["ok"]), "ergebnis": None}
+             "groesse": g, "siegel": siegel, "gesendet": False, "ergebnis": None}
         lb["signale"].append(s)  # ohne Gütesiegel: nur Schattenbuch (nicht gesendet), wird trotzdem abgerechnet
-        if s["gesendet"]:
+        if siegel["ok"]:
             neu.append(s)
     abrechnen(lb, tage_je_markt)
     schreibe(lb)
     for s in neu:
         stop = s["einstieg"] - s["richtung"] * s["stop_abstand"]
         g = s["groesse"]
-        push(f"{'🟢 KAUFEN' if s['richtung'] == 1 else '🔴 VERKAUFEN'} {s['markt']} — Daytrading-Signal (kein Auftrag ausgelöst)\n"
+        s["gesendet"] = push(f"{'🟢 KAUFEN' if s['richtung'] == 1 else '🔴 VERKAUFEN'} {s['markt']} — Daytrading-Signal (kein Auftrag ausgelöst)\n"
              f"Einstieg ca. {s['einstieg']:.5g} · Stop {stop:.5g} · Schliessen spätestens zum Tagesschluss\n"
              f"Grösse: {g['einheiten']} Einheiten · Risiko {g['risiko']:.2f} {waehrung} ({risiko:g} %) · Margin ca. {g['margin']:.2f} {waehrung}\n"
              f"Regel: {s['regel']} · Gütesiegel: letzte {s['siegel']['tage']} ungesehene Tage {s['siegel']['rendite'] * 100:+.1f} %, "
              f"Münzwurf gleich gut in {s['siegel']['muenze'] * 100:.0f} %\n"
              f"Laut ESMA verlieren 74–89 % der CFD-Konten Geld. Keine Anlageberatung.")
-    if not neu:
+    if neu:
+        schreibe(lb)
+    else:
         offen = [n for n, v in lb["pruefungen"].items() if v["siegel"]["ok"]]
         print(f"Kein frisches Signal. Märkte mit Gütesiegel: {', '.join(offen) if offen else 'keine'}.")
     tag = jetzt.date().isoformat()
-    if lb.get("zusammenfassung_gesendet") != tag and lb["pruefungen"]:  # einmal pro Tag ein Lagebericht
+    if lb.get("zusammenfassung_erstellt", lb.get("zusammenfassung_gesendet")) != tag and lb["pruefungen"]:  # einmal pro Tag ein Lagebericht
         zeilen = [f"{'✅' if v['siegel']['ok'] else '⛔'} {n}: {v['regel']}" + ("" if v["siegel"]["ok"] else f" — {v['siegel'].get('grund', '')}")
                   for n, v in lb["pruefungen"].items()]
         fertig = [x for x in lb["signale"] if x.get("ergebnis") and x.get("gesendet")]
         bilanz = (f"Bisher {len(fertig)} gesendete Signale abgerechnet, Ø {sum(x['ergebnis']['rendite'] for x in fertig) / len(fertig) * 100:+.2f} % je Trade."
                   if fertig else "Noch keine gesendeten Signale abgerechnet.")
-        push("📋 KI-Bot Lagebericht " + tag + "\nSignale gibt es nur mit Gütesiegel (letzte 240 ungesehene Tage nach Kosten im Plus und nicht durch Münzwurf erklärbar).\n"
-             + "\n".join(zeilen) + "\n" + bilanz)
-        lb["zusammenfassung_gesendet"] = tag
+        lb["zusammenfassung_erstellt"] = tag
+        if push("📋 KI-Bot Lagebericht " + tag + "\nSignale gibt es nur mit Gütesiegel (letzte 240 ungesehene Tage nach Kosten im Plus und nicht durch Münzwurf erklärbar).\n"
+             + "\n".join(zeilen) + "\n" + bilanz):
+            lb["zusammenfassung_gesendet"] = tag
         schreibe(lb)
     return neu
 
 
 def rueckblick():
     lb = lies()
-    for art, filt in (("gesendet (mit Gütesiegel)", True), ("Schattenbuch (ohne Gütesiegel, nicht gesendet)", False)):
+    for art, filt in (("gesendet (mit Gütesiegel)", True), ("ohne bestätigten Versand", False)):
         alle = [s for s in lb["signale"] if bool(s.get("gesendet")) == filt]
         fertig = [s for s in alle if s.get("ergebnis")]
         print(f"{art}: {len(alle)} Signale, {len(fertig)} abgerechnet")
@@ -339,11 +331,8 @@ def main() -> int:
     ap.add_argument("--trocken", action="store_true", help="Broker: Aufträge nur anzeigen")
     a = ap.parse_args()
     if a.test_push:
-        k = push_kanaele("✅ Test: Der KI-Bot kann dir Nachrichten schicken.")
-        fehlt = [n for n, ok in (("ntfy", k["ntfy"]), ("Telegram", k["telegram"])) if ok is False]
-        if fehlt:
-            print(f"❌ Kein Test-Push über: {', '.join(fehlt)} (Zugang oder Token prüfen).")
-        return 0 if (any(v is True for v in k.values()) and not fehlt) else 1  # ein Test, der nur «irgendein Kanal» prüft, meldete einen kaputten Telegram-Zugang als Erfolg
+        print("Automatischer Telegram-Versand ist deaktiviert. Dieser Test prüft nur ntfy.")
+        return 0 if push("✅ Test: Der KI-Bot kann dir Nachrichten schicken.") else 1
     if a.rueckblick:
         rueckblick()
         return 0

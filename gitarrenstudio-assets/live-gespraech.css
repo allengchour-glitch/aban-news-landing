@@ -1,0 +1,35 @@
+/* Live-Video-Gespräch mit Daniel (NEU, Muse 26.12.2026)
+   Videocall-Format im dunklen Premium-Design des Bestands, grüner Akzent.
+   Einbindung: <link rel="stylesheet" href="gitarrenstudio-assets/live-gespraech.css?v=1"> */
+
+/* Bühne: Daniel gross, Eigenbild als Bild-in-Bild unten rechts (verschiebbar per UI-Logik) */
+.lg-buehne{position:relative}
+.lg-eigenbild{
+  position:absolute;right:.6rem;bottom:.6rem;width:22%;max-width:180px;aspect-ratio:3/4;
+  object-fit:cover;border-radius:.6rem;border:2px solid rgba(255,255,255,.25);background:#000;
+}
+.lg-eigenbild.aus{display:none}
+/* Leucht-Indikator, solange Kamera/Mikro an ist */
+.lg-live{display:inline-flex;align-items:center;gap:.4rem;font-weight:700}
+.lg-live i{width:.55rem;height:.55rem;border-radius:50%;background:#e5484d;animation:mk-ruhe 2.4s ease-in-out infinite}
+
+/* Steuerleiste wie im Videocall, Beenden rot */
+.lg-leiste{display:flex;gap:.5rem;align-items:center;justify-content:center;padding:.5rem;flex-wrap:wrap}
+.lg-leiste button{min-width:52px;min-height:48px;border-radius:999px}
+.lg-leiste button[aria-pressed="false"]{opacity:.55}
+.lg-beenden{background:#e5484d !important;color:#fff !important;font-weight:700}
+
+/* Sprechzustand: dezenter Ring um Daniels Bühne, solange TTS spricht (kein Blinken) */
+.lg-buehne.spricht{box-shadow:0 0 0 2px var(--gs-akzent,#a8e063) inset;transition:box-shadow 240ms ease}
+
+/* Schnell-Knöpfe + Textfeld */
+.lg-schnell{display:flex;gap:.4rem;flex-wrap:wrap}
+.lg-schnell button{min-height:44px}
+.lg-eingabe{display:flex;gap:.4rem}.lg-eingabe input{flex:1;min-height:44px}
+
+/* Handy Hochformat: Daniel oben, Eigenbild klein, Leiste unten erreichbar */
+@media (max-width:820px){
+  .lg-eigenbild{width:30%;max-width:120px}
+  .lg-leiste{position:sticky;bottom:0;background:inherit}
+}
+@media (prefers-reduced-motion:reduce){ .lg-live i{animation:none !important} }

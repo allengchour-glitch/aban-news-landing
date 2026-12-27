@@ -4,7 +4,7 @@ import {
   TRAIL_LIMIT,
   cameraOffset,
 } from "./motion.mjs";
-import { AdaptiveScale } from "./timing.mjs";
+import { AdaptiveScale } from "./timing.mjs?v=ee99b5d9a1ea";
 import {
   LEVELS,
   eventsFor,
@@ -13,7 +13,7 @@ import {
   clamp,
   LANE_WIDTH,
   MAX_SHOTS,
-} from "./core.mjs";
+} from "./core.mjs?v=804ee8b3473c";
 const T = window.THREE;
 function mesh(g, m, x = 0, y = 0, z = 0) {
   const a = new T.Mesh(g, m);
@@ -21,7 +21,7 @@ function mesh(g, m, x = 0, y = 0, z = 0) {
   return a;
 }
 // Statische Teile mit gleichem Material in einen Zeichenauftrag zusammenfassen.
-function compact(group) {
+export function compact(group) {
   for (const child of group.children.slice()) if (child.isGroup) compact(child);
   const batches = new Map(),
     originals = new Set();
@@ -61,7 +61,7 @@ function compact(group) {
   }
   for (const g of originals) g.dispose();
 }
-function glowTexture() {
+export function glowTexture() {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const x = c.getContext("2d"),
@@ -102,10 +102,10 @@ function hullGeometry() {
   g.rotateX(Math.PI / 2);
   return g;
 }
-function ship(color, tex) {
+export function ship(color, tex) {
   const group = new T.Group(),
     white = new T.MeshStandardMaterial({
-      color: 0x7f929c,
+      color: 0x596c7c,
       metalness: 0.65,
       roughness: 0.27,
     }),
@@ -205,6 +205,62 @@ function ship(color, tex) {
     group.add(
       mesh(new T.BoxGeometry(0.37, 0.03, 0.04), dark, 0, 0.21, 0.35 + i * 0.16),
     );
+  // Panzerplatten, Kühlrippen und gelenkte Flügelspitzen.
+  const panel = new T.MeshStandardMaterial({
+    color: 0x283442,
+    roughness: 0.38,
+    metalness: 0.62,
+  });
+  const ember = new T.MeshBasicMaterial({ color: 0xff8d43 });
+  for (const d of [-1, 1]) {
+    const slab = (x, y, z, w, h, l, m, angle = 0) => {
+      const obj = mesh(new T.BoxGeometry(w, h, l), m, d * x, y, z);
+      obj.rotation.y = d * angle;
+      group.add(obj);
+      return obj;
+    };
+    slab(1.37, 0.102, 0.45, 1.95, 0.045, 0.26, panel, -0.73);
+    slab(1.35, 0.13, 0.48, 1.64, 0.026, 0.044, accent, -0.73);
+    slab(1.49, 0.069, 0.99, 1.26, 0.12, 0.18, dark, -0.35);
+    slab(1.47, 0.09, 1.09, 1.06, 0.085, 0.042, accent, -0.35);
+    slab(2.12, 0.065, 0.81, 0.14, 0.21, 1.26, panel);
+    slab(2.12, 0.094, 0.15, 0.055, 0.074, 0.76, dark);
+    slab(2.12, 0.08, 1.45, 0.096, 0.075, 0.062, ember);
+    slab(0.68, 0.18, 0.57, 0.46, 0.22, 1.26, panel);
+    slab(0.68, 0.28, 0.78, 0.37, 0.08, 0.81, dark);
+    for (let j = 0; j < 7; j++)
+      slab(
+        0.68,
+        0.336,
+        0.42 + j * 0.106,
+        0.33,
+        0.036,
+        0.042,
+        j % 3 ? white : accent,
+      );
+    for (let j = 0; j < 4; j++) {
+      const collar = mesh(
+        new T.TorusGeometry(0.23 + j * 0.009, 0.025, 6, 16),
+        j === 3 ? white : panel,
+        d * 0.63,
+        -0.1,
+        1.04 + j * 0.085,
+      );
+      group.add(collar);
+    }
+    slab(0.94, 0.4, 1.05, 0.072, 0.77, 0.52, panel).rotation.z = -d * 0.47;
+    slab(1.107, 0.72, 1.06, 0.088, 0.055, 0.54, accent).rotation.z = -d * 0.47;
+  }
+  for (let j = 0; j < 5; j++)
+    group.add(
+      mesh(
+        new T.BoxGeometry(0.4, 0.04, 0.06),
+        j % 2 ? panel : dark,
+        0,
+        0.39 - j * 0.026,
+        0.17 + j * 0.154,
+      ),
+    );
   const guard = mesh(
     new T.SphereGeometry(2.5, 16, 8),
     new T.MeshBasicMaterial({
@@ -249,13 +305,14 @@ function terrain(seed, side) {
   return g;
 }
 export class FlightView {
-  constructor(container) {
+  constructor(container, mode = "auto") {
     if (!T) throw Error("Three.js konnte nicht geladen werden.");
     this.container = container;
     this.renderer = new T.WebGLRenderer({
-      antialias: true,
+      antialias:
+        mode === "high" || (mode === "auto" && !navigator.maxTouchPoints),
       powerPreference: "high-performance",
-      alpha: false,
+      alpha: true,
     });
     this.renderer.outputEncoding = T.sRGBEncoding;
     this.renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -460,6 +517,7 @@ export class FlightView {
         mesh(new T.BoxGeometry(3, 25, 4), stone, side * 23, 2, -285),
       );
     this.scene.add(this.arch);
+    this.landscape = this.scene.children.filter((obj) => !obj.isLight);
     this.ships = [ship(0x80e9e3, this.tex), ship(0xffab69, this.tex)];
     for (const a of this.ships) this.scene.add(a);
     const linkGeo = new T.BufferGeometry();
@@ -675,11 +733,52 @@ export class FlightView {
           q.rotation.z = (j * Math.PI) / 2;
           g.add(q);
         }
+      } else if (e.core) {
+        g.add(mesh(new T.SphereGeometry(2.4, 18, 12), this.warnMat));
+        g.add(mesh(new T.TorusGeometry(3.4, 0.45, 6, 32), this.hazardMat));
+        for (let i = 0; i < 12; i++) {
+          const a = (i * Math.PI) / 6;
+          const fin = mesh(
+            new T.BoxGeometry(2.5, 1.6, 1.3),
+            this.warnMat,
+            4.6 * Math.cos(a),
+            4.6 * Math.sin(a),
+            0,
+          );
+          fin.rotation.z = a;
+          g.add(fin);
+        }
       } else if (e.type === "drone") {
         const hull = mesh(new T.OctahedronGeometry(1.5, 0), this.warnMat);
         hull.scale.y = 0.65;
         g.add(hull);
-        g.add(mesh(new T.BoxGeometry(3.4, 0.15, 0.3), this.hazardMat));
+        for (const side of [-1, 1]) {
+          const wing = mesh(
+            new T.BoxGeometry(2.2, 0.45, 0.9),
+            this.hazardMat,
+            side * 1.3,
+            0.28,
+            0,
+          );
+          wing.rotation.z = side * 0.42;
+          g.add(wing);
+          g.add(
+            mesh(
+              new T.BoxGeometry(0.24, 1.3, 0.5),
+              this.warnMat,
+              side * 2,
+              0.6,
+              0,
+            ),
+          );
+        }
+        if (e.boss) g.scale.setScalar(1.85);
+      } else if (e.type === "beam") {
+        g.add(mesh(new T.BoxGeometry(0.6, 10, 0.6), this.warnMat));
+        for (const y of [-5, 5])
+          g.add(
+            mesh(new T.BoxGeometry(3.5, 0.7, 0.8), this.hazardMat, 0, y, 0),
+          );
       } else {
         g.add(
           mesh(
@@ -759,6 +858,8 @@ export class FlightView {
     const playing =
       s &&
       ["playing", "paused", "result", "failed", "victory"].includes(s.phase);
+    const space = playing && s.mode === "assault";
+    for (const part of this.landscape) part.visible = !space;
     const tm = playing ? s.t : this.clock * 0.12;
     this.travel = tm * 22;
     this.skyUniforms.time.value = this.clock;
@@ -796,13 +897,20 @@ export class FlightView {
       g.visible =
         playing &&
         z < 8 &&
-        z > -330 &&
+        z >
+          (e.core
+            ? -255
+            : e.type === "drone"
+              ? -99
+              : e.type === "beam"
+                ? -68
+                : -330) &&
         !s.collected.includes(e.id) &&
         !s.destroyed.includes(e.id);
       g.position.set(e.type === "duet" ? 0 : eventX(e, tm), 0.7 + e.y, z);
       if (e.type === "ring") g.rotation.z = this.reduced ? 0 : tm * 0.3 + e.id;
     });
-    this.beacon.visible = playing;
+    this.beacon.visible = playing && !space;
     this.beacon.position.set(0, -0.5, -Math.max(-20, (duration(s) - tm) * 22));
     this.beacon.rotation.y = this.reduced ? 0 : tm * 0.1;
     this.shots.forEach((m, i) => {
@@ -882,7 +990,7 @@ export class FlightView {
       this.link.material.opacity =
         s.overdrive > 0 ? 0.95 : 0.22 + (s.resonance || 0) * 0.005;
     }
-    this.rain.visible = this.level === 1 && !this.reduced;
+    this.rain.visible = !space && this.level === 1 && !this.reduced;
     this.dust.visible = !this.low && !this.reduced;
     if (this.rain.visible) {
       this.rain.position.y = -(this.clock * 18) % 12;

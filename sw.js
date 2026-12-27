@@ -2,7 +2,7 @@
    Strategie: HTML/Navigation = network-first (Spiele bleiben aktuell, wir deployen oft),
    statische Assets (js/vendor, models, icons, audio) = stale-while-revalidate,
    Offline-Fallback auf die zuletzt gecachte Seite bzw. den App-Hub. */
-var VERSION = "aban-arcade-v2";
+var VERSION = "aban-arcade-v3";
 var SHELL = [
   "/spiele.html",
   "/js/arcade.js",
@@ -25,14 +25,36 @@ self.addEventListener("install", function (e) {
   );
 });
 
+// Der Spiele-Worker gilt für die ganze Website. Sein Speicher kann sogar bei
+// fetch mit no-store ein zurückgezogenes Kaufziel vor dem Netz liefern.
+function istKitKaufOderLieferung(url) {
+  return url.searchParams.has("session_id") ||
+    /^\/(?:en\/)?shop(?:\.html)?\/?$/.test(url.pathname) ||
+    /^\/(?:ki-sichtbarkeit-audit|notfall-ordner)(?:\.html)?\/?$/.test(url.pathname) ||
+    /^\/data\/shop-products(?:-en)?\.json$/.test(url.pathname) ||
+    /^\/js\/(?:shop-config(?:-en)?|kit-preis|checkout-config)\.js$/.test(url.pathname) ||
+    /^\/(?:en\/)?danke-kit(?:\.html)?\/?$/.test(url.pathname) ||
+    /^\/api\/kit-download\/?$/.test(url.pathname) ||
+    url.pathname.startsWith("/downloads/kits/");
+}
+
+async function spielespeicherBereinigen() {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith("aban-arcade-")) continue;
+    if (name !== VERSION) {
+      await caches.delete(name);
+      continue;
+    }
+    // Spiele in der aktuellen Version bleiben offline verfügbar.
+    const cache = await caches.open(name);
+    const eintraege = await cache.keys();
+    const shop = eintraege.filter(req => istKitKaufOderLieferung(new URL(req.url)));
+    await Promise.all(shop.map(req => cache.delete(req, {ignoreVary:true})));
+  }
+}
+
 self.addEventListener("activate", function (e) {
-  e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) {
-        if (k !== VERSION) return caches.delete(k);
-      }));
-    }).then(function () { return self.clients.claim(); })
-  );
+  e.waitUntil(spielespeicherBereinigen().then(function () { return self.clients.claim(); }));
 });
 
 function isHTML(req) {
@@ -45,6 +67,10 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // fremde Hosts unangetastet
+  if (istKitKaufOderLieferung(url)) return;
+  if (url.pathname.startsWith("/gitarrenstudio")) return; // eigener Offline-Speicher
+  if (url.pathname === "/api/spielserver") return; // Netzwerkdiagnose braucht aktuelle Daten
+  if (url.pathname === "/api/umleitung") return; // kurzlebige Zugänge nie zwischenspeichern
   // Grosse Binaerdateien NICHT anfassen: clone/put von MB-GLBs brach auf manchen Geraeten
   // den Stream des Spiels ('Failed to fetch', User-Diagnose) und frisst Cache-Quota.
   if (url.pathname.indexOf("/models/") === 0 || url.pathname.indexOf("/audio/") === 0) return;

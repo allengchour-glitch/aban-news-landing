@@ -109,6 +109,13 @@
   }
   @keyframes cfall { to { transform: translateY(112vh) rotate(720deg); } }
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+.choices .choice{background-image:radial-gradient(ellipse at 42% 10%,#fff8,transparent 70%),linear-gradient(115deg,transparent 50%,#ffffff35 51% 60%,transparent 61%);box-shadow:inset 0 2px #fff9,inset 0 -5px #25385736,0 4px 6px #10285323}
+.bighand{filter:drop-shadow(0 4px 1px #67381748) drop-shadow(0 0 9px #fff9)}
+</style>
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -153,9 +160,12 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var EMO = { schere:"✌️", stein:"✊", papier:"✋" };
   var NAME = { schere:"Schere", stein:"Stein", papier:"Papier" };
   var TARGET = 3;          // best of 5 -> erster mit 3
@@ -230,7 +240,7 @@
     else if(BEATS[p1] === p2){ winner = 1; }
     else { winner = 2; }
 
-    if(winner) score[winner]++;
+    if(winner) score[winner]++; window.MiniSound?.cue("drop");
     refreshScores();
 
     // Auflösungs-Overlay

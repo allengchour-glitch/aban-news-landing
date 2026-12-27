@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-/* 📈 shop_pulse.mjs — READ-ONLY tägliches Geschäfts-Cockpit → Telegram
+/* 📈 shop_pulse.mjs — READ-ONLY tägliches Geschäfts-Cockpit
  *
  * Holt die ECHTEN Shop-Zahlen (Bestellungen + Umsatz 24h/7T/30T, neue Produkte, Bestand) und schickt
  * dir einen kompakten Tages-Puls aufs Handy — plus eine 2-Satz-Fokus-Empfehlung (Gemini, optional).
  * Wie ein CEO-Dashboard. NUR LESEN, ändert nichts am Shop. No-op-safe.
  *
- * ENV: SHOPIFY_CLIENT_ID+SECRET (+SHOPIFY_SHOP) ODER SHOPIFY_ADMIN_TOKEN · [TELEGRAM_BOT_TOKEN+CHAT_ID] · [GEMINI_API_KEY]
- * Output: automation/autopilot/SHOP-PULSE.md (+ Telegram-Versand, falls Token gesetzt).
+ * ENV: SHOPIFY_CLIENT_ID+SECRET (+SHOPIFY_SHOP) ODER SHOPIFY_ADMIN_TOKEN · [GEMINI_API_KEY]
+ * Output: automation/autopilot/SHOP-PULSE.md.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -79,8 +79,3 @@ ${tip ? `\n🎯 Fokus heute: ${tip}` : ''}`;
 
 fs.writeFileSync(OUT, report + '\n');
 console.log(report);
-
-const TT = process.env.TELEGRAM_BOT_TOKEN, CH = process.env.TELEGRAM_CHAT_ID;
-if (TT && CH) {
-  try { const r = await fetch(`https://api.telegram.org/bot${TT}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: CH, text: report, disable_web_page_preview: true }) }); console.log(r.ok ? '\n✅ An Telegram gesendet.' : `\n⚠️ Telegram HTTP ${r.status}`); } catch (e) { console.log('\n⚠️', e.message); }
-}

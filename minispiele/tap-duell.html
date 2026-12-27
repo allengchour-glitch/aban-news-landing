@@ -89,6 +89,15 @@
     .half.bottom>*{position:relative;top:16px;}
   }
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+.half .bar{box-shadow:0 2px 1px #fff7,inset 0 3px 7px #13223f4d}
+.half .bar:before{background:repeating-linear-gradient(115deg,#076343 0 5px,#107952 6px 11px)}
+.half .bar>i{box-shadow:0 0 0 1px #3e144e,0 0 8px 2px white}
+.half .tapicon{font-variant-numeric:tabular-nums;letter-spacing:.045em}
+</style>
 </head>
 <body>
 <div id="app">
@@ -166,9 +175,12 @@ var GameLogic = (function(){
   return {player:player,tap:tap,cue:cue,duration:DURATION,beats:BEATS};
 }());
 </script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var players, running=false, started=0, raf=null, keys=new Set();
   var $=function(id){return document.getElementById(id);};
   function render(elapsed){
@@ -191,9 +203,12 @@ var GameLogic = (function(){
     $('endOverlay').classList.remove('hidden');
     window.MiniMix && MiniMix.finish(a===b?0:a>b?1:2);
   }
+  var lastPulse=-1;
   function loop(now){
     if(!running) return;
     var elapsed=now-started; render(elapsed);
+    var pulse=Math.floor((elapsed-1000)/750);
+    if(pulse>=0 && pulse<GameLogic.beats && pulse>lastPulse){lastPulse=pulse;window.MiniSound?.cue("pulse");}
     if(elapsed>=GameLogic.duration){finish(); return;}
     raf=requestAnimationFrame(loop);
   }
@@ -201,12 +216,12 @@ var GameLogic = (function(){
     if(!running) return;
     var elapsed=performance.now()-started;
     if(elapsed>=GameLogic.duration){render(elapsed); finish(); return;}
-    GameLogic.tap(players[i],elapsed); render(elapsed);
+    var oldScore=players[i].score; GameLogic.tap(players[i],elapsed); window.MiniSound?.cue(players[i].score>oldScore?"point":"miss"); render(elapsed);
   }
   function start(){
     if(raf!==null) cancelAnimationFrame(raf);
     players=[GameLogic.player(),GameLogic.player()]; keys.clear();
-    started=performance.now(); running=true;
+    started=performance.now(); running=true; lastPulse=-1; window.MiniSound?.bus.align(.5);
     $('startOverlay').classList.add('hidden'); $('endOverlay').classList.add('hidden');
     render(0); raf=requestAnimationFrame(loop);
   }
@@ -222,7 +237,7 @@ var GameLogic = (function(){
     keys.add(k); tap(k==='a'?0:1);
   });
   window.addEventListener('keyup',function(e){keys.delete(e.key.toLowerCase());});
-  window.addEventListener('blur',function(){keys.clear();});
+  if(!window.DuoClock)window.addEventListener('blur',function(){keys.clear();});
   $('startBtn').addEventListener('click',start); $('againBtn').addEventListener('click',start);
 })();
 </script>

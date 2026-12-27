@@ -15,14 +15,11 @@
     });}
 }catch(e){}})();</script>
 
-<script>/* Fusion: Direktbesuch -> Wildnis-Welt; als Station (iframe/?station=1) laeuft das Spiel normal */
-if(window.parent===window&&!/[?&]station=1/.test(location.search)){location.replace("/neon-wildnis.html?von="+location.pathname.replace(/\W/g,""));}</script>
-<meta name="robots" content="noindex">
 <meta name="aban-nav" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Prisma Rallye — Neon Racer | aban Arcade</title>
 <meta name="description" content="Prisma Rallye: wechsle deinen Pol, durchfahre 18 Resonanztore und lade den Energie-Boost. Drei Sektoren, Zieleinlauf, Medaillen und Endlos-Training.">
-<link rel="canonical" href="https://abannews.com/neon-wildnis.html">
+<link rel="canonical" href="https://abannews.com/neon-racer.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Prisma Rallye — Neon Racer">
 <meta property="og:description" content="Drei Sektoren, 18 Resonanztore: Pol wechseln, Energie laden und deine perfekte Linie finden.">
@@ -66,6 +63,8 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/prisma-racer.css?v=71ac9b805c7d">
+<script src="/js/arcade.js?v=2412"></script>
+<link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 </head>
 <body>
 <div id="wrap"></div>
@@ -86,14 +85,15 @@ canvas{display:block}
 <button type="button" id="polarityBtn" class="hide" data-pol="0">+ Cyan · E</button>
 <button type="button" id="chargeBtn" class="hide" disabled>Boost 0/3 · F</button>
 <div id="gateNotice" class="hide" role="status" aria-live="polite"></div>
-<div class="overlay" id="start">
+<div id="start" class="overlay edition" data-game="neon-racer" style="--scene:url('/assets/arcade/neon-racer.svg')">
   <div class="tag">18 Resonanzen · 3 Sektoren · Dein perfekter Lauf</div>
-  <h1>PRISMA RALLYE</h1>
+  <h1>Prisma Rallye</h1>
   <p>Wechsle zwischen <b>+ Cyan</b> und <b>− Pink</b>, bevor du durch ein Resonanztor fährst. Drei passende Tore laden deinen Extra-Boost. Sichere mindestens <b>8 Resonanzen</b> und fahre durch alle drei Sektoren bis ins Ziel – ab 16 gibt es Gold!</p>
   <div id="raceModes" aria-label="Rennmodus"><button type="button" data-race="race" aria-pressed="true">Resonanz-Rallye</button><button type="button" data-race="endless" aria-pressed="false">Endlos üben</button></div>
   <div id="raceRecord"></div>
   <p style="font-size:1rem;color:#9aa4cf">Lenken: ← → / A D / Maus / Finger · Bremse: ↓ / LEER<br>Pol wechseln: E oder Knopf · Energie-Boost: F oder Knopf</p>
-  <button class="btn" id="startBtn">Start ▶</button>
+  <p><a href="/prisma-rallye.html" target="_top" style="color:#5ef2ff;font-weight:700">Neu: Die Kampagne mit 36 Läufen, sechs Endgegnern und bis zu vier Spielern</a></p>
+  <button class="btn" id="startBtn">Solo starten ▶</button>
   <div id="best2" class="small"></div>
   <div class="small">Kein Download · <a href="/spiele.html">mehr Spiele</a></div>
   <div class="small" style="font-size:.78rem;opacity:.75;margin-top:8px">Musik: „Voltaic" — Kevin MacLeod (incompetech.com) · CC BY 4.0</div>
@@ -129,7 +129,7 @@ canvas{display:block}
 var THREE=window.THREE, W=innerWidth, H=innerHeight;
 var IS_COARSE=!!(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches);
 var renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(W,H);
+renderer.setPixelRatio(Math.min(devicePixelRatio,IS_COARSE?1.4:2)); renderer.setSize(W,H);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;renderer.outputEncoding=THREE.sRGBEncoding;
 document.getElementById("wrap").appendChild(renderer.domElement);
 var scene=new THREE.Scene(); scene.background=new THREE.Color(0x04050d); scene.fog=new THREE.Fog(0x04050d,65,265);
@@ -191,7 +191,8 @@ var kart=new THREE.Group(); ship.add(kart);   // Karosserie (kann separat wippen
 var wheels=[];                                  // 4 drehende Räder (0/1 vorne = lenken)
 (function(){
   // Karosserie: rote Wanne + Nase + Motorhaube — jetzt weich gerundet (poliert)
-  var body=new THREE.Mesh(roundedBoxGeo(1.55,0.58,2.35,0.28),matS(0xff3b6b,0x6e0f28,0.35)); body.position.y=0.54; kart.add(body);
+  var body=new THREE.Mesh(roundedBoxGeo(1.55,0.58,2.35,0.28),matS(0xff3b6b,0x6e0f28,0.35)); body.position.y=0.54; body.material=new THREE.MeshPhysicalMaterial({color:0xed1549,emissive:0x540d25,metalness:.36,roughness:.26,clearcoat:1,clearcoatRoughness:.14});
+  kart.add(body);
   var floor=new THREE.Mesh(roundedBoxGeo(1.78,0.2,2.6,0.12),matS(0x161c34,0x0a1030,0.25)); floor.position.y=0.3; kart.add(floor);
   var nose=new THREE.Mesh(roundedBoxGeo(1.2,0.42,0.95,0.2),matS(0xff5c86,0x6e0f28,0.3)); nose.position.set(0,0.5,-1.32); kart.add(nose);
   // weiche Nasen-Kuppel (Halbkugel statt eckiger Klotz)
@@ -264,7 +265,21 @@ function asphaltTex(){
   var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=maxAniso;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
 }
 var roadTex=asphaltTex();roadTex.repeat.set(2,1);
-var roadMat=new THREE.MeshStandardMaterial({map:roadTex,color:0xaeb6d2,roughness:0.6,metalness:0.3,emissive:0x0a1024,emissiveIntensity:0.35});
+// Feinkörniger Asphalt. Normalen und Farbe teilen die scrollenden UV-Koordinaten.
+function asphaltNormal(tex){
+  var cv=tex.image,w=cv.width,h=cv.height,data=cv.getContext("2d").getImageData(0,0,w,h).data;
+  var rgb=new Uint8ClampedArray(w*h*4);
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+    var i=4*(y*w+x);
+    rgb[i]=128+(data[4*(y*w+(x+w-1)%w)]-data[4*(y*w+(x+1)%w)])*4;
+    rgb[i+1]=128+(data[4*(((y+1)%h)*w+x)]-data[4*(((y+h-1)%h)*w+x)])*4;
+    rgb[i+2]=255;rgb[i+3]=255;
+  }
+  var t=new THREE.DataTexture(new Uint8Array(rgb.buffer),w,h,THREE.RGBAFormat);
+  t.flipY=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=true;
+  t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.needsUpdate=true;return t;
+}
+var roadMat=new THREE.MeshStandardMaterial({map:roadTex,normalMap:asphaltNormal(roadTex),normalScale:new THREE.Vector2(.46,.46),color:0xaeb6d2,roughness:0.39,metalness:0.3,emissive:0x0a1024,emissiveIntensity:0.35});
 // ---- Gras-Textur (grüne Schultern neben der Strecke) ----
 function grassTex(){
   var S=IS_COARSE?128:256,cv=document.createElement("canvas");cv.width=cv.height=S;var x=cv.getContext("2d"),i;
@@ -565,7 +580,7 @@ var touchX=null,steerId=null;
 addEventListener("touchstart",function(e){if(paused)return; /* R1: nur der Lenk-Finger steuert; Brems-/UI-Finger wird NICHT als Lenkung gelesen */
   var freeTap=false;
   for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];
-    if(t.target&&t.target.closest&&t.target.closest("button,a"))continue; /* Bremse/Buttons ignorieren */
+    if(t.target&&t.target.closest&&t.target.closest("button,a,#start"))continue; /* Bremse/Buttons ignorieren */
     freeTap=true;
     if(steerId===null){steerId=t.identifier;touchX=t.clientX;}}
   if(freeTap&&!running&&document.getElementById("over").classList.contains("hide"))start();},{passive:true}); /* P7: Tap auf Mute/Buttons startet NICHT */
@@ -610,7 +625,7 @@ function gameOver(){if(!running)return;var rr=PrismaRace.result(race,shield,coin
 document.getElementById("startBtn").onclick=start;
 document.getElementById("againBtn").onclick=start;
 document.getElementById("raceModeBack").onclick=function(){document.getElementById("over").classList.add("hide");document.getElementById("hud").classList.add("hide");document.getElementById("start").classList.remove("hide");profileHud();};
-document.getElementById("shareBtn").onclick=function(){var txt="Prisma Rallye ◆ — "+(race.mode==="race"?race.matched+"/18 Resonanzen, "+race.time.toFixed(2)+" s":Math.floor(dist)+" m Endlos-Training")+"\nGratis spielen: abannews.com/neon-racer.html?station=1";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
+document.getElementById("shareBtn").onclick=function(){var txt="Prisma Rallye ◆ — "+(race.mode==="race"?race.matched+"/18 Resonanzen, "+race.time.toFixed(2)+" s":Math.floor(dist)+" m Endlos-Training")+"\nGratis spielen: abannews.com/neon-racer.html";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
 
 function loop(now){
   requestAnimationFrame(loop);

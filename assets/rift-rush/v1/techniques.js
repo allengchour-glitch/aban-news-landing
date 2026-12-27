@@ -218,6 +218,12 @@ const Techniques=(()=>{
       move('Nachtlicht','Öffne drei dunkle Säulen vor dir.',t=>t.ridge('void')),
       move('Leerenschritt','Erscheine unter dem Ziel und hebe es aus dem Stand.',t=>t.fold('below')),
       move('Mondstrahl','Ein Strahl entzieht beim Treffer Lebenskraft.',t=>t.lance('soul',791,17))
+    ],
+    rin:[
+      move('Kettenhaken','Zwei Ketten schließen dein Ziel von beiden Seiten ein.',t=>t.pincer('ring',255,14)),
+      move('Lichtkette','Lass einen Blitz zu bis zu drei Gegnern überspringen.',t=>t.chain(520,3,18)),
+      move('Wirbelfall','Drehe dich am Gegner herab und federe nach oben ab.',t=>t.pounce('spin',430,19,-700)),
+      move('Kettenregen','Lass sieben Kettenglieder schräg nach unten fliegen.',t=>t.shower('bolt',7,7,280))
     ]
   };
 

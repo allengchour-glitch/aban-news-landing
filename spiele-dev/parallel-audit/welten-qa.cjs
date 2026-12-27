@@ -154,6 +154,7 @@ async function state(page) {
           } else {
             if (game === "neon-park" || game === "neon-zusammen") {
               const park = game === "neon-park";
+              if (!park) await page.locator("#andereWege").evaluate((e) => (e.open = true));
               await click(page, park ? "#bCoop" : "#coopBtn");
               assert.equal(
                 await page

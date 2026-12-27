@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { shopifyGql } from './lib/shopify_gql.mjs';
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
-import { farbeDeutsch } from './lib/cj_varianten.mjs';
+import { farbeDeutsch, suitAlsSet } from './lib/cj_varianten.mjs';
 import { nachDeutsch } from './lib/uebersetzen.mjs';
 import { plane } from './lib/option_umbenennen.mjs';
 import { bulk } from './optionen_reparieren.mjs';
@@ -40,7 +40,7 @@ export function brauchtUebersetzung(v) {
 
 /** Ist eine Übersetzung brauchbar? Rein, getestet. `alt` = Original. */
 export function uebersetzungOk(alt, neu) {
-  const n = String(neu ?? '').replace(/ß/g, 'ss').replace(/\s+/g, ' ').trim();
+  const n = suitAlsSet(alt, String(neu ?? '').replace(/ß/g, 'ss').replace(/\s+/g, ' ').trim());
   if (!n || n.length > 60) return null;
   if (n.toLowerCase() === String(alt).trim().toLowerCase()) return null;
   if (EN_AUSGABE_RE.test(n)) return null;               // noch Englisch
@@ -73,7 +73,7 @@ export function waehleWunsch(optionen, c, ganz) {
 
 const AUFTRAG = `Übersetze diese Varianten-Bezeichnungen eines Schweizer Online-Shops ins Deutsche (Schweizer Schreibweise: ss statt ß). Es sind Farben, Muster, Modelle, Grössen- und Set-Angaben aus Lieferantendaten.
 Regeln: kurz wie auf einem Etikett; Farben deutsch (Black→Schwarz, Navy→Marineblau, Apricot→Aprikose, Rose Red→Rosenrot); Mehrfachfarben mit « / » trennen; Zahlen, Masse und Einheiten UNVERÄNDERT übernehmen (nur «to» zwischen Zahlen → «–», «cm/mm» mit Leerzeichen);
-Eigennamen und Codes (z. B. «CK», «A1», Modellnummern) unverändert lassen; nichts hinzufügen, nichts erklären, keine Marken erfinden; «Ordinary» → «Standard», «Gift Box» → «Geschenkbox», «Set1» → «Set 1».
+Eigennamen und Codes (z. B. «CK», «A1», Modellnummern) unverändert lassen; nichts hinzufügen, nichts erklären, keine Marken erfinden; «Ordinary» → «Standard», «Gift Box» → «Geschenkbox», «Set1» → «Set 1», «Suit» → «Set» (nicht «Anzug», ausser bei Anzügen für Herren).
 Beispiele: «Silver Black-Ordinary» → «Silber / Schwarz, Standard»; «Black-155to165cm» → «Schwarz, 155–165 cm»; «White-CK 51x102cm» → «Weiss, CK 51 × 102 cm»; «Magnetic absorption-Black» → «Magnetisch, Schwarz».
 Gib AUSSCHLIESSLICH ein JSON-Array von Strings in exakt gleicher Reihenfolge und gleicher Länge zurück.\n`;
 

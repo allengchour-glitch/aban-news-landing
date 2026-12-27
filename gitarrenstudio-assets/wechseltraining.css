@@ -1,0 +1,31 @@
+#musikraum .weTraining{min-width:0}
+#musikraum .weStart{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#203a32;border:1px solid #426758;color:#f4fff5;font-size:14px;min-height:44px;padding:7px 13px}
+#musikraum .weStart b{color:var(--mrMint);font-variant-numeric:tabular-nums}
+#musikraum .weLek{display:grid;gap:9px;padding:10px 12px;background:#13231e;border-radius:14px;border:1px solid #426758}
+#musikraum .weReihe,#musikraum .wePaar{display:flex;align-items:center;gap:5px}
+#musikraum .wePaar{flex:1;justify-content:center;min-width:0;font-size:14px}
+#musikraum .wePaar b{padding:5px 7px;border-radius:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#musikraum .wePaar span{color:#92aaa0}
+#musikraum .wePaar[data-ton="0"] b:first-child,#musikraum .wePaar[data-ton="1"] b:last-child{background:var(--green);color:#142015}
+#musikraum .weReihe button{font:inherit;font-size:22px;padding:2px;min-height:36px;min-width:36px;background:#243d35}
+#musikraum .weReihe:last-child button{flex:1;font-size:13px;min-height:40px;font-weight:700}
+#musikraum .weReihe [data-we="los"]{color:#0d2216;background:var(--mrMint)}
+#musikraum .wePhase{font-weight:720;color:var(--mrMint);font-size:14px}
+#musikraum .weBalken{height:4px;background:#354c43;overflow:hidden;border-radius:4px}
+#musikraum .weBalken i{display:block;background:var(--mrMint);height:100%;transform-origin:left}
+#musikraum .weRat{font-size:14px;margin:0;line-height:1.4;color:#e7f6ed}
+#musikraum #mrTraining{margin:6px 0;grid-column:1/-1}
+@media(max-width:389px){
+ #musikraum .weLek{padding:6px}
+ #musikraum .weReihe,#musikraum .wePaar{gap:2px}
+ #musikraum .wePaar b{padding:4px}
+ #musikraum .wePaar{font-size:13px}
+}
+#musikraum .weWeg{display:grid;gap:0;min-width:0}
+#musikraum .weWeg input[type=range]{width:100%;min-width:0;display:block;height:28px;cursor:ew-resize;margin:0;padding:0;accent-color:var(--green)}
+#musikraum .weWeg>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#musikraum .weWeg button{font:inherit;min-width:0;min-height:32px;font-size:12px;font-weight:650;padding:3px;background:#20342d;color:#d9e5df}
+#musikraum .weWeg button:nth-child(2){color:var(--green)}
+#musikraum .weWeg button:active{background:#405645}
+#musikraum .weTraining:has(.weLek:not([hidden])){scroll-margin-block:10px}
+#musikraum .wePhase{font-size:clamp(12px,3.6vw,14px)}

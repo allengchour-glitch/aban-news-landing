@@ -1,0 +1,5 @@
+// Galerien der Kandidaten lesen: node galerien.mjs tb_kand.json 2200 -> gal.jsonl
+import {g} from '../tk/g.mjs';import fs from 'fs';const K=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).slice(0,+process.argv[3]);const out=fs.createWriteStream('gal.jsonl');let n=0;
+const T=[];for(let i=0;i<K.length;i+=12)T.push(K.slice(i,i+12));
+await Promise.all([0,1,2,3].map(async w=>{for(let t=w;t<T.length;t+=4){const q='{'+T[t].map((k,j)=>`a${j}:productByHandle(handle:${JSON.stringify(k[0])}){id handle title status category{fullName} media(first:16){nodes{id ... on MediaImage{image{url width height}}}} }`).join(' ')+'}';const r=await g(q,{});Object.values(r).forEach((p,j)=>{if(!p||p.status!=='ACTIVE')return;const M=p.media.nodes.filter(m=>m.image).map(m=>({i:m.id.split('/').pop(),u:m.image.url,w:m.image.width,h:m.image.height}));if(M.length<2)return;const k=T[t][j];out.write(JSON.stringify({h:p.handle,id:p.id,t:p.title,k:p.category?.fullName||'',art:k[1],p:k[2],m:M})+'\n');n++})}}));
+await new Promise(r=>out.end(r));console.log('Artikel',n);

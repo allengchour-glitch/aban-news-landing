@@ -1,0 +1,7 @@
+# Geplante Aufgaben der fünf Maschinen (angelegt 27.12.2026 21:26 UTC, wecken die Sitzung session_011Kk9ceL3deVeR7muP9zMbM)
+trig_01Wd9Z8YrhSeff3xaisYVUCo	Mo 07:23	Maschine 5 Geld-Bilanz
+trig_0121WG533zPJWRfaCCn9meC4	Di 07:23	Maschine 1 Seitenfabrik LuxeStyle
+trig_01WZGPxif5m3qAbNZDZUPaz3	Mi 07:23	Maschine 2 Seitenfabrik abannews
+trig_011uL6k5D8LQYPSXGnHHuLGY	Do 07:23	Maschine 3 ChatGPT-Sichtbarkeit
+trig_01P82ZjtiDKfD6CNY3RBcPYN	Fr 07:23	Maschine 4 Video-Test
+trig_01HYZ7u1VFus8RyEWTPqsAxR	täglich 09:43, 13:43, 18:43	Muse-Postfach (eigene Sitzung je Lauf, braucht Google Drive an der Aufgabe)

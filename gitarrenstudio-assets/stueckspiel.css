@@ -1,0 +1,234 @@
+/* Notenpult mit zwei Takten untereinander. Jede Spalte enthält alle sechs Saiten. */
+#stuecke{width:min(580px,calc(100vw - 20px));max-width:100%;padding:16px 18px;max-height:calc(100dvh - 20px);background:#151c1b;scrollbar-width:thin}
+.stueckHead{gap:8px;margin-bottom:0;min-height:44px}
+.stueckHead .dismiss{margin-left:auto;flex:none}
+#stueckKopf{font-size:22px;line-height:1.15;letter-spacing:-.04em}
+.stueckArt{margin-top:3px;color:var(--tap);font-size:12px}
+#stueckZurueck,.stNavigation button,#stLangsam,#stLoop,#stTipp{min-height:40px;min-width:40px;padding:0;gap:3px;background:var(--soft)}
+#stueckZurueck svg,#stVor svg{transform:rotate(180deg)}
+.stueckListe h3{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--grey);margin:12px 0 2px}
+.stueckListe h3:first-child{color:var(--green)}
+.stueckListe button{white-space:normal;min-height:66px;background:#202927;gap:6px;padding:10px 12px}
+.stueckListe button strong{font-size:16px}
+.stueckListe button[data-stueck=nachtfahrt]{--farbe:#65e1ca}
+.stueckListe button[data-stueck=kupferregen]{--farbe:#ffb675}
+.stueckListe button[data-stueck=funkenflug]{--farbe:#d4baff}
+.stueckListe button[data-stueck=lichtermeer]{--farbe:#82cdf8}
+.stueckListe button::before{content:"";flex:none;width:4px;align-self:stretch;margin-right:5px;border-radius:3px;background:var(--farbe,#42504c)}
+.stLaenge{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--farbe,var(--grey))}
+#stueckModus{margin-top:10px}
+.stNavigation{display:grid;grid-template-columns:minmax(0,1fr) 40px auto 40px;align-items:center;gap:6px;margin:9px 0}
+#stuecke select{min-height:40px;padding:0 6px;color:var(--text);background:#232f2c;min-width:0;border-radius:10px;font-size:13px;font-weight:700}
+#stuecke #stTakt{text-align:center}
+#stTab{--grund:#101615;--spur:#44514e;--saite:clamp(15px,2.05dvh,20px);background:var(--grund);overflow:hidden;border-radius:14px 14px 0 0;padding:0 8px 7px}
+.stZeile{font-size:12px;display:flex;align-items:center;gap:7px;height:27px;color:var(--grey);font-weight:700}
+.stZeile b{font-variant-numeric:tabular-nums;color:var(--green)}
+.stZeile span{margin-left:auto;font-weight:500;font-size:11px}
+.stSystem{display:flex}
+#stTab .stSpalte,#stTab .stSaite{flex:1 1 0%;height:auto;min-height:0;min-width:0;display:block;align-self:stretch;text-align:center;padding:0;color:var(--text);border-radius:4px;overflow:hidden;white-space:nowrap;line-height:1;font-weight:800;font-size:14px;transition:none;font-variant-numeric:tabular-nums}
+#stTab .stSaite{flex:none;width:18px;color:var(--grey);font-size:11px}
+#stTab .stSpalte{box-shadow:inset 1px 0 #ffffff05}
+#stTab .stSchlag{box-shadow:inset 1px 0 #ffffff24}
+#stTab .stSpalte:focus-visible{outline-offset:-2px}
+#stTab small,#stTab strong{height:17px;display:grid;place-items:center;color:var(--grey);font-size:11px;font-weight:650}
+#stTab .stSchlag small{color:white;font-size:13px;font-weight:800}
+#stTab strong{color:var(--em);font-size:12px;letter-spacing:-.06em;font-weight:800}
+#stTab [data-key=K] strong{color:var(--gold)}
+#stTab [data-key=N] strong,#stTab [data-key=S] strong{color:#ff9ab7}
+#stTab :is([data-key=T],[data-key=g],[data-key=X]) strong{color:var(--tap)}
+#stTab i{display:grid;place-items:center;height:var(--saite);font-style:normal}
+.stSpalte i{background:linear-gradient(var(--spur),var(--spur)) center/100% 1px no-repeat}
+.stSpalte i b{background:var(--grund);padding:0 1px;color:#f7fbf8}
+#stTab .stJetzt{--grund:var(--green);--spur:#6ea24a;background:var(--grund)}
+#stTab .stJetzt :is(small,strong,i b){color:#10260c}
+.stWeiter{border-top:1px solid var(--line);margin-top:6px;padding-top:2px}
+.stWeiter .stZeile b{color:var(--grey)}
+#stuecke .stueckTrack{height:6px;background:#40504a}
+#stuecke .stueckTrack i{transition:none}
+#stuecke .stueckBedienung{margin:10px 0 0;gap:6px}
+#stuecke #stueckPlay{width:48px;height:48px}
+#stuecke .stueckBedienung .speed{gap:1px;flex:1;justify-content:space-between}
+#stuecke .stueckBedienung .speed b{font-size:14px;min-width:0;font-variant-numeric:tabular-nums}
+#stuecke #stLoop{min-width:46px}
+#stLoop svg{width:17px}
+#stuecke :is(#stLoop,#stLangsam,#stTipp)[aria-pressed=true]{color:#152215;background:var(--tap)}
+#stueckStatus{color:var(--green);text-align:center;min-height:20px;font-size:13px;margin:5px 0}
+.stueckOptionen{gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.stueckOptionen label{display:flex;gap:5px;align-items:center;min-height:40px}
+.stueckOptionen input{width:18px;height:18px;margin:0}
+#stSpur{margin-left:auto}
+#stLehrer{margin-top:10px;display:flex;align-items:center;gap:10px;border-radius:12px;background:#202c28;padding:9px;font-size:13px}
+#stTipp{color:var(--tap);background:#2c4640}
+#stuecke details,#stMaterial{margin-top:9px;border-top:1px solid var(--line);padding-top:4px}
+#stuecke summary{cursor:pointer;font-size:14px;font-weight:700;padding:8px 0}
+#stuecke details p{color:#c9d6cf;font-size:14px;margin:6px 0}
+#stMaterial{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#stMaterial a{color:var(--tap);padding:10px 0;font-size:13px;font-weight:750}
+#stueckFenster{align-items:center}
+#stBest{margin-left:auto;color:var(--tap);font-size:12px;font-weight:700}
+#stueckMessung .bc{min-width:0}
+@media(hover:hover){
+ .stueckListe button:hover,.stSpalte:not(.stJetzt):hover{background:#33453d}
+}
+@media(max-width:480px){
+ #stuecke{padding:12px;width:calc(100vw - 12px);max-height:calc(100dvh - 12px);border-radius:16px}
+ #stTab{padding-inline:4px}
+ #stueckKopf{font-size:20px}
+ .stueckModus button{font-size:12px;white-space:normal}
+}
+@media(max-width:359px){
+ #stuecke{padding:9px}
+ #stuecke .stueckBedienung{gap:4px}
+ #stuecke .speed button{padding:0 4px;min-width:28px}
+ #stuecke .stueckBedienung .speed b{font-size:12px}
+ #stTab .stSaite{width:13px}
+ #stTab strong{font-size:10px}
+ #stTab .stSpalte{font-size:13px}
+ .stNavigation{gap:3px}
+ .stueckListe button{padding:8px}
+}
+@media(max-height:690px){
+ #stueckSpielen:not([hidden]) .stueckBedienung{margin-top:6px}
+ #stueckSpieler:has(#stueckHoeren[hidden]) .stWeiter{display:none}
+}
+/* Beim Spielen bleiben der Mikrofonknopf und die Tabs im selben Blickfeld. */
+#stueckMessung .bc{gap:8px}
+#stueckMessung .bc-buttons{order:-2}
+#stueckMessung .bc-sub:first-of-type{order:-3}
+#stueckMessung .bc-opt{order:-1;font-size:12px;min-height:32px}
+#stueckMessung .bc-ueben{background:#263c34;color:var(--tap)}
+#stueckMessung .bc-feedback{order:-1}
+#stueckMessung .bc-buttons button{font-size:13px;padding:0 8px;white-space:normal}
+@media(max-height:470px) and (min-width:560px){
+ #stuecke{padding:8px 12px;max-height:calc(100dvh - 6px)}
+ #stuecke:has(#stueckListe[hidden]) .stueckHead{min-height:36px}
+ #stuecke:has(#stueckListe[hidden]) #stueckKopf{font-size:17px}
+ #stuecke:has(#stueckListe[hidden]) .stueckArt{display:none}
+ #stuecke:has(#stueckListe[hidden]) .stueckHead>div{max-width:calc(54% - 110px)}
+ #stueckKopf{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #stueckModus{margin:0 0 0 auto;position:absolute;top:7px;right:64px;width:46%;padding:2px}
+ #stueckModus button{font-size:11px;min-height:38px;padding:1px}
+ .stNavigation{margin:4px 0}
+ #stTab{--saite:14px}
+ #stuecke #stueckPlay{height:42px;width:42px}
+ .stZeile{height:23px}
+ #stueckStatus{margin:3px 0}
+}
+#stueckMessung .bc-panel{display:contents}
+#stueckMessung .bc-line,#stueckMessung .bc-count{order:-2}
+#stueckMessung .bc-line{min-height:24px}
+#stueckMessung .bc-bar{padding:8px;border-radius:12px;background:#101613}
+/* Der laufende Takt bleibt unter der Kamera sichtbar. */
+.stNavigation:has(#st3D:not([hidden])){grid-template-columns:minmax(0,1fr) 40px auto 40px auto}
+#st3D{background:#213c36;color:var(--tap);font-size:13px;padding:0 9px;gap:5px}
+#st3D svg{width:18px;height:18px}
+#stOhneBild{color:var(--tap);font-size:13px;margin:8px 0}
+#stStudio{overflow:hidden;border-radius:14px;background:#0b1210;margin-bottom:7px;min-width:0}
+#stBild{position:relative;width:100%;height:clamp(158px,38dvh,374px)}
+#stWinkel{display:flex;padding:4px;gap:3px;background:#25332e}
+#stWinkel button{flex:1 0 auto;white-space:nowrap;min-height:38px;background:none;padding:0 3px;font-size:13px;border-radius:10px}
+#st3D[aria-pressed=true],#stWinkel [aria-pressed=true]{background:var(--green);color:var(--ink)}
+#stStudio:not([hidden])~#stTab .stWeiter{display:none}
+@media(max-width:430px){
+ #st3D{padding:0 6px}
+ #st3D svg{display:none}
+}
+@media(max-height:740px){
+ #stBild{height:clamp(139px,calc(100dvh - 465px),274px)}
+ #stWinkel button{font-size:12px;min-height:34px}
+}
+@media(orientation:portrait) and (max-height:740px){
+ #stuecke:has(#stStudio:not([hidden])) .stueckArt{display:none}
+ #stuecke:has(#stStudio:not([hidden])) #stueckKopf{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #stuecke:has(#stStudio:not([hidden])) .stueckHead>div{min-width:0}
+ #stuecke:has(#stStudio:not([hidden])) :is(.stNavigation,#stueckModus){margin:4px 0}
+ #stuecke:has(#stStudio:not([hidden])) #stueckModus button{min-height:32px}
+ #stStudio{margin-bottom:4px}
+ #stStudio:not([hidden])~#stTab .stZeile{height:21px}
+ #stStudio:not([hidden])~#stTab{--saite:13px}
+ #stStudio:not([hidden])~#stueckSpielen #stueckPlay{width:42px;height:42px}
+}
+@media(orientation:landscape) and (min-width:560px){
+ #stuecke:has(#stStudio:not([hidden])){width:min(1060px,calc(100vw - 12px))}
+ #stueckSpieler:has(#stStudio:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,49%);column-gap:10px;align-items:start}
+ #stueckSpieler:has(#stStudio:not([hidden]))>*{grid-column:2;min-width:0}
+ #stueckSpieler #stStudio:not([hidden]){grid-area:1/1/10/2;position:sticky;top:0}
+ #stBild{height:clamp(159px,calc(100dvh - 123px),482px)}
+ #stWinkel button{font-size:12px;min-width:0}
+}
+@media(orientation:landscape) and (max-width:760px){
+ #st3D svg{display:none}
+ #stWinkel button{font-size:11px}
+}
+@media(orientation:landscape) and (max-width:610px){
+ #stWinkel{gap:1px;padding:2px}
+ #stWinkel button{padding-inline:1px}
+}
+
+/* Griff und Vorschau stehen neben dem Bild, ohne die Hände zu überdecken. */
+#stEinsatz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:7px;container-type:inline-size}
+#stEinsatz>div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 10px;background:#263827;color:var(--green);padding:8px 10px;border-radius:12px;line-height:1.2}
+#stEinsatz>div+div{background:#1e3330;color:var(--tap)}
+#stEinsatz b{grid-row:1/3;display:grid;place-items:center;background:var(--green);color:#102011;border-radius:9px;min-width:41px;min-height:41px;font-size:23px}
+#stEinsatz>div+div b{background:#16302a;color:var(--tap);box-shadow:inset 0 0 0 1px #488179}
+#stEinsatz b[data-lang]{font-size:13px;padding-inline:3px}
+#stEinsatz small{font-size:12px;font-weight:700}
+#stEinsatz strong{font-size:15px;color:#f8fcf9}
+#stueckSpieler:has(#stEinsatz:not([hidden])) #stBild #saitenanzeige{display:none}
+#stTab :is(.stStartton,.stZielton) strong{color:var(--tap)}
+#stTab :is(.stStartton,.stGehalten) strong{color:var(--green)}
+#stTab .stStartton{--grund:#293b27;background:var(--grund)}
+#stuecke #stTab :is(.stStartton,.stGehalten,.stJetzt,.stZielton) i b{background:var(--green);color:#10221c;border-radius:4px;min-width:1em}
+#stuecke #stTab .stZielton i b{background:var(--tap)}
+#stTab .stZeile{color:#c1d1ca}
+#stTab .stZeile b{font-weight:750}
+#stueckModus button[aria-pressed=true]{background:#2c4037;color:var(--green)}
+#stueckSpieler button:focus-visible{outline:2px solid var(--tap);outline-offset:-2px}
+@container (max-width:470px){
+ #stEinsatz>div{padding:5px 6px;gap:1px 6px}
+ #stEinsatz b{min-width:33px;min-height:34px;font-size:19px}
+ #stEinsatz small{font-size:11px}
+ #stEinsatz strong{font-size:13px}
+}
+@container (max-width:385px){
+ #stEinsatz>div{padding:5px 4px;gap:1px 4px}
+ #stEinsatz b{min-width:28px}
+ #stEinsatz b[data-lang]{font-size:11px}
+ #stEinsatz small{font-size:10px}
+ #stEinsatz strong{font-size:12px}
+}
+@media(orientation:portrait){
+ #stStudio #stBild{height:clamp(138px,calc(100dvh - 544px),365px)}
+ #stueckSpieler:has(#stPads:not([hidden])) #stBild{height:clamp(124px,calc(100dvh - 625px),330px)}
+ #stueckSpieler:has(#stStudio:not([hidden])) :is(.stNavigation,#stueckModus){margin:5px 0}
+}
+@media(orientation:landscape) and (min-width:900px){
+ #stuecke:has(#stStudio:not([hidden])){width:min(1170px,calc(100vw - 24px));padding:18px 20px}
+ #stueckSpieler:has(#stStudio:not([hidden])){margin-top:12px;column-gap:18px}
+ #stStudio #stBild{height:clamp(230px,calc(100dvh - 176px),546px)}
+ #stueckSpieler:has(#stStudio:not([hidden])) #stueckModus{margin-top:0}
+ #stStudio #stWinkel button{font-size:14px;min-height:42px}
+ #stStudio:not([hidden])~#stTab{--saite:clamp(17px,2.65dvh,23px)}
+ #stStudio:not([hidden])~#stTab .stZeile{font-size:13px;height:32px}
+ #stStudio:not([hidden])~#stTab .stSpalte{font-size:16px}
+ #stStudio:not([hidden])~#stTab .stSpalte strong{font-size:14px;height:20px}
+ #stStudio:not([hidden])~#stTab .stSaite strong{height:20px}
+ #stuecke :is(.stNavigation select,#stSpur,#stueckModus button,.stueckOptionen,#stueckStatus){font-size:14px}
+}
+
+/* Daniel führt durch die Takte. Im Unterricht bleiben nur die dafür
+   nötigen Tasten, das Tempo, die Kameras und die Tabulatur sichtbar. */
+#stLernen{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;padding:6px;background:#1e322e;border:1px solid #345048;border-radius:14px}
+#stLernInfo{flex:1;min-width:85px;padding:0 4px;font-size:13px;font-weight:650;color:#ade5d9;line-height:1.3}
+#stLernen button{padding:0 10px;min-height:38px;white-space:normal;font-size:13px;background:#304b43;border-radius:9px}
+#stLernen #stLernStart{background:var(--green);color:var(--ink)}
+.stGefuehrt #stLernInfo{flex-basis:100%;padding-block:3px}
+.stGefuehrt #stLernen button{flex:1 0 auto;padding:0 7px}
+#stuecke .stGefuehrt :is(#stueckModus,.stNavigation,#stueckPlay,#stLoop,#stPads,#stLehrer,.phLeiste,.stueckOptionen,#stueckTipps){display:none}
+@media(max-width:430px){
+ #stLernen{gap:4px;padding:5px;margin-block:5px}
+ #stLernen button,#stLernInfo{font-size:12px}
+ .stGefuehrt #stLernen button{padding:0 5px;min-height:36px}
+ #stuecke .stGefuehrt #stBild{height:clamp(140px,calc(100dvh - 582px),330px)}
+}
+@media(max-width:360px){.stGefuehrt #stLernen button{flex:1 0 44%}}

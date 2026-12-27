@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');const T=process.argv[2],P=process.argv[3];const pv=T==='live'?'':`preview_theme_id=${T}`;
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'de-CH'});const p=await c.newPage();
+if(pv)await p.goto('https://luxestyle.ch/?'+pv,{waitUntil:'domcontentloaded'});
+await p.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#preview-bar-iframe,#PBarNextFrameWrapper,#lx-cookie-banner{display:none!important}';document.head.append(s)}));
+await p.goto('https://luxestyle.ch/products/shirt-zum-selbstgestalten?'+pv,{waitUntil:'load'});await p.waitForTimeout(2500);await p.screenshot({path:P+'1.png'});
+const oben=()=>p.evaluate(()=>{const y=300;const e=document.elementsFromPoint(195,y).find(x=>x.tagName==='IMG')||document.elementFromPoint(195,y);const i=e.tagName==='IMG'?e:e.closest('slideshow-slide,.product-media-container')?.querySelector('img');return [(i?.currentSrc||'').split('/').pop().slice(0,60),i?.alt?.slice(0,60)]});
+console.log('Start',await oben());
+const k=await p.evaluate(()=>[...document.querySelectorAll('input[value="Schwarz"],[data-wert="Schwarz"]')].map(x=>x.outerHTML.slice(0,160)));console.log(k);
+const f=async w=>{const s=p.locator(`.lx-bildwahl__knopf[data-wert="${w}"]`).first();const l=await s.count()?s:p.locator(`label:has(input[value="${w}"])`).first();await l.scrollIntoViewIfNeeded();await l.tap();await p.waitForTimeout(3500);await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(600)};
+await f('Schwarz');console.log('Schwarz',await oben(),new URL(p.url()).searchParams.get('variant'));await p.screenshot({path:P+'2.png'});
+await f('Weiss');console.log('Weiss',await oben(),new URL(p.url()).searchParams.get('variant'));await p.screenshot({path:P+'3.png'});await b.close()})();

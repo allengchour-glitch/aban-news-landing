@@ -43,9 +43,11 @@ const out = process.env.FINAL_REPORT_DIR || "/tmp/aban-abschluss";
     }
     const url = base + "/neon-flug?mp=local&debug=1";
     await host.goto(url);
+    await host.locator("#andereWege").evaluate((e) => (e.open = true));
     await host.locator("#hostBtn").click();
     const code = await host.locator("#roomCode").innerText();
     await guest.goto(url);
+    await guest.locator("#andereWege").evaluate((e) => (e.open = true));
     await guest.locator("#joinToggle").click();
     await guest.locator("#roomInput").fill(code);
     await guest.locator("#joinForm button").click();

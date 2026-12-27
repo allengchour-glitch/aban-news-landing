@@ -1,0 +1,101 @@
+/* Aether Run 3D – Hülle v1.1: Glas-/Glow-Stil über der dunklen Äther-Welt
+   (Cyan/Orange). Gleiche Struktur/Bedienung wie v1, nur veredelt. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05070d; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e8f4ff; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+#kopf { display: flex; justify-content: space-between; align-items: flex-start; padding: calc(10px + env(safe-area-inset-top)) 14px 0; }
+#werte { display: flex; gap: 14px; align-items: baseline; padding: 7px 14px 8px; border-radius: 14px;
+  background: rgba(8, 13, 24, .48); border: 1px solid rgba(140, 230, 255, .16);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
+  backdrop-filter: blur(8px) saturate(1.3); -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+#hDistanz { font-size: 26px; letter-spacing: .02em; }
+#hPunkte { font-size: 17px; color: #ffd76a; text-shadow: 0 0 12px rgba(255, 215, 106, .45), 0 2px 8px rgba(0,0,0,.8); }
+#hTempo { font-size: 13px; color: #16faff; letter-spacing: .12em; text-shadow: 0 0 10px rgba(22, 250, 255, .5), 0 2px 8px rgba(0,0,0,.8); }
+#hLeben { font-size: 15px; color: #ff9036; text-shadow: 0 0 10px rgba(255, 144, 54, .55); }
+#bPause { pointer-events: auto; background: rgba(10,16,28,.6); color: #e8f4ff; border: 1px solid rgba(22,250,255,.35);
+  border-radius: 12px; width: 44px; height: 44px; font-size: 15px; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+#bPause:hover { border-color: rgba(22,250,255,.75); box-shadow: 0 0 16px rgba(22,250,255,.3); }
+#hStufe { padding: 6px 16px 0; font-size: 12px; letter-spacing: .18em; color: rgba(232,244,255,.65); text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+#hResonanz { margin: 8px 14px 0; height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; max-width: 420px;
+  border: 1px solid rgba(255,255,255,.10); box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
+#hResonanzFuell { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #16faff, #ff9036);
+  box-shadow: 0 0 10px rgba(22,250,255,.55); transition: width .15s linear; }
+#hResonanz.overdrive #hResonanzFuell { background: linear-gradient(90deg, #ffd76a, #ff9036); box-shadow: 0 0 16px #ff9036; }
+#banner { position: absolute; top: 24%; left: 50%; transform: translateX(-50%); font-size: clamp(20px, 5vw, 34px);
+  font-weight: 800; letter-spacing: .08em; color: #fff; text-shadow: 0 0 22px rgba(22,250,255,.85), 0 0 46px rgba(255,144,54,.35), 0 2px 10px rgba(0,0,0,.7);
+  white-space: nowrap; animation: bannerEin .25s ease-out; }
+#nah { position: absolute; top: 58%; left: 50%; transform: translateX(-50%); font-size: 17px; font-weight: 700;
+  color: #ffd76a; text-shadow: 0 0 14px rgba(255,215,106,.6), 0 2px 8px rgba(0,0,0,.8); animation: bannerEin .15s ease-out; }
+@keyframes bannerEin { from { opacity: 0; transform: translateX(-50%) scale(.92); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+
+/* ---------- Blätter (Menü & Overlays) ---------- */
+main#menue, .deck { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  padding: 18px; overflow-y: auto;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 118%, rgba(255,144,54,.20), transparent 62%),
+    radial-gradient(ellipse 55% 38% at 82% -6%, rgba(22,250,255,.13), transparent 60%),
+    radial-gradient(ellipse 45% 32% at 10% 4%, rgba(185,140,255,.10), transparent 60%),
+    linear-gradient(rgba(5,8,14,.50), rgba(5,8,14,.74)); }
+main#menue[hidden], .deck[hidden] { display: none; }
+.blatt { width: min(560px, 100%); text-align: center; }
+main#menue .blatt { background: linear-gradient(160deg, rgba(17,26,46,.72), rgba(8,12,24,.80));
+  border: 1px solid rgba(120,235,255,.22); border-radius: 26px; padding: 30px 28px 26px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 46px rgba(22,250,255,.07), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(14px) saturate(1.25); -webkit-backdrop-filter: blur(14px) saturate(1.25); }
+.deck .blatt, section.deck { flex-direction: column; }
+section.deck { text-align: center; background:
+    radial-gradient(ellipse 70% 45% at 50% 118%, rgba(255,144,54,.16), transparent 62%),
+    radial-gradient(ellipse 55% 38% at 82% -6%, rgba(22,250,255,.11), transparent 60%),
+    linear-gradient(rgba(5,8,14,.62), rgba(5,8,14,.82));
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.reihe { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #16faff; margin: 0 0 6px;
+  text-shadow: 0 0 12px rgba(22,250,255,.5); }
+h1 { font-size: clamp(52px, 13vw, 92px); line-height: .92; margin: 0 0 10px; font-weight: 900; letter-spacing: .01em; color: #f4faff;
+  text-shadow: 0 0 14px rgba(190,240,255,.35), 0 0 38px rgba(22,250,255,.35), 0 4px 22px rgba(0,0,0,.6); }
+h1 em { font-style: normal; color: #ffab4d; text-shadow: 0 0 16px rgba(255,150,50,.45), 0 0 38px rgba(255,144,54,.45), 0 4px 22px rgba(0,0,0,.6); }
+h2 { font-size: clamp(30px, 7vw, 44px); margin: 0 0 8px; text-shadow: 0 0 20px rgba(22,250,255,.25), 0 3px 14px rgba(0,0,0,.6); }
+#spruch { color: rgba(232,244,255,.88); line-height: 1.5; margin: 0 auto 20px; max-width: 46ch; }
+button, a.knopf { font: inherit; color: #e8f4ff; background: linear-gradient(165deg, rgba(24,38,64,.88), rgba(12,20,36,.9));
+  border: 1px solid rgba(22,250,255,.30); border-radius: 14px; padding: 12px 16px; cursor: pointer; text-decoration: none; display: inline-block;
+  box-shadow: 0 8px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+button small, a.knopf small { display: block; font-size: 12px; color: rgba(232,244,255,.6); margin-top: 3px; font-weight: 400; }
+button:hover, a.knopf:hover { border-color: rgba(22,250,255,.75); box-shadow: 0 0 18px rgba(22,250,255,.28), 0 8px 22px rgba(0,0,0,.35); transform: translateY(-1px); }
+button.gross { display: block; width: 100%; font-size: 24px; font-weight: 800; letter-spacing: .1em; padding: 16px;
+  background: linear-gradient(135deg, rgba(22,250,255,.30), rgba(255,144,54,.32));
+  border-color: rgba(255,215,106,.6); margin-bottom: 14px;
+  box-shadow: 0 0 26px rgba(255,144,54,.30), 0 0 14px rgba(22,250,255,.22), 0 10px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.14);
+  text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+button.gross:hover { box-shadow: 0 0 34px rgba(255,144,54,.45), 0 0 20px rgba(22,250,255,.3), 0 10px 26px rgba(0,0,0,.4); }
+.stufen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.stufe-btn { font-weight: 700; }
+.stufe-btn .best { display: block; font-size: 11.5px; color: #ffd76a; margin-top: 5px; font-weight: 400; min-height: 14px; }
+.paar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.klein { font-size: 13px; color: rgba(232,244,255,.62); line-height: 1.45; }
+.ehrlich { margin-top: 14px; }
+.regeln { text-align: left; line-height: 1.65; max-width: 48ch; margin: 0 auto 12px; padding-left: 20px; }
+.zahlen { display: flex; gap: 26px; justify-content: center; margin: 14px 0; }
+.zahlen div { display: flex; flex-direction: column; padding: 10px 16px; border-radius: 16px;
+  background: rgba(10,17,30,.55); border: 1px solid rgba(140,230,255,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+.zahlen b { font-size: 26px; color: #ffd76a; text-shadow: 0 0 12px rgba(255,215,106,.4); }
+.zahlen span { font-size: 12px; color: rgba(232,244,255,.6); letter-spacing: .1em; text-transform: uppercase; }
+.auszeichnung { color: #ff9036; font-weight: 700; min-height: 1.2em; margin: 4px 0; text-shadow: 0 0 12px rgba(255,144,54,.4); }
+.einstellungen { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin: 18px auto 8px; max-width: 340px; text-align: left; }
+.einstellungen label { display: flex; gap: 9px; align-items: center; cursor: pointer; }
+#pause .gross, #ergebnis .gross { margin-top: 10px; }
+#pause button:not(.gross), #ergebnis button:not(.gross) { margin: 4px; }
+#fatal { position: fixed; inset: 0; z-index: 20; background: radial-gradient(ellipse at 50% 110%, rgba(255,144,54,.14), transparent 60%), #0a0d14; color: #e8f4ff; text-align: center; padding: 40px 20px; }
+@media (max-width: 520px) {
+  .stufen { grid-template-columns: 1fr; }
+  #hDistanz { font-size: 21px; }
+  #werte { gap: 9px; padding: 6px 11px 7px; }
+  main#menue .blatt { padding: 24px 18px 20px; }
+}

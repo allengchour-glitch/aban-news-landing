@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T20:44:45Z",
+ "stand": "2026-12-27T11:07:21Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,84 +18,76 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Perplexity raises at $35 billion valuation with participation from Nvidia",
-   "u": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-14T20:41:52Z",
-   "s": "Perplexity's pivot to enterprise AI is working.",
-   "sprache": "en"
-  },
-  {
-   "t": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-   "u": "https://openai.com/index/norad-tracks-santa-2026",
-   "q": "OpenAI",
-   "d": "2026-12-14T20:00:00Z",
-   "s": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
-   "sprache": "en"
-  },
-  {
-   "t": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
-   "u": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-14T19:38:11Z",
-   "s": "Skydive allows you to control your computer by speaking to OpenAI's models directly.",
-   "sprache": "en"
-  },
-  {
-   "t": "iOS 27.3: Diese Neuerungen gibt es jetzt für iPhone & Co.",
-   "u": "https://www.heise.de/news/iOS-27-3-Release-Das-ist-neu-auf-iPhones-Macs-und-iPads-11560493.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-14T18:19:00Z",
-   "s": "Mit den Updates liefert Apple neue Funktionen – auch umstrittene. Im Zentrum stehen das iPhone Duo und KI, in Deutschland fehlt manches davon.",
-   "sprache": "de"
-  },
-  {
-   "t": "The AI clone economy",
-   "u": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-14T18:07:49Z",
-   "s": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Bria…",
-   "sprache": "en"
-  },
-  {
-   "t": "Meet Skydive",
-   "u": "https://openai.com/index/meet-skydive",
-   "q": "OpenAI",
-   "d": "2026-12-14T18:00:00Z",
-   "s": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
-   "sprache": "en"
-  },
-  {
-   "t": "heise+ | Expertentalk: Lokale KI einrichten",
-   "u": "https://www.heise.de/ratgeber/Expertentalk-Lokale-KI-einrichten-11553325.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
-   "q": "heise",
-   "d": "2026-12-14T18:00:00Z",
-   "s": "KI lokal auf dem eigenen Rechner einrichten: Im Live-Expertentalk am Mittwoch, 16. Dezember 2026, beantworten wir ab 17.30 Uhr Ihre Fragen. Schalten Sie ein!",
-   "sprache": "de"
-  },
-  {
-   "t": "(g+) KI und IT-Sicherheit: Der wahre Preis der jüngsten Cyberpanik",
-   "u": "https://www.golem.de/news/ki-und-it-sicherheit-der-wahre-preis-der-juengsten-cyberpanik-2612-216366.html",
+   "t": "Hackintosh 2.0: Projekt bringt MacOS 27 auf Raspberry Pi 5 und Ampere-CPU",
+   "u": "https://www.golem.de/news/hackintosh-2-0-projekt-bringt-macos-27-auf-raspberry-pi-5-und-ampere-cpu-2612-216742.html",
    "q": "Golem",
-   "d": "2026-12-14T17:00:02Z",
-   "s": "Zwischen Alarmismus und Verharmlosung: Die Financial Times erklärt, was uns das Jahr-2000-Problem für die KI-Ära lehrt. Von Richard Waters (KI, Bruce Schneier)",
+   "d": "2026-12-27T10:58:01Z",
+   "s": "Der Hackintosh ist doch nicht tot: Mit KI bringen Entwickler Apples Betriebssystem auf den Raspberry Pi 5 sowie weitere ARM-Plattformen. (MacOS, Apple)",
    "sprache": "de"
   },
   {
-   "t": "KI-Agenten: Warum Lob bei KI bessere Ergebnisse bringen kann",
-   "u": "https://www.golem.de/news/ki-agenten-warum-lob-bei-ki-bessere-ergebnisse-bringen-kann-2612-216354.html",
+   "t": "KI schickt immer mehr Menschen zum Giftnotruf",
+   "u": "https://www.heise.de/news/KI-Hinweise-treiben-Anrufe-beim-Giftnotruf-in-die-Hoehe-11572047.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-27T10:42:00Z",
+   "s": "Bei Fragen zu Pflanzen, Nahrung oder Chemikalien wird oft KI befragt. Das hat deutliche Auswirkungen für die Experten beim Giftnotruf.",
+   "sprache": "de"
+  },
+  {
+   "t": "Tanium Converge 2026: Dem KI-Wildwuchs begegnen",
+   "u": "https://www.heise.de/hintergrund/Tanium-Converge-2026-Dem-KI-Wildwuchs-begegnen-11571853.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-27T09:48:00Z",
+   "s": "Endpoint-Security-Spezialist Tanium nutzte seine Hauskonferenz, um Kurs in Richtung Agentic Defense zu setzen. Das hat auch mit den Usern zu tun. Ein Rückblick.",
+   "sprache": "de"
+  },
+  {
+   "t": "Universitäten: China setzt auf KI-Studiengänge statt auf Geisteswissenschaften",
+   "u": "https://www.golem.de/news/universitaeten-china-setzt-auf-ki-studiengaenge-statt-auf-geisteswissenschaften-2612-216741.html",
    "q": "Golem",
-   "d": "2026-12-14T14:21:02Z",
-   "s": "Ermutigende Prompts könnten KI-Agenten bei komplexen Aufgaben zu besseren Ergebnissen und mehr Ausdauer verhelfen. (LLM, KI)",
+   "d": "2026-12-27T09:39:02Z",
+   "s": "Chinas Führung will bei Technik an den USA vorbeiziehen. Um das zu ermöglichen, sollen die Absolventenzahlen technischer Studiengänge steigen. (Bildung, Roboter)",
    "sprache": "de"
   },
   {
-   "t": "The Download: AI clones of doctors and not-quite-breakthroughs",
-   "u": "https://www.technologyreview.com/2026/12/14/1152778/the-download-the-download-ai-doctor-clones-not-quite-breakthroughs/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-14T13:10:00Z",
-   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Doctors are getting paid $500 an hour to create AI clones of t…",
+   "t": "Methan-Lecks: Das unterschätzte Klimaproblem hinter dem KI-Boom",
+   "u": "https://t3n.de/news/methan-lecks-das-unterschaetzte-klimaproblem-hinter-dem-ki-boom-1779661/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-27T07:30:41Z",
+   "s": "Zahlreiche Rechenzentrums-Pläne in den USA sehen vor, die Anlagen netzunabhängig mit Strom zu versorgen – mithilfe spezieller Gasmotoren. Und genau das könnte eweiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "Kostenlose Lightroom-Alternativen: Diese Open-Source-Tools solltet ihr kennen",
+   "u": "https://t3n.de/news/lightroom-alternativen-gratis-open-source-1771363/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-27T07:00:00Z",
+   "s": "Der Traum der kostenlosen, KI-generierten Lightroom-Alternative entpuppt sich bei genauerer Betrachtung leider doch als Luftschloss. Aber es gibt durchaus einigweiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+   "u": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-26T21:30:32Z",
+   "s": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto e…",
    "sprache": "en"
+  },
+  {
+   "t": "Study finds AI chatbots abandon safe medical advice when users push back",
+   "u": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-26T18:25:12Z",
+   "s": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+   "sprache": "en"
+  },
+  {
+   "t": "Im Livestream oder vor Ort: 17 spannende Vorträge auf dem Chaos Communication Congress",
+   "u": "https://netzpolitik.org/2026/im-livestream-oder-vor-ort-17-spannende-vortraege-auf-dem-chaos-communication-congress/",
+   "q": "netzpolitik.org",
+   "d": "2026-12-25T07:08:51Z",
+   "s": "Szene vom 37C3. – CC-BY-NC 2.0: Karol Roller, Bearbeitung: netzpolitik.orgStudierende stürzen einen Autokraten, Aktivist*innen entlarven einen Spitzel und Betriebsräte bekämpfen KI. Wer nicht zu den V…",
+   "sprache": "de"
   }
  ]
 }

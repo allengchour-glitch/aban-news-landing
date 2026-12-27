@@ -1,0 +1,9 @@
+import sys,json;sys.path.insert(0,'/tmp/claude-0/s/427061884732/scratchpad/bildmodell/skripte')
+from modell import *
+B='/tmp/claude-0/s/427061884732/scratchpad/bildmodell/'
+T={'schuh2':['an On Cloud running shoe with hollow cloud pods in the sole','a Hoka running shoe with thick sole','a Salomon trail shoe','a Skechers shoe','a Birkenstock sandal with two buckles','a sandal with Louis Vuitton monogram pattern','a slide with Gucci GG or Dior oblique pattern','a Balenciaga Speed sock sneaker','a MLB sneaker with NY logo','a Dr. Martens boot with yellow stitching','a Christian Louboutin red sole heel','a Valentino Rockstud heel','a Hermes H sandal','an Alexander McQueen oversized sneaker','a Lacoste sneaker with crocodile','a Tommy Hilfiger shoe with flag logo','an Isabel Marant wedge sneaker','a Moon Boot snow boot','a Bape Sta sneaker with star','a Fila Disruptor sneaker'],
+'spiel':['a retro game console with preinstalled games','a Nintendo Switch joy-con controller','a PlayStation controller','an Xbox controller','a Super Mario character','a Zelda logo or Hylian crest','a Nintendo Game Boy','a game stick for TV with many games','a Lego style minifigure','a Rubik cube'],
+'uhr2':['a watch that looks like Patek Philippe Nautilus','a watch that looks like Rolex Submariner or Daytona','a watch that looks like Audemars Piguet Royal Oak','a watch that looks like Casio G-Shock','a watch that looks like Rado','a watch with Mickey Mouse or cartoon on the dial','a pilot watch that looks like Breitling or IWC','a watch that looks like Cartier Santos or Tank','a smartwatch that looks like Apple Watch Ultra','a children GPS phone watch']}
+P=json.load(open(B+'prompts.json'));Z=np.load(B+'prompts.npy');neu=[(k,x) for k,l in T.items() for x in l if [k,x] not in P]
+if neu:Z=np.concatenate([Z,Text()([x for _,x in neu])]);P+=[list(x) for x in neu];np.save(B+'prompts.npy',Z);json.dump(P,open(B+'prompts.json','w'))
+print(len(P),Z.shape)

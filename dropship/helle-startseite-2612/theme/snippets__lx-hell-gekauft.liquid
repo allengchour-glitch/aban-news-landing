@@ -1,0 +1,22 @@
+{%- comment -%}LX-HELL-2612: «Gern gekauft». Nur Produkte, die seit dem 1.11.2026 wirklich bestellt wurden (Einstellung hell_gekauft). Ausverkaufte und gesperrte Ware entfällt.{%- endcomment -%}
+{%- assign stops = 'google-policy-flag,nicht-live,18plus,adult,gmc-adult,compliance-pruefen,verdeckte-ueberwachung,medizinprodukt,social-pause,-raus-,geprueft-gesperrt,marge-verlust,verlust-auto,us-netzteil,nicht-versendbar' | split: ',' -%}
+{%- assign n = 0 -%}
+{%- capture karten -%}{%- for p in produkte limit: 8 -%}{%- capture ok -%}{% render 'lx-rot-ok', p: p, stops: stops %}{%- endcapture -%}{%- assign ok = ok | strip -%}{%- if ok == '1' -%}{%- assign n = n | plus: 1 -%}{% render 'lx-edit-karte', p: p, sid: sid %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- if n >= 4 -%}
+{%- liquid
+  assign t1 = 'Aus echten Bestellungen'
+  assign t2 = 'Gern gekauft'
+  if request.locale.iso_code == 'fr'
+    assign t1 = 'D’après de vraies commandes'
+    assign t2 = 'Souvent achetés'
+  elsif request.locale.iso_code == 'en'
+    assign t1 = 'From real orders'
+    assign t2 = 'Often bought'
+  endif
+-%}
+<style>.lx-home .lx-edit-product-info h3{hyphens:auto;overflow-wrap:break-word}</style>
+<section class="lx-product-edit lx-section" id="lx-hell-gekauft" aria-labelledby="lx-hell-gekauft-t">
+  <div class="lx-section-heading"><div><p class="lx-eyebrow">{{ t1 }}</p><h2 id="lx-hell-gekauft-t">{{ t2 }}</h2></div></div>
+  <div class="lx-edit-product-grid" style="--lx-edit-columns:4" tabindex="0" role="region" aria-label="{{ t2 }}">{{ karten }}</div>
+</section>
+{%- endif -%}

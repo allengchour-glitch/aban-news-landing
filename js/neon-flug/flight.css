@@ -143,7 +143,7 @@ select {
   position: absolute;
   inset: 0;
   background: linear-gradient(120deg, #0c1e2d, #554442);
-  background-image: url("/assets/neon-flug/aether-cover-v1.webp");
+  background-image: url("/assets/neon-flug/perihelion-v1.webp");
   background-size: cover;
   background-position: center;
   animation: arrival 2s ease-out both;
@@ -1469,3 +1469,366 @@ body.overdrive .resonance-track i {
     margin: 6px 0;
   }
 }
+/* Auf dem Handy bleibt der Korridor zwischen Horizont und Gleitern frei. */
+@media (orientation:portrait) and (max-width: 800px) {
+  .team-hud{top:clamp(104px,14vh,124px);padding:7px 10px;gap:10px;left:4.5vw;right:4.5vw;justify-content:space-between;border-radius:10px}
+  .team-hud .health-block{gap:6px}
+  .team-hud .health-block strong{font-size:11px;letter-spacing:1px;margin:2px 0}
+  .team-hud .score-hud strong{font-size:15px;margin:0}
+  .resonance-hud{position:absolute;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));left:4.5vw;right:4.5vw;width:auto;padding:8px 12px;border-radius:10px;display:grid;grid-template-columns:1fr auto;column-gap:15px;align-items:center}
+  #resonanceHint{display:none}
+  .resonance-track{grid-column:1; margin:4px 0 0}
+  .flight-feedback{grid-column:2;grid-row:1/3;margin:0;border:0;padding:0;flex-direction:column;font-size:10px}
+  #trainingLabel{display:none}
+  #notice{top:62%;font-size:14px;letter-spacing:2px}
+}
+/* Navigation and instruments share a single safe area during flight. */
+body:has(#hud:not([hidden])) {
+  --edge: max(16px, 3vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --top: max(13px, env(safe-area-inset-top));
+  --base: calc(17px + env(safe-area-inset-bottom));
+}
+body:has(#hud:not([hidden])) .masthead {
+  inset: var(--top) calc(var(--edge) + 50px) auto auto;
+  width: auto;
+  padding: 0;
+  height: 42px;
+}
+body:has(#hud:not([hidden])) :is(.wordmark, #connectionLabel, .status-dot),
+#hud #trainingLabel {
+  display: none;
+}
+body:has(#hud:not([hidden])) .mast-right {
+  gap: 8px;
+}
+body:has(#hud:not([hidden])) .icon,
+#hud #pauseBtn {
+  display: grid;
+  place-items: center;
+  background: #06152e80;
+  border: 1px solid #bedfff55;
+  border-radius: 50%;
+  width: 42px;
+  min-width: 0;
+  height: 42px;
+  min-height: 0;
+  padding: 0;
+  color: white;
+  font-size: 17px;
+}
+body:has(#hud:not([hidden])) #soundBtn {
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+}
+#hud #pauseBtn {
+  position: absolute;
+  top: var(--top);
+  right: var(--edge);
+}
+#hud {
+  background: linear-gradient(
+    #030921ee,
+    transparent 20%,
+    transparent 78%,
+    #040a1fbf
+  );
+  color: white;
+  font: bold 10px Arial;
+  letter-spacing: 1.6px;
+  text-shadow: 0 1px 4px #051333;
+  font-variant-numeric: tabular-nums;
+}
+.telemetry {
+  position: absolute;
+  top: var(--top);
+  left: var(--edge);
+  right: calc(var(--edge) + 58px);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 4vw, 64px);
+}
+.route {
+  flex: 1;
+  max-width: 340px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+}
+#hudChapter {
+  text-transform: uppercase;
+  letter-spacing: 1.9px;
+}
+#distance {
+  font-size: 17px;
+  letter-spacing: 0;
+  color: #91ffff;
+}
+.course {
+  height: 3px;
+  grid-column: span 2;
+  background: #acc8fc4d;
+}
+.course i {
+  display: block;
+  height: 100%;
+  background: #62f2ff;
+  box-shadow: 0 0 8px cyan;
+  position: relative;
+}
+.course i:after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2px;
+  background: white;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+}
+.crew {
+  display: flex;
+  gap: 16px;
+  color: #7ffaff;
+}
+.crew > div + div {
+  color: #ffb476;
+}
+.crew strong,
+.points strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.points {
+  margin-left: auto;
+  text-align: right;
+  color: #acbedd;
+}
+.points strong {
+  font-size: 23px;
+  color: white;
+  font-style: italic;
+}
+.power,
+.thrusters {
+  position: absolute;
+  bottom: var(--base);
+}
+.power {
+  left: var(--edge);
+  width: clamp(130px, 23vw, 225px);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+#hud #comboValue {
+  font-size: 16px;
+  font-style: italic;
+  color: white;
+  letter-spacing: 2px;
+}
+.power .resonance-track {
+  margin: 7px 0;
+  height: 6px;
+  transform: skewX(-25deg);
+  mask: repeating-linear-gradient(
+    90deg,
+    black 0 calc(10% - 2px),
+    transparent calc(10% - 2px) 10%
+  );
+}
+.power #resonanceFill {
+  height: 100%;
+  background: #51f7ff;
+}
+.power strong {
+  color: #77efff;
+  font-size: 12px;
+}
+#hud .thrusters {
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+#hud .flight-actions {
+  gap: 12px;
+  align-items: center;
+}
+#hud .flight-actions button {
+  width: 68px;
+  height: 68px;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  letter-spacing: 1px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 9px;
+  color: #92faff;
+  border: 1px solid currentColor;
+  background: linear-gradient(#0d304cbb, #063858a6);
+  box-shadow:
+    inset 0 0 0 4px #041126,
+    inset 0 0 20px #28d0ff59;
+}
+#hud .flight-actions button[hidden] {
+  display: none;
+}
+#hud .flight-actions svg {
+  width: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+#hud #dashBtn {
+  color: #ffcc92;
+  background: linear-gradient(#69293b99, #853e2c99);
+  box-shadow:
+    inset 0 0 0 4px #160f23,
+    inset 0 0 25px #ffab4b66;
+}
+#hud #dashFill {
+  bottom: 7px;
+}
+#hud #notice {
+  top: 26%;
+  text-shadow:
+    0 1px 6px #130b1c,
+    0 0 12px #071328;
+  color: white;
+}
+@media (max-width: 1000px) {
+  #hud #controlHint {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .telemetry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 18px;
+  }
+  .route {
+    max-width: none;
+  }
+  .crew {
+    grid-row: 2;
+    gap: 22px;
+  }
+  .crew strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 540px) {
+  .telemetry {
+    right: var(--edge);
+    gap: 12px;
+  }
+  .route {
+    grid-column: span 2;
+    margin-right: 56px;
+  }
+  .points {
+    grid-row: 2;
+  }
+  #hudChapter {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  #hud .flight-actions {
+    gap: 7px;
+  }
+  #hud .flight-actions button {
+    width: 58px;
+    height: 58px;
+    font-size: 8px;
+  }
+  #hud .power {
+    width: 112px;
+    font-size: 8px;
+  }
+  #hud .power strong {
+    font-size: 10px;
+  }
+  #hud:has(#fireBtn:not([hidden])) .power {
+    bottom: calc(var(--base) + 70px);
+  }
+}
+@media (max-height: 500px) {
+  body:has(#hud:not([hidden])) {
+    --top: max(6px, env(safe-area-inset-top));
+    --base: max(7px, env(safe-area-inset-bottom));
+  }
+  #hud .flight-actions button {
+    width: 54px;
+    height: 54px;
+    font-size: 8px;
+  }
+  #hud .flight-actions svg {
+    width: 18px;
+  }
+  #hud .telemetry {
+    display: flex;
+    gap: 12px;
+  }
+  #hud .crew {
+    gap: 9px;
+    font-size: 8px;
+  }
+  #hud .crew strong {
+    font-size: 11px;
+  }
+  #hud .route {
+    margin: 0;
+  }
+  #hud #notice {
+    top: 18%;
+    font-size: 12px;
+  }
+}
+#hud #resonanceHint {display:inline}
+#hud .power #heatValue {margin-top:5px}
+@media(max-width:360px){#hud #notice{font-size:11px;letter-spacing:1px}}
+/* Im Flug steht oben rechts nur der Pausenknopf. Ton und Einstellungen kommen in der Pause wieder. */
+body:has(#hud:not([hidden])):not(:has(#pauseScreen:not([hidden]))) .mast-right {display:none}
+body:has(#pauseScreen:not([hidden])) #hud > * {visibility:hidden}
+a.secondary {text-decoration:none}
+.narrow > :is(.primary, .secondary) {margin:0 10px 10px 0}
+
+#beamWarning {
+  position:absolute;
+  top:26%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:#fff5de;
+  background:linear-gradient(90deg,transparent,#8a0c20f5 14% 86%,transparent);
+  padding:8px 32px;
+  width:max-content;
+  letter-spacing:.09em;
+  font-size:clamp(10px,1.6vw,16px);
+  font-weight:900;
+}
+#hud:has(#beamWarning:not([hidden])) #notice { visibility:hidden }
+
+.freeKeys,body:not(.freeOrbit) .flightManual,body:not(.freeOrbit) #hud .orbitButton,.freeOrbit .brief-note,.freeOrbit #controlHint {display:none!important}
+.freeOrbit .flightManual {display:block!important;line-height:1.5;color:#b2c8da;font-size:14px}
+.freeOrbit #hud .orbitButton {font-size:19px;color:#b4f7ff;background:radial-gradient(ellipse at bottom,#13475cbd,#0c172aab);border:1px solid #91daf680;touch-action:none}
+.orbitButton small{font-size:8px;font-weight:800}
+.freeOrbit #hud .orbitButton:active{background:#256f90}
+@media(min-width:1390px) and (pointer:fine){.freeOrbit .freeKeys{display:block!important;font-size:10px;color:#c8dbe7}}
+@media(max-width:650px){.freeOrbit #hud .power{bottom:calc(var(--base) + 73px)}.freeOrbit #hud .flight-actions button{width:clamp(46px,14vw,59px);height:clamp(46px,14vw,59px)}}
+#duelBtn {width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#ffcfad;border:1px solid #ffab7666;background:linear-gradient(105deg,#3c2132dc,#301935ba 55%,#101830);padding:13px 17px;margin-top:10px;border-radius:12px;letter-spacing:.11em;font-size:12px}
+#duelBtn span{font-size:10px;color:#ffe3cd}
+#duelBtn:hover{border-color:#ffd6b0;background:#4e272e}
+.inDuel .result-stats,.inDuel .flightManual,.inDuel .freeKeys,body.inDuel.freeOrbit .flightManual,body.inDuel.freeOrbit .freeKeys{display:none!important}
+.inDuel #rescueBtn{color:#ffcc97;border-color:#ff924f}
+.inDuel #medal{letter-spacing:.12em;color:#ffd8b1}
+.inDuel .brief-grid{display:none!important}
+@media(max-width:420px){body.inDuel #hud .flight-actions {gap:5px}body.inDuel.freeOrbit #hud .flight-actions button {width:clamp(42px,15vw,55px);height:clamp(42px,15vw,55px);font-size:9px}}

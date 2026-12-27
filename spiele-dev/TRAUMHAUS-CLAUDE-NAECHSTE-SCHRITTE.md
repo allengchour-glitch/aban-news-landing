@@ -1,4 +1,8 @@
 # Traumhaus – nächste Schritte für Claude Code
+> **ARCHIVIERT am 22.12.2026** (Besitzer: «traumhaus in archiv, simulation wird besser aber noch
+> ned fertig»). Diese Datei ist vom 16.11.2026 und **nicht der aktuelle Stand**. Aktueller Einstieg:
+> [TRAUMHAUS-ARCHIV.md](TRAUMHAUS-ARCHIV.md).
+
 
 Stand: 16.11.2026. Letzter Besitzerauftrag: laufende Änderungen fertigstellen, Memory regelmässig teilen und anschliessend nur weitere Verbesserungen für Claude Code suchen. Die folgenden Vorschläge sind **nicht umgesetzt**. Zuerst den aktuellen Stand in [der Übergabe](CLAUDE-UEBERGABE-TRAUMHAUS.md) und PR #3216 prüfen; bereits erledigte Korrekturen nicht erneut anwenden.
 

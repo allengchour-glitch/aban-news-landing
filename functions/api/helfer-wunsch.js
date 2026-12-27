@@ -1,6 +1,5 @@
-// POST /api/helfer-wunsch {text} — ein Kunde schickt einen Wunsch oder eine Idee. Der Text geht nur per Telegram
-// an das Team (mit Paket, ohne Namen, E-Mail oder Kundennummer) und wird NICHT gespeichert; gezählt wird je Monat.
-import { json, bereit, kontoAusSchluessel, zaehlen, telegram, monat } from "../_helfer.mjs";
+// Der einzige Zustellweg war Telegram. Keine Wunschtexte speichern oder als zugestellt zählen.
+import { json, bereit, kontoAusSchluessel, zaehlen } from "../_helfer.mjs";
 
 export const WUNSCH_MIN = 10, WUNSCH_MAX = 800, WUNSCH_PRO_TAG = 3;
 
@@ -13,9 +12,6 @@ export async function onRequestPost({ request, env }) {
   if (text.length < WUNSCH_MIN) return json({ ok: false, fehler: "Bitte etwas mehr schreiben (mindestens 10 Zeichen)." }, 400);
   if (text.length > WUNSCH_MAX) return json({ ok: false, fehler: `Bitte höchstens ${WUNSCH_MAX} Zeichen.` }, 400);
   const tag = new Date().toISOString().slice(0, 10);
-  if (!(await zaehlen(env, `wunsch:${k.kunde}:${tag}`, WUNSCH_PRO_TAG, 86400))) return json({ ok: false, fehler: "Für heute sind genug Wünsche eingegangen. Morgen gerne wieder." }, 429);
-  const gesendet = await telegram(env, `KI-Helfer Kundenwunsch (Paket ${k.plan || "?"}):\n${text}`);
-  if (!gesendet) return json({ ok: false, fehler: "Der Wunsch konnte gerade nicht zugestellt werden. Bitte später erneut versuchen." }, 503);
-  try { const key = `wuensche:${monat()}`; await env.HELFER_KV.put(key, String(parseInt((await env.HELFER_KV.get(key)) || "0", 10) + 1)); } catch {}
-  return json({ ok: true });
+  if (!(await zaehlen(env, `wunsch:${k.kunde}:${tag}`, WUNSCH_PRO_TAG, 86400))) return json({ ok: false, fehler: "Für heute ist das Anfragelimit erreicht." }, 429);
+  return json({ ok: false, fehler: "Dein Wunsch wurde nicht gesendet. Bitte nutze die Kontaktseite." }, 503);
 }

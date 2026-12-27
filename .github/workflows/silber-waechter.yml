@@ -16,7 +16,7 @@ name: "Silber-Wächter (Feingehaltsangaben auf Entwurf)"
 # Rücknahme eines Laufs: 1) dropship/SILBER-WAECHTER-FREI.txt löschen, 2) Artefakt «silber-waechter-protokoll» laden, 3) SICHERUNG=<Pfad>/silber-sicherung.json ZURUECK=1 LIVE=1 node dropship/silber-bazg-1711/apply.mjs
 #    (ohne SICHERUNG liest apply.mjs die Sicherung vom 17.11. und stellt die 411 Produkte der Edelmetall-Aktion zurück).
 # Irrtümer: ein Produkt, das KEINE Feingehaltsangabe macht (Verneinung, Fremdwort), steht in dropship/silber-bazg-1711/ausnahmen.json und wird nie angefasst.
-# Meldung per Telegram nur bei Treffern oder Fehlern. Zeitplan: einmal täglich 05:29 UTC (nicht neben Schaufenster 04:41, Lager-Wächter 05:17).
+# Zeitplan: einmal täglich 05:29 UTC (nicht neben Schaufenster 04:41, Lager-Wächter 05:17).
 
 on:
   schedule:
@@ -27,11 +27,6 @@ on:
         description: 'Wirklich auf Entwurf setzen (nur mit Freigabedatei dropship/SILBER-WAECHTER-FREI.txt); sonst nur lesen'
         type: boolean
         default: false
-      immer_melden:
-        description: 'Auch bei «keine Treffer» melden (Test des Meldewegs)'
-        type: boolean
-        default: false
-
 permissions:
   contents: read
 
@@ -120,7 +115,7 @@ jobs:
           echo "rc=$?" >> "$GITHUB_OUTPUT"
           exit 0
 
-      - name: Melden (Telegram) und Lauf bewerten
+      - name: Zusammenfassung schreiben und Lauf bewerten
         if: always()
         env:
           LISTE_RC: ${{ steps.lesen.outputs.rc }}
@@ -128,9 +123,6 @@ jobs:
           MODUS: ${{ steps.modus.outputs.live == '1' && 'live' || 'lesen' }}
           FREIGABE: ${{ steps.modus.outputs.frei == '1' && '1' || '' }}
           LAUFLINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          ALWAYS_NOTIFY: ${{ inputs.immer_melden && '1' || '' }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           node dropship/silber-bazg-1711/melden.mjs 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           exit "${PIPESTATUS[0]}"

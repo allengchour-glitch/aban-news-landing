@@ -25,35 +25,13 @@ falls growth_audit es nutzt — optional).
 """
 from __future__ import annotations
 
-import os
 import re
 import subprocess
 import sys
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-
-def send_telegram(text: str) -> None:
-    """Schickt eine Telegram-Nachricht — no-op-sicher (ohne Secrets oder bei Fehler).
-    Gleiche Secret-Namen wie die übrigen Telegram-Tools (TELEGRAM_BOT_TOKEN + Chat)."""
-    token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
-    chat = (os.environ.get("TELEGRAM_CHAT_ID") or os.environ.get("TELEGRAM_CHANNEL") or "").strip()
-    if not token or not chat:
-        print("  (Telegram: keine Secrets → no-op)")
-        return
-    try:
-        data = urllib.parse.urlencode({
-            "chat_id": chat, "text": text, "disable_web_page_preview": "true",
-        }).encode()
-        url = f"https://api.telegram.org/bot{token}/sendMessage"
-        with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=30) as r:
-            r.read()
-        print("  → Telegram-Alarm gesendet.")
-    except Exception as e:  # noqa: BLE001 — Benachrichtigung darf den Guard nie brechen
-        print(f"  (Telegram fehlgeschlagen, ignoriert: {e})")
 
 # (Label, Kommando, ist_reiner_Report)
 STEPS = [
@@ -89,7 +67,6 @@ def main() -> int:
             print(f"  ⚠️ Exit {r.returncode} (bei Reports = Befunde, kein Fehler)")
         print()
 
-    # --- Nur bei echten Handlungs-Befunden einen Telegram-Alarm senden (kein Spam) ---
     alerts = []
     gap_txt = out.get("money_gap_audit (Report)", "")
     m = re.search(r"ohne Geld-Pfad:\s*(\d+)", gap_txt)
@@ -101,9 +78,9 @@ def main() -> int:
     if alerts:
         msg = ("🛡️ aban Money/SEO-Guard\n" + "\n".join("• " + a for a in alerts)
                + "\nDetails: Branch brain/money-seo (PR prüfen).")
-        send_telegram(msg)
+        print(msg)
     else:
-        print("Keine Handlungs-Befunde → kein Telegram-Alarm (alles sauber).")
+        print("Keine Handlungs-Befunde.")
 
     if fails:
         print("Hinweise/Befunde bei:", ", ".join(f"{l} ({c})" for l, c in fails))

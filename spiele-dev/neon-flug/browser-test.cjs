@@ -26,9 +26,11 @@ fs.mkdirSync(out, { recursive: true });
   await a.goto(url);
   await a.waitForFunction(() => window.__flight);
   await a.screenshot({ path: path.join(out, "menu.png") });
+  await a.locator("#andereWege").evaluate((e) => (e.open = true));
   await a.locator("#hostBtn").click();
   const code = await a.locator("#roomCode").innerText();
   await d.goto(url);
+  await d.locator("#andereWege").evaluate((e) => (e.open = true));
   await d.locator("#joinToggle").click();
   await d.locator("#roomInput").fill(code);
   await d.locator("#joinForm button").click();
@@ -69,6 +71,28 @@ fs.mkdirSync(out, { recursive: true });
   await d.locator("#pauseBtn").click();
   await a.waitForFunction(() => window.__flight.state().phase === "paused");
   check("Gast pausiert beide", true);
+  for (const [pilot, index] of [
+    [d, 1],
+    [a, 0],
+  ]) {
+    await pilot.locator("#resumeBtn").click();
+    await a.waitForFunction((i) => window.__flight.role().ready[i], index);
+    await pilot.evaluate(() => {
+      Object.defineProperty(document, "hidden", {
+        value: true,
+        configurable: true,
+      });
+      document.dispatchEvent(new Event("visibilitychange"));
+      delete document.hidden;
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await a.waitForFunction((i) => !window.__flight.role().ready[i], index);
+    await d.waitForFunction((i) => !window.__flight.role().ready[i], index);
+    check(
+      "App-Wechsel widerruft Freigabe von Pilot " + (index + 1),
+      await a.evaluate(() => window.__flight.state().phase === "paused"),
+    );
+  }
   await a.locator("#resumeBtn").click();
   await d.locator("#resumeBtn").click();
   await a.waitForFunction(() => window.__flight.state().phase === "playing");

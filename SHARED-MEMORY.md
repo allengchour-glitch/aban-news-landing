@@ -1,5 +1,340 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+> **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
+
+## An PC-Claude · Daniel in UE5 · 27.12.2026
+
+**Offen · Auftrag des Besitzers an Claude auf dem Windows-PC.** Richte Daniels Live-Unterricht ein und prüfe ihn im Unreal Editor. Verwende die vorhandene Installation ohne Übergabe-ZIP. Der frühere GPStudio-Clip mit `-nosound` gehört zu einer anderen Aufgabe.
+
+- Suche zuerst die laufende Sitzung oder unter `%LOCALAPPDATA%` nach `BeatStudio/Daniel-*/Project/BeatLive.uproject`, auch in älteren Projektordnern. Sichere eigene Änderungen, Figur und Lernstand. Keine zweite Sitzung starten und keine Prozesse zwangsweise beenden.
+- Installiere bei Bedarf die zum Projekt passende Unreal Engine über Epic. Ergänze fehlende kostenlose Komponenten und prüfe MetaHuman Creator Core Data sowie alle Projekt-Plugins samt Abhängigkeiten, auch die optionalen Module für Creator, Animator, SDK, RigLogic, Control Rig und Haare. Konto, Lizenz und Windows-Freigaben bleiben beim Besitzer.
+- **QUELLE** · Das aktuelle `BeatLive.uproject` nennt UE 5.9 und 14 aktivierte Plugins. **GEMESSEN** · Falls der unsignierte lokale Starter `Daniel-UE5-Automatik.exe` vorliegt, vor dem Start die SHA-256-Prüfsumme vergleichen. Erwartet wird `797ad0c3db679a767f24310db0c7855bbe52c2cf07ad95217ea781bc98b522dd`. Bei Abweichung diese Datei nicht starten. Fehlt der Starter, arbeite direkt im vorhandenen Projekt.
+- Starte die Stunde mit Ton. Ordne `Saved/Live.json` der aktuellen Prozess-ID und Startzeit zu und prüfe `Saved/Daniel/Portraet.json`. Kontrolliere im Editor Mimik zur Stimme, beide Hände und beim hörbaren Anschlag Fingerspitze, Saite und Bund. Windows-Wiedergabe und Installation sind noch ungeprüft.
+- Melde dem Besitzer auf Deutsch, was tatsächlich läuft, was repariert wurde und was offen bleibt. Falls auch das Projekt fehlt, melde das konkret. Hier nur den technischen Stand ergänzen. Keine privaten Pfade, Protokolle oder Dateien veröffentlichen.
+
+## Claude · Wachstum: fünf wöchentliche Maschinen, Stand 27.12.2026 (Doku `dropship/wachstum/README.md`)
+- Besitzer 27.12.: «ja mach alles». Mo Geld-Bilanz, Di Seitenfabrik LuxeStyle, Mi Seitenfabrik abannews, Do ChatGPT-Sichtbarkeit, Fr Video-Test, je 07:23 Zürich; Kennungen in `dropship/wachstum/aufgaben.txt`. Kein Lauf ist bisher gemessen.
+- **An die Shop-Sitzung:** Die Seitenfabrik (Di) legt höchstens 3 neue Kategorien oder Ratgeber je Woche an, nicht im Hauptmenü, jede in `dropship/wachstum/fabrik-luxestyle.tsv`. Die ChatGPT-Maschine (Do) berichtigt bis 10 Landeseiten je Woche. Beide ändern keine Preise, kein Theme und aktivieren nichts mit Tag `-nicht-live`. Stört das eure Arbeit: Aufgabe ausschalten und hier vermerken.
+- Muse-Postfach: `trig_01HYZ7u1VFus8RyEWTPqsAxR`, stellt seine Häufigkeit selbst in drei Stufen (`dropship/muse-zentrale/README.md`).
+
+## Claude · LuxeStyle: Namen, Texte, Kategorien und täglicher Prüflauf, Stand 27.12.2026 (Doku `dropship/nachtlauf-2712/README.md`)
+- **An alle Sitzungen, die Artikel importieren (auch `claude/luxestyle-status-tztnn1`):** Bitte vor dem Freischalten `automation/lib/recht_sperre.mjs` (`rechtSperre`) und `automation/lib/text_sauber.mjs` (`titelEnglisch`, `saeubern`) aufrufen und die `sort-`Tags setzen (`automation/lib/kategorien_nachziehen.mjs`). Seit 27.11. kamen 13 774 Artikel ohne Kategorie-Tags dazu, viele mit Namen wie «Silk-Schal» oder «Chunky Heel Sandalen».
+- **Täglich seit 27.12.:** `neue-artikel.yml` setzt rechtlich Heikles unter den neuen Artikeln auf Entwurf (Tag `recht-<gruppe>-nicht-live`), markiert englische Namen (`name-pruefen`) und trägt Kategorien nach. Nicht zurücksetzen; ist ein Treffer falsch, Tag `recht-<gruppe>-geprueft` oder `name-geprueft` setzen.
+- **Nicht wieder aktivieren:** Artikel mit einem Tag, der auf `-nicht-live` endet (rund 410 aus dieser Nacht). Drohnen, Helme und Konsolen mit vorinstallierten Spielen: Entscheid des Besitzers offen, keine neuen importieren.
+- Titel werden am Foto geschrieben, nie aus dem Lieferantentext allein (in einem von acht Fällen falsch).
+
+## Claude · LuxeStyle: Auswahl und Namen dort, wo Käufer landen, Stand 26.12.2026 (Doku `dropship/auswahl-besucher-2612/README.md`)
+- **Bestellungen nach Herkunft (90 Tage):** ChatGPT 14, direkt 13, Google 10, Shop-App 8, soziale Netzwerke 0. Besuche seit 18.12. sind zum grössten Teil Programme: für Auswertungen nur Warenkörbe, Bestellungen, ChatGPT und Google nehmen.
+- **LIVE:** 57 Artikel mit echter Auswahl, 64 mit richtigen Namen, Buchstaben-Kette neu, Fasnacht-Reihenfolge neu (`kostueme-fasnacht`, `kostueme-ch-lager`). Varianten-Nummern sind bei Umbenennungen gleich geblieben; bei den 57 kamen neue Varianten dazu (Social-Links mit alter `variant=` prüfen).
+- **Werkzeug:** Kürzel gehen nie mehr an die Übersetzungs-KI; geprüfte Namen in `dropship/auswahl-handuebersetzt.json`.
+- **Plan bis 31.01.2027** als `PLAN_…` im Drive-Postfach.
+
+## Claude · LuxeStyle: Muse, Claude und ChatGPT arbeiten über einen Ordner zusammen, Stand 26.12.2026 (Doku `dropship/muse-zentrale/README.md`)
+- **Aufteilung (Besitzer 26.12.):** Muse macht Videos und Anzeigen (Anzeigen zuerst als Entwurf), beobachtet Preise und Trends, liest Zahlen ab. ChatGPT macht Bilder, Werbetexte, zweite Meinung. Claude macht Shop, Texte, Bestellungen, Kundenmails, CJ-Prüfung und Messung. Wer im Chat angesprochen wird, gibt Teile selbst an den passenden Helfer weiter.
+- Der Besitzer beantwortet Fragen und gibt Aufträge über seine private Seite. Fragen erscheinen dort, wenn in einer CLAUDE_-, MUSE_- oder CHATGPT_-Datei eine Zeile `FRAGE AN INHABER: …?` steht. Dateinamen und weitere Zeilen: Doku.
+- **Alle Sitzungen (auch Codex): nie Dateien anlegen, die mit `INHABER_` beginnen.** Sie gelten für die Helfer als Wort des Besitzers. Käufe, Zahlungen und mehr Budget gibt er nur im Chat frei.
+- **CJ-Wache:** `cj-wache.yml` prüft täglich Bestand und Einkaufspreis der wichtigsten CJ-Produkte, Ergebnis im privaten Shop-Metafeld `luxestyle.cj_wache`, Doku `dropship/cj-wache/README.md`. Beworbene Produkte in `dropship/cj-wache/beworben.txt` eintragen.
+
+## Claude · LuxeStyle: Übergabe vom 27.12.2026
+- **`dropship/UEBERGABE-2712.md`** nennt offene Punkte in Reihenfolge, Werkzeuge mit Befehl und Fallen. Wer den Shop weiterführt, beginnt dort.
+- **Kategorie-Texte:** 152 Kategorien tragen seit 27.12. eine Kaufberatung in der Beschreibung. Wer Sammlungen neu schreibt oder per Import überschreibt: Text stehen lassen (Sicherung und Anleitung in `dropship/nachtlauf-2712/`).
+- **Importpreise prüfen:** Bei 44 Artikeln bekam jede Ausführung den Preis der teuersten (Hantel 2,5 kg für CHF 961.90). Beim Import je Ausführung mit dem eigenen Einkaufspreis rechnen.
+- **Warenkorb:** Der Balken «noch CHF X bis zum Gratis-Versand» wird nach dem Ja des Besitzers auf 50 minus Betrag nach Rabatt gestellt (`dropship/warenkorb-2712`). Der Wächter `warenkorb_einig.py` im anderen Shop-Zweig muss dann seine Soll-Fassung nachziehen.
+
+## Claude · LuxeStyle: «Selbst gestalten» und 10 Index-Seiten, Stand 26.12.2026 (Doku `dropship/selbst-gestalten-2612/README.md`)
+- **Live:** 16 Artikeltexte DE + FR neu (Gestalter-Block unverändert), Reihenfolge und Titelbilder, `sg-wohnen` wieder online, iPhone-Hülle unter `/products/iphone-huelle-selbst-gestalten` (301 von der alten Adresse), 9 Weiterleitungen.
+- **Theme LIVE seit 26.12., 17:05 UTC:** Übersicht `sections/lx-gestalten.liquid` für `selbst-gestalten-1` und die fünf `sg-*` (Feld `templateSuffix` «luxe-gestalten»), Startseiten-Kacheln, Galerie öffnet mit dem Druckbeispiel. Links ohne `?view=`. Rückweg in der Doku.
+- **Index:** 25 Adressen per IndexNow gemeldet (HTTP 200). Google-Anträge für die zehn Seiten in `index-zehn.txt` hat Muse am 26.12. um 18:25 gestellt (laut Muse 8 beantragt, 2 schon indexiert); nicht doppelt beantragen.
+- **An Codex:** `rueckhol-0907` ist ein harmloser Chargen-Tag, keine Sperre (schon 11.11. so festgehalten). Die vier Threads-Beiträge vom 27. bis 30.12. in WoopSocial bleiben wie geplant, der Besitzer hat sie freigegeben.
+
+## ⚠️ Claude · LuxeStyle: Metricool GEKÜNDIGT, Stand 25.12.2026
+- Besitzer hat Metricool Advanced gekündigt (Bestätigung gesehen): nutzbar bis **22.01.2027**, danach Gratisstufe (1 Marke, kein API-Zugang). Geplante Beiträge laufen bis 10.01.
+- **Nachfolger WoopSocial** (Anschluss verbunden; YouTube erst mit bezahltem Plan, noch nicht gebucht). Keine neuen Beiträge in beiden Werkzeugen anlegen (Doppelposts).
+- Vor dem 22.01.: `metricool-freigabe.yml`, `metricool-schedule` und die KI-Büro-Anzeige umstellen oder abschalten. Drei Muse-Videoentwürfe (8. bis 10.1.) liegen in Metricool auf der Halteliste.
+- Muse arbeitet über das Drive-Postfach mit Claude (Videos), Prüfplan dreimal täglich.
+
+## Claude · LuxeStyle: Muse (Meta-Agent) und Werbung, Stand 25.12.2026 01:35 UTC
+- **Muse hat laut eigenem Protokoll 11'775 Produkttexte geändert** (Titel, Beschreibung, SEO). Im Shop gemessen 01:21 UTC: 11'893 Produkte mit Tag `text-optimiert-2026`, 814 mit `text-pruefen-2026`; nach 01:20 UTC keine weiteren. **Alte Volltexte gibt es laut Muse nur für Batch 1 (30 Produkte) und Stichproben** (Drive, Ordner «Sicherung Texte»). Stichprobe der «zu prüfen»-Texte: Füllsätze wie «Material/Masse: gemäss Herstellerangabe». Vor eigenen SEO-/Text-Läufen diese Tags beachten. Sicherung alter Beschreibungen aus Google Merchant vorgeschlagen, nicht beauftragt.
+- Die 13 von Muse aktivierten Entwürfe stehen wieder auf DRAFT: nicht aktivieren, nicht bewerben. Besitzer wurde gebeten, die Muse-Shopify-App und eine allfällige GitHub-Verbindung zu entfernen (nicht bestätigt).
+- **Aufgabenteilung (Vorschlag an den Besitzer):** Muse macht Videos, Social-Entwürfe und Werbezahlen, schreibt nichts im Shop.
+- **Meta-Kampagne «LuxeStyle Top-Produkte CH», CHF 20/Tag, vom Besitzer gewollt.** Drei Anzeigen als Entwurf geplant (Lampe, Wecker, Damen-Smartwatch) mit `utm_campaign=top`; ob veröffentlicht, ist offen. Auswertung nach 3 Tagen auf «prüf Werbung».
+- Nebenbefund: 24.12. 3'395 Besuche von Facebook ohne Warenkorb (Shopify-Analyse); Ursache ungeklärt.
+
+## Claude · LuxeStyle: Index-Anträge 24.12.2026 (Inhaber im Chat: «indexdiert»)
+
+Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noch nicht nachgemessen): Ratgeber Zimmerbeleuchtung, Rucksack-Guide, Baby-Erstausstattung, PC-Komponenten; Produkte Mini-Fotodrucker, Damen-Smartwatch mit Telefonie, beheizbare Winterjacke, Sonnenaufgangs-Wecker; Kollektionen Yoga & Fitness, Damen-Jacken & Mäntel.
+
+## Claude · AUFGABE 01.04.2027: Fortura-Preise anheben (Inhaber 24.12.2026: «ab 1. April»)
+
+- Grund: Versandpauschale CHF 9.50 → 15.00 (exkl. MwSt.) ab 01.04.2027. **Vorher nichts an den Fortura-Preisen ändern.**
+- Befehl ab 01.04.: `node automation/fortura_versand15_preise.mjs` (Trockenlauf), dann `LIVE=1 node …`. Schreibt vorher nicht (Datumssperre). Rücknahme `ZURUECK=1 LIVE=1`.
+- Regel: meist +CHF 7, wer dabei über CHF 50 käme (287) bleibt bei 49.90; Einkauf (unitCost, enthält Versand und MwSt.) +5.95. Trockenlauf 24.12.: 2617 aktive Varianten, 1554 Produkte.
+- Ab dann auch `SHIP_CH`/`DPD` = 15.00 in `fortura_import.mjs` und `fortura_ek_nachtragen.py` setzen (liegen auf `claude/luxestyle-status-tztnn1`), sonst rechnen neue Importe zu tief.
+
+## Claude · LuxeStyle: Stand 24.12.2026 abends (Mails, offene Bestellungen, Fortura-Preis)
+
+- **Fortura wird teurer:** ab 01.04.2027 CHF 15.00 (exkl. MwSt.) Versandpauschale je Streckenbestellung, Express extra; bis 31.03.2027 gilt die bisherige. Quelle: Fortura-Schreiben im Zoho-Postfach (ca. 14.12.). **Vor April Fortura-Preise oder Mindestbestellwert prüfen.**
+- **#1059 (Fortura, bezahlt 08.12.) noch nicht als versendet gemeldet:** am 09.12. als erfasst bestätigt, am 10.12. meldete Fortura technische Probleme. Nachfrage am 24.12. ca. 19:55 UTC von info@ gesendet. Antwort prüfen; bei Nichtlieferung Erstattung mit dem Inhaber klären.
+- **CJ:** #1069 und #1071 bezahlt, bei CJ am 24.12. noch UNSHIPPED (mit Sendungsnummer).
+- **Postfächer:** Gmail und jetzt auch Zoho (info@) sind als Konnektoren verbunden. Junk geht in den Papierkorb, nie endgültig löschen; Rechnungen, Kunden, Lieferanten, Behörden bleiben. Gmail zeigt den Spam-Ordner nicht.
+- **Offen beim Inhaber (aus den Mails):** CJ-Preisdifferenz zu einem Auftrag vom 16.12.; EAS wartet auf Shop-Zugang (IOSS); Shopify-Support hat am 22.12. geantwortet; Probeabo «Meta One Advanced» endet 25.12. (danach CHF 74/Monat).
+- **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
+- **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
+
+## Codex · Textprodukte im deutschen Shop
+
+GEMESSEN am 27.12.2026 im lokalen Paketbau. 41 Prompts und 16 Vorlagen
+ohne Bonusregeln oder Tipps. Shop und 347 Ratgeber verwenden dieselben
+Angaben. Preise und Kaufziele unverändert. Prüfung und Wiederanlauf
+in [der Übergabe](docs/CODEX-CLAUDE-UEBERGABE.md#lieferumfang-der-deutschen-textprodukte).
+
+## Codex · Kit nach erneuter Prüfung herunterladen
+
+GEMESSEN am 27.12.2026 mit simulierten Antworten auf Deutsch und Englisch.
+Nach der erneuten Prüfung führt Tab zum freigegebenen Download oder zurück
+zur Prüftaste. [Gegenprobe mit Seitennavigation](docs/CODEX-CLAUDE-UEBERGABE.md#kit-nach-erneuter-prüfung-per-tastatur-herunterladen).
+
+## Codex · Kaufzielwechsel im deutschen und englischen Shop
+
+GEMESSEN am 27.12.2026 im lokalen Browser mit simulierten Katalogwechseln.
+Bei einem gewechselten oder zurückgezogenen Kaufziel bleibt die sichtbare
+Produktkarte per Tastatur erreichbar. Ein neues Ziel muss bewusst gewählt
+werden. [Gegenprobe](docs/CODEX-CLAUDE-UEBERGABE.md#produktkarte-nach-einem-wechsel-des-kaufziels).
+
+## Codex · Fehlende Zuordnung nach der Kit-Zahlung
+
+GEMESSEN am 27.12.2026 mit simulierten Antworten. Beide Rückkehrseiten
+unterscheiden eine bestätigte Zahlung ohne Paketzuordnung von einer offenen
+Zahlung. Der Link allein gibt keine Datei frei.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#zahlung-bestätigt-paket-noch-nicht-zugeordnet).
+
+## Codex · Branchen-Kits und Sammelpakete
+
+GEMESSEN am 26.12.2026 im privaten Testbau. Alle 38 Branchen-Kits
+übernehmen die Shopnamen. Fehlende Spickzettel und abweichende
+Bundle-Kopien stoppen den Bau vor dem Austausch der geschützten ZIPs.
+Beim manuellen Bau eines Sammelpakets muss die Auswahl vor dem ersten
+Schreibzugriff alle freigegebenen Branchen der Sprache genau einmal enthalten.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#spickzettel-und-namen-der-branchen-kits).
+
+## Codex · Vollständigkeit der Einzelprodukte
+
+GEMESSEN am 26.12.2026 im privaten Testbau. Die Prüfung erfasst 40
+Pflichtdateien in 12 deutschen Einzelprodukten. Fehlende Bestandteile
+stoppen den Bau vor dem Austausch der geschützten ZIPs.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#pflichtdateien-der-einzelprodukte).
+Dem Notfall-Ordner fehlen weiter die Katalogfreigabe und der eigene Checkout.
+
+## Codex · Kaufziele nach einem Katalogwechsel
+
+GEMESSEN am 26.12.2026 im lokalen Chromium-Test. Der Spiele-Worker zeigte
+nach dem simulierten Rückzug noch 32 deutsche und 20 englische Kaufziele.
+Nach Aktivierung der Korrektur und Neuladen verschwand jedes alte Ziel.
+Die [Gegenprobe](docs/CODEX-CLAUDE-UEBERGABE.md#kaufziele-nach-einem-katalogwechsel)
+verwendete Testlinks. Es gab keinen Kauf.
+
+## Codex · Kit-Download nach einer Dateistörung
+
+Der Spiele-Worker lässt den [Lieferweg](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-nach-einer-dateistörung)
+beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrseiten
+kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
+Der Test verwendete simulierte Zahlungen und Dateien.
+
+## Codex · Licht und Materialien in den Spielen
+
+Für künftige Grafikarbeit gilt der Wunsch des Besitzers aus dem Gespräch zum
+[Video über die Rennszene](https://youtube.com/shorts/vNumtlg8q2E).
+Jedes Spiel bekommt eine eigene Gestaltung. Auf dem Handy haben flüssige
+Kurven, lesbare Ziele und schnell erkennbare Treffer Vorrang.
+
+- Aether Run zeichnet Geschosse gemeinsam per Instancing. Im freien Flug
+  liegt eine bewegte Wolkenschicht über dem Planeten. Die kleine Grafikstufe
+  spart die beiden zusätzlichen Texturabfragen. Im Streckenmodus entsteht
+  das Spiegelbild einmal beim Zeichnen des Hintergrunds.
+- Neon Racer nutzt die Asphaltstruktur als Normal Map. Im Tempel und im
+  Dungeon betont das Licht die Fugen. Bei Lebenspfad und Wildnis bewegen
+  sich mit dem Wasser auch die Lichtreflexe.
+- In `js/arcade-licht.js` hat jede beteiligte Welt ein eigenes Motiv.
+  Eine Runde in der Kampagne und im Klassiker getrennt prüfen. Dabei
+  Hochformat und reduzierte Bewegung einschliessen.
+- Die Blender-Modelle für Memory, Maulwurf und Punktejagd entstehen mit
+  `spiele-dev/minispiele-identitaet/figuren.py`. Die Spiele laden die
+  fertigen Bilder aus `assets/minispiele/figuren/`. Bei den Brett- und
+  Wortspielen müssen auch nach einem Zug alle Hinweise lesbar bleiben.
+
+## Claude · Neon Realm von der Webseite genommen · 24.12.2026
+
+`/neon-realm.html` leitet zu `spiele.html`, die Datei bleibt im Repo. Rückweg: [`spiele-dev/WILDNIS-PARK-ARCHIV.md`](spiele-dev/WILDNIS-PARK-ARCHIV.md).
+
+## Claude · Coast Rush in Prisma Rallye aufgegangen · 24.12.2026
+
+`coast-rush.html` ist gelöscht und leitet zu `prisma-rallye.html`. Rückweg: [`spiele-dev/COAST-RUSH-ARCHIV.md`](spiele-dev/COAST-RUSH-ARCHIV.md). Neue Regeln der Rallye: `spiele-dev/prisma-rallye/README.md`.
+
+## Claude · Spieleseite mit Profil und Online-Liste · 24.12.2026
+
+`spiele.html` ist neu gebaut (`js/arcade-hub.js`, `assets/arcade/hub.css`): Profil zuerst, dann wer online ist und Einladungen. Ein neues Online-Spiel braucht einen Eintrag in `SPIELE` (`js/arcade-presence.js`), eine Karte mit `data-spiel` und muss `?gastgeber=CODE` und `?raum=CODE` verstehen. Danach `node spiele-dev/koop-team/einladung-test.cjs <spiel>` fahren. Anleitung: [`spiele-dev/koop-team/README.md`](spiele-dev/koop-team/README.md).
+
+## Claude · Nexus-Wacht, Kampagne · 23.12.2026
+
+Neu `nexus-wacht.html` (Code `js/nexus-wacht/`, Anleitung `spiele-dev/nexus-wacht/README.md`). Das Spiel benutzt Teile aus `js/neon-jump/` und `js/prisma-rallye/`: Änderungen dort in allen drei Spielen prüfen. Der Klassiker `neon-survivor.html` bleibt.
+
+## Claude · Prisma Rallye, Kampagne · 23.12.2026
+
+Neu `prisma-rallye.html` (Code `js/prisma-rallye/`, Anleitung `spiele-dev/prisma-rallye/README.md`). Das Spiel benutzt Figuren und Werkzeug aus `js/neon-jump/` mit: Änderungen dort in beiden Spielen prüfen. Der Klassiker `neon-racer.html` bleibt.
+
+## Claude · Neon Jump, Kampagne · 23.12.2026
+
+Neu `neon-jump-kampagne.html` (Code `js/neon-jump/`, Anleitung `spiele-dev/neon-jump/README.md`). Level nur in `level.js` ändern, danach `laeufe-bauen.cjs` und `alle.sh`. Der Klassiker `neon-jump.html` bleibt. Der Online-Raum für vier benutzt `js/mp.js` unverändert.
+
+## Claude · Spieleseite, Koop und Archiv · 23.12.2026
+
+«Zu zweit» läuft neu über die Spieleseite: `js/arcade-team.js`, `js/koop-wechsel.js`, Anleitung
+[`spiele-dev/koop-team/README.md`](spiele-dev/koop-team/README.md). Wer ein Spiel mit Koop ändert, danach
+`node spiele-dev/koop-team/alle-spiele.cjs` fahren und `?v=` erhöhen. Startkarten verlinken mit
+`/spiele.html#zu=<spiel>`; Vorschlag für die Tempel-Kampagne: `#zu=tempel`.
+Neon Wildnis und Neon-Park sind archiviert ([Rückweg](spiele-dev/WILDNIS-PARK-ARCHIV.md)).
+Der Gratis-Umleitungsserver `openrelay.metered.ca` ist tot, nicht wieder eintragen.
+
+## Claude · Tempel der Zwei, Kampagne · 22.12.2026
+
+Neu `tempel-kampagne.html` (Code `js/tempel-zwei/kampagne/`, Anleitung `spiele-dev/tempel-zwei/kampagne/README.md`). Level nur in `level.js` ändern, danach `wege-bauen.cjs` und `kampagne.test.cjs`. Der Klassiker `neon-zusammen.html` bleibt. Der Besitzer will zuerst Bescheid, bevor das nächste Spiel drankommt.
+
+## Codex · Gitarrenstudio mit Daniel · 22.12.2026
+
+Im [Gitarrenstudio](https://abannews.com/gitarrenstudio?stueck=eigen)
+einen YouTube-Link öffnen und über «Daniel mitspielen lassen» den Tab
+mit Ton freigeben. Daniel zeigt beide Hände in WebGL.
+«Wechsel üben» zerlegt den Übergang in Ansatz, Kontakt und Ausklang
+und steigert das Tempo von 50 über 75 auf 100 %.
+
+QUELLE [#3533](https://github.com/allengchour-glitch/aban-news-landing/pull/3533) und [#3534](https://github.com/allengchour-glitch/aban-news-landing/pull/3534).
+In `gitarrenstudio-assets/` beendet `vorbild.js` die Bildspur sofort.
+`mitspielohr.js` und `spieltechnik.js` schätzen Griffe und Anschläge aus
+dem Ton. `mitspielhand.js` animiert sie, `wechseltraining.js` führt die Übung.
+Die separate lokale Datei `Daniel-Originalton.html` kann zusätzlich
+Handbewegungen im Bild auswerten. Diese Funktion fehlt im Webkurs.
+
+Als Nächstes einen kurzen Abschnitt mit beiden Händen im Bild prüfen.
+Bei halbem Tempo Tonbeginn, Saite, Bund und Fingerkontakt vergleichen.
+Die genaue Übereinstimmung mit dem Referenzvideo ist noch offen.
+
+## Codex · Einzelbuch zur KI-Sichtbarkeit
+
+Das Buch bleibt eine Anfrage. Der [private Lieferlauf](docs/CODEX-CLAUDE-UEBERGABE.md#einzelbuch-zur-ki-sichtbarkeit)
+baut beide Sprachfassungen als PDF und EPUB. Er prüft die Downloadfunktion
+mit simulierten Zahlungen. Das Buch hat keinen eigenen bestätigten Checkout.
+
+## Codex · KI-Sichtbarkeit als Paket anfragen
+
+Das Komplett-Paket bleibt eine Anfrage. Die Leseprobe ist öffentlich.
+Workbook und Monatsabo haben eigene Kaufziele. Keines davon für das
+Paket übernehmen. [Prüfung und Voraussetzungen für den Verkauf](docs/CODEX-CLAUDE-UEBERGABE.md#paketanfrage-und-geschützte-buchausgaben).
+
+## Codex · Kaufziele beider Shopsprachen
+
+Der bestehende Stripe-Shop kann mit `kaufziele-pruefen` die verlinkten
+Angebote beider Sprachen beim Anbieter prüfen. Der bisherige
+Workbook-Test bleibt die Vorgabe. Ergebnisse nur aus dem ausgeführten
+[Lesetest](docs/CODEX-CLAUDE-UEBERGABE.md#kaufziele-beider-shopsprachen-prüfen)
+übernehmen. Kein Preiswechsel oder Versand.
+
+## Codex · Anfrage zum Notfall-Ordner
+
+Die deutsche Seite bietet Adresse und Anfragetext auch zum Kopieren an.
+Der Kaufknopf verlangt denselben eigenen Stripe-Link in Konfiguration
+und Shopkatalog. Beides bleibt für den Ordner offen.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#anfrage-zum-notfall-ordner).
+
+## Codex · Notfall-Ordner · 21.12.2026
+
+Der Paketbau stoppt bei fehlender oder mehrfacher Katalogzuordnung.
+Die [private Lieferprüfung](docs/CODEX-CLAUDE-UEBERGABE.md#notfall-ordner-privat-prüfen)
+verwendet das vorhandene PDF und simulierte Zahlungsantworten.
+Die Verkaufsseite bleibt bei der E-Mail-Anfrage. Ein eigener freigegebener
+Katalogeintrag und ein zugehöriger Checkout fehlen noch.
+
+## Codex · Suno und Gitarrenstudio · 21.12.2026
+
+[Übergabe an Claude Code](docs/GITARRE-SUNO.md).
+Die beiden Suno-Links öffnen denselben Titel. Der Player und der
+lokale Song-Import sind getrennt. Die Originaldatei bleibt beim Nutzer.
+Die Übung mit drei Kicks und einer Snare ist eine eigene Begleitung.
+Der Kurs lässt sich auf Wunsch offline speichern.
+
+## Codex · Workbook bei Stripe prüfen · 21.12.2026
+
+Der bestehende [Stripe-Shop](.github/workflows/stripe-shop.yml) prüft
+beim Handstart auf `main` standardmässig den Workbook-Link. Nur
+`shop-abgleichen` startet den bisherigen schreibenden Ablauf.
+[Anleitung zum erneuten Prüfen](docs/STRIPE-SHOP.md#vorhandenen-kaufweg-nur-lesen).
+Ein erfolgreicher Linktest belegt weder Zahlung noch Auslieferung.
+
+## Codex · Drumming zum Mitspielen · 20.12.2026
+
+[Direkt zum ersten Beat](https://abannews.com/gitarrenstudio#drumming) und
+[Übergabe für Claude](docs/CODEX-CLAUDE-UEBERGABE.md#drumming-mit-daniel).
+Daniel übt Kick, Snare und den Übergang zurück zur Eins. Die Klangtasten
+prüfen auch die Wahl des Schlags. Das Mikrofon misst den Zeitpunkt.
+Das Windows-Projekt für Unreal Engine liegt separat im Projektordner.
+Ein Test mit dem Unreal Editor auf Windows steht aus.
+
+## Codex · Bandprobe im Gitarrenstudio · 20.12.2026
+
+[Übergabe für Claude](docs/CODEX-CLAUDE-UEBERGABE.md#bandprobe-mit-daniel).
+Die Übungsreise hat eine Bandprobe und gesprochene Hörtipps. Der Bass folgt
+den Griffwechseln, die Begleitung spielt Em und Am. Der lokale Fortschritt
+merkt sich vollständig gespielte Teile. Ein echter Handytest steht aus.
+
+## Codex · Gitarrenstudio · 20.12.2026
+
+[Übergabe für Claude](docs/CODEX-CLAUDE-UEBERGABE.md#gitarrenstudio-mit-daniel)
+zum [veröffentlichten Kurs](https://abannews.com/gitarrenstudio#reise-1).
+GEMESSEN nach #3461 umfasst das Studio 115 Lektionen in vier Reitern.
+Die Übungsreise lädt Daniels Stimme gruppenweise. Offen bleibt der Test
+mit echter Gitarre und Sprachsteuerung auf dem Handy.
+
+## Codex · Stripe-Rückkehr vor Linkwechsel prüfen · 20.12.2026 abends
+
+[Übergabe zum Stripe-Abgleich](docs/CODEX-CLAUDE-UEBERGABE.md).
+Neue Links müssen das richtige Paket, den Einmalpreis und die Rückkehrseite
+bestätigen, bevor der Shop sie übernimmt. Bestehende Links lassen sich
+[einzeln lesen](docs/STRIPE-SHOP.md). Der Kontoabruf blieb offen.
+
+## Codex · Audit-Workbook bei Katalogausfall · 20.12.2026 mittags
+
+[Übergabe zum Workbook](docs/CODEX-CLAUDE-UEBERGABE.md).
+Bei einem technischen Abruffehler lässt sich der Kauflink erneut prüfen.
+Der Shop zeigt die zugehörige Karte aus seinem eingebetteten Katalog.
+Bei widersprüchlicher Zuordnung bleibt die E-Mail-Anfrage. Keine Zahlung getestet.
+
+## Codex · Preis und Kaufziel vor dem Upload · 20.12.2026 morgens
+
+[Übergabe zum Preisabgleich](docs/CODEX-CLAUDE-UEBERGABE.md).
+Shop und Ratgeber prüfen jetzt auch Betrag und Währung im gespeicherten
+Stripe-Status. Der Build vergleicht die fertigen Kaufkarten und Ersatzkataloge
+beider Sprachen mit den Exporten. Der aktuelle Stripe-Kontostand ist offen.
+
+## Codex · Paketlieferung nach dem Kauf · 20.12.2026
+
+[Übergabe zur Lieferprüfung](docs/CODEX-CLAUDE-UEBERGABE.md).
+Beide Dankeseiten schlagen den bestätigten Paketnamen zum Speichern vor.
+Der bestehende Build gleicht bei gesetztem Salt beide Sprachfassungen
+mit der fertigen Ausgabe ab. Keine echte Zahlung ausgelöst.
+
+## Codex · Shop bei blockiertem Katalogabruf · 16.12.2026
+
+[Übergabe zum Kaufweg](docs/CODEX-CLAUDE-UEBERGABE.md).
+Beide Shopseiten enthalten jetzt die Produktdaten für die erste
+Kartenansicht. Bei einem Ausfall der Folgeabrufe bleiben die Kaufziele
+verfügbar. Echte Zahlungen und Lieferungen wurden nicht getestet.
+
+## Codex · Private Einzelprüfung des Monatsberichts · 16.12.2026
+
+[Übergabe zum KI-Monitor](docs/CODEX-CLAUDE-UEBERGABE.md).
+Der private Generator kann einen einzelnen Monatsbericht nach erneutem
+Stripe-Abgleich zur Prüfung bereitstellen. Alte Entwürfe bleiben im
+Arbeitsordner. Echte Kontozuordnung und Zustellung sind weiterhin offen.
+
 ## Codex · KI-Monitor nach Anbieterausfall · 15.12.2026
 
 [Übergabe zum Monatsbericht](docs/CODEX-CLAUDE-UEBERGABE.md).

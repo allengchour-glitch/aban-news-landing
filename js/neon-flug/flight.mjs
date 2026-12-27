@@ -1,9 +1,12 @@
+import { fly, missions } from "./space.mjs?v=3f9388df0744";
+import { sectors } from "./fleet.mjs?v=4adeebcf4442";
 import {
   frameTime,
+  orbitFrame,
   PresentationClock,
   predictPilot,
   SnapshotGate,
-} from "./timing.mjs";
+} from "./timing.mjs?v=ee99b5d9a1ea";
 import {
   ROLES,
   MODULES,
@@ -13,8 +16,13 @@ import {
   award,
   rank,
   levelProgress,
-} from "./profile.mjs";
-import { GAME, findRooms, advertise, publicSession } from "./directory.mjs";
+} from "./profile.mjs?v=363645c9b892";
+import {
+  GAME,
+  findRooms,
+  advertise,
+  publicSession,
+} from "./directory.mjs?v=bbf6390bb5bb";
 import {
   VERSION,
   LEVELS,
@@ -31,9 +39,9 @@ import {
   validSnapshot,
   routeCache,
   eventX,
-} from "./core.mjs";
-import { FlightView } from "./hybrid-view.mjs";
-import { FlightAudio } from "./audio.mjs";
+} from "./core.mjs?v=804ee8b3473c";
+import { FlightView } from "./hybrid-view.mjs?v=52d638c9d722";
+import { FlightAudio } from "./audio.mjs?v=dbad602ebdad";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search),
   isStation = parent !== window && params.get("station") === "1";
@@ -57,8 +65,8 @@ function write(key, value) {
   }
 }
 let settings = {
-  music: 35,
-  effects: 55,
+  music: 47,
+  effects: 70,
   quality: "auto",
   reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
   ...read("aether-settings", {}),
@@ -71,6 +79,15 @@ let records = read("aether-records", { best: [0, 0, 0], medals: [0, 0, 0] });
 if (!Array.isArray(records.best) || !Array.isArray(records.medals))
   records = { best: [0, 0, 0], medals: [0, 0, 0] };
 let pilotProfile = profile(read("aether-pilot", {}));
+const arcadeName = window.AbanArcade?.profile().name;
+if (arcadeName) pilotProfile.name = nickname(arcadeName);
+window.addEventListener("arcade-name", (event) => {
+  $("pilotName").value = event.detail;
+  saveProfile();
+});
+$("pilotName").addEventListener("change", () =>
+  window.AbanArcade?.setName($("pilotName").value),
+);
 let pilotSetups = [loadout(pilotProfile), loadout(null)],
   pilotNames = [pilotProfile.name, "Mitspieler"];
 let cancelScan = null,
@@ -145,6 +162,7 @@ function saveProfile() {
 }
 function canEquip() {
   return (
+    !state.duel &&
     ["briefing", "resultScreen"].includes(screen) &&
     ["briefing", "result", "failed", "victory"].includes(state.phase)
   );
@@ -232,6 +250,9 @@ try {
 const audio = new FlightAudio(settings);
 const presentationClock = new PresentationClock();
 const snapshotGate = new SnapshotGate();
+let fireUntil = 0;
+let rollHeld = false,
+  brakeHeld = false;
 let session = null,
   host = true,
   local = 0,
@@ -299,6 +320,7 @@ const screens = [
 function show(name) {
   screen = name;
   if (name === "menu") {
+    modeUI();
     refreshProfile();
     const unlocked = Math.min(2, Number(records.unlocked) || 0);
     $("levelPicker").hidden = unlocked === 0;
@@ -312,7 +334,7 @@ function show(name) {
   $("hud").hidden = name !== "game" && name !== "pauseScreen";
   $("trainingLabel").hidden = !training;
   $("connectionLabel").textContent = training
-    ? "TRAINING · AUTOPILOT"
+    ? "SOLO · AUTOPILOT"
     : session
       ? connected
         ? "VERBUNDEN · 2 PILOTEN"
@@ -323,6 +345,7 @@ function show(name) {
 function updateRotate() {
   const inFlight = ["game", "pauseScreen", "briefing"].includes(screen);
   $("rotateHint").hidden = !(
+    !training &&
     !portraitAllowed &&
     navigator.maxTouchPoints > 0 &&
     innerHeight > innerWidth &&
@@ -349,11 +372,21 @@ function sendSnapshot(fast = false) {
   if (fast && session.sendFast) session.sendFast(packet);
   else session.send(packet);
 }
+// Der Schnellstart gilt nur für diesen Aufruf, bis die Grafik manuell geändert wird.
+let quickStart = params.get("smooth") === "1";
 function saveSettings() {
   write("aether-settings", settings);
   document.body.classList.toggle("reduced-motion", !!settings.reduced);
   view.reduced = !!settings.reduced;
-  view.quality(settings.quality);
+  const quality = quickStart ? "low" : settings.quality;
+  if (view.mode !== quality) view.quality(quality);
+  if (!view.high) {
+    const modes = $("flightMode");
+    modes.querySelector('[value="orbit"]').disabled = true;
+    modes.querySelector('[value="duel"]').disabled = true;
+    $("duelBtn").hidden = true;
+    if (["orbit", "duel"].includes(modes.value)) modes.value = "assault";
+  }
   if (view.warning) {
     settings.quality = "auto";
     $("quality").value = "auto";
@@ -366,20 +399,32 @@ function saveSettings() {
     : "Dein Browser erlaubt keine Speicherung. Spielen funktioniert trotzdem.";
 }
 function enableAudio() {
-  audio.unlock();
+  if (navigator.userActivation?.hasBeenActive !== false) audio.unlock();
 }
-function toggleAudio() {
-  enableAudio();
-  audio.enabled = !audio.enabled;
+function displayAudio() {
   $("soundState").textContent = audio.enabled ? " AN" : " AUS";
+  $("soundBtn").setAttribute("aria-pressed", String(audio.enabled));
   $("soundBtn").setAttribute(
     "aria-label",
     audio.enabled ? "Ton ausschalten" : "Ton einschalten",
   );
-  if (!audio.enabled) audio.silence();
-  else audio.unlock();
 }
+function toggleAudio() {
+  settings.sound = !audio.enabled;
+  audio.setEnabled(settings.sound);
+  displayAudio();
+  saveSettings();
+  if (audio.enabled) audio.effect("ring");
+}
+displayAudio();
 $("soundBtn").onclick = toggleAudio;
+document.addEventListener(
+  "pointerup",
+  (e) => {
+    if (!e.target.closest("#soundBtn")) enableAudio();
+  },
+  true,
+);
 for (const [id, key] of [
   ["musicVolume", "music"],
   ["effectsVolume", "effects"],
@@ -387,11 +432,13 @@ for (const [id, key] of [
   $(id).value = settings[key];
   $(id).oninput = () => {
     settings[key] = Number($(id).value);
+    audio.volumes();
     saveSettings();
   };
 }
-$("quality").value = settings.quality;
+$("quality").value = quickStart ? "low" : settings.quality;
 $("quality").onchange = () => {
+  quickStart = false;
   settings.quality = $("quality").value;
   saveSettings();
 };
@@ -412,7 +459,10 @@ document
   .querySelectorAll("[data-close]")
   .forEach((b) => (b.onclick = () => $(b.dataset.close).close()));
 function release() {
+  fireUntil = 0;
   held.clear();
+  rollHeld = false;
+  brakeHeld = false;
   input = {
     axis: 0,
     vertical: 0,
@@ -486,18 +536,70 @@ $("joinForm").onsubmit = (e) => {
   if (!/^[A-Z]{4}$/.test(code)) return;
   connect(false, code);
 };
+function modeUI() {
+  const duel = $("flightMode").value === "duel";
+  $("trainingBtn").firstChild.textContent = duel
+    ? "Gegen KI "
+    : "Allein fliegen ";
+  $("pairBtn").firstChild.textContent = duel
+    ? "Duell öffnen "
+    : "Zu zweit fliegen ";
+  $("duelBtn").hidden = duel || !view.high;
+  $("flightMode").nextElementSibling.textContent = duel
+    ? "Öffne einen Raum und teile den Code. Wer zuerst drei Abschüsse schafft, gewinnt."
+    : "Solo mit Autopilot oder zu zweit online. Flug-XP gibt es im Koop.";
+}
+$("flightMode").onchange = modeUI;
+$("duelBtn").onclick = () => {
+  $("flightMode").value = "duel";
+  modeUI();
+  connect(true);
+};
+$("pairBtn").onclick = () => {
+  if ($("flightMode").value === "duel") connect(true);
+  else location.href = "/spiele.html#zu=flug";
+};
 $("hostBtn").onclick = () => connect(true);
 function setLobbyStatus(text) {
   $("lobbyStatus").textContent = text;
 }
+let pairLaunch = false;
 function lobbyUI() {
+  if (
+    session?.paired &&
+    screen === "lobby" &&
+    connected &&
+    hello &&
+    !pairLaunch
+  ) {
+    // Beide haben dem Spielwechsel bereits zugestimmt.
+    pairLaunch = true;
+    portraitAllowed = true;
+    queueMicrotask(() => {
+      if (screen === "lobby" && connected) $("readyBtn").click();
+    });
+  }
   for (let i = 0; i < 2; i++)
     $("pilot" + i + "Name").textContent =
-      pilotNames[i] + " · " + ROLES[pilotSetups[i].role].name;
-  $("lobbyMode").textContent =
-    state.mode === "shoot"
-      ? "NEON-SCHIESSEN · 60 SEKUNDEN"
-      : "KLASSISCHE KAMPAGNE · 3 KAPITEL";
+      pilotNames[i] +
+      " · " +
+      (state.duel ? "Abfangjäger" : ROLES[pilotSetups[i].role].name);
+  $("lobbyHeadline").textContent = state.duel
+    ? connected
+      ? "Duell bereit."
+      : "Rivalen einladen."
+    : connected
+      ? "Staffel bereit."
+      : "Dein Flügelmann fehlt noch.";
+  $("lobbyMode").textContent = state.duel
+    ? "DUELL · 1 GEGEN 1"
+    : state.mode === "orbit"
+      ? "FREIFLUG · 3D"
+      : state.mode === "shoot"
+        ? "NEON-SCHIESSEN · 60 SEKUNDEN"
+        : state.mode === "assault"
+          ? "ANGRIFFSFLUG · 3 KAPITEL"
+          : "KLASSISCHE KAMPAGNE · 3 KAPITEL";
   const s = host ? lobbyReady : [lobbyReady[0], lobbyReady[1]];
   $("pilot0Status").textContent = s[0]
     ? "Bereit"
@@ -581,19 +683,24 @@ function connect(asHost, code, publicRoom = false) {
         "Raum geöffnet. Teile den Link und warte auf deinen Partner.",
       );
     } else if (st === "suche") {
-      setLobbyStatus("Ein anderer Vermittlungs-Server wird versucht …");
+      setLobbyStatus(
+        asHost
+          ? "Ein anderer Vermittlungs-Server wird versucht …"
+          : "Dein Partner wird gesucht. Er muss das Spiel offen haben.",
+      );
     } else if (st === "connected") {
       connected = true;
       netLost = false;
       hello = false;
       send(helloPacket());
       lobbyUI();
-      updateReadyLabels();
+      if (state.phase === "briefing" && screen === "pauseScreen") phaseUI();
       if (state.phase === "paused") {
         $("pauseReason").textContent =
           "Verbindung wiederhergestellt. Bestätigt beide „Weiter“. ";
         stageReady = [false, false];
       }
+      updateReadyLabels();
     } else if (st === "lost" || st === "closed") {
       connected = false;
       netLost = true;
@@ -647,7 +754,7 @@ function connect(asHost, code, publicRoom = false) {
             ready: lobbyReady,
             names: pilotNames,
             setups: pilotSetups,
-            mode: state.mode,
+            mode: state.duel ? "duel" : state.mode,
           });
         else sendSnapshot();
       }
@@ -686,6 +793,20 @@ function receive(m) {
       applyEquipment(1, m.setup, m.name);
       return;
     }
+    if (m.t === "away") {
+      if (screen === "lobby") {
+        lobbyReady[1] = false;
+        lobbyUI();
+      } else if (state.phase === "playing") {
+        // Beide Bestätigungen können sich mit dem App-Wechsel kreuzen.
+        pause("Dein Partner hat das Spielfenster verlassen.");
+      } else if (m.key === key()) {
+        stageReady[1] = false;
+        updateReadyLabels();
+        sendSnapshot();
+      }
+      return;
+    }
     if (m.t === "ready" && screen === "lobby") {
       lobbyReady[1] = true;
       lobbyUI();
@@ -709,6 +830,8 @@ function receive(m) {
           : null,
         rescue: m.rescue === true,
         fire: m.fire === true,
+        roll: Number.isFinite(m.roll) ? clamp(m.roll, -1, 1) : 0,
+        brake: m.brake === true,
       };
       if (Number.isInteger(m.dash) && m.dash > lastDashSerial) {
         lastDashSerial = m.dash;
@@ -736,9 +859,10 @@ function receive(m) {
         pilotNames = m.names.map(nickname);
       if (Array.isArray(m.setups) && m.setups.length === 2)
         pilotSetups = m.setups.map(loadout);
-      if (["classic", "shoot"].includes(m.mode)) {
-        state.mode = m.mode;
+      if (["classic", "shoot", "assault", "orbit", "duel"].includes(m.mode)) {
         $("flightMode").value = m.mode;
+        if ((state.duel ? "duel" : state.mode) !== m.mode) state = newState();
+        modeUI();
       }
       lobbyReady = m.ready.map(Boolean);
       lobbyUI();
@@ -761,15 +885,22 @@ function receive(m) {
         old.phase !== state.phase ||
         old.level !== state.level ||
         old.runId !== state.runId ||
-        screen === "lobby"
+        screen === "lobby" ||
+        (screen === "pauseScreen" && state.phase !== "paused")
       )
         phaseUI();
-      else updateReadyLabels();
+      else if (state.phase !== "playing") updateReadyLabels();
     }
   }
 }
 function tryLobbyStart() {
-  if (host && connected && hello && lobbyReady.every(Boolean)) {
+  if (
+    !document.hidden &&
+    host &&
+    connected &&
+    hello &&
+    lobbyReady.every(Boolean)
+  ) {
     stageReady = [false, false];
     state = newState(
       clamp(
@@ -818,6 +949,7 @@ function key() {
   return `${state.runId}:${state.level}:${state.phase}`;
 }
 function stageConfirm() {
+  if (document.hidden) return;
   enableAudio();
   if (state.phase === "victory") return exit();
   if (!training && (!connected || netLost)) return;
@@ -832,20 +964,23 @@ function updateReadyLabels() {
   const ready = stageReady[local],
     other = stageReady[1 - local];
   $("upgradeBtn").disabled = ready;
-  $("launchBtn").disabled = ready;
+  $("launchBtn").disabled = ready || (!training && (!connected || netLost));
   $("nextBtn").disabled =
     state.phase !== "victory" &&
     (ready || (!training && (!connected || netLost)));
   $("resumeBtn").disabled = ready || (!training && (!connected || netLost));
-  $("briefReady").textContent = training
-    ? "Training mit Autopilot. Kein Kampagnenfortschritt."
-    : ready
-      ? "Du bist bereit. Warte auf deinen Partner."
-      : other
-        ? "Dein Partner ist bereit. Ihr könnt starten."
-        : "Beide Piloten müssen bestätigen.";
+  $("briefReady").textContent =
+    training && state.duel
+      ? "Trainingsflug gegen einen KI-Piloten."
+      : training
+        ? "Du steuerst den ersten Gleiter. Der Autopilot begleitet dich durch alle drei Kapitel."
+        : ready
+          ? "Du bist bereit. Warte auf deinen Partner."
+          : other
+            ? "Dein Partner ist bereit. Ihr könnt starten."
+            : "Beide Piloten müssen bestätigen.";
   $("resultReady").textContent = training
-    ? "Training beendet. Bestwerte bleiben unverändert."
+    ? "Soloflug · Deine Koop-Bestwerte bleiben unverändert."
     : state.phase === "victory"
       ? "Flug beendet. Du kannst zum Hangar zurück."
       : !connected || netLost
@@ -859,9 +994,14 @@ function updateReadyLabels() {
 function tryAdvance() {
   if (!host) return;
   if (training) stageReady[1] = true;
-  if (!stageReady.every(Boolean)) return;
+  if (document.hidden || !stageReady.every(Boolean)) return;
   const phase = state.phase;
   stageReady = [false, false];
+  if (phase === "briefing" || phase === "paused") {
+    // Nach einer langen Pause zählt erst der neue Eingabezeitraum.
+    lastInputAt = performance.now();
+    remoteInput = {};
+  }
   if (phase === "briefing") {
     start(state);
     release();
@@ -870,11 +1010,13 @@ function tryAdvance() {
     release();
     audio.unlock();
   } else if (["result", "failed", "victory"].includes(phase)) {
-    if (training || phase === "victory") {
+    if (phase === "victory") {
       exit();
       return;
     }
-    state = newState(phase === "failed" ? state.level : state.level + 1);
+    state = newState(
+      state.duel ? 0 : phase === "failed" ? state.level : state.level + 1,
+    );
     release();
   }
   phaseUI();
@@ -917,6 +1059,7 @@ $("trainingBtn").onclick = () => {
 };
 async function storeResult() {
   if (
+    state.duel ||
     training ||
     !["result", "victory"].includes(state.phase) ||
     storedKey === key()
@@ -1017,22 +1160,70 @@ function phaseUI() {
     try {
       sessionStorage.removeItem("aether-last-result");
     } catch {}
+    $("launchBtn").textContent = training
+      ? "Allein starten →"
+      : "Ich bin bereit →";
     $("chapterLabel").textContent =
-      `KAPITEL 0${state.level + 1} / 03${training ? " · TRAINING" : ""}`;
+      `KAPITEL 0${state.level + 1} / 03${training ? " · SOLO" : ""}`;
     $("chapterName").textContent =
-      l.name.toLowerCase().replace(/^./, (c) => c.toUpperCase()) + ".";
+      (state.mode === "assault"
+        ? sectors[state.level]
+        : l.name.toLowerCase().replace(/^./, (c) => c.toUpperCase())) + ".";
     $("chapterSubtitle").textContent =
       state.mode === "shoot"
         ? "60 Sekunden überleben. Drohnen mit F oder FEUER treffen (zwei Treffer). Wärme im Blick behalten. Ringe und Rettung bleiben aktiv."
-        : l.subtitle;
+        : state.mode === "assault"
+          ? "Haltet die Jäger im Visier für automatisches Feuer. Beim Anflug auf den Reaktor in die Mitte ziehen oder ihn mit Dash rammen."
+          : l.subtitle;
+    if (state.mode === "assault")
+      $("chapterLabel").textContent =
+        "ORBITALFLUG · 0" +
+        (state.level + 1) +
+        " / 03" +
+        (training ? " · SOLO" : "");
     if (state.mode === "shoot") {
       $("chapterLabel").textContent =
-        "NEON-SCHIESSEN" + (training ? " · TRAINING" : "");
+        "NEON-SCHIESSEN" + (training ? " · SOLO" : "");
       $("chapterName").textContent = "Drohnenflug.";
     }
+    document.body.classList.toggle("freeOrbit", state.mode === "orbit");
+    if (state.mode === "orbit") {
+      $("chapterLabel").textContent =
+        "FREIFLUG 3D · SEKTOR 0" + (state.level + 1);
+      $("chapterName").textContent = missions[state.level] + ".";
+      $("chapterSubtitle").textContent =
+        "Zerstört " +
+        state.space.cores.length +
+        " Reaktoren für einen schnellen Sieg oder überlebt " +
+        duration(state) +
+        " Sekunden. Folge den goldenen Markierungen. Die Kanonen feuern automatisch.";
+    }
+    document.body.classList.toggle("inDuel", !!state.duel);
+    $("rescueBtn").querySelector("span").textContent = state.duel
+      ? "JAGEN"
+      : "RETTEN";
+    $("scoreLabel").textContent = state.duel ? "DUELL" : "TEAM";
+    $("resonanceHint").textContent = state.duel ? "SCHILD" : "RESONANZ";
+    if (state.duel) {
+      $("chapterLabel").textContent = training
+        ? "TRAINING · KI"
+        : "ONLINE · PvP";
+      $("chapterName").textContent = "Orbitalduell";
+      $("chapterSubtitle").textContent =
+        "Drei Abschüsse oder die Führung nach 90 Sekunden entscheiden. Beide fliegen dasselbe Schiff. Steuere mit WASD oder durch Ziehen. Halte JAGEN oder E zum Verfolgen. Im Zielkreis feuern die Kanonen automatisch. IMPULS (F) trifft doppelt und stößt den Gegner zurück. Weiche mit Dash aus.";
+    }
     show("briefing");
+    if (pairLaunch && session?.paired) {
+      pairLaunch = false;
+      queueMicrotask(() => {
+        if (screen === "briefing") stageConfirm();
+      });
+    }
   } else if (state.phase === "playing") show("game");
   else if (state.phase === "paused") {
+    $("resumeBtn").textContent = training
+      ? "Weiterfliegen →"
+      : "Gemeinsam weiter →";
     show("pauseScreen");
     audio.silence();
   } else if (["result", "failed", "victory"].includes(state.phase)) {
@@ -1091,7 +1282,7 @@ function phaseUI() {
       didLevelUp && !training && !fail,
     );
     $("xpResult").textContent = training
-      ? "Training · keine Flug-XP"
+      ? "Soloflug · keine Flug-XP"
       : fail
         ? "Ein neuer Anlauf zählt. Eure Ausrüstung bleibt erhalten."
         : xpMessage;
@@ -1106,24 +1297,89 @@ function phaseUI() {
           ? records.shootBest || 0
           : records.best[state.level] || 0
         ).toLocaleString("de-CH");
-    $("nextBtn").textContent =
-      training || win
-        ? "Zurück zum Hangar →"
-        : fail
-          ? "Gemeinsam erneut versuchen →"
-          : "Nächstes Leuchtfeuer →";
+    $("nextBtn").textContent = win
+      ? "Zurück zum Hangar →"
+      : fail
+        ? training
+          ? "Noch einmal fliegen →"
+          : "Gemeinsam erneut versuchen →"
+        : "Nächstes Leuchtfeuer →";
     $("resultCombo").textContent =
       "Beste Kette ×" +
       state.bestCombo +
-      (state.mode === "shoot" ? " · " + state.kills + " Drohnen" : "");
+      (state.mode !== "classic" ? " · " + state.kills + " Abschüsse" : "");
     if (state.mode === "shoot" && !fail) {
       $("resultTag").textContent = "NEON-SCHIESSEN · FLUG ABGESCHLOSSEN";
       $("resultTitle").textContent = "Drohnenflug geschafft.";
       $("resultDescription").textContent =
         "60 Sekunden gemeinsam überlebt. Zwei Treffer je Drohne; Abschüsse geben zusätzliche Flug-XP.";
     }
+    if (state.mode === "assault" && !fail) {
+      const core = eventsFor(state).find((e) => e.core);
+      const cleared = state.destroyed.includes(core.id);
+      $("resultTag").textContent =
+        sectors[state.level].toUpperCase() +
+        " · " +
+        (cleared ? "REAKTOR ZERSTÖRT" : "REAKTOR PASSIERT");
+      $("resultTitle").textContent = win
+        ? "Blockade durchbrochen."
+        : "Sektor gesichert.";
+      $("resultDescription").textContent = cleared
+        ? "Volltreffer im Reaktorschacht. 1.500 Punkte für die Staffel."
+        : "Ihr seid entkommen. Haltet beim nächsten Anflug die Mitte für den Reaktorbonus.";
+      if (!win)
+        $("nextBtn").textContent =
+          "Weiter nach " + sectors[state.level + 1] + " →";
+    }
+    if (state.mode === "orbit" && !fail) {
+      const done = state.space.cores.filter((x) => !x).length;
+      $("resultTag").textContent = missions[state.level] + " · 3D";
+      $("resultTitle").textContent = win
+        ? "Blockade durchbrochen."
+        : "Sektor gesichert.";
+      $("resultDescription").textContent =
+        done +
+        " von " +
+        state.space.cores.length +
+        " Reaktoren zerstört · " +
+        state.kills +
+        " Jäger besiegt";
+      if (!win)
+        $("nextBtn").textContent =
+          "Weiter nach " + missions[state.level + 1] + " →";
+    }
+    if (state.duel) {
+      const own = state.duel.points[local],
+        other = state.duel.points[1 - local];
+      $("resultTag").textContent = training
+        ? "TRAINING · KI"
+        : "ORBITALDUELL · PvP";
+      $("resultTitle").textContent =
+        own === other
+          ? "Unentschieden."
+          : own > other
+            ? "Du gewinnst."
+            : "Du verlierst.";
+      $("medal").textContent = own + " : " + other;
+      $("medal").setAttribute("aria-label", own + " zu " + other);
+      $("resultDescription").textContent =
+        "Deine Abschüsse gegen " +
+        pilotNames[1 - local] +
+        " · " +
+        Math.ceil(state.t) +
+        " Sekunden";
+      $("resultCombo").textContent = "";
+      $("xpResult").textContent = "Duell ohne Kampagnen-XP";
+      $("upgradeBtn").hidden = true;
+      $("nextBtn").textContent = "Revanche →";
+    }
     show("resultScreen");
-    audio.effect(fail ? "hit" : "win");
+    audio.effect(
+      fail ||
+        (state.duel && state.duel.points[local] <= state.duel.points[1 - local])
+        ? "hit"
+        : "win",
+    );
   }
   updateReadyLabels();
   prevPhase = state.phase;
@@ -1132,7 +1388,7 @@ function triggerDash() {
   enableAudio();
   if (state.phase !== "playing") return;
   if (host) {
-    if (dash(state, local)) audio.effect("dash");
+    dash(state, local);
   } else {
     dashSerial++;
     sendInput();
@@ -1147,6 +1403,8 @@ function sendInput() {
       vertical: input.vertical,
       targetY: input.targetY,
       fire: input.fire,
+      roll: input.roll,
+      brake: input.brake,
       target: input.target,
       rescue: input.rescue,
       dash: dashSerial,
@@ -1157,6 +1415,7 @@ $("fireBtn").onpointerdown = (e) => {
   e.preventDefault();
   $("fireBtn").setPointerCapture(e.pointerId);
   fireHeld = true;
+  if (state.duel) fireUntil = performance.now() + 180;
   enableAudio();
 };
 for (const n of ["pointerup", "pointercancel", "lostpointercapture"])
@@ -1176,7 +1435,8 @@ for (const n of ["pointerup", "pointercancel", "lostpointercapture"])
   });
 addEventListener("keydown", (e) => {
   if (
-    e.target.closest("input,select,button") ||
+    e.target.closest("input,select") ||
+    (screen !== "game" && e.target.closest("button")) ||
     $("settings").open ||
     $("hangar").open ||
     $("credits").open
@@ -1197,6 +1457,19 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => {
   held.delete(e.key.toLowerCase());
 });
+for (const id of ["rollBtn", "brakeBtn"]) {
+  const el = $(id);
+  const hold = (on) => {
+    if (id === "rollBtn") rollHeld = on;
+    else brakeHeld = on;
+  };
+  el.onpointerdown = (e) => {
+    el.setPointerCapture(e.pointerId);
+    hold(true);
+  };
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"])
+    el.addEventListener(ev, () => hold(false));
+}
 const canvas = $("scene");
 canvas.addEventListener(
   "webglcontextlost",
@@ -1245,14 +1518,29 @@ addEventListener("blur", () => {
   if (state.phase === "playing")
     requestPause("Ein Pilot hat das Spielfenster verlassen.");
 });
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    release();
-    if (state.phase === "playing")
-      requestPause("Ein Pilot hat das Spielfenster verlassen.");
-    audio.silence();
+function leaveForeground() {
+  release();
+  if (state.phase === "playing") {
+    requestPause("Ein Pilot hat das Spielfenster verlassen.");
+  } else if (!training && connected) {
+    // Vor dem Einfrieren auch bereits gesendete Freigaben zurückziehen.
+    if (screen === "lobby") {
+      lobbyReady[local] = false;
+      lobbyUI();
+    } else {
+      stageReady[local] = false;
+      updateReadyLabels();
+      if (host) sendSnapshot();
+    }
+    if (!host) send({ t: "away", key: key() });
   }
+  audio.silence();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) leaveForeground();
 });
+document.addEventListener("freeze", leaveForeground);
+addEventListener("pagehide", leaveForeground);
 addEventListener("resize", updateRotate);
 addEventListener("beforeunload", () => closeSession());
 $("portraitBtn").onclick = () => {
@@ -1289,22 +1577,60 @@ function autopilot() {
   const goal = soon.find(
     (e) => e.type === "ring" || e.type === "duet" || e.type === "drone",
   );
+  const bogey =
+    state.mode === "assault" &&
+    state.players[0].hp > 0 &&
+    !duet &&
+    !hazard &&
+    eventsFor(state).find(
+      (e) =>
+        e.type === "drone" &&
+        e.t > state.t &&
+        e.t - state.t < 1.6 &&
+        !state.destroyed.includes(e.id) &&
+        (e.boss || Math.abs(e.x - state.players[0].x) > 2),
+    );
+  if (bogey) target = bogey.x;
   if (state.mode === "shoot" && goal?.type === "drone") target = goal.x;
+  if (state.mode === "assault" && state.players[0].hp > 0) {
+    const beam = soon.find(
+      (e) => e.type === "beam" && Math.abs(target - e.x) < 2,
+    );
+    if (beam) target = Math.abs(beam.x) === 3.2 ? 0 : 3.5;
+  }
   remoteInput = {
     axis: 0,
     target,
-    targetY: state.players[0].hp === 0 ? state.players[0].y : goal?.y || 0,
+    targetY:
+      state.players[0].hp === 0
+        ? state.players[0].y
+        : bogey
+          ? bogey.y
+          : goal?.y || 0,
     rescue: state.players[0].hp === 0,
     fire: state.mode === "shoot",
   };
 }
+function hudText(id, text) {
+  const el = $(id);
+  if (el.textContent !== text) el.textContent = text;
+}
+function hudFlag(id, key, value) {
+  const el = $(id);
+  if (el[key] !== value) el[key] = value;
+}
 function hud(dt) {
   const over = state.overdrive > 0;
   document.body.classList.toggle("overdrive", over);
-  $("resonanceFill").style.width = (over ? 100 : state.resonance) + "%";
-  $("resonanceValue").textContent = over
-    ? "OVERDRIVE " + Math.ceil(state.overdrive) + "s"
-    : Math.floor(state.resonance) + "%";
+  if (!state.duel)
+    $("resonanceFill").style.width = (over ? 100 : state.resonance) + "%";
+  if (!state.duel)
+    hudText(
+      "resonanceValue",
+      over
+        ? "OVERDRIVE " + Math.ceil(state.overdrive) + "s"
+        : Math.floor(state.resonance) + "%",
+    );
   const noticeKey =
     state.notice +
     ":" +
@@ -1326,43 +1652,93 @@ function hud(dt) {
 
   const p = state.players[local],
     q = state.players[1 - local];
-  $("hudChapter").textContent =
-    state.mode === "shoot"
-      ? "NEON-SCHIESSEN · " + state.kills + " DROHNEN"
-      : `0${state.level + 1} / ${LEVELS[state.level].name}`;
+  if (state.mode !== "orbit")
+    hudText(
+      "hudChapter",
+      state.mode === "shoot"
+        ? "NEON-SCHIESSEN · " + state.kills + " DROHNEN"
+        : `0${state.level + 1} / ${state.mode === "assault" ? sectors[state.level].toUpperCase() : LEVELS[state.level].name}`,
+    );
   const progress = Math.min(100, (state.t / duration(state)) * 100);
-  $("distance").textContent =
-    String(Math.floor(progress)).padStart(2, "0") + "%";
+  if (state.mode !== "orbit")
+    hudText("distance", String(Math.floor(progress)).padStart(2, "0") + "%");
   $("progressFill").style.width = progress + "%";
-  $("comboValue").textContent = "KETTE ×" + state.combo;
-  $("fireBtn").hidden = state.mode !== "shoot";
-  $("heatValue").hidden = state.mode !== "shoot";
-  $("heatValue").textContent = p.overheated
-    ? "ÜBERHITZT · ABKÜHLEN"
-    : "WÄRME " + Math.round(p.heat * 100) + "%";
+  if (state.mode !== "orbit") hudText("comboValue", "KETTE ×" + state.combo);
+  hudFlag("fireHint", "hidden", state.mode !== "shoot");
+  hudFlag("fireBtn", "hidden", !state.duel && state.mode !== "shoot");
+  const fireLabel = state.duel
+    ? p.pulse > 0
+      ? Math.ceil(p.pulse) + " s"
+      : "IMPULS"
+    : "FEUER · F";
+  if ($("fireBtn").textContent !== fireLabel) hudText("fireBtn", fireLabel);
+  hudFlag("heatValue", "hidden", state.mode === "classic");
+  const boss =
+    state.mode === "assault" &&
+    eventsFor(state).find(
+      (e) =>
+        e.boss &&
+        e.t > state.t &&
+        e.t - state.t < 4 &&
+        !state.destroyed.includes(e.id),
+    );
+  if (state.mode !== "orbit")
+    hudText(
+      "heatValue",
+      state.mode === "assault"
+        ? boss
+          ? (boss.core ? "REAKTOR · " : "KREUZER · ") +
+            (boss.hp - (state.droneHits[boss.id] || 0)) +
+            " HP"
+          : "ABSCHÜSSE " + state.kills
+        : p.overheated
+          ? "ÜBERHITZT · ABKÜHLEN"
+          : "WÄRME " + Math.round(p.heat * 100) + "%",
+    );
   $("fireBtn").setAttribute(
     "aria-label",
-    p.overheated ? "Waffe kühlt ab" : "Feuern (F gedrückt halten)",
+    state.duel
+      ? "Impulskanone (F)"
+      : p.overheated
+        ? "Waffe kühlt ab"
+        : "Feuern (F gedrückt halten)",
   );
-  $("score").textContent = state.score.toLocaleString("de-CH");
-  $("youLabel").textContent = local === 0 ? "DU" : "PARTNER";
-  $("partnerLabel").textContent = local === 1 ? "DU" : "PARTNER";
+  if (!state.duel) hudText("score", state.score.toLocaleString("de-CH"));
+  if (!state.duel) hudText("youLabel", local === 0 ? "DU" : "PARTNER");
+  if (!state.duel) hudText("partnerLabel", local === 1 ? "DU" : "PARTNER");
   for (let i = 0; i < 2; i++) {
-    $("hp" + i).textContent =
+    hudText(
+      "hp" + i,
       state.players[i].hp > 0
         ? "◆ ".repeat(state.players[i].hp) +
-          "◇ ".repeat(3 - state.players[i].hp)
-        : "RETTEN " + Math.ceil(state.players[i].down) + "s";
+            "◇ ".repeat(3 - state.players[i].hp)
+        : state.duel
+          ? "◇ ◇ ◇"
+          : "RETTEN " + Math.ceil(state.players[i].down) + "s",
+    );
     if (state.players[i].rings > oldRings[i]) {
       audio.effect("ring");
+      view.burst(
+        state.players[i].x,
+        i ? 0xffc45d : 0x70fff3,
+        state.players[i].y,
+      );
     }
     if (state.players[i].hp < oldHp[i]) {
       audio.effect("hit");
+      if (i === local && !settings.reduced && state.mode !== "orbit")
+        $("vignette").animate?.(
+          [
+            { boxShadow: "inset 0 0 12vmin #ff543ea1" },
+            { boxShadow: "inset 0 0 0 #ff543e00" },
+          ],
+          380,
+        );
       view.burst(state.players[i].x, 0xff6655, state.players[i].y);
     }
     if (state.players[i].hp > oldHp[i]) {
       audio.effect("rescue");
-      notice("WIEDER ZUSAMMEN");
+      if (!state.duel) notice("WIEDER ZUSAMMEN");
     }
     oldRings[i] = state.players[i].rings;
     oldHp[i] = state.players[i].hp;
@@ -1372,23 +1748,93 @@ function hud(dt) {
     (p.mod === "coil" ? 1.2 : p.mod === "capacitor" ? 0.7 : 0);
   $("dashFill").style.width =
     Math.max(0, 1 - p.cooldown / fullCooldown) * 100 + "%";
-  $("dashText").textContent =
-    p.cooldown > 0 ? Math.ceil(p.cooldown) + "s" : "DASH";
-  $("dashBtn").disabled = p.cooldown > 0 || p.hp <= 0;
+  hudText("dashText", p.cooldown > 0 ? Math.ceil(p.cooldown) + "s" : "DASH");
+  hudFlag("dashBtn", "disabled", p.cooldown > 0 || p.hp <= 0);
   const help = q.hp <= 0 || p.hp <= 0;
-  $("rescueNotice").hidden = !help;
-  if (help)
-    $("rescueNotice").textContent =
+  if (!state.duel) hudFlag("rescueNotice", "hidden", !help);
+  if (!state.duel && help)
+    hudText(
+      "rescueNotice",
       p.hp <= 0
         ? `Dein Partner kann dich retten. Noch ${Math.ceil(p.down)} Sekunden.`
-        : `Flieg zum Partner und halte E / RETTEN · ${Math.floor((q.rescue / ROLES[p.role].rescue) * 100)}%`;
+        : `Flieg zum Partner und halte E / RETTEN · ${Math.floor((q.rescue / ROLES[p.role].rescue) * 100)}%`,
+    );
   if (noticeTimer > 0) {
     noticeTimer -= dt;
     if (noticeTimer <= 0) $("notice").style.opacity = 0;
   }
+  if (state.mode === "orbit") {
+    if (!state.duel)
+      hudText(
+        "hudChapter",
+        "0" + (state.level + 1) + " / " + missions[state.level].toUpperCase(),
+      );
+    hudText("distance", Math.ceil(duration(state) - state.t) + "s");
+    if (!state.duel)
+      hudText(
+        "heatValue",
+        Math.round(p.speed) + " m/s · " + state.kills + " K.O.",
+      );
+    if (!state.duel)
+      hudText(
+        "comboValue",
+        "KERNE " +
+          state.space.cores.filter((x) => !x).length +
+          "/" +
+          state.space.cores.length,
+      );
+    hudFlag("beamWarning", "hidden", true);
+    if (state.duel) {
+      const d = state.duel;
+      hudText("youLabel", local === 0 ? "DU" : "RIVALE");
+      hudText("partnerLabel", local === 1 ? "DU" : "RIVALE");
+      hudText("hudChapter", training ? "DUELL · KI" : "DUELL · PvP");
+      hudText("score", d.points.join(" : "));
+      hudText("heatValue", Math.round(p.speed) + " m/s");
+      hudText("comboValue", "ZIEL · 3");
+      $("resonanceFill").style.width = (p.hp / 3) * 100 + "%";
+      hudText("resonanceValue", p.hp + "/3");
+      hudFlag("rescueNotice", "hidden", !d.restart);
+      if (d.restart) {
+        hudText(
+          "rescueNotice",
+          "Neuer Anflug in " + Math.ceil(d.restart) + " s",
+        );
+        for (const i of [0, 1])
+          if (!state.players[i].hp) hudText("hp" + i, "◇ ◇ ◇");
+      }
+      return;
+    }
+    if (trainingGuide && state.t > 1) {
+      trainingGuide = false;
+      notice("GOLD · REAKTOR   /   ROT · JÄGER");
+    }
+    return;
+  }
+  const danger =
+    state.mode === "assault" &&
+    p.hp > 0 &&
+    eventsFor(state).some(
+      (e) =>
+        e.type === "beam" &&
+        e.t > state.t &&
+        e.t - state.t < 1.55 &&
+        Math.abs(p.x - e.x) < 1.9,
+    );
+  if (danger && $("beamWarning").hidden) audio.effect("warning");
+  $("beamWarning").hidden = !danger;
+  if (
+    state.mode === "assault" &&
+    duration(state) - state.t < 10 &&
+    duration(state) - state.t > 5 &&
+    !danger
+  ) {
+    notice("REAKTOR · IN DIE MITTE");
+  }
   if (trainingGuide && state.t > 1) {
     trainingGuide = false;
-    if (!state.notice)
+    if (state.mode === "assault") notice("ZIEL HALTEN · AUTOFEUER");
+    else if (!state.notice)
       notice(
         navigator.maxTouchPoints > 0
           ? "STICK: LINKS / RECHTS / HOCH / RUNTER"
@@ -1396,7 +1842,28 @@ function hud(dt) {
       );
   }
 }
+function predictOrbit(p, controls, age) {
+  if (!p.hp) return p;
+  const q = { ...p };
+  let left = clamp(age / 1000, 0, 0.12);
+  while (left > 0) {
+    fly(q, controls, Math.min(left, 1 / 60));
+    left -= 1 / 60;
+  }
+  return q;
+}
+let retired = false;
+addEventListener(
+  "koopwechsel",
+  () => {
+    retired = true;
+    closeSession();
+    audio.silence();
+  },
+  { once: true },
+);
 function frame(now) {
+  if (retired) return;
   const elapsed = frameTime((now - lastFrame) / 1000),
     dt = elapsed.seconds;
   lastFrame = now;
@@ -1414,9 +1881,14 @@ function frame(now) {
   }
   if (input.axis) input.target = null;
   if (input.vertical) input.targetY = null;
-  input.fire = held.has("f") || fireHeld;
+  input.fire = held.has("f") || fireHeld || now < fireUntil;
   input.rescue = held.has("e") || rescueHeld;
-  if (training) autopilot();
+  input.roll = Number(held.has("r") || rollHeld) - Number(held.has("q"));
+  input.brake = held.has("shift") || brakeHeld;
+  if (training) {
+    if (state.mode === "orbit") remoteInput = { wingman: true };
+    else autopilot();
+  }
   if (
     host &&
     !training &&
@@ -1457,19 +1929,51 @@ function frame(now) {
       hudElapsed = 0;
     }
   } else document.body.classList.remove("overdrive");
-  audio.update(screen === "game" && state.phase === "playing", state.level);
+  audio.update(screen === "game" && state.phase === "playing", state, local);
   let renderState = state;
-  if (!host && state.phase === "playing") {
-    renderState = {
-      ...state,
-      t: Math.min(
-        duration(state),
-        presentationClock.sample(state, lastSnapshot, now),
-      ),
-      players: state.players.map((p, i) =>
-        i === local ? predictPilot(p, input, (now - lastSnapshot) / 1000) : p,
-      ),
-    };
+  if (
+    host &&
+    state.phase === "playing" &&
+    state.mode === "orbit" &&
+    accumulator > 0
+  ) {
+    // Die 60-Hz-Simulation bleibt maßgeblich. Nur die Ansicht nutzt die Restzeit.
+    const p = state.players[local];
+    const visual = input.rescue
+      ? {
+          ...p,
+          x: p.x + p.vel.x * accumulator,
+          y: p.y + p.vel.y * accumulator,
+          z: p.z + p.vel.z * accumulator,
+        }
+      : predictOrbit(p, input, accumulator * 1000);
+    renderState = orbitFrame(state, local, visual, state.t + accumulator);
+  } else if (!host && state.phase === "playing") {
+    const time = Math.min(
+      duration(state),
+      presentationClock.sample(state, lastSnapshot, now),
+    );
+    renderState =
+      state.mode === "orbit"
+        ? orbitFrame(
+            state,
+            local,
+            predictOrbit(
+              state.players[local],
+              input,
+              Math.max(0, time - state.t) * 1000,
+            ),
+            time,
+          )
+        : {
+            ...state,
+            t: time,
+            players: state.players.map((p, i) =>
+              i === local
+                ? predictPilot(p, input, (now - lastSnapshot) / 1000)
+                : p,
+            ),
+          };
   }
   if (
     screen !== "menu" &&
@@ -1482,13 +1986,14 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 if (navigator.maxTouchPoints > 0)
-  $("controlHint").textContent = "STICK: 4 RICHTUNGEN · DASH / RETTEN / FEUER";
+  $("controlHint").replaceChildren("STICK · DASH / RETTEN ", $("fireHint"));
 saveSettings();
 show("menu");
 try {
   const result = JSON.parse(sessionStorage.getItem("aether-last-result"));
   if (
     !params.has("room") &&
+    !params.has("solo") &&
     validSnapshot(result) &&
     ["result", "victory", "failed"].includes(result.phase)
   ) {
@@ -1499,7 +2004,21 @@ try {
 } catch {}
 $("boot").hidden = true;
 requestAnimationFrame(frame);
-if (params.get("room") && /^[A-Z]{4}$/i.test(params.get("room"))) {
+if (params.get("pvp") === "1" && view.high) {
+  $("flightMode").value = "duel";
+  modeUI();
+}
+const einladung = params.get("raum") || params.get("gastgeber");
+if (/^[A-HJ-NP-Z]{4}$/.test(einladung || "")) {
+  // Einladung von der Spieleseite: Raum und Beitritt gehen von selbst.
+  const url = new URL(location.href);
+  url.searchParams.delete("raum");
+  url.searchParams.delete("gastgeber");
+  connect(!params.has("raum"), einladung);
+  history.replaceState(null, "", url);
+} else if (params.get("solo") === "1" && !params.has("room")) {
+  $("trainingBtn").click();
+} else if (params.get("room") && /^[A-Z]{4}$/i.test(params.get("room"))) {
   $("joinForm").hidden = false;
   $("roomInput").value = params.get("room").toUpperCase();
 }
@@ -1555,24 +2074,38 @@ if (params.get("debug") === "1")
     simulate: (seconds) => {
       if (!host) throw Error("Nur Host");
       for (let t = 0; t < seconds; t += 1 / 60) {
-        const e = eventsFor(state).find(
+        if (state.mode === "orbit") {
+          step(state, [{}, { wingman: true }], 1 / 60);
+          continue;
+        }
+        // Gleichzeitige Strahlen müssen gemeinsam umflogen werden.
+        const risks = eventsFor(state).filter(
           (e) =>
-            (e.type === "hazard" || e.type === "drone") &&
+            ["hazard", "drone", "beam"].includes(e.type) &&
             !state.destroyed.includes(e.id) &&
             e.t > state.t &&
-            e.t < state.t + 1.3,
+            e.t < state.t + 1.15,
         );
-        step(
-          state,
-          state.players.map((p) => ({ target: e ? (e.x >= 0 ? -8 : 8) : p.x })),
-          1 / 60,
-        );
+        const controls = state.players.map((p) => {
+          const lanes = [p.x, -9, -6, -3.5, 0, 3.5, 6, 9];
+          const cost = (x) =>
+            risks.reduce(
+              (n, e) =>
+                n +
+                (Math.abs(x - eventX(e, e.t)) < (e.type === "beam" ? 2 : 3)
+                  ? 10 / (0.1 + e.t - state.t)
+                  : 0),
+              Math.abs(x - p.x) * 0.1,
+            );
+          return { target: lanes.sort((a, b) => cost(a) - cost(b))[0] };
+        });
+        step(state, controls, 1 / 60);
       }
       phaseUI();
       sendSnapshot();
     },
     hit: async (i) => {
-      const { hit } = await import("./core.mjs");
+      const { hit } = await import("./core.mjs?v=804ee8b3473c");
       state.players[i].inv = 0;
       hit(state, i);
       sendSnapshot();

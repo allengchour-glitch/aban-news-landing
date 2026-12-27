@@ -34,6 +34,7 @@ jobs:
             /sitemap.xml
             /robots.txt
             /data/shop-products.json
+            /data/shop-products-en.json
             /js/checkout-config.js
             /js/pay-config.js
             /js/ki-studio.js

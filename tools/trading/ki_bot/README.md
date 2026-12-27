@@ -5,7 +5,7 @@ Drei Teile, alle ohne Zusatzpakete (reines Python 3.9+):
 | Teil | Datei | Läuft wo | Was er tut |
 |---|---|---|---|
 | **Tages-Depot** | `bot.py --lauf` | auf deinem PC, 1×/Tag (Aufgabenplanung) | drei Strategien handeln mit je 10'000 Spielgeld, unveränderliches Logbuch `data/ki-bot.json` |
-| **Daytrading-Signale** (Plus500) | `signale.py` | auf deinem PC während der Handelszeiten | Signal mit Einstieg, Stop und Grösse per Telegram aufs Handy — **du** klickst bei Plus500 |
+| **Daytrading-Signale** (Plus500) | `signale.py` | auf deinem PC während der Handelszeiten | Signal mit Einstieg, Stop und Grösse auf dem Bildschirm — **du** klickst bei Plus500 |
 | **Auto-Handel** (Broker mit Schnittstelle) | `--broker alpaca` | auf deinem PC | Aufträge an Alpaca, **Standard: Papierkonto** |
 
 Plus500 bietet für CFD-Konten weder eine Schnittstelle (API) noch MetaTrader. Ein Bot kann dort nicht selbst handeln,
@@ -38,17 +38,14 @@ schlägt er fehl, wird nichts geschrieben. Ein zweiter Lauf am selben Tag änder
 1. **Python** installieren (python.org, Häkchen „Add to PATH“).
 2. Den Ordner `tools/trading/` aus dem Repo auf den PC kopieren (braucht `lern_bot.py`, `daytrading.py`, `stil_labor.py`
    und `ki_bot/`).
-3. **Telegram-Bot** anlegen: in Telegram `@BotFather` → `/newbot` → Token kopieren. Deinem Bot eine Nachricht schreiben,
-   dann `https://api.telegram.org/bot<TOKEN>/getUpdates` im Browser öffnen und die `chat` → `id` ablesen.
+3. Signale erscheinen lokal. Die Telegram-Auskunft findest du im privaten Startmenü des Cockpits.
 4. Einstellungen (Windows-Eingabeaufforderung, einmalig):
    ```
-   setx TELEGRAM_BOT_TOKEN "dein-token"
-   setx TELEGRAM_CHAT_ID "deine-chat-id"
    setx KI_BOT_KONTO "1000"
    setx KI_BOT_WAEHRUNG "CHF"
    setx KI_BOT_RISIKO "1"
    ```
-   Neues Fenster öffnen, dann testen: `python tools/trading/ki_bot/signale.py --test-push`
+   Nur bei bereits konfiguriertem ntfy im neuen Fenster testen mit `python tools/trading/ki_bot/signale.py --test-push`
 5. **Starten:** `python tools/trading/ki_bot/signale.py --dauer --minuten 15` (läuft, bis du das Fenster schliesst),
    oder in der Windows-Aufgabenplanung alle 15 Minuten `python ...\signale.py --einmal`.
 6. **Signal umsetzen bei Plus500:** Markt öffnen → Kaufen/Verkaufen wie im Signal → Menge = „Einheiten“ aus dem Signal →
@@ -76,7 +73,7 @@ schlägt er fehl, wird nichts geschrieben. Ein zweiter Lauf am selben Tag änder
    das Tages-Depot im selben Symbol bleibt. Fenster schliessen = Bot aus.
    Den Bitcoin-Spot-Bot (`krypto.py`) startet die Datei nur mit `setx KRYPTO_BROKER "binance"`: Im Alpaca-Konto handelt
    die Ausgleich-Strategie Bitcoin schon — zwei Bots im selben Konto würden täglich gegeneinander kaufen und verkaufen.
-7. **Wochenbericht:** Einmal pro Woche schickt der Tageslauf automatisch einen Stand aufs Handy (Telegram oder ntfy):
+7. **Wochenbericht:** Der Tageslauf erstellt einmal pro Woche eine Übersicht. Sie enthält
    jede Strategie seit Start und gegen die Vorwoche, wie viel investiert ist, welche Märkte das Gütesiegel haben und was der
    Broker zuletzt gemacht hat. Sofort abrufen: `python tools/trading/ki_bot/bot.py --bericht`.
 8. **Not-Aus:** Doppelklick auf `stop.bat`. Danach gehen keine neuen Aufträge mehr raus. Auch der Schalter «Auto-Handel aus»

@@ -45,6 +45,9 @@ test('Versionsräume und Host-Auswahl vereinheitlichen unterschiedliche Ebenen u
   assert.equal(host.state().trial.time, guest.state().trial.time); assert.equal(host.state().phase.cycle, guest.state().phase.cycle); assert.equal(host.state().phase.phase, guest.state().phase.phase);
   const time = host.state().trial.time; host.run('window.__nd.boss()'); net.step(); assert.ok(host.state().trial.time >= time); assert.ok(host.state().trial.time > 9);
   host.run('setPaused(true)'); assert.equal(host.run('paused'), false);
+  // Zu zweit öffnet Pause nur das Menü: die Welt läuft weiter, der Ausgang ist erreichbar.
+  assert.equal(host.ids.pauseLayer.hidden, false); assert.equal(host.ids.pauseT.textContent, 'Menü');
+  host.ids.resumeBtn.onclick(); assert.equal(host.ids.pauseLayer.hidden, true);
 });
 test('Gast extrapoliert begrenzt; veraltete und fremde Pakete ändern weder Uhr noch HP', () => {
   const host = game(), guest = game({ clock: 800000 }); const net = pair(host, guest); enter(host); net.flush();
@@ -83,6 +86,22 @@ test('Sieg, Stationsvertrag, zwei Zustimmungen und Rematch setzen beide Original
   for (const g of [host, guest]) { assert.equal(g.state().won, false); assert.equal(g.state().level, 1); assert.equal(g.state().hearts, 4); assert.equal(g.state().bossHp, 6); assert.equal(g.state().pz, 0); assert.equal(g.state().trial.active, false); assert.equal(g.state().round, 1); assert.equal(g.run('running'), true); assert.equal(g.state().online, true); assert.equal(g.posts.filter(p => p === '{"t":"stationRematch"}').length, 1); }
   net.deliver(1, { t: 'trialState', round: 0, master: false, state: { v: 1, run: old, level: 1, seq: 99999, time: 900, active: true, hp: 0, max: 6, hits: [-1, -1] } }); assert.equal(guest.state().bossHp, 6);
   host.ids.stationBack.onclick(); assert.equal(host.posts.at(-1), 'mini-back');
+});
+test('Zu zweit wählt der Gastgeber am Rundenende die Ebene, der Gast bekommt sie mit der neuen Runde', () => {
+  const host = game(), guest = game({ clock: 90000 }); const net = pair(host, guest); enter(host); net.flush();
+  const ebenen = g => g.ids.ov.children.find(c => c.className === 'trial-levels').children;
+  ebenen(host)[1].onclick(); net.flush(); assert.equal(host.state().level, 0); // nicht mitten in der Runde
+  assert.ok(ebenen(host).every(b => b.disabled));
+  for (const g of [host, guest]) g.run('finish(false)');
+  assert.ok(ebenen(host).every(b => !b.disabled && b.style.display === ''));
+  assert.ok(ebenen(guest).every(b => b.disabled && b.style.display === 'none'));
+  ebenen(guest)[2].onclick(); assert.equal(guest.state().level, 0); // der Gast wählt nicht
+  const adresse = host.context.location.href;
+  ebenen(host)[1].onclick(); assert.equal(host.context.location.href, adresse); // ohne Neuladen, die Verbindung bleibt
+  assert.equal(ebenen(host)[1].attributes['aria-pressed'], 'true'); assert.equal(host.storage.get('nd_level'), '1');
+  host.ids.startBtn.onclick(); guest.ids.startBtn.onclick(); net.flush();
+  for (const g of [host, guest]) { assert.equal(g.state().level, 1); assert.equal(g.state().trial.level, 1); assert.equal(g.run('running'), true); }
+  assert.equal(host.state().trial.run, guest.state().trial.run);
 });
 test('Solo-Niederlage meldet win:0; Retry behält Ebene und meldet stationRematch', () => {
   const g = game({ level: 2, station: true }); enter(g); g.run('hearts=1;damage()'); g.timers(1900);

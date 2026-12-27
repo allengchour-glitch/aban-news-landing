@@ -1,6 +1,6 @@
 name: KI-Helfer Tagesbericht
 
-# Täglich: Abos (Stripe), neue Abos und Kündigungen, Demo-Nutzung (Cloudflare KV) per Telegram.
+# Täglich: Abos (Stripe), neue Abos und Kündigungen, Demo-Nutzung (Cloudflare KV).
 # Kein eigener Zeitplan: hängt als Aufruf am Tages-Update (tages-update.yml), Regel des Repos.
 # Nur lesend. Meldet nur, wenn etwas passiert ist; montags immer eine Übersicht.
 on:
@@ -38,8 +38,6 @@ jobs:
           STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_KV_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           KLAVIYO_PRIVATE_KEY: ${{ secrets.KLAVIYO_PRIVATE_KEY }}
           TROCKEN: ${{ inputs.trocken && '1' || '0' }}
         run: python3 automation/ki_helfer_bericht.py

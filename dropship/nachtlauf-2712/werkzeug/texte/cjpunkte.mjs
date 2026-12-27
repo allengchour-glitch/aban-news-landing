@@ -1,0 +1,3 @@
+// Punktestand beim Lieferanten lesen (nur lesen)
+import {cjToken} from '../cjw/lib/cj_token.mjs';const T=await cjToken();
+for(const u of ['setting/get','product/query?pid=1477820492730732544']){const r=await fetch('https://developers.cjdropshipping.com/api2.0/v1/'+u,{headers:{'CJ-Access-Token':T}});const h=[...r.headers.entries()].filter(([k])=>/point|quota|limit|remain|rate/i.test(k));const j=await r.json();if(u.startsWith('product'))delete j.data;console.log(u,r.status,JSON.stringify(h),JSON.stringify(j).replace(/"(openId|openName|openEmail|token|root)":"[^"]*"/g,'"$1":"…"').slice(0,900));await new Promise(r=>setTimeout(r,1300))}

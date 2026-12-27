@@ -1,0 +1,1 @@
+import {g} from '../tk/g.mjs';const {p}=await g('query($h:String!){p:productByHandle(handle:$h){media(first:60){nodes{id ... on MediaImage{image{url}}}}}}',{h:process.argv[2]});console.log(JSON.stringify(p.media.nodes.map(m=>[m.id.split('/').pop(),m.image.url])));process.exit(0)

@@ -105,6 +105,15 @@
   }
   @keyframes cfall { to { transform: translateY(112vh) rotate(720deg); } }
 </style>
+<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+#arena .pane:is(.armed,.go,.win,.lose) :is(.lbl,.sub){color:#14293b;text-shadow:0 1px #fff8;opacity:1}
+#arena .pane.armed{background:#dce9f3!important}
+#arena .pane::before{position:absolute;inset:0;content:"";background:repeating-radial-gradient(circle,transparent 0 33px,#fff2 34px 35px,transparent 36px 45px);mask-image:radial-gradient(circle,transparent 24%,#000 72%);pointer-events:none}
+#arena .pane:active{box-shadow:inset 0 0 0 5px #fffa,inset 0 0 42px #fff5}
+</style>
 </head>
 <body>
 <div id="app">
@@ -147,9 +156,12 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var TOTAL = 5, NEED = 3;
   var arena = document.getElementById('arena');
   var startScreen = document.getElementById('startScreen');
@@ -218,7 +230,7 @@
     // in 'done' oder 'idle': ignorieren
   }
 
-  function resolve(winner, tooEarly, earlyPlayer){
+  function resolve(winner, tooEarly, earlyPlayer){ window.MiniSound?.cue(tooEarly?"miss":"point");
     var rt = tooEarly ? 0 : Math.round(performance.now() - goTime);
     if(winner===1) score1++; else score2++;
     round++;

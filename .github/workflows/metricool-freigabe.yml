@@ -1,7 +1,7 @@
 name: Metricool-Freigabe (Entwürfe prüfen und einplanen)
 
 # Prüft Entwürfe im Metricool-Planer (Marke 6227837). Gehaltene Entwürfe stehen in der Zusammenfassung.
-# Telegram meldet neue Auslieferungsbefunde gesammelt und warnt bei einer unklaren Freigabe.
+# Auslieferungsbefunde und unklare Freigaben stehen im Laufprotokoll.
 # Tore (jedes Nein = Entwurf bleibt): Termin ≥ 2 h in der Zukunft · Pflichtfelder · keine verbotenen Textstellen · Produkt der Wegweiser-Sammlung erkannt,
 # ACTIVE, lieferbar (mindestens eine kaufbare Ausführung; Bestand 0 mit Nachbestellung zählt als lieferbar) · jeder Preis stimmt mit dem Shop · Medien erreichbar
 # · ≥ 3 h Abstand je Netzwerk · keine Kopie (uuid mehrfach) · Video im Beitrag (Besitzer 16.11.: «nur noch Videos»; NUR_VIDEOS=0 schaltet ab).
@@ -86,38 +86,17 @@ jobs:
           if [ -f dropship/METRICOOL-FREIGABE-FREI.txt ] && [ "${TROCKEN:-false}" != "true" ]; then live=1; fi
           echo "live=$live" >> "$GITHUB_OUTPUT"
           echo "Freigabe: live=$live"
-      - name: Telegram-Meldestand lesen
-        if: steps.frei.outputs.live == '1'
-        uses: actions/cache/restore@v4
-        continue-on-error: true
-        with:
-          path: .metricool-telegram-state.json
-          key: luxestyle-metricool-telegram-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            luxestyle-metricool-telegram-v1-
-      - name: Status der letzten Tage (neue Kanalbefunde melden)
+      - name: Status der letzten Tage (Kanalbefunde prüfen)
         env:
           METRICOOL_USER_TOKEN: ${{ secrets.METRICOOL_USER_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           LIVE: ${{ steps.frei.outputs.live == '1' && '1' || '0' }}
-          METRICOOL_ALERT_STATE: .metricool-telegram-state.json
         run: python3 automation/metricool_freigabe.py --status
-      - name: Telegram-Meldestand sichern
-        if: steps.frei.outputs.live == '1' && hashFiles('.metricool-telegram-state.json') != ''
-        uses: actions/cache/save@v4
-        continue-on-error: true
-        with:
-          path: .metricool-telegram-state.json
-          key: luxestyle-metricool-telegram-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Entwürfe prüfen und einplanen
         env:
           METRICOOL_USER_TOKEN: ${{ secrets.METRICOOL_USER_TOKEN }}
           SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           LIVE: ${{ steps.frei.outputs.live == '1' && '1' || '0' }}
           MAX_JE_LAUF: ${{ github.event.inputs.max_je_lauf || '12' }}
         run: python3 automation/metricool_freigabe.py

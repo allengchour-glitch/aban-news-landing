@@ -1,0 +1,247 @@
+// Privater Kurzchat. Jede Unterhaltung gehört zu einem Profil und einer angenommenen Anfrage.
+(() => {
+  "use strict";
+  if (parent !== window || window.ArcadeChat) return;
+  const hub = !!document.getElementById("treff");
+  const root = document.createElement("div");
+  root.id = "arcadeChat";
+  const dom = root.attachShadow({mode:"open"});
+  const css = new CSSStyleSheet();
+  css.replaceSync(`
+    :host{all:initial;display:block;color:#fff9ff;font:500 16px/1.35 system-ui,sans-serif;pointer-events:auto}
+    *{box-sizing:border-box}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:14px;background:#433071;min-height:44px;padding:0 14px;font-weight:700}
+    button:hover{filter:brightness(1.18)}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible{outline:3px solid #ffdf77;outline-offset:2px}
+    #auf{position:relative;display:flex;gap:7px;align-items:center;padding:0 12px;background:#34205f;border:2px solid #69549e;box-shadow:0 3px 0 #100725}
+    #auf svg{width:23px;height:23px;color:#89f5ef}#anz{position:absolute;right:-6px;top:-6px;background:#ffdb65;color:#30172d;border-radius:20px;font-size:13px;min-width:22px;padding:2px 6px}
+    :host([hidden]),#anz:empty,[hidden]{display:none!important}
+    :host(.spielchat){position:fixed;right:max(8px,env(safe-area-inset-right));top:38%;z-index:2147482900}
+    :host(.spielchat) #auf{padding:8px;opacity:.83} :host(.spielchat) #auf span{display:none}
+    dialog{padding:0;border-radius:24px;background:#20153b;color:#fffaff;border:1px solid #6b56a2;margin:auto;box-shadow:0 24px 100px #070312b0;width:min(425px,96vw);height:min(610px,92dvh);overflow:hidden}
+    dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#070418a8}
+    header,footer,.reihe,form{display:flex;align-items:center;gap:9px}
+    header{padding:14px;background:linear-gradient(115deg,#583694,#30225a);flex:none}
+    header button{background:#160f35aa;font-size:24px;min-width:42px;padding:0}
+    #titel{flex:1;font-size:19px;font-weight:800;overflow-wrap:anywhere}small{display:block;color:#d0c6ea;font-size:13px;font-weight:500}
+    main{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px;background:radial-gradient(ellipse at 100% 0,#332156,transparent 72%)}
+    .gesicht{display:block;width:43px;height:43px;flex:none;border-radius:14px;background:url(/assets/neon-jump/gesichter.webp) 0 0/600% 400%;border:2px solid #170e32}
+    .kontakt{width:100%;background:#37275f;padding:10px;text-align:left;margin:0 0 8px;overflow-wrap:anywhere}
+    .kontakt strong{color:#ffe08b;margin-left:auto;font-size:14px}
+    .mitte{color:#d3c7ef;text-align:center;font-size:14px;max-width:31ch;margin:15px auto}
+    .blase{margin:9px 0;max-width:85%;padding:10px 13px;overflow-wrap:anywhere;white-space:pre-wrap;width:fit-content;background:#49337c;border-radius:16px 16px 16px 4px}
+    .eigen{background:#92ecdf;color:#17162d;margin-left:auto;border-radius:16px 16px 4px}
+    time{display:block;text-align:right;font-size:11px;opacity:.78;margin-top:3px}
+    footer{flex-wrap:wrap;padding:12px;border-top:1px solid #483875;background:#291b4e;justify-content:center}
+    footer:empty,#info:empty{display:none}
+    form{width:100%}input{flex:1;min-width:0;background:#150e2d;padding:12px 10px;border:1px solid #665196;border-radius:13px}
+    input::placeholder{color:#bab2d3}.gelb{background:#ffda60;color:#29183d}
+    #info{padding:8px 12px;font-size:14px;background:#532758;color:#ffedbf}
+    .dezent{font-size:13px;padding:0 6px;min-height:34px;background:transparent;color:#d7cbea}
+    @media(max-width:560px){#auf span{display:none}#auf{padding:0 9px}}
+    @media(max-height:450px){header,footer{padding:5px 9px}dialog{height:98dvh}main{padding:5px 12px}}
+  `);
+  dom.adoptedStyleSheets = [css];
+  dom.innerHTML = `<button id="auf" aria-label="Chat öffnen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-6 4v-4a4 4 0 0 1-3-4V7a4 4 0 0 1 4-4Z"/><path d="M7 9h10M7 13h6"/></svg><span>Chat</span><b id="anz" aria-live="polite"></b></button>
+    <dialog aria-labelledby="titel"><header><button id="zur" aria-label="Zur Chatliste">‹</button><div id="titel"></div><button id="zu" aria-label="Chat schliessen">×</button></header>
+    <main></main><div id="info" role="status"></div><footer></footer></dialog>`;
+  const $ = s => dom.querySelector(s), fenster = $("dialog"), feld = $("main"), fuss = $("footer");
+  const el = (tag, text, cls="") => {
+    const n = document.createElement(tag);
+    n.className = cls;
+    n.textContent = text;
+    return n;
+  };
+  const taste = (t, fn, cls="") => {
+    const b = el("button",t,cls);
+    b.type = "button";
+    b.onclick = fn;
+    return b;
+  };
+  if (hub) document.getElementById("ich").before(root);
+  else { root.className = "spielchat"; document.body.append(root); }
+  // Eingaben im Dialog dürfen nicht als Bewegungen im Spiel ankommen.
+  for (const event of ["keydown","keyup","keypress","pointerdown","pointerup","touchstart","touchend","mousedown","mouseup","click","wheel"])
+    dom.addEventListener(event,e=>e.stopPropagation());
+  const key = "abanKurzchat1", online = () => window.AbanOnline;
+  let daten, wer = "", aktiv = "", personen = [], zeit = 0;
+  function laden() {
+    let id = "";
+    try { id = JSON.parse(localStorage.arcadeVisibleV1 || "null")?.token?.slice(0,16) || ""; } catch {}
+    if (id !== wer || !daten) {
+      wer = id;
+      fenster.close();
+      personen=[];
+      feld.replaceChildren();
+      fuss.replaceChildren();
+      aktiv = "";
+      daten = {owner:id,liste:{},gelesen:[]};
+      try {
+        const alt = JSON.parse(sessionStorage.getItem(key));
+        if (id && alt?.owner === id && alt.liste && Array.isArray(alt.gelesen)) daten = alt;
+        else sessionStorage.removeItem(key);
+      } catch {}
+    }
+    root.hidden = !hub && !wer;
+    if (online()) for (const p of online().stumme()) delete daten.liste[p.id];
+    for (const [id,d] of Object.entries(daten.liste)) {
+      if (d.bis && d.bis <= Date.now()) { delete daten.liste[id]; continue; }
+      d.log = d.log.filter(m => m.zeit > Date.now()-180000);
+    }
+    sichern();
+  }
+  function sichern() {
+    const n = Object.values(daten.liste).filter(d=>d.neu).length;
+    $("#anz").textContent = n || "";
+    if (wer) try {sessionStorage.setItem(key,JSON.stringify(daten,(k,v)=>k==="busy"?undefined:v));} catch {}
+  }
+  function kontakt(p) {
+    return daten.liste[p.id] ||= {id:p.id,name:p.name,bild:p.bild,log:[],status:"",bis:Date.now()+180000};
+  }
+  function empfang(b) {
+    laden();
+    if (!wer || daten.gelesen.includes(b.id)) return;
+    daten.gelesen = [...daten.gelesen,b.id].slice(-90);
+    const d = kontakt({id:b.von,name:b.name,bild:b.bild});
+    const vorher = d.status;
+    if (b.art === "chatfrage") {
+      if (d.status === "an" || (d.status === "wartet" && d.kanal < b.kanal)) return sichern();
+      Object.assign(d,{kanal:b.kanal,status:"frage",bis:b.zeit+180000,log:[]});
+    } else if (d.kanal !== b.kanal) return sichern();
+    else if (b.art === "chatja" && d.status === "wartet") Object.assign(d,{status:"an",bis:b.zeit+1800000});
+    else if (b.art === "chatnein" || b.art === "chatende") Object.assign(d,{status:"aus",log:[],bis:Date.now()+180000});
+    else if (b.art === "chat" && d.status === "an") d.log = [...d.log,{text:b.text,zeit:b.zeit}].slice(-24);
+    else return sichern();
+    d.neu = !fenster.open || aktiv !== d.id || document.hidden;
+    sichern();
+    if (!fenster.open) return;
+    if (!aktiv) liste();
+    else if (aktiv === d.id) {
+      if (vorher === d.status && b.art === "chat") verlauf(d);
+      else dialog(d);
+    }
+  }
+  function kopf(name,hinweis,bild) {
+    $("#titel").replaceChildren(document.createTextNode(name),el("small",hinweis));
+    $("header .gesicht")?.remove();
+    if (bild !== undefined) $("#titel").before(online().gesicht(bild));
+    $("#zur").hidden = !aktiv;
+    $("#info").textContent = "";
+    feld.replaceChildren(); fuss.replaceChildren();
+  }
+  const status = {frage:"Chat-Anfrage",wartet:"Anfrage gesendet",an:"Privater Chat",aus:"Chat beendet"};
+  function liste() {
+    aktiv = "";
+    kopf("Nachrichten","Privat · zu zweit");
+    if (!wer) {
+      feld.append(el("p","Geh online, um anderen eine Chat-Anfrage zu schicken. Dein Spitzname und deine Figur werden dann sichtbar.","mitte"));
+      fuss.append(taste("Zum Profil",()=>{fenster.close();document.getElementById("ich").click();},"gelb"));
+      return;
+    }
+    const alle = new Map();
+    for (const q of Object.values(daten.liste).filter(d=>d.status)) alle.set(q.id,q);
+    for (const q of (online().leute || personen)) if (!q.self && !alle.has(q.id)) alle.set(q.id,q);
+    if (!alle.size) feld.append(el("p","Gerade ist niemand zum Chatten da. Sobald jemand online ist, erscheint hier der Spielname.","mitte"));
+    for (const q of [...alle.values()].sort((x,y)=>Number(!!y.neu)-Number(!!x.neu))) {
+      const b = taste("",()=>dialog(kontakt(q)),"reihe kontakt"), n=el("span",q.name);
+      n.append(el("small",status[q.status] || online().SPIELE[q.spiel]?.n || "Online"));
+      b.append(online().gesicht(q.bild),n,el("strong",q.neu?"Neu":"›"));
+      feld.append(b);
+    }
+    fuss.append(taste("Aktualisieren",aktualisieren));
+  }
+  async function aktualisieren() {
+    if (!wer || !online()) return;
+    if (hub) return online().auffrischen();
+    try {
+      personen = await online().kontakte();
+      if (fenster.open && !aktiv) liste();
+    } catch { $("#info").textContent="Die Online-Liste ist gerade nicht verfügbar."; }
+  }
+  function verlauf(d) {
+    const log = el("div","");
+    log.setAttribute("role","log");
+    for (const m of d.log) {
+      const b = el("div",m.text,m.ich?"blase eigen":"blase");
+      b.append(el("time",new Date(m.zeit).toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"})));
+      log.append(b);
+    }
+    feld.replaceChildren(el("p","Nachrichten verschwinden nach 3 Minuten. Behalte persönliche Daten für dich.","mitte"),log);
+    feld.scrollTop = feld.scrollHeight;
+  }
+  async function sende(d,art,text) {
+    if (d.busy || daten.liste[d.id] !== d) return;
+    d.busy=true;
+    $("#info").textContent="";
+    try {
+      const r = await online().chat(d.id,art,d.kanal,text);
+      if (d !== daten.liste[d.id]) return;
+      d.kanal=r.kanal;
+      if (art==="chat") {
+        d.log=[...d.log,{text,zeit:r.zeit,ich:true}].slice(-24);
+        if (aktiv===d.id) { $("input").value=""; verlauf(d); $("input").focus(); }
+      } else {
+        d.status=art==="chatfrage"?"wartet":art==="chatja"?"an":"aus";
+        d.bis=r.zeit+(d.status==="an"?1800000:180000);
+        d.log=[];
+        if (aktiv===d.id) dialog(d);
+      }
+    } catch(e) {
+      if (aktiv===d.id) $("#info").textContent=e.status===403 || e.status===409 ? "Die Freigabe ist abgelaufen. Öffne den Chat erneut." : "Nicht gesendet. Warte kurz und versuch es erneut.";
+    } finally { delete d.busy; sichern(); }
+  }
+  function dialog(d) {
+    aktiv=d.id;
+    d.neu=false;
+    sichern();
+    kopf(d.name,status[d.status] || "Privater Chat",d.bild);
+    if (d.status==="an") {
+      verlauf(d);
+      const form=el("form",""), input=el("input","");
+      input.placeholder="Nachricht schreiben …"; input.maxLength=96;input.autocomplete="off";
+      input.setAttribute("aria-label","Nachricht");
+      const send=el("button","Senden","gelb");
+      form.append(input,send); fuss.append(form);
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        const t=input.value.trim();
+        if (!t || d.busy) return;
+        send.disabled=true; input.readOnly=true;
+        await sende(d,"chat",t);
+        send.disabled=false; input.readOnly=false;
+      };
+      fuss.append(taste("Chat beenden",()=>sende(d,"chatende"),"dezent"));
+    } else if (d.status==="wartet") {
+      feld.append(el("p","Deine Anfrage ist unterwegs. Du kannst weiterspielen. Die Chat-Schaltfläche zeigt dir die Antwort an.","mitte"));
+    } else {
+      const frage=d.status==="frage";
+      feld.append(el("p",frage?d.name+" möchte mit dir schreiben.":"Schicke eine Anfrage, um mit "+d.name+" zu schreiben.","mitte"),el("p","Ihr entscheidet beide. Der Chat läuft 30 Minuten. Teile keine persönlichen Daten.","mitte"));
+      fuss.append(taste(frage?"Annehmen":"Chat anfragen",()=>sende(d,frage?"chatja":"chatfrage"),"gelb"));
+      if (frage) fuss.append(taste("Ablehnen",()=>sende(d,"chatnein")));
+    }
+    fuss.append(taste("Stummschalten",()=>{online().stumm({id:d.id,name:d.name});delete daten.liste[d.id];sichern();liste();},"dezent"));
+  }
+  function zeige(p) {
+    laden();
+    if (!online()) return;
+    if (p && wer) dialog(kontakt(p)); else { liste(); aktualisieren(); }
+    if (!fenster.open) {
+      fenster.showModal();
+      if (wer) online().auffrischen();
+    }
+    if (p) feld.scrollTop=feld.scrollHeight;
+  }
+  $("#auf").onclick=()=>zeige();
+  $("#zur").onclick=liste;
+  $("#zu").onclick=()=>fenster.close();
+  fenster.onclose=()=>{aktiv="";};
+  window.ArcadeChat={zeige,empfang,offen:()=>fenster.open};
+  addEventListener("arcade-leute",()=>{laden();if(fenster.open && !aktiv)liste();});
+  addEventListener("storage",laden);
+  setInterval(()=>{
+    const vorher=daten.liste[aktiv]?.log.length;
+    laden();
+    const d=daten.liste[aktiv];
+    if (fenster.open && aktiv && !d) liste();
+    else if (fenster.open && d && vorher!==d.log.length) verlauf(d);
+  },5000);
+  laden();
+})();

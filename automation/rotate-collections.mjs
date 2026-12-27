@@ -6,16 +6,12 @@
  * No-op-safe: ohne Shopify-Credentials passiert nichts (Exit 0).
  *
  * ENV: SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET (oder SHOPIFY_ADMIN_TOKEN),
- *      NOTIFY_ROTATE=1 (optional: Telegram-Notiz), TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
  */
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
 const SHOP = process.env.SHOPIFY_SHOP || '';
 const TOK_STATIC = process.env.SHOPIFY_ADMIN_TOKEN || '';
 const CID = process.env.SHOPIFY_CLIENT_ID || '';
 const CSECRET = shopifyClientSecret(process.env.SHOPIFY_CLIENT_SECRET) || '';
-const TG_T = process.env.TELEGRAM_BOT_TOKEN || '';
-const TG_C = process.env.TELEGRAM_CHAT_ID || '';
-const NOTIFY = process.env.NOTIFY_ROTATE === '1';
 
 // Sortier-Varianten, die sichtbar andere Produkte nach oben bringen.
 const ORDERS = ['CREATED_DESC', 'PRICE_ASC', 'ALPHA_ASC', 'PRICE_DESC', 'BEST_SELLING', 'CREATED'];
@@ -56,8 +52,4 @@ for(const t of TARGETS){
   else { console.log(`✓ ${t.handle} → ${order}`); done.push(`${t.handle}: ${order}`); }
 }
 
-if(NOTIFY && TG_T && TG_C && done.length){
-  try{ await fetch(`https://api.telegram.org/bot${TG_T}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({chat_id:TG_C,text:'🔄 Startseite aufgefrischt — ' + done.join(' · '),disable_web_page_preview:true})}); }catch(e){}
-}
 process.exit(0);

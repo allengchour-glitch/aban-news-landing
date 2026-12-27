@@ -1,0 +1,14 @@
+#stAntwort{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:9px 0;border-block:1px solid var(--line);margin-bottom:4px}
+#stAntwort button{font-size:13px;min-height:42px;border:1px solid #39685b;color:var(--tap);background:#213c36;flex:auto}
+#stAntwort button[aria-pressed=true]{border-color:#755647;background:#402b25;color:#ffd5ae}
+#stAntwort button[aria-pressed=true]:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+#stAntwort span{font-size:13px;color:#c6d4cd;line-height:1.42;flex:2 1 210px}
+#stuecke #stTab .stSpalte[data-antwort]{box-shadow:inset 0 -3px var(--befund)}
+#stTab [data-antwort=gut]{--befund:var(--green)}
+#stTab [data-antwort=unklar]{--befund:#a7b0ba}
+#stTab :is([data-antwort=ton],[data-antwort=spaet],[data-antwort=frueh]){--befund:var(--gold)}
+#stuecke #stTab .stSpalte.stProbe{outline:2px solid var(--gold);outline-offset:-2px}
+#stuecke #stTab .stSpalte.stProbe i b{background:var(--gold);color:var(--ink)}
+#stueckSpieler:has(#stAntwort:not([hidden])) #stTab .stWeiter{display:none}
+#stueckSpieler:has(#stAntwort [aria-pressed=true]) :is(.stueckOptionen,#stLehrer){display:none}
+@media(max-width:410px){#stAntwort span{font-size:12px}}

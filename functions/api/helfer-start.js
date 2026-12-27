@@ -1,5 +1,5 @@
 // POST /api/helfer-start {session_id} — nach dem Stripe-Abo-Kauf: Abo prüfen, Konto anlegen, Zugangsschlüssel ausgeben.
-import { json, bereit, stripeGet, planAusAbo, AKTIV, kontoLesen, schluesselSetzen, telegram, monat, PLAENE, klaviyoEreignis } from "../_helfer.mjs";
+import { json, bereit, stripeGet, planAusAbo, AKTIV, kontoLesen, schluesselSetzen, monat, klaviyoEreignis } from "../_helfer.mjs";
 
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!bereit(env)) return json({ ok: false, fehler: "Der Dienst ist gerade nicht verfügbar. Bitte später erneut versuchen." }, 503);
@@ -20,7 +20,6 @@ export async function onRequestPost({ request, env, waitUntil }) {
   else { k.abo = abo.id; k.plan = plan; k.status = abo.status; k.aboStand = Date.now(); }
   const schluessel = await schluesselSetzen(env, k);
   if (neu) {
-    const p = telegram(env, `KI-Helfer: neuer Kunde (${PLAENE[plan].name}, Status ${abo.status}).`); if (waitUntil) waitUntil(p);
     const email = s.customer_details && s.customer_details.email;
     const trialEnde = abo.trial_end ? new Date(abo.trial_end * 1000).toISOString().slice(0, 10) : null;
     const m = klaviyoEreignis(env, { email, plan, status: abo.status, trialEnde, aboId: abo.id }); if (waitUntil) waitUntil(m);

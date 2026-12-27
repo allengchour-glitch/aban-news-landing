@@ -911,9 +911,9 @@ with tempfile.TemporaryDirectory() as tmp:
         def hn21(env_):
             return {x["name"]: x for x in C.gesundheit(env_, {"entscheide": []}, {}, heute)}["Handy-Nachrichten"]
         z21 = hn21({"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "1"})
-        pruefe("Handy-Nachrichten: Token UND Chat-Nummer → grün «Telegram»", z21["ok"] is True and z21["text"] == "Telegram" and "warnung" not in z21, z21)
+        pruefe("Handy-Nachrichten: Telegram nur auf Anfrage, kein automatischer Warnkanal", z21["ok"] is None and "nur auf Anfrage" in z21["text"] and "warnung" not in z21, z21)
         z21 = hn21({"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "1", "KI_BOT_NTFY": "n"})
-        pruefe("Handy-Nachrichten: Telegram und ntfy → grün, beide genannt", z21["ok"] is True and z21["text"] == "Telegram und ntfy", z21)
+        pruefe("Handy-Nachrichten: Telegram und ntfy → grün, beide genannt", z21["ok"] is True and "ntfy" in z21["text"] and "nur auf Anfrage" in z21["text"], z21)
         z21 = hn21({"KI_BOT_NTFY": "n"})
         pruefe("Handy-Nachrichten: nur ntfy → grün «ntfy» (wie bisher)", z21["ok"] is True and z21["text"] == "ntfy" and "warnung" not in z21, z21)
         for fall21, env21, fehlt21 in (("nur der Token", {"TELEGRAM_BOT_TOKEN": "t-geheim-123"}, "Chat-Nummer"), ("nur die Chat-Nummer", {"TELEGRAM_CHAT_ID": "1"}, "Token")):
@@ -928,9 +928,9 @@ with tempfile.TemporaryDirectory() as tmp:
                z21["ok"] is None and "warnung" not in z21 and "telegram-einrichten.bat" in z21["text"] and "optional" in z21["text"], z21)
         echt21 = {"BINANCE_FUTURES_TESTNET": "false", "KI_BOT_ECHTGELD": "JA, MIT ECHTEM GELD"}
         z21 = hn21(echt21)
-        pruefe("Handy-Nachrichten: mit ECHTEM Geld und ohne jede Handy-Nachricht → rot", z21["ok"] is False and "ECHTEM Geld" in z21["text"] and "telegram-einrichten.bat" in z21["text"], z21)
-        pruefe("Handy-Nachrichten: mit ECHTEM Geld und Telegram → grün", hn21({**echt21, "TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "1"})["ok"] is True)
-        pruefe("Handy-Nachrichten: mit ECHTEM Geld und nur halbem Telegram → grau mit Warnung (nicht grün)", hn21({**echt21, "TELEGRAM_BOT_TOKEN": "t"})["ok"] is None and hn21({**echt21, "TELEGRAM_BOT_TOKEN": "t"}).get("warnung") is True)
+        pruefe("Handy-Nachrichten: mit ECHTEM Geld und ohne jede Handy-Nachricht → rot", z21["ok"] is False and "ECHTEM Geld" in z21["text"] and "Warnkanal" in z21["text"], z21)
+        pruefe("Handy-Nachrichten: Telegram ersetzt keinen Warnkanal", hn21({**echt21, "TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "1"})["ok"] is False)
+        pruefe("Handy-Nachrichten: mit ECHTEM Geld und nur halbem Telegram → rot", hn21({**echt21, "TELEGRAM_BOT_TOKEN": "t"})["ok"] is False)
 
         # ── Ampel «Täglicher Start» / «Nachkontrolle» (Backlog 13): zeigt die Aufgabe auf DIESE Kopie? Nach dem Entpacken in einen NEUEN Ordner liefe der Pilot still mit der alten Kopie weiter ──
         from xml.sax.saxutils import escape as esc21
@@ -1464,11 +1464,19 @@ with tempfile.TemporaryDirectory() as tmp:
 
         class TG(BaseHTTPRequestHandler):
             """Wie Telegram: Rückstau (vor dem Start) + neue Nachrichten; offset=-1 liefert nur die letzte Nachricht."""
-            gesendet, abrufe = [], []
-            rueckstau = [{"update_id": 1, "message": {"chat": {"id": 42}, "date": jetzt + 900, "text": "/weiter"}}]  # PC-Uhr falsch: «neu»
-            neu = [{"update_id": 2, "message": {"chat": {"id": 999}, "date": jetzt, "text": "/stop"}},
-                   {"update_id": 3, "message": {"chat": {"id": 42}, "date": jetzt - 7200, "text": "/hilfe"}},  # PC-Uhr falsch: «alt»
-                   {"update_id": 4, "message": {"chat": {"id": 42}, "date": jetzt, "text": "/weiter@MeinBot"}}]
+            gesendet, abrufe, klicks = [], [], []
+            privat = {"chat": {"id": 42, "type": "private"}, "from": {"id": 42, "is_bot": False}, "date": jetzt}
+            rueckstau = [{"update_id": 1, "message": {**privat, "date": jetzt + 900, "text": "/weiter"}}]
+            neu = [
+                {"update_id": 2, "message": {**privat, "chat": {"id": 999, "type": "private"}, "text": "/stop"}},
+                {"update_id": 3, "message": {**privat, "text": "/hilfe"}},
+                {"update_id": 4, "message": {**privat, "text": "/weiter@MeinBot"}},
+                {"update_id": 5, "message": {**privat, "text": "/status"}},
+                {"update_id": 6, "message": {**privat, "text": "/start", "date": jetzt - 7200}},
+                {"update_id": 7, "message": {**privat, "text": "/start", "forward_date": jetzt}},
+                {"update_id": 8, "message": {**privat, "text": "/start", "from": {"id": 999, "is_bot": False}}},
+                {"update_id": 9, "message": {**privat, "text": "/start"}},
+            ]
 
             def _a(self, o):
                 b = json.dumps(o).encode()
@@ -1487,8 +1495,28 @@ with tempfile.TemporaryDirectory() as tmp:
 
             def do_POST(self):
                 n = int(self.headers.get("Content-Length") or 0)
-                TG.gesendet.append(dict(urllib.parse.parse_qsl(self.rfile.read(n).decode())))
-                self._a({"ok": True})
+                formular = dict(urllib.parse.parse_qsl(self.rfile.read(n).decode()))
+                if self.path.endswith("/answerCallbackQuery"):
+                    TG.klicks.append(formular["callback_query_id"])
+                    return self._a({"ok": formular["callback_query_id"] != "alt", "result": True})
+                TG.gesendet.append(formular)
+                m = {**TG.privat, "message_id": 81, "from": {"id": 555, "is_bot": True}}
+                if "reply_markup" in formular:
+                    knoepfe = json.loads(formular["reply_markup"])["inline_keyboard"]
+                    wahl = next(k["callback_data"] for reihe in knoepfe for k in reihe if k["callback_data"].endswith(":handy"))
+                    klick = {"from": TG.privat["from"], "message": m, "data": wahl, "id": "ok"}
+                    for i, abweichung in enumerate((
+                        {"from": {"id": 999, "is_bot": False}},
+                        {"from": {"id": 42, "is_bot": True}},
+                        {"message": {**m, "chat": {"id": 42, "type": "group"}}},
+                        {"message": {**m, "from": {"id": 41, "is_bot": True}}},
+                        {"message": {**m, "message_id": 82}},
+                        {"data": "alt:handy"},
+                        {"data": wahl.replace(":handy", ":weiter")},
+                        {"id": "alt"}, {}, {},
+                    )):
+                        TG.neu.append({"update_id": 10+i, "callback_query": {**klick, **abweichung}})
+                self._a({"ok": True, "result": m})
 
             def log_message(self, *a):
                 pass
@@ -1496,12 +1524,14 @@ with tempfile.TemporaryDirectory() as tmp:
         tg = HTTPServer(("127.0.0.1", 0), TG)
         threading.Thread(target=tg.serve_forever, daemon=True).start()
         C.STOP.write_text("x")
-        C.telegram_schleife(env={"TELEGRAM_BOT_TOKEN": "T0KEN", "TELEGRAM_CHAT_ID": "42"}, basis=f"http://127.0.0.1:{tg.server_port}", runden=1, warte=0)
+        C.telegram_schleife(env={"TELEGRAM_BOT_TOKEN": "T0KEN", "TELEGRAM_CHAT_ID": "42"}, basis=f"http://127.0.0.1:{tg.server_port}", runden=2, warte=0)
         texte = [x["text"] for x in TG.gesendet]
-        pruefe("Telegram: Rückstau beim Start NICHT ausgeführt (unabhängig von der PC-Uhr), aber gemeldet",
-               TG.abrufe[:2] == ["-1", "2"] and "NICHT ausgeführt" in texte[0] and "/weiter" in texte[0], (TG.abrufe, texte))
-        pruefe("Telegram: fremder Chat ignoriert, /hilfe + /weiter beantwortet (auch bei falscher PC-Uhr)",
-               [x["chat_id"] for x in TG.gesendet] == ["42", "42", "42"] and "/status" in texte[1] and "aufgehoben" in texte[2], texte)
+        pruefe("Telegram: Rückstau lautlos übersprungen, nur neuer eigener Start öffnet ein Menü",
+               TG.abrufe == ["-1", "2", "10"] and not any("NICHT ausgeführt" in t for t in texte)
+               and sum("reply_markup" in x for x in TG.gesendet) == 1, (TG.abrufe, texte))
+        pruefe("Telegram: nur Steuerbefehl, Start und ein gültiger Klick werden beantwortet",
+               [x["chat_id"] for x in TG.gesendet] == ["42", "42", "42"] and "aufgehoben" in texte[0]
+               and "Auskunft wählen" in texte[1] and "Handy-Ansicht" in texte[2] and TG.klicks == ["alt", "ok"], (texte, TG.klicks))
         pruefe("Telegram: /weiter hebt Not-Aus auf, fremdes /stop wirkte nicht", not C.STOP.exists())
         pruefe("Telegram: unbekannter Text wird ignoriert", C.befehl("hallo") is None and C.befehl("") is None)
 
@@ -1519,14 +1549,14 @@ with tempfile.TemporaryDirectory() as tmp:
                 return super().do_GET()
 
         TG.gesendet, TG.abrufe = [], []
-        TG.rueckstau = [{"update_id": 7, "message": {"chat": {"id": 42}, "date": jetzt, "text": "/weiter"}}]
+        TG.rueckstau = [{"update_id": 7, "message": {**TG.privat, "text": "/weiter"}}]
         TG.neu = []
         tg2 = HTTPServer(("127.0.0.1", 0), TGNetz)
         threading.Thread(target=tg2.serve_forever, daemon=True).start()
         C.STOP.write_text("x")
         C.telegram_schleife(env={"TELEGRAM_BOT_TOKEN": "T0KEN", "TELEGRAM_CHAT_ID": "42"}, basis=f"http://127.0.0.1:{tg2.server_port}", runden=5, warte=0)
         pruefe("Telegram: Netz beim Start weg → altes /weiter trotzdem NICHT ausgeführt (Not-Aus bleibt)", C.STOP.exists()
-               and any("NICHT ausgeführt" in x["text"] for x in TG.gesendet), (TG.abrufe, TG.gesendet))
+               and not TG.gesendet, (TG.abrufe, TG.gesendet))
         C.STOP.unlink()
         tg2.shutdown()
         tg.shutdown()

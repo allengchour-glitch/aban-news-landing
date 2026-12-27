@@ -1,0 +1,10 @@
+// Kategorie-Texte schreiben: node kattext.mjs plan.json (LIVE=1) plan: [{h, html, titel?, seo:{title,description}}]; Sicherung kattext-vorher.jsonl; Bloecke ab «<!-- ls-» bleiben
+import {g} from '../tk/g.mjs';import fs from 'fs';const LIVE=process.env.LIVE==='1';const J=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const Z={ok:0,gleich:0,fehlt:0,fehler:0};
+const L=new Set();for(const j of J)for(const m of j.html.matchAll(/href="\/collections\/([^"]+)"/g))L.add(m[1]);
+for(const h of L){const {c}=await g('query($h:String!){c:collectionByHandle(handle:$h){id productsCount{count}}}',{h});if(!c||!c.productsCount.count){console.log('LINK FEHLT',h);process.exitCode=2}}
+if(process.exitCode===2){console.log('Abbruch: toter Link');process.exit(2)}
+let i=0;await Promise.all([0,1,2].map(async()=>{while(i<J.length){const j=J[i++];try{const q='query($h:String!){c:collectionByHandle(handle:$h){id title handle descriptionHtml seo{title description}}}';const {c}=await g(q,{h:j.h});if(!c){Z.fehlt++;console.log('fehlt',j.h);continue}
+const k=c.descriptionHtml.search(/<!--\s*(ls|lx)-/);const rest=k>=0?c.descriptionHtml.slice(k):'';const neu=j.html+(rest?'\n'+rest:'');if(neu===c.descriptionHtml){Z.gleich++;continue}if(!LIVE){Z.ok++;continue}
+fs.appendFileSync('kattext-vorher.jsonl',JSON.stringify({z:new Date().toISOString(),...c})+'\n');
+const e=(await g('mutation($i:CollectionInput!){collectionUpdate(input:$i){userErrors{message}}}',{i:{id:c.id,descriptionHtml:neu,seo:{title:j.seo.title||c.seo.title,description:j.seo.description}}})).collectionUpdate.userErrors;if(e.length){Z.fehler++;console.log(j.h,e[0].message);continue}
+const n=(await g(q,{h:j.h})).c;const w=x=>x.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();if(w(n.descriptionHtml)!==w(neu)||n.seo.description!==j.seo.description){Z.fehler++;console.log('Rueckleser anders',j.h);continue}Z.ok++}catch(e){Z.fehler++;console.log(j.h,e.message.slice(0,160))}}}));console.log(JSON.stringify(Z));process.exit(0)

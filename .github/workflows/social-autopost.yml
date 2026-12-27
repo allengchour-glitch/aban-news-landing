@@ -1,11 +1,9 @@
-name: Social Auto-Post (Telegram + Discord)
+name: Social Auto-Post
 
 # Postet automatisch den nächsten ungesendeten Beitrag aus social/posts.json.
 # Tokens kommen NUR aus GitHub-Secrets (Settings → Secrets and variables → Actions):
 #   DISCORD_WEBHOOK_URL   (optional)
-#   TELEGRAM_BOT_TOKEN    (optional)
-#   TELEGRAM_CHAT_ID      (optional, z.B. @deinkanal)
-# Mindestens einer der beiden Kanäle muss konfiguriert sein.
+# Mindestens ein Kanal muss konfiguriert sein.
 
 on:
   # schedule:  # PAUSIERT 2026-06-13 (Cron-Nulldiaet — GitHub Fair-Use)
@@ -35,13 +33,11 @@ jobs:
       - name: Send next post
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           PUBLISH_WEBHOOK_URL: ${{ secrets.PUBLISH_WEBHOOK_URL }}
         run: |
-          if [ -z "$DISCORD_WEBHOOK_URL" ] && [ -z "$TELEGRAM_BOT_TOKEN" ] && [ -z "$MASTODON_TOKEN" ] && [ -z "$PUBLISH_WEBHOOK_URL" ]; then
+          if [ -z "$DISCORD_WEBHOOK_URL" ] && [ -z "$MASTODON_TOKEN" ] && [ -z "$PUBLISH_WEBHOOK_URL" ]; then
             echo "::warning::Keine Kanal-Secrets gesetzt — übersprungen. Siehe social/README.md."
             exit 0
           fi

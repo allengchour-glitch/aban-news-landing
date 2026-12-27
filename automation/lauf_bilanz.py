@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tägliche Bilanz aller Zeitplan-Workflows (nur lesend): meldet per Telegram, was dauerhaft rot ist oder ausbleibt.
+"""Tägliche Bilanz aller Zeitplan-Workflows (nur lesend): protokolliert, was dauerhaft rot ist oder ausbleibt.
 
 Warum: Von 22 Zeitplan-Workflows waren am 06.12.2026 drei seit Tagen oder Wochen rot (fortura-bestand 3 Tage,
 image-audit 3 Wochen), ohne dass es jemand sah: jeder Workflow meldet nur sich selbst, und ein roter Lauf bleibt
@@ -68,21 +68,6 @@ def holen(repo, token, datei):
         return json.load(r).get("workflow_runs")
 
 
-def telegram(text):
-    t, c = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not t or not c:
-        print("Telegram nicht eingerichtet")
-        return False
-    try:
-        data = json.dumps({"chat_id": c, "text": text, "disable_web_page_preview": True}).encode()
-        req = urllib.request.Request(f"https://api.telegram.org/bot{t}/sendMessage", data, {"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=20):
-            return True
-    except Exception as e:
-        print("Telegram nicht erreichbar:", type(e).__name__)
-        return False
-
-
 def bericht(befunde):
     zeilen = [f"abannews Automations-Bilanz: {len(befunde)} Zeitplan-Workflow(s) mit Befund"]
     for datei, art, text in befunde:
@@ -90,7 +75,7 @@ def bericht(befunde):
     return "\n".join(zeilen)
 
 
-def main(ordner=".github/workflows", repo=None, token=None, hole=holen, jetzt=None, sende=telegram):
+def main(ordner=".github/workflows", repo=None, token=None, hole=holen, jetzt=None, sende=print):
     repo = repo or os.environ.get("GITHUB_REPOSITORY") or "allengchour-glitch/aban-news-landing"
     token = token or os.environ.get("GH_TOKEN", "")
     jetzt = jetzt or datetime.now(timezone.utc)

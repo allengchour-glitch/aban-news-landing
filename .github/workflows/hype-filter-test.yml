@@ -9,6 +9,8 @@ on:
       - 'functions/**'
       - 'hype-filter.html'
       - 'danke-kit.html'
+      - 'en/danke-kit.html'
+      - 'sw.js'
       - 'cockpit-app.html'
       - 'cockpit-sw.js'
       - 'js/ki-studio.js'
@@ -26,6 +28,8 @@ on:
       - 'functions/**'
       - 'hype-filter.html'
       - 'danke-kit.html'
+      - 'en/danke-kit.html'
+      - 'sw.js'
       - 'cockpit-app.html'
       - 'cockpit-sw.js'
       - 'js/ki-studio.js'
@@ -66,7 +70,9 @@ jobs:
         run: node functions/_engine.test.mjs
 
       - name: Bezahlte Kit-Downloads und erneute Prüfung
-        run: node functions/_kit_download.test.mjs
+        run: |
+          node functions/_kit_download.test.mjs
+          node functions/_kit_cache.test.mjs
 
       - name: Ratgeber-Kaufziele bei Katalogabgleich
         run: node functions/_kit_preis.test.mjs

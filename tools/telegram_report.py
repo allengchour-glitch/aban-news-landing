@@ -1,28 +1,13 @@
 #!/usr/bin/env python3
-"""Schickt die Zusammenfassung des täglichen Verbesserungs-Scans per Telegram —
-mit Inline-Buttons (überall aufs Handy erreichbar).
-
-Liest reports/IMPROVEMENT-REPORT.md, baut eine kurze Nachricht (Telegram-Limit 4096)
-und sendet sie via Bot. Buttons (URL): voller Report auf GitHub + „neu scannen"
-(Actions-Seite mit Run-Knopf).
-
-Secrets/Env (ohne diese wird sauber übersprungen, kein Fehler):
-    TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
-    GITHUB_REPOSITORY  (von Actions gesetzt, z.B. allengchour-glitch/aban-news-landing)
-
-Nutzung:  python3 tools/telegram_report.py
-"""
+"""Bereitet den Verbesserungsbericht lokal auf. Kein automatischer Telegram-Versand."""
 
 from __future__ import annotations
 
 import datetime as dt
 import html
 import json
-import os
 import re
 import sys
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +15,6 @@ REPORT = ROOT / "reports" / "IMPROVEMENT-REPORT.md"
 GROWTH = ROOT / "reports" / "GROWTH-AUDIT.md"
 QUEUES = {"Telegram": ROOT / "social" / "telegram_queue.json",
           "LinkedIn": ROOT / "social" / "linkedin_queue.json"}
-REPO = os.environ.get("GITHUB_REPOSITORY", "allengchour-glitch/aban-news-landing")
 
 
 def queue_depths() -> str:
@@ -109,35 +93,9 @@ def build_message() -> str:
 
 
 def send() -> int:
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chat = os.environ.get("TELEGRAM_CHAT_ID")
-    if not (token and chat):
-        print("Kein TELEGRAM_BOT_TOKEN/CHAT_ID — Telegram-Report übersprungen.")
-        return 0
-
-    report_url = f"https://github.com/{REPO}/blob/main/reports/IMPROVEMENT-REPORT.md"
-    actions_url = f"https://github.com/{REPO}/actions/workflows/daily-improvement.yml"
-    keyboard = {"inline_keyboard": [[
-        {"text": "📋 Voller Report", "url": report_url},
-        {"text": "🔄 Neu scannen", "url": actions_url},
-    ]]}
-
-    data = urllib.parse.urlencode({
-        "chat_id": chat,
-        "text": build_message(),
-        "parse_mode": "HTML",
-        "disable_web_page_preview": "true",
-        "reply_markup": json.dumps(keyboard),
-    }).encode("utf-8")
-    api = f"https://api.telegram.org/bot{token}/sendMessage"
-    try:
-        with urllib.request.urlopen(urllib.request.Request(api, data=data), timeout=20) as r:
-            ok = r.status == 200
-        print("Telegram-Report gesendet." if ok else "Telegram-Antwort nicht OK.")
-        return 0 if ok else 1
-    except Exception as ex:
-        sys.stderr.write(f"Telegram-Fehler: {ex}\n")
-        return 1
+    """Ältere Zeitpläne dürfen den Bericht weiterhin lokal erstellen."""
+    print("Telegram-Versand deaktiviert. Der Verbesserungsbericht bleibt lokal.")
+    return 0
 
 
 if __name__ == "__main__":

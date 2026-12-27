@@ -65,7 +65,7 @@ pruefe('Artefakt wird bei Wiederholung überschrieben (overwrite: true)', /overw
 pruefe('Artefakt auch nach Fehlern hochgeladen (if: always())', /if:\s*always\(\)/.test(text));
 pruefe('Melden-Schritt kennt die Freigabe (FREIGABE)', /FREIGABE:/.test(text));
 pruefe('Zeitplan einmal täglich', /cron:\s*'29 5 \* \* \*'/.test(text));
-pruefe('Telegram-Zugangsdaten nur im Melden-Schritt (secrets)', (text.match(/secrets\.TELEGRAM_BOT_TOKEN/g) || []).length === 1);
+pruefe('Silber-Wächter ohne Telegram-Zugangsdaten', !/secrets\.TELEGRAM_|api\.telegram\.org/.test(text));
 
 console.log(`${ok} Prüfungen bestanden, ${schlecht} Fehler`);
 process.exit(schlecht ? 1 : 0);

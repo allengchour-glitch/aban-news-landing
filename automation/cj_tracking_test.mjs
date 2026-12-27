@@ -1,10 +1,11 @@
 // Tests für die Rückmeldung CJ → Shopify: automation/lib/cj_tracking.mjs (reine Logik) und automation/cj_tracking.mjs (Verhalten).
 // Das Skript läuft im KINDPROZESS gegen ein gefälschtes fetch (kein Netz, kein Shopify, kein CJ, kein Telegram). Geprüft wird, was GESENDET wird:
-// fulfillmentCreate / fulfillmentTrackingInfoUpdate (Nummer, Firma, Link, Positionen, notifyCustomer), Tags, Telegram-Texte, Exit-Code, API-Version, Abfragetexte.
+// fulfillmentCreate / fulfillmentTrackingInfoUpdate (Nummer, Firma, Link, Positionen, notifyCustomer), Tags, lokale Berichtstexte, Exit-Code, API-Version, Abfragetexte.
 // Der Fake-Shopify liefert NUR die Felder, die die Abfrage verlangt (und antwortet mit einem GraphQL-Fehler bei unbekannten Feldern oder falschen Variablentypen):
 // sonst blieben kaputte oder zu schmale Abfragen grün (Lehre aus der Mutationsprobe zu printful_tracking, 03.11.2026).
 // ALLE Zeiten sind relativ zu «jetzt» gebaut: ein fester Stichtag würde irgendwann still rot (Lehre test_autoupdate, 08.11.2026).
 // Lauf: /opt/node22/bin/node automation/cj_tracking_test.mjs
+import { channel } from 'node:diagnostics_channel';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -89,6 +90,10 @@ if (process.argv[2] === '--szenario') {
     };
   };
 
+  // tg enthält nur lokale Berichtstexte. Jeder Telegram-HTTP-Aufruf ist ein Testfehler.
+  channel('luxestyle.bestellweg.befund').subscribe((text) => {
+    prot.tg.push(text);
+  });
   globalThis.fetch = async (url, o = {}) => {
     url = String(url); prot.urls.push(url);
     if (url.includes('myshopify.com') && url.includes('graphql')) {
@@ -155,9 +160,8 @@ if (process.argv[2] === '--szenario') {
       return mk(404, {});
     }
     if (url.includes('api.telegram.org')) {
-      const body = JSON.parse(o.body); prot.tg.push(body.text);
-      if (sz.tgFehler) return mk(400, { ok: false });
-      return mk(200, { ok: true });
+      process.stderr.write('Unerlaubter Telegram-Aufruf');
+      process.reallyExit(2);
     }
     return mk(200, {});
   };
@@ -167,7 +171,7 @@ if (process.argv[2] === '--szenario') {
   console.error = (...a) => { prot.err.push(a.join(' ')); };
   await import('./cj_tracking.mjs');
   await Promise.race([ende, new Promise((r) => setTimeout(r, 20000))]);
-  await new Promise((r) => setTimeout(r, 40)); // Telegram-Nachlauf nach dem Exit-Aufruf
+  await new Promise((r) => setTimeout(r, 40)); // Nachlauf nach dem Exit-Aufruf
   process.stdout.write('\nCT_ERGEBNIS ' + JSON.stringify(prot) + '\n', () => echtesExit(0));
   await new Promise(() => {});
 }
@@ -350,7 +354,7 @@ for (const wert of ['1', 'true', 'ja', 'on', '', 'unsinn']) {
 r = lauf(mitCj({ offene: [bestellung('#1034')], dry: '0' }, cjAuftrag('LX1034')));
 gleich('scharf: genau EINE fulfillmentCreate mit Mail, Nummer, deutschem 17track-Link, Firma und der Position', r.fulfills, [{ notifyCustomer: true, trackingInfo: { number: 'EQKPT1034', url: 'https://t.17track.net/de#nums=EQKPT1034', company: 'CJPacket' }, lineItemsByFulfillmentOrder: [{ fulfillmentOrderId: FO('1034'), fulfillmentOrderLineItems: [{ id: FOL('1034'), quantity: 1 }] }] }]);
 gleich('scharf: danach das Tag cj-shipped (und nur das)', r.tagsAdd, [{ id: 'gid://shopify/Order/1034', tags: ['cj-shipped'] }]);
-ist('scharf: eine Telegram-Meldung «versendet … Kundenmail ausgelöst», kein Alarm', r.tg.length === 1 && /📦/.test(r.tg[0]) && /#1034/.test(r.tg[0]) && /Kundenmail ausgelöst/.test(r.tg[0]) && !/🔴/.test(r.tg[0]), r.tg);
+ist('scharf: eine Berichtsmeldung «versendet … Kundenmail ausgelöst», kein Alarm', r.tg.length === 1 && /📦/.test(r.tg[0]) && /#1034/.test(r.tg[0]) && /Kundenmail ausgelöst/.test(r.tg[0]) && !/🔴/.test(r.tg[0]), r.tg);
 ist('scharf: Exit unauffällig', r.exit === null || r.exit === 0, r.exit);
 for (const wert of ['0', 'false', 'no', 'nein', 'off', 'OFF', ' False ']) {
   r = lauf(mitCj({ offene: [bestellung('#1034')], dry: wert }, cjAuftrag('LX1034')));
@@ -359,7 +363,7 @@ for (const wert of ['0', 'false', 'no', 'nein', 'off', 'OFF', ' False ']) {
 
 // Szenario 3: ohne Kundenmail
 r = lauf(mitCj({ offene: [bestellung('#1034')], dry: '0', mailen: '0' }, cjAuftrag('LX1034')));
-ist('KUNDIN_MAILEN=0: gemeldet, aber notifyCustomer false und der Telegram-Text sagt es', r.fulfills.length === 1 && r.fulfills[0].notifyCustomer === false && /Ohne Kundenmail/.test(r.tg[0]) && r.tagsAdd.length === 1, r);
+ist('KUNDIN_MAILEN=0: gemeldet, aber notifyCustomer false und der Berichtstext sagt es', r.fulfills.length === 1 && r.fulfills[0].notifyCustomer === false && /Ohne Kundenmail/.test(r.tg[0]) && r.tagsAdd.length === 1, r);
 r = lauf(mitCj({ offene: [bestellung('#1034')], dry: '0', mailen: 'false' }, cjAuftrag('LX1034')));
 ist('KUNDIN_MAILEN=false: ebenfalls ohne Mail', r.fulfills.length === 1 && r.fulfills[0].notifyCustomer === false);
 r = lauf(mitCj({ offene: [bestellung('#1034')], dry: '0', mailen: '1' }, cjAuftrag('LX1034')));
@@ -381,7 +385,7 @@ ist('fulfillmentCreate mit userErrors: ein Versuch, Exit 1, Alarm «abgelehnt»,
 const nachtrag = (u = {}) => bestellung('#1029', { lines: [{ sku: 'CJYD1', qty: 1 }], fos: [], fulfillments: [{ id: 'gid://shopify/Fulfillment/77', status: 'SUCCESS', nummern: [] }], ...u });
 r = lauf(mitCj({ fertige: [nachtrag()], dry: '0' }, cjAuftrag('LX1029')));
 gleich('Nachtragen scharf: genau EIN fulfillmentTrackingInfoUpdate an der bestehenden Lieferung, mit Mail', r.tracks, [{ id: 'gid://shopify/Fulfillment/77', t: { number: 'EQKPT1029', url: 'https://t.17track.net/de#nums=EQKPT1029', company: 'CJPacket' }, n: true }]);
-ist('Nachtragen: keine neue Lieferung, Tag cj-shipped, Telegram «Sendungsnummer nachgetragen»', r.fulfills.length === 0 && r.tagsAdd.length === 1 && r.tagsAdd[0].tags[0] === 'cj-shipped' && /Sendungsnummer nachgetragen/.test(r.tg[0]), r);
+ist('Nachtragen: keine neue Lieferung, Tag cj-shipped, Bericht «Sendungsnummer nachgetragen»', r.fulfills.length === 0 && r.tagsAdd.length === 1 && r.tagsAdd[0].tags[0] === 'cj-shipped' && /Sendungsnummer nachgetragen/.test(r.tg[0]), r);
 r = lauf(mitCj({ fertige: [nachtrag()] }, cjAuftrag('LX1029')));
 ist('Nachtragen im Trockenlauf: nichts geschrieben, Plan sichtbar', r.tracks.length === 0 && r.tagsAdd.length === 0 && r.log.some((l) => /#1029: \[DRY\] Sendungsnummer nachgetragen \(CJPacket EQKPT1029, Kundenmail nein\)/.test(l)), r.log);
 r = lauf(mitCj({ fertige: [nachtrag()], dry: '0', track500: true }, cjAuftrag('LX1029')));
@@ -396,7 +400,7 @@ ist('Fortura-Bestellung (ohne CJ-Position) ohne Nummer: nie anfassen', r.cjDetai
 // Szenario 7: Befunde mit Tags und Telegram
 const alt = (std) => bestellung('#1040', { createdAt: isoVor(30 * H), ...std });
 r = lauf({ offene: [alt()], cjListe: [], dry: '0' });
-ist('Befund cj-fehlt: EINMAL Telegram, Tags cj-problem + cj-problem-cj-fehlt, kein Exit 1', r.tg.length === 1 && /🔴/.test(r.tg[0]) && /LX1040/.test(r.tg[0]) && r.tagsAdd.length === 1 && JSON.stringify(r.tagsAdd[0].tags) === JSON.stringify(['cj-problem', 'cj-problem-cj-fehlt']) && (r.exit === null || r.exit === 0), r);
+ist('Befund cj-fehlt: EINMAL Bericht, Tags cj-problem + cj-problem-cj-fehlt, kein Exit 1', r.tg.length === 1 && /🔴/.test(r.tg[0]) && /LX1040/.test(r.tg[0]) && r.tagsAdd.length === 1 && JSON.stringify(r.tagsAdd[0].tags) === JSON.stringify(['cj-problem', 'cj-problem-cj-fehlt']) && (r.exit === null || r.exit === 0), r);
 r = lauf({ offene: [alt({ tags: ['cj-problem', 'cj-problem-cj-fehlt'] })], cjListe: [], dry: '0' });
 ist('derselbe Befund beim nächsten Lauf: KEINE zweite Meldung, kein neues Tag', r.tg.length === 0 && r.tagsAdd.length === 0 && r.tagsRemove.length === 0, r);
 r = lauf(mitCj({ offene: [alt({ tags: ['cj-problem', 'cj-problem-cj-fehlt'] })], dry: '0' }, cjAuftrag('LX1040', { status: 'UNSHIPPED', paymentDate: cjZeit(9 * 24 * H), outWarehouseTime: null })));
@@ -404,11 +408,11 @@ ist('Befund wechselt (cj-fehlt → cj-haengt): neue Meldung, neue Tags, altes Ar
 r = lauf(mitCj({ offene: [alt({ tags: ['cj-problem', 'cj-problem-cj-fehlt', 'Kunde'] })], dry: '0' }, cjAuftrag('LX1040')));
 ist('Befund verschwindet (CJ hat versendet): gemeldet, Problem-Tags entfernt, dann cj-shipped; fremde Tags bleiben', r.fulfills.length === 1 && r.tagsRemove.length === 1 && JSON.stringify(r.tagsRemove[0].tags) === JSON.stringify(['cj-problem', 'cj-problem-cj-fehlt']) && r.tagsAdd.length === 1 && r.tagsAdd[0].tags[0] === 'cj-shipped', r);
 r = lauf({ offene: [alt()], cjListe: [], dry: '0', tgFehler: true });
-ist('Telegram nicht zustellbar: Exit 1 und KEIN Tag (der nächste Lauf alarmiert erneut)', r.exit === 1 && r.tagsAdd.length === 0 && r.tg.length >= 1, r);
+ist('Ohne Telegram-Aufruf wird der Befund trotzdem getaggt', r.exit === null && r.tagsAdd.length === 1, r);
 r = lauf({ offene: [alt()], cjListe: [], dry: '0', ohneTelegram: true });
-ist('Telegram nicht eingerichtet: Befund wird trotzdem getaggt, kein Exit 1', r.tg.length === 0 && r.tagsAdd.length === 1 && (r.exit === null || r.exit === 0), r);
+ist('Ohne Telegram bleibt der lokale Befund erhalten, kein Exit 1', r.tg.length === 1 && r.tagsAdd.length === 1 && (r.exit === null || r.exit === 0), r);
 r = lauf({ offene: [alt()], cjListe: [] });
-ist('Trockenlauf mit Befund: keine echte Telegram-Nachricht, kein Tag, aber im Protokoll sichtbar', r.tg.length === 0 && r.tagsAdd.length === 0 && r.log.some((l) => /\[DRY\] Telegram: .*#1040/.test(l)), r.log);
+ist('Trockenlauf mit Befund: keine echte Telegram-Nachricht, kein Tag, aber im Protokoll sichtbar', r.tg.length === 0 && r.tagsAdd.length === 0 && r.log.some((l) => /\[DRY\] Bericht: .*#1040/.test(l)), r.log);
 r = lauf(mitCj({ offene: [alt()], dry: '0' }, cjAuftrag('LX1040', { status: 'CREATED', paymentDate: null })));
 ist('CJ-Auftrag angelegt, aber 96 h nicht bezahlt: Befund cj-unbezahlt', r.tg.length === 1 && /in CJ bezahlen/.test(r.tg[0]), r.tg);
 

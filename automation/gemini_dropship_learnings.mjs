@@ -2,8 +2,8 @@
 /* LuxeStyle — gemini_dropship_learnings.mjs
  * Lässt Gemini die Erfolgsmuster der besten Dropshipping-/DTC-Fashion-Stores analysieren und daraus
  * einen PRIORISIERTEN, getaggten Aktionsplan für luxestyle.ch ableiten ([API]/[THEME]/[APP-USER]).
- * Schreibt reports/dropship-learnings-<datum>.md. Optional Telegram-Kurzfassung. No-op ohne GEMINI_API_KEY.
- * ENV: GEMINI_API_KEY (Pflicht) · GEMINI_MODEL (Default gemini-2.5-flash) · TELEGRAM_BOT_TOKEN/CHAT_ID (optional)
+ * Schreibt reports/dropship-learnings-<datum>.md. No-op ohne GEMINI_API_KEY.
+ * ENV: GEMINI_API_KEY (Pflicht) · GEMINI_MODEL (Default gemini-2.5-flash)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,8 +11,6 @@ import path from 'node:path';
 const KEY = process.env.GEMINI_API_KEY || '';
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const BASE = process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta';
-const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
-const TG_CHAT = process.env.TELEGRAM_CHAT_ID || '';
 
 if (!KEY) { console.log('Kein GEMINI_API_KEY → No-op.'); process.exit(0); }
 
@@ -43,16 +41,6 @@ async function gemini() {
   const parts = j?.candidates?.[0]?.content?.parts || [];
   return parts.map(p => p.text || '').join('').trim();
 }
-async function telegram(text) {
-  if (!TG_TOKEN || !TG_CHAT) return;
-  try {
-    await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: TG_CHAT, text, disable_web_page_preview: true })
-    });
-  } catch {}
-}
-
 (async () => {
   const md = await gemini();
   if (!md) { console.log('Leere Antwort → No-op.'); process.exit(0); }
@@ -63,6 +51,4 @@ async function telegram(text) {
   const header = `# Dropship-Erfolgsmuster & LuxeStyle-Aktionsplan (Gemini ${MODEL})\n\n> Erzeugt ${date}. Quelle: Gemini-Analyse erfolgreicher DTC-/Dropshipping-Fashion-Stores.\n\n`;
   fs.writeFileSync(file, header + md + '\n');
   console.log('Report:', file, `(${md.length} Zeichen)`);
-  const apiCount = (md.match(/\[API\]/g) || []).length;
-  await telegram(`📊 LuxeStyle Dropship-Learnings (${date}) erzeugt — ${apiCount} [API]-Punkte zum autonomen Umsetzen. Report im Repo: reports/dropship-learnings-${date}.md`);
 })().catch(e => { console.error('Fehler:', e.message); process.exit(0); });
