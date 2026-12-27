@@ -53,6 +53,10 @@ def mulden(X):
     a=smooth(1.0,.5,x)*smooth(-.9,-.4,x)*np.exp(-((z-.775)/.03)**2)*(y>.6); y+=.006*a
     # Einlass: läuft von der Tür her in die Tiefe und endet an einer Kante
     zm=.845-.10*(x+.28)*-1*0; rampe=smooth(-.12,-.545,x)*(1-smooth(-.555,-.60,x)); hoehe=np.exp(-(np.abs((z-(.845+.05*smooth(-.1,-.55,x)))/(.03+.075*smooth(-.1,-.55,x)))**3)); y-=.105*rampe*hoehe*(y>.55)
+    # scharfe Kanten: Schulter, Haube, Heckflanke
+    zelt=lambda d,b:np.maximum(0,1-np.abs(d)/b)
+    y+=.013*zelt(z-(.735+.05*smooth(1.0,-1.6,x)),.075)*smooth(1.05,.6,x)*smooth(-1.95,-1.6,x)*(y>.6)
+    z+=.016*zelt(y-(.40+.10*smooth(2.2,1.2,x)),.085)*smooth(2.28,2.0,x)*smooth(1.10,1.25,x)
     # Haube: zwei Längsfalten
     r=smooth(2.05,1.75,x)*smooth(1.12,1.30,x); z+=.010*r*np.exp(-((y-(.43-.05*(x-1.3)))/.05)**2); z-=.010*r*np.exp(-((y-(.56-.05*(x-1.3)))/.05)**2)*(z>.6)
     # Schweller zieht unten nach aussen
@@ -134,3 +138,16 @@ class Netz:
         m=s.L==label; F=s.F[m]; alle=np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]; k=np.sort(alle,1); _,i,c=np.unique(k,axis=0,return_index=True,return_counts=True); e=alle[i[c==1]]
         rest=np.unique(s.F[~m]); e=e[np.isin(e[:,0],rest)&np.isin(e[:,1],rest)]; a,b=s.V[e[:,0]],s.V[e[:,1]]; a2,b2=a.copy(),b.copy(); a2[:,1]=y0; b2[:,1]=y0; q=len(a); n=np.cross(b-a,a2-a); n/=np.linalg.norm(n,axis=1,keepdims=True)+1e-12; i=np.arange(q)
         return np.r_[a,b,b2,a2],np.r_[n,n,n,n],np.r_[np.c_[i,q+i,2*q+i],np.c_[i,2*q+i,3*q+i]]
+
+def ducken(V):
+    """Flacher und breiter: Dach tiefer, Nase tiefer und keilig, Hüften breiter, Taille schmaler, Heckkante höher"""
+    V=np.asarray(V,float); x,y,z=V[:,0],V[:,1],V[:,2]; ay=np.abs(y); sg=np.sign(y)
+    h=np.maximum(z-.80,0); z2=z-.20*h*smooth(0,.12,h)
+    k=smooth(1.45,2.35,x); z2=z2-k*.115*smooth(.24,.60,z)*np.clip(z,0,.7)/.6
+    z2=z2+.030*smooth(-1.55,-2.0,x)*smooth(.72,.90,z)
+    q=np.exp(-((z-.70)/.24)**2)*smooth(.55,.85,ay); y2=ay+q*(.038*smooth(-.45,-1.15,x)-.016*np.exp(-((x-.25)/.45)**2)+.016*np.exp(-((x-1.35)/.45)**2))
+    x2=x+.045*smooth(2.0,2.35,x)*smooth(.62,.30,z)
+    return np.c_[x2,sg*y2,z2]
+def ducken_n(V,N,e=1e-4):
+    J=np.stack([(ducken(V+e*np.eye(3)[i])-ducken(V-e*np.eye(3)[i]))/(2*e) for i in range(3)],2)
+    n=np.linalg.solve(np.transpose(J,(0,2,1)),np.asarray(N,float)[:,:,None])[:,:,0]; return n/(np.linalg.norm(n,axis=1,keepdims=True)+1e-12)
