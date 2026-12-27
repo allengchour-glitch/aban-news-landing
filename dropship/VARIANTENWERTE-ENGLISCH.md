@@ -1,26 +1,25 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 09:45 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 09:55 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **2'412**
-- Optionen mit englischen Werten (Kandidaten): 87
+- Produkte gesehen: **3'659**
+- Optionen mit englischen Werten (Kandidaten): 110
 - Optionen übersetzt: **3** · Werte übersetzt: **5**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 147
+- Werte mit unbekanntem Wort (unverändert): 184
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 10
-- übersprungen «kleidungsstueck-im-wert»: 1
+- übersprungen «kleidungsstueck-im-wert»: 2
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
 > Zwei verschiedene Kleidungsstücke in EINER Option, oder ein Kleidungsstück, das nicht zum Titel passt. Beispiel Jeansjacke: «Blue Coat» / «Blue Pants» — die zweite «Farbe» ist eine Hose. Entscheid am Bild und Preis: Option umbenennen (z. B. «Artikel»: Jacke/Hose) oder Variante entfernen.
 
-_keine_
-
+- `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren, Shorts | Damen-Shirt | Damen, Rock | Grün Cheongsam Anzug
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -75,5 +74,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`degrees` 8, `rope` 8, `×` 7, `asian` 5, `one` 5, `blossom` 5, `gallium` 4, `nitride` 4, `machine` 4, `cherry` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `hollow` 3, `tea` 3, `handle` 3, `roman` 3, `rod` 3, `c6color` 3, `maserung` 2, `layer` 2, `kaki` 2, `lotus` 2, `european` 2, `heather` 2, `label` 2, `stiletto` 2, `powder` 2, `⟨satzbau:material-vor-farbe⟩` 2, `raw` 2, `pinseltasche` 2, `hot` 2, `full` 2, `face` 2, `mask` 2, `protocol` 2, `smoke` 2, `making` 2, `use` 2, `copperplated` 2, `three` 2, `deep` 2, `plum` 2, `⟨satzbau:nomen-vor-farbe⟩` 1, `helles` 1, `first` 1, `pig` 1, `eight` 1, `skin` 1, `blume` 1, `2black` 1, `slabstone` 1, `size` 1, `code` 1, `fluorescent` 1, `smoky` 1, `bean` 1, `flour` 1
+`degrees` 8, `rope` 8, `×` 7, `tea` 7, `asian` 5, `one` 5, `blossom` 5, `soft` 5, `raw` 4, `gallium` 4, `nitride` 4, `machine` 4, `cherry` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `skin` 3, `lotus` 3, `hollow` 3, `handle` 3, `smoke` 3, `roman` 3, `rod` 3, `c6color` 3, `haqing` 3, `maserung` 2, `layer` 2, `kaki` 2, `european` 2, `heather` 2, `label` 2, `stiletto` 2, `powder` 2, `⟨satzbau:material-vor-farbe⟩` 2, `avocado` 2, `pinseltasche` 2, `hot` 2, `full` 2, `face` 2, `mask` 2, `protocol` 2, `making` 2, `use` 2, `copperplated` 2, `three` 2, `milk` 2, `fog` 2, `deep` 2, `shepherd` 2, `plum` 2, `no` 2, `simple` 2, `⟨satzbau:lehnwort-vor-nomen⟩` 2, `open` 2, `oat` 2, `hemp` 2
 
