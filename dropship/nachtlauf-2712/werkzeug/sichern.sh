@@ -56,3 +56,9 @@ for f in textlive.mjs artmetaset.mjs artfrisch.mjs artseo.mjs artfr.mjs blockpla
 for f in valkand.py valblatt.py valwahl.py valdat.mjs valgal.py valzoom.py valsamml.mjs valnach.mjs valfr.mjs valartikel.mjs vallink.mjs; do [ -f $f ] && cp $f $Z/werkzeug/valentinstag/; done
 for f in textlive-vorher.jsonl artmeta-vorher.jsonl frhand-vorher.jsonl seitenweg-vorher.jsonl artweg-vorher.jsonl kolltitel-vorher.jsonl laserfix-vorher.jsonl zweibest-vorher.jsonl recht12-vorher.jsonl optname-vorher.jsonl kat-vorher.jsonl entwurf-vorher.jsonl klein-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in kollweg-vorher.json anzug-vorher.json; do [ -f $f ] && cp $f $Z/sicherung/; done
+# Ergaenzung 27.12. Nachmittag: Google-Merchant-Bilder, Landeseiten der ChatGPT-Besucher, Wirkversprechen, Goldangaben
+mkdir -p $Z/werkzeug/landeseiten
+for f in gmclese.mjs gmcbild.py gal2.py bildkl.py landblatt.mjs landblatt.py gptland.mjs ringkat.mjs mainbild.mjs bildtausch.mjs tagweg.mjs kollordne.mjs gtext.mjs wirkscan.py wirkfix.py wirkhand.py wirkrest.py wirkrest2.py karat27.mjs karatscan.mjs goldlauf.mjs goldprobe.mjs wirktitel.mjs bruch2.py bruchfix.py frbulk.mjs autorab.mjs codenutz.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in gold7.json gold8.json gold9.json led2.json wirkhand.json wirk3.json wirk4.json karat27_hand.json bruch_job.json wirkrest_tit.json wirkh_tit.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in tagweg-vorher.jsonl kollordne-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl optname-vorher.jsonl karat27-vorher.jsonl varbild-weg-vorher.jsonl kat-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# entwurf-vorher.jsonl nicht: enthaelt Artikel ohne Nachweis

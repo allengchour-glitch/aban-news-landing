@@ -63,6 +63,16 @@ Dazu 964 Grössentabellen als echter Text statt als Bild und zehn Artikel mit Gr
 
 Neu: Kategorie «Valentinstag» (116 Artikel, Deutsch und Französisch, im Menü) und der Ratgeber dazu. **Der Satz zur Bestellfrist gilt bis Mitte Januar** und muss danach geändert werden.
 
+**Nachmittag 27.12. (Seiten, auf denen Besucherinnen von ChatGPT landen, Versprechen, Goldangaben):**
+
+| Fehler | Umfang | behoben |
+|---|---|---|
+| Google meldet Text auf dem Hauptbild (Reifenpumpe, Camping-Lampe) | 2 | Bilder getauscht, Name und Text neu |
+| erste 14 Artikel der 22 Kategorien, auf denen am meisten Besucherinnen von ChatGPT landen: falscher Name, Hauptbild zeigt etwas anderes, Auswahl als Lieferantencode, Artikel in der falschen Kategorie | rund 50 | Name, Text, Hauptbild und Auswahl berichtigt; in «Partnerlook» stehen echte Partner-Sets vorn |
+| Beauty-Geräte, Nagellampen und Hemden mit Wirkversprechen («Hautverjüngung», «Therapie», «gegen Falten») | 192 | 81 neu geschrieben, bei 111 die Sätze mit dem Versprechen entfernt, 115 sachliche Namen |
+| neuer Schmuck mit Karatzahl, «goldplattiert» oder «Echtgold» auf vergoldeter Ware (seit der Bereinigung vom 17.11. wieder dazugekommen) | 76 | 75 berichtigt (28 davon mit neuem Text nach dem Foto), 1 behauptet ganzes 18K-Weissgold: Entwurf, wie am 17.11. entschieden |
+| kaputte Sätze («Das Design ist und elegant», «ca.. 60 cm») | 26 | 26 |
+
 ## Wie es ging
 
 - **Bildmodell statt Augen:** SigLIP2 (mehrsprachig, läuft ohne Netz) hat 68 571 Titelbilder in Zahlen übersetzt. Damit findet man in Minuten «Bild sieht aus wie ein Karton», «Titel sagt Rock, Bild zeigt Kleid» oder «ähnelt Marke X». Jeder Treffer wurde danach am Bild angesehen. Werkzeuge: `werkzeug/bildmodell/`.
@@ -77,6 +87,7 @@ Neu: Kategorie «Valentinstag» (116 Artikel, Deutsch und Französisch, im Menü
 - **Produktlisten in den Ratgebern:** `automation/ratgeber_listen.mjs` (Schritt in `neue-artikel.yml`) prüft je Tag ein Siebtel der Ratgeber und ersetzt Artikel, die nicht mehr lieferbar sind. Zuordnung Ratgeber zu Kategorie: `dropship/ratgeber-listen/zuordnung.json`. Stopp: `dropship/RATGEBER-LISTEN-FREI.txt` löschen. Test 36 Prüfungen; 29 eingebaute Fehler, 28 bemerkt, für den 29. gibt es jetzt einen Test.
 - `automation/menu_eintrag_einfuegen.mjs` setzt Menüpunkte an jede Stelle, entfernt sie (`WEG="A > B|C > D"`) und holt verlorene französische Namen zurück. Test 24 Prüfungen.
 - Die Sortierregeln (`lib/kategorien.mjs`, `mode-taxonomie-2610/ALLES.json`) kennen jetzt Zusammensetzungen («Hundeleine», «Katzengeschirr») und die deutschen Wörter für Camisole, Distressed und Flyknit. Artikel für Hund und Katze stehen in beiden Kategorien, vorher in keiner.
+- `automation/neuimport_pruefen.mjs` berichtigt jetzt auch Goldangaben auf neuem Schmuck (`lib/gold_angaben.mjs`, Regeln vom 17.11. plus Wendungen, bei denen sie schlechtes Deutsch ergäben) und markiert Namen mit Wirkversprechen (`name-pruefen`). Grenze: `GOLDMAX=60` je Lauf, mehr heisst nichts schreiben und Exit 2.
 
 ## Rücknahme
 
@@ -112,3 +123,6 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 22. **Ein Link ohne Ausführung öffnet die erste Ausführung.** Wer «Set» schreibt, muss auf die Nummer des Sets verlinken (`?variant=…`) und dessen Foto zeigen.
 23. Wird ein deutscher Text berichtigt, bleibt der französische stehen: Auf der französischen Seite stand noch «pureté 18K», obwohl der Satz auf Deutsch seit November weg war. Nach jeder Rechtskorrektur die Übersetzungen mitprüfen (`werkzeug/ratgeber/frbody.mjs`, `fr18k.mjs`).
 24. Viele Testaufrufe an Warenkorb und Versand sperren den eigenen Rechner beim Shop für eine Weile (HTTP 429). Versandpreise über die Admin-Schnittstelle lesen (`versand.mjs`), nicht über den Warenkorb.
+25. Eine Bereinigung hält nur, wenn die tägliche Prüfung sie kennt: sechs Wochen nach der Karat-Runde standen wieder 76 solche Artikel im Verkauf.
+26. Wo Besucherinnen wirklich landen, zeigt die Shopify-Auswertung (`landing_page_path`, `utm_source = 'chatgpt.com'`); die ersten 14 Artikel dieser Seiten am Bild anzusehen findet mehr als jede Textsuche: ein «Ring · 18 cm» war ein Tennisarmband, eine «Schmetterlings-Brosche» eine Biene.
+27. Wirkversprechen nicht per Muster herausschneiden, wenn danach nur Reste stehen: unter 130 Zeichen neu schreiben.

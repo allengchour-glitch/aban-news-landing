@@ -7,30 +7,36 @@
  *
  * TROCKENLAUF IST VORGABE. LIVE=1 schreibt, aber nur mit der Datei dropship/NEUIMPORT-PRUEFEN-FREI.txt (löschen = Stopp).
  * Schalter: TAGE=4 (angelegt in dieser Zeit; an vollen Tagen kommen 800 dazu) · MAX=4000 Artikel je Lauf, neueste zuerst · HOECHSTENS=25 Entwürfe je Lauf (mehr = nichts schreiben, Exit 2: erst ansehen)
- * Rechtliches: Status Entwurf und Tag «recht-<gruppe>-nicht-live». Name: nur der Tag «name-pruefen», der Artikel bleibt im Verkauf.
+ * Rechtliches: Status Entwurf und Tag «recht-<gruppe>-nicht-live». Name (englisch oder mit Wirkversprechen): nur der Tag «name-pruefen», der Artikel bleibt im Verkauf.
+ * Goldangaben (lib/gold_angaben.mjs): Karat, «goldplattiert» und «Echtgold» auf vergoldeter Ware werden zu «vergoldet» umgeschrieben (Name, Text, Suchtext, Auswahl).
+ *   GOLDMAX=60 Artikel je Lauf, mehr = keine Goldangabe schreiben, Exit 2. Wer ganzes Gold behauptet und kein anderes Metall nennt, geht auf Entwurf («massivgold»).
  * Exit 0 = gut, 1 = Fehler, 2 = zu viele Treffer.
  */
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rechtSperre } from './lib/recht_sperre.mjs';
-import { titelEnglisch } from './lib/text_sauber.mjs';
+import { titelEnglisch, titelWirkung } from './lib/text_sauber.mjs';
+import { goldAngabe, massivGold } from './lib/gold_angaben.mjs';
 
 export const TAG_NAME = 'name-pruefen';
-const Q = `query($q:String!,$c:String){products(first:50,after:$c,query:$q,sortKey:CREATED_AT,reverse:true){pageInfo{hasNextPage endCursor} nodes{id handle title descriptionHtml tags}}}`;
+const Q = `query($q:String!,$c:String){products(first:50,after:$c,query:$q,sortKey:CREATED_AT,reverse:true){pageInfo{hasNextPage endCursor} nodes{id handle title descriptionHtml tags productType category{fullName} seo{title description} options{name values}}}}`;
+const WAHL = `query($i:ID!){product(id:$i){options{id name optionValues{id name}}}}`;
+const WAHL_NEU = `mutation($p:ID!,$o:OptionUpdateInput!,$v:[OptionValueUpdateInput!]){productOptionUpdate(productId:$p,option:$o,optionValuesToUpdate:$v){userErrors{message}}}`;
 const SETZEN = `mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{id status} userErrors{message}}}`;
 const TAGS = `mutation($i:ID!,$t:[String!]!){tagsAdd(id:$i,tags:$t){userErrors{message}}}`;
 
-/** Urteil zu einem Artikel: {recht:[kennung…], name:true|false}. Schon geprüfte Namen und von Hand freigegebene Gruppen bleiben in Ruhe. */
+/** Urteil zu einem Artikel: {recht:[kennung…], name:true|false, gold:null|Änderung}. Schon geprüfte Namen und von Hand freigegebene Gruppen bleiben in Ruhe. */
 export function urteil(p) {
   const tags = p.tags || [];
   return {
-    recht: rechtSperre({ title: p.title, description: p.descriptionHtml }).map(x => x.kennung).filter(k => !tags.includes(`recht-${k}-geprueft`)),
-    name: !tags.includes(TAG_NAME) && !tags.includes('name-geprueft') && titelEnglisch(p.title).length > 0,
+    recht: [...rechtSperre({ title: p.title, description: p.descriptionHtml }).map(x => x.kennung), ...(massivGold(p) ? ['massivgold'] : [])].filter(k => !tags.includes(`recht-${k}-geprueft`)),
+    name: !tags.includes(TAG_NAME) && !tags.includes('name-geprueft') && (titelEnglisch(p.title).length > 0 || titelWirkung(p.title)),
+    gold: goldAngabe(p),
   };
 }
 
-export async function lauf({ gql, live = false, frei = true, tage = 4, max = 4000, hoechstens = 25, jetzt = new Date(), log = console.log }) {
+export async function lauf({ gql, live = false, frei = true, tage = 4, max = 4000, hoechstens = 25, goldMax = 60, jetzt = new Date(), log = console.log }) {
   if (live && !frei) { log('Freigabedatei fehlt: kein Schreiblauf.'); return { code: 0, entwurf: 0, name: 0 }; }
   const seit = new Date(jetzt.getTime() - tage * 864e5).toISOString().slice(0, 10), P = [];
   let c = null, weiter = true;
@@ -38,13 +44,14 @@ export async function lauf({ gql, live = false, frei = true, tage = 4, max = 400
     const r = (await gql(Q, { q: `status:active created_at:>=${seit}`, c })).products;
     P.push(...r.nodes); weiter = r.pageInfo.hasNextPage; c = r.pageInfo.endCursor;
   }
-  const L = P.slice(0, max).map(p => ({ p, u: urteil(p) })), R = L.filter(x => x.u.recht.length), N = L.filter(x => !x.u.recht.length && x.u.name);
-  log(`Neue Artikel seit ${seit}: ${L.length}, rechtlich heikel: ${R.length}, Name englisch oder falsch: ${N.length}`);
+  const L = P.slice(0, max).map(p => ({ p, u: urteil(p) })), R = L.filter(x => x.u.recht.length), N = L.filter(x => !x.u.recht.length && x.u.name), G = L.filter(x => !x.u.recht.length && x.u.gold);
+  log(`Neue Artikel seit ${seit}: ${L.length}, rechtlich heikel: ${R.length}, Name englisch oder falsch: ${N.length}, Goldangabe: ${G.length}`);
   for (const x of R) log(`  ENTWURF ${x.u.recht.join(',')}: ${x.p.title.slice(0, 70)}`);
   for (const x of N.slice(0, 40)) log(`  NAME: ${x.p.title.slice(0, 70)}`);
+  for (const x of G.slice(0, 40)) log(`  GOLD: ${x.p.title.slice(0, 60)}${x.u.gold.title ? ` → ${x.u.gold.title.slice(0, 60)}` : ''}`);
   if (R.length > hoechstens) { log(`Mehr als ${hoechstens} Treffer: es wird nichts geschrieben, zuerst die Regel ansehen.`); return { code: 2, entwurf: 0, name: 0 }; }
-  if (!live) return { code: 0, entwurf: 0, name: 0, treffer: R.length, namen: N.length };
-  let entwurf = 0, name = 0, fehler = 0;
+  if (!live) return { code: 0, entwurf: 0, name: 0, treffer: R.length, namen: N.length, goldTreffer: G.length };
+  let entwurf = 0, name = 0, fehler = 0, gold = 0;
   for (const { p, u } of R) {
     const e = (await gql(SETZEN, { p: { id: p.id, status: 'DRAFT', tags: [...new Set([...p.tags, ...u.recht.map(k => `recht-${k}-nicht-live`)])] } }))?.productUpdate;
     if (!e || e.userErrors.length || e.product?.status !== 'DRAFT') { fehler++; log(`FEHLER ${p.handle}: ${e?.userErrors?.[0]?.message ?? 'keine Antwort'}`); } else entwurf++;
@@ -53,8 +60,23 @@ export async function lauf({ gql, live = false, frei = true, tage = 4, max = 400
     const e = (await gql(TAGS, { i: p.id, t: [TAG_NAME] }))?.tagsAdd;
     if (!e || e.userErrors.length) { fehler++; log(`FEHLER ${p.handle}: ${e?.userErrors?.[0]?.message ?? 'keine Antwort'}`); } else name++;
   }
-  log(`Auf Entwurf: ${entwurf}, Name markiert: ${name}, Fehler: ${fehler}`);
-  return { code: fehler ? 1 : 0, entwurf, name };
+  const zuViel = G.length > goldMax;
+  if (zuViel) log(`Mehr als ${goldMax} Goldangaben: davon wird nichts geschrieben, zuerst die Regel ansehen.`);
+  for (const { p, u: { gold: x } } of zuViel ? [] : G) {
+    const { werte, ...felder } = x, e = [];
+    if (Object.keys(felder).length) { const r = (await gql(SETZEN, { p: { id: p.id, ...felder } }))?.productUpdate; e.push(...(r ? r.userErrors : [{ message: 'keine Antwort' }])); }
+    if (werte.length) {
+      const opt = (await gql(WAHL, { i: p.id }))?.product?.options || [];
+      for (const o of opt) {
+        const v = o.optionValues.flatMap(y => { const w = werte.find(z => z.option === o.name && z.alt === y.name); return w ? [{ id: y.id, name: w.neu }] : []; });
+        if (!v.length) continue;
+        const r = (await gql(WAHL_NEU, { p: p.id, o: { id: o.id }, v }))?.productOptionUpdate; e.push(...(r ? r.userErrors : [{ message: 'keine Antwort' }]));
+      }
+    }
+    if (e.length) { fehler++; log(`FEHLER Goldangabe ${p.handle}: ${e[0].message}`); } else gold++;
+  }
+  log(`Auf Entwurf: ${entwurf}, Name markiert: ${name}, Goldangabe berichtigt: ${gold}, Fehler: ${fehler}`);
+  return { code: fehler ? 1 : zuViel ? 2 : 0, entwurf, name, gold };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
@@ -68,7 +90,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const a = await fetch(`https://${shop}/admin/oauth/access_token`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(30000), body: JSON.stringify({ client_id: (process.env.SHOPIFY_CLIENT_ID || '').trim(), client_secret: shopifyClientSecret(), grant_type: 'client_credentials' }) });
     const tok = (await a.json().catch(() => ({}))).access_token;
     if (!tok) throw new Error(`Zugang zu Shopify: HTTP ${a.status}`);
-    const r = await lauf({ gql: (q, v) => shopifyGql(shop, '2025-10', tok, q, v), live: process.env.LIVE === '1', frei: existsSync(resolve(wurzel, 'dropship/NEUIMPORT-PRUEFEN-FREI.txt')), tage: Number(process.env.TAGE || 4), max: Number(process.env.MAX || 4000), hoechstens: Number(process.env.HOECHSTENS || 25) });
+    const r = await lauf({ gql: (q, v) => shopifyGql(shop, '2025-10', tok, q, v), live: process.env.LIVE === '1', frei: existsSync(resolve(wurzel, 'dropship/NEUIMPORT-PRUEFEN-FREI.txt')), tage: Number(process.env.TAGE || 4), max: Number(process.env.MAX || 4000), hoechstens: Number(process.env.HOECHSTENS || 25), goldMax: Number(process.env.GOLDMAX || 60) });
     process.exit(r.code);
   } catch (e) { console.error('ABBRUCH', String(e.message).slice(0, 300)); process.exit(1); }
 }
