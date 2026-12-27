@@ -74,3 +74,20 @@ for f in opt1-vorher.jsonl bildzu-vorher.jsonl varweg-vorher.jsonl varreihe-vorh
 for f in englprobe.mjs kissenprobe.mjs teilprobe.mjs mixlive.mjs wahlvoll.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
 for f in l200_opt.json l201_opt.json l201_q.json l201_teil.json l201_reihe.json l201_bild.json l201_opt1.json fuenf_opt.json fuenf_q.json fuenf_reihe.json fuenf_bild.json ems_weg.json mix_weg.json mix_bildweg.json timer_opt.json timer_q.json engl_werte.json kissen.json teilprobe.json wahlvoll_plan.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in optname-vorher.jsonl teilen-vorher.jsonl opt1-vorher.jsonl varweg-vorher.jsonl bildjeausf-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 15 Uhr: abgebrochene Einkaeufe, Tastaturen, «Bild zeigt nur ein Teil»
+for f in galreihe.py bildkurz.mjs tastlayout.mjs tastbild.py tastalle.py sql.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+cp $S/bildmodell/skripte/teilbild.py $S/bildmodell/skripte/teilblatt.py $Z/werkzeug/bildmodell/ 2>/dev/null
+for f in ab1_opt.json ab1_q.json ab2_opt.json ab2_q.json ab2_bild.json ab2_reihe.json tastfix_opt.json tastfix_q.json tastfix_weg.json t87_opt.json t87_q.json layout.json v1_opt.json v1_q.json v1_reihe.json v1_weg.json v1_bildweg.json v2_opt.json v2_q.json v2_weg.json v2_bw.json v3_q.json v3_weg.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+gzip -9 -n -c $S/bildmodell/teilbild.json > $Z/listen/teilbild.json.gz
+for f in layout-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 16 Uhr: Fell-Namen, Mengen-Namen, Kategorie-Texte, Titelbilder 2
+for f in opts.mjs kattext.mjs rechtneu.mjs kollblatt.py; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in fell1_opt.json fell1_q.json fell1_teil.json fell2_tit.json fell2_txt.json fell3_q.json hund_weg.json hund_q.json v5_opt.json v5_q.json v5_weg.json v5_varweg.json q1_opt.json q1_q.json q1_teil.json q1_weg.json c1_opt.json c1_tit.json kattext1.json tb2.json tb3.json tb4.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in kattext-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 17 Uhr: 125+ Kategorie-Ratgeber, Pluesch-Kategorie, Franzoesisch von ChatGPT gegengelesen
+mkdir -p $Z/werkzeug/kategorietexte
+for f in kt/t[0-9]*.py kt/bau.py kt/bau2.py; do [ -f $f ] && cp $f $Z/werkzeug/kategorietexte/; done
+for f in frsetzen.mjs fakt2.mjs fakt3.mjs kolalle.mjs kolwort.mjs kolfakt.mjs plusort.mjs plutag.mjs tagpm.mjs plkat.py seite.cjs kattext.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in kattext[2-9]*.json fr2_plan.json pa_bw.json pa_opt.json pa_reihe.json menge_reihe.json codes.json duenn.json pl_plan.json pl_kat.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in kattext-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl bildweg-vorher.jsonl varreihe-vorher.jsonl kat-vorher.jsonl klein-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in plutag-ledger.txt tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done

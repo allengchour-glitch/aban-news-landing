@@ -21,6 +21,8 @@ ja('uvc', 'UV-Desinfektionslampe E27', 'UV-Desinfektionslampe mit Ozonsterilisat
 ja('heilmittel', 'Gelenkpflege Salbe', 'Creme gegen Hämorrhoiden', 'Stift gegen Warzen', 'Nagelpilz-Lösung');
 ja('tattoofarbe', 'Brow Line Tattoo-Farbe 7 g');
 ja('hundehalsband', 'Anti-Bell-Halsband mit Vibration', 'Halsband gegen Miauen und Bellen', 'Automatisches Vibrations-Halsband für Tiere', 'Stachelhalsband für Hunde', 'Erziehungshalsband mit Fernbedienung');
+ja('hundehalsband', 'Drahtloser Zaun', 'Unsichtbarer Hundezaun', 'Hunde-Bellentstörer', 'Wasserdichter Hunde-Trainer', 'Elektronische Hundezündung');
+nein('Reflektierende Anti-Schock-Weste für Hunde', 'Hundepullover aus Acryl', 'Lederhalsband mit Zugstopp für kleine Hunde', 'Hundetrainerin-Tasche', 'Drahtloser Zaunwächter');
 ja('zahnbleiche', 'Zahnaufhellungs-Gelstift (4er-Pack)');
 ja('drohne', 'Faltbare Mini-Drohne mit Kamera', 'GPS-Drohne S20', 'Quadrocopter für Einsteiger');
 ja('schlagring', 'Schlagring aus Metall', 'Selbstverteidigungs-Set mit Schlüsselanhänger', 'Kubotan aus Aluminium', 'Teleskop-Schlagstock', 'Elektroschocker mit Taschenlampe', 'Butterfly-Messer', 'Wurfstern-Set');

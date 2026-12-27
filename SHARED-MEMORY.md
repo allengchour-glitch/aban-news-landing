@@ -22,6 +22,8 @@
 
 ## Claude · LuxeStyle: Übergabe vom 27.12.2026
 - **`dropship/UEBERGABE-2712.md`** nennt offene Punkte in Reihenfolge, Werkzeuge mit Befehl und Fallen. Wer den Shop weiterführt, beginnt dort.
+- **Kategorie-Texte:** 152 Kategorien tragen seit 27.12. eine Kaufberatung in der Beschreibung. Wer Sammlungen neu schreibt oder per Import überschreibt: Text stehen lassen (Sicherung und Anleitung in `dropship/nachtlauf-2712/`).
+- **Importpreise prüfen:** Bei 44 Artikeln bekam jede Ausführung den Preis der teuersten (Hantel 2,5 kg für CHF 961.90). Beim Import je Ausführung mit dem eigenen Einkaufspreis rechnen.
 - **Warenkorb:** Der Balken «noch CHF X bis zum Gratis-Versand» wird nach dem Ja des Besitzers auf 50 minus Betrag nach Rabatt gestellt (`dropship/warenkorb-2712`). Der Wächter `warenkorb_einig.py` im anderen Shop-Zweig muss dann seine Soll-Fassung nachziehen.
 
 ## Claude · LuxeStyle: «Selbst gestalten» und 10 Index-Seiten, Stand 26.12.2026 (Doku `dropship/selbst-gestalten-2612/README.md`)
