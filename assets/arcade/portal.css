@@ -1,0 +1,109 @@
+/* Abendlicht in der Arcade */
+:root{--grund:#0c1022;--tafel:#1a213d;--hell:#303b62;--matt:#c3cce6;--text:#fafaff;--tinte:#080b19;--gelb:#ffda65;--blau:#67efda;--linie:#ffffff24}
+body{background:radial-gradient(ellipse 780px 540px at 12% 0,#382b64,transparent),radial-gradient(ellipse 600px 420px at 92% 140px,#15374a,transparent),var(--grund)}
+.marke{color:white;-webkit-text-stroke:0;letter-spacing:-.025em;text-shadow:0 3px 0 #0b1025;display:inline-block;transform:rotate(-3deg);padding:6px 0}
+.marke span{color:var(--blau)}
+.kopf{padding:12px 0}
+#ich,.treff,.finder,.spiel,#team{border:1px solid var(--linie);box-shadow:0 6px 20px #06081935}
+#ich{background:#11172ccc;border-radius:30px}
+#ich .gesicht{width:38px;height:38px;border:0;border-radius:50%}
+.treff{background:#10162ac9;border-radius:17px;gap:4px}
+#posten{background:#303a59;color:#fff;border-radius:12px}
+#team[data-stand=allein]{background:linear-gradient(110deg,#262c55,#193550);border-color:var(--linie);min-height:88px;padding:10px 16px 10px 168px}
+#team[data-stand=allein]::before{width:160px;background:linear-gradient(90deg,transparent 46%,#262d55),url(/assets/arcade/anmeldung-quer.webp) 9% 47% / auto 180% no-repeat}
+#team[data-stand=allein] .team-text::before{content:"Gemeinsam spielen";font-size:20px;color:white}
+#team .haupt{background:var(--blau)}
+.team button,.knopf{border:0;border-radius:13px;box-shadow:inset 0 -3px #0002,inset 0 1px #fff3;font-weight:750}
+.finder{margin:16px 0 0;background:#090f21b8;border-radius:15px}
+#lieblinge{background:#252d46;border-radius:11px}
+.auswahl{margin-top:8px;padding-bottom:0}
+.auswahl a{background:transparent;border:0;border-radius:12px;color:var(--matt);min-height:44px}
+.auswahl a[aria-current]{background:#28334f;color:var(--blau);box-shadow:inset 0 -3px var(--blau)}
+.library{margin-top:14px;gap:20px}
+.spiel{background:linear-gradient(145deg,#222c4c,#141a30);border-radius:22px;box-shadow:0 12px 25px #02061745}
+.spiel .bild{border:0}
+.spiel .wer{color:var(--blau)}
+.spiel h2{letter-spacing:-.02em}
+.spiel .text p:not(.wer){line-height:1.35}
+.spiel .knopf{padding-inline:10px}
+.spiel .knopf.blau{background:#283e56;color:#87fff0;box-shadow:inset 0 0 0 1px #70ffe259}
+.stern{border:1px solid #fff5;border-radius:50%;background:#090d24dc}
+.spiel.breit{background:#151c34}
+.spiel.breit .bild{position:relative;border:0}
+.spiel.breit .bild::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 72%,#151c34)}
+.spiel.breit .text{position:relative;padding-top:0}
+@media(min-width:760px){
+ .spiel.breit{grid-template-columns:1.45fr 1fr}
+ .spiel.breit .bild::after{background:linear-gradient(90deg,transparent 66%,#151c34)}
+ .spiel.breit .text{align-self:center;padding:38px 46px 0 6px}
+ .spiel.breit .tun{padding:18px 26px 26px 6px}
+ .spiel.breit h2{font-size:clamp(30px,3.6vw,44px)}
+ .spiel.breit .text::before{content:"Im Rampenlicht";display:block;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gelb);margin-bottom:12px}
+}
+@media(max-width:690px){
+ .wrap{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ #team[data-stand=allein]:not(:has(input)){display:flex;padding:8px 10px 8px 24%;min-height:68px;gap:6px}
+ #team[data-stand=allein]::before{width:24%;background-position:center,14% center;background-size:100% 100%,auto 150%}
+ #team[data-stand=allein] .team-text::before{display:none}
+ #team[data-stand=allein] .team-text{flex:1 1 96px;font-size:13px}
+ #team[data-stand=allein] button{font-size:14px;padding-inline:10px}
+ .spiel .text{padding-inline:15px}
+ .spiel.breit .text{margin-top:-7px}
+ .spiel .text p:not(.wer){font-size:15px}
+ .tun{padding:12px 15px 16px;gap:9px}
+ .finder{margin-top:12px}
+ .library{margin-top:10px}
+}
+@media(max-width:365px){
+ .kopf .marke{font-size:16px}
+ #team[data-stand=allein]:not(:has(input)){padding-left:10px}
+ #team[data-stand=allein]::before{display:none}
+ .auswahl a{font-size:14px}
+}
+/* Profilwahl */
+#anmeldung{background-color:#10152a}
+#anmeldung .marke{left:22px;top:calc(12px + env(safe-area-inset-top));text-shadow:0 2px 3px #080b19,0 0 15px #080b19}
+#anmeldung .tafel{background:linear-gradient(145deg,#252c50,#10152a 78%);color:white;border:1px solid #ffffff47;box-shadow:0 20px 64px #080a24aa,inset 0 1px #fff2;border-radius:26px;padding:22px}
+#anmeldung .tafel::before{content:"";display:block;width:46px;height:4px;border-radius:4px;background:var(--blau);margin-bottom:14px}
+#anmeldung h1{font-size:28px}
+#anmeldung h1+p,#anmeldung .hinweis,#anmeldung .leise{color:var(--matt)}
+#anmeldung .leise:hover{color:white}
+#anmeldung .fehler{color:#ff99ac!important}
+#anmeldung :focus-visible{outline-color:var(--gelb)}
+#anmeldung .feld{background:#0d1329;color:white;border:1px solid #687598;border-radius:13px}
+#anmeldung .feld::placeholder{color:#b4bed7}
+#anmeldung .stapel{gap:9px}
+#anmeldung .knopf.gross{font-size:20px;min-height:54px}
+#anmeldung .hinweis{font-size:14px}
+#anmeldung .hinweis+.leise{background:#263450;border:1px solid #42557e;border-radius:13px;font-weight:750;color:#adfff2;text-decoration:none}
+#anmeldung .profile button:hover{background:#384461}
+#anmeldung .profile .plus{color:var(--blau)}
+#anmeldung .arten [aria-pressed=true] .gesicht,#anmeldung .farben [aria-pressed=true]{box-shadow:0 0 0 3px var(--blau)}
+#anmeldung .figur>.gesicht{border:2px solid #fff4;box-shadow:0 6px 16px #090d22aa}
+@media(max-width:420px){
+ #anmeldung>div{padding-top:clamp(94px,100dvh - 563px,60vw)}
+ #anmeldung .tafel{padding:17px}
+ #anmeldung .figur>.gesicht{width:25vw;height:25vw;border-radius:22px}
+ #anmeldung .profile .gesicht,#anmeldung .profile .plus{width:21vw;height:21vw}
+ #anmeldung .farben{gap:4px}
+}
+@media(max-width:759px) and (min-aspect-ratio:1/1){
+ #anmeldung>div{padding:64px 12px 12px}
+}
+@media(prefers-reduced-motion:reduce){.spiel img{transition:none}}
+@media(min-width:920px){
+ .finder{float:right;width:40%;margin:14px 0 0}
+ .auswahl{margin:14px 0 0;padding:5px 4px}
+ #treffer,.library{clear:both}
+}
+@media(min-width:691px) and (max-width:919px){
+ #team[data-stand=allein] .team-text{flex-basis:180px}
+}
+@media(max-width:359px){
+ .kopf{flex-wrap:wrap}
+ #ich .gesicht{width:32px;height:32px}
+ .kopf #ich b,.kopf #ich small{max-width:18vw}
+ #anmeldung .figur{gap:9px}
+ #anmeldung .arten{gap:5px}
+ #anmeldung .farben{gap:3px}
+}
