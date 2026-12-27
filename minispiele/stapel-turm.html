@@ -278,6 +278,15 @@
     drawCloud(W*0.2,H*0.1,1);
     drawCloud(W*0.62,H*0.2,0.7);
 
+    // Stadt in zwei Tiefenebenen hinter den Türmen.
+    for(var layer=0;layer<2;layer++){
+      for(var house=0;house<15;house++){
+        var left=house*W/14-layer*8, roof=H*(.64+layer*.12+.15*Math.sin(house*13.7+layer));
+        ctx.fillStyle=layer?"#5378a463":"#92b3ce8c";ctx.fillRect(left,roof,W/14+1,H-roof);
+        ctx.fillStyle="#fff6c999";
+        for(var row=0;row<4;row++)ctx.fillRect(left+4,roof+7+row*9,Math.max(2,W/42),4);
+      }
+    }
     /* Boden mit Verlauf */
     var bg=ctx.createLinearGradient(0,H-26,0,H);
     bg.addColorStop(0,"#9adb8f"); bg.addColorStop(1,"#6cc97e");

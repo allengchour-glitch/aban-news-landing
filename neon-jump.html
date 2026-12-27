@@ -74,6 +74,7 @@ canvas{display:block}
 <link rel="stylesheet" href="/css/parcours.css?v=219747684be2">
 <script src="/js/arcade.js?v=2412"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 <div id="wrap"></div>
@@ -133,7 +134,9 @@ var renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(PR); renderer.setSize(W,H);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputEncoding=THREE.sRGBEncoding;
 document.getElementById("wrap").appendChild(renderer.domElement);
-var scene=new THREE.Scene(); scene.background=new THREE.Color(0x07061a);scene.fog=new THREE.Fog(0x0d0930,70,340);
+var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-jump");
+ scene.background=new THREE.Color(0x07061a);scene.fog=new THREE.Fog(0x0d0930,70,340);
 var camera=new THREE.PerspectiveCamera(55,W/H,0.1,2000);
 scene.add(new THREE.AmbientLight(0x8a7ab0,1.3));
 var dir=new THREE.DirectionalLight(0xffd9f0,0.8); dir.position.set(-4,8,10); scene.add(dir);
@@ -190,7 +193,7 @@ function roundedBoxGeo(w,h,d,r){
 // ---- Synthwave-Hintergrund ----
 var skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{},
   vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
-  fragmentShader:"varying vec3 vP;void main(){float h=normalize(vP).y;vec3 top=vec3(0.03,0.02,0.09),hor=vec3(0.28,0.08,0.30),lo=vec3(0.02,0.01,0.06);vec3 c=h>0.0?mix(hor,top,pow(h,0.5)):mix(hor,lo,pow(-h,0.4));gl_FragColor=vec4(c,1.0);}"});
+  fragmentShader:"varying vec3 vP;void main(){float h=normalize(vP).y;vec3 top=vec3(0.03,0.02,0.09),hor=vec3(0.28,0.08,0.30),lo=vec3(0.02,0.01,0.06);vec3 c=h>0.0?mix(hor,top,pow(h,0.5)):mix(hor,lo,pow(-h,0.4));vec3 d=normalize(vP);float band=h-.19-.09*sin(7.*d.x+3.*d.z)-.04*sin(19.*d.x);float glow=1./(1.+abs(band)*15.);c+=mix(vec3(.12,.01,.24),vec3(.02,.28,.36),.5+.5*d.x)*glow*glow*(.78+.22*sin(d.x*144.));gl_FragColor=vec4(c,1.0);}"});
 var sky=new THREE.Mesh(new THREE.SphereGeometry(900,24,12),skyMat); scene.add(sky);
 // Retro-Sonne
 var sunMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,transparent:true,

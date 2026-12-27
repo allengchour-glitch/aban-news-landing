@@ -124,6 +124,7 @@ a.btn{text-decoration:none}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script defer src="/js/arcade-chat.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 <div id="wrap"></div>
@@ -297,7 +298,9 @@ var SOFT_GPU=false;
 try{var _glc=renderer.getContext(),_dbgi=_glc.getExtension("WEBGL_debug_renderer_info");
   if(_dbgi){var _rstr=String(_glc.getParameter(_dbgi.UNMASKED_RENDERER_WEBGL)||"");if(/swiftshader|llvmpipe|software/i.test(_rstr))SOFT_GPU=true;}}catch(e){}
 document.getElementById("wrap").appendChild(renderer.domElement);
-var scene=new THREE.Scene(); scene.background=new THREE.Color(0x06070f); scene.fog=new THREE.Fog(0x06070f,72,560);
+var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-survivor");
+ scene.background=new THREE.Color(0x06070f); scene.fog=new THREE.Fog(0x06070f,72,560);
 var camera=new THREE.PerspectiveCamera(60,W/H,0.1,2000);
 scene.add(new THREE.AmbientLight(0x556099,1.0)); /* 1.2 -> 1.0 gegen Weiss-Blowout */
 var dir=new THREE.DirectionalLight(0xffffff,0.7); dir.position.set(6,14,6); scene.add(dir);
@@ -320,6 +323,7 @@ function floorTint(mm){ /* Karten-Farbe als dunkler Ton auf die Textur (map wird
   if(GFX.floorTex)floor.material.color.lerp(new THREE.Color(0x9aa4d0),0.62);
 }
 nfTex("/textures/tex_neon_metal_plate.jpg",16,function(t){
+  if(!SOFT_GPU && !IS_TOUCH){floor.material.bumpMap=t;floor.material.bumpScale=.085;}
   floor.material.map=t;floor.material.roughness=0.5;floor.material.metalness=0.4;floor.material.needsUpdate=true;GFX.floorTex=true;floorTint();});
 var platMat=new THREE.MeshStandardMaterial({color:0x1b2f7a,roughness:0.55,metalness:0.35,envMapIntensity:0.3});
 var plat=new THREE.Mesh(new THREE.CircleGeometry(ARENA*0.24,56),platMat);

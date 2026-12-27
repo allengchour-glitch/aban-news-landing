@@ -24,6 +24,7 @@
     var maxPR = Math.min(root.devicePixelRatio || 1, klein ? 1.5 : 1.75), PR = soft && !opt.voll ? Math.min(0.6, maxPR) : maxPR;
     ren.shadowMap.enabled = opt.voll || !soft; ren.shadowMap.type = T.PCFSoftShadowMap;
     var scene = new T.Scene(), cam = new T.PerspectiveCamera(42, 1, 0.3, 170);
+    if (!ruhig) root.AbanLicht?.(T, scene, "tempel-kampagne");
     scene.fog = new T.Fog(0x102020, 34, 95);
     var hemi = new T.HemisphereLight(0xffffff, 0x3a4c48, 0.95), sun = new T.DirectionalLight(0xffffff, 0.92); scene.add(hemi, sun, sun.target);
     sun.castShadow = true; sun.shadow.mapSize.set(klein ? 1024 : 2048, klein ? 1024 : 2048); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.05;

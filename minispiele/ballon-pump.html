@@ -93,6 +93,14 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+#half0{--ball:#ff3756;--rand:#9c0534}
+#half1{--ball:#32bdff;--rand:#1243a5}
+.balloon:not(.pop){width:.83em;height:1em;margin-inline:auto;position:relative;color:transparent;border-radius:48% 48% 50% 50%/43% 43% 58% 58%;
+background:radial-gradient(ellipse 10% 16% at 26% 23%,#fff 12%,#fff0 100%),radial-gradient(ellipse at 38% 30%,#fffa,transparent 38%),radial-gradient(ellipse at 49% 40%,var(--ball) 35%,var(--rand) 73%);
+box-shadow:inset -.05em -.06em .09em #ffe2ed7d,0 .04em .08em #3a06263d}
+.balloon:not(.pop)::after{content:"";position:absolute;top:98%;left:43%;border:solid transparent;border-width:0 .06em .09em;border-bottom-color:var(--rand)}
+</style>
 </head>
 <body>
 <div id="app">

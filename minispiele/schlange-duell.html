@@ -330,6 +330,14 @@
       ctx.fillStyle = (i===0)? c.head : c.body;
       rr(px(seg.x)+pad, py(seg.y)+pad, cell-2*pad, cell-2*pad, Math.floor(cell*0.32));
       ctx.fill();
+      // Glanzkante und abwechselnde Schuppen.
+      var x=px(seg.x), y=py(seg.y);
+      ctx.fillStyle="#ffffff75";
+      ctx.fillRect(x+.25*cell,y+.18*cell,.39*cell,.105*cell);
+      if(i%2){
+        ctx.fillStyle="#16275436";
+        ctx.beginPath();ctx.arc(x+cell*.54,y+cell*.57,.15*cell,0,7);ctx.fill();
+      }
     }
     // eyes on head
     var head = s.body[0];

@@ -1,7 +1,7 @@
 import { AdaptiveScale } from "./timing.mjs?v=ee99b5d9a1ea";
-import { SpaceView } from "./space-view.mjs?v=ca59bbb40efe";
+import { SpaceView } from "./space-view.mjs?v=6b06a436a2cb";
 import { fleet } from "./fleet.mjs?v=4adeebcf4442";
-import { FastFlightView } from "./fast-view.mjs?v=7dc8e5110fac";
+import { FastFlightView } from "./fast-view.mjs?v=71f0b51f292c";
 import { FlightView as WebGLFlightView } from "./view.mjs?v=506140f8b914";
 export class FlightView {
   constructor(container) {

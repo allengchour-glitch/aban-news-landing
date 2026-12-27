@@ -397,6 +397,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 </style>
 <script defer src="/js/arcade-presence.js?v=6"></script>
 <script defer src="/js/arcade-chat.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -856,7 +857,9 @@ function _halmTex(){
   c.fillStyle=g;c.fillRect(0,0,4,64);
   var t=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!==undefined)t.encoding=THREE.sRGBEncoding;
   _halmTexObj=t;return t;}
-var scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd0ea);scene.fog=new THREE.Fog(0x9fd0ea,130,340);
+var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"traumhaus");
+scene.background=new THREE.Color(0x9fd0ea);scene.fog=new THREE.Fog(0x9fd0ea,130,340);
 /* 📱 DIE SZENE SELBST NICHT AUTO-AKTUALISIEREN (Runde 106, User: „1 fps habe ich bei traumhaus").
    three.js ruft vor jedem Bild scene.updateMatrixWorld(). Steht die SZENE auf matrixAutoUpdate (Vorgabe), rechnet sie
    ihre eigene Matrix neu, setzt damit matrixWorldNeedsUpdate und reicht `force=true` an JEDEN Nachfahren weiter —
@@ -4468,7 +4471,7 @@ function _stadtBoden(w,d,x,z,y){
 function _stadtGlasMat(i){
   i=((i%4)+4)%4;
   if(!_stadtGlas[i]){var m=_standardMat({color:[0x345661,0x4e6970,0x41636b,0x58757b][i],
-    roughness:0.24,metalness:0.08,emissive:0xffd59a,emissiveIntensity:0});
+    roughness:[.14,.21,.11,.18][i],metalness:.23,envMapIntensity:1.28,emissive:0xffd59a,emissiveIntensity:0});
     _stadtFarbton(m);if(i!==2)dorfFenster.push(m);_stadtGlas[i]=m;}
   return _stadtGlas[i];
 }

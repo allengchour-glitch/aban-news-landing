@@ -791,6 +791,16 @@ const Stage = (() => {
       if(index===6) graveyard(ctx,t);
       if(index===7) nightSky(ctx,t);
     }
+    // Gebrochene Spiegelung der Kulisse auf dem Arenaboden.
+    if(!low){
+      ctx.save();
+      for(let y=0;y<H-floor;y+=4){
+        const d=y/(H-floor);
+        ctx.globalAlpha=.29*(1-d)*(index===3?1:.62);
+        ctx.drawImage(scene,0,floor-y*2-8,W,8,Math.sin(y*32+t*.8)*d*9,floor+y,W,4);
+      }
+      ctx.restore();
+    }
     for(const p of pieces) platform(ctx,index,p,t,low);
     weather(ctx,index,t,low,sky);
     ctx.restore();

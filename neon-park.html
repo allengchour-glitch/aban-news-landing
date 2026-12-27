@@ -73,6 +73,7 @@
 <link rel="stylesheet" href="/css/neon-park.css?v=60b6a961230e">
 <script src="/js/arcade.js?v=2412"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 
@@ -142,6 +143,8 @@ if(STATION){var _sb=document.getElementById("sBack");_sb.style.display="block";
   _sb.onclick=function(){stationPost("mini-back");};}
 var W=innerWidth,H=innerHeight;
 var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-park");
+
 scene.background=new THREE.Color(0x8fc4e8);
 scene.fog=new THREE.Fog(0x8fc4e8,70,190);
 var camera=new THREE.PerspectiveCamera(72,W/H,0.08,400);
@@ -165,7 +168,8 @@ function tex(u,r){var t=tl.load(u);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat
 var gras=new THREE.Mesh(new THREE.PlaneGeometry(300,300),
   new THREE.MeshLambertMaterial({map:tex("/textures/tex_grass.png",60)}));
 gras.rotation.x=-Math.PI/2;gras.receiveShadow=true;scene.add(gras);
-var wegMat=new THREE.MeshLambertMaterial({map:tex("/textures/th32/parkpflaster.png",1)});
+var parkStein=tex("/textures/th32/parkpflaster.png",1);
+var wegMat=new THREE.MeshStandardMaterial({map:parkStein,bumpMap:parkStein,bumpScale:.045,roughness:.69});
 function weg(x,z,b,t,rot){var m=new THREE.Mesh(new THREE.PlaneGeometry(b,t),wegMat.clone());
   m.material.map=tex("/textures/th32/parkpflaster.png",1);
   m.material.map.repeat.set(b/2.6,t/2.6);

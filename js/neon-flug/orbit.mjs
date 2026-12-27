@@ -150,8 +150,21 @@ function landscape(view, sky) {
   );
   g.fillStyle = sea;
   g.fillRect(0, line, w, h - line);
+  // Spiegelbild in versetzten Wasserstreifen einmal je Hintergrund backen.
+  if (sky.naturalWidth) {
+    g.save();
+    for (let y = 0; y < Math.min(line, h-line);) {
+      const d = y / line;
+      const band = 1 + Math.floor(d * 6);
+      const dx = (r() - .5) * w * (.008 + .10*d);
+      g.globalAlpha = .45 * (1-d)**2;
+      g.drawImage(g.canvas, 0, line-y-band, w, band, dx, line+y, w, band);
+      y += band;
+    }
+    g.restore();
+  }
   const sun = w * 0.5 - sw * 0.11;
-  for (let i = 0; i < 35000; i++) {
+  for (let i = 0; i < Math.min(35000, Math.ceil(w * h / 18)); i++) {
     const u = r() ** 1.6,
       x = r() * w,
       y = line + u * (h - line);

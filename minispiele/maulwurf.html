@@ -119,6 +119,14 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+.grid .hole{box-shadow:inset 0 12px 14px #281608c4,0 -3px #90704d,0 4px #bc8959,0 7px 8px #39441455}
+.grid .hole::after{background:radial-gradient(ellipse at 50% 100%,#85532d 26%,#b97840 50%,#83bb43 54%,#c9dc69 64%,transparent 66%) 0 100%/22px 55% repeat-x}
+.grid .mole{width:min(94%,1.32em);max-height:96%;object-fit:contain;filter:drop-shadow(1px 4px 3px #32170372)}
+</style>
+<link rel="preload" href="/assets/minispiele/figuren/hamster.png" as="image">
+<link rel="preload" href="/assets/minispiele/figuren/biber.png" as="image">
+<link rel="preload" href="/assets/minispiele/figuren/maus.png" as="image">
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -175,7 +183,10 @@
   var startScreen=document.getElementById('startScreen');
   var endScreen=document.getElementById('endScreen');
 
-  var EMO=['🐹','🦫','🐭'];
+  var EMO=['🐹','🦫','🐭'], tiere=['hamster','biber','maus'];
+  function zeigeTier(el,n){
+    el.alt=EMO[n];el.src="/assets/minispiele/figuren/"+tiere[n]+".png";
+  }
 
   function buildGrid(player){
     var grid=document.getElementById('grid'+player);
@@ -184,9 +195,9 @@
     for(var i=0;i<HOLES;i++){
       var hole=document.createElement('div');
       hole.className='hole';
-      var mole=document.createElement('span');
+      var mole=document.createElement('img');
       mole.className='mole';
-      mole.textContent='🐹';
+      zeigeTier(mole,0);
       hole.appendChild(mole);
       grid.appendChild(hole);
       var state={up:false,downTimer:null,el:hole,moleEl:mole};
@@ -237,7 +248,7 @@
       var idx=down[Math.floor(Math.random()*down.length)];
       var st=arr[idx];
       st.up=true;
-      st.moleEl.textContent=EMO[Math.floor(Math.random()*EMO.length)];
+      zeigeTier(st.moleEl,Math.floor(Math.random()*EMO.length));
       st.el.classList.remove('bonk');
       st.el.classList.add('up');
       var stay=650+Math.random()*700;

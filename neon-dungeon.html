@@ -70,6 +70,7 @@
 <link rel="stylesheet" href="/css/dungeon-trials.css?v=71aca788e383">
 <script src="/js/arcade.js?v=2412"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 <div id="hud">
@@ -160,7 +161,9 @@ renderer.setPixelRatio(DPR);renderer.setSize(W,H);
 renderer.outputEncoding=THREE.sRGBEncoding;document.body.insertBefore(renderer.domElement,document.getElementById("hud"));
 renderer.domElement.addEventListener("webglcontextlost",function(e){e.preventDefault();},false);
 renderer.domElement.addEventListener("webglcontextrestored",function(){location.reload();},false);
-var scene=new THREE.Scene();scene.background=new THREE.Color(TH.bg);scene.fog=new THREE.Fog(TH.fog,TH.fN,TH.fF); /* 🏰 Theme */
+var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-dungeon");
+scene.background=new THREE.Color(TH.bg);scene.fog=new THREE.Fog(TH.fog,TH.fN,TH.fF); /* 🏰 Theme */
 var camera=new THREE.PerspectiveCamera(58,W/H,0.1,90);
 addEventListener("resize",function(){W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);});
 scene.add(new THREE.HemisphereLight(0x5a4a8e,0x140c20,0.42));
@@ -185,7 +188,11 @@ function M(c,e,i){return new THREE.MeshLambertMaterial({color:c,emissive:e||0x00
 /* 🪨 Echte Stein-Textur (CC0, /textures) statt flacher Farben — Farben ~1.8x aufgehellt, weil Lambert map*color multipliziert */
 var _tl=new THREE.TextureLoader();
 function gtex(u,rx,ry){var t=_tl.load(u);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||rx||1);return t;}
-function MT(c,tex,e,i){var m=new THREE.MeshLambertMaterial({color:c,emissive:e||0x000000,emissiveIntensity:i||0});m.map=tex;return m;}
+function MT(c,tex,e,i){var stone=tex===stoneT||tex===stoneT2, cobble=tex===cobT;
+  var m=stone||cobble?new THREE.MeshStandardMaterial({roughness:cobble ? .56:.87,
+    normalMap:gtex(cobble?"/textures/tex_cobble_n.png":"/textures/tex_stone_n.png",tex.repeat.x,tex.repeat.y),
+    normalScale:new THREE.Vector2(.54,.54)}):new THREE.MeshLambertMaterial();
+  m.color.set(c);m.emissive.set(e||0);m.emissiveIntensity=i||0;m.map=tex;return m;}
 var stoneT=gtex("/textures/tex_stone.png",2,2),stoneT2=gtex("/textures/tex_stone.png",3,3),cobT=gtex("/textures/tex_cobble.png",14,14);
 var STONE=MT(TH.stone,stoneT),STONE_M=MT(TH.stone,gtex("/textures/tex_stone.png",4,4)),COBBLE_FLOOR=MT(TH.floor,cobT),STONE2=MT(TH.stone2,stoneT2),EDGE=M(TH.edge,TH.edgeE,0.55),MOSS=M(0x35503e,0x122416,0.22); /* #6 + 🏰 Theme-Farben */
 

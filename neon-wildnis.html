@@ -197,6 +197,7 @@ canvas{display:block;touch-action:none}
 <link rel="stylesheet" href="/css/wildnis.css?v=510431116396">
 <script src="/js/arcade.js?v=2412"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 <div id="hud" class="hide">
@@ -355,6 +356,8 @@ nwApplyGraphics(nwGraphics,false);
 document.getElementById("nwGraphics").onchange=function(){nwApplyGraphics(this.value,true);};
 var GFX_HI=!SOFT_GPU&&!IS_MOB; /* Desktop mit echter GPU: Bloom + Terrain-Normalmap erlaubt */
 var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-wildnis");
+
 /* 🎨 Tageskurve satter: Tagblau minimal wärmer, Nachtblau tiefer/satter, plus Abendrot-Ton */
 var SKY_DAY=new THREE.Color(0x4a74b8),SKY_NIGHT=new THREE.Color(0x081234),SKY_DUSK=new THREE.Color(0xd97b52);
 scene.background=SKY_DAY.clone();
@@ -645,6 +648,8 @@ function mkWaterTex(){
 function waterize(mat,rep,spd){
   if(!_waterTexBase)_waterTexBase=mkWaterTex();
   var t=_waterTexBase.clone();t.needsUpdate=true;t.repeat.set(rep,rep);
+  // Die Treibwellen lenken auch das Umgebungslicht ab.
+  if(nwGraphics!=="light" && !SOFT_GPU){mat.bumpMap=t;mat.bumpScale=.044;}
   mat.map=t;mat.roughness=0.10;mat.metalness=0.45;mat.envMapIntensity=0.6;mat.needsUpdate=true;
   _waterMats.push({t:t,vx:spd,vy:spd*0.37});
 }

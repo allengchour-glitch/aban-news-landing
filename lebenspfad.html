@@ -182,6 +182,7 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 <script src="/js/arcade.js?v=2612"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script defer src="/js/arcade-chat.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 <div id="lpvig"></div>
@@ -429,7 +430,9 @@ if(THREE.RGBELoader&&renderer.capabilities.isWebGL2&&!lpSoftware&&lpMode!=="ligh
   scene.traverse(function(n){if(n.isMesh){var ms=Array.isArray(n.material)?n.material:[n.material];ms.forEach(function(mm){if(mm&&mm.isMeshStandardMaterial&&mm.envMapIntensity===1)mm.envMapIntensity=0.3;});}});
 },undefined,function(){});}catch(e){}}
 document.getElementById("wrap").appendChild(renderer.domElement);
-var scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd8ef);scene.fog=new THREE.Fog(0x9fd8ef,130,430);
+var scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0x9fd8ef);scene.fog=new THREE.Fog(0x9fd8ef,130,430);
 var camera=new THREE.PerspectiveCamera(50,W/H,0.1,800);
 addEventListener("resize",function(){W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);});
 function mat(c,e,i){return new THREE.MeshStandardMaterial({color:c,emissive:e!==undefined?e:0x000000,emissiveIntensity:i!==undefined?i:0.25,envMapIntensity:0.3,flatShading:true});}
@@ -793,10 +796,23 @@ function updDekoCoins(t){for(var i=0;i<dekoCoins.length;i++){var c=dekoCoins[i],
   var zl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,0.65),new THREE.MeshBasicMaterial({map:crispTex(cv2),transparent:true,side:THREE.DoubleSide}));
   zl.position.set(fz.x,5.6,fz.z+1.2);scene.add(zl);})(); // über den Köpfen, vor dem Bogen
 // Teiche mit Wellen (ThinMatrix-Rezept) — abseits des Pfads
+if(OPT.motion)window.AbanLicht?.(THREE,scene,"lebenspfad");
+// Ein gemeinsames Höhenfeld für die feinen Windwellen aller Teiche.
+var teichWellen=(function(){
+  var c=document.createElement("canvas");c.width=c.height=128;
+  var ctx=c.getContext("2d"), bild=ctx.createImageData(128,128);
+  for(var y=0;y<128;y++)for(var x=0;x<128;x++){
+    var a=x*Math.PI/64,b=y*Math.PI/64;
+    var w=126+56*Math.sin(12*b+2*Math.cos(2*a+b))+29*Math.sin(25*b+3*Math.sin(4*a-b))+18*Math.sin(9*a+15*b);
+    var j=(y*128+x)*4;bild.data[j]=bild.data[j+1]=bild.data[j+2]=w;bild.data[j+3]=255;
+  }
+  ctx.putImageData(bild,0,0);
+  var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
+})();
 var ponds=[];
 lpBasins.forEach(function(pp){
   var g=new THREE.CircleGeometry(1,32);g.rotateX(-Math.PI/2);g.scale(pp.rx,1,pp.rz);
-  var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:new THREE.Color(0x438f98).convertSRGBToLinear(),roughness:.28,metalness:.08,flatShading:false}));
+  var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:new THREE.Color(0x438f98).convertSRGBToLinear(),roughness:.21,metalness:.13,bumpMap:teichWellen,bumpScale:.048,flatShading:false}));
   m.position.set(pp.x,pp.y,pp.z);scene.add(m);
   var base=[];var pos2=g.attributes.position;
   for(var i2=0;i2<pos2.count;i2++)base.push([pos2.getX(i2),pos2.getZ(i2)]);
@@ -809,6 +825,7 @@ ponds.forEach(function(pd){var gN=16,gg=new THREE.BufferGeometry(),gp2=new Float
   scene.add(pd.sparkle);});
 var _pFrame=0;
 function updPonds(t){if(!OPT.motion)return;_pFrame++;if(_pFrame%2)return;
+  teichWellen.offset.set((t*.011)%1,(t*.023)%1);
   for(var pi2=0;pi2<ponds.length;pi2++){var pd=ponds[pi2],p3=pd.m.geometry.attributes.position;
     for(var i3=0;i3<p3.count;i3++){var b3=pd.base[i3];
       p3.setY(i3,Math.sin(t*1.5+(b3[0]+b3[1])*0.5)*0.024+Math.sin(t*2.3+b3[0]*0.8)*0.015);}

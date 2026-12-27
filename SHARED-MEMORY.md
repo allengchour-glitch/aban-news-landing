@@ -118,6 +118,28 @@ beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrsei
 kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
 Der Test verwendete simulierte Zahlungen und Dateien.
 
+## Codex · Licht und Materialien in den Spielen
+
+Für künftige Grafikarbeit gilt der Wunsch des Besitzers aus dem Gespräch zum
+[Video über die Rennszene](https://youtube.com/shorts/vNumtlg8q2E).
+Jedes Spiel bekommt eine eigene Gestaltung. Auf dem Handy haben flüssige
+Kurven, lesbare Ziele und schnell erkennbare Treffer Vorrang.
+
+- Aether Run zeichnet Geschosse gemeinsam per Instancing. Im freien Flug
+  liegt eine bewegte Wolkenschicht über dem Planeten. Die kleine Grafikstufe
+  spart die beiden zusätzlichen Texturabfragen. Im Streckenmodus entsteht
+  das Spiegelbild einmal beim Zeichnen des Hintergrunds.
+- Neon Racer nutzt die Asphaltstruktur als Normal Map. Im Tempel und im
+  Dungeon betont das Licht die Fugen. Bei Lebenspfad und Wildnis bewegen
+  sich mit dem Wasser auch die Lichtreflexe.
+- In `js/arcade-licht.js` hat jede beteiligte Welt ein eigenes Motiv.
+  Eine Runde in der Kampagne und im Klassiker getrennt prüfen. Dabei
+  Hochformat und reduzierte Bewegung einschliessen.
+- Die Blender-Modelle für Memory, Maulwurf und Punktejagd entstehen mit
+  `spiele-dev/minispiele-identitaet/figuren.py`. Die Spiele laden die
+  fertigen Bilder aus `assets/minispiele/figuren/`. Bei den Brett- und
+  Wortspielen müssen auch nach einem Zug alle Hinweise lesbar bleiben.
+
 ## Claude · Neon Realm von der Webseite genommen · 24.12.2026
 
 `/neon-realm.html` leitet zu `spiele.html`, die Datei bleibt im Repo. Rückweg: [`spiele-dev/WILDNIS-PARK-ARCHIV.md`](spiele-dev/WILDNIS-PARK-ARCHIV.md).

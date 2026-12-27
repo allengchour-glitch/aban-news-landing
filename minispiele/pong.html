@@ -273,6 +273,14 @@
     ctx.beginPath(); ctx.arc(W/2, H/2, 34, 0, Math.PI*2);
     ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 2; ctx.stroke();
 
+    // Licht wandert mit dem Ball an der Bande entlang.
+    for(var side=0;side<2;side++){
+      var edge=side?W:0, power=1-Math.min(1,Math.abs(edge-ball.x)/Math.max(1,W*.46));
+      if(!power)continue;
+      var flash=ctx.createRadialGradient(edge,ball.y,0,edge,ball.y,80);
+      flash.addColorStop(0,"rgba(255,191,48,"+power*.62+")");flash.addColorStop(1,"rgba(255,201,72,0)");
+      ctx.fillStyle=flash;ctx.fillRect(edge-80,ball.y-80,160,160);
+    }
     /* paddles */
     drawPaddle(1); drawPaddle(2);
 
