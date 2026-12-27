@@ -669,17 +669,27 @@
   "karussell-20270103T2015": {
    "basis_utc": "2027-01-03T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "badteppich-set-3-teilig"
+   ],
    "letzter_versuch": "2026-12-27T23:07:55Z",
-   "mc_ids": [],
+   "mc_ids": [
+    488981130
+   ],
    "reserviert_um": "2026-12-27T23:07:55Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-03T20:15:00Z",
    "versuche": 1
   },
   "karussell-20270104T2015": {
    "basis_utc": "2027-01-04T20:15:00Z",
    "format": "karussell",
+   "grund": "Vorrat leer (23:09 UTC)",
+   "letzter_versuch": "2026-12-27T23:08:56Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-27T23:08:56Z",
    "status": "offen",
    "termin_utc": "2027-01-04T20:15:00Z",
    "versuche": 0
@@ -6216,6 +6226,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-27T23:07:55Z",
+ "stand": "2026-12-27T23:09:06Z",
  "version": 1
 }
