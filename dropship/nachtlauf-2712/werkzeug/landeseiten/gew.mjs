@@ -1,0 +1,2 @@
+import {g} from '../tk/g.mjs';
+for(const h of process.argv.slice(2)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title variants(first:60){nodes{title price inventoryItem{measurement{weight{value unit}}}}}}}',{h});console.log('##',p.title);for(const v of p.variants.nodes)console.log('  ',v.title,v.price,v.inventoryItem.measurement?.weight?.value,v.inventoryItem.measurement?.weight?.unit)}process.exit(0)
