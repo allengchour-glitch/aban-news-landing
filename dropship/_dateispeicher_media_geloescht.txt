@@ -12769,3 +12769,70 @@
 16641491796359	2	414132	Rucksack Casual 36-55L PU-Leder
 16639491637639	6	1476314	Herrenrucksack aus Oxford-Stoff, 30 × 16 × 46 cm
 16641501528455	5	915764	Kletterrucksack aus Oxford-Gewebe 30×17×52 cm
+15523953115521	10	817557	Rutschfester Futternapf für Haustiere
+16606063001991	1	158947	Wetterfestes Wanderjacke mit Atmungsaktivität
+16604889678215	3	578187	Herren Outdoorjacke mit Samtfutter
+16616439185799	2	739578	Business Casual Kalender-Uhr aus Edelstahl
+16615074136455	2	504828	Retro-Stil-Kleiner PU-Tasche
+16615373701511	7	1404450	Schulrucksack mit grossem Fassungsvermögen
+16741614453127	6	1321558	Puppy Nachtlicht
+16743247610247	5	4357025	Nachtlicht Locomotive
+16745117286791	7	2745739	Abtropf-Schneidebrett mit Silikon-Einsatz
+16741852545415	10	1000381	U-Form Schwangerschaftskissen
+16750382645639	5	827264	120 farbige Buntstifte aus Rosewood
+16748301615495	5	586635	Gaming-Maus, kabelgebunden, 12000 DPI
+16747865047431	10	983367	4-in-1-USB-Stick für iPhone und Android
+16750780449159	10	2242346	Multifunktionale Messenger-Geldbörse mit Verschluss
+16750780711303	7	790789	Crossbody Schultertasche mit Schleife
+16765578150279	7	881190	Badewannen-Kopfkissen SPA Eule
+16767257969031	7	2888414	EMS-Augenmassagegerät mit LED-Licht und Wärmefunktion
+16766895358343	8	1139905	Käsereibe aus Edelstahl
+16767497109895	5	869274	Elektrischer Bleistiftspitzer mit Lithiumbatterie
+16767501500807	5	1392595	Sensorenset für Arduino mit 37 Modulen
+16769291813255	7	744100	Mazda 3 Türgriffschutz aus ABS
+16768258769287	10	3317098	Kleines Foto-Equipment
+16769361117575	4	1809154	Weihnachtsbaum-Bausatz mit Musik und Licht
+16769362854279	7	1765139	Bauchtasche mit mehreren Taschen · 34 cm
+16770228453767	4	1333022	Weihnachtlicher Holzornament
+16769626145159	6	353114	Türgriff-Sticker für Mazda CX-30 · 4 Stück
+16769624179079	6	701537	Leder-Tür-Schutzfolie für Auto
+16769666941319	7	215414	Keramik-Dekoration Blumentopf
+16775638090119	3	261917	Elektrisches Mitesser-Saugergerät
+16775640777095	6	899396	Bitsatz mit Sechskantaufnahme, 11–12-teilig
+16775719813511	5	1390386	LED-Nachtlicht mit Fernbedienung
+16775743308167	9	2167789	Reisekissen mit Memory-Baumwolle
+16776234336647	5	4866179	Bambus-Obstkorb · 29 × 15 × 25 cm
+16782170227079	5	114458	Smartwatch DZ09 1,56 Zoll LCD
+16798287856007	2	2218621	Kissenhülle aus Satin und Samt · 50 x 50 cm
+16793717539207	5	3160355	Herren Lederarmband mit Titanstahl
+16800052871559	4	495150	USB-C-Dockingstation für MacBook Pro · 8-in-1
+16793378357639	6	1229002	Titanium-Stahlarmband geometrisch weiss
+16800236732807	4	511889	Werkzeug – Schraubenschlüssel mit poliertem Chrom
+16801415528839	5	952767	Gesichtsroller mit Germanium und Jade
+16801433125255	4	288023	Silikon-Fugenglätter-Set mit Schaber und 3 Aufsätzen
+16800693977479	10	3668684	3D Delfin Nachtlicht mit LED und kabellosem Laden
+16802641871239	4	182675	Gerät zur Messung von Hautverunreinigungen
+16803831480711	5	581063	Ultraschall-Gesichtsreiniger für Poren
+16804141236615	3	137523	Kosmetikstift zur Fleckenentfernung
+16804508828039	4	506741	Aufhellende Cremes für das Gesicht
+16805303157127	6	1082758	IPL Massagegerät für die Augen
+16807206322567	9	1428329	Plüschkaterpillarschlafkissen
+16808682783111	1	548527	Dreieckschraubendreher U-Typ mit Magnetspitze
+16807371768199	5	771518	Bunte Holzblöcke für Babys – 250 Stück
+16809390276999	8	1955801	Ferngesteuertes Baufahrzeug mit 2,4-GHz-Funksteuerung
+16809508372871	10	67546	Wandlampe aus Glas im Vintage-Design
+16810053796231	4	1718783	Adventskalender mit 24 Türchen
+16809631318407	10	1411312	Adventskalender-Schränkchen aus Holz
+16815011070343	3	747346	Boxhandschuh Sanda Training
+16815267512711	5	2566763	Weltkarte Holzpuzzle 80 Teile
+16812698927495	5	1423501	Kaninchen-Brosche aus Metall
+16812075123079	10	1408061	Fädelspiel aus Holz mit Bausteinen
+16816980459911	6	1005633	Handbemalter Comic-Stift – 9 Nadelgrössen
+16815807463815	6	1235590	Malachit-Stud-Ohrstecker – silberner geometrischer Stil
+16820400030087	5	677564	Klapphocker für Camping und Ausflüge
+16825726337415	5	1121528	Wandmontierbarer Abfalleimer mit Schwingdeckel
+16825853968775	5	893900	Magnetische Gesichtsmaske mit Spatel und Applikator
+16825938477447	5	270601	Gesichtsmaske im eiförmigen Tiegel
+16826253181319	4	250673	Gesichtsmassagegerät mit LED-Licht und Display
+16828924330375	4	303416	Wandhalterung für Überwachungskamera
+16828778774919	8	2003215	Maniküreset aus Edelstahl mit Etui · 12-teilig
