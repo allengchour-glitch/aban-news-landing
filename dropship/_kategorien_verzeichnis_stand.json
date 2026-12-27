@@ -1,9 +1,34 @@
 {
- "stand": "2026-12-23T20:01Z",
+ "stand": "2026-12-27T21:42Z",
  "links_alt": 1539,
- "links_neu": 1539,
- "rueckgang": 0,
- "neu": [],
- "weg": [],
+ "links_neu": 1534,
+ "rueckgang": 5,
+ "neu": [
+  "duschvorhaenge",
+  "motorrad-taschen-wasserdicht",
+  "regale-wandregale-wand",
+  "reinigung-buersten",
+  "schneidebretter-bretter",
+  "sg-wohnen",
+  "valentinstag",
+  "verpackung-versand",
+  "wandteppiche-wandbehaenge"
+ ],
+ "weg": [
+  "bestseller-shop",
+  "bettwaesche",
+  "favoriten",
+  "home-gadgets",
+  "hype-2026",
+  "luxestyle-premium",
+  "luxus-highend",
+  "schneidebretter",
+  "strand-bademode",
+  "unter-30",
+  "us-summer-2026",
+  "wallets-sub",
+  "wandregale",
+  "wandteppiche"
+ ],
  "geschrieben": true
 }

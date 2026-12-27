@@ -3491,8 +3491,8 @@
    ],
    "letzter_versuch": "2026-12-22T04:52:45Z",
    "mc_ids": [
-    479805463,
-    479805468
+    488862683,
+    488862698
    ],
    "reserviert_um": "2026-12-22T04:52:45Z",
    "status": "geplant",
@@ -3528,8 +3528,8 @@
    ],
    "letzter_versuch": "2026-12-24T00:11:23Z",
    "mc_ids": [
-    483416252,
-    483416256
+    488867690,
+    488867705
    ],
    "reserviert_um": "2026-12-24T00:11:23Z",
    "status": "geplant",
@@ -4861,19 +4861,21 @@
   "tiktok-20261229T1205": {
    "basis_utc": "2026-12-29T12:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Gleicher Film doppelt belegt: Ware schon in tiktok-20270102T1205; Reel gesperrt: anderes-produkt-skip: Film «Diamond-Painting-Untersetzer mit Halter, runde Untersetzer mit Meeres-/Strandmotiven wie Sc",
-   "handle": "diy-diamantkunst-kuchenmatte-mit-halterung-932930",
+   "grund": "",
+   "handle": "automatischer-schaumseifen-spender-mit-sensor-292096",
    "handles": [
-    "diy-diamantkunst-kuchenmatte-mit-halterung",
-    "diy-diamantkunst-kuchenmatte-mit-halterung-932930",
-    "pid:15452706505089"
+    "automatischer-schaumseifen-spender-mit-sensor",
+    "automatischer-schaumseifen-spender-mit-sensor-292096",
+    "pid:15450831389057"
    ],
-   "letzter_versuch": "2026-12-22T00:08:34Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:08:34Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-27T21:40:22Z",
+   "mc_ids": [
+    488866379
+   ],
+   "reserviert_um": "2026-12-27T21:40:22Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T12:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261229T1905": {
    "basis_utc": "2026-12-29T19:05:00Z",
@@ -5141,7 +5143,7 @@
    ],
    "letzter_versuch": "2026-12-22T00:15:35Z",
    "mc_ids": [
-    479566383
+    488862288
    ],
    "reserviert_um": "2026-12-22T00:15:35Z",
    "status": "geplant",
@@ -5879,21 +5881,22 @@
   "youtube-20261228T0620": {
    "basis_utc": "2026-12-28T09:05:00Z",
    "format": "youtube",
-   "grund": "zurückgezogen: Gleicher Film doppelt belegt: Ware schon in tiktok-20270102T1205; Reel gesperrt: anderes-produkt-skip: Film «Diamond-Painting-Untersetzer-Set mit Halter; runde Untersetzer mit Meeres-/Strandmotiven wi",
-   "handle": "diy-diamantmalerei-coaster-mit-halterung-357505",
+   "grund": "",
+   "handle": "wimpern-set-fur-einzelwimpern-442880",
    "handles": [
-    "diy-diamantmalerei-coaster-mit-halterung",
-    "diy-diamantmalerei-coaster-mit-halterung-357505",
-    "pid:15452706603393",
-    "pid:2007342704126357505"
+    "pid:16820558561671",
+    "wimpern-set-fur-einzelwimpern",
+    "wimpern-set-fur-einzelwimpern-442880"
    ],
-   "letzter_versuch": "2026-12-21T22:21:29Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-21T22:21:29Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-27T21:41:02Z",
+   "mc_ids": [
+    488867386
+   ],
+   "reserviert_um": "2026-12-27T21:41:02Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T09:05:00Z",
    "umgesetzt_von": "2026-12-28T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261228T1505": {
    "basis_utc": "2026-12-28T15:05:00Z",
@@ -5905,12 +5908,12 @@
     "diy-kaffeemuster-diamant-kunst-untersetzer-813569",
     "pid:15452706472321"
    ],
-   "letzter_versuch": "2026-12-21T15:10:34Z",
+   "letzter_versuch": "2026-12-27T21:41:47Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-21T15:10:34Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-27T21:41:47Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-28T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261229T0905": {
    "basis_utc": "2026-12-29T09:05:00Z",
@@ -6147,7 +6150,7 @@
    ],
    "letzter_versuch": "2026-12-22T01:43:18Z",
    "mc_ids": [
-    479647066
+    488864433
    ],
    "reserviert_um": "2026-12-22T01:43:18Z",
    "status": "geplant",
@@ -6166,7 +6169,7 @@
    ],
    "letzter_versuch": "2026-12-22T01:43:34Z",
    "mc_ids": [
-    479647295
+    488867553
    ],
    "reserviert_um": "2026-12-22T01:43:34Z",
    "status": "geplant",
@@ -6174,6 +6177,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-27T21:37:06Z",
+ "stand": "2026-12-27T21:41:53Z",
  "version": 1
 }
