@@ -6009,3 +6009,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | MERCHANT-CH, Klaviyo und DNS | Hypd 5797470070, Search Console, Klaviyo-Kontozugriff und vier öffentliche DNS-Einträge geprüft. | Drei Stichproben CH Free Listings zugelassen. 4 organische Klicks bei 1 700 Impressionen ohne Länderfilter. GSC ohne ausgewählte Property. Klaviyo UNAUTHORIZED vor Placed Order. DNS 4/4. CJ und Anzeigen gemäss Rollen offen. |
 
 [LUXESTYLE_R533_20261227_MORGEN]
+
+### 14.16 Uhr Zürich · R534 · Nachmittagslauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Übergaben seit morgens | Claudes Umsetzung im [Wickel-Ratgeber](https://luxestyle.ch/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung) und Produktwahl DE/FR geprüft. Vorliegende Belege für Becherwärmer, Busy Board und Warenkorb abgeglichen. | Wickel-Set CHF 22.90 bestätigt. Die drei weiteren Korrekturen sind beauftragt, Live-Nachweis offen. Claude prüft Kaufziel und #1059. Kein neuer Beleg. |
+| Warenkorb | Ausgelieferten Rechenteil in DE und FR lokal in je sieben Fällen geprüft. | Bei CHF 49.99 mit Wickel meldet die Formel CHF 8.84 und einen vollen Balken. Es fehlt CHF 0.01. Bei CHF 44.80 fehlen CHF 5.20. Kein Testkauf. |
+| SEO-KAUFWEG | [FR-Ratgeber](https://luxestyle.ch/fr/blogs/ratgeber/valentinstag-geschenke-ideen) und Taschen geprüft. [Entwurf](https://drive.google.com/file/d/1BV0sEpjDUZKmH16FXuifTHxJLCsjGmNR/view) mit allen 22 Pfaden und [Übergabe](https://docs.google.com/document/d/1mdYcoreTGmhtqEPiI3rcILNs9LgbBzhNlqMrt5RQR7w/edit) gespeichert und zurückgelesen. | FR-Inhalte deutsch. Schwarz/A und Rosa/A je CHF 16.90, Bilder und Formulare korrekt. Freigabe der FR-Ergänzung offen. Noindex unverändert. |
+| MERCHANT-CH | Muse 13.36 mit Hypd und den betroffenen Shopify-IDs abgeglichen. | Drei alte CH-Einträge abgelehnt. Andere Varianten im Formular. Ladestation Weiss separat wegen Bild beanstandet. Keine Änderungen an Feed oder Preisen. |
+| WoopSocial und Vorlauf | Fünf Verbindungen, alle vier Kanalbeiträge, Wecker im Original, 21 Haltefälle und internen Plan geprüft. | Nur Threads 28.12. 11 Uhr terminiert. Drei Entwürfe. YouTube fehlt. Metricool UNAUTHORIZED. 5 fällige Alt-IDs unbekannt. TikTok 20.05 Uhr wegen Ton und rueckhol gesperrt. |
+| Cascade | Master, Referenz, Drive, R498-Ton und R508-Beleg geprüft. Sechs Textentwürfe mit eigenen Zielen und Schnitt im HTML. | A/B/C mit Bildrechten und Abnahme fehlen. Kein Filmexport, kein Post. Tagesberichte aus R533 übernommen. |
+
+[LUXESTYLE_R534_20261227_NACHMITTAG]
