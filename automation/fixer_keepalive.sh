@@ -251,6 +251,14 @@ while true; do
   # darum ZUERST, jede Runde; die Gates der neun Blöcke fragen zusätzlich absturz_nachholen (Traceback/Error in den letzten Zeilen, ≥ 1 h, ≤ 3×/Tag).
   if [ -f "$REPO/automation/shop_token_refresh.sh" ]; then bash "$REPO/automation/shop_token_refresh.sh" > /dev/null 2>&1
   elif [ -f /tmp/shop_token_refresh.sh ]; then bash /tmp/shop_token_refresh.sh > /dev/null 2>&1; fi
+  # 🗓️ TERMINE (27.12.2026): Der Weihnachts-Rueckbau war am 25.12. faellig und geschah am 27.12. abends — die Termine hingen an der Sitzung, und die
+  # stand. Faellige Befehle aus automation/termine.json fuehrt jetzt der Aufseher aus (hoechstens einmal erfolgreich, 3 Versuche, eigene Sperre;
+  # Regeln im Kopf von termine_lauf.py). VORN, weil spaete Bloecke vor dem naechsten Neustart oft nicht erreicht werden; alle 15 min, im Hintergrund.
+  TML=/tmp/termine_lauf.log
+  if [ -f "$REPO/automation/termine_lauf.py" ] && [ $(( $(date +%s) - $(stat -c %Y "$TML" 2>/dev/null || echo 0) )) -gt 900 ]; then
+    touch "$TML"
+    ( cd "$REPO" && setsid bash -c "exec 8>&- 9>&-; exec timeout 2700 python3 automation/termine_lauf.py --lauf" >> "$TML" 2>&1 & )
+  fi
   # 06.10.2026: FORTURA-BESTAND ZUERST. Gemessen: Claim 16:37, PAUSE 16:42 (Shopify antwortete nicht), danach 3,5 h kein
   # zweiter Versuch — der Aufseher loggte je Container-Stunde nur ~5 min (18:09–18:13, 19:08–19:12) und erreichte den Block
   # bei Zeile ~2260 nie vor dem nächsten Neustart. Bestand ist Kundenschutz; der Block selbst ist billig (Start im Hintergrund).
@@ -649,6 +657,12 @@ while true; do
     fi
   fi
 
+  # Bestell-/Fulfill-Runner (Shell) mitlaufen lassen
+  # 01.09.: REPO-Fassung starten, nicht /tmp — ein /tmp-Wipe hat den Bestell-Runner sonst
+  # dauerhaft still gelegt («No such file or directory» im Log), und niemand merkte es.
+  pgrep -f "cj_fulfill_runner.sh" >/dev/null || { setsid bash "$REPO/automation/cj_fulfill_runner.sh" >> /tmp/cj_fulfill_runner.log 2>&1 9>&- & echo "$(date -u +%H:%M) restart cj_fulfill_runner (Repo-Fassung)"; }
+  # 27.12.2026: VOR die Reiniger-Schleife gezogen. Gemessen nach dem Neustart 20:02 UTC: 13 Reiniger im 10-s-Abstand, der Bestell-Runner
+  # erst um 20:04 — Bestellungen warten nie auf Hygiene.
   for p in default_variant_fix textbild_fix bild_klein_fix cj_verfuegbarkeit cj_varianten_wache coll_live_check sku_dup_scan promo_aus_beschreibung gfeed_restore farbe_metafeld cj_versand_ch_guard seo_versandschwelle_fix versandschwelle_blog_kollektion google_sperrtags_durchsetzen helvetismen_tags unpublizierte_finden lagerstand_hygiene; do
     [ -f /tmp/$p.py ] || continue
     pgrep -f "$p.py" >/dev/null && continue
@@ -686,10 +700,6 @@ while true; do
     DRY=$GDRY SCHRANKE_NAME=reiniger_slot SCHRANKE_PLAETZE=1 setsid bash "$REPO/automation/shopify_schranke.sh" python3 /tmp/$p.py >> /tmp/$p.log 2>&1 9>&- & echo "$(date -u +%H:%M) restart $p"
     sleep 10
   done
-  # Bestell-/Fulfill-Runner (Shell) mitlaufen lassen
-  # 01.09.: REPO-Fassung starten, nicht /tmp — ein /tmp-Wipe hat den Bestell-Runner sonst
-  # dauerhaft still gelegt («No such file or directory» im Log), und niemand merkte es.
-  pgrep -f "cj_fulfill_runner.sh" >/dev/null || { setsid bash "$REPO/automation/cj_fulfill_runner.sh" >> /tmp/cj_fulfill_runner.log 2>&1 9>&- & echo "$(date -u +%H:%M) restart cj_fulfill_runner (Repo-Fassung)"; }
   # Website-Hygiene (Lieferanten-Leaks aus Kundentexten) mitlaufen lassen
   [ -f /tmp/website_hygiene_runner.sh ] && { pgrep -f "/tmp/website_hygiene_runner.sh" >/dev/null || { setsid bash /tmp/website_hygiene_runner.sh >> /tmp/website_hygiene_runner.log 2>&1 9>&- & echo "$(date -u +%H:%M) restart website_hygiene"; }; }
   # Social-Autopilot + Reel-Motor: liegen jetzt IM REPO (nicht mehr nur /tmp), überleben also
@@ -925,6 +935,11 @@ while true; do
     SPUR=""
     case " produkttexte_du_form variant_value_clean kategorie_wache preis_verlustschutz " in
       *" $L "*) SPUR="SCHRANKE_NAME=massen_slot SCHRANKE_PLAETZE=1" ;;
+    esac
+    # 27.12.2026: KI-gebundene Laeufe (Bild-Jury ueber Gemini, OCR) in eine EIGENE Spur. Gemessen 20:26–20:39 UTC: social_queue_saeubern hielt
+    # Tages-Platz 1 seit ueber 30 min, wartete auf Gemini (bis 400 s je Aufruf) und nutzte Shopify kaum; dahinter standen 31–34 Waechter.
+    case " social_queue_saeubern jury_nachbessern " in
+      *" $L "*) SPUR="SCHRANKE_NAME=ki_slot SCHRANKE_PLAETZE=1" ;;
     esac
     # 24.09.2026: Sechs Tageswächter sind nach EINEM sauberen Durchgang fertig, schreiben aber keine FERTIG-Zeile — das Tor
     # oben hielt sie deshalb für unfertig und startete sie bei JEDEM Tick neu (Log-Enden identisch dreifach, OCR stündlich).

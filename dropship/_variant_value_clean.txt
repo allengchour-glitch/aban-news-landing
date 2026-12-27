@@ -5305,3 +5305,4 @@ gid://shopify/Product/15495153451393	Farbe	13
 gid://shopify/Product/15509386035585	Modell	2
 gid://shopify/Product/16798977524103	Farbe	1
 gid://shopify/Product/16802641904007	Modell	1
+gid://shopify/Product/16844340920711	Farbe	1

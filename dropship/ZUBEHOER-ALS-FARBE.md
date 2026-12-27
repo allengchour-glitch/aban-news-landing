@@ -8,6 +8,15 @@
 > ⚠️ Nichts wird automatisch geaendert: ob ein Wert Zubehoer ODER eine legitime
 > Ausfuehrung ist, entscheidet der Blick auf Bild und Preis.
 
+- `15449424953729` [Farbe] `Weiss, mit Ersatzfilter`
+- `15449424953729` [Farbe] `Blau, mit Ersatzfilter`
+- `15449424953729` [Farbe] `Pink, mit Ersatzfilter`
+- `15449424953729` [Farbe] `Dunkelblau, mit Ersatzfilter`
+- `15449424953729` [Farbe] `Nur Ersatzfilter, 10 Stück`
+- `15449424953729` [Farbe] `Nur Ersatzfilter, 1 Stück`
 - `15450849345921` [Ausführung] `Nur Ersatzfilter (3 Lagen) – ohne Brunnen`
 - `15454472667521` [Farbe] `ACF Ersatzfilterelement`
+- `15523942072705` [Ausführung] `Nur 6 Ersatzfilter`
 - `16612712317319` [Farbe] `12 Sets Ersatzfilter`
+- `16817789665671` [Farbe] `Nur 6 Ersatzfilter`
+- `16817789665671` [Farbe] `Nur 12 Ersatzfilter`

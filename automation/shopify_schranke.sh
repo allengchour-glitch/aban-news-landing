@@ -2,8 +2,8 @@
 # Schranke: hoechstens ZWEI Shopify-Waechter zugleich (21.09.2026, gemessen 09:44: drei
 # Reiniger hielten den Eimer bei 15/2000, ein vierter starb mit «12x gedrosselt»).
 # Aufruf:  bash automation/shopify_schranke.sh <befehl …>
-# Nimmt Platz 1 oder 2 (flock ohne Warten); ist keiner frei, wartet er bis 15 min auf
-# Platz 1. Der Platz haengt am Datei-Deskriptor und wird per `exec` an den Befehl
+# Nimmt Platz 1 oder 2 (flock ohne Warten); ist keiner frei, stellt er sich in die Reihe
+# und nimmt den ERSTEN frei werdenden Platz. Der Platz haengt am Datei-Deskriptor und wird per `exec` an den Befehl
 # VERERBT — der Kernel gibt ihn beim Prozessende frei, keine PID-Datei, keine Ruine.
 #
 # ⚠️ WARUM EINE EIGENE DATEI (teuer gelernt 21.09.2026, 10:11–16:20): dieselbe Logik stand
@@ -47,10 +47,27 @@ if [ -z "${_SLOT:-}" ]; then
     echo "$(date -u +%H:%M) Schranke voll, Aufrufer haelt die Text-Sperre — kein Warten (Deadlock-Schutz): $*"
     exit 75
   fi
-  exec 21>"/tmp/${_NAME}_1.lock"
-  if ! flock -w "${SCHRANKE_WARTE:-2700}" 21; then
+  # ⚠️ 27.12.2026 (GEMESSEN 20:28 UTC): bis hier wartete JEDER nur auf Platz 1. shopify_slot_1 hielt ein 25-min-Lauf, dahinter 31–34
+  # Waechter — shopify_slot_2 war die ganze Zeit FREI, der Shopify-Eimer voll (Median 1998 von 2000). Seit dem 24.12. erreichten taeglich
+  # nur 22–32 statt 70 Waechter ihr FERTIG. Jetzt: die Wartenden stehen in EINER Reihe (Reihen-Sperre auf fd 20 — ausserhalb der Plaetze 21…, der Kernel weckt sie
+  # nacheinander); wer vorne steht, versucht reihum ALLE Plaetze. Die Frist gilt fuer Reihe und Platz zusammen.
+  _ENDE=$(( $(date +%s) + ${SCHRANKE_WARTE:-2700} ))
+  exec 20>"/tmp/${_NAME}_reihe.lock"
+  if flock -w "${SCHRANKE_WARTE:-2700}" 20; then
+    while [ -z "${_SLOT:-}" ]; do
+      for _s in $(seq 1 "$_N"); do
+        if flock -n $((20+_s)); then _SLOT=$_s; break; fi
+      done
+      [ -n "${_SLOT:-}" ] || [ "$(date +%s)" -ge "$_ENDE" ] && break
+      sleep "${SCHRANKE_TAKT:-2}" 20>&-   # sleep erbt die Reihe nicht: stirbt der Wartende, rueckt der naechste sofort nach
+    done
+  fi
+  exec 20>&-   # Reihe frei fuer den naechsten; der Befehl selbst darf sie nicht erben
+  if [ -z "${_SLOT:-}" ]; then
     echo "$(date -u +%H:%M) Schranke 45 min voll — naechster Lauf: $*"
     exit 75
   fi
 fi
+# Nur den EIGENEN Platz vererben: die beim Suchen geoeffneten Deskriptoren der anderen Plaetze schliessen.
+for _s in $(seq 1 "$_N"); do [ "$_s" = "$_SLOT" ] || eval "exec $((20+_s))>&-"; done
 exec "$@"

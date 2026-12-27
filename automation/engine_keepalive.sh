@@ -794,6 +794,7 @@ python3 "$REPO_AUTO/cj_zahlung_offen.py" 2>/dev/null || echo "CJ-ZAHLUNG: unklar
 # 19.10.2026: Dauerauftrag Hype-Produkte — Reihe/Aufnahme/Recherche-Alter als eine Zeile (⚠️ → Recherche, VORSCHLAG=1, Bogen ansehen, scharf). Rein lesend.
 [ -f "$REPO_AUTO/hype_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/hype_wache.py" 2>/dev/null || echo "HYPE: unklar (Wache abgebrochen)"; }
 [ -f "$REPO_AUTO/saison_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/saison_wache.py" 2>/dev/null || echo "SAISON: unklar (Wache abgebrochen)"; }   # 29.11.: Saison-Autopilot, schweigt wenn nichts fällig
+timeout 20 python3 "$REPO_AUTO/termine_lauf.py" --zeile 2>/dev/null || echo "⚠️ TERMINE: unklar (Skript fehlt oder abgebrochen)"   # 27.12.2026: Termine mit Datum (automation/termine.json); liest nur Dateien. ⚠️ nur, wenn jemand etwas tun muss
 # 29.11.: Paket-Wächter NACH dem Versand — Messung (CJ-Takt, langsam) im Hintergrund, höchstens alle 12 h; die Ampel-Zeile kommt aus dem Stand
 [ -f "$REPO_AUTO/paket_waechter.py" ] && {
   if ! find "$REPO/dropship/_paket_stand.json" -mmin -720 2>/dev/null | grep -q .; then
