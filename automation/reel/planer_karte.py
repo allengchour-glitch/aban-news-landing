@@ -14,6 +14,7 @@ WEG je Reel, früheste Termine zuerst: produktkarte_lauf.bauen() (Karte + Meiste
   python3 automation/reel/planer_karte.py                 Trockenlauf: baut und prüft, ändert nichts
   SCHARF=1 python3 automation/reel/planer_karte.py        schreibt · NUR=cjreel-X einzeln · MAX=60 · BIS=2027-01-05
   python3 automation/reel/planer_karte.py --sperren cjreel-X «Grund»   von Hand gesehen: Film passt nicht zum Produkt
+  SCHARF=1 python3 automation/reel/planer_karte.py --text cjreel-X «alter Satz» «neuer Satz»   Text in allen wartenden Beiträgen und in der Queue tauschen
   python3 automation/reel/planer_karte.py --selbsttest
 """
 import concurrent.futures as cf, contextlib, csv, datetime as dt, fcntl, json, os, re, sys, urllib.error, urllib.parse, urllib.request
@@ -169,6 +170,33 @@ def gesperrt():
         return {}
 
 
+def text_tauschen(rid, alt, neu):
+    """27.12.2026: Der Autopilot plante ein Reel mit falschem Schutzversprechen ein. Film, Termin und Titelbild bleiben, nur der Satz wechselt."""
+    from reel_neu_rendern import CSV, queue_umbauen
+    zeilen = [z for z in csv.DictReader(open(CSV, encoding='utf-8')) if z['id'] == rid]
+    nummern = set(re.findall(r'\d{8,10}', ' '.join(z.get('post_url') or '' for z in zeilen)))
+    n = 0
+    for p in planer():
+        if str(p.get('id')) not in nummern or alt not in (p.get('text') or '') or any(x.get('status') != 'PENDING' for x in p['providers']):
+            continue
+        print(f"  {termin(p):%d.%m. %H:%M} {netz(p)} {p['id']}{'' if SCHARF else ' (Trockenlauf)'}"); n += 1
+        if SCHARF:
+            with pruefer_wartet():
+                nid, notiz = eintrag_setzen({**p, 'text': p['text'].replace(alt, neu)}, p['media'][0], p.get('videoCoverMilliseconds') or 0)
+                nummer_nachtragen(p['id'], nid, rid)
+            print(f"    → {nid}{notiz}")
+    if SCHARF:
+        def aendern(rows):
+            k, i = rows[0].index('caption'), rows[0].index('id'); m = 0
+            for r in rows[1:]:
+                if len(r) > k and r[i] == rid and alt in r[k]:
+                    r[k] = r[k].replace(alt, neu); m += 1
+            return rows if m else None
+        queue_umbauen(CSV, aendern)
+    print(f"TEXT {rid}: {n} geplante Beiträge {'geändert' if SCHARF else 'zu ändern'}")
+    return n
+
+
 def main():
     import produktkarte_lauf as pk
     import reel_neu_rendern as rn
@@ -259,4 +287,6 @@ def selbsttest():
 if __name__ == '__main__':
     if '--sperren' in sys.argv:
         k = sys.argv.index('--sperren'); sperren(sys.argv[k + 1], sys.argv[k + 2]); print('gesperrt:', sys.argv[k + 1]); sys.exit(0)
+    if '--text' in sys.argv:
+        k = sys.argv.index('--text'); sys.exit(0 if text_tauschen(*sys.argv[k + 1:k + 4]) else 1)
     sys.exit(selbsttest() if '--selbsttest' in sys.argv else main())

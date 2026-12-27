@@ -6,7 +6,8 @@
   {"grund": "heil-hallux", "muster": "hallux|ballenzeh|zehenkorrektor", "ausser": ""},
   {"grund": "heil-fuss", "muster": "zehen[- ]?(spreizer|trenner|korrektor)", "ausser": "pedik[üu]re|nagellack|lackier|sandal|h[öo]henlift"},
   {"grund": "mikrostrom", "muster": "mikro[- ]?strom|micro[- ]?current|3d[- ]?(augen|eye)[\\wäöüß -]{0,25}(beauty|instrument|ger[äa]t|massag)", "ausser": ""},
-  {"grund": "rasierklinge", "muster": "damen[\\wäöüß -]{0,20}rasierer|rasierer[\\wäöüß -]{0,25} (f[üu]r|fuer) (damen|frauen)|lady[- ]?shaver|bikini[- ]?rasierer|intim[- ]?rasierer|nass[- ]?rasierer|rasiermesser|rasierklinge|augenbrauen[- ]?(rasierer|messer)", "ausser": "fussel"}
+  {"grund": "rasierklinge", "muster": "damen[\\wäöüß -]{0,20}rasierer|rasierer[\\wäöüß -]{0,25} (f[üu]r|fuer) (damen|frauen)|lady[- ]?shaver|bikini[- ]?rasierer|intim[- ]?rasierer|nass[- ]?rasierer|rasiermesser|rasierklinge|augenbrauen[- ]?(rasierer|messer)", "ausser": "fussel"},
+  {"grund": "schutzversprechen", "muster": "(schütz[a-zäöüß]*|schutz)(?![a-zäöüß-])[^.!?\\n]{0,90}?(?:vor|gegen)\\s[^.!?\\n]{0,60}?(stöss|stoss|stich|durchdring|durchtritt|quetsch|aufprall|schlägen|schnitt|verletzung|säure|chemikal|funken|stromschl|elektrisch|explosion|verbrenn|verbrüh|herabfall)", "ausser": "hülle|(?<![a-zäöüß])case(?![a-zäöüß])|displayschutz|möbel|kantenschutz|tischkante|bildschirm|laptop|kamera|koffer|etui"}
  ],
  "titel": [
   {"grund": "kostuem", "muster": "(kost[üu]m(e|en)?(?![a-zäöüß])|kost[üu]m[- ]?(kleid|set|zubeh|handschuh)|halbmaske|maskenball|cosplay|(?<![a-zäöüß])verkleidung(?![a-zäöüß])|(horror|halloween|grusel|zombie|fasnacht|karneval)[\\wäöüß -]{0,40}maske)", "ausser": "blazer|business|hosenanzug|damenanzug|kost[üu]mjacke|kost[üu]mrock"},
@@ -33,7 +34,9 @@
   ["Fitness-Band für Körperstraffung", ""],
   ["Sportlicher 3-Stufen Klett-Taillentrainer", ""],
   ["Nano-Kohlenstoff-Rückenstabilisator", ""],
-  ["Haltungskorrektur-Gurt für Kinder", ""]
+  ["Haltungskorrektur-Gurt für Kinder", ""],
+  ["Arbeitsschuh mit Stahlkappe und Mesh-Obermaterial", "«Arbeitsschuh mit Stahlkappe und Mesh-Obermaterial» — Auf der Baustelle oder in der Werkstatt schützt dieser Arbeitsschuh deine Füsse zuverlässig vor Stössen und Durchstichen."],
+  ["Ultraschall Mückenarmband für Outdoor-Aktivitäten", "Schütze dich und deine Familie effektiv vor Mückenstichen."]
  ],
  "kanarien_nein": [
   ["Videotürklingel mit Kamera", ""],
@@ -55,6 +58,9 @@
   ["Golf Schwungtrainer Haltungskorrektur", ""],
   ["Schlankmachendes Langarm-Shirt mit Spitze", ""],
   ["Fahrradbremse mit Systemsattel", ""],
-  ["Straffes Trampolin-Sprungtuch", ""]
+  ["Straffes Trampolin-Sprungtuch", ""],
+  ["Silikon-Schutzhülle für Kopfhörer", "Die Hülle schützt deine Kopfhörer vor Stössen und Kratzern."],
+  ["Küchen-Alufolie-Tapete", "Zum Schutz von Küchenwänden vor Fettspritzern und Feuchtigkeit."],
+  ["Arbeitsschuhe mit Stahlkappe", "«Arbeitsschuhe mit Stahlkappe» — Robuster Arbeitsschuh aus atmungsaktivem Mesh, keine geprüfte Schutzausrüstung."]
  ]
 }

@@ -77,7 +77,7 @@ Ledger dropship/_versandaussagen_wahrheit.txt, Zeile fuer Zeile mit flush (Regel
 Eine gescheiterte Anfrage kommt NICHT ins Ledger (Regel 6) und wird beim naechsten Lauf
 erneut versucht.
 """
-import json, os, re, sys, time, urllib.request, html as _html
+import fcntl, json, os, re, sys, time, urllib.request, html as _html
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
@@ -90,6 +90,43 @@ LEDGER = "dropship/_versandaussagen_wahrheit.txt"
 LIMIT = int(os.environ.get("LIMIT", "0"))  # 0 = alle; >0 nur fuer den Probelauf
 # 16.12.2026: Suchfilter fuer den Live-Modus (z. B. PRODUKT_Q='status:active AND "Druck auf Bestellung"'), Standard = alle aktiven.
 PRODUKT_Q = os.environ.get("PRODUKT_Q", "status:active")
+# ⚠️ 27.12.2026 GEMESSEN: Der Live-Lauf las alle 67'229 Produkte einzeln (673 Seiten, > 35 min) und hielt dabei das gemeinsame Text-Schloss.
+# Der Container startet etwa stündlich neu → seit dem 23.12. nie fertig, jedes Mal neu begonnen, und alle anderen Text-Schreiber standen still.
+# Darum: Basis = Tages-Export mit Beschreibungen (versprechen_wache.py), live nur, was sich seither geändert hat; Schloss erst beim Schreiben.
+TEXTE = os.environ.get("TEXTE", "/tmp/versprechen_export.jsonl")
+TEXT_SCHLOSS = "/tmp/lock_produkttext.lock"
+
+
+def basis_brauchbar(pfad, jetzt=None, hoechstens_h=30, mindestens=50_000_000):
+    """Rein bis auf stat(): Export mit Beschreibungen da, frisch und nicht abgeschnitten?"""
+    try:
+        st = os.stat(pfad)
+    except OSError:
+        return False
+    return (jetzt or time.time()) - st.st_mtime < hoechstens_h * 3600 and st.st_size > mindestens
+
+
+def geerbtes_schloss():
+    """Der alte Aufseher startet diesen Lauf mit dem Schloss auf fd 9. → Dateinummer oder None."""
+    for f in os.listdir("/proc/self/fd"):
+        try:
+            if os.readlink(f"/proc/self/fd/{f}") == TEXT_SCHLOSS:
+                return int(f)
+        except (OSError, ValueError):
+            pass
+    return None
+
+
+def schloss_nehmen(warte=1500):
+    fh = open(TEXT_SCHLOSS, "w")
+    for _ in range(max(1, warte // 5)):
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return fh
+        except OSError:
+            time.sleep(5)
+    fh.close()
+    return None
 
 # ---------------------------------------------------------------- Wahrheit
 # ⚠️ DIE ZAHLEN SIND NICHT VON MIR. Sie stehen bereits als entschiedene Wahrheit im Shop —
@@ -364,17 +401,42 @@ def produkte():
     """
     todo = []
     if os.environ.get("QUELLE") == "live":
+        geerbt = geerbtes_schloss()
+        if geerbt is not None:
+            fcntl.flock(geerbt, fcntl.LOCK_UN)      # fürs Lesen braucht es kein Schloss
+        such, aus_datei = PRODUKT_Q, {}
+        if PRODUKT_Q == "status:active" and basis_brauchbar(TEXTE):
+            seit = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.stat(TEXTE).st_mtime - 3600))
+            n_datei = 0
+            for zeile in open(TEXTE, encoding="utf-8"):
+                if '"descriptionHtml"' not in zeile[:4000] and '"descriptionHtml"' not in zeile:
+                    continue
+                p = json.loads(zeile)
+                if not p.get("title"):
+                    continue
+                n_datei += 1
+                h = p.get("descriptionHtml") or ""
+                w = weg(p.get("tags"))
+                s = spanne_fuer(p["id"], w)
+                if s is None:
+                    continue
+                neu_h, n = umschreiben(h, w, s)
+                if n and neu_h != h:
+                    aus_datei[p["id"]] = (p["id"], p.get("title", ""), w, n, neu_h, h)
+            such = f"status:active AND updated_at:>='{seit}'"
+            print(f"Quelle: Export {seit[:16]} ({n_datei} Produkte, {len(aus_datei)} Kandidaten), dazu live alles seither Geänderte", flush=True)
         Q = """query($after:String,$q:String){ products(first:100, after:$after, query:$q){
                  pageInfo{ hasNextPage endCursor }
                  nodes{ id title tags descriptionHtml } } }"""
         after = None
         while True:
-            d = gql(Q, {"after": after, "q": PRODUKT_Q})
+            d = gql(Q, {"after": after, "q": such})
             if d is None:
                 sys.stderr.write("Seite nicht lesbar — Abbruch statt stiller Luecke.\n")
                 break
             conn = d["products"]
             for p in conn["nodes"]:
+                aus_datei.pop(p["id"], None)     # der Live-Stand gilt
                 h = p.get("descriptionHtml") or ""
                 w = weg(p.get("tags"))
                 s = spanne_fuer(p["id"], w)
@@ -386,7 +448,7 @@ def produkte():
             if not conn["pageInfo"]["hasNextPage"]:
                 break
             after = conn["pageInfo"]["endCursor"]
-        return todo
+        return todo + list(aus_datei.values())    # einer() liest jedes Produkt vor dem Schreiben ohnehin frisch
     for line in open(EXPORT):
         d = json.loads(line)
         if d.get("status") != "ACTIVE":
@@ -460,7 +522,11 @@ def schreiben(todo):
     if os.path.exists(LEDGER) and not os.environ.get("IGNORIERE_LEDGER"):
         fertig = {l.split("\t")[0] for l in open(LEDGER) if l.strip()}
     offen = [t for t in todo if t[0] not in fertig]
-    print(f"Schon quittiert: {len(fertig)} · noch zu schreiben: {len(offen)}")
+    print(f"Schon quittiert: {len(fertig)} · noch zu schreiben: {len(offen)}", flush=True)
+    schloss = schloss_nehmen() if offen else True
+    if not schloss:
+        print("⚠️ Text-Schloss 25 min belegt — nichts geschrieben, nächster Lauf")   # ohne die Schlusszeile startet der Aufseher ihn wieder
+        return
     M = ("mutation($p:ProductInput!){ productUpdate(input:$p){ product{ id } "
          "userErrors{ field message } } }")
     led = open(LEDGER, "a")
@@ -518,6 +584,8 @@ def schreiben(todo):
     with ThreadPoolExecutor(max_workers=8) as ex:
         list(ex.map(einer, offen))
     led.close()
+    if schloss is not True:
+        schloss.close()
     print(f"Produkte geschrieben: {zaehler['ok']}, offen geblieben: {zaehler['fehler']}, "
           f"inzwischen anderweitig repariert: {zaehler.get('uebersprungen', 0)}")
 

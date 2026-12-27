@@ -4347,9 +4347,11 @@ JSON
       # ein Kommentar. Folge: `bash: -c: option requires an argument`, der Lauf startete
       # 166-mal NICHT, und die Zeile darunter meldete trotzdem «gestartet». Ein Kommentar
       # gehoert VOR das Kommando, nie in eine fortgesetzte Zeile.
+      # 27.12.2026: Das Schloss nimmt das Skript jetzt SELBST, erst beim Schreiben. Aussen gehalten blockierte es > 35 min lang alle
+      # anderen Text-Schreiber, waehrend nur gelesen wurde, und der Lauf starb vor dem Ende am Container-Neustart (seit 23.12. nie fertig).
       if [ "$START" = 1 ]; then
         ( cd "$REPO" && setsid bash -c \
-            "exec 9>/tmp/lock_produkttext.lock; flock -n 9 || exit 0; QUELLE=live IGNORIERE_LEDGER=1 exec python3 automation/versandaussagen_wahrheit.py" \
+            "QUELLE=live IGNORIERE_LEDGER=1 exec python3 -u automation/versandaussagen_wahrheit.py" \
             >> "$VL" 2>&1 9>&- & )
         echo "$(date -u +%H:%M) versandaussagen Live-Kontrolle gestartet"
       fi

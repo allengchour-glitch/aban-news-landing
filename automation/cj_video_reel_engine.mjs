@@ -535,7 +535,8 @@ function nutzen(desc) {
   // ein Fetzen («…eine einfache Handhabung u..»); dazu keine Umschrift (fuer/ueber/Kuechenloeffel) und keine Auslassungspunkte.
   const satz = s.split(/(?<=[.!?])\s+/).find(x => x.length >= 30 && x.length <= 150 && /[.!?]$/.test(x) && !/\.\.|…/.test(x)
     && !/\b(fuer|ueber|waehrend|koennen|moechten|muessen|natuerlich|zuverlaessig|gemuetlich)\b|oeffel|uech/i.test(x)
-    && !/\bSie\b|\bIhr[e]?\b|Lieferzeit|Werktag|Versand|CHF/.test(x));
+    && !/\bSie\b|\bIhr[e]?\b|Lieferzeit|Werktag|Versand|CHF/.test(x)
+    && !socialTor({ caption: x }));   // 27.12.2026: «schützt deine Füsse zuverlässig vor Durchstichen» (Arbeitsschuh ohne Prüfung) ging in den Planer → nächster Satz
   return satz ? satz.replace(/[.!?]$/, '') : '';
 }
 // 23.09.2026 (Social-Messung, Queue-Regel): nur Sach-Tags, hoechstens 5 — keine #trending/#viral/#fyp/#foryou-Beigaben
