@@ -728,3 +728,16 @@ gid://shopify/Product/15524967055745	Mehrfarbig
 gid://shopify/Product/16606217142663	Schwarz
 gid://shopify/Product/16615798571399	Weiss
 gid://shopify/Product/16822304604551	Weiss
+gid://shopify/Product/15448834703745	Gold
+gid://shopify/Product/15448901419393	Blau
+gid://shopify/Product/15453725262209	Grün
+gid://shopify/Product/15453764682113	Schwarz
+gid://shopify/Product/15453785293185	Schwarz
+gid://shopify/Product/15454646698369	Blau
+gid://shopify/Product/15506140660097	Braun
+gid://shopify/Product/15508418756993	Hellblau
+gid://shopify/Product/15512247370113	Mehrfarbig
+gid://shopify/Product/15524003316097	Schwarz
+gid://shopify/Product/16604856156551	Braun
+gid://shopify/Product/16605480976775	Rot
+gid://shopify/Product/16826497433991	Mehrfarbig
