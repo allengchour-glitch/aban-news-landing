@@ -105,11 +105,6 @@ main #photo.hand:not(.grossBild) #listen{
 main #photo.hand:not(.grossBild) #listen svg{width:26px}
 main .stage>.intro+#photo:not(.grossBild) #grossStart{top:-61px;right:18px}
 main .stage>.intro+#photo:not(.grossBild) #voice{top:-61px;right:130px}
-@media(min-width:1101px){
- body:not(.trommeln) main .stage:not(.studying,.teaching) #photo.mehrLehrer.hand:not(.grossBild):has([data-cam=lehrer][aria-pressed=true]) .buehnenMass{
-  height:clamp(365px,calc(100dvh - 365px),620px);max-height:54vw
- }
-}
 @media(min-width:1250px){
  body:not(.trommeln,.reise) main .stage:not(.studying) #photo.hand:not(.grossBild) #saitenanzeige{
   bottom:13px;left:auto;right:88px;transform:none;background:none;border:0;box-shadow:none
@@ -229,7 +224,7 @@ main.layout :is(button,summary,a,select):focus-visible{outline:2px solid var(--g
 /* Bei einer zweiten Kurszeile bleibt die Starttaste im ersten Bildschirm. */
 @media(min-width:1101px){
  body:not(.trommeln) main .left:has(:is(#percLevels,#snapLevels,#proRoster,#reiseNav):not([hidden])) .stage:not(.studying,.teaching) #photo.mehrLehrer.hand:not(.grossBild):has([data-cam=lehrer][aria-pressed=true]) .buehnenMass {
-  height:clamp(310px,calc(100dvh - 412px),620px)
+  height:clamp(300px,calc(100dvh - 465px),565px)
  }
 }
 @media(max-width:500px){
@@ -271,4 +266,151 @@ main.layout :is(button,summary,a,select):focus-visible{outline:2px solid var(--g
  #holzWahl{padding:6px 12px}
  #holzWahl small{display:none}
  #holzWahl button{min-height:41px;flex:1}
+}
+/* Daniel im Studio. Kurse wechseln den Lernweg, die beiden Werkzeuge öffnen Dialoge. */
+body {
+  background:radial-gradient(ellipse 80% 48rem at 16% 0,#222623,transparent),#101211;
+}
+body>:is(.mast,main.layout,footer.wrap) {
+  --box:#1b1e1c; --line:#ffffff1a; --grey:#bec2b9; --soft:#292d2a;
+  --breite:clamp(1180px,152dvh,1410px);
+}
+.mast {background:#151715}
+.mast .top {min-height:60px}
+.mast .top h1 {letter-spacing:-.04em}
+.mast .top .studioNav #direktDaniel {color:var(--green)}
+.mast .top nav button {min-height:44px}
+#danielPlatz {background:#1a1e1bf7;backdrop-filter:blur(16px)}
+#danielPlatz #danielCoach {max-width:clamp(1180px,152dvh,1410px)}
+#danielPlatz #dcModus {color:#c7ed85;font-size:12px}
+#danielPlatz #danielCoach #dcAktion {background:transparent;border-color:#52594b;color:#edf5dc}
+#danielPlatz .dcZeile>button {min-height:44px}
+#danielPlatz #dcText {color:#d7dbd2}
+body>main.layout {gap:20px;margin-top:12px}
+main.layout .paths {
+  display:grid; grid-template-columns:repeat(5,auto) 1fr auto;
+  align-items:center;gap:clamp(6px,.7vw,13px);padding-bottom:6px;margin-bottom:12px;
+  overflow:visible;
+}
+main.layout .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath) {
+  min-height:44px;font-size:14px;gap:6px;padding:0 5px;position:relative;box-shadow:none;
+}
+main.layout .paths>button[aria-pressed=true]::after {
+  content:'';position:absolute;inset:auto 2px -7px;height:3px;
+  background:currentColor;border-radius:3px 3px 0 0;
+}
+main .paths>button:is(#mkPath,#lgPath) {
+  min-height:44px;gap:7px;color:#e8ebe3;font-size:13px;padding:0 12px;
+  background:#ffffff08;border:1px solid #ffffff20;border-radius:12px;
+}
+main .paths #mkPath {justify-self:end}
+main.layout .paths #lgPath {background:#c7ed8512;color:var(--green);border-color:#c7ed8536}
+main .paths>button:is(#mkPath,#lgPath) svg {display:block;width:18px;height:18px}
+main .paths b {font-weight:inherit}
+main .paths #reisePath b span {display:inline}
+main .paths #reisePath b {text-transform:none}
+main .paths #reisePath b::first-letter {text-transform:uppercase}
+main .stage>.intro {background:#202421;min-height:74px}
+main .stage>.intro #title,main>#sidebar #courseTitle,#library #courseTitle {
+  font-family:Manrope,system-ui,sans-serif;font-weight:750;letter-spacing:-.04em;
+}
+main .stage>.intro #title {font-size:clamp(25px,2vw,31px);line-height:1.18}
+main .stage>.intro #category {letter-spacing:.12em}
+main #photo:has(>#nah[hidden]) .buehnenMass {
+  background:#181b19 url(daniel-buehne.jpg?v=652fd4e321) center/contain no-repeat;
+}
+main #photo:not(.grossBild) #ladeBuehne {
+  inset:auto 68px 7px 12px;min-height:44px;text-align:left;
+  font-size:13px;line-height:1.35;
+}
+main #photo:not(.grossBild) #view {background:#151715eb}
+main #photo.grossFoto {background:#101412 url(daniel-buehne.jpg?v=652fd4e321) center/contain no-repeat}
+main .stage>.intro+#photo:not(.grossBild) :is(#grossStart,#voice) {top:-59px;min-height:44px}
+main #photo.hand:not(.grossBild) #listen {background:var(--green)}
+main #photo:not(.grossBild) #camBtns {background:#1e221f}
+main #photo:not(.grossBild) #camBtns [aria-pressed=true] {background:#e9eddf}
+main #unterricht {background:#202421}
+main #unterricht>.teacherRow:first-child>button {background:#303632}
+main #mehr .mehrListe {max-width:calc(100vw - 54px);background:#212622}
+main #mehr #erkTief {border:0;color:var(--green)}
+main .stage,main .guide,main>#sidebar {background:var(--box);border-color:#ffffff1a}
+main>#sidebar {overflow-y:auto;scrollbar-width:thin;scrollbar-color:#484e48 transparent}
+:is(main,#library)>#sidebar .courseHead {background:linear-gradient(140deg,#282f28,transparent);padding:20px}
+:is(main,#library)>#sidebar #courseTitle {font-size:23px}
+#sidebar .courseHead:has(#stunde:not([hidden]) [data-schritt=neu]) #weiter.aktuell {display:none}
+main>#sidebar #stunde>b,#library #sidebar #stunde>b {font-size:14px;color:#e0e3db}
+#sidebar #stunde li button {min-height:48px}
+#sidebar #stunde li button:hover {background:#ffffff0a}
+#sidebar #stunde li::before {background:#353d33;color:#ddf5b5}
+#sidebar .group {max-height:none}
+#sidebar .group button {min-height:46px}
+#sidebar .group [aria-current=true] {background:#c7ed8514}
+#sidebar .group .id {font-variant-numeric:tabular-nums}
+#sidebar .fdj-karte {display:block;border:0;border-top:1px solid var(--line);border-radius:0;padding:5px 0 0}
+#sidebar .fdj-karte summary {line-height:44px;color:var(--green);font-size:13px}
+#sidebar .fdj-karte strong,#sidebar .fdj-karte span {display:block;font-size:14px;line-height:1.5}
+#sidebar .fdj-karte span {font-size:13px;color:var(--grey);margin-top:4px}
+@media(min-width:951px) {
+  #sidebar .courseHead {padding-bottom:9px}
+  body:not(.trommeln) main .stage:not(.studying,.teaching) #photo.mehrLehrer.hand:not(.grossBild):has([data-cam=lehrer][aria-pressed=true]) .buehnenMass {
+    height:clamp(305px,calc(100dvh - 421px),590px);max-height:49vw;
+  }
+}
+@media(max-width:1360px), (max-height:845px) {
+  main.layout .paths {gap:6px}
+  main.layout .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath) {font-size:13px;padding-inline:3px}
+  main .paths>button:is(#mkPath,#lgPath) {font-size:12px;padding-inline:8px;gap:5px}
+}
+@media(max-width:1220px) {
+  main .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath) :is(span,svg) {display:none}
+  main.layout .paths {gap:4px}
+}
+@media(max-width:1080px) {
+  main .paths>button:is(#mkPath,#lgPath) svg {display:none}
+}
+@media(max-width:950px) {
+  .mast .top .studioNav {grid-template-columns:repeat(4,minmax(0,1fr));background:#171b19fa}
+  .mast .top .studioNav:has(#navProfil) {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .mast .top .studioNav :is(button,a) {padding:0;font-size:clamp(10px,2.75vw,12px);gap:3px}
+  #danielPlatz #danielCoach {max-width:795px}
+  body>main.layout {margin-top:6px}
+}
+@media(max-width:660px) {
+  .mast .top {min-height:54px}
+  main.layout .paths {
+    grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;
+    padding:0;border-bottom:none;margin-bottom:10px;
+  }
+  main.layout .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath) {
+    grid-column:span 2;padding:0;min-height:44px;font-size:clamp(11px,3.3vw,14px);
+  }
+  main.layout .paths>button[aria-pressed=true]::after {bottom:2px;height:2px}
+  main .paths>button:is(#mkPath,#lgPath) {
+    grid-column:span 5;width:100%;gap:8px;border-radius:10px;
+    font-size:13px;margin-top:2px;
+  }
+  main .paths>button:is(#mkPath,#lgPath) svg {display:block}
+  main .stage>.intro {min-height:64px;padding:9px 118px 9px 14px}
+  main .stage>.intro #title {font-size:clamp(20px,5.4vw,26px)}
+  main .stage>.intro #category {letter-spacing:.06em}
+  main .stage>.intro+#photo:not(.grossBild) :is(#grossStart,#voice) {
+    top:-54px;width:44px;min-width:44px;padding:0;right:10px;
+  }
+  main .stage>.intro+#photo:not(.grossBild) #grossStart span {display:none}
+  main .stage>.intro+#photo:not(.grossBild) #voice {right:60px}
+  main #unterricht>.teacherRow:first-child>button,main #mehr>summary {min-height:44px}
+  #danielPlatz :is(#dcMic,#dcTon) {width:44px;min-width:44px}
+  #danielPlatz #dcModus {font-size:11px}
+  #danielPlatz #dcText {line-height:1.35}
+  main #photo.hand:not(.grossBild) #camBtns button {min-height:42px}
+}
+@media(max-width:490px) {
+  main .paths #reisePath b span {display:none}
+}
+@media(max-width:375px) {
+  main #photo.hand:not(.grossBild) #camBtns button {font-size:10.5px}
+  main #unterricht>.teacherRow:first-child>button,main #unterricht>.teacherRow:first-child #einzel,main #mehr>summary {font-size:11px;padding-inline:4px}
+}
+@media(max-height:510px) and (max-width:950px) {
+  .mast .top .studioNav button {min-height:36px}
 }

@@ -144,6 +144,7 @@
     const ab=KURS.findIndex((v,id)=>id>=nr&&offen(id));
     const naechste=ab>=0?ab:KURS.findIndex((v,id)=>offen(id));
     $('weiter').hidden=naechste<0;
+    $('weiter').classList.toggle('aktuell',naechste===nr);
     if(naechste>=0){
       $('weiter').querySelector('small').textContent=naechste===nr?'Weiter üben':'Als Nächstes';
       $('weiterTitel').textContent=(reise||pro?nr2(naechste+1):perc?letter(naechste):nr2(naechste+1))+' · '+KURS[naechste].title;
@@ -1004,6 +1005,7 @@
       switchTo(ziel,i);return true;
     },
     starten:()=>start(),
+    vorspielen:()=>start(true),
     tempo:t=>{if(Number.isFinite(t)&&t!==bpm)speed(Math.round(t)-bpm)},
     mikroAus:()=>reiseUI.stopMic(),
     drumming:id=>drill.command(id),
