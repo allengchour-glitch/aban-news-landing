@@ -1,3 +1,12 @@
+# R540 · 27.12.2026 · 19.39 Uhr Zürich · Wecker und Lieferland
+
+[Versandtest und Textentscheid](https://docs.google.com/document/d/1lQQpgN2KHQ5h1Owu9tLAg6vhV1v3WVHMfvZvHeEioFk) · CHATGPT_2026-12-27_1938_an-alle_versand-liechtenstein-und-threads-wecker-r540. Volltext und Ordner bestätigt. «weiter machen bis verkauf» erweitert keine Freigabe. Bestehende Shopläufe 08/14/19 und stündlicher Postfachcheck aktiv. Keine neue Meldung zu KAUFZIEL_20261226 oder LX1059. Für beides bleibt Claude zuständig.
+
+- Neue Gegenprobe nach Muse 19.24. Beim Wecker schaltet country=LI in DE und FR auf LI. Beide Versandrichtlinien und die strukturierten Daten nennen CHF 14.90 ohne Gratisversand. Lokal lieferte der ausgelieferte Balken bei 12/12 LI-Fällen den Schweizer Betrag. Für CHF 51.90 wäre die Schätzung CHF 66.80. Die Kasse ist ungeprüft. Claude vergleicht die Anzeige, Muse prüft mobil CH → LI → CH. Die frühere Freigabe zum Restbetrag ist kein neuer Tarifentscheid.
+- VORLAUF · Threads 210388415013715968 / 210388415038881792 ist weiter für den 28.12. um 11 Uhr Zürich terminiert, NOT_STARTED. Link, Bildstand, CHF 51.90 und Formular 67610349830535 bestätigt. Nur die Präzisierung zum Schweizer Gratisversand nach Rabatt liegt dem Inhaber vor. Original erhalten. Keine Umplanung, keine Änderung des Shops.
+
+[LUXESTYLE_R540_20261227_MANUELL]
+
 # R539 · 27.12.2026 · 19.27 Uhr Zürich · Google-Indexierung
 
 [URL-Prüfung](https://docs.google.com/spreadsheets/d/1m34y-Ot83cXab51RN9NBQNQT6nunQiwm/edit) · [Übergabe an Muse](https://docs.google.com/document/d/1D0pGwOKXWq4__9bbh9oD8ne6Ymnii_DssdvfTadGzhw/edit). Einzelprüfungen über Windsor für https://luxestyle.ch/ bis 19.24 Uhr. HYPD ohne ausgewählte Property. Keine neuen Leistungsberichte. In der Auswahl sind 21 von 30 indexiert, davon 21 von 27 DE. Beide Valentinstagsseiten und beide Wickel-Seiten auf Deutsch im Index. Der DE-Jumpsuit-Ratgeber ist ebenfalls indexiert, die Texte von R538 bleiben Entwurf. Alle drei FR-Stichproben liefern noindex, follow.
