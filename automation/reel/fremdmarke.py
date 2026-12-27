@@ -12,10 +12,12 @@ eigenen Einblendungen (LUXESTYLE, Titel, CHF-Preis, «Link in Bio», luxestyle.c
 Produktbeschreibungen («LIP LINER», «INSTANT PEEL-OFF», «Made in China») auch nicht.
 
   python3 automation/reel/fremdmarke.py <reel.mp4|url> [--json]
-  Exit 0 = sauber · 5 = Fremdmarke (Liste auf stdout) · 2 = kein Urteil (kein Schlüssel/Netz; der Aufrufer entscheidet)
+  Exit 0 = sauber · 5 = Fremdmarke (Liste auf stdout) · 6 = Film zeigt ein anderes Produkt als das Shopbild auf der Schlusskarte
+  (nur mit --karte, für Reels aus produktkarte.py) · 2 = kein Urteil (kein Schlüssel/Netz; der Aufrufer entscheidet)
   python3 automation/reel/fremdmarke.py --selbsttest   (Wortlisten-Logik, ohne Netz)
 """
 import base64, json, os, re, subprocess, sys, tempfile, urllib.request
+os.environ.setdefault('OMP_THREAD_LIMIT', '1')   # tesseract: 1 Thread — vier bremsen sich unter Last aus (39 s je Bild, gemessen 27.12.)
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HIER, '..', '..'))
@@ -101,7 +103,13 @@ Schreibschrift — und ordne ihn ein:
 NICHT melden: unsere Einblendungen (Schriftzug «LUXESTYLE», deutscher Titel in grauen Kästen, CHF-Preis, «Link in Bio»,
 «luxestyle.ch», «Klarna & TWINT»).
 Antworte NUR mit JSON: {{"funde": [{{"text": "<genau wie gelesen>", "art": "marke|handle|wasserzeichen|text", "bild": <nr>}}],
-"fremdpreis": <true wenn ein Preis in fremder Währung ($, €, ¥, 元) zu sehen ist>}}"""
+"fremdpreis": <true wenn ein Preis in fremder Währung ($, €, ¥, 元) zu sehen ist>{zusatz}}}"""
+# 27.12.2026: Lieferanten hängen denselben Film an mehrere Produkte. Der Tiger-Schlüsselanhänger-Film warb für ein Set mit Igeln, eines mit
+# Katzen und eines mit Baufahrzeugen. Seit das Reel mit dem Shopbild endet, lässt sich beides im SELBEN Aufruf vergleichen (keine Mehrkosten).
+ZUSATZ = """, "produkt_film": "<was der Film zeigt: Art, Motiv/Modell, Farbe>", "produkt_shopbild": "<was das Shopbild in den LETZTEN Bildern
+(helle Karte mit Name und Preis) zeigt: Art, Motiv/Modell>", "film_zeigt_produkt": "ja|nein|unklar"
+  (ja = dieselbe Ware; andere Farbe oder Variante ist ja. nein = andere Ware oder anderes Motiv, z. B. Film zeigt einen Tiger, Shopbild zeigt
+  Lastwagen. unklar = nicht zu entscheiden)"""
 
 
 def _schluessel():
@@ -114,8 +122,8 @@ def _schluessel():
             yield name, k
 
 
-def vision(pfade):
-    teile = [{'text': PROMPT.format(n=len(pfade))}]
+def vision(pfade, karte=False):
+    teile = [{'text': PROMPT.format(n=len(pfade), zusatz=ZUSATZ if karte else '')}]
     for i, (t, p) in enumerate(pfade):
         teile.append({'text': f'Bild {i + 1} ({t} s):'})
         teile.append({'inline_data': {'mime_type': 'image/jpeg', 'data': base64.b64encode(open(p, 'rb').read()).decode()}})
@@ -133,7 +141,42 @@ def vision(pfade):
     return None, letzter
 
 
-def pruefen(quelle):
+def boegen(pfade, je=5, breite=400):
+    """Bilder als höchstens 3 Streifen (je Streifen `je` Bilder nebeneinander, Nummer oben) — der Ersatzprüfer nimmt nur 3 Bilder je
+    Frage. Eigene Streifen statt zweitmodell.raster(): dessen Quadrate (360 px) machen ein Hochkant-Bild 198 px schmal, Schriftzüge
+    auf Stiften sind dann nicht mehr zu lesen."""
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    try:
+        schrift = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 26)
+    except OSError:
+        schrift = ImageFont.load_default()
+    je = max(je, -(-len(pfade) // 3)); out = []
+    for a in range(0, len(pfade), je):
+        ims = []
+        for t, p in pfade[a:a + je]:
+            im = Image.open(p).convert('RGB'); ims.append(im.resize((breite, round(im.height * breite / im.width)), Image.LANCZOS))
+        bogen = Image.new('RGB', (breite * len(ims) + 6 * (len(ims) - 1), max(i.height for i in ims) + 36), 'white'); d = ImageDraw.Draw(bogen)
+        for j, im in enumerate(ims):
+            x = j * (breite + 6); bogen.paste(im, (x, 36)); d.text((x + 8, 3), f'Bild {a + j + 1}', fill='black', font=schrift)
+        b = io.BytesIO(); bogen.save(b, 'JPEG', quality=88); out.append(b.getvalue())
+    return out
+
+
+def vision_ersatz(pfade, karte=False):
+    """Dieselbe Frage an den Zweitprüfer (ChatGPT, dann Groq; automation/zweitmodell.py). 27.12.2026: Gemini antwortet HTTP 402 (Guthaben
+    leer) — das Tor gab seither «kein Urteil», und der Motor lässt ein Reel ohne Urteil durch. Ein blindes Tor ist keines."""
+    sys.path.insert(0, os.path.join(REPO, 'automation'))
+    try:
+        import zweitmodell
+        s = boegen(pfade)
+        return zweitmodell.chat_json(f'Die Standbilder sind zu {len(s)} Streifen zusammengesetzt, über jedem steht seine Nummer («Bild 1» …).\n\n'
+                                     + PROMPT.format(n=len(pfade), zusatz=ZUSATZ if karte else ''), s), None
+    except Exception as e:
+        return None, f'Zweitprüfer: {type(e).__name__} {str(e)[:120]}'
+
+
+def pruefen(quelle, karte=False):
     with tempfile.TemporaryDirectory() as tmp:
         if re.match(r'https?://', quelle):
             lokal = os.path.join(tmp, 'reel.mp4')
@@ -143,7 +186,9 @@ def pruefen(quelle):
         if not pf:
             return dict(ok=None, grund='keine Bilder dekodiert')
         liste_tr = treffer_liste(ocr_text(pf))
-        v, fehler = vision(pf)
+        v, fehler = vision(pf, karte); weg = 'gemini'
+        if v is None:
+            v, f2 = vision_ersatz(pf, karte); weg = 'zweitprüfer'; fehler = f'{fehler} · {f2}' if v is None else None
         if v is None and not liste_tr:
             return dict(ok=None, grund=fehler, ocr=liste_tr)
         funde = (v or {}).get('funde') or (v or {}).get('marken') or []
@@ -152,7 +197,9 @@ def pruefen(quelle):
         marken = marken_filtern(namen + liste_tr)
         fp = bool((v or {}).get('fremdpreis'))
         marken += [t for t in marken_filtern(texte) if treffer_liste(t)]          # Listenwort, vom Modell nur als «Text» gemeldet
-        return dict(ok=not marken and not fp, marken=marken, fremdpreis=fp, ocr=liste_tr, sonstiger_text=texte[:8], vision=v, bilder=len(pf))
+        passt = str((v or {}).get('film_zeigt_produkt') or '').strip().lower() if karte else ''
+        return dict(ok=not marken and not fp, film_zeigt_produkt=passt, film=str((v or {}).get('produkt_film') or '')[:120],
+                    shopbild=str((v or {}).get('produkt_shopbild') or '')[:120], marken=marken, fremdpreis=fp, ocr=liste_tr, sonstiger_text=texte[:8], vision=v, bilder=len(pf), pruefer=weg)
 
 
 def selbsttest():
@@ -168,6 +215,18 @@ def selbsttest():
     p('eigene raus', marken_filtern(['LUXESTYLE', 'luxestyle.ch', 'julystar', 'LIP LINER', 'Instant Peel-Off', 'CHF 17.90']), ['julystar'])
     p('doppelt', marken_filtern(['Julystar', 'julystar']), ['Julystar'])
     p('Liste geladen', 'julystar' in liste(), True)
+    for z in ('', ZUSATZ):                                    # die Vorlage muss sich mit und ohne Zusatz füllen lassen
+        s_ = PROMPT.format(n=3, zusatz=z); p('Vorlage füllbar', '{' in s_ and s_.rstrip().endswith('}') and ('film_zeigt_produkt' in s_) == bool(z), True)
+    with tempfile.TemporaryDirectory() as t:                 # höchstens 3 Streifen, jedes Bild drin, Schrift bleibt gross genug
+        from PIL import Image
+        import io
+        for n in (1, 4, 5, 14, 15, 17):
+            pf = []
+            for i in range(n):
+                f_ = os.path.join(t, f'{i}.jpg'); Image.new('RGB', (480, 854), (i * 9 % 255, 90, 120)).save(f_); pf.append((i, f_))
+            s = [Image.open(io.BytesIO(b)) for b in boegen(pf)]
+            p(f'{n} Bilder: höchstens 3 Streifen', len(s) <= 3, True)
+            p(f'{n} Bilder: alle drin', sum(round((i.width + 6) / 406) for i in s), n)
     print('SELBSTTEST', 'BESTANDEN' if not f else f'{f} FEHLER'); return 0 if not f else 1
 
 
@@ -177,9 +236,9 @@ def main():
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     if not a:
         print(__doc__); sys.exit(1)
-    r = pruefen(a[0])
+    r = pruefen(a[0], '--karte' in sys.argv)
     print(json.dumps({k: v for k, v in r.items() if k != 'vision'}, ensure_ascii=False))
-    sys.exit(2 if r.get('ok') is None else 0 if r['ok'] else 5)
+    sys.exit(2 if r.get('ok') is None else 5 if not r['ok'] else 6 if r.get('film_zeigt_produkt') == 'nein' else 0)
 
 
 if __name__ == '__main__':

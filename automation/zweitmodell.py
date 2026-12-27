@@ -181,7 +181,7 @@ def _reserve_nr():
 
 
 RESERVE_SCHLUESSEL = _reserve_nr()
-VORRANG_SKRIPTE = {"gemini_jury.py", "cj_variante_bild.py"}
+VORRANG_SKRIPTE = {"gemini_jury.py", "cj_variante_bild.py", "fremdmarke.py", "produktkarte.py"}   # fremdmarke 27.12.: Tor vor jedem Reel, Gemini leer
 
 
 def vorrang():

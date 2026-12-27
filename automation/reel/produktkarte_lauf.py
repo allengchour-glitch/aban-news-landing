@@ -11,7 +11,7 @@ Schon geplante Beiträge in Metricool behalten ihre alte Adresse und damit das a
   SCHARF=1 python3 automation/reel/produktkarte_lauf.py   → CDN + Zeile + Ledger social/_produktkarte.tsv
   MAX=20 (Vorgabe 20) · NUR=<id>
 """
-import concurrent.futures as cf
+import hashlib, concurrent.futures as cf
 import csv
 import datetime
 import json
@@ -47,6 +47,10 @@ def caption_preis(cap):
     return ''
 
 
+def betrag(s):
+    return re.sub(r'[^0-9.]', '', s or '')
+
+
 def erledigt():
     if not os.path.exists(LEDGER):
         return set()
@@ -74,7 +78,7 @@ def bauen(z, p):
     rid = z['id']; pid = rid[len('cjreel-'):]
     alt, neu = f'{ARBEIT}/{pid}.alt.mp4', f'{ARBEIT}/{pid}.mp4'
     pt = preis_text(p['priceRangeV2']); cp = caption_preis(z['caption'])
-    if cp != pt:
+    if betrag(cp) != betrag(pt):                       # nur der Betrag zählt: «CHF 17.90» und «ab CHF 17.90» sind derselbe Preis, gezeigt wird die Live-Form
         return rid, None, f'Preis der Caption «{cp}» ≠ live «{pt}»', {}
     r = subprocess.run(['curl', '-sS', '-L', '--fail', '--max-time', '90', '-o', alt, z['video_url']], capture_output=True, text=True)
     if r.returncode:
@@ -82,6 +86,15 @@ def bauen(z, p):
     bilder = [m['image']['url'] for m in p['media']['nodes'] if m.get('image') and min(m['image']['width'] or 0, m['image']['height'] or 0) >= 600]
     if not bilder:
         return rid, None, 'kein Shopbild ab 600 px', {}
+    # Der scharfe Lauf nimmt das Ergebnis des Trockenlaufs, wenn Video, Titel, Preis, Bilder und Zeichen-Code gleich sind (spart ~1 min je Reel)
+    code = open(os.path.join(HIER, 'produktkarte.py'), 'rb').read()
+    marke = hashlib.sha256(json.dumps([z['video_url'], p['title'], pt, bilder[:6]]).encode() + code).hexdigest(); beleg = f'{ARBEIT}/{pid}.json'
+    try:
+        b = json.load(open(beleg, encoding='utf-8'))
+        if b['marke'] == marke and hashlib.sha256(open(neu, 'rb').read()).hexdigest() == b['datei']:
+            return rid, neu, 'ok', b['j']
+    except Exception:
+        pass
     args = [sys.executable, os.path.join(HIER, 'produktkarte.py'), '--reel', alt, '--titel', p['title'], '--preis', pt, '--out', neu]
     for b in bilder[:6]:
         args += ['--bild', b]
@@ -93,9 +106,21 @@ def bauen(z, p):
     if not j.get('ok'):
         return rid, None, j.get('grund') or ' · '.join(j.get('verstoesse', [])), j
     t = subprocess.run([sys.executable, 'automation/meisterwerk_tor.py', neu], capture_output=True, text=True, timeout=300,
-                       env={**os.environ, 'PREIS_SOLL': re.sub(r'[^0-9.]', '', pt)})
+                       env={**os.environ, 'PREIS_SOLL': betrag(pt)})
     if t.returncode:
         return rid, None, 'Meisterwerk-Tor: ' + t.stdout.strip()[-200:], j
+    f = subprocess.run([sys.executable, os.path.join(HIER, 'fremdmarke.py'), neu, '--karte'], capture_output=True, text=True, timeout=300)
+    try:
+        v = json.loads(f.stdout.strip().split('\n')[-1])
+    except Exception:
+        v = {}
+    if f.returncode == 5:
+        return rid, None, f"SPERRE fremdmarke-skip: {', '.join(v.get('marken') or []) or 'Fremdpreis'}", j
+    if f.returncode == 6:
+        return rid, None, f"SPERRE anderes-produkt-skip: Film «{v.get('film')}» ≠ Shopbild «{v.get('shopbild')}»", j
+    if f.returncode:
+        return rid, None, f"Marken-/Produktprüfung ohne Urteil ({str(v.get('grund') or f.stderr[-120:])[:140]})", j
+    json.dump({'marke': marke, 'datei': hashlib.sha256(open(neu, 'rb').read()).hexdigest(), 'j': j}, open(beleg, 'w', encoding='utf-8'))
     return rid, neu, 'ok', j
 
 
@@ -121,6 +146,8 @@ def main():
                 print(f'  – Fehler: {str(e)[:160]}', flush=True); continue
             if not neu:
                 print(f'  – {rid}: {was}', flush=True)
+                if SCHARF and was.startswith('SPERRE '):         # Hausregel verletzt: das Reel darf nicht mehr raus
+                    n = rn.zeile_ersetzen(rid, 'ready', was.split()[1].rstrip(':'), None); print(f'      aus der Warteschlange genommen: {n}', flush=True)
                 if SCHARF and was.startswith('kein '):
                     merken(rid, False, c=was)
                 continue

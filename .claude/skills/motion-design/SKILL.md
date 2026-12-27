@@ -42,14 +42,19 @@ Höchstens ein Drittel der Elemente bewegt sich gleichzeitig. Bild 0 trägt Mark
 | Titelbild im Profilraster | `metricool_tiktok_post.mjs` setzt `videoCoverMilliseconds` auf die Karte (IG, FB, TikTok-Business; nicht YouTube) |
 | Kontaktbogen zum Ansehen | `python3 automation/reel/schnitt.py --kontaktbogen neu.mp4 --bogen-out bogen.jpg` |
 
-Es ist **immer** ein Bild des Shopify-Produkts. Kein erzeugtes Bild, kein fremdes, kein Bild mit Lieferantentext (die OCR überspringt es).
+Es ist **immer** ein Bild des Shopify-Produkts. Kein erzeugtes, kein fremdes. Welches Shopbild, entscheidet das Bildmodell (`produktkarte.bildurteil`: kein fremder Markenname, kein Text, ganzes Produkt, beste Note); Urteile liegen in `social/_produktbild_urteil.jsonl`. Ohne Urteil keine Karte.
+
+## Zwei Prüfungen, die dazugehören (27.12.2026)
+
+- **Derselbe Film für mehrere Produkte:** `automation/reel/gleicher_film.py` vergleicht das Bild, nicht den Dateinamen (Abdrücke in `social/_film/`, 8 KB je Reel). Anlass: am 22.12. lief derselbe Film dreimal am selben Tag auf TikTok.
+- **Film zeigt andere Ware als das Shopbild:** `automation/reel/fremdmarke.py <reel> --karte` (Exit 6). Anlass: ein Tiger-Film für ein Set mit Baufahrzeugen.
 
 ## Ablauf
 
 1. Aussage in einem Satz festlegen, dann Elemente nach Rang ordnen (ein Held, wenige Helfer, Rest still).
 2. Baustein wählen. Nur wenn keiner passt, neu zeichnen, mit den Werten der Tabelle.
 3. **Ansehen** (Kontaktbogen und ein Standbild in voller Grösse), nicht nur messen.
-4. Tore: `meisterwerk_tor.py` mit `PREIS_SOLL`, `fremdmarke.py`, `gemini_jury.py`.
+4. Tore: `gleicher_film.py`, `meisterwerk_tor.py` mit `PREIS_SOLL`, `fremdmarke.py --karte`, `gemini_jury.py`.
 5. Wirkung messen: nach 14 Tagen Aufrufe und Wiedergabezeit der Reels mit Karte gegen die ohne (`social/_produktkarte.tsv` gegen `social/_lernen.json`). Bis dahin keine Behauptung, es wirke besser.
 
 ## Fallen, gemessen am 27.12.2026
@@ -59,7 +64,9 @@ Es ist **immer** ein Bild des Shopify-Produkts. Kein erzeugtes Bild, kein fremde
 - **Prüfung nur in der Mitte der Einblendung** übersieht ein zu frühes Ende: Mitte UND letztes Bild messen.
 - **Zweizeilige Namen** schoben den Knopf über den Versand-Satz: Textblock zuerst messen, das Bild füllt den Rest; Überlappung ist ein eigener Test.
 - **Fontshare-API** hängt an jede Antwort «Satoshi» an, und Clash Display Bold nennt sich in der Datei «false»: nach Familienname im CSS greifen, Zeichen prüfen.
-- Die Ausgabetore von `schnitt.py` messen Schnitte und Loop am Film. Einblendungen darum **nach** diesem Tor auflegen und die letzten zwei Bilder eines nahtlosen Loops frei lassen.
+- Die Ausgabetore von `schnitt.py` messen Schnitte und Loop am Film. Einblendungen darum **nach** diesem Tor auflegen. Die Karte steht bis zum **letzten** Bild: zwei freie Loop-Bilder liessen das alte Preisfeld aufblitzen.
+- **Texterkennung findet schräge Schrift nicht:** «balenciaga» auf einem Anhänger im Hintergrund las tesseract nicht, das Bildmodell schon. Kontaktbogen ALLER Ergebnisse ansehen, nicht nur eines Beispiels.
+- **tesseract ohne `OMP_THREAD_LIMIT=1`** brauchte unter Last über 40 s je Bild statt 0,4 s.
 
 ## Herkunft
 

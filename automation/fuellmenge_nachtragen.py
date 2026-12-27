@@ -18,6 +18,7 @@ Zeile «Füllmenge: 60 ml (laut Verpackung)» an den Anfang der Produktdetails, 
 Ledger dropship/_fuellmenge_done.txt (handle\tergebnis\tdatum). Bericht dropship/FUELLMENGE.md.
 """
 import fcntl, hashlib, json, os, re, subprocess, sys, time, urllib.request
+os.environ.setdefault('OMP_THREAD_LIMIT', '1')   # tesseract: 1 Thread — vier bremsen sich unter Last aus (39 s je Bild, gemessen 27.12.)
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

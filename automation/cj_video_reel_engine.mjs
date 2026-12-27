@@ -525,7 +525,10 @@ function hookFuer(th, pid, title = '', preis = 0) {
 }
 // kurzTitel() und zeilen() stehen seit 14.10.2026 in ./lib/reel_titel.mjs (eine Quelle mit reel_neu_rendern.py).
 function nutzen(desc) {
-  const s = (desc || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  // 27.12.2026: Shopifys «description» wirft die HTML-Tags ohne Leerzeichen weg — Überschrift und Absatz klebten zusammen («… ohne
+  // KabelDas 5-in-1-Set ist …», 4 Reel-Texte, 3 davon schon veröffentlicht). Satzanfang direkt nach einem Kleinbuchstaben = neuer Satz.
+  const s = (desc || '').replace(/<[^>]+>/g, ' ').replace(/([a-zäöüß0-9%])(?=(?:Das|Der|Die|Den|Dem|Dies(?:e[rsnm]?)?|Mit|Ein(?:e[rsnm]?)?|Für|Im|In|Ob|Wenn|Du|Sie|Es|Er|Dein(?:e[rsnm]?)?|Bei|Nach|Am|Auf|So|Hier|Aus|Von|Zum|Zur)\s)/g, '$1. ')
+    .replace(/\s+/g, ' ').trim();
   // 23.09.: nur VOLLSTAENDIGE Saetze (enden auf . ! ?) — die Beschreibung kommt mit truncateAt:260, das letzte Stueck ist oft
   // ein Fetzen («…eine einfache Handhabung u..»); dazu keine Umschrift (fuer/ueber/Kuechenloeffel) und keine Auslassungspunkte.
   const satz = s.split(/(?<=[.!?])\s+/).find(x => x.length >= 30 && x.length <= 150 && /[.!?]$/.test(x) && !/\.\.|…/.test(x)
@@ -629,6 +632,34 @@ function stimmeDry(pid, th, hook, k, benefit) {
   } catch (e) { return 'ja, aber voiceover.py --dry scheitert: ' + String(e.message || e).slice(0, 80); }
 }
 
+// ---------------------------------------------------------------- Produktkarte (27.12.2026, Betreiber: «kannst du auch produktbild ergänzen»)
+// Die Schlusskarte zeigt ein Bild DIESES Shopify-Produkts (reel/produktkarte.py nimmt das erste ohne Text und ab 600 px).
+// Kein Bild / Abfrage gescheitert → Reel ohne Karte, nie kein Reel. KARTE_LOG: welches Reel mit welchem Bild (für die Messung).
+const KARTE_LOG = 'social/_produktkarte.tsv';
+// Gleicher Lieferantenfilm? (automation/reel/gleicher_film.py) → '' = neu oder nicht messbar, sonst «id (Anteil, Datum)»
+function filmGleich(datei, pid, quelle) {
+  const r = spawnSync('python3', ['automation/reel/gleicher_film.py', '--pruefen', datei, '--id', `cjreel-${pid}`, ...(quelle ? ['--quelle'] : [])], { encoding: 'utf8', timeout: 120000 });
+  if (r.status !== 5) return '';
+  try { const g = JSON.parse((r.stdout || '').trim().split('\n').pop()).gleich[0]; return `${g[1]} (${g[0]}, ${g[2]})`; } catch { return 'unbekannt'; }
+}
+function filmMerken(datei, pid, quelle) {
+  spawnSync('python3', ['automation/reel/gleicher_film.py', '--merken', datei, '--id', `cjreel-${pid}`, ...(quelle ? ['--quelle'] : [])], { encoding: 'utf8', timeout: 120000 });
+}
+async function karteDaten(k) {
+  if (process.env.PRODUKTKARTE === '0' || !k.gid) return null;
+  try {
+    const r = await gql(`query($id:ID!){ node(id:$id){ ... on Product { title media(first:10){ nodes{ mediaContentType ... on MediaImage { image{ url width height } } } } } } }`, { id: k.gid });
+    const bilder = (r?.data?.node?.media?.nodes || []).filter(m => m.mediaContentType === 'IMAGE' && m.image?.url && Math.min(m.image.width || 0, m.image.height || 0) >= 600).map(m => m.image.url);
+    return { bilder, titel: (r?.data?.node?.title || k.title || '').trim() };
+  } catch { return null; }
+}
+function karteMerken(id, karte) {
+  try {
+    if (!fs.existsSync(KARTE_LOG)) fs.writeFileSync(KARTE_LOG, 'zeit\tid\tkarte\tbeginn_s\tdauer_s\tbild_oder_grund\n');
+    fs.appendFileSync(KARTE_LOG, [new Date().toISOString(), id, karte?.ja ? 'ja' : 'nein', karte?.beginn ?? '', karte?.dauer ?? '', String(karte?.bild || karte?.grund || '').replace(/\s+/g, ' ').slice(0, 220)].join('\t') + '\n');
+  } catch {}
+}
+
 // ---------------------------------------------------------------- Neu rendern (23.09.2026)
 // NEU_RENDERN=1: Reels, die noch «ready» in der Queue stehen, mit der aktuellen Textebene neu bauen (Anlass:
 // Betreiber-Screenshot — Titel/Preis lagen unter TikToks Caption). Gleiche Datei, gleiche Adresse, keine neue
@@ -668,7 +699,8 @@ if (process.env.NEU_RENDERN === '1') {
         let dur = 0; try { dur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], { encoding: 'utf8' })); } catch {}
         const mw = musikWahl(thema(k.title), pid, k.title), musik = mw.datei;
         st = stimmeBauen(pid, th, hook, k, '');
-        const rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st });
+        const karte = await karteDaten({ gid: n.id, title: n.title });
+        const rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st, karte });
         if (!rb.ok) { console.log(`   ${pid}: schnitt Exit ${rb.code} — ${rb.grund}`); continue; }
         st = rb.st;
         // OHNE_PUSH = Sichtpruefung: nichts veroeffentlicht → auch kein Verlaufseintrag (sonst zaehlt die Lernschleife Test-Renders)
@@ -1121,10 +1153,23 @@ for (const k of reihe) {
     const quelleMerken = erg => { try { fs.appendFileSync(QUELLE_LOG, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\t${quelleTxt}\t${kurzIst}\t${erg}\t${kurzIst && kurzIst < SCHWACH_KURZ ? 'schwach<' + SCHWACH_KURZ : ''}\n`); } catch {} };
     let dur = 0; try { dur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], { encoding: 'utf8' })); } catch {}
     if (dur && dur < 3) { console.log('   Video kuerzer als 3 s'); continue; }
+    // 27.12.2026: Lieferanten hängen denselben Film an mehrere Produkte — am 22.12. lief derselbe Diamond-Painting-Film dreimal am selben Tag
+    // auf TikTok (Betreiber 06.07.: nie dasselbe Video zweimal). Rohfilm VOR dem Rendern vergleichen, sonst das nächste CJ-Video des Produkts.
+    let doppel = filmGleich(src, k.pid, true);
+    while (doppel && (k.weitere || []).length) {
+      const naechste = k.weitere.shift(); console.log(`   ↻ Film schon gezeigt (${doppel}) → nächstes CJ-Video des Produkts`);
+      fs.rmSync(src, { force: true });
+      if (laden(naechste, src, 'https://developers.cjdropshipping.com/')) { quelleTxt = 'cj-video-andere'; kurzIst = kurzeSeite(src); doppel = filmGleich(src, k.pid, true); }
+    }
+    if (doppel || !fs.existsSync(src)) {
+      console.log(`   ⛔ Film schon gezeigt: ${doppel} → kein Reel`);
+      fs.appendFileSync(TOR_ABGELEHNT, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\tFILM DOPPELT: ${doppel}\n`); quelleMerken('film-doppelt'); continue;
+    }
     const mw = musikWahl(th, k.pid, k.title), musik = mw.datei;
     console.log(`   Musik: ${musik} ab ${mw.start}s [${th}]`);
     st = stimmeBauen(k.pid, th, hook, k, benefit);
-    let rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st });
+    const karte = await karteDaten(k);
+    let rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st, karte });
     // 17.12.2026: Quelle ungeeignet (Exit 3) → die weiteren CJ-Videos desselben Produkts (schon in der Antwort, keine neue CJ-Frage).
     // Gleiche Tore (schnitt.py, Meisterwerk, Fremdmarke, Jury) — nur eine andere Quelle. Exit 4/1 nicht: das ist kein Quellen-Urteil.
     for (let wi = 0; !rb.ok && rb.code === 3 && wi < (k.weitere || []).length; wi++) {
@@ -1132,8 +1177,9 @@ for (const k of reihe) {
       fs.rmSync(src, { force: true });
       if (!laden(k.weitere[wi], src, 'https://developers.cjdropshipping.com/')) { console.log(`   ↻ CJ-Video ${wi + 2}/${k.weitere.length + 1}: Download leer`); continue; }
       quelleTxt = `cj-video${wi + 2}`; kurzIst = kurzeSeite(src);
+      if (filmGleich(src, k.pid, true)) { console.log(`   ↻ CJ-Video ${wi + 2}: Film schon gezeigt`); continue; }
       console.log(`   ↻ CJ-Video ${wi + 2}/${k.weitere.length + 1}: ${k.weitere[wi].slice(0, 70)} (${kurzIst} px)`);
-      rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st });
+      rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st, karte });
     }
     if (!rb.ok) {
       console.log(`   ⛔ schnitt Exit ${rb.code}: ${rb.grund} → nicht in die Queue`);
@@ -1143,21 +1189,32 @@ for (const k of reihe) {
     }
     st = rb.st;
     if (!fs.existsSync(out) || fs.statSync(out).size < 100000) { console.log('   Render fehlgeschlagen'); continue; }
+    console.log(rb.karte?.ja ? `   Produktkarte: ab ${rb.karte.beginn}s, ${rb.karte.dauer}s (${String(rb.karte.bild).split('/').pop().slice(0, 50)})` : `   ohne Produktkarte: ${rb.karte?.grund || '—'}`);
     const tor = torPruefen(out, k.price);
     if (tor.rc !== 0) {
       console.log(`   ⛔ Meisterwerk-Tor: ${tor.gruende.join(' · ')} → nicht in die Queue`);
       if (tor.rc === 4) { fs.appendFileSync(TOR_ABGELEHNT, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\t${tor.gruende.join(' · ')}\n`); quelleMerken('meisterwerk-4'); }
       continue;
     }
+    // fertiges Reel gegen die fertigen Reels (deren Rohfilme liegen nicht mehr vor)
+    { const d = filmGleich(out, k.pid, false);
+      if (d) { console.log(`   ⛔ Film schon gezeigt: ${d} → nicht in die Queue`);
+        fs.appendFileSync(TOR_ABGELEHNT, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\tFILM DOPPELT: ${d}\n`); quelleMerken('film-doppelt'); continue; } }
     // 16.12.2026: Fremdmarken-Tor (automation/reel/fremdmarke.py) — «julystar» auf dem Lipliner-Reel CJKH288803101AZ las weder die OCR
     // von schnitt.py noch die Jury (4 Standbilder, Herstellername erlaubt). Exit 5 = Marke im Bild → dauerhaft ins Tor-Ledger (Quelle),
     // Exit 2 = kein Urteil → weiter (die Jury am Poster bleibt Tor).
-    { const fm = spawnSync('python3', ['automation/reel/fremdmarke.py', out], { encoding: 'utf8', timeout: 300000 });
+    { const fm = spawnSync('python3', ['automation/reel/fremdmarke.py', out, ...(rb.karte?.ja ? ['--karte'] : [])], { encoding: 'utf8', timeout: 300000 });
       const fz = (fm.stdout || '').trim().split('\n').pop() || '';
       if (fm.status === 5) {
         let mk = ''; try { mk = (JSON.parse(fz).marken || []).join(', '); } catch {}
         console.log(`   ⛔ Fremdmarke im Bild: ${mk} → nicht in die Queue`);
         fs.appendFileSync(TOR_ABGELEHNT, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\tFREMDMARKE: ${mk.slice(0, 80)}\n`); quelleMerken('fremdmarke');
+        continue;
+      }
+      if (fm.status === 6) {   // 27.12.2026: Film und Shopbild zeigen verschiedene Ware (Tiger-Film für ein Set mit Baufahrzeugen)
+        let v = {}; try { v = JSON.parse(fz); } catch {}
+        console.log(`   ⛔ Film zeigt anderes Produkt: ${v.film} ≠ ${v.shopbild} → nicht in die Queue`);
+        fs.appendFileSync(TOR_ABGELEHNT, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\tFILM ZEIGT ANDERES PRODUKT: ${String(v.film || '').replace(/\s+/g, ' ').slice(0, 90)}\n`); quelleMerken('anderes-produkt');
         continue;
       }
       console.log(`   Fremdmarken-Tor: ${fm.status === 0 ? 'sauber' : `kein Urteil (Exit ${fm.status}) — Jury entscheidet`}`); }
@@ -1205,7 +1262,9 @@ for (const k of reihe) {
     // 13.10.2026 (R1 Schritt 6): BEIDE Schlüssel ins gebaut-Ledger — Kennung und echte pid
     fs.appendFileSync(LEDGER, k.pid + '\n' + (k.cjpid !== k.pid ? k.cjpid + '\n' : '')); gebaut.add(k.pid); gebaut.add(k.cjpid);
     fs.writeFileSync('/tmp/_reel_last_music', musik); musikMerken(`cjreel-${k.pid}`, mw, th, st); quelleMerken('ready');
-    gitPush([CSV, LEDGER, KEINVIDEO, VERLAUF, QUELLE_LOG], `Reel-Queue: ${k.pid} ready (Quelle ${quelleTxt})`);
+    karteMerken(`cjreel-${k.pid}`, rb.karte);
+    filmMerken(src, k.pid, true); filmMerken(out, k.pid, false);
+    gitPush([CSV, LEDGER, KEINVIDEO, VERLAUF, QUELLE_LOG, KARTE_LOG, 'social/_film', 'social/_produktbild_urteil.jsonl'].filter(f => fs.existsSync(f)), `Reel-Queue: ${k.pid} ready (Quelle ${quelleTxt})`);
     made++; console.log(`   ✅ Reel ${made}/${BATCH} → queue (${url.slice(-40)})`);
   } catch (e) { console.log('   Fehler:', String(e.message || e).slice(0, 120)); }
   finally { fs.rmSync(src, { force: true }); fs.rmSync(srcCj, { force: true }); fs.rmSync(out, { force: true }); fs.rmSync(`/tmp/reelbuild/vo_${k.pid}.wav`, { force: true }); }

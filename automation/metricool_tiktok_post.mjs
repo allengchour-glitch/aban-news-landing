@@ -393,6 +393,19 @@ if (NETZ === 'youtube') console.log(`  YouTube-Titel: ${ytTitel}`);
 // «(Link in Bio)» und keine Folge-Aufforderung (7 Follower, 659 Reel-Aufrufe → 0 Follows). Jetzt zwei Posts: IG mit IG-Text,
 // FB-Reel mit klickbarem Produktlink + Folge-Zeile (lib/fb_text.mjs). Metricool kennt keinen Text je Netz.
 const fbReelText = mitFolgen(fbText(text, produktUrl, 'reel'));
+// 27.12.2026 (Betreiber: «kannst du auch produktbild ergänzen»): Titelbild im Profilraster = die Karte mit dem echten Produktbild
+// am Schluss des Reels (reel/produktkarte.py, Ledger social/_produktkarte.tsv). Ohne Karte bleibt es beim ersten Bild des Films.
+// Metricool-Feld videoCoverMilliseconds gilt für IG-Reel, FB-Reel und TikTok-Business; nicht für YouTube senden (Shorts-Titelbild
+// nur auf freigeschalteten Kanälen, sonst lehnt Metricool den ganzen Beitrag ab).
+const coverMs = (() => {
+  if (NETZ === 'youtube' || process.env.PRODUKT_COVER === '0') return 0;
+  try {
+    const z = fs.readFileSync('social/_produktkarte.tsv', 'utf8').split('\n').map(l => l.split('\t')).filter(s => s[1] === id && s[2] === 'ja').pop();
+    const ab = z ? parseFloat(z[3]) : NaN, dauer = z ? parseFloat(z[4]) : NaN;
+    return Number.isFinite(ab) && Number.isFinite(dauer) ? Math.round((ab + Math.min(1.05, dauer * 0.6)) * 1000) : 0;
+  } catch { return 0; }
+})();
+if (coverMs) console.log(`  Titelbild: Produktkarte bei ${(coverMs / 1000).toFixed(2)} s`);
 function bauBody(media, nur) {
   const netze = nur ? [{ network: nur }] : (NETZ === 'instagram' ? [{ network: 'instagram' }, { network: 'facebook' }] : [{ network: NETZ }]);
   const body = { publicationDate: { dateTime, timezone: TZ }, text: nur === 'facebook' ? fbReelText : text, providers: netze, media: [media],
@@ -406,6 +419,7 @@ function bauBody(media, nur) {
                                                madeForKids: false, notifySubscribers: true, isAiGeneratedContent: false, tags: ytTags };
   if (NETZ === 'instagram' && nur !== 'facebook') body.instagramData = { autoPublish: true, type: 'REEL', showReelOnFeed: true, isAiGenerated: false };
   if (NETZ === 'instagram' && nur !== 'instagram') body.facebookData = { type: 'REEL' };
+  if (coverMs) body.videoCoverMilliseconds = coverMs;
   if (SMARTLINK_ID && linkUtm) body.smartLinkData = { targetUrl: linkUtm, ids: [Number(SMARTLINK_ID)] };
   return body;
 }
@@ -447,9 +461,14 @@ try {
   if (ERS && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(ERS.zeit)) throw new Error('ERSETZE_ZEIT fehlt/unlesbar');
   const planen = async body => {
     if (ERS) { body.publicationDate.dateTime = ERS.zeit; body.id = Number(ERS.id); if (ERS.uuid) body.uuid = ERS.uuid; console.log(`♻️ ersetzt Metricool-Post ${ERS.id} (Termin ${ERS.zeit} bleibt)`); }
-    const r = await fetch(`${BASE}/v2/scheduler/posts${ERS ? '/' + ERS.id : ''}?userId=${USER}&blogId=${BLOG}`, { method: ERS ? 'PUT' : 'POST',
+    const senden = () => fetch(`${BASE}/v2/scheduler/posts${ERS ? '/' + ERS.id : ''}?userId=${USER}&blogId=${BLOG}`, { method: ERS ? 'PUT' : 'POST',
       headers: { 'X-Mc-Auth': TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const rt = await r.text();
+    let r = await senden(), rt = await r.text();
+    // Das Titelbild ist eine Zugabe: lehnt Metricool es ab (VIDEO_THUMBNAIL_NOT_APPLICABLE), geht der Beitrag ohne raus.
+    if (!r.ok && body.videoCoverMilliseconds && r.status === 400 && /cover|thumbnail/i.test(rt)) {
+      console.log(`   Titelbild abgelehnt (${rt.slice(0, 120)}) → ohne Titelbild`);
+      delete body.videoCoverMilliseconds; r = await senden(); rt = await r.text();
+    }
     if (!r.ok) throw new Error(`schedule ${r.status}: ${rt.slice(0, 300)}`);
     try { const j = JSON.parse(rt); return String(j.data?.id || j.id || ''); } catch { return ''; }
   };

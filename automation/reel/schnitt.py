@@ -77,6 +77,20 @@ REPO = os.path.abspath(os.path.join(HIER, '..', '..'))
 MUSIK_DIR = os.path.join(REPO, 'automation', 'music')
 sys.path.insert(0, HIER)
 import overlay as ov  # noqa: E402  (nur Bausteine importieren: font, spaced, wrap, text_cx, Konstanten — NICHT aendern)
+import schriften  # noqa: E402  (Fontshare zur Laufzeit, 27.12.2026; Rueckfall Inter Display aus dem Repo)
+
+
+# 27.12.2026: Der Motor zeichnete seine Texte bis heute in DejaVu — der Schriftwechsel vom 20.12. (Werbestil §4 Punkt 6) traf nur
+# overlay.py/make_reel.sh, nicht diese Datei. Jetzt EINE Stelle fuer alle Textebenen: Clash Display (Hook, Preis), General Sans
+# (Titel, Fusszeile); ohne Netz Inter Display. Fehlt eine Glyphe, setzt ov.sicher() die Zeile in DejaVu.
+def schrift(rolle, px):
+    if rolle == 'preis':
+        return ov.font(schriften.pfad('anzeige', 700) or ov.F_SANS_XB, px)
+    if rolle == 'hook':
+        return ov.font(schriften.pfad('anzeige', 600) or ov.F_SANS_XB, px)
+    if rolle == 'fuss':
+        return ov.font(schriften.pfad('text', 500) or ov.F_SANS_B, px)
+    return ov.font(schriften.pfad('text', 600) or ov.F_SANS_B, px)
 
 FF = shutil.which('ffmpeg') or 'ffmpeg'
 THREADS = str(os.environ.get('SCHNITT_THREADS', '2'))
@@ -1395,6 +1409,7 @@ ZONEN = {
 }
 KOPF_H = 130               # Kopfleiste oben .. oben+130 (wie overlay.KOPF_Y 200-330)
 HOOK_OFS = 150             # Hook-Kasten ab oben+150, Hoehe 56 + 72 je Zeile
+HOOK_PX = 60               # Clash Display Semibold (27.12.; vorher DejaVu Bold 58)
 INFO_H = 270               # Infofeld/CTA unten-270 .. unten (wie overlay.FUSS_Y 1170-1440)
 
 
@@ -1473,11 +1488,11 @@ def _ocr_fenster_sauber(quelle, e, fenster, i, zeiten=None):
 
 
 def _hook_zeilen(hook):
-    """Zeilenzahl des Hook-Kastens (wie text_ebenen: Bold 58, Breite 880, hoechstens 2 Zeilen)."""
+    """Zeilenzahl des Hook-Kastens (wie text_ebenen: Schrift «hook» 60, Breite 880, hoechstens 2 Zeilen)."""
     if not hook:
         return 0
     d = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
-    return len(ov.wrap(d, hook, ov.font(ov.F_BOLD, 58), 880, 2))
+    return len(ov.wrap(d, hook, schrift('hook', HOOK_PX), 880, 2))
 
 
 def _einstieg_waehlen(quelle, alle, best, produkt, L, k=6, vision_n=4, vor_min=None):
@@ -2363,6 +2378,7 @@ def text_ebenen(ordner, titel1='', titel2='', preis='', hook='', zone='organisch
         kasten.setdefault(name, []).append(list(d.textbbox(xy, s, font=f)))
 
     def text_mitte(name, d, cx, y, s, f, fill, schatten=True):
+        f = ov.sicher(f, s)
         w = d.textlength(s, font=f); x = cx - w / 2
         if schatten:
             d.text((x + 2, y + 3), s, font=f, fill=(0, 0, 0, 160))
@@ -2380,7 +2396,7 @@ def text_ebenen(ordner, titel1='', titel2='', preis='', hook='', zone='organisch
     # Hook
     hk = neu()
     if hook:
-        d2 = ImageDraw.Draw(hk); fH = ov.font(ov.F_BOLD, 58)
+        d2 = ImageDraw.Draw(hk); fH = schrift('hook', HOOK_PX)
         breite = min(880, Z['rechts'] - Z['links'] - 120)
         zeilen = ov.wrap(d2, hook, fH, breite, 2)
         hy = oben + 150; hgt = 56 + 72 * len(zeilen)
@@ -2390,7 +2406,7 @@ def text_ebenen(ordner, titel1='', titel2='', preis='', hook='', zone='organisch
             text_mitte('hook', d2, W / 2, yy, z, fH, ov.GOLD); yy += 72
     # Info: Titel (2 Zeilen), Preis, Fusszeile — links der Knopfleiste zentriert (CX_FUSS)
     fy = unten - INFO_H
-    fT = ov.font(ov.F_BOLD, 46)
+    fT = schrift('titel', 46)
     maxw = 2 * min(cx - Z['links'] - 40, Z['fuss_rechts'] - cx - 20)
     fuss = 'luxestyle.ch · Klarna & TWINT · Gratis Versand ab CHF 50'     # Wortlaut wie overlay.main (keine neue Zusage)
 
@@ -2406,13 +2422,13 @@ def text_ebenen(ordner, titel1='', titel2='', preis='', hook='', zone='organisch
         for z in zl:
             text_mitte(name, d3, cx, y, z, fT, ov.WHITE); y += 54
         if preis:
-            text_mitte(name, d3, cx, y + 2, preis, ov.font(ov.F_BOLD, 68), ov.GOLD)
+            text_mitte(name, d3, cx, y + 2, preis, schrift('preis', 70), ov.GOLD)
         y += 84
-        gr = 34 if fett else 30
-        fnt = ov.F_BOLD if fett else ov.F_REG
-        while gr > 24 and d3.textlength(fusstext, font=ov.font(fnt, gr)) > maxw:
+        gr = 36 if fett else 33
+        rolle = 'titel' if fett else 'fuss'
+        while gr > 24 and d3.textlength(fusstext, font=schrift(rolle, gr)) > maxw:
             gr -= 1
-        text_mitte(name, d3, cx, min(y, unten - gr - 12), fusstext, ov.font(fnt, gr),
+        text_mitte(name, d3, cx, min(y, unten - gr - 12), fusstext, schrift(rolle, gr),
                    (255, 255, 255, 255) if fett else (235, 235, 235, 255), schatten=bool(fett))
         return im, zl
     inf, zeilen = info_ebene('info', fuss, False)
@@ -2424,8 +2440,8 @@ def text_ebenen(ordner, titel1='', titel2='', preis='', hook='', zone='organisch
     d4.rectangle((cx - 100, fy + 16, cx + 100, fy + 20), fill=ov.GOLD)
     y = fy + 40
     if preis:
-        text_mitte('cta', d4, cx, y, preis, ov.font(ov.F_BOLD, 76), ov.GOLD); y += 100
-    text_mitte('cta', d4, cx, y, 'Link in Bio · luxestyle.ch', ov.font(ov.F_BOLD, 44), ov.WHITE)
+        text_mitte('cta', d4, cx, y, preis, schrift('preis', 80), ov.GOLD); y += 100
+    text_mitte('cta', d4, cx, y, 'Link in Bio · luxestyle.ch', schrift('titel', 44), ov.WHITE)
     pfade = {}
     for name, im in (('kopf', k), ('hook', hk), ('info', inf), ('infocta', infc), ('cta', ct)):
         pfade[name] = os.path.join(ordner, f'ebene_{name}.png'); im.save(pfade[name])

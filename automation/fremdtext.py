@@ -19,6 +19,7 @@ Wörter per Kontaktbogen 8/8 echter Werbetext («Chewing sound», «17.7 Inch - 
 Aus Python: from fremdtext import woerter, montiert, woerter_url
 """
 import os, re, subprocess, sys, tempfile
+os.environ.setdefault('OMP_THREAD_LIMIT', '1')   # tesseract: 1 Thread — vier bremsen sich unter Last aus (39 s je Bild, gemessen 27.12.)
 
 GRENZE = 4
 
