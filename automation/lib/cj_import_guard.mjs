@@ -2,6 +2,7 @@ import { sperrTags } from './kanal_sperren.mjs';
 import { titelDeutschGenug } from './seo_titel.mjs';
 import { pruefeDeText } from './storefront_sprache.mjs';
 import { silberFeingehalt, belegText } from './silber_feingehalt.mjs';
+import { rechtSperre } from './recht_sperre.mjs';
 
 export const CJ_IMPORT_STATUS = 'DRAFT';
 export const CJ_IMPORT_SPERRTAG = 'compliance-pruefen';
@@ -100,6 +101,8 @@ export function pruefeCjImportText({ sourceTitle, title, html } = {}) {
   // 17.11.2026: Silber-Feingehaltsangaben (925, S925, Sterling, 999 Silber …) sind bis zur Antwort der Edelmetallkontrolle nicht im Verkauf.
   const silber = silberFeingehalt({ title, description: html });
   if (silber.treffer) gruende.push(`Text nennt eine Silber-Feingehaltsangabe (Edelmetallkontrolle): ${belegText(silber)}`);
+  // 27.12.2026: in der Schweiz verbotene oder nachweispflichtige Geräte (Radarwarner, Laserpointer, IPL, Funkgeräte …), Regeln und Quellen in recht_sperre.mjs
+  for (const r of rechtSperre({ title: `${title} | ${sourceTitle}`, description: html })) gruende.push(`Rechtssperre ${r.kennung}: ${r.grund}`);
   if (norm(sourceTitle) && norm(sourceTitle) === norm(title)) {
     gruende.push('Titel entspricht unveraendert dem englischen CJ-Original');
   }

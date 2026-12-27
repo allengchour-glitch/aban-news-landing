@@ -29,6 +29,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sperrTags } from './lib/kanal_sperren.mjs';
 import { silberFeingehalt, belegText } from './lib/silber_feingehalt.mjs';
+import { rechtSperre } from './lib/recht_sperre.mjs';
 import { kanaeleAusReferenz } from './grind2.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
@@ -91,6 +92,7 @@ export function tore(p, { kanaele = null, minPreis = MIN_PREIS } = {}) {
   const skus = vs.map(v => String(v.sku || '').trim());
   const erstes = bs[0]?.image;
   const sf = silberFeingehalt({ title: p.title, description: html, options: (p.options || []) });
+  const rs = rechtSperre({ title: p.title, description: html });
   return [
     { name: 'Status ENTWURF', vorab: true, ok: p.status === 'DRAFT', detail: p.status },
     { name: 'Marken grind2 und cj-real', vorab: true, ok: t.includes('grind2') && t.includes('cj-real') },
@@ -105,6 +107,8 @@ export function tore(p, { kanaele = null, minPreis = MIN_PREIS } = {}) {
     { name: `Tag ${TAG_OFFEN} weg`, ok: !t.includes(TAG_OFFEN) },
     // 17.11.2026: Silber-Feingehaltsangaben («925», «Sterling» …) sind bis zur Antwort der Edelmetallkontrolle nicht im Verkauf (dropship/silber-bazg-1711/README.md)
     { name: 'keine Silber-Feingehaltsangabe im Text', vorab: true, ok: !sf.treffer, detail: sf.treffer ? belegText(sf) : '' },
+    // 27.12.2026: in der Schweiz verbotene oder nachweispflichtige Geräte, Regeln und Quellen in lib/recht_sperre.mjs
+    { name: 'keine Rechtssperre', vorab: true, ok: rs.length === 0, detail: rs.map(r => r.grund).join('; ') },
   ];
 }
 

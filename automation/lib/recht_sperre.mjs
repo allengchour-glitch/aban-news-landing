@@ -1,0 +1,54 @@
+/**
+ * Rechtssperre: Artikel, die in der Schweiz verboten sind oder ohne Nachweis nicht verkauft werden dürfen.
+ *
+ * Anlass (27.12.2026): Beim Durchsehen der Taschen fiel ein Laserpointer auf. Die Suche über den ganzen Katalog fand
+ * 72 aktive Artikel, die nicht in den Verkauf gehören: Radarwarner, Laserpointer, Handy-Signalverstärker, Funkgeräte mit
+ * 8 bis 10 Watt, IPL- und Laser-Haarentferner, farbige Kontaktlinsen, Motorradhelme ohne ECE-Angabe, Kakerlaken-Köder …
+ * Die alte Import-Prüfung kannte nur Silber, Sperr-Tags und die Sprache.
+ *
+ * Quellen (gelesen 27.12.2026):
+ *  - Laserpointer: BAG, bag.admin.ch/de/laserpointer («Nur Klasse 1 ist in der Schweiz erlaubt», auch Anbieten verboten; V-NISSG)
+ *  - IPL-Haarentferner, farbige Kontaktlinsen, Geräte gegen Fettgewebe: Swissmedic, Merkblatt «Produkte ohne medizinische
+ *    Zweckbestimmung» (MepV Anhang 1, Konformität nach MDR und Schweizer Bevollmächtigter nötig)
+ *  - Störsender: BAKOM, bakom.admin.ch/de/stoersender-jammer (auch Anbieten und Besitz verboten, Art. 32b FMG)
+ *  - Radarwarner: Art. 98a SVG (Einführen, Anpreisen, Verkaufen strafbar)
+ * Die übrigen Gruppen sind Vorsicht: ohne Nachweis (ECE, EN 14604, Biozid-Zulassung, Inhaltsstoffe) kommt nichts in den Verkauf.
+ *
+ * Geprüft wird vor allem der TITEL. Die Beschreibung zählt nur bei den eindeutigen Wörtern, sonst träfe es Zubehör
+ * («passt auch für Funkgeräte»). Zubehör (Rucksack für Motorradhelme, Behälter für Kontaktlinsen) ist ausgenommen.
+ */
+const ZUBEHOER = '(?:rucks[aä]ck\\p{L}*|tasche\\p{L}*|beutel|h[üu]lle\\p{L}*|etui\\p{L}*|halter\\p{L}*|halterung\\p{L}*|wandhalter\\p{L}*|st[äa]nder|headset\\p{L}*|kopfh[öo]rer\\p{L}*|schloss|aufkleber|akku\\p{L}*|batterie\\p{L}*|ladeger[äa]t\\p{L}*|antenne\\p{L}*|clip\\p{L}*|beh[äa]lter|dose\\p{L}*|box|case|pinzette\\p{L}*|sauger|reiniger|reinigungs\\p{L}*|lichtleiste|visier|landeplatz|propeller\\p{L}*|ersatz\\p{L}*|filter\\p{L}*|kabel\\p{L}*|poster|puzzle|kost[üu]m\\p{L}*|figur\\p{L}*|anh[äa]nger)';
+const R = (s, f = 'iu') => new RegExp(s, f);
+/** [Kennung, Grund, Muster im Titel, Ausnahme im Titel, Muster auch in der Beschreibung] */
+export const REGELN = [
+  ['radarwarner', 'Radarwarner sind verboten (Art. 98a SVG)', R('(?:radar|blitzer)[ -]?(?:warn|melder|detektor)|radar detector'), null, R('radar[ -]?warner|blitzer[ -]?warner')],
+  ['stoersender', 'Störsender sind verboten (Art. 32b FMG)', R('st[öo]e?rsender|(?<!\\p{L})jammer(?!\\p{L})|gps[ -]?blocker'), null, R('st[öo]e?rsender')],
+  ['laserpointer', 'Laserpointer über Klasse 1 sind verboten (V-NISSG)', R('laser[ -]?(?:pointer|stift|zeiger|spielzeug)|katzen[ -]?laser|laser[ -]?pen(?!\\p{L})'), R('nivellier|entfernungsmess|distanz'), null],
+  ['repeater', 'Handy-Signalverstärker dürfen nur Netzbetreiber einsetzen (BAKOM)', R('(?:handy|mobilfunk|gsm|lte|[45]g)[ -]?(?:signal)?[ -]?(?:verst[äa]rker|repeater|booster)'), null, R('gsm[ -]?repeater|mobilfunk[ -]?repeater')],
+  ['funkgeraet', 'Funkgerät ohne Nachweis der erlaubten Frequenzen (BAKOM)', R('walkie|funkger[äa]e?t|handfunk|(?<!\\p{L})sprechfunk(?!tion)|cb[ -]?funk|baofeng|two[ -]?way radio'), R(ZUBEHOER), null],
+  ['ipl', 'IPL- und Laser-Haarentferner brauchen einen Konformitätsnachweis (MepV Anhang 1)', R('(?<!\\p{L})ipl(?!\\p{L})|laser.{0,30}(?:haarentfern|epilier)|(?:haarentfern|epilier).{0,40}(?:laser|lichtimpuls|impulslicht)'), null, null],
+  ['kontaktlinsen', 'Kontaktlinsen brauchen einen Konformitätsnachweis (MepV Anhang 1)', R('kontaktlinse'), R(ZUBEHOER), null],
+  ['fett', 'Geräte gegen Fettgewebe brauchen einen Konformitätsnachweis (MepV Anhang 1)', R('kavitation|kryolipo|lipolyse|fett[ -]?weg|fettabsaug'), null, null],
+  ['nadelgeraet', 'Nadelgerät für die Haut: Hygiene und Konformität nicht belegt', R('micro[ -]?needling.{0,20}(?:ger[äa]e?t|pen|stift)|derma[ -]?pen|hyaluron[ -]?pen|plasma[ -]?pen'), null, null],
+  ['motorradhelm', 'Motorradhelm ohne ECE-Nachweis', R('(?:motorrad|roller|integral|jet)[ -]?helm'), R(ZUBEHOER), null],
+  ['rauchmelder', 'Rauch- oder CO-Melder ohne Prüfnachweis (EN 14604/EN 50291)', R('rauch[ -]?(?:warn)?[ -]?melder|(?<!\\p{L})co[ -]?(?:warn)?melder|kohlenmonoxid.{0,12}melder'), null, null],
+  ['biozid', 'Schädlings- und Insektenmittel brauchen eine Zulassung (Biozidprodukteverordnung)', R('(?:kakerlaken|schaben|ameisen|ratten|m[äa]use|wespen|insekten|m[üu]cken|zecken|floh)[ -]?(?:k[öo]der|gift|gel|spray|pulver)|insektizid|pestizid(?![ -]?entfern)|(?:m[üu]cken|insekten|zecken|floh)[ -]?(?:abwehr|schutz)[ -]?(?:armband|halsband|spray|[öo]l)(?!\\p{L}{3})'), R('ultraschall|angel|kunstk[öo]der'), null],
+  ['ozon', 'Ozon-Gerät: gesundheitsschädlich in Wohnräumen, kein Nachweis', R('ozon[ -]?(?:generator|erzeuger|desinfektion|luftreiniger gegen)|ozon.{0,16}sterilis'), R('k[üu]hlschrank|obst|gem[üu]se|deodorizer|box'), null],
+  ['uvc', 'Offene UV-C-Lampe: gefährlich für Augen und Haut', R('uv[ -]?c?[ -]?(?:desinfektions|sterilisations|keimt[öo]tungs)[ -]?(?:lampe|birne|r[öo]hre).{0,20}(?:e27|e14|ozon|raum|\\d{2} ?w)'), null, null],
+  ['heilmittel', 'Heilversprechen im Titel (Heilmittelgesetz)', R('h[äa]morrho|krampfader|(?<!\\p{L})warze|nagelpilz|fusspilz|psoriasis|schuppenflechte|arthrose|arthritis|(?<!\\p{L})gicht|rheuma|augentropf|ohrentropf|nasenspray|(?<!\\p{L})(?:heil|gelenk|schmerz)\\p{L}*[ -]?salbe'), R('modell|kost[üu]m'), null],
+  ['tattoofarbe', 'Tätowierfarbe ohne Nachweis der Inhaltsstoffe', R('(?:tattoo|t[äa]towier|permanent[ -]?make[ -]?up)[ -]?(?:farbe|tinte|pigment)'), R('tempor[äa]r|abwaschbar|aufkleb'), null],
+  ['hundehalsband', 'Strom-, Stachel- und Anti-Bell-Halsbänder dürfen nicht benutzt werden (Art. 76 TSchV)', R('(?:elektro|strom|stachel|schock|teletakt|erziehungs|w[üu]rge|spr[üu]h)[ -]?hals(?:band|b[äa]nder)|anti[ -]?bell|bell[ -]?stopp'), null, R('stromimpuls.{0,40}hund|hund.{0,60}stromimpuls|stachelhalsband')],
+  ['zahnbleiche', 'Zahnaufheller: Gehalt an Wasserstoffperoxid nicht belegt (Kosmetikverordnung)', R('zahn[ -]?(?:aufhell|bleich)|zahnweiss(?!e)|bleaching'), null, null],
+  ['drohne', 'Drohne: Klassenangabe nach BAZL nicht geklärt', R('(?:^|[^\\p{L}])(?:\\p{L}+[ -])?(?:mini|falt|kamera|spielzeug|gps)?[ -]?(?:drohne|quadrocopter|quadcopter)(?:$|[^\\p{L}])'), R(ZUBEHOER), null],
+  ['spielesammlung', 'Konsole mit vorinstallierten Spielen (Urheberrecht)', R('(?:konsole|handheld|gamepad|game[ -]?stick).{0,60}\\d{2,6}\\p{P}?\\d{0,3} ?(?:\\+ ?)?(?:spiele|games)|\\d{3,6} ?(?:\\+ ?)?(?:spiele|games).{0,40}(?:konsole|handheld|stick)'), null, null],
+];
+const klar = v => String(v ?? '').normalize('NFC').replace(/<[^>]+>/g, ' ').replace(/[\u2010-\u2012\u00ad]/g, '-').replace(/\s+/g, ' ').trim();
+/** Treffer zu Titel und Beschreibung: [{kennung, grund}] (leer = keine Sperre) */
+export function rechtSperre({ title = '', description = '' } = {}) {
+  const t = klar(title), d = klar(description), aus = [];
+  for (const [kennung, grund, imTitel, ausnahme, imText] of REGELN) {
+    if (ausnahme && ausnahme.test(t)) continue;
+    if (imTitel.test(t) || (imText && imText.test(d))) aus.push({ kennung, grund });
+  }
+  return aus;
+}

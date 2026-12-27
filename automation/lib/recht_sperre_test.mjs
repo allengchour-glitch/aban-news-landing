@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { rechtSperre, REGELN } from './recht_sperre.mjs';
+let n = 0;
+const ja = (k, ...L) => { for (const t of L) { n++; assert.ok(rechtSperre({ title: t }).some(x => x.kennung === k), `muss sperren (${k}): ${t}`); } };
+const nein = (...L) => { for (const t of L) { n++; assert.deepEqual(rechtSperre({ title: t }), [], `darf nicht sperren: ${t}`); } };
+// Titel, die am 27.12.2026 wirklich im Shop standen
+ja('radarwarner', 'Radarwarner mit LED-Anzeige', 'Blitzer-Warner fürs Auto');
+ja('stoersender', 'Mini Störsender', 'GPS-Blocker fürs Auto', 'Signal Jammer');
+ja('laserpointer', 'Laserpointer mit USB-Ladefunktion und Lichteffekten', 'Laser-Spielzeug', 'Laser Pen grün');
+ja('repeater', 'Handy-Signalverstärker für Zuhause', 'GSM Repeater 900 MHz', '4G Booster');
+ja('funkgeraet', 'UV-16PLUSpro Outdoor Funkgerät 10W', 'Walkie-Talkie mit Frequenz-Scanning', 'Outdoor Handfunkgerät 50 Mini Pilot Version', 'Mini-Walkie-Talkie-Set für Kinder (2 Stück)');
+ja('ipl', 'IPL-Haarentfernungsgerät für Damen', 'Laser-Epiliergerät für Ganzkörper', 'Haarentfernungsgerät mit Lichtimpuls-Technologie', 'Multifunktionaler Laser zur Haarentfernung', 'IPL Akne Entferner mit blauem Licht');
+ja('kontaktlinsen', 'Mini Series Tageskontaktlinsen – Gold-Powder', 'Farbige Kontaktlinsen');
+ja('fett', 'Kavitations- und Ultraschall-Körperpflegegerät', 'Ultraschall-Fett-weg-Armband aus Silikon');
+ja('nadelgeraet', 'Microneedling-Gerät DG04 mit zwei Akkus', 'Elektrisches Microneedling-Gerät für die Hautpflege');
+ja('motorradhelm', 'Motorradhelm mit Doppelscheibe', 'Ganzjahres E-Motorradhelm für Paare');
+ja('rauchmelder', 'Rauchmelder mit Funkübertragung · 9 V', 'CO-Melder digital', 'Kohlenmonoxidmelder für den Haushalt');
+ja('biozid', 'Kakerlaken-Köder-Set', 'Insektenabwehr-Halsband', 'Mückenabwehr-Armband für Kinder', 'Ameisen-Gel');
+ja('ozon', 'Ozon-Generator zur Sterilisation & Geruchsentfernung', 'Ozon-Desinfektionsgerät für den Haushalt');
+ja('uvc', 'UV-Desinfektionslampe E27', 'UV-Desinfektionslampe mit Ozonsterilisation');
+ja('heilmittel', 'Gelenkpflege Salbe', 'Creme gegen Hämorrhoiden', 'Stift gegen Warzen', 'Nagelpilz-Lösung');
+ja('tattoofarbe', 'Brow Line Tattoo-Farbe 7 g');
+ja('hundehalsband', 'Anti-Bell-Halsband mit Vibration', 'Stachelhalsband für Hunde', 'Erziehungshalsband mit Fernbedienung');
+ja('zahnbleiche', 'Zahnaufhellungs-Gelstift (4er-Pack)');
+ja('drohne', 'Faltbare Mini-Drohne mit Kamera', 'GPS-Drohne S20', 'Quadrocopter für Einsteiger');
+ja('spielesammlung', 'Retro-Konsole mit 10000 Spielen'.replace('Spielen', 'Spiele'), 'Handheld mit 500 Spiele-Klassikern');
+// Beschreibung zählt nur bei eindeutigen Wörtern
+n++; assert.equal(rechtSperre({ title: 'Anzeige fürs Auto', description: '<p>Funktioniert als Radarwarner.</p>' })[0]?.kennung, 'radarwarner');
+n++; assert.deepEqual(rechtSperre({ title: 'Rucksack', description: '<p>Mit Fach für Funkgerät und Motorradhelm.</p>' }), []);
+// Verwechslungen: diese Titel stehen zu Recht im Shop
+nein('Schwarze Lederstiefel mit weichem Sohlenabsatz', '24er Set Schwarze Schmetterling Press-On Nägel', 'Motorradhelm-Rucksack mit Carbon-Muster', 'Bluetooth Headset für Motorradhelme', 'Motorradhelm-Wandhalter',
+  'Behälter für Kontaktlinsen', 'Walkie-Talkie Batteriebox', 'Grünlicht 12-Linien Laser-Nivelliergerät', 'Laser-Entfernungsmessgerät', 'WLAN-Signalverstärker mit zwei Netzwerkanschlüssen', 'Autoradio Signalverstärker', 'Verstärker für Kabel-TV und Antenne, 20 dB',
+  'Ultraschall Mückenarmband für Outdoor', 'Elektrische Mückenfalle für Innenräume', 'Magnetischer Insektenschutz für Türen', 'Köder-Set für Süss- und Salzwasser', 'Nylon-Fischköder-Tasche – 39×23×15 cm', 'Ozon-Luftreiniger für Kühlschrank', 'UV-Desinfektionsbox', 'Microneedling Derma Roller 0.25 mm', 'Microneedling Anti-Falten Serum',
+  'Handgelenk-Ventilator mit Spiegel', 'Pestizid-Entferner für Obst und Gemüse', 'Drohnen-Rucksack', 'Ersatz-Propeller für Drohne', 'Hundehalsband aus Leder', 'Kabelloser Milbensauger mit UV-Licht für Matratze und Sofa', 'Detektor für versteckte Kameras & Wanzen', 'Wasserfester Abdeckstift für Tattoos und Muttermale',
+  'Tätowier-Mustercreme – temporär, wasserfest', 'Zahnbürsten-Desinfektor', 'Weisse Zahnpasta mit Minze', 'Lasercut-Bausatz aus Holz', 'Brettspiele für 4 Personen', 'Regenjacke in Radarblau', 'Clip für Führerschein', 'Babyphone mit Fernzugriff und Gegensprechfunktion', 'BT56 FM Transmitter mit Bluetooth-Freisprechfunktion', 'Lehrmodell rheumatischer Handflächenläsionen', 'Laser-Zeiger für Nivelliergerät', 'Insekten-Köder zum Angeln', 'Tattoo-Farbe temporär, abwaschbar', 'UV-Ozon-Desinfektionsbox für Unterwäsche');
+n++; assert.equal(new Set(REGELN.map(r => r[0])).size, REGELN.length);
+console.log(`recht_sperre: ${n} Prüfungen ok`);
