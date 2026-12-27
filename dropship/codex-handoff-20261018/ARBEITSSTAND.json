@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 538,
-  "updatedAt": "2026-12-27T18:19:10Z",
+  "revision": 539,
+  "updatedAt": "2026-12-27T18:27:33Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -102740,6 +102740,219 @@
       "rejected": "R424-Vorschlag 16615376978311 / 67666288312711 ACTIVE, S CHF 27.90, CONTINUE untracked, 6 Tags ohne Sperre. Shopify-Foto 77495088513415, DE und FR über /products/damen-overall-mit-pailletten-und-gurtel-608900?variant=67666288312711 bestätigen Kleid. FR deutsch. Kein Jumpsuit.",
       "positions": "Erste 36 Karten jeweils DE/FR. IDs der beiden passenden Produkte auf Position 25/28 in 689775247745 und 6/8 in 755403358599. Letztere zeigt Kleid auf 5. Direkte Produktlinks gewählt.",
       "next": "Claude nur nach Ja und frischer Versions-, Bild- und Variantenprüfung. Titelbild Babybodys samt Social-Vorschau separat offen. Muse danach mobile Grössenwahl und Warenkorb-ID. Kein Indexantrag. CH-Vergleich nach sieben vollen Tagen ab bestätigter Umsetzung."
+    },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum539": {
+    "run": "R539",
+    "manual": true,
+    "at": "2026-12-27T18:27:33Z",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "source": {
+      "report": "https://docs.google.com/spreadsheets/d/1m34y-Ot83cXab51RN9NBQNQT6nunQiwm/edit",
+      "sha256": "63f587e7237df5004e1712a220d5d246a4a1c8b60faab2260c723bbe5d7f8204",
+      "note": "https://docs.google.com/document/d/1D0pGwOKXWq4__9bbh9oD8ne6Ymnii_DssdvfTadGzhw/edit",
+      "week": "1m1CpmVMsZC1fomJA3so0NyloO4__AR3EavHG-8geGIM",
+      "muse": "1wqkZNf42RIPw9-ztdBJfaxOlytSbEuDm",
+      "prior": "1TpceOFYqHbBuxj6cT5EjWKKTdDNUKTAt",
+      "verified": "Namen, Elternordner, XLSX-Hash und Doc-Inhalt bestätigt. Keine Empfangsbestätigung."
+    },
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt. Kein neuer Beleg von Claude. Keine Parallelabfrage.",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-27",
+      "basis": "Gezielte manuelle Indexierung. Kein weiterer Leistungs-, Umsatz- oder Bestellbericht. R533–R538 gelten weiter."
+    },
+    "SEO_KAUFWEG": {
+      "property": "https://luxestyle.ch/",
+      "source": "Windsor URL Inspection. HYPD ohne ausgewählte Website. Teilprüfung 27.12. bis 19.24 Zürich.",
+      "indexed": 21,
+      "inspected": 30,
+      "DE": "21/27. Alle vier DE-Ziele des Muse-Berichts von 13.00 Uhr und der Jumpsuit-Ratgeber indexiert. 7/12 DE aus dem Wochenplan heute indexiert. 9/10 DE aus Selbst gestalten indexiert.",
+      "FR": "Drei öffentliche noindex-Tags. Valentinstag-Kollektion Google unbekannt, Wickel-Ratgeber ausgeschlossen, Jumpsuit-Ratgeber entdeckt. Keine Änderung.",
+      "sitemap": {
+        "path": "https://luxestyle.ch/sitemap.xml",
+        "last_submitted": "2026-10-22T20:35:02.202Z",
+        "last_downloaded": "2026-12-26T18:32:54.885Z",
+        "pending": false,
+        "errors": 0,
+        "warnings": 0
+      },
+      "plan": "369 verschiedene URLs in fünf Plänen. 13 davon in der Google-Stichprobe. Kein Antrag von ChatGPT. Muse meldete Limit. Im bestehenden Plan fünf unklare Anträge zuerst abgleichen, kein Doppelversand. iPhone-Hülle am 26.12. laut Muse beantragt. Wickel-Produkt 30.12. nur Status prüfen.",
+      "public": "Alle sechs offenen DE-Ziele ACTIVE, HTTP 200, selbstreferenzierende Canonicals, ohne noindex, je einmal in der passenden Produkt-Sitemap. Keine Aussage zur Indexgarantie.",
+      "review": [
+        [
+          "https://luxestyle.ch/collections/valentinstag",
+          "Submitted and indexed",
+          "2026-12-27T13:04:26Z"
+        ],
+        [
+          "https://luxestyle.ch/blogs/ratgeber/valentinstag-geschenke-ideen",
+          "Submitted and indexed",
+          "2026-12-27T13:14:57Z"
+        ],
+        [
+          "https://luxestyle.ch/fr/collections/valentinstag",
+          "URL is unknown to Google",
+          null
+        ],
+        [
+          "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+          "Submitted and indexed",
+          "2026-12-27T13:25:30Z"
+        ],
+        [
+          "https://luxestyle.ch/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+          "Excluded by ‘noindex’ tag",
+          "2026-12-26T12:12:56Z"
+        ],
+        [
+          "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+          "Submitted and indexed",
+          "2026-12-20T23:44:06Z"
+        ],
+        [
+          "https://luxestyle.ch/blogs/ratgeber/jumpsuits-damen-kaufen-guide",
+          "Submitted and indexed",
+          "2026-11-11T23:47:55Z"
+        ],
+        [
+          "https://luxestyle.ch/fr/blogs/ratgeber/jumpsuits-damen-kaufen-guide",
+          "Discovered - currently not indexed",
+          null
+        ],
+        [
+          "https://luxestyle.ch/products/led-wasserwellen-projektionsleuchte-677504",
+          "Submitted and indexed",
+          "2026-12-27T03:00:07Z"
+        ],
+        [
+          "https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200",
+          "URL is unknown to Google",
+          null
+        ],
+        [
+          "https://luxestyle.ch/products/sonnenaufgangs-wecker-mit-bluetooth-so-611800",
+          "Submitted and indexed",
+          "2026-12-24T22:04:11Z"
+        ],
+        [
+          "https://luxestyle.ch/products/mini-fotodrucker-c75644",
+          "Submitted and indexed",
+          "2026-12-24T21:57:44Z"
+        ],
+        [
+          "https://luxestyle.ch/products/fitness-smart-armband-mit-schrittzahler-und-le-623600",
+          "Submitted and indexed",
+          "2026-12-23T18:14:51Z"
+        ],
+        [
+          "https://luxestyle.ch/products/kristallspitzen-set-8-teilig-holzbox",
+          "URL is unknown to Google",
+          null
+        ],
+        [
+          "https://luxestyle.ch/products/herren-cargo-hose-trail-multi-pocket-outdoor",
+          "Submitted and indexed",
+          "2026-10-10T14:36:43Z"
+        ],
+        [
+          "https://luxestyle.ch/products/magnetische-3-in-1-ladestation-613200",
+          "Crawled - currently not indexed",
+          "2026-11-03T06:35:09Z"
+        ],
+        [
+          "https://luxestyle.ch/products/jeanskleid-mit-reverskragen-und-kurzen-armeln-615900",
+          "Submitted and indexed",
+          "2026-12-12T19:17:13Z"
+        ],
+        [
+          "https://luxestyle.ch/products/kostum-arabischer-scheich-fgss8904",
+          "URL is unknown to Google",
+          null
+        ],
+        [
+          "https://luxestyle.ch/products/dreifachklinken-tennisarmband-mit-zirkon-613400",
+          "Crawled - currently not indexed",
+          "2026-12-14T02:19:25Z"
+        ],
+        [
+          "https://luxestyle.ch/products/schweiz-sticker-steinbock",
+          "Submitted and indexed",
+          "2026-12-08T10:05:47Z"
+        ],
+        [
+          "https://luxestyle.ch/collections/selbst-gestalten-1",
+          "Submitted and indexed",
+          "2026-12-26T20:04:06Z"
+        ],
+        [
+          "https://luxestyle.ch/collections/sg-bekleidung",
+          "Submitted and indexed",
+          "2026-12-26T20:00:38Z"
+        ],
+        [
+          "https://luxestyle.ch/collections/sg-trinken",
+          "Submitted and indexed",
+          "2026-12-26T19:50:15Z"
+        ],
+        [
+          "https://luxestyle.ch/collections/sg-accessoires",
+          "Submitted and indexed",
+          "2026-12-18T11:03:22Z"
+        ],
+        [
+          "https://luxestyle.ch/collections/sg-wohnen",
+          "Submitted and indexed",
+          "2026-12-26T19:46:48Z"
+        ],
+        [
+          "https://luxestyle.ch/collections/sg-taschen",
+          "Submitted and indexed",
+          "2026-12-26T19:53:42Z"
+        ],
+        [
+          "https://luxestyle.ch/pages/selbst-gestalten",
+          "Submitted and indexed",
+          "2026-12-26T19:57:09Z"
+        ],
+        [
+          "https://luxestyle.ch/products/tasse-zum-selbstgestalten",
+          "Submitted and indexed",
+          "2026-12-24T11:11:56Z"
+        ],
+        [
+          "https://luxestyle.ch/products/iphone-huelle-selbst-gestalten",
+          "Discovered - currently not indexed",
+          null
+        ],
+        [
+          "https://luxestyle.ch/products/poster-zum-selbstgestalten",
+          "Submitted and indexed",
+          "2026-12-26T20:07:33Z"
+        ]
+      ]
     },
     "shopChanges": false,
     "adsChanges": false,
