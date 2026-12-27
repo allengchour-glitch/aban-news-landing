@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T21:22Z",
+ "stand": "2026-12-27T22:04Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
@@ -67,7 +67,7 @@
    "profile": [
     "General profile"
    ],
-   "anzahl": 65208
+   "anzahl": 65207
   }
  },
  "ch_lager_im_asien_profil": false,
@@ -80,11 +80,9 @@
  },
  "zusage_ch_lager": {
   "soll": "5–20",
-  "treffer": 14,
+  "treffer": 11,
   "je_quelle": {
    "Seite (unveröff.)": 2,
-   "Artikel": 2,
-   "Kollektion": 1,
    "KB-Fakt": 1,
    "Social-Warteschlange": 8
   },
@@ -98,21 +96,6 @@
     "quelle": "Seite (unveröff.)",
     "kennung": "intern-faq-50",
     "stelle": "p><p><strong>4. Express-Versand?</strong><br>3-5 Werktage CHF 14.90, auf Anfrage.</p><p><st"
-   },
-   {
-    "quelle": "Artikel",
-    "kennung": "ratgeber/schulstart-semesterstart-checkliste-2026",
-    "stelle": "ments lagert in der Schweiz und ist meist in 2–3 Werktagen bei dir; Direktversand-Artikel b"
-   },
-   {
-    "quelle": "Artikel",
-    "kennung": "ratgeber/kuscheltiere-waschen-plueschtiere-ratgeber",
-    "stelle": " Schweizer Lager, laut Produktseite meist in 2–3 Werktagen. Andere Produkte im Shop kommen "
-   },
-   {
-    "quelle": "Kollektion",
-    "kennung": "spielzeug-vor-weihnachten",
-    "stelle": " liegen im Schweizer Lager und sind meist in 2–3 Werktagen bei dir. Das genaue Lieferdatum "
    },
    {
     "quelle": "KB-Fakt",
@@ -162,12 +145,12 @@
   ],
   "produkte": {
    "gelesen": 1552,
-   "offen_vorher": 1008,
+   "offen_vorher": 0,
    "geschrieben": 0,
-   "unloesbar": 1008,
+   "unloesbar": 0,
    "fehler": 0,
    "beispiele": [],
-   "offen_nachher": 1008
+   "offen_nachher": 0
   }
  }
 }
