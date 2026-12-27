@@ -84,3 +84,10 @@ for f in layout-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f
 for f in opts.mjs kattext.mjs rechtneu.mjs kollblatt.py; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
 for f in fell1_opt.json fell1_q.json fell1_teil.json fell2_tit.json fell2_txt.json fell3_q.json hund_weg.json hund_q.json v5_opt.json v5_q.json v5_weg.json v5_varweg.json q1_opt.json q1_q.json q1_teil.json q1_weg.json c1_opt.json c1_tit.json kattext1.json tb2.json tb3.json tb4.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in kattext-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 17 Uhr: 125+ Kategorie-Ratgeber, Pluesch-Kategorie, Franzoesisch von ChatGPT gegengelesen
+mkdir -p $Z/werkzeug/kategorietexte
+for f in kt/t[0-9]*.py kt/bau.py kt/bau2.py; do [ -f $f ] && cp $f $Z/werkzeug/kategorietexte/; done
+for f in frsetzen.mjs fakt2.mjs fakt3.mjs kolalle.mjs kolwort.mjs kolfakt.mjs plusort.mjs plutag.mjs tagpm.mjs plkat.py seite.cjs kattext.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in kattext[2-9]*.json fr2_plan.json pa_bw.json pa_opt.json pa_reihe.json menge_reihe.json codes.json duenn.json pl_plan.json pl_kat.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in kattext-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl bildweg-vorher.jsonl varreihe-vorher.jsonl kat-vorher.jsonl klein-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in plutag-ledger.txt tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
