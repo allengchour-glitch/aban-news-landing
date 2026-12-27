@@ -11,6 +11,14 @@
     { nr: 6, name: "Sternenfeste", farbe: "#b07aff", satz: "Am Rand der Nacht wartet der Nexus selbst.", chef: "Der Nexus" }
   ];
   L.CHEFTIPP = { 1: "Locke Rumo gegen den Rand. Dann ist er benommen.", 2: "Achte auf die Staubspur. Weich aus, wenn sie stehen bleibt.", 3: "Morchel rührt sich nicht. Ihre Wurzeln schon.", 4: "Klirrs Strahlen drehen sich. Lauf mit ihnen im Kreis.", 5: "Nach dem Hammer kommt der Ring. Rolle hindurch.", 6: "Sein Schild hängt an vier Kristallen. Zerstöre sie alle." };
+  L.ARTEN = {
+    wacht: ["Wacht", "Halte den Reaktor bis zur letzten Welle."],
+    doppel: ["Doppelwacht", "Zwei Reaktoren. Keiner darf fallen."],
+    zellen: ["Zellensuche", "Bring Energiezellen zum Reaktor. Mit einer Zelle läufst du langsamer."],
+    nester: ["Nesterjagd", "Zerstöre alle Nester. Sie brüten ohne Pause."],
+    geleit: ["Geleit", "Der Wagen fährt nur, wenn jemand bei ihm ist."],
+    chef: ["Endgegner", "Besiege den Herrn des Gebiets."]
+  };
   L.KARTEN = {
     wiese: ["#############1#############", "#............=............#", "#.N.....B....=.....B....N.#", "#............=..Z.........#", "#...........B=B...........#", "#...=========T=========...#", "#...=B.~~....=.......B=...#", "#...=..~~~...=........=...#", "#...=...Z....=...BZ...=...#", "#...=B......r=.......B=...#", "3===T========R========T===2", "#...=B.......=.......B=...#", "#...=...ZB...=....Z...=...#", "#...=........=........=...#", "#...=B.......=.......B=...#", "#...=========T=========...#", "#...........B=B...........#", "#.....B.##Z..=............#", "#.N.....##...=....B.....N.#", "#............=............#", "#############4#############"],
     muehle: ["#############1#############", "#............=.~~.........#", "#.N.....B....=.~~..B....N.#", "#............=..Z.........#", "#...........B=B...........#", "#...=========T=========...#", "#...=B.~~....=.......B=...#", "#...=..~~~...=........=...#", "#...=...Z....=...BZ...=...#", "#...=B......r=.......B=...#", "3===T========R========T===2", "#...=B.......=.......B=...#", "#...=...ZB...=....Z...=...#", "#...=........=........=...#", "#...=B.......=.......B=...#", "#...=========T=========...#", "#...........B=B...........#", "#.....B...Z..=............#", "#.N..........=....B.....N.#", "#............=............#", "#############4#############"],
