@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T00:25Z",
+ "stand": "2026-12-27T21:22Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
@@ -61,36 +61,113 @@
    "profile": [
     "CH-Lager"
    ],
-   "anzahl": 1554
+   "anzahl": 1552
   },
   "cj": {
    "profile": [
     "General profile"
    ],
-   "anzahl": 66107
+   "anzahl": 65208
   }
  },
  "ch_lager_im_asien_profil": false,
  "theme_kassendatum": {
   "befunde": [],
   "md5": {
-   "templates/cart.json": "0f2b7425db0f991a16e82a341b4b951e",
-   "templates/product.json": "6b87224b54379745abce0405029a4045"
+   "templates/cart.json": "413ef93c84d34c7a824021914b4987d4",
+   "templates/product.json": "f227ae17077658fb9438551ad8edeaab"
   }
  },
  "zusage_ch_lager": {
-  "soll": "2–3",
-  "treffer": 0,
-  "je_quelle": {},
-  "liste": [],
+  "soll": "5–20",
+  "treffer": 14,
+  "je_quelle": {
+   "Seite (unveröff.)": 2,
+   "Artikel": 2,
+   "Kollektion": 1,
+   "KB-Fakt": 1,
+   "Social-Warteschlange": 8
+  },
+  "liste": [
+   {
+    "quelle": "Seite (unveröff.)",
+    "kennung": "versand-lieferzeit",
+    "stelle": " mit Code <code></code> </li> <li>⚡ Express (3-5 Werktage): CHF 14.90 (auf Anfrage)</li> </"
+   },
+   {
+    "quelle": "Seite (unveröff.)",
+    "kennung": "intern-faq-50",
+    "stelle": "p><p><strong>4. Express-Versand?</strong><br>3-5 Werktage CHF 14.90, auf Anfrage.</p><p><st"
+   },
+   {
+    "quelle": "Artikel",
+    "kennung": "ratgeber/schulstart-semesterstart-checkliste-2026",
+    "stelle": "ments lagert in der Schweiz und ist meist in 2–3 Werktagen bei dir; Direktversand-Artikel b"
+   },
+   {
+    "quelle": "Artikel",
+    "kennung": "ratgeber/kuscheltiere-waschen-plueschtiere-ratgeber",
+    "stelle": " Schweizer Lager, laut Produktseite meist in 2–3 Werktagen. Andere Produkte im Shop kommen "
+   },
+   {
+    "quelle": "Kollektion",
+    "kennung": "spielzeug-vor-weihnachten",
+    "stelle": " liegen im Schweizer Lager und sind meist in 2–3 Werktagen bei dir. Das genaue Lieferdatum "
+   },
+   {
+    "quelle": "KB-Fakt",
+    "kennung": "business_dna_business_overview",
+    "stelle": "; Artikel ab Schweizer Lager kommen meist in 2–3 Werktagen — das genaue Datum steht beim Ar"
+   },
+   {
+    "quelle": "Social-Warteschlange",
+    "kennung": "social/posts_image.csv:plusch-bar-fga81023",
+    "stelle": "🇨🇭 Ab Schweizer Lager – meist in 2–3 Werktagen bei dir Plüsch Bär · CHF 25.90 K"
+   },
+   {
+    "quelle": "Social-Warteschlange",
+    "kennung": "social/posts_image.csv:plusch-bar-fga81023",
+    "stelle": "n Konzern. Versand ab Schweizer Lager, meist in 2–3 Werktagen · 30 Tage Rückgabe · TWINT oder Re"
+   },
+   {
+    "quelle": "Social-Warteschlange",
+    "kennung": "social/posts_image.csv:lotto-stoffsackli-fga74213",
+    "stelle": "🇨🇭 Ab Schweizer Lager – meist in 2–3 Werktagen bei dir Lotto Stoffsäckli · CHF "
+   },
+   {
+    "quelle": "Social-Warteschlange",
+    "kennung": "social/posts_image.csv:lotto-stoffsackli-fga74213",
+    "stelle": "n Konzern. Versand ab Schweizer Lager, meist in 2–3 Werktagen · 30 Tage Rückgabe · TWINT oder Re"
+   },
+   {
+    "quelle": "Social-Warteschlange",
+    "kennung": "social/posts_image.csv:hochzeits-bonbons-fga88036",
+    "stelle": "🇨🇭 Ab Schweizer Lager – meist in 2–3 Werktagen bei dir Hochzeits-Bonbons · CHF "
+   },
+   {
+    "quelle": "Social-Warteschlange",
+    "kennung": "social/posts_image.csv:hochzeits-bonbons-fga88036",
+    "stelle": "n Konzern. Versand ab Schweizer Lager, meist in 2–3 Werktagen · 30 Tage Rückgabe · TWINT oder Re"
+   },
+   {
+    "quelle": "Social-Warteschlange",
+    "kennung": "social/posts_image.csv:plusch-hahn-fga88158",
+    "stelle": "🇨🇭 Ab Schweizer Lager – meist in 2–3 Werktagen bei dir Plüsch Hahn · CHF 43.90 "
+   },
+   {
+    "quelle": "Social-Warteschlange",
+    "kennung": "social/posts_image.csv:plusch-hahn-fga88158",
+    "stelle": "n Konzern. Versand ab Schweizer Lager, meist in 2–3 Werktagen · 30 Tage Rückgabe · TWINT oder Re"
+   }
+  ],
   "produkte": {
-   "gelesen": 1554,
-   "offen_vorher": 0,
+   "gelesen": 1552,
+   "offen_vorher": 1008,
    "geschrieben": 0,
-   "unloesbar": 0,
+   "unloesbar": 1008,
    "fehler": 0,
    "beispiele": [],
-   "offen_nachher": 0
+   "offen_nachher": 1008
   }
  }
 }
