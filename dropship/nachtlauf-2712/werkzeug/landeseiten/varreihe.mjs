@@ -1,0 +1,7 @@
+// Reihenfolge der Auswahl setzen: node varreihe.mjs plan.json (LIVE=1)  plan: [{h, opt, vorn:[Namen], hinten:[Namen]}]
+import {g} from '../tk/g.mjs';import fs from 'fs';const LIVE=process.env.LIVE==='1';
+for(const j of JSON.parse(fs.readFileSync(process.argv[2],'utf8'))){const q='query($h:String!){p:productByHandle(handle:$h){id title options{id name position optionValues{id name}} variants(first:3){nodes{title price}}}}';const {p}=await g(q,{h:j.h});const o=p.options.find(o=>o.name===j.opt);if(!o){console.log(j.h,'Auswahl fehlt',j.opt);continue}
+const rang=n=>{const a=(j.vorn||[]).indexOf(n);if(a>=0)return a-1000;const b=(j.hinten||[]).indexOf(n);return b>=0?1000+b:0};const V=o.optionValues.map((v,i)=>({...v,i})).sort((a,b)=>rang(a.name)-rang(b.name)||a.i-b.i);const f=[...(j.vorn||[]),...(j.hinten||[])].filter(n=>!o.optionValues.some(v=>v.name===n));if(f.length)console.log('  unbekannt',f.join(' ; '));
+console.log(j.h.slice(0,50),'|',V.map(v=>v.name).join(' | ').slice(0,260));if(!LIVE)continue;fs.appendFileSync('varreihe-vorher.jsonl',JSON.stringify({h:j.h,opt:j.opt,alt:o.optionValues.map(v=>v.name)})+'\n');
+const r=(await g('mutation($i:ID!,$o:[OptionReorderInput!]!){r:productOptionsReorder(productId:$i,options:$o){userErrors{message}}}',{i:p.id,o:[{id:o.id,values:V.map(v=>({id:v.id}))},...p.options.filter(x=>x.id!==o.id).sort((a,b)=>a.position-b.position).map(x=>({id:x.id}))]})).r;console.log('  ',r.userErrors.length?JSON.stringify(r.userErrors):'ok',(await g(q,{h:j.h})).p.variants.nodes.map(v=>v.title+' '+v.price)[0])}
+process.exit(0)

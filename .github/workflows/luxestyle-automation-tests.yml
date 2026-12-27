@@ -5,6 +5,7 @@ on:
     paths:
       - 'automation/lib/**'
       - 'dropship/edel-test-1711/**'
+      - 'dropship/warenkorb-2712/**'
       - 'dropship/gold-bazg-1711/karat-werkzeug/**'
       - 'dropship/silber-bazg-1711/**'
       - '.github/workflows/silber-waechter.yml'
@@ -450,6 +451,7 @@ jobs:
             automation/fortura_bestand_stempel.mjs
             automation/fortura_feed_holen.sh
             dropship/lagerbestand-0511
+            dropship/warenkorb-2712
             dropship/_fortura_sperr_varianten.txt
             .github/workflows/fortura-bestand.yml
             .github/workflows/lager-waechter.yml
@@ -472,6 +474,7 @@ jobs:
           node dropship/lagerbestand-0511/kette_test.mjs
           node dropship/lagerbestand-0511/apply_theme_test.mjs
           LIQUIDJS_DIR="$RUNNER_TEMP/lq" NUR_TEST=1 OHNE_BROWSER=1 node dropship/lagerbestand-0511/delivery_test.mjs
+          LIQUIDJS="$RUNNER_TEMP/lq" node dropship/warenkorb-2712/patch_test.mjs
           sha1sum automation/fortura_bestand_sync.mjs | grep -q '^0dc135363bd9c5b7259bb0d49d7dd793057fe3f2 ' && echo "fortura_bestand_sync.mjs unveraendert (SHA1 der erprobten Fassung)"
 
   # «Selbst gestalten» (05./06.11.2026): Modell-Fabrik, Editor v6 (reine Logik), Einspielskripte (Preise, L0, Masse, Rückgabe-Texte) gegen Attrappen/Daten im Repo.

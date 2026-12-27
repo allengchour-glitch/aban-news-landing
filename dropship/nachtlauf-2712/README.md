@@ -96,6 +96,23 @@ Neu: Kategorie «Valentinstag» (116 Artikel, Deutsch und Französisch, im Menü
 - `automation/neuimport_pruefen.mjs` berichtigt jetzt auch Goldangaben auf neuem Schmuck (`lib/gold_angaben.mjs`, Regeln vom 17.11. plus Wendungen, bei denen sie schlechtes Deutsch ergäben) und markiert Namen mit Wirkversprechen (`name-pruefen`). Grenze: `GOLDMAX=60` je Lauf, mehr heisst nichts schreiben und Exit 2.
 - `automation/lib/auswahl_deutsch.mjs`: übersetzt wörtliche Farbnamen und Uhrenteile, rechnet amerikanische Pfund in Kilogramm um. Die tägliche Prüfung wendet es auf neue Artikel an (`WAHLMAX=300`). Geändert wird nur, was die Regel ganz versteht; gibt es den neuen Namen in der Auswahl schon, bleibt der alte.
 
+## Nachmittag 27.12., Teil 3: Auswahl, die nur ein Teil ist
+
+Neue Fehlerart, gefunden über die Artikelseiten der ChatGPT-Besucher: Beim Katzennapf war der leere Karton für CHF 14.90 vorausgewählt. Danach mit Preis und Gewicht den ganzen Bestand (737 000 Ausführungen) durchsucht.
+
+| Was | Artikel | Erledigt |
+| --- | --- | --- |
+| Hauptprodukt ausverkauft, nur Pumpe, Bezug, Kaminrohr oder Patrone kaufbar (Heissluftfritteuse «für CHF 15.90») | 10 | Entwurf mit Umleitung, Tag `hauptware-ausverkauft-nicht-live` |
+| Zubehör war vorausgewählt oder hiess wie das Produkt («Weiss» war die Filterpackung, «3.5L Pot Lid» nur der Deckel) | 26 | Namen beginnen mit «Nur …», Hauptprodukt steht vorn |
+| Leere Kartons und doppelte Ausführungen | 9 Ausführungen | entfernt |
+| Busy Board: «Grösse M/L» gab es nicht, das waren Motivbuchstaben | 1 | 29 Motive mit Namen und Foto |
+| Weitere Artikelseiten der ChatGPT-Besucher (alle 276 angesehen) | rund 25 | Namen, Texte, Auswahl; Rest in `dropship/UEBERGABE-2712.md` |
+| Google: Endkappe für Waffenlampen in den Werbekanälen | 1 | nur noch im eigenen Shop |
+
+Preise gegen Einkauf geprüft: keine einzige kaufbare Ausführung unter dem Einkaufspreis.
+
+Warenkorb: falscher Betrag bis zum Gratisversand gefunden, Korrektur fertig, noch nicht im echten Design (`dropship/warenkorb-2712/README.md`).
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -135,3 +152,7 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 27. Wirkversprechen nicht per Muster herausschneiden, wenn danach nur Reste stehen: unter 130 Zeichen neu schreiben.
 28. **Ein Farbwort kann je nach Ware etwas anderes heissen:** «Milan» ist bei Schuhen Beige-Blau (米蓝), bei Uhren das Milanaise-Band. Neun Schuhe hiessen kurz falsch, bis das Foto es zeigte: vor einer Massenregel je Wort zwei, drei Fotos aus verschiedenen Warengruppen ansehen.
 29. **«Leertablett» war eine Ringfassung ohne Stein.** Unverständliche Auswahlnamen verbergen manchmal, dass die Ware nicht hält, was der Name verspricht.
+30. **Ein auffällig billiger Preis ist oft ein Teil, kein Schnäppchen.** Name und Foto verraten es nicht immer, das Gewicht schon: 109 Gramm für einen 3,5-Liter-Topf ist der Deckel.
+31. **Ausverkauft heisst nicht verschwunden:** Fällt das Hauptprodukt weg, springt die Seite auf die nächste kaufbare Auswahl, also auf das Zubehör. Bestand immer je Ausführung denken.
+32. **Buchstaben sind keine Grössen, nur weil M und L vorkommen.** Bei Mustern A, B, C … gehören auch M und L zu den Mustern.
+33. **Aussagen von Helfern nachmessen:** Von fünf gemeldeten Punkten im Kaufweg stimmte einer ganz (Betrag im Warenkorb); «Lieferung in 5–10 Werktagen» steht nirgends auf der Seite, und das Lieferdatum steht im Warenkorb sehr wohl.

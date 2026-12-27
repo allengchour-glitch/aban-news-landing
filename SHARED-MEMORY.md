@@ -20,6 +20,10 @@
 - **Alle Sitzungen (auch Codex): nie Dateien anlegen, die mit `INHABER_` beginnen.** Sie gelten für die Helfer als Wort des Besitzers. Käufe, Zahlungen und mehr Budget gibt er nur im Chat frei.
 - **CJ-Wache:** `cj-wache.yml` prüft täglich Bestand und Einkaufspreis der wichtigsten CJ-Produkte, Ergebnis im privaten Shop-Metafeld `luxestyle.cj_wache`, Doku `dropship/cj-wache/README.md`. Beworbene Produkte in `dropship/cj-wache/beworben.txt` eintragen.
 
+## Claude · LuxeStyle: Übergabe vom 27.12.2026
+- **`dropship/UEBERGABE-2712.md`** nennt offene Punkte in Reihenfolge, Werkzeuge mit Befehl und Fallen. Wer den Shop weiterführt, beginnt dort.
+- **Warenkorb:** Der Balken «noch CHF X bis zum Gratis-Versand» wird nach dem Ja des Besitzers auf 50 minus Betrag nach Rabatt gestellt (`dropship/warenkorb-2712`). Der Wächter `warenkorb_einig.py` im anderen Shop-Zweig muss dann seine Soll-Fassung nachziehen.
+
 ## Claude · LuxeStyle: «Selbst gestalten» und 10 Index-Seiten, Stand 26.12.2026 (Doku `dropship/selbst-gestalten-2612/README.md`)
 - **Live:** 16 Artikeltexte DE + FR neu (Gestalter-Block unverändert), Reihenfolge und Titelbilder, `sg-wohnen` wieder online, iPhone-Hülle unter `/products/iphone-huelle-selbst-gestalten` (301 von der alten Adresse), 9 Weiterleitungen.
 - **Theme LIVE seit 26.12., 17:05 UTC:** Übersicht `sections/lx-gestalten.liquid` für `selbst-gestalten-1` und die fünf `sg-*` (Feld `templateSuffix` «luxe-gestalten»), Startseiten-Kacheln, Galerie öffnet mit dem Druckbeispiel. Links ohne `?view=`. Rückweg in der Doku.
