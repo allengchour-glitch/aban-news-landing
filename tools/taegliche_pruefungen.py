@@ -135,6 +135,10 @@ PRUEFUNGEN = [
     ("SOCIAL-TOR", [NODE, "automation/lib/social_tor.mjs", "--selbsttest"], "exit", ".mjs"),
     ("SOCIAL-TOR-GLEICHLAUF", ["python3", "automation/social_tor.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FAMILIE-ABSTAND", [NODE, "automation/lib/familie_abstand.mjs", "--selbsttest"], "exit", ".mjs"),
+    # 27.12.2026: Arbeitsschuhe ohne Schutzversprechen (Text, Titel, Suchtext, Bildtext; 50 Kanarien), Orthesen/Gipsschuhe = Medizinprodukt, Satztausch im Metricool-Planer
+    ("PSA-SCHUHE-TEST", ["python3", "automation/psa_schuhe_wache.py", "--kanarien"], "exit", "--kanarien"),
+    ("MEDIZIN-ZWECK-TEST", [NODE, "automation/medizin_zweck_test.mjs"], "exit", "_test.mjs"),
+    ("PLANER-KARTE-TEST", ["python3", "automation/reel/planer_karte.py", "--selbsttest"], "exit", "--selbsttest"),
     ("SOCIAL-LERNEN-HALT-WACHE-TEST", ["python3", "automation/social_lernen_halt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CJ-PUNKTE-TEST", ["python3", "automation/test_cj_punkte_anteil.py"], "exit", "test_cj_punkte_anteil.py"),
     # 16.12.2026 HYPD: Preise in SEO-Titel/Meta (Liste dropship/_seo_preis_produkte.txt) = aktuelle Variantenpreise

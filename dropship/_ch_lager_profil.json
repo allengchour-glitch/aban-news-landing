@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T10:29Z",
+ "stand": "2026-12-27T22:50Z",
  "profil": "gid://shopify/DeliveryProfile/152621121927",
  "stufe": 3,
  "stufe_seit": "2026-11-27",
@@ -7,12 +7,12 @@
  "tarife_ok": true,
  "befunde": [],
  "schwelle_befunde": [],
- "soll_produkte": 1554,
+ "soll_produkte": 1552,
  "im_profil_varianten": 3914,
  "fehlt_varianten": 0,
  "falsch_varianten": 0,
- "google_produkte_im_soll": 603,
- "ch_lager_aktiv": 1554,
+ "google_produkte_im_soll": 602,
+ "ch_lager_aktiv": 1552,
  "zugeordnet": 0,
  "geloest": 0,
  "marke": {

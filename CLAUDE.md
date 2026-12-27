@@ -462,6 +462,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-27 · 🥾 **Arbeitsschuhe versprachen Schutz ohne Prüfung, ein Erwachsenen-Kissen hiess «für Babys», Orthesen waren im Verkauf → Wächter nach ZWECK statt Name; ein gemeinsames Schloss nie über das Lesen halten (ein Lauf > 35 min blockierte alle Text-Schreiber).** Journal 27.12. 🥾
 - 2026-12-27 · 🔢 **Reel-Nachschub stand 3 Tage: 71 % der Produkte ohne lesbare CJ-Nummer wortlos übersprungen, Gratis-Fragen hingen an der Punkte-Reserve → `cj_pid_aufloesen.py` + `taktGratis`; stilles `continue` zählt mit, voller Planer beweist keinen Nachschub.** Journal 27.12. 🔢
 - 2026-12-27 · 🎞️ **Lieferanten hängen denselben Film an mehrere Produkte (12 von 13 Beiträgen zeigten das falsche Motiv) → Tore gleicher Film/anderes Produkt; Reels tragen jetzt Produktbild + Preis (`reel/produktkarte.py`); Metricool-PUT gibt eine NEUE Nummer.** Journal 27.12. 🎞️
 - 2026-12-27 · ⏱️ **Schranke: alle warteten auf Platz 1, Platz 2 war frei; Termine mit Datum gehören in `automation/termine.json` (läuft im Aufseher), nicht in die Sitzung.** Journal 27.12. ⏱️
