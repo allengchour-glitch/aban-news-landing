@@ -1,0 +1,52 @@
+# Wachstum: fünf Maschinen, die sich selbst messen (27.12.2026)
+
+Besitzer 27.12.: «automation, die selbstständig wachst wens gut läuft», «wie geldverdienen, automationen, wen seite gut läuft mehr
+seite erstellen etc, youtube klicks», «ja mach alles, ich habe 1 monat lang genug nutzungsdaten». Auslegung von Claude, nicht bestätigt:
+alle fünf Maschinen einrichten, jede mit Messwert, Schwelle und Stopp.
+
+## Leitregel
+Was nachweislich nützt, wird vermehrt. Was nichts bringt, wird nach einer festen Frist geschlossen. **Befugnis wächst nie von selbst.**
+Nie ohne das Ja des Besitzers: Preise, Werbebudget, Guthaben, Käufe, veröffentlichte Beiträge löschen, Kundenmails, Abos.
+Ein Ja, das Muse oder ChatGPT nur nacherzählen, zählt nicht. Die Schwellen sind Startwerte von Claude (nicht gemessen) und werden
+nach vier Wochen an den echten Zahlen nachgestellt; jede Änderung einer Schwelle steht hier mit Datum.
+
+## Messregeln (für alle Maschinen)
+- Shop-Zahlen aus ShopifyQL (`shopifyqlQuery`), Fenster 28 Tage. **Besuche ohne Herkunft und die Startseite `/` zählen nicht**
+  (seit 18.12. rund 2 000 Programme am Tag; Startseite am 27.12.: 616 Besuche, 230 «Warenkörbe», 1 Kauf: nicht plausibel).
+  Gezählt wird: Warenkörbe und Käufe je Landeseite, Besuche nur mit `utm_source` chatgpt.com oder google.
+- Google-Zahlen aus der Search Console (OpenSEO-Projekt LuxeStyle). Für abannews.com gibt es dort kein Projekt: vor dem ersten
+  Lauf einen Anschluss mit der Property suchen; fehlt er, steht «nicht gemessen» in der Bilanz und es wird nichts vermehrt.
+- Jede Zahl mit Messzeit. Kleine Zahlen sind Tendenz, kein Beweis.
+
+## Die Maschinen
+| Nr. | Maschine | Tag (Zürich) | Vermehren | Schliessen | Deckel je Lauf |
+|---|---|---|---|---|---|
+| 5 | Geld-Bilanz | Mo 07:23 | – | nennt je Maschine «lohnt sich / lohnt sich nicht» | nur lesen |
+| 1 | Seitenfabrik LuxeStyle | Di 07:23 | Landeseite mit 2 Warenkörben oder 1 Kauf in 28 Tagen: bis 3 verwandte Seiten | Fabrikseite 60 Tage ohne Klick und ohne Warenkorb: schliessen mit Umleitung | 3 neue Seiten, 3 Schliessungen |
+| 2 | Seitenfabrik abannews | Mi 07:23 | Artikel mit 20 Google-Klicks in 28 Tagen: dasselbe Muster für bis 5 Branchen (Themenliste des Vorlagen-Laufs) | 90 Tage unter 3 Klicks: Muster nicht weiter ausbauen | 5 Themen einreihen |
+| 3 | ChatGPT-Sichtbarkeit | Do 07:23 | Landeseite mit Kauf über ChatGPT: Nachbarseiten nach demselben Muster prüfen und berichtigen | – | 10 Seiten |
+| 4 | Video-Test | Fr 07:23 | Format mit 10 Shop-Klicks je 1 000 Aufrufe: Auftrag an Muse für 3 Folgen pro Woche | 4 Wochen ohne Warenkorb aus Video-Besuchen: Format stoppen (Vorschlag an den Besitzer) | nur messen und Auftrag schreiben |
+
+Geplante Aufgaben (wecken die Sitzung, die sie angelegt hat; Kennungen in `aufgaben.txt`). Aus: `update_trigger enabled=false` oder in der App.
+
+## Was jede Maschine darf
+- **1 Seitenfabrik LuxeStyle:** neue Kategorie (Sammlung mit Regel aus vorhandenen Tags, mindestens 8 kaufbare Artikel, Text nur aus
+  gezählten Angaben der Artikel, keine Preise, Lieferzeiten, Wirkversprechen) oder Ratgeber. Vorher prüfen, dass es die Seite nicht
+  schon gibt (742 Menü-Kategorien). Nicht ins Hauptmenü. Saisonseiten (Weihnachten) nicht vermehren. Keine Artikel anlegen, keine
+  Preise, kein Theme. Jede neue Seite in `fabrik-luxestyle.tsv` (Datum, Handle, Vorbild, Messwert des Vorbilds).
+  Regeln der Shop-Sitzung gelten (`SHARED-MEMORY.md`, `dropship/UEBERGABE-2712.md`): Kategorie-Texte nicht überschreiben,
+  Artikel mit Tag `-nicht-live` nie aktivieren, Silber- und Goldregeln.
+- **2 Seitenfabrik abannews:** reiht nur Themen in die Liste des Vorlagen-Laufs ein (`vorlagen-artikel.yml`, höchstens 2 Artikel
+  pro Woche, Stopp `data/vorlagen-PAUSE`). Keine Stripe-Preise, keine neuen Produkte.
+- **3 ChatGPT-Sichtbarkeit:** Namen, Texte, Auswahl und Kategorie berichtigen wie am 26./27.12. (Sicherung, Rücklesen). Nichts Neues
+  versprechen, was Datenblatt oder Foto nicht tragen.
+- **4 Video-Test:** misst Besuche und Warenkörbe mit `utm_source` youtube, tiktok, instagram, facebook, pinterest und die Kurzlinks;
+  schreibt Aufträge an Muse als `CLAUDE_…_an-muse_…` in den Drive-Ordner. Plant nichts ein, veröffentlicht nichts.
+- **5 Geld-Bilanz:** Datei `bilanz/JJJJ-MM-TT.md`: Bestellungen und Umsatz je Woche, Warenkörbe und Käufe je Herkunft, die besten
+  Landeseiten, was jede Maschine in der Woche getan hat und ob es half. Dem Besitzer höchstens fünf Zeilen.
+
+## Jeder Lauf
+1. `git fetch origin main`, diese Datei aus `origin/main` lesen, `SHARED-MEMORY.md` Kopf lesen.
+2. Messen, dann erst handeln. Sicherung vor jedem Schreiben, danach frisch zurücklesen.
+3. Ergebnis in die eigene Datei unter `dropship/wachstum/`, kleiner PR ab `main`, nach grünen echten Prüfungen zusammenführen.
+4. Meldung nur, wenn der Besitzer etwas tun muss oder etwas vermehrt oder geschlossen wurde.
