@@ -4,11 +4,11 @@ from teile import *
 Z=ORT+'/aus/'; os_=__import__('os'); os_.makedirs(Z,exist_ok=True)
 M,O=alles()
 def wahl(l): bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in l]; bpy.context.view_layer.objects.active=l[0]
-k=[O[n] for n in('Karosserie','Radkasten','Kastenwand','Himmel','Anbau','Spiegel','Innen','Wischer')]; wahl(k); bpy.ops.object.join(); K=O['Karosserie']; K.name=K.data.name='SM_KN_Sportwagen'
+k=[O[n] for n in('Karosserie','Radkasten','Kastenwand','Himmel','Spiegel','Innen','Wischer')]; wahl(k); bpy.ops.object.join(); K=O['Karosserie']; K.name=K.data.name='SM_KN_Sportwagen'
 # Glas abtrennen
 me=K.data; gi=[i for i,m in enumerate(me.materials) if m.name=='M_Glas'][0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='DESELECT'); bpy.ops.object.mode_set(mode='OBJECT'); me.polygons.foreach_set('select',[p.material_index==gi for p in me.polygons]); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.separate(type='SELECTED'); bpy.ops.object.mode_set(mode='OBJECT')
 G=[o for o in bpy.context.selected_objects if o!=K][0]; G.name=G.data.name='SM_KN_Sportwagen_Glas'
-L=[K,G]
+A=O['Anbau']; A.name=A.data.name='SM_KN_Sportwagen_Anbau'; L=[K,G,A]
 for a,b in(('r','SM_KN_Rad_vorn'),('r2','SM_KN_Rad_hinten'),('b1','SM_KN_Bremse_vorn'),('b2','SM_KN_Bremse_hinten')): O[a].name=O[a].data.name=b; L.append(O[a])
 for o in L:
     wahl([o]); bpy.ops.object.material_slot_remove_unused(); me=o.data
