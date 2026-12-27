@@ -1,0 +1,6 @@
+// Kategorie-Tags fuer Artikel mit berichtigtem Google-Feld: node gkdiff.mjs auftrag.json ziel.json (Regeln nach Umgebung)
+import fs from 'fs';const {KATEGORIEN,gehoertIn}=await import('../wtsg/automation/lib/kategorien.mjs');const S='/tmp/claude-0/s/427061884732/scratchpad/';
+const J=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).filter(j=>j.g!==j.galt);const V=Object.fromEntries(JSON.parse(fs.readFileSync(S+'kat/voll.json','utf8')).produkte.map(p=>[p.handle,p]));
+const O=fs.existsSync(process.argv[3])?JSON.parse(fs.readFileSync(process.argv[3],'utf8')):{};let a=0,r=0,f=0;
+for(const j of J){const p=V[j.h];if(!p){f++;continue}const alt={...p,g:j.galt},neu={...p,g:j.g};for(const k of KATEGORIEN){const x=gehoertIn(k,alt),y=gehoertIn(k,neu);const o=O[j.h]??={id:p.id,t:p.title,plus:[],minus:[]};if(y&&!p.tags.includes(k.tag)&&!o.plus.includes(k.tag)){o.plus.push(k.tag);a++}if(x&&!y&&p.tags.includes(k.tag)&&!o.minus.includes(k.tag)&&!KATEGORIEN.some(q=>q.tag===k.tag&&gehoertIn(q,neu))){o.minus.push(k.tag);r++}}}
+for(const h in O)if(!O[h].plus.length&&!O[h].minus.length)delete O[h];fs.writeFileSync(process.argv[3],JSON.stringify(O));console.log('plus',a,'minus',r,'fehlt',f,'Artikel',Object.keys(O).length);

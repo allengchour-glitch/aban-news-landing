@@ -68,17 +68,12 @@ jobs:
           MODE_BEREICHE: bekleidung,schuhe,taschen,accessoires
           SCHMUCK: '1'
         run: node automation/kategorien_nachziehen.mjs
-      - name: Kategorien (Rucksäcke)
+      - name: Kategorien (Beauty, Wohnen, Tiere, Spielzeug, Sport, Auto, Elektronik, Rucksäcke …)
         if: always()
         env:
           SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
           LIVE: ${{ inputs.live && '1' || '0' }}
-          MODE_BEREICHE: bekleidung
-          SCHMUCK: '1'
-          BEREICH_DATEI: rucksaecke
-          BEREICH_GRUPPEN: rucksaecke-einsatz-gruppe,rucksaecke-spezial-gruppe,rucksaecke-material-gruppe
-          BEREICH_PRAEFIX: r-
-          PRAEFIX: r-
+          BEREICHE: alle
         run: node automation/kategorien_nachziehen.mjs
