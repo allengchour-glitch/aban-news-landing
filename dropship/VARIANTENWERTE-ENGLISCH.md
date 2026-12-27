@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 12:16 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 12:28 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **7'246**
-- Optionen mit englischen Werten (Kandidaten): 205
+- Produkte gesehen: **7'841**
+- Optionen mit englischen Werten (Kandidaten): 225
 - Optionen übersetzt: **3** · Werte übersetzt: **5**
 - Optionen nur codebereinigt: 1
-- Werte mit unbekanntem Wort (unverändert): 346
+- Werte mit unbekanntem Wort (unverändert): 374
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 10
 - übersprungen «kleidungsstueck-im-wert»: 5
@@ -75,5 +75,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`water` 10, `perforated` 10, `degrees` 8, `rope` 8, `×` 7, `carbon` 7, `tea` 7, `hot` 7, `cocoa` 7, `stone` 7, `skin` 6, `one` 6, `cherry` 6, `blossom` 6, `elegant` 6, `soft` 6, `washed` 6, `asian` 5, `powder` 5, `raw` 5, `milk` 5, `lotus` 4, `⟨satzbau:adjektiv-vor-nomen⟩` 4, `gallium` 4, `nitride` 4, `machine` 4, `rod` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `ice` 4, `otg` 4, `fruit` 4, `hollow` 3, `avocado` 3, `handle` 3, `dragon` 3, `smoke` 3, `roman` 3, `rust` 3, `plum` 3, `arrow` 3, `c6color` 3, `haqing` 3, `no` 3, `hemp` 3, `pearl` 3, `fiber` 3, `zifferblatt` 3, `knives` 3, `2x5.5ml` 3, `maserung` 2, `layer` 2, `kaki` 2, `european` 2
+`water` 10, `perforated` 10, `carbon` 9, `degrees` 8, `rope` 8, `×` 7, `tea` 7, `hot` 7, `blossom` 7, `elegant` 7, `cocoa` 7, `stone` 7, `skin` 6, `powder` 6, `one` 6, `cherry` 6, `soft` 6, `washed` 6, `⟨satzbau:adjektiv-vor-nomen⟩` 5, `asian` 5, `raw` 5, `smoke` 5, `milk` 5, `lotus` 4, `avocado` 4, `gallium` 4, `nitride` 4, `machine` 4, `rod` 4, `fog` 4, `plum` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `ice` 4, `fiber` 4, `otg` 4, `fruit` 4, `hollow` 3, `obsidian` 3, `handle` 3, `dragon` 3, `roman` 3, `rust` 3, `arrow` 3, `c6color` 3, `haqing` 3, `no` 3, `hemp` 3, `pearl` 3, `zifferblatt` 3, `knives` 3, `2x5.5ml` 3, `maserung` 2, `layer` 2, `kaki` 2
 
