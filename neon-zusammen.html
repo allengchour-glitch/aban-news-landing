@@ -18,7 +18,7 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#0c1210;font-family:system-ui,-apple-system,sans-serif;color:#e8f2ea;
-    user-select:none;-webkit-user-select:none;touch-action:none}
+    user-select:none;-webkit-user-select:none}
   canvas{display:block;touch-action:none}
   #ov{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
     background:radial-gradient(ellipse at 50% 30%,#14322a 0%,#0c1210 70%);padding:18px;overflow:auto}
@@ -116,7 +116,21 @@
   @media(max-height:500px) and (min-width:560px){#pauseO>div{width:min(720px,100%);display:grid;grid-template-columns:1.15fr 1fr;gap:0 22px;padding:16px 18px}#objective{margin:10px 0 0}#pauseO .recht{margin-top:9px}}
   body>#stationBack{display:flex;align-items:center;text-decoration:none;position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));min-height:44px;padding:0 14px;border:1px solid #53665d;border-radius:10px;background:#14231ff2;color:#d3e4d9;font-size:12px;cursor:pointer}
   #ov.result nav{display:none!important}#ov.result #entryDescription{font-size:15px}#ov.result .element-pair{display:block;font-size:13px}
-  #endeZurueck{display:none}#ov.result #endeZurueck{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:12px;margin-top:8px;text-align:center;text-decoration:none;border:1px solid #4c6256;border-radius:7px;background:none;color:#d7e5d8;font-size:13px;font-weight:700;cursor:pointer}
+  /* Menüs dürfen auf Touch-Geräten scrollen. Steuerung bleibt im Spiel getrennt. */
+  #ov{padding-bottom:calc(30px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+  .entry-shell,.entry-copy{min-width:0}.entry-copy{overflow-wrap:anywhere}
+  #ov .join-row .ghost{min-height:44px;min-width:0;padding-inline:12px}
+  #andereWege summary{min-height:44px;display:list-item}
+  .entry-alternatives button{min-height:44px}
+  #pauseO{overscroll-behavior:contain;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  #pauseWege{flex-wrap:wrap}#pauseWege>*{flex:1 1 125px}
+  #pauseO #tempelMenue{display:flex;min-height:46px;margin-top:8px;width:100%}
+  #tempelGpu{color:#ffe1b3!important;border:1px solid #826c4a;border-radius:7px;padding:10px}
+  #meldung{top:calc(var(--leisteUnten,75px) + 6px)}
+  @media(max-width:650px){#ov{padding:calc(22px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}.entry-art #templeCover,.entry-art svg{height:clamp(85px,17svh,145px)}.entry-copy{margin-top:12px}#ov h1{font-size:clamp(32px,10vw,42px)}}
+  @media(max-width:350px){#ov .join-row{flex-wrap:wrap}#ov .join-row>*{flex:1 1 105px}#stick{width:96px;height:96px}#bAct{width:72px;height:72px}#bSwap,#bPing{width:56px;height:56px;right:calc(86px + var(--r))}}
+  @media(max-height:500px) and (min-width:560px){#meldung{top:calc(var(--leisteUnten,75px) + 6px);max-width:min(410px,calc(100% - 28px))}.mit-meldung #ziel{max-width:none}.entry-art #templeCover{height:clamp(90px,43svh,180px)}}
+  #endeZurueck{display:none}#ov.result :is(#endeZurueck,#resultCoop):not([hidden]){display:block;box-sizing:border-box;width:100%;min-height:44px;padding:12px;margin-top:8px;text-align:center;text-decoration:none;border:1px solid #4c6256;border-radius:7px;background:none;color:#d7e5d8;font-size:13px;font-weight:700;cursor:pointer}
 
 </style>
 <script src="/js/arcade.js?v=2612"></script>
@@ -166,8 +180,9 @@
       <button class="big haupt" data-zweit type="button" onclick="location.href='/spiele.html#zu=zusammen'">Zu zweit spielen <span>→</span></button>
       <div class="entry-alternatives"><button id="startBtn">Solo mit Figurenwechsel</button></div>
       <a id="endeZurueck" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
+      <a id="resultCoop" href="/spiele.html#zu=zusammen" hidden>Zu zweit spielen (neues Team)</a>
       <div id="invitePanel" hidden><span>DEIN RAUMCODE</span><strong id="inviteCode"></strong><button id="copyInvite" type="button">Link kopieren</button><p>Teile den Code oder Link. Du spielst Ember, dein Gast Aqua.</p></div>
-      <div id="coopStatus" role="status" aria-live="polite"></div>
+      <div id="coopStatus" role="status" aria-live="polite"></div><p id="tempelGpu" role="alert" hidden></p>
       <button class="ghost" id="cancelCoop" style="display:none">Suche abbrechen</button>
       <details id="andereWege" data-zweit><summary>Mit Fremden oder Raumcode</summary>
         <div class="join-row"><button class="ghost" id="tHostBtn">Raum öffnen</button><button class="ghost" id="coopBtn">Mitspieler suchen</button></div>
@@ -189,6 +204,7 @@
   <div>
     <button id="pauseResume" type="button">Weiterspielen</button>
     <div id="pauseWege"><button id="soundBtn" type="button" aria-pressed="false">Ton ist an</button><a id="stationBack" data-koop-menue href="/spiele.html">‹ Andere Spiele</a></div>
+    <button id="tempelMenue" type="button">Lauf beenden &amp; zum Tempel-Menü</button>
     <p id="pauseText"></p>
     <p class="tasten">WASD oder Pfeile bewegen · E Aktion · Q Figur wechseln · Esc Menü</p>
     <p class="recht"><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>
@@ -220,9 +236,9 @@ var reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var muted=false;
 document.getElementById("soundBtn").onclick=function(){muted=!muted;if(AC){if(muted)AC.suspend();else AC.resume();}this.textContent=muted?"Ton ist aus":"Ton ist an";this.setAttribute("aria-pressed",String(muted));};
 
-if(!window.THREE){document.body.innerHTML='<div style="display:flex;height:100vh;align-items:center;justify-content:center;text-align:center;color:#9adfc0;font-weight:800">3D-Engine nicht geladen — bitte neu laden \u21bb</div>';throw new Error("THREE fehlt");}
-var W=innerWidth,H=innerHeight;
-var renderer=new THREE.WebGLRenderer({antialias:true});
+var W=innerWidth,H=innerHeight,renderer;
+try{if(!window.THREE)throw new Error("THREE fehlt");renderer=new THREE.WebGLRenderer({antialias:true});}
+catch(e){var gpu=document.getElementById("tempelGpu");gpu.hidden=false;gpu.textContent="3D ist in diesem Browser nicht verfügbar. Bitte Grafikbeschleunigung aktivieren oder einen anderen Browser verwenden.";document.querySelectorAll("#ov button").forEach(function(b){b.disabled=true;});document.getElementById("endeZurueck").style.display="block";return;}
 var templeScale=Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches?1.25:1.5),templeMax=Math.min(devicePixelRatio,2);
 try{var gl=renderer.getContext(),gpuInfo=gl.getExtension("WEBGL_debug_renderer_info");if(gpuInfo&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL)))templeScale=templeMax=Math.min(templeScale,.65);}catch(e){}
 renderer.setSize(W,H);
@@ -235,7 +251,8 @@ function fitFov(){var a=W/H;var vf=56;if(a<1){vf=2*Math.atan(Math.tan(BASE_HFOV/
 fitFov();
 camera.position.set(0,9.5,10.5);camera.lookAt(0,0.8,0); /* #46 Startposition (Figuren-Mitte z≈2), kein Schwenk aus dem Ursprung */
 addEventListener("resize",function(){W=innerWidth;H=innerHeight;fitFov();renderer.setSize(W,H);leisteMessen();});
-var leisteUnten=62;function leisteMessen(){leisteUnten=Math.max.apply(null,["ziel","pauseBtn"].map(function(i){return document.getElementById(i).getBoundingClientRect().bottom;}))||62;}
+var leisteUnten=62;function leisteMessen(){var b=Math.max(document.getElementById("ziel").getBoundingClientRect().bottom,document.getElementById("pauseBtn").getBoundingClientRect().bottom);if(b>0){leisteUnten=b;document.getElementById("hud").style.setProperty("--leisteUnten",Math.ceil(b)+"px");}}
+if(window.ResizeObserver)new ResizeObserver(leisteMessen).observe(document.getElementById("leiste"));
 scene.add(new THREE.HemisphereLight(0xbdd4dd,0x303d3c,0.62));
 scene.add(new THREE.AmbientLight(0x889caa,0.12));
 var templeSun=new THREE.DirectionalLight(0xffdfb0,0.70);templeSun.position.set(-8,16,10);scene.add(templeSun);
@@ -495,13 +512,16 @@ function togglePause(){
 }
 document.getElementById("pauseBtn").onclick=togglePause;
 document.getElementById("pauseResume").onclick=togglePause;
+function tempelZurueck(){if(STATION){stationPost("mini-back");return;}if(/[?&]duo=1/.test(location.search)&&parent!==window){parent.postMessage("mini-back",location.origin);return;}
+  _coopCancelled=true;try{if(net)net.close();}catch(e){}var u=new URL(location.href);u.searchParams.delete("raum");u.searchParams.delete("gastgeber");location.href=u.href;}
+document.getElementById("tempelMenue").onclick=tempelZurueck;
 (function(){var st=document.getElementById("stick"),knob=document.getElementById("knob"),id=null,cx0=0,cy0=0;
   function begin(e){if(id!=null||!running||paused||won)return; /* #41 Floating-Joystick: springt zum Daumen (linke Bildhälfte) */
     for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];
       if(t.clientX>innerWidth*0.55)continue; /* rechte Hälfte = Aktionsknöpfe */
       if(t.target&&t.target.closest&&t.target.closest("button,input,a,#ov,#pauseO"))continue;
       id=t.identifier;cx0=t.clientX;cy0=t.clientY;
-      st.style.left=(cx0-st.offsetWidth/2)+"px";st.style.top=(cy0-st.offsetHeight/2)+"px";st.style.bottom="auto";
+      st.style.left=Math.max(0,Math.min(innerWidth-st.offsetWidth,cx0-st.offsetWidth/2))+"px";st.style.top=Math.max(0,Math.min(innerHeight-st.offsetHeight,cy0-st.offsetHeight/2))+"px";st.style.bottom="auto";
       knob.style.transform="translate(-50%,-50%)";e.preventDefault();break;}}
   window.addEventListener("touchstart",begin,{passive:false});
   addEventListener("touchmove",function(e){if(id==null)return;
@@ -575,20 +595,25 @@ addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=0;});
 
 /* ---------- Koop ---------- */
 var _everConn=false,_coopCancelled=false;
+function coopMenuFrei(text){document.getElementById("invitePanel").hidden=true;document.getElementById("coopStatus").textContent=text;
+  document.getElementById("coopBtn").disabled=false;document.getElementById("startBtn").style.display="block";document.getElementById("cancelCoop").style.display="none";coopWait=false;}
+function coopFehlgeschlagen(text){_coopCancelled=true;var versuch=net;net=null;coopMenuFrei(text);try{if(versuch)versuch.close();}catch(e){}}
+
 function startCoop(){
   if(!window.MP){document.getElementById("coopStatus").textContent="Koop-Lib fehlt";return;}
   if(coopWait||NETON)return;var _cb=document.getElementById("coopBtn");if(_cb)_cb.disabled=true; /* Doppel-Tap-Schutz */
   document.getElementById("coopStatus").textContent="⚡ Suche Mitspieler…";
   coopWait=true;_coopCancelled=false;document.getElementById("startBtn").style.display="none";
   var _cc=document.getElementById("cancelCoop");if(_cc)_cc.style.display="inline-block"; /* #14 Abbrechen sichtbar */
-  try{net=MP.quick(TEMPEL_GAME);}catch(e){document.getElementById("coopStatus").textContent="Fehler: "+e.message;coopWait=false;document.getElementById("startBtn").style.display="block";if(_cc)_cc.style.display="none";return;}
+  try{net=MP.quick(TEMPEL_GAME);}catch(e){coopFehlgeschlagen("Verbindung nicht möglich. Bitte erneut versuchen.");return;}
   wireCoopNet();
 }
 /* 🤝 Gemeinsame Netz-Verdrahtung — für Zufalls-Match (quick), Raum-Erstellen (host) und Beitreten (join) */
 function wireCoopNet(){
-  if(net.ready)net.ready.catch(function(){if(!_coopCancelled&&!running)document.getElementById("coopStatus").textContent="Verbindung nicht möglich. Erstelle einen neuen Raum oder versuche es erneut.";});
-  net.onStatus(function(st){
-    if(_coopCancelled)return; /* #14 Late-Connect nach Abbruch nicht übernehmen (kein Solo-Hijack) */
+  var versuch=net;
+  if(versuch.ready)versuch.ready.catch(function(){if(net===versuch&&!_coopCancelled&&!running)coopFehlgeschlagen("Verbindung nicht möglich. Erstelle einen neuen Raum oder versuche es erneut.");});
+  versuch.onStatus(function(st){
+    if(_coopCancelled||net!==versuch)return; /* #14 Late-Connect nach Abbruch nicht übernehmen (kein Solo-Hijack) */
     if(st==="connected"){NETON=true;coopWait=false;_everConn=true;mySlot=(net.role==="host")?0:1;active=mySlot;rt.x=chars[1-mySlot].x;rt.z=chars[1-mySlot].z;
       var _cc2=document.getElementById("cancelCoop");if(_cc2)_cc2.style.display="none";
       document.getElementById("coopStatus").textContent="";
@@ -601,7 +626,7 @@ function wireCoopNet(){
     else if(st==="waiting"){if(net&&net.role==="host"&&net.code)showInvite();if(!(net&&net.role==="host"&&net.code)){document.getElementById("coopStatus").textContent="⏳ Warte auf Mitspieler … (Freund tippt denselben Knopf)";}} /* Host: Raum-Code-Meldung nicht überschreiben */
     else if(st==="lost")hint("Verbindung wackelt, ich verbinde neu …",2400);
     else if(st==="closed"){document.getElementById("invitePanel").hidden=true;NETON=false;coopWait=false;var _cb2=document.getElementById("coopBtn");if(_cb2)_cb2.disabled=false;document.getElementById("bSwap").style.display="flex";var _bp2=document.getElementById("bPing");if(_bp2)_bp2.style.display="none"; /* 🔴 Schwarm-3 P1: Ping-Knopf beim Zurück-auf-Solo ausblenden — lag sonst ÜBER dem Figuren-Wechsel-Knopf (gleiche Position) → Wechsel tot, Solo-Softlock */var _sb2=document.getElementById("startBtn");if(_sb2)_sb2.style.display="block";var _cc3=document.getElementById("cancelCoop");if(_cc3)_cc3.style.display="none";if(!_everConn&&!running)document.getElementById("coopStatus").textContent="Kein Mitspieler gefunden — starte solo oder versuch es nochmal.";hint("Dein Partner ist weg. Mit ⇄ spielst du allein weiter.",4200);updHud();}});
-  net.onMessage(function(d){if(_coopCancelled||!d||!d.t)return;
+  versuch.onMessage(function(d){if(_coopCancelled||net!==versuch||!d||!d.t)return;
     if(d.t==="pos"&&Number.isFinite(d.x)&&Number.isFinite(d.z)){rt.x=Math.max(-9.6,Math.min(9.6,d.x));rt.z=Math.max(-95,Math.min(5.8,d.z));}
     if(d.t==="act"&&d.what)doAct(true,1-mySlot,d.what);
     if(d.t==="gate"&&Number.isInteger(d.i)&&gates[d.i])openGate(gates[d.i],null,true);
@@ -621,7 +646,7 @@ function _coopPre(){ /* gemeinsame Vor-Bereitung für host/join */
 }
 function hostCoop(){ /* 🏠 Raum mit Code erstellen (Freund gezielt einladen) */
   if(!_coopPre())return;
-  try{net=MP.host(TEMPEL_GAME);}catch(e){document.getElementById("coopStatus").textContent="Fehler: "+e.message;coopWait=false;return;}
+  try{net=MP.host(TEMPEL_GAME);}catch(e){coopFehlgeschlagen("Raum konnte nicht geöffnet werden. Bitte erneut versuchen.");return;}
   wireCoopNet();
   showInvite();
   document.getElementById("coopStatus").textContent="Warte auf deinen Partner …";
@@ -631,7 +656,7 @@ function joinCoop(code){ /* 🚪 Mit Code beitreten */
   if(code.length<4){document.getElementById("coopStatus").textContent="Bitte 4-stelligen Code eingeben.";return;}
   if(!_coopPre())return;
   document.getElementById("coopStatus").textContent="🚪 Trete Raum "+code+" bei…";
-  try{net=MP.join(TEMPEL_GAME,code);}catch(e){document.getElementById("coopStatus").textContent="Fehler: "+e.message;coopWait=false;return;}
+  try{net=MP.join(TEMPEL_GAME,code);}catch(e){coopFehlgeschlagen("Beitritt nicht möglich. Bitte Code prüfen und erneut versuchen.");return;}
   wireCoopNet();
 }
 /* 🔗 Auto-Beitritt via ?raum=CODE */
@@ -645,9 +670,7 @@ document.getElementById("coopBtn").onclick=startCoop;
 (function(){var h=document.getElementById("tHostBtn"),j=document.getElementById("tJoinBtn"),c=document.getElementById("tCode");
   if(h)h.onclick=hostCoop;if(j&&c)j.onclick=function(){joinCoop(c.value);};if(c)c.addEventListener("keydown",function(e){if(e.key==="Enter")joinCoop(c.value);});})();
 document.getElementById("cancelCoop").onclick=function(){ /* #14 Suche abbrechen ohne Solo-Hijack */
-  _coopCancelled=true;coopWait=false;document.getElementById("invitePanel").hidden=true;try{if(net)net.close();}catch(e){}net=null;
-  this.style.display="none";var _cb=document.getElementById("coopBtn");if(_cb)_cb.disabled=false;
-  document.getElementById("coopStatus").textContent="";document.getElementById("startBtn").style.display="block";};
+  coopFehlgeschlagen("");};
 
 /* ---------- Spiel-Logik ---------- */
 function blocked(x,z){for(var i=0;i<walls.length;i++){var w=walls[i];if(w.r?Math.hypot(x-w.x,z-w.z)<w.r+0.42:Math.abs(x-w.x)<w.w+0.42&&Math.abs(z-w.z)<w.d+0.42)return true;}
@@ -679,8 +702,9 @@ function winGame(fromNet,teamSecs){if(won)return;if(paused)togglePause();won=tru
     ["invitePanel","cancelCoop"].forEach(function(id){document.getElementById(id).hidden=true;});
     document.querySelectorAll("[data-zweit]").forEach(function(e){e.hidden=true;});
     ov.querySelector("#entryDescription").innerHTML="💎 "+gemN+"/7 Kristalle · ⏱️ "+secs+"s · <b>Score "+score+"</b>"+(isRecord?'<br><span style="color:#ffd166">🥇 Neuer Rekord!</span>':(best?'<br><span style="color:#8adfc0">Bestwert: '+best+'</span>':''));
-    var sb2=document.getElementById("startBtn");sb2.style.display="block";sb2.textContent=STATION?"← Zurück zur Wildnis":"Nochmal spielen →";
-    sb2.onclick=function(){if(STATION)stationPost("mini-back");else if(/[?&]duo=1/.test(location.search)&&parent!==window)parent.postMessage("nochmal",location.origin);else{var u=new URL(location.href);u.searchParams.delete("raum");location.href=u.href;}};},2200);}
+    var sb2=document.getElementById("startBtn");sb2.style.display="block";sb2.textContent=STATION?"← Zurück zur Wildnis":(/[?&]duo=1/.test(location.search)&&parent!==window)?"Nochmal spielen →":"Zum Tempel-Menü";
+    document.getElementById("resultCoop").hidden=STATION||(/[?&]duo=1/.test(location.search)&&parent!==window);
+    sb2.onclick=function(){if(STATION)stationPost("mini-back");else if(/[?&]duo=1/.test(location.search)&&parent!==window)parent.postMessage("nochmal",location.origin);else tempelZurueck();};},2200);}
 function start(coop){if(!coop&&coopWait){hint("⏳ Koop-Suche läuft — warte auf Partner");return;} /* kein Solo-Start während Matchmaking */
   if(running)return;document.getElementById("ov").style.display="none";document.body.classList.add("playing");resetControls();running=true;t0=performance.now();
   if(STATION)document.getElementById("pauseWege").append(stationKnopf);

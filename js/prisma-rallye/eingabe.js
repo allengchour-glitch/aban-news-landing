@@ -5,7 +5,7 @@
   Object.keys(TASTEN).forEach(function (a) { TASTEN[a].forEach(function (c) { N[c] = a; }); });
   root.RallyeTasten = { tasten: { d: "Leertaste", p: "E oder ↑", x: "F", l: "← →", b: "↓", g: "G" }, pad: { d: "R1 / RB", p: "X oder A", x: "L1 / LB", l: "Stick", b: "B", g: "–" }, tipp: { d: "Drift-Knopf", p: "Plus-Minus-Knopf", x: "Ding antippen", l: "links wischen", b: "nach unten ziehen", g: "Hup-Knopf" } };
   root.RallyeEingabe = function (o) {
-    var I = { modus: "menue", geraet: "tasten", links: false, neigung: 1 }, d = document, fl = o.flaeche, z = {}, neu = {}, P = {}, finger = {}, t = { x: 0, d: 0, b: 0 }, lenk = 0;
+    var I = { modus: "menue", geraet: "tasten", links: false, neigung: 1 }, d = document, fl = o.flaeche, z = {}, neu = {}, P = {}, finger = {}, lenkFinger = null, t = { x: 0, d: 0, b: 0 }, lenk = 0;
     function tat(n, a) { return o.tat ? o.tat(n, a) : false; } function geraet(g) { if (I.geraet !== g) { I.geraet = g; tat("geraet", g); I.zeige(); } }
     function schreibt(e) { return /^(INPUT|TEXTAREA|SELECT)$/.test(e.target && e.target.tagName || "") && !/^(range|checkbox|radio|button)$/.test(e.target.type || ""); }
     root.addEventListener("keydown", function (e) {
@@ -33,10 +33,10 @@
     function ort(e) { var b = fl.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, b.width]; }
     fl.addEventListener("pointerdown", function (e) {
       if (I.modus !== "spiel" || e.pointerType === "mouse" || e.target.closest && e.target.closest("button:not([data-t])")) return; geraet("tipp"); e.preventDefault(); var q = ort(e), u = q[0] / q[2], k = e.target.closest && e.target.closest("[data-t]"), f = { x0: q[0], y0: q[1], a: "" }; if (I.links) u = 1 - u;
-      if (k) { f.a = k.dataset.t; f.k = k; k.classList.add("an"); if (f.a === "d") t.d++; else neu[f.a] = 1; } else if (u < 0.5) { f.a = "l"; le.classList.add("an"); le.style.transform = "translate(" + Math.round(q[0]) + "px," + Math.round(q[1]) + "px)"; kn.style.transform = ""; } else { f.a = "d"; f.k = tf.querySelector(".t-drift"); f.k.classList.add("an"); t.d++; } finger[e.pointerId] = f; try { fl.setPointerCapture(e.pointerId); } catch (x) {}
+      if (k) { f.a = k.dataset.t; f.k = k; k.classList.add("an"); if (f.a === "d") t.d++; else neu[f.a] = 1; } else if (u < 0.5) { if (lenkFinger !== null) return; lenkFinger = e.pointerId; f.a = "l"; le.classList.add("an"); le.style.transform = "translate(" + Math.round(q[0]) + "px," + Math.round(q[1]) + "px)"; kn.style.transform = ""; } else { f.a = "d"; f.k = tf.querySelector(".t-drift"); f.k.classList.add("an"); t.d++; } finger[e.pointerId] = f; try { fl.setPointerCapture(e.pointerId); } catch (x) {}
     });
     fl.addEventListener("pointermove", function (e) { var f = finger[e.pointerId]; if (!f || f.a !== "l") return; var q = ort(e), w = 58, dx = q[0] - f.x0; if (Math.abs(dx) > w) { f.x0 = q[0] - Math.sign(dx) * w; dx = Math.sign(dx) * w; le.style.transform = "translate(" + Math.round(f.x0) + "px," + Math.round(f.y0) + "px)"; } t.x = Math.abs(dx) < 3.5 ? 0 : Math.sign(dx) * Math.pow((Math.abs(dx) - 3.5) / (w - 3.5), 1.15); t.b = q[1] - f.y0 > 75 ? 1 : 0; kn.style.transform = "translate(" + Math.round(dx) + "px,0)"; });
-    function los(e) { var f = finger[e.pointerId]; if (!f) return; delete finger[e.pointerId]; if (f.k) f.k.classList.remove("an"); if (f.a === "d") t.d = Math.max(0, t.d - 1); if (f.a === "l") { t.x = 0; t.b = 0; le.classList.remove("an"); } } fl.addEventListener("pointerup", los); fl.addEventListener("pointercancel", los); fl.addEventListener("contextmenu", function (e) { if (I.modus === "spiel") e.preventDefault(); });
+    function los(e) { var f = finger[e.pointerId]; if (!f) return; delete finger[e.pointerId]; if (f.k && !Object.keys(finger).some(function (id) { return finger[id].k === f.k; })) f.k.classList.remove("an"); if (f.a === "d") t.d = Math.max(0, t.d - 1); if (f.a === "l") { lenkFinger = null; t.x = 0; t.b = 0; le.classList.remove("an"); } } fl.addEventListener("pointerup", los); fl.addEventListener("pointercancel", los); fl.addEventListener("lostpointercapture", los); fl.addEventListener("contextmenu", function (e) { if (I.modus === "spiel") e.preventDefault(); });
     fl.addEventListener("touchstart", function (e) { if (I.modus === "spiel" && e.cancelable && !(e.target.closest && e.target.closest("button:not([data-t])"))) e.preventDefault(); }, { passive: false });
 
     /* einmal je Rechenschritt; Drücke gelten genau einmal. Tasten lenken weich ein, damit ein kurzer Druck wenig lenkt */
@@ -44,7 +44,7 @@
       if (I.modus !== "spiel") return {}; var l = an("l"), r = an("r"), soll = l && r ? (z.zuletzt === "l" ? -1 : 1) : r ? 1 : l ? -1 : 0, e; lenk += Math.max(-1, Math.min(1, soll - lenk)) * (soll === 0 ? 0.45 : soll * lenk < 0 ? 0.5 : 0.3); if (!soll && Math.abs(lenk) < 0.03) lenk = 0;
       e = { l: Math.abs(t.x) > Math.abs(lenk) ? t.x : lenk, d: an("d") || t.d > 0 || !!P.d, b: an("b") || !!t.b || !!P.br, p: !!neu.p, x: !!neu.x, g: !!neu.g, h: an("h") }; if (Math.abs(P.x || 0) > Math.abs(e.l)) e.l = P.x; neu = {}; return e;
     };
-    I.leeren = function () { z = {}; neu = {}; t = { x: 0, d: 0, b: 0 }; finger = {}; lenk = 0; le.classList.remove("an"); Array.prototype.forEach.call(tf.querySelectorAll(".an"), function (k) { k.classList.remove("an"); }); };
+    I.leeren = function () { z = {}; neu = {}; t = { x: 0, d: 0, b: 0 }; finger = {}; lenkFinger = null; lenk = 0; le.classList.remove("an"); Array.prototype.forEach.call(tf.querySelectorAll(".an"), function (k) { k.classList.remove("an"); }); };
     I.stelle = function (m) { if (I.modus !== m) { I.leeren(); I.modus = m; } I.zeige(); }; I.zeige = function () { tf.hidden = !(I.geraet === "tipp" && I.modus === "spiel"); tf.classList.toggle("links", !!I.links); }; I.tick = pad; I.taste = function (k) { return root.RallyeTasten[I.geraet][k]; };
     if (root.matchMedia && root.matchMedia("(pointer:coarse)").matches && !root.matchMedia("(any-pointer:fine)").matches) I.geraet = "tipp"; return I;
   };

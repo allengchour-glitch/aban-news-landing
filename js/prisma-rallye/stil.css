@@ -112,3 +112,40 @@ body.ruhig .r-pol.ruf,body.ruhig .t-pol.ruf{animation:none;outline:6px solid #ff
 @media(max-height:560px) and (min-aspect-ratio:1/1){.r-gabel{top:24%}.r-gabel b{font-size:18px;padding:3px 12px 4px}.r-kombo{font-size:17px}.r-kombo .z{width:26px;height:26px}}
 @media(prefers-reduced-motion:reduce){.r-gabel b,.r-res,.r-kombo.pop .z{animation:none}}
 @media(max-width:480px){.r-strecken button b{font-size:17px}}
+/* Kurze und schmale Anzeigen: vollständige Menüs bleiben erreichbar.
+   Das Titelblatt scrollt selbst, nicht die feste Spielfläche. */
+#menue>.r-titel{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;justify-content:flex-start;padding:calc(18px + var(--s)) 14px calc(34px + var(--u))!important;scrollbar-width:thin}
+#menue>.r-titel>.r-logo{flex:none;margin-top:auto}
+#menue>.r-titel>.stapel{flex:none;margin-top:0}
+#menue>.r-titel>.fuss{flex:none;margin-bottom:auto}
+#menue>.r-karte.blatt,#menue>.r-pause,#menue>.r-frei,#menue>.r-garage,#menue>.r-pokale,#menue>.r-raumwahl{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#menue>.r-karte.blatt>*:not(.luecke),#menue>.r-pause>*{flex-shrink:0}
+#menue>.r-pause{max-height:calc(100% - 32px - var(--s) - var(--u))}
+.r-tabelle li>span,.r-tabelle li>em{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){
+  #menue>.r-titel{left:calc(8px + var(--l));right:calc(8px + var(--r));padding-inline:12px!important}
+  .r-titel .r-logo{font-size:clamp(45px,18vw,82px);margin-bottom:16px}
+  .r-titel .r-logo span:last-child{margin-left:.19em}
+  .r-titel .drittel{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:8px}
+  .r-titel .drittel .knopf{min-height:52px;font-size:14px}
+  .r-titel .drittel span{white-space:normal;overflow-wrap:anywhere}
+  .r-raumcode{gap:5px}.r-raumcode small{margin-right:2px}.r-raumcode i{width:clamp(32px,12vw,50px);height:48px;font-size:29px}
+  .r-beitritt{grid-template-columns:minmax(0,1fr) auto;gap:7px}.r-beitritt .knopf{padding-inline:9px}
+  .r-netzergebnis .r-tabelle li{grid-template-columns:20px 28px minmax(0,1fr) auto minmax(52px,auto);gap:5px;padding:4px 7px}
+  .r-netzergebnis .r-tabelle .gesicht{width:28px;height:28px}.r-netzergebnis .r-tabelle em{font-size:14px}
+  .r-hud{--rl:calc(10px + var(--l));--rr:calc(10px + var(--r));--ro:calc(10px + var(--s))}
+  .r-platz b{font-size:52px;-webkit-text-stroke-width:9px}.r-platz span{font-size:21px}
+  .r-pille{min-height:30px;padding:3px 8px;font-size:14px;gap:4px}.r-pille b{font-size:16px}
+  .r-miss div{font-size:12px}.r-karte:not(.blatt){width:76px}.r-oben{gap:7px}.r-oben .h-pause{width:44px;height:44px}
+  .r-mitte{top:calc(var(--ro) + 142px)}
+  .t-drift{right:calc(12px + var(--r));bottom:calc(18px + var(--u));width:86px;height:86px;font-size:18px}
+  .t-pol{right:calc(108px + var(--r));bottom:calc(18px + var(--u));width:60px;height:60px}
+  .t-ding{right:calc(23px + var(--r));bottom:calc(114px + var(--u));width:64px;height:64px}
+  .t-hupe{right:calc(29px + var(--r));bottom:calc(187px + var(--u));width:50px;height:50px;font-size:14px}
+  .t-pol .z,.t-ding .z{width:39px;height:39px}
+  .tipp.links .t-drift{left:calc(12px + var(--l))}.tipp.links .t-pol{left:calc(108px + var(--l))}
+  .tipp.links .t-ding{left:calc(23px + var(--l))}.tipp.links .t-hupe{left:calc(29px + var(--l))}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){
+  .r-netzergebnis .r-tabelle,.r-pokalstand .r-tabelle{grid-template-columns:minmax(0,1fr)}
+}

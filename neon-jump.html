@@ -74,6 +74,44 @@ canvas{display:block}
 <link rel="stylesheet" href="/css/parcours.css?v=219747684be2">
 <script src="/js/arcade.js?v=2412"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<style>
+/* Nur diese Seite: Reservierte HUD-Zeilen, kein Knopf im Tipp-Feld. */
+#muteBtn{top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));width:44px;height:44px;z-index:12}
+#pauseBtn{top:calc(8px + env(safe-area-inset-top));right:calc(60px + env(safe-area-inset-right))}#pauseBtn[hidden]{display:none!important}
+#hud{top:calc(8px + env(safe-area-inset-top));left:env(safe-area-inset-left);right:env(safe-area-inset-right);padding-right:116px;gap:5px}
+#railHud{top:max(calc(58px + env(safe-area-inset-top)),calc(var(--njHudBottom,58px) + 6px));left:calc(10px + env(safe-area-inset-left));max-width:calc(100% - 20px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+#waitP{top:max(calc(146px + env(safe-area-inset-top)),calc(var(--njRailBottom,146px) + 8px))!important}
+#retryBtn{right:calc(10px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
+#lvlSel{flex-wrap:wrap;max-width:100%}#lvlSel button{min-height:44px}
+#pauseLayer{justify-content:flex-start;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.pauseCard{width:min(340px,100%);margin:auto;display:grid;gap:10px;padding:17px;border:1px solid #6b527d;border-radius:18px;background:#19132b}
+.pauseCard strong{font-size:1.35rem}.pauseCard button{background:#f2d9e7;color:#20152a}
+.pauseCard button:not(:first-of-type){background:#30243f;color:#f7ecf7}
+.onlineEntry{display:block;color:#8eefff;font-weight:700;padding:10px;text-align:center;min-height:44px}
+#gpuNotice{padding:10px;border:1px solid #ffad98;border-radius:8px;color:#ffe0ca}
+#start button:disabled{opacity:.5;cursor:not-allowed}#charPick[hidden]{display:none!important}
+#over .btn{min-height:44px}#over{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+#touch{inset:0;pointer-events:none}
+#touch .z{position:absolute;top:0;bottom:0;width:33.333%;height:auto;border:0;background:transparent;pointer-events:auto;touch-action:none;color:#fff;padding:0}
+#touch .z::after{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;place-items:center;width:54px;height:54px;border:1px solid #c69cdb88;border-radius:14px;background:#17162ebd;font-size:1.5rem;opacity:.9}
+#touch #tzL{left:0}#touch #tzR{left:33.333%}#touch #tzJ{right:0}
+#touch #tzJ::after{font-size:1.8rem!important}
+@media(max-width:560px){
+  #hud{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;justify-content:start;padding-left:8px;font-size:.77rem;gap:5px}
+  #hud>div{padding:5px 7px;white-space:normal;min-width:0}
+  #lvlTag{grid-row:2;grid-column:1/-1;order:0;justify-self:start}
+  #railHud{font-size:.74rem}
+}
+@media(pointer:coarse){
+  #retryBtn{top:auto;bottom:calc(91px + env(safe-area-inset-bottom));right:calc(12px + env(safe-area-inset-right))}
+  body.inStation #retryBtn{top:auto;bottom:calc(91px + env(safe-area-inset-bottom))}
+}
+@media(max-height:500px) and (min-width:561px){
+  #railHud{max-width:min(280px,50vw);font-size:.74rem}
+}
+/* Archiv-Station hat eine eigene Rückkehr und keine externe Navigation. */
+body.inStation .onlineEntry,body.inStation #pauseMenu,body.inStation #endMenu{display:none}
+</style>
 </head>
 <body>
 <div id="wrap"></div>
@@ -84,8 +122,12 @@ canvas{display:block}
 <button id="retryBtn" class="hide" type="button" title="Zurück zum gesicherten Checkpoint (R)">↺ Checkpoint<span class="taste"> · R</span></button>
 <button id="muteBtn" title="Ton an/aus (M)">🔊</button>
 <button id="pauseBtn" class="hide" title="Pause (Esc/P)" aria-label="Pause">⏸</button>
-<div id="pauseLayer" class="hide"><strong>⏸ Pause</strong><button id="resumeBtn">Weiterspielen ▶</button><span>Esc / P</span></div>
-<div id="touch"><div class="z" id="tzL" style="left:0" data-g="◀"></div><div class="z" id="tzR" style="left:33%" data-g="▶"></div><div class="z" id="tzJ" style="right:0;width:34%" data-g="⤴ SPRUNG"></div></div>
+<div id="pauseLayer" class="hide" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><div class="pauseCard">
+  <strong id="pauseTitle">Pause</strong><button id="resumeBtn" type="button">Weiterspielen ▶</button>
+  <button id="pauseSound" type="button" aria-pressed="false">Ton ist an</button>
+  <button id="pauseMenu" type="button">Lauf beenden &amp; zum Menü</button>
+  <a class="onlineEntry" href="/neon-jump-kampagne.html" target="_top">Online-Koop zur Kampagne</a><small>Esc / P</small></div></div>
+<div id="touch" aria-label="Touch-Steuerung"><button type="button" class="z" id="tzL" aria-label="Links" data-g="◀"></button><button type="button" class="z" id="tzR" aria-label="Rechts" data-g="▶"></button><button type="button" class="z" id="tzJ" aria-label="Springen" data-g="⤴"></button></div>
 
 <div id="start" class="overlay edition" data-game="neon-jump" style="--scene:url('/assets/arcade/neon-jump.svg')">
   <div class="tag">aban news · Synthwave-Platformer</div>
@@ -93,10 +135,11 @@ canvas{display:block}
   <p class="railIntro"><b>3 Lichtschienen → 3 Impulse → Zielportal.</b><br>Spring auf und gleite bis zum Ende. Sprung löst dich von der Schiene. Nach einem Sturz bleiben Impulse gesichert.</p>
   <p>Solo oder <b>zu zweit</b>: Checkpoints teilen, Tore mit Schaltern öffnen, gemeinsam ins Portal. <b>↺ / R:</b> zurück zum Checkpoint.</p>
   <p style="font-size:.85rem;color:#a890b8"><b style="color:#ff7ad9">P1:</b> A/D + W · <b style="color:#5ef2ff">P2:</b> ←/→ + ↑ · 2× springen möglich · Handy: Solo mit Tipp-Zonen</p>
-  <p><a href="/neon-jump-kampagne.html" target="_top" style="color:#5ef2ff;font-weight:700">Neu: Die Kampagne mit 42 Leveln, sechs Endgegnern und bis zu vier Spielern</a></p>
+  <p><a href="/neon-jump-kampagne.html" target="_top" style="color:#5ef2ff;font-weight:700">Online-Koop: Kampagne mit 42 Leveln und bis zu vier Spielern</a></p>
   <div id="lvlSel" style="margin:6px 0;display:flex;gap:8px;justify-content:center"></div>
-  <div class="launchButtons"><button class="btn" id="startBtn">🤝 Koop starten ▶</button>
+  <div class="launchButtons"><button class="btn" id="startBtn">🤝 Lokal zu zweit ▶</button>
   <button class="btn ghost" id="soloBtn">🏃 Solo starten</button></div>
+  <p id="localMode">Lokaler Koop: zwei Spieler an einer Tastatur, nicht online.</p><p id="gpuNotice" role="alert" class="hide"></p>
   <div id="charPick">
     <div class="cpLbl">Dein Charakter · optional</div>
     <div id="charPrev"></div>
@@ -115,6 +158,8 @@ canvas{display:block}
   <p id="verdict"></p>
   <button class="btn" id="againBtn">Nochmal ▶</button>
   <button class="btn ghost" id="shareBtn">Teilen 📋</button>
+  <button class="btn ghost" id="endMenu" type="button">Zum Menü</button>
+  <a class="onlineEntry" href="/neon-jump-kampagne.html" target="_top">Online-Koop zur Kampagne</a>
   <p class="small">5 Min KI ohne Hype, werktäglich — <a href="https://abannews.beehiiv.com/subscribe" target="_blank" rel="noopener">Newsletter →</a></p>
 </div>
 
@@ -129,7 +174,9 @@ var IS_MOBILE=("ontouchstart"in window)||(window.matchMedia&&matchMedia("(pointe
 // aber ~1/3 weniger Füllrate als volle 2× → balanciert für schwächere Handy-GPUs.
 var PR=Math.min(devicePixelRatio,IS_MOBILE?1.6:2);
 var DW=Math.max(1,Math.round(W*PR)),DH=Math.max(1,Math.round(H*PR)); // echte Render-Auflösung
-var renderer=new THREE.WebGLRenderer({antialias:true});
+var renderer;
+try{if(!THREE)throw new Error("THREE fehlt");renderer=new THREE.WebGLRenderer({antialias:true});}
+catch(e){var notice=document.getElementById("gpuNotice");notice.textContent="3D ist in diesem Browser nicht verfügbar. Bitte Grafikbeschleunigung aktivieren oder einen anderen Browser verwenden.";notice.classList.remove("hide");["startBtn","soloBtn","muteBtn"].forEach(function(id){document.getElementById(id).disabled=true;});document.getElementById("charPick").hidden=true;return;}
 renderer.setPixelRatio(PR); renderer.setSize(W,H);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputEncoding=THREE.sRGBEncoding;
 document.getElementById("wrap").appendChild(renderer.domElement);
@@ -281,9 +328,9 @@ function beep(f,d,t,v){if(muted)return;try{if(!actx)actx=new (window.AudioContex
 var MUS=new Audio("/audio/electrodoodle.mp3");MUS.loop=true;MUS.volume=0.28;MUS.preload="none";
 function musSync(){if(muted||!running||paused)MUS.pause();else MUS.play().catch(function(){});}
 var muteBtn=document.getElementById("muteBtn");
-function applyMute(){muteBtn.textContent=muted?"🔇":"🔊";try{localStorage.setItem("nj_muted",muted?"1":"0");}catch(e){}musSync();}
-applyMute();muteBtn.onclick=function(){muted=!muted;applyMute();};
-addEventListener("keydown",function(e){if(e.key&&e.key.toLowerCase()==="m"){muted=!muted;applyMute();}});
+function applyMute(){muteBtn.textContent=muted?"🔇":"🔊";var ps=document.getElementById("pauseSound");ps.textContent=muted?"Ton ist aus":"Ton ist an";ps.setAttribute("aria-pressed",String(muted));try{localStorage.setItem("nj_muted",muted?"1":"0");}catch(e){}musSync();}
+applyMute();muteBtn.onclick=document.getElementById("pauseSound").onclick=function(){muted=!muted;applyMute();};
+addEventListener("keydown",function(e){if(!e.repeat&&e.key&&e.key.toLowerCase()==="m"){muted=!muted;applyMute();}});
 function bestT(){try{return parseInt(localStorage.getItem("nj_best")||"0",10)||0;}catch(e){return 0;}}
 function setBestT(v){try{localStorage.setItem("nj_best",String(v));}catch(e){}}
 
@@ -607,34 +654,41 @@ document.getElementById("retryBtn").onclick=retryCheckpoint;
 function doJump(p){if(p.coyote>0||p.jumps<2){p.vy=JUMPV*(p.jumps===0?1:0.92);p.coyote=0;p.jumps++;p.sq=0.6;beep(560+p.jumps*90,.08,"square",.05);
   if(p.jumps>=2)burst(p.x,p.y-0.1,[FXC.dj2a,FXC.dj2b],3.4);   // Doppelsprung: Cyan + Magenta
   else spawnRing(p.x,p.y-0.6,FXC.dj1,0.34,2.0);}}             // 1. Sprung: dezenter Violett-Puls
-function clearInput(){inp.forEach(function(i){i.L=i.R=i.J=false;});}
+function clearInput(){inp.forEach(function(i){i.L=i.R=i.J=false;});["L","R","J"].forEach(function(k){document.getElementById("tz"+k).dispatchEvent(new Event("nj-clear"));});}
 function setPaused(value){if(!running)return;paused=value;clearInput();last=performance.now();
   document.getElementById("pauseLayer").classList.toggle("hide",!paused);
-  document.getElementById("pauseBtn").textContent=paused?"▶":"⏸";musSync();}
+  document.getElementById("pauseBtn").textContent=paused?"▶":"⏸";document.getElementById("pauseBtn").setAttribute("aria-label",paused?"Weiterspielen":"Pause");
+  touchEl.style.display=IS_MOBILE&&!paused?"block":"none";document.getElementById("retryBtn").disabled=paused;document.getElementById("pauseBtn").hidden=paused;
+  if(paused)document.getElementById("resumeBtn").focus();else document.getElementById("pauseBtn").focus();musSync();}
 document.getElementById("pauseBtn").onclick=function(){setPaused(!paused);};
 document.getElementById("resumeBtn").onclick=function(){setPaused(false);};
 addEventListener("blur",function(){clearInput();if(running)setPaused(true);});
 document.addEventListener("visibilitychange",function(){if(document.hidden){clearInput();if(running)setPaused(true);}});
 // ---- Eingaben: P1 = WAD, P2 = Pfeile; Handy = Zonen für P1(solo) ----
-addEventListener("keydown",function(e){if(e.repeat)return;var k=e.key.toLowerCase();
+addEventListener("keydown",function(e){if(e.repeat||e.target&&e.target.closest&&e.target.closest("button,a,input,select,textarea,[contenteditable=true]")&&(e.key===" "||e.key==="Enter"))return;var k=e.key.toLowerCase();
   if((k==="escape"||k==="p")&&running){e.preventDefault();setPaused(!paused);return;}
-  if(paused)return;
+  if(paused||!running&&document.getElementById("start").classList.contains("hide"))return;
   if(k==="r"&&running){e.preventDefault();retryCheckpoint();return;} /* 🩹 Schwarm-P2: Auto-Repeat feuerte Doppelsprung */
   if(k==="a")inp[0].L=true;if(k==="d")inp[0].R=true;
-  if(k==="arrowleft")inp[coopMode?1:0].L=true;if(k==="arrowright")inp[coopMode?1:0].R=true;
+  if(k==="arrowleft"){inp[coopMode?1:0].L=true;e.preventDefault();}if(k==="arrowright"){inp[coopMode?1:0].R=true;e.preventDefault();}
   if(k==="w"||k===" "){if(!running){startGame(coopMode);}else{inp[0].J=true;}e.preventDefault&&e.preventDefault();} /* J5: Modus beibehalten statt Koop erzwingen */
   if(k==="arrowup"){if(!running){startGame(coopMode);}else{inp[coopMode?1:0].J=true;}e.preventDefault&&e.preventDefault();}});
 addEventListener("keyup",function(e){var k=e.key.toLowerCase();
   if(k==="a")inp[0].L=false;if(k==="d")inp[0].R=false;
   if(k==="arrowleft")inp[coopMode?1:0].L=false;if(k==="arrowright")inp[coopMode?1:0].R=false;});
 var touchEl=document.getElementById("touch");
-document.getElementById("tzL").addEventListener("touchstart",function(e){if(paused)return;inp[0].L=true;e.preventDefault();},{passive:false});
-document.getElementById("tzL").addEventListener("touchend",function(){inp[0].L=false;});
-document.getElementById("tzL").addEventListener("touchcancel",function(){inp[0].L=false;});
-document.getElementById("tzR").addEventListener("touchstart",function(e){if(paused)return;inp[0].R=true;e.preventDefault();},{passive:false});
-document.getElementById("tzR").addEventListener("touchend",function(){inp[0].R=false;});
-document.getElementById("tzR").addEventListener("touchcancel",function(){inp[0].R=false;});
-document.getElementById("tzJ").addEventListener("touchstart",function(e){if(paused)return;if(!running)startGame(false);else inp[0].J=true;e.preventDefault();},{passive:false});
+function hudMessen(){var hud=document.getElementById("hud").getBoundingClientRect(),rail=document.getElementById("railHud").getBoundingClientRect();
+  if(hud.height)document.body.style.setProperty("--njHudBottom",Math.ceil(hud.bottom)+"px");
+  if(rail.height)document.body.style.setProperty("--njRailBottom",Math.ceil(rail.bottom)+"px");}
+if(window.ResizeObserver){var hudBeobachter=new ResizeObserver(hudMessen);hudBeobachter.observe(document.getElementById("hud"));hudBeobachter.observe(document.getElementById("railHud"));}
+// Mehrere Finger bleiben unabhängig; verlorene Pointer-Capture löst die jeweilige Taste.
+["L","R","J"].forEach(function(k){var b=document.getElementById("tz"+k),ids=new Set();
+  b.addEventListener("pointerdown",function(e){if(!running||paused)return;e.preventDefault();ids.add(e.pointerId);inp[0][k]=true;try{b.setPointerCapture(e.pointerId);}catch(_){}});
+  function los(e){if(!ids.delete(e.pointerId))return;if(k!=="J"&&!ids.size)inp[0][k]=false;}
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,los);});
+  b.addEventListener("click",function(e){if(e.detail===0&&running&&!paused){inp[0][k]=true;if(k!=="J")setTimeout(function(){inp[0][k]=false;},120);}});
+  b.addEventListener("nj-clear",function(){ids.clear();});
+});
 // ---- Level-Auswahl ----
 function renderLvlSel(){var el=document.getElementById("lvlSel");if(!el)return;el.innerHTML="";
   LEVELS.forEach(function(L,i){var b=document.createElement("button");
@@ -642,14 +696,20 @@ function renderLvlSel(){var el=document.getElementById("lvlSel");if(!el)return;e
     b.innerHTML=(i+1)+"<br><small style='font-weight:600'>"+L.name+"</small>"+(lvlStars(i)?"<br>"+lvlStars(i):"");
     b.onclick=function(){curLvl=i;try{localStorage.setItem("nj_lvl",String(i));}catch(e){}renderLvlSel();};
     el.appendChild(b);});}
+function backToMenu(){if(STATION){stationPost("mini-back");return;}running=false;paused=false;won=false;clearInput();musSync();touchEl.style.display="none";
+  ["hud","waitP","railHud","retryBtn","pauseBtn","pauseLayer","over"].forEach(function(id){document.getElementById(id).classList.add("hide");});
+  document.getElementById("pauseBtn").hidden=false;document.getElementById("retryBtn").disabled=false;
+  var menu=document.getElementById("start");menu.classList.remove("hide");menu.scrollTop=0;showBest();renderLvlSel();document.getElementById("startBtn").focus({preventScroll:true});}
+document.getElementById("pauseMenu").onclick=backToMenu;
+document.getElementById("endMenu").onclick=backToMenu;
 function startGame(coop){
   coopMode=IS_MOBILE?false:coop; // 📱 Handy: IMMER Solo mit Touch-Zonen (Tastatur-Koop ergab dort KEINE Steuerung)
   resetRun();document.getElementById("railHud").classList.remove("hide");document.getElementById("retryBtn").classList.remove("hide");running=true;setPaused(false);document.getElementById("pauseBtn").classList.remove("hide");
   document.getElementById("start").classList.add("hide");document.getElementById("over").classList.add("hide");document.getElementById("hud").classList.remove("hide");
   if(IS_MOBILE)touchEl.style.display="block";
-  musSync();}
+  hudMessen();musSync();}
 function showBest(){var b=bestT();document.getElementById("best2").textContent=b>0?("🏆 Beste Zeit L1: "+b+"s"):"";}
-function finish(win){document.getElementById("retryBtn").classList.add("hide");document.getElementById("railHud").classList.add("hide");setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;won=win;musSync();shake=win?0.4:0.6;touchEl.style.display="none";var _wp=document.getElementById("waitP");if(_wp)_wp.classList.add("hide");
+function finish(win){document.getElementById("retryBtn").classList.add("hide");document.getElementById("railHud").classList.add("hide");setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;won=win;document.getElementById("hud").classList.add("hide");musSync();shake=win?0.4:0.6;touchEl.style.display="none";var _wp=document.getElementById("waitP");if(_wp)_wp.classList.add("hide");
   if(win){for(var gi=0;gi<FXC.goal.length;gi++)spawnRing(goalX,goalY+1,FXC.goal[gi],0.7,4+gi*1.1);} // Ziel: bunter Feier-Puls
   var secs=Math.floor(elapsed);
   if(win){var stars=(coins>=coinMeshes.length?"⭐⭐⭐":(deaths===0?"⭐⭐":"⭐"));
@@ -665,12 +725,12 @@ function finish(win){document.getElementById("retryBtn").classList.add("hide");d
   renderLvlSel();
   var _sc=document.getElementById("stCrys");if(_sc)_sc.innerHTML="💎 <b>+"+(coins*5+(win?25:0))+" Kristalle</b> — bring sie zurück zur Wildnis!"; /* Stations-Inszenierung (nur wenn Element existiert) */
   if(STATION)stationPost({t:"stationDone",score:coins*5+(win?25:0)}); /* 🌲 Wildnis-Station: Ergebnis melden */
-  document.getElementById("over").classList.remove("hide");beep(win?880:90,.4,win?"triangle":"sawtooth",.1);}
+  document.getElementById("over").classList.remove("hide");again.focus({preventScroll:true});beep(win?880:90,.4,win?"triangle":"sawtooth",.1);}
 document.getElementById("startBtn").onclick=function(){startGame(true);};
 document.getElementById("soloBtn").onclick=function(){startGame(false);};
 if(IS_MOBILE){ // 📱 klare Beschriftung: auf dem Handy gibt es (noch) nur Solo mit Tipp-Zonen
   document.getElementById("startBtn").textContent="🏃 Solo starten ▶";
-  document.getElementById("soloBtn").style.display="none";}
+  document.getElementById("soloBtn").style.display="none";document.getElementById("localMode").textContent="Auf diesem Gerät: Solo mit Touch. Online-Koop gibt es in der Kampagne."; }
 document.getElementById("shareBtn").onclick=function(){var txt="Neon Jump ⚡ Lichtschienen · Level "+(curLvl+1)+" in "+Math.floor(elapsed)+"s · "+railState.count+"/3 Impulse · "+coins+" Münzen\nSpring auf die Lichtschienen, sichere 3 Impulse und öffne das Zielportal — solo oder zu zweit.\nGratis spielen: https://abannews.com/neon-jump.html";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
 function overlaps(ax,ay,bx,by,bw2,bh2){return Math.abs(ax-bx)<HW+bw2 && Math.abs(ay-by)<HH+bh2;}
 // ---- Hauptschleife ----
