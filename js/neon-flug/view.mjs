@@ -4,7 +4,7 @@ import {
   TRAIL_LIMIT,
   cameraOffset,
 } from "./motion.mjs";
-import { AdaptiveScale } from "./timing.mjs?v=96851205e8ca";
+import { AdaptiveScale } from "./timing.mjs?v=216b2d864628";
 import {
   LEVELS,
   eventsFor,
@@ -13,7 +13,7 @@ import {
   clamp,
   LANE_WIDTH,
   MAX_SHOTS,
-} from "./core.mjs?v=fa2f351e1ba1";
+} from "./core.mjs?v=75382582c8fc";
 const T = window.THREE;
 function mesh(g, m, x = 0, y = 0, z = 0) {
   const a = new T.Mesh(g, m);
@@ -21,7 +21,7 @@ function mesh(g, m, x = 0, y = 0, z = 0) {
   return a;
 }
 // Statische Teile mit gleichem Material in einen Zeichenauftrag zusammenfassen.
-function compact(group) {
+export function compact(group) {
   for (const child of group.children.slice()) if (child.isGroup) compact(child);
   const batches = new Map(),
     originals = new Set();
@@ -61,7 +61,7 @@ function compact(group) {
   }
   for (const g of originals) g.dispose();
 }
-function glowTexture() {
+export function glowTexture() {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const x = c.getContext("2d"),
@@ -102,7 +102,7 @@ function hullGeometry() {
   g.rotateX(Math.PI / 2);
   return g;
 }
-function ship(color, tex) {
+export function ship(color, tex) {
   const group = new T.Group(),
     white = new T.MeshStandardMaterial({
       color: 0x7f929c,

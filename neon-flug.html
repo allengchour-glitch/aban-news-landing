@@ -15,7 +15,7 @@
     />
     <link rel="canonical" href="https://abannews.com/neon-flug" />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=883e6de4cf5d" />
+    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=6ea6af524e3b" />
     <style>
       @media(max-width:600px){
         .menu-screen .hero-copy h1{font-size:min(20vw,92px)}
@@ -82,6 +82,7 @@
         <label class="mode-picker"
           >DEIN FLUG
           <select id="flightMode">
+            <option value="orbit">Freiflug · 3D-Kampagne</option>
             <option value="assault">Angriffsflug · Orbitalkrieg</option>
             <option value="classic">Klassische Kampagne · 3 Kapitel</option>
             <option value="shoot">Neon-Schießen · 60 Sekunden</option>
@@ -252,6 +253,7 @@
             </p>
           </div>
         </div>
+        <p class="flightManual">WASD oder ziehen zum Steuern. Q / R rollen, Umschalt bremst, Leertaste gibt Schub. Zum Bergen des Partners RETTEN oder E halten.</p>
         <p class="brief-note">
           Doppelringe: teilt euch auf beide Seiten auf. Dash fast gleichzeitig:
           Zwillingsschub. Bei voller Resonanz fliegt ihr im gemeinsamen
@@ -296,7 +298,10 @@
           >WASD / PFEILE &nbsp; LENKEN <span class="key">SPACE</span> DASH
           <span class="key">E</span> RETTEN <span id="fireHint">· F FEUER</span></span
         >
+        <span class="freeKeys">WASD · LENKEN　 Q / R · ROLLEN　 ⇧ · BREMSEN　 E · RETTEN　 SPACE · DASH</span>
         <div class="flight-actions">
+          <button id="rollBtn" class="orbitButton" aria-label="Rollen halten">↻<small>ROLLEN</small></button>
+          <button id="brakeBtn" class="orbitButton" aria-label="Bremsen halten">Ⅱ<small>BREMSE</small></button>
           <button type="button" id="fireBtn" class="rescue-button" hidden>
             FEUER · F
           </button>
@@ -434,9 +439,9 @@
       ><label
         >Grafik
         <select id="quality">
-          <option value="auto">Schnell · empfohlen</option>
+          <option value="auto">Adaptiv · empfohlen</option>
           <option value="low">Schnell · sparsam</option>
-          <option value="high">3D · hohe Grafiklast</option>
+          <option value="high">Hohe Auflösung</option>
         </select></label
       ><label class="check-label"
         ><input id="reduceMotion" type="checkbox" /> Weniger Kamerabewegung und
@@ -504,6 +509,6 @@
 <script src="/js/mp.js?v=duo6"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/koop-wechsel.js?v=5"></script>
-    <script type="module" src="/js/neon-flug/flight.mjs?v=bdefa03622ed"></script>
+    <script type="module" src="/js/neon-flug/flight.mjs?v=ca8b335919c2"></script>
   </body>
 </html>

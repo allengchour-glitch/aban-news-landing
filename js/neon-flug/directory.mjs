@@ -1,5 +1,5 @@
 // Offene Flüge, keine globale oder erfundene Spielerzahl.
-import { nickname } from "./profile.mjs";
+import { nickname } from "./profile.mjs?v=363645c9b892";
 export const GAME = "aether-v4";
 const CHANNEL = "aban-aether-v4-directory";
 export function advertise(session, getInfo) {

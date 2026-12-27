@@ -1816,3 +1816,11 @@ a.secondary {text-decoration:none}
   font-weight:900;
 }
 #hud:has(#beamWarning:not([hidden])) #notice { visibility:hidden }
+
+.freeKeys,body:not(.freeOrbit) .flightManual,body:not(.freeOrbit) #hud .orbitButton,.freeOrbit .brief-note,.freeOrbit #controlHint {display:none!important}
+.freeOrbit .flightManual {display:block!important;line-height:1.5;color:#b2c8da;font-size:14px}
+.freeOrbit #hud .orbitButton {font-size:19px;color:#b4f7ff;background:radial-gradient(ellipse at bottom,#13475cbd,#0c172aab);border:1px solid #91daf680;touch-action:none}
+.orbitButton small{font-size:8px;font-weight:800}
+.freeOrbit #hud .orbitButton:active{background:#256f90}
+@media(min-width:1390px) and (pointer:fine){.freeOrbit .freeKeys{display:block!important;font-size:10px;color:#c8dbe7}}
+@media(max-width:650px){.freeOrbit #hud .power{bottom:calc(var(--base) + 73px)}.freeOrbit #hud .flight-actions button{width:clamp(46px,14vw,59px);height:clamp(46px,14vw,59px)}}
