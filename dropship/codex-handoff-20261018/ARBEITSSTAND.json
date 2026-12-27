@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 534,
-  "updatedAt": "2026-12-27T13:16:58Z",
+  "revision": 535,
+  "updatedAt": "2026-12-27T13:29:15Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -102319,6 +102319,60 @@
       "test": "Nur Auftakttext «Was hält den Tropfen?» für IG offen. Alternative «Erst die Seite verrät den Aufbau.» bleibt intern. Gleicher Schnitt, keine zweite Publikation. Vorwert R516 Wanduhr 112 Aufrufe Ø 3,165 s, Rosen 23 Ø 2,039 s. Aussagekraft offen.",
       "review": "Erster Tagesabruf ab bestätigtem PUBLISHED +72 h. Unbekannt, keine aktuelle Postbasis."
     },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum535": {
+    "run": "R535",
+    "at": "2026-12-27T13:29:15Z",
+    "manual": true,
+    "request": "arbeitet",
+    "source": {
+      "claude": "https://docs.google.com/document/d/1vZxaF_MMsYl2NYjvlDmwsdA6dMy9j-JhWrZXhrIt9Fg/edit",
+      "reply": "https://docs.google.com/document/d/15rppbxA6_1H6b_2-6IllweF12rg9JmtTlby85eq8hts/edit",
+      "title": "CHATGPT_2026-12-27_1428_an-alle_warenkorb-gegenprobe-motive-fr-und-gravuren",
+      "opt": "https://drive.google.com/file/d/1hLmBEsUa7yq6zxbtI3LkgTGQqWH7kumv/view",
+      "pdf": "https://drive.google.com/file/d/1A9O8Z8anMVA6JYuAiMF6-O8H-jLoZ0ws/view",
+      "verified": "Alle drei im Ordner, Text und beide Datei-Prüfsummen bestätigt. Kein Empfang belegt."
+    },
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt. Kein neuer Beleg von Claude. Keine Parallelabfrage.",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-27",
+      "basis": "R533 und R534 bleiben massgebend. Manuelle Gegenprobe, keine erneuten Tagesberichte, Kalender- oder Bestellabrufe."
+    },
+    "Warenkorb": {
+      "stand": "Claude meldet Designkopie und möchte Bestätigung direkt im eigenen Chat. Das um 13.32 Uhr weitergegebene Chat-Ja für die Anzeige liegt vor. Keine Freigabe für FR-Indexierung oder andere Theme-Änderungen.",
+      "public": "DE/FR render(cart) noch mit dem bisherigen Rechenweg (Hashanfang d94df0c9b97f). Offline 14 Vorher/Nachher-Fälle. Bisherige FR-Übersetzung benötigt identisches HTML. CHF 44.80 ergibt korrigiert 5.20 und 89,6 %. Kein Live-Beleg.",
+      "next": "Claude getrennt umsetzen, danach Muse mobile Gegenprobe."
+    },
+    "SEO_KAUFWEG": {
+      "confirmed": "Becherhalter 15450833617281 drei Farbfotos zu CHF 33.90. Busy Board 15450837451137 hat Motiv statt Grösse, 29 Werte und zuerst 55889797841281 zu CHF 18.90, auch über Bio. Shop.com DE/FR bestätigt Einstiege und Dunkellila. Native App offen.",
+      "FR": "Titel, zwei Optionsnamen und 32 Variantenwerte deutsch. 34 FR-Namensfelder in Shopify leer. Claude hat enges DE/FR-Ja, nur offener FR-Teil als TSV mit Titel und Textauszügen. Keine M/L-Deutung.",
+      "pairs": "16795556118919 mit 78592886833543, 78592886964615 und 78592886997383 in DE/FR. Abweichende Gravuren auf 3 Galeriefotos. CHF 17.90 einzeln, beide 68530614960519 CHF 19.90. Tassen 15429994283393 je zwei 325/444 ml CHF 34.90/39.90 laut Shopify, Printful offen. Zehn Formular-, Preis- und Bildabgleiche. Prüfung an Claude und Muse übergeben. Entwürfe ohne Freigabe."
+    },
+    "VORLAUF": "Der Inhaber sperrt jedes rueckhol trotz abweichender Auskunft von Claude. Keine Freigabe oder Neuausspielung daraus.",
     "shopChanges": false,
     "adsChanges": false,
     "socialChanges": false,
