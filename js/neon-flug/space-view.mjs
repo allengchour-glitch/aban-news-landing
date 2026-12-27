@@ -6,7 +6,7 @@ import {
   right,
   obstruction,
 } from "./space.mjs?v=3f9388df0744";
-import { ship, glowTexture, compact } from "./view.mjs?v=c3c0f01c98f2";
+import { ship, glowTexture, compact } from "./view.mjs?v=e09ec9656cec";
 const T = window.THREE;
 const v = (p) => new T.Vector3(p.x, p.y, p.z);
 const tau = 2 * Math.PI;
@@ -100,14 +100,14 @@ function sky(scene, tex) {
   });
   mesh(
     scene,
-    new T.SphereGeometry(4200, 48, 32),
+    new T.SphereGeometry(4200, 28, 16),
     new T.MeshBasicMaterial({
       map: gas,
       side: T.BackSide,
       fog: false,
       depthWrite: false,
     }),
-  ).renderOrder = -5;
+  ).renderOrder = 3;
   // Planet mit Wolkendecke und leuchtender Atmosphäre.
   const clouds = surface(1024, (g, n) => {
     g.fillStyle = "#0a1c38";
@@ -132,7 +132,7 @@ function sky(scene, tex) {
   });
   const planet = mesh(
     scene,
-    new T.SphereGeometry(1800, 80, 56),
+    new T.SphereGeometry(1800, 56, 34),
     new T.ShaderMaterial({
       uniforms: { clouds: { value: clouds } },
       vertexShader:
@@ -148,6 +148,7 @@ function sky(scene, tex) {
     -1840,
     -1420,
   );
+  planet.renderOrder = 2;
   const sun = glow(scene, tex, 0xff853c, 1160, 1030, 215, -2120);
   sun.material.fog = false;
   const halo = glow(scene, tex, 0xffc077, 300, 1030, 215, -2110);
@@ -156,7 +157,7 @@ function sky(scene, tex) {
   halo.material.fog = false;
   mesh(
     scene,
-    new T.SphereGeometry(46, 32, 16),
+    new T.SphereGeometry(46, 16, 10),
     new T.MeshBasicMaterial({ color: 0xfff7d9, fog: false }),
     1030,
     215,
@@ -164,7 +165,35 @@ function sky(scene, tex) {
   );
   return planet;
 }
-function carrier(world, tex) {
+// Kleine Segmente, Fenster und Leuchtringe auf eine gemeinsame Textur zeichnen.
+function nozzle(cold) {
+  const map = surface(128, (g, n) => {
+    g.translate(n / 2, n / 2);
+    const grad = g.createRadialGradient(0, 0, 0, 0, 0, 64);
+    for (const [t, c] of [
+      [0, cold ? "#ffffff" : "#332023"],
+      [0.57, cold ? "#acf1ff" : "#1b151a"],
+      [0.63, "#192637"],
+      [0.72, "#485a68"],
+      [0.79, cold ? "#68cffa" : "#ce5428"],
+      [0.88, cold ? "#ccffff" : "#ff9950"],
+      [0.91, "#263441"],
+      [1, "#101827"],
+    ])
+      grad.addColorStop(t, c);
+    g.fillStyle = grad;
+    g.beginPath();
+    g.arc(0, 0, 64, 0, tau);
+    g.fill();
+    g.fillStyle = "#111d2c";
+    for (let i = 0; i < 12; i++) {
+      g.fillRect(39, -3, 17, 6);
+      g.rotate(tau / 12);
+    }
+  });
+  return new T.MeshBasicMaterial({ map, alphaTest: 0.48 });
+}
+function carrier(world, tex, full) {
   const group = new T.Group(),
     rnd = random(641);
   const panels = surface(512, (g, n) => {
@@ -189,14 +218,17 @@ function carrier(world, tex) {
     }
   });
   panels.repeat.set(3, 1);
-  panels.anisotropy = 4;
-  const skin = new T.MeshPhongMaterial({
-      map: panels,
-      bumpMap: panels,
-      bumpScale: 0.22,
-      specular: 0x536784,
-      shininess: 18,
-    }),
+  panels.anisotropy = full ? 4 : 1;
+  const faces = full ? [] : [nozzle(false), nozzle(true)];
+  const skin = !full
+      ? new T.MeshLambertMaterial({ map: panels })
+      : new T.MeshPhongMaterial({
+          map: panels,
+          bumpMap: panels,
+          bumpScale: 0.22,
+          specular: 0x536784,
+          shininess: 18,
+        }),
     iron = mat(0x101927),
     edge = mat(0x354052),
     orange = mat(0xb94b21),
@@ -208,7 +240,7 @@ function carrier(world, tex) {
     for (const side of [-1, 1]) {
       const u = x + side * w * 0.5;
       box(group, iron, u, y, z, 1.2, h * 0.28, d);
-      for (let k = 0; k < d - 10; k += 12) {
+      for (let k = 0; k < d - 10; k += full ? 12 : 24) {
         const t = z - d / 2 + k + 5;
         box(group, skin, u + side * 0.68, y - h * 0.062, t, 0.25, h * 0.11, 10);
         box(
@@ -222,7 +254,7 @@ function carrier(world, tex) {
           0.55,
         );
         box(group, iron, u, y - h * 0.32, t, 1.4, 1.8, 9);
-        for (let l = 0; l < 5; l++)
+        for (let l = 0; l < (full ? 5 : 3); l++)
           if (rnd() > 0.28)
             box(
               group,
@@ -264,6 +296,17 @@ function carrier(world, tex) {
       for (let j = 0; j < 4; j++) {
         const px = x + w * (j - 1.5) * 0.217,
           r = Math.min(w * 0.083, h * 0.25);
+        if (!full) {
+          mesh(
+            group,
+            new T.PlaneGeometry(2 * r, 2 * r),
+            faces[side > 0 ? 1 : 0],
+            px,
+            y,
+            face + side * 0.45,
+          ).rotation.y = side > 0 ? 0 : Math.PI;
+          continue;
+        }
         mesh(
           group,
           new T.CylinderGeometry(r, r * 1.16, 1.7, 12),
@@ -308,7 +351,7 @@ function carrier(world, tex) {
           }
         }
       }
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < (full ? 12 : 4); i++) {
         const h1 = rnd() * 2 + 0.5;
         box(
           group,
@@ -362,8 +405,8 @@ export class SpaceView {
     root.add(rim);
     this.ships = [ship(0x5afff5, tex), ship(0xff9649, tex)];
     this.foes = objectPool(6, fighter);
-    this.hull = carrier(field(0), tex);
-    root.add(this.hull, ...this.ships, ...this.foes);
+    this.hulls = [];
+    root.add(...this.ships, ...this.foes);
     const grain = surface(512, (g, n) => {
       const r = random(947);
       g.fillStyle = "#554940";
@@ -385,8 +428,12 @@ export class SpaceView {
         specular: 0x282329,
       }),
       rnd = random(73);
-    this.rocks = objectPool(4, () => {
-      const geo = new T.IcosahedronGeometry(1, 4),
+    this.frustum = new T.Frustum();
+    this.clip = new T.Matrix4();
+    this.bounds = new T.Sphere();
+    const plain = new T.MeshLambertMaterial({ map: grain });
+    this.rocks = objectPool(3, (i) => {
+      const geo = new T.IcosahedronGeometry(1, [0, 2, 4][i]),
         a = geo.attributes.position;
       for (let j = 0; j < a.count; j++) {
         const x = a.getX(j),
@@ -400,7 +447,7 @@ export class SpaceView {
         a.setXYZ(j, x * r, y * r, z * r);
       }
       geo.computeVertexNormals();
-      const m = new T.InstancedMesh(geo, stone, 128);
+      const m = new T.InstancedMesh(geo, i === 2 ? stone : plain, 128);
       m.frustumCulled = false;
       root.add(m);
       return m;
@@ -537,20 +584,22 @@ export class SpaceView {
       this.level = s.level;
       this.scene.fog.color.set([0x193057, 0x69343c, 0x38215e][s.level]);
       this.scene.fog.density = [0.0018, 0.003, 0.0026][s.level];
-      const counts = [0, 0, 0, 0],
-        tmp = new T.Object3D();
-      world.rocks.forEach((r, j) => {
+      const tmp = new T.Object3D();
+      this.transforms = world.rocks.map((r, j) => {
         tmp.position.copy(r);
         tmp.rotation.set(j, 2 * j, 0.5 * j);
         tmp.scale.setScalar(r.r);
         tmp.updateMatrix();
-        this.rocks[j % 4].setMatrixAt(counts[j % 4]++, tmp.matrix);
-      });
-      this.rocks.forEach((m, i) => {
-        m.count = counts[i];
-        m.instanceMatrix.needsUpdate = true;
+        return tmp.matrix.clone();
       });
     }
+    const detail = this.full ? 1 : 0;
+    if (!this.hulls[detail]) {
+      this.hulls[detail] = carrier(field(0), this.tex, this.full);
+      this.scene.add(this.hulls[detail]);
+    }
+    for (const hull of this.hulls)
+      if (hull) hull.visible = hull === this.hulls[detail];
     const clock = s.t;
     this.drive.position.copy(p).addScaledVector(p.f, -3);
     this.drive.color.setHex(me ? 0xff7632 : 0x31adff);
@@ -727,6 +776,33 @@ export class SpaceView {
             Math.sin((clock - impact.t) * 55) *
             (1 - (clock - impact.t) / 0.32),
         );
+    }
+    // Das Kollisionsfeld bleibt identisch. Die projizierte Größe bestimmt nur das Modell.
+    cam.updateMatrixWorld();
+    this.frustum.setFromProjectionMatrix(
+      this.clip.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
+    );
+    for (const mesh of this.rocks) mesh.count = 0;
+    const projection = h * cam.projectionMatrix.elements[5] * 0.5;
+    for (const [j, rock] of world.rocks.entries()) {
+      this.bounds.center.copy(rock);
+      this.bounds.radius = rock.r * 1.22;
+      if (!this.frustum.intersectsSphere(this.bounds)) continue;
+      const pixels =
+        (projection * rock.r) /
+        Math.max(1, cam.position.distanceTo(this.bounds.center));
+      const tier =
+        pixels < (this.full ? 4 : 12)
+          ? 0
+          : pixels > (this.full ? 18 : 36) && !this.low
+            ? 2
+            : 1;
+      const m = this.rocks[tier];
+      m.setMatrixAt(m.count++, this.transforms[j]);
+    }
+    for (const m of this.rocks) {
+      m.visible = m.count > 0;
+      if (m.visible) m.instanceMatrix.needsUpdate = true;
     }
     this.renderer.render(this.scene, cam);
     this.hud(s, me, w, h, reduced);

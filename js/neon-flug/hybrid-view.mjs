@@ -1,8 +1,8 @@
-import { AdaptiveScale } from "./timing.mjs?v=d93656917cec";
-import { SpaceView } from "./space-view.mjs?v=3b94d57b6767";
+import { AdaptiveScale } from "./timing.mjs?v=76d3d44dcfe2";
+import { SpaceView } from "./space-view.mjs?v=36a2fceed4ff";
 import { fleet } from "./fleet.mjs?v=4adeebcf4442";
 import { FastFlightView } from "./fast-view.mjs?v=7dc8e5110fac";
-import { FlightView as WebGLFlightView } from "./view.mjs?v=c3c0f01c98f2";
+import { FlightView as WebGLFlightView } from "./view.mjs?v=e09ec9656cec";
 export class FlightView {
   constructor(container) {
     this.container = container;
@@ -24,7 +24,7 @@ export class FlightView {
     this.warning = "";
     {
       try {
-        if (!this.high) this.high = new WebGLFlightView(this.container);
+        if (!this.high) this.high = new WebGLFlightView(this.container, mode);
         this.active = this.high;
         this.high.quality(mode);
       } catch {
@@ -63,8 +63,12 @@ export class FlightView {
       r.domElement.hidden = false;
       if (!this.orbit) this.orbit = new SpaceView(r);
       this.orbit.overlay.hidden = false;
-      this.orbit.low = this.mode === "low";
-      if (this.mode === "auto") this.scale.sample(args[3]);
+      this.orbit.full = this.mode === "high";
+      this.orbit.low =
+        this.mode === "low" ||
+        (this.mode === "auto" && this.scale.scale <= 0.7);
+      if (this.mode === "auto" && args[2] === "game")
+        this.scale.sample(args[3]);
       const cap =
         this.mode === "high"
           ? 2
