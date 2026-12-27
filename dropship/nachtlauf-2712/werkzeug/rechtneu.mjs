@@ -1,0 +1,2 @@
+import {rechtSperre} from '../wtsg/automation/lib/recht_sperre.mjs';import fs from 'fs';import readline from 'readline';const K={};const r=readline.createInterface({input:fs.createReadStream('frisch.jsonl')});for await(const l of r){const p=JSON.parse(l);for(const x of rechtSperre({title:p.title,description:p.descriptionHtml}))(K[x.kennung]??=[]).push([p.handle,p.title])}
+for(const [k,v] of Object.entries(K))console.log(k,v.length,v.slice(0,k==='helm'?0:14).map(x=>x[1]).join(' ¦ ').slice(0,900));fs.writeFileSync('rechtneu.json',JSON.stringify(K));

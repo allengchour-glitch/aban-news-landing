@@ -32,6 +32,12 @@ ja('lachgas', 'Sahnekapsel-Öffner', 'Cream Charger Cracker', 'N2O Druckregler')
 ja('funkangriff', 'HackRF One SDR', 'PortaPack H2', 'RFID-Kopierer', 'WiFi Deauther Uhr');
 ja('bleichcreme', 'Bleaching Cream 50 g', 'Hautaufheller Serum', 'Whitening Seife');
 ja('tierpraeparat', 'Krokodilleder-Armband', 'Tierische Skelettmodelle', 'Echter Schädel vom Fuchs');
+ja('helm', 'Velohelm für Erwachsene', 'Kinderhelm mit Kinnschutz für Laufrad und Mountainbike', 'Skihelm mit Visier', 'Leichter Reithelm', 'Integrierte Fahrradhelme', 'Aero Bike Helm – Unisex');
+ja('absturz', 'Klettergurt für Bergsport und Training', 'Seilbremse für Kletterseil · Alu', 'Industrieller Abseil- und Rettungsschutz');
+ja('rettungsweste', 'Schwimmweste mit hohem Auftrieb'); ja('kindersitz', 'Faltbarer Kindersitz für Auto', 'Kindersitz für Velos, mit Armlehne und Schutzbügel');
+ja('autogurt', 'Sicherheitsgurt für Schwangere im Auto', 'Verstellbarer 3-Punkt-Sicherheitsgurt für Fahrzeuge'); ja('drohnenabwurf', 'Universal-Abwurfmodul für Drohnen');
+ja('bleichcreme', 'Kojic Acid Toner & Lotion Set für Hautaufhellung');
+nein('Velohelm nach EN 1078, 56 bis 62 cm', 'Bluetooth Headset für Motorradhelme', 'Magnetische Sportbrille für Helm', 'Wasserdichter Motorrad-Rucksack mit Helm-Fach', 'Wikingerhelm mit Haaren', 'Helm Astronaut', 'Helm-Rucksack aus Nylon, wasserdicht', 'Plüsch-Überzug für den Skihelm, lustige Tiere', 'BRUDER Bauset JCB 4CX Baggerlader mit Spielhelm', 'Poster Wilhelm Tell', 'Hunde-Schwimmweste für den Alltag', 'Nackenkissen für Kindersitz', 'Sicherheitsgurt für Hunde im Auto', 'Resin-Gartenfigur Zwerg mit Kletterseil', 'Autositz-Schutzunterlage für Kindersitze', 'Tragbarer Baby-Essstuhl mit Sicherheitsgurt', 'Rutsche mit Kletterwand');
 ja('fremdstecker', 'Ladegerät mit US-Stecker', 'Lampe US Plug');
 ja('spielesammlung', 'Retro-Konsole mit 10000 Spielen'.replace('Spielen', 'Spiele'), 'Handheld mit 500 Spiele-Klassikern');
 // Beschreibung zählt nur bei eindeutigen Wörtern

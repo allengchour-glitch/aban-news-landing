@@ -13,6 +13,7 @@
  *  - Störsender: BAKOM, bakom.admin.ch/de/stoersender-jammer (auch Anbieten und Besitz verboten, Art. 32b FMG)
  *  - Radarwarner: Art. 98a SVG (Einführen, Anpreisen, Verkaufen strafbar)
  *  - Schlagringe, Imitationswaffen: Waffengesetz (SR 514.54) Art. 4 und 5; Kupieren: Tierschutzverordnung (SR 455.1)
+ *  - Helme, Klettergurte, Schwimmwesten: persönliche Schutzausrüstung, Konformität und Prüfnorm nötig (PSAV, SR 930.115)
  * Die übrigen Gruppen sind Vorsicht: ohne Nachweis (ECE, EN 14604, Biozid-Zulassung, Inhaltsstoffe) kommt nichts in den Verkauf.
  *
  * Geprüft wird vor allem der TITEL. Die Beschreibung zählt nur bei den eindeutigen Wörtern, sonst träfe es Zubehör
@@ -48,9 +49,15 @@ export const REGELN = [
   ['gasumfuellen', 'Umfüllen von Flüssiggas: gefährlich, für Laien nicht zulässig', R('(?:propan|butan|gas(?:flaschen?|kartuschen?)?)[ -]?(?:umf[üu]ll|nachf[üu]ll|refill)|umf[üu]ll.{0,24}(?:propan|butan|gas)'), R('feuerzeug'), null],
   ['lachgas', 'Zubehör für Lachgas-Kapseln', R('lachgas|sahnekapsel|cream[ -]?(?:charger|cracker|opener)|whip[ -]?cracker|(?<!\\p{L})n2o(?!\\p{L})'), null, null],
   ['funkangriff', 'Gerät zum Senden, Mitschneiden oder Kopieren fremder Funksignale (FMG, StGB 143bis)', R('hack[ -]?rf|porta[ -]?pack|flipper[ -]?zero|deauth|rfid[ -]?(?:kopier|cloner)|keyless.{0,16}repeater'), null, null],
-  ['bleichcreme', 'Bleichende Hautcreme: Wirkstoff nicht belegt (Kosmetikverordnung)', R('haut[ -]?(?:bleich|aufheller)|bleich[ -]?creme|(?:bleaching|whitening|lightening)[ -]?(?:cream|creme|seife|soap|serum)'), R('zahn|zahnpasta'), null],
+  ['bleichcreme', 'Bleichende Hautcreme: Wirkstoff nicht belegt (Kosmetikverordnung)', R('haut[ -]?(?:bleich|aufhell)|bleich[ -]?creme|(?:bleaching|whitening|lightening)[ -]?(?:cream|creme|seife|soap|serum)'), R('zahn|zahnpasta'), null],
   ['tierpraeparat', 'Teile geschützter Tiere brauchen Bewilligungen (Artenschutz, CITES)', R('(?:krokodil|python|schlangen|warans?)leder|tierpr[äa]parat|(?:echte[rs]?|tierische?)[ -](?:sch[äa]del|skelett)|schildpatt'), R('optik|look|imitat|muster|pr[äa]gung'), null],
   ['fremdstecker', 'Stecker passt nicht in Schweizer Steckdosen', R('(?<!\\p{L})us[ -]?(?:stecker|plug)(?!\\p{L})'), R('adapter|reise|auf eu|zu eu'), null],
+  ['helm', 'Schutzhelm ohne Nachweis der Prüfnorm (PSA-Verordnung; EN 1078, EN 1077, EN 1384, EN 12492, ECE)', R('(?<!wil)helme?n?(?!\\p{L})|helmet(?!\\p{L})'), R('helm[ -]?(?:rucks|tasche|halter|wandhalt|beutel|h[üu]lle|fach|lampe|licht|kamera|headset|st[äa]nder|aufkleber|polster|schloss|brille|visier|zusatz|aufbewahrung|mikrofon|bluetooth|[üu]berzug|bezug)|(?:f[üu]rs?|zum|am|unterm) (?:\\p{L}+[ -]){0,2}\\p{L}*helme?n?(?!\\p{L})|(?<!\\p{L})en ?\\d{3,5}|(?<!\\p{L})ece(?!\\p{L})|kost[üu]m|wikinger|r[öo]mer|r[öo]misch|gallier|ritter|gladiator|pilot|astronaut|bauarbeiter|feuerwehr|polizei|swat|s\\.w\\.a\\.t|tropen|soldat|discokugel|attrappe|airsoft|bruder|bauset|klemmbaustein|pl[üu]sch|schl[üu]ssel|sticker|spielhelm|football|gesichtsmaske'), null],
+  ['absturz', 'Kletter- und Abseilgerät ohne Prüfnorm (PSA gegen Absturz)', R('klettergurt|kletterseil|abseil|auffanggurt|steigklemme|seilbremse|selbstsichernder karabiner'), R('(?<!\\p{L})en ?\\d{3,5}|spielzeug|figur|zwerg|deko|trainings?ger[äa]t|hund'), null],
+  ['rettungsweste', 'Rettungs- und Schwimmweste ohne Prüfnorm (EN ISO 12402)', R('(?:schwimm|rettungs|auftriebs)weste'), R('iso ?12402|hund|haustier|katze|(?<!\\p{L})tiere?(?!\\p{L})'), null],
+  ['kindersitz', 'Auto- und Velokindersitz ohne Zulassung (ECE R129, EN 14344)', R('kindersitz|kinderautositz|sitzerh[öo]hung|babyschale'), R('r129|en ?14344|bezug|auflage|kissen|unterlage|sitzschutz|organizer|tisch|nackenst|puppe|spiegel|tasche|sonnenschutz|spielzeug'), null],
+  ['autogurt', 'Sicherheitsgurt fürs Auto ohne Zulassung (ECE R16)', R('sicherheitsgurt|3-?punkt-?gurt|dreipunktgurt|gurtverl[äa]ngerung|schwangerschaftsgurt'), R('r16|hund|haustier|katze|(?<!\\p{L})tiere?(?!\\p{L})|polster|abdeckung|essstuhl|hochstuhl|kinderwagen|bezug|schoner|schnalle'), null],
+  ['drohnenabwurf', 'Abwerfen von Gegenständen aus Drohnen ist in der offenen Kategorie verboten (BAZL)', R('abwurf.{0,20}drohne|drohne.{0,30}abwurf|payload[ -]?(?:release|drop)'), null, null],
   ['spielesammlung', 'Konsole mit vorinstallierten Spielen (Urheberrecht)', R('(?:konsole|handheld|gamepad|game[ -]?stick).{0,60}\\d{2,6}\\p{P}?\\d{0,3} ?(?:\\+ ?)?(?:spiele|games)|\\d{3,6} ?(?:\\+ ?)?(?:spiele|games).{0,40}(?:konsole|handheld|stick)'), null, null],
 ];
 const klar = v => String(v ?? '').normalize('NFC').replace(/<[^>]+>/g, ' ').replace(/[\u2010-\u2012\u00ad]/g, '-').replace(/\s+/g, ' ').trim();
