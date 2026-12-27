@@ -5955,3 +5955,71 @@ gid://shopify/Product/15509376991617	kleider	Weites Sommerkleid mit V-Ausschnitt
 gid://shopify/Product/15509377122689	kleider	Chiffon-Maxikleid im Batik-Look
 gid://shopify/Product/15509385707905	kleider	Freizeitkleid mit Digitalprint
 gid://shopify/Product/15509396685185	kleider	Enges Mesh-Minikleid mit Print
+gid://shopify/Product/15509400158593	kleider	Midikleid mit Blumenprint und Kragen
+gid://shopify/Product/15510306128257	kleider	Langes figurbetontes Trägerkleid
+gid://shopify/Product/15510310846849	kleider	Ärmelloses Maxikleid mit Print und Schlitz
+gid://shopify/Product/15510323298689	kleider	Kurzes Trägerkleid mit eckigem Ausschnitt
+gid://shopify/Product/15510326280577	kleider	Maxikleid mit Blumenprint und langen Ärmeln
+gid://shopify/Product/15510807642497	kleider	Gestreiftes Minikleid mit Flügelärmeln
+gid://shopify/Product/15510917153153	kleider	Trägerloses Minikleid mit Stufen und Rüschen
+gid://shopify/Product/15510918168961	taschen	Geräumige Reisetasche für Business und Freizeit
+gid://shopify/Product/15510920823169	taschen	Kühltasche für Medikamente mit Temperaturanzeige
+gid://shopify/Product/15511791862145	taschen	Kettle Umhängetasche für Herren
+gid://shopify/Product/15512307794305	taschen	Fitnesstasche mit Nass- und Trockenfach
+gid://shopify/Product/15513554911617	kleider	Set aus Strickkleid und Cape, zweiteilig
+gid://shopify/Product/15516106260865	kleider	Damenkleid mit V-Ausschnitt
+gid://shopify/Product/15516161540481	kleider	Maxikleid mit Trägern und Farbkontrast
+gid://shopify/Product/15516216656257	taschen	Grosse taktische Reisetasche
+gid://shopify/Product/15516571271553	kleider	Kurzes Chiffonkleid mit bodenlangem Überwurf
+gid://shopify/Product/15517354918273	kleider	Trägerkleid mit Spitze und Schlitz
+gid://shopify/Product/15518560551297	kleider	Strandkleid im Boho-Stil mit V-Ausschnitt
+gid://shopify/Product/15518628446593	taschen	Canvas-Umhängetasche im Street-Style
+gid://shopify/Product/15520345850241	taschen	Grosse Reisetasche, auch als Rucksack
+gid://shopify/Product/15520346243457	taschen	Kleine Zusatztasche für den Rucksackgurt, Nylon
+gid://shopify/Product/15522152022401	taschen	Henkeltasche in Lederoptik, auch als Rucksack
+gid://shopify/Product/15522790343041	taschen	Grosse Reisetasche mit Nass- und Trockenfach
+gid://shopify/Product/15523136766337	taschen	Beuteltasche aus Cord
+gid://shopify/Product/15523782459777	taschen	Vintage-Umhängetasche aus Crazy-Horse-Leder
+gid://shopify/Product/15523817456001	taschen	Handgemachte Vintage-Hüfttasche aus Rindsleder
+gid://shopify/Product/15523828662657	taschen	Wasserabweisende Motorradtasche
+gid://shopify/Product/15523829219713	taschen	Retro-Umhängetasche aus Canvas für Herren
+gid://shopify/Product/15523829350785	taschen	Umhängetasche aus Rindsleder im Hochformat
+gid://shopify/Product/15523850813825	taschen	Grosse Umhängetasche aus weichem Leder
+gid://shopify/Product/16604914155911	kleider	Langes Glitzerkleid mit weiten Ärmeln
+gid://shopify/Product/16607606538631	taschen	Kleine Umhängetasche mit Portemonnaie, Retro-Prägung
+gid://shopify/Product/16608002376071	kleider	Ärmelloses Jeanskleid mit Schleife und Rüschensaum
+gid://shopify/Product/16610145960327	taschen	Aufbewahrungstasche für den Weihnachtsbaum
+gid://shopify/Product/16610813706631	kleider	Midikleid mit Cape-Ärmeln
+gid://shopify/Product/16611379937671	kleider	Weites Damenkleid mit Fledermausärmeln
+gid://shopify/Product/16611389735303	kleider	Ballkleid mit 3D-Blüten und Tüllrock
+gid://shopify/Product/16611582476679	kleider	Drapiertes Maxikleid mit Gürtel
+gid://shopify/Product/16611607544199	kleider	Kurzes Trägerkleid mit Punkten und Rüschensaum
+gid://shopify/Product/16612094902663	kleider	Figurbetontes Strickkleid mit Rollkragen
+gid://shopify/Product/16612105060743	taschen	Umhängetasche Plüschbär
+gid://shopify/Product/16614567379335	kleider	Schwarzes Minikleid mit Spitzensaum
+gid://shopify/Product/16614567477639	kleider	Samtkleid mit Stehkragen und V-Ausschnitt
+gid://shopify/Product/16614830473607	kleider	Elegantes Trägerkleid mit Rüschen
+gid://shopify/Product/16614839091591	taschen	Reisetasche mit Anzug- und Schuhfach
+gid://shopify/Product/16614857539975	taschen	Gepolsterte Laptoptasche mit Griff, stossfest
+gid://shopify/Product/16615315865991	ketten	Schmuck aus Süsswasserperlen: Halskette, Armband oder Set
+gid://shopify/Product/16615368130951	kleider	Enges Sommerkleid mit V-Ausschnitt
+gid://shopify/Product/16615376978311	kleider	Langes Paillettenkleid mit langen Ärmeln und Gürtel
+gid://shopify/Product/16615507886471	kleider	Strickkleid mit V-Ausschnitt und Bindegürtel
+gid://shopify/Product/16615551107463	kleider	Elegantes Maxi-Plisseekleid mit Rundhals
+gid://shopify/Product/16615555498375	kleider	Kurzes Sommerkleid mit Spitze und Rüschen
+gid://shopify/Product/16615643939207	kleider	Langes Hemdblusenkleid für Damen
+gid://shopify/Product/16615644365191	kleider	Midikleid mit V-Ausschnitt und kurzen Ärmeln
+gid://shopify/Product/16615655473543	kleider	Maxikleid mit Farbverlauf
+gid://shopify/Product/16615655899527	kleider	Langarmkleid mit Punkten und Rundhals
+gid://shopify/Product/16615816429959	ketten	Schmuckset mit zwei Tropfen: Halskette, Armband und Ring
+gid://shopify/Product/16616490598791	taschen	Faltbare Wickeltasche mit Wickelunterlage
+gid://shopify/Product/16616502952327	taschen	Velo-Handytasche in Lederoptik
+gid://shopify/Product/16616518287751	taschen	Sport-Gürteltasche mit Reissverschluss
+gid://shopify/Product/16616535196039	taschen	Gesteppte Sport- und Reisetasche mit Schuhfach
+gid://shopify/Product/16616690975111	ketten	Rüschen-Rahmen für Button oder Karte mit Perlenkette
+gid://shopify/Product/16638003020167	taschen	Umhängetasche für Herren mit USB-Anschluss, 10 Zoll
+gid://shopify/Product/16638004134279	taschen	Sporttasche mit Schultergurt für Outdoor
+gid://shopify/Product/16641113162119	taschen	Herren-Umhängetasche aus Canvas mit Laptopfach
+gid://shopify/Product/16641116373383	taschen	Herren-Umhängetasche aus Leder, mittelgross
+gid://shopify/Product/16641490420103	taschen	Retro-Umhängetasche aus Canvas mit Fronttasche
+gid://shopify/Product/16641879146887	taschen	Grosse Reisetasche aus Leder mit Schultergurt
