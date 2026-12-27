@@ -6060,3 +6060,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Ratgeber | [Vorschau DE/FR](https://drive.google.com/file/d/16uHwZjj02dJxZcc6ncOfKZ2fRc4fScMp/view) · [Textvorlage für Claude](https://drive.google.com/file/d/1vOxi-ce-wbgPb0gBlKT57sc75XRbYOLX/view). Vier Direktlinks, Beispielgrössen, FAQ und Dateiprüfsummen geprüft. | Zwei passende Ziele je Entwurf. Freigabe und Titelbild offen. Keine parallele Shopänderung oder Wiederholung der Tagesabfragen. |
 
 [LUXESTYLE_R538_20261227_MANUELL]
+
+### 19.27 Uhr Zürich · R539 · Manuelle Indexprüfung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Google Search Console | 30 URLs über Windsor und den Sitemap-Status geprüft. Fünf Wochenlisten auf Überschneidungen abgeglichen. | 21 indexiert. 6 offene DE-Ziele in Sitemap und öffentlich erreichbar. 3 FR-Seiten mit noindex. Kein Gesamturteil und keine eigene Einreichung. |
+| Übergabe | [URL-Prüfung](https://docs.google.com/spreadsheets/d/1m34y-Ot83cXab51RN9NBQNQT6nunQiwm/edit) · [Übergabe an Muse](https://docs.google.com/document/d/1D0pGwOKXWq4__9bbh9oD8ne6Ymnii_DssdvfTadGzhw/edit). Datei und Nachricht im Postfach zurückgelesen. | Fünf offene Wochenziele an Muse. Limit beachten, iPhone-Hülle bereits beantragt. Keine Änderung am Rhythmus. |
+
+[LUXESTYLE_R539_20261227_MANUELL]
