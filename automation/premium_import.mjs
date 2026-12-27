@@ -9,6 +9,7 @@
  *      [PAGES=400] · [DRY=1] · [GAP=1800]
  */
 import fs from 'node:fs';
+import { rechtTor } from './lib/neuware_tore.mjs';   // ⚖️ 28.12.2026: keine verbotene oder nachweispflichtige Ware anlegen (BigBuy-Weg, zurzeit aus)
 import { istErotik } from './erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): BigBuy führt eine Kategorie «Erotik» (Tantus, OhMiBod, Showerplay …) — nie anlegen
 const SHOP = 'au3j0y-hq.myshopify.com', API = '2026-01';
 const CID = process.env.SHOPIFY_CLIENT_ID, CSEC = process.env.SHOPIFY_CLIENT_SECRET;
@@ -125,6 +126,7 @@ for (const c of cands) {
   if (!name || name.length < 8) { console.log(`  skip(kein-name) id ${c.id}`); fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; }
   const bbDesc = (info.description || '').replace(/ß/g, 'ss').slice(0, 4000);
   { const eg = istErotik(name, 'Premium'); if (eg) { console.log(`  skip(erotik-tor) id ${c.id} ${eg} · ${name.slice(0, 50)}`); if (!DRY) fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; } }   // deutscher BigBuy-Name, VOR Lieferbarkeits-Abfrage und productSet
+  { const rg = rechtTor({ titel: name, text: bbDesc }); if (rg) { console.log(`  ⛔ skip(recht-tor) id ${c.id} ${rg.slice(0, 110)} · ${name.slice(0, 50)}`); if (!DRY) fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; } }   // Rechts-Tor, VOR Lieferbarkeits-Abfrage und productSet
   // Lieferbarkeit ZUERST (der ganze Sinn dieser Welle)
   const v = await viable(c.sku); await sleep(GAP);
   if (!v.ok) { console.log(`  skip(${v.why}) €${c.ek} ${name.slice(0, 50)}`); fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; }

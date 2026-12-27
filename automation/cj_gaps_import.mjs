@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import { chf as preisBasis, kosten, gewicht } from './cj_preis.mjs';
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand; dieser nur von Hand gestartete Importer kannte die Regel nicht
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): 4. CJ-Anlegepfad ohne Tor — keine Erwachsenen-Ware anlegen (dropship/EROTIK-TOR-2112.md)
+import { rechtTor } from './lib/neuware_tore.mjs';   // ⚖️ 28.12.2026: auch dieser Reserve-Importer (nur Handstart, .github/workflows/cj-gaps.yml) legt keine verbotene oder nachweispflichtige Ware an
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026 (Prüfer Folgeaufgabe 34): 4. Importer fehlte — Grill-Suchen treffen BBQ-/Butan-Brenner
 
 const CJ_EMAIL = (process.env.CJ_EMAIL || '').trim();
@@ -272,6 +273,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
       if (!colors.length) colors = ['Standard'];
       const tags = [cfg.coll.tag, ...cfg.extraTags, 'cj-real'];
       { const eg = erotikTor({ titel: title, typ: cfg.type, tags, cjName: p.nameEn }); if (eg) { console.log('  skip(erotik-tor) pid=' + p.pid + ' ' + eg + ' · ' + title.slice(0, 60)); fs.appendFileSync(LEDGER, 'pid:' + p.pid + '\n'); continue; } }   // Anlege-Tor: deutscher Titel + englischer CJ-Name, VOR productSet
+      { const rg = rechtTor({ titel: title, text: [p.nameEn, ...cfg.bullets].join(' ') }); if (rg) { console.log('  ⛔ skip(recht-tor) pid=' + p.pid + ' ' + rg.slice(0, 110) + ' · ' + title.slice(0, 60)); fs.appendFileSync(LEDGER, 'pid:' + p.pid + '\n'); continue; } }   // Rechts-Tor VOR productSet
       const desc = `<p><strong>${title}</strong></p><ul>${cfg.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
         + `<p>📦 Lieferung Schweiz 10–20 Werktage · Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · 🇨🇭 LuxeStyle</p>`;
       const input = { title, handle, productType: cfg.type, vendor: 'LuxeStyle', status: 'ACTIVE', tags,

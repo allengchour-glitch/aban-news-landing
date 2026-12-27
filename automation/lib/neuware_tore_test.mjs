@@ -25,6 +25,11 @@ async function selbsttest(modul) {
   ok('Text gesäubert', !/Printed|V-Neck/.test(t) && !/Fischmaul/.test(t) && /<ul>/.test(t));
   ok('leerer oder fehlender Text bleibt unverändert', textSauber('') === '' && textSauber(null) === null && textSauber('<p>Ein Kissen aus Leinen für das Sofa.</p>') === '<p>Ein Kissen aus Leinen für das Sofa.</p>');
   for (const f of ['cj_category_fill.mjs', 'cj_sku_import.mjs', 'cj_trending_import.mjs']) { const q = fs.readFileSync(path.join(REPO, 'automation', f), 'utf8'); ok(f + ' ruft Tor und Reinigung auf', /if\s?\(rg\)\s?\{ console\.log\('  ⛔ skip\(recht-tor\) pid='/.test(q) && /textSauber\(g\.html/.test(q)); }
+  // 28.12.2026: die zwei Reserve-Importer (Handstart). Tor eingebaut, wirksam (continue) und VOR dem Anlegen
+  for (const [f, anlegen] of [['cj_gaps_import.mjs', 'sgql(stok, SET, { input })'], ['premium_import.mjs', "SET, { input }"]]) {
+    const q = fs.readFileSync(path.join(REPO, 'automation', f), 'utf8'), tor = q.search(/const rg = rechtTor\(\{ titel: (title|name), text: [^;]+\}\); if \(rg\) \{ console\.log\([^\n]*skip\(recht-tor\)[^\n]*continue; \} \}/);
+    ok(f + ' (Reserve) prüft das Recht vor dem Anlegen', /import \{ rechtTor \} from '\.\/lib\/neuware_tore\.mjs'/.test(q) && tor > 0 && q.lastIndexOf(anlegen) > tor);
+  }
   return { rot, n };
 }
 function abweichung() {
