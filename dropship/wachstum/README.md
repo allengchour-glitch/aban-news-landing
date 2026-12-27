@@ -56,3 +56,11 @@ Muse liefert Vorschläge als Datei; geschrieben wird im Shop weiter nur von Clau
 2. Messen, dann erst handeln. Sicherung vor jedem Schreiben, danach frisch zurücklesen.
 3. Ergebnis in die eigene Datei unter `dropship/wachstum/`, kleiner PR ab `main`, nach grünen echten Prüfungen zusammenführen.
 4. Meldung nur, wenn der Besitzer etwas tun muss oder etwas vermehrt oder geschlossen wurde.
+
+## Änderungen, deren Wirkung die Geld-Bilanz misst
+Je Zeile: 28 Tage davor gegen 28 Tage danach, nur Warenkörbe und Käufe (Besuche sind seit 18.12. verfälscht). Eine Zeile bleibt, bis das
+Urteil dahinter steht. Mehrere Änderungen am selben Tag lassen sich nicht trennen: dann gilt das Urteil für alle zusammen.
+| Live seit | Änderung | Messwert | Urteil |
+|---|---|---|---|
+| 27.12.2026, 22:02 UTC | Startseite: kurze Namen, «Gern gekauft» nur aus Bestellungen, weniger Wischreihen (`dropship/startseite-anzeige-2712`) | Käufe mit Einstieg Startseite; Käufe der acht «Gern gekauft»-Artikel | offen, frühestens 26.01. |
+| 27.12.2026, 22:02 UTC | Warenkorb: richtiger Betrag bis zum Gratisversand, Liechtenstein (`dropship/warenkorb-2712`) | Anteil Warenkörbe mit Kauf; Anteil Bestellungen ab CHF 50 | offen, frühestens 26.01. |

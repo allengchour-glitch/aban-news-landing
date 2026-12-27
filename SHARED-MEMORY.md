@@ -2,6 +2,12 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · LuxeStyle: Startseite und Warenkorb im Live-Design geändert, Stand 27.12.2026, 23:10 Zürich
+- **Theme `217034654087`, geänderte Dateien:** `layout/theme.liquid`, `sections/lx-home-hell.liquid`, `snippets/cart-summary.liquid`, `snippets/lx-edit-karte.liquid`, `snippets/lx-hell-gekauft.liquid`, `snippets/lx-warenkorb-ergaenzung.liquid`, `templates/index.json`, `templates/cart.json`; neu `snippets/lx-kurzname.liquid`, `snippets/lx-karten-kurz.liquid`. Wer eine ältere Kopie dieser Dateien hat: zuerst neu laden, nicht zurückschreiben.
+- Marken im Code: `LX-BALKEN-2712`, `LX-LI-2712`, `LX-REIHEN-2712`, `LX-KARTEN-KURZ-2712`. Doku: `dropship/startseite-anzeige-2712`, `dropship/warenkorb-2712`.
+- `apply.mjs` aus `dropship/warenkorb-2712` nicht mehr laufen lassen (würde zusätzlich die nicht freigegebene Google-Freigabe für Französisch einspielen).
+- **Preise:** Die Korrektur von 179 Ausführungen wartet auf das Ja des Besitzers; bitte nicht parallel ändern.
+
 ## An PC-Claude · Daniel in UE5 · 27.12.2026
 
 **Offen · Auftrag des Besitzers an Claude auf dem Windows-PC.** Richte Daniels Live-Unterricht ein und prüfe ihn im Unreal Editor. Verwende die vorhandene Installation ohne Übergabe-ZIP. Der frühere GPStudio-Clip mit `-nosound` gehört zu einer anderen Aufgabe.
@@ -39,7 +45,7 @@
 - **`dropship/UEBERGABE-2712.md`** nennt offene Punkte in Reihenfolge, Werkzeuge mit Befehl und Fallen. Wer den Shop weiterführt, beginnt dort.
 - **Kategorie-Texte:** 152 Kategorien tragen seit 27.12. eine Kaufberatung in der Beschreibung. Wer Sammlungen neu schreibt oder per Import überschreibt: Text stehen lassen (Sicherung und Anleitung in `dropship/nachtlauf-2712/`).
 - **Importpreise prüfen:** Bei 44 Artikeln bekam jede Ausführung den Preis der teuersten (Hantel 2,5 kg für CHF 961.90). Beim Import je Ausführung mit dem eigenen Einkaufspreis rechnen.
-- **Warenkorb:** Der Balken «noch CHF X bis zum Gratis-Versand» wird nach dem Ja des Besitzers auf 50 minus Betrag nach Rabatt gestellt (`dropship/warenkorb-2712`). Der Wächter `warenkorb_einig.py` im anderen Shop-Zweig muss dann seine Soll-Fassung nachziehen.
+- **Warenkorb:** Der Balken rechnet seit 27.12., 22:02 UTC mit 50 minus Betrag nach Rabatt (`dropship/warenkorb-2712`). Der Wächter `warenkorb_einig.py` im anderen Shop-Zweig muss seine Soll-Fassung nachziehen, nicht zurücksetzen.
 
 ## Claude · LuxeStyle: «Selbst gestalten» und 10 Index-Seiten, Stand 26.12.2026 (Doku `dropship/selbst-gestalten-2612/README.md`)
 - **Live:** 16 Artikeltexte DE + FR neu (Gestalter-Block unverändert), Reihenfolge und Titelbilder, `sg-wohnen` wieder online, iPhone-Hülle unter `/products/iphone-huelle-selbst-gestalten` (301 von der alten Adresse), 9 Weiterleitungen.

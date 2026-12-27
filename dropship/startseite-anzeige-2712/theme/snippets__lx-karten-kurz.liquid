@@ -1,0 +1,13 @@
+{%- comment -%}LX-KARTEN-KURZ-2712 (27.12.2026): Produktkarten der Startseite ruhiger. Namen höchstens zwei Zeilen, keine Silbentrennung in kurzen Wörtern, Preis, Sterne und Link je auf einer Zeile. Rückweg: Aufruf in sections/lx-home-hell.liquid entfernen.{%- endcomment -%}
+<style>
+.lx-home .lx-edit-product-info h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.9em;hyphens:auto;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5;hyphenate-limit-chars:14 5 5;overflow-wrap:break-word}
+.lx-home .lx-edit-product-price,.lx-home .lx-edit-product-open{white-space:nowrap}
+@media(max-width:760px){
+.lx-home .lx-edit-product-info{padding:12px}
+.lx-home .lx-edit-product-info h3{font-size:15px;line-height:1.35;min-height:2.7em;margin-bottom:6px}
+.lx-home .lx-edit-product-info .lx-review-badge{font-size:12px;gap:6px;flex-wrap:nowrap;white-space:nowrap;margin-bottom:8px}
+.lx-home .lx-edit-product-info .lx-review-badge .lx-review-stars{width:66px;height:13px;flex-basis:66px}
+.lx-home .lx-edit-product-price{font-size:18px;margin-bottom:4px}
+.lx-home .lx-edit-product-open{font-size:13px;min-height:36px;gap:6px}
+}
+</style>
