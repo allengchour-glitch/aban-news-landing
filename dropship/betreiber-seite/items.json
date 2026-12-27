@@ -1,10 +1,23 @@
 {
- "stand": "23.12.2026 ~13:15 UTC",
+ "stand": "28.12.2026 ~00:15 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
-   "hinweis": "Nur diese zwei Schritte. Alles andere eilt nicht.",
+   "hinweis": "Der erste Punkt bringt am meisten: Ohne ihn kommen kaum neue Produkte in den Shop.",
    "items": [
+    {
+     "id": "gemini_gratis_neu",
+     "titel": "Gratis-Schlüssel von Google erneuern (Bildprüfung neuer Produkte)",
+     "dauer": "4 Min.",
+     "art": "klick",
+     "warum": "Seit dem 23.12. antwortet Google auf beide Schlüssel mit «Guthaben leer». Deshalb kamen vom 24. bis 27.12. nur noch 10 bis 25 neue Produkte pro Tag in den Shop, vorher 560 bis 950. Eine Ersatzprüfung läuft, schafft aber nur rund 85 Produkte pro Tag.",
+     "schritte": [
+      "[Google AI Studio → API keys](https://aistudio.google.com/api-keys) öffnen → **Create API key** → im Fenster **ein neues Projekt** anlegen (nicht das alte wählen). Kein Zahlungskonto hinterlegen: «Set up billing» nicht antippen.",
+      "Verlangt Google «Verify project»: den QR-Code mit der Handykamera scannen und bestätigen.",
+      "Neuen Schlüssel kopieren. Dann [claude.ai/code](https://claude.ai/code) → Umgebung bearbeiten → Umgebungsvariablen: bei `GEMINI_API_KEY_TEXT` den alten Wert durch den neuen ersetzen → Speichern. Den Schlüssel nicht in den Chat schreiben."
+     ],
+     "danach": "Nach dem nächsten Neustart der Sitzung prüfe ich, ob Google wieder antwortet, und melde es dir in einer Zeile."
+    },
     {
      "id": "index_heute",
      "dynamisch": "index",
@@ -19,18 +32,6 @@
      "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
     },
     {
-     "id": "meta_one_kuendigen",
-     "titel": "Meta One kündigen, spätestens morgen 24.12. (sonst CHF 74 im Monat)",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "warum": "Das Abo verlängert sich sonst kostenpflichtig. Gemessen am 23.12.: 6 Besuche aus der Schweiz, 0 Warenkörbe, 0 Käufe.",
-     "schritte": [
-      "Google Play Store → Profilbild → **Zahlungen und Abos** → **Abos** → **Meta One** → **Abo kündigen**. Der Test läuft laut Beleg am 25.12. ab.",
-      "Willst du es behalten, musst du nichts tun."
-     ],
-     "danach": "Ich nehme die Karte am 25.12. weg."
-    },
-    {
      "id": "ntfy_dauerhaft",
      "titel": "Handy-Nachrichten bei Bestellungen wieder einschalten",
      "dauer": "2 Min.",
@@ -41,6 +42,18 @@
       "claude.ai/code → Umgebung bearbeiten → Umgebungsvariablen: Zeile `NTFY_TOPIC=` und direkt dahinter den Namen einfügen → Speichern."
      ],
      "danach": "Ab dem nächsten Neustart der Sitzung prüfe ich, ob die Nachrichten ankommen. So bleibt der Name dauerhaft erhalten."
+    },
+    {
+     "id": "meta_one_januar",
+     "titel": "Meta One: kündigen vor dem 25.01. (sonst nochmals CHF 74)",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "warum": "Der Test lief am 25.12. ab und Google Play hat CHF 74 abgebucht (Beleg vom 25.12.). Nach deiner Regel vom 18.12. (mindestens 1 Kauf oder 100 Besuche mit 3 Warenkörben) hiess das Ergebnis am 23.12. «kündigen»: 6 Besuche aus der Schweiz, 0 Warenkörbe, 0 Käufe.",
+     "schritte": [
+      "Google Play Store → Profilbild → **Zahlungen und Abos** → **Abos** → **Meta One** → **Abo kündigen**. Die bezahlte Zeit läuft trotzdem bis zum 25.01. weiter.",
+      "Willst du es behalten, musst du nichts tun."
+     ],
+     "danach": "Ich messe weiter und sage dir am 18.01., ob es sich bis dahin gelohnt hat."
     }
    ]
   },
