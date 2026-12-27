@@ -392,3 +392,7 @@ CJYDQTJM00115-Purple	2026-12-27	JURY 6.5: Im ersten Bild ist der Trainer kaum er
 CJGX122193001AZ	2026-12-27	JURY 4.83: Das Produkt passt zur Caption und der Preis stimmt, aber im Video sind klar fremde englische Lieferanten-Texte wie «Easy
 CJXFZNZN01125-Silver	2026-12-27	JURY 6.67: Das erste Bild zeigt nur die Rückseite der Uhr in einer etwas billigen Unboxing-Szene; das Produkt wirkt dadurch nicht s
 CJBJPFST00536-Purple	2026-12-27	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, -3, 0, 0, 0, 0] (Soll -1..1) | Loop-Naht 14.99 > 1,3 x Referenz 10.35
+CJXFJTTY00034-EU	2026-12-27	JURY 6.67: Das erste Bild zeigt nur einen angeschnittenen Anschluss-Bereich, dadurch ist der Mini-Projektor nicht sofort als Produk
+CJYDQTJM00649-Red	2026-12-27	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+CJJM123281201AZ	2026-12-27	JURY 4.67: Das Produkt ist zwar passend, aber die ersten Szenen wirken wie übernommenes Lieferantenmaterial mit grossen englischen 
+CJYDQTJM00080-Green2pc	2026-12-27	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: CJ-Wasserzeichen bei [130, 525, 140, 90] (You, sell))
