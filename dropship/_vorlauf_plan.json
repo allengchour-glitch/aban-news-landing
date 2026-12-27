@@ -4802,7 +4802,7 @@
    ],
    "letzter_versuch": "2026-12-21T07:36:04Z",
    "mc_ids": [
-    478038853
+    488834620
    ],
    "reserviert_um": "2026-12-21T07:36:04Z",
    "status": "geplant",
@@ -5231,7 +5231,7 @@
    ],
    "letzter_versuch": "2026-12-22T00:17:02Z",
    "mc_ids": [
-    479567910
+    488830087
    ],
    "reserviert_um": "2026-12-22T00:17:02Z",
    "status": "geplant",
@@ -6196,6 +6196,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-27T21:05:32Z",
+ "stand": "2026-12-27T21:16:19Z",
  "version": 1
 }
