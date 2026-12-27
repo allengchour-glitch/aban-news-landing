@@ -1,6 +1,6 @@
 # SEO-Autopilot — Wirkung
 
-Stand 2026-12-27 20:46 UTC · Quelle ShopifyQL (human, 90 T)
+Stand 2026-12-27 22:23 UTC · Quelle ShopifyQL (human, 90 T)
 
 | Datum | Artikel | Phrase | Sitzungen | Warenkörbe | Urteil |
 |---|---|---|---|---|---|
@@ -40,3 +40,4 @@ Stand 2026-12-27 20:46 UTC · Quelle ShopifyQL (human, 90 T)
 | 2026-12-22 | [pc-komponenten-test-ratgeber](https://luxestyle.ch/blogs/ratgeber/pc-komponenten-test-ratgeber) | pc komponenten test | 0 | 0 | zu jung (6 T) |
 | 2026-12-23 | [rucksaecke-fuer-studenten-ratgeber](https://luxestyle.ch/blogs/ratgeber/rucksaecke-fuer-studenten-ratgeber) | rucksäcke für studenten | 0 | 0 | zu jung (5 T) |
 | 2026-12-23 | [hosen-kaufen-damen-ratgeber](https://luxestyle.ch/blogs/ratgeber/hosen-kaufen-damen-ratgeber) | hosen kaufen damen | 0 | 0 | zu jung (5 T) |
+| 2026-12-27 | [blazer-kaufen-damen-ratgeber](https://luxestyle.ch/blogs/ratgeber/blazer-kaufen-damen-ratgeber) | blazer kaufen damen | 0 | 0 | zu jung (1 T) |

@@ -1,4 +1,4 @@
-# Klassen-Kontrolle (VOLLSCAN, 68579 aktive Produkte)
+# Klassen-Kontrolle (VOLLSCAN, 67239 aktive Produkte)
 
 > Gemessen AM OBJEKT mit tag-toleranten Mustern, nicht ueber die Shopify-Suche.
 > Eine Klassenzahl gilt nur fuer die Form, mit der man gesucht hat — deshalb dieser Lauf.
@@ -14,7 +14,7 @@ Reparatur: `offen — chargenweise, Diffs lesen`
 Vollstaendige Liste: `dropship/_klassen/sie-anrede-im-produkttext.txt`
 
 - `15480281497985` Hochdruckreiniger-Schaumkanone aus Messing
-- `15497457566081` RC Quadcopter Drohne für Luft, Land und Wasser
+- `15497457566081` Mini-Drohne für Luft, Land und Wasser
 - `15503233745281` Manueller Eisrasierer für Zuhause
 - `15509400781185` Wimpernkleber-Entferner mit Schallvibration
 - `15520411156865` Mini Heimprojektor für Kinder
@@ -29,7 +29,7 @@ Vollstaendige Liste: `dropship/_klassen/mess-versprechen-an-wearables.txt`
 
 - `15479417766273` KT80 Smartwatch mit HD-Display & Bluetooth-Anrufen
 
-## Auswahl-Versprechen bei EINER Variante — 157
+## Auswahl-Versprechen bei EINER Variante — 139
 
 Der Text beschreibt das CJ-Listing, nicht was wir verkaufen (Lehre 27.08.).
 
@@ -39,10 +39,9 @@ Vollstaendige Liste: `dropship/_klassen/auswahl-versprechen-bei-einer-variante.t
 
 - `15446271000961` 2er-Set Leckknochen für Hunde
 - `15447915561345` Anti-Blaulicht-Brille mit UV-Schutz
-- `15448077697409` Perlen-Bodychain Neckholder-Top
-- `15448077730177` Punk Geometric Gemstone Suspender Top
+- `15448077697409` Neckholder-Top mit Perlenkette
+- `15448077730177` Top mit geometrischen Schmucksteinen
 - `15448080712065` Gestreifter Fluffy Woll-Cardigan (Slim-Fit)
-- `15448101552513` Farblich abgestimmtes Hemd mit Revers und Taillengürtel
 - `15448660279681` Plissiertes Langarm-Shirt mit Bubi-Ärmeln
 - `15448665850241` Colorblock Strickjacke im Oversize-Look
 - `15448837030273` Pizza- und Teigrädchen aus Kunststoff
@@ -54,7 +53,7 @@ Vollstaendige Liste: `dropship/_klassen/auswahl-versprechen-bei-einer-variante.t
 - `15449132695937` Falsche Wimpern mit Schwalbenschwanz-Enden
 - `15449459917185` Doppelseitiges Flüssig-Augen-Schatten-Set
 - `15449483706753` Reflektierendes Brustgeschirr
-- `15449510216065` Regenbogen-Mohair-Pullover
+- `15449510216065` Gestreifter Pullover in Regenbogenfarben
 - `15449580634497` Herbst-Pullover für Herren
 - `15450258145665` Handgenähtes Lenkradbezug Modifiziert
 - `15450831585665` Perlen Armreif vergoldet, Vintage-Stil
@@ -62,5 +61,6 @@ Vollstaendige Liste: `dropship/_klassen/auswahl-versprechen-bei-einer-variante.t
 - `15453623910785` Eleganter Valentinstag-Ring im Quadrat-Design
 - `15453810065793` Elektrischer Porenreiniger & Fettstiftentferner
 - `15458625520001` Winter Haustierjacke in Kaschmir-Optik
-- … und 132 weitere
+- `15465326936449` Beruhigende Angst-Weste für Haustiere
+- … und 114 weitere
 
