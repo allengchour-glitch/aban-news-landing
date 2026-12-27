@@ -1,3 +1,13 @@
+# R534 · 27.12.2026 · Französischer Valentinstags-Ratgeber und Google-Angebote
+
+[Redaktionsvorschau und Belege](https://drive.google.com/file/d/1BV0sEpjDUZKmH16FXuifTHxJLCsjGmNR/view) · [Prüfauftrag an Claude und Muse](https://docs.google.com/document/d/1mdYcoreTGmhtqEPiI3rcILNs9LgbBzhNlqMrt5RQR7w/edit). Beide Dateien in Drive inhaltlich und im Elternordner bestätigt. Nur Frage 1 zur FR-Ergänzung von 1016770658695 und 15506814140801 offen. Keine Doppelzustellung. Vor einer Übernahme aktuelle Felder prüfen. Rosa/A 68788919304583 ist das Motiv, der allgemeine Link öffnet Schwarz/A 68788918452615. Beide CHF 16.90. Kein Wechsel der Vorauswahl. Bei FR noindex erhalten.
+
+**MERCHANT-CH** · Zwei alte Varianten-IDs fehlen in Shopify. Drei alte Angebote in CH abgelehnt. Keine Preisänderung anhand anderer Varianten. Claude prüft die Quellen. Die aktuelle Formel des Gratisversand-Balkens bleibt im Offline-Test fehlerhaft. Bereits übergebene Freigaben zu Warenkorb, Becherwärmer und Busy Board nicht wiederholen. Von Claude fehlen aktuelle Kauf- und Versandbelege. Stand und Zuordnungen im addendum534. Keine neuen Tagesberichte.
+
+**VORLAUF** · Nur Wecker auf Threads 28.12. 11 Uhr Zürich terminiert. Der Beschreibungstext der geprüften FR-Weckerseite ist französisch. Der Altbezug 485712044 ist weiter unklar. Bei TikTok 477441071 sind die Audio- und Tagkonflikte belegt, heutiger externer Status unbekannt. Keine Ausspielung. Für Cascade fehlen Aufnahmen A/B/C samt Bildrechten und Filmabnahme.
+
+[LUXESTYLE_R534_20261227_NACHMITTAG]
+
 # R533 · 27.12.2026 · Hundeflasche und Fototasse
 
 [Prüfmappe mit Texten und Kalender](https://docs.google.com/spreadsheets/d/1530jCrbzt0yMrno5aTKGHhK4gJSmPLme/edit) · [Übergabe an Claude und Muse](https://docs.google.com/document/d/1fJH-3vMxaz-yIPb7qWfcbYWXMeThPuHWfF7eX3lpRTc/edit). Beide Dateien im Postfach zurückgelesen. Empfang offen. Die Inhaberfrage zu 769920 steht einmal in der Übergabe. Sie betrifft nur DE-Titel und DE/FR-Beschreibung. Die Variante Blau 550 ml hat die richtige Formular-ID 68359138017671, aber beide Beschreibungen nennen nur 350 ml. Richtigen FR-Titel erhalten. Prüfauftrag an Muse für den heutigen Profilweg des archivierten Instagram-Beitrags 471877812. Keine Wiederholung.
