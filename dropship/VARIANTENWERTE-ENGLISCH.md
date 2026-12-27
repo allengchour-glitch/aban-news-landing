@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 09:55 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 10:24 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **3'659**
-- Optionen mit englischen Werten (Kandidaten): 110
+- Produkte gesehen: **4'853**
+- Optionen mit englischen Werten (Kandidaten): 138
 - Optionen übersetzt: **3** · Werte übersetzt: **5**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 184
+- Werte mit unbekanntem Wort (unverändert): 225
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 10
-- übersprungen «kleidungsstueck-im-wert»: 2
+- übersprungen «kleidungsstueck-im-wert»: 3
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -74,5 +74,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`degrees` 8, `rope` 8, `×` 7, `tea` 7, `asian` 5, `one` 5, `blossom` 5, `soft` 5, `raw` 4, `gallium` 4, `nitride` 4, `machine` 4, `cherry` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `skin` 3, `lotus` 3, `hollow` 3, `handle` 3, `smoke` 3, `roman` 3, `rod` 3, `c6color` 3, `haqing` 3, `maserung` 2, `layer` 2, `kaki` 2, `european` 2, `heather` 2, `label` 2, `stiletto` 2, `powder` 2, `⟨satzbau:material-vor-farbe⟩` 2, `avocado` 2, `pinseltasche` 2, `hot` 2, `full` 2, `face` 2, `mask` 2, `protocol` 2, `making` 2, `use` 2, `copperplated` 2, `three` 2, `milk` 2, `fog` 2, `deep` 2, `shepherd` 2, `plum` 2, `no` 2, `simple` 2, `⟨satzbau:lehnwort-vor-nomen⟩` 2, `open` 2, `oat` 2, `hemp` 2
+`degrees` 8, `rope` 8, `×` 7, `tea` 7, `hot` 7, `blossom` 6, `stone` 6, `washed` 6, `asian` 5, `raw` 5, `one` 5, `cherry` 5, `soft` 5, `skin` 4, `gallium` 4, `nitride` 4, `machine` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `lotus` 3, `hollow` 3, `⟨satzbau:adjektiv-vor-nomen⟩` 3, `powder` 3, `handle` 3, `smoke` 3, `roman` 3, `rod` 3, `milk` 3, `fog` 3, `c6color` 3, `haqing` 3, `ice` 3, `pearl` 3, `maserung` 2, `layer` 2, `kaki` 2, `european` 2, `heather` 2, `label` 2, `stiletto` 2, `⟨satzbau:material-vor-farbe⟩` 2, `avocado` 2, `extended` 2, `pinseltasche` 2, `full` 2, `face` 2, `mask` 2, `protocol` 2, `making` 2, `use` 2, `copperplated` 2, `elegant` 2, `three` 2, `deep` 2, `mokka` 2
 

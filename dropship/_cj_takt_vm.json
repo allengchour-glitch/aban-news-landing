@@ -1,11 +1,16 @@
 {
  "host": "vm",
- "stunde": "2026-12-27T09:00Z",
- "stand": "2026-12-27T09:44:30Z",
+ "stunde": "2026-12-27T10:00Z",
+ "stand": "2026-12-27T10:24:54Z",
  "fenster_min": 60,
- "summe": 4,
+ "summe": 80,
  "skripte": {
-  "cj_takt_sonde": 2,
-  "cj_zahlung_offen.py": 2
+  "versand_stillstand.py": 30,
+  "cj_takt_sonde": 14,
+  "cj_verfuegbarkeit.py": 12,
+  "cj_zahlung_offen.py": 10,
+  "cj_order_engine.py": 6,
+  "cj_autozahlung.py": 5,
+  "cj_fulfill_engine.py": 3
  }
 }
