@@ -1,57 +1,63 @@
-# Hype-Recherche (automatisch, 2026-12-23 20:06 UTC)
+# Hype-Recherche (automatisch, 2026-12-27 21:56 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 4.1 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 4.3 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
-Gegenprobe: «Ladestation» findet 137 aktive (Verfahren sieht Treffer).
+Gegenprobe: «Ladestation» findet 132 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Hand-Crank-Käsereibe | Käsereibe 2 · Handkranz 0 · Reibe 9 | 11 |  |  |
-| HydroJug-Trinkflasche | Trinkflasche 111 · HydroJug 0 · Sportflasche 4 | 115 | ja |  |
-| Shiatsu-Nacken- und Rücken-Massager | Massager 17 · Shiatsu 0 · Rückenmassage 1 | 18 | ja |  |
-| Mini-True-Wireless-In-Ear-Earbuds | Earbuds 2 · In-Ear 25 · Wireless 164 | 191 | ja |  |
-| RGB-LED-Flugzeug-Stroboskop-Licht | LED-Licht 166 · Stroboskop 1 · RGB 80 | 247 | ja |  |
-| Faltbarer Metall-Handy-Halter für das Auto | Halter 235 · Auto 1143 · Metall 498 | 1876 | ja |  |
-| Fernsteuer-Dinosaurier-Spielzeug | Dinosaurier 67 · Spielzeug 209 · Fernsteuer 32 | 308 | ja | ⚠️ |
-| Stress-Würfel | Würfel 25 · Fidget 3 · Stress 5 | 33 |  | ⚠️ |
-| Kabelloser-Elektro-Spin-Schrubber | Schrubber 0 · Spin 17 · Elektro 207 | 224 |  |  |
-| Shapewear-Bodysuit | Bodysuit 31 · Shapewear 16 · Form 191 | 238 | ja |  |
-| Stand-Mixer | Mixer 30 · Stand 48 · Küchen 242 | 320 | ja |  |
-| Boden-Dampfreiniger | Dampfreiniger 2 · Boden 72 · Reiniger 10 | 84 | ja |  |
+| Hand-kurbel-Käsereibe | Käsereibe 3 · Küchenwerkzeug 2 | 5 |  |  |
+| Hydrojug-Trinkflasche | Trinkflasche 117 · Sportflasche 4 | 121 | ja |  |
+| Shiatsu-Nacken-/Rücken-Massager | Massager 16 · Wellnessgerät 0 | 16 | ja |  |
+| Mini-In-Ear-True-Wireless-Earbuds | Earbuds 2 | 2 |  |  |
+| RGB-LED-Streifen-Licht | LED-Streifen 7 · Licht 511 | 518 | ja |  |
+| ZAPRIM-faltbarer Metall-Handy-Halte-Ständer fürs Auto | Handy-Halte-Ständer 0 · Auto-Accessoire 0 | 0 |  |  |
+| Shapewear-Bodysuit | Shapewear 14 · Bodysuit 27 | 41 | ja |  |
+| Elektrischer Spin-Scrubber | Spin-Scrubber 0 · Reiniger 5 | 5 | ja |  |
+| Stand-Mixer | Mixer 34 · Küchengroßgerät 0 | 34 |  |  |
+| Hand-/Boden-Dampfreiniger | Dampfreiniger 2 · Bodenreinigung 0 | 2 |  |  |
+| Touch-less-Staubsauger-Kehr-Schaufel | Staubsauger 34 · Kehrschaufel 2 | 36 | ja |  |
+| Wet-dry-Vakuum-Mop | Vakuum-Mop 0 · Mehrzweck-Reinigung 0 | 0 |  |  |
+| Luft-Frittier-Ofen | Frittier-Ofen 0 · Luftfritteuse 0 | 0 |  |  |
+| Reinigung-Caddy mit Trolley | Reinigung-Caddy 0 · Trolley 28 | 28 | ja |  |
+| Fidget-Toy | Stress-Würfel 0 · Fidget 3 | 3 |  | ⚠️ |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Hand-Crank-Käsereibe (11), Kabelloser-Elektro-Spin-Schrubber (224)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Hand-kurbel-Käsereibe (5), Mini-In-Ear-True-Wireless-Earbuds (2), Stand-Mixer (34), Hand-/Boden-Dampfreiniger (2)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**Produktarten, die im Dezember 2026 sowohl über “TikTok made me buy it”/TikTok Shop als auch in den Dropshipping-Trendlisten viral gehen (keine Marken, keine Lebensmittel).**  
+**Viral / „TikTok made me buy it“ und Dropshipping-Trends (Dezember 2026)**  
 
-| # | Produkt-Art (Allgemeinbezeichnung) | Quelle (URL) | Datum der Quelle |
-|---|-----------------------------------|--------------|-------------------|
-| 1 | Hand-Crank-Käsereibe (Küchen-Werkzeug) | https://www.risingtrends.co/blog/viral-tiktok-products | 22. Dez 2026 |
-| 2 | HydroJug-Trinkflasche / -Sportflasche (Drinkware) | https://www.risingtrends.co/blog/viral-tiktok-products | 22. Dez 2026 |
-| 3 | Shiatsu-Nacken- und Rücken-Massager (Wellness-Gerät) | https://www.risingtrends.co/blog/viral-tiktok-products | 22. Dez 2026 |
-| 4 | Mini-True-Wireless-In-Ear-Earbuds (Audio-Tech) | https://www.risingtrends.co/blog/viral-tiktok-products | 22. Dez 2026 |
-| 5 | RGB-LED-Flugzeug-Stroboskop-Licht (Auto-Accessoire) | https://www.risingtrends.co/blog/viral-tiktok-products | 22. Dez 2026 |
-| 6 | Faltbarer Metall-Handy-Halter für das Auto (Auto-Accessoire) | https://www.risingtrends.co/blog/viral-tiktok-products | 22. Dez 2026 |
-| 7 | Fernsteuer-Dinosaurier-Spielzeug (Kinder-Spielzeug) | https://www.risingtrends.co/blog/viral-tiktok-products | 22. Dez 2026 |
-| 8 | Stress-Würfel (Fidget-Toy) | https://www.risingtrends.co/blog/viral-tiktok-products | 22. Dez 2026 |
-| 9 | Kabelloser-Elektro-Spin-Schrubber (Küchen-/Reinigungs-Gerät) | https://www.nolyn.ai/case-studies/trending-dropshipping-products | 19. Dez 2026 |
-|10| Shapewear-Bodysuit (Form-und-Fit-Bekleidung) | https://www.nolyn.ai/case-studies/trending-dropshipping-products | 19. Dez 2026 |
-|11| Stand-Mixer (Küchen-Großgerät) | https://www.nolyn.ai/case-studies/trending-dropshipping-products | 19. Dez 2026 |
-|12| Boden-Dampfreiniger (Floor-Steamer) (Reinigungs-Gerät) | https://www.nolyn.ai/case-studies/trending-dropshipping-products | 19. Dez 2026 |
+| Produktart (keine Marke, kein Lebensmittel) | Warum aktuell viral / dropshipping-relevant | Quelle (URL + Datum) |
+|---|---|---|
+| Hand-kurbel-Käsereibe (Küchen-Werkzeug) | Top-Produkt in der „TikTok made me buy it“-Liste (mehr als 500 K Verkäufe) | https://www.risingtrends.co/blog/viral-tiktok-products (22. Dez 2026) |
+| Hydrojug-Trinkflasche (große Wasser-/Sportflasche) | 2. Platz in der wöchentlichen TikTok-Shop-Liste, > 300 K Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products (22. Dez 2026) |
+| Shiatsu-Nacken-/Rücken-Massager (Wellness-Gerät) | 8. Platz, > 270 K Verkäufe, häufig in #tiktokmademebuyit-Videos | https://www.risingtrends.co/blog/viral-tiktok-products (22. Dez 2026) |
+| Mini-In-Ear-True-Wireless-Earbuds (Kabellose Kopfhörer) | 10. Platz, > 240 K Verkäufe, leicht zu demonstrieren | https://www.risingtrends.co/blog/viral-tiktok-products (22. Dez 2026) |
+| RGB-LED-Streifen-Licht (Home-Dekoration) | 1. Platz bei „Home & Cleaning“-Kategorie, > 17 K Verkäufe, stark visuell | https://www.risingtrends.co/blog/viral-tiktok-products (22. Dez 2026) |
+| ZAPRIM-faltbarer Metall-Handy-Halte-Ständer fürs Auto (Car-Accessoire) | 2. Platz bei „Car accessories“, > 100 K Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products (22. Dez 2026) |
+| Shapewear-Bodysuit (Körperformende Unterwäsche) | #1 Produkt in den Dropshipping-Trend-Listen (≈ 500 K Einheiten) | https://www.nolyn.ai/case-studies/trending-dropshipping-products (19. Dez 2026) |
+| Elektrischer Spin-Scrubber (Boden-/Bad-Reiniger) | #2 Produkt in Dropshipping-Liste (≈ 108 K Einheiten) | https://www.nolyn.ai/case-studies/trending-dropshipping-products (19. Dez 2026) |
+| Stand-Mixer (Küchen-Großgerät) | #3 Produkt in Dropshipping-Liste (≈ 20 K Einheiten) | https://www.nolyn.ai/case-studies/trending-dropshipping-products (19. Dez 2026) |
+| Hand-/Boden-Dampfreiniger (Floor Steamer) | #4 Produkt in Dropshipping-Liste (≈ 16 K Einheiten) | https://www.nolyn.ai/case-studies/trending-dropshipping-products (19. Dez 2026) |
+| Touch-less-Staubsauger-Kehr-Schaufel (Dustpan) | #5 Produkt in Dropshipping-Liste (≈ 6,5 K Einheiten) | https://www.nolyn.ai/case-studies/trending-dropshipping-products (19. Dez 2026) |
+| Wet-dry-Vakuum-Mop (Mehrzweck-Reinigungsgerät) | #6 Produkt in Dropshipping-Liste (≈ 5,7 K Einheiten) | https://www.nolyn.ai/case-studies/trending-dropshipping-products (19. Dez 2026) |
+| Luft-Frittier-Ofen (Küchen-Appliance) | #9 Produkt in Dropshipping-Liste (≈ 1,4 K Einheiten) | https://www.nolyn.ai/case-studies/trending-dropshipping-products (19. Dez 2026) |
+| Reinigung-Caddy mit Trolley (Aufbewahrung) | #10 Produkt in Dropshipping-Liste (≈ 980 Einheiten) | https://www.nolyn.ai/case-studies/trending-dropshipping-products (19. Dez 2026) |
+| Fidget-Toy (Stress-Würfel) | In der TikTok-Liste als „Joyin Stress Cube“, > 118 K Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products (22. Dez 2026) |
 
-*Alle Angaben stammen aus den angegebenen Quellen und wurden nicht erfunden. Die Quellen liegen alle innerhalb der letzten 14 Tage (Dezember 2026).*
+*Alle Angaben stammen ausschließlich aus den verlinkten Quellen und enthalten keine Marken- oder Lebensmittelprodukte.*
 
 ## Quellen
 
 - https://www.risingtrends.co/blog/viral-tiktok-products
 - https://www.nolyn.ai/case-studies/trending-dropshipping-products
-- https://sourcingground.com
 - https://tiktokshoptrendingproducts.com
-- https://easync.io
-- https://locaihost.org
-- https://www.hubfluence.io
-- https://trendsearly.com
-- https://productlair.com
+- https://sourcingground.com
+- https://transclipper.ai
+- https://astools.app
+- https://www.buzzfeed.com
+- https://sosial.app
+- https://jingsourcing.com

@@ -1,32 +1,32 @@
 {
- "gemessen": "2026-12-21T00:41:46Z",
+ "gemessen": "2026-12-27T21:57:32Z",
  "schwelle_anteil": 0.2,
  "kategorien": [
   {
-   "aktiv": 400,
+   "aktiv": 387,
    "ohne": 9,
-   "anteil_ohne": 0.022,
+   "anteil_ohne": 0.023,
    "je_kind": {
-    "geschenke-fuer-sie": 190,
-    "geschenke-unter-50-franken": 169,
-    "unter-chf-25": 120,
+    "geschenke-unter-50-franken": 161,
+    "geschenke-fuer-sie": 182,
+    "unter-chf-25": 117,
     "💎-premium-ab-chf-80": 16,
-    "geschenke-fuer-ihn": 114,
-    "hochzeitsgeschenke": 36,
-    "🎁-geschenke-bis-chf-30": 76,
-    "geschenke-fuer-kinder": 17,
-    "geschenke-unter-100-franken": 73,
+    "geschenke-fuer-ihn": 107,
+    "hochzeitsgeschenke": 35,
+    "🎁-geschenke-bis-chf-30": 73,
+    "geschenke-fuer-kinder": 12,
+    "geschenke-unter-100-franken": 70,
     "weihnachten-2026": 2,
     "sets-bundles": 10,
     "kleine-geschenke-mitbringsel": 3
    },
    "woerter": [
     [
-     "business-reisetasche",
+     "zweifarbige",
      1
     ],
     [
-     "splicing",
+     "business-reisetasche",
      1
     ],
     [
@@ -112,48 +112,50 @@
    ],
    "koll_ohne": {
     "bestseller-unter-50": 9,
+    "herren-umhaengetaschen": 5,
+    "handtaschen-umhaengetaschen": 5,
     "neu-eingetroffen": 4,
     "🎁-geschenke-bis-chf-30-alt-20261010": 3,
     "sub-taschen": 3,
-    "herren-umhaengetaschen": 2,
-    "handtaschen-umhaengetaschen": 2,
     "elektronik-nach-anschluss": 2,
     "reisegepaeck": 1,
+    "reise-gadgets": 1,
     "herren-reisetaschen": 1,
     "sub-reise": 1,
-    "reise-gadgets": 1,
     "elektronik-technik": 1,
-    "elektronik-laden": 1,
-    "gadgets": 1,
-    "usb-c-anschluss": 1,
-    "elektronik-computer": 1,
     "elektronik-kleinteile": 1,
+    "kabellos-laden-mehrfach": 1,
     "elektronik-gadgets": 1,
+    "elektronik-computer": 1,
+    "kabellos-laden": 1,
+    "elektronik-laden": 1,
+    "usb-c-anschluss": 1,
+    "gadgets": 1,
     "elektronik-audio": 1,
-    "audio-sub": 1,
-    "kopfhoerer-audio": 1,
-    "lautsprecher-outdoor-wasserdicht": 1,
-    "fitness": 1,
-    "fitness-sub": 1,
-    "sport-outdoor": 1,
     "lautsprecher": 1,
-    "bluetooth-mp3-geraete": 1,
-    "outdoor-garten": 1,
-    "bluetooth-lautsprecher-boxen": 1,
     "fitness-training": 1,
+    "fitness": 1,
+    "lautsprecher-outdoor-wasserdicht": 1,
+    "outdoor-garten": 1,
+    "audio-sub": 1,
+    "bluetooth-mp3-geraete": 1,
+    "fitness-sub": 1,
+    "bluetooth-lautsprecher-boxen": 1,
     "bluetooth-geraete": 1,
+    "kopfhoerer-audio": 1,
+    "sport-outdoor": 1,
     "retro-vintage": 1,
-    "nagellampen-fraeser": 1,
-    "beauty-pflege": 1,
-    "handy-powerbanks": 1,
     "beauty-selfcare": 1,
-    "nagellampen-uv-led": 1,
+    "nagellampen-fraeser": 1,
+    "handy-powerbanks": 1,
     "naegel-manikuere": 1,
-    "damen-mode": 1
+    "nagellampen-uv-led": 1,
+    "beauty-pflege": 1
    },
    "titel": "🎁 Geschenke & Weihnachten",
    "handle": "premium-geschenke",
    "kinder": [
+    "valentinstag",
     "weihnachten-2026",
     "weihnachtspyjama-familie",
     "geschenke-fuer-sie",
@@ -168,222 +170,222 @@
     "sets-bundles",
     "💎-premium-ab-chf-80"
    ],
-   "sekunden": 3.8,
+   "sekunden": 49.4,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 12136,
-   "ohne": 1446,
-   "anteil_ohne": 0.119,
+   "aktiv": 12317,
+   "ohne": 812,
+   "anteil_ohne": 0.066,
    "je_kind": {
-    "damen-kleider-traeger": 394,
-    "damen-kleider": 3159,
-    "damen-kleider-mini": 245,
-    "damen-kleider-ruesche": 230,
-    "damen-schuhe": 2592,
-    "damen-kleider-sommer": 170,
-    "damen-kleider-maxi": 396,
-    "damen-kleider-strand": 76,
-    "damen-kleider-boho": 51,
-    "damen-kleider-leinen": 72,
-    "damen-sportbekleidung": 201,
-    "damen-kleider-schulterfrei": 237,
-    "damen-sets": 122,
-    "damen-kleider-strick": 166,
-    "damen-kleider-figurbetont": 224,
-    "damen-jeans": 255,
-    "damen-dessous": 81,
-    "damen-kleider-langarm": 183,
-    "damen-kleider-midi": 328,
-    "damen-jumpsuits": 253,
-    "damen-jacken-maentel": 677,
-    "damen-hoodies-sweatshirts": 449,
-    "damen-roecke": 398,
-    "damen-t-shirts": 462,
-    "damen-kleider-aline": 322,
-    "damen-bademode": 75,
-    "damen-kopfbedeckung": 48,
-    "damen-nachtwaesche": 35,
-    "damen-tops": 455,
-    "damen-kleider-samt": 106,
-    "damen-kleider-jeans": 56,
-    "damen-kleider-blumen": 298,
-    "damen-kleider-satin": 158,
-    "damen-kleider-spitze": 200,
-    "damen-blusen-hemden": 489,
-    "damen-strickjacken": 211,
-    "damen-jacken-westen": 77,
-    "damen-kleider-wickel": 19,
-    "damen-jacken-maentel-maentel": 172,
-    "damen-shorts": 75,
-    "damen-kleider-abend": 108,
-    "damen-kleider-gemustert": 188,
-    "damen-jacken-trench": 19,
-    "damen-jacken-uebergang": 23,
-    "damen-jacken-winter": 105,
-    "damen-jacken-kapuze": 60,
-    "damen-jacken-stepp": 78,
-    "damen-jacken-kunstfell": 31,
-    "damen-kleider-freizeit": 164,
-    "damen-kleider-business": 96,
-    "damen-pullover": 395,
-    "damen-kleider-plissee": 62,
-    "damen-jacken-cape": 13,
-    "damen-kleider-cocktail": 16,
-    "damen-umstandsmode": 23,
-    "damen-hosen": 209,
-    "damen-jacken-blazer": 23,
-    "damen-schals-tuecher": 64,
-    "partnerlook-paare": 16,
-    "damen-guertel": 46,
+    "damen-kleider-traeger": 546,
+    "damen-kleider": 3945,
+    "damen-kleider-ruesche": 309,
+    "damen-kleider-mini": 400,
+    "damen-kleider-sommer": 247,
+    "damen-kleider-strand": 94,
+    "damen-kleider-maxi": 602,
+    "damen-kleider-boho": 70,
+    "damen-kleider-leinen": 81,
+    "damen-sportbekleidung": 197,
+    "damen-kleider-schulterfrei": 282,
+    "damen-sets": 114,
+    "damen-kleider-strick": 207,
+    "damen-kleider-figurbetont": 272,
+    "damen-schuhe": 2650,
+    "damen-jeans": 261,
+    "damen-dessous": 80,
+    "damen-kleider-midi": 383,
+    "damen-kleider-langarm": 276,
+    "damen-jumpsuits": 263,
+    "damen-hoodies-sweatshirts": 462,
+    "damen-jacken-maentel": 672,
+    "damen-roecke": 326,
+    "damen-bademode": 84,
+    "damen-jacken-uebergang": 26,
+    "damen-t-shirts": 450,
+    "damen-kleider-aline": 354,
+    "damen-kopfbedeckung": 49,
+    "damen-nachtwaesche": 44,
+    "damen-tops": 473,
+    "damen-kleider-samt": 146,
+    "damen-kleider-jeans": 69,
+    "damen-kleider-blumen": 364,
+    "damen-kleider-business": 115,
+    "damen-kleider-spitze": 255,
+    "damen-kleider-satin": 199,
+    "damen-blusen-hemden": 550,
+    "damen-pullover": 405,
+    "damen-jacken-westen": 73,
+    "damen-kleider-wickel": 39,
+    "damen-jacken-maentel-maentel": 234,
+    "damen-kleider-freizeit": 201,
+    "damen-kleider-abend": 154,
+    "damen-kleider-gemustert": 231,
+    "damen-strickjacken": 213,
+    "damen-jacken-trench": 27,
+    "damen-jacken-winter": 143,
+    "damen-jacken-kapuze": 81,
+    "damen-jacken-stepp": 99,
+    "damen-jacken-kunstfell": 52,
+    "damen-kleider-cocktail": 26,
+    "damen-kleider-plissee": 72,
+    "damen-jacken-cape": 10,
+    "damen-umstandsmode": 30,
+    "damen-hosen": 208,
+    "damen-shorts": 74,
+    "damen-jacken-blazer": 19,
+    "damen-schals-tuecher": 66,
+    "partnerlook-paare": 11,
+    "damen-guertel": 44,
     "damen-handschuhe": 1,
     "damen-sonnenbrillen": 1,
-    "damen-sturmhauben-gesichtsmasken": 13
+    "damen-sturmhauben-gesichtsmasken": 14
    },
    "woerter": [
     [
-     "kleid",
-     138
-    ],
-    [
-     "v-ausschnitt",
-     77
-    ],
-    [
-     "reissverschluss",
-     59
-    ],
-    [
      "leder",
-     56
-    ],
-    [
-     "sommerkleid",
-     53
-    ],
-    [
-     "umhängetasche",
-     52
+     74
     ],
     [
      "portemonnaie",
-     48
+     73
+    ],
+    [
+     "umhängetasche",
+     62
+    ],
+    [
+     "reissverschluss",
+     56
+    ],
+    [
+     "rindsleder",
+     52
+    ],
+    [
+     "damen-portemonnaie",
+     46
     ],
     [
      "geldbörse",
      43
     ],
     [
-     "ärmeln",
-     43
-    ],
-    [
-     "rindsleder",
-     34
-    ],
-    [
      "langes",
-     34
-    ],
-    [
-     "lange",
-     32
-    ],
-    [
-     "langen",
-     32
-    ],
-    [
-     "blumenmuster",
-     31
-    ],
-    [
-     "ärmelloses",
-     31
+     35
     ],
     [
      "handtasche",
-     30
-    ],
-    [
-     "baumwolle",
-     30
-    ],
-    [
-     "maxikleid",
-     28
-    ],
-    [
-     "schlitz",
      27
     ],
     [
-     "abendkleid",
-     26
-    ],
-    [
-     "schwarz",
-     24
-    ],
-    [
-     "retro",
+     "familie",
      23
     ],
     [
-     "damenkleid",
-     23
+     "lange",
+     22
     ],
     [
      "pu-leder",
      22
     ],
     [
-     "polyester",
-     22
+     "kunstleder",
+     19
+    ],
+    [
+     "ganze",
+     19
+    ],
+    [
+     "mädchen",
+     18
+    ],
+    [
+     "schultertasche",
+     17
+    ],
+    [
+     "clutch",
+     16
+    ],
+    [
+     "kleine",
+     16
+    ],
+    [
+     "baumwolle",
+     16
+    ],
+    [
+     "rfid-schutz",
+     15
+    ],
+    [
+     "kartenetui",
+     15
+    ],
+    [
+     "blumenmuster",
+     14
+    ],
+    [
+     "damen-geldbörse",
+     13
+    ],
+    [
+     "kartenfächern",
+     13
+    ],
+    [
+     "damenportemonnaie",
+     13
     ]
    ],
    "koll_ohne": {
-    "bestseller-unter-50": 1388,
-    "neu-eingetroffen": 1223,
-    "sub-kleider": 599,
-    "sub-taschen": 173,
-    "portemonnaie": 139,
-    "portemonnaies-geldboersen": 82,
-    "neu": 78,
-    "sommer": 75,
-    "damen-geldboersen": 74,
-    "sommer-2026": 71,
-    "viral-hits": 60,
-    "trends-gadgets": 59,
-    "trend-gadgets": 59,
-    "handtaschen-umhaengetaschen": 58,
-    "herren-geldboersen": 53,
-    "sub-baby-kids": 47,
-    "damen-geldboersen-leder": 40,
-    "geschenke-fuer-ihn": 39,
-    "kinder-familien-looks": 39,
+    "bestseller-unter-50": 784,
+    "neu-eingetroffen": 609,
+    "damen-geldboersen": 254,
+    "portemonnaies-geldboersen": 237,
+    "portemonnaie": 210,
+    "sub-taschen": 206,
+    "handtaschen-umhaengetaschen": 162,
+    "herren-geldboersen": 150,
+    "damen-geldboersen-leder": 135,
+    "damen-umhaengetaschen": 102,
+    "herren-geldboersen-leder": 85,
+    "herren-umhaengetaschen": 83,
+    "damen-geldboersen-langborsen": 70,
+    "neu": 69,
+    "damen-weitere-taschen": 53,
+    "viral-hits": 51,
+    "trend-gadgets": 50,
+    "trends-gadgets": 50,
+    "sub-baby-kids": 48,
+    "retro-vintage": 47,
+    "damen-handtaschen": 47,
+    "geschenke-fuer-ihn": 43,
+    "damen-geldboersen-kurz": 41,
+    "kinder-familien-looks": 40,
     "unter-chf-25": 38,
     "premium-geschenke": 36,
-    "abendkleider": 34,
-    "damen-umhaengetaschen": 33,
-    "babykleidung": 29,
-    "herren-geldboersen-leder": 28,
-    "baby-kleinkind": 28,
-    "lederwaren": 27,
-    "sub-roecke": 27,
-    "t-shirts-tops": 25,
-    "retro-vintage": 23,
-    "herren-umhaengetaschen": 22,
-    "baby-kids": 22,
-    "weihnachtspyjama-familie": 22,
-    "geschenke-fuer-sie": 21,
-    "loungewear": 21,
-    "geschenke-unter-50-franken": 20,
-    "damen-weitere-taschen": 20,
-    "damen-geldboersen-langborsen": 19,
-    "damen-blusen": 19,
-    "kinder-familie-pyjamas": 19
+    "herren-geldboersen-kurz": 31,
+    "herren-handtaschen": 31,
+    "babykleidung": 31,
+    "baby-kleinkind": 29,
+    "damen-kartenetuis": 28,
+    "kartenhalter-kartenetuis": 27,
+    "herren-kartenetuis": 25,
+    "damen-umhaengetaschen-schultertaschen": 25,
+    "kinder-familie-pyjamas": 24,
+    "loungewear": 24,
+    "lederwaren": 23,
+    "baby-kids": 23,
+    "geschenke-fuer-sie": 23,
+    "weihnachtspyjama-familie": 22
    },
    "titel": "Damen",
    "handle": "damen-mode",
@@ -456,186 +458,185 @@
     "damen-haarschmuck",
     "damen-schuhe"
    ],
-   "sekunden": 297.5,
+   "sekunden": 750.8,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 4281,
-   "ohne": 813,
-   "anteil_ohne": 0.19,
+   "aktiv": 4461,
+   "ohne": 77,
+   "anteil_ohne": 0.017,
    "je_kind": {
-    "herren-t-shirts": 612,
-    "herren-hoodies-sweatshirts": 263,
-    "herren-overalls": 30,
-    "herren-hemden": 960,
-    "herren-pullover-strick": 451,
-    "herren-hosen": 143,
-    "herren-sportbekleidung": 18,
-    "herren-jacken-maentel": 442,
-    "herren-sets": 24,
-    "herren-anzuege-sakkos": 64,
-    "herren-jacken-uebergang": 61,
-    "herren-jacken-outdoor": 33,
-    "herren-jacken-kapuze": 50,
-    "herren-jacken-winter": 41,
-    "herren-poloshirts": 206,
-    "herren-jacken-leder": 27,
-    "herren-westen": 80,
-    "herren-jacken-hemdjacke": 36,
-    "partnerlook-paare": 7,
-    "herren-jacken-maentel-lang": 31,
-    "herren-jacken-baseball-bomber": 14,
-    "herren-jacken-jeans": 55,
-    "herren-shorts": 16,
-    "herren-kopfbedeckung": 1,
+    "herren-t-shirts": 785,
+    "herren-hoodies-sweatshirts": 311,
+    "herren-overalls": 29,
+    "herren-hemden": 1436,
+    "herren-hosen": 154,
+    "herren-pullover-strick": 543,
+    "herren-sportbekleidung": 20,
+    "herren-jacken-maentel": 560,
+    "herren-sets": 45,
+    "herren-anzuege-sakkos": 71,
+    "herren-jacken-outdoor": 37,
+    "herren-jacken-uebergang": 66,
+    "herren-jacken-kapuze": 59,
+    "herren-jacken-winter": 77,
+    "herren-poloshirts": 271,
+    "herren-jacken-leder": 32,
+    "herren-westen": 93,
+    "herren-jacken-hemdjacke": 62,
+    "herren-jacken-maentel-lang": 35,
+    "herren-jacken-baseball-bomber": 28,
+    "herren-jacken-jeans": 57,
+    "partnerlook-paare": 1,
+    "herren-shorts": 18,
     "herren-jeans": 149,
     "herren-guertel": 2,
-    "herren-uhren": 3
+    "herren-uhren": 2
    },
    "woerter": [
     [
-     "langarmshirt",
-     80
+     "taktische",
+     7
     ],
     [
      "baumwolle",
-     50
+     5
     ],
     [
-     "langarm",
-     47
+     "retro",
+     5
     ],
     [
-     "stehkragen",
-     43
-    ],
-    [
-     "herrenhemd",
-     40
-    ],
-    [
-     "herren-langarmshirt",
-     38
-    ],
-    [
-     "gestreiftes",
-     36
-    ],
-    [
-     "reissverschluss",
-     28
-    ],
-    [
-     "ärmeln",
-     26
-    ],
-    [
-     "kragen",
-     25
-    ],
-    [
-     "langarmhemd",
-     23
-    ],
-    [
-     "langen",
-     22
-    ],
-    [
-     "karomuster",
-     22
-    ],
-    [
-     "lässiges",
-     21
-    ],
-    [
-     "t-shirt",
-     20
-    ],
-    [
-     "shirt",
-     20
-    ],
-    [
-     "streifen",
-     20
-    ],
-    [
-     "reverskragen",
-     20
-    ],
-    [
-     "blumenmuster",
-     18
-    ],
-    [
-     "polyester",
-     18
-    ],
-    [
-     "herren-hemd",
-     18
-    ],
-    [
-     "locker",
-     18
+     "langarmshirt",
+     4
     ],
     [
      "kapuze",
-     16
+     3
     ],
     [
-     "passform",
-     16
+     "teenager",
+     3
     ],
     [
-     "schwarz",
-     14
+     "bagger",
+     3
+    ],
+    [
+     "weste",
+     3
+    ],
+    [
+     "langarm-polo",
+     3
+    ],
+    [
+     "langarm",
+     3
+    ],
+    [
+     "langen",
+     2
+    ],
+    [
+     "ärmeln",
+     2
+    ],
+    [
+     "kapuzenpullover",
+     2
+    ],
+    [
+     "langes",
+     2
+    ],
+    [
+     "langarm-shirt",
+     2
+    ],
+    [
+     "jungen",
+     2
+    ],
+    [
+     "kühlende",
+     2
+    ],
+    [
+     "warnweste",
+     2
+    ],
+    [
+     "unisex",
+     2
+    ],
+    [
+     "stickerei",
+     2
+    ],
+    [
+     "waffelstruktur",
+     2
+    ],
+    [
+     "herren-longsleeve",
+     2
+    ],
+    [
+     "zweiteilig",
+     2
+    ],
+    [
+     "geschnitten",
+     2
+    ],
+    [
+     "sport-rad-einteiler",
+     1
     ]
    ],
    "koll_ohne": {
-    "bestseller-unter-50": 791,
-    "neu-eingetroffen": 775,
-    "herren-shirts": 301,
-    "t-shirts-tops": 161,
-    "herren-pullover": 99,
-    "herren-jacken": 98,
-    "damen-jacken": 35,
-    "jeans-denim": 16,
-    "herren-sets-sub": 14,
-    "winter-kaelte": 10,
-    "shorts-bermudas": 10,
-    "neu": 9,
-    "sub-baby-kids": 9,
-    "💎-premium-ab-chf-80": 8,
+    "bestseller-unter-50": 70,
+    "neu-eingetroffen": 45,
+    "herren-shirts": 13,
+    "sub-baby-kids": 8,
     "kinder-oberteile-kleider-hosen": 8,
     "westen-gilets": 8,
-    "trends-gadgets": 7,
-    "viral-hits": 7,
-    "trend-gadgets": 7,
-    "babykleidung": 6,
-    "streetwear-grafik": 5,
-    "winterjacken": 5,
-    "jumpsuits-overalls": 4,
-    "sommer": 4,
-    "querbeet": 4,
-    "🎁-geschenke-bis-chf-30-alt-20261010": 3,
-    "sommer-2026": 2,
+    "retro-vintage": 7,
+    "herren-jacken": 6,
+    "neu": 5,
+    "💎-premium-ab-chf-80": 5,
+    "babykleidung": 5,
+    "t-shirts-tops": 5,
+    "herren-sets-sub": 4,
+    "jumpsuits-overalls": 3,
+    "herrenuhren-schmuck": 3,
+    "viral-hits": 2,
+    "trend-gadgets": 2,
+    "trends-gadgets": 2,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 2,
     "jacken-outdoor": 2,
-    "retro-vintage": 2,
-    "herrenuhren-schmuck": 2,
-    "sonnenbrillen-damen": 2,
-    "baby-kleinkind": 1,
-    "kinder-baby-kleider-oberteile": 1,
+    "uhren": 2,
+    "uhren-auswahl": 2,
+    "geschenke-unter-30": 2,
+    "sub-uhren": 2,
+    "shorts-bermudas": 2,
+    "herren-t-shirts-henley": 2,
+    "herren-pullover": 2,
+    "jeans-denim": 1,
     "tshirts-polos": 1,
-    "damen-blusen-hemden": 1,
-    "damen-blusen-bluse": 1,
+    "sommer-2026": 1,
     "ventilatoren": 1,
     "nachtwaesche-pyjamas": 1,
+    "winter-kaelte": 1,
+    "velotaschen-rucksaecke": 1,
+    "sub-taschen": 1,
+    "rucksaecke": 1,
     "velo-velo": 1,
-    "velotaschen-rucksaecke": 1
+    "velotaschen-fahrradrucksaecke": 1,
+    "velo-lauf-trinkrucksaecke": 1,
+    "herren-weitere-taschen": 1
    },
    "titel": "Herren",
    "handle": "fur-ihn",
@@ -673,62 +674,62 @@
     "herren-uhren",
     "sub-bart-rasur"
    ],
-   "sekunden": 37.6,
+   "sekunden": 208.0,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 4994,
-   "ohne": 9,
-   "anteil_ohne": 0.002,
+   "aktiv": 5053,
+   "ohne": 7,
+   "anteil_ohne": 0.001,
    "je_kind": {
-    "damen-keilsandalen": 308,
-    "damen-schuhe": 2600,
-    "damen-stiefel": 212,
-    "herren-businessschuhe": 294,
-    "herren-schuhe": 2367,
-    "herren-sneaker": 470,
-    "herren-wanderschuhe": 70,
-    "herren-sportschuhe": 165,
+    "damen-schuhe": 2658,
+    "damen-stiefel": 253,
+    "herren-businessschuhe": 351,
+    "herren-schuhe": 2368,
+    "herren-sneaker": 676,
+    "herren-wanderschuhe": 87,
+    "herren-sandalen": 183,
+    "herren-stiefel": 247,
+    "laufschuhe-running": 43,
+    "herren-sportschuhe": 201,
+    "arbeitsschuhe": 125,
+    "herren-winterschuhe": 52,
+    "herren-freizeitschuhe": 400,
+    "damen-sandalen": 1261,
+    "damen-keilsandalen": 406,
+    "damen-ballerinas": 162,
+    "damen-pumps": 251,
+    "damen-freizeitschuhe": 75,
+    "damen-pantoletten": 118,
+    "damen-flip-flops": 60,
+    "wanderschuhe-trekking": 81,
+    "tanz-ballettschuhe": 13,
+    "damen-sportschuhe": 21,
+    "kinderschuhe": 21,
+    "kinder-lauflernschuhe": 10,
+    "kinder-sneaker": 7,
+    "wasser-aquaschuhe": 23,
     "trainings-fitnessschuhe": 16,
-    "herren-sandalen": 173,
-    "herren-stiefel": 214,
-    "herren-hausschuhe": 11,
-    "arbeitsschuhe": 96,
-    "herren-winterschuhe": 47,
-    "herren-freizeitschuhe": 353,
-    "damen-sandalen": 1092,
-    "damen-pumps": 220,
-    "damen-freizeitschuhe": 72,
-    "damen-ballerinas": 151,
-    "damen-flip-flops": 49,
-    "wanderschuhe-trekking": 59,
-    "damen-sportschuhe": 20,
-    "tanz-ballettschuhe": 12,
-    "kinderschuhe": 19,
-    "laufschuhe-running": 34,
-    "kinder-sneaker": 6,
-    "wasser-aquaschuhe": 18,
-    "allround-sportschuhe": 68,
+    "allround-sportschuhe": 78,
+    "damen-sneaker": 86,
     "hallen-kampfsportschuhe": 10,
-    "kinder-lauflernschuhe": 2,
-    "damen-hausschuhe": 10,
-    "damen-pantoletten": 76,
+    "skateschuhe": 14,
+    "damen-winterschuhe": 28,
     "damen-wanderschuhe": 6,
-    "damen-sneaker": 78,
-    "radschuhe": 4,
-    "ballsportschuhe": 15,
-    "kinder-sandalen": 4,
-    "skateschuhe": 13,
-    "damen-winterschuhe": 20,
+    "herren-hausschuhe": 14,
+    "radschuhe": 5,
+    "damen-hausschuhe": 14,
+    "ballsportschuhe": 27,
+    "kinder-sandalen": 5,
+    "kinder-stiefel": 4,
     "kinder-freizeitschuhe": 1,
-    "kinder-ballerinas": 1
+    "kinder-hausschuhe": 2,
+    "kinder-ballerinas": 1,
+    "sneaker-sportschuhe": 3,
+    "inline-skates-rollschuhe": 2
    },
    "woerter": [
-    [
-     "hausschuhe",
-     3
-    ],
     [
      "araber",
      1
@@ -738,11 +739,11 @@
      1
     ],
     [
-     "soccer-stiefel-",
+     "schuhbeutel",
      1
     ],
     [
-     "transport-beutel",
+     "fussballschuhe",
      1
     ],
     [
@@ -759,14 +760,6 @@
     ],
     [
      "schuhfach",
-     1
-    ],
-    [
-     "hundemotiv",
-     1
-    ],
-    [
-     "gefüttert",
      1
     ],
     [
@@ -802,53 +795,43 @@
      1
     ],
     [
-     "heizbare",
+     "schnürsenkel-beutel",
      1
     ],
     [
-     "senioren",
+     "schuhe",
      1
     ],
     [
-     "rutschfester",
+     "staub",
      1
     ],
     [
-     "sohle",
-     1
-    ],
-    [
-     "elektrische",
-     1
-    ],
-    [
-     "beheizbare",
+     "feuchtigkeitsschutz",
      1
     ]
    ],
    "koll_ohne": {
-    "neu": 8,
-    "bestseller-unter-50": 8,
-    "trends-gadgets": 7,
-    "viral-hits": 7,
-    "trend-gadgets": 7,
-    "neu-eingetroffen": 6,
-    "sub-hausschuhe": 3,
-    "geschenke-fuer-sie": 2,
+    "bestseller-unter-50": 7,
+    "neu": 6,
+    "viral-hits": 5,
+    "trend-gadgets": 5,
+    "trends-gadgets": 5,
+    "neu-eingetroffen": 4,
     "blitzversand-schweiz": 1,
+    "fussball-fanshop": 1,
     "beauty-pflege": 1,
-    "schuhe-stiefel": 1,
+    "sommer-2026": 1,
+    "damen-reisetaschen": 1,
     "reisen-sommer": 1,
+    "reise-gadgets": 1,
     "damen-mode": 1,
     "herren-reisetaschen": 1,
     "sub-reise": 1,
-    "sommer-2026": 1,
-    "damen-reisetaschen": 1,
-    "reise-gadgets": 1,
+    "kleiderbuegel-schuhregale": 1,
     "wohnen-aufbewahrung": 1,
     "ordnung-aufbewahrung": 1,
-    "💎-premium-ab-chf-80": 1,
-    "winter-kaelte": 1
+    "hautpflege": 1
    },
    "titel": "Schuhe",
    "handle": "schuhe",
@@ -899,195 +882,195 @@
     "wasser-aquaschuhe",
     "radschuhe"
    ],
-   "sekunden": 41.2,
+   "sekunden": 72.0,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 4123,
-   "ohne": 561,
-   "anteil_ohne": 0.136,
+   "aktiv": 3871,
+   "ohne": 224,
+   "anteil_ohne": 0.058,
    "je_kind": {
-    "damen-weitere-taschen": 1636,
-    "wander-outdoor-rucksaecke": 251,
-    "rucksaecke": 2211,
-    "herren-weitere-taschen": 1931,
-    "herren-brusttaschen": 205,
-    "herren-handtaschen": 41,
-    "reise-rucksaecke": 167,
-    "herren-geldboersen": 94,
-    "herren-reisetaschen": 147,
-    "damen-reisetaschen": 121,
-    "reisegepaeck": 100,
-    "schul-studentenrucksaecke": 120,
-    "laptop-business-rucksaecke": 597,
-    "herren-umhaengetaschen": 504,
-    "damen-umhaengetaschen": 339,
-    "herren-aktentaschen": 335,
-    "rucksaecke-spezial-gruppe": 147,
-    "taktische-tarn-rucksaecke": 90,
-    "rucksaecke-material-gruppe": 752,
-    "wasserdichte-rucksaecke": 232,
-    "herren-clutches": 27,
-    "usb-lade-rucksaecke": 130,
+    "rucksaecke": 2311,
+    "wander-outdoor-rucksaecke": 270,
+    "damen-weitere-taschen": 1685,
+    "herren-weitere-taschen": 1956,
+    "herren-brusttaschen": 208,
+    "herren-handtaschen": 38,
+    "reise-rucksaecke": 164,
+    "herren-geldboersen": 122,
+    "reisegepaeck": 85,
+    "herren-reisetaschen": 118,
+    "damen-reisetaschen": 94,
+    "schul-studentenrucksaecke": 119,
+    "laptop-business-rucksaecke": 620,
+    "herren-umhaengetaschen": 554,
+    "damen-umhaengetaschen": 348,
+    "herren-aktentaschen": 348,
+    "taktische-tarn-rucksaecke": 104,
+    "rucksaecke-spezial-gruppe": 165,
+    "rucksaecke-material-gruppe": 785,
+    "wasserdichte-rucksaecke": 259,
+    "herren-clutches": 40,
     "leder-kunstleder-rucksaecke": 258,
-    "freizeit-sportrucksaecke": 197,
-    "velo-lauf-trinkrucksaecke": 48,
-    "damen-geldboersen": 47,
-    "kinder-wickelrucksaecke": 33,
-    "damen-handtaschen": 25,
-    "canvas-vintage-rucksaecke": 242,
+    "usb-lade-rucksaecke": 135,
+    "freizeit-sportrucksaecke": 196,
+    "velo-lauf-trinkrucksaecke": 56,
+    "damen-geldboersen": 91,
+    "kinder-wickelrucksaecke": 36,
+    "canvas-vintage-rucksaecke": 245,
     "rucksaecke-motorrad": 29,
-    "foto-drohnen-rucksaecke": 28,
-    "damen-kartenetuis": 4,
-    "herren-shopper": 11,
-    "damen-shopper": 10,
-    "kulturbeutel-organizer": 18,
-    "herren-kartenetuis": 5
+    "foto-drohnen-rucksaecke": 32,
+    "damen-kartenetuis": 5,
+    "damen-shopper": 9,
+    "herren-shopper": 10,
+    "kulturbeutel-organizer": 14,
+    "damen-handtaschen": 25,
+    "herren-kartenetuis": 7
    },
    "woerter": [
     [
-     "rucksack",
-     76
+     "wasserdichte",
+     19
     ],
     [
      "tasche",
-     39
-    ],
-    [
-     "crossbody",
-     23
-    ],
-    [
-     "wasserdichte",
-     22
-    ],
-    [
-     "grosses",
-     18
-    ],
-    [
-     "wasserdichter",
-     18
-    ],
-    [
-     "grosse",
-     17
-    ],
-    [
-     "outdoor",
-     17
-    ],
-    [
-     "grosser",
-     17
-    ],
-    [
-     "outdoor-rucksack",
-     17
-    ],
-    [
-     "nylon",
-     15
-    ],
-    [
-     "reissverschluss",
-     14
-    ],
-    [
-     "wasserdicht",
-     13
-    ],
-    [
-     "clutch",
-     13
-    ],
-    [
-     "kapazität",
-     12
-    ],
-    [
-     "leder",
-     12
-    ],
-    [
-     "pu-leder",
-     12
-    ],
-    [
-     "rindsleder",
-     11
-    ],
-    [
-     "laptop-rucksack",
-     11
-    ],
-    [
-     "business-rucksack",
-     11
-    ],
-    [
-     "taktische",
      10
     ],
     [
+     "outdoor",
+     8
+    ],
+    [
+     "fahrradtasche",
+     7
+    ],
+    [
+     "rucksack",
+     6
+    ],
+    [
+     "taktische",
+     6
+    ],
+    [
+     "haustier-rucksack",
+     6
+    ],
+    [
+     "damen-portemonnaie",
+     5
+    ],
+    [
+     "motorrad",
+     4
+    ],
+    [
+     "pu-leder",
+     4
+    ],
+    [
+     "polyester",
+     4
+    ],
+    [
+     "faltbare",
+     4
+    ],
+    [
+     "handtasche",
+     4
+    ],
+    [
+     "retro",
+     4
+    ],
+    [
+     "kameratasche",
+     4
+    ],
+    [
+     "hüfttasche",
+     4
+    ],
+    [
+     "crossbody",
+     4
+    ],
+    [
+     "portemonnaie",
+     4
+    ],
+    [
+     "kamera-umhängetasche",
+     3
+    ],
+    [
+     "haustiere",
+     3
+    ],
+    [
+     "outdoor-tasche",
+     3
+    ],
+    [
      "sport",
-     9
+     3
     ],
     [
-     "schultertasche",
-     9
+     "grosser",
+     3
     ],
     [
-     "oxford",
-     9
+     "rindsleder",
+     3
     ],
     [
-     "leichter",
-     9
+     "nylon",
+     3
     ]
    ],
    "koll_ohne": {
-    "bestseller-unter-50": 465,
-    "neu-eingetroffen": 389,
-    "damen-mode": 102,
-    "fitness": 101,
-    "fitness-sub": 101,
-    "sport-outdoor": 101,
-    "outdoor-garten": 101,
-    "fitness-training": 101,
-    "🎁-geschenke-bis-chf-30-alt-20261010": 43,
-    "💎-premium-ab-chf-80": 31,
-    "velotaschen-rucksaecke": 29,
-    "neu": 26,
-    "portemonnaie": 22,
-    "rucksaecke-laptop": 22,
-    "sub-reise": 21,
-    "motorrad-taschen-koffer": 19,
-    "motorrad-taschen-gepaeck": 19,
-    "velo-radsport": 17,
-    "rucksaecke-sport": 17,
-    "trends-gadgets": 16,
-    "blitzversand-schweiz": 14,
+    "bestseller-unter-50": 191,
+    "neu-eingetroffen": 90,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 35,
+    "outdoor-garten": 34,
+    "damen-mode": 34,
+    "fitness-sub": 33,
+    "fitness-training": 33,
+    "fitness": 33,
+    "sport-outdoor": 33,
+    "velotaschen-rucksaecke": 30,
+    "neu": 20,
+    "velo-radsport": 18,
+    "motorrad-taschen-koffer": 16,
+    "motorrad-taschen-gepaeck": 16,
     "geschenke-ab-schweizer-lager": 14,
+    "blitzversand-schweiz": 14,
+    "💎-premium-ab-chf-80": 12,
     "sub-haustier": 12,
-    "viral-hits": 12,
-    "trend-gadgets": 12,
-    "sub-trinkflaschen": 12,
-    "bauchtaschen": 11,
-    "camping-outdoor": 11,
+    "sub-reise": 12,
+    "portemonnaie": 11,
     "handtaschen-umhaengetaschen": 11,
-    "yoga": 11,
-    "yoga-pilates": 11,
     "blitzversand-highlights": 11,
-    "geschenke-fuer-ihn": 10,
+    "trends-gadgets": 10,
     "ft-kostuem-accessoire": 10,
-    "sub-baby-kids": 8,
-    "baby-kinderwagen-unterwegs": 8,
-    "kamerataschen-foto-zubehoer": 8,
-    "tier-transport": 8,
-    "angeln-angelzubehoer": 7,
-    "schlagsport-tischtennis-tennis": 7
+    "tier-transport": 9,
+    "tier-pflege-unterwegs": 9,
+    "tier-pflege": 9,
+    "bauchtaschen": 8,
+    "schlagsport-tischtennis-tennis": 8,
+    "sub-trinkflaschen": 8,
+    "lunchboxen-kuehltaschen": 7,
+    "geschirr-tisch": 7,
+    "geschirr-besteck-tisch": 7,
+    "velotaschen-heck-gepaecktraeger": 7,
+    "angeln-angelzubehoer": 6,
+    "viral-hits": 6,
+    "trend-gadgets": 6,
+    "baby-kinderwagen-unterwegs": 6,
+    "sub-baby-kids": 5,
+    "hightech-gadgets": 5
    },
    "titel": "Taschen & Rucksäcke",
    "handle": "sub-taschen",
@@ -1129,137 +1112,103 @@
     "kulturbeutel-organizer",
     "reisegepaeck"
    ],
-   "sekunden": 32.4,
-   "gross": [],
+   "sekunden": 69.4,
+   "gross": [
+    "herren-weitere-taschen"
+   ],
    "kandidaten": []
   },
   {
-   "aktiv": 2246,
-   "ohne": 165,
-   "anteil_ohne": 0.073,
+   "aktiv": 2879,
+   "ohne": 124,
+   "anteil_ohne": 0.043,
    "je_kind": {
-    "halsketten-alle": 363,
-    "perlenketten": 51,
-    "sub-armbaender": 989,
-    "edelstahl-titanarmbaender": 188,
-    "perlen-edelsteinarmbaender": 180,
-    "lederarmbaender": 65,
-    "schmuck-stil-gruppe": 409,
-    "vintage-retro-schmuck": 171,
-    "zirkonia-strassarmbaender": 171,
-    "zirkonia-strassringe": 84,
-    "schmuck-motiv-gruppe": 435,
-    "verstellbare-offene-ringe": 41,
-    "tier-schmuck": 72,
-    "sub-ringe": 388,
-    "schmuck-sets-gruppe": 129,
-    "broschen-pins": 50,
-    "ketten-mit-anhaenger": 117,
-    "armreifen-bangles": 100,
+    "halsketten-alle": 383,
+    "perlenketten": 59,
+    "sub-armbaender": 1194,
+    "edelstahl-titanarmbaender": 302,
+    "perlen-edelsteinarmbaender": 276,
+    "lederarmbaender": 100,
+    "zirkonia-strassarmbaender": 215,
+    "schmuck-stil-gruppe": 494,
+    "vintage-retro-schmuck": 203,
+    "zirkonia-strassringe": 96,
+    "verstellbare-offene-ringe": 52,
+    "schmuck-motiv-gruppe": 642,
+    "tier-schmuck": 128,
+    "sub-ringe": 406,
+    "schmuck-sets-gruppe": 354,
+    "broschen-pins": 252,
+    "ketten-mit-anhaenger": 134,
+    "armreifen-bangles": 146,
+    "sub-ohrringe": 208,
     "silberfarbene-schmuck-sets-damen": 6,
-    "kombisets-kette-armband-ohrringe": 27,
-    "sub-ohrringe": 192,
-    "schmuck-personalisiert-gruppe": 30,
+    "kombisets-kette-armband-ohrringe": 36,
     "personalisierte-armbaender": 13,
-    "edelstahl-titanringe": 64,
-    "herz-schmuck": 123,
-    "edelstein-geburtsstein-ringe": 62,
-    "schmuck-herren-gruppe": 66,
-    "herrenarmbaender": 44,
-    "schmuck-sets": 35,
-    "punk-gothic-schmuck": 45,
-    "gliederarmbaender": 31,
-    "gluecks-schutzschmuck": 37,
-    "zirkonia-moissanit-ketten": 39,
-    "blumen-schmetterlingsschmuck": 133,
+    "schmuck-personalisiert-gruppe": 30,
+    "edelstahl-titanringe": 79,
+    "herz-schmuck": 162,
+    "edelstein-geburtsstein-ringe": 61,
+    "herrenarmbaender": 79,
+    "schmuck-herren-gruppe": 108,
+    "schmuck-sets": 43,
+    "gliederarmbaender": 62,
+    "punk-gothic-schmuck": 65,
+    "gluecks-schutzschmuck": 48,
+    "zirkonia-moissanit-ketten": 47,
+    "blumen-schmetterlingsschmuck": 212,
     "korea-frankreich-oldmoney-schmuck": 38,
-    "ohrhaenger-tropfenohrringe": 30,
-    "ringsets-stapelringe": 21,
-    "edelstahl-titanketten": 65,
-    "kupfer-magnetarmbaender": 80,
-    "minimalistischer-schmuck": 55,
-    "stern-mond-schmuck": 40,
-    "geometrischer-schmuck": 62,
-    "boho-ethno-schmuck": 38,
-    "vergoldete-armbaender": 49,
-    "geflochtene-wickelarmbaender": 21,
-    "silberarmbaender": 3,
-    "herrenringe": 22,
-    "silberringe": 7,
-    "schmuck-selbermachen": 23,
-    "schmuck-zubehoer-gruppe": 45,
-    "moissanit-ringe": 8,
-    "schluessel-taschenanhaenger": 20,
-    "ohrstecker": 42,
-    "koerper-fussschmuck": 17,
-    "kreuz-schmuck": 30,
-    "personalisierte-ketten": 14,
-    "glieder-hiphop-ketten": 16,
-    "choker-layering-ketten": 19,
-    "perlen-ohrringe": 21,
-    "creolen-ohrclips": 14,
-    "zirkonia-strass-ohrringe": 34,
+    "ohrhaenger-tropfenohrringe": 37,
+    "personalisierte-ketten": 12,
+    "edelstahl-titanketten": 74,
+    "kupfer-magnetarmbaender": 97,
+    "minimalistischer-schmuck": 66,
+    "stern-mond-schmuck": 51,
+    "choker-layering-ketten": 16,
+    "ringsets-stapelringe": 22,
+    "geometrischer-schmuck": 76,
+    "boho-ethno-schmuck": 48,
+    "vergoldete-armbaender": 58,
+    "silberarmbaender": 9,
+    "geflochtene-wickelarmbaender": 31,
+    "herrenringe": 29,
+    "silberringe": 8,
+    "schmuck-selbermachen": 27,
+    "schmuck-zubehoer-gruppe": 78,
+    "moissanit-ringe": 9,
+    "schluessel-taschenanhaenger": 48,
+    "ohrstecker": 49,
+    "koerper-fussschmuck": 23,
+    "kreuz-schmuck": 43,
+    "glieder-hiphop-ketten": 18,
+    "perlen-ohrringe": 24,
+    "silber-ohrringe": 6,
+    "creolen-ohrclips": 19,
+    "zirkonia-strass-ohrringe": 39,
+    "personalisierte-ringe": 5,
     "silberketten": 2,
-    "schmuckaufbewahrung": 2,
-    "personalisierte-ringe": 3,
-    "silber-ohrringe": 5,
+    "schmuckaufbewahrung": 3,
     "premium-schmuck": 50
    },
    "woerter": [
     [
-     "brosche",
-     45
-    ],
-    [
      "schlüsselanhänger",
-     16
-    ],
-    [
-     "kupfer",
-     11
-    ],
-    [
-     "zirkonia",
-     10
-    ],
-    [
-     "metall",
-     6
-    ],
-    [
-     "silber",
-     6
+     14
     ],
     [
      "halskette",
      5
     ],
     [
-     "strasssteinen",
-     5
-    ],
-    [
-     "strass",
-     5
-    ],
-    [
-     "schleife",
+     "brosche",
      4
     ],
     [
-     "legierung",
-     4
-    ],
-    [
-     "schmuckset",
-     4
-    ],
-    [
-     "edelstahl",
+     "anhänger",
      3
     ],
     [
-     "perle",
+     "armband",
      3
     ],
     [
@@ -1267,87 +1216,123 @@
      3
     ],
     [
-     "goldener",
-     2
-    ],
-    [
-     "anhänger",
-     2
-    ],
-    [
-     "schmuck",
-     2
-    ],
-    [
-     "armband",
-     2
-    ],
-    [
-     "feine",
-     2
-    ],
-    [
-     "kette",
-     2
+     "silber",
+     3
     ],
     [
      "titanstahl",
+     3
+    ],
+    [
+     "kristallarmband",
+     3
+    ],
+    [
+     "goldfarbene",
      2
     ],
     [
-     "weisse",
+     "edelstahl",
      2
     ],
     [
-     "rindsleder",
+     "perle",
      2
     ],
     [
-     "perlen",
+     "leder-schlüsselanhänger",
      2
+    ],
+    [
+     "schlüsselanhänger-set",
+     2
+    ],
+    [
+     "strass",
+     2
+    ],
+    [
+     "paare",
+     2
+    ],
+    [
+     "manschettenknöpfe",
+     2
+    ],
+    [
+     "herrenring",
+     2
+    ],
+    [
+     "wolframstahl",
+     2
+    ],
+    [
+     "goldfarben",
+     2
+    ],
+    [
+     "design",
+     2
+    ],
+    [
+     "weiss",
+     2
+    ],
+    [
+     "holzarmband-display",
+     1
+    ],
+    [
+     "walnuss",
+     1
+    ],
+    [
+     "herz-anhänger",
+     1
     ]
    ],
    "koll_ohne": {
-    "bestseller-unter-50": 164,
-    "schmuck-uhren": 147,
-    "geschenke-unter-30": 138,
-    "neu-eingetroffen": 125,
-    "mengenrabatt-ab-2-stueck": 24,
+    "bestseller-unter-50": 123,
+    "schmuck-uhren": 103,
+    "neu-eingetroffen": 91,
+    "geschenke-unter-30": 91,
+    "mengenrabatt-ab-2-stueck": 25,
     "sub-halsketten": 18,
-    "mengenrabatt-ab-3-stueck": 8,
-    "neu": 7,
-    "sonnenbrillen-damen": 6,
-    "viral-hits": 5,
-    "gadgets": 5,
-    "elektronik-computer": 5,
-    "elektronik-gadgets": 5,
-    "trends-gadgets": 4,
-    "trend-gadgets": 4,
-    "🎁-geschenke-bis-chf-30-alt-20261010": 4,
-    "🎁-geschenke-bis-chf-30": 4,
-    "damen-mode": 4,
+    "neu": 11,
+    "viral-hits": 10,
+    "trend-gadgets": 9,
+    "trends-gadgets": 9,
+    "elektronik-computer": 7,
+    "elektronik-gadgets": 7,
+    "gadgets": 7,
+    "mengenrabatt-ab-3-stueck": 6,
+    "damen-mode": 5,
+    "fitness-tracker-smartbands": 4,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 3,
     "sommer": 3,
-    "fitness-tracker-smartbands": 3,
+    "elektronik-technik": 3,
+    "fur-sie": 3,
     "aufbewahrung-sub": 2,
+    "🎁-geschenke-bis-chf-30": 2,
+    "sub-baby-kids": 2,
+    "geschenke-ab-schweizer-lager": 2,
     "blitzversand-schweiz": 2,
     "ft-kostuem-accessoire": 2,
-    "geschenke-ab-schweizer-lager": 2,
     "sommer-2026": 2,
     "sub-bademode": 2,
     "schwimmen-badi": 2,
-    "elektronik-technik": 2,
-    "fur-sie": 2,
-    "bar-wein-accessoires": 2,
-    "katzenwelt": 2,
-    "startseite-pool-schmuck": 1,
+    "sub-uhren": 2,
+    "smart-home-gadgets": 2,
+    "warenkorb-ergaenzung": 2,
     "portemonnaie": 1,
     "beleuchtung-lampen": 1,
     "wohnen-dekoration": 1,
     "sub-beleuchtung": 1,
     "geschenkverpackung": 1,
     "geschenke-fuer-sie": 1,
-    "baby-kleinkind": 1,
-    "sub-baby-kids": 1
+    "spielzeug": 1,
+    "spielzeug-neuheiten": 1
    },
    "titel": "Schmuck",
    "handle": "schmuck",
@@ -1420,73 +1405,53 @@
     "schmuckaufbewahrung",
     "sonnenbrillen-alle"
    ],
-   "sekunden": 22.7,
+   "sekunden": 29.7,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 3423,
-   "ohne": 456,
-   "anteil_ohne": 0.133,
+   "aktiv": 3340,
+   "ohne": 383,
+   "anteil_ohne": 0.115,
    "je_kind": {
-    "uhren-herren": 1041,
-    "quarzuhren": 758,
-    "uhrenarmbaender": 233,
-    "armbaender-leder": 51,
-    "uhrenarmbaender-smartwatch": 280,
-    "armbaender-apple-watch": 77,
-    "smartwatches-wearables": 787,
-    "smartwatches": 575,
-    "uhren-damen": 130,
-    "chronographen-automatik": 179,
-    "sportuhren": 216,
-    "mechanische-uhren": 258,
-    "armbaender-silikon": 37,
-    "fitness-tracker-smartbands": 23,
+    "uhren-herren": 1062,
+    "quarzuhren": 737,
+    "armbaender-leder": 63,
+    "uhrenarmbaender": 230,
+    "uhrenarmbaender-smartwatch": 308,
+    "armbaender-apple-watch": 96,
+    "smartwatches-wearables": 774,
+    "smartwatches": 764,
+    "uhren-damen": 137,
+    "chronographen-automatik": 187,
+    "sportuhren": 215,
+    "mechanische-uhren": 248,
+    "fitness-tracker-smartbands": 25,
     "holzuhren": 106,
-    "digitaluhren": 53,
+    "digitaluhren": 55,
     "taschenuhren": 36,
-    "armbaender-metall-edelstahl": 53
+    "armbaender-silikon": 48,
+    "armbaender-metall-edelstahl": 78
    },
    "woerter": [
     [
      "armbanduhr",
-     100
-    ],
-    [
-     "kalender",
-     22
+     109
     ],
     [
      "zifferblatt",
+     21
+    ],
+    [
+     "kalender",
      20
     ],
     [
      "business-armbanduhr",
-     16
-    ],
-    [
-     "lederarmband",
-     16
-    ],
-    [
-     "männliche",
-     16
-    ],
-    [
-     "watch",
      15
     ],
     [
-     "männer",
-     14
-    ],
-    [
-     "elektronische",
-     13
-    ],
-    [
-     "multifunktionsuhr",
+     "lederarmband",
      13
     ],
     [
@@ -1494,15 +1459,31 @@
      12
     ],
     [
-     "apple",
+     "männer",
      12
     ],
     [
-     "grossem",
+     "leuchtzeigern",
+     11
+    ],
+    [
+     "elektronische",
+     11
+    ],
+    [
+     "quarzuhr",
+     10
+    ],
+    [
+     "geschenkset",
      9
     ],
     [
-     "business",
+     "multifunktionsuhr",
+     9
+    ],
+    [
+     "grossem",
      8
     ],
     [
@@ -1510,11 +1491,15 @@
      8
     ],
     [
-     "edelstahlarmband",
-     7
+     "apple",
+     8
     ],
     [
-     "stahlband",
+     "watch",
+     8
+    ],
+    [
+     "edelstahlarmband",
      7
     ],
     [
@@ -1522,7 +1507,7 @@
      7
     ],
     [
-     "geschenkset",
+     "business",
      7
     ],
     [
@@ -1530,67 +1515,67 @@
      7
     ],
     [
-     "kalenderfunktion",
-     7
-    ],
-    [
      "edelstahl",
      7
     ],
     [
-     "uhrenarmband",
-     7
-    ],
-    [
-     "business-uhr",
+     "stahlband",
      6
     ],
     [
-     "leuchtzeigern",
+     "digitale",
+     6
+    ],
+    [
+     "portemonnaie",
+     6
+    ],
+    [
+     "kalenderfunktion",
      6
     ]
    ],
    "koll_ohne": {
-    "sub-uhren": 444,
-    "bestseller-unter-50": 410,
-    "herrenuhren-schmuck": 291,
-    "geschenke-unter-30": 242,
-    "neu-eingetroffen": 201,
-    "gadgets": 87,
-    "elektronik-computer": 87,
-    "elektronik-gadgets": 87,
-    "elektronik-technik": 80,
-    "lederwaren": 21,
+    "sub-uhren": 371,
+    "bestseller-unter-50": 345,
+    "herrenuhren-schmuck": 261,
+    "geschenke-unter-30": 213,
+    "neu-eingetroffen": 161,
+    "elektronik-computer": 67,
+    "elektronik-gadgets": 67,
+    "gadgets": 67,
+    "elektronik-technik": 59,
     "🎁-geschenke-bis-chf-30-alt-20261010": 18,
+    "lederwaren": 16,
     "retro-vintage": 15,
-    "💎-premium-ab-chf-80": 12,
-    "ersatzteile-zubehoer": 10,
-    "sub-baby-kids": 9,
-    "sets-bundles": 9,
-    "smartwatch-zubehoer": 7,
-    "sub-halsketten": 6,
-    "trends-gadgets": 5,
-    "wandern-trekking": 5,
-    "portemonnaie": 5,
-    "neu": 4,
+    "sets-bundles": 10,
+    "💎-premium-ab-chf-80": 9,
+    "sub-baby-kids": 8,
+    "smartwatch-zubehoer": 8,
+    "portemonnaie": 7,
+    "trends-gadgets": 6,
+    "neu": 5,
+    "schmuckaufbewahrung": 4,
+    "schmuck-zubehoer-gruppe": 4,
+    "mengenrabatt-ab-2-stueck": 4,
     "handy-huellen": 4,
     "geschenke-unter-50-franken": 4,
-    "mengenrabatt-ab-2-stueck": 3,
+    "sommer-2026": 4,
+    "sommer": 4,
+    "sub-halsketten": 4,
+    "wandern-trekking": 3,
     "uhren-auswahl": 3,
-    "sommer-2026": 3,
-    "sommer": 3,
-    "berufseinstieg-abschluss": 3,
+    "herren-sets-sub": 3,
+    "valentinstag": 3,
+    "um-50-franken": 2,
     "viral-hits": 2,
     "trend-gadgets": 2,
-    "querbeet": 2,
+    "fur-ihn": 2,
+    "berufseinstieg-abschluss": 2,
     "geschirr-servieren": 1,
     "velo-radsport": 1,
     "bluetooth-geraete": 1,
-    "elektronik-nach-anschluss": 1,
-    "camping-outdoor": 1,
-    "punk-gothic-schmuck": 1,
-    "schmuck-stil-gruppe": 1,
-    "schmuck": 1
+    "elektronik-nach-anschluss": 1
    },
    "titel": "Uhren",
    "handle": "uhren",
@@ -1619,209 +1604,210 @@
    "kandidaten": []
   },
   {
-   "aktiv": 5005,
-   "ohne": 550,
-   "anteil_ohne": 0.11,
+   "aktiv": 4689,
+   "ohne": 186,
+   "anteil_ohne": 0.04,
    "je_kind": {
-    "augen-make-up": 289,
-    "led-masken-lichtgeraete": 67,
-    "kuenstliche-wimpern": 98,
-    "wimpern-lashes": 170,
-    "make-up": 826,
-    "make-up-pinsel-tools": 328,
-    "schminkspiegel": 33,
-    "beauty-haar": 256,
-    "glaetteisen-locken-foehn": 507,
-    "haarstyling-geraete": 378,
-    "porenreiniger-mitesser": 50,
-    "nagelverlaengerung-gel": 41,
-    "naegel-manikuere": 1072,
-    "nagellack-gel-lack": 71,
-    "lippen-make-up": 132,
-    "kunstnaegel-press-on": 539,
-    "hautpflege-skincare": 1082,
-    "sub-aroma-diffuser": 174,
-    "nagelsticker-nail-art": 114,
-    "nagellampen-fraeser": 94,
-    "haarschneider-trimmer": 32,
-    "augenbrauen-wimpernpflege": 55,
-    "nagelpflege-werkzeuge": 78,
-    "gesichtsreinigung-toner": 24,
+    "augen-make-up": 350,
+    "led-masken-lichtgeraete": 106,
+    "kuenstliche-wimpern": 122,
+    "wimpern-lashes": 182,
+    "schminkspiegel": 34,
+    "make-up": 1082,
+    "make-up-pinsel-tools": 384,
+    "beauty-haar": 302,
+    "haarstyling-geraete": 422,
+    "glaetteisen-locken-foehn": 514,
+    "beauty-geraete": 131,
+    "porenreiniger-mitesser": 93,
+    "naegel-manikuere": 831,
+    "nagelverlaengerung-gel": 42,
+    "nagellack-gel-lack": 89,
+    "lippen-make-up": 205,
+    "kunstnaegel-press-on": 320,
+    "sub-aroma-diffuser": 180,
+    "hautpflege-skincare": 1028,
+    "nagelsticker-nail-art": 115,
+    "nagellampen-fraeser": 128,
+    "haarschneider-trimmer": 35,
+    "nagelpflege-werkzeuge": 115,
+    "gesichtsreinigung-toner": 23,
     "luftbefeuchter": 104,
-    "haarbuersten-kaemme": 44,
-    "make-up-sets": 76,
-    "gua-sha-gesichtsroller": 12,
-    "gesichtspflege-geraete": 54,
-    "sub-bart-rasur": 28,
-    "schlafmasken-nackenkissen": 13,
-    "teint-make-up": 197,
-    "gesichts-kopf-massagegeraete": 20,
-    "gesichtsreinigungsgeraete": 63,
-    "beauty-geraete": 181,
-    "koerperpflege-bad": 15,
-    "haarpflege-oele-shampoo": 33,
-    "gesichtscreme-serum": 104,
-    "lippenpflege": 22,
+    "haarentfernung-epilierer": 12,
+    "haarbuersten-kaemme": 42,
+    "make-up-sets": 117,
+    "gua-sha-gesichtsroller": 18,
+    "gesichtspflege-geraete": 76,
+    "sub-bart-rasur": 55,
+    "schlafmasken-nackenkissen": 14,
+    "teint-make-up": 252,
+    "gesichts-kopf-massagegeraete": 35,
+    "gesichtsreinigungsgeraete": 119,
+    "koerperpflege-bad": 18,
+    "haarpflege-oele-shampoo": 42,
+    "gesichtscreme-serum": 135,
+    "augenbrauen-wimpernpflege": 58,
+    "lippenpflege": 30,
     "gesundheit-alltagshilfen": 11,
-    "fusspflege": 11,
-    "sonnenschutz-braeunung": 15,
-    "gesichtsmasken-peelings": 39,
-    "parfum-duefte": 14,
-    "hautpflege-sets": 57,
-    "mikrostrom-lifting-geraete": 38,
-    "haarentfernung-epilierer": 9,
-    "nacken-ruecken-massagegeraete": 5,
-    "augenmassagegeraete": 25,
-    "gesichtsdampfer-nanospray": 34,
-    "faszien-massagepistolen": 4,
-    "mundpflege": 25,
-    "heizkissen-waermegurte": 5,
-    "bandagen-gelenkstuetzen": 6,
-    "lendenstuetzen-rueckenkissen": 1
+    "fusspflege": 10,
+    "sonnenschutz-braeunung": 10,
+    "gesichtsmasken-peelings": 69,
+    "parfum-duefte": 10,
+    "hautpflege-sets": 80,
+    "mikrostrom-lifting-geraete": 59,
+    "nacken-ruecken-massagegeraete": 7,
+    "augenmassagegeraete": 29,
+    "gesichtsdampfer-nanospray": 48,
+    "faszien-massagepistolen": 5,
+    "mundpflege": 23,
+    "heizkissen-waermegurte": 6,
+    "bandagen-gelenkstuetzen": 7,
+    "lendenstuetzen-rueckenkissen": 1,
+    "massagekissen-matten": 1
    },
    "woerter": [
     [
-     "farben",
-     39
+     "gesichtsmaske",
+     11
     ],
     [
      "elektrischer",
-     18
-    ],
-    [
-     "lippenstift",
-     17
-    ],
-    [
-     "lippenstift-set",
-     15
-    ],
-    [
-     "gesichtsmaske",
-     13
-    ],
-    [
-     "matte",
-     10
-    ],
-    [
-     "teilig",
-     10
-    ],
-    [
-     "gesicht",
-     9
-    ],
-    [
-     "make-up",
-     9
-    ],
-    [
-     "make-up-set",
-     9
-    ],
-    [
-     "lidschatten-palette",
-     9
-    ],
-    [
-     "elektrisches",
-     8
-    ],
-    [
-     "lidschattenpalette",
-     8
-    ],
-    [
-     "lockenstab",
      7
-    ],
-    [
-     "concealer",
-     7
-    ],
-    [
-     "foundation",
-     7
-    ],
-    [
-     "glitzer",
-     6
-    ],
-    [
-     "wasserfest",
-     6
     ],
     [
      "luftreiniger",
      6
     ],
     [
-     "make-up-pinsel-set",
-     6
+     "haarband",
+     4
     ],
     [
-     "eyeliner-set",
-     6
+     "wärmefunktion",
+     4
     ],
     [
-     "locken",
-     5
+     "gesicht",
+     4
     ],
     [
-     "augenmassagegerät",
-     5
+     "winddichte",
+     4
     ],
     [
-     "mascara",
-     5
+     "uv-schutz",
+     4
     ],
     [
-     "schwarz",
-     5
+     "kosmetiktasche",
+     3
+    ],
+    [
+     "make-up",
+     3
+    ],
+    [
+     "kosmetik",
+     3
+    ],
+    [
+     "farben",
+     3
+    ],
+    [
+     "thermo-gesichtsmaske",
+     3
+    ],
+    [
+     "elektrisches",
+     3
+    ],
+    [
+     "ladestation",
+     2
+    ],
+    [
+     "blumenmuster",
+     2
+    ],
+    [
+     "handliches",
+     2
+    ],
+    [
+     "tasche",
+     2
+    ],
+    [
+     "halskette",
+     2
+    ],
+    [
+     "portabler",
+     2
+    ],
+    [
+     "körper",
+     2
+    ],
+    [
+     "tattoo",
+     2
+    ],
+    [
+     "deckel",
+     2
+    ],
+    [
+     "tattoo-maschine",
+     2
+    ],
+    [
+     "fächern",
+     2
     ]
    ],
    "koll_ohne": {
-    "bestseller-unter-50": 511,
-    "beauty-selfcare": 504,
-    "neu-eingetroffen": 424,
-    "beauty-makeup": 156,
-    "hautpflege": 65,
-    "beauty-tools": 56,
-    "mengenrabatt-ab-2-stueck": 40,
-    "🎁-geschenke-bis-chf-30-alt-20261010": 36,
-    "beauty-hautpflege": 34,
-    "neu": 32,
-    "sub-massage": 30,
+    "bestseller-unter-50": 174,
+    "beauty-selfcare": 145,
+    "neu-eingetroffen": 94,
+    "hautpflege": 32,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 28,
+    "mengenrabatt-ab-2-stueck": 26,
+    "neu": 25,
+    "beauty-hautpflege": 24,
     "damen-sturmhauben-gesichtsmasken": 20,
     "herren-sturmhauben-gesichtsmasken": 19,
-    "recovery": 18,
-    "💎-premium-ab-chf-80": 16,
-    "trends-gadgets": 16,
-    "mengenrabatt-ab-3-stueck": 16,
-    "viral-hits": 15,
-    "trend-gadgets": 15,
-    "haarstyling-tools": 15,
-    "wellness-beauty-tools": 13,
-    "wellness-komplettset": 13,
-    "wellness-massage": 13,
-    "wellness-gesundheit": 13,
-    "sets-bundles": 13,
-    "sub-baby-kids": 13,
-    "luftbefeuchter-raumbefeuchter": 12,
+    "beauty-tools": 18,
+    "sub-massage": 14,
+    "mengenrabatt-ab-3-stueck": 13,
+    "trends-gadgets": 12,
+    "viral-hits": 11,
+    "trend-gadgets": 11,
     "damen-haarschmuck": 10,
-    "wohnen-aufbewahrung": 9,
-    "ordnung-aufbewahrung": 9,
-    "lockenstaebe": 9,
+    "wellness-komplettset": 9,
+    "wellness-beauty-tools": 9,
+    "wellness-gesundheit": 9,
+    "wellness-massage": 9,
+    "sub-baby-kids": 9,
+    "wohnen-aufbewahrung": 8,
+    "ordnung-aufbewahrung": 8,
+    "recovery": 8,
     "luftreiniger-klimageraete": 8,
-    "damen-mode": 8,
-    "unter-chf-25": 7,
-    "spielzeug-schminkset": 7,
-    "geschenke-unter-100-franken": 7,
-    "glaetteisen": 6,
-    "luftbefeuchter-mini-usb": 5,
-    "wellness-selfcare": 5,
-    "koerbe-behaelter": 4
+    "beauty-makeup": 7,
+    "damen-mode": 7,
+    "sets-bundles": 5,
+    "💎-premium-ab-chf-80": 5,
+    "kulturbeutel-organizer": 4,
+    "koerbe-behaelter": 4,
+    "luftbefeuchter-raumbefeuchter": 4,
+    "winter-kaelte": 4,
+    "unter-chf-25": 3,
+    "schmuck": 3,
+    "sub-taschen": 3,
+    "startseite-pool-beauty": 3,
+    "auto-duft-luft": 3,
+    "sub-reise": 3
    },
    "titel": "Beauty & Pflege",
    "handle": "beauty-pflege",
@@ -1888,43 +1874,43 @@
     "gesundheit-alltagshilfen",
     "brillen-brillenzubehoer"
    ],
-   "sekunden": 62.5,
+   "sekunden": 62.3,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 1388,
+   "aktiv": 1667,
    "ohne": 0,
    "anteil_ohne": 0.0,
    "je_kind": {
-    "siebe-muehlen-messhilfen": 80,
-    "kuechenhelfer-vorrat": 681,
-    "sub-kueche": 1040,
-    "waagen": 17,
-    "kuechenwaagen-feinwaagen": 17,
-    "vorratsdosen": 86,
-    "kochen-grillen-backen": 332,
-    "pfannen-woks": 108,
-    "schneiden-reiben-schaelen": 106,
-    "kuechengeraete-alle": 375,
-    "haushaltsgeraete": 74,
-    "mixer-entsafter-zerkleinerer": 107,
-    "backformen-backbleche": 83,
-    "wasserkocher-kaffeemaschinen": 76,
-    "schneidebretter-bretter": 85,
-    "kuechen-organizer": 146,
-    "messerschaerfer": 24,
-    "toepfe-kochgeschirr-sets": 65,
-    "kochutensilien-sets": 85,
-    "reiskocher-dampfgarer": 28,
-    "kuechengeraete-weitere": 41,
-    "nudel-eis-snackmaschinen": 27,
-    "kuechenformen-tortendeko": 58,
-    "kuechengadgets": 76,
+    "kuechenhelfer-vorrat": 837,
+    "siebe-muehlen-messhilfen": 96,
+    "sub-kueche": 1258,
+    "waagen": 23,
+    "kuechenwaagen-feinwaagen": 28,
+    "vorratsdosen": 92,
+    "kochen-grillen-backen": 381,
+    "pfannen-woks": 126,
+    "schneiden-reiben-schaelen": 140,
+    "haushaltsgeraete": 104,
+    "mixer-entsafter-zerkleinerer": 136,
+    "kuechengeraete-alle": 452,
+    "backformen-backbleche": 88,
+    "wasserkocher-kaffeemaschinen": 90,
+    "schneidebretter-bretter": 112,
+    "kuechen-organizer": 156,
+    "messerschaerfer": 29,
+    "toepfe-kochgeschirr-sets": 82,
+    "kochutensilien-sets": 99,
+    "reiskocher-dampfgarer": 33,
+    "kuechengeraete-weitere": 66,
+    "nudel-eis-snackmaschinen": 26,
+    "fritteusen-kochfelder-oefen": 27,
+    "kuechenformen-tortendeko": 65,
+    "kuechengadgets": 114,
     "kuechengeraete-zubehoer": 22,
-    "grillpfannen-elektrogrills": 18,
-    "waffeleisen-sandwichmaker-toaster": 26,
-    "fritteusen-kochfelder-oefen": 24
+    "grillpfannen-elektrogrills": 20,
+    "waffeleisen-sandwichmaker-toaster": 28
    },
    "woerter": [],
    "koll_ohne": {},
@@ -1960,27 +1946,27 @@
     "messerschaerfer",
     "haushaltsgeraete"
    ],
-   "sekunden": 11.6,
+   "sekunden": 13.8,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 827,
+   "aktiv": 1096,
    "ohne": 0,
    "anteil_ohne": 0.0,
    "je_kind": {
-    "kaffee-tee-trinken": 401,
-    "thermobecher-trinkbecher": 63,
-    "bar-weinzubehoer": 75,
-    "tassen-kaffeebecher": 146,
-    "trinkflaschen-thermosflaschen": 84,
-    "geschirr-besteck-tisch": 426,
-    "servierplatten-etageren": 87,
-    "tischdecken-schuerzen": 45,
-    "teller-schalen-geschirrsets": 185,
-    "teekannen-kaffeeservice": 33,
-    "besteck-essstaebchen": 44,
-    "lunchboxen-kuehltaschen": 65
+    "thermobecher-trinkbecher": 70,
+    "kaffee-tee-trinken": 593,
+    "bar-weinzubehoer": 90,
+    "tassen-kaffeebecher": 231,
+    "trinkflaschen-thermosflaschen": 156,
+    "servierplatten-etageren": 90,
+    "geschirr-besteck-tisch": 503,
+    "tischdecken-schuerzen": 54,
+    "teller-schalen-geschirrsets": 225,
+    "teekannen-kaffeeservice": 46,
+    "besteck-essstaebchen": 50,
+    "lunchboxen-kuehltaschen": 84
    },
    "woerter": [],
    "koll_ohne": {},
@@ -2000,118 +1986,99 @@
     "trinkflaschen-thermosflaschen",
     "bar-weinzubehoer"
    ],
-   "sekunden": 7.2,
+   "sekunden": 8.9,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 4282,
-   "ohne": 885,
-   "anteil_ohne": 0.207,
+   "aktiv": 4303,
+   "ohne": 650,
+   "anteil_ohne": 0.151,
    "je_kind": {
-    "sofa-moebelueberzuege": 126,
-    "vorhaenge-gardinen-rollos": 104,
-    "kissen-wohntextilien": 1671,
-    "kissenbezuege": 534,
-    "sub-deko": 96,
-    "sub-beleuchtung": 704,
-    "wandleuchten": 59,
-    "sitz-rueckenkissen": 143,
-    "teppiche-fussmatten": 35,
-    "kopfkissen-nackenkissen": 230,
-    "kissen": 435,
-    "decken-plaids": 57,
-    "party-deko-ch": 426,
-    "saison-weihnachtsdeko": 31,
-    "led-streifen-lichterketten": 8,
-    "handtuecher-badetuecher": 30,
-    "pflanztoepfe-pflanzenzubehoer": 15,
-    "vasen-blumentoepfe": 16,
-    "nachtlichter-ambiente": 56,
-    "tisch-nachttischlampen": 57,
-    "nachttischlampen": 22,
-    "tassen-kaffeebecher-keramik": 31,
-    "schreibtischlampen": 9,
-    "garten-aussenleuchten": 12,
-    "bettwaesche-bettbezuege": 41,
-    "wandteppiche-wandbehaenge": 50,
-    "duschvorhaenge-duschstangen": 14,
-    "geschenkverpackung": 17,
+    "naehen-sticken-stricken": 7,
+    "kissen-wohntextilien": 1656,
+    "vorhaenge-gardinen-rollos": 111,
+    "kissenbezuege": 633,
+    "sub-deko": 100,
+    "sofa-moebelueberzuege": 170,
+    "sub-beleuchtung": 705,
+    "wandleuchten": 110,
+    "sitz-rueckenkissen": 169,
+    "teppiche-fussmatten": 43,
+    "kopfkissen-nackenkissen": 254,
+    "decken-plaids": 65,
+    "kissen": 461,
+    "party-deko-ch": 435,
+    "saison-weihnachtsdeko": 41,
+    "led-streifen-lichterketten": 21,
+    "handtuecher-badetuecher": 32,
+    "vasen-blumentoepfe": 51,
+    "pflanztoepfe-pflanzenzubehoer": 19,
+    "nachtlichter-ambiente": 270,
+    "tisch-nachttischlampen": 187,
+    "nachttischlampen": 78,
+    "deko-objekte-accessoires": 39,
+    "tassen-kaffeebecher-keramik": 37,
+    "schreibtischlampen": 38,
+    "garten-aussenleuchten": 18,
+    "bettwaesche-bettbezuege": 40,
+    "wandteppiche-wandbehaenge": 82,
+    "duschvorhaenge-duschstangen": 19,
+    "geschenkverpackung": 16,
     "gartendeko-windspiele": 3,
     "harz-giessformen": 9,
-    "deckenleuchten": 11,
+    "deckenleuchten": 31,
     "koerbe-behaelter": 2,
-    "figuren-skulpturen": 3,
+    "figuren-skulpturen": 6,
     "badematten-badteppiche": 15,
     "grills-grillzubehoer": 4,
-    "kerzen-kerzenhalter": 7,
-    "deko-objekte-accessoires": 13,
+    "kerzen-kerzenhalter": 5,
     "basteln-diy": 18,
-    "wandbilder-wanddeko": 2,
-    "wandbilder-poster": 5,
-    "naehen-sticken-stricken": 5,
+    "wandbilder-wanddeko": 3,
+    "wandbilder-poster": 7,
     "diamond-painting": 4,
-    "handwerkzeug": 1,
-    "taschenlampen-kopflampen": 1,
-    "wecker-radiowecker": 1,
+    "taschenlampen-kopflampen": 3,
+    "handwerkzeug": 3,
+    "wecker-radiowecker": 3,
     "bilderrahmen-wandtattoos-tapeten": 7,
-    "seifenspender-bad-accessoires": 4,
-    "moebel-hocker-tische": 3,
+    "seifenspender-bad-accessoires": 5,
+    "moebel-hocker-tische": 4,
     "reinigungsmittel-buersten-mopps": 2,
     "pool-sonnenschutz-gartenmoebel": 2,
     "outdoor-garten": 1,
-    "sub-aroma-diffuser": 14,
+    "sub-aroma-diffuser": 13,
     "aroma-diffuser-duftlampen": 2,
+    "wanduhren-tischuhren": 1,
+    "regale-wandregale": 1,
+    "notizbuecher-journaling": 1,
+    "ventilatoren-handventilatoren": 1,
     "werkzeug-maschinen": 2,
-    "wandregale": 1
+    "wandregale": 1,
+    "luftreiniger-klimageraete": 1
    },
    "woerter": [
     [
-     "sofabezug",
-     27
-    ],
-    [
-     "plüsch",
-     21
+     "edelstahl",
+     13
     ],
     [
      "baumwolle",
-     20
+     13
     ],
     [
-     "chenille",
-     18
+     "memory-schaum",
+     12
     ],
     [
-     "muster",
-     15
-    ],
-    [
-     "wandteppich",
-     15
-    ],
-    [
-     "rutschfest",
-     14
-    ],
-    [
-     "sitzkissen",
+     "plüschkissen",
      11
-    ],
-    [
-     "edelstahl",
-     10
     ],
     [
      "trinkflasche",
      10
     ],
     [
-     "polyester",
-     10
-    ],
-    [
-     "u-form",
+     "babys",
      10
     ],
     [
@@ -2119,95 +2086,119 @@
      9
     ],
     [
-     "u-förmiges",
+     "plüsch",
      9
     ],
     [
-     "sofaabdeckung",
-     8
-    ],
-    [
-     "geometrischem",
-     8
-    ],
-    [
-     "memory-schaum",
-     8
+     "rutschfest",
+     9
     ],
     [
      "schwangerschaftskissen",
      8
     ],
     [
-     "rechteckig",
+     "u-form",
      8
     ],
     [
-     "massagekissen",
-     8
+     "stillkissen",
+     7
     ],
     [
-     "babys",
-     8
+     "rutschfeste",
+     7
     ],
     [
      "wasserdichte",
-     8
+     7
+    ],
+    [
+     "deckel",
+     7
+    ],
+    [
+     "magnetischer",
+     7
+    ],
+    [
+     "sofaabdeckung",
+     6
+    ],
+    [
+     "muster",
+     6
+    ],
+    [
+     "fussmatte",
+     6
+    ],
+    [
+     "strohhalm",
+     6
+    ],
+    [
+     "rechteckig",
+     6
+    ],
+    [
+     "faltbare",
+     6
+    ],
+    [
+     "picknickdecke",
+     6
+    ],
+    [
+     "teppich",
+     6
     ],
     [
      "nackenkissen",
-     8
-    ],
-    [
-     "sofakissen",
-     8
-    ],
-    [
-     "keramikvase",
-     8
+     6
     ]
    ],
    "koll_ohne": {
-    "neu-eingetroffen": 767,
-    "bestseller-unter-50": 756,
-    "sub-kueche": 281,
-    "sub-baby-kids": 77,
-    "💎-premium-ab-chf-80": 63,
-    "geschirr-tisch": 60,
-    "baby-kleinkind": 45,
-    "kueche-kochen": 44,
+    "bestseller-unter-50": 586,
+    "neu-eingetroffen": 535,
+    "sub-kueche": 257,
+    "sub-baby-kids": 76,
+    "geschirr-tisch": 74,
+    "kueche-kochen": 55,
     "geschirr-besteck-tisch": 43,
-    "kochen-grillen-backen": 32,
+    "baby-kleinkind": 38,
+    "kochen-grillen-backen": 34,
+    "baby-ausstattung": 33,
+    "kaffee-tee-trinken": 31,
     "toepfe-pfannen-backen": 30,
-    "geschirr-teller": 28,
-    "camping-outdoor": 27,
-    "backformen-backbleche": 25,
-    "🎁-geschenke-bis-chf-30-alt-20261010": 25,
-    "spielzeug-neuheiten": 23,
-    "spielzeug": 23,
-    "kinderspielzeug": 23,
-    "garten-pflanzgefaesse": 22,
-    "teller-schalen-geschirrsets": 21,
-    "sub-massage": 21,
-    "beauty-tools": 21,
-    "backformen-kuchenformen": 18,
-    "pfannen-toepfe": 18,
+    "sub-reise": 27,
+    "geschirr-teller": 27,
+    "backformen-backbleche": 24,
+    "spielzeug": 24,
+    "spielzeug-neuheiten": 24,
+    "kinderspielzeug": 24,
+    "camping-outdoor": 24,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 22,
+    "💎-premium-ab-chf-80": 21,
+    "pfannen-toepfe": 20,
+    "teller-schalen-geschirrsets": 20,
+    "sub-haustier": 19,
+    "baby-stillen-fuettern": 19,
     "mengenrabatt-ab-2-stueck": 18,
-    "baby-ausstattung": 18,
-    "kaffee-tee-trinken": 17,
+    "pluesch-kuscheltiere": 18,
+    "puppen-spielfiguren": 18,
+    "baby-schlafen-kuscheln": 18,
+    "backformen-kuchenformen": 17,
+    "sub-trinkflaschen": 17,
+    "beauty-tools": 17,
     "kochen-backen": 16,
-    "hochzeitsgeschenke": 16,
-    "sub-trinkflaschen": 16,
-    "bluetooth-geraete": 15,
-    "elektronik-nach-anschluss": 15,
-    "sub-haustier": 15,
-    "sub-reise": 15,
-    "geschirr-servieren": 15,
+    "geschirr-servieren": 16,
+    "sub-massage": 16,
+    "wohnen-aufbewahrung": 16,
+    "ordnung-aufbewahrung": 16,
+    "trinkflaschen-thermosflaschen": 15,
     "fliegengitter-insektenschutz-vorhaenge": 15,
-    "wohnen-aufbewahrung": 14,
-    "ordnung-aufbewahrung": 14,
-    "wandteppiche": 14,
-    "baby-schlafen-kuscheln": 13
+    "stillkissen-schwangerschaftskissen": 14
    },
    "titel": "Wohnen & Garten",
    "handle": "wohnen-dekoration",
@@ -2313,185 +2304,145 @@
     "party-deko-ch",
     "tassen-kaffeebecher-keramik"
    ],
-   "sekunden": 44.8,
+   "sekunden": 43.7,
    "gross": [],
-   "kandidaten": [
-    {
-     "handle": "fliegengitter-insektenschutz-vorhaenge",
-     "titel": "Fliegengitter & Insektenschutz-Vorhänge",
-     "luecke": 15,
-     "gesamt": 28,
-     "im_eltern": 0.89
-    }
-   ]
+   "kandidaten": []
   },
   {
-   "aktiv": 3569,
-   "ohne": 1160,
-   "anteil_ohne": 0.325,
+   "aktiv": 3457,
+   "ohne": 954,
+   "anteil_ohne": 0.276,
    "je_kind": {
-    "aux-klinke-anschluss": 48,
-    "elektronik-nach-anschluss": 812,
-    "bluetooth-geraete": 379,
-    "tastaturen": 32,
-    "pc-komponenten": 274,
-    "netzwerk-router": 25,
+    "aux-klinke-anschluss": 51,
+    "bluetooth-geraete": 388,
+    "elektronik-nach-anschluss": 833,
+    "pc-homeoffice": 112,
+    "pc-komponenten": 312,
+    "tastaturen": 64,
+    "netzwerk-router": 22,
     "wlan-geraete": 181,
-    "fernbedienungen-universal": 39,
-    "handy-zubehoer": 402,
-    "drohnen-kameras": 204,
-    "kameradrohnen-quadrocopter": 46,
-    "kopfhoerer-ohrhoerer": 87,
-    "kopfhoerer-audio": 182,
-    "gaming-kopfhoerer-headsets": 15,
-    "mikrofone-zubehoer": 128,
+    "fernbedienungen-universal": 44,
+    "handy-zubehoer": 426,
+    "drohnen-kameras": 206,
+    "kameradrohnen-quadrocopter": 48,
+    "kopfhoerer-ohrhoerer": 92,
+    "kopfhoerer-audio": 263,
+    "gaming-kopfhoerer-headsets": 17,
+    "mikrofone-zubehoer": 127,
     "alarm-sensoren-melder": 29,
-    "pc-bauteile": 19,
-    "nachtlichter-ambiente": 43,
-    "usb-flash-sticks": 57,
-    "kabellos-laden": 162,
-    "usb-c-anschluss": 226,
-    "vr-brillen-zubehoer": 22,
-    "akku-ladegeraete": 14,
-    "elektronik-kleinteile": 449,
-    "ladegeraete-netzteile": 102,
-    "konsolen-zubehoer-ladestationen": 58,
+    "pc-bauteile": 21,
+    "nachtlichter-ambiente": 48,
+    "usb-flash-sticks": 56,
+    "usb-c-anschluss": 230,
+    "kabellos-laden": 168,
+    "vr-brillen-zubehoer": 24,
+    "akku-ladegeraete": 17,
+    "elektronik-kleinteile": 484,
+    "ladegeraete-netzteile": 114,
+    "konsolen-zubehoer-ladestationen": 60,
     "auto-ladegeraete": 73,
-    "powerbanks": 4,
-    "vr-brillen-headsets": 15,
-    "usb-hubs-docks": 27,
-    "hdmi-anschluss": 58,
-    "kabel-adapter": 45,
-    "ueberwachungskameras": 68,
-    "smart-home-gadgets": 62,
+    "powerbanks": 5,
+    "vr-brillen-headsets": 17,
+    "usb-hubs-docks": 38,
+    "hdmi-anschluss": 61,
+    "kabel-adapter": 49,
+    "ueberwachungskameras": 67,
+    "smart-home-gadgets": 63,
     "gps-tracker-ortung": 14,
-    "pc-homeoffice": 70,
-    "tuerklingeln-tuerspione": 15,
-    "webcams-uebersetzer-rechner": 16,
-    "bueroelektronik": 24,
+    "tuerklingeln-tuerspione": 19,
+    "bueroelektronik": 27,
+    "webcams-uebersetzer-rechner": 19,
     "kamerataschen-foto-zubehoer": 13,
-    "beamer-heimprojektoren": 72,
+    "beamer-heimprojektoren": 118,
     "beamer-heimkino": 120,
-    "ssd-festplatten": 15,
-    "speicherkarten-kartenleser": 19,
-    "festplattengehaeuse-docks": 35,
-    "wanduhren-tischuhren": 32,
-    "bluetooth-lautsprecher-boxen": 97,
-    "batterien-akkus": 7,
-    "buro-home-office": 31,
-    "audio-zubehoer-adapter": 26,
-    "solar-energie": 39,
-    "radios-audioplayer-diktiergeraete": 18,
-    "computer-maeuse": 24,
-    "laptop-taschen-huellen": 3,
-    "laptop-tablet-staender": 15,
-    "wecker-radiowecker": 34,
-    "ventilatoren": 40,
-    "staubsauger-zubehoer": 35,
+    "ssd-festplatten": 13,
+    "speicherkarten-kartenleser": 23,
+    "festplattengehaeuse-docks": 39,
+    "wanduhren-tischuhren": 34,
+    "bluetooth-lautsprecher-boxen": 155,
+    "batterien-akkus": 9,
+    "buro-home-office": 33,
+    "audio-zubehoer-adapter": 29,
+    "solar-energie": 37,
+    "radios-audioplayer-diktiergeraete": 15,
+    "computer-maeuse": 40,
+    "laptop-taschen-huellen": 4,
+    "laptop-tablet-staender": 23,
+    "wecker-radiowecker": 37,
+    "ventilatoren": 46,
+    "staubsauger-zubehoer": 38,
     "handyhuellen-displayschutz": 2,
-    "sub-aroma-diffuser": 54,
+    "luftreiniger-klimageraete": 33,
+    "sub-aroma-diffuser": 56,
     "schloesser-safes": 12,
-    "luftbefeuchter-raumbefeuchter": 25,
+    "luftbefeuchter-raumbefeuchter": 28,
     "action-sport-wildkameras": 45,
-    "solar-panels-ladegeraete": 15,
-    "drohnen-zubehoer-fpv": 21,
-    "streaming-hdmi-adapter": 20,
-    "schaedlingsabwehr-insektenschutz": 33,
+    "solar-panels-ladegeraete": 13,
+    "drohnen-zubehoer-fpv": 23,
+    "streaming-hdmi-adapter": 21,
+    "schaedlingsabwehr-insektenschutz": 24,
     "drucker-scanner-bueromaschinen": 6,
-    "bluetooth-mp3-geraete": 12,
-    "luftreiniger-klimageraete": 35,
-    "funkgeraete-megaphone": 12,
-    "selfie-stative-foto": 22,
-    "spielkonsolen-retro-handhelds": 1,
+    "bluetooth-mp3-geraete": 13,
+    "funkgeraete-megaphone": 3,
+    "selfie-stative-foto": 27,
+    "spielkonsolen-retro-handhelds": 2,
     "3d-drucker-zubehoer": 1,
-    "handyhalter-staender": 34,
-    "fernglaeser-nachtsicht": 10,
+    "handyhalter-staender": 36,
+    "fernglaeser-nachtsicht": 9,
     "gamepads-controller": 7,
     "schreibwaren-stifte": 4,
-    "ladekabel-datenkabel": 20,
-    "ersatzteile-zubehoer": 42,
+    "ladekabel-datenkabel": 21,
+    "ersatzteile-zubehoer": 25,
     "schreibtischlampen": 2,
     "gaming": 1
    },
    "woerter": [
     [
      "elektrischer",
-     37
-    ],
-    [
-     "quarzuhr",
-     29
-    ],
-    [
-     "wasserdichte",
-     23
-    ],
-    [
-     "sportuhr",
-     23
+     32
     ],
     [
      "elektrische",
-     21
+     26
+    ],
+    [
+     "quarzuhr",
+     25
+    ],
+    [
+     "wasserdichte",
+     22
     ],
     [
      "herrenuhr",
      21
     ],
     [
-     "smart",
-     16
+     "sportuhr",
+     21
     ],
     [
      "digitale",
-     16
+     18
     ],
     [
      "armbanduhr",
-     14
-    ],
-    [
-     "intelligenter",
-     14
-    ],
-    [
-     "lederarmband",
-     14
+     17
     ],
     [
      "edelstahl",
-     14
+     12
     ],
     [
-     "tragbarer",
-     13
+     "intelligenter",
+     11
+    ],
+    [
+     "lederarmband",
+     11
     ],
     [
      "wasserdicht",
-     13
-    ],
-    [
-     "mechanische",
-     13
-    ],
-    [
-     "kalender",
-     13
-    ],
-    [
-     "automatikuhr",
-     12
-    ],
-    [
-     "automatischer",
-     12
-    ],
-    [
-     "kabelloser",
-     12
-    ],
-    [
-     "kabellose",
      11
     ],
     [
@@ -2499,11 +2450,23 @@
      10
     ],
     [
-     "tasten",
+     "automatikuhr",
+     10
+    ],
+    [
+     "display",
+     10
+    ],
+    [
+     "kalender",
      10
     ],
     [
      "elektronische",
+     9
+    ],
+    [
+     "smart",
      9
     ],
     [
@@ -2513,48 +2476,68 @@
     [
      "zifferblatt",
      9
+    ],
+    [
+     "tragbarer",
+     9
+    ],
+    [
+     "haarschneider",
+     9
+    ],
+    [
+     "kabelloser",
+     9
+    ],
+    [
+     "mechanische",
+     9
+    ],
+    [
+     "kabelloses",
+     7
     ]
    ],
    "koll_ohne": {
-    "elektronik-computer": 1160,
-    "elektronik-gadgets": 1160,
-    "gadgets": 1148,
-    "bestseller-unter-50": 946,
-    "trends-gadgets": 708,
-    "neu-eingetroffen": 599,
-    "sub-uhren": 255,
-    "uhren": 239,
-    "herrenuhren-schmuck": 183,
-    "🎁-geschenke-bis-chf-30-alt-20261010": 161,
-    "uhren-herren": 86,
-    "💎-premium-ab-chf-80": 84,
-    "quarzuhren": 52,
-    "sub-massage": 44,
+    "elektronik-computer": 954,
+    "elektronik-gadgets": 954,
+    "gadgets": 940,
+    "bestseller-unter-50": 785,
+    "trends-gadgets": 584,
+    "neu-eingetroffen": 454,
+    "sub-uhren": 216,
+    "uhren": 208,
+    "herrenuhren-schmuck": 170,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 144,
+    "uhren-herren": 79,
+    "💎-premium-ab-chf-80": 70,
+    "quarzuhren": 45,
+    "kueche-kochen": 43,
     "beauty-tools": 43,
-    "kueche-kochen": 41,
-    "sub-baby-kids": 40,
-    "messwerkzeug": 39,
-    "herren-uhren": 35,
-    "geschenke-unter-30": 34,
-    "sportuhren": 31,
-    "beleuchtung-lampen": 30,
-    "sub-beleuchtung": 30,
+    "sub-massage": 43,
+    "messwerkzeug": 38,
+    "sub-baby-kids": 36,
+    "herren-uhren": 34,
+    "geschenke-unter-30": 31,
     "recovery": 28,
-    "kuechenmaschinen-geraete": 27,
+    "beleuchtung-lampen": 28,
+    "sub-beleuchtung": 28,
     "kuechengeraete-alle": 27,
-    "spielzeug-fahrzeuge": 26,
-    "chronographen-automatik": 26,
-    "computer-zubehoer": 24,
-    "mechanische-uhren": 23,
-    "sanitaer-schrauben-beschlaege": 22,
-    "handwerkzeug": 22,
-    "sub-haustier": 21,
-    "mengenrabatt-ab-2-stueck": 20,
+    "sportuhren": 27,
+    "kuechenmaschinen-geraete": 26,
+    "chronographen-automatik": 24,
+    "sanitaer-schrauben-beschlaege": 21,
+    "mechanische-uhren": 21,
+    "handwerkzeug": 20,
+    "spielzeug-fahrzeuge": 19,
+    "mengenrabatt-ab-2-stueck": 19,
     "mundpflege": 17,
-    "desinfektion-reinigungsgeraete": 17,
-    "digitaluhren": 15,
-    "lederwaren": 15,
-    "geschenke-unter-50-franken": 15,
+    "digitaluhren": 16,
+    "zahnpflege": 15,
+    "haarschneider-trimmer": 15,
+    "tisch-nachttischlampen": 15,
+    "waesche-buegeln-fusselentferner": 14,
+    "instrumenten-zubehoer": 14,
     "haushaltsgeraete": 14
    },
    "titel": "Elektronik",
@@ -2655,101 +2638,62 @@
     "elektronik-kleinteile",
     "ersatzteile-zubehoer"
    ],
-   "sekunden": 41.7,
+   "sekunden": 41.2,
    "gross": [],
-   "kandidaten": [
-    {
-     "handle": "desinfektion-reinigungsgeraete",
-     "titel": "Desinfektionsgeräte & Reinigungsgeräte",
-     "luecke": 17,
-     "gesamt": 20,
-     "im_eltern": 0.9
-    }
-   ]
+   "kandidaten": []
   },
   {
-   "aktiv": 550,
-   "ohne": 180,
-   "anteil_ohne": 0.327,
+   "aktiv": 528,
+   "ohne": 117,
+   "anteil_ohne": 0.222,
    "je_kind": {
     "autowaesche-reinigung": 23,
-    "auto-aussen-dekor-licht": 20,
-    "autositzbezuege-auflagen": 31,
-    "auto-schluessel-etuis": 26,
-    "auto-diebstahlschutz-sicherheit": 11,
-    "auto-organizer-ablagen": 31,
-    "auto-karosserie-wetterschutz": 10,
-    "auto-kissen-stuetzen": 57,
-    "auto-diagnose-messgeraete": 5,
-    "autopflege-politur-lack": 15,
+    "motorrad-zubehoer-teile": 2,
+    "auto-aussen-dekor-licht": 38,
+    "autositzbezuege-auflagen": 36,
+    "auto-schluessel-etuis": 32,
+    "auto-diebstahlschutz-sicherheit": 7,
+    "auto-organizer-ablagen": 34,
+    "auto-kissen-stuetzen": 68,
+    "auto-karosserie-wetterschutz": 11,
+    "auto-diagnose-messgeraete": 4,
+    "autopflege-politur-lack": 18,
     "auto-reparatur-karosseriewerkzeug": 2,
-    "motorrad-zubehoer-teile": 1,
     "velo-radsport": 3,
-    "starthilfe-batterie-wandler": 3,
-    "auto-interieur-zierteile": 22,
-    "auto-duft-luft": 7,
-    "auto-komfort-reise": 5,
+    "starthilfe-batterie-wandler": 4,
+    "auto-interieur-zierteile": 24,
+    "auto-duft-luft": 8,
+    "auto-komfort-reise": 6,
     "lenkradbezuege": 74,
     "motorrad-taschen-gepaeck": 1,
     "auto-multimedia-navi": 8,
     "dashcams-rueckfahrkameras": 12,
-    "auto-ladegeraete": 3
+    "auto-ladegeraete": 3,
+    "reifen-luftpumpen": 2
    },
    "woerter": [
+    [
+     "lendenstütze",
+     5
+    ],
     [
      "radsocken",
      5
     ],
     [
-     "nackenkissen",
+     "nacken-",
      4
     ],
     [
-     "lordosenstütze",
-     4
-    ],
-    [
-     "lendenstütze",
-     4
-    ],
-    [
-     "sitzkissen",
+     "memory-schaum",
      4
     ],
     [
      "schlüsselhülle",
-     4
-    ],
-    [
-     "teilig",
-     4
-    ],
-    [
-     "memory",
      3
     ],
     [
-     "zuhause",
-     3
-    ],
-    [
-     "alcantara",
-     3
-    ],
-    [
-     "mazda",
-     3
-    ],
-    [
-     "rückenstütze",
-     2
-    ],
-    [
-     "streifen",
-     2
-    ],
-    [
-     "sticker",
+     "nackenkissen",
      2
     ],
     [
@@ -2765,15 +2709,11 @@
      2
     ],
     [
-     "memory-schaum",
-     2
-    ],
-    [
-     "nacken-",
-     2
-    ],
-    [
      "kopfstütze",
+     2
+    ],
+    [
+     "lordosenstütze",
      2
     ],
     [
@@ -2781,11 +2721,11 @@
      2
     ],
     [
-     "kindersitz",
+     "kindersitze",
      2
     ],
     [
-     "kindersitze",
+     "zuhause",
      2
     ],
     [
@@ -2795,49 +2735,85 @@
     [
      "hochdruckreiniger-pistole",
      2
+    ],
+    [
+     "hunde",
+     2
+    ],
+    [
+     "sitzkissen",
+     2
+    ],
+    [
+     "magnetische",
+     2
+    ],
+    [
+     "lendenkissen",
+     1
+    ],
+    [
+     "zeltunterlage",
+     1
+    ],
+    [
+     "silikonbeschichtet",
+     1
+    ],
+    [
+     "leder-schlüsselanhänger",
+     1
+    ],
+    [
+     "kratzer-reparaturmaschine",
+     1
+    ],
+    [
+     "lackoberflächen",
+     1
     ]
    ],
    "koll_ohne": {
-    "auto-halterungen": 180,
-    "auto-zubehoer": 180,
-    "bestseller-unter-50": 162,
-    "neu-eingetroffen": 101,
-    "sub-baby-kids": 20,
-    "lendenstuetzen-rueckenkissen": 14,
-    "baby-ausstattung": 12,
-    "baby-kinderwagen-unterwegs": 12,
-    "kinderwagen-kindersitz-zubehoer": 11,
-    "neu": 11,
-    "sub-haustier": 10,
-    "trends-gadgets": 9,
-    "viral-hits": 7,
+    "auto-halterungen": 117,
+    "auto-zubehoer": 117,
+    "bestseller-unter-50": 100,
+    "neu-eingetroffen": 46,
+    "lendenstuetzen-rueckenkissen": 13,
+    "sub-baby-kids": 12,
+    "sub-haustier": 8,
+    "neu": 8,
+    "gps-tracker-ortung": 8,
+    "baby-ausstattung": 7,
+    "baby-kinderwagen-unterwegs": 7,
     "tier-auto": 7,
     "hochdruckreiniger-schaumkanonen": 7,
-    "haustier-hunde": 7,
-    "gps-tracker-ortung": 7,
-    "💎-premium-ab-chf-80": 6,
-    "trend-gadgets": 6,
+    "kinderwagen-kindersitz-zubehoer": 6,
+    "haustier-hunde": 6,
+    "trends-gadgets": 6,
+    "💎-premium-ab-chf-80": 5,
     "socken-strumpfe": 5,
-    "blitzversand-schweiz": 5,
-    "accessoires": 5,
-    "ft-fanartikel": 5,
     "geschenke-ab-schweizer-lager": 5,
+    "blitzversand-schweiz": 5,
+    "ft-fanartikel": 5,
+    "accessoires": 5,
     "elektronik-nach-anschluss": 5,
     "handy-zubehoer": 4,
-    "geschenke-fuer-sie": 4,
     "bluetooth-geraete": 4,
     "gadgets": 4,
     "baby-kleinkind": 3,
-    "premium-geschenke": 3,
-    "geschenke-unter-50-franken": 3,
-    "winter-kaelte": 3,
     "elektronik-technik": 3,
     "elektronik-computer": 3,
     "elektronik-gadgets": 3,
-    "schmuck-zubehoer-gruppe": 2,
+    "viral-hits": 3,
+    "trend-gadgets": 3,
     "schluessel-taschenanhaenger": 2,
+    "schmuck-zubehoer-gruppe": 2,
     "handwerkzeug": 2,
-    "wandbilder-poster": 2
+    "baby-schlafen-kuscheln": 2,
+    "auto-handy": 2,
+    "decken-plaids": 2,
+    "geschenke-fuer-sie": 2,
+    "beauty-tools": 2
    },
    "titel": "Auto & Motorrad",
    "handle": "auto-kfz-zubehoer",
@@ -2868,28 +2844,28 @@
     "e-scooter-e-bike-zubehoer",
     "velo-radsport"
    ],
-   "sekunden": 6.2,
+   "sekunden": 6.0,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 373,
-   "ohne": 54,
-   "anteil_ohne": 0.145,
+   "aktiv": 368,
+   "ohne": 50,
+   "anteil_ohne": 0.136,
    "je_kind": {
-    "controller-handy-mobile": 59,
-    "gaming-controller": 148,
-    "controller-bluetooth-kabellos": 105,
-    "controller-konsole-pc": 45,
-    "konsolen-zubehoer": 133,
-    "retro-handheld": 28,
-    "pc-gaming": 17,
+    "controller-handy-mobile": 67,
+    "gaming-controller": 146,
+    "controller-bluetooth-kabellos": 107,
+    "controller-konsole-pc": 47,
+    "konsolen-zubehoer": 132,
+    "retro-handheld": 31,
+    "pc-gaming": 16,
     "trends-gadgets": 2
    },
    "woerter": [
     [
      "gamepad",
-     15
+     14
     ],
     [
      "tastatur",
@@ -2900,19 +2876,27 @@
      4
     ],
     [
-     "gaming",
-     3
+     "bewegungssteuerung",
+     4
     ],
     [
      "tasten",
      2
     ],
     [
-     "joystick-griff",
+     "usb-c",
      2
     ],
     [
-     "somatosensorik",
+     "tastaturen",
+     2
+    ],
+    [
+     "gaming",
+     2
+    ],
+    [
+     "kabel",
      2
     ],
     [
@@ -2920,15 +2904,7 @@
      2
     ],
     [
-     "tastenkappen-set",
-     2
-    ],
-    [
      "kabellose",
-     2
-    ],
-    [
-     "universal",
      2
     ],
     [
@@ -2936,31 +2912,15 @@
      2
     ],
     [
-     "feizhi",
-     1
-    ],
-    [
-     "hornets",
-     1
-    ],
-    [
      "finger-design",
      1
     ],
     [
-     "usb-c",
+     "blaue",
      1
     ],
     [
-     "switches",
-     1
-    ],
-    [
-     "macro-programmierbarer",
-     1
-    ],
-    [
-     "meterring",
+     "schalter",
      1
     ],
     [
@@ -2986,49 +2946,65 @@
     [
      "sechs-finger",
      1
+    ],
+    [
+     "joy-con",
+     1
+    ],
+    [
+     "handgelenkschlaufen",
+     1
+    ],
+    [
+     "er-pack",
+     1
+    ],
+    [
+     "einhand-gamepad",
+     1
     ]
    ],
    "koll_ohne": {
-    "gaming-zubehor": 54,
-    "xbox": 49,
-    "bestseller-unter-50": 46,
-    "pc-komponenten": 43,
-    "gamepads-controller": 27,
-    "neu-eingetroffen": 26,
+    "gaming-zubehor": 50,
+    "bestseller-unter-50": 45,
+    "xbox": 44,
+    "pc-komponenten": 39,
+    "neu-eingetroffen": 25,
+    "gamepads-controller": 23,
     "elektronik-nach-anschluss": 13,
-    "tastatur-maus": 10,
-    "pc-homeoffice": 9,
-    "computer-zubehoer": 9,
-    "bluetooth-geraete": 8,
+    "tastatur-maus": 11,
+    "computer-zubehoer": 10,
+    "pc-homeoffice": 10,
     "gaming-maeuse": 8,
     "tastaturen": 7,
-    "💎-premium-ab-chf-80": 6,
-    "hype-2026": 5,
-    "usb-c-anschluss": 4,
+    "bluetooth-geraete": 7,
+    "hype-2026": 6,
+    "usb-c-anschluss": 5,
+    "geschenke-unter-30": 4,
+    "💎-premium-ab-chf-80": 4,
     "tastenkappen": 4,
     "tastaturen-sets": 4,
-    "nintendo-switch": 3,
-    "geschenke-unter-30": 3,
     "tastaturen-kabellos": 3,
     "spielzeug-fahrzeuge": 3,
     "tastaturen-gaming": 3,
     "computer-maeuse": 3,
+    "konsolen-zubehoer-ladestationen": 2,
+    "nintendo-switch": 2,
     "mengenrabatt-ab-2-stueck": 2,
     "handy-zubehoer": 2,
     "mengenrabatt-ab-3-stueck": 2,
     "maeuse-kabellos": 2,
+    "aux-klinke-anschluss": 2,
     "wlan-geraete": 2,
-    "konsolen-zubehoer-ladestationen": 1,
     "drohnen-zubehoer-dji": 1,
     "drohnen-zubehoer-fpv": 1,
-    "aux-klinke-anschluss": 1,
     "auto-multimedia-navi": 1,
     "laptop-tablet-zubehoer": 1,
     "retro-vintage": 1,
     "puzzles-spiele": 1,
     "spiele-karten-geschick": 1,
-    "streaming-hdmi-adapter": 1,
-    "hdmi-anschluss": 1
+    "hdmi-anschluss": 1,
+    "streaming-hdmi-adapter": 1
    },
    "titel": "Gaming & Gadgets",
    "handle": "gaming",
@@ -3042,86 +3018,82 @@
     "konsolen-zubehoer",
     "trends-gadgets"
    ],
-   "sekunden": 5.8,
+   "sekunden": 6.5,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 3814,
-   "ohne": 513,
-   "anteil_ohne": 0.135,
+   "aktiv": 3881,
+   "ohne": 399,
+   "anteil_ohne": 0.103,
    "je_kind": {
-    "spielzeug-fahrzeuge": 472,
-    "spielzeug": 1600,
-    "geschenke-fuer-kinder": 32,
-    "pluesch-kuscheltiere": 26,
-    "puppen-spielfiguren": 313,
-    "rc-autos-trucks": 53,
-    "baby-ausstattung": 139,
-    "baby-spielen-entdecken": 25,
-    "draussen-wasser-seifenblasen": 14,
-    "baby-sicherheit-babyphone": 11,
-    "babykleidung": 1063,
-    "kinder-nachtwaesche-bademode": 29,
-    "klemmbausteine-bausaetze": 489,
-    "bausteine-kinder-mikro": 46,
-    "bausteine-konstruktion": 627,
-    "bausteine-blumen-deko": 75,
-    "kinder-baby-sets": 77,
-    "baby-schlafen-kuscheln": 41,
-    "baby-stillen-fuettern": 23,
-    "kinder-accessoires": 57,
-    "baby-kinderwagen-unterwegs": 35,
-    "kinder-baby-kleider-oberteile": 14,
-    "spiele-karten-geschick": 7,
-    "puzzles-spiele": 100,
-    "kinder-baby-strampler-bodys": 69,
-    "bausteine-gebaeude-staedte": 68,
-    "lernspielzeug-experimentieren": 18,
-    "schule-kindergarten": 16,
-    "bausteine-fahrzeug-bausaetze": 246,
-    "spielzeug-roboter": 49,
-    "kindergeschirr-trinken": 42,
-    "bausaetze-roboter-technik": 31,
-    "baby-zubehoer-geschenke": 18,
-    "bausteine-holz-magnet-gross": 46,
-    "spielzeugautos-eisenbahn": 27,
-    "puzzles-3d-holz": 77,
-    "holzspielzeug-spielwelten": 15,
-    "bausteine-tiere-weltraum": 30,
-    "kinder-sets-outfits": 38,
-    "bausteine-weitere-sets": 50,
-    "drohnen-fpv": 38,
-    "kinder-oberteile-kleider-hosen": 36,
-    "puppen-figuren-miniaturen": 17,
+    "spielzeug-fahrzeuge": 469,
+    "spielzeug": 1625,
+    "geschenke-fuer-kinder": 42,
+    "pluesch-kuscheltiere": 238,
+    "puppen-spielfiguren": 300,
+    "rc-autos-trucks": 51,
+    "baby-spielen-entdecken": 26,
+    "baby-ausstattung": 181,
+    "draussen-wasser-seifenblasen": 15,
+    "baby-sicherheit-babyphone": 10,
+    "kinder-nachtwaesche-bademode": 82,
+    "babykleidung": 1138,
+    "bausteine-blumen-deko": 83,
+    "bausteine-kinder-mikro": 53,
+    "bausteine-konstruktion": 719,
+    "klemmbausteine-bausaetze": 625,
+    "kinder-baby-sets": 308,
+    "baby-stillen-fuettern": 21,
+    "kinder-accessoires": 64,
+    "baby-kinderwagen-unterwegs": 29,
+    "kinder-baby-kleider-oberteile": 79,
+    "kinder-baby-strampler-bodys": 385,
+    "bausteine-gebaeude-staedte": 83,
+    "lernspielzeug-experimentieren": 30,
+    "schule-kindergarten": 23,
+    "bausteine-fahrzeug-bausaetze": 301,
+    "spielzeug-roboter": 53,
+    "kindergeschirr-trinken": 54,
+    "bausaetze-roboter-technik": 32,
+    "baby-zubehoer-geschenke": 47,
+    "bausteine-holz-magnet-gross": 74,
+    "spielzeugautos-eisenbahn": 32,
+    "puzzles-3d-holz": 96,
+    "puzzles-spiele": 122,
+    "holzspielzeug-spielwelten": 63,
+    "bausteine-weitere-sets": 91,
+    "bausteine-tiere-weltraum": 33,
+    "kinderzimmer-textilien-deko": 44,
+    "kinder-sets-outfits": 180,
+    "drohnen-fpv": 36,
+    "kinder-oberteile-kleider-hosen": 130,
+    "puppen-figuren-miniaturen": 15,
+    "baby-schlafen-kuscheln": 44,
     "baby-baden-wickeln-pflege": 19,
-    "kinder-malen-basteln": 22,
-    "rollenspiel-spielsets": 18,
-    "kinderzimmer-textilien-deko": 31,
-    "rc-helikopter-flugzeuge": 55,
+    "kinder-malen-basteln": 28,
+    "rollenspiel-spielsets": 21,
+    "spiele-karten-geschick": 5,
+    "rc-helikopter-flugzeuge": 57,
     "spielzeug-ch-lager": 408,
-    "kinder-familien-looks": 11
+    "kinder-familien-looks": 14
    },
    "woerter": [
     [
      "mädchen",
-     38
-    ],
-    [
-     "kostüm",
      31
     ],
     [
-     "smartwatch",
-     27
-    ],
-    [
-     "baumwolle",
-     24
+     "kostüm",
+     30
     ],
     [
      "kinderkostüm",
-     24
+     28
+    ],
+    [
+     "smartwatch",
+     26
     ],
     [
      "kindergrösse",
@@ -3129,38 +3101,42 @@
     ],
     [
      "kinder-smartwatch",
-     13
+     15
     ],
     [
      "erwachsene",
-     12
-    ],
-    [
-     "wasserdicht",
-     11
-    ],
-    [
-     "babys",
-     11
-    ],
-    [
-     "kamera",
-     9
-    ],
-    [
-     "jungen",
-     9
-    ],
-    [
-     "schwimmbrille",
-     7
+     14
     ],
     [
      "malen",
-     6
+     9
     ],
     [
      "zahlen",
+     9
+    ],
+    [
+     "kamera",
+     8
+    ],
+    [
+     "jungen",
+     8
+    ],
+    [
+     "babys",
+     8
+    ],
+    [
+     "wasserdicht",
+     7
+    ],
+    [
+     "junge",
+     6
+    ],
+    [
+     "schwimmbrille",
      6
     ],
     [
@@ -3168,23 +3144,15 @@
      5
     ],
     [
+     "videoanruf",
+     5
+    ],
+    [
+     "kleinkinder",
+     5
+    ],
+    [
      "velohelm",
-     5
-    ],
-    [
-     "junge",
-     5
-    ],
-    [
-     "kapuze",
-     5
-    ],
-    [
-     "cartoon-design",
-     5
-    ],
-    [
-     "kinderzimmer",
      5
     ],
     [
@@ -3196,55 +3164,63 @@
      4
     ],
     [
-     "studenten",
+     "baumwolle",
      4
     ],
     [
      "balance",
      4
+    ],
+    [
+     "teilig",
+     4
+    ],
+    [
+     "widmann",
+     4
     ]
    ],
    "koll_ohne": {
-    "bestseller-unter-50": 458,
-    "neu-eingetroffen": 263,
-    "baby-kleinkind": 119,
-    "neu": 94,
-    "sport-outdoor": 86,
-    "elektronik-gadgets": 73,
-    "gadgets": 72,
-    "elektronik-computer": 72,
-    "blitzversand-schweiz": 67,
-    "wohnen-dekoration": 66,
-    "kostueme-ch-lager": 66,
-    "kostueme-fasnacht": 66,
-    "sub-uhren": 62,
-    "ft-kinderkostuem": 60,
-    "uhren": 59,
-    "🎁-geschenke-bis-chf-30-alt-20261010": 56,
-    "baby-kids": 53,
-    "fitness": 49,
-    "fitness-sub": 49,
-    "outdoor-garten": 49,
-    "fitness-training": 49,
-    "smartwatches-wearables": 45,
-    "sneaker-sportschuhe": 37,
-    "smartwatches-kinder": 30,
-    "smartwatches": 30,
-    "beauty-pflege": 28,
-    "elektronik-technik": 26,
-    "beauty-selfcare": 25,
-    "kinder-sneaker": 22,
-    "trends-gadgets": 22,
-    "kissen-wohntextilien": 22,
-    "schuhe-sneaker": 20,
-    "sub-laufschuhe": 20,
-    "aufbewahrung-sub": 20,
-    "basteln-diy": 18,
-    "berufseinstieg-abschluss": 18,
-    "sub-kueche": 17,
-    "velohelme": 17,
-    "velohelme-kinder": 17,
-    "herrenuhren-schmuck": 15
+    "bestseller-unter-50": 351,
+    "neu-eingetroffen": 157,
+    "neu": 96,
+    "sport-outdoor": 81,
+    "blitzversand-schweiz": 71,
+    "elektronik-gadgets": 70,
+    "elektronik-computer": 69,
+    "gadgets": 69,
+    "kostueme-ch-lager": 69,
+    "kostueme-fasnacht": 69,
+    "ft-kinderkostuem": 63,
+    "sub-uhren": 61,
+    "uhren": 60,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 51,
+    "baby-kleinkind": 48,
+    "smartwatches": 47,
+    "smartwatches-wearables": 46,
+    "smartwatches-kinder": 46,
+    "fitness-sub": 43,
+    "fitness-training": 43,
+    "fitness": 43,
+    "outdoor-garten": 43,
+    "sneaker-sportschuhe": 38,
+    "wohnen-dekoration": 38,
+    "smartwatches-anruf": 24,
+    "kinder-sneaker": 23,
+    "beauty-pflege": 22,
+    "sub-laufschuhe": 21,
+    "schuhe-sneaker": 21,
+    "beauty-selfcare": 21,
+    "elektronik-technik": 21,
+    "kissen-wohntextilien": 20,
+    "trends-gadgets": 18,
+    "aufbewahrung-sub": 17,
+    "herrenuhren-schmuck": 16,
+    "basteln-diy": 16,
+    "smartwatches-gps": 16,
+    "velohelme": 16,
+    "velohelme-kinder": 16,
+    "sommer-2026": 15
    },
    "titel": "Kinder & Baby",
    "handle": "sub-baby-kids",
@@ -3301,201 +3277,201 @@
     "spielzeug-ch-lager",
     "geschenke-fuer-kinder"
    ],
-   "sekunden": 32.4,
+   "sekunden": 63.2,
    "gross": [],
    "kandidaten": []
   },
   {
-   "aktiv": 4283,
-   "ohne": 203,
-   "anteil_ohne": 0.047,
+   "aktiv": 4349,
+   "ohne": 89,
+   "anteil_ohne": 0.02,
    "je_kind": {
-    "haustier-hunde": 2305,
-    "tier-pullover": 165,
-    "hunde-katzen-kleidung": 363,
-    "tier-betten-koerbe": 84,
-    "tierbetten-kratzbaeume": 124,
-    "tier-maentel-jacken": 161,
-    "haustier-katzen": 956,
-    "tier-plueschspielzeug": 83,
-    "tier-halsbaender": 444,
-    "haustier-tech": 375,
+    "hunde-katzen-kleidung": 562,
+    "tier-pullover": 338,
+    "haustier-hunde": 2457,
+    "tier-betten-koerbe": 107,
+    "tierbetten-kratzbaeume": 133,
+    "tier-maentel-jacken": 218,
+    "haustier-katzen": 1015,
+    "tier-plueschspielzeug": 94,
+    "tier-halsbaender": 483,
+    "tier-leinen": 1731,
+    "leinen-halsbaender-geschirre": 1731,
+    "haustier-tech": 452,
+    "tier-kratzmoebel": 77,
     "kratzbaeume": 29,
-    "tier-kratzmoebel": 75,
-    "tier-weiteres-spielzeug": 38,
-    "aquarium-fische": 19,
-    "tier-geschirre": 247,
-    "tier-accessoires": 46,
-    "tier-toilette-hygiene": 16,
-    "tier-tracker": 54,
-    "tier-leinen": 494,
-    "leinen-halsbaender-geschirre": 494,
-    "tier-naepfe-fuettern": 345,
-    "tier-naepfe": 345,
-    "tier-erhoehte-naepfe": 60,
-    "tier-futterautomaten": 94,
-    "tierspielzeug": 447,
-    "tier-katzenspielzeug": 205,
-    "tier-halsband-leine-sets": 273,
-    "tier-anti-schling": 75,
-    "tier-pflege": 36,
-    "tier-pflege-unterwegs": 36,
-    "tier-intelligenzspielzeug": 66,
-    "tier-kauspielzeug": 109,
-    "tier-trinkbrunnen": 43,
-    "tier-hilfsmittel": 30,
-    "tier-kleider-shirts": 32,
-    "tier-baelle": 56,
-    "tier-kleintiere-voegel": 18,
-    "tier-transport": 32,
-    "tier-auto": 29,
-    "tier-napfzubehoer": 25,
-    "tier-interaktives-spielzeug": 28,
-    "tier-halskrausen": 34
+    "tier-weiteres-spielzeug": 43,
+    "aquarium-fische": 18,
+    "tier-geschirre": 332,
+    "tier-accessoires": 49,
+    "tier-toilette-hygiene": 19,
+    "tier-tracker": 55,
+    "tier-naepfe": 762,
+    "tier-naepfe-fuettern": 762,
+    "tier-erhoehte-naepfe": 86,
+    "tier-futterautomaten": 121,
+    "tier-katzenspielzeug": 239,
+    "tierspielzeug": 496,
+    "tier-halsband-leine-sets": 362,
+    "tier-anti-schling": 95,
+    "tier-pflege-unterwegs": 125,
+    "tier-pflege": 125,
+    "tier-intelligenzspielzeug": 79,
+    "tier-kauspielzeug": 123,
+    "tier-trinkbrunnen": 53,
+    "tier-hilfsmittel": 34,
+    "tier-kleider-shirts": 38,
+    "tier-baelle": 65,
+    "tier-kleintiere-voegel": 22,
+    "tier-transport": 36,
+    "tier-auto": 30,
+    "tier-napfzubehoer": 34,
+    "tier-interaktives-spielzeug": 30,
+    "tier-halskrausen": 43
    },
    "woerter": [
     [
      "haustiere",
-     37
-    ],
-    [
-     "automatischer",
-     14
-    ],
-    [
-     "futternapf",
-     11
-    ],
-    [
-     "futterautomat",
-     9
-    ],
-    [
-     "leine",
-     6
-    ],
-    [
-     "halsband",
-     6
-    ],
-    [
-     "edelstahl",
-     5
-    ],
-    [
-     "haustierpullover",
-     5
+     17
     ],
     [
      "haustier",
-     4
-    ],
-    [
-     "haustierbett",
-     4
-    ],
-    [
-     "brustgeschirr",
-     4
-    ],
-    [
-     "ständer",
-     4
-    ],
-    [
-     "futterspender",
-     4
-    ],
-    [
-     "timer",
-     4
-    ],
-    [
-     "kamera",
-     4
-    ],
-    [
-     "silikon",
      3
-    ],
-    [
-     "anti-schling-napf",
-     3
-    ],
-    [
-     "gestreifter",
-     3
-    ],
-    [
-     "grösse",
-     3
-    ],
-    [
-     "wassernapf",
-     3
-    ],
-    [
-     "keramik",
-     3
-    ],
-    [
-     "app-steuerung",
-     3
-    ],
-    [
-     "haustier-pullover",
-     3
-    ],
-    [
-     "rucksack",
-     2
     ],
     [
      "faltbare",
      2
+    ],
+    [
+     "haustiertasche",
+     2
+    ],
+    [
+     "aufhängen",
+     2
+    ],
+    [
+     "kissen",
+     2
+    ],
+    [
+     "schutzhülle",
+     2
+    ],
+    [
+     "fotorahmen",
+     2
+    ],
+    [
+     "haustier-rucksack",
+     2
+    ],
+    [
+     "tierasche",
+     2
+    ],
+    [
+     "griff",
+     2
+    ],
+    [
+     "plüschtier",
+     2
+    ],
+    [
+     "pferde",
+     2
+    ],
+    [
+     "plüsch-hamster",
+     2
+    ],
+    [
+     "schafe",
+     2
+    ],
+    [
+     "aquarium",
+     2
+    ],
+    [
+     "transparenter",
+     1
+    ],
+    [
+     "rucksack",
+     1
+    ],
+    [
+     "platz",
+     1
+    ],
+    [
+     "oxford-stoff",
+     1
+    ],
+    [
+     "waschtes",
+     1
+    ],
+    [
+     "denim-kleidungskostüm",
+     1
+    ],
+    [
+     "brustschutz",
+     1
+    ],
+    [
+     "dodopet",
+     1
+    ],
+    [
+     "luftreiniger",
+     1
     ]
    ],
    "koll_ohne": {
-    "bestseller-unter-50": 176,
-    "neu-eingetroffen": 148,
-    "haustier-napf-futter": 31,
-    "haustier-futter-naepfe": 31,
-    "🎁-geschenke-bis-chf-30-alt-20261010": 19,
-    "💎-premium-ab-chf-80": 15,
-    "futterautomaten": 12,
-    "neu": 11,
-    "wohnen-dekoration": 11,
-    "mengenrabatt-ab-2-stueck": 10,
-    "trends-gadgets": 9,
-    "aufbewahrung-sub": 8,
-    "wlan-geraete": 8,
-    "elektronik-nach-anschluss": 8,
-    "elektronik-technik": 7,
-    "gadgets": 7,
-    "elektronik-computer": 7,
-    "elektronik-gadgets": 7,
-    "drohnen-kameras": 7,
-    "spielzeug-neuheiten": 7,
-    "spielzeug": 7,
-    "kinderspielzeug": 7,
-    "viral-hits": 6,
-    "trend-gadgets": 6,
-    "winter-kaelte": 6,
-    "sub-kueche": 5,
+    "bestseller-unter-50": 83,
+    "neu-eingetroffen": 43,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 17,
+    "aufbewahrung-sub": 9,
+    "wohnen-dekoration": 9,
+    "neu": 8,
+    "mengenrabatt-ab-2-stueck": 6,
+    "elektronik-technik": 6,
+    "elektronik-computer": 6,
+    "elektronik-gadgets": 6,
+    "gadgets": 6,
+    "sub-baby-kids": 6,
+    "spielzeug": 6,
+    "spielzeug-neuheiten": 6,
+    "kinderspielzeug": 6,
+    "trends-gadgets": 5,
+    "pluesch-kuscheltiere": 5,
     "puppen-spielfiguren": 5,
-    "sub-baby-kids": 5,
+    "baby-kleinkind": 5,
     "sub-taschen": 4,
+    "sub-kueche": 4,
     "kissen-wohntextilien": 4,
     "geschenke-fuer-kinder": 4,
-    "pluesch-kuscheltiere": 4,
-    "baby-kleinkind": 4,
+    "bausteine-konstruktion": 4,
     "werkzeug-maschinen": 4,
+    "viral-hits": 3,
+    "trend-gadgets": 3,
+    "💎-premium-ab-chf-80": 3,
     "kissen": 3,
     "spielzeug-pluesch": 3,
     "gartendeko-windspiele": 3,
+    "bausteine-weitere-sets": 3,
+    "klemmbausteine-bausaetze": 3,
     "bilderrahmen-wandtattoos-tapeten": 2,
     "wandbilder-poster": 2,
-    "damen-hoodies-sweatshirts": 2
+    "damen-hoodies-sweatshirts": 2,
+    "geschenke-unter-50-franken": 2,
+    "premium-geschenke": 2,
+    "🎁-geschenke-bis-chf-30": 2,
+    "solar-energie": 2
    },
    "titel": "Haustiere",
    "handle": "sub-haustier",
@@ -3543,20 +3519,19 @@
     "aquarium-fische",
     "tier-kleintiere-voegel"
    ],
-   "sekunden": 33.3,
+   "sekunden": 32.8,
    "gross": [
     "haustier-hunde"
    ],
    "kandidaten": []
   },
   {
-   "aktiv": 32,
-   "ohne": 21,
-   "anteil_ohne": 0.656,
+   "aktiv": 30,
+   "ohne": 20,
+   "anteil_ohne": 0.667,
    "je_kind": {
-    "luxestyle-premium": 1,
-    "vr-ai-neuheiten": 1,
-    "viral-hits": 9
+    "viral-hits": 9,
+    "vr-ai-neuheiten": 1
    },
    "woerter": [
     [
@@ -3564,8 +3539,56 @@
      2
     ],
     [
+     "rindsleder",
+     2
+    ],
+    [
      "hunde",
      2
+    ],
+    [
+     "motorrad-satteltasche",
+     1
+    ],
+    [
+     "weinöffner",
+     1
+    ],
+    [
+     "luftdruckpumpe",
+     1
+    ],
+    [
+     "fressnapf",
+     1
+    ],
+    [
+     "haustiere",
+     1
+    ],
+    [
+     "plüsch-hundegeschirr",
+     1
+    ],
+    [
+     "leine",
+     1
+    ],
+    [
+     "erdbeer-halbschuhe",
+     1
+    ],
+    [
+     "lederarmband",
+     1
+    ],
+    [
+     "verschluss",
+     1
+    ],
+    [
+     "unisex",
+     1
     ],
     [
      "boho-kleid",
@@ -3584,123 +3607,75 @@
      1
     ],
     [
-     "fressnapf",
-     1
-    ],
-    [
-     "haustiere",
-     1
-    ],
-    [
-     "plateau-sandalen",
-     1
-    ],
-    [
-     "retro-style",
-     1
-    ],
-    [
-     "komfort-sohle",
-     1
-    ],
-    [
-     "lederjacke",
-     1
-    ],
-    [
-     "adler-stickerei",
-     1
-    ],
-    [
-     "dual-band-wlan",
-     1
-    ],
-    [
-     "schwenk-neige-kamera",
-     1
-    ],
-    [
-     "gegensprechfunktion",
-     1
-    ],
-    [
-     "modell",
-     1
-    ],
-    [
-     "velvet",
-     1
-    ],
-    [
-     "wimpern",
-     1
-    ],
-    [
-     "plüsch-hundegeschirr",
-     1
-    ],
-    [
-     "leine",
-     1
-    ],
-    [
-     "verstellbare",
-     1
-    ],
-    [
-     "fleece-weste",
-     1
-    ],
-    [
-     "brustgeschirr",
-     1
-    ],
-    [
      "strand-maxikleid",
+     1
+    ],
+    [
+     "luftiges",
+     1
+    ],
+    [
+     "stufenkleid",
+     1
+    ],
+    [
+     "echtleder-henkeltasche",
+     1
+    ],
+    [
+     "milano",
+     1
+    ],
+    [
+     "weiches",
+     1
+    ],
+    [
+     "gewürzdosen-set",
      1
     ]
    ],
    "koll_ohne": {
-    "bestseller-unter-50": 19,
+    "bestseller-unter-50": 17,
     "🎁-geschenke-bis-chf-30-alt-20261010": 10,
     "neu-eingetroffen": 6,
-    "neu": 5,
-    "frontpage": 5,
-    "favoriten": 5,
-    "highlights": 5,
-    "damen-mode": 5,
     "sub-haustier": 5,
-    "mengenrabatt-ab-2-stueck": 4,
+    "neu": 5,
     "sub-kueche": 4,
+    "mengenrabatt-ab-2-stueck": 4,
+    "damen-mode": 4,
+    "frontpage": 4,
+    "favoriten": 4,
+    "highlights": 4,
+    "haustier-hunde": 3,
+    "tier-leinen": 3,
+    "leinen-halsbaender-geschirre": 3,
+    "lederwaren": 3,
     "damen-kleider": 3,
     "sub-kleider": 3,
-    "haustier-hunde": 3,
     "kueche-kochen": 3,
-    "bestseller-shop": 2,
-    "wellness-komplettset": 2,
-    "top-5-start": 2,
-    "lederwaren": 2,
+    "sub-taschen": 2,
     "haustier-hund": 2,
-    "kuechenhelfer-vorrat": 2,
-    "baby-kleinkind": 2,
     "kinderschuhe": 2,
-    "damen-kleider-leinen": 1,
-    "vegan": 1,
-    "damen-kleider-boho": 1,
+    "baby-kleinkind": 2,
+    "wellness-komplettset": 2,
+    "bestseller-shop": 2,
+    "top-5-start": 2,
+    "💎-premium-ab-chf-80": 2,
+    "kuechenhelfer-vorrat": 2,
+    "motorrad-taschen-koffer": 1,
+    "motorrad-taschen-gepaeck": 1,
+    "hochzeitsgeschenke": 1,
+    "kaffee-tee-trinken": 1,
+    "bar-wein-weinzubehoer": 1,
+    "geschirr-tisch": 1,
+    "bar-weinzubehoer": 1,
+    "tier-naepfe-keramik": 1,
     "haustier-futter-naepfe": 1,
     "tier-naepfe-fuettern": 1,
     "haustier-napf-futter": 1,
     "tier-naepfe": 1,
-    "tier-naepfe-keramik": 1,
-    "retro-vintage": 1,
-    "damen-schuhe": 1,
-    "schuhe": 1,
-    "schuhe-sandalen": 1,
-    "damen-keilsandalen": 1,
-    "sommer-2026": 1,
-    "sub-sandalen": 1,
-    "damen-keilsandalen-plateau": 1,
-    "tier-leinen-kleidung": 1
+    "tier-sets-geschirr": 1
    },
    "titel": "Highlights",
    "handle": "bestseller",
@@ -3710,7 +3685,6 @@
     "kostueme-ch-lager",
     "viral-hits",
     "erste-august",
-    "luxestyle-premium",
     "ventilatoren",
     "fussball-fanshop",
     "vr-ai-neuheiten",
@@ -3722,25 +3696,25 @@
    "kandidaten": []
   },
   {
-   "aktiv": 400,
-   "ohne": 37,
-   "anteil_ohne": 0.092,
+   "aktiv": 377,
+   "ohne": 38,
+   "anteil_ohne": 0.101,
    "je_kind": {
     "waerme-komfort": 3,
-    "damen-jacken-maentel": 100,
-    "damen-strick-pullover": 19,
-    "herren-jacken-maentel": 249,
-    "hoodies-sweatshirts": 8,
+    "damen-jacken-maentel": 87,
+    "herren-jacken-maentel": 238,
+    "hoodies-sweatshirts": 7,
     "herren-pullover": 15,
     "herren-jacken-winter": 19,
-    "damen-jacken-winter": 41,
+    "damen-strick-pullover": 17,
+    "damen-jacken-winter": 42,
     "westen-gilets": 1,
     "muetzen-schals": 1
    },
    "woerter": [
     [
      "jacke",
-     16
+     14
     ],
     [
      "strickjacke",
@@ -3748,7 +3722,7 @@
     ],
     [
      "kapuze",
-     3
+     4
     ],
     [
      "kostüm",
@@ -3775,11 +3749,7 @@
      2
     ],
     [
-     "party",
-     2
-    ],
-    [
-     "fashion",
+     "party-jacke",
      2
     ],
     [
@@ -3795,7 +3765,15 @@
      1
     ],
     [
-     "winterjacke",
+     "kinder-winterjacke",
+     1
+    ],
+    [
+     "sieben",
+     1
+    ],
+    [
+     "farben",
      1
     ],
     [
@@ -3827,56 +3805,52 @@
      1
     ],
     [
+     "lange",
+     1
+    ],
+    [
      "plüschjacke",
-     1
-    ],
-    [
-     "langes",
-     1
-    ],
-    [
-     "naturfarben",
      1
     ]
    ],
    "koll_ohne": {
     "neu": 26,
-    "blitzversand-schweiz": 24,
     "kostueme-ch-lager": 24,
+    "blitzversand-schweiz": 24,
     "kostueme-fasnacht": 23,
     "bestseller-unter-50": 18,
     "ft-damenkostuem": 13,
-    "herren-jacken": 9,
-    "fur-ihn": 9,
-    "herren-sakkos-blazer": 7,
-    "herren-anzuege-sakkos": 7,
+    "herren-jacken": 10,
+    "fur-ihn": 10,
+    "herren-sakkos-blazer": 8,
+    "herren-anzuege-sakkos": 8,
     "ft-herrenkostuem": 7,
-    "silvester-neujahr": 7,
     "startseite-pool-silvester": 7,
+    "silvester-neujahr": 7,
     "damen-jacken": 5,
     "retro-vintage": 4,
     "💎-premium-ab-chf-80": 4,
     "neu-eingetroffen": 2,
-    "trends-gadgets": 2,
     "viral-hits": 2,
-    "trend-gadgets": 2,
+    "sub-baby-kids": 2,
     "winter-kaelte": 2,
+    "trend-gadgets": 2,
+    "trends-gadgets": 2,
     "shorts-bermudas": 2,
     "ft-unisexkostuem": 2,
+    "damen-sets-hose": 2,
     "damen-sets": 2,
     "damen-mode": 2,
-    "damen-sets-hose": 2,
-    "winterjacken": 1,
-    "spielzeug-ch-lager": 1,
-    "sub-baby-kids": 1,
+    "kinder-oberteile-kleider-hosen": 1,
     "geschenke-ab-schweizer-lager": 1,
+    "spielzeug-ch-lager": 1,
     "ft-trachten": 1,
     "ft-peruecke": 1,
-    "herren-pullover-cardigans": 1,
-    "herren-pullover-strick": 1,
     "damen-strickjacken-strickjacke": 1,
+    "strickjacken-cardigans": 1,
     "damen-strickjacken": 1,
-    "strickjacken-cardigans": 1
+    "herren-pullover-cardigans": 1,
+    "herren-pullover-strick": 1
    },
    "titel": "Herbst & Übergang",
    "handle": "jacken-outdoor",
@@ -3897,128 +3871,80 @@
     "handwaermer",
     "sub-reise"
    ],
-   "sekunden": 5.0,
+   "sekunden": 5.2,
    "gross": [
     "herren-jacken-maentel"
    ],
    "kandidaten": []
   },
   {
-   "aktiv": 1919,
-   "ohne": 720,
-   "anteil_ohne": 0.375,
+   "aktiv": 1966,
+   "ohne": 449,
+   "anteil_ohne": 0.228,
    "je_kind": {
-    "velohelme": 108,
-    "velo-radsport": 185,
-    "sport-schutzausruestung": 34,
-    "velolichter-reflektoren": 171,
-    "rucksaecke": 67,
-    "hanteln-kettlebells": 42,
-    "springseile": 33,
-    "sub-yoga-fitness": 295,
-    "camping-outdoor": 105,
-    "sub-reise": 55,
-    "camping-licht-zubehoer": 12,
-    "wander-kletter-survival": 12,
-    "zelte-zeltzubehoer": 14,
-    "bauchtrainer-liegestuetz-klimmzug": 67,
+    "velo-radsport": 228,
+    "velohelme": 106,
+    "sport-schutzausruestung": 36,
+    "camping-outdoor": 111,
+    "taschenlampen": 9,
+    "wandern-trekking": 28,
+    "velolichter-reflektoren": 193,
+    "rucksaecke": 145,
+    "hanteln-kettlebells": 59,
+    "springseile": 40,
+    "sub-yoga-fitness": 347,
+    "camping-licht-zubehoer": 20,
+    "sub-reise": 85,
+    "zelte-zeltzubehoer": 20,
+    "wander-kletter-survival": 13,
+    "bauchtrainer-liegestuetz-klimmzug": 100,
     "golf-billard": 8,
-    "balance-gymnastik": 22,
-    "faszienrollen-massagebaelle": 19,
-    "campingmoebel-haengematten": 27,
-    "trainingsgeraete-arm-bein-ganzkoerper": 59,
-    "boxen-kampfsport": 46,
-    "velotaschen-rucksaecke": 23,
-    "camping-kocher-gaskocher": 5,
-    "wandern-trekking": 22,
-    "schlafsaecke-isomatten-luftbetten": 15,
-    "yoga-pilates-zubehoer": 23,
-    "yogamatten-fitnessmatten": 34,
-    "widerstandsbaender-expander": 55,
-    "taillentrainer-hula-hoop": 19,
+    "balance-gymnastik": 28,
+    "faszienrollen-massagebaelle": 33,
+    "campingmoebel-haengematten": 33,
+    "trainingsgeraete-arm-bein-ganzkoerper": 71,
+    "boxen-kampfsport": 70,
+    "velotaschen-rucksaecke": 50,
+    "camping-kocher-gaskocher": 9,
+    "schlafsaecke-isomatten-luftbetten": 23,
+    "yoga-pilates-zubehoer": 33,
+    "yogamatten-fitnessmatten": 56,
+    "widerstandsbaender-expander": 74,
+    "taillentrainer-hula-hoop": 21,
     "schwimmen-tauchen-wassersport": 5,
-    "rucksaecke-sport": 38,
-    "schlagsport-tischtennis-tennis": 33,
-    "fussball-fanshop": 10,
-    "ballsport-teamsport": 16,
-    "kraftsport-handschuhe-guertel": 23,
-    "angeln-angelzubehoer": 3,
-    "taschenlampen": 7,
+    "rucksaecke-sport": 40,
+    "schlagsport-tischtennis-tennis": 39,
+    "fussball-fanshop": 9,
+    "ballsport-teamsport": 22,
+    "kraftsport-handschuhe-guertel": 25,
+    "angeln-angelzubehoer": 6,
     "velo-teile-zubehoer": 9,
-    "camping-geschirr-kochsets": 2,
-    "picknick-kuehlrucksaecke": 3
+    "camping-geschirr-kochsets": 8,
+    "picknick-kuehlrucksaecke": 5
    },
    "woerter": [
     [
      "sporttasche",
-     33
-    ],
-    [
-     "rucksack",
-     28
-    ],
-    [
-     "outdoor",
-     25
+     27
     ],
     [
      "wasserdichte",
-     20
-    ],
-    [
-     "nylon",
-     19
-    ],
-    [
-     "oxford-gewebe",
      16
     ],
     [
-     "fitness",
-     16
-    ],
-    [
-     "fahrrad-rücklicht",
-     14
-    ],
-    [
-     "wasserdicht",
-     13
+     "outdoor",
+     15
     ],
     [
      "umhängetasche",
+     13
+    ],
+    [
+     "nylon",
      12
     ],
     [
-     "reisetasche",
-     11
-    ],
-    [
-     "canvas",
-     10
-    ],
-    [
-     "schwarz",
-     10
-    ],
-    [
-     "yogamatte",
-     10
-    ],
-    [
-     "reissverschluss",
-     9
-    ],
-    [
-     "sport",
-     9
-    ],
-    [
-     "training",
-     9
-    ],
-    [
-     "oxford",
+     "oxford-gewebe",
      9
     ],
     [
@@ -4026,11 +3952,19 @@
      8
     ],
     [
-     "smart",
+     "sneaker",
+     8
+    ],
+    [
+     "fitness",
+     8
+    ],
+    [
+     "reissverschluss",
      7
     ],
     [
-     "wasserdichter",
+     "schwarz",
      7
     ],
     [
@@ -4042,55 +3976,95 @@
      6
     ],
     [
-     "polyester",
+     "sport",
      6
     ],
     [
-     "schultergurt",
+     "canvas",
      6
+    ],
+    [
+     "smart",
+     6
+    ],
+    [
+     "atmungsaktive",
+     6
+    ],
+    [
+     "oxford",
+     6
+    ],
+    [
+     "wasserdicht",
+     5
+    ],
+    [
+     "anrufe",
+     5
+    ],
+    [
+     "kurze",
+     5
+    ],
+    [
+     "bluetooth",
+     4
+    ],
+    [
+     "rücken",
+     4
+    ],
+    [
+     "polyester",
+     4
+    ],
+    [
+     "haltungskorrektur",
+     4
     ]
    ],
    "koll_ohne": {
-    "fitness": 720,
-    "fitness-sub": 720,
-    "sport-outdoor": 704,
-    "outdoor-garten": 702,
-    "bestseller-unter-50": 612,
-    "neu-eingetroffen": 597,
-    "sub-taschen": 77,
-    "💎-premium-ab-chf-80": 45,
-    "yoga-pilates": 39,
-    "yoga": 39,
-    "🎁-geschenke-bis-chf-30-alt-20261010": 35,
-    "sub-massage": 29,
-    "beauty-tools": 28,
-    "fitness-geraete": 25,
-    "sub-baby-kids": 20,
-    "herren-jacken-maentel": 14,
-    "shorts-bermudas": 14,
-    "reise-gadgets": 14,
-    "trends-gadgets": 13,
-    "reisegepaeck": 13,
-    "schuhe-sneaker": 13,
-    "sub-laufschuhe": 13,
-    "smartwatches-wearables": 11,
-    "herren-sportbekleidung": 11,
-    "recovery": 11,
-    "sommer-2026": 11,
-    "westen-gilets": 11,
-    "motorrad-helme-bekleidung": 10,
-    "elektronik-nach-anschluss": 10,
-    "herren-reisetaschen": 10,
-    "damen-reisetaschen": 10,
+    "fitness-sub": 449,
+    "fitness": 449,
+    "sport-outdoor": 432,
+    "outdoor-garten": 431,
+    "bestseller-unter-50": 396,
+    "neu-eingetroffen": 345,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 34,
+    "damen-reisetaschen": 23,
+    "herren-reisetaschen": 23,
+    "beauty-tools": 22,
+    "sub-massage": 22,
+    "sub-taschen": 21,
+    "handtaschen-umhaengetaschen": 20,
+    "herren-brusttaschen": 19,
+    "damen-weitere-taschen": 19,
+    "herren-sportbekleidung": 18,
+    "herren-umhaengetaschen": 18,
+    "sub-baby-kids": 17,
+    "damen-sportbekleidung": 17,
+    "💎-premium-ab-chf-80": 17,
+    "damen-umhaengetaschen": 17,
+    "shorts-bermudas": 15,
+    "sub-laufschuhe": 15,
+    "schuhe-sneaker": 15,
+    "herren-jacken-maentel": 13,
+    "westen-gilets": 13,
+    "trends-gadgets": 12,
+    "herren-weitere-taschen": 11,
+    "herren-sneaker": 11,
+    "sommer-2026": 10,
+    "herren-umhaengetaschen-nylon-canvas": 10,
+    "smartwatches-wearables": 9,
+    "recovery": 9,
+    "damen-umhaengetaschen-nylon-canvas": 9,
     "gadgets": 8,
-    "bluetooth-geraete": 8,
-    "winter-kaelte": 8,
-    "damen-sportbekleidung": 8,
-    "bandagen-gelenkstuetzen": 8,
     "viral-hits": 8,
+    "damen-sneaker": 8,
     "handwerkzeug": 7,
-    "vr-ai-neuheiten": 7,
-    "sub-trinkflaschen": 7
+    "elektronik-nach-anschluss": 7,
+    "vr-ai-neuheiten": 7
    },
    "titel": "Sport & Party",
    "handle": "fitness-training",
@@ -4165,15 +4139,7 @@
    ],
    "sekunden": 19.8,
    "gross": [],
-   "kandidaten": [
-    {
-     "handle": "yoga-pilates",
-     "titel": "Yoga & Pilates",
-     "luecke": 39,
-     "gesamt": 417,
-     "im_eltern": 0.54
-    }
-   ]
+   "kandidaten": []
   },
   {
    "titel": "Retro & Vintage",

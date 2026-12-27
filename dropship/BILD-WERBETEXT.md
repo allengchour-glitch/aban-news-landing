@@ -1,8 +1,8 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-27T21:54:12Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-27T21:57:30Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5066** in 1340 Produkten
+- Medien geprüft: **5081** in 1342 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
@@ -12,7 +12,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Produkt | Medium | Wörter | Gelesen | Stand |
 |---|---|---|---|---|
 | Smart Detector Kamera-Finder `15477388476801` | [70319928377729](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2650e5c6-8afb-4031-ab0a-28cf15e78253_trans.jpg) | 60 | Upgraded Camera Intelligent Detector Pinhole Camera Infrared Night | offen |
-| Flared Butterfly Pillow Ice Silk – Silver Snow G `15525457691009` | [70813649502593](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/83519485-9415-402a-9b41-ab612bcb512c_trans.jpg) | 51 | Horns Butterfly Pillow Ice Silk Silver Snow Gray | offen |
+| Memory-Foam-Kissen in Schmetterlingsform, Silber `15525457691009` | [70813649502593](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/83519485-9415-402a-9b41-ab612bcb512c_trans.jpg) | 51 | Horns Butterfly Pillow Ice Silk Silver Snow Gray | offen |
 | Edelstahl-Trinkflasche «Hydro» 570 ml `15412899676545` | [69552061284737](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94a0e0da-1f2f-47ce-ad2f-33ec82e8fea7_water_trans.jpg) | 48 | Convenient advantages are visible open insulated cup operation | ENTFERNT |
 | Handgemachte Fake Nails für Maniküre `15510318940545` | [70633075310977](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2403080358360323100.jpg) | 43 | buy free Nail Size Chart Dimensions index middle | offen |
 | Beruhigungsspielzeug für Haustiere `15453791551873` | [69926764544385](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c62c7d1d-a718-48da-9706-17a884df65b5.jpg) | 38 | THIS SNUGGLY SLOTH THE ULTIMATE SLEEP AID ENSURING | offen |
@@ -85,7 +85,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Hindernisvermeidende Drohne für Luftaufnahmen `15453743481217` | [69926292881793](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6c946bda-8782-4759-9d82-90a6b13f1808.jpg) | 10 | Intelligent perception obstacle avoidance Four way detection and | ENTFERNT |
 | Futterautomat mit Kamera für Katzen und Hunde `15453764714881` | [69926639731073](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/30ca7178-06d7-4015-809a-de4d4490f015_fine.jpg) | 10 | Fully Automatic Feeding Remote Mobile Control Full Machine | ENTFERNT |
 | Kratzbrett für Katzen · schont Möbel und Krallen `15453763731841` | [69926634914177](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05847a99-5b79-432c-af45-69f17ee95c61_trans.jpg) | 10 | ZiHaiWan INCREASE AND DEEPEN Durablejute sway left and | offen |
-| Mrwish Klebstofffreie Wimpern New Lazy Trilogy `15500157813121` | [70541742047617](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f98d12d0-b9a7-4517-9133-529303db99a0_trans.jpg) | 10 | Japanese magazi vitality makeup Animal Mouse Series Smart | offen |
+| Wimpern ohne Kleber `15500157813121` | [70541742047617](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f98d12d0-b9a7-4517-9133-529303db99a0_trans.jpg) | 10 | Japanese magazi vitality makeup Animal Mouse Series Smart | offen |
 | Fahrradtasche für Mountainbikes `15453778018689` | [69926715261313](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/558ea824-0c7d-4549-a8df-4fe21f514035_fine.jpg) | 10 | Split front cover Waterproof fabric Hem buckle Taped | ENTFERNT |
 | Grillabdeckung aus Oxford-Gewebe `15448959910273` | [77485690421639](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ed80ed51-39b5-47ba-8846-64b676761daa.png) | 10 | Suitable for most machines with width Please ensure | offen |
 | Aerial Photography Drone 8K HD `15453744431489` | [69926294815105](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fd59f6e3-77ce-4e6d-876f-c97bfb20df80.jpg) | 9 | Long battery life Bidirectional electric optical flow obstacle | ENTFERNT |
@@ -111,7 +111,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Halbrunde Kleiderbügel mit Haken `15453782278529` | [69926734496129](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bc870123-ffff-4714-82b5-243c721a1d24_trans.jpg) | 9 | WipetoLikeNew Wipe dry with damp cloth make shine | offen |
 | Yoga-Set mit Dehnband und Massagebällen `15453792240001` | [69926765527425](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0eed1b67-3414-4379-8d18-33d83591584e.jpg) | 8 | Yoga stretch belt Meet various training force regulation | ENTFERNT |
 | Hindernisvermeidende Drohne für Luftaufnahmen `15453743481217` | [70519160209793](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/803083b0-9b90-4b41-888d-fbf6bf4edf40.jpg) | 8 | Position Aid Optical flow Obstacle hovering Avoidance ULTRA | offen |
-| Elegantes Sommerkleid aus Baumwolle `15453768483201` | [69926688260481](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a178311c-f643-4dd1-a3cc-9ff55d1b9b63_trans.jpg) | 8 | Where deep bamboo woods and insects chirp Wind | offen |
+| Midirock mit Blumenmuster `15453768483201` | [69926688260481](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a178311c-f643-4dd1-a3cc-9ff55d1b9b63_trans.jpg) | 8 | Where deep bamboo woods and insects chirp Wind | offen |
 | Apricot-Peach Rouge `15453767172481` | [69926686359937](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/60cb8b04-2a3f-4c3b-9e70-eb3272169993_water_trans.jpg) | 8 | Floating Dot Dot Blush Mud Fidoo Floating Pond | offen |
 | Entspannte Sporthose für Herren `15453771858305` | [69926697861505](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/93eceeb9-6b24-4106-a88f-eb8ae0ceadbf_trans.jpg) | 8 | WATER REPELLENT VENTILATE Breathability WEAR RESISTANT fear Resistance | ENTFERNT |
 | LED-Lichtgerät fürs Gesicht `15501006209409` | [70551637721473](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/24dd1c96-9e2a-41ff-962f-d2eae9739428_trans.jpg) | 8 | Beauty and hairdressing set Source Factory Fully qualified | ENTFERNT |
@@ -143,7 +143,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Leuchtende Hai-Schlappen für Kinder `15453791584641` | [69926764577153](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8c44db29-a789-417a-b940-4a8bc06fd03b_trans.jpg) | 7 | Bandage style for outdoor wear Luminous slippers | offen |
 | Smart Detector Kamera-Finder `15477388476801` | [77431979835783](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1784ae22-ab7b-4d7e-ad33-d830b0c96895_trans.jpg) | 7 | Vibration Sen Desig Push door and automatic | offen |
 | Automatisches Vibrations-Halsband für Tiere `15453792928129` | [69926766281089](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/402295f7-d606-4e60-8875-f3c18f406b87.jpg) | 7 | the teven len Very Safe and Conven | offen |
-| Kleinblech Fritteuse mit Sieb `15453784605057` | [69926746784129](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b5262e1d-374c-4890-91fa-fbe293eeba16_trans.jpg) | 7 | LIGHT FOOD FRYER Deepening straight tube fryer | offen |
+| Topf 3 Liter aus Edelstahl, mit Sieb zum Frittie `15453784605057` | [69926746784129](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b5262e1d-374c-4890-91fa-fbe293eeba16_trans.jpg) | 7 | LIGHT FOOD FRYER Deepening straight tube fryer | offen |
 | Brotdose mit Deckel `15453785325953` | [69926750126465](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6fa32582-076e-4b80-843b-21fad0e3f076_trans.jpg) | 6 | toast box and models toast box | offen |
 | Faltbarer Quadrocopter mit Touch-Steuerung `15453743317377` | [69926292586881](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/452b1a45-07be-42ee-a86d-1f502df24b52_trans.jpg) | 6 | perception and obstacle avoidance forward Pathfinder | offen |
 | Yoga-Matte für Studios und Workouts `15453762650497` | [69926633439617](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/27505a5f-50fb-4818-b7f1-00d8510342f3_trans.jpg) | 6 | pain tion exe cise longer restricted | offen |
