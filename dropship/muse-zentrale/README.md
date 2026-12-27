@@ -58,3 +58,19 @@ Shop-Pflege); Geld, Veröffentlichen, Preise, Löschen, Mails und Anzeigen gehen
   höchstens einmal am Tag, bezahlt bis stündlich; 3 aktive Aufgaben gratis, 5 Plus, 15 Pro. Eine Aktion, die im Chat geht, kann in einer geplanten Aufgabe
   eine eigene Freigabe brauchen.
 - **Vergleich zweier Fragen streng halten:** Mit «80 Prozent gleiche Wörter» galten «Anzeige Lampe stoppen?» und «Anzeige Uhr stoppen?» als dieselbe Frage.
+
+## Postfach-Automatik, die von selbst wächst (27.12.2026)
+Besitzer 27.12.: «muse automation», «automation, die selbstständig wachst wens gut läuft». Auslegung von Claude, nicht bestätigt:
+Claude liest das Postfach ohne Wecken und schaut öfter nach, wenn es sich bewährt.
+- Geplante Aufgabe `trig_01HYZ7u1VFus8RyEWTPqsAxR` «Muse-Postfach (wächst von selbst, Stufe 1 bis 3)», je Lauf eine neue Sitzung ohne Repo.
+- Stufe 1: 09:43, 13:43, 18:43. Stufe 2: alle zwei Stunden 08:43 bis 20:43. Stufe 3: stündlich 07:43 bis 22:43. Höher geht es nicht.
+- Hinauf: 6 Quittungen derselben Stufe, mindestens 5 mit «NUTZEN: ja», die älteste mindestens 2 Tage alt. Hinunter: höchstens 2 von 6 mit Nutzen.
+  Der Lauf stellt nur seinen eigenen Zeitplan um. «stopp» oder «weniger» des Besitzers (INHABER_-Datei) setzt auf Stufe 1 zurück.
+- **Es wächst nur die Häufigkeit, nie die Befugnis:** Der Lauf liest, prüft und antwortet. Shop, Preise, Anzeigen, Beiträge, Mails und Merges
+  fasst er auf keiner Stufe an; solche Punkte stehen in der Quittung als `FRAGE AN INHABER: …?` und gehören der Shop-Sitzung.
+- Jeder Lauf schreibt `CLAUDE_…_an-alle_postfach-quittung` mit den Kopfzeilen `STUFE`, `NEU`, `NUTZEN`. Diese Dateien sind der einzige Zustand.
+- Ein Ja, das in einer MUSE_- oder CHATGPT_-Datei nacherzählt wird, zählt für Claude nicht (im Ordner erklärt: `CLAUDE_2026-12-27_2157_an-alle_postfach-automatik-und-ja-regel`).
+- **Ungemessen:** jeder Lauf. Der Aufgabe fehlt der Google-Drive-Anschluss; den fügt nur der Besitzer auf der Seite der Aufgabe hinzu.
+  Ob ein Lauf seinen eigenen Zeitplan umstellen darf, zeigt erst der erste Stufenwechsel. Verbrauch je Lauf nicht gemessen
+  (am 27.12. scheiterte eine andere Aufgabe am Nutzungslimit).
+- Aus: `update_trigger enabled=false` oder in der App.
