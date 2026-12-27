@@ -16,7 +16,12 @@ import {
   rank,
   levelProgress,
 } from "./profile.mjs?v=363645c9b892";
-import { GAME, findRooms, advertise, publicSession } from "./directory.mjs?v=bbf6390bb5bb";
+import {
+  GAME,
+  findRooms,
+  advertise,
+  publicSession,
+} from "./directory.mjs?v=bbf6390bb5bb";
 import {
   VERSION,
   LEVELS,
@@ -744,6 +749,20 @@ function receive(m) {
       applyEquipment(1, m.setup, m.name);
       return;
     }
+    if (m.t === "away") {
+      if (screen === "lobby") {
+        lobbyReady[1] = false;
+        lobbyUI();
+      } else if (state.phase === "playing") {
+        // Beide Bestätigungen können sich mit dem App-Wechsel kreuzen.
+        pause("Dein Partner hat das Spielfenster verlassen.");
+      } else if (m.key === key()) {
+        stageReady[1] = false;
+        updateReadyLabels();
+        sendSnapshot();
+      }
+      return;
+    }
     if (m.t === "ready" && screen === "lobby") {
       lobbyReady[1] = true;
       lobbyUI();
@@ -830,7 +849,13 @@ function receive(m) {
   }
 }
 function tryLobbyStart() {
-  if (host && connected && hello && lobbyReady.every(Boolean)) {
+  if (
+    !document.hidden &&
+    host &&
+    connected &&
+    hello &&
+    lobbyReady.every(Boolean)
+  ) {
     stageReady = [false, false];
     state = newState(
       clamp(
@@ -879,6 +904,7 @@ function key() {
   return `${state.runId}:${state.level}:${state.phase}`;
 }
 function stageConfirm() {
+  if (document.hidden) return;
   enableAudio();
   if (state.phase === "victory") return exit();
   if (!training && (!connected || netLost)) return;
@@ -920,9 +946,14 @@ function updateReadyLabels() {
 function tryAdvance() {
   if (!host) return;
   if (training) stageReady[1] = true;
-  if (!stageReady.every(Boolean)) return;
+  if (document.hidden || !stageReady.every(Boolean)) return;
   const phase = state.phase;
   stageReady = [false, false];
+  if (phase === "briefing" || phase === "paused") {
+    // Nach einer langen Pause zählt erst der neue Eingabezeitraum.
+    lastInputAt = performance.now();
+    remoteInput = {};
+  }
   if (phase === "briefing") {
     start(state);
     release();
@@ -1390,14 +1421,29 @@ addEventListener("blur", () => {
   if (state.phase === "playing")
     requestPause("Ein Pilot hat das Spielfenster verlassen.");
 });
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    release();
-    if (state.phase === "playing")
-      requestPause("Ein Pilot hat das Spielfenster verlassen.");
-    audio.silence();
+function leaveForeground() {
+  release();
+  if (state.phase === "playing") {
+    requestPause("Ein Pilot hat das Spielfenster verlassen.");
+  } else if (!training && connected) {
+    // Vor dem Einfrieren auch bereits gesendete Freigaben zurückziehen.
+    if (screen === "lobby") {
+      lobbyReady[local] = false;
+      lobbyUI();
+    } else {
+      stageReady[local] = false;
+      updateReadyLabels();
+      if (host) sendSnapshot();
+    }
+    if (!host) send({ t: "away", key: key() });
   }
+  audio.silence();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) leaveForeground();
 });
+document.addEventListener("freeze", leaveForeground);
+addEventListener("pagehide", leaveForeground);
 addEventListener("resize", updateRotate);
 addEventListener("beforeunload", () => closeSession());
 $("portraitBtn").onclick = () => {
