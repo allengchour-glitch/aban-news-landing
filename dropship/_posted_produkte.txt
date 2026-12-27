@@ -1828,3 +1828,4 @@ slug:cjreel-cjns170497001az
 pid:16826243383687
 slug:sicherheitsschuh-mit-stahlkappe-und-mesh-oberm
 slug:kurze-kapuzenjacke-mit-fellkragen
+slug:4k-hd-wasserdichte-action-kamera-mit-fernbedie
