@@ -382,3 +382,4 @@
 16788899365255	514x497 -> 514x514	Outdoor-Überlebens-Erste-Hilfe-Set
 16808248934791	tag-veraltet 754x600	Schraubendreher T8
 16808621572487	681x492 -> 681x681	Wasserzange 170 blau, 128 mm
+15470000472449	tag-veraltet 577x577	BRUDER Fliegl Dreiseitenkippanhänger mit Aufsteckb
