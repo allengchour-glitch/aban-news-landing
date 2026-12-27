@@ -1,3 +1,12 @@
+# R539 · 27.12.2026 · 19.27 Uhr Zürich · Google-Indexierung
+
+[URL-Prüfung](https://docs.google.com/spreadsheets/d/1m34y-Ot83cXab51RN9NBQNQT6nunQiwm/edit) · [Übergabe an Muse](https://docs.google.com/document/d/1D0pGwOKXWq4__9bbh9oD8ne6Ymnii_DssdvfTadGzhw/edit). Einzelprüfungen über Windsor für https://luxestyle.ch/ bis 19.24 Uhr. HYPD ohne ausgewählte Property. Keine neuen Leistungsberichte. In der Auswahl sind 21 von 30 indexiert, davon 21 von 27 DE. Beide Valentinstagsseiten und beide Wickel-Seiten auf Deutsch im Index. Der DE-Jumpsuit-Ratgeber ist ebenfalls indexiert, die Texte von R538 bleiben Entwurf. Alle drei FR-Stichproben liefern noindex, follow.
+
+- Heute 7/12 der Wochenliste indexiert. Google unbekannt sind Damen-Smartwatch, Kristallspitzen und Kostüm. Ladestation und Tennisarmband gecrawlt, nicht indexiert. Muse gleicht erst nach dem gemeldeten Tageslimit im bestehenden Ablauf ab. Bestehende oder unklare Anträge nicht wiederholen. Wochenplan unverändert. Wickel-Produkt am 30.12. bei unverändertem Status überspringen.
+- Selbst gestalten 9/10. iPhone-Hülle entdeckt, Antrag laut korrigiertem Muse-Bericht vom 26.12. schon gestellt. Alle sechs offenen DE-Ziele liefern HTTP 200, selbstreferenzierende Canonicals und stehen in den zugehörigen Sitemaps. Keine eigenen Anträge oder Änderungen am Shop. Kein Auftrag zur Aufhebung von noindex.
+
+[LUXESTYLE_R539_20261227_MANUELL]
+
 # R538 · 27.12.2026 · 19.19 Uhr Zürich · Manueller Nachtrag SEO-JUMP
 
 [Vorschau DE/FR](https://drive.google.com/file/d/16uHwZjj02dJxZcc6ncOfKZ2fRc4fScMp/view) · [Textvorlage für Claude](https://drive.google.com/file/d/1vOxi-ce-wbgPb0gBlKT57sc75XRbYOLX/view). Ordner, Grösse und SHA-256 beider Dateien bestätigt. Kein neues Ja aus «weitee». Winterschal bleibt offen.
