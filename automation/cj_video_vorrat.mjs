@@ -31,6 +31,7 @@
  *      CJ_KONTO=1|2 · DRY=1 (fragt CJ, schreibt nichts) · NEU_TAGE · URL_TAGE · VORRAT_TEST=1 (nur Selbsttest, kein Netz)
  */
 import fs from 'node:fs';
+import { pidSpeicher } from './lib/cj_pid.mjs';   // 27.12.2026: auch gratis abgeleitete Nummern (cj_pid_aufloesen.py) — vorher 71 % der Produkte wortlos übersprungen
 
 export const VORRAT = 'dropship/_cj_video_vorrat.tsv';
 const STAND = 'dropship/_cj_video_vorrat_stand.json';
@@ -100,7 +101,8 @@ async function lauf() {
   const CJT = (konto === '2' ? k2 : k1) || '';
   if (!CJT) { console.log(`VORRAT: kein CJ-Token für Konto ${konto} → No-op`); return; }
   let takt;
-  if (konto === '1') takt = (await import('./cj_takt.mjs')).takt;
+  // 27.12.2026: Gratis-Eingang — die Video-Frage kostet 0 Punkte, die Punkte-Reserve hielt sie seit dem 22.12. trotzdem an
+  if (konto === '1') takt = (await import('./cj_takt.mjs')).taktGratis;
   else { let letzt = 0; takt = async () => { const w = letzt + 1500 - Date.now(); if (w > 0) await sleep(w); letzt = Date.now(); }; }
 
   // ---- bekannte Antworten
@@ -111,7 +113,7 @@ async function lauf() {
   const tor = new Set(erste('dropship/_reel_tor_abgelehnt.txt'));
   const bf = new Set((() => { try { return fs.readFileSync('dropship/_cj_video_backfill.txt', 'utf8').split('\n').map(z => z.split('\t')[0].trim()).filter(Boolean); } catch { return []; } })());
   const vorrat = vorratLesen(fs.existsSync(VORRAT) ? fs.readFileSync(VORRAT, 'utf8') : '');
-  const PID_CACHE = (() => { try { return JSON.parse(fs.readFileSync('dropship/_cj_pid_cache.json', 'utf8')); } catch { return {}; } })();
+  const PID_CACHE = pidSpeicher({ abgeleitet: true });
   const cjPidAus = sku => { const rest = String(sku || '').trim().replace(/^CJ-/i, '').trim(); if (PID_CACHE[rest]) return PID_CACHE[rest];
     const k = (/^CJ-([0-9A-Za-z-]{10,})/.exec(String(sku || '').trim()) || [])[1] || ''; return k && istPidForm(k) ? k : ''; };
   const VERBOTEN = /kost[uü]m|erotik|sex|dildo|vibrator|messer|klinge|schwert|tabak|vape|e-?zigarette|waffe|airsoft/i;
@@ -151,13 +153,13 @@ async function lauf() {
 
   const st = (() => { try { return JSON.parse(fs.readFileSync(STAND, 'utf8')); } catch { return { cursor: null, runden: 0 }; } })();
   const Q = `query($c:String){ products(first:100, after:$c, sortKey:CREATED_AT, reverse:true, query:"status:active tag:cj-real"){ pageInfo{hasNextPage endCursor} nodes{ id title handle tags mediaCount{count} priceRangeV2{minVariantPrice{amount}} variants(first:1){nodes{sku}} } } }`;
-  let gefragt = 0, mit = 0, ohne = 0, fehler = 0, gesehen = 0, bekannt = 0, vorfilter = 0, seiten = 0, stopp = '';
+  let gefragt = 0, mit = 0, ohne = 0, fehler = 0, gesehen = 0, bekannt = 0, vorfilter = 0, seiten = 0, ohnePid = 0, stopp = '';
   const neu = [];
   const verarbeite = async nodes => {
     for (const n of nodes) {
       if (gefragt >= MAX) return;
       gesehen++;
-      const pid = cjPidAus(n.variants.nodes[0]?.sku); if (!pid) continue;
+      const pid = cjPidAus(n.variants.nodes[0]?.sku); if (!pid) { ohnePid++; continue; }   // 27.12.2026: ZÄHLEN, nie wortlos (fiel sieben Katalogrunden lang niemandem auf)
       if (!faellig(vorrat.get(pid), heute, NEU_TAGE, URL_TAGE)) { bekannt++; continue; }
       if (keinVideo.has(pid) || gebaut.has(pid) || tor.has(pid) || bf.has(n.id)) { bekannt++; continue; }
       if (parseFloat(n.priceRangeV2?.minVariantPrice?.amount || '0') < 14.9 || (n.mediaCount?.count || 0) < 2 || VERBOTEN.test(n.title) || sperr(n.tags)) { vorfilter++; continue; }
@@ -189,8 +191,8 @@ async function lauf() {
     }
   } catch (e) { stopp = String(e.message || e).slice(0, 80); }
   if (!DRY && neu.length) fs.appendFileSync(VORRAT, neu.join('\n') + '\n');
-  st.stand = new Date().toISOString(); st.letzter = { gefragt, mit, ohne, fehler, konto };
+  st.stand = new Date().toISOString(); st.letzter = { gefragt, mit, ohne, fehler, ohnePid, gesehen, konto };
   if (!DRY) fs.writeFileSync(STAND, JSON.stringify(st));
   const allePos = [...vorrat.values()].filter(e => e.urls.length).length;
-  console.log(`VORRAT${stopp ? ' (' + stopp + ')' : ''}: Konto ${konto} · ${seiten} Seiten, ${gesehen} Produkte · ${bekannt} schon bekannt · ${vorfilter} Vorfilter · CJ gefragt ${gefragt} → mit Video ${mit}, ohne ${ohne}, Fehler ${fehler} · Vorrat gesamt ${vorrat.size} (mit Video ${allePos})${DRY ? ' · DRY' : ''}`);
+  console.log(`VORRAT${stopp ? ' (' + stopp + ')' : ''}: Konto ${konto} · ${seiten} Seiten, ${gesehen} Produkte · ${bekannt} schon bekannt · ${vorfilter} Vorfilter · ${ohnePid} ohne CJ-Nummer · CJ gefragt ${gefragt} → mit Video ${mit}, ohne ${ohne}, Fehler ${fehler} · Vorrat gesamt ${vorrat.size} (mit Video ${allePos})${DRY ? ' · DRY' : ''}`);
 }

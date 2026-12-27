@@ -105,6 +105,7 @@ import { titelMitMenge } from './stueckzahl.mjs';
 import { SIZESET, SORDER } from './cj_groessen.mjs';
 import { slugStamm, laufSlugs } from './cj_dublette.mjs';
 import { snippet } from './cj_snippet.mjs';   // Google-Suchergebnis-Text, EINE Quelle
+import { pidNotieren } from './lib/cj_pid.mjs';   // 27.12.2026: Artikelnummer → CJ-pid beim Anlegen notieren (sonst 10 Punkte je Nachschlag)
 // Grössen kommen aus automation/cj_groessen.mjs — dort und NUR dort ergänzen.
 // ⚠️ CJ stellt der Farbe oft seinen Artikelcode voran: «A039 Black», «E7916 White»,
 // «Ts3018 Pink» — und der stand danach im Farb-Dropdown, wo die Kundin ihn anklicken MUSS
@@ -1292,6 +1293,7 @@ for(const [cat,label] of grp.cats){
    // Galerie liegt, nur VERKNÜPFT und keine Kopie `<name>_<uuid>.jpg` anlegt (sonst: identischer Zusatz-Slide, ~15 von 20 neuesten Produkten).
    // Fehlt eine ID (Antwort ohne `media`, abweichende Zahl), bleibt `galerie` für diese URL leer → altes Verhalten (neues Medium).
    const galerie={};
+   pidNotieren(variants[0]?.inventoryItem?.sku,p.pid);
    try{ const m0=r.data?.productSet?.product?.media?.nodes||[]; if(m0.length===1&&m0[0]?.id&&imgs[0])galerie[imgs[0]]=m0[0].id; }catch{}
    if(media.length){
     const mr=await sgql(st,MED,{id:pid,m:media});

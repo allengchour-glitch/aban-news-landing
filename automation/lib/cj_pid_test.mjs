@@ -1,0 +1,18 @@
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import { pidSpeicher, pidNotieren, ohneVorsatz, istPidForm } from './cj_pid.mjs';
+let n = 0, f = 0; const ok = (name, ist, soll) => { n++; if (JSON.stringify(ist) !== JSON.stringify(soll)) { f++; console.log(`FEHLER ${name}: ${JSON.stringify(ist)} ≠ ${JSON.stringify(soll)}`); } };
+const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cjpid-')); const c = path.join(d, 'c.json'), a = path.join(d, 'a.json'), t = path.join(d, 'n.tsv');
+fs.writeFileSync(c, JSON.stringify({ A: '1719592671573970944', B: '1719592671573970945' }));
+fs.writeFileSync(a, JSON.stringify({ _meta: {}, belegt: { B: 'falsch', C: '1719592671573970946' }, abgeleitet: { A: 'falsch', D: '1719592671573970947' } }));
+ok('nur bewiesene', pidSpeicher({ cache: c, datei: a }), { B: '1719592671573970945', C: '1719592671573970946', A: '1719592671573970944' });
+ok('mit abgeleiteten', pidSpeicher({ abgeleitet: true, cache: c, datei: a }).D, '1719592671573970947');
+ok('nachgeschlagen schlägt abgeleitet', pidSpeicher({ abgeleitet: true, cache: c, datei: a }).A, '1719592671573970944');
+ok('fehlende Dateien = leer', pidSpeicher({ cache: path.join(d, 'x'), datei: path.join(d, 'y') }), {});
+ok('Vorsatz', ohneVorsatz('CJ-CJNS1-Blue'), 'CJNS1-Blue');
+ok('UUID-Form', istPidForm('185F3E0A-B1D1-413A-82E6-46C0097D6D30'), true);
+ok('notiert', pidNotieren('CJ-CJNS119387801AZ', '2605300710361634100', t), true);
+ok('pid-Artikelnummer nicht notieren', pidNotieren('CJ-2605300710361634100', '2605300710361634100', t), false);
+ok('kaputte pid nicht notieren', pidNotieren('CJ-CJNS1', 'undefined', t), false);
+ok('Zeile', fs.readFileSync(t, 'utf8').split('\t').slice(0, 2), ['CJNS119387801AZ', '2605300710361634100']);
+fs.rmSync(d, { recursive: true, force: true });
+console.log(`cj_pid Selbsttest: ${n - f}/${n} grün`); process.exit(f ? 1 : 0);

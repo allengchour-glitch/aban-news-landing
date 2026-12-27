@@ -27,13 +27,14 @@ import { musikWahlV3 } from './lib/musik_wahl.mjs';   // 18.10.2026: Stueck- und
 import { abGruppe, mitAbSpalte } from './lib/musik_ab.mjs';   // 15.12.2026: Musik-A/B (Spalte 9 im Verlauf)
 import { execFileSync, execSync, spawnSync } from 'node:child_process';
 import { nachlauf } from './eimer_etikette.mjs';
-import { takt as cjTakt } from './cj_takt.mjs';
+import { taktGratis as cjTakt } from './cj_takt.mjs';   // 27.12.2026: der Motor stellt NUR die Video-Frage (0 Punkte) → Gratis-Eingang statt Punkte-Reserve
 import { catKey, tagsFor, balanceByCategory } from './lib/reel-category.mjs';
 import { hashtagText } from './lib/hashtags.mjs';
 import { seen as postSeen, produktGepostet, preisAnzeige } from './post_guard.mjs';
 import { reelBauen } from './reel/schnitt_motor.mjs';
 import { PRAEP, kurzTitel, zeilen } from './lib/reel_titel.mjs';
 import { istSommerware } from './lib/sommerware.mjs';
+import { pidSpeicher } from './lib/cj_pid.mjs';
 import { vorratLesen, VORRAT as VORRAT_DATEI } from './cj_video_vorrat.mjs';   // 17.12.2026: Video-Vorrat eigener Shop-Produkte
 
 const SHOP = process.env.SHOPIFY_SHOP || 'au3j0y-hq.myshopify.com';
@@ -173,7 +174,8 @@ const num = p => { let h = 0; for (const c of String(p)) h = (h * 31 + c.charCod
 //   k.cjpid = echte CJ-pid, NUR für cjVideo() und den Server-Weg (serverQuelle / Auftrag).
 // Umrechnung ohne CJ-Punkte: dropship/_cj_pid_cache.json (erste Varianten-SKU ohne «CJ-» → pid, cj_reviews_import.mjs),
 // dazu die direkten pid-SKUs (CJ-<Ziffern> / CJ-<UUID>).
-const PID_CACHE = (() => { try { return JSON.parse(fs.readFileSync('dropship/_cj_pid_cache.json', 'utf8')); } catch { return {}; } })();
+// 27.12.2026: dazu die gratis abgeleiteten Nummern (cj_pid_aufloesen.py, ~99 % richtig). Der Restfehler wird vom Bildurteil unten gefangen («FILM ZEIGT ANDERES PRODUKT»).
+const PID_CACHE = pidSpeicher({ abgeleitet: true });
 const istPidForm = p => /^\d{15,}$/.test(p) || /^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/i.test(p);
 const kennungAus = sku => (/^CJ-([0-9A-Za-z-]{10,})/.exec(String(sku || '').trim()) || [])[1] || '';
 // nackte CJ-Variantennummer (ohne «CJ-»): «CJ» + Buchstabe/Ziffer + ≥ 8 weitere Zeichen; NUR für die Shopify-Quelle (die pid kommt dort aus dem Dateinamen)
@@ -1154,7 +1156,7 @@ for (const k of reihe) {
     let dur = 0; try { dur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], { encoding: 'utf8' })); } catch {}
     if (dur && dur < 3) { console.log('   Video kuerzer als 3 s'); continue; }
     // 27.12.2026: Lieferanten hängen denselben Film an mehrere Produkte — 13 geplante bzw. gelaufene Beiträge (24.12.–04.01.) zeigten nur DREI
-    // Filme, und keiner davon das beworbene Motiv (Betreiber 06.07.: nie dasselbe Video zweimal). Rohfilm VOR dem Rendern vergleichen, sonst das nächste CJ-Video des Produkts.
+    // Filme, nur einer der 13 das beworbene Motiv (Betreiber 06.07.: nie dasselbe Video zweimal). Rohfilm VOR dem Rendern vergleichen, sonst das nächste CJ-Video des Produkts.
     let doppel = filmGleich(src, k.pid, true);
     while (doppel && (k.weitere || []).length) {
       const naechste = k.weitere.shift(); console.log(`   ↻ Film schon gezeigt (${doppel}) → nächstes CJ-Video des Produkts`);

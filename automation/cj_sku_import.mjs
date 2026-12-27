@@ -72,6 +72,7 @@ import { chf, kosten, gewicht, versandGewicht } from './cj_preis.mjs';
 import { titelMitMenge } from './stueckzahl.mjs';
 import { dubletteFinden, slugMerken } from './cj_dublette.mjs';
 import { snippet } from './cj_snippet.mjs';   // Google-Suchergebnis-Text, EINE Quelle
+import { pidNotieren } from './lib/cj_pid.mjs';   // 27.12.2026: nur nötig, wenn die Artikelnummer nicht selbst die pid ist (_steckerSku)
 
 // 04.12.2026: CJ_PUNKTE_WARTEN=<Sekunden> — nur für gezielte Einzelaufträge («pid:» mit Sitzungs-Text, Betreiber-Wunsch): bei leerem Punkte-Topf (16900500) bis zu so lange
 // alle 3 s wiederholen statt sofort mit Exit 3 zu enden. Gemessen 04.12. abends: 13 Verbraucher leeren den Topf (~1 Punkt/s), ein 10-Punkte-Aufruf kommt nach 0–60 s durch.
@@ -585,6 +586,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   const r = await sgql(t, SET, { i: input });
   const spid = r.data?.productSet?.product?.id;
   if (!spid) { console.log('✗', title, JSON.stringify(r.data?.productSet?.userErrors || r).slice(0, 120)); continue; }
+  pidNotieren(input.variants?.[0]?.inventoryItem?.sku, pid);
   const media = imgs.slice(1).map((u, i) => ({ originalSource: u, mediaContentType: 'IMAGE', alt: (title + ' – Bild ' + (i + 2) + ' | LuxeStyle').slice(0, 120) }));
   if (media.length) await sgql(t, `mutation($id:ID!,$m:[CreateMediaInput!]!){ productCreateMedia(productId:$id,media:$m){userErrors{message}} }`, { id: spid, m: media });
   // Ein Medizinprodukt geht in KEINEN Kanal — am wenigsten in «Google & YouTube».

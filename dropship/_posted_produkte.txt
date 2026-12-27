@@ -1800,3 +1800,12 @@ slug:automatischer-schaumseifen-spender-mit-sensor
 name:wimpernsetfüreinzelwimpern
 pid:16820558561671
 slug:wimpern-set-fur-einzelwimpern
+name:küchenbürstemitseifenspender
+pid:15450836500865
+slug:kuchenburste-mit-seifenspender
+name:fidgetspinnerschlüsselanhänger
+pid:15450829095297
+slug:fidget-spinner-schlusselanhanger-der-stresskil
+name:warmeleggingsfürdenwinter
+pid:15450830733697
+slug:warme-lammkaschmir-leggings-fur-den-winter

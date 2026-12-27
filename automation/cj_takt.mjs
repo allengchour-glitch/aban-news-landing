@@ -126,6 +126,10 @@ export async function takt(abstand = ABSTAND) {
   if (Date.now() - t0 >= NACH_VORRANG_MS && RESERVE_NEU_FRAGEN.includes(grund)) {  // MUT nach_vorrang
     await reserveWarten();
   }
+  await stempeln(abstand, (process.argv[1] || '?').split('/').pop());
+}
+// Gemeinsame Stempeluhr: Platz nehmen, protokollieren, bis dahin warten.
+async function stempeln(abstand, name) {
   await sperren();
   let start;
   try {
@@ -136,10 +140,22 @@ export async function takt(abstand = ABSTAND) {
   // 24.09.2026: Protokoll je Aufruf (Epoche, Skript) — wer verbraucht das CJ-Tagesbudget? Nie den Aufruf stören.
   try {
     const d = new Date(start * 1000).toISOString().slice(0, 10);
-    const name = (process.argv[1] || '?').split('/').pop();
     fs.appendFileSync(`/tmp/cj_takt_${d}.log`, `${Math.floor(start)}\t${name}\n`);
   } catch {}
   const warte = start * 1000 - Date.now();
   if (warte > 0) await sleep(warte);
+}
+// 27.12.2026 GRATIS-FRAGEN (0 CJ-Punkte: `product/queryVideosByProductId`, GEMESSEN 17.12. pointsInfo vor = nach, antwortet auch bei leerem Topf;
+// `product/productComments`, Gratis-Sonde der Reserve). Die Punkte-Reserve hielt sie seit dem 22.12. mit an («Rest 473 ≤ 12'000»): der Video-Vorrat
+// starb Lauf um Lauf im 15-min-Limit, seit dem 23.12. entstand kein neues Video-Reel. Hier: gemeinsame Stempeluhr ja (CJ-Tempolimit), Reserve und
+// alter Vorrang nein, dazu ein eigener Mindestabstand — zwischen zwei Gratis-Fragen bleibt immer ein Platz für Bestellungen und Prüfungen.
+// Protokollname «cj_takt_gratis…»: cj_punkte_anteil.py rechnet das Präfix cj_takt mit 0 Punkten. NUR für Endpunkte mit gemessenen 0 Punkten.
+const GRATIS_ABSTAND = parseFloat(process.env.CJ_GRATIS_S || '3');
+let gratisLetzte = 0;
+export async function taktGratis(abstand = ABSTAND) {
+  const rest = gratisLetzte + GRATIS_ABSTAND * 1000 - Date.now();
+  if (rest > 0) await sleep(rest);
+  await stempeln(abstand, 'cj_takt_gratis:' + (process.argv[1] || '?').split('/').pop());
+  gratisLetzte = Date.now();
 }
 export async function frei() { return null; }   // Kompatibilitaet, ohne Wirkung

@@ -3229,19 +3229,22 @@
   "reel_igfb-20261228T1115": {
    "basis_utc": "2026-12-28T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Gleicher Film doppelt belegt: Ware schon in tiktok-20270102T1205; Reel gesperrt: anderes-produkt-skip: Film «Diamond-Art-Untersetzer-Set zum Basteln mit Strasssteinen; runde Untersetzer mit Meeres-/St",
-   "handle": "diamond-art-coaster-set-mit-halterung-712962",
+   "grund": "",
+   "handle": "fidget-spinner-schlusselanhanger-der-stresskil-693888",
    "handles": [
-    "diamond-art-coaster-set-mit-halterung",
-    "diamond-art-coaster-set-mit-halterung-712962",
-    "pid:15452706537857"
+    "fidget-spinner-schlusselanhanger-der-stresskil",
+    "fidget-spinner-schlusselanhanger-der-stresskil-693888",
+    "pid:15450829095297"
    ],
-   "letzter_versuch": "2026-12-21T12:10:28Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-21T12:10:28Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-27T21:42:26Z",
+   "mc_ids": [
+    488869377,
+    488869382
+   ],
+   "reserviert_um": "2026-12-27T21:42:26Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261228T1715": {
    "basis_utc": "2026-12-28T17:15:00Z",
@@ -4918,19 +4921,21 @@
   "tiktok-20261230T1205": {
    "basis_utc": "2026-12-30T12:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Reel gesperrt: Film zeigt eine Geburtstagskarte mit Ballons, das Produkt sind Katzen- und Herzkarten (von Hand geprueft 27.12.)",
-   "handle": "diy-diamond-painting-grusskarten-set-158721",
+   "grund": "",
+   "handle": "warme-lammkaschmir-leggings-fur-den-winter-088960",
    "handles": [
-    "diy-diamond-painting-grusskarten-set",
-    "diy-diamond-painting-grusskarten-set-158721",
-    "pid:15452289663361"
+    "pid:15450830733697",
+    "warme-lammkaschmir-leggings-fur-den-winter",
+    "warme-lammkaschmir-leggings-fur-den-winter-088960"
    ],
-   "letzter_versuch": "2026-12-22T00:09:53Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:09:53Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-27T21:43:12Z",
+   "mc_ids": [
+    488870471
+   ],
+   "reserviert_um": "2026-12-27T21:43:12Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T12:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261230T1905": {
    "basis_utc": "2026-12-30T19:05:00Z",
@@ -4955,12 +4960,12 @@
    "basis_utc": "2026-12-31T07:05:00Z",
    "format": "tiktok",
    "grund": "zurückgezogen: Gleicher Film doppelt belegt: Ware schon in reel_igfb-20261224T1115; Reel gesperrt: anderes-produkt-skip: Film «Diamond-Painting-Untersetzer mit Halter; runde Untersetzer mit bunten ornamentalen bzw. ",
-   "letzter_versuch": "2026-12-22T00:11:07Z",
+   "letzter_versuch": "2026-12-27T21:44:02Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:11:07Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-27T21:44:02Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-31T07:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261231T1205": {
    "basis_utc": "2026-12-31T12:05:00Z",
@@ -5901,17 +5906,19 @@
   "youtube-20261228T1505": {
    "basis_utc": "2026-12-28T15:05:00Z",
    "format": "youtube",
-   "grund": "zurückgezogen: Gleicher Film doppelt belegt: Ware schon in reel_igfb-20261224T1115; Reel gesperrt: anderes-produkt-skip: Film «Diamond-Painting-Untersetzer, runde Mandala-/Blumenmotive in bunten Farben, teils währen",
-   "handle": "diy-kaffeemuster-diamant-kunst-untersetzer-813569",
+   "grund": "",
+   "handle": "kuchenburste-mit-seifenspender-545920",
    "handles": [
-    "diy-kaffeemuster-diamant-kunst-untersetzer",
-    "diy-kaffeemuster-diamant-kunst-untersetzer-813569",
-    "pid:15452706472321"
+    "kuchenburste-mit-seifenspender",
+    "kuchenburste-mit-seifenspender-545920",
+    "pid:15450836500865"
    ],
    "letzter_versuch": "2026-12-27T21:41:47Z",
-   "mc_ids": [],
+   "mc_ids": [
+    488868374
+   ],
    "reserviert_um": "2026-12-27T21:41:47Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-28T15:05:00Z",
    "versuche": 1
   },
@@ -6177,6 +6184,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-27T21:41:53Z",
+ "stand": "2026-12-27T21:44:02Z",
  "version": 1
 }

@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { nachlauf } from './eimer_etikette.mjs';
+import { pidSpeicher } from './lib/cj_pid.mjs';
 import { laufSperre, torEntscheid, sterne, AEHNLICH } from './lib/review_doppel.mjs';   // 14.10.2026: Tor + Lauf-Sperre
 
 // STOPP-Schalter (12.10.2026, Gegenprobe wf_52c03c1d): Die Importe erschienen als Shop-Bewertungen mit Platzhalter-
@@ -144,14 +145,16 @@ async function cjToken() {
 let punkteLeer = false;
 const PID_CACHE = 'dropship/_cj_pid_cache.json';
 let pidCache = {};
-try { pidCache = JSON.parse(fs.readFileSync(PID_CACHE, 'utf8')); } catch {}
+// 27.12.2026: dazu die BELEGTEN Nummern aus cj_pid_aufloesen.py (Endung + dieselbe Entstehungsminute wie eine bekannte Variante) — gratis statt 10 Punkte.
+// Bewusst OHNE die nur abgeleiteten (~99 %): eine falsche Nummer hiesse fremde Bewertungen am Produkt.
+pidCache = pidSpeicher();
 function pidMerken(sku, pid) {
   if (!sku || !pid || pidCache[sku] === pid) return;
   pidCache[sku] = pid;
   try { fs.writeFileSync(PID_CACHE, JSON.stringify(pidCache, null, 0)); } catch {}
 }
 
-import { takt as cjTakt, frei as cjFrei } from './cj_takt.mjs';   // EIN Takt fuer alle CJ-Verbraucher (21.09.)
+import { takt as cjTakt, taktGratis, frei as cjFrei } from './cj_takt.mjs';   // EIN Takt fuer alle CJ-Verbraucher (21.09.); Kommentare kosten 0 Punkte → Gratis-Eingang (27.12.)
 async function cjGet(tok, path, params) {
   const qs = new URLSearchParams(params).toString();
   let j = {};
@@ -160,7 +163,7 @@ async function cjGet(tok, path, params) {
   // Ohne Warten galt jede gedrosselte Antwort als «keine pid» (Geschwister der
   // Fulfill-Engine-Lehre vom 22.08.). Aussitzen, nicht aufgeben.
   for (let v = 0; v < 8; v++) {
-    await cjTakt();                                   // prozessuebergreifend 1 Anfrage/s
+    await (/productComments/.test(path) ? taktGratis() : cjTakt());   // prozessuebergreifend 1 Anfrage/s
     const r = await fetch(`${CJ_BASE}${path}?${qs}`, { headers: { 'CJ-Access-Token': tok } });
     j = await r.json().catch(() => ({}));
     await cjFrei();

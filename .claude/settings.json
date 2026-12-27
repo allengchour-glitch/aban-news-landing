@@ -1,4 +1,9 @@
 {
+  "permissions": {
+    "allow": [
+      "mcp__Shopify__theme_bash"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {

@@ -1,4 +1,4 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-27T21:39:21Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-27T21:43:08Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
@@ -45,7 +45,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Sommer-Schlafsack für Baby & Kleinkind `15453792534913` | [69926765855105](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ba293841-75d1-444d-9134-e6bf7cc99b53_trans.jpg) | 19 | Soft bamboo cotton Breathable and comfortable Infant sleeping | offen |
 | Silikonkissen für Kinder mit Wirbelsäulenstütze `15523940270465` | [70772000784769](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8a5a282f-1435-44e1-a408-ca1c456133df_trans.jpg) | 19 | Cloud Deep Sleep Silicone Pillow Grade Antibacterial and | offen |
 | Multi-Funktions-Nähmaschine Elektrisch Automatis `15453761012097` | [69926630785409](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d1c1f8ee-bc95-4122-8644-d9859679065a_trans.jpg) | 19 | new upgraded model Bottom Line original needles Power | offen |
-| Bein-Druck Dumbbell Stange für Beinheben & Muske `15453792469377` | [69926765822337](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bd047f6d-62fe-46ee-b92d-fa16894d4d1f_trans.jpg) | 18 | Jianxiang Cast iron material NBR Foam Detachable Factory | ENTFERNT |
+| Hantelstange fürs Beintraining `15453792469377` | [69926765822337](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bd047f6d-62fe-46ee-b92d-fa16894d4d1f_trans.jpg) | 18 | Jianxiang Cast iron material NBR Foam Detachable Factory | ENTFERNT |
 | Grosse Schreibtischunterlage für Maus und Tastat `15433463103873` | [69712349921665](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bb422eff-d04a-4d90-bb2a-f6dcad20c47f_trans.jpg) | 18 | Precision edge and ALL EFFORTS ARE JUST FOR | ENTFERNT |
 | Baby Anti-Schreck Kissen `15453778870657` | [69926718275969](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9da8281b-246a-470d-89db-9caafda33504.jpg) | 18 | Smart Bionic Patting Sleep Fall Asleep with Gentle | offen |
 | Wandspiegel für Ankleidezimmer `16603764654471` | [77436859253127](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/34e4f079-9676-4a69-b5df-f19d90a6d1b3_trans.jpg) | 18 | Float glass for clear imaging lens delivers clear | offen |
@@ -94,7 +94,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Grossvolumige Katzenklo-Box mit Hochwänden `15453764354433` | [69926638911873](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2c53760d-54a6-405f-936c-e0433e0bee8a_trans.jpg) | 9 | Stainless steel cat litter box Heightened baffle deepened | ENTFERNT |
 | Weisser Untersatz als Erhöhung für Futterautomat `15453765206401` | [69926640910721](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/65973e16-3272-4f06-9003-f5e32af55817_trans.jpg) | 9 | Eat without looking down Take good care your | ENTFERNT |
 | Kinder Make-up Set `15453767139713` | [69926686294401](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1b0776a0-752e-4c5a-9a91-b4a22423d4c7_fine.jpg) | 9 | Professional Makeup Box Exquisite Makeup Set Fulfills Princess | ENTFERNT |
-| Mechanische Tastatur mit 104 Tasten, USB-C, Blue `15433463562625` | [69712350609793](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/25ec0b48-2713-49f3-a7c0-6b9e3a8e6627_trans.jpg) | 9 | Mechanical Blue Switch Key Line Separation RGB Mechanical | ENTFERNT |
+| Mechanische Tastatur mit 104 Tasten, USB-C, blau `15433463562625` | [69712350609793](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/25ec0b48-2713-49f3-a7c0-6b9e3a8e6627_trans.jpg) | 9 | Mechanical Blue Switch Key Line Separation RGB Mechanical | ENTFERNT |
 | Wasserdichte Kissenfüllung `15453782049153` | [69926733840769](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f8335203-ad57-4add-9dae-383f48da0e95_water.jpg) | 9 | Feel Plush fill delivers the perfect balance softness | ENTFERNT |
 | Wasserfeste Maniküre `15452675244417` | [69904212459905](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dbc09567-52b7-41cc-94fc-6d9e3e799f51.jpg) | 9 | ZESUNMEI ZESUNMEI Alcohol Pad Ethyl Alcohol For Disinfection | offen |
 | Wasserfeste Maniküre `15452675244417` | [69904212558209](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9b6a3c94-4453-48c7-8e8c-8076a77fe81f.jpg) | 9 | ZESUNMEI ZESUNMEI Alcohol Pad Ethyl Alcohol For Disinfection | offen |
