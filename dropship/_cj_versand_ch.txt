@@ -3792,3 +3792,20 @@ gid://shopify/Product/15453742694785	ok	Ersatzrahmen 75 mm für Mini-Drohne Mobu
 gid://shopify/Product/15455797215617	ok	Helm-Zusatztasche aus Nylon für Akku und Kabel
 gid://shopify/Product/15500988809601	nicht-versendbar	Powerbank 10400 mAh im Metallgehäuse, silberfarben
 gid://shopify/Product/16769340866951	ok	Fusselrasierer mit Akku für Kleider und Textilien
+gid://shopify/Product/16803879846279	nicht-versendbar	Haustier-Spielzeug aus Plüsch, hüpft und spricht nach, mit Akku
+gid://shopify/Product/16827072872839	ok	Tragbarer Standmixer mit Akku und Deckel
+gid://shopify/Product/15485541876097	ok	Mini-Glättbürste mit Akku und Schutzdeckel
+gid://shopify/Product/15491624468865	ok	Propeller-Klemme für DJI Mini 5 Pro
+gid://shopify/Product/15455656345985	ok	Gas-Heizaufsatz für Campingkocher
+gid://shopify/Product/16775649100167	ok	Gesichtsmassage-Set: Roller, Gua Sha, Kurkuma-Öl und Massagegerät
+gid://shopify/Product/15454350475649	ok	Aroma-Diffuser für ätherische Öle
+gid://shopify/Product/15523182444929	ok	Kopfhaut-Massagekamm mit Flüssigkeitstank und Rotlicht
+gid://shopify/Product/15454235394433	ok	Selfiestick mit Stativ und Magnethalter fürs Handy
+gid://shopify/Product/15520410435969	ok	Matter Flüssig-Concealer
+gid://shopify/Product/15449128599937	ok	Detektor für GPS-Tracker und versteckte Funkgeräte
+gid://shopify/Product/15524874813825	ok	Partner-Armbänder mit Magnetherz und Kreuz, 2 Stück
+gid://shopify/Product/15449583845761	ok	Magnetisches Kartenetui fürs Handy mit Ortung
+gid://shopify/Product/15500159287681	ok	Flüssige Foundation für natürliche Deckkraft
+gid://shopify/Product/15499724325249	ok	Magnetischer Handyhalter fürs Auto mit Ladefunktion
+gid://shopify/Product/15497648243073	ok	Flüssig-Foundation mit langem Halt
+gid://shopify/Product/15501866107265	ok	Flüssig-Foundation-Set, 3 × 30 ml und 10 ml

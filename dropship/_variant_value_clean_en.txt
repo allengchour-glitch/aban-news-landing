@@ -27424,3 +27424,16 @@ gid://shopify/Product/15453825696129	Ausführung	gid://shopify/ProductOptionValu
 gid://shopify/Product/15466024305025	Farbe	gid://shopify/ProductOptionValue/12151534092673	Polka Dot	Gepunktet	2026-12-27T16:28Z
 gid://shopify/Product/15484389982593	Farbe	gid://shopify/ProductOptionValue/58624515441031	Olive und Beige	Oliv und Beige	2026-12-27T20:07Z
 gid://shopify/Product/15493444305281	Farbe	gid://shopify/ProductOptionValue/58597760926087	Braun-Olive	Braun-Oliv	2026-12-27T20:14Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963068801	Beige Schwarz, Gr. 23	Beige-Schwarz, Gr. 23	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963101569	Beige Schwarz, Gr. 24	Beige-Schwarz, Gr. 24	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963134337	Beige Schwarz, Gr. 25	Beige-Schwarz, Gr. 25	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963167105	Beige Schwarz, Gr. 26	Beige-Schwarz, Gr. 26	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963199873	Beige Schwarz, Gr. 27	Beige-Schwarz, Gr. 27	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963232641	Beige Schwarz, Gr. 28	Beige-Schwarz, Gr. 28	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963265409	Beige Schwarz, Gr. 29	Beige-Schwarz, Gr. 29	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963298177	Beige Schwarz, Gr. 30	Beige-Schwarz, Gr. 30	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963330945	Beige Schwarz, Gr. 31	Beige-Schwarz, Gr. 31	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963363713	Beige Schwarz, Gr. 32	Beige-Schwarz, Gr. 32	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963396481	Beige Schwarz, Gr. 33	Beige-Schwarz, Gr. 33	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963429249	Beige Schwarz, Gr. 34	Beige-Schwarz, Gr. 34	2026-12-27T20:30Z
+gid://shopify/Product/15495153451393	Farbe	gid://shopify/ProductOptionValue/12339963462017	Beige Schwarz, Gr. 35	Beige-Schwarz, Gr. 35	2026-12-27T20:30Z

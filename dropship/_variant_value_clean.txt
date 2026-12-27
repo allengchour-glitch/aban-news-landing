@@ -5301,3 +5301,4 @@ gid://shopify/Product/15453825696129	Ausführung	1
 gid://shopify/Product/15466024305025	Farbe	1
 gid://shopify/Product/15484389982593	Farbe	1
 gid://shopify/Product/15493444305281	Farbe	1
+gid://shopify/Product/15495153451393	Farbe	13
