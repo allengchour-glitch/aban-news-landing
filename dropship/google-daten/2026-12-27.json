@@ -1,0 +1,2228 @@
+{
+ "datum": "2026-12-27",
+ "ga4": {
+  "bot": {
+   "ohne_urteil_7t": 0,
+   "referenz_vorlauf": 5
+  },
+  "fenster": [
+   "2026-12-13",
+   "2026-12-26"
+  ],
+  "fremd": [],
+  "kaeufe": [
+   [
+    "19300631347591",
+    "2026-12-22",
+    1,
+    33.07
+   ],
+   [
+    "19304709947783",
+    "2026-12-23",
+    1,
+    30.51
+   ],
+   [
+    "19307868258695",
+    "2026-12-24",
+    1,
+    53.8
+   ],
+   [
+    "19311281111431",
+    "2026-12-25",
+    1,
+    51.8
+   ]
+  ],
+  "kaufabgleich": [
+   [
+    "#1069",
+    "19300631347591",
+    "2026-12-22",
+    "gefunden",
+    33.07,
+    33.07
+   ],
+   [
+    "#1070",
+    "19304709947783",
+    "2026-12-23",
+    "gefunden",
+    30.51,
+    30.51
+   ],
+   [
+    "#1071",
+    "19307868258695",
+    "2026-12-24",
+    "gefunden",
+    53.8,
+    53.8
+   ],
+   [
+    "#1072",
+    "19311281111431",
+    "2026-12-25",
+    "gefunden",
+    51.8,
+    51.8
+   ]
+  ],
+  "kennzahlen": {
+   "bestellungen_erwartet": 4,
+   "bot_tage_7t": 7,
+   "kaeufe_doppelt": 0,
+   "kaeufe_fremd": 0,
+   "kaeufe_gefunden": 4,
+   "nicht_messbar": 0,
+   "sekunden_je_sitzung_7t": null,
+   "warenkoerbe_7t": 40
+  },
+  "tage": [
+   [
+    "2026-12-13",
+    214,
+    3702.0,
+    7,
+    false
+   ],
+   [
+    "2026-12-14",
+    120,
+    1965.0,
+    4,
+    false
+   ],
+   [
+    "2026-12-15",
+    83,
+    1424.0,
+    0,
+    false
+   ],
+   [
+    "2026-12-16",
+    97,
+    1132.0,
+    1,
+    false
+   ],
+   [
+    "2026-12-17",
+    69,
+    1465.0,
+    0,
+    false
+   ],
+   [
+    "2026-12-18",
+    4838,
+    1535.0,
+    6,
+    true
+   ],
+   [
+    "2026-12-19",
+    22328,
+    2606.0,
+    0,
+    true
+   ],
+   [
+    "2026-12-20",
+    21626,
+    2119.0,
+    2,
+    true
+   ],
+   [
+    "2026-12-21",
+    29956,
+    1221.0,
+    2,
+    true
+   ],
+   [
+    "2026-12-22",
+    23990,
+    3893.0,
+    10,
+    true
+   ],
+   [
+    "2026-12-23",
+    27564,
+    2146.0,
+    2,
+    true
+   ],
+   [
+    "2026-12-24",
+    27695,
+    1997.0,
+    8,
+    true
+   ],
+   [
+    "2026-12-25",
+    39238,
+    2648.0,
+    10,
+    true
+   ],
+   [
+    "2026-12-26",
+    59889,
+    1975.0,
+    6,
+    true
+   ]
+  ]
+ },
+ "gelesen_utc": "2026-12-27T23:16:27Z",
+ "gsc": {
+  "anfrage_seiten": {
+   "aufbewahrungstasche xxl": [
+    [
+     "https://luxestyle.ch/fr/products/gro-e-aufbewahrungs-tasche-605800",
+     13,
+     11.7
+    ]
+   ],
+   "automatikuhren": [
+    [
+     "https://luxestyle.ch/products/automatische-herrenuhr-mit-doppelfunktionskale-632800",
+     29,
+     2.9
+    ],
+    [
+     "https://luxestyle.ch/products/automatik-armbanduhr-edelstahl-44-mm-002176",
+     14,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/products/automatische-mechanische-herrenuhr-778688",
+     5,
+     2.2
+    ]
+   ],
+   "automatische futterstation katzen nassfutter": [
+    [
+     "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+     15,
+     8.7
+    ],
+    [
+     "https://luxestyle.ch/products/automatischer-futternapf-fur-haustiere-625344",
+     9,
+     6.2
+    ]
+   ],
+   "babyschuhe winter": [
+    [
+     "https://luxestyle.ch/collections/kinder-lauflernschuhe",
+     11,
+     11.3
+    ]
+   ],
+   "backpacker rucksack": [
+    [
+     "https://luxestyle.ch/products/grosser-80l-trekking-rucksack-216064",
+     16,
+     11.4
+    ],
+    [
+     "https://luxestyle.ch/products/outdoor-wanderrucksack-60-l-wasserdicht-638800",
+     15,
+     11.5
+    ]
+   ],
+   "befeuchter": [
+    [
+     "https://luxestyle.ch/products/ambiente-luftbefeuchter-005440",
+     20,
+     17.1
+    ]
+   ],
+   "businesstasche": [
+    [
+     "https://luxestyle.ch/collections/herren-aktentaschen",
+     13,
+     19.5
+    ]
+   ],
+   "cargo pants": [
+    [
+     "https://luxestyle.ch/collections/herren-hosen-cargo",
+     17,
+     17.4
+    ]
+   ],
+   "damenkleid elegant": [
+    [
+     "https://luxestyle.ch/products/langes-abendkleid-mit-v-ausschnitt-627300",
+     10,
+     7.8
+    ],
+    [
+     "https://luxestyle.ch/products/elegantes-satin-neckholder-maxi-abendkleid-605200",
+     2,
+     9.0
+    ]
+   ],
+   "digitalarmbanduhr": [
+    [
+     "https://luxestyle.ch/products/smart-sportarmband-mit-digitaler-zeitanzeige-704896",
+     17,
+     4.9
+    ],
+    [
+     "https://luxestyle.ch/products/digitale-armbanduhr-im-futuristischen-design-639300",
+     6,
+     6.7
+    ]
+   ],
+   "duftlampen": [
+    [
+     "https://luxestyle.ch/collections/sub-aroma-diffuser",
+     41,
+     19.1
+    ]
+   ],
+   "elektrischer futterspender katze": [
+    [
+     "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+     11,
+     11.1
+    ]
+   ],
+   "fahrrad sonnenbrillen": [
+    [
+     "https://luxestyle.ch/products/sport-sonnenbrille-velo-outdoor-radsport",
+     44,
+     10.6
+    ]
+   ],
+   "flower knows schweiz": [
+    [
+     "https://luxestyle.ch/products/flower-knows-unicorn-relief-puder-blush-203584",
+     25,
+     4.8
+    ]
+   ],
+   "futterautomat katze kaufen": [
+    [
+     "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+     11,
+     4.5
+    ]
+   ],
+   "futterspender katze": [
+    [
+     "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+     13,
+     13.5
+    ]
+   ],
+   "föhnbürste": [
+    [
+     "https://luxestyle.ch/collections/haartrockner-warmluft",
+     14,
+     11.9
+    ]
+   ],
+   "glitzerschuhe": [
+    [
+     "https://luxestyle.ch/products/prinzessinnen-schuhe-mit-glitzer-fur-madchen-958144",
+     40,
+     9.4
+    ]
+   ],
+   "glätteisen für große locken": [
+    [
+     "https://luxestyle.ch/collections/beauty-haar",
+     10,
+     5.0
+    ]
+   ],
+   "glätteisen für nasse haare": [
+    [
+     "https://luxestyle.ch/collections/glaetteisen-glaettkaemme",
+     14,
+     4.5
+    ]
+   ],
+   "haar styler": [
+    [
+     "https://luxestyle.ch/collections/haartrockner-warmluft",
+     11,
+     8.5
+    ]
+   ],
+   "haarglätter akku": [
+    [
+     "https://luxestyle.ch/collections/glaetteisen-glaettkaemme",
+     10,
+     12.9
+    ],
+    [
+     "https://luxestyle.ch/products/glatteisen-fur-trockenes-und-nasses-haar-281472",
+     10,
+     11.7
+    ]
+   ],
+   "halbmond lampe": [
+    [
+     "https://luxestyle.ch/products/halbrunde-tischlampe-mit-verstellbarem-schirm-620400",
+     10,
+     1.5
+    ]
+   ],
+   "herrenrucksack": [
+    [
+     "https://luxestyle.ch/products/mannlicher-business-rucksack-mit-20-35l-kapazi-348160",
+     20,
+     2.1
+    ]
+   ],
+   "hiking schuhe herren": [
+    [
+     "https://luxestyle.ch/collections/wanderschuhe-trekking",
+     23,
+     15.0
+    ]
+   ],
+   "holzarmbanduhr": [
+    [
+     "https://luxestyle.ch/products/holzarmbanduhr-mit-drei-augen-472e95",
+     11,
+     15.5
+    ],
+    [
+     "https://luxestyle.ch/products/klassische-holz-armbanduhr-626300",
+     2,
+     5.0
+    ]
+   ],
+   "hot air styler": [
+    [
+     "https://luxestyle.ch/collections/haartrockner-warmluft",
+     12,
+     13.1
+    ]
+   ],
+   "impression tee shirt": [
+    [
+     "https://luxestyle.ch/products/shirt-zum-selbstgestalten",
+     20,
+     7.2
+    ]
+   ],
+   "katzenfutterspender": [
+    [
+     "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+     15,
+     8.1
+    ]
+   ],
+   "kette personalisieren": [
+    [
+     "https://luxestyle.ch/collections/personalisierte-ketten",
+     12,
+     18.8
+    ]
+   ],
+   "kulturbeutel": [
+    [
+     "https://luxestyle.ch/collections/kulturbeutel-organizer",
+     13,
+     18.8
+    ]
+   ],
+   "kurbelradio": [
+    [
+     "https://luxestyle.ch/products/notfallradio-mit-solar-und-handkurbel-610700",
+     17,
+     11.8
+    ]
+   ],
+   "lederschuh": [
+    [
+     "https://luxestyle.ch/products/herren-leder-schuhe-615100",
+     23,
+     14.0
+    ]
+   ],
+   "lederschuhe": [
+    [
+     "https://luxestyle.ch/products/herren-leder-schuhe-615100",
+     28,
+     13.1
+    ]
+   ],
+   "lockeneisen": [
+    [
+     "https://luxestyle.ch/collections/glaetteisen-locken-foehn",
+     11,
+     16.5
+    ],
+    [
+     "https://luxestyle.ch/collections/beauty-haar",
+     3,
+     2.0
+    ],
+    [
+     "https://luxestyle.ch/products/funffach-wellenstab-fur-sanfte-locken-056832",
+     2,
+     19.5
+    ]
+   ],
+   "luftreiniger pollen": [
+    [
+     "https://luxestyle.ch/blogs/ratgeber/luftreiniger-ratgeber-bessere-raumluft-fur-allergiker",
+     27,
+     13.3
+    ]
+   ],
+   "lux style": [
+    [
+     "https://luxestyle.ch/",
+     10,
+     7.1
+    ]
+   ],
+   "luxestyle": [
+    [
+     "https://luxestyle.ch/",
+     15,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/pages/alle-kategorien",
+     8,
+     2.0
+    ],
+    [
+     "https://luxestyle.ch/policies/legal-notice",
+     5,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/pages/rueckgabe",
+     4,
+     8.0
+    ],
+    [
+     "https://luxestyle.ch/products/atmungsaktive-casual-schuhe-198016",
+     4,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/collections/beauty-pflege",
+     3,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/collections/damen-sets-sommer",
+     3,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/collections/%F0%9F%92%8E-premium-ab-chf-80",
+     2,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/collections/neu-eingetroffen",
+     2,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/collections/sub-kueche",
+     2,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/fr",
+     2,
+     2.5
+    ],
+    [
+     "https://luxestyle.ch/pages/geschenke",
+     2,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/products/farbblock-dress-611701",
+     2,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/products/hautregenerationscreme-50g-gegen-narben-625900",
+     2,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/products/langarmshirt-aus-reiner-baumwolle-639100",
+     2,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/products/samtkleid-mit-v-ausschnitt-und-a-linie-612800",
+     2,
+     1.0
+    ],
+    [
+     "https://luxestyle.ch/products/sommerdress-aus-seidensamt-622700",
+     2,
+     1.0
+    ]
+   ],
+   "mens winter shoes": [
+    [
+     "https://luxestyle.ch/collections/herren-winterschuhe",
+     34,
+     12.2
+    ]
+   ],
+   "messenger bag": [
+    [
+     "https://luxestyle.ch/products/umhangetasche-messenger-626700",
+     12,
+     15.3
+    ]
+   ],
+   "männer hoodie": [
+    [
+     "https://luxestyle.ch/products/kapuzenpullover-fur-herren-625200",
+     18,
+     7.1
+    ]
+   ],
+   "nudelteigmaschine": [
+    [
+     "https://luxestyle.ch/products/elektrische-nudelmaschine-mit-13-formen-010880",
+     12,
+     6.1
+    ]
+   ],
+   "putzroboter": [
+    [
+     "https://luxestyle.ch/products/3-in-1-saugroboter-fur-alle-boden-630200",
+     13,
+     18.8
+    ]
+   ],
+   "rizinusöl bauchwickel": [
+    [
+     "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+     12,
+     12.6
+    ]
+   ],
+   "rizinusöl wickel": [
+    [
+     "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+     366,
+     8.6
+    ],
+    [
+     "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+     41,
+     14.2
+    ]
+   ],
+   "rizinusöl wickel bauch": [
+    [
+     "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+     66,
+     7.9
+    ]
+   ],
+   "rizinusöl wickel kaufen": [
+    [
+     "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+     17,
+     4.8
+    ]
+   ],
+   "rizinusöl wickel schweiz": [
+    [
+     "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+     17,
+     2.7
+    ],
+    [
+     "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+     3,
+     7.0
+    ]
+   ],
+   "rizinusöl wickel über nacht": [
+    [
+     "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+     25,
+     13.1
+    ]
+   ],
+   "rizinusöl-darmwickel set": [
+    [
+     "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+     11,
+     10.9
+    ]
+   ],
+   "rizinusöl-wickel": [
+    [
+     "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+     13,
+     9.5
+    ],
+    [
+     "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+     3,
+     13.0
+    ]
+   ],
+   "rizinusöl-wickel über nacht": [
+    [
+     "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+     18,
+     11.7
+    ]
+   ],
+   "rotierende zahnbürste": [
+    [
+     "https://luxestyle.ch/products/elektrische-rotationszahnburste-mit-usb-ladung-535360",
+     15,
+     11.3
+    ]
+   ],
+   "schmuckbox": [
+    [
+     "https://luxestyle.ch/products/samt-schmuckbox-fur-armbander-halsketten-613700",
+     15,
+     12.7
+    ],
+    [
+     "https://luxestyle.ch/products/schmuck-organizer-box-aus-samt-632300",
+     8,
+     8.5
+    ]
+   ],
+   "skating shoes": [
+    [
+     "https://luxestyle.ch/collections/inline-skates-rollschuhe",
+     37,
+     11.7
+    ]
+   ],
+   "stiletto": [
+    [
+     "https://luxestyle.ch/products/stilettos-mit-cut-out-detail-603500",
+     10,
+     12.6
+    ]
+   ],
+   "strassenschuhe": [
+    [
+     "https://luxestyle.ch/products/transparente-baotou-schuhe-mit-strass-schnalle-626944",
+     21,
+     3.9
+    ]
+   ],
+   "stretch cargohose": [
+    [
+     "https://luxestyle.ch/collections/herren-hosen-cargo",
+     11,
+     18.8
+    ]
+   ],
+   "strickweste herren": [
+    [
+     "https://luxestyle.ch/collections/westen-gilets",
+     12,
+     13.5
+    ]
+   ],
+   "trekkingschuhe": [
+    [
+     "https://luxestyle.ch/collections/wanderschuhe-trekking",
+     30,
+     15.6
+    ]
+   ],
+   "trekkingschuhe herren": [
+    [
+     "https://luxestyle.ch/collections/wanderschuhe-trekking",
+     13,
+     19.1
+    ]
+   ],
+   "trinkflaschen": [
+    [
+     "https://luxestyle.ch/collections/trinkflaschen-sport",
+     10,
+     20.9
+    ]
+   ],
+   "vollautomatische zahnbürste": [
+    [
+     "https://luxestyle.ch/products/elektrische-schallzahnburste-fur-sie-ihn-b69753",
+     10,
+     5.5
+    ],
+    [
+     "https://luxestyle.ch/products/elektrische-rotationszahnburste-mit-usb-ladung-535360",
+     6,
+     5.5
+    ],
+    [
+     "https://luxestyle.ch/products/reise-schallzahnburste-4-modi-magnetschwebe-motor-antibakterielle-box",
+     4,
+     7.3
+    ]
+   ],
+   "wanderschuhe herren": [
+    [
+     "https://luxestyle.ch/collections/wanderschuhe-trekking",
+     3585,
+     9.3
+    ],
+    [
+     "https://luxestyle.ch/collections/herren-wanderschuhe",
+     21,
+     19.9
+    ]
+   ],
+   "wanderstiefel": [
+    [
+     "https://luxestyle.ch/collections/wanderschuhe-trekking",
+     25,
+     16.5
+    ]
+   ],
+   "warmluftbürste für feines haar": [
+    [
+     "https://luxestyle.ch/collections/haartrockner-warmluft",
+     12,
+     3.2
+    ],
+    [
+     "https://luxestyle.ch/products/elektrische-rotierende-warmluftburste-611900",
+     6,
+     6.3
+    ]
+   ],
+   "was ist handkamera filmen": [
+    [
+     "https://luxestyle.ch/products/handheld-kamera-fur-sport-outdoor-622700",
+     14,
+     6.9
+    ]
+   ],
+   "wasserhahnschutz kind": [
+    [
+     "https://luxestyle.ch/products/wasserhahn-schutz-fur-babys-024064",
+     10,
+     9.1
+    ]
+   ],
+   "yoga hosen": [
+    [
+     "https://luxestyle.ch/collections/damen-sport-yogahosen",
+     13,
+     19.2
+    ]
+   ]
+  },
+  "fenster_28t": [
+   "2026-11-27",
+   "2026-12-24"
+  ],
+  "fenster_7t": [
+   "2026-12-18",
+   "2026-12-24"
+  ],
+  "kennzahlen": {
+   "ch_anteil_prozent": 89.3,
+   "impr_28t": 34329,
+   "impr_7t": [
+    10708,
+    8600
+   ],
+   "klicks_28t": 187,
+   "klicks_7t": [
+    20,
+    44
+   ],
+   "klicks_gratis_eintrag_28t": 21,
+   "seiten_mit_klick_28t": 107,
+   "staerkste_seite_prozent": 20.4
+  },
+  "titel_zeilen": [
+   [
+    "https://luxestyle.ch/collections/wanderschuhe-trekking",
+    "wanderschuhe herren",
+    3585,
+    0,
+    9.3
+   ],
+   [
+    "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+    "rizinusöl wickel",
+    366,
+    5,
+    8.6
+   ],
+   [
+    "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+    "rizinusöl wickel bauch",
+    66,
+    3,
+    7.9
+   ],
+   [
+    "https://luxestyle.ch/products/sport-sonnenbrille-velo-outdoor-radsport",
+    "fahrrad sonnenbrillen",
+    44,
+    0,
+    10.6
+   ],
+   [
+    "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+    "rizinusöl wickel",
+    41,
+    0,
+    14.2
+   ],
+   [
+    "https://luxestyle.ch/collections/sub-aroma-diffuser",
+    "duftlampen",
+    41,
+    0,
+    19.1
+   ],
+   [
+    "https://luxestyle.ch/products/prinzessinnen-schuhe-mit-glitzer-fur-madchen-958144",
+    "glitzerschuhe",
+    40,
+    0,
+    9.4
+   ],
+   [
+    "https://luxestyle.ch/collections/inline-skates-rollschuhe",
+    "skating shoes",
+    37,
+    0,
+    11.7
+   ],
+   [
+    "https://luxestyle.ch/collections/herren-winterschuhe",
+    "mens winter shoes",
+    34,
+    0,
+    12.2
+   ],
+   [
+    "https://luxestyle.ch/collections/wanderschuhe-trekking",
+    "trekkingschuhe",
+    30,
+    0,
+    15.6
+   ],
+   [
+    "https://luxestyle.ch/products/automatische-herrenuhr-mit-doppelfunktionskale-632800",
+    "automatikuhren",
+    29,
+    0,
+    2.9
+   ],
+   [
+    "https://luxestyle.ch/products/herren-leder-schuhe-615100",
+    "lederschuhe",
+    28,
+    0,
+    13.1
+   ],
+   [
+    "https://luxestyle.ch/blogs/ratgeber/luftreiniger-ratgeber-bessere-raumluft-fur-allergiker",
+    "luftreiniger pollen",
+    27,
+    0,
+    13.3
+   ],
+   [
+    "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+    "rizinusöl wickel über nacht",
+    25,
+    0,
+    13.1
+   ],
+   [
+    "https://luxestyle.ch/collections/wanderschuhe-trekking",
+    "wanderstiefel",
+    25,
+    0,
+    16.5
+   ],
+   [
+    "https://luxestyle.ch/products/flower-knows-unicorn-relief-puder-blush-203584",
+    "flower knows schweiz",
+    25,
+    0,
+    4.8
+   ],
+   [
+    "https://luxestyle.ch/collections/wanderschuhe-trekking",
+    "hiking schuhe herren",
+    23,
+    0,
+    15.0
+   ],
+   [
+    "https://luxestyle.ch/products/herren-leder-schuhe-615100",
+    "lederschuh",
+    23,
+    0,
+    14.0
+   ],
+   [
+    "https://luxestyle.ch/collections/herren-wanderschuhe",
+    "wanderschuhe herren",
+    21,
+    0,
+    19.9
+   ],
+   [
+    "https://luxestyle.ch/products/transparente-baotou-schuhe-mit-strass-schnalle-626944",
+    "strassenschuhe",
+    21,
+    0,
+    3.9
+   ],
+   [
+    "https://luxestyle.ch/products/ambiente-luftbefeuchter-005440",
+    "befeuchter",
+    20,
+    0,
+    17.1
+   ],
+   [
+    "https://luxestyle.ch/products/mannlicher-business-rucksack-mit-20-35l-kapazi-348160",
+    "herrenrucksack",
+    20,
+    0,
+    2.1
+   ],
+   [
+    "https://luxestyle.ch/products/shirt-zum-selbstgestalten",
+    "impression tee shirt",
+    20,
+    0,
+    7.2
+   ],
+   [
+    "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+    "rizinusöl-wickel über nacht",
+    18,
+    0,
+    11.7
+   ],
+   [
+    "https://luxestyle.ch/products/kapuzenpullover-fur-herren-625200",
+    "männer hoodie",
+    18,
+    0,
+    7.1
+   ],
+   [
+    "https://luxestyle.ch/collections/herren-hosen-cargo",
+    "cargo pants",
+    17,
+    0,
+    17.4
+   ],
+   [
+    "https://luxestyle.ch/products/notfallradio-mit-solar-und-handkurbel-610700",
+    "kurbelradio",
+    17,
+    0,
+    11.8
+   ],
+   [
+    "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+    "rizinusöl wickel kaufen",
+    17,
+    1,
+    4.8
+   ],
+   [
+    "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+    "rizinusöl wickel schweiz",
+    17,
+    0,
+    2.7
+   ],
+   [
+    "https://luxestyle.ch/products/smart-sportarmband-mit-digitaler-zeitanzeige-704896",
+    "digitalarmbanduhr",
+    17,
+    0,
+    4.9
+   ],
+   [
+    "https://luxestyle.ch/products/grosser-80l-trekking-rucksack-216064",
+    "backpacker rucksack",
+    16,
+    0,
+    11.4
+   ],
+   [
+    "https://luxestyle.ch/",
+    "luxestyle",
+    15,
+    12,
+    1.0
+   ],
+   [
+    "https://luxestyle.ch/products/elektrische-rotationszahnburste-mit-usb-ladung-535360",
+    "rotierende zahnbürste",
+    15,
+    0,
+    11.3
+   ],
+   [
+    "https://luxestyle.ch/products/outdoor-wanderrucksack-60-l-wasserdicht-638800",
+    "backpacker rucksack",
+    15,
+    0,
+    11.5
+   ],
+   [
+    "https://luxestyle.ch/products/samt-schmuckbox-fur-armbander-halsketten-613700",
+    "schmuckbox",
+    15,
+    0,
+    12.7
+   ],
+   [
+    "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+    "automatische futterstation katzen nassfutter",
+    15,
+    0,
+    8.7
+   ],
+   [
+    "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+    "katzenfutterspender",
+    15,
+    0,
+    8.1
+   ],
+   [
+    "https://luxestyle.ch/collections/glaetteisen-glaettkaemme",
+    "glätteisen für nasse haare",
+    14,
+    0,
+    4.5
+   ],
+   [
+    "https://luxestyle.ch/collections/haartrockner-warmluft",
+    "föhnbürste",
+    14,
+    0,
+    11.9
+   ],
+   [
+    "https://luxestyle.ch/products/automatik-armbanduhr-edelstahl-44-mm-002176",
+    "automatikuhren",
+    14,
+    0,
+    1.0
+   ],
+   [
+    "https://luxestyle.ch/products/handheld-kamera-fur-sport-outdoor-622700",
+    "was ist handkamera filmen",
+    14,
+    0,
+    6.9
+   ],
+   [
+    "https://luxestyle.ch/collections/damen-sport-yogahosen",
+    "yoga hosen",
+    13,
+    0,
+    19.2
+   ],
+   [
+    "https://luxestyle.ch/collections/herren-aktentaschen",
+    "businesstasche",
+    13,
+    0,
+    19.5
+   ],
+   [
+    "https://luxestyle.ch/collections/kulturbeutel-organizer",
+    "kulturbeutel",
+    13,
+    0,
+    18.8
+   ],
+   [
+    "https://luxestyle.ch/collections/wanderschuhe-trekking",
+    "trekkingschuhe herren",
+    13,
+    0,
+    19.1
+   ],
+   [
+    "https://luxestyle.ch/fr/products/gro-e-aufbewahrungs-tasche-605800",
+    "aufbewahrungstasche xxl",
+    13,
+    0,
+    11.7
+   ],
+   [
+    "https://luxestyle.ch/products/3-in-1-saugroboter-fur-alle-boden-630200",
+    "putzroboter",
+    13,
+    0,
+    18.8
+   ],
+   [
+    "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+    "rizinusöl-wickel",
+    13,
+    0,
+    9.5
+   ],
+   [
+    "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+    "futterspender katze",
+    13,
+    0,
+    13.5
+   ],
+   [
+    "https://luxestyle.ch/collections/haartrockner-warmluft",
+    "hot air styler",
+    12,
+    0,
+    13.1
+   ],
+   [
+    "https://luxestyle.ch/collections/haartrockner-warmluft",
+    "warmluftbürste für feines haar",
+    12,
+    0,
+    3.2
+   ],
+   [
+    "https://luxestyle.ch/collections/personalisierte-ketten",
+    "kette personalisieren",
+    12,
+    0,
+    18.8
+   ],
+   [
+    "https://luxestyle.ch/collections/westen-gilets",
+    "strickweste herren",
+    12,
+    0,
+    13.5
+   ],
+   [
+    "https://luxestyle.ch/products/elektrische-nudelmaschine-mit-13-formen-010880",
+    "nudelteigmaschine",
+    12,
+    0,
+    6.1
+   ],
+   [
+    "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+    "rizinusöl bauchwickel",
+    12,
+    0,
+    12.6
+   ],
+   [
+    "https://luxestyle.ch/products/umhangetasche-messenger-626700",
+    "messenger bag",
+    12,
+    0,
+    15.3
+   ],
+   [
+    "https://luxestyle.ch/collections/glaetteisen-locken-foehn",
+    "lockeneisen",
+    11,
+    0,
+    16.5
+   ],
+   [
+    "https://luxestyle.ch/collections/haartrockner-warmluft",
+    "haar styler",
+    11,
+    0,
+    8.5
+   ],
+   [
+    "https://luxestyle.ch/collections/herren-hosen-cargo",
+    "stretch cargohose",
+    11,
+    0,
+    18.8
+   ],
+   [
+    "https://luxestyle.ch/collections/kinder-lauflernschuhe",
+    "babyschuhe winter",
+    11,
+    0,
+    11.3
+   ],
+   [
+    "https://luxestyle.ch/products/holzarmbanduhr-mit-drei-augen-472e95",
+    "holzarmbanduhr",
+    11,
+    0,
+    15.5
+   ],
+   [
+    "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+    "rizinusöl-darmwickel set",
+    11,
+    0,
+    10.9
+   ],
+   [
+    "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+    "elektrischer futterspender katze",
+    11,
+    0,
+    11.1
+   ],
+   [
+    "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+    "futterautomat katze kaufen",
+    11,
+    0,
+    4.5
+   ],
+   [
+    "https://luxestyle.ch/",
+    "lux style",
+    10,
+    0,
+    7.1
+   ],
+   [
+    "https://luxestyle.ch/collections/beauty-haar",
+    "glätteisen für große locken",
+    10,
+    0,
+    5.0
+   ],
+   [
+    "https://luxestyle.ch/collections/glaetteisen-glaettkaemme",
+    "haarglätter akku",
+    10,
+    0,
+    12.9
+   ],
+   [
+    "https://luxestyle.ch/collections/trinkflaschen-sport",
+    "trinkflaschen",
+    10,
+    0,
+    20.9
+   ],
+   [
+    "https://luxestyle.ch/products/elektrische-schallzahnburste-fur-sie-ihn-b69753",
+    "vollautomatische zahnbürste",
+    10,
+    0,
+    5.5
+   ],
+   [
+    "https://luxestyle.ch/products/glatteisen-fur-trockenes-und-nasses-haar-281472",
+    "haarglätter akku",
+    10,
+    0,
+    11.7
+   ],
+   [
+    "https://luxestyle.ch/products/halbrunde-tischlampe-mit-verstellbarem-schirm-620400",
+    "halbmond lampe",
+    10,
+    0,
+    1.5
+   ],
+   [
+    "https://luxestyle.ch/products/langes-abendkleid-mit-v-ausschnitt-627300",
+    "damenkleid elegant",
+    10,
+    0,
+    7.8
+   ],
+   [
+    "https://luxestyle.ch/products/stilettos-mit-cut-out-detail-603500",
+    "stiletto",
+    10,
+    0,
+    12.6
+   ],
+   [
+    "https://luxestyle.ch/products/wasserhahn-schutz-fur-babys-024064",
+    "wasserhahnschutz kind",
+    10,
+    0,
+    9.1
+   ]
+  ],
+  "woche": null
+ },
+ "merchant": {
+  "abgelehnt_gesamt": 127,
+  "angebote_28t": [
+   [
+    "16592643817863",
+    "Rizinusöl-Wickel Set Schweiz: Bauch & Nacken | LuxeStyle Schwarz / Bauchwickel · Klett",
+    292,
+    13
+   ],
+   [
+    "16592643817863",
+    "Rizinusöl-Wickel Schweiz: Bauch & Nacken | LuxeStyle Schwarz / Bauchwickel · Klett",
+    234,
+    16
+   ],
+   [
+    "16789755593095",
+    "Business-Armbanduhr – mechanisch, wasserdicht 30 m | LuxeStyle CH Schwarz",
+    144,
+    0
+   ],
+   [
+    "15427283157377",
+    "T-Shirt bedrucken Schweiz · mit Foto oder Motiv | LuxeStyle Weiss / S",
+    142,
+    0
+   ],
+   [
+    "16754749309319",
+    "Automatik-Mechanische Herrenarmbanduhr | LuxeStyle CH Rot",
+    136,
+    0
+   ],
+   [
+    "16789755593095",
+    "Business-Armbanduhr – mechanisch, wasserdicht 30 m | LuxeStyle CH Gold-Blau",
+    129,
+    0
+   ],
+   [
+    "16789755593095",
+    "Business-Armbanduhr – mechanisch, wasserdicht 30 m | LuxeStyle CH Bicolor Gold und Schwarz",
+    88,
+    0
+   ],
+   [
+    "15503124562305",
+    "GPS-Tracker mit Gesundheitsfunktionen | LuxeStyle CH Rot",
+    51,
+    0
+   ],
+   [
+    "16592643817863",
+    "Rizinusöl-Wickel wiederverwendbar für Bauch und Nacken, Stoff mit Schwarz / Bauchwickel · Klett",
+    45,
+    2
+   ],
+   [
+    "15503124562305",
+    "GPS-Tracker mit Gesundheitsfunktionen | LuxeStyle CH Schwarz",
+    38,
+    0
+   ],
+   [
+    "15443496927617",
+    "Fitness-Tracker «ActiveBand» · Herzfrequenz | LuxeStyle CH Roségold Magnetband",
+    34,
+    0
+   ],
+   [
+    "16592643817863",
+    "Rizinusöl-Wickel Set Schweiz: Bauch & Nacken | LuxeStyle Rosa / Nackenwickel",
+    31,
+    0
+   ],
+   [
+    "15525501534593",
+    "Analoguhr mit Edelstahlarmband | LuxeStyle CH Rose / Schwarz / Mann",
+    27,
+    0
+   ],
+   [
+    "16592643817863",
+    "Rizinusöl-Wickel für Bauch oder Nacken – einzeln oder als Set Schwarz / Bauchwickel · Klett",
+    26,
+    2
+   ],
+   [
+    "15443496927617",
+    "Fitness-Tracker «ActiveBand» · Herzfrequenz | LuxeStyle CH Roségold Stahlband",
+    23,
+    0
+   ],
+   [
+    "15443496927617",
+    "Fitness-Tracker «ActiveBand» mit Herzfrequenz und Schrittzähler Roségold Stahlband",
+    0,
+    1
+   ],
+   [
+    "15447876174209",
+    "Schrittzähler Armband Smart Fitness mit LED | LuxeStyle Grün",
+    0,
+    1
+   ],
+   [
+    "15449077940609",
+    "SANDA Herren Sportuhr mit Wecker und Licht | LuxeStyle CH Orange",
+    0,
+    1
+   ],
+   [
+    "15453724541313",
+    "Schrittzähler-Ring mit Herzfrequenz- und... Rosa / 7",
+    0,
+    1
+   ],
+   [
+    "15479467573633",
+    "Wasserdichte Smartwatch mit HD Dual-Kamera | LuxeStyle CH Schwarz 216GB",
+    0,
+    2
+   ],
+   [
+    "15494253314433",
+    "Outdoor-Rucksack 50L – Wandern, Camping, Reisen | LuxeStyle Himmelblau",
+    0,
+    1
+   ],
+   [
+    "15495239926145",
+    "Exquisite Herren Quarzuhr | LuxeStyle CH Vollgold, Schwarze Oberfläche",
+    0,
+    1
+   ],
+   [
+    "15495398916481",
+    "Kabelloser Keramik-Lockenstab für unterwegs | LuxeStyle CH Grau",
+    0,
+    1
+   ],
+   [
+    "15497447473537",
+    "2-in-1 Akku Glätt- und Lockenbürste | LuxeStyle CH Schwarz",
+    0,
+    2
+   ],
+   [
+    "15497448653185",
+    "Organizer-Tasche für Häkelzubehör | LuxeStyle CH Armeegrün",
+    0,
+    1
+   ],
+   [
+    "15500506923393",
+    "Mini-Dampfkochtopf 2L Orange | LuxeStyle CH 2L Orange",
+    0,
+    1
+   ],
+   [
+    "15506289688961",
+    "GPS-Haustier-Tracker für Katzen und Hunde | LuxeStyle CH Schwarz",
+    0,
+    4
+   ],
+   [
+    "15508202586497",
+    "Flower Knows Unicorn Relief Puder-Blush | LuxeStyle CH Honigsüßtee",
+    0,
+    1
+   ],
+   [
+    "15508424163713",
+    "Smartwatch für Kinder mit Herzfrequenz- & Schlaf-Tracking | LuxeStyle Blau",
+    0,
+    1
+   ],
+   [
+    "15509390950785",
+    "Smartwatch mit integrierten Bluetooth Kopfhörern | LuxeStyle CH Schwarz",
+    0,
+    1
+   ],
+   [
+    "15509391212929",
+    "Mechanische Automatikuhr im Casual-Stil | LuxeStyle CH Schwarz",
+    0,
+    1
+   ],
+   [
+    "15516100788609",
+    "Smartwatch für Senioren mit GPS und 4G | LuxeStyle CH",
+    0,
+    1
+   ],
+   [
+    "15519834341761",
+    "Kinder GPS Smartwatch 4G mit WiFi | LuxeStyle CH Violett",
+    0,
+    1
+   ],
+   [
+    "15519839846785",
+    "Faltbare Drohne mit fester Flughöhe | LuxeStyle CH 200W Weitwinkelobjektiv",
+    0,
+    1
+   ],
+   [
+    "15522128920961",
+    "Automatische Skelett-Damenuhr | LuxeStyle CH",
+    0,
+    1
+   ],
+   [
+    "15524695835009",
+    "Smartwatch Dual Kamera 4G mit Herzfrequenz | LuxeStyle CH 4 64G Schwarz",
+    0,
+    1
+   ],
+   [
+    "15525189943681",
+    "ZEESEA Lidschatten-Palette 16 Farben | LuxeStyle CH Modell 2",
+    0,
+    1
+   ],
+   [
+    "15525231559041",
+    "Holzuhr für Herren – Quarz, 50 mm Zifferblatt | LuxeStyle CH Hell",
+    0,
+    1
+   ],
+   [
+    "15525513232769",
+    "Zwei-Wege-Ortungsgerät für Kinder | LuxeStyle CH",
+    0,
+    1
+   ],
+   [
+    "16592643817863",
+    "Rizinusöl-Wickel Set für Bauch & Nacken kaufen | LuxeStyle Schwarz / Bauchwickel · Klett",
+    0,
+    1
+   ],
+   [
+    "16612780016007",
+    "Kinder-Telefonuhr mit vielen Sprachen | LuxeStyle CH Rosa",
+    0,
+    2
+   ],
+   [
+    "16616518386055",
+    "Kabelloses Gamepad mit Ladehafen | LuxeStyle CH Blau",
+    0,
+    1
+   ],
+   [
+    "16656725737863",
+    "Automatik-Mechanik-Uhr mit Lederarmband | LuxeStyle CH Braun Weiss",
+    0,
+    1
+   ],
+   [
+    "16732213379463",
+    "Gaming-Controller mit RGB-Beleuchtung | LuxeStyle CH",
+    0,
+    1
+   ]
+  ],
+  "feed_labels": {
+   "CHF_99383214465": 216
+  },
+  "fenster_7t": [
+   "2026-12-20",
+   "2026-12-26"
+  ],
+  "import_warten": 0,
+  "import_warten_de": 0,
+  "kennzahlen": {
+   "abgelehnt_lebend": 25,
+   "abgelehnt_lebend_de": 12,
+   "bezahlt_klicks_7t": [
+    59,
+    85
+   ],
+   "feed_sprachen": 3,
+   "gratis_impr_7t": [
+    1138,
+    639
+   ],
+   "gratis_klicks_7t": [
+    4,
+    5
+   ],
+   "konto_probleme": 0,
+   "versand_veraltet_prozent": null
+  },
+  "klassen": {
+   "image_unwanted_overlays": {
+    "de": 12,
+    "fr": 8,
+    "it": 9,
+    "jung48": 0,
+    "pids": [
+     "15448821498241",
+     "15448946704769",
+     "15450835943809",
+     "15450847805825",
+     "15450848657793",
+     "15495048495489",
+     "15509836661121"
+    ],
+    "produkte": 7
+   },
+   "live_animals_policy_violation": {
+    "de": 0,
+    "fr": 3,
+    "it": 1,
+    "jung48": 0,
+    "pids": [
+     "15448947097985",
+     "15453998940545"
+    ],
+    "produkte": 2
+   },
+   "tobacco_policy_violation": {
+    "de": 0,
+    "fr": 3,
+    "it": 5,
+    "jung48": 0,
+    "pids": [
+     "15448930386305",
+     "15493919768961",
+     "15503090450817",
+     "16825857999239"
+    ],
+    "produkte": 4
+   }
+  },
+  "sprachen": [
+   "de",
+   "fr",
+   "it"
+  ],
+  "wartezustand": {}
+ },
+ "quelle": {
+  "ga4": "HYPD google_analytics_run_report properties/561291627",
+  "gsc": "OpenSEO get_search_console_performance 2026-11-27–2026-12-24",
+  "merchant": "HYPD merchant_center_* Konto 5797470070",
+  "shopify": "tools/google_daten_stand.py --shopify"
+ },
+ "shopify": {
+  "ab": "2026-12-15",
+  "abruf_utc": "2026-12-27T23:12:20Z",
+  "bestellungen": [
+   {
+    "erstellt": "2026-12-16T08:41:00Z",
+    "id": "19279776055687",
+    "landeseite_host": "",
+    "name": "#1064",
+    "quelle": "shopify_draft_order",
+    "storniert": false,
+    "zwischensumme": 104.9
+   },
+   {
+    "erstellt": "2026-12-16T09:52:45Z",
+    "id": "19280024732039",
+    "landeseite_host": "luxestyle.ch",
+    "name": "#1065",
+    "quelle": "web",
+    "storniert": false,
+    "zwischensumme": 19.71
+   },
+   {
+    "erstellt": "2026-12-16T19:56:35Z",
+    "id": "19282348114311",
+    "landeseite_host": "luxestyle.ch",
+    "name": "#1066",
+    "quelle": "shopify_draft_order",
+    "storniert": true,
+    "zwischensumme": 65.87
+   },
+   {
+    "erstellt": "2026-12-17T18:35:36Z",
+    "id": "19286590914951",
+    "landeseite_host": "shop.app",
+    "name": "#1067",
+    "quelle": "web",
+    "storniert": false,
+    "zwischensumme": 25.9
+   },
+   {
+    "erstellt": "2026-12-17T20:59:00Z",
+    "id": "19287139352967",
+    "landeseite_host": "",
+    "name": "#1068",
+    "quelle": "3890849",
+    "storniert": false,
+    "zwischensumme": 15.9
+   },
+   {
+    "erstellt": "2026-12-22T07:02:59Z",
+    "id": "19300631347591",
+    "landeseite_host": "luxestyle.ch",
+    "name": "#1069",
+    "quelle": "web",
+    "storniert": false,
+    "zwischensumme": 33.07
+   },
+   {
+    "erstellt": "2026-12-23T15:15:35Z",
+    "id": "19304709947783",
+    "landeseite_host": "luxestyle.ch",
+    "name": "#1070",
+    "quelle": "web",
+    "storniert": false,
+    "zwischensumme": 30.51
+   },
+   {
+    "erstellt": "2026-12-24T17:03:22Z",
+    "id": "19307868258695",
+    "landeseite_host": "luxestyle.ch",
+    "name": "#1071",
+    "quelle": "web",
+    "storniert": false,
+    "zwischensumme": 53.8
+   },
+   {
+    "erstellt": "2026-12-25T22:01:58Z",
+    "id": "19311281111431",
+    "landeseite_host": "luxestyle.ch",
+    "name": "#1072",
+    "quelle": "web",
+    "storniert": false,
+    "zwischensumme": 51.8
+   }
+  ],
+  "landeseiten": [
+   [
+    "/",
+    81,
+    10,
+    1,
+    0.198,
+    292.5
+   ],
+   [
+    "/collections/premium-schmuck",
+    78,
+    0,
+    0,
+    0.949,
+    4.4
+   ],
+   [
+    "/collections/weihnachtspyjama-familie",
+    45,
+    2,
+    0,
+    0.511,
+    83.4
+   ],
+   [
+    "/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+    39,
+    4,
+    1,
+    0.795,
+    42.2
+   ],
+   [
+    "/collections/uhren-auswahl",
+    32,
+    0,
+    0,
+    0.688,
+    16.3
+   ],
+   [
+    "/products/hundelange-aus-braunem-faux-mink-wolle-601600",
+    23,
+    0,
+    0,
+    0.913,
+    15.7
+   ],
+   [
+    "/products/herren-uhr-mit-automatikwerk-614000",
+    19,
+    0,
+    0,
+    0.789,
+    72.8
+   ],
+   [
+    "/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+    19,
+    1,
+    0,
+    0.895,
+    39.5
+   ],
+   [
+    "/products/4g-kinder-smartwatch-mit-gps-und-videoanruf-132544",
+    18,
+    0,
+    0,
+    0.889,
+    26.3
+   ],
+   [
+    "/products/fitness-tracker-activeband-herzfrequenz-schrit-635800",
+    14,
+    0,
+    0,
+    0.857,
+    5.9
+   ],
+   [
+    "/products/led-wasserwellen-projektionsleuchte-677504",
+    14,
+    1,
+    1,
+    0.786,
+    28.6
+   ],
+   [
+    "/collections/kinder-familien-looks",
+    14,
+    2,
+    0,
+    0.286,
+    98.6
+   ],
+   [
+    "/products/fritteuse-mit-sieb-b05e9b",
+    13,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/products/smartwatch-fur-senioren-mit-gps-und-4g-180352",
+    12,
+    0,
+    0,
+    0.75,
+    17.6
+   ],
+   [
+    "/products/herren-quarz-armbanduhr-quadratisch-996672",
+    12,
+    0,
+    0,
+    0.75,
+    4.0
+   ],
+   [
+    "/products/herren-quarzuhr-mit-chronograph-und-kalender-712256",
+    12,
+    0,
+    0,
+    0.833,
+    52.4
+   ],
+   [
+    "/products/multifunktionale-sport-chronograph-uhr-693120",
+    11,
+    1,
+    0,
+    0.545,
+    203.8
+   ],
+   [
+    "/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200",
+    11,
+    1,
+    0,
+    0.636,
+    95.2
+   ],
+   [
+    "/products/herrenuhr-executive-business-quarz",
+    11,
+    0,
+    0,
+    0.727,
+    22.7
+   ],
+   [
+    "/fr/products/herren-stehkragenjacke-mit-reissverschluss-612900",
+    11,
+    0,
+    0,
+    0.909,
+    144.1
+   ],
+   [
+    "/fr/products/herren-langarm-poloshirts-im-3er-pack-627600",
+    11,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/search",
+    10,
+    0,
+    0,
+    0.0,
+    169.7
+   ],
+   [
+    "/fr/products/herren-loafer-625100",
+    10,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/fr/products/herren-freizeithemden-langarm-gestreift-aus-ba-606800",
+    10,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/products/musik-player-ee1d09",
+    9,
+    0,
+    0,
+    0.778,
+    3.3
+   ],
+   [
+    "/it/products/herren-hemd-bugelfrei-mit-langen-armeln-605500",
+    9,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/it/products/anzug-mit-fasnachtsmotiven-fur-herren-629200",
+    9,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/it/products/herrenhemd-langarm-605000",
+    9,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/it/products/kleidungsstuck-607100",
+    9,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/products/plusch-berner-sennenhund-70-cm-fga41665",
+    9,
+    0,
+    0,
+    0.778,
+    13.8
+   ],
+   [
+    "/products/kurze-herren-steppjacke-mit-stehkragen-oder-ka-605000",
+    9,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/fr/products/herren-langarmhemd-aus-elastischem-polyester-604300",
+    8,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/collections/kochutensilien-sets",
+    8,
+    0,
+    0,
+    0.5,
+    60.9
+   ],
+   [
+    "/collections/kinder-familie-weihnachten",
+    8,
+    2,
+    0,
+    0.125,
+    55.2
+   ],
+   [
+    "/products/herren-cargo-hose-trail-multi-pocket-outdoor",
+    8,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/fr/products/retro-kurzarm-hemd-im-hong-kong-stil-600000",
+    8,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/it/products/herren-langarmshirt-mit-stehkragen-und-karomus-604300",
+    8,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/collections/personalisierte-ketten",
+    8,
+    1,
+    0,
+    0.375,
+    99.5
+   ],
+   [
+    "/fr/collections/premium-schmuck",
+    8,
+    0,
+    0,
+    0.875,
+    5.5
+   ],
+   [
+    "/fr/products/herren-langarmshirt-mit-stehkragen-und-karomus-604300",
+    8,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/it/products/herren-freizeithemden-langarm-gestreift-aus-ba-606800",
+    8,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/collections/damen-jacken-kunstfell",
+    8,
+    0,
+    0,
+    0.375,
+    49.0
+   ],
+   [
+    "/fr/products/sandalen-mit-blockabsatz-und-strickgewebe-605800",
+    7,
+    0,
+    0,
+    0.857,
+    125.9
+   ],
+   [
+    "/it/products/patchwork-gedruckter-button-suspender-jumpsuit-961920",
+    7,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/products/herrenhemd-langarm-605000",
+    7,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/fr/products/grobstrickpullover-mit-puffaermeln-638600",
+    7,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/it/products/gestreiftes-herrenhemd-mit-digitaldruck-609100",
+    7,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/it/products/langarmshirt-mit-uv-schutz-aus-milchsilikon-624900",
+    7,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/it/products/casual-fashion-langesleeve-t-shirt-615800",
+    7,
+    0,
+    0,
+    1.0,
+    0.0
+   ],
+   [
+    "/fr/products/gestreiftes-kurzarm-hemd-cardigan-fur-herren-629600",
+    7,
+    0,
+    0,
+    1.0,
+    0.0
+   ]
+  ]
+ },
+ "version": 1
+}

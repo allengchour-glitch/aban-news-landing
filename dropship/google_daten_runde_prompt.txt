@@ -57,7 +57,8 @@ HARTE GRENZEN (jeder Lauf)
       merchant_center_get_product_performance {merchantCenterId, startDate H−14, endDate H−8, segments ["marketing_method"]}   → Fenster «vorwoche»
       → "leistung_summe": {"7t": [["ORGANIC",clicks,impressions],["ADS",clicks,impressions]], "vorwoche": [["ORGANIC",…],["ADS",…]]}
         (Zeilen so abschreiben, wie sie kommen; fehlt eine Methode, ihre Zeile weglassen; kommt eine Methode zweimal, beide Zeilen angeben).
-      Das Werkzeug vergleicht die Tageszeilen mit diesen Summen: Klicks exakt, Impressionen ± max(2; 0,1 %).
+      Das Werkzeug vergleicht die Tageszeilen mit diesen Summen: Klicks exakt, Impressionen ± max(2; 0,1 %). Lässt Google einen Gratis-Tag ganz weg
+      (sehr wenig Einblendungen, z. B. 21.12.2026), darf die Summe je fehlendem Tag bis 25 höher sein; den Tag NICHT von Hand ergänzen.
    d) merchant_center_get_product_performance {merchantCenterId, startDate H−28, endDate G, segments ["offer_id","title","marketing_method"],
       orderBy "impressions", orderDirection "DESC", limit 1000}
       → "angebote_28t": alle Zeilen mit marketingMethod ORGANIC und impressions ≥ 20 oder clicks ≥ 1:
@@ -85,14 +86,15 @@ HARTE GRENZEN (jeder Lauf)
       → "seiten_7t": [...], "seiten_vorwoche": [...] (beide oder keines).
 
 4. GOOGLE ANALYTICS (HYPD google_analytics_run_report, propertyId "properties/561291627"; nacheinander, nicht parallel)
-   a) Tage: dateRanges [{startDate "14daysAgo", endDate "yesterday"}], dimensions ["date"], metrics ["sessions","userEngagementDuration","addToCarts"],
+   a) Tage: dateRanges [{startDate "<H−14>", endDate "<G>"}] als feste Daten JJJJ-MM-TT — NIE "14daysAgo"/"yesterday": GA4 rechnet in Zürcher Zeit und
+      liefert ab 23:00 UTC (Sommer 22:00) schon den nächsten Tag (27.12.2026 abgelehnt: «liegt nach gestern»). dimensions ["date"], metrics ["sessions","userEngagementDuration","addToCarts"],
       dimensionFilter {filter {fieldName "country", inListFilter {values ["Switzerland","Liechtenstein"]}}}, orderBys [{dimension {dimensionName "date"}}],
       keepEmptyRows true, limit 20
       → "tage": [["JJJJ-MM-TT",sessions,userEngagementDuration,addToCarts], …] (Datum 20261221 → 2026-12-21) und
         "tage_summe": [sessions, userEngagementDuration, addToCarts] aus «totals». Das Werkzeug prüft die Quersumme: Sekunden und Warenkörbe exakt
         (Abweichung = Abschreibfehler, Exit 2). Die Sitzungssumme SCHÄTZT GA4 (gemessen 0,3–0,8 %): weicht sie mehr als 2 % ab, wird NUR GA4
         «unklar» (Exit 1), Merchant und Suche bleiben — die Tageszeilen neu abschreiben und --eintragen wiederholen.
-   b) Käufe: dateRanges [{startDate "10daysAgo", endDate "today"}], dimensions ["date","transactionId"], metrics ["ecommercePurchases","purchaseRevenue"],
+   b) Käufe: dateRanges [{startDate "<H−10>", endDate "<H>"}] (feste Daten), dimensions ["date","transactionId"], metrics ["ecommercePurchases","purchaseRevenue"],
       dimensionFilter {filter {fieldName "eventName", stringFilter {matchType "EXACT", value "purchase"}}}, limit 50
       → "kaeufe": [["<transactionId>","JJJJMMTT",ecommercePurchases,purchaseRevenue], …], "kaeufe_summe": [ecommercePurchases, purchaseRevenue] aus «totals»
         (keine Zeilen: [] und [0, 0]).

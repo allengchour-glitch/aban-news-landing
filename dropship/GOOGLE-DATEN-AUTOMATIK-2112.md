@@ -71,8 +71,8 @@ Sekunden und Warenkörbe stimmen exakt. Das Quersummen-Tor lässt deshalb bei de
 3. Search Console (OpenSEO, startDate/endDate immer ausdrücklich, E = H − 3): T1 Tage×Land, T2 Seiten (ohne Filter), T3 Anfrage×Seite
    (maxPosition 20.99, minImpressions 2); montags Seiten 7 T gegen Vorwoche.
    Eine inline gekommene letzte Seite wird als die letzten 1000 Zeilen neu geholt («DATEI@N−1000» + «ende=N»).
-4. GA4 (HYPD, properties/561291627): Tage 14daysAgo…yesterday (CH/LI, sessions, userEngagementDuration, addToCarts) und
-   purchase mit transactionId 10daysAgo…today, je mit «totals».
+4. GA4 (HYPD, properties/561291627): Tage H−14 … G als feste Daten (CH/LI, sessions, userEngagementDuration, addToCarts) und
+   purchase mit transactionId H−10 … H als feste Daten, je mit «totals».
 5. `/tmp/gd/stand.json` schreiben → `--eintragen` (Exit 2 = abgelehnt, nichts geschrieben) → Schnappschuss `tools/gsc_schnappschuss.py` mit denselben
    T2-Dateien → `--arbeitslisten` → abarbeiten → `--zeile` → committen.
 
