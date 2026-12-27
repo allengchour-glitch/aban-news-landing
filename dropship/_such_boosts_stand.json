@@ -39,6 +39,16 @@
   ],
   "handle": "spray-trinkflasche-fur-sport-freizeit-972288"
  },
+ "gid://shopify/Product/15450836861313": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "3-in-1-wireless-ladestation-fur-apple-android-710200"
+ },
  "gid://shopify/Product/15450848493953": {
   "begriffe": [
    "tshirt männer",
@@ -60,17 +70,6 @@
   ],
   "handle": "handgelenk-trinkflasche-fur-sport-outdoor-746880"
  },
- "gid://shopify/Product/15453745054081": {
-  "begriffe": [
-   "tshirt männer",
-   "t-shirt männer",
-   "t-shirt herren",
-   "tshirt herren",
-   "herren t-shirt",
-   "männer t-shirt"
-  ],
-  "handle": "herrenhemd-638200"
- },
  "gid://shopify/Product/15454123917697": {
   "begriffe": [
    "tshirt männer",
@@ -82,16 +81,6 @@
   ],
   "handle": "herren-sommer-hundet-shirt-grossen-638000"
  },
- "gid://shopify/Product/15454161994113": {
-  "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
-  ],
-  "handle": "buro-heizdecke-mit-bauchstutze-629500"
- },
  "gid://shopify/Product/15454196859265": {
   "begriffe": [
    "geschenk für mann",
@@ -101,17 +90,6 @@
    "geschenk für papa"
   ],
   "handle": "bluetooth-lautsprecher-mit-2-mikrofonen-fur-ou-627200"
- },
- "gid://shopify/Product/15455746425217": {
-  "begriffe": [
-   "tshirt männer",
-   "t-shirt männer",
-   "t-shirt herren",
-   "tshirt herren",
-   "herren t-shirt",
-   "männer t-shirt"
-  ],
-  "handle": "herren-retro-jacquard-plaid-weitshirt-621100"
  },
  "gid://shopify/Product/15458467479937": {
   "begriffe": [
@@ -135,7 +113,7 @@
   ],
   "handle": "kostum-arabischer-scheich-fgss8904"
  },
- "gid://shopify/Product/15469978648961": {
+ "gid://shopify/Product/15469977207169": {
   "begriffe": [
    "kostüm",
    "kostüme",
@@ -145,9 +123,9 @@
    "fasnacht kostüm",
    "karneval kostüm"
   ],
-  "handle": "tigerkostum-kinder-fgsspc2106"
+  "handle": "kostum-irischer-kobold-fgsspc2323"
  },
- "gid://shopify/Product/15469979271553": {
+ "gid://shopify/Product/15469977403777": {
   "begriffe": [
    "kostüm",
    "kostüme",
@@ -157,9 +135,9 @@
    "fasnacht kostüm",
    "karneval kostüm"
   ],
-  "handle": "kostum-sternenprinzessin-fgsspc2271"
+  "handle": "kostum-weihnachtsbaum-fgsspc2365"
  },
- "gid://shopify/Product/15469979894145": {
+ "gid://shopify/Product/15469977633153": {
   "begriffe": [
    "kostüm",
    "kostüme",
@@ -169,7 +147,19 @@
    "fasnacht kostüm",
    "karneval kostüm"
   ],
-  "handle": "kostum-skelett-mit-tutu-fgsspc2355"
+  "handle": "kostum-hexe-schwarz-weiss-fgssor9436"
+ },
+ "gid://shopify/Product/15469978354049": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "kostum-lowe-fgsspc1617"
  },
  "gid://shopify/Product/15469979992449": {
   "begriffe": [
@@ -194,18 +184,6 @@
    "karneval kostüm"
   ],
   "handle": "kostum-sonic-movie-fur-kinder-fgsspc2484b"
- },
- "gid://shopify/Product/15469980483969": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "kostum-agyptische-konigin-fgsspc6645"
  },
  "gid://shopify/Product/15469987135873": {
   "begriffe": [
@@ -239,6 +217,18 @@
   ],
   "handle": "usb-stick-flaschenoffner-aus-metall-534784"
  },
+ "gid://shopify/Product/15481396134273": {
+  "begriffe": [
+   "powerbank",
+   "power bank",
+   "powerbanks",
+   "handwärmer",
+   "handwaermer",
+   "usb handwärmer",
+   "taschenwärmer"
+  ],
+  "handle": "pinguin-mini-handwarmer-powerbank-637000"
+ },
  "gid://shopify/Product/15481712378241": {
   "begriffe": [
    "handwärmer",
@@ -269,6 +259,14 @@
   ],
   "handle": "aufblasbare-wasserliege-fur-pool-und-see-629800"
  },
+ "gid://shopify/Product/15490912682369": {
+  "begriffe": [
+   "powerbank",
+   "power bank",
+   "powerbanks"
+  ],
+  "handle": "hd-luftbild-drohne-mit-powerbank-ventilator-a3a902"
+ },
  "gid://shopify/Product/15491624370561": {
   "begriffe": [
    "staubsauger",
@@ -296,16 +294,6 @@
    "powerbanks"
   ],
   "handle": "faltbarer-handyhalter-mit-powerbank-gehause-294948"
- },
- "gid://shopify/Product/15493811634561": {
-  "begriffe": [
-   "staubsauger",
-   "handstaubsauger",
-   "akku staubsauger",
-   "mini staubsauger",
-   "autostaubsauger"
-  ],
-  "handle": "mini-usb-tisch-staubsauger-880704"
  },
  "gid://shopify/Product/15493847843201": {
   "begriffe": [
@@ -369,15 +357,6 @@
   ],
   "handle": "slim-powerbank-10000-mah-5aeb79"
  },
- "gid://shopify/Product/15498839032193": {
-  "begriffe": [
-   "kerze",
-   "kerzen",
-   "duftkerze",
-   "duftkerzen"
-  ],
-  "handle": "american-retro-black-aromatherapy-candle-624800"
- },
  "gid://shopify/Product/15500457247105": {
   "begriffe": [
    "geschenk für frau",
@@ -397,6 +376,49 @@
    "geschenk für mama"
   ],
   "handle": "skmei-fashion-damenuhr-843456"
+ },
+ "gid://shopify/Product/15501866140033": {
+  "begriffe": [
+   "pool",
+   "pools",
+   "aufstellpool",
+   "swimmingpool",
+   "poolzubehör",
+   "pool zubehör"
+  ],
+  "handle": "saubere-pool-verbindung-900672"
+ },
+ "gid://shopify/Product/15502192443777": {
+  "begriffe": [
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
+  ],
+  "handle": "quadratische-damenuhr-mit-strasssteinen-333440"
+ },
+ "gid://shopify/Product/15503908929921": {
+  "begriffe": [
+   "pool",
+   "pools",
+   "aufstellpool",
+   "swimmingpool",
+   "poolzubehör",
+   "pool zubehör"
+  ],
+  "handle": "netz-buggy-tasche-fur-poolzubehor-614200"
+ },
+ "gid://shopify/Product/15503939862913": {
+  "begriffe": [
+   "pool",
+   "pools",
+   "aufstellpool",
+   "swimmingpool",
+   "poolzubehör",
+   "pool zubehör"
+  ],
+  "handle": "reinigungs-und-entwasserungsgerat-fur-pools-932992"
  },
  "gid://shopify/Product/15506302304641": {
   "begriffe": [
@@ -438,16 +460,6 @@
   ],
   "handle": "winter-handwarmer-kissen-mit-cartoon-motiv-c420ff"
  },
- "gid://shopify/Product/15520388252033": {
-  "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
-  ],
-  "handle": "2-in-1-glatteisen-lockenstab-mit-display-590400"
- },
  "gid://shopify/Product/15522697216385": {
   "begriffe": [
    "geschenk für mann",
@@ -467,15 +479,6 @@
   ],
   "handle": "niedliches-plusch-lendenkissen-mit-handwarmer-12e549"
  },
- "gid://shopify/Product/15524159357313": {
-  "begriffe": [
-   "handwärmer",
-   "handwaermer",
-   "usb handwärmer",
-   "taschenwärmer"
-  ],
-  "handle": "travel-box-handwarmer-mit-usb-ladefunktion-030976"
- },
  "gid://shopify/Product/15524699767169": {
   "begriffe": [
    "geschenk für frau",
@@ -486,24 +489,15 @@
   ],
   "handle": "kubanische-gliederkette-mit-strass-45-cm-629400"
  },
- "gid://shopify/Product/16603356397959": {
+ "gid://shopify/Product/15525502157185": {
   "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
   ],
-  "handle": "sonnenaufgangs-wecker-mit-bluetooth-so-611800"
- },
- "gid://shopify/Product/16603988197767": {
-  "begriffe": [
-   "kerze",
-   "kerzen",
-   "duftkerze",
-   "duftkerzen"
-  ],
-  "handle": "kugelformige-aromakerze-fur-festliche-dekorati-610300"
+  "handle": "quarzuhr-fur-damen-mit-farbverlauf-a9cdbd"
  },
  "gid://shopify/Product/16604915368327": {
   "begriffe": [
@@ -524,6 +518,17 @@
   ],
   "handle": "led-kerzen-weihnachtsdeko-618300"
  },
+ "gid://shopify/Product/16608884916615": {
+  "begriffe": [
+   "tshirt männer",
+   "t-shirt männer",
+   "t-shirt herren",
+   "tshirt herren",
+   "herren t-shirt",
+   "männer t-shirt"
+  ],
+  "handle": "karo-shortshirt-mit-farbkontrast-fur-herren-608600"
+ },
  "gid://shopify/Product/16613782323591": {
   "begriffe": [
    "staubsauger",
@@ -534,6 +539,35 @@
   ],
   "handle": "kabelloser-mini-staubsauger-furs-auto-f2796b"
  },
+ "gid://shopify/Product/16615231390087": {
+  "begriffe": [
+   "staubsauger",
+   "handstaubsauger",
+   "akku staubsauger",
+   "mini staubsauger",
+   "autostaubsauger"
+  ],
+  "handle": "handstaubsauger-fur-das-auto-12v-120w-69dc26"
+ },
+ "gid://shopify/Product/16615782154631": {
+  "begriffe": [
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
+  ],
+  "handle": "schlafzimmer-nachtlicht-mit-verstellbarer-wach-637900"
+ },
+ "gid://shopify/Product/16647277052295": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "grosser-rindsleder-rucksack-fur-herren-909760"
+ },
  "gid://shopify/Product/16732099379591": {
   "begriffe": [
    "powerbank",
@@ -541,6 +575,15 @@
    "powerbanks"
   ],
   "handle": "aluminiumlegierung-powerbank-gehause-629800"
+ },
+ "gid://shopify/Product/16733173973383": {
+  "begriffe": [
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
+  ],
+  "handle": "aromatherapie-lampe-mit-duftkerzenmelter-610700"
  },
  "gid://shopify/Product/16737959641479": {
   "begriffe": [
@@ -562,6 +605,17 @@
   ],
   "handle": "duftlampe-mit-dimmbarer-kerzenlicht-base-827584"
  },
+ "gid://shopify/Product/16746387112327": {
+  "begriffe": [
+   "tshirt männer",
+   "t-shirt männer",
+   "t-shirt herren",
+   "tshirt herren",
+   "herren t-shirt",
+   "männer t-shirt"
+  ],
+  "handle": "lassiges-3d-print-shirt-fur-herren-605400"
+ },
  "gid://shopify/Product/16767342281095": {
   "begriffe": [
    "handwärmer",
@@ -571,6 +625,17 @@
   ],
   "handle": "kuschelkissen-mit-handwarmer-und-decke-cadf14"
  },
+ "gid://shopify/Product/16768885916039": {
+  "begriffe": [
+   "tshirt männer",
+   "t-shirt männer",
+   "t-shirt herren",
+   "tshirt herren",
+   "herren t-shirt",
+   "männer t-shirt"
+  ],
+  "handle": "lassiges-sportshirt-mit-rundhalsausschnitt-fur-602800"
+ },
  "gid://shopify/Product/16769577714055": {
   "begriffe": [
    "handwärmer",
@@ -579,16 +644,6 @@
    "taschenwärmer"
   ],
   "handle": "kuschelkissen-mit-handwarmer-funktion-9836bb"
- },
- "gid://shopify/Product/16804346200455": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "aufladbarer-5-d-rasierer-b03817"
  },
  "gid://shopify/Product/16813605486983": {
   "begriffe": [
@@ -609,15 +664,6 @@
   ],
   "handle": "wein-glas-aromatherapiekerze-419392"
  },
- "gid://shopify/Product/16817057399175": {
-  "begriffe": [
-   "handwärmer",
-   "handwaermer",
-   "usb handwärmer",
-   "taschenwärmer"
-  ],
-  "handle": "handwarmer-tischmatte-aus-pvc-leder-caaab4"
- },
  "gid://shopify/Product/16817537024391": {
   "begriffe": [
    "staubsauger",
@@ -627,5 +673,25 @@
    "autostaubsauger"
   ],
   "handle": "mini-tischstaubsauger-514880"
+ },
+ "gid://shopify/Product/16818549227911": {
+  "begriffe": [
+   "tshirt männer",
+   "t-shirt männer",
+   "t-shirt herren",
+   "tshirt herren",
+   "herren t-shirt",
+   "männer t-shirt"
+  ],
+  "handle": "herren-sportshirt-mit-maske-und-kapuze-616600"
+ },
+ "gid://shopify/Product/16844341313927": {
+  "begriffe": [
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
+  ],
+  "handle": "duftkerzen-set-im-quantum-conjecture-design-642700"
  }
 }
