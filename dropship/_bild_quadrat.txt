@@ -383,3 +383,10 @@
 16808248934791	tag-veraltet 754x600	Schraubendreher T8
 16808621572487	681x492 -> 681x681	Wasserzange 170 blau, 128 mm
 15470000472449	tag-veraltet 577x577	BRUDER Fliegl Dreiseitenkippanhänger mit Aufsteckb
+15470013350273	tag-veraltet 577x577	BRUDER Mack Granite Müll-LKW
+15470014005633	tag-veraltet 583x583	Spinnen-Rucksack für Süsses, Halloween
+15470014136705	tag-veraltet 549x549	BRUDER Massey Ferguson
+15470018560385	tag-veraltet 577x577	BRUDER Kuhn discover XL Scheibenegge
+15470019150209	tag-veraltet 529x529	BRUDER Zubehör: Logistik-Set
+15470019412353	tag-veraltet 582x582	Set Holztruhen
+15470021050753	tag-veraltet 604x604	BRUDER Case IH CVX 170 mit Fassanhänger
