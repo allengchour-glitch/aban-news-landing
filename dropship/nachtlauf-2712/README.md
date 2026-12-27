@@ -137,6 +137,20 @@ Warenkorb: falscher Betrag bis zum Gratisversand gefunden, Korrektur fertig, noc
 Beispiele: Der «Dreiweg-Lautsprecher» ist eine Frequenzweiche, das «Zuggeschirr» ein Halsband, das «Hunde-Gstältli mit Leine» eine Leine mit zwei Beuteln, der «Luftfilter» ein Ersatzteil ohne Gerätebezeichnung.
 Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, wozu das Teil passt), `stecker-unklar-nicht-live`, `sicherheit-kinder-nicht-live` (Heizkissen für den Kindersitz), `zulassung-fehlt-nicht-live` (Anhängerkupplung nach US-Mass), `recht-waffenzubehoer-nicht-live`, `recht-funk-nicht-live` (Videosender mit 1,2 GHz).
 
+## Nachmittag 27.12., Teil 6: Tierhalsbänder mit Strom, Fell, Kategorie-Texte
+
+| Was | Umfang | Stand |
+| --- | --- | --- |
+| Geräte mit Stromimpuls für Hunde («Drahtloser Zaun», «Bellentstörer», «Hunde-Trainer», «Hundezündung») | 4 | Entwurf, `recht-hundehalsband-nicht-live` (Art. 76 TSchV); die Importsperre kennt die Namen jetzt |
+| «Fellkragen» und «Fellmantel» ohne Angabe, ob echt oder künstlich | 80 gelesen | 46 heissen jetzt Kunstfell, Plüsch oder anders, wo Text oder Foto es belegen; 28 warten auf das Datenblatt des Lieferanten (`fell_cj.json`, nur lokal) |
+| Bessere Titelbilder aus der eigenen Galerie | 220 | live (`tb2`, `tb3`, `tb4`) |
+| Auswahl «Q17», «Q · 1 Stück», «Variante F» | 18 Artikel, 91 Werte | live, je am Foto benannt |
+| Kaufberatung für Kategorien, auf die ChatGPT Leute schickt und die bisher rund zehn Wörter hatten | 63 | live: Einleitung, vier Punkte, eine Frage, eigener Suchtext (`werkzeug/landeseiten/kattext.mjs`, Sicherung `kattext-vorher.jsonl`) |
+
+**Nicht ausgeführt:** Bei 44 Artikeln kostet die grössere Packung gleich viel wie die kleinere («1 Stück» und «2 Stück» je CHF 16.90). Das Löschen der kleineren Packung wurde vom Berechtigungssystem abgelehnt. Umkehrbarer Ersatz: die bessere Packung an die erste Stelle setzen.
+
+**Wartet auf das Ja des Besitzers (Preise):** 44 Artikel mit 170 Ausführungen haben einen offensichtlich falschen, viel zu hohen Preis, zum Beispiel ein Bilderrahmen 10 × 15 cm für CHF 1784.90 oder eine Hantel mit 2,5 kg für CHF 961.90. Ursache: Beim Import bekam jede Ausführung den Preis der teuersten. Die Liste mit Vorschlägen liegt nicht im öffentlichen Repo, sondern im Drive-Postfach.
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -184,3 +198,5 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 35. **Ein Wort bedeutet je nach Ware etwas anderes:** «Three» ist beim Sofabezug ein 3-Sitzer, «Ginger» bei Schuhen eine Farbe und beim Duftöl der Geruch. Regeln darum immer mit der Kategorie prüfen.
 36. **Der Preis passt oft zum Teil, der Name zum Gerät.** «Mechanische Tastatur im Kirschblüten-Design» für CHF 31.90 war eine einzige Tastenkappe. Wer eine ganze Warengruppe als Bildtafel ansieht, findet das in zwei Minuten; am Text allein fällt es nicht auf.
 37. **Pflichtangaben je Warengruppe:** Tastatur → Tastenbeschriftung, Ersatzteil → wofür es passt, Elektrogerät → Stecker, Bausatz → was fehlt. Fehlt die Angabe, ist die Rücksendung programmiert.
+38. **Preise nach oben prüfen, nicht nur nach unten.** Kein Artikel lag unter dem Einkauf, aber 170 Ausführungen lagen beim Doppelten bis Vierzigfachen des Üblichen. Vergleich: der mittlere Preis aller Ausführungen mit gleichem Einkauf.
+39. **«Pferdefell», «Bach», «Fell»: Wörter ohne Zusammenhang übersetzt.** Crazy-Horse-Leder ist gewachstes Rindsleder, der «Johann Sebastian Bach» im Malset war ein Bach im Herbstwald. Bei einem überraschenden Wort zuerst das Foto ansehen.
