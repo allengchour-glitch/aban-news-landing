@@ -40,6 +40,15 @@ ja('bleichcreme', 'Kojic Acid Toner & Lotion Set für Hautaufhellung');
 nein('Velohelm nach EN 1078, 56 bis 62 cm', 'Bluetooth Headset für Motorradhelme', 'Magnetische Sportbrille für Helm', 'Wasserdichter Motorrad-Rucksack mit Helm-Fach', 'Wikingerhelm mit Haaren', 'Helm Astronaut', 'Helm-Rucksack aus Nylon, wasserdicht', 'Plüsch-Überzug für den Skihelm, lustige Tiere', 'BRUDER Bauset JCB 4CX Baggerlader mit Spielhelm', 'Poster Wilhelm Tell', 'Hunde-Schwimmweste für den Alltag', 'Nackenkissen für Kindersitz', 'Sicherheitsgurt für Hunde im Auto', 'Resin-Gartenfigur Zwerg mit Kletterseil', 'Autositz-Schutzunterlage für Kindersitze', 'Tragbarer Baby-Essstuhl mit Sicherheitsgurt', 'Rutsche mit Kletterwand');
 ja('fremdstecker', 'Ladegerät mit US-Stecker', 'Lampe US Plug');
 ja('spielesammlung', 'Retro-Konsole mit 10000 Spielen'.replace('Spielen', 'Spiele'), 'Handheld mit 500 Spiele-Klassikern');
+// Vormittag 27.12.2026: Geräte am Netz, Sonnenschutz, Tritium, Babynester, Uhrenkopien
+ja('warmwasserhahn', 'Elektrischer Warmwasserhahn mit Sofortheizung', 'Kompakter Durchlauferhitzer für Küche', 'Elektrischer Wasserhahn mit Digitalanzeige', 'Elektrischer Warm- und Kaltwasserhahn', 'Instant Electric Water Heater Faucet');
+ja('sonnenschutzmittel', 'Ganzkörper Sonnencreme SPF50 mit Lichtschutz', 'BB Cream 3-in-1 mit LSF 30', 'Sonnenschutzöl für Weizenbräune', 'Gesichtssonnenschutz SPF 50 PA+++ 60 ml', 'Leichtes Sonnenschutz-Lotion');
+ja('tritium', 'Tritium Herrenuhr', 'Tritium Sportuhr'); ja('autoladestation', 'EV Ladebox mit Fahrzeug- und Haushaltsanschluss', 'Wallbox 11 kW');
+ja('babynest', 'Baby-Nestchen mit Anti-Druck-Matratze', 'Baby Schlafpositionierer', 'Keilkissen für Babys', 'Babynest mit Decke');
+ja('uhrenkopie', 'Uhr mit Aufdruck Seamaster', 'Herrenuhr Royal Oak Stil', 'Datejust Automatikuhr');
+n++; assert.equal(rechtSperre({ title: 'Business-Uhr', description: '<p>Superlative Chronometer, officially certified</p>' })[0]?.kennung, 'uhrenkopie');
+nein('Wasserhahn aus Kupfer für die Wand', 'Elektrische Munddusche mit 300-ml-Tank', 'Tragbare elektrische Dusche für Outdoor & Haushalt', 'Wasserhahn-Aufsatz mit Sensor', 'Angelschirm als Sonnenschutz für Camping und Strand', 'Sonnenschutzjacke', 'Sonnenhut mit breiter Krempe', 'Kühlende Sonnenschutzhandschuhe, touchscreenfähig',
+  'Stadium-Lampe', 'Halter für EV-Ladekabel', 'Vogelnest aus Rattan', 'Osternest aus Filz', 'Keilkissen aus Memory-Schaum', 'Uhrenarmband aus Stahl, 20 mm', 'Automatikuhr mit offenem Zifferblatt', 'Selbstbräunungstropfen für Gesicht und Körper', 'Sonnencreme-Spender zum Umhängen');
 // Beschreibung zählt nur bei eindeutigen Wörtern
 n++; assert.equal(rechtSperre({ title: 'Anzeige fürs Auto', description: '<p>Funktioniert als Radarwarner.</p>' })[0]?.kennung, 'radarwarner');
 n++; assert.deepEqual(rechtSperre({ title: 'Rucksack', description: '<p>Mit Fach für Funkgerät und Motorradhelm.</p>' }), []);

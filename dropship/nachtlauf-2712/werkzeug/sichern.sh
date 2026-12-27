@@ -27,3 +27,13 @@ for f in textlauf.mjs optneu_plan.py optneu_regeln.py optneu.mjs varurl.mjs varb
 for f in mw1.txt mw2.txt s3.txt eis.txt; do [ -f $f ] && cp $f $Z/listen/; done
 for f in mw_live.json kasch_titel.json pelz_titel.json rest27.json eis_job.json mt_fix.json tk_fix.json f5_job.json s3_live.json satin1.json bk_t.json hinweis1.json hinweis2.json hinweis3.json tb7.json tb8.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
 for f in optneu-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# Ergaenzung 27.12. vormittags: Uhren und Marken auf Fotos, Edelstein-Angaben, gemischte Auswahl geteilt
+for f in mosheet.py uhrblatt.py uhrzoom.py galzoom.py gross.mjs uhrgal.mjs uhrocr.py teilplan2.py teilen.mjs teilplan.py diaopt.py bst.mjs AUFTRAG_TITEL.md; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in s4.txt mw3.txt; do [ -f $f ] && cp $f $Z/listen/; done
+for f in s4_live.json mw3_live.json dia_t.json dia_text.json dia_opt_job.json teilplan_neu.json schweiz_text.json gen_t.json bst_opt.json bst_t.json t5_live.json t6_live.json t7_live.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+# Ergaenzung 27.12. mittags: Beschreibungen vom falschen Ding, Kategorien, Franzoesisch Fasnacht
+for f in neuschreiben.py altname.py textrest.py textbau.py texteinbau.py textfix1.py textneu.mjs anders.mjs uhrhit.py dro3.mjs katpruef.py AUFTRAG_TEXT.md; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in ../kat/AUFTRAG_KAT.md ../kat/katsetzen.mjs ../kat/katbau.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in rest5.json wid_t.json seo_setz9.json kat_job.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+for f in dro-vorher.jsonl kat-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+mkdir -p $Z/franzoesisch-fasnacht; for f in bauen.py setzen.mjs fr.json; do cp $S/frfas/$f $Z/franzoesisch-fasnacht/; done
