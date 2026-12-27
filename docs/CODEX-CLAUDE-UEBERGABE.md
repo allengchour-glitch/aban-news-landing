@@ -1,5 +1,25 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Produktkarte nach einem Wechsel des Kaufziels
+
+GEMESSEN am 27.12.2026 mit lokalen Kopien beider Shopseiten in Chromium.
+Bei verspäteter Katalogantwort und Umsortierung verlor ein sichtbarer
+Kaufbutton den Tastaturfokus, wenn der Link wechselte, entfiel oder doppelt
+belegt war. Die Karte rutschte aus dem Bild. Ein unverändertes Ziel blieb
+erreichbar. Die Katalogänderungen und Kaufziele waren simuliert.
+
+Die Karte desselben Produkts erhält in diesem Fall den Fokus. Ihr Name
+und der aktuelle Kaufstatus sind zusammen beschriftet. Enter öffnet auf
+der Karte keinen Checkout. Ein neuer Kaufbutton ist über Tab erreichbar.
+Wer schon weitergelesen hat, wird nicht zurückgeholt.
+
+GEMESSEN im lokalen Browser bei 320, 390 und 1440 Pixeln Breite.
+Für die Gegenprobe die Katalogantwort verzögern, einen Kaufbutton
+fokussieren und das Produkt mit geändertem Ziel ans Listenende stellen.
+Auch den Rückzug und eine entfernte Karte prüfen. Bei einem Fehler
+die Zuordnung in beiden Shopseiten prüfen und
+`node functions/_kit_preis.test.mjs` erneut ausführen.
+
 ## Zahlung bestätigt, Paket noch nicht zugeordnet
 
 GEMESSEN am 27.12.2026 mit simulierten Stripe-Antworten. Bei bestätigter
