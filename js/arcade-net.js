@@ -48,10 +48,9 @@
     return laedt;
   }
   async function laden() {
-    const abbruch = new AbortController();
-    const frist = setTimeout(() => abbruch.abort(), 5500);
+
     try {
-      const r = await fetch('/api/umleitung', { cache: 'no-store', signal: abbruch.signal });
+      const r = await fetch('/api/umleitung', { cache: 'no-store', signal: globalThis.AbortSignal?.timeout?.(5500) });
       const neu = r.ok ? (await r.json()).iceServers : null;
       if (Array.isArray(neu)) {
         relay = neu;
@@ -59,7 +58,6 @@
         listen.forEach(eintragen);
       }
     } catch { /* ohne Umleitung geht es direkt weiter */ }
-    clearTimeout(frist);
   }
   function options(input) {
     const alt = input.config || window.peerjs?.util?.defaultConfig;
