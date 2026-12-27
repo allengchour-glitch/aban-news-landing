@@ -116,6 +116,12 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+#board{background:linear-gradient(130deg,#132f4d,#42699c 54%,#153955);border-radius:18px;box-shadow:0 0 0 5px #173650,0 9px 0 #0f2940,0 15px 24px #0e375539}
+#board .cell:not(.win){background-color:#fffaf1;background-image:linear-gradient(150deg,#fff9,transparent 56%,#0f386014);box-shadow:inset 0 2px 1px white,inset 0 -4px 0 #15345629}
+#board .cell.x{filter:drop-shadow(0 0 6px #fb897653)}
+#board .cell.o{filter:drop-shadow(0 0 6px #448aff63)}
+</style>
 </head>
 <body>
   <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>

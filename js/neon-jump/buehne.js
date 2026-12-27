@@ -51,7 +51,9 @@
     function dazu(o, x0, x1, tick) { var q = { o: o, g: o.g || o, x0: x0, x1: x1, tick: tick }; scene.add(q.g); dyn.push(q); return o; }
     var TF = ["#4fd8ff", "#ff6fc0"], RF = { 1: "#5ff0ff", 2: "#ffe14d", 3: "#ff7ad0", 4: "#ff4fa8", 5: "#6ff0ff", 6: "#ff5fae" };
     B.lade = function (lv, o) {
-      o = o || {}; weg(); L = lv; scene = new T.Scene(); B.scene = scene; B.L = L; E = root.JumpEffekte(T, W, scene, { klein: klein }); B.E = E; var nr = L.def.welt, i; P = root.JumpWelten.P[nr]; Q.farben(P); B.P = P; B.nr = nr; G.u.kraft.value = P.kraft || 0.6; G.u.ecke.value = P.ecke || 0.75; E.mass = nr === 4 || nr === 6 ? 0.55 : nr === 3 ? 0.85 : 1;
+      o = o || {}; weg(); L = lv; scene = new T.Scene();
+      if (!opt.ruhig) root.AbanLicht?.(T, scene, "neon-jump-kampagne");
+      B.scene = scene; B.L = L; E = root.JumpEffekte(T, W, scene, { klein: klein }); B.E = E; var nr = L.def.welt, i; P = root.JumpWelten.P[nr]; Q.farben(P); B.P = P; B.nr = nr; G.u.kraft.value = P.kraft || 0.6; G.u.ecke.value = P.ecke || 0.75; E.mass = nr === 4 || nr === 6 ? 0.55 : nr === 3 ? 0.85 : 1;
       A = root.JumpLandschaft(T, W, D, scene, nr, L, { klein: klein, asp: BW / BH, schlicht: klein && handy && stufe < 1 }); B.A = A; liste = { p: {}, k: {}, g: {}, c: {}, s: {}, o: {}, q: {}, h: {}, l: {}, r: {}, n: {}, takt: [] }; brocken = []; glimmer = []; truhe = null; B.frei = 0;
       L.p.forEach(function (p, j) {
         if (p.boden || p.mauer || p.rand) return; var m = p.x + p.w / 2, d = p.mv ? Math.max(Math.abs(p.mv.dx || 0), 1) : 0, x; if (p.mv) { x = dazu(Q.lift(p.w, P.neon), p.x - d, p.x + p.w + d, function (t) { var q = K.lage(p, t); x.g.position.set(q[0] + p.w / 2, q[1], 0); x.g.rotation.z = -C((t / p.mv.per + (p.mv.off || 0)) * 6.283) * (p.mv.dx || 0) * 0.02; x.tick(zeit); }); }

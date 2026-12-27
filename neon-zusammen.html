@@ -121,6 +121,7 @@
 </style>
 <script src="/js/arcade.js?v=2612"></script>
 <script defer src="/js/arcade-chat.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
 </head>
 <body>
 <div id="hud">
@@ -196,7 +197,7 @@
 </div></div>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
-<script src="/js/tempel-zwei/world.js"></script>
+<script src="/js/tempel-zwei/world.js?v=406bfb09b301"></script>
 <script src="/js/tempel-zwei/heroes.js"></script>
 <script src="/js/tempel-zwei/props.js?v=a963faa848f8"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
@@ -228,7 +229,9 @@ try{var gl=renderer.getContext(),gpuInfo=gl.getExtension("WEBGL_debug_renderer_i
 renderer.setSize(W,H);
 var tuneTempleGraphics=AbanSchaerfe(function(stufe){renderer.setPixelRatio(stufe);},{start:templeScale,hoechstens:templeMax});
 renderer.outputEncoding=THREE.sRGBEncoding;document.body.insertBefore(renderer.domElement,document.getElementById("hud"));
-var scene=new THREE.Scene();scene.background=new THREE.Color(0x15252e);scene.fog=new THREE.Fog(0x15252e,30,92);
+var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-zusammen");
+scene.background=new THREE.Color(0x15252e);scene.fog=new THREE.Fog(0x15252e,30,92);
 var camera=new THREE.PerspectiveCamera(56,W/H,0.1,220);
 var BASE_HFOV=56*Math.PI/180; /* #45 horizontale Sicht als Invariante (Rätsel x=±6 bleiben sichtbar) */
 function fitFov(){var a=W/H;var vf=56;if(a<1){vf=2*Math.atan(Math.tan(BASE_HFOV/2)/a)*180/Math.PI;vf=Math.min(vf,82);}camera.fov=vf;camera.aspect=a;camera.setViewOffset(W,H,0,-Math.round(H*(a<1?.06:.05)),W,H); /* rückt das Feld unter die Leiste */camera.updateProjectionMatrix();}

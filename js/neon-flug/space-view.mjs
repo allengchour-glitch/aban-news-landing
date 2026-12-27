@@ -135,13 +135,20 @@ function sky(scene, tex) {
     scene,
     new T.SphereGeometry(1800, 56, 34),
     new T.ShaderMaterial({
-      uniforms: { clouds: { value: clouds } },
+      uniforms: { clouds: { value: clouds }, drift: { value: 0 }, relief: { value: false } },
       vertexShader:
         "varying vec2 st; varying vec3 N; varying vec3 eye;void main(){st=uv;N=normal;vec4 wp=modelMatrix*vec4(position,1.);eye=cameraPosition-wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}",
-      fragmentShader: `uniform sampler2D clouds;varying vec2 st;varying vec3 N;varying vec3 eye;
+      fragmentShader: `uniform sampler2D clouds; uniform float drift; uniform bool relief;varying vec2 st;varying vec3 N;varying vec3 eye;
  void main(){vec3 n=normalize(N);float edge=pow(1.-max(0.,dot(n,normalize(eye))),3.);
  float lit=clamp(dot(n,normalize(vec3(.65,.5,-.36)))*1.6,0.,1.);
  vec3 land=texture2D(clouds,st*vec2(6.,4.)).rgb*.74+texture2D(clouds,st*vec2(35.,18.)).rgb*.28;
+ // Höhenversatz und versetzte Wolkenschatten am Tag-Nacht-Übergang.
+ if(relief){
+ vec2 wind=st*vec2(8.,5.)+vec2(drift,0.)+n.xy*.08;
+ float cloud=smoothstep(.11,.36,texture2D(clouds,wind).b);
+ float shadow=smoothstep(.11,.36,texture2D(clouds,wind+vec2(.006,.004)).b);
+ land=mix(land*(1.-shadow*.38),mix(vec3(.97,.48,.28),vec3(.74,.90,1.),lit),cloud*.52);
+ }
  vec3 c=mix(vec3(.016,.04,.09),land,lit*.86)+vec3(.08,.33,.65)*edge+vec3(.45,.42,.36)*pow(edge,4.);
  gl_FragColor=vec4(c,1.);}`,
     }),
@@ -427,7 +434,7 @@ export class SpaceView {
     this.camera = new T.PerspectiveCamera(65, 1, 0.15, 5000);
     const root = this.scene,
       tex = (this.tex = glowTexture());
-    sky(root, tex);
+    this.planet = sky(root, tex);
     root.add(new T.HemisphereLight(0xc3d9ff, 0x424468, 0.46));
     const sun = new T.DirectionalLight(0xffc690, 1.55);
     sun.position.set(5, 7, -6);
@@ -509,9 +516,16 @@ export class SpaceView {
     );
     const bolt = new T.CylinderGeometry(0.094, 0.094, 6, 5);
     bolt.rotateX(Math.PI / 2);
-    const colors = [0x72ffff, 0xffb34c, 0xff431e],
-      plasma = colors.map(hot);
-    this.bolts = objectPool(36, () => mesh(root, bolt, plasma[0]));
+    // Ein Zeichenaufruf für alle Projektile, auch bei Kreuzfeuer.
+    this.bolts = new T.InstancedMesh(bolt, hot(0xffffff), 36);
+    this.bolts.frustumCulled = false;
+    this.bolts.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    this.boltPose = new T.Object3D();
+    this.boltAim = new T.Vector3();
+    this.plasma = [0x72ffff, 0xffb34c, 0xff431e, 0xff72fa].map(
+      (color) => new T.Color(color),
+    );
+    root.add(this.bolts);
     this.bursts = objectPool(16, () => glow(root, tex, 0xff8e31, 6, 0, 0, 0));
     const spark = new T.BufferGeometry();
     this.sparks = new Float32Array(16 * 18 * 6);
@@ -526,8 +540,6 @@ export class SpaceView {
     );
     this.spray.frustumCulled = false;
     root.add(this.spray);
-    this.pulse = hot(0xff72fa);
-    this.plasma = plasma;
     this.overlay = document.createElement("canvas");
     this.overlay.className = "orbitHUD";
     this.overlay.style.pointerEvents = "none";
@@ -611,6 +623,9 @@ export class SpaceView {
       cam = this.camera,
       w = innerWidth,
       h = innerHeight;
+    this.planet.material.uniforms.relief.value = !this.low;
+    if (!reduced && !this.low)
+      this.planet.material.uniforms.drift.value += Math.min(dt, 0.05) * 0.002;
     const world = field(s.level);
     if (this.level !== s.level) {
       this.level = s.level;
@@ -746,16 +761,23 @@ export class SpaceView {
     this.gates.forEach(
       (o, i) => (o.visible = !s.duel && !s.collected.includes(i)),
     );
-    this.bolts.forEach((o, i) => {
-      const b = a.bolts[i];
-      o.visible = !!b;
-      if (!b) return;
+    const shots = this.bolts;
+    shots.count = Math.min(a.bolts.length, shots.instanceMatrix.count);
+    shots.visible = shots.count > 0;
+    for (let i = 0; i < shots.count; i++) {
+      const b = a.bolts[i], o = this.boltPose;
       o.position.copy(b);
-      o.lookAt(v(b).add(b.v));
-      o.material = b.pulse ? this.pulse : this.plasma[b.team];
+      o.lookAt(this.boltAim.copy(b).add(b.v));
       o.scale.x = o.scale.y = b.pulse ? 4 : 1;
       o.scale.z = b.team === 2 ? 0.68 : 1;
-    });
+      o.updateMatrix();
+      shots.setMatrixAt(i, o.matrix);
+      shots.setColorAt(i, this.plasma[b.pulse ? 3 : b.team]);
+    }
+    if (shots.visible) {
+      shots.instanceMatrix.needsUpdate = true;
+      shots.instanceColor.needsUpdate = true;
+    }
     let count = 0;
     this.bursts.forEach((o, i) => {
       const f = a.fx[i];

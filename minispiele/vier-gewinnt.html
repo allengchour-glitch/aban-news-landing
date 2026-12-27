@@ -236,6 +236,10 @@ const COLS = 7, ROWS = 6;
     gl.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = gl;
     ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2); ctx.fill();
+    // Eingeprägter Rand mit Licht von links oben.
+    ctx.lineWidth=Math.max(1,rad*.09);
+    ctx.strokeStyle="#53250f42";ctx.beginPath();ctx.arc(cx,cy,rad*.7,Math.PI*.78,Math.PI*1.78);ctx.stroke();
+    ctx.strokeStyle="#fff9";ctx.beginPath();ctx.arc(cx,cy,rad*.7,-Math.PI*.22,Math.PI*.78);ctx.stroke();
     if(highlight){
       ctx.save();
       ctx.shadowColor = '#ffcf3a';

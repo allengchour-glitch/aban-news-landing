@@ -129,7 +129,7 @@ canvas{display:block}
 var THREE=window.THREE, W=innerWidth, H=innerHeight;
 var IS_COARSE=!!(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches);
 var renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(W,H);
+renderer.setPixelRatio(Math.min(devicePixelRatio,IS_COARSE?1.4:2)); renderer.setSize(W,H);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;renderer.outputEncoding=THREE.sRGBEncoding;
 document.getElementById("wrap").appendChild(renderer.domElement);
 var scene=new THREE.Scene(); scene.background=new THREE.Color(0x04050d); scene.fog=new THREE.Fog(0x04050d,65,265);
@@ -191,7 +191,8 @@ var kart=new THREE.Group(); ship.add(kart);   // Karosserie (kann separat wippen
 var wheels=[];                                  // 4 drehende Räder (0/1 vorne = lenken)
 (function(){
   // Karosserie: rote Wanne + Nase + Motorhaube — jetzt weich gerundet (poliert)
-  var body=new THREE.Mesh(roundedBoxGeo(1.55,0.58,2.35,0.28),matS(0xff3b6b,0x6e0f28,0.35)); body.position.y=0.54; kart.add(body);
+  var body=new THREE.Mesh(roundedBoxGeo(1.55,0.58,2.35,0.28),matS(0xff3b6b,0x6e0f28,0.35)); body.position.y=0.54; body.material=new THREE.MeshPhysicalMaterial({color:0xed1549,emissive:0x540d25,metalness:.36,roughness:.26,clearcoat:1,clearcoatRoughness:.14});
+  kart.add(body);
   var floor=new THREE.Mesh(roundedBoxGeo(1.78,0.2,2.6,0.12),matS(0x161c34,0x0a1030,0.25)); floor.position.y=0.3; kart.add(floor);
   var nose=new THREE.Mesh(roundedBoxGeo(1.2,0.42,0.95,0.2),matS(0xff5c86,0x6e0f28,0.3)); nose.position.set(0,0.5,-1.32); kart.add(nose);
   // weiche Nasen-Kuppel (Halbkugel statt eckiger Klotz)
@@ -264,7 +265,21 @@ function asphaltTex(){
   var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=maxAniso;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
 }
 var roadTex=asphaltTex();roadTex.repeat.set(2,1);
-var roadMat=new THREE.MeshStandardMaterial({map:roadTex,color:0xaeb6d2,roughness:0.6,metalness:0.3,emissive:0x0a1024,emissiveIntensity:0.35});
+// Feinkörniger Asphalt. Normalen und Farbe teilen die scrollenden UV-Koordinaten.
+function asphaltNormal(tex){
+  var cv=tex.image,w=cv.width,h=cv.height,data=cv.getContext("2d").getImageData(0,0,w,h).data;
+  var rgb=new Uint8ClampedArray(w*h*4);
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+    var i=4*(y*w+x);
+    rgb[i]=128+(data[4*(y*w+(x+w-1)%w)]-data[4*(y*w+(x+1)%w)])*4;
+    rgb[i+1]=128+(data[4*(((y+1)%h)*w+x)]-data[4*(((y+h-1)%h)*w+x)])*4;
+    rgb[i+2]=255;rgb[i+3]=255;
+  }
+  var t=new THREE.DataTexture(new Uint8Array(rgb.buffer),w,h,THREE.RGBAFormat);
+  t.flipY=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=true;
+  t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.needsUpdate=true;return t;
+}
+var roadMat=new THREE.MeshStandardMaterial({map:roadTex,normalMap:asphaltNormal(roadTex),normalScale:new THREE.Vector2(.46,.46),color:0xaeb6d2,roughness:0.39,metalness:0.3,emissive:0x0a1024,emissiveIntensity:0.35});
 // ---- Gras-Textur (grüne Schultern neben der Strecke) ----
 function grassTex(){
   var S=IS_COARSE?128:256,cv=document.createElement("canvas");cv.width=cv.height=S;var x=cv.getContext("2d"),i;

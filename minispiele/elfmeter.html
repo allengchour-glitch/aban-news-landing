@@ -263,6 +263,22 @@
     sky.addColorStop(1, '#d4efff');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H*0.42);
+    // Zwei Tribünenränge, Flutlicht und farbige Fanblöcke.
+    ctx.save();ctx.scale(W,H);
+    ctx.fillStyle="#183553";ctx.fillRect(0,.145,1,.15);
+    const seats=["#4488ca","#ffecd2","#da5145","#284b76"];
+    for(let i=0;i<54;i++)for(let j=0;j<4;j++){
+      ctx.fillStyle=seats[(i*17+j*31+i*j*j)%4];ctx.fillRect(i/54,.16+j*.03,.013,.021);
+    }
+    ctx.fillStyle="#ffe9bc";ctx.fillRect(0,.218,1,.005);
+    for(const x of [.09,.91]){
+      ctx.fillStyle="#253b55";ctx.fillRect(x-.005,.07,.01,.08);
+      const glow=ctx.createRadialGradient(x,.074,0,x,.074,.08);
+      glow.addColorStop(0,"#fff");glow.addColorStop(1,"#fff0");
+      ctx.fillStyle=glow;ctx.fillRect(x-.08,0,.16,.15);
+      ctx.fillStyle="#fffbd6";ctx.fillRect(x-.044,.058,.088,.03);
+    }
+    ctx.restore();
     /* Rasen-Verlauf */
     const grass = ctx.createLinearGradient(0, H*0.28, 0, H);
     grass.addColorStop(0, '#93d47e');
