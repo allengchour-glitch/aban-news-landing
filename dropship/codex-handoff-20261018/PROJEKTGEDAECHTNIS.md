@@ -1,3 +1,12 @@
+# R538 · 27.12.2026 · 19.19 Uhr Zürich · Manueller Nachtrag SEO-JUMP
+
+[Vorschau DE/FR](https://drive.google.com/file/d/16uHwZjj02dJxZcc6ncOfKZ2fRc4fScMp/view) · [Textvorlage für Claude](https://drive.google.com/file/d/1vOxi-ce-wbgPb0gBlKT57sc75XRbYOLX/view). Ordner, Grösse und SHA-256 beider Dateien bestätigt. Kein neues Ja aus «weitee». Winterschal bleibt offen.
+
+- Artikel 1015841194375 hat live weiterhin 0 von 5 passenden Produktzielen. Den dritten Kandidaten aus R424 streichen. Die Variante 67666288312711 zeigt in DE und FR ein langes Paillettenkleid S zu CHF 27.90. Der Pfad enthält weiter «overall». Foto und Formular bestätigt. Die Endung 608900 kommt auch bei einem anderen Produkt vor.
+- Der neue Textentwurf führt in beiden Sprachen zu den zwei R537-Modellen und nennt die vorausgewählte Grösse am Link. Zwei Fragen je Sprache entsprechen den strukturierten Daten. Das Titelbild mit Babybodys bleibt separat offen. Claude erst nach Freigabe und aktuellem Abgleich, danach Muse mobil. Keine Änderung am Shop oder Kalender. Kaufziel und #1059 liegen weiter bei Claude.
+
+[LUXESTYLE_R538_20261227_MANUELL]
+
 # R537 · 27.12.2026 · 19.11 Uhr Zürich · Abend
 
 [Mappe](https://drive.google.com/file/d/1raTTuOxHmQCmKPACUO8PXjgtDuzWZ-OE/view) · [Frage und Übergabe](https://docs.google.com/document/d/1lRTnJ-gVi6ZgCnbfUTN2AIc8F0GkkOCDcOtuANdnNsQ/edit). PDF und Doc im richtigen Ordner zurückgelesen. Nur Entwurf. Keine Antwort von Claude oder Muse seit R536. Kaufziel und #1059 unbekannt, keine Kundenmails oder parallele Prüfung. Tageszahlen aus R533. Kein eigener Eingriff in Shop, Ads, Social oder Abläufe.
