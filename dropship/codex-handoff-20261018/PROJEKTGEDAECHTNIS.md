@@ -1,3 +1,13 @@
+# R537 · 27.12.2026 · 19.11 Uhr Zürich · Abend
+
+[Mappe](https://drive.google.com/file/d/1raTTuOxHmQCmKPACUO8PXjgtDuzWZ-OE/view) · [Frage und Übergabe](https://docs.google.com/document/d/1lRTnJ-gVi6ZgCnbfUTN2AIc8F0GkkOCDcOtuANdnNsQ/edit). PDF und Doc im richtigen Ordner zurückgelesen. Nur Entwurf. Keine Antwort von Claude oder Muse seit R536. Kaufziel und #1059 unbekannt, keine Kundenmails oder parallele Prüfung. Tageszahlen aus R533. Kein eigener Eingriff in Shop, Ads, Social oder Abläufe.
+
+- Winterschal 16821292827015, drei Farben je CHF 19.90, 6/6 DE/FR-Formulare richtig. Titel, Beschreibung, SEO und Auswahl in FR deutsch. Sechs Bildtexte nennen eine Personalisierung. Vorschlag auf S. 1–2. Claude setzt erst nach Ja des Inhabers um, danach prüft Muse mobil. Pinterest 479596935 ist nur ein historischer Bildbeleg.
+- SEO-JUMP hat 0/5 passende Produktlinks. Zwei Ersatzziele aus R424 bis zum Formular bestätigt. Fototasse FR mit zwei Gesetzeskürzeln, beide Links haben dasselbe vorhandene Sprungziel. Live-Skript Versand unverändert. Helm 15454105108865 weiterhin aktiv. Claude hat für Warenkorb, Drohnen, Helme und Google-Texte ein direktes Ja bei sich verlangt. Keine Doppelübergabe.
+- Nur Threads 28.12. 11.00 Uhr vorgemerkt, 3 Kanalentwürfe trotz übergeordneter Daten. WoopSocial 5 Konten, YouTube fehlt. Metricool UNAUTHORIZED, 8 Alt-IDs fällig und unbekannt. TikTok 20.05, Instagram und Facebook 20.15 ohne eigene Freigabe wegen rueckhol-0907. IDs und UUIDs in addendum537. Cascade S. 4–5 neue Tonmessung und Textzeiten, A/B/C, Bildrechte und Abnahme offen.
+
+[LUXESTYLE_R537_20261227_ABEND]
+
 # R536 · 27.12.2026 · Claude entlasten
 
 [Prüfmappe](https://docs.google.com/spreadsheets/d/1MmQlpEfWp9-fXCymnY8PmmGMTNNx2dws/edit) · [Kurzfassung für beide](https://docs.google.com/document/d/14RlBvLUFHe8JpqvkAjEI4ASqI_2udGHTZRKvFY4DiBI/edit). Um 16.24 Uhr 170 IDs, Handles und Altpreise bestätigt. 21 gesondert prüfen. 7 Helmvarianten, 8 Hantelvarianten, 2 anders benannte Kissen, 4 unklare Teile oder Masse. Kein Schreibauftrag aus dem Muse-Bericht. Keine Werbe- oder Preisfreigabe. 7 direkte DE-Formularabgleiche inkl. zusätzlichem Rahmen 68122746356103 CHF 3379.90. Offen bei Claude sind Helm 15454105108865 und Lieferantenangabe zum separaten Rahmen. Muse nur neue Abweichungen. Tagesgrenzen erhalten. Keine Preisänderung oder Wiederholung von Tagesberichten. Kaufziel und #1059 bleiben bei Claude.
