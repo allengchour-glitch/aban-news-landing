@@ -41,6 +41,7 @@ Geplante Aufgaben (wecken die Sitzung, die sie angelegt hat; Kennungen in `aufga
 - **3 ChatGPT-Sichtbarkeit:** Namen, Texte, Auswahl und Kategorie berichtigen wie am 26./27.12. (Sicherung, Rücklesen). Nichts Neues
   versprechen, was Datenblatt oder Foto nicht tragen.
 - **4 Video-Test:** misst Besuche und Warenkörbe mit `utm_source` youtube, tiktok, instagram, facebook, pinterest und die Kurzlinks;
+  Eigene Vorlage seit 28.12.: `dropship/reel-code/` (Pause-Spiel, ganz aus Code, ohne Ton). Einplanen erst mit dem Ja des Besitzers.
   schreibt Aufträge an Muse als `CLAUDE_…_an-muse_…` in den Drive-Ordner. Plant nichts ein, veröffentlicht nichts.
 - **5 Geld-Bilanz:** Datei `bilanz/JJJJ-MM-TT.md`: Bestellungen und Umsatz je Woche, Warenkörbe und Käufe je Herkunft, die besten
   Landeseiten, was jede Maschine in der Woche getan hat und ob es half. Dem Besitzer höchstens fünf Zeilen.

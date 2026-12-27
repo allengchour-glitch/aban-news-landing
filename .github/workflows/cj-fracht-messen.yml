@@ -59,6 +59,6 @@ jobs:
           SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
-          RESERVE: ${{ inputs.reserve || '60' }}
+          RESERVE: ${{ inputs.reserve || '3000' }}
           AUFTRAG: ${{ inputs.auftrag || 'dropship/preise-2712/auftrag.json' }}
         run: node automation/cj_fracht_messen.mjs
