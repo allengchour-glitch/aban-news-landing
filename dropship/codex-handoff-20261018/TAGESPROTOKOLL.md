@@ -6032,3 +6032,11 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Valentinstag | [Drei abweichende Gravuren](https://drive.google.com/file/d/1A9O8Z8anMVA6JYuAiMF6-O8H-jLoZ0ws/view), fünf Varianten und zehn DE/FR-Formulare geprüft. | Texte und Bildervergleich intern. Keine Veröffentlichung. Kein neuer Verkaufsbeleg. |
 
 [LUXESTYLE_R535_20261227_MANUELL]
+
+### 16.32 Uhr Zürich · R536 · Manuelle Preisgegenprobe
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Claude entlasten | 170 Varianten mit Shopify verglichen, sieben DE-Formulare nachgelesen und [Prüfmappe](https://docs.google.com/spreadsheets/d/1MmQlpEfWp9-fXCymnY8PmmGMTNNx2dws/edit) mit zehn Testfällen geprüft. | 21 Prüffälle. Separater Schwarznussrahmen öffentlich CHF 3’379.90. [Kurzfassung](https://docs.google.com/document/d/14RlBvLUFHe8JpqvkAjEI4ASqI_2udGHTZRKvFY4DiBI/edit) im Postfach bestätigt. Keine Shopänderung. |
+
+[LUXESTYLE_R536_20261227_MANUELL]
