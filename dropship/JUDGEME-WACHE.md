@@ -1,8 +1,8 @@
 # Judge.me-Wache — unechte Bewertungen (nur lesen)
 
-Stand: 2026-12-23 20:28 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 171 s
+Stand: 2026-12-27 22:11 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 110 s
 
-**JUDGEME: 1 verdaechtig · 2 Namen unmaskiert · 51 ausgeblendet · 14559 von 17013 gelesen · API-Deckel: Rest älter als ID 1199671739, zuletzt vollständig gelesen (ID ≤ 1368220721) · NACH-STOPP: 119 veroeffentlicht, 1191 ausgeblendet (Importer-Muster, ID > 1374773944), 0 neu seit der letzten Messung ⚠️ Altbestand sichtbar**
+**JUDGEME: 2 verdaechtig · 3 Namen unmaskiert · 51 ausgeblendet · 14559 von 17015 gelesen · API-Deckel: Rest älter als ID 1199671739, zuletzt vollständig gelesen (ID ≤ 1368220721) · NACH-STOPP: 119 veroeffentlicht, 1191 ausgeblendet (Importer-Muster, ID > 1374773944), 0 neu seit der letzten Messung ⚠️ Altbestand sichtbar**
 
 Hausregel: NIE Fake-Reviews (UWG). Die Wache LIEST nur — jeder Befund ist ein Entscheid fuer einen Menschen:
 ausblenden = `PUT https://judge.me/api/v1/reviews/<id>` mit `{"curated":"spam"}` (privater Token + shop_domain),
@@ -37,17 +37,18 @@ Judge.me schreibt sie zeitverzoegert; der Waechter unten liest sie bei jedem Lau
 
 | Feld | Wert | updatedAt |
 |---|---|---|
-| all_reviews_count | 15276 | 2026-12-17T23:26:58Z |
+| all_reviews_count | 15278 | 2026-12-26T19:47:58Z |
 | all_reviews_rating | 4.32 | 2026-12-08T03:58:52Z |
-| reviews_grid.metafield_updated_at | 2026-12-17T23:25:49Z | 2026-12-17T23:25:51Z |
-| shop_reviews_count | 1 | 2026-10-23T17:49:16Z |
-| shop_reviews_rating | 1.00 | 2026-10-23T17:49:16Z |
+| reviews_grid.metafield_updated_at | 2026-12-26T19:46:25Z | 2026-12-26T19:46:27Z |
+| shop_reviews_count | 2 | 2026-12-26T19:44:52Z |
+| shop_reviews_rating | 3.00 | 2026-12-26T19:44:53Z |
 
-## Harte Befunde — veroeffentlicht (1)
+## Harte Befunde — veroeffentlicht (2)
 
 | ID | erstellt | ★ | Produkt-ID | Name | E-Mail (maskiert) | Text | Zustand | Gruende |
 |---|---|---|---|---|---|---|---|---|
 | 1393194701 | 2026-10-23T17:44 | 1 | 0 | Paola  | po…@gmail.com | «Aber gerne doch! So kommt vielleicht endlich eine Reaktion. » | veröffentlicht | ohne Produkt (Shop-Bewertung); Name unmaskiert «Paola» |
+| 1479620874 | 2026-12-26T19:43 | 5 | 0 | Alex | xa…@gmail.com | «⭐⭐⭐⭐⭐ Ein rundum tolles Einkaufserlebnis! Ich bin mit meinem» | veröffentlicht | ohne Produkt (Shop-Bewertung); Name unmaskiert «Alex» |
 
 ## Nach dem Stopp entstanden (Importer-Muster, ID > 1374773944) — veroeffentlicht (119) / ausgeblendet (1191)
 
@@ -99,11 +100,12 @@ Echte Käufer (andere Adresse) zählen nie. Ausblenden = `PUT …/reviews/<id>` 
 | 1411503090 | 2026-11-08T22:42 | 5 | 15447869751681 | Q***y | cj…@luxestyle.ch | «Guter Service, guter Preis. Quelle: CJ-Produktbewertung. Kei» | veröffentlicht | Importer-Muster nach Stopp |
 … und 79 weitere (Deckel 40)
 
-## Namen unmaskiert — veroeffentlicht (2)
+## Namen unmaskiert — veroeffentlicht (3)
 
 | ID | erstellt | ★ | Produkt-ID | Name | E-Mail (maskiert) | Text | Zustand | Gruende |
 |---|---|---|---|---|---|---|---|---|
 | 1468089743 | 2026-12-17T23:23 | 1 | 15510858662273 | Marco Dollinger | md…@gmx.ch | «Schrott» | veröffentlicht | Name unmaskiert «Marco Dollinger» |
+| 1479620982 | 2026-12-26T19:43 | 5 | 15493716509057 | Alex | xa…@gmail.com | «Top» | veröffentlicht | Name unmaskiert «Alex» |
 | 1402275439 | 2026-10-31T15:50 | 5 | 15524003873153 | Paola  | po…@gmail.com | «produit désastreux livré, mais remboursement du prix sabs di» | veröffentlicht | Name unmaskiert «Paola» |
 
 ## Bereits ausgeblendet / unveroeffentlicht mit Befund (51)
