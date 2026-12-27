@@ -1,4 +1,5 @@
-import { ROLES, MODULES, loadout } from "./profile.mjs";
+import { initSpace, stepSpace, validSpace } from "./space.mjs?v=34595cdd9764";
+import { ROLES, MODULES, loadout } from "./profile.mjs?v=363645c9b892";
 // Autoritative, zeitbasierte Koop-Simulation. Darstellung und Netzwerk bleiben getrennt.
 export const VERSION = 4;
 export const HEIGHT_LIMIT = 3;
@@ -80,10 +81,10 @@ const pilot = (i, setup) => ({
   rescue: 0,
 });
 export function createState(level = 0, setups = [], options = {}) {
-  return {
+  const s = {
     version: VERSION,
     runId: options.runId || globalThis.crypto.randomUUID(),
-    mode: ["shoot", "assault"].includes(options.mode)
+    mode: ["orbit", "shoot", "assault"].includes(options.mode)
       ? options.mode
       : "classic",
     training: options.training === true,
@@ -112,6 +113,7 @@ export function createState(level = 0, setups = [], options = {}) {
     notice: "",
     medal: 0,
   };
+  return s.mode === "orbit" ? initSpace(s) : s;
 }
 export function start(s) {
   if (s.phase === "briefing") s.phase = "playing";
@@ -310,6 +312,8 @@ function combat(s, inputs, dt, old) {
 export function step(s, inputs, dt) {
   if (s.phase !== "playing") return;
   dt = clamp(Number.isFinite(dt) ? dt : 0, 0, 0.05);
+  if (s.mode === "orbit")
+    return stepSpace(s, inputs, dt, { hit, charge, duration, roles: ROLES });
   s.overdrive = Math.max(0, s.overdrive - dt);
   const old = s.t;
   s.t = Math.min(duration(s), s.t + dt);
@@ -514,6 +518,7 @@ export const combatRoute = Array.from({ length: 25 }, (_, id) => ({
   bonus: id % 8 === 3,
 }));
 export function snapshot(s) {
+  if (s.mode === "orbit") return structuredClone(s);
   return {
     ...s,
     players: s.players.map((p) => ({ ...p })),
@@ -532,7 +537,8 @@ export function validSnapshot(s) {
     typeof s.runId === "string" &&
     s.runId.length > 0 &&
     s.runId.length <= 100 &&
-    ["classic", "shoot", "assault"].includes(s.mode) &&
+    ["classic", "shoot", "assault", "orbit"].includes(s.mode) &&
+    (s.mode !== "orbit" || validSpace(s)) &&
     typeof s.training === "boolean" &&
     ["events", "collected", "destroyed"].every(
       (k) =>
@@ -603,8 +609,8 @@ export function validSnapshot(s) {
         Number.isFinite(p.lastDash) &&
         Object.hasOwn(ROLES, p.role) &&
         Object.hasOwn(MODULES, p.mod) &&
-        Math.abs(p.x) <= FLIGHT_LIMIT &&
-        Math.abs(p.y) <= HEIGHT_LIMIT &&
+        (s.mode === "orbit" ||
+          (Math.abs(p.x) <= FLIGHT_LIMIT && Math.abs(p.y) <= HEIGHT_LIMIT)) &&
         p.heat >= 0 &&
         p.heat <= 1 &&
         typeof p.overheated === "boolean" &&

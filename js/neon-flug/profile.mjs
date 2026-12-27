@@ -149,7 +149,10 @@ export function award(v, s) {
       100,
       safe(s.bonuses) * 10 + Math.floor(safe(s.bestCombo) / 5) * 5,
     ),
-    combat: s.mode === "shoot" ? Math.min(100, safe(s.kills) * 5) : 0,
+    combat:
+      s.mode === "shoot" || s.mode === "orbit"
+        ? Math.min(100, safe(s.kills) * 5)
+        : 0,
   };
   const gained = Object.values(breakdown).reduce((a, b) => a + b, 0);
   const updated = {

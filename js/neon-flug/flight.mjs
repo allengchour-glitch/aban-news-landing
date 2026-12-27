@@ -1,10 +1,11 @@
-import { sectors } from "./fleet.mjs?v=4d8b2dca8f4b";
+import { fly, missions } from "./space.mjs?v=34595cdd9764";
+import { sectors } from "./fleet.mjs?v=f3c3dd3f92d1";
 import {
   frameTime,
   PresentationClock,
   predictPilot,
   SnapshotGate,
-} from "./timing.mjs?v=96851205e8ca";
+} from "./timing.mjs?v=216b2d864628";
 import {
   ROLES,
   MODULES,
@@ -14,8 +15,8 @@ import {
   award,
   rank,
   levelProgress,
-} from "./profile.mjs";
-import { GAME, findRooms, advertise, publicSession } from "./directory.mjs";
+} from "./profile.mjs?v=363645c9b892";
+import { GAME, findRooms, advertise, publicSession } from "./directory.mjs?v=bbf6390bb5bb";
 import {
   VERSION,
   LEVELS,
@@ -32,9 +33,9 @@ import {
   validSnapshot,
   routeCache,
   eventX,
-} from "./core.mjs?v=fa2f351e1ba1";
-import { FlightView } from "./hybrid-view.mjs?v=28703f2a4176";
-import { FlightAudio } from "./audio.mjs?v=e11b53cd2090";
+} from "./core.mjs?v=75382582c8fc";
+import { FlightView } from "./hybrid-view.mjs?v=55540d2d0a8b";
+import { FlightAudio } from "./audio.mjs?v=89d98eab365b";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search),
   isStation = parent !== window && params.get("station") === "1";
@@ -242,6 +243,8 @@ try {
 const audio = new FlightAudio(settings);
 const presentationClock = new PresentationClock();
 const snapshotGate = new SnapshotGate();
+let rollHeld = false,
+  brakeHeld = false;
 let session = null,
   host = true,
   local = 0,
@@ -365,6 +368,11 @@ function saveSettings() {
   document.body.classList.toggle("reduced-motion", !!settings.reduced);
   view.reduced = !!settings.reduced;
   view.quality(settings.quality);
+  if (!view.high) {
+    const modes = $("flightMode");
+    modes.querySelector('[value="orbit"]').disabled = true;
+    if (modes.value === "orbit") modes.value = "assault";
+  }
   if (view.warning) {
     settings.quality = "auto";
     $("quality").value = "auto";
@@ -437,6 +445,8 @@ document
   .forEach((b) => (b.onclick = () => $(b.dataset.close).close()));
 function release() {
   held.clear();
+  rollHeld = false;
+  brakeHeld = false;
   input = {
     axis: 0,
     vertical: 0,
@@ -534,11 +544,13 @@ function lobbyUI() {
     $("pilot" + i + "Name").textContent =
       pilotNames[i] + " · " + ROLES[pilotSetups[i].role].name;
   $("lobbyMode").textContent =
-    state.mode === "shoot"
-      ? "NEON-SCHIESSEN · 60 SEKUNDEN"
-      : state.mode === "assault"
-        ? "ANGRIFFSFLUG · 3 KAPITEL"
-        : "KLASSISCHE KAMPAGNE · 3 KAPITEL";
+    state.mode === "orbit"
+      ? "FREIFLUG · 3D"
+      : state.mode === "shoot"
+        ? "NEON-SCHIESSEN · 60 SEKUNDEN"
+        : state.mode === "assault"
+          ? "ANGRIFFSFLUG · 3 KAPITEL"
+          : "KLASSISCHE KAMPAGNE · 3 KAPITEL";
   const s = host ? lobbyReady : [lobbyReady[0], lobbyReady[1]];
   $("pilot0Status").textContent = s[0]
     ? "Bereit"
@@ -755,6 +767,8 @@ function receive(m) {
           : null,
         rescue: m.rescue === true,
         fire: m.fire === true,
+        roll: Number.isFinite(m.roll) ? clamp(m.roll, -1, 1) : 0,
+        brake: m.brake === true,
       };
       if (Number.isInteger(m.dash) && m.dash > lastDashSerial) {
         lastDashSerial = m.dash;
@@ -782,7 +796,7 @@ function receive(m) {
         pilotNames = m.names.map(nickname);
       if (Array.isArray(m.setups) && m.setups.length === 2)
         pilotSetups = m.setups.map(loadout);
-      if (["classic", "shoot", "assault"].includes(m.mode)) {
+      if (["classic", "shoot", "assault", "orbit"].includes(m.mode)) {
         state.mode = m.mode;
         $("flightMode").value = m.mode;
       }
@@ -1090,6 +1104,18 @@ function phaseUI() {
         "NEON-SCHIESSEN" + (training ? " · SOLO" : "");
       $("chapterName").textContent = "Drohnenflug.";
     }
+    document.body.classList.toggle("freeOrbit", state.mode === "orbit");
+    if (state.mode === "orbit") {
+      $("chapterLabel").textContent =
+        "FREIFLUG 3D · SEKTOR 0" + (state.level + 1);
+      $("chapterName").textContent = missions[state.level] + ".";
+      $("chapterSubtitle").textContent =
+        "Zerstört " +
+        state.space.cores.length +
+        " Reaktoren für einen schnellen Sieg oder überlebt " +
+        duration(state) +
+        " Sekunden. Folge den goldenen Markierungen. Die Kanonen feuern automatisch.";
+    }
     show("briefing");
     if (pairLaunch && session?.paired) {
       pairLaunch = false;
@@ -1209,6 +1235,23 @@ function phaseUI() {
         $("nextBtn").textContent =
           "Weiter nach " + sectors[state.level + 1] + " →";
     }
+    if (state.mode === "orbit" && !fail) {
+      const done = state.space.cores.filter((x) => !x).length;
+      $("resultTag").textContent = missions[state.level] + " · 3D";
+      $("resultTitle").textContent = win
+        ? "Blockade durchbrochen."
+        : "Sektor gesichert.";
+      $("resultDescription").textContent =
+        done +
+        " von " +
+        state.space.cores.length +
+        " Reaktoren zerstört · " +
+        state.kills +
+        " Jäger besiegt";
+      if (!win)
+        $("nextBtn").textContent =
+          "Weiter nach " + missions[state.level + 1] + " →";
+    }
     show("resultScreen");
     audio.effect(fail ? "hit" : "win");
   }
@@ -1234,6 +1277,8 @@ function sendInput() {
       vertical: input.vertical,
       targetY: input.targetY,
       fire: input.fire,
+      roll: input.roll,
+      brake: input.brake,
       target: input.target,
       rescue: input.rescue,
       dash: dashSerial,
@@ -1284,6 +1329,19 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => {
   held.delete(e.key.toLowerCase());
 });
+for (const id of ["rollBtn", "brakeBtn"]) {
+  const el = $(id);
+  const hold = (on) => {
+    if (id === "rollBtn") rollHeld = on;
+    else brakeHeld = on;
+  };
+  el.onpointerdown = (e) => {
+    el.setPointerCapture(e.pointerId);
+    hold(true);
+  };
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"])
+    el.addEventListener(ev, () => hold(false));
+}
 const canvas = $("scene");
 canvas.addEventListener(
   "webglcontextlost",
@@ -1528,6 +1586,24 @@ function hud(dt) {
     noticeTimer -= dt;
     if (noticeTimer <= 0) $("notice").style.opacity = 0;
   }
+  if (state.mode === "orbit") {
+    $("hudChapter").textContent =
+      "0" + (state.level + 1) + " / " + missions[state.level].toUpperCase();
+    $("distance").textContent = Math.ceil(duration(state) - state.t) + "s";
+    $("heatValue").textContent =
+      Math.round(p.speed) + " m/s · " + state.kills + " K.O.";
+    $("comboValue").textContent =
+      "KERNE " +
+      state.space.cores.filter((x) => !x).length +
+      "/" +
+      state.space.cores.length;
+    $("beamWarning").hidden = true;
+    if (trainingGuide && state.t > 1) {
+      trainingGuide = false;
+      notice("GOLD · REAKTOR   /   ROT · JÄGER");
+    }
+    return;
+  }
   const danger =
     state.mode === "assault" &&
     p.hp > 0 &&
@@ -1558,6 +1634,16 @@ function hud(dt) {
           : "WASD / PFEILE · HOCH / RUNTER",
       );
   }
+}
+function predictOrbit(p, controls, age) {
+  if (!p.hp) return p;
+  const q = { ...p };
+  let left = clamp(age / 1000, 0, 0.12);
+  while (left > 0) {
+    fly(q, controls, Math.min(left, 1 / 60));
+    left -= 1 / 60;
+  }
+  return q;
 }
 let retired = false;
 addEventListener(
@@ -1590,7 +1676,12 @@ function frame(now) {
   if (input.vertical) input.targetY = null;
   input.fire = held.has("f") || fireHeld;
   input.rescue = held.has("e") || rescueHeld;
-  if (training) autopilot();
+  input.roll = Number(held.has("r") || rollHeld) - Number(held.has("q"));
+  input.brake = held.has("shift") || brakeHeld;
+  if (training) {
+    if (state.mode === "orbit") remoteInput = { wingman: true };
+    else autopilot();
+  }
   if (
     host &&
     !training &&
@@ -1641,7 +1732,11 @@ function frame(now) {
         presentationClock.sample(state, lastSnapshot, now),
       ),
       players: state.players.map((p, i) =>
-        i === local ? predictPilot(p, input, (now - lastSnapshot) / 1000) : p,
+        i === local && state.mode === "orbit"
+          ? predictOrbit(p, input, now - lastSnapshot)
+          : i === local
+            ? predictPilot(p, input, (now - lastSnapshot) / 1000)
+            : p,
       ),
     };
   }
@@ -1740,6 +1835,10 @@ if (params.get("debug") === "1")
     simulate: (seconds) => {
       if (!host) throw Error("Nur Host");
       for (let t = 0; t < seconds; t += 1 / 60) {
+        if (state.mode === "orbit") {
+          step(state, [{}, { wingman: true }], 1 / 60);
+          continue;
+        }
         // Gleichzeitige Strahlen müssen gemeinsam umflogen werden.
         const risks = eventsFor(state).filter(
           (e) =>
@@ -1767,7 +1866,7 @@ if (params.get("debug") === "1")
       sendSnapshot();
     },
     hit: async (i) => {
-      const { hit } = await import("./core.mjs?v=fa2f351e1ba1");
+      const { hit } = await import("./core.mjs?v=75382582c8fc");
       state.players[i].inv = 0;
       hit(state, i);
       sendSnapshot();

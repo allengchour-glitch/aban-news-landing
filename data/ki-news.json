@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T10:56:46Z",
+ "stand": "2026-12-27T11:07:21Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,60 +18,68 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "BDI: Lage der Indstrie spitzt sich zu, Produktion nimmt weiterhin ab",
-   "u": "https://www.golem.de/news/bdi-lage-der-indstrie-spitzt-sich-zu-produktion-nimmt-weiterhin-ab-2612-216735.html",
+   "t": "Hackintosh 2.0: Projekt bringt MacOS 27 auf Raspberry Pi 5 und Ampere-CPU",
+   "u": "https://www.golem.de/news/hackintosh-2-0-projekt-bringt-macos-27-auf-raspberry-pi-5-und-ampere-cpu-2612-216742.html",
    "q": "Golem",
-   "d": "2026-12-26T10:09:02Z",
-   "s": "Monatlich gehen laut BDI 15.000 Industriejobs verloren. Große Chancen für neues Wachstum sieht der Verband in Physical AI. (Wirtschaft, KI)",
+   "d": "2026-12-27T10:58:01Z",
+   "s": "Der Hackintosh ist doch nicht tot: Mit KI bringen Entwickler Apples Betriebssystem auf den Raspberry Pi 5 sowie weitere ARM-Plattformen. (MacOS, Apple)",
    "sprache": "de"
   },
   {
-   "t": "Anthropic: Wie Claude ausgerechnet durch Sicherheitsvorkehrungen zum Risiko wird",
-   "u": "https://www.golem.de/news/anthropic-wie-claude-ausgerechnet-durch-sicherheitsvorkehrungen-zum-risiko-wird-2612-216734.html",
+   "t": "KI schickt immer mehr Menschen zum Giftnotruf",
+   "u": "https://www.heise.de/news/KI-Hinweise-treiben-Anrufe-beim-Giftnotruf-in-die-Hoehe-11572047.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-27T10:42:00Z",
+   "s": "Bei Fragen zu Pflanzen, Nahrung oder Chemikalien wird oft KI befragt. Das hat deutliche Auswirkungen für die Experten beim Giftnotruf.",
+   "sprache": "de"
+  },
+  {
+   "t": "Tanium Converge 2026: Dem KI-Wildwuchs begegnen",
+   "u": "https://www.heise.de/hintergrund/Tanium-Converge-2026-Dem-KI-Wildwuchs-begegnen-11571853.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-27T09:48:00Z",
+   "s": "Endpoint-Security-Spezialist Tanium nutzte seine Hauskonferenz, um Kurs in Richtung Agentic Defense zu setzen. Das hat auch mit den Usern zu tun. Ein Rückblick.",
+   "sprache": "de"
+  },
+  {
+   "t": "Universitäten: China setzt auf KI-Studiengänge statt auf Geisteswissenschaften",
+   "u": "https://www.golem.de/news/universitaeten-china-setzt-auf-ki-studiengaenge-statt-auf-geisteswissenschaften-2612-216741.html",
    "q": "Golem",
-   "d": "2026-12-26T09:54:02Z",
-   "s": "Claude Opus soll aus Sicherheitsbedenken wissenschaftliche Trainingsdaten verändert haben, ohne Nutzer zu informieren. (Anthropic, KI)",
+   "d": "2026-12-27T09:39:02Z",
+   "s": "Chinas Führung will bei Technik an den USA vorbeiziehen. Um das zu ermöglichen, sollen die Absolventenzahlen technischer Studiengänge steigen. (Bildung, Roboter)",
    "sprache": "de"
   },
   {
-   "t": "Was war, was wird: APS-C, KI und das echte Bild – die Fotonews des Jahres 2026",
-   "u": "https://www.heise.de/news/Was-war-was-wird-APS-C-KI-und-das-echte-Bild-die-Fotonews-des-Jahres-2026-11569221.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-26T09:00:00Z",
-   "s": "Das Fotojahr passte nicht unter einen Weihnachtsbaum: Neue APS-C-Kameras, KI-Werkzeuge und Streit um Trainingsdaten und Bildechtheit prägten 2026.",
-   "sprache": "de"
-  },
-  {
-   "t": "heise-Angebot: iX-Workshop: Multiagentensysteme entwickeln und in eigene Software integrieren",
-   "u": "https://www.heise.de/news/iX-Workshop-Multiagentensysteme-entwickeln-und-in-eigene-Software-integrieren-11544060.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-26T09:00:00Z",
-   "s": "Üben Sie direkt am Code, wie Sie aus spezialisierten KI-Agenten ein eigenes Multiagentensystem aufbauen, das komplexe Aufgaben automatisiert erledigen kann.",
-   "sprache": "de"
-  },
-  {
-   "t": "Meeting-Notizen: Warum die KI so oft falsch liegen – und wie ihr es vermeidet",
-   "u": "https://t3n.de/news/ki-meeting-notizen-fehler-1757464/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Methan-Lecks: Das unterschätzte Klimaproblem hinter dem KI-Boom",
+   "u": "https://t3n.de/news/methan-lecks-das-unterschaetzte-klimaproblem-hinter-dem-ki-boom-1779661/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-26T07:00:00Z",
-   "s": "KI-generierte Meeting-Notizen sind enorm praktisch. Wirklich fehlerfrei arbeiten diese Systeme allerdings nicht. Das ist ein Problem.Egal ob Microsofts Teams, Gweiterlesen auf t3n.de",
+   "d": "2026-12-27T07:30:41Z",
+   "s": "Zahlreiche Rechenzentrums-Pläne in den USA sehen vor, die Anlagen netzunabhängig mit Strom zu versorgen – mithilfe spezieller Gasmotoren. Und genau das könnte eweiterlesen auf t3n.de",
    "sprache": "de"
   },
   {
-   "t": "2026 was the year AI pace-quitting became a thing",
-   "u": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+   "t": "Kostenlose Lightroom-Alternativen: Diese Open-Source-Tools solltet ihr kennen",
+   "u": "https://t3n.de/news/lightroom-alternativen-gratis-open-source-1771363/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-27T07:00:00Z",
+   "s": "Der Traum der kostenlosen, KI-generierten Lightroom-Alternative entpuppt sich bei genauerer Betrachtung leider doch als Luftschloss. Aber es gibt durchaus einigweiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+   "u": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
    "q": "TechCrunch AI",
-   "d": "2026-12-25T23:25:29Z",
-   "s": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence i…",
+   "d": "2026-12-26T21:30:32Z",
+   "s": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto e…",
    "sprache": "en"
   },
   {
-   "t": "„Du darfst nicht lügen“: Wie bringen wir der KI bei, was gut und was böse ist?",
-   "u": "https://t3n.de/news/du-darfst-nicht-luegen-wie-bringen-wir-der-ki-bei-was-gut-und-was-boese-ist-1779603/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-25T09:30:55Z",
-   "s": "Große KI-Entwickler treiben viel Aufwand, damit ihre Modelle nicht Amok laufen. Trotzdem hacken ihre Agenten fremde Systeme, sabotieren ihre mögliche Abschaltunweiterlesen auf t3n.de",
-   "sprache": "de"
+   "t": "Study finds AI chatbots abandon safe medical advice when users push back",
+   "u": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-26T18:25:12Z",
+   "s": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+   "sprache": "en"
   },
   {
    "t": "Im Livestream oder vor Ort: 17 spannende Vorträge auf dem Chaos Communication Congress",
@@ -80,22 +88,6 @@
    "d": "2026-12-25T07:08:51Z",
    "s": "Szene vom 37C3. – CC-BY-NC 2.0: Karol Roller, Bearbeitung: netzpolitik.orgStudierende stürzen einen Autokraten, Aktivist*innen entlarven einen Spitzel und Betriebsräte bekämpfen KI. Wer nicht zu den V…",
    "sprache": "de"
-  },
-  {
-   "t": "In defense of OpenAI’s anti-capitalist poet AI agents",
-   "u": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-24T22:32:42Z",
-   "s": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
-   "sprache": "en"
-  },
-  {
-   "t": "AI is giving people an extreme case of future shock",
-   "u": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-24T10:00:00Z",
-   "s": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropi…",
-   "sprache": "en"
   }
  ]
 }
