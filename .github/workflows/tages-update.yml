@@ -270,6 +270,14 @@ jobs:
       INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
       GOOGLE_SEARCH_CONSOLE_CREDENTIALS: ${{ secrets.GOOGLE_SEARCH_CONSOLE_CREDENTIALS }}
 
+  neue-artikel:
+    # LuxeStyle: neue Artikel der letzten Tage prüfen (Rechte, Namen) und in die Kategorien einordnen.
+    if: always()
+    uses: ./.github/workflows/neue-artikel.yml
+    with:
+      live: true
+    secrets: inherit
+
   lauf-bilanz:
     # Ein Eintrag im Tagesprotokoll, wenn ein Zeitplan-Workflow dauerhaft rot ist oder ausbleibt (nur lesend).
     if: always()

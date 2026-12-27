@@ -1,0 +1,80 @@
+0|de|Ärmelloser Body mit hohem Ausschnitt, eng anliegend|Enganliegender, ärmelloser Body, der unter Jeans, Rock oder Blazer glatt sitzt.
+1|de|Schulterfreier Body mit Raffung|Eleganter Body mit freien Schultern und geraffter Partie, schön zu Rock oder Anzughose.
+2|de|Nahtloser Body mit String-Schnitt|Nahtloser Body, der sich unter engen Hosen und Röcken nicht abzeichnet.
+3|de|Gerippter Body mit U-Ausschnitt|Gerippter Body mit breiten Trägern und U-Ausschnitt für Alltag und Freizeit.
+5|kl:jeans,mini|Jeans-Latzkleid für Damen|Kurzes Latzkleid aus Jeansstoff mit verstellbaren Trägern, gut über Shirt oder Bluse.
+8|x|Armstulpen aus Baumwolle mit Kreuz-Motiv|Lange Armstulpen aus Baumwolle, die Handgelenk und Unterarm warm halten.
+13|sh:jeans|Jeans-Shorts mit Fransen|Kurze Jeans-Shorts mit ausgefranstem Saum für Sommer und Festival.
+15|ja:kunstfell,kapuze|Plüschjacke mit Kapuze und Katzen-Druck|Weiche Plüschjacke mit Kapuze und grossem Katzen-Motiv für kalte Tage.
+16|ja:maentel|Damen-Mantel mit Karomuster|Halblanger Mantel mit Karomuster und aufgesetzten Taschen.
+17|Hpo:langarm|Cord-Poloshirt mit langen Ärmeln für Herren|Langärmliges Poloshirt aus weichem Cord mit kurzer Knopfleiste.|v2
+18|Hja:uebergang|Kurzer Kimono für Herren im Hanfu-Stil|Locker geschnittene Jacke mit weiten Ärmeln und Muster, offen getragen über T-Shirt oder Hemd.
+19|Hja:uebergang|Herren-Jacke im Retro-Patchwork|Jacke mit Kragen, Knopfleiste und Kontrast-Einsatz für die Übergangszeit.
+20|Hja:hemdjacke|Hemdjacke aus Baumwoll-Satin für Herren|Robuste Hemdjacke mit Brusttaschen und Knopfleiste.
+21|Hja:winter|Fleecejacke mit Stehkragen für Herren|Warme Jacke mit Reissverschluss, Stehkragen und weichem Futter.
+22|Hja:jeans|Jeansjacke im Safari-Stil für Herren|Jeansjacke mit aufgesetzten Taschen und Knopfleiste.
+23|Hwe:strick-anzug|Strickweste mit V-Ausschnitt für Herren|Warme Strickweste mit Knopfleiste, die über dem Hemd oder unter der Jacke sitzt.
+24|kl:figurbetont,maxi|Figurformendes Maxikleid mit Trägern|Langes, eng geschnittenes Trägerkleid mit formender Innenpartie und Brustpolstern.
+25|kl:abend,maxi,schulterfrei|Schulterfreies Maxikleid mit Federn|Langes Abendkleid mit freien Schultern und Federn an den Ärmeln.
+26|kl:figurbetont,midi|Enges Midikleid mit viel Stretch|Eng geschnittenes Midikleid mit breiten Trägern und dehnbarem Stoff.
+27|kl:midi,gemustert|Midikleid mit V-Ausschnitt im Patchwork-Look|Locker fallendes Midikleid mit V-Ausschnitt und gemusterten Stoffpartien.
+28|kl:strick,mini,langarm|Kurzes Strickkleid mit langen Ärmeln|Weiches Strickkleid mit ausgestelltem Rock, das auch mit Gürtel gut aussieht.
+29|py:nachthemd|Langes Neckholder-Nachthemd aus Mesh|Leichtes, langes Nachthemd aus weichem Mesh mit Neckholder.
+30|kl:mini,traeger,spitze|Kurzes Trägerkleid mit Spitzenrand|Kurzes Kleid mit schmalen Trägern und feiner Spitze am Ausschnitt.
+31|kl:spitze,mini,sommer|Sommerkleid mit Spitze und freien Schultern|Leichtes Kleid mit V-Ausschnitt und Spitzenärmeln, die die Schultern frei lassen.
+32|se:rock,sommer|Set aus Träger-Top und langem Rock mit Punkten|Zweiteiliges Set aus Träger-Top und passendem langem Rock mit Punkten.
+33|kl:midi,gemustert|Midikleid mit Digitaldruck, kurzärmlig|Gerade geschnittenes Midikleid mit kräftigem Muster und kurzen Ärmeln.
+34|kl:mini,blumen|Minikleid mit Blumenprint und kurzen Ärmeln|Kurzes Kleid mit Blumenmuster, kurzen Ärmeln und schwingendem Saum.
+35|kl:maxi,blumen,langarm|Maxikleid mit Blumenprint und langen Ärmeln|Locker fallendes Maxikleid mit Blumenmuster für Sommer und Ferien.
+36|kl:mini,figurbetont|Enges Minikleid mit breiten Trägern|Kurzes, eng geschnittenes Kleid aus dehnbarem Stoff.
+37|kl:midi,freizeit|Lockeres Midikleid mit kurzen Ärmeln|Weit geschnittenes Midikleid, das bequem fällt und viel Bewegungsfreiheit lässt.
+38|kl:mini,spitze,langarm|Schwarzes Minikleid mit Spitzensaum|Kurzes Kleid mit asymmetrischem Ausschnitt, langen Ärmeln und Spitze am Saum.
+39|kl:mini,gemustert,sommer|Ärmelloses Minikleid mit Blütenmuster|Kurzes, ärmelloses Sommerkleid mit V-Ausschnitt und Blütenmuster.
+40|kl:midi,langarm,business|Langärmliges Midikleid mit Kragen|Elegantes Midikleid mit Kragen, Knöpfen und langen Ärmeln für Büro und Anlass.
+41|kl:mini,gemustert|Ärmelloses Minikleid mit Punkten|Kurzes, ärmelloses Kleid mit kleinen Punkten im Vintage-Stil.
+42|kl:midi,langarm,business|Langarm-Hemdkleid mit Gürtel|Hemdkleid mit langen Ärmeln und Bindegürtel für Büro und Alltag.
+43|kl:mini,schulterfrei,cocktail|Schulterfreies Minikleid mit Federn|Kurzes, eng geschnittenes Kleid mit langen Ärmeln und Federn am Ausschnitt.
+44|kl:midi,gemustert|Midikleid im Patchwork-Look, kurzärmlig|Weit geschnittenes Midikleid mit gestreiften Einsätzen.
+45|kl:mini,langarm|Minikleid im Western-Stil mit Fransen|Kurzes Kleid mit V-Ausschnitt, Reissverschluss, langen Ärmeln und Fransen.
+46|kl:mini,traeger,figurbetont|Enges Trägerkleid, kurz|Kurzes, eng geschnittenes Kleid mit schmalen, gekreuzten Trägern.
+47|kl:maxi,blumen|Neckholder-Maxikleid mit Blumendruck|Langes, fliessendes Kleid mit V-Ausschnitt, Neckholder und Blumendruck.
+48|kl:midi,schulterfrei,figurbetont|Trägerloses Midikleid, eng geschnitten|Trägerloses Midikleid, das eng anliegt und unten leicht ausläuft.
+49|kl:maxi,langarm|Drapiertes Maxikleid mit Gürtel|Langes Kleid mit drapiertem Rockteil, langen Ärmeln und Gürtel.
+50|kl:wickel,gemustert|Wickelkleid mit Punkten und Volant|Kleid in Wickeloptik mit Punkten, kurzen Ärmeln und längerem Saum hinten.
+51|kl:mini,aline|Kurzes A-Linien-Kleid mit Bubikragen|Kurzes Kleid mit Kragen und Knopfleiste, das leicht ausgestellt fällt.
+52|kl:midi,blumen,aline|Midikleid mit Blümchenmuster und Schlitz|Midikleid mit eckigem Ausschnitt, langen Ärmeln und seitlichem Schlitz.
+53|kl:maxi,plissee,traeger|Maxikleid mit Stufenrock und breiten Trägern|Langes Kleid mit breiten Trägern und mehreren Plissee-Stufen.
+54|kl:maxi,langarm|Abaya mit Bindegürtel, lang|Lange, weit fallende Abaya mit langen Ärmeln und Bindegürtel.
+55|kl:midi,business,figurbetont|Etuikleid mit Schösschen und Perlen|Eng geschnittenes Etuikleid mit Schösschen, halblangen Ärmeln und Perlen am Ausschnitt.
+56|kl:abend,maxi|Paillettenkleid in grossen Grössen|Langes Abendkleid mit Pailletten, V-Ausschnitt und seitlichem Schlitz.
+57|kl:aline,midi|Zweifarbiges Retro-Kleid mit Schleife|Kleid im Stil der 50er-Jahre mit Schleife am Kragen und schwingendem Rockteil.
+58|kl:mini,figurbetont,langarm|Enges Mesh-Minikleid mit Print|Kurzes, eng geschnittenes Kleid aus dehnbarem Mesh mit grossem Print und langen Ärmeln.
+59|kl:midi,leinen,langarm|Midikleid im Leinen-Look mit langen Ärmeln|Gerade geschnittenes Midikleid mit feinem Muster, langen Ärmeln und seitlichen Taschen.
+60|kl:midi,langarm,ruesche|Midikleid mit Punkten und Volant|Kleid mit eckigem Ausschnitt, langen Ärmeln und Volant am Saum.
+61|kl:aline,mini|Ärmelloses A-Linien-Kleid mit Knopfleiste|Ärmelloses Kleid mit Knopfleiste, schmaler Taille und Faltenrock.
+62|kl:maxi|Weites Maxikleid mit Fledermausärmeln|Langes, weit fallendes Kleid mit Gürtel und Fledermausärmeln.
+63|kl:maxi,blumen|Maxikleid mit grossem Blumenprint|Langes Kleid mit kurzen Ärmeln, grossen Blumen und plissiertem Rockteil.
+64|kl:mini|Kurzes Kleid mit Volantsaum|Gerade geschnittenes Kleid mit kurzen Ärmeln und Volant am Saum.
+65|kl:mini,gemustert|One-Shoulder-Kleid mit asymmetrischem Saum|Kurzes Kleid mit einem Träger, Gürtel und längerem Saum auf einer Seite.
+66|kl:midi,gemustert|Midikleid mit Patchwork und Cut-out|Midikleid mit gemustertem Oberteil, Kragen und Satin-Volants.
+67|kl:jeans,mini|One-Shoulder-Jeanskleid mit Gürtel|Kurzes Kleid aus Jeansstoff mit einem Träger, Gürtel und Fransen am Saum.
+68|kl:maxi,langarm|Langes Hemdkleid mit Puffärmeln|Langes, weites Kleid mit Knopfleiste, Kragen und Puffärmeln.
+69|kl:mini,figurbetont,spitze|Trägerloses Minikleid in Lederoptik|Kurzes, eng geschnittenes Kleid in Lederoptik mit Spitze am Ausschnitt.
+70|kl:midi,spitze,aline|Midikleid mit Spitzenrock|Midikleid mit Stehkragen, kurzen Ärmeln und Rockteil aus Spitze.
+71|kl:strick,mini,figurbetont|Enges Strick-Minikleid mit V-Ausschnitt|Kurzes Strickkleid mit V-Ausschnitt und gerafften Ärmeln.
+74|kl:strand,schulterfrei,mini|Strandkleid mit freien Schultern|Leichtes, kurzes Strandkleid mit freien Schultern, das du über Bikini oder Badeanzug trägst.
+78|bl:chiffon,bluse|Chiffonbluse mit Puffärmeln und Schnürung|Durchsichtige Bluse aus Chiffon mit weiten Ärmeln und Bindeband.
+80|kl:mini,satin|Ärmelloses Minikleid mit seitlicher Raffung|Kurzes, ärmelloses Kleid mit geradem Ausschnitt und Raffung an der Taille.
+82|to:schulterfrei|Schulterfreies Oberteil mit langen Ärmeln|Eng geschnittenes Oberteil mit freien Schultern, Umschlag und langen Ärmeln.
+83|sh:jeans|Hosenrock aus Jeansstoff für Damen|Weiter Hosenrock aus Jeansstoff mit elastischem Bund und Falten.
+84|sh|Hosenrock mit Paisley-Print im Wickel-Look|Kurzer Hosenrock mit Paisley-Muster und Knoten, bequem wie Shorts.
+86|kl:mini,blumen|Neckholder-Minikleid aus Chiffon mit Blumen|Kurzes Kleid mit Neckholder, Blumenmuster und Volants am Saum.|v1
+87|ro:jeans,maxi|Langer Jeansrock im Patchwork-Look|Langer, gerader Jeansrock mit farbigen Einsätzen.
+89|ro:maxi|Enger Maxirock mit hoher Taille|Langer, eng geschnittener Rock mit hoher Taille, der zu Bluse und Pullover passt.
+91|ro:midi|Bleistiftrock mit Blumenmuster|Schmaler, knielanger Rock mit grossem Blumenmuster.
+93|ro:midi|Midirock mit Porzellan-Print|Schwingender Midirock mit blau-weissem Blumenmuster.
+94|ro:maxi|Maxirock mit Blumen- und Leo-Print|Langer, fliessender Rock mit Blumen- und Leopardenmuster.
+95|kl:maxi,gemustert|Ärmelloses Maxikleid mit Print und Schlitz|Langes, ärmelloses Kleid mit tiefem Ausschnitt, Print und hohem Schlitz.|v2
+96|ja:cape|Poncho mit Rollkragen|Warmer Poncho mit Rollkragen, den du statt einer Jacke überwirfst.
+100|se:hose,sommer|Set aus Cold-Shoulder-Top und Hose|Zweiteiliges Set aus lockerem Top mit freien Schultern und gemusterter Hose.
+101|Hse|Herren-Set aus Hemd und Shorts mit Print|Leichtes Sommer-Set aus kurzärmligem Hemd und passenden Shorts.

@@ -93,6 +93,14 @@ Beispiele (Vorher: «<Titel> bei LuxeStyle – Schweizer Online-Shop. Gratis-Ver
 
 Die alte Wiedervorlage soll laut Besitzer aus. Eine neue Erinnerung für den 19.11. war geplant. Beide Aufrufe verlangten am 16.11. eine Freigabe, die nicht erteilt wurde; sie wurden nicht wiederholt. Darum steht die Nachmessung im Projektgedächtnis (CLAUDE.md).
 
+## Messung 27.12.2026: bestätigt, 77 von 86 tragen bei Google die echte Beschreibung
+
+GEMESSEN mit `merchant-beschreibung.yml` (Lauf 52049572927, nur lesen). Von den 329 Pilot-Produkten sind 243 nicht im Kanal «Google & YouTube», 86 sind dort. Bei 77 von diesen 86 (90 %) steht bei Google der Sachtext statt der Werbezeile. Das Skript urteilt nach der vorher festgelegten Regel «bestätigt».
+
+- **Deutung:** Der Weg über die SEO-Beschreibung stimmt, die App braucht nur Wochen (16.11.: 16 von 91).
+- **Folge, noch nicht umgesetzt:** 13 361 weitere aktive Produkte tragen dort noch die Werbezeile. Ob sie umgestellt werden, entscheidet der Besitzer (Regel vom 16.11.).
+- **Ungemessen:** Wirkung auf Rang, Klicks und Käufe.
+
 ## Messrezept
 
 Seit 16.11.: Workflow `merchant-beschreibung.yml` (Handstart; `google_lesen.py`, Selbsttest `--selbsttest`), ohne Bericht. Weiterhin möglich: `python3 dropship/merchant-beschreibung-0911/klassifizieren.py <Bericht.csv>` (nur lesend, Selbsttest `--selbsttest`). Den Bericht liefert das Merchant Center unter den Empfehlungen («Update product descriptions to include details customers are looking for», Filter: Kategorie wählen, CSV laden); die Drive-Anbindung liest nur Dateien bis 10 MB.

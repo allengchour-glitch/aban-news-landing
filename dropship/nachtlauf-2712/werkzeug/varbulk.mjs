@@ -1,0 +1,6 @@
+// Frischer Export aller aktiven Mode-Artikel mit Text, Auswahl und Artikelnummern -> mode.jsonl
+import {g} from '../tk/g.mjs';import {createWriteStream} from 'fs';import {Readable} from 'stream';import {pipeline} from 'stream/promises';const s=ms=>new Promise(r=>setTimeout(r,ms));
+const G=async(q,v)=>{for(let i=0;i<120;i++)try{return await g(q,v)}catch(e){if(!/THROTTLED|Throttled|fetch failed|50[234]|timeout/i.test(e.message))throw e;await s(1500)}};
+const q='{products(query:"status:active"){edges{node{id handle variants{edges{node{id sku image{id url} selectedOptions{name value}}}}}}}}';
+const r0=(await G('mutation($q:String!){bulkOperationRunQuery(query:$q){bulkOperation{id status} userErrors{message}}}',{q})).bulkOperationRunQuery;console.log(JSON.stringify(r0));if(r0.userErrors.length)process.exit(1);
+for(let i=0;i<200;i++){await s(4000);const b=(await G('{currentBulkOperation{id status objectCount url}}')).currentBulkOperation;if(i%10===0)console.log(b.status,b.objectCount);if(b.status==='COMPLETED'){const r=await fetch(b.url);await pipeline(Readable.fromWeb(r.body),createWriteStream(process.argv[2]||'mode.jsonl'));console.log('fertig',b.objectCount);break}if(/FAILED|CANCEL/.test(b.status)){console.log(b);break}}

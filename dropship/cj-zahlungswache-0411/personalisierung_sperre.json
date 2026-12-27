@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-16",
+ "stand": "2026-12-26",
  "grund": "Personalisierung (Text, Foto, Gravur oder Buchstabe) wird im Shop nicht erfasst; Bestellung nicht automatisch bei CJ anlegen",
  "produkte": {
   "gid://shopify/Product/15500957516161": "18k-vergoldetes-armband-mit-ballon-buchstaben-633700",
@@ -15,7 +15,6 @@
   "gid://shopify/Product/15523906814337": "buchstaben-armband-aus-edelstahl-604700",
   "gid://shopify/Product/16615278739847": "buchstaben-armband-aus-kupfer-638600",
   "gid://shopify/Product/15506163433857": "buchstaben-armband-personalisierbar-638600",
-  "gid://shopify/Product/15492034691457": "buchstaben-halskette-620200",
   "gid://shopify/Product/15506698600833": "buchstabenarmband-personalisierbar-617700",
   "gid://shopify/Product/15521462157697": "buntes-buchstaben-armband-611000",
   "gid://shopify/Product/15492035019137": "dopamin-halskette-mit-initialen-626200",
@@ -48,7 +47,6 @@
   "gid://shopify/Product/15491989438849": "herz-halskette-mit-buchstaben-aus-edelstahl-600100",
   "gid://shopify/Product/15495237796225": "horizontaler-ring-mit-gravur-638200",
   "gid://shopify/Product/16615284179335": "hufeisen-herz-halskette-mit-namen-602100",
-  "gid://shopify/Product/15491045294465": "initialanhanger-603600",
   "gid://shopify/Product/15492034789761": "kettenhalsband-mit-buchstaben-638300",
   "gid://shopify/Product/15491602514305": "kupferring-mit-zirkonia-und-gravur-607200",
   "gid://shopify/Product/15487652102529": "liebes-geburtsstein-ring-mit-gravur-618900",
@@ -104,7 +102,6 @@
   "gid://shopify/Product/15491385524609": "stahlring-mit-zwei-namen-600700",
   "gid://shopify/Product/15467222696321": "strassbesetztes-letter-pendant-601900",
   "gid://shopify/Product/15495237665153": "unendlicher-geburtsstein-ring-mit-namen-624600",
-  "gid://shopify/Product/15506107531649": "zirkon-armband-mit-26-buchstaben-fur-damen-604800",
   "gid://shopify/Product/15497420898689": "zirkon-armreif-mit-buchstaben-design-616900",
   "gid://shopify/Product/15472222863745": "zirkonia-ring-mit-gravur-626600",
   "gid://shopify/Product/15495108952449": "armband-mit-farbigem-zirkon-und-geburtsstein-605300",
@@ -214,6 +211,7 @@
   "gid://shopify/Product/15502377648513": "verstellbares-hundehalsband-mit-namensgravur-9a85b4",
   "gid://shopify/Product/15506065457537": "verstellbares-sportarmband-mit-botschaft-619900",
   "gid://shopify/Product/15496389788033": "halsband-mit-abnehmbarer-schleife-fur-hunde-621800",
-  "gid://shopify/Product/15452618719617": "set-eternita-ring-stack"
+  "gid://shopify/Product/15452618719617": "set-eternita-ring-stack",
+  "gid://shopify/Product/16743016726919": "personalisierte-buchstabenlampe-aus-holz-097984"
  }
 }

@@ -1,0 +1,96 @@
+0|Ksn|Karierte Stoffschuhe für Kinder|Leichte Stoffschuhe mit Karomuster, Schnürung und weicher Sohle.|v5
+1|Dsn:plateau-chunky|Damen-Sneaker mit dicker Sohle|Sportliche Sneaker im Retro-Look mit gedämpfter, dicker Sohle.|v5
+3|Dsa:sport-outdoor|Sportliche Sandalen mit Klettverschluss|Leichte Sandalen mit verstellbaren Riemen und dicker Sohle für Alltag und Ausflug.
+4|Kla|Baby-Lauflernschuhe mit Klettverschluss|Weiche, leichte Schuhe für die ersten Schritte.
+5|Dba:mary-janes|Ballerinas mit zwei Riemchen|Flache, weiche Schuhe im Mary-Jane-Stil.
+6|Hbu:loafer-slipper|Herren-Mokassins zum Hineinschlüpfen|Schlichte, flache Mokassins mit weicher Sohle für Büro, Auto und Freizeit.
+7|Dba:loafer-mokassins|Flache Strick-Slipper für Damen|Leichte, dehnbare Slipper aus Strick, die sich dem Fuss anpassen.
+8|Dst:stiefeletten|Spitze Stiefeletten mit Schnallen|Knöchelhohe Stiefeletten im Biker-Look mit gerafftem Schaft und Schnallen.
+13|Dsn:plateau-chunky|Damen-Sneaker mit dicker Profilsohle|Helle Sneaker mit auffälliger, gedämpfter Sohle.
+14|Dba:loafer-mokassins|Loafer mit eckiger Spitze|Flache Slipper mit eckiger Zehenpartie, bequem für den ganzen Tag.
+15|Dpa|Strick-Clogs mit dicker Sohle|Leichte Schlupfschuhe aus Strick, hinten offen, mit dicker Sohle.
+17|Ksn|Kinder-Sneaker mit Stern und Leuchtsohle|Glänzende Sneaker mit Stern und LED-Licht in der Sohle.
+19|Dff|Zehentrenner mit eckiger Spitze|Schlichte Zehentrenner mit leicht erhöhter Sohle.
+20|Ksn|Kinder-Sneaker mit Klettverschluss|Knöchelhohe, sportliche Schuhe mit Klettverschluss und griffiger Sohle.
+21|Hfr|Herren-Schnürschuh aus Stoff|Bequemer, flacher Freizeitschuh mit Gummischnürung.
+26|Dsa:absatz|High-Heel-Sandalen mit Schmetterlingen|Auffällige Sandaletten mit transparenten Riemen, Schmetterlingen und hohem Absatz.
+27|?sn|Flache Retro-Sneaker mit Gummisohle|Schlichte Sneaker im Stil alter Hallenschuhe.
+28|Hsn:low-top|Sneaker mit Blitz-Motiv|Flache Sneaker in Blau-Weiss mit aufgesetztem Blitz.|v4
+30|Ksn|Kinder-Stoffsneaker mit dicker Sohle|Bunte Stoffschuhe mit Klett oder Gummizug und weicher Sohle.
+31|Dpu:stilettos|Spitze Pumps mit Schleife|Elegante Pumps mit spitzer Zehenpartie, Schleife und schmalem Absatz.
+33|Dke:plateau|Plateau-Sandalen mit Klettriemen|Bequeme Sandalen mit breiten Riemen und dicker Sohle.
+34|Hbu:loafer-slipper|Herren-Mokassins mit Metallspange|Klassische Mokassins mit Zierspange und weicher Sohle.
+35|Ksn|Kinder-Sneaker mit gedämpfter Sohle|Sportliche Kinderschuhe mit Schnürung und gepolstertem Schaft.|v1
+36|Ksn|Knöchelhohe Kinder-Sneaker|Sportliche Schuhe mit Klettverschluss und heller Sohle.
+37|Hbu:loafer-slipper|Herren-Loafer in Wildlederoptik|Weiche Loafer mit flexibler, heller Sohle.
+38|Kla|Baby-Sockenschuhe mit Tiermotiv|Weiche Schuhe wie Socken mit rutschhemmender Sohle.
+40|-|-|-|v1
+41|Dsa:flach|Sandalen mit Strass und Reissverschluss|Flache Sandalen mit Fersenkappe, Strass und Reissverschluss hinten.|v4
+43|Dba:mary-janes|Spitze Ballerinas mit Riemchen|Flache, spitze Schuhe mit schmalem Riemchen.
+46|Dsa:absatz|High-Heel-Sandaletten mit Nieten|Sandaletten mit Knöchelriemen, Ziernieten und schmalem Absatz.|v4
+48|?sn:plateau-chunky|Chunky-Sneaker mit dicker Sohle|Auffällige Sneaker mit mehrfarbigem Obermaterial und dicker Sohle.
+49|Dpu:plateau-pumps|Peeptoe-Pumps mit Blockabsatz|Pumps mit offener Spitze, Plateau und stabilem Absatz.
+51|Kba|Kinder-Ballerinas mit Glitzer-Schleife|Festliche Schuhe mit Perlenriemchen und Schleife für kleine Prinzessinnen.
+52|Ksa|Kinder-Sandalen mit Klettverschluss|Leichte, vorne geschlossene Sandalen mit weicher Sohle.
+57|Ksn|Kinder-Sneaker mit Klett und Motiv|Leichte Schuhe mit Klettverschluss und kindlichem Motiv.
+58|Dke:plateau|Plateau-Pantoletten mit Flechtriemen|Pantoletten mit zwei geflochtenen Riemen und dicker Profilsohle.
+60|Dba:mary-janes|Mary-Janes mit Schnallenriemen|Flache Schuhe mit runder Spitze und breitem Riemen.
+63|Dpa|Flecht-Pantoletten mit weicher Sohle|Leichte Pantoletten mit geflochtenem Riemen und gepolsterter Sohle.
+65|Ksn|Kinder-Sneaker mit dicker Sohle|Helle Sneaker mit Schnürung und Streifen an der Seite.
+66|Kla|Weiche Baby-Lauflernschuhe mit Klett|Biegsame Schuhe für die ersten Schritte mit breiter Zehenpartie.
+67|Hbu:derby-oxford|Schnürschuh in Krokodil-Prägung|Eleganter Schnürschuh mit spitzer Form für Büro und Fest.
+68|Dke:plateau|Plateau-Sandalen mit Knöchelriemen|Sandalen mit überkreuzten Riemen und dicker Sohle.
+73|-|-|-|v1
+81|Dsa:absatz|Mules mit Strassriemen und Absatz|Pantoletten mit eckiger Spitze, Strass und schmalem Absatz.
+85|Ksn|Kinder-Sneaker mit breitem Klettverschluss|Leichte Schuhe zum schnellen An- und Ausziehen.|t=lizenz-nicht-bewerben
+87|Hbu:loafer-slipper|Herren-Mokassins mit Quasten|Klassische Mokassins in Wildlederoptik mit weicher Sohle.
+89|Dsn:plateau-chunky|Bunte Chunky-Sneaker|Leichte Sneaker mit dicker Sohle und bunten Akzenten.|v4
+94|Dpa|Pantoletten mit zwei Schnallen|Bequeme Pantoletten mit verstellbaren Riemen und dicker Sohle.
+96|Dba:ballerinas|Flache Spangenschuhe mit Glitzer|Geschlossene, flache Schuhe mit Knöchelriemen und Perlen-Optik.
+101|Dfr|Slipper mit Keilsohle für Damen|Bequeme Schlupfschuhe mit gepolsterter Keilsohle.
+104|Dke:keil|Strick-Sandalen mit Keilsohle|Dehnbare Sandalen aus Strick, die nicht drücken.
+105|Dsn|Schlichte Sneaker mit weicher Sohle|Leichte, flache Sneaker mit Gummischnürung.
+109|Dfr|Plateau-Schuhe mit Metall-Details|Auffällige Schnürschuhe mit dicker Sohle im Punk-Look.|v1
+110|tanz|Latein-Tanzschuhe mit Riemchen|Tanzschuhe mit gekreuzten Riemen, Schleife und mittelhohem Absatz.
+111|Ksa|Kinder-Sandalen mit Erdbeeren|Durchsichtige, weiche Sandalen für Sommer, Strand und Badi.
+114|Hsa|Herren-Sandalen mit breiten Riemen|Sandalen mit zwei verstellbaren Riemen und weicher Sohle.
+119|-|-|-|v3
+120|Dst:stiefeletten|Netz-Stiefeletten mit dicker Sohle|Luftige Stiefeletten mit Reissverschluss hinten für Frühling und Sommer.
+123|?fr|Barfussschuhe mit breiter Zehenbox|Flache, biegsame Schuhe mit viel Platz für die Zehen.
+124|Dke:plateau|Plateau-Sandalen mit breitem Knöchelriemen|Sandalen mit dicker Sohle und stabilem Fesselriemen.
+126|Dst:stiefeletten|Stiefeletten mit Blüten und Blockabsatz|Knöchelhohe Stiefeletten mit Stickerei, Futter und bequemem Absatz.|v1
+129|Dba:loafer-mokassins|Flache Loafer mit Karomuster|Loafer mit Karo-Einsatz und niedrigem Absatz.
+135|Ksa|Trekkingsandalen für Kinder|Vorne geschlossene Sandalen mit Klettverschluss.|v4
+138|Dke:plateau|Plateau-Sandalen mit Schachbrettmuster|Sandalen mit hoher Sohle und Riemen im Karo-Muster.|v4
+139|Dpa|Netz-Pantoletten mit zwei Riemchen|Leichte, vorne geschlossene Pantoletten.
+140|Dba|Flache Slingbacks mit Blüte|Spitze, flache Schuhe mit Fersenriemen und Blüte.|v7
+142|Dpu:blockabsatz|Mary-Jane-Pumps mit Blockabsatz|Pumps mit eckiger Spitze, Riemchen und stabilem Absatz.
+144|Ksn|Kinder-Sneaker mit Klett, gepolstert|Leichte Schuhe mit Klettverschluss und weichem Schaft.
+145|Dpu|Spitze Pumps mit Perlenriemchen|Pumps mit kleinem Absatz und Riemchen aus Perlen.
+148|Hbu:loafer-slipper|Bestickte Loafer-Mules für Herren|Hinten offene Loafer mit auffälliger Stickerei.
+149|Hbu:loafer-slipper|Mokassins mit Quasten für Herren|Weiche Mokassins mit Quasten und flexibler Sohle.
+150|Kfr|Gelochte Schlupfschuhe für Kinder|Leichte, abwaschbare Schuhe für Garten, Badi und Alltag.
+151|Dpu:blockabsatz|Lack-Pumps mit zwei Riemchen|Pumps im Retro-Look mit Lochmuster, Schnallen und Blockabsatz.
+152|Dsa:absatz|Riemchen-Sandaletten mit Blockabsatz|Sandaletten mit Knöchelriemen und stabilem Absatz.
+154|Ksa|Kinder-Sandalen mit Schleife|Weiche Sandalen mit Klettriemen und Schleife.
+155|Hst:stiefeletten|Herren-Stiefeletten, auch gefüttert|Knöchelhohe Schnürstiefel mit weicher Sohle, wahlweise mit warmem Futter.|v2
+157|Hsn:slip-on|Schwarze Slip-on-Sneaker|Schlichte Sneaker zum Hineinschlüpfen mit weicher Sohle.
+160|Ksn|Kinder-Sneaker mit transparenter Sohle|Sportliche Schuhe mit Klettverschluss und bunter Sohle.
+162|Dpu:blockabsatz|Spitze Pumps mit kleinem Blockabsatz|Bequeme Pumps mit weichem Einstieg fürs Büro.|v4
+164|Dsa:flach|Flache Sandalen mit Flechtriemen|Pantoletten mit eckiger Spitze und geflochtenen Riemen.
+168|-|-|-|v1
+169|Dpu:blockabsatz|Mary-Jane-Pumps mit hohem Blockabsatz|Glänzende Pumps mit Riemchen und stabilem Absatz.
+170|Dsa:flach|Spitze Riemchen-Sandalen, flach|Geschlossene Spitze, breite Riemen und flache Sohle.|v2
+172|?fr|Sneaker-Clogs, hinten offen|Leichte Schlupfschuhe mit Netzstoff und Profilsohle.
+175|Hbu:loafer-slipper|Mokassins mit Metallspange für Herren|Flache Mokassins mit Zierspange für Büro und Freizeit.
+180|Dba|Peeptoe-Ballerinas mit Lochmuster|Weiche, flache Schuhe mit offener Spitze.
+183|?bu:derby-oxford|Derby-Schuhe mit dicker Sohle|Schwarze Schnürschuhe mit runder Spitze und erhöhter Sohle.|v2
+184|Hsn|Herren-Sneaker mit 6,5 cm Erhöhung|Sneaker, die dich unauffällig rund 6,5 cm grösser machen.|w=Farbe:Schwarz 65 cm=Schwarz;;Weiss 65 cm=Weiss
+188|Dsa:flach|Geschlossene Riemchen-Sandalen, flach|Sandalen mit breiten, gekreuzten Riemen und Schnalle.|v1
+189|Dsn:mesh-atmungsaktiv|Leichte Damen-Sneaker mit Luftpolster|Luftige Sneaker mit gedämpfter Sohle.
+191|Dpa|Geflochtene Mules mit Schnalle|Flache, hinten offene Schuhe mit Flechtmuster.|v2
+194|Dba:loafer-mokassins|Loafer mit Schleife und Profilsohle|Klassische Loafer mit Schleife und griffiger Sohle.
+196|Dba:ballerinas|Ballerinas mit eckiger Spitze und Blüte|Flache, weiche Ballerinas mit Zierblüte.
+197|Dpa|Spitze Mules mit Glitzersteinen|Flache, hinten offene Schuhe mit funkelndem Muster.|v8
+198|Kla|Baby-Winterschuhe mit warmem Futter|Weiche Schuhe mit kuscheligem Futter für kalte Tage.|v3
+199|Dpa|Flache Pantoletten mit breitem Riemen|Bequeme Pantoletten zum Hineinschlüpfen.

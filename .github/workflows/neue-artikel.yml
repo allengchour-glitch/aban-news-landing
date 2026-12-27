@@ -1,0 +1,84 @@
+name: Neue Artikel prüfen und einordnen
+
+# Jeden Tag über alle Artikel der letzten Tage, egal welcher Importer sie angelegt hat:
+#   1. rechtlich Heikles (Laser, Störsender, Medizin, Schutzausrüstung …) auf Entwurf, englische Namen mit dem Tag «name-pruefen» markieren
+#   2. fehlende Kategorie-Tags nachtragen, damit die Artikel auf den Kategorieseiten erscheinen
+# Aufruf aus tages-update.yml (kein eigener Zeitplan) oder von Hand. Stopp: dropship/NEUIMPORT-PRUEFEN-FREI.txt bzw. KATEGORIEN-NACHZIEHEN-FREI.txt löschen.
+# Skripte: automation/neuimport_pruefen.mjs, automation/kategorien_nachziehen.mjs · Doku: dropship/nachtlauf-2712/README.md
+
+on:
+  workflow_call:
+    inputs:
+      live:
+        description: 'schreiben'
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'schreiben (sonst Trockenlauf)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neue-artikel
+  cancel-in-progress: false
+
+jobs:
+  neue-artikel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /automation/*.mjs
+            /automation/lib/
+            /dropship/mode-taxonomie-2610/
+            /dropship/taxonomie-2610-b/
+            /dropship/NEUIMPORT-PRUEFEN-FREI.txt
+            /dropship/KATEGORIEN-NACHZIEHEN-FREI.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests (nachgestelltes Shopify, kein Netz)
+        run: |
+          node automation/neuimport_pruefen_test.mjs
+          node automation/kategorien_nachziehen_test.mjs
+      - name: Rechte und Namen
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ inputs.live && '1' || '0' }}
+        run: node automation/neuimport_pruefen.mjs
+      - name: Kategorien (Mode, Schuhe, Taschen, Schmuck und alles Übrige)
+        if: always()
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ inputs.live && '1' || '0' }}
+          MODE_BEREICHE: bekleidung,schuhe,taschen,accessoires
+          SCHMUCK: '1'
+        run: node automation/kategorien_nachziehen.mjs
+      - name: Kategorien (Rucksäcke)
+        if: always()
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ inputs.live && '1' || '0' }}
+          MODE_BEREICHE: bekleidung
+          SCHMUCK: '1'
+          BEREICH_DATEI: rucksaecke
+          BEREICH_GRUPPEN: rucksaecke-einsatz-gruppe,rucksaecke-spezial-gruppe,rucksaecke-material-gruppe
+          BEREICH_PRAEFIX: r-
+          PRAEFIX: r-
+        run: node automation/kategorien_nachziehen.mjs

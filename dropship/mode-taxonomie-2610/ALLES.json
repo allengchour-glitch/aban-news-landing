@@ -1135,7 +1135,7 @@
      "handle": "damen-jeans-ripped",
      "titel": "Ripped & Destroyed",
      "titel_muss": [
-      "(^|[^a-zäöüß])(ripped|distressed|riss|zerrissen|gerissen)"
+      "(^|[^a-zäöüß])(ripped|distressed|riss|zerrissen|gerissen|used[- ]?look|ausgefranst)"
      ],
      "titel_nicht": [],
      "treffer": 22
@@ -1826,7 +1826,7 @@
      "handle": "damen-tops-cami",
      "titel": "Camisoles",
      "titel_muss": [
-      "(^|[^a-zäöüß])(cami)"
+      "(^|[^a-zäöüß])(cami|trägertop|trägershirt|trägeroberteil|neckholder-?top|spaghetti-?top)"
      ],
      "titel_nicht": [],
      "treffer": 37
@@ -4081,7 +4081,7 @@
    ],
    "g_nicht": [],
    "titel_muss": [
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)"
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)"
    ],
    "titel_nicht": [
     "(arbeitsschuh\\w*|arbeitsstiefel|sicherheitsschuh\\w*|stahlkappe\\w*|schutzschuh\\w*|durchtrittschutz|kochschuh\\w*|küchenschuh\\w*|operationsschuh\\w*|op-schuh\\w*|pflegeschuh\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(arbeits-)",
@@ -4186,7 +4186,7 @@
     "(hausschuh\\w*|pantoffel\\w*|finkli\\w*|finken|pantine\\w*|pantinen|schlüpfer|plüsch-?(schuh|slipper)\\w*|hüttenschuh\\w*|wohnschuh\\w*|bettschuh\\w*|haus-?slipper\\w*|hai-?slipper\\w*|indoor-?(schuh|slipper|pantoffel)\\w*)(?![a-zäöüß])",
     "(^|[^a-zäöüß])(flausch\\w*|schlappen|(cartoon|fleece|winter|warm\\w*|baumwoll\\w*|plüsch\\w*)-? ?slipper\\w*|slipper[- ]+(plüsch|fleece)\\w*|memory-?foam|home-?\\w*)",
     "(laufschuh\\w*|sportschuh\\w*|sportsschuh\\w*|trainingsschuh\\w*|fitnessschuh\\w*|joggingschuh\\w*|tennisschuh\\w*|fussballschuh\\w*|fußballschuh\\w*|basketballschuh\\w*|hallenschuh\\w*|golfschuh\\w*|boxschuh\\w*|ringerschuh\\w*|radschuh\\w*|fahrradschuh\\w*|velo-?schuh\\w*|skate-?schuh\\w*|tanzschuh\\w*|ballettschuh\\w*|kampfsportschuh\\w*|kampfkunstschuh\\w*|sport-?schuh\\w*|walkingschuh\\w*|gymnastikschuh\\w*|wettkampf\\w*|radfahrer-?schuh\\w*|mannschaftsschuh\\w*|barfuss-?schuh\\w*|barfußschuh\\w*|kletterschuh\\w*|boulder\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(training\\w*|fitness\\w*|running|jogging|marathon\\w*|wrestling\\w*|badminton\\w*|volleyball\\w*|tischtennis\\w*|basketball\\w*|rennrad\\w*|kampfkunst\\w*|boxen|gym-?\\w*|laufen|spikes?|tennis\\w*|golf\\w*|fussball\\w*|fußball\\w*|skate\\w*)",
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)"
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)"
    ],
    "tags_muss_eines": [],
    "tags_nicht": [
@@ -4279,7 +4279,7 @@
     "(hausschuh\\w*|pantoffel\\w*|finkli\\w*|finken|pantine\\w*|pantinen|schlüpfer|plüsch-?(schuh|slipper)\\w*|hüttenschuh\\w*|wohnschuh\\w*|bettschuh\\w*|haus-?slipper\\w*|hai-?slipper\\w*|indoor-?(schuh|slipper|pantoffel)\\w*)(?![a-zäöüß])",
     "(^|[^a-zäöüß])(flausch\\w*|schlappen|(cartoon|fleece|winter|warm\\w*|baumwoll\\w*|plüsch\\w*)-? ?slipper\\w*|slipper[- ]+(plüsch|fleece)\\w*|memory-?foam|home-?\\w*)",
     "(laufschuh\\w*|sportschuh\\w*|sportsschuh\\w*|trainingsschuh\\w*|fitnessschuh\\w*|joggingschuh\\w*|tennisschuh\\w*|fussballschuh\\w*|fußballschuh\\w*|basketballschuh\\w*|hallenschuh\\w*|golfschuh\\w*|boxschuh\\w*|ringerschuh\\w*|radschuh\\w*|fahrradschuh\\w*|velo-?schuh\\w*|skate-?schuh\\w*|tanzschuh\\w*|ballettschuh\\w*|kampfsportschuh\\w*|kampfkunstschuh\\w*|sport-?schuh\\w*|walkingschuh\\w*|gymnastikschuh\\w*|wettkampf\\w*|radfahrer-?schuh\\w*|mannschaftsschuh\\w*|barfuss-?schuh\\w*|barfußschuh\\w*|kletterschuh\\w*|boulder\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(training\\w*|fitness\\w*|running|jogging|marathon\\w*|wrestling\\w*|badminton\\w*|volleyball\\w*|tischtennis\\w*|basketball\\w*|rennrad\\w*|kampfkunst\\w*|boxen|gym-?\\w*|laufen|spikes?|tennis\\w*|golf\\w*|fussball\\w*|fußball\\w*|skate\\w*)",
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)",
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)",
     "^(?!.*(?:(^|[^a-zäöüß])(ballerina\\w*|flats?))).*(?:(pumps|heels?|stilettos?|absatzschuh\\w*|peep-?toe\\w*|slingback\\w*|(block|keil|stiletto|hoh\\w*|mittler\\w*|dick\\w*|klobig\\w*|extrahoh\\w*|kitten|chunky)[- ]?absatz\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(absatzschuh\\w*|high-? ?heels?|absätze?n?|schlanke[sr]? absatz|super-?absatz|keile?|brautschuh\\w*|hochzeitsschuh\\w*|hohe[rn]? schuh\\w*|plattformhaken\\w*|hohe[rn]? absätz\\w*|schlanke[sr]? absatz))",
     "^(?!.*(?:(^|[^a-zäöüß])(ballerina\\w*|flats?))).*(?:(^|[^a-zäöüß])(keile)(?![a-zäöüß]))"
    ],
@@ -4372,7 +4372,7 @@
     "(hausschuh\\w*|pantoffel\\w*|finkli\\w*|finken|pantine\\w*|pantinen|schlüpfer|plüsch-?(schuh|slipper)\\w*|hüttenschuh\\w*|wohnschuh\\w*|bettschuh\\w*|haus-?slipper\\w*|hai-?slipper\\w*|indoor-?(schuh|slipper|pantoffel)\\w*)(?![a-zäöüß])",
     "(^|[^a-zäöüß])(flausch\\w*|schlappen|(cartoon|fleece|winter|warm\\w*|baumwoll\\w*|plüsch\\w*)-? ?slipper\\w*|slipper[- ]+(plüsch|fleece)\\w*|memory-?foam|home-?\\w*)",
     "(laufschuh\\w*|sportschuh\\w*|sportsschuh\\w*|trainingsschuh\\w*|fitnessschuh\\w*|joggingschuh\\w*|tennisschuh\\w*|fussballschuh\\w*|fußballschuh\\w*|basketballschuh\\w*|hallenschuh\\w*|golfschuh\\w*|boxschuh\\w*|ringerschuh\\w*|radschuh\\w*|fahrradschuh\\w*|velo-?schuh\\w*|skate-?schuh\\w*|tanzschuh\\w*|ballettschuh\\w*|kampfsportschuh\\w*|kampfkunstschuh\\w*|sport-?schuh\\w*|walkingschuh\\w*|gymnastikschuh\\w*|wettkampf\\w*|radfahrer-?schuh\\w*|mannschaftsschuh\\w*|barfuss-?schuh\\w*|barfußschuh\\w*|kletterschuh\\w*|boulder\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(training\\w*|fitness\\w*|running|jogging|marathon\\w*|wrestling\\w*|badminton\\w*|volleyball\\w*|tischtennis\\w*|basketball\\w*|rennrad\\w*|kampfkunst\\w*|boxen|gym-?\\w*|laufen|spikes?|tennis\\w*|golf\\w*|fussball\\w*|fußball\\w*|skate\\w*)",
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)",
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)",
     "^(?!.*(?:(^|[^a-zäöüß])(ballerina\\w*|flats?))).*(?:(pumps|heels?|stilettos?|absatzschuh\\w*|peep-?toe\\w*|slingback\\w*|(block|keil|stiletto|hoh\\w*|mittler\\w*|dick\\w*|klobig\\w*|extrahoh\\w*|kitten|chunky)[- ]?absatz\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(absatzschuh\\w*|high-? ?heels?|absätze?n?|schlanke[sr]? absatz|super-?absatz|keile?|brautschuh\\w*|hochzeitsschuh\\w*|hohe[rn]? schuh\\w*|plattformhaken\\w*|hohe[rn]? absätz\\w*|schlanke[sr]? absatz))",
     "^(?!.*(?:(^|[^a-zäöüß])(ballerina\\w*|flats?))).*(?:(^|[^a-zäöüß])(keile)(?![a-zäöüß]))",
     "^(?!.*(?:(^|[^a-zäöüß])(high-? ?top\\w*|hi-top|plateau-?absatz|plateauabsatz))).*(?:(ballerina\\w*|ballet\\w*|flats?|mary-? ?janes?|loafers?|mokassins?|mocassins?|flachschuh\\w*|flache? schuhe|schlupfschuh\\w*|slip-?ons?|slippers?|halbschuh\\w*|derby\\w*|oxford\\w*|schnürschuh\\w*|brogues?|lederschuh\\w*|flacher? absatz|ohne absatz|flachem absatz|spitze[rn]? zehe|spitz zulaufend\\w*)(?![a-zäöüß]))"
@@ -4870,7 +4870,7 @@
    ],
    "titel_nicht": [
     "(kleid\\w*|badetuch\\w*|overall\\w*)(?![a-zäöüß])",
-    "(^|[^a-zäöüß])(haarhandtuch|haar-?handtuch|latex\\w*|gesichtsmaske mit kopfband|kühlende|gel-?mütze|migräne\\w*)",
+    "(^|[^a-zäöüß])(haarhandtuch|haar-?handtuch|latex\\w*|gesichtsmaske mit kopfband|kühlende(?! gesichtsmaske)|gel-?mütze|migräne\\w*)",
     "(^|[^a-zäöüß])(kostüm|halloween|cosplay|piraten\\w*)|(kostüm\\w*)(?![a-zäöüß])"
    ],
    "tags_muss_eines": [],
@@ -4911,7 +4911,7 @@
    "titel_muss": [],
    "titel_nicht": [
     "(kleid\\w*|badetuch\\w*|overall\\w*)(?![a-zäöüß])",
-    "(^|[^a-zäöüß])(haarhandtuch|haar-?handtuch|latex\\w*|gesichtsmaske mit kopfband|kühlende|gel-?mütze|migräne\\w*)",
+    "(^|[^a-zäöüß])(haarhandtuch|haar-?handtuch|latex\\w*|gesichtsmaske mit kopfband|kühlende(?! gesichtsmaske)|gel-?mütze|migräne\\w*)",
     "(^|[^a-zäöüß])(kostüm|halloween|cosplay|piraten\\w*)|(kostüm\\w*)(?![a-zäöüß])",
     "(maske\\w*|sturmhaube\\w*|balaclava\\w*|gesichtsschutz\\w*|halbgesicht\\w*|nackenschutz\\w*|schlauchschal\\w*|multifunktions-?(tuch|halstuch)\\w*|neck-?gaiter\\w*|gesichtsabdeckung\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(gesichts\\w*)"
    ],
@@ -5521,7 +5521,7 @@
    ],
    "g_nicht": [],
    "titel_muss": [
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)"
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)"
    ],
    "titel_nicht": [
     "(arbeitsschuh\\w*|arbeitsstiefel|sicherheitsschuh\\w*|stahlkappe\\w*|schutzschuh\\w*|durchtrittschutz|kochschuh\\w*|küchenschuh\\w*|operationsschuh\\w*|op-schuh\\w*|pflegeschuh\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(arbeits-)",
@@ -5653,7 +5653,7 @@
     "(hausschuh\\w*|pantoffel\\w*|finkli\\w*|finken|pantine\\w*|pantinen|schlüpfer|plüsch-?(schuh|slipper)\\w*|hüttenschuh\\w*|wohnschuh\\w*|bettschuh\\w*|haus-?slipper\\w*|hai-?slipper\\w*|indoor-?(schuh|slipper|pantoffel)\\w*)(?![a-zäöüß])",
     "(^|[^a-zäöüß])(flausch\\w*|schlappen|(cartoon|fleece|winter|warm\\w*|baumwoll\\w*|plüsch\\w*)-? ?slipper\\w*|slipper[- ]+(plüsch|fleece)\\w*|memory-?foam|home-?\\w*)",
     "(laufschuh\\w*|sportschuh\\w*|sportsschuh\\w*|trainingsschuh\\w*|fitnessschuh\\w*|joggingschuh\\w*|tennisschuh\\w*|fussballschuh\\w*|fußballschuh\\w*|basketballschuh\\w*|hallenschuh\\w*|golfschuh\\w*|boxschuh\\w*|ringerschuh\\w*|radschuh\\w*|fahrradschuh\\w*|velo-?schuh\\w*|skate-?schuh\\w*|tanzschuh\\w*|ballettschuh\\w*|kampfsportschuh\\w*|kampfkunstschuh\\w*|sport-?schuh\\w*|walkingschuh\\w*|gymnastikschuh\\w*|wettkampf\\w*|radfahrer-?schuh\\w*|mannschaftsschuh\\w*|barfuss-?schuh\\w*|barfußschuh\\w*|kletterschuh\\w*|boulder\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(training\\w*|fitness\\w*|running|jogging|marathon\\w*|wrestling\\w*|badminton\\w*|volleyball\\w*|tischtennis\\w*|basketball\\w*|rennrad\\w*|kampfkunst\\w*|boxen|gym-?\\w*|laufen|spikes?|tennis\\w*|golf\\w*|fussball\\w*|fußball\\w*|skate\\w*)",
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)"
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)"
    ],
    "tags_muss_eines": [],
    "tags_nicht": [
@@ -5730,7 +5730,7 @@
     "(hausschuh\\w*|pantoffel\\w*|finkli\\w*|finken|pantine\\w*|pantinen|schlüpfer|plüsch-?(schuh|slipper)\\w*|hüttenschuh\\w*|wohnschuh\\w*|bettschuh\\w*|haus-?slipper\\w*|hai-?slipper\\w*|indoor-?(schuh|slipper|pantoffel)\\w*)(?![a-zäöüß])",
     "(^|[^a-zäöüß])(flausch\\w*|schlappen|(cartoon|fleece|winter|warm\\w*|baumwoll\\w*|plüsch\\w*)-? ?slipper\\w*|slipper[- ]+(plüsch|fleece)\\w*|memory-?foam|home-?\\w*)",
     "(laufschuh\\w*|sportschuh\\w*|sportsschuh\\w*|trainingsschuh\\w*|fitnessschuh\\w*|joggingschuh\\w*|tennisschuh\\w*|fussballschuh\\w*|fußballschuh\\w*|basketballschuh\\w*|hallenschuh\\w*|golfschuh\\w*|boxschuh\\w*|ringerschuh\\w*|radschuh\\w*|fahrradschuh\\w*|velo-?schuh\\w*|skate-?schuh\\w*|tanzschuh\\w*|ballettschuh\\w*|kampfsportschuh\\w*|kampfkunstschuh\\w*|sport-?schuh\\w*|walkingschuh\\w*|gymnastikschuh\\w*|wettkampf\\w*|radfahrer-?schuh\\w*|mannschaftsschuh\\w*|barfuss-?schuh\\w*|barfußschuh\\w*|kletterschuh\\w*|boulder\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(training\\w*|fitness\\w*|running|jogging|marathon\\w*|wrestling\\w*|badminton\\w*|volleyball\\w*|tischtennis\\w*|basketball\\w*|rennrad\\w*|kampfkunst\\w*|boxen|gym-?\\w*|laufen|spikes?|tennis\\w*|golf\\w*|fussball\\w*|fußball\\w*|skate\\w*)",
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)",
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)",
     "^(?!.*(?:(^|[^a-zäöüß])(freizeit\\w*|paillette\\w*|glitzer\\w*))).*(?:(halbschuh\\w*|lederschuh\\w*|businessschuh\\w*|business-?(schuh|stiefel)\\w*|derby\\w*|oxford\\w*|brogues?|loafers?|mokassins?|mocassins?|slippers?|schnürschuh\\w*|anzugschuh\\w*|smokingschuh\\w*|monk\\w*|kleiderschuh\\w*|schnürhalbschuh\\w*|slip-?ons?|dress-?shoes?|driving[- ]?(shoes?|schuh\\w*))(?![a-zäöüß])|(^|[^a-zäöüß])(business\\w*|anzug\\w*|formell\\w*))"
    ],
    "tags_muss_eines": [],
@@ -6374,7 +6374,7 @@
    ],
    "titel_nicht": [
     "(kleid\\w*|badetuch\\w*|overall\\w*)(?![a-zäöüß])",
-    "(^|[^a-zäöüß])(haarhandtuch|haar-?handtuch|latex\\w*|gesichtsmaske mit kopfband|kühlende|gel-?mütze|migräne\\w*)",
+    "(^|[^a-zäöüß])(haarhandtuch|haar-?handtuch|latex\\w*|gesichtsmaske mit kopfband|kühlende(?! gesichtsmaske)|gel-?mütze|migräne\\w*)",
     "(^|[^a-zäöüß])(kostüm|halloween|cosplay|piraten\\w*)|(kostüm\\w*)(?![a-zäöüß])"
    ],
    "tags_muss_eines": [],
@@ -6415,7 +6415,7 @@
    "titel_muss": [],
    "titel_nicht": [
     "(kleid\\w*|badetuch\\w*|overall\\w*)(?![a-zäöüß])",
-    "(^|[^a-zäöüß])(haarhandtuch|haar-?handtuch|latex\\w*|gesichtsmaske mit kopfband|kühlende|gel-?mütze|migräne\\w*)",
+    "(^|[^a-zäöüß])(haarhandtuch|haar-?handtuch|latex\\w*|gesichtsmaske mit kopfband|kühlende(?! gesichtsmaske)|gel-?mütze|migräne\\w*)",
     "(^|[^a-zäöüß])(kostüm|halloween|cosplay|piraten\\w*)|(kostüm\\w*)(?![a-zäöüß])",
     "(maske\\w*|sturmhaube\\w*|balaclava\\w*|gesichtsschutz\\w*|halbgesicht\\w*|nackenschutz\\w*|schlauchschal\\w*|multifunktions-?(tuch|halstuch)\\w*|neck-?gaiter\\w*|gesichtsabdeckung\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(gesichts\\w*)"
    ],
@@ -6745,7 +6745,7 @@
    "g_nicht": [],
    "titel_muss": [
     "(laufschuh\\w*|sportschuh\\w*|sportsschuh\\w*|trainingsschuh\\w*|fitnessschuh\\w*|joggingschuh\\w*|tennisschuh\\w*|fussballschuh\\w*|fußballschuh\\w*|basketballschuh\\w*|hallenschuh\\w*|golfschuh\\w*|boxschuh\\w*|ringerschuh\\w*|radschuh\\w*|fahrradschuh\\w*|velo-?schuh\\w*|skate-?schuh\\w*|kampfsportschuh\\w*|kampfkunstschuh\\w*|sport-?schuh\\w*|walkingschuh\\w*|gymnastikschuh\\w*|wettkampf\\w*|radfahrer-?schuh\\w*|mannschaftsschuh\\w*|barfuss-?schuh\\w*|barfußschuh\\w*|kletterschuh\\w*|boulder\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(training\\w*|fitness\\w*|running|jogging|marathon\\w*|wrestling\\w*|badminton\\w*|volleyball\\w*|tischtennis\\w*|basketball\\w*|rennrad\\w*|kampfkunst\\w*|boxen|gym-?\\w*|laufen|spikes?|tennis\\w*|golf\\w*|fussball\\w*|fußball\\w*|skate\\w*)",
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)"
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)"
    ],
    "titel_nicht": [
     "(arbeitsschuh\\w*|arbeitsstiefel|sicherheitsschuh\\w*|stahlkappe\\w*|schutzschuh\\w*|durchtrittschutz|kochschuh\\w*|küchenschuh\\w*|operationsschuh\\w*|op-schuh\\w*|pflegeschuh\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(arbeits-)",
@@ -6815,7 +6815,7 @@
     "(hausschuh\\w*|pantoffel\\w*|finkli\\w*|finken|pantine\\w*|pantinen|schlüpfer|plüsch-?(schuh|slipper)\\w*|hüttenschuh\\w*|wohnschuh\\w*|bettschuh\\w*|haus-?slipper\\w*|hai-?slipper\\w*|indoor-?(schuh|slipper|pantoffel)\\w*)(?![a-zäöüß])",
     "(^|[^a-zäöüß])(flausch\\w*|schlappen|(cartoon|fleece|winter|warm\\w*|baumwoll\\w*|plüsch\\w*)-? ?slipper\\w*|slipper[- ]+(plüsch|fleece)\\w*|memory-?foam|home-?\\w*)",
     "(laufschuh\\w*|sportschuh\\w*|sportsschuh\\w*|trainingsschuh\\w*|fitnessschuh\\w*|joggingschuh\\w*|tennisschuh\\w*|fussballschuh\\w*|fußballschuh\\w*|basketballschuh\\w*|hallenschuh\\w*|golfschuh\\w*|boxschuh\\w*|ringerschuh\\w*|radschuh\\w*|fahrradschuh\\w*|velo-?schuh\\w*|skate-?schuh\\w*|kampfsportschuh\\w*|kampfkunstschuh\\w*|sport-?schuh\\w*|walkingschuh\\w*|gymnastikschuh\\w*|wettkampf\\w*|radfahrer-?schuh\\w*|mannschaftsschuh\\w*|barfuss-?schuh\\w*|barfußschuh\\w*|kletterschuh\\w*|boulder\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(training\\w*|fitness\\w*|running|jogging|marathon\\w*|wrestling\\w*|badminton\\w*|volleyball\\w*|tischtennis\\w*|basketball\\w*|rennrad\\w*|kampfkunst\\w*|boxen|gym-?\\w*|laufen|spikes?|tennis\\w*|golf\\w*|fussball\\w*|fußball\\w*|skate\\w*)",
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)"
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)"
    ],
    "tags_muss_eines": [],
    "tags_nicht": [
@@ -6865,7 +6865,7 @@
     "(hausschuh\\w*|pantoffel\\w*|finkli\\w*|finken|pantine\\w*|pantinen|schlüpfer|plüsch-?(schuh|slipper)\\w*|hüttenschuh\\w*|wohnschuh\\w*|bettschuh\\w*|haus-?slipper\\w*|hai-?slipper\\w*|indoor-?(schuh|slipper|pantoffel)\\w*)(?![a-zäöüß])",
     "(^|[^a-zäöüß])(flausch\\w*|schlappen|(cartoon|fleece|winter|warm\\w*|baumwoll\\w*|plüsch\\w*)-? ?slipper\\w*|slipper[- ]+(plüsch|fleece)\\w*|memory-?foam|home-?\\w*)",
     "(laufschuh\\w*|sportschuh\\w*|sportsschuh\\w*|trainingsschuh\\w*|fitnessschuh\\w*|joggingschuh\\w*|tennisschuh\\w*|fussballschuh\\w*|fußballschuh\\w*|basketballschuh\\w*|hallenschuh\\w*|golfschuh\\w*|boxschuh\\w*|ringerschuh\\w*|radschuh\\w*|fahrradschuh\\w*|velo-?schuh\\w*|skate-?schuh\\w*|kampfsportschuh\\w*|kampfkunstschuh\\w*|sport-?schuh\\w*|walkingschuh\\w*|gymnastikschuh\\w*|wettkampf\\w*|radfahrer-?schuh\\w*|mannschaftsschuh\\w*|barfuss-?schuh\\w*|barfußschuh\\w*|kletterschuh\\w*|boulder\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(training\\w*|fitness\\w*|running|jogging|marathon\\w*|wrestling\\w*|badminton\\w*|volleyball\\w*|tischtennis\\w*|basketball\\w*|rennrad\\w*|kampfkunst\\w*|boxen|gym-?\\w*|laufen|spikes?|tennis\\w*|golf\\w*|fussball\\w*|fußball\\w*|skate\\w*)",
-    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad)",
+    "(sneaker\\w*|sneakers|turnschuh\\w*|canvas[- ]?schuh\\w*|segeltuchschuh\\w*|plateau-?sneaker\\w*|plattform-?sneaker\\w*|board[- ]?schuh\\w*|dad[- ]?schuh\\w*|socken-?(schuh|sneaker)\\w*)(?![a-zäöüß])|(^|[^a-zäöüß])(sneaker|daddy|dad-? ?shoes?|flyknit|old-?dad|(freizeit|sport|lauf|slip-?on[- ]?)?schuhe? aus strickgewebe)",
     "^(?!.*(?:(^|[^a-zäöüß])(high-? ?top\\w*|hi-top|plateau-?absatz|plateauabsatz))).*(?:(ballerina\\w*|ballet\\w*|flats?|mary-? ?janes?|loafers?|mokassins?|mocassins?|flachschuh\\w*|flache? schuhe|schlupfschuh\\w*|slip-?ons?|slippers?|halbschuh\\w*|derby\\w*|oxford\\w*|schnürschuh\\w*|brogues?|lederschuh\\w*|flacher? absatz|ohne absatz|flachem absatz|spitze[rn]? zehe|spitz zulaufend\\w*)(?![a-zäöüß]))",
     "^(?!.*(?:(^|[^a-zäöüß])(high-? ?top\\w*|hi-top|plateau-?absatz|plateauabsatz))).*(?:(^|[^a-zäöüß])(tanz\\w*|ballett\\w*|high-? ?heels?|pumps|stilettos?|prinzessin\\w*|lackschuh\\w*|festschuh\\w*|hochzeit\\w*|blumenmädchen|spangenschuh\\w*))"
    ],

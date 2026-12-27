@@ -1,0 +1,39 @@
+#!/bin/bash
+# Werkzeuge und Sicherungen ins Repo legen (keine Rohdaten des Lieferanten, keine Einkaufspreise)
+S=/tmp/claude-0/s/427061884732/scratchpad; Z=$S/wtsg/dropship/nachtlauf-2712
+mkdir -p $Z/werkzeug/bildmodell $Z/werkzeug/groessentabelle $Z/sicherung $Z/listen
+cd $S/gmc
+for f in artsetzen.mjs titeljob.py umfang.py properson.mjs groessefix.mjs varbild.mjs varblatt.py modebulk.mjs varbulk.mjs optsetzen.mjs entwurf5.mjs nurtag.mjs drcj.mjs sichern.sh zollname.mjs taschenjob.py namecheck.py kleinfix.mjs grammatik.py textholen.mjs zeigtext.py; do cp $f $Z/werkzeug/; done
+cp $S/tk/g.mjs $Z/werkzeug/g.mjs; cp $S/tk/hoch.mjs $Z/werkzeug/ 2>/dev/null
+for f in grholen.mjs grbild.py grladen.py grlesen.py grtafel.py grauswert.py grhtml.py grsetzen.mjs grschleife.sh grblatt.py grblatt2.py grersetzen.mjs grabgleich.py; do cp $f $Z/werkzeug/groessentabelle/; done
+cp $S/web2612/tafel.cjs $Z/werkzeug/groessentabelle/; cp $S/bildmodell/skripte/*.py $S/bildmodell/skripte/*.mjs $Z/werkzeug/bildmodell/; cp $S/bildmodell/konflikt.py $Z/werkzeug/bildmodell/
+for f in titel1 titel2 titel3 titel4 titel5 titel6 titel8 titel9 typo4 korr1 korr2 tasch1 tasch2 tasch3; do [ -f $f.txt ] && cp $f.txt $Z/listen/; done
+for f in p_mode p_konf p_um p_tasche p_schuh p_tkonf; do [ -f $S/bildmodell/$f.json ] && gzip -9 -n -c $S/bildmodell/$f.json > $Z/listen/$f.json.gz; done
+for f in art-vorher.jsonl gf-vorher.jsonl pp-vorher.jsonl opt-vorher.jsonl entwurf-vorher.jsonl nurtag-vorher.txt klein-vorher.jsonl remap-vorher.jsonl ring-vorher.jsonl teilen-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in grsetzen-ledger.txt gf-ledger.txt pp-ledger.txt; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in weg*.json gram_job.json klein[0-9]*.json titel*_job.json on1.json spez7.json tb1.json tb2.json tb3.json tb4.json typo*_job.json auto_job*.json tm_job.json textneu1.json bw*.json seosetz*.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+# Entwurfslisten (Marken, Recht) bewusst nicht im oeffentlichen Repo: der Stand steht als Tag am Artikel
+rm -f $Z/sicherung/liste-marke_*.json $Z/sicherung/liste-recht*.json
+mkdir -p $Z/werkzeug/texte
+for f in vokabel_regeln.mjs seotext.mjs textfix.mjs textliste.mjs vokdiff.mjs voktest.mjs seotest.mjs vokneu.mjs seobulk.mjs seotitelweg.mjs seoleer.mjs seoneu.mjs seoneu0.mjs seosetz.mjs andere.mjs anderecheck.mjs andere_fix.mjs phrasen.py podnamen.mjs podnamen.txt podcheck.mjs cjpunkte.mjs wort2.py wortpruef.py englisch.py zeig_en.py varz.mjs umlaut.json heil.py heil2.py heilfix.mjs satzfix.mjs kurzcheck.mjs bildweg.mjs bilder.mjs galerie.py gross.py gross2.py lupe.py markliste.py markocr.py markauswert.py nenn.mjs galerien.mjs optname.mjs tankini.mjs varliste.mjs tax.mjs bulkid.mjs titelbild.mjs putzen.mjs putzlauf.mjs putztest.mjs engsubj.py engsubj.json engsubjfix.mjs neublatt.py galblatt.py rechtpruef.mjs rechtpruef2.mjs suche.mjs; do [ -f $f ] && cp $f $Z/werkzeug/texte/; done
+for f in text-vorher.jsonl pod-vorher.jsonl andere-vorher.jsonl heil-vorher.jsonl seoleer-vorher.jsonl bildweg-vorher.jsonl titelbild-vorher.jsonl optname-vorher.jsonl putz-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+du -sh $Z
+# Ergaenzung 27.12. frueh: Pruefzeichen, seltene Woerter, Motivbilder, Schweizer-Lager-Texte
+for f in fortext.mjs export.mjs galraster.py galblatt.py neublatt.py zeig.mjs varbild.mjs putzen.mjs putzlauf.mjs titelbild.mjs markenbild.mjs engsubj.py engsubjfix.mjs rechtpruef.mjs rechtneu.mjs psahol.mjs psaocr.py psahin.mjs resteng.mjs bruderhol.py bruderlies.py slx.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in bruder.txt fort2.txt selt1.txt; do [ -f $f ] && cp $f $Z/listen/; done
+for f in bruder_job.json fort2_job.json bru_ohne_job.json tb5.json ue_job.json kor_job.json kor_opt.json k9_job.json vd_job.json vh_job.json tw_job.json tw_t.json slx_job.json selt1_neu.json ha_job.json schuhtitel.json psahin.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+# Ergaenzung 27.12. morgens: Materialangaben, Auswahl neu geordnet, Hinweise
+for f in textlauf.mjs optneu_plan.py optneu_regeln.py optneu.mjs varurl.mjs varblatt.py einzelbild.mjs cjein.mjs pelzcj.mjs pelzfix.py kaschreg.py kunstseide.py hinweis.mjs bildidx.mjs wahlschau.mjs modewort.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in mw1.txt mw2.txt s3.txt eis.txt; do [ -f $f ] && cp $f $Z/listen/; done
+for f in mw_live.json kasch_titel.json pelz_titel.json rest27.json eis_job.json mt_fix.json tk_fix.json f5_job.json s3_live.json satin1.json bk_t.json hinweis1.json hinweis2.json hinweis3.json tb7.json tb8.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+for f in optneu-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# Ergaenzung 27.12. vormittags: Uhren und Marken auf Fotos, Edelstein-Angaben, gemischte Auswahl geteilt
+for f in mosheet.py uhrblatt.py uhrzoom.py galzoom.py gross.mjs uhrgal.mjs uhrocr.py teilplan2.py teilen.mjs teilplan.py diaopt.py bst.mjs AUFTRAG_TITEL.md; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in s4.txt mw3.txt; do [ -f $f ] && cp $f $Z/listen/; done
+for f in s4_live.json mw3_live.json dia_t.json dia_text.json dia_opt_job.json teilplan_neu.json schweiz_text.json gen_t.json bst_opt.json bst_t.json t5_live.json t6_live.json t7_live.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+# Ergaenzung 27.12. mittags: Beschreibungen vom falschen Ding, Kategorien, Franzoesisch Fasnacht
+for f in neuschreiben.py altname.py textrest.py textbau.py texteinbau.py textfix1.py textneu.mjs anders.mjs uhrhit.py dro3.mjs katpruef.py AUFTRAG_TEXT.md; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in ../kat/AUFTRAG_KAT.md ../kat/katsetzen.mjs ../kat/katbau.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in rest5.json wid_t.json seo_setz9.json kat_job.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+for f in dro-vorher.jsonl kat-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+mkdir -p $Z/franzoesisch-fasnacht; for f in bauen.py setzen.mjs fr.json; do cp $S/frfas/$f $Z/franzoesisch-fasnacht/; done
