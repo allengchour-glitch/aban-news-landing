@@ -23,6 +23,8 @@ for h,t in json.load(open(T,encoding='utf8')).items():
     t['zeilen'].sort(key=lambda z:(REI.index(gr(z[0])) if gr(z[0]) in REI else int(gr(z[0])) if (gr(z[0]) or '').isdigit() else 50));kat=((p.get('category') or {}).get('fullName') or '').split(' > ')[-1];K=t['kopf'];W=list(zip(*[z[1:] for z in t['zeilen']]));S=[z[0] for z in t['zeilen']]
     if 'Hosenlänge' in K and 'Länge' in K and not re.search(r'set|zweiteil|kombi',p['title'],re.I):
         i=K.index('Länge');K=K[:i]+K[i+1:];W=W[:i]+W[i+1:]
+    if 'Brust' in K and (re.search(r'(rock|hose|jeans|leggings|shorts)\b',p['title'].split(' mit ')[0],re.I) or kat in('Skirts','Pants','Jeans','Shorts','Leggings','Trousers')) and 'Oberteil Länge' not in K and not re.search(r'kleid|hemd|\btop\b|shirt|jacke|bluse|pullover|hoodie|jumpsuit|overall|body|latz',p['title'],re.I):
+        i=K.index('Brust');K=K[:i]+K[i+1:];W=W[:i]+W[i+1:]
     if not set(K)&{'Brust','Taille','Hüfte'}:C['ohne Umfang']+=1;continue
     setz=kat in('Outfit Sets','Pant Suits','Skirt Suits','Suits','Pajamas','Swimwear') or re.search(r'\bset\b|-set|zweiteil|dreiteil|anzug|pyjama|bikini|kombi',p['title'],re.I)
     if setz and not(('Oberteil Länge' in K and ('Hosenlänge' in K or 'Rocklänge' in K)) or ({'Brust','Hüfte'}<=set(K) and 'Länge' not in K)):C['Set, unklar']+=1;continue
@@ -41,11 +43,11 @@ for h,t in json.load(open(T,encoding='utf8')).items():
     # Plausibel? Schulter nie breiter als Brustumfang
     if 'Schulter' in N and 'Brust' in N:
         a=wert(N['Schulter'][2][0])[0];b=wert(N['Brust'][2][0])[0]
-        if a>b*1.35 and N['Brust'][1] or (not N['Brust'][1] and a>b):C['unplausibel']+=1;continue
+        if a>b*1.15 and N['Brust'][1] or (not N['Brust'][1] and a>b):C['unplausibel']+=1;continue
     if len({n for n,_,_ in N.values()})<len(N):C['doppelter Name']+=1;continue
     ORD=['Körpergrösse','Brust','Schulter','Taille','Hüfte','Oberschenkel','Ärmel','Länge','Oberteil Länge','Rock Länge','Hose Länge','Innenbeinlänge']
     L=sorted(N.values(),key=lambda x:ORD.index(x[0]));fl=any(f for _,f,_ in L)
-    if len(L)<2 and L[0][0] not in('Brust','Taille','Hüfte'):C['eine Spalte']+=1;continue
+    if len(L)<2 and L[0][0]!='Brust':C['eine Spalte']+=1;continue
     o='<!-- lx-groesse-v1 --><div class="lx-groesse" style="margin:16px 0;">\n<h4>Grössentabelle in cm</h4>\n<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;">\n<tr>'+TH+'Grösse</th>'+''.join(TH+n+(' (flach)' if f else '')+'</th>' for n,f,_ in L)+'</tr>\n'
     for i,s in enumerate(S):o+='<tr>'+TD+'<strong>'+html.escape(s)+'</strong></td>'+''.join(TD+w[i].replace('.',',')+'</td>' for _,_,w in L)+'</tr>\n'
     o+='</table></div>\n<p style="font-size:13px;margin:6px 0 0;">'+('«Flach» heisst: Das Kleidungsstück liegt flach und wird einmal quer gemessen. Verdopple den Wert für den Umfang. ' if fl else '')+'Masse laut Hersteller, von Hand gemessen. Abweichungen von 1 bis 3 cm sind möglich.</p>\n</div>'

@@ -27,7 +27,7 @@ for l in open(O,encoding='utf8'):
     S={z[0]:z[1:] for z in e['zeilen']};da=[(x,g) for x,g in G if g in S]
     if len(da)<max(1,.75*len(G)):C['Grössen passen nicht']+=1;B.append((h,r['f'],'passt nicht '+str([g for _,g in G])+' '+str(list(S))));continue
     if len(e['kopf'])<2 and not (len(e['kopf'])==1 and e['kopf'][0] in('Brust','Taille','Hüfte')):C['nur eine Spalte']+=1;B.append((h,r['f'],'eine Spalte '+str(e['kopf'])));continue
-    x={'f':r['f'],'kopf':e['kopf'],'zeilen':[[x]+S[g] for x,g in da]}
+    x={'f':r['f'],'kopf':e['kopf'],'roh':e['roh'],'quer':e['quer'],'zeilen':[[x]+S[g] for x,g in da]}
     if h not in R or len(x['kopf'])*len(x['zeilen'])>len(R[h]['kopf'])*len(R[h]['zeilen']):R[h]=x
     C['ok']+=1
 print(C.most_common());print('Artikel mit Tabelle',len(R));json.dump(R,open(Z,'w'),ensure_ascii=False);json.dump(B,open(Z.replace('.json','_offen.json'),'w'),ensure_ascii=False)

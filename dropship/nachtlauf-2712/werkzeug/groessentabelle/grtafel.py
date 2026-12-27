@@ -26,12 +26,14 @@ def wert(t):
 # Reihenfolge zählt: das Genauere zuerst
 KOPF=[('x',r'inch|\binc?h?es?\b|英寸|\(in\)'),('x',r'us size|uk size|eu size|\bus\b|\buk\b|\beu\b|\bau\b|\bbr\b|discrepan|gap|error|weight|体重|\bkg\b|jin|catty|recommend|wear|sold|stock|age\b|number|code\b'),
 ('Oberteil Länge',r'(top|shirt|blouse|coat|jacket|vest|upper|cardigan|sweater)\w*\s*(\w+\s)?(1|l|I)en(g|gt)h?t?h'),('Rocklänge',r'skirt\s*(1|l|I)ength'),('Hosenlänge',r'(pants?|trousers?|shorts?|jeans)\s*(1|l|I)en(g|gt)h?t?h|outseam|outside (1|l|I)ength|outer (1|l|I)ength'),
-('Innenbeinlänge',r'inseam|inner (1|l|I)ength|inside (1|l|I)eg|inner (1|l|I)eg'),('Ärmel',r'sleeves?\s*((1|l|I)ength)?$|sleeve\s*(1|l|I)ength|sleevelength|^sleeve'),('x',r'cuff|hem\b|hem |swing|opening|spleen|bicep|armhole|arm\b|neck|collar|crotch|rise|wave|knee|calf|foot|mouth|bottom|leg |lower|strap|belt|cup|upper bust|under ?bust|breadth of back'),
+('Innenbeinlänge',r'inseam|seam |seam$|inner (1|l|I)ength|inside (1|l|I)eg|inner (1|l|I)eg'),('Ärmel',r'sleeves?\s*((1|l|I)ength)?$|sleeve\s*(1|l|I)ength|sleevelength|^sleeve'),('x',r'zip|\*|cuff|hem\b|hem |swing|opening|spleen|bicep|armhole|arm\b|neck|collar|crotch|rise|wave|knee|calf|foot|mouth|bottom|leg |lower|strap|belt|cup|upper bust|under ?bust|breadth of back'),
 ('Schulter',r'shoulder|shou1der'),('Brust',r'bust|chest|breast'),('Taille',r'waist|wa1st'),('Hüfte',r'\bhips?\b|hipline|seat|buttock|hip'),('Oberschenkel',r'thigh'),('Körpergrösse',r'height|stature'),('Länge',r'(1|l|I)ength|lenght|(1|l|I)engh|\blong\b')]
 SPALT=re.compile(r'(sleeve\s?length|clothing length|clothes length|pants length|skirt length|dress length|shoulder width|bust|chest|shoulder|sleeve|waistline|waist|hipline|hip|length|cuff|hem|thigh)',re.I)
 def name(t):
     t=re.sub(r'(\w)-\s+(\w)',r'\1\2',t);t=re.sub(r'\s+',' ',t).strip().lower()
     if not t:return None
+    G=[bool(re.search(m,t)) for m in(r'shou',r'bust|chest|breast',r'waist',r'hip|seat|buttock',r'sleeve',r'thigh',r'height|stature',r'cuff',r'\bhem\b')]
+    if sum(G)>1 or ((G[0] or G[1] or G[2] or G[3] or G[5]) and re.search(r'leng|lenght',t)) or (G[4] and re.search(r'front|garment|clothing|clothes|back',t)):return None
     for n,m in KOPF:
         if re.search(m,t,re.I):return n
     return None
@@ -101,6 +103,7 @@ def tabelle(B,r,d,X,Y,X0,X1,Y0,Y1,quer,sx):
         for v,b in s:
             i=min(range(len(ys)),key=lambda k:abs(ys[k]-b[Y]));w.setdefault(i,[]).append(v)
         if len(w)==len(ys) and all(len(q)==1 for q in w.values()):C.append((st.mean([b[X] for _,b in s]),[w[i][0] for i in range(len(ys))],min(b[X0] for _,b in s),max(b[X1] for _,b in s)))
+    C=[c for c in C if c[0]>sx]
     if not C:return 'keine volle Spalte'
     ZIEL={}
     if not quer:
@@ -111,10 +114,12 @@ def tabelle(B,r,d,X,Y,X0,X1,Y0,Y1,quer,sx):
                 try:q=[wert(p)[0]/wert(r_)[0] for p,r_ in zip(C[i][1],C[j][1])]
                 except ZeroDivisionError:continue
                 if all(2.4<v<2.68 for v in q):weg.add(j);ZIEL[i]=((C[i][0]+C[j][0])/2,C[j][0]-C[i][0]);break
+                if all(.373<v<.417 for v in q):weg.add(i);ZIEL[j]=((C[i][0]+C[j][0])/2,C[j][0]-C[i][0]);break
         if weg:
             neu=[i for i in range(len(C)) if i not in weg];ZIEL={neu.index(i):z for i,z in ZIEL.items()};C=[C[i] for i in neu]
     xs=[c[0] for c in C];sp=min([b-a for a,b in zip(xs,xs[1:])] or [80])
     # Kopfzellen
+    ABST={}
     if not quer:kz=[b for b in B if b[Y]<top-d*.3 and b[Y]>top-max(3.2*d,110) and not zahl(b['t']) and not gr(b['t'])]
     else:
         # bei liegenden Tabellen steht die Bezeichnung links neben der ersten Zahl auf gleicher Höhe
@@ -128,7 +133,7 @@ def tabelle(B,r,d,X,Y,X0,X1,Y0,Y1,quer,sx):
             li=(xs[n-1]+cx)/2 if n else cx-sp*.55;re_=(cx+xs[n+1])/2 if n<len(xs)-1 else cx+sp*.55
             q=[b for b in kz if li<=b[X]<=re_];q.sort(key=lambda b:(round(b['y']/6),b['x']));K.append(' '.join(b['t'] for b in q))
     else:
-        GR=[]
+        GR=[];kz=[b for b in kz if b[X1]-b[X0]<=2*sp or len(SPALT.findall(b['t']))>=2]
         for b in sorted(kz,key=lambda b:b[X]):
             for q in GR:
                 m=st.mean([v[X] for v in q])
@@ -138,10 +143,14 @@ def tabelle(B,r,d,X,Y,X0,X1,Y0,Y1,quer,sx):
         for n,(cx,w,a,e) in enumerate(C):
             if n in ZIEL:
                 zi,ab=ZIEL[n];D=sorted((abs(m-zi),i) for i,(m,q) in enumerate(GM) if name(' '.join(b['t'] for b in q)) not in(None,'x'))
-                K.append(' '.join(b['t'] for b in sorted(GM[D[0][1]][1],key=lambda b:b['y'])) if D and D[0][0]<=.75*ab else '');continue
+                K.append(' '.join(b['t'] for b in sorted(GM[D[0][1]][1],key=lambda b:b['y'])) if D and D[0][0]<=.75*ab else '')
+                if D:ABST[n]=(D[0][1],D[0][0])
+                continue
             D=sorted((abs(m-cx),i) for i,(m,q) in enumerate(GM))
             if not D or D[0][0]>max(.45*sp,14):K.append('');continue
-            q=sorted(GM[D[0][1]][1],key=lambda b:b['y']);K.append(' '.join(b['t'] for b in q))
+            q=sorted(GM[D[0][1]][1],key=lambda b:b['y']);K.append(' '.join(b['t'] for b in q));ABST[n]=(D[0][1],D[0][0])
+        for n,(gi,ab) in ABST.items():
+            if any(g2==gi and a2<ab-1 for m2,(g2,a2) in ABST.items() if m2!=n):K[n]=''
     # verschmolzene Köpfe: ein Kasten über mehrere Spalten
     if not quer:
         for b in kz:
@@ -151,7 +160,7 @@ def tabelle(B,r,d,X,Y,X0,X1,Y0,Y1,quer,sx):
                 if len(w)==len(ue):
                     for n,t in zip(ue,w):K[n]=t
     zoll=not quer and any(re.search(r'\binch|\(in\)|\bnc\b|英寸',b['t'],re.I) for b in kz)
-    aus=[];kopf=[]
+    aus=[];kopf=[];roh=[]
     for n,(cx,w,a,e) in enumerate(C):
         k=name(K[n])
         if not k or k=='x':continue
@@ -163,14 +172,15 @@ def tabelle(B,r,d,X,Y,X0,X1,Y0,Y1,quer,sx):
         if any(b[0]-a_[0]>16 for a_,b in zip(V,V[1:])):continue
         if k in kopf:
             continue
-        kopf.append(k);aus.append(w)
+        if len(w)>=3 and len(set(w))==1:continue
+        kopf.append(k);aus.append(w);roh.append(K[n])
     if 'Ärmel' in kopf and any(k in kopf and aus[kopf.index(k)]==aus[kopf.index('Ärmel')] for k in('Länge','Oberteil Länge','Schulter')):
-        i=kopf.index('Ärmel');kopf.pop(i);aus.pop(i)
+        i=kopf.index('Ärmel');kopf.pop(i);aus.pop(i);roh.pop(i)
     if not kopf:return 'keine Bezeichnung'
     GN=[g for g,_ in r]
     if '1XL' in GN and 'XL' not in GN:GN=['XL' if g=='1XL' else g for g in GN]
     ZE=[[g]+[c[i] for c in aus] for i,g in enumerate(GN)];ZE.sort(key=lambda z:REI.index(z[0]) if z[0] in REI else int(z[0]) if z[0].isdigit() else 50)
-    return {'kopf':kopf,'zeilen':ZE}
+    return {'kopf':kopf,'zeilen':ZE,'roh':roh,'quer':quer}
 if __name__=='__main__':
     import json,sys
     for l in open(sys.argv[1],encoding='utf8'):
