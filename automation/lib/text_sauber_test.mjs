@@ -29,4 +29,7 @@ gleich(saeubern(''), ''); gleich(saeubern(null), '');
 // Titelwörter
 for (const t of ['Suede Pumps', 'Striped Hoodie · Herren', 'Grosses Laptop-Backpack', 'Blumen-Dress lang', 'Herz-Bracelet', 'Cotton-Kissenbezug', 'Kinder Coconut Sneakers']) wahr(titelEnglisch(t).length > 0, t);
 for (const t of ['Damen-Pumps in Wildleder-Optik', 'Herren-Shirt mit Print', 'Smartwatch mit Pulsmesser', 'Silikonhülle für Magic Keyboard', 'Lidschatten-Palette «Autumn Cherry»', 'High-Waist-Jeans', 'Boots mit Fell', 'Baby-Set, 3-teilig', 'Hundeleine «Purple Leather»']) assert.deepEqual(titelEnglisch(t), [], t), n++;
+// gelernt aus 6 655 berichtigten Namen (27.12.2026); Lehnwörter der Mode bleiben erlaubt
+for (const t of ['Oversized Fishmouth Sandalen mit Metall-Wedge', 'Silk-Schal 53 cm', 'Sandalen mit Chunky Heel und Riemchen', 'Elegante Mid-Heel Pumps', 'Polka-Dot Shirt', 'Breathable Wanderschuhe', 'Vintage Camisole mit Wellenmuster']) { n++; assert.ok(titelEnglisch(t).length, `muss auffallen: ${t}`); }
+for (const t of ['High Heels mit spitzer Zehe', 'Chunky-Sneaker mit dicker Sohle', 'Oversized-Shirt für Herren', 'Lidschattenpalette «Milky Way», 30 Farben', 'Softshell-Jacke für Damen', 'Powerbank mit Kabel', 'Hülle mit Ständer für Magic Keyboard', 'Blockabsatz-Pumps in Wildleder-Optik']) { n++; assert.deepEqual(titelEnglisch(t), [], `darf nicht auffallen: ${t}`); }
 console.log(`text_sauber: ${n} Prüfungen ok`);

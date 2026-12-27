@@ -1,0 +1,2 @@
+Freigabe für automation/kategorien_nachziehen.mjs (setzt täglich fehlende Kategorie-Tags bei neuen Artikeln, nur Zugänge).
+Diese Datei löschen = Stopp.

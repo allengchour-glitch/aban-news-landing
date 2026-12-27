@@ -1,0 +1,2 @@
+Freigabe für automation/neuimport_pruefen.mjs (täglich: rechtlich Heikles unter den neuen Artikeln auf Entwurf, englische Namen markieren).
+Diese Datei löschen = Stopp.
