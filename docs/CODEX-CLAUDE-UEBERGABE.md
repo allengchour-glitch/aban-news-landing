@@ -19,6 +19,13 @@ Englisch, mit und ohne Produktangabe im Link. Zwei Antworten ohne gültige
 Zuordnung lösten keine Dateiprüfung aus. Nach passender Zuordnung erschien
 beim nächsten manuellen Versuch der Download. Kein echter Kauf.
 
+GEMESSEN in Chromium bei 320 × 568 Pixeln mit der beim Seitenbau
+ergänzten Navigation. Die Unterkante der Supportadresse lag nach #3617
+bei 672 Pixeln auf Deutsch und 601 auf Englisch. Mit den kleineren
+Abständen und der kompakteren Überschrift lag sie im Test bei 481 und
+507 Pixeln. Beim Nachprüfen `js/site-nav.js` mitladen. Eine isolierte
+HTML-Datei unterschätzt die benötigte Höhe.
+
 ## Spickzettel und Namen der Branchen-Kits
 
 QUELLE Die [deutsche](../shop.html) und die [englische Shopseite](../en/shop.html)
