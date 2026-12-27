@@ -28,7 +28,7 @@ const ABFRAGE = `query($h:String!){menus(first:1,query:$h){nodes{id title handle
 
 /** Reiner Umbau: aus dem gelesenen Baum die Eingabe für menuUpdate (IDs bleiben, damit nichts neu angelegt wird). */
 export function eingabeAus(items) {
-  return items.map(i => ({ id: i.id, title: i.title, type: i.type, ...(i.resourceId ? { resourceId: i.resourceId } : i.url ? { url: i.url } : {}),
+  return items.map(i => ({ id: i.id, title: i.title, type: i.type, ...(i.resourceId ? { resourceId: i.resourceId } : {}), ...(i.url ? { url: i.url } : {}),
     ...(i.tags?.length ? { tags: i.tags } : {}), items: eingabeAus(i.items || []) }));
 }
 /** Fügt den neuen Eintrag unter ELTERN ein (NACH=^ zuerst, NACH=<Titel> dahinter, sonst am Ende). Wirft, wenn ELTERN oder NACH fehlt oder der Eintrag schon da ist. */

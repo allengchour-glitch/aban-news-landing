@@ -47,7 +47,7 @@ ist('Gegenprobe: verlorene dritte Ebene wird gemeldet', unterschiede(baum, flach
 ist('NACH=^ setzt an den Anfang', einfuegen(e, { eltern: 'Wohnen & Garten', nach: '^', neu })[1].items[0].title, 'Tassen & Becher');
 fehler = ''; try { einfuegen(e, { eltern: 'Wohnen & Garten', nach: 'Kueche', neu }); } catch (x) { fehler = x.message; }
 ist('Gegenprobe: unbekanntes NACH wirft', /NACH/.test(fehler), true);
-ist('Collection ohne url (die Schnittstelle liefert sonst /en/…)', ['url' in e[0], e[1].items[2].items[0].url], [false, 'https://luxestyle.ch/collections/malen']);
+ist('Adresse und Collection bleiben beide erhalten (die Taxonomie-Werkzeuge erkennen Einträge an der Adresse)', [e[0].url, e[0].resourceId, e[1].items[2].items[0].url], [baum[0].url, baum[0].resourceId, 'https://luxestyle.ch/collections/malen']);
 const g = n => `gid://shopify/MenuItem/${n}`, viele = Array.from({ length: 130 }, (_, k) => ({ id: g(k), items: [] })); viele[0].items = [{ id: g(900), items: [] }];
 ist('flache Liste zählt alle Ebenen', flacheListe(viele).length, 131);
 let abrufe = 0; const q0 = async (_, v) => { abrufe++; return { translatableResourcesByIds: { nodes: v.i.map(x => ({ resourceId: x, translations: /\/(5|900)$/.test(x) ? [{ key: 'title', value: 'Oui' }] : [] })) } }; };
