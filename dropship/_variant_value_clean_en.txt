@@ -27413,3 +27413,10 @@ gid://shopify/Product/15445276197249	Farbe	gid://shopify/ProductOptionValue/1230
 gid://shopify/Product/15447616323969	Farbe	gid://shopify/ProductOptionValue/12309857796481	A Pair	A Paar	2026-12-27T09:45Z
 gid://shopify/Product/15447616323969	Farbe	gid://shopify/ProductOptionValue/12309857829249	A Pair (FBG357BK)	A Paar (FBG357BK)	2026-12-27T09:45Z
 gid://shopify/Product/15447616323969	Farbe	gid://shopify/ProductOptionValue/12309857862017	A Pair (FBG359BK)	A Paar (FBG359BK)	2026-12-27T09:45Z
+gid://shopify/Product/15450830045569	Farbe	gid://shopify/ProductOptionValue/12046510686593	Set2	Set 2	2026-12-27T12:46Z
+gid://shopify/Product/15450830045569	Farbe	gid://shopify/ProductOptionValue/12046510719361	Set1	Set 1	2026-12-27T12:46Z
+gid://shopify/Product/15450830045569	Farbe	gid://shopify/ProductOptionValue/12046510752129	Set2 (PTY078)	Set 2 (PTY078)	2026-12-27T12:46Z
+gid://shopify/Product/15450830045569	Farbe	gid://shopify/ProductOptionValue/12046510784897	Set3	Set 3	2026-12-27T12:46Z
+gid://shopify/Product/15450830045569	Farbe	gid://shopify/ProductOptionValue/12046510948737	1pc	1 Stück	2026-12-27T12:46Z
+gid://shopify/Product/15450850460033	Ausführung	gid://shopify/ProductOptionValue/12046709227905	Für iPhone, 1m, Schwarz, mit Datenübertragung	Für iPhone, 1 m, Schwarz, mit Datenübertragung	2026-12-27T12:47Z
+gid://shopify/Product/15450850460033	Ausführung	gid://shopify/ProductOptionValue/12046709686657	Für iPhone, 1m, Rot, mit Datenübertragung	Für iPhone, 1 m, Rot, mit Datenübertragung	2026-12-27T12:47Z
