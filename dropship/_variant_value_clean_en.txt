@@ -27396,3 +27396,15 @@ gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/6031
 gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007415175	Set21	Set 21	2026-12-26T04:45Z
 gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007447943	Set22	Set 22	2026-12-26T04:45Z
 gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007480711	Set23	Set 23	2026-12-26T04:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775504263	Style (SH215)	Stil (SH215)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775537031	Style-XXXXL (SH215)	Stil-XXXXL (SH215)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775569799	Style (SH216)	Stil (SH216)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775602567	Style-XXXXL (SH216)	Stil-XXXXL (SH216)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775635335	Style (SH217)	Stil (SH217)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775668103	Style-XXXXL (SH217)	Stil-XXXXL (SH217)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775700871	Style (SH218)	Stil (SH218)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775733639	Style-XXXXL (SH218)	Stil-XXXXL (SH218)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775766407	Style (SH219)	Stil (SH219)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775799175	Style-XXXXL (SH219)	Stil-XXXXL (SH219)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775831943	Style (SH220)	Stil (SH220)	2026-12-27T06:45Z
+gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775864711	Style-XXXXL (SH220)	Stil-XXXXL (SH220)	2026-12-27T06:45Z

@@ -720,3 +720,11 @@ gid://shopify/Product/16822536831367	Rosa
 gid://shopify/Product/16824820531591	Schwarz
 gid://shopify/Product/16826766623111	Mehrfarbig
 gid://shopify/Product/15428428005761	Gold
+gid://shopify/Product/15500916949377	Schwarz
+gid://shopify/Product/15509390754177	Grün
+gid://shopify/Product/15510920167809	Gold
+gid://shopify/Product/15521389773185	Gold
+gid://shopify/Product/15524967055745	Mehrfarbig
+gid://shopify/Product/16606217142663	Schwarz
+gid://shopify/Product/16615798571399	Weiss
+gid://shopify/Product/16822304604551	Weiss
