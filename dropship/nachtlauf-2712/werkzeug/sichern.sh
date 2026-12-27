@@ -22,3 +22,8 @@ du -sh $Z
 for f in fortext.mjs export.mjs galraster.py galblatt.py neublatt.py zeig.mjs varbild.mjs putzen.mjs putzlauf.mjs titelbild.mjs markenbild.mjs engsubj.py engsubjfix.mjs rechtpruef.mjs rechtneu.mjs psahol.mjs psaocr.py psahin.mjs resteng.mjs bruderhol.py bruderlies.py slx.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
 for f in bruder.txt fort2.txt selt1.txt; do [ -f $f ] && cp $f $Z/listen/; done
 for f in bruder_job.json fort2_job.json bru_ohne_job.json tb5.json ue_job.json kor_job.json kor_opt.json k9_job.json vd_job.json vh_job.json tw_job.json tw_t.json slx_job.json selt1_neu.json ha_job.json schuhtitel.json psahin.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+# Ergaenzung 27.12. morgens: Materialangaben, Auswahl neu geordnet, Hinweise
+for f in textlauf.mjs optneu_plan.py optneu_regeln.py optneu.mjs varurl.mjs varblatt.py einzelbild.mjs cjein.mjs pelzcj.mjs pelzfix.py kaschreg.py kunstseide.py hinweis.mjs bildidx.mjs wahlschau.mjs modewort.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in mw1.txt mw2.txt s3.txt eis.txt; do [ -f $f ] && cp $f $Z/listen/; done
+for f in mw_live.json kasch_titel.json pelz_titel.json rest27.json eis_job.json mt_fix.json tk_fix.json f5_job.json s3_live.json satin1.json bk_t.json hinweis1.json hinweis2.json hinweis3.json tb7.json tb8.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+for f in optneu-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done

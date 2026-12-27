@@ -1,29 +1,23 @@
-# python3 varblatt.py karte.json ziel.png [spalten] [groesse] : Fotos der Auswahlwerte mit Namen
-import json,sys,urllib.request,io,concurrent.futures as cf
-from PIL import Image,ImageDraw
-Q,Z=sys.argv[1:3];S=int(sys.argv[3]) if len(sys.argv)>3 else 9;G=int(sys.argv[4]) if len(sys.argv)>4 else 150
-D=json.load(open(Q,encoding='utf8'));L=[]
-for n,(h,x) in enumerate(D.items()):
-    L.append(('T',f'[{n}] {h[:60]} | {x["t"][:60]}'))
-    for k,w in enumerate(x['w']):L.append(('B',f'{k} {w[0][:26]} {w[2]}',w[1]))
+# python3 varblatt.py vu.json ziel.png groesse spalten [handle-teil …] : je Auswahlwert das Variantenbild mit Namen
+import sys,json,urllib.request,io,textwrap
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image,ImageDraw,ImageFont
+A=json.load(open(sys.argv[1]));z,s,n=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);W=sys.argv[5:]
+A=[a for a in A if not W or any(w in a['h'] for w in W)]
 def hol(u):
-    if not u:return None
-    try:
-        im=Image.open(io.BytesIO(urllib.request.urlopen(u+('&' if '?' in u else '?')+f'width={G*2}',timeout=30).read())).convert('RGB');im.thumbnail((G,G));return im
+    try:return urllib.request.urlopen(urllib.request.Request((u+'&width=360' if '?' in u else u),headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read()
     except Exception:return None
-with cf.ThreadPoolExecutor(12) as p:I=list(p.map(lambda l:hol(l[2]) if l[0]=='B' else None,L))
-y=0;x=0;P=[]
-for l in L:
-    if l[0]=='T':
-        if x:y+=G+16;x=0
-        P.append((0,y));y+=14
-    else:
-        if x==S:y+=G+16;x=0
-        P.append((x*(G+6),y));x+=1
-H=y+G+18;B=Image.new('RGB',(S*(G+6),H),'white');d=ImageDraw.Draw(B)
-for l,(a,b),im in zip(L,P,I):
-    if l[0]=='T':d.text((a+2,b+1),l[1],fill='black')
-    else:
-        if im:B.paste(im,(a,b+12))
-        d.text((a+2,b),l[1],fill='red')
-B.save(Z);print(B.size)
+F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',11);T=26
+Z=[];
+for a in A:Z.append(('T',a['t']));Z+=[('Z',a['B'][i:i+n]) for i in range(0,len(a['B']),n)]
+H=sum(16 if k=='T' else s+T+4 for k,_ in Z);C=Image.new('RGB',(n*(s+4),H),'white');D=ImageDraw.Draw(C);y=0
+U=[b[1] for k,v in Z if k=='Z' for b in v if b[1]]
+with ThreadPoolExecutor(10) as E:M=dict(zip(U,E.map(hol,U)))
+for k,v in Z:
+    if k=='T':D.text((2,y+1),v,fill='red',font=F);y+=16;continue
+    for c,(name,u) in enumerate(v):
+        b=M.get(u)
+        if b:im=Image.open(io.BytesIO(b)).convert('RGB');im.thumbnail((s,s));C.paste(im,(c*(s+4),y))
+        D.multiline_text((c*(s+4)+1,y+s),'\n'.join(textwrap.wrap(name,max(8,s//6))[:2]),fill='black',font=F)
+    y+=s+T+4
+C.save(z);print(C.size)
