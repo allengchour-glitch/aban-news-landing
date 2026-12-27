@@ -1,0 +1,1 @@
+import {g} from '../tk/g.mjs';const [tag,...H]=process.argv.slice(2);for(const h of H){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id title}}',{h});const r=await g('mutation($i:ID!,$t:[String!]!){tagsAdd(id:$i,tags:$t){userErrors{message}}}',{i:p.id,t:[tag]});console.log(p.title.slice(0,50),'+',tag,JSON.stringify(r.tagsAdd.userErrors))}

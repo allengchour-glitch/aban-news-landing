@@ -37,3 +37,11 @@ Höchstens 8 Zeilen: Anzahl, Pfad, wie viele neue Namen, wie viele Hinweise x, d
 - Rechts- oder Gefahrenfälle beginnen mit «DRINGEND:» (Beispiele: Stromhalsband, verdeckte Kamera, Waffe, Abwehrgerät, Rauchzubehör, Medizinprodukt, US-Stecker, Erstickungsgefahr).
 - Sätze nie aus deiner Sicht schreiben («laut Bildern», «wirkt wie»): Die Kundin liest das. Was unsicher ist, weglassen.
 - Tafeln mit 8 Artikeln je Bild sind in Ordnung. Zwischen den Tafeln keine langen Erklärungen schreiben.
+
+## Ergänzung für Runde 2 (27.12. nachmittags)
+- Lieferantendaten (cj) fehlen in diesen Listen. Der Handle h ist der erste, wörtlich übersetzte Lieferantenname und verrät oft den Artikel («gusseiserner-…», «hunde-pullover-…»). Auch er kann falsch sein: Es zählt, was die Mehrheit der Fotos zeigt.
+- Viele Artikel stehen nur wegen eines schlechten Titelbilds auf der Liste (Tabelle, Stoffausschnitt, Karton, Skizze, Farbtöpfe bei «Malen nach Zahlen»). Dann genügt n, h, t (Name wie heute, falls richtig) und b.
+- Männernamen gegen Frauenbilder, Hemd gegen Pullover, Halskette gegen Armband, Hund gegen Katze: genau hinsehen, die Fotos entscheiden.
+- «Hohl/Hollow» bei Uhren = Skelettuhr (sichtbares Werk). «INS», «Koreanisch», «Europäisch-amerikanisch» sind Lieferantenfloskeln: weglassen.
+- Nennt der heutige Name eine Farbe, obwohl mehrere wählbar sind oder das Foto eine andere zeigt: Farbe weglassen.
+- Eine Option «Farbe» mit nur einem Wert muss nicht übersetzt werden, ausser sie ist unverständlich.

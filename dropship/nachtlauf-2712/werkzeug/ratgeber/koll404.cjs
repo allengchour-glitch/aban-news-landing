@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext();const p=await c.newPage();
+for(const h of process.argv.slice(2)){try{const r=await p.goto('https://luxestyle.ch/collections/'+encodeURIComponent(h),{waitUntil:'domcontentloaded',timeout:45000});console.log(h,r.status(),new URL(p.url()).pathname)}catch(e){console.log(h,'Fehler',String(e).slice(0,60))}}await b.close()})();

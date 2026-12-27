@@ -3,8 +3,9 @@ name: Neue Artikel prüfen und einordnen
 # Jeden Tag über alle Artikel der letzten Tage, egal welcher Importer sie angelegt hat:
 #   1. rechtlich Heikles (Laser, Störsender, Medizin, Schutzausrüstung …) auf Entwurf, englische Namen mit dem Tag «name-pruefen» markieren
 #   2. fehlende Kategorie-Tags nachtragen, damit die Artikel auf den Kategorieseiten erscheinen
-# Aufruf aus tages-update.yml (kein eigener Zeitplan) oder von Hand. Stopp: dropship/NEUIMPORT-PRUEFEN-FREI.txt bzw. KATEGORIEN-NACHZIEHEN-FREI.txt löschen.
-# Skripte: automation/neuimport_pruefen.mjs, automation/kategorien_nachziehen.mjs · Doku: dropship/nachtlauf-2712/README.md
+#   3. Produktlisten in den Ratgebern pflegen (jeder Ratgeber einmal pro Woche)
+# Aufruf aus tages-update.yml (kein eigener Zeitplan) oder von Hand. Stopp: dropship/NEUIMPORT-PRUEFEN-FREI.txt bzw. KATEGORIEN-NACHZIEHEN-FREI.txt bzw. RATGEBER-LISTEN-FREI.txt löschen.
+# Skripte: automation/neuimport_pruefen.mjs, automation/kategorien_nachziehen.mjs, automation/ratgeber_listen.mjs · Doku: dropship/nachtlauf-2712/README.md
 
 on:
   workflow_call:
@@ -43,6 +44,8 @@ jobs:
             /dropship/taxonomie-2610-b/
             /dropship/NEUIMPORT-PRUEFEN-FREI.txt
             /dropship/KATEGORIEN-NACHZIEHEN-FREI.txt
+            /dropship/ratgeber-listen/
+            /dropship/RATGEBER-LISTEN-FREI.txt
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -51,6 +54,7 @@ jobs:
         run: |
           node automation/neuimport_pruefen_test.mjs
           node automation/kategorien_nachziehen_test.mjs
+          node automation/ratgeber_listen_test.mjs
       - name: Rechte und Namen
         env:
           SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
@@ -77,3 +81,12 @@ jobs:
           LIVE: ${{ inputs.live && '1' || '0' }}
           BEREICHE: alle
         run: node automation/kategorien_nachziehen.mjs
+      - name: Produktlisten in den Ratgebern (ein Siebtel je Tag)
+        if: always()
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ inputs.live && '1' || '0' }}
+          TEIL: auto
+        run: node automation/ratgeber_listen.mjs

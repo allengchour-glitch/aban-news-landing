@@ -43,3 +43,16 @@ for f in gkdiff.mjs tagplus.mjs tagneu.mjs bereichplus.mjs menue.mjs ohneheim.py
 for f in gk_job.json farb_live.json gen59_tit.json h1_tit.json h23_tit.json kl_tit.json h1_kat.json h23_kat.json kl_kat.json on27.json skufix1.json h1_vw.json h23_vw.json q2_tit.json q2_kat.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
 for f in varweg-vorher.jsonl skufix-vorher.jsonl optname-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl kat-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in um_l.json bplus_l.json heim_l.json gkd_l.json plus2.json; do [ -f ../kat/$f ] && gzip -9 -n -c ../kat/$f > $Z/sicherung/$f.gz; done
+# Ergaenzung 27.12. spaeter Nachmittag: zweite Haelfte Name gegen Foto, Buchstaben, Raucherbedarf, Auswahl nachgezogen
+for f in r2schreib.sh r2lint.py raucher.mjs raucherfix.mjs cjliste.mjs cjroh.mjs zoomlist.py galvoll.mjs planblatt.py zeig3.mjs lies.mjs ordne.mjs bildhol.mjs tausch277.mjs seitenprobe.cjs shot.cjs tagsetz.mjs optname.mjs varweg.mjs varblatt.py pzprep.mjs pzpruef.py AUFTRAG_PZ.md vonhand.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in bereich_neu.mjs tagneu.mjs; do [ -f ../kat/$f ] && cp ../kat/$f $Z/werkzeug/kategorien/; done
+for f in r2_tit.json r2_kat.json r2_opt.json r2_vw.json r2_weg.json hemd_opt.json nach1_tit.json nach2_tit.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+[ -f wahl_hand.json ] && cp wahl_hand.json $Z/listen/auswahl-namen.json
+for f in raucher-vorher.jsonl varweg-vorher.jsonl optname-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl kat-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl entwurf-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in um2_ll.json bn2.json; do [ -f ../kat/$f ] && gzip -9 -n -c ../kat/$f > $Z/sicherung/$f.gz; done
+# Ergaenzung 27.12. Mittag: Ratgeber, alte Seiten, Valentinstag, Jahreszahl, Franzoesisch der Bestseller
+mkdir -p $Z/werkzeug/ratgeber $Z/werkzeug/valentinstag
+for f in textlive.mjs artmetaset.mjs artfrisch.mjs artseo.mjs artfr.mjs blockplan.mjs zuordnung.mjs texthand.py alt5.py alt7.py alt7stellen.py stilfix.py jahrweg.py frhand.mjs titelneu.txt titelkorr.txt seitenweg.mjs artweg.mjs kollweg.mjs koll60.mjs kq.mjs mischpr.py laserfix.mjs anzug.mjs zweibest.mjs wickel_text_fr.html lampe_text_fr.html fr18k.mjs frbulk.mjs frbody.mjs optfr.mjs redir6.mjs recht12.mjs versand.mjs sql.mjs magshot.cjs seitentest.cjs koll404.cjs artshot.cjs artlies.mjs artalle.mjs; do [ -f $f ] && cp $f $Z/werkzeug/ratgeber/; done
+for f in valkand.py valblatt.py valwahl.py valdat.mjs valgal.py valzoom.py valsamml.mjs valnach.mjs valfr.mjs valartikel.mjs vallink.mjs; do [ -f $f ] && cp $f $Z/werkzeug/valentinstag/; done
+for f in textlive-vorher.jsonl artmeta-vorher.jsonl frhand-vorher.jsonl seitenweg-vorher.jsonl artweg-vorher.jsonl kolltitel-vorher.jsonl laserfix-vorher.jsonl zweibest-vorher.jsonl recht12-vorher.jsonl optname-vorher.jsonl kat-vorher.jsonl entwurf-vorher.jsonl klein-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in kollweg-vorher.json anzug-vorher.json; do [ -f $f ] && cp $f $Z/sicherung/; done
