@@ -34,18 +34,24 @@
   // Umleitungsserver für strenge Netze. Der Zugang wird erst geholt, wenn jemand online
   // spielt. PeerJS liest die Liste bei jeder neuen Verbindung, darum genügt es, sie zu ergänzen.
   const listen = new Set();
-  let relay = [], geholt = 0, laedt = false;
+  let relay = [], geholt = 0, laedt = null;
   function eintragen(liste) {
     for (let i = liste.length - 1; i >= 0; --i) {
       if (/^turns?:turn\.cloudflare\.com:/.test([].concat(liste[i].urls)[0])) liste.splice(i, 1);
     }
     liste.push(...relay);
   }
-  async function umleitung() {
-    if (laedt || Date.now() - geholt < 1800e3) return;
-    laedt = true;
+  function umleitung() {
+    if (laedt) return laedt;
+    if (geholt && Date.now() - geholt < (relay.length ? 1800e3 : 30000)) return Promise.resolve();
+    laedt = laden().finally(() => { laedt = null; });
+    return laedt;
+  }
+  async function laden() {
+    const abbruch = new AbortController();
+    const frist = setTimeout(() => abbruch.abort(), 5500);
     try {
-      const r = await fetch('/api/umleitung', { cache: 'no-store' });
+      const r = await fetch('/api/umleitung', { cache: 'no-store', signal: abbruch.signal });
       const neu = r.ok ? (await r.json()).iceServers : null;
       if (Array.isArray(neu)) {
         relay = neu;
@@ -53,7 +59,7 @@
         listen.forEach(eintragen);
       }
     } catch { /* ohne Umleitung geht es direkt weiter */ }
-    laedt = false;
+    clearTimeout(frist);
   }
   function options(input) {
     const alt = input.config || window.peerjs?.util?.defaultConfig;
@@ -124,5 +130,5 @@
     return dispose;
   }
 
-  window.AbanNet = Object.freeze({ servers, options, watch });
+  window.AbanNet = Object.freeze({ servers, options, watch, umleitung });
 })();
