@@ -32,19 +32,45 @@ sys.path.insert(0, HIER)
 VORLAGE = "templates/index.json"
 LEDGER = os.path.join(REPO, "dropship", "_startseite_reihe_raus.json")
 LISTE = re.compile(r"(\{%-?\s*assign lx_edit_groups = ')([^'\n]*)(' \| split: ',' -?%\})")
+# Zweite Form seit 27.12.2026 22:02 UTC (LX-REIHEN-2712): Grundliste, davor befristete Reihen — die Frist zählt in Schweizer Zeit wie «now» in Liquid.
+GRUND = re.compile(r"\{%-?\s*assign lx_edit_liste = '([^'\n]*)' -?%\}")
+FRIST = re.compile(r"(\{%-?\s*if lx_heute <= )(\d{8})( -?%\}\{%-?\s*assign lx_edit_liste = ')([^'\n]*?),?(' \| append: lx_edit_liste -?%\}\{%-?\s*endif -?%\})")
+TEILER = re.compile(r"\{%-?\s*assign lx_edit_groups = lx_edit_liste \| split: ',' -?%\}")
 MIN_REIHEN = 2   # nie eine fast leere Startseite schreiben (live am 27.12.: 4 Reihen)
 
 
-def liste(text):
-    """Rein: Einträge der Reihen-Liste. Der Anker muss genau einmal vorkommen, sonst ValueError (nie raten)."""
+def heute():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("Europe/Zurich")).strftime("%Y%m%d")
+
+
+def befristet(text):
+    """Rein: True, wenn die Startseite die Form «Grundliste + Fristen» trägt (genau eine Grundliste, genau ein Teiler)."""
+    return len(GRUND.findall(text)) == 1 and len(TEILER.findall(text)) == 1 and not LISTE.search(text)
+
+
+def liste(text, tag=None):
+    """Rein: Einträge der Reihen-Liste, die am Tag «tag» gezeigt werden. Der Anker muss genau einmal vorkommen, sonst ValueError (nie raten)."""
+    if befristet(text):
+        aktiv = [x for _, bis, _, e, _ in FRIST.findall(text) if (tag or heute()) <= bis for x in e.split(",")]
+        return aktiv + GRUND.findall(text)[0].split(",")
     t = LISTE.findall(text)
     if len(t) != 1:
         raise ValueError(f"Anker lx_edit_groups {len(t)}× gefunden (erwartet 1)")
     return t[0][1].split(",")
 
 
-def steht(text, key):
-    return any(e.split("|")[0] == key for e in liste(text))
+def steht(text, key, tag=None):
+    return any(e.split("|")[0] == key for e in liste(text, tag))
+
+
+def frist_setzen(text, key, bis):
+    """Rein: (neuer Text, alte Frist) — nur die acht Ziffern der Frist dieser Reihe ändern sich."""
+    alt = [m[1] for m in FRIST.findall(text) if key in [x.split("|")[0] for x in m[3].split(",")]]
+    if len(alt) != 1:
+        raise ValueError(f"Frist für «{key}» {len(alt)}× gefunden (erwartet 1)")
+    return FRIST.sub(lambda m: (m.group(1) + bis + m.group(0)[len(m.group(1)) + 8:]) if key in [x.split("|")[0] for x in m.group(4).split(",")] else m.group(0), text), alt[0]
 
 
 def _setzen(text, eintraege):
@@ -90,7 +116,7 @@ def sections(index_json):
 
 def waehle(dateien):
     """Rein: {Datei: Text} der gezeigten Sections → die EINE Datei mit der Reihen-Liste, sonst ValueError."""
-    tr = [fn for fn, c in dateien.items() if LISTE.search(c)]
+    tr = [fn for fn, c in dateien.items() if LISTE.search(c) or befristet(c)]
     if len(tr) != 1:
         raise ValueError(f"Reihen-Liste in {len(tr)} gezeigten Sections (erwartet 1): {', '.join(tr) or ', '.join(dateien)}")
     return tr[0]
@@ -169,6 +195,16 @@ def selbsttest():
     ok("Liste in keiner gezeigten Section → Abbruch, nicht «weg»", bricht(lambda: waehle({"x": "nichts"})))
     ok("Liste in zwei Sections → Abbruch", bricht(lambda: waehle({"x": L, "y": L})))
     ok("doppelt einsetzen bricht ab", bricht(lambda: rein(L, ein, davor)))
+    B = ("{% comment %}Alte Liste: silvester|x{% endcomment %}\n{% assign lx_edit_liste = 'tech|elektronik-technik|technik' %}\n{% if lx_heute <= 20261229 %}{% assign lx_edit_liste = "
+         "'silvester|silvester-neujahr|silvester,' | append: lx_edit_liste %}{% endif %}\n{% assign lx_edit_groups = lx_edit_liste | split: ',' %}")
+    ok("Fristform: bis zur Frist sichtbar, danach weg", [steht(B, "silvester", t) for t in ("20261227", "20261229", "20261230", "20270102")] == [True, True, False, False])
+    ok("Fristform: Grundliste bleibt, Kommentar zählt nicht", liste(B, "20270102") == ["tech|elektronik-technik|technik"] and liste(B, "20261228")[0].startswith("silvester|"))
+    f1, fa = frist_setzen(B, "silvester", "20261226")
+    ok("Fristform: vorziehen ändert nur das Datum", fa == "20261229" and f1 == B.replace("20261229", "20261226") and not steht(f1, "silvester", "20261227"))
+    ok("Fristform: Rückweg genau", frist_setzen(f1, "silvester", fa)[0] == B)
+    ok("Fristform: unbekannte Reihe bricht ab", bricht(lambda: frist_setzen(B, "ostern", "20261226")))
+    ok("Fristform: wird als Startseite erkannt", waehle({"x": "nichts", "y": B}) == "y")
+    ok("Fristform: ohne Teiler unklar", bricht(lambda: steht(B.replace("| split", "| teile"), "silvester", "20261227")))
     print(f"SELBSTTEST {'OK' if not n[1] else 'FEHLER'} ({n[0]} Prüfungen, {n[1]} Fehler)")
     return 1 if n[1] else 0
 
@@ -197,13 +233,18 @@ def main(argv):
             if not e:
                 print(f"kein Eintrag für «{key}» in {os.path.basename(LEDGER)}")
                 return 2
-            neu = rein(alt, e["eintrag"], e["davor"])
+            neu = frist_setzen(alt, key, e["frist"])[0] if e.get("frist") else rein(alt, e["eintrag"], e["davor"])
         else:
             if not da:
                 print(f"STARTSEITE-REIHE {key}: schon weg, nichts zu tun")
                 return 0
-            neu, eintrag, davor = raus(alt, key)
-            led[key] = {"eintrag": eintrag, "davor": davor, "theme": th, "datei": datei, "zeit": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "md5_vor": md5(alt)}
+            if befristet(alt):   # Reihe mit Frist: gestern beenden, sonst nichts anfassen
+                from datetime import datetime, timedelta
+                neu, frist = frist_setzen(alt, key, (datetime.strptime(heute(), "%Y%m%d") - timedelta(days=1)).strftime("%Y%m%d"))
+                eintrag, davor = next(x for x in liste(alt) if x.split("|")[0] == key), None
+            else:
+                (neu, eintrag, davor), frist = raus(alt, key), None
+            led[key] = {"frist": frist, "eintrag": eintrag, "davor": davor, "theme": th, "datei": datei, "zeit": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "md5_vor": md5(alt)}
     except ValueError as e:
         print("ABBRUCH:", e)
         return 4
