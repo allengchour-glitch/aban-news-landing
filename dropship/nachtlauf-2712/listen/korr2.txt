@@ -1,0 +1,7 @@
+72|kl:mini|Kurzes Kleid mit Volants und Oberteil in Lederoptik|Ärmelloses Kleid mit glattem Oberteil und zweistufigem Rock.|v2
+119|se:hose|Zweiteiler: ärmelloses Oberteil und weite Hose|Lockeres Set mit V-Ausschnitt und Muster.|w=Farbe:Farbton 1=Dunkel gemustert;;Farbton 2=Blau-Weiss gemustert
+223|to:schulterfrei|Bandeau-Top in Satin-Optik mit Ballonsaum|Trägerloses, locker fallendes Top. Geliefert wird das Oberteil.|v1
+224|bl:chiffon|Neckholder-Bluse aus Chiffon mit Schleife|Luftige, ärmellose Bluse mit hohem Kragen, Schleife und Rüschensaum.|v3
+245|ja|Lange Kapuzenjacke in Strick-Optik mit Muster|Lange Jacke mit Kapuze, Knopfleiste und Taschen. Das Strickmuster ist aufgedruckt.
+259|ja|Kapuzenjacke in Strick-Optik mit Weihnachtsmotiv|Lange Jacke mit Kapuze und Knopfleiste. Tannen und Schneeflocken sind aufgedruckt.
+58|ro:maxi|Langer Rock mit Schlitz und Muster|Luftiger, langer Rock mit elastischem Bund und seitlichem Schlitz.|w=Farbe:Gossip Sanskrit=Rot mit Bordüre;;Phantom Wilder Leopard=Leopard;;Rauchiges Weiches Hellbraun=Hellbraun;;Rotsand Zinnoberrot=Rot gemustert;;Seladonblau=Dunkelblau mit Bordüre;;Qingwu Hofgrün=Grün mit Blumen;;Blau Tiefsee=Blau Batik;;Peach Mist Manshan=Rosa Batik

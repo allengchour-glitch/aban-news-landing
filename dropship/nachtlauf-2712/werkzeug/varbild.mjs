@@ -1,0 +1,5 @@
+// Auswahlwert -> Foto (erste Option) fuer eine Handle-Liste: node varbild.mjs h1,h2 ziel.json [Optionsname]
+import {g} from '../tk/g.mjs';import {writeFileSync} from 'fs';const [H,Z,ON]=process.argv.slice(2);const o={};
+for(const h of H.split(',')){let c=null,V=[],id,ti;for(;;){const {p}=await g('query($h:String!,$c:String){p:productByHandle(handle:$h){id title variants(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{price selectedOptions{name value} image{url}}}}}',{h,c});if(!p)break;id=p.id;ti=p.title;V.push(...p.variants.nodes);if(!p.variants.pageInfo.hasNextPage)break;c=p.variants.pageInfo.endCursor}
+ const m=new Map();for(const v of V){const q=v.selectedOptions.find(x=>x.name===(ON||v.selectedOptions[0].name))||v.selectedOptions[0];if(!m.has(q.value))m.set(q.value,{u:v.image?.url,p:v.price,o:q.name})}o[h]={id,t:ti,w:[...m].map(([k,v])=>[k,v.u,v.p,v.o])}}
+writeFileSync(Z,JSON.stringify(o));console.log(Object.entries(o).map(([h,x])=>h.slice(0,40)+' '+x.w.length).join('\n'));
