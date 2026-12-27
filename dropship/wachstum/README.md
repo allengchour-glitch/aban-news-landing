@@ -45,6 +45,12 @@ Geplante Aufgaben (wecken die Sitzung, die sie angelegt hat; Kennungen in `aufga
 - **5 Geld-Bilanz:** Datei `bilanz/JJJJ-MM-TT.md`: Bestellungen und Umsatz je Woche, Warenkörbe und Käufe je Herkunft, die besten
   Landeseiten, was jede Maschine in der Woche getan hat und ob es half. Dem Besitzer höchstens fünf Zeilen.
 
+## Muse mit Gemini Pro (Besitzer 27.12.: «muse kann gemini pro nutzen»)
+Angabe des Besitzers, von Claude nicht gemessen. Folge für die Maschinen: Arbeit, die viel Lesen oder Bildsichtung braucht und
+nichts im Shop schreibt, geht als Auftrag an Muse (`CLAUDE_…_an-muse_…` im Drive-Ordner): Fotos einer Kategorie gegen die Namen
+sichten (Maschine 3), Videos auf Fehler ansehen und Aufrufe ablesen (Maschine 4), Themenvorschläge für neue Seiten (Maschine 1, 2).
+Muse liefert Vorschläge als Datei; geschrieben wird im Shop weiter nur von Claude, nach eigener Prüfung am Bild.
+
 ## Jeder Lauf
 1. `git fetch origin main`, diese Datei aus `origin/main` lesen, `SHARED-MEMORY.md` Kopf lesen.
 2. Messen, dann erst handeln. Sicherung vor jedem Schreiben, danach frisch zurücklesen.
