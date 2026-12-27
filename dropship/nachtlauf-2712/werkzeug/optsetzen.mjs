@@ -1,5 +1,5 @@
 // Auswahlwerte umbenennen aus final.json. Trockenlauf Vorgabe; LIVE=1 schreibt; ONLY=handle,handle; TEIL=0..n/N
-import {g} from './g.mjs';import {readFileSync,appendFileSync,existsSync} from 'fs';
+import {g} from '../tk/g.mjs';import {readFileSync,appendFileSync,existsSync} from 'fs';
 const s=ms=>new Promise(r=>setTimeout(r,ms));const G=async(q,v)=>{for(let i=0;i<120;i++)try{return await g(q,v)}catch(e){if(!/THROTTLED|Throttled|fetch failed|502|503|timeout/i.test(e.message))throw e;await s(1200+Math.random()*900)}throw Error('zu oft gedrosselt')};
 const LGR=process.env.LG||'opt-ledger.txt';const LIVE=process.env.LIVE==='1',ONLY=process.env.ONLY?.split(',');const F=JSON.parse(readFileSync(process.env.QUELLE||'final_namen.json','utf8'));const L=new Set(existsSync(LGR)?readFileSync(LGR,'utf8').split('\n').map(l=>l.split('\t')[0]):[]);
 const A=F.filter(f=>ONLY?ONLY.includes(f.handle):!L.has(f.id));const st={ok:0,werte:0,text:0,nichts:0,fehler:0,fehlwert:0,abw:0};

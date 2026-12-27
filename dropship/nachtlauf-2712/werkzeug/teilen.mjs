@@ -1,5 +1,5 @@
 // Gemischte Liste in zwei Auswahlen teilen (teilplan.json). LIVE=1 schreibt; ONLY=handle
-import {g} from './g.mjs';import {readFileSync,appendFileSync,existsSync} from 'fs';
+import {g} from '../tk/g.mjs';import {readFileSync,appendFileSync,existsSync} from 'fs';
 const s=ms=>new Promise(r=>setTimeout(r,ms));const G=async(q,v)=>{for(let i=0;i<120;i++)try{return await g(q,v)}catch(e){if(!/THROTTLED|Throttled|fetch failed|50[234]|timeout/i.test(e.message))throw e;await s(1200+Math.random()*900)}throw Error('gedrosselt')};
 const LIVE=process.env.LIVE==='1',ONLY=process.env.ONLY?.split(','),LG='teilen-ledger.txt';const L=new Set(existsSync(LG)?readFileSync(LG,'utf8').split('\n').map(l=>l.split('\t')[0]):[]);
 const A=JSON.parse(readFileSync(process.env.PLAN||'teilplan.json','utf8')).filter(f=>ONLY?ONLY.includes(f.h):!L.has(f.id));const BU=['XXS','XS','S','M','L','XL','XXL','XXXL','XXXXL','2XL','3XL','4XL','5XL','6XL','7XL','8XL'];

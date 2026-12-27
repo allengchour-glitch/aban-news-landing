@@ -1,5 +1,5 @@
 // Frische Messung: Versandlinien CN->CH je Artikel. node liefmess.mjs handles.json ziel.jsonl
-import {g} from './g.mjs';import {cjToken} from '../cjw/lib/cj_token.mjs';import {readFileSync,appendFileSync,existsSync} from 'fs';
+import {g} from '../tk/g.mjs';import {cjToken} from '../cjw/lib/cj_token.mjs';import {readFileSync,appendFileSync,existsSync} from 'fs';
 const s=ms=>new Promise(r=>setTimeout(r,ms));const [Q,Z]=process.argv.slice(2);const H=JSON.parse(readFileSync(Q,'utf8'));const F=new Set(existsSync(Z)?readFileSync(Z,'utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l).h):[]);const T=await cjToken();const B='https://developers.cjdropshipping.com/api2.0/v1/';
 const cj=async(u,b)=>{for(let i=0;i<6;i++){const r=await(await fetch(B+u,{method:b?'POST':'GET',headers:{'CJ-Access-Token':T,'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined})).json().catch(()=>({code:-1}));await s(1050);if([1600200,1600201,-1,1601000].includes(r.code)){await s(1500);continue}return r}return {code:-9}};
 const P={};for(let i=0;i<H.length;i+=40){const r=await g('{'+H.slice(i,i+40).map((h,j)=>`a${j}:productByHandle(handle:${JSON.stringify(h)}){id handle title status productType tags variants(first:30){nodes{sku title price}}}`).join(' ')+'}');for(const p of Object.values(r))if(p)P[p.handle]=p}
