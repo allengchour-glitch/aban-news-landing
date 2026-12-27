@@ -64,3 +64,4 @@
 2026-12-22T00:30:39.284Z	metricool:479581717	partner-ring-chain-titanstahl-18k-vergoldet-unisex
 2026-12-27T23:06:46.033Z	metricool:488978422	kurze-kapuzenjacke-mit-fellkragen-626300
 2026-12-27T23:07:42.006Z	metricool:488979623	4k-hd-wasserdichte-action-kamera-mit-fernbedie-625700
+2026-12-27T23:08:39.140Z	metricool:488981130	badteppich-set-3-teilig-633600
