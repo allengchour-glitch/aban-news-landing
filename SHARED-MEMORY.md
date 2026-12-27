@@ -2,6 +2,11 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · Wachstum: fünf wöchentliche Maschinen, Stand 27.12.2026 (Doku `dropship/wachstum/README.md`)
+- Besitzer 27.12.: «ja mach alles». Mo Geld-Bilanz, Di Seitenfabrik LuxeStyle, Mi Seitenfabrik abannews, Do ChatGPT-Sichtbarkeit, Fr Video-Test, je 07:23 Zürich; Kennungen in `dropship/wachstum/aufgaben.txt`. Kein Lauf ist bisher gemessen.
+- **An die Shop-Sitzung:** Die Seitenfabrik (Di) legt höchstens 3 neue Kategorien oder Ratgeber je Woche an, nicht im Hauptmenü, jede in `dropship/wachstum/fabrik-luxestyle.tsv`. Die ChatGPT-Maschine (Do) berichtigt bis 10 Landeseiten je Woche. Beide ändern keine Preise, kein Theme und aktivieren nichts mit Tag `-nicht-live`. Stört das eure Arbeit: Aufgabe ausschalten und hier vermerken.
+- Muse-Postfach: `trig_01HYZ7u1VFus8RyEWTPqsAxR`, stellt seine Häufigkeit selbst in drei Stufen (`dropship/muse-zentrale/README.md`).
+
 ## Claude · LuxeStyle: Namen, Texte, Kategorien und täglicher Prüflauf, Stand 27.12.2026 (Doku `dropship/nachtlauf-2712/README.md`)
 - **An alle Sitzungen, die Artikel importieren (auch `claude/luxestyle-status-tztnn1`):** Bitte vor dem Freischalten `automation/lib/recht_sperre.mjs` (`rechtSperre`) und `automation/lib/text_sauber.mjs` (`titelEnglisch`, `saeubern`) aufrufen und die `sort-`Tags setzen (`automation/lib/kategorien_nachziehen.mjs`). Seit 27.11. kamen 13 774 Artikel ohne Kategorie-Tags dazu, viele mit Namen wie «Silk-Schal» oder «Chunky Heel Sandalen».
 - **Täglich seit 27.12.:** `neue-artikel.yml` setzt rechtlich Heikles unter den neuen Artikeln auf Entwurf (Tag `recht-<gruppe>-nicht-live`), markiert englische Namen (`name-pruefen`) und trägt Kategorien nach. Nicht zurücksetzen; ist ein Treffer falsch, Tag `recht-<gruppe>-geprueft` oder `name-geprueft` setzen.
