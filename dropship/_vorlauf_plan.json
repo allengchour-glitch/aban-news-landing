@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-26T20:15:37Z",
+ "pruefer_stand": "2026-12-27T00:14:15Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (21:43 UTC)",
-   "letzter_versuch": "2026-12-26T21:43:13Z",
+   "grund": "Vorrat leer (00:13 UTC)",
+   "letzter_versuch": "2026-12-27T00:13:20Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-26T21:43:13Z",
+   "reserviert_um": "2026-12-27T00:13:20Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 2
@@ -3406,7 +3406,7 @@
   "reel_igfb-20270101T1715": {
    "basis_utc": "2027-01-01T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Produkt futter-wasserspender-katze-4-farben-957121 nicht kaufbar/nicht veröffentlicht",
    "handle": "futter-wasserspender-katze-4-farben-957121",
    "handles": [
     "futter-wasserspender-katze-4-farben",
@@ -3414,14 +3414,11 @@
     "pid:15448949457281"
    ],
    "letzter_versuch": "2026-12-22T04:34:17Z",
-   "mc_ids": [
-    479791931,
-    479791933
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T04:34:17Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-01T17:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20270102T1115": {
    "basis_utc": "2027-01-02T11:15:00Z",
@@ -6197,6 +6194,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-26T21:43:23Z",
+ "stand": "2026-12-27T00:14:16Z",
  "version": 1
 }
