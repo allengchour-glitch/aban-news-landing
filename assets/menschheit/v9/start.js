@@ -107,7 +107,7 @@ function neueWelt(){
   for(const v of feld.querySelectorAll('[data-wahl]'))v.setAttribute('aria-pressed',String(v===b))
   $('epocheWahl').hidden=modi[index][0]!=='rundgang'
   platzhalter()
-  if(!$('epocheWahl').hidden)$('epocheWahl').scrollIntoView({block:'nearest'})
+  if(!$('epocheWahl').hidden)feld.querySelector('form .aktion').scrollIntoView({block:'nearest'})
  }
  feld.querySelector('form').onsubmit=e=>{
   e.preventDefault()
