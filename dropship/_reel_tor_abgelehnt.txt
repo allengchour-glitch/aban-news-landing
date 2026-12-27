@@ -390,3 +390,4 @@ CJXFZNZN00023-Full	2026-12-27	JURY 5.5: Das erste Bild zeigt vor allem eine Verp
 CJJJJTYS00175-EU	2026-12-27	FREMDMARKE: spinmaid
 CJYDQTJM00115-Purple	2026-12-27	JURY 6.5: Im ersten Bild ist der Trainer kaum erkennbar und viel zu klein; der Fokus liegt auf der Person statt auf dem Produkt. D
 CJGX122193001AZ	2026-12-27	JURY 4.83: Das Produkt passt zur Caption und der Preis stimmt, aber im Video sind klar fremde englische Lieferanten-Texte wie «Easy
+CJXFZNZN01125-Silver	2026-12-27	JURY 6.67: Das erste Bild zeigt nur die Rückseite der Uhr in einer etwas billigen Unboxing-Szene; das Produkt wirkt dadurch nicht s

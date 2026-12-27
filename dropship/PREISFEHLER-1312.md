@@ -1,8 +1,8 @@
-# Preisfehler-Varianten — Gesamtbestand (2026-12-23 02:37 UTC)
+# Preisfehler-Varianten — Gesamtbestand (2026-12-27 22:10 UTC)
 
 Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Preis > 3× EK UND > 2× Sollpreis (Formel cj_preis.mjs, nie unter EK + 8); nur senken. Kandidaten aus dem Bulk-Export, entschieden live.
 
-**31 Kandidaten · 31 live gelesen · 0 Produkte / 0 Varianten zu senken — davon ≥ 5× EK: 0 Produkte / 0 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
+**31 Kandidaten · 31 live gelesen · 1 Produkte / 2 Varianten zu senken — davon ≥ 5× EK: 0 Produkte / 0 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
 
 ## Fehlklassen aus der Sichtung (13.12.2026, im Code als Ausnahmen festgehalten)
 
@@ -24,13 +24,15 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 - Klassen-Ausnahme (Titel, Sichtung 13.12.): 2 — call-system-tischlampe-mit-usb-ladefunktion-612000, kissenbezug-aus-baumwolle-fur-auto-3-teiliger-425152
 - Mengenleiter: 2 — keramische-doppelschussel-fur-katze-kleinen-h-388096, uv-hartender-epoxykleber-10-g-bis-100-g-9fe420
 - Editor/POD: 2 — klassisches-unisex-t-shirt-selbst-gestalten, unisex-hoodie-selbst-gestalten
-- Mengenleiter würde kippen (je Einheit): 2 — kuchenhelfer-set-teakholz-600600, uv-hartender-epoxykleber-10-g-bis-100-g-9fe420
 - Grauzone: 1 — keramische-doppelschussel-fur-katze-kleinen-h-388096
+- Mengenleiter würde kippen (je Einheit): 1 — uv-hartender-epoxykleber-10-g-bis-100-g-9fe420
 
 ## Zu senken
 
 | Handle | Titel | Variante | alt | neu | EK | × EK |
 |---|---|---|---|---|---|---|
+| kuchenhelfer-set-teakholz-600600 | Küchenhelfer-Set Teakholz | CJYD224916215OL | 63.90 | 26.90 | 18.25 | 3.5 |
+| kuchenhelfer-set-teakholz-600600 | Küchenhelfer-Set Teakholz | CJYD224916214NM | 63.90 | 28.90 | 20.64 | 3.1 |
 
 <!-- HANDABSCHNITTE: alles ab hier überlebt den Trockenlauf -->
 ## Vorher/Nachher Folgeaufgabe 20 (16.12.2026, Handlauf nach der Tageskette)

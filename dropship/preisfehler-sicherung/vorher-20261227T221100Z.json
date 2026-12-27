@@ -1,0 +1,162 @@
+{
+ "gesichert": "2026-12-27T22:11:00Z",
+ "quelle": "Shopify Admin API, live gelesen",
+ "hinweis": "Preise je Variante vor dem Senken (neu_preisfehler_varianten); Rückweg: SCHARF=1 python3 automation/preisfehler_varianten.py --zurueck",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/16609995391367",
+   "handle": "kuchenhelfer-set-teakholz-600600",
+   "titel": "Küchenhelfer-Set Teakholz",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "kochen",
+    "kueche",
+    "neuheit",
+    "sort-kochutensilien-holz",
+    "sort-kochutensilien-sets",
+    "sort-kuechenhelfer",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67879882097031",
+     "sku": "CJYD224916201AZ",
+     "preis": 63.9,
+     "streich": null,
+     "ek": 30.08,
+     "gramm": 950.0,
+     "werte": "8-teilig, mit Kartonschachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882129799",
+     "sku": "CJYD224916202BY",
+     "preis": 63.9,
+     "streich": null,
+     "ek": 21.98,
+     "gramm": 600.0,
+     "werte": "7-teilig, mit Kartonschachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882162567",
+     "sku": "CJYD224916203CX",
+     "preis": 63.9,
+     "streich": null,
+     "ek": 33.6,
+     "gramm": 1175.0,
+     "werte": "9-teilig, mit Kartonschachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882195335",
+     "sku": "CJYD224916204DW",
+     "preis": 28.9,
+     "streich": null,
+     "ek": 20.37,
+     "gramm": 620.0,
+     "werte": "6-teilig, mit Kartonschachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882228103",
+     "sku": "CJYD224916205EV",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 30.53,
+     "gramm": 950.0,
+     "werte": "8-teilig A, mit Schachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882260871",
+     "sku": "CJYD224916206FU",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 16.17,
+     "gramm": 490.0,
+     "werte": "5-teilig, mit Kartonschachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882293639",
+     "sku": "CJYD224916207GT",
+     "preis": 19.9,
+     "streich": null,
+     "ek": 11.24,
+     "gramm": 305.0,
+     "werte": "2-teilig, mit Kartonschachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882326407",
+     "sku": "CJYD224916208HS",
+     "preis": 63.9,
+     "streich": null,
+     "ek": 22.36,
+     "gramm": 650.0,
+     "werte": "7-teilig A, mit Kartonschachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882359175",
+     "sku": "CJYD224916209IR",
+     "preis": 63.9,
+     "streich": null,
+     "ek": 28.59,
+     "gramm": 950.0,
+     "werte": "8-teilig B, mit Kartonschachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882391943",
+     "sku": "CJYD224916210JQ",
+     "preis": 20.9,
+     "streich": null,
+     "ek": 12.3,
+     "gramm": 305.0,
+     "werte": "2 Stück, 32 cm lang"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882424711",
+     "sku": "CJYD224916211KP",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 13.88,
+     "gramm": 430.0,
+     "werte": "4-teilig, mit Kartonschachtel"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882457479",
+     "sku": "CJYD224916212LO",
+     "preis": 66.9,
+     "streich": null,
+     "ek": 52.05,
+     "gramm": 2153.0,
+     "werte": "Set"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882490247",
+     "sku": "CJYD224916213MN",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 21.26,
+     "gramm": 620.0,
+     "werte": "6 Stück, mit Box"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882523015",
+     "sku": "CJYD224916214NM",
+     "preis": 63.9,
+     "streich": null,
+     "ek": 20.64,
+     "gramm": 521.0,
+     "werte": "7-teiliges Set 1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879882555783",
+     "sku": "CJYD224916215OL",
+     "preis": 63.9,
+     "streich": null,
+     "ek": 18.25,
+     "gramm": 380.0,
+     "werte": "7-teiliges Set 6"
+    }
+   ]
+  }
+ ]
+}
