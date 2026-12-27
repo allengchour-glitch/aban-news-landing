@@ -5,6 +5,7 @@ on:
     paths:
       - 'automation/lib/**'
       - 'dropship/edel-test-1711/**'
+      - 'dropship/gold-bazg-1711/karat-werkzeug/**'
       - 'dropship/silber-bazg-1711/**'
       - '.github/workflows/silber-waechter.yml'
       - 'codex-mods/**'
@@ -159,6 +160,7 @@ jobs:
             dropship/mode-taxonomie-2610
             dropship/menu-bereinigung-1711
             dropship/edel-test-1711
+            dropship/gold-bazg-1711/karat-werkzeug
             dropship/silber-bazg-1711
             dropship/kategorie-schaufenster-pins.json
             dropship/schaufenster-1111
@@ -270,6 +272,7 @@ jobs:
           node automation/lib/silber_feingehalt_test.mjs
           node automation/lib/recht_sperre_test.mjs
           node automation/lib/text_sauber_test.mjs
+          node automation/lib/gold_angaben_test.mjs
           node automation/neuimport_pruefen_test.mjs
           node automation/kategorien_nachziehen_test.mjs
           node dropship/silber-bazg-1711/melden_test.mjs

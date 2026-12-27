@@ -40,6 +40,11 @@ export function titelEnglisch(titel) {
   // «High Heels», «Chunky Sneaker» und «Oversized» sind Lehnwörter, «Chunky Heel», «Mid-Heel» und «Low Heel» nicht (Blockabsatz, mittlerer, niedriger Absatz)
   return [...(t.match(/\p{L}{3,}/gu) || []).filter((w) => TITELWORT.has(w.toLowerCase())), ...(t.match(/(?:chunky|mid|low|block|kitten)[- ]heels?/giu) || [])];
 }
+/** Wirkversprechen im Titel («Hautverjüngung», «gegen Falten», «Lichttherapie»): für Geräte und Textilien nicht belegt, der Name gehört von Hand sachlich gemacht. */
+const WIRKUNG = /verjüng|(?:anti[- ]?|gegen )falten|falten(?:entfern|reduz|glätt)|hautstraff|facelift|cellulite|schlankheits|fettverbrenn|entgift|detox[- ](?:pflaster|fuss|kur)|(?:licht|photonen?|rotlicht|farblicht|magnet|elektro|wärme|kälte|infrarot)[- ]?(?:&[- ])?therapie|gegen (?:akne|schmerzen|augenringe|tränensäcke|haarausfall|schnarchen)/iu;
+/** Cremes, Seren und Schminke bleiben ausser Betracht: dort ist «Anti-Falten» eine übliche Warengruppe. */
+const KOSMETIK = /creme|serum|(?:körper|gesichts|pflege|spa)[- ]?öl|fluid|lotion|concealer|foundation|pflegeset|tuchmaske|kapsel|balsam|niacinamid|kollagen|collagen/iu;
+export const titelWirkung = (titel) => WIRKUNG.test(String(titel || '')) && !KOSMETIK.test(String(titel || ''));
 /** Ein Aufruf für alles: Bauregeln, Satzanfang, Wortregeln. */
 export function saeubern(html, { typ = '', kategorie = '', kind = false } = {}) {
   const [ohneName] = ersetzen(putzen(String(html || '')), typ, kategorie);

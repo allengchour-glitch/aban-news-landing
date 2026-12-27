@@ -17,4 +17,26 @@ const leise = () => {}, jetzt = new Date('2026-12-27T12:00:00Z'), A = [[P('Laser
 { const s = shop([Array.from({ length: 5 }, (_, i) => P('Laserpointer ' + i))]), r = await lauf({ gql: s.gql, live: true, hoechstens: 5, log: leise }); gl([r.code, r.entwurf], [0, 5], 'genau an der Grenze'); }
 for (const f of ['recht', 'status']) { const s = shop(A, { fehler: f }), r = await lauf({ gql: s.gql, live: true, log: leise }); gl([r.code, r.entwurf], [1, 0], 'Fehler ' + f); }
 { const s = shop([[P('A')], [P('B')], [P('C')]]), r = await lauf({ gql: s.gql, max: 2, log: leise }); gl([r.code, s.ruf.length], [0, 2], 'Grenze hält'); }
+// Goldangaben und Wirkversprechen (27.12.2026)
+const J = { fullName: 'Apparel & Accessories > Jewelry > Rings' }, S = (title, x = {}) => ({ ...P(title), category: J, seo: { title: null, description: null }, options: [], ...x });
+ok(urteil(P('LED-Maske zur Hautverjüngung')).name); ok(urteil(P('Augenmassagegerät gegen Falten')).name); ok(!urteil(P('Creme gegen Falten')).name, 'Kosmetik zählt nicht'); ok(!urteil(P('Handy-Sperrbox · Digital Detox')).name); ok(urteil(P('Wärmegurt mit Infrarot-Therapie')).name); ok(!urteil(P('Aromatherapie-Set mit Lavendel')).name, 'Aromatherapie ist ein Fachwort'); ok(!urteil(P('Faltenrock in Schwarz')).name); ok(!urteil(P('Knitterfreies Hemd')).name);
+gl(urteil(S('Moissanit-Ring in 18K Weissgold')).recht, ['massivgold']); gl(urteil(S('Ring in 18K Gold', { tags: ['recht-massivgold-geprueft'] })).recht, []); gl(urteil(P('Weicher Schal')).gold, null);
+{ // eigenes Doppel: liefert die Auswahl mit Kennungen und merkt sich alle Schreibzüge
+  const G = S('Ring mit 18K-Vergoldung', { options: [{ name: 'Farbe', values: ['18K Gold', 'Silber'] }], seo: { title: 'Ring | Shop', description: 'Ring mit 18K-Vergoldung.' } });
+  const doppel = (seite, { fehlerAuswahl = false, stumm = false } = {}) => { const zug = []; return { zug, gql: async (q, v) => { zug.push([q, v]);
+    if (/productOptionUpdate/.test(q)) return { productOptionUpdate: { userErrors: fehlerAuswahl ? [{ message: 'x' }] : [] } };
+    if (/productUpdate/.test(q)) return stumm ? {} : { productUpdate: { product: { id: v.p.id, status: v.p.status || 'ACTIVE' }, userErrors: [] } };
+    if (/product\(id/.test(q)) return { product: { options: [{ id: 'o1', name: 'Farbe', optionValues: [{ id: 'w1', name: '18K Gold' }, { id: 'w2', name: 'Silber' }] }, { id: 'o2', name: 'Grösse', optionValues: [{ id: 'w3', name: '18K Gold' }] }] } };
+    if (/tagsAdd/.test(q)) return { tagsAdd: { userErrors: [] } };
+    return { products: { pageInfo: { hasNextPage: false }, nodes: seite } }; } }; };
+  { const d = doppel([G]), r = await lauf({ gql: d.gql, log: leise }); gl([r.code, r.goldTreffer, d.zug.length], [0, 1, 1], 'Trockenlauf schreibt keine Goldangabe'); }
+  { const d = doppel([G]), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.code, r.gold], [0, 1]);
+    gl(d.zug[1][1].p, { id: G.id, title: 'Ring mit Vergoldung', seo: { title: 'Ring | Shop', description: 'Ring mit Vergoldung.' } }, 'Suchtitel geht mit, Status und Tags bleiben unberührt');
+    gl(d.zug[3][1], { p: G.id, o: { id: 'o1' }, v: [{ id: 'w1', name: 'Goldfarben' }] }, 'nur der betroffene Wert der betroffenen Auswahl'); gl(d.zug.length, 4); }
+  { const d = doppel([G]), r = await lauf({ gql: (q, v) => d.gql(q, v), live: true, goldMax: 0, log: leise }); gl([r.code, r.gold, d.zug.length], [2, 0, 1], 'zu viele: nichts geschrieben'); }
+  { const d = doppel([G]), r = await lauf({ gql: d.gql, live: true, goldMax: 1, log: leise }); gl([r.code, r.gold], [0, 1], 'genau an der Grenze'); }
+  { const d = doppel([G], { fehlerAuswahl: true }), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.code, r.gold], [1, 0]); }
+  { const d = doppel([G], { stumm: true }), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.code, r.gold], [1, 0], 'keine Antwort ist ein Fehler'); }
+  { const d = doppel([S('Kette aus 14K Gold')]), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.entwurf, r.gold, d.zug.length], [1, 0, 2], 'ganzes Gold: Entwurf statt Umschreiben'); gl(d.zug[1][1].p.tags, ['recht-massivgold-nicht-live']); }
+}
 console.log(`neuimport_pruefen: ${n} Prüfungen ok`);
