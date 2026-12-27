@@ -2915,6 +2915,17 @@ fi
       echo "$(date -u +%H:%M) psa-schuhe geprüft"
     fi
   fi
+  # 27.12.2026: «⭐ Bestbewertet» verspricht «mindestens 4 Sterne aus mindestens 3 Bewertungen» — 9 von 30 sichtbaren Artikeln erfüllten es nicht.
+  # Täglich entfernen, was das Versprechen des eigenen Texts nicht hält (Produkt bleibt im Shop, --zurueck).
+  BBW=/tmp/bestbewertet_wache.log
+  if [ -f "$REPO/automation/bestbewertet_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$BBW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$BBW"; then
+      touch "$BBW"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_bestbewertet.lock; flock -n 9 || exit 0; SCHARF=1 exec timeout 300 python3 automation/bestbewertet_wache.py" >> "$BBW" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) bestbewertet geprüft"
+    fi
+  fi
   # 13.10.2026 (Messrunde Platz 9): Weiterleitungen, deren ZIEL inzwischen tot ist (gedraftetes Produkt, abgemeldete
   # Kollektion) — 169 von 1'657 führten ins Leere. Ketten glätten, totes Ziel bekommt Ersatz; Ledger + --zurueck.
   WZW=/tmp/weiterleitung_ziel_wache.log
