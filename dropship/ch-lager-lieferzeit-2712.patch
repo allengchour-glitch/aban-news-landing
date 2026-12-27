@@ -1,6 +1,8 @@
+diff --git a/automation/anlass_lieferzeit_wache.py b/automation/anlass_lieferzeit_wache.py
+index 3dd8ab5..3ba202c 100644
 --- a/automation/anlass_lieferzeit_wache.py
 +++ b/automation/anlass_lieferzeit_wache.py
-@@ -128,12 +128,12 @@
+@@ -128,12 +128,12 @@ MONAT_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août",
  # ---- KASSEN-REGEL (08.12.2026) — Nachbildung der Rechnung, die Produktseite und Warenkorb im Live-Theme führen (Quelle siehe Kopf) -------------------------
  KASSE_SCHLUSS = 12                 # Bestellschluss, volle Stunde Schweizer Zeit; ab dann (und am Sa/So) zählt der nächste Werktag
  KASSE_BEARBEITUNG = 1              # Werktage — deliveryPromiseSettings.processingTime P1D (Admin-API, gemessen 08.12.2026)
@@ -15,7 +17,7 @@
      "{%- assign lx_von = 1 | plus: lx_tmin -%}",
      "{%- if lx_h >= 12 or lx_w == 0 or lx_w == 6 -%}{%- assign lx_von = lx_von | plus: 1 -%}{%- endif -%}",
      "{%- assign lx_bis = lx_von | plus: lx_tmax | minus: lx_tmin -%}",
-@@ -151,11 +151,11 @@
+@@ -151,11 +151,11 @@ def ist_kassen_werktag(d):
      return d.weekday() < 5 and d.strftime("%m-%d") not in KASSE_FEIERTAGE
  
  
@@ -29,7 +31,7 @@
      von = KASSE_BEARBEITUNG + tmin
      if stunde >= KASSE_SCHLUSS or tag.weekday() >= 5:
          von += 1
-@@ -175,7 +175,7 @@
+@@ -175,7 +175,7 @@ def kassen_fenster(tag, stunde, transit=KASSE_TRANSIT):
      return f, t
  
  
@@ -38,7 +40,7 @@
      """Letzter Werktag, an dem eine Bestellung VOR dem Bestellschluss (12 Uhr) laut Kasse noch bis zum Lieferdatum ankommt (Ende des Fensters ≤ Lieferdatum).
      Beispiel: Lieferdatum Do 24.12.2026 → Mo 21.12. (Mi 23.–Do 24.12.); schon Di 22.12. 10 Uhr zeigt die Kasse 24.–28.12."""
      d = lieferdatum
-@@ -1592,7 +1592,7 @@
+@@ -1592,7 +1592,7 @@ def _neue_pruefungen():
          (kassen_letzter_bestelltag(D(2026, 10, 31)), D(2026, 10, 27), "letzter Bestelltag für Sa 31.10.: Di 27.10."),
          (kassen_letzter_bestelltag(D(2026, 12, 28)), D(2026, 12, 22), "letzter Bestelltag für Mo 28.12.: Di 22.12. (Weihnachten zählt nicht)"),
          (_bestelltag_invariante(), True, "letzter Bestelltag: 200 Lieferdaten — Werktag, trägt, und der nächste Werktag trägt nicht mehr"),
@@ -47,7 +49,7 @@
          (letzter_werktag_bis(D(2026, 12, 20)), D(2026, 12, 18), "letzter Werktag bis So 20.12. = Fr 18.12."),
          (letzter_werktag_bis(D(2026, 12, 25)), D(2026, 12, 24), "letzter Werktag bis Fr 25.12. (Feiertag) = Do 24.12."),
          # ---- 1) schnell_bis = min(Zusage, Kassen-Tag)
-@@ -1711,7 +1711,20 @@
+@@ -1711,7 +1711,20 @@ def _neue_pruefungen():
      return p
  
  
@@ -68,9 +70,11 @@
      f = 0
      mo = dt.date(2026, 10, 12)  # Montag
      WT7 = {"schnell": 7, "langsam": 12, "zusage_langsam_max": 21}   # Kalibrierung vom 29.11.2026 (vorsichtige Annahme, kein Messwert)
+diff --git a/automation/ask_wache.py b/automation/ask_wache.py
+index efde6d1..0674f21 100644
 --- a/automation/ask_wache.py
 +++ b/automation/ask_wache.py
-@@ -42,8 +42,8 @@
+@@ -42,8 +42,8 @@ except Exception:  # noqa: BLE001
  # muss: jedes Muster muss in der Antwort stehen. verboten: kein Muster darf passen. chf_erlaubt: jede «CHF <Zahl>» der Antwort muss darin liegen.
  FRAGEN = [
      {"id": "lieferzeit_ch", "frage": "Wie lange dauert die Lieferung in die Schweiz und was kostet der Versand?",
@@ -81,7 +85,7 @@
       "chf_erlaubt": {50, VERSAND_CHF, 14.9}},
      {"id": "gratisversand", "frage": "Ab welchem Bestellwert ist der Versand gratis?",
       "muss": [r"CHF\s*50"], "verboten": [r"40[.,]50", r"CHF\s*(30|35|40|45|55|60|70|75|80|100)\b"], "chf_erlaubt": {50, VERSAND_CHF, 14.9}},
-@@ -182,7 +182,7 @@
+@@ -182,7 +182,7 @@ def selbsttest():
      def t(name, f, antwort, soll):
          st, g = bewerte(F[f], antwort)
          Z.append((name, st == soll, f"{st} {g}"))
@@ -90,9 +94,11 @@
                     "inklusive Produktion\n- Direktversand vom Lieferanten: 10–20 Werktage\n\nAb CHF 50 Bestellwert nach Abzug von Rabatten ist der Standardversand kostenlos.")
      t("T1 echte Lieferantwort", "lieferzeit_ch", ECHT_LIEFER, "ok")
      t("T2 nur 7–14 statt 10–20", "lieferzeit_ch", ECHT_LIEFER.replace("10–20", "7–14"), "falsch")
+diff --git a/automation/bild_queue_captions_ehrlich.py b/automation/bild_queue_captions_ehrlich.py
+index 4077073..77955f3 100644
 --- a/automation/bild_queue_captions_ehrlich.py
 +++ b/automation/bild_queue_captions_ehrlich.py
-@@ -37,7 +37,7 @@
+@@ -37,7 +37,7 @@ SCAM = re.compile(r"WELCOME10|Designer-Preis|Schreib LINK|#fyp\b|nur heute|Rabat
                    r"Spar dir|Limitiert|Nur noch|%", re.I)
  GENERISCH = {"#onlineshopping", "#sale", "#fyp", "#viral", "#shopping", "#neu", "#trend", "#trending", "#luxestyle", "#schweiz"}
  LIEFERSATZ = re.compile(r"Werktag|Lieferung|Versand|Schweizer Lager|Lieferzeit", re.I)
@@ -101,7 +107,7 @@
  EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿⭐⭕️]")
  
  
-@@ -114,7 +114,7 @@
+@@ -114,7 +114,7 @@ def laden_zeile(tags):
      Zeiten → keine Zahl, nur der Verweis aufs Datum beim Artikel. Vorher pauschal «in 1–2 Werktagen» (zu kurz)."""
      t = {x.lower() for x in tags}
      if "ch-lager" in t and "profil-ch-lager" in t:
@@ -110,6 +116,8 @@
      elif "ch-lager" in t:
          liefer = "Ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse"
      else:
+diff --git a/automation/data/versand_transit_regel.json b/automation/data/versand_transit_regel.json
+index df37970..cecd74f 100644
 --- a/automation/data/versand_transit_regel.json
 +++ b/automation/data/versand_transit_regel.json
 @@ -29,8 +29,8 @@
@@ -130,6 +138,8 @@
 -  "profile_zonen_grund": "13.10.2026 (dropship/CH-LAGER-PROFIL-2026-10-13.md): Ware ab Schweizer Lager (Fortura, Tag ch-lager) liegt im Profil «CH-Lager» mit 0.00-Tarifen unter den Namen des General profile — gemischte Körbe zahlen wie bisher, die Kasse rechnet aber mit der kurzen Transitzeit. Zusage CH 4–5 Werktage = Bearbeitung P3D (shopweit, nicht je Profil) + Transit 1–2 T; LI wie im General profile (Fortura beliefert LI nicht automatisch). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 7–17 T zurück. 13.10.2026 17:00: Betreiber stellte die Bearbeitungszeit auf 1 Werktag (P1D, «entscheide du sauber») → CH-Lager-Zusage 2–3 Werktage (P1D + Transit 1–2; Fortura versendet laut Lieferant in 1–2 Werktagen, DPD). CJ bleibt 10–20 (Transit 9–19), LI 15–45 (Transit 14–44) — die Wache zieht die Bearbeitung ab. 13.10.2026 abends (dropship/DRUCK-PROFIL-2026-10-13.md, Betreiber «versandprofil ja mache es sauber»): Profil «Druck auf Bestellung» (automation/druck_profil.py) mit 0.00-Tarifen unter den Namen des General profile für DTG-Shirts/Hoodies von Printful mit Marge ≥ 0 im schlechtesten Fall. Zusage CH 7–14 Werktage = die bestehende Zusage «7–14 Werktage · Druck auf Bestellung» (Beschreibungs-Baustein, Versandrichtlinie) = P1D + Transit 6–13; LI wie im General profile 15–45 (Transit 14–44). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 9–19 zurück."
 +  "profile_zonen_grund": "27.12.2026: CH-Lager CH 2–3 → 5–20 Werktage (P1D + Transit 4–19). Gemessen an allen Bestellungen: #1031 5 Werktage bis zur Übergabe, #1059 nach 12 Werktagen offen, #1027 storniert — 0 von 3 in 2–3 (automation/ch_lager_lieferzeit_2712.py; zurück auf 2–3 erst mit Fortura-Bestätigung und belegter Zustellung). Frühere Stände: 13.10.2026 (dropship/CH-LAGER-PROFIL-2026-10-13.md): Ware ab Schweizer Lager (Fortura, Tag ch-lager) liegt im Profil «CH-Lager» mit 0.00-Tarifen unter den Namen des General profile — gemischte Körbe zahlen wie bisher, die Kasse rechnet aber mit der kurzen Transitzeit. Zusage CH 4–5 Werktage = Bearbeitung P3D (shopweit, nicht je Profil) + Transit 1–2 T; LI wie im General profile (Fortura beliefert LI nicht automatisch). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 7–17 T zurück. 13.10.2026 17:00: Betreiber stellte die Bearbeitungszeit auf 1 Werktag (P1D, «entscheide du sauber») → CH-Lager-Zusage 2–3 Werktage (P1D + Transit 1–2; Fortura versendet laut Lieferant in 1–2 Werktagen, DPD). CJ bleibt 10–20 (Transit 9–19), LI 15–45 (Transit 14–44) — die Wache zieht die Bearbeitung ab. 13.10.2026 abends (dropship/DRUCK-PROFIL-2026-10-13.md, Betreiber «versandprofil ja mache es sauber»): Profil «Druck auf Bestellung» (automation/druck_profil.py) mit 0.00-Tarifen unter den Namen des General profile für DTG-Shirts/Hoodies von Printful mit Marge ≥ 0 im schlechtesten Fall. Zusage CH 7–14 Werktage = die bestehende Zusage «7–14 Werktage · Druck auf Bestellung» (Beschreibungs-Baustein, Versandrichtlinie) = P1D + Transit 6–13; LI wie im General profile 15–45 (Transit 14–44). Ohne diesen Eintrag setzte die tägliche --scharf-Wache das Profil auf 9–19 zurück."
  }
+diff --git a/automation/data/versprechen_regel.json b/automation/data/versprechen_regel.json
+index 7594734..c8559b1 100644
 --- a/automation/data/versprechen_regel.json
 +++ b/automation/data/versprechen_regel.json
 @@ -697,7 +697,7 @@
@@ -201,9 +211,11 @@
          0.69,
          []
        ],
+diff --git a/automation/delivery_block.mjs b/automation/delivery_block.mjs
+index 3009fce..9a061d4 100644
 --- a/automation/delivery_block.mjs
 +++ b/automation/delivery_block.mjs
-@@ -38,7 +38,7 @@
+@@ -38,7 +38,7 @@ let DRUCK_IDS=null;
  function podSpanne(pid){ if(DRUCK_IDS===null) return null; return DRUCK_IDS.has(String(pid).split('/').pop())?SPANNE_PROFIL:SPANNE_ALLGEMEIN; }
  // Herkunfts-Tier → Lieferzeit-Regionen (Tage-Range als String)
  function tier(tags, pid){ const t=tags.map(x=>String(x).toLowerCase());
@@ -212,20 +224,37 @@
    // 31.08.2026: Zwei Allover-Artikel werden AUSSERHALB Europas gedruckt (Printful-Quote: 20–25 Tage nur Versand).
    if(t.includes('pod-uebersee')) return {key:'pod-uebersee', ch:'20–30', weg:'Druck ausserhalb Europas'};
    if(t.includes('printful_personalized_product')||t.includes('prodigi_personalized_product')||t.includes('selbst-gestalten')||t.some(x=>x.startsWith('pod-')||x.startsWith('fertig-'))){ const sp=podSpanne(pid); return sp?{key:'pod', ch:sp, weg:'Druck auf Bestellung'}:null; }
+diff --git a/automation/fortura_cat.mjs b/automation/fortura_cat.mjs
+index 5b1dc03..2dbc03a 100644
 --- a/automation/fortura_cat.mjs
 +++ b/automation/fortura_cat.mjs
-@@ -33,7 +33,7 @@
+@@ -33,17 +33,17 @@ export function fortCatTags(grpBez, kategorie, title = '') {
  
  // Tag → {title, emoji-Titel, Beschreibung} für Collection-Anlage
  export const FORT_COLLECTIONS = {
 -  damenkostuem:      ['damenkostuem', '👗 Damenkostüme', 'Kostüme & Verkleidung für Damen – Fasnacht, Halloween & Motto-Partys. CH-Lager, meist in 2–3 Werktagen.'],
+-  herrenkostuem:     ['herrenkostuem', '🤵 Herrenkostüme', 'Kostüme & Verkleidung für Herren – schnelle Lieferung aus der Schweiz.'],
 +  damenkostuem:      ['damenkostuem', '👗 Damenkostüme', 'Kostüme & Verkleidung für Damen – Fasnacht, Halloween & Motto-Partys. CH-Lager, in 5–20 Werktagen.'],
-   herrenkostuem:     ['herrenkostuem', '🤵 Herrenkostüme', 'Kostüme & Verkleidung für Herren – schnelle Lieferung aus der Schweiz.'],
++  herrenkostuem:     ['herrenkostuem', '🤵 Herrenkostüme', 'Kostüme & Verkleidung für Herren – ab Schweizer Lager, in 5–20 Werktagen.'],
    unisexkostuem:     ['unisexkostuem', '🎭 Unisex- & Tierkostüme', 'Unisex-, Tier- & Fantasiekostüme für alle. Ab Schweizer Lager.'],
-   kinderkostuem:     ['kinderkostuem', '🧒 Kinderkostüme', 'Kostüme für Kinder – Tiere, Helden & mehr. Blitzversand aus der Schweiz.'],
+-  kinderkostuem:     ['kinderkostuem', '🧒 Kinderkostüme', 'Kostüme für Kinder – Tiere, Helden & mehr. Blitzversand aus der Schweiz.'],
++  kinderkostuem:     ['kinderkostuem', '🧒 Kinderkostüme', 'Kostüme für Kinder – Tiere, Helden & mehr. CH-Lager, in 5–20 Werktagen.'],
+   trachten:          ['trachten', '🇨🇭 Trachten & Edelweiss', 'Edelweisshemden, Trachten & Schweizer Klassiker – perfekt für den 1. August.'],
+   peruecke:          ['peruecke', '💇 Perücken', 'Perücken für jeden Look & jedes Kostüm. Aus dem CH-Lager.'],
+   'kostuem-hut':     ['kostuem-hut', '🎩 Hüte & Kopfbedeckung', 'Hüte, Kappen & Kopfbedeckungen für dein Kostüm.'],
+   maske:             ['maske', '😷 Masken', 'Masken für Fasnacht, Halloween & Motto-Partys.'],
+   'kostuem-accessoire':['kostuem-accessoire', '🧤 Kostüm-Accessoires', 'Accessoires & Scherzartikel, die dein Kostüm komplett machen.'],
+   fanartikel:        ['fanartikel', '⚽ Fanartikel & Länder', 'Fan- & Länder-Artikel für Sport, Party & Nationalstolz.'],
+-  pluesch:           ['pluesch', '🧸 Plüschtiere', 'Kuschelige Plüschtiere – schnelle Lieferung aus der Schweiz.'],
++  pluesch:           ['pluesch', '🧸 Plüschtiere', 'Kuschelige Plüschtiere – ab Schweizer Lager, in 5–20 Werktagen.'],
+   bruder:            ['bruder', '🚜 BRUDER Fahrzeuge', 'BRUDER Traktoren, Bagger & LKW – hochwertiges Spielzeug ab CH-Lager.'],
+   'wohndeko-ft':     ['wohndeko-ft', '🏠 Wohndeko', 'Dekoration & Wohnaccessoires für jeden Anlass.'],
+   ballone:           ['ballone', '🎈 Ballone & Deko', 'Ballone, Girlanden & Partydeko für deine Feier.'],
+diff --git a/automation/fortura_enrich_live.mjs b/automation/fortura_enrich_live.mjs
+index 76cf328..bd50c11 100644
 --- a/automation/fortura_enrich_live.mjs
 +++ b/automation/fortura_enrich_live.mjs
-@@ -29,7 +29,7 @@
+@@ -29,7 +29,7 @@ function buildDesc(rec,art,title){
    const veNote=ve>1?`<p>📦 Verkauf in praktischen Bündeln zu ${ve} Stück.</p>`:'';
    return `<p>${marketing}</p>${specTable}${veNote}`
      +`<h4>Warum bei LuxeStyle kaufen?</h4><ul>`
@@ -234,9 +263,11 @@
      +`<li>📦 Gratis-Versand ab CHF 50</li><li>↩️ 30 Tage Rückgaberecht</li>`
      +`<li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li>`
      +`<li>💬 Schweizer Support: info@luxestyle.ch</li></ul>`;
+diff --git a/automation/fortura_import.mjs b/automation/fortura_import.mjs
+index 6212be7..4e3ef5d 100644
 --- a/automation/fortura_import.mjs
 +++ b/automation/fortura_import.mjs
-@@ -237,7 +237,7 @@
+@@ -237,7 +237,7 @@ for (const rec of recs.slice(0, LIMIT)) {
    const veNote = ve > 1 ? `<p>📦 Verkauf in praktischen Bündeln zu ${ve} Stück.</p>` : '';
    const desc = `<p>${marketing}</p>${specTable}${veNote}`
      + `<h4>Warum bei LuxeStyle kaufen?</h4><ul>`
@@ -245,9 +276,11 @@
      + `<li>📦 Gratis-Versand ab CHF 50</li>`
      + `<li>↩️ 30 Tage Rückgaberecht</li>`
      + `<li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li>`
+diff --git a/automation/fortura_import_grouped.mjs b/automation/fortura_import_grouped.mjs
+index 98ca575..fbd5c03 100644
 --- a/automation/fortura_import_grouped.mjs
 +++ b/automation/fortura_import_grouped.mjs
-@@ -139,7 +139,7 @@
+@@ -139,7 +139,7 @@ for(const [key,grp] of groups){
    const specs=[['Marke',pick(base,COL.marke)],['Farbe',pick(base,COL.farbe)],['Masse',pick(base,COL.dimension)],['Anlass',pick(base,COL.anlass)],['Lieferumfang',pick(base,COL.lieferumfangDE)]].filter(([,v])=>v);
    const specTable=specs.length?`<h4>Details</h4><ul>${specs.map(([k,v])=>`<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>`:'';
    const veNote=ve>1?`<p>📦 Verkauf in Bündeln zu ${ve} Stück.</p>`:'';
@@ -256,9 +289,11 @@
    const slug=(normT(title).replace(/\s+/g,'-').slice(0,42))+'-fg'+key.replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,12);
    // 14.10.2026: Fanartikel sind keine Kostüme (kein kostuem-ch-front, sonst Länder-Caps in «Kostüme ab Schweizer Lager»).
    const grpTags=fortCatTags(base['Grp-Bez'],base['Kategorie'],title);
+diff --git a/automation/kassen_lieferdatum_wache.py b/automation/kassen_lieferdatum_wache.py
+index 5ac032f..4a93a5e 100644
 --- a/automation/kassen_lieferdatum_wache.py
 +++ b/automation/kassen_lieferdatum_wache.py
-@@ -165,7 +165,10 @@
+@@ -165,7 +165,10 @@ _ZZ = r'(?<!\d)(?<!\d[.,])([1-9])\s*' + _ZB + r'\s*([1-9])(?!\d|[.,]\d)'
  _ZT = r'(?:\s|</?(?:strong|b|em|span)[^>]*>|&nbsp;)*'
  _ZKONTEXT = re.compile(r'Schweizer\s+Lager|CH-Lager|CH-Lieferung|aus\s+der\s+Schweiz|Blitzversand|Swiss\s+warehouse|stock\s+suisse|'
                         r'magazzino\s+svizzero|in\s+der\s+Schweiz\s+liegen', re.I)
@@ -270,7 +305,7 @@
  ZUSAGE_RE = [
      # 1) «1–2 Werktage» / «<strong>1&ndash;2 Werktage</strong>» / «1-2 business days» / «1–2 jours ouvrés» (nie «… länger»)
      re.compile(_ZZ + _ZT + r'(?:Werktag|business\s+day|jours?\s+ouvr|giorni\s+lavorativ)(?!\w*' + _ZT + r'länger)', re.I),
-@@ -202,7 +205,7 @@
+@@ -202,7 +205,7 @@ def zusage_treffer(text, soll=(2, 3)):
              if int(m.group(1)) >= soll[0] or int(m.group(2)) > soll[0] or int(m.group(2)) < int(m.group(1)):
                  continue
              vor = t[max(0, m.start() - 45):m.start()]
@@ -279,7 +314,7 @@
                  continue
              if i == 3:
                  if not _ZKONTEXT.search(t[max(0, m.start() - 80):m.end() + 60]):
-@@ -231,7 +234,7 @@
+@@ -231,7 +234,7 @@ FORTURA_ALT = '<strong>Versand aus der Schweiz</strong> – Lieferung in nur 1
  
  def fortura_neu(soll=(2, 3)):
      """Der Satz, den die Fortura-Importer seit 13.10.2026 schreiben (fortura_import*.mjs, fortura_enrich_live.mjs)."""
@@ -288,7 +323,7 @@
  
  
  def _fortura_ersetzen(t, soll):
-@@ -241,9 +244,9 @@
+@@ -241,9 +244,9 @@ def _fortura_ersetzen(t, soll):
  def zusage_ersetzen(text, soll=(2, 3)):
      """Produkttext (Fortura + Einzelfälle) auf die Kassen-Spanne. Gibt den neuen Text zurück (unverändert, wenn nichts passt)."""
      t = _fortura_ersetzen(text, soll)
@@ -300,7 +335,7 @@
  
  
  def _ohne_kommentare(name, text):
-@@ -556,8 +559,8 @@
+@@ -556,8 +559,8 @@ def zusage_selbsttest():
              print(f"  ✗ ZUSAGE: Fehltreffer bei «{k}»")
      # Ersetzung: Fortura-Satz und Einzelfälle werden 2–3, danach 0 Treffer; Soll 1–2 (P0D) → «1–2» ist dann richtig
      ers = [(f"<li>🇨🇭 {FORTURA_ALT}</li>", f"<li>🇨🇭 {fortura_neu((2, 3))}</li>"),
@@ -311,7 +346,7 @@
             ("Akkulaufzeit 1-2 Tage", "Akkulaufzeit 1-2 Tage")]
      for a, soll in ers:
          ist = zusage_ersetzen(a, (2, 3))
-@@ -567,7 +570,15 @@
+@@ -567,7 +570,15 @@ def zusage_selbsttest():
              print(f"  ✗ ZUSAGE-Ersetzung: «{a}» → «{ist}» (erwartet «{soll}»)")
      ok = not zusage_treffer("1–2 Werktage ab Schweizer Lager", (1, 2))
      fehler += not ok
@@ -328,9 +363,11 @@
      print(f"ZUSAGE CH-LAGER Selbsttest {n - fehler}/{n}")
      return fehler == 0
  
+diff --git a/automation/knowledge_base_fakten.py b/automation/knowledge_base_fakten.py
+index 44ac131..c4c3451 100644
 --- a/automation/knowledge_base_fakten.py
 +++ b/automation/knowledge_base_fakten.py
-@@ -26,11 +26,11 @@
+@@ -26,11 +26,11 @@ FAKTEN = {   # handle → (feld, wert, beleg)
          "LuxeStyle CH ist ein Einzelunternehmen von Alleng Chour aus Belp, gegründet 2026. Der Shop bietet eine Auswahl von über "
          "40'000 Artikeln aus Mode, Schmuck & Uhren, Beauty, Technik und Wohnen und liefert in die Schweiz und nach Liechtenstein. "
          "Der grösste Teil wird direkt ab Lieferantenlager verschickt (in die Schweiz 10–20 Werktage); Artikel ab Schweizer Lager "
@@ -344,9 +381,11 @@
          "gestrichen (die Kasse rechnet für eu-lager-Ware 10–20) — Wächter: kassen_lieferdatum_wache.py «ZUSAGE CH-LAGER»"),
      "target_audience": ("value_string",
          "Erwachsene in der Schweiz und in Liechtenstein, die online Mode, Schmuck & Uhren, Beauty, Technik und Wohnideen zu "
+diff --git a/automation/koll_seo_laengen.py b/automation/koll_seo_laengen.py
+index 029cee8..bf92c43 100644
 --- a/automation/koll_seo_laengen.py
 +++ b/automation/koll_seo_laengen.py
-@@ -116,8 +116,8 @@
+@@ -116,8 +116,8 @@ AUSSAGEN = [
      (re.compile(r"gratis[- ]?versand|versand\b[^.]*\bgratis|gratis ab CHF|versand(?:kosten)?frei", re.I), 90),
      (re.compile(r"\b\d+\s*Tage\s+Rückgabe|Rückgaberecht", re.I), 50),
      (re.compile(r"klarna|twint|auf Rechnung", re.I), 45),
@@ -357,7 +396,7 @@
      # unbelegte Sammelversprechen (für CJ-Ware aus China ist «EU-Versand»/«Blitzversand» falsch) → Rauschen.
      # 14.10.2026 S3: + «Geprüfte Angaben», «schnelle Lieferung», «schnell geliefert», «Premium-Qualität/-Marken»;
      # VOR der Schweiz-Zeile, sonst zählt «schnelle Lieferung in die Schweiz» als Liefer-Aussage (35) statt als Rauschen
-@@ -647,7 +647,7 @@
+@@ -647,7 +647,7 @@ def selbsttest():
           "entdecken. Versandfrei CH ab CHF 50, 30 Tage Rückgabe. –10% mit Code WELCOME10.")
      t.append(("«Versandfrei CH ab CHF 50» zählt als Versand-Aussage (Gewicht 90)",
                gewicht("Versandfrei CH ab CHF 50") == 90 and "Versandfrei CH ab CHF 50" in kuerzen_beschreibung(w)))
@@ -366,9 +405,11 @@
                and gewicht("in 1–2 Werktagen") is None))
      t.append(("≤160 bleibt unverändert", kuerzen_beschreibung("Kurz. Gratis-Versand in der Schweiz ab CHF 50.")
                == "Kurz. Gratis-Versand in der Schweiz ab CHF 50."))
+diff --git a/automation/kollektion_prompttext_fix.py b/automation/kollektion_prompttext_fix.py
+index bed5ec4..48a0fe3 100644
 --- a/automation/kollektion_prompttext_fix.py
 +++ b/automation/kollektion_prompttext_fix.py
-@@ -85,7 +85,7 @@
+@@ -85,7 +85,7 @@ PROMPT_MUSTER = re.compile(
      r"as an AI|reasoning|\bprompt\b|\bbullet points?\b|\btone of voice\b", re.I)
  
  SCHLUSS = "Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
@@ -377,7 +418,7 @@
  
  TEXTE = {
      "premium-marken-lager": {
-@@ -100,19 +100,19 @@
+@@ -100,19 +100,19 @@ TEXTE = {
          "body": "<p>Zylinder, Cowboy- und Hexenhüte, Helme, Kappen und Plüschmützen für "
                  "Fasnacht, Halloween und Motto-Partys – von der Waggis-Zipfelmütze bis zum "
                  "Piratenhut.</p>"
@@ -401,9 +442,11 @@
          "ch_lager": True,
      },
  }
+diff --git a/automation/kollektion_versprechen_s3.py b/automation/kollektion_versprechen_s3.py
+index f4d4604..ef6783d 100644
 --- a/automation/kollektion_versprechen_s3.py
 +++ b/automation/kollektion_versprechen_s3.py
-@@ -963,20 +963,20 @@
+@@ -963,20 +963,20 @@ R4 = [
      ({"3d-drucker"}, {"seo_t"}, r" – Versand aus EU \| LuxeStyle$", alle(" | LuxeStyle Schweiz", VOLL=None, VIEL=None), "EU"),
      ({"smoke-zubehoer"}, {"seo_d"}, r"Diskreter Versand ab EU-Lager\.", alle("Diskreter Versand.", VOLL=None, VIEL=None), "EU"),
      ({"ft-maske"}, {"html"}, r"Schnell geliefert aus der Schweiz, Kauf auf Rechnung\.",
@@ -431,7 +474,7 @@
       "T"),
      # Gegensatz zur übrigen Ware = implizites «diese hier sind schneller» (Prüfung S3 14.10. spät; Wächter: tempo.kontrast). Gemessen live:
      # blitzversand-highlights profil 0/22 (alle General profile, Kasse 10–20 Werktage), blitzversand-schweiz profil 69 %
-@@ -986,18 +986,18 @@
+@@ -986,18 +986,18 @@ R4 = [
       {"VOLL": None, "VIEL": " Ware ohne Schweizer Lager kommt direkt ab Werk und braucht 10–20 Werktage.", "KAUM": ""}, "T"),
      # Allgemeine Muster (nur mit Liefer-Substantiv — Regel 9b: «Schnellladegerät», «am schnellsten wachsende»)
      (None, {"html", "seo_d"}, r"[Ss]chnelle Lieferung aus der Schweiz",
@@ -456,7 +499,7 @@
        "KAUM": r"vieles ab \1Lager"}, "TL"),
      (None, {"html"}, r"Dank Blitzversand und bequemem Kauf auf Rechnung",
       alle("Dank bequemem Kauf auf Rechnung", VOLL="Dank Versand ab Schweizer Lager und bequemem Kauf auf Rechnung"), "T"),
-@@ -1006,19 +1006,19 @@
+@@ -1006,19 +1006,19 @@ R4 = [
      (None, {"html", "seo_d"}, r", die in die ganze Schweiz blitzschnell zu dir kommt", NICHT_VOLL(", mit Lieferung in die ganze Schweiz"),
       "T"),
      (None, {"html", "seo_d"}, r" blitzschnell(?= (?:zu|bei) dir)", NICHT_VOLL(""), "T"),
@@ -487,7 +530,7 @@
       {"VOLL": None, "VIEL": None, "KAUM": "viele Artikel ab Schweizer Lager"}, "TL"),
      # liefer_seo (versprechen_regel.json): unbelegtes «schnell» ohne Lagerbezug → Lieferung in die ganze Schweiz bzw. nur Adjektiv weg
      (None, {"html", "seo_d"}, r"[Ss]chnell(?:e|er|en)?\s+(?:CH-|EU-)?(?P<nomen>Lieferung|Versand|Zustellung)"
-@@ -2045,16 +2045,16 @@
+@@ -2045,16 +2045,16 @@ def selbsttest(laut=True):
                n["seo_d"] == "Clever packen. Versand in der Schweiz ab CHF 50 gratis."))
      n, f, o, r = lauf("ft-herrenkostuem", "<p>Kostüme &amp; Verkleidung für Herren – schnelle Lieferung aus der Schweiz.</p>",
                        tiers={"T": "VOLL", "L": "VOLL"})
@@ -508,7 +551,7 @@
      n, f, o, r = lauf("haustier-hunde", "<p>Alles für deinen Hund: Näpfe und Pflege — geprüfte Qualität für treue Begleiter. "
                                          "Gratis-Versand ab CHF 50.</p>")
      t.append(("«— geprüfte Qualität für treue Begleiter» → «— für treue Begleiter»",
-@@ -2103,8 +2103,8 @@
+@@ -2103,8 +2103,8 @@ def selbsttest(laut=True):
                and "Rückgabe" in n["seo_d"]))
      n, f, o, r = lauf("halloween", seo_d="Halloween-Kostüme online kaufen – vieles ab CH-Lager mit Blitzversand. Gratis-Versand "
                                           "ab CHF 50, 30 Tage Rückgabe.", tiers={"T": "VIEL"})
@@ -519,7 +562,7 @@
                              "Schweiz ab CHF 50, 30 Tage Rückgabe." and len(n["seo_d"]) <= 155))
      n, f, o, r = lauf("halloween", "<p>Kostüme ab Schweizer Lager kommen am schnellsten – Datum in der Kasse.</p>",
                        tiers={"T": "VIEL"})
-@@ -2131,12 +2131,12 @@
+@@ -2131,12 +2131,12 @@ def selbsttest(laut=True):
      t.append(("R8: abgeschnittene Gratis-Aussage wird mit Land wieder angehängt",
                n["seo_d"] == "Aus jeder Kategorie ein Stück: Mode, Schmuck, Wohnen und mehr. Täglich neu. Gratis-Versand in der "
                              "Schweiz ab CHF 50."))
@@ -534,7 +577,7 @@
      t.append(("dieselbe Aussage bei VOLL (≥ 95 % profil-ch-lager) bleibt", not f))
      kom = '<p>Gratis-Versand ab CHF 50.</p><!-- interne Notiz: schnelle Lieferung, Gratis-Versand ab CHF 50 -->'
      n, f, o, r = lauf("x", kom)
-@@ -2168,16 +2168,16 @@
+@@ -2168,16 +2168,16 @@ def selbsttest(laut=True):
      # Eine Regelquelle: Schwellen/Land/Premium aus versprechen_regel.json, TEIL-Band weg (Befunde Inhalt R4 + Code Regelsätze)
      t.append(("Stufen aus der Regeldatei: 0.37 → KAUM, 0.5 → VIEL, 0.95 → VOLL (TEIL-Band weg)",
                (stufe(0.37), stufe(0.5), stufe(0.949), stufe(0.95)) == ("KAUM", "VIEL", "VIEL", "VOLL")))
@@ -554,7 +597,7 @@
      n, f, o, r = lauf("x", "<p>Viele Masken ab Schweizer Lager.</p>", titel="🇨🇭 Alles ab Schweizer Lager", tiers={"T": "KAUM"})
      t.append(("Lager-Ort ohne Tempo-Wort (Text und Titel) → kein Rest", not r["rot"] and not r["manuell"]))
      n, f, o, r = lauf("fortura-weihnachten", "<p>Verwandle dein Zuhause – mit stimmungsvoller Weihnachtsdeko, die in die ganze "
-@@ -2187,10 +2187,10 @@
+@@ -2187,10 +2187,10 @@ def selbsttest(laut=True):
      t.append(("TEMPO_RX aus der Regeldatei: «blitzschnell zu dir» ja, «blitzschnelle Raumerfrischung» nein",
                bool(TEMPO_RX.search("die blitzschnell zu dir kommt")) and not TEMPO_RX.search("für blitzschnelle Raumerfrischung")))
      n, f, o, r = lauf("kostueme-fasnacht", "<p>Kostüme &amp; Verkleidung aus Schweizer Lager — Fasnacht, Halloween, Motto-Partys. "
@@ -567,7 +610,7 @@
      # R6-Nähe + feste Satzenden (Befund Inhalt R6)
      n, f, o, r = lauf("trends-gadgets", "<p>Gadgets. Profitiere von unserem Gratis-Versand ab CHF 50 und einem sorgenfreien "
                                          "30-Tage-Rückgaberecht für alle deine Einkäufe in der Schweiz.</p>")
-@@ -2344,7 +2344,7 @@
+@@ -2344,7 +2344,7 @@ def selbsttest(laut=True):
      n, f, o, r = lauf("blitzversand-highlights", bh, tiers={"T": "KAUM", "L": "VOLL"})
      t.append(("blitzversand-highlights KAUM (0/22 profil): Gegensatz-Satz weg, Wächter-Rest R4 = 0",
                "übrige Katalog" not in n["html"] and "Werktage" not in n["html"] and "R4" not in r["rot"]))
@@ -576,9 +619,11 @@
            "Produktseite und in der Kasse. Was hier nicht steht, kommt direkt ab Werk und braucht 10–20 Werktage. Gratis-Versand in der "
            "Schweiz ab CHF 50, 30 Tage Rückgabe.</p>")
      n, f, o, r = lauf("blitzversand-schweiz", bs, tiers={"T": "VIEL"})
+diff --git a/automation/kollektionstext_wahrheit.py b/automation/kollektionstext_wahrheit.py
+index 3426d27..43222d8 100644
 --- a/automation/kollektionstext_wahrheit.py
 +++ b/automation/kollektionstext_wahrheit.py
-@@ -22,7 +22,7 @@
+@@ -22,7 +22,7 @@ AENDERUNGEN = [
    {"descriptionHtml":"<p>Stolz auf die Schweiz: Edelweiss, Matterhorn, Alphorn und mehr — unsere Schweizer Editionen für Zuhause, Feste und als Geschenk. Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · Kauf auf Rechnung mit Klarna &amp; TWINT.</p>",
     "seo_beschreibung":"Schweizer Editionen online kaufen: Edelweiss-Mode, Matterhorn-Deko, Fan-Artikel & Geschenke. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."}),
   ("690801967489",
@@ -587,9 +632,11 @@
   ("690626625921",
    {"descriptionHtml":"<p>Steh- und Deckenlampen, die deinen Raum ins richtige Licht rücken – vom sanften Ambiente bis zur hellen Grundbeleuchtung. Schweizer Online-Shop, Gratis-Versand ab CHF 50, 30 Tage Rückgabe.</p>",
     "seo_beschreibung":"Steh- & Deckenlampen für jeden Raum · Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · Kauf auf Rechnung mit Klarna & TWINT."}),
+diff --git a/automation/kollektionstexte_nachbessern.py b/automation/kollektionstexte_nachbessern.py
+index b5c6f6f..5c32ba5 100644
 --- a/automation/kollektionstexte_nachbessern.py
 +++ b/automation/kollektionstexte_nachbessern.py
-@@ -155,7 +155,7 @@
+@@ -155,7 +155,7 @@ PLAN = [
       "Über 100 Stücke in Gold- und Silber-Optik:",
       "In Gold- und Silber-Optik:"),
      ("schmuck-uhren", "html", "teil",
@@ -598,7 +645,7 @@
       "Die Lieferzeit steht bei jedem Artikel, meist sind es 10–20 Werktage."),
      ("schmuck-uhren", "seo_d", "voll",
       "Halsketten, Armbänder, Ringe, Ohrringe und Uhren — über 5'000 Artikel, Versand aus der Schweiz oder direkt ab Hersteller. Preise in CHF, 30 Tage Rückgabe.",
-@@ -307,7 +307,7 @@
+@@ -307,7 +307,7 @@ PLAN = [
       "Plüschtiere & Kuscheltiere kaufen | LuxeStyle Schweiz"),
      ("ft-pluesch", "seo_d", "voll",
       "Kuschelige Plüschtiere – schnelle Lieferung aus der Schweiz.",
@@ -607,9 +654,11 @@
      ("kissen-wohntextilien", "seo_t", "voll",
       "Kissen & Wohntextilien online kaufen | LuxeStyle",
       "Zierkissen, Vorhänge & Wohntextilien kaufen | LuxeStyle"),
+diff --git a/automation/landeseiten_qa/AGENT_KONTEXT.md b/automation/landeseiten_qa/AGENT_KONTEXT.md
+index b6b0405..8e60042 100644
 --- a/automation/landeseiten_qa/AGENT_KONTEXT.md
 +++ b/automation/landeseiten_qa/AGENT_KONTEXT.md
-@@ -18,7 +18,7 @@
+@@ -18,7 +18,7 @@ Du prüfst **Kunden-Landeseiten eines Schweizer Onlineshops** so, wie eine Kundi
  
  ## Shop-Fakten
  - Domain luxestyle.ch, Shopify (Theme Horizon, angepasst), Deutsch (Standard) + Französisch (`/fr`), Markt CH + Liechtenstein, Währung CHF. Schweizer Schreibweise (**kein ß**).
@@ -618,9 +667,11 @@
  - Ehrlichkeitsregeln des Betreibers: keine erfundenen Bewertungen/Verkaufszahlen/Knappheit (kein Countdown, kein «nur noch n»), keine Heilversprechen, **kein Weihnachts-Liefertermin versprochen**.
  - «Selbst gestalten»-Produkte (Shirt, Hoodie, Tasse, Bügeltransfer, Hardcase, Notizbuch) laufen über einen Editor; dort kann der Kaufweg anders sein.
  
+diff --git a/automation/lux_assistent.py b/automation/lux_assistent.py
+index b8406b2..d512dfd 100644
 --- a/automation/lux_assistent.py
 +++ b/automation/lux_assistent.py
-@@ -33,7 +33,7 @@
+@@ -33,7 +33,7 @@ DRY = os.environ.get("DRY") == "1"
  FAKTEN = [
      ("SHIPPING_POLICY", "CHF 50", "CHF 50"),
      ("SHIPPING_POLICY", "14.90", "14.90"),
@@ -629,7 +680,7 @@
      # 08.12.2026 (Befund AR-05): seit 07.12. nennt die Richtlinie die Druck-Lieferzeit als Doppelangabe «7–14 oder 10–20 Werktage» (je nach Druckpartner); hier stand noch die Einzelwendung «7–14 Werktage»
      # und meldete in jedem Aufseher-Lauf «Antwort vermutlich veraltet». Beide Antworten des Assistenten tragen die Angabe in ihrer eigenen Form (GEMESSEN 08.12.: Live-Datei = Repo-Datei, sha256 gleich):
      # die «Lieferzeit»-Antwort «7–14 Werktage oder 10–20 Werktage», die «Personalisiert»-Antwort «7–14 oder 10–20 Werktagen» (enthält die Wendung) — beide bleiben bewacht.
-@@ -55,7 +55,7 @@
+@@ -55,7 +55,7 @@ FAKTEN = [
      ("PAGE:kontakt-support", "Eine Telefon-Hotline gibt es bewusst nicht", "Eine Telefon-Hotline gibt es bewusst nicht"),
      ("PAGE:faq", "ab rund CHF 60 Warenwert inklusive Versand", "ab rund CHF 60 Warenwert inklusive Versand"),
      ("PAGE:faq", "ab einem Steuerbetrag von CHF 5 erhoben", "ab einem Steuerbetrag von CHF 5 erhoben"),
@@ -638,7 +689,7 @@
      ("PAGE:faq", "ausschliesslich an volljährige Personen ab", "ausschliesslich an volljährige Personen ab"),
      ("PAGE:garantie", "Eine separate Herstellergarantie gibt es bei Dropship-Ware nicht", "Eine separate Herstellergarantie gibt es bei Dropship-Ware nicht"),
      ("PAGE:rueckgabe", "Einen direkten Umtausch bieten wir nicht an", "Einen direkten Umtausch gibt es nicht"),
-@@ -256,11 +256,11 @@
+@@ -256,11 +256,11 @@ def selbsttest():
          if ist != erwartet:
              fehler.append(f"{name}: erwartet {erwartet!r}, war {ist!r}")
      quelle = open(QUELLE, encoding="utf-8").read()
@@ -652,9 +703,11 @@
                "PAGE:garantie": "Eine separate Herstellergarantie gibt es bei Dropship-Ware nicht — sag uns Bescheid", "PAGE:rueckgabe": "Einen direkten Umtausch bieten wir nicht an. Am schnellsten"}
      soll(fakten_pruefen(pol_ok, quelle), [], "Quelle stimmt mit Richtlinien überein")
      pol_neu = dict(pol_ok, SHIPPING_POLICY=pol_ok["SHIPPING_POLICY"].replace("CHF 50", "CHF 60"))
+diff --git a/automation/queue_new_products.mjs b/automation/queue_new_products.mjs
+index 2dcc1c1..dfee3fd 100644
 --- a/automation/queue_new_products.mjs
 +++ b/automation/queue_new_products.mjs
-@@ -96,7 +96,7 @@
+@@ -96,7 +96,7 @@ function hashtags(pt = '') {
  // wie tiktok_karussell.py (Laden-Zeile aus Belp, Lieferzeit nur wenn belegt, Kommentar-Frage, Link in Bio).
  function ladenZeile(tags) {
    const t = new Set((tags || []).map(x => String(x).toLowerCase()));
@@ -663,9 +716,11 @@
    return `Kleiner Schweizer Shop aus Belp, kein Konzern. ${liefer} · 30 Tage Rückgabe · TWINT oder Rechnung.\nFragen? Schreib sie in die Kommentare 👇`;
  }
  function caption(title, handle, pt, price, tags) {
+diff --git a/automation/ratgeber_versprechen_wache.py b/automation/ratgeber_versprechen_wache.py
+index 1bcc0c4..64e7ead 100644
 --- a/automation/ratgeber_versprechen_wache.py
 +++ b/automation/ratgeber_versprechen_wache.py
-@@ -509,13 +509,13 @@
+@@ -509,18 +509,18 @@ def versprechen_bewerten(html, infos, lang="de"):
                  if info is None:
                      continue
                  ch = info.get("ch_lager")
@@ -682,7 +737,13 @@
      for m in LIEFER_ALLG.finditer(html):
          if RP._in_tag(html, m.start()) or LIEFER.search(m.group(0)):
              continue
-@@ -928,10 +928,10 @@
+         von, bis = int(m.group(1)), int(m.group(2))
+-        if (von, bis) in ((10, 20), (2, 3), (1, 2), (1, 3)):
++        if (von, bis) in ((10, 20), (5, 20)):
+             continue
+         satz = RP._text(html[max(0, m.start() - 80):m.end() + 40])
+         if JE_NACH.search(satz) or ((von, bis) == LI_LIEFERZEIT and re.search(r"Liechtenstein", RP._text(html[max(0, m.start() - 250):m.start()]))):
+@@ -928,10 +928,10 @@ HANDFIX = [
       '316L-Edelstahl und ein japanisches Quarzwerk. Einen Wasserdicht-Prüfwert nennt der Hersteller nicht – sie ist spritzwassergeschützt im Alltag, '
       'aber nichts zum Schwimmen.</p>',
       "«hat alle vier» (Saphir, 316L, 50 m, Japan-Quarz) — verlinkte Quarzuhr hat keins davon; Link auf die Uhr, die 3 von 4 belegt"),
@@ -691,11 +752,11 @@
       "allgemeine Lieferzusage 7–14 Tage stimmt für keinen Versandweg"),
      ("geschenkideen-schweiz-2026-fur-sie-fur-ihn-jeden-anlass", "body", "In der Regel 7–14 Werktage innerhalb der Schweiz.",
 -     "Je nach Artikel 2–3 Werktage (ab Schweizer Lager) bis 10–20 Werktage – die genaue Angabe steht auf jeder Produktseite.",
-+     "Je nach Artikel 5–20 Werktage (ab Schweizer Lager) bis 10–20 Werktage – die genaue Angabe steht auf jeder Produktseite.",
++     "Ab Schweizer Lager 5–20 Werktage, im Direktversand 10–20 Werktage – die genaue Angabe steht auf jeder Produktseite.",
       "allgemeine Lieferzusage 7–14 Werktage stimmt für keinen Versandweg"),
      # 17.12.2026 Seiten (gesichtet, alle ohne FR): erfundene Sets/Boxen mit Spar-Versprechen hinter Kollektionslinks — Set-Name UND Ersparnis
      # gibt es nicht; ersetzt durch den echten Kollektionsnamen (Titel per API gelesen), ohne neues Versprechen.
-@@ -1341,13 +1341,13 @@
+@@ -1341,13 +1341,13 @@ def selbsttest():
      h = "<p>Gratis-Versand ab CHF 50 · Versand CHF 4.90 · Versand nach Liechtenstein CHF 14.90</p>"
      gleich("gültiger Versand ok", bewerte(h, infos, codes, "de", J)[0], [])
      # B6 Lieferzeit: bei Produktlink 10–20 bzw. CH-Lager 1–3; allgemeine Zusage nur «je nach Artikel»
@@ -712,7 +773,7 @@
      gleich("Lieferweg genannt ok", bewerte(h, infos, codes, "de", J)[0], [])
      # B7 FR nachziehen: nur DE-Schlüssel; FR ohne die Stelle = nicht fehlend
      de = '<p>Die <a href="/products/brille-ohne">Brille</a> mit UV400 für CHF 16.90.</p>'
-@@ -1361,7 +1361,7 @@
+@@ -1361,7 +1361,7 @@ def selbsttest():
      # B8 Handfälle idempotent
      art = {"id": "x", "handle": "diffuser-kaufen-schweiz-2026", "body": "<ul><li>✅ Versand 7-14 Tage</li></ul>", "summary": ""}
      plan = handfix_plan([art])
@@ -721,7 +782,7 @@
      gleich("Handfall idempotent", handfix_plan([dict(art, body=plan[0][2])]), [])
  
      # C Mengenrabatt (17.12.2026, echte Fälle): Live-Knoten wie die API — Bundle 2+ −10 % EXPIRED, A (ab 2 → 5 %, ab 3 → 10 %), B (ab 3 → 5 %)
-@@ -1534,7 +1534,7 @@
+@@ -1534,7 +1534,7 @@ def selbsttest():
              ("Spritzwasser zählt", 'if WASSER_JA.search(t) and not re.search(r"spritzwasser", t, re.I)', 'if WASSER_JA.search(t)'),
              ("Schwelle aus", 'if abs(wert - SCHWELLE) > 0.005:', 'if False:'),
              ("Versandpreis aus", 'if abs(wert - VERSANDPREIS) > 0.005 and wert < 10', 'if False'),
@@ -730,9 +791,24 @@
              ("je nach Artikel aus", 'if (von, bis) == (10, 20) or JE_NACH.search(satz) or ((von, bis) == LI_LIEFERZEIT', 'if (von, bis) == (10, 20) or ((von, bis) == LI_LIEFERZEIT'),
              ("FR-Filter aus", 'nimm = [x for x in aend if x[5] in soll]', 'nimm = aend'),
              ("FR-sauber aus", 'fehlend = [k for k in fehlend if (k[0], k[1]) in offen', 'fehlend = [k for k in fehlend if True'),
+diff --git a/automation/ricardo_feed.py b/automation/ricardo_feed.py
+index c0ea0aa..bd0e1ae 100644
+--- a/automation/ricardo_feed.py
++++ b/automation/ricardo_feed.py
+@@ -59,7 +59,7 @@ def main():
+                              'image_link': bilder[0] if bilder else '', 'additional_image_link': ','.join(bilder[1:5]),
+                              'price': f"{float(v['price']):.2f} CHF", 'availability': 'in stock', 'quantity': v['inventoryQuantity'],
+                              'gtin': v['barcode'] or '', 'brand': n['vendor'] or 'LuxeStyle', 'condition': 'new',
+-                             'product_type': n['productType'] or '', 'shipping_time': '1-3 Werktage (Lager Schweiz)'})
++                             'product_type': n['productType'] or '', 'shipping_time': '5-20 Werktage (Lager Schweiz)'})
+     if not rows:
+         print('⚠️ RICARDO-FEED: 0 Varianten — Feed NICHT überschrieben'); return 1
+     os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
+diff --git a/automation/social_autopilot.sh b/automation/social_autopilot.sh
+index 00e83af..a11eebb 100755
 --- a/automation/social_autopilot.sh
 +++ b/automation/social_autopilot.sh
-@@ -132,7 +132,7 @@
+@@ -132,7 +132,7 @@ while true; do
    if faellig "$MARKE_NACHSCHUB.chlager" "$NACHSCHUB_ABSTAND"; then
      CHL=$(python3 -c "import csv;print(sum(1 for r in csv.DictReader(open('social/posts_image.csv',encoding='utf-8')) if r.get('status')=='ready' and 'Schweizer Lager' in (r.get('caption') or '')))" 2>/dev/null || echo 99)
      if [ "$CHL" -lt 4 ]; then
@@ -741,9 +817,11 @@
      fi
      touch "$MARKE_NACHSCHUB.chlager"
    fi
+diff --git a/automation/social_queue_wache.py b/automation/social_queue_wache.py
+index 96a341f..207c975 100644
 --- a/automation/social_queue_wache.py
 +++ b/automation/social_queue_wache.py
-@@ -56,9 +56,9 @@
+@@ -56,9 +56,9 @@ IMMER_FALSCH = re.compile(r"(link in (der )?bio|#fyp\b|#foryou\b|#viral\b)", re.
  ZUSAGE_LEDGER = os.path.join(ROOT, "dropship", "_social_queue_zusage.tsv")
  MARKE_PROFIL = "profil-ch-lager"     # Versandprofil «CH-Lager» (ch_lager_profil.py) — nur dann rechnet die Kasse kurz
  KANON = {
@@ -756,7 +834,7 @@
      False: {"captionTiktok": "Ab Schwiizer Lager – s genaue Lieferdatum gsehsch bim Artikel.",
              "captionInstagram": "📦 Ab Schwiizer Lager · Lieferdatum bim Artikel",
              "lieferzeit": "ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse"},
-@@ -347,11 +347,11 @@
+@@ -347,11 +347,11 @@ def selbsttest():
             ("captionInstagram", "📦 Ab Schwiizer Lager · 1-2 Arbeitstage")]
      neg = [("captionTiktok", "Antwort in 1–2 Tagen"),
             ("captionTiktok", "Hund 1-2 Jahre alt · ab Lager"),
@@ -771,7 +849,7 @@
      for f, t in pos:
          ok(bool(zusage_treffer(t, f)), f"erkennt   [{f}] {t}")
      for f, t in neg:
-@@ -365,8 +365,8 @@
+@@ -365,8 +365,8 @@ def selbsttest():
           "captionInstagram": "Hook\n📦 Ab Schwiizer Lager · 1–2 Wärchtäg · Original HARIBO\n#x",
           "lieferzeit": "1-2 Werktage ab Schweizer Lager (Fortura)"}
      a, m = zusage_umschreiben(e, True)
@@ -782,9 +860,11 @@
      ok(a["lieferzeit"][1] == KANON[True]["lieferzeit"] and not m, "lieferzeit mit Profil")
      a, m = zusage_umschreiben(e, False)
      ok(a["captionTiktok"][1] == "Hook\nAb Schwiizer Lager – s genaue Lieferdatum gsehsch bim Artikel. Original BRUDER.\n#x", "TikTok ohne Profil")
+diff --git a/automation/test_anlass_lauf.py b/automation/test_anlass_lauf.py
+index ea9d7c9..363adf5 100644
 --- a/automation/test_anlass_lauf.py
 +++ b/automation/test_anlass_lauf.py
-@@ -930,7 +930,9 @@
+@@ -930,7 +930,9 @@ def laufe(m):
  
  if __name__ == "__main__":
      import importlib
@@ -795,6 +875,8 @@
      for z in fehler:
          print("FEHL", z)
      print(f"TAGESLAUF-TEST: {n} Prüfungen, {len(fehler)} rot")
+diff --git a/automation/theme/lux-assistent.liquid b/automation/theme/lux-assistent.liquid
+index 3b9e8c7..d935f3f 100644
 --- a/automation/theme/lux-assistent.liquid
 +++ b/automation/theme/lux-assistent.liquid
 @@ -191,13 +191,13 @@
@@ -822,9 +904,11 @@
    ];
    var WEM={sie:{t:'Für Sie',n:'Geschenke für Sie',h:R+'collections/geschenke-fuer-sie'},ihn:{t:'Für Ihn',n:'Geschenke für Ihn',h:R+'collections/geschenke-fuer-ihn'},kind:{t:'Für Kinder',n:'Geschenke für Kinder',h:R+'collections/geschenke-fuer-kinder'},set:{t:'Sets & Bundles',n:'Geschenk-Sets &amp; Bundles',h:R+'collections/sets-bundles'},egal:{t:'Für alle',n:'Geschenkideen für alle',h:R+'collections/premium-geschenke'}};
    var BUD={b30:{t:'bis CHF 30',h:R+'collections/%F0%9F%8E%81-geschenke-bis-chf-30'},b50:{t:'bis CHF 50',h:R+'collections/geschenke-unter-50-franken'},b100:{t:'bis CHF 100',h:R+'collections/geschenke-unter-100-franken'}};
+diff --git a/automation/tiktok_karussell.py b/automation/tiktok_karussell.py
+index f30bf75..294bd82 100644
 --- a/automation/tiktok_karussell.py
 +++ b/automation/tiktok_karussell.py
-@@ -973,7 +973,7 @@
+@@ -973,7 +973,7 @@ def liefer_zeile(produkte):
          else:
              arten.add("?")
      if arten == {"ch"}:
@@ -833,7 +917,7 @@
      if arten == {"cj"}:
          return "Lieferung in die Schweiz 10–20 Werktage"   # LI 15–45 T (CLAUDE.md 09.10.) — darum mit Land
      return ""
-@@ -1064,14 +1064,14 @@
+@@ -1064,14 +1064,14 @@ def preistext(produkt, mit_variantenhinweis=False):
  def laden_zeile(tags=None):
      """Ehrliche Laden-Zeile statt Rabatt-Push (Kundenfeedback 05.09.: «zu fest KI, wie Scam»).
      Lieferzeit nur nennen, wenn sie fuer DIESES Produkt belegt ist (Tag ch-lager + profil-ch-lager = Versandprofil
@@ -850,9 +934,11 @@
      elif "ch-lager" in t:
          liefer = "Ab Schweizer Lager, Lieferdatum steht beim Artikel und in der Kasse"
      else:
+diff --git a/automation/versandaussagen_wahrheit.py b/automation/versandaussagen_wahrheit.py
+index 0e0c7f8..1396dae 100644
 --- a/automation/versandaussagen_wahrheit.py
 +++ b/automation/versandaussagen_wahrheit.py
-@@ -108,7 +108,8 @@
+@@ -108,7 +108,8 @@ PRODUKT_Q = os.environ.get("PRODUKT_Q", "status:active")
  # Transit 1–2 = 2–3 Werktage (automation/data/versand_transit_regel.json, profile_zonen). Die Fortura-Seiten oben sind damit
  # NICHT mehr «schon wahr» — die Wache kassen_lieferdatum_wache.py («ZUSAGE CH-LAGER») korrigiert sie in Tageschargen.
  # «eu» bleibt als Stufe stehen (Kopfblock), wird aber in keinem Seitentext mehr genannt: die Kasse rechnet eu-lager-Ware 10–20.
@@ -862,7 +948,7 @@
  WEGNAME = {
      "ch": "ab Schweizer Lager",
      "eu": "ab EU-Lager",
-@@ -632,7 +633,7 @@
+@@ -632,7 +633,7 @@ SEITEN = {
          '<p>Wir liefern in die Schweiz und nach Liechtenstein; ein Versand in '
          'andere Länder ist nicht möglich. Ein grosser Teil der Ware wird direkt ab dem Lager '
          'des Herstellers versendet. Die Lieferzeit hängt vom Bezugsweg ab: ab Schweizer Lager '
@@ -871,7 +957,7 @@
          'Direktversand ab Lieferantenlager 10–20 Werktage. Massgeblich ist die Angabe auf der '
          'jeweiligen Produktseite. Zoll- oder Einfuhrabgaben fallen für Lieferungen in die '
          'Schweiz und nach Liechtenstein nicht zusätzlich an.</p>')],
-@@ -640,20 +641,20 @@
+@@ -640,20 +641,20 @@ SEITEN = {
          '<p>Lieferzeit: <strong>7-14 Werktage</strong> ab Zahlungseingang, innerhalb der '
          'Schweiz.</p>',
          '<p>Lieferzeit ab Zahlungseingang, innerhalb der Schweiz: ab '
@@ -895,7 +981,7 @@
           'bei Druck auf Bestellung je nach Druckpartner 7–14 oder 10–20 Werktage, im Direktversand ab '
           'Lieferantenlager 10–20 Werktage; das genaue Datum steht beim Artikel und in der Kasse.')],
      # ⚠️ 16.12.2026: faq auf den E6-Wortlaut (06.12., druck_lieferzeit_0612.py) — vorher loggte jeder Lauf «Vorlage 0x statt 1x».
-@@ -697,12 +698,12 @@
+@@ -697,12 +698,12 @@ SEITEN = {
      698029965697: [('<p>7-12 Werktage — ehrlich gesagt. Keine Lügen. Versand direkt ab Werk '
                      'damit dein Preis stimmt.</p>',
                      '<p>10–20 Werktage im Direktversand ab Lieferantenlager, ab Schweizer Lager '
@@ -910,9 +996,11 @@
                      'übrige Artikel 10–20 Werktage ·')],
      # ⚠️ Diese Weihnachtsseite versprach «Express-Bundles» mit 7-10 Tagen. Eine Express-
      # Versandart gibt es im Versandprofil überhaupt nicht (nur Standard CHF 7.00 und
+diff --git a/automation/zusagen_abgleich.py b/automation/zusagen_abgleich.py
+index 76c9570..46747c4 100644
 --- a/automation/zusagen_abgleich.py
 +++ b/automation/zusagen_abgleich.py
-@@ -143,10 +143,10 @@
+@@ -143,10 +143,10 @@ SEITEN = {
     ("<h4>🛡️ Swiss Guarantee</h4>\n<p>30-day money-back. Period. Doesn't work — we'll fix it.</p>",
      "<h4>🛡️ 30-Day Returns</h4>\n<p>Return unused items within 30 days. Doesn't work — we'll fix it.</p>"),
     ("Direct from manufacturer. 7-14 business day shipping. Great prices.",
@@ -925,7 +1013,7 @@
     ("Doesn't work? Send it back. Money back. No questions asked.",
      "Doesn't work? Tell us within 7 days with a photo — replacement or refund, your choice. Unused items can be returned within 30 days."),
     ("Available via WhatsApp, phone, email. Responses within 24h.",
-@@ -155,8 +155,8 @@
+@@ -155,8 +155,8 @@ SEITEN = {
     ("<h3>2. 30-Day Money-Back — Unconditional</h3>\n<p>Don't like it? Doesn't work? Send it back. We refund. No complicated forms.</p>",
      "<h3>2. 30-Day Returns</h3>\n<p>Don't like it? Send it back unused, we refund. No complicated forms. Exceptions (personalised items, opened hygiene products) are listed in our refund policy.</p>"),
     ("<p>7-14 business days — honestly. No 'shipping in 2 days' lies. Direct from manufacturer for great prices.</p>",
@@ -936,7 +1024,7 @@
     (">Guarantee</td>", ">Returns</td>"),
     (">30-day money-back</td>", ">30-day returns</td>"),
     ("Email, WhatsApp, phone — all responses within 24h.", "Email — responses usually within 24h on business days."),
-@@ -165,20 +165,20 @@
+@@ -165,20 +165,20 @@ SEITEN = {
   'a-propos-fr': {'body': [
     ('<h4 style="color:#10b981">🛡️ Garantie 30 Jours</h4>\n<p>Pas satisfait? Argent remboursé. Sans discussion.</p>',
      '<h4 style="color:#10b981">🛡️ Retours sous 30 jours</h4>\n<p>Pas satisfait? Retourne l\'article non utilisé, nous remboursons. Les exceptions figurent dans notre politique de retour.</p>'),

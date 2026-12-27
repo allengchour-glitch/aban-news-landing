@@ -1,12 +1,12 @@
 {
  "stand": "2026-12-23T10:29Z",
- "gezaehlt": "2026-12-23T15:50Z",
+ "gezaehlt": "2026-12-27T21:00Z",
  "klassen": {
   "image_unwanted_overlays": {
-   "lebend": 16,
-   "ohneG": 1,
+   "lebend": 15,
+   "ohneG": 2,
    "tot": 10,
-   "produkte_lebend": 13
+   "produkte_lebend": 12
   },
   "tobacco_policy_violation": {
    "lebend": 8,
@@ -50,5 +50,5 @@
   }
  },
  "import_wartezustand": 3,
- "zeile": "MERCHANT-SPERREN: 29 lebende Angebote (Overlay 16 (13 P.) · Tabak 8 (4 P.) · lebende Tiere 4 (1 P.) · image_single_color 1 (1 P.)) · 115 laufen aus (tot/Draft/ohne Kanal) · Import-Wartezustand 3 · Stand 2026-12-23T10:29Z (0.2 T)"
+ "zeile": "MERCHANT-SPERREN: 28 lebende Angebote (Overlay 15 (12 P.) · Tabak 8 (4 P.) · lebende Tiere 4 (1 P.) · image_single_color 1 (1 P.)) · 116 laufen aus (tot/Draft/ohne Kanal) · Import-Wartezustand 3 · Stand 2026-12-23T10:29Z (4.4 T) ⚠️ Stand veraltet — Sitzung liest HYPD neu"
 }

@@ -19,20 +19,20 @@
 -  if ! flock -w "${SCHRANKE_WARTE:-2700}" 21; then
 +  # ⚠️ 27.12.2026 (GEMESSEN 20:28 UTC): bis hier wartete JEDER nur auf Platz 1. shopify_slot_1 hielt ein 25-min-Lauf, dahinter 31–34
 +  # Waechter — shopify_slot_2 war die ganze Zeit FREI, der Shopify-Eimer voll (Median 1998 von 2000). Seit dem 24.12. erreichten taeglich
-+  # nur 22–32 statt 70 Waechter ihr FERTIG. Jetzt: die Wartenden stehen in EINER Reihe (Reihen-Sperre auf fd 23, der Kernel weckt sie
++  # nur 22–32 statt 70 Waechter ihr FERTIG. Jetzt: die Wartenden stehen in EINER Reihe (Reihen-Sperre auf fd 20 — ausserhalb der Plaetze 21…, der Kernel weckt sie
 +  # nacheinander); wer vorne steht, versucht reihum ALLE Plaetze. Die Frist gilt fuer Reihe und Platz zusammen.
 +  _ENDE=$(( $(date +%s) + ${SCHRANKE_WARTE:-2700} ))
-+  exec 23>"/tmp/${_NAME}_reihe.lock"
-+  if flock -w "${SCHRANKE_WARTE:-2700}" 23; then
++  exec 20>"/tmp/${_NAME}_reihe.lock"
++  if flock -w "${SCHRANKE_WARTE:-2700}" 20; then
 +    while [ -z "${_SLOT:-}" ]; do
 +      for _s in $(seq 1 "$_N"); do
 +        if flock -n $((20+_s)); then _SLOT=$_s; break; fi
 +      done
 +      [ -n "${_SLOT:-}" ] || [ "$(date +%s)" -ge "$_ENDE" ] && break
-+      sleep "${SCHRANKE_TAKT:-2}" 23>&-   # sleep erbt die Reihe nicht: stirbt der Wartende, rueckt der naechste sofort nach
++      sleep "${SCHRANKE_TAKT:-2}" 20>&-   # sleep erbt die Reihe nicht: stirbt der Wartende, rueckt der naechste sofort nach
 +    done
 +  fi
-+  exec 23>&-   # Reihe frei fuer den naechsten; der Befehl selbst darf sie nicht erben
++  exec 20>&-   # Reihe frei fuer den naechsten; der Befehl selbst darf sie nicht erben
 +  if [ -z "${_SLOT:-}" ]; then
      echo "$(date -u +%H:%M) Schranke 45 min voll — naechster Lauf: $*"
      exit 75
@@ -43,7 +43,7 @@
  exec "$@"
 --- a/automation/shopify_schranke_test.sh
 +++ b/automation/shopify_schranke_test.sh
-@@ -24,6 +24,30 @@
+@@ -24,6 +24,35 @@
  f=$(bash automation/shopify_schranke.sh touch /tmp/_schr_test_lief >/dev/null 2>&1 && echo FERTIG)
  chk "Wrapper: kein FERTIG bei voller Schranke" "$f" ""
  kill $p1 $p2 2>/dev/null; wait $p1 $p2 2>/dev/null
@@ -56,7 +56,7 @@
 +chk "Platz 2 wird frei, Platz 1 bleibt belegt: laeuft" "$rc$([ -e /tmp/_schr_test_lief ] && echo ja)" 0ja
 +# drei Wartende hinter EINEM kreisenden Platz: alle kommen dran, nie zwei zugleich, die Reihe ist waehrend des Befehls frei
 +SP=/tmp/_schr_test_spur; : > "$SP"
-+for i in 1 2 3; do bash automation/shopify_schranke.sh bash -c "echo an >> $SP; [ -e /proc/\$\$/fd/23 ] && echo erbt-reihe >> $SP; [ -e /proc/\$\$/fd/21 ] && echo erbt-fremden-platz >> $SP; sleep 0.5; echo aus >> $SP" >/dev/null 2>&1 & done
++for i in 1 2 3; do bash automation/shopify_schranke.sh bash -c "echo an >> $SP; [ -e /proc/\$\$/fd/20 ] && echo erbt-reihe >> $SP; [ -e /proc/\$\$/fd/21 ] && echo erbt-fremden-platz >> $SP; sleep 0.5; echo aus >> $SP" >/dev/null 2>&1 & done
 +sleep 4
 +chk "drei Wartende laufen alle, nacheinander" "$(tr '\n' ' ' < "$SP")" "an aus an aus an aus "
 +# ein getoeteter Wartender blockiert die Reihe nicht
@@ -70,6 +70,11 @@
 +sleep 0.2; t0=$(date +%s); SCHRANKE_WARTE=2 bash automation/shopify_schranke.sh true >/dev/null 2>&1; rc=$?; d=$(( $(date +%s) - t0 ))
 +chk "Frist des Vordersten: Exit 75 nach 2-4 s" "$rc $([ $d -ge 2 ] && [ $d -le 4 ] && echo ok)" "75 ok"
 +kill $p1 $p2 2>/dev/null; wait 2>/dev/null
++# drei Plaetze: die Reihen-Sperre darf keinen Platz-Deskriptor ueberschreiben — alle drei belegt -> der vierte laeuft NICHT
++for i in 1 2 3; do ( exec 9>/tmp/schranke_selbsttest_$i.lock; flock -n 9; exec sleep 6 ) & done
++sleep 0.3; rm -f /tmp/_schr_test_lief; SCHRANKE_PLAETZE=3 SCHRANKE_WARTE=1 bash automation/shopify_schranke.sh touch /tmp/_schr_test_lief >/dev/null 2>&1; rc=$?
++chk "drei Plaetze belegt: Exit 75, laeuft nicht" "$rc$([ -e /tmp/_schr_test_lief ] && echo ja)" 75
++wait 2>/dev/null
 +rm -f "$SP"
  rm -f /tmp/schranke_selbsttest_*.lock /tmp/_schr_test_lief /tmp/_schr_test_txt
  echo "shopify_schranke Selbsttest: $((N-F))/$N"
@@ -115,18 +120,18 @@
    # Website-Hygiene (Lieferanten-Leaks aus Kundentexten) mitlaufen lassen
    [ -f /tmp/website_hygiene_runner.sh ] && { pgrep -f "/tmp/website_hygiene_runner.sh" >/dev/null || { setsid bash /tmp/website_hygiene_runner.sh >> /tmp/website_hygiene_runner.log 2>&1 9>&- & echo "$(date -u +%H:%M) restart website_hygiene"; }; }
    # Social-Autopilot + Reel-Motor: liegen jetzt IM REPO (nicht mehr nur /tmp), überleben also
-@@ -926,6 +936,11 @@
+@@ -925,6 +935,11 @@
+     SPUR=""
      case " produkttexte_du_form variant_value_clean kategorie_wache preis_verlustschutz " in
        *" $L "*) SPUR="SCHRANKE_NAME=massen_slot SCHRANKE_PLAETZE=1" ;;
-     esac
++    esac
 +    # 27.12.2026: KI-gebundene Laeufe (Bild-Jury ueber Gemini, OCR) in eine EIGENE Spur. Gemessen 20:26–20:39 UTC: social_queue_saeubern hielt
 +    # Tages-Platz 1 seit ueber 30 min, wartete auf Gemini (bis 400 s je Aufruf) und nutzte Shopify kaum; dahinter standen 31–34 Waechter.
 +    case " social_queue_saeubern jury_nachbessern " in
 +      *" $L "*) SPUR="SCHRANKE_NAME=ki_slot SCHRANKE_PLAETZE=1" ;;
-+    esac
+     esac
      # 24.09.2026: Sechs Tageswächter sind nach EINEM sauberen Durchgang fertig, schreiben aber keine FERTIG-Zeile — das Tor
      # oben hielt sie deshalb für unfertig und startete sie bei JEDEM Tick neu (Log-Enden identisch dreifach, OCR stündlich).
-     # Für diese Liste setzt der Aufseher die Zeile nach Exit 0 selbst. NICHT für Wächter, die FERTIG bewusst weglassen,
 --- a/automation/engine_keepalive.sh
 +++ b/automation/engine_keepalive.sh
 @@ -794,6 +794,7 @@

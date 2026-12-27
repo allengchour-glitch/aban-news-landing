@@ -146,13 +146,12 @@ SELBSTTEST OK
   DE oben nachher: Direkt zum Produkt: Rizinusöl-Wickel ab CHF 16.90 , Lieferung in die Schweiz in 10–20 Werktagen. Rizinusöl-Wickel — im Englischen «castor oil packs» — sind seit einigen J
   DE Karte vorher : Das Öl ist nicht im Lieferumfang. Lieferung in die Schweiz und nach Liechtenstein.
   DE Karte nachher: Lieferzeit Schweiz 10–20 Werktage, Versand CHF 4.90, ab CHF 50 nach Abzug von Rabatten gratis. Das Öl ist nicht im Lieferumfang. Lieferung in die Schweiz und nach Liechtenstein.
-  DE Kartenbild:  style="border-radius:8px;object-fit:contain;background:#fff" →  style="width:110px;min-width:110px;height:110px;border-radius:8px;object-fit:contain;background:#fff" · Text 14530 → 14890 Zeichen
+  DE Kartenbild:  style="border-radius:8px;object-fit:contain;background:#fff" →  style="width:110px;min-width:110px;height:110px;border-radius:8px;object-fit:contain;background:#fff" · Text 14530 → 14867 Zeichen
   FR oben vorher : Les compresses à l'huile de ricin — « castor oil packs » en anglais — font depuis quelques années partie de no
   FR oben nachher: Directement au produit : compresses à l'huile de ricin dès CHF 16.90 , livraison en Suisse en 10 à 20 jours ouvrables. Les compresses à l'huile de ricin — « castor oil pa
   FR Karte vorher : L'huile n'est pas comprise dans la livraison. Livraison en Suisse et au Liechtenstein.
   FR Karte nachher: Délai pour la Suisse 10 à 20 jours ouvrables, livraison CHF 4.90, gratuite dès CHF 50 après déduction des rabais. L'huile n'est pas comprise dans la livraison. Livraison en Suisse et au Liechtenstein.
-  FR Kartenbild:  style="border-radius:8px;object-fit:contain;background:#fff" →  style="width:110px;min-width:110px;height:110px;border-radius:8px;object-fit:contain;background:#fff" · Text 15562 → 15966 Zeichen
+  FR Kartenbild:  style="border-radius:8px;object-fit:contain;background:#fff" →  style="width:110px;min-width:110px;height:110px;border-radius:8px;object-fit:contain;background:#fff" · Text 15562 → 15943 Zeichen
 
 FEHLER: keine
 PROBELAUF — nichts geschrieben (SCHARF=1 schreibt)
-exit 0
