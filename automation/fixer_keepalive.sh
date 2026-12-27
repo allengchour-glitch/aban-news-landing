@@ -350,6 +350,16 @@ while true; do
     ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_cj_lager.lock; flock -n 9 || exit 0; \
         CAP=4000 timeout 3500 python3 automation/cj_lager_abgleich.py" >> "$CL" 2>&1 9>&- & )
   fi
+  # CJ-NUMMERN (27.12.2026): 71 % der Produkte tragen als Artikelnummer nicht die CJ-Nummer — Video-Vorrat, Bewertungen und Reels
+  # übersprangen sie wortlos. cj_pid_aufloesen.py leitet sie OHNE CJ-Punkte aus dem Lager-Export ab (fail-closed: > 0,5 % falsch →
+  # schreibt nichts). Einmal je neuem Export (Marke älter als die Datei), ~16 s, flock gegen Doppel.
+  CP=/tmp/cj_pid_aufloesen.log
+  if [ -f "$REPO/automation/cj_pid_aufloesen.py" ] && [ -s /tmp/cj_lager_export.jsonl ] \
+     && { [ ! -e /tmp/cj_pid_aufloesen.marke ] || [ /tmp/cj_lager_export.jsonl -nt /tmp/cj_pid_aufloesen.marke ]; }; then
+    touch /tmp/cj_pid_aufloesen.marke
+    ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_cj_pid.lock; flock -n 9 || exit 0; \
+        timeout 600 nice -n 10 python3 automation/cj_pid_aufloesen.py" >> "$CP" 2>&1 9>&- & )
+  fi
   # ALTER-IM-FARBWERT (06.10.2026, Verbesserungsrunde): «White-6 TO 9M» als einzige Option → Farbe + neue Option «Grösse»
   # («6–9 Monate»); liest den täglichen Optionen-Export von farbmuster_filter.py, nur eindeutige Fälle, Ledger.
   AF=/tmp/alter_im_farbwert.log

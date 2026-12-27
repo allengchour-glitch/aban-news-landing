@@ -392,6 +392,11 @@ PRUEFUNGEN = [
     # Fehler) muss rot werden, die unveränderte Kopie an anderem Pfad grün (gemessen 21.12.: 2 min 13 s bei Last 12–16, 4 min 34 s bis 4 min 55 s bei Last 13–27 auf 4 Kernen).
     ("CJ-RESERVE-TEST", ["python3", "automation/cj_punkte_reserve.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CJ-RESERVE-MUTATION", ["python3", "automation/cj_punkte_reserve.py", "--mutation"], "exit", "--mutation"),
+    # 27.12.2026 CJ-Nummern (Reel-Nachschub stand 3 Tage still): Ableitung Artikelnummer → CJ-Nummer ohne CJ-Punkte + Lese-Bibliothek der Verbraucher + Stillstand-
+    # Warnung der Vorrats-Wache. Alle drei hermetisch (Wegwerf-Ordner, kein Netz, kein Schreibzugriff aufs Repo).
+    ("CJ-NUMMERN-TEST", ["python3", "automation/cj_pid_aufloesen.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("CJ-NUMMERN-LIB-TEST", [NODE, "automation/lib/cj_pid_test.mjs"], "exit", "_test.mjs"),
+    ("REEL-VORRAT-TEST", ["python3", "automation/reel_vorrat_wache.py", "--test"], "exit", "--test"),
     # 22.12.2026 Wickel-Kombi (dropship/WICKEL-KOMBI-2212.md): Rabatte 2 Stück −10 % / ab 3 Stück −15 %, Anzeige im Theme, Tag und Ratgeber passen zusammen. Liest nur.
     ("WICKEL-KOMBI-TEST", ["python3", "automation/wickel_kombi_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("WICKEL-KOMBI", ["python3", "automation/wickel_kombi_wache.py"], "wache", "wickel_kombi_wache.py"),

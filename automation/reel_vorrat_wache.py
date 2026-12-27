@@ -34,6 +34,7 @@ import datetime
 import json
 import math
 import os
+import re
 import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -338,8 +339,32 @@ def motor_bilanz(text, jetzt, stunden=24):
     return b
 
 
-def video_zeile(ready, slots, bil):
+STILLSTAND_H = 48
+QUELLE_LOG = os.path.join(REPO, "dropship", "_reel_quelle.txt")   # Kennung · Datum · Quelle · px · Urteil (schreibt der Motor je Reel)
+
+
+def letztes_reel_tage(pfad=QUELLE_LOG, jetzt=None):
+    """Ganze Tage seit dem letzten Video-Reel mit Urteil «ready»; None = Protokoll fehlt/ohne ready-Zeile."""
+    jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
+    letzte = None
+    try:
+        for z in open(pfad, encoding="utf-8", errors="replace"):
+            t = z.rstrip("\n").split("\t")
+            if len(t) >= 5 and t[4].strip() == "ready" and re.fullmatch(r"\d{4}-\d\d-\d\d", t[1].strip()):
+                letzte = max(letzte or "", t[1].strip())
+    except OSError:
+        return None
+    return (jetzt.date() - datetime.date.fromisoformat(letzte)).days if letzte else None
+
+
+def video_zeile(ready, slots, bil, still=None):
+    """still = Tage seit dem letzten fertigen Video-Reel. 27.12.2026: Der Nachschub stand seit 23./24.12. (71 % der Produkte ohne lesbare
+    CJ-Nummer übersprungen, Rest an der Punkte-Reserve) und die Zeile blieb ruhig, weil der Planer noch voll war. Ein Stillstand > 48 h
+    warnt darum immer — der volle Planer ist nur der Puffer, der gerade leerläuft."""
     teile = [f"ready {ready}" + (f" < {VIDEO_MIN}" if ready < VIDEO_MIN else "")]
+    steht = still is not None and still * 24 > STILLSTAND_H
+    if steht:
+        teile.append(f"seit {still} T kein neues Video-Reel")
     offen = sum(slots.values()) if slots else None
     if slots is None:
         teile.append("Planer unlesbar")
@@ -351,7 +376,7 @@ def video_zeile(ready, slots, bil):
         teile.append(f"Motor 24 h: {bil['laeufe']} Läufe, CJ gefragt {bil['gefragt']} → mit Video {bil['video']} → ready {bil['ready']}")
         if bil["aus"]:
             teile.append("Ausschuss: " + ", ".join(f"{k} {v}" for k, v in bil["aus"].most_common(5)))
-    warn = ready < VIDEO_MIN and (offen is None or offen > 0)
+    warn = steht or (ready < VIDEO_MIN and (offen is None or offen > 0))
     return ("⚠️ " if warn else "") + "VIDEO-NACHSCHUB: " + " · ".join(teile)
 
 
@@ -370,7 +395,7 @@ def video_main(jetzt=None):
         bil = motor_bilanz(open(MOTOR_LOG, encoding="utf-8", errors="replace").read(), jetzt)
     except OSError:
         bil = None
-    return video_zeile(ready, video_slots_offen(jetzt=jetzt), bil)
+    return video_zeile(ready, video_slots_offen(jetzt=jetzt), bil, letztes_reel_tage(jetzt=jetzt))
 
 def test():
     f, n = [], [0]
@@ -505,6 +530,17 @@ def test():
     gleich("ready 3 → still", video_zeile(3, sv, bv).startswith("VIDEO-NACHSCHUB"), True)
     gleich("ready 0, aber Planer voll (0 offene Video-Slots) → still (Vorlauf hat alles verplant)", video_zeile(0, {"youtube": 0, "reel_igfb": 0}, bv).startswith("VIDEO-NACHSCHUB"), True)
     gleich("Planer unlesbar + ready 0 → ⚠️ (fail-closed)", video_zeile(0, None, None).startswith("⚠️"), True)
+    voll = {"youtube": 0, "reel_igfb": 0}
+    gleich("echter Fall 27.12.: Planer voll, aber seit 3 T kein neues Reel → ⚠️", video_zeile(0, voll, bv, 3).startswith("⚠️ VIDEO-NACHSCHUB: ready 0 < 3 · seit 3 T kein neues Video-Reel"), True)
+    gleich("genau 2 T → noch still (Grenze 48 h)", video_zeile(0, voll, bv, 2).startswith("VIDEO-NACHSCHUB"), True)
+    gleich("Protokoll fehlt (None) → kein erfundener Stillstand", video_zeile(3, sv, bv, None).startswith("VIDEO-NACHSCHUB"), True)
+    with tempfile.TemporaryDirectory() as d:
+        q = os.path.join(d, "q.txt")
+        open(q, "w").write("1\t2026-12-14\tvorrat\t720\tready\t\n2\t2026-12-17\tvorrat\t540\tjury\tschwach<720\n")
+        gleich("letztes fertiges Reel zählt, nicht der letzte Versuch (jury)", letztes_reel_tage(q, jv), 3)
+        open(q, "w").write("2\t2026-12-17\tvorrat\t540\tjury\t\n")
+        gleich("nie ein fertiges Reel → None", letztes_reel_tage(q, jv), None)
+        gleich("Datei fehlt → None", letztes_reel_tage(os.path.join(d, "weg"), jv), None)
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "plan.json")
         json.dump({"slots": {"a": {"format": "youtube", "status": "offen", "termin_utc": "2026-12-18T06:20:00Z"},

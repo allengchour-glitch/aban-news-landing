@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-23T20:05Z",
- "ziele": 1539,
+ "stand": "2026-12-27T21:48Z",
+ "ziele": 1534,
  "waisen": 0,
  "liste": [],
  "verzeichnis_veroeffentlicht": true,
@@ -37,21 +37,19 @@
   "startseite-pool-wohnen"
  ],
  "ausgelassen_doppel": [
-  "duschvorhaenge",
-  "gaming",
-  "motorrad-taschen-wasserdicht",
-  "reinigung-buersten"
+  "bettwaesche",
+  "gaming"
  ],
  "ausgelassen_gleichnamig": [
   "besteck-essstaebchen",
   "maeuse-gaming",
   "motorrad-rucksaecke",
-  "regale-wandregale-wand",
   "rucksaecke-laptop",
-  "schneidebretter-bretter",
+  "schneidebretter",
   "tier-kratz-baeume",
   "uhrenarmbaender",
-  "wandteppiche-wandbehaenge",
+  "wandregale",
+  "wandteppiche",
   "wecker"
  ]
 }
