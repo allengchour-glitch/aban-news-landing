@@ -1788,3 +1788,6 @@ slug:smart-egg-lernspiel-formen-farben
 slug:cjreel-cjjt176213801az
 pid:15450849902977
 slug:handgelenk-trinkflasche-fur-sport-outdoor
+slug:cjreel-cjjjjtjt09042-cotton
+pid:15449424953729
+slug:usb-luftbefeuchter-mit-nachtlicht-projektion-80c872
