@@ -6051,3 +6051,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kalender und Cascade | Vier WoopSocial-Originale und 106 interne Alt-IDs bis Ende 03.01. abgeglichen. Drei Schnittpunkte in R498 gemessen, sechs UTM-Links geprüft. | Nur Threads 28.12. 11.00 Uhr terminiert. Metricool-Anmeldung fehlt. TikTok 20.05 und IG/FB 20.15 ohne eigene Freigabe. Kein Film, keine eigene Publikation. Tageswerte aus R533. |
 
 [LUXESTYLE_R537_20261227_ABEND]
+
+### 19.19 Uhr Zürich · R538 · Manuelle Fortsetzung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-JUMP | Dritten Kandidaten aus R424 mit Shopify, Foto und DE/FR-Formular verglichen. Zwei Kollektionen in beiden Sprachen geprüft. | 67666288312711 ist ein Kleid. Aus der neuen Vorlage entfernt. Live weiter 0 von 5 passende Ziele. |
+| Ratgeber | [Vorschau DE/FR](https://drive.google.com/file/d/16uHwZjj02dJxZcc6ncOfKZ2fRc4fScMp/view) · [Textvorlage für Claude](https://drive.google.com/file/d/1vOxi-ce-wbgPb0gBlKT57sc75XRbYOLX/view). Vier Direktlinks, Beispielgrössen, FAQ und Dateiprüfsummen geprüft. | Zwei passende Ziele je Entwurf. Freigabe und Titelbild offen. Keine parallele Shopänderung oder Wiederholung der Tagesabfragen. |
+
+[LUXESTYLE_R538_20261227_MANUELL]
