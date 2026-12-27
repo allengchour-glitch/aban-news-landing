@@ -455,31 +455,52 @@ for (const [name, code, variable, produkte] of [
       name + ' zeigt alle Kaufziele bei hängendem Abruf');
   }
 
-  // Bei neuer Sortierung nur dann mitgehen, wenn ein sichtbarer Link aus dem Bild rutscht.
-  for (const [vor, nach, spruenge] of [[100, 920, 1], [100, 420, 0], [-200, 980, 0]]) {
-    const id = 'kit-' + produkte[0].slug;
-    let renders = 0, fokus = 0, bewegung = 0;
-    const anker = {
-      tagName: 'A', getAttribute: () => produkte[0].buy, closest: () => ({ id }),
-      getBoundingClientRect: () => ({ top: vor, bottom: vor + 40, height: 40 }),
+  // Gleicher Link bleibt fokussiert. Ein Ersatzziel muss bewusst gewählt werden.
+  const produkt = produkte[0], id = 'kit-' + produkt.slug;
+  for (const [fall, buy, vorher, nachher, erwartet, spruenge] of [
+    ['gleicher Link verschoben', produkt.buy, 100, 920, 'Link', 1],
+    ['gleicher Link im Bild', produkt.buy, 100, 420, 'Link', 0],
+    ['gleicher Link ausserhalb', produkt.buy, -200, 980, 'Link', 0],
+    ['neues Ziel', 'https://buy.stripe.com/Neu42', 100, 920, 'Karte', 1],
+    ['zurückgezogen', '', 100, 920, 'Karte', 1],
+    ['weiterhin im Bild', '', 100, 200, 'Karte', 0],
+    ['weitergelesen', '', -200, 920, null, 0],
+    ['Karte entfernt', null, 100, 920, null, 0],
+  ]) {
+    let renders = 0, bewegung = 0;
+    const fokus = [];
+    const alt = {
+      tagName: 'A', getAttribute: () => produkt.buy, closest: () => ({ id }),
+      getBoundingClientRect: () => ({ top: vorher, bottom: vorher + 40, height: 40 }),
     };
-    const neu = {
-      ...anker, getBoundingClientRect: () => ({ top: nach, bottom: nach + 40, height: 40 }),
-      focus: option => { if (option.preventScroll) fokus++; },
+    const knopf = {
+      textContent: buy ? 'Demo-Kauf' : 'Demo-Pause', getAttribute: () => buy,
+      getBoundingClientRect: () => ({ top: nachher, bottom: nachher + 40, height: 40 }),
+      focus: opts => { fokus.push(opts.preventScroll && 'Link'); },
       scrollIntoView: () => { bewegung++; },
     };
-    const grid = { contains: a => renders === 1 && a === anker, set innerHTML(_) { renders++; } };
+    const karte = {
+      querySelectorAll: () => buy ? [knopf] : [],
+      querySelector: s => s === '.btn' ? knopf : { textContent: produkt.title },
+      setAttribute(k, v) { this[k] = v; },
+      focus: opts => { fokus.push(opts.preventScroll && 'Karte'); },
+    };
+    const grid = { contains: a => renders === 1 ? a === alt : a === karte, set innerHTML(_) { renders++; } };
+    const frisch = buy === null ? [produkte[1]] : [produkte[1], { ...produkt, buy }];
     vm.runInNewContext(code, {
       window: { [variable]: produkte, innerHeight: 568 }, location: { hash: '' },
       document: {
-        activeElement: anker,
-        getElementById: key => key === 'shop' ? grid : key === id ? { querySelectorAll: () => [neu] } : null,
+        activeElement: alt,
+        getElementById: key => key === 'shop' ? grid : key === id && buy !== null ? karte : null,
       },
-      fetch: async () => ({ ok: true, json: async () => [produkte[1], produkte[0]] }),
+      fetch: async () => ({ ok: true, json: async () => frisch }),
     });
     await weiter();
-    pruefe(renders === 2 && fokus === 1 && bewegung === spruenge,
-      name + ' Fokus und Leseposition nach Umsortierung von ' + vor + ' auf ' + nach);
+    pruefe(renders === 2 && fokus.length === Number(!!erwartet) && (fokus[0] ?? null) === erwartet && bewegung === spruenge,
+      name + ' sichere Fokusposition bei ' + fall);
+    if (erwartet === 'Karte') pruefe(karte.tabIndex === -1 && karte.role === 'group' &&
+      karte['aria-label']?.includes(produkt.title) && karte['aria-label'].includes(knopf.textContent),
+      name + ' Produkt und aktueller Kaufstatus bei ' + fall);
   }
 }
 

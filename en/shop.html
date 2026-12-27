@@ -34,6 +34,7 @@
     @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
     .card{background:#fff;border:1px solid #ece3d4;border-radius:14px;padding:1.3rem 1.4rem;display:flex;flex-direction:column}
     .card h2{font-size:1.15rem;margin:0 0 .4rem}
+    .card:focus{outline:3px solid #92400e;outline-offset:3px}
     .card p{color:#374151;font-size:.96rem;flex:1}
     .price{font-weight:800;color:#1f2937;margin:.7rem 0}
     .btn{display:inline-block;background:#b45309;color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:14px;text-align:center}
@@ -161,13 +162,21 @@
         if(!fokus&&(!hashGesprungen||(sichtbar&&!knopfSichtbar(t))))t.scrollIntoView({block:'center'});
         hashGesprungen=true;
       }
-      // Nur einen vorher sichtbaren, unveränderten Link wieder ins Bild holen.
+      // Bei einem neuen Kaufziel die sichtbare Karte halten. Der neue Link
+      // muss bewusst ausgewählt werden und darf keinen Tastendruck erben.
       if(fokus){
         var neu=document.getElementById(fokus.id);
         var ziel=neu&&Array.from(neu.querySelectorAll('a[href]')).find(function(a){return a.getAttribute('href')===fokus.href;});
         if(ziel){
           ziel.focus({preventScroll:true});
           if(fokus.sichtbar&&!sichtbarImFenster(ziel))ziel.scrollIntoView({block:'center'});
+        }else if(fokus.sichtbar&&neu&&el.contains(neu)){
+          var knopf=neu.querySelector('.btn');
+          neu.tabIndex=-1;
+          neu.setAttribute('role','group');
+          neu.setAttribute('aria-label',neu.querySelector('h2').textContent+' — '+knopf.textContent);
+          neu.focus({preventScroll:true});
+          if(!sichtbarImFenster(knopf))knopf.scrollIntoView({block:'center'});
         }
       }
     }
