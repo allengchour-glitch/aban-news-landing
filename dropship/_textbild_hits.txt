@@ -22589,3 +22589,7 @@ gid://shopify/Product/15469999227265	113->0	Stulpen, Neonpink
 gid://shopify/Product/15469999325569	70->0	Stulpen Neon
 gid://shopify/Product/15470017937793	17->3	BRUDER CAT Kompaktkettenlader
 gid://shopify/Product/15470019281281	21->0	Baseballcap Portugal
+gid://shopify/Product/15470369046913	63->1	Smartes Ohrenschmalz-Entfernungsset P3
+gid://shopify/Product/15470660813185	13->2	Elektrisches Lendenwirbel-Massagegerät
+gid://shopify/Product/15471266070913	27->1	Langes Bandeau-Kleid mit Spitze, vorne kurz
+gid://shopify/Product/15472275718529	9->0	Pigment Shaker Tattoo Mixer
