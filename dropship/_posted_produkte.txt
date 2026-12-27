@@ -1824,3 +1824,6 @@ slug:gesichtsreinigungsgerat-mit-display-und-aufsat
 slug:bildreel-elektrisches-gesichtsmassagegerat-mit-display
 pid:16826204258695
 slug:elektrisches-gesichtsmassagegerat-mit-display
+slug:cjreel-cjns170497001az
+pid:16826243383687
+slug:sicherheitsschuh-mit-stahlkappe-und-mesh-oberm
