@@ -741,3 +741,4 @@ gid://shopify/Product/15524003316097	Schwarz
 gid://shopify/Product/16604856156551	Braun
 gid://shopify/Product/16605480976775	Rot
 gid://shopify/Product/16826497433991	Mehrfarbig
+gid://shopify/Product/15469997359489	Schwarz
