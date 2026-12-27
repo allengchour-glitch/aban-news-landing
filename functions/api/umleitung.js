@@ -10,11 +10,16 @@ const antwort = (iceServers, status = 200) => Response.json({ iceServers }, {
 });
 
 // Fremde Seiten sollen unsere Umleitung nicht einbinden. Skripte ausserhalb des Browsers hält das nicht auf.
+// Direktaufrufe sind kein Einbinden: Die Adresszeile meldet «none» statt «same-origin», und Prüfungen
+// ohne Browser senden gar keine Herkunft. Beides wurde bisher mit 403 abgewiesen – dadurch sah jede
+// Kontrolle von aussen einen kaputten Endpunkt, auch wenn Schlüssel und Cloudflare-Aufruf stimmten.
 function eigeneSeite(request) {
   const seite = request.headers.get('Sec-Fetch-Site');
-  if (seite) return seite === 'same-origin';
+  if (seite) return seite === 'same-origin' || seite === 'none';
+  const referer = request.headers.get('Referer');
+  if (!referer) return true;
   try {
-    return new URL(request.headers.get('Referer')).host === new URL(request.url).host;
+    return new URL(referer).host === new URL(request.url).host;
   } catch {
     return false;
   }
