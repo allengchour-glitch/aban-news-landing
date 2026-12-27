@@ -3774,3 +3774,21 @@ gid://shopify/Product/15500344263041	ok	Faltbare Mini-Drohne mit Kamera und Fern
 gid://shopify/Product/15458983346561	ok	Drohnenrahmen 3 Zoll aus Kohlefaser und TPU
 gid://shopify/Product/15493830574465	ok	Kabelloses Akku-Netzteil für Tattoo-Maschinen
 gid://shopify/Product/15495086997889	ok	Kabelloses Mini-Glätteisen mit Akku, schwarz
+gid://shopify/Product/15479375724929	ok	Ladeadapter mit Abschaltung bei vollem Akku
+gid://shopify/Product/15500072255873	ok	LED-Arbeitsleuchte mit Akku, 16 cm, Aluminium
+gid://shopify/Product/16733411770759	ok	Tragbares LED-Fotolicht mit Akku und Farbtemperatur
+gid://shopify/Product/15496392147329	ok	Kabelloser Nebelsprüher mit Akku, 2000 mAh
+gid://shopify/Product/15491395125633	ok	Elektrisches Reise-Bidet mit Batterien, tragbar
+gid://shopify/Product/15510919741825	ok	Elektrischer Kräutermahler mit Lampe, batteriebetrieben
+gid://shopify/Product/15500073140609	ok	Akku-Adapter von Bosch auf Makita
+gid://shopify/Product/15495216071041	ok	Smarter Spielball für Haustiere mit Akku
+gid://shopify/Product/15503284633985	ok	Mini-Handventilator mit USB-Akku und Bügel
+gid://shopify/Product/15449428984193	nicht-versendbar	Mini-Handmixer mit USB-Akku
+gid://shopify/Product/16742371066247	ok	Tragbare Nachtlampe mit Akku, warmes Licht
+gid://shopify/Product/15491624337793	ok	Mini-Handventilator mit Akku, Kühlplatte und Anzeige
+gid://shopify/Product/15510929572225	ok	Bit-Set mit Sechskantschaft für Akkuschrauber
+gid://shopify/Product/16802863743367	ok	Gesichtssprüher mit Akku, feiner Sprühnebel, 3 Farben
+gid://shopify/Product/15453742694785	ok	Ersatzrahmen 75 mm für Mini-Drohne Mobula6
+gid://shopify/Product/15455797215617	ok	Helm-Zusatztasche aus Nylon für Akku und Kabel
+gid://shopify/Product/15500988809601	nicht-versendbar	Powerbank 10400 mAh im Metallgehäuse, silberfarben
+gid://shopify/Product/16769340866951	ok	Fusselrasierer mit Akku für Kleider und Textilien
