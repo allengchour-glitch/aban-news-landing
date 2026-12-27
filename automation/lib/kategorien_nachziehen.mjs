@@ -11,6 +11,9 @@ const GEGEN = {
   'sort-puzzles-3d-holz': /klemmbau|baustein/i, 'sort-puzzles-holz': /klemmbau/i, 'sort-tastaturen': /halterung|reinig|abdeckung|ablage/i, 'sort-tastaturen-kabellos': /halterung|reinig|abdeckung|ablage/i,
   'sort-nagellack-gel-lack': /lampe|schüttel|trocknung|entferner/i, 'sort-tier-geschirre': /jacke|mantel|weste\b.*kühl/i, 'sort-baby-zubehoer-geschenke': /anzug|babydoll|strampler|\bbody|kleid|hose/i,
   'sort-smartwatches': /armband für|uhrenarmband|schutzfolie|ladekabel|ladestation|hülle/i, 'sort-beamer-heimprojektoren': /leinwand|halter|stativ|sternen/i,
+  // 27.12.2026 nachmittags: «Schminkkoffer» ist kein Reisegepäck, «Reisextrakt» keine Reise
+  'sort-sub-reise': /schmink|make-?up-?(?:koffer|set)|reisextrakt|kettens/i, 'sort-westen-gilets': /^t-shirt|aufgedruckt/i, 'sort-armaturen': /matte/i,
+  'sort-handtaschen-umhaengetaschen': /werkzeug/i, 'sort-kinder-baby': /drohne/i, 'tassen-becher': /badespiel/i,
 };
 const MUSS = { 'sort-velotaschen-rucksaecke': /velo|fahrrad|lenker|rahmen|sattel|bike|gepäckträger/i };
 

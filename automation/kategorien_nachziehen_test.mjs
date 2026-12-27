@@ -36,4 +36,9 @@ const N = t => ({ ...P(t, null), g: { value: TIER } }), kat = [{ id: 'hunde', ta
 { const s = shop([[N('Hund A')]], { wirft: true }); const r = await lauf({ gql: s.gql, live: true, kategorien: kat, log: leise }); gl([r.ok, r.fehler], [false, 1]); }
 { const s = shop([[N('Hund A')]]); const r = await lauf({ gql: s.gql, live: true, praefix: 'r-', kategorien: kat, log: leise }); gl(s.ruf[1][1].t0, ['sort-r'], 'Präfix schränkt ein'); gl(r.gesetzt, 1); }
 { const s = shop([[N('Hund A')], [N('Hund B')], [N('Hund C')]]); const r = await lauf({ gql: s.gql, max: 2, kategorien: kat, log: leise }); gl([r.artikel, s.ruf.length], [2, 2], 'Grenze hält'); }
+// 27.12.2026 nachmittags: Reise, Westen, Armaturen, Buchstaben-Schmuck
+for (const [tag, t, soll] of [['sort-sub-reise', 'Schminkkoffer mit Lidschatten und Lippenstiften', true], ['sort-sub-reise', 'Gesichtspflege-Set mit Reisextrakt', true], ['sort-sub-reise', 'Reiserucksack mit Packfach', false], ['sort-sub-reise', 'Kosmetikkoffer mit Spiegel', false],
+  ['sort-westen-gilets', 'T-Shirt mit aufgedruckter Weste und Sixpack, Herren', true], ['sort-westen-gilets', 'Herren-Weste mit Grafik-T-Shirt', false], ['sort-armaturen', 'Saugmatte für Spüle und Wasserhahn', true], ['sort-armaturen', 'Waschtischarmatur mit Brausekopf', false],
+  ['sort-handtaschen-umhaengetaschen', 'Werkzeug-Umhängetasche mit Fächern', true], ['tassen-becher', 'Badespielzeug Wassermühle mit Becher', true], ['tassen-becher', 'Tasse mit Namen', false]]) gl(fremd(tag, t), soll, `${tag}: ${t}`);
+
 console.log(`kategorien_nachziehen: ${n} Prüfungen ok`);
