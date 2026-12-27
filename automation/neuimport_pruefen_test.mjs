@@ -37,6 +37,17 @@ gl(urteil(S('Moissanit-Ring in 18K Weissgold')).recht, ['massivgold']); gl(urtei
   { const d = doppel([G]), r = await lauf({ gql: d.gql, live: true, goldMax: 1, log: leise }); gl([r.code, r.gold], [0, 1], 'genau an der Grenze'); }
   { const d = doppel([G], { fehlerAuswahl: true }), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.code, r.gold], [1, 0]); }
   { const d = doppel([G], { stumm: true }), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.code, r.gold], [1, 0], 'keine Antwort ist ein Fehler'); }
+  // Auswahlnamen
+  const X = { ...P('Leinenhemd'), options: [{ name: 'Farbe', values: ['Lochblau', 'Silber'] }] }, wahlShop = (seite, o = {}) => { const d = doppel(seite, o), alt = d.gql; return { zug: d.zug, gql: async (q, v) => { if (/product\(id/.test(q)) { d.zug.push([q, v]); return { product: { options: [{ id: 'o1', name: 'Farbe', optionValues: [{ id: 'w1', name: 'Lochblau' }, { id: 'w2', name: 'Silber' }] }] } }; } return alt(q, v); } }; };
+  { const d = wahlShop([X]), r = await lauf({ gql: d.gql, log: leise }); gl([r.code, r.wahlTreffer, r.goldTreffer, d.zug.length], [0, 1, 0, 1], 'Trockenlauf'); }
+  { const d = wahlShop([X]), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.code, r.wahl, r.gold, d.zug.length], [0, 1, 0, 3], 'nur die Auswahl, kein productUpdate'); gl(d.zug[2][1], { p: X.id, o: { id: 'o1' }, v: [{ id: 'w1', name: 'Pfauenblau' }] }); }
+  { const d = wahlShop([X]), r = await lauf({ gql: d.gql, live: true, wahlMax: 1, log: leise }); gl([r.code, r.wahl], [0, 1], 'genau an der Grenze'); }
+  { const Y = { ...G, options: [{ name: 'Farbe', values: ['Vollgold 18K', 'Silber'] }] }, d = doppel([Y]), alt = d.gql, r = await lauf({ gql: async (q, v) => /product\(id/.test(q) ? { product: { options: [{ id: 'o1', name: 'Farbe', optionValues: [{ id: 'w1', name: 'Vollgold 18K' }] }] } } : alt(q, v), live: true, log: leise }); gl([r.code, r.gold], [0, 1]); gl(d.zug.at(-1)[1].v.length, 1, 'ein Wert, eine Änderung'); }
+  { const d = wahlShop([X]), r = await lauf({ gql: d.gql, live: true, wahlMax: 0, log: leise }); gl([r.code, r.wahl, d.zug.length], [2, 0, 1], 'zu viele Auswahlnamen'); }
+  { const d = doppel([{ ...G, options: [{ name: 'Farbe', values: ['18K Gold', 'Silber', 'Haqing'] }] }]), r = await lauf({ gql: d.gql, live: true, goldMax: 0, log: leise }); gl([r.code, r.gold, r.wahl], [2, 0, 1], 'Goldgrenze hält die Auswahlnamen nicht auf'); ok(!d.zug.some(z => /productUpdate/.test(z[0]))); }
+  { const d = wahlShop([{ ...X, title: 'Laserpointer grün' }]), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.entwurf, r.wahl], [1, 0], 'Entwurf: Auswahl bleibt'); }
+  { const d = wahlShop([X], { fehlerAuswahl: true }), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.code, r.wahl], [1, 0]); }
+  gl(urteil({ ...G, options: [{ name: 'Farbe', values: ['Vollgold'] }] }).wahl, [{ option: 'Farbe', alt: 'Vollgold', neu: 'Ganz goldfarben' }]); gl(urteil(P('Weicher Schal')).wahl, null);
   { const d = doppel([S('Kette aus 14K Gold')]), r = await lauf({ gql: d.gql, live: true, log: leise }); gl([r.entwurf, r.gold, d.zug.length], [1, 0, 2], 'ganzes Gold: Entwurf statt Umschreiben'); gl(d.zug[1][1].p.tags, ['recht-massivgold-nicht-live']); }
 }
 console.log(`neuimport_pruefen: ${n} Prüfungen ok`);

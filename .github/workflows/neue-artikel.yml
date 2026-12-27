@@ -2,7 +2,7 @@ name: Neue Artikel prüfen und einordnen
 
 # Jeden Tag über alle Artikel der letzten Tage, egal welcher Importer sie angelegt hat:
 #   1. rechtlich Heikles (Laser, Störsender, Medizin, Schutzausrüstung …) auf Entwurf, englische Namen und Wirkversprechen mit dem Tag «name-pruefen» markieren,
-#      Karat und «goldplattiert» auf vergoldetem Schmuck zu «vergoldet» berichtigen
+#      Karat und «goldplattiert» auf vergoldetem Schmuck zu «vergoldet» berichtigen, wörtlich übersetzte Auswahlnamen («Lotuswurzel») ersetzen
 #   2. fehlende Kategorie-Tags nachtragen, damit die Artikel auf den Kategorieseiten erscheinen
 #   3. Produktlisten in den Ratgebern pflegen (jeder Ratgeber einmal pro Woche)
 # Aufruf aus tages-update.yml (kein eigener Zeitplan) oder von Hand. Stopp: dropship/NEUIMPORT-PRUEFEN-FREI.txt bzw. KATEGORIEN-NACHZIEHEN-FREI.txt bzw. RATGEBER-LISTEN-FREI.txt löschen.
@@ -55,6 +55,7 @@ jobs:
       - name: Tests (nachgestelltes Shopify, kein Netz)
         run: |
           node automation/lib/gold_angaben_test.mjs
+          node automation/lib/auswahl_deutsch_test.mjs
           node automation/neuimport_pruefen_test.mjs
           node automation/kategorien_nachziehen_test.mjs
           node automation/ratgeber_listen_test.mjs

@@ -62,3 +62,7 @@ for f in gmclese.mjs gmcbild.py gal2.py bildkl.py landblatt.mjs landblatt.py gpt
 for f in gold7.json gold8.json gold9.json led2.json wirkhand.json wirk3.json wirk4.json karat27_hand.json bruch_job.json wirkrest_tit.json wirkh_tit.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in tagweg-vorher.jsonl kollordne-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl optname-vorher.jsonl karat27-vorher.jsonl varbild-weg-vorher.jsonl kat-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 # entwurf-vorher.jsonl nicht: enthaelt Artikel ohne Nachweis
+# Ergaenzung 27.12. spaeter Nachmittag 2: Auswahlnamen, Gewichte in kg, Malsets, Artikelseiten der ChatGPT-Besucher
+for f in landprod.mjs landprodblatt.py optwort.py optreg.py uhrreg.py optbild.py wertblatt.py wahlvoll.mjs ersetz1.mjs skuname.py pfund.py malbau.py blattliste.py wb3.py mut_gold.py mut_wahl.py; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in land5.json land6.json land7.json skuopt.json skuopt2.json wb1.json wb3.json optreg_job.json milan_job.json wahlvoll_plan.json pfund_live.json malen_q2.json mal_tit.json band1.json band2.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in tagweg-vorher.jsonl kollordne-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl optname-vorher.jsonl karat27-vorher.jsonl kat-vorher.jsonl entwurf-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
