@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 08:17 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 08:29 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **1'007**
-- Optionen mit englischen Werten (Kandidaten): 33
-- Optionen übersetzt: **1** · Werte übersetzt: **1**
+- Produkte gesehen: **1'839**
+- Optionen mit englischen Werten (Kandidaten): 44
+- Optionen übersetzt: **2** · Werte übersetzt: **2**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 51
+- Werte mit unbekanntem Wort (unverändert): 66
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 5
 - übersprungen «kleidungsstueck-im-wert»: 1
@@ -70,5 +70,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`degrees` 8, `rope` 8, `asian` 5, `×` 4, `hollow` 3, `maserung` 2, `lotus` 2, `european` 2, `heather` 2, `label` 2, `stiletto` 2, `⟨satzbau:material-vor-farbe⟩` 2, `raw` 2, `⟨satzbau:nomen-vor-farbe⟩` 1, `helles` 1, `first` 1, `layer` 1, `pig` 1, `eight` 1, `skin` 1, `kaki` 1, `blume` 1, `2black` 1, `slabstone` 1, `size` 1, `code` 1, `fluorescent` 1, `smoky` 1, `bean` 1, `flour` 1, `purplish` 1, `traceless` 1, `⟨satzbau:adjektiv-vor-nomen⟩` 1, `palm` 1, `seidenweiss` 1, `butterfly` 1, `powder` 1, `covered` 1, `avocado` 1, `carbon` 1, `5cmlength120cm` 1, `rice` 1
+`degrees` 8, `rope` 8, `asian` 5, `×` 4, `hollow` 3, `maserung` 2, `kaki` 2, `lotus` 2, `european` 2, `heather` 2, `label` 2, `stiletto` 2, `⟨satzbau:material-vor-farbe⟩` 2, `raw` 2, `pinseltasche` 2, `⟨satzbau:nomen-vor-farbe⟩` 1, `helles` 1, `first` 1, `layer` 1, `pig` 1, `eight` 1, `skin` 1, `blume` 1, `2black` 1, `slabstone` 1, `size` 1, `code` 1, `fluorescent` 1, `smoky` 1, `bean` 1, `flour` 1, `purplish` 1, `traceless` 1, `⟨satzbau:adjektiv-vor-nomen⟩` 1, `palm` 1, `seidenweiss` 1, `butterfly` 1, `powder` 1, `covered` 1, `avocado` 1, `carbon` 1, `5cmlength120cm` 1, `rice` 1, `tea` 1, `extended` 1, `packaginggray` 1, `obsidian` 1, `neutraler` 1, `state` 1, `nail` 1, `tip` 1, `6pcs18` 1, `6pcs19` 1, `6pcs20` 1, `flash` 1, `lovers` 1, `sweet` 1, `cool` 1, `hot` 1
 
