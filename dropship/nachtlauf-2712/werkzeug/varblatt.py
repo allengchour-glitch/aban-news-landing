@@ -1,23 +1,24 @@
-# python3 varblatt.py vu.json ziel.png groesse spalten [handle-teil …] : je Auswahlwert das Variantenbild mit Namen
-import sys,json,urllib.request,io,textwrap
+# Bild je Ausfuehrung: python3 varblatt.py ziel.png groesse handle …   (liest live ueber varbild.json von varjson.mjs)
+import sys,json,urllib.request,io,textwrap,subprocess
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont
-A=json.load(open(sys.argv[1]));z,s,n=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);W=sys.argv[5:]
-A=[a for a in A if not W or any(w in a['h'] for w in W)]
+z,s,H=sys.argv[1],int(sys.argv[2]),sys.argv[3:]
+J=json.loads(subprocess.run(['/opt/node22/bin/node','varjson.mjs']+H,capture_output=True,text=True).stdout)
+F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',11);N=max(4,min(12,1500//(s+4)))
 def hol(u):
-    try:return urllib.request.urlopen(urllib.request.Request((u+'&width=360' if '?' in u else u),headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read()
-    except Exception:return None
-F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',11);T=26
-Z=[];
-for a in A:Z.append(('T',a['t']));Z+=[('Z',a['B'][i:i+n]) for i in range(0,len(a['B']),n)]
-H=sum(16 if k=='T' else s+T+4 for k,_ in Z);C=Image.new('RGB',(n*(s+4),H),'white');D=ImageDraw.Draw(C);y=0
-U=[b[1] for k,v in Z if k=='Z' for b in v if b[1]]
-with ThreadPoolExecutor(10) as E:M=dict(zip(U,E.map(hol,U)))
-for k,v in Z:
-    if k=='T':D.text((2,y+1),v,fill='red',font=F);y+=16;continue
-    for c,(name,u) in enumerate(v):
-        b=M.get(u)
-        if b:im=Image.open(io.BytesIO(b)).convert('RGB');im.thumbnail((s,s));C.paste(im,(c*(s+4),y))
-        D.multiline_text((c*(s+4)+1,y+s),'\n'.join(textwrap.wrap(name,max(8,s//6))[:2]),fill='black',font=F)
-    y+=s+T+4
+    if not u:return None
+    for _ in range(2):
+        try:return Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(u+('&' if '?' in u else '?')+f'width={s*2}',headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())).convert('RGB')
+        except Exception:pass
+A=[(x['h'],v) for x in J for v in x['v']]
+with ThreadPoolExecutor(12) as P:R=list(P.map(lambda a:hol(a[1]['b']),A))
+rows=0;pos=[];last=None;c=0
+for h,v in A:
+    if h!=last or c==N:rows+=1;c=0;last=h
+    pos.append((c,rows-1));c+=1
+C=Image.new('RGB',(N*(s+4),rows*(s+34)),'white');D=ImageDraw.Draw(C)
+for (h,v),im,(c,r) in zip(A,R,pos):
+    x,y=c*(s+4),r*(s+34)
+    if im:im.thumbnail((s,s));C.paste(im,(x,y))
+    for i,q in enumerate(textwrap.wrap(f"{v['i']}: {v['t']}",max(10,s//6))[:2]):D.text((x+1,y+s+2+i*13),q,fill='black' if im else 'red',font=F)
 C.save(z);print(C.size)

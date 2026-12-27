@@ -37,3 +37,9 @@ for f in ../kat/AUFTRAG_KAT.md ../kat/katsetzen.mjs ../kat/katbau.py; do [ -f $f
 for f in rest5.json wid_t.json seo_setz9.json kat_job.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
 for f in dro-vorher.jsonl kat-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 mkdir -p $Z/franzoesisch-fasnacht; for f in bauen.py setzen.mjs fr.json; do cp $S/frfas/$f $Z/franzoesisch-fasnacht/; done
+# Ergaenzung 27.12. nachmittags: Name gegen Foto (388 Artikel), Auswahl benannt, Farbe im Namen, Bereiche nachgetragen
+for f in vonhand.py frtext.mjs cjvoll.mjs gkver.py gkent.py gkbau.py pzprep.mjs pzblatt.py pzwahl.py pzpruef.py AUFTRAG_PZ.md farbtitel.py farbweg.py farbfix.py markneu.py markfast.py geplant.mjs varbild.mjs varjson.mjs varblatt.py varweg.mjs weg_idx.mjs skufix.mjs kltafel.py klbau.py h1bau.py h23bau.py gen59.py katfind.mjs optname.mjs seite.cjs schreib.sh topf2.mjs; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in gkdiff.mjs tagplus.mjs tagneu.mjs bereichplus.mjs menue.mjs ohneheim.py heim.py katdiff.mjs; do [ -f ../kat/$f ] && cp ../kat/$f $Z/werkzeug/kategorien/; done
+for f in gk_job.json farb_live.json gen59_tit.json h1_tit.json h23_tit.json kl_tit.json h1_kat.json h23_kat.json kl_kat.json on27.json skufix1.json h1_vw.json h23_vw.json q2_tit.json q2_kat.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+for f in varweg-vorher.jsonl skufix-vorher.jsonl optname-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl kat-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in um_l.json bplus_l.json heim_l.json gkd_l.json plus2.json; do [ -f ../kat/$f ] && gzip -9 -n -c ../kat/$f > $Z/sicherung/$f.gz; done

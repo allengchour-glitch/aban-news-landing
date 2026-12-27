@@ -7,7 +7,8 @@
  *
  * TROCKENLAUF IST VORGABE. LIVE=1 schreibt, aber nur mit der Datei dropship/KATEGORIEN-NACHZIEHEN-FREI.txt (löschen = Stopp).
  * Schalter: TAGE=5 (nur Artikel, die in dieser Zeit angelegt wurden) · MAX=6000 Artikel je Lauf, neueste zuerst · PRAEFIX=r- (nur Kategorien mit dieser Kennung)
- * Die Regeln hängen an der Umgebung: MODE_BEREICHE, SCHMUCK, BEREICH_DATEI … (siehe lib/kategorien.mjs), darum zwei Aufrufe im Workflow.
+ * Die Regeln für Mode und Schmuck hängen an der Umgebung: MODE_BEREICHE, SCHMUCK (siehe lib/kategorien.mjs). BEREICHE=alle nimmt stattdessen die
+ * Bereichsdateien (Beauty, Wohnen, Tiere, Spielzeug, Sport, Auto, Handy, Computer …); darum zwei Aufrufe im Workflow.
  * Exit 0 = gut, 1 = Fehler beim Lesen oder Schreiben.
  */
 import { existsSync } from 'node:fs';
@@ -15,8 +16,13 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { KATEGORIEN, gehoertIn } from './lib/kategorien.mjs';
 import { plusTags } from './lib/kategorien_nachziehen.mjs';
+import { baueBereich, ladeBereich } from './lib/bereich_taxonomie.mjs';
 
 const Q = `query($q:String!,$c:String){products(first:100,after:$c,query:$q,sortKey:CREATED_AT,reverse:true){pageInfo{hasNextPage endCursor} nodes{id handle title productType tags g:metafield(namespace:"mm-google-shopping",key:"google_product_category"){value}}}}`;
+
+/** Alle Bereiche ausser Schmuck & Uhren (den deckt der Aufruf mit SCHMUCK=1 ab; dort gibt es Kategorien ohne Sammlung) */
+export const BEREICHE = ['auto', 'beauty', 'computer', 'handy', 'haus-bau', 'hobby-party', 'rucksaecke', 'spielzeug', 'sport', 'sportschuhe', 'tiere', 'unterhaltung', 'wohnen'];
+export const bereichKategorien = (namen = BEREICHE) => namen.flatMap(datei => baueBereich({ datei, gruppen: ladeBereich(datei).gruppen.map(g => g.handle), praefix: 'b-' }));
 
 export async function lauf({ gql, live = false, tage = 5, max = 6000, praefix = '', jetzt = new Date(), kategorien = KATEGORIEN, frei = true, log = console.log }) {
   if (live && !frei) { log('Freigabedatei fehlt: kein Schreiblauf.'); return { ok: true, artikel: 0, gesetzt: 0, fehler: 0, gestoppt: true }; }
@@ -55,7 +61,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const a = await fetch(`https://${shop}/admin/oauth/access_token`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(30000), body: JSON.stringify({ client_id: (process.env.SHOPIFY_CLIENT_ID || '').trim(), client_secret: shopifyClientSecret(), grant_type: 'client_credentials' }) });
     const tok = (await a.json().catch(() => ({}))).access_token;
     if (!tok) throw new Error(`Zugang zu Shopify: HTTP ${a.status}`);
-    const r = await lauf({ gql: (q, v) => shopifyGql(shop, '2025-10', tok, q, v), live: process.env.LIVE === '1', tage: Number(process.env.TAGE || 5), max: Number(process.env.MAX || 6000), praefix: process.env.PRAEFIX || '', frei: existsSync(resolve(wurzel, 'dropship/KATEGORIEN-NACHZIEHEN-FREI.txt')) });
+    const r = await lauf({ gql: (q, v) => shopifyGql(shop, '2025-10', tok, q, v), live: process.env.LIVE === '1', tage: Number(process.env.TAGE || 5), max: Number(process.env.MAX || 6000), kategorien: process.env.BEREICHE ? bereichKategorien(process.env.BEREICHE === 'alle' ? BEREICHE : process.env.BEREICHE.split(',')) : KATEGORIEN, praefix: process.env.PRAEFIX || '', frei: existsSync(resolve(wurzel, 'dropship/KATEGORIEN-NACHZIEHEN-FREI.txt')) });
     process.exit(r.ok ? 0 : 1);
   } catch (e) { console.error('ABBRUCH', String(e.message).slice(0, 300)); process.exit(1); }
 }

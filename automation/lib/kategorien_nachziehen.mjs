@@ -4,11 +4,23 @@
  */
 const KEIN_KLEID = /nachthemd|bademantel|(?<!volant)(?<!falten)(?<!tüll)(?<!plissee-)rock(?!teil)|kleidungs|bekleid|verkleid|kleiderb|kleiders/i;
 
+/** Bereiche (Beauty, Wohnen, Tiere …): Stichproben vom 27.12.2026, wo die Regel trifft, der Name aber etwas anderes sagt */
+const GEGEN = {
+  'sort-gesichtscreme-serum': /gesichtsschild|stab\b|gerät|roller|bürste/i, 'sort-gesichtscremes-lotionen': /gesichtsschild|stab\b|gerät|roller|bürste/i,
+  'sort-make-up-sets': /gerät|radiofrequenz|massage/i, 'sort-deko-objekte-accessoires': /wickel|fussst/i, 'sort-tier-kauspielzeug': /bett|kissen|decke|matte/i,
+  'sort-puzzles-3d-holz': /klemmbau|baustein/i, 'sort-puzzles-holz': /klemmbau/i, 'sort-tastaturen': /halterung|reinig|abdeckung|ablage/i, 'sort-tastaturen-kabellos': /halterung|reinig|abdeckung|ablage/i,
+  'sort-nagellack-gel-lack': /lampe|schüttel|trocknung|entferner/i, 'sort-tier-geschirre': /jacke|mantel|weste\b.*kühl/i, 'sort-baby-zubehoer-geschenke': /anzug|babydoll|strampler|\bbody|kleid|hose/i,
+  'sort-smartwatches': /armband für|uhrenarmband|schutzfolie|ladekabel|ladestation|hülle/i, 'sort-beamer-heimprojektoren': /leinwand|halter|stativ|sternen/i,
+};
+const MUSS = { 'sort-velotaschen-rucksaecke': /velo|fahrrad|lenker|rahmen|sattel|bike|gepäckträger/i };
+
 /** true = die Regel trifft zwar, der Name spricht aber dagegen */
 export function fremd(tag, titel) {
   const t = String(titel || '');
+  if (GEGEN[tag]?.test(t) || (MUSS[tag] && !MUSS[tag].test(t))) return true;
   if (/^sort-damen-roecke/.test(tag)) return /kleid/i.test(t);
-  if (/^sort-damen-kleider/.test(tag)) return !/kleid|robe|abaya|dirndl/i.test(t) || KEIN_KLEID.test(t);
+  // «Kleid mit Stufenrock» ist ein Kleid: nur der Teil vor «mit» sagt, was es ist (27.12.2026)
+  if (/^sort-damen-kleider/.test(tag)) return !/kleid|robe|abaya|dirndl/i.test(t) || KEIN_KLEID.test(t.split(/\s+mit\s+/i)[0]);
   if (tag === 'sort-schmuck') return /kleid|hemd|schleife|tasche/i.test(t);
   return false;
 }

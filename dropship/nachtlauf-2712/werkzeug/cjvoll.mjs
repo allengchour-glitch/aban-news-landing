@@ -1,0 +1,4 @@
+// Datenblatt eines CJ-Artikels lesen: node cjvoll.mjs sku=CJ… | pid=…   (nur lesen)
+import {cjToken} from '../cjw/lib/cj_token.mjs';const T=await cjToken();const [k,v]=process.argv[2].split('=');
+const r=await fetch(`https://developers.cjdropshipping.com/api2.0/v1/product/query?${k==='sku'?'productSku':'pid'}=${v}`,{headers:{'CJ-Access-Token':T}});const j=await r.json();const d=j.data;console.log(j.code,j.message,'Rest',j.pointsInfo?.remaining);
+if(d){console.log(d.pid,'|',d.productNameEn,'|',d.materialNameEn,'|',d.packingNameEn,'| Gewicht',d.productWeight);console.log((d.description||'').replace(/<img[^>]+>/g,'[Bild]').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').slice(0,+process.argv[3]||1800));for(const x of d.variants.slice(0,40))console.log(x.variantSku,'|',x.variantKey,'|',x.variantLength+'×'+x.variantWidth+'×'+x.variantHeight,'|',x.variantWeight+' g')}

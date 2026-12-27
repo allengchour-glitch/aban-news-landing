@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { fremd, plusTags } from './lib/kategorien_nachziehen.mjs';
-import { lauf } from './kategorien_nachziehen.mjs';
+import { lauf, BEREICHE, bereichKategorien } from './kategorien_nachziehen.mjs';
 import { KATEGORIEN, gehoertIn } from './lib/kategorien.mjs';
 let n = 0; const ok = (a, t) => { n++; assert.ok(a, t); }, gl = (a, b, t) => { n++; assert.deepEqual(a, b, t); };
 const P = (title, g, tags = []) => ({ id: 'gid://' + title, handle: title.toLowerCase(), title, g, tags, productType: '' });
@@ -16,6 +16,15 @@ ok(T('Reflektierendes Hundehalsband', TIER).includes('sort-hunde')); ok(T('Verst
 { const x = T('Halsband für Hunde und Katzen', TIER); ok(x.includes('sort-katzen') && x.includes('sort-hunde'), 'für beide Tiere: in beiden Kategorien'); } gl(T('Damen-Sweatshirt für Hundebesitzerinnen', 'Apparel & Accessories > Clothing > Shirts & Tops').includes('sort-hunde'), false);
 ok(!T('Reflektierendes Hundehalsband', TIER, ['sort-hunde']).includes('sort-hunde'), 'vorhandener Tag wird nicht doppelt gesetzt');
 gl(plusTags([P('X', null, ['a'])], [{ tag: 'a' }, { tag: 'b' }, { tag: 'b' }, {}], () => true).map(x => x.plus), [['b']]);
+ok(!fremd('sort-damen-kleider', 'Kleid mit Stufenrock')); ok(!fremd('sort-damen-kleider', 'Neckholder-Kleid mit weitem Rock')); ok(fremd('sort-damen-kleider', 'Rock mit Kleiderbügel'));
+// Bereiche: Lücke vom 27.12.2026 (4 871 Artikel ohne Beauty-, Wohn-, Tier- … Kategorie)
+{ const B = bereichKategorien(); ok(B.length > 500, 'alle Bereichsdateien gebaut'); ok(B.every(k => /^sort-/.test(k.tag) && String(k.id).startsWith('b-'))); ok(BEREICHE.length === 13 && !BEREICHE.includes('schmuck-uhren'));
+  const F = (t, g, tags) => plusTags([P(t, g, tags)], B, gehoertIn)[0]?.plus ?? [];
+  ok(F('Matter Lippenstift mit Applikator', 'Health & Beauty > Personal Care > Cosmetics > Makeup > Lip Makeup > Lipstick').includes('sort-lippenstifte'), 'Lippenstift');
+  ok(F('Hundepullover mit Streifen', 'Animals & Pet Supplies > Pet Supplies > Dog Supplies > Dog Apparel').includes('sort-tier-pullover'), 'Hundepullover');
+  ok(!F('Hundepullover mit Streifen', 'Animals & Pet Supplies > Pet Supplies > Dog Supplies > Dog Apparel', ['sort-tier-pullover']).includes('sort-tier-pullover')); }
+ok(fremd('sort-nagellack-gel-lack', 'Nagellack-Trocknungslampe 120 W')); ok(!fremd('sort-nagellack-gel-lack', 'Farbiger Nagellack')); ok(fremd('sort-velotaschen-rucksaecke', 'Rucksack mit Klappe')); ok(!fremd('sort-velotaschen-rucksaecke', 'Velo-Handytasche'));
+ok(fremd('sort-tier-kauspielzeug', 'Hundebett mit Kopfteil und Knochenkissen')); ok(fremd('sort-smartwatches', 'Uhrenarmband für Apple Watch'));
 // Ablauf mit nachgestelltem Shopify
 const shop = (seiten, fehler = {}) => { const ruf = []; return { ruf, gql: async (q, v) => { ruf.push([q, v]); if (/^mutation/.test(q)) { if (fehler.wirft) throw new Error('weg'); const r = {}; for (const k of Object.keys(v).filter(k => k[0] === 'i')) r['a' + k.slice(1)] = { userErrors: fehler.nr === +k.slice(1) ? [{ message: 'nein' }] : [] }; return r; } const i = v.c ? +v.c : 0; return { products: { pageInfo: { hasNextPage: i < seiten.length - 1, endCursor: String(i + 1) }, nodes: seiten[i] } }; } }; };
 const N = t => ({ ...P(t, null), g: { value: TIER } }), kat = [{ id: 'hunde', tag: 'sort-hunde', einschluss: /hund/i }, { id: 'r-x', tag: 'sort-r', einschluss: /./ }], leise = () => {};

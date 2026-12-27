@@ -32,6 +32,19 @@ Auftrag des Besitzers (26.12.): «shop sachen, webseite optimierung das wichtigs
 
 Dazu 964 Grössentabellen als echter Text statt als Bild und zehn Artikel mit Grössen unter «Farbe».
 
+**Nachmittag 27.12. (Name gegen Foto, Auswahl, Farben, Bereiche):**
+
+| Fehler | Umfang | behoben |
+|---|---|---|
+| Name passt nicht zum Foto («Hundepullover» ist eine Grillpfanne, «Tragbarer Härter» eine Dockingstation), Text ebenso | 388 von 2 613 geprüften, dazu 96 Kleidungsstücke (56 «Röcke» waren Kleider) | alle, Name, Text, Kategorie und meist ein besseres Titelbild |
+| Name nennt eine Farbe, obwohl mehrere wählbar sind | 648 | 648, Farbe aus dem Namen genommen |
+| Auswahl aus Codes («SKU7», «Modell 13», «Star6») | rund 90 Artikel | am Bild der Ausführung benannt («Lavendel, Papier hellgrün») |
+| **Bereiche Beauty, Wohnen, Tiere, Spielzeug, Sport, Auto, Handy, Computer nie nachgetragen:** der Lauf vom Vormittag deckte nur Mode, Schmuck und Rucksäcke | 4 776 Artikel, 6 629 Zuordnungen | alle eingetragen, der tägliche Lauf nimmt sie jetzt mit (`BEREICHE: alle`) |
+| Artikel ganz ohne Menü-Kategorie | 1 402 von 67 398 | 407 über die nächsten Nachbarn (Titel und Bild) eingeordnet, Rest offen |
+| Google- und Shop-Kategorie widersprechen sich grob | 434 von 1 558 Widersprüchen | 434 |
+| Bestellnummer ohne Stecker-Angabe bei Geräten mit US- und EU-Variante | 4 | 4 auf die EU-Ausführung gestellt |
+
+
 ## Wie es ging
 
 - **Bildmodell statt Augen:** SigLIP2 (mehrsprachig, läuft ohne Netz) hat 68 571 Titelbilder in Zahlen übersetzt. Damit findet man in Minuten «Bild sieht aus wie ein Karton», «Titel sagt Rock, Bild zeigt Kleid» oder «ähnelt Marke X». Jeder Treffer wurde danach am Bild angesehen. Werkzeuge: `werkzeug/bildmodell/`.
@@ -67,3 +80,7 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 10. **Nur eintragen, nie automatisch entfernen:** Von 2 950 Vorschlägen zum Entfernen war ein Teil falsch (Kleider ohne das Wort «Damen»). Entfernt wurde nur bei den 66 Artikeln mit berichtigter Kategorie.
 11. **Wer importiert, ordnet ein:** Seit dem letzten Lauf über den ganzen Katalog kamen 13 774 Artikel ohne Kategorie-Tags dazu. Ein Lauf, der nur auf Zuruf fährt, ist kein Schutz.
 12. Kopien von Uhren verraten sich im Kleingedruckten auf dem Zifferblatt. Auf dichten Bögen sieht man es nicht; Texterkennung bei 1000 Pixeln findet es.
+13. **«Alle Kategorien eingetragen» war falsch:** Die Regeln liegen in zwei Teilen, der zweite (Bereichsdateien) braucht einen eigenen Schalter. Nach dem Eintragen immer zählen, wie viele Artikel noch in keiner Menü-Kategorie stehen (`werkzeug/kategorien/ohneheim.py`), nicht nur, wie viele man eingetragen hat.
+14. **Codes in der Auswahl lassen sich lesen:** Jede Ausführung hat ein eigenes Bild. `varblatt.py` stellt sie nebeneinander, danach heisst «SKU7» «Vergissmeinnicht, Papier beige».
+15. Die Nummer im Bild kann der Nummer der Ausführung widersprechen (Rouge Nr. 1 und Nr. 3 vertauscht): zuerst Bild und Bestellnummer vergleichen, dann benennen.
+16. Ein Helfer schlägt auch dann einen Wert vor, wenn ihm ein Bild fehlt (Gusseisentopf, drei von vierzehn Grössen falsch). Vorschläge für die Auswahl immer gegen die Bestellnummer prüfen.

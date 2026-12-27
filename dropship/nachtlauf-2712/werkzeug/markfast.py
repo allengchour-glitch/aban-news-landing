@@ -1,0 +1,31 @@
+# fast richtige Markennamen im gelesenen Bildtext (Abstand 1 bei 5-7, bis 2 ab 8 Buchstaben)
+import json,re,glob,collections
+B='/tmp/claude-0/s/427061884732/scratchpad/gmc/';T=json.load(open(B+'titel_jetzt.json'));ENT={x[0] for f in glob.glob(B+'marke_entwurf*.json') for x in json.load(open(f))}
+M='ROLEX OMEGA PATEKPHILIPPE AUDEMARS PIGUET CARTIER HUBLOT TISSOT CASIO GSHOCK SEIKO BREITLING TAGHEUER LONGINES PANERAI TUDOR JAEGER VACHERON CHOPARD BVLGARI BULGARI MONTBLANC ARMANI MICHAELKORS LACOSTE HUGOBOSS GUCCI CHANEL PRADA FENDI VERSACE HERMES LOUISVUITTON VUITTON BURBERRY BALENCIAGA GIVENCHY VALENTINO CELINE LOEWE MIUMIU TORYBURCH LONGCHAMP SUPREME OFFWHITE ADIDAS REEBOK JORDAN YEEZY CONVERSE ASICS NEWBALANCE SKECHERS TIMBERLAND CROCS BIRKENSTOCK SALOMON COLUMBIA NORTHFACE THENORTHFACE PATAGONIA CANADAGOOSE MONCLER CHAMPION CARHARTT DICKIES WRANGLER TOMMYHILFIGER HILFIGER CALVINKLEIN RALPHLAUREN ABERCROMBIE HOLLISTER DISNEY MARVEL POKEMON HELLOKITTY SANRIO BARBIE NINTENDO PLAYSTATION AIRPODS DYSON PHILIPS GILLETTE ORALB MAYBELLINE LOREAL LANCOME CLINIQUE FENTY KYLIE TIFFANY PANDORA SWAROVSKI VANCLEEF ARPELS CHROMEHEARTS WESTWOOD PLAYBOY STARBUCKS REDBULL HARLEYDAVIDSON FERRARI PORSCHE LAMBORGHINI MERCEDES TOYOTA CATERPILLAR STANLEY KIPLING SAMSONITE SWISSGEAR WENGER VICTORINOX KANKEN HERSCHEL EASTPAK RAYBAN OAKLEY UNDERARMOUR LULULEMON GYMSHARK STUSSY BAPE MOSCHINO KENZO FERRAGAMO BOTTEGA VENETA GOYARD LEVIS DIESEL FOSSIL SWATCH SAMSUNG HUAWEI XIAOMI PANASONIC MAKITA MILWAUKEE DEWALT BOSCH DUREX DUPONT ZIPPO DUNHILL SUPERDRY NAPAPIJRI ELLESSE UMBRO MIZUNO LOTTO KAPPA SPEEDO TEFAL THERMOMIX NESPRESSO KITCHENAID SMEG BABOLAT WILSON YONEX TITLEIST CALLAWAY'.split()
+def d(a,b,m):
+    if abs(len(a)-len(b))>m:return 9
+    p=list(range(len(b)+1))
+    for i,x in enumerate(a,1):
+        q=[i]
+        for j,y in enumerate(b,1):q.append(min(p[j]+1,q[-1]+1,p[j-1]+(x!=y)))
+        p=q
+        if min(p)>m:return 9
+    return p[-1]
+AUS=set('CHAMPIONS CLASSIC PRIDE BRANDED BRAND CROSS CROWN CASINO CASTO JACKET MARBLE MARVELL TUTOR STORE TODAY BASIC CARRIER CARTER HARMES THERMES HERMS SHEERS PANDA PANDAS WATSON NELSON WILSO SWITCH SWATCHES STUDY DISPLAY PHILIP PHILLIPS JORDEN COLOMBIA PLAYBOYS ROLLER RELAX BOTTLE BOTTEL BOTTEGE VALENTINE VALENTINES VALENTIN BARBER BARBE FINDI FEND SONDI PRADO PRADE CHANNEL CHANNELS CHANGE CELLINE CLINE CELIN LOWE LOEW GUCI KAPPAS TOTTO MOTTO COTTO COTTON KENZA ZIPPER ZIPPERS'.split())
+Z=collections.defaultdict(list);K={}
+for f in glob.glob(B+'mo/ocr_*.jsonl'):
+    for l in open(f,encoding='utf8'):
+        r=json.loads(l)
+        if r['h'] in ENT or r['h'] not in T:continue
+        for t,c in r['z'] or []:
+            if c<.75 or len(t)>26:continue
+            for w in {re.sub(r'[^A-Z]','',t.upper())}|{re.sub(r'[^A-Z]','',x) for x in t.upper().split()}:
+                if len(w)<5 or w in AUS:continue
+                if w not in K:
+                    K[w]=None
+                    for b in M:
+                        m=1 if len(b)<8 else 2
+                        if w!=b and w[0]==b[0] and d(w,b,m)<=m:K[w]=b;break
+                if K[w]:Z[(K[w],w)].append((r['h'],t))
+for (b,w),L in sorted(Z.items()):print(b,'|',w,'|',len({h for h,_ in L}),'|',' ; '.join(f"{h[-6:]} {T[h][:26]}" for h in list(dict.fromkeys(h for h,_ in L))[:3]))
+json.dump({w:[b,sorted({h for h,_ in L})] for (b,w),L in Z.items()},open(B+'mo/fast.json','w'))

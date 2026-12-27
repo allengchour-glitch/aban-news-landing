@@ -1,0 +1,9 @@
+// Fehlende Kategorie-Tags eines Bereichs ueber den ganzen Katalog: SCHMUCK=1 BEREICH_DATEI=x BEREICH_GRUPPEN=… BEREICH_PRAEFIX=b- node bereichplus.mjs ziel.json
+import fs from 'fs';const S='/tmp/claude-0/s/427061884732/scratchpad/';const {KATEGORIEN,gehoertIn}=await import('../wtsg/automation/lib/kategorien.mjs');const {plusTags}=await import('../wtsg/automation/lib/kategorien_nachziehen.mjs');
+const P=JSON.parse(fs.readFileSync(S+'kat/voll.json','utf8')).produkte;const L=JSON.parse(fs.readFileSync(S+'kat/um.json.live','utf8'));const K=JSON.parse(fs.readFileSync(S+'kat/koll.json','utf8'));
+const LIVE=new Set(K.flatMap(c=>(c.ruleSet?.rules||[]).filter(r=>r.column==='TAG').map(r=>r.condition)));
+const E=new Set(fs.readFileSync(S+'kat/entwurf_h.txt','utf8').split('\n'));const N=P.filter(p=>!E.has(p.handle)).map(p=>L[p.handle]?{...p,title:L[p.handle].title,productType:L[p.handle].productType,tags:L[p.handle].tags,g:L[p.handle].g}:p);
+const pr=process.env.BEREICH_PRAEFIX;const k=KATEGORIEN.filter(x=>String(x.id).startsWith(pr));const ohne=[...new Set(k.map(x=>x.tag))].filter(t=>!LIVE.has(t));
+const R=plusTags(N,k.filter(x=>LIVE.has(x.tag)),gehoertIn);const O=fs.existsSync(process.argv[2])?JSON.parse(fs.readFileSync(process.argv[2],'utf8')):{};let n=0;const C={};for(const x of R){const o=O[x.handle]??={id:x.id,t:x.title,plus:[]};for(const t of x.plus)if(!o.plus.includes(t)){o.plus.push(t);n++;C[t]=(C[t]||0)+1}}
+fs.writeFileSync(process.argv[2],JSON.stringify(O));const hat=N.filter(p=>k.some(x=>p.tags.includes(x.tag))).length;
+console.log(process.env.BEREICH_DATEI,'Kategorien',k.length,'ohne Sammlung',ohne.length,'Artikel schon drin',hat,'neu',R.length,'Zuordnungen',n,'|',Object.entries(C).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([a,b])=>a.replace('sort-','')+' '+b).join(', '));
