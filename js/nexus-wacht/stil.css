@@ -68,3 +68,62 @@ body.ruhig .w-karte,body.ruhig .w-pfeile i{animation:none}@media(prefers-reduced
 
 /* v2.1: Hochformat – die v2-Regel oben (bottom:158px+ru) schlug per Kaskade die Hochformat-Regel (top:35%); Hinweiszeile jetzt über dem Bau-Menü, wenn der Bildschirm hoch genug ist */
 @media(max-aspect-ratio:1/1) and (min-height:700px){.w-hud .h-hinweis{bottom:calc(366px + var(--u))}}
+
+/* Gebietskarte: alle sechs Ziele bleiben sichtbar, die Mitte zeigt die 3D-Welt. */
+.r-karte.blatt{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.r-karte.blatt .r-gebiete{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;overflow:visible;margin:0;padding:0 0 4px}
+.r-karte.blatt .r-gebiete button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:4px 2px;gap:1px;text-align:center;font-size:clamp(12px,1.42vw,16px)}
+.r-karte.blatt .r-gebiete .zu{background:#261e40f5;color:#dfd9f7;opacity:1}
+.r-karte.blatt .r-gebiete .z{font-size:15px}
+.w-einsaetze button.r-lauf.zu{opacity:1;background:#201939ed;color:#e8e1f7}
+.w-einsaetze button.r-lauf.chef.zu{background:#4c183eed}
+.r-karte.blatt .r-leiste .knopf{min-width:0;white-space:normal;line-height:1.1}
+@media(max-width:960px){
+  .r-karte.blatt .r-gebiete{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 6px}
+  .r-karte.blatt .r-gebiete button{min-height:44px;border-radius:14px;font-size:clamp(12px,2.8vw,16px)}
+  .r-karte.blatt .r-gebiete small{font-size:12px;line-height:1}
+}
+@media(max-aspect-ratio:1/1){
+  .r-karte.blatt{padding:calc(12px + var(--s)) calc(12px + var(--r)) calc(14px + var(--u)) calc(12px + var(--l))!important;gap:10px}
+  .r-karte.blatt .r-leiste{gap:8px}
+  .r-karte.blatt .r-leiste .reihe{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .r-karte.blatt .r-leiste .knopf{font-size:clamp(12px,3vw,16px);padding:5px 2px}
+  .r-karte.blatt .r-rang{display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .r-karte.blatt .r-rang b{font-size:18px}
+  .r-karte.blatt .r-rang span{font-size:13px;text-align:right}
+  .r-karte.blatt .w-einsaetze{gap:10px}
+  .r-karte.blatt .w-einsaetze button.r-lauf{min-height:clamp(76px,11vh,104px);padding:8px 4px;align-content:center;gap:3px;border-radius:18px;border-width:3px;box-shadow:0 4px var(--ink)}
+  .w-einsaetze button.r-lauf .nr{font-size:12px;left:7px;top:5px}
+  .w-einsaetze button.r-lauf>.z{font-size:20px}
+  .w-einsaetze button.r-lauf b{font-size:clamp(14px,3.6vw,19px)}
+  .w-einsaetze button.r-lauf small{font-size:12px;line-height:1.1}
+  .w-einsaetze button.r-lauf .prismen{font-size:15px}
+  .w-einsaetze button.r-lauf.zu .prismen{display:none}
+  .r-karte.blatt .w-einsaetze .chef{grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:9px;min-height:58px}
+  .w-einsaetze .chef .prismen{grid-column:1/-1}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){
+  .r-karte.blatt .r-gebiete{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .r-karte.blatt .r-gebiete button{font-size:clamp(10px,1.65vw,13px);min-height:42px;border-width:2px}
+  .r-karte.blatt .w-einsaetze{gap:6px}
+  .r-karte.blatt .w-einsaetze button.r-lauf{padding-inline:3px;min-width:0}
+  .w-einsaetze button.r-lauf b{font-size:clamp(12px,1.8vw,16px)}
+}
+@media(min-aspect-ratio:1/1) and (max-width:900px){
+  .r-karte.blatt .r-leiste{gap:6px;flex-direction:row;align-items:center}
+  .r-karte.blatt .r-leiste .reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;min-width:0;gap:6px}
+  .r-karte.blatt .r-leiste .knopf{padding:4px 2px;gap:3px;font-size:13px}
+  .r-karte.blatt .r-rang b{font-size:16px}
+  .r-karte.blatt .r-rang span{display:none}
+}
+@media(min-aspect-ratio:1/1) and (max-width:680px){
+  .r-karte.blatt .r-rang{display:none}
+  .r-karte.blatt .r-gebiete button{font-size:clamp(9px,1.7vw,12px)}
+  .r-karte.blatt .w-einsaetze button.r-lauf small{font-size:11px}
+}
+@media(max-height:660px) and (max-aspect-ratio:1/1){
+  .r-karte.blatt{gap:6px}
+  .r-karte.blatt .w-einsaetze button.r-lauf{min-height:65px;padding:5px 3px}
+  .r-karte.blatt .w-einsaetze button.r-lauf.chef{min-height:46px}
+  .w-einsaetze button.r-lauf .prismen{font-size:13px}
+}
