@@ -2284,3 +2284,140 @@ gid://shopify/Product/16826252886407	a	toddler
 gid://shopify/Product/16826253050247	a	toddler
 gid://shopify/Product/16826256818567	a	toddler
 gid://shopify/Product/16827463401863	a	kids
+gid://shopify/Product/15470018920833	w	Kleinteile	Plüsch-Zebra, 23 cm
+gid://shopify/Product/15470019903873	w	Kleinteile	Sportwagen aus Klemmbausteinen
+gid://shopify/Product/15470021116289	w	Kleinteile	Plüsch-Delfin, 29 cm
+gid://shopify/Product/15470023541121	w	Kleinteile	Plüsch Berner Sennenhund, liegend, 70 cm
+gid://shopify/Product/15470030193025	w	Kleinteile	Plüsch-Nilpferd, 30 cm
+gid://shopify/Product/15470032552321	w	Kleinteile	Plüsch-Nilpferd, 20 cm
+gid://shopify/Product/15470033895809	w	Kleinteile	Plüsch-Schwein, sitzend, 18 cm
+gid://shopify/Product/15470034321793	w	Kleinteile	Plüsch Berner Sennenhund, liegend, 65 cm
+gid://shopify/Product/15470035173761	w	Kleinteile	Plüsch-Pferd, liegend, 30 cm
+gid://shopify/Product/15470073971073	w	Kleinteile	Ballongewicht, Plüsch-Eisbär mit Schlaufe, 21 cm, 170 g
+gid://shopify/Product/15470076559745	w	Kleinteile	Plüsch-Bär, 20 cm
+gid://shopify/Product/15470077149569	w	Kleinteile	Plüsch-Giraffe, stehend, 25 cm
+gid://shopify/Product/15470077673857	w	Kleinteile	Plüsch-Kamel, braun, 30 cm
+gid://shopify/Product/15470077739393	w	Kleinteile	Plüsch-Schneeeule, weiss, 18 cm
+gid://shopify/Product/15495087194497	w	Kleinteile	Sprechender Plüsch-Hamster
+gid://shopify/Product/15499869454721	w	Kleinteile	Klemmbausteine Strategischer Bomber
+gid://shopify/Product/15499869847937	w	Kleinteile	Klemmbaustein-Jagdflugzeug J-35 mit Fahrzeug
+gid://shopify/Product/15500542771585	w	Kleinteile	Buchstützen-Diorama Militärbasis, Bausatz aus Holz
+gid://shopify/Product/15500933529985	w	Kleinteile	Klemmbaustein-Flugzeug
+gid://shopify/Product/15501744046465	w	Kleinteile	Buchstützen-Diorama Kirschblütenhaus, Holz-Bausatz
+gid://shopify/Product/15501745947009	w	Kleinteile	Blumenstrauss aus Bausteinen
+gid://shopify/Product/15501902643585	w	Kleinteile	Baustein-Set 12 in 1: Meerestiere, Feuerwehr oder Dinosaurier
+gid://shopify/Product/15501917127041	w	Kleinteile	Bausatz Muscle-Car
+gid://shopify/Product/15510927016321	w	Kleinteile	Klemmbausteine Regenwald im Rahmen, 1358 Teile
+gid://shopify/Product/15512254382465	w	Kleinteile	Shiba-Plüschhund zum Kuscheln, 70 oder 130 cm
+gid://shopify/Product/16776766914951	w	Kleinteile	3D-Stadion-Puzzle Fussball
+gid://shopify/Product/16776770847111	w	Kleinteile	Logik-Legespiel
+gid://shopify/Product/16805216289159	w	Kleinteile	Miniatur-Bausatz Riesenrad und Bäckerei mit Haube
+gid://shopify/Product/16811848958343	w	Kleinteile	Klemmbaustein-Kugelbahn mit Dschungel-Motiv
+gid://shopify/Product/16811851481479	w	Kleinteile	Klemmbausteine Traditionelles Gebäude
+gid://shopify/Product/16811880481159	w	Kleinteile	Klemmbaustein-Set Mädchen und Drachen
+gid://shopify/Product/16815258141063	w	Kleinteile	Bauklötze Rennwagen Modell Set
+gid://shopify/Product/16815527592327	w	Kleinteile	Holz-Steckspiel mit bunten Formen für Kinder
+gid://shopify/Product/16815733604743	w	Kleinteile	Motorrad-Klemmbausteine Modell
+gid://shopify/Product/16817066115463	w	Kleinteile	Holzbaustein Igel – 26 × 19 × 5,5 cm
+gid://shopify/Product/16817106813319	w	Kleinteile	Turbo Speed 8-Raster Bauklötze Rennauto – 388 Teile
+gid://shopify/Product/16817108648327	w	Kleinteile	Bauklotz-Set Auto Modell 568 Teile
+gid://shopify/Product/16817220878727	w	Kleinteile	Klemmbaustein-Set Geländewagen, 17 × 8 × 8 cm
+gid://shopify/Product/16817359520135	w	Kleinteile	Bauklötze auf Rädern – 239-teiliges Set
+gid://shopify/Product/16817360830855	w	Kleinteile	Bauklötze Set Hochzeit 200-400 Teile
+gid://shopify/Product/16817384292743	w	Kleinteile	Steckspiel aus Holz mit Zahlen und Formen
+gid://shopify/Product/16817387405703	w	Kleinteile	Auto-Bausatz kleine Bausteine 100-200 Teile
+gid://shopify/Product/16817413554567	w	Kleinteile	Technik-Bausatz Sportwagen aus Klemmbausteinen
+gid://shopify/Product/16817413718407	w	Kleinteile	Klemmbausteine Astronaut mit Beleuchtung
+gid://shopify/Product/16817462706567	w	Kleinteile	Elektronische Bausteine für Kinder
+gid://shopify/Product/16817503273351	w	Kleinteile	Holzpuzzle mit Tiermotiven
+gid://shopify/Product/16817510220167	w	Kleinteile	Sportwagen-Bausatz aus Klemmbausteinen
+gid://shopify/Product/16818566693255	w	Kleinteile	Kugelbahn-Bausteineset mit Tieren (207 Teile)
+gid://shopify/Product/16818636194183	w	Kleinteile	Bausteine-Set zum Zusammenbauen
+gid://shopify/Product/16818637439367	w	Kleinteile	Kriegsschiff-Klemmbausteine aus ABS
+gid://shopify/Product/16818641535367	w	Kleinteile	Holzpuzzle Tangram
+gid://shopify/Product/16818643403143	w	Kleinteile	Klemmbaustein-Rennwagen · 336 Teile
+gid://shopify/Product/16818644222343	w	Kleinteile	Klemmbausteine-Set Rennwagen Zeitmaschine
+gid://shopify/Product/16818645238151	w	Kleinteile	Klemmbausteine Sportwagen RS6 · 325 Teile
+gid://shopify/Product/16818671911303	w	Kleinteile	Rennwagen aus Klemmbausteinen, 146 Teile
+gid://shopify/Product/16818853478791	w	Kleinteile	Tiere-Formiges Holzpuzzle für Kinder
+gid://shopify/Product/16820162986375	w	Kleinteile	3D-Puzzle Lokomotive aus Metall
+gid://shopify/Product/16820165214599	w	Kleinteile	Klemmbausteine Pickup-Truck
+gid://shopify/Product/16820170719623	w	Kleinteile	Klemmbausteine-Set aus Kunststoff
+gid://shopify/Product/16820170883463	w	Kleinteile	Bausteine-Bausatz aus Kunststoff · 317 Teile
+gid://shopify/Product/16820171211143	w	Kleinteile	Klemmbausteine: Weihnachtsschlitten vor dem Mond
+gid://shopify/Product/16820171342215	w	Kleinteile	Klemmbausteine Rennwagen
+gid://shopify/Product/16820174946695	w	Kleinteile	Bausteine-Set aus Kunststoff
+gid://shopify/Product/16820175143303	w	Kleinteile	Regenbogen-Bausteine aus Holz
+gid://shopify/Product/16820548370823	w	Kleinteile	Baustein-Spielfigur aus Kunststoff · 4,5 cm
+gid://shopify/Product/16820550697351	w	Kleinteile	Geländewagen-Bausatz aus Klemmbausteinen
+gid://shopify/Product/16820554793351	w	Kleinteile	3D-Holzpuzzle zum Zusammenbauen
+gid://shopify/Product/16820556169607	w	Kleinteile	Klemmbaustein-Modell zum Zusammenbauen
+gid://shopify/Product/16820561772935	w	Kleinteile	Bausteine-Set Weihnachtshaus
+gid://shopify/Product/16820563181959	w	Kleinteile	Klemmbausteine Blumen-Serie
+gid://shopify/Product/16822061007239	w	Kleinteile	Valentinstag Geschenk Baustein-Blumenstrauss
+gid://shopify/Product/16822297002375	w	Kleinteile	Miniatur-Nähstube aus Holz zum Selberbauen
+gid://shopify/Product/16822297952647	w	Kleinteile	Interaktives Kampf-Puzzle-Brettspiel
+gid://shopify/Product/16822317810055	w	Kleinteile	Logikspiel für Kinder
+gid://shopify/Product/16822338945415	w	Kleinteile	Holzbausteine-Set · 115 Teile
+gid://shopify/Product/16822339076487	w	Kleinteile	Klemmbausteine Parkplatz-Modell
+gid://shopify/Product/16822339174791	w	Kleinteile	Roboter-Spieluhr aus Holz als Bausatz
+gid://shopify/Product/16822339207559	w	Kleinteile	Kinder-Lernspielzeug Küche
+gid://shopify/Product/16822339305863	w	Kleinteile	3D-Holzpuzzle Segelhotel Dubai
+gid://shopify/Product/16822340944263	w	Kleinteile	Holz-Stapelspiel · 54 Teile
+gid://shopify/Product/16822341108103	w	Kleinteile	Bausteine-Set Geländemotorrad
+gid://shopify/Product/16822346482055	w	Kleinteile	Bausteine-Set Regenwald
+gid://shopify/Product/16822441116039	w	Kleinteile	Bauklötze Restaurant-Set für Kinder
+gid://shopify/Product/16822475850119	w	Kleinteile	Klemmbausteine Musikinstrumente aus Kunststoff
+gid://shopify/Product/16822478045575	w	Kleinteile	Klemmbausteine Sportwagen Farley SF90 Spider
+gid://shopify/Product/16822481879431	w	Kleinteile	Klemmbausteine Eislaufplatz mit Hütte
+gid://shopify/Product/16822485451143	w	Kleinteile	Fotopuzzle aus Holz
+gid://shopify/Product/16822492266887	w	Kleinteile	3D-Holzpuzzle Piratenschiff
+gid://shopify/Product/16822496166279	w	Kleinteile	Bauklötze 408 Stück – Modellauto für Jugendliche
+gid://shopify/Product/16822499443079	w	Kleinteile	Konstruktionsbausteine-Set mit Box
+gid://shopify/Product/16822508355975	w	Kleinteile	Tangram-Holzpuzzle für Kinder
+gid://shopify/Product/16822519464327	w	Kleinteile	Servomotor für Klemmbausteine
+gid://shopify/Product/16822523036039	w	Kleinteile	Panzer-Bausatz SU-76M aus Klemmbausteinen
+gid://shopify/Product/16822526706055	w	Kleinteile	Schwanensee-Schloss Klemmbausteine-Set
+gid://shopify/Product/16825982452103	w	Kleinteile	Klemmbaustein-Set Pickup-Sportwagen · 294 Teile
+gid://shopify/Product/16825983172999	w	Kleinteile	Ferngesteuerte Spielzeugeisenbahn mit Güterzug
+gid://shopify/Product/16825984844167	w	Kleinteile	Klemmbaustein-Set japanischer Laden für Kinder
+gid://shopify/Product/16826219463047	w	Kleinteile	Buntes Steckbaustein-Set für Kinder zum Konstruieren
+gid://shopify/Product/16826226147719	w	Kleinteile	Spielzeugset aus Holz für Kinder mit Figuren und Fahrzeugen
+gid://shopify/Product/16826230669703	w	Kleinteile	Holzbausatz Kugelbahn mit Kurbelantrieb
+gid://shopify/Product/16826234208647	w	Kleinteile	Buntes Baustein-Set mit Steckelementen für Kinder
+gid://shopify/Product/16826243678599	w	Kleinteile	Klemmbausteine Gebäude, über 800 Teile
+gid://shopify/Product/16826244006279	w	Kleinteile	Klemmbaustein-Auto als Sportwagen-Modell
+gid://shopify/Product/16826247315847	w	Kleinteile	Puppenhaus aus Holz als 3D-Steckbausatz
+gid://shopify/Product/16826247479687	w	Kleinteile	Buntes Bauklotz-Set aus Holz für Kinder
+gid://shopify/Product/16826247676295	w	Kleinteile	Klemmbaustein-Set Telefonzelle mit Spielfigur
+gid://shopify/Product/16826247774599	w	Kleinteile	Spielzeugauto aus Klemmbausteinen für Kinder · 236 Teile
+gid://shopify/Product/16826763706759	w	Kleinteile	Klemmbaustein-Auto Sportwagen-Modellbausatz
+gid://shopify/Product/16826764067207	w	Kleinteile	Spielzeugauto aus Klemmbausteinen für Kinder
+gid://shopify/Product/16826766623111	w	Kleinteile	Lernuhr aus Holz mit bunten Steckbausteinen für Kinder
+gid://shopify/Product/16826770194823	w	Kleinteile	Klemmbaustein-Set Sportwagen, 292 Teile
+gid://shopify/Product/16826770751879	w	Kleinteile	Klemmbausteine Formel-1-Rennwagen mit Figur
+gid://shopify/Product/16826771865991	w	Kleinteile	Klemmbaustein-Auto Sportwagen-Bausatz
+gid://shopify/Product/16826774389127	w	Kleinteile	Klemmbaustein-Set japanisches Laden-Modell für Kinder
+gid://shopify/Product/16826790740359	w	Kleinteile	Klemmbaustein-Set Landungsboot mit Figuren
+gid://shopify/Product/16826843169159	w	Kleinteile	Klemmbaustein-Set Segelschiff mit Totenkopf-Motiv
+gid://shopify/Product/16826886291847	w	Kleinteile	Klemmbaustein-Set Militärfahrzeuge für Kinder
+gid://shopify/Product/16826994688391	w	Kleinteile	Klemmbaustein-Auto zum Zusammenbauen
+gid://shopify/Product/16827042136455	w	Kleinteile	Klemmbaustein-Auto Sportwagen mit Rennstreifen
+gid://shopify/Product/16827070218631	w	Kleinteile	Konstruktionsspielzeug mit Zahnrädern · 81 Teile
+gid://shopify/Product/15453769826689	a	kids
+gid://shopify/Product/15455957156225	a	toddler
+gid://shopify/Product/15475599180161	a	kids
+gid://shopify/Product/15497643098497	a	kids
+gid://shopify/Product/15499865588097	a	toddler
+gid://shopify/Product/15499867849089	a	toddler
+gid://shopify/Product/15500254314881	a	toddler
+gid://shopify/Product/15500254937473	a	toddler
+gid://shopify/Product/15500901253505	a	toddler
+gid://shopify/Product/15501878690177	a	toddler
+gid://shopify/Product/16615821803911	a	toddler
+gid://shopify/Product/16736594264455	a	kids
+gid://shopify/Product/16737952956807	a	kids
+gid://shopify/Product/16770168160647	a	toddler
+gid://shopify/Product/16800081969543	a	toddler
+gid://shopify/Product/16801165771143	a	kids
+gid://shopify/Product/16822255878535	a	kids
