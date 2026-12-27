@@ -127,3 +127,16 @@ body.ruhig .w-karte,body.ruhig .w-pfeile i{animation:none}@media(prefers-reduced
   .r-karte.blatt .w-einsaetze button.r-lauf.chef{min-height:46px}
   .w-einsaetze button.r-lauf .prismen{font-size:13px}
 }
+
+/* Im Koop-Raum Platz für die Einsatzliste lassen. */
+@media(max-aspect-ratio:1/1){
+  .r-raumwahl.blatt{gap:10px;padding:14px 12px!important}
+  .r-raumwahl .w-gebwahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .r-raumwahl .w-gebwahl button{flex-direction:column;justify-content:center;gap:1px;padding:2px 0;font-size:clamp(11px,3vw,14px);border-width:2px}
+  .r-raumwahl .w-gebwahl svg{width:13px;height:13px}
+  .r-raumwahl .r-strecken{min-height:112px;gap:8px}
+  .r-raumwahl .r-strecken button{padding:7px 4px;gap:2px;border-left-width:5px}
+  .r-raumwahl .r-strecken b{font-size:clamp(14px,3.8vw,17px)}
+  .r-raumwahl .r-strecken small{font-size:12px}
+  .r-raumwahl .r-strecken button.zu{opacity:.79}
+}
