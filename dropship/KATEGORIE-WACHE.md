@@ -1,20 +1,20 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-27T04:16Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-27T21:32Z
 
-Aktive gescannt: 58 · ohne Kategorie: 58 · heute gesetzt: 12 (SCHARF, CAP 3000) · danach offen: 46 · Fehler: 0
+Aktive gescannt: 36 · ohne Kategorie: 36 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 23 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
-- Büro & Home Office: 37
-- Trend-Produkt: 9
+- Büro & Home Office: 20
+- Trend-Produkt: 3
 
 ## Beispiele (heute gesetzt)
 
-- set-mit-farbpigmenten-in-kleinen-glasern-132032 · Basteln & DIY → Arts & Entertainment > Hobbies & Creative Arts > Arts & Crafts
-- silk-schal-in-rot-grun-khaki-schwarz-beige-sil-726144 · Accessoires → Apparel & Accessories > Clothing Accessories
-- kapuzenpullover-schleier-aus-polyester-853824 · Accessoires → Apparel & Accessories > Clothing Accessories
-- chunky-heel-sandalen-mit-schnalle-618500 · Damenschuhe → Apparel & Accessories > Shoes
-- warmer-plaid-schal-aus-polyester-220-40-cm-620800 · Accessoires → Apparel & Accessories > Clothing Accessories
+- valentinstag-gluhendes-holzornament-650300 · Trend-Produkt → Home & Garden > Household Supplies > Storage & Organization
+- kinderpiggybank-mit-passwortschloss-621900 · Trend-Produkt → Home & Garden > Household Supplies > Storage & Organization
+- split-schal-aus-jacquard-443b31 · Accessoires → Apparel & Accessories > Clothing Accessories
+- all-matching-warmer-schals-180-cm-x-70-cm-137088 · Accessoires → Apparel & Accessories > Clothing Accessories
+- chunky-sandale-in-braun-aprikose-804736 · Damenschuhe → Apparel & Accessories > Shoes
 

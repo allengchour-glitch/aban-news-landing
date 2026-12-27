@@ -3471,8 +3471,8 @@
    ],
    "letzter_versuch": "2026-12-22T04:52:25Z",
    "mc_ids": [
-    479805240,
-    479805245
+    488861483,
+    488861500
    ],
    "reserviert_um": "2026-12-22T04:52:25Z",
    "status": "geplant",
@@ -5085,7 +5085,7 @@
    ],
    "letzter_versuch": "2026-12-22T00:14:15Z",
    "mc_ids": [
-    479565009
+    488856719
    ],
    "reserviert_um": "2026-12-22T00:14:15Z",
    "status": "geplant",
@@ -5104,7 +5104,7 @@
    ],
    "letzter_versuch": "2026-12-22T00:14:42Z",
    "mc_ids": [
-    479565439
+    488858222
    ],
    "reserviert_um": "2026-12-22T00:14:42Z",
    "status": "geplant",
@@ -5123,7 +5123,7 @@
    ],
    "letzter_versuch": "2026-12-22T00:15:06Z",
    "mc_ids": [
-    479565933
+    488859841
    ],
    "reserviert_um": "2026-12-22T00:15:06Z",
    "status": "geplant",
@@ -6074,7 +6074,7 @@
    ],
    "letzter_versuch": "2026-12-22T01:26:39Z",
    "mc_ids": [
-    479633318
+    488855303
    ],
    "reserviert_um": "2026-12-22T01:26:39Z",
    "status": "geplant",
@@ -6093,7 +6093,7 @@
    ],
    "letzter_versuch": "2026-12-22T00:20:14Z",
    "mc_ids": [
-    479571123
+    488856573
    ],
    "reserviert_um": "2026-12-22T00:20:14Z",
    "status": "geplant",
@@ -6111,7 +6111,7 @@
    ],
    "letzter_versuch": "2026-12-22T01:42:42Z",
    "mc_ids": [
-    479646667
+    488860168
    ],
    "reserviert_um": "2026-12-22T01:42:42Z",
    "status": "geplant",
@@ -6174,6 +6174,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-27T21:31:54Z",
+ "stand": "2026-12-27T21:37:06Z",
  "version": 1
 }

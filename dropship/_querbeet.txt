@@ -416,3 +416,9 @@ gid://shopify/Product/16808321548679	2026-12-23	Smartwatches & Wearables
 gid://shopify/Product/16822328459655	2026-12-23	Haustierwelt
 gid://shopify/Product/16825986384263	2026-12-23	Kinder & Baby
 gid://shopify/Product/16826226147719	2026-12-23	Spielzeug & Plüsch
+gid://shopify/Product/16825832178055	2026-12-27	Herren-Mode
+gid://shopify/Product/16820455506311	2026-12-27	Schuhe
+gid://shopify/Product/15448827036033	2026-12-27	Parfum & Düfte
+gid://shopify/Product/16738238824839	2026-12-27	Kopfhörer & Audio
+gid://shopify/Product/16826247545223	2026-12-27	Spielzeug & Plüsch
+gid://shopify/Product/15523639755137	2026-12-27	Handy-Zubehör
