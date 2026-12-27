@@ -88,7 +88,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?hof=2',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -247,7 +247,7 @@ function spielen(key,modus='',titel=''){
  }
  const script=document.createElement('script')
  const kampagne=modus==='feuerhain'||!!welten.find(r=>r.id===key)?.world.feuerhain
- script.src=new URL(kampagne?'../v4/feuer.js':'./welt.js',import.meta.url)
+ script.src=new URL(kampagne?'../v4/feuer.js':'./welt.js?hof=2',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
