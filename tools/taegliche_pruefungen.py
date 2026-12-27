@@ -190,6 +190,9 @@ PRUEFUNGEN = [
     ("NEUWARE-REGELN", [NODE, "automation/lib/neuware_tore_test.mjs", "--main"], "wache", "--main"),
     ("NICHT-LIVE", ["python3", "automation/nicht_live.py", "--wache"], "wache", "--wache"),
     ("NICHT-LIVE-TEST", ["python3", "automation/nicht_live.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 28.12.2026: Der Import stand vier Tage, ohne dass eine Zeile es sagte
+    ("IMPORT-TAKT-TEST", ["python3", "automation/import_takt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("IMPORT-TAKT-MUTATION", ["python3", "automation/import_takt_wache.py", "--mutation"], "exit", "--mutation"),
     # 22.12.2026 Keramik-Stein (dropship/keramik-stein-2212/): CJ «Stone» ≠ Stein bei Keramik-Ware. Liest nur (Bulk ≤ 6 h); ⚠️ = Keramik-Titel mit «Material: Stein».
     ("KERAMIK-STEIN", ["python3", "automation/keramik_stein_wache.py", "--wache"], "wache", "--wache"),
     ("KERAMIK-STEIN-TEST", ["python3", "automation/keramik_stein_wache.py", "--selbsttest"], "exit", "--selbsttest"),

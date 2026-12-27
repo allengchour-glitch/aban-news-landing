@@ -126,46 +126,21 @@
    ]
   },
   {
-   "titel": "Werbung: ein Schritt für Instagram und Facebook",
-   "hinweis": "Ohne diese zwei Schritte bleibt Meta gesperrt, und Microsoft kopiert jede Google-Kampagne ein zweites Mal.",
-   "items": [
-    {
-     "id": "meta_konto_freischalten",
-     "titel": "Meta-Werbekonto freischalten (Fehler 3858385)",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "Meta lehnt jede Anzeige mit «Bitte authentifiziere dein Konto» ab. Solange das so ist, kann keine Instagram- oder Facebook-Werbung laufen, egal was ich einstelle.",
-     "schritte": [
-      "[Werbeanzeigenmanager öffnen](https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1009159934884793) → oben den Hinweis **«Konto authentifizieren»** antippen und die Schritte abschliessen.",
-      "Dort die Kampagne **«Uhren-Test Meta 1205»** mit dem Schalter pausieren (sie hat keine Anzeige und gibt nichts aus, soll aber nicht offen stehen).",
-      "Kommt kein Hinweis: Instagram → ☰ → **Einstellungen und Aktivitäten** → **Weitere Informationen und Support** → **Meta AI-Support-Assistent** → **Mit Mitarbeiter chatten** → Text unten einfügen."
-     ],
-     "einfuege": [
-      {
-       "label": "Text für den Meta-Support",
-       "text": "Werbekonto act_1009159934884793: Anzeigen werden mit Fehler 3858385 «Bitte authentifiziere dein Konto» abgelehnt. Bitte freischalten oder den genauen Schritt nennen."
-      }
-     ],
-     "danach": "Die tägliche Werbe-Wache liest das Konto und sieht selbst, ob Anzeigen wieder durchgehen."
-    }
-   ]
-  },
-  {
    "titel": "Einmal einstellen, dann nie wieder",
    "hinweis": "Danach läuft es ohne dich. Alles andere macht die Sitzung.",
    "items": [
     {
      "id": "uid_meta_einmal",
-     "titel": "UID + Meta-Identität in einem Gang",
+     "titel": "Optional: UID bei TikTok, Pinterest und Meta eintragen",
      "dauer": "15 Min.",
      "art": "klick",
-     "warum": "Einmal eintragen, dann nie wieder: Meta blockiert die Anzeige wegen «Identitätsprüfung ausstehend»; die UID CHE-177.461.187 (BFS-Brief 16.12.) löst das und verifiziert TikTok und Pinterest gleich mit.",
+     "warum": "Einmal eintragen, dann nie wieder: Die UID CHE-177.461.187 (BFS-Brief 16.12.) bestätigt dein Unternehmen. Es eilt nicht, denn Anzeigen laufen auf Meta und TikTok auch ohne diesen Schritt.",
      "schritte": [
       "Meta: business.facebook.com → Einstellungen → Unternehmensinfo → Steuer-ID = UID → Sicherheitscenter → Unternehmen verifizieren (Schweiz, UID-Brief hochladen). Fragt Meta nach deiner Person: «Dich selbst verifizieren» mit Ausweisfoto.",
       "TikTok: business.tiktok.com → Business Center → Einstellungen → Verifizierung → Schweiz → Registrierungsnummer = UID, UID-Brief hochladen.",
       "Pinterest: Einstellungen → Unternehmensinformationen → Steuer-ID = UID."
      ],
-     "danach": "Die Sitzung prüft Meta/TikTok selbst und legt die Uhren-Anzeige an, sobald Meta «verifiziert» zeigt.",
+     "danach": "Ich sehe bei TikTok selbst nach, ob dein Unternehmen als bestätigt gilt.",
      "einfuege": [
       {
        "label": "UID",

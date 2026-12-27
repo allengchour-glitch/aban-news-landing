@@ -767,6 +767,7 @@ TAGE=14 timeout 60 python3 "$REPO_AUTO/kaufwille_zeile.py" 2>/dev/null || echo "
 # Vor «aktiv»: true: python3 automation/cj_punkte_reserve.py --scharf-pruefen (Exit 0 = technisch bereit).
 timeout 20 python3 "$REPO_AUTO/cj_punkte_reserve.py" --zeile 2>/dev/null || echo "CJ-RESERVE: unklar (Zeile nicht lesbar)"
 timeout 20 python3 "$REPO_AUTO/cj_pid_aufloesen.py" --zeile 2>/dev/null || echo "CJ-NUMMERN: unklar (Zeile nicht lesbar)"   # 27.12.2026: Artikelnummer → CJ-Nummer (Video-Vorrat, Bewertungen); ⚠️ wenn Stand > 4 T alt oder Selbstprüfung schlecht
+timeout 75 python3 "$REPO_AUTO/import_takt_wache.py" --zeile 2>/dev/null || echo "IMPORT-TAKT: unklar (Zeile nicht lesbar)"   # 28.12.2026: neue Produkte in 24 h gegen den üblichen Tag; vom 24. bis 27.12. kamen 10–25 statt 750 am Tag, niemand meldete es
 for f in "$K_REPO"/dropship/_cj_takt_*.json; do
   [ -f "$f" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('CJ-TAKT', d['host'], d['stunde'][5:16], '·', d['summe'], 'Aufrufe/h ·', ', '.join(f'{k} {v}' for k,v in list(d['skripte'].items())[:4]))" "$f" 2>/dev/null
 done
