@@ -11,5 +11,10 @@ for f in titel1 titel2 titel3 titel4 titel5 korr1 korr2 tasch1 tasch2 tasch3; do
 for f in p_mode p_konf p_um p_tasche p_schuh p_tkonf; do [ -f $S/bildmodell/$f.json ] && gzip -9 -n -c $S/bildmodell/$f.json > $Z/listen/$f.json.gz; done
 for f in art-vorher.jsonl gf-vorher.jsonl pp-vorher.jsonl opt-vorher.jsonl entwurf-vorher.jsonl nurtag-vorher.txt klein-vorher.jsonl remap-vorher.jsonl ring-vorher.jsonl teilen-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in grsetzen-ledger.txt gf-ledger.txt pp-ledger.txt; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
-for f in marke_*.json weg*.json recht*.json gram_job.json klein[0-9]*.json; do cp $f $Z/sicherung/liste-$f; done
+for f in weg*.json gram_job.json klein[0-9]*.json typo*_job.json en_job2.json auto_job*.json tm_job.json textneu1.json bw*.json seosetz*.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+# Entwurfslisten (Marken, Recht) bewusst nicht im oeffentlichen Repo: der Stand steht als Tag am Artikel
+rm -f $Z/sicherung/liste-marke_*.json $Z/sicherung/liste-recht*.json
+mkdir -p $Z/werkzeug/texte
+for f in vokabel_regeln.mjs seotext.mjs textfix.mjs textliste.mjs vokdiff.mjs voktest.mjs seotest.mjs vokneu.mjs seobulk.mjs seotitelweg.mjs seoleer.mjs seoneu.mjs seoneu0.mjs seosetz.mjs andere.mjs anderecheck.mjs andere_fix.mjs phrasen.py podnamen.mjs podnamen.txt podcheck.mjs cjpunkte.mjs wort2.py wortpruef.py englisch.py zeig_en.py varz.mjs umlaut.json heil.py heil2.py heilfix.mjs satzfix.mjs kurzcheck.mjs bildweg.mjs bilder.mjs galerie.py gross.py gross2.py lupe.py markliste.py markocr.py markauswert.py nenn.mjs galerien.mjs; do [ -f $f ] && cp $f $Z/werkzeug/texte/; done
+for f in text-vorher.jsonl pod-vorher.jsonl andere-vorher.jsonl heil-vorher.jsonl seoleer-vorher.jsonl bildweg-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 du -sh $Z
