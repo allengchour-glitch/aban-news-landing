@@ -1,0 +1,2 @@
+Solange diese Datei da ist, pflegt automation/ratgeber_listen.mjs die Produktlisten in den Ratgebern selbst.
+Löschen = Stopp (nur noch Trockenlauf).

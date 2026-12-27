@@ -45,6 +45,24 @@ Dazu 964 Grössentabellen als echter Text statt als Bild und zehn Artikel mit Gr
 | Bestellnummer ohne Stecker-Angabe bei Geräten mit US- und EU-Variante | 4 | 4 auf die EU-Ausführung gestellt |
 
 
+**Mittag 27.12. (Ratgeber, alte Seiten, Kategorien, Valentinstag):**
+
+| Fehler | Umfang | behoben |
+|---|---|---|
+| Liste «Passend dazu im Shop» in den Ratgebern zeigt Artikel, die es nicht mehr gibt oder die nichts mit dem Thema zu tun haben | 172 Ratgeber | 172, die Liste kommt jetzt aus der passenden Kategorie und wird täglich nachgeführt |
+| Ratgeber mit erfundenen Zahlen, Studien oder Wirkungen («73 % der Schweizer Eltern», «Heilstollen in Davos», «killt Bakterien») | 27 | 17 neu geschrieben, 10 berichtigt |
+| Titel und Suchtexte der Ratgeber mit «2026» oder reiner Werbung | 130 | 130 |
+| «2026» im sichtbaren Text | 60 Ratgeber, 98 Stellen | alle, «Stand …» bleibt stehen |
+| dünne alte Seiten mit erfundenen Statistiken, drei Ratgeber zur vergangenen Fussball-WM, eine Fan-Trikot-Seite | 40 | aus dem Netz genommen, jede Adresse führt zum besseren Ratgeber oder Artikel |
+| Seiten, deren eigenes CSS den Seitenkopf zusammendrückt | 8 | 8 |
+| Kategorien, in denen fast nur Entwürfe liegen («Premium», «Top 5», «Damenparfüm», «Wallets») | 17 | geschlossen, Adresse führt zur gefüllten Kategorie |
+| Kategorien mit «2026» im Namen oder Text | 8 | 8 |
+| Projektoren mit Laser als Artikel für Kinder angeboten | 15 | Sicherheitshinweis, Kinderbezug entfernt, nicht mehr bewerben |
+| Rizinusöl-Ratgeber: «Zum Wickel-Set» öffnete den Einzelwickel, das Foto zeigte kein Set | DE und FR | Link und Foto zeigen das Set (Hinweis von ChatGPT, selbst nachgemessen) |
+| Rizinusöl-Wickel und Wasserwellen-Lampe auf Französisch mit deutschem Text | 2 | 2 |
+
+Neu: Kategorie «Valentinstag» (116 Artikel, Deutsch und Französisch, im Menü) und der Ratgeber dazu. **Der Satz zur Bestellfrist gilt bis Mitte Januar** und muss danach geändert werden.
+
 ## Wie es ging
 
 - **Bildmodell statt Augen:** SigLIP2 (mehrsprachig, läuft ohne Netz) hat 68 571 Titelbilder in Zahlen übersetzt. Damit findet man in Minuten «Bild sieht aus wie ein Karton», «Titel sagt Rock, Bild zeigt Kleid» oder «ähnelt Marke X». Jeder Treffer wurde danach am Bild angesehen. Werkzeuge: `werkzeug/bildmodell/`.
@@ -56,6 +74,8 @@ Dazu 964 Grössentabellen als echter Text statt als Bild und zehn Artikel mit Gr
 - `automation/lib/text_sauber.mjs` (mit `text_vokabular.mjs`): `grind_freigabe.mjs` säubert jede Beschreibung vor der Veröffentlichung, `cj_import_guard.mjs` hält englische Reste im Titel auf. Test 38 Prüfungen, zehn von zwölf Handmutanten erkannt, die zwei übrigen führten zu einem Test und einer Vereinfachung.
 - `automation/lib/recht_sperre.mjs`: neue Gruppen (Schlagringe, Imitationswaffen, Kupierzangen, Inhalatoren, Gasumfüller, Lachgas-Zubehör, Funkangriff, Bleichcremen, Tierpräparate, US-Stecker, elektrische Wasserhähne, Sonnenschutzmittel, Tritium, Autoladestationen, Babynester, Uhrenkopien) und Halsbänder gegen Bellen. Test 222 Prüfungen, abgeglichen mit allen aktiven Titeln.
 - **Täglicher Lauf `neue-artikel.yml`** (aufgerufen aus `tages-update.yml`): liest die Artikel der letzten Tage, egal welcher Importer sie angelegt hat. `neuimport_pruefen.mjs` setzt rechtlich Heikles auf Entwurf (höchstens 25, sonst nichts und roter Lauf) und markiert englische Namen mit `name-pruefen`; `kategorien_nachziehen.mjs` trägt fehlende Kategorie-Tags ein, entfernt aber nie. Stopp: `dropship/NEUIMPORT-PRUEFEN-FREI.txt` bzw. `KATEGORIEN-NACHZIEHEN-FREI.txt` löschen.
+- **Produktlisten in den Ratgebern:** `automation/ratgeber_listen.mjs` (Schritt in `neue-artikel.yml`) prüft je Tag ein Siebtel der Ratgeber und ersetzt Artikel, die nicht mehr lieferbar sind. Zuordnung Ratgeber zu Kategorie: `dropship/ratgeber-listen/zuordnung.json`. Stopp: `dropship/RATGEBER-LISTEN-FREI.txt` löschen. Test 36 Prüfungen; 29 eingebaute Fehler, 28 bemerkt, für den 29. gibt es jetzt einen Test.
+- `automation/menu_eintrag_einfuegen.mjs` setzt Menüpunkte an jede Stelle, entfernt sie (`WEG="A > B|C > D"`) und holt verlorene französische Namen zurück. Test 24 Prüfungen.
 - Die Sortierregeln (`lib/kategorien.mjs`, `mode-taxonomie-2610/ALLES.json`) kennen jetzt Zusammensetzungen («Hundeleine», «Katzengeschirr») und die deutschen Wörter für Camisole, Distressed und Flyknit. Artikel für Hund und Katze stehen in beiden Kategorien, vorher in keiner.
 
 ## Rücknahme
@@ -84,3 +104,11 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 14. **Codes in der Auswahl lassen sich lesen:** Jede Ausführung hat ein eigenes Bild. `varblatt.py` stellt sie nebeneinander, danach heisst «SKU7» «Vergissmeinnicht, Papier beige».
 15. Die Nummer im Bild kann der Nummer der Ausführung widersprechen (Rouge Nr. 1 und Nr. 3 vertauscht): zuerst Bild und Bestellnummer vergleichen, dann benennen.
 16. Ein Helfer schlägt auch dann einen Wert vor, wenn ihm ein Bild fehlt (Gusseisentopf, drei von vierzehn Grössen falsch). Vorschläge für die Auswahl immer gegen die Bestellnummer prüfen.
+17. **Alte Ratgeber lesen, bevor man an ihnen schraubt.** Zwei von drei Fehlern (erfundene Studien, falsche Sets, ein eingestellter Artikel) standen im Fliesstext, nicht in der Liste, die ich prüfen wollte.
+18. **Listen nach Titelwörtern sind falsch.** Jeder Ratgeber braucht eine von Hand festgelegte Kategorie; danach kann der tägliche Lauf sie pflegen.
+19. **Ein Ratgeber kann den ganzen Seitenkopf zerstören,** wenn sein Text ein globales `body{…}` mitbringt. Regel nur auf den eigenen Behälter anwenden.
+20. Shopify unterscheidet bei Tags keine Gross- und Kleinschreibung: beim Zählen immer klein schreiben, sonst gelten volle Kategorien als leer. Und «Woll» steckt auch in «Baumwolle», «PLA» in «Platte»: Wortgrenzen setzen.
+21. **Vor dem Schliessen einer Kategorie die früheren Entscheide des Besitzers lesen.** «Silberketten» war schon zu, als mir seine Antwort vom 17.11. («stehenlassen») wieder einfiel. Zurückgeholt, samt Menüpunkt und französischem Namen.
+22. **Ein Link ohne Ausführung öffnet die erste Ausführung.** Wer «Set» schreibt, muss auf die Nummer des Sets verlinken (`?variant=…`) und dessen Foto zeigen.
+23. Wird ein deutscher Text berichtigt, bleibt der französische stehen: Auf der französischen Seite stand noch «pureté 18K», obwohl der Satz auf Deutsch seit November weg war. Nach jeder Rechtskorrektur die Übersetzungen mitprüfen (`werkzeug/ratgeber/frbody.mjs`, `fr18k.mjs`).
+24. Viele Testaufrufe an Warenkorb und Versand sperren den eigenen Rechner beim Shop für eine Weile (HTTP 429). Versandpreise über die Admin-Schnittstelle lesen (`versand.mjs`), nicht über den Warenkorb.
