@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 12:46 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 15:31 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **9'035**
-- Optionen mit englischen Werten (Kandidaten): 270
-- Optionen übersetzt: **4** · Werte übersetzt: **10**
+- Produkte gesehen: **10'230**
+- Optionen mit englischen Werten (Kandidaten): 323
+- Optionen übersetzt: **5** · Werte übersetzt: **12**
 - Optionen nur codebereinigt: 2
-- Werte mit unbekanntem Wort (unverändert): 522
+- Werte mit unbekanntem Wort (unverändert): 668
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 10
+- übersprungen «kollision-nach-uebersetzung»: 11
 - übersprungen «kleidungsstueck-im-wert»: 5
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -36,6 +36,7 @@
 - `15447604658561` [Farbe] polo-shirt-kurzarm-slim-fit-pique-baumwolle-615000: Marineblaublau → Marineblau
 - `15447605510529` [Farbe] leinenhemd-langarmlig-fur-herren-624700: Marineblaublau → Marineblau
 - `15447606428033` [Farbe] herren-langarmhemd-mit-revers-619700: Marineblaublau → Marineblau
+- `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -75,5 +76,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`eyelashes` 23, `⟨satzbau:adjektiv-vor-nomen⟩` 15, `carbon` 14, `cherry` 10, `water` 10, `perforated` 10, `ding` 10, `tea` 9, `blossom` 9, `elegant` 9, `⟨satzbau:nomen-vor-farbe⟩` 8, `degrees` 8, `rope` 8, `stone` 8, `sport` 8, `button` 8, `×` 7, `powder` 7, `hot` 7, `cocoa` 7, `skin` 6, `one` 6, `milk` 6, `mokka` 6, `soft` 6, `washed` 6, `15promax` 6, `log` 6, `asian` 5, `avocado` 5, `raw` 5, `smoke` 5, `suit` 5, `15pro` 5, `promax` 5, `lotus` 4, `obsidian` 4, `gallium` 4, `nitride` 4, `machine` 4, `rod` 4, `fog` 4, `plum` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `ice` 4, `moonlight` 4, `fiber` 4, `otg` 4, `fruit` 4, `ideal` 4, `ocean` 4, `universal` 4, `hollow` 3, `⟨satzbau:material-vor-farbe⟩` 3
+`eyelashes` 23, `high` 22, `end` 21, `⟨satzbau:adjektiv-vor-nomen⟩` 17, `line` 16, `tc` 15, `carbon` 14, `powder` 11, `cherry` 11, `tea` 10, `blossom` 10, `water` 10, `perforated` 10, `ding` 10, `⟨satzbau:nomen-vor-farbe⟩` 9, `one` 9, `elegant` 9, `degrees` 8, `rope` 8, `cocoa` 8, `stone` 8, `sport` 8, `button` 8, `×` 7, `hot` 7, `full` 7, `fiber` 7, `basic` 7, `skin` 6, `obsidian` 6, `milk` 6, `mokka` 6, `soft` 6, `washed` 6, `universal` 6, `15promax` 6, `log` 6, `farbverpackung` 6, `lotus` 5, `asian` 5, `avocado` 5, `raw` 5, `smoke` 5, `fog` 5, `night` 5, `ice` 5, `suit` 5, `15pro` 5, `promax` 5, `sunflower` 5, `back` 5, `number` 5, `gallium` 4, `nitride` 4, `machine` 4, `halskette` 4, `rod` 4, `deep` 4, `plum` 4, `c1color` 4
 
