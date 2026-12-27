@@ -59,7 +59,10 @@ export class AdaptiveScale {
     if (!Number.isFinite(dt) || dt <= 0 || dt > 1) return null;
     this.settle += dt;
     if (this.settle < 1) return null;
-    this.slow = dt > 1 / 38 ? this.slow + dt : Math.max(0, this.slow - dt * 2);
+    this.slow =
+      dt > 1 / 38
+        ? this.slow + Math.min(dt, 0.12)
+        : Math.max(0, this.slow - dt * 0.55);
     this.fast = dt < 1 / 55 ? this.fast + dt : 0;
     if (this.slow >= 0.8 && this.scale > 0.6) {
       this.scale = Math.max(0.6, this.scale - 0.15);
@@ -121,4 +124,19 @@ export function orbitFrame(state, local, pilot, time) {
       ),
     },
   };
+}
+
+// Exakte Dämpfung für ein zwischen zwei Bildern gleichmäßig bewegtes Kameraziel.
+// So bleibt der Abstand bei einem Wechsel zwischen 30, 60 und 120 Hz konstant.
+export function followCamera(position, previous, next, dt) {
+  if (!(dt > 0)) return;
+  const k = 14 * dt,
+    decay = Math.exp(-k),
+    lag = -Math.expm1(-k) / k;
+  for (const axis of ["x", "y", "z"]) {
+    position[axis] =
+      next[axis] +
+      (position[axis] - previous[axis]) * decay -
+      (next[axis] - previous[axis]) * lag;
+  }
 }
