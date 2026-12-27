@@ -27,6 +27,16 @@ def demo_branche(root, slug, lang, title="Demo"):
     return {"slug": slug, "title": title}
 
 
+def demo_textpaket(slug):
+    if slug == 'prompt-bibliothek':
+        zeilen = [f'{i}. **Test** Text {i}' for i in range(1, 42)]
+        return ('> 100+ erprobte Prompts zum Testen.\n\n' + '\n'.join(zeilen)
+                + '\n## Bonus\n1. **Regel** Zusatz\n')
+    zeilen = [f'**{gruppe}{i} Test**\n> Text {i}'
+              for gruppe, zahl in zip('ABCDE', (3, 5, 3, 2, 3)) for i in range(1, zahl + 1)]
+    return '> 40 sofort nutzbare Vorlagen zum Testen.\n\n' + '\n'.join(zeilen) + '\n- Tipp\n'
+
+
 class EinzelpaketFrischTest(unittest.TestCase):
     def test_entfernte_quellinhalte_bleiben_nicht_im_neuen_paket(self):
         for lang in ('de', 'en'):
@@ -187,8 +197,43 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                             produktbau.build_single(slug)
                         self.unveraendert(pack, archiv, vorher)
                     (quelle / datei).write_bytes(b'ERFUNDENES PRODUKT')
+                    if slug in ('vorlagen-set', 'prompt-bibliothek'):
+                        # Vollständige Testausgaben und Wiederanlauf im nächsten Test.
+                        with self.assertRaises(ValueError):
+                            produktbau.build_single(slug)
+                        self.unveraendert(pack, archiv, vorher)
+                        continue
                     with zipfile.ZipFile(produktbau.build_single(slug)) as z:
                         self.assertEqual(z.read(datei), b'ERFUNDENES PRODUKT')
+
+    def test_textpakete_zaehlen_nur_nutztexte_und_erhalten_den_letzten_stand(self):
+        for slug, datei, umfang, letzte, doppelt in (
+                ('prompt-bibliothek', 'prompts.md', '41 Prompts', '41. **Test** Text 41', '40. **Test** Text 41'),
+                ('vorlagen-set', 'vorlagen.md', '16 Vorlagen', '**E3 Test**\n> Text 3', '**E2 Test**\n> Text 3')):
+            with self.subTest(slug=slug):
+                self.katalog('de', [{'slug': slug, 'standalone': True}])
+                quelle = self.root / 'content/packs/de' / slug
+                quelle.mkdir(parents=True)
+                (quelle / 'checkliste.md').write_text('DEMO')
+                text = demo_textpaket(slug)
+                pack, archiv, vorher = self.altstand(slug, 'de')
+                with patch.object(produktbau, 'REPO', self.root):
+                    kopf, rest = text.split('\n', 1)
+                    for defekt in (rest, kopf + '\n' + text, text.replace(letzte, ''),
+                                   text.replace(letzte, doppelt), text.replace(letzte, letzte.split(' Text')[0])):
+                        (quelle / datei).write_text(defekt)
+                        with self.assertRaises(ValueError):
+                            produktbau.build_single(slug)
+                        self.unveraendert(pack, archiv, vorher)
+                    (quelle / datei).write_text(text)
+                    with zipfile.ZipFile(produktbau.build_single(slug)) as z:
+                        ergebnis = z.read(datei).decode()
+                    self.assertEqual(ergebnis, '> ' + umfang + ' zum Testen.\n' + text.split('\n', 1)[1])
+                    self.assertEqual((quelle / datei).read_text(), text)
+                for name in ('kit-catalog', 'shop-products'):
+                    daten = json.loads((ROOT / 'data' / (name + '.json')).read_text())
+                    [produkt] = [p for p in daten if p['slug'] == slug]
+                    self.assertTrue(produkt['desc'].startswith(umfang + ' '), name)
 
     def test_finanz_kompass_braucht_auch_die_zugesagten_teilpakete(self):
         slug = 'finanz-kompass'

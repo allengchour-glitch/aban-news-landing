@@ -160,6 +160,37 @@ PFLICHTDATEIEN_DE["finanz-kompass"] = (
 )
 
 
+def textpaket_abgleichen(pack: Path, slug: str) -> None:
+    """Nur die Mengenangabe in der Lieferkopie erneuern. Fehlende Texte stoppen den Bau."""
+    if slug == "prompt-bibliothek":
+        datei = pack / "prompts.md"
+        einheit = "Prompts"
+        erwartet = [str(i) for i in range(1, 42)]
+        # Die Regeln im Bonus sind eine eigene nummerierte Liste.
+        muster = r"^(\d+)\. \*\*.+?\*\* \S"
+    elif slug == "vorlagen-set":
+        datei = pack / "vorlagen.md"
+        einheit = "Vorlagen"
+        erwartet = [f"{gruppe}{i}" for gruppe, zahl in zip("ABCDE", (3, 5, 3, 2, 3))
+                    for i in range(1, zahl + 1)]
+        # Nur Vorlagen mit Text unter der Überschrift, keine Anwendungstipps.
+        muster = r"^\*\*([A-Z]\d+) .+?\*\*\r?\n> \S"
+    else:
+        return
+    if not datei.is_file():
+        raise ValueError("Textsammlung fehlt")
+    text = datei.read_bytes().decode("utf-8")
+    kennungen = re.findall(muster, text.partition("\n## Bonus")[0], re.MULTILINE)
+    if kennungen != erwartet:
+        raise ValueError(f"{einheit} unvollständig oder falsch nummeriert")
+    neu, anzahl = re.subn(
+        rf"^> \d+\+? (?:erprobte |sofort nutzbare )?{einheit}\b",
+        f"> {len(kennungen)} {einheit}", text, flags=re.MULTILINE)
+    if anzahl != 1:
+        raise ValueError("Mengenangabe der Textsammlung nicht eindeutig")
+    datei.write_bytes(neu.encode("utf-8"))
+
+
 def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...], spickzettel: Path | None = None) -> None:
     """Das fertige ZIP vor dem Austausch prüfen. Keine internen Pfade ausgeben."""
     with zipfile.ZipFile(archiv) as paket:
@@ -255,6 +286,8 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool,
             for zieldatei, quelle in spec.get("dateien", {}).items():
                 (pack / zieldatei).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(REPO / quelle, pack / zieldatei)
+        if lang == "de":
+            textpaket_abgleichen(pack, slug)
         if not (pack / "LIESMICH.txt").exists():
             (pack / "LIESMICH.txt").write_text(
                 f"{label_from_slug(slug)} — aban news\n\n"

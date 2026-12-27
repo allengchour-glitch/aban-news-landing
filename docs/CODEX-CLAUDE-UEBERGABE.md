@@ -1,5 +1,20 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Lieferumfang der deutschen Textprodukte
+
+GEMESSEN am 27.12.2026 im lokalen ZIP-Bau mit Testschlüssel. Die Bibliothek
+enthält 41 Prompts, das Textset 16 Vorlagen. Bonusregeln und Tipps zählen
+nicht mit. Shop, Suchdaten und 347 Ratgeber zeigten bisher 100+ und 40.
+In den beiden ZIPs ändert sich allein die Mengenangabe in der Einleitung.
+Preise und Kaufziele bleiben gleich. Kein Kauf, Ertragswirkung offen.
+
+Bei fehlenden, leeren oder doppelten Einträgen stoppt der Bau vor dem
+Austausch. Die freigegebene Fassung in der geschützten Bauumgebung
+wiederherstellen und den Paketbau erneut prüfen. Für die Shopangaben
+`python3 -B tools/shop_jsonld.py --pruefen` und für die Kaufkästen
+`python3 -B tools/add_product_crosslink.py --dry` verwenden.
+Zum Aktualisieren den jeweiligen Schalter weglassen.
+
 ## Kit nach erneuter Prüfung per Tastatur herunterladen
 
 GEMESSEN am 27.12.2026 in Chromium mit lokalen Kopien von `/danke-kit`
