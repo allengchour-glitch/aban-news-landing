@@ -635,21 +635,29 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (22:51 UTC)",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "kurze-kapuzenjacke-mit-fellkragen"
+   ],
    "letzter_versuch": "2026-12-27T23:06:16Z",
-   "mc_ids": [],
+   "mc_ids": [
+    488978422
+   ],
    "reserviert_um": "2026-12-27T23:06:16Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 3
   },
   "karussell-20270102T2015": {
    "basis_utc": "2027-01-02T20:15:00Z",
    "format": "karussell",
+   "letzter_versuch": "2026-12-27T23:06:58Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-27T23:06:58Z",
+   "status": "reserviert",
    "termin_utc": "2027-01-02T20:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "karussell-20270103T2015": {
    "basis_utc": "2027-01-03T20:15:00Z",
@@ -6199,6 +6207,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-27T23:06:16Z",
+ "stand": "2026-12-27T23:06:58Z",
  "version": 1
 }
