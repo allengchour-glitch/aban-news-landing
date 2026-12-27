@@ -91,3 +91,6 @@ for f in frsetzen.mjs fakt2.mjs fakt3.mjs kolalle.mjs kolwort.mjs kolfakt.mjs pl
 for f in kattext[2-9]*.json fr2_plan.json pa_bw.json pa_opt.json pa_reihe.json menge_reihe.json codes.json duenn.json pl_plan.json pl_kat.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in kattext-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl bildweg-vorher.jsonl varreihe-vorher.jsonl kat-vorher.jsonl klein-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in plutag-ledger.txt tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 16:30 Uhr: weitere Ratgeber, offene UV-C-Geraete, Autolampen, «Handheld» raus aus den Spielkonsolen
+for f in aktivzahl.py regelhol.mjs katshot.cjs wortweg.mjs tagpm.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in kattext1[0-9].json uvq.json uv_tit.json hhq.json hh_opt.json hh_tit.json hh_w.json duenn_offen.json aktivzahl.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done

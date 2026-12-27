@@ -17,11 +17,14 @@ ja('motorradhelm', 'Motorradhelm mit Doppelscheibe', 'Ganzjahres E-Motorradhelm 
 ja('rauchmelder', 'Rauchmelder mit Funkübertragung · 9 V', 'CO-Melder digital', 'Kohlenmonoxidmelder für den Haushalt');
 ja('biozid', 'Kakerlaken-Köder-Set', 'Insektenabwehr-Halsband', 'Mückenabwehr-Armband für Kinder', 'Ameisen-Gel');
 ja('ozon', 'Ozon-Generator zur Sterilisation & Geruchsentfernung', 'Ozon-Desinfektionsgerät für den Haushalt');
-ja('uvc', 'UV-Desinfektionslampe E27', 'UV-Desinfektionslampe mit Ozonsterilisation');
+ja('uvc', 'UV-Desinfektionslampe E27', 'UV-Desinfektionslampe mit Ozonsterilisation', 'UV-Desinfektionsstäbchen', 'Handlicher UV-Desinfektionsstab', 'QBA-05 UVC Sterilisationsstift', 'Ultraviolett Desinfektionsstift', 'Sterilisations Mini-Stick', 'Spot UV-Sterilisator – tragbar', 'UV-Desinfektionslampe mit kabellosem Laden');
 ja('heilmittel', 'Gelenkpflege Salbe', 'Creme gegen Hämorrhoiden', 'Stift gegen Warzen', 'Nagelpilz-Lösung');
 ja('tattoofarbe', 'Brow Line Tattoo-Farbe 7 g');
 ja('hundehalsband', 'Anti-Bell-Halsband mit Vibration', 'Halsband gegen Miauen und Bellen', 'Automatisches Vibrations-Halsband für Tiere', 'Stachelhalsband für Hunde', 'Erziehungshalsband mit Fernbedienung');
 ja('hundehalsband', 'Drahtloser Zaun', 'Unsichtbarer Hundezaun', 'Hunde-Bellentstörer', 'Wasserdichter Hunde-Trainer', 'Elektronische Hundezündung');
+nein('UV-Desinfektionsbox für Smartphones · 12 W', 'UV-Desinfektionstasche für Babyflaschen', 'UV-Zahnbürsten-Sterilisator', '3-in-1 Zahnbürstenhalter mit UV-Sterilisator', 'Rucksack mit UV-Sterilisation', 'UV-Lampe für Nägel 48 W', 'UV-Trocknerlampe für Epoxidharz-Schmuck', 'Babyflaschen Sterilisator – kompakt & USB-betrieben', 'UV-Taschenlampe zum Prüfen von Geldscheinen');
+ja('strassenverkehr', 'LED Tagfahrlicht für Autos (2 Stück)', 'LED-Tagfahrlicht und Blinker für Autos', 'Tönungsfolie für Tagfahrlicht und Blinker', 'D Series LED D2SD4S Autoscheinwerfer', 'LED-Nebelscheinwerfer H7 Gold/Weiss/Eisblau', 'Ultraheller Motorrad-Scheinwerfer mit Fern- und Abblendlicht', 'LED Laser Offroad-Scheinwerfer', 'LED-Leuchtsticker für Auto', 'Leuchtender Auto-Fensteraufkleber', 'LED Birne H4 weiss, 2 Stück');
+nein('LED-Scheinwerfer für E-Bikes', 'Scheinwerfer-Zierring für Golf, Jetta, Tiguan', 'Scheinwerfer-Reparaturmittel', 'Zierblende Scheinwerfer-Steuerung', 'Ferngesteuertes Rennauto 1:16 mit LED', 'Tragbarer 12V Auto-Kompressor mit Licht', 'Auto-Ambientebeleuchtung RGB mit App-Steuerung', 'Geländewagen-Modellauto mit Licht und Sound', 'Reflektierende Autoaufkleber · 4 Grössen', 'LED-Stirnlampe H30 mit Akku', 'Smart Watch H7 mit LED-Anzeige für Kinder-Velo');
 nein('Reflektierende Anti-Schock-Weste für Hunde', 'Hundepullover aus Acryl', 'Lederhalsband mit Zugstopp für kleine Hunde', 'Hundetrainerin-Tasche', 'Drahtloser Zaunwächter');
 ja('zahnbleiche', 'Zahnaufhellungs-Gelstift (4er-Pack)');
 ja('drohne', 'Faltbare Mini-Drohne mit Kamera', 'GPS-Drohne S20', 'Quadrocopter für Einsteiger');

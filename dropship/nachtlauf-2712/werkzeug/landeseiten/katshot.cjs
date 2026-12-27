@@ -1,0 +1,6 @@
+// Kategorie am Handy ansehen: NODE_PATH=/opt/node22/lib/node_modules node katshot.cjs handle ziel.png
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},locale:'de-CH',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'});const p=await c.newPage();const h=process.argv[2];const r=await p.goto('https://luxestyle.ch/collections/'+h,{waitUntil:'domcontentloaded',timeout:45000});await p.waitForTimeout(2500);
+const i=await p.evaluate(()=>{const H=[...document.querySelectorAll('h1,h2,h3')].map(e=>[e.tagName,e.textContent.trim().slice(0,50),Math.round(e.getBoundingClientRect().top+scrollY)]);return{titel:document.title,meta:document.querySelector('meta[name=description]')?.content,H:H.slice(0,24),hoehe:document.body.scrollHeight}});console.log(r.status(),JSON.stringify(i).slice(0,2500));
+await p.screenshot({path:process.argv[3],clip:{x:0,y:0,width:390,height:844}});
+const el=await p.$('h2:has-text("so fängst du an"), details:has(h2), .lx-collection-details');if(el){await el.scrollIntoViewIfNeeded();await p.waitForTimeout(600);await p.screenshot({path:process.argv[3].replace('.png','_2.png')})}
+await b.close()})()
