@@ -21,6 +21,51 @@
 
 
 
+## 2026-12-27 · 🔢 Drei Tage kein neues Video-Reel: die CJ-Nummer steckte in der Produktadresse, und eine Reserve hielt Gratis-Fragen an
+
+- **Befund:** Seit 23./24.12. kein neues Video-Reel. Die Ampel «VIDEO-NACHSCHUB … CJ gefragt 0 → ready 0» stand ohne Warnzeichen, weil der Planer noch voll war.
+- **Ursache 1:** 46'194 von 65'217 Produkten (71 %) tragen als Artikelnummer die CJ-Varianten-SKU (CJYD…), nicht die CJ-Produktnummer. `cjPidAus` gab leer zurück, der Lauf machte wortlos `continue`. Dieselbe Lücke traf Bewertungen und den Katalog-Video-Index (473 von 1'013 Produkten mit bekanntem Video galten als «nicht-im-shop»).
+- **Lösung ohne CJ-Punkte:** `automation/cj_pid_aufloesen.py` leitet die Nummer aus vier Spuren ab (Adress-Endung = letzte 6 Zeichen der Nummer · Reihenfolge in `cj_niche_done.txt` · Zeit in der Nummer · Varianten-Nummer aus `_cj_versand_ch_pruef.txt`). 6'444 belegt, 34'909 abgeleitet, Selbstprüfung 5 von 5'494 falsch; schreibt nichts, wenn > 0,5 % falsch. Leser: `automation/lib/cj_pid.mjs` (`pidSpeicher({abgeleitet:true})` NUR, wo danach ein Tor prüft — Reels; Bewertungen, Bestellungen, Preise nur mit belegten Nummern). Importer notieren Nummern jetzt beim Anlegen (`pidNotieren`). Läuft täglich im Aufseher nach dem Lager-Export, Ampel «CJ-NUMMERN».
+- **Ursache 2:** Die Punkte-Reserve (22.12.) hielt auch Fragen an, die 0 Punkte kosten (`queryVideosByProductId`, `productComments`). Jetzt `taktGratis` in `cj_takt.mjs`: gemeinsame Uhr ja, Reserve nein, eigener Abstand 3 s, eigener Log-Name `cj_takt_gratis:`.
+- **Wirkung gemessen:** Kandidaten des Reel-Motors 0 → 189 (aus den ersten 400 bekannten Video-Produkten).
+- **Wächter:** `reel_vorrat_wache.py --video` warnt ab 48 h ohne neues Video-Reel IMMER, auch bei vollem Planer. **Regel: ein stilles `continue` zählt mit und steht in der Schlusszeile; ein voller Puffer ist kein Beweis, dass der Nachschub läuft.**
+
+## 2026-12-27 · 🎞️ Gleicher Film für mehrere Produkte: 13 Beiträge, drei Filme, ein richtiges Motiv
+
+- Lieferanten hängen denselben Film an verschiedene Produkte. Von 13 Beiträgen (24.12.–04.01.) zeigten 12 nicht das beworbene Motiv (z. B. Tiger-Film für ein Set mit Baufahrzeugen).
+- Tore jetzt im Motor: Rohfilm-Vergleich vor dem Rendern (`filmGleich`), Urteil «Film zeigt anderes Produkt» (Shopbild gegen Film, `fremdmarke.py` Exit 6), Fremdmarken. Im Planer prüft `social_vorlauf.py --pruefen` gesperrte Reels und doppelte Filme und gibt den Platz frei.
+- **Produktbild im Video (Betreiber «in youtube ibsta sind filme, kannst du auch produktbild ergänzen»):** Leiste und Schlusskarte mit echtem Shopbild, Preis und Schrift von Fontshare (`automation/reel/produktkarte.py`; Schriften werden zur Laufzeit geladen, nie ins öffentliche Repo). 11 wartende und 36 geplante Reels nachgerüstet (`planer_karte.py`), 9 gesperrt.
+- **Metricool:** Ein PUT gibt dem Beitrag eine NEUE Nummer — Plan-Datei und Queue sofort nachziehen. **Shopify-CDN:** nach dem Ersetzen einer Datei liefert `?v=` noch die alte Fassung; Prüfsumme der neuen Adresse vergleichen.
+- Shopifys Feld `description` klebt Überschrift und Absatz zusammen («ohne KabelDas 5-in-1-Set»); `nutzen()` trennt das, drei Bildtexte berichtigt.
+- Social-Tor: neue Sperrklassen «koerperformung» (EMS, Straffung, Taillentrainer) und «ruecken-heilsache» (Haltungskorrektur, Orthesen, Rückenstabilisator).
+
+## 2026-12-27 · 🚚 «Ab Schweizer Lager 2–3 Werktage» war nie belegt → 5–20 Werktage
+
+- Gemessen an allen Bestellungen mit Fortura-Ware: #1027 storniert (nicht lagernd), #1031 5 Werktage bis zur Übergabe, #1059 nach 12 Werktagen offen. Keine einzige in 2–3 Werktagen.
+- Kasse, Google-Versandmarkup, Theme, Richtlinie, Seiten, Artikel, Kollektionen, Klaviyo-Vorlage und Produkttexte sagen jetzt «5–20 Werktage» (`ch_lager_lieferzeit_2712.py`, Sicherung `_ch_lager_lieferzeit_2712_vorher.jsonl`, Rückweg `--zurueck`). Zurück auf 2–3 Tage nur mit schriftlicher Zusage von Fortura UND einer belegten Zustellung.
+- **Regel:** Eine Lieferzusage braucht eine gemessene Zustellung, nicht den Satz des Lieferanten.
+
+## 2026-12-27 · 🧾 Textrunde der anderen KI: 11,9 % der Produktfakten gingen verloren
+
+- 11'636 Texte verglichen: bei 1'379 fehlte eine Angabe, die vorher da war (Mass, Material, Warnhinweis). Spielzeug-Warnhinweise, Umlaute, 279 Titel und 941 Suchtexte zurückgeholt (`text_rueckbau_2712.py`, je Produkt Sicherung). 13 ohne Beleg veröffentlichte Entwürfe wieder auf Entwurf, 9 davon mit Tag `gesperrt-ohne-quelle`.
+- ChatGPT-Landeseiten: 6 Seiten DE+FR wiederhergestellt, tägliche Prüfung eingehängt; französische Beträge folgen dem deutschen Text.
+
+## 2026-12-27 · ⏱️ Aufseher: alle warteten auf Platz 1, während Platz 2 frei war; Termine hingen an der Sitzung
+
+- `shopify_schranke.sh`: Waren beide Plätze belegt, warteten alle nur auf Platz 1. Gemessen 20:28 UTC: 31–34 Wächter hinter einem 25-min-Lauf, Platz 2 die ganze Zeit frei, Shopify-Eimer voll; seit 24.12. erreichten täglich nur 22–32 statt 70 Wächter ihr Ende. Jetzt eine Reihe, der Vorderste nimmt den ERSTEN freien Platz; KI-gebundene Läufe (`social_queue_saeubern`, `jury_nachbessern`) haben eine eigene Spur. Test `shopify_schranke_test.sh`, Aufseher neu gestartet.
+- Termine mit Datum stehen jetzt in `automation/termine.json` (30 Einträge) und laufen im Aufseher (`termine_lauf.py`, Ampel «TERMINE»). Sie überleben Sitzung und Routine.
+- Tesseract nimmt je Aufruf alle Kerne: bei parallelen Prüfungen `OMP_THREAD_LIMIT=1` setzen (offen: fest im Aufseher).
+
+## 2026-12-27 · 🔧 «theme bash immer erlaubt» (Betreiber 27.12. ~21:40 UTC)
+
+- `mcp__Shopify__theme_bash` steht als Dauer-Erlaubnis in `.claude/settings.json`. Gilt nur für dieses Werkzeug, nicht für `theme_publish`.
+- **Vor jeder Änderung `pending` in der Antwort lesen:** Am 27.12. lagen dort Dateien der zweiten Sitzung «Muse automation» (Startseiten-Karten). Fremde offene Änderungen nie zurücksetzen, mitspeichern oder überschreiben; warten, bis `pending` leer ist.
+
+## 2026-12-27 · 🎄 Weihnachten abgeschlossen, 📢 Werbung gemessen
+
+- `saison_wache.py --erledigt weihnachten-2026 rueckbau=ja` → «RESTE weihnachten: 0 live»; Saison-Tags von 70 Spielsachen entfernt. `vor_weihnachten_chlager_1612.py --zurueck` NICHT laufen lassen (würde alte Texte zurückschreiben).
+- Google «Bessere Produkte 1712» (24637553211): 26./27.12. CHF 19.60, 52 Klicks, 46 Besuche, 0 Warenkörbe. Entwurf zum Pausieren liegt bei HYPD (`ns77sazzd6qk7qwjy2a514tybh8mx7kt`), wartet auf das Ja des Betreibers. TikTok-Lampe des Betreibers: CHF 13.61, 13 Klicks, 0 Warenkörbe. Seit 21.12.: ChatGPT 91 Besuche, 6 Warenkörbe, 1 Kauf; bezahlte Werbung 68 Besuche, 0 Warenkörbe.
+
 ## 2026-12-23 (18:00 UTC) · 📉 Meta-One-Entscheid und verlorenes ntfy-Thema
 
 - **Meta One:** 6 Sitzungen CH+LI, 0 Körbe, 0 Käufe → KÜNDIGEN bis 24.12. gemeldet; Karte angepasst. Kündigen macht der Betreiber.
@@ -25788,3 +25833,14 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 
 ## 📚 Index-Archiv: Einzeile vom 21.12.2026 (verschoben 23.12.)
 - 2026-12-21 · 🛎️ **Zeitplan-Actions scheiterten still: fortura-bestand 19× rot (Secrets veraltet), silber-waechter 9× rot (64 Silber-Produkte über Obergrenze, bleiben aktiv). Wächter ACTIONS-ZEITPLAN (≥3 rot in Folge, Ursachen-Tabelle) täglich.** `dropship/ACTIONS-ZEITPLAN-2112.md`
+
+## 📚 Index-Archiv: 8 Zeilen (⏳ Kontingent 22.12., Cascade 15.12., 6 Lehren vom 21.12.), aus CLAUDE.md verschoben 27.12.2026 ~21:55 UTC (Platz für 🔧 theme_bash, 🚚 Lieferzeit, 🔢 🎞️ ⏱️; Kontingent-Frist abgelaufen)
+
+- **⏳ KONTINGENT EINTEILEN bis So 27.12.2026 21:00 Zürich (Betreiber-Screenshot 22.12.: Woche 50 % verbraucht inkl. 2×-Bonus, reicht sonst nur bis Freitag):** höchstens 1 Prüf-Workflow pro Tag, Arbeiter `sonnet`, sonst kleine direkte Schritte; Vorrang: Bestellungen, CJ-Zahlung, Werbestart Sa 26.12.
+- **2026-12-15 (Cascade)** · Nur Modell 1 im Film. Bildprüfung im Journal, kein Export.
+- 2026-12-21 · 🥈 **Silber-Stau: 67 CJ-Silberprodukte seit 12.12. aktiv (Grind suchte CJ-Kategorie «925 Silver», Tor nur auf main) → 66 auf Entwurf, Tor `lib/silber_tor.mjs` in 3 Importern, Kategorie raus. Tore auf main schützen die Runner des Sitzungszweigs nicht.** `dropship/SILBER-STAU-2112.md`
+- 2026-12-21 · 🎁 **«mach mehr verkäufe»: Geschenkkarten-Absatz auf 6 Landeseiten DE+FR, Karte Platz 1 in weihnachten-2026 (CH-Lager/Plüsch aus den vorderen 48) und uhren-auswahl, premium-schmuck ohne falsches Moissanit-Versprechen + BEST_SELLING; Rückbau/Hebel 2 am 25.12. per Erinnerung. Kopftext der Kollektion = erster Teil mit wörtlich `<p>` — `<p class=…>` landet nur unten in «Details».** `dropship/MEHR-VERKAEUFE-2112.md`
+- 2026-12-21 · 📢 **Werbung: Google «Bessere Produkte» pausiert (CHF 22.85/59 Klicks/0 Käufe, Lieferung erst Januar, CH-Lager-Plüsch in der Auswahl); Pauschalfreigabe des Betreibers ≠ Freigabe im Werkzeug: HYPD braucht sein Ja je Entwurf, Adspirer 15 Gratis-Aufrufe/Monat, Opus Growth gesperrt. Schreibweg ZUERST messen, dann zusagen.** `dropship/ADS-AUTOMATION-2112.md`
+- 2026-12-21 · 🎙️ **Stimme/Avatar/Musik: ein Network secret setzt KEINE Umgebungsvariable; ob der Schlüssel da ist, zeigt nur die Antwort auf eine Anfrage mit Platzhalter (2xx da, 401 fehlt, Netzfehler unklar). ElevenLabs gratis = keine Werbung, HeyGen-API = eigenes Guthaben, Suno nur Pro-Lieder; Drive-Ordner «LuxeStyle Musik (für Reels)».** `dropship/MEDIEN-EINGANG-2112.md`
+- 2026-12-21 · 🏷️ **Google-Titel ohne «| LuxeStyle» (1'502 SEO-Titel, Sync ~1 min) + 6 Preise an den Vergleichspreis (EK-Boden); Autopilot-Fix als PR #3507 (Betreiber merged). Lehren: Shopify-Produkt-IDs sind alle ungerade → Kontrollgruppe per Hash; Schreib-Sperre gehört INS Werkzeug (Aufseher + Handlauf schrieben parallel); Rückweg je Produkt (`--nur`) statt alles oder nichts.** `dropship/GOOGLE-TITEL-2112.md`, `dropship/GOOGLE-PREIS-2112.md`
+- 2026-12-21 · 🔌 **Konnektoren-Automatik: Werbe-Wache als TÄGLICHE Routine (Einmal-Erinnerung lässt sich nicht in Cron umwandeln), Ampeln ADS/META-ONE/KONNEKTOREN/METRICOOL-ZEITEN; Social organisch 0 Warenkörbe in 30 T; Keepalive-Änderungen sofort pushen (Routine holt die Datei von origin); Tagesprüfungen liefen nur ~30 von 140 Einträgen (900-s-Deckel).** `dropship/KONNEKTOREN-AUTOMATIK-2112.md`

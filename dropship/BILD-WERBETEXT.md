@@ -1,8 +1,8 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-27T21:52:29Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-27T21:54:12Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5063** in 1340 Produkten
+- Medien geprüft: **5066** in 1340 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
@@ -67,7 +67,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Grosse Trinkschüssel für Haustiere `15453764911489` | [69926640091521](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5e8706c5-2053-4556-b96a-09d5a383114a_trans.jpg) | 14 | Use exquisite The cat bowl Start Daily Food | ENTFERNT |
 | Kratzball Katzenbett `15453786702209` | [69926756123009](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/02496609-f1fa-42a2-9066-4a77e2ad840f_trans.jpg) | 14 | Rotating climbing frame cat nest ROTATING BALL SOLID | ENTFERNT |
 | Handgemachte Erdbeer-Sweetheart Nägel `15503947792769` | [70582060777857](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f23c1d9b-83d0-415b-81ea-ead6875180a1.jpg) | 14 | PROFESSIONAL NAIL PROFESSIONAL NAIL mate ith thin the | offen |
-| Dreiweg-Lautsprecher für Regale `15453788242305` | [69926758842753](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/30b1eb88-f052-4ee5-8831-3357661b1a25_trans.jpg) | 14 | crossover for and low frequencies Square dance speaker | offen |
+| 3-Wege-Frequenzweiche für Lautsprecher, zum Selb `15453788242305` | [69926758842753](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/30b1eb88-f052-4ee5-8831-3357661b1a25_trans.jpg) | 14 | crossover for and low frequencies Square dance speaker | offen |
 | Öle für Duftdiffuser `15453771661697` | [69926697304449](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/68ea0afb-6a45-4d84-8ebc-123850f919a2.jpg) | 13 | LAVENDER ESSENTIAL ESSENTIAL OIL THERAPEUTIC GRADE Essential oils | ENTFERNT |
 | In-Ear Gaming Headset mit Geräuschunterdrückung `15433463398785` | [69712350380417](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6bddeded-3685-4902-9816-b786891ec9e2_trans.jpg) | 13 | Gaming Bluetooth delay Dual Mode Cool Fantasy Breathing | ENTFERNT |
 | Kabellose Auto-Ladehalterung fürs Handy mit Klem `15500984058241` | [70551408705921](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3049674334524.jpg) | 13 | Pad Wireless Charging Board Adjustable Clamp Angle Adjust | ENTFERNT |
@@ -104,7 +104,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Kabelloser Glätt- und Lockenkamm `15503235940737` | [70574844903809](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4dcc5522-902b-40ed-b6e1-f55ffa99e59e_trans.jpg) | 9 | files Intelligent temperature control for different types hair | offen |
 | 21-Gitter Nagelschmuck-Box mit Glassteinen `15522212118913` | [70746582483329](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/eba30eda-9b63-41f2-a8a5-2145ec15f0ad.jpg) | 9 | Violets Color Big stones Violets vitrail Samll stones | offen |
 | Smart-Armband für Damen `15504142664065` | [70586155827585](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/691402992569.jpg) | 9 | and luxurious The Beauty Art Concentrate the beauty | offen |
-| Gemüse-Trocknerkorb `15453785784705` | [69926751797633](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f0075ec1-cb10-41cd-86f7-dfe85080a843.jpg) | 9 | SPACIOUS Easily accommodate array vegetables pads the bottom | offen |
+| Trockenkorb für Gemüse `15453785784705` | [69926751797633](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f0075ec1-cb10-41cd-86f7-dfe85080a843.jpg) | 9 | SPACIOUS Easily accommodate array vegetables pads the bottom | offen |
 | Französische Stickerei mit Metallgriff `15453761601921` | [69926631735681](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d5101e94-1e7c-4117-8616-dd4248dcec28_trans.jpg) | 9 | Metal handle Comfortable handle durable and not tiring | offen |
 | Faltbarer Kleiderbügel aus Aluminiumlegierung mi `15453780509057` | [69926727713153](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c734b268-eaed-4ed7-bc51-dea2beeffc75.jpg) | 9 | Foldable Aluminum Alloy Storage Rack Thickened Saves Wardrobe | offen |
 | Reise-Kopfkissen mit Memory-Schaum `15453780902273` | [69926729220481](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/801be488-eef3-4631-b76e-676c2444a202_trans.jpg) | 9 | support Quiet sleep pillow train and airplane travel | offen |
@@ -140,9 +140,9 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Mini-Powerbank für Apple Watch `15502661190017` | [70564236034433](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/321670423961.jpg) | 7 | Over magnetic field protection Short circuit protection | offen |
 | Mikrostrom-Augenmassagegerät mit Farblicht `15506324586881` | [70603024269697](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ede64476-e502-41dc-9a2c-93d7929839a3.jpg) | 7 | IMPROVE FINE LINES FIRMING SKIN IMPROVE SKIN | offen |
 | Zero-Pressure Cloud Kissen `15524779295105` | [70799444607361](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1fd02c3c-fee9-46e1-98b0-892a3bd2156d_trans.jpg) | 7 | Zoned pillow Sleeping approximately included Pillowcase approximately | offen |
-| Leuchtende Kinderschlappen `15453791584641` | [69926764577153](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8c44db29-a789-417a-b940-4a8bc06fd03b_trans.jpg) | 7 | Bandage style for outdoor wear Luminous slippers | offen |
+| Leuchtende Hai-Schlappen für Kinder `15453791584641` | [69926764577153](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8c44db29-a789-417a-b940-4a8bc06fd03b_trans.jpg) | 7 | Bandage style for outdoor wear Luminous slippers | offen |
 | Smart Detector Kamera-Finder `15477388476801` | [77431979835783](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1784ae22-ab7b-4d7e-ad33-d830b0c96895_trans.jpg) | 7 | Vibration Sen Desig Push door and automatic | offen |
-| Automatische Vibrations-Halsband für Tiere `15453792928129` | [69926766281089](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/402295f7-d606-4e60-8875-f3c18f406b87.jpg) | 7 | the teven len Very Safe and Conven | offen |
+| Automatisches Vibrations-Halsband für Tiere `15453792928129` | [69926766281089](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/402295f7-d606-4e60-8875-f3c18f406b87.jpg) | 7 | the teven len Very Safe and Conven | offen |
 | Kleinblech Fritteuse mit Sieb `15453784605057` | [69926746784129](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b5262e1d-374c-4890-91fa-fbe293eeba16_trans.jpg) | 7 | LIGHT FOOD FRYER Deepening straight tube fryer | offen |
 | Brotdose mit Deckel `15453785325953` | [69926750126465](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6fa32582-076e-4b80-843b-21fad0e3f076_trans.jpg) | 6 | toast box and models toast box | offen |
 | Faltbarer Quadrocopter mit Touch-Steuerung `15453743317377` | [69926292586881](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/452b1a45-07be-42ee-a86d-1f502df24b52_trans.jpg) | 6 | perception and obstacle avoidance forward Pathfinder | offen |

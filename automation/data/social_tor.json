@@ -9,7 +9,9 @@
   {"grund": "rasierklinge", "muster": "damen[\\wäöüß -]{0,20}rasierer|rasierer[\\wäöüß -]{0,25} (f[üu]r|fuer) (damen|frauen)|lady[- ]?shaver|bikini[- ]?rasierer|intim[- ]?rasierer|nass[- ]?rasierer|rasiermesser|rasierklinge|augenbrauen[- ]?(rasierer|messer)", "ausser": "fussel"}
  ],
  "titel": [
-  {"grund": "kostuem", "muster": "(kost[üu]m(e|en)?(?![a-zäöüß])|kost[üu]m[- ]?(kleid|set|zubeh|handschuh)|halbmaske|maskenball|cosplay|(?<![a-zäöüß])verkleidung(?![a-zäöüß])|(horror|halloween|grusel|zombie|fasnacht|karneval)[\\wäöüß -]{0,40}maske)", "ausser": "blazer|business|hosenanzug|damenanzug|kost[üu]mjacke|kost[üu]mrock"}
+  {"grund": "kostuem", "muster": "(kost[üu]m(e|en)?(?![a-zäöüß])|kost[üu]m[- ]?(kleid|set|zubeh|handschuh)|halbmaske|maskenball|cosplay|(?<![a-zäöüß])verkleidung(?![a-zäöüß])|(horror|halloween|grusel|zombie|fasnacht|karneval)[\\wäöüß -]{0,40}maske)", "ausser": "blazer|business|hosenanzug|damenanzug|kost[üu]mjacke|kost[üu]mrock"},
+  {"grund": "koerperformung", "muster": "(?<![a-zäöüß])ems(?![a-zäöüß])|muskel[- ]?stimul|elektro[- ]?(muskel)?stimul|(körper|haut|gesichts?|bauch|oberschenkel|hals|po)[- ]?straff|straffung|fett[- ]?weg|(waist|taillen)[- ]?(trainer|trimmer)"},
+  {"grund": "ruecken-heilsache", "muster": "(rücken|lenden|lordosen|wirbelsäulen)[- ]?(stabilisator|korrektor|strecker|stützgürtel|bandage)|haltungs[- ]?(korrektor|korrektur|trainer)|geradehalter|orthese", "ausser": "golf"}
  ],
  "kanarien_ja": [
   ["Hallux Valgus Korrektor mit Zehenspreizer", ""],
@@ -26,7 +28,12 @@
   ["LED Horror Maske Halloween", ""],
   ["Zehenspreizer bei Hallux Valgus, auch für Pediküre", ""],
   ["Silikon Zehenspreizer", ""],
-  ["Elektrischer Rasierer für Damen", ""]
+  ["Elektrischer Rasierer für Damen", ""],
+  ["EMS-Bauch- und Muskel-Trainer", ""],
+  ["Fitness-Band für Körperstraffung", ""],
+  ["Sportlicher 3-Stufen Klett-Taillentrainer", ""],
+  ["Nano-Kohlenstoff-Rückenstabilisator", ""],
+  ["Haltungskorrektur-Gurt für Kinder", ""]
  ],
  "kanarien_nein": [
   ["Videotürklingel mit Kamera", ""],
@@ -44,6 +51,10 @@
   ["Schwertlilie Wandbild", ""],
   ["Vibrationsplatte Fitnessgerät", ""],
   ["", "Kabelsalat auf dem Pult? 👀\n«Magnetischer Kabelhalter» — CHF 15.90\n#ordnung #messe"],
-  ["Diamond Painting Untersetzer Set mit Halterung", ""]
+  ["Diamond Painting Untersetzer Set mit Halterung", ""],
+  ["Golf Schwungtrainer Haltungskorrektur", ""],
+  ["Schlankmachendes Langarm-Shirt mit Spitze", ""],
+  ["Fahrradbremse mit Systemsattel", ""],
+  ["Straffes Trampolin-Sprungtuch", ""]
  ]
 }
