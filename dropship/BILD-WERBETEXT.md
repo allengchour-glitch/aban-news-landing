@@ -1,8 +1,8 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-24T08:29:09Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-27T21:29:25Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5053** in 1340 Produkten
+- Medien geprüft: **5054** in 1340 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
@@ -109,7 +109,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Faltbarer Kleiderbügel aus Aluminiumlegierung mi `15453780509057` | [69926727713153](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c734b268-eaed-4ed7-bc51-dea2beeffc75.jpg) | 9 | Foldable Aluminum Alloy Storage Rack Thickened Saves Wardrobe | offen |
 | Reise-Kopfkissen mit Memory-Schaum `15453780902273` | [69926729220481](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/801be488-eef3-4631-b76e-676c2444a202_trans.jpg) | 9 | support Quiet sleep pillow train and airplane travel | offen |
 | Halbrunde Kleiderbügel mit Haken `15453782278529` | [69926734496129](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bc870123-ffff-4714-82b5-243c721a1d24_trans.jpg) | 9 | WipetoLikeNew Wipe dry with damp cloth make shine | offen |
-| Yoga Stretch-Strap Set `15453792240001` | [69926765527425](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0eed1b67-3414-4379-8d18-33d83591584e.jpg) | 8 | Yoga stretch belt Meet various training force regulation | ENTFERNT |
+| Yoga-Set mit Dehnband und Massagebällen `15453792240001` | [69926765527425](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0eed1b67-3414-4379-8d18-33d83591584e.jpg) | 8 | Yoga stretch belt Meet various training force regulation | ENTFERNT |
 | Hindernisvermeidende Drohne für Luftaufnahmen `15453743481217` | [70519160209793](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/803083b0-9b90-4b41-888d-fbf6bf4edf40.jpg) | 8 | Position Aid Optical flow Obstacle hovering Avoidance ULTRA | offen |
 | Elegantes Sommerkleid aus Baumwolle `15453768483201` | [69926688260481](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a178311c-f643-4dd1-a3cc-9ff55d1b9b63_trans.jpg) | 8 | Where deep bamboo woods and insects chirp Wind | offen |
 | Apricot-Peach Rouge `15453767172481` | [69926686359937](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/60cb8b04-2a3f-4c3b-9e70-eb3272169993_water_trans.jpg) | 8 | Floating Dot Dot Blush Mud Fidoo Floating Pond | offen |
@@ -124,7 +124,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Wasserfeste Maniküre `15452675244417` | [69904212689281](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c9f3f711-86fd-42f1-b423-efcb03708798.jpg) | 8 | ZESUNMEI Alcohol Pad Ethyl Alcohol For Disinfection Use | offen |
 | Männer-Tasche mit Schnellverschluss `15453776576897` | [69926707724673](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e3e79614-715f-4720-b663-fcfc56b8c2a1_trans_17b742e3-cac7-4a0f-bfab-00f3228e6688.jpg) | 8 | Magnetic Release Shoulder Bag Factory Wholesale Drop shipping | offen |
 | Nachtlicht fürs Bett `15500373885313` | [70542712308097](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/52338691-b29a-405b-8683-acce7c278bec.jpg) | 8 | USB five holes night light will light will | offen |
-| Walnut-Tamper-Aufbewahrung `15453777428865` | [69926712443265](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bf44810f-69e4-4f5b-89d2-a563f833df37_trans.jpg) | 7 | Coffee solid wood tamping base Suitable for | ENTFERNT |
+| Ablage aus Nussbaumholz für Tamper und Kaffeezub `15453777428865` | [69926712443265](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bf44810f-69e4-4f5b-89d2-a563f833df37_trans.jpg) | 7 | Coffee solid wood tamping base Suitable for | ENTFERNT |
 | Baby Seitenliege- und Anti-Roll-Kissen `15453778510209` | [69926716539265](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/638aea21-8dbc-4e77-922a-d77677b291d2_trans.jpg) | 7 | Full and helps soothe sleep and prevents | ENTFERNT |
 | Gehhilfe für Senioren `15453730439553` | [69926176588161](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5c6a5c54-439a-4d29-8148-fdf8f6c2aec6_trans.jpg) | 7 | Crotch thickened chafing pad Wearable waist waist | ENTFERNT |
 | Faltbares UAV-Mesh-Drohne für Luftaufnahmen `15453744202113` | [69926294389121](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f3680452-7b35-4ba0-ad37-f85402e2671e_trans.jpg) | 7 | flow positioning hover Novice seconds get started | ENTFERNT |
@@ -183,7 +183,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Griffverdickungen für Besteck und Stifte, 6 oder `16816961323399` | [78711036051847](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b3274936-9ee1-4338-9a29-f5ec40af86ef_fine.jpg) | 5 | WORKS WITH MOST EVERY OBJECTS | offen |
 | Intelligente Drohne mit Dual-Kamera `15453743579521` | [69926293143937](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5cc44047-9a24-4841-86e2-5b3cbe033c66_trans.jpg) | 4 | Pro Max camera drone | offen |
 | Sparkling Augen-Schatten `15453767827841` | [69926687244673](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/46acf1d0-7f47-4253-9504-5389146d893f.jpg) | 4 | Rose Gold Eye Shadow | offen |
-| Männer Arbeitsschuhe, robust & isoliert `15453775266177` | [69926703202689](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1b7186a8-0b50-4337-b8a7-1890840a6613_trans.jpg) | 4 | Suede leather breathable protection | offen |
+| Robuste, isolierte Arbeitsschuhe für Herren `15453775266177` | [69926703202689](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1b7186a8-0b50-4337-b8a7-1890840a6613_trans.jpg) | 4 | Suede leather breathable protection | offen |
 | Gänse-Jagd-Spielzeug für Katzen `15453790536065` | [69926763266433](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6f49f688-f0ae-4e7b-b31a-43f8d80c3eac_trans.jpg) | 4 | wings sound accompanying lon | offen |
 | Tragbarer FPV-Farbregler `15453742924161` | [69926291833217](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fa9ea343-d559-42cd-87eb-aac84abce14a.jpg) | 4 | SLATE GREY CHERRY RED | offen |
 | Katzen-Spielball mit Spasseffekt `15453763240321` | [69926634258817](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a4d77259-7e07-41e9-ac68-d1ecda4e62bb.jpg) | 4 | Master entertainment All day | offen |

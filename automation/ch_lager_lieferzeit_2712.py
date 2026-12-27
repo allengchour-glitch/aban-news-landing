@@ -316,9 +316,10 @@ def theme_fr():
         nach = None
         while True:
             d = gql('query($t:TranslatableResourceType!,$a:String){translatableResources(resourceType:$t,first:25,after:$a){pageInfo{hasNextPage endCursor} '
-                    'nodes{resourceId translations(locale:"fr"){key value}}}}', {"t": typ, "a": nach})["translatableResources"]
+                    'nodes{resourceId translatableContent{key} translations(locale:"fr"){key value}}}}', {"t": typ, "a": nach})["translatableResources"]
             for n in d["nodes"]:
-                aus += [(n["resourceId"], t["key"], t["value"]) for t in n["translations"]]
+                eigene = {c["key"] for c in n["translatableContent"]}   # 27.12.: «product» zeigt auch die Übersetzungen von product.lxszene, schreiben geht nur dort
+                aus += [(n["resourceId"], t["key"], t["value"]) for t in n["translations"] if t["key"] in eigene]
             if not d["pageInfo"]["hasNextPage"]:
                 break
             nach = d["pageInfo"]["endCursor"]

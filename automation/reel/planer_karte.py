@@ -13,6 +13,7 @@ WEG je Reel, früheste Termine zuerst: produktkarte_lauf.bauen() (Karte + Meiste
 
   python3 automation/reel/planer_karte.py                 Trockenlauf: baut und prüft, ändert nichts
   SCHARF=1 python3 automation/reel/planer_karte.py        schreibt · NUR=cjreel-X einzeln · MAX=60 · BIS=2027-01-05
+  python3 automation/reel/planer_karte.py --sperren cjreel-X «Grund»   von Hand gesehen: Film passt nicht zum Produkt
   python3 automation/reel/planer_karte.py --selbsttest
 """
 import concurrent.futures as cf, contextlib, csv, datetime as dt, fcntl, json, os, re, sys, urllib.error, urllib.parse, urllib.request
@@ -256,4 +257,6 @@ def selbsttest():
 
 
 if __name__ == '__main__':
+    if '--sperren' in sys.argv:
+        k = sys.argv.index('--sperren'); sperren(sys.argv[k + 1], sys.argv[k + 2]); print('gesperrt:', sys.argv[k + 1]); sys.exit(0)
     sys.exit(selbsttest() if '--selbsttest' in sys.argv else main())

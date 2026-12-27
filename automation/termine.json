@@ -3,6 +3,15 @@
  "_regeln": "Zeiten in UTC. Jeder Eintrag braucht eine Fundstelle (quelle). «befehl» nur, wenn das Skript idempotent ist, seine Wirkung mit «pruefen» selbst gemessen wird und es weder zahlt, mailt, postet noch wirbt. Nach der Erledigung durch die Sitzung: python3 automation/termine_lauf.py --erledigt <id> \"<Beleg>\". Anlässe rechnet saison_wache.py, laufende Ampeln (Bestellungen, Konnektoren) stehen nicht hier. Keine Personendaten: öffentliches Repo.",
  "termine": [
   {
+   "id": "cj-reserve-nachmessung",
+   "titel": "CJ-Reserve nachmessen (Punkte je Tag)",
+   "ab": "2026-12-28T08:10Z",
+   "bis": "2026-12-31T20:00Z",
+   "art": "sitzung",
+   "hinweis": "python3 automation/cj_punkte_reserve.py --tage 8; Kriterien dropship/CJ-LAGER-RESERVE-2112.md §7. Am 27.12. war Stufe A um 18 UTC nicht fertig (46 offen).",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:197"
+  },
+  {
    "id": "valentinstag-paket",
    "titel": "Valentinstag-Paket bauen (Bestellschluss 13.01.)",
    "ab": "2026-12-28T09:20Z",
@@ -26,6 +35,33 @@
    "art": "sitzung",
    "hinweis": "Endmessung 80 behandelt / 86 Kontrolle; muss VOR wanderschuhe-texte fertig sein.",
    "quelle": "ERINNERUNGEN-SICHERUNG.tsv:45 (28.12. 09:30 UTC)"
+  },
+  {
+   "id": "google-titel-7-tage",
+   "titel": "Google-Titel: 7-Tage-Messung",
+   "ab": "2026-12-29T09:13Z",
+   "bis": "2027-01-03T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Versand, Probleme, Rückfall gegen basis_2112.json; hält alles, dann impressionen=ja. Anleitung dropship/GOOGLE-TITEL-2112.md.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:162"
+  },
+  {
+   "id": "musik-ab-und-klaviyo",
+   "titel": "Musik-Vergleich auswerten, Klaviyo-Bot-Klicks nachmessen",
+   "ab": "2026-12-29T09:20Z",
+   "bis": "2027-01-05T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Reel-Musik A/B aus Metricool; Klaviyo-Flow XEGbTB: Bounces und Klicks ohne Bots.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:82"
+  },
+  {
+   "id": "bazl-antwort",
+   "titel": "Antwort vom BAZL zur Drohne prüfen",
+   "ab": "2026-12-29T09:30Z",
+   "bis": "2027-01-12T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Neutrale Anfrage ging am 19.12. raus. Erst Zoho, dann Gmail lesen.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:115"
   },
   {
    "id": "wanderschuhe-texte",
@@ -53,6 +89,15 @@
    "quelle": "dropship/ERINNERUNGEN-PROMPTS-2112.md:92; dropship/tore/de-start.md:5"
   },
   {
+   "id": "kasse-abbruch",
+   "titel": "Kassen-Abbruch nachmessen",
+   "ab": "2026-12-30T09:23Z",
+   "bis": "2027-01-05T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Begonnene Kassen gegen Käufe seit dem 16.12., CH-Lager-Ware getrennt (Lieferzeit dort seit 27.12. 5–20 statt 2–3 Werktage).",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:87"
+  },
+  {
    "id": "nachmessung-kaufwege-3112",
    "titel": "Nachmessung Kaufwege: Handy-Kollektionen, 11 Seiten ohne Warenkorb, Google-Landeseiten",
    "ab": "2026-12-31T06:00Z",
@@ -60,6 +105,15 @@
    "art": "sitzung",
    "hinweis": "Drei ShopifyQL-Abfragen stehen fertig in den Berichten (Ziel Handy-Kollektion ≥ 4,3 % Warenkorb, ≥ 1 Kauf). Die Erinnerung «Kollektionskopf Handy nachmessen» (31.12.) deckt nur die erste ab.",
    "quelle": "dropship/VERKAUFSKLASSE-1712.md:143; dropship/TOP-SEITEN-OHNE-WARENKORB-1712.md:89; dropship/LANDESEITEN-GOOGLE-1712.md:55"
+  },
+  {
+   "id": "kollektionskopf-handy",
+   "titel": "Kollektionskopf am Handy nachmessen",
+   "ab": "2026-12-31T09:41Z",
+   "bis": "2027-01-06T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Absprung und Warenkörbe der Kollektionsseiten vor und nach dem kurzen Kopf.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:90"
   },
   {
    "id": "silvester-reihe-raus",
@@ -95,6 +149,33 @@
    "quelle": "CLAUDE.md:22 («Test bis 31.12., Nachmessung 02.01.»)"
   },
   {
+   "id": "ak-belege-mappe",
+   "titel": "Ausgleichskasse: Belege-Mappe bauen",
+   "ab": "2027-01-02T08:30Z",
+   "bis": "2027-01-20T20:00Z",
+   "art": "sitzung",
+   "hinweis": "tools/ak_bern_aufstellung.py, ak_bern_quittung.py, ak_bern_cj_belege.py; Frist der Kasse 31.01.2027.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:46"
+  },
+  {
+   "id": "shop-kampagne",
+   "titel": "Shop-Kampagne nachmessen",
+   "ab": "2027-01-02T08:40Z",
+   "bis": "2027-01-08T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Ausgaben, Kunden und Umsatz seit 22.12.; kein Budget ändern.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:188"
+  },
+  {
+   "id": "freunde-bilanz",
+   "titel": "Freunde-Aktion: 30-Tage-Bilanz",
+   "ab": "2027-01-02T09:07Z",
+   "bis": "2027-01-09T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Einlösungen des Codes FREUND5, Besuche der beiden Seiten.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:47"
+  },
+  {
    "id": "werbetests-ende",
    "titel": "Werbetests enden: messen und entscheiden",
    "ab": "2027-01-04T06:00Z",
@@ -111,6 +192,33 @@
    "art": "sitzung",
    "hinweis": "Soll: 0 YouTube-Fehler seit 29.12.; schlechterer Reel-Median → Zeiten vom 18.10. zurück. Im Bericht stand «Erinnerung anlegen», angelegt war keine.",
    "quelle": "dropship/METRICOOL-AUTOMATIK-2112.md:101"
+  },
+  {
+   "id": "google-preise-14-tage",
+   "titel": "Google-Preise: 14-Tage-Messung",
+   "ab": "2027-01-04T09:21Z",
+   "bis": "2027-01-10T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Vier Angebote: Vergleichspreis neu, Leistung 22.12.–03.01., Bestellungen. dropship/GOOGLE-PREIS-2112.md.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:163"
+  },
+  {
+   "id": "ahv-und-uid",
+   "titel": "AHV-Unterlagen vorbereiten, UID-Brief und Portal prüfen",
+   "ab": "2027-01-05T07:43Z",
+   "bis": "2027-01-26T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Skill fertiger-entwurf; Personendaten nur in den Gmail-Entwurf.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:48 und :81"
+  },
+  {
+   "id": "ein-wort-titel",
+   "titel": "Ein-Wort-Titel nachmessen",
+   "ab": "2027-01-05T09:20Z",
+   "bis": "2027-01-12T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Wirkung der 483 Titel vom 22.12., 55 Kontrollprodukte ausnehmen; zweite Messung am 19.01.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:177"
   },
   {
    "id": "openseo-signatur",
@@ -135,6 +243,15 @@
    ],
    "hinweis": "Für den 06.01. wurde nichts gebaut (Bestellschluss war der 17.12.). Der Termin misst nur nach und schliesst sich bei «0 live» selbst.",
    "quelle": "automation/saison_wache.py (Kalender 06.01.2027); dropship/KONNEKTOREN-AUTOMATIK-2112.md:103"
+  },
+  {
+   "id": "google-seite-1",
+   "titel": "Google-Seite-1-Runde nachmessen",
+   "ab": "2027-01-08T09:23Z",
+   "bis": "2027-01-15T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Search Console 23.12.–05.01. gegen die Basis im Ordner seite1-2212; zweite Messung am 22.01.",
+   "quelle": "dropship/ERINNERUNGEN-SICHERUNG.tsv:185"
   },
   {
    "id": "cj-queue-ostern",

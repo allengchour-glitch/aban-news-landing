@@ -5053,3 +5053,4 @@ gid://shopify/Product/16825022710151	gid://shopify/MediaImage/78750501011847	0	h
 gid://shopify/Product/16825022710151	gid://shopify/MediaImage/78750501044615	0	https://cdn.shopify.com/s/files/1/0943/6856/3585/files/357905562125.png?v=1797990268	2026-12-23T10:36:01Z	
 gid://shopify/Product/16825022710151	gid://shopify/MediaImage/78750501077383	0	https://cdn.shopify.com/s/files/1/0943/6856/3585/files/191832711061.png?v=1797990268	2026-12-23T10:36:03Z	
 gid://shopify/Product/16825022710151	gid://shopify/MediaImage/78750501110151	0	https://cdn.shopify.com/s/files/1/0943/6856/3585/files/461050737413.png?v=1797990268	2026-12-23T10:36:04Z	
+gid://shopify/Product/15453724311937	gid://shopify/MediaImage/69926143885697	0	https://cdn.shopify.com/s/files/1/0943/6856/3585/files/23c44529-c56e-499b-aed8-3590f6edf20e.jpg?v=1783790665	2026-12-27T21:27:25Z	
