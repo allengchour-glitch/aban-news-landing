@@ -73,6 +73,11 @@ PLAN = {
     },
 }
 
+# 27.12.2026: personalisierte-ketten — Text und Meta der Live-Fassung vom 27.12. (sonst setzt FIX=1 die alte Vorlage wieder ein), Lieferzeit vorn.
+sys.path.insert(0, HIER)
+from chatgpt_landeseiten_2712 import KETTEN as _KETTEN  # noqa: E402
+PLAN["personalisierte-ketten"].update({"titel": _KETTEN["titel"], "meta": _KETTEN["meta"], "intro": _KETTEN["de"], "saetze": []})
+
 VERBOTEN = re.compile(r"ß|!|\b(beste[nr]?|perfekte?n?|top|günstigste|hochwertig\w*|premium|garantiert|blitz\w*|schnell\w*)\b", re.I)
 
 

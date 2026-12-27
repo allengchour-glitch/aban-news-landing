@@ -73,6 +73,10 @@ INTRO = {
                "sur chaque article.</p>"),
     },
 }
+# 27.12.2026: Vorlagen der zwei Familien-Seiten («Ab CHF x, Lieferung in 10–20 Werktagen» vorn, Weihnachten zeitlos) stehen in chatgpt_landeseiten_2712.py
+from chatgpt_landeseiten_2712 import LANDING_INTRO as _NEU  # noqa: E402
+for _h, _t in _NEU.items():
+    INTRO[_h] = {**INTRO[_h], **_t}
 XMAS_DE, XMAS_FR = ", eine Lieferung vor Weihnachten ist damit nicht garantiert", ", une livraison avant Noël n’est donc pas garantie"
 
 
@@ -315,7 +319,7 @@ def selbsttest():
     b = intro_soll("kinder-familie-weihnachten", "de", 14.9, dt.date(2026, 12, 27))
     g("xmas bis 24.12.", "Weihnachten" in a.split("Direktversand")[1], True)
     g("xmas weg ab 25.12.", "vor Weihnachten" in b, False)
-    g("ab CHF", "ab CHF 14.90" in a, True)
+    g("ab CHF", "ab chf 14.90" in a.lower(), True)
     rest = "<p>Alt</p>"
     eins = mit_intro(rest, a)
     g("rest bleibt", eins.endswith(rest), True)

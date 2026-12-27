@@ -1,9 +1,13 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-23T15:50Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-27T21:01Z · 95/96 Abschnitte da · 1 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
+
+## Befunde
+
+- personalisierte-armbaender: Abschnitt fehlt
 
 ## SEO-Titel/-Meta weichen vom Plan ab (anderer Schreiber? absichtlich?)
 
@@ -71,53 +75,27 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 - kueche-kochen
 - hautpflege-skincare
 
-## Noch dünn (< 60 Wörter, ≥ 15 Produkte): 46 Kandidaten
+## Noch dünn (< 60 Wörter, ≥ 15 Produkte): 20 Kandidaten
 
 | Produkte | Wörter | Kollektion | Menüpfad |
 |---:|---:|---|---|
-| 640 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
-| 566 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
-| 491 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
-| 275 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
-| 206 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
-| 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
-| 149 | 10 | `aktentaschen-messenger` | Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags |
-| 148 | 17 | `solar-energie` | Elektronik > Strom, Batterien & Solar |
-| 109 | 27 | `haushaltsgeraete` | Küche > Küchengeräte > Haushaltsgeräte |
-| 79 | 16 | `reinigungsmittel-buersten-mopps` | Wohnen & Garten > Putzen & Haushalt |
-| 78 | 41 | `ventilatoren` | Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung |
-| 77 | 7 | `wasserkocher-kaffeemaschinen` | Küche > Küchengeräte > Wasserkocher & Kaffeemaschinen |
-| 74 | 16 | `ventilatoren-handventilatoren` | Wohnen & Garten > Raumluft & Klima > Ventilatoren & Handventilatoren |
-| 62 | 18 | `laptop-taschen-huellen` | Elektronik > PC & Computer > Laptop-Taschen & Hüllen |
-| 60 | 26 | `kabel-adapter` | Elektronik > Kabel & Adapter |
-| 60 | 18 | `handyhalter-staender` | Elektronik > Handy & Laden > Handyhalter & Ständer |
-| 51 | 10 | `kalender-planer` | Elektronik > Büro & Drucker > Kalender & Planer |
-| 49 | 13 | `bueroelektronik` | Elektronik > Büro & Drucker > Büroelektronik |
-| 49 | 11 | `schreibwaren-stifte` | Elektronik > Büro & Drucker > Schreibwaren & Stifte |
-| 48 | 11 | `schaedlingsabwehr-insektenschutz` | Elektronik > Smart Home & smarte Gadgets > Schädlingsabwehr & Insektenfallen |
-| 44 | 15 | `audio-zubehoer-adapter` | Elektronik > Kopfhörer & Audio > Audio-Zubehör & Adapter |
-| 44 | 11 | `wanduhren-tischuhren` | Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren |
-| 42 | 12 | `wecker-radiowecker` | Elektronik > Smart Home & smarte Gadgets > Wecker |
-| 41 | 14 | `kuechengeraete-weitere` | Küche > Küchengeräte > Weitere Küchengeräte |
-| 37 | 12 | `festplattengehaeuse-docks` | Elektronik > PC & Computer > Festplattengehäuse & Docks |
-| 34 | 7 | `smartwatch-zubehoer` | Elektronik > Smartwatches & Wearables > Smartwatch-Zubehör |
-| 31 | 19 | `kamerataschen-foto-zubehoer` | Elektronik > Kamera, Foto & Drohnen > Kamerataschen & Foto-Zubehör |
-| 28 | 15 | `vr-brillen-zubehoer` | Elektronik > Gaming & VR > VR-Zubehör |
-| 28 | 15 | `selfie-stative-foto` | Elektronik > Handy & Laden > Selfie, Stative & Foto |
-| 27 | 14 | `radios-audioplayer-diktiergeraete` | Elektronik > Kopfhörer & Audio > Radios & MP3-Player |
-| 26 | 23 | `starthilfe-batterie-wandler` | Auto & Motorrad > Auto-Elektronik & Laden > Starthilfe & Batterieladegeräte |
-| 26 | 6 | `schloesser-safes` | Elektronik > Sicherheit & Überwachung > Schlösser & Safes |
-| 24 | 15 | `auto-diagnose-messgeraete` | Auto & Motorrad > Auto-Elektronik & Laden > Diagnose, Messgeräte & Anzeigen |
-| 24 | 14 | `streaming-hdmi-adapter` | Elektronik > TV, Beamer & Streaming > TV-Boxen, Streaming & HDMI |
-| 24 | 11 | `messerschaerfer` | Küche > Küchengeräte > Messerschärfer |
-| 23 | 11 | `3d-drucker-zubehoer` | Elektronik > 3D-Drucker & Zubehör |
-| 22 | 19 | `auto-multimedia-navi` | Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation |
-| 22 | 12 | `pc-bauteile` | Elektronik > PC & Computer > PC-Bauteile |
-| 21 | 16 | `handyhuellen-displayschutz` | Elektronik > Handy & Laden > Hüllen & Displayschutz |
-| 21 | 14 | `arbeitsschutz-masken` | Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken |
-| 20 | 18 | `muelleimer-abfall` | Wohnen & Garten > Putzen & Haushalt > Mülleimer & Abfall |
-| 20 | 13 | `desinfektion-reinigungsgeraete` | Wohnen & Garten > Putzen & Haushalt > Desinfektions- & Reinigungsgeräte |
-| 19 | 19 | `drucker-scanner-bueromaschinen` | Elektronik > Büro & Drucker > Drucker & Scanner |
-| 17 | 8 | `fernglaeser-nachtsicht` | Elektronik > Kamera, Foto & Drohnen > Ferngläser & Nachtsicht |
-| 15 | 17 | `dashcams-rueckfahrkameras` | Auto & Motorrad > Auto-Elektronik & Laden |
+| 725 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
+| 494 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
+| 309 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
+| 198 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
+| 154 | 27 | `haushaltsgeraete` | Küche > Küchengeräte > Haushaltsgeräte |
+| 96 | 41 | `ventilatoren` | Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung |
+| 94 | 7 | `wasserkocher-kaffeemaschinen` | Küche > Küchengeräte > Wasserkocher & Kaffeemaschinen |
+| 31 | 14 | `radios-audioplayer-diktiergeraete` | Elektronik > Kopfhörer & Audio > Radios & MP3-Player |
+| 28 | 15 | `auto-diagnose-messgeraete` | Auto & Motorrad > Auto-Elektronik & Laden > Diagnose, Messgeräte & Anzeigen |
+| 27 | 14 | `streaming-hdmi-adapter` | Elektronik > TV, Beamer & Streaming > TV-Boxen, Streaming & HDMI |
+| 25 | 12 | `pc-bauteile` | Elektronik > PC & Computer > PC-Bauteile |
+| 24 | 19 | `auto-multimedia-navi` | Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation |
+| 24 | 13 | `desinfektion-reinigungsgeraete` | Wohnen & Garten > Putzen & Haushalt > Desinfektions- & Reinigungsgeräte |
+| 24 | 11 | `3d-drucker-zubehoer` | Elektronik > 3D-Drucker & Zubehör |
+| 22 | 14 | `arbeitsschutz-masken` | Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken |
+| 21 | 19 | `drucker-scanner-bueromaschinen` | Elektronik > Büro & Drucker > Drucker & Scanner |
+| 21 | 18 | `muelleimer-abfall` | Wohnen & Garten > Putzen & Haushalt > Mülleimer & Abfall |
+| 18 | 8 | `fernglaeser-nachtsicht` | Elektronik > Kamera, Foto & Drohnen > Ferngläser & Nachtsicht |
+| 16 | 17 | `dashcams-rueckfahrkameras` | Auto & Motorrad > Auto-Elektronik & Laden |
 | 15 | 14 | `funkgeraete-megaphone` | Elektronik > Kopfhörer & Audio > Funkgeräte & Megaphone |

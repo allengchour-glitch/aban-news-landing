@@ -29,6 +29,7 @@ war veröffentlicht (mit unbelegter Zusage «Box-Wert 3x höher als Preis»). Ei
 Ein Ausfall meldet «unklar», nie Schweigen.
 """
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -117,9 +118,11 @@ KEYWORDS = {
 }
 
 
-# Woran man einen Anlass im Live-Shop erkennt (klein, ohne Umlaut-Tricks; «i»-Flag). Weihnachten fehlt bewusst: der Begriff steckt
-# nach dem Anlass noch lange legitim im Sortiment — dort entscheidet der Rückbau-Plan, nicht ein Muster.
+# Woran man einen Anlass im Live-Shop erkennt (klein, ohne Umlaut-Tricks; «i»-Flag).
+# 27.12.2026: Weihnachten fehlte hier «bewusst» (der Begriff steckt legitim im Sortiment) — und darum fiel nicht auf, dass am 27.12. noch «kommt jetzt erst nach
+# Weihnachten an» live stand; `--erledigt … rueckbau=ja` hätte es ungeprüft gespeichert. Jetzt: Muster + REST_ERLAUBT (Satz für Satz, s. finde_saetze).
 REST_MUSTER = {
+    "weihnachten": r"weihnacht|heiligabend|24\.\s*dezember|unter dem baum",
     "black-week": r"black[\s\-]*(?:week|friday)|blackweek|cyber[\s\-]*monday",
     "valentinstag": r"valentin",
     "muttertag": r"muttertag",
@@ -132,6 +135,26 @@ REST_MUSTER = {
     "dreikoenig": r"dreikönig|dreikoenig",
     "fasnacht": r"fasnacht|fastnacht|karneval",
 }
+# Was nach dem Fest stehen bleiben darf: (Bereich, Name-Muster, Wortlaut-Muster). Der erlaubte Wortlaut wird aus dem Satz GESTRICHEN; steht danach noch ein
+# Anlass-Wort da, ist es ein Rest. Eine Ausnahme deckt also nie einen zweiten Satz auf derselben Seite. Gemessen am Live-Shop 27.12.2026 (76 Seiten, 1580 Kollektionen).
+REST_ERLAUBT = {"weihnachten": [
+    # Absicht der Sitzung: die Lieferfrage bleibt auf genau diesen zwei Kollektionen stehen (gilt jedes Jahr)
+    (r"seite|kollektion", r"weihnachtspyjama-familie|weihnachtspullover", r"eine lieferung vor weihnachten ist im direktversand nicht garantiert"),
+    (r"seite|kollektion", r"weihnachtspyjama-familie|weihnachtspullover", r"kommt der (?:pyjama|pullover) vor weihnachten\?"),
+    (r"kollektion", r"weihnachten-2026", r"bis wann muss ich bestellen, damit es vor weihnachten ankommt\?|weihnachten bei luxestyle:"),
+    # Ware, Namen und Aufzählungen: «Weihnachtspullover», «Geschenke & Weihnachten», «zu Weihnachten» — aber nicht mit dem abgelaufenen Jahr
+    (r".*", r".*", r"weihnachts-?\s*(?:&|und)\s+\w+|weihnachts[a-zäöüß\-]+(?![a-zäöüß\-])(?!\s*2026)"),
+    (r".*", r".*", r"(?:zu|für|an) weihnachten(?!\s*2026)(?=\s*(?:[,.!?&:;]|und\b|oder\b|$))"),
+    (r".*", r".*", r"weihnachten 2027|weihnachten 2026 ist vorbei|nach weihnachten:|weihnachten 🎄"),
+    (r".*", r".*", r"geschenke & weihnachten|familien pyjama weihnachten|· weihnachten(?= ·|$)|geburtstag,? (?:& |und )?weihnachten|weihnachten, jahresabschluss|pool weihnachten"),
+    # Theme-Code: Zeitfenster aus dem Metafeld bzw. fest im Code, Bilder zu Sammlungs-Handles
+    (r"theme", r"templates/product(?:\.[\w-]+)?\.json", r"[\s\S]*"),
+    (r"theme", r"sections/lux-assistent\.liquid", r"new Date\('2026-12-27T00:00:00\+01:00'\)\)l\.push\(\{t:'Weihnachten',f:function\(\)\{linkAntwort\([^;]*?\)\}\}\)"),
+    (r"theme", r"snippets/lx-(?:kopf|welten)-bewegt\.liquid", r"when 'weihnachten-2026'"),
+]}
+# Prüfung 27.12.2026: die allgemeinen Ausnahmen (Name «.*») liessen «Jetzt noch rechtzeitig zu Weihnachten!» und «Weihnachtsrabatt bis 24.12.» durch.
+# Steht ein Termin- oder Eile-Wort neben dem Anlass, gelten nur noch die Ausnahmen für genau diese Seite.
+EILE = r"rechtzeitig|pünktlich|bestellschluss|jetzt noch|last[\s\-]?minute|läuft bis|bis (?:zum )?[12]\d\.\s*(?:12|dez)"
 ONLINE_STORE = "gid://shopify/Publication/301970915713"
 
 
@@ -163,6 +186,55 @@ def finde(muster, theme, seiten, kollektionen):
     return out
 
 
+def saetze(text):
+    """Rein: sichtbarer Text ohne Tags (Links zählen mit ihrem Text, nicht mit der Adresse), in Sätze und Blöcke geteilt."""
+    t = re.sub(r"</(?:p|h\d|li|td|th|div|summary)>|<br\s*/?>", " ¶ ", text or "", flags=re.I)
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+    return [s.strip() for s in re.split(r"¶|(?<=[.!?])(?<!\d\.)\s+", t) if s.strip()]   # «24. Dezember» nicht zerteilen
+
+
+def gezeigte_sections(theme):
+    """Rein: Section-Typen, die eine gültige Vorlage nutzt (index.<name>.json sind abgelegte Startseiten). Eine Section, die niemand zeigt, ist kein Rest."""
+    aus = set()
+    for fn, c in theme.items():
+        if re.fullmatch(r"(?:templates|sections)/.+\.json", fn) and not re.fullmatch(r"templates/index\..+\.json", fn):
+            aus |= set(re.findall(r'"type"\s*:\s*"([\w-]+)"', c))
+    return aus
+
+
+def finde_saetze(muster, erlaubt, theme, seiten, kollektionen):
+    """Rein: wie finde(), aber Satz für Satz, mit Kollektionstexten und mit REST_ERLAUBT (Name muss GANZ passen)."""
+    rx = re.compile(muster, re.I)
+    eile = re.compile(rf"(?:{muster})[^<>\"'\n]{{0,70}}?(?:{EILE})|(?:{EILE})[^<>\"'\n]{{0,70}}?(?:{muster})", re.I)
+
+    def rest(bereich, name, stueck):
+        for eigene in (True, False):   # erst die Ausnahmen für genau diese Seite/Datei, dann die Eile-Prüfung, dann die allgemeinen
+            for b, n, w in erlaubt:
+                if (n != r".*") == eigene and re.fullmatch(b, bereich) and re.fullmatch(n, name):
+                    stueck = re.sub(w, " ", stueck, flags=re.I)
+            if eigene and (m := eile.search(stueck)):
+                return m
+        return rx.search(stueck)
+    out, gezeigt = [], gezeigte_sections(theme)
+    for fn, c in sorted(theme.items()):
+        if fn.startswith(("assets/", "locales/")) or re.fullmatch(r"templates/index\..+\.json", fn):
+            continue
+        if fn.startswith("sections/") and fn.endswith(".liquid") and fn[9:-7] not in gezeigt and f"section '{fn[9:-7]}'" not in theme.get("layout/theme.liquid", ""):
+            continue
+        code = re.sub(r"\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}|/\*[\s\S]*?\*/|<!--[\s\S]*?-->", " ", c)
+        m = rest("theme", fn, code)
+        if m:
+            out.append(("theme", fn, re.sub(r"\s+", " ", m.string[max(0, m.start() - 40):m.end() + 60])))
+    for bereich, dinge, felder in (("seite", seiten, ("title", "body")), ("kollektion", kollektionen, ("title", "descriptionHtml"))):
+        for p in dinge:
+            for feld in felder:
+                s = next((s for s in saetze(p.get(feld)) if rest(bereich, p["handle"], s)), None)
+                if s:
+                    out.append((bereich, p["handle"], f"{'body' if feld == 'descriptionHtml' else feld}: {s[:140]}"))
+                    break
+    return out
+
+
 def rueckbau_erlaubt(reste, trotzdem=False):
     """Rein: darf «rueckbau» gespeichert werden? Nur ohne Reste — oder mit ausdrücklichem --trotzdem."""
     return (not reste) or bool(trotzdem)
@@ -184,13 +256,16 @@ def live_reste(aid):
             break
         after = d["pageInfo"]["endCursor"]
     kolls, after = [], None
+    text = " descriptionHtml" if aid in REST_ERLAUBT else ""
     while True:
-        d = gql('query($a:String,$p:ID!){collections(first:250,after:$a){pageInfo{hasNextPage endCursor} nodes{handle title publishedOnPublication(publicationId:$p)}}}',
+        d = gql('query($a:String,$p:ID!){collections(first:250,after:$a){pageInfo{hasNextPage endCursor} nodes{handle title' + text + ' publishedOnPublication(publicationId:$p)}}}',
                 {"a": after, "p": ONLINE_STORE})["collections"]
         kolls += [k for k in d["nodes"] if k["publishedOnPublication"]]
         if not d["pageInfo"]["hasNextPage"]:
             break
         after = d["pageInfo"]["endCursor"]
+    if aid in REST_ERLAUBT:
+        return finde_saetze(REST_MUSTER[aid], REST_ERLAUBT[aid], theme, seiten, kolls)
     return finde(REST_MUSTER[aid], theme, seiten, kolls)
 
 
@@ -444,6 +519,38 @@ def selbsttest():
     gleich("Valentinstag-Muster trifft «Valentinstags-Geschenk»", bool(re.search(REST_MUSTER["valentinstag"], "Valentinstags-Geschenk", re.I)), True)
     gleich("Ostern-Muster trifft nicht «Österreich»", bool(re.search(REST_MUSTER["ostern"], "Österreich", re.I)), False)
     gleich("jeder Anlass der Tabelle hat ein gültiges Muster", all(re.compile(m) for m in REST_MUSTER.values()), True)
+    # 27.12.2026: Weihnachten — Wortlaute vom Live-Shop. Absichts-Sätze schweigen, jeder andere Satz auf derselben Seite schlägt an.
+    ABSICHT = "<p>Eine Lieferung vor Weihnachten ist im Direktversand nicht garantiert; das voraussichtliche Lieferfenster steht auf der Produktseite.</p><h3>Wie lange dauert die Lieferung, und kommt der Pullover vor Weihnachten?</h3>"
+    INDEX = '{"sections":{"a":{"type":"lx-home-hell"}},"order":["a"]}'
+
+    def xmas(theme=None, seite=None, koll=None):
+        th = {"templates/index.json": INDEX, "layout/theme.liquid": "{% section 'lux-assistent' %}", **(theme or {})}
+        k = [{"handle": h, "title": ti, "descriptionHtml": b} for h, ti, b in (koll or [])]
+        return finde_saetze(REST_MUSTER["weihnachten"], REST_ERLAUBT["weihnachten"], th, [{"handle": h, "title": ti, "body": b} for h, ti, b in (seite or [])], k)
+    pull = ("weihnachtspullover", "Weihnachtspullover & Christmas Sweater")
+    gleich("Weihnachten: Absichts-Satz auf der Pullover-Kollektion schweigt", xmas(koll=[pull + (ABSICHT,)]), [])
+    gleich("Weihnachten: derselbe Satz auf der Pyjama-Kollektion schweigt", xmas(koll=[("weihnachtspyjama-familie", "Weihnachtspyjamas für die ganze Familie", ABSICHT)]), [])
+    gleich("Weihnachten: derselbe Satz woanders IST ein Rest", [n for _, n, _ in xmas(koll=[("premium-schmuck", "Schmuck", ABSICHT)])], ["premium-schmuck"])
+    gleich("Weihnachten: Name nur ähnlich → Ausnahme gilt nicht", len(xmas(koll=[("weihnachtspullover-herren", "Pullover", ABSICHT)])), 1)
+    gleich("Weihnachten: zweiter Satz neben dem Absichts-Satz schlägt an",
+           [b[:60] for _, _, b in xmas(koll=[pull + (ABSICHT + "<p>Der Direktversand kommt jetzt erst nach Weihnachten an.</p>",)])], ["body: Der Direktversand kommt jetzt erst nach Weihnachten an"])
+    gleich("Weihnachten: im selben Satz angehängte Zusage schlägt an", len(xmas(koll=[pull + ("<p>Eine Lieferung vor Weihnachten ist im Direktversand nicht garantiert, ab Lager bis 24. Dezember schon.</p>",)])), 1)
+    for satz in ("Ob es vor dem 24. Dezember ankommt, zeigt dir die Kasse.", "Schön für später, zum Beispiel mit einer Karte unter dem Baum.", "Weihnachtsgeschenke 2026: Last-Minute Ideen die Eindruck machen",
+                 "Kommt die Geschenkkarte noch vor Weihnachten an?", "braucht 10 bis 20 Werktage und kommt für Weihnachten nicht mehr sicher an.", "Bestell für Weihnachten 2026 jetzt.",
+                 "Jetzt noch rechtzeitig zu Weihnachten!", "Weihnachtsgeschenke kommen rechtzeitig an.", "Weihnachtsrabatt bis 24.12.", "Bestellschluss für Weihnachten: 14.12.", "Der Weihnachtsversand läuft bis 18.12."):
+        gleich(f"Weihnachten: Rest «{satz[:40]}»", len(xmas(seite=[("s", "Seite", f"<p>{satz}</p>")])), 1)
+    for satz in ("Weihnachts- &amp; Saisondeko", "Zur Übersicht: Geschenke &amp; Weihnachten", "Geschenke zu Weihnachten &amp; besonderen Anlässen", "Restposten und Vorrat für Weihnachten 2027.",
+                 'Mehr Ideen: <a href="/collections/weihnachten-2026">Schönes</a>', "eignen sich als Geschenk zu Geburtstag, Weihnachten oder einfach zwischendurch."):
+        gleich(f"Weihnachten: kein Rest «{satz[:40]}»", xmas(seite=[("s", "Seite", f"<p>{satz}</p>")]), [])
+    zeile_xmas = "{% assign lx_edit_groups = 'christmas|weihnachten-2026|weihnachten,tech|t|t' | split: ',' %}"
+    gleich("Weihnachten: Reihe in der GEZEIGTEN Startseite ist ein Rest", [n for _, n, _ in xmas({"sections/lx-home-hell.liquid": zeile_xmas})], ["sections/lx-home-hell.liquid"])
+    gleich("Weihnachten: dieselbe Reihe in einer nicht gezeigten Section nicht", xmas({"sections/luxe-edit-home.liquid": zeile_xmas}), [])
+    gleich("Weihnachten: Kommentar im Code zählt nicht", xmas({"sections/lx-home-hell.liquid": "{% comment %}Saison: Weihnachten, Winter{% endcomment %}"}), [])
+    gleich("Weihnachten: Eile-Text in der Kopfgruppe trotz allgemeiner Ausnahme", len(xmas({"sections/header-group.json": '{"text":"Jetzt noch rechtzeitig zu Weihnachten"}'})), 1)
+    gleich("Weihnachten: Leiste in der Kopfgruppe ist ein Rest", [n for _, n, _ in xmas({"sections/header-group.json": '{"text":"Kommt rechtzeitig vor Weihnachten"}'})], ["sections/header-group.json"])
+    ASS = "if(new Date()<new Date('2026-12-27T00:00:00+01:00'))l.push({t:'Weihnachten',f:function(){linkAntwort('Weihnachten','Weihnachtsgeschenke und Deko findest du hier:',R+'collections/weihnachten-2026','Zur Kollektion ansehen')}});"
+    gleich("Weihnachten: abgelaufenes Zeitfenster im Assistenten schweigt", xmas({"sections/lux-assistent.liquid": ASS}), [])
+    gleich("Weihnachten: neues Zeitfenster im Assistenten schlägt an", len(xmas({"sections/lux-assistent.liquid": ASS.replace("2026-12-27", "2027-01-27")})), 1)
     # erledigt() end-to-end: Live-Scan untergeschoben, Stand in eine Wegwerf-Datei (nie die echte)
     import tempfile
     global live_reste   # STAND ist weiter oben in dieser Funktion schon als global erklärt

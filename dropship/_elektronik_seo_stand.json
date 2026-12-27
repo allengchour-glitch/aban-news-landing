@@ -1,8 +1,10 @@
 {
- "zeit": "2026-12-23T15:50Z",
+ "zeit": "2026-12-27T21:01Z",
  "plan": 96,
- "ok": 96,
- "befunde": [],
+ "ok": 95,
+ "befunde": [
+  "personalisierte-armbaender: Abschnitt fehlt"
+ ],
  "seo_abweichend": [
   "powerbanks",
   "kabellos-laden",
@@ -72,271 +74,115 @@
   {
    "handle": "laptop-business-rucksaecke",
    "woerter": 15,
-   "produkte": 640,
+   "produkte": 725,
    "pfad": "Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke"
-  },
-  {
-   "handle": "pc-komponenten",
-   "woerter": 36,
-   "produkte": 566,
-   "pfad": "Elektronik > PC & Computer > PC-Komponenten & Speicher"
   },
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 491,
+   "produkte": 494,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
-  },
-  {
-   "handle": "ersatzteile-zubehoer",
-   "woerter": 23,
-   "produkte": 275,
-   "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {
    "handle": "pc-homeoffice",
    "woerter": 25,
-   "produkte": 206,
+   "produkte": 309,
    "pfad": "Elektronik > PC & Computer"
   },
   {
    "handle": "gamepads-controller",
    "woerter": 17,
-   "produkte": 193,
+   "produkte": 198,
    "pfad": "Elektronik > Gaming & VR > Gamepads & Controller"
-  },
-  {
-   "handle": "aktentaschen-messenger",
-   "woerter": 10,
-   "produkte": 149,
-   "pfad": "Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags"
-  },
-  {
-   "handle": "solar-energie",
-   "woerter": 17,
-   "produkte": 148,
-   "pfad": "Elektronik > Strom, Batterien & Solar"
   },
   {
    "handle": "haushaltsgeraete",
    "woerter": 27,
-   "produkte": 109,
+   "produkte": 154,
    "pfad": "Küche > Küchengeräte > Haushaltsgeräte"
-  },
-  {
-   "handle": "reinigungsmittel-buersten-mopps",
-   "woerter": 16,
-   "produkte": 79,
-   "pfad": "Wohnen & Garten > Putzen & Haushalt"
   },
   {
    "handle": "ventilatoren",
    "woerter": 41,
-   "produkte": 78,
+   "produkte": 96,
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung"
   },
   {
    "handle": "wasserkocher-kaffeemaschinen",
    "woerter": 7,
-   "produkte": 77,
+   "produkte": 94,
    "pfad": "Küche > Küchengeräte > Wasserkocher & Kaffeemaschinen"
-  },
-  {
-   "handle": "ventilatoren-handventilatoren",
-   "woerter": 16,
-   "produkte": 74,
-   "pfad": "Wohnen & Garten > Raumluft & Klima > Ventilatoren & Handventilatoren"
-  },
-  {
-   "handle": "laptop-taschen-huellen",
-   "woerter": 18,
-   "produkte": 62,
-   "pfad": "Elektronik > PC & Computer > Laptop-Taschen & Hüllen"
-  },
-  {
-   "handle": "kabel-adapter",
-   "woerter": 26,
-   "produkte": 60,
-   "pfad": "Elektronik > Kabel & Adapter"
-  },
-  {
-   "handle": "handyhalter-staender",
-   "woerter": 18,
-   "produkte": 60,
-   "pfad": "Elektronik > Handy & Laden > Handyhalter & Ständer"
-  },
-  {
-   "handle": "kalender-planer",
-   "woerter": 10,
-   "produkte": 51,
-   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
-  },
-  {
-   "handle": "bueroelektronik",
-   "woerter": 13,
-   "produkte": 49,
-   "pfad": "Elektronik > Büro & Drucker > Büroelektronik"
-  },
-  {
-   "handle": "schreibwaren-stifte",
-   "woerter": 11,
-   "produkte": 49,
-   "pfad": "Elektronik > Büro & Drucker > Schreibwaren & Stifte"
-  },
-  {
-   "handle": "schaedlingsabwehr-insektenschutz",
-   "woerter": 11,
-   "produkte": 48,
-   "pfad": "Elektronik > Smart Home & smarte Gadgets > Schädlingsabwehr & Insektenfallen"
-  },
-  {
-   "handle": "audio-zubehoer-adapter",
-   "woerter": 15,
-   "produkte": 44,
-   "pfad": "Elektronik > Kopfhörer & Audio > Audio-Zubehör & Adapter"
-  },
-  {
-   "handle": "wanduhren-tischuhren",
-   "woerter": 11,
-   "produkte": 44,
-   "pfad": "Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren"
-  },
-  {
-   "handle": "wecker-radiowecker",
-   "woerter": 12,
-   "produkte": 42,
-   "pfad": "Elektronik > Smart Home & smarte Gadgets > Wecker"
-  },
-  {
-   "handle": "kuechengeraete-weitere",
-   "woerter": 14,
-   "produkte": 41,
-   "pfad": "Küche > Küchengeräte > Weitere Küchengeräte"
-  },
-  {
-   "handle": "festplattengehaeuse-docks",
-   "woerter": 12,
-   "produkte": 37,
-   "pfad": "Elektronik > PC & Computer > Festplattengehäuse & Docks"
-  },
-  {
-   "handle": "smartwatch-zubehoer",
-   "woerter": 7,
-   "produkte": 34,
-   "pfad": "Elektronik > Smartwatches & Wearables > Smartwatch-Zubehör"
-  },
-  {
-   "handle": "kamerataschen-foto-zubehoer",
-   "woerter": 19,
-   "produkte": 31,
-   "pfad": "Elektronik > Kamera, Foto & Drohnen > Kamerataschen & Foto-Zubehör"
-  },
-  {
-   "handle": "vr-brillen-zubehoer",
-   "woerter": 15,
-   "produkte": 28,
-   "pfad": "Elektronik > Gaming & VR > VR-Zubehör"
-  },
-  {
-   "handle": "selfie-stative-foto",
-   "woerter": 15,
-   "produkte": 28,
-   "pfad": "Elektronik > Handy & Laden > Selfie, Stative & Foto"
   },
   {
    "handle": "radios-audioplayer-diktiergeraete",
    "woerter": 14,
-   "produkte": 27,
+   "produkte": 31,
    "pfad": "Elektronik > Kopfhörer & Audio > Radios & MP3-Player"
-  },
-  {
-   "handle": "starthilfe-batterie-wandler",
-   "woerter": 23,
-   "produkte": 26,
-   "pfad": "Auto & Motorrad > Auto-Elektronik & Laden > Starthilfe & Batterieladegeräte"
-  },
-  {
-   "handle": "schloesser-safes",
-   "woerter": 6,
-   "produkte": 26,
-   "pfad": "Elektronik > Sicherheit & Überwachung > Schlösser & Safes"
   },
   {
    "handle": "auto-diagnose-messgeraete",
    "woerter": 15,
-   "produkte": 24,
+   "produkte": 28,
    "pfad": "Auto & Motorrad > Auto-Elektronik & Laden > Diagnose, Messgeräte & Anzeigen"
   },
   {
    "handle": "streaming-hdmi-adapter",
    "woerter": 14,
-   "produkte": 24,
+   "produkte": 27,
    "pfad": "Elektronik > TV, Beamer & Streaming > TV-Boxen, Streaming & HDMI"
-  },
-  {
-   "handle": "messerschaerfer",
-   "woerter": 11,
-   "produkte": 24,
-   "pfad": "Küche > Küchengeräte > Messerschärfer"
-  },
-  {
-   "handle": "3d-drucker-zubehoer",
-   "woerter": 11,
-   "produkte": 23,
-   "pfad": "Elektronik > 3D-Drucker & Zubehör"
-  },
-  {
-   "handle": "auto-multimedia-navi",
-   "woerter": 19,
-   "produkte": 22,
-   "pfad": "Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation"
   },
   {
    "handle": "pc-bauteile",
    "woerter": 12,
-   "produkte": 22,
+   "produkte": 25,
    "pfad": "Elektronik > PC & Computer > PC-Bauteile"
   },
   {
-   "handle": "handyhuellen-displayschutz",
-   "woerter": 16,
-   "produkte": 21,
-   "pfad": "Elektronik > Handy & Laden > Hüllen & Displayschutz"
-  },
-  {
-   "handle": "arbeitsschutz-masken",
-   "woerter": 14,
-   "produkte": 21,
-   "pfad": "Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken"
-  },
-  {
-   "handle": "muelleimer-abfall",
-   "woerter": 18,
-   "produkte": 20,
-   "pfad": "Wohnen & Garten > Putzen & Haushalt > Mülleimer & Abfall"
+   "handle": "auto-multimedia-navi",
+   "woerter": 19,
+   "produkte": 24,
+   "pfad": "Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation"
   },
   {
    "handle": "desinfektion-reinigungsgeraete",
    "woerter": 13,
-   "produkte": 20,
+   "produkte": 24,
    "pfad": "Wohnen & Garten > Putzen & Haushalt > Desinfektions- & Reinigungsgeräte"
+  },
+  {
+   "handle": "3d-drucker-zubehoer",
+   "woerter": 11,
+   "produkte": 24,
+   "pfad": "Elektronik > 3D-Drucker & Zubehör"
+  },
+  {
+   "handle": "arbeitsschutz-masken",
+   "woerter": 14,
+   "produkte": 22,
+   "pfad": "Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken"
   },
   {
    "handle": "drucker-scanner-bueromaschinen",
    "woerter": 19,
-   "produkte": 19,
+   "produkte": 21,
    "pfad": "Elektronik > Büro & Drucker > Drucker & Scanner"
+  },
+  {
+   "handle": "muelleimer-abfall",
+   "woerter": 18,
+   "produkte": 21,
+   "pfad": "Wohnen & Garten > Putzen & Haushalt > Mülleimer & Abfall"
   },
   {
    "handle": "fernglaeser-nachtsicht",
    "woerter": 8,
-   "produkte": 17,
+   "produkte": 18,
    "pfad": "Elektronik > Kamera, Foto & Drohnen > Ferngläser & Nachtsicht"
   },
   {
    "handle": "dashcams-rueckfahrkameras",
    "woerter": 17,
-   "produkte": 15,
+   "produkte": 16,
    "pfad": "Auto & Motorrad > Auto-Elektronik & Laden"
   },
   {

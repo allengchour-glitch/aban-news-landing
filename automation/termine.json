@@ -1,0 +1,226 @@
+{
+ "_zweck": "Termine mit Datum, die nicht an der Sitzung hängen dürfen. Gelesen von automation/termine_lauf.py (Aufseher führt «befehl» aus, die Ampel «TERMINE» meldet «sitzung» und «betreiber»). Regeln und Schutz: Kopf von termine_lauf.py.",
+ "_regeln": "Zeiten in UTC. Jeder Eintrag braucht eine Fundstelle (quelle). «befehl» nur, wenn das Skript idempotent ist, seine Wirkung mit «pruefen» selbst gemessen wird und es weder zahlt, mailt, postet noch wirbt. Nach der Erledigung durch die Sitzung: python3 automation/termine_lauf.py --erledigt <id> \"<Beleg>\". Anlässe rechnet saison_wache.py, laufende Ampeln (Bestellungen, Konnektoren) stehen nicht hier. Keine Personendaten: öffentliches Repo.",
+ "termine": [
+  {
+   "id": "valentinstag-paket",
+   "titel": "Valentinstag-Paket bauen (Bestellschluss 13.01.)",
+   "ab": "2026-12-28T09:20Z",
+   "bis": "2027-01-13T11:00Z",
+   "art": "sitzung",
+   "pruefen": [
+    "python3",
+    "automation/termine_lauf.py",
+    "--pruefe-feld",
+    "dropship/_saison_stand.json",
+    "valentinstag-2027.kollektion"
+   ],
+   "hinweis": "Kollektion, Texte, Anzeigen-Entwurf. saison_wache.py meldet Valentinstag erst ab 24.01. (21 Tage Vorlauf) — das ist nach dem Bestellschluss für Direktversand. Danach: saison_wache.py --erledigt valentinstag-2027 kollektion=<handle>.",
+   "quelle": "dropship/ADS-LERNEN-1712.md:108 (Bestellschluss 13.01.2027); ERINNERUNGEN-SICHERUNG.tsv:44 (nennt 11.01.)"
+  },
+  {
+   "id": "kollektionstexte-endmessung",
+   "titel": "Kollektionstexte-Versuch: Endmessung und Entscheid",
+   "ab": "2026-12-29T00:30Z",
+   "bis": "2027-01-06T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Endmessung 80 behandelt / 86 Kontrolle; muss VOR wanderschuhe-texte fertig sein.",
+   "quelle": "ERINNERUNGEN-SICHERUNG.tsv:45 (28.12. 09:30 UTC)"
+  },
+  {
+   "id": "wanderschuhe-texte",
+   "titel": "Wanderschuhe-Texte live stellen",
+   "ab": "2026-12-29T10:07Z",
+   "bis": "2027-01-08T09:00Z",
+   "art": "sitzung",
+   "hinweis": "Erst nach der Endmessung des Kollektionstext-Versuchs: python3 dropship/seite1-2212/wanderschuhe/text_ab_2912.py trocken, dann --scharf, zurücklesen. Kein «befehl», weil der erste Live-Lauf angesehen werden soll.",
+   "quelle": "dropship/ERINNERUNGEN-PROMPTS-2112.md «trig_01BDWaZ1b8vSEcCbH9uz4MbD»"
+  },
+  {
+   "id": "lucid-nummer",
+   "titel": "LUCID-Nummer von Eldris eintragen",
+   "ab": "2026-12-30T09:18Z",
+   "bis": "2027-01-15T20:00Z",
+   "art": "sitzung",
+   "pruefen": [
+    "python3",
+    "automation/termine_lauf.py",
+    "--pruefe-text",
+    "dropship/DE-TEST-1712.md",
+    "LUCID-Nummer: DE[0-9]{10,}"
+   ],
+   "hinweis": "Postfach nach eldris/LUCID lesen, Nummer als «LUCID-Nummer: DE…» in DE-TEST-1712.md; ohne sie bleibt DE Entwurf.",
+   "quelle": "dropship/ERINNERUNGEN-PROMPTS-2112.md:92; dropship/tore/de-start.md:5"
+  },
+  {
+   "id": "nachmessung-kaufwege-3112",
+   "titel": "Nachmessung Kaufwege: Handy-Kollektionen, 11 Seiten ohne Warenkorb, Google-Landeseiten",
+   "ab": "2026-12-31T06:00Z",
+   "bis": "2027-01-08T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Drei ShopifyQL-Abfragen stehen fertig in den Berichten (Ziel Handy-Kollektion ≥ 4,3 % Warenkorb, ≥ 1 Kauf). Die Erinnerung «Kollektionskopf Handy nachmessen» (31.12.) deckt nur die erste ab.",
+   "quelle": "dropship/VERKAUFSKLASSE-1712.md:143; dropship/TOP-SEITEN-OHNE-WARENKORB-1712.md:89; dropship/LANDESEITEN-GOOGLE-1712.md:55"
+  },
+  {
+   "id": "silvester-reihe-raus",
+   "titel": "Silvester-Reihe von der Startseite nehmen",
+   "ab": "2027-01-02T00:30Z",
+   "bis": "2027-03-01T00:00Z",
+   "art": "befehl",
+   "befehl": [
+    "python3",
+    "automation/startseite_reihe_raus.py",
+    "silvester"
+   ],
+   "umgebung": {
+    "SCHARF": "1"
+   },
+   "pruefen": [
+    "python3",
+    "automation/startseite_reihe_raus.py",
+    "silvester",
+    "--pruefen"
+   ],
+   "zeitlimit_s": 900,
+   "hinweis": "Ersetzt den Befehl der Erinnerung vom 02.01. (dropship/silvester-1612/theme.py): der bricht ab, weil er ein nicht mehr veröffentlichtes Theme trägt (gemessen 27.12.). Rückweg: SCHARF=1 … startseite_reihe_raus.py silvester --zurueck.",
+   "quelle": "GEDAECHTNIS-JOURNAL.md 16.12. 🎆 «Nach dem 01.01. wieder ausbauen»; ERINNERUNGEN-SICHERUNG.tsv:83"
+  },
+  {
+   "id": "versand-490-nachmessung",
+   "titel": "Versandtest CHF 4.90 auswerten",
+   "ab": "2027-01-02T08:00Z",
+   "bis": "2027-01-09T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Test bis 31.12.: Kasse erreicht → gekauft und Körbe unter CHF 50 seit 13.12. gegen die Zeit mit CHF 7.00; Entscheid: 4.90 behalten oder nicht. In ERINNERUNGEN-SICHERUNG.tsv steht dafür keine Erinnerung (Stand 27.12.).",
+   "quelle": "CLAUDE.md:22 («Test bis 31.12., Nachmessung 02.01.»)"
+  },
+  {
+   "id": "werbetests-ende",
+   "titel": "Werbetests enden: messen und entscheiden",
+   "ab": "2027-01-04T06:00Z",
+   "bis": "2027-01-08T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Google und die Microsoft-Kopie enden am 04.01.; Ausgaben, Warenkörbe, Käufe je Kampagne, dann Entscheid nach ADS-AUTOMATION-2112.md (Deckel, Freigaben). Adspirer-Kontingent ist ab 04.01. wieder da.",
+   "quelle": "dropship/ADS-NEUSTART-2612.md:83; dropship/ADS-AUTOMATION-2112.md:20"
+  },
+  {
+   "id": "metricool-zeiten-nachmessung",
+   "titel": "Metricool-Zeiten nachmessen (YouTube-Fehler, Reels 18:15 gegen 20:15)",
+   "ab": "2027-01-04T08:00Z",
+   "bis": "2027-01-11T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Soll: 0 YouTube-Fehler seit 29.12.; schlechterer Reel-Median → Zeiten vom 18.10. zurück. Im Bericht stand «Erinnerung anlegen», angelegt war keine.",
+   "quelle": "dropship/METRICOOL-AUTOMATIK-2112.md:101"
+  },
+  {
+   "id": "openseo-signatur",
+   "titel": "OpenSEO-Crawler-Signatur erneuern (läuft am 08.01. ab)",
+   "ab": "2027-01-05T09:30Z",
+   "bis": "2027-01-08T20:00Z",
+   "art": "sitzung",
+   "hinweis": "storefrontCrawlerSignatureGenerate mit timeToLive 7776000, Werte in OpenSEO → Settings → Crawler access. Werte nie ins Repo.",
+   "quelle": "dropship/OPENSEO-START-2026-10-10.md:61"
+  },
+  {
+   "id": "dreikoenig-reste",
+   "titel": "Dreikönig vorbei: keine Reste im Shop",
+   "ab": "2027-01-07T06:00Z",
+   "bis": "2027-01-16T00:00Z",
+   "art": "sitzung",
+   "pruefen": [
+    "python3",
+    "automation/saison_wache.py",
+    "--reste",
+    "dreikoenig"
+   ],
+   "hinweis": "Für den 06.01. wurde nichts gebaut (Bestellschluss war der 17.12.). Der Termin misst nur nach und schliesst sich bei «0 live» selbst.",
+   "quelle": "automation/saison_wache.py (Kalender 06.01.2027); dropship/KONNEKTOREN-AUTOMATIK-2112.md:103"
+  },
+  {
+   "id": "cj-queue-ostern",
+   "titel": "CJ-Suchaufträge Ostern/Anzucht einreihen (6)",
+   "ab": "2027-01-15T07:43Z",
+   "bis": "2027-02-15T00:00Z",
+   "art": "befehl",
+   "befehl": [
+    "python3",
+    "automation/queue_auffuellen.py",
+    "dropship/cj-queue-2112/spaeter_ab_2027-01-15.json",
+    "--schreiben"
+   ],
+   "umgebung": {
+    "QUEUE_QUELLE": "termine.json cj-queue-ostern"
+   },
+   "pruefen": [
+    "python3",
+    "automation/termine_lauf.py",
+    "--pruefe-queue",
+    "dropship/cj-queue-2112/spaeter_ab_2027-01-15.json"
+   ],
+   "zeitlimit_s": 60,
+   "hinweis": "Dubletten- und Sperrklassen-Netz sitzt im Werkzeug; Probe 27.12.: 6 von 6 angenommen.",
+   "quelle": "ERINNERUNGEN-SICHERUNG.tsv:166; dropship/cj-queue-2112/"
+  },
+  {
+   "id": "ausgleichskasse-aufstellung",
+   "titel": "Aufstellung bei der Ausgleichskasse einreichen (bis Fr 29.01.)",
+   "ab": "2027-01-25T08:30Z",
+   "bis": "2027-01-29T16:00Z",
+   "art": "betreiber",
+   "hinweis": "Die Sitzung legt vorher den fertigen Entwurf hin; gesendet wird nur vom Betreiber.",
+   "quelle": "dropship/BUCHHALTUNG-STEUERN.md:30"
+  },
+  {
+   "id": "cj-queue-fruehling",
+   "titel": "CJ-Suchaufträge Frühling/Muttertag einreihen (14)",
+   "ab": "2027-02-01T07:43Z",
+   "bis": "2027-03-15T00:00Z",
+   "art": "befehl",
+   "befehl": [
+    "python3",
+    "automation/queue_auffuellen.py",
+    "dropship/cj-queue-2112/spaeter_ab_2027-02-01.json",
+    "--schreiben"
+   ],
+   "umgebung": {
+    "QUEUE_QUELLE": "termine.json cj-queue-fruehling"
+   },
+   "pruefen": [
+    "python3",
+    "automation/termine_lauf.py",
+    "--pruefe-queue",
+    "dropship/cj-queue-2112/spaeter_ab_2027-02-01.json"
+   ],
+   "zeitlimit_s": 60,
+   "hinweis": "Wie cj-queue-ostern; Probe 27.12.: 14 von 14 angenommen.",
+   "quelle": "ERINNERUNGEN-SICHERUNG.tsv:167; dropship/cj-queue-2112/"
+  },
+  {
+   "id": "fortura-pauschale",
+   "titel": "Fortura-Versandpauschale ab 01.04.: Margen messen, Preisplan",
+   "ab": "2027-03-01T09:07Z",
+   "bis": "2027-03-31T20:00Z",
+   "art": "sitzung",
+   "hinweis": "CH-Lager-Ware mit der neuen Pauschale nachrechnen, bevor sie gilt.",
+   "quelle": "ERINNERUNGEN-SICHERUNG.tsv:80; dropship/MAIL-RUNDE-2112.md:19"
+  },
+  {
+   "id": "steuererklaerung",
+   "titel": "Steuererklärung 2026 einreichen (bis Mo 17.05.) oder Frist verlängern",
+   "ab": "2027-04-19T07:00Z",
+   "bis": "2027-05-17T16:00Z",
+   "art": "betreiber",
+   "hinweis": "Der Brief der Steuerverwaltung geht vor, falls er eine andere Frist nennt. Vorlauf von vier Wochen ist gewählt, nicht vorgegeben.",
+   "quelle": "dropship/BUCHHALTUNG-STEUERN.md:32"
+  },
+  {
+   "id": "eldris-kuendigung",
+   "titel": "Eldris Verpackung DE: behalten oder bis 30.09. kündigen",
+   "ab": "2027-09-06T08:23Z",
+   "bis": "2027-09-30T16:00Z",
+   "art": "betreiber",
+   "hinweis": "Verlängert sich sonst am 01.01.2028 (EUR 235 im Jahr). Die Sitzung legt DE-Bestellungen und den Kündigungsentwurf vor.",
+   "quelle": "dropship/ERINNERUNGEN-PROMPTS-2112.md «trig_012upan5FPWvypv9q3B2QBHD»"
+  }
+ ]
+}

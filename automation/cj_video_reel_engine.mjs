@@ -1153,8 +1153,8 @@ for (const k of reihe) {
     const quelleMerken = erg => { try { fs.appendFileSync(QUELLE_LOG, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\t${quelleTxt}\t${kurzIst}\t${erg}\t${kurzIst && kurzIst < SCHWACH_KURZ ? 'schwach<' + SCHWACH_KURZ : ''}\n`); } catch {} };
     let dur = 0; try { dur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], { encoding: 'utf8' })); } catch {}
     if (dur && dur < 3) { console.log('   Video kuerzer als 3 s'); continue; }
-    // 27.12.2026: Lieferanten hängen denselben Film an mehrere Produkte — am 22.12. lief derselbe Diamond-Painting-Film dreimal am selben Tag
-    // auf TikTok (Betreiber 06.07.: nie dasselbe Video zweimal). Rohfilm VOR dem Rendern vergleichen, sonst das nächste CJ-Video des Produkts.
+    // 27.12.2026: Lieferanten hängen denselben Film an mehrere Produkte — 13 geplante bzw. gelaufene Beiträge (24.12.–04.01.) zeigten nur DREI
+    // Filme, und keiner davon das beworbene Motiv (Betreiber 06.07.: nie dasselbe Video zweimal). Rohfilm VOR dem Rendern vergleichen, sonst das nächste CJ-Video des Produkts.
     let doppel = filmGleich(src, k.pid, true);
     while (doppel && (k.weitere || []).length) {
       const naechste = k.weitere.shift(); console.log(`   ↻ Film schon gezeigt (${doppel}) → nächstes CJ-Video des Produkts`);

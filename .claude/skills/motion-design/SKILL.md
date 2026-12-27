@@ -46,7 +46,7 @@ Es ist **immer** ein Bild des Shopify-Produkts. Kein erzeugtes, kein fremdes. We
 
 ## Zwei Prüfungen, die dazugehören (27.12.2026)
 
-- **Derselbe Film für mehrere Produkte:** `automation/reel/gleicher_film.py` vergleicht das Bild, nicht den Dateinamen (Abdrücke in `social/_film/`, 8 KB je Reel). Anlass: am 22.12. lief derselbe Film dreimal am selben Tag auf TikTok.
+- **Derselbe Film für mehrere Produkte:** `automation/reel/gleicher_film.py` vergleicht das Bild, nicht den Dateinamen (Abdrücke in `social/_film/`, 8 KB je Reel). Anlass: 13 Beiträge im Plan vom 24.12. bis 04.01. zeigten zusammen nur drei Filme.
 - **Film zeigt andere Ware als das Shopbild:** `automation/reel/fremdmarke.py <reel> --karte` (Exit 6). Anlass: ein Tiger-Film für ein Set mit Baufahrzeugen.
 
 ## Ablauf
