@@ -3,6 +3,7 @@ import { titelDeutschGenug } from './seo_titel.mjs';
 import { pruefeDeText } from './storefront_sprache.mjs';
 import { silberFeingehalt, belegText } from './silber_feingehalt.mjs';
 import { rechtSperre } from './recht_sperre.mjs';
+import { titelEnglisch } from './text_sauber.mjs';
 
 export const CJ_IMPORT_STATUS = 'DRAFT';
 export const CJ_IMPORT_SPERRTAG = 'compliance-pruefen';
@@ -107,6 +108,9 @@ export function pruefeCjImportText({ sourceTitle, title, html } = {}) {
     gruende.push('Titel entspricht unveraendert dem englischen CJ-Original');
   }
 
+  // 27.12.2026: «Suede Pumps», «Blumen-Dress», «Laptop-Backpack» standen zu Hunderten im Shop
+  const reste = titelEnglisch(title);
+  if (reste.length) gruende.push(`englische Reste im Titel: ${reste.join(', ')}`);
   const titelWortpruefung = titelDeutschGenug(title);
   if (!titelWortpruefung.ok) {
     gruende.push(`englische Titelwoerter: ${titelWortpruefung.treffer.join(', ')}`);

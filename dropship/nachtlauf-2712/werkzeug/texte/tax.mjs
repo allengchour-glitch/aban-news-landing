@@ -1,0 +1,1 @@
+import {g} from '../tk/g.mjs';for(const q of process.argv.slice(2)){const r=await g('query($q:String!){taxonomy{categories(first:5,search:$q){nodes{id fullName}}}}',{q});console.log(q,r.taxonomy.categories.nodes.map(n=>n.id.split('/').pop()+' '+n.fullName).join(' | '))}

@@ -12,6 +12,7 @@
  *    Zweckbestimmung» (MepV Anhang 1, Konformität nach MDR und Schweizer Bevollmächtigter nötig)
  *  - Störsender: BAKOM, bakom.admin.ch/de/stoersender-jammer (auch Anbieten und Besitz verboten, Art. 32b FMG)
  *  - Radarwarner: Art. 98a SVG (Einführen, Anpreisen, Verkaufen strafbar)
+ *  - Schlagringe, Imitationswaffen: Waffengesetz (SR 514.54) Art. 4 und 5; Kupieren: Tierschutzverordnung (SR 455.1)
  * Die übrigen Gruppen sind Vorsicht: ohne Nachweis (ECE, EN 14604, Biozid-Zulassung, Inhaltsstoffe) kommt nichts in den Verkauf.
  *
  * Geprüft wird vor allem der TITEL. Die Beschreibung zählt nur bei den eindeutigen Wörtern, sonst träfe es Zubehör
@@ -40,6 +41,16 @@ export const REGELN = [
   ['hundehalsband', 'Strom-, Stachel- und Anti-Bell-Halsbänder dürfen nicht benutzt werden (Art. 76 TSchV)', R('(?:elektro|strom|stachel|schock|teletakt|erziehungs|w[üu]rge|spr[üu]h)[ -]?hals(?:band|b[äa]nder)|anti[ -]?bell|bell[ -]?stopp'), null, R('stromimpuls.{0,40}hund|hund.{0,60}stromimpuls|stachelhalsband')],
   ['zahnbleiche', 'Zahnaufheller: Gehalt an Wasserstoffperoxid nicht belegt (Kosmetikverordnung)', R('zahn[ -]?(?:aufhell|bleich)|zahnweiss(?!e)|bleaching'), null, null],
   ['drohne', 'Drohne: Klassenangabe nach BAZL nicht geklärt', R('(?:^|[^\\p{L}])(?:\\p{L}+[ -])?(?:mini|falt|kamera|spielzeug|gps)?[ -]?(?:drohne|quadrocopter|quadcopter)(?:$|[^\\p{L}])'), R(ZUBEHOER), null],
+  ['schlagring', 'Schlagring, Schlagstock, Wurf- oder Springmesser: verbotene Waffen (Art. 4 und 5 WG)', R('schlagring|brass[ -]?knuckle|kubotan|schlagstock|teleskop[ -]?stock(?=.{0,20}(?:abwehr|verteidig))|elektroschock(?:er|ger[äa]t)|(?<!\\p{L})taser|stun[ -]?gun|springmesser|butterfly[ -]?messer|balisong|wurf(?:stern|messer)|shuriken|nunchaku|w[üu]rgeholz|selbstverteidigungs?[ -]?(?:schl[üu]ssel|set|ring|anh[äa]nger)'), R('kost[üu]m|bworld|bruder|polizist|sticker|poster|training'), R('schlagring|elektroschocker|springmesser|butterfly[ -]?messer')],
+  ['imitationswaffe', 'Imitations- und Soft-Air-Waffen gelten als Waffen (Art. 4 Abs. 1 Bst. g WG)', R('(?:soft[ -]?air|airsoft|imitations|replika|schreckschuss|co2)[ -]?(?:waffe|pistole|gewehr|revolver)|(?:pistole|gewehr|revolver).{0,20}(?:replika|soft[ -]?air)'), R('maske|brille|kost[üu]m|wasser'), null],
+  ['kupierzange', 'Kupieren und Enthornen von Tieren ist verboten (TSchG/TSchV)', R('kupier|schwanz[ -]?(?:schneid|zange)|enthorn|kastrations|kastrier'), null, null],
+  ['inhalator', 'Inhalationsgeräte sind Medizinprodukte (MepV)', R('inhalator|inhalier[ -]?ger[äa]t|(?:medizinische[rs]?|hand)[ -]?vernebler'), R('puppe|spiel'), R('(?:medikament|arznei).{0,40}(?:vernebel|zerst[äa]ub|inhal)')],
+  ['gasumfuellen', 'Umfüllen von Flüssiggas: gefährlich, für Laien nicht zulässig', R('(?:propan|butan|gas(?:flaschen?|kartuschen?)?)[ -]?(?:umf[üu]ll|nachf[üu]ll|refill)|umf[üu]ll.{0,24}(?:propan|butan|gas)'), R('feuerzeug'), null],
+  ['lachgas', 'Zubehör für Lachgas-Kapseln', R('lachgas|sahnekapsel|cream[ -]?(?:charger|cracker|opener)|whip[ -]?cracker|(?<!\\p{L})n2o(?!\\p{L})'), null, null],
+  ['funkangriff', 'Gerät zum Senden, Mitschneiden oder Kopieren fremder Funksignale (FMG, StGB 143bis)', R('hack[ -]?rf|porta[ -]?pack|flipper[ -]?zero|deauth|rfid[ -]?(?:kopier|cloner)|keyless.{0,16}repeater'), null, null],
+  ['bleichcreme', 'Bleichende Hautcreme: Wirkstoff nicht belegt (Kosmetikverordnung)', R('haut[ -]?(?:bleich|aufheller)|bleich[ -]?creme|(?:bleaching|whitening|lightening)[ -]?(?:cream|creme|seife|soap|serum)'), R('zahn|zahnpasta'), null],
+  ['tierpraeparat', 'Teile geschützter Tiere brauchen Bewilligungen (Artenschutz, CITES)', R('(?:krokodil|python|schlangen|warans?)leder|tierpr[äa]parat|(?:echte[rs]?|tierische?)[ -](?:sch[äa]del|skelett)|schildpatt'), R('optik|look|imitat|muster|pr[äa]gung'), null],
+  ['fremdstecker', 'Stecker passt nicht in Schweizer Steckdosen', R('(?<!\\p{L})us[ -]?(?:stecker|plug)(?!\\p{L})'), R('adapter|reise|auf eu|zu eu'), null],
   ['spielesammlung', 'Konsole mit vorinstallierten Spielen (Urheberrecht)', R('(?:konsole|handheld|gamepad|game[ -]?stick).{0,60}\\d{2,6}\\p{P}?\\d{0,3} ?(?:\\+ ?)?(?:spiele|games)|\\d{3,6} ?(?:\\+ ?)?(?:spiele|games).{0,40}(?:konsole|handheld|stick)'), null, null],
 ];
 const klar = v => String(v ?? '').normalize('NFC').replace(/<[^>]+>/g, ' ').replace(/[\u2010-\u2012\u00ad]/g, '-').replace(/\s+/g, ' ').trim();

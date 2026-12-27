@@ -30,6 +30,7 @@ import { fileURLToPath } from 'node:url';
 import { sperrTags } from './lib/kanal_sperren.mjs';
 import { silberFeingehalt, belegText } from './lib/silber_feingehalt.mjs';
 import { rechtSperre } from './lib/recht_sperre.mjs';
+import { saeubern, titelEnglisch } from './lib/text_sauber.mjs';
 import { kanaeleAusReferenz } from './grind2.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
@@ -39,7 +40,7 @@ export const TAG_OFFEN = 'text-offen', TAG_GEHALTEN = 'grind-gehalten-0911';
 export const EXIT = Object.freeze({ OK: 0, PLAN: 2, TOR: 3, SCHREIBEN: 4, FREIGABE: 5, ZURUECK: 6 });
 
 // ── GraphQL ────────────────────────────────────────────────────────────────
-const LESEN = `query($q:String!){ products(first:2, query:$q){ nodes{ id handle title status tags descriptionHtml seo{ title description }
+const LESEN = `query($q:String!){ products(first:2, query:$q){ nodes{ id handle title status productType tags descriptionHtml seo{ title description }
   options{ id name optionValues{ id name } }
   media(first:40){ nodes{ id status ... on MediaImage{ image{ url width height } } } }
   variants(first:100){ nodes{ id sku price } }
@@ -93,6 +94,7 @@ export function tore(p, { kanaele = null, minPreis = MIN_PREIS } = {}) {
   const erstes = bs[0]?.image;
   const sf = silberFeingehalt({ title: p.title, description: html, options: (p.options || []) });
   const rs = rechtSperre({ title: p.title, description: html });
+  const tr = titelEnglisch(p.title);
   return [
     { name: 'Status ENTWURF', vorab: true, ok: p.status === 'DRAFT', detail: p.status },
     { name: 'Marken grind2 und cj-real', vorab: true, ok: t.includes('grind2') && t.includes('cj-real') },
@@ -109,6 +111,8 @@ export function tore(p, { kanaele = null, minPreis = MIN_PREIS } = {}) {
     { name: 'keine Silber-Feingehaltsangabe im Text', vorab: true, ok: !sf.treffer, detail: sf.treffer ? belegText(sf) : '' },
     // 27.12.2026: in der Schweiz verbotene oder nachweispflichtige Geräte, Regeln und Quellen in lib/recht_sperre.mjs
     { name: 'keine Rechtssperre', vorab: true, ok: rs.length === 0, detail: rs.map(r => r.grund).join('; ') },
+    // 27.12.2026: englische Reste im Titel; behebbar über `titel` im Plan, darum nicht vorab
+    { name: 'Titel ohne englische Reste', ok: tr.length === 0, detail: tr.join(', ') },
   ];
 }
 
@@ -230,7 +234,8 @@ export async function lauf(cfg, io) {
       // Aufbereiten: was zu tun ist, jeweils nur wenn es noch fehlt
       const schritte = [];
       const seoNeu = e.titel ? seoFuer(e.titel) : null;
-      const htmlNeu = e.html?.length ? htmlErsetzen(p.descriptionHtml, e.html) : p.descriptionHtml;
+      // Falschübersetzungen, doppelte Blöcke und englische Lieferantennamen gehen nie in den Verkauf (lib/text_sauber.mjs)
+      const htmlNeu = saeubern(e.html?.length ? htmlErsetzen(p.descriptionHtml, e.html) : p.descriptionHtml, { typ: p.productType || '' });
       const tagsNeu = ohneOffen(p.tags);
       const felder = {};
       if (e.titel && p.title !== e.titel) felder.title = e.titel;

@@ -23,11 +23,22 @@ ja('tattoofarbe', 'Brow Line Tattoo-Farbe 7 g');
 ja('hundehalsband', 'Anti-Bell-Halsband mit Vibration', 'Stachelhalsband für Hunde', 'Erziehungshalsband mit Fernbedienung');
 ja('zahnbleiche', 'Zahnaufhellungs-Gelstift (4er-Pack)');
 ja('drohne', 'Faltbare Mini-Drohne mit Kamera', 'GPS-Drohne S20', 'Quadrocopter für Einsteiger');
+ja('schlagring', 'Schlagring aus Metall', 'Selbstverteidigungs-Set mit Schlüsselanhänger', 'Kubotan aus Aluminium', 'Teleskop-Schlagstock', 'Elektroschocker mit Taschenlampe', 'Butterfly-Messer', 'Wurfstern-Set');
+ja('imitationswaffe', 'Softair-Pistole', 'Airsoft Gewehr M4', 'Pistole Replika 1:1');
+ja('kupierzange', 'Kupierzange für Ferkel', 'Schwanz-Schneidezange', 'Kastrationsgestell für Ferkel und Sauen');
+ja('inhalator', 'Tragbarer Inhalator', 'Medizinischer Vernebler', 'Hand-Vernebler mit Ultraschall');
+ja('gasumfuellen', 'Propan-Umfülladapter', 'Butan Nachfüllventil', 'Umfüllventil für Gasflaschen');
+ja('lachgas', 'Sahnekapsel-Öffner', 'Cream Charger Cracker', 'N2O Druckregler');
+ja('funkangriff', 'HackRF One SDR', 'PortaPack H2', 'RFID-Kopierer', 'WiFi Deauther Uhr');
+ja('bleichcreme', 'Bleaching Cream 50 g', 'Hautaufheller Serum', 'Whitening Seife');
+ja('tierpraeparat', 'Krokodilleder-Armband', 'Tierische Skelettmodelle', 'Echter Schädel vom Fuchs');
+ja('fremdstecker', 'Ladegerät mit US-Stecker', 'Lampe US Plug');
 ja('spielesammlung', 'Retro-Konsole mit 10000 Spielen'.replace('Spielen', 'Spiele'), 'Handheld mit 500 Spiele-Klassikern');
 // Beschreibung zählt nur bei eindeutigen Wörtern
 n++; assert.equal(rechtSperre({ title: 'Anzeige fürs Auto', description: '<p>Funktioniert als Radarwarner.</p>' })[0]?.kennung, 'radarwarner');
 n++; assert.deepEqual(rechtSperre({ title: 'Rucksack', description: '<p>Mit Fach für Funkgerät und Motorradhelm.</p>' }), []);
 // Verwechslungen: diese Titel stehen zu Recht im Shop
+nein('Kostüm Polizistin mit Schlagstock', 'Airsoft-Maske aus Stahlgitter', 'Boxsack für Selbstverteidigung und Kampfsport', 'Wasserpistole für Kinder', 'Feuerzeug zum Nachfüllen mit Butan', 'Sahnespender aus Edelstahl', 'Aroma-Vernebler aus Holz', 'Tasche in Krokodilleder-Optik', 'Totenkopf-Schädel aus Kunstharz', 'Reiseadapter US-Stecker auf EU', 'Zahnpasta Whitening Creme für die Zähne', 'Gurtmesser für den Notfall', 'Rosenschere mit Teleskopstange', 'Trekkingstock Teleskop', 'Aufhellende Augencreme');
 nein('Schwarze Lederstiefel mit weichem Sohlenabsatz', '24er Set Schwarze Schmetterling Press-On Nägel', 'Motorradhelm-Rucksack mit Carbon-Muster', 'Bluetooth Headset für Motorradhelme', 'Motorradhelm-Wandhalter',
   'Behälter für Kontaktlinsen', 'Walkie-Talkie Batteriebox', 'Grünlicht 12-Linien Laser-Nivelliergerät', 'Laser-Entfernungsmessgerät', 'WLAN-Signalverstärker mit zwei Netzwerkanschlüssen', 'Autoradio Signalverstärker', 'Verstärker für Kabel-TV und Antenne, 20 dB',
   'Ultraschall Mückenarmband für Outdoor', 'Elektrische Mückenfalle für Innenräume', 'Magnetischer Insektenschutz für Türen', 'Köder-Set für Süss- und Salzwasser', 'Nylon-Fischköder-Tasche – 39×23×15 cm', 'Ozon-Luftreiniger für Kühlschrank', 'UV-Desinfektionsbox', 'Microneedling Derma Roller 0.25 mm', 'Microneedling Anti-Falten Serum',
