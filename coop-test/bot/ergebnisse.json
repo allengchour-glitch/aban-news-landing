@@ -1,0 +1,77 @@
+{
+ "start": "2026-12-27T12:47:17+0000",
+ "phasen": {
+  "signaling": {
+   "rallye": {
+    "code": "RPBX",
+    "host_id": "aban-rallye-RPBX",
+    "host_registriert": true,
+    "host_registriert_ms": 671,
+    "gast_registriert_ms": 662,
+    "offer_beim_host": true,
+    "answer_beim_gast": true,
+    "candidates_relay": false,
+    "host_fehler": [],
+    "gast_fehler": []
+   },
+   "tempel3": {
+    "code": "DTPJ",
+    "host_id": "aban-tempel3-DTPJ",
+    "host_registriert": true,
+    "host_registriert_ms": 595,
+    "gast_registriert_ms": 689,
+    "offer_beim_host": true,
+    "answer_beim_gast": true,
+    "candidates_relay": false,
+    "host_fehler": [],
+    "gast_fehler": []
+   },
+   "negativ": {
+    "fehlender_raum_antwort": [
+     "EXPIRE"
+    ],
+    "doppel_host_antwort": [
+     "ID-TAKEN"
+    ],
+    "anmerkung": "Erstlauf meldete TimeoutError, weil der Test die Serverantwort nicht abgriff; Nachprüfung 13:52: Server antwortet {\"type\":\"ID-TAKEN\"}."
+   }
+  },
+  "medien": {
+   "prisma_kanal_offen": false,
+   "prisma_gast_ice": "checking",
+   "prisma_gast_conn": "connecting",
+   "prisma_host_ice": "checking",
+   "tempel_kanal_offen": false,
+   "tempel_gast_ice": "checking",
+   "tempel_gast_conn": "connecting",
+   "tempel_host_ice": "checking"
+  },
+  "produktion": {
+   "prisma": {
+    "status": 200,
+    "bytes": 6369,
+    "final": "https://abannews.com/prisma-rallye"
+   },
+   "neon_jump": {
+    "status": 200,
+    "bytes": 79474,
+    "final": "https://abannews.com/neon-jump"
+   },
+   "tempel": {
+    "status": 200,
+    "bytes": 87963,
+    "final": "https://abannews.com/neon-zusammen"
+   },
+   "umleitung": {
+    "status": 200,
+    "body": "{\"iceServers\":[]}"
+   },
+   "anmerkung": "Erstlauf per urllib lieferte Sandbox-Artefakte (IncompleteRead/403); Nachprüfung per curl massgeblich."
+  },
+  "broker2": {
+   "erreichbar": false,
+   "fehler": "TimeoutError: timed out during opening handshake"
+  }
+ },
+ "ende": "2026-12-27T12:49:27+0000"
+}
