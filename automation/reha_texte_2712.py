@@ -9,6 +9,7 @@ Büroangestellte») und stand in drei Baby-Kollektionen.
 
   python3 automation/reha_texte_2712.py                    Probelauf
   SCHARF=1 python3 automation/reha_texte_2712.py           Sicherung → schreiben → zurücklesen
+  SCHARF=1 python3 automation/reha_texte_2712.py --bildtexte   danach: alte Titel in den Bildtexten ersetzen
   SCHARF=1 python3 automation/reha_texte_2712.py --zurueck Rückweg aus dropship/reha-2712/sicherung.jsonl
 """
 import fcntl, json, os, re, sys
@@ -93,7 +94,28 @@ def neu_bauen(n, p):
     return (None, f"Versprechen noch da: {m.group(0)}") if m else (e, "")
 
 
+def bildtexte():
+    """Alter Titel im Bildtext → heutiger Titel (nur Produkte aus der Sicherung, deren Titel sich geändert hat)."""
+    alt = {}
+    for z in open(SICH, encoding="utf-8"):
+        a = json.loads(z); alt.setdefault(a["id"], a["title"])
+    ids, n, ok = list(alt), 0, 0
+    for i in range(0, len(ids), 20):
+        for x in hw.gql("query($i:[ID!]!){nodes(ids:$i){... on Product{id title media(first:50){nodes{id alt}}}}}", {"i": ids[i:i + 20]})["data"]["nodes"]:
+            if not x or x["title"] == alt[x["id"]]:
+                continue
+            f = [{"id": m["id"], "alt": m["alt"].replace(alt[x["id"]], x["title"])} for m in x["media"]["nodes"] if alt[x["id"]] in (m.get("alt") or "")]
+            n += len(f)
+            for k in range(0, len(f) if SCHARF else 0, 25):
+                r = hw.gql("mutation($f:[FileUpdateInput!]!){fileUpdate(files:$f){files{id alt} userErrors{message}}}", {"f": f[k:k + 25]})["data"]["fileUpdate"]
+                ok += len(r["files"] or []) if not r["userErrors"] else 0
+    print(f"BILDTEXTE: {n} fällig · {ok} geschrieben")
+    return 0
+
+
 def main():
+    if "--bildtexte" in sys.argv:
+        return bildtexte()
     mut = "mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{id title tags descriptionHtml seo{title description}} userErrors{field message}}}"
     if "--zurueck" in sys.argv:
         for z in open(SICH, encoding="utf-8"):
