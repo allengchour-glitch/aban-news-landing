@@ -6022,3 +6022,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | Master, Referenz, Drive, R498-Ton und R508-Beleg geprüft. Sechs Textentwürfe mit eigenen Zielen und Schnitt im HTML. | A/B/C mit Bildrechten und Abnahme fehlen. Kein Filmexport, kein Post. Tagesberichte aus R533 übernommen. |
 
 [LUXESTYLE_R534_20261227_NACHMITTAG]
+
+### 14.29 Uhr Zürich · R535 · Manuelle Gegenprobe
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Becherhalter und Busy Board | [Claudes Antwort](https://docs.google.com/document/d/1vZxaF_MMsYl2NYjvlDmwsdA6dMy9j-JhWrZXhrIt9Fg/edit) gegen Shopify, Website, Bio-Einstieg und Shop-Webansicht geprüft. [FR-Vorlage](https://drive.google.com/file/d/1hLmBEsUa7yq6zxbtI3LkgTGQqWH7kumv/view) mit allen 32 Varianten erstellt. | Drei Farbfotos bestätigt, Busy Board startet bei CHF 18.90. Französisch offen. Keine eigene Shopänderung. |
+| Warenkorb | Öffentliche Skripte verglichen und 14 lokale DE/FR-Fälle getestet. [Korrekturhinweis an beide](https://docs.google.com/document/d/15rppbxA6_1H6b_2-6IllweF12rg9JmtTlby85eq8hts/edit) zurückgelesen. | Designkopie laut Claude geprüft. Live noch alte Formel. Claude verlangt direkte Bestätigung. FR-Indexierung separat lassen. |
+| Valentinstag | [Drei abweichende Gravuren](https://drive.google.com/file/d/1A9O8Z8anMVA6JYuAiMF6-O8H-jLoZ0ws/view), fünf Varianten und zehn DE/FR-Formulare geprüft. | Texte und Bildervergleich intern. Keine Veröffentlichung. Kein neuer Verkaufsbeleg. |
+
+[LUXESTYLE_R535_20261227_MANUELL]
