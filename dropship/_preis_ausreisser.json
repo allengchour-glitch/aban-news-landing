@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-23T02:19:53Z",
- "aktiv": 68041,
- "ausreisser": 42,
+ "stand": "2026-12-27T21:51:33Z",
+ "aktiv": 67262,
+ "ausreisser": 38,
  "neu_24h": 0,
  "auswahl_offen": 0,
  "regel": {
@@ -24,7 +24,6 @@
   "regenfestes-campingzelt-automatisch-aufstellba-331904",
   "katzenhaus-mit-integrierter-katzentoilette-601200",
   "fitness-trampolin-mit-haltegriff-523840",
-  "seagate-exos-enterprise-helium-festplatte-10-t-890240",
   "portabler-mini-desktop-computer-742720",
   "gummierte-kurzhantel-mit-stange-978112",
   "hundesofa-queen-bed-fur-mensch-und-tier-602900",
@@ -36,7 +35,6 @@
   "vulkanische-lava-bodenlampe-179520",
   "vollautomatische-elektrische-bindemaschine-600400",
   "wandkalender-mit-wifi-digitaluhr-623800",
-  "industrieller-abseil-und-rettungsschutz-945664",
   "schuhregal-aus-metall-fur-den-eingangsbereich-611400",
   "cremeweisse-pfingstrosen-blumen-olgemalde-610600",
   "verstellbare-hantel-fur-vielseitiges-training-858816",
@@ -48,15 +46,13 @@
   "2-kw-standheizung-fur-auto-lkw-und-wohnmobil-606600",
   "spezialwerkzeug-set-fur-motor-timing-22-teilig-621800",
   "kinderzimmer-deckenleuchte-mit-led-rucklicht-619776",
-  "ev-ladebox-mit-fahrzeug-und-haushaltsanschluss-616700",
   "portabler-3-5-zoll-holzkohlegrill-369600",
   "heissluftfritteuse-mit-zwei-sichtfenster-fache-613400",
-  "kabelloses-omnidirektionales-konferenzmikrofon-622500",
-  "multifunktionaler-laser-zur-haarentfernung-4e292d"
+  "kabelloses-omnidirektionales-konferenzmikrofon-622500"
  ],
  "variantenverhaeltnis": {
-  "produkte": 1310,
-  "varianten": 5605,
+  "produkte": 1248,
+  "varianten": 5603,
   "max": 135.5,
   "handles": [
    "holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400",
@@ -79,7 +75,6 @@
    "automatischer-schuhuberzugsspender-065033",
    "silikon-fingerhut-fur-senioren-629200",
    "ovaler-fotorahmen-fur-die-wand-622100",
-   "nfc-karte-beschriftete-chipkarte-aus-beschicht-b50858",
    "chivo-kw10pro-smartwatch-fur-damen-ea75ea",
    "pectoral-trainingsgerat-36-kg-bis-90-kg-802176",
    "etikettendrucker-mini-3c80f3",
@@ -125,6 +120,7 @@
    "wave-shield-sandstrahlduse-keramik-694464",
    "wolf-zigarren-clip-aus-nylon-237824",
    "mini-handkettensage-aus-304-edelstahl-758784",
+   "nfc-karte-beschriftete-chipkarte-aus-beschicht-b50858",
    "wago-wancan-klemmen-221-413-drahtverbinder-926912",
    "trainings-sitzhalterung-mit-12-sitzen-571008",
    "klassisches-unisex-t-shirt-selbst-gestalten",
