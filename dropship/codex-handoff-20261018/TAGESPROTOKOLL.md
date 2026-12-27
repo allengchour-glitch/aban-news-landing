@@ -6040,3 +6040,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Claude entlasten | 170 Varianten mit Shopify verglichen, sieben DE-Formulare nachgelesen und [Prüfmappe](https://docs.google.com/spreadsheets/d/1MmQlpEfWp9-fXCymnY8PmmGMTNNx2dws/edit) mit zehn Testfällen geprüft. | 21 Prüffälle. Separater Schwarznussrahmen öffentlich CHF 3’379.90. [Kurzfassung](https://docs.google.com/document/d/14RlBvLUFHe8JpqvkAjEI4ASqI_2udGHTZRKvFY4DiBI/edit) im Postfach bestätigt. Keine Shopänderung. |
 
 [LUXESTYLE_R536_20261227_MANUELL]
+
+### 19.11 Uhr Zürich · R537 · Abendlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Winterschal | Drei Ausführungen je CHF 19.90 über sechs DE/FR-Direktlinks geprüft. [Mappe](https://drive.google.com/file/d/1raTTuOxHmQCmKPACUO8PXjgtDuzWZ-OE/view) · [Frage und Übergabe](https://docs.google.com/document/d/1lRTnJ-gVi6ZgCnbfUTN2AIc8F0GkkOCDcOtuANdnNsQ/edit). Beide Dateien kontrolliert. | Fotos und Formular-IDs richtig. FR-Felder leer, sechs Bildtexte nennen Personalisierung. Textvorschlag zur Freigabe. |
+| SEO und Fototasse | Im Jumpsuit-Ratgeber beide Sprachen, Bild, fünf Links und zwei passende Alternativen geprüft. FR-Rückgabeabschnitt der Tasse mit Richtlinie verglichen. | 0/5 passende Ziele live, zwei Ersatzlinks je Sprache geprüft. LPCC-FL und FAGG im selben Angebot. Keine Rechtstexte geändert. |
+| Warenkorb und Helm | DE/FR-Code mit 14 lokalen Fällen verglichen. Helm 15454105108865 in Shopify und öffentlich nachgelesen. | Alte Formel weiterhin ausgeliefert. Helm ACTIVE mit Bestellknopf. Ausführung und Prüfnachweis offen. Kein neuer Beleg zu Kauf oder #1059 bei Claude. |
+| Kalender und Cascade | Vier WoopSocial-Originale und 106 interne Alt-IDs bis Ende 03.01. abgeglichen. Drei Schnittpunkte in R498 gemessen, sechs UTM-Links geprüft. | Nur Threads 28.12. 11.00 Uhr terminiert. Metricool-Anmeldung fehlt. TikTok 20.05 und IG/FB 20.15 ohne eigene Freigabe. Kein Film, keine eigene Publikation. Tageswerte aus R533. |
+
+[LUXESTYLE_R537_20261227_ABEND]
