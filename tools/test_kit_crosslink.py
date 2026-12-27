@@ -335,6 +335,8 @@ class TestSeitenImRepo(unittest.TestCase):
                 if not pr:
                     falsch.append(f"{p.name}: {slug} fehlt im Katalog")
                     continue
+                if slug in ("prompt-bibliothek", "vorlagen-set") and _h.escape(pr["desc"]) not in kasten:
+                    falsch.append(f"{p.name}: Lieferumfang weicht ab")
                 for feld, wert in (("Preis", pr.get("price")),
                                    ("Kauf-Link", pr.get("buy")),
                                    ("Titel", _h.escape(pr["title"]))):
