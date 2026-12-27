@@ -16,7 +16,13 @@
 <link rel="preload" href="/assets/menschheit/v1/feuerhain.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/menschheit/v1/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link id="startstil" rel="stylesheet" href="/assets/menschheit/v1/start.css">
-<script type="module" src="/assets/menschheit/v2/start.js"></script>
+<script type="module" src="/assets/menschheit/v3/start.js"></script>
+<style>
+#kampagne span{display:flex;flex-direction:column;min-width:0}
+#kampagne:not(.gold) small{color:#ffe09b}
+@media(max-height:780px){#eingang nav{gap:8px;margin-top:18px}#eingang nav button{min-height:45px;padding-block:8px}}
+@media(max-height:490px) and (orientation:landscape){#eingang nav{gap:6px;margin-top:9px}#eingang nav button{min-height:37px;padding-block:4px}#kampagne small{display:none}}
+</style>
 </head>
 <body>
 <div id="eingang">
@@ -30,7 +36,8 @@
  <p class="motiv">Vom ersten Feuer bis zur Metropole</p>
  <nav aria-label="Hauptmenü">
   <button type="button" id="weiter" class="gold" hidden><i data-icon="play"></i><span>Weiterspielen<small></small></span><i data-icon="rechts"></i></button>
-  <button type="button" id="neu" class="gold"><i data-icon="welt"></i>Neue Welt<i data-icon="rechts"></i></button>
+  <button type="button" id="kampagne" class="gold"><i data-icon="feuer"></i><span>Kampagne<small>Das Feuer von Feuerhain</small></span><i data-icon="rechts"></i></button>
+  <button type="button" id="neu"><i data-icon="welt"></i>Neue Welt<i data-icon="rechts"></i></button>
   <button type="button" id="staende"><i data-icon="ordner"></i>Spielstände<span class="anzahl" hidden></span><i data-icon="rechts"></i></button>
   <button type="button" id="hilfe"><i data-icon="buch"></i>Spielhilfe<i data-icon="rechts"></i></button>
  </nav>
