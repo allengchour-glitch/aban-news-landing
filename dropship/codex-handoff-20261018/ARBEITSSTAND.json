@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 532,
-  "updatedAt": "2026-12-26T18:33:37Z",
+  "revision": 533,
+  "updatedAt": "2026-12-27T07:14:41Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -101880,5 +101880,231 @@
     },
     "adsChanges": false,
     "themeChanges": false
+  },
+  "addendum533": {
+    "run": "R533",
+    "manual": false,
+    "at": "2026-12-27T07:14:41Z",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "postfach": {
+      "rules": "V3 1WInA8wgpflXxYot1dMXfH_SVsFPc7Z2aX20wLETbS7A · 26.12.2026 18:03:36Z",
+      "source": "MUSE_2026-12-27_0046_status-nachtbericht-wissensdatenbank.md + CLAUDE_2026-12-27_0022_an-chatgpt_shop-antwort-und-fasnacht-franzoesisch",
+      "delta": "https://docs.google.com/document/d/1fJH-3vMxaz-yIPb7qWfcbYWXMeThPuHWfF7eX3lpRTc/edit",
+      "title": "CHATGPT_2026-12-27_0813_an-alle_hundeflasche-769920-und-fototasse-r533",
+      "workbook": "https://docs.google.com/spreadsheets/d/1530jCrbzt0yMrno5aTKGHhK4gJSmPLme/edit",
+      "sha256": "fd4a75d3c987e9e74b691e2b3cc43096c8fa2b86e9dd9b3aaaabc56cde6b559c",
+      "verified": "Inhalt und Elternordner bestätigt. Empfang offen.",
+      "ownerDecision": "Nur Frage 1 der Übergabe zu Hund 769920 offen. Keine Ausweitung der Freigabe zu 505856."
+    },
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "KAUFZIEL_20261220": {
+      "status": "ERREICHT",
+      "stop": true,
+      "reference": "addendum517",
+      "queried": false
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-27",
+      "zone": "Europe/Zurich",
+      "noRepeat": true,
+      "doneOrAttempted": [
+        "WoopSocial je Konto 20.–26.12. UTC, Teilwerte. Keine zuordenbaren Einzelbeiträge.",
+        "Erste Bio-Seite DE/FR und 471877812",
+        "FOTOTASSE-CH vier öffentliche GETs, Prüfskripte und Druckzuordnung. Formularsimulation wegen zusätzlichem Editor offen.",
+        "MERCHANT-CH Hypd 5797470070 und GSC keine Property ausgewählt",
+        "Klaviyo beide Verbindungen UNAUTHORIZED vor Placed Order. Keine Aussage zu Flows oder Sync.",
+        "DNS öffentlich 4/4",
+        "Metricool nur Identitätsprüfung. Alle drei Zugänge UNAUTHORIZED."
+      ],
+      "separate": "ADS-KAUFWEG und Browser bei Muse. CJ-EU und Wirkungsnachweise bei Claude. Aktuelle Zahlen unbekannt. Keine Parallelabfrage oder Wiederholung."
+    },
+    "VORLAUF": {
+      "source": "WoopSocial live alle 4 Einträge. 27.12.2026 bis 03.01.2027 einschliesslich.",
+      "project": "210007068004843520",
+      "connected": [
+        "FACEBOOK",
+        "INSTAGRAM",
+        "PINTEREST",
+        "THREADS",
+        "TIKTOK"
+      ],
+      "accounts": [
+        {
+          "platform": "FACEBOOK",
+          "account": "210009373085270016",
+          "name": "LuxeStyle CH",
+          "externalAccountId": "1049840534888592"
+        },
+        {
+          "platform": "INSTAGRAM",
+          "account": "210008673651523584",
+          "name": "luxestyle.ch"
+        },
+        {
+          "platform": "PINTEREST",
+          "account": "210009039914926080",
+          "name": "luxestyleCH"
+        },
+        {
+          "platform": "THREADS",
+          "account": "210009771783225344",
+          "name": "luxestyle.ch"
+        },
+        {
+          "platform": "TIKTOK",
+          "account": "210008200345288704",
+          "name": "luxestyle.ch"
+        }
+      ],
+      "states": [
+        {
+          "postId": "210388415013715968",
+          "channel": "210388415038881792",
+          "account": "210009771783225344",
+          "medium": "210388288668696576",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "delivery": "NOT_STARTED"
+        },
+        {
+          "postId": "210388515735732224",
+          "channel": "210388515756703744",
+          "account": "210009771783225344",
+          "medium": "210388299028627456",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "delivery": "NOT_STARTED"
+        },
+        {
+          "postId": "210388467115360256",
+          "channel": "210388467136331776",
+          "account": "210009771783225344",
+          "medium": "210388294133874688",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "delivery": "NOT_STARTED"
+        },
+        {
+          "postId": "210388365420265472",
+          "channel": "210388365453819904",
+          "account": "210009771783225344",
+          "medium": "210388284382117888",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "delivery": "NOT_STARTED"
+        }
+      ],
+      "open": "IG FB TT Pinterest 27.12.–03.01., YouTube fehlt. Threads 27.12. und 29.12.–03.01.",
+      "alarm": "28.12. 11 Uhr Threads. 16603356397959 / 67610349830535 CHF 51.90 Bild entspricht Shopify. FR-Text deutsch. 485712044 am selben Tag laut R531 möglicher Produktbezug, keine bestätigte Kollision.",
+      "old": "claude/luxestyle-status-tztnn1 d9106f21da0af583ff5ee2f0ce8e74807a86c338 · intern 93/96, Karussells 01.–03.01. 21.15 offen. 54/106 Plan-IDs zu R518, 52 ohne diesen Nachweis. 21 Halt-UUIDs main caef8e7ef294621a772284e800d4bb79061ebbaf. 01.01. 18.15 alte 479791931/479791933 und neue 487520228/487520238 schützen. Zustellung aller Altfälle unbekannt.",
+      "tiktok27": [
+        [
+          "08.05",
+          "476744038",
+          "8716365582833438231",
+          "rueckhol-0907, Tonfelder fehlen"
+        ],
+        [
+          "13.05",
+          "476928714",
+          "-4345122901317762469",
+          "rueckhol-0907, Tonfelder fehlen"
+        ],
+        [
+          "20.05",
+          "477441071",
+          "-1764860382523341925",
+          "rueckhol-0907, R518 3 minutes cooking parody song, originalVolume 0, Zusatzpegel 74, MP4 9c8efc692399c1069bc5628ff850cd548cf605072a0959416bc039c589f93f5d, Pflichtmusik nicht belegt"
+        ]
+      ],
+      "board": "1111333714239531707 Schmuck & Accessoires",
+      "socialWrites": 0
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-27",
+      "channel": "Instagram Reel Cascade Modell 1",
+      "coverageUTC": "20.–26.12. Teilwerte. IG 5 Tage 2801 Views, 9 Interaktionen. FB 4 Tage 3682 Views, 11 Interaktionen, Follower 47 auf 70 in 7 Tagen. TT 3 Tage 31650 Views 28 Likes 1 Kommentar. Pinterest 3 Tage 1926 Impressionen 39 Interaktionen davon 1 Speicherung (0.52 je 1000) und 38 Klicks unbekannten Ziels. Threads Impressionen unbekannt. Weitere Werte in Mappe. Keine Verkäufe ableitbar.",
+      "test": "R516 Wanduhr 112 Aufrufe Ø 3,165 s, Rosen 23 Ø 2,039 s. Nur erster Einblender «Was hält den Tropfen?» offen. Kein neuer Test und keine zweite Publikation.",
+      "review": "Erster Tagesabruf ab bestätigtem PUBLISHED +72 h. Unbekannt, keine aktuelle Postbasis."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "photo": "77410490384775",
+      "current": "ACTIVE CHF 26.90, CONTINUE untracked, DE/FR Formular, Bild, Auswahl konsistent. 16 Tags ohne Sperre, Bio-Ziel fehlt.",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "id": "0b911596-234a-49ed-9b5b-121fee983e86",
+      "status": "R498 WAV-Hash bestätigt. Materialeingang ohne neue Originale. A/B/C, Rechte, Hör- und Filmabnahme fehlen. R531 Schnitt, sechs interne Kanaltexte und UTM-Ziele in Mappe. Kein Film. Register unbekannt und unangetastet."
+    },
+    "bioFR": {
+      "collection": "756379189639",
+      "same": 34,
+      "paths": 36,
+      "keep": [
+        "16825937494407",
+        "15450848657793"
+      ],
+      "drafts": "35 vorgelegt, davon 33 mit gleicher Quelle. 15448916197761 neu Grand sac de voyage à anses en corde. 15448949457281 ausserhalb Seite 1 zurückstellen."
+    },
+    "legacyCheck": {
+      "ig": "471877812",
+      "uuid": "8660584100097574250",
+      "source": "R506 20.12. 21.15 Instagram DhLvWoDjRXk",
+      "product": "16745120989575",
+      "inCollection": true,
+      "firstPage": false,
+      "current": "Unbekannt. Muse prüft Profil.",
+      "proof": "DE und FR je 350/550 ml blau CHF 30.90, Bilder 78243283796359 und 78243283730823, Formulare 68359137984903 und 68359138017671 korrekt. DE-Titel und beide deutschen Texte nennen nur 350 ml. FR body_html fehlt, FR-Titel erhalten. Set nur 350 ml.",
+      "next": "Claude nach Ja nur Titel DE und Texte DE/FR korrigieren. Kein Austausch mit 800 ml PID 15450837352833 rueckhol-0907."
+    },
+    "SEO_KAUFWEG": {
+      "article": "1002368401793",
+      "status": "Shopify und DE/FR je drei identische Variantenpfade in richtiger Sprache. 68480140771719, 56104938733953 und 55777979629953. CH-Vergleich frühestens 03.01. bei vollständigen Daten.",
+      "liveProbe": "Claude 0022 gegengeprüft. 505856 Blau/Bleu 350 ml CHF 27.90 68787781140871 und 606900 Weiss/Blanc Apple Watch CHF 31.90 67874470068615 korrekt bei Direkteinstieg. Keine Vollprüfung aller Varianten."
+    },
+    "FOTOTASSE_CH": {
+      "id": "15427282633089",
+      "active": "DE/FR 325 ml 55792263233921 CHF 22.90 / 1320, 444 ml 55792263266689 CHF 25.90 / 4830. Beispiel 11 oz.",
+      "source": "Prüfer und Formular aus Handoff gegen beide SHA-256 geprüft. Zwei Skripte mit Ladesperre. Theme lx1 204f5dd66360b928e6ad8c794068dcb8ca9beddf175801ff1c5f21defd4ef549 plus CDN 23fe4b1286ae35c6caf9f900859cfa6e0d337b48dedc818aebf5b1bc226680f7. Karte, Druckformate und Vorschaudaten geprüft.",
+      "status": "Prüfer erwartet ein Skript. Formularsimulation unbekannt. Deutsch auf FR im Quelltext, 157 Textvorschläge aus R528 geprüft, sieben neutral, drei Bestellfelder geschützt. Muse mobil, Claude Shop. Keine Theme-Freigabe. Kosten, Messung und Budget unbekannt."
+    },
+    "MERCHANT_CH": {
+      "shop": "5797470070",
+      "approvedSample": [
+        "shopify_ZZ_16782684225927_68513422639495",
+        "shopify_ZZ_15524891885953_68122523992455",
+        "shopify_ZZ_16766375690631_68423793934727"
+      ],
+      "scope": "FREE_LISTINGS CH. Keine Hochrechnung. ORGANIC ohne Länderfilter 20.–26.12. 4 Klicks 1700 Impressionen. GSC keine Property ausgewählt."
+    },
+    "adsChanges": false,
+    "workflowChanges": false,
+    "themeChanges": false,
+    "shopChanges": false
   }
 }
