@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/eigenklang.css?v=27eec4e1f2">
 <link rel="stylesheet" href="gitarrenstudio-assets/nachspielen.css?v=98156d60a0">
 <link rel="stylesheet" href="gitarrenstudio-assets/auswahl.css?v=38566b0a66">
-<link rel="stylesheet" href="gitarrenstudio-assets/atelier.css?v=ef289a24f9">
+<link rel="stylesheet" href="gitarrenstudio-assets/atelier.css?v=497e35407b">
 <link rel="stylesheet" href="gitarrenstudio-assets/einzelstunde.css?v=d12e7808f7">
 <link rel="stylesheet" href="gitarrenstudio-assets/phrasen.css?v=6f7bad9162">
 <link rel="stylesheet" href="gitarrenstudio-assets/buehnencheck.css?v=d613e49c10">
@@ -412,6 +412,10 @@
 <div class="row"><h2 id="courseTitle">Dein Kurs</h2><button class="dismiss" aria-label="Kurs schliessen"><svg><use href="#close"/></svg></button><span id="progress"></span></div>
 <button type="button" id="werLernt" aria-haspopup="dialog" aria-controls="lernprofil" title="Profil wechseln">Mein Profil</button>
 <div class="track"><i id="fill"></i></div>
+<label class="niveauWahl">
+  <span>Fortgeschritten <small id="niveauInfo">Grundlagentipps ausblenden</small></span>
+  <input id="kursNiveau" type="checkbox" role="switch" aria-label="Fortgeschritten" aria-describedby="niveauInfo">
+</label>
 <button id="weiter" class="weiter" hidden><span class="weiterText"><small>Als Nächstes</small><strong id="weiterTitel"></strong></span><svg><use href="#play"/></svg></button>
 <div id="stunde" class="stunde" hidden><b>Deine Stunde heute</b><ol id="stundeSchritte"></ol></div>
 </div>
@@ -655,7 +659,7 @@
 <script src="gitarrenstudio-assets/erklaerung.js?v=9fc24d7676"></script>
 <script src="gitarrenstudio-assets/fortgeschrittene.js?v=45b549d9b6"></script>
 <script src="gitarrenstudio-assets/live-agent.js?v=f4adce596a"></script>
-<script src="gitarrenstudio-assets/lehrertipps.js?v=6026bdbe7b"></script>
+<script src="gitarrenstudio-assets/lehrertipps.js?v=5c423f6dfa"></script>
 <script src="gitarrenstudio-assets/fragdaniel.js?v=bb2a61aa3d"></script>
 <script src="gitarrenstudio-assets/akkordohr.js?v=1"></script>
 <script src="gitarrenstudio-assets/griffstimme.js?v=1" defer></script>
@@ -665,7 +669,7 @@
 <script src="gitarrenstudio-assets/livebegleiter.js?v=55ad2c168a"></script>
 <script src="gitarrenstudio-assets/einzelstunde.js?v=aaa26e8112"></script>
 <script src="gitarrenstudio-assets/buehnencheck.js?v=656759a85e"></script>
-<script src="gitarrenstudio-assets/studio.js?v=2f06967b6e"></script>
+<script src="gitarrenstudio-assets/studio.js?v=17d1f596d9"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>

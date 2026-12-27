@@ -414,3 +414,24 @@ main>#sidebar #stunde>b,#library #sidebar #stunde>b {font-size:14px;color:#e0e3d
 @media(max-height:510px) and (max-width:950px) {
   .mast .top .studioNav button {min-height:36px}
 }
+
+/* Im Kurs und im Kursdialog gleich bedienbar, auch mit der Leertaste. */
+.niveauWahl {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:12px;min-height:52px;cursor:pointer;font-size:14px;font-weight:750;
+}
+.niveauWahl small {display:block;color:var(--grey);font-size:12px;font-weight:500}
+#kursNiveau {
+  appearance:none;flex:none;width:46px;height:28px;border:1px solid #737b72;
+  margin:0;padding:3px;border-radius:20px;background:#343a35;cursor:pointer;
+}
+#kursNiveau::before {
+  content:'';display:block;width:20px;height:20px;
+  background:#f1f4ec;border-radius:50%;
+}
+#kursNiveau:checked {background:var(--green);border-color:var(--green)}
+#kursNiveau:checked::before {transform:translateX(18px);background:#182013}
+@media(forced-colors:active) {
+  #kursNiveau {appearance:auto}
+  #kursNiveau::before {display:none}
+}

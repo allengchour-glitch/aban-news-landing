@@ -1,12 +1,12 @@
 {
-  "version": "8ac2ec477afcb9d2d81e",
-  "bytes": 169860739,
+  "version": "016b6b9ba62239ae12a2",
+  "bytes": 169862762,
   "count": 348,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 55878,
-      "sha256": "23fcdd7150641aeb47ba29636ea004bc71cada0aeb68c49d244daaa7d14cd1c6"
+      "bytes": 56118,
+      "sha256": "cee6b4af8d2a3b1084db27a639fff28acc68fe12c347f4d1eb67129b5337a583"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -85,8 +85,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/atelier.css",
-      "bytes": 23186,
-      "sha256": "ef289a24f9cbf206cfc599a581a2e1dfabbf22e0efaee6e5aa18048c47073db4"
+      "bytes": 24050,
+      "sha256": "497e35407b6164f451b016bb05025d448ee655f8da8ccbf19740dee44f5a131b"
     },
     {
       "url": "/gitarrenstudio-assets/audio.js",
@@ -395,8 +395,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/lehrertipps.js",
-      "bytes": 4816,
-      "sha256": "6026bdbe7bed812a80585402d220053b0f4c76eadb41b75de8922b68922d7f97"
+      "bytes": 5119,
+      "sha256": "5c423f6dfad5e21ec29d1691f8b54d67ea5159b424f2eae81eaebf0703978af2"
     },
     {
       "url": "/gitarrenstudio-assets/lichtermeer.mp3",
@@ -895,8 +895,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/studio.js",
-      "bytes": 58617,
-      "sha256": "2f06967b6ed520c2dd02604441d66c4ed4eadec33e0ae931c0b85d2da59327d1"
+      "bytes": 59233,
+      "sha256": "17d1f596d9dbd89fc29e8faa9d9eb66408ab7f7a608eeebd3a79bafdf4f26500"
     },
     {
       "url": "/gitarrenstudio-assets/studio.png",
