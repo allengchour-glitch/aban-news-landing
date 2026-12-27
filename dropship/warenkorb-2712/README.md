@@ -24,6 +24,9 @@ Schwelle, Versandpreise, Rabatte, Kasse und Sprachen bleiben gleich: Es ändert 
 - **Ungemessen:** Wirkung auf Käufe, echtes Handy.
 - Bekannte Ungenauigkeit (schon vorher): Ein Korb nur aus Druckartikeln kostet an der Kasse keinen Versand, die Leiste zeigt trotzdem einen (kein Zeichen am Artikel).
 
+## Nachtrag 28.12.2026 (Gegenprüfung von Muse)
+Unter der Leiste mit dem richtigen Total samt Versand stand weiter «Geschätzter Gesamtbetrag» ohne Versand, also zwei Endbeträge. Neu heisst die Zeile «Total der Artikel» (Französisch «Total des articles»), nur der Text in `locales/de.json` und `locales/fr.json` ist geändert. Im leeren Korb entfällt das Lieferdatum (`templates/cart.json`). **LIVE seit 27.12.2026, 23:29 UTC** (Freigabe des Besitzers im Dialog). GEMESSEN von aussen direkt danach: Korb mit einem Artikel zu CHF 22.90 zeigt oben «Aktuell CHF 22.90 + CHF 4.90 Versand = CHF 27.80» und unten «Total der Artikel CHF 22.90», Französisch ebenso; im leeren Korb steht kein Lieferdatum. «Gesamtbetrag im Warenkorb» im Seitentext ist nur eine unsichtbare Beschriftung für Vorleseprogramme (`visually-hidden`).
+
 ## Zurück
 Shopify: Onlineshop → Themes → «LuxeStyle – Hell mit Lampe 26.12.2026» → Code bearbeiten → ältere Fassung der Datei. Oder den Inhalt der Datei mit `rueckpatch(name, text, OHNE_FR)` aus `patch.mjs` umkehren.
 

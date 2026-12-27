@@ -1,0 +1,187 @@
+<!doctype html>
+<!-- LuxeStyle — Pause-Spiel mit der Buchstaben-Kette. Jedes Bild wird aus der Zeit berechnet: window.bild(n) zeichnet Bild n, nichts läuft von selbst. -->
+<html lang="de-CH"><head><meta charset="utf-8"><title>Pause-Spiel Buchstaben-Kette</title>
+<style>html,body{margin:0;background:#222}canvas{display:block;width:1080px;height:1920px}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+'use strict';
+const B = 1080, H = 1920, FPS = 30;
+const c = document.getElementById('c'), x = c.getContext('2d', { alpha: false });
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+/* Lage der Kette: Foto quadratisch auf W Pixel, so verschoben, dass der Anhänger in der sicheren Zone hängt (15 bis 73 % der Höhe). */
+const W = 1760, OX = 540 - 0.468 * W, OY = -37;
+const REGION = { x: 400 / 1920, y: 853 / 1920, b: 880 / 1920, h: 800 / 1920 }, MITTE = 580;                                                                // Mitte des V, dort steht der Text
+const TINTE = '#4a1c20';
+
+/* ---- Zeitplan (Sekunden) ---- */
+const PLAN = { los: 0.4, halt: 1.1, frage: 4.0, bremse: 5.6, ziel: 7.6, alle: 7.35, farbe: 8.75, foto: 10.2, schluss: 10.5, ende: 13.0 };
+const ZIEL = 'M';
+
+/* ---- kleine Helfer ---- */
+const klemm = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const raus = (t) => 1 - Math.pow(1 - klemm(t), 4);                       // kräftiges ease-out
+const beide = (t) => { t = klemm(t); return t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2; };
+const teil = (t, von, dauer) => klemm((t - von) / dauer);
+function zufall(saat) { let s = saat >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+/* ---- Reihenfolge: gemischt, jeder Buchstabe gleich oft, nie zweimal derselbe nacheinander ---- */
+const wechsel = (() => {
+  const z = zufall(2712), l = [{ t: 0, b: 'A' }]; let stapel = [], t = PLAN.los;
+  const zieh = () => { if (!stapel.length) { stapel = ABC.slice(); for (let i = 25; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [stapel[i], stapel[j]] = [stapel[j], stapel[i]]; } if (stapel.at(-1) === l.at(-1).b) stapel.unshift(stapel.pop()); } return stapel.pop(); };
+  while (t < PLAN.bremse - 1e-6) { l.push({ t, b: zieh() }); t += 0.1; }
+  const pausen = [0.12, 0.15, 0.19, 0.25, 0.33, 0.42, 0.54]; let u = PLAN.bremse;
+  for (const p of pausen.slice(0, -1)) { let b = zieh(); if (b === ZIEL) b = zieh(); l.push({ t: u, b }); u += p; }
+  l.push({ t: PLAN.ziel, b: ZIEL, ziel: true });
+  return l;
+})();
+const buchstabeBei = (t) => { let i = 0; while (i + 1 < wechsel.length && wechsel[i + 1].t <= t + 1e-6) i++; return wechsel[i]; };
+
+/* ---- Pendel: gedämpfte Feder, jeder Wechsel gibt einen kleinen Stoss ---- */
+const pendel = (() => {
+  const n = Math.ceil(PLAN.ende * 240), a = new Float32Array(n + 1); let w = 1.1, v = 0, k = 0, richtung = 1; const om = 2 * Math.PI * 0.95, d = 0.11;
+  for (let i = 0; i <= n; i++) {
+    const t = i / 240;
+    while (k < wechsel.length && wechsel[k].t <= t) { if (k) { v += richtung * (wechsel[k].ziel ? 26 : t > PLAN.bremse ? 11 : 4.2); richtung = v > 0 ? 1 : -1; if (k % 5 === 0) richtung *= -1; } k++; }
+    v += (-om * om * w - 2 * d * om * v) / 240; w += v / 240; a[i] = w;
+  }
+  return (t) => a[klemm(Math.round(t * 240), 0, n)];
+})();
+
+/* ---- Bilder ---- */
+const lade = (src) => new Promise((ok, nein) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => nein(new Error('Bild fehlt: ' + src)); i.src = src; });
+const flaeche = (b, h) => { const k = document.createElement('canvas'); k.width = b; k.height = h; return k; };
+
+/* Freisteller: Weiss, das mit dem Rand oder einer grossen Öffnung (Schlaufe im Buchstaben) zusammenhängt, wird durchsichtig. Steinchen bleiben weiss. */
+function freistellen(bild, sx, sy, sb, sh, { schwelle = 243, loch = 260 } = {}) {
+  const k = flaeche(sb, sh), g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(bild, sx, sy, sb, sh, 0, 0, sb, sh);
+  const im = g.getImageData(0, 0, sb, sh), p = im.data, n = sb * sh, hell = new Uint8Array(n), hinter = new Uint8Array(n), marke = new Uint8Array(n), stapel = new Int32Array(n);
+  for (let i = 0; i < n; i++) hell[i] = Math.min(p[4 * i], p[4 * i + 1], p[4 * i + 2]) >= schwelle ? 1 : 0;
+  for (let s = 0; s < n; s++) {
+    if (!hell[s] || marke[s]) continue;
+    let o = 0, m = 0, rand = false; stapel[m++] = s; marke[s] = 1;
+    while (o < m) { const i = stapel[o++], X = i % sb, Y = (i / sb) | 0; if (!X || !Y || X === sb - 1 || Y === sh - 1) rand = true;
+      if (X && hell[i - 1] && !marke[i - 1]) { marke[i - 1] = 1; stapel[m++] = i - 1; } if (X < sb - 1 && hell[i + 1] && !marke[i + 1]) { marke[i + 1] = 1; stapel[m++] = i + 1; }
+      if (Y && hell[i - sb] && !marke[i - sb]) { marke[i - sb] = 1; stapel[m++] = i - sb; } if (Y < sh - 1 && hell[i + sb] && !marke[i + sb]) { marke[i + sb] = 1; stapel[m++] = i + sb; } }
+    let bunt = 0, saum = 0;                                                          // Kleines weisses Feld mit goldenem Saum = Öffnung eines Rings, mit grauem Saum = Steinchen
+    if (!rand && m > 45 && m <= loch) for (let j = 0; j < m; j++) { const i = stapel[j]; for (const q of [i - 2, i + 2, i - 2 * sb, i + 2 * sb]) if (!hell[q]) { bunt += Math.max(p[4 * q], p[4 * q + 1], p[4 * q + 2]) - Math.min(p[4 * q], p[4 * q + 1], p[4 * q + 2]); saum++; } }
+    if (rand || m > loch || (saum && bunt / saum > 78)) for (let j = 0; j < m; j++) hinter[stapel[j]] = 1;
+  }
+  marke.fill(0);                                                                     // Krümel aus der Bildkompression: Inseln unter 500 Pixeln gehören nicht zur Ware
+  for (let s = 0; s < n; s++) {
+    if (hinter[s] || marke[s]) continue;
+    let o = 0, m = 0; stapel[m++] = s; marke[s] = 1;
+    while (o < m) { const i = stapel[o++], X = i % sb, Y = (i / sb) | 0; for (const [j, gut] of [[i - 1, X > 0], [i + 1, X < sb - 1], [i - sb, Y > 0], [i + sb, Y < sh - 1]]) if (gut && !hinter[j] && !marke[j]) { marke[j] = 1; stapel[m++] = j; } }
+    if (m < 500) for (let j = 0; j < m; j++) hinter[stapel[j]] = 1;
+  }
+  /* Weicher Rand: helle Pixel, die vom Weiss her in höchstens fünf Schritten erreichbar sind, sind eine Mischung aus Ware und weissem Papier. */
+  const tiefst = new Uint8Array(n), rand = new Uint8Array(n); for (let i = 0; i < n; i++) tiefst[i] = Math.min(p[4 * i], p[4 * i + 1], p[4 * i + 2]);
+  let front = []; for (let i = 0; i < n; i++) if (hinter[i]) front.push(i);
+  for (let schritt = 1; schritt <= 5; schritt++) { const neu = []; for (const i of front) { const X = i % sb, Y = (i / sb) | 0; for (const [j, gut] of [[i - 1, X > 0], [i + 1, X < sb - 1], [i - sb, Y > 0], [i + sb, Y < sh - 1]]) if (gut && !hinter[j] && !rand[j] && (schritt === 1 || tiefst[j] >= 172)) { rand[j] = schritt; neu.push(j); } } front = neu; }
+  const aus = new Uint8ClampedArray(p), decke = new Float32Array(n).fill(1);
+  for (let i = 0; i < n; i++) {
+    if (hinter[i]) { decke[i] = 0; continue; } if (!rand[i]) continue;
+    const X = i % sb, Y = (i / sb) | 0; let tief = 200;
+    for (let b = Math.max(0, Y - 6); b <= Math.min(sh - 1, Y + 6); b++) for (let a = Math.max(0, X - 6); a <= Math.min(sb - 1, X + 6); a++) { const j = b * sb + a; if (!hinter[j] && !rand[j] && tiefst[j] < tief) tief = tiefst[j]; }
+    const d = klemm((255 - tiefst[i]) / (255 - Math.max(tief, 60)), 0, 1); decke[i] = d;
+    if (d > 0.04) for (let q = 0; q < 3; q++) aus[4 * i + q] = klemm((p[4 * i + q] - 255 * (1 - d)) / d, 0, 255);
+  }
+  for (let i = 0; i < n; i++) {
+    const X = i % sb, Y = (i / sb) | 0; let nah = rand[i] > 0; if (!nah && !hinter[i]) nah = (X && hinter[i - 1]) || (X < sb - 1 && hinter[i + 1]) || (Y && hinter[i - sb]) || (Y < sh - 1 && hinter[i + sb]);
+    if (!nah) { aus[4 * i + 3] = hinter[i] ? 0 : 255; continue; }
+    let s = 0, m = 0; for (let b = Math.max(0, Y - 1); b <= Math.min(sh - 1, Y + 1); b++) for (let a = Math.max(0, X - 1); a <= Math.min(sb - 1, X + 1); a++) { s += decke[b * sb + a]; m++; }
+    aus[4 * i + 3] = 255 * Math.min(1, 0.5 * decke[i] + 0.5 * s / m);
+  }
+  for (let i = 0; i < n; i++) { aus[4 * i + 1] *= 0.972; aus[4 * i + 2] *= 0.945; }          // warmes Raumlicht der rosa Wand
+  im.data.set(aus); g.putImageData(im, 0, 0); return k;
+}
+const S = { gold: {} };
+let wand, korn;
+async function bereit() {
+  const schrift = new FontFace('Fraunces', 'url(schrift/fraunces.woff2)', { weight: '100 900' }); document.fonts.add(await schrift.load());
+  const [g1, g2, r3] = await Promise.all(['quelle/teil1.webp', 'quelle/teil2.webp', 'quelle/teil3.webp'].map(lade));
+  const zelle = (i) => [(i % 2) * 720, Math.floor(i / 2) * 654, 720, 654];             // 24 Goldbuchstaben je Bogen, zwei Spalten
+  ABC.forEach((b, i) => { S.gold[b] = i < 24 ? freistellen(g1, ...zelle(i)) : freistellen(g2, ...zelle(i - 24)); });
+  const gross = (k, b, h) => { const o = flaeche(Math.round(b), Math.round(h)), g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(k, 0, 0, o.width, o.height); return o; };
+  for (const b of ABC) S.gold[b] = gross(S.gold[b], RB, RH);
+  S.oben = flaeche(B, RY); { const g = S.oben.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(freistellen(r3, 0, 1200, 1440, 720), OX, OY, W, W / 2); }
+  S.foto = flaeche(1080, 1920); S.foto.getContext('2d').drawImage(r3, 0, 1920, 1080, 1920, 0, 0, 1080, 1920);
+  wandBauen(); return { wechsel: wechsel.length, dauer: PLAN.ende, bilder: Math.round(PLAN.ende * FPS) };
+}
+
+/* ---- Wand: Farbe und Licht wie im echten Produktfoto (Licht von links oben) ---- */
+function wandBauen() {
+  wand = flaeche(B, H); const g = wand.getContext('2d');
+  const l = g.createLinearGradient(0, 0, B, H); l.addColorStop(0, '#fbdedb'); l.addColorStop(0.45, '#f0cccb'); l.addColorStop(1, '#dcb0b3'); g.fillStyle = l; g.fillRect(0, 0, B, H);
+  const r = g.createRadialGradient(250, 420, 60, 330, 620, 1150); r.addColorStop(0, 'rgba(255,241,237,.8)'); r.addColorStop(1, 'rgba(255,240,234,0)'); g.fillStyle = r; g.fillRect(0, 0, B, H);
+  const z = zufall(7), im = g.getImageData(0, 0, B, H), p = im.data;                // Körnung gegen Streifen im Verlauf
+  for (let i = 0; i < p.length; i += 4) { const d = (z() + z() - 1) * 5.2; p[i] += d; p[i + 1] += d; p[i + 2] += d; }
+  g.putImageData(im, 0, 0);
+}
+function lichtstreifen(t) {                                                          // Fensterlicht, wandert sehr langsam
+  x.save(); x.globalCompositeOperation = 'soft-light'; x.translate(mix(-180, 260, t / PLAN.ende), 0); x.rotate(-0.42);
+  for (const [a, b, s] of [[60, 250, 0.5], [390, 150, 0.32]]) { const g = x.createLinearGradient(a, 0, a + b, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.25, `rgba(255,255,255,${s})`); g.addColorStop(0.8, `rgba(255,255,255,${s})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(a, -300, b, 3200); }
+  x.restore();
+}
+
+/* ---- Kette zeichnen ----
+ * Das Kettenstück oben ist in allen 26 Fotos auf den Pixel gleich. Das stehende Bild endet genau dort, wo der Ausschnitt mit dem Buchstaben beginnt.
+ * Der Anhänger schwingt zeilenweise aus: oben gar nicht, ab den Ösen immer mehr. So reisst die Kette nie ab. */
+const RX = REGION.x * W + OX, RY = Math.round(REGION.y * W + OY), RB = REGION.b * W, RH = Math.round(REGION.h * W), STREIF = 4;
+const HALB = flaeche(B / 2, H / 2), hg = HALB.getContext('2d');
+const ausschlag = (y, winkel) => { const u = klemm((y - 60) / 170); return -Math.tan(winkel * Math.PI / 180) * (y - 60) * u * u * (3 - 2 * u); };
+function kette(g, b, winkel) {
+  g.drawImage(S.oben, 0, 0); const sp = S.gold[b];
+  for (let y = 0; y < RH; y += STREIF) { const h = Math.min(STREIF, RH - y); g.drawImage(sp, 0, y, sp.width, h, RX + ausschlag(y, winkel), RY + y, sp.width, h); }
+}
+function ketteZeichnen(b, winkel) {
+  /* Schatten an der Wand aus der wirklichen Form dieses Bildes */
+  hg.setTransform(1, 0, 0, 1, 0, 0); hg.globalCompositeOperation = 'source-over'; hg.clearRect(0, 0, B / 2, H / 2); hg.setTransform(0.5, 0, 0, 0.5, 0, 0); kette(hg, b, winkel);
+  hg.setTransform(1, 0, 0, 1, 0, 0); hg.globalCompositeOperation = 'source-in'; hg.fillStyle = '#7d3437'; hg.fillRect(0, 0, B / 2, H / 2);
+  for (const [dx, dy, weich, st] of [[50, 66, 17, 0.27], [14, 19, 5, 0.3]]) { x.save(); x.globalAlpha = st; x.filter = `blur(${weich}px)`; x.drawImage(HALB, dx, dy, B, H); x.restore(); }
+  kette(x, b, winkel);
+}
+function funkeln(px, py, gr, kraft) {
+  if (kraft <= 0) return; x.save(); x.translate(px, py); x.globalCompositeOperation = 'screen';
+  const r = x.createRadialGradient(0, 0, 0, 0, 0, gr * 0.55); r.addColorStop(0, `rgba(255,250,240,${0.95 * kraft})`); r.addColorStop(0.25, `rgba(255,236,214,${0.45 * kraft})`); r.addColorStop(1, 'rgba(255,230,210,0)'); x.fillStyle = r; x.beginPath(); x.arc(0, 0, gr * 0.55, 0, 7); x.fill();
+  for (const [w, l] of [[0, 1], [Math.PI / 2, 0.72]]) { x.save(); x.rotate(w + 0.12); const g = x.createLinearGradient(-gr * l, 0, gr * l, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, `rgba(255,255,255,${kraft})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(-gr * l, 0); x.quadraticCurveTo(0, -5, gr * l, 0); x.quadraticCurveTo(0, 5, -gr * l, 0); x.fill(); x.restore(); }
+  x.restore();
+}
+
+/* ---- Text: liegt im V der Kette, jede Zeile schmaler als die vorige ---- */
+function zeile(text, y, groesse, gewicht, an, { farbe = TINTE, hub = 14, abstand = -0.012 } = {}) {
+  if (an <= 0) return; x.save(); x.globalAlpha = klemm(an); x.fillStyle = farbe; x.font = `${gewicht} ${groesse}px Fraunces`; x.letterSpacing = `${abstand * groesse}px`; x.fontKerning = 'normal'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillText(text, MITTE, y + (1 - klemm(an)) * hub); x.restore();
+}
+const auf = (t, von, bis) => Math.min(raus(teil(t, von, 0.45)), 1 - beide(teil(t, bis, 0.28)));
+
+/* ---- Ein Bild ---- */
+function bild(n) {
+  const t = n / FPS; x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.filter = 'none';
+  const w = buchstabeBei(t), winkel = pendel(t);
+  x.drawImage(wand, 0, 0); lichtstreifen(t); ketteZeichnen(w.b, winkel);
+
+  /* Funkeln an Stein und Ösen, wenn das M ruhig hängt */
+  const z = t - PLAN.ziel, puls = (a, d) => { const u = (z - a) / d; return u > 0 && u < 1 ? Math.sin(Math.PI * u) ** 1.5 : 0; };
+  const mit = (y) => ausschlag(y - RY, winkel);
+  for (const [fx, fy, gr, a, d] of [[0.548, 0.6, 150, 0.45, 0.62], [0.497, 0.487, 105, 0.62, 0.55], [0.4, 0.72, 95, 0.86, 0.55]]) { const py = fy * W + OY; funkeln(fx * W + OX + mit(py), py, gr, puls(a, d)); }
+
+  /* Blitz, dann das echte Foto: dieselbe Kette, die Ösen liegen an derselben Stelle wie in der gerechneten Szene */
+  if (t >= PLAN.foto) { const g = 1.1 + 0.035 * raus(teil(t, PLAN.foto, 2.8)); x.save(); x.translate(591, 870); x.scale(g, g); x.translate(-541, -850); x.drawImage(S.foto, 0, 0); x.restore(); }
+  const blitz = t < PLAN.foto ? raus(teil(t, PLAN.foto - 0.14, 0.14)) : 1 - raus(teil(t, PLAN.foto, 0.75));
+  if (blitz > 0.002) { x.save(); x.globalAlpha = 0.9 * blitz; x.fillStyle = '#fff6f2'; x.fillRect(0, 0, B, H); x.restore(); }
+
+  /* Texte */
+  const frage = 1 - beide(teil(t, PLAN.alle - 0.3, 0.28)), unten = { abstand: 0 };
+  zeile('Triffst du deinen', 352, 96, 560, frage); zeile('Buchstaben?', 456, 96, 560, frage);
+  zeile('Halte das Video an.', 548, 50, 500, auf(t, PLAN.halt, PLAN.frage - 0.28), unten);
+  zeile('Und, getroffen?', 548, 50, 500, auf(t, PLAN.frage, PLAN.alle - 0.3), unten);
+  const a = auf(t, PLAN.alle, PLAN.foto - 0.34); zeile('Nicht getroffen?', 352, 96, 560, a); zeile('Es gibt alle.', 456, 96, 560, a);
+  zeile('Von A bis Z', 548, 50, 500, auf(t, PLAN.alle + 0.3, PLAN.farbe - 0.28), unten);
+  zeile('Gold- oder silberfarben', 548, 42, 500, auf(t, PLAN.farbe, PLAN.foto - 0.34), unten);
+  zeile('Zum Verschenken.', 352, 78, 560, raus(teil(t, PLAN.schluss, 0.5))); zeile('Oder Behalten.', 440, 78, 560, raus(teil(t, PLAN.schluss + 0.12, 0.5)));
+  zeile('luxestyle.ch', 532, 54, 600, raus(teil(t, PLAN.schluss + 0.55, 0.5)), unten);
+  return w.b;
+}
+window.bereit = bereit; window.bild = bild; window.wechsel = wechsel; window.PLAN = PLAN; window.FPS = FPS;
+window.jpeg = (n, g = 0.95) => { const b = bild(n); return [b, c.toDataURL('image/jpeg', g).slice(23)]; };
+</script></body></html>

@@ -6,7 +6,8 @@
 - **Theme `217034654087`, geänderte Dateien:** `layout/theme.liquid`, `sections/lx-home-hell.liquid`, `snippets/cart-summary.liquid`, `snippets/lx-edit-karte.liquid`, `snippets/lx-hell-gekauft.liquid`, `snippets/lx-warenkorb-ergaenzung.liquid`, `templates/index.json`, `templates/cart.json`; neu `snippets/lx-kurzname.liquid`, `snippets/lx-karten-kurz.liquid`. Wer eine ältere Kopie dieser Dateien hat: zuerst neu laden, nicht zurückschreiben.
 - Marken im Code: `LX-BALKEN-2712`, `LX-LI-2712`, `LX-REIHEN-2712`, `LX-KARTEN-KURZ-2712`. Doku: `dropship/startseite-anzeige-2712`, `dropship/warenkorb-2712`.
 - `apply.mjs` aus `dropship/warenkorb-2712` nicht mehr laufen lassen (würde zusätzlich die nicht freigegebene Google-Freigabe für Französisch einspielen).
-- **Preise:** Die Korrektur von 179 Ausführungen wartet auf das Ja des Besitzers; bitte nicht parallel ändern.
+- **Preise erledigt (28.12., 00:05 Zürich, Ja des Besitzers):** 149 von 179 falschen Import-Preisen gesenkt, 30 Zubehörteile bewusst nicht (`dropship/preise-2712/README.md`). Bitte nicht zurücksetzen und nicht nach der Formel anheben: Bei sieben Ausführungen steht der Preis nach gemessener Fracht.
+- **An die Sitzung mit den Preis-Läufen (`claude/luxestyle-status-tztnn1`):** Der hinterlegte Einstand ist bei Magneten, Elektronik-Bausätzen und sperriger Ware bis 35 % zu tief, sonst meist 10 bis 25 % zu hoch. Messen: `automation/cj_fracht_messen.mjs` (Auftragsliste nur mit Variantennummer und Verkaufspreis).
 
 ## An PC-Claude · Daniel in UE5 · 27.12.2026
 
