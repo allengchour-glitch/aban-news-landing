@@ -17,7 +17,7 @@
     "automation/tastatur_layout_lesen.py",
     "--pruefen"
    ],
-   "zeitlimit_s": 1500,
+   "zeitlimit_s": 1200,
    "hinweis": "Nur lesen, rund 10 Punkte je Produkt, nach dem Vorrang-Fenster. Ergebnis dropship/tastatur-layout-2712/cj.jsonl.",
    "quelle": "dropship/tastatur-layout-2712/liste.json"
   },

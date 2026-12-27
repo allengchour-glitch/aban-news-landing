@@ -7,9 +7,10 @@
   1,
   2
  ],
- "titel": "sommer\\w*|hawaii\\w*|\\bstrand\\w*|badeanz[uü]g\\w*|\\bbikini\\w*|tankini|badehose|badeshorts|beach-?shorts|board-?shorts|eisseide\\w*|ice[- ]?silk|kurzarm\\w*|kurzärm\\w*|short-?sleeve|kühl(?:halsband|kragen|tuch|weste|matte|decke|kissen|tasche|box)\\w*|kühlende\\w*|nackenventilator|ventilator\\w*|\\bsandalen?\\b|zehensteg|flip-?flops?|sonnenhut\\w*|strohhut\\w*|planschbecken|wasserliege|luftmatratze|schwimmring|schwimmflügel|wasserpistole",
+ "titel": "sommer\\w*|hawaii\\w*|\\bstrand\\w*|badeanz[uü]g\\w*|\\bbikini\\w*|tankini|badehose|badeshorts|beach-?shorts|board-?shorts|eisseide\\w*|ice[- ]?silk|kurzarm\\w*|kurzärm\\w*|short-?sleeve|kühl(?:halsband|kragen|tuch|weste|matte|decke|kissen|tasche|box)\\w*|kühlende\\w*|nackenventilator|ventilator\\w*|\\bsandalen?\\b|zehensteg|flip-?flops?|sonnenhut\\w*|strohhut\\w*|planschbecken|wasserliege|luftmatratze|schwimmring|schwimmflügel|wasserpistole|\\bleinen[- ]?(?:hose|hemd|kleid|bluse|anzug|overall|rock|jumpsuit)\\w*(?!.*lang(?:arm|ärm))|\\bleinen[- ]?set(?=.*(?:hemd|hose|shorts|rock|kleid))|\\bresort[- ]?(?:set|wear|kleid)\\w*|kurze[nrm]? ärmel\\w*",
  "titel_ausnahme": "wandteppich|wandbehang|konsole|controller|gaming|\\bpc\\b|laptop|stiletto|high-?heel|sandalette",
  "winter": "winter\\w*|weihnacht\\w*|advent\\w*|herbst\\w*|\\bski(?:\\b|-|anzug|jacke|hose|brille|handschuh)|schnee\\w*|thermo\\w*|fleece|gefüttert|jede jahreszeit|ganzjährig\\w*|das ganze jahr",
  "beschreibung": "sommer\\w*|hawaii\\w*|\\bstrand\\w*|kurzärmlig\\w*|kurzarm\\w*|kurze[nr]? ärmel|eisseide\\w*|wärmere[n]? tage|warme[n]? tage|heisse[n]? tage|hitze\\b|badesaison",
- "beschreibung_zeichen": 400
+ "beschreibung_zeichen": 400,
+ "_nachtrag_2712": "Leinen-Kleidung, Resort-Ware und «kurze Ärmel» im Titel (27.12.2026: Leinen-Set und Resort-Set landeten im Dezember im Karussell-Bauer; 282 aktive Titel, Hundeleinen-Sets ausgenommen)."
 }

@@ -106,7 +106,7 @@ SPEC = {
 # ein Befund, bis er hier eingetragen ist. Gegen STILLES Herausfallen eines Worts schützt STATUS_KANARIEN (fest, unabhängig von diesen Mengen).
 STATUS_FEST = frozenset({"ready", "posting", "posting-unklar-pruefen", "pending", "hold", "needs-rehost", "tiktok-entwurf",
                          "produkt-nicht-aktiv", "preis-veraltet", "ig-fehler", "posted", "skip", "markierung-fehlt", "promo-veraltet",
-                         "skipped-nonjpg", "scheduled", "text-pruefen", "tiktok-fehler"})
+                         "skipped-nonjpg", "scheduled", "text-pruefen", "tiktok-fehler", "zurueckgezogen"})
 STATUS_FAMILIEN = [re.compile(p) for p in (
     r"posted(-[a-z0-9]+)+",                    # posted-ig-fb, posted-tiktok, posted-youtube, posted-dup-skip …
     r"([a-z0-9]+-)+skip",                      # jury-skip, dup-produkt-skip, saison-skip …

@@ -7,6 +7,14 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-27 ~23:10 UTC · 🎠 Karussell-Stau: eine einzige Quelle, ganz verbraucht (142 h kein Instagram-Karussell)
+- **Gemessen:** `tiktok_karussell.py` baute nur aus «hype-jetzt» (50 Produkte), alle schon beworben. Jeder Lauf meldete seit dem 21.12. «0 Karussells gebaut (nichts Neues verfügbar)» mit Exit 0; die Ampel KARUSSELL-TAKT stand auf ⚠️, der Nachschub-Block im Aufseher rief brav viermal denselben leeren Bauer auf.
+- **Behoben:** QUELLEN-LEITER ohne QUELLE: «gefragt» (Produktseiten mit echten Warenkörben in 90 Tagen, ShopifyQL, 58 Produkte, davon 20 frei) → hype-jetzt → startseite-pool-trends → bestseller → premium-schmuck → neu-eingetroffen. Top-Sets mischen nie Quellen, das Etikett («Gerade im Trend») gilt nur für Quellen, für die es stimmt. Nicht beworben: unter 3,8 Sternen ab 3 Stimmen, Weihnachtsware nach dem 26.12. (`data/saison_fenster.json`), Sommerware (Regel um Leinen-Kleidung, Resort-Ware, kurze Ärmel erweitert, 59 Fälle), Drohnen bis zur Antwort des BAZL. Doppelpost-Schlüssel wie der Poster (Name aus dem Titel).
+- **Neue Gestaltung für Instagram (KARTEN=gross):** Foto über die ganze Breite statt 57 %, weisser Studiogrund läuft nahtlos weiter, Text auf ruhiger Fläche, Schrift der Filme (Clash Display), Preisfolie mit Produktbild. TikTok-Folien unverändert. Rückweg: `KARTEN=dunkel`.
+- **Test:** `--leiter-test` (29 Fälle, 18/18 Mutanten), täglich als KARUSSELL-LEITER-TEST. Erstes Set eingeplant (Metricool 488978422), Kette läuft wieder.
+- **Lehre:** Ein Bauer mit fester Quelle braucht eine Leiter, und «nichts Neues verfügbar» ist nach dem zweiten Mal kein Normalzustand, sondern ein Befund.
+- **Werbung nachgetragen (109 h Lücke):** 25.–27.12. zusammen rund CHF 74 (Meta «LuxeStyle Top-Produkte CH» CHF 39.01, am 26.12. 19:50 UTC vom Betreiber pausiert; Google CHF 19.70; TikTok CHF 14.94), 0 Warenkörbe. Entwurf «Google pausieren» liegt beim Betreiber (läuft am 28.12. 21:30 UTC ab).
+
 ## 2026-12-27 · 🥾 Schutzversprechen an ungeprüften Schuhen, ein Erwachsenen-Kissen «für Babys» und ein Wächter, der alle anderen blockierte (23:00 UTC)
 
 - **Fund:** Bei 119 von 143 Arbeitsschuhen stand unten «keine geprüfte Schutzausrüstung», oben im selben Text aber «schützt zuverlässig vor elektrischen Gefahren», «feuerfest», «hält 200 J stand». `automation/psa_schuhe_wache.py` streicht jetzt Satz für Satz, was Schutz verspricht, und setzt sachliche Titel (Material, Kappe, Form). Geschrieben 221 Produkte und 821 Bildtexte, Zweitlauf 0. Rückweg `LAUF=2026-12-27T2220Z|2225Z|2228Z … --zurueck`.

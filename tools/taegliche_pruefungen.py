@@ -139,6 +139,7 @@ PRUEFUNGEN = [
     ("PSA-SCHUHE-TEST", ["python3", "automation/psa_schuhe_wache.py", "--kanarien"], "exit", "--kanarien"),
     ("MEDIZIN-ZWECK-TEST", [NODE, "automation/medizin_zweck_test.mjs"], "exit", "_test.mjs"),
     ("PLANER-KARTE-TEST", ["python3", "automation/reel/planer_karte.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("KARUSSELL-LEITER-TEST", ["python3", "automation/tiktok_karussell.py", "--leiter-test"], "exit", "--leiter-test"),
     ("SOCIAL-LERNEN-HALT-WACHE-TEST", ["python3", "automation/social_lernen_halt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CJ-PUNKTE-TEST", ["python3", "automation/test_cj_punkte_anteil.py"], "exit", "test_cj_punkte_anteil.py"),
     # 16.12.2026 HYPD: Preise in SEO-Titel/Meta (Liste dropship/_seo_preis_produkte.txt) = aktuelle Variantenpreise

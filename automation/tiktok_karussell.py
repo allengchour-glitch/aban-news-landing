@@ -29,7 +29,7 @@ ZWEI MODI (der Betreiber wollte «karussell oder mehrere miteinander»):
 ⚠️ Dieses Werkzeug POSTET NICHTS. Es schreibt Dateien. Der Stopp-Riegel dropship/_SOCIAL_STOPP
    betrifft die Poster, nicht die Produktion — aber solange er liegt, wird auch nichts gepostet.
 
-ENV: MODUS (produkt|top, Default produkt) · QUELLE (Kollektions-Handle, Default hype-jetzt)
+ENV: MODUS (produkt|top, Default produkt) · QUELLE (Kollektions-Handle; leer = QUELLEN-LEITER ab «gefragt», seit 27.12.2026)
      ANZAHL (Karussells je Lauf, Default 1) · SLIDES (Default 6) · DRY=1 (nur melden)
      NUR_HANDLES=a,b,c  (23.09.2026, Halloween-Auftritt) — Produkt-VORGABE in dieser Reihenfolge statt
         «erster freier Kandidat der Kollektion». Alle Wachen (ACTIVE, Sperr-Tags, Claim/Topisch, Preis,
@@ -71,13 +71,24 @@ from eimer_etikette import nachlauf
 from queue_csv import anhaengen as queue_anhaengen, umbauen as queue_umbauen, mit_sperre as queue_sperre, \
     atomar_schreiben as queue_atomar, serialisieren as queue_serialisieren
 
+from sommerware import ist_sommerware                       # Okt–Feb keine Sommerware (gleiche Regel wie Reel-Motor und Pinterest)
+
 HIER = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HIER)
 SHOP = "au3j0y-hq.myshopify.com"
 TOK = open("/tmp/cj_shop_token.txt").read().strip()
 
 MODUS = os.environ.get("MODUS", "produkt")
-QUELLE = os.environ.get("QUELLE", "hype-jetzt")
+# 27.12.2026 QUELLEN-LEITER. Gemessen: Der Bauer kannte nur «hype-jetzt» (50 Produkte), alle waren schon beworben → seit dem 21.12. jeder Lauf
+# «0 Karussells gebaut», 142 h kein Instagram-Karussell. Ohne QUELLE geht er jetzt die Leiter hinunter, bis genug Unbeworbenes da ist.
+# Stufe 1 «gefragt» = Produktseiten, auf denen echte Besucher in den letzten 90 Tagen etwas in den Warenkorb legten (ShopifyQL, 60 Produkte).
+QUELLE = os.environ.get("QUELLE", "")          # gesetzt = nur diese Kollektion (wie bisher)
+LEITER = ("gefragt", "hype-jetzt", "startseite-pool-trends", "bestseller", "premium-schmuck", "neu-eingetroffen")
+QUELLE_HOECHSTENS = 240                        # «neu-eingetroffen» hat 38'000 Produkte: nur die ersten vier Seiten
+# Top-Sets behaupten etwas über die Ware («Gerade im Trend»): nur Quellen, für die der Satz stimmt. Kein Eintrag = kein Top-Set aus dieser Quelle.
+TOP_ETIKETT = {"gefragt": ("Gerade gefragt", "gefragte Teile"), "hype-jetzt": ("Gerade im Trend", "Trend-Teile"),
+               "startseite-pool-trends": ("Gerade im Trend", "Trend-Teile"), "premium-schmuck": ("Schmuck", "Schmuckstücke")}
+MIN_STERNE, MIN_STIMMEN = 3.8, 3               # schlecht bewertete Ware wird nicht beworben (Heizjacke 3,46 bei 13 Stimmen stand zuoberst in «bestseller»)
 ANZAHL = int(os.environ.get("ANZAHL", "1"))
 # 24.09.2026 (Betreiber: «warum nicht mehr bilder in karusell»): Instagram erlaubt 20 Slides, gebaut wurden hoechstens 6
 # (Hook + 4 Produktbilder + CTA). Fuer FORMAT=ig jetzt bis 8; TikTok bleibt bei 6.
@@ -88,7 +99,7 @@ MAX_PREIS = float(os.environ.get("MAX_PREIS") or 0) or None
 # 20.12.2026 Werbestil: ohne KICKER kein «Neu im Shop» mehr (Behauptung bei Juli-Ware) — das Etikett kommt aus der Hook-Regel
 # (hook_fuer). Mit KICKER (z. B. «Herbst-Favorit») gilt wie bisher die Vorgabe.
 KICKER = os.environ.get("KICKER", "")
-TOP_KICKER = os.environ.get("TOP_KICKER", "Gerade im Trend")
+TOP_KICKER = os.environ.get("TOP_KICKER", "Gerade im Trend")     # ohne Vorgabe setzt main() je Quelle TOP_ETIKETT
 TOP_WORT = os.environ.get("TOP_WORT", "Trend-Teile")
 CAPTION_VORSPANN = os.environ.get("CAPTION_VORSPANN", "")
 # NEU_BAUEN=1 (23.09.2026): ein Set, das schon «ready» in der Queue steht, mit den aktuellen Regeln neu rendern —
@@ -164,7 +175,11 @@ BORDEAUX = (142, 27, 45)      # #8E1B2D — Signalton, höchstens EIN Element je
 SCHATTEN = (0, 0, 0)
 INK, CREME = TINTE, HELLGRAU  # Altnamen: tiktok_meisterwerk.py liest K.INK/K.CREME/K.GOLD/K.WEISS
 # KARTEN=dunkel (Standard): Foto auf unscharfem Grund, helle Schrift. KARTEN=sand: Foto als Karte auf Sand, Tinte-Schrift.
-KARTEN = os.environ.get("KARTEN", "dunkel") if os.environ.get("KARTEN", "dunkel") in ("dunkel", "sand") else "dunkel"
+# KARTEN=gross (Standard für FORMAT=ig seit 27.12.2026): Foto über die ganze Breite statt 57 %, Text auf ruhiger Fläche darunter, Preisfolie mit
+# Produktbild. Gemessen am Set «Kurze Kapuzenjacke»: Foto auf Folie 1 vorher 620 × 620 px, 44 % der Folie waren leeres Dunkel.
+_KARTEN_STANDARD = "gross" if FORMAT == "ig" else "dunkel"
+KARTEN = os.environ.get("KARTEN") if os.environ.get("KARTEN") in ("dunkel", "sand", "gross") else _KARTEN_STANDARD
+GOLD_DUNKEL = (176, 137, 60)  # Markenlinie auf weissem Studiogrund (helles Gold wäre dort unsichtbar)
 # Sichere Zone je Format (gemessen mit tools/karussell_tor.py): IG 4:5 — 60 px Rand (Profilraster 3:4 schneidet ~34 px seitlich,
 # Markierungs-Symbol unten links); TikTok 9:16 — wie die Reels y 200–1470, unterhalb y 950 rechts nur bis x 930 (Knopfleiste).
 if FORMAT == "ig":
@@ -185,6 +200,14 @@ try:
     from reel.overlay import F_SANS_XB as HOOKF, F_SANS_B as TEXTF, F_MARKE as MARKEF
 except Exception:
     HOOKF, TEXTF, MARKEF = SANSB, SANSB, SERIF
+# 27.12.2026 (Betreiber «add fontshare»): Hook und Preis in derselben Fontshare-Schrift wie die Filme (Clash Display, zur Laufzeit geholt, nie im
+# Repo). Offline oder FONTSHARE=0 → Inter Display wie bisher.
+if KARTEN == "gross":
+    try:
+        from reel.schriften import pfad as _fontshare
+        HOOKF = _fontshare("anzeige", 700) or HOOKF
+    except Exception:
+        pass
 
 # --- Ausschluesse -----------------------------------------------------------
 # Wirk- und Heilversprechen im TITEL. Auf der Produktseite reguliert, im Social-Post beworben.
@@ -261,17 +284,52 @@ def gql(q, v=None):
         " das ist keine Messung, sondern ein Ausfall. Letzter Grund: " + grund)
 
 
-def hole(handle):
+PRODUKT_FELDER = """id title handle status tags
+            priceRangeV2{minVariantPrice{amount currencyCode} maxVariantPrice{amount currencyCode}}
+            sterne:metafield(namespace:"reviews",key:"rating"){value}
+            stimmen:metafield(namespace:"reviews",key:"rating_count"){value}
+            media(first:12){nodes{... on MediaImage{image{url width height}}}}"""
+
+
+def gefragte_handles(zeilen):
+    """Produkt-Handles aus den ShopifyQL-Zeilen, meiste Warenkörbe zuerst; nur Handles, die als Slug taugen (Slug == Handle)."""
+    n = {}
+    for z in zeilen or []:
+        m = re.search(r"/products/([^/?#]+)", str(z.get("landing_page_path") or ""))
+        k = int(z.get("sessions_with_cart_additions") or 0)
+        if m and k > 0 and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", m.group(1)):
+            n[m.group(1)] = n.get(m.group(1), 0) + k
+    return sorted(n, key=lambda h: (-n[h], h))
+
+
+def hole_gefragt(tage=90):
+    """Produkte, die echte Besucher (Shopify-Filter «human») in den letzten Tagen in den Warenkorb legten."""
+    sql = ("FROM sessions SHOW sessions_with_cart_additions GROUP BY landing_page_path WHERE human_or_bot_session = 'human' "
+           f"AND landing_page_type = 'Product' SINCE -{int(tage)}d UNTIL today ORDER BY sessions_with_cart_additions DESC LIMIT 300")
+    d = ((gql("query($q:String!){shopifyqlQuery(query:$q){tableData{rows} parseErrors}}", {"q": sql}).get("data") or {}).get("shopifyqlQuery")) or {}
+    if d.get("parseErrors"):
+        raise RuntimeError("ShopifyQL «gefragt»: " + str(d["parseErrors"])[:200])
+    handles = gefragte_handles((d.get("tableData") or {}).get("rows"))
+    gefunden = {}
+    for i in range(0, len(handles), 20):
+        teil = handles[i:i + 20]
+        r = gql("query($q:String!){products(first:60,query:$q){nodes{" + PRODUKT_FELDER + "}}}", {"q": " OR ".join("handle:" + h for h in teil)})
+        for p in (((r.get("data") or {}).get("products") or {}).get("nodes")) or []:
+            gefunden[p["handle"]] = p
+    return [gefunden[h] for h in handles if h in gefunden]
+
+
+def hole(handle, hoechstens=None):
+    if handle == "gefragt":
+        return hole_gefragt()
     q = """query($h:String!,$c:String){
       collectionByHandle(handle:$h){
         products(first:60, after:$c){
           pageInfo{hasNextPage endCursor}
-          nodes{ id title handle status tags
-            priceRangeV2{minVariantPrice{amount currencyCode} maxVariantPrice{amount currencyCode}}
-            media(first:12){nodes{... on MediaImage{image{url width height}}}}
+          nodes{ """ + PRODUKT_FELDER + """
           }}}}"""
     aus, cur = [], None
-    while True:
+    while hoechstens is None or len(aus) < hoechstens:
         d = gql(q, {"h": handle, "c": cur})
         c = (((d.get("data") or {}).get("collectionByHandle") or {}).get("products") or {})
         if not c:
@@ -322,8 +380,56 @@ TOPISCH = re.compile(r'Creme|Serum|Hautpflege|Lotion|Gesichtsmaske|Augenmaske|Am
                      r'Peeling|Balsam|Salbe|[ÖO]l\b.*(?:Gesicht|Haut)|Essence', re.I)
 
 
+# Drohnen bleiben im Verkauf (Betreiber 19.12.), werden aber nicht beworben, bis das BAZL geantwortet hat (Wiedervorlage 29.12.): der Hinweis
+# «keine EU-Klassenkennzeichnung» steht nur auf der Produktseite, nicht im Karussell.
+NICHT_BEWERBEN = re.compile(r"drohne|quadro?[ck]opter", re.I)
+
+
+def _anlass_tag(d, jahr):
+    """Tag des Anlasses, gleiche drei Datumsarten wie automation/lib/saison_sperre.mjs (fest, n-ter Wochentag mit 0 = Sonntag, Ostern)."""
+    from datetime import date, timedelta
+    if d["art"] == "fest":
+        return date(jahr, d["monat"], d["tag"])
+    if d["art"] == "nter_wochentag":
+        erster = date(jahr, d["monat"], 1)
+        return erster + timedelta((d["wochentag"] - (erster.weekday() + 1) % 7) % 7 + 7 * (d["n"] - 1))
+    a, b, c = jahr % 19, jahr // 100, jahr % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    return date(jahr, (h + l - 7 * m + 114) // 31, (h + l - 7 * m + 114) % 31 + 1)
+
+
+def ausser_saison(titel, heute=None, pfad=None):
+    """Anlass, dessen Ware heute nicht beworben wird (z. B. «weihnachten» am 27.12.), sonst "". Regeln: data/saison_fenster.json — dieselbe Datei
+    wie die Poster, damit der Bauer keine Sets baut, die der Poster dann liegen lässt."""
+    from datetime import date, timedelta
+    heute = heute or date.today()
+    with open(pfad or os.path.join(HIER, "data", "saison_fenster.json"), encoding="utf-8") as fh:
+        anlaesse = json.load(fh)["anlaesse"]
+    for a in anlaesse:
+        t = re.sub(a["ausschluss"], " ", titel or "", flags=re.I) if a.get("ausschluss") else (titel or "")
+        if re.search(a["muster"], t, re.I) and not any(
+                _anlass_tag(a["datum"], j) - timedelta(a["vorlauf_tage"]) <= heute <= _anlass_tag(a["datum"], j) + timedelta(a["nach_tage"])
+                for j in (heute.year - 1, heute.year, heute.year + 1)):
+            return a["anlass"]
+    return ""
+
+
+def schlecht_bewertet(p):
+    """True bei mindestens MIN_STIMMEN Bewertungen unter MIN_STERNE. Ohne Bewertung kein Urteil."""
+    try:
+        sterne = float(json.loads((p.get("sterne") or {}).get("value") or "{}").get("value"))
+        stimmen = int(float((p.get("stimmen") or {}).get("value")))
+    except (TypeError, ValueError, AttributeError):
+        return False
+    return stimmen >= MIN_STIMMEN and sterne < MIN_STERNE
+
+
 def geeignet(p, mindest_bilder):
     if p.get("status") != "ACTIVE":
+        return False
+    if schlecht_bewertet(p) or NICHT_BEWERBEN.search(p.get("title") or "") or ausser_saison(p.get("title")) or ist_sommerware(p.get("title") or ""):
         return False
     if SPERR_TAGS & set(t.lower() for t in (p.get("tags") or [])):
         return False
@@ -346,8 +452,12 @@ def geeignet(p, mindest_bilder):
     return gross >= 1 and len(bilder(p)) >= mindest_bilder
 
 
-def produkt_schluessel(handle):
-    """Python-Zwilling von post_guard.produktKey('', handle) für Shopify-Handles (ohne Caption-Namen)."""
+def produkt_schluessel(handle, titel=""):
+    """Python-Zwilling von post_guard.produktKey(caption, handle). Die Caption beginnt mit dem Titel: Trägt er einen «Namen», ist der Name der
+    Schlüssel (27.12.2026: Leinen-Set «Provence» gebaut, vom Poster sofort als posted-dup-produkt abgewiesen)."""
+    n = re.search(r"[«\"„]([^»\"“]{2,40})[»\"“]", str(titel or ""))
+    if n:
+        return "name:" + re.sub(r"[^a-zäöüß0-9]", "", n.group(1).lower())
     h = str(handle or "")
     m = re.search(r"(\d{12,})\s*$", h)
     if m:
@@ -889,7 +999,138 @@ def _scrim_unten(img, ab):
     return Image.alpha_composite(img.convert("RGBA"), lage).convert("RGB")
 
 
+def studiogrund(q):
+    """(hell, Farbe, unten_frei): Ist der Bildrand oben, links und rechts ein heller, gleichmässiger Studiogrund? Dann läuft er auf der Folie weiter.
+    unten_frei = auch unter der Ware ist Grund (sonst steht sie auf der Kante, z. B. ein Oberkörper)."""
+    k = q.resize((64, 64), Image.BILINEAR)
+    def hell(px):
+        return min(px) >= 226 and max(px) - min(px) <= 16
+    rand = [k.getpixel((x, y)) for y in (0, 1) for x in range(64)] + [k.getpixel((x, y)) for x in (0, 1, 62, 63) for y in range(56)]
+    gut = [p for p in rand if hell(p)]
+    unten = [k.getpixel((x, y)) for y in (62, 63) for x in range(64)]
+    if len(gut) < 0.88 * len(rand):
+        return False, None, False
+    farbe = tuple(sorted(c)[len(gut) // 2] for c in zip(*gut))
+    return True, farbe, sum(hell(p) for p in unten) >= 0.9 * len(unten)
+
+
+def foto_gross(bildpfad, hoehe, max_weg=0.24):
+    """Folie mit dem Produktfoto in voller Breite von y=0 bis y=hoehe, darunter TINTE. Rückgabe (Bild, hell).
+    Studiofoto (weisser Rand): ganz zeigen, der Grund läuft nahtlos bis zum Folienrand, unten harte Kante. Szenenfoto: formatfüllend, höchstens
+    max_weg einer Seite beschnitten (sonst würde Ware abgeschnitten), Rest unscharf, unten weicher Übergang in die Textfläche. Die Preisfolie darf
+    mehr beschneiden (0.55): die Ware war auf den Ansichten schon ganz zu sehen, unscharfe Seitenstreifen wirken dort billig."""
+    q = Image.open(bildpfad).convert("RGB")
+    img = Image.new("RGB", (B, H), TINTE)
+    hell, farbe, unten_frei = studiogrund(q)
+    if hell:
+        v = min(B / q.width, hoehe / q.height)
+        vg = q.resize((max(1, round(q.width * v)), max(1, round(q.height * v))), Image.LANCZOS)
+        img.paste(farbe, (0, 0, B, hoehe))
+        x, y = (B - vg.width) // 2, ((hoehe - vg.height) // 2 if unten_frei else hoehe - vg.height)
+        maske = Image.new("L", vg.size, 255)            # Ränder 28 px weich, damit kein Farbunterschied als Kante stehen bleibt
+        dm = ImageDraw.Draw(maske)
+        for i in range(28):
+            a = int(255 * i / 28)
+            if x > 0:
+                dm.line([(i, 0), (i, vg.height)], fill=a); dm.line([(vg.width - 1 - i, 0), (vg.width - 1 - i, vg.height)], fill=a)
+            if y > 0:
+                dm.line([(i if x > 0 else 0, i), (vg.width - 1 - (i if x > 0 else 0), i)], fill=a)
+        img.paste(vg, (x, y), maske)
+        return img, True
+    v = min(max(B / q.width, hoehe / q.height), min(B / q.width, hoehe / q.height) / (1 - max_weg))
+    vg = q.resize((max(1, round(q.width * v)), max(1, round(q.height * v))), Image.LANCZOS)
+    vg = ImageEnhance.Contrast(vg).enhance(1.04)
+    if vg.width < B or vg.height < hoehe:
+        f0 = max(B / q.width, hoehe / q.height)
+        hg = q.resize((round(q.width * f0) + 2, round(q.height * f0) + 2), Image.LANCZOS)
+        hg = hg.crop(((hg.width - B) // 2, (hg.height - hoehe) // 2, (hg.width - B) // 2 + B, (hg.height - hoehe) // 2 + hoehe))
+        img.paste(ImageEnhance.Brightness(hg.filter(ImageFilter.GaussianBlur(38))).enhance(0.72), (0, 0))
+    ueber = max(0, vg.height - hoehe)
+    weg = int(ueber * (0.22 if q.height > q.width * 1.1 else 0.5))     # Hochformat = meist Personen: oben (Kopf) weniger abschneiden
+    if ueber:
+        vg = vg.crop((0, weg, vg.width, weg + hoehe))
+    if vg.width > B:
+        vg = vg.crop(((vg.width - B) // 2, 0, (vg.width - B) // 2 + B, vg.height))
+    img.paste(vg, ((B - vg.width) // 2, max(0, (hoehe - vg.height) // 2)))
+    lage = Image.new("RGBA", (B, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lage)
+    for y in range(max(0, hoehe - 170), hoehe):
+        d.line([(0, y), (B, y)], fill=TINTE + (int(255 * ((y - hoehe + 170) / 170) ** 1.4),))
+    for y in range(0, 190):
+        d.line([(0, y), (B, y)], fill=TINTE + (int(140 * (1 - y / 190)),))
+    return Image.alpha_composite(img.convert("RGBA"), lage).convert("RGB"), False
+
+
+def _marke_gross(d, hell, nummer=None, gesamt=None):
+    """Markenzeile oben links: Tinte auf hellem Studiogrund, sonst weiss; Zähler auf dunkler Pille."""
+    y = ZONE[1] + 14
+    schrift, zahl = f(MARKEF, 30), f(TEXTF, 30)
+    if hell:
+        d.text((TX, y), "L U X E S T Y L E", font=schrift, fill=TINTE)
+    else:
+        _text(d, (TX, y), "L U X E S T Y L E", schrift, WEISS)
+    d.line([(TX, y + 48), (TX + 262, y + 48)], fill=GOLD_DUNKEL if hell else GOLD, width=3)
+    if nummer:
+        t = f"{nummer}/{gesamt}"
+        x = ZONE[2] - 14 - d.textlength(t, font=zahl)
+        k = d.textbbox((x, y), t, font=zahl)
+        d.rounded_rectangle([k[0] - 14, k[1] - 9, k[2] + 14, k[3] + 9], radius=18, fill=TINTE)
+        d.text((x, y), t, font=zahl, fill=GOLD)
+
+
+def _gross_hook(bildpfad, hook, etikett, unterzeile, nummer, gesamt, wisch=True):
+    d0 = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    breite = TX_MAX_UNTEN - TX
+    s_hook, z_hook = _passend(d0, _hook_kuerzen(hook, HOOK_HART), HOOKF, 96, 56, breite, 2)
+    s_sub, z_sub = _passend(d0, unterzeile, TEXTF, 38, 30, breite, 2) if unterzeile else (None, [])
+    zh = int(s_hook.size * 1.08)
+    hoehe = 46 + len(z_hook) * zh + 14 + len(z_sub) * 48 + (62 if wisch else 0)
+    y = ZONE[3] - 8 - hoehe
+    img, hell = foto_gross(bildpfad, y - 34)
+    d = ImageDraw.Draw(img)
+    _marke_gross(d, hell, nummer, gesamt)
+    _text(d, (TX, y), (etikett or "").upper(), f(TEXTF, 32), GOLD)
+    y += 46
+    for z in z_hook:
+        _text(d, (TX, y), z, s_hook, WEISS); y += zh
+    y += 14
+    for z in z_sub:
+        _text(d, (TX, y), z, s_sub, HELLGRAU); y += 48
+    if wisch:
+        _text(d, (TX, y + 14), "→ weiterwischen", f(TEXTF, 34), GOLD)
+    return img
+
+
+def _gross_ansicht(bildpfad, titel, preis, nummer, gesamt, zeile=None):
+    d0 = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    s_p = f(HOOKF, 46)
+    preis = bildtext(preis, s_p)
+    br, pill_h = d0.textlength(preis, font=s_p) + 64, 88
+    s_t, z_t = _passend(d0, titel, TEXTF, 50, 34, TX_MAX_UNTEN - TX, 2)
+    zt = int(s_t.size * 1.2)
+    hoehe = (50 if zeile else 0) + len(z_t) * zt + 20 + pill_h
+    y = ZONE[3] - 8 - hoehe
+    img, hell = foto_gross(bildpfad, y - 32)
+    d = ImageDraw.Draw(img)
+    _marke_gross(d, hell, nummer, gesamt)
+    if zeile:
+        _text(d, (TX, y), zeile, f(TEXTF, 32), GOLD); y += 50
+    for z in z_t:
+        _text(d, (TX, y), z, s_t, WEISS); y += zt
+    y += 20
+    d.rounded_rectangle([TX, y, TX + br, y + pill_h], radius=44, fill=GOLD)
+    k = d.textbbox((0, 0), preis, font=s_p)
+    d.text((TX + 32, y + (pill_h - (k[3] - k[1])) // 2 - k[1]), preis, font=s_p, fill=TINTE)
+    return img
+
+
 def folie_hook(bildpfad, hook, etikett, unterzeile, nummer, gesamt, wisch=True):
+    if KARTEN == "gross":
+        return _gross_hook(bildpfad, hook, etikett, unterzeile, nummer, gesamt, wisch)
+    return _folie_hook(bildpfad, hook, etikett, unterzeile, nummer, gesamt, wisch)
+
+
+def _folie_hook(bildpfad, hook, etikett, unterzeile, nummer, gesamt, wisch=True):
     """Folie 1: Foto oben, darunter Etikett (klein, Akzent) · HOOK (gross, fett, <= 40 Zeichen) · Produktname · «→ weiterwischen».
     KEIN Preis (WERBESTIL R1: Marke/Preis erst nach dem Hook; der Preis steht auf jeder Ansicht und gross auf der letzten Folie)."""
     hook = _hook_kuerzen(hook, HOOK_HART)
@@ -926,6 +1167,8 @@ def folie_hook(bildpfad, hook, etikett, unterzeile, nummer, gesamt, wisch=True):
 
 def folie_ansicht(bildpfad, titel, preis, nummer, gesamt, zeile=None):
     """Folien 2..n: grosses Foto, Produktname, Preis-Pille (echter Shopify-Preis)."""
+    if KARTEN == "gross":
+        return _gross_ansicht(bildpfad, titel, preis, nummer, gesamt, zeile)
     foto_oben = ZONE[1] + 76
     foto_unten = int(H * (0.70 if FORMAT == "ig" else 0.62))
     if KARTEN == "sand":
@@ -979,23 +1222,27 @@ def liefer_zeile(produkte):
     return ""
 
 
-def folie_preis(titel, preis, liefer="", kopf=None):
-    """Letzte Folie: Marke · Produktname · PREIS in CHF (gross) · «Gratis ab CHF 50 · Klarna & TWINT» · Lieferzeit (nur belegt) ·
+def folie_preis(titel, preis, liefer="", kopf=None, bildpfad=None, nummer=None, gesamt=None):
+    """KARTEN=gross mit bildpfad: dieselben Angaben unter dem Produktfoto (27.12.2026). Letzte Folie: Marke · Produktname · PREIS in CHF (gross) · «Gratis ab CHF 50 · Klarna & TWINT» · Lieferzeit (nur belegt) ·
     luxestyle.ch (+ Link in Bio, am Profil gemessen) · Laden-Fakten. Alles zentriert, Block mittig in der sicheren Zone."""
+    mit_foto = KARTEN == "gross" and bildpfad
     grund_f, text, neben, akzent, preisfarbe, _ = _farben()
     img = Image.new("RGB", (B, H), grund_f)
     d = ImageDraw.Draw(img)
     rahmen = TINTE if KARTEN == "sand" else GOLD
+    if mit_foto:
+        rahmen = grund_f                               # kein Rahmen durch das Foto
     for i in range(2):
         d.rectangle([ZONE[0] - 14 + i, ZONE[1] - 14 + i, B - ZONE[0] + 14 - i, ZONE[3] + 14 - i], outline=rahmen)
     cx = CX_UNTEN if KNOPF_X else B // 2
     breite = (TX_MAX_UNTEN - TX) if KNOPF_X else (ZONE[2] - ZONE[0] - 80)
     zeilen = []        # (text, schrift, farbe, abstand_danach)
-    zeilen.append(("L U X E S T Y L E", f(MARKEF, 38), text, 60))
-    s_t, z_t = _passend(d, kopf or titel, TEXTF, 58, 34, breite, 3)
+    if not mit_foto:
+        zeilen.append(("L U X E S T Y L E", f(MARKEF, 38), text, 60))
+    s_t, z_t = _passend(d, kopf or titel, TEXTF, 50 if mit_foto else 58, 34, breite, 2 if mit_foto else 3)
     for i, z in enumerate(z_t):
         zeilen.append((z, s_t, neben, 34 if i == len(z_t) - 1 else 10))
-    s_p, z_p = _passend(d, preis, HOOKF, 128, 64, breite, 1)
+    s_p, z_p = _passend(d, preis, HOOKF, 112 if mit_foto else 128, 64, breite, 1)
     zeilen.append((z_p[0], s_p, preisfarbe, 30))
     s_v, z_v = _passend(d, VERTRAUEN, TEXTF, 46, 36, breite, 1)
     if not passt_breite(d, z_v, s_v, breite):          # passt nicht in eine Zeile → an « · » umbrechen, nie mitten im Satzteil
@@ -1020,6 +1267,11 @@ def folie_preis(titel, preis, liefer="", kopf=None):
     hoehen = [d.textbbox((0, 0), bildtext(t, s), font=s, anchor="la")[3] for t, s, _, _ in zeilen]
     gesamt_h = sum(hoehen) + sum(a for *_, a in zeilen[:-1])
     y = ZONE[1] + max(10, ((ZONE[3] - ZONE[1]) - gesamt_h) // 2)
+    if mit_foto:
+        y = ZONE[3] - 6 - gesamt_h
+        img, hell = foto_gross(bildpfad, y - 34, 0.55)
+        d = ImageDraw.Draw(img)
+        _marke_gross(d, hell, nummer, gesamt)
     for (t, s, fa, abstand), hh in zip(zeilen, hoehen):
         if t == "L U X E S T Y L E":
             _text(d, (cx, y), t, s, fa, anchor="ma")
@@ -1249,7 +1501,7 @@ def bau_produkt(p, benutzt):
     slides = [folie_hook(tmp[0], hook, KICKER or etikett, _kurz_titel(titel), 1, gesamt)]
     for i, z in enumerate(tmp[1:], 2):
         slides.append(folie_ansicht(z, titel, preis, i, gesamt))
-    slides.append(folie_preis(titel, preis, liefer_zeile([p])))
+    slides.append(folie_preis(titel, preis, liefer_zeile([p]), bildpfad=tmp[0], nummer=gesamt, gesamt=gesamt))
     slug = re.sub(r"[^a-z0-9]+", "-", p["handle"].lower()).strip("-")  # NIE kuerzen: Slug==Handle ist die Vertragsbasis der Live-Pruefung
     cap = (f"{CAPTION_VORSPANN}{titel} · {preistext(p, mit_variantenhinweis=True)}\n"
            f"{laden_zeile(p.get('tags') or [])}\n"
@@ -1288,7 +1540,7 @@ def bau_top(kandidaten):
     hoch = max(preisbereich(p)[1] for p, _ in tmp)
     # Spanne immer mit Rappen («CHF 20.00–28.90»): «CHF 20.–28.90» war schwer lesbar (Pruefer 20.12.); Einzelpreis bleibt «CHF 24.–»
     spanne = f"CHF {tief:.2f}".replace(".00", ".–") if tief == hoch else f"CHF {tief:.2f}–{hoch:.2f}"
-    slides.append(folie_preis(hook, spanne, liefer_zeile([p for p, _ in tmp]), kopf=f"{len(tmp)} {TOP_WORT}"))
+    slides.append(folie_preis(hook, spanne, liefer_zeile([p for p, _ in tmp]), kopf=f"{len(tmp)} {TOP_WORT}", bildpfad=titelbild, nummer=gesamt, gesamt=gesamt))
     tage = os.environ.get("SLUGZEIT", "")
     slug = re.sub(r"[^a-z0-9]+", "-", f"top-{len(tmp)}-unter-{grenze}-{tage}").strip("-")
     liste = "\n".join(f"{i}. {p['title']} · {preistext(p, mit_variantenhinweis=True)}"
@@ -1365,8 +1617,10 @@ def werbestil_selbsttest():
         from reel import overlay as _ov
         pr("Palette = overlay.py (Gold, Weiss, Tinte, Sand, Bordeaux, Hellgrau)", tuple(_ov.GOLD[:3]) == GOLD and tuple(_ov.WHITE[:3]) == WEISS
            and _ov.TINTE == TINTE and _ov.SAND == SAND and _ov.BORDEAUX == BORDEAUX and _ov.HELLGRAU == HELLGRAU)
-        pr("Schrift = overlay.py (Inter Display XB/B, Serif nur Marke)", (HOOKF, TEXTF, MARKEF) == (_ov.F_SANS_XB, _ov.F_SANS_B, _ov.F_MARKE)
-           and "InterDisplay" in HOOKF and "InterDisplay" in TEXTF)
+        # KARTEN=gross: Hook/Preis dürfen in der Fontshare-Schrift der Filme stehen (Clash Display); Text und Marke bleiben gleich.
+        hook_ok = HOOKF == _ov.F_SANS_XB or (KARTEN == "gross" and "clash-display" in os.path.basename(HOOKF))
+        pr("Schrift = overlay.py (Inter Display XB/B, Serif nur Marke; gross: Clash Display im Hook)", hook_ok
+           and (TEXTF, MARKEF) == (_ov.F_SANS_B, _ov.F_MARKE) and "InterDisplay" in TEXTF)
     except Exception as e:
         pr(f"overlay.py nicht ladbar ({e}) — Palette nicht verglichen", True)
     pr("Vertrauenszeile wortgleich, mit Land", VERTRAUEN == "Gratis ab CHF 50 (CH) · Klarna & TWINT")
@@ -1383,16 +1637,121 @@ def werbestil_selbsttest():
     return all(ok)
 
 
+def sammle(quellen, brauche, frei_von, holen=None):
+    """Leiter hinuntergehen, bis «brauche» unbeworbene Produkte zusammen sind. Rückgabe: (alle geholten, [(Quelle, freie Produkte), …])."""
+    holen = holen or (lambda h: hole(h, QUELLE_HOECHSTENS if len(quellen) > 1 else None))
+    alle, stufen, gesehen, n = [], [], set(), 0
+    for quelle in quellen:
+        prod = [p for p in holen(quelle) if p["handle"] not in gesehen]
+        gesehen.update(p["handle"] for p in prod)
+        frei = frei_von(prod)
+        print(f"{len(prod)} in «{quelle}» | geeignet und noch nie beworben: {len(frei)}")
+        alle += prod
+        if frei:
+            stufen.append((quelle, frei))
+            n += len(frei)
+        if n >= brauche:
+            break
+    return alle, stufen
+
+
+def top_stufe(stufen, wunsch):
+    """Das Etikett («Gerade im Trend») muss für jedes Teil stimmen: nie Quellen mischen. Erste Stufe mit genug Ware, sonst erste mit ≥ 3 Teilen."""
+    return next((s for s in stufen if len(s[1]) >= max(3, wunsch)), None) or next((s for s in stufen if len(s[1]) >= 3), None)
+
+
+def leiter_selbsttest():
+    """Ohne Netz: Leiter, Warenkorb-Quelle, Sterne, Saison, Top-Etikett. Lauf täglich über tools/taegliche_pruefungen.py (KARUSSELL-LEITER)."""
+    import contextlib, io
+    from datetime import date
+    fehler = []
+
+    def pr(name, ok):
+        if not ok:
+            fehler.append(name)
+    z = [{"landing_page_path": "/products/b-ware-2", "sessions_with_cart_additions": "2"}, {"landing_page_path": "/products/a-ware-1?x=1", "sessions_with_cart_additions": "5"},
+         {"landing_page_path": "/products/iphone®-hülle", "sessions_with_cart_additions": "9"}, {"landing_page_path": "/products/ohne-korb", "sessions_with_cart_additions": "0"},
+         {"landing_page_path": "/collections/x", "sessions_with_cart_additions": "7"}, {"landing_page_path": "/products/b-ware-2/", "sessions_with_cart_additions": "4"}]
+    pr("gefragt: nach Warenkörben, Sonderzeichen und Nullen raus, doppelte Pfade addiert", gefragte_handles(z) == ["b-ware-2", "a-ware-1"])
+    lager = {"q1": [{"handle": "x1"}], "q2": [{"handle": "x1"}, {"handle": "x2"}, {"handle": "x3"}], "q3": [{"handle": "x4"}]}
+    gerufen = []
+
+    def holen(q):
+        gerufen.append(q); return lager[q]
+    with contextlib.redirect_stdout(io.StringIO()):
+        alle, stufen = sammle(["q1", "q2", "q3"], 2, lambda ps: [p for p in ps if p["handle"] != "x1"], holen)
+    pr("Leiter: leere Stufe → nächste", [s[0] for s in stufen] == ["q2"])
+    pr("Leiter: genug beisammen → Schluss", gerufen == ["q1", "q2"])
+    pr("Leiter: nichts doppelt", [p["handle"] for p in alle] == ["x1", "x2", "x3"])
+    b = lambda s, n: {"sterne": {"value": json.dumps({"value": s})}, "stimmen": {"value": n}}
+    pr("Sterne 3,46 bei 13 Stimmen", schlecht_bewertet(b("3.46", "13")))
+    pr("Sterne 4,8 bei 10 bleibt", not schlecht_bewertet(b("4.8", "10")))
+    pr("Eine Stimme ist kein Urteil", not schlecht_bewertet(b("2.0", "1")))
+    pr("Ohne Bewertung kein Urteil", not schlecht_bewertet({"sterne": None}))
+    pr("Weihnachten am 27.12. vorbei", ausser_saison("Adventskalender mit 24 Teilen", date(2026, 12, 27)) == "weihnachten")
+    pr("Weihnachten am 20.12. erlaubt", ausser_saison("Adventskalender mit 24 Teilen", date(2026, 12, 20)) == "")
+    pr("Hashtag zählt nicht", ausser_saison("Kerze #weihnachten", date(2026, 12, 27)) == "")
+    pr("Valentin erst ab 10.01.", ausser_saison("Valentinstag-Herz", date(2027, 1, 9)) == "valentin" and ausser_saison("Valentinstag-Herz", date(2027, 1, 10)) == "")
+    pr("Muttertag 2027 = 09.05.", _anlass_tag({"art": "nter_wochentag", "monat": 5, "wochentag": 0, "n": 2}, 2027) == date(2027, 5, 9))
+    pr("Ostern 2026/2027/2028", [_anlass_tag({"art": "ostern"}, j) for j in (2026, 2027, 2028)] == [date(2026, 4, 5), date(2027, 3, 28), date(2028, 4, 16)])
+    pr("Poster ist kein Ostern", ausser_saison("Poster mit Rahmen", date(2026, 12, 27)) == "")
+    bild = {"image": {"url": "https://x/a.jpg", "width": 1000, "height": 1000}}
+    gut = {"status": "ACTIVE", "title": "Kapuzenjacke", "tags": [], "media": {"nodes": [bild] * 4},
+           "priceRangeV2": {"minVariantPrice": {"amount": "42.90", "currencyCode": "CHF"}, "maxVariantPrice": {"amount": "47.90", "currencyCode": "CHF"}}}
+    pr("gutes Produkt geeignet", geeignet(gut, 3))
+    pr("Drohne nicht beworben", not geeignet({**gut, "title": "Drohne mit HD-Kamera"}, 3) and not geeignet({**gut, "title": "Mini-Quadrocopter"}, 3))
+    pr("schlechte Sterne nicht beworben", not geeignet({**gut, **b("3.46", "13")}, 3))
+    pr("Weihnachtsware heute wie Fenster", geeignet({**gut, "title": "Weihnachtskugel"}, 3) == (ausser_saison("Weihnachtskugel") == ""))
+    pr("Schlüssel wie der Poster (Name, ID, Slug)", [produkt_schluessel("a-b-c-123456", "Leinen-Set «Provence» lang"), produkt_schluessel("x-15412911964545"),
+        produkt_schluessel("kurze-jacke-626300", "Kurze Jacke")] == ["name:provence", "pid:15412911964545", "slug:kurze-jacke"])
+    st = [("q1", [1, 2]), ("q2", [1, 2, 3]), ("q3", [1, 2, 3, 4, 5])]
+    pr("Top: erste Stufe mit genug Ware", top_stufe(st, 5) == st[2])
+    pr("Top: sonst erste mit drei Teilen", top_stufe(st, 9) == st[1])
+    pr("Top: nichts", top_stufe(st[:1], 5) is None)
+    pr("Top-Etikett nur für wahre Quellen", set(TOP_ETIKETT) <= set(LEITER) and "bestseller" not in TOP_ETIKETT and "neu-eingetroffen" not in TOP_ETIKETT)
+    # Grosse Folien: Studiogrund läuft weiter, Ware bleibt ganz, Szene füllt die Breite, Textfläche bleibt frei
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        studio, szene, fuss = (os.path.join(t, n) for n in ("a.png", "b.png", "c.png"))
+        a = Image.new("RGB", (800, 800), (246, 245, 244)); ImageDraw.Draw(a).rectangle([60, 40, 740, 760], fill=(200, 20, 20)); a.save(studio)
+        b_ = Image.new("RGB", (800, 800), (90, 120, 80)); ImageDraw.Draw(b_).rectangle([300, 300, 500, 500], fill=(20, 20, 200)); b_.save(szene)
+        c_ = a.copy(); ImageDraw.Draw(c_).rectangle([200, 500, 600, 800], fill=(20, 20, 200)); c_.save(fuss)
+        im, hell = foto_gross(studio, 900)
+        rot = [x for x in range(B) if im.getpixel((x, 450))[0] > 150 and im.getpixel((x, 450))[1] < 90]
+        pr("Studiofoto erkannt, Grund läuft bis zum Rand", hell and im.getpixel((3, 450)) == (246, 245, 244) and im.getpixel((B - 4, 60)) == (246, 245, 244))
+        pr("Studiofoto: Ware ganz sichtbar", abs(len(rot) - round(681 * 900 / 800)) <= 3)
+        pr("unter dem Foto ist Textfläche", im.getpixel((540, 905)) == TINTE and im.getpixel((540, 895)) != TINTE)
+        im2, hell2 = foto_gross(szene, 1000)
+        pr("Szene füllt die Breite", not hell2 and all(im2.getpixel((x, 500))[1] > 80 for x in (2, B - 3)))
+        im3, _ = foto_gross(szene, 640)
+        im4, _ = foto_gross(szene, 640, 0.55)
+        quer = lambda i: sum(1 for x in range(B) if i.getpixel((x, 320))[2] > 150)
+        pr("Beschnitt-Grenze: Ansicht zeigt die Ware kleiner als die Preisfolie", 200 < quer(im3) < quer(im4))
+        pr("Ware ohne Boden steht auf der Kante", studiogrund(Image.open(fuss))[2] is False and foto_gross(fuss, 990)[0].getpixel((540, 987))[2] > 150)
+    print("KARUSSELL-LEITER: " + ("ok (29 Fälle)" if not fehler else "FEHLER: " + " · ".join(fehler)))
+    return not fehler
+
+
 def main():
-    prod = hole(QUELLE)
-    if not prod:
-        print("PAUSE: keine Produkte aus der Kollektion geholt (Shopify?)")
-        return
+    global TOP_KICKER, TOP_WORT
     benutzt = schon_verwendet()
     mind = 3 if MODUS == "produkt" else 1
     gemeinsam = gemeinsam_gepostet()
-    frei = [p for p in prod if geeignet(p, mind) and p["handle"] not in benutzt and produkt_schluessel(p["handle"]) not in gemeinsam]
-    print(f"{len(prod)} in «{QUELLE}» | geeignet und noch nie beworben: {len(frei)}")
+    quellen = [QUELLE] if QUELLE else [q for q in LEITER if MODUS != "top" or q in TOP_ETIKETT]
+    # NUR_HANDLES sucht in allen Stufen; ein Top-Set braucht genug Ware aus EINER Quelle, darum dort jede Stufe holen.
+    brauche = float("inf") if (NUR_HANDLES or MODUS == "top") else ANZAHL + 8
+    prod, stufen = sammle(quellen, brauche, lambda ps: [p for p in ps if geeignet(p, mind) and p["handle"] not in benutzt
+                                                        and produkt_schluessel(p["handle"], p.get("title")) not in gemeinsam])
+    if not prod:
+        print("PAUSE: keine Produkte aus der Kollektion geholt (Shopify?)")
+        return
+    if MODUS == "top" and not NUR_HANDLES:
+        passend = top_stufe(stufen, SLIDES - 2)
+        stufen = [passend] if passend else []
+        if passend and passend[0] in TOP_ETIKETT:
+            TOP_KICKER = os.environ.get("TOP_KICKER") or TOP_ETIKETT[passend[0]][0]
+            TOP_WORT = os.environ.get("TOP_WORT") or TOP_ETIKETT[passend[0]][1]
+    frei = [p for _, f in stufen for p in f]
     if MAX_PREIS:
         frei = [p for p in frei if preisbereich(p)[1] <= Decimal(str(MAX_PREIS))]
         print(f"   MAX_PREIS {MAX_PREIS:.2f}: {len(frei)} bleiben")
@@ -1449,4 +1808,6 @@ if __name__ == "__main__":
         _sys.exit(0 if fremdtext_selbsttest() else 1)
     if "--werbestil-test" in _sys.argv:
         _sys.exit(0 if werbestil_selbsttest() else 1)
+    if "--leiter-test" in _sys.argv:
+        _sys.exit(0 if leiter_selbsttest() else 1)
     main()
