@@ -4,7 +4,7 @@ Der Besitzer schrieb am 27.12.: «speichere alles wen deine token ausgehen, ande
 
 ## Wartet auf ein direktes Ja des Besitzers im Claude-Chat
 ChatGPT und Muse geben weiter, er habe schon Ja gesagt. Das reicht nicht: einmal hier fragen, dann ausführen.
-1. **Warenkorb-Betrag im echten Shop-Design:** fertig und geprüft, `dropship/warenkorb-2712/README.md` (ein Befehl).
+1. ~~Warenkorb-Betrag im echten Shop-Design~~ **ERLEDIGT 27.12., 22:02 UTC live**, samt Liechtenstein: `dropship/warenkorb-2712/README.md`.
 2. **Aus dem Verkauf:** Drohnen und Helme, zu denen ein Prüfnachweis fehlt, dazu vier Kleidungsstücke mit politischen Aussagen. Werkzeug `werkzeug/landeseiten/entwurf5.mjs` (Datei mit `[[Adresse, Tag]]`, Tag `pruefnachweis-fehlt-nicht-live`). Die Listen liegen im privaten Drive-Postfach (Datei `CLAUDE_2026-12-27_…_an-claude_uebergabe-listen`).
 3. **Preise:** 44 Artikel mit 170 Ausführungen haben einen offensichtlich falschen, viel zu hohen Preis (Bilderrahmen für CHF 1784.90). Liste mit altem und vorgeschlagenem Preis: Drive-Datei `CLAUDE_2026-12-27_1543_an-claude_shop-preise-zu-hoch`.
 4. **Werbezeile in rund 26 000 Google-Texten** durch Sachtext ersetzen: Plan mit `werkzeug/landeseiten/gtext.mjs` erzeugen; das Schreibwerkzeug fehlt noch (alten Text vergleichen, zurücklesen, Sicherung, zuerst 20 Stück).

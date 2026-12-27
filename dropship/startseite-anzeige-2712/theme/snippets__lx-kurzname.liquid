@@ -1,0 +1,22 @@
+{%- comment -%}LX-KARTEN-KURZ-2712 (27.12.2026): kurzer Name für Produktkarten der Startseite, Parameter p (Produkt).
+Deutsch: zuerst das Metafeld luxestyle.kurzname. Fehlt es (und in anderen Sprachen immer), gilt die Regel: Ist der Titel länger als 30 Zeichen, fällt weg, was nach « · », « – », « - », «, » oder « für » steht.
+« aus » und « mit » bleiben immer stehen, weil dahinter Material und Ausstattung stehen (aus Kunstleder, mit Zirkonia). Der volle Name steht auf der Produktseite.{%- endcomment -%}
+{%- liquid
+  assign k = ''
+  if request.locale.iso_code == 'de'
+    assign k = p.metafields.luxestyle.kurzname.value | default: '' | strip
+  endif
+  if k == ''
+    assign k = p.title | strip
+    assign trenner = ' · | – | - |, | für | pour ' | split: '|'
+    for s in trenner
+      if k.size > 30 and k contains s
+        assign teil = k | split: s | first | strip
+        if teil.size >= 10
+          assign k = teil
+        endif
+      endif
+    endfor
+  endif
+  echo k | escape
+-%}
