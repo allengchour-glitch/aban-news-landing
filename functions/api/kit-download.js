@@ -77,7 +77,7 @@ export async function onRequestGet(context) {
   if (session.payment_status !== "paid") return json({ error: "Zahlung nicht abgeschlossen.", status: session.payment_status }, 402);
   const slug = (session.metadata && session.metadata.slug) || "";
   if (typeof slug !== "string" || !productCode.test(slug)) {
-    return json({ error: "Kein gültiges Produkt zugeordnet." }, 422);
+    return json({ error: "Kein gültiges Produkt zugeordnet.", code: "product_unassigned" }, 422);
   }
   // Das Rückkehrziel darf die Freigabe nur einschränken. Für die Datei
   // zählt ausschliesslich das Produkt aus der bestätigten Stripe-Sitzung.

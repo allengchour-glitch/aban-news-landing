@@ -54,6 +54,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Fehlende Zuordnung nach der Kit-Zahlung
+
+GEMESSEN am 27.12.2026 mit simulierten Antworten. Beide Rückkehrseiten
+unterscheiden eine bestätigte Zahlung ohne Paketzuordnung von einer offenen
+Zahlung. Der Link allein gibt keine Datei frei.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#zahlung-bestätigt-paket-noch-nicht-zugeordnet).
+
 ## Codex · Branchen-Kits und Sammelpakete
 
 GEMESSEN am 26.12.2026 im privaten Testbau. Alle 38 Branchen-Kits

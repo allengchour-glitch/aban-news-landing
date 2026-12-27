@@ -64,7 +64,7 @@ assert.equal((await request({fail:true})).status,502);checks++;
 for(const body of [null,{},'kein Objekt']){assert.equal((await request({body})).status,502);checks++;}
 assert.equal((await request({body:{...paid,metadata:{}}})).status,422);checks++;
 for(const slug of [123,{},[],true]){
- const r=await request({body:{...paid,metadata:{slug}}});assert.equal(r.status,422);assert.equal(r.assetCalls,0);assert.ok(!r.data.url);checks++;
+ const r=await request({body:{...paid,metadata:{slug}}});assert.equal(r.status,422);assert.equal(r.data.code,'product_unassigned');assert.equal(r.assetCalls,0);assert.ok(!r.data.url);checks++;
 }
 {
  const r=await request({body:{...paid,metadata:{slug:'Demo_Kit'}}});assert.equal(r.status,200);assert.equal(r.assetCalls,1);checks++;
@@ -309,6 +309,33 @@ for(const alt of [false,true]){
  assert.equal(fertig.status,200);assert.equal(fertig.assetCalls,1);assert.equal(fertig.data.slug,erwartet);
  assert.match(p.box.innerHTML,downloadWort);assert.ok(p.box.innerHTML.includes(fertig.data.url));
  assert.equal(p.button.hidden,false);assert.equal(p.timers.size,0);checks++;
+
+ // Auch ein vorhandener Rückkehr-Slug kann fehlende Stripe-Metadaten nicht ersetzen.
+ const ohnePaket=page([antwort(undefined),antwort(' '),antwort(erwartet)],alt?'?'+bestellung:rueckkehr);
+ assert.equal(laeufe.at(-1).url,ziel);
+ for(let i=0;i<2;i++){
+  const r=await laeufe.at(-1).lauf;await settle();
+  assert.equal(r.status,422);assert.equal(r.assetCalls,0);assert.ok(!r.data.url);
+  assert.equal(ohnePaket.box.innerHTML,'');assert.match(ohnePaket.box.textContent,kaufWarnung);
+  assert.match(ohnePaket.box.textContent,lang==='de'?/Zahlung bestätigt.*Support.*Kaufdatum/:/Payment confirmed.*support.*purchase date/);
+  assert.doesNotMatch(ohnePaket.box.textContent,/cs_test_demo|session_id|kurz warten|wait a moment/);
+  assert.equal(ohnePaket.button.textContent,lang==='de'?'Zuordnung erneut prüfen':'Check order again');
+  assert.equal(ohnePaket.button.hidden,false);assert.equal(ohnePaket.button.disabled,false);assert.equal(ohnePaket.timers.size,0);
+  assert.equal(ohnePaket.calls(),i+1);
+  ohnePaket.button.click();ohnePaket.button.click();assert.equal(laeufe.at(-1).url,ziel);checks++;
+ }
+ const zugeordnet=await laeufe.at(-1).lauf;await settle();
+ assert.equal(zugeordnet.status,200);assert.equal(zugeordnet.assetCalls,1);assert.equal(zugeordnet.data.slug,erwartet);
+ assert.equal(ohnePaket.calls(),3);
+ assert.equal(ohnePaket.button.textContent,lang==='de'?'Download erneut prüfen':'Check download again');
+ assert.match(ohnePaket.box.innerHTML,downloadWort);assert.ok(ohnePaket.box.innerHTML.includes(zugeordnet.data.url));
+ assert.equal(ohnePaket.button.hidden,false);assert.equal(ohnePaket.timers.size,0);checks++;
+}
+// Nur Status und Fehlercode zusammen belegen eine bezahlte, nicht zugeordnete Bestellung.
+for(const [status,code] of [[422,undefined],[422,'file_unavailable'],[402,'product_unassigned'],[503,'product_unassigned']]){
+ const p=page([{code}],rueckkehr,[status]);await settle();
+ assert.equal(p.box.innerHTML,'');assert.doesNotMatch(p.box.textContent,/Zahlung bestätigt|Payment confirmed/);
+ assert.equal(p.button.textContent,lang==='de'?'Zahlung erneut prüfen':'Check payment again');checks++;
 }
 // Nach der Freigabe fällt die Datei aus. Beim erneuten Prüfen darf der alte Link
 // nicht stehen bleiben. Nur bei bestätigter Zahlung die Dateistörung melden.
