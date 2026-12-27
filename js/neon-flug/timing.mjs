@@ -93,3 +93,32 @@ export class SnapshotGate {
     return true;
   }
 }
+
+// Nur für die Gastansicht. Bei Paketverlust nach höchstens 70 ms anhalten.
+// Die Simulation und alle Treffer bleiben beim Host.
+export function orbitFrame(state, local, pilot, time) {
+  const dt = clamp(time - state.t, 0, 0.07);
+  if (state.duel?.restart > 0) return { ...state, t: time };
+  const advance = (p, v, t) => ({
+    ...p,
+    x: p.x + v.x * t,
+    y: p.y + v.y * t,
+    z: p.z + v.z * t,
+  });
+  const players = state.players.map((p, i) =>
+    i === local ? pilot : p.hp ? advance(p, p.vel, dt) : p,
+  );
+  const space = state.space;
+  return {
+    ...state,
+    t: time,
+    players,
+    space: {
+      ...space,
+      bolts: space.bolts.map((b) => advance(b, b.v, Math.min(dt, b.life))),
+      foes: space.foes.map((e, i) =>
+        e.hp ? advance(e, e.f, dt * (19 + i * 1.3)) : e,
+      ),
+    },
+  };
+}

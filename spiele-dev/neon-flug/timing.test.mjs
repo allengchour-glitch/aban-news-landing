@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   frameTime,
+  orbitFrame,
   PresentationClock,
   predictPilot,
   AdaptiveScale,
@@ -103,4 +104,22 @@ test("Vorhersage verwendet dieselbe Vektordüsen-Geschwindigkeit wie die Simulat
   const predicted = predictPilot(s.players[0], { axis: 1 }, 0.05);
   step(s, [{ axis: 1 }, {}], 0.05);
   assert(Math.abs(predicted.x - s.players[0].x) < 1e-9);
+});
+test("Gast sieht Gegner und Geschosse zwischen Paketen ohne die Simulation zu ändern", () => {
+  const s = createState(0, [], { mode: "orbit" });
+  s.space.bolts.push({ x: 1, y: 0, z: 0, v: { x: 0, y: 0, z: -100 }, life: 1 });
+  const before = structuredClone(s);
+  const sample = (dt) => orbitFrame(s, 1, s.players[1], dt);
+  const halfway = sample(0.025);
+  assert.equal(halfway.space.bolts[0].z, -2.5);
+  assert.equal(halfway.players[0].z, -0.5);
+  assert.notEqual(halfway.space.foes[0].z, s.space.foes[0].z);
+  assert.deepEqual(sample(0.07).players, sample(1).players);
+  assert.deepEqual(s, before);
+});
+test("In der Rundenpause wird kein Schiff weiterbewegt", () => {
+  const s = createState(0, [], { mode: "duel" });
+  s.duel.restart = 1;
+  const frame = orbitFrame(s, 1, { ...s.players[1], x: 99 }, 0.05);
+  assert.deepEqual(frame.players, s.players);
 });

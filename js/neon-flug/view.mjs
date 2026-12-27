@@ -4,7 +4,7 @@ import {
   TRAIL_LIMIT,
   cameraOffset,
 } from "./motion.mjs";
-import { AdaptiveScale } from "./timing.mjs?v=d93656917cec";
+import { AdaptiveScale } from "./timing.mjs?v=76d3d44dcfe2";
 import {
   LEVELS,
   eventsFor,
@@ -305,11 +305,12 @@ function terrain(seed, side) {
   return g;
 }
 export class FlightView {
-  constructor(container) {
+  constructor(container, mode = "auto") {
     if (!T) throw Error("Three.js konnte nicht geladen werden.");
     this.container = container;
     this.renderer = new T.WebGLRenderer({
-      antialias: true,
+      antialias:
+        mode === "high" || (mode === "auto" && !navigator.maxTouchPoints),
       powerPreference: "high-performance",
       alpha: true,
     });

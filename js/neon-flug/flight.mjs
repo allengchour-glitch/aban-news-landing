@@ -2,10 +2,11 @@ import { fly, missions } from "./space.mjs?v=3f9388df0744";
 import { sectors } from "./fleet.mjs?v=4adeebcf4442";
 import {
   frameTime,
+  orbitFrame,
   PresentationClock,
   predictPilot,
   SnapshotGate,
-} from "./timing.mjs?v=d93656917cec";
+} from "./timing.mjs?v=76d3d44dcfe2";
 import {
   ROLES,
   MODULES,
@@ -39,7 +40,7 @@ import {
   routeCache,
   eventX,
 } from "./core.mjs?v=804ee8b3473c";
-import { FlightView } from "./hybrid-view.mjs?v=aca0e79c6241";
+import { FlightView } from "./hybrid-view.mjs?v=9d7c59334464";
 import { FlightAudio } from "./audio.mjs?v=dbad602ebdad";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search),
@@ -1893,20 +1894,27 @@ function frame(now) {
   audio.update(screen === "game" && state.phase === "playing", state, local);
   let renderState = state;
   if (!host && state.phase === "playing") {
-    renderState = {
-      ...state,
-      t: Math.min(
-        duration(state),
-        presentationClock.sample(state, lastSnapshot, now),
-      ),
-      players: state.players.map((p, i) =>
-        i === local && state.mode === "orbit"
-          ? predictOrbit(p, input, now - lastSnapshot)
-          : i === local
-            ? predictPilot(p, input, (now - lastSnapshot) / 1000)
-            : p,
-      ),
-    };
+    const time = Math.min(
+      duration(state),
+      presentationClock.sample(state, lastSnapshot, now),
+    );
+    renderState =
+      state.mode === "orbit"
+        ? orbitFrame(
+            state,
+            local,
+            predictOrbit(state.players[local], input, now - lastSnapshot),
+            time,
+          )
+        : {
+            ...state,
+            t: time,
+            players: state.players.map((p, i) =>
+              i === local
+                ? predictPilot(p, input, (now - lastSnapshot) / 1000)
+                : p,
+            ),
+          };
   }
   if (
     screen !== "menu" &&
