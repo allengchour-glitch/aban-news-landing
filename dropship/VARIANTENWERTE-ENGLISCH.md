@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 08:29 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-27 08:14 UTC, Stand 2026-12-27 09:45 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **1'839**
-- Optionen mit englischen Werten (Kandidaten): 44
-- Optionen übersetzt: **2** · Werte übersetzt: **2**
+- Produkte gesehen: **2'412**
+- Optionen mit englischen Werten (Kandidaten): 87
+- Optionen übersetzt: **3** · Werte übersetzt: **5**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 66
+- Werte mit unbekanntem Wort (unverändert): 147
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 5
+- übersprungen «kollision-nach-uebersetzung»: 10
 - übersprungen «kleidungsstueck-im-wert»: 1
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -31,6 +31,11 @@ _keine_
 - `15447603413377` [Farbe] leinenhemd-kurzarm-loose-fit-fur-herren-613900: Marineblaublau → Marineblau
 - `15447603806593` [Farbe] casual-loose-fit-t-shirt-mit-zwei-taschen-628400: Marineblaublau → Marineblau
 - `15447606198657` [Farbe] jacquard-polo-shirt-mit-reverskragen-602400: Marineblaublau → Marineblau
+- `15447596302721` [Farbe] glanzendes-mini-kleid-mit-raffung-634500: Marineblaublau → Marineblau
+- `15447598268801` [Farbe] damen-kleid-mit-puffarmeln-und-taillengurtel-613900: Marineblaublau → Marineblau
+- `15447604658561` [Farbe] polo-shirt-kurzarm-slim-fit-pique-baumwolle-615000: Marineblaublau → Marineblau
+- `15447605510529` [Farbe] leinenhemd-langarmlig-fur-herren-624700: Marineblaublau → Marineblau
+- `15447606428033` [Farbe] herren-langarmhemd-mit-revers-619700: Marineblaublau → Marineblau
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -70,5 +75,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`degrees` 8, `rope` 8, `asian` 5, `×` 4, `hollow` 3, `maserung` 2, `kaki` 2, `lotus` 2, `european` 2, `heather` 2, `label` 2, `stiletto` 2, `⟨satzbau:material-vor-farbe⟩` 2, `raw` 2, `pinseltasche` 2, `⟨satzbau:nomen-vor-farbe⟩` 1, `helles` 1, `first` 1, `layer` 1, `pig` 1, `eight` 1, `skin` 1, `blume` 1, `2black` 1, `slabstone` 1, `size` 1, `code` 1, `fluorescent` 1, `smoky` 1, `bean` 1, `flour` 1, `purplish` 1, `traceless` 1, `⟨satzbau:adjektiv-vor-nomen⟩` 1, `palm` 1, `seidenweiss` 1, `butterfly` 1, `powder` 1, `covered` 1, `avocado` 1, `carbon` 1, `5cmlength120cm` 1, `rice` 1, `tea` 1, `extended` 1, `packaginggray` 1, `obsidian` 1, `neutraler` 1, `state` 1, `nail` 1, `tip` 1, `6pcs18` 1, `6pcs19` 1, `6pcs20` 1, `flash` 1, `lovers` 1, `sweet` 1, `cool` 1, `hot` 1
+`degrees` 8, `rope` 8, `×` 7, `asian` 5, `one` 5, `blossom` 5, `gallium` 4, `nitride` 4, `machine` 4, `cherry` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `hollow` 3, `tea` 3, `handle` 3, `roman` 3, `rod` 3, `c6color` 3, `maserung` 2, `layer` 2, `kaki` 2, `lotus` 2, `european` 2, `heather` 2, `label` 2, `stiletto` 2, `powder` 2, `⟨satzbau:material-vor-farbe⟩` 2, `raw` 2, `pinseltasche` 2, `hot` 2, `full` 2, `face` 2, `mask` 2, `protocol` 2, `smoke` 2, `making` 2, `use` 2, `copperplated` 2, `three` 2, `deep` 2, `plum` 2, `⟨satzbau:nomen-vor-farbe⟩` 1, `helles` 1, `first` 1, `pig` 1, `eight` 1, `skin` 1, `blume` 1, `2black` 1, `slabstone` 1, `size` 1, `code` 1, `fluorescent` 1, `smoky` 1, `bean` 1, `flour` 1
 

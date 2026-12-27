@@ -27410,3 +27410,6 @@ gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/6025
 gid://shopify/Product/16822561833351	Farbe	gid://shopify/ProductOptionValue/60256775864711	Style-XXXXL (SH220)	Stil-XXXXL (SH220)	2026-12-27T06:45Z
 gid://shopify/Product/16825958105479	Farbe	gid://shopify/ProductOptionValue/60269429588359	Apricot · gefüttert	Aprikose · gefüttert	2026-12-27T08:15Z
 gid://shopify/Product/15445276197249	Farbe	gid://shopify/ProductOptionValue/12308487111041	Milchtee, transparent, Set	Milchtee, Transparent, Set	2026-12-27T08:29Z
+gid://shopify/Product/15447616323969	Farbe	gid://shopify/ProductOptionValue/12309857796481	A Pair	A Paar	2026-12-27T09:45Z
+gid://shopify/Product/15447616323969	Farbe	gid://shopify/ProductOptionValue/12309857829249	A Pair (FBG357BK)	A Paar (FBG357BK)	2026-12-27T09:45Z
+gid://shopify/Product/15447616323969	Farbe	gid://shopify/ProductOptionValue/12309857862017	A Pair (FBG359BK)	A Paar (FBG359BK)	2026-12-27T09:45Z
