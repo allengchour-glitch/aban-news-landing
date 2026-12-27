@@ -43,6 +43,11 @@ Schuhfolie, Filter, Ersatzflaschen, Etikettenrollen, Schneidmesser, Schwimmmatte
 
 Nicht angefasst bleibt auch die Ausführung «Schwarznuss 29.7 × 42 cm» des Holzrahmens (CHF 3379.90): Ihr Einstand beim Lieferanten ist unglaubwürdig hoch, ohne Beleg wird sie nicht billiger.
 
+## Aufgefallen, nicht geändert
+
+- **Regenkette:** «Used» heisst beim Lieferanten vermutlich «gealtert», nicht gebraucht (Hypothese). Bei «Lotus» zeigt das Foto dazu die dunkle Kette, bei «Eicheln» die blanke: Dort sind die zwei Kupferfotos wahrscheinlich vertauscht. Vor einer Umbenennung beim Lieferanten nachsehen. Der Artikel steht ausserdem fälschlich in «Berufseinstieg & Abschluss» (Schlagwörter `schule`, `buero`).
+- **Geschwister ausserhalb der Liste** stehen noch beim Doppelten bis Dreifachen des Einstands, zum Beispiel Bratpfannen ab 24 cm, Brustpresse ab 90 kg, Rucksack in L und XL, Fernbedienungs-Griffe. Kein Auftrag.
+
 ## Zurücknehmen
 
 Alte Preise und alte Texte liegen im privaten Arbeitsordner der Sitzung (`sicherung-alt.json`, `texte_vorher.json`). Einzelne Preise stehen auch in der Preisänderungs-Ansicht des Shopify-Admins je Ausführung.
