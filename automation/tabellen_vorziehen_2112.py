@@ -69,7 +69,7 @@ EXPORT_MAX_ALTER = float(os.environ.get("TABELLEN_EXPORT_ALTER_H", "20")) * 3600
 SPERRE = os.environ.get("TABELLEN_SPERRE", "/tmp/lock_produkttext.lock")
 
 THEME_VORLAGEN = ("templates/product.json", "templates/product.lxszene.json", "templates/product.viele-varianten.json")
-THEME_MD5 = {"lux_beschreibung": "a2009ab1cebbbe579e6326f75636c9ba", "lux_spezifikationen": "83cb34f06065071fb706b8603fd90fd9"}
+THEME_MD5 = {"lux_beschreibung": "154a0252eb965666019009b845ebc688", "lux_spezifikationen": "6e46cc7c9b9d65fb62f45b1a14ac0a75"}   # seit 28.12.2026 (theme_faktenblock_2812.py): Rahmen mit Tabelle oder «Deine Vorteile» wird neutral
 VORLAGEN_SUFFIX = ("", "lxszene", "viele-varianten")   # templateSuffix der Produkte, für die der Nachbau gilt (leer/None = product.json)
 
 DETAILS = "<h4>Details</h4>"
@@ -117,10 +117,24 @@ def schnitt(d, start, ende):
     return (p, len(cut)) if p >= 0 else None
 
 
+def rahmen_neutral(d):
+    """LX-VORTEILE-2612 / LX-TABELLE-2812: Steht im (letzten) Rahmen ls-produktdetails eine Tabelle oder «Deine Vorteile», macht das Theme ALLE diese Rahmen neutral — nichts wird geschnitten."""
+    m = '<div class="ls-produktdetails">'
+    innen = _erstes(rsplit(_letztes(rsplit(d or "", m)), "</div>")) if m in (d or "") else ""
+    return "Vorteile</h3>" in innen or "<table" in innen
+
+
+def klassen_fuer(d):
+    return tuple(k for k in KLASSEN if not (k == "ls-produktdetails" and rahmen_neutral(d)))
+
+
 def schnitte_mit_lage(d):
     """Die acht Schnitte nacheinander, mit Buchführung, welches ORIGINAL-Zeichen welche Regel entfernt. → (sichtbarer Text, {index: regel})."""
     cur, idx, weg = d or "", list(range(len(d or ""))), {}
+    fuer = klassen_fuer(d)
     for regel, start, ende in SCHNITTE:
+        if regel in KLASSEN and regel not in fuer:
+            continue
         s = schnitt(cur, start, ende)
         if s:
             p, n = s
@@ -149,7 +163,7 @@ def spezi_listen(d):
     listen = ""
     if DETAILS in d:
         listen = _erstes(rsplit(_letztes(rsplit(d, DETAILS)), "</ul>"))
-    for k in KLASSEN:
+    for k in klassen_fuer(d):
         m = '<div class="%s">' % k
         if m in d:
             listen += _erstes(rsplit(_letztes(rsplit(d, m)), "</div>"))
@@ -195,7 +209,7 @@ def _letztes_stueck_pos(d, marker):
 def spezi_bereiche(d):
     """[(regel, von, bis)] — Positionen der Stücke, aus denen lux_spezifikationen Zeilen holt."""
     out = []
-    for regel, marker, ende in [("details_h4", DETAILS, "</ul>")] + [(k, '<div class="%s">' % k, "</div>") for k in KLASSEN]:
+    for regel, marker, ende in [("details_h4", DETAILS, "</ul>")] + [(k, '<div class="%s">' % k, "</div>") for k in klassen_fuer(d)]:
         pos = _letztes_stueck_pos(d, marker)
         if pos is None:
             continue
@@ -810,16 +824,16 @@ TROST = ('<div style="background:#f7faf7;border:1px solid #d9e7d9;">\n<strong>�
          '<!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href="/collections/x">X</a></p>')
 # die zwei echten Fälle vom 21.12. (gekürzt, Aufbau bytegenau wie live)
 UHR = ('<!-- ls-var-v1 --><!-- ls-text-v2 --><p>Diese Armbanduhr ist als Damenuhr gedacht.</p><h4>Details</h4><p>Das Uhrglas ist mineralverstärktes Glas. '
-       'Die Uhr wiegt 82 g.</p><p>Trage sie deshalb nicht zum Schwimmen oder Duschen.</p><!-- /ls-text-v2 -->\n<div class="ls-produktdetails">\n'
+       'Die Uhr wiegt 82 g.</p><p>Trage sie deshalb nicht zum Schwimmen oder Duschen.</p><!-- /ls-text-v2 -->\n<div class="ls-feed-details">\n'
        '<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 82 g</li>\n</ul>\n</div>\n' + TROST)
 TASSE = ('<p>Die helle Tasse trägt braune Schmetterlinge.</p><h3>Welches Motiv passt?</h3><ul>\n<li>\n<strong>Schmetterling · Weiss:</strong> heller Grund.</li>\n'
-         '<li>\n<strong>Schwalbe:</strong> ockerbrauner Grund.</li>\n</ul><div class="ls-produktdetails">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n'
+         '<li>\n<strong>Schwalbe:</strong> ockerbrauner Grund.</li>\n</ul><div class="ls-feed-details">\n<!--ls-produktdetails--><h4>Produktdetails</h4>\n'
          '<p>Für die Modellreihe ist ein Fassungsvermögen von 201–300 ml angegeben.</p>\n</div>' + TROST)
 KOSTUEM = ('<p>Ghost Kostüm mit Maske.</p><h4>Details</h4><h4>Warum bei LuxeStyle kaufen?</h4><ul>\n<li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD</li>\n\n'
            '<li>↩️ 30 Tage Rückgaberecht</li>\n<li>💬 Schweizer Support: info@luxestyle.ch</li>\n</ul><!-- ls-xsell-v1 --><p>mehr</p>')
 GMC = TROST + '\n<div class="gmc-details">\n<h3>Produktdetails</h3>\n<ul>\n<li>\n<strong>Grössen:</strong> S, M</li>\n<li>\n<strong>Material:</strong> Polyester</li>\n</ul>\n</div><p>x</p>'
 TABELLE = '<table><thead><tr><th>Grösse</th><th>Bund</th></tr></thead><tbody><tr><td>S</td><td>76</td></tr><tr><td>M</td><td>80</td></tr></tbody></table>'
-TRAIL_ALT = ('<p class="ls-liefer" style="x">📦 Lieferzeit</p>\n<p>Robuste Cargo-Hose.</p>\n<div class="ls-produktdetails">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n'
+TRAIL_ALT = ('<p class="ls-liefer" style="x">📦 Lieferzeit</p>\n<p>Robuste Cargo-Hose.</p>\n<div class="ls-feed-details">\n<!--ls-produktdetails--><h4>Produktdetails</h4>\n'
              '<ul>\n<li>\n<strong>Grösse:</strong> S, M</li>\n</ul>\n<h4>Masse der Hose in cm</h4>\n' + TABELLE + '\n<p>Fällt 1–2 Nummern kleiner aus.</p>\n</div>\n<p>👉 Passt dazu</p>')
 
 
@@ -840,36 +854,44 @@ def selbsttest_kern():
         a, e = _letztes_stueck_pos(d, "MARK")
         gleich("Stücklage %s" % d, d[a:e], _letztes(rsplit(d, "MARK")))
     # Nachbau: verschluckt / sichtbar
-    a_tab = '<p>Text</p><div class="ls-produktdetails"><h4>Produktdetails</h4><ul><li><strong>Material:</strong> Baumwolle</li></ul>' + TABELLE + '</div>'
+    a_tab = '<p>Text</p><div class="ls-feed-details"><h4>Produktdetails</h4><ul><li><strong>Material:</strong> Baumwolle</li></ul>' + TABELLE + '</div>'
     gleich("Tabelle IM Block → verschluckt (Köder)", gr(a_tab), ["tabelle"])
     gleich("Zeile aus dem Block bleibt Spezifikation", analysiere(a_tab)["zeilen"], [("Material", "Baumwolle")])
-    gleich("Gegenprobe: Tabelle NACH dem geschlossenen Block → sichtbar", gr('<div class="ls-produktdetails"><ul><li><strong>A:</strong> b</li></ul></div>' + TABELLE), [])
+    gleich("Gegenprobe: Tabelle NACH dem geschlossenen Block → sichtbar", gr('<div class="ls-feed-details"><ul><li><strong>A:</strong> b</li></ul></div>' + TABELLE), [])
     gleich("Gegenprobe: Tabelle VOR dem Block (ls-masstabelle) → sichtbar",
-           gr(MASSTABELLE_AUF + TABELLE + MASSTABELLE_ZU + '<div class="ls-produktdetails"><ul><li><strong>A:</strong> b</li></ul></div>'), [])
-    gleich("Gegenprobe: Klasse mit Zusatzattribut → Marker greift nicht", gr('<div class="ls-produktdetails" data-x="1"><ul><li><strong>A:</strong> b</li></ul>' + TABELLE + '</div>'), [])
+           gr(MASSTABELLE_AUF + TABELLE + MASSTABELLE_ZU + '<div class="ls-feed-details"><ul><li><strong>A:</strong> b</li></ul></div>'), [])
+    gleich("Gegenprobe: Klasse mit Zusatzattribut → Marker greift nicht", gr('<div class="ls-feed-details" data-x="1"><ul><li><strong>A:</strong> b</li></ul>' + TABELLE + '</div>'), [])
     gleich("Fortura-Liste mit Tabelle vor dem </ul> → verschluckt", gr("<h4>Details</h4>" + TABELLE + "<ul><li><strong>A:</strong> b</li></ul>"), ["tabelle"])
     gleich("Tabelle in verschachteltem div im Block (Block endet am inneren </div>) → verschluckt",
-           gr('<div class="ls-feed-details"><ul><li><strong>A:</strong> b</li></ul><div class="x">' + TABELLE + '</div></div>'), ["tabelle"])
+           gr('<div class="gmc-details"><ul><li><strong>A:</strong> b</li></ul><div class="x">' + TABELLE + '</div></div>'), ["tabelle"])
     gleich("echter Fall Armbanduhr → Absätze verschluckt", gr(UHR), ["absatz"])
     gleich("echter Fall Keramiktasse → Absatz verschluckt", gr(TASSE), ["absatz"])
     gleich("Fortura-Kostüm → harmlos (Vertrauensliste)", (gr(KOSTUEM), analysiere(KOSTUEM)["harmlos"].get("vertrauensliste")), ([], 3))
     gleich("gmc-Überschrift → harmlos", (gr(GMC), analysiere(GMC)["harmlos"].get("ueberschrift")), ([], 1))
-    gleich("Listenpunkt ohne </strong> im Block → Verlust «liste»", gr('<div class="ls-produktdetails"><ul><li>Material Baumwolle</li></ul></div>'), ["liste"])
+    gleich("Listenpunkt ohne </strong> im Block → Verlust «liste»", gr('<div class="ls-feed-details"><ul><li>Material Baumwolle</li></ul></div>'), ["liste"])
     gleich("Listenpunkt mit Attribut (<li class>) → Verlust «liste» (das Theme trennt nur an '<li>')",
-           gr('<div class="ls-produktdetails"><ul><li class="x"><strong>A:</strong> b</li></ul></div>'), ["liste"])
-    gleich("Listenpunkt «Versand:» → Absicht, kein Verlust", gr('<div class="ls-produktdetails"><ul><li><strong>Versand:</strong> 10 Tage</li></ul></div>'), [])
-    gleich("freier Text im Block → Verlust «text»", gr('<div class="ls-produktdetails">Hallo <b>Welt</b></div>'), ["text"])
-    gleich("leerer Absatz → kein Verlust", gr('<div class="ls-produktdetails"><p> </p><ul><li><strong>A:</strong> b</li></ul></div>'), [])
+           gr('<div class="ls-feed-details"><ul><li class="x"><strong>A:</strong> b</li></ul></div>'), ["liste"])
+    gleich("Listenpunkt «Versand:» → Absicht, kein Verlust", gr('<div class="ls-feed-details"><ul><li><strong>Versand:</strong> 10 Tage</li></ul></div>'), [])
+    gleich("freier Text im Block → Verlust «text»", gr('<div class="ls-feed-details">Hallo <b>Welt</b></div>'), ["text"])
+    gleich("leerer Absatz → kein Verlust", gr('<div class="ls-feed-details"><p> </p><ul><li><strong>A:</strong> b</li></ul></div>'), [])
     gleich("Absatz im Warum-Bereich → Verlust", gr("<h4>Warum bei LuxeStyle kaufen?</h4><p>Echter Text</p><ul><li>x</li></ul>"), ["absatz"])
     gleich("Lieferzeile/Vertrauenskasten → Absicht", gr('<p class="ls-liefer">📦 10–20</p><p>a</p>' + TROST), [])
     gleich("kaputter Tag «<li:einfache …>» ist kein Listenpunkt (kein Fehlalarm über den Block hinweg)",
-           gr('<ul>\n<li>a</li>\n<li:einfache und befestigung></li:einfache>\n</ul>\n<div class="ls-produktdetails"><ul><li><strong>A:</strong> b</li></ul></div>'), [])
-    gleich("Kommentar mit <table> zählt nicht", gr('<div class="ls-produktdetails"><!-- <table></table> --><ul><li><strong>A:</strong> b</li></ul></div>'), [])
+           gr('<ul>\n<li>a</li>\n<li:einfache und befestigung></li:einfache>\n</ul>\n<div class="ls-feed-details"><ul><li><strong>A:</strong> b</li></ul></div>'), [])
+    gleich("Kommentar mit <table> zählt nicht", gr('<div class="ls-feed-details"><!-- <table></table> --><ul><li><strong>A:</strong> b</li></ul></div>'), [])
     gleich("Steuerzeichen im Text → ValueError", _wirft(lambda: analysiere("a\x01b")), True)
     gleich("Lieferzeile am Textanfang gilt als verschluckt (Absicht), nicht als sichtbar",
            [b["grund"] for b in analysiere('<p class="ls-liefer" style="x">📦 10–20</p><p>Text</p>')["bausteine"]], ["absicht", "sichtbar"])
     gleich("Nachbau = Liquid: Theme-Schnitt entfernt das ERSTE Vorkommen von cut", lux_beschreibung("<p>Gratis-Versand ab CHF 50 · a</p>x<p>Gratis-Versand ab CHF 50 · a</p>"),
            "x<p>Gratis-Versand ab CHF 50 · a</p>")
+    # 28.12.2026: Rahmen ls-produktdetails mit Tabelle oder «Deine Vorteile» wird im Theme neutral → nichts verschluckt
+    pd = '<div class="ls-produktdetails">'
+    gleich("Rahmen mit Tabelle → sichtbar, keine Spezifikationszeilen daraus", (gr("<p>a</p>" + pd + "<h4>Technische Daten</h4>" + TABELLE + "<h4>Lieferumfang</h4><ul><li>Kabel</li></ul></div>"),
+           "Kabel" in lux_beschreibung(pd + TABELLE + "<ul><li>Kabel</li></ul></div>"), spezi_zeilen(pd + TABELLE + "<ul><li><strong>A:</strong> b</li></ul></div>")), ([], True, []))
+    gleich("Rahmen mit «Deine Vorteile» → sichtbar", gr(pd + "<h3>Deine Vorteile</h3><ul><li>leicht</li></ul></div>"), [])
+    gleich("Rahmen ohne beides → Liste ohne strong bleibt Verlust", gr(pd + "<h4>Produktdetails</h4><ul><li>leicht</li></ul></div>"), ["liste"])
+    gleich("nur der LETZTE Rahmen entscheidet", gr(pd + TABELLE + "</div>" + pd + "<ul><li><strong>A:</strong> b</li></ul></div>"), [])
+    gleich("neutral gilt nur für ls-produktdetails", gr(pd + TABELLE + '</div><div class="gmc-details"><p>Satz</p></div>'), ["absatz"])
     # Plan: echte Fälle exakt
     n_uhr, o_uhr, g_uhr = plane(UHR)
     gleich("Armbanduhr: Umbenennung, nur diese Stelle", (g_uhr, [o["op"] for o in o_uhr], n_uhr == UHR.replace("<h4>Details</h4>", NEUE_UEBERSCHRIFT, 1)), ("ok", ["umbenennen"], True))
@@ -878,12 +900,12 @@ def selbsttest_kern():
     n_t, o_t, g_t = plane(TASSE)
     p_t = "<p>Für die Modellreihe ist ein Fassungsvermögen von 201–300 ml angegeben.</p>"
     gleich("Keramiktasse: Absatz vor den Block, sonst bytegleich",
-           (g_t, [o["op"] for o in o_t], n_t == TASSE.replace(p_t, "", 1).replace('<div class="ls-produktdetails">', p_t + '<div class="ls-produktdetails">', 1)),
+           (g_t, [o["op"] for o in o_t], n_t == TASSE.replace(p_t, "", 1).replace('<div class="ls-feed-details">', p_t + '<div class="ls-feed-details">', 1)),
            ("ok", ["vorziehen"], True))
     gleich("Keramiktasse: keine ls-masstabelle-Hülle ohne Tabelle", "ls-masstabelle" in n_t, False)
     n_tr, o_tr, g_tr = plane(TRAIL_ALT)
     gleich("Tabelle: vorgezogen in ls-masstabelle, mit Überschrift und Hinweis", (g_tr, [o["op"] for o in o_tr]), ("ok", ["vorziehen"]))
-    i_m, i_b = n_tr.find(MASSTABELLE_AUF), n_tr.find('<div class="ls-produktdetails">')
+    i_m, i_b = n_tr.find(MASSTABELLE_AUF), n_tr.find('<div class="ls-feed-details">')
     gleich("Tabelle: Hülle steht VOR dem Block und trägt Überschrift, Tabelle, Hinweis",
            (0 <= i_m < i_b, "Masse der Hose" in n_tr[i_m:i_b], "<table>" in n_tr[i_m:i_b], "kleiner aus" in n_tr[i_m:i_b], MASSTABELLE_ZU in n_tr[i_m:i_b]),
            (True, True, True, True, True))
@@ -896,17 +918,17 @@ def selbsttest_kern():
     # Schutz: nie automatisch
     gleich("Tabelle bei vorhandener ls-masstabelle → von Hand",
            plane(MASSTABELLE_AUF + "<p>a</p>" + MASSTABELLE_ZU + a_tab)[2].startswith("von Hand: ls-masstabelle"), True)
-    gleich("Listenpunkt ohne strong → von Hand", plane('<div class="ls-produktdetails"><ul><li>Material Baumwolle</li></ul></div>')[0], None)
-    gleich("freier Text → von Hand", plane('<div class="ls-produktdetails">Hallo</div>')[0], None)
+    gleich("Listenpunkt ohne strong → von Hand", plane('<div class="ls-feed-details"><ul><li>Material Baumwolle</li></ul></div>')[0], None)
+    gleich("freier Text → von Hand", plane('<div class="ls-feed-details">Hallo</div>')[0], None)
     # Fortura-Liste MIT Tabelle davor: Vorziehen bewahrt die Spezifikationszeilen (Umbenennen würde sie in den Text holen)
     fort = "<p>a</p><h4>Details</h4>" + TABELLE + "<ul><li><strong>Marke:</strong> X</li></ul><p>z</p>"
     n_f, o_f, g_f = plane(fort)
     gleich("Fortura mit Tabelle: Umbenennen scheitert an den Zeilen, Vorziehen gewinnt", (g_f, [o["op"] for o in o_f], analysiere(n_f)["zeilen"]), ("ok", ["vorziehen"], [("Marke", "X")]))
     gleich("Fortura mit Tabelle: Hülle steht vor «Details»", n_f.find(MASSTABELLE_AUF) < n_f.find("<h4>Details</h4>"), True)
     # je Schutzbedingung ein Fall, in dem NUR sie entscheidet (Mutationsprobe 21.12.)
-    zwei = '<div class="ls-produktdetails"><ul><li><strong>A:</strong> b</li></ul></div><p>Mitte</p><div class="ls-produktdetails"><p>Zweiter Block</p></div>'
-    gleich("Theme nimmt das LETZTE Vorkommen des Markers", lux_beschreibung(zwei), '<div class="ls-produktdetails"><ul><li><strong>A:</strong> b</li></ul></div><p>Mitte</p>')
-    nach_trust = ('<div class="ls-produktdetails"><ul><li><strong>A:</strong> b</li></ul><div style="background:#f7faf7">T</div>'
+    zwei = '<div class="ls-feed-details"><ul><li><strong>A:</strong> b</li></ul></div><p>Mitte</p><div class="ls-feed-details"><p>Zweiter Block</p></div>'
+    gleich("Theme nimmt das LETZTE Vorkommen des Markers", lux_beschreibung(zwei), '<div class="ls-feed-details"><ul><li><strong>A:</strong> b</li></ul></div><p>Mitte</p>')
+    nach_trust = ('<div class="ls-feed-details"><ul><li><strong>A:</strong> b</li></ul><div style="background:#f7faf7">T</div>'
                   '<ul><li><strong>C:</strong> d</li></ul></div>')
     gleich("Zeile hinter einem inneren </div> zeigt lux_spezifikationen nicht → Verlust «liste»", gr(nach_trust), ["liste"])
     gleich("Bereich endet mitten in einer Tabelle → Tabelle verschluckt", gr("<h4>Details</h4><table><tr><td><ul><li>x</li></ul></td></tr></table><p>z</p>"), ["tabelle"])
@@ -914,8 +936,8 @@ def selbsttest_kern():
     fort2 = "<p>a</p><h4>Details</h4><ul><li>" + TABELLE + "</li></ul><p>z</p>"
     gleich("echte Fortura-Liste (Überschrift direkt vor <ul>): Vorziehen vor Umbenennen", [o["op"] for o in plane(fort2)[1]], ["vorziehen"])
     gleich("Listenpunkt + Absatz im Bereich → von Hand mit Grund «Listenpunkt …» (kein halber Plan)",
-           plane('<div class="ls-produktdetails"><p>Satz</p><ul><li>ohne strong</li></ul></div>')[2].startswith("von Hand: Listenpunkt"), True)
-    allg = '<p>a</p><div class="ls-produktdetails">\n<h4>Produktdetails</h4>\n' + TABELLE + '\n</div><p>z</p>'
+           plane('<div class="ls-feed-details"><p>Satz</p><ul><li>ohne strong</li></ul></div>')[2].startswith("von Hand: Listenpunkt"), True)
+    allg = '<p>a</p><div class="ls-feed-details">\n<h4>Produktdetails</h4>\n' + TABELLE + '\n</div><p>z</p>'
     n_a = plane(allg)[0] or ""
     gleich("allgemeine Überschrift «Produktdetails» zieht NICHT mit in die Masstabelle",
            (MASSTABELLE_AUF in n_a, "Produktdetails" in n_a[n_a.find(MASSTABELLE_AUF):n_a.find(MASSTABELLE_ZU)]), (True, False))

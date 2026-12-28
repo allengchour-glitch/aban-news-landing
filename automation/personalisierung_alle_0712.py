@@ -66,7 +66,7 @@ NACHLAUF_MAX = 40                                         # Wächter-Betrieb (--
 PROMISE = (
     ("personalisiert", re.compile(r"personalis|gepersonalis", re.I)),
     ("gravur", re.compile(r"\bmit\s+(?:[\w-]+\s+){0,5}[\w-]*gravur|\bgravur-(?:armband|ring|kette|kettchen|halsband)|gravierbar|\bnamensgravur|\bdiy[ -]+(?:laser[ -]*)?gravi|lasergravur-kette", re.I)),
-    ("wunsch", re.compile(r"\bwunsch(?:name|foto|text|motiv|bild|datum|schrift|design)|\b(?:nach|auf) wunsch\b", re.I)),
+    ("wunsch", re.compile(r"\bwunsch(?:name|foto|text|motiv|bild|datum|schrift|design)|\b(?:nach|auf) wunsch\b(?! (?:mit|ohne)\b)", re.I)),
     ("name", re.compile(r"\bmit\s+(?:[\w-]+\s+){0,2}namen\b|\bnamens(?:armband|kette|anh|schild|ohrstecker|buchstab)|\bfamiliennamen|\bmehrnamen|\bnamenskombination|deinem namen", re.I)),
     ("initialen", re.compile(r"\binitialen\b", re.I)),
 )
@@ -79,6 +79,7 @@ PROMISE_MUTANT = {
 # ── Ausnahmen (Titel) ──────────────────────────────────────────────────────────────────────────────────────────────────────
 X_WERKZEUG = re.compile(r"haarschneider|lötkolben|graviermaschine|gravierstift|gravierfräser|gravurk[oö]pf|fräser|strickmaschine|fondant", re.I)
 X_GERAET = re.compile(r"smartwatch|zifferblatt|e-ink", re.I)
+X_FESTGRAVUR = re.compile(r"kristall|nachtlicht|lampe|leuchte|gravur-?(?:muster|optik|motiv|design)|3d-?laser", re.I)   # 28.12.2026: «Kristallkugel mit 3D-Lasergravur» trägt ein festes Motiv; gilt nur, wenn «gravur» das einzige Titelwort ist
 X_ZUBEHOER = re.compile(r"\bfür\s+(?:ein\s+|das\s+|dein\s+|deine\s+)?personalisiert", re.I)
 
 # Handliste: Titel verspricht «mit Gravur»/«personalisierbar», die Ware trägt aber eine FESTE Gravur bzw. ist nur durch eigenes Handanlegen personalisierbar (am 07.12. an Titel + Beschreibung gelesen).
@@ -121,6 +122,29 @@ def buchstaben_waehlbar(optionen, min_n=20):
     return False
 
 
+# ── Geburtsstein-Schmuck ohne Steinwahl (28.12.2026) ─────────────────────────────────────
+# Einzelanfertigungen («Mutterring» mit 1 bis 7 Geburtssteinen, Klassenring, Namensring): die Auswahl nennt nur Metall, Ringgrösse und die ZAHL der Steine, die Bilder zeigen Musternamen
+# («Kate», «Pineapple High School»). Die Kundin kann weder Monat noch Namen angeben. Erlaubt bleibt, wer den Monat oder die Steinfarbe als Auswahl führt oder im Titel einen festen Stein nennt.
+STEIN = re.compile(r"geburts?tags?-?stein|geburts?-?steine?|birth ?stones?", re.I)
+MONATE = {"januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"}
+STEIN_FEST = re.compile(r"\b(?:" + "|".join(sorted(MONATE)) + r"|granat|amethyst|aquamarin|diamant|smaragd|mondstein|rubin|peridot|saphir|opal|turmalin|topas|citrin|türkis|tansanit)", re.I)
+KEINE_STEINFARBE = re.compile(r"gold|silber|stahl|bicolor|platin|kupfer|metall|stein|stone|\d|gr[öo]sse|^(?:schwarz|xs|s|m|l|xl)$", re.I)
+
+
+def stein_waehlbar(optionen):
+    """Die Kundin kann den Stein bestimmen: ≥ 6 Monatsnamen oder ≥ 5 Steinfarben in EINER Option (Metalle, Grössen und reine Anzahlen zählen nicht)."""
+    for o in optionen or []:
+        w = [str(v).strip() for v in o.get("values") or []]
+        if len({m for v in w for m in MONATE if m in v.lower()}) >= 6 or len({v.lower() for v in w if not KEINE_STEINFARBE.search(v)}) >= 5:
+            return True
+    return False
+
+
+def stein_ohne_wahl(p):
+    text = (p.get("title") or "") + " / " + " / ".join(str(v) for o in p.get("options") or [] for v in o.get("values") or [])
+    return bool(STEIN.search(text)) and not STEIN_FEST.search(p.get("title") or "") and not stein_waehlbar(p.get("options"))
+
+
 def pool_grund(p, aus=()):
     """None = im Pool; sonst der Grund, warum das Produkt nicht zur Wertung gehört."""
     if p.get("status") != "ACTIVE" and "status" not in aus:
@@ -147,7 +171,7 @@ def urteil(p, aus=()):
     """(Verdikt, Grund). Verdikt: 'draft' (Titel-Versprechen), 'ergaenzung' (Text-Versprechen, Beleg noch live zu prüfen), 'belassen', 'aussen' (Versprechen, aber nicht im Pool), None (kein Versprechen).
     `aus` = Schutzbedingungen, die für die Mutationsprobe ausgebaut werden (Selbsttest)."""
     titel, h = p.get("title") or "", p.get("handle") or ""
-    treffer = versprechen(titel, aus)
+    treffer = versprechen(titel, aus) or (["geburtsstein ohne Steinwahl"] if "stein" not in aus and h not in ZUSAETZLICH and stein_ohne_wahl(p) else [])
     g = pool_grund(p, aus)
     if g:
         return ("aussen", g) if treffer else (None, g)
@@ -161,6 +185,8 @@ def urteil(p, aus=()):
         return "belassen", "Werkzeug zum Gravieren, keine Personalisierung der Ware"
     if X_GERAET.search(titel) and "geraet" not in aus:
         return "belassen", "Geräte-Funktion (Zifferblatt/Screen) ohne Kundenangabe"
+    if X_FESTGRAVUR.search(titel) and treffer == ["gravur"] and "festgravur" not in aus:
+        return "belassen", "festes Motiv im Glas oder im Leder, keine Kundenangabe"
     if X_ZUBEHOER.search(titel) and "zubehoer" not in aus:
         return "belassen", "Zubehör FÜR ein personalisiertes Teil, selbst nicht personalisiert"
     if buchstaben_waehlbar(p.get("options")) and "buchstaben" not in aus:
@@ -607,10 +633,26 @@ def selbsttest():
                   "Photon Gesichtsmaske", "Baby- und Kleinkind-Set mit Monogramm", "Buchstaben-Armband aus Edelstahl", "Retro Haarschneider – Präzision für Ölfrisuren & Gravuren",
                   "Kristallkugel Luminous Galaxy 3D Laser Gravur", "Herzfotoanhänger"]:
         gleich("kein Versprechen: " + titel[:40], v(titel), None)
+    gleich("auf Wunsch mit Zubehör ist keine Personalisierung", [v("Duftöl-Set mit 6 Flaschen, auf Wunsch mit Luftbefeuchter"), v("Kissen nach Wunsch bestickt")], [None, "draft"])
+    gleich("festes Motiv und trotzdem personalisiert", v("Personalisierte Kristallkugel mit Gravur"), "draft")
+    # 2b) Geburtsstein-Schmuck (28.12.2026, 57 Artikel im Bestand gelesen)
+    st = lambda titel, *opt: urteil(_p("x-stein", titel, options=[{"name": a, "values": list(b)} for a, b in opt]))[0]  # noqa: E731
+    metall, zahl, mon = ("Farbe", ["Silber", "Gold", "Roségold"]), ("Modell", ["1 Geburtsstein", "2 Geburtssteine", "3 Geburtssteine"]), ("Ausführung", ["Januar", "2 Monate", "März", "April", "Mai", "Juni", "Juli"])
+    gleich("nur Zahl der Steine", st("Kupfer-Zirkon Ring", metall, zahl), "draft")
+    gleich("nur Metall und Ringgrösse", st("Minimalistischer Geburtsstein-Ring", metall, ("Ringgrösse", ["49 mm (US 5)", "52 mm (US 6)", "54 mm (US 7)", "57 mm (US 8)", "60 mm (US 9)", "62 mm (US 10)"])), "draft")
+    gleich("englische Lieferantenwerte", st("Persönlicher Steinring", ("Farbe", ["Bicolor-2 birthstones", "Gold-3 birthstones"])), "draft")
+    gleich("ohne jede Auswahl", st("Geburtsstein-Blumenring für Mütter", ("Title", ["Default Title"])), "draft")
+    gleich("Monat wählbar", st("Armband mit Geburtsstein", metall, mon), None)
+    gleich("Steinfarbe wählbar", st("Geburtsstein-Halskette", metall, ("Modell", ["Dunkelgrün", "Tiefrot", "Seeblau", "Pink", "Hellgelb"])), None)
+    gleich("vier Farben reichen nicht", st("Geburtsstein-Halskette", metall, ("Modell", ["Dunkelgrün", "Tiefrot", "Seeblau", "Pink"])), "draft")
+    gleich("fester Stein im Titel", [st("Ring mit Amethyst, Geburtsstein im Februar", metall), st("Dezember-Geburtsstein-Kette", metall)], [None, None])
+    gleich("Schmuck ohne Geburtsstein", st("Ring mit Zirkonia", metall, ("Modell", ["1 Stein", "2 Steine"])), None)
+    gleich("nur im Pool", urteil(_p("x-stein", "Geburtsstein-Ring", options=[], tags=["andere"]))[0] if True else None, "aussen")
     # 3) Ausnahmen — je Köder, in dem NUR diese Bedingung entscheidet (Mutationsprobe unten)
     kod = {
         "werkzeug": _p("koeder-werkzeug", "Lötkolben-Set mit 26 Gravurköpfen"),
         "geraet": _p("koeder-geraet", "Smartwatch mit personalisierbarem Zifferblatt"),
+        "festgravur": _p("koeder-festgravur", "Kristallkugel mit 3D-Lasergravur auf Holzsockel"),
         "zubehoer": _p("koeder-zubehoer", "Nylon-Hundeleine für personalisiertes Halsband"),
         "buchstaben": _p("koeder-buchstaben", "Initialen-Halskette mit Zirkonia · Buchstaben-Anhänger", options=[{"name": "Variante", "values": [chr(65 + i) for i in range(26)]}]),
         "belassen": _p("armband-just-breathe-edelstahl", "Armband «Just Breathe» · Edelstahl mit Gravur"),

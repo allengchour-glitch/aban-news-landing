@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """texte_von_hand.py — von Hand (oder nach Bildprüfung) geschriebene Produkttexte sicher in den Shop bringen (28.12.2026).
 
-Eine Zeile JSON je Artikel: {"id", "titel"?, "kopf"?, "punkte"?: [..], "wissen"?: [[Stichwort, Satz], ..], "seo_titel"?, "seo_text"?, "ersetzen"?: [[alt, neu], ..]}
+Eine Zeile JSON je Artikel: {"id", "titel"?, "kopf"?, "punkte"?: [..], "wissen"?: [[Stichwort, Satz], ..], "seo_titel"?, "seo_text"?, "ersetzen"?: [[alt, neu], ..], "nur_tags"?: true}
  · Der Text wird immer frisch gelesen (nie aus einem Export). Ersetzt wird nur der Textkopf: alles vor dem Faktenblock, dem Sorglos-Kasten oder «Versand & Lieferung». Der Lieferzeit-Balken bleibt.
  · Steht im alten Kopf eine Tabelle oder ein Bild, bricht der Artikel ab («von Hand»), damit keine Grössentabelle verloren geht; mit "tabelle_weg": true gewollt.
  · Vorher Sicherung nach dropship/texte-von-hand/sicherung.jsonl, danach Rücklesen. Zweiter Lauf = «schon so».
@@ -76,6 +76,11 @@ def pruefe(z):
     return f
 
 
+def marke(t):
+    """Suchtitel mit genau EINER Marke am Ende (28.12.2026: 37 Artikel trugen «| LuxeStyle CH | LuxeStyle CH», weil die Eingabezeile sie schon enthielt)."""
+    return re.sub(r"(?:\s*[|–-]\s*LuxeStyle(?:\s*CH)?)+\s*$", "", t).strip() + " | LuxeStyle CH"
+
+
 def lauf(zeilen, gql, scharf, melde=print):
     n = {"geschrieben": 0, "offen": 0, "gleich": 0, "von Hand": 0, "Fehler": 0}
     for z in zeilen:
@@ -87,8 +92,8 @@ def lauf(zeilen, gql, scharf, melde=print):
         if grund or f:
             n["von Hand"] += 1; melde(f"  ↷ {z['id']} {p['title'][:50]}: {grund or ', '.join(f)}"); continue
         soll = {"title": z.get("titel") or p["title"], "descriptionHtml": text,
-                "seo": {"title": (z["seo_titel"] + " | LuxeStyle CH") if z.get("seo_titel") else p["seo"]["title"], "description": z.get("seo_text") or p["seo"]["description"]}}
-        norm = lambda h: re.sub(r"\s+", "", H.unescape(re.sub(r"<[^>]+>", "", h or "")))
+                "seo": {"title": marke(z["seo_titel"]) if z.get("seo_titel") else p["seo"]["title"], "description": z.get("seo_text") or p["seo"]["description"]}}
+        norm = (lambda h: OHNE(H.unescape(h or ""))) if z.get("nur_tags") else (lambda h: re.sub(r"\s+", "", H.unescape(re.sub(r"<[^>]+>", "", h or ""))))   # nur_tags: der Text bleibt gleich, nur das HTML ändert sich
         gleich = lambda q: q["title"] == soll["title"] and norm(q["descriptionHtml"]) == norm(text) and q["seo"]["title"] == soll["seo"]["title"] and q["seo"]["description"] == soll["seo"]["description"]
         if gleich(p):
             n["gleich"] += 1; continue
@@ -120,6 +125,8 @@ def selbsttest():
         nonlocal n
         n += 1
         if not x: F.append(name)
+    ok("Marke einmal", [marke("Ring"), marke("Ring | LuxeStyle CH"), marke("Ring | LuxeStyle"), marke("Ring | LuxeStyle CH | LuxeStyle CH")] == ["Ring | LuxeStyle CH"] * 4)
+    ok("Marke im Titel bleibt", marke("LuxeStyle Tasche") == "LuxeStyle Tasche | LuxeStyle CH")
     z = {"id": "1", "kopf": "Neu.", "punkte": ["a"], "wissen": [["SIM", "nötig"]]}
     fakten, kasten, versand = '<div class="ls-produktdetails"><p>F</p></div>', '<div style="background:#f7faf7;">S</div>', "<h3>Versand &amp; Lieferung</h3><p>V</p>"
     for name, ende in (("Fakten", fakten + kasten), ("Kasten", kasten), ("Versand", versand)):

@@ -11,6 +11,9 @@ REGELN (jede nur mit Beleg im Titel oder in der Schreibweise, sonst bleibt der W
   kissen     vier Ziffern + cm = zwei runde Kissenmasse (30–90) → «30×50 cm»; sechs Ziffern + cm = zwei Masse von 100 bis 300 → «132×160 cm»
   uhr        Folge aus Apple-Watch-Grössen + mm → «38/40/41 mm»
   rosa       «Powder/Puder/Pulver» als Farbe ist CJs Übersetzung von 粉 = Rosa (61 Artikel berichtigt 28.12.); nie bei Kosmetik, Nagelware und echten Pulvern
+  ring       «7», «No 7», «US7» beim Fingerring → «7 (Umfang 54 mm)», Option «Ringgrösse»: Schweizer Ringe tragen den Umfang in mm. Nur wenn alle Zahlen zwischen 4 und 14 liegen
+             und die kleinste höchstens 8 ist (US-Reihe); chinesische Reihen (9–20) und Durchmesser (15–19) bleiben für die Hand
+  spanne     «135 to 165cm» → «135–165 cm»
   uhrfarbe   «Weiss X Weiss X G» = Armband × Gehäuse × Zifferblatt (21 Uhren am Bild geprüft 28.12.), «G/Gramm» = Schwarz, «Weiss» am Metallband = Silber
 Heisst die Option «Gewicht/Volumen/Inhalt» und sind alle Werte Speichergrössen, heisst sie danach «Speicher».
 
@@ -26,6 +29,7 @@ SP_TITEL = re.compile(r"\bssd\b|usb-?\s?stick|speicher|mp3|mp4|flash|festplatte|
 SP_ZAHL = r"(?:4|8|16|32|64|128|256|512|1024|60|120|240)"
 SP = re.compile(rf"(?<![\w.,×])({SP_ZAHL}) ?g(?=$|[\s·,)/+-])", re.I)
 RAM = re.compile(r"^([1-9]|1[0-6]) (?=(?:16|32|64|128|256|512) ?gb?\b)", re.I)          # «2 16g Schwarz» = 2 GB Arbeitsspeicher + 16 GB
+RAM_TO = re.compile(r"(?<![\d.,])([1-9]|1[0-6]) ?to ?(16|32|64|128|256|512) ?gb?(?![a-zäöü])", re.I)
 MPIX = re.compile(r"(?<![\d.,])(\d{1,2}) ?millions?(?: pixels?)?\b(?!en)", re.I)
 UHR = re.compile(r"(?<!\d)((?:38|40|41|42|44|45|46|49){2,4}) ?mm\b", re.I)
 KISSEN = re.compile(r"(?<![\d.,×x])([3-9][05])([3-9][05]) ?cm\b", re.I)
@@ -68,6 +72,44 @@ def uhrfarbe(titel, werte):
     return aus
 
 
+RING_JA = re.compile(r"(?<![a-zäöü])(?:(?:finger|siegel|verlobungs|ehe|trau|partner|herren|damen|herz|statement|moissanit|natur|edel|stein|paar|smart|zirkonia?|perlen|band|birthstone|geburtsstein)*-?ring(?:e|s|set|-set)?)(?![a-zäöü])", re.I)
+RING_NEIN = re.compile(r"ohr|schl[üu]ssel|sicherung|gymnastik|sandale|zehen|sticker|beiss|teeth|schwimm|dichtung|serviette|vorhang|gardin|o-ring|d-ring|ringlicht|ring ?light|halter|zange|werkzeug|fessel|nasen|septum|piercing|boxring|stick|karabiner|binder|ordner|hantel|fitness|yoga|pilates", re.I)
+US_UMFANG = {4: 47, 5: 49, 6: 52, 7: 54, 8: 57, 9: 60, 10: 62, 11: 65, 12: 67, 13: 70, 14: 72}      # US-Ringgrösse → Innenumfang in mm (US 7 = 54.4)
+RZ = re.compile(r"(?:US ?|Nr\.? ?|No\.? ?|Grösse ?|Size ?|#)?(\d{1,2})", re.I)
+RING_FEST = re.compile(r"verstellbar|adjustable.*|offen|freie grösse|einheitsgrösse", re.I)
+
+
+def ringgroesse(titel, name, werte):
+    """{alt: neu} für die US-Reihe eines Fingerrings, sonst {}."""
+    if name not in ("Grösse", "Ringgrösse", "Ausführung", "Variante") or not RING_JA.search(titel or "") or RING_NEIN.search(titel or ""):
+        return {}
+    z = {w: RZ.fullmatch(w.strip()) for w in werte}; n = [int(m[1]) for m in z.values() if m]
+    if not n or min(n) > 8 or any(k not in US_UMFANG for k in n) or any(not m and not RING_FEST.fullmatch(w.strip()) for w, m in z.items()):
+        return {}
+    if len(n) < 2 and len(werte) > 1:
+        return {}
+    return {w: f"{int(m[1])} (Umfang {US_UMFANG[int(m[1])]} mm)" if m else "Verstellbar" for w, m in z.items() if m or w != "Verstellbar"}
+
+
+SPANNE = re.compile(r"(?<![\d.,])(\d+(?:[.,]\d+)?) ?to ?(\d+(?:[.,]\d+)?) ?((?:[cm]m|kg|g|ml|m|l)(?![a-zäöü])|CM|MM|KG|ML|L|M)(?![a-zäöü])", re.I)
+BABY = re.compile(r"baby|kleinkind|neugeboren|strampler|\bbody|bodys?uit|kinder|m[äa]dchen|jungen|kleid|mutter|familie|partnerlook|schlafsack|socken|anzug|overall", re.I)
+
+
+def spanne(w, titel=""):
+    """«135 to 165cm» → «135–165 cm»; «3to6M» am Kinderkleid = 3–6 Monate; fallende Spannen («200 to 90») und grosses M ausserhalb der Kinderkleidung bleiben."""
+    def eins(m):
+        a, b, e = m[1], m[2], m[3]
+        if float(a.replace(",", ".")) >= float(b.replace(",", ".")):
+            return m[0]
+        if e in "mM":
+            if BABY.search(titel or "") and "." not in a + b and int(b) <= 36:
+                return f"{a}–{b} Monate"
+            if e == "M":
+                return m[0]
+        return f"{a}–{b} {e.lower()}"
+    return SPANNE.sub(eins, w)
+
+
 def neu(titel, werte):
     """{alt: neu} für die Werte einer Option."""
     uf = uhrfarbe(titel, werte)
@@ -76,7 +118,8 @@ def neu(titel, werte):
     aus = {}; sp_ok = bool(SP_TITEL.search(titel or ""))
     andere = {m[1] for w in werte for m in SP.finditer(w)} | {m[1] for w in werte for m in re.finditer(rf"(?<!\d)({SP_ZAHL}) ?gb\b", w, re.I)}
     for w in werte:
-        n = UHR.sub(lambda m: "/".join(re.findall(r"\d\d", m[1])) + " mm", w)
+        n = RAM_TO.sub(r"\1 + \2 GB", w) if sp_ok else w                                      # «2to16g» = 2 GB Arbeitsspeicher + 16 GB, keine Spanne
+        n = UHR.sub(lambda m: "/".join(re.findall(r"\d\d", m[1])) + " mm", spanne(n, titel))
         n = KISSEN.sub(r"\1×\2 cm", n); n = GROSS.sub(r"\1×\2 cm", n)
         if not PUDER_WARE.search(titel or "") and not re.search(r"[a-zäöü](?:es|er|en) (?:pulver|puder)\b", n, re.I):   # «Blaues Pulver» braucht einen Menschen (Blau / Rosa)
             n = ROSA.sub("Rosa", n)
@@ -92,7 +135,8 @@ def plan(titel, optionen):
     """optionen = [{name, values}] → [(Name, neuer Name, {alt: neu})]; Zusammenfallen zweier Werte → Option bleibt unverändert."""
     P = []
     for o in optionen or []:
-        a = neu(titel, o["values"])
+        rg = ringgroesse(titel, o["name"], o["values"])
+        a = rg or neu(titel, o["values"])
         if not a:
             continue
         fertig = [a.get(w, w) for w in o["values"]]
@@ -101,6 +145,8 @@ def plan(titel, optionen):
         name = o["name"]
         if name in ("Gewicht", "Volumen", "Inhalt", "Grösse") and all(re.fullmatch(rf"{SP_ZAHL} GB|Kein Speicher|Ohne Karte", x.replace("16GB", "16 GB")) for x in fertig):
             name = "Speicher"
+        if rg and not any(x["name"] == "Ringgrösse" for x in optionen if x is not o):
+            name = "Ringgrösse"
         P.append((o["name"], name, a))
     return P
 
@@ -168,7 +214,23 @@ def selbsttest():
     ok("gleiche Namen → alle drei Teile", neu("Quarzuhr mit Lederarmband", ["Rot X Gold X Blau", "Rot X G X Blau"]), {"Rot X Gold X Blau": "Band Rot, Gold, Blatt Blau", "Rot X G X Blau": "Band Rot, Schwarz, Blatt Blau"})
     ok("unbekannte Farbe → nichts anfassen", neu("Herrenuhr", ["G X Rosa X G", "Kex X Jin X Bai"]), {})
     ok("keine Uhr, Grösse XXL", [neu("Kissen", ["G X G X G"]), neu("Herrenuhr", ["XXL", "XXXL"]), neu("Wanduhr", ["G X G X G"]), neu("Armband für Apple Watch, passt zur Uhr", ["G X G X G"])], [{}, {}, {}, {}])
-    print("EINHEITEN-SELBSTTEST", "OK (25 Fälle)" if not F else f"{F} FEHLER"); return F
+    r = lambda t, w, n="Grösse": plan(t, [{"name": n, "values": w}])
+    ok("Ring US-Reihe", r("Statement-Ring Zirkonia · Grosser Kristall", ["No 6", "No 7", "US8", "9"]), [("Grösse", "Ringgrösse", {"No 6": "6 (Umfang 52 mm)", "No 7": "7 (Umfang 54 mm)", "US8": "8 (Umfang 57 mm)", "9": "9 (Umfang 60 mm)"})])
+    ok("Ring mit verstellbarer Ausführung", r("Hao Stone Herzring für Damen", ["5", "Adjustable Opening", "14"]), [("Grösse", "Ringgrösse", {"5": "5 (Umfang 49 mm)", "Adjustable Opening": "Verstellbar", "14": "14 (Umfang 72 mm)"})])
+    ok("Ring schon umgestellt", r("Herz-Ring", ["6 (Umfang 52 mm)", "7 (Umfang 54 mm)"], "Ringgrösse"), [])
+    ok("chinesische Reihe und Durchmesser bleiben", [r("Ring mit Moissanit", ["9", "10", "20"]), r("Breiter Ring", ["16", "17", "18"]), r("Ring mit Moissanit", ["9", "10", "12"]), r("Smarter Ring", ["7", "15"])], [[], [], [], []])
+    ok("kein Fingerring", [r(t, ["6", "7", "9"]) for t in ("Sicherungsringzangen-Set", "Ohrringe mit Perle", "Römersandale mit D-Ring", "Zehenring-Sandale", "Federring", "Handy-Ringhalter")], [[]] * 6)
+    ok("fremder Wert daneben → Hand", r("Herz-Ring", ["6", "7", "Rot"]), [])
+    ok("Ring mit einer einzigen Grösse", r("Herren-Ring", ["8"]), [("Grösse", "Ringgrösse", {"8": "8 (Umfang 57 mm)"})])
+    ok("Ringgrösse gibt es schon → Name bleibt", plan("Herz-Ring", [{"name": "Grösse", "values": ["6", "7"]}, {"name": "Ringgrösse", "values": ["A"]}]), [("Grösse", "Grösse", {"6": "6 (Umfang 52 mm)", "7": "7 (Umfang 54 mm)"})])
+    ok("andere Option am Ring bleibt", r("Herz-Ring", ["6", "7"], "Farbe"), [])
+    ok("doppelt nach der Umstellung → unverändert", r("Smart Ring", ["7", "Grösse 7", "8"]), [])
+    ok("Spanne", neu("Sofabezug", ["L 135 to 165cm", "XL 165 to200cm", "1.5to2 m", "2 bis 4 cm", "90 to 60 cm", "Back to 2 cm", "3 to 5L"]), {"L 135 to 165cm": "L 135–165 cm", "XL 165 to200cm": "XL 165–200 cm", "1.5to2 m": "1.5–2 m", "3 to 5L": "3–5 l"})
+    ok("Monate statt Meter", neu("Baby-Body mit Stickerei", ["Schwarz E-3to6M", "Rot-9 to 12m", "0to3M"]), {"Schwarz E-3to6M": "Schwarz E-3–6 Monate", "Rot-9 to 12m": "Rot-9–12 Monate", "0to3M": "0–3 Monate"})
+    ok("Meter bleiben Meter", neu("Bettwäsche-Set", ["1.5 to1.8m", "3to6M"]), {"1.5 to1.8m": "1.5–1.8 m"})
+    ok("Arbeitsspeicher mit «to»", neu("Smartwatch Armband", ["Schwarz 2to16g", "Silber 4to64GB", "Grün 16 GB"]), {"Schwarz 2to16g": "Schwarz 2 + 16 GB", "Silber 4to64GB": "Silber 4 + 64 GB"})
+    ok("Gewichtsspanne bleibt Gewicht", neu("Hundefutter-Spender", ["2 to 16kg"]), {"2 to 16kg": "2–16 kg"})
+    print("EINHEITEN-SELBSTTEST", "OK (40 Fälle)" if not F else f"{F} FEHLER"); return F
 
 
 def main():
