@@ -784,6 +784,8 @@ Kassentest Geschenkkarte: Warenkorb zeigt = ... ; Kasse Lieferart = ... ; Zahlar
 
 ### Rechtsurteil Hunde-P-Ketten (TSchV Art. 76): 7 Produkte aktiv (4 gemeldete plus 3) (`p_ketten_urteil`)
 
+**✅ ERLEDIGT 28.12.2026:** Alle Halsbänder ohne Zugstopp, Stachelhalsbänder und reinen Kettenleinen sind aus dem Verkauf (14 Artikel, TSchV Art. 73 und 76, `dropship/verkaufsverbot-2812/tierschutz.tsv`). Drei Stoffhalsbänder und vier Retrieverleinen haben einen Zugstopp und bleiben. Neue Ware sperrt das Import-Tor, den Bestand prüft `verkaufsverbot_wache.py` täglich. Du musst nichts entscheiden.
+
 1. Entscheide, ob die Ketten-Halsbänder vorsorglich in den Entwurf gehen. Standardvorschlag: JA, die 4 reinen Ketten und Korrekturketten (Hundehalsband P-Kette, Reflektierendes P-Kettenhalsband, P-Kette aus Edelstahl, Halblederhalsband mit Edelstahl-Kette) in den Entwurf; die 2 Nylon-Leinen und das Rindsleder-Halsband bleiben aktiv, bis geklärt ist, ob ein Stopp eingebaut ist (die Sitzung liest dazu die CJ-Daten).
 2. Grund: Ein Zughalsband ohne Stopp ist nach Auskunft der Tierschutzstellen in der Schweiz verboten, ein Verstoss trifft dich als Verkäufer (Ruf, Tierschutz, mögliche Anzeige); der Umsatz der Produkte ist nicht gemessen und klein.
 3. Optional, wenn du ein verbindliches Urteil willst: schreibe dem Bundesamt für Lebensmittelsicherheit und Veterinärwesen (Fachinformation Hunde: https://www.blv.admin.ch/de/hunde) oder dem Kantonstierärztlichen Dienst deines Kantons und frage, ob Slip-Ketten und Halbwürger ohne Stopp nach Art. 76 TSchV verkauft werden dürfen.

@@ -422,7 +422,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   if (imgs.length < 2) { console.log('✗ zu wenig Bilder:', item); continue; }
   const feats = (d.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs): englischer CJ-Name UND Beschreibung, vor der Text-KI; Treffer = nicht anlegen, quittieren, melden.
-  { const db = datenblattTor({ name: d.productNameEn || '', text: d.description || '' });
+  { const db = datenblattTor({ name: [d.productNameEn, d.productName].filter(Boolean).join(' | '), text: d.description || '' });
     if (db) { console.log('  ⛔ skip(datenblatt)', db.regel, '|', String(d.productNameEn || '').slice(0, 60), '|', db.stelle.slice(0, 90)); datenblattMelden('cj_sku_import', pid, db, d.productNameEn || ''); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
   // 👁️ 22.12.2026 Bildfrage (automation/lib/bild_frage.mjs) VOR dem Text, wie in cj_category_fill. Vertagt = Auftrag bleibt offen (wie «keine Texte»).
   const bf = await bildFrage({ imgs, nameEn: d.productNameEn || val, d, kat: d.categoryName || '', feats, importer: 'cj_sku_import', pid });

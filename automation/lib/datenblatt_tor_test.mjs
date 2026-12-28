@@ -26,6 +26,7 @@ if (process.argv.includes('--mutation')) {
     ['Kleinschreibung', 'lib/datenblatt_tor.mjs', '.trim().toLowerCase()', '.trim()'], ['Striche', 'lib/datenblatt_tor.mjs', "replace(/[‐‑‒–−]/g, '-')", "replace(/#/g, '-')"], ['alle Gruppen nötig', 'lib/datenblatt_tor.mjs', 'm.every(Boolean)', 'm.some(Boolean)'],
     ['Meldung', 'lib/datenblatt_tor.mjs', 'fs.appendFileSync(datei', 'void (datei'], ['Fehler der Meldung gefangen', 'lib/datenblatt_tor.mjs', 'catch { return false; }', 'catch (e) { throw e; }'], ['Leser meldet Anzahl', 'lib/datenblatt_tor.mjs', '{ geprueft: n }', '{ x: n }'],
     ...IMPORTER.flatMap(f => [[f + ': Aufruf weg', f + '.mjs', 'datenblattTor({', 'nichts({'], [f + ': kein continue', f + '.mjs', /(datenblattMelden\([^\n]*?)continue;/, '$1'], [f + ': keine Quittung', f + '.mjs', /(⛔ skip\(datenblatt\)[^\n]*?)fs\.appendFileSync\(LEDGER/, '$1void (LEDGER'], [f + ': keine Meldung', f + '.mjs', /datenblattMelden\('/, "nichts('"],
+      [f + ': ohne chinesischen Namen', f + '.mjs', /(datenblattTor\(\{[^\n]*?), ?d\.productName\]/, '$1]'],
       [f + ': ohne Beschreibung', f + '.mjs', /(datenblattTor\(\{[^\n]*?)text: ?d\.description/, "$1text:''"]])];
   for (const [name, datei, a, b] of M) {
     const d = fs.mkdtempSync(join(os.tmpdir(), 'datenblatt_')); fs.mkdirSync(join(d, 'lib')); fs.cpSync(join(WURZEL, 'data', 'datenblatt_regel.json'), join(d, 'data', 'datenblatt_regel.json'));
@@ -58,6 +59,7 @@ for (const f of IMPORTER) {
   ok(f + ': Import', /import \{ datenblattTor, melden as datenblattMelden \} from '\.\/lib\/datenblatt_tor\.mjs'/.test(s));
   ok(f + ': nach der Detailabfrage, vor der Text-KI und vor dem Anlegen', i > s.indexOf('const feats') && i < s.search(/\bg ?= ?await (?:gemini|groq)\(/) && i < s.search(/descriptionHtml:/));
   ok(f + ': Name und Beschreibung', /datenblattTor\(\{ ?name:[^\n]*productNameEn[^\n]*text: ?d\.description/.test(s));
+  ok(f + ': chinesischer Name dabei', /datenblattTor\(\{ ?name: ?\[[^\]\n]*\bd\.productName\]/.test(s));   // 28.12.2026: «P链», «止吠器», «甲油胶» stehen nur dort
   ok(f + ': Ledger, Meldung, continue', /fs\.appendFileSync\(LEDGER/.test(zeile) && new RegExp(`datenblattMelden\\('${f}'`).test(zeile) && /continue;/.test(zeile));
 }
 console.log(`Datenblatt-Tor-Selbsttest: ${n - fehler}/${n} ok`); process.exit(fehler ? 1 : 0);

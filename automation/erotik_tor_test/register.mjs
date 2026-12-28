@@ -9,7 +9,7 @@ const antwort = (obj, status = 200) => new Response(JSON.stringify(obj), { statu
 const detail = (pid) => {
   const p = SZ.liste.find((x) => x.pid === pid) || SZ.einzel?.find((x) => x.pid === pid);
   if (!p) return null;
-  return { pid: p.pid, productNameEn: p.detailName || p.productNameEn, categoryName: p.categoryName || '', sellPrice: p.sellPrice, productType: 'ORDINARY_PRODUCT',
+  return { pid: p.pid, ...(p.productName ? { productName: p.productName } : {}), productNameEn: p.detailName || p.productNameEn, categoryName: p.categoryName || '', sellPrice: p.sellPrice, productType: 'ORDINARY_PRODUCT',
     productWeight: p.productWeight || '120', packingWeight: p.productWeight || '140', description: p.description || '<p>Material: PU. Package includes 1 piece.</p>',
     productImageSet: ['https://cf.cjdropshipping.com/pruef/' + p.pid + '_1.jpg', 'https://cf.cjdropshipping.com/pruef/' + p.pid + '_2.jpg', 'https://cf.cjdropshipping.com/pruef/' + p.pid + '_3.jpg'],
     productImage: 'https://cf.cjdropshipping.com/pruef/' + p.pid + '_1.jpg',

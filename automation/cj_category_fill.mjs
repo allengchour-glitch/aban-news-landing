@@ -809,7 +809,7 @@ for(const [cat,label] of grp.cats){
    }
    const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
    // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs): englischer Name UND Beschreibung, vor der Text-KI (spart sie) und vor dem DRY-Ausstieg; Ledger und Meldung nur scharf.
-   { const db=datenblattTor({name:[nm,d.productNameEn].filter(Boolean).join(' | '), text:d.description||''});
+   { const db=datenblattTor({name:[nm,d.productNameEn,d.productName].filter(Boolean).join(' | '), text:d.description||''});
      if(db){ console.log('  ⛔ skip(datenblatt)', db.regel, '|', nm.slice(0,60), '|', db.stelle.slice(0,90)); if(!DRY){ datenblattMelden('cj_category_fill',p.pid,db,nm); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
    // 04.10.2026: CJ-Kategorie mitgeben — der Texter sieht kein Bild; «Down Jackets» verhindert «Kissenmantel» (Sichtprüfung 1'645 Neuimporte: 221 falsche Warenwörter).
    const katVoll=[grp.kat, d.categoryName||p.categoryName||''].filter(Boolean).join(' · CJ-Kategorie: ');

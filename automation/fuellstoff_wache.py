@@ -76,6 +76,13 @@ M = "mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{status} 
 T = "mutation($i:ID!,$t:[String!]!){%s(id:$i,tags:$t){userErrors{message}}}"
 
 
+def auf_entwurf(gql, gid, tags):
+    """Tags setzen, dann Entwurf → (True, '') nur wenn Shopify den Entwurf bestätigt. Der Tag kommt zuerst: ein Entwurf ohne Tag könnte wiederbelebt werden."""
+    t = gql(T % "tagsAdd", {"i": gid, "t": tags})["tagsAdd"]["userErrors"]
+    r = gql(M, {"p": {"id": gid, "status": "DRAFT"}})["productUpdate"]
+    return (not t and not r["userErrors"] and r["product"]["status"] == "DRAFT"), t or r["userErrors"]
+
+
 def lauf(name, urteil, selbsttest, sperrtag, freitag, ledger, fragen=None):
     """Gemeinsamer Lauf der Verkaufssperren (FUELLSTOFF, MOBILFUNK): Export lesen, Treffer live nachlesen, Entwurf + Sperrtag, Ledger, Schlusszeile. fragen(p) → Grund: nur melden."""
     def merken(pid, aktion, titel):
@@ -120,13 +127,11 @@ def lauf(name, urteil, selbsttest, sperrtag, freitag, ledger, fragen=None):
                 offen += 1
                 print(f"  {p['id'].split('/')[-1]} {u}: {p['title'][:80]}")
                 continue
-            t = gql(T % "tagsAdd", {"i": p["id"], "t": [sperrtag]})["tagsAdd"]["userErrors"]
-            r = gql(M, {"p": {"id": p["id"], "status": "DRAFT"}})["productUpdate"]
-            ok = not t and not r["userErrors"] and r["product"]["status"] == "DRAFT"
+            ok, was = auf_entwurf(gql, p["id"], [sperrtag])
             weg += ok
             fehler += not ok
             merken(p["id"], f"entwurf:{u}" if ok else "FEHLER", p["title"])
-            print(f"  {p['id'].split('/')[-1]} → Entwurf ({u}): {p['title'][:70]}" if ok else f"  FEHLER {p['id']} {t or r['userErrors']}")
+            print(f"  {p['id'].split('/')[-1]} → Entwurf ({u}): {p['title'][:70]}" if ok else f"  FEHLER {p['id']} {was}")
     unklar = 0
     for k in range(0, len(offene), 50):
         for p in gql(Q, {"i": offene[k:k + 50]})["nodes"]:

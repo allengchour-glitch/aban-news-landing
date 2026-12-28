@@ -56,9 +56,21 @@ export function mobilfunkTor(titel, text) {
   return a ? `nur ${a[0]}` : s ? `${s[0]} ohne Netzangabe` : '';
 }
 
+// Eigene Ergänzung (28.12.2026): Netzgeräte, die nur 110–127 V vertragen oder nur einen fremden Stecker haben (Schweiz: 230 V). Regel data/netzspannung_regel.json = automation/netzspannung_wache.py (Bestand)
+let VOLT = null;
+/** → «nur 110V» / «nur US plug» oder ''. Titel und Text (deutsch und CJ), Ausführungen. Mit EU-Ausführung, Akku, USB oder Fahrzeugstrom frei. */
+export function netzspannungTor(titel, text, varianten = []) {
+  VOLT ||= (r => Object.fromEntries(['v110', 'v220', 'eu', 'ohne_netz', 'fremdstecker'].map(k => [k, new RegExp(r[k], 'i')])))(JSON.parse(fs.readFileSync(new URL('../data/netzspannung_regel.json', import.meta.url), 'utf8')));
+  const strich = (x) => x.replace(/[‐‑‒–−]/g, '-'), t = strich(`${titel ?? ''} | ${String(text ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\s+/g, ' ').trim()}`), alles = t + ' | ' + strich((varianten || []).join(' | '));
+  const v = t.match(VOLT.v110), f = t.match(VOLT.fremdstecker);
+  if (v && !VOLT.v220.test(t)) return VOLT.eu.test(alles) || VOLT.ohne_netz.test(alles) ? '' : `nur ${v[0]}`;
+  if (f && !v && !VOLT.eu.test(alles.replace(/1[0-2]0\s*v?\s*-?\s*2[2-6]0\s*v?/gi, '')) && !/batterie|akku|batter(?:y|ies)|\busb-kabel/i.test(t)) return `nur ${f[0]}`;
+  return '';
+}
+
 /** Darf die Ware gar nicht angelegt werden? → «kennung: Grund» oder ''. Fällt die Regel aus, wird NICHT angelegt (rechtlich heikel ist teurer als ein verlorener Import). */
 export function rechtTor({ titel = '', text = '', cjName = '', cjText = '', varianten = [] } = {}) {
-  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || layoutTor({ titel, cjName, varianten }) || figurTor(varianten) || (f => f && `fuellstoff: Kunststoff mit ${f} darf kein Lebensmittel berühren (BLV 2021/5)`)(fuellstoffTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `mobilfunk: ${f}, in der Schweiz nicht nutzbar`)(mobilfunkTor(titel, `${text} ${cjName} ${cjText}`)); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
+  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || layoutTor({ titel, cjName, varianten }) || figurTor(varianten) || (f => f && `fuellstoff: Kunststoff mit ${f} darf kein Lebensmittel berühren (BLV 2021/5)`)(fuellstoffTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `mobilfunk: ${f}, in der Schweiz nicht nutzbar`)(mobilfunkTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `netzspannung: ${f}, in der Schweiz sind es 230 V`)(netzspannungTor(titel, `${text} ${cjName} ${cjText}`, varianten)); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
 }
 /** Was am Namen stört → [Text …], leer = gut. Wirft nie. */
 export function namensMaengel(titel) {

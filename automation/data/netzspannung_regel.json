@@ -1,0 +1,48 @@
+{
+ "_": "Netzgeräte, die nur für 110–127 V gebaut sind oder nur einen fremden Stecker haben. Schweiz und Liechtenstein: 230 V. Eine Datei, zwei Leser: automation/netzspannung_wache.py (Bestand, deutscher Text + Ausführungen + Artikelnummer) und netzspannungTor in automation/lib/neuware_tore.mjs (CJ-Importer, vor dem Anlegen). Alle Muster ohne Gross/klein.",
+ "v110": "(?<![\\d.,])(?:1[0-2][05]\\s*(?:v(?:olt)?)?\\s*(?:-|bis|~|/|to)\\s*)?1(?:10|15|20|25|27)\\s*-?\\s*v(?:olts?)?(?![a-z]|-(?:ausschnitt|neck|kragen|form))",
+ "v220": "(?<!\\d)2(?:20|30|40|50)(?!\\d|\\s*(?:mm|cm|ml|g\\b|gr|w\\b|watt|lm|stk|stück|mah))|(?<!\\d)26[0-5]\\s*v",
+ "eu": "(?<![a-z])eu(?![a-z])|europ|euro-?stecker|german standard|deutsche[rnms]? (?:norm|stecker)|schweizer stecker|(?<!\\d)2[2-4]0\\s*v",
+ "ohne_netz": "akku|batterie|batter(?:y|ies)|wiederaufladbar|rechargeable|\\busb\\b|type-?c|(?<!\\d)(?:5|6|9|12|24)\\s*v\\b|\\bauto(?:s|motive)?\\b|fahrzeug|\\bcar\\b|solar|messbereich|messger|tester|multimeter|laderegler|spannungspr|wandler|transformator|converter|inverter|wechselrichter",
+ "fremdstecker": "(?<![a-z])(?:us|uk|au|cn|usa|britische[rnms]?|amerikanische[rnms]?|australische[rnms]?|chinesische[rnms]?|american|british|australian|chinese)[\\s-]*(?:standard[\\s-]*)?(?:netz)?(?:stecker|plug|gauge)",
+ "kanarien": {
+  "sperre": [
+   ["Elektrische Rundbürste für Locken", "Leistung von 50W und eine Spannung von 110V. Es wird mit einer Kabelverbindung gespeist.", "Hellgrün | Orange"],
+   ["Deckenleuchte Flur Modern", "Masse: 20 x 9 cm. Spannung: 110V", "Weiss | Grau"],
+   ["Runde Glas-Pendelleuchte", "Betrieb mit 110V Spannung", ""],
+   ["Lockenstab", "Nennleistung von 800 W und einer Nennspannung von 100 bis 125 V", ""],
+   ["Elektroherd", "Nennspannung: 110 V, Nennleistung: 500 W", "Black"],
+   ["Hair Dryer", "Voltage: 110-120V, Power 1000W", "Grey"],
+   ["Smart-Wecker", "arbeitet mit 120 Volt Netzstrom", ""],
+   ["Schnellladegerät für Mobiltelefone", "Reiseladegerät mit US-Stecker und Quick Charge", "Weiss | Schwarz"],
+   ["Schnellladegerät", "Reiseladegerät mit US-Stecker, für den weltweiten Einsatz (100-240V)", "Weiss"],
+   ["Smart Home Zentrale", "Inklusive UK-Stecker", ""],
+   ["Desk Fan", "Comes with American standard plug", ""]
+  ],
+  "ansehen": [
+   ["Popcorn-Maschine", "Leistung: 1200W; Spannung: 110V", "CJJJJTCF00854-Red-EU"],
+   ["Glätteisen", "Nennspannung von 110 Volt", "Schwarz-Lavendel EU"],
+   ["Teekocher", "Betrieb mit 110 V (US-Standard)", "220 V | Deutsch"],
+   ["Tischlampe mit Akku", "2000 mAh wiederaufladbarer Akku, arbeitet mit 110 V", ""],
+   ["Mini-Reiskocher fürs Auto", "Für 110V-Anschlüsse", "24 V | 12 V"],
+   ["Kabelloses Mikrofon", "Eingangsspannung: 110V, Integrierte Akkukapazität: 300mA", ""],
+   ["Faltbares E-Piano", "Netzteil (US-Stecker) oder drei AA 1.5V Batterien", ""]
+  ],
+  "frei": [
+   ["Haartrockner", "Spannung 220-240 V, 50 Hz, auch 110 V", ""],
+   ["Netzteil", "Eingang 100-240V, 50/60Hz", ""],
+   ["Netzteil", "Eingang AC 110V-220V", ""],
+   ["Ladegerät", "weltweit (110 V und 230 V)", ""],
+   ["Ladegerät", "Erhältlich mit EU-, UK- oder US-Stecker", ""],
+   ["Nachtlicht", "US-Standardstecker", "European plug"],
+   ["Ladegerät", "US-Stecker, 100-240V, Adapter für Europa dabei", ""],
+   ["Dampfglätter", "mit UK-Stecker, 220V", ""],
+   ["Solar-Laderegler 12V/24V", "verträgt am Eingang bis zu 100 V bei 25 °C", ""],
+   ["Kleid", "Länge 110 cm, V-Ausschnitt", "110 | 120"],
+   ["Wasserkocher", "Leistung 1100 W, 220V", ""],
+   ["Kinderpullover Grösse 110 V-Ausschnitt", "Baumwolle", ""],
+   ["Holz-Stecker-Set", "Steckspiel aus Holz", ""],
+   ["Sound Bar", "110 Vibrationen", ""]
+  ]
+ }
+}

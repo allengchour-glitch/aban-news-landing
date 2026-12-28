@@ -350,6 +350,82 @@
      "\\bhi-?fu (?:\\w+ )?(?:machine|device|instrument)\\b"
     ]
    ]
+  },
+  {
+   "n": "hund-zwanghalsband",
+   "grund": "Stachel-, Zug- oder Elektrohalsband, Bellstopper für Hunde (TSchV Art. 73 und 76)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:dogs?|pets?|pupp(?:y|ies)|canine)\\b",
+     "[狗犬宠]",
+     "\\bhunde?|haustier|welpe"
+    ],
+    [
+     "\\b(?:prong|pinch|choke|stimulation) (?:\\w+ ){0,2}(?:collars?|chains?)\\b",
+     "\\bp[- ]?(?:chain|rope)\\b",
+     "(?<!anti[- ])(?<!non[- ])\\bslip (?:lead|leash|collar|chain)\\b",
+     "p[链绳]|蛇链|扼流|刺激(?:项圈|链|颈圈)|尖头项圈",
+     "止吠|训狗器|电击项圈",
+     "\\b(?:remote|shock|electric|electronic)[- ](?:\\w+ ){0,3}(?:training (?:device|collar)|trainer|collar)\\b",
+     "\\b(?:anti[- ]?bark\\w*|(?:no|stop)[- ]bark\\w*|bark(?:ing)?[- ](?:stopper|control\\w*|collar|deterrent|device))\\b",
+     "stachel-?halsb|w[üu]rge-?halsb|\\bp-kette|elektro-?halsb|anti-?bell"
+    ]
+   ],
+   "nicht_name": [
+    "\\bwith stopper\\b|\\badjustable stopper\\b|限位|martingale|zugstopp|mit stopp",
+    "\\btoys?\\b|玩具|spielzeug",
+    "\\bgps\\b|tracker|locator|定位",
+    "\\bluminous\\b|\\bglow\\w*|\\bled (?:dog |pet )?collar|发光|leucht"
+   ]
+  },
+  {
+   "n": "tier-laser",
+   "grund": "Laserspielzeug für Tiere ohne Angabe der Laserklasse (V-NISSG)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:cats?|dogs?|pets?|kittens?)\\b",
+     "[猫狗犬宠]",
+     "\\bkatze|\\bhund|haustier"
+    ],
+    [
+     "\\blaser(?! ?-?(?:gra|stoff|muster|schnitt|cut|engrav))",
+     "激光|红外线(?!感应)",
+     "\\binfra(?:red|rot)(?! ?-?(?:sensor|induction|therm))"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:fountain|feeder|dispenser|litter|bowl|door|camera|clippers?|therapy|comb|heat\\w*)\\b|trinkbrunnen|futter|kamera|therapie|brille|sonnenbrille|cat[- ]?eye"
+   ]
+  },
+  {
+   "n": "nagelgel",
+   "grund": "UV-Nagelgel oder Gel-Nagellack ohne Angabe der Inhaltsstoffe (TPO in Kosmetik seit 1.9.2025 verboten, BLV 18.07.2025; Kantonslabor Basel: 79 % der geprüften Gele gesperrt)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bnails?\\b|\\bmanicure\\b",
+     "美甲|指甲|甲油|延长甲",
+     "nagel|nägel|maniküre",
+     "\\bpolygel|verlängerungsgel|\\bliner-gel|(?<![a-zäöü])gel[- ]lack"
+    ],
+    [
+     "(?<!silica )(?<!silicone )(?<![a-zäöü])gels?(?![a-zäöü])",
+     "\\buv (?:nail )?polish\\b|\\bpolish (?:glue|adhesive)\\b",
+     "\\bphototherapy (?:glue|plastic)\\b|\\bexten(?:sion|ded|der) glue\\b",
+     "甲油胶|光疗胶|光疗凝胶|延长胶|建构底胶|猫眼胶|芭比胶|指甲胶(?!水)|半固化",
+     "\\bsemi[- ]?cur(?:ed|ing)\\b|halb ?(?:aus)?gehärtet",
+     "(?:poly|aufbau|farb|nagel|verlängerungs|modellage|thermo|kristall|kleber|liner)-?gel\\b|(?<![a-zäöü])gel(?:nagel|nägel|lack)",
+     "\\buv(?:/led)?[- ](?:glitzer-?)?(?:nagellack|lack|harz)"
+    ]
+   ],
+   "streichen": [
+    "\\b(?:für|von|for) (?:alle |all |uv[- ]?|led |nail )*(?:gel\\S*|nagelgel)(?: (?:nail )?polish)?"
+   ],
+   "nicht_name": [
+    "\\bsoft[- ]?gel[- ](?:\\w+ )?tips\\b|\\bgel ?(?:pad|pillow|cushion|gloves?|socks?)\\b"
+   ]
   }
  ],
  "kanarien": [
@@ -1612,6 +1688,246 @@
    "HIFU für die Haut",
    "ultraschall-haut",
    "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Pet Stainless Steel Stimulation Collar Supplies",
+   "",
+   "hund-zwanghalsband",
+   "echt 15497427222913 (28.12.)"
+  ],
+  [
+   "14mm stainless steel titanium steel P chain dog chain",
+   "",
+   "hund-zwanghalsband",
+   "echt 15501062013313 (28.12.)"
+  ],
+  [
+   "Leather Dog Slip Lead for Training",
+   "",
+   "hund-zwanghalsband",
+   "gebaut (28.12.)"
+  ],
+  [
+   "Stainless iron drawstring | [\"不锈铁宠物牵引绳\",\"大型狗狗蛇链\"]",
+   "",
+   "hund-zwanghalsband",
+   "echt 15522167685505 (28.12.)"
+  ],
+  [
+   "Waterproof Smart Trainer | [\"遥控训狗器多种模式止吠器一拖二\"]",
+   "",
+   "hund-zwanghalsband",
+   "echt 15522447688065 (28.12.)"
+  ],
+  [
+   "Pet Waterproof Smart Trainer Remote Dog Training Device With Multiple Modes",
+   "",
+   "hund-zwanghalsband",
+   "echt 15522447688065 (28.12.)"
+  ],
+  [
+   "Rechargeable Dog Bark Stopper",
+   "",
+   "hund-zwanghalsband",
+   "gebaut (28.12.)"
+  ],
+  [
+   "Stachelhalsband für Hunde",
+   "",
+   "hund-zwanghalsband",
+   "gebaut (28.12.)"
+  ],
+  [
+   "Dog Leash Anti Slip Collar Handle",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Nylon Slip Lead Dog Leash with Stopper",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Electric Pet Trainer Ball Toy",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Pet Electronic Collar GPS Tracker",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Pet Electronic Luminous Dog Collar USB",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Stainless Steel Necklace P Chain for Men",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Adjustable Dog Collar Nylon",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Rechargeable Remote Control Cat Infrared Halter Collar",
+   "",
+   "tier-laser",
+   "echt 15496389919105 (28.12.)"
+  ],
+  [
+   "Halter Collar | [\"猫咪红外线挂脖项圈玩具人宠互动\"]",
+   "",
+   "tier-laser",
+   "echt 15496389919105 (28.12.)"
+  ],
+  [
+   "Elektrisches Katzenspielzeug mit Feder und Laser",
+   "",
+   "tier-laser",
+   "echt 15500515312001 (28.12.)"
+  ],
+  [
+   "Automatic Pet Water Fountain Infrared",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Cat Shaped Laser Engraved Pendant",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Laser Level for Construction",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Cat Feather Toy",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Gel Nail Polish Pens Set",
+   "",
+   "nagelgel",
+   "echt 15445299364225 (28.12.)"
+  ],
+  [
+   "Simple Home Nail Candy Gradient Color Change UV Polish",
+   "",
+   "nagelgel",
+   "echt 15497441968513 (28.12.)"
+  ],
+  [
+   "Painless Fast Nail Art Extension V Phototherapy Plastic Suit",
+   "",
+   "nagelgel",
+   "echt 15445274919297 (28.12.)"
+  ],
+  [
+   "Construction Base Shaping | [\"25g建构底胶塑形加固 美甲功能胶合集\"]",
+   "",
+   "nagelgel",
+   "echt 15445270233473 (28.12.)"
+  ],
+  [
+   "Nail Stickers Semi-curing With Light Machine",
+   "",
+   "nagelgel",
+   "echt 15500939067777 (28.12.)"
+  ],
+  [
+   "Polygel-Set zur Nagelverlängerung mit UV-Lampe",
+   "",
+   "nagelgel",
+   "echt 15493499453825 (28.12.)"
+  ],
+  [
+   "UV-Nagellack «Twelve Constellation»",
+   "",
+   "nagelgel",
+   "echt 15500937298305 (28.12.)"
+  ],
+  [
+   "80W UV/LED Nagellampe für Gel-Nägel",
+   "",
+   null,
+   "echt (28.12.)"
+  ],
+  [
+   "Soft-Gel-Tips zur Nagelverlängerung",
+   "",
+   null,
+   "echt (28.12.)"
+  ],
+  [
+   "CandyMoyo nail polish free quick drying | [\"CandyMoyo指甲油免烤快干\"]",
+   "",
+   null,
+   "echt (28.12.)"
+  ],
+  [
+   "Hair Styling Gel 100 ml",
+   "",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Polygel-Set: 3 Tuben und 48 Schablonen",
+   "",
+   "nagelgel",
+   "echt 15495230423425 (28.12.)"
+  ],
+  [
+   "Soft Nylon Pet Collar",
+   "Better than a choke collar or prong collar",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Cat Feather Wand",
+   "Do not use together with a laser pointer",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Electric Nail Drill Machine",
+   "Removes gel nail polish quickly",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Smart Watch Blood Lipid Monitor",
+   "",
+   "stoffwechselwerte",
+   "gebaut (28.12.)"
+  ],
+  [
+   "Smart Watch for Men",
+   "shows uric acid trends in the app",
+   null,
+   "gebaut (28.12.)"
+  ],
+  [
+   "Press-on Nägel mit Cat-Eye-Effekt",
+   "",
+   null,
+   "echt (28.12.)"
   ]
  ]
 }

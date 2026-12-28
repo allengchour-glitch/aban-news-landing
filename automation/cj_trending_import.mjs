@@ -318,7 +318,7 @@ for(const p of cand){
  if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'',d.description||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage
  const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
  // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs), wie in cj_category_fill.
- { const db=datenblattTor({name:[nm,d.productNameEn].filter(Boolean).join(' | '), text:d.description||''});
+ { const db=datenblattTor({name:[nm,d.productNameEn,d.productName].filter(Boolean).join(' | '), text:d.description||''});
    if(db){ console.log('  ⛔ skip(datenblatt)', db.regel, '|', nm.slice(0,60), '|', db.stelle.slice(0,90)); if(!DRY){ datenblattMelden('cj_trending_import',p.pid,db,nm); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
  if(VIDEO_ONLY&&!(d.productVideo&&/^https/.test(d.productVideo))){continue;} // ohne Video überspringen
  // 👁️ 22.12.2026 Bildfrage (automation/lib/bild_frage.mjs), wie in cj_category_fill.

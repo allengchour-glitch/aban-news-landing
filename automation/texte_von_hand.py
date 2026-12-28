@@ -22,6 +22,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 SICHER = os.path.join(os.path.dirname(HIER), "dropship", "texte-von-hand", "sicherung.jsonl")
 ENDEN = ('<div class="ls-produktdetails"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>")
+OHNE = lambda t: re.sub(r"\s+", "", t)
 BALKEN = re.compile(r'^\s*<p class="ls-liefer".*?</p>\s*', re.S)
 FRAGE = "query($i:ID!){product(id:$i){id title status tags descriptionHtml seo{title description}}}"
 
@@ -47,7 +48,7 @@ def neuer_text(alt, z):
             return alt, "Tabelle oder Bild im alten Kopf"
         neu = alt[:a] + baue(z) + "\n" + alt[k:]
     for x, y in z.get("ersetzen") or []:
-        if x not in neu and y and y in neu:
+        if x not in neu and (re.search(r"\w{3}", y) and y in neu if y else bool(z.get("kopf")) and OHNE(baue(z)) in OHNE(alt)):   # schon ersetzt (ein kurzer Ersatz wie «.» beweist nichts); eine Streichung gilt nur als erledigt, wenn auch der neue Kopf schon steht
             continue
         if neu.count(x) != 1:
             return alt, f"«{x[:40]}» {neu.count(x)}× gefunden"
@@ -126,6 +127,11 @@ def selbsttest():
     ok("ersetzen", neuer_text("<li>700 ml</li>", {"ersetzen": [["700 ml", "700 mAh"]]})[0] == "<li>700 mAh</li>")
     ok("ersetzen nur eindeutig", neuer_text("a a", {"ersetzen": [["a", "b"]]})[1])
     ok("ersetzen schon getan", neuer_text("<li>700 mAh</li>", {"ersetzen": [["700 ml", "700 mAh"]]}) == ("<li>700 mAh</li>", ""))
+    ok("kurzer Ersatz gilt nicht als erledigt", neuer_text("<p>Hier. Da, mit 110 V.</p>", {"ersetzen": [[", mit 110\u202fV.", "."]]})[1])
+    weg = {"kopf": "Neu.", "ersetzen": [["<li>L</li>", ""]]}
+    ok("streichen", neuer_text("<p>Alt</p>" + kasten + "<li>L</li>", weg) == ("<p>Neu.</p>\n" + kasten, ""))
+    ok("streichen schon getan", neuer_text("<p>Neu.</p>\n" + kasten, weg)[1] == "")
+    ok("streichen: Stelle fehlt beim ersten Lauf", neuer_text("<p>Alt</p>" + kasten, weg)[1])
     ok("Prüfung", pruefe({"titel": "x" * 71}) and pruefe({"seo_titel": "x" * 56}) and pruefe({"seo_text": "x" * 161}) and pruefe({"kopf": "Mit Straß"}) and pruefe({"kopf": "Gut – und schön"}) and pruefe({"kopf": "Ideal für dich"}) and not pruefe({"titel": "Gut", "kopf": "10–20 Werktage", "seo_titel": "Gut", "seo_text": "Gut"}))
     S = {"1": {"id": "gid://shopify/Product/1", "title": "Alt", "status": "ACTIVE", "tags": [], "descriptionHtml": "<p>Alt</p>" + kasten, "seo": {"title": "A", "description": "B"}},
          "2": {"id": "gid://shopify/Product/2", "title": "Alt", "status": "ACTIVE", "tags": ["x-nicht-live"], "descriptionHtml": "", "seo": {"title": "A", "description": "B"}}}
