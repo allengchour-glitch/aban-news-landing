@@ -1,0 +1,707 @@
+{
+ "gesichert": "2026-12-28T09:53:51Z",
+ "quelle": "Shopify Admin API, live gelesen",
+ "hinweis": "Preise je Variante vor dem Senken (neu_preisfehler_varianten); Rückweg: SCHARF=1 python3 automation/preisfehler_varianten.py --zurueck",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15448947851649",
+   "handle": "beissfestes-oxford-stoff-hunde-sound-spielzeug-623400",
+   "titel": "Quietschbär für Hunde aus Oxford-Stoff",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-hunde",
+    "katze",
+    "mengenrabatt-a",
+    "pet",
+    "rueckhol-0907",
+    "sort-haustier",
+    "sort-hunde",
+    "sort-tier-kauspielzeug",
+    "sort-tier-plueschspielzeug",
+    "sort-tier-spielzeug",
+    "sub-hund",
+    "sub-tierspielzeug",
+    "text-optimiert-2026",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67784528626055",
+     "sku": "CJYD228355701AZ",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.6,
+     "gramm": 220.0,
+     "werte": "Dunkelblau, Modell A, 1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784528658823",
+     "sku": "CJYD228355702BY",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.6,
+     "gramm": 220.0,
+     "werte": "Dunkelblau, Modell B, 1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784528691591",
+     "sku": "CJYD228355703CX",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.6,
+     "gramm": 220.0,
+     "werte": "Dunkelblau, Modell C, 1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784528724359",
+     "sku": "CJYD228355708HS",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.83,
+     "gramm": 220.0,
+     "werte": "Rosa, 30 cm, 1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784528757127",
+     "sku": "CJYD228355715OL",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 15.6,
+     "gramm": 428.0,
+     "werte": "Rosa, 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784528789895",
+     "sku": "CJYD228355724XC",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 21.69,
+     "gramm": 642.0,
+     "werte": "Dunkelblau, 3 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784528822663",
+     "sku": "CJYD228355710JQ",
+     "preis": 18.9,
+     "streich": null,
+     "ek": 9.94,
+     "gramm": 200.0,
+     "werte": "Rosa, 1 Stück"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15523184804225",
+   "handle": "fussgewolbe-korrektur-einlegesohlen-987776",
+   "titel": "Fussbandagen mit Polster unter dem Fussgewölbe, 1 oder 2 Paar",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "fitness",
+    "outdoor",
+    "sort-fusspflege",
+    "sport",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67948389892487",
+     "sku": "CJJM116044103CX",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.34,
+     "gramm": 62.0,
+     "werte": "Grün, leichte Stütze / 1 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948389826951",
+     "sku": "CJJM116044101AZ",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.67,
+     "gramm": 62.0,
+     "werte": "Grün, mittlere Stütze / 1 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390384007",
+     "sku": "CJJM116044118RI",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.85,
+     "gramm": 94.0,
+     "werte": "Grün, mittlere Stütze / 2 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948389859719",
+     "sku": "CJJM116044102BY",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.67,
+     "gramm": 62.0,
+     "werte": "Grün, starke Stütze / 1 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948389990791",
+     "sku": "CJJM116044106FU",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.85,
+     "gramm": 94.0,
+     "werte": "Grün, starke Stütze / 2 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390023559",
+     "sku": "CJJM116044107GT",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.85,
+     "gramm": 94.0,
+     "werte": "Grün, leichte und mittlere Stütze / 2 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390121863",
+     "sku": "CJJM116044110JQ",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.67,
+     "gramm": 62.0,
+     "werte": "Hellgrau, mittlere Stütze / 1 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390252935",
+     "sku": "CJJM116044114NM",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.85,
+     "gramm": 94.0,
+     "werte": "Hellgrau, mittlere Stütze / 2 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390154631",
+     "sku": "CJJM116044111KP",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.67,
+     "gramm": 62.0,
+     "werte": "Hellgrau, starke Stütze / 1 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390285703",
+     "sku": "CJJM116044115OL",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.85,
+     "gramm": 94.0,
+     "werte": "Hellgrau, starke Stütze / 2 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390187399",
+     "sku": "CJJM116044112LO",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.67,
+     "gramm": 62.0,
+     "werte": "Himmelblau, mittlere Stütze / 1 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390318471",
+     "sku": "CJJM116044116PK",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.85,
+     "gramm": 94.0,
+     "werte": "Himmelblau, mittlere Stütze / 2 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390220167",
+     "sku": "CJJM116044113MN",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.67,
+     "gramm": 62.0,
+     "werte": "Himmelblau, starke Stütze / 1 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390351239",
+     "sku": "CJJM116044117QJ",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.85,
+     "gramm": 94.0,
+     "werte": "Himmelblau, starke Stütze / 2 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948389925255",
+     "sku": "CJJM116044104DW",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.67,
+     "gramm": 62.0,
+     "werte": "Kinder 27–36, Schwarz / 1 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390056327",
+     "sku": "CJJM116044108HS",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.85,
+     "gramm": 94.0,
+     "werte": "Kinder 27–36, Schwarz / 2 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948389958023",
+     "sku": "CJJM116044105EV",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.67,
+     "gramm": 62.0,
+     "werte": "Kinder 27–36, Hautfarben / 1 Paar"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948390089095",
+     "sku": "CJJM116044109IR",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.85,
+     "gramm": 94.0,
+     "werte": "Kinder 27–36, Hautfarben / 2 Paar"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15524898963841",
+   "handle": "reflektierendes-katzengeschirr-mit-zugseil-976896",
+   "titel": "Katzengeschirr mit Leine, reflektierend, Grösse S bis XXXL",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-katzen",
+    "katze",
+    "mengenrabatt-a",
+    "neuheit",
+    "pet",
+    "sort-haustier",
+    "sort-katzen",
+    "sort-tier-halsband-leine-sets",
+    "sort-tier-leinen",
+    "sort-tier-sets-geschirr",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67870964777351",
+     "sku": "CJYD177164001AZ",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 7.22,
+     "gramm": 120.0,
+     "werte": "Orange / Grün / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870964810119",
+     "sku": "CJYD177164002BY",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 7.84,
+     "gramm": 150.0,
+     "werte": "Orange / Grün / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870964842887",
+     "sku": "CJYD177164003CX",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 8.36,
+     "gramm": 170.0,
+     "werte": "Orange / Grün / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870964875655",
+     "sku": "CJYD177164004DW",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.36,
+     "gramm": 220.0,
+     "werte": "Orange / Grün / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870964908423",
+     "sku": "CJYD177164005EV",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.89,
+     "gramm": 240.0,
+     "werte": "Orange / Grün / XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870964941191",
+     "sku": "CJYD177164006FU",
+     "preis": 36.9,
+     "streich": null,
+     "ek": 10.51,
+     "gramm": 270.0,
+     "werte": "Orange / Grün / XXXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870964973959",
+     "sku": "CJYD177164007GT",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 7.22,
+     "gramm": 120.0,
+     "werte": "Blau / Pink / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965006727",
+     "sku": "CJYD177164008HS",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 7.84,
+     "gramm": 150.0,
+     "werte": "Blau / Pink / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965039495",
+     "sku": "CJYD177164009IR",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 8.36,
+     "gramm": 170.0,
+     "werte": "Blau / Pink / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965072263",
+     "sku": "CJYD177164010JQ",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.36,
+     "gramm": 220.0,
+     "werte": "Blau / Pink / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965105031",
+     "sku": "CJYD177164011KP",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.89,
+     "gramm": 240.0,
+     "werte": "Blau / Pink / XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965137799",
+     "sku": "CJYD177164012LO",
+     "preis": 36.9,
+     "streich": null,
+     "ek": 10.51,
+     "gramm": 270.0,
+     "werte": "Blau / Pink / XXXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965170567",
+     "sku": "CJYD177164013MN",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 7.22,
+     "gramm": 120.0,
+     "werte": "Blau / Orange / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965203335",
+     "sku": "CJYD177164014NM",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 7.84,
+     "gramm": 150.0,
+     "werte": "Blau / Orange / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965236103",
+     "sku": "CJYD177164015OL",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 8.36,
+     "gramm": 170.0,
+     "werte": "Blau / Orange / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965268871",
+     "sku": "CJYD177164016PK",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.36,
+     "gramm": 220.0,
+     "werte": "Blau / Orange / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965301639",
+     "sku": "CJYD177164017QJ",
+     "preis": 17.9,
+     "streich": null,
+     "ek": 9.89,
+     "gramm": 240.0,
+     "werte": "Blau / Orange / XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870965334407",
+     "sku": "CJYD177164018RI",
+     "preis": 36.9,
+     "streich": null,
+     "ek": 10.51,
+     "gramm": 270.0,
+     "werte": "Blau / Orange / XXXL"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16606108320135",
+   "handle": "einfacher-drip-dripper-mit-einstellbarem-durch-780992",
+   "titel": "Tropfer für die Bewässerung, einstellbar, auch im Set",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "heimwerken",
+    "neu",
+    "neuheit",
+    "sort-bewaesserung-gartenschlauch",
+    "varianten-nachgezogen-1025",
+    "werkzeug"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67844036821383",
+     "sku": "CJSD108190804DW",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 5.54,
+     "gramm": 60.0,
+     "werte": "30 Tropfer"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844036755847",
+     "sku": "CJSD108190802BY",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 5.65,
+     "gramm": 100.0,
+     "werte": "50 Tropfer"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844036788615",
+     "sku": "CJSD108190803CX",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 7.73,
+     "gramm": 200.0,
+     "werte": "100 Tropfer"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844036886919",
+     "sku": "CJSD108190815OL",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 8.52,
+     "gramm": 244.0,
+     "werte": "Set: 100 Tropfer und 1 Lochstanzer"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844036854151",
+     "sku": "CJSD108190807GT",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 5.07,
+     "gramm": 50.0,
+     "werte": "Nur Lochstanzer"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844036723079",
+     "sku": "CJSD108190801AZ",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 5.02,
+     "gramm": 2.0,
+     "werte": "1 Tropfer"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16607076483463",
+   "handle": "reissverschluss-entferner-fur-kleidung-c60f1e",
+   "titel": "Ersatzgriffe für Reissverschlüsse zum Einhängen, 8, 10 oder 16 Stück",
+   "status": "ACTIVE",
+   "tags": [
+    "basteln",
+    "cj-real",
+    "neu",
+    "neuheit",
+    "sort-naehmaschinen-naehzubehoer",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67789955629447",
+     "sku": "CJJZGJSD01905-Brown-10 pieces-Small",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 6.45,
+     "gramm": 25.0,
+     "werte": "Braun / 10 Stück, klein"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789955727751",
+     "sku": "CJJZGJSD01905-Brown-10 pieces-Large",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 6.51,
+     "gramm": 25.0,
+     "werte": "Braun / 10 Stück, gross"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789955662215",
+     "sku": "CJJZGJSD01905-Black-10 pieces-Small",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 6.45,
+     "gramm": 25.0,
+     "werte": "Schwarz / 10 Stück, klein"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789955694983",
+     "sku": "CJJZGJSD01905-Black-10 pieces-Large",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 6.51,
+     "gramm": 25.0,
+     "werte": "Schwarz / 10 Stück, gross"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789955760519",
+     "sku": "CJJZGJSD01905-Brown Black-8pcs-Set",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 5.93,
+     "gramm": 25.0,
+     "werte": "Braun / Schwarz / Set, 8 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789955596679",
+     "sku": "CJJZGJSD01905-Brown Black-16pcs-Set",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 6.59,
+     "gramm": 44.0,
+     "werte": "Braun / Schwarz / Set, 16 Stück"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16613765185927",
+   "handle": "mini-projektor-1080p-yg300-kompakt-leicht-e96804",
+   "titel": "Mini-Beamer YG300: LED-Projektor mit HDMI, USB und Micro SD",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "neuheit",
+    "sort-beamer-heimprojektoren",
+    "sort-beamer-mini-tragbar",
+    "such-projektor",
+    "tech"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67660154405255",
+     "sku": "CJXFJTTY00142-Yellow-EU",
+     "preis": 41.9,
+     "streich": null,
+     "ek": 33.11,
+     "gramm": 629.0,
+     "werte": "Gelb"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671104717191",
+     "sku": "CJXFJTTY00142-Blue-EU",
+     "preis": 41.9,
+     "streich": null,
+     "ek": 33.11,
+     "gramm": 629.0,
+     "werte": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671104749959",
+     "sku": "CJXFJTTY00142-BLACK-EU",
+     "preis": 55.9,
+     "streich": null,
+     "ek": 33.11,
+     "gramm": 629.0,
+     "werte": "Schwarz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16638910497159",
+   "handle": "malen-nach-zahlen-eigenes-motiv-144640",
+   "titel": "Malen nach Zahlen «Fluss im Wald», Set ohne Rahmen",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "basteln",
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "neuheit",
+    "sort-malen-nach-zahlen-sets"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67681700249991",
+     "sku": "CJZS114816001AZ",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 11.37,
+     "gramm": 270.0,
+     "werte": "40×50 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737470894471",
+     "sku": "CJZS114816002BY",
+     "preis": 26.9,
+     "streich": null,
+     "ek": 17.98,
+     "gramm": 470.0,
+     "werte": "50×65 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737470927239",
+     "sku": "CJZS114816003CX",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 24.05,
+     "gramm": 770.0,
+     "werte": "60×75 cm"
+    }
+   ]
+  }
+ ]
+}
