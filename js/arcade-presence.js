@@ -118,6 +118,9 @@
   const melde = () => dispatchEvent(new Event("arcade-leute"));
 
   async function takt() {
+    // Menschheit ist eine private Link-Einladung. Auch ein sichtbares Arcade-Profil
+    // veröffentlicht hier weder die Stadt noch ein zusätzliches KV-Lebenszeichen.
+    if (hier === "menschheit") return;
     clearTimeout(uhr);
     if (document.hidden) return;
     if (dran) { erneut = true; return; }
