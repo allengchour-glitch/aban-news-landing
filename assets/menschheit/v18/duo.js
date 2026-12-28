@@ -24,7 +24,7 @@ const moeglich=['origin','village','rundgang','nacht','saga']
 export function freunde(){
  const einladung=new URLSearchParams(location.hash.slice(1)).get('raum')
  const gast=gueltig(einladung)
- const raeume=new Map(),liste=new Map(),verbindungen=new Set()
+ const raeume=new Map(),liste=new Map(),verbindungen=new Map()
  let raum=gast?einladung:'',offline=!gast&&lese('menschheit.offline')==='1'
  let stadt,spiel,boot,start,peer,wieder,versuch=0,offen=false,server=0,geplant,letzte=0,version=0
  let empfangen=0,rechte=false,host,kanal,anzeige,weg=false
@@ -139,8 +139,21 @@ export function freunde(){
   if(!gast&&liste.size&&!geplant)geplant=setTimeout(snapshot,Math.max(50,letzte+800-Date.now()))
  }
  function empfang(c){
-  verbindungen.add(c)
-  let text='',nr=0,begruesst=false,frist=setTimeout(()=>c.close(),18000),zuletzt=Date.now(),ab=0
+  // PeerJS sendet bei einem abgebrochenen Aufbau vor „open“ kein „close“.
+  // Auch hier die Frist und den Puls beenden und die nächste Vermittlung starten.
+  function beenden(){
+   clearInterval(ping);clearTimeout(frist)
+   if(!verbindungen.delete(c))return
+   clearTimeout(liste.get(c)?.timer);liste.delete(c)
+   if(gast){
+    if(!begruesst)server=1-server
+    kanal=null;host=null;rechte=false;spiel?.update();erneut()
+   }
+   aktualisiere()
+  }
+  function abbrechen(){beenden();c.close()}
+  verbindungen.set(c,beenden)
+  let text='',nr=0,begruesst=false,frist=setTimeout(abbrechen,18000),zuletzt=Date.now(),ab=0
   const ping=setInterval(()=>{
    if(!c.open||!begruesst)return
    if(Date.now()-zuletzt>60000&&!document.hidden){c.close();return}
@@ -153,7 +166,7 @@ export function freunde(){
   c.on('open',()=>{
    if(gast)sende(c,{t:'hello',token:raum.slice(32),name:name(true)})
   })
-  c.on('error',()=>c.close())
+  c.on('error',abbrechen)
   c.on('data',d=>{
    if(!verbindungen.has(c)||!d||typeof d!=='object')return
    zuletzt=Date.now()
@@ -175,7 +188,11 @@ export function freunde(){
     const p=liste.get(c)
     if(!p||stadt!==spiel.id())return
     if(d.t==='refresh')publish()
-    if(d.t==='act'&&p.darf&&d.v===version&&Date.now()-ab>150&&JSON.stringify(d.a||{}).length<=4096){
+    if(d.t==='act'&&p.darf&&Date.now()-ab>150&&JSON.stringify(d.a||{}).length<=4096){
+     if(d.v!==version){
+      sende(c,{t:'hinweis',s:'Die Stadt hat sich verändert. Bitte prüfe deinen Auftrag und tippe erneut.'})
+      return
+     }
      ab=Date.now()
      try{spiel.act(d.a)}catch{sende(c,{t:'hinweis',s:'Auftrag nicht möglich.'})}
      publish()
@@ -202,13 +219,7 @@ export function freunde(){
     empfangen=nr
    }catch{c.close()}
   })
-  c.on('close',()=>{
-   clearInterval(ping);clearTimeout(frist)
-   if(!verbindungen.delete(c))return
-   clearTimeout(liste.get(c)?.timer);liste.delete(c)
-   if(gast){kanal=null;host=null;rechte=false;spiel?.update();erneut()}
-   aktualisiere()
-  })
+  c.on('close',beenden)
  }
  function trennen(){
   clearTimeout(wieder);wieder=null;clearTimeout(geplant);geplant=null
@@ -216,7 +227,7 @@ export function freunde(){
   for(const p of liste.values())clearTimeout(p.timer)
   liste.clear()
   const altverbindungen=[...verbindungen];verbindungen.clear()
-  for(const c of altverbindungen)c.close()
+  for(const [c,beenden] of altverbindungen){beenden();c.close()}
   alt?.destroy()
   aktualisiere()
  }
