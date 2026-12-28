@@ -21,7 +21,8 @@
 /* EINZIGE Konfig-Stelle: öffentliche ElevenLabs-Agent-ID hier eintragen,
  * sobald der Agent im Konto des Besitzers erstellt ist. Leer = nicht eingerichtet. */
 const LIVE_AGENT_ID = 'agent_3401mas5ah6feky9a0ysz19e4zd8';
-const LIVE_AGENT_WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
+const LIVE_AGENT_WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.35.0/dist/index.js';
+const LIVE_AGENT_INTEGRITY = 'sha384-DQJX0vl/05nV3wHxwUL07gVha8qWJE5EQCZt3gXW1iAV7+wktICds2Ir+EwAX6Mi';
 
 /** Zustand aus der Konfiguration ableiten (testbar, ohne DOM). */
 function agentZustand() {
@@ -35,9 +36,11 @@ function ladeWidget(doc, src = LIVE_AGENT_WIDGET_SRC) {
   return new Promise((resolve, reject) => {
     if (doc.querySelector('script[data-live-agent]')) return resolve(true);
     const s = doc.createElement('script');
+    s.integrity = LIVE_AGENT_INTEGRITY;
+    s.crossOrigin = 'anonymous';
     s.src = src; s.async = true; s.dataset.liveAgent = '1';
     s.onload = () => resolve(true);
-    s.onerror = () => reject(new Error('Widget konnte nicht geladen werden (Netzwerk?)'));
+    s.onerror = () => {s.remove(); reject(new Error('Widget konnte nicht geladen werden'));};
     doc.head.appendChild(s);
   });
 }
@@ -54,18 +57,16 @@ if (typeof document !== 'undefined') {
       const zustand = agentZustand();
       const d = document.createElement('dialog');
       d.id = 'agentDialog'; d.setAttribute('aria-labelledby', 'agentTitel');
-      d.innerHTML = '<div class="row"><h2 id="agentTitel">Live-Agent Daniel (echte KI, per API)</h2>' +
-        '<button class="dismiss" id="agentZu" aria-label="Schliessen">×</button></div>' +
-        '<p><strong>Daniel ist eine KI.</strong> In diesem Modus sprichst du frei mit einem ' +
-        'KI-Agenten (ElevenLabs Conversational AI) statt mit festen Antworten.</p>' +
-        '<p><strong>Datenschutz, bevor das Mikro angeht:</strong> Deine Sprache wird zur ' +
-        'Beantwortung an die ElevenLabs-API übertragen und dort verarbeitet. Es wird nichts ' +
-        'im Studio gespeichert. «Beenden» trennt die Verbindung wirklich.</p>' +
+      d.innerHTML = '<div class="row"><h2 id="agentTitel">Mit Daniel sprechen</h2>' +
+        '<button class="dismiss" id="agentZu" aria-label="Schliessen"><svg><use href="#close"/></svg></button></div>' +
+        '<p><strong>Daniel ist eine KI.</strong> Für ein freies Gespräch verarbeitet ElevenLabs ' +
+        'deine Sprache. Das Studio speichert keine Aufnahme.</p>' +
+        '<p>Das Mikrofon brauchst du erst beim Anruf. Mit «Beenden» trennst du die Verbindung.</p>' +
         '<p id="agentStatus" role="status"></p>' +
         '<div id="agentFläche"></div>' +
-        '<div class="row"><button type="button" id="agentStart">Live-Agent starten</button>' +
+        '<div class="row"><button type="button" id="agentStart">Sprachfenster laden</button>' +
         '<button type="button" id="agentStopp" class="warn" disabled>Beenden</button>' +
-        '<button type="button" id="agentFallback">Zum bisherigen Gespräch</button></div>';
+        '<button type="button" id="agentFallback">Zurück zum Textgespräch</button></div>';
       document.body.appendChild(d);
       const status = d.querySelector('#agentStatus');
       const flaeche = d.querySelector('#agentFläche');
@@ -74,45 +75,60 @@ if (typeof document !== 'undefined') {
       status.textContent = zustand.text;
       if (!zustand.bereit) startKnopf.disabled = true;
 
+      let aufruf = 0;
       startKnopf.onclick = async () => {
+        const aktuell = ++aufruf;
+        startKnopf.disabled = true;
         status.textContent = 'Live-Agent lädt …';
         try {
           await ladeWidget(document);
+          if (!d.open || aktuell !== aufruf) return;
           flaeche.replaceChildren();
           const w = document.createElement('elevenlabs-convai');
           w.setAttribute('agent-id', LIVE_AGENT_ID);
+          // Das lokale Bild funktioniert auch auf Geräten ohne WebGL.
+          w.setAttribute('avatar-image-url', '/gitarrenstudio-assets/daniel-buehne.jpg?v=652fd4e321');
+          w.setAttribute('text-contents', JSON.stringify({main_label: 'Daniel · Gitarrenlehrer'}));
+          w.setAttribute('placement', 'bottom');
           flaeche.appendChild(w);
-          status.textContent = 'Live-Agent läuft – Mikro-Freigabe im Widget bestätigen. Daniel hört zu.';
+          status.textContent = 'Wähle unten «Anruf starten» und erlaube den Mikrofonzugriff.';
           startKnopf.disabled = true; stoppKnopf.disabled = false;
         } catch (e) {
-          status.textContent = 'Der Live-Agent konnte nicht laden (' + e.message + '). Das bisherige Gespräch unten funktioniert weiter.';
+          if (!d.open || aktuell !== aufruf) return;
+          startKnopf.disabled = false;
+          status.textContent = 'Der Live-Agent konnte nicht laden (' + e.message + '). Du kannst zum Textgespräch zurückkehren.';
         }
       };
       const beenden = () => {
+        aufruf++;
         flaeche.replaceChildren();           // Widget entfernen = Verbindung beenden
         status.textContent = 'Live-Agent beendet.';
         startKnopf.disabled = !zustand.bereit; stoppKnopf.disabled = true;
       };
       stoppKnopf.onclick = beenden;
-      d.querySelector('#agentZu').onclick = () => { beenden(); d.close(); };
+      d.addEventListener('close', () => { beenden(); if (d.returnValue !== 'zurueck') $('lgPath')?.focus(); });
+      d.querySelector('#agentZu').onclick = () => d.close();
       d.querySelector('#agentFallback').onclick = () => {
-        beenden(); d.close();
-        const lg = $('lgDialog'); if (lg && typeof lg.showModal === 'function') lg.showModal();
+        d.close('zurueck');
+        const lg = $('lgDialog'); if (lg && !lg.open && typeof lg.showModal === 'function') lg.showModal();
       };
 
       /* Einstieg: Knopf im Live-Gespräch-Dialog (wird von premium.js erzeugt) */
-      const beobachter = new MutationObserver(() => {
+      const einhaengen = () => {
         const lg = $('lgDialog');
         if (lg && !$('agentOeffnen')) {
           const b = document.createElement('button');
           b.id = 'agentOeffnen'; b.type = 'button';
-          b.textContent = zustand.bereit ? 'Live-Agent (echte KI) starten' : 'Live-Agent (echte KI) – noch nicht eingerichtet';
-          b.onclick = () => { if (typeof d.showModal === 'function') d.showModal(); };
+          b.textContent = zustand.bereit ? 'Sprachgespräch mit ElevenLabs' : 'Sprachgespräch einrichten';
+          b.onclick = () => {
+            lg.close();
+            d.returnValue = ''; d.showModal();
+          };
           const fuss = lg.querySelector('.row');
           (fuss || lg).appendChild(b);
         }
-      });
-      beobachter.observe(document.body, { childList: true, subtree: true });
+      };
+      einhaengen();
     } catch (_) { /* Live-Agent bleibt optional, Fallback-Gespräch läuft weiter */ }
   });
 }

@@ -14,11 +14,19 @@ window.FragDaniel=(()=>{
   ];
   const zeichen={K:'Kick',N:'Snare',T:'Tap',g:'leiser Tap',X:'Snap',S:'Slap',E:'Em',A:'Am',D:'D-Dur',F:'Schnipsen','.':'Pause'};
   function themen(info){
+    const p=info?.pattern||'';
     if(!info?.pro){
-      if(/[EAD]/.test(info?.pattern))return [['Griff zeigen','Wie greife ich '+kursgriff(info.pattern)[0]+'?'],['Es schnarrt','Eine Saite schnarrt.'],...basis.slice(0,2)];
-      return [['Vormachen','Wie fange ich hier an?'],...basis.slice(1)];
+      const [griff,ziel]=kursgriff(p);
+      if(griff)return [
+        [griff+' greifen','Wie greife ich '+griff+'?'],
+        ziel?['Griffwechsel','Wie wechsle ich von '+griff+' zu '+ziel+'?']:basis[0],
+        ['Es schnarrt','Eine Saite schnarrt.'],basis[1]
+      ];
+      const schlaege=p.includes('X')&&p.includes('S')?['Snap oder Slap?','Wie unterscheiden sich Snap und Slap?']:
+        p.includes('K')&&p.includes('T')?['Kick oder Tap?','Wie unterscheiden sich Kick und Tap?']:basis[2];
+      return [['Wie anfangen?','Wie fange ich hier an?'],schlaege,basis[1],basis[3]];
     }
-    const p=info.pattern||'',solo=/[0-6]/.test(p),auswahl=[];
+    const solo=/[0-6]/.test(p),auswahl=[];
     const befund=String(info.befund||'').trim();
     if(befund){
       const stelle=[info.fokus,befund].filter(Boolean).join(' · ').slice(0,250).replace(/[. ]+$/,'');
@@ -43,6 +51,17 @@ window.FragDaniel=(()=>{
       ['Akzente','Wie lege ich eine 3-3-2-Betonung über acht gleich lange Achtel? Zeig mir die Akzente.'],
       ['Feinschliff','Welche zwei Stellen sollte ich beim Aufnehmen abhören? Gib mir ein konkretes Klangziel.']);
     return auswahl.slice(0,4);
+  }
+  function begruessung(i){
+    const p=i.pattern||'', [griff,ziel]=kursgriff(p);
+    if(i.befund)return 'Deine letzte Runde ergibt „'+i.befund+'“. Mit „Meine Runde“ schauen wir uns die Stelle an.';
+    if(i.steps===12)return 'Sprich drei gleich lange Silben pro Schlag. Wird die letzte zu kurz oder gelingt dir der nächste Einsatz?';
+    if(/[0-6]/.test(p))return 'Spiel die ersten Töne einzeln. Bleiben sie gleich laut, auch wenn du die Saite wechselst?';
+    if(ziel)return 'Wechsle langsam von '+griff+' zu '+ziel+'. Welcher Finger kommt zuletzt an?';
+    if(griff)return 'Greife '+griff+' und zupfe jede Saite einzeln. Welche klingt noch nicht klar?';
+    if(p.startsWith('K...K...'))return 'Spiel die tiefen Kicks auf eins und drei. Was fällt dir schwerer, der Klang oder das gleichmässige Zählen?';
+    if(p.includes('K')&&p.includes('T'))return 'Hör auf den tiefen Kick und den hellen Tap. Kannst du beide Klänge deutlich unterscheiden?';
+    return 'Welche Stelle möchtest du üben? Wähle eine Frage aus oder beschreibe, was du hörst.';
   }
   const info=()=>window.Studio?.coachInfo?.()||{};
   const griffe={
@@ -149,7 +168,8 @@ window.FragDaniel=(()=>{
     if(/lied|song|stueck|musik|import/.test(q))return tipp('song','Öffne die Stücke und wähle eine Melodie oder deine eigene Datei. Nimm erst nur zwei Takte. Summe sie einmal mit, bevor du spielst.',['stueckOeffnen']);
     if(/frust|schaff|schwer|kann das nicht|anfaeng|anfang|fange ich|hilfe|versteh|vormach|zeig|spiel vor|was.*tun|nicht weiter|klappt nicht/.test(q)){
       const erstes=[...p].find(k=>k!=='.');
-      return tipp('start','Wir nehmen nur den Anfang. '+(zeichen[erstes]?'Hör auf den ersten Klang, '+zeichen[erstes]+'. ':'')+'Höre eine Runde zu und spiele dann nur auf der Eins mit. Alles dazwischen darfst du weglassen.',[spiel,'teach'],['Im Takt bleiben','Es schnarrt']);
+      const frage=p.includes('K')&&p.includes('T')?'Kick oder Tap?':'Es schnarrt';
+      return tipp('start','Wir nehmen nur den Anfang. '+(zeichen[erstes]?'Hör auf den ersten Klang, '+zeichen[erstes]+'. ':'')+'Höre eine Runde zu und spiele dann nur den ersten Schlag mit. Alles danach darfst du weglassen.',[spiel,'teach'],['Im Takt bleiben',frage]);
     }
     return tipp('frage','Wo hakt es genau? Schreib mir, was du greifst oder an welcher Stelle du den Takt verlierst. Für eine freie KI-Antwort kannst du die Frage auch online stellen.',[],['Es schnarrt','Takt verloren']);
   }
@@ -304,7 +324,7 @@ window.FragDaniel=(()=>{
     $('fdSenden').disabled=laeuft||!text;
     const weiter=!text&&zuletzt?.text&&zuletzt?.lokal&&zuletzt.titel===info().titel;
     $('fdOnline').disabled=laeuft||(weiter?zuletzt.text:text).length<3;
-    $('fdOnline').textContent=weiter?'Auch online fragen':'Online fragen';
+    $('fdOnline').textContent=laeuft?'Daniel denkt …':weiter?'Auch online fragen':'Online fragen';
   }
   function entwurf(text,knopf){
     const feld=$('fdFrage');
@@ -352,13 +372,20 @@ window.FragDaniel=(()=>{
   }
   function zeichne(){
     const log=$('fdLog');if(!log)return;
-    log.replaceChildren(...verlauf.map(v=>{const p=document.createElement('p');p.className=v.wer==='du'?'fdDu':'fdDaniel';p.textContent=v.text;return p}));
+    log.replaceChildren(...verlauf.map(v=>{
+      const p=document.createElement('p');
+      p.className=v.wer==='du'?'fdDu':'fdDaniel';
+      if(v.wer==='daniel'){
+        const quelle=document.createElement('small');
+        quelle.textContent=v.lokal?'Lokaler Übetipp':'Online';
+        p.append(quelle);
+      }
+      p.append(v.text);
+      return p;
+    }));
     if(!verlauf.length){
       const p=document.createElement('p');p.className='fdDaniel';
-      const i=info();
-      p.textContent=i.befund?'Deine letzte Runde ergibt „'+i.befund+'“. Mit „Meine Runde“ schauen wir uns die Stelle an.':
-        i.steps===12?'Schaffst du die drei Silben gleich lang oder wird die letzte zu kurz? Frag mich zur Triole oder zeig mir, wo du hängen bleibst.':
-        'Wo bleibst du hängen? Sag mir, was du spielst und was du hörst. Zum Beispiel „Beim C schnarrt die A-Saite.“';
+      p.textContent=begruessung(info());
       log.append(p);
     }
     log.scrollTop=log.scrollHeight;
@@ -367,14 +394,13 @@ window.FragDaniel=(()=>{
     if(fenster)return fenster;
     fenster=document.createElement('dialog');
     fenster.id='fragDaniel';fenster.setAttribute('aria-label','Frag Daniel');
-    fenster.innerHTML='<div class="fdKopf"><strong>Frag Daniel</strong><button type="button" id="fdTon" aria-pressed="true">Vorlesen an</button><button type="button" id="fdZu" class="dismiss" aria-label="Frag Daniel schliessen">×</button></div>'+
-      '<span id="fdThema" hidden></span>'+
+    fenster.innerHTML='<div class="fdKopf"><div><strong>Frag Daniel</strong><span id="fdThema" hidden></span></div><button type="button" id="fdTon" aria-pressed="true">Vorlesen an</button><button type="button" id="fdZu" class="dismiss" aria-label="Frag Daniel schliessen">×</button></div>'+
       '<div id="fdLog" role="log" aria-live="polite"></div>'+
       '<div id="fdVorschlaege" role="group" aria-label="Frage vorbereiten"></div>'+
       '<form id="fdForm"><textarea id="fdFrage" rows="1" maxlength="400" autocomplete="off" placeholder="Was fällt dir gerade schwer?" aria-label="Deine Frage an Daniel"></textarea>'+
       '<button type="button" id="fdMic" aria-label="Frage diktieren" hidden><svg aria-hidden="true"><use href="#mic"/></svg></button>'+
-      '<button type="submit" id="fdSenden" disabled>Fragen</button><button type="button" id="fdOnline" disabled>Online fragen</button></form>'+
-      '<p class="fdHinweis">„Fragen“ gibt lokale Übetipps. Online gehen Frage, Lektion und bis zu vier Online-Beiträge an die KI. 30 pro Tag. Irrtümer möglich.</p>';
+      '<button type="submit" id="fdSenden" disabled>Lokal fragen</button><button type="button" id="fdOnline" disabled>Online fragen</button></form>'+
+      '<p class="fdHinweis">Lokale Tipps funktionieren offline. Online erhält die KI deine Frage, die Lektion und bis zu vier frühere Online-Beiträge. 30 Fragen pro Tag. Die KI kann sich irren.</p>';
     document.body.append(fenster);
     const feld=$('fdFrage');
     feld.addEventListener('input',()=>{
@@ -389,6 +415,12 @@ window.FragDaniel=(()=>{
     });
     for(const id of ['title','tempo','score'])if($(id))wechsel.observe($(id),{childList:true});
     $('fdZu').addEventListener('click',()=>fenster.close());
+    // Ein nicht modales Dialogfenster schliesst sich bei Escape nicht selbst.
+    document.addEventListener('keydown',e=>{
+      if(!fenster.open||e.key!=='Escape'||e.defaultPrevented||e.isComposing)return;
+      if(!fenster.contains(e.target)&&document.querySelector('dialog:modal'))return;
+      e.preventDefault();e.stopPropagation();fenster.close();
+    },true);
     fenster.addEventListener('close',()=>{if(!fenster.open){diktat?.abort();stumm()}});
     const ton=$('fdTon');
     const tonZeigen=()=>{ton.textContent=sprechen?'Vorlesen an':'Vorlesen aus';ton.setAttribute('aria-pressed',String(sprechen))};
@@ -431,7 +463,6 @@ window.FragDaniel=(()=>{
       return;
     }
     laeuft=true;
-    const knopf=$('fdSenden');knopf.disabled=true;knopf.textContent='Daniel denkt…';
     entwurf('');
     const lokal=!extern||text.length<3;
     const alt=verlauf.filter(v=>!v.fehler&&!v.lokal).slice(-4);
@@ -456,7 +487,7 @@ window.FragDaniel=(()=>{
     verlauf=verlauf.slice(-12);
     vorschlaege();zeichne();
     if(fenster?.open&&sprechen&&!(ton&&echteStimme(ton,antwort)))vorlesen(antwort);
-    knopf.textContent='Fragen';laeuft=false;aktivieren();
+    laeuft=false;aktivieren();
     $('fdLog').scrollTop=$('fdLog').scrollHeight;
   }
   function oeffnen(runde=false){
