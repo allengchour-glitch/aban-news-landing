@@ -3938,3 +3938,10 @@ gid://shopify/Product/16798254793095	ok	Bluetooth-Lautsprecher mit Wecker · 440
 gid://shopify/Product/16817770004871	ok	Kosmetikkoffer mit LED-Spiegel 31 cm
 gid://shopify/Product/15443496960385	ok	Smartwatch «PulseFit» · Fitness & Anrufe
 gid://shopify/Product/15449128501633	ok	4K Dual-Objektiv Sportkamera mit Nachtsicht
+gid://shopify/Product/15479484612993	ok	Smartwatch mit Bluetooth-Headset & Sportarmband
+gid://shopify/Product/15495136477569	ok	2K HD Überwachungskamera mit Nachtsicht
+gid://shopify/Product/15503164572033	ok	Elektrisches Nackenmassagegerät
+gid://shopify/Product/15517622174081	ok	Smartwatch für Sport und Alltag
+gid://shopify/Product/15520411091329	ok	Mini LED Heimkino-Projektor, Modell 2
+gid://shopify/Product/16603305345415	ok	Gaming-Set mit beleuchteter Tastatur, Maus, Headset und Lautsprechern
+gid://shopify/Product/16778382344583	ok	Kinder-Smartwatch mit Touchscreen, wasserdicht
