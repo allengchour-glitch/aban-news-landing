@@ -70,6 +70,7 @@
     async abmelden() {
       const s = sichtbar();
       leg(SICHTBAR, null);
+      aktualisierePost([], "");
       melde();
       if (s) await ruf("leave", { token: s.token }).catch(() => {});
       listeUm = 0;
@@ -98,6 +99,7 @@
     },
     stumm(person) {
       leg(STUMM, [...(lies(STUMM) || []).filter((p) => p.id !== person.id), { id: person.id, name: person.name }].slice(-50));
+      aktualisierePost(post,empfaenger);
       A.leute = A.leute?.filter((p) => p.id !== person.id);
       melde();
     },
@@ -105,6 +107,10 @@
     laut: (id) => { leg(STUMM, A.stumme().filter((p) => p.id !== id)); listeUm = 0; takt(); },
     auffrischen: () => { listeUm = 0; takt(); },
     gesicht, zettel,
+    post: () => offenePost(),
+    antworte,
+    get hinweise() { return lies("arcadeHinweise:" + profil()) !== false; },
+    set hinweise(an) { leg("arcadeHinweise:" + profil(), !!an); },
   };
   A.heim = () => kasten?.heim(); // nach dem Öffnen eines Fensters
   window.AbanOnline = A;
@@ -129,7 +135,10 @@
       // Post darf nicht hinter einer langsamen oder fehlgeschlagenen Liste warten.
       if (s && sichtbar()?.token === s.token) {
         const eingang = await ruf("holen", {token:s.token});
-        if (sichtbar()?.token === s.token) for (const b of eingang.post) empfang(b);
+        if (sichtbar()?.token === s.token) {
+          aktualisierePost(eingang.post, s.token);
+          for (const b of eingang.post) empfang(b);
+        }
       }
       if (hub && jetzt - listeUm > 9000) {
         const weg = new Set(A.stumme().map((p) => p.id));
@@ -159,37 +168,92 @@
   addEventListener("storage", (e) => { if (e.key === SICHTBAR) A.auffrischen(); });
 
   /* ---------- Post ---------- */
+  // Raumcodes bleiben nur im laufenden Tab. Nach einem Wechsel lädt der Server
+  // die offene Post erneut. Lokal merken wir ausschliesslich erledigte Briefnummern.
+  const profil = () => lies("abanProfile")?.aktiv || "gast";
+  const erledigt = "arcadePostErledigt";
+  const weg = new Map(), sendet = new Set();
+  let post = [], empfaenger = "", ablauf;
+  function offenePost() {
+    if (!empfaenger || empfaenger !== sichtbar()?.token) return [];
+    const alt = new Set(lies(erledigt) || []), stumm = new Set(A.stumme().map(p => p.id));
+    return post.filter(b => b.zeit + 180000 > Date.now() && !alt.has(b.id) && !stumm.has(b.von));
+  }
+  function aktualisierePost(liste, token) {
+    const vorher = post.map(b => b.id).join();
+    empfaenger = token;
+    post = liste.filter(b => b && !b.art.startsWith("chat") && (b.art !== "einladung" || SPIELE[b.spiel]))
+      .sort((a,b) => b.zeit - a.zeit);
+    const offen = offenePost();
+    post = offen;
+    for (const [id,entferne] of weg) if (!offen.some(b => b.id === id)) {
+      entferne(); weg.delete(id);
+    }
+    clearTimeout(ablauf);
+    if (offen.length) ablauf = setTimeout(() => aktualisierePost(post,empfaenger),
+      Math.max(10,offen.at(-1).zeit + 180000 - Date.now()));
+    if (vorher !== post.map(b => b.id).join()) dispatchEvent(new Event("arcade-post"));
+  }
+  function abschliessen(id) {
+    leg(erledigt,[...(lies(erledigt) || []),id].slice(-80));
+    aktualisierePost(post,empfaenger);
+  }
+  async function antworte(id,art) {
+    const b = offenePost().find(q => q.id === id);
+    if (!b || sendet.has(id)) return false;
+    if (art === "weg") { abschliessen(id); return true; }
+    const einladung = b.art === "einladung", token = empfaenger;
+    if (!(einladung ? ["ja","gleich","nein"].includes(art) : b.art === "gruss" && art === "gruss")) return false;
+    sendet.add(id);
+    try {
+      const antwort = A.sende(b.von,art,b.spiel || undefined);
+      if (art === "ja") {
+        await Promise.race([antwort.catch(() => {}), new Promise(r => setTimeout(r,2300))]);
+        if (sichtbar()?.token !== token || !offenePost().some(q => q.id === id)) return false;
+        abschliessen(id);
+        const ziel = A.adresse(b.spiel,b.raum,true,b.name);
+        if (SPIELE[b.spiel].t && hub) location.hash = ziel.split("#")[1];
+        else location.href = ziel;
+      } else {
+        await antwort;
+        if (sichtbar()?.token !== token) return false;
+        if (art !== "gleich") abschliessen(id);
+      }
+      return true;
+    } catch { return false; }
+    finally { sendet.delete(id); }
+  }
+  addEventListener("storage",e => {
+    if ([SICHTBAR,erledigt,STUMM].includes(e.key)) aktualisierePost(post,empfaenger);
+  });
   function empfang(b) {
     const alt = lies(GELESEN) || [];
     if (b?.art?.startsWith("chat")) {
       if (!A.stumme().some(q => q.id === b.von)) window.ArcadeChat?.empfang(b);
       return;
     }
-    if (!b || alt.includes(b.id) || A.stumme().some((p) => p.id === b.von)) return;
+    if (!b || alt.includes(b.id) || !post.some(q => q.id === b.id)) return;
     leg(GELESEN, [...alt, b.id].slice(-60));
+    if (!A.hinweise || window.ArcadeChat?.offen()) return;
     const s = SPIELE[b.spiel], von = { id: b.von, name: b.name };
-    const antwort = (art) => A.sende(b.von, art, b.spiel || undefined).catch(() => {});
+    const antwort = async art => {
+      if (!await antworte(b.id,art)) zettel({bild:b.bild,titel:"Antwort nicht gesendet",text:"Prüfe die Anfrage im Postfach."});
+    };
+    const hinweis = {bild:b.bild, text:s?.n, stumm:von};
     if (b.art === "einladung" && s) {
-      zettel({
-        bild: b.bild, titel: b.name + " lädt dich ein", text: s.n, bleibt: 180000 - (Date.now() - b.zeit), stumm: von,
-        knoepfe: [
-          ["Mitspielen", async () => {
-            // Die Antwort darf den Start nicht aufhalten.
-            await Promise.race([antwort("ja"), new Promise((r) => setTimeout(r, 2300))]);
-            const ziel = A.adresse(b.spiel, b.raum, true, b.name);
-            if (s.t && hub) location.hash = ziel.split("#")[1];
-            else location.href = ziel;
-          }, 1],
-          ["Gleich", () => antwort("gleich")],
-          ["Nein", () => antwort("nein")],
-        ],
-      });
+      hinweis.titel = b.name + " lädt dich ein";
+      hinweis.bleibt = Math.min(18000, 180000 - (Date.now() - b.zeit));
+      hinweis.knoepfe = [["Mitspielen",()=>antwort("ja"),1],["Gleich",()=>antwort("gleich")],["Nein",()=>antwort("nein")]];
     } else if (b.art === "gruss") {
-      zettel({ bild: b.bild, titel: b.name + " winkt dir", stumm: von, knoepfe: [["Zurückwinken", () => antwort("gruss"), 1]] });
+      hinweis.titel = b.name + " winkt dir";
+      hinweis.knoepfe = [["Zurückwinken",()=>antwort("gruss"),1]];
     } else {
-      const t = { ja: " kommt dazu", nein: " hat gerade keine Zeit", gleich: " kommt gleich" }[b.art];
-      if (t) zettel({ bild: b.bild, titel: b.name + t, text: s?.n });
+      const t = { ja:" kommt dazu", nein:" hat gerade keine Zeit", gleich:" kommt gleich" }[b.art];
+      if (!t) return;
+      hinweis.titel = b.name + t;
     }
+    const entfernen = zettel(hinweis);
+    if (entfernen) weg.set(b.id,entfernen);
   }
 
   /* ---------- Zettel oben im Bild, in eigenem Schatten, damit kein Spiel ihn verformt ---------- */
@@ -223,6 +287,8 @@
         button.x{border:0;background:none;min-width:44px;padding:0;font-size:24px;align-self:start;margin:-6px -8px 0 0}
         button.s{border:0;background:none;color:#6d5a91;text-decoration:underline;padding:0 4px;font-size:14px}
         button:focus-visible{outline:3px solid #7a3cff;outline-offset:2px}
+        .z{border:1px solid #536180;background:linear-gradient(120deg,#273453,#141b31);color:#fff;box-shadow:0 12px 30px #070e2080}
+        span,button.s{color:#c8d5ed}button{background:#34425e;color:white;border:0;padding:0 11px}button.h{background:#69eedb}button.x{color:#fff}
         @media(prefers-reduced-motion:reduce){.z{animation:none}}`);
       schatten.adoptedStyleSheets = [stil];
       kasten = schatten.getElementById("k");
@@ -264,7 +330,7 @@
     const laden = () => {
       if (window.ArcadeChat) return;
       const script = document.createElement("script");
-      script.src = "/js/arcade-chat.js?v=1";
+      script.src = "/js/arcade-chat.js?v=2";
       document.head.append(script);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", laden, {once:true});

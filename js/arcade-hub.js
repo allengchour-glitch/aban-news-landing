@@ -75,13 +75,26 @@
     const fertig = (online) => {
       const n = sauber(name.value);
       if (!n) { fehler.textContent = "Gib dir zuerst einen Namen."; name.focus(); return; }
+      // Erst beim Speichern die bisherige Sitzung trennen. Abmelden löscht den lokalen Token sofort.
+      if (!alt && ich()) void O.abmelden();
       const p = { id: alt?.id || nummer(), sterne: alt?.sterne || [], name: n, bild: art * 6 + farbe, online };
       D.liste = alt ? D.liste.map((q) => (q.id === p.id ? p : q)) : [...D.liste, p];
       rein(p, online, fehler);
     };
-    f.append(el("h1", "", alt ? "Dein Profil" : einladend ? einladend + " lädt dich ein" : "Wer bist du?"));
-    if (!alt) f.append(el("p", "", "Wähle deine Figur. Deine Favoriten bleiben auf diesem Gerät."));
-    f.append(figur, name);
+    f.append(el("h1", "", alt ? "Dein Profil" : einladend ? einladend + " lädt dich ein" : "Spielprofil erstellen"));
+    if (!alt) f.append(el("p", "", "Eine Figur und ein Spitzname für alle Spiele."));
+    const feld = el("div","spielname");
+    const wuerfel = knopf("", () => {
+      const woerter = ["Blitz","Mond","Pixel","Stern","Wolken","Turbo","Nacht","Funkel","Sonnen","Eis"];
+      const zufall = crypto.getRandomValues(new Uint32Array(2));
+      name.value = woerter[zufall[0] % woerter.length] + ARTEN[art].toLowerCase() + (10 + zufall[1] % 90);
+      fehler.textContent = "";
+    }, "wuerfel");
+    wuerfel.title = "Namen vorschlagen";
+    wuerfel.setAttribute("aria-label",wuerfel.title);
+    wuerfel.innerHTML = '<svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" fill="currentColor"><g transform="rotate(12 12 12)"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></g></svg>';
+    feld.append(name,wuerfel);
+    f.append(figur,feld);
     const st = el("div", "stapel");
     if (alt) {
       const s = el("button", "knopf gelb gross", "Speichern"); s.type = "submit";
@@ -89,7 +102,7 @@
       f.onsubmit = (e) => { e.preventDefault(); fertig(alt.online); };
     } else {
       const s = el("button", "knopf gelb gross", "Online spielen"); s.type = "submit";
-      st.append(s, el("p", "hinweis", "Alle auf der Spieleseite sehen deinen Namen und deine Figur und können dich einladen. Nimm einen Spitznamen, nicht deinen echten Namen."), knopf("Nur für mich spielen", () => fertig(false), "leise"));
+      st.append(s, el("p", "hinweis", "Online sehen andere deinen Spitznamen und deine Figur und können dich einladen. Dein Profil bleibt auf diesem Gerät."), knopf("Nur für mich spielen", () => fertig(false), "leise"));
       f.onsubmit = (e) => { e.preventDefault(); fertig(true); };
     }
     if (D.liste.length) st.append(knopf("Zurück", () => (ich() ? an.close() : anmeldung()), "leise"));
@@ -315,6 +328,18 @@
       knopf("Name und Figur ändern", () => { zu(); anmeldung(p); }),
       knopf("Profil wechseln", async () => { zu(); await O.abmelden(); D.aktiv = ""; sichern(); anmeldung(); }),
     );
+    const hinweise = knopf("", () => { O.hinweise = !O.hinweise; schalter(); }, "schalter");
+    hinweise.setAttribute("role","switch");
+    hinweise.setAttribute("aria-label","Spielanfragen einblenden");
+    function schalter() {
+      hinweise.setAttribute("aria-checked", String(O.hinweise));
+      hinweise.replaceChildren(el("span","","Spielanfragen einblenden"),el("b","",O.hinweise ? "An" : "Aus"));
+    }
+    schalter();
+    st.prepend(knopf("Postfach öffnen", () => { zu(); window.ArcadeChat.zeige(); },"knopf blau"),hinweise);
+    if (D.liste.length < HOECHSTENS) st.append(knopf("Neues Profil erstellen", () => {
+      zu(); anmeldung({});
+    }));
     const stumme = O.stumme();
     const teile = [kopf, el("p", "", O.sichtbar ? "Online · Andere sehen deinen Spielnamen und können dich einladen." : "Privat · Nur auf diesem Gerät sichtbar."), st];
     if (stumme.length) {
@@ -366,7 +391,12 @@
       try { await O.sende(q.id, "gruss"); k.textContent = "Gewinkt"; } catch { k.disabled = false; k.textContent = "Nochmals winken"; }
     }), knopf(q.name + " stumm schalten", () => { O.stumm(q); zu(); }, "leise"));
     const chat = knopf("Chat öffnen", () => { zu(); window.ArcadeChat.zeige(q); }, "knopf blau");
-    blatt(kopf, chat, el("h3", "", "Was spielt ihr?"), g, fehler, st);
+    const teile = [kopf];
+    if (aktuell(q)) {
+      const spiel = q.suche.spiel;
+      teile.push(knopf("Zu " + O.SPIELE[spiel].n + " einladen", () => einladen(spiel,[q],fehler),"knopf gelb"));
+    }
+    blatt(...teile,chat,el("h3","","Mit einem Tipp einladen"),fehler,g,st);
   }
 
   /* ---------- Einladen: Einladung verschicken und selbst den Raum öffnen ---------- */

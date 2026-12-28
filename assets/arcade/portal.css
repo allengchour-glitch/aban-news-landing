@@ -107,3 +107,18 @@ body{background:radial-gradient(ellipse 780px 540px at 12% 0,#382b64,transparent
  #anmeldung .arten{gap:5px}
  #anmeldung .farben{gap:3px}
 }
+
+/* Spielprofil und Anfragen */
+#anmeldung .spielname{display:flex;align-items:center;gap:8px}
+.spielname .wuerfel{flex:0 0 52px;min-height:52px;display:grid;place-content:center;background:#2d3a5b;color:#8ff9e5;border-radius:14px;border:1px solid #6beedd5c}
+.wuerfel:active svg{transform:rotate(35deg)}
+#anmeldung h1{font-size:clamp(21px,6.5vw,28px)}
+#blatt .meinprofil{background:radial-gradient(ellipse at 8% 20%,#33568a,#253559 48%,#163d44);padding:14px}
+#blatt .meinprofil .gesicht{border:2px solid #a6dcd473}
+#blatt .person h2{overflow-wrap:anywhere}
+#blatt .schalter{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;text-align:left;padding:8px 12px;border-radius:14px;background:#10172b;font-weight:650}
+.schalter b{min-width:52px;background:#364064;color:#fff;border-radius:24px;padding:4px;text-align:center}
+.schalter[aria-checked=true] b{background:#76e8d3;color:#0e2435}
+#blatt .kacheln button{background:#252f50;border:1px solid #ffffff26;box-shadow:none}
+#blatt .person+.knopf,#blatt .person+.knopf+.knopf{margin-top:10px;width:100%}
+@media(max-width:365px){#blatt{padding:16px 12px}#blatt .kacheln{grid-template-columns:1fr 1fr}#blatt .person .gesicht{width:52px;height:52px;border-radius:15px}}
