@@ -27,7 +27,10 @@ export const dinge = [
 ];
 export const farben = [0x28d4cf, 0xff7055, 0xbd92ff, 0xffc344, 0x7ccb55, 0xf982c5];
 export const abstand = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+export const randfeld = 11;
 export const garten = [
+  { x: 0, z: -9 },
+  { x: 0, z: 9 },
   { x: -7, z: 0 },
   { x: 7, z: 0 },
 ];
@@ -45,27 +48,28 @@ export const punkte = [
   [3, 0],
   [0, 3],
 ];
-export function karte(n) {
+export function karte(n, a = randfeld) {
+  const innen = a - 1;
   const teile = [],
     block = new Set(),
-    key = (x, z) => x + 17 * z;
+    key = (x, z) => x + (a * 2 + 1) * z;
   let seed = 170 + n * 913;
   const zufall = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   function add(x, z, typ) {
     teile.push({ x, z, typ });
     block.add(key(x, z));
   }
-  for (let i = -8; i <= 8; i++) {
-    add(i, -8, -1);
-    add(i, 8, -1);
-    if (Math.abs(i) < 8) {
-      add(-8, i, -1);
-      add(8, i, -1);
+  for (let i = -a; i <= a; i++) {
+    add(i, -a, -1);
+    add(i, a, -1);
+    if (Math.abs(i) < a) {
+      add(-a, i, -1);
+      add(a, i, -1);
     }
   }
   const arten = welten[n][5];
-  for (let x = -7; x <= 7; x++)
-    for (let z = -7; z <= 7; z++) {
+  for (let x = -innen; x <= innen; x++)
+    for (let z = -innen; z <= innen; z++) {
       if (!(x % 3) || !(z % 3)) continue;
       if (n === 0 && x < -3 && z < -3) {
         add(x, z, -2);
@@ -85,7 +89,7 @@ export function karte(n) {
       else add(x, z, arten[Math.floor(zufall() * 4)]);
     }
   function frei(x, z) {
-    if (Math.max(Math.abs(x), Math.abs(z)) > 7.3) return false;
+    if (Math.max(Math.abs(x), Math.abs(z)) > innen + 0.3) return false;
     for (const i of [-0.21, 0.21])
       for (const j of [-0.21, 0.21]) if (block.has(key(Math.round(x + i), Math.round(z + j)))) return false;
     return true;
@@ -169,7 +173,7 @@ export function aktion(s, p, a, feld) {
     const tor = garten.find((t) => abstand(t, p) < 1.25);
     if (!tor) return;
     p.x = -tor.x;
-    p.z = 0;
+    p.z = -tor.z;
   }
   if (a === "fang") {
     const ziel = s.spieler
@@ -208,7 +212,7 @@ export function tick(s, feld, steuer, dt) {
   s.zeit -= dt;
   if (s.phase === "verstecken" && s.zeit <= 0) {
     s.phase = "jagd";
-    s.zeit = 85;
+    s.zeit = 110;
   }
   const frei = s.spieler.filter((p) => p.dabei && !p.aus && p.id !== s.sucher);
   if (s.zeit <= 0 || !frei.length) {

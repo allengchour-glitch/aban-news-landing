@@ -69,7 +69,20 @@ test("Geheimgang mit Wartezeit und Punkte für Überlebende", () => {
   aktion(s, p, "tunnel", f);
   assert.equal(p.x, 7);
   tick(s, f, new Map(), 15);
-  tick(s, f, new Map(), 85);
+  tick(s, f, new Map(), 110);
   assert.equal(s.phase, "ende");
   assert.equal(p.punkte, 3);
+});
+
+test("Große Insel und zweiter Geheimgang", () => {
+  const f = karte(3),
+    s = gruppe(),
+    p = s.spieler[1];
+  assert.ok(f.frei(10, 0));
+  assert.ok(!f.frei(11, 0));
+  start(s, 3, 1);
+  p.x = 0;
+  p.z = 9;
+  aktion(s, p, "tunnel", f);
+  assert.equal(p.z, -9);
 });

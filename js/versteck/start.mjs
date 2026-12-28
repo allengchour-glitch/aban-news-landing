@@ -475,7 +475,7 @@ function auswahl(solo = false) {
     welt,
     art,
     ...(solo ? [rolle] : []),
-    text("15 Sekunden zum Verstecken. Danach hat der Sucher 85 Sekunden. Im Turnier wechselt die Rolle."),
+    text("15 Sekunden zum Verstecken. Danach hat der Sucher 110 Sekunden. Im Turnier wechselt die Rolle."),
     knopf(
       "Los geht’s",
       () => {

@@ -1,4 +1,4 @@
-import { farben, welten, garten, karte } from "./runde.mjs";
+import { farben, welten, garten, karte, randfeld } from "./runde.mjs";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -201,13 +201,21 @@ function bündeln(src) {
     g = gruppe();
   src.traverse((o) => {
     if (!o.isMesh) return;
-    const key = o.geometry;
+    // In der Nahansicht nur die sichtbaren Inselviertel zeichnen.
+    const pos = o.matrixWorld.elements;
+    const key = [o.geometry.id, Math.floor((pos[12] + 12) / 6), Math.floor((pos[14] + 12) / 6)].join(":");
     if (!sammlung.has(key)) sammlung.set(key, []);
     sammlung.get(key).push(o);
   });
-  for (const [geo, teile] of sammlung) {
+  for (const teile of sammlung.values()) {
+    const geo = teile[0].geometry;
+    if (!geo.boundingBox) geo.computeBoundingBox();
     const obj = new T.InstancedMesh(geo, geo === boden ? weich : new T.MeshLambertMaterial(), teile.length);
+    const grenzen = new T.Box3(),
+      teilBox = new T.Box3();
+    obj.userData.grenzen = grenzen;
     teile.forEach((o, i) => {
+      grenzen.union(teilBox.copy(geo.boundingBox).applyMatrix4(o.matrixWorld));
       obj.setMatrixAt(i, o.matrixWorld);
       if (geo !== boden) obj.setColorAt(i, o.material.color);
     });
@@ -216,14 +224,15 @@ function bündeln(src) {
   }
   return g;
 }
-function insel(n, platz, haus) {
+function insel(n, platz, haus, menue) {
+  const a = menue ? 8 : randfeld;
   const g = gruppe(),
     [, , rand, grund, akzent] = welten[n],
     stil = haus?.stil ?? 0;
   const teppich = [0x148779, 0xca4c75, 0x498de1][stil];
-  box(g, rand, 0, -0.69, 0, 17.2, 1.272, 17.2);
-  for (let x = -8; x <= 8; x++)
-    for (let z = -8; z <= 8; z++) {
+  box(g, rand, 0, -0.69, 0, 2 * a + 1.2, 1.272, 2 * a + 1.2);
+  for (let x = -a; x <= a; x++)
+    for (let z = -a; z <= a; z++) {
       let farbe = grund;
       if (n === 4 && (x === 0 || z === 0)) farbe = 0xb92149;
       if (n === 3 && (x === 0 || z === 0)) farbe = 0xb7dcba;
@@ -233,7 +242,7 @@ function insel(n, platz, haus) {
       const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
       box(g, c.getHex(), x, -0.055, z, 0.993, 0.1, 0.993);
     }
-  for (const { x, z, typ } of karte(n).teile) {
+  for (const { x, z, typ } of karte(n, a).teile) {
     if (typ > 0) {
       const o = ding(
         haus
@@ -255,11 +264,11 @@ function insel(n, platz, haus) {
       kegel(g, 0xb94826, x, 1.36, z, 1.57, 0.91, 1.57).rotation.y = 0.785;
       box(g, holz, x, 0.34, z + 0.49, 0.34, 0.68, 0.046);
     } else {
-      let h = z === -8 ? 1.66 : z === 8 ? 0.37 : 0.69;
+      let h = z === -a ? 1.66 : z === a ? 0.37 : 0.69;
       box(g, rand, x, h / 2, z, 1, h, 1);
       box(g, weiss, x, h, z, 1, 0.094, 1);
-      if (z === -8 && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
-      if (n === 3 && Math.abs(x) < 8 && Math.abs(z) < 8)
+      if (z === -a && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
+      if (n === 3 && Math.abs(x) < a && Math.abs(z) < a)
         for (let j = -1; j <= 1; j++)
           for (const k of [-1, 1])
             rund(g, k === 1 ? rot : gold, x + j * 0.29, h + 0.212, z + k * 0.237, 0.219, 0.35, 0.219);
@@ -267,7 +276,7 @@ function insel(n, platz, haus) {
   }
   for (let i = -5; i <= 5; i++) {
     const x = i * 2.82,
-      z = -10.28 - (i % 2),
+      z = -a - 2.28 - (i % 2),
       h = 2.89 + Math.sin(i * 7 + n) * 1.82;
     box(g, i % 2 ? rand : akzent, x, h / 2, z, 2.62, h, 2);
     for (let k = 0; k < h - 0.56; k++)
@@ -283,14 +292,14 @@ function insel(n, platz, haus) {
       }
   }
   if (n === 4) {
-    for (let i = -7; i <= 7; i++)
+    for (let i = 1 - a; i < a; i++)
       for (const x of [-0.39, 0.39]) {
         box(g, gold, x, 0.007, i, 0.032, 0.013, 1);
         box(g, gold, i, 0.007, x, 1, 0.013, 0.032);
       }
   }
   if (n === 1 || n === 3) {
-    for (let x = -7; x < 8; x++) box(g, x % 2 ? weiss : akzent, x, 1.21, -7.25, 1, 0.127, 1.1, 0, 0.19);
+    for (let x = 1 - a; x < a; x++) box(g, x % 2 ? weiss : akzent, x, 1.21, -a + 0.75, 1, 0.127, 1.1, 0, 0.19);
   }
   if (n === 6) {
     for (const x of [-1, 1])
@@ -301,15 +310,15 @@ function insel(n, platz, haus) {
           ball(g, 0x8ff9ff, x * 3, 0.41, z * 3, 0.244, 0.64, 0.244);
         }
         for (let i = 0; i < 8; i++) {
-          const a = x * (0.64 + i * 0.91);
-          ball(g, i % 2 ? weiss : gold, a, 0.053, z * 7.43, 0.137, 0.14, 0.135);
+          const blume = x * (0.64 + i * 0.91);
+          ball(g, i % 2 ? weiss : gold, blume, 0.053, z * (a - 0.57), 0.137, 0.14, 0.135);
         }
       }
   }
   if (n === 2) {
     for (const x of [-5, 5]) {
       const flug = gruppe();
-      flug.position.set(x, 1.2, -8.5);
+      flug.position.set(x, 1.2, -a - 0.5);
       flug.rotation.y = x * 0.17;
       ball(flug, weiss, 0, 0.45, 0, 0.81, 0.77, 4.5);
       box(flug, 0xed7441, 0, 0.5, 0, 4.88, 0.116, 0.834);
@@ -318,22 +327,42 @@ function insel(n, platz, haus) {
       for (const i of [-1, 1]) rund(flug, 0x233446, i * 1.264, 0.282, 0.148, 0.46, 0.86, 0.461, 0, pi / 2);
       g.add(flug);
     }
-    box(g, 0x414763, 0, 0.016, 0, 15, 0.017, 1.51);
-    for (let i = -7; i <= 7; i++) box(g, weiss, i, 0.03, 0, 0.54, 0.015, 0.09);
+    box(g, 0x414763, 0, 0.016, 0, 2 * a - 1, 0.017, 1.51);
+    for (let i = 1 - a; i < a; i++) box(g, weiss, i, 0.03, 0, 0.54, 0.015, 0.09);
   }
   if (n === 5) {
     for (let i = 0; i < 21; i++) {
       const x = (i - 10) * 0.74;
-      kegel(g, [gold, 0xfa5861, 0x42bdbc][i % 3], x, 1.87 + Math.cos(x) * 0.348, -7.27, 0.42, 0.63, 0.42, pi);
+      kegel(
+        g,
+        [gold, 0xfa5861, 0x42bdbc][i % 3],
+        x,
+        1.87 + Math.cos(x) * 0.348,
+        -a + 0.73,
+        0.42,
+        0.63,
+        0.42,
+        pi,
+      );
     }
-    ring(g, rot, 1, 3.4, -8, 7, 7, 0.54);
+    ring(g, rot, 1, 3.4, -randfeld, 7, 7, 0.54);
     for (let i = 0; i < 12; i++) {
       const a = (i * pi) / 6;
-      box(g, gold, 1, 3.4, -8, 0.075, 5.67, 0.08, a);
-      ball(g, i % 2 ? 0x35e6ed : gold, 1 + 2.7 * Math.sin(a), 3.4 + 2.7 * Math.cos(a), -7.88, 0.67, 0.69, 0.69);
+      box(g, gold, 1, 3.4, -randfeld, 0.075, 5.67, 0.08, a);
+      ball(
+        g,
+        i % 2 ? 0x35e6ed : gold,
+        1 + 2.7 * Math.sin(a),
+        3.4 + 2.7 * Math.cos(a),
+        -randfeld + 0.12,
+        0.67,
+        0.69,
+        0.69,
+      );
     }
   }
   for (const { x, z } of garten) {
+    if (Math.abs(z) >= a) continue;
     rund(g, dunkel, x, 0.013, z, 0.99, 0.024, 0.99);
     ring(g, 0x55fafa, x, 0.048, z, 1, 1, 0.24, 0, pi / 2);
   }
@@ -370,6 +399,8 @@ export function grafik(canvas) {
   }
   addEventListener("resize", format);
   format();
+  const ausschnitt = new T.Frustum(),
+    matrix = new T.Matrix4();
   const figuren = new Map(),
     ziel = new T.Vector3(),
     focus = new T.Vector3(),
@@ -394,7 +425,7 @@ export function grafik(canvas) {
     const sucher = s.spieler.find((p) => p.id === s.sucher),
       wartet = ich === sucher && s.phase === "verstecken";
     const n = s.haus ? 0 : s.welt,
-      k = n + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
+      k = n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
     if (k !== key) {
       if (welt) {
         sz.remove(welt);
@@ -404,7 +435,7 @@ export function grafik(canvas) {
         }
       }
       key = k;
-      welt = insel(n, s.phase === "platz", s.haus);
+      welt = insel(n, s.phase === "platz", s.haus, menue);
       sz.add(welt);
       sz.background = new T.Color(welten[n][1]);
       sz.fog = new T.Fog(welten[n][1], 15, 30);
@@ -418,11 +449,13 @@ export function grafik(canvas) {
       cam.position.set(2.21 + Math.sin(t * 0.3) * 0.6, 3.4, 5.11);
       cam.lookAt(0, cam.aspect > 1 ? 0.7 : 1.08, 0);
     } else {
-      const h = cam.aspect < 0.8 ? 13.3 : 10.3;
+      const h = cam.aspect < 0.8 ? 10.9 : 8.6;
       cam.position.set(focus.x, h, focus.z + h * 0.655);
       cam.lookAt(focus.x, 0, focus.z);
     }
     cam.updateMatrixWorld();
+    ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    for (const o of welt.children) o.visible = ausschnitt.intersectsBox(o.userData.grenzen);
     const aktiv = new Set();
     for (const p of s.spieler) {
       if (!p.dabei || p.aus || (wartet && p !== ich) || (p.schutz && p !== ich && !ich.scan)) continue;
