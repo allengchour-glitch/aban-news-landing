@@ -89,8 +89,9 @@
     let id = "";
     try { id = JSON.parse(localStorage.arcadeVisibleV1 || "null")?.token?.slice(0,16) || ""; } catch {}
     if (id !== wer || !daten) {
+      const imPlatz = fenster.open && aktiv === raum && hub;
       wer = id;
-      fenster.close();
+      if (!imPlatz) fenster.close();
       personen=[];
       feld.replaceChildren();
       fuss.replaceChildren();
@@ -101,6 +102,7 @@
         if (id && alt?.owner === id && alt.liste && Array.isArray(alt.gelesen)) daten = alt;
         else sessionStorage.removeItem(key);
       } catch {}
+      if (imPlatz) platz();
     }
     root.hidden = !hub && !wer;
     if (online()) for (const p of online().stumme()) delete daten.liste[p.id];
@@ -182,6 +184,30 @@
   // Nur dieser ausdrücklich öffentliche Raum verwendet den gemeinsamen Verlauf.
   const raum = "alle";
   let generation = 0, abruf = false, beitraege = [], eigeneId = "", signatur = "";
+  // Nach dem Abmelden wechselt die Online-ID. Nur IDs bestätigter Beiträge
+  // dem lokalen Profil zuordnen, nie anhand von Spitzname oder Figur raten.
+  function profilId(){
+    try {return JSON.parse(localStorage.abanProfile).aktiv || ""} catch {return ""}
+  }
+  function meineBeitraege(profil,neu){
+    const ids=new Map(), key="abanPlatzEigene1";
+    if(!profil)return ids;
+    try {
+      const vorher=localStorage.getItem(key);
+      const daten=JSON.parse(vorher || "[]");
+      const aktuell=new Set(JSON.parse(localStorage.abanProfile).liste.map(p=>p.id));
+      const grenze=Date.now()-604800000;
+      const alle=daten.filter(m=>aktuell.has(m.profil)&&m.zeit>grenze);
+      for(const m of alle)if(m.profil===profil)ids.set(m.id,m.zeit);
+      for(const m of neu)if(m.zeit>grenze&&!ids.has(m.id)){
+        alle.push({profil,id:m.id,zeit:m.zeit});
+        ids.set(m.id,m.zeit);
+      }
+      const wert=JSON.stringify(alle.sort((a,b)=>a.zeit-b.zeit).slice(-100));
+      if(wert!==vorher && (vorher||alle.length))localStorage.setItem(key,wert);
+    } catch { /* Ohne lokalen Speicher bleibt die laufende Online-ID gültig. */ }
+    return ids;
+  }
   async function platzAPI(action,mehr={}) {
     let token;
     try {token=JSON.parse(localStorage.arcadeVisibleV1 || "null")?.token} catch {}
@@ -201,7 +227,9 @@
     for(const m of [...beitraege,...neu]) if(m.zeit>Date.now()-604800000) gesammelt.set(m.id,m);
     beitraege=[...gesammelt.values()].sort((a,b)=>a.zeit-b.zeit||b.id.localeCompare(a.id)).slice(-100);
     const sichtbar=beitraege.filter(m=>!stumm.has(m.von));
-    const stamp=eigeneId+"|"+sichtbar.map(m=>m.id).join();
+    const meine=meineBeitraege(profilId(),sichtbar.filter(m=>m.von===eigeneId));
+    const vonMir=m=>m.von===eigeneId || meine.has(m.id);
+    const stamp=eigeneId+"|"+sichtbar.map(m=>m.id+Number(vonMir(m))).join();
     if(stamp===signatur)return;
     const folgen=unten || !signatur || feld.scrollHeight-feld.scrollTop-feld.clientHeight<65;
     const abstand=feld.scrollHeight-feld.scrollTop;
@@ -213,7 +241,7 @@
     for(const m of sichtbar) {
       const datum=new Date(m.zeit), d=datum.toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"});
       if(d!==tag){log.append(el("div",d,"datum"));tag=d}
-      const ich=m.von===eigeneId, box=el("article","",ich?"blase eigen":"blase");
+      const ich=vonMir(m), box=el("article","",ich?"blase eigen":"blase");
       const kopf=el("div","","autor"), uhr=el("time",datum.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}));
       uhr.dateTime=datum.toISOString();uhr.title=datum.toLocaleString("de-DE");
       kopf.append(online().gesicht(m.bild),el("b",m.name+(ich?" · Du":"")),uhr);
@@ -257,12 +285,13 @@
       fuss.append(el("small","Alle können mitlesen. Bitte keine privaten Daten."),form);
       form.onsubmit=async e=>{
         e.preventDefault();
-        const text=input.value.trim(),g=generation;
+        const text=input.value.trim(),g=generation,profil=profilId();
         if(!text||send.disabled)return;
         input.readOnly=send.disabled=true;
         $("#info").textContent="";
         try {
           const r=await platzAPI("schreiben",{text,oeffentlich:true});
+          if(profil===profilId())meineBeitraege(profil,[r.beitrag]);
           if(aktiv!==raum||generation!==g)return;
           eigeneId=r.beitrag.von;zeichnePlatz([r.beitrag],true);input.value="";
         } catch(err) {
@@ -270,7 +299,17 @@
         } finally {input.readOnly=send.disabled=false;if(form.isConnected)input.focus()}
       };
     } else {
-      fuss.append(taste("Zum Schreiben online gehen",()=>{fenster.close();document.getElementById("ich")?.click()},"gelb"));
+      const anmelden=taste("Zum Schreiben online gehen",async()=>{
+        if(!online().platzAnmelden){fenster.close();document.getElementById("ich")?.click();return}
+        anmelden.disabled=true;
+        const ok=await online().platzAnmelden();
+        if(ok)laden();
+        else if(anmelden.isConnected){
+          anmelden.disabled=false;
+          $("#info").textContent="Anmeldung fehlgeschlagen. Bitte erneut versuchen.";
+        }
+      },"gelb");
+      fuss.append(el("small","Dein Spielname und deine Figur werden online sichtbar."),anmelden);
     }
     platzLaden();
   }
