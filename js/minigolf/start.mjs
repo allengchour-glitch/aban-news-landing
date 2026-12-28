@@ -5,4 +5,5 @@ if(parent!==window&&q.has('panorama')){
 }else{
  if(q.has('stadt')&&parent!==window)document.documentElement.classList.add('inStadt');
  spielen();
+ document.getElementById("spiel").removeAttribute("inert");
 }
