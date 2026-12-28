@@ -686,10 +686,10 @@
   "karussell-20270104T2015": {
    "basis_utc": "2027-01-04T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (23:54 UTC)",
-   "letzter_versuch": "2026-12-27T23:54:47Z",
+   "grund": "Vorrat leer (00:10 UTC)",
+   "letzter_versuch": "2026-12-28T00:10:04Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-27T23:54:47Z",
+   "reserviert_um": "2026-12-28T00:10:04Z",
    "status": "offen",
    "termin_utc": "2027-01-04T20:15:00Z",
    "versuche": 0
@@ -6226,6 +6226,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-27T23:54:57Z",
+ "stand": "2026-12-28T00:10:13Z",
  "version": 1
 }
