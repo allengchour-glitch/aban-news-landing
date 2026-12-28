@@ -13,7 +13,7 @@
     "/js/vendor/peerjs.min.js",
     "/js/mp.js?v=duo5",
     "/js/minispiele-mix/catalog.js?v=10ac4388224f",
-    "/js/koop-wechsel.js?v=7",
+    "/js/koop-wechsel.js?v=8",
   ];
   const SPIELE = [
     [/^\/neon-zusammen(\.html)?$/, "zusammen"],
