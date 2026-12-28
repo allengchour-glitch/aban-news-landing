@@ -123,3 +123,28 @@ body{background:radial-gradient(ellipse 780px 540px at 12% 0,#382b64,transparent
 #blatt .kacheln button{background:#252f50;border:1px solid #ffffff26;box-shadow:none}
 #blatt .person+.knopf,#blatt .person+.knopf+.knopf{margin-top:10px;width:100%}
 @media(max-width:365px){#blatt{padding:16px 12px}#blatt .kacheln{grid-template-columns:1fr 1fr}#blatt .person .gesicht{width:52px;height:52px;border-radius:15px}}
+
+/* Dieselben Spielerzeilen im Profil und in der Lobby */
+#leute.spielerreihe,.spielerreihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:7px;list-style:none;padding:0;margin:0;max-height:228px;overflow:auto;scrollbar-width:thin}
+#leute.spielerreihe{margin-top:12px}
+#leute.spielerreihe button,.spielerreihe button{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--linie);border-radius:16px;background:#232e4c;text-align:left;padding:9px}
+#leute.spielerreihe button:hover,.spielerreihe button:hover{background:#304365}
+#leute.spielerreihe .gesicht,.spielerreihe .gesicht,.wahl .gesicht{width:44px;height:44px;flex:none;border-radius:13px}
+.spielerreihe span{flex:1;min-width:0}
+#leute.spielerreihe b,#leute.spielerreihe small,.spielerreihe b,.spielerreihe small{display:block;overflow-wrap:anywhere;white-space:normal;line-height:1.25}
+#leute.spielerreihe small,.spielerreihe small,#blatt .meinprofil p{color:#95eee0;font-size:14px}
+.spielerreihe strong{font-size:14px;color:var(--blau);padding:8px;border-radius:10px;background:#12383f}
+#blatt .aktionen{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#blatt .aktionen .knopf{padding:8px 4px;font-size:15px}
+#blatt .meinprofil+.stapel{gap:10px;margin-top:0}
+#blatt .meinprofil+.stapel h3{margin:7px 0 0}
+#blatt .optionen{border-top:1px solid var(--linie);margin-top:5px}
+#blatt .optionen summary{padding:14px 0;cursor:pointer;font-weight:700;color:var(--matt)}
+#blatt .optionen .stapel{margin:0;gap:9px}
+#blatt .direkt{width:100%}
+#blatt .spielwahl{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#blatt .spielwahl button{display:flex;align-items:center;text-align:left;min-height:55px;padding:5px;border-radius:13px}
+#blatt .spielwahl button:hover{background:#364a71}
+#blatt .spielwahl img{width:34%;aspect-ratio:1;border-radius:9px}
+#blatt .spielwahl span{padding:3px 5px;font-size:clamp(13px,3.6vw,16px);overflow-wrap:anywhere;hyphens:auto}
+#blatt .meinprofil+.fehler:empty,.spielerreihe:empty{display:none}
