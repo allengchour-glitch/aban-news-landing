@@ -1,7 +1,7 @@
 import {bahnen,limit,schlag,tick,schritt} from './physik.mjs?v=2';
 import {szene,farben} from './bild.mjs?v=2';
 import {geraeusch} from './klang.mjs?v=2';
-import {platz as golfplatz} from './platz.mjs?v=4';
+import {platz as golfplatz} from './platz.mjs?v=5';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -195,6 +195,7 @@ function richten(){
  const [x,z]=dran().pos,[a,c]=bahn().ziel;
  aim=[Math.atan2(a-x,z-c),Math.max(9,Math.round(15*Math.sqrt(Math.hypot(a-x,c-z)))),0];linie();
 }
+let vorschauNeu=true;
 function linie(){
  klangbild?.spannen(ton&&aufzug?aim[1]:0);
  $('los').style.setProperty('--grad',(aufzug||tasten?aim[1]:0)*2.7+'deg');
@@ -202,7 +203,7 @@ function linie(){
  $('zugbild').style.setProperty('--grad',aim[1]*2.7+'deg');
  $('zugbild').lastElementChild.textContent=aim[1]+' %';
  $('spin').textContent=['↶ Links','Drall','Rechts ↷'][aim[2]+1];
- pfad=ball||ende()?[]:bild.vorschau(dran().pos,aim);
+ vorschauNeu=true;
 }
 function hud(){
  const b=bahn();
@@ -255,7 +256,12 @@ function endeSchlag(){
 }
 function bildzeit(t){
  requestAnimationFrame(bildzeit);
- if(!ball&&!funken.length&&(fenster.open||t-letztes<(spar?160:aufzug?15:40)))return;
+ if(document.hidden)return;
+ // Bei mehreren Touch-Ereignissen pro Bild nur das letzte Ziel simulieren.
+ if(!ball&&!funken.length){
+  if(fenster.open||$('optionen').open)return;
+  if(!vorschauNeu&&t-letztes<(spar?160:aufzug?14:32))return;
+ }
  letztes=t;
  if(ball){
   if(t>=standzeit&&!treffer){treffer=true;klang('schlag');effekt(ball.x,ball.z,'schlag')}
@@ -269,6 +275,10 @@ function bildzeit(t){
  }
  funken=funken.filter(p=>t-p.t<800);
  klangbild?.roll(!document.hidden&&ton&&ball&&treffer&&ball.y<.03?Math.hypot(ball.vx,ball.vz):0);
+ if(vorschauNeu){
+  pfad=ball||ende()?[]:bild.vorschau(dran().pos,aim);
+  vorschauNeu=false;
+ }
  const punkt=bild.male(spar?0:t,stand,ball,pfad,funken,spur,aim,aufzug,(t-standzeit)/1000);
  const ring=$('zugbild');
  ring.hidden=!aufzug||!!ball||!aktiv;

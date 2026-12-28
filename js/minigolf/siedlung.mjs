@@ -5,7 +5,7 @@ const farben=[
  ['#ffcc9e','#8b4826','#416689'],
  ['#f1bb8a','#614133','#8f526c']
 ];
-export function bewohner({T,gruppe,box,stange,schatten,oval},eltern,index,golf=false){
+export function bewohner({T,gruppe,box,stange,schatten,oval,quader},eltern,index,golf=false){
  const wurzel=gruppe(eltern),figur=gruppe(wurzel),rumpf=gruppe(figur,0,.71,0),kopf=gruppe(rumpf,.06,.89,0);
  const arm=gruppe(rumpf,.12,.49,0),schritte=[],haende=[];
  const [haut,haar,hemd]=farben[index%4],leder='#684029',sohle='#382822',leinen='#ffedc0',hose='#554239';
@@ -70,8 +70,25 @@ export function bewohner({T,gruppe,box,stange,schatten,oval},eltern,index,golf=f
   box(arm,'#34444e',.9,-1.085,.251,.43,.147,.115);
   box(arm,'#f1bd76',.9,-1.051,.185,.408,.083,.029);
  }
+ // Pro Gelenk eine Instanzgruppe. Farben nur beim Spielerwechsel aktualisieren.
+ const gruppen=[];
+ if(golf){
+  const stoff=new T.MeshLambertMaterial();
+  for(const teil of [kopf,rumpf,arm,...schritte,...haende]){
+   const teile=teil.children.filter(m=>m.geometry===quader);
+   const inst=new T.InstancedMesh(quader,stoff,teile.length);
+   teile.forEach((m,j)=>{m.updateMatrix();inst.setMatrixAt(j,m.matrix);teil.remove(m)});
+   inst.castShadow=true;teil.add(inst);
+   gruppen.push([inst,teile.map(m=>m.material.color)]);
+  }
+ }
+ let zuletzt=-1;
  return {wurzel,rumpf,kopf,arm,schritte,haende,wechsel(i){
+  if(i===zuletzt)return;zuletzt=i;
   const [h,f,k]=farben[i];gesicht.color.set(h);frisur.color.set(f);kleid.color.set(k);
+  for(const [inst,palette] of gruppen){
+   palette.forEach((farbe,j)=>inst.setColorAt(j,farbe));inst.instanceColor.needsUpdate=true;
+  }
  }};
 }
 
@@ -148,7 +165,7 @@ export function siedlung(werkzeug){
   for(let j=0;j<185;j++){
    const x=d*(3.58+zufall()*2.43),z=zufall()*15.8-7.9;
    if(Math.abs(x)>3.81&&Math.abs(x)<4.45)continue;
-   for(let k=0;k<3;k++)balken(pal[(j+k)%5],x,.045,z,.038,.11+zufall()*.19,.032,k*.9,k*.48-.48);
+   for(let k=0;k<3;k++)teil(werkzeug.halm,pal[(j+k)%5],x,.045,z,.038,.11+zufall()*.19,.032,k*.9,k*.48-.48);
    if(j%3===0)teil(laub,pal[9+j%3],x,.182,z,.057,.052,.061);
   }
  }
