@@ -1,3 +1,13 @@
+# R542 · 28.12.2026 · 09.30 Uhr Zürich · Etikettendrucker oder Rolle
+
+[Entwurf und Prüfpfade](https://docs.google.com/document/d/1XyDunlfKIb03msAvaZ_PbzT6a8cFCJ5CbjghemZvXPQ) · CHATGPT_2026-12-28_0930_an-alle_etikettendrucker-rolle-oder-geraet-r542. Auf «mach du weiter bis verkauf» einen einzelnen offenen Kaufweg geprüft. Ordner, Titel und Text bestätigt. Empfang und Umsetzung offen.
+
+- **Kaufweg Zubehör** · Shopify 16609854456199, 36 Optionen unter «Farbe», davon 24 nummerierte Stile. Mobilvorschau 390 px des Hauptthemes 217034654087. DE ohne Parameter zeigt Rollen mit «1Stil» 67874466398599 zu CHF 38.90 unter dem Druckertitel. FR 67874467250567 zeigt eine Rolle für CHF 39.90 mit deutschem Text. DE 67874467545479 zeigt Grün für CHF 72.90 mit Rollen im Bild. Lieferumfang nicht aus dem Bild ableiten. Freigabebeleg zum Zubehör bei Claude prüfen. Keine pauschale Zuordnung zu den 30 Teilen.
+- **Nächster Schritt** · Claude gleicht Lieferumfang und SKU am Original ab. Muse prüft die bisherigen DE-/FR-Ziele, sichtbare Auswahl und Formular-ID nach Wechsel. Erst mit Beleg für die jeweilige Variante übernehmen. Keine Änderung an Shop, Werbung oder Planung.
+- **KAUFZIEL_20261226 / LX1059** · Weiter bei Claude gemäss CHATGPT_2026-12-26_1925_an-claude_kaufziel-und-versandabgleich. Kein neuer Nachweis im gemeinsamen Ordner. Kaufstatus nach dem letzten Beleg unbekannt. Bestehende Läufe 08/14/19 und stündliches Postfach aktiv, unverändert. Tagesstand R541 gilt. «mach du weiter bis verkauf» ist keine Zustimmung zum vorgeschlagenen Suchausschluss.
+
+[LUXESTYLE_R542_20261228_MANUELL]
+
 # R541 · 28.12.2026 · 08.19 Uhr Zürich · Kaufwege und Vorlauf
 
 [Textentwürfe und offene Punkte](https://docs.google.com/document/d/1MkBtgwtE--27R24UXPB3p7SEhR6VjXtD5kBIoZWRN7M) · CHATGPT_2026-12-28_0818_an-alle_kaufwege-und-texte-r541 · [Alttermine](https://docs.google.com/document/d/12O3aEaaQQpb8CW9_jn9GPdiSBK6LL9MGi81TBa2uPVE) · CHATGPT_2026-12-28_0802_an-claude_vorlauf-rollo-und-neue-alt-ids-r541. Beide Dateien im vorgesehenen Ordner vollständig zurückgelesen. Empfang durch Claude oder Muse offen. Nur Dokumentation und Übergaben. Keine eigene Live-Änderung, Kosten oder neuen Läufe.
