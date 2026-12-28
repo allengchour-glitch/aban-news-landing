@@ -203,6 +203,7 @@ export function platz(feld){
   return liste;
  }
  let cx=0,cz=0,letzterZug=-1,ruhe=0;
+ const punkt=new T.Vector3();
  function male(t,stand,ball,pfad,effekte,spuren,aim,zug,zeit){
   const i=stand.wer,p=stand.balls[i],[x,z]=p.pos,jetzt=performance.now();
   const dt=Math.min(.1,(jetzt-(letzteZeit||jetzt))/1000);letzteZeit=jetzt;
@@ -275,6 +276,7 @@ export function platz(feld){
    m.position.set(k.x+k.vx*a,hoehe(b,k.x,k.z)+.16+k.h*a*(1-a),k.z+k.vz*a);
   });
   renderer.render(welt,cam);
+  if(zug)return punkt.copy(kugeln[i].position).project(cam);
  }
  return {software,bauen,vorschau,male,get ego(){return sicht==="ego"},kamera(wahl){if(ansichten.includes(wahl))sicht=wahl}};
 }

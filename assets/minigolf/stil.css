@@ -46,11 +46,8 @@ h1 i{font-style:normal;color:var(--gold)}
 #tipp{color:#d9efe1;font-size:14px;margin:3px 0;min-height:17px}
 legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 fieldset{padding:0;border:0;min-width:0}
-#steuerung .zeile:first-of-type{height:37px;margin-bottom:5px}
 #steuerung button{padding:6px;min-width:42px}
-#los{flex:1}#spin{font-size:14px;width:22%}
-input{accent-color:var(--gold);width:40px;flex:1;min-height:33px;cursor:pointer}
-output{width:45px;text-align:right;color:var(--gold)}
+#spin{font-size:14px;width:22%}
 dialog{margin:auto;padding:23px;width:min(404px,94%);max-height:91dvh;overflow:auto}
 dialog::backdrop{background:#051b29aa;backdrop-filter:blur(4px)}
 h2{font:26px Titan,sans-serif;color:#ffde81;margin-bottom:13px}
@@ -61,7 +58,7 @@ td,th{padding:4px 2px;border-bottom:1px solid #ffffff30}
 th{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe589}
 table:has(th:nth-child(5)){table-layout:fixed;font-size:14px}
 tfoot{background:#062e26;color:#ffde81}
-@media(max-width:359px){#pult{padding-inline:9px}.zeile{gap:4px}#steuerung button{min-width:37px}#los{font-size:15px}.paar button{font-size:14px}#tipp{font-size:13px}}
+@media(max-width:359px){#pult{padding-inline:9px}.zeile{gap:4px}#steuerung button{min-width:37px}.paar button{font-size:14px}#tipp{font-size:13px}}
 @media(max-height:670px) and (orientation:portrait){#titel{top:54px}#titel span{display:none}.start #feld{top:20%;bottom:150px}#tipp{font-size:12px}#feld{top:94px;bottom:168px}}
 @media(orientation:landscape) and (max-height:640px){
  .glas{width:40%;max-width:340px;left:auto;right:4%}
@@ -73,7 +70,7 @@ tfoot{background:#062e26;color:#ffde81}
  #steuerung button{min-width:34px;font-size:14px}.zeile{gap:4px}
  #tipp{font-size:12px}#logos{font-size:14px}#bahn{padding:5px}#bahn strong{font-size:14px}
 }
-@media(max-height:390px) and (orientation:landscape){.glas,header,#punkte{width:46%;right:1%}#titel{top:22%}#feld,.start #feld{right:47%}#rekord{display:none}#tipp{margin:0}#steuerung .zeile:first-of-type{height:28px}#punkte{top:64px}}
+@media(max-height:390px) and (orientation:landscape){.glas,header,#punkte{width:46%;right:1%}#titel{top:22%}#feld,.start #feld{right:47%}#rekord{display:none}#tipp{margin:0}#punkte{top:64px}}
 body{background:#0c454e url(simulation.webp) center/cover}
 main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304977)}
 .inStadt body,.inStadt{background:transparent}
@@ -82,9 +79,6 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 .raum #feld{inset:0;cursor:grab}
 .raum #feld:active{cursor:grabbing}
 #sicht{position:absolute;top:calc(var(--oben) + 94px);right:11px;min-height:34px;padding:7px 11px;font-size:14px;background:#073934ef}
-#zugbild{pointer-events:none;position:absolute;z-index:5}
-#zugbild b{position:absolute;width:7px;left:-3px;transform-origin:50% 0;background:linear-gradient(#a2f6ff,#ffe259,#ff6d28);border-radius:10px;box-shadow:0 0 0 2px #142333aa}
-#zugbild span{position:absolute;left:-33px;top:-43px;width:66px;text-align:center;padding:7px 0;border-radius:14px;color:#ffe687;background:#0c2d3e}
 @media(orientation:landscape) and (max-height:640px){.raum #feld{right:45%}#sicht{left:10px;right:auto;top:var(--oben)}}
 #stadtblick[aria-pressed=true]::before{content:'● ';color:#5debb2}
 #sicht:not([hidden]){display:flex;align-items:center;background:#fffbef;color:#143f36;border:1px solid #fffce4;box-shadow:0 3px 12px #1e271d36;gap:1px;padding:3px;border-radius:24px;min-height:0}
@@ -95,9 +89,7 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 .aktiv #bahn small,#tipp{color:#51685b}
 .aktiv #bahn strong{font:800 clamp(14px,4.2vw,20px)/1.04 Georgia,serif}
 .aktiv #karte{background:#e2ede2;color:#124b43;border-color:#c9ddce}
-.aktiv #zug,.aktiv output{color:#105b50}
-#pult .gold{background:#ffc552;color:#2c361c;box-shadow:0 2px 0 #d1953c}
-#pult input{accent-color:#10695c}
+.aktiv #zug{color:#105b50}
 #stadtblick[aria-pressed=true]::before{color:#128165}
 #pult #links,#pult #rechts{font:700 23px/1 system-ui}
 @media(max-height:670px) and (orientation:portrait){#sicht:not([hidden]){top:calc(var(--oben) + 87px)}.raum .aktiv #feld{bottom:56px}}
@@ -115,11 +107,8 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
  #pult #karte{min-height:40px;white-space:nowrap;flex:none;border-radius:16px;padding:5px 10px}
  #zug{overflow-wrap:anywhere;line-height:1.12;font-size:16px}
  #tipp{margin:0;font-weight:600}
- #steuerung .zeile:first-of-type{height:38px;margin:0 0 2px}
  #steuerung button{min-width:44px;min-height:46px}
- #steuerung input{min-height:38px}
  #sicht button{min-height:38px;min-width:50px;padding:6px 14px}
- #los{font-size:16px}
 }
 @media(max-width:760px) and (orientation:portrait){
  .raum .aktiv #sicht:not([hidden]){top:calc(var(--oben) + 54px);left:50%;right:auto;transform:translateX(-50%)}
@@ -130,9 +119,7 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
  #pult{padding:5px 8px 9px}
  #zug{font-size:14px}
  #steuerung button{min-width:42px;min-height:42px}
- #steuerung .zeile:first-of-type{height:34px}
  #pult #karte{font-size:13px;padding:4px 7px}
- #los{font-size:14px}
  #sicht button{min-width:43px;padding-inline:8px}
  .paar button{padding-inline:4px}
 }
@@ -147,4 +134,38 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
  .aktiv #bahn small{font-size:10px;letter-spacing:0}
  .aktiv #bahn strong{font-size:13px}
  .aktiv #sicht button{min-height:34px}
+}
+
+/* Aufziehen am Ball. Die freie Bahn bleibt zum Zielen verfügbar. */
+#pult{padding:10px 122px 13px 14px;min-height:138px;color:#fffbed;
+ background:repeating-linear-gradient(118deg,#ffffff03 0 1px,transparent 1px 5px),linear-gradient(125deg,#17594b,#092e2c 78%);
+ border:1px solid #fff4c882;box-shadow:0 3px 14px #06231e55,inset 0 0 0 4px #082e293b}
+#pult #zug{color:#fff7dd}
+#pult #karte{min-height:36px;background:#062d2c80;color:#ffe39d;border:1px solid #ffd88660;font-size:13px}
+#pult #tipp{color:#c5e2d6;margin:2px 0 7px;font-size:13px}
+#pult #steuerung .zeile{height:auto;margin:0;gap:6px}
+#steuerung #spin{flex:1;white-space:nowrap}
+#pult #steuerung .zeile button{background:#266357;border:1px solid #ffffff2b;color:white;box-shadow:0 2px #051e1c;min-height:44px}
+#pult #los,#zugbild{--grad:0deg;position:absolute;width:102px;height:102px;border-radius:50%;padding:0;
+ background:radial-gradient(circle,#123c36 58%,transparent 59%),conic-gradient(from 225deg,#ffce62 var(--grad),#416760 0 270deg,#123c36 0);
+ border:3px solid #072c28;box-shadow:0 2px 0 #548379,0 0 0 1px #a69767;touch-action:none;-webkit-touch-callout:none;user-select:none;color:#fff3c6}
+#pult #los{top:50%;right:12px;transform:translateY(-50%);cursor:grab}
+#los i{display:block;position:absolute;width:55%;height:55%;left:22.5%;top:13%;border-radius:50%;
+ background:radial-gradient(circle at 30% 22%,#fff9,transparent 63%,#1e4b5277 96%),radial-gradient(circle,#7d949a80 15%,transparent 45%) 0 0/6px 6px,radial-gradient(circle,#7d949a80 15%,transparent 45%) 3px 3px/6px 6px,#fffcf0;box-shadow:0 5px 5px #001e1bcc,inset -3px -5px 6px #3653524d}
+#los i:after{content:'⌃';display:grid;place-items:center;height:100%;font:bold 27px/1 system-ui;color:#164d44;padding-top:4px}
+#los:active i{transform:translateY(-4px)}
+#los span,#zugbild span{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font:800 13px/1.3 Baloo,sans-serif;white-space:nowrap}
+#zugbild{z-index:6;pointer-events:none;transform:translate(-50%,-50%);background:none;box-shadow:none;border:0;width:90px;height:90px}
+#zugbild i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 225deg,#9effd8,#ffdb62 155deg,#ff7834 270deg,transparent 270deg);mask:radial-gradient(transparent 52%,black 54% 64%,transparent 66%) intersect,conic-gradient(from 225deg,black var(--grad),transparent 0)}
+#zugbild:before{content:'';position:absolute;inset:2px;border:10px solid #092e2de8;border-radius:50%}
+#zugbild span{bottom:-9px;background:#092e2d;color:#ffe298;padding:2px 10px;border-radius:16px;font-size:17px}
+@media(max-width:365px),(orientation:landscape) and (max-height:640px){
+ #pult{padding:7px 97px 10px 9px;min-height:120px}
+ #pult #los{width:84px;height:84px;right:7px}
+ #los span{font-size:11px}
+ #pult #steuerung .zeile{gap:4px}
+ #pult #steuerung .zeile button{min-width:38px;padding-inline:3px;font-size:13px}
+ #pult #steuerung .zeile #links,#pult #steuerung .zeile #rechts{font-size:21px}
+ #pult #karte{font-size:12px;padding-inline:5px}
+ #pult #tipp{font-size:12px}
 }

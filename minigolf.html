@@ -10,10 +10,10 @@
 <meta property="og:image" content="https://abannews.com/assets/minigolf/dorfplatz.webp">
 <link rel="canonical" href="https://abannews.com/minigolf">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/minigolf/stil.css?v=4">
+<link rel="stylesheet" href="/assets/minigolf/stil.css?v=5">
 <link rel="preload" as="image" href="/assets/minigolf/simulation.webp">
 <script defer src="/js/vendor/three.min.js"></script>
-<script type="module" src="/js/minigolf/start.mjs?v=5"></script>
+<script type="module" src="/js/minigolf/start.mjs?v=6"></script>
 </head>
 <body>
 <main id="spiel" class="start" inert>
@@ -36,7 +36,7 @@
   <button type="button" data-blick="person" aria-pressed="false">Person</button>
   <button type="button" data-blick="ego" aria-pressed="false">Ego</button>
  </div>
- <div id="zugbild" hidden><b></b><span></span></div>
+ <div id="zugbild" hidden aria-hidden="true"><i></i><span></span></div>
  <div id="start">
   <div id="titel"><span>✦ &nbsp; 18 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
   <div id="auswahl" class="glas">
@@ -52,8 +52,8 @@
    <div class="zeile"><strong id="zug"></strong><button type="button" id="karte" aria-haspopup="dialog">Wertung</button></div>
    <div id="tipp"></div>
    <fieldset id="steuerung"><legend>Schlag einstellen</legend>
-    <div class="zeile"><label for="kraft">Kraft</label><input type="range" id="kraft" min="1" max="100" value="55"><output id="prozent"></output></div>
-    <div class="zeile"><button type="button" id="links" aria-label="Fein nach links">‹</button><button type="button" id="rechts" aria-label="Fein nach rechts">›</button><button type="button" id="spin">Drall</button><button type="button" id="los" class="gold">Schlagen</button></div>
+    <div class="zeile"><button type="button" id="links" aria-label="Fein nach links">‹</button><button type="button" id="rechts" aria-label="Fein nach rechts">›</button><button type="button" id="spin">Drall</button></div>
+    <button type="button" id="los" aria-label="Ball nach oben ziehen und loslassen. Mit Pfeiltasten dosieren und mit Leertaste schlagen."><i></i><span>Ziehen</span></button>
    </fieldset>
   </div>
  </section>
