@@ -401,3 +401,4 @@ CJLY195184401AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 3.6 s sauberes Material (<
 CJYD198596701AZ	2026-12-28	FILM DOPPELT: cjreel-CJZN285469601AZ (0.29, 2026-12-21)
 CJLY205907601AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 1.2 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJLY236555001AZ	2026-12-28	JURY 5.5: Das erste Bild zeigt das Kleid nur unvorteilhaft angeschnitten auf einer Plastikpuppe vor zerknittertem Hintergrund; das
+CJLY240782701AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 3.1 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
