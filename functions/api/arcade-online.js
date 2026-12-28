@@ -1,6 +1,6 @@
 // Wer ist online, und kurze Post zwischen Spielern (Einladung, Gruss, Antwort).
 // Nur ausdrücklich freigegebene Spielnamen. Getrennter Namensraum ohne Spielstände.
-// Freier Text nur nach beidseitiger Zustimmung. Die öffentliche Liste enthält keine Chatdaten.
+// Privater Text nur nach beidseitiger Zustimmung. Die öffentliche Liste enthält keine Chatdaten.
 const CHAT = "arcade:dialog:v1:", DAUER = 1800;
 const CHATART = ["chatfrage", "chatja", "chatnein", "chat", "chatende"];
 const DA = "arcade:live:v2:", POST = "arcade:post:v1:";
@@ -14,7 +14,7 @@ const RAUM = /^(?:[A-HJ-NP-Z]{4}|[A-HJ-NP-Z]{6}|[a-z0-9]{20})$/; // Raumcode ode
 // Eine zeitlich begrenzte Suche pro Online-Profil. Keine Raumcodes im öffentlichen Verzeichnis.
 const SPIELE = ["menschheit","wacht","rallye","jump","tempel","rift","lebenspfad","flug","survivor","traumhaus","minis"];
 const STILE = ["locker","lernen","rekord"];
-const kosten = { suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
+const kosten = { platz: 1, schreiben: 18, suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
 const clients = new Map();
 let minute = 0;
 
@@ -103,6 +103,45 @@ async function kasten(kv, lager, wer) {
   return alle;
 }
 
+// Eigenes Fach für bewusst veröffentlichte Beiträge. Private Post bleibt getrennt.
+// Ein Schlüssel pro Nachricht verhindert verlorene Beiträge bei gleichzeitigem Senden.
+const PLATZ = "arcade:platz:v1:", WOCHE = 7 * 86400;
+function zusammen(...listen) {
+  const neu = new Map();
+  for (const m of listen.flat()) {
+    if (m?.id && m.zeit > Date.now() - WOCHE * 1000) neu.set(m.id, m);
+  }
+  return [...neu.values()].sort((a,b)=>a.zeit-b.zeit || b.id.localeCompare(a.id)).slice(-100);
+}
+async function platzLesen(kv, lager) {
+  let liste = await lager.lies("platz-liste");
+  if (!liste) {
+    liste = [];
+    let cursor;
+    do {
+      const seite = await kv.list({prefix:PLATZ, limit:100, cursor});
+      for (const key of seite.keys) if (key.metadata) liste.push(key.metadata);
+      if (seite.list_complete) break;
+      cursor = seite.cursor;
+    } while (cursor && liste.length < 100);
+    await lager.leg("platz-liste",liste,60);
+  }
+  return zusammen(liste,await lager.lies("platz-neu") || []);
+}
+let platzSchreiben = Promise.resolve();
+async function platzSenden(kv,lager,person,ich,text) {
+  const zeit = Date.now();
+  const beitrag = {id:crypto.randomUUID(),von:ich,name:person.name,bild:bildOk(person.bild),zeit,text};
+  const key = PLATZ + String(9999999999999-zeit).padStart(13,"0") + ":" + beitrag.id;
+  await kv.put(key,"1",{metadata:beitrag,expirationTtl:WOCHE});
+  platzSchreiben = platzSchreiben.catch(()=>{}).then(async()=>{
+    const neu = await lager.lies("platz-neu") || [];
+    await lager.leg("platz-neu",zusammen(neu,[beitrag]).filter(m=>m.zeit>Date.now()-120000),120);
+  });
+  await platzSchreiben;
+  return beitrag;
+}
+
 export async function onRequest({ request, env }) {
   const h = request.headers;
   if (request.method !== "POST") return reply({}, 405);
@@ -130,7 +169,7 @@ export async function onRequest({ request, env }) {
   const { action, token, name, bild, spiel, an, art, raum } = data || {};
   if (action === "suche" && !(spiel === "" || (SPIELE.includes(spiel) && STILE.includes(art)))) return reply({}, 400);
   if (typeof action !== "string" || !Object.hasOwn(kosten, action) ||
-      (!(action === "list" && token === undefined) &&
+      (!((action === "list" || action === "platz") && token === undefined) &&
        (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)))) return reply({}, 400);
   if ((action === "join" || (action === "post" && !CHATART.includes(art))) && !nameOk(name)) return reply({}, 400);
   if (spiel !== undefined && spiel !== "" && (typeof spiel !== "string" || !SPIEL.test(spiel))) return reply({}, 400);
@@ -156,6 +195,7 @@ export async function onRequest({ request, env }) {
 
     const lager = ablage(origin);
     const lang = token && await digest(token), ich = lang && lang.slice(0, 16);
+    if (action === "platz") return reply({beitraege:await platzLesen(kv,lager),ich:ich || ""});
     if (action === "list") return reply({
       players: (await anwesende(kv, lager)).map(p => ({
         id: p.id, name: p.name, bild: bildOk(p.bild), spiel: p.spiel || "", self: p.id === ich,
@@ -170,6 +210,13 @@ export async function onRequest({ request, env }) {
     }
     const profil = async () => (await lager.lies("neu"))?.[ich] ||
       (await kv.getWithMetadata?.(DA + lang).catch(() => null))?.metadata;
+    if (action === "schreiben") {
+      if (data.oeffentlich !== true || typeof data.text !== "string" || !data.text.trim() ||
+          data.text.length > 96 || /[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(data.text)) return reply({},400);
+      const person = await profil();
+      if (!person?.name || person.seen <= Date.now()-KV_FRIST*1000) return reply({},409);
+      return reply({beitrag:await platzSenden(kv,lager,person,ich,data.text.trim())});
+    }
     async function gesuch(alt, suche) {
       const person = {name:alt.name, bild:alt.bild, spiel:alt.spiel, seen:Date.now(), suche};
       // KV erlaubt nur einen Schreibzugriff pro Schlüssel und Sekunde.
@@ -251,7 +298,7 @@ export async function onRequest({ request, env }) {
       // Der lokale Briefkasten erreicht nur Spieler an diesem Standort.
       if (art === "einladung") {
         const ziel = (await lager.lies("neu"))?.[an];
-        if (!ziel?.name || ziel.seen <= Date.now() - FRIST * 1000) throw e;
+        if (!ziel?.name || ziel.seen <= Date.now() - KV_FRIST * 1000) throw e;
       }
     }
     await lager.leg("post-" + an, neu, POST_FRIST);

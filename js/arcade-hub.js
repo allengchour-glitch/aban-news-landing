@@ -335,6 +335,7 @@
   }
   addEventListener("arcade-leute", male);
   $("geh").onclick = online_an;
+  O.platzAnmelden = online_an;
   $("ich").onclick = () => {
     const p = ich(), st = el("div","stapel"), kopf = profilkopf(p,O.sichtbar ? "Online" : "Privat");
     const mehr = el("details","optionen"), extras = el("div","stapel");

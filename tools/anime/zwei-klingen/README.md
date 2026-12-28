@@ -3,7 +3,16 @@
 Besitzer 28.12.2026: «gpt will an amie weiter machen kannst du ein text machen». Auslegung von Claude, nicht bestätigt: ChatGPT malt die
 Bilder, Claude bewegt, schneidet und vertont sie. Ihm gefällt «Ein Schlag», «Sturmklinge» nicht; zu «Gegenstrom» (ChatGPTs Film) hat er nichts gesagt.
 
-**Stand 28.12., 08:35 UTC:** Text und Vorlagenbild sind beim Besitzer, er gibt sie ChatGPT. Noch kein Bild gemalt.
+**Stand 28.12., 08:55 UTC:** Bild 2 ist da (Drive, 08:37 UTC, 1664 × 936), Look sehr gut, Figur getroffen. Ausgebessert, bewegt und als Clip (4,5 Sekunden)
+an den Besitzer geschickt. Sein Urteil steht aus. Danach bekommt ChatGPT `auftrag-chatgpt-2.txt` für die übrigen neun Bilder.
+
+## Bild 2 nachbauen
+Die Bilder liegen nur im Drive des Besitzers, nie im Repo. Datei nach `$ANIME_ORDNER/roh/bild-02.png` legen, dann:
+```bash
+python3 ausbessern.py; python3 film.py film stumm.mp4; python3 ton.py ton.wav
+ffmpeg -i stumm.mp4 -i ton.wav -c:v copy -c:a aac -b:a 192k clip.mp4
+```
+Die drei neuen Laternen gehen in Bild 50, 64 und 76 an und leiten zur Pfütze (Bild 3) über. Der Ton wurde nur gemessen, nie gehört.
 
 ## Wenn Bilder da sind
 1. Drive-Ordner «Sturmklinge – Duell zum Check», Unterordner «Zwei Klingen». Fehlt er, schickt der Besitzer die Bilder in den Chat.
@@ -29,4 +38,4 @@ Bilder, Claude bewegt, schneidet und vertont sie. Ihm gefällt «Ein Schlag», �
 Ton: nur Geräusche (Grillen, Bambus, Laternen, Klingen). Keine Musik, keine Stimme. Nichts veröffentlichen ohne sein Ja.
 
 ## Der Text für ChatGPT
-Wörtlich, wie ihn der Besitzer bekommen hat: `auftrag-chatgpt.txt`.
+Wörtlich, wie ihn der Besitzer bekommen hat: `auftrag-chatgpt.txt`, die Fortsetzung `auftrag-chatgpt-2.txt`.

@@ -133,4 +133,43 @@ gleich((await chat(1,0,"chatnein",frage2.kanal)).s,200);
 gleich((await chat(0,1,"chat",frage2.kanal,"Abgelehnt")).s,403);
 zeit += 181000;
 gleich((await ruf({action:"holen",token:B})).post.length,0);
+// Der öffentliche Verlauf überlebt eine leere Lobby. Kein Import aus Privatdialogen.
+ip="2.3.4.5";
+gleich((await ruf({action:"platz"})).beitraege,[]);
+const schreiben={action:"schreiben",token:A,text:"Wer spielt mit?",oeffentlich:true};
+gleich((await ruf({...schreiben,token:undefined})).s,400);
+gleich((await ruf({...schreiben,oeffentlich:false})).s,400);
+gleich((await ruf({...schreiben,text:"x".repeat(97)})).s,400);
+gleich((await ruf({...schreiben,text:"   "})).s,400);
+const gast=await ruf({action:"join",token:A,name:"Lia",bild:9});
+const gesendet=await ruf({...schreiben,name:"Falscher Name",raum:"ABCD"});
+gleich(gesendet.s,200);
+gleich(gesendet.beitrag.name,"Lia");
+gleich(gesendet.beitrag.von,gast.id);
+gleich(gesendet.beitrag.zeit,zeit);
+gleich((await ruf({action:"platz"})).beitraege,[gesendet.beitrag]);
+ok(!JSON.stringify(gesendet).includes("ABCD"));
+ok(!JSON.stringify(gesendet).includes(A));
+await ruf({action:"leave",token:A});
+gleich((await ruf(schreiben)).s,409);
+zeit+=86400000;
+setzeLager(new Lager());
+gleich((await ruf({action:"list"})).players,[]);
+gleich((await ruf({action:"platz"})).beitraege,[gesendet.beitrag]);
+zeit+=6*86400000;
+gleich((await ruf({action:"platz"})).beitraege,[]);
+// Gleichzeitige Beiträge erhalten eigene Schlüssel. Die Ansicht hat eine feste Obergrenze.
+await ruf({action:"join",token:A,name:"Lia"});
+await ruf({action:"join",token:B,name:"Kai"});
+const parallel=await Promise.all([ruf(schreiben),ruf({...schreiben,token:B,text:"Dabei!"})]);
+gleich(parallel.map(r=>r.s),[200,200]);
+gleich((await ruf({action:"platz"})).beitraege.length,2);
+for(let j=0;j<101;j++){
+  const m={...parallel[0].beitrag,id:String(j),zeit:++zeit,text:String(j)};
+  await kv.put("arcade:platz:v1:"+j,"1",{metadata:m});
+}
+setzeLager(new Lager());
+const hundert=(await ruf({action:"platz"})).beitraege;
+gleich(hundert.length,100);
+gleich([hundert[0].text,hundert.at(-1).text],["1","100"]);
 console.log("arcade-online: " + n + " Prüfungen grün");
