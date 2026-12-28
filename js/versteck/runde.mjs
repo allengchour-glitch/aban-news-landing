@@ -153,6 +153,7 @@ export function person(id, name, farbe = 0, hut = 0) {
   };
 }
 export const dauer = {
+  quak: 0.42,
   kopie: 14,
   tausch: 5,
   spur: 13,
@@ -171,6 +172,8 @@ export function start(s, n, max, weiter = false) {
   s.dauer = [140, 110, 85][s.level] + (s.radius - 11) * 4;
   s.geld = [];
   s.kopien = [];
+  s.schalen = [];
+  s.torte = null;
   s.einsatz = 0;
   s.puls = 0;
   for (let x = -s.radius + 2; x < s.radius; x += 3)
@@ -213,6 +216,9 @@ export function start(s, n, max, weiter = false) {
       tricks: 0,
       boost: 0,
       schreck: 0,
+      rutsch: 0,
+      ente: 0,
+      enten: 0,
       tanz: 0,
       schutz: 0,
       scan: 0,
@@ -223,6 +229,14 @@ export function start(s, n, max, weiter = false) {
 export function aktion(s, p, a, feld) {
   if (!p || !p.dabei || p.aus || !Object.hasOwn(dauer, a) || p.cd[a] > 0) return;
   const jagt = s.sucher === p.id;
+  if (a === "quak") {
+    if (!s.chaos || !jagt || s.phase !== "verstecken" || p.enten >= 3) return;
+    p.cd.quak = dauer.quak;
+    if (++p.enten === 3) p.punkte++;
+    s.effekte.push({x:p.x,z:p.z,a,id:p.id,t:0.75,uid:++s.seq});
+    return;
+  }
+  if (p.schreck > 0 || (p.ente && ["wechsel","geist","tausch"].includes(a))) return;
   if (a !== "tanz" && (s.phase === "platz" || s.phase === "ende" || (jagt && s.phase !== "jagd"))) return;
   if (
     (jagt && ["geist", "wechsel", "pfiff", "kopie", "tausch"].includes(a)) ||
@@ -232,6 +246,10 @@ export function aktion(s, p, a, feld) {
   if (a === "wechsel") {
     const d = welten[s.welt][5];
     p.form = d[(d.indexOf(p.form) + 1) % 4];
+  }
+  if (s.chaos && a === "pfiff") {
+    s.schalen = s.schalen.filter(b => b.von !== p.id);
+    s.schalen.push({id:"b"+ ++s.seq, von:p.id, x:p.x, z:p.z, t:9, form:21, dabei:true});
   }
   if (a === "sprint") p.boost = 1.2;
   if (a === "kopie") {
@@ -262,6 +280,7 @@ export function aktion(s, p, a, feld) {
     const d = s.kopien.find((q) => q.t > 0 && abstand(p, q) < 1.6 && feld.blick(p, q));
     if (d) {
       p.schreck = 1.35;
+      if (s.chaos) p.ente = 2.4;
       d.t = 0;
       const narr = s.spieler.find((q) => q.id === d.von);
       if (narr) { narr.punkte++; narr.tricks++; }
@@ -284,6 +303,11 @@ export function aktion(s, p, a, feld) {
         s.effekte.push({ x:ziel.x, z:ziel.z, a:"gefangen", id:ziel.id, t:1.1, uid:++s.seq });
         p.punkte += 2;
         a = "treffer";
+      } else if (s.chaos && !p.cd.torte) {
+        // Ein verfehlter Griff schleudert eine Sahnetorte in Blickrichtung.
+        p.cd.torte = 4;
+        s.torte = {id:"t"+ ++s.seq, x:p.x, z:p.z, w:p.w, t:0.85, form:22, dabei:true};
+        s.effekte.push({x:p.x,z:p.z,a:"wurf",id:p.id,t:0.7,uid:++s.seq});
       } else if (s.level === 2) p.schreck = 0.65;
     }
   }
@@ -291,11 +315,40 @@ export function aktion(s, p, a, feld) {
   p.cd[taste] = taste === "scan" ? [12, 18, 25][s.level] : dauer[taste];
   s.effekte.push({ x: p.x, z: p.z, a, id: p.id, t: 1.1, uid: ++s.seq });
 }
+function party(s, feld, dt) {
+  const j = s.spieler.find(p => p.id === s.sucher);
+  if (!j?.dabei) return;
+  s.schalen = s.schalen.filter(b => {
+    b.t -= dt;
+    if (b.t <= 0) return false;
+    if (j.schreck || j.cd.sohle || b.t > 8.55 || abstand(j,b) > 0.61 || !feld.blick(j,b)) return true;
+    j.rutsch = j.schreck = 0.92;
+    j.cd.sohle = 3;
+    j.boost = 0;
+    const narr = s.spieler.find(p => p.id === b.von);
+    if (narr) { narr.tricks++; narr.punkte++; }
+    s.effekte.push({x:j.x,z:j.z,a:"rutsch",id:j.id,von:b.von,t:1.1,uid:++s.seq});
+    return false;
+  });
+  const k = s.torte;
+  if (!k) return;
+  k.t -= dt;
+  const x=k.x+Math.sin(k.w)*dt*7.6, z=k.z+Math.cos(k.w)*dt*7.6;
+  const frei=feld.frei(x,z);
+  if (frei) { k.x=x; k.z=z; }
+  const ziel=s.spieler.find(p=>p!==j && !p.aus && p.dabei && !p.schutz && abstand(p,k)<0.7 && feld.blick(k,p));
+  if (!frei || k.t <= 0 || ziel) {
+    if (ziel) ziel.ente=3.2;
+    s.effekte.push({x:k.x,z:k.z,a:ziel?"sahne":"platsch",id:ziel?.id || j.id,t:1,uid:++s.seq});
+    s.torte=null;
+  }
+}
 export function tick(s, feld, steuer, dt) {
   if (s.phase === "ende") return;
   s.effekte = s.effekte.filter((e) => (e.t -= dt) > 0);
   const jagd = s.phase === "jagd";
   if (jagd) {
+    if (s.chaos) party(s, feld, dt);
     s.einsatz = Math.max(0, s.einsatz - dt);
     const puls = Math.floor((s.dauer - s.zeit + 13) / 23);
     if (s.chaos && puls > s.puls) {
@@ -314,6 +367,12 @@ export function tick(s, feld, steuer, dt) {
   if (s.kopien) {
     s.kopien = s.kopien.filter((d) => (d.t -= dt) > 0);
     for (const d of s.kopien) {
+      if (s.chaos && d.t < 3.1 && !d.ente) {
+        d.ente = true;
+        s.effekte.push({x:d.x,z:d.z,a:"quak",id:d.von,t:0.9,uid:++s.seq});
+      }
+      const j = d.ente && s.spieler.find(p=>p.id===s.sucher);
+      if (j && abstand(d,j)<3.4 && feld.blick(d,j)) d.w=Math.atan2(d.x-j.x,d.z-j.z);
       const x = d.x + Math.sin(d.w) * dt * 3,
         z = d.z + Math.cos(d.w) * dt * 3;
       if (feld.frei(x, z)) {
@@ -324,10 +383,15 @@ export function tick(s, feld, steuer, dt) {
   }
   for (const p of s.spieler) {
     if (!p.dabei || p.aus) continue;
-    for (const k of ["tanz", "schutz", "scan", "boost", "schreck", "spur", "fenster"]) p[k] = Math.max(0, (p[k] || 0) - dt);
+    for (const k of ["tanz", "schutz", "scan", "boost", "schreck", "spur", "fenster", "ente", "rutsch"]) p[k] = Math.max(0, (p[k] || 0) - dt);
     if (!p.fenster) p.kette = 0;
     for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - dt);
     if (s.phase === "verstecken" && p.id === s.sucher) continue;
+    if (p.rutsch) {
+      const v = 7.2*p.rutsch*dt;
+      if (feld.frei(p.x+Math.sin(p.w)*v,p.z)) p.x+=Math.sin(p.w)*v;
+      if (feld.frei(p.x,p.z+Math.cos(p.w)*v)) p.z+=Math.cos(p.w)*v;
+    }
     if (p.schreck) continue;
     let [dx, dz] = steuer.get(p.id) || [0, 0];
     if (event === 0) dx += Math.sin(s.zeit * 2.9) * 0.63;
@@ -371,6 +435,7 @@ export function tick(s, feld, steuer, dt) {
   }
   if (s.phase === "platz") return;
   if (!s.spieler.some((p) => p.id === s.sucher)) {
+    s.torte = null;
     s.phase = "ende";
     s.sieg = "Sucher hat die Runde verlassen";
     return;
@@ -382,6 +447,7 @@ export function tick(s, feld, steuer, dt) {
   }
   const frei = s.spieler.filter((p) => p.dabei && !p.aus && p.id !== s.sucher);
   if (s.zeit <= 0 || !frei.length) {
+    s.torte = null;
     s.phase = "ende";
     s.zeit = 0;
     s.sieg = frei.length ? "Versteckte gewinnen" : "Sucher gewinnt";

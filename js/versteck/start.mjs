@@ -1,4 +1,4 @@
-import { tonstudio } from "./klang.mjs?v=2";
+import { tonstudio } from "./klang.mjs?v=3";
 import { wechsel } from "./wechsel.mjs";
 import {
   neu,
@@ -14,8 +14,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=2";
-import { grafik } from "./bild.mjs?v=2";
+} from "./runde.mjs?v=3";
+import { grafik } from "./bild.mjs?v=3";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -336,6 +336,8 @@ function platz(haus = null) {
   s.radius = 11;
   s.geld = [];
   s.kopien = [];
+  s.schalen = [];
+  s.torte = null;
   s.einsatz = 0;
   s.haus = haus;
   s.effekte = [];
@@ -348,6 +350,9 @@ function platz(haus = null) {
       form: 0,
       schutz: 0,
       scan: 0,
+      ente: 0,
+      rutsch: 0,
+      schreck: 0,
       spur: 0,
       boost: 0,
       cd: {},
@@ -471,7 +476,7 @@ function auswahl(solo = false) {
   const art = liste(["Eine Runde", "Turnier · 3 Runden", "Liga · 5 Runden"], 0, "Spiellänge");
   const grad = liste(["Locker", "Knifflig", "Profi"], look.grad ?? 1, "Schwierigkeit");
   const radius = liste(["Groß · 23 × 23", "XL · 29 × 29", "Riesig · 35 × 35"], look.groesse ?? 1, "Größe");
-  const wahl = liste(["Chaos · Weltereignisse", "Klassisch"], 0, "Regeln");
+  const wahl = liste(["Party · Enten, Torten & Bananen", "Klassisch"], 0, "Regeln");
   const zahl = liste(["2 Gegner", "4 Gegner", "7 Gegner", "11 Gegner"], 1, "Computergegner");
   const tipp = text("");
   const panorama = document.createElement("div"),
@@ -481,7 +486,7 @@ function auswahl(solo = false) {
   panorama.append(nummer, titel, welt);
   const regeln = document.createElement("details"),
     kopf = document.createElement("summary");
-  kopf.textContent = "Rundenzahl und Regeln";
+  kopf.textContent = "Rundenzahl und Spielmodus";
   regeln.append(kopf, wahl, art);
 
   function vorschau() {
@@ -496,7 +501,7 @@ function auswahl(solo = false) {
       sek +
       " s suchen. " +
       (grad.selectedIndex === 2 ? "Fehlgriff bremst, Wärmebild nur kurz. " : "") +
-      (wahl.selectedIndex ? "" : ereignisse[welt.selectedIndex]);
+      (wahl.selectedIndex ? "" : "Party · Enten, Torten & Bananen! " + ereignisse[welt.selectedIndex]);
   }
   for (const f of [grad, radius, wahl, welt]) f.onchange = vorschau;
   vorschau();
@@ -688,6 +693,7 @@ function menü() {
     text(
       "Ziehe am Kreis oder nutze WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Die türkisfarbenen Schächte verbinden beide Seiten.",
     ),
+    ...(s.chaos || modus === "titel" ? [text("Party: Pfeifen legt eine Bananenschale. Verfehlst du beim Fangen dein Ziel, fliegt alle 4 Sekunden eine Torte in Blickrichtung. Sie macht aus einem Versteck kurz eine Ente!")] : []),
     text("Mit „Spuren“ siehst du 5 Sekunden lang frische Fußabdrücke, auch die von Kopien. Als Versteckter kannst du einmal mit deiner laufenden Kopie tauschen. Beides geht auch mit E."),
     ...(modus === "gruppe" || modus === "duo"
       ? [reihe(knopf("Chat", schreibenFenster), knopf("Gruppe", freunde))]
@@ -756,6 +762,7 @@ pad.onlostpointercapture = (e) => {
 addEventListener("keydown", (e) => {
   if (dialog.open || modus === "titel") return;
   tasten.add(e.code);
+  if (e.code === "KeyQ" && !e.repeat) eingabe("quak");
   if (e.code === "KeyE" && !e.repeat) {
     eingabe(s.sucher === id ? "spur" : kopieDa() ? "tausch" : "kopie");
   }
@@ -790,6 +797,10 @@ function botzug() {
         aktion(s, p, "fang", feld);
         continue;
       }
+      if (s.chaos && !p.cd.torte && abstand(p,nahe)<5 && feld.blick(p,nahe) && Math.random()<.12) {
+        p.w=Math.atan2(nahe.x-p.x,nahe.z-p.z);
+        aktion(s,p,"fang",feld);
+      }
       if (s.level === 2 && abstand(p, nahe) < 4) aktion(s, p, "sprint", feld);
       if (
         s.zeit < [16, 30, 55][s.level] ||
@@ -798,6 +809,7 @@ function botzug() {
         b.ziel = q = nahe;
       if (q?.aus || q?.schutz || q?.t <= 0) q = null;
     } else if (s.phase === "jagd" && abstand(p, j) < 3.25 && s.level > 0) {
+      if (s.chaos && Math.random() < 0.085) aktion(s,p,"pfiff",feld);
       if (Math.random() < 0.23) aktion(s, p, "kopie", feld);
       if (s.level === 2 && Math.random() < 0.11) aktion(s, p, "geist", feld);
       if (!q || abstand(q, j) < 3.5)
@@ -819,6 +831,18 @@ function botzug() {
     steuer.set(k, [(dx / l) * tempo, (dz / l) * tempo]);
   }
 }
+const quak=$("quak");
+quak.onclick = () => { quak.disabled = true; eingabe("quak"); };
+function entenJagd(p, wartet) {
+  quak.hidden = !(s.chaos && wartet && !p.aus && p.enten < 3);
+  if (quak.hidden) return;
+  const [x,y]=[[24,57],[76,44],[50,72]][p.enten];
+  quak.style.left=x+"%";
+  quak.style.top=y+"%";
+  quak.disabled = p.cd.quak > 0;
+  const t="Ente " + (p.enten+1) + "/3";
+  if (quak.lastElementChild.textContent !== t) quak.lastElementChild.textContent=t;
+}
 const kopieDa = () => s.kopien?.find(q => q.von === id && !q.getauscht && q.t > 0);
 let letzteWelle = 0;
 let fase = "",
@@ -837,6 +861,7 @@ function hud() {
     $("status").textContent = "Verbinde …";
     return;
   }
+  entenJagd(p,sucht && s.phase==="verstecken");
   const da = s.spieler.filter((q) => q.dabei);
   if (fase !== s.phase + s.nr) {
     fase = s.phase + s.nr;
@@ -850,11 +875,11 @@ function hud() {
       info(
         welten[s.welt][0] +
           " · " +
-          (sucht ? "Präge dir die Gegenstände ein." : "Finde ein Versteck und bleib stehen."),
+          (sucht ? s.chaos ? "Tippe 3 Enten für +1 Punkt!" : "Präge dir die Gegenstände ein." : s.chaos ? "Pfeifen legt eine Bananenfalle!" : "Finde ein Versteck und bleib stehen."),
         4200,
       );
     if (s.phase === "jagd" && !p.aus)
-      info(sucht ? "Folge den Spuren und tippe aus der Nähe auf Fangen!" : "Der Sucher ist unterwegs! Achte auf den Herzschlag.");
+      info(sucht ? s.chaos ? "Fangen wirft bei Fehlschuss eine Torte!" : "Folge den Spuren und tippe aus der Nähe auf Fangen!" : "Der Sucher ist unterwegs! Achte auf den Herzschlag.");
   }
   const jagd = s.phase === "jagd";
   const event = jagd && s.einsatz > 0;
@@ -890,8 +915,20 @@ function hud() {
   for (const e of s.effekte)
     if (e.uid > klangId) {
       klangId = e.uid;
-      if (e.id === id || ["treffer", "reingelegt", "pfiff"].includes(e.a)) klang(e.a, e);
+      if (e.id === id || ["treffer","reingelegt","pfiff","rutsch","sahne","platsch"].includes(e.a)
+          || (jagd && e.a === "quak" && abstand(p,e)<7)) klang(e.a,e);
+      if (e.a === "sahne") {
+        if (e.id === id) bonus("QUAAK! Du bist eine Ente!", "ente");
+        else if (sucht) bonus("Sahne-Treffer!", "ente");
+      }
+      if (e.a === "rutsch") {
+        if (sucht) bonus("Wuuups!", "rutsch");
+        if (e.von === id) bonus("Ausgerutscht! +1 ★", "rutsch");
+      }
+      if (e.a === "wurf" && sucht) bonus("Flieg, Torte!", "wurf");
       if (e.id === id) {
+        if (e.a === "quak") bonus(sucht && p.enten === 3 ? "Entenkönig! +1 ★" : "QUAAK!", "ente");
+        if (e.a === "pfiff" && s.chaos) info("Banane liegt! Jetzt schnell weg.",1350);
         if (e.a === "gold") bonus("+" + e.wert + " ★", e.a);
         if (e.a === "serie") bonus("Dreierserie  +" + e.wert + " ★", e.a);
         if (e.a === "tausch") bonus("Getauscht!", e.a);
@@ -901,7 +938,10 @@ function hud() {
       if (e.a === "reingelegt") info("Reingelegt! Nur eine Attrappe.", 1300);
       if (e.a === "mut") info("Mutiger Tanz! Bonuspunkte", 1050);
       if (e.a === "kopie" && e.id === id) info("Tippe auf Tauschen, um zur Kopie zu springen!", 2000);
-      if (e.a === "treffer" && sucht) info("Erwischt! +2 Punkte", 950);
+      if (e.a === "treffer" && sucht) {
+        const spruch=["Erwischt!","Das Möbelstück hat Beine!","Endstation Sofakissen!","Du wackelst verdächtig!"];
+        info((s.chaos ? spruch[p.faenge%4] : spruch[0]) + " +2 Punkte",1150);
+      }
       if (e.a === "pfiff" && sucht)
         info("Pfiff " + (e.x < p.x ? "links" : "rechts") + " " + (e.z < p.z ? "oben" : "unten"), 1250);
     }
@@ -911,7 +951,7 @@ function hud() {
     ? (s.haus ? "Bei " + s.haus.name : "Stadtplatz") + " · " + da.length
     : s.phase === "ende"
       ? s.sieg
-      : (p.aus ? "Zuschauen" : wartet ? "Warte" : sucht ? "Suche" : p.schutz ? "Unsichtbar" : dinge[p.form]) +
+      : (p.aus ? "Zuschauen" : wartet ? "Warte" : p.rutsch ? "Rutsch!" : p.ente ? "Ente" : sucht ? "Suche" : p.schutz ? "Unsichtbar" : dinge[p.form]) +
         " · " +
         Math.ceil(s.zeit) +
         " s";
@@ -946,7 +986,7 @@ function hud() {
         add("wechsel", "Wechseln", true);
         if (kopie) add("tausch","Tauschen",true);
         else add("kopie", "Kopie");
-        add("pfiff", "Pfeifen");
+        add("pfiff",s.chaos ? "🍌 Pfeifen" : "Pfeifen");
         add("geist", "Tarnen");
         add("tanz", "Tanz");
       }
@@ -957,7 +997,8 @@ function hud() {
   }
   for (const b of $("aktionen").querySelectorAll("[data-a]")) {
     const cd = Math.ceil(p.cd[b.dataset.a] || 0);
-    b.disabled = cd > 0;
+    b.disabled = cd > 0 || p.schreck > 0 || (!!p.ente && ["wechsel","tausch","geist"].includes(b.dataset.a));
+    if (b.dataset.a === "fang" && s.chaos) b.dataset.t = p.cd.torte ? "Fangen" : "Fangen 🍰";
     const t = b.dataset.t + (cd ? " " + cd : b.dataset.a === "tausch" && kopie ? " " + Math.ceil(kopie.t) : "");
     if (b.textContent !== t) b.textContent = t;
   }
