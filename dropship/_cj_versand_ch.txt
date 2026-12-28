@@ -3952,3 +3952,11 @@ gid://shopify/Product/15453618110849	ok	Kabellose HD-Kamera
 gid://shopify/Product/15479469834625	ok	Smartwatch für Herzfrequenz, Schlaf & Blutsauerstoff
 gid://shopify/Product/15482001162625	ok	In-Ear Bluetooth-Kopfhörer mit ANC
 gid://shopify/Product/15493864554881	ok	Smartwatch mit Touchscreen & Gesundheitsfunktionen
+gid://shopify/Product/15495394099585	ok	D9 Kabelloser Bluetooth Lautsprecher mit Ladefunktion
+gid://shopify/Product/15496263696769	ok	Kfz-Wireless-Ladegerät
+gid://shopify/Product/15496264647041	ok	USB-A C Ladegerät mit vier Anschlüssen
+gid://shopify/Product/15504150626689	ok	EDAL K18 Smart Armband Kamera
+gid://shopify/Product/15506534465921	ok	T45S Smartwatch mit Temperatur- & Schlafmonitor
+gid://shopify/Product/15524230594945	ok	Outdoor GPS Smartwatch mit Bluetooth-Anruf
+gid://shopify/Product/16613765120391	ok	USB LED-Panel Set mit Mini-Stativen · 2 Stück
+gid://shopify/Product/16617716318599	ok	Smartwatch für Senioren mit GPS & Videoanruf
