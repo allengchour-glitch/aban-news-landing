@@ -5827,3 +5827,4 @@
 16815741010311	Ausführung:15:15+ki	2026-12-28	camping-schlafsack-aus-baumwolle-601500
 16815227175303	Farbe:3+Ausführung:4:12+ki	2026-12-28	mini-stahl-kaufwagen-mit-klappfunktion-696192
 16798979228039	Farbe:5:5	2026-12-28	kinder-smartwatch-mit-telefonfunktion-4g-915072
+16817643159943	Ausführung:5:5+ki	2026-12-28	notizbuch-zauberer-von-oz-mit-festem-einband-613700

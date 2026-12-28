@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-28T02:31:49Z",
+ "pruefer_stand": "2026-12-28T04:35:02Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -686,10 +686,10 @@
   "karussell-20270104T2015": {
    "basis_utc": "2027-01-04T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (04:18 UTC)",
-   "letzter_versuch": "2026-12-28T04:18:47Z",
+   "grund": "Vorrat leer (04:34 UTC)",
+   "letzter_versuch": "2026-12-28T04:34:08Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-28T04:18:47Z",
+   "reserviert_um": "2026-12-28T04:34:08Z",
    "status": "offen",
    "termin_utc": "2027-01-04T20:15:00Z",
    "versuche": 0
@@ -6224,6 +6224,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-28T04:18:55Z",
+ "stand": "2026-12-28T04:35:02Z",
  "version": 1
 }
