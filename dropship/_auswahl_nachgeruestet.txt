@@ -5816,3 +5816,6 @@
 16822626124167	Ausführung:4:4+ki	2026-12-28	klassische-quarzuhr-mit-kunstlederarmband-359744
 16820098793863	Farbe:9:9+ki	2026-12-28	silikonsaugnapf-hundeschussel-348288
 16817622253959	Farbe:6:6+ki	2026-12-28	brusttasche-fur-outdoor-sport-316160
+16817756471687	Farbe:7+Grösse:12:84+ki	2026-12-28	sofabezug-aus-baumwollsamt-669000
+16817538728327	Variante:4+Grösse:5:16+ki	2026-12-28	hundegeschirr-aus-oxford-gewebe-623600
+16817108189575	Farbe:19+Grösse:4:73+ki	2026-12-28	sofa-herzblatt-chenille-kissenhulle-161088

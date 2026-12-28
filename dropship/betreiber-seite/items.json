@@ -7,10 +7,10 @@
    "items": [
     {
      "id": "gemini_gratis_neu",
-     "titel": "Gratis-Schlüssel von Google erneuern (Bildprüfung neuer Produkte)",
+     "titel": "Gratis-Schlüssel von Google erneuern (Bilder und Texte neuer Produkte)",
      "dauer": "4 Min.",
      "art": "klick",
-     "warum": "Seit dem 23.12. antwortet Google auf beide Schlüssel mit «Guthaben leer». Deshalb kamen vom 24. bis 27.12. nur noch 10 bis 25 neue Produkte pro Tag in den Shop, vorher 560 bis 950. Eine Ersatzprüfung läuft, schafft aber nur rund 85 Produkte pro Tag.",
+     "warum": "Seit dem 23.12. antwortet Google auf beide Schlüssel mit «Guthaben leer». Deshalb kamen vom 24. bis 27.12. nur noch 10 bis 25 neue Produkte pro Tag in den Shop, vorher 560 bis 950. Die Ersatz-KI für Bilder und Texte hat je nur rund 100 Anfragen pro Tag, und die bezahlte Reserve (Kimi) ist an ihrer Untergrenze. Ein neuer Gratis-Schlüssel löst beides.",
      "schritte": [
       "[Google AI Studio → API keys](https://aistudio.google.com/api-keys) öffnen → **Create API key** → im Fenster **ein neues Projekt** anlegen (nicht das alte wählen). Kein Zahlungskonto hinterlegen: «Set up billing» nicht antippen.",
       "Verlangt Google «Verify project»: den QR-Code mit der Handykamera scannen und bestätigen.",
