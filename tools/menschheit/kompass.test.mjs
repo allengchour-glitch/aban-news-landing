@@ -5,10 +5,16 @@ import {pruefeOrt,auswahl,anordnung} from '../../assets/menschheit/v19/kompass.j
 const ort={art:'ego',city:0,x:-2.47,y:1.7,z:25}
 test('Nur gerundete Koordinaten in der Spielwelt und bekannte Ansichten',()=>{
  assert.deepEqual(pruefeOrt({...ort,name:'fremd',nr:0,darf:true}),{...ort,x:-2.5})
- for(const art of ['innen','pause','geschichte'])assert.deepEqual(pruefeOrt({...ort,art}),{city:0,art})
+ for(const art of ['innen','pause'])assert.deepEqual(pruefeOrt({...ort,art}),{city:0,art})
  for(const v of [{city:-1},{city:'0'},{art:'constructor'},{art:'__proto__'},{y:NaN},{z:1e10},{x:Infinity},{x:null}]){
   assert.equal(pruefeOrt({...ort,...v}),null)
  }
+})
+test('Kampagne am echten Ort, ältere Gäste auch ohne Ort',()=>{
+ const alt={city:0,art:'geschichte'}
+ assert.deepEqual(pruefeOrt(alt),alt)
+ assert.deepEqual(pruefeOrt({...ort,...alt,id:26,name:'nicht übernehmen'}),{...ort,...alt,x:-2.5,id:26})
+ assert.equal(pruefeOrt({...ort,...alt,z:Infinity}),null)
 })
 test('Eigener Platz und doppelte oder unbekannte Gäste erscheinen nie',()=>{
  const p=nr=>({nr,name:'Frieda',ort})
