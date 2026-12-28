@@ -1,6 +1,6 @@
 /* Spieleseite: Profil wählen, sehen wer online ist, einladen, Räume öffnen.
-   Profile liegen nur in diesem Browser (abanProfile). Ins Netz geht erst etwas, wenn jemand «Online spielen» wählt:
-   dann sorgt js/arcade-presence.js für Liste und Post. Zu zweit per Link: js/arcade-team.js */
+   Neue Gäste starten mit einem zufälligen Spielnamen. Private Profile bleiben privat.
+   js/arcade-presence.js sorgt für Liste und Post. Zu zweit per Link: js/arcade-team.js */
 (() => {
   "use strict";
   const O = window.AbanOnline, $ = (id) => document.getElementById(id);
@@ -17,6 +17,11 @@
 
   const sauber = (t) => Array.from(String(t || "").replace(/[<>&"'`\p{Cc}\p{Cf}]/gu, "").trim()).slice(0, 14).join("");
   const nummer = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => n.toString(16).padStart(2, "0")).join("");
+  function spielname(art) {
+    const woerter = ["Blitz","Mond","Pixel","Stern","Wolken","Turbo","Nacht","Funkel","Sonnen","Eis"];
+    const zufall = crypto.getRandomValues(new Uint32Array(2));
+    return woerter[zufall[0] % woerter.length] + ARTEN[art].toLowerCase() + (10 + zufall[1] % 90);
+  }
   function lies() {
     try {
       const d = JSON.parse(localStorage.getItem(KEY));
@@ -85,9 +90,7 @@
     if (!alt) f.append(el("p", "", "Eine Figur und ein Spitzname für alle Spiele."));
     const feld = el("div","spielname");
     const wuerfel = knopf("", () => {
-      const woerter = ["Blitz","Mond","Pixel","Stern","Wolken","Turbo","Nacht","Funkel","Sonnen","Eis"];
-      const zufall = crypto.getRandomValues(new Uint32Array(2));
-      name.value = woerter[zufall[0] % woerter.length] + ARTEN[art].toLowerCase() + (10 + zufall[1] % 90);
+      name.value = spielname(art);
       fehler.textContent = "";
     }, "wuerfel");
     wuerfel.title = "Namen vorschlagen";
@@ -125,10 +128,21 @@
     else if (O.sichtbar) await O.abmelden();
     male();
   }
-  async function online_an() {
+  let anmeldungLaeuft;
+  function online_an() {
     const p = ich();
+    if (!p) return Promise.resolve(false);
+    if (anmeldungLaeuft?.profil === p) return anmeldungLaeuft.auftrag;
+    const auftrag = verbinden(p).finally(() => {
+      if (anmeldungLaeuft?.auftrag === auftrag) { anmeldungLaeuft = null; male(); }
+    });
+    anmeldungLaeuft = {profil:p,auftrag};
+    male();
+    return auftrag;
+  }
+  async function verbinden(p) {
     try {
-      await O.anmelden(p.name, p.bild);
+      if (!await O.anmelden(p.name, p.bild) || ich() !== p) return false;
       p.online = true;
       sichern();
       male();
@@ -366,10 +380,24 @@
       : andere.length ? (O.sichtbar ? "Tippe jemanden an, um zusammen zu spielen." : "Geh online, dann kannst du sie einladen.")
       : O.sichtbar ? "Ausser dir ist gerade niemand da. Schick jemandem einen Link."
       : "Gerade ist niemand da. Geh online, dann können dich andere einladen.";
-    $("geh").hidden = O.sichtbar;
+    const wartet = anmeldungLaeuft?.profil === p && !O.sichtbar;
+    $("geh").hidden = O.sichtbar || wartet;
+    $("sichtbarInfo").hidden = !O.sichtbar && !wartet;
+    $("sichtbarText").textContent = wartet ? "Verbindung zur Lobby …" :
+      O.sichtbar ? "Öffentlich sichtbar als " + O.spielname + "." : "";
+    $("verbergen").hidden = !O.sichtbar;
   }
   addEventListener("arcade-leute", male);
   $("geh").onclick = online_an;
+  $("verbergen").onclick = online_aus;
+  // Bei einem schnellen Wechsel erst den gemeinsamen Zugang für die Lobby speichern.
+  $("zurLobby").onclick = async e => {
+    if (!anmeldungLaeuft || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    await anmeldungLaeuft.auftrag;
+    location.assign($("zurLobby").href);
+  };
+  addEventListener("online", () => { if (ich()?.online && !O.sichtbar) online_an(); });
   O.platzAnmelden = online_an;
   $("ich").onclick = () => {
     const p = ich(), st = el("div","stapel"), kopf = profilkopf(p,O.sichtbar ? "Online" : "Privat");
@@ -705,14 +733,27 @@
   }
 
   /* ---------- Start ---------- */
+  // Ohne Profilauswahl starten. Ein bisher nur lokal verwendeter Name bleibt privat.
+  if (!D.liste.length) {
+    const bild = crypto.getRandomValues(new Uint8Array(1))[0] % 24;
+    const gast = {id:nummer(), name:sauber(O.spielname) || spielname(Math.floor(bild / 6)),
+      bild:O.sichtbar ? O.spielbild : bild, sterne:[], online:true};
+    D = {aktiv:gast.id, liste:[gast]};
+    if (!sichern()) D = {aktiv:"",liste:[]};
+  }
   const p = ich();
   if (!p) anmeldung();
   else {
-    // In einem Spiel geänderter Name gilt auch hier. Ältere Felder kürzen auf 12 Zeichen: das zählt nicht.
-    const n = sauber(window.AbanArcade?.profile().name);
-    if (n && n !== p.name && !p.name.startsWith(n)) { p.name = n; sichern(); }
-    male();
+    document.documentElement.classList.remove("anmelden");
+    if (O.sichtbar) {
+      p.name = sauber(O.spielname);
+      p.bild = O.spielbild;
+      p.online = true;
+      sichern();
+    }
+    if (!window.AbanArcade?.profile().name) window.AbanArcade?.setName(p.name);
     if (p.online && !O.sichtbar) online_an();
+    else male();
   }
   if (new URLSearchParams(location.search).get("einladen") === "minigolf") {
     const oeffne = () => zusammen("minigolf");
