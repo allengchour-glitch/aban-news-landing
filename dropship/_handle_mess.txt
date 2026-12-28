@@ -501,3 +501,4 @@ gid://shopify/Product/15480281956737	schwarze-leder-high-top-martin-boots-633000
 gid://shopify/Product/15480282710401	herren-lederboots-mit-patchwork-und-blockabsat-615500	herren-kunstlederboots-mit-patchwork-und-blockabsatz-615500	301
 gid://shopify/Product/15480283103617	retro-casual-outdoor-lederstiefel-mit-reissver-628000	retro-casual-outdoor-kunstlederstiefel-mit-reissverschluss-628000	301
 gid://shopify/Product/15480833606017	martin-boots-leder-high-top-621300	high-top-worker-boots-aus-kunstleder-621300	301
+gid://shopify/Product/15460761174401	leder-business-commuter-umhangetasche-630200	umhangetasche-aus-rindsleder-im-hochformat-630200	301
