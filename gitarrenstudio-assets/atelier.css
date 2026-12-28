@@ -415,6 +415,15 @@ main>#sidebar #stunde>b,#library #sidebar #stunde>b {font-size:14px;color:#e0e3d
   .mast .top .studioNav button {min-height:36px}
 }
 
+/* Das Sprachfenster sitzt am unteren Bildschirmrand. Auch bei geringer
+   Höhe bleiben die Bedienelemente im Dialog erreichbar. */
+#agentDialog #agentZu {flex:0 0 44px}
+#agentDialog:has(elevenlabs-convai) {
+  bottom:152px;
+  max-height:calc(100dvh - 172px);
+}
+#agentDialog:has(elevenlabs-convai) #agentStart {display:none}
+
 /* Im Kurs und im Kursdialog gleich bedienbar, auch mit der Leertaste. */
 .niveauWahl {
   display:flex;align-items:center;justify-content:space-between;gap:10px;
