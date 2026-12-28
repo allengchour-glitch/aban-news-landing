@@ -1775,3 +1775,15 @@ geschenke-ab-schweizer-lager	ok	42	🎄 Schnell da: Geschenke ab Schweizer Lager
 de-auswahl	ok	42	Neu in Deutschland: unsere Auswahl
 um-50-franken	ok	41	Lieblinge um CHF 50
 valentinstag	ok	42	Valentinstag-Geschenke
+waggis-kostuem	ok	14	Waggis & Basler Fasnacht
+piratenkostueme	ok	36	Piratenkostüme
+hexenkostueme	ok	42	Hexenkostüme & Zauberer
+cowboykostueme	ok	38	Cowboy- & Western-Kostüme
+clownkostueme	ok	42	Clown-Kostüme & Harlekin
+hippie-kostueme	ok	42	Hippie- & 70er-Jahre-Kostüme
+80er-jahre-outfit	ok	42	80er- & 90er-Jahre-Outfits
+tierkostueme	ok	42	Tierkostüme & Onesies
+berufe-kostueme	ok	42	Polizei, Matrose & andere Berufe
+prinzessin-maerchen-kostueme	ok	42	Prinzessin, Königin & Märchen
+mittelalter-wikinger-kostueme	ok	39	Mittelalter, Ritter & Wikinger
+astronauten-weltall-kostueme	ok	24	Astronauten & Weltall
