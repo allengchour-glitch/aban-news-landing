@@ -1026,3 +1026,5 @@
 2026-12-28T02:42:35.292Z	luxe-epic-elegant.wav	3.09	mode	cjreel-CJLY274850901AZ	stimme:nein	anteil		ab:A
 2026-12-28T02:45:13.472Z	mixkit-dreamy-jazz-645.mp3	25.5	mode	cjreel-CJLY185319601AZ	stimme:nein	anteil		ab:B
 2026-12-28T08:47:48.000Z	luxe-epic-winter.wav	39.42	mode	bildreel-kariertes-tuch-mit-fransen-628000	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-28T08:49:17.000Z	luxe-epic-fantasy.wav	15.18	haustier	bildreel-schal-mit-katzenmotiv-und-fransen-766784	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-28T08:50:37.000Z	luxe-epic-spielerisch.wav	21.52	allgemein	bildreel-flauschige-stola-mit-knittechnik-651840	stimme:nein	anteil	quelle:bild	ab:A
