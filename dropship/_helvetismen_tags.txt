@@ -456,3 +456,98 @@
 2026-12-23	gid://shopify/Product/16825931399559	natel	Bauchtrainer mit vier Rollen und Smartphone-Halterung
 2026-12-23	gid://shopify/Product/16825937494407	natel	Ladestation mit integrierter Leuchte für Smartphones
 2026-12-23	gid://shopify/Product/16826252689799	natel	Bluetooth-Lautsprecher mit Wecker und Handyhalterung
+2026-12-28	gid://shopify/Product/15447875715457	natel	Kabelloser Bildschirm-Adapter fürs Smartphone
+2026-12-28	gid://shopify/Product/15448757797249	natel	Minirock mit Innenshorts und Handytasche, 1XL bis 5XL
+2026-12-28	gid://shopify/Product/15449131123073	natel	Kabelloser Bildschirm-Adapter G100 für iPhone und iPad
+2026-12-28	gid://shopify/Product/15449433211265	natel	Magnet-Hülle mit Sichtschutzglas für iPhone 6 bis 12 Pro Max
+2026-12-28	gid://shopify/Product/15449443402113	natel	Handytasche zum Umhängen oder für den Gürtel
+2026-12-28	gid://shopify/Product/15449443631489	natel	Kleine Leder-Umhängetasche fürs Handy
+2026-12-28	gid://shopify/Product/15449469190529	natel	Aufsteckbarer Joystick für Handyspiele
+2026-12-28	gid://shopify/Product/15449485672833	natel	Handyhalterung mit Gesichtsverfolgung, 360° drehbar
+2026-12-28	gid://shopify/Product/15449583845761	natel	Magnetisches Kartenetui fürs Handy mit Ortung
+2026-12-28	gid://shopify/Product/15449583878529	natel	Portemonnaie mit Kartenschieber und Magnet fürs Handy
+2026-12-28	gid://shopify/Product/15450837057921	natel	Handyhülle mit CD-Muster, Ständer und MagSafe
+2026-12-28	gid://shopify/Product/15451638202753	natel	Handyhalter mit Gesichtsverfolgung, dreht sich um 360°
+2026-12-28	gid://shopify/Product/15451639153025	natel	VR-Brille fürs Smartphone
+2026-12-28	gid://shopify/Product/15452705128833	natel	Schnellfeuer-Griff für Handyspiele
+2026-12-28	gid://shopify/Product/15454079582593	natel	Reflektierender Laufgurt mit Handyfach
+2026-12-28	gid://shopify/Product/15454235394433	natel	Selfiestick mit Stativ und Magnethalter fürs Handy
+2026-12-28	gid://shopify/Product/15458590949761	natel	Faltbarer Handyständer aus Silikon, rutschfest
+2026-12-28	gid://shopify/Product/15458756657537	natel	Magnetischer Selfie-Bildschirm fürs Handy
+2026-12-28	gid://shopify/Product/15472044081537	natel	Handyhalterung fürs Lüftungsgitter im Auto
+2026-12-28	gid://shopify/Product/15479397843329	natel	Handyhalter mit Ladefunktion und Sensor
+2026-12-28	gid://shopify/Product/15480273797505	natel	Reisetisch für Kinder im Auto, mit Handyfach
+2026-12-28	gid://shopify/Product/15480562254209	natel	Kabelloses Ansteckmikrofon für das Handy
+2026-12-28	gid://shopify/Product/15480830755201	natel	Vlogging-Set mit LED-Leuchte, Stativ und Handyhalter
+2026-12-28	gid://shopify/Product/15481681740161	natel	Richtmikrofon für Kamera und Handy mit Halterung
+2026-12-28	gid://shopify/Product/15484294955393	natel	Magnetische Handy-Ringhalter
+2026-12-28	gid://shopify/Product/15484295020929	natel	Magnetische Handyhalterung
+2026-12-28	gid://shopify/Product/15485346939265	natel	Bluetooth-Gamepad X6 Pro fürs Smartphone
+2026-12-28	gid://shopify/Product/15491411444097	natel	Video-Türklingel mit WLAN, Gong und Handy-App
+2026-12-28	gid://shopify/Product/15492138008961	natel	Abschirmtasche für Handy und Autoschlüssel
+2026-12-28	gid://shopify/Product/15493085561217	natel	Handy-Griff mit Blume zum Aufkleben
+2026-12-28	gid://shopify/Product/15493830672769	natel	UV-Box fürs Handy mit kabellosem Laden und Aromafach
+2026-12-28	gid://shopify/Product/15493863047553	natel	Ladekabel-Set im Etui mit Adaptern und Handyständer
+2026-12-28	gid://shopify/Product/15495111377281	natel	Gaming-Handgriff fürs iPhone mit 4 Metall-Triggern
+2026-12-28	gid://shopify/Product/15495111508353	natel	Smartphone-Controller Gaze Chicks X2
+2026-12-28	gid://shopify/Product/15495129235841	natel	Ausziehbares Bluetooth-Gamepad fürs Smartphone
+2026-12-28	gid://shopify/Product/15495221412225	natel	Gamecontroller fürs Smartphone mit klappbarer Halterung
+2026-12-28	gid://shopify/Product/15495225082241	natel	Gaming-Trigger fürs Handy mit Turbo, zum Anklemmen
+2026-12-28	gid://shopify/Product/15496270250369	natel	AR-Spielpistole mit Handyhalter und Bluetooth
+2026-12-28	gid://shopify/Product/15496289517953	natel	Tastatur-und-Maus-Adapter fürs Handy, auch im Set
+2026-12-28	gid://shopify/Product/15496307540353	natel	Gaming-Trigger L1/R1 fürs Smartphone
+2026-12-28	gid://shopify/Product/15496512962945	natel	Stifthalter mit kabelloser Ladestation fürs Handy
+2026-12-28	gid://shopify/Product/15496516141441	natel	Kabelloser Ladeständer fürs Handy, 10 W
+2026-12-28	gid://shopify/Product/15496517124481	natel	Griff mit Gamepad-Tasten für Android-Handys
+2026-12-28	gid://shopify/Product/15496519123329	natel	Gaming-Trigger fürs Smartphone
+2026-12-28	gid://shopify/Product/15496862957953	natel	Einhand-Gamepad für Smartphone und Tablet
+2026-12-28	gid://shopify/Product/15496863285633	natel	Einhand-Gamepad fürs Handy mit Bluetooth, ausziehbar
+2026-12-28	gid://shopify/Product/15496936456577	natel	Bluetooth-Gamepad für Smartphone und VR-Brille
+2026-12-28	gid://shopify/Product/15497434202497	natel	Tassenwärmer mit kabelloser Ladefläche fürs Handy
+2026-12-28	gid://shopify/Product/15497444131201	natel	Wasserdichte Umhängetasche für Handy und Wertsachen
+2026-12-28	gid://shopify/Product/15499527389569	natel	Kabellose 3-in-1-Ladestation für Handy, Uhr und Kopfhörer
+2026-12-28	gid://shopify/Product/15499724325249	natel	Magnetischer Handyhalter fürs Auto mit Ladefunktion
+2026-12-28	gid://shopify/Product/15499997151617	natel	Kabellose Ladestation für Handy, Uhr und Ohrhörer
+2026-12-28	gid://shopify/Product/15500070748545	natel	Ladestation für Handy, Uhr und Ohrhörer
+2026-12-28	gid://shopify/Product/15500111741313	natel	Lautsprecher in Holzoptik mit Ablage fürs Handy
+2026-12-28	gid://shopify/Product/15500280988033	natel	Kabellose Ladestation für Handy und Uhr
+2026-12-28	gid://shopify/Product/15500371919233	natel	UV-Box zum Reinigen von Handy und Schmuck
+2026-12-28	gid://shopify/Product/15500484804993	natel	UV-Box für Handy und Kleinteile, geschlossen
+2026-12-28	gid://shopify/Product/15500509544833	natel	Handyhalterung fürs Auto mit Qi-Ladefunktion
+2026-12-28	gid://shopify/Product/15500658475393	natel	Handykette aus bunten Steinperlen
+2026-12-28	gid://shopify/Product/15500904956289	natel	LED-Tischlampe mit Lautsprecher und Handy-Ladefläche
+2026-12-28	gid://shopify/Product/15502304543105	natel	Magnetischer Handy-Ladeständer mit Kugelfuss
+2026-12-28	gid://shopify/Product/15504173236609	natel	VR-Brille fürs Handy
+2026-12-28	gid://shopify/Product/15506273862017	natel	Handy-Stativ mit LED-Licht und Fernbedienung, faltbar
+2026-12-28	gid://shopify/Product/15510912532865	natel	Klemmhalterung für Babykamera oder Handy, drehbar
+2026-12-28	gid://shopify/Product/15516219769217	natel	XXL-Mauspad mit LED-Rand und kabelloser Handy-Ladefläche, 80 × 30 cm
+2026-12-28	gid://shopify/Product/15518599938433	natel	Leichte Laufweste mit Handy- und Flaschenfach
+2026-12-28	gid://shopify/Product/15519831097729	natel	Keramiktasse mit Wärmeplatte und Handy-Ladefunktion
+2026-12-28	gid://shopify/Product/15522153791873	natel	Umhängetasche aus PVC mit Handyfenster, 20.5 × 18 cm
+2026-12-28	gid://shopify/Product/15522216771969	natel	Tracker-Karte fürs Portemonnaie, für iPhone und iPad
+2026-12-28	gid://shopify/Product/15523116482945	natel	Handytasche zum Umhängen, 19.5 × 12 × 5 cm
+2026-12-28	gid://shopify/Product/15523923722625	natel	Sling-Rucksack mit Handyfach am Gurt, 10 l
+2026-12-28	gid://shopify/Product/15524701176193	natel	HDMI-Dongle: Handybild auf dem Fernseher
+2026-12-28	gid://shopify/Product/15524900077953	natel	Velo-Rahmentasche mit Sichtfenster fürs Handy
+2026-12-28	gid://shopify/Product/15524924883329	natel	Stiftetui zum Aufstellen mit Handyablage
+2026-12-28	gid://shopify/Product/16604876538247	natel	Brusttasche mit Trägern für Funkgerät und Handy
+2026-12-28	gid://shopify/Product/16604899606919	natel	Velo-Lenkertasche mit Handyfach und Schultergurt
+2026-12-28	gid://shopify/Product/16604909994375	natel	Mini-Drohne mit 720p-Kamera, per Handy gesteuert
+2026-12-28	gid://shopify/Product/16608000672135	natel	Langes Portemonnaie mit Prägung und Handyfach
+2026-12-28	gid://shopify/Product/16608165757319	natel	Leder-Portemonnaie mit Handyfach und Kartenfächern
+2026-12-28	gid://shopify/Product/16613786681735	natel	USB-Stick 3-in-1 für iPhone, Android und PC, 16 bis 128 GB
+2026-12-28	gid://shopify/Product/16613828657543	natel	LED-Ringlicht mit Handyhalter und Klemme
+2026-12-28	gid://shopify/Product/16617700295047	natel	LED-Schreibtischlampe mit kabelloser Handy-Ladestation
+2026-12-28	gid://shopify/Product/16638858920327	natel	Handykühler mit Lüfter, magnetisch oder mit Klemme
+2026-12-28	gid://shopify/Product/16641878688135	natel	Handytasche zum Umhängen für Herren aus Leder
+2026-12-28	gid://shopify/Product/16732643623303	natel	LED-Handylicht zum Anklemmen für Videos, 4 Farben
+2026-12-28	gid://shopify/Product/16748927713671	natel	Laptop-Ständer höhenverstellbar, mit Handyhalter
+2026-12-28	gid://shopify/Product/16769359872391	natel	Oberrohrtasche fürs Velo mit Handyfach und Touchfenster
+2026-12-28	gid://shopify/Product/16770479358343	natel	Handy-Umhängetasche mit Kartenfächern
+2026-12-28	gid://shopify/Product/16778008166791	natel	Mini-Beamer mit Schwenkfuss, Handybild per Kabel
+2026-12-28	gid://shopify/Product/16789669806471	natel	Handy-Umhängetasche mit Klappe, wasserabweisend
+2026-12-28	gid://shopify/Product/16809461645703	natel	Brusttasche mit Handyfach für Wandern und Laufen
+2026-12-28	gid://shopify/Product/16814487339399	natel	Kleine Handy-Umhängetasche für Damen
+2026-12-28	gid://shopify/Product/16815853863303	natel	Kabelset mit Adaptern im Etui, auch Handyständer, 65 W
+2026-12-28	gid://shopify/Product/16817771446663	natel	Flaschentasche mit Handyfach und Schultergurt, schwarz
+2026-12-28	gid://shopify/Product/16731868955015	trottinett	Ladegerät für Kukirin G4 E-Scooter, 67.2 V und 2 A
