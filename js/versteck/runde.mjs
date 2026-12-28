@@ -142,6 +142,9 @@ export function person(id, name, farbe = 0, hut = 0) {
     form: 0,
     punkte: 0,
     gold: 0,
+    serien: 0,
+    faenge: 0,
+    tricks: 0,
     aus: false,
     tanz: 0,
     schutz: 0,
@@ -151,6 +154,8 @@ export function person(id, name, farbe = 0, hut = 0) {
 }
 export const dauer = {
   kopie: 14,
+  tausch: 5,
+  spur: 13,
   sprint: 6,
   wechsel: 2,
   geist: 18,
@@ -200,6 +205,12 @@ export function start(s, n, max, weiter = false) {
       vz: 0,
       gold: 0,
       mut: 0,
+      spur: 0,
+      kette: 0,
+      fenster: 0,
+      serien: 0,
+      faenge: 0,
+      tricks: 0,
       boost: 0,
       schreck: 0,
       tanz: 0,
@@ -214,8 +225,8 @@ export function aktion(s, p, a, feld) {
   const jagt = s.sucher === p.id;
   if (a !== "tanz" && (s.phase === "platz" || s.phase === "ende" || (jagt && s.phase !== "jagd"))) return;
   if (
-    (jagt && ["geist", "wechsel", "pfiff", "kopie"].includes(a)) ||
-    (!jagt && ["fang", "scan", "sprint"].includes(a))
+    (jagt && ["geist", "wechsel", "pfiff", "kopie", "tausch"].includes(a)) ||
+    (!jagt && ["fang", "scan", "sprint", "spur"].includes(a))
   )
     return;
   if (a === "wechsel") {
@@ -226,6 +237,17 @@ export function aktion(s, p, a, feld) {
   if (a === "kopie") {
     s.kopien.push({ id: "d" + ++s.seq, von: p.id, form: p.form, x: p.x, z: p.z, w: p.w, dabei: true, t: 5 });
   }
+  if (a === "tausch") {
+    const d = s.kopien.find((q) => q.von === p.id && q.t > 0 && !q.getauscht);
+    if (!d || !feld.frei(d.x, d.z)) return;
+    [p.x, d.x] = [d.x, p.x];
+    [p.z, d.z] = [d.z, p.z];
+    [p.w, d.w] = [d.w, p.w];
+    p.vx = p.vz = 0;
+    d.getauscht = true;
+    s.effekte.push({ x:d.x, z:d.z, a:"portal", id:p.id, t:1, uid:++s.seq });
+  }
+  if (a === "spur") p.spur = 5;
   if (a === "geist") p.schutz = 3;
   if (a === "scan") p.scan = [4, 3, 1.8][s.level];
   if (a === "tanz") p.tanz = 2;
@@ -237,12 +259,12 @@ export function aktion(s, p, a, feld) {
   }
   if (a === "fang") {
     if (p.schreck > 0) return;
-    const d = s.kopien.find((q) => abstand(p, q) < 1.6 && feld.blick(p, q));
+    const d = s.kopien.find((q) => q.t > 0 && abstand(p, q) < 1.6 && feld.blick(p, q));
     if (d) {
       p.schreck = 1.35;
       d.t = 0;
       const narr = s.spieler.find((q) => q.id === d.von);
-      if (narr) narr.punkte++;
+      if (narr) { narr.punkte++; narr.tricks++; }
       a = "reingelegt";
     } else {
       const ziel = s.spieler
@@ -258,6 +280,8 @@ export function aktion(s, p, a, feld) {
         .sort((a, b) => abstand(p, a) - abstand(p, b))[0];
       if (ziel) {
         ziel.aus = true;
+        p.faenge++;
+        s.effekte.push({ x:ziel.x, z:ziel.z, a:"gefangen", id:ziel.id, t:1.1, uid:++s.seq });
         p.punkte += 2;
         a = "treffer";
       } else if (s.level === 2) p.schreck = 0.65;
@@ -300,7 +324,8 @@ export function tick(s, feld, steuer, dt) {
   }
   for (const p of s.spieler) {
     if (!p.dabei || p.aus) continue;
-    for (const k of ["tanz", "schutz", "scan", "boost", "schreck"]) p[k] = Math.max(0, (p[k] || 0) - dt);
+    for (const k of ["tanz", "schutz", "scan", "boost", "schreck", "spur", "fenster"]) p[k] = Math.max(0, (p[k] || 0) - dt);
+    if (!p.fenster) p.kette = 0;
     for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - dt);
     if (s.phase === "verstecken" && p.id === s.sucher) continue;
     if (p.schreck) continue;
@@ -318,7 +343,16 @@ export function tick(s, feld, steuer, dt) {
           m.weg = true;
           p.gold += event === 1 ? 2 : 1;
           p.punkte += event === 1 ? 2 : 1;
-          s.effekte.push({ x: m.x, z: m.z, a: "gold", id: p.id, t: 0.88, uid: ++s.seq });
+          // Drei Münzen mit höchstens fünf Sekunden Abstand ergeben eine Serie.
+          const serie = ++p.kette === 3;
+          const wert = (event === 1 ? 2 : 1) + (serie ? 2 : 0);
+          if (serie) {
+            p.serien++;
+            p.punkte += 2;
+            p.kette = 0;
+          }
+          p.fenster = serie ? 0 : 5;
+          s.effekte.push({ x:m.x, z:m.z, a:serie ? "serie" : "gold", wert, id:p.id, t:0.88, uid:++s.seq });
         }
       if (p.tanz && p.id !== s.sucher && !p.schutz && !p.cd.mut) {
         const j = s.spieler.find((q) => q.id === s.sucher);
