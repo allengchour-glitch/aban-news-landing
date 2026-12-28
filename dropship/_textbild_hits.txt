@@ -22648,3 +22648,62 @@ gid://shopify/Product/15493085430145	51->2	Motorrad Reifen-Spanngurt
 gid://shopify/Product/15493088379265	120->0	Damen Kapuzenpullover mit langen Ärmeln
 gid://shopify/Product/15493090378113	32->0	Trenn- und Schleifscheibe für Steinplatten, 100 mm
 gid://shopify/Product/15493101748609	25->1	Digitaler Schlüssel für E-Scooter
+gid://shopify/Product/15493130813825	95->0	Hängender Sofa-Organizer mit Makramee und Quasten, Boho
+gid://shopify/Product/15493190058369	8->0	Pflegeset mit 2 Kollagen-Sticks und Augen-Pads
+gid://shopify/Product/15493367595393	39->0	FM-Transmitter fürs Auto mit Bluetooth
+gid://shopify/Product/15493443846529	10->0	5-Port USB-Ladegerät mit Überhitzungsschutz
+gid://shopify/Product/15493499945345	19->0	Kabelloses Qi-Ladegerät, vertikal
+gid://shopify/Product/15493706187137	92->0	ARTISCARE Lavendelöl · Pflege bei Hautunreinheiten
+gid://shopify/Product/15493750456705	8->0	Herren Jeans Schwarz im Straight Fit
+gid://shopify/Product/15493751472513	16->0	Elektrischer Gua Sha fürs Gesicht mit Wärme und Vibration
+gid://shopify/Product/15493809537409	10->2	Saucenschälchen-Set mit Capybara-Halter, 5-teilig
+gid://shopify/Product/15493846794625	20->1	Deko-Decke aus Plüsch, weiss
+gid://shopify/Product/15493850169729	12->0	Multifunktionaler Smart Wecker mit Sprachdialog
+gid://shopify/Product/15493851382145	49->0	Soundkarte für Streaming und Aufnahmen
+gid://shopify/Product/15493854626177	71->0	USB Notfall-Handkurbelgenerator
+gid://shopify/Product/15493857476993	23->0	Elektrische Mückenfalle mit Saugfunktion und Licht
+gid://shopify/Product/15493859148161	10->3	Sommersprossen-Stift mit Rouge, 2 in 1
+gid://shopify/Product/15493861835137	95->0	Reise-Nähset im Etui mit Garn, Schere und Nadeln
+gid://shopify/Product/15493865636225	17->1	Elektrische Kaffeemühle mit Filter und Becher, tragbar
+gid://shopify/Product/15493871403393	59->0	Haartrimmer mit T-Klinge, Metallgehäuse, USB-C
+gid://shopify/Product/15493873795457	17->0	Trinkflasche mit Skala und Trinkhalm, 700 ml
+gid://shopify/Product/15493884445057	11->0	L-förmige Katzenhängematte mit Plüschbezug
+gid://shopify/Product/15493908791681	140->1	Malen nach Zahlen: Frau in Rot vor dem Eiffelturm
+gid://shopify/Product/15493971444097	42->0	Faltbare Mini-Drohne mit 4K-Kamera
+gid://shopify/Product/15493976031617	13->0	H37 Falt-Mini-Drohne mit 0,3-MP-Kamera
+gid://shopify/Product/15494459064705	43->0	Schulrucksack mit Leuchtstreifen
+gid://shopify/Product/15494462865793	86->1	Versteckspielzeug für Hunde mit 3 quietschenden Raupen
+gid://shopify/Product/15494498812289	13->3	Katzenspielzeug mit Boxhandschuh und Saugnapf
+gid://shopify/Product/15494642237825	24->0	Antibakterielles Schneidebrett aus Titan und Ebenholz
+gid://shopify/Product/15494690013569	37->0	Nachfüllbares Katzen-Kratzbrett mit Wellpappe
+gid://shopify/Product/15494690046337	22->1	Schutzmatte aus Silikon für den Spülenschrank
+gid://shopify/Product/15494691979649	59->1	Tragbares Katzen-Kratzpad aus Sisal
+gid://shopify/Product/15494693585281	63->0	Magisches Katzenkratzbrett mit Orgel-Design
+gid://shopify/Product/15494984434049	98->0	Malen nach Zahlen: drei tanzende Frauen, 40 × 50 cm
+gid://shopify/Product/15495019266433	47->0	Herrenuhr mit Datum und Wochentag, Edelstahlband
+gid://shopify/Product/15495025131905	72->0	Taekwondo-Helm mit integriertem Kopfschutz
+gid://shopify/Product/15495048495489	8->0	Kabellose 5-in-1-Ladestation mit Wecker
+gid://shopify/Product/15495082508673	102->1	Angelzubehör-Set mit Haken und Posen, 264-teilig
+gid://shopify/Product/15495086440833	38->0	Gemustertes langes Kleid mit V-Ausschnitt
+gid://shopify/Product/15495103709569	26->3	Crossbody-Tasche mit Innenfach
+gid://shopify/Product/15495105773953	11->0	Magnetische Schallzahnbürste mit USB-Ladung
+gid://shopify/Product/15495106789761	133->0	Malen nach Zahlen – Hände mit Schmetterling
+gid://shopify/Product/15495107019137	11->0	Wöchentliches Schwangerschaftstagebuch
+gid://shopify/Product/15495110918529	17->0	Leder-Laptop-Rucksack mit grossem Fassungsvermögen
+gid://shopify/Product/15495111836033	25->0	Kratzbäumchen aus Sisal mit Karotten-Anhängern
+gid://shopify/Product/15495120486785	58->2	Diamond Painting Eiffelturm mit rotem Baum
+gid://shopify/Product/15495120585089	53->2	Diamond Painting Elefanten im Abendrot, vierteilig
+gid://shopify/Product/15495121797505	11->1	Schmales Glätteisen mit Temperaturstufen, blau-silber
+gid://shopify/Product/15495122026881	9->0	Kinder Worker-Boots aus Leder
+gid://shopify/Product/15495138509185	10->0	Hundebett mit Kopfteil und Knochenkissen
+gid://shopify/Product/15495141163393	112->0	Diamond Painting: Wintersee mit Ruderboot und Steg
+gid://shopify/Product/15495141228929	32->0	Velo-Rücklicht mit Blinker und Fernbedienung
+gid://shopify/Product/15495195197825	8->0	Malen nach Zahlen «Welpe», Komplettset
+gid://shopify/Product/15495195230593	51->0	Edelstahl-Eiswürfel-Set in Holzbox
+gid://shopify/Product/15495212171649	51->0	Mini-Waschturbine mit USB für Eimer und Spülbecken
+gid://shopify/Product/15495212204417	96->1	Malen nach Zahlen: Samichlaus mit Mädchen am Abend
+gid://shopify/Product/15495212859777	24->0	Besteckeinsatz aus Bambus für die Schublade, 7 Fächer
+gid://shopify/Product/15495224820097	11->0	Griff-Controller für Nintendo Switch
+gid://shopify/Product/15495229702529	16->0	Transparentes Spielzeugauto mit Zahnrädern und Licht
+gid://shopify/Product/15495233569153	8->0	Make-up-Pinselset mit Weihnachtsfiguren, 5-teilig
+gid://shopify/Product/15495234355585	96->0	Schminkpinsel-Set, 10 Stück mit braunen Stielen
