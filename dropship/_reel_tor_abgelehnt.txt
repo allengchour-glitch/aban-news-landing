@@ -416,3 +416,4 @@ CJJJJTYS01691-Black	2026-12-28	FREMDMARKE: ecoco, YANDY FM
 CJNSSYWY01529-Light	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 3 lateinische Woerter (cozy, olution, solution); Fremdtext: Textzeilen in 100% der Bilder ohne lesbares Latein (Verdacht chinesische/fremde Schrift — OCR liest Szenentext nicht); Fremdtext: Tex
 CJNSSYCS02870-Pink-M	2026-12-28	FILM ZEIGT ANDERES PRODUKT: weisse Hemdbluse/Button-up-Bluse, schlicht ohne sichtbaren Vogel-Print
 CJLY196507601AZ	2026-12-28	FREMDMARKE: CHRISTIAN DIOR
+CJLY189600901AZ	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Textzeilen in 22% der Bilder ohne lesbares Latein (Verdacht chinesische/fremde Schrift — OCR liest Szenentext nicht))
