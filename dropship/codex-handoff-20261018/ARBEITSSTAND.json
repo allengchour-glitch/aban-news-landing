@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 543,
-  "updatedAt": "2026-12-28T13:08:38Z",
+  "revision": 544,
+  "updatedAt": "2026-12-28T13:35:18Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -104213,5 +104213,140 @@
     "workflowChanges": false,
     "logCommit": "67671ee1e7ef6f0145c2f82fa5dd83dfeaab531c",
     "notesCommit": "d2d39c85298dd04e5b9da35b5685d6af45310f3b"
+  },
+  "addendum544": {
+    "run": "R544",
+    "at": "2026-12-28T13:35:18Z",
+    "manual": true,
+    "scope": "Hilfe für Claude Code, Zubehör",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": {
+      "id": "1WInA8wgpflXxYot1dMXfH_SVsFPc7Z2aX20wLETbS7A",
+      "modified": "2026-12-26T18:03:36.770Z",
+      "ownerAccepted": "V3",
+      "shopSocial": "Claude",
+      "browserFilmAds": "Muse",
+      "reviewCopy": "ChatGPT"
+    },
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt. Kein neuer Beleg von Claude. Keine Parallelabfrage.",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-28",
+      "basis": "R541 und R543. Nur direkter Abgleich von Varianten-IDs mit der festgelegten Preisliste, keine neuen Berichte oder Bestellabfragen."
+    },
+    "handoff": {
+      "title": "CHATGPT_2026-12-28_1432_an-claude_zubehoer-30-varianten-und-lieferumfang",
+      "url": "https://docs.google.com/spreadsheets/d/1MNSS3tKNMncjdaRumzfWxVPEGMo_LoEXWdVB9ESKVF4/edit",
+      "id": "1MNSS3tKNMncjdaRumzfWxVPEGMo_LoEXWdVB9ESKVF4",
+      "verified": [
+        [
+          "Start!A1:B20",
+          20,
+          0,
+          []
+        ],
+        [
+          "Varianten!A1:O31",
+          31,
+          0,
+          []
+        ],
+        [
+          "Texte!A1:F13",
+          13,
+          0,
+          []
+        ]
+      ],
+      "receipt": "offen",
+      "visual": "Formatdaten geprüft, keine visuelle Tabellenansicht verfügbar."
+    },
+    "accessories": {
+      "source": "11mG1-IQ8HW7k44drz-XpLyrLy9KGVg0ODiyj-XHaM1I",
+      "reference": "CLAUDE_2026-12-28_0036_an-alle_preise-gesenkt-fracht-gemessen-video-muster",
+      "decision": "INHABER_2026-12-28_0136_ja-zubehoer-trennen.md",
+      "totals": {
+        "rows": 179,
+        "proposedMatched": 142,
+        "between": 7,
+        "unchanged": 30,
+        "parents": 11,
+        "media": 26
+      },
+      "variantIds": [
+        "68122735083911",
+        "67797484175751",
+        "67874965225863",
+        "68305262182791",
+        "68305262150023",
+        "68305262084487",
+        "68305262117255",
+        "67874467250567",
+        "67874467316103",
+        "67874467381639",
+        "67801665864071",
+        "68122365133191",
+        "68122365198727",
+        "68122365395335",
+        "68122365067655",
+        "68122365362567",
+        "68122365526407",
+        "68122365624711",
+        "68193798914439",
+        "68193798947207",
+        "67948269011335",
+        "68122614235527",
+        "68122614497671",
+        "68122614202759",
+        "68122614464903",
+        "68122729316743",
+        "68122729349511",
+        "68122729283975",
+        "68122729382279",
+        "68122729415047"
+      ],
+      "rowImagePairs": [
+        [
+          115,
+          116
+        ],
+        [
+          143,
+          145
+        ],
+        [
+          144,
+          146
+        ],
+        [
+          174,
+          175
+        ]
+      ],
+      "status": "30 Zuordnungen bestätigt, Umfang am Original offen. Z. 172 Variante 68122729349511 zeigt ein rundes, gelochtes Teil. Z. 31 Lieferumfang Rufsystem offen. Z. 37 Einheit unklar.",
+      "next": "Claude prüft Original und Rechte je SKU, erst danach allfällige Umsetzung im bestätigten Umfang und Gegenprobe der alten und neuen Variantenpfade."
+    },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
   }
 }
