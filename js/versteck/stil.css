@@ -482,3 +482,42 @@ details select {
   #bonus.auf { animation:still 1s linear;transform:translate(-50%,-24px) }
   @keyframes still { 0%,80% { opacity:1 } 100% { opacity:0 } }
 }
+
+#quak {
+  position:fixed;
+  transform:translate(-50%,-50%);
+  background:none;
+  border:0;
+  box-shadow:none;
+  width:clamp(78px,14vmin,108px);
+  padding:0;
+  z-index:2;
+  filter:drop-shadow(0 4px 0 #31182d55);
+}
+#quak svg { display:block;width:100%;overflow:visible;animation:watscheln .6s alternate ease-in-out infinite }
+#quak span {
+  display:block;
+  background:#532657;
+  border:2px solid white;
+  border-radius:18px;
+  font:13px Titan,system-ui;
+  padding:5px 0;
+  margin-top:-9px;
+}
+#quak:active svg { transform:scale(.75) }
+@keyframes watscheln {
+  from { transform:rotate(-9deg) translateY(-4px) }
+  to { transform:rotate(9deg) translateY(3px) }
+}
+#bonus[data-art=ente],#bonus[data-art=rutsch],#bonus[data-art=wurf]{
+  background:#521551;
+  color:#fff077;
+  border:3px solid #fff;
+  border-radius:24px 9px 24px 9px;
+  font-size:clamp(17px,5.3vw,30px);
+  padding:8px 15px;
+  box-shadow:0 5px #341341;
+  text-shadow:0 2px #3c2546;
+  -webkit-text-stroke:0;
+}
+@media(prefers-reduced-motion:reduce){#quak svg{animation:none}}

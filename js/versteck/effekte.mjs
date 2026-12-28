@@ -80,6 +80,15 @@ export function effekte(sz) {
           folgt.z-Math.cos(w)*d-Math.sin(w)*r,0.034,0.027,(1-d)*0.45,0,w,0,i%3?0xffea77:0xffffff);
       }
       if (s.phase !== "ende") for (const e of s.effekte) {
+        if (["sahne","platsch","rutsch","reingelegt"].includes(e.a)) {
+          const u=Math.min(1,e.t);
+          for(let i=0;i<27;i++) {
+            const a=i*2.4, r=(1-u)*(.8+(i%7)*.27);
+            const k=u*(.08+(i%4)*.035);
+            const f=e.a==="rutsch"||e.a==="reingelegt" ? 0xffcd00 : i%8 ? 0xffffff : 0xff3463;
+            setze(licht,e.x+Math.sin(a)*r,.2+u*(.5+(1-u)*(i%6+3)),e.z+Math.cos(a)*r,k,k,k*.83,t*3,a,0,f);
+          }
+        }
         if (e.id!==ich.id || !["tausch","portal","serie","geist","gefangen","wechsel","spur"].includes(e.a)) continue;
         const u=Math.min(1,e.t), c=e.a==="serie"?0xffcf32:e.a==="gefangen"?0xff3654:0x66ffef;
         for(let i=0;i<3;i++) {

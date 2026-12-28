@@ -58,6 +58,23 @@ export function tonstudio() {
   function spiele(a,e,p) {
     const pan=e && p ? Math.tanh((e.x-p.x)/3)*0.9 : 0;
     const v=e && p ? 1/(1+Math.hypot(e.x-p.x,e.z-p.z)*0.1):1;
+    if (a==="quak" || a==="reingelegt" || a==="sahne") {
+      for (const t of [0,.16]) {
+        stimme("sawtooth",376,179,.129,.047*v,t,pan);
+        stimme("triangle",745,411,.114,.082*v,t,pan);
+        stimme("luft",1540,820,.108,.14*v,t,pan);
+      }
+    }
+    if (a==="rutsch") {
+      stimme("sine",460,1510,.16,.118*v,0,pan);
+      stimme("sine",1490,109,.53,.13*v,.148,pan);
+      stimme("triangle",204,48,.22,.16*v,.62,pan);
+    }
+    if (a==="wurf") stimme("luft",521,3600,.32,.32*v,0,pan);
+    if (a==="sahne" || a==="platsch") {
+      stimme("luft",2100,260,.29,.57*v,0,pan);
+      for (let i=0;i<5;i++) stimme("sine",240+i*96,90,.099,.114*v,i*.047,pan);
+    }
     const l=noten[a];
     if (!l) return;
     if (["sprint","fang","tausch","geist","tunnel","wechsel","spur"].includes(a))

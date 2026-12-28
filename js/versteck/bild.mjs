@@ -1,5 +1,5 @@
-import { effekte as baueEffekte } from "./effekte.mjs?v=2";
-import { farben, welten, garten, karte, randfeld } from "./runde.mjs?v=2";
+import { effekte as baueEffekte } from "./effekte.mjs?v=3";
+import { farben, welten, garten, karte, randfeld } from "./runde.mjs?v=3";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -219,6 +219,45 @@ function ding(n, c, hut) {
       ring(g, weiss, 0, 0.963, 0.104, 0.69, 0.69, 0.297);
       ball(g, gold, 0, 0.966, 0.126, 0.221, 0.224, 0.075);
       break;
+    case 20: { // Kronenente
+      ball(g, 0xffb300, 0, .45, -.09, .96, .78, 1.03);
+      ball(g, 0xffdf28, 0, .94, .13, .94, .88, .9);
+      for (const i of paar) {
+        ball(g, 0xffdf28, i*.452, .49, -.08, .23, .39, .64).name="fluegel";
+        ball(g, 0xff7c1e, i*.22, .102, .06, .38, .14, .57).name="fuss";
+        ball(g, weiss, i*.187, 1.056, .496, .24, .292, .15);
+        ball(g, dunkel, i*.179, 1.06, .56, .136, .183, .075);
+        ball(g, weiss, i*.179+.025, 1.098, .597, .044, .054, .035);
+        ball(g, 0xff8d70, i*.319, .91, .434, .133, .078, .072);
+      }
+      ball(g, 0xff6018, 0, .847, .596, .48, .144, .38).name="schnabel";
+      ball(g, 0xff9023, 0, .91, .593, .54, .15, .42);
+      rund(g, 0xfa562f, 0, 1.363, .08, .442, .119, .443);
+      for (let i=0;i<5;i++)
+        kegel(g, gold, .156*Math.cos(i*1.257), 1.516, .08+.156*Math.sin(i*1.257), .182,.27,.162);
+      break;
+    }
+    case 21: { // Banane mit drei abgeknickten Schalen
+      for (let i=0;i<3;i++) {
+        const a=i*pi*2/3;
+        const arm=gruppe();
+        arm.rotation.y=a;
+        g.add(arm);
+        ball(arm,0xffc300,0,.103,.251,.23,.155,.6,0,.14);
+        ball(arm,0xfff6a7,0,.157,.22,.175,.072,.54,0,.14);
+        ball(arm,holz,0,.056,.52,.088,.075,.09);
+      }
+      rund(g,0xffdb12,0,.245,0,.163,.446,.157,-.22);
+      ball(g,holz,-.05,.48,0,.148,.088,.13);
+      break;
+    }
+    case 22: { // Fliegende Sahnetorte
+      rund(g,0xdd6e27,0,0,0,.84,.22,.84);
+      rund(g,weiss,0,.13,0,.85,.12,.85);
+      for(let i=0;i<7;i++) ball(g,weiss,Math.cos(i*.898)*.31,.212,Math.sin(i*.898)*.31,.205,.175,.205);
+      ball(g,rot,0,.27,0,.25,.25,.25);
+      break;
+    }
     case 19:
       ball(g, weiss, 0, 0.332, 0, 0.42, 0.67, 0.42);
       ball(g, 0xd93c50, 0, 0.692, 0, 0.96, 0.53, 0.96);
@@ -556,7 +595,8 @@ export function grafik(canvas) {
     }
     const folgt = ich.aus ? sucher || ich : ich;
     ziel.set(folgt.x, 0, folgt.z);
-    focus.lerp(ziel, 0.19);
+    if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
+    else focus.lerp(ziel, 0.19);
     if (menue) {
       cam.position.set(2.21 + Math.sin(t * 0.3) * 0.6, 3.4, 5.11);
       cam.lookAt(0, cam.aspect > 1 ? 0.7 : 1.08, 0);
@@ -569,14 +609,17 @@ export function grafik(canvas) {
     ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     for (const o of welt.children) o.visible = ausschnitt.intersectsBox(o.userData.grenzen);
     const aktiv = new Set();
-    for (const p of [...s.spieler, ...(s.kopien || [])]) {
+    const requisiten = s.phase === "jagd" || s.phase === "verstecken" ? [...(s.schalen || [])] : [];
+    if (s.torte) requisiten.push(s.torte);
+    for (const p of [...s.spieler, ...(s.kopien || []), ...requisiten]) {
       if (!p.dabei || p.aus || (wartet && p !== ich) || (p.schutz && p !== ich && !ich.scan)) continue;
       aktiv.add(p.id);
       let o = figuren.get(p.id);
-      const code = [p.form, p.farbe, p.hut].join();
+      const form=p.ente ? 20 : p.form;
+      const code = [form, p.farbe, p.hut].join();
       if (o?.name !== code) {
         if (o) sz.remove(o);
-        o = ding(p.form, farben[p.farbe], p.hut);
+        o = ding(form, farben[p.farbe], p.hut);
         o.name = code;
         figuren.set(p.id, o);
         sz.add(o);
@@ -612,8 +655,30 @@ export function grafik(canvas) {
       o.rotation.y = p.schreck ? t * 14 : p.tanz ? t * 7 : p.form ? 0 : p.w;
       o.rotation.z = laeuft ? 0.085 * Math.sin(t * 12) : menue ? 0.067 * Math.sin(t * 3) : 0;
       o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : 1);
+      if (form === 20) {
+        const trab=Math.sin(t*17), flattern=Math.cos(t*23);
+        o.rotation.y=p.schreck ? t*10 : p.w;
+        o.rotation.z=trab*(laeuft ? .24 : .08);
+        o.position.y+=.1*Math.abs(trab);
+        o.scale.setScalar(p.von ? .91 : 1.16);
+        for (const teil of o.children) {
+          const i=Math.sign(teil.position.x);
+          if (teil.name==="fluegel") teil.rotation.z=i*(.45+.48*flattern);
+          if (teil.name==="fuss") teil.position.z=.09+i*trab*.17;
+          if (teil.name==="schnabel") teil.position.y=.8+.046*flattern;
+        }
+      }
+      if (form===21) o.scale.setScalar(1+Math.sin(t*7)*.075);
+      if (form===22) {
+        o.position.set(p.x,.61+Math.sin(pi*p.t/.85)*.72,p.z);
+        o.rotation.set(t*8,p.w,t*5);
+      }
+      if (p.rutsch) {
+        o.rotation.z=.82*Math.sin(t*12);
+        o.position.y=.34+Math.sin(t*15)*.14;
+      }
       if (p === ich) halo.position.set(o.position.x, 0.048, o.position.z);
-      if (!menue && (s.phase === "platz" || p.tanz || (ich.scan && p !== ich))) {
+      if (form<21 && !menue && (s.phase === "platz" || p.tanz || (ich.scan && p !== ich))) {
         const v = ziel.set(p.x, 1.62, p.z).project(cam);
         const x = ((v.x + 1) * innerWidth) / 2,
           y = ((1 - v.y) * innerHeight) / 2;
@@ -636,7 +701,7 @@ export function grafik(canvas) {
       }
     // Tarnung, Gold und Kopien verraten dem Sucher nicht versehentlich den Standort.
     const sichtbar = s.effekte.filter(e => e.id === ich.id || (!wartet &&
-      ["treffer","fang","pfiff","scan","reingelegt","mut","tanz","gefangen"].includes(e.a)));
+      ["treffer","fang","pfiff","scan","reingelegt","mut","tanz","gefangen","sahne","platsch","rutsch"].includes(e.a)));
     for (const e of sichtbar) {
       if (!["treffer", "fang", "pfiff", "scan", "tunnel"].includes(e.a)) continue;
       let o = effekte.get(e.uid);
