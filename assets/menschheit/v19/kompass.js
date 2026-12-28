@@ -1,6 +1,6 @@
 // Ortsdaten bleiben im privaten WebRTC-Raum. Der Gastgeber vergibt Nummern
 // und Namen. Empfänger können keine Position für einen anderen Gast setzen.
-const arten={karte:'Blick',ego:'Ego',innen:'Im Haus',geschichte:'Kampagne',pause:'Pausiert'}
+const arten={karte:'Blick',figur:'Stadt',ego:'Ego',innen:'Im Haus',geschichte:'Kampagne',pause:'Pausiert'}
 const runde=x=>Math.round(10*x)/10
 const grenze=(x,a,b)=>Math.max(a,Math.min(b,x))
 const gastNr=i=>Number.isInteger(i)&&i>=1&&i<=4
@@ -13,9 +13,18 @@ const knopf=(text,klick)=>{
 export function pruefeOrt(o){
  if(!o||!Number.isInteger(o.city)||o.city<0||o.city>4095||typeof o.art!=='string'||!Object.hasOwn(arten,o.art))return null
  const {city,art,x,y,z}=o
- if(art!=='karte'&&art!=='ego')return {city,art}
+ if(art!=='karte'&&art!=='ego'&&art!=='figur')return {city,art}
  if(![x,y,z].every(n=>Number.isFinite(n)&&Math.abs(n)<=20000))return null
- return {city,art,x:runde(x),y:runde(y),z:runde(z)}
+ const ort={city,art,x:runde(x),y:runde(y),z:runde(z)}
+ if(art!=='karte'){
+  if(Number.isFinite(o.a)&&Math.abs(o.a)<=7)ort.a=runde(o.a)
+  if(Number.isFinite(o.boden)&&Math.abs(y-o.boden)<3)ort.boden=runde(o.boden)
+  if(Number.isSafeInteger(o.id)&&o.id>=0&&o.id<1e9){
+   ort.id=o.id
+   if(Number.isInteger(o.k)&&o.k>=0&&o.k<4)ort.k=o.k
+  }
+ }
+ return ort
 }
 export function auswahl(alle,ich){
  const gesehen=new Set(),liste=[]
@@ -63,6 +72,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
   spiel()?.zeigeOrt?.(p.ort)
  }
  function entferne(){
+  if(raum.isConnected||gruppe.length)spiel()?.mitspieler?.([])
   raum.remove();raum.replaceChildren();schild.clear();gruppe=[]
   if(tafel)tafel.replaceChildren()
  }
@@ -74,6 +84,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
   const g=spiel()
   if(!g?.peilung)return
   if(!gruppe.length)return entferne()
+  g.mitspieler?.(gruppe)
   const ziel=document.querySelector('#muehlbach.mbStadt[open]')||document.body
   if(raum.parentElement!==ziel)ziel.append(raum)
   const belegt=[],jetzt=new Set()

@@ -1,6 +1,6 @@
 import {freunde} from '../v18/duo.js?v=41d159f6ccf1'
-import {kompass} from './kompass.js?v=8694cf4419a8'
-import {stadtmenue} from '../v18/wechsel.js'
+import {kompass} from './kompass.js?v=5f5116b490ee'
+import {stadtmenue} from '../v20/wechsel.js'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
 const $=id=>document.getElementById(id),dialog=$('fenster'),feld=$('formen')
@@ -97,7 +97,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=2163e899b29c',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=0f6f7f72a7b3',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -238,6 +238,10 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  window.abSpiel=Object.assign(Object.create(duo),{
   haupt,alt, datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=548c0d966ef1':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
+  async minigolf(){
+   const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
+   oeffnen()
+  },
   neueId:id,freispiel(key){tab('besuch',key);location.reload()},
   id:key,modus,titel,bank:bank(),laden:!modus&&!alt,zurueck,gesichert,fehler,
   inselstart:modus==='rundgang'?async()=>{
@@ -258,7 +262,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=2163e899b29c',import.meta.url)
+ script.src=new URL('./welt.js?v=0f6f7f72a7b3',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
