@@ -13,9 +13,14 @@
     "/js/vendor/peerjs.min.js",
     "/js/mp.js?v=duo5",
     "/js/minispiele-mix/catalog.js?v=10ac4388224f",
-    "/js/koop-wechsel.js?v=6",
+    "/js/koop-wechsel.js?v=9",
   ];
   const SPIELE = [
+    [/^\/rift-rush(\.html)?$/, "rift"],
+    [/^\/prisma-rallye(\.html)?$/, "rallye"],
+    [/^\/nexus-wacht(\.html)?$/, "wacht"],
+    [/^\/menschheit(\.html)?$/, "menschheit"],
+    [/^\/neon-jump-kampagne(\.html)?$/, "jump"],
     [/^\/neon-zusammen(\.html)?$/, "zusammen"],
     [/^\/neon-dungeon(\.html)?$/, "dungeon"],
     [/^\/neon-wildnis(\.html)?$/, "wildnis"],
@@ -24,6 +29,7 @@
     [/^\/neon-racer(\.html)?$/, "racer"],
     [/^\/wortbruecke(\.html)?$/, "bruecke"],
     [/^\/wort-des-tages(\.html)?$/, "wort"],
+    [/^\/minigolf(\.html)?$/, "minigolf"],
     [/^\/lebenspfad(\.html)?$/, "lebenspfad"],
     [/^\/traumhaus(\.html)?$/, "traumhaus"],
     [/^\/tempel-kampagne(\.html)?$/, "tempel"],

@@ -12,6 +12,7 @@
     racer: ["Neon Racer", null, null, null, "🏁"],
     bruecke: ["Wortbrücke", null, null, null, "B"],
     wort: ["Wort des Tages", null, null, null, "W"],
+    minigolf: ["Alpengolf", null, null, null, "⛳"],
     lebenspfad: ["Lebenspfad", null, null, null, "🎲"],
     traumhaus: ["Traumhaus", "hostBtn", "mpCode", "joinBtn", "🏡"],
     flug: ["Neon-Flug", "hostBtn", "roomInput", "joinForm", "✈"],
@@ -24,7 +25,46 @@
     .split("/")
     .pop()
     .replace(/^(neon-)|(-kampagne)?(\.html)?$/g, "");
-  const zentrale = initial === "spiele";
+  const zentrale = initial === "spiele" || initial === "spiele-duell";
+  // Spiele mit eigener Netzwerklogik erhalten eine einmalige Einladung pro Runde.
+  // Der gemeinsame Kanal bleibt währenddessen für Wechsel und Rückkehr offen.
+  const eigene = {
+    rallye: ["/prisma-rallye", "Prisma Rallye", "🏎️"],
+    jump: ["/neon-jump-kampagne", "Neon Jump", "⚡"],
+    wacht: ["/nexus-wacht", "Nexus-Wacht", "🛡️"],
+    rift: ["/rift-rush", "Rift Rush", "🥊"],
+    menschheit: ["/menschheit", "Menschheit", "🌍"],
+  };
+  if (zentrale) for (const [key, [,name,icon]] of Object.entries(eigene))
+    games[key] = [name, null, null, null, icon];
+
+  function einladung(key) {
+    if (key === "menschheit")
+      return Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2,"0")).join("");
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    return Array.from(crypto.getRandomValues(new Uint32Array(key === "rift" ? 6 : 4)), n => alphabet[n % alphabet.length]).join("");
+  }
+  function gueltig(key, id) {
+    const [runde, code, ...rest] = id.split(":");
+    if (rest.length || !/^[gh]\d{1,10}-\d{1,10}$/.test(runde)) return false;
+    if (!Object.hasOwn(eigene,key)) return code === undefined;
+    if (key === "menschheit") return /^[a-f0-9]{64}$/.test(code || "");
+    return (key === "rift" ? /^[A-HJ-NP-Z]{6}$/ : /^[A-HJ-NP-Z]{4}$/).test(code || "");
+  }
+  function spielAdresse(o) {
+    const url = path(o.key) + ".html";
+    if (!Object.hasOwn(eigene,o.key))
+      return url + "?duo=1&seed=" + o.id.slice(1).split("-")[0] + (o.key === "orbital" ? "&pvp=1" : "");
+    const code = o.id.split(":")[1];
+    if (o.key === "menschheit") {
+      if (localStorage.getItem("menschheit.offline") === "1") throw Error();
+      if (o.incoming) return url + "#raum=" + code;
+      sessionStorage.setItem("arcadeNeueStadt", code);
+      return url + "#neue-stadt";
+    }
+    if (!o.incoming) return url + "?gastgeber=" + code;
+    return url + (o.key === "rift" ? "?sofort=1#raum=" : "?raum=") + code;
+  }
   const minis = new Set();
   for (const { s, n, e } of window.MixCatalog || []) {
     if (!/^[a-z-]+$/.test(s)) continue;
@@ -32,11 +72,12 @@
     games[s] = [n, null, null, null, e];
   }
   function path(key) {
+    if (Object.hasOwn(eigene,key)) return eigene[key][0];
     if (key === "orbital") return "/neon-flug";
     if (Object.hasOwn(duelle, key)) return duelle[key];
     return minis.has(key)
       ? "/minispiele/" + key
-      : ["traumhaus", "lebenspfad"].includes(key)
+      : ["traumhaus", "lebenspfad", "minigolf"].includes(key)
         ? "/" + key
         : key === "tempel"
           ? "/tempel-kampagne"
@@ -68,6 +109,10 @@
     get spiel() {
       return current?.spiel() || "";
     },
+    schluessel: (href) => {
+      const ziel = new URL(href, location.href).pathname.replace(/\.html$/, "");
+      return Object.keys(games).find(k => path(k) === ziel);
+    },
     titel: (key) => (Object.hasOwn(games, key) ? games[key][0] : ""),
     vorschlag: (key) => current?.vorschlag(key),
     auswahl: (nurMinis) => current?.auswahl(nurMinis),
@@ -84,6 +129,7 @@
     current = room(wire, () => wire.retire?.());
     return current;
   };
+  if (initial === "spiele-duell") return; // Die Lobby bindet ihren Kanal selbst an.
   window.MP = Object.create(api);
   for (const name of initial === "traumhaus"
     ? ["mehrHost", "joinMehr"]
@@ -147,8 +193,24 @@
       small{font:bold 11px system-ui;letter-spacing:2px;color:#80f7de}h2{font:bold 22px system-ui;margin:8px 0}p{color:#c2ccdf;margin:0 0 14px}
       section{display:grid;gap:7px;overflow-y:auto;max-height:49dvh;overscroll-behavior:contain}section h3{font-size:12px;letter-spacing:1px;color:#9bdedd;margin:8px 0 2px}section button{text-align:left;display:flex;align-items:center;gap:13px}i{font:21px system-ui;color:#8ff8e2;width:24px;text-align:center}
       #yes{background:#7af6df;color:#092938;justify-content:center}#back{width:100%;margin-top:9px;background:transparent}
+      dialog.wahl{width:min(480px,96vw);padding:15px}
+      .wahl section{grid-template-columns:repeat(2,minmax(0,1fr));max-height:46dvh}
+      .wahl section h3{grid-column:1/-1}
+      .wahl section button{font-size:13px;padding:9px 6px;gap:5px;hyphens:auto;overflow-wrap:anywhere}
+      .wahl section i{flex:none;width:21px;font-style:normal;font-size:18px}
+      footer{display:flex;gap:7px}
+      footer button{flex:1;padding:8px;margin-top:9px;font-size:14px}
+      #schnell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+      #schnell button{padding:8px;background:#124742;border-color:#43bca2;font-size:14px}
+      #schnell input[type=search],#schnell label,#schnell button:only-of-type{grid-column:1/-1}
+      #schnell input[type=search]{width:100%;font:16px system-ui;background:#08152a;color:white;border:1px solid #719ab6;border-radius:12px;padding:10px}
+      #schnell label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;font-size:14px}
+      #schnell input[type=checkbox]{width:20px;height:20px;accent-color:#7af6df}
+      .wahl p{margin-bottom:8px;font-size:13px}
+      .wahl h2{margin:3px 0}
+      @media(max-height:540px){.wahl section{max-height:none}.wahl small,.wahl p{display:none}}
     </style><button id="open" aria-label="Spiel wechseln"><b>⇄</b>Spiel</button><div id="dreh">Hochkant ist das Spielfeld grösser.</div>
-    <dialog aria-labelledby="heading"><small></small><h2 id="heading"></h2><p></p><section></section><button id="back">Zurück</button></dialog>`;
+    <dialog aria-labelledby="heading"><small></small><h2 id="heading"></h2><p></p><div id="schnell"></div><section></section><footer><button id="back">Zurück</button></footer></dialog>`;
     document.documentElement.append(root);
     const fit = () => active?.fit?.();
     addEventListener("resize", fit);
@@ -168,6 +230,7 @@
       verlust,
       hello,
       compatible = false,
+      sofort = false,
       zuletzt = {}, // welches Spiel wann zu Ende ging
       disposed = false;
     function send(op, token = id, key = game) {
@@ -178,6 +241,10 @@
       el("small").textContent = zentrale ? "ZU ZWEIT" : "KOOP · RAUM " + wire.code;
       el("h2").textContent = title;
       el("p").textContent = detail;
+      el("#heim")?.remove();
+      dialog.classList.remove("wahl");
+      dialog.scrollTop = 0;
+      el("#schnell").replaceChildren();
       el("section").replaceChildren();
       el("section").scrollTop = 0;
       delete dialog.dataset.verlust;
@@ -228,28 +295,62 @@
         );
         return;
       }
-      screen(
-        active || !zentrale ? "Spiel wechseln" : "Was spielt ihr?",
-        active || !zentrale
-          ? "Ihr bleibt zusammen. Die laufende Runde endet erst, wenn ihr beide bereit seid."
-          : "Das Spiel startet bei euch beiden.",
-      );
+      if (offer) return;
+      const laeuft = active || !zentrale;
+      screen(laeuft ? "Spiel wechseln" : "Was spielt ihr?",
+        laeuft ? "Die Runde endet erst, wenn das neue Spiel bei beiden geladen ist." : "Ihr startet zusammen.",
+        laeuft ? "Weiterspielen" : "Zurück");
+      dialog.classList.add("wahl");
+      const schnell = el("#schnell");
+      const liste = Object.keys(games).filter(k => k !== game && (!nurMinis || minis.has(k)));
+      function direkt(text, key) {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.onclick = () => propose(key || liste[Math.floor(Math.random() * liste.length)]);
+        schnell.append(b);
+      }
+      if (liste.includes(zuletzt.key)) direkt("↩ " + games[zuletzt.key][0], zuletzt.key);
+      if (liste.length) direkt("⚄ Zufallsspiel");
+      const suche = document.createElement("input");
+      suche.type = "search";
+      suche.placeholder = "Spiel suchen";
+      suche.setAttribute("aria-label", suche.placeholder);
+      schnell.append(suche);
+      if (laeuft) {
+        const label = document.createElement("label"), an = document.createElement("input");
+        an.type = "checkbox";
+        an.checked = sofort;
+        an.onchange = () => { sofort = an.checked; };
+        label.append(an, "In diesem Raum sofort mitwechseln");
+        schnell.append(label);
+      }
+      const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+      function zeige() {
+        const feld = el("section"), q = normal(suche.value);
+        feld.replaceChildren();
+        feld.scrollTop = 0;
+        const zuerst = nurMinis || minis.has(game);
+        for (const mini of nurMinis ? [true] : [zuerst, !zuerst]) {
+          const treffer = liste.filter(k => minis.has(k) === mini &&
+            (!q || normal(games[k][0]).includes(q) || normal(k).includes(q)));
+          if (!treffer.length) continue;
+          const heading = document.createElement("h3");
+          heading.textContent = mini ? "MINISPIELE" : "ABENTEUER & DUELLE";
+          feld.append(heading);
+          for (const key of treffer)
+            option(games[key][0].replace("Elfmeterschiessen", "Elfmeter\u00adschiessen") + (Object.hasOwn(duelle, key) ? " · Duell" : ""), () => propose(key), key);
+        }
+        if (!feld.children.length) feld.textContent = "Kein Spiel gefunden.";
+      }
       if (zentrale && active) {
-        const b = option("‹ Zur Spielauswahl", () => {
-          send("leave");
-          heim();
-        });
-        b.id = "heim";
+        const zurLobby = document.createElement("button");
+        zurLobby.id = "heim";
+        zurLobby.textContent = "Zum Spielraum";
+        zurLobby.onclick = () => { send("leave"); heim(); };
+        el("footer").prepend(zurLobby);
       }
-      const zuerst = nurMinis || minis.has(game);
-      for (const mini of nurMinis ? [true] : [zuerst, !zuerst]) {
-        const heading = document.createElement("h3");
-        heading.textContent = mini ? minis.size + " MINISPIELE" : "ABENTEUER";
-        el("section").append(heading);
-        for (const key of Object.keys(games))
-          if (game !== key && minis.has(key) === mini)
-            option(games[key][0] + (Object.hasOwn(duelle, key) ? " · Duell" : ""), () => propose(key), key);
-      }
+      suche.oninput = zeige;
+      zeige();
     }
     tab.onclick = () => auswahl();
     // Führt das Menü des Spiels selbst zur Auswahl (data-koop-menue), liegt kein zweiter Knopf über dem Bild.
@@ -258,7 +359,7 @@
       try {
         eigenes = !!(active ? active.frame.contentDocument : document).querySelector("[data-koop-menue]");
       } catch {}
-      tab.hidden = (zentrale && !active) || eigenes;
+      tab.hidden = (zentrale && !active) || (!zentrale && eigenes);
     }
     function arm(frist = 45000) {
       clearTimeout(timer);
@@ -267,7 +368,8 @@
     function propose(key) {
       const token =
         (host ? "h" : "g") +
-        crypto.getRandomValues(new Uint32Array(2)).join("-");
+        crypto.getRandomValues(new Uint32Array(2)).join("-") +
+        (Object.hasOwn(eigene,key) ? ":" + einladung(key) : "");
       offer = { key, id: token };
       arm();
       screen(
@@ -277,7 +379,7 @@
           : "Warte auf die Zusage deines Partners …",
         "Abbrechen",
       );
-      if (zentrale && !active && !minis.has(key))
+      if (initial === "spiele" && !active && !minis.has(key))
         option("Lieber allein spielen", () => {
           cancel();
           location.href = path(key) + ".html";
@@ -321,7 +423,7 @@
             const w = f.contentWindow,
               d = w.document;
             if (
-              (!w.MP && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
+              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "minigolf" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
               w.location.pathname.replace(/\.html$/, "") !== path(o.key)
             )
               throw Error();
@@ -335,7 +437,7 @@
                 e.preventDefault();
                 if (!/^\/(mini)?spiele(\/|\.html|$)/.test(new URL(a.href).pathname))
                   window.open(a.href, "_blank", "noopener");
-                else if (zentrale) s.close();
+                else if (zentrale && !a.hasAttribute("data-koop-menue")) s.close();
                 else auswahl();
               },
               true,
@@ -344,9 +446,15 @@
             const css = d.createElement("style");
             css.textContent = "#aban-recht{display:none!important}";
             d.head.append(css);
-            if (Object.hasOwn(duelle, o.key)) {
+            if (Object.hasOwn(eigene, o.key)) {
+              // Das Spiel baut seine eigene Verbindung auf. Der Rahmen steuert nur den Wechsel.
+            } else if (Object.hasOwn(duelle, o.key)) {
               duell(o, w, s);
-            } else if (minis.has(o.key) || o.key === "lebenspfad") {
+            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "minigolf") {
+              if (initial === "spiele-duell" && w.MiniSound?.bus) {
+                w.MiniSound.bus.music = 0;
+                w.MiniSound.bus.mix();
+              }
               w.KoopStart(s, o.id);
             } else {
               w.MP.host = w.MP.join = () => s;
@@ -373,7 +481,7 @@
                 else button.click();
               }
             }
-            if (!s.listeners.length) throw Error();
+            if (!Object.hasOwn(eigene,o.key) && !s.listeners.length) throw Error();
             // Nach der Ladebestätigung entscheidet nur der Host über Start oder Abbruch.
             if (!host) {
               clearTimeout(timer);
@@ -408,7 +516,8 @@
         };
         o.fit();
       }
-      f.src = path(o.key) + ".html?duo=1&seed=" + o.id.slice(1).split("-")[0] + (o.key === "orbital" ? "&pvp=1" : "");
+      try { f.src = spielAdresse(o); }
+      catch { return cancel("Für Menschheit die Online-Verbindung und den Browserspeicher aktivieren."); }
       document.documentElement.append(f);
     }
     // Beide Geräte rechnen ihre eigene Runde. Übertragen werden nur Zahlen, keine Lösungswörter.
@@ -554,6 +663,7 @@
         old.frame.remove();
       }
       o.fit?.();
+      if (game !== o.key && Object.hasOwn(games, game)) zuletzt = { key: game, um: Date.now() };
       game = o.key;
       id = o.id;
       active = o;
@@ -563,7 +673,7 @@
       o.frame.inert = false;
       o.frame.style.opacity = "1";
       o.frame.style.pointerEvents = "auto";
-      document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital") ? " · Duell" : " · Koop");
+      document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital" || game === "minigolf") ? " · Duell" : " · Koop");
       root.classList.toggle("mini", minis.has(game));
       tabZeigen();
       dialog.close();
@@ -676,7 +786,7 @@
         !compatible ||
         typeof m.key !== "string" ||
         typeof m.id !== "string" ||
-        !/^[gh]\d{1,10}-\d{1,10}$/.test(m.id) ||
+        !gueltig(m.key, m.id) ||
         !Object.hasOwn(games, m.key) ||
         (game === m.key && !active) // dasselbe Spiel nur als neue Runde im Rahmen
       )
@@ -706,9 +816,9 @@
           prepare(o);
         };
         arm();
+        if (sofort && !document.hidden && wire.status === "connected") return los();
         if (zentrale && !active) {
-          // In der Auswahl stört nichts: nach drei Sekunden geht es von selbst los.
-          let rest = 3;
+          let rest = 2;
           const wieder = zuletzt.key === m.key && Date.now() - zuletzt.um < 3000;
           const text = () => wer() + (wieder ? " will nochmal spielen. Los in " : " startet das Spiel. Los in ") + rest + " …";
           screen(games[m.key][0], text(), "Nicht jetzt");

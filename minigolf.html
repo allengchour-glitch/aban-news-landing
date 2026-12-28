@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#083d37">
+<title>Alpengolf · Minigolf zu zweit online oder mit Freunden | aban Arcade</title>
+<meta name="description" content="18 Minigolfbahnen über der Stadt aus Menschheit. Meistere Schanzen, Tunnel und Bandenschläge. Allein, zu viert am Bildschirm oder im Online-Duell.">
+<meta property="og:image" content="https://abannews.com/assets/minigolf/stadtgolf.webp">
+<link rel="canonical" href="https://abannews.com/minigolf">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/minigolf/stil.css?v=2">
+<link rel="preload" as="image" href="/assets/minigolf/simulation.webp">
+<script defer src="/js/vendor/three.min.js"></script>
+<script type="module" src="/js/minigolf/start.mjs?v=2"></script>
+</head>
+<body>
+<main id="spiel" class="start">
+ <div role="group" id="feld" aria-label="Minigolfbahn. Zum Schlagen nach hinten ziehen und loslassen."><canvas></canvas><canvas></canvas></div>
+ <header>
+  <a class="rund" href="/spiele.html" aria-label="Alle Spiele">‹</a>
+  <div id="logos">aban <em>Arcade</em></div>
+  <div id="bahn" hidden><small></small><strong></strong></div>
+  <button type="button" class="rund" id="ton" aria-label="Ton" aria-pressed="true">♫</button>
+  <button type="button" class="rund" id="hilfe" aria-label="Spielregeln">?</button>
+ </header>
+ <button type="button" id="stadtblick" hidden>Stadt starten</button>
+ <button type="button" id="sicht" hidden>Übersicht</button>
+ <div id="zugbild" hidden><b></b><span></span></div>
+ <div id="start">
+  <div id="titel"><span>✦ &nbsp; 18 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
+  <div id="auswahl" class="glas">
+   <button type="button" id="online" class="gold">Online-Duell <span>↗</span></button>
+   <div class="paar"><button type="button" id="solo">Allein spielen</button><button type="button" id="lokal">2–4 vor Ort</button></div>
+   <p id="rekord">Stadttour &nbsp; · &nbsp; Par 56</p>
+  </div>
+ </div>
+ <section id="runde" hidden>
+  <div id="punkte"></div>
+  <div id="info" role="status" hidden></div>
+  <div id="pult" class="glas">
+   <div class="zeile"><strong id="zug"></strong><button type="button" id="karte">Wertung</button></div>
+   <div id="tipp"></div>
+   <fieldset id="steuerung"><legend>Schlag einstellen</legend>
+    <div class="zeile"><label for="kraft">Kraft</label><input type="range" id="kraft" min="1" max="100" value="55"><output id="prozent"></output></div>
+    <div class="zeile"><button type="button" id="links" aria-label="Fein nach links">◀︎</button><button type="button" id="rechts" aria-label="Fein nach rechts">▶︎</button><button type="button" id="spin">Drall</button><button type="button" id="los" class="gold">Schlagen</button></div>
+   </fieldset>
+  </div>
+ </section>
+ <dialog id="fenster" aria-labelledby="titel2"><h2 id="titel2">Alpengolf</h2><div id="inhalt"></div></dialog>
+</main>
+<noscript>Alpengolf benötigt JavaScript.</noscript>
+</body></html>

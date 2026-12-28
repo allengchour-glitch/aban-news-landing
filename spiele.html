@@ -31,9 +31,9 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=4">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=11"></script>
-<script defer src="/js/arcade-team.js?v=5"></script>
-<script defer src="/js/arcade-hub.js?v=10"></script>
+<script defer src="/js/arcade-presence.js?v=12"></script>
+<script defer src="/js/arcade-team.js?v=8"></script>
+<script defer src="/js/arcade-hub.js?v=12"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
 </head>
 <body data-menue="eigen">
@@ -43,6 +43,7 @@
     <button type="button" id="ich" aria-label="Mein Profil"></button>
   </header>
 
+  <a href="/spiele-duell" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#cbff57;color:#10170a;border-radius:16px;padding:14px 18px;margin:12px 0;font-weight:800;text-decoration:none">Zu zweit · Ein Code für alle Spiele <span aria-hidden="true">→</span></a>
   <nav class="treff" aria-label="Arcade-Menü">
     <button id="treff" aria-expanded="false" aria-controls="online"><i></i><span id="zahl" role="status">Lobby</span><span id="aktiv"></span></button>
     <button id="posten">＋ Mitspieler suchen</button>
@@ -78,7 +79,19 @@
   </nav>
   <div id="treffer" hidden><span role="status"></span><button id="reset">Alles anzeigen</button></div>
   <main class="library">
-    <article class="spiel breit" data-spiel="wacht" data-vier data-allein>
+    <article class="spiel breit" data-spiel="minigolf" data-allein>
+      <a class="bild" href="/minigolf.html" tabindex="-1" aria-hidden="true"><img src="/assets/minigolf/stadtgolf.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>
+      <div class="text">
+        <h2>Alpengolf</h2>
+        <p class="wer">Online-Duell · 1–4 an einem Gerät</p>
+        <p>18 Bahnen über der Stadt aus Menschheit. Zieh den Schläger zurück, triff den Looping und spring über den Burggraben.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/minigolf.html" data-game-name="Alpengolf">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="wacht" data-vier data-allein>
       <a class="bild" href="/nexus-wacht.html" tabindex="-1" aria-hidden="true"><img src="/assets/nexus-wacht/titel.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>
       <div class="text">
         <h2>Nexus-Wacht</h2>
