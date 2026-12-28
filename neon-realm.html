@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-realm" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex"> <!-- Archiv seit 24.12.2026: spiele-dev/WILDNIS-PARK-ARCHIV.md -->
@@ -166,6 +166,8 @@ html,body{height:100%;overflow:hidden;background:#05060f;color:#eaf0ff;font-fami
 </style>
 <script src="/js/arcade.js?v=2412"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/arcade-licht.js?v=2a32bb91afd2"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=5ba9ccbd3e3e">
 </head>
 <body>
 <div id="wrap"></div>
@@ -277,7 +279,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,IS_COARSE?1.5:2));renderer.setS
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;
 document.getElementById("wrap").appendChild(renderer.domElement);
-var scene=new THREE.Scene();scene.background=new THREE.Color(0x070818);scene.fog=new THREE.Fog(0x070818,52,318);
+var scene=new THREE.Scene();window.AbanLicht?.(THREE,scene,"neon-realm");scene.background=new THREE.Color(0x070818);scene.fog=new THREE.Fog(0x070818,52,318);
 var camera=new THREE.PerspectiveCamera(55,W/H,0.1,900);
 addEventListener("resize",function(){W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);try{rtScene.setSize(W,H);bw=Math.max(1,W>>1);bh=Math.max(1,H>>1);rtA.setSize(bw,bh);rtB.setSize(bw,bh);}catch(e){}});
 function mat(c,e,i){return new THREE.MeshStandardMaterial({color:c,emissive:e!==undefined?e:c,emissiveIntensity:i!==undefined?i:0.8,flatShading:true});}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-racer" lang="de">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -65,6 +65,8 @@ canvas{display:block}
 <link rel="stylesheet" href="/css/prisma-racer.css?v=71ac9b805c7d">
 <script src="/js/arcade.js?v=2412"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/arcade-licht.js?v=2a32bb91afd2"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=5ba9ccbd3e3e">
 </head>
 <body>
 <div id="wrap"></div>
@@ -132,7 +134,7 @@ var renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,IS_COARSE?1.4:2)); renderer.setSize(W,H);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;renderer.outputEncoding=THREE.sRGBEncoding;
 document.getElementById("wrap").appendChild(renderer.domElement);
-var scene=new THREE.Scene(); scene.background=new THREE.Color(0x04050d); scene.fog=new THREE.Fog(0x04050d,65,265);
+var scene=new THREE.Scene();window.AbanLicht?.(THREE,scene,"neon-racer"); scene.background=new THREE.Color(0x04050d); scene.fog=new THREE.Fog(0x04050d,65,265);
 var camera=new THREE.PerspectiveCamera(72,W/H,0.1,400);
 scene.add(new THREE.AmbientLight(0x4a5590,1.1));
 var sun=new THREE.DirectionalLight(0xffffff,0.7); sun.position.set(5,12,8); scene.add(sun);

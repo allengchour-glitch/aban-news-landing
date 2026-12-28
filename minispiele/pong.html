@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="pong" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -70,6 +70,7 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=4f0cd754ff99">
 </head>
 <body>
 <div id="app">
@@ -266,6 +267,23 @@
     gBot.addColorStop(0, "rgba(232,87,74,.20)"); gBot.addColorStop(1, "rgba(232,87,74,0)");
     ctx.fillStyle = gBot; ctx.fillRect(0, H/2, W, H/2);
 
+    ctx.save();
+    ctx.strokeStyle="rgba(129,208,255,.11)";ctx.lineWidth=1;
+    ctx.beginPath();
+    for(var q=0;q<12;q++){
+      var start=q*W/11;
+      ctx.moveTo(start,0);ctx.lineTo(W*.5+(start-W*.5)*.78,H*.5);ctx.lineTo(start,H);
+      ctx.moveTo(0,H*q/11);ctx.lineTo(W,H*q/11);
+    }
+    ctx.stroke();
+    for(var sideY=0;sideY<2;sideY++){
+      ctx.fillStyle=sideY?"#ff8179":"#65d8ff";
+      for(var led=0;led<6;led++){
+        var y=(sideY?H*.58:H*.08)+led*H*.06;
+        ctx.fillRect(1,y,3,H*.038);ctx.fillRect(W-4,y,3,H*.038);
+      }
+    }
+    ctx.restore();
     /* center line + Mittelkreis */
     ctx.strokeStyle = "rgba(255,255,255,.22)"; ctx.lineWidth = 3;
     ctx.setLineDash([10,12]); ctx.beginPath();

@@ -143,13 +143,21 @@ function sky(scene, tex) {
  float lit=clamp(dot(n,normalize(vec3(.65,.5,-.36)))*1.6,0.,1.);
  vec3 land=texture2D(clouds,st*vec2(6.,4.)).rgb*.74+texture2D(clouds,st*vec2(35.,18.)).rgb*.28;
  // Höhenversatz und versetzte Wolkenschatten am Tag-Nacht-Übergang.
+ vec3 night=vec3(0.);
  if(relief){
  vec2 wind=st*vec2(8.,5.)+vec2(drift,0.)+n.xy*.08;
  float cloud=smoothstep(.11,.36,texture2D(clouds,wind).b);
  float shadow=smoothstep(.11,.36,texture2D(clouds,wind+vec2(.006,.004)).b);
+ // Siedlungen auf der Nachtseite, unterhalb der Wolkendecke.
+ vec2 district=floor(st*vec2(2400.,1200.));
+ float lamp=fract(sin(dot(district,vec2(12.9898,78.233)))*43758.5453);
+ float city=smoothstep(.14,.31,land.b)*smoothstep(.84,1.,lamp);
+ float arc=abs(n.y+.032*sin(st.x*62.83+drift*8.));
+ night=(1.-lit)*(1.-cloud*.8)*(vec3(1.,.58,.24)*city+
+  vec3(.02,.36,.32)*(1.-smoothstep(.0,.06,abs(arc-.77)))*(.5+.5*sin(st.x*427.26)));
  land=mix(land*(1.-shadow*.38),mix(vec3(.97,.48,.28),vec3(.74,.90,1.),lit),cloud*.52);
  }
- vec3 c=mix(vec3(.016,.04,.09),land,lit*.86)+vec3(.08,.33,.65)*edge+vec3(.45,.42,.36)*pow(edge,4.);
+ vec3 c=night+mix(vec3(.016,.04,.09),land,lit*.86)+vec3(.08,.33,.65)*edge+vec3(.45,.42,.36)*pow(edge,4.);
  gl_FragColor=vec4(c,1.);}`,
     }),
     -180,

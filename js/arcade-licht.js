@@ -13,6 +13,8 @@
     staub: "M42 32a10 10 0 1 1-20 0a10 10 0 1 1 20 0",
   };
   const welten = {
+    "neon-realm": ["rune",0xb572ff,0x74f7ef,48,.57,.69,.3,.73],
+    "neon-racer": ["funke",0x58e2ff,0xff568d,39,.47,1.7,-.92,.72],
     lebenspfad: ["bluete", 0xff7773, 0xffe5b2, 40, 0.54, -0.87, 0.66, 0.86],
     "neon-park": ["band", 0xff367e, 0x33e7ff, 26, 0.25, -1.8, 1.45, 0.93],
     "neon-wildnis": ["blatt", 0xe5c045, 0x80cc46, 23, 0.32, -0.69, 0.53, 0.87],
@@ -64,6 +66,20 @@
     }
     g.fillStyle = "#fff";
     g.fill(new Path2D(motive[motiv]), "evenodd");
+    // Geäder im Gegenlicht, ein heller Saum und eine Schattenkante für Blätter.
+    if (solid) {
+      g.globalCompositeOperation="source-atop";
+      const licht=g.createLinearGradient(6,5,46,56);
+      licht.addColorStop(0,"#fff");
+      licht.addColorStop(.54,"#fff0");
+      licht.addColorStop(1,"#42263cab");
+      g.fillStyle=licht;
+      g.fillRect(0,0,64,64);
+      if(motiv==="blatt"){
+        g.strokeStyle="#7345228c";g.lineWidth=2;
+        g.stroke(new Path2D("M14 50L49 17M24 40L24 23M34 31L36 14M24 40L42 38M35 30L49 29"));
+      }
+    }
     const n = matchMedia("(pointer:coarse)").matches ? 128 : 256;
     const pos = new Float32Array(n * 3);
     for (let i = 0; i < pos.length; i++)
@@ -82,38 +98,59 @@
         gold: { value: new T.Color(b) },
         bild: { value: map },
         pixel: { value: 1 },
+        papier: { value: solid ? 1 : 0 },
       },
       transparent: true,
       depthWrite: false,
       blending: solid ? T.NormalBlending : T.AdditiveBlending,
       vertexShader: `
-   uniform float zeit,radius,groesse,hell,pixel;
+   uniform float zeit,radius,groesse,hell,pixel,papier;
    uniform vec2 tempo;
    uniform vec3 tinte,gold;
    varying vec4 farbe;
    varying vec2 dreh;
+   varying vec2 form;
    void main(){
     float phase=position.z*37.+zeit*(.68+position.x);
     vec3 p=position*radius;
     p.xy+=tempo*zeit*(.6+.7*position.z);
-    p.x+=sin(phase)*groesse*1.9;
+    // Unterschiedliche Windgeschwindigkeit und Wirbel je nach Höhe.
+    float welle=sin(position.y*11.+zeit*.73+position.z*8.);
+    p.x+=(sin(phase)*1.9+welle*.8)*groesse;
+    p.z+=cos(phase*.7)*groesse*1.55;
+    p.y+=sin(phase*1.7)*groesse*.48;
     vec3 delta=mod(p-cameraPosition,radius)-radius*.5;
     vec4 eye=viewMatrix*vec4(cameraPosition+delta,1.);
     float dist=length(delta)/radius;
     float fade=smoothstep(.06,.17,dist)*(1.-smoothstep(.35,.5,dist));
     farbe=vec4(mix(tinte,gold,position.y),hell*fade*(.78+.22*cos(phase)));
-    float angle=sin(phase)*.68;
+    float staub=step(.65,position.x);
+    float kippen=.5+.5*cos(phase*2.3);
+    form=vec2(staub,mix(1.,1.05+1.95*kippen,papier));
+    float angle=phase*.61+sin(phase)*.75;
+    farbe.a*=mix(mix(.64,1.,kippen),.73,staub);
     dreh=vec2(cos(angle),sin(angle));
     gl_Position=projectionMatrix*eye;
-    gl_PointSize=clamp(pixel*groesse*projectionMatrix[1][1]/max(.1,-eye.z),1.,36.);
+    gl_PointSize=clamp(mix(1.22,.63,staub)*pixel*groesse*projectionMatrix[1][1]/max(.1,-eye.z),1.,36.);
    }`,
       fragmentShader: `
    uniform sampler2D bild;
    varying vec4 farbe;
    varying vec2 dreh;
+   varying vec2 form;
    void main(){
     vec2 uv=mat2(dreh.x,dreh.y,-dreh.y,dreh.x)*(gl_PointCoord-.5)+.5;
-    gl_FragColor=farbe*texture2D(bild,uv);
+    vec2 q=gl_PointCoord-.5;
+    float r2=dot(q,q);
+    float glow=max(0.,1.-r2*4.);
+    if(form.x>.5){
+      gl_FragColor=vec4(mix(farbe.rgb,vec3(1.),.42),farbe.a*glow*glow);
+    }else{
+      uv.x=(uv.x-.5)*form.y+.5;
+      vec4 motivFarbe=texture2D(bild,clamp(uv,0.,1.));
+      float licht=glow*glow*.21;
+      gl_FragColor=vec4(farbe.rgb*mix(vec3(1.),motivFarbe.rgb,motivFarbe.a),farbe.a*max(licht,motivFarbe.a));
+    }
    }`,
     });
     mat.addEventListener("dispose", () => map.dispose());
