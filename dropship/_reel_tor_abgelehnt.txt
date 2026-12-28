@@ -422,3 +422,5 @@ CJLY197786801AZ	2026-12-28	JURY 7: Das Produkt ist im ersten Bild gross, aber da
 CJLY207220701AZ	2026-12-28	JURY 6.5: Das erste Bild zeigt nur einen abgeschnittenen Stoff-/Saum-Close-up auf einer Plastikpuppe, dadurch erkennt man das Maxi
 CJLY225143701AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 0.8 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJLY239323501AZ	2026-12-28	schnitt 4: PRUEFUNG: Schnittversatz [0, -3, 0, 0, 0, 0] (Soll -1..1)
+CJLY263844456DW	2026-12-28	DAUER 5.0 s
+CJLY231395301AZ	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
