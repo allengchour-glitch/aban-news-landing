@@ -36,11 +36,23 @@
     input::placeholder{color:#bab2d3}.gelb{background:#ffda60;color:#29183d}
     #info{padding:8px 12px;font-size:14px;background:#532758;color:#ffedbf}
     .dezent{font-size:13px;padding:0 6px;min-height:34px;background:transparent;color:#d7cbea}
+    dialog{background:#10172b;border-color:#414e6d}
+    header{background:linear-gradient(110deg,#263860,#19454c)}
+    main{background:#10172b}
+    footer,#auf,.kontakt,.anfrage{background:#1e2b48;border-color:#405373}
+    #auf{box-shadow:none;border-radius:50px}
+    .anfrage{padding:13px;border-radius:17px;margin-bottom:10px;overflow-wrap:anywhere}
+    .anfrage .reihe{margin-bottom:10px}
+    .aktionen{display:flex;gap:6px;flex-wrap:wrap}
+    .aktionen button{flex:auto;padding:0 9px;background:#334567}
+    .aktionen .ja{background:#69eedb;color:#082832}
+    h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8df3de;margin:6px 0 10px}
+    h3:not(:first-child){margin-top:20px}
     @media(max-width:560px){#auf span{display:none}#auf{padding:0 9px}}
     @media(max-height:450px){header,footer{padding:5px 9px}dialog{height:98dvh}main{padding:5px 12px}}
   `);
   dom.adoptedStyleSheets = [css];
-  dom.innerHTML = `<button id="auf" aria-label="Chat öffnen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-6 4v-4a4 4 0 0 1-3-4V7a4 4 0 0 1 4-4Z"/><path d="M7 9h10M7 13h6"/></svg><span>Chat</span><b id="anz" aria-live="polite"></b></button>
+  dom.innerHTML = `<button id="auf" aria-label="Postfach und Chat öffnen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-6 4v-4a4 4 0 0 1-3-4V7a4 4 0 0 1 4-4Z"/><path d="M7 9h10M7 13h6"/></svg><span>Postfach</span><b id="anz" aria-live="polite"></b></button>
     <dialog aria-labelledby="titel"><header><button id="zur" aria-label="Zur Chatliste">‹</button><div id="titel"></div><button id="zu" aria-label="Chat schliessen">×</button></header>
     <main></main><div id="info" role="status"></div><footer></footer></dialog>`;
   const $ = s => dom.querySelector(s), fenster = $("dialog"), feld = $("main"), fuss = $("footer");
@@ -90,7 +102,8 @@
   }
   function sichern() {
     const n = Object.values(daten.liste).filter(d=>d.neu).length;
-    $("#anz").textContent = n || "";
+    const offen = online()?.post?.().filter(b => b.art === "einladung").length || 0;
+    $("#anz").textContent = (n + offen) || "";
     if (wer) try {sessionStorage.setItem(key,JSON.stringify(daten,(k,v)=>k==="busy"?undefined:v));} catch {}
   }
   function kontakt(p) {
@@ -128,14 +141,44 @@
     feld.replaceChildren(); fuss.replaceChildren();
   }
   const status = {frage:"Chat-Anfrage",wartet:"Anfrage gesendet",an:"Privater Chat",aus:"Chat beendet"};
+  function anfragen() {
+    const post = online()?.post?.() || [];
+    if (!post.length) return;
+    feld.append(el("h3","Benachrichtigungen"));
+    for (const b of post) {
+      const box=el("section","","anfrage"), oben=el("div","","reihe"), aktionen=el("div","","aktionen");
+      const art = {einladung:" lädt dich ein", gruss:" winkt dir", ja:" kommt dazu", gleich:" kommt gleich", nein:" hat abgesagt"};
+      const wer=el("b",b.name + (art[b.art] || ""));
+      const spiel=online().SPIELE[b.spiel]?.n || "";
+      const bis=new Date(b.zeit+180000).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+      wer.append(el("small",spiel + (b.art==="einladung" ? " · bis " + bis + " Uhr" : "")));
+      oben.append(online().gesicht(b.bild),wer);
+      function aktion(text,art,klasse) {
+        aktionen.append(taste(text,async()=>{
+          for (const k of aktionen.children) k.disabled=true;
+          const ok=await online().antworte(b.id,art);
+          if (ok && art==="ja") fenster.close();
+          else if (!ok) {
+            for (const k of aktionen.children) k.disabled=false;
+            $("#info").textContent="Antwort nicht gesendet. Aktualisiere die Liste.";
+          }
+        },klasse));
+      }
+      if (b.art==="einladung") { aktion("Mitspielen","ja","ja"); aktion("Nein","nein"); }
+      else { if (b.art==="gruss") aktion("Zurückwinken","gruss","ja"); aktion("Schliessen","weg"); }
+      box.append(oben,aktionen); feld.append(box);
+    }
+  }
   function liste() {
     aktiv = "";
-    kopf("Nachrichten","Privat · zu zweit");
+    kopf("Postfach","Spielanfragen und private Chats");
     if (!wer) {
       feld.append(el("p","Geh online, um anderen eine Chat-Anfrage zu schicken. Dein Spitzname und deine Figur werden dann sichtbar.","mitte"));
       fuss.append(taste("Zum Profil",()=>{fenster.close();document.getElementById("ich").click();},"gelb"));
       return;
     }
+    anfragen();
+    feld.append(el("h3","Chats"));
     const alle = new Map();
     for (const q of Object.values(daten.liste).filter(d=>d.status)) alle.set(q.id,q);
     for (const q of (online().leute || personen)) if (!q.self && !alle.has(q.id)) alle.set(q.id,q);
@@ -234,6 +277,7 @@
   $("#zu").onclick=()=>fenster.close();
   fenster.onclose=()=>{aktiv="";};
   window.ArcadeChat={zeige,empfang,offen:()=>fenster.open};
+  addEventListener("arcade-post",()=>{laden();if(fenster.open && !aktiv)liste();});
   addEventListener("arcade-leute",()=>{laden();if(fenster.open && !aktiv)liste();});
   addEventListener("storage",laden);
   setInterval(()=>{
