@@ -271,5 +271,31 @@
   "werte": {
    "Dünn": "Ungefüttert"
   }
+ },
+ "16656700604807": {
+  "werte": {
+   "Mädchen": "Damen"
+  }
+ },
+ "15447971561857": {
+  "werte": {
+   "230 Grün": "Grün",
+   "889 Rot": "Rot"
+  }
+ },
+ "15512294195585": {
+  "werte": {
+   "Kaffee Gold": "Braun mit Gold",
+   "Silberarmband Schwarzplatte": "Silberfarbenes Armband, schwarzes Zifferblatt",
+   "Schwarzes Armband Schwarzplatte": "Schwarzes Armband, schwarzes Zifferblatt",
+   "Schwarzes Armband Schwarzscheibe": "Schwarzes Armband, schwarzes Zifferblatt"
+  }
+ },
+ "16778441294215": {
+  "werte": {
+   "Auf Schwarz": "Schwarz",
+   "Auf Weiss": "Weiss",
+   "Mit Gold": "Gold"
+  }
  }
 }
