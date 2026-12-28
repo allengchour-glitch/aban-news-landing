@@ -5824,3 +5824,4 @@
 16816200712583	Farbe:7+Grösse:8:56+ki	2026-12-28	mauspad-mit-grosser-arbeitsflache-639936
 16816113123719	Variante:2:2+ki	2026-12-28	stationares-3g-mobilfunktelefon-ets-6688-23ab39
 16815822995847	Farbe:5:5+ki	2026-12-28	herrenuhr-mit-quarzuhrwerk-und-armband-728320
+16815741010311	Ausführung:15:15+ki	2026-12-28	camping-schlafsack-aus-baumwolle-601500
