@@ -148,7 +148,7 @@ def _reserviert(modell, i):
     try:
         import zweitmodell as z
         paare = _platz_paare()
-        return modell == z.GROQ_BILD and 0 <= i < len(paare) and paare[i][0] == z.RESERVE_SCHLUESSEL and not z.vorrang()
+        return 0 <= i < len(paare) and z.reserviert(paare[i][0], modell)      # 28.12.2026: EINE Regel (auch «Neuimporte brauchen das Bildmodell», zweitmodell.import_prueft_mit_groq)
     except Exception:  # noqa: BLE001 — ohne zweitmodell keine Reserve-Aussage: lieber übersetzen als blockieren
         return False
 
@@ -347,7 +347,8 @@ def selbsttest():
     q = "qwen/qwen3.8-27b"
     try:
         import zweitmodell as _zm
-        _zm_alt = (_zm.RESERVE_SCHLUESSEL, _zm.GROQ_BILD)
+        _zm_alt = (_zm.RESERVE_SCHLUESSEL, _zm.GROQ_BILD, _zm.BILD_FRAGE_ZUSTAND)
+        _zm.BILD_FRAGE_ZUSTAND = "/gibt/es/nicht.json"     # 28.12.2026: die Tageslage («Neuimporte brauchen das Bildmodell») darf die Fälle unten nicht umwerfen
         _zm.RESERVE_SCHLUESSEL, _zm.GROQ_BILD = 3, q       # die Vorgaben, auf die die Reserve-Fälle unten gebaut sind (zweitmodell hat die Umgebung beim Import schon gelesen)
     except Exception:  # noqa: BLE001 — ohne zweitmodell gibt es keine Reserve-Aussage (siehe _reserviert), die Fälle unten stellen das fest
         _zm = None
@@ -357,6 +358,10 @@ def selbsttest():
         gl("Reserve: qwen auf Schlüssel 3 tabu", _reserviert(q, 2), True)
         gl("Reserve: gpt-oss auf Schlüssel 3 frei", _reserviert("openai/gpt-oss-120b", 2), False)
         gl("Reserve: qwen auf Schlüssel 1/2/4/5 frei", [_reserviert(q, i) for i in (0, 1, 3, 4)], [False] * 4)
+        if _zm is not None:      # 28.12.2026: Google aus → das Bildmodell gehört auf allen Schlüsseln den Neuimporten, Übersetzungen nehmen die Textmodelle
+            _alt_fn, _zm.import_prueft_mit_groq = _zm.import_prueft_mit_groq, lambda *a, **k: True
+            gl("Google aus: qwen auf allen Schlüsseln tabu, gpt-oss frei", [_reserviert(q, 0), _reserviert(q, 4), _reserviert("openai/gpt-oss-120b", 0)], [True, True, False])
+            _zm.import_prueft_mit_groq = _alt_fn
         os.environ["GROQ_VORRANG"] = "1"
         gl("Reserve: GROQ_VORRANG hebt sie auf", _reserviert(q, 2), False)
         os.environ.pop("GROQ_VORRANG")
@@ -468,7 +473,7 @@ def selbsttest():
             os.environ.pop(k, None)
         os.environ.update(alt)
         if _zm is not None:
-            _zm.RESERVE_SCHLUESSEL, _zm.GROQ_BILD = _zm_alt
+            _zm.RESERVE_SCHLUESSEL, _zm.GROQ_BILD, _zm.BILD_FRAGE_ZUSTAND = _zm_alt
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1

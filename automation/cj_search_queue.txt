@@ -16,7 +16,7 @@
 # 2026-11-24 google_nachfrage_luecke.py: Google-Besucher landeten auf heute toten Seiten → Ersatz suchen
 #ohne-treffer 2026-11-24 search:mace weapon
 # 2026-12-27 google_nachfrage_luecke.py: Google-Besucher landeten auf heute toten Seiten → Ersatz suchen
-search:quartz steel watch
+#ohne-treffer 2026-12-28 search:quartz steel watch
 #done search:leather sewing kit
 #done search:cat litter box furniture
 #done search:collapsible water container with tap

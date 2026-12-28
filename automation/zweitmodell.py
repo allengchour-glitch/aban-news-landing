@@ -189,9 +189,28 @@ def vorrang():
     return os.environ.get("GROQ_VORRANG") == "1" or os.path.basename(sys.argv[0] or "") in VORRANG_SKRIPTE
 
 
+BILD_FRAGE_ZUSTAND = os.environ.get("BILD_FRAGE_ZUSTAND", "/tmp/bild_frage_zustand.json")
+GOOGLE_BILDMODELLE = ("gemini-3.1-flash-lite", "gemma-4-31b-it", "gemini-flash-lite-latest")     # wie MODELLE in lib/bild_frage.mjs
+
+
+def import_prueft_mit_groq(datei=None, jetzt=None):
+    """28.12.2026: True, solange Google für die Bildprüfung der Neuimporte ausfällt (alle Modelle gesperrt, z. B. Guthaben leer) und Groq einspringt (lib/bild_frage.mjs → groqFuerBilder).
+    Dann hängen rund 85 Importe am Tag an 200'000 Tokens derselben Organisation; am 28.12. 00:12 UTC stand der Import nach 10 Artikeln, weil der Topf aus anderen Läufen schon leer war."""
+    try:
+        with open(datei or BILD_FRAGE_ZUSTAND, encoding="utf-8") as f:
+            zu = json.load(f).get("zu") or {}
+        ms = (jetzt if jetzt is not None else time.time()) * 1000
+        return all(float((zu.get(m) or {}).get("bis") or 0) > ms for m in GOOGLE_BILDMODELLE)
+    except (OSError, ValueError, AttributeError, TypeError):
+        return False
+
+
 def reserviert(n, modell):
-    """True = Schlüssel n (1-basiert) mit diesem Modell ist für Vorrang-Aufrufer reserviert und hier tabu."""
-    return modell == GROQ_BILD and n == RESERVE_SCHLUESSEL and not vorrang()
+    """True = Schlüssel n (1-basiert) mit diesem Modell ist für Vorrang-Aufrufer reserviert und hier tabu. Das Bildmodell gehört auf dem Reserve-Schlüssel den Posts und Bestellungen
+    und auf den übrigen (eine gemeinsame Organisation) den Neuimporten, solange Google dort ausfällt."""
+    if modell != GROQ_BILD or vorrang():
+        return False
+    return n == RESERVE_SCHLUESSEL or import_prueft_mit_groq()
 
 
 def _groq_leer_marke(n):
@@ -329,17 +348,32 @@ def handle_gemini_402(error_msg):
 
 
 if __name__ == "__main__" and "--reserve-test" in sys.argv:
-    # Kanarienvögel der Vorrang-Reserve (05.10.2026)
+    # Kanarienvögel der Vorrang-Reserve (05.10.2026; Neuimporte 28.12.2026)
+    import tempfile
     alt_argv = sys.argv[0]
     fehler = []
+    zst = os.path.join(tempfile.mkdtemp(prefix="reserve-"), "zustand.json"); BILD_FRAGE_ZUSTAND = zst      # nie die echte Datei: das Ergebnis hing sonst von der Tageslage ab
+    def lage(**bis):
+        with open(zst, "w", encoding="utf-8") as fh:
+            json.dump({"zu": {m: {"bis": (time.time() + s) * 1000} for m, s in zip(GOOGLE_BILDMODELLE, bis.get("s", ()))}}, fh)
     for skript, n, modell, soll in [("google_bild_tausch.py", 3, GROQ_BILD, True), ("titel_kauderwelsch_wache.py", 3, GROQ_BILD, True),
                                     ("produkttext_duenn.py", 1, GROQ_BILD, False), ("produkttext_duenn.py", 3, GROQ_TEXT, False),
                                     ("gemini_jury.py", 3, GROQ_BILD, False), ("cj_variante_bild.py", 3, GROQ_BILD, False)]:
         sys.argv[0] = "/x/automation/" + skript
         if reserviert(n, modell) != soll:
             fehler.append(f"{skript} Schlüssel {n} {modell}: {not soll} statt {soll}")
+    # Google aus → Bildmodell auf allen Schlüsseln tabu für Massenläufe; ein offenes Google-Modell, abgelaufene Sperren oder eine kaputte Datei geben es frei; Text und Vorrang nie betroffen
+    for name, dauer, skript, n, modell, soll in [("Google aus", (99, 99, 99), "google_bild_tausch.py", 1, GROQ_BILD, True), ("Google aus", (99, 99, 99), "google_bild_tausch.py", 2, GROQ_BILD, True),
+                                                 ("Google aus, Text", (99, 99, 99), "google_bild_tausch.py", 1, GROQ_TEXT, False), ("Google aus, Vorrang", (99, 99, 99), "gemini_jury.py", 1, GROQ_BILD, False),
+                                                 ("ein Google-Modell offen", (99, 99), "google_bild_tausch.py", 1, GROQ_BILD, False), ("Sperre abgelaufen", (99, -5, 99), "google_bild_tausch.py", 1, GROQ_BILD, False)]:
+        lage(s=dauer); sys.argv[0] = "/x/automation/" + skript
+        if reserviert(n, modell) != soll:
+            fehler.append(f"{name}: {skript} Schlüssel {n} {modell}: {not soll} statt {soll}")
+    open(zst, "w").write("kaputt"); sys.argv[0] = "/x/automation/google_bild_tausch.py"
+    if reserviert(1, GROQ_BILD): fehler.append("kaputte Zustandsdatei sperrt")
+    if not reserviert(RESERVE_SCHLUESSEL, GROQ_BILD): fehler.append("Reserve-Schlüssel frei bei kaputter Datei")
     sys.argv[0] = alt_argv
-    print("RESERVE-TEST: " + ("6/6 ok" if not fehler else "FEHLER " + "; ".join(fehler)))
+    print("RESERVE-TEST: " + ("14/14 ok" if not fehler else "FEHLER " + "; ".join(fehler)))
     sys.exit(1 if fehler else 0)
 
 if __name__ == "__main__" and "--leer" in sys.argv:

@@ -1,21 +1,22 @@
-# Masstabellen bei CJ — Stichprobe 2026-12-22 00:19 UTC
+# Masstabellen bei CJ — Stichprobe 2026-12-28 00:22 UTC
 
-Werkzeug `automation/masstabelle_probe.py` (nur lesen). CJ-Mode mit Grössen-Option geprüft: **40** · mit Masstabelle (Bild in der CJ-Beschreibung, OCR): **13** · davon schon in unseren Produktbildern: **0**.
+Werkzeug `automation/masstabelle_probe.py` (nur lesen). CJ-Mode mit Grössen-Option geprüft: **39** · mit Masstabelle (Bild in der CJ-Beschreibung, OCR): **14** · davon schon in unseren Produktbildern: **0**.
 
 Entscheid danach: liegt der Anteil «Tabelle bei CJ, nicht bei uns» hoch, das Tabellenbild als letztes Produktbild nachrüsten (Alt «Masstabelle (cm)») + Importer übernimmt es künftig.
 
 ## Mit Tabelle
 
-- `schwarzes-langes-kleid-mit-weitem-schnitt-658048` — Schwarzes langes Kleid mit weitem Schnitt · **fehlt bei uns** · https://cf.cjdropshipping.com/755accfe-3f0f-4c7c-9f4f-36c6dfab2a93.png
-- `high-waist-hose-lina-wide-leg-fliessend-damen-s-2xl` — High-Waist-Hose «Lina» · Wide-Leg & fliessend (Damen, S–2XL) · **fehlt bei uns** · https://cf.cjdropshipping.com/quick/product/01862165-1e97-48cf-95bc-b18b5f783110.jpg
-- `shortsleeve-cardigan-aus-acryl-grun-625000` — Shortsleeve Cardigan aus Acryl – Grün · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/01/04/05/27ba5464-7e7d-47e3-bb26-154554528af5.jpeg?x-oss-process=image/quality,q_100
-- `mini-kleid-mit-ruschen-spaghetti-trager-elastisch-sommer-2026` — Mini-Kleid mit Rüschen · Spaghetti-Träger, elastisch · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/06/01/09/fd9a1806-8a41-48c2-8090-78bc3bc3672a_trans.jpeg
-- `floral-sommerkleid-capucine-puffarmel-leicht-luftig-damen` — Floral-Sommerkleid «Capucine» · Puffärmel, leicht & luftig (Damen) · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/06/03/07/acf7bdb2-ff3c-41f4-a49f-24b4f84d9d16_trans.jpeg
-- `abendkleid-mit-fransen-2e67e5` — Abendkleid mit Fransen · **fehlt bei uns** · https://cf.cjdropshipping.com/33fcffdd-e81a-49b9-a83e-6191485797e9.jpg
-- `manner-stripes-langarm-shirt-fruhjahr-herbst-618100` — Männer-Stripes Langarm-Shirt Frühjahr Herbst · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2024/11/18/04/def69a9c-940c-450e-9631-197f77a4bfce_trans.jpeg
-- `herrenhemd-aus-baumwolle-und-leinen-mit-blumen-613400` — Herrenhemd aus Baumwolle und Leinen mit Blumenmuster · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2024/11/28/02/d7f9956e-1c8c-4df9-b179-630c3145687d_trans.jpeg
-- `langarm-top-dentelle-spitzen-panel-color-block` — Langarm-Top «Dentelle» – Spitzen-Panel, Colorblock · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/05/31/07/2e2f9dea-26be-441a-ad52-530c2aee9b51_trans.jpeg
-- `boho-kleid-indigo-armellos-mit-knopfleiste-volant` — Boho-Kleid «Indigo» · Ärmellos mit Knopfleiste & Volant · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/06/07/05/7a84c2eb-3fe3-49ae-9184-e31b860d9cc5_trans.jpeg
-- `gepolsterte-herrenweste-mit-stehsaum-609900` — Gepolsterte Herrenweste mit Stehsaum · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2024/10/08/06/1899819e-ae9f-4b7d-86e8-b2a73b8c576c_trans.jpeg
-- `kimono-kardigan-aus-baumwolle-und-leinen-610600` — Kimono-Kardigan aus Baumwolle und Leinen · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/02/17/02/070d8d04-308a-441b-ae32-6d6a4d08c101_trans.jpeg
-- `sommer-set-riviera-2-teilig-lassig-damen` — Sommer-Set «Riviera» · 2-teilig, lässig (Damen) · **fehlt bei uns** · https://cbu01.alicdn.com/img/ibank/O1CN01pciTdP1ErXX9uoFnZ_!!2216788170405-0-cib.jpg?__r__=1773301665703
+- `herren-pullover-mit-rundhalsausschnitt-und-sch-618200` — Herren Pullover mit Rundhalsausschnitt und Schriftzug · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/09/28/14/4fa11812-9655-47ae-b9d7-ae9e160a6a88_trans.jpeg
+- `kurzarmhemd-mit-muster-fur-herren-608300` — Kurzarmhemd mit Muster für Herren · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/12/18/09/212ee34d-b535-4801-8cd3-e3c5a30bdeb9.jpg
+- `herren-sommerhemd-monsieur-french-court-style-kurzarm` — Herren-Rüschenhemd mit langen Ärmeln · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/05/30/06/84ca62f7-c3d3-42ac-9ea2-48c0db50dfb8.jpg
+- `langarmhemd-mit-lochstickerei-fur-herren-aus-b-624600` — Langarmhemd mit Lochstickerei für Herren aus Baumwolle · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/05/19/15/00c591fc-7c47-43f0-9858-2fc4eef0db29.jpeg?x-oss-process=image/quality,q_100
+- `langarmhemd-mit-brusttaschen-fur-herren-629100` — Langarmhemd mit Brusttaschen für Herren · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/02/27/07/f032b2b0-c311-4dab-9860-5732436c0911_trans.jpeg
+- `herren-langarmshirt-mit-stehkragen-und-reissve-602100` — Herren-Langarmshirt mit Stehkragen und Reissverschluss · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2024/10/12/03/4798737e-f84e-4b97-9864-75d64a1bc19d_trans.jpeg
+- `kurzarmhemd-mit-stehkragen-fur-herren-aus-baum-611800` — Kurzarmhemd mit Stehkragen für Herren aus Baumwolle · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/12/29/02/39bf0215-a18a-42d7-b1e4-ea4566c9011b.jpg
+- `2-teilige-mesh-bluse-resille-langarm-mit-hollow-out` — 2-teilige Mesh-Bluse «Résille», Langarm mit Lochmuster · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/05/29/06/febcc103-50f0-4838-9475-cac1e55d0e1d_trans.jpeg
+- `gestreiftes-maxikleid-fur-damen-aus-baumwolle-649088` — Gestreiftes Maxikleid für Damen aus Baumwolle · **fehlt bei uns** · https://cf.cjdropshipping.com/71e8c448-1faf-4b57-9d84-fd2bf36e09ac.png
+- `herren-hemdjacke-mit-brusttaschen-633300` — Herren Hemdjacke mit Brusttaschen · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/09/10/03/39c2a67a-320b-46f2-b4a4-0f0f006fb00b.jpeg?x-oss-process=image/quality,q_100
+- `herren-set-costa-kapuzen-shirt-jogger` — Herren-Set «Costa» · Kapuzen-Shirt + Jogger · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/06/08/00/f18c3ee3-3da4-4a03-a9ff-91f9874ff712.jpeg?x-oss-process=image/quality,q_100
+- `herrenjacke-mit-reissverschluss-und-umlegekrag-624100` — Herrenjacke mit Reissverschluss und Umlegekragen · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/02/10/10/2fca5aca-384a-49fd-a068-279bc8e7962e.jpeg?x-oss-process=image/quality,q_100
+- `herrenweste-mit-reissverschluss-und-stehkragen-626000` — Herrenweste mit Reissverschluss und Stehkragen · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/03/04/03/ae5cb236-e764-4aeb-9756-c8ed9bd59eba_trans.jpeg
+- `langarmhemd-fur-herren-mit-weihnachtsmotiv-624700` — Langarmhemd für Herren mit Weihnachtsmotiv · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2024/11/26/03/24156b21-050f-4fce-9375-8d812ed8e678.jpg

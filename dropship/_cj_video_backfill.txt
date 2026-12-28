@@ -4761,3 +4761,8 @@ gid://shopify/Product/16745040281991	ok	Pilz-Tischlampe mit warmem LED-Licht
 gid://shopify/Product/16745040871815	ok	Nachtlicht mit Panda-Design
 gid://shopify/Product/16756074807687	ok	Quallen-Lampe – LED-Nachtlicht
 gid://shopify/Product/16770145681799	ok	Sprachgesteuertes USB-Nachtlicht mit Dimmfunktion
+gid://shopify/Product/16775393051015	ok	Faltbarer Mini-Ventilator, per USB aufladbar
+gid://shopify/Product/16800691421575	ok	Kleine Nachtlicht-Entenlampe mit Finger-Design
+gid://shopify/Product/16805831475591	ok	Bluetooth-Lautsprecher mit Nachtlicht und Wecker
+gid://shopify/Product/16809494577543	ok	LED-Nachtlicht mit Wasserwellen-Effekt
+gid://shopify/Product/16809518498183	ok	Wandleuchte mit Farbwechsel

@@ -28,7 +28,7 @@ DRY=1 meldet nur.
 """
 import json, os, re, subprocess, time
 
-TOK = open("/tmp/cj_shop_token.txt").read().strip()
+TOK = open("/tmp/cj_shop_token.txt").read().strip() if os.path.exists("/tmp/cj_shop_token.txt") else ""
 DRY = os.environ.get("DRY") == "1"
 EXPORT = os.environ.get("EXPORT", "/tmp/export.jsonl")
 LEDGER = "dropship/_kinder_sicherheit.txt"
@@ -106,6 +106,83 @@ WARNUNG_MAGNET = (
     'In diesem Fall sofort ärztliche Hilfe suchen. Altersempfehlung: ab 3 Jahren.</p>')
 
 
+# 28.12.2026: Der Hinweis «nicht unter 36 Monaten» stand auf 16 Seiten neben «für Kleinkinder von null bis drei Jahren», «ab 18 Monaten», «von 1 bis 6 Jahren» (Lieferantentext).
+# Ohne Prüfbericht gilt der strengere Satz: Altersangaben unter 3 Jahren im übrigen Text werden auf 3 angehoben. Beissringe, Schnullerketten und Ware «für Säuglinge» werden nur
+# GEMELDET: Babyware mit verschluckbaren Kleinteilen ist kein Textfehler, sondern gehört beurteilt.
+_WORT = {"null": 0, "einem": 1, "ein": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "acht": 8, "zehn": 10, "zwölf": 12, "achtzehn": 18, "vierundzwanzig": 24, "sechsunddreissig": 36}
+_Z = r"(\d{1,2}|" + "|".join(_WORT) + ")"
+ALTER_SPANNE = re.compile(r"(?<![\d.,])(von\s|zwischen\s)?" + _Z + r"(\s?(?:bis|[-–]|und)\s?)" + _Z + r"(\s|-)(Jahre?n?|Monate?n?)\b", re.I)
+ALTER_AB_BIS = re.compile(r"\bab\s(?:einem\sAlter\svon\s)?" + _Z + r"\s(Jahr(?:en)?|Monat(?:en)?)(?:\sbis\s(?:zu\s)?(\d{1,2})\sJahren?)?\b", re.I)      # \s: die Text-KI setzt schmale Leerzeichen (U+202F)
+KLEINKIND_WORT = re.compile(r"\bfür (?:Kleinkinder|Kleinkind|Babys? und Kleinkinder|Babys?)(?=\s(?:ab|von)\s)|\ban Kleinkinder(?=\s(?:ab|von)\s)", re.I)
+# «Baumwoll-Set für Neugeborene – 22-teilig»: die Stückzahl machte ein Kleiderset zum Bausatz mit Erstickungswarnung (28.12.2026)
+KLEIDUNG = re.compile(r"Neugeboren|Erstausstattung|Strampler|\bBody\b|Babybody|Kleid(?:er|ungs)-?[Ss]et|Baumwoll-Set|Söckchen|Unterwäsche|Bettwäsche", re.I)
+BABYWARE = re.compile(r"Bei(?:ss|ß)ring|Schnuller|Zahnungshilfe|\bRassel|für (?:\w+ )?(?:Säuglinge|Neugeborene)", re.I)
+WARN_ABSATZ = re.compile(r'<p class="ls-warnhinweis".*?</p>', re.S)
+
+
+def _zahl(x):
+    return _WORT[x.lower()] if x.lower() in _WORT else int(x)
+
+
+def alter_angleichen(html):
+    """Altersangaben unter 3 Jahren auf 3 Jahre anheben, den Warnhinweis selbst nicht anfassen. Zurück: (html, [«alt → neu»])."""
+    if not re.search(r"nicht (?:geeignet )?für Kinder unter (?:36 Monaten|3 Jahren|drei Jahren)", html, re.I):
+        return html, []
+    was = []
+
+    def spanne(m):
+        a, b = _zahl(m[2]), _zahl(m[4]); monate = m[6].lower().startswith("monat")
+        a3, b3 = (a / 12, b / 12) if monate else (a, b)
+        if a3 >= 3 or b3 <= a3 or b3 > 18:
+            return m[0]
+        neu = "ab 3 Jahren" if b3 <= 3 else (f"{m[1] or ''}3{m[3]}{int(b3)}{m[5]}{'Jahre' + ('n' if m[6].lower().endswith('n') else '')}")
+        was.append(f"{m[0]} → {neu}"); return neu
+
+    def ab(m):
+        a = _zahl(m[1]) / (12 if m[2].lower().startswith("monat") else 1)
+        if a >= 3:
+            return m[0]
+        neu = ("Ab" if m[0][0] == "A" else "ab") + " 3 Jahren" + (f" bis {m[3]} Jahre" if m[3] else "")
+        was.append(f"{m[0]} → {neu}"); return neu
+
+    teile = re.split(r"(<p class=\"ls-warnhinweis\".*?</p>)", html, flags=re.S); aus = []
+    for t in teile:
+        if t.startswith('<p class="ls-warnhinweis"'):
+            aus.append(t); continue
+        n = len(was); t2 = ALTER_AB_BIS.sub(ab, ALTER_SPANNE.sub(spanne, t))
+        if len(was) > n:
+            t2 = KLEINKIND_WORT.sub(lambda m: ("an" if m[0][:2].lower() == "an" else m[0][:3]) + " Kinder", t2)
+        aus.append(t2)
+    return "".join(aus), was
+
+
+def selbsttest():
+    W = WARNUNG_KLEIN; f = []
+    def gl(name, ist, soll):
+        if ist != soll: f.append(f"{name}: «{ist}» statt «{soll}»")
+    for vor, nach in [
+            ("<p>Es richtet sich an Kleinkinder von null bis drei Jahren.</p>", "<p>Es richtet sich an Kinder ab 3 Jahren.</p>"),
+            ("<p>ein Spielzeug für Kleinkinder von 0 bis 3 Jahren.</p>", "<p>ein Spielzeug für Kinder ab 3 Jahren.</p>"),
+            ("<p>die Fähigkeiten von Kindern ab 2 Jahren fördert</p>", "<p>die Fähigkeiten von Kindern ab 3 Jahren fördert</p>"),
+            ("<p>für Kinder ab 18 Monaten geeignet.</p>", "<p>für Kinder ab 3 Jahren geeignet.</p>"),
+            ("<p>Ab 18 Monaten fördert dieses Spielzeug</p>", "<p>Ab 3 Jahren fördert dieses Spielzeug</p>"),
+            ("<p>es ist für Kinder von 1 bis 6 Jahren geeignet</p>", "<p>es ist für Kinder von 3 bis 6 Jahren geeignet</p>"),
+            ("<p>Geeignet für Kinder ab einem Jahr.</p>", "<p>Geeignet für Kinder ab 3 Jahren.</p>"),
+            ("<p>für Kinder ab 12 Monaten bis 14 Jahre geeignet</p>", "<p>für Kinder ab 3 Jahren bis 14 Jahre geeignet</p>"),
+            ("<li>Alter: 1-3 Jahre</li>", "<li>Alter: ab 3 Jahren</li>"), ("<li>Alter: 18-36 Monate</li>", "<li>Alter: ab 3 Jahren</li>"),
+            ("<li>Geeignet für Kinder von 6 bis 12 Jahren</li>", "<li>Geeignet für Kinder von 6 bis 12 Jahren</li>"), ("<p>ab 3 Jahren</p>", "<p>ab 3 Jahren</p>"),
+            ("<p>ein Geschenk für Geburtstage, 2 bis 3 Stück, Garantie 2 Jahre, Laufzeit 1 bis 2 Stunden</p>", "<p>ein Geschenk für Geburtstage, 2 bis 3 Stück, Garantie 2 Jahre, Laufzeit 1 bis 2 Stunden</p>"),
+            ("<p>Geeignet ab\u202f12\u202fMonaten, besteht das Set aus Holz, 0\u202f–\u202f3\u202fJahre</p>", "<p>Geeignet ab 3 Jahren, besteht das Set aus Holz, ab 3 Jahren</p>"),
+            ("<p>für Kinder ab 36 Monaten</p>", "<p>für Kinder ab 36 Monaten</p>"), ("<p>seit 1 bis 20 Jahren am Markt</p>", "<p>seit 1 bis 20 Jahren am Markt</p>")]:
+        gl(vor, alter_angleichen(vor + W)[0], nach + W)
+    gl("ohne Hinweis unberührt", alter_angleichen("<p>ab 18 Monaten</p>"), ("<p>ab 18 Monaten</p>", []))
+    gl("zweiter Lauf ändert nichts", alter_angleichen(alter_angleichen("<p>für Kleinkinder von 0 bis 3 Jahren, ab 12 Monaten bis 14 Jahre</p>" + W)[0] + "")[1], [])
+    gl("Warnabsatz bleibt wortgleich", WARN_ABSATZ.findall(alter_angleichen("<p>ab 1 Jahr</p>" + WARNUNG_MAGNET)[0]), [WARNUNG_MAGNET])
+    gl("Kleidung ist kein Bausatz", [bool(KLEIDUNG.search(x)) for x in ("Baumwoll-Set Frühling-Herbst für Neugeborene – 22-teilig", "Holzbausteine · 24-teilig", "Puppenhaus-Bausatz mit Kleiderschrank")], [True, False, False])
+    gl("Babyware erkannt", [bool(BABYWARE.search(x)) for x in ("Schildkröten-Beissring mit Schnullerkette", "gedacht für Säuglinge", "Holzpuzzle für Kinder", "Geschenk für Babyparty")], [True, True, False, False])
+    print("KINDER-SICHERHEIT: ok" if not f else "KINDER-SICHERHEIT FEHLER:\n  " + "\n  ".join(f)); return 1 if f else 0
+
+
 def gql(q, v=None):
     with open("/tmp/_ks.json", "w") as f:
         f.write(json.dumps({"query": q, "variables": v or {}}))
@@ -171,7 +248,7 @@ def quelle():
 
 
 def main():
-    warnen, alter, kleinkind = [], [], []
+    warnen, alter, kleinkind, widerspruch, babyware = [], [], [], [], []
     for p in quelle():
         if p["status"] != "ACTIVE" or not ist_kind(p):
             continue
@@ -181,13 +258,20 @@ def main():
         if not HINWEIS_DA.search(html):
             if MAGNET.search(t) or MAGNET.search(html[:1200]):
                 warnen.append((p["id"], t, html, WARNUNG_MAGNET, "Magnete"))
-            elif SCHUH.search(t):
+            elif SCHUH.search(t) or KLEIDUNG.search(t):
                 pass            # 24.09.: «Mädchen Sandalen mit Perlen» — Schuhe sind kein Spielzeug (Perlen = Zierde)
             elif KLEINTEILE.search(t + html[:1200]) or (PLUESCH.search(t) and not VERKLEIDUNG.search(t)):
                 if KLEINKIND.search(t):
                     kleinkind.append(t)   # 24.09.: «Grossteile Bauklötze» — der Hinweis würde dem Produkt widersprechen
                 else:
                     warnen.append((p["id"], t, html, WARNUNG_KLEIN, "Kleinteile"))
+
+        elif not SCHUH.search(t):
+            klar = re.sub(r"<[^>]+>", " ", WARN_ABSATZ.sub(" ", html))
+            if "36 Monaten geeignet" in html and BABYWARE.search(t + " " + klar):
+                babyware.append((p["id"], t))
+            elif alter_angleichen(html)[1]:
+                widerspruch.append((p["id"], t, alter_angleichen(html)[1]))
 
         # ⚠️ age_group NUR anfassen, wo die Ware zweifelsfrei für Kinder ist. Der Tag
         # `spielzeug` allein reicht nicht: er klebt auch auf einem Garten-Wassersprinkler und
@@ -211,7 +295,12 @@ def main():
             alter.append((p["id"], t, ag, neu_ag))
 
     print(f"Warnhinweis fehlt: {len(warnen)}  |  age_group falsch/fehlend: {len(alter)}  |  "
-          f"Kleinkind-Spielzeug mit Kleinteil-Wort (nur gemeldet): {len(kleinkind)}", flush=True)
+          f"Kleinkind-Spielzeug mit Kleinteil-Wort (nur gemeldet): {len(kleinkind)}  |  Altersangabe widerspricht dem Hinweis: {len(widerspruch)}  |  "
+          f"Babyware mit Kleinteil-Hinweis (nur gemeldet): {len(babyware)}", flush=True)
+    for _, t, was in widerspruch[:40 if DRY else 5]:
+        print(f"   [Alter] {t[:52]} · {'; '.join(was)[:120]}", flush=True)
+    for gid, t in babyware[:20 if DRY else 5]:
+        print(f"   [Babyware?] {gid.split('/')[-1]} {t[:58]}", flush=True)
     for t in kleinkind[:10]:
         print(f"   [Kleinkind?] {t[:58]}", flush=True)
     for _, t, _, _, art in warnen[:14 if DRY else 5]:
@@ -260,6 +349,20 @@ def main():
             print(f"  … {n1}/{len(warnen)}", flush=True)
         time.sleep(0.3)
 
+    n3 = 0
+    for gid, t, _ in widerspruch:
+        frisch = (gql('query($id:ID!){product(id:$id){descriptionHtml status}}', {"id": gid})["data"]["product"] or {})
+        neu, was = alter_angleichen(frisch.get("descriptionHtml") or "")
+        if frisch.get("status") != "ACTIVE" or not was:
+            continue
+        with open("dropship/_kinder_alter_vorher.jsonl", "a", encoding="utf-8") as fh:      # Rückweg: alter Text je Produkt
+            fh.write(json.dumps({"id": gid, "titel": t, "was": was, "vorher": frisch["descriptionHtml"]}, ensure_ascii=False) + "\n")
+        r = gql('mutation($i:ProductInput!){productUpdate(input:$i){product{descriptionHtml} userErrors{message}}}', {"i": {"id": gid, "descriptionHtml": neu}})
+        zur = (((r.get("data") or {}).get("productUpdate") or {}).get("product") or {}).get("descriptionHtml", "")
+        if alter_angleichen(zur)[1] or "3 Jahren" not in zur:
+            print(f"  ⛔ Altersangabe nicht übernommen: {t[:50]}", flush=True); continue
+        n3 += 1; f.write(f"{gid}\tk\t{'; '.join(was)[:160]}\t{t}\n"); time.sleep(0.3)
+
     n2 = 0
     stapel = []
     for gid, t, _, neu in alter:
@@ -272,7 +375,7 @@ def main():
     if stapel:
         n2 += ag_schreiben(stapel, f)
     f.flush()
-    print(f"FERTIG: {n1} Warnhinweise gesetzt, {n2} Altersgruppen korrigiert")
+    print(f"FERTIG: {n1} Warnhinweise gesetzt, {n2} Altersgruppen korrigiert, {n3} Altersangaben an den Hinweis angeglichen")
 
 
 def ag_schreiben(stapel, f):
@@ -290,4 +393,5 @@ def ag_schreiben(stapel, f):
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    sys.exit(selbsttest()) if "--selbsttest" in sys.argv else main()

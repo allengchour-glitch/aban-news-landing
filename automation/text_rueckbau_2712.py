@@ -71,11 +71,58 @@ def fehlt_noch(k, v, klar):
     return v.replace("ca. ", "").lower() not in klar
 
 
-def fakten_block(zeilen, h, titel=""):
+EINHEIT = re.compile(r"\d\s*(?:mm|cm|m|zoll|g|kg|v|w|a|mah|ml|l|liter|h|std|tage|min|stunden|oz)\b", re.I)
+MIT_EINHEIT = ("Leistung", "Spannung", "Eingang", "Akku-Kapazität", "Kapazität", "Bildschirmgrösse", "Dicke", "Fassungsvermögen", "Laufzeit", "Ladezeit", "Masse")
+# Einzelfälle, die keine Regel sauber trifft (gelesen 28.12.2026): Gamepad 1.15 m breit, Hand-Kaffeemühle mit 220 V, Wimpern 24 × 16 cm (Packung),
+# Pflanzenlampe 30 × 30 mm bei 520 g, Kabelhalter mit 460 g, Rucksack 36–55 L mit 300 g.
+EINZELN = {("15452705882497", "Masse"), ("16822087614855", "Spannung"), ("15453768221057", "Masse"), ("16615806206343", "Masse"),
+           ("16817057563015", "Masse"), ("16817057563015", "Gewicht"), ("15523828269441", "Gewicht")}
+
+
+def gramm(v):
+    return [float(a) * (1000 if e.lower() == "kg" else 1) for a, e in re.findall(r"(\d+(?:\.\d+)?)\s*(kg|g)\b", v, re.I)]
+
+
+def sauber(k, v, titel="", pid="", zeilen=()):
+    """Lieferantenwert prüfen und lesbar schreiben, «» = Zeile weglassen (28.12.2026, alle 311 offenen Produkte gelesen).
+    Weg fallen: Zahl ohne Einheit («Leistung: 36»), «0 Zoll», ein einzelnes Mass ohne Bezug («5cm»), unmögliche Masse (Schal 65 m), «Wasserdicht: ja»
+    ohne Prüfwert, Leder ohne Leder im Titel, Volumenklassen bei Taschen, Gewichte mit Faktor > 2 zwischen den Varianten oder für Kleinteile (Versandgewicht)."""
+    v = re.sub(r"\s+", " ", html.unescape(v)).strip().rstrip(".").strip(); t = titel.lower()
+    if k in ("Masse", "Gewicht"): v = re.sub(r"(?<=[a-z]) ?/ ?[\d.,× ]+(?:zoll|\"|oz|inch(?:es)?)$", "", v, flags=re.I)      # Zoll- und Unzen-Zweitangabe
+    v = re.sub(r"(?<=[a-z)]),(?=\d)", ", ", v, flags=re.I)
+    if (pid, k) in EINZELN: return ""
+    if k in MIT_EINHEIT and not EINHEIT.search(v): return ""
+    if re.match(r"0+(?:[.,]0+)?\s*[a-zäöü]", v, re.I): return ""
+    if k == "Wasserdicht" and not v.lower().startswith("nein"): return ""
+    if k == "Material" and re.search(r"leder", v, re.I) and (not re.search(r"leder", t) or re.search(r"kunstleder|pu-leder|leder-?(?:look|optik)", t)): return ""
+    if k == "Absatzhöhe" and re.search(r"höhen|absatz|plateau", t): return ""
+    if k == "Fassungsvermögen" and re.search(r"tasche", t) and re.search(r"\d\s*l\b", v, re.I): return ""
+    if k == "Stromversorgung" and v == "Batterie/Akku" and any(a == "Netzstecker" or (a in ("Eingang", "Spannung") and re.search(r"(?<!\d)(?:24|1[01]\d|2[0-4]\d)\s*v", b, re.I)) for a, b in zeilen): return ""
+    if k == "Gewicht":
+        g = gramm(v)
+        if not g or max(g) > 2 * min(g): return ""
+        if re.search(r"\bring\b|wimpern|ohrring|ohrstecker|armband(?!uhr)|drohne|quadrocopter", t) or (re.search(r"uhr", t) and max(g) > (120 if "damen" in t else 160)): return ""
+    if k == "Masse":
+        if re.search(r"\d\s*g\b", v): return ""
+        zahlen = [float(z) * (100 if e.lower() == "m" else 0.1 if e.lower() == "mm" else 1) for z, e in re.findall(r"(\d+(?:\.\d+)?)\s*(mm|cm|m)\b", v, re.I)]
+        if any(z > 400 for z in zahlen) or ("×" not in v and "," not in v): return ""
+        v = re.sub(r"(\d(?:\.\d+)?)\s*(mm|cm)\s*×", r"\1 ×", v) if len({e.lower() for e in re.findall(r"\d\s*(mm|cm|m)\b", v, re.I)}) == 1 else v
+        v = re.sub(r"(\d\s?cm) (?=\d+ ×)", r"\1, ", v)
+    if k in ("Eingang", "Spannung", "Leistung"):
+        v = re.sub(r"\b(\d) (\d)(?= ?V)", r"\1\2", v)                                                    # «1 2 V-24 V»
+        v = re.sub(r"(\d) ?V ?(?:[/,]|[-. ]+)? ?(\d+(?:\.\d+)?) ?A\b", r"\1 V / \2 A", v, flags=re.I)      # «9V---2A», «5V .-. 1A», «5V3A»
+        v = re.sub(r"( A) ?[/ ] ?(?=\d+ V)", r"\1, ", v)
+        v = re.sub(r"(\d) ?V ?[-–] ?(\d+) ?V\b", r"\1–\2 V", v); v = re.sub(r"\bDC ?(?=\d)", "DC ", v)
+    v = re.sub(r"(\d) ?MAH\b", r"\1 mAh", v, flags=re.I)
+    return re.sub(r"(\d)(mm|cm|kg|g|V|W|h|ml|l|L)\b", r"\1 \2", v)
+
+
+def fakten_block(zeilen, h, titel="", pid=""):
     """Nur Angaben, zu denen Titel und Text heute NICHTS sagen. Ohne mindestens eine KONKRETE Angabe kein Eingriff: Gewicht, «Material: Kunststoff»
     und «Batterie/Akku» allein sind grobe Lieferantenklassen, dafür fasst man keine 850 Texte an."""
     klar = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", titel + " " + h))).lower()
-    gut = [(k, v) for k, v in zeilen if fehlt_noch(k, v, klar)]
+    rein = [(k, sauber(k, v, titel, pid, zeilen)) for k, v in zeilen]
+    gut = [(k, v) for k, v in rein if v and fehlt_noch(k, v, klar)]
     if not any(k not in ("Gewicht", "Material") and v != "Batterie/Akku" for k, v in gut): return ""
     li = [f"<li>\n<strong>{html.escape(k)}:</strong> {html.escape(v)}</li>" for k, v in gut]
     return '<div class="ls-produktdetails">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n' + "\n".join(li) + "\n</ul>\n</div>\n"
@@ -112,7 +159,7 @@ def soll(e, d, klasse):
         if "Erstickungsgefahr" not in h and not SCHUH.search(d["title"]) and "für Erwachsene" not in d["title"]: neu["descriptionHtml"] = h + "\n" + WARNUNG
     elif klasse == "fakten" and e.get("fakten"):
         if "Produktdetails" in h or "Technische Daten" in h: return None
-        block = fakten_block(e["fakten"], h, d["title"])
+        block = fakten_block(e["fakten"], h, d["title"], str(e.get("id", "")).split("/")[-1])
         if block:
             orte = [m.start() for m in (re.search(r'<h3[^>]*>\s*Versand (?:&amp;|&) Lieferung', h), re.search(r"<div style=[^>]*>\s*<strong>🛡️ Sorglos", h),
                                         re.search(r'<p class="ls-warnhinweis"', h)) if m]
@@ -208,18 +255,42 @@ def selbsttest():
     p.append(soll({"seo_titel_ist": "Tasse gestalten"}, f(title="Tasse gestalten · dein Foto", seo={"title": "Tasse gestalten", "description": "x"}), "seotitel") is None)
     p.append(soll({"warnung": 1}, f(title="Mädchen-Sandalen"), "warnung") is None)
     p.append("Erstickungsgefahr" in soll({"warnung": 1}, f(title="Klemmbausteine"), "warnung")["descriptionHtml"])
-    r = soll({"fakten": [["Masse", "5 cm"], ["Gewicht", "ca. 9 g"]]}, f(descriptionHtml="<p>wiegt 9 g</p><h3>Versand &amp; Lieferung</h3>"), "fakten")["descriptionHtml"]
+    r = soll({"fakten": [["Masse", "5 × 3 cm"], ["Gewicht", "ca. 9 g"]]}, f(descriptionHtml="<p>wiegt 9 g</p><h3>Versand &amp; Lieferung</h3>"), "fakten")["descriptionHtml"]
     p.append(r.index("Produktdetails") < r.index("Versand") and "Gewicht" not in r)
     f_ = lambda z, text, titel="T": fakten_block(z, "<p>" + text + "</p>", titel)
     p.append(f_([["Masse", "60 × 28cm"], ["Gewicht", "ca. 500 g"]], "Es misst 60 cm × 28 cm.") == "")
-    p.append(f_([["Material", "Metall"], ["Masse", "7 cm"]], "aus leichtem Resin").count("Metall") == 0 and f_([["Material", "Metall"]], "aus leichtem Resin") == "" and f_([["Material", "Metall"]], "aus PC gefertigt") == "")
+    p.append(f_([["Material", "Metall"], ["Masse", "7 × 2 cm"]], "aus leichtem Resin").count("Metall") == 0 and f_([["Material", "Metall"]], "aus leichtem Resin") == "" and f_([["Material", "Metall"]], "aus PC gefertigt") == "")
     p.append(f_([["Stromversorgung", "Batterie/Akku"]], "Strom kommt über USB") == "" and f_([["Netzstecker", "EU-Version"]], "Nennspannung von 100 bis 125 V") == "")
     p.append(f_([["Bildschirmgrösse", "1.32"]], "Uhr") == "")
     p.append(suchtext("Diese Leggings sind die ideale Basis. Diese Leggings sind die.") == "Diese Leggings sind die ideale Basis.")
     p.append(suchtext("Tasse aus Keramik. Mit Deckel und Löffel.") == "Tasse aus Keramik. Mit Deckel und Löffel.")
-    p.append(f_([["Masse", "14 Zoll"]], "Rucksack") == "" and "7 cm" in f_([["Masse", "7 cm"]], "schlicht"))
+    p.append(f_([["Masse", "14 Zoll"]], "Rucksack") == "" and "7 × 2 cm" in f_([["Masse", "7 × 2 cm"]], "schlicht"))
     p.append(soll({"warnung": 1}, f(title="Plüsch-Kostüm Einhorn für Erwachsene"), "warnung") is None)
-    p.append(soll({"fakten": [["Masse", "5 cm"]]}, f(descriptionHtml="Produktdetails"), "fakten") is None)
+    p.append(soll({"fakten": [["Masse", "5 × 3 cm"]]}, f(descriptionHtml="Produktdetails"), "fakten") is None)
+    # Lieferantenwerte 28.12.2026: jede Zeile ist ein echter Wert aus den 311 offenen Produkten, der Gutfall steht daneben.
+    for k, v, titel, soll_v in [
+            ("Leistung", "36", "Auto-Becherhalter", ""), ("Leistung", "750", "Waffelmaker", ""), ("Spannung", "12", "Kamera", ""), ("Leistung", "120 W", "Pumpe", "120 W"),
+            ("Bildschirmgrösse", "0 Zoll", "Kamera", ""), ("Bildschirmgrösse", "1.78 Zoll", "Uhr", "1.78 Zoll"), ("Bildschirmgrösse", "0.96 Zoll", "Uhr", "0.96 Zoll"),
+            ("Wasserdicht", "ja", "Wecker", ""), ("Wasserdicht", "nein", "Uhr", "nein"),
+            ("Material", "Leder", "Retro Motorradtasche", ""), ("Material", "Leder", "Umhängetasche aus PU-Leder", ""), ("Material", "Leder", "Gürtel aus Leder", "Leder"), ("Material", "Metall", "Uhr", "Metall"),
+            ("Absatzhöhe", "flach", "Sommerschuhe mit unsichtbarer Höhenverstärkung", ""), ("Absatzhöhe", "flach", "Wanderschuhe", "flach"),
+            ("Fassungsvermögen", "20–35 l", "Wasserdichte Laptop-Tasche", ""), ("Fassungsvermögen", "36–55 L", "Reise-Rucksack", "36–55 L"), ("Fassungsvermögen", "201–300 ml", "Tasse", "201–300 ml"),
+            ("Gewicht", "ca. 26 g – 348 g (je nach Variante)", "Zange", ""), ("Gewicht", "ca. 300 g – 3.7 kg (je nach Variante)", "Gerät", ""), ("Gewicht", "ca. 710 g – 850 g (je nach Variante)", "Schuhe", "ca. 710 g – 850 g (je nach Variante)"),
+            ("Gewicht", "ca. 110 g", "R6 Smart Ring", ""), ("Gewicht", "ca. 99 g", "Farbige Wimpern", ""), ("Gewicht", "ca. 140 g", "Fitness-Armband", ""), ("Gewicht", "ca. 260 g", "Mini-Drohne", ""),
+            ("Gewicht", "ca. 400 g", "Schlichte Damenuhr", ""), ("Gewicht", "ca. 180 g", "Uhr aus Stahl", ""), ("Gewicht", "ca. 150 g", "Uhr aus Stahl", "ca. 150 g"), ("Gewicht", "ca. 150 g", "Damenuhr", ""),
+            ("Gewicht", "0.145kg / 5.1oz", "Diffuser", "0.145 kg"), ("Masse", "7.2 × 14.2 × 22cm / 2.83 × 5.59 × 8.66 Zoll", "Spender", "7.2 × 14.2 × 22 cm"), ("Masse", "140 × 90.3 × 25.4mm / 5.51 × 3.56 × 1.00 &quot;", "Controller", "140 × 90.3 × 25.4 mm"),
+            ("Fassungsvermögen", "20 oz (600ml),30 oz (890ml)", "Becher", "20 oz (600 ml), 30 oz (890 ml)"), ("Gewicht", "ca. 71 g", "Herren-Armbanduhr", "ca. 71 g"),
+            ("Masse", "185 × 6510cm", "Schal", ""), ("Masse", "200 × 68cm", "Schal", "200 × 68 cm"), ("Masse", "5cm", "Leine", ""), ("Masse", "11cm/69g, 12cm/75g", "Schuhe", ""), ("Masse", "19cm, 21cm, 23cm", "Armband", "19 cm, 21 cm, 23 cm"),
+            ("Masse", "35cm × 29cm × 17cm", "Tasche", "35 × 29 × 17 cm"), ("Masse", "28  ×  8cm", "Flasche", "28 × 8 cm"), ("Masse", "20 × 30cm 30 × 62cm", "Mauspad", "20 × 30 cm, 30 × 62 cm"), ("Masse", "7 × 7 × 5.2cm.", "Ball", "7 × 7 × 5.2 cm"),
+            ("Eingang", "9V---2A/12V---2A", "Lader", "9 V / 2 A, 12 V / 2 A"), ("Eingang", "5V .-. 1A", "Licht", "5 V / 1 A"), ("Eingang", "5V3A, 9V3A", "Lader", "5 V / 3 A, 9 V / 3 A"), ("Eingang", "9V / 1.67a 5V / 2A", "Lader", "9 V / 1.67 A, 5 V / 2 A"),
+            ("Eingang", "5V - 2A/9V-2A", "Lader", "5 V / 2 A, 9 V / 2 A"), ("Eingang", "DC24 V/650 mA", "Diffuser", "DC 24 V/650 mA"), ("Eingang", "12-24V", "Halter", "12-24 V"),
+            ("Spannung", "1 2 V-24 V", "Lautsprecher", "12–24 V"), ("Spannung", "110-240V", "Glätter", "110-240 V"), ("Akku-Kapazität", "5000MAH", "Sauger", "5000 mAh"), ("Akku-Kapazität", "280", "Uhr", "")]:
+        ist = sauber(k, v, titel); p.append(ist == soll_v)
+        if ist != soll_v: print(f"  FEHLER {k} «{v}» bei «{titel}»: «{ist}» statt «{soll_v}»")
+    p.append(sauber("Masse", "22 × 115.3cm", "Gamepad", "15452705882497") == "" and sauber("Masse", "22 × 115.3cm", "Gamepad", "1") != "")
+    p.append(sauber("Spannung", "220V", "Handkaffeemühle", "16822087614855") == "" and sauber("Spannung", "220V", "Kaffeemühle", "1") == "220 V")
+    b = [["Stromversorgung", "Batterie/Akku"], ["Eingang", "DC24 V/650 mA"]]; p.append(sauber(*b[0], "Diffuser", "", b) == "" and sauber(*b[0], "Diffuser", "", b[:1]) == "Batterie/Akku")
+    p.append("36" not in f_([["Leistung", "36"], ["Spannung", "12 V"]], "schlicht") and f_([["Leistung", "36"]], "schlicht") == "")      # Prüfung hängt wirklich im Block
     print(f"Selbsttest {sum(p)}/{len(p)}"); sys.exit(0 if all(p) else 1)
 
 
