@@ -148,6 +148,90 @@
         "",
         true
       ]
+    ],
+    "_klinge": "28.12.2026: 32 Messer, Messersets und Multitools waren ACTIVE unter Titeln ohne Klingenwort («Küchenhelfer-Set», «Besteckset für Kinder», «Geflügelschere», «Fleischwolf», «Survival-Kit», «Diagonalzange»). Seit heute fragt die Bildfrage der Importer nach der mitgelieferten Klinge; diese Liste fängt nur, was OHNE Bildurteil angelegt wurde (Tag bild-ungeprueft oder fremder Import). Bestand bis «klinge_ab» am 28.12. am Bild geprüft (502 Artikel). Entscheid: Messer → Entwurf mit den Tags der Klingen-Wache + Zeile in dropship/_klinge_handliste.tsv und hier bild_ok mit dem Vermerk «Klinge, Entwurf»; keine Klinge → bild_ok.",
+    "klinge_ab": "2026-12-28T09:45:00Z",
+    "klinge": "survival|überlebens|multi-?tool|klappzange|multifunktions-?(?:klapp)?(?:zange|werkzeug|hammer|axt)|leder-?(?:werkzeug|bastel|bearbeitung|handwerk)|küchen-?(?:helfer|utensilien|werkzeug|hacker|chopper)|grill-?(?:besteck|werkzeug|zubehör|set)|(?<![a-zäöü])bbq(?![a-zäöü])|käse-?(?:brett|platte|set)|servierbrett.{0,20}käse|messerblock|(?<![a-zäöü])(?:chopper|hacker)(?![a-zäöü])|schnitz|werkzeug-?(?:set|koffer|kasten)|(?:stech|flach)-?(?:beitel|mei(?:ss|ß)el)|(?:mei(?:ss|ß)el|beitel)-?set|pizza.{0,14}set|besteck-?set.{0,30}(?:brett|block)|geflügelschere|fleisch(?:wolf|schneider)|(?<![a-zäöü])knife|knives|cleaver",
+    "klinge_nicht": "spielzeug|plüsch|kostüm|sticker|poster|magnet|leinwand|ausstech|puppen|figur|abisolier|crimp|netzwerk|uhr",
+    "klinge_kanarien": [
+      [
+        "6-teiliges Küchenhelfer-Set Roségold",
+        [
+          "bild-ungeprueft"
+        ],
+        true
+      ],
+      [
+        "Survival-Set für Outdoor-Abenteuer",
+        [],
+        true
+      ],
+      [
+        "Multifunktions-Zange faltbar",
+        [
+          "bild-ungeprueft"
+        ],
+        true
+      ],
+      [
+        "BBQ-Set für Outdoor-Picknicks · 7-teilig",
+        [],
+        true
+      ],
+      [
+        "Longquan Fischgräten- und Geflügelschere",
+        [],
+        true
+      ],
+      [
+        "Bambus-Servierbrett für Käse",
+        [],
+        true
+      ],
+      [
+        "Flachmeissel-Set aus Stahl und Holz – 4 Grössen",
+        [],
+        true
+      ],
+      [
+        "Manueller Fleischwolf für den Haushalt",
+        [],
+        true
+      ],
+      [
+        "6-teiliges Küchenhelfer-Set Roségold",
+        [
+          "bild-geprueft"
+        ],
+        false
+      ],
+      [
+        "Survival-Set für Outdoor-Abenteuer",
+        [
+          "bild-pruefen"
+        ],
+        false
+      ],
+      [
+        "Multifunktionswerkzeug zum Abisolieren",
+        [],
+        false
+      ],
+      [
+        "Sticker «Survival»",
+        [],
+        false
+      ],
+      [
+        "Damen-Kleid mit Taschen",
+        [],
+        false
+      ],
+      [
+        "Multifunktions-Ladegerät",
+        [],
+        false
+      ]
     ]
   },
   "kanarien": [

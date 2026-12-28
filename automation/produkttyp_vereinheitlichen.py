@@ -224,7 +224,45 @@ TAX = {
     "hg-11": "Küche & Bar", "hg-12": "Garten & Pflanzen", "hg-13": "Beleuchtung", "hg-15": "Heimtextilien",
     "lb": "Taschen", "sg": "Sport & Outdoor", "tg": "Spielzeug & Spiele", "vp": "Auto-Zubehör",
     "os": "Büro & Home Office", "ha": "Werkzeug & Heimwerken",
+    # 28.12.2026: feinere Zweige, gemessen an 1'270 von Hand zugeordneten Titeln (dropship/warengruppen-2812/)
+    "ha-10-2": "Haushalt & Wohnen", "ha-10-9": "Garten & Pflanzen", "ha-15-16": "Beleuchtung", "ha-15-30": "Raucherzubehör",
+    "hb-3-11": "Wellness & Aromatherapie", "hb-3-15-1": "Wellness & Aromatherapie", "hb-3-9": "Wellness & Aromatherapie", "hg-3-39": "Wellness & Aromatherapie",
+    "hb-3-15-3": "Wohnen & Deko", "hb-3-1-1": "Wohnen & Deko", "hb-3-2-5-1": "Beauty-Tools", "hb-3-2-5-3": "Beauty-Tools", "hb-3-2-5-1-8": "Make-up", "hb-3-2-9": "Hautpflege",
+    "hg-10-11-4": "Garten & Pflanzen", "hg-12-2-3": "Sport & Outdoor", "hg-12-2-4": "Sport & Outdoor", "hg-12-2-5": "Sport & Outdoor", "hg-15-3-3": "Küche & Bar",
+    "ap": "Haustierbedarf", "co-1": "Elektronik", "co-2": "Elektronik", "ae-2-7": "Musikinstrumente", "ae-2-6": "Basteln & DIY",
 }
+
+# 28.12.2026: Der Importer stempelt alles aus der Suchgruppe «organizer» als «Aufbewahrung & Organizer». GEMESSEN: 1'270 von 2'800 aktiven Artikeln mit diesem Typ
+# haben nichts mit Aufbewahren zu tun (Wok, Duschkopf, Duvetbezug); auf der Produktseite stand «Kategorie: Aufbewahrung & Organizer», und sie füllten die Kollektion
+# «Ordnung & Aufbewahrung». Regel: kein Ordnungswort im Titel UND eine genaue Shopify-Kategorie ausserhalb der Aufbewahrungs-Zweige → Typ aus der Kategorie.
+# Die Kollektions-Sperre gilt hier bewusst NICHT: Diese Ware SOLL aus «Ordnung & Aufbewahrung» heraus.
+ORDNUNG_TYP = "Aufbewahrung & Organizer"
+ORDNUNG_WORT = re.compile(r"aufbewahr|organi[sz]er|\w*(?:kiste|box|korb|körbe|regal|halter|halterung|ständer|haken|schublade|schrank|etui|beutel|behälter|dose|dosen|truhe|koffer|ablage|mappe|hülle|tasche|taschen"
+                          r"|kasten|kästchen|körbchen|garderobe|schatulle|rack|spender|sack|säcke|säckchen|netz|album|gläser|glas|streuer|wagen|trolley|holder|tray|display|bügel|block)\b|ordnung|sortier|verstau", re.I)
+ORDNUNG_KAT = ("hg-10-16", "hb-2-3", "hb-1-19", "os-3", "hg-11-8-41", "hg-11-4", "lb", "bt-9-7", "ae-2-2", "fr", "tg-2-6")   # hier ist Aufbewahren richtig oder die Kategorie sagt es nicht sicher
+ORDNUNG_KANARIEN = [   # (Titel, Kategorie, Soll)
+    ("Bratpfanne mit Antihaftbeschichtung und Holzoptik-Griff", "hg-11-10-3", "Küche & Bar"), ("Duschkopf mit Filter", "ha-10-2-6-7", "Haushalt & Wohnen"), ("Turtle-Basking-Lampe", "hg-13-4", "Beleuchtung"),
+    ("Kissenbezug aus reiner Baumwolle", "hg-3-64", "Wohnen & Deko"), ("Bauch-Massager", "hb-3-11-8", "Wellness & Aromatherapie"), ("Nordischer Leinen-Vorhang", "hg-3-74-1", "Wohnen & Deko"),
+    ("Kurze Hängematte", "hg-12-2-4", "Sport & Outdoor"), ("Doppeltes Kosmetikspiegel", "hb-3-2-5-1-6", "Beauty-Tools"), ("Boho-Stuhl", "fr-7-1", None), ("Schmuck-Schatulle", "hb-2-3", None),
+    ("Wandregal für Gewürze", "hg-11-8-41", None), ("Gewürzregal aus Metall", "hg-11", None), ("Faltbarer Einkaufstrolley", "lb-3", None), ("Ohne Kategorie", "", None), ("Nur Oberzweig", "hg", None),
+    ("Kleider-Organizer aus Stoff", "hg-15-1", None), ("Wäschesack mit Kordelzug", "hg-9-1", None), ("Untersetzer aus Kork", "hg-10-16-2", None), ("Hocker mit Stauraum", "hg-10-16", None),
+]
+
+
+def ordnung_fremd_ziel(titel, kat):
+    k = (kat or "").split("/")[-1]
+    if "-" not in k or ORDNUNG_WORT.search(titel or "") or any(k == p or k.startswith(p + "-") for p in ORDNUNG_KAT):
+        return None
+    z = aus_kategorie(k, titel or "")
+    return z if z != ORDNUNG_TYP else None
+
+
+def ordnung_kanarien():
+    f = [(t, ordnung_fremd_ziel(t, k), soll) for t, k, soll in ORDNUNG_KANARIEN if ordnung_fremd_ziel(t, k) != soll]
+    for t, ist, soll in f:
+        print(f"  ✗ {t} → {ist}, soll {soll}")
+    print(f"KANARIEN Ordnungs-Fremdtyp {len(ORDNUNG_KANARIEN) - len(f)}/{len(ORDNUNG_KANARIEN)}")
+    return not f
 
 
 VORRANG = [(re.compile(r"headset|kopfhörer|ohrhörer|earbuds|lautsprecher", re.I), "Elektronik"),
@@ -347,11 +385,13 @@ def main():
     if "--zurueck" in sys.argv:
         return zurueck()
     if "--kanarien" in sys.argv:
-        return 0 if (kostuem_fremd_kanarien() & gaming_kanarien()) else 1
+        return 0 if (kostuem_fremd_kanarien() & gaming_kanarien() & ordnung_kanarien()) else 1
     if not kostuem_fremd_kanarien():
         print("ABBRUCH: Kanarien Kostüm-Fremdware rot"); return 1
     if not gaming_kanarien():
         print("ABBRUCH: Kanarien Gaming-Fremdtyp rot"); return 1
+    if not ordnung_kanarien():
+        print("ABBRUCH: Kanarien Ordnungs-Fremdtyp rot"); return 1
     print(f"START {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}{'' if SCHARF else ' · TROCKEN'} · LAUF={LAUF}", flush=True)
     regeln = typ_regeln()
     print(f"  {len(regeln)} Kollektionen mit TYPE-Regel")
@@ -450,6 +490,20 @@ def main():
             if led:
                 led.write(f"{dt.date.today()}\t{p['id']}\t{alt}\t{neu}\t{dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}\t{LAUF}\n")
     print("  Gaming-Fremdtyp →", dict(sorted(gz.items(), key=lambda x: -x[1])))
+    # Fremdware im Typ «Aufbewahrung & Organizer» (28.12.2026)
+    oz, still = {}, 0
+    for p in produkte(ORDNUNG_TYP, nur_aktiv=True):
+        if POD.search(" ".join(p["tags"])):
+            continue
+        neu = ordnung_fremd_ziel(p["title"], (p.get("category") or {}).get("id"))
+        if not neu:
+            still += not ORDNUNG_WORT.search(p["title"])
+            continue
+        oz[neu] = oz.get(neu, 0) + 1
+        paare.append((p["id"], neu))
+        if led:
+            led.write(f"{dt.date.today()}\t{p['id']}\t{ORDNUNG_TYP}\t{neu}\t{dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}\t{LAUF}\n")
+    print("  Fremdware im Ordnungstyp →", dict(sorted(oz.items(), key=lambda x: -x[1])), f"· {still} ohne Ordnungswort und ohne genaue Kategorie")
     if led:
         led.flush()
     ok = schreiben(paare) if SCHARF else 0

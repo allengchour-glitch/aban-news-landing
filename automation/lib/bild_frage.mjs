@@ -134,6 +134,7 @@ Antworte nur mit einem JSON-Objekt mit genau diesen Feldern:
 "marke": Name einer WELTWEIT BEKANNTEN fremden Marke, Figur, Band, Film- oder Sportmarke, die auf der Ware, der Packung oder als Motiv zu sehen ist (z. B. Too Faced, Disney, BT21, Bacardi, Nike), auch wenn nur ihr typisches Muster zu sehen ist: beiges Karo mit schwarz-weiss-rotem Gitter (Burberry), Monogramm oder Schachbrett (Louis Vuitton), Streifen grün-rot-grün (Gucci), Kutsche mit Pferd oder Zaumzeug (Hermès), Medusa (Versace); dazu eine Luxusmarke, deren Name daneben zu lesen ist (Tasche, Schachtel, Zeitschrift); sonst ""
 "marke_ort": "ware" (Ware, Packung oder Motiv trägt sie), "hintergrund" (nur daneben zu lesen), "zubehoer" (nur das Gerät oder Auto, zu dem die Ware passt) oder ""
 "tarnung": "kamera", "mikrofon" oder "nein". Nur dann nicht "nein", wenn Kamera oder Mikrofon in einem harmlosen Alltagsgegenstand VERSTECKT ist (Stift, USB-Stick, Wecker, Steckdose, Brille, Knopf, Rauchmelder, Uhr); eine Brille mit eingebauter Kamera ist immer "kamera". Offen erkennbare Kameras, Webcams, Dashcams, Diktiergeräte, Kopfhörer, Mikrofone und Smartwatches sind "nein".
+"klinge": "ja", wenn eine offene Klinge MITGELIEFERT wird, auch als kleiner Teil eines Sets: Koch-, Hack-, Käse-, Grill-, Jagd-, Klapp- oder Ledermesser, Cutter, Beil, Axt, Dolch, Schwert, Stechbeitel, Schnitzwerkzeug, Multitool oder Zange mit ausklappbarem Messer, Survival-Set mit Messer; sonst "nein". "nein" gilt auch für Tafelmesser im Besteck, Scheren, Schäler, Reiben, Pizzaräder, Rasierer, Küchengeräte mit eingebauter Klinge, Spielzeug und Messer, die nur zur Deko daneben liegen (leerer Messerblock, Schneidebrett, Messerschärfer)
 "personen": ja oder nein
 "foto1": Wie zeigt das ERSTE Foto die Ware? "ganz" (Ware vollständig oder am Körper gut erkennbar), "detail" (nur Nahaufnahme oder Stoff), "tabelle" (Grössentabelle, Text, Anleitung), "packung" (nur Verpackung) oder "fehlt" (Ware kaum oder nicht zu sehen)
 "bestes": Nummer (1, 2, 3 oder 4 in der Reihenfolge der Fotos) des Fotos, das die GANZE Ware am besten und mit am wenigsten Text zeigt
@@ -157,6 +158,7 @@ Antworte nur mit einem JSON-Objekt mit genau diesen Feldern:
 "marke": weltweit bekannte fremde Marke, Figur, Band, Film- oder Sportmarke, deren Logo, Schriftzug oder Figur in IRGENDEINEM Bild auf Ware, Packung oder als Motiv zu sehen ist (z. B. Disney, Nike, Bacardi); auch wenn nur ihr typisches Muster zu sehen ist: beiges Karo mit schwarz-weiss-rotem Gitter (Burberry), Monogramm oder Schachbrett (Louis Vuitton), Streifen grün-rot-grün (Gucci), Kutsche mit Pferd oder Zaumzeug (Hermès), Medusa (Versace); dazu eine Luxusmarke, deren Name daneben zu lesen ist (Tasche, Schachtel, Zeitschrift); aus der Art der Ware nie auf eine Marke schliessen (Klemmbausteine ohne Logo sind nicht Lego); sonst ""
 "marke_ort": "ware" (Ware, Packung oder Motiv trägt sie), "hintergrund" (nur daneben zu lesen), "zubehoer" (nur das Gerät, zu dem die Ware passt) oder ""
 "tarnung": "kamera" oder "mikrofon", wenn eines in einem harmlosen Alltagsgegenstand VERSTECKT ist (Stift, USB-Stick, Wecker, Brille, Knopf); offen erkennbare Kameras, Mikrofone, Diktiergeräte und Uhren sind "nein"; sonst "nein"
+"klinge": "ja", wenn eine offene Klinge MITGELIEFERT wird, auch als Teil eines Sets (Koch-, Hack-, Käse-, Grill-, Klapp- oder Ledermesser, Cutter, Beil, Axt, Stechbeitel, Multitool oder Zange mit Messer, Survival-Set mit Messer); sonst "nein"; Tafelmesser im Besteck, Scheren, Schäler, Reiben, Rasierer, Küchengeräte, Spielzeug und Messer nur als Deko daneben sind "nein"
 "foto1": wie Bild 1 die Ware zeigt: "ganz", "detail" (nur Nahaufnahme oder Stoff), "tabelle" (Text, Grössen), "packung" oder "fehlt"
 "bestes": Nummer des Bildes, das die GANZE Ware am besten und mit am wenigsten Text zeigt
 "sicher": "hoch", "mittel" oder "tief": wie sicher ist die Warenart`;
@@ -216,7 +218,7 @@ export function normalisieren(j) {
     laenge: eins(j.laenge, ['mini', 'knie', 'midi', 'maxi']), aermel: eins(j.aermel, ['ohne', 'kurz', 'dreiviertel', 'lang']),
     muster: eins(j.muster, ['einfarbig', 'gestreift', 'kariert', 'gepunktet', 'geblümt', 'anderes']), kapuze: eins(j.kapuze, ['ja', 'nein']), rueschen: eins(j.rueschen, ['ja', 'nein']),
     merkmale: worte(j.merkmale, 4, 50), titel: titel.length >= 15 && titel.length <= 65 && titel.includes(' ') ? titel : '', passt_name: eins(j.passt_name, ['ja', 'nein']), teile: Number.isInteger(j.teile) && j.teile > 0 && j.teile < 500 ? j.teile : 0,
-    marke: /^(keine?|nein|unklar|unbekannt|none)?$/i.test(marke) ? '' : marke, marke_ort: eins(j.marke_ort, ['ware', 'hintergrund', 'zubehoer']), tarnung, personen: eins(j.personen, ['ja', 'nein']),
+    marke: /^(keine?|nein|unklar|unbekannt|none)?$/i.test(marke) ? '' : marke, marke_ort: eins(j.marke_ort, ['ware', 'hintergrund', 'zubehoer']), tarnung, klinge: eins(j.klinge, ['ja', 'nein']), personen: eins(j.personen, ['ja', 'nein']),
     foto1: eins(j.foto1, ['ganz', 'detail', 'tabelle', 'packung', 'fehlt']), bestes: Number.isInteger(Number(j.bestes)) && Number(j.bestes) >= 1 && Number(j.bestes) <= BILDER ? Number(j.bestes) : 0, sicher };
 }
 /** Groq (OpenAI-Format): dieselben Teile, Fotos als data-Adresse. */
@@ -363,6 +365,7 @@ export function faktenText(f, farben = 0) {
 const OFFENES_GERAET = /diktiergerät|^(?:funk|ansteck|konferenz|usb-?)?-?mikrofon|webcam|dashcam|babyphone/i;   // nennt sich selbst, ist also nicht getarnt → nur bild-pruefen
 /** Soll die Ware gar nicht angelegt werden? → Grund oder ''. */
 export function sperrgrund(f) {
+  if (f.klinge === 'ja') return 'Klinge im Lieferumfang';   // 28.12.2026: 32 Messer, Messersets und Multitools lagen unter harmlosen Titeln im Shop («Küchenhelfer-Set», «Besteckset für Kinder», «Geflügelschere»); CJ schickt Klingen nicht in die Schweiz (#1017). Auch bei mittlerer Sicherheit: «sicher» meint die Warenart, nicht die Klinge
   if (f.sicher !== 'hoch') return '';
   if (f.tarnung !== 'nein' && !OFFENES_GERAET.test(f.ware)) return f.tarnung === 'kamera' ? 'getarnte Kamera' : 'getarntes Mikrofon';
   if (f.marke && f.marke_ort === 'ware' && markeGesperrt(f.marke)) return `fremde Marke «${f.marke}»`;

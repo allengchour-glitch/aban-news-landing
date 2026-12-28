@@ -46,16 +46,32 @@ SPERREN = [
     "Garten-Veredelungsmesser aus geschmiedetem Stahl",
     "Küchenmesser mit Strass",
     # 13.10.2026: Hackmesser ohne das Wort «Messer» (Groq-Titel aus «bone chopper»), 7 CJ-Hackbeile waren ACTIVE
+    "Küchenhacker aus 4116 Molybdän-Vanadium-Stahl",          # 28.12.2026: drei Koch- und Hackmesser als «Hacker/Chopper» ACTIVE
+    "Handgefertigter Küchenchopper – 8 Zoll",
+    "Handgefertigter runder Chopper mit Holzgriff",
     "Drachen Nachfahre Knochenspalter",
     "Raptor Knochenschneider",
     "Beastmaster Knochenhauer",
     "Chinesisches Hackbeil aus Damaststahl",
+    "Klappmesser mit Armband aus Paracord",                    # 28.12.2026 Gegenproben zu den neuen Ausnahmen
+    "Langes Ritterschwert aus Stahl",
 ]
 DURCHLASSEN = [
     "Retro-Lederarmband mit Schnitzereien",                # 14.10.2026 Gegenproben zu «schnitz-…»
     "Handstück für Schleif- und Schnitzmaschine",
     "Fräser-Set für Holzschnitzereien, 5-teilig",
     "Holzgeschnitzte Bärenfigur mit LED-Licht",
+    "Beschwerte Augenmaske mit Glaskügelchen",                 # 28.12.2026: sechs Fehlgriffe der Wache vom 27.12.
+    "Lederarmband mit Axt oder Hammer, Edelstahl",
+    "Piratenring mit Totenkopf und Säbeln, Edelstahl",
+    "Bierkrug im Ritterstil mit Schwertern",
+    "Schärfplatte mit Profilrillen für Schnitzeisen",
+    "Akku-Mini-Kettensäge, Schwert rund 10 cm",
+    "Küchenhacker elektrisch, 600 ml, mit USB-Ladung",         # 28.12.2026 Gegenproben zu «Küchenhacker/Chopper»
+    "Manueller Küchenhacker mit Seilzug für Zwiebeln",
+    "Grüne Gemüse-Chopper",
+    "Mini-Chopper elektrisch – Kunststoff, modern",
+    "Handgefertigter Chopper-Lederarmreif",
     "Knochenschneider-Schere für Geflügel",                   # 13.10.2026: Schere hinter dem Kompositum = Gerät
     "Kauknochen für Hunde",                                   # 13.10.2026: «knochen» allein ist keine Klinge
     "Knochenspalter-Motiv T-Shirt",                           # 13.10.2026: Motiv/Druck

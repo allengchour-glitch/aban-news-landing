@@ -743,6 +743,10 @@ _SWZ_BP = _SWZ.get("bild_pruefen") or {}
 SWZ_BILD_PRUEFEN_AB = _SWZ_BP.get("ab", "9999")
 _SWZ_BP_WORT = re.compile(_SWZ_BP.get("wort") or "(?!)")
 _SWZ_BP_DING = re.compile(_SWZ_BP.get("ding") or "(?!)")
+# 28.12.2026: Ware, in deren Paket oft ein Messer liegt, ohne dass der Titel es sagt (Küchenhelfer-Set, Grillset, Survival-Set, Multitool, Käsebrett).
+SWZ_KLINGE_AB = _SWZ_BP.get("klinge_ab", "9999")
+_SWZ_BP_KLINGE = re.compile(_SWZ_BP.get("klinge") or "(?!)", re.I)
+_SWZ_BP_KLINGE_NICHT = re.compile(_SWZ_BP.get("klinge_nicht") or "(?!)", re.I)
 # Prefilter-Wörter für Titelsuchen (Shopify findet nur Wortanfänge); entschieden wird an ist_schusswaffen_zubehoer.
 SWZ_SUCHWORTE = ["zielfernrohr", "picatinny", "weaver", "glock", "ak74", "ak47", "holster", "magazin", "zweibein", "bipod",
                  "gewehr", "munition", "taktisch", "tactical", "airsoft", "softair", "laservisier", "rotpunkt", "mündung"]
@@ -811,12 +815,24 @@ def swz_bild_pruefen(titel, typ="", en=""):
     return f"{w.group(0)}+{d.group(0)}" if w and d else ""
 
 
+def klinge_bild_pruefen(titel, tags=(), en=""):
+    """Neue Ware zur BILDprüfung auf eine versteckte Klinge (kein Tag). Nur ohne Bildurteil des Imports: «bild-geprueft» und «bild-pruefen»
+    haben die Klingenfrage in lib/bild_frage.mjs schon beantwortet. Grund (wahr) oder ""."""
+    if {"bild-geprueft", "bild-pruefen"} & {str(t).lower() for t in tags or []}:
+        return ""
+    x = (titel or "") + " | " + (en or "")
+    m = _SWZ_BP_KLINGE.search(x)
+    return "klinge?:" + m.group(0).lower() if m and not _SWZ_BP_KLINGE_NICHT.search(x) else ""
+
+
 def schusswaffen_kanarien():
     """(Anzahl, Fehler) über Regel-Kanarien, Bildprüf-Kanarien und die Handlisten (Form, keine Überschneidung)."""
     f = [(k[0], k[5], ist_schusswaffen_zubehoer(*k[:5])) for k in SWZ_KANARIEN if bool(ist_schusswaffen_zubehoer(*k[:5])) != k[5]]
     bp = _SWZ_BP.get("kanarien") or []
     f += [(k[0], k[3], swz_bild_pruefen(k[0], k[1], k[2])) for k in bp if bool(swz_bild_pruefen(k[0], k[1], k[2])) != k[3]]
+    kl = _SWZ_BP.get("klinge_kanarien") or []
+    f += [(k[0], k[2], klinge_bild_pruefen(k[0], k[1])) for k in kl if bool(klinge_bild_pruefen(k[0], k[1])) != k[2]]
     f += [(pid, "Handliste: nur Ziffern, nicht zugleich bild_ok", "") for pid in SWZ_BILD
           if not pid.isdigit() or pid in SWZ_BILD_OK]
     f += [(pid, "bild_ok: nur Ziffern", "") for pid in SWZ_BILD_OK if not pid.isdigit()]
-    return len(SWZ_KANARIEN) + len(bp) + len(SWZ_BILD) + len(SWZ_BILD_OK), f
+    return len(SWZ_KANARIEN) + len(bp) + len(kl) + len(SWZ_BILD) + len(SWZ_BILD_OK), f

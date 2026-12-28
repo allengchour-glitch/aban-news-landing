@@ -55,7 +55,7 @@ async function kern(modul) {
   ok('EIN Raster aus vier Fotos', bilder.length === 1 && masse(daten) === '896x976');
   ok('kurzer Auftrag, Name und Optionen dabei, keine Foto-Adresse', teile.filter(p => p.type === 'text').length === 2 && teile[0].text === B.FRAGE_KURZ && B.FRAGE_KURZ.length < B.FRAGE.length * 0.75 && /Dress/.test(teile[1].text) && /Black-S/.test(teile[1].text) && !JSON.stringify(letzter.body).includes('https://x/'));
   ok('Modellname ohne Vorsatz, Schlüssel und Absender im Kopf', letzter.body.model === 'qwen/qwen3.8-27b' && letzter.kopf.Authorization === 'Bearer attrappe1' && !!letzter.kopf['User-Agent'] && letzter.body.temperature === 0);
-  ok('kurzer Auftrag nennt alle ausgewerteten Felder', ['ware', 'auch', 'gruppe', 'laenge', 'aermel', 'muster', 'kapuze', 'rueschen', 'merkmale', 'titel', 'passt_name', 'teile', 'marke', 'marke_ort', 'tarnung', 'foto1', 'bestes', 'sicher'].every(k => B.FRAGE_KURZ.includes(`"${k}"`)));
+  ok('kurzer Auftrag nennt alle ausgewerteten Felder', ['ware', 'auch', 'gruppe', 'laenge', 'aermel', 'muster', 'kapuze', 'rueschen', 'merkmale', 'titel', 'passt_name', 'teile', 'marke', 'marke_ort', 'tarnung', 'klinge', 'foto1', 'bestes', 'sicher'].every(k => B.FRAGE_KURZ.includes(`"${k}"`)));
   // ── Takt: gemeinsamer Startplatz
   r = await los(); ok('zweite Frage: Google bleibt in Ruhe', r.status === 'ok' && rufe.join() === 'groq');
   { const ab = Date.now() + 2000; fs.writeFileSync(P('z.json'), JSON.stringify({ ...zustand(), groqAb: ab })); r = await los();   // fester Startplatz statt gemessener Abstände: unter Last braucht schon das Raster länger als der Takt
@@ -95,6 +95,7 @@ const MUTATIONEN = [
   ['Hauptbild nur aus der Auswahl', '(istGroq(m.id) ? bilder : auswahl).map(b => b.url)', 'auswahl.slice(0, 2).map(b => b.url)'], ['Raster fehlt: trotzdem fragen', "if (!raster) { grund = 'Raster nicht baubar'; break; }", ''],
   ['Texte nehmen das Bildmodell', 'MODELLE.some(m => istGroq(m.id) && hatSchluessel(m)) && !MODELLE.some(m => !istGroq(m.id) && modellFrei(m, z))', 'false'], ['Bildmodell immer reserviert', ' && !MODELLE.some(m => !istGroq(m.id) && modellFrei(m, z))', ''],
   ['reserviert trotz Aus-Schalter', 'try { if (aus()) return false; const z = lesen(); return MODELLE', 'try { const z = lesen(); return MODELLE'], ['reserviert ohne Schlüssel', 'MODELLE.some(m => istGroq(m.id) && hatSchluessel(m)) &&', 'MODELLE.some(m => istGroq(m.id)) &&'],
+  ['Feld «klinge» fehlt im kurzen Auftrag', '"klinge": "ja", wenn eine offene Klinge MITGELIEFERT wird, auch als Teil eines Sets', 'Klinge:'],
   ['Feld «marke_ort» fehlt im kurzen Auftrag', '"marke_ort": "ware" (Ware, Packung oder Motiv trägt sie), "hintergrund" (nur daneben zu lesen), "zubehoer" (nur das Gerät, zu dem die Ware passt) oder ""\n"tarnung": "kamera" oder', '"tarnung": "kamera" oder'],
 ];
 async function mutation() {
@@ -104,7 +105,7 @@ async function mutation() {
       const nr = i++, [name, alt, neu] = MUTATIONEN[nr];
       if (quelle.split(alt).length !== 2) { ueber++; console.log('⛔ Mutation passt nicht zum Code:', name, quelle.split(alt).length - 1); continue; }
       const w = path.join(wurzel, String(nr)); fs.mkdirSync(path.join(w, 'automation', 'lib'), { recursive: true }); fs.mkdirSync(path.join(w, 'dropship'));
-      fs.symlinkSync(path.join(REPO, 'automation', 'data'), path.join(w, 'automation', 'data')); for (const f of ['lieferumfang_tor.mjs', 'neuware_tore.mjs', 'recht_sperre.mjs', 'text_sauber.mjs', 'text_vokabular.mjs']) fs.symlinkSync(path.join(LIB, f), path.join(w, 'automation', 'lib', f)); fs.symlinkSync(path.join(REPO, 'automation', 'zweitmodell.py'), path.join(w, 'automation', 'zweitmodell.py'));
+      fs.symlinkSync(path.join(REPO, 'automation', 'data'), path.join(w, 'automation', 'data')); for (const f of fs.readdirSync(LIB).filter(x => x.endsWith('.mjs') && x !== 'bild_frage.mjs' && !x.includes('_test'))) fs.symlinkSync(path.join(LIB, f), path.join(w, 'automation', 'lib', f)); fs.symlinkSync(path.join(REPO, 'automation', 'zweitmodell.py'), path.join(w, 'automation', 'zweitmodell.py'));
       const m = path.join(w, 'automation', 'lib', 'bild_frage.mjs'); fs.writeFileSync(m, quelle.replace(alt, () => neu));
       const tot = await new Promise(res => { const k = spawn(process.execPath, ['--preserve-symlinks', ICH, '--kern', m], { stdio: 'ignore', env: { PATH: process.env.PATH, HOME: process.env.HOME || '' } }); const u = setTimeout(() => k.kill('SIGKILL'), 90000); k.on('close', c => { clearTimeout(u); res(c !== 0); }); });
       if (/^OHNE ÄNDERUNG/.test(name)) { if (tot) { ueber++; console.log('⛔ die unveränderte Kopie ist rot — die Mutationsprobe beweist nichts'); } } else if (!tot) { ueber++; console.log('✗ überlebt:', name); }

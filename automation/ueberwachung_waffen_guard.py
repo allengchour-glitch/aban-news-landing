@@ -338,6 +338,8 @@ def kandidaten():
                 titel, typ or "", tags or [], html or "") else ""))
         elif (angelegt and angelegt >= gs.SWZ_BILD_PRUEFEN_AB and pid not in gs.SWZ_BILD and pid not in gs.SWZ_BILD_OK):
             b = gs.swz_bild_pruefen(titel, typ or "", EN.get(pid, ""))
+            if not b and angelegt >= gs.SWZ_KLINGE_AB:   # 28.12.2026: Messer unter harmlosem Titel, nur was kein Bildurteil des Imports hat
+                b = gs.klinge_bild_pruefen(titel, tags or [], EN.get(pid, ""))
             if b:
                 pruefen[pid] = (titel, bild, b)
 
