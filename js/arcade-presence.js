@@ -81,7 +81,7 @@
     try {
       const r = await fetch("/api/arcade-online", {
         method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: ab.signal,
-        keepalive: action === "post" && mehr?.art === "ja",
+        keepalive: mehr?.lobby === "aus" || action === "post" && mehr?.art === "ja",
         body: JSON.stringify({ action, token: s?.token, ...mehr }),
       });
       if (!r.ok) throw Object.assign(new Error("offline"), { status: r.status });
@@ -91,7 +91,14 @@
 
   /* ---------- Takt: anmelden, Liste, Post ---------- */
   let uhr, dran = false, erneut = false, listeUm = 0, tatUm = Date.now(), fehler = 0;
+  let lobby, gemeldet;
   const A = {
+    platz(status) {
+      if (!duell || lobby === status) return;
+      lobby = status;
+      listeUm = 0;
+      takt();
+    },
     SPIELE, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
     get spielname() { return sichtbar()?.name || ""; },
@@ -125,7 +132,9 @@
     async anmelden(name, bild) {
       const alt = sichtbar();
       const token = alt?.token || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
-      await ruf("join", { token, name, bild, spiel: hier });
+      const status = lobby;
+      await ruf("join", { token, name, bild, spiel: hier, lobby:status });
+      gemeldet = status;
       if (!leg(SICHTBAR, { token, name, bild, spiel: hier, time: Date.now() })) throw new Error("speicher");
       listeUm = 0;
       takt();
@@ -193,8 +202,10 @@
     const jetzt = Date.now();
     try {
       // Lebenszeichen alle zwei Minuten und beim Wechsel in ein anderes Spiel.
-      if (s && (Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier)) {
-        await ruf("join", { name: s.name, bild: s.bild, spiel: hier });
+      if (s && (Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier || gemeldet !== lobby)) {
+        const status = lobby;
+        await ruf("join", { name: s.name, bild: s.bild, spiel: hier, lobby:status });
+        gemeldet = status;
         const neu = sichtbar();
         if (neu?.token === s.token) leg(SICHTBAR, { ...neu, spiel: hier, time: jetzt });
       }
@@ -224,12 +235,17 @@
     }
     dran = false;
     if (erneut) { listeUm = 0; return takt(); }
-    const ruhig = Date.now() - tatUm > 600000;
+    const ruhig = !duell && Date.now() - tatUm > 600000;
     uhr = setTimeout(takt, fehler ? Math.min(60000, 5000 * 2 ** fehler) : window.ArcadeChat?.offen() ? 2200 : ruhig ? 30000 : hub ? 5000 : 9000);
   }
   for (const e of ["pointerdown", "keydown"]) addEventListener(e, () => { tatUm = Date.now(); }, { capture: true, passive: true });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) takt(); });
   addEventListener("online", () => { fehler = 0; takt(); });
+  if (duell) addEventListener("pagehide", () => {
+    const s = sichtbar();
+    gemeldet = undefined;
+    if (s && lobby) ruf("join",{name:s.name,bild:s.bild,spiel:hier,lobby:"aus"}).catch(()=>{});
+  });
   addEventListener("pageshow", (e) => { if (e.persisted) takt(); });
   addEventListener("storage", (e) => { if (e.key === SICHTBAR) A.auffrischen(); });
 

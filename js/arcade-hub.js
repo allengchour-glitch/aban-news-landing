@@ -311,6 +311,7 @@
 
   /* ---------- Kopf und Liste ---------- */
   function status(q) {
+    if (q.lobby) return q.lobby === "frei" ? "Öffentliche Lobby · Platz frei" : "Besetzt";
     return aktuell(q) ? "Sucht · " + O.SPIELE[q.suche.spiel].n : O.SPIELE[q.spiel]?.n || "Online";
   }
   function profilkopf(q, info) {
@@ -329,8 +330,8 @@
       const li = el("li"), k = knopf("", () => person(q), "");
       const text = el("span");
       text.append(el("b","",q.name),el("small","",status(q)));
-      k.append(O.gesicht(q.bild),text,el("strong","","Einladen"));
-      k.setAttribute("aria-label",q.name + " einladen");
+      k.append(O.gesicht(q.bild),text,el("strong","",q.lobby === "frei" ? "Beitreten" : q.lobby === "voll" ? "Profil" : "Einladen"));
+      k.setAttribute("aria-label",q.name + " · " + k.lastChild.textContent);
       li.append(k);
       return li;
     }));
@@ -476,13 +477,14 @@
       try { await O.sende(q.id, "gruss"); k.textContent = "Gewinkt"; } catch { k.disabled = false; k.textContent = "Nochmals winken"; }
     }));
     st.append(aktionen,knopf(q.name + " stumm schalten", () => { O.stumm(q); zu(); }, "leise"));
-    const spielanfrage = knopf("Direkt zum Spielen anfragen", async () => {
+    const spielanfrage = knopf(q.lobby === "frei" ? "Ohne Code beitreten" : "Direkt zum Spielen anfragen", async () => {
       spielanfrage.disabled = true;
       fehler.textContent = "";
-      try { await O.anfragen(q); }
+      try { await O.anfragen(q,q.lobby === "frei"); }
       catch { spielanfrage.disabled = false; fehler.textContent = "Anfrage fehlgeschlagen. Prüfe, ob ihr beide online seid."; }
     }, "knopf gelb gross");
-    const teile = [kopf,fehler,spielanfrage];
+    const teile = [kopf,fehler];
+    if (q.lobby !== "voll") teile.push(spielanfrage);
     if (gesucht) teile.push(knopf("Zu " + O.SPIELE[gesucht].n + " einladen", () => {
       const neu = O.leute?.find(a => a.id === q.id);
       if (!aktuell(neu) || neu.suche.bis !== q.suche.bis) {

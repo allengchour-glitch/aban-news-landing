@@ -138,7 +138,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 #animals button[aria-pressed=true],#outfits button[aria-pressed=true]{border:2px solid var(--lime);background:#35412b}
 #animals i,#outfits i{width:100%;height:100%}
 #publicBox{display:grid;gap:8px;padding:12px;background:#242b40;border-radius:16px}
-#publish{color:var(--lime);font-weight:800}#publish[aria-pressed=true]{background:var(--lime);color:#102517}
+
 #room .duoFaces{justify-content:center;margin-top:8px}
 .duoFaces i{width:56px;height:56px}
 #editWaiting,#editLobby,#withCode{font-size:14px;padding:0 12px;flex:1}
@@ -169,23 +169,23 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 </header>
 <main>
 <div id="searchBox" hidden><input id="query" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"></div>
-<section id="direct" aria-label="Direkte Spielanfrage">
- <div class="row"><strong><i data-icon="people"></i> Zu zweit spielen</strong><button id="toggleList" aria-expanded="false" aria-controls="contacts">Lobby öffnen</button></div>
+<section id="direct" aria-label="Öffentliche Lobby">
+ <div class="row"><strong><i data-icon="people"></i> Öffentliche Lobby</strong><button id="toggleList" aria-expanded="false" aria-controls="contacts">Lobby öffnen</button></div>
  <div id="inbox" aria-live="polite"></div>
  <div id="contacts" hidden>
   <form id="goOnline">
    <label for="alias">Dein Spitzname</label>
    <input id="alias" required maxlength="14" autocomplete="nickname" placeholder="Spitzname">
-   <small>Dein Spitzname ist für andere in der Arcade sichtbar, bis du offline gehst. Nutze keinen echten Namen.</small>
+   <small>Dein Spitzname ist öffentlich. Wer online ist, kann ohne Code zu dir kommen. Nutze keinen echten Namen.</small>
    <button class="primary">Online gehen</button>
   </form>
   <div id="directory" hidden>
    <div class="row"><span id="myName"></span><button id="offline">Offline gehen</button></div>
-   <div id="publicBox"><button id="publish">Öffentlichen Raum öffnen</button><small id="publicNote"></small></div>
+   <div id="publicBox"><small>Dein Platz ist öffentlich, solange du hier online bist. Eine Person kann direkt beitreten. Dein Mikro bleibt aus.</small></div>
    <details id="alerts"><summary>Handy-Benachrichtigungen</summary><p>Bei einer Einladung oder einer Zusage. Auf dem Sperrbildschirm erscheinen keine Namen oder Chattexte. Für die Zustellung speichern wir die Push-Adresse bis zu 30 Tage. Offline gehen beendet die Benachrichtigungen.</p><button id="notifyMe">Mitteilungen aktivieren</button><p id="pushHelp" role="status"></p></details>
-   <div class="row"><input id="who" type="search" placeholder="Mitspieler suchen" aria-label="Mitspieler suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
-   <div id="players"></div>
   </div>
+  <div class="row"><input id="who" type="search" placeholder="Mitspieler suchen" aria-label="Mitspieler suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
+  <div id="players"></div>
   <div id="tools"><button id="editLobby">Figur ändern</button><button id="withCode">Privat mit Code</button></div>
  </div>
  <div id="feedback" role="status"></div>
@@ -207,7 +207,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <div id="slides" class="row"><div id="dots"></div><button class="round" id="prev" aria-label="Vorheriges Spiel">❮</button><button class="round" id="next" aria-label="Nächstes Spiel">❯</button></div>
 </section>
 <a id="resume" hidden></a>
-<button id="quickRoom" style="margin-top:18px;width:100%;color:#cbff57"><i data-icon="people"></i>Mitspieler anfragen oder Raum öffnen</button>
+<button id="quickRoom" style="margin-top:18px;width:100%;color:#cbff57"><i data-icon="people"></i>Zur öffentlichen Lobby</button>
 <nav id="filters" aria-label="Spiele filtern"></nav>
 <div class="row"><h2><span id="heading">Alle Spiele</span> <span id="count"></span></h2><button id="random"><i data-icon="shuffle"></i>Zufallsspiel</button></div>
 <section id="grid" aria-label="Spiele"></section>
@@ -217,7 +217,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <div id="stimme" hidden><span id="sprachStatus" role="status"></span><div class="row">
 <button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
-<script src="/js/arcade-presence.js?v=14"></script>
+<script src="/js/arcade-presence.js?v=15"></script>
 <script src="/js/arcade.js?v=2812"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
@@ -422,11 +422,13 @@ function leave(){
  $('log').replaceChildren();
  $('message').value='';
  $('friends').querySelector('span').textContent='Spielraum';
+ if(!document.hidden)online.platz('frei');
  postfach();showPeople();
  render();
 }
 $('endRoom').onclick=leave;
 window.addEventListener('pagehide',()=>{if(session)leave()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!session)online.platz('frei')});
 $('quickRoom').onclick=$('friends').onclick=()=>{
  if(session)return $('room').scrollIntoView({block:'center'});
  listOpen(true);
@@ -441,8 +443,7 @@ $('withCode').onclick=()=>{
  $('join').onsubmit=e=>{e.preventDefault();connect($('code').value.toUpperCase())};
 };
 function connect(code,direct){
- if(direct?.offen && direct.gast)publicUntil=0;
- else clearListing();
+ online.platz('voll');
  const basis=direct?'abanpaar-'+direct.raum:'abanabend2';
  const s=session=direct
    ? (direct.gast?MP.join(basis,'DUEL'):MP._hostFixed(basis,'DUEL'))
@@ -502,45 +503,21 @@ function connect(code,direct){
 // Die Spielanfrage nutzt denselben Posteingang wie die Arcade-Startseite.
 const online=window.AbanOnline;
 let request=null,working=false,deadline;
-// Öffentliche Plätze sind zeitlich begrenzt. Es wird keine Raumkennung veröffentlicht.
-let publicUntil=0, accepting=false, voiceClose=null;
-const isOpen=p=>p.suche?.spiel==='offen' && p.suche.bis>Date.now();
-function publicInfo(){
- const live=publicUntil>Date.now()&&online.sichtbar;
- $('publish').textContent=live?'Raum schließen':'Öffentlichen Raum öffnen';
- $('publish').setAttribute('aria-pressed',live);
- $('publicNote').textContent=live?'Ein Platz frei · noch '+Math.ceil((publicUntil-Date.now())/60000)+' Min. Der erste Gast kommt direkt dazu.':
- 'Privat · Öffnest du den Raum, kann 10 Minuten lang eine Person ohne Code beitreten. Dein Mikro bleibt aus.';
-}
-function clearListing(){
- if(publicUntil>Date.now()&&online.sichtbar)online.suche('').catch(()=>feedback('Der Eintrag läuft automatisch ab.'));
- publicUntil=0;
- publicInfo();
-}
-$('publish').onclick=async()=>{
- $('publish').disabled=true;feedback('');
- try{
-  if(publicUntil>Date.now())clearListing();
-  else{
-   const search=await online.suche('offen','locker');
-   publicUntil=search.bis;
-   if(session)clearListing();
-   else{publicInfo();postfach()}
-  }
- }catch{feedback('Raum konnte nicht geöffnet werden. Versuche es noch einmal.')}
- finally{$('publish').disabled=false}
-};
-setInterval(()=>{
- if(publicUntil && Date.now()>=publicUntil){publicUntil=0;showPeople()}
- publicInfo();
-},10000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)postfach()});
+let accepting=false, voiceClose=null;
+const isOpen=p=>p.lobby==='frei'||(!p.lobby&&p.suche?.spiel==='offen'&&p.suche.bis>Date.now());
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){online.platz(session?'voll':'frei');postfach()}
+});
 async function takeSeat(b){
- if(accepting||working||session||document.hidden||Date.now()>=publicUntil||b.zeit<publicUntil-600000)return;
- accepting=true;
+ if(session||accepting){
+  if(b.raum!==request?.raum&&b.id!==accepting)await online.antworte(b.id,'nein');
+  return;
+ }
+ if(working||document.hidden||!online.sichtbar||!/^[0-9a-f]{20}$/.test(b.raum))return;
+ accepting=b.id;
  try{
   const ok=await online.antworte(b.id,'ja');
-  if(!ok)feedback('Beitritt fehlgeschlagen. Öffne den Raum noch einmal.');
+  if(!ok)feedback('Beitritt fehlgeschlagen. Bitte erneut versuchen.');
  }finally{accepting=false}
 }
 
@@ -593,13 +570,13 @@ function editor(){
  paint();
 }
 $('editLobby').onclick=$('editWaiting').onclick=editor;
-paintAvatar();publicInfo();
+paintAvatar();
 
 function feedback(text){$('feedback').textContent=text}
 function listOpen(show){
  $('contacts').hidden=!show;
  $('toggleList').setAttribute('aria-expanded',show);
- $('toggleList').textContent=show?'Schließen':'Lobby öffnen';
+ $('toggleList').textContent=show?'Einklappen':'Lobby öffnen';
  if(show){
   $('alias').value=nickname();
   online.auffrischen();
@@ -629,7 +606,6 @@ function showPeople(){
  if(session||$('contacts').hidden)return;
  $('goOnline').hidden=online.sichtbar;
  $('directory').hidden=!online.sichtbar;
- if(!online.sichtbar)return;
  $('myName').textContent='Online als '+online.spielname;
  const field=$('players'),filter=$('who').value.toLowerCase().trim();
  field.replaceChildren();
@@ -638,8 +614,12 @@ function showPeople(){
  for(const p of [...online.leute].sort((a,b)=>Number(isOpen(b))-Number(isOpen(a)))){
   if(p.self||!p.name.toLowerCase().includes(filter))continue;
   const row=personRow(p);
-  if(isOpen(p))row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:'Öffentlicher Raum'}));
-  row.append(action(isOpen(p)?'Beitreten':'Anfragen',()=>online.anfragen(p,isOpen(p))));
+  const full=p.lobby==='voll';
+  row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:full?'Besetzt':isOpen(p)?'Platz frei':'In der Arcade'}));
+  if(!full)row.append(action(isOpen(p)?'Beitreten':'Anfragen',()=>{
+   if(!online.sichtbar){feedback('Geh zuerst mit deinem Spitznamen online.');$('alias').focus();return}
+   return online.anfragen(p,isOpen(p));
+  }));
   field.append(row);
  }
  if(!field.children.length)field.textContent=filter?'Niemand mit diesem Namen online.':'Noch niemand da. Auf dem zweiten Handy ebenfalls online gehen.';
@@ -648,12 +628,12 @@ function postfach(){
  const area=$('inbox');area.replaceChildren();
  for(const b of online.post()){
   if(!['offen','spielraum'].includes(b.spiel))continue;
-  if(b.spiel==='offen'&&!session&&b.art==='einladung'&&publicUntil>Date.now()&&b.zeit>=publicUntil-600000){
+  if(b.spiel==='offen'&&b.art==='einladung'){
    takeSeat(b);continue;
   }
   if(session){
    if(request&&!request.gast&&b.von===request.id&&b.raum===request.raum&&session.status!=='connected'){
-    if(b.art==='nein'){leave();feedback(b.name+' hat abgelehnt.');return}
+    if(b.art==='nein'){leave();feedback(b.spiel==='offen'?'Der Platz ist schon besetzt.':b.name+' hat abgelehnt.');return}
     if(b.art==='gleich')$('status').textContent=b.name+' kommt gleich.';
    }
    continue;
@@ -664,9 +644,7 @@ function postfach(){
   const buttons=document.createElement('div');buttons.className='row';
   for(const [title,kind] of [['Annehmen','ja'],['Ablehnen','nein']]){
    buttons.append(action(title,async()=>{
-    if(b.spiel==='offen'&&kind==='ja')accepting=true;
-    try{if(!await online.antworte(b.id,kind))throw Error()}
-    finally{accepting=false}
+    if(!await online.antworte(b.id,kind))throw Error();
    }));
   }
   buttons.append(action('Stumm',()=>online.stumm({id:b.von,name:b.name})));
@@ -690,7 +668,7 @@ $('offline').onclick=async()=>{
  const data=read('abanProfile');
  const active=data?.liste?.find(p=>p.id===data.aktiv);
  if(active){active.online=false;save('abanProfile',data)}
- publicUntil=0;publicInfo();
+
  await disablePush().catch(()=>{});
  await online.abmelden();
  feedback('Du bist offline.');showPeople();
@@ -715,7 +693,7 @@ try{
  sessionStorage.removeItem('arcadeDirekt');
  if(start&&!online.betreten(start))feedback('Diese Einladung ist nicht mehr gültig.');
 }catch{feedback('Für direkte Anfragen braucht die Arcade Browserspeicher.')}
-if(!session&&(online.sichtbar||location.hash==='#anfragen'))listOpen(true);
+if(!session){online.platz('frei');listOpen(true)}
 postfach();
 $('fold').onclick=()=>{
  const small=$('stimme').classList.toggle('klein');
