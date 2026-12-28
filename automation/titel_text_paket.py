@@ -8,7 +8,7 @@
   Artikel, deren Titel sich seit der Prüfung geändert hat oder die nicht mehr aktiv sind, fallen heraus. VORRANG = Liste von IDs, die zuerst drankommen."""
 import sys, os, re, io, json, time, html, urllib.request, concurrent.futures as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-ENDEN = ('<div class="ls-produktdetails"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>", '<!-- ls-xsell')
+ENDEN = ('<div class="ls-produktdetails"', '<!-- ls-fakten-v1 -->', '<div class="ls-fakten"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>", '<!-- ls-xsell')
 Q = '''query($i:[ID!]!){nodes(ids:$i){... on Product{id title status productType tags descriptionHtml options{name optionValues{name hasVariants}} variantsCount{count}
  media(first:30){nodes{id ... on MediaImage{image{url}}}} variants(first:60){nodes{selectedOptions{name value} media(first:1){nodes{id}} inventoryItem{measurement{weight{value unit}}}}}}}}'''
 KLAR = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip()
@@ -27,7 +27,7 @@ def bilder(p):
 
 def karte(p, b):
     d = p['descriptionHtml'] or ''; k = min([d.index(e) for e in ENDEN if e in d] or [len(d)])
-    f = re.search(r'<div class="ls-produktdetails">.*?</div>', d, re.S)
+    f = re.search(r'<div class="ls-(?:produktdetails|fakten)"[^>]*>.*?</div>', d, re.S)
     W = bilder(p); G = sorted({round((((v['inventoryItem'].get('measurement') or {}).get('weight') or {}).get('value') or 0)) for v in p['variants']['nodes']} - {0})
     return {'id': p['id'].split('/')[-1], 'titel': p['title'], 'vorschlag': b.get('neu', ''), 'befund': f"{b['art']}: {b.get('grund','')} (Bild 1 zeigt: {b.get('ware','')})", 'gruppe': p['productType'],
             'auswahl': {o['name']: [v['name'] for v in o['optionValues'] if v['hasVariants']][:14] + (['…'] if sum(v['hasVariants'] for v in o['optionValues']) > 14 else []) for o in p['options'] if o['name'] != 'Title'},

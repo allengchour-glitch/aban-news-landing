@@ -13,14 +13,17 @@ Eine Zeile JSON je Artikel (dropship/massnahmen/*.jsonl), alle Teile ausser id u
 Bilder oder Ausführungen LÖSCHEN und Artikel sperren macht handentscheide.py, Texte texte_von_hand.py.
 Schranken: nur aktive Artikel, Bild muss zum Artikel gehören, Warengruppe muss es schon geben, nie zwei gleiche Werte, nie ein Sperr-Tag entfernen. Sicherung vorher, Rücklesen nachher, zweiter Lauf = «schon so».
     python3 automation/massnahmen.py DATEI.jsonl [ID ..]             # Probelauf
-    SCHARF=1 python3 automation/massnahmen.py DATEI.jsonl [ID ..]
+    SCHARF=1 [WORKER=4] python3 automation/massnahmen.py DATEI.jsonl [ID ..]
     python3 automation/massnahmen.py --selbsttest
 """
 import json
 import os
 import re
 import sys
+import threading
 import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
@@ -159,6 +162,18 @@ def lauf(zeilen, gql, scharf, setzen, sicher, melde=print, warte=time.sleep):
     return n
 
 
+def nebeneinander(zeilen, k, tun):
+    """Die Liste in k Teile, jeder Teil in einem eigenen Faden (ein Artikel braucht rund 5 Sekunden); derselbe Artikel nie in zwei Teilen."""
+    teile = [[] for _ in range(max(1, min(k, 6)))]; platz = {}
+    for z in zeilen:
+        teile[platz.setdefault(str(z["id"]), len(platz) % len(teile))].append(z)
+    with ThreadPoolExecutor(len(teile)) as ex:
+        summe = Counter()
+        for n in ex.map(tun, [t for t in teile if t]):
+            summe.update(n)
+    return dict(summe)
+
+
 def selbsttest():
     F = []; ok = lambda name, x: None if x else F.append(name)
     M = lambda n: f"gid://shopify/MediaImage/{n}"
@@ -213,7 +228,10 @@ def selbsttest():
     ok("zweiter Lauf", lauf(ein, gql, True, setzen, ges.append, lambda *_: None, lambda *_: None) == {"schon so": 1} and len(ges) == 1)
     Z["p"] = shop(); stumm = lambda q, x: {"product": Z["p"]} if q.startswith("query") else {k: {"userErrors": []} for k in ("tagsRemove", "tagsAdd", "productUpdate")}
     ok("Shopify nimmt nichts an = Fehler", lauf([{"id": "1", "grund": "g", "typ": "Uhren"}], stumm, True, setzen, ges.append, lambda *_: None, lambda *_: None) == {"Fehler": 1})
-    print("MASSNAHMEN Selbsttest:", "OK (22)" if not F else "FEHLER " + ", ".join(F))
+    tl = []; r = nebeneinander([{"id": str(i % 7)} for i in range(20)], 3, lambda t: tl.append(t) or {"offen": len(t)})
+    ok("Teile: alle Zeilen, kein Artikel doppelt", r == {"offen": 20} and len(tl) == 3 and all(len({j for j, t in enumerate(tl) if any(z["id"] == str(i) for z in t)}) == 1 for i in range(7)))
+    ok("leere Liste und ein Faden", nebeneinander([], 4, lambda t: {"x": 1}) == {} and nebeneinander([{"id": "1"}], 1, lambda t: {"x": len(t)}) == {"x": 1})
+    print("MASSNAHMEN Selbsttest:", "OK (24)" if not F else "FEHLER " + ", ".join(F))
     return 1 if F else 0
 
 
@@ -225,9 +243,11 @@ if __name__ == "__main__":
     os.makedirs(D, exist_ok=True); nur = {a for a in sys.argv[2:] if a.isdigit()}
     Z = [z for z in map(json.loads, filter(str.strip, open(sys.argv[1], encoding="utf-8"))) if not nur or str(z["id"]) in nur]
 
+    schloss = threading.Lock()
+
     def sicher(x):
-        with open(os.path.join(D, "sicherung.jsonl"), "a", encoding="utf-8") as fh:
+        with schloss, open(os.path.join(D, "sicherung.jsonl"), "a", encoding="utf-8") as fh:
             fh.write(json.dumps(x, ensure_ascii=False) + "\n")
-    n = lauf(Z, gql, os.environ.get("SCHARF") == "1", setzen, sicher)
+    n = nebeneinander(Z, int(os.environ.get("WORKER") or 1), lambda t: lauf(t, gql, os.environ.get("SCHARF") == "1", setzen, sicher, lambda x: print(x, flush=True)))
     print("MASSNAHMEN:", " · ".join(f"{v} {k}" for k, v in sorted(n.items())))
     sys.exit(1 if n.get("Fehler") else 0)
