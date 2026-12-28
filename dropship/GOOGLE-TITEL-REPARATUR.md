@@ -16,61 +16,31 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-27T21:27:19Z — SCHARF
+## Letzter Lauf 2026-12-28T18:45:29Z — SCHARF
 
-Gescannt 67262 aktive von 67262 (EXACT); Wächter-Stand 1 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 1x gewartet, 4 s gesamt.
+Gescannt 66572 aktive von 66572 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 25x gewartet, 106 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
-| vintage-baseball-cap-liberty-washed-schwarz | USED | Titel «Vintage-Cap «Liberty», Schwarz im Used-Look» → «Vintage-Cap «Liberty», Schwarz im Vintage-Look»; Beschreibung; SEO | ok; text-sperre-belegt |
-| distressed-nyc-patchwork-baseball-cap-148033 | USED | Titel «Baseball-Cap «NYC» im Used-Look mit Patches» → «Baseball-Cap «NYC» im Vintage-Look mit Patches» | ok |
-| baseball-cap-mit-stickerei-und-distressed-look-979137 | USED | Titel «Baseball-Cap mit Stickerei im Used-Look» → «Baseball-Cap mit Stickerei im Vintage-Look»; SEO | ok |
-| grauer-distressed-hoodie-mit-uberschnittenen-a-609300 | USED | Titel «Hoodie «Jesus Is King» im Used-Look, grau» → «Hoodie «Jesus Is King» im Vintage-Look, grau»; Beschreibung; SEO | ok; text-sperre-belegt |
-| patchwork-wide-leg-distressed-jeans-618000 | USED | Titel «Weite Patchwork-Jeans im Used-Look» → «Weite Patchwork-Jeans im Vintage-Look»; SEO | ok |
-| herren-vintage-distressed-jeans-629400 | USED | Titel «Vintage-Jeans im Used-Look für Herren» → «Vintage-Jeans im Vintage-Look für Herren»; Beschreibung; SEO | ok; text-sperre-belegt |
-| vintage-distressed-jeansjacke-fur-herren-620000 | USED | Titel «Vintage-Jeansjacke im Used-Look für Herren» → «Vintage-Jeansjacke im Vintage-Look für Herren»; Beschreibung; SEO | ok; text-sperre-belegt |
-| vintage-patchwork-distressed-jeansjacke-fur-he-619500 | USED | Titel «Patchwork-Jeansjacke im Used-Look für Herren» → «Patchwork-Jeansjacke im Vintage-Look für Herren»; Beschreibung; SEO | ok; text-sperre-belegt |
-| distressed-fransen-weste-fur-herren-615800 | USED | Titel «Fransenweste im Used-Look für Herren» → «Fransenweste im Vintage-Look für Herren»; Beschreibung; SEO | ok; text-sperre-belegt |
-| retro-distressed-denim-jacke-mit-schulterpolst-625300 | USED | Titel «Retro-Jeansjacke im Used-Look mit Schulterpolstern» → «Retro-Jeansjacke im Vintage-Look mit Schulterpolstern»; Beschreibung; SEO | ok; text-sperre-belegt |
-| distressed-hoodie-mit-drop-shoulder-626100 | USED | Titel «Dünner Hoodie im Used-Look mit überschnittener Schulter» → «Dünner Hoodie im Vintage-Look mit überschnittener Schulter»; SEO | fehler:rueckgelesen-anders; ok |
-| bugelhose-mit-burger-stickerei-638100 | USED | Titel «Latzhose mit Stickerei im Used-Look» → «Latzhose mit Stickerei im Vintage-Look»; SEO | ok |
-| schwarze-distressed-jeans-626300 | USED | Titel «Schwarze Jeans im Used-Look» → «Schwarze Jeans im Vintage-Look» | ok |
-| vintage-slim-hosen-mit-zip-629400 | USED | Titel «Weite Jeans im Used-Look mit Waschung» → «Weite Jeans im Vintage-Look mit Waschung»; SEO | ok |
-| distressed-biker-schuhe-mit-stollen-632500 | USED | Titel «Biker-Stiefel im Used-Look mit Profilsohle» → «Biker-Stiefel im Vintage-Look mit Profilsohle»; Beschreibung; SEO | ok; text-sperre-belegt |
-| coton-sweatpants-mit-distressed-finish-601000 | USED | Titel «Weite Jogginghose im Used-Look» → «Weite Jogginghose im Vintage-Look»; SEO | ok |
-| distressed-slim-fit-jeans-606100 | USED | Titel «Slim-Fit-Jeans im Used-Look» → «Slim-Fit-Jeans im Vintage-Look»; SEO | ok |
-| distressed-overalls-622800 | USED | Titel «Weite Jeans im Used-Look für Herren, lang» → «Weite Jeans im Vintage-Look für Herren, lang»; Beschreibung; SEO | ok; text-sperre-belegt |
-| graue-cropped-jeans-603800 | USED | Titel «Weite Jeans im Used-Look für Herren» → «Weite Jeans im Vintage-Look für Herren»; SEO | ok |
-| hochtaillierte-abgenutzte-gelbe-jeansrock-620700 | USED | Titel «Jeans-Minirock im Used-Look» → «Jeans-Minirock im Vintage-Look»; SEO | ok |
-| sommer-t-shirt-kurzarm-gewaschen-abgenutzt-620700 | USED | Titel «Sommer-T-Shirt im Used-Look» → «Sommer-T-Shirt im Vintage-Look»; SEO | ok |
-| retro-distressed-bootcut-jeans-mit-invertierte-605300 | USED | Titel «Retro-Bootcut-Jeans im Used-Look mit umgeschlagenem Bund» → «Retro-Bootcut-Jeans im Vintage-Look mit umgeschlagenem Bund»; SEO | fehler:rueckgelesen-anders; ok |
-| distressed-patchwork-jeans-im-street-style-626700 | USED | Titel «Patchwork-Jeans im Used-Look» → «Patchwork-Jeans im Vintage-Look»; SEO | ok |
-| retro-distressed-damen-jeans-608400 | USED | Titel «Retro-Jeans im Used-Look für Damen» → «Retro-Jeans im Vintage-Look für Damen»; SEO | ok |
-| baggy-t-shirt-mit-rundhals-und-distressed-look-626900 | USED | Titel «Weites Rundhals-T-Shirt im Used-Look» → «Weites Rundhals-T-Shirt im Vintage-Look»; SEO | ok |
-| vintage-distressed-scimitar-jeans-fur-herren-625100 | USED | Titel «Herren-Jeans im Vintage-Used-Look» → «Herren-Jeans im Vintage-Vintage-Look»; SEO | ok |
-| retro-distressed-scythe-jeans-fur-herren-637900 | USED | Titel «Retro-Jeans im Used-Look für Herren» → «Retro-Jeans im Vintage-Look für Herren»; SEO | ok |
-| ombre-distressed-t-shirt-fur-herren-613800 | USED | Titel «T-Shirt mit Farbverlauf im Used-Look für Herren» → «T-Shirt mit Farbverlauf im Vintage-Look für Herren»; SEO | ok |
-| distressed-jeans-fur-herren-632300 | USED | Titel «Jeans im Used-Look für Herren» → «Jeans im Vintage-Look für Herren»; SEO | ok |
-| herren-vintage-distressed-bootcut-jeans-610100 | USED | Titel «Vintage-Bootcut-Jeans im Used-Look für Herren» → «Vintage-Bootcut-Jeans im Vintage-Look für Herren»; SEO | ok |
-| retro-gelb-gefarbte-distressed-jeans-fur-herre-601900 | USED | Titel «Gelb gefärbte Retro-Jeans im Used-Look für Herren» → «Gelb gefärbte Retro-Jeans im Vintage-Look für Herren»; SEO | ok |
-| vintage-distressed-jeans-fur-herren-615900 | USED | Titel «Vintage-Jeans im Used-Look für Herren, Modell 2» → «Vintage-Jeans im Vintage-Look für Herren, Modell 2»; SEO | ok |
-| loose-fit-jeans-mit-distressed-effekt-653600 | USED | Titel «Loose-Fit-Jeans im Used-Look» → «Loose-Fit-Jeans im Vintage-Look»; SEO | ok |
-| langarmshirt-aus-baumwolle-mit-kordelzug-620000 | USED | Titel «Sweatshirt mit Frosch-Print im Used-Look» → «Sweatshirt mit Frosch-Print im Vintage-Look»; SEO | ok |
-| retro-tattered-denim-shorts-fur-herren-604300 | USED | Titel «Herren-Jeansshorts im Used-Look» → «Herren-Jeansshorts im Vintage-Look»; Beschreibung; SEO | ok; text-sperre-belegt |
-| vierstufen-kaffeemuhle-835904 | RAUCH | Typ Werkzeug & Heimwerken → Raucherzubehör; Kategorie → hg-19 | ok |
-| windfester-schmuck-objektstander-294592 | RAUCH | Typ Werkzeug & Heimwerken → Raucherzubehör | ok |
-| distressed-loose-fit-baumwoll-shirt-611100 | USED | Titel «Lockeres Baumwollshirt im Used-Look» → «Lockeres Baumwollshirt im Vintage-Look»; SEO | ok |
-| elektrischer-anzundofen-fur-kokoskohle-724352 | RAUCH | Typ Gadget → Raucherzubehör | ok |
-| kristall-feuerzeughalter-mit-diamantmuster-608201 | RAUCH | Typ Aufbewahrung & Organizer → Raucherzubehör; Kategorie → hg-19-1; −aufbewahrung,organizer | ok |
+| vintage-baseball-cap-liberty-washed-schwarz | USED-TEXT | Beschreibung | ok |
+| grauer-distressed-hoodie-mit-uberschnittenen-a-609300 | USED-TEXT | Beschreibung | ok |
+| herren-vintage-distressed-jeans-629400 | USED-TEXT | Beschreibung | ok |
+| vintage-distressed-jeansjacke-fur-herren-620000 | USED-TEXT | Beschreibung | ok |
+| vintage-patchwork-distressed-jeansjacke-fur-he-619500 | USED-TEXT | Beschreibung | ok |
+| distressed-fransen-weste-fur-herren-615800 | USED-TEXT | Beschreibung | ok |
+| retro-distressed-denim-jacke-mit-schulterpolst-625300 | USED-TEXT | Beschreibung | ok |
+| distressed-biker-schuhe-mit-stollen-632500 | USED-TEXT | Beschreibung | ok |
+| distressed-overalls-622800 | USED-TEXT | Beschreibung | ok |
+| retro-tattered-denim-shorts-fur-herren-604300 | USED-TEXT | Beschreibung | ok |
+| denim-jacke-mit-rissen-fur-herren-628100 | USED | Titel «Jeansjacke für Herren mit Farbspritzern im Used-Look» → «Jeansjacke für Herren mit Farbspritzern im Vintage-Look»; SEO | ok |
 
 ## Beständig gemeldet, kein Titelbefund (beobachten, nicht umschreiben)
 
 - cap-serbien-fga66369: Inappropriate title
-- vibrierender-erdnussball-zur-muskelentspannung-745856: Adult-oriented content, Inappropriate title
 
 ## Ledger gesamt
 
-114 Produkte mit rückgelesenen Änderungen; 10 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
+115 Produkte mit rückgelesenen Änderungen; 0 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
 
 Geschriebene Titel (rückgelesen):
 
@@ -142,6 +112,7 @@ Geschriebene Titel (rückgelesen):
 - 2026-12-27 USED: «Sweatshirt mit Frosch-Print im Used-Look» → «Sweatshirt mit Frosch-Print im Vintage-Look»
 - 2026-12-27 USED: «Herren-Jeansshorts im Used-Look» → «Herren-Jeansshorts im Vintage-Look»
 - 2026-12-27 USED: «Lockeres Baumwollshirt im Used-Look» → «Lockeres Baumwollshirt im Vintage-Look»
+- 2026-12-28 USED: «Jeansjacke für Herren mit Farbspritzern im Used-Look» → «Jeansjacke für Herren mit Farbspritzern im Vintage-Look»
 
 Typ-/Tag-Korrekturen (rückgelesen):
 
@@ -197,15 +168,45 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - zigarrenschneider-gezackt-und-doppelklingig-769728: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zisha-keramik-gongfu-teetasse-tenmoku-glasur-638100: typ Küche & Bar
 
-Noch offene Beschreibungen:
+## Nachmessung (≥ 20 h nach dem Schreiben, Google live)
 
-- vintage-baseball-cap-liberty-washed-schwarz: USED
-- grauer-distressed-hoodie-mit-uberschnittenen-a-609300: USED
-- herren-vintage-distressed-jeans-629400: USED
-- vintage-distressed-jeansjacke-fur-herren-620000: USED
-- vintage-patchwork-distressed-jeansjacke-fur-he-619500: USED
-- distressed-fransen-weste-fur-herren-615800: USED
-- retro-distressed-denim-jacke-mit-schulterpolst-625300: USED
-- distressed-biker-schuhe-mit-stollen-632500: USED
-- distressed-overalls-622800: USED
-- retro-tattered-denim-shorts-fur-herren-604300: USED
+- vintage-baseball-cap-liberty-washed-schwarz: keine Google-Meldung
+- distressed-nyc-patchwork-baseball-cap-148033: keine Google-Meldung
+- baseball-cap-mit-stickerei-und-distressed-look-979137: keine Google-Meldung
+- grauer-distressed-hoodie-mit-uberschnittenen-a-609300: keine Google-Meldung
+- patchwork-wide-leg-distressed-jeans-618000: keine Google-Meldung
+- herren-vintage-distressed-jeans-629400: keine Google-Meldung
+- vintage-distressed-jeansjacke-fur-herren-620000: keine Google-Meldung
+- vintage-patchwork-distressed-jeansjacke-fur-he-619500: keine Google-Meldung
+- distressed-fransen-weste-fur-herren-615800: keine Google-Meldung
+- retro-distressed-denim-jacke-mit-schulterpolst-625300: keine Google-Meldung
+- distressed-hoodie-mit-drop-shoulder-626100: keine Google-Meldung
+- bugelhose-mit-burger-stickerei-638100: keine Google-Meldung
+- schwarze-distressed-jeans-626300: keine Google-Meldung
+- vintage-slim-hosen-mit-zip-629400: keine Google-Meldung
+- distressed-biker-schuhe-mit-stollen-632500: keine Google-Meldung
+- coton-sweatpants-mit-distressed-finish-601000: keine Google-Meldung
+- distressed-slim-fit-jeans-606100: keine Google-Meldung
+- distressed-overalls-622800: keine Google-Meldung
+- graue-cropped-jeans-603800: keine Google-Meldung
+- hochtaillierte-abgenutzte-gelbe-jeansrock-620700: keine Google-Meldung
+- sommer-t-shirt-kurzarm-gewaschen-abgenutzt-620700: keine Google-Meldung
+- retro-distressed-bootcut-jeans-mit-invertierte-605300: keine Google-Meldung
+- distressed-patchwork-jeans-im-street-style-626700: keine Google-Meldung
+- retro-distressed-damen-jeans-608400: keine Google-Meldung
+- baggy-t-shirt-mit-rundhals-und-distressed-look-626900: keine Google-Meldung
+- vintage-distressed-scimitar-jeans-fur-herren-625100: keine Google-Meldung
+- retro-distressed-scythe-jeans-fur-herren-637900: keine Google-Meldung
+- ombre-distressed-t-shirt-fur-herren-613800: keine Google-Meldung
+- distressed-jeans-fur-herren-632300: keine Google-Meldung
+- herren-vintage-distressed-bootcut-jeans-610100: keine Google-Meldung
+- retro-gelb-gefarbte-distressed-jeans-fur-herre-601900: keine Google-Meldung
+- vintage-distressed-jeans-fur-herren-615900: keine Google-Meldung
+- loose-fit-jeans-mit-distressed-effekt-653600: keine Google-Meldung
+- langarmshirt-aus-baumwolle-mit-kordelzug-620000: keine Google-Meldung
+- retro-tattered-denim-shorts-fur-herren-604300: keine Google-Meldung
+- vierstufen-kaffeemuhle-835904: keine Google-Meldung
+- windfester-schmuck-objektstander-294592: keine Google-Meldung
+- distressed-loose-fit-baumwoll-shirt-611100: keine Google-Meldung
+- elektrischer-anzundofen-fur-kokoskohle-724352: keine Google-Meldung
+- kristall-feuerzeughalter-mit-diamantmuster-608201: keine Google-Meldung

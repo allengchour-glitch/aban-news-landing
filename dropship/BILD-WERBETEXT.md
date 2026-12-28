@@ -1,8 +1,8 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T18:44:02Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T18:47:36Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5082** in 1342 Produkten
+- Medien geprüft: **5085** in 1342 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
@@ -23,7 +23,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Anti-Bell-Gerät für Hunde `15453793026433` | [69926766379393](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8959a061-2a2d-431d-9f4b-533f2eea777b.jpg) | 28 | Upgrade Smart Chip Anti False Triggering With smart | offen |
 | Gaming-Konsole Silikonhülle `15453787914625` | [69926758252929](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/11ddebed-2105-475c-9551-19d8341fcd8d.jpg) | 27 | Comfortable Hand Feeling Environmentally friendly silicone feel very | ENTFERNT |
 | Outdoor Smartwatch mit Kompass & Herzfrequenz `15523210428801` | [70759100875137](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9c845c6d-b477-42c0-8a4b-16587c747055.jpg) | 27 | Emergency call function long press the bottom button | offen |
-| Multifunktionaler Freihand-Reinigungshelfer `15477130985857` | [70317322109313](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a7dc5f0e-a74d-4c52-9acd-04c9cb1a7001_trans.jpg) | 25 | tension adjustment button upgraded panel with scraper upgrad | ENTFERNT |
+| Flachwischer mit Klemmplatte für Wischtücher `15477130985857` | [70317322109313](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a7dc5f0e-a74d-4c52-9acd-04c9cb1a7001_trans.jpg) | 25 | tension adjustment button upgraded panel with scraper upgrad | ENTFERNT |
 | Magnetische Camellien-Wimpern `15453769761153` | [69926690062721](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/686ded11-da93-44d1-89b2-a78890225659_trans.jpg) | 24 | The arc upgraded and the magnetic strip widened | offen |
 | Aufblasbare Nackenstütze `15504011231617` | [70583674536321](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e273f284-0202-4442-8616-c72997e32732_trans.jpg) | 24 | Ergonomic Design Assist relieving cervical fatigue More fitting | offen |
 | Outdoor Sport Smartwatch mit Bluetooth-Anruffunk `15523936829825` | [70771944554881](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2402260207580325900.jpg) | 24 | waterproof life without fear waterproof daily and can | offen |
@@ -78,7 +78,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Mini Saugroboter für dein Zuhause `15522243150209` | [70747137343873](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1720385250183483392.jpg) | 12 | Cleaning for the home Born for new era | offen |
 | Leichte, atmungsaktive Arbeitsschuhe für Herren `15453776216449` | [69926706905473](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/de7b84b5-9136-414a-8cce-3e126da679c4_trans.jpg) | 12 | Light tide and comfortable Fashion with you shoe | offen |
 | Smart-Armbanduhr mit Herzfrequenz- und Blutsauer `15453778411905` | [69926716244353](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7a7c63c5-36db-464a-a086-26ad34f0f8c8_trans.jpg) | 11 | GPS Outdoor sports smart watch Smart Watch Fearless | offen |
-| Smarte Helmleuchte fürs Radfahren `15453769466241` | [69926689702273](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fdfc0dfa-7ab7-41f0-b10e-03b749c90bea.jpg) | 11 | Breathable DESIGN and ventilated and comfortable summer The | ENTFERNT |
+| Velohelm mit Frontlicht, Rücklicht und Fernbedie `15453769466241` | [69926689702273](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fdfc0dfa-7ab7-41f0-b10e-03b749c90bea.jpg) | 11 | Breathable DESIGN and ventilated and comfortable summer The | ENTFERNT |
 | Wärmeweste mit Leinsamenfüllung `15453777691009` | [69926714081665](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3fef8624-ed85-4cbd-9977-ea72f57a8e7c.jpg) | 11 | Comfortable Warm Compress Friendly Fit COMFORTABLE AND WARM | ENTFERNT |
 | Langlebiges Kauspielzeug für Hunde `15453790994817` | [69926763856257](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4fc8fac9-cd38-47ae-9337-2f4561d43a66_trans.jpg) | 11 | Simulation snake pattern waist twisting and stantly activates | offen |
 | Grillabdeckung aus Oxford-Gewebe `15448959910273` | [69862680527233](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/09436e7d-1a60-47bf-8225-e236c3f372d9.jpg) | 10 | Suitable for most machines with width Please ensure | offen |
