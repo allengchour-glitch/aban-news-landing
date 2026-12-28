@@ -25533,3 +25533,4 @@ outdoor-rucksack-wasserdicht-camouflage-008320	1723895799265894400	16	21.08	ok	l
 umhangetasche-fur-herren-aus-oxford-stoff-815424	1723600556326924288	16	9.56	ok	landeseite
 ostmars-mini-entsafter-fur-frische-safte-609000	2406110147591609900	7	14.54	ok	landeseite
 rucksack-aus-echtem-rindsleder-465792	1723191421919825920	11	34.29	ok	landeseite
+roboter-hund-sparbuchse-ff4697	255AF0D2-6580-4FEA-BC20-2ABF8DB2B955	7	11.49	ok	landeseite

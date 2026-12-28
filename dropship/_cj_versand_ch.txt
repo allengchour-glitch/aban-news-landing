@@ -4008,3 +4008,5 @@ gid://shopify/Product/15523923657089	ok	Sport- und Gesundheits-Smartwatch
 gid://shopify/Product/16603336049031	ok	Smartwatch mit Herzfrequenz, SpO2 und Bluetooth
 gid://shopify/Product/16603444740487	ok	Minimalistische LED-Wandlampe für Balkon
 gid://shopify/Product/16652450857351	ok	USB-LED-Taste für Gaming-Controller
+gid://shopify/Product/16656672522631	ok	Kameratasche für Reisen
+gid://shopify/Product/16747657724295	ok	LED-Schreibtischlampe mit Sensor
