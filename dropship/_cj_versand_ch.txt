@@ -3888,3 +3888,14 @@ gid://shopify/Product/15449124209025	ok	LED-Maske aus Silikon für Gesicht und H
 gid://shopify/Product/15479450337665	ok	1080P Cloud IP Kamera
 gid://shopify/Product/15500487557505	ok	Haartrockner mit Absaugfunktion
 gid://shopify/Product/15502390591873	ok	Megapixel Wifi Aussenkamera 4K
+gid://shopify/Product/15509355299201	ok	Smartwatch mit geteiltem Display und Bluetooth-Anruf
+gid://shopify/Product/15510336176513	ok	Smartwatch mit kabellosem Laden
+gid://shopify/Product/15516060975489	ok	Smartes Fitness-Armband mit Bluetooth-Kopfhörer
+gid://shopify/Product/15517549789569	ok	Fitness-Armband mit eingebauten Kopfhörern, 2 in 1
+gid://shopify/Product/15521256276353	ok	M24 Micro Mini LED Projektor
+gid://shopify/Product/15521324106113	ok	LED-Gesichtsmaske aus Silikon, drei Stufen
+gid://shopify/Product/15522458141057	ok	Multifunktionale Smartwatch Sandelholz
+gid://shopify/Product/15523116581249	ok	Runde Smartwatch mit eingebauten Kopfhörern für Anrufe
+gid://shopify/Product/15523985883521	ok	Bluetooth-Lautsprecher «Weisser Tiger»
+gid://shopify/Product/16638824546695	ok	Smartwatch mit HD-Display, Herzfrequenz
+gid://shopify/Product/16814274806151	ok	Kamera-Rucksack aus Segeltuch
