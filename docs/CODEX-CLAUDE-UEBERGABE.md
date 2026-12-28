@@ -1,5 +1,23 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Einzelkit und Sammelpaket im Branchenvergleich
+
+GEMESSEN am 28.12.2026 im isolierten Paketbau mit Testschlüssel. Je Sprache
+enthält das Sammelpaket 19 verschiedene Branchen-PDFs. Die 5 Prompts und
+die Checkliste mit 5 Punkten sind innerhalb der Sprache gleich. Beim Vergleich
+der Prompts die erste Zeile mit dem Branchennamen ausnehmen. Die Einzelkits
+verwenden dieselben Dateien wie die jeweiligen Ordner im Sammelpaket.
+
+Die Kaufkarten und FAQ nennen jetzt diese Aufteilung. Das Beispiel in beiden
+Shops ist der bereits frei verlinkte Spickzettel aus dem Handwerksratgeber.
+GEMESSEN in 12 lokalen Chromium-Proben mit und ohne Katalogantwort.
+Keine Preisänderung, kein Kauf. Die wirtschaftliche Wirkung ist offen.
+
+Bei geändertem Lieferumfang zuerst den Paketbau gegen die Angaben prüfen
+mit `python3 -B -m unittest discover -s tools -p 'test_kit_build.py' -k branchenumfang`.
+Katalog, Export, englische Suchbeschreibung und FAQ je Sprache prüfen.
+Dann `python3 -B tools/shop_jsonld.py --pruefen` und die Kaufkästen abgleichen.
+
 ## Hauptseite nur mit geprüften Downloadpaketen
 
 GEMESSEN am 28.12.2026 im isolierten Test. Mit leerem Schlüssel meldete

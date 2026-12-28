@@ -93,6 +93,14 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Lieferumfang der Branchen-Kits
+
+GEMESSEN am 28.12.2026 am deutschen und englischen Sammelpaket.
+Je Sprache 19 verschiedene Branchen-PDFs, ein gemeinsamer Satz aus
+5 Prompts und dieselbe Checkliste. Der Shop verlinkt das kostenlose
+Handwerksbeispiel aus dem jeweiligen Ratgeber.
+[Prüfung und Abgleich](docs/CODEX-CLAUDE-UEBERGABE.md#einzelkit-und-sammelpaket-im-branchenvergleich).
+
 ## Codex · Paketprüfung vor Veröffentlichung
 
 GEMESSEN am 28.12.2026 im lokalen Wiederanlauf. Bei fehlendem Schlüssel

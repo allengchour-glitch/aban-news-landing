@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import shutil
 import subprocess
@@ -459,6 +460,55 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     bauen(eins, bundle)
                 self.assertEqual(archiv.read_bytes(), vorher)
+
+    def test_branchenumfang_in_beiden_shops(self):
+        # Echte Katalogauswahl, Test-PDFs und der gemeinsame Textsatz ohne Netzzugriff.
+        for lang, suffix, seite, umfang, gemeinsam in (
+            ('de', '', 'shop.html', '19 Branchen-PDFs', 'dieselben 5 Prompts'),
+            ('en', '-en', 'en/shop.html', '19 industry PDFs', 'same 5 prompts'),
+        ):
+            with self.subTest(lang=lang):
+                katalog = json.loads((ROOT / 'data' / f'kit-catalog{suffix}.json').read_text())
+                produkte = [p for p in katalog if p.get('available', True) and not p.get('standalone')]
+                [bundle] = [p for p in produkte if p.get('bundle')]
+                branchen = [p['slug'] for p in produkte if not p.get('bundle')]
+                self.assertEqual(len(branchen), 19)
+                for slug in branchen:
+                    demo_branche(self.root, slug, lang)
+                ziel = self.root / lang
+                ziel.mkdir()
+                with patch.object(produktbau, 'REPO', self.root), patch.dict(sys.modules, {'gemini_text': None}), \
+                     redirect_stdout(io.StringIO()):
+                    bau.build_for(self.katalog(lang, produkte), lang, 'nur-demo', ziel)
+                texte, listen = set(), set()
+                with zipfile.ZipFile(ziel / (bau.dl_hash(bundle['slug'], 'nur-demo') + '.zip')) as z:
+                    self.assertEqual(sum(n.endswith('.pdf') for n in z.namelist()), len(branchen))
+                    for slug in branchen:
+                        titel, text = z.read(slug + '/prompts.md').decode().split('\n', 1)
+                        self.assertNotRegex(titel, r'(?i)erprobte|proven')
+                        self.assertEqual(re.findall(r'^(\d+)\. \*\*', text, re.M), list('12345'))
+                        liste = z.read(slug + '/checkliste.md')
+                        self.assertEqual(len(re.findall(rb'^- \[ \] ', liste, re.M)), 5)
+                        texte.add(text)
+                        listen.add(liste)
+                self.assertEqual((len(texte), len(listen)), (1, 1))
+                self.assertIn(umfang, bundle['desc'])
+                self.assertIn(gemeinsam, bundle['desc'])
+                html = (ROOT / seite).read_text()
+                # Nur den bereits im passenden Ratgeber frei verlinkten Spickzettel zeigen.
+                probe = '/' + produktbau.branchen_pdf('handwerker', lang).as_posix()
+                ratgeber = (ROOT / seite).with_name('ki-fuer-handwerker.html').read_text()
+                self.assertIn(f'href="{probe}"', ratgeber)
+                self.assertIn(f'href="{probe}"', html)
+                self.assertFalse(re.search(r'(?i)(?:erprobte|proven) (?:copy-paste )?prompts', html))
+                daten = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+                [suchliste] = [d for d in map(json.loads, daten) if d.get('@type') == 'ItemList']
+                angaben = {z['item']['name']: z['item']['description'] for z in suchliste['itemListElement']}
+                export = json.loads((ROOT / 'data' / f'shop-products{suffix}.json').read_text())
+                karten = {p['slug']: p['desc'] for p in export}
+                for p in produkte:
+                    self.assertEqual(angaben[p['title']], p['desc'])
+                    self.assertEqual(karten[p['slug']], p['desc'])
 
     def test_katalogtitel_spickzettel_und_wiederanlauf_beider_sprachen(self):
         kits = self.root / 'downloads/kits'
