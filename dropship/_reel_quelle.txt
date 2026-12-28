@@ -836,3 +836,4 @@ CJQB202605001AZ	2026-12-28	vorrat	540	ready	schwach<720
 CJNSSYCS02870-Pink-M	2026-12-28	vorrat	540	anderes-produkt	schwach<720
 CJLY196507601AZ	2026-12-28	vorrat	540	fremdmarke	schwach<720
 CJLY189600901AZ	2026-12-28	vorrat	540	schnitt-3	schwach<720
+CJLY182277701AZ	2026-12-28	vorrat	720	ready	
