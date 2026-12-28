@@ -12,7 +12,7 @@ const DATEIEN = ['recht_sperre.mjs', 'recht_sperre_test.mjs', 'text_sauber.mjs',
 const vonMain = (f) => execFileSync('git', ['show', 'origin/main:automation/lib/' + f], { cwd: REPO, encoding: 'utf8', maxBuffer: 2e7, stdio: ['ignore', 'pipe', 'ignore'] });
 
 async function selbsttest(modul) {
-  const { rechtTor, namensMaengel, textSauber, babyTor } = await import(modul), rot = []; let n = 0;
+  const { rechtTor, namensMaengel, textSauber, babyTor, layoutTor } = await import(modul), rot = []; let n = 0;
   const ok = (name, x) => { n++; if (!x) rot.push(name); };
   ok('verbotene Ware mit Kennung und Grund', /^laserpointer: /.test(rechtTor({ titel: 'Laserpointer mit USB-Ladefunktion' })) && /^helm: /.test(rechtTor({ titel: 'Velohelm für Erwachsene' })) && /^ipl: /.test(rechtTor({ titel: 'IPL-Haarentfernungsgerät für Damen' })));
   ok('eindeutiges Wort im Text zählt auch', /^radarwarner: /.test(rechtTor({ titel: 'Anzeige fürs Auto', text: '<p>Funktioniert als Radarwarner.</p>' })));
@@ -22,6 +22,16 @@ async function selbsttest(modul) {
     ok('Babyware ohne Prüfbericht gesperrt, mit Kennung', K.sperre.every(x => /^baby-[a-z]+: /.test(babyTor(x)) && rechtTor({ titel: x }) !== '') && /^baby-schnuller: /.test(rechtTor({ titel: 'Schnullerkette mit Holzperlen' })));
     ok('Babyzubehör, Tier- und Puppenware bleiben frei', K.frei.every(x => babyTor(x) === '') && rechtTor({ titel: 'Babyflaschenbürste 7-in-1' }) === '' && babyTor() === '' && babyTor(null) === '');
   }
+  {
+    const l = (cjName, varianten = [], titel = 'Gaming-Tastatur') => layoutTor({ titel, cjName, varianten });
+    ok('Tastatur nur mit fremden Tasten gesperrt', /^layout-fremd: /.test(l('AK-600 gaming keyboard', ['AK-600 Russian Version'])) && l('colorful luminous gaming mouse keyboard Russian keyboard', ['B']) !== '' && l('Wireless Keyboard Arabic Letters', ['Black', 'White']) !== '' && l('Keyboard, Russian', ['Black']) !== '' && l('Mini keyboard', ['Black Hebrew', 'White Hebrew']) !== '');
+    ok('… auch über rechtTor', /^layout-fremd: /.test(rechtTor({ titel: 'Gaming-Tastatur mit Licht', cjName: 'Gaming keyboard', varianten: ['Russian Version'] })));
+    ok('eine rein lateinische Ausführung genügt', l('Gaming keyboard', ['Black Russian', 'Black English']) === '' && l('Russian keyboard', ['Black Russian', 'Black US']) === '');
+    ok('beide Schriften auf den Tasten = fremd', l('English Russian Keyboard', ['Black']) !== '' && l('Gaming keyboard', ['Black English Russian', 'White English Russian']) !== '' && l('Russian keyboard', ['English Russian black', 'white']) !== '');
+    ok('Ausführungen ohne Sprache bleiben', l('Gaming keyboard', ['Black', 'White Russian']) === '' && l('Gaming keyboard', []) === '');
+    ok('Stil ist keine Beschriftung', l('Japanese style keyboard pad', ['Japanese style A', 'Japanese cherry B']) === '');
+    ok('nur Tastaturen', layoutTor({ titel: 'Lesebuch', cjName: 'Russian version book', varianten: ['Russian'] }) === '' && layoutTor() === '' && layoutTor({ titel: 'Tastatur', varianten: [null, undefined] }) === '');
+  }
   ok('Regel fällt aus → Sperre statt Durchlass', /^regel-fehler/.test(rechtTor({ titel: { toString() { throw new Error('kaputt'); } } })));
   ok('englische Wörter genannt, jedes einmal', namensMaengel('Silk-Schal aus Silk').join() === 'englische Wörter: Silk' && namensMaengel('Sandalen mit Chunky Heel')[0]?.startsWith('englische Wörter: '));
   ok('Wirkversprechen genannt', namensMaengel('Maske gegen Falten').includes('Wirkversprechen im Titel'));
@@ -29,7 +39,7 @@ async function selbsttest(modul) {
   const t = textSauber('<p>Das Printed Lace-Patchwork V-Neck Long-Sleeve Dress ist ein elegantes Kleid.</p><ul><li>Fischmaul</li></ul>', { typ: 'Damenmode' });
   ok('Text gesäubert', !/Printed|V-Neck/.test(t) && !/Fischmaul/.test(t) && /<ul>/.test(t));
   ok('leerer oder fehlender Text bleibt unverändert', textSauber('') === '' && textSauber(null) === null && textSauber('<p>Ein Kissen aus Leinen für das Sofa.</p>') === '<p>Ein Kissen aus Leinen für das Sofa.</p>');
-  for (const f of ['cj_category_fill.mjs', 'cj_sku_import.mjs', 'cj_trending_import.mjs']) { const q = fs.readFileSync(path.join(REPO, 'automation', f), 'utf8'); ok(f + ' ruft Tor und Reinigung auf', /if\s?\(rg\)\s?\{ console\.log\('  ⛔ skip\(recht-tor\) pid='/.test(q) && /textSauber\(g\.html/.test(q)); }
+  for (const f of ['cj_category_fill.mjs', 'cj_sku_import.mjs', 'cj_trending_import.mjs']) { const q = fs.readFileSync(path.join(REPO, 'automation', f), 'utf8'); ok(f + ' gibt CJ-Name und Ausführungen ans Tor', /rechtTor\(\{ ?titel: ?title, [^;]*cjName: ?[^;]*productNameEn[^;]*varianten: ?\([^;]*variants[^;]*\}\)/.test(q)); ok(f + ' ruft Tor und Reinigung auf', /if\s?\(rg\)\s?\{ console\.log\('  ⛔ skip\(recht-tor\) pid='/.test(q) && /textSauber\(g\.html/.test(q)); }
   // 28.12.2026: die zwei Reserve-Importer (Handstart). Tor eingebaut, wirksam (continue) und VOR dem Anlegen
   for (const [f, anlegen] of [['cj_gaps_import.mjs', 'sgql(stok, SET, { input })'], ['premium_import.mjs', "SET, { input }"]]) {
     const q = fs.readFileSync(path.join(REPO, 'automation', f), 'utf8'), tor = q.search(/const rg = rechtTor\(\{ titel: (title|name), text: [^;]+\}\); if \(rg\) \{ console\.log\([^\n]*skip\(recht-tor\)[^\n]*continue; \} \}/);
