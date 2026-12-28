@@ -13,7 +13,7 @@ const knopf=(text,klick)=>{
 export function pruefeOrt(o){
  if(!o||!Number.isInteger(o.city)||o.city<0||o.city>4095||typeof o.art!=='string'||!Object.hasOwn(arten,o.art))return null
  const {city,art,x,y,z}=o
- if(art!=='karte'&&art!=='ego'&&art!=='figur')return {city,art}
+ if(art==='geschichte'&&x==null||!['karte','ego','figur','geschichte'].includes(art))return {city,art}
  if(![x,y,z].every(n=>Number.isFinite(n)&&Math.abs(n)<=20000))return null
  const ort={city,art,x:runde(x),y:runde(y),z:runde(z)}
  if(art!=='karte'){
