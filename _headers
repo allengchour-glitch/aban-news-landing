@@ -107,6 +107,10 @@
   Cache-Control: private, no-store
   Cloudflare-CDN-Cache-Control: no-store
 
+/js/kit-download.js
+  Cache-Control: private, no-store
+  Cloudflare-CDN-Cache-Control: no-store
+
 /js/checkout-config.js
   Cache-Control: private, no-store
   Cloudflare-CDN-Cache-Control: no-store

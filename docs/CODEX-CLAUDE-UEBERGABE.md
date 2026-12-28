@@ -1,5 +1,35 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## ZIP beim Herunterladen prüfen
+
+GEMESSEN am 28.12.2026 im lokalen Chromium mit Testdaten nach erfolgreicher
+Vorprüfung. Deutsch und Englisch, jeweils bei 320, 390 und 1440 Pixeln.
+Sechsmal wurde eine HTML-Fehlerseite als ZIP gespeichert. Nach sechs
+404-Antworten blieb der Download als bereit markiert.
+
+`js/kit-download.js` prüft beim Klick den einzigen Dateiabruf auf Status,
+Dateityp und ZIP-Struktur. Bei einem Fehler verschwindet der Link.
+„Download erneut prüfen“ prüft die Bestellung neu. Der Download braucht
+einen weiteren Klick. Kein automatischer Wiederholungsversuch. Wer die
+Datei bereits geladen hat, kann sie eine Minute lang aus dem Browser
+erneut speichern. Ohne Skript oder Blob-Unterstützung bleibt der direkte
+Download mit der bisherigen Vorprüfung verfügbar.
+
+GEMESSEN nach der Änderung. Alle zwölf Fehlerfälle blieben ohne Download.
+Nach erneuter Prüfung und in sechs direkten Erfolgsfällen waren die
+Testdateien bytegleich. Sechs Tastaturproben bestanden. Mit Testschlüssel
+gebaut und simulierten Zahlungsantworten liessen sich alle 52 Pakete
+unverändert übergeben. QUELLE [Stripe-Leselauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52375870284).
+Stripe bestätigte 32 deutsche und 20 englische Kaufziele mit Paket,
+Einmalpreis und Rückkehrseite. Keine Kundenzahlung oder Zustellung geprüft.
+Ein Liveausfall und die wirtschaftliche Wirkung sind nicht belegt.
+
+Bei Störungen zuerst Status und Dateityp sowie die Paketquelle prüfen.
+Der Bau erzeugt ZIPs ohne Archivkommentar und prüft den Inhalt.
+Gegenprobe mit `node functions/_kit_download.test.mjs` und
+`node functions/_kit_cache.test.mjs`. Nach der Korrektur die ursprüngliche
+Rückkehrseite verwenden. Keine Bestellkennung oder Downloadadresse teilen.
+
 ## Schulden-Plan im Einzelpaket und Finanz-Kompass
 
 GEMESSEN am 28.12.2026 in Chromium mit erfundenen Einträgen. Bei leerem
