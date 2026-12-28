@@ -14,19 +14,29 @@
 - **Regel im Import:** `automation/data/bildmarken_regel.json` fragt jetzt auch nach nachgeahmten Luxusmustern und nach Marken im Hintergrund (`lib/bild_frage.mjs`, Selbsttests 298/298 und 25/25).
 
 ## 2026-12-28 · ⚖️ «M (80–100 kg)» meinte 40–50 kg: chinesische Pfund im deutschen Text
-- **Gemessen:** CJ übersetzt 斤 (Jin, 0.5 kg) mit «kg». 28 Kleider-Texte nannten doppelt so viel Körpergewicht, 7 weitere (Tierpullover, Badregal, Einkaufsroller) schrieben «Jin» oder «Catties» ganz ohne Umrechnung. Eine Kundin mit 60 kg fand so keine Grösse.
+- **Gemessen:** CJ übersetzt 斤 (Jin, 0.5 kg) mit «kg». 16 Kleider-Texte nannten so das doppelte Körpergewicht, 19 weitere (Kleider, Tierpullover, Badregal, Einkaufsroller) schrieben «Jin» oder «Catties». Eine Kundin mit 60 kg fand so keine Grösse.
 - **Regel** `automation/jin_gewicht.py` (täglich im Aufseher, `SCHARF=1`): vergleicht jede Spanne mit dem üblichen Gewicht der Grösse davor; die kleinste Grösse entscheidet; ohne Grösse «unklar» → nur Meldung, Entscheid von Hand in `automation/data/jin_gewicht.json`. 35 Texte berichtigt, live nachgelesen, 0 Fehler, Rückweg `--zurueck`.
 - **Zwei Fallen, beide erst beim Nachsehen gefunden:** (1) Geschütztes Trennzeichen U+2011: «5‑10 Jin» wäre «5‑5 kg» geworden. (2) Ein Handentscheid «halbieren» gilt sonst bei jedem Lauf wieder → er ist jetzt an die Original-Zahlen gebunden. **Lehre:** Nach jedem Schreiblauf denselben Probelauf noch einmal; er muss «nichts zu tun» sagen.
 
+## 2026-12-28 · 📏 Auswahlwerte: falsche Einheiten, fremde Länderfassungen, verschluckte Bedeutung; der nächtliche Auswahl-Lauf übersprang still 290 Artikel
+- **🎨 Fehlende Farb- und Grössenwahl:** Der nächtliche Lauf auf GitHub (`auswahl-lauf.yml`, `main`) schrieb am 22.12. noch 341 Artikel, am 27.12. noch 46; 290 bis 330 je Nacht übersprang er mit «KI-Dienst nicht erreichbar» und meldete trotzdem «success». Ampel «AUSWAHL-LAUF» (`auswahl_lauf_wache.py`) misst jetzt übersprungen gegen geschrieben. Ersatz ohne bezahlte KI: Rohdaten bei CJ holen, eine Sitzung übersetzt, eine zweite Person liest gegen (Workflow `etiketten-uebersetzen`, Ablauf `dropship/auswahl-etiketten-2812/LIESMICH.md`).
+- **📏 Einheit vom Artikel her denken:** «32 g» war Speicher (32 GB), «3050cm» ein Kissen 30×50 cm, «384041 mm» ein Uhrenband 38/40/41 mm, «2million» 2 Megapixel. 51 Auswahlen per Regel berichtigt (`einheiten_wache.py`, läuft täglich), 17 von Hand mit CJ-Text und Bild.
+- **🌍 Fremde Länderfassungen:** russische, arabische, japanische oder südostasiatische Fassungen standen zur Wahl (Tastaturen, Router, Uhren, GPS-Sender). 22 Produkte, 55 Varianten entfernt, offene Bestellungen vorher geprüft, Sicherung `dropship/chinesische-fassung/`. Dieselbe Regel sperrt den Import (`lib/stecker_ch.mjs ohneChinesisch`). Ausnahme: Bücher, Planer, Karten, bei denen die Sprache die Ware ist.
+- **🔢 «Modell 1, 2, 3» darf keine Bedeutung verschlucken:** «AirPods 1 2 / AirPods Pro 3» und «MSATA 30/60/120» wären nummeriert worden. Passform und Kapazität werden nie nummeriert (`BEDEUTUNG` in `auswahl_werte.py`). 1'421 aktive Artikel tragen so eine Nummernwahl, 142 davon Technik: CJ-Etiketten nachlesen, sobald die Ernte fertig ist.
+- **⚖️ Doppelte Länge zum selben Preis und Gewicht ist nicht glaubhaft:** Kunstleder «1 m bis 4 m» wog 520 bis 560 g, «1x-1M bis 12x-1M» (Muster 1 bis 12) stand als «1 bis 12 Stück» für je CHF 21.90 im Shop. `mass_unbelegt()` hält jetzt an, 63 Artikel im Bestand sind so.
+- **Einzelfälle:** «DDR4 RAM» war DDR3 (passt nicht in denselben Steckplatz), ein «Hoodie 4 bis 6 Jahre» war ein Baby-Set 73 bis 100, ein «USB-Adapter» ein USB-Stick, zwei Geräte bestellten einen unklaren Stecker (jetzt EU).
+- **📦 Lieferumfang:** 353 Texte belegt, 51 unklar, 168 nicht prüfbar; alle 12 gemeldeten Widersprüche von Hand gelesen, keiner war echt.
+- **Lehre:** Ein übersetzter Wert ist erst richtig, wenn jemand weiss, WAS der Artikel ist. Titel, Lieferantenname, Preis und Gewicht gehören neben jedes Etikett.
+
 ## 2026-12-28 · 🧺 Kategorien mit fremder Ware, Leder, das keines ist, Umlaute, tote Links, Baby-Ware ohne Prüfbericht
-- **🧺 «Enthält» ist ein Teilwort:** 16 Kategorien zogen fremde Ware, weil Shopifys Regel `TITLE CONTAINS` keine Wortgrenze kennt («Katze» in «Katzenauge»). Regeln umgebaut (`kollektion_regeln_2812.py`), Wächter `kollektion_teilwort_wache.py` meldet neue.
+- **🧺 «Enthält» ist ein Teilwort:** 16 Kategorien zogen fremde Ware, weil Shopifys Regel `TITLE CONTAINS` keine Wortgrenze kennt («Katzen» in «Katzenauge-Nagellack», «ssd» in «stossdämpfend»). Regeln umgebaut (`kollektion_regeln_2812.py`), Wächter `kollektion_teilwort_wache.py` meldet neue.
 - **🐾 Warengruppe aus dem Titel, in beide Richtungen:** 209 Artikel in der falschen Gruppe. Tierartikel standen ausserhalb von Haustierbedarf, und Kissen, Kränze oder Etuis mit Tiermotiv standen darin. Regel `automation/data/tier_typ_regel.json`, dieselbe in Importer (`lib/tier_typ.mjs`) und Heiler (`tier_typ_heilen.py`), 86 Tests.
 - **👜 «Leder» im Titel, Kunstleder im Datenblatt:** 184 Titel berichtigt (`material_widerspruch.py`, zweite Quelle CJ-Materialfeld).
 - **🔤 Wörter ohne Umlaut** («fur», «verfugbar»): 264 Texte, Wächter `umlaut_fehlt_heilen.py` + Import-Regel `lib/umlaut_fehlt.mjs`.
 - **🔗 88 Texte mit totem Link:** Frühere Textläufe hatten Wörter IN Linkadressen ersetzt. Werkzeug `produkt_links_heilen.py`; Textläufe dürfen Adressen nie anfassen.
 - **👶 19 Baby-Artikel ohne Prüfbericht** (Badesitz, Trage, Beissring, Schnuller) auf Entwurf, Tag `baby-sicherheit-nicht-live`; dieselbe Regel sperrt den Import (`baby_sicherheit.py`, `babyTor`).
-- **🧾 Beleg-Tor:** Eigenschaften im Text («wasserdicht», «hypoallergen») nur mit Beleg im CJ-Datenblatt (`lib/beleg_tor.mjs`, 74 Tests).
-- **💎 Suche nach teurer CJ-Ware** (`cj_ersatz_premium.py`, nur lesen): 1'015 Artikel angesehen, keiner jetzt importwürdig (kein Lager in der EU, lange Lieferzeit oder Marge zu dünn).
+- **🧾 Beleg-Tor:** Eigenschaften im Text («100 % Seide», «maschinenwaschbar», «leiser Betrieb») nur mit Beleg im CJ-Datenblatt (`lib/beleg_tor.mjs`, 74 Tests).
+- **💎 Suche nach teurer CJ-Ware** (`cj_ersatz_premium.py`, nur lesen): 1'015 Artikel ab USD 80, davon 32 mit Fracht nachgerechnet; vorerst nichts importieren. Grund: 1'287 aktive Artikel ab CHF 100 sind schon da, aber von 65 verkauften Artikeln kostete einer so viel (Median CHF 24.90). Bericht `dropship/premium-2812/BERICHT.md`; die Rohdaten mit Einkaufspreisen wieder aus dem Repo genommen.
 - **💳 Meta One:** vom Betreiber am 28.12. gekündigt, läuft bis 24.01.2027; Messung und Karte entfernt.
 
 ## 2026-12-28 · 🛑 Import stand vier Tage: Google-Bildprüfung ohne Guthaben, und die Notbremse machte daraus einen stillen Zustand
@@ -25906,7 +25916,8 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 - 2026-12-23 · 🔤 **Titel mit ae/oe/ue («Umhaengetasche») → Umlaute, täglicher Wächter `titel_sonderzeichen.py`.** Journal 23.12. 🔤
 - 2026-12-21 · 🌙 **Spätrunde: Limit-Stopp/Wiederaufnahme (Halbfertiges sieht Codex nicht), Suchtexte Welle 1 (3'000), Musik Suno+Mixkit, CJ-Reserve im Schatten (scharf ab 23.12.), Overlay 38/52, Teppich «Weihnachten» war Spinnennetz → Variantenbild prüfen.** Journal 21.12. 🌙
 
-## 📚 Index-Archiv: 3 Einzeilen vom 21./27.12.2026 (🔑 ⏱️ 🎞️), aus CLAUDE.md verschoben 28.12.2026 (Platz für ⚖️ 👜 🧺, Index > 70 KB; Verschiebe-Liste: + 🔑 21.12., ⏱️ 27.12., 🎞️ 27.12.)
+## 📚 Index-Archiv: 4 Einzeilen vom 21./27.12.2026 (🔑 ⏱️ 🎞️ 🔢), aus CLAUDE.md verschoben 28.12.2026 (Platz für ⚖️ 👜 🧺, Index > 70 KB; Verschiebe-Liste: + 🔑 21.12., ⏱️ 27.12., 🎞️ 27.12., 🔢 27.12. für 📏)
+- 2026-12-27 · 🔢 **Reel-Nachschub stand 3 Tage: 71 % der Produkte ohne lesbare CJ-Nummer wortlos übersprungen, Gratis-Fragen hingen an der Punkte-Reserve → `cj_pid_aufloesen.py` + `taktGratis`; stilles `continue` zählt mit, voller Planer beweist keinen Nachschub.** Journal 27.12. 🔢
 
 - 2026-12-27 · 🎞️ **Lieferanten hängen denselben Film an mehrere Produkte (12 von 13 Beiträgen zeigten das falsche Motiv) → Tore gleicher Film/anderes Produkt; Reels tragen jetzt Produktbild + Preis (`reel/produktkarte.py`); Metricool-PUT gibt eine NEUE Nummer.** Journal 27.12. 🎞️
 - 2026-12-27 · ⏱️ **Schranke: alle warteten auf Platz 1, Platz 2 war frei; Termine mit Datum gehören in `automation/termine.json` (läuft im Aufseher), nicht in die Sitzung.** Journal 27.12. ⏱️

@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""einheiten_wache.py — falsch gelesene Einheiten in Auswahlwerten («32 g» Speicher, «3050cm», «384041 mm») (28.12.2026)
+
+ANLASS (gemessen 28.12.2026 über 67'175 aktive Artikel): Rund 45 Artikel zeigten in der Auswahl eine Einheit, die es nicht gibt. «32G» wurde beim Übersetzen
+zu «32 g» (USB-Stick, SSD, MP3-Player, Kamerakarten), «30*50cm» verlor das Mal-Zeichen («3050cm»), «38/40/41mm» den Schrägstrich («384041 mm»).
+
+REGELN (jede nur mit Beleg im Titel oder in der Schreibweise, sonst bleibt der Wert stehen):
+  speicher   Zahl aus der Speicherreihe + «g/G» → GB, nur bei Titeln mit Speicher/Kamera/Player/Uhr/Tablet. «4G»/«5G» nur, wenn die Liste noch andere
+             Speichergrössen führt (sonst ist es der Mobilfunk).
+  kissen     vier Ziffern + cm = zwei runde Kissenmasse (30–90) → «30×50 cm»; sechs Ziffern + cm = zwei Masse von 100 bis 300 → «132×160 cm»
+  uhr        Folge aus Apple-Watch-Grössen + mm → «38/40/41 mm»
+Heisst die Option «Gewicht/Volumen/Inhalt» und sind alle Werte Speichergrössen, heisst sie danach «Speicher».
+
+  python3 automation/einheiten_wache.py                 Probe (liest /tmp/anschluss_katalog.jsonl, sonst EXPORT=…)
+  SCHARF=1 … | --zurueck | --selbsttest                 Sicherung dropship/_einheiten_vorher.jsonl
+Wer startet DICH? fixer_keepalive.sh, täglich mit SCHARF=1. Vor jedem Schreiben wird live neu gelesen, danach zurückgelesen.
+"""
+import json, os, re, sys, time
+HIER = os.path.dirname(os.path.abspath(__file__)); REPO = os.environ.get("REPO") or os.path.dirname(HIER)
+sys.path.insert(0, HIER)
+EXPORT = os.environ.get("EXPORT", "/tmp/anschluss_katalog.jsonl"); SICHER = os.path.join(REPO, "dropship", "_einheiten_vorher.jsonl")
+SP_TITEL = re.compile(r"\bssd\b|usb-?\s?stick|speicher|mp3|mp4|flash|festplatte|\bram\b|kamera|camcorder|recorder|diktier|tablet|tv-box|smartwatch|smartphone|dashcam|konsole|aufnahmeger", re.I)
+SP_ZAHL = r"(?:4|8|16|32|64|128|256|512|1024|60|120|240)"
+SP = re.compile(rf"(?<![\w.,×])({SP_ZAHL}) ?g(?=$|[\s·,)/+-])", re.I)
+RAM = re.compile(r"^([1-9]|1[0-6]) (?=(?:16|32|64|128|256|512) ?gb?\b)", re.I)          # «2 16g Schwarz» = 2 GB Arbeitsspeicher + 16 GB
+MPIX = re.compile(r"(?<![\d.,])(\d{1,2}) ?millions?(?: pixels?)?\b(?!en)", re.I)
+UHR = re.compile(r"(?<!\d)((?:38|40|41|42|44|45|46|49){2,4}) ?mm\b", re.I)
+KISSEN = re.compile(r"(?<![\d.,×x])([3-9][05])([3-9][05]) ?cm\b", re.I)
+GROSS = re.compile(r"(?<![\d.,×x])([12]\d\d)([12]\d\d) ?cm\b", re.I)
+
+
+def neu(titel, werte):
+    """{alt: neu} für die Werte einer Option."""
+    aus = {}; sp_ok = bool(SP_TITEL.search(titel or ""))
+    andere = {m[1] for w in werte for m in SP.finditer(w)} | {m[1] for w in werte for m in re.finditer(rf"(?<!\d)({SP_ZAHL}) ?gb\b", w, re.I)}
+    for w in werte:
+        n = UHR.sub(lambda m: "/".join(re.findall(r"\d\d", m[1])) + " mm", w)
+        n = KISSEN.sub(r"\1×\2 cm", n); n = GROSS.sub(r"\1×\2 cm", n)
+        if sp_ok:
+            n = RAM.sub(r"\1 + ", n); n = MPIX.sub(r"\1 MP", n)
+            n = SP.sub(lambda m: m[0] if m[1] == "4" and not (andere - {"4"}) else f"{m[1]} GB", n)
+        if n != w:
+            aus[w] = n
+    return aus
+
+
+def plan(titel, optionen):
+    """optionen = [{name, values}] → [(Name, neuer Name, {alt: neu})]; Zusammenfallen zweier Werte → Option bleibt unverändert."""
+    P = []
+    for o in optionen or []:
+        a = neu(titel, o["values"])
+        if not a:
+            continue
+        fertig = [a.get(w, w) for w in o["values"]]
+        if len({x.lower() for x in fertig}) != len(fertig):
+            continue
+        name = o["name"]
+        if name in ("Gewicht", "Volumen", "Inhalt", "Grösse") and all(re.fullmatch(rf"{SP_ZAHL} GB|Kein Speicher|Ohne Karte", x.replace("16GB", "16 GB")) for x in fertig):
+            name = "Speicher"
+        P.append((o["name"], name, a))
+    return P
+
+
+def lesen():
+    for l in open(EXPORT, encoding="utf-8"):
+        p = json.loads(l)
+        if p.get("status", "ACTIVE") != "ACTIVE" or not p.get("options"):
+            continue
+        yield p["id"], p["title"], [{"name": o["name"], "values": o.get("values") or [v["name"] for v in o.get("optionValues", [])]} for o in p["options"]]
+
+
+def setzen(gql, pid, name_alt, name_neu, abb):
+    """Eine Option live umbenennen → 'ok' | Grund."""
+    p = gql("query($i:ID!){product(id:$i){id title status options{id name optionValues{id name}}}}", {"i": pid})["product"]
+    o = next((x for x in (p or {}).get("options", []) if x["name"] == name_alt), None)
+    if not o or p["status"] != "ACTIVE":
+        return "live anders"
+    upd = [{"id": v["id"], "name": abb[v["name"]]} for v in o["optionValues"] if v["name"] in abb]
+    if not upd and name_alt == name_neu:
+        return "live nichts zu tun"
+    with open(SICHER, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "id": pid, "titel": p["title"], "option": o, "neu": [name_neu, abb]}, ensure_ascii=False) + "\n")
+    r = gql("mutation($p:ID!,$o:OptionUpdateInput!,$u:[OptionValueUpdateInput!]){productOptionUpdate(productId:$p,option:$o,optionValuesToUpdate:$u,variantStrategy:LEAVE_AS_IS){userErrors{field message}}}",
+            {"p": pid, "o": {"id": o["id"], "name": name_neu}, "u": upd})["productOptionUpdate"]
+    if r["userErrors"]:
+        return "FEHLER " + r["userErrors"][0]["message"][:100]
+    q = gql("query($i:ID!){product(id:$i){options{id name optionValues{name}}}}", {"i": pid})["product"]["options"]
+    x = next((y for y in q if y["id"] == o["id"]), None); soll = [abb.get(v["name"], v["name"]) for v in o["optionValues"]]
+    return "ok" if x and x["name"] == name_neu and sorted(v["name"] for v in x["optionValues"]) == sorted(soll) else "RÜCKLESEN ABWEICHEND"
+
+
+def selbsttest():
+    F = 0
+
+    def ok(n, ist, soll):
+        nonlocal F
+        if ist != soll:
+            F += 1; print("FEHLER", n, "\n  ist ", ist, "\n  soll", soll)
+    ok("USB-Stick", neu("USB-Stick in Roboterform", ["4 g", "8 g", "64 g"]), {"4 g": "4 GB", "8 g": "8 GB", "64 g": "64 GB"})
+    ok("SSD", plan("M.2 NGFF SSD", [{"name": "Gewicht", "values": ["120 g", "60 g"]}]), [("Gewicht", "Speicher", {"120 g": "120 GB", "60 g": "60 GB"})])
+    ok("Kamerakarte im Text", neu("Drehbare 2K-Kamera", ["Weiss 32g", "Weiss 4K-128G", "Mit 64G Speicher"]), {"Weiss 32g": "Weiss 32 GB", "Weiss 4K-128G": "Weiss 4K-128 GB", "Mit 64G Speicher": "Mit 64 GB Speicher"})
+    ok("Mobilfunk 4G bleibt", neu("Solarkamera", ["WLAN", "4 g", "4G Version"]), {})
+    ok("Mobilfunk neben Speicher", neu("4G-Kamera", ["2.4G WLAN", "EU-4G-3 Million", "4G"]), {"EU-4G-3 Million": "EU-4G-3 MP"})
+    ok("Arbeitsspeicher + Speicher", neu("Smartwatch", ["2 16g Schwarz", "4 64G Silber"]), {"2 16g Schwarz": "2 + 16 GB Schwarz", "4 64G Silber": "4 + 64 GB Silber"})
+    ok("zweite weisse Kamera ist kein Arbeitsspeicher", neu("Überwachungskamera", ["Weiss 2 32G"]), {"Weiss 2 32G": "Weiss 2 32 GB"})
+    ok("Megapixel", neu("Überwachungskamera", ["2million-8G set", "2 Millionen Pixel"]), {"2million-8G set": "2 MP-8 GB set"})
+    ok("Gramm bleibt Gramm", neu("UV-Harzkleber, 10 bis 100 g", ["60 g", "120 g"]), {})
+    ok("Küchenwaage mit Speicherfunktion? Titel entscheidet", neu("Kissen aus Velours", ["8 g"]), {})
+    ok("Apple Watch", neu("Armband für Apple Watch", ["384041 mm", "42444549mm Titan Armband"]), {"384041 mm": "38/40/41 mm", "42444549mm Titan Armband": "42/44/45/49 mm Titan Armband"})
+    ok("echte Millimeter bleiben", neu("Schraube", ["3840 mm lang", "4000 mm", "450 mm", "45 mm"]), {"3840 mm lang": "38/40 mm lang"})
+    ok("Kissen", neu("Kissen", ["3050cm mit Füllung", "4545cm"]), {"3050cm mit Füllung": "30×50 cm mit Füllung", "4545cm": "45×45 cm"})
+    ok("Folie 1000 cm bleibt", neu("Whiteboard-Folie", ["45×1000 cm", "1000 cm", "1500cm"]), {})
+    ok("Hundematte", neu("Schutzmatte 132 × 160 cm", ["Schwarz-132160 cm"]), {"Schwarz-132160 cm": "Schwarz-132×160 cm"})
+    ok("Zusammenfall verhindert den Umbau", plan("USB-Stick", [{"name": "Inhalt", "values": ["32 g", "32 GB"]}]), [])
+    ok("Optionsname nur bei reinen Speicherwerten", plan("Innenkamera mit Karte", [{"name": "Volumen", "values": ["Kein Speicher", "16GB", "32g"]}, {"name": "Modell", "values": ["Kamera", "32G Karte"]}]),
+       [("Volumen", "Speicher", {"32g": "32 GB"}), ("Modell", "Modell", {"32G Karte": "32 GB Karte"})])
+    print("EINHEITEN-SELBSTTEST", "OK (17 Fälle)" if not F else f"{F} FEHLER"); return F
+
+
+def main():
+    if "--selbsttest" in sys.argv:
+        sys.exit(1 if selbsttest() else 0)
+    from kaufwille_zeile import gql
+    if "--zurueck" in sys.argv:
+        for l in reversed(open(SICHER, encoding="utf-8").read().splitlines()):
+            s = json.loads(l); n, abb = s["neu"]; print(s["titel"][:50], setzen(gql, s["id"], n, s["option"]["name"], {v: k for k, v in abb.items()}))
+        return
+    scharf = os.environ.get("SCHARF") == "1"; n = e = 0
+    if not os.path.exists(EXPORT) or time.time() - os.path.getmtime(EXPORT) > 60 * 3600:
+        print("EINHEITEN: ⚠️ kein frischer Export"); sys.exit(2)
+    for pid, titel, opt in lesen():
+        for alt, name, abb in plan(titel, opt):
+            n += 1; r = "Probe"
+            if scharf:
+                r = setzen(gql, pid, alt, name, abb); e += r not in ("ok", "live nichts zu tun", "live anders"); time.sleep(0.3)
+            print(f"  {pid.split('/')[-1]} {titel[:46]} | {alt}{' → ' + name if name != alt else ''}: " + ", ".join(f"{a} → {b}" for a, b in list(abb.items())[:6]) + f" [{r}]", flush=True)
+    print(f"FERTIG {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}: EINHEITEN {'⚠️ ' if e else ''}{n} Optionen, {e} Fehler"); sys.exit(1 if e else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -193,6 +193,8 @@ PRUEFUNGEN = [
     # 28.12.2026: Der Import stand vier Tage, ohne dass eine Zeile es sagte
     ("KINDER-SICHERHEIT-TEST", ["python3", "automation/kinder_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
     ("BABY-SICHERHEIT-TEST", ["python3", "automation/baby_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("EINHEITEN-TEST", ["python3", "automation/einheiten_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("AUSWAHL-ETIKETTEN-TEST", ["python3", "automation/auswahl_etiketten.py", "--selbsttest"], "exit", "--selbsttest"),
     ("JIN-GEWICHT-TEST", ["python3", "automation/jin_gewicht.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UMLAUT-FEHLT-TEST", ["python3", "automation/umlaut_fehlt_heilen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UMLAUT-IMPORT-TEST", [NODE, "automation/lib/umlaut_fehlt_test.mjs"], "exit", "_test.mjs"),
@@ -202,6 +204,7 @@ PRUEFUNGEN = [
     ("PRODUKT-LINKS-TEST", ["python3", "automation/produkt_links_heilen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MATERIAL-WIDERSPRUCH-TEST", ["python3", "automation/material_widerspruch.py", "--selbsttest"], "exit", "--selbsttest"),
     ("IMPORT-TAKT-TEST", ["python3", "automation/import_takt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("AUSWAHL-LAUF-TEST", ["python3", "automation/auswahl_lauf_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("IMPORT-TAKT-MUTATION", ["python3", "automation/import_takt_wache.py", "--mutation"], "exit", "--mutation"),
     # 22.12.2026 Keramik-Stein (dropship/keramik-stein-2212/): CJ «Stone» ≠ Stein bei Keramik-Ware. Liest nur (Bulk ≤ 6 h); ⚠️ = Keramik-Titel mit «Material: Stein».
     ("KERAMIK-STEIN", ["python3", "automation/keramik_stein_wache.py", "--wache"], "wache", "--wache"),

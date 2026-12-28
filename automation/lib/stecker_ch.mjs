@@ -115,7 +115,7 @@ export function skuRest(sku) {
 /** Tor für CJ-Detaildaten. → {varianten (ohne fremde Stecker, EU zuerst), sperre: Grund|null, weg: n, einzelSku: EU-variantSku|null}
  *  Nur variantKey + variantSku zählen: variantNameEn beginnt mit dem Produktnamen («… With US-standard Plug …»). */
 export function steckerTor(titel, varianten, typ = '') {
-  const z = ohneChinesisch(varianten);   // 23.12.2026: chinesische Sprachfassung neben englischer gar nicht anlegen
+  const z = ohneChinesisch(varianten, titel);   // 23.12.2026: chinesische Sprachfassung neben englischer gar nicht anlegen
   const r = nurStecker(titel, z.varianten, typ);
   if (!z.weg) return r;
   return { ...r, weg: r.weg + z.weg, einzelSku: r.einzelSku || (r.varianten.length === 1 ? r.varianten[0].variantSku || null : null) };
@@ -124,13 +124,22 @@ export function steckerTor(titel, varianten, typ = '') {
 // Zwillingsregel wie automation/chinesische_fassung.py: «Black-Chinese» fällt nur weg, wenn «Black-English»/«Black-Foreign …» dasteht.
 const CN_WORT = /(?<![a-z])(?:pure\s+)?(?:china|chinese|cn)(?![a-z])/gi;
 const FREMD_WORT = /(?<![a-z])(?:(?:pure|all)\s+)?(?:english|foreign(?:\s+language)?|overseas|international)(?![a-z])/gi;
+// 28.12.2026: dieselbe Regel für russische, arabische, spanische, japanische, koreanische, asiatische, amerikanische und Inlands-Fassungen neben
+// englischer/europäischer/globaler (Zwilling: automation/chinesische_fassung.py LAND/EUROPA/NIE/BUCH). Nie bei Flaggen, Tarnmustern, Stilen, Grössen, Büchern.
+const LAND_WORT = /(?<![a-z])(?:russian?|arabic|spanish|japan(?:ese)?|korean?|thai(?:land)?|vietnam(?:ese)?|southeast\s+asian?|asia[ -]pacific|asian?|domestic|inland|mainland|american)(?![a-z])/gi;
+const EUROPA_WORT = /(?<![a-z])(?:(?:pure|all)\s+)?(?:english|foreign(?:\s+language)?|overseas|international|european?|eu|global)(?![a-z])/gi;
+const NIE_WORT = /flag|camo|pattern|design|\bsize|\bstyle|card\b|puzzle|\bmap\b|flower|hook/i;
+const BUCH_TITEL = /schmuck|halskette|gravur|necklace|buch|planer|kalender|heft\b|tastenkappen|keycap|lernkarten|\bbook\b|planner/i;
+const nieFassung = t => t.split(/[/-]/).some(x => (x.match(LAND_WORT) || x.match(EUROPA_WORT)) && NIE_WORT.test(x));
 const form = (t, re) => t.replace(re, '@').replace(/[\s,;/·-]+/g, ' ').trim().toLowerCase();
-export function ohneChinesisch(varianten) {
+export function ohneChinesisch(varianten, titel = '') {
   const vs = (varianten || []).filter(v => v && typeof v === 'object');
   const k = vs.map(v => String(v.variantKey || ''));
   const n = (t, re) => (t.match(re) || []).length;
   const fremde = new Set(k.filter(t => n(t, FREMD_WORT) === 1 && !n(t, CN_WORT)).map(t => form(t, FREMD_WORT)));
-  const bleibt = vs.filter((v, i) => !(n(k[i], CN_WORT) === 1 && !n(k[i], FREMD_WORT) && fremde.has(form(k[i], CN_WORT))));
+  const hier = BUCH_TITEL.test(titel || '') ? new Set() : new Set(k.filter(t => n(t, EUROPA_WORT) === 1 && !n(t, LAND_WORT) && !nieFassung(t)).map(t => form(t, EUROPA_WORT)));
+  const bleibt = vs.filter((v, i) => !(n(k[i], CN_WORT) === 1 && !n(k[i], FREMD_WORT) && fremde.has(form(k[i], CN_WORT)))
+    && !(n(k[i], LAND_WORT) === 1 && !n(k[i], EUROPA_WORT) && !nieFassung(k[i]) && hier.has(form(k[i], LAND_WORT))));
   return bleibt.length === vs.length ? { varianten: varianten || [], weg: 0 } : { varianten: bleibt, weg: vs.length - bleibt.length };
 }
 
@@ -168,6 +177,11 @@ const TOR_FAELLE = [ // echte CJ-Varianten (Abfragen 22.12.2026)
   ['Uhr chinesisch/fremd', "E7 Children's Smart Watch", [V('Black blue-Chinese', 'A'), V('Black blue-Foreign language', 'B'), V('Grey-Chinese', 'C')], ['B', 'C'], null],
   ['Uhr chinesisch/englisch', "Children's phone watch", [V('Pink-Chinese', 'A'), V('Pink-English', 'B')], ['B'], null],
   ['Anleitung zweisprachig', 'Pumpkin Lamp', [V('Chinese And English Manual', 'A'), V('All English Manual', 'B')], ['A', 'B'], null],
+  ['Tastatur russisch/englisch', 'Mechanical Gaming Keyboard', [V('Black Russian Version-Red shaft', 'A'), V('Black English Version-Red shaft', 'B'), V('Black Arabic Version-Red shaft', 'C')], ['B'], null],
+  ['Kamera 4G Asien/Europa', '4G Solar Camera', [V('V360-4G Asian version', 'A'), V('V360-4G European version', 'B'), V('V360-WiFi', 'C')], ['B', 'C'], null],
+  ['Flaggen bleiben', 'Patch', [V('American flag', 'A'), V('English flag', 'B')], ['A', 'B'], null],
+  ['Buchsprache bleibt', 'Kinderbuch LUZ', [V('Spanish', 'A'), V('English', 'B')], ['A', 'B'], null],
+  ['ohne Zwilling bleibt', 'Keyboard', [V('Black Russian', 'A'), V('White Russian', 'B')], ['A', 'B'], null],
   ['Farben nie', 'Elektrische Zahnbürste', [V('White', 'A'), V('China Red', 'B')], ['A', 'B'], null],
 ];
 export function selbsttest(leise = false) {

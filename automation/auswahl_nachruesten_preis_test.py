@@ -142,6 +142,18 @@ def main():
     pruefe(pl2 is not None and pl2["preis_hinweis"] == "" and [{k: x[k] for k in ("preis", "ek", "streich")} for x in pl2["plan"]] == erw,
            f"plane() im Normalfall weicht von der alten Rechnung ab: {grund2} {pl2 and pl2['plan']}")
 
+    # 28.12.2026: doppelte Länge/Menge ohne Unterschied bei Preis und Gewicht (Kunstleder 1–4 m, «1 Stück … 12 Stück»)
+    r = lambda *z: [({"variantSellPrice": p_, "variantWeight": g_}, w_) for p_, g_, w_ in z]
+    leder = r((2.68, 520, ("Gold", "1 m")), (2.68, 560, ("Gold", "4 m")), (2.68, 520, ("Silber", "1 m")), (2.68, 560, ("Silber", "4 m")))
+    opt = [("Farbe", ["Gold", "Silber"]), ("Länge", ["1 m", "4 m"])]
+    pruefe(A.mass_unbelegt(opt, leder) is not None, "Kunstleder 1 m und 4 m zum selben Preis und Gewicht: kein Halt")
+    pruefe(A.mass_unbelegt(opt, r((2.68, 520, ("Gold", "1 m")), (7.9, 560, ("Gold", "4 m")))) is None, "teurere Länge wird angehalten")
+    pruefe(A.mass_unbelegt(opt, r((2.68, 520, ("Gold", "1 m")), (2.68, 1900, ("Gold", "4 m")))) is None, "schwerere Länge wird angehalten")
+    pruefe(A.mass_unbelegt([opt[0], ("Länge", ["1 m", "1.5 m"])], leder[:1] + r((2.68, 540, ("Gold", "1.5 m")))) is None, "kleiner Längenunterschied wird angehalten")
+    pruefe(A.mass_unbelegt([("Menge", ["1 Stück", "12 Stück"])], r((2.2, 500, ("1 Stück",)), (2.2, 500, ("12 Stück",)))) is not None, "1 bis 12 Stück zum selben Preis: kein Halt")
+    pruefe(A.mass_unbelegt([("Gewicht", ["3 kg", "10 kg"])], r((9, 500, ("3 kg",)), (9, 500, ("10 kg",))), "Küchenwaage") is None, "Waagen-Messbereich wird angehalten")
+    pruefe(A.mass_unbelegt([("Farbe", ["1 m", "4 m"])], r((2, 5, ("1 m",)), (2, 5, ("4 m",)))) is None, "andere Optionen werden angehalten")
+
     if fehler:
         print(f"SELBSTTEST FEHLER ({len(fehler)} von {n[0]}):")
         for x in fehler:

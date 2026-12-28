@@ -3,7 +3,7 @@
 
 ANLASS: Bei der Markensichtung fiel eine Damen-Strickjacke auf: «Einheitsgrösse für 90–135 kg» — gemeint sind 90–135 Jin = 45–67.5 kg.
 Die CJ-Datenblätter übersetzen 斤 mit «kg». Eine Kundin mit 60 kg liest «M (80–100 kg)» und bestellt nichts oder die falsche Grösse.
-Gemessen 28.12.: 21 aktive Artikel mit Jin als «kg», 7 mit dem Wort «Jin» im deutschen Text.
+Gemessen 28.12.: 16 aktive Artikel mit Jin als «kg», 19 mit dem Wort «Jin» oder «Catties» im deutschen Text.
 
 REGEL: Jede Spanne mit Grösse davor wird mit dem üblichen Gewicht dieser (asiatischen) Grösse verglichen. Liegt die Mitte beim ≥ 1.55-Fachen,
 ist es Jin; ≤ 1.3 ist es kg; dazwischen oder ohne Grösse «unklar» → nichts ändern, nur melden (Entscheid von Hand in data/jin_gewicht.json).

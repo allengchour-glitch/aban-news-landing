@@ -186,6 +186,19 @@ def ist_code(v):
             and not re.search(r"(black|white|red|blue|green|yellow|grey|gray|pink|purple|brown|beige|gold|silver|orange|navy|khaki)", t, re.I))
 
 
+# 28.12.2026: «Airpods 1 2» / «Airpods Pro 3» wurde zu «Modell 1» / «Modell 2», «MSATA 30/60/120» (Speicherplatz) zu «Modell 1–3». Steht im
+# Etikett, wofür das Teil passt oder wie viel es kann, ist eine Nummer keine Auswahl → übersetzen lassen statt nummerieren.
+BEDEUTUNG = re.compile(r"(?<![a-z])(?:air\s?pods?|iphone|ipad|macbook|i?watch|samsung|galaxy|xiaomi|redmi|huawei|honor|oppo|vivo|realme|pixel|oneplus|"
+                       r"m?sata|nvme|m\.2|ngff|ssd|ddr\d?|ram|usb|type[\s-]?c|lightning|magsafe|hdmi|switch|ps[345]|xbox|steam|quest|gopro|dji|dyson|"
+                       r"tesla|bmw|audi|benz|toyota|honda|mazda|volkswagen|golf|pro|max|ultra|plus|generation|gen)(?![a-z])", re.I)
+BEDEUTUNG_TITEL = re.compile(r"\bssd\b|\bspeicher|\bram\b|festplatte|usb-stick|speicherkarte|\btesla\b|\bpowerbank\b", re.I)
+
+
+def nummer_verliert(werte, titel=""):
+    """True, wenn «Modell 1, 2, 3» eine Angabe verschlucken würde, die die Kundin für die Wahl braucht."""
+    return any(BEDEUTUNG.search(v or "") for v in werte) or bool(BEDEUTUNG_TITEL.search(titel or ""))
+
+
 def ist_zaehl(v):
     return bool(ZAEHL.match((v or "").strip()))
 
@@ -224,7 +237,7 @@ def ausfuehrung(wert):
         if t in FUELL_W:
             i += 1; continue
         if re.fullmatch(r"\d{1,3}mm", t):
-            teile.append(t); i += 1; continue
+            teile.append(t[:-2] + " mm"); i += 1; continue
         if t in FORM:
             teile.append(FORM[t]); i += 1; continue
         if t in OBERFL:
@@ -341,23 +354,25 @@ def dim_de(werte, titel=""):
             namen = {x[1] for x in m}
             return (namen.pop() if len(namen) == 1 else "Grösse"), [x[0] for x in m]
         # reine Zahlen: Konfektions-/Schuhgrösse (EU 16–60) oder Körpergrösse (80–190), Ringgrösse bei «Ring»
-        if all(re.fullmatch(r"\d{1,3}(?:[.,]5)?", w) for w in kandidat) and _eindeutig(kandidat):
+        if all(re.fullmatch(r"\d{1,3}(?:[.,]5)?", w) for w in kandidat) and _eindeutig(kandidat) and not BEDEUTUNG_TITEL.search(titel or ""):
             zs = [float(w.replace(",", ".")) for w in kandidat]
             if all(16 <= z <= 60 for z in zs) or all(80 <= z <= 190 for z in zs) or (
                     re.search(r"\bring", titel, re.I) and all(3 <= z <= 14 for z in zs)):
                 return "Grösse", [w.replace(",", ".") for w in kandidat]
         if nur_zahl_gekuerzt:
             continue
+        nummern_ok = not nummer_verliert(werte, titel)
         if all(ist_zaehl(w) for w in kandidat) and _eindeutig(kandidat):
             buchst = [ZAEHL.match(w.strip()) for w in kandidat]
             if all(re.fullmatch(r"[A-H]", (b.group(1) or b.group(2) or "")) for b in buchst):
                 return "Typ", [f"Typ {(b.group(1) or b.group(2)).upper()}" for b in buchst]
-            return "Modell", [f"Modell {i + 1}" for i in range(len(kandidat))]
+            if nummern_ok:
+                return "Modell", [f"Modell {i + 1}" for i in range(len(kandidat))]
         if all(re.fullmatch(r"[A-Ha-h]", w) for w in kandidat) and _eindeutig(kandidat):
             return "Typ", [f"Typ {w.upper()}" for w in kandidat]
-        if sum(ist_code(w) for w in kandidat) >= 2 and all(ist_code(w) or groesse(w) for w in kandidat) and _eindeutig(kandidat):
+        if nummern_ok and sum(ist_code(w) for w in kandidat) >= 2 and all(ist_code(w) or groesse(w) for w in kandidat) and _eindeutig(kandidat):
             return "Modell", [f"Modell {i + 1}" for i in range(len(kandidat))]
-        if all(CODE.match(w.replace(" ", "")) and not EINHEIT.search(w) for w in kandidat) and _eindeutig(kandidat) \
+        if nummern_ok and all(CODE.match(w.replace(" ", "")) and not EINHEIT.search(w) for w in kandidat) and _eindeutig(kandidat) \
                 and any(re.search(r"\d", w) for w in kandidat):
             return "Modell", [f"Modell {i + 1}" for i in range(len(kandidat))]
         a = [ausfuehrung(w) for w in kandidat]
@@ -391,6 +406,12 @@ def farbe_groesse_trennen(werte):
         if not f or not g:
             return None
         out.append((f, g)); namen.add(name)
+    # 28.12.2026: «Black Small» neben «Khaki S» ist dieselbe Grösse in zwei Schreibweisen — nur zusammenlegen, wenn keine Farbe beide führt
+    gleich = {"S": "Klein", "M": "Mittel", "L": "Gross"}
+    if {g for _, g in out} & set(gleich.values()):
+        neu = [(f, gleich.get(g, g)) for f, g in out]
+        if len(set(neu)) == len(set(out)):
+            out = neu
     return (out, namen.pop() if len(namen) == 1 else "Grösse")
 
 
@@ -433,6 +454,14 @@ def plane_optionen(vs, titel="", ki=None):
         return {"optionen": [], "zeilen": [(vs2[0], ())], "stecker_gefiltert": n_st, "ki": False}, None
     tup = zerlege(keys2)
     ndim = len(tup[0])
+    # 28.12.2026: «small» und «Small» sind derselbe Wert (erste Schreibweise gilt) — nur, wenn dadurch keine zwei Varianten zusammenfallen
+    erst = [{} for _ in range(ndim)]
+    for t in tup:
+        for i, x in enumerate(t):
+            erst[i].setdefault(x.lower(), x)
+    eins = [tuple(erst[i][x.lower()] for i, x in enumerate(t)) for t in tup]
+    if len(set(eins)) == len(set(tup)):
+        tup = eins
     dims = [[t[i] for t in tup] for i in range(ndim)]
     dims = [d for d in dims if len({x.lower() for x in d}) > 1]              # konstante Teile weg
     if not dims:
@@ -485,6 +514,10 @@ def _zusammensetzen(vs, dims, fertig, n_st, titel, ki):
             distinct = list(dict.fromkeys(dims[i]))
             namen[i] = name; abb[i] = dict(zip(distinct, werte))
         ki_benutzt = True
+    # 28.12.2026: übersetzt überall derselbe Wert («1and8G» / «1 8G» = 1 GB + 8 GB) → keine Auswahl, Dimension weg (Rest muss eindeutig bleiben)
+    behalten = [i for i in range(len(dims)) if len({w.lower() for w in abb[i].values()}) > 1]
+    if behalten and len(behalten) < len(dims):
+        dims, namen, abb, fertig = [[x[i] for i in behalten] for x in (dims, namen, abb, fertig)]
     # 09.10.2026: CJ schreibt dieselbe Masszahl mal mit, mal ohne Einheit («51x66cm», «51x66» beim Himmelblau) → die
     # Auswahl zeigte «51×66 cm» UND «51×66». Masse ohne Einheit bekommen die EINE Einheit der Liste — nur, wenn dadurch
     # keine zwei CJ-Varianten zusammenfallen.
@@ -767,6 +800,13 @@ def zweitpruefung(titel, paare, frage=None):
     return None
 
 
+def uebersetze_tabelle(titel, dims):
+    """Nur gespeicherte, angenommene Übersetzungen — nie eine KI fragen (28.12.2026: KI-Guthaben leer, jede Anfrage lief in ihr Zeitlimit)."""
+    led = _ki_ledger_lesen()
+    treffer = [led.get(json.dumps(d, ensure_ascii=False)) for d in dims]
+    return [normalisiere_ki(r["name"], r["werte"]) if r and r.get("ok") else None for r in treffer]
+
+
 def uebersetze_ki(titel, dims, frage=None, pruefer=None):
     """dims = [[werte…], …] → [(name, [werte…]) | None, …]. Ein Übersetzer-Aufruf + ein Prüfer-Aufruf je Produkt;
     Ledger zuerst. Modell nicht erreichbar → RuntimeError (der Aufrufer zählt das als vorübergehend, kein Ledger)."""
@@ -909,6 +949,16 @@ KANARIEN = [
     (_v("Silver Black", "Gold", "Black Gray"), [("Farbe", ["Silber-Schwarz", "Gold", "Schwarz-Grau"])]),
     (_v("Navy Blue", "Sapphire Blue"), [("Farbe", ["Marineblau", "Saphirblau"])]),
     (_v("Pink Large Sized", "Small Pink", "Navy Blue Small", "Navy Blue Large Size"), [("Farbe", ["Rosa", "Marineblau"]), ("Grösse", ["Klein", "Gross"])]),
+    # 28.12.2026: Nummern dürfen keine Angabe verschlucken
+    (_v("Airpods 1 2", "Airpods Pro 3"), None),
+    (_v("MSATA 60", "MSATA 30", "MSATA 120"), None),
+    (_v("BZ 60-50X50CM", "BZ 67-50X50CM"), [("Modell", ["Modell 1", "Modell 2"])]),
+    (_v("Style1", "Style2"), [("Modell", ["Modell 1", "Modell 2"])]),
+    (_v("Black Large", "Black Small", "Khaki Large", "Khaki S"), [("Farbe", ["Schwarz", "Khaki"]), ("Grösse", ["Klein", "Gross"])]),
+    (_v("Black S", "Black Small", "Khaki S"), [("Farbe", ["Schwarz", "Khaki"]), ("Grösse", ["S", "Klein"])]),   # beide bei Schwarz → bleibt getrennt
+    (_v("14mm gold-26cm", "14mm Silver-31cm"), [("Ausführung", ["14 mm Gold", "14 mm Silber"]), ("Grösse", ["26 cm", "31 cm"])]),
+    (_v("Red-small", "Red-Big", "Blue-Small", "Blue-big"), [("Farbe", ["Rot", "Blau"]), ("Grösse", ["Klein", "Gross"])]),
+    (_v("Red-small", "Red-Small"), None),                                   # zwei Varianten, die sich nur in der Schreibweise unterscheiden
 ]
 
 
@@ -931,6 +981,17 @@ def selbsttest():
         if not ok:
             fehler += 1
             print(f"  ✗ {[v['variantKey'] for v in vs][:3]} → {ist!r} (soll {soll!r}; Grund {grund})")
+    gleich_ki = lambda _t, listen: [("Speicher", ["1 GB + 8 GB"] * len(d)) for d in listen]
+    plan, grund = plane_optionen(_v("Purple-1and8G", "Red-1 8G"), "Kinder Tablet", ki=gleich_ki)
+    if not plan or plan["optionen"] != [("Farbe", ["Violett", "Rot"])]:
+        fehler += 1; print("  ✗ gleiche Übersetzung ist keine Auswahl:", plan and plan["optionen"], grund)
+    plan, grund = plane_optionen(_v("1and8G", "1 8G"), "Kinder Tablet", ki=gleich_ki)
+    if plan:
+        fehler += 1; print("  ✗ nur gleiche Übersetzung: darf nichts bauen", plan["optionen"])
+    for titel, soll in (("SSD für Laptops", None), ("Deko-Kissen", "Modell")):
+        r = dim_de(["K 60", "K 30"], titel)
+        if (r and r[0]) != soll:
+            fehler += 1; print("  ✗ Titelregel Nummern:", titel, r)
     # KI-Prüfung
     ki_faelle = [((["Purple Bunny", "Pink Bunny"], "Motiv", ["Lila Hase", "Rosa Hase"]), None),
                  ((["Purple Bunny", "Pink Bunny"], "Motiv", ["Lila Bunny", "Rosa Hase"]), "englisch"),

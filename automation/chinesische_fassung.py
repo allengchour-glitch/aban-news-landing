@@ -4,6 +4,9 @@
 ANLASS: Kinder-Smartwatches, Kameras, Massagegeräte liessen die Kundin die chinesische Fassung (Menü, Sprachansage, Anleitung, Verpackung) wählen.
 REGEL (Zwilling): eine Variante fällt nur weg, wenn dieselbe Ausführung auch englisch/fremdsprachig dasteht. Gleicher Text, nur das
 Sprachwort anders. «Chinesisch-Englisch» (zweisprachig), Farben («Chinesischrot») und Fassungen ohne Zwilling bleiben.
+28.12.2026 LÄNDERFASSUNGEN: dieselbe Regel für russische, arabische, spanische, japanische, koreanische, asiatische, amerikanische und Inlands-Fassungen,
+wenn dieselbe Ausführung englisch, europäisch, global oder für die EU dasteht (Tastaturen mit russischer Beschriftung, 4G-Kameras für Asien, US-Notfallradio).
+Nie bei Flaggen, Tarnmustern, Stilen und Grössen («American flag», «Europäische Grösse»).
 Entfernt wird mit Sicherung und Rücklesen über cj_stecker_ch_heilen (Sicherung dropship/chinesische-fassung/<pid>.json, nie bei offener Bestellung).
   python3 automation/chinesische_fassung.py --selbsttest
   python3 automation/chinesische_fassung.py --wache        # nur lesen; Exit 0 still, 2 = ⚠️ Zwilling gefunden, 3 = unklar
@@ -17,16 +20,34 @@ TAG = "chinesische-fassung-entfernt"
 CN = r"(?<![a-zäöü])(?:rein[\s-]+)?(?:china|chinese|chinesisch(?:e[rsn]?)?)(?![a-zäöü])"
 FR = r"(?<![a-zäöü])(?:(?:komplett|rein)[\s-]+)?(?:englisch(?:e[rsn]?)?|english|foreign(?:[\s-]+language)?|overseas|fremdsprache|fremdsprachig(?:e[rsn]?)?|ausland|ausl[äa]ndisch(?:e[rsn]?)?|international(?:e[rsn]?)?)(?![a-zäöü])"
 RCN, RFR = re.compile(CN, re.I), re.compile(FR, re.I)
+E_ = r"isch(?:e[rsnm]?)?"
+LAND = (rf"(?<![a-zäöü])(?:russ(?:{E_}|ian?)|arab(?:{E_}|ic)|span(?:{E_}|ish)|japan(?:{E_}|ese)?|korean?(?:{E_})?|thai(?:länd{E_})?|vietnam(?:es{E_}|ese)|"
+        rf"südostasiat{E_}|southeast[\s-]+asian?|asiat{E_}|asian?|asien[\s-]pazifik|asia[\s-]pacific|inlands?|domestic|amerikan{E_}|american)(?![a-zäöü])")
+EUROPA = FR[:-len(r"(?![a-zäöü])")] + rf"|(?<![a-zäöü])(?:europä{E_}|european?|eu|global(?:e[rsnm]?)?)(?![a-zäöü])" if FR.endswith(r"(?![a-zäöü])") else None
+RLAND, REUROPA = re.compile(LAND, re.I), re.compile(EUROPA, re.I)
+NIE = re.compile(r"flagg|\bflag|fahne|wappen|tarn|camo|muster|pattern|design|gr[öo]sse|\bsize|\bstil\b|\bstyle|karte\b|puzzle|\bmap\b|blume|flower|haken|hook", re.I)
+
+
+BUCH = re.compile(r"schmuck|halskette|gravur|buch|planer|kalender|heft\b|tastenkappen|keycap|lernkarten|\bbook\b|planner|notebook a5", re.I)   # dort ist die Sprache die Ware
 
 
 def form(t, rx):
     return re.sub(r"[\s,;/·-]+", " ", rx.sub("@", t)).strip().lower()
 
 
-def weg(werte):
-    """werte: Variantentitel → Indizes der chinesischen Fassungen mit fremdsprachigem Zwilling."""
+def nie(w):
+    """Steht das Länderwort bei Flagge, Tarnmuster, Stil, Grösse …? Nur der Teil mit dem Länderwort zählt («Grün Dschungelmuster / Anleitung auf Russisch»)."""
+    return any(NIE.search(t) for t in re.split(r"\s*[/-]\s*", w) if RLAND.search(t) or REUROPA.search(t))
+
+
+def weg(werte, titel=""):
+    """werte: Variantentitel → Indizes der chinesischen und fremden Länderfassungen mit englischem/europäischem Zwilling."""
     fremd = {form(w, RFR) for w in werte if len(RFR.findall(w)) == 1 and not RCN.search(w)}
-    return [i for i, w in enumerate(werte) if len(RCN.findall(w)) == 1 and not RFR.search(w) and form(w, RCN) in fremd]
+    raus = {i for i, w in enumerate(werte) if len(RCN.findall(w)) == 1 and not RFR.search(w) and form(w, RCN) in fremd}
+    if not BUCH.search(titel or ""):
+        hier = {form(w, REUROPA) for w in werte if len(REUROPA.findall(w)) == 1 and not RLAND.search(w) and not nie(w)}
+        raus |= {i for i, w in enumerate(werte) if len(RLAND.findall(w)) == 1 and not REUROPA.search(w) and not nie(w) and form(w, RLAND) in hier}
+    return sorted(raus)
 
 
 FAELLE = [
@@ -42,28 +63,45 @@ FAELLE = [
     (["GPS Fremdsprache Blau", "China-Version Blau"], []),
     (["Black-Chinese", "Black-Foreign language"], [0]),
     (["Englisch"], []),
+    (["TF850 Englisch", "TF850 Spanisch", "TF850 Russisch", "TF850 Arabisch", "TF880 Englisch", "TF880 Russisch"], [1, 2, 3, 5]),
+    (["Southeast Asian Edition-4G-3 MP", "EU-4G-3 MP"], []),                             # Text sonst verschieden («Edition») → von Hand
+    (["V360pro / 4G Asiatische Version", "V360pro / 4G Europäische Version", "V360pro / WiFi"], [0]),
+    (["Grün, Amerikanische Version, 4000 mAh", "Grün, Europäische Version, 4000 mAh"], [0]),
+    (["Gelb / Anleitung auf Russisch", "Gelb / Anleitung auf Englisch"], [0]),
+    (["Schwarze Russische Version / Rote Switches", "Schwarze Englische Version / Rote Switches"], [0]),
+    (["Amerikanische Flagge", "Englische Flagge"], []),
+    (["Russisches Tarnmuster", "Englisches Tarnmuster"], []),
+    (["Amerikanische Grösse M", "Europäische Grösse M"], []),
+    (["Japanisch", "Russisch"], []),                                                      # ohne Zwilling bleibt alles
+    (["Weiss-Russian", "Weiss-English"], [0]),
+    (["Grün Dschungelmuster / Anleitung auf Russisch", "Grün Dschungelmuster / Anleitung auf Englisch"], [0]),
+    (["Spanisch", "Englisch"], [], "Geschichtenbuch"),
+    (["Spanisch", "Englisch"], [0], "Gaming-Set mit Tastatur"),
 ]
 
 
 def selbsttest():
-    f = [(w, s, weg(w)) for w, s in FAELLE if weg(w) != s]
+    lauf = lambda: [x for x in FAELLE if weg(x[0], *x[2:]) != x[1]]
+    f = lauf()
     for x in f:
         print("✗", x)
     mut = 0
     global RCN, RFR
-    a, b = RCN, RFR
-    for m in ("cn", "fr"):
-        RCN, RFR = (re.compile("(?!x)x"), b) if m == "cn" else (a, re.compile("(?!x)x"))
-        mut += any(weg(w) != s for w, s in FAELLE)
-    RCN, RFR = a, b
-    print(f"Fälle {len(FAELLE) - len(f)}/{len(FAELLE)} · Mutanten {mut}/2")
-    return 0 if not f and mut == 2 else 1
+    global RLAND, REUROPA, NIE, BUCH
+    alt = (RCN, RFR, RLAND, REUROPA, NIE, BUCH); leer = re.compile("(?!x)x")
+    for k in range(6):
+        RCN, RFR, RLAND, REUROPA, NIE, BUCH = [leer if j == k else x for j, x in enumerate(alt)]
+        mut += bool(lauf())
+    RCN, RFR, RLAND, REUROPA, NIE, BUCH = alt
+    print(f"Fälle {len(FAELLE) - len(f)}/{len(FAELLE)} · Mutanten {mut}/6")
+    return 0 if not f and mut == 6 else 1
 
 
 def kandidaten():
     import cj_stecker_ch_heilen as H
     P, gesehen = {}, 0
-    for w in ("*chinesisch*", "*chinese*", "*china*"):   # «*wort*» ist Pflicht: ohne Sterne trifft die Suche nur ganze Titel
+    for w in ("*chinesisch*", "*chinese*", "*china*", "*russisch*", "*russian*", "*arabisch*", "*arabic*", "*spanisch*", "*spanish*", "*japanisch*", "*japanese*",
+              "*koreanisch*", "*asiatisch*", "*asian*", "*amerikanisch*", "*american*", "*inland*", "*domestic*"):   # «*wort*» ist Pflicht: ohne Sterne trifft die Suche nur ganze Titel
         c = None
         while True:
             r = H.gql("query($q:String!,$c:String){productVariants(first:100,after:$c,query:$q){pageInfo{hasNextPage endCursor} nodes{product{id status}}}}",
@@ -81,7 +119,7 @@ def kandidaten():
     for i in range(0, len(ids), 10):
         for p in H.gql("query($i:[ID!]!){nodes(ids:$i){... on Product{id title variants(first:100){nodes{id title sku}}}}}", {"i": ids[i:i + 10]})["nodes"]:
             v = p["variants"]["nodes"]
-            x = weg([a["title"] for a in v])
+            x = weg([a["title"] for a in v], p["title"])
             if x:
                 out.append((p, [v[k] for k in x], len(v)))
     return out, len(ids)
@@ -124,7 +162,7 @@ if __name__ == "__main__":
     if "--scharf" in a:
         sys.exit(scharf(L))
     if L:
-        print(f"⚠️ CHINESISCHE-FASSUNG: {len(L)} Produkt(e) mit kaufbarer chinesischer Fassung neben englischer → chinesische_fassung.py --scharf")
+        print(f"⚠️ CHINESISCHE-FASSUNG: {len(L)} Produkt(e) mit kaufbarer chinesischer oder fremder Länderfassung neben englischer/europäischer → chinesische_fassung.py --scharf")
         for p, raus, n in L[:60 if "--liste" in a else 3]:
             print("  ", p["id"].split("/")[-1], p["title"][:45], [v["title"] for v in raus], "von", n)
         sys.exit(2)

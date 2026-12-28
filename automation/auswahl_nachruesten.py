@@ -50,7 +50,7 @@ from cj_stecker_eu_varianten import farbe_deutsch            # noqa: E402
 from kollektionstexte_nachbessern import gql                 # noqa: E402
 from auswahl_fehlt_messen import stamm                       # noqa: E402
 from auswahl_werte import (farbe, ausfuehrung, plane_optionen,  # noqa: E402,F401  (farbe/ausfuehrung: alte Aufrufer)
-                           uebersetze_ki)
+                           uebersetze_ki, uebersetze_tabelle)
 from werbetest_sperre import gesperrt as werbetest_gesperrt, HINWEIS as WERBETEST_HINWEIS  # noqa: E402
 from preisfehler_varianten import (kosten_cj, sollpreis_cj, sollpreis_aus_ek, gewicht_gramm,  # noqa: E402
                                    PREIS_EK_MAX)
@@ -91,7 +91,8 @@ SKU_BESTELLBAR = re.compile(r"[A-Za-z0-9._ -]{6,80}")        # = cj_order_engine
 STECKER = {"EU", "US", "UK", "AU", "JP", "KR", "CN", "BR", "IN"}
 # 08.10.2026: Optionen mit Bildpflicht — wer «Modell 3» oder «Hase · Blau» wählt, muss es SEHEN.
 BILD_PFLICHT = {"Farbe", "Modell", "Motiv", "Typ", "Muster", "Ausführung", "Variante", "Stil", "Set"}
-KI = os.environ.get("KI", "1") == "1"                       # Reste über auswahl_werte.uebersetze_ki (Ledger, Prüfung)
+KI = os.environ.get("KI", "1") in ("1", "tabelle")          # Reste über auswahl_werte.uebersetze_ki (Ledger, Prüfung)
+NUR_TABELLE = os.environ.get("KI") == "tabelle"               # 28.12.2026: nur gespeicherte Übersetzungen, keine KI-Anfrage (Guthaben leer)
 # Google je Variante (wie cj_category_fill.mjs seit 14./28.08.): Farbe/Grösse als Varianten-Metafeld, sonst erbt jede
 # Variante die EINE Produktfarbe (farbe_je_variante.py: 80 % falsch). Nur saubere Werte — ein falscher ist schlechter als keiner.
 GROESSE_OK = re.compile(r"^(?:[0-9]?X{0,5}(?:S|M|L)|XXS|XS|[0-9]{1,3}(?:[.,][05])?|[0-9]{2,3}\s?cm|EU\s?[0-9]{2}|"
@@ -200,6 +201,27 @@ def cj_varianten(sku):
     return d, None
 
 
+MASS_WERT = re.compile(r"(\d+(?:\.\d+)?)\s*(m|cm|ml|l|Stück|g|kg)")
+
+
+def mass_unbelegt(optionen, rows, titel=""):
+    """28.12.2026: Kunstleder «1 m … 4 m» zum selben CJ-Preis und fast gleichen Gewicht (520–560 g), «1x-1M … 12x-1M» wurde «1 Stück … 12 Stück» für je CHF 21.90.
+    Doppelte Länge/Menge ohne jeden Unterschied bei Preis UND Gewicht ist nicht glaubhaft → Mensch. → Grund oder None"""
+    if re.search(r"waage|sensor|dynamometer|messger", titel or "", re.I):
+        return None
+    for i, (name, ws) in enumerate(optionen):
+        z = {w: MASS_WERT.fullmatch(w) for w in ws}
+        if name not in ("Länge", "Volumen", "Menge", "Gewicht", "Inhalt") or not all(z.values()) or len({m[2] for m in z.values()}) != 1:
+            continue
+        gruppen = {}
+        for v, w in rows:
+            gruppen.setdefault(w[:i] + w[i + 1:], []).append((float(z[w[i]][1]), preis(v), float(v.get("variantWeight") or 0)))
+        paare = [(min(g), max(g)) for g in gruppen.values() if len(g) > 1]
+        if paare and all(b[0] >= 2 * a[0] and b[1] <= 1.05 * a[1] and b[2] <= 1.15 * a[2] for a, b in paare):
+            return f"{name} {ws[0]} … {ws[-1]} ohne Unterschied bei Preis und Gewicht → Angabe nicht glaubhaft (Mensch)"
+    return None
+
+
 def plane(zeile):
     p = gql('query($h:String!){productByIdentifier(identifier:{handle:$h}){id handle title status tags variantsCount{count} '
             'options{id name values} '
@@ -251,7 +273,7 @@ def plane(zeile):
     # 22.12.2026 Stecker-Tor (automation/lib/stecker_ch.py, wie die Importer): US/UK/AU/CN…-Varianten auch in Formen, die STECKER_TEIL
     # nicht kennt («British rules», «220VUS», «China / …»), gar nicht erst anbieten.
     from chinesische_fassung import weg as _cn_weg   # 23.12.2026: chinesische Sprachfassung neben englischer nicht (wieder) anbieten
-    _raus = set(_cn_weg([v.get("variantKey") or "" for v in vs]))
+    _raus = set(_cn_weg([v.get("variantKey") or "" for v in vs], p["title"]))
     if _raus:
         vs = [v for i, v in enumerate(vs) if i not in _raus]
         if len(vs) < 2:
@@ -266,7 +288,7 @@ def plane(zeile):
             if rest[0][1] != "EU" or preis(vs[0]) > cmin_alle * 1.15:
                 return None, "nach Stecker-Filter eine Variante ohne sicheren EU-Stecker / teurer → Mensch"
             return {"p": p, "var": var, "optionen": [], "plan": [{"werte": (), "sku": vs[0]["variantSku"]}]}, None
-    op, grund = plane_optionen(vs, p["title"], ki=uebersetze_ki if KI else None)
+    op, grund = plane_optionen(vs, p["title"], ki=(uebersetze_tabelle if NUR_TABELLE else uebersetze_ki) if KI else None)
     if not op:
         return None, grund
     rows = op["zeilen"]
@@ -303,6 +325,9 @@ def plane(zeile):
     cmin = min(preis(v) for v, _ in rows)
     if cmin <= 0:
         return None, "CJ-Preis fehlt"
+    unbelegt = mass_unbelegt(op["optionen"], rows, p["title"])
+    if unbelegt:
+        return None, unbelegt
     # Preisspreizung: echte Staffeln (Kissen 40×40 bis 60×60) steigen in Stufen; ein Datenfehler springt (Sandale 147 → 1'332,
     # cj_category_fill 21.08.). Bis 4× zulässig, solange kein Preis mehr als 2,5× über dem nächstkleineren liegt.
     stufen = sorted({preis(v) for v, _ in rows})
