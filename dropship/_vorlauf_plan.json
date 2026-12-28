@@ -686,10 +686,10 @@
   "karussell-20270104T2015": {
    "basis_utc": "2027-01-04T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (01:59 UTC)",
-   "letzter_versuch": "2026-12-28T01:59:36Z",
+   "grund": "Vorrat leer (02:15 UTC)",
+   "letzter_versuch": "2026-12-28T02:15:32Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-28T01:59:36Z",
+   "reserviert_um": "2026-12-28T02:15:32Z",
    "status": "offen",
    "termin_utc": "2027-01-04T20:15:00Z",
    "versuche": 0
@@ -3472,19 +3472,21 @@
   "reel_igfb-20270102T1715": {
    "basis_utc": "2027-01-02T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (01:59 UTC)",
-   "handle": "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936",
+   "grund": "",
+   "handle": "patchwork-schal-mit-leopardenmuster-220096",
    "handles": [
-    "pid:16826243383687",
-    "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm",
-    "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936"
+    "patchwork-schal-mit-leopardenmuster",
+    "patchwork-schal-mit-leopardenmuster-220096",
+    "pid:16851034800519"
    ],
-   "letzter_versuch": "2026-12-28T01:59:24Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-28T01:59:24Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-28T02:14:51Z",
+   "mc_ids": [
+    489177900
+   ],
+   "reserviert_um": "2026-12-28T02:14:51Z",
+   "status": "geplant",
    "termin_utc": "2027-01-02T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270103T1115": {
    "basis_utc": "2027-01-03T11:15:00Z",
@@ -3529,19 +3531,21 @@
   "reel_igfb-20270104T1115": {
    "basis_utc": "2027-01-04T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Preis veraltet (elektrisches-gesichtsmassagegerat-mit-display-010560): Text 23.90 ≠ live 26.90–26.90",
-   "handle": "elektrisches-gesichtsmassagegerat-mit-display-010560",
+   "grund": "",
+   "handle": "seidenkissenbezug-25-momme-48x74cm-619400",
    "handles": [
-    "elektrisches-gesichtsmassagegerat-mit-display",
-    "elektrisches-gesichtsmassagegerat-mit-display-010560",
-    "pid:16826204258695"
+    "pid:15493835850113",
+    "seidenkissenbezug-25-momme-48x74cm",
+    "seidenkissenbezug-25-momme-48x74cm-619400"
    ],
-   "letzter_versuch": "2026-12-27T21:46:11Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-27T21:46:11Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-28T02:15:12Z",
+   "mc_ids": [
+    489178236
+   ],
+   "reserviert_um": "2026-12-28T02:15:12Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270104T1715": {
    "basis_utc": "2027-01-04T17:15:00Z",
@@ -6220,6 +6224,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-28T01:59:45Z",
+ "stand": "2026-12-28T02:15:41Z",
  "version": 1
 }

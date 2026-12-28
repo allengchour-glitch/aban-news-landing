@@ -1,0 +1,28 @@
+{
+ "_wofuer": "Entscheide von Hand für automation/jin_gewicht.py, wo die Regel «unklar» sagt. jin = [von, bis] der ORIGINAL-Spanne: umgerechnet wird nur, solange genau diese Spanne noch im Text steht (sonst würde jeder Lauf erneut halbieren). kg = stehen lassen.",
+ "jin": {
+  "dicker-baumwollmantel-mit-standkragen-617200": [
+   80,
+   105
+  ],
+  "floral-polyesterjacke-fur-altere-damen-635200": [
+   100,
+   115
+  ],
+  "flanell-hemd-mit-karomuster-langarm-625000": [
+   120,
+   200
+  ],
+  "retro-casual-mantel-631700": [
+   75,
+   100
+  ]
+ },
+ "kg": [
+  "stretch-langarmhemd-fur-herren-624800",
+  "herren-t-shirt-rundhals-kurzarm-616100",
+  "gelbes-midikleid-mit-rosenmuster-und-puffarmel-614500",
+  "japanisches-oversize-shirt-mit-3d-effekt-637100",
+  "selbstheizender-ruckenstutzgurt-mit-stahlplatt-613400"
+ ]
+}

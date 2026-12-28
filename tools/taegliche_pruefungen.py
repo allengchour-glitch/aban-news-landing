@@ -193,6 +193,7 @@ PRUEFUNGEN = [
     # 28.12.2026: Der Import stand vier Tage, ohne dass eine Zeile es sagte
     ("KINDER-SICHERHEIT-TEST", ["python3", "automation/kinder_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
     ("BABY-SICHERHEIT-TEST", ["python3", "automation/baby_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("JIN-GEWICHT-TEST", ["python3", "automation/jin_gewicht.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UMLAUT-FEHLT-TEST", ["python3", "automation/umlaut_fehlt_heilen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UMLAUT-IMPORT-TEST", [NODE, "automation/lib/umlaut_fehlt_test.mjs"], "exit", "_test.mjs"),
     ("WARENGRUPPE-TEST", [NODE, "automation/lib/tier_typ_test.mjs"], "exit", "_test.mjs"),

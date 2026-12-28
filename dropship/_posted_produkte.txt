@@ -1833,3 +1833,9 @@ slug:badteppich-set-3-teilig
 name:verstellbarerhandtrainer1040kg
 pid:15450830504321
 slug:verstellbarer-handtrainer-10-40-kg-321e16
+slug:bildreel-patchwork-schal-mit-leopardenmuster
+pid:16851034800519
+slug:patchwork-schal-mit-leopardenmuster
+slug:bildreel-seidenkissenbezug-25-momme-48x74cm
+pid:15493835850113
+slug:seidenkissenbezug-25-momme-48x74cm
