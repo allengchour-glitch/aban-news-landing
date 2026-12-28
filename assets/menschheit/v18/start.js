@@ -273,6 +273,18 @@ async function start(){
   info('Dein Besuch beginnt, sobald die Stadt geöffnet ist.')
   return duo.besuch(()=>spielen(id(),duo.boot.mode))
  }
+ // Nur der einladende Tab hat diesen Schlüssel. Nie eine vorhandene Welt freigeben.
+ if(location.hash==='#neue-stadt'){
+  history.replaceState(history.state,'',location.pathname+location.search)
+  const token=sessionStorage.getItem('arcadeNeueStadt')
+  sessionStorage.removeItem('arcadeNeueStadt')
+  if(/^[a-f0-9]{64}$/.test(token)){
+   konto=await wieder()
+   const key=id()
+   duo.raumFuer(key,token)
+   return spielen(key,'origin','Feuerhain')
+  }
+ }
  const notiz=tab('hinweis')
  tab('hinweis',null)
  konto=await wieder()

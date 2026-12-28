@@ -493,9 +493,24 @@
   }
 
   /* ---------- Einladen: Einladung verschicken und selbst den Raum öffnen ---------- */
+  // Eine private Stadt wird nur geöffnet, wenn der Einladende sie online spielen will.
+  function stadtBereit(fehler) {
+    try {
+      if (localStorage.getItem("menschheit.offline") === "1") {
+        fehler.textContent = "Menschheit ist offline. Aktiviere im Spiel unter Einstellungen die Verbindung, bevor du einlädst.";
+        return false;
+      }
+      sessionStorage.setItem("arcadeNeueStadt", "");
+      sessionStorage.removeItem("arcadeNeueStadt");
+      return true;
+    } catch {
+      fehler.textContent = "Öffne deine Stadt und lade im Spiel unter Freunde ein.";
+      return false;
+    }
+  }
   let unterwegs = false;
   async function einladen(spiel, leute, fehler) {
-    if (unterwegs) return;
+    if (unterwegs || (spiel === "menschheit" && !stadtBereit(fehler))) return;
     unterwegs = true;
     fehler.textContent = "";
     const s = O.SPIELE[spiel];
@@ -516,10 +531,13 @@
     } finally { unterwegs = false; }
   }
   function geheZu(spiel, raum, gast) {
+    if (O.SPIELE[spiel].stadt && !gast)
+      sessionStorage.setItem("arcadeNeueStadt",raum);
     merken(O.SPIELE[spiel].p, O.SPIELE[spiel].n);
     location.href = O.adresse(spiel, raum, gast);
   }
   async function linkSchicken(spiel, fehler) {
+    if (spiel === "menschheit" && !stadtBereit(fehler)) return;
     const s = O.SPIELE[spiel];
     if (s.t) {
       zu();
@@ -533,7 +551,7 @@
       else await navigator.clipboard.writeText(text + " " + url);
     } catch (e) {
       if (e?.name === "AbortError") return;
-      fehler.textContent = "Teilen geht hier nicht. Öffne den Raum und gib den Code weiter.";
+      fehler.textContent = s.stadt ? "Öffne deine Stadt und teile den Link unter Freunde." : "Teilen geht hier nicht. Öffne den Raum und gib den Code weiter.";
       return;
     }
     geheZu(spiel, raum);
@@ -567,6 +585,7 @@
   }
   function zusammen(spiel) {
     const s = O.SPIELE[spiel], fehler = el("p", "fehler"), teile = [el("h2", "", s.n), el("p", "", modus[spiel] + " · " + (s.max === 2 ? "Zu zweit, jeder am eigenen Gerät." : "Zwei bis " + ["", "", "", "drei", "vier", "", "", "", "acht"][s.max] + ", jeder am eigenen Gerät."))];
+    if (s.stadt) teile[1].textContent = "Ihr startet eine neue Steinzeitwelt. Gäste schauen zuerst zu. Unter Freunde kannst du das Mitbauen erlauben.";
     if (spiel === "flug" || spiel === "orbital") {
       teile[1].textContent = spiel === "flug" ? "Koop · Gemeinsam durch die Schlucht." : "Duell · Wer zuerst drei Abschüsse schafft, gewinnt.";
       teile.push(knopf(spiel === "flug" ? "Zum Orbitalduell wechseln" : "Zum Koop wechseln", () => zusammen(spiel === "flug" ? "orbital" : "flug")));
@@ -607,7 +626,10 @@
     const st = el("div", "stapel");
     st.append(knopf("Mitspieler suchen", () => entwurf(spiel)));
     st.append(knopf("Link schicken", () => linkSchicken(spiel, fehler), andere.length && O.sichtbar ? "knopf" : "knopf gelb gross"));
-    if (!s.t) {
+    if (s.stadt) {
+      st.append(knopf("Eigene Stadt öffnen", () => location.href = s.p));
+      teile.push(st,el("p","","Eine bestehende Stadt teilst du im Spiel unter Freunde per Link oder QR-Code."));
+    } else if (!s.t) {
       st.append(knopf("Raum öffnen", () => geheZu(spiel, O.raum(spiel))));
       const f = el("form", "codezeile"), i = el("input", "feld"), b = el("button", "knopf", "Beitreten");
       i.maxLength = s.c; i.placeholder = "Code"; i.setAttribute("aria-label", "Code mit " + s.c + " Zeichen"); i.autocomplete = "off"; i.autocapitalize = "characters"; i.spellcheck = false;

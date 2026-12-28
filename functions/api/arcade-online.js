@@ -175,7 +175,7 @@ export async function onRequest({ request, env }) {
   if ((action === "join" || (action === "post" && !CHATART.includes(art))) && !nameOk(name)) return reply({}, 400);
   if (spiel !== undefined && spiel !== "" && (typeof spiel !== "string" || (!SPIEL.test(spiel) && !SPIELE.includes(spiel)))) return reply({}, 400);
   if (action === "post" && (typeof an !== "string" || !/^[0-9a-f]{16}$/.test(an) || !ARTEN.includes(art) ||
-      (raum !== undefined && (typeof raum !== "string" || !RAUM.test(raum))) ||
+      (raum !== undefined && (typeof raum !== "string" || !(spiel === "menschheit" ? /^[a-f0-9]{64}$/ : RAUM).test(raum))) ||
       (art === "einladung" && !(spiel && raum)))) return reply({}, 400);
 
   const dialog = action === "post" && CHATART.includes(art);

@@ -19,7 +19,7 @@
     racer: { n: "Neon Racer", p: "/neon-racer.html", max: 2, t: 1 },
     bruecke: { n: "Wortbrücke", p: "/wortbruecke.html", max: 2, t: 1 },
     wort: { n: "Wort des Tages", p: "/wort-des-tages.html", max: 2, t: 1 },
-    menschheit: { n: "Menschheit", p: "/menschheit.html", max: 2, c: 6 },
+    menschheit: { n: "Menschheit", p: "/menschheit.html", max: 2, stadt: true },
     wacht: { n: "Nexus-Wacht", p: "/nexus-wacht.html", max: 4, c: 4 },
     rallye: { n: "Prisma Rallye", p: "/prisma-rallye.html", max: 4, c: 4 },
     jump: { n: "Neon Jump", p: "/neon-jump-kampagne.html", max: 4, c: 4 },
@@ -87,9 +87,12 @@
       return (await ruf("list")).players.filter(q => !q.self && !stumm.has(q.id));
     },
     // Räume: der Code entsteht hier, damit Einladung und Raum zusammenpassen.
-    raum: (spiel) => Array.from(crypto.getRandomValues(new Uint32Array(SPIELE[spiel].c)), (n) => BUCHSTABEN[n % BUCHSTABEN.length]).join(""),
+    raum: (spiel) => SPIELE[spiel].stadt
+      ? Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,"0")).join("")
+      : Array.from(crypto.getRandomValues(new Uint32Array(SPIELE[spiel].c)), (n) => BUCHSTABEN[n % BUCHSTABEN.length]).join(""),
     adresse(spiel, raum, gast, von) {
       const s = SPIELE[spiel];
+      if (s.stadt) return s.p + (gast ? "#raum=" + raum : "#neue-stadt");
       if (s.t) return "/spiele.html#mit=" + raum + (von ? "&von=" + encodeURIComponent(von) : "") + "&zu=" + spiel;
       if (!gast) return s.p + "?gastgeber=" + raum;
       return s.c === 6 ? s.p + "?sofort=1#raum=" + raum : s.p + "?raum=" + raum;
