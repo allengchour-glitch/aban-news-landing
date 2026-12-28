@@ -1,0 +1,4 @@
+KuesteNeon, Runde 3 (Cloud, 28.12.2026)
+SM_KN_Tunnelroehre_Spline_10m: für Spline Mesh, Vorwärtsachse X, 10 m lang, 41 Querschnitte. Innenbreite 2580 cm (Strasse samt Randstein 25 m), Höhe 730 cm. Flächen zeigen nach INNEN (geprüft, 100 %), Beton wieder einseitig stellen. Gehweg, Kabelrohre enthalten. Eckpunktfarben «Farbe»: Replace.
+SM_KN_Meer_128m: Platte 128 x 128 m, Raster 1 m, Ursprung Mitte, für World Position Offset. UV in Metern, besser Weltkoordinaten im Material.
+T_KN_Schaum_1K.png: Schaum, Graustufen, nahtlos. Import: sRGB AUS, Komprimierung Masks oder Grayscale. Eine Kachel 6 bis 9 m.
