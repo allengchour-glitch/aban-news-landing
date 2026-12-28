@@ -6078,3 +6078,18 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Threads und Kaufziel | Original und Ziel des Weckers sowie beide bestehenden Zeitpläne gelesen. | 28.12. um 11 Uhr Zürich vorgesehen, Zustellung nicht begonnen. Textänderung Entwurf. Keine neue Kaufmeldung, keine parallele Abfrage und keine Live-Änderung. |
 
 [LUXESTYLE_R540_20261227_MANUELL]
+
+## 28.12.2026
+
+### 08.19 Uhr Zürich · R541 · Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Kaufweg DE/FR | In Shopify und der Mobilvorschau den Geschenkratgeber, zwei freigegebene Produktkorrekturen und den Warenkorb verglichen. | Französische Auswahl 32/32 vorhanden. Leerer Warenkorb ohne Datum. Vier veraltete Kurztexte zum Ladegerät als [Entwurf für Claude](https://docs.google.com/document/d/1MkBtgwtE--27R24UXPB3p7SEhR6VjXtD5kBIoZWRN7M) korrigiert. Öffentliche Gegenprobe mit gefülltem Warenkorb offen. |
+| Bio und Altbeiträge | 36 Einträge im Shopify-Regal mit den 35 Vorschlägen und den Verweis des Paillettenkleids mit beiden Kollektionen abgeglichen. | Kleid fehlt im Bio-Regal. FR-Grössentabelle entworfen. Aktuelles Profilziel bei Muse offen. |
+| WoopSocial | Fünf Konten, vier Kanalobjekte, Vorlauf und ältere IDs abgeglichen. | Threads 11 Uhr geplant, Text noch alt. Drei Entwürfe. YouTube fehlt. [Rollo und weitere Konflikte](https://docs.google.com/document/d/12O3aEaaQQpb8CW9_jn9GPdiSBK6LL9MGi81TBa2uPVE) für Claude. Metricool nicht autorisiert, Zustellung unbekannt. |
+| Kennzahlen und Film | Teilwerte 21.–27.12. ausgewertet, Materialeingang und Modell 1 verglichen. | Pinterest am 21./22.12. eine Speicherung bei 1267 Impressionen. 18-s-Schnittplan und sechs Kanaltexte intern. A/B/C und Rechte offen. Keine MP4 erstellt. |
+| Suche und Anzeigen | Shopping-Suchbegriffe, vier CH-Angebote und zwei Grössen des Hundepullovers geprüft. | «h&m pull pour chien» am 27.12. zwei Klicks für CHF 0.88. Genau passender Ausschluss zur Entscheidung. Keine Werbeänderung. CH-Suchvergleich wegen Property und Kontingent offen. |
+| Zugänge und Nachweise | Fototassen-Skript verglichen, Klaviyo-Zugänge und Helferbelege geprüft. | Klaviyo nicht autorisiert. Cloud-Umgebung ausgefallen, öffentlicher Formulartest offen. Kaufziel und Versand #1059 bei Claude ohne neuen Beleg. Keine parallele Bestellabfrage. |
+
+[LUXESTYLE_R541_20261228_MORGEN]
