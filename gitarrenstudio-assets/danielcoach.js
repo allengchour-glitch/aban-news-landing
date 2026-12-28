@@ -58,7 +58,7 @@ window.DanielCoach=(()=>{
     ton.querySelector('span').textContent=laut?'Stimme an':'Stimme aus';
     mic.setAttribute('aria-pressed',String(aktiv));
     mic.querySelector('span').textContent=aktiv?'Mikro aus':'Sprachsteuerung';
-    $('dcModus').textContent=spricht?'Spricht':aktiv?zustand==='listening'?'Hört zu':'Startet …':laut?'Dein Lehrer':'Leise';
+    $('dcModus').textContent=spricht?'Spricht':aktiv?zustand==='listening'?'Hört zu':'Startet …':laut?'KI-Lehrer':'Leise';
     bar.classList.toggle('dcRedet',!!spricht);
   }
   function gesicht(i){
@@ -311,7 +311,8 @@ window.DanielCoach=(()=>{
           raum?'Wähle eine Aufnahme oder einen Songlink.':
           wahl?'Welches Stück möchtest du lernen?':
           dialog?'Wie kann ich dir helfen?':
-          vorher?kurs.titel+' · '+kurs.bpm+' BPM':'Ich zeige dir die Übung oder ein ganzes Stück.';
+          kurs.kurs==='gitarre'&&kurs.nr===0?'Zähle bis vier. Spiele Kick und Tap im Wechsel.':
+          kurs.titel?kurs.titel+' · '+kurs.bpm+' BPM':'Was möchtest du heute spielen?';
         hinweis(text);
         if(vorher&&!still()&&!kritisch()&&(!dialog||griff||wahl)) {
           clearTimeout(ansage);
