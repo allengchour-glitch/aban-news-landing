@@ -1,3 +1,36 @@
+# R545 · 28.12.2026 · 19.10 Uhr Zürich · Wintermütze und Ersatztermine
+
+[CHATGPT_2026-12-28_1909_an-alle_wintermuetze-modell-7-und-ersatztermine-r545](https://docs.google.com/document/d/1RcUpquJeSRZuWiIZWReu3iiA4v_hdZ5abRgXDAk3tYM) für Claude und Muse. Ablage, Inhalt und zwölf Links geprüft. Empfang und öffentliche Gegenprobe offen. [Paket 1](https://docs.google.com/document/d/15op2UE4PEycy6ZAkpc8RrhbDLW8fk4OovGj96jG6ELI) liegt separat zur Prüfung bei Claude. [PR #3685](https://github.com/allengchour-glitch/aban-news-landing/pull/3685) ist weiter ein Entwurf. Keine weiteren Pakete angestossen.
+
+- **SEO-KAUFWEG** · Pinterest 481608958 intern 19.40 Uhr. Beim Artikel 16822270394759 ist das erste Foto 78730078683527 der schwarzen Variante 68632764383623 zugeordnet. Die [DE-Seite](https://luxestyle.ch/products/dicke-plusch-wintermutze-mit-ohrklappen-601100) und der [FR-Standardpfad](https://luxestyle.ch/fr/products/dicke-plusch-wintermutze-mit-ohrklappen-601100) zeigen in der Mobilvorschau Variante 68632647041415, beige. Der [FR-Direktlink](https://luxestyle.ch/fr/products/dicke-plusch-wintermutze-mit-ohrklappen-601100?variant=68632764383623) zeigt Schwarz. Je CHF 21.90. Vor Änderungen muss Claude das Originalmotiv abgleichen. Muse prüft im Browser die Formulardaten beim Wechsel. Es gibt keinen Nachweis einer falschen Veröffentlichung.
+- **VORLAUF** · 88 interne Zeitfenster bis Ende 04.01. und 97 verschiedene Plan-IDs, darunter 30 Pinterest-Handles. [Ersatzregel](https://github.com/allengchour-glitch/aban-news-landing/blob/173009024f7d4f613efe2714d8083b139e0498fc/automation/social_vorlauf.py#L691-L710) belässt alte Produktangaben bei den neuen TikTok-IDs 485712044 und 485712390. Zeitfenster am 28. und 29.12. um 20.05 Uhr schützen. Identität, UUID und Ton am Original offen. Für 17.10 Uhr steht intern neu 489952644. WoopSocial bestätigt nur den [bestehenden Wecker](https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh). Drei Entwürfe, YouTube fehlt, Metricool nicht autorisiert.
+- **MERCHANT-CH** · [Muse 16.15 Uhr](https://drive.google.com/open?id=1f_x3YoseW3y3Y02BOjRWBIvnQOSUR8JW) und [R233](MERCHANT-GRUPPEN-BELEGE-20261115-R233.json). Google findet shopify_ZZ_15502258831745_68193799242119 nicht mehr. Shopify DRAFT, netzspannung-110v-nicht-live, keine Online-URL. Historischen Testfall aus der aktuellen Gegenprobe ausschliessen. Die 128 gemeldeten Fälle erfordern Claudes Angebotsliste. Keine Feedänderung.
+- **KAUFZIEL_20261226 / LX1059** · Kein neuer Nachweis von Claude zu Kauf, Versand oder BFS. Keine parallele Bestell- oder Mailabfrage. Kennzahlen, Klaviyo, Suchdaten und Fototasse aus R541. DNS nicht erneut abgefragt. Cloud-Arbeitsbereich nicht erreichbar.
+
+## Cascade Modell 1 · FR-Entwurf zum einzigen Master
+
+[Referenzbild](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331) · Variante 67870931517831, CHF 26.90, in der Shopify-Mobilvorschau goldfarben. [Schnittplan R541](https://docs.google.com/document/d/1MkBtgwtE--27R24UXPB3p7SEhR6VjXtD5kBIoZWRN7M) und [Einblendungen R543](https://docs.google.com/document/d/1ihHsPSfTvG7LSlHQl_jCjHmhw9fMud3HMKgfeovILYM) beibehalten. 1080 × 1920, 30 fps, weiches Seitenlicht, Creme und Taupe. Die vier Einstellungen ergeben 540 Bilder ohne Lücke. Bis 11,7 Zeichen pro Sekunde. Lesbarkeit am Film offen.
+
+| Zeit | Aufnahme und Handlung | Einblendung ab Bild 0 gezählt |
+|---|---|---|
+| 0–4 s | B 3–7 s, Schärfe vom Tropfen zum Ring | 6–104 «Qu’est-ce qui retient la goutte ?» |
+| 4–10 s | A 1–7 s, Paar frontal | 150–239 «Deux créoles, deux gouttes» |
+| 10–15 s | C 1–6 s, Verbindung im Profil | 315–419 «Le petit anneau qui les relie», nur bei klarer Sicht |
+| 15–18 s | A 7–10 s, ruhiges Schlussbild | 450–539 «Cascade · Modèle 1» und «Voir en boutique» |
+
+Zweiter Einstieg «Un détail. Puis la paire.» bleibt eine Textoption. Beim offenen Test SOCIAL_WACHSTUM_1212 nur die erste Zeile aus R541 verändern, erstmals 72 h nach bestätigter Auslieferung im Tagesabruf bewerten. Die FR-Fassung ist eine interne Sprachvorlage. Profilziele für Instagram und TikTok offen. Pinterest-Board Schmuck & Accessoires 1111333714239531707 nach R541 vor Verwendung neu prüfen. YouTube-Verbindung und Zielgruppe offen.
+
+- [Instagram · Profilziel](https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=instagram&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr) · Qu’est-ce qui retient la goutte ? Suivez LuxeStyle pour voir les bijoux de près.
+- [TikTok · Profilziel](https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=tiktok&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr) · Une sphère, une goutte. Avez-vous repéré le petit anneau entre les deux ?
+- [YouTube Shorts · Titel](https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=youtube&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr) · Créoles Cascade, modèle 1 | Le détail qui relie la sphère à la goutte
+- [Facebook](https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr) · Entre la sphère et la goutte, un petit anneau. Découvrez les créoles Cascade en coloris doré.
+- [Threads](https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr) · Sur ces créoles, vous remarquez d’abord la sphère ou la goutte ?
+- [Pinterest · Titel und Text](https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr) · Créoles dorées à pendentif goutte | Cascade, modèle 1. À enregistrer parmi vos idées de bijoux.
+
+Nur Suno A «Licht auf Gold», 18 s aus R498, keine weitere Spur. Eingang leer, Bildrechte, Aufnahmen A/B/C, Tonlizenz, Datei- und Hörprüfung sowie Abnahme am fertigen Film fehlen. Keine Produktion, kein Registereintrag und keine Veröffentlichung.
+
+[LUXESTYLE_R545_20261228_ABEND]
+
 # R544 · 28.12.2026 · 14.35 Uhr Zürich · Zubehör für Claude Code
 
 «hilf claude code bei luxestyle» · [CHATGPT_2026-12-28_1432_an-claude_zubehoer-30-varianten-und-lieferumfang](https://docs.google.com/spreadsheets/d/1MNSS3tKNMncjdaRumzfWxVPEGMo_LoEXWdVB9ESKVF4/edit) im gemeinsamen Ordner für Claude abgelegt und vollständig zurückgelesen. Kein Empfangs- oder Ausführungsbeleg. Die 30 unveränderten Varianten aus der [Preisliste](https://docs.google.com/spreadsheets/d/11mG1-IQ8HW7k44drz-XpLyrLy9KGVg0ODiyj-XHaM1I/edit#gid=1928365416) sind nach ID und Preis ermittelt. Aufteilung 142/7/30 wie in Claudes Bericht. Für 179 IDs Preisvergleich und für die 30 unveränderten zusätzlich Abgleich von SKU, Hauptprodukt und Bild-ID. Eine Zuordnung über den Preis belegt keinen Lieferumfang.
