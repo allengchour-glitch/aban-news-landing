@@ -3,10 +3,19 @@
 // bestehen: «Zurück» führt beide in die Auswahl, das nächste Spiel startet ohne Code.
 (() => {
   "use strict";
+  const duelle = { wort: "/wort-des-tages", bruecke: "/wortbruecke", racer: "/neon-racer", sprung: "/neon-jump" };
   const games = {
+    dungeon: ["Neon Dungeon", "dHostBtn", "dCode", "dJoinBtn", "💎"],
+    wildnis: ["Neon Wildnis", "coopHost", "coopCode", "coopJoin", "🌲"],
+    park: ["Neon-Park", "bHost", "iCode", "bJoin", "🎢"],
+    sprung: ["Neon Jump · Klassiker", null, null, null, "⚡"],
+    racer: ["Neon Racer", null, null, null, "🏁"],
+    bruecke: ["Wortbrücke", null, null, null, "B"],
+    wort: ["Wort des Tages", null, null, null, "W"],
     lebenspfad: ["Lebenspfad", null, null, null, "🎲"],
     traumhaus: ["Traumhaus", "hostBtn", "mpCode", "joinBtn", "🏡"],
     flug: ["Neon-Flug", "hostBtn", "roomInput", "joinForm", "✈"],
+    orbital: ["Aether Run · Orbitalduell", "hostBtn", "roomInput", "joinForm", "◎"],
     survivor: ["Neon Survivor", "mpMakeBtn", "mpCodeIn", "mpGoBtn", "⚔"],
     tempel: ["Tempel der Zwei", "bRaum", "codeFeld", "beitritt", "◇"],
     zusammen: ["Tempel der Zwei · Klassiker", "tHostBtn", "tCode", "tJoinBtn", "◇"],
@@ -23,6 +32,8 @@
     games[s] = [n, null, null, null, e];
   }
   function path(key) {
+    if (key === "orbital") return "/neon-flug";
+    if (Object.hasOwn(duelle, key)) return duelle[key];
     return minis.has(key)
       ? "/minispiele/" + key
       : ["traumhaus", "lebenspfad"].includes(key)
@@ -236,9 +247,8 @@
         heading.textContent = mini ? minis.size + " MINISPIELE" : "ABENTEUER";
         el("section").append(heading);
         for (const key of Object.keys(games))
-          // Der Klassiker steht nur noch zur Wahl, wenn ihr von dort kommt.
-          if (game !== key && key !== "zusammen" && minis.has(key) === mini)
-            option(games[key][0], () => propose(key), key);
+          if (game !== key && minis.has(key) === mini)
+            option(games[key][0] + (Object.hasOwn(duelle, key) ? " · Duell" : ""), () => propose(key), key);
       }
     }
     tab.onclick = () => auswahl();
@@ -311,7 +321,7 @@
             const w = f.contentWindow,
               d = w.document;
             if (
-              (!w.MP && !minis.has(o.key)) ||
+              (!w.MP && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
               w.location.pathname.replace(/\.html$/, "") !== path(o.key)
             )
               throw Error();
@@ -334,13 +344,19 @@
             const css = d.createElement("style");
             css.textContent = "#aban-recht{display:none!important}";
             d.head.append(css);
-            if (minis.has(o.key) || o.key === "lebenspfad") {
+            if (Object.hasOwn(duelle, o.key)) {
+              duell(o, w, s);
+            } else if (minis.has(o.key) || o.key === "lebenspfad") {
               w.KoopStart(s, o.id);
             } else {
               w.MP.host = w.MP.join = () => s;
               if (o.key === "traumhaus")
                 w.MP.mehrHost = w.MP.joinMehr = () => s;
               const [, make, input, join] = games[o.key];
+              if (o.key === "orbital" && d.getElementById("flightMode").value !== "duel") {
+                cancel("Das Orbitalduell braucht die 3D-Ansicht");
+                return;
+              }
               if (o.key === "tempel") {
                 // Der Raum steht schon: hier bleibt nur der Hinweis, wer das Level wählt.
                 css.textContent +=
@@ -392,8 +408,82 @@
         };
         o.fit();
       }
-      f.src = path(o.key) + ".html?duo=1&seed=" + o.id.slice(1).split("-")[0];
+      f.src = path(o.key) + ".html?duo=1&seed=" + o.id.slice(1).split("-")[0] + (o.key === "orbital" ? "&pvp=1" : "");
       document.documentElement.append(f);
+    }
+    // Beide Geräte rechnen ihre eigene Runde. Übertragen werden nur Zahlen, keine Lösungswörter.
+    function duell(o, w, s) {
+      const wort = o.key === "wort" || o.key === "bruecke", rennen = o.key === "racer";
+      const bar = document.createElement("div"), stand = document.createElement("span");
+      bar.style.cssText = "position:fixed;inset:0 0 auto;height:46px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px;background:#101831;color:#fff;font:bold 13px system-ui";
+      stand.style.cssText = "min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+      const aktion = document.createElement("button");
+      aktion.style.cssText = "flex:none;min-height:40px;padding:4px 10px;font-size:13px;background:#8ff4de;color:#092337";
+      bar.append(stand, aktion);
+      const f = o.frame;
+      f.style.top = "46px";
+      f.style.height = "calc(100% - 46px)";
+      let ich, er, start = false, fertig = false, aufgabe = false;
+      const aufgeben = () => {
+        if (ich?.ende) return;
+        if (!aufgabe) {
+          aufgabe = true;
+          aktion.textContent = "Aufgeben?";
+          w.setTimeout(() => {
+            aufgabe = false;
+            if (!ich.ende) aktion.textContent = "Passen";
+          }, 3000);
+          return;
+        }
+        w.duellStopp?.();
+        f.inert = true;
+        melden({ wert: -1, ende: true });
+      };
+      aktion.onclick = aufgeben;
+      aktion.textContent = "Passen";
+      const kurz = x => !x ? "…" : x.wert < 0 ? "–" : wort ? x.zahl + (x.ende ? (x.wert ? " ✓" : " ×") : "") :
+        rennen ? x.zahl + " m" + (x.ende && x.wert >= 0 ? " · " + Math.floor(x.wert % 2000000 / 100000) + " Tore" : "") : x.ende ? ((100000000 - x.wert) / 100).toFixed(2) + " s" : x.zahl + "/3";
+      function zeichne() {
+        if (active !== o || fertig) return;
+        const ende = ich.ende && er?.ende;
+        const punkte = "Du " + kurz(ich) + "  ·  " + wer().slice(0, 10) + " " + kurz(er);
+        stand.textContent = punkte;
+        if (ich.ende) {
+          aktion.hidden = true;
+          if (!ende) stand.textContent = "Warte auf " + wer() + " · " + kurz(ich);
+        }
+        if (!ende) return;
+        fertig = true;
+        if (!offer) {
+          screen(ich.wert === er.wert ? "Unentschieden" : ich.wert > er.wert ? "Du gewinnst!" : wer() + " gewinnt!", punkte, "Ergebnis ansehen");
+          option("Revanche", () => propose(o.key));
+          option("Spiel wechseln", () => auswahl()).id = "wechseln";
+        }
+        aktion.hidden = false;
+        aktion.textContent = "Revanche";
+        aktion.onclick = () => propose(o.key);
+      }
+      function melden(x) {
+        if (ich?.ende || !start || active !== o) return;
+        ich = { wert: x.wert, zahl: x.zahl || 0, ende: !!x.ende };
+        s.send(ich);
+        zeichne();
+      }
+      s.onMessage(x => {
+        if (er?.ende || !Number.isSafeInteger(x?.wert) || !Number.isSafeInteger(x.zahl) || typeof x.ende !== "boolean") return;
+        er = x;
+        zeichne();
+      });
+      s.onStatus(st => {
+        if (st !== "connected") return;
+        if (start) return s.send(ich);
+        start = true;
+        ui.append(bar);
+        o.bar = bar;
+        w.duellStand = melden;
+        melden({wert:0});
+        w.duellStart?.();
+      });
     }
     function channel(o) {
       let resolve;
@@ -460,6 +550,7 @@
         active = null;
         if (old.key === "traumhaus")
           old.frame.contentWindow.dispatchEvent(new Event("koopwechsel"));
+        old.bar?.remove();
         old.frame.remove();
       }
       o.fit?.();
@@ -472,7 +563,7 @@
       o.frame.inert = false;
       o.frame.style.opacity = "1";
       o.frame.style.pointerEvents = "auto";
-      document.title = (games[game]?.[0] || "der Spielauswahl") + " · Koop";
+      document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital") ? " · Duell" : " · Koop");
       root.classList.toggle("mini", minis.has(game));
       tabZeigen();
       dialog.close();
@@ -494,6 +585,7 @@
       try {
         old.frame.contentWindow.dispatchEvent(new Event("koopwechsel"));
       } catch {}
+      old.bar?.remove();
       old.frame.remove();
       document.body.inert = false;
       document.body.style.display = "";

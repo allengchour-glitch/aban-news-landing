@@ -11,7 +11,15 @@
   const BUCHSTABEN = "ABCDEFGHJKLMNPQRSTUVWXYZ";
   // n Name, p Seite, max Spieler, c Länge des Raumcodes, t: läuft über den Zweierlink der Spieleseite
   const SPIELE = {
-    menschheit: { n: "Menschheit", p: "/menschheit.html", max: 2, c: 6 },
+    zusammen: { n: "Tempel · Klassiker", p: "/neon-zusammen.html", max: 2, t: 1 },
+    dungeon: { n: "Neon Dungeon", p: "/neon-dungeon.html", max: 2, t: 1 },
+    wildnis: { n: "Neon Wildnis", p: "/neon-wildnis.html", max: 2, t: 1 },
+    park: { n: "Neon-Park", p: "/neon-park.html", max: 2, t: 1 },
+    sprung: { n: "Neon Jump · Klassiker", p: "/neon-jump.html", max: 2, t: 1 },
+    racer: { n: "Neon Racer", p: "/neon-racer.html", max: 2, t: 1 },
+    bruecke: { n: "Wortbrücke", p: "/wortbruecke.html", max: 2, t: 1 },
+    wort: { n: "Wort des Tages", p: "/wort-des-tages.html", max: 2, t: 1 },
+    menschheit: { n: "Menschheit", p: "/menschheit.html", max: 2, stadt: true },
     wacht: { n: "Nexus-Wacht", p: "/nexus-wacht.html", max: 4, c: 4 },
     rallye: { n: "Prisma Rallye", p: "/prisma-rallye.html", max: 4, c: 4 },
     jump: { n: "Neon Jump", p: "/neon-jump-kampagne.html", max: 4, c: 4 },
@@ -19,16 +27,42 @@
     rift: { n: "Rift Rush", p: "/rift-rush.html", max: 4, c: 6 },
     lebenspfad: { n: "Lebenspfad", p: "/lebenspfad.html", max: 4, c: 4 },
     flug: { n: "Aether Run", p: "/neon-flug.html", max: 2, c: 4 },
+    orbital: { n: "Aether Run · Orbitalduell", p: "/neon-flug.html", max: 2, t: 1 },
     survivor: { n: "Neon Survivor", p: "/neon-survivor.html", max: 2, c: 4 },
     traumhaus: { n: "Traumhaus", p: "/traumhaus.html", max: 2, t: 1 },
     minis: { n: "Mix Arena", p: "/minispiele/", max: 2, t: 1 },
   };
+  // Auch ausserhalb der Spieleseite müssen Einladungen zum einzelnen Minispiel lesbar sein.
+  const minis = {
+    "drei-gewinnt": "Drei gewinnt",
+    "vier-gewinnt": "Vier gewinnt",
+    "memory": "Memory",
+    "schere-stein-papier": "Schere Stein Papier",
+    "reaktions-duell": "Reaktions-Duell",
+    "tap-duell": "Tipp-Duell",
+    "pong": "Pong",
+    "tauziehen": "Tauziehen",
+    "mathe-duell": "Mathe-Duell",
+    "farb-klick": "Farb-Klick",
+    "elfmeter": "Elfmeterschiessen",
+    "hoch-tief": "Höher oder Tiefer",
+    "simon": "Farben merken",
+    "schlange-duell": "Schlangen-Duell",
+    "ballon-pump": "Ballon-Wettpumpen",
+    "auto-rennen": "Schalt-Rennen",
+    "maulwurf": "Maulwurf klopfen",
+    "quiz-buzzer": "Quiz-Buzzer",
+    "stapel-turm": "Stapel-Turm",
+    "punkte-jagd": "Punkte-Jagd",
+  };
+  for (const [key,n] of Object.entries(minis))
+    SPIELE[key] = { n, p: "/minispiele/" + key + ".html", t: 1, max: 2, mini: true };
   const lies = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const leg = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
   const sichtbar = () => { const s = lies(SICHTBAR); return s && /^[0-9a-f]{64}$/.test(s.token) && s.name ? s : null; };
   const ort = location.pathname.replace(/(index)?\.html$/, "").replace(/\/$/, "");
   const hub = ort === "/spiele";
-  const hier = Object.keys(SPIELE).find((k) => { const p = SPIELE[k].p.replace(/\.html$/, "").replace(/\/$/, ""); return p === ort || (k === "minis" && ort.startsWith(p + "/")); }) || "";
+  const hier = Object.keys(SPIELE).find((k) => { const p = SPIELE[k].p.replace(/\.html$/, "").replace(/\/$/, ""); return p === ort; }) || "";
 
   async function ruf(action, mehr) {
     const s = sichtbar(), ab = new AbortController(), uhr = setTimeout(() => ab.abort(), 9000);
@@ -53,9 +87,12 @@
       return (await ruf("list")).players.filter(q => !q.self && !stumm.has(q.id));
     },
     // Räume: der Code entsteht hier, damit Einladung und Raum zusammenpassen.
-    raum: (spiel) => Array.from(crypto.getRandomValues(new Uint32Array(SPIELE[spiel].c)), (n) => BUCHSTABEN[n % BUCHSTABEN.length]).join(""),
+    raum: (spiel) => SPIELE[spiel].stadt
+      ? Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,"0")).join("")
+      : Array.from(crypto.getRandomValues(new Uint32Array(SPIELE[spiel].c)), (n) => BUCHSTABEN[n % BUCHSTABEN.length]).join(""),
     adresse(spiel, raum, gast, von) {
       const s = SPIELE[spiel];
+      if (s.stadt) return s.p + (gast ? "#raum=" + raum : "#neue-stadt");
       if (s.t) return "/spiele.html#mit=" + raum + (von ? "&von=" + encodeURIComponent(von) : "") + "&zu=" + spiel;
       if (!gast) return s.p + "?gastgeber=" + raum;
       return s.c === 6 ? s.p + "?sofort=1#raum=" + raum : s.p + "?raum=" + raum;

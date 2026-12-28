@@ -148,3 +148,13 @@ body{background:radial-gradient(ellipse 780px 540px at 12% 0,#382b64,transparent
 #blatt .spielwahl img{width:34%;aspect-ratio:1;border-radius:9px}
 #blatt .spielwahl span{padding:3px 5px;font-size:clamp(13px,3.6vw,16px);overflow-wrap:anywhere;hyphens:auto}
 #blatt .meinprofil+.fehler:empty,.spielerreihe:empty{display:none}
+
+@media(max-width:640px){
+  nav.auswahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-inline:0;padding-inline:0}
+  nav.auswahl a{padding:2px;justify-content:center;min-height:44px}
+}
+.aktionen:has([data-art]){display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.aktionen [data-art]{padding:6px;min-width:0;min-height:44px}
+.aktionen [data-art][aria-pressed="true"]{background:var(--blau);color:#101831}
+.spielwahl [hidden]{display:none!important}
+.spiel .text select{margin-top:10px;font-size:15px}
