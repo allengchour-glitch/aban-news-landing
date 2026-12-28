@@ -17,7 +17,8 @@
     return b;
   };
   const bar=el("div"), status=el("button","Koop",()=>menu()), eye=el("button","Ego",()=>game?.toggle());
-  bar.id="mwLeiste"; bar.append(eye,status);
+  const land=el("button","Inselhof",()=>game.farm());
+  bar.id="mwLeiste"; bar.append(eye,land,status);
   const panel=el("dialog"); panel.id="mwRaum";
   let game,openGame,begin,channel,peer,retry,timer,last=0,remote,started=false,dirty=false;
   let label="", other="", boot, server=0, waiting=0, version=0;
@@ -40,6 +41,7 @@
     if(savedChat && savedChat.parentElement!==parent)parent.append(savedChat);
     bar.classList.toggle("mwFuss",parent!==document.body);
     bar.classList.toggle("mwFeuer",!game?.toggle);
+    land.hidden=!game?.farm||parent!==document.body||!game.state().world.cities[0]?.frontier;
     eye.hidden=!game?.toggle;
     eye.textContent=parent===document.body||game?.bach&&api.overhead?"Ego":"Übersicht";
     if(game)O.heim();
@@ -60,7 +62,7 @@
       panel.append(el("p","Der Gastgeber speichert eure Fortschritte. Deine eigenen Welten bleiben erhalten."),
         el("button","Verlassen",()=>location.assign("/menschheit")));
     }else{
-      if(!game)panel.append(el("button","Ego-Abenteuer öffnen",()=>{panel.close();host();begin()}));
+      if(!game)panel.append(el("button","In der Steinzeit starten",()=>{panel.close();host();document.getElementById("steinzeit").click()}),el("button","Ego-Abenteuer öffnen",()=>{panel.close();host();begin()}));
       if(!room)panel.append(el("button","Raum öffnen",()=>{host();menu(legacy)}));
       else {
         const link=new URL(O.adresse("menschheit",room,true),location.origin).href;
@@ -253,7 +255,7 @@
       const t=row.querySelector(".bbLeben"),v=p.vitals||{},low=v.satiety<45||v.missed>0;
       t.classList.toggle("bedarf",!!(low||p.ill));
       const info=[Number.isFinite(p.age)?Math.floor(p.age)+" J.":"",p.ill?"Krank":"",
-        Number.isFinite(v.satiety)?(low?"Hunger":"Satt")+" "+Math.round(v.satiety)+" %":"",
+        Number.isFinite(v.satiety)?(low?"Hungrig · ":"")+"Sättigung "+Math.round(v.satiety)+" %":"",
         v.warmth<40?"Kälte":""].filter(Boolean).join(" · ");
       if(t.textContent!==info)t.textContent=info;
     },

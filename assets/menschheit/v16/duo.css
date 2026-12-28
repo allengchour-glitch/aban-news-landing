@@ -37,7 +37,13 @@ body:has(#szene) #arcadeChat{top:20%!important}
 #mwLeiste.mwFuss button{min-height:37px;padding:7px 10px;font-size:12px}
 #muehlbach:has(.mbTafel:not([hidden])) #mwLeiste{display:none}
 #explore [data-explore=rundgang]{display:none!important}
-body:has(> #view) #arcadeChat{top:calc(40% + 102px)!important;left:max(10px,env(safe-area-inset-left));right:auto}
+body:has(> #view) #arcadeChat{top:calc(40% + 148px)!important;left:max(10px,env(safe-area-inset-left));right:auto}
 #mwLeiste:has(button[hidden]){max-width:32vw}
 @media(max-height:510px){#mwLeiste.mwFuss{top:62px}#mwLeiste.mwFuss button{min-height:31px;font-size:11px}}
 body.open>#mwLeiste,body.open>#arcadeChat,body:has(#bewohnerBlick[open])>#mwLeiste{display:none!important}
+#eingang nav button:not(.gold) small{color:#d8ede8}
+#eingang nav span{min-width:0}
+#eingang nav small{display:block}
+@media(max-width:480px){#eingang nav{gap:7px;margin-top:16px}#eingang nav button{min-height:46px;padding-block:9px}#eingang nav small{font-size:12px}}
+#muehlbach.mbStadt #mwLeiste.mwFuss{top:calc(158px + env(safe-area-inset-top))}
+@media(max-height:480px){#muehlbach.mbStadt #mwLeiste.mwFuss{top:112px;right:auto;left:10px}}

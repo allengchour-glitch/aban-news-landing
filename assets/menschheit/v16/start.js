@@ -74,7 +74,7 @@ async function aktualisieren(text){
  if(gestartet)return
  const r=welten[0]
  $('weiter').hidden=!r
- $('bach').classList.toggle('gold',!r)
+ $('steinzeit').classList.toggle('gold',!r)
  if(r)$('weiter').querySelector('small').textContent=r.world.feuerhain?detail(r):r.world.name+' · Tag '+(r.world.day+1).toLocaleString('de-CH')
  const z=$('staende').querySelector('.anzahl')
  z.hidden=!r;z.textContent=welten.length
@@ -276,6 +276,7 @@ $('kampagne').onclick=()=>{
  $('fort').onclick=()=>spielen(r.id)
  $('anfang').onclick=neu
 }
+$('steinzeit').onclick=()=>spielen(id(),'origin','Feuerhain')
 $('bach').onclick=()=>{
  const r=welten.find(r=>r.world.cities?.[r.city||0]?.muehlbach)
  if(r)return spielen(r.id,'','',true)
