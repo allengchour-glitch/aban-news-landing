@@ -44,6 +44,9 @@ Pakete 1 bis 5 sind geprüft (Stichprobe 36 von 36 richtig) und im Shop. **Jetzt
 3. Prüfe jedes Paket mit dem Befehl oben, bis «sauber» dasteht.
 4. Sieh dir bei jedem Artikel alle Bilder an. Rate nie: was weder Bild noch Karte belegt, bleibt weg.
 
+**Marken, klarer gefasst (gilt ab sofort):** Verboten sind Nachahmungen, also Name, Logo oder Muster einer Marke, die diese Ware nicht selbst so verkauft (Cadillac auf dem Modellauto, Hermès auf dem Kissen, KIKO auf der Palette), dazu Nitecore, SATA, HOTO, Voyager, Flower Knows und alle bekannten Figuren. **Erlaubt** sind chinesische Hersteller, die ihre eigene Ware liefern, auch wenn der Name darauf steht: SKMEI, SANDA, CURREN, LIGE, NAVIFORCE, PAGANI DESIGN, FAIRWHALE, NORTH EDGE, BENYAR, TEVISE, ROCKBROS, Rhinowalk, BANGE, KINGSONS, Arctic Hunter, K&F Concept, DOSS, iPega, GameSir, 8BitDo, Truelove, JINHAO, Beauty Glazed und ähnliche. Dann normal schreiben, nur ohne Markennamen in Titel und Text.
+**Küche und Basteln:** Apfelteiler, Reiben, Schäler, Scheren, Fleischwolf-Aufsätze, Fliesen- und Glasschneider mit Rädchen sind erlaubt. Verboten bleiben Messer, Beile, Cutter, Kreisschneider mit Cutterklinge und Tortensägen.
+
 Neu ist das Feld `bild_weg` (oben beschrieben). Unter `melden` nur, was eine Kundin falsch bestellen lässt oder gefährlich ist (Stecker, fehlende Auswahl, unklarer Lieferumfang, doppelte Ware). Kleine Widersprüche bei Material oder Massen mit `fakten` leeren statt melden.
 
 **Pakete mit «bild:» im Feld `befund`:** Titel und Text stimmen meist. Dann genügt `{"id":"…","lassen":true,"hauptbild":3}`, also nur das bessere Hauptbild. Zeigt kein anderes Bild die Ware klarer: `{"id":"…","lassen":true}`.
