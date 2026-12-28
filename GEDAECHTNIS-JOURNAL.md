@@ -7,6 +7,28 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-28 · 👜 Markensichtung: 2'494 Tücher, Gürtel, Geldbörsen und Taschen, 37 Kopien raus
+- **Anlass:** Die tägliche Bildfrage liess ein Tuch mit Hermès-Motiv durch; sie fragte nur nach Logos und Namen, nicht nach Mustern. **Gemessen** mit acht Lesern auf Kontaktbögen (je Artikel drei Bilder), jeder Verdacht danach von mir auf grossen Bildern: 37 Artikel gedraftet (Tags `marke-faelschung`, `marke-faelschung-nicht-live`), 12 Varianten mit fremdem Schriftzug, Muster oder Emblem gelöscht (`dropship/_marken_varianten_weg.jsonl`), eine Tasche nach zweitem Blick zurück in den Verkauf.
+- **Massstab (so weiter urteilen):** Name, Logo, Monogramm oder Markenetikett AUF der Ware = raus; bekanntes Karo in den Originalfarben = raus. Geprägtes Karo mit eigenem Zeichen, Pferde- und Blumenmotive, ähnliche Taschenform ohne Zeichen = bleibt.
+- **Hintergrund:** Chinesische Produktfotos legen gern Tüten, Hefte und Taschen von Dior, Loewe oder Gucci daneben. 65 Bilder mit klar lesbarem Namen gelöscht, nur wenn sie kein Variantenbild waren und mindestens drei blieben (`dropship/_hintergrund_marken_bilder_weg.jsonl`, Adressen gesichert). Variantenbilder bleiben, sonst verliert die Kundin die Farbansicht.
+- **Regel im Import:** `automation/data/bildmarken_regel.json` fragt jetzt auch nach nachgeahmten Luxusmustern und nach Marken im Hintergrund (`lib/bild_frage.mjs`, Selbsttests 298/298 und 25/25).
+
+## 2026-12-28 · ⚖️ «M (80–100 kg)» meinte 40–50 kg: chinesische Pfund im deutschen Text
+- **Gemessen:** CJ übersetzt 斤 (Jin, 0.5 kg) mit «kg». 28 Kleider-Texte nannten doppelt so viel Körpergewicht, 7 weitere (Tierpullover, Badregal, Einkaufsroller) schrieben «Jin» oder «Catties» ganz ohne Umrechnung. Eine Kundin mit 60 kg fand so keine Grösse.
+- **Regel** `automation/jin_gewicht.py` (täglich im Aufseher, `SCHARF=1`): vergleicht jede Spanne mit dem üblichen Gewicht der Grösse davor; die kleinste Grösse entscheidet; ohne Grösse «unklar» → nur Meldung, Entscheid von Hand in `automation/data/jin_gewicht.json`. 35 Texte berichtigt, live nachgelesen, 0 Fehler, Rückweg `--zurueck`.
+- **Zwei Fallen, beide erst beim Nachsehen gefunden:** (1) Geschütztes Trennzeichen U+2011: «5‑10 Jin» wäre «5‑5 kg» geworden. (2) Ein Handentscheid «halbieren» gilt sonst bei jedem Lauf wieder → er ist jetzt an die Original-Zahlen gebunden. **Lehre:** Nach jedem Schreiblauf denselben Probelauf noch einmal; er muss «nichts zu tun» sagen.
+
+## 2026-12-28 · 🧺 Kategorien mit fremder Ware, Leder, das keines ist, Umlaute, tote Links, Baby-Ware ohne Prüfbericht
+- **🧺 «Enthält» ist ein Teilwort:** 16 Kategorien zogen fremde Ware, weil Shopifys Regel `TITLE CONTAINS` keine Wortgrenze kennt («Katze» in «Katzenauge»). Regeln umgebaut (`kollektion_regeln_2812.py`), Wächter `kollektion_teilwort_wache.py` meldet neue.
+- **🐾 Warengruppe aus dem Titel, in beide Richtungen:** 209 Artikel in der falschen Gruppe. Tierartikel standen ausserhalb von Haustierbedarf, und Kissen, Kränze oder Etuis mit Tiermotiv standen darin. Regel `automation/data/tier_typ_regel.json`, dieselbe in Importer (`lib/tier_typ.mjs`) und Heiler (`tier_typ_heilen.py`), 86 Tests.
+- **👜 «Leder» im Titel, Kunstleder im Datenblatt:** 184 Titel berichtigt (`material_widerspruch.py`, zweite Quelle CJ-Materialfeld).
+- **🔤 Wörter ohne Umlaut** («fur», «verfugbar»): 264 Texte, Wächter `umlaut_fehlt_heilen.py` + Import-Regel `lib/umlaut_fehlt.mjs`.
+- **🔗 88 Texte mit totem Link:** Frühere Textläufe hatten Wörter IN Linkadressen ersetzt. Werkzeug `produkt_links_heilen.py`; Textläufe dürfen Adressen nie anfassen.
+- **👶 19 Baby-Artikel ohne Prüfbericht** (Badesitz, Trage, Beissring, Schnuller) auf Entwurf, Tag `baby-sicherheit-nicht-live`; dieselbe Regel sperrt den Import (`baby_sicherheit.py`, `babyTor`).
+- **🧾 Beleg-Tor:** Eigenschaften im Text («wasserdicht», «hypoallergen») nur mit Beleg im CJ-Datenblatt (`lib/beleg_tor.mjs`, 74 Tests).
+- **💎 Suche nach teurer CJ-Ware** (`cj_ersatz_premium.py`, nur lesen): 1'015 Artikel angesehen, keiner jetzt importwürdig (kein Lager in der EU, lange Lieferzeit oder Marge zu dünn).
+- **💳 Meta One:** vom Betreiber am 28.12. gekündigt, läuft bis 24.01.2027; Messung und Karte entfernt.
+
 ## 2026-12-28 · 🛑 Import stand vier Tage: Google-Bildprüfung ohne Guthaben, und die Notbremse machte daraus einen stillen Zustand
 - **Gemessen:** neue Produkte je Tag 17.–23.12.: 951, 928, 574, 730, 773, 561, 703; 24.–27.12.: **25, 10, 11, 12**. Die Bildfrage vor jedem Import (`automation/lib/bild_frage.mjs`) bekommt seit dem Abend des 23.12. von Google auf BEIDE Schlüssel HTTP 402 «prepayment credits are depleted»; danach liess das Tor nur noch 20 ungeprüfte Produkte am Tag durch. Niemand meldete es.
 - **Warum auch der Gratis-Schlüssel:** Google-Doku (aistudio.google.com/docs/billing): fällt das Prepay-Guthaben auf null, stehen alle Projekte still, die am selben Zahlungskonto hängen, und sie fallen NICHT von selbst auf den Gratis-Tarif zurück. Weg zurück: neues Projekt ohne Zahlungskonto (evtl. «Verify project» per QR-Code). Forum: bei einzelnen half das Trennen des Zahlungskontos allein nicht. Karte `gemini_gratis_neu` steht zuoberst auf der Betreiber-Seite.
@@ -25883,3 +25905,9 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 
 - 2026-12-23 · 🔤 **Titel mit ae/oe/ue («Umhaengetasche») → Umlaute, täglicher Wächter `titel_sonderzeichen.py`.** Journal 23.12. 🔤
 - 2026-12-21 · 🌙 **Spätrunde: Limit-Stopp/Wiederaufnahme (Halbfertiges sieht Codex nicht), Suchtexte Welle 1 (3'000), Musik Suno+Mixkit, CJ-Reserve im Schatten (scharf ab 23.12.), Overlay 38/52, Teppich «Weihnachten» war Spinnennetz → Variantenbild prüfen.** Journal 21.12. 🌙
+
+## 📚 Index-Archiv: 3 Einzeilen vom 21./27.12.2026 (🔑 ⏱️ 🎞️), aus CLAUDE.md verschoben 28.12.2026 (Platz für ⚖️ 👜 🧺, Index > 70 KB; Verschiebe-Liste: + 🔑 21.12., ⏱️ 27.12., 🎞️ 27.12.)
+
+- 2026-12-27 · 🎞️ **Lieferanten hängen denselben Film an mehrere Produkte (12 von 13 Beiträgen zeigten das falsche Motiv) → Tore gleicher Film/anderes Produkt; Reels tragen jetzt Produktbild + Preis (`reel/produktkarte.py`); Metricool-PUT gibt eine NEUE Nummer.** Journal 27.12. 🎞️
+- 2026-12-27 · ⏱️ **Schranke: alle warteten auf Platz 1, Platz 2 war frei; Termine mit Datum gehören in `automation/termine.json` (läuft im Aufseher), nicht in die Sitzung.** Journal 27.12. ⏱️
+- 2026-12-21 · 🔑 **Network secret: Feld «Header-Name» = Header (xi-api-key / X-Api-Key, Präfix leer), nicht Host; HeyGen-API braucht Wallet-Guthaben; request_credential scheitert in sehr langen Sitzungen; Fortura-NAS-Login-Mail = eigener Lagerabgleich (Cloud-IP USA).** Journal 21.12. 🌙
