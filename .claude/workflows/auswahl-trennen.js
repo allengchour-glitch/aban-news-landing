@@ -19,12 +19,14 @@ Ausgabe je Artikel, genau eine von zwei Formen:
 Regeln:
 1. Nichts erfinden, nichts weglassen, was die Kundin wissen muss. Nur zerlegen, Schreibweise vereinheitlichen, englische oder unsinnige Reste richtig übersetzen (Bezug: der Titel und die Nachbareinträge).
 2. Jede Kombination darf nur einmal vorkommen (Gross-/Kleinschreibung zählt nicht). Gleiche Farbe in zwei Schreibweisen → ein Name, ausser es gäbe dann doppelte Kombinationen; dann verschieden lassen.
-3. Feldnamen nur aus: Farbe, Motiv, Muster, Ausführung, Set, Grösse, Länge, Durchmesser, Menge, Inhalt, Modell, Material, Futter, Füllung, Absatzhöhe, Dicke, Stärke, Form, Verschluss, Aufhängung, Seite, Licht. Kein Feldname doppelt.
+3. Feldnamen nur aus: Farbe, Motiv, Muster, Ausführung, Set, Grösse, Länge, Durchmesser, Menge, Inhalt, Modell, Material, Futter, Füllung, Absatzhöhe, Dicke, Stärke, Form, Verschluss, Aufhängung, Seite, Licht, Speicher, Sehstärke, Duft, Kette, Band, Hautton, Für. Kein Feldname doppelt.
 4. Ein Feld, das bei allen Einträgen denselben Wert hätte, nur behalten, wenn es eine nützliche Angabe ist (Grösse, Menge, Material), sonst weglassen (Lieferantennummer, «USB», «1 Stück»). Es müssen aber mindestens zwei Felder bleiben ODER das eine Feld deutlich besser lesbar werden (dann ein Feld in "felder").
 5. Fehlt einem Eintrag eine Angabe, die die anderen haben, und lässt sie sich nicht sicher aus der Reihe ablesen → B. Nur wenn die Angabe sachlich «ohne» bedeutet (z. B. ein Einzelteil neben Sets), darf ein ehrlicher Wert stehen («Einzelstück»).
 6. Kommt jedes Muster nur in EINER Grösse vor (kein Raster), bringt das Trennen nichts → B. Lückenhafte Raster sind in Ordnung, wenn die Mehrzahl der Farben mindestens zwei Grössen hat.
 7. Schreibfehler des Lieferanten nur berichtigen, wenn die Reihe es beweist («36M» neben «0–3 Monate» und «6–9 Monate» = 3–6 Monate; «135 cm» Innenlänge zwischen 13 und 14 = 13.5 cm). Sonst B.
 8. Kinderkleider: «0–3 Monate», «2 Jahre», «Neugeboren». Schuhe: «36», «36–37», mit Innenlänge «24 (innen 15 cm)». Kleider: S, M, L, XL, 2XL. «Einheitsgrösse» für one size. «single/einzeln/einlagig» bei Schuhen = Ungefüttert; «plus velvet» = Gefüttert.
+9. Namen ohne Aussage («1Style», «Style3», «Kombination1», Lieferantennummern): «Motiv 1», «Motiv 3», «Set 1» … Handymodelle ganz ausschreiben, wenn der Titel es hergibt («Samsung A32 4G», «iPhone 15 Pro»). US-Kleidergrössen bleiben «US 6», Ringgrössen «US 7». Sofabezüge: «1-Sitzer», «2-Sitzer».
+10. Bilder nur ansehen, wenn ein Name sonst unverständlich bleibt; höchstens zehn Aufrufe je Paket.
 `
 const SCHEMA = { type: 'object', properties: { artikel: { type: 'number' }, zerlegt: { type: 'number' }, gelassen: { type: 'number' }, befunde: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, text: { type: 'string' } }, required: ['id', 'text'] } } }, required: ['artikel', 'zerlegt', 'gelassen', 'befunde'] }
 const BILD = args.bilder ? `Ist ein Eintrag unklar, sieh dir die Bilder an: python3 ${args.bilder} ${O}/bild_N.jpg 260 5 10 <id> [<id> ..], danach die Datei mit Read öffnen (nur lesen, wenige Aufrufe).` : ''

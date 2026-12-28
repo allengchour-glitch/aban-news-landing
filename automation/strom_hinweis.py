@@ -64,6 +64,7 @@ def selbsttest():
     P = lambda t, d="<p>Handliches Gerät.</p>": {"title": t, "descriptionHtml": d}
     for t in ("EMS-Bauchmuskel-Trainingsgürtel", "Mikrostrom Gesichtsmassagegerät", "Reizstromgerät mit Elektroden-Pads", "Radiofrequenz-Gerät fürs Gesicht", "Gesichtspflegegerät mit RF", "Muskelstimulator für Bauch"):
         ok("fehlt " + t, fehlt(P(t)), True); ok("mit Hinweis " + t, fehlt(P(t, f"<p>{SATZ}</p>")), False)
+    ok("Körper nur im Text", fehlt(P("7-Modus EMS-Iontophorese-Gerät", "<p>Für die Haut zu Hause.</p>")), True)
     ok("nur im Text", fehlt(P("Augen-Massager", "<p>Mit EMS und Wärme.</p>")), True)
     for t, d in (("Dimmer mit RF", ""), ("Universal-Funkfernbedienung RF433", ""), ("Ring-Makroblitz RF-550D", ""), ("Flanell-Hoodie", "<p>Farben: RF011</p>"), ("EMS Leitgel für Muskelentspannung", ""), ("Jade Roller Premium", "<p>Kühlt die Haut.</p>"),
                  ("Nackenmassagegerät", "<p>Mit Wärme.</p>"), ("Gesichtsroller", "<p>Kühlt.</p><p>📖 Passend dazu: Ice Roller &amp; Mikrostrom</p>"), ("Handtasche", "<p>Versand mit EMS.</p>")):

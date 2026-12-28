@@ -79,7 +79,7 @@ ERK = [
     ("Grösse", re.compile(rf"^(?:innenlänge ?)?({Z}) ?(cm|mm|m|zoll)$", re.I), None),
     ("Menge", re.compile(r"^(\d{1,3}) ?(stück|stk\.?|pcs?|paar|er[- ]?(?:set|pack))$", re.I), None),
     ("Grösse", re.compile(rf"^({KLEID})–({KLEID})$", re.I), None),
-    ("Grösse", re.compile(r"^(\d{2,3}(?:/\d{2,3})?) ?([A-H]{1,2})$"), None),                                                   # Körbchen «34B», «75C»
+    ("Grösse", re.compile(r"^(\d{2,3}(?:/\d{2,3})?) ?(A{1,2}|B|C|D{1,3}|E|F|G|H)$"), None),                                                   # Körbchen «34B», «75C»
     ("Grösse", re.compile(r"^us ?(?:gr\.? ?|size ?|grösse ?)?(\d{1,2}) ?w$", re.I), None),
     ("Grösse", re.compile(r"^(\d)\u2011Sitzer$"), None),
     ("Speicher", re.compile(r"^(\d{1,4}) ?(gb|tb)$", re.I), None),
@@ -468,6 +468,9 @@ KFOLGE = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "2XL", "XXXL", "3XL", "4XL", 
 def rangfolge(w):
     if w.upper() in KFOLGE:
         return (0, KFOLGE.index(w.upper()), 0.0, w)
+    m = re.fullmatch(rf"({KLEID})–({KLEID})", w, re.I)
+    if m and m[1].upper() in KFOLGE and m[2].upper() in KFOLGE:
+        return (0, KFOLGE.index(m[1].upper()), KFOLGE.index(m[2].upper()) / 100, w)
     if w in WFOLGE:
         return (0, 100 + WFOLGE.index(w), 0.0, w) if w != "Neugeboren" else (0, -1, 0.0, w)
     z = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", w)]
@@ -766,6 +769,7 @@ def selbsttest():
         ok("Vorform " + a, vorform(a, t), b)
     z = plan("Sofaüberzug aus Maisvlies", "Farbe", [f"{c}, {n} Personen" for c in ("Rot", "Blau") for n in (2, 3)]); ok("Sitzer", (z["sicher"], z["felder"][1]), (True, ("Grösse", ["2-Sitzer", "3-Sitzer"])))
     z = plan("Korsett-Top", "Farbe", [f"{c}-{n}" for c in ("Rot", "Blau") for n in ("34B", "36B")]); ok("Körbchen", (z["sicher"], z["felder"][1]), (True, ("Grösse", ["34B", "36B"])))
+    ok("Folge XS–S", sorted(["2XL–3XL", "L–XL", "M–L", "XS–S", "S"], key=rangfolge), ["XS–S", "S", "M–L", "L–XL", "2XL–3XL"])
     ok("Körbchen nur bei Wäsche", plan("Lampe", "Farbe", [f"{c}-{n}" for c in ("Rot", "Blau") for n in ("34B", "36B")]), None)
     z = plan("USB-Stick", "Farbe", [f"{c}-{n}" for c in ("Rot", "Blau") for n in ("512 GB", "1 TB", "64GB")]); ok("Speicher", (z["sicher"], z["felder"][1]), (True, ("Speicher", ["64 GB", "512 GB", "1 TB"])))
     z = plan("Trinkflasche", "Farbe", [f"{c}, {n}" for c in ("Rot", "Blau") for n in ("500ml", "1L")]); ok("Inhalt", z["felder"][1], ("Inhalt", ["500 ml", "1 l"]))

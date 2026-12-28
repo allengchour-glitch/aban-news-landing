@@ -55,6 +55,8 @@ def selbsttest():
     ok("echte SSD", urteil(P("Mini-SSD", ("1 TB", 185.9), ("512 GB", 111.9))), ""); ok("echte 2 TB", urteil(P("Magnetische Mobile SSD", ("2TB", 376.9))), ""); ok("Stick 128 GB", urteil(P("USB-Stick Pinguin", ("128GB", 19.0))), "")
     ok("Karte 256 GB", urteil(P("TF (micro-SD) Speicherkarte", ("256GB", 34.0))), ""); ok("Gehäuse", urteil(P("Festplattengehäuse bis 16 TB", ("16 TB", 17.9))), ""); ok("Konsole", urteil(P("Retro-Konsole mit Speicherkarte", ("256 GB", 60.0))), "")
     ok("Grösse im Titel", bool(urteil(P("USB-Stick 2 TB", ("Rot", 15.9)))), True); ok("Festplatte", urteil(P("Externe Festplatte", ("2 TB", 196.9))), ""); ok("Preis 0", urteil(P("SSD", ("1 TB", 0))), "")
+    ok("andere Ware", urteil(P("Notebook mit grossem Speicher", ("1 TB", 20))), ""); ok("kleine Karte billig", urteil(P("USB-Stick", ("128 GB", 5.0))), ""); ok("grosse SSD zum echten Preis", urteil(P("Externe SSD", ("4 TB", 700))), "")
+    ok("Stick 2 TB zum echten Preis", urteil(P("USB-Stick", ("2 TB", 260))), ""); ok("ab 256 GB", bool(urteil(P("USB-Stick", ("256 GB", 9.9)))), True)
     ok("Grund", urteil(P("USB-Stick", ("16 TB", 19.9))), "16 TB für CHF 19.90 (1 je TB, echte ab 90)")
     print("SPEICHER-WACHE Selbsttest:", "OK" if not F else "FEHLER\n  " + "\n  ".join(F)); return 1 if F else 0
 
