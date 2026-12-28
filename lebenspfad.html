@@ -365,7 +365,7 @@ window.LP_EVENTS=[[{"t":"Der neue Spielplatz","x":"Ein brandneuer Spielplatz wir
 <script src="/js/lebenspfad/character-art.js?v=3c10a135efe5"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js?v=duo6"></script>
+<script src="/js/mp.js?v=duo8"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/arcade-net.js?v=2"></script>
@@ -3978,17 +3978,14 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
    erscheinen ausgegraut statt zu verschwinden, damit man sieht, dass dort etwas
    los ist. */
 var LP_PUBLIC=["OFEN","OFAA","OFAB","OFAC","OFAD"];
+var lpSuche;
 function netSuche(){
-  /* ⚠️ EIN einziger Peer fuer alle Proben. Die erste Fassung oeffnete fuenf Peers
-     gleichzeitig — die Gratis-Cloud drosselt das pro IP, und danach lief sogar das
-     normale Hosten in den 15-s-Timeout („Kein Vermittlungs-Server erreichbar",
-     User-Screenshot). Ein Peer darf beliebig viele fremde IDs anwaehlen;
-     peer-unavailable heisst nur „dieser Raum ist leer" und laesst ihn heil. */
-  if(typeof Peer==="undefined"){netStatus("Online-Modul nicht geladen — Seite neu laden.","#e05a5a");return;}
+  if(!window.MP || !window.Peer){netStatus("Online-Modul fehlt. Bitte neu laden.","#e05a5a");return;}
   if(NET.peer){netStatus("Erst den aktuellen Raum verlassen.","#e05a5a");return;}
+  if(lpSuche)lpSuche.abbrechen();
   var box=document.getElementById("netListe");box.style.display="block";
-  box.innerHTML="<div style='color:#7a8a9a;font-size:.85rem'>🔎 Suche offene Räume … (bis 7 s)</div>";
-  var gefunden=[],offen=LP_PUBLIC.length,pr=null,tot=false,gesamtT=null;
+  box.textContent="Suche auf beiden Servern …";
+  var gefunden=[];
   function zeichne(){
     if(!gefunden.length){
       box.innerHTML="<div style='color:#7a8a9a;font-size:.85rem;margin-bottom:6px'>Kein offener Raum gefunden.</div>"+
@@ -4007,35 +4004,14 @@ function netSuche(){
         var r=gefunden[+b.getAttribute("data-i")];
         if(r.voll)return;
         box.style.display="none";
+        peerSelectBroker(r.broker);
         document.getElementById("netCode").value=r.code;
         document.getElementById("netJoinBtn").click();};});}
-  function fertig(){
-    if(tot)return;tot=true;
-    if(gesamtT)clearTimeout(gesamtT);
-    try{if(pr)pr.destroy();}catch(e){}
-    zeichne();}
-  gesamtT=setTimeout(fertig,11000);
-  try{pr=new Peer(undefined,peerCfg());}catch(e){fertig();return;}
-  pr.on("error",function(e){
-    if(e&&e.type==="peer-unavailable")return;   /* leerer Raum — normal */
-    fertig();});
-  pr.on("open",function(){
-    LP_PUBLIC.forEach(function(code){
-      var erledigt=false,t=null,c=null;
-      function schluss(info){
-        if(erledigt)return;erledigt=true;
-        if(t)clearTimeout(t);
-        try{if(c)c.close();}catch(e){}
-        if(info)gefunden.push(info);
-        if(--offen<=0)fertig();else if(info)zeichne();}
-      t=setTimeout(function(){schluss(null);},7000);
-      try{c=pr.connect(netRoomId(code),{reliable:true});}catch(e){schluss(null);return;}
-      if(!c){schluss(null);return;}
-      c.on("open",function(){try{c.send(JSON.stringify({t:"__lobby?"}));}catch(e){}});
-      c.on("data",function(d){var m;try{m=JSON.parse(d);}catch(e){return;}
-        if(m&&m.t==="__lobby")schluss({code:code,name:m.n||"?",spieler:m.p||1,voll:!!m.voll});});
-      c.on("close",function(){schluss(null);});
-      c.on("error",function(){schluss(null);});});});}
+  lpSuche=MP.suche("lp",{codes:LP_PUBLIC,raumId:netRoomId,
+    fund:function(raum){if(!NET.peer){gefunden.push(raum);zeichne();}},
+    fertig:function(){lpSuche=null;if(!NET.peer)zeichne();}
+  });
+}
 document.getElementById("netSucheBtn").onclick=netSuche;
 document.getElementById("netHostBtn").onclick=function(){
   if(typeof Peer==="undefined"){netStatus("Online-Modul nicht geladen — Seite neu laden.","#e05a5a");return;}

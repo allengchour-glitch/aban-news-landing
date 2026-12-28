@@ -301,7 +301,7 @@ canvas{display:block;touch-action:none}
 </script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=2"></script>
-<script src="/js/mp.js?v=duo4"></script>
+<script src="/js/mp.js?v=duo8"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/koop-wechsel.js?v=5"></script>
 <script>
@@ -5115,17 +5115,17 @@ function netStartQuick(){ /* ⚡ 1-Tipp Schnell-Koop ohne Code (öffentlicher Ra
   if(!MP.suche||!MP.PUBLIC){netQuickGo(["PUBA"],0,gen);return;}
   var _qLos=false;
   var scan=MP.suche("wildnis",{frist:3000,
-    fund:function(f){if(gen!==_netLobbyGen||_qLos||!f||f.voll)return;_qLos=true;netStopSearch();netQuickGo([f.code],0,gen);}, /* wartender Host gefunden → sofort dazu */
+    fund:function(f){if(gen!==_netLobbyGen||_qLos||!f||f.voll)return;_qLos=true;netStopSearch();netQuickGo([f.code],0,gen,f.broker);}, /* wartender Host gefunden → sofort dazu */
     fertig:function(gefunden){if(gen!==_netLobbyGen||_qLos)return;_qLos=true;netStopSearch();
       var belegt=(gefunden||[]).map(function(f){return f.code;});
       var frei=MP.PUBLIC.filter(function(c){return belegt.indexOf(c)<0;});
       netQuickGo(frei.length?frei:MP.PUBLIC.slice(),0,gen);}});
   if(_qLos||gen!==_netLobbyGen){try{scan.abbrechen();}catch(e){}}else _netSearch=scan;
 }
-function netQuickGo(rooms,idx,gen){ /* ⚡ Verbindungsaufbau für EINEN Public-Raum; bei Fehlschlag nächsten Raum probieren */
+function netQuickGo(rooms,idx,gen,broker){ /* ⚡ Verbindungsaufbau für EINEN Public-Raum; bei Fehlschlag nächsten Raum probieren */
   if(gen!==_netLobbyGen)return;
   if(idx>=rooms.length||idx>=3){coopStatusMsg("❌ Kein Mitspieler gefunden — nochmal tippen.");setOnline("solo");return;}
-  try{NET.s=MP.quick("wildnis",rooms[idx]);}catch(e){coopStatusMsg("Fehler: "+e.message);return;}
+  try{NET.s=MP.quick("wildnis",rooms[idx],broker);}catch(e){coopStatusMsg("Fehler: "+e.message);return;}
   var _mySess=NET.s;
   NET.role="quick";NET._seq=0;NET._rseq=0; /* wird bei Verbindung auf host/join gesetzt */
   NET.s.onStatus(function(st){

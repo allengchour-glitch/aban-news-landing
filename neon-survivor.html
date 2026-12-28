@@ -259,7 +259,7 @@ a.btn{text-decoration:none}
 <script src="/js/arcade.js?v=2612"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=2"></script>
-<script src="/js/mp.js?v=duo6"></script>
+<script src="/js/mp.js?v=duo8"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/vendor/three.min.js"></script>
@@ -2393,19 +2393,21 @@ function hostStart(){coopMode='host';dailyMode=false;start();netEv({e:'bg',mi:cu
     s.ready.then(function(){mpState("✅ Verbunden! Der Host startet das Spiel…");})
       .catch(function(e){mpState("⚠ "+e.message);if(netSess===s)netSess=null;});
   };
-  op.onclick=function(){ /* 🌍 Offener Raum (Muster lebenspfad): fester Code OFEN — erst joinen, sonst hosten */
+  op.onclick=function(){
     if(!ensureMP())return;netClose();
-    mpState("🌍 Suche offenen Raum…");
-    var s=MP.join(SURVIVOR_NET_GAME,"OFEN",undefined,0);netSess=s;
-    s.onStatus(coopNetStatus);s.onMessage(netMsg);
-    s.ready.then(function(){mpState("✅ Offenen Raum gefunden — der Host startet gleich…");})
-      .catch(function(){ /* keiner da → selbst offenen Raum aufmachen */
-        if(netSess!==s)return;
-        var h=MP._hostFixed(SURVIVOR_NET_GAME,"OFEN");netSess=h;
-        mpState("🌍 Offener Raum steht — warte auf Mitspieler…<br><span style='color:#8890b8'>Die andere Person drückt einfach auch «🌍 Offener Raum».</span>");
-        h.onStatus(coopNetStatus);h.onMessage(netMsg);
-        h.ready.then(hostStart).catch(function(e){mpState("⚠ "+e.message);if(netSess===h)netSess=null;});
-      });
+    mpState("Suche einen Mitspieler …");
+    // Öffnen beide gleichzeitig, tritt der zweite dem inzwischen belegten Raum bei.
+    var s=MP.quick(SURVIVOR_NET_GAME,"OFEN");netSess=s;
+    s.onStatus(function(st){
+      if(netSess!==s)return;
+      if(st==="waiting")mpState("Bereit. Dein Partner kann jetzt auch „Mitspieler suchen“ wählen.");
+      coopNetStatus(st);
+    });
+    s.onMessage(netMsg);
+    s.ready.then(function(){
+      if(netSess!==s)return;
+      if(s.role==="host")hostStart();else mpState("Verbunden. Die Runde startet gleich.");
+    }).catch(function(e){if(netSess===s){mpState(e.message);netSess=null;}});
   };
   /* Einladung von der Spieleseite: ?gastgeber=CODE öffnet den Raum, ?raum=CODE tritt bei */
   var ein=/[?&](gastgeber|raum)=([A-HJ-NP-Z]{4})(?:&|$)/.exec(location.search);
