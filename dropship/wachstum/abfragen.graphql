@@ -1,0 +1,19 @@
+# Abfragen der Geld-Bilanz (Maschine 5), geprüft am 28.12.2026 über den Shopify-Anschluss (graphql_query). Nur lesen.
+# Gleiche Abfragen jede Woche, sonst sind die Zahlen nicht vergleichbar. Auswertung und Regeln: README.md, Muster: bilanz/2026-12-28.md.
+
+# 1) Umsatz, Schweizer Warenkörbe, Wege, Einstiegsseiten (Fenster rücken von selbst nach)
+{
+  wochen: shopifyqlQuery(query: "FROM sales SHOW orders, gross_sales, discounts, returns, total_sales TIMESERIES week SINCE -35d UNTIL today ORDER BY week") { tableData { rows } parseErrors }
+  schweiz: shopifyqlQuery(query: "FROM sessions SHOW sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout WHERE session_country IN ('Switzerland', 'Liechtenstein') TIMESERIES week SINCE -35d UNTIL today ORDER BY week") { tableData { rows } parseErrors }
+  wege: shopifyqlQuery(query: "FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_completed_checkout WHERE utm_source IS NOT NULL GROUP BY utm_source, utm_medium SINCE -28d UNTIL today ORDER BY sessions DESC LIMIT 20") { tableData { rows } parseErrors }
+  seiten: shopifyqlQuery(query: "FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_completed_checkout WHERE session_country IN ('Switzerland', 'Liechtenstein') GROUP BY landing_page_path SINCE -28d UNTIL today ORDER BY sessions_with_cart_additions DESC LIMIT 20") { tableData { rows } parseErrors }
+}
+# Bezahlt ist utm_medium paid, cpc oder video_ad; product_sync sind die Gratis-Einträge bei Google; chatgpt.com hat kein utm_medium.
+
+# 2) Herkunft der Bestellungen, ohne Kundendaten (Datum anpassen, first: 100)
+# query($first: Int!) { orders(first: $first, query: "created_at:>='2026-11-30T00:00:00+01:00'", sortKey: CREATED_AT, reverse: true) {
+#   nodes { name createdAt cancelledAt displayFulfillmentStatus sourceName
+#     currentTotalPriceSet { shopMoney { amount } } totalRefundedSet { shopMoney { amount } }
+#     customerJourneySummary { firstVisit { source landingPage utmParameters { source medium campaign } } } } } }
+# Herkunft = firstVisit.source; fehlt sie: sourceName 3890849 ist die Shop-App, shopify_draft_order ist von Hand angelegt.
+# Behalten = currentTotalPriceSet (nach Rückerstattung). Bestellungen mit Status UNFULFILLED älter als 7 Tage nennen.

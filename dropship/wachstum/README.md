@@ -13,9 +13,15 @@ nach vier Wochen an den echten Zahlen nachgestellt; jede Änderung einer Schwell
 ## Messregeln (für alle Maschinen)
 - Shop-Zahlen aus ShopifyQL (`shopifyqlQuery`), Fenster 28 Tage. **Besuche ohne Herkunft und die Startseite `/` zählen nicht**
   (seit 18.12. rund 2 000 Programme am Tag; Startseite am 27.12.: 616 Besuche, 230 «Warenkörbe», 1 Kauf: nicht plausibel).
+  **Seit 28.12.: Warenkörbe, Kasse und Käufe nur mit `session_country IN ('Switzerland', 'Liechtenstein')`.** 223 von 302 Warenkörben in
+  28 Tagen kamen aus den USA, ohne einen Kauf (Programme und wohl eigene Prüfläufe). Das gilt auch für die Schwellen der Maschinen 1 und 3.
   Gezählt wird: Warenkörbe und Käufe je Landeseite, Besuche nur mit `utm_source` chatgpt.com oder google.
-- Google-Zahlen aus der Search Console (OpenSEO-Projekt LuxeStyle). Für abannews.com gibt es dort kein Projekt: vor dem ersten
-  Lauf einen Anschluss mit der Property suchen; fehlt er, steht «nicht gemessen» in der Bilanz und es wird nichts vermehrt.
+- Google-Zahlen aus der Search Console (OpenSEO-Projekt LuxeStyle). Für abannews.com gibt es dort kein Projekt. Die Property
+  `sc-domain:abannews.com` ist im selben OpenSEO-Konto sichtbar (28.12., `list_search_console_sites`); es fehlt nur ein eigenes, kostenloses
+  Projekt, anlegen erst mit dem Ja des Besitzers. Das LuxeStyle-Projekt nie umstellen, andere Sitzungen messen damit. HYPD hat keine
+  Search-Console-Seite ausgewählt. Bis dahin steht «nicht gemessen» in der Bilanz und es wird nichts vermehrt.
+- Werbekosten führt die Shop-Sitzung: `git show origin/claude/luxestyle-status-tztnn1:dropship/_ads_tagesstand.tsv` (Zeilen mit # überspringen).
+  Gegenprobe im Shop: Besuche mit `utm_medium` paid oder cpc gegen `product_sync` (Gratis-Einträge) und chatgpt.com.
 - Jede Zahl mit Messzeit. Kleine Zahlen sind Tendenz, kein Beweis.
 
 ## Die Maschinen
@@ -27,7 +33,7 @@ nach vier Wochen an den echten Zahlen nachgestellt; jede Änderung einer Schwell
 | 3 | ChatGPT-Sichtbarkeit | Do 07:23 | Landeseite mit Kauf über ChatGPT: Nachbarseiten nach demselben Muster prüfen und berichtigen | – | 10 Seiten |
 | 4 | Video-Test | Fr 07:23 | Format mit 10 Shop-Klicks je 1 000 Aufrufe: Auftrag an Muse für 3 Folgen pro Woche | 4 Wochen ohne Warenkorb aus Video-Besuchen: Format stoppen (Vorschlag an den Besitzer) | nur messen und Auftrag schreiben |
 
-Geplante Aufgaben (wecken die Sitzung, die sie angelegt hat; Kennungen in `aufgaben.txt`). Aus: `update_trigger enabled=false` oder in der App.
+Geplante Aufgaben (wecken die Sitzung, die sie angelegt hat; Kennungen in `aufgaben.txt`; erster Lauf am 28.12. pünktlich um 06:23 UTC). Aus: `update_trigger enabled=false` oder in der App.
 
 ## Was jede Maschine darf
 - **1 Seitenfabrik LuxeStyle:** neue Kategorie (Sammlung mit Regel aus vorhandenen Tags, mindestens 8 kaufbare Artikel, Text nur aus
@@ -43,8 +49,8 @@ Geplante Aufgaben (wecken die Sitzung, die sie angelegt hat; Kennungen in `aufga
 - **4 Video-Test:** misst Besuche und Warenkörbe mit `utm_source` youtube, tiktok, instagram, facebook, pinterest und die Kurzlinks;
   Eigene Vorlage seit 28.12.: `dropship/reel-code/` (Pause-Spiel, ganz aus Code, ohne Ton). Einplanen erst mit dem Ja des Besitzers.
   schreibt Aufträge an Muse als `CLAUDE_…_an-muse_…` in den Drive-Ordner. Plant nichts ein, veröffentlicht nichts.
-- **5 Geld-Bilanz:** Datei `bilanz/JJJJ-MM-TT.md`: Bestellungen und Umsatz je Woche, Warenkörbe und Käufe je Herkunft, die besten
-  Landeseiten, was jede Maschine in der Woche getan hat und ob es half. Dem Besitzer höchstens fünf Zeilen.
+- **5 Geld-Bilanz:** Abfragen `abfragen.graphql`, Datei `bilanz/JJJJ-MM-TT.md`: Bestellungen und Umsatz je Woche, Warenkörbe und Käufe je
+  Herkunft, Gratis gegen bezahlt mit Werbekosten, Google-Klicks je Woche, die besten Landeseiten, was jede Maschine in der Woche getan hat und ob es half. Dem Besitzer höchstens fünf Zeilen.
 
 ## Muse mit Gemini Pro (Besitzer 27.12.: «muse kann gemini pro nutzen»)
 Angabe des Besitzers, von Claude nicht gemessen. Folge für die Maschinen: Arbeit, die viel Lesen oder Bildsichtung braucht und
@@ -64,4 +70,5 @@ Urteil dahinter steht. Mehrere Änderungen am selben Tag lassen sich nicht trenn
 | Live seit | Änderung | Messwert | Urteil |
 |---|---|---|---|
 | 27.12.2026, 22:02 UTC | Startseite: kurze Namen, «Gern gekauft» nur aus Bestellungen, weniger Wischreihen (`dropship/startseite-anzeige-2712`) | Käufe mit Einstieg Startseite; Käufe der acht «Gern gekauft»-Artikel | offen, frühestens 26.01. |
-| 27.12.2026, 22:02 UTC | Warenkorb: richtiger Betrag bis zum Gratisversand, Liechtenstein (`dropship/warenkorb-2712`) | Anteil Warenkörbe mit Kauf; Anteil Bestellungen ab CHF 50 | offen, frühestens 26.01. |
+| 27.12.2026, 22:02 UTC | Warenkorb: richtiger Betrag bis zum Gratisversand, Liechtenstein (`dropship/warenkorb-2712`) | Anteil Warenkörbe mit Kauf (Schweiz, 30.11. bis 27.12.: 18 von 72); Anteil Bestellungen ab CHF 50 | offen, frühestens 26.01. |
+| 27.12.2026, 23:05 UTC | 149 falsche Import-Preise in 43 Artikeln gesenkt (`dropship/preise-2712`) | Bestellungen dieser Artikel | offen, frühestens 26.01. |
