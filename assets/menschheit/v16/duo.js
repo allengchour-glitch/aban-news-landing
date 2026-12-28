@@ -153,10 +153,15 @@
       if(!guest){
         if(d.t==="refresh"){synced=true;publish()}
         if(d.t==="act"&&game&&JSON.stringify(d.a||{}).length<4096) {
-          try{game.act(d.a,d.v===version);publish()}catch{publish()}
+          try{
+            const error=game.act(d.a,d.v===version);
+            if(typeof error==="string")send({t:"feedback",text:error});
+          }catch{send({t:"feedback",text:"Auftrag fehlgeschlagen. Bitte erneut versuchen."})}
+          publish()
         }
         return;
       }
+      if(d.t==="feedback"&&typeof d.text==="string"){game?.note?.(d.text.slice(0,160));return}
       if(d.t==="clock"&&game?.clock){game.clock(d);return}
       if(d.t!=="state"||typeof d.s!=="string"||d.s.length>3500)return;
       if(d.i===0){buffer="";v=d.v}
