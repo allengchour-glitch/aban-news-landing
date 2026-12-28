@@ -1,0 +1,54 @@
+# Offene Einzelfälle aus der Bildprüfung vom 28.12.2026 (752 Artikel)
+
+Umgesetzt sind die Aufträge in `2812-mu2-aus.jsonl`, `-loeschen.jsonl`, `-text.jsonl`, die Sperren (33 Artikel, dazu 23 Gaskocher) und 9 Dubletten. Hier steht, was die Werkzeuge nicht konnten oder was CJ klären muss.
+
+- 15500202312065 · Recht: Die Bilder der drei samtigen Ausführungen (70541952811393, 78370026127751, 78370026160519) tragen gross «HEMORRHOIDS CUSHION». Ersatzbilder gibt es keine: Schrift wegschneiden oder die drei Ausführungen ohne Bild lassen.
+- 15446267920769 · fremde Marke im Bild: Alle sechs Ausführungsbilder tragen oben rechts gross «F1» (Marke der Formel 1) oder Reste davon. Ersatzbilder gibt es keine: die Schrift wegschneiden oder abdecken.
+- 15450109215105 · Auswahl: Die Motive A bis I sind keinem Bild zugeordnet, auch der Lieferantencode verrät es nicht: Die Kundin weiss nicht, welches Bild sie bekommt. Bis zur Antwort von CJ pausieren?
+- 15517621846401 · Recht: Das Bild von «Blau» zeigt eine Blutdruckanzeige (mmHg), das von «Violett» chinesische Schrift. Beide hängen an der Ausführung, in der Galerie gibt es keinen Ersatz. Neue Bilder besorgen oder die zwei Farben herausnehmen?
+- 15449117852033 · Auswahl: Keine der drei Ausführungen hat ein Bild: Die Kundin weiss nicht, ob sie Armband, Halskette oder Ohrringe kauft. Bis zur Antwort von CJ pausieren?
+- 15491910926721 · Titel: Der Artikel heisst «Grosser Hundetransport», auch der Text verspricht eine Transporttasche. Auf den Bildern trägt der Hund die zwei Packtaschen selbst. Vorschlag: «Packtaschen für grosse Hunde mit Geschirr und Griff», Text neu schreiben.
+- 15516101050753 · Recht: Das Bild von «Schwarz» zeigt Blutdruck (128/96) und Blutsauerstoff auf dem Display, ein Ersatzbild gibt es nicht. Neues Bild besorgen oder Schwarz ohne dieses Bild verkaufen?
+- 16649319809415 · Bild: Auf dem Bild von «Dunkelgrau» steht unten rechts ein Rest chinesischer Schrift. Ein Ersatzbild gibt es nicht: den unteren Rand wegschneiden.
+- 15496251048321 · Auswahl: Das Motiv steht nirgends: Die Bilder zeigen Pfingstrosen, einen Hund und Katzen, vielleicht ist es ein Set nach eigenem Foto. Bis zur Antwort von CJ pausieren?
+- 15448902107521 · Bild: «Kristall mit grosser Perle» und «Blüte mit hängenden Steinen» zeigen die Karte «SILVER 925/1000, JPY5670, Export to Japan». Ersatzbilder gibt es nicht: die Schrift wegschneiden oder abdecken, solange Silber nicht belegt ist.
+- 15453770416513 · Sicherheit: Velohelm ohne belegtes Prüfzeichen EN 1078 und ohne Kopfumfang. Die Frage an den Lieferanten steht in cj_6.jsonl (Rang 1).
+- 15502040138113 · Sicherheit: UV-Nagellampe mit Modus «repair» von 6 bis 10 Minuten, wie bei Geräten gegen Nagelpilz. Der Zweck ist unklar, die Frage steht in cj_6.jsonl (Rang 1).
+- 15480481907073 · Preis: 64 GB Pro kostet CHF 21.90, 128 GB Pro nur CHF 19.90. 32 GB für Überwachung kostet CHF 17.90, 64 GB nur CHF 16.90.
+- 15505600741761 · Preis: Das Kissen 30 × 50 cm mit Füllung kostet CHF 27.90, das grössere mit 45 × 45 cm nur CHF 26.90.
+- 15523904455041 · Preis: Die Box mit Rouge in Pink (heute Farbset Y) kostet CHF 55.90, die gleiche Box mit Rouge in Pfirsich (heute Farbset N) nur CHF 44.90.
+- 16776993177991 · Preis: Eine einzelne Crêpe-Pfanne kostet CHF 48.90 bis 49.90, das Set mit allen drei Pfannen nur CHF 58.90.
+- 16819944456583 · Preis: Alle 15 Schlüssel kosten gleich viel (CHF 16.90), vom kleinsten mit 5.5 × 7 mm bis zum grössten mit 24 × 27 mm.
+- 15458845327745 · Google-Feld von Hand: Die Google-Kategorie heisst «Duvet Covers», verkauft wird ein Laken. Mit den fünf Dateien lässt sich dieses Feld nicht ändern.
+- 16784970940807 · Google-Feld von Hand: Die Google-Kategorie heisst «Decor», verkauft wird ein Kopfkissen. Mit den fünf Dateien lässt sich dieses Feld nicht ändern.
+- 15485407494529 · Google-Feld von Hand: Die Google-Farbe heisst «White-Average Size», richtig wäre Weiss. Mit den fünf Dateien lässt sich dieses Feld nicht ändern.
+- 15503085109633 · Recht: Halsband mit kurzer Kette zwischen zwei Ringen. Es zieht nur so weit zu, wie die Kette reicht, hat also einen Anschlag. Verboten sind Zughalsbänder ohne Stopp. Ich sehe keinen Verkaufsstopp, bitte bestätigen.
+- 15496330805633 · Marke: Ein Bild des Lieferanten zeigt das Glätteisen neben einem Karton der US-Marke TYME. Auf dem Gerät selbst steht kein Name. Das Bild kommt weg; zu entscheiden ist, ob der Artikel bis zur Antwort des Lieferanten auf Entwurf geht.
+- 15524868555137 · Sicherheit: Tätowiermaschine: Sie arbeitet mit Nadeln in der Haut, Nadeln und Farbe liegen nicht bei. Zu entscheiden ist, ob ein solches Gerät im Sortiment bleibt. Ein Beleg für ein CE-Zeichen fehlt.
+- 15512277156225 · Sicherheit: Das Typenschild auf einem Bild gehört zu einem US-Gerät: Prüfzeichen ETL US, schlecht lesbar 120 V und 60 Hz, Firma Telebrands. Unsere Artikelnummer endet auf «EU». Zu entscheiden ist, ob der Artikel auf Entwurf geht, bis der Lieferant 230 Volt und EU-Stecker bestätigt.
+- 16652814975367 · Preis: Die Sofaauflage in 70 × 70 cm kostet in Dunkelgrau und Beige 28.90, in Lavendelblau 20.90; Beige 110 × 180 cm ist teurer als 110 × 210 cm. Zu entscheiden ist, ob diese Ausführungen bis zur Antwort gesperrt werden.
+- 16612097884551 · Fremder Name in allen Bildern: Alle Bilder tragen das Wasserzeichen «Mega.M». Löschen hilft nicht, es bliebe kein Bild. Entweder Bilder ohne Schrift beschaffen oder den Artikel aus dem Verkauf nehmen.
+- 15449118245249 · Recht, Material vorgetäuscht: Auf zwei Bildern hängt ein Etikett «SILVER 925/1000, HKD 960», Silber ist aber nirgends belegt. Die Bilder hängen an «Modell 1» (neu «Schmetterling Rosa») und «Modell 2» (neu «Stecker mit Perle»), Ersatz gibt es nicht. Vorschlag: das Etikett aus den Bildern wegschneiden oder die zwei Modelle herausnehmen, bis der Lieferant das Metall nennt.
+- 15452598665601 · Preis: Displayschutz: 1 Stück kostet CHF 16.90, gleich viel wie 3 Stück. Bei iPhone X, 13 und 7/8 kosten auch 4 Stück nur CHF 16.90.
+- 15449464013185 · Preis: Thermosflasche: 2 Flaschen kosten CHF 86.90, zwei einzelne zusammen nur CHF 85.80.
+- 15509355692417 · Preis: Trekkingrucksack: 80 l kostet CHF 35.90, gleich viel wie 100 l, obwohl er rund 180 g leichter ist.
+- 16614888178055 · Preis: Wickelrucksack: Dunkelgrau kostet CHF 36.90, die vier anderen Farben desselben Rucksacks CHF 33.90.
+- 15447915168129 · Verkaufsstopp Recht: Brille mit eingebauter Kamera. Art. 179sexies StGB verbietet den Verkauf von Geräten, die vor allem heimlichen Aufnahmen dienen. Hier sitzt die Kamera sichtbar über der Nase und die Brille wird als Sportkamera verkauft; das spricht eher dafür, dass sie bleiben darf. Bitte entscheiden.
+- 15450836599169 · Auffälliger Preis: Komplett-Set 019 kostet als Einzelstück 35.90, alle anderen 14.90. Die 5er-Mengen von 012 und 013 kosten 42.90 statt 22.90.
+- 16608487702919 · Auffälliger Preis: Alle 54 Klettbänder kosten 16.90, 1 m schmales Band gleich viel wie 5 m breites.
+- 16608699908487 · Auffälliger Preis: Modell 500 mit 8 Sägeblättern kostet 75.90, mit 2 Sägeblättern 54.90. Modell 400 mit 8 Blättern kostet auch 54.90.
+- 16612712317319 · Auffälliger Preis: 12 Ersatzfilter allein kosten 63.90, genau so viel wie der ganze Trinkbrunnen.
+- 15510310125953 · Auffälliger Preis: Ventilator in Blau und Silber 140.90, in Weiss 110.90. Nur die Farbe ist anders.
+- 15524695114113 · Auffälliger Preis: Ein kleines Barmass für 31.90. Schuld ist wohl das Versandgewicht von 1020 g; erst bei CJ klären, ob es ein Stück oder ein Karton ist.
+- 15448582652289 · Google: Durchsichtiger Einteiler: Auch auf Bild 1 scheint die Brust durch. Ich lasse es stehen, weil sonst nur zwei Bilder bleiben. Vorschlag: Artikel aus dem Google-Kanal nehmen.
+- 16656665444743 · Nicht umgesetzt: Bild: Acht Bilder der Ausführungen «Nur Topf» und «Mit Deckel» tragen «Antibacterial rate 99.9 %» und «0 heavy metal release». Es gibt kein sauberes Ersatzbild; die untere Leiste liesse sich abschneiden.
+- 15448902828417 · Nicht umgesetzt: Bild: Die Bilder zu «Gedrehte Bänder, Blau» und «Schmetterling, Pink und Blau» zeigen ein Etikett «SILVER 925/1000, HKD 960». Silber ist nicht belegt, und es gibt kein anderes Bild. Vorschlag: oberen Rand abschneiden.
+- 15509391769985 · Nicht umgesetzt: Bild: Auf allen sechs Farbbildern zeigt die Uhr den Namenszug «LOEWE» als Zifferblatt, das Band selbst trägt nichts. Es gibt keine Ersatzbilder je Farbe. Vorschlag: Zifferblatt auf den sechs Bildern schwärzen.
+- 15509492695425 · Nicht umgesetzt: Bild: «Weiss» hat nur ein Bild, und darauf stehen chinesische Schrift und ein Firmenname. Vorschlag: den unteren Rand abschneiden.
+- 15493088936321 · Nicht umgesetzt: Bild: Auch auf den Bildern 3 und 5 hält das Model die Tasche mit Louis-Vuitton-Monogramm. Ohne sie bliebe nur ein Bild. Vorschlag: die Tasche wegretuschieren.
+- 15496264450433 · Nicht umgesetzt: Bild: Auf Bild 4 trägt das Model eine Socke mit Nike-Logo. Ohne dieses Bild blieben nur zwei. Vorschlag: oberen Rand abschneiden.
+- 16615815512455 · Nicht umgesetzt: Bild: Auch Bild 3 und 5 tragen unten den Schriftzug «Fairy Kiss Jewelry & Accessories». Ohne sie bliebe nur ein Bild. Vorschlag: den unteren Streifen abschneiden.
+- 15427284894081 · Nicht umgesetzt: Bild: Das einzige Bild zeigt nur den Schriftzug, keine Tasche. Es braucht ein Bild der bedruckten Tasche von Printful (Artikel 9000001_4533). Meine Dateien können keine Bilder hochladen.
+- 15447582900609, 16639094194567, 15497449701761, 16776228864391, 15508716618113, 15495110394241, 16747798724999, 16608455262599, 16822292054407, 15510330343809, 15509492695425, 15452708700545, 15454193353089, 15455516885377 · Nicht umgesetzt: Google-Kategorie: Falsche Google-Kategorie, die meine Dateien nicht ändern können. In dieser Reihenfolge richtig: Schmuckanhänger, Wandbilder, Küchen-Organizer, Futternäpfe, Mädchenkleider, Ladegeräte, Malsets, Auto-Organizer, Badhocker, Mixer, Obstkörbe, Glätteisen, Haartrockner, Katzenhäuser.
+- 15448076550529, 15448076845441 · Nicht umgesetzt: Reihenfolge der Grössen: Die Grössen stehen durcheinander (L, M, S, XL). Sortieren geht nicht mit meinen Dateien.
+- 15464284914049, 15497449701761, 16776228864391, 16606106255751, 16608455262599, 16767501566343, 15500936774017, 15503085339009, 15510912369025, 15501382189441, 15448898929025 · Nicht umgesetzt: Adresse: Die Webadresse nennt noch eine andere Ware, zum Beispiel «kissenbezug» beim Teppich, «hundekorbchen» beim Katzennapf, «heissloffel» bei der Pfanne und «herz-armreif» beim Armband ohne Herz. Ändern nur mit Weiterleitung.
