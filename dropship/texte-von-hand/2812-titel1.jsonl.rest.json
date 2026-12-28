@@ -1,0 +1,735 @@
+{
+ "verboten": [
+  {
+   "id": "15479513284993",
+   "grund": "Markenlogo «CREALITY» gross auf der Druckplatte (Bild 3); die Bilder zeigen zudem eine biegsame Magnetplatte mit Klebefolie, im Text steht Glas",
+   "titel": "Ender-3 Karbon-Kristall Silikon-Glasplatte"
+  },
+  {
+   "id": "15447929192833",
+   "grund": "Rotlicht-Wärmegerät für die Hand mit Heilversprechen im Bild (Schmerzen lindern, Heilung beschleunigen, Durchblutung fördern), also Medizinprodukt",
+   "titel": "Wärme-Kompressionshandschuhe mit Ferninfrarot"
+  },
+  {
+   "id": "15497645097345",
+   "grund": "Name der Kopfhörer-Marke MOONDROP ist auf der Hülle eingeprägt und steht im dritten Bild mit Logo",
+   "titel": "Space Odyssey Kopfhörer-Schutzhülle"
+  },
+  {
+   "id": "16612066099591",
+   "grund": "Fremde Marke: Schriftzug UGREEN auf der Maus, auf allen Bildern lesbar",
+   "titel": "Bluetooth-Maus mit 5-Gang-DPI und Silikon-Handauflage"
+  },
+  {
+   "id": "16767500616071",
+   "grund": "Fremde Marke: Verlag Usborne auf den Umschlägen («First Experiences», «Farmyard Tales»); 20 Hefte mit 8 bis 12 Seiten wirken wie ein Nachdruck, eine Lizenz ist nicht belegt",
+   "titel": "Kinder-Bilderbuch-Set Bauernhofgeschichten · 20 Bände"
+  },
+  {
+   "id": "16817368793479",
+   "grund": "Fremde Marke: STAEDTLER-Zirkel in Originalverpackung (Modell 551 01, Logo gross im Bild), Herkunft der Markenware nicht belegt",
+   "titel": "Präzisions-Zeichnungs-Kompass aus Stahl"
+  },
+  {
+   "id": "16617967649159",
+   "grund": "Abgelaufen: Kalender für das Jahr 2025 (Jahreszahl gross auf dem Umschlag, Monatsblätter innen), Ende 2026 nicht mehr brauchbar",
+   "titel": "Tagesplaner-Notizbuch Cherry Red"
+  },
+  {
+   "id": "15448651235713",
+   "grund": "Heilversprechen in den Bildern: Beckenboden-Zeichnung mit Gerät am Bund neben Mutter und Baby (Bild 2), leuchtende Wirkzonen und «Peach hips» (Bild 1 und 3); alter Text nennt «Vaginalstraffung» und «Massagefunktion». Die Ware selbst ist eine schlichte Radlerhose, nur Bild 4 zeigt sie ohne Wirkversprechen",
+   "titel": "Bauchkontroll-Shapewear für Yoga & Radsport"
+  },
+  {
+   "id": "15479416717697",
+   "grund": "Bild 2 wirbt mit Messung von Blutzucker, Blutdruck, Harnsäure und Blutfetten samt EKG-Risikobeurteilung (Heilversprechen, Medizinprodukt)",
+   "titel": "Smart Bluetooth Sport-Armband"
+  },
+  {
+   "id": "16820293239175",
+   "grund": "Logo der Gaming-Marke Black Shark auf der Ware (Bild 4), auf Bild 2 und 3 ist es wegretuschiert",
+   "titel": "Smartphone-Halbleiterkühler"
+  },
+  {
+   "id": "16613764268423",
+   "grund": "Blutdruckmessgerät fürs Handgelenk: Armband mit Luftkissen (Bild 3 und 4), Anzeige fordert auf Chinesisch zum Stillhalten auf Herzhöhe auf. Medizinprodukt, Menü nur chinesisch gezeigt",
+   "titel": "Smartarmband"
+  },
+  {
+   "id": "15493927174529",
+   "grund": "Weisse Ausführung ist eine Nachbildung der Disney-Katze Marie (Aristocats): rosa Schleife am Haarbüschel, rosa Band am Hals, Wangenfell, Wimpern. Nur die schwarze Katze wäre unbedenklich.",
+   "titel": "Duale USB-Katzen-Speichersticks für Handy & PC"
+  },
+  {
+   "id": "15522300658049",
+   "grund": "Marke «PETKIT» steht auf dem Sockel und auf dem Karton (bekannte Heimtiermarke)",
+   "titel": "Verstellbarer Doppel-Futternapf aus Edelstahl"
+  },
+  {
+   "id": "15448942543233",
+   "grund": "WWE-Logo (W mit rotem Strich) gross auf dem Gürtel der Handpuppe",
+   "titel": "Katzen-Wrestling-Handschuh mit Katzenminze"
+  },
+  {
+   "id": "15491910926721",
+   "grund": "Markenname «RUFFWEAR» auf der grünen Ausführung (bekannte Hundesport-Marke), rote Ausführung mit «Truelove»",
+   "titel": "Grosser Hundetransport"
+  },
+  {
+   "id": "15502557479297",
+   "grund": "Set mit vier Mikronadel-Köpfen («Microneedle 1 PC», «Microneedle Infusion» auf der Schachtel): Nadeln für die Haut, Medizinprodukt",
+   "titel": "Feuchtigkeitsspendendes Gesichtsroller-Set"
+  },
+  {
+   "id": "16752058237319",
+   "grund": "Auf der Tube steht «Whitening Beauty Set»: bleichende Hautpflege, Wirkstoff nicht belegt (Hausregel Kosmetikverordnung)",
+   "titel": "Feuchtigkeits-Gesichtspflegeset"
+  },
+  {
+   "id": "15511870538113",
+   "grund": "Heilversprechen auf dem Etikett: «powerful healing and anti-aging properties», «Anti-Toxin», «regeneration of healthy new cells»",
+   "titel": "24- Karat Gold Gesichts-Peeling – glättend & reparierend"
+  },
+  {
+   "id": "15500953747841",
+   "grund": "Set mit Schmerzpflastern («Soothing Pain Relief Patch»), Jod-Desinfektionslösung und antiseptischen Pflastern: Heilmittel und Medizinprodukte",
+   "titel": "Beinwell-Lippenbalsam-Set"
+  },
+  {
+   "id": "15523906257281",
+   "grund": "Selbstbräuner mit 30 % DHA laut Bild (in Kosmetik höchstens 10 % erlaubt), dazu Heilaussagen zu Sonnenbrand auf dem Bild; auf der Flasche steht als Marke nur «LOGO»",
+   "titel": "Feuchtigkeitsspendende Lotion"
+  },
+  {
+   "id": "15455662571905",
+   "grund": "Fremde Marke: Schriftzug SUPOR auf der Flasche aufgedruckt",
+   "titel": "Mini Edelstahl Trinkbecher"
+  },
+  {
+   "id": "15512269422977",
+   "grund": "Raclette-Grill mit 1300 W, nur mit US-Stecker abgebildet (Bild 4: «US-PLUG, American standard plug»), keine EU-Ausführung belegt: in der Schweiz nicht brauchbar",
+   "titel": "Multifunktionales Antihaft-Backblech"
+  },
+  {
+   "id": "16612758258055",
+   "grund": "Eigenmarken-Paket eines fremden Shops («Fitness Up»): Beilegekarte mit fremder Webseite, E-Mail und Rabattcode, Anleitung zeigt EMS-Pads für Bauch, Arme und Gesäss; was wirklich drin ist, lässt sich weder aus Bildern noch Text bestimmen (altes «Uhrenarmband Set» ist falsch)",
+   "titel": "Elastisches Uhrenarmband Set"
+  },
+  {
+   "id": "15525502353793",
+   "grund": "Kamera-Sonde für den Gehörgang mit WLAN (Endoskop für eine Körperöffnung), gleiche Klasse wie 15481799737729, das im August als Medizinprodukt aus dem Verkauf genommen wurde",
+   "titel": "Sichtbarer Ohrenreiniger mit WLAN"
+  },
+  {
+   "id": "15521535000961",
+   "grund": "Logo der Fitnessmarke TRX auf Gurt, Verpackung und Anleitung von Modell A (5 von 6 Bildern); nur Modell P31 ist ohne Marke",
+   "titel": "Hängetrainer-Set für Ganzkörpertraining"
+  }
+ ],
+ "hauptbild": [
+  {
+   "id": "16832183927175",
+   "hauptbild": 2
+  },
+  {
+   "id": "16608456540551",
+   "hauptbild": 4
+  },
+  {
+   "id": "15495104659841",
+   "hauptbild": 2
+  },
+  {
+   "id": "15459759161729",
+   "hauptbild": 2
+  },
+  {
+   "id": "15509492695425",
+   "hauptbild": 4
+  },
+  {
+   "id": "15525496848769",
+   "hauptbild": 2
+  },
+  {
+   "id": "15446275096961",
+   "hauptbild": 4
+  },
+  {
+   "id": "15506275500417",
+   "hauptbild": 3
+  },
+  {
+   "id": "15506812109185",
+   "hauptbild": 4
+  },
+  {
+   "id": "15502042005889",
+   "hauptbild": 4
+  },
+  {
+   "id": "15473060741505",
+   "hauptbild": 2
+  },
+  {
+   "id": "15453956505985",
+   "hauptbild": 2
+  },
+  {
+   "id": "16610385002887",
+   "hauptbild": 2
+  },
+  {
+   "id": "15524924883329",
+   "hauptbild": 2
+  },
+  {
+   "id": "15466042130817",
+   "hauptbild": 2
+  },
+  {
+   "id": "16766894801287",
+   "hauptbild": 2
+  },
+  {
+   "id": "16615806337415",
+   "hauptbild": 2
+  },
+  {
+   "id": "16769016430983",
+   "hauptbild": 2
+  },
+  {
+   "id": "16747798724999",
+   "hauptbild": 2
+  },
+  {
+   "id": "15447911956865",
+   "hauptbild": 2
+  },
+  {
+   "id": "15448619188609",
+   "hauptbild": 4
+  },
+  {
+   "id": "15492996596097",
+   "hauptbild": 2
+  },
+  {
+   "id": "15448657887617",
+   "hauptbild": 2
+  },
+  {
+   "id": "15470377238913",
+   "hauptbild": 4
+  },
+  {
+   "id": "15448659919233",
+   "hauptbild": 3
+  },
+  {
+   "id": "15480830755201",
+   "hauptbild": 3
+  },
+  {
+   "id": "15518594957697",
+   "hauptbild": 2
+  },
+  {
+   "id": "15510924296577",
+   "hauptbild": 3
+  },
+  {
+   "id": "15510323626369",
+   "hauptbild": 2
+  },
+  {
+   "id": "15481980944769",
+   "hauptbild": 2
+  },
+  {
+   "id": "15480486920577",
+   "hauptbild": 3
+  },
+  {
+   "id": "16799585272199",
+   "hauptbild": 2
+  },
+  {
+   "id": "15509391081857",
+   "hauptbild": 3
+  },
+  {
+   "id": "15524886937985",
+   "hauptbild": 2
+  },
+  {
+   "id": "16613801722247",
+   "hauptbild": 4
+  },
+  {
+   "id": "16769399521671",
+   "hauptbild": 2
+  },
+  {
+   "id": "16769098187143",
+   "hauptbild": 2
+  },
+  {
+   "id": "15503122956673",
+   "hauptbild": 3
+  },
+  {
+   "id": "15479419142529",
+   "hauptbild": 2
+  },
+  {
+   "id": "15499782947201",
+   "hauptbild": 2
+  },
+  {
+   "id": "15497434071425",
+   "hauptbild": 4
+  },
+  {
+   "id": "15510328803713",
+   "hauptbild": 3
+  },
+  {
+   "id": "15493857476993",
+   "hauptbild": 3
+  },
+  {
+   "id": "15509400650113",
+   "hauptbild": 3
+  },
+  {
+   "id": "15510310125953",
+   "hauptbild": 2
+  },
+  {
+   "id": "15522216771969",
+   "hauptbild": 2
+  },
+  {
+   "id": "15519831032193",
+   "hauptbild": 2
+  },
+  {
+   "id": "15454233985409",
+   "hauptbild": 2
+  },
+  {
+   "id": "15503241380225",
+   "hauptbild": 2
+  },
+  {
+   "id": "15522153234817",
+   "hauptbild": 2
+  },
+  {
+   "id": "15496379203969",
+   "hauptbild": 2
+  },
+  {
+   "id": "16612196581767",
+   "hauptbild": 2
+  },
+  {
+   "id": "15521233240449",
+   "hauptbild": 2
+  },
+  {
+   "id": "16820005011847",
+   "hauptbild": 2
+  },
+  {
+   "id": "15454192664961",
+   "hauptbild": 2
+  },
+  {
+   "id": "15510927933825",
+   "hauptbild": 2
+  },
+  {
+   "id": "16612717265287",
+   "hauptbild": 2
+  },
+  {
+   "id": "15516156723585",
+   "hauptbild": 2
+  },
+  {
+   "id": "15519836930433",
+   "hauptbild": 2
+  },
+  {
+   "id": "15518577000833",
+   "hauptbild": 2
+  },
+  {
+   "id": "15503148188033",
+   "hauptbild": 2
+  },
+  {
+   "id": "15521229930881",
+   "hauptbild": 2
+  },
+  {
+   "id": "15522453324161",
+   "hauptbild": 2
+  },
+  {
+   "id": "15495138967937",
+   "hauptbild": 2
+  },
+  {
+   "id": "16820498432391",
+   "hauptbild": 3
+  },
+  {
+   "id": "15478337175937",
+   "hauptbild": 3
+  },
+  {
+   "id": "15448946442625",
+   "hauptbild": 3
+  },
+  {
+   "id": "15478521561473",
+   "hauptbild": 4
+  },
+  {
+   "id": "15510306390401",
+   "hauptbild": 2
+  },
+  {
+   "id": "15510927573377",
+   "hauptbild": 2
+  },
+  {
+   "id": "15448945787265",
+   "hauptbild": 3
+  },
+  {
+   "id": "15524858986881",
+   "hauptbild": 4
+  },
+  {
+   "id": "15519823987073",
+   "hauptbild": 2
+  },
+  {
+   "id": "16612712317319",
+   "hauptbild": 4
+  },
+  {
+   "id": "15503133180289",
+   "hauptbild": 2
+  },
+  {
+   "id": "15522459419009",
+   "hauptbild": 2
+  },
+  {
+   "id": "15497445966209",
+   "hauptbild": 2
+  },
+  {
+   "id": "16805962973575",
+   "hauptbild": 3
+  },
+  {
+   "id": "16801989853575",
+   "hauptbild": 4
+  },
+  {
+   "id": "15522242068865",
+   "hauptbild": 4
+  },
+  {
+   "id": "16612766318983",
+   "hauptbild": 2
+  },
+  {
+   "id": "15493809340801",
+   "hauptbild": 4
+  },
+  {
+   "id": "15450835452289",
+   "hauptbild": 4
+  },
+  {
+   "id": "15449464144257",
+   "hauptbild": 2
+  },
+  {
+   "id": "15505601233281",
+   "hauptbild": 2
+  },
+  {
+   "id": "15448839618945",
+   "hauptbild": 4
+  },
+  {
+   "id": "16777593946503",
+   "hauptbild": 2
+  },
+  {
+   "id": "15500925829505",
+   "hauptbild": 3
+  },
+  {
+   "id": "15510826746241",
+   "hauptbild": 2
+  },
+  {
+   "id": "16604876833159",
+   "hauptbild": 2
+  },
+  {
+   "id": "15523850781057",
+   "hauptbild": 2
+  },
+  {
+   "id": "16656662724999",
+   "hauptbild": 3
+  },
+  {
+   "id": "15493810913665",
+   "hauptbild": 2
+  },
+  {
+   "id": "15520407978369",
+   "hauptbild": 2
+  },
+  {
+   "id": "16610008859015",
+   "hauptbild": 2
+  },
+  {
+   "id": "15506699518337",
+   "hauptbild": 2
+  },
+  {
+   "id": "16611748774279",
+   "hauptbild": 2
+  },
+  {
+   "id": "15496528429441",
+   "hauptbild": 2
+  },
+  {
+   "id": "15500508791169",
+   "hauptbild": 3
+  },
+  {
+   "id": "15524870095233",
+   "hauptbild": 2
+  },
+  {
+   "id": "15493809537409",
+   "hauptbild": 3
+  },
+  {
+   "id": "15500345934209",
+   "hauptbild": 2
+  },
+  {
+   "id": "15516168323457",
+   "hauptbild": 2
+  },
+  {
+   "id": "15500953911681",
+   "hauptbild": 3
+  },
+  {
+   "id": "15449491636609",
+   "hauptbild": 2
+  },
+  {
+   "id": "15524881072513",
+   "hauptbild": 3
+  },
+  {
+   "id": "16776756232583",
+   "hauptbild": 2
+  },
+  {
+   "id": "15510330343809",
+   "hauptbild": 3
+  },
+  {
+   "id": "15510928425345",
+   "hauptbild": 3
+  },
+  {
+   "id": "16617711206791",
+   "hauptbild": 4
+  },
+  {
+   "id": "16806446760327",
+   "hauptbild": 4
+  },
+  {
+   "id": "16777557639559",
+   "hauptbild": 4
+  },
+  {
+   "id": "15495082508673",
+   "hauptbild": 2
+  },
+  {
+   "id": "15510313763201",
+   "hauptbild": 2
+  },
+  {
+   "id": "16614567707015",
+   "hauptbild": 3
+  },
+  {
+   "id": "15448958960001",
+   "hauptbild": 2
+  },
+  {
+   "id": "15454201184641",
+   "hauptbild": 2
+  },
+  {
+   "id": "15493778801025",
+   "hauptbild": 2
+  },
+  {
+   "id": "15506224087425",
+   "hauptbild": 3
+  },
+  {
+   "id": "15458674049409",
+   "hauptbild": 2
+  },
+  {
+   "id": "15501743784321",
+   "hauptbild": 2
+  },
+  {
+   "id": "16814786314631",
+   "hauptbild": 3
+  },
+  {
+   "id": "15524697375105",
+   "hauptbild": 2
+  },
+  {
+   "id": "16800964575623",
+   "hauptbild": 2
+  },
+  {
+   "id": "15522280898945",
+   "hauptbild": 3
+  },
+  {
+   "id": "15446273917313",
+   "hauptbild": 2
+  },
+  {
+   "id": "15496498839937",
+   "hauptbild": 2
+  },
+  {
+   "id": "16813844660615",
+   "hauptbild": 3
+  },
+  {
+   "id": "16616543748487",
+   "hauptbild": 3
+  },
+  {
+   "id": "16614843089287",
+   "hauptbild": 2
+  },
+  {
+   "id": "16612761698695",
+   "hauptbild": 2
+  },
+  {
+   "id": "16616537162119",
+   "hauptbild": 2
+  },
+  {
+   "id": "16812779995527",
+   "hauptbild": 2
+  },
+  {
+   "id": "15497434759553",
+   "hauptbild": 2
+  },
+  {
+   "id": "15454091248001",
+   "hauptbild": 2
+  },
+  {
+   "id": "15453770776961",
+   "hauptbild": 2
+  },
+  {
+   "id": "15448958992769",
+   "hauptbild": 2
+  },
+  {
+   "id": "16747063902599",
+   "hauptbild": 3
+  },
+  {
+   "id": "16616501313927",
+   "hauptbild": 2
+  },
+  {
+   "id": "15510313927041",
+   "hauptbild": 4
+  },
+  {
+   "id": "15455035261313",
+   "hauptbild": 3
+  },
+  {
+   "id": "16647901315463",
+   "hauptbild": 2
+  },
+  {
+   "id": "15523759882625",
+   "hauptbild": 2
+  },
+  {
+   "id": "16647900627335",
+   "hauptbild": 2
+  },
+  {
+   "id": "15518599807361",
+   "hauptbild": 2
+  },
+  {
+   "id": "16647278166407",
+   "hauptbild": 2
+  },
+  {
+   "id": "16645273616775",
+   "hauptbild": 2
+  },
+  {
+   "id": "16649283731847",
+   "hauptbild": 2
+  },
+  {
+   "id": "15521253425537",
+   "hauptbild": 2
+  },
+  {
+   "id": "15458720645505",
+   "hauptbild": 2
+  },
+  {
+   "id": "16798708728199",
+   "hauptbild": 2
+  }
+ ]
+}
