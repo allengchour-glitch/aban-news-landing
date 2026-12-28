@@ -1030,3 +1030,4 @@
 2026-12-28T08:50:37.000Z	luxe-epic-spielerisch.wav	21.52	allgemein	bildreel-flauschige-stola-mit-knittechnik-651840	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-28T09:02:30.940Z	luxe-adventure-uplift.wav	22.18	allgemein	cjreel-CJYD183329501AZ	stimme:nein	anteil		ab:B
 2026-12-28T09:13:12.893Z	luxe-epic-trailer.wav	17.5	mode	cjreel-CJLY244535201AZ	stimme:nein	anteil		ab:A
+2026-12-28T09:16:21.524Z	mixkit-new-york-427.mp3	43.75	mode	cjreel-CJYD224305804DW	stimme:nein	anteil		ab:B
