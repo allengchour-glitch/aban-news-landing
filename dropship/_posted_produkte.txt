@@ -1839,3 +1839,4 @@ slug:patchwork-schal-mit-leopardenmuster
 slug:bildreel-seidenkissenbezug-25-momme-48x74cm
 pid:15493835850113
 slug:seidenkissenbezug-25-momme-48x74cm
+slug:faltbare-katzenhangematte-mit-saugnapfen
