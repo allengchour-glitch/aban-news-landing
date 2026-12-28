@@ -95,7 +95,7 @@ const MUTATIONEN = [
   ['Hauptbild nur aus der Auswahl', '(istGroq(m.id) ? bilder : auswahl).map(b => b.url)', 'auswahl.slice(0, 2).map(b => b.url)'], ['Raster fehlt: trotzdem fragen', "if (!raster) { grund = 'Raster nicht baubar'; break; }", ''],
   ['Texte nehmen das Bildmodell', 'MODELLE.some(m => istGroq(m.id) && hatSchluessel(m)) && !MODELLE.some(m => !istGroq(m.id) && modellFrei(m, z))', 'false'], ['Bildmodell immer reserviert', ' && !MODELLE.some(m => !istGroq(m.id) && modellFrei(m, z))', ''],
   ['reserviert trotz Aus-Schalter', 'try { if (aus()) return false; const z = lesen(); return MODELLE', 'try { const z = lesen(); return MODELLE'], ['reserviert ohne Schlüssel', 'MODELLE.some(m => istGroq(m.id) && hatSchluessel(m)) &&', 'MODELLE.some(m => istGroq(m.id)) &&'],
-  ['Feld «marke_ort» fehlt im kurzen Auftrag', '"marke_ort": "ware" (Ware, Packung oder Motiv trägt sie), "zubehoer" (nur das Gerät, zu dem die Ware passt) oder ""\n"tarnung": "kamera" oder', '"tarnung": "kamera" oder'],
+  ['Feld «marke_ort» fehlt im kurzen Auftrag', '"marke_ort": "ware" (Ware, Packung oder Motiv trägt sie), "hintergrund" (nur daneben zu lesen), "zubehoer" (nur das Gerät, zu dem die Ware passt) oder ""\n"tarnung": "kamera" oder', '"tarnung": "kamera" oder'],
 ];
 async function mutation() {
   const quelle = fs.readFileSync(MODUL, 'utf8'), wurzel = fs.mkdtempSync(path.join(os.tmpdir(), 'bildgroqmut-')); let ueber = 0, i = 0;

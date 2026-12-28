@@ -12,11 +12,16 @@ const DATEIEN = ['recht_sperre.mjs', 'recht_sperre_test.mjs', 'text_sauber.mjs',
 const vonMain = (f) => execFileSync('git', ['show', 'origin/main:automation/lib/' + f], { cwd: REPO, encoding: 'utf8', maxBuffer: 2e7, stdio: ['ignore', 'pipe', 'ignore'] });
 
 async function selbsttest(modul) {
-  const { rechtTor, namensMaengel, textSauber } = await import(modul), rot = []; let n = 0;
+  const { rechtTor, namensMaengel, textSauber, babyTor } = await import(modul), rot = []; let n = 0;
   const ok = (name, x) => { n++; if (!x) rot.push(name); };
   ok('verbotene Ware mit Kennung und Grund', /^laserpointer: /.test(rechtTor({ titel: 'Laserpointer mit USB-Ladefunktion' })) && /^helm: /.test(rechtTor({ titel: 'Velohelm für Erwachsene' })) && /^ipl: /.test(rechtTor({ titel: 'IPL-Haarentfernungsgerät für Damen' })));
   ok('eindeutiges Wort im Text zählt auch', /^radarwarner: /.test(rechtTor({ titel: 'Anzeige fürs Auto', text: '<p>Funktioniert als Radarwarner.</p>' })));
   ok('Zubehör und normale Ware bleiben frei', ['Motorradhelm-Rucksack mit Carbon-Muster', 'Behälter für Kontaktlinsen', 'Wasserpistole für Kinder', 'Kleid mit Blumenmuster', ''].every(t => rechtTor({ titel: t }) === '') && rechtTor() === '');
+  {
+    const K = JSON.parse(fs.readFileSync(path.join(REPO, 'automation', 'data', 'baby_sicherheit_regel.json'), 'utf8')).kanarien;
+    ok('Babyware ohne Prüfbericht gesperrt, mit Kennung', K.sperre.every(x => /^baby-[a-z]+: /.test(babyTor(x)) && rechtTor({ titel: x }) !== '') && /^baby-schnuller: /.test(rechtTor({ titel: 'Schnullerkette mit Holzperlen' })));
+    ok('Babyzubehör, Tier- und Puppenware bleiben frei', K.frei.every(x => babyTor(x) === '') && rechtTor({ titel: 'Babyflaschenbürste 7-in-1' }) === '' && babyTor() === '' && babyTor(null) === '');
+  }
   ok('Regel fällt aus → Sperre statt Durchlass', /^regel-fehler/.test(rechtTor({ titel: { toString() { throw new Error('kaputt'); } } })));
   ok('englische Wörter genannt, jedes einmal', namensMaengel('Silk-Schal aus Silk').join() === 'englische Wörter: Silk' && namensMaengel('Sandalen mit Chunky Heel')[0]?.startsWith('englische Wörter: '));
   ok('Wirkversprechen genannt', namensMaengel('Maske gegen Falten').includes('Wirkversprechen im Titel'));
@@ -41,10 +46,10 @@ if (process.argv.includes('--main')) {
 }
 if (process.argv.includes('--holen')) {
   const a = abweichung(); if (!a.length) { console.log('nichts zu holen'); process.exit(0); }
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'neuware-')); for (const f of DATEIEN) fs.writeFileSync(path.join(d, f), vonMain(f)); fs.copyFileSync(path.join(LIB, 'neuware_tore.mjs'), path.join(d, 'neuware_tore.mjs'));
+  const d0 = fs.mkdtempSync(path.join(os.tmpdir(), 'neuware-')), d = path.join(d0, 'lib'); fs.mkdirSync(d); fs.symlinkSync(path.join(REPO, 'automation', 'data'), path.join(d0, 'data')); for (const f of DATEIEN) fs.writeFileSync(path.join(d, f), vonMain(f)); fs.copyFileSync(path.join(LIB, 'neuware_tore.mjs'), path.join(d, 'neuware_tore.mjs'));
   const gut = ['recht_sperre_test.mjs', 'text_sauber_test.mjs'].every(f => spawnSync(process.execPath, [path.join(d, f)], { stdio: 'ignore', timeout: 60000 }).status === 0), { rot } = await selbsttest(path.join(d, 'neuware_tore.mjs'));
-  if (!gut || rot.length) { console.log('⚠️ neue Fassung NICHT übernommen: ' + (gut ? rot.join('; ') : 'ihre eigenen Tests sind rot')); fs.rmSync(d, { recursive: true, force: true }); process.exit(1); }
-  for (const f of a) fs.copyFileSync(path.join(d, f), path.join(LIB, f)); fs.rmSync(d, { recursive: true, force: true }); console.log('übernommen: ' + a.join(', ')); process.exit(0);
+  if (!gut || rot.length) { console.log('⚠️ neue Fassung NICHT übernommen: ' + (gut ? rot.join('; ') : 'ihre eigenen Tests sind rot')); fs.rmSync(d0, { recursive: true, force: true }); process.exit(1); }
+  for (const f of a) fs.copyFileSync(path.join(d, f), path.join(LIB, f)); fs.rmSync(d0, { recursive: true, force: true }); console.log('übernommen: ' + a.join(', ')); process.exit(0);
 }
 const { rot, n } = await selbsttest(path.join(LIB, 'neuware_tore.mjs'));
 for (const x of rot) console.log('✗', x);

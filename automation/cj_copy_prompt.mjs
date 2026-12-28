@@ -4,6 +4,7 @@ import { nagelTitel, hart as nagelHart } from './nagel_titel.mjs';
 import { titelFix as haendlerTitel, textFix as haendlerText } from './haendlerwort.mjs';
 import { ohrschmuckObjekt } from './ohrschmuck_verschluss.mjs';   // 17.12.2026: CJ «Ear Clip/Ear Cuffs» ≠ Klemme (dropship/OHRSCHMUCK-QUELLE-1712.md)
 import { lieferumfangSicher, packliste } from './lib/lieferumfang_tor.mjs';   // 22.12.2026: Netzteil/Akku/Fernbedienung «dabei» nur mit CJ-Beleg (dropship/lieferumfang-2212/)
+import { belegSicher } from './lib/beleg_tor.mjs';   // 28.12.2026: «waschbar», «atmungsaktiv», «handgefertigt», «100 % Seide» … nur mit CJ-Beleg (data/beleg_regel.json)
 import { titelAusCj } from './lib/uhren_titel.mjs';   // 17.12.2026: Uhr ≠ «Armband», Uhrenarmband ≠ «Armband» (dropship/UHREN-ARMBAND-1712.md)
 // cj_copy_prompt.mjs — EINE Quelle fuer den Beschreibungs-Prompt aller drei CJ-Importer
 // (cj_category_fill, cj_sku_import, cj_trending_import). Bis 02.09.2026 trug jeder Importer
@@ -234,6 +235,9 @@ export function fallenSicher(o, nameEn, quelle = '') {
   // 📦 22.12.2026: unbelegte Lieferumfang-Zusage streichen (fail-closed: die Aussage fällt, nicht der Import)
   o = lieferumfangSicher(o, nameEn || '', quelle || '');
   if (o && o.lieferumfang) console.log(`  ✂️ lieferumfang: ${o.lieferumfang.map(x => x.teil).join(', ')} ohne CJ-Beleg gestrichen · ${String(o.title).slice(0, 60)}`);
+  // 🧾 28.12.2026: Eigenschaften, die der Lieferant nicht nennt (Stichpunkt bzw. Satz fällt, das Produkt bleibt)
+  o = belegSicher(o, nameEn || '', quelle || '');
+  if (o && (o.beleg || o.belegOffen)) console.log(`  ✂️ eigenschaft: ${(o.beleg || o.belegOffen).join(', ')} ohne CJ-Beleg ${o.beleg ? 'gestrichen' : 'gefunden, Text zu kurz zum Streichen'} · ${String(o.title).slice(0, 60)}`);
   if (!o || !o.title || !MNZ_EN.test(nameEn || '') || /nach\s+zahlen/i.test(o.title)) return o;
   let t = o.title.replace(/\s*[–-]\s*handgemalt[^–·|]*/i, '').replace(/\bhandgemalt\w*\s*/gi, '')
     .replace(/\b(?:digital(?:es|e)?\s+|linen-|leinen-)/gi, '').trim().replace(/^(?:Öl)?gemälde\b\s*/i, '').trim();

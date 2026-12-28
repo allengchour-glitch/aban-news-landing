@@ -192,10 +192,13 @@ PRUEFUNGEN = [
     ("NICHT-LIVE-TEST", ["python3", "automation/nicht_live.py", "--selbsttest"], "exit", "--selbsttest"),
     # 28.12.2026: Der Import stand vier Tage, ohne dass eine Zeile es sagte
     ("KINDER-SICHERHEIT-TEST", ["python3", "automation/kinder_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("BABY-SICHERHEIT-TEST", ["python3", "automation/baby_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UMLAUT-FEHLT-TEST", ["python3", "automation/umlaut_fehlt_heilen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UMLAUT-IMPORT-TEST", [NODE, "automation/lib/umlaut_fehlt_test.mjs"], "exit", "_test.mjs"),
     ("WARENGRUPPE-TEST", [NODE, "automation/lib/tier_typ_test.mjs"], "exit", "_test.mjs"),
+    ("BELEG-TOR-TEST", [NODE, "automation/lib/beleg_tor_test.mjs"], "exit", "_test.mjs"),
     ("KOLLEKTION-TEILWORT-TEST", ["python3", "automation/kollektion_teilwort_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("PRODUKT-LINKS-TEST", ["python3", "automation/produkt_links_heilen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MATERIAL-WIDERSPRUCH-TEST", ["python3", "automation/material_widerspruch.py", "--selbsttest"], "exit", "--selbsttest"),
     ("IMPORT-TAKT-TEST", ["python3", "automation/import_takt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("IMPORT-TAKT-MUTATION", ["python3", "automation/import_takt_wache.py", "--mutation"], "exit", "--mutation"),

@@ -62,4 +62,9 @@ pf_sch_neu=0; [ /tmp/_vk_preisfehler.out -nt /tmp/preisfehler.log ] && pf_sch_ne
 { [ "$pf_tr_neu" = 1 ] && { echo "=== $(date -u +%FT%TZ) trocken"; cat /tmp/_vk_preisfehler_tr.out; }
   [ "$pf_sch_neu" = 1 ] && { echo "=== $(date -u +%FT%TZ) scharf"; cat /tmp/_vk_preisfehler.out; }; } >> /tmp/preisfehler.log 2>/dev/null
 grep -hE '^PREISFEHLER|SELBSTTEST FEHLER|^ABBRUCH|Sicherung geschrieben' /tmp/_vk_preisfehler_tr.out /tmp/_vk_preisfehler.out 2>/dev/null | tail -4
+# 28.12.2026: tote Links in PRODUKTTEXTEN (28 Ziele an 78 Produkten; Text-Läufe hatten in Adressen geschrieben, Kollektionen wurden umbenannt, Produkte gingen auf Entwurf). Kein anderer
+# Link-Wächter liest Produkttexte. produkt_links_heilen.py: Selbsttest-Tor (19), liest jeden Text neu, Sicherung dropship/_produkt_links_vorher.jsonl, Rücklesen, Rückweg --zurueck, CAP 120.
+# ⚠️ Ans ENDE gehängt (laufende bash-Datei: nichts vor der aktuellen Zeile ändern).
+schritt produkt_links 900 SCHARF=1 CAP=120 timeout 900 python3 automation/produkt_links_heilen.py
+grep -E '^PRODUKT-LINKS|FAIL' /tmp/_vk_produkt_links.out 2>/dev/null | tail -2
 exit 0

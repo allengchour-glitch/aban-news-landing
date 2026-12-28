@@ -3927,3 +3927,5 @@ gid://shopify/Product/15509354971521	ok	Kinder-Smartwatch K15 mit 4G und Videoan
 gid://shopify/Product/15510323757441	ok	Smartwatch mit Sauerstoffmessung · Modell 2
 gid://shopify/Product/15518576869761	ok	3S HD Smartwatch mit Touchscreen
 gid://shopify/Product/15522128953729	ok	LED-Gesichtsmaske im Waben-Design, drei Farben
+gid://shopify/Product/15524697506177	ok	Outdoor Bluetooth Lautsprecher mit Licht
+gid://shopify/Product/16639103402375	ok	Kamerarucksack aus Baumwolle
