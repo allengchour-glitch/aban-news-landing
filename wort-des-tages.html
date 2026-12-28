@@ -192,6 +192,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
     for(i=0;i<5;i++){if(res[i]==="ok")continue;if(tcount[guess[i]]>0){res[i]="mid";tcount[guess[i]]--;}}
     for(i=0;i<5;i++){(function(i){var t=tiles[ri][i];var d=instant||reducedMotion?0:i*180;
       setTimeout(function(){t.textContent=guess[i];t.classList.add("pop");t.classList.add(res[i]);
+        if(!instant&&!reducedMotion&&t.animate){
+          var farbe=res[i]==="ok"?"#168658":res[i]==="mid"?"#c17d19":"#66625d";
+          t.animate([{boxShadow:"inset 0 0 0 0 #fff0"},{boxShadow:"inset 0 3px 0 #ffffff80,0 4px 10px "+farbe+"80",offset:.36},{boxShadow:getComputedStyle(t).boxShadow}],{duration:350});
+        }
         t.setAttribute("aria-label","Versuch "+(ri+1)+", Buchstabe "+(i+1)+": "+guess[i]+", "+({ok:"richtige Stelle",mid:"andere Stelle",no:"nicht enthalten"})[res[i]]);
         var ke=keyEls[guess[i]];if(ke){if(res[i]==="ok")ke.className="key ok";else if(res[i]==="mid"&&!ke.classList.contains("ok"))ke.className="key mid";else if(res[i]==="no"&&!ke.classList.contains("ok")&&!ke.classList.contains("mid"))ke.className="key no";ke.setAttribute("aria-label",guess[i]+", "+(ke.classList.contains("ok")?"richtige Stelle":ke.classList.contains("mid")?"andere Stelle":"nicht enthalten"));}
         setTimeout(function(){t.classList.remove("pop");},120);
