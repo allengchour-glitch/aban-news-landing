@@ -92,7 +92,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=2',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -214,7 +214,7 @@ function team(code=''){
  $('ton').innerHTML=icon('stumm')+'Musik an'
  mache(()=>koop({code}))
 }
-$('koop').onclick=()=>team()
+$('koop').onclick=()=>abDuo.menu(team)
 function spielen(key,modus='',titel='',bach=false,zeit=5){
  if(gestartet)return
  gestartet=true
@@ -222,7 +222,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  const l=$('laden'),text=l.querySelector('p'),knopf=l.querySelector('button')
  l.hidden=false
  for(const el of document.querySelectorAll('#eingang > :not(#laden)'))el.inert=true
- const zurueck=()=>location.reload()
+ const zurueck=()=>location.assign(location.pathname)
  knopf.onclick=zurueck
  const hilfe=setTimeout(()=>{knopf.hidden=false},12000)
  const fehler=msg=>{
@@ -261,8 +261,9 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  }
  const script=document.createElement('script')
  const kampagne=modus==='feuerhain'||!!welten.find(r=>r.id===key)?.world.feuerhain
- script.src=new URL(kampagne?'../v4/feuer.js':'./welt.js',import.meta.url)
+ script.src=new URL(kampagne?'../v4/feuer.js?v=2':'./welt.js?v=2',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
+ abDuo.mode=kampagne?"feuerhain":modus||"village"
  document.head.appendChild(script)
 }
 
@@ -290,6 +291,7 @@ async function start(){
  tab('hinweis',null)
  konto=await wieder()
  await aktualisieren(notiz)
+ if(abDuo.start((mode,bach)=>spielen(id(),mode,'',bach),()=> $('bach').click(),key=>{if(!welten.some(w=>w.id===key))return false;spielen(key);return true}))return
  const besuch=tab('besuch')
  tab('besuch',null)
  if(besuch&&welten.some(r=>r.id===besuch&&!r.world.feuerhain))spielen(besuch)

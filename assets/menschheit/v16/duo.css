@@ -1,0 +1,43 @@
+#mwLeiste{position:fixed;z-index:290;left:max(9px,env(safe-area-inset-left));top:40%;display:grid;gap:6px;pointer-events:auto}
+#mwLeiste button,#mwRaum button,#mwRaum input{font:800 14px/1.2 system-ui;min-height:42px;border:1px solid #ffe6af77;border-radius:14px;padding:9px 12px;background:#113e37;color:#fff9df;box-shadow:0 2px 5px #14282038;cursor:pointer}
+#mwLeiste button{max-width:115px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;background:#10352fee}
+#mwLeiste button:first-child{background:#ffe099;color:#213d34}
+#mwLeiste button[hidden]{display:none}
+#mwRaum{position:fixed;inset:0;margin:auto;width:min(92vw,385px);max-height:84dvh;overflow:auto;box-sizing:border-box;padding:22px;color:#163f38;background:#fffbef;border-radius:26px;border:0;font:600 15px/1.4 system-ui;box-shadow:0 20px 70px #00171055;z-index:99999}
+#mwRaum::backdrop{background:#081f24aa;backdrop-filter:blur(4px)}
+#mwRaum h2{font:bold 25px Georgia;margin:0 38px 10px 0}
+#mwRaum p,#mwRaum strong,#mwRaum output{display:block;margin:8px 0;color:#254f49}
+#mwRaum strong{font:800 19px monospace;letter-spacing:.05em}
+#mwRaum button,#mwRaum input{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:9px}
+#mwRaum .mwZu{position:absolute;top:8px;right:14px;width:39px;min-height:39px;padding:0;border-radius:50%;font-size:23px}
+#mwRaum input,#mwRaum>div button{background:#e2f1e9;color:#123e37;border-color:#95baa8}
+#mwRaum .gesicht{display:inline-block;width:36px;height:36px;border-radius:50%;background-image:url(/assets/neon-jump/gesichter.webp);background-size:600% 400%}
+#bewohnerBlick .bbLeben{font-size:11px;line-height:1.35;color:#366953;font-weight:800;white-space:normal}
+#bewohnerBlick .bbLeben.bedarf{color:#a23a1f}
+body .lw .lwBaum{padding:12px 6px 16px;gap:5px;background:radial-gradient(ellipse at top,#284947,#132834 63%,#101e28);border-radius:20px;box-shadow:inset 0 0 0 2px #96713c}
+body .lw .lwPfad{gap:16px;grid-template-rows:64px repeat(5,minmax(105px,auto));min-width:0}
+body .lw .lwF0{--glanz:#ffbb76}
+body .lw .lwF1{--glanz:#90e7a4}
+body .lw .lwF2{--glanz:#c2b1ff}
+body .lw .lwFach{font-size:12px;border:1px solid var(--glanz);background:linear-gradient(145deg,var(--farbe),#11272e);color:#fff}
+body .lw .lwFach b{color:var(--glanz)}
+body .lw .lwKnoten{min-width:0;border:1px solid var(--glanz);border-radius:14px;background:#17323a;color:#fff9dc;font-size:clamp(10px,3vw,14px);box-shadow:0 3px 0 #081a21;gap:5px}
+body .lw .lwKnoten:before{height:17px;width:3px;background:var(--glanz);opacity:.8;box-shadow:0 0 6px var(--glanz)}
+body .lw .lwKnoten span{font-size:10px;color:var(--glanz);max-width:100%}
+body .lw .lwFertig{background:linear-gradient(160deg,var(--farbe),#112834)}
+body .lw .lwAktiv,body .lw .lwFolge{border-color:#ffdb84;box-shadow:0 0 13px #ffcd6555,inset 0 0 0 1px #eabb59}
+body .lw .lwZu{border-color:#587077;background:#162832;color:#b3c4c8}
+body .lw .lwZu span{color:#b3c4c8}
+body .lw .lwZu:before{background:#68818a;box-shadow:none}
+.mwMedaille{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;color:var(--glanz);background:radial-gradient(closest-side,#122730 81%,transparent 83%),conic-gradient(var(--glanz) var(--wert),#ffffff26 0)}
+#mwLeiste.mwFeuer{top:max(56px,env(safe-area-inset-top));left:10px}
+#mwLeiste.mwFeuer button{font-size:12px;min-height:34px;max-width:86px}
+body:has(#szene) #arcadeChat{top:20%!important}
+#mwLeiste.mwFuss{top:calc(83px + env(safe-area-inset-top));left:auto;right:12px;justify-items:end}
+#mwLeiste.mwFuss button{min-height:37px;padding:7px 10px;font-size:12px}
+#muehlbach:has(.mbTafel:not([hidden])) #mwLeiste{display:none}
+#explore [data-explore=rundgang]{display:none!important}
+body:has(> #view) #arcadeChat{top:calc(40% + 102px)!important;left:max(10px,env(safe-area-inset-left));right:auto}
+#mwLeiste:has(button[hidden]){max-width:32vw}
+@media(max-height:510px){#mwLeiste.mwFuss{top:62px}#mwLeiste.mwFuss button{min-height:31px;font-size:11px}}
+body.open>#mwLeiste,body.open>#arcadeChat,body:has(#bewohnerBlick[open])>#mwLeiste{display:none!important}
