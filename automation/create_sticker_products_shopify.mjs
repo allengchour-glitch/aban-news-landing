@@ -43,7 +43,7 @@ const tok=DRY?null:await token();
 let made=0, fails=[];
 for(const n of names){
   const title=`Sticker «${pretty(n)}»`; const th=theme(n);
-  const input={ title, descriptionHtml:`<p>Vinyl-Aufkleber «${pretty(n)}» – wetterfest & langlebig, perfekt für Laptop, Flasche, Handy &amp; mehr. 🇨🇭 In der Schweiz gedruckt.</p>`,
+  const input={ title, descriptionHtml:`<p>Aufkleber «${pretty(n)}» aus Vinyl für Laptop, Trinkflasche oder Handyhülle.</p>`,
     productType:'Sticker', vendor:'LuxeStyle', status:'DRAFT', tags:['fertig-sticker','aufkleber',th],
     productOptions:[{name:'Grösse', values:VARS.map(v=>({name:v[0]}))}],
     variants:VARS.map(v=>({optionValues:[{optionName:'Grösse',name:v[0]}], price:v[1]})),

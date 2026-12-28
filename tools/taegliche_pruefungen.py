@@ -201,6 +201,7 @@ PRUEFUNGEN = [
     ("FIGUREN-TEST", ["python3", "automation/figuren.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FIGUREN", ["python3", "automation/figuren.py", "--wache"], "wache", "--wache"),
     ("EINHEITEN-TEST", ["python3", "automation/einheiten_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("SPERREN-LÖSEN-TEST", ["python3", "automation/sperre_loesen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("AUSWAHL-ETIKETTEN-TEST", ["python3", "automation/auswahl_etiketten.py", "--selbsttest"], "exit", "--selbsttest"),
     ("AUSWAHL-ENGLISCH-TEST", ["python3", "automation/auswahl_englisch.py", "--selbsttest"], "exit", "--selbsttest"),
     ("AUSWAHL-NAMEN-TEST", ["python3", "automation/auswahl_namen_wache.py", "--selbsttest"], "exit", "--selbsttest"),

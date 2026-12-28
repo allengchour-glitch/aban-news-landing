@@ -52,7 +52,7 @@ for(const [file,pretty] of MOTIFS){
   const title=`Schweiz-Sticker «${pretty}»`;
   const handle='schweiz-sticker-'+file.replace(/^ch-/,'');
   const input={ title, handle, productType:'Sticker', vendor:'LuxeStyle', status:'ACTIVE',
-    descriptionHtml:`<p><strong>«${pretty}»</strong> als wetterfester Vinyl-Sticker – kratz- &amp; UV-beständig, perfekt für Laptop, Flasche, Auto &amp; mehr. On-demand in Europa gedruckt. 🇨🇭 LuxeStyle</p><ul><li>Wetterfestes Kiss-Cut-Vinyl</li><li>3 Grössen (7,6–14 cm)</li><li>Tolles CH-Souvenir &amp; Geschänk</li></ul>`,
+    descriptionHtml:`<p><strong>«${pretty}»</strong> als Vinyl-Sticker, entlang des Motivs angeschnitten, für Laptop, Notizbuch, Koffer und andere glatte Flächen. Auf Bestellung in Europa gedruckt.</p><ul><li>Strapazierfähiges, blickdichtes Vinyl</li><li>3 Grössen (7.6 bis 14 cm)</li><li>Vor dem Aufkleben die Fläche reinigen und trocknen</li></ul>`,
     tags:['printful_personalized_product','fertig-sticker','schweiz-edition','sticker','aufkleber'],
     productOptions:[{name:'Grösse', values:SIZES.map(s=>({name:s[0]}))}],
     variants:SIZES.map(s=>({ optionValues:[{optionName:'Grösse',name:s[0]}], price:s[2], sku:`${PREFIX}_${s[1]}`, inventoryPolicy:'CONTINUE' })),
