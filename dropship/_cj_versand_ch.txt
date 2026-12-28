@@ -3899,3 +3899,14 @@ gid://shopify/Product/15523116581249	ok	Runde Smartwatch mit eingebauten Kopfhö
 gid://shopify/Product/15523985883521	ok	Bluetooth-Lautsprecher «Weisser Tiger»
 gid://shopify/Product/16638824546695	ok	Smartwatch mit HD-Display, Herzfrequenz
 gid://shopify/Product/16814274806151	ok	Kamera-Rucksack aus Segeltuch
+gid://shopify/Product/16818550473095	ok	Kompakter Projektor A10Mini
+gid://shopify/Product/15443496993153	ok	Smartwatch «ProWatch» · Fitness & Anrufe
+gid://shopify/Product/15448873632129	ok	Armband-Gehäuse 44/45mm für Smartwatches
+gid://shopify/Product/15448930976129	ok	2-in-1 Haartrockner & Glätteisen
+gid://shopify/Product/15453824549249	ok	Farbige LED-Rahmen
+gid://shopify/Product/15493871239553	ok	2-in-1 Bluetooth Smartwatch mit Herzfrequenz
+gid://shopify/Product/15506537611649	ok	Video-Telefonuhr mit Dual-Kamera
+gid://shopify/Product/15512339808641	ok	Smartwatch Outdoor Sport mit Bluetooth-Anruffunktion
+gid://shopify/Product/15516059632001	ok	GPS Smartwatch Bluetooth Sport-Armband
+gid://shopify/Product/15523639755137	nicht-versendbar	Solar-Handkurbelradio 10000 mAh Notfall-Ladegerät & Leselicht
+gid://shopify/Product/15523818799489	ok	Einfacher Digitalkamera-Rucksack
