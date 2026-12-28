@@ -27444,3 +27444,7 @@ gid://shopify/Product/16802641904007	Modell	gid://shopify/ProductOptionValue/601
 gid://shopify/Product/16844340920711	Farbe	gid://shopify/ProductOptionValue/60360972370311	Pink Coffee Farbe	Pink-Kaffeebraun Farbe	2026-12-27T21:03Z
 gid://shopify/Product/15447891050881	Farbe	gid://shopify/ProductOptionValue/12309917925761	Apricot	Aprikose	2026-12-28T18:13Z
 gid://shopify/Product/15475022987649	Füllung	gid://shopify/ProductOptionValue/60380787179911	Plaid ohne Füllung	Kariert ohne Füllung	2026-12-28T18:31Z
+gid://shopify/Product/15503085109633	Farbe	gid://shopify/ProductOptionValue/60380691235207	Mint, Silber	Mintgrün, Silber	2026-12-28T18:41Z
+gid://shopify/Product/15503085109633	Farbe	gid://shopify/ProductOptionValue/60380691267975	Mint, Gold	Mintgrün, Gold	2026-12-28T18:41Z
+gid://shopify/Product/15503085109633	Farbe	gid://shopify/ProductOptionValue/60380691300743	Apricot, Silber	Aprikose, Silber	2026-12-28T18:41Z
+gid://shopify/Product/15503085109633	Farbe	gid://shopify/ProductOptionValue/60380691333511	Apricot, Gold	Aprikose, Gold	2026-12-28T18:41Z
