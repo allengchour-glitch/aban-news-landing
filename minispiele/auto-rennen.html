@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="auto-rennen" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -91,6 +91,7 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=4f0cd754ff99">
 </head>
 <body>
 <div id="app">
@@ -272,8 +273,8 @@ var GameLogic = (function(){
 
     /* Rasen-Hintergrund mit weichem Verlauf + Mäh-Streifen */
     var g = ctx.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,"#a5e39d");
-    g.addColorStop(1,"#6cc97e");
+    g.addColorStop(0,"#326f72");
+    g.addColorStop(1,"#14384a");
     ctx.fillStyle = g;
     roundRect(0,0,W,H,20); ctx.fill();
     ctx.save();
@@ -297,9 +298,9 @@ var GameLogic = (function(){
     ctx.shadowBlur = 12;
     ctx.shadowOffsetY = 4;
     var ag = ctx.createLinearGradient(0,laneTop,0,laneBot);
-    ag.addColorStop(0,"#5d6672");
+    ag.addColorStop(0,"#525370");
     ag.addColorStop(0.5,"#4a525d");
-    ag.addColorStop(1,"#3c434d");
+    ag.addColorStop(1,"#25283e");
     ctx.fillStyle = ag;
     roundRect(pad, laneTop, W-2*pad, laneBot-laneTop, 16); ctx.fill();
     ctx.restore();

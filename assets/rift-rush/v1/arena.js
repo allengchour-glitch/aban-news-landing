@@ -801,6 +801,19 @@ const Stage = (() => {
       }
       ctx.restore();
     }
+    if(!low){
+      // Licht der schwebenden Plattformen auf dem Boden der jeweiligen Arena.
+      const tint=['#53cfff55','#ff466455','#ffae4855','#4dfbfa55','#b895ff55','#a7ff7555','#95ace855','#f780e755'][index];
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      for(const p of pieces){
+        if(p.hp<=0 || p.y>=floor) continue;
+        ctx.globalAlpha=Math.max(.16,1-(floor-p.y)/H)*(.84+.16*Math.sin(t*2+p.x));
+        light(ctx,p.x+p.w*.5,floor+9,p.w*.68,16,tint);
+        light(ctx,p.x+p.w*.5,p.y+10,p.w*.58,20,tint);
+      }
+      ctx.restore();
+    }
     for(const p of pieces) platform(ctx,index,p,t,low);
     weather(ctx,index,t,low,sky);
     ctx.restore();

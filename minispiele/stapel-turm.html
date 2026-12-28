@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="stapel-turm" lang="de">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -59,6 +59,7 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=4f0cd754ff99">
 </head>
 <body>
   <div class="top">
@@ -282,8 +283,8 @@
     for(var layer=0;layer<2;layer++){
       for(var house=0;house<15;house++){
         var left=house*W/14-layer*8, roof=H*(.64+layer*.12+.15*Math.sin(house*13.7+layer));
-        ctx.fillStyle=layer?"#5378a463":"#92b3ce8c";ctx.fillRect(left,roof,W/14+1,H-roof);
-        ctx.fillStyle="#fff6c999";
+        ctx.fillStyle=layer?"#323362ac":"#6e578c8c";ctx.fillRect(left,roof,W/14+1,H-roof);
+        ctx.fillStyle="#fff2baed";
         for(var row=0;row<4;row++)ctx.fillRect(left+4,roof+7+row*9,Math.max(2,W/42),4);
       }
     }

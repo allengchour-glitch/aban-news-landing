@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="schlange-duell" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -71,6 +71,7 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=4f0cd754ff99">
 </head>
 <body>
 <div id="app">
@@ -292,10 +293,10 @@
     var w = board.clientWidth, h = board.clientHeight;
     ctx.clearRect(0,0,w,h);
     // playfield background
-    ctx.fillStyle = '#f2faff';
+    ctx.fillStyle = '#143641';
     rr(offX, offY, cell*COLS, cell*ROWS, 14); ctx.fill();
     // sanftes Schachbrett fuer Tiefe
-    ctx.fillStyle = 'rgba(120,180,230,.08)';
+    ctx.fillStyle = 'rgba(116,228,216,.1)';
     for(var gy=0; gy<ROWS; gy++){
       for(var gx=(gy%2); gx<COLS; gx+=2){
         ctx.fillRect(px(gx), py(gy), cell, cell);
