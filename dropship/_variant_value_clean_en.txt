@@ -27449,3 +27449,5 @@ gid://shopify/Product/15503085109633	Farbe	gid://shopify/ProductOptionValue/6038
 gid://shopify/Product/15503085109633	Farbe	gid://shopify/ProductOptionValue/60380691300743	Apricot, Silber	Aprikose, Silber	2026-12-28T18:41Z
 gid://shopify/Product/15503085109633	Farbe	gid://shopify/ProductOptionValue/60380691333511	Apricot, Gold	Aprikose, Gold	2026-12-28T18:41Z
 gid://shopify/Product/16766050369927	Farbe	gid://shopify/ProductOptionValue/60380188377479	Navy Blau	Marineblau-Blau	2026-12-28T20:14Z
+gid://shopify/Product/16788370194823	Farbe	gid://shopify/ProductOptionValue/60158505615751	Apricot	Aprikose	2026-12-28T20:21Z
+gid://shopify/Product/16788370194823	Farbe	gid://shopify/ProductOptionValue/60158505648519	Mint	Mintgrün	2026-12-28T20:21Z
