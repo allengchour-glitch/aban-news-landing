@@ -1,0 +1,270 @@
+{
+ "id": "gid://shopify/Product/15450851180929",
+ "title": "Ultra-dünne, faltbare Bluetooth-Tastatur mit Touchpad",
+ "handle": "ultra-dunne-faltbare-bluetooth-tastatur-mit-to-5bddb3",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "duenne",
+  "neu",
+  "rueckhol-0907",
+  "sort-pc-homeoffice",
+  "sort-pc-komponenten",
+  "sort-tastatur-maus",
+  "sort-tastaturen",
+  "sort-tastaturen-kabellos",
+  "text-optimiert-2026",
+  "trend",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<p>Diese universelle, faltbare Bluetooth-Tastatur ist ein praktischer Begleiter für unterwegs. Kompatibel mit Apple-, Android- und Microsoft-Geräten, lässt sie sich mühelos mit deinem iPhone oder anderen Smartphones und Tablets verbinden. Das kompakte Design ermöglicht es, die Tastatur dreifach zusammenzuklappen, wodurch sie extrem platzsparend wird. Trotz ihrer geringen Grösse bietet sie ein integriertes Touchpad für eine komfortable Bedienung.</p><p><strong>Tastenbeschriftung:</strong> US-Layout (QWERTY), also ohne ä, ö und ü auf den Tasten. Stellst du an Computer oder Tablet das Schweizer Layout ein, schreibst du alle Umlaute wie gewohnt; nur die Aufschrift auf den Tasten bleibt englisch.</p><h3>Deine Vorteile</h3><ul>\n<li>Universell kompatibel mit Apple, Android und Microsoft Systemen</li>\n<li>Dreifach faltbares Design für maximale Portabilität</li>\n<li>Integriertes Touchpad für einfache Navigation</li>\n<li>Kabellose Verbindung via Bluetooth 3.0</li>\n<li>Lange Akkulaufzeit von bis zu 100 Stunden kontinuierlicher Nutzung</li>\n<li>Schnellladefunktion (unter 2 Stunden Ladezeit)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17882858815873",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12046715322753",
+     "name": "Silberweiss, Spanisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046715355521",
+     "name": "Schwarz, Spanisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046715388289",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046715421057",
+     "name": "Silber-Weiss"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/55889926128001",
+   "title": "Silberweiss, Spanisch",
+   "sku": "CJ-CJJSPBPB00107-Silvery white Spanish",
+   "position": 1,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silberweiss, Spanisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242354819457",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889926160769",
+   "title": "Schwarz, Spanisch",
+   "sku": "CJ-CJJSPBPB00107-Black Spanish",
+   "position": 2,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz, Spanisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242354852225",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889926193537",
+   "title": "Schwarz",
+   "sku": "CJ-CJJSPBPB00107-black",
+   "position": 3,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "color",
+      "type": "single_line_text_field",
+      "value": "Schwarz"
+     }
+    ]
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242354884993",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889926226305",
+   "title": "Silber-Weiss",
+   "sku": "CJ-CJJSPBPB00107-Silvery white",
+   "position": 4,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silber-Weiss"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242354917761",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 265.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

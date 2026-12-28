@@ -1,0 +1,217 @@
+{
+ "id": "gid://shopify/Product/15473085317505",
+ "title": "Mini-Tastatur mit Bluetooth, optional mit Hintergrundbeleuchtung",
+ "handle": "flying-squirrel-backlit-24gbt-bluetooth-set-to-627000",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "aufbewahrung",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "organizer",
+  "rueckhol-0907",
+  "sort-pc-homeoffice",
+  "sort-tastatur-maus",
+  "sort-tastaturen",
+  "sort-tastaturen-kabellos",
+  "text-optimiert-2026",
+  "wohnen"
+ ],
+ "productType": "Aufbewahrung & Organizer",
+ "descriptionHtml": "<p>Diese Mini-Tastatur mit Bluetooth ist ein kompaktes Zubehör für dein Entertainment-Setup und lässt sich leicht in der Hand halten und mitnehmen. Sie besteht aus schwarzem Kunststoff und bleibt mit 93 g angenehm leicht.</p><h4>Drei Ausführungen zur Wahl</h4><p>Die Standardausführung M5 kommt ohne Hintergrundbeleuchtung aus. Die M5 PRO hat eine siebenfarbige Hintergrundbeleuchtung und ein englisches Tastaturlayout. Die M5 PRO im Dual-Mode bietet ebenfalls die siebenfarbige Hintergrundbeleuchtung, hat aber ein russisches Layout. Wähle also die Version, die zu der Sprache passt, in der du tippst. Im Lieferumfang ist eine Mini-Tastatur enthalten.</p>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><div class=\"ls-fakten\" style=\"margin:16px 0;\">\n<h4>Technische Daten</h4>\n<table style=\"border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;\">\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Material</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Kunststoff</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Farbe</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Schwarz</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Gewicht</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">93 g</td>\n</tr>\n</table>\n<h4>Lieferumfang</h4>\n<ul><li>1 Mini-Tastatur</li></ul>\n<p style=\"font-size:12px;opacity:.7;margin-top:10px;\">Angaben laut Hersteller. Kleine Abweichungen bei Mass und Farbe sind möglich.</p>\n</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17911962993025",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12316975759745",
+     "name": "M5 Standard Edition"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316975792513",
+     "name": "M5 PRO"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316975825281",
+     "name": "M5PRO Dual mode"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56069774311809",
+   "title": "M5 Standard Edition",
+   "sku": "CJ-CJYD300849601AZ",
+   "position": 1,
+   "price": "17.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "M5 Standard Edition"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77777624957319"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425720549761",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "9.76"
+    },
+    "measurement": {
+     "weight": {
+      "value": 123.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069774344577",
+   "title": "M5 PRO",
+   "sku": "CJ-CJYD300849602BY",
+   "position": 2,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "M5 PRO"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77777624990087"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425720582529",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "9.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 123.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069774377345",
+   "title": "M5PRO Dual mode",
+   "sku": "CJ-CJYD300849603CX",
+   "position": 3,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "M5PRO Dual mode"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77777625022855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425720615297",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "9.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 123.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}
