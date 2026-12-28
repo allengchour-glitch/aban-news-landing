@@ -1,0 +1,987 @@
+{
+ "id": "gid://shopify/Product/15448946704769",
+ "title": "Jagd- und Spielversteck für Katzen",
+ "handle": "jagd-und-spielversteck-fur-katzen-628500",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "kat-katzen",
+  "katze",
+  "mengenrabatt-a",
+  "pet",
+  "rueckhol-0907",
+  "sort-haustier",
+  "sort-katzen",
+  "sort-tier-katzenspielzeug",
+  "sort-tier-spielzeug",
+  "sub-katze",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Haustierbedarf",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses vielseitige Spielversteck für Katzen regt den natürlichen Jagdinstinkt deiner Katze an und sorgt für stundenlange Unterhaltung. Es ist ideal, um Langeweile vorzubeugen und bietet deiner Katze eine spannende Möglichkeit zur Selbstbeschäftigung. Das Versteck ist in verschiedenen ansprechenden Farben erhältlich, darunter Gelb, Blau, Grün, Himmelblau und Pink, sowie in zwei neuen Stilrichtungen. Es ist aus robustem Kunststoff gefertigt und wird mit einer englischen oder russischen Bedienungsanleitung geliefert, je nach gewählter Ausführung. Ein perfektes Spielzeug, um deine Katze aktiv und geistig fit zu halten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Fördert den natürlichen Jagdinstinkt</li>\n<li>Beugt Langeweile vor und sorgt für Selbstunterhaltung</li>\n<li>Lieferung wie abgebildet</li>\n<li>Hergestellt aus langlebigem Kunststoff</li>\n<li>Inklusive englischer oder russischer Anleitung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17880470192513",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562100103",
+     "name": "Gelb"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562132871",
+     "name": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562165639",
+     "name": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562198407",
+     "name": "Himmelblau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562231175",
+     "name": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562263943",
+     "name": "Grün Dschungelmuster"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562296711",
+     "name": "Weiss mit bunten Formen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562329479",
+     "name": "Blau 2"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19618171191687",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562362247",
+     "name": "Anleitung auf Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58593562395015",
+     "name": "Anleitung auf Russisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67783893221767",
+   "title": "Gelb / Anleitung auf Englisch",
+   "sku": "CJYD264839901AZ",
+   "position": 1,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475497857"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037185415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893254535",
+   "title": "Gelb / Anleitung auf Russisch",
+   "sku": "CJYD264839902BY",
+   "position": 2,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475497857"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037218183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893287303",
+   "title": "Blau / Anleitung auf Englisch",
+   "sku": "CJYD264839903CX",
+   "position": 3,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475661697"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037250951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893320071",
+   "title": "Blau / Anleitung auf Russisch",
+   "sku": "CJYD264839904DW",
+   "position": 4,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475661697"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037283719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893352839",
+   "title": "Grün / Anleitung auf Englisch",
+   "sku": "CJYD264839905EV",
+   "position": 5,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475596161"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037316487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893385607",
+   "title": "Grün / Anleitung auf Russisch",
+   "sku": "CJYD264839906FU",
+   "position": 6,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475596161"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037349255",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893418375",
+   "title": "Himmelblau / Anleitung auf Englisch",
+   "sku": "CJYD264839907GT",
+   "position": 7,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Himmelblau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77828333142407"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037382023",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893451143",
+   "title": "Himmelblau / Anleitung auf Russisch",
+   "sku": "CJYD264839908HS",
+   "position": 8,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Himmelblau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77828333142407"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037414791",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893483911",
+   "title": "Rosa / Anleitung auf Englisch",
+   "sku": "CJYD264839909IR",
+   "position": 9,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475563393"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037447559",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893516679",
+   "title": "Rosa / Anleitung auf Russisch",
+   "sku": "CJYD264839910JQ",
+   "position": 10,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475563393"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037480327",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893549447",
+   "title": "Grün Dschungelmuster / Anleitung auf Englisch",
+   "sku": "CJYD264839911KP",
+   "position": 11,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün Dschungelmuster"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78728874918279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037513095",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893582215",
+   "title": "Grün Dschungelmuster / Anleitung auf Russisch",
+   "sku": "CJYD264839912LO",
+   "position": 12,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün Dschungelmuster"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78728874918279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037545863",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893614983",
+   "title": "Weiss mit bunten Formen / Anleitung auf Englisch",
+   "sku": "CJYD264839913MN",
+   "position": 13,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss mit bunten Formen"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475530625"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037578631",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893647751",
+   "title": "Weiss mit bunten Formen / Anleitung auf Russisch",
+   "sku": "CJYD264839914NM",
+   "position": 14,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss mit bunten Formen"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475530625"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037611399",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 335.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67783893680519",
+   "title": "Blau 2 / Anleitung auf Englisch",
+   "sku": "CJYD264839915OL",
+   "position": 15,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau 2"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Anleitung auf Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862475465089"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69769037644167",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

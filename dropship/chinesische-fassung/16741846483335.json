@@ -1,0 +1,670 @@
+{
+ "id": "gid://shopify/Product/16741846483335",
+ "title": "Mechanische Gaming-Tastatur 87-Tasten mit Hintergrundbeleuchtung",
+ "handle": "mechanische-gaming-tastatur-87-tasten-mit-hint-802496",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "sort-pc-homeoffice",
+  "sort-pc-komponenten",
+  "sort-tastatur-maus",
+  "sort-tastaturen",
+  "sort-tastaturen-gaming",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für intensives Gaming oder produktives Arbeiten bietet diese mechanische Tastatur 87 Tasten und eine stabile USB‑Verbindung. Sie verfügt über mechanische Achsen, Metallgehäuse und unterstützt Hintergrundbeleuchtung. Masse: 35 × 12,3 × 3,5 cm, Gewicht 0,84 kg, Kabelänge 1,5 m. Inklusive Shortcut‑Tasten und Plug‑and‑Play‑Funktion.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Wired‑Anschluss für stabile Verbindung</li>\n<li>Metallrahmen für robuste Bauweise</li>\n<li>Shortcut‑Tasten für schnellen Zugriff</li>\n<li>Unterstützt Hintergrundbeleuchtung</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 840 g</li>\n<li>\n<strong>Masse:</strong> 35 × 12.3 × 3.5cm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19710048240007",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59963710833031",
+     "name": "Schwarze Englische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963710865799",
+     "name": "Schwarze Russische Version"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19711930630535",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59963710898567",
+     "name": "Grüne Switches"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963710931335",
+     "name": "Rote Switches"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963710964103",
+     "name": "Rgb Schwarze Switches"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963710996871",
+     "name": "Rgb Rote Switches"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963711029639",
+     "name": "Rgb Grüne Switches"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68342182936967",
+   "title": "Schwarze Englische Version / Grüne Switches",
+   "sku": "CJJY110163601AZ",
+   "position": 1,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Grüne Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845577607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911575431",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342182969735",
+   "title": "Schwarze Englische Version / Rote Switches",
+   "sku": "CJJY110163602BY",
+   "position": 2,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Rote Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845577607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911608199",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342183002503",
+   "title": "Schwarze Englische Version / Rgb Schwarze Switches",
+   "sku": "CJJY110163603CX",
+   "position": 3,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Rgb Schwarze Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845610375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911640967",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342183035271",
+   "title": "Schwarze Englische Version / Rgb Rote Switches",
+   "sku": "CJJY110163604DW",
+   "position": 4,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Rgb Rote Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845610375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911673735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342183068039",
+   "title": "Schwarze Englische Version / Rgb Grüne Switches",
+   "sku": "CJJY110163605EV",
+   "position": 5,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Rgb Grüne Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845610375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911706503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342183100807",
+   "title": "Schwarze Russische Version / Grüne Switches",
+   "sku": "CJJY110163606FU",
+   "position": 6,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Russische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Grüne Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845643143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911739271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342183133575",
+   "title": "Schwarze Russische Version / Rote Switches",
+   "sku": "CJJY110163607GT",
+   "position": 7,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Russische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Rote Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845643143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911772039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342183166343",
+   "title": "Schwarze Russische Version / Rgb Schwarze Switches",
+   "sku": "CJJY110163608HS",
+   "position": 8,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Russische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Rgb Schwarze Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845675911"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911804807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "37.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342183199111",
+   "title": "Schwarze Russische Version / Rgb Rote Switches",
+   "sku": "CJJY110163609IR",
+   "position": 9,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Russische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Rgb Rote Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845675911"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911837575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "37.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342183231879",
+   "title": "Schwarze Russische Version / Rgb Grüne Switches",
+   "sku": "CJJY110163610JQ",
+   "position": 10,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Russische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Rgb Grüne Switches"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234845675911"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284911870343",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "37.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

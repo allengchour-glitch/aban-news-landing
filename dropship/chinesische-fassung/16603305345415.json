@@ -1,0 +1,517 @@
+{
+ "id": "gid://shopify/Product/16603305345415",
+ "title": "Gaming-Set mit beleuchteter Tastatur, Maus, Headset und Lautsprechern",
+ "handle": "gaming-set-mit-beleuchteter-tastatur-maus-head-611300",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "neu",
+  "neuheit",
+  "sort-pc-homeoffice",
+  "sort-pc-komponenten",
+  "sort-tastatur-maus",
+  "sort-tastaturen",
+  "sort-tastaturen-gaming",
+  "sort-tastaturen-sets",
+  "text-optimiert-2026",
+  "trend",
+  "varianten-nachgezogen-1025",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<p>Für intensive Spielsessions und produktives Arbeiten bietet dieses Set alles, was du brauchst. Es enthält eine beleuchtete Tastatur, eine Maus, ein Headset, Lautsprecher, eine Mausmatte und ein Handbuch. Die Geräte sind über Kabel verbunden, sodass du keine Unterbrechungen erlebst. Die Tastatur und die Maus haben je 1,3 m lange Kabel, das Headset 2 m und die Lautsprecher 1 m. Das Set ist mit Desktops und Laptops kompatibel und unterstützt mehrere Sprachen.</p><h3>Deine Vorteile</h3><ul>\n<li>Beleuchtete Tastatur</li>\n<li>Optische Kabelverbindung</li>\n<li>Mehrsprachige Unterstützung</li>\n<li>Kompatibel mit PC und Laptop</li>\n</ul>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19549044408711",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756482433415",
+     "name": "TF850 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756482466183",
+     "name": "TF850 Spanisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756482498951",
+     "name": "TF850 Russisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756482531719",
+     "name": "TF850 Arabisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756482564487",
+     "name": "TF880 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756482597255",
+     "name": "TF880 Spanisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756482630023",
+     "name": "TF880 Russisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756482662791",
+     "name": "TF880 Arabisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874445394311",
+   "title": "TF850 Englisch",
+   "sku": "CJYD319786401AZ",
+   "position": 1,
+   "price": "53.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "TF850 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434712260999"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891168207239",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1597.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874445427079",
+   "title": "TF850 Spanisch",
+   "sku": "CJYD319786402BY",
+   "position": 2,
+   "price": "53.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "TF850 Spanisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434712129927"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891168240007",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1597.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874445459847",
+   "title": "TF850 Russisch",
+   "sku": "CJYD319786403CX",
+   "position": 3,
+   "price": "53.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "TF850 Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434712031623"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891168272775",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1597.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874445492615",
+   "title": "TF850 Arabisch",
+   "sku": "CJYD319786404DW",
+   "position": 4,
+   "price": "53.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "TF850 Arabisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434711966087"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891168305543",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1597.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874445525383",
+   "title": "TF880 Englisch",
+   "sku": "CJYD319786405EV",
+   "position": 5,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "TF880 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925286805895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891168338311",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1597.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874445558151",
+   "title": "TF880 Spanisch",
+   "sku": "CJYD319786406FU",
+   "position": 6,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "TF880 Spanisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434712097159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891168371079",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1597.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874445590919",
+   "title": "TF880 Russisch",
+   "sku": "CJYD319786407GT",
+   "position": 7,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "TF880 Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434711998855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891168403847",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1597.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874445623687",
+   "title": "TF880 Arabisch",
+   "sku": "CJYD319786408HS",
+   "position": 8,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "TF880 Arabisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925286838663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891168436615",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1597.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

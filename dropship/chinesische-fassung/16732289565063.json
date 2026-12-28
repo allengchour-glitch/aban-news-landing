@@ -1,0 +1,298 @@
+{
+ "id": "gid://shopify/Product/16732289565063",
+ "title": "Bluetooth-Lautsprecher mit Digitaluhr und RGB-Licht",
+ "handle": "bluetooth-lautsprecher-mit-digitaluhr-und-rgb-608500",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "sort-bluetooth-lautsprecher-boxen",
+  "sort-kopfhoerer-audio",
+  "sort-lautsprecher",
+  "sort-lautsprecher-mit-licht",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für entspannte Abende am Schreibtisch sorgt dieser kompakte Lautsprecher‑Würfel, der gleichzeitig weisse Geräusche, Musik und die aktuelle Uhrzeit abspielt. Er verfügt über Bluetooth‑Audio, ein digitales 24‑Stunden‑Display und ein RGB‑Ambient‑Licht, das sanft dimmbar ist. Das Gerät hat die Form eines Würfels, wird per USB‑Kabel (5 V, 5 W) betrieben und liefert einen Frequenzbereich von 60 Hz bis 15 kHz. Es ist in den Farben Weiss und Schwarz erhältlich und eignet sich für den Einsatz zu Hause oder im Büro.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompatibel mit allen Bluetooth‑Geräten</li>\n<li>Einstellbare Lautstärke über Tasten</li>\n<li>Mehrfarbige Lichtmodi per Tastendruck</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 378 g</li>\n<li>\n<strong>Stromversorgung:</strong> USB</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19698839159175",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721528836487",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721528869255",
+     "name": "Schwarz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19702040297863",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721528902023",
+     "name": "Englische Handbuch-Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721528934791",
+     "name": "Russische Handbuch-Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68311579591047",
+   "title": "Weiss / Englische Handbuch-Version",
+   "sku": "CJYD351956101AZ",
+   "position": 1,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englische Handbuch-Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170979762567"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251384570247",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 398.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311579623815",
+   "title": "Weiss / Russische Handbuch-Version",
+   "sku": "CJYD351956102BY",
+   "position": 2,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Russische Handbuch-Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170979762567"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251384603015",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 398.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311579656583",
+   "title": "Schwarz / Englische Handbuch-Version",
+   "sku": "CJYD351956103CX",
+   "position": 3,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englische Handbuch-Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170979729799"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251384635783",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 398.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311579689351",
+   "title": "Schwarz / Russische Handbuch-Version",
+   "sku": "CJYD351956104DW",
+   "position": 4,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Russische Handbuch-Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170979729799"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251384668551",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 398.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

@@ -1,0 +1,296 @@
+{
+ "id": "gid://shopify/Product/16818547556743",
+ "title": "LED-Projektorlampe mit 13 Dias",
+ "handle": "led-projektorlampe-mit-13-dias-624100",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "lampe",
+  "neuheit",
+  "sort-beamer-heimprojektoren",
+  "tech",
+  "text-optimiert-2026",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<p>In dunklen Räumen projiziert diese Lampe Bilder an Wand oder Decke. Das Gerät arbeitet mit einer Spannung von 5 V und bezieht Strom über einen USB-Anschluss. Zum Lieferumfang gehören neben der Projektorlampe insgesamt 13 Projektionsdias sowie eine Bedienungsanleitung.</p><h3>Deine Vorteile</h3><ul>\n<li>Betrieb über 5 V Spannung</li>\n<li>Inklusive 13 Projektionsdias</li>\n<li>Stromversorgung über USB</li>\n<li>Mit beiliegender Anleitung</li>\n</ul>\n<h3>Versand &amp; Lieferung</h3><p>Lieferung 10–20 Werktage. 30 Tage Rückgabe.</p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19799952982407",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60247304077703",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247304110471",
+     "name": "Weiss"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19801472762247",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60247304143239",
+     "name": "Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247304176007",
+     "name": "Russisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68622943715719",
+   "title": "Schwarz / Englisch",
+   "sku": "CJYD355596902BY",
+   "position": 1,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78716425273735"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577283858823",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.85"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622943748487",
+   "title": "Schwarz / Russisch",
+   "sku": "CJYD355596903CX",
+   "position": 2,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78716425273735"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577283891591",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.85"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622943781255",
+   "title": "Weiss / Englisch",
+   "sku": "CJYD355596904DW",
+   "position": 3,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78716425994631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577283924359",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.85"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622943814023",
+   "title": "Weiss / Russisch",
+   "sku": "CJYD355596905EV",
+   "position": 4,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Russisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78716425994631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577283957127",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.85"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

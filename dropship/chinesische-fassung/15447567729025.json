@@ -1,0 +1,513 @@
+{
+ "id": "gid://shopify/Product/15447567729025",
+ "title": "Notfallradio mit Solar- und Handkurbel",
+ "handle": "notfallradio-mit-solar-und-handkurbel-610700",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "rueckhol-0907",
+  "sort-radios-audioplayer-diktiergeraete",
+  "sort-solar",
+  "tech",
+  "text-optimiert-2026"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<p><strong>Kurbelradio mit Solarpanel, Taschenlampe und SOS-Alarm.</strong> Du lädst es per USB-C, mit der Handkurbel oder über das Solarpanel, es läuft auch mit AAA-Batterien. Über den USB-Anschluss gibt es Strom an dein Handy ab.</p><h3>Das ist dran</h3><ul><li>Empfang: UKW (FM 87–108 MHz) und Mittelwelle (AM 520–1710 kHz)</li><li>Taschenlampe und LED-Leselampe</li><li>SOS-Taste mit Alarmton</li><li>Akku 4000 mAh, Lautsprecher mit 3 W</li><li>156 × 80 × 63 mm, Kunststoff, in Armeegrün, Grün, Orange oder Rot</li></ul><h3>Häufige Fragen</h3><p><strong>Empfängt es DAB+?</strong> Nein. Sender, die nur über DAB+ senden, hörst du damit nicht. Prüfe vor dem Kauf, ob dein Sender auf UKW läuft.</p><p><strong>Was bedeutet «WB» auf der Skala?</strong> Auf den meisten Fotos steht dort «WB». Das ist der Wetterfunk in Nordamerika, in der Schweiz empfängst du dort nichts.</p><p><strong>Welche Version soll ich wählen?</strong> Für die Schweiz die «Europäische Version» (ist vorausgewählt). Worin sie sich von der amerikanischen unterscheidet, gibt der Lieferant nicht an.</p><p><strong>Reichen Kurbel und Solar?</strong> Sie sind zum Überbrücken gedacht. Lade das Radio vorher per USB voll.</p>\n<h3>Versand &amp; Lieferung</h3><p>Lieferung 10–20 Werktage. 30 Tage Rückgabe.</p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17878903816577",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12309799731585",
+     "name": "Armeegrün, Europäische Version, 4000 mAh"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12309799797121",
+     "name": "Grün, Europäische Version, 4000 mAh"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12309799862657",
+     "name": "Orange, Europäische Version, 4000 mAh"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12309799928193",
+     "name": "Rot, Europäische Version, 4000 mAh"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12309799698817",
+     "name": "Armeegrün, Amerikanische Version, 4000 mAh"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12309799764353",
+     "name": "Grün, Amerikanische Version, 4000 mAh"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12309799829889",
+     "name": "Orange, Amerikanische Version, 4000 mAh"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12309799895425",
+     "name": "Rot, Amerikanische Version, 4000 mAh"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56063608062337",
+   "title": "Armeegrün, Europäische Version, 4000 mAh",
+   "sku": "CJ-CJYD262806503CX",
+   "position": 1,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Armeegrün, Europäische Version, 4000 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553182241153"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419525857665",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063608127873",
+   "title": "Grün, Europäische Version, 4000 mAh",
+   "sku": "CJ-CJYD262806505EV",
+   "position": 2,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün, Europäische Version, 4000 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553182273921"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419525923201",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.78"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063608193409",
+   "title": "Orange, Europäische Version, 4000 mAh",
+   "sku": "CJ-CJYD262806507GT",
+   "position": 3,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Orange, Europäische Version, 4000 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553182306689"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419525988737",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.78"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063608258945",
+   "title": "Rot, Europäische Version, 4000 mAh",
+   "sku": "CJ-CJYD262806509IR",
+   "position": 4,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot, Europäische Version, 4000 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553182339457"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419526054273",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063608029569",
+   "title": "Armeegrün, Amerikanische Version, 4000 mAh",
+   "sku": "CJ-CJYD262806502BY",
+   "position": 5,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Armeegrün, Amerikanische Version, 4000 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553182241153"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419525824897",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063608095105",
+   "title": "Grün, Amerikanische Version, 4000 mAh",
+   "sku": "CJ-CJYD262806504DW",
+   "position": 6,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün, Amerikanische Version, 4000 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553182273921"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419525890433",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.78"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063608160641",
+   "title": "Orange, Amerikanische Version, 4000 mAh",
+   "sku": "CJ-CJYD262806506FU",
+   "position": 7,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Orange, Amerikanische Version, 4000 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553182306689"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419525955969",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.78"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063608226177",
+   "title": "Rot, Amerikanische Version, 4000 mAh",
+   "sku": "CJ-CJYD262806508HS",
+   "position": 8,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot, Amerikanische Version, 4000 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553182339457"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419526021505",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

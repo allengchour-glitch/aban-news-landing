@@ -1,0 +1,156 @@
+{
+ "id": "gid://shopify/Product/15496400961921",
+ "title": "Multifunktionaler Gemüseschneider und Reibe",
+ "handle": "multifunktionaler-gemuseschneider-und-reibe-353920",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "gemueseschneider",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "neuheit",
+  "sort-kuechenhelfer",
+  "sort-schneiden-gemuesehobel",
+  "sort-schneiden-reiben-pressen-scheren",
+  "sort-schneiden-reiben-schaelen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser multifunktionale Gemüseschneider ist ein unverzichtbarer Helfer in jeder Küche. Er vereinfacht das Zubereiten von Mahlzeiten erheblich, indem er Kartoffeln, Zucchini und andere Gemüsearten mühelos schneidet und reibt. Die hochwertigen Klingen aus strapazierfähigem Edelstahl garantieren langanhaltende Schärfe und sind rostfrei. Ob für den täglichen Gebrauch oder spezielle Anlässe, dieses Gerät fördert eine gesunde Ernährung und ist ideal für alle, die eine kohlenhydratarme oder Rohkost-Diät bevorzugen. Ein praktisches Geschenk für Hobbyköche und Gesundheitsbewusste.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Rostfreie Edelstahlklingen für dauerhafte Schärfe.</li>\n<li>Vielseitig einsetzbar zum Schneiden und Reiben verschiedener Gemüsearten.</li>\n<li>Fördert eine gesunde und ausgewogene Ernährung.</li>\n<li>Ideal für Rohkost- und Low-Carb-Diäten.</li>\n<li>Erhältlich in Beige.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/sub-kueche\">Küche &amp; Kochen</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17941178450305",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799873098119",
+     "name": "Englische Verpackung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799873130887",
+     "name": "Russische Verpackung"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948180930951",
+   "title": "Englische Verpackung",
+   "sku": "CJYD186735501AZ",
+   "position": 1,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Englische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510920204673"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934529839495",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1473.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948180963719",
+   "title": "Russische Verpackung",
+   "sku": "CJYD186735502BY",
+   "position": 2,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Russische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510920073601"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934529872263",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1473.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/15451641479553",
+ "title": "Wand-Schlüsselbox mit Zahlencode",
+ "handle": "wand-schlusselbox-mit-zahlencode-626300",
+ "status": "ACTIVE",
+ "tags": [
+  "auto",
+  "auto-zubehoer",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "kfz",
+  "rueckhol-0907",
+  "schluesselbox",
+  "sort-schloesser-safes"
+ ],
+ "productType": "Auto-Zubehör",
+ "descriptionHtml": "<p>Diese robuste Schlüsselbox aus Aluminiumlegierung bietet eine sichere und praktische Lösung zur Aufbewahrung von Schlüsseln im Innen- und Aussenbereich. Dank des individuellen Zahlencodes haben nur berechtigte Personen Zugriff, was sie ideal für den Einsatz zu Hause, in Fabriken, Büros oder Lagerhallen macht. Die moderne und schlichte Bauweise fügt sich unauffällig in jede Umgebung ein. Sie schützt deine Schlüssel effektiv vor Diebstahl und Witterungseinflüssen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Sichere Schlüsselaufbewahrung mit Zahlencode</li>\n<li>Wetterfestes Aluminiumgehäuse</li>\n<li>Vielseitig einsetzbar (Zuhause, Büro, Lager)</li>\n<li>Erhältlich in englischer und japanischer Ausführung</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 420 g</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17883832156545",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12313943900545",
+     "name": "Englische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12313943933313",
+     "name": "Japanische Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56066092892545",
+   "title": "Englische Version",
+   "sku": "CJ-CJYD208855001AZ",
+   "position": 1,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77413243748743"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55422026776961",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 450.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56066092925313",
+   "title": "Japanische Version",
+   "sku": "CJ-CJYD208855002BY",
+   "position": 2,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Japanische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77413243781511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55422026809729",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 450.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}
