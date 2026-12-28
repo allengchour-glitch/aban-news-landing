@@ -2015,18 +2015,20 @@
   "pin-20261228T1610": {
    "basis_utc": "2026-12-28T16:10:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Produkt katzen-trinkbrunnen-mit-filter-468697 nicht kaufbar/nicht veröffentlicht",
+   "grund": "",
    "handle": "",
    "handles": [
-    "katzen-trinkbrunnen-mit-filter",
-    "pid:15523941745025"
+    "befullbare-kurzhanteln-mit-wasser-20-25-kg-54f85a",
+    "pid:16820391182727"
    ],
-   "letzter_versuch": "2026-12-22T00:46:23Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:46:23Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-28T13:05:20Z",
+   "mc_ids": [
+    489952644
+   ],
+   "reserviert_um": "2026-12-28T13:05:20Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261228T1840": {
    "basis_utc": "2026-12-28T18:40:00Z",
@@ -6229,6 +6231,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-28T12:50:13Z",
+ "stand": "2026-12-28T13:06:02Z",
  "version": 1
 }

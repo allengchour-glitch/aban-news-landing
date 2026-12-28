@@ -1849,3 +1849,5 @@ pid:15522216640897
 slug:freizeit-hemd-gestreift-in-washed-blue
 pid:16822226944391
 slug:a5-notizbuch-mit-punktmuster-und-kunstledercov-6615be
+pid:16820391182727
+slug:befullbare-kurzhanteln-mit-wasser-20-25-kg-54f85a
