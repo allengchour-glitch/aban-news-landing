@@ -479,6 +479,147 @@
    "nicht_name": [
     "\\b(?:chalk|comb|brush|bowl|mixing|wax|spray|temporary|disposable|one-?time|washable|pen|crayon|clips?|foil|cape|cap|wig|extensions?|gloves|powder|mascara|bottle|stick)\\b|kreide|kamm|pinsel|schüssel|auswaschbar|einweg|perücke|一次性|梳|刷|碗"
    ]
+  },
+  {
+   "n": "nadelgeraet",
+   "grund": "Gerät oder Mittel, das in die Haut sticht (Nadelroller, Nadelstempel, Mikronadel-Pflaster, Pigment-Ampullen)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bderma[- ]?(?:roller|stamp|pen)s?\\b",
+     "\\bmicro[- ]?needl\\w*",
+     "\\bmesotherapy\\b",
+     "\\bbb[- ]lips?\\b",
+     "\\b(?:\\d{2,4}|micro) needles?\\b[^|]{0,40}\\b(?:roller|lip|face|skin)",
+     "微针|滚针|水光针|中胚层|半永久色",
+     "nadel(?:roller|stempel)|mikronadel|derma-?(?:roller|stempel|stift|pen)"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:case|box|storage|cleaner)\\b|etui|aufbewahrung|reiniger"
+   ]
+  },
+  {
+   "n": "inhalator",
+   "grund": "Inhalier- oder Verneblergerät: Medizinprodukt (MepV)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bnebuli[sz]ers?\\b",
+     "\\binhal(?:er|ator)s?\\b",
+     "\\bmesh atomi[sz]er\\b",
+     "雾化器|吸入器",
+     "inhalier|inhalator|\\bvernebler\\b"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:diffuser|humidifier|aroma\\w*|essential oils?|car|terrarium|reptile|fog machine)\\b|香薰|加湿|duft|aroma|luftbefeuchter|terrari|scheinwerfer",
+    "\\b(?:toy|costume)\\b|spielzeug|kostüm"
+   ]
+  },
+  {
+   "n": "hoergeraet",
+   "grund": "Hörgerät oder Hörverstärker: Medizinprodukt (MepV)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bhearing[- ]aids?\\b",
+     "\\bhearing amplifiers?\\b",
+     "\\b(?:sound|voice) amplifiers?\\b[^|]{0,40}\\b(?:ears?|elderly|deaf)\\b",
+     "助听器",
+     "hörgerät|hörverstärk|tonverstärker fürs ohr"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:batter(?:y|ies)|case|box|cleaning|cleaner|dryer|dehumidifier|clip|storage|ear ?tips?|domes?)\\b|电池|收纳|batterie|etui|reinig|trockn|aufbewahr"
+   ]
+  },
+  {
+   "n": "ohr-endoskop",
+   "grund": "Endoskop für den Gehörgang (Ohrreiniger mit Kamera): Medizinprodukt (MepV)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bear\\b|\\bearwax\\b|\\botoscopes?\\b",
+     "耳",
+     "\\bohr(?:en)?\\w*"
+    ],
+    [
+     "\\b(?:visual|visible|visuali[sz]ed|camera|endoscopes?|otoscopes?|wi-?fi)\\b",
+     "可视|内窥|耳镜",
+     "kamera|sichtbar|endoskop|wlan"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:earphones?|headphones?|headset|earbuds?|earrings?|ear ?hooks?|earmuffs?|glasses|sunglasses|toy|cat ears?|rabbit ears?)\\b|kopfhörer|ohrhörer|ohrring|ohrstecker|brille|spielzeug"
+   ]
+  },
+  {
+   "n": "nagelpilz",
+   "grund": "Mittel oder Laser gegen Nagelpilz: Heilmittel oder Medizinprodukt",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:toe ?)?nails? fung(?:us|al)\\b|\\bfungal nails?\\b",
+     "\\bonychomycosis\\b",
+     "灰指甲|甲真菌|甲癣",
+     "nagelpilz",
+     "\\bnails?\\b[^|]{0,40}\\blaser (?:device|instrument|machine|therapy|treatment)\\b",
+     "\\blaser\\b[^|]{0,30}\\bnail (?:treatment|therapy|cleaning) (?:device|instrument|machine)\\b"
+    ]
+   ]
+  },
+  {
+   "n": "urinauffang",
+   "grund": "Katheter, Urin- oder Stomabeutel: Medizinprodukt (MepV)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\burine? (?:drainage |collection |collecting )?(?:bags?|collectors?|catchers?)\\b",
+     "\\bcatheters?\\b",
+     "\\b(?:col)?ostomy\\b",
+     "尿袋|接尿器|导尿|造口袋",
+     "urinbeutel|katheter|stomabeutel|urinauffang"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:pets?|dogs?|cats?|puppy|car|travel|camping|outdoor|emergency)\\b|狗|猫|宠|车|hund|katze|reise|camping"
+   ]
+  },
+  {
+   "n": "spritze",
+   "grund": "Einwegspritze oder Kanüle: Medizinprodukt (MepV)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:disposable|sterile|medical|injection|insulin|luer(?:[- ](?:lock|slip))?) syringes?\\b",
+     "\\bsyringes? (?:with|and) (?:\\w+ ){0,2}(?:needles?|caps?)\\b",
+     "\\bhypodermic\\b",
+     "一次性注射器|无菌注射",
+     "\\bspritzen mit (?:kappen?|nadeln?)|einwegspritze"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:glue|ink|solder|thermal|grease|paint|cake|cream|baking|marinade|meat|food|pets?|toy|pen|candle|perfume|refill|garden|clay|resin)\\b|kleber|tinte|wärmeleit|braten|marinade|garten|spielzeug"
+   ]
+  },
+  {
+   "n": "skalpell",
+   "grund": "Skalpell, Operationsbesteck oder Nahtset mit Klingen: Klinge und Medizinprodukt",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bscalpels?\\b",
+     "\\bsurgical (?:blades?|kni(?:fe|ves)|instruments?|kits?)\\b",
+     "\\bsuture (?:kit|practice|training|pad|set)\\b",
+     "\\b(?:practice|training) suture\\b",
+     "缝合(?:练习|训练|包|模型)|手术刀",
+     "skalpell|operationsbesteck|nahtset|nahtübung|nähset für medizin"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:costume|toy|doll)\\b|kostüm|spielzeug"
+   ]
   }
  ],
  "kanarien": [
@@ -2149,6 +2290,432 @@
    "",
    null,
    "gebaut: Mascara ohne Wachstum bleibt (28.12. c)"
+  ],
+  [
+   "Derma Roller 540 Needles",
+   "",
+   "nadelgeraet",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Derma Stamp For Face",
+   "",
+   "nadelgeraet",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Microneedling Anti-Falten Serum",
+   "",
+   "nadelgeraet",
+   "echt 15449132401025 (28.12. d)"
+  ],
+  [
+   "Hyaluronic Acid Microneedle Eye Patch",
+   "",
+   "nadelgeraet",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Mesotherapy Gun",
+   "",
+   "nadelgeraet",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Korean BB Lip Serum Kit",
+   "",
+   "nadelgeraet",
+   "echt 16804045128071, englischer Name nach dem Bild (28.12. d)"
+  ],
+  [
+   "Lip Booster 105 Needles Roller",
+   "",
+   "nadelgeraet",
+   "echt 16809474589063, nach dem Bild (28.12. d)"
+  ],
+  [
+   "Skin Care Tool | [\"家用微针滚轮\"]",
+   "",
+   "nadelgeraet",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Nadelroller mit 0.5 mm",
+   "",
+   "nadelgeraet",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Derma Roller Storage Case",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Sewing Needles 30 Pieces",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Portable Mesh Nebulizer",
+   "",
+   "inhalator",
+   "echt 15503165751681, englischer Name nach dem Bild (28.12. d)"
+  ],
+  [
+   "Steam Inhaler For Adults",
+   "",
+   "inhalator",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Handheld Mesh Atomizer",
+   "",
+   "inhalator",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Household Device | [\"手持雾化器\"]",
+   "",
+   "inhalator",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Inhaliergerät mit Maske",
+   "",
+   "inhalator",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Vernebler mit zwei Masken",
+   "",
+   "inhalator",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Aroma Diffuser Nebulizer Essential Oil",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Aroma Diffuser mit Ultraschall-Vernebler",
+   "",
+   null,
+   "echt 15506446778753 (28.12. d)"
+  ],
+  [
+   "Doctor Costume With Inhaler",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Rechargeable Hearing Aid",
+   "",
+   "hoergeraet",
+   "echt 16820569047431, englischer Name nach dem Bild (28.12. d)"
+  ],
+  [
+   "Wireless Hearing Amplifier",
+   "",
+   "hoergeraet",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Sound Amplifier For Elderly",
+   "",
+   "hoergeraet",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Ear Device | [\"助听器老人\"]",
+   "",
+   "hoergeraet",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Wiederaufladbarer Tonverstärker fürs Ohr",
+   "",
+   "hoergeraet",
+   "echt 16820569047431 (28.12. d)"
+  ],
+  [
+   "Reinigungsset für Hörgeräte",
+   "",
+   null,
+   "echt 15495107215745 (28.12. d)"
+  ],
+  [
+   "Hearing Aid Battery Case",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Hearing Aid Storage | [\"助听器收纳\"]",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Visual Ear Cleaner With WiFi",
+   "",
+   "ohr-endoskop",
+   "echt 15525502353793, englischer Name nach dem Bild (28.12. d)"
+  ],
+  [
+   "Tool | [\"可视挖耳勺\"]",
+   "",
+   "ohr-endoskop",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Sichtbarer Ohrenreiniger mit WLAN",
+   "",
+   "ohr-endoskop",
+   "echt 15525502353793 (28.12. d)"
+  ],
+  [
+   "Wireless Earphones With Camera Case For Ear",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Kopfhörer mit Ohrpolstern, WLAN",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "9-teiliges Ohrenschmalz-Entfernungsset aus Stahl",
+   "",
+   null,
+   "echt 15500914655617, ohne Kamera (28.12. d)"
+  ],
+  [
+   "Toenail Fungus Treatment Pen",
+   "",
+   "nagelpilz",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Onychomycosis Care Liquid",
+   "",
+   "nagelpilz",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Nail Care | [\"灰指甲笔\"]",
+   "",
+   "nagelpilz",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Pflegestift gegen Nagelpilz",
+   "",
+   "nagelpilz",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Nail Cleaning Laser Device",
+   "",
+   "nagelpilz",
+   "echt 15518559371649, Aufdruck auf dem Bild (28.12. d)"
+  ],
+  [
+   "Laser Pen Nail Treatment Instrument",
+   "",
+   "nagelpilz",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Laser Nail Stickers Holographic",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Urine Collection Bag With Pants",
+   "",
+   "urinauffang",
+   "echt 16803743465863, nach dem Bild (28.12. d)"
+  ],
+  [
+   "Silicone Catheter 2 Way",
+   "",
+   "urinauffang",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Colostomy Bag 10 Pieces",
+   "",
+   "urinauffang",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Care Pants | [\"老人接尿器\"]",
+   "",
+   "urinauffang",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Urinbeutel 2 Liter",
+   "",
+   "urinauffang",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Car Emergency Urine Bag",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Dog Urine Collector",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "1ml Disposable Syringe 25 Pcs",
+   "",
+   "spritze",
+   "echt 15448950931841, nach dem Bild (28.12. d)"
+  ],
+  [
+   "Plastic Syringe With Needle",
+   "",
+   "spritze",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Hypodermic Tips Set",
+   "",
+   "spritze",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Tool | [\"一次性注射器\"]",
+   "",
+   "spritze",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "1ml Spritzen mit Kappen, 25er-Pack",
+   "",
+   "spritze",
+   "echt 15448950931841 (28.12. d)"
+  ],
+  [
+   "Meat Injection Syringe With Needles",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Wärmeleitpaste in der Spritze",
+   "",
+   null,
+   "echt 16617697444231 (28.12. d)"
+  ],
+  [
+   "Scalpel Handle Set",
+   "",
+   "skalpell",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Surgical Blade No 11",
+   "",
+   "skalpell",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Suture Practice Kit",
+   "",
+   "skalpell",
+   "echt 16786635063687, nach dem Bild (28.12. d)"
+  ],
+  [
+   "Training Suture Skin Model",
+   "",
+   "skalpell",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Kit | [\"缝合练习包\"]",
+   "",
+   "skalpell",
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Nähset für medizinische Übungen",
+   "",
+   "skalpell",
+   "echt 16786635063687 (28.12. d)"
+  ],
+  [
+   "Doctor Costume Toy Scalpel",
+   "",
+   null,
+   "gebaut (28.12. d)"
+  ],
+  [
+   "Face Cream 50ml",
+   "can be used after a derma roller",
+   null,
+   "gebaut: nur der Name zählt (28.12. d)"
+  ],
+  [
+   "Water Flosser",
+   "this is not a nebulizer",
+   null,
+   "gebaut: nur der Name zählt (28.12. d)"
+  ],
+  [
+   "Phone Stand Organizer",
+   "also keeps hearing aids in reach",
+   null,
+   "gebaut: nur der Name zählt (28.12. d)"
+  ],
+  [
+   "Silicone Plugs For Swimming",
+   "protects the ear, visual ear cleaner not included",
+   null,
+   "gebaut: nur der Name zählt (28.12. d)"
+  ],
+  [
+   "Foot File",
+   "not suitable for nail fungus",
+   null,
+   "gebaut: nur der Name zählt (28.12. d)"
+  ],
+  [
+   "Waterproof Mattress Pad",
+   "also for patients with catheters",
+   null,
+   "gebaut: nur der Name zählt (28.12. d)"
+  ],
+  [
+   "Body Lotion",
+   "comes without disposable syringes",
+   null,
+   "gebaut: nur der Name zählt (28.12. d)"
+  ],
+  [
+   "Leather Craft Tool",
+   "as precise as a scalpel",
+   null,
+   "gebaut: nur der Name zählt (28.12. d)"
+  ],
+  [
+   "Cosmetic Tray",
+   "holds your eyelash growth serum",
+   null,
+   "gebaut: nur der Name zählt (28.12. d)"
   ]
  ]
 }

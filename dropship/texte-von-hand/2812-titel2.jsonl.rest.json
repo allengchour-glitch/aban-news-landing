@@ -11,6 +11,11 @@
    "titel": "Microneedling Derma Roller 0.25 mm"
   },
   {
+   "id": "15522098053505",
+   "grund": "Logo der bekannten Ladenkette 7-Eleven auf dem Schirm (auf drei von fünf Bildern zu sehen)",
+   "titel": "Sonnenschirm mit Ventilator"
+  },
+  {
    "id": "15479435067777",
    "grund": "Controller mit Pokémon-Motiv: die Figuren Koraidon und Miraidon auf den Griffen, Bild 4 wirbt mit «POKEMON Scarlet & Violet Exclusive»",
    "titel": "Schutzhülle für Controller-Sticks"
@@ -1274,7 +1279,7 @@
    "id": "16778472194439",
    "titel": "Fitnessuhr mit eckigem Farbdisplay und Silikonband",
    "art": "gesundheit",
-   "was": "Bild 3 und 4 zeigen eine Blutdruckanzeige auf dem Display"
+   "was": "Blutdruckanzeige auf dem Display: Bild 4 (Medien-ID 78445356253575) und Bild 2 (Medien-ID 78445354942855)"
   },
   {
    "id": "15524700225921",
@@ -1295,6 +1300,12 @@
    "was": "Alter Text nennt EU-, UK-, US/CN- und AU-Stecker, eine Auswahl fehlt: klären, welcher Stecker geliefert wird"
   },
   {
+   "id": "15479005905281",
+   "titel": "Mini-Waschmaschine für Unterwäsche und Socken, USB",
+   "art": "anderes",
+   "was": "Bild 8 (Medien-ID 70336684097921) nennt das Gerät «Wireless» und «no electricity needed», der alte Text nur USB-Betrieb: klären, ob ein Akku eingebaut ist"
+  },
+  {
    "id": "15508396605825",
    "titel": "WLAN-Infrarot-Fernbedienung, 65 mm klein und rund",
    "art": "anderes",
@@ -1310,7 +1321,7 @@
    "id": "15500111741313",
    "titel": "Lautsprecher in Holzoptik mit Ablage fürs Handy",
    "art": "wahl-fehlt",
-   "was": "Bild 3 zeigt fünf Holzfarben von hell bis rotbraun, es gibt aber keine Auswahl"
+   "was": "Bild 3 (Medien-ID 70541545046401) zeigt fünf Holzfarben von hell bis rotbraun, es gibt aber keine Auswahl"
   },
   {
    "id": "15500936774017",
@@ -1334,7 +1345,7 @@
    "id": "15504114057601",
    "titel": "Rollomotor für Kettenzug mit App-Steuerung",
    "art": "lieferumfang",
-   "was": "Bild 2 und 3 zeigen ein Solarpanel, der alte Text nennt nur den Motor und vier Steckerarten ohne Auswahl"
+   "was": "Bild 2 (Medien-ID 70585927401857) und Bild 3 (Medien-ID 70585927434625) zeigen ein Solarpanel, der alte Text nennt nur den Motor und vier Steckerarten ohne Auswahl"
   },
   {
    "id": "15522128593281",
@@ -1352,19 +1363,31 @@
    "id": "15447878271361",
    "titel": "Drohnen-Rahmen mit vier Armen und Landegestell",
    "art": "lieferumfang",
-   "was": "Bild 1 zeigt vier Propeller, der alte Text nennt nur Rahmen und Ständer: klären, ob Propeller dabei sind"
+   "was": "Bild 1 (Medien-ID 69852422242689) zeigt vier Propeller, der alte Text nennt nur Rahmen und Ständer: klären, ob Propeller dabei sind"
   },
   {
    "id": "15496289124737",
    "titel": "Gaming-Trigger fürs Tablet mit Haltegriffen, 2 Stück",
    "art": "fremdes-bild",
-   "was": "Bild 1 und 4 zeigen Szenen und Schriftzug eines fremden Shooter-Spiels"
+   "was": "Bild 1 (Medien-ID 70506700636545) und Bild 2 (Medien-ID 70506700669313) zeigen Szenen und Schriftzug eines fremden Shooter-Spiels"
   },
   {
    "id": "15495111377281",
    "titel": "Gaming-Handgriff fürs iPhone mit 4 Metall-Triggern",
    "art": "anderes",
    "was": "Alter Titel nennt Bluetooth, auf den Bildern ist keine Funkverbindung belegt: Funktionsweise klären"
+  },
+  {
+   "id": "15495221412225",
+   "titel": "Gamecontroller fürs Smartphone mit klappbarer Halterung",
+   "art": "lieferumfang",
+   "was": "Bild 5 (Medien-ID 70501685264769) zeigt einen USB-Funkempfänger neben dem Controller, der Text nennt nur USB-C: klären, ob er dabei ist"
+  },
+  {
+   "id": "15479434412417",
+   "titel": "Hartschalenkoffer für PS5 und Zubehör, 43 × 31 × 24 cm",
+   "art": "fremdes-bild",
+   "was": "Bild 8 (Medien-ID 70342829048193) zeigt den Koffer mit einem Aufkleber der Comicfigur RX-78 (Gundam): Bild entfernen"
   },
   {
    "id": "15428421353857",
@@ -1388,13 +1411,19 @@
    "id": "15496531149185",
    "titel": "Akku-Staubbläser mit 6 Aufsätzen, auch zum Aufblasen",
    "art": "wahl-fehlt",
-   "was": "Bild 2 zeigt 7500 mAh, Bild 4 15000 mAh, es gibt aber keine Auswahl: klären, welcher Akku geliefert wird"
+   "was": "Bild 2 (Medien-ID 70512025043329) zeigt 7500 mAh, Bild 4 (Medien-ID 70512025141633) 15000 mAh, es gibt aber keine Auswahl: klären, welcher Akku geliefert wird"
   },
   {
    "id": "16609740095879",
    "titel": "Turbo-Handgebläse mit Akku und 3 Stufen, USB-C",
    "art": "lieferumfang",
    "was": "Das Bild zu «130000 Upgrade, 4 Stück» zeigt vier Düsen und vier Pinsel: Pinselset bestätigen"
+  },
+  {
+   "id": "16609740095879",
+   "titel": "Turbo-Handgebläse mit Akku und 3 Stufen, USB-C",
+   "art": "anderes",
+   "was": "Bild 5 (Medien-ID 77468283601287) nennt 13000 U/min, die Auswahl 80000 und 130000: Drehzahl klären"
   },
   {
    "id": "16654280851847",
@@ -1424,7 +1453,7 @@
    "id": "16766350950791",
    "titel": "Vase aus Rauchglas im Flaschenstil, 5 Formen",
    "art": "anderes",
-   "was": "Masse der fünf Formen fehlen; die Tropfenform auf Bild 1 gibt es nicht zur Auswahl"
+   "was": "Masse der fünf Formen fehlen; die Tropfenform auf Bild 1 (Medien-ID 78384727654791) gibt es nicht zur Auswahl"
   },
   {
    "id": "16767283495303",
@@ -1434,27 +1463,27 @@
   },
   {
    "id": "15448946180481",
-   "titel": "Elektrisches Katzenspielzeug mit 3 Halterungen, USB-C",
-   "art": "anderes",
-   "was": "Funktionsweise ist nirgends beschrieben (vermutlich läuft eine Schnur über die drei Halterungen): klären und ergänzen"
+   "titel": "Elektrisches Katzenspielzeug mit Schnur und Fernbedienung",
+   "art": "lieferumfang",
+   "was": "Fernbedienung, Schnur und Anhänger sind nur auf Bild 3 (Medien-ID 69862463472001) und Bild 5 (Medien-ID 69862463570305) zu sehen, als Lieferumfang nennt sie nichts: bestätigen"
   },
   {
    "id": "16743765344647",
-   "titel": "Erhöhtes Hundebett mit Nackenrolle und Metallgestell",
+   "titel": "Erhöhtes Hundebett mit Nackenrolle, luftdurchlässig",
    "art": "gesundheit",
-   "was": "Bild 2 und 3 werben mit Schutz der Halswirbelsäule und gegen Bauchweh"
+   "was": "Bild 2 (Medien-ID 78237545070983) und Bild 3 (Medien-ID 78237552312711) werben mit Schutz der Halswirbelsäule und gegen Bauchweh"
   },
   {
    "id": "16743765344647",
-   "titel": "Erhöhtes Hundebett mit Nackenrolle und Metallgestell",
+   "titel": "Erhöhtes Hundebett mit Nackenrolle, luftdurchlässig",
    "art": "anderes",
-   "was": "Masse der Grössen XS, M und L fehlen"
+   "was": "Produktdetails nennen ein Gestell aus Metall, Bild 5 (Medien-ID 78237552378247) «fiber pole»: Material klären; Masse der Grössen XS, M und L fehlen"
   },
   {
    "id": "16820009075079",
    "titel": "Futterautomat für Tauben und Hühner mit Solarpanel",
    "art": "lieferumfang",
-   "was": "Bild 3 zeigt eine Ausführung mit Netzkabel und US-Stecker, Bild 4 die Solar-Ausführung, eine Auswahl fehlt: klären, was geliefert wird"
+   "was": "Bild 3 (Medien-ID 78720456884615) zeigt eine Ausführung mit Netzkabel und US-Stecker, Bild 4 (Medien-ID 78720456982919) die Solar-Ausführung, eine Auswahl fehlt: klären, was geliefert wird"
   },
   {
    "id": "15508716290433",
@@ -1502,25 +1531,19 @@
    "id": "15455958008193",
    "titel": "Höhenverstellbarer Doppelnapf für Hunde, Edelstahl",
    "art": "gesundheit",
-   "was": "Bild 4 wirbt mit Schutz der Halswirbel des Hundes"
+   "was": "Bild 2 (Medien-ID 69955671851393) wirbt mit Schutz der Halswirbel des Hundes"
   },
   {
    "id": "15455516885377",
    "titel": "Isoliertes Katzenhaus für draussen, wetterfest",
    "art": "lieferumfang",
-   "was": "Bild 2 und 3 zeigen eine Heizmatte mit Netzkabel, Titel und Text nennen sie nicht: klären, ob sie dabei ist und welcher Stecker"
+   "was": "Bild 4 (Medien-ID 69947347108225) und Bild 2 (Medien-ID 69947347075457) zeigen eine Heizmatte mit Netzkabel, Titel und Text nennen sie nicht: klären, ob sie dabei ist und welcher Stecker"
   },
   {
    "id": "15455516885377",
    "titel": "Isoliertes Katzenhaus für draussen, wetterfest",
    "art": "anderes",
-   "was": "Masse nur für eine Grösse auf Bild 3 (43 × 33 × 43 cm), S, M und L zuordnen"
-  },
-  {
-   "id": "15494121095553",
-   "titel": "Kauspielzeug für Hunde mit Seil, in 3 Formen",
-   "art": "anderes",
-   "was": "Alter Text nennt einen integrierten Ton, auf den Bildern ist kein Tongeber zu sehen: klären"
+   "was": "Masse nur für eine Grösse auf Bild 2 (Medien-ID 69947347075457) (43 × 33 × 43 cm), S, M und L zuordnen"
   },
   {
    "id": "15512346395009",
@@ -1532,7 +1555,7 @@
    "id": "15497428074881",
    "titel": "Kniebandage für Hunde mit Brustgeschirr",
    "art": "lieferumfang",
-   "was": "Bild 1 bis 3 zeigen eine Bandage an einem Hinterbein, Bild 4 an beiden: klären, was geliefert wird"
+   "was": "Bild 3 (Medien-ID 70523142144385) zeigt die Bandage an beiden Hinterbeinen, die anderen Bilder nur an einem: klären, was geliefert wird"
   },
   {
    "id": "15497428074881",
@@ -1541,22 +1564,16 @@
    "was": "Masse für M, L und XL fehlen"
   },
   {
-   "id": "15524864262529",
-   "titel": "Kühlweste für Hunde mit Reissverschluss und Leinenring",
-   "art": "anderes",
-   "was": "Masse je Grösse fehlen; wie die Weste kühlt (mit Wasser anfeuchten?), steht nirgends"
-  },
-  {
    "id": "15524897390977",
    "titel": "Hundegeschirr mit Leine und Tragegriff, Mikrofaser",
    "art": "anderes",
-   "was": "Masse je Grösse fehlen, alter Text nennt «unter 300 kg bis 600 kg»"
+   "was": "Grössentabelle auf Bild 9 (Medien-ID 70800943841665) ist mit «inch» beschriftet, die Zahlen sind Zentimeter: Bild berichtigen oder entfernen"
   },
   {
    "id": "15510333129089",
    "titel": "Rollleine für Hunde in Ringform mit LED-Licht, 2.6 m",
    "art": "lieferumfang",
-   "was": "Ausführung «Toiletten-Picker» ist ein anderer Artikel (Behälter für Hundekot, Bild 2), keine Leine: bestätigen oder abtrennen"
+   "was": "Ausführung «Toiletten-Picker» ist ein anderer Artikel (Behälter für Hundekot, Bild 3 (Medien-ID 70634634674561)), keine Leine: bestätigen oder abtrennen"
   },
   {
    "id": "15450833551745",
@@ -1573,14 +1590,20 @@
   {
    "id": "15520402211201",
    "titel": "Seilleine für Hunde mit zwei Karabinern, 180 cm",
-   "art": "fremdes-bild",
-   "was": "Bild 1 zeigt eine andere Leine (Gelb/Orange, Handschlaufe, ein Karabiner), die nicht wählbar ist"
+   "art": "anderes",
+   "was": "Bild 1 (Medien-ID 70718976983425) zeigt eine andere Leine (Gelb und Orange, Handschlaufe, ein Karabiner), die nicht wählbar ist: Bild entfernen"
+  },
+  {
+   "id": "15503085339009",
+   "titel": "Hundeleine aus Seil mit Handschlaufe, 150 cm",
+   "art": "anderes",
+   "was": "Bild 3 (Medien-ID 70568252178817) und Bild 4 (Medien-ID 70568252211585) zeigen Leinen mit zwei Karabinern und Ringen (Ware von Artikel 15520402211201), diese Leine hat eine Handschlaufe: Bilder entfernen"
   },
   {
    "id": "16803980181895",
    "titel": "Mikrodermabrasion-Gerät mit 9 Diamantaufsätzen",
    "art": "stecker",
-   "was": "Bild 3 zeigt vier Steckertypen, eine Auswahl fehlt: klären, dass der EU-Stecker mitkommt"
+   "was": "Bild 3 (Medien-ID 78640268968327) zeigt vier Steckertypen, eine Auswahl fehlt: klären, dass der EU-Stecker mitkommt"
   },
   {
    "id": "15509370274177",
@@ -1604,31 +1627,37 @@
    "id": "15499059888513",
    "titel": "Gesichtspflege-Set mit LED-Massagegerät und Serum",
    "art": "anderes",
-   "was": "Auf der Flasche steht «Dark Spot Correcting» mit 4 % Tranexamsäure, auf Bild 4 «Whitening»: Zulässigkeit als Kosmetik prüfen"
+   "was": "Auf der Flasche steht «Dark Spot Correcting» mit 4 % Tranexamsäure, auf Bild 4 (Medien-ID 70532634968449) «Whitening»: Zulässigkeit als Kosmetik prüfen"
   },
   {
    "id": "16655501263239",
    "titel": "Hagebuttenöl für Haut und Haar, 100 ml",
    "art": "lieferumfang",
-   "was": "800 g Produktgewicht passen nicht zu einer Flasche mit 100 ml; Bild 4 zeigt vier verschiedene Produkte und «×6», alter Text nennt eine «Light Protection Cream»: klären, was geliefert wird"
+   "was": "800 g Produktgewicht passen nicht zu einer Flasche mit 100 ml; Bild 4 (Medien-ID 77794152939911) zeigt vier verschiedene Produkte und «×6», alter Text nennt eine «Light Protection Cream»: klären, was geliefert wird"
+  },
+  {
+   "id": "15446067937665",
+   "titel": "Kälteschutzmaske fürs Gesicht mit Klettverschluss",
+   "art": "anderes",
+   "was": "Artikel steht unter Hautpflege, gehört zu Winter- und Velobekleidung (Sturmhauben, Schlauchschals)"
   },
   {
    "id": "16805962744199",
    "titel": "Make-up-Geschenkset mit Kranich-Muster, 10-teilig",
    "art": "lieferumfang",
-   "was": "Alter Text nennt zehn Lippenstifte, Bild 3 zeigt fünf Lippenstifte und fünf weitere Teile: Inhalt bestätigen"
+   "was": "Alter Text nennt zehn Lippenstifte, Bild 3 (Medien-ID 78650869547399) zeigt fünf Lippenstifte und fünf weitere Teile: Inhalt bestätigen"
   },
   {
    "id": "16805962744199",
    "titel": "Make-up-Geschenkset mit Kranich-Muster, 10-teilig",
    "art": "anderes",
-   "was": "In den Produktdetails stand Batterie/Akku, Bild 3 zeigt kleine Lichter in der Box: klären, ob die Box leuchtet"
+   "was": "In den Produktdetails stand Batterie/Akku, Bild 3 (Medien-ID 78650869547399) und Bild 5 (Medien-ID 78650869612935) zeigen bunte Lichter und Musiknoten: klären, ob die Box leuchtet und Musik spielt"
   },
   {
    "id": "15500461310337",
    "titel": "Rotlicht-Auflage für Nacken und Schultern mit Wärme",
    "art": "gesundheit",
-   "was": "Bild 2 und 3 werben mit «Infrared Heat Therapy», «Promote Recovery from Sports Injuries» und «treatment modes»: Bilder entfernen"
+   "was": "Bild 2 (Medien-ID 70543130231169), Bild 3 (Medien-ID 70543130460545) und Bild 5 (Medien-ID 70543130558849) werben mit «Infrared Heat Therapy», «Promote Recovery from Sports Injuries» und «Say Goodbye to Shoulder and Neck Pain»: Bilder entfernen"
   },
   {
    "id": "15446070886785",
@@ -1649,22 +1678,64 @@
    "was": "Alter Text nennt 30 ml, auf der Flasche stehen 150 ml"
   },
   {
+   "id": "15448818450817",
+   "titel": "Sonnenschutz-Schlauchschal mit Reflexstreifen fürs Velo",
+   "art": "anderes",
+   "was": "Artikel steht unter Hautpflege, gehört zu Winter- und Velobekleidung (Sturmhauben, Schlauchschals)"
+  },
+  {
+   "id": "15448813699457",
+   "titel": "Dünne Sturmhaube für Velo und Motorrad, UV-Schutz 50+",
+   "art": "anderes",
+   "was": "Artikel steht unter Hautpflege, gehört zu Winter- und Velobekleidung (Sturmhauben, Schlauchschals)"
+  },
+  {
+   "id": "15448817172865",
+   "titel": "Winddichte Sturmhaube mit langem Schulterteil",
+   "art": "anderes",
+   "was": "Artikel steht unter Hautpflege, gehört zu Winter- und Velobekleidung (Sturmhauben, Schlauchschals)"
+  },
+  {
    "id": "15448816583041",
    "titel": "Winter-Sturmhaube für Velo und Ski, winddicht",
    "art": "anderes",
    "was": "«War Police» und «Wolf War» haben kein eigenes Bild; die Bilder zeigen die Haube mit Netzeinsatz einmal mit hellem und einmal mit dunkelgrauem Logo: Zuordnung klären"
   },
   {
+   "id": "15448816583041",
+   "titel": "Winter-Sturmhaube für Velo und Ski, winddicht",
+   "art": "anderes",
+   "was": "Artikel steht unter Hautpflege, gehört zu Winter- und Velobekleidung (Sturmhauben, Schlauchschals)"
+  },
+  {
    "id": "15448819696001",
    "titel": "Gesichtstuch mit Ohrschlaufen fürs Skifahren, winddicht",
    "art": "wahl-fehlt",
-   "was": "Bild 4 zeigt zwei weitere Motive (rosa Hase, hellblau), die nicht wählbar sind"
+   "was": "Bild 4 (Medien-ID 69861099962753) zeigt zwei weitere Motive (rosa Hase, hellblau), die nicht wählbar sind"
+  },
+  {
+   "id": "15448819696001",
+   "titel": "Gesichtstuch mit Ohrschlaufen fürs Skifahren, winddicht",
+   "art": "anderes",
+   "was": "Artikel steht unter Hautpflege, gehört zu Winter- und Velobekleidung (Sturmhauben, Schlauchschals)"
+  },
+  {
+   "id": "15448812028289",
+   "titel": "Winter-Sturmhaube aus Fleece mit Atemventilen",
+   "art": "anderes",
+   "was": "Artikel steht unter Hautpflege, gehört zu Winter- und Velobekleidung (Sturmhauben, Schlauchschals)"
   },
   {
    "id": "16822292054407",
-   "titel": "Duschhocker aus Holz mit Ablage, 50.8 cm breit",
+   "titel": "Duschhocker aus Holz mit Ablage für Bad und Dusche",
    "art": "anderes",
-   "was": "Maximale Belastung und Holzart (echtes Teak oder nur Farbton) fehlen"
+   "was": "Alter Text nennt 50.8 cm Breite, Bild 4 (Medien-ID 78730442801543) 21 Zoll (53 cm); Masse und Belastung der Ausführung mit Griffen sowie die Holzart klären"
+  },
+  {
+   "id": "16769145733511",
+   "titel": "Kuscheldecke aus Flanell in 11 Motiven",
+   "art": "fremdes-bild",
+   "was": "Bild 15 (Medien-ID 78405240684935) zeigt eine rosa Decke mit Katzenköpfen im Stil von Hello Kitty, das Motiv ist nicht wählbar: Bild entfernen"
   },
   {
    "id": "15454161994113",
@@ -1676,13 +1747,19 @@
    "id": "15453895164289",
    "titel": "Latzhose für Herren mit vielen Taschen",
    "art": "fremdes-bild",
-   "was": "Bild 3 und 4 zeigen im Hintergrund eine rote Matte mit dem Logo «Supreme»: Bilder entfernen"
+   "was": "Bild 3 (Medien-ID 69928727773569), Bild 4 (Medien-ID 69928727806337), Bild 5 (Medien-ID 69928727839105) und Bild 6 (Medien-ID 69928727871873) zeigen im Hintergrund eine rote Matte mit dem Logo «Supreme»: Bilder ersetzen"
   },
   {
    "id": "15453895164289",
    "titel": "Latzhose für Herren mit vielen Taschen",
    "art": "lieferumfang",
    "was": "Alter Text nennt «zufällig gemischte Styles im Lieferumfang»: klären, ob nur diese Latzhose kommt"
+  },
+  {
+   "id": "15510880747905",
+   "titel": "Brusttasche mit Gurten für Outdoor und Wandern",
+   "art": "fremdes-bild",
+   "was": "Bild 3 (Medien-ID 70639787147649) zeigt einen Mann in Tarnkleidung mit Gewehr, Bild 4 (Medien-ID 70639787180417) Taschenmesser im Innenfach: Bilder entfernen"
   },
   {
    "id": "15449068568961",
@@ -2819,6 +2896,18 @@
    "was": "Die Bilder der Grössen sind vertauscht: Bei S steht im Bild «large size, 45*30*16CM», bei L «small size, 40*28*15CM». Gewicht und Preis zeigen, dass S der kleine Rucksack ist."
   },
   {
+   "id": "16643320447367",
+   "titel": "Schulrucksack für Kinder mit Graffiti-Muster",
+   "art": "anderes",
+   "was": "Alle Ausführungsbilder tragen englischen Text; Bild 8 der Seite zeigt den Rucksack ohne Text und wäre das bessere Hauptbild."
+  },
+  {
+   "id": "15493926584705",
+   "titel": "Schulrucksack für Kinder mit Wappen und zwei Frontfächern",
+   "art": "wahl-fehlt",
+   "was": "Bild 2 zeigt den Rucksack auch in Rot, wählbar sind nur Grün, Himmelblau und Rosa."
+  },
+  {
    "id": "15494223331713",
    "titel": "Sling-Rucksack aus Leder für Herren im Retro-Look",
    "art": "anderes",
@@ -2855,6 +2944,18 @@
    "was": "Das Bild der Ausführung Schwarz zeigt die graue Tasche, und zwei Zusatzbilder zeigen ein zweites Modell mit breiter, glatter Fläche auf der Front."
   },
   {
+   "id": "15509379154305",
+   "titel": "Velorucksack mit Brustgurt, 22 × 46 × 7 cm",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt ein anderes, ganz schwarzes Modell, das man nicht wählen kann."
+  },
+  {
+   "id": "16615820394887",
+   "titel": "Velotasche für den Gepäckträger, wasserdicht mit 25 l",
+   "art": "anderes",
+   "was": "Bild 5 zeigt eine Gepäckrolle und Bild 9 einen Rucksack; beides ist andere Ware und sollte weg."
+  },
+  {
    "id": "16644777017735",
    "titel": "Canvas-Rucksack mit Rolltop und Lederriemen",
    "art": "anderes",
@@ -2879,6 +2980,12 @@
    "was": "Ein Bild zeigt neben dem grauen Rucksack eine helle Wickelunterlage; unklar, ob sie mitgeliefert wird."
   },
   {
+   "id": "15413086323073",
+   "titel": "Suppenbecher mit Deckel für unterwegs, 300 oder 350 ml",
+   "art": "wahl-fehlt",
+   "was": "Die Gruppenbilder zeigen Becher in Hellgrün, Gelb, Braun und Hellrosa sowie eine Tasche, die man nicht wählen kann."
+  },
+  {
    "id": "15497493938561",
    "titel": "Rechteckige Damenuhr mit römischen Ziffern",
    "art": "fremdes-bild",
@@ -2895,6 +3002,12 @@
    "titel": "Schmales Armband für Apple Watch mit Schachbrettmuster",
    "art": "fremdes-bild",
    "was": "Auf allen Bildern zeigt die abgebildete Uhr den Namenszug und das Zeichen von Loewe als Zifferblatt; das Band selbst trägt kein Logo."
+  },
+  {
+   "id": "15448936710529",
+   "titel": "Aroma-Diffuser in Vulkanform mit LED-Licht und Timer",
+   "art": "gesundheit",
+   "was": "Bild 2 und 5 versprechen Entspannung und Stressabbau (englischer Text im Bild)."
   },
   {
    "id": "15499786420609",
@@ -3095,6 +3208,12 @@
    "was": "Bild 4 verspricht Entlastung der Wirbelsäule und eine bessere Halswirbelstellung (englischer Text im Bild)."
   },
   {
+   "id": "15525474664833",
+   "titel": "Aufblasbares Nackenkissen für Flug und Reise",
+   "art": "anderes",
+   "was": "Auf Bild 1 bis 5 steht englischer Text; Bild 6 der Seite zeigt das Kissen auf weissem Grund und wäre das bessere Hauptbild."
+  },
+  {
    "id": "15496410202497",
    "titel": "Gepolsterte Krabbeldecke in Tierform, 120 × 65 cm",
    "art": "anderes",
@@ -3117,6 +3236,12 @@
    "titel": "Beheizbares Sitzkissen mit Rückenlehne, klappbar",
    "art": "lieferumfang",
    "was": "Stromquelle unklar: Weder Bilder noch alter Text sagen, ob der Sitz über USB, Akku oder Netzteil läuft und was beiliegt."
+  },
+  {
+   "id": "15493808587137",
+   "titel": "Beheizbares Sitzkissen mit Rückenlehne, klappbar",
+   "art": "wahl-fehlt",
+   "was": "Bild 2 zeigt den Sitz in Blaugrau, wählbar sind nur Schwarz und Khaki."
   },
   {
    "id": "15491408298369",
@@ -3227,6 +3352,12 @@
    "was": "Das Motiv «Hase · Rosa» erinnert mit roter Schleife und gelber Nase an die Figur Hello Kitty; bitte prüfen."
   },
   {
+   "id": "16767135515015",
+   "titel": "Küchentimer mechanisch, mit Tierfigur oder Astronaut",
+   "art": "wahl-fehlt",
+   "was": "Bild 11 und 16 zeigen die Eule auch in Rosa und Blau, wählbar ist nur Hellgrün."
+  },
+  {
    "id": "15524779590017",
    "titel": "Nackendehner mit Massagenoppen aus Schaumstoff",
    "art": "gesundheit",
@@ -3237,6 +3368,18 @@
    "titel": "Nackendehner mit Massagenoppen aus Schaumstoff",
    "art": "lieferumfang",
    "was": "Beide Ausführungsbilder zeigen einen schwarzen Beutel; unklar, ob er dabei ist."
+  },
+  {
+   "id": "15525508972929",
+   "titel": "Pouf-Bezug aus Baumwolle gestrickt, ohne Füllung",
+   "art": "wahl-fehlt",
+   "was": "Bild 2 zeigt gestreifte Poufs in zwei Grössen, Bild 4 einen weissen und Bild 9 einen dunkelblauen; wählen kann man sie nicht."
+  },
+  {
+   "id": "15497422143873",
+   "titel": "Bodenkissen rund mit Boho-Muster, 50 cm",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 und 6 zeigen ein braun-goldenes Mandala mit türkiser Mitte, Bild 4 ein rotes; beide kann man nicht wählen."
   },
   {
    "id": "15500259393921",
