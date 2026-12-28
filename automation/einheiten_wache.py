@@ -10,6 +10,7 @@ REGELN (jede nur mit Beleg im Titel oder in der Schreibweise, sonst bleibt der W
              Speichergrössen führt (sonst ist es der Mobilfunk).
   kissen     vier Ziffern + cm = zwei runde Kissenmasse (30–90) → «30×50 cm»; sechs Ziffern + cm = zwei Masse von 100 bis 300 → «132×160 cm»
   uhr        Folge aus Apple-Watch-Grössen + mm → «38/40/41 mm»
+  rosa       «Powder/Puder/Pulver» als Farbe ist CJs Übersetzung von 粉 = Rosa (61 Artikel berichtigt 28.12.); nie bei Kosmetik, Nagelware und echten Pulvern
 Heisst die Option «Gewicht/Volumen/Inhalt» und sind alle Werte Speichergrössen, heisst sie danach «Speicher».
 
   python3 automation/einheiten_wache.py                 Probe (liest /tmp/anschluss_katalog.jsonl, sonst EXPORT=…)
@@ -30,6 +31,10 @@ KISSEN = re.compile(r"(?<![\d.,×x])([3-9][05])([3-9][05]) ?cm\b", re.I)
 GROSS = re.compile(r"(?<![\d.,×x])([12]\d\d)([12]\d\d) ?cm\b", re.I)
 
 
+PUDER_WARE = re.compile(r"puder|pulver|powder|lidschatt|rouge|make-?up|foundation|concealer|lippen|nagel|n[äa]gel|wimper|augenbrau|palette|pigment|pinsel|eyeliner|\btee|kaffee|gew[üu]rz|protein|shaker|streuer|dosier|l[öo]ffel|kleber|harz|toner|baby-?milch|mixer|k[üu]chen|farb(?:e|en|set)\b|beschicht", re.I)
+ROSA = re.compile(r"(?<![a-zäöü])(?:powder|puder|pulver)(?![a-zäöü])(?![ -]?(?:blue|blau|coat|besch|lack|room))", re.I)
+
+
 def neu(titel, werte):
     """{alt: neu} für die Werte einer Option."""
     aus = {}; sp_ok = bool(SP_TITEL.search(titel or ""))
@@ -37,6 +42,8 @@ def neu(titel, werte):
     for w in werte:
         n = UHR.sub(lambda m: "/".join(re.findall(r"\d\d", m[1])) + " mm", w)
         n = KISSEN.sub(r"\1×\2 cm", n); n = GROSS.sub(r"\1×\2 cm", n)
+        if not PUDER_WARE.search(titel or "") and not re.search(r"[a-zäöü](?:es|er|en) (?:pulver|puder)\b", n, re.I):   # «Blaues Pulver» braucht einen Menschen (Blau / Rosa)
+            n = ROSA.sub("Rosa", n)
         if sp_ok:
             n = RAM.sub(r"\1 + ", n); n = MPIX.sub(r"\1 MP", n)
             n = SP.sub(lambda m: m[0] if m[1] == "4" and not (andere - {"4"}) else f"{m[1]} GB", n)
@@ -112,10 +119,13 @@ def selbsttest():
     ok("Kissen", neu("Kissen", ["3050cm mit Füllung", "4545cm"]), {"3050cm mit Füllung": "30×50 cm mit Füllung", "4545cm": "45×45 cm"})
     ok("Folie 1000 cm bleibt", neu("Whiteboard-Folie", ["45×1000 cm", "1000 cm", "1500cm"]), {})
     ok("Hundematte", neu("Schutzmatte 132 × 160 cm", ["Schwarz-132160 cm"]), {"Schwarz-132160 cm": "Schwarz-132×160 cm"})
+    ok("Rosa", neu("Sandale für Mädchen", ["Cherry powder", "PU Powder", "Puder", "Powder-Optical 35 cm", "Powder Blue", "Blaues Pulver", "Puderrosa"]), {"Cherry powder": "Cherry Rosa", "PU Powder": "PU Rosa", "Puder": "Rosa", "Powder-Optical 35 cm": "Rosa-Optical 35 cm"})
+    ok("Rosa nicht bei Puderware", [neu(t, ["Puder", "02 Powder"]) for t in ("Kompaktpuder zweifarbig", "Make-up-Pinsel-Set", "Acrylpulver für Nageldesign", "Kaffeemühle")], [{}, {}, {}, {}])
+    ok("Rosa gibt es schon", plan("Kissen", [{"name": "Farbe", "values": ["Rosa", "Puder"]}]), [])
     ok("Zusammenfall verhindert den Umbau", plan("USB-Stick", [{"name": "Inhalt", "values": ["32 g", "32 GB"]}]), [])
     ok("Optionsname nur bei reinen Speicherwerten", plan("Innenkamera mit Karte", [{"name": "Volumen", "values": ["Kein Speicher", "16GB", "32g"]}, {"name": "Modell", "values": ["Kamera", "32G Karte"]}]),
        [("Volumen", "Speicher", {"32g": "32 GB"}), ("Modell", "Modell", {"32G Karte": "32 GB Karte"})])
-    print("EINHEITEN-SELBSTTEST", "OK (17 Fälle)" if not F else f"{F} FEHLER"); return F
+    print("EINHEITEN-SELBSTTEST", "OK (20 Fälle)" if not F else f"{F} FEHLER"); return F
 
 
 def main():

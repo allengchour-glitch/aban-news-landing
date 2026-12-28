@@ -1,5 +1,5 @@
 {
- "stand": "28.12.2026 ~03:45 UTC",
+ "stand": "28.12.2026 05:25 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -17,6 +17,19 @@
       "Neuen Schlüssel kopieren. Dann [claude.ai/code](https://claude.ai/code) → Umgebung bearbeiten → Umgebungsvariablen: bei `GEMINI_API_KEY_TEXT` den alten Wert durch den neuen ersetzen → Speichern. Den Schlüssel nicht in den Chat schreiben."
      ],
      "danach": "Nach dem nächsten Neustart der Sitzung prüfe ich, ob Google wieder antwortet, und melde es dir in einer Zeile."
+    },
+    {
+     "id": "mail_1062",
+     "titel": "Fertige Mail zu Bestellung #1062 senden",
+     "dauer": "1 Min.",
+     "art": "klick",
+     "warum": "Die verkaufte Kinderuhr telefoniert vermutlich nur über das 2G-Netz, und das ist in der Schweiz abgeschaltet. Die Mail erklärt das ehrlich und bietet den Kaufpreis von CHF 31.90 zurück an. Alles ist ausgefüllt, du musst nur senden.",
+     "schritte": [
+      "[Zoho Mail](https://mail.zoho.eu) öffnen → **Entwürfe** → die Mail zu Bestellung #1062 antippen und kurz lesen.",
+      "**Senden** antippen. Oder schreib mir im Chat «senden», dann schicke ich sie genau so ab.",
+      "Willst du das Geld nicht anbieten: Entwurf löschen und mir «1062 nein» schreiben."
+     ],
+     "danach": "Antwortet der Kunde, lege ich dir den nächsten Schritt fertig hin. Geld zurück gibt es nur mit deinem Klick in Shopify."
     },
     {
      "id": "index_heute",
