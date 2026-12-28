@@ -1,13 +1,12 @@
-# Füllmenge fehlt — Stand 2026-12-27 21:55 UTC
+# Füllmenge fehlt — Stand 2026-12-28 19:03 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 164 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 151 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
 | Produkt | Menge | Status | Beleg (OCR) |
 |---|---|---|---|
 | [Haar-Reparatur-Öl](https://luxestyle.ch/products/haar-reparatur-oel-accb94) | 100 ml | Vorschlag — sichten | 3.3 @ 4193017171154.jpg; 100 @ 1498177410276.jpg |
-| [Wimpern- & Augenbrauenserum](https://luxestyle.ch/products/wimpern-augenbrauenserum-691136) | 3 ml | Vorschlag — sichten | 3 @ 4b69f851-a2fb-4f04-991f-45f2f5db4f2f.jpg |
 | [Hyaluronsäure-Serum in Ampullen](https://luxestyle.ch/products/wnp-3-hyaluronsaure-serum-ultra-hydrating-vial-606800) | 5 ml | Vorschlag — sichten | 5 @ 46e26515-4ba9-48b0-b1b2-2c6424632e9e_trans.jpg |
 | [Retinol-Creme für feuchtigkeitsspendende Pflege](https://luxestyle.ch/products/retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27) | 50 ml | Vorschlag — sichten | 50 @ 859901046406.jpg |
 | [Liquid Foundation – Volldeckende Creme](https://luxestyle.ch/products/liquid-foundation-volldeckende-creme-616900) | 30 ml | Vorschlag — sichten | 30 @ d2c36d24-4f54-40a4-89af-032e6fd51de2.jpg |
@@ -29,7 +28,6 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Kapsel-Reiniger für die Haut](https://luxestyle.ch/products/kapsel-reiniger-fur-die-haut-5a9ade) | — | nichts lesbar |  |
 | [Hautpflegecreme zur Klärung und Feuchtigkeitsspendung](https://luxestyle.ch/products/hautpflegecreme-zur-klarung-und-feuchtigkeitss-c0b8e6) | — | nichts lesbar |  |
 | [Nano Feuchtigkeitsspray portabel](https://luxestyle.ch/products/nano-feuchtigkeitsspray-portabel-378688) | — | nichts lesbar |  |
-| [Ultraschall-Gesichtreiniger](https://luxestyle.ch/products/ultraschall-gesichtreiniger-ee4744) | — | nichts lesbar |  |
 | [Ultraschall-Gesichtsreiniger mit Rotlicht](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-rotlicht-6e28e3) | — | nichts lesbar |  |
 | [Nano-Ion-Dampf-Gesichtsreiniger](https://luxestyle.ch/products/nano-ion-dampf-gesichtsreiniger-767168) | — | nichts lesbar |  |
 | [Gesichtsspray mit Nano-Feuchtigkeit](https://luxestyle.ch/products/gesichtsspray-mit-nano-feuchtigkeit-402304) | — | nichts lesbar |  |
@@ -42,8 +40,6 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Concealer Foundation Crème – Feuchtigkeitsspendend & Leicht](https://luxestyle.ch/products/concealer-foundation-creme-feuchtigkeitsspende-608000) | — | nichts lesbar |  |
 | [Elektrischer Pinselreiniger](https://luxestyle.ch/products/elektrischer-pinselreiniger-7db031) | — | nichts lesbar |  |
 | [Automatischer Make-up Pinselreiniger mit USB](https://luxestyle.ch/products/automatischer-make-up-pinselreiniger-mit-usb-809b7c) | — | nichts lesbar |  |
-| [Feuchtigkeitsspendendes Toner- und Lotion-Set](https://luxestyle.ch/products/feuchtigkeitsspendendes-toner-und-lotion-set-610200) | — | nichts lesbar |  |
-| [Pflegendes Haaröl für trockenes Haar](https://luxestyle.ch/products/hydrating-soft-hair-treatment-oil-628600) | — | nichts lesbar | 0.5 17 @ e5c5793c-db96-4247-9e53-16eaa75dabdb.jpg |
 | [Übernacht-Creme](https://luxestyle.ch/products/ubernacht-creme-632200) | — | nichts lesbar |  |
 | [Feuchtigkeitspflege Gesichtsöl](https://luxestyle.ch/products/feuchtigkeitspflege-gesichtsol-664640) | — | nichts lesbar |  |
 | [Hals- und Dekolleté-Pflegeöl mit Pflanzenextrakten](https://luxestyle.ch/products/hals-und-dekollete-pflegeol-mit-pflanzenextrak-223488) | — | nichts lesbar |  |
@@ -58,33 +54,27 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Orangen Enzym Peeling Gel](https://luxestyle.ch/products/orangen-enzym-peeling-gel-603300) | — | nichts lesbar |  |
 | [Intelligenter Ohrreiniger für zuhause](https://luxestyle.ch/products/intelligenter-ohrreiniger-fur-zuhause-629200) | — | nichts lesbar |  |
 | [Wasserfestes Augenbrauen-Gel](https://luxestyle.ch/products/wasserfestes-augenbrauen-gel-620900) | — | nichts lesbar |  |
-| [Wimpernserum mit Pinsel-Applikator](https://luxestyle.ch/products/wasserfestes-augenwimpern-losung-657000) | — | nichts lesbar |  |
 | [Ohrkanal-Trockner und -Reiniger](https://luxestyle.ch/products/ohrkanal-trockner-und-reiniger-628100) | — | nichts lesbar |  |
 | [Männer-Hautcreme](https://luxestyle.ch/products/manner-hautcreme-627300) | — | nichts lesbar |  |
+| [Elektrischer Pinselreiniger für Make-up-Pinsel](https://luxestyle.ch/products/silikonreiniger-fur-make-up-bursten-ec93df) | — | nichts lesbar |  |
 | [Bein Concealer Foundation Creme](https://luxestyle.ch/products/bein-concealer-foundation-creme-626500) | — | nichts lesbar |  |
 | [EMS Leitgel für Muskelentspannung](https://luxestyle.ch/products/ems-leitgel-fur-muskelentspannung-603200) | — | nichts lesbar |  |
-| [Nano Spray Wasserauffüller](https://luxestyle.ch/products/nano-spray-wasserauffuller-909574) | — | nichts lesbar |  |
 | [2-in-1 Augenbrauen-Creme & Brauenseife](https://luxestyle.ch/products/2-in-1-augenbrauen-creme-brauenseife-623000) | — | nichts lesbar |  |
-| [Beinwell-Lippenbalsam-Set](https://luxestyle.ch/products/beinwell-lippenbalsam-set-625300) | — | nichts lesbar |  |
 | [Feuchtigkeitsspendendes und straffendes Vitamin-Fluid](https://luxestyle.ch/products/feuchtigkeitsspendendes-und-straffendes-vitami-609800) | — | nichts lesbar |  |
 | [Centella Asiatica Gesichtsreiniger](https://luxestyle.ch/products/centella-asiatica-gesichtsreiniger-617900) | — | nichts lesbar |  |
-| [Butter Balm Feuchtigkeitscreme](https://luxestyle.ch/products/butter-balm-feuchtigkeitscreme-617600) | — | nichts lesbar |  |
 | [Feuchtigkeitserhaltendes Gesichtsserum](https://luxestyle.ch/products/feuchtigkeitserhaltendes-gesichtsserum-623800) | — | nichts lesbar | 1,05 @ 61765682-3aba-4d11-9670-2604b5a631c6.jpg |
 | [Farbiger Lippenbalsam – Pflegend & Feuchtigkeitsspendend](https://luxestyle.ch/products/farbiger-lippenbalsam-pflegend-feuchtigkeitssp-606900) | — | nichts lesbar |  |
 | [Feuchtigkeitsspendender Lippenbalsam mit Kokosöl](https://luxestyle.ch/products/feuchtigkeitsspendender-lippenbalsam-mit-kokos-601800) | — | nichts lesbar |  |
 | [Peeling-Creme mit Glykol- und Milchsäure](https://luxestyle.ch/products/erdbeer-hautverjungungscreme-600200) | — | nichts lesbar |  |
 | [Concealer Basic Beauty Creme](https://luxestyle.ch/products/concealer-basic-beauty-creme-600300) | — | nichts lesbar |  |
-| [Biotin Haarserum](https://luxestyle.ch/products/biotin-haarserum-610100) | — | nichts lesbar |  |
 | [Nacht-Pickelpatches mit Teebaumöl](https://luxestyle.ch/products/nacht-akne-patches-mit-teebaumol-184512) | — | nichts lesbar |  |
 | [Lippenbalsam-Set «Summer Butter» · Mini, für alle Hauttypen](https://luxestyle.ch/products/mini-summer-butter-lip-balm-suit-606600) | — | nichts lesbar |  |
-| [Ultraschall-Zahnreiniger mit LED](https://luxestyle.ch/products/ultraschall-zahnreiniger-mit-led-38b921) | — | nichts lesbar |  |
+| [Gesichtscreme mit Niacinamid und Hyaluronsäure](https://luxestyle.ch/products/feuchtigkeitsspendender-concealer-fur-mehr-aus-615200) | — | nichts lesbar |  |
 | [Auto-Luftreiniger mit Anionen-Technologie](https://luxestyle.ch/products/auto-luftreiniger-mit-anionen-technologie-3c1fd2) | — | nichts lesbar |  |
 | [Little Angel Präge-Highlighter](https://luxestyle.ch/products/little-angel-prage-highlighter-701056) | — | nichts lesbar |  |
-| [Gesichts-Verjüngungs-Fluid](https://luxestyle.ch/products/gesichts-verjungungs-fluid-610900) | — | nichts lesbar |  |
 | [Ultraschall-Gesichtsreiniger mit Ionen-Funktion](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-ionen-funktio-622300) | — | nichts lesbar |  |
 | [Elektrischer Gesichtsreiniger](https://luxestyle.ch/products/elektrischer-gesichtsreiniger-c9a3c1) | — | nichts lesbar |  |
-| [Rotierender Ohrenschmalz-Vakuumreiniger](https://luxestyle.ch/products/rotierender-ohrenschmalz-vakuumreiniger-785771) | — | nichts lesbar |  |
-| [Gesichtscreme mit Tranexamsäure & Azelainsäure](https://luxestyle.ch/products/gesichtscreme-mit-tranexamsaure-azelainsaure-629100) | — | nichts lesbar |  |
+| [Elektrischer Ohrreiniger mit LED-Licht](https://luxestyle.ch/products/rotierender-ohrenschmalz-vakuumreiniger-785771) | — | nichts lesbar |  |
 | [Milde Gesichtsreinigungscreme](https://luxestyle.ch/products/milde-gesichtsreinigungscreme-625300) | — | nichts lesbar |  |
 | [Feuchtigkeitsspendender Gesichtsreiniger](https://luxestyle.ch/products/pomegranate-amino-acid-feuchtigkeits-reiniger-614600) | — | nichts lesbar |  |
 | [Ultraschall-Gesichtsreiniger](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-78ac40) | — | nichts lesbar |  |
@@ -94,9 +84,8 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Anti-Falten Naturkern Creme](https://luxestyle.ch/products/anti-falten-naturkern-creme-603500) | — | nichts lesbar |  |
 | [Red Onion Shampoo Pflegeset](https://luxestyle.ch/products/red-onion-shampoo-pflegeset-617400) | — | nichts lesbar |  |
 | [Ultraschall-Gesichtsreiniger für Tiefenreinigung](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-fur-tiefenreinigu-600500) | — | nichts lesbar |  |
-| [Huancai Feuchtigkeitsgel fürs Gesicht](https://luxestyle.ch/products/huancai-feuchtigkeitsgel-furs-gesicht-602700) | — | nichts lesbar |  |
+| [Feuchtigkeitsgel fürs Gesicht mit Gua-Sha-Applikator](https://luxestyle.ch/products/huancai-feuchtigkeitsgel-furs-gesicht-602700) | — | nichts lesbar |  |
 | [Sanfte Haarentfernungscreme](https://luxestyle.ch/products/haarentfernungscreme-sanfte-reinigung-610300) | — | nichts lesbar |  |
-| [Feuchtigkeitscreme fürs Gesicht im Pumpspender, vier Farbtöne](https://luxestyle.ch/products/feuchtigkeitspflegecreme-9e5547) | — | nichts lesbar |  |
 | [Herzförmiger High-Gloss-Toner](https://luxestyle.ch/products/herzformiger-high-gloss-toner-d03e06) | — | nichts lesbar |  |
 | [Reiniger-Pads 5-Pack aus Baumwolle](https://luxestyle.ch/products/reiniger-pads-5-pack-aus-baumwolle-64ccb1) | — | nichts lesbar |  |
 | [Mushroom Luftkissen BB Creme](https://luxestyle.ch/products/mushroom-luftkissen-bb-creme-c5b628) | — | nichts lesbar |  |
@@ -124,9 +113,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Ultraschall-Gesichtsreiniger mit Ionenfunktion](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-ionenfunktion-8216d6) | — | nichts lesbar |  |
 | [Lippenöl mit Fruchtduft](https://luxestyle.ch/products/lip-oil-mit-fruchtduft-1-stuck-190208) | — | nichts lesbar |  |
 | [Körpercreme für trockene Haut](https://luxestyle.ch/products/korpercreme-fur-trockene-haut-a1b7da) | — | nichts lesbar |  |
-| [Wimpernserum & Augen-Lippen-Reinigungsset](https://luxestyle.ch/products/wimpernserum-augen-lippen-reinigungsset-614500) | — | nichts lesbar |  |
 | [Augenpflege-Spraygerät · Kaltnebel](https://luxestyle.ch/products/augenpflege-spraygerat-kaltnebel-913088) | — | nichts lesbar |  |
-| [Elektrischer Zahnreiniger mit 304-Stahl-Spitze](https://luxestyle.ch/products/elektrischer-zahnreinigungsburste-mit-304-stah-eefe3a) | — | nichts lesbar |  |
 | [Haarschaum Gel Matte für Männer](https://luxestyle.ch/products/haarschaum-gel-matte-fur-manner-230db9) | — | nichts lesbar |  |
 | [Gesichtscreme für reife Haut](https://luxestyle.ch/products/anti-falten-und-straffungscreme-435ed0) | — | nichts lesbar |  |
 | [Ultraschall-Gesichtsreiniger mit Vibration](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-vibration-478912) | — | nichts lesbar |  |
@@ -135,6 +122,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Make-up mit Hasenmotiv: Lidschatten, Balsam, Eyeliner](https://luxestyle.ch/products/lidschattenpalette-mit-sechs-farben-629300) | — | nichts lesbar |  |
 | [Hefengyu Männercreme – feuchtigkeitsspendend & ölfrei](https://luxestyle.ch/products/hefengyu-mannercreme-feuchtigkeitsspendend-olf-062260) | — | nichts lesbar |  |
 | [Dreifach-Body-Shaping-Gerät mit Gel](https://luxestyle.ch/products/dreifach-body-shaping-gerat-mit-gel-61ebe5) | — | nichts lesbar |  |
+| [Gesichtsmassage-Bügel mit zwei Polstern, ohne Strom](https://luxestyle.ch/products/gesichtsbandage-fur-sanftes-lifting-607808) | — | nichts lesbar |  |
 | [Elektrischer Silikon-Gesichtreiniger](https://luxestyle.ch/products/elektrischer-silikon-gesichtreiniger-b9d8d8) | — | nichts lesbar |  |
 | [Avocado Reinigungsmilch](https://luxestyle.ch/products/avocado-reinigungsmilch-4c437b) | — | nichts lesbar |  |
 | [Tagescreme für Männer](https://luxestyle.ch/products/tagescreme-fur-manner-397696) | — | nichts lesbar |  |
@@ -151,11 +139,9 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Wasserfeste, langlebige Augenbrauencreme](https://luxestyle.ch/products/wasserfeste-langlebige-augenbrauencreme-19236e) | — | nichts lesbar |  |
 | [Traubenkernöl für Gesichtspflege](https://luxestyle.ch/products/traubenkernol-fur-gesichtspflege-cc411f) | — | nichts lesbar |  |
 | [Gesichtsöl-Aufsaug-Blätter 100 Stück](https://luxestyle.ch/products/gesichtsol-aufsaug-blatter-100-stuck-692544) | — | nichts lesbar |  |
-| [Sunsilk Feuchtigkeitscreme für Mischhaut](https://luxestyle.ch/products/sunsilk-feuchtigkeitscreme-fur-mischhaut-9b9376) | — | nichts lesbar |  |
 | [Elektrischer Silikon-Gesichtsreiniger in Pink](https://luxestyle.ch/products/elektrischer-silikon-gesichtsreiniger-in-pink-145536) | — | nichts lesbar |  |
 | [Polypeptid-Creme für das Gesicht](https://luxestyle.ch/products/polypeptid-creme-fur-das-gesicht-558336) | — | nichts lesbar |  |
 | [Silikon-Gesichtsreiniger mit Wärme](https://luxestyle.ch/products/silikon-gesichtsreiniger-mit-warme-417664) | — | nichts lesbar |  |
-| [Lady Cream Aufhellende Cremes für Gesicht](https://luxestyle.ch/products/lady-cream-aufhellende-cremes-fur-gesicht-472896) | — | nichts lesbar |  |
 | [Hexapeptid-Schock Augencreme](https://luxestyle.ch/products/hexapeptid-schock-augencreme-462144) | — | nichts lesbar |  |
 | [Augenpads aus Gel zur Feuchtigkeitspflege, blau · 60 Stück](https://luxestyle.ch/products/augenmaske-60-stuck-611520) | — | nichts lesbar |  |
 | [Feuchtigkeitsspendendes Fixierspray](https://luxestyle.ch/products/feuchtigkeitsspendendes-fixierspray-8ec5f4) | — | nichts lesbar |  |
@@ -165,6 +151,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Elektrischer Zahnreiniger und Zahnpolierer](https://luxestyle.ch/products/elektrischer-zahnreiniger-und-zahnpolierer-213184) | — | nichts lesbar |  |
 | [Gesichtscreme mit Vitamin E und Avocado](https://luxestyle.ch/products/gesichtscreme-mit-vitamin-e-und-avocado-dae47f) | — | nichts lesbar |  |
 | [Haargel für das Haarstyling](https://luxestyle.ch/products/haargel-fur-das-haarstyling-7fe339) | — | nichts lesbar |  |
+| [Lippen-Mousse im Tiegel mit Pinsel, samtmatt](https://luxestyle.ch/products/mousse-lippenstift-mit-mattem-samt-finish-248704) | — | nichts lesbar |  |
 | [Enthaarungscreme in der Tube](https://luxestyle.ch/products/enthaarungscreme-in-der-tube-b07a6a) | — | nichts lesbar |  |
 | [Gesichtsreinigung zum Abschminken im Tiegel mit Spatel](https://luxestyle.ch/products/gesichtsreinigung-zum-abschminken-im-tiegel-mi-042688) | — | nichts lesbar |  |
 | [Ultraschall-Gesichtsreiniger mit Digitalanzeige](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-digitalanzeig-012416) | — | nichts lesbar |  |

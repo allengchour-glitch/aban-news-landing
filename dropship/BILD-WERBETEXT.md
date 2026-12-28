@@ -1,8 +1,8 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T19:02:34Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T19:04:35Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5087** in 1342 Produkten
+- Medien geprüft: **5088** in 1342 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
@@ -43,7 +43,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Bauch-Fitnessgerät `15453793321345` | [69926766707073](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c3952d36-5d67-4b41-9636-e63f2e612682_trans.jpg) | 20 | New upgraded model steel Silent and noiseless Target | offen |
 | Magnetische falsche Wimpern mit Seifenhalter `15453769138561` | [69926689341825](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/139c7f2f-5dd6-4bde-8996-51550972abd7_fine.jpg) | 19 | Added magnetic groove Adsorbed eyelashes Upward curved clip | offen |
 | Sommer-Schlafsack für Baby & Kleinkind `15453792534913` | [69926765855105](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ba293841-75d1-444d-9134-e6bf7cc99b53_trans.jpg) | 19 | Soft bamboo cotton Breathable and comfortable Infant sleeping | offen |
-| Silikonkissen für Kinder mit Wirbelsäulenstütze `15523940270465` | [70772000784769](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8a5a282f-1435-44e1-a408-ca1c456133df_trans.jpg) | 19 | Cloud Deep Sleep Silicone Pillow Grade Antibacterial and | offen |
+| Kinderkissen aus Silikon, 3 bis 9 cm hoch `15523940270465` | [70772000784769](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8a5a282f-1435-44e1-a408-ca1c456133df_trans.jpg) | 19 | Cloud Deep Sleep Silicone Pillow Grade Antibacterial and | offen |
 | Multi-Funktions-Nähmaschine Elektrisch Automatis `15453761012097` | [69926630785409](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d1c1f8ee-bc95-4122-8644-d9859679065a_trans.jpg) | 19 | new upgraded model Bottom Line original needles Power | offen |
 | Hantelstange fürs Beintraining `15453792469377` | [69926765822337](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bd047f6d-62fe-46ee-b92d-fa16894d4d1f_trans.jpg) | 18 | Jianxiang Cast iron material NBR Foam Detachable Factory | ENTFERNT |
 | Grosse Schreibtischunterlage für Maus und Tastat `15433463103873` | [69712349921665](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bb422eff-d04a-4d90-bb2a-f6dcad20c47f_trans.jpg) | 18 | Precision edge and ALL EFFORTS ARE JUST FOR | ENTFERNT |
@@ -197,12 +197,12 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | 6er Set Ätherische Öle `15450851934593` | [69887443272065](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2238128500626.jpg) | 4 | KBAY Pure essential oils | offen |
 | DIY Notizbuch Diamond Painting Set `15504098099585` | [70585666797953](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/97e0576d-c964-415a-809d-235fa4622d65.jpg) | 4 | Diamond Painting Pages Notebook | offen |
 | Anti-Falten Naturkern Creme `15521323286913` | [70733673267585](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f9ea20bb-5335-4ffc-aa47-a9e946abed95.jpg) | 4 | TEN KON MIRRC LIV | offen |
-| Silikonkissen für Kinder mit Wirbelsäulenstütze `15523940270465` | [77406935318919](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1f15a2c8-bd86-4fdc-aafc-dc131f8d63ed_trans.jpg) | 4 | silicone Scm and more | offen |
+| Kinderkissen aus Silikon, 3 bis 9 cm hoch `15523940270465` | [77406935318919](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1f15a2c8-bd86-4fdc-aafc-dc131f8d63ed_trans.jpg) | 4 | silicone Scm and more | offen |
 | Automatischer Futter- und Wasserspender `15453774545281` | [77407199363463](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dd2059f6-db77-4f5d-8664-c9f8e5d0e5d1_trans.jpg) | 4 | Blue Stainless Steel Bowl | offen |
 | Kinder-Schlafkissen mit Schlaf-Puppe `15453776413057` | [77407215485319](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9fec7fcf-3d75-4a83-becb-62a2dc4de8b6_trans.jpg) | 4 | Embrace design Children feel | offen |
 | Keilkissen-Set für Rücken, Beine und Knie `15496359510401` | [77409979826567](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cb2eb66a-aaca-46c2-b521-0b82de4bdc18.jpg) | 4 | Snoring Issue surgery Relaxation | offen |
 | Bauchstützgürtel für Schwangere `15453760717185` | [77430630547847](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ded9c826-8d29-4235-bedb-80c99cd060de_trans.jpg) | 4 | Ring design fits better | offen |
-| Silikonkissen für Kinder mit Wirbelsäulenstütze `15523940270465` | [77414983074183](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1f15a2c8-bd86-4fdc-aafc-dc131f8d63ed_trans_5c6b88a6-6872-4594-973f-0287e85392ec.jpg) | 4 | silicone Scm and more | offen |
+| Kinderkissen aus Silikon, 3 bis 9 cm hoch `15523940270465` | [77414983074183](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1f15a2c8-bd86-4fdc-aafc-dc131f8d63ed_trans_5c6b88a6-6872-4594-973f-0287e85392ec.jpg) | 4 | silicone Scm and more | offen |
 | Schleckmatte für Hunde und Katzen – Silikon `15453773693313` | [69926701138305](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4ae547c3-e798-484b-89b4-2c2757c39591.jpg) | 4 | Pet slow food bowl | offen |
 | Langer Griff für Türen `15453780738433` | [69926728663425](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/568ec57a-3bda-471d-a8a6-ec464862f0a6_trans.jpg) | 4 | Height Single Piece Width | offen |
 | USB-Ladegerät für AA/AAA-Batterien, 4 Slots `16732102394247` | [78207164973447](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/91300ae2-2622-4630-948a-01b5fc520cf0.jpg) | 4 | Suitable for Alkaline rechargeabie | offen |
