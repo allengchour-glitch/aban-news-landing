@@ -68,7 +68,7 @@ function klang(art){
  });
 }
 function freigeben(){
- try{if(ton){audio||=new AudioContext();klangbild||=geraeusch(audio);if(audio.state==='suspended')audio.resume().catch(()=>{})}}catch{}
+ try{if(ton){audio||=new AudioContext();klangbild||=geraeusch(audio);if(['suspended','interrupted'].includes(audio.state))audio.resume().catch(()=>{})}}catch{}
 }
 addEventListener('pointerdown',freigeben,{passive:true});
 function tonbild(){$('ton').textContent=ton?'♫':'×';$('ton').setAttribute('aria-pressed',String(ton))}
@@ -268,7 +268,7 @@ function bildzeit(t){
   if(ball.fertig)endeSchlag();
  }
  funken=funken.filter(p=>t-p.t<800);
- klangbild?.roll(ton&&ball&&treffer&&ball.y<.03?Math.hypot(ball.vx,ball.vz):0);
+ klangbild?.roll(!document.hidden&&ton&&ball&&treffer&&ball.y<.03?Math.hypot(ball.vx,ball.vz):0);
  const punkt=bild.male(spar?0:t,stand,ball,pfad,funken,spur,aim,aufzug,(t-standzeit)/1000);
  const ring=$('zugbild');
  ring.hidden=!aufzug||!!ball||!aktiv;
@@ -316,8 +316,23 @@ for(const flaeche of [$('feld'),$('los')]){
  flaeche.onpointercancel=flaeche.onlostpointercapture=e=>{if(finger?.id===e.pointerId)abbrechen()};
 }
 $('los').oncontextmenu=e=>e.preventDefault();
-addEventListener('blur',()=>{if(finger)abbrechen()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){klangbild?.roll(0);if(finger)abbrechen()}});
+function unterbrechen(){
+ klangbild?.roll(0);
+ if(finger)abbrechen();
+ aufzug=0;$('zugbild').hidden=true;
+}
+function wach(){
+ if(document.hidden)return;
+ if(ton&&audio)freigeben();
+ if(aktiv)linie();
+}
+addEventListener('blur',unterbrechen);
+addEventListener('pagehide',unterbrechen);
+addEventListener('pageshow',wach);
+addEventListener('offline',()=>{if(raum)unterbrechen()});
+document.addEventListener('freeze',unterbrechen);
+document.addEventListener('resume',wach);
+document.addEventListener('visibilitychange',()=>document.hidden?unterbrechen():wach());
 function anpassen(sofort=false){
  if(!meins())return;
  linie();if(raum&&(sofort||performance.now()-sendezeit>110)){sendezeit=performance.now();raum.sendFast({art:'ziel',folge,a:aim,zug:aufzug})}
@@ -374,8 +389,11 @@ window.KoopStart=s=>{
  function auffrischen(){if(platz===0)sync();else s.send({art:'holen'})}
  // Auch bei verlorener Bestätigung den autoritativen Stand nachfordern.
  setInterval(()=>{if(verbunden&&wartet)auffrischen()},3500);
- s.onStatus(st=>{if(finger)abbrechen();verbunden=st==='connected';hud();if(verbunden)auffrischen()});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)auffrischen()});
+ s.onStatus(st=>{if(st!=='connected')unterbrechen();verbunden=st==='connected';hud();if(verbunden)auffrischen()});
+ const abgleichen=()=>{if(aktiv&&verbunden&&!document.hidden)auffrischen()};
+ document.addEventListener('visibilitychange',abgleichen);
+ addEventListener('online',abgleichen);
+ addEventListener('pageshow',abgleichen);
 };
 // Im Online-Raum baut erst KoopStart die Bahn. Vorher weder zeichnen noch den Raum verlassen.
 function anzeigen(){
