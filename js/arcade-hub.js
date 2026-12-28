@@ -153,15 +153,44 @@
     wacht:"tower defense strategie", tempel:"puzzle rätsel plattform", rift:"kampf fighting",
     lebenspfad:"brettspiel würfel", minis:"minispiele duell", flug:"neon flug fliegen shooter",
     survivor:"action survival shooter", traumhaus:"bauen simulation",
-    "/menschheit.html":"aufbau stadtbau strategie simulation geschichte steinzeit mittelalter gegenwart"
+    menschheit:"aufbau stadtbau strategie simulation geschichte steinzeit mittelalter gegenwart"
   };
+  const modus = {
+    menschheit:"Koop", wacht:"Koop", rallye:"Koop · Duell", jump:"Koop",
+    tempel:"Koop", rift:"Duell", lebenspfad:"Koop · Duell", flug:"Koop · Duell", orbital:"Duell",
+    survivor:"Koop", traumhaus:"Koop", minis:"Duell", wort:"Duell", bruecke:"Duell",
+    racer:"Duell", sprung:"Duell", park:"Koop", wildnis:"Koop", dungeon:"Koop", zusammen:"Koop"
+  };
+  const minis = Object.entries(O.SPIELE).filter(([,s]) => s.mini);
+  for (const [key] of minis) modus[key] = "Duell";
+  function miniWahl(spiel, waehlen) {
+    const feld = el("select","feld");
+    feld.setAttribute("aria-label","Minispiel wählen");
+    feld.add(new Option("Mix Arena · freie Auswahl", "minis"));
+    for (const [key,s] of minis) feld.add(new Option(s.n,key));
+    feld.value = spiel;
+    feld.onchange = () => waehlen(feld.value);
+    return feld;
+  }
   const karten = [...document.querySelectorAll(".spiel")].map(k => {
     const id = k.dataset.spiel || k.querySelector(".bild").pathname;
     const name = k.querySelector("h2").textContent;
+    const art = modus[id] || "";
+    k.dataset.modus = art.toLowerCase();
+    const wer = k.querySelector(".wer");
+    if (wer && art) wer.textContent = art + " · " + (k.hasAttribute("data-vier") ? "2–4 Spieler" : "2 Spieler");
+    if (id === "minis") {
+      const feld = miniWahl("minis", key => {
+        if (key !== "minis") zusammen(key);
+        feld.value = "minis";
+      });
+      feld.options[0].text = "Direkt zu einem der 20 Duelle …";
+      k.querySelector(".text").append(feld);
+    }
     const stern = knopf("★", () => {
       const p = ich();
       if (!p) return;
-      const vorher = p.sterne;
+      const vorher = p.sterne.map(key => ["wort","bruecke"].includes(id) && key === O.SPIELE[id].p ? id : key);
       p.sterne = vorher.includes(id) ? vorher.filter(v => v !== id) : [...vorher,id];
       if (!sichern()) {
         p.sterne = vorher;
@@ -171,16 +200,17 @@
     }, "stern");
     stern.setAttribute("aria-label", name + " als Favorit");
     k.append(stern);
-    return {k,id,stern,text:k.querySelector(".text").textContent + " " + (genre[id] || "Wortspiel Rätsel") + (k.dataset.spiel ? " Koop Multiplayer" : "")};
+    return {k,id,stern,text:k.querySelector(".text").textContent + " " + (genre[id] || (id === "wort" || id === "bruecke" ? "Wortspiel Rätsel" : "")) + (id === "minis" ? " " + minis.map(([,s]) => s.n).join(" ") : "") + (art ? " Online Multiplayer " + (art.includes("Duell") ? "PvP gegeneinander " : "") + (art.includes("Koop") ? "zusammen Team " : "") : "")};
   });
   let nurSterne = false;
   function suchen() {
     const sterne = ich()?.sterne || [], frage = $("finden").value;
     let n = 0;
     for (const {k,id,stern,text} of karten) {
-      const an = sterne.includes(id);
+      const an = sterne.includes(id) || (["wort","bruecke"].includes(id) && sterne.includes(O.SPIELE[id].p));
       stern.setAttribute("aria-pressed",String(an));
-      k.hidden = (nurSterne && !an) || !passt(text,frage);
+      const g = document.documentElement.dataset.gruppe;
+      k.hidden = ((g === "koop" || g === "duell") && !k.dataset.modus.includes(g)) || (nurSterne && !an) || !passt(text,frage);
       if (!k.hidden && getComputedStyle(k).display !== "none") n++;
     }
     $("lieblinge").setAttribute("aria-pressed",String(nurSterne));
@@ -318,8 +348,10 @@
     for (const {k} of karten) {
       const online = k.querySelector("[data-online]");
       if (!online) continue;
-      const n = liste.filter(q => !q.self && aktuell(q) && q.suche.spiel === k.dataset.spiel).length;
-      online.textContent = n ? "Online · " + n + (n === 1 ? " sucht" : " suchen") : "Online";
+      const n = liste.filter(q => !q.self && aktuell(q) && passtZu(k.dataset.spiel,q.suche.spiel)).length;
+      const label = modus[k.dataset.spiel];
+      online.textContent = n ? "Online · " + n + (n === 1 ? " sucht" : " suchen") :
+        label.includes("·") ? "Online" : label + " online";
     }
     $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" : (liste.filter(q => !q.self).length + Number(O.sichtbar)) + " online";
     $("leute").hidden = !andere.length;
@@ -399,8 +431,8 @@
     O.heim();
     fenster.scrollTop = 0;
   }
-  const bildVon = (spiel) => document.querySelector(`.spiel[data-spiel="${spiel}"] img`)?.getAttribute("src");
-  const mitTeam = (spiel) => window.AbanTeam?.verbunden && ["tempel", "flug", "survivor", "lebenspfad", "traumhaus", "minis"].includes(spiel);
+  const bildVon = (spiel) => spiel === "orbital" ? bildVon("flug") : O.SPIELE[spiel]?.mini ? bildVon("minis") : document.querySelector(`.spiel[data-spiel="${spiel}"] img`)?.getAttribute("src");
+  const mitTeam = (spiel) => window.AbanTeam?.verbunden && (O.SPIELE[spiel]?.t || ["tempel", "flug", "survivor", "lebenspfad"].includes(spiel));
 
   function person(q) {
     const kopf = profilkopf(q,status(q)), g = el("div","kacheln spielwahl"), fehler = el("p","fehler"), st = el("div","stapel");
@@ -415,13 +447,25 @@
       return blatt(kopf, st);
     }
     const gesucht = aktuell(q) && q.suche.spiel;
+    const gruppen = el("div", "aktionen");
+    const filtern = art => {
+      for (const b of g.children) b.hidden = !!art && !(b.dataset.titel === "flug" ? "Koop" : modus[b.dataset.titel]).includes(art);
+      for (const b of gruppen.children) b.setAttribute("aria-pressed",String(b.dataset.art === art));
+    };
+    for (const art of ["", "Koop", "Duell"]) {
+      const b = knopf(art || "Alle", () => filtern(art));
+      b.dataset.art = art;
+      gruppen.append(b);
+    }
     for (const spiel of Object.keys(O.SPIELE)) {
-      if (spiel === gesucht) continue;
+      if (spiel === gesucht || O.SPIELE[spiel].mini) continue;
       const b = knopf("", () => senden(spiel), ""), i = el("img");
+      b.dataset.titel = spiel;
       i.src = bildVon(spiel); i.alt = ""; i.loading = "lazy";
-      b.append(i, el("span", "", O.SPIELE[spiel].n));
+      b.append(i, el("span", "", spiel === "flug" ? "Aether Run · Koop" : spiel === "orbital" ? "Aether Run · Duell" : O.SPIELE[spiel].n + " · " + modus[spiel]));
       g.append(b);
     }
+    filtern("");
     const chat = knopf("Chat öffnen", () => { zu(); window.ArcadeChat.zeige(q); }, "knopf blau");
     const aktionen = el("div","aktionen");
     aktionen.append(chat,knopf("Winken", async (e) => {
@@ -439,7 +483,13 @@
       }
       senden(gesucht);
     },"knopf gelb direkt"));
-    blatt(...teile,el("h3","",gesucht ? "Anderes Spiel wählen" : "Spiel antippen und einladen"),g,st);
+    let mini = "minis";
+    const direkt = knopf("Zur Mix Arena einladen", () => senden(mini),"knopf blau");
+    teile.push(miniWahl(mini, k => {
+      mini = k;
+      direkt.textContent = "Zu " + O.SPIELE[k].n + " einladen";
+    }), direkt);
+    blatt(...teile,el("h3","",gesucht ? "Anderes Spiel wählen" : "Spiel antippen und einladen"),gruppen,g,st);
   }
 
   /* ---------- Einladen: Einladung verschicken und selbst den Raum öffnen ---------- */
@@ -489,9 +539,12 @@
     geheZu(spiel, raum);
   }
   // Eine laufende Suche im passenden Spiel direkt anbieten, auch bei geschlossener Lobby.
+  function passtZu(spiel, gesucht) {
+    return spiel === gesucht || (spiel === "minis" && O.SPIELE[gesucht]?.mini) || (spiel === "flug" && gesucht === "orbital");
+  }
   function passende(spiel, feld, fehler) {
-    const offen = (O.leute || []).filter(q => !q.self && aktuell(q) && q.suche.spiel === spiel);
-    const stand = JSON.stringify([O.sichtbar,...offen.map(q => [q.id,q.name,q.bild,q.suche.bis])]);
+    const offen = (O.leute || []).filter(q => !q.self && aktuell(q) && passtZu(spiel,q.suche.spiel));
+    const stand = JSON.stringify([O.sichtbar,...offen.map(q => [q.id,q.name,q.bild,q.suche.spiel,q.suche.bis])]);
     if (feld.dataset.stand === stand) return;
     feld.dataset.stand = stand;
     feld.hidden = !offen.length;
@@ -499,21 +552,26 @@
     for (const q of offen.slice(0, 4)) {
       const b = knopf("", async () => {
         const neu = O.leute?.find(v => v.id === q.id);
-        if (!aktuell(neu) || neu.suche.spiel !== spiel || neu.suche.bis !== q.suche.bis) {
+        if (!aktuell(neu) || neu.suche.spiel !== q.suche.spiel || neu.suche.bis !== q.suche.bis) {
           fehler.textContent = "Diese Suche ist beendet. Wähle eine andere Person.";
           passende(spiel,feld,fehler);
           return;
         }
-        if (O.sichtbar || await online_an()) einladen(spiel,[neu],fehler);
+        if (O.sichtbar || await online_an()) einladen(neu.suche.spiel,[neu],fehler);
       }, "angebot");
       const text = el("span");
-      text.append(el("b","",q.name + " sucht"), el("small","",stile[q.suche.art]));
+      text.append(el("b","",q.name + " sucht"), el("small","",O.SPIELE[q.suche.spiel].n + " · " + stile[q.suche.art]));
       b.append(O.gesicht(q.bild), text, el("strong","", O.sichtbar ? "Einladen" : "Online & einladen"));
       feld.append(b);
     }
   }
   function zusammen(spiel) {
-    const s = O.SPIELE[spiel], fehler = el("p", "fehler"), teile = [el("h2", "", s.n), el("p", "", s.max === 2 ? "Zu zweit, jeder am eigenen Gerät." : "Zwei bis " + ["", "", "", "drei", "vier", "", "", "", "acht"][s.max] + ", jeder am eigenen Gerät.")];
+    const s = O.SPIELE[spiel], fehler = el("p", "fehler"), teile = [el("h2", "", s.n), el("p", "", modus[spiel] + " · " + (s.max === 2 ? "Zu zweit, jeder am eigenen Gerät." : "Zwei bis " + ["", "", "", "drei", "vier", "", "", "", "acht"][s.max] + ", jeder am eigenen Gerät."))];
+    if (spiel === "flug" || spiel === "orbital") {
+      teile[1].textContent = spiel === "flug" ? "Koop · Gemeinsam durch die Schlucht." : "Duell · Wer zuerst drei Abschüsse schafft, gewinnt.";
+      teile.push(knopf(spiel === "flug" ? "Zum Orbitalduell wechseln" : "Zum Koop wechseln", () => zusammen(spiel === "flug" ? "orbital" : "flug")));
+    }
+    if (s.mini || spiel === "minis") teile.push(miniWahl(spiel, zusammen));
     const angebote = el("div","stapel");
     passende(spiel,angebote,fehler);
     teile.push(angebote);
@@ -569,13 +627,16 @@
     };
     O.auffrischen();
   }
-  for (const b of document.querySelectorAll("[data-online]")) b.onclick = () => zusammen(b.closest("[data-spiel]").dataset.spiel);
+  for (const b of document.querySelectorAll("[data-online]")) b.onclick = () => {
+    const id = b.closest("[data-spiel]").dataset.spiel;
+    zusammen(id === "flug" && document.documentElement.dataset.gruppe === "duell" ? "orbital" : id);
+  };
 
   /* ---------- Weiterspielen ---------- */
   function merken(href, name) { try { localStorage.setItem("aban_last_game", JSON.stringify({ href, name })); } catch {} }
   try {
     const l = JSON.parse(localStorage.getItem("aban_last_game") || "null");
-    if (l?.name && /^\/[a-z][a-z0-9/-]*(\.html)?$/.test(l.href) && !/neon-(wildnis|park|dungeon)/.test(l.href)) {
+    if (l?.name && /^\/[a-z][a-z0-9/-]*(\.html)?$/.test(l.href)) {
       $("contName").textContent = l.name;
       $("contLink").href = l.href;
       $("contBar").hidden = false;
@@ -589,7 +650,7 @@
   /* ---------- Auswahl der Karten ---------- */
   const filter = [...document.querySelectorAll(".auswahl a")];
   function gruppe() {
-    const q = new URLSearchParams(location.search), g = q.get("spieler") === "4" ? "vier" : /^(online|allein)$/.test(q.get("spiele")) ? q.get("spiele") : "";
+    const q = new URLSearchParams(location.search), g = q.get("spieler") === "4" ? "vier" : /^(online|allein|koop|duell)$/.test(q.get("spiele")) ? q.get("spiele") : "";
     document.documentElement.dataset.gruppe = g;
     suchen();
     for (const a of filter) a.dataset.g === g ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");

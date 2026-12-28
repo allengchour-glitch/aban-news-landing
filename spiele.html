@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Spiele online mit Freunden oder allein | aban Arcade">
-<meta property="og:description" content="Profil wählen, sehen wer online ist, einladen und losspielen. Elf Spiele online zusammen, dazu Abenteuer und Rätsel für dich allein.">
+<meta property="og:description" content="Profil wählen, sehen wer online ist, einladen und losspielen. Gemeinsam im Koop oder im Duell gegeneinander, auch bei den 20 Minispielen.">
 <meta property="og:url" content="https://abannews.com/spiele.html">
 <meta property="og:image" content="https://abannews.com/assets/arcade/anmeldung-quer.webp">
 <meta name="twitter:image" content="https://abannews.com/assets/arcade/anmeldung-quer.webp">
@@ -29,11 +29,11 @@
 </script>
 <script>try{if(!JSON.parse(localStorage.getItem("abanProfile")||"{}").aktiv)document.documentElement.classList.add("anmelden")}catch(e){}</script>
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
-<link rel="stylesheet" href="/assets/arcade/portal.css?v=3">
+<link rel="stylesheet" href="/assets/arcade/portal.css?v=4">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=9"></script>
-<script defer src="/js/arcade-team.js?v=4"></script>
-<script defer src="/js/arcade-hub.js?v=9"></script>
+<script defer src="/js/arcade-presence.js?v=11"></script>
+<script defer src="/js/arcade-team.js?v=5"></script>
+<script defer src="/js/arcade-hub.js?v=10"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
 </head>
 <body data-menue="eigen">
@@ -71,6 +71,8 @@
   <nav class="auswahl" aria-label="Spiele auswählen">
     <a href="/spiele.html" data-g="">Alle Spiele</a>
     <a href="?spiele=online" data-g="online">Online</a>
+    <a href="?spiele=koop" data-g="koop">Koop</a>
+    <a href="?spiele=duell" data-g="duell">Duell</a>
     <a href="?spieler=4" data-g="vier">Zu viert</a>
     <a href="?spiele=allein" data-g="allein">Allein</a>
   </nav>
@@ -218,7 +220,7 @@
         <button type="button" class="knopf blau" data-online>Online</button>
       </div>
     </article>
-    <article class="spiel" data-allein>
+    <article class="spiel" data-spiel="wort" data-allein>
       <a class="bild" href="/wort-des-tages.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/wort-des-tages.svg" alt="" width="1000" height="480" loading="lazy" decoding="async"></a>
       <div class="text">
         <h2>Wort des Tages</h2>
@@ -228,9 +230,10 @@
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/wort-des-tages.html" data-game-name="Wort des Tages">Spielen</a>
+        <button class="knopf blau" data-online>Duell</button>
       </div>
     </article>
-    <article class="spiel" data-allein>
+    <article class="spiel" data-spiel="bruecke" data-allein>
       <a class="bild" href="/wortbruecke.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/wortbruecke.svg" alt="" width="1000" height="480" loading="lazy" decoding="async"></a>
       <div class="text">
         <h2>Wortbrücke</h2>
@@ -239,6 +242,79 @@
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/wortbruecke.html" data-game-name="Wortbrücke">Spielen</a>
+        <button class="knopf blau" data-online>Duell</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="racer" data-allein>
+      <a class="bild" href="/neon-racer.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/neon-racer.svg" alt="" width="1000" height="560" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Neon Racer</h2>
+        <p class="wer">Online zu zweit</p>
+        <p>Fahre weiter und sammle mehr Resonanzen.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-racer.html" data-game-name="Neon Racer">Spielen</a>
+        <button class="knopf blau" data-online>Duell</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="sprung" data-allein>
+      <a class="bild" href="/neon-jump.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/neon-jump.svg" alt="" width="1000" height="560" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Neon Jump · Klassiker</h2>
+        <p class="wer">Online zu zweit</p>
+        <p>Wer schafft die drei Lichtschienen und das Portal schneller?</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-jump.html" data-game-name="Neon Jump · Klassiker">Spielen</a>
+        <button class="knopf blau" data-online>Duell</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="park" data-allein>
+      <a class="bild" href="/neon-park.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/neon-park.svg" alt="" width="1000" height="560" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Neon-Park</h2>
+        <p class="wer">Online zu zweit</p>
+        <p>Erlebt die Fahrgeschäfte zusammen und zeigt euch den Weg.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-park.html" data-game-name="Neon-Park">Spielen</a>
+        <button class="knopf blau" data-online>Koop</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="wildnis" data-allein>
+      <a class="bild" href="/neon-wildnis.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/neon-wildnis.svg" alt="" width="1000" height="560" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Neon Wildnis</h2>
+        <p class="wer">Online zu zweit</p>
+        <p>Sammelt Rohstoffe und übersteht gemeinsam die Nacht.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-wildnis.html" data-game-name="Neon Wildnis">Spielen</a>
+        <button class="knopf blau" data-online>Koop</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="dungeon" data-allein>
+      <a class="bild" href="/neon-dungeon.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/neon-dungeon.svg" alt="" width="1000" height="560" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Neon Dungeon</h2>
+        <p class="wer">Online zu zweit</p>
+        <p>Kämpft zusammen durch die Katakomben.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-dungeon.html" data-game-name="Neon Dungeon">Spielen</a>
+        <button class="knopf blau" data-online>Koop</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="zusammen">
+      <a class="bild" href="/neon-zusammen.html" tabindex="-1" aria-hidden="true"><img src="/assets/tempel-zwei/cover-v1.webp" alt="" width="1000" height="560" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Tempel · Klassiker</h2>
+        <p class="wer">Online zu zweit</p>
+        <p>Löst die vier Kammern mit Feuer und Wasser.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-zusammen.html" data-game-name="Tempel · Klassiker">Spielen</a>
+        <button class="knopf blau" data-online>Koop</button>
       </div>
     </article>
   </main>
@@ -246,7 +322,7 @@
   <div class="nebenbei">
     <p>Klappt online etwas nicht? <button id="netCheck" class="leise" type="button" hidden>Verbindung prüfen</button></p>
     <p id="netResult" role="status"></p>
-    <p>Ältere Spiele ohne neue Updates: <a href="/neon-wildnis.html">Neon Wildnis</a>, <a href="/neon-park.html">Neon-Park</a>, <a href="/neon-dungeon.html">Neon Dungeon</a>. Deine Spielstände bleiben erhalten.</p>
+
     <p><button class="leise" id="installBtn" type="button" hidden>Arcade als App installieren</button></p>
   </div>
   <div class="cta">
@@ -259,7 +335,7 @@
 <dialog id="anmeldung" aria-label="Anmelden"><div><span class="marke" aria-hidden="true">aban <span>Arcade</span></span><div class="tafel"></div></div></dialog>
 <dialog id="blatt" aria-label="Zusammen spielen"></dialog>
 
-<script src="/js/arcade.js?v=2713"></script>
+<script src="/js/arcade.js?v=2812"></script>
 <script>
 // App installieren
 (function(){

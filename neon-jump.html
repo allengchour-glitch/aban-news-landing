@@ -72,7 +72,7 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/parcours.css?v=219747684be2">
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=2812"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
 <script src="/js/arcade-licht.js?v=75d7836ac866"></script>
@@ -654,7 +654,15 @@ function startGame(coop){
   if(IS_MOBILE)touchEl.style.display="block";
   musSync();}
 function showBest(){var b=bestT();document.getElementById("best2").textContent=b>0?("🏆 Beste Zeit L1: "+b+"s"):"";}
-function finish(win){document.getElementById("retryBtn").classList.add("hide");document.getElementById("railHud").classList.add("hide");setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;won=win;musSync();shake=win?0.4:0.6;touchEl.style.display="none";var _wp=document.getElementById("waitP");if(_wp)_wp.classList.add("hide");
+window.duellStopp=function(){setPaused(true);};
+window.duellStart=function(){
+  document.getElementById("over").style.setProperty("display","none","important");
+  curLvl=0;
+  startGame(false);
+  setInterval(function(){if(running)window.duellStand({zahl:railState.count,wert:0});},500);
+};
+function finish(win){
+  window.duellStand?.({zahl:railState.count,wert:win?100000000-Math.round(elapsed*100):-1,ende:true});document.getElementById("retryBtn").classList.add("hide");document.getElementById("railHud").classList.add("hide");setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;won=win;musSync();shake=win?0.4:0.6;touchEl.style.display="none";var _wp=document.getElementById("waitP");if(_wp)_wp.classList.add("hide");
   if(win){for(var gi=0;gi<FXC.goal.length;gi++)spawnRing(goalX,goalY+1,FXC.goal[gi],0.7,4+gi*1.1);} // Ziel: bunter Feier-Puls
   var secs=Math.floor(elapsed);
   if(win){var stars=(coins>=coinMeshes.length?"⭐⭐⭐":(deaths===0?"⭐⭐":"⭐"));

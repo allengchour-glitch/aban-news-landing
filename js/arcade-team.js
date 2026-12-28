@@ -13,9 +13,17 @@
     "/js/vendor/peerjs.min.js",
     "/js/mp.js?v=duo5",
     "/js/minispiele-mix/catalog.js?v=10ac4388224f",
-    "/js/koop-wechsel.js?v=5",
+    "/js/koop-wechsel.js?v=6",
   ];
   const SPIELE = [
+    [/^\/neon-zusammen(\.html)?$/, "zusammen"],
+    [/^\/neon-dungeon(\.html)?$/, "dungeon"],
+    [/^\/neon-wildnis(\.html)?$/, "wildnis"],
+    [/^\/neon-park(\.html)?$/, "park"],
+    [/^\/neon-jump(\.html)?$/, "sprung"],
+    [/^\/neon-racer(\.html)?$/, "racer"],
+    [/^\/wortbruecke(\.html)?$/, "bruecke"],
+    [/^\/wort-des-tages(\.html)?$/, "wort"],
     [/^\/lebenspfad(\.html)?$/, "lebenspfad"],
     [/^\/traumhaus(\.html)?$/, "traumhaus"],
     [/^\/tempel-kampagne(\.html)?$/, "tempel"],
