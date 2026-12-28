@@ -1,0 +1,240 @@
+{
+ "id": "gid://shopify/Product/15522128068993",
+ "title": "Jieshi 3-in-1 Saug- und Wischroboter",
+ "handle": "jieshi-3-in-1-saug-und-wischroboter-610600",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "sort-staubsauger-saugroboter",
+  "sort-staubsauger-zubehoer",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der intelligente Jieshi Saug- und Wischroboter vereint drei Funktionen in einem Gerät und nimmt dir die Hausarbeit ab. Dieses Haushaltsgerät ist ideal für Flächen von 90 bis 120 Quadratmetern und bietet eine Reinigungszeit von 61 bis 120 Minuten pro Ladung. Die Bedienung erfolgt bequem über eine Fernbedienung, was eine einfache Steuerung ermöglicht. Erhältlich in klassischem Weiss oder Schwarz, fügt sich dieser Roboter nahtlos in jedes Zuhause ein. Mit seinem 300ml Fassungsvermögen ist er bereit für den täglichen Einsatz.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Drei-in-eins-Funktion: Saugen, Wischen und Kehren</li>\n<li>Fernbedienung für einfache Steuerung</li>\n<li>Akkulaufzeit von 61 bis 120 Minuten</li>\n<li>Für Flächen von 90 bis 120 Quadratmetern geeignet</li>\n<li>Erhältlich in Weiss und Schwarz</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17971499270529",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799757558151",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799757590919",
+     "name": "Schwarz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649427833223",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799757623687",
+     "name": "D502 Recharge Englisch Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799757656455",
+     "name": "D502 Wiederaufladbar Chinesisch Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799757689223",
+     "name": "D502 Wiederaufladbar Englisch Schwarz"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948112937351",
+   "title": "Weiss / D502 Recharge Englisch Weiss",
+   "sku": "CJYD206509101AZ",
+   "position": 1,
+   "price": "91.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "D502 Recharge Englisch Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70743913267585"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934461845895",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "73.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948112970119",
+   "title": "Weiss / D502 Wiederaufladbar Chinesisch Weiss",
+   "sku": "CJYD206509102BY",
+   "position": 2,
+   "price": "91.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "D502 Wiederaufladbar Chinesisch Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70743913267585"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934461878663",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "73.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948113002887",
+   "title": "Schwarz / D502 Wiederaufladbar Englisch Schwarz",
+   "sku": "CJYD206509103CX",
+   "position": 3,
+   "price": "132.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "D502 Wiederaufladbar Englisch Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70743913890177"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934461911431",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "107.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

@@ -1,0 +1,398 @@
+{
+ "id": "gid://shopify/Product/15523223404929",
+ "title": "Kinder Smartwatch mit GPS und Videotelefonie",
+ "handle": "kinder-smartwatch-mit-gps-und-videotelefonie-616576",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-kinder-baby",
+  "kategorie-uhr",
+  "menue-kern-0906",
+  "sort-kinder-baby",
+  "sort-smartwatches",
+  "sort-smartwatches-gps",
+  "sort-smartwatches-kinder",
+  "such-smartband",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Uhren",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Die Kinder Smartwatch ist der ideale Begleiter für dein Kind. Mit einem 1,44 Zoll grossen Bildschirm und einem robusten Gehäuse aus Silikon, PC und ABS-Spritzguss ist sie perfekt für den Alltag kleiner Abenteurer geeignet. Die Uhr ist in den Farben Blau, Rot und Pink erhältlich.</p><p>Die Smartwatch verfügt über eine GPS-Ortungsfunktion, die es dir ermöglicht, den Standort deines Kindes jederzeit zu verfolgen. Dank der Videotelefonie-Funktion bleibst du zudem immer in Kontakt. Weitere praktische Funktionen sind eine Kamera, Schrittzählung und Wasserdichtigkeit.</p><h3>Das zeichnet es aus</h3><ul>\n<li>GPS-Ortung</li>\n<li>Videotelefonie</li>\n<li>Kamera</li>\n<li>Schrittzähler</li>\n<li>Wasserdicht</li>\n<li>700 mAh Akkukapazität</li>\n<li>Erhältlich in Blau, Rot und Pink</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 173 g</li>\n<li>\n<strong>Bildschirmgrösse:</strong> 1.44 Zoll</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17972821393793",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624988742023",
+     "name": "GPS Fremdsprache Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624988774791",
+     "name": "GPS Fremdsprache Rot"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624988807559",
+     "name": "GPS Fremdsprache Pink"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624988840327",
+     "name": "China-Version Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624988873095",
+     "name": "China-Version Rot"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624988905863",
+     "name": "China-Version Pink"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67801685131655",
+   "title": "GPS Fremdsprache Blau",
+   "sku": "CJYD200158701AZ",
+   "position": 1,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "GPS Fremdsprache Blau"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70759530496385"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789758488967",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 193.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801685164423",
+   "title": "GPS Fremdsprache Rot",
+   "sku": "CJYD200158702BY",
+   "position": 2,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "GPS Fremdsprache Rot"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843064324487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789758521735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 193.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801685197191",
+   "title": "GPS Fremdsprache Pink",
+   "sku": "CJYD200158703CX",
+   "position": 3,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "GPS Fremdsprache Pink"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70759530791297"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789758554503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 193.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801685229959",
+   "title": "China-Version Blau",
+   "sku": "CJYD200158704DW",
+   "position": 4,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "China-Version Blau"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843064357255"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789758587271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 193.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801685262727",
+   "title": "China-Version Rot",
+   "sku": "CJYD200158705EV",
+   "position": 5,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "China-Version Rot"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843064390023"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789758620039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 193.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801685295495",
+   "title": "China-Version Pink",
+   "sku": "CJYD200158706FU",
+   "position": 6,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "China-Version Pink"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843064422791"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789758652807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 193.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

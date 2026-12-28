@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/15511019782529",
+ "title": "Kompakte Kaffeemühle mit Keramikmahlwerk",
+ "handle": "kompakte-kaffeemuhle-mit-keramikmahlwerk-02d029",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "sort-wasserkocher-kaffee-muehlen",
+  "sort-wasserkocher-kaffeemaschinen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese handliche Kaffeemühle ist ideal für den Einsatz zu Hause oder unterwegs. Sie ist kompakt und leicht zu bedienen, perfekt für Kaffeeliebhaber, die frisch gemahlenen Kaffee schätzen. Das präzise Keramikmahlwerk, hergestellt von einem renommierten Hersteller, sorgt für eine lange Lebensdauer und ist weniger anfällig für Abnutzung im Vergleich zu günstigeren Alternativen. Geniesse jederzeit den vollen Geschmack frisch gemahlener Bohnen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Langlebiges Mahlwerk aus Aluminiumoxid-Keramik</li>\n<li>Griff und Mutter aus Kupfer gefertigt</li>\n<li>Kompakte Grösse: 9 x 9 x 17 cm</li>\n<li>Manuelle Bedienung ohne Schrauben</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/sub-kueche\">Küche &amp; Kochen</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17958567838081",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799803367815",
+     "name": "Bohnenmühle"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799803400583",
+     "name": "Japan und Südkorea"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948165267847",
+   "title": "Bohnenmühle",
+   "sku": "CJJJCFCJ00590-Bean grinder",
+   "position": 1,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Bohnenmühle"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70642855903617"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934514176391",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1059.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948165300615",
+   "title": "Japan und Südkorea",
+   "sku": "CJJJCFCJ00590-Japan and South Korea",
+   "position": 2,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Japan und Südkorea"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70642855838081"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934514209159",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.25"
+    },
+    "measurement": {
+     "weight": {
+      "value": 500.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

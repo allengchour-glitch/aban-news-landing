@@ -1,0 +1,156 @@
+{
+ "id": "gid://shopify/Product/15475225821569",
+ "title": "Solarbetriebene 4G Wildtierkamera",
+ "handle": "solarbetriebene-4g-wildtierkamera-610500",
+ "status": "ACTIVE",
+ "tags": [
+  "aufbewahrung",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kamera",
+  "netz-geprueft",
+  "organizer",
+  "rueckhol-0907",
+  "sort-action-sport-wildkameras",
+  "sort-solar",
+  "stecker-bereinigt-2510",
+  "wohnen"
+ ],
+ "productType": "Aufbewahrung & Organizer",
+ "descriptionHtml": "<p>Die solarbetriebene 4G Wildtierkamera ist eine kabellose Überwachungskamera, die speziell für den Einsatz in der Natur entwickelt wurde. Sie eignet sich hervorragend zur Beobachtung von Wildtieren oder zur Überwachung abgelegener Gebiete. Dank des integrierten Solarpanels ist die Kamera energieautark und benötigt keine externe Stromversorgung, was sie besonders flexibel macht. Die 4G-Konnektivität ermöglicht den Fernzugriff auf Aufnahmen und Live-Bilder, sodass du jederzeit und überall informiert bist. Das robuste Kunststoffgehäuse in Tarnfarben fügt sich nahtlos in die natürliche Umgebung ein.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kabellose Überwachung</li>\n<li>Solarbetrieben für Energieautarkie</li>\n<li>4G-Konnektivität für Fernzugriff</li>\n<li>Robustes Kunststoffgehäuse</li>\n<li>Erhältlich in verschiedenen regionalen Editionen (Südostasien, Europa, USA)</li>\n<li>Tarnfarbenes Design</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17914342310273",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12317245964673",
+     "name": "Southeast Asian Edition-4G-3 MP"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12317245997441",
+     "name": "EU-4G-3 MP"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56069898469761",
+   "title": "Southeast Asian Edition-4G-3 MP",
+   "sku": "CJ-CJYD301012101AZ",
+   "position": 1,
+   "price": "79.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Southeast Asian Edition-4G-3 MP"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77777802297735"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425844707713",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "64.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069898502529",
+   "title": "EU-4G-3 MP",
+   "sku": "CJ-CJYD301012102BY",
+   "position": 2,
+   "price": "83.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU-4G-3 MP"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77777802330503"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425844740481",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "67.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

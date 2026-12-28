@@ -1,0 +1,511 @@
+{
+ "id": "gid://shopify/Product/16805109039495",
+ "title": "Elektrischer Rasierer für Ganzkörper",
+ "handle": "elektrischer-rasierer-fur-ganzkorper-617100",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "neuheit",
+  "pflege",
+  "skincare",
+  "sort-sub-bart-rasur",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die tägliche Körperpflege nutzt du einen elektrischen Rasierer, der das Haarentfernungserlebnis vereinfacht. Der Rasierer arbeitet mit USB-Stromversorgung und verfügt über einen gebürsteten Motor. Er ist aus ABS gefertigt und kann für den gesamten Körper eingesetzt werden. Der Kopf des Rasierers ist waschbar, sodass du ihn mit Wasser reinigen kannst.</p><h3>Das zeichnet es aus</h3><ul>\n<li>USB‑Stromversorgung</li>\n<li>Gebürsteter Motor</li>\n<li>Waschbarer Kopf</li>\n<li>ABS‑Konstruktion</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 145 g</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19782873514375",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60195855565191",
+     "name": "Rosa Englisch Dritte Generation"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60195855597959",
+     "name": "Ziying Drei Generationen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60195855630727",
+     "name": "Rosa Englisch Zweite Generation"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60195855663495",
+     "name": "Reis-Englisch Zweite Generation"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60195855696263",
+     "name": "Rosa Drei Generationen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60195855729031",
+     "name": "Lila Drei Generationen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60195855761799",
+     "name": "Chinesisch Rosa Zweite Generation"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60195855794567",
+     "name": "Chinesisch Reis Zweite Generation"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68558627701127",
+   "title": "Rosa Englisch Dritte Generation",
+   "sku": "CJYD217830301AZ",
+   "position": 1,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa Englisch Dritte Generation"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647439688071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511841444231",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558627733895",
+   "title": "Ziying Drei Generationen",
+   "sku": "CJYD217830302BY",
+   "position": 2,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Ziying Drei Generationen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647837720967"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511841476999",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558627766663",
+   "title": "Rosa Englisch Zweite Generation",
+   "sku": "CJYD217830303CX",
+   "position": 3,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa Englisch Zweite Generation"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647439393159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511841509767",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558627799431",
+   "title": "Reis-Englisch Zweite Generation",
+   "sku": "CJYD217830304DW",
+   "position": 4,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Reis-Englisch Zweite Generation"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647837753735"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511841542535",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558627832199",
+   "title": "Rosa Drei Generationen",
+   "sku": "CJYD217830305EV",
+   "position": 5,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa Drei Generationen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647439720839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511841575303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558627864967",
+   "title": "Lila Drei Generationen",
+   "sku": "CJYD217830306FU",
+   "position": 6,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lila Drei Generationen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647439917447"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511841608071",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558627897735",
+   "title": "Chinesisch Rosa Zweite Generation",
+   "sku": "CJYD217830307GT",
+   "position": 7,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Chinesisch Rosa Zweite Generation"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647439819143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511841640839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558627930503",
+   "title": "Chinesisch Reis Zweite Generation",
+   "sku": "CJYD217830308HS",
+   "position": 8,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Chinesisch Reis Zweite Generation"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647837786503"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511841673607",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

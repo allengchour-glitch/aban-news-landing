@@ -1,0 +1,212 @@
+{
+ "id": "gid://shopify/Product/16613847368071",
+ "title": "WLAN-Router",
+ "handle": "wlan-router-91ee9e",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "auswahl-nachgeruestet",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "sort-netzwerk",
+  "tech",
+  "trend"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<p>Für eine stabile Internetverbindung zu Hause ist dieser WLAN-Router eine gute Wahl. Er unterstützt eine Übertragungsrate von 300 Mbit/s und verfügt über eine Firewall-Funktion für deine Sicherheit. Der Router arbeitet im 2.4G-Frequenzbereich und entspricht dem Standard IEEE802.11b/g/n. Seine kompakten Masse betragen 119 x 116 x 20 mm.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Unterstützt Android-Plattformen</li>\n<li>Inklusive Netzwerkkabel und Adapter</li>\n<li>Einfache Einrichtung mit Anleitung</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 364 g</li>\n<li>\n<strong>Masse:</strong> 119 × 116 × 20</li>\n</ul>\n</div>\n\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n📖 <strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/ratgeber/netzwerk-test-und-wlan-optimieren\">Netzwerk Test und WLAN optimieren für Zuhause</a>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19566055358855",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58420573634951",
+     "name": "6 Vorlagen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58420573667719",
+     "name": "Internationale Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58420573700487",
+     "name": "5 Vorlagen"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67660581142919",
+   "title": "6 Vorlagen",
+   "sku": "CJXFLPJY00196-6 templates",
+   "position": 1,
+   "price": "93.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "6 Vorlagen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77506107539847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69645206225287",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "55.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 390.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67675534197127",
+   "title": "Internationale Version",
+   "sku": "CJXFLPJY00196-International version",
+   "position": 2,
+   "price": "68.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Internationale Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77506107572615"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69660266627463",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.49"
+    },
+    "measurement": {
+     "weight": {
+      "value": 390.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67675534229895",
+   "title": "5 Vorlagen",
+   "sku": "CJXFLPJY00196-5 templates",
+   "position": 3,
+   "price": "87.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "5 Vorlagen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77506107605383"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69660266660231",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 390.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

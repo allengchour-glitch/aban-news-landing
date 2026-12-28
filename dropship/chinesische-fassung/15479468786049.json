@@ -1,0 +1,457 @@
+{
+ "id": "gid://shopify/Product/15479468786049",
+ "title": "Smartwatch für Senioren mit GPS",
+ "handle": "smartwatch-fur-senioren-mit-gps-600700",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kategorie-uhr",
+  "netz-geprueft",
+  "rueckhol-0907",
+  "sort-smartwatches",
+  "sort-smartwatches-gps",
+  "such-smartband",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Uhren",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese Smartwatch wurde speziell für die Bedürfnisse älterer Menschen entwickelt und bietet eine Reihe nützlicher Funktionen in einem eleganten Design. Das 1,54 Zoll grosse Display sorgt für gute Lesbarkeit. Dank GPS-Positionierung können Angehörige den Standort jederzeit nachverfolgen, was im Falle eines Verlusts oder in Notfällen zusätzliche Sicherheit bietet. Das Gehäuse besteht aus robustem ABS-Material, kombiniert mit einem bequemen Silikonarmband.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Präzise GPS-Ortung</li>\n<li>Messung von Herzfrequenz</li>\n<li>Temperaturmessung</li>\n\n<li>Robustes ABS-Gehäuse mit Silikonarmband</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17919280480641",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58642319540615",
+     "name": "8521 Elegant Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642319573383",
+     "name": "8541 Elegant Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642319606151",
+     "name": "Elegant Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642319638919",
+     "name": "8910WIFI Version Elegant Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642319671687",
+     "name": "Overseas 8541 Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642319704455",
+     "name": "Overseas 8910 Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642319737223",
+     "name": "Schwarz"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67814726533511",
+   "title": "8521 Elegant Schwarz",
+   "sku": "CJYD246356902BY",
+   "position": 1,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "8521 Elegant Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70344663433601"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803758715271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 185.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814726566279",
+   "title": "8541 Elegant Schwarz",
+   "sku": "CJYD246356903CX",
+   "position": 2,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "8541 Elegant Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70344663531905"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803758748039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 185.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814726599047",
+   "title": "Elegant Schwarz",
+   "sku": "CJYD246356904DW",
+   "position": 3,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Elegant Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70344663499137"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803758780807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.43"
+    },
+    "measurement": {
+     "weight": {
+      "value": 185.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814726631815",
+   "title": "8910WIFI Version Elegant Schwarz",
+   "sku": "CJYD246356905EV",
+   "position": 4,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "8910WIFI Version Elegant Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70344663564673"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803758813575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 185.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814726664583",
+   "title": "Overseas 8541 Schwarz",
+   "sku": "CJYD246356906FU",
+   "position": 5,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Overseas 8541 Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70344663302529"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803758846343",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 185.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814726697351",
+   "title": "Overseas 8910 Schwarz",
+   "sku": "CJYD246356907GT",
+   "position": 6,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Overseas 8910 Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70344663400833"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803758879111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.85"
+    },
+    "measurement": {
+     "weight": {
+      "value": 185.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814726730119",
+   "title": "Schwarz",
+   "sku": "CJYD246356908HS",
+   "position": 7,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70344663269761"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803758911879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.75"
+    },
+    "measurement": {
+     "weight": {
+      "value": 185.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

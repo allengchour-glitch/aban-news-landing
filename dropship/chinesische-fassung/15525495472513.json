@@ -1,0 +1,607 @@
+{
+ "id": "gid://shopify/Product/15525495472513",
+ "title": "USB-Mixer für unterwegs",
+ "handle": "usb-mixer-fur-unterwegs-208768",
+ "status": "ACTIVE",
+ "tags": [
+  "aufbewahrung",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "neuheit",
+  "organizer",
+  "sort-haushaltsgeraete",
+  "sort-kuechengeraete",
+  "sort-mixer-entsafter-mixer",
+  "sort-mixer-entsafter-zerkleinerer",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Aufbewahrung & Organizer",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser USB-Mixer bereitet dir frische Säfte oder Smoothies zu, wo immer du bist. Er hat eine Kapazität von 450 ml und wird mit 7,4 V betrieben. Der Motor erreicht eine Drehzahl von 12000 U/min (ohne Last). Die Klingen aus USU304-Stahl mit 12 Messern zerkleinern Zutaten schnell. Der Mixer besteht aus PC-Kunststoff und hat eine Akkukapazität von 1500 mAh. Im Lieferumfang ist ein Kunststoff-Mixer enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>450 ml Fassungsvermögen</li>\n<li>Drei Geschwindigkeitsstufen einstellbar</li>\n<li>Akkuanzeige und Schnellladefunktion</li>\n<li>Motor mit 12000 U/min</li>\n<li>12 Klingen aus USU304-Stahl</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 530 g</li>\n<li>\n<strong>Leistung:</strong> 50W</li>\n<li>\n<strong>Spannung:</strong> 7.4V</li>\n<li>\n<strong>Fassungsvermögen:</strong> 450ml</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17975892214145",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58676682162567",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676682195335",
+     "name": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676682228103",
+     "name": "Violett"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19633899012487",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58676682260871",
+     "name": "12 Klingen, Doppelakku 1500 mAh"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676682293639",
+     "name": "12 Klingen, 1500 mAh, chinesische Ausführung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676682326407",
+     "name": "8 Klingen, Akku 1300 mAh"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67841180991879",
+   "title": "Weiss / 12 Klingen, Doppelakku 1500 mAh",
+   "sku": "CJYD204306501AZ",
+   "position": 1,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "12 Klingen, Doppelakku 1500 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882897727879"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835349033351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841181024647",
+   "title": "Weiss / 12 Klingen, 1500 mAh, chinesische Ausführung",
+   "sku": "CJYD204306502BY",
+   "position": 2,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "12 Klingen, 1500 mAh, chinesische Ausführung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882897727879"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835349066119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841181057415",
+   "title": "Weiss / 8 Klingen, Akku 1300 mAh",
+   "sku": "CJYD204306503CX",
+   "position": 3,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "8 Klingen, Akku 1300 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882897727879"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835349098887",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841181090183",
+   "title": "Grün / 12 Klingen, Doppelakku 1500 mAh",
+   "sku": "CJYD204306504DW",
+   "position": 4,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "12 Klingen, Doppelakku 1500 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882897793415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835349131655",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841181122951",
+   "title": "Grün / 12 Klingen, 1500 mAh, chinesische Ausführung",
+   "sku": "CJYD204306505EV",
+   "position": 5,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "12 Klingen, 1500 mAh, chinesische Ausführung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882897793415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835349164423",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841181155719",
+   "title": "Grün / 8 Klingen, Akku 1300 mAh",
+   "sku": "CJYD204306506FU",
+   "position": 6,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "8 Klingen, Akku 1300 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882897793415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835349197191",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841181188487",
+   "title": "Violett / 12 Klingen, Doppelakku 1500 mAh",
+   "sku": "CJYD204306507GT",
+   "position": 7,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Ausführung",
+     "value": "12 Klingen, Doppelakku 1500 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882897858951"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835349229959",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841181221255",
+   "title": "Violett / 12 Klingen, 1500 mAh, chinesische Ausführung",
+   "sku": "CJYD204306508HS",
+   "position": 8,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Ausführung",
+     "value": "12 Klingen, 1500 mAh, chinesische Ausführung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882897858951"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835349262727",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841181254023",
+   "title": "Violett / 8 Klingen, Akku 1300 mAh",
+   "sku": "CJYD204306509IR",
+   "position": 9,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Ausführung",
+     "value": "8 Klingen, Akku 1300 mAh"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882897858951"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835349295495",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

@@ -1,0 +1,278 @@
+{
+ "id": "gid://shopify/Product/15480284512641",
+ "title": "Ferngesteuerter Musik-Hund",
+ "handle": "ferngesteuerter-musik-hund-621000",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "gadgets",
+  "kat-haustier",
+  "kat-hunde",
+  "kat-kinder-baby",
+  "kinder",
+  "rc",
+  "rueckhol-0907",
+  "sort-kinder-baby",
+  "sort-spielfahrzeuge",
+  "sort-spielzeug-roboter",
+  "spielzeug",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Spass-Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser interaktive Roboterhund ist ein unterhaltsames Spielzeug für Kinder von 4 bis 6 Jahren. Der Hund reagiert auf Berührungen und Sprachbefehle und führt verschiedene Aktionen aus, untermalt von Musik. Er ist in den Farben Blau und Orange erhältlich.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Reagiert auf Berührung, Stimme und Fernsteuerung</li>\n<li>Spielt Musik und führt Aktionen aus</li>\n<li>Erhältlich in Blau und Orange</li>\n<li>Geeignet für Kinder von 4 bis 6 Jahren</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17920270172545",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58677157822855",
+     "name": "Blau China"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58677157855623",
+     "name": "Orange China"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58677157888391",
+     "name": "Blau England"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58677157921159",
+     "name": "Orange England"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67841815183751",
+   "title": "Blau China",
+   "sku": "CJYD212597901AZ",
+   "position": 1,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau China"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348380340609"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836297372039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 580.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841815216519",
+   "title": "Orange China",
+   "sku": "CJYD212597902BY",
+   "position": 2,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Orange China"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348380176769"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836297404807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 580.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841815249287",
+   "title": "Blau England",
+   "sku": "CJYD212597903CX",
+   "position": 3,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau England"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348380275073"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836297437575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 580.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841815282055",
+   "title": "Orange England",
+   "sku": "CJYD212597904DW",
+   "position": 4,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Orange England"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348380045697"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836297470343",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 580.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

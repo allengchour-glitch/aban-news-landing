@@ -1,0 +1,3121 @@
+{
+ "id": "gid://shopify/Product/15449426100609",
+ "title": "3-in-1 Hunde Trinkflasche mit Futterbox & Müllbeutel",
+ "handle": "3-in-1-hunde-trinkflasche-mit-futterbox-mullbe-b9d536",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "flasche",
+  "kat-haustier",
+  "kat-hunde",
+  "mengenrabatt-a",
+  "muellbeutel",
+  "neu",
+  "rueckhol-0907",
+  "sort-haustier",
+  "sort-hunde",
+  "sort-tier-naepfe",
+  "sort-tier-naepfe-faltbar",
+  "text-optimiert-2026",
+  "trend",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Haushalt & Wohnen",
+ "descriptionHtml": "<p>Die praktische 3-in-1 Hunde Trinkflasche vereint Wasserbecher, Futterbox und Müllbeutel. Sie ist kompakt, leicht und ideal für Outdoor-Ausflüge oder Reisen.</p><h3>Deine Vorteile</h3><ul>\n<li>3-fach Funktion: Trinkflasche, Futterbox und Müllbeutel im Set</li>\n<li>Leicht und portable Design für Hunde und Halter</li>\n<li>Verfügt über 300ml oder 500ml Wasserfassungsvariante</li>\n<li>Material: ABS-Kunststoff, farbig in Blau, Gelb, Grün und Rosa</li>\n<li>Leicht zu reinigen und einfach in der Handhabung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17881088164225",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369683841",
+     "name": "Rosa 2 Stile, 500 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369716609",
+     "name": "Blau-300 ml Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369749377",
+     "name": "Blau-500 ml Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369782145",
+     "name": "Rosa, 300 ml Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369814913",
+     "name": "Pink, 500 ml Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369847681",
+     "name": "Grün-300 ml Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369880449",
+     "name": "Grün-500 ml Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369913217",
+     "name": "Gelb-300 ml Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369945985",
+     "name": "Gelb-500 ml Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034369978753",
+     "name": "Grün · 2 Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370011521",
+     "name": "Grün-Blau Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370044289",
+     "name": "Grün-Gelb Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370077057",
+     "name": "Grün-Pink Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370109825",
+     "name": "Blau · 2 Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370142593",
+     "name": "Blau-Gelb Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370175361",
+     "name": "Blau-Pink Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370208129",
+     "name": "Gelb · 2 Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370240897",
+     "name": "Gelb-Pink Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370273665",
+     "name": "Pink · 2 Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370306433",
+     "name": "Grün · 3 Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370339201",
+     "name": "Grün · 2 Stück Gelb-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370371969",
+     "name": "Grün, 2 Stück Pink, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370404737",
+     "name": "Grün-Blau · 2 Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370437505",
+     "name": "Grün-Blau-Gelb-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370470273",
+     "name": "Grün / Blau / Pink, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370503041",
+     "name": "Grün-Gelb · 2 Stück.-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370535809",
+     "name": "Grün-Pink-Gelb-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370568577",
+     "name": "Grün-Pink · 2 Stück.-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370601345",
+     "name": "Blau · 3 Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370634113",
+     "name": "Blau · 2 Stück Gelb-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370666881",
+     "name": "Blau, 2 Stück Pink, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370699649",
+     "name": "Blau-Gelb · 2 Stück.-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370732417",
+     "name": "Blau-Pink-Gelb-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370765185",
+     "name": "Blau-Pink · 2 Stück.-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370797953",
+     "name": "Gelb · 3 Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370830721",
+     "name": "Gelb, 2 Stück Pink, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370863489",
+     "name": "Pink, 2 Stück Gelb, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370896257",
+     "name": "Pink · 3 Stück-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370929025",
+     "name": "Grün, 2 Stück Blau, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370961793",
+     "name": "Grün, 2 Stile, 500 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034370994561",
+     "name": "Grün, 2 Stile, 500 m"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371027329",
+     "name": "Blau-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371060097",
+     "name": "Gelb-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371092865",
+     "name": "Gelb, 2 Stile, 500 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371125633",
+     "name": "Grün-300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371158401",
+     "name": "Grün, 3 Stile, 500 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371191169",
+     "name": "Gelb, 1 Stil, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371223937",
+     "name": "Pink, 3 Stile, 500 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371256705",
+     "name": "Gelb, 3 Stile, 500 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371289473",
+     "name": "Pink, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371322241",
+     "name": "Blau, 1 Stil, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371355009",
+     "name": "Pink, 1 Stil, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371387777",
+     "name": "Grün, 1 Stil, 300 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371420545",
+     "name": "Blau, 3 Stile, 500 ml"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034371453313",
+     "name": "Blau, 2 Stile, 500 ml"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/55881724166529",
+   "title": "Rosa 2 Stile, 500 ml",
+   "sku": "CJ-CJJJCWGY02714-Pink2style-500ml",
+   "position": 1,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa 2 Stile, 500 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997603201",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 482.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724199297",
+   "title": "Blau-300 ml Set",
+   "sku": "CJ-CJJJCWGY02714-Blue-300ml Set",
+   "position": 2,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-300 ml Set"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997635969",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 402.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724232065",
+   "title": "Blau-500 ml Set",
+   "sku": "CJ-CJJJCWGY02714-Blue-500ml Set",
+   "position": 3,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-500 ml Set"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997668737",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 519.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724264833",
+   "title": "Rosa, 300 ml Set",
+   "sku": "CJ-CJJJCWGY02714-Pink-300ml Set",
+   "position": 4,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa, 300 ml Set"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997701505",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.0"
+    },
+    "measurement": {
+     "weight": {
+      "value": 402.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724297601",
+   "title": "Pink, 500 ml Set",
+   "sku": "CJ-CJJJCWGY02714-Pink-500ml Set",
+   "position": 5,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink, 500 ml Set"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997734273",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 512.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724330369",
+   "title": "Grün-300 ml Set",
+   "sku": "CJ-CJJJCWGY02714-Green-300ml Set",
+   "position": 6,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-300 ml Set"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997767041",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.0"
+    },
+    "measurement": {
+     "weight": {
+      "value": 402.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724363137",
+   "title": "Grün-500 ml Set",
+   "sku": "CJ-CJJJCWGY02714-Green-500ml Set",
+   "position": 7,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-500 ml Set"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997799809",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 466.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724395905",
+   "title": "Gelb-300 ml Set",
+   "sku": "CJ-CJJJCWGY02714-Yellow-300ml Set",
+   "position": 8,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb-300 ml Set"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997832577",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 422.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724428673",
+   "title": "Gelb-500 ml Set",
+   "sku": "CJ-CJJJCWGY02714-Yellow-500ml Set",
+   "position": 9,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb-500 ml Set"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997865345",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 497.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724461441",
+   "title": "Grün · 2 Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green 2pcs-300ml",
+   "position": 10,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün · 2 Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997898113",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 348.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724494209",
+   "title": "Grün-Blau Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green blue pcs-300ml",
+   "position": 11,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-Blau Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997930881",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 755.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724526977",
+   "title": "Grün-Gelb Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green yellow pcs-300ml",
+   "position": 12,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-Gelb Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997963649",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.56"
+    },
+    "measurement": {
+     "weight": {
+      "value": 801.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724559745",
+   "title": "Grün-Pink Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green pink pcs-300ml",
+   "position": 13,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-Pink Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233997996417",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 776.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724592513",
+   "title": "Blau · 2 Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue 2pcs-300ml",
+   "position": 14,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau · 2 Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998029185",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.63"
+    },
+    "measurement": {
+     "weight": {
+      "value": 814.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724625281",
+   "title": "Blau-Gelb Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue yellow pcs-300ml",
+   "position": 15,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-Gelb Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998061953",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 860.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724658049",
+   "title": "Blau-Pink Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue pink pcs-300ml",
+   "position": 16,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-Pink Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998094721",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 835.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724690817",
+   "title": "Gelb · 2 Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Yellow 2pcs-300ml",
+   "position": 17,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb · 2 Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998127489",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 906.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724723585",
+   "title": "Gelb-Pink Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Yellow pink pcs-300ml",
+   "position": 18,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb-Pink Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998160257",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 881.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724756353",
+   "title": "Pink · 2 Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Pink 2pcs-300ml",
+   "position": 19,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink · 2 Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998193025",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 856.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724789121",
+   "title": "Grün · 3 Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green 3pcs-300ml",
+   "position": 20,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün · 3 Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998225793",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1044.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724821889",
+   "title": "Grün · 2 Stück Gelb-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green 2pcs yellow-300ml",
+   "position": 21,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün · 2 Stück Gelb-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998258561",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.78"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1149.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724854657",
+   "title": "Grün, 2 Stück Pink, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green 2pcs pink-300ml",
+   "position": 22,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün, 2 Stück Pink, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998291329",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1124.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724887425",
+   "title": "Grün-Blau · 2 Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green blue 2pcs-300ml",
+   "position": 23,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-Blau · 2 Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998324097",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1162.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724920193",
+   "title": "Grün-Blau-Gelb-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green blue yellow-300ml",
+   "position": 24,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-Blau-Gelb-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998356865",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.74"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1208.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724952961",
+   "title": "Grün / Blau / Pink, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green blue pink-300ml",
+   "position": 25,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün / Blau / Pink, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998389633",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1183.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881724985729",
+   "title": "Grün-Gelb · 2 Stück.-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green yellow 2pcs.-300ml",
+   "position": 26,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-Gelb · 2 Stück.-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998422401",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.1"
+    },
+    "measurement": {
+     "weight": {
+      "value": 801.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725018497",
+   "title": "Grün-Pink-Gelb-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green pink yellow-300ml",
+   "position": 27,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-Pink-Gelb-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998455169",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1229.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725051265",
+   "title": "Grün-Pink · 2 Stück.-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green pink 2pcs.-300ml",
+   "position": 28,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-Pink · 2 Stück.-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998487937",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1204.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725084033",
+   "title": "Blau · 3 Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue 3pcs-300ml",
+   "position": 29,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau · 3 Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998520705",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1221.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725116801",
+   "title": "Blau · 2 Stück Gelb-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue 2pcs yellow-300ml",
+   "position": 30,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau · 2 Stück Gelb-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998553473",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.7"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1267.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725149569",
+   "title": "Blau, 2 Stück Pink, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue 2pcs pink-300ml",
+   "position": 31,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau, 2 Stück Pink, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998586241",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1242.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725182337",
+   "title": "Blau-Gelb · 2 Stück.-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue yellow 2pcs.-300ml",
+   "position": 32,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-Gelb · 2 Stück.-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998619009",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1313.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725215105",
+   "title": "Blau-Pink-Gelb-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue pink yellow-300ml",
+   "position": 33,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-Pink-Gelb-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998651777",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1288.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725247873",
+   "title": "Blau-Pink · 2 Stück.-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue pink 2pcs.-300ml",
+   "position": 34,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-Pink · 2 Stück.-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998684545",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.63"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1263.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725280641",
+   "title": "Gelb · 3 Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Yellow 3pcs-300ml",
+   "position": 35,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb · 3 Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998717313",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1359.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725313409",
+   "title": "Gelb, 2 Stück Pink, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Yellow 2pcs pink-300ml",
+   "position": 36,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb, 2 Stück Pink, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998750081",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1334.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725346177",
+   "title": "Pink, 2 Stück Gelb, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Pink 2pcs yellow.-300ml",
+   "position": 37,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink, 2 Stück Gelb, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998782849",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1309.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725378945",
+   "title": "Pink · 3 Stück-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Pink 3pcs-300ml",
+   "position": 38,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink · 3 Stück-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998815617",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1284.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725411713",
+   "title": "Grün, 2 Stück Blau, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green 2pcs blue.-300ml",
+   "position": 39,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün, 2 Stück Blau, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998848385",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1103.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725444481",
+   "title": "Grün, 2 Stile, 500 ml",
+   "sku": "CJ-CJJJCWGY02714-Green2style-500ml",
+   "position": 40,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün, 2 Stile, 500 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998881153",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 482.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725477249",
+   "title": "Grün, 2 Stile, 500 m",
+   "sku": "CJ-CJJJCWGY02714-Green2style-500m",
+   "position": 41,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün, 2 Stile, 500 m"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998913921",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 482.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725510017",
+   "title": "Blau-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue-300ml",
+   "position": 42,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998946689",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 427.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725542785",
+   "title": "Gelb-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Yellow-300ml",
+   "position": 43,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233998979457",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725575553",
+   "title": "Gelb, 2 Stile, 500 ml",
+   "sku": "CJ-CJJJCWGY02714-Yellow2style-500ml",
+   "position": 44,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb, 2 Stile, 500 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999012225",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 482.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725608321",
+   "title": "Grün-300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green-300ml",
+   "position": 45,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999044993",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725641089",
+   "title": "Grün, 3 Stile, 500 ml",
+   "sku": "CJ-CJJJCWGY02714-Green3style-500ml",
+   "position": 46,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün, 3 Stile, 500 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999077761",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 427.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725673857",
+   "title": "Gelb, 1 Stil, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Yellow1style-300ml",
+   "position": 47,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb, 1 Stil, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999110529",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 475.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725706625",
+   "title": "Pink, 3 Stile, 500 ml",
+   "sku": "CJ-CJJJCWGY02714-Pink3style-500ml",
+   "position": 48,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink, 3 Stile, 500 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999143297",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 427.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725739393",
+   "title": "Gelb, 3 Stile, 500 ml",
+   "sku": "CJ-CJJJCWGY02714-Yellow3style-500ml",
+   "position": 49,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb, 3 Stile, 500 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999176065",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 427.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725772161",
+   "title": "Pink, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Pink-300ml",
+   "position": 50,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999208833",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 444.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725804929",
+   "title": "Blau, 1 Stil, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue1style-300ml",
+   "position": 51,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau, 1 Stil, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999241601",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.21"
+    },
+    "measurement": {
+     "weight": {
+      "value": 415.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725837697",
+   "title": "Pink, 1 Stil, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Pink1style-300ml",
+   "position": 52,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink, 1 Stil, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999274369",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 439.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725870465",
+   "title": "Grün, 1 Stil, 300 ml",
+   "sku": "CJ-CJJJCWGY02714-Green1style-300ml",
+   "position": 53,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün, 1 Stil, 300 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999307137",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725903233",
+   "title": "Blau, 3 Stile, 500 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue3style-500ml",
+   "position": 54,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau, 3 Stile, 500 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999339905",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 427.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881725936001",
+   "title": "Blau, 2 Stile, 500 ml",
+   "sku": "CJ-CJJJCWGY02714-Blue2style-500ml",
+   "position": 55,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau, 2 Stile, 500 ml"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55233999372673",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 482.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}
