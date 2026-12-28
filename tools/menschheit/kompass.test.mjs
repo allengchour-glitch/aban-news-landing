@@ -35,3 +35,12 @@ test('Richtung hinter der Kamera bleibt im Blickfeld',()=>{
   assert.ok(x?p.x*x>195*x:p.y*y>390*y)
  }
 })
+
+test('Stadtfigur hat dieselbe Position und Kennung wie in der Ego-Perspektive',()=>{
+ const p={city:0,art:'figur',x:3.122,z:7.043,y:1.78,boden:.15,a:3.14,k:2,id:34}
+ assert.deepEqual(pruefeOrt(p),{...p,x:3.1,z:7,y:1.8,boden:.2,a:3.1})
+ const ohne={city:0,art:'figur',x:3.1,z:7,y:1.8}
+ assert.deepEqual(pruefeOrt({...p,boden:999,a:NaN,id:'Fremd',k:-1}),ohne)
+ assert.deepEqual(pruefeOrt({...p,art:'karte'}),{...ohne,art:'karte'})
+ assert.deepEqual(auswahl([{nr:1,name:'Ada',ort:p}],0)[0].ort,pruefeOrt(p))
+})
