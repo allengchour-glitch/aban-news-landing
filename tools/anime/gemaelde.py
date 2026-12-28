@@ -49,6 +49,18 @@ def kamera(x=B/2, y=H/2, z=1.0, dreh=0.0, tiefe=None, zug=0.0, schub=(0, 0), wac
     w = math.radians(dreh); px, py = GX-B/2-wackel[0], GY-H/2-wackel[1]; px, py = px*math.cos(w)+py*math.sin(w), -px*math.sin(w)+py*math.cos(w)
     if tiefe is None: return x+px/z, y+py/z
     d = lies(tiefe, x+px/z, y+py/z); zz = z*(1+zug*d); return x+px/zz-schub[0]*d, y+py/zz-schub[1]*d
+def festhalten(winde, m):
+    """Wind ausserhalb der Maske m wirken lassen. Fuer Gesichter immer noetig: sonst schwimmen Braue, Auge und Narbe mit den Haaren mit"""
+    def fest(w):
+        def f(x, y, k): a, b = w(x, y, k); q = 1-np.clip(lies(m, x, y)*1.25, 0, 1); return a*q, b*q
+        return f
+    return tuple(fest(w) for w in winde)
+def messen(winde, punkte):
+    """Groesste Wanderung einzelner Punkte ueber alle acht Windphasen, in Bildpunkten. Augen, Brauen, Mund: unter 0,5"""
+    e = {}
+    for n, (x, y) in punkte.items(): d = np.array([[sum(float(np.ravel(f(np.array([[float(x)]]), np.array([[float(y)]]), k/8)[i])[0]) for f in winde) for i in (0, 1)] for k in range(8)]); e[n] = round(float(np.hypot(*(d.max(0)-d.min(0)))), 1)
+    return e
+def ort(punkt, kam): """Punkt des Gemaeldes -> Punkt auf dem Bildschirm bei dieser Kamera (Woerterbuch mit x, y, z)"""; return (punkt[0]-kam['x'])*kam['z']+B/2, (punkt[1]-kam['y'])*kam['z']+H/2
 def heben(m, dx, dy): return lambda x, y, k: (-dx*lies(m, x, y), -dy*lies(m, x, y))          # Bereich einer Maske verschieben (Kopf nickt)
 def zeige(name, k=0.0, wind=(), staerke=1.0, ref=None, **kam):
     """Ein Gemaelde mit Kamera und Wind rendern. name: Datei in bilder/ oder fertiges Bild"""
