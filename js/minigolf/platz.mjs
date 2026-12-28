@@ -1,17 +1,17 @@
-import {bewohner,siedlung} from './siedlung.mjs';
+import {bewohner,siedlung} from './siedlung.mjs?v=2';
 import {hoehe,schlag,tick} from './physik.mjs?v=2';
 import {farben} from './bild.mjs?v=2';
 const pi=Math.PI;
 export function platz(feld){
  const T=window.THREE;
- const canvas=document.createElement('canvas'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+ const canvas=document.createElement('canvas'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:devicePixelRatio<1.5});
  const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
  const software=debug&&/swiftshader|llvmpipe/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
  feld.replaceChildren(canvas);
  const welt=new T.Scene(),cam=new T.PerspectiveCamera(53,1,.04,80);
  const licht=new T.DirectionalLight(0xffedd1,.72);licht.position.set(5,9,-2);
  welt.add(new T.HemisphereLight(0xfffaff,0xb2c8df,.76),licht);
- renderer.shadowMap.enabled=!software;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ renderer.shadowMap.enabled=!software;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  licht.castShadow=true;licht.shadow.mapSize.set(1024,1024);
  Object.assign(licht.shadow.camera,{left:-9,right:9,bottom:-9,top:9,near:.2,far:26});
  licht.shadow.camera.updateProjectionMatrix();licht.shadow.bias=-.00045;licht.shadow.normalBias=.018;
@@ -35,7 +35,9 @@ export function platz(feld){
   const a=new T.Vector3(u-x,v-y,w-z),m=zyl(o,c,(x+u)/2,(y+v)/2,(z+w)/2,r,a.length());
   m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),a.normalize());return m;
  }
- const werkzeug={T,gruppe,box,stange,schatten,oval,mesh,zyl,quader};
+ // Vier Flächen pro Grashalm, auch aus Bodennähe beidseitig sichtbar.
+ const halm=new T.TetrahedronGeometry(.87);
+ const werkzeug={halm,T,gruppe,box,stange,schatten,oval,mesh,zyl,quader};
  const spieler=bewohner(werkzeug,welt,0,true);
  const {wurzel:figur,rumpf:koerper,kopf,arm}=spieler;
  const leben=siedlung(werkzeug);
@@ -44,14 +46,22 @@ export function platz(feld){
  const marke=mesh(welt,new T.RingGeometry(.29,.326,48),schirm,0,.023,0);
  marke.rotation.x=-pi/2;
  const kugeln=farben.map(c=>oval(welt,c,0,0,0,.175,.175,.175)),schattenBall=oval(welt,schatten,0,0,0,.205,.012,.205);
- const punkte=Array.from({length:27},()=>oval(welt,schirm,0,0,0,.052,.052,.052));
- const spur=Array.from({length:7},()=>oval(welt,schirm,0,0,0,.06,.06,.06));
+ // Zielpunkte und Schweif nutzen dasselbe unbeleuchtete Material.
+ const dots=new T.InstancedMesh(new T.SphereGeometry(1,8,6),schirm,34);
+ const matrix=new T.Matrix4();
+ welt.add(dots);
+ function dot(x,y,z,r){
+  matrix.makeScale(r,r,r).setPosition(x,y,z);
+  dots.setMatrixAt(dots.count++,matrix);
+ }
  const kreis=new T.RingGeometry(.88,1,48);
  const wellen=Array.from({length:4},()=>{
   const m=mesh(welt,kreis,new T.MeshBasicMaterial({transparent:true,depthWrite:false,side:T.DoubleSide}),0,0,0);
   m.rotation.x=-pi/2;return m;
  });
- const sterne=Array.from({length:42},()=>box(welt,gold,0,0,0,.06,.085,.037));
+ const sterne=new T.InstancedMesh(quader,new T.MeshLambertMaterial(),42);
+ const splitter=new T.Object3D(),farbe=new T.Color();
+ welt.add(sterne);
  const brett=gruppe(),neu=[],fahne=gruppe(),rad=gruppe();
  zyl(fahne,weiss,.34,.88,0,.027,1.76);
  const schild=document.createElement('canvas');schild.width=128;schild.height=80;
@@ -74,10 +84,10 @@ export function platz(feld){
  const gruen=new T.MeshLambertMaterial({map:gras,side:T.DoubleSide});
  function eigen(g){neu.push(g);return g}
  function boden(b){
-  const pos=[],uv=[],index=[],reihe=32;
+  const pos=[],uv=[],index=[],reihe=b.berg?32:1;
   for(let i=1;i<b.profil.length;i++){
    const [z0,l0,r0]=b.profil[i-1],[z1,l1,r1]=b.profil[i];
-   const n=Math.ceil((z1-z0)*5);
+   const n=b.berg?Math.ceil((z1-z0)*5):1;
    for(let j=0;j<=n;j++){
     const v=j/n,l=l0+(l1-l0)*v,r=r0+(r1-r0)*v,z=z0+(z1-z0)*v;
     for(let h=0;h<=reihe;h++){
@@ -103,25 +113,26 @@ export function platz(feld){
  }
  let b,letzteZeit,folgen=true,rotor=false;
  // Viele wiederkehrende Teile werden mit einem einzigen Zeichenaufruf pro Material gezeichnet.
+ const farbig=new T.MeshPhongMaterial({shininess:19,specular:0x18171c});
  function buendeln(){
   brett.updateMatrixWorld(true);
   const alle=new Map();
   brett.traverse(m=>{
-   if(!m.isMesh||m.material.transparent||![quader,rohr,rund].includes(m.geometry))return;
-   const k=m.geometry.id+'-'+m.material.id;
+   if(!m.isMesh||m.material.transparent||!m.material.isMeshPhongMaterial||![quader,rohr,rund,halm].includes(m.geometry))return;
+   const k=m.geometry.id;
    if(!alle.has(k))alle.set(k,[]);
    alle.get(k).push(m);
   });
   for(const teile of alle.values()){
    if(teile.length<2)continue;
-   const m=teile[0],gruppe=new T.InstancedMesh(m.geometry,m.material,teile.length);
-   teile.forEach((teil,i)=>{gruppe.setMatrixAt(i,teil.matrixWorld);teil.parent.remove(teil)});
+   const m=teile[0],gruppe=new T.InstancedMesh(m.geometry,farbig,teile.length);
+   teile.forEach((teil,i)=>{gruppe.setMatrixAt(i,teil.matrixWorld);gruppe.setColorAt(i,teil.material.color);teil.parent.remove(teil)});
    gruppe.castShadow=true;brett.add(gruppe);
   }
  }
  function bauen(bahn){
   if(b===bahn){groesse();return}
-  b=bahn;folgen=true;
+  b=bahn;folgen=true;schattenAb=0;
   fahnenzahl.fillStyle='#ca173a';fahnenzahl.fillRect(0,0,128,80);
   fahnenzahl.textAlign='center';fahnenzahl.fillStyle='white';fahnenzahl.font='bold 66px sans-serif';
   fahnenzahl.fillText(b.nr+1,65,64);nummer.needsUpdate=true;
@@ -187,17 +198,29 @@ export function platz(feld){
    for(let i=0;i<laenge*9;i++){
     const t=(i+.5)/(laenge*9),f=.19+.11*Math.cos(i*6.94);
     const X=x+(u-x)*t-(v-z)*f/laenge,Z=z+(v-z)*t+(u-x)*f/laenge;
-    box(brett,i%2?'#73893c':'#87954a',X,.027,Z,.042,.13+.06*Math.sin(4*i),.047).rotation.z=.54*Math.sin(i);
+    mesh(brett,halm,i%2?'#73893c':'#87954a',X,.027,Z,.042,.13+.06*Math.sin(4*i),.047).rotation.z=.54*Math.sin(i);
     if(i%7===0)box(brett,i%3?weiss:gold,X,.132,Z,.064,.043,.055);
    }
   }
   buendeln();
   groesse();
  }
+ let faktor=software?.875:1,w=0,h=0,schattenAb=0,langsamSeit=0,schnellSeit=0;
  function groesse(){
-  const w=feld.clientWidth||1,h=feld.clientHeight||1;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6,Math.sqrt(1150000/(w*h))));
-  renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const breite=feld.clientWidth||1,hoehe=feld.clientHeight||1;
+  const ratio=Math.min(devicePixelRatio,1.6,Math.sqrt(1150000/(breite*hoehe)))*faktor;
+  if(w===breite&&h===hoehe&&renderer.getPixelRatio()===ratio)return;
+  w=breite;h=hoehe;
+  renderer.setDrawingBufferSize(w,h,ratio);
+  cam.aspect=w/h;cam.updateProjectionMatrix();
+ }
+ // Nur im aktiven Spiel messen. Menüpausen und App-Wechsel zählen nicht.
+ function budget(dt,aktiv){
+  if(!aktiv||dt>.3){langsamSeit=schnellSeit=0;return}
+  langsamSeit=dt>.025?langsamSeit+dt:Math.max(0,langsamSeit-2*dt);
+  schnellSeit=dt<.019?schnellSeit+dt:0;
+  if(langsamSeit>.42&&faktor>.75){faktor-=.125;langsamSeit=0;groesse()}
+  else if(schnellSeit>2.5&&faktor<1){faktor+=.125;schnellSeit=0;groesse()}
  }
  function vorschau(pos,aim){
   const k=schlag(b,pos,...aim),liste=[];
@@ -212,7 +235,9 @@ export function platz(feld){
  const punkt=new T.Vector3();
  function male(t,stand,ball,pfad,effekte,spuren,aim,zug,zeit){
   const i=stand.wer,p=stand.balls[i],[x,z]=p.pos,jetzt=performance.now();
-  const dt=Math.min(.1,(jetzt-(letzteZeit||jetzt))/1000);letzteZeit=jetzt;
+  const delta=(jetzt-(letzteZeit||jetzt))/1000;letzteZeit=jetzt;
+  budget(delta,ball||zug||effekte.length);
+  const dt=Math.min(.1,delta);
   const vx=ball?.x??x,vz=ball?.z??z;
   if(folgen||letzterZug!==i||!ball){cx=vx;cz=vz;folgen=false}
   letzterZug=i;
@@ -276,11 +301,15 @@ export function platz(feld){
   marke.visible=!p.aus&&!ball;marke.position.set(vx,hoehe(b,vx,vz)+.028,vz);
   marke.scale.setScalar(1+zug*kraft*.74+.038*Math.cos(t*.006));
   schattenBall.visible=!p.aus;schattenBall.position.set(vx,hoehe(b,vx,vz)+.018,vz);
-  punkte.forEach((m,j)=>{
-   m.visible=!!pfad[j];if(!m.visible)return;
-   m.position.set(...pfad[j]);m.scale.setScalar(.046+.012*Math.sin(t*.009-j*.64));
-  });
-  spur.forEach((m,j)=>{const k=spuren[j];m.visible=!!k;if(k){m.position.set(k[0],k[2]+hoehe(b,k[0],k[1]),k[1]);m.scale.setScalar(.014+j*.011)}});
+  dots.count=0;
+  for(let j=0;j<pfad.length;j++){
+   const p=pfad[j];dot(p[0],p[1],p[2],.046+.012*Math.sin(t*.009-j*.64));
+  }
+  for(let j=0;j<spuren.length;j++){
+   const k=spuren[j];dot(k[0],k[2]+hoehe(b,k[0],k[1]),k[1],.014+j*.011);
+  }
+  dots.visible=dots.count>0;
+  if(dots.visible)dots.instanceMatrix.needsUpdate=true;
   let index=0;
   for(const k of effekte){
    if(!k.anfang||index>=wellen.length)continue;
@@ -296,13 +325,18 @@ export function platz(feld){
    }
   }
   for(;index<wellen.length;index++)wellen[index].visible=false;
-  sterne.forEach((m,j)=>{
-   const k=effekte[j];m.visible=!!k;if(!k)return;
-   const a=(t-k.t)/800;m.material=material(k.c);m.rotation.set(a*8,j,a*12);
+  sterne.count=Math.min(42,effekte.length);
+  sterne.visible=sterne.count>0;
+  for(let j=0;j<sterne.count;j++){
+   const k=effekte[j],a=(t-k.t)/800;
+   splitter.rotation.set(a*8,j,a*12);
    const groesse=(k.art==='loch'?1.85:k.art==='wasser'?1.4:1.14)*Math.max(0,1-a*a);
-   m.scale.set(.06*groesse,(k.art==='bande'?.175:.1)*groesse,.045*groesse);
-   m.position.set(k.x+k.vx*a,hoehe(b,k.x,k.z)+.16+k.h*a*(1-a),k.z+k.vz*a);
-  });
+   splitter.scale.set(.06*groesse,(k.art==='bande'?.175:.1)*groesse,.045*groesse);
+   splitter.position.set(k.x+k.vx*a,hoehe(b,k.x,k.z)+.16+k.h*a*(1-a),k.z+k.vz*a);
+   splitter.updateMatrix();sterne.setMatrixAt(j,splitter.matrix);sterne.setColorAt(j,farbe.set(k.c));
+  }
+  if(sterne.visible){sterne.instanceColor.needsUpdate=true;sterne.instanceMatrix.needsUpdate=true}
+  if(jetzt>=schattenAb){renderer.shadowMap.needsUpdate=true;schattenAb=jetzt+48}
   renderer.render(welt,cam);
   if(zug)return punkt.copy(kugeln[i].position).project(cam);
  }
