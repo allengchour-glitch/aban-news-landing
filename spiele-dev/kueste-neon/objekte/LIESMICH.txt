@@ -1,7 +1,5 @@
-KuesteNeon, Objekte Leitplanke und Tunnelportal (Cloud, 28.12.2026). Einheit cm. In Unreal noch nie geöffnet.
-LEITPLANKE  SM_KN_Leitplanke_8m: Baustein 8 m entlang X, Pfosten alle 266,7 cm, nahtlos aneinander. SM_KN_Leitplanke_Ende: ans Ende der Reihe (bei X = Zahl x 800).
-            Ursprung: Pfostenmitte am Boden. Verkehrsseite: in der Datei -Y, in Unreal nach dem Import voraussichtlich +Y. Pfosten reichen 35 cm in den Boden.
-PORTAL      Mauer, Rahmen, Fels, Gras: alle an denselben Punkt (Strassenmitte, Fahrbahnhöhe). Vorderseite in der Datei -Y, in Unreal voraussichtlich +Y.
-            Öffnung 950 x 520 cm. SM_KN_Tunnelroehre_10m: beginnt 55 cm hinter dem Portalpunkt, Stücke zu 10 m aneinander. SM_KN_Tunnellampe: Decke, Höhe 512 cm, seitlich +-190 cm, alle 5 m.
-FARBEN      Eckpunktfarben «Farbe» MÜSSEN importiert werden (Vertex Color Import: Replace). Mauer, Fels, Beton, Gras: Farbe direkt als Grundfarbe (mit feiner Textur multiplizieren). Zink und Schrauben: Rot-Kanal = Rost (0 bis 1), Grün-Kanal = Schmutz.
-UV          in Metern, je Fläche aus der Hauptrichtung.
+KuesteNeon, Portal Fassung 2 und Leitplanken-Anfang (Cloud, 28.12.2026). Einheit cm. Portal ersetzt das Paket von 0010 (9,5 m) ganz.
+PORTAL: Öffnung 2200 x 700 cm für 20 m Fahrbahn OHNE Randstein. Mauer, Rahmen, Fels, Gras: alle an denselben Punkt (Strassenmitte, Fahrbahnhöhe). Vorderseite in Unreal +Y.
+RÖHRE: SM_KN_Tunnelroehre_10m beginnt 55 cm hinter dem Portalpunkt, Stücke zu 10 m. Gehwegkante innen bei +-1014 cm. LAMPE: Höhe 705 cm, seitlich 0 und +-600 cm, alle 5 m.
+LEITPLANKE_ANFANG: an den ersten Pfosten der Reihe (gleicher Punkt wie das erste Stück). Reihe also: Anfang, Stücke zu 800 cm, Ende.
+FARBEN: Eckpunktfarben auf «Replace». UV in Metern.

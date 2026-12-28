@@ -8,7 +8,7 @@ def stoffe():
         if em: b.inputs['Emission Color'].default_value=(*em,1); b.inputs['Emission Strength'].default_value=st
         b.inputs['Transmission Weight'].default_value=tr; b.inputs['Alpha'].default_value=al; M[n]=x
     m('M_Lack',(.17,.006,.012),.75,.32,1); m('M_Glas',(.012,.016,.018),0,.02,1,al=.66); m('M_Schwarz',(.008,.008,.009),0,.45); m('M_Gitter',(.006,.006,.007),.2,.6); m('M_Licht',(1,1,1),0,.3,0,(1,.98,.95),3); m('M_Ruecklicht',(.5,0,0),0,.3,0,(1,.02,.01),7); m('M_Linse',(.010,.011,.013),0,.6)
-    m('M_Carbon',(.018,.018,.02),.3,.38,.6); m('M_Felge',(.16,.165,.175),.95,.3); m('M_Reifen',(.014,.014,.014),0,.82); m('M_Bremse',(.16,.16,.165),.9,.42); m('M_Sattel',(.42,.012,.010),.1,.3,1); m('M_Innen',(.022,.021,.021),0,.75)
+    m('M_Carbon',(.018,.018,.02),.3,.38,.6); m('M_Felge',(.26,.265,.28),.95,.27); m('M_Reifen',(.014,.014,.014),0,.82); m('M_Bremse',(.16,.16,.165),.9,.42); m('M_Sattel',(.42,.012,.010),.1,.3,1); m('M_Innen',(.022,.021,.021),0,.75)
     return M
 def objekt(name,V,N,F,L,mats,M):
     me=bpy.data.meshes.new(name); me.from_pydata(V.tolist(),[],F.tolist()); 

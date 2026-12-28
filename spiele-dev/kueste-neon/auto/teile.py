@@ -46,7 +46,7 @@ def rad(M,name='Rad',R=.393,b=.29):
     def speiche(a0,a1):
         P=[]
         for i in range(13):
-            t=i/12; r=.050+(Rf-.016-.050)*t; a=a0+(a1-a0)*(t**.75); y=h-.062+.052*t**2.1; w=.0175-.0065*t+.004*max(0,t-.85)/.15; d=.030-.010*t; c,s_=math.cos(a),math.sin(a); T=np.array([-s_,0,c]); P.append([np.array([r*c,y,r*s_])+T*u*w+np.array([0,v*d,0]) for u,v in((-1,-1),(-1,-.25),(-.62,.0),(.62,.0),(1,-.25),(1,-1))])
+            t=i/12; r=.050+(Rf-.016-.050)*t; a=a0+(a1-a0)*(t**.75); y=h-.062+.052*t**2.1; w=.0225-.0070*t+.005*max(0,t-.85)/.15; d=.036-.012*t; c,s_=math.cos(a),math.sin(a); T=np.array([-s_,0,c]); P.append([np.array([r*c,y,r*s_])+T*u*w+np.array([0,v*d,0]) for u,v in((-1,-1),(-1,-.25),(-.62,.0),(.62,.0),(1,-.25),(1,-1))])
         q.zug(P,lambda i:P[i],1)
     for i in range(5): a=pi/2+2*pi*i/5; speiche(a-.20,a-.305); speiche(a+.20,a+.305)
     q.dreh([(.0,h-.050),(.030,h-.050),(.034,h-.054),(.034,h-.060),(.074,h-.066),(.080,h-.074),(.080,h-.13),(.0,h-.13)],1,48)

@@ -26,7 +26,7 @@ def reflektor(q,x):
         P=[(-.040+e,-.058+e),(.040-e,-.040+e),(.040-e,.040-e),(-.040+e,.058-e)]; V=[(x+a,y-.045-t-w,z+b) for w in(0,.0065) for a,b in P]; q.rein(V,[(0,1,2,3),(7,6,5,4)]+[(i,(i+1)%4+0,(i+1)%4+4,i+4) for i in range(4)],l)
 def rost(P,bolzen):
     x,y,z=P.T; n=rausch3(P,.05,1); g=rausch3(P,.35,2); r=.95*smooth(.10,-.01,z+.035*n+.02*g)*(np.hypot(0,y)<.06); streif=smooth(.2,1.6,rausch(np.arctan2(y,x*7)*.35+x*.9,z*.05,.05,2,3))*smooth(.05,.35,z)*smooth(.46,.40,z)*.75; r=np.maximum(r,streif*(np.abs(y)<.056))
-    t=cKDTree(np.array(bolzen)); d,_=t.query(P); r=np.maximum(r,.8*np.exp(-d/.018)*smooth(-.7,.9,n))
+    bolzen=list(bolzen) or [(-.36,yan(Z0+.06),Z0+.06)]; t=cKDTree(np.array(bolzen)); d,_=t.query(P); r=np.maximum(r,.8*np.exp(-d/.018)*smooth(-.7,.9,n))
     for b in bolzen: 
         m=(np.abs(P[:,0]-b[0])<.012)&(z<b[2])&(z>b[2]-.09)&(y<-.05); r[m]=np.maximum(r[m],.45*(1-(b[2]-z[m])/.09)*smooth(-.4,.8,n[m]))
     return np.c_[r,.25+.5*smooth(.3,0,z)+.12*g,0*r]
@@ -37,8 +37,8 @@ def baue():
     # Langlöcher als dunkle Einlagen mit Rand (echtes Loch: durchgehend schwarz)
     A=q.fertig('SM_KN_Leitplanke_8m',[],{},0,32,duck=False) if 0 else None
     o=[]
-    for name,q,xs,st in(('SM_KN_Leitplanke_8m',q,pf,(0,)),('SM_KN_Leitplanke_Ende',None,(0,),(0,))):
-        if q is None: q=B(); pfosten(q,0); stoss(q,0); holm(q,0,.42); 
+    for name,q,xs,st in(('SM_KN_Leitplanke_8m',q,pf,(0,)),('SM_KN_Leitplanke_Ende',None,(0,),(0,)),('SM_KN_Leitplanke_Anfang',None,(),())):
+        if q is None: q=B(); an='Anfang' in name; holm(q,-.42,0) if an else (pfosten(q,0),stoss(q,0),holm(q,0,.42)); [kopf(q,((-1 if an else 1)*.36,yan(Z0+z)-.0002,Z0+z),.0155,.010,1) for z in(.060,.250)]
         b=q.fertig(name,[m.name for m in M],{m.name:m for m in M},0,32,duck=False)
         if '8m' in name:
             for lx in(1.25,3.05,6.6):
@@ -46,7 +46,7 @@ def baue():
         farbe(b,lambda P,xs=xs,st=st:rost(P,bol(xs,st))); o.append(b)
     return o
 if __name__=='__main__':
-    o=baue(); a=sys.argv[-1]
+    o=baue(); a=sys.argv[-1]; from richtung import richten; print('RICHTUNG',richten(o),{k:v[2] for k,v in richten(o,nur_messen=True).items()})
     if a=='aus': ausgabe(o,ORT+'/aus')
     else:
         o[1].location=(8,0,0); studio((900,506),24); m=stoff('asph',(.045,.045,.047),0,.85,bump=.6,skala=90); s=B(); s.kiste((4,-.25,-.02),(9.4,1.3,.05),0); s.fertig('streifen',['a'],{'a':m},duck=False)

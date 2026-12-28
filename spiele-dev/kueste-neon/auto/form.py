@@ -62,7 +62,7 @@ def mulden(X):
     # Schweller zieht unten nach aussen
     y+=.010*np.exp(-((z-.29)/.045)**2)*smooth(.95,.7,x)*smooth(-.9,-.65,x)*(y>.6)
     # Radläufe ausstellen
-    for (wx,wz),R in ((VR,.425),(HR,.432)): y+=.022*np.exp(-((np.hypot(x-wx,z-wz)-R-.01)/.075)**2)*(y>.6)*smooth(.95,.75,z)
+    for (wx,wz),R in ((VR,.414),(HR,.421)): y+=.022*np.exp(-((np.hypot(x-wx,z-wz)-R-.01)/.075)**2)*(y>.6)*smooth(.95,.75,z)
     y[:,0]=0; return np.stack([x,y,z],-1)
 def normalen(X):
     du=np.gradient(X,axis=0); dv=np.gradient(X,axis=1); n=np.cross(du,dv); n/=np.linalg.norm(n,axis=2,keepdims=True)+1e-12

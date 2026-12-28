@@ -8,7 +8,7 @@ def karosserie():
     sv=lambda V:V[:,[0,2]]; fv=lambda V:V[:,[1,2]]; tv=lambda V:V[:,[0,1]]
     nur=lambda f,c:(lambda V:np.where(c(V),f(V),1.0))
     # Radausschnitte
-    for (wx,wz),R in ((VR,.425),(HR,.432)): n.gebiet(nur(lambda V,wx=wx,wz=wz,R=R:np.hypot(V[:,0]-wx,V[:,2]-wz)-R,lambda V:V[:,1]>.60),WEG)
+    for (wx,wz),R in ((VR,.414),(HR,.421)): n.gebiet(nur(lambda V,wx=wx,wz=wz,R=R:np.hypot(V[:,0]-wx,V[:,2]-wz)-R,lambda V:V[:,1]>.60),WEG)
     # Scheiben
     fs=[(1.115,-.6),(1.115,0),(1.10,.32),(1.00,.545),(.93,.625),(.60,.565),(.47,.51),(.445,.32),(.45,0),(.45,-.6)]
     n.gebiet(nur(lambda V:poly(fs,tv(V),.010),lambda V:(V[:,2]>.84)&(V[:,0]>.2)),GLAS)
