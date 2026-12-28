@@ -22723,3 +22723,6 @@ gid://shopify/Product/15496251113857	97->0	Malen nach Zahlen: Skelett am Klavier
 gid://shopify/Product/15496251212161	153->0	Malen nach Zahlen: Kleiner klarer Bach
 gid://shopify/Product/15496251376001	29->0	Tragbares Velo-Scheibenbremsenschloss
 gid://shopify/Product/15496251441537	108->0	Malen nach Zahlen: Dschungelszene
+gid://shopify/Product/15496251507073	172->0	Malen nach Zahlen: Filigrane Brücke
+gid://shopify/Product/15496253899137	9->1	Doppelkopf-Schraubenlose Nägel
+gid://shopify/Product/15496269595009	45->1	Gaming-Set: beleuchtete Tastatur und Maus mit Kabel
