@@ -5808,3 +5808,6 @@
 16849235673479	Farbe:3:3	2026-12-28	leopardenprint-baumwoll-linien-schal-fur-damen-302720
 16849233772935	Farbe:6:6	2026-12-28	split-schal-aus-jacquard-443b31
 16844341313927	Ausführung:2:2+ki	2026-12-28	duftkerzen-set-im-quantum-conjecture-design-642700
+16842231906695	Modell:5:5	2026-12-28	leoparden-print-schal-aus-imitationskaschmir-027392
+16844341379463	Modell:5:5	2026-12-28	cashmere-ahnlicher-blumen-schal-300224
+16824042520967	Ausführung:4:4	2026-12-28	kuhlrucksack-mit-reissverschluss-und-aussentas-630200
