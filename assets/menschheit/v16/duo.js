@@ -18,7 +18,57 @@
   };
   const bar=el("div"), status=el("button","Koop",()=>menu()), eye=el("button","Ego",()=>game?.toggle());
   const land=el("button","Inselhof",()=>game.farm());
-  bar.id="mwLeiste"; bar.append(eye,land,status);
+  const villages=el("button","Dörfer",showVillages);
+  const atlas=el("dialog");atlas.id="mwDoerfer";atlas.setAttribute("aria-label","Dörfer der Hauptinsel");
+  let terrain;
+  function showVillages(){
+    const {orte,plan,hoehe,auto}=game.doerfer();
+    const head=el("header"),title=el("div");
+    title.append(el("small","HAUPTINSEL"),el("h2",orte.length+" von "+plan.length+" Dörfern"));
+    head.append(title,el("button","Schließen",()=>atlas.close()));
+    const map=el("canvas");map.width=600;map.height=490;
+    map.setAttribute("aria-label","Inselkarte mit gegründeten Dörfern und Straßen");
+    const ctx=map.getContext("2d"),X=x=>300+x/9,Y=z=>260+z/9;
+    if(!terrain){
+      for(let j=0;j<490;j+=2)for(let i=0;i<600;i+=2){
+        const h=hoehe((i-300)*9,(j-260)*9);
+        ctx.fillStyle=h< -6?"#103f47":h<0?"#20626a":h<2?"#c5b582":h<10?"#77995e":h<24?"#527954":"#395e48";
+        ctx.fillRect(i,j,2,2);
+      }
+      terrain=ctx.getImageData(0,0,600,490);
+    }else ctx.putImageData(terrain,0,0);
+    ctx.lineJoin="round";ctx.lineCap="round";
+    for(const [size,tint] of [[8,"#443823"],[4,"#ffdc8c"]]){
+      ctx.strokeStyle=tint;ctx.lineWidth=size;ctx.beginPath();
+      for(const [x,z,path] of plan.slice(0,(orte.at(-1)?.id??-1)+1)){
+        ctx.moveTo(X(x-36),Y(z));ctx.lineTo(X(x+36),Y(z));
+        ctx.moveTo(X(path[0][0]),Y(path[0][1]));
+        for(const [a,b] of path)ctx.lineTo(X(a),Y(b));
+      }
+      ctx.stroke();
+    }
+    const list=el("section");
+    function visit(o){atlas.close();game.besuchen(o.index)}
+    plan.forEach(([x,z],id)=>{
+      const o=orte.find(a=>a.id===id);
+      ctx.beginPath();ctx.arc(X(x),Y(z),o?16:5,0,Math.PI*2);
+      ctx.fillStyle=o?"#ffde92":"#fffbdb88";ctx.fill();
+      if(!o)return;
+      ctx.strokeStyle="#163933";ctx.lineWidth=3;ctx.stroke();
+      ctx.fillStyle="#163933";ctx.font="bold 19px system-ui";ctx.textAlign="center";ctx.fillText(id+1,X(x),Y(z)+7);
+      const row=el("button","",()=>visit(o)),text=el("span");
+      text.append(el("b",o.name),el("small",(o.person||"Unbesetzt")+" · "+o.aktiv+"/"+o.hoefe+" Höfe intakt"));
+      row.append(el("strong",String(id+1)),text,el("b","›"));list.append(row);
+    });
+    map.onclick=e=>{
+      const r=map.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*490/r.height;
+      const o=orte.find(a=>Math.hypot(X(plan[a.id][0])-x,Y(plan[a.id][1])-y)<25);
+      if(o)visit(o);
+    };
+    const info=el("p",!auto?"Siedler pausieren. Aktiviere „Siedler“ auf der Inselkarte.":!orte.length?"Die Siedler suchen ihren ersten Dorfplatz. Sobald Nahrung und Baumaterial reichen, ziehen sie los.":"Tippe auf eine Nummer, um das Dorf zu besuchen.");
+    atlas.replaceChildren(head,map,info,list);document.body.append(atlas);atlas.showModal();atlas.scrollTop=0;
+  }
+  bar.id="mwLeiste"; bar.append(eye,land,villages,status);
   const panel=el("dialog"); panel.id="mwRaum";
   let game,openGame,begin,channel,peer,retry,timer,last=0,remote,started=false,dirty=false;
   let label="", other="", boot, server=0, waiting=0, version=0;
@@ -42,6 +92,7 @@
     bar.classList.toggle("mwFuss",parent!==document.body);
     bar.classList.toggle("mwFeuer",!game?.toggle);
     land.hidden=!game?.farm||parent!==document.body||!game.state().world.cities[0]?.frontier;
+    villages.hidden=land.hidden||!game?.doerfer;
     eye.hidden=!game?.toggle;
     eye.textContent=parent===document.body||game?.bach&&api.overhead?"Ego":"Übersicht";
     if(game)O.heim();

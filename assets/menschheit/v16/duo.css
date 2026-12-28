@@ -47,3 +47,18 @@ body.open>#mwLeiste,body.open>#arcadeChat,body:has(#bewohnerBlick[open])>#mwLeis
 @media(max-width:480px){#eingang nav{gap:7px;margin-top:16px}#eingang nav button{min-height:46px;padding-block:9px}#eingang nav small{font-size:12px}}
 #muehlbach.mbStadt #mwLeiste.mwFuss{top:calc(158px + env(safe-area-inset-top))}
 @media(max-height:480px){#muehlbach.mbStadt #mwLeiste.mwFuss{top:112px;right:auto;left:10px}}
+#mwDoerfer{width:min(94vw,430px);max-height:86dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #efd99e;border-radius:24px;padding:0;background:#faf5e8;color:#153833;font:600 15px/1.4 system-ui;box-shadow:0 18px 54px #001f24aa}
+#mwDoerfer::backdrop{background:#071f24aa}
+#mwDoerfer header,#mwDoerfer section button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#mwDoerfer header{position:sticky;top:0;background:#123e39;color:#fff7e5;padding:14px 18px}
+#mwDoerfer h2{margin:0;font:800 24px Georgia,serif}
+#mwDoerfer header small{color:#ffde92;letter-spacing:.16em;font-size:10px}
+#mwDoerfer button{font:inherit;color:inherit;background:#ffffff19;border:1px solid #ffffff55;border-radius:14px;padding:10px;cursor:pointer}
+#mwDoerfer canvas{display:block;width:100%;height:auto;position:static;pointer-events:auto;cursor:pointer;touch-action:pan-y}
+#mwDoerfer p{margin:14px 16px;font-size:14px}
+#mwDoerfer section{display:grid;gap:7px;padding:0 12px 14px}
+#mwDoerfer section button{background:white;border-color:#d3ded0;text-align:left;width:100%}
+#mwDoerfer section span{flex:1}
+#mwDoerfer section small{display:block;color:#45675f;font-size:12px}
+#mwDoerfer strong{display:grid;place-items:center;border-radius:50%;width:34px;height:34px;background:#ffdf99}
+@media(max-height:540px){#mwLeiste:not(.mwFuss){top:26%;gap:3px}#mwLeiste:not(.mwFuss) button{min-height:32px;padding:6px}}
