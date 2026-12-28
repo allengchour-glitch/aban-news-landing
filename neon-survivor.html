@@ -124,7 +124,8 @@ a.btn{text-decoration:none}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script defer src="/js/arcade-chat.js?v=4"></script>
-<script src="/js/arcade-licht.js?v=2a32bb91afd2"></script>
+<script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=75d7836ac866"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
 </head>
 <body>
@@ -292,7 +293,7 @@ var IS_TOUCH=navigator.maxTouchPoints>0; // Mobile: weniger Ambient-Partikel (0.
 var PB=IS_TOUCH?0.55:1;   // Partikel-Budget (mobil ~halbiert, Bloom-freundlich)
 var frame=0;              // Frame-Zähler (Trail-Emission drosseln)
 var renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(W,H);
+renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches?1.35:2)); renderer.setSize(W,H);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.98;renderer.outputEncoding=THREE.sRGBEncoding; /* 1.12 -> 0.98: Akzentfarben verbrannten zu Weiss */
 /* Software-Renderer erkennen (SwiftShader/llvmpipe: Headless-CI, VMs) → teure Optik drosseln (kein IBL, halbe Modell-Pools) */
 var SOFT_GPU=false;
@@ -1661,7 +1662,7 @@ function cb_update(dt){
 // ================= Bloom-Post-Processing (Neon-Glow → "teurer" Look) =================
 var bloomVert="varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}";
 var rtOpt={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter};
-var rtScene=(renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget)?new THREE.WebGLMultisampleRenderTarget(W,H,rtOpt):new THREE.WebGLRenderTarget(W,H,rtOpt);
+var rtScene=(!matchMedia("(pointer:coarse)").matches&&renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget)?new THREE.WebGLMultisampleRenderTarget(W,H,rtOpt):new THREE.WebGLRenderTarget(W,H,rtOpt);
 var bw=Math.max(1,Math.floor(W/2)),bh=Math.max(1,Math.floor(H/2));
 var rtA=new THREE.WebGLRenderTarget(bw,bh,rtOpt),rtB=new THREE.WebGLRenderTarget(bw,bh,rtOpt);
 var qScene=new THREE.Scene(),qCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
@@ -1694,7 +1695,7 @@ function renderBloom(){
   compMat.uniforms.tBase.value=rtScene.texture;compMat.uniforms.tBloom.value=rtA.texture;blit(compMat,null);
   renderer.setRenderTarget(null);
 }
-function resizeBloom(){rtScene.setSize(W,H);bw=Math.max(1,Math.floor(W/2));bh=Math.max(1,Math.floor(H/2));rtA.setSize(bw,bh);rtB.setSize(bw,bh);}
+function resizeBloom(){var k=Math.min(1,renderer.getPixelRatio());rtScene.setSize(Math.round(W*k),Math.round(H*k));bw=Math.max(1,Math.floor(W*k/2));bh=Math.max(1,Math.floor(H*k/2));rtA.setSize(bw,bh);rtB.setSize(bw,bh);}
 
 var shake=0,hitstop=0,running=false,last=performance.now(),hurt=0,hurtEl=document.getElementById("hurt");
 var camZoom=1; /* 1 = normal; <1 näher ran (Debug/QA via __ns.zoom) */
@@ -1767,7 +1768,11 @@ var ambPts=new THREE.Points(ambG,new THREE.PointsMaterial({color:0x5ef2ff,size:0
 var musicPauseState=null,musicRunState=null;
 var wechselBeendet=false;
 addEventListener("koopwechsel",function(){wechselBeendet=true;running=false;muted=true;if(actx)actx.close();renderer.dispose();},{once:true});
-function loop(now){if(wechselBeendet)return;
+var bildTakt;
+function loop(now){
+  if(!bildTakt)bildTakt=window.AbanBildtakt?.(renderer,function(wert){resizeBloom();})||function(){};
+  bildTakt(now);
+if(wechselBeendet)return;
   requestAnimationFrame(loop);
   var dt=Math.max(0,Math.min(0.05,(now-last)/1000)); last=now;
   if(musicPauseState!==paused||musicRunState!==running){musicPauseState=paused;musicRunState=running;}

@@ -90,3 +90,48 @@ html[data-bild] #aban-recht a{color:#fff;text-shadow:0 1px 2px #000;background:#
 #einzeln .card[href="tap-duell.html"]{--motiv:url("/assets/minispiele-mix/tap-duell.svg")}
 #einzeln .card[href="tauziehen.html"]{--motiv:url("/assets/minispiele-mix/tauziehen.svg")}
 #einzeln .card[href="vier-gewinnt.html"]{--motiv:url("/assets/minispiele-mix/vier-gewinnt.svg")}
+
+/* Material und Licht reagieren direkt auf den Spielzustand. */
+html[data-bild=ballon-pump] .balloon{filter:drop-shadow(-4px 6px 4px #50245140) drop-shadow(0 0 10px #fffab7)}
+html[data-bild=ballon-pump] .fillbar>i{box-shadow:inset 0 3px 2px #fff8,inset 0 -3px 3px #7d201f45}
+html[data-bild=ballon-pump] .half:has(.pumpbtn:active) .balloon{filter:drop-shadow(0 0 16px #fff)}
+html[data-bild=drei-gewinnt] #board .cell{background-image:linear-gradient(155deg,#fff9,transparent 55%,#5c7cab24);box-shadow:inset 0 -5px 0 #15355822,0 4px 7px #1232574a}
+html[data-bild=drei-gewinnt] #board .cell.x{background-color:#ffe3da;text-shadow:0 3px #bf432545}
+html[data-bild=drei-gewinnt] #board .cell.o{background-color:#d9f2ff;text-shadow:0 3px #0b5c9645}
+html[data-bild=drei-gewinnt] #board .cell.win{background:#ffe78c;box-shadow:inset 0 0 0 4px #fff3b5,0 0 16px #fda928}
+html[data-bild=farb-klick] .knoepfe .fbtn{background-image:linear-gradient(120deg,transparent 35%,#fff2 36% 42%,transparent 43%),linear-gradient(#fff2,transparent 45%,#0001);box-shadow:inset 0 3px 1px #fff9,inset 0 -5px 1px #24163338,0 4px 5px #38255433}
+html[data-bild=farb-klick] .haelfte.aktiv .zielwort{box-shadow:0 0 0 3px #fff8,0 5px 12px #3a226b33}
+html[data-bild=hoch-tief] .cardrow .card:not(.back){background:radial-gradient(#ad7b3d16 .8px,transparent 1px) 0 0/5px 5px,linear-gradient(135deg,#fff,#ffefd2);box-shadow:inset 0 0 0 4px #fffcf7,inset 0 0 0 6px #ad763c5c,0 6px 0 #82543960,0 10px 18px #59363133}
+html[data-bild=hoch-tief] .cardrow .mid{filter:drop-shadow(0 3px 1px #75442d33)}
+html[data-bild=mathe-duell] .half .question{background:repeating-linear-gradient(transparent 0 17px,#4c8cd319 17px 18px),#fffdf4;border-radius:12px;box-shadow:0 3px 0 #1c436533,inset 4px 0 #f18970}
+html[data-bild=mathe-duell] .answers .ans.right{box-shadow:0 0 0 4px #116245,inset 0 0 0 3px white}
+html[data-bild=mathe-duell] .answers .ans.wrong{box-shadow:0 0 0 4px #9a303a,inset 0 0 0 3px white}
+html[data-bild=maulwurf] .grid .hole.up{box-shadow:inset 0 9px 14px #2c1d10,0 3px 0 #ffdf6b,0 0 14px #fff67a}
+html[data-bild=maulwurf] .grid .hole.bonk{background-image:repeating-conic-gradient(#ffba38 0deg 16deg,#fff7ae 17deg 30deg)}
+html[data-bild=memory] #board .card.matched .back-face{background:linear-gradient(150deg,#fbffd5,#a8f3ca);box-shadow:inset 0 0 0 3px #268954,inset 0 0 0 5px #fff9cd,0 4px 10px #14433350}
+html[data-bild=memory] #board .card.flipped:not(.matched) .back-face{box-shadow:inset 0 0 0 3px #ffd165,0 0 14px #ffd574}
+html[data-bild=punkte-jagd] .field .star::after{content:"";pointer-events:none;position:absolute;inset:-7%;border-radius:50%;background:repeating-conic-gradient(#fff9 0deg 3deg,transparent 3deg 36deg);mask:radial-gradient(transparent 49%,black 52% 63%,transparent 65%)}
+html[data-bild=quiz-buzzer] #buzzers .buzzer{box-shadow:inset 0 3px 0 #fff9,inset 0 -6px #1d183a38,0 6px 8px #17112b42}
+html[data-bild=quiz-buzzer] .scores .active{outline:3px solid #ffcf63;box-shadow:0 0 16px #ffdd74}
+html[data-bild=quiz-buzzer] #answers .ans.correct{box-shadow:inset 0 0 0 3px #0a6949,0 0 12px #69f9b8}
+html[data-bild=reaktions-duell] #arena .pane.armed{background-image:radial-gradient(ellipse at 50% 50%,#f5ffff,#b3cde3)!important}
+html[data-bild=reaktions-duell] #arena .pane.go{background-image:radial-gradient(#bcff87,#4cea79 43%,#19be58)!important}
+html[data-bild=reaktions-duell] .pane.win{background-image:repeating-conic-gradient(#fff2 0deg 10deg,transparent 10deg 20deg)!important}
+html[data-bild=schere-stein-papier] .choices .choice{background-image:linear-gradient(145deg,#fff8,transparent 56%,#de7b232e);border-radius:36% 36% 45% 45%;box-shadow:inset 0 -4px #94421933,0 4px 8px #5c272c30}
+html[data-bild=schere-stein-papier] .revealRow .bighand{filter:drop-shadow(0 6px 3px #582c664d)}
+html[data-bild=simon] #board .pad{background-image:radial-gradient(ellipse at 40% 24%,#fff7,transparent 43%),radial-gradient(transparent 49%,#23145738)}
+html[data-bild=simon] #board .pad.lit{background-image:radial-gradient(#fffe,#fff5 28%,transparent 62%);box-shadow:0 0 0 5px #201044,0 0 26px 7px #fff,inset 0 0 0 6px #fff}
+html[data-bild=tap-duell] .half .bar{background:repeating-linear-gradient(90deg,#384a662b 0 1px,transparent 1px 5%),#fffc;box-shadow:0 0 0 2px #19233b70,inset 0 3px 6px #20366035}
+html[data-bild=tap-duell] .half .bar>i{box-shadow:0 0 6px 2px #560e94a1}
+html[data-bild=tap-duell] .half.pulse .bar{box-shadow:0 0 0 4px #ffe570,0 0 14px white}
+html[data-bild=tauziehen] #track{background:repeating-linear-gradient(120deg,#7a431e 0 2px,#dda657 3px 6px,#ffe197 7px 9px,#b97834 10px 13px);box-shadow:inset 0 4px 4px #fff5,inset 0 -5px 4px #4e270970,0 4px 8px #552b2036}
+html[data-bild=tauziehen] #flag{filter:drop-shadow(0 2px 2px #472614aa)}
+html[data-bild=tauziehen] .pad.held .energy{box-shadow:0 0 0 3px #fff,0 0 12px #ffe874}
+#lobby .heroArt{background:radial-gradient(ellipse at 50% 62%,#ac7cff38,transparent 66%)}
+#stage .stageVisual{background:repeating-conic-gradient(#fff1 0deg 1deg,transparent 1deg 20deg),radial-gradient(ellipse,#923cce4d,transparent 71%)}
+@media(prefers-reduced-motion:no-preference){
+ html[data-bild=punkte-jagd] .star::after{animation:sternfunken .57s ease-out both}
+ html[data-bild=quiz-buzzer] .ans.correct,html[data-bild=mathe-duell] .ans.right,html[data-bild=drei-gewinnt] .cell.win{animation:leuchtsieg .38s ease-out}
+ @keyframes sternfunken{from{transform:scale(.74) rotate(-30deg);opacity:0}to{transform:scale(1.22);opacity:1}}
+ @keyframes leuchtsieg{50%{filter:brightness(1.18);scale:1.035}}
+}

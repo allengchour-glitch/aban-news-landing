@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="abend" x2="0" y2="1"><stop stop-color="#ffda9d"/><stop offset=".65" stop-color="#fff7d9"/><stop offset="1" stop-color="#ee9050"/></linearGradient>
+  <linearGradient id="fluss" x2="0" y2="1"><stop stop-color="#214649"/><stop offset="1" stop-color="#61aca4"/></linearGradient>
+  <g id="bogen"><path d="M0 140V114H160V140H145C135 111 25 111 15 140Z" fill="#673729"/><path d="M9 140Q16 117 80 117T151 140" fill="none" stroke="#f6c990" stroke-width="4"/><path d="M0 114V100M20 114V100M40 114V100M60 114V100M80 114V100M100 114V100M120 114V100M140 114V100M0 103H160" stroke="#6f4830" stroke-width="3"/></g>
+  <g id="reihe"><use href="#bogen"/><use href="#bogen" x="160"/><use href="#bogen" x="320"/><use href="#bogen" x="480"/></g>
+  <g id="dorf"><path d="M0 95V64L20 46 40 64V82H48V53H54V35L61 9 69 35V53H76V63L92 49 115 68V108H0" fill="#346869"/><path d="M11 72H16V80H11ZM24 72H29V80H24ZM59 38H64V47H59ZM89 69H95V76H89Z" fill="#ffd780"/></g>
+ </defs>
+ <path fill="url(#abend)" d="M0 0H640V220H0Z"/><circle cx="421" cy="60" r="51" fill="#fff8d9"/>
+ <path fill="#b3c5ac" d="M0 20L72 37 112 14 238 68 282 41 352 77 475 43 514 64 600 15 640 32V154H0"/>
+ <path fill="#68948a" d="M0 40Q83 15 221 88Q366 120 560 39L640 25V150H0"/>
+ <use href="#dorf" x="12" y="15"/><use href="#dorf" x="510" y="8"/>
+ <path fill="#255152" d="M0 78Q92 94 190 115H418Q591 89 640 65V143H0Z"/>
+ <use href="#reihe"/><path fill="url(#fluss)" d="M0 140H640V220H0Z"/><use href="#reihe" transform="translate(0 255) scale(1 -.82)" opacity=".38"/>
+ <path stroke="#ffe09b" stroke-width="3" d="M8 116H635M378 151H454M399 158H464M394 165H432M405 170H454M426 182H459M375 197H431M391 205H410"/>
+ <path stroke="#94c9ba" stroke-width="2" d="M10 188H133M55 196H89M175 173H239M202 178H281M503 200H565M519 188H615M276 196H321"/>
+ <path stroke="#34565a" stroke-width="3" fill="none" d="M143 25Q153 22 161 31Q168 20 179 21M187 15Q193 15 197 20Q199 14 205 13"/>
+</svg>

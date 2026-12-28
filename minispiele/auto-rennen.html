@@ -91,7 +91,7 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=4f0cd754ff99">
+<link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 </head>
 <body>
 <div id="app">
@@ -384,6 +384,19 @@ var GameLogic = (function(){
     ctx.beginPath();
     ctx.ellipse(0, size*0.44, size*0.46, size*0.13, 0, 0, Math.PI*2);
     ctx.fill();
+    ctx.restore();
+    // Lichtkegel im Asphalt und Rücklichter in der Fahrspur.
+    ctx.save();
+    var licht=ctx.createLinearGradient(size*.36,0,size*2,0);
+    licht.addColorStop(0,"#fff7b679");licht.addColorStop(1,"#fff7b600");
+    ctx.fillStyle=licht;ctx.beginPath();ctx.moveTo(size*.32,0);
+    ctx.lineTo(size*2,-size*.21);ctx.lineTo(size*2,size*.42);
+    ctx.lineTo(size*.32,size*.21);ctx.fill();
+    if(car.p>0 && car.p<1){
+      var spur=ctx.createLinearGradient(-size*1.8,0,-size*.32,0);
+      spur.addColorStop(0,"#ff660000");spur.addColorStop(1,"#ff5a23dc");
+      ctx.fillStyle=spur;ctx.fillRect(-size*1.8,size*.07,size*1.5,2);
+    }
     ctx.restore();
     // Zweisitzer mit Lackkante, Scheibe und hinterleuchteten Felgen.
     ctx.scale(size/60,size/60);

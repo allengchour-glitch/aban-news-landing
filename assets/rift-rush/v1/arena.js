@@ -542,6 +542,26 @@ const Stage = (() => {
       for(const p of [0,.22,.78,1]) vignette.addColorStop(p,p===0 || p===1?'#06062051':'#06062000');
       box(c,vignette,0,0,W,H);
       const r=rng(76543+k);
+      // Pro Arena ein eigener Lichteinfall. Strahlen und Staub bleiben im Kulissen-Cache.
+      const lightX=[960,244,1010,600,227,950,399,842][k];
+      const tint=['#ffeaaa','#50cfff','#ffa83a','#acfaff','#fe94d4','#fff9a4','#ade4de','#cf9bff'][k];
+      const dust=rng(4729+k);
+      c.save();
+      c.globalCompositeOperation='lighter';
+      light(c,lightX,80,350,230,tint+'41');
+      for(let i=0;i<18;i++){
+        const start=lightX+dust()*190-95;
+        const end=start+(640-lightX)*.73+dust()*540-270;
+        const beam=c.createLinearGradient(start,0,end,floor);
+        beam.addColorStop(0,tint+'12');beam.addColorStop(1,tint+'00');
+        c.fillStyle=beam;c.beginPath();c.moveTo(start,0);c.lineTo(start+8,0);
+        c.lineTo(end+14+dust()*80,floor);c.lineTo(end,floor);c.fill();
+      }
+      for(let i=0;i<88;i++){
+        const y=dust()*floor,x=lightX+(dust()-.5)*(190+y*.55)+(640-lightX)*y/floor;
+        box(c,tint+'65',x,y,1+dust()*2,1);
+      }
+      c.restore();
       if(k===0) rail(c);
       light(c,W/2,floor,970,108,bloom);
       c.translate(0,floor); surface(c,k,W,r,true);

@@ -103,7 +103,7 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=4f0cd754ff99">
+<link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -294,6 +294,15 @@
       if(k % 2 === 0) ctx.fillRect(0, y, W, hh);
       y += hh; hh *= 1.3; k++;
     }
+    // Flutlicht streift die Rasenfläche.
+    ctx.save();ctx.scale(W,H);
+    for(const x of [.09,.91]){
+      const beam=ctx.createLinearGradient(x,.1,.5,.74);
+      beam.addColorStop(0,"#fffbd16a");beam.addColorStop(1,"#fffde000");
+      ctx.fillStyle=beam;ctx.beginPath();ctx.moveTo(x-.044,.09);ctx.lineTo(x+.044,.09);
+      ctx.lineTo(1,.75);ctx.lineTo(0,.75);ctx.fill();
+    }
+    ctx.restore();
     /* Strafraum */
     ctx.strokeStyle = 'rgba(255,255,255,0.8)';
     ctx.lineWidth = Math.max(2, W*0.007);
