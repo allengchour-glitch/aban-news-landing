@@ -1,3 +1,11 @@
+# R546 · 28.12.2026 · 22.33 Uhr Zürich · Bestellung #1073
+
+**KAUFZIEL_20261226 erreicht.** #1073 ist der erste Treffer nach 26.12.2026 10.51.30 UTC. Shopify lieferte chronologisch bis einschliesslich 28.12.2026 21.12.03 UTC genau diese eine Bestellung ohne Folgeseite. PAID und SALE SUCCESS über CHF 42.80, kein Test, keine Stornierung oder Erstattung. Keine Zuordnung zu Werbung. Nur diese Wache ist beendet.
+
+**LX1073** · Auf direkten Chat-Auftrag an Claude übergeben. Ein Set mit zehn Teilen, Variante 67879879737735. [Anlage](https://github.com/allengchour-glitch/aban-news-landing/blob/19822eaba5d4eeeb77546794655ad667d8e1114e/dropship/_cj_orders_done.txt#L42) und [Zahlung](https://github.com/allengchour-glitch/aban-news-landing/blob/19822eaba5d4eeeb77546794655ad667d8e1114e/dropship/_cj_autozahlung.tsv#L5-L6) der bestehenden CJ-Automatik mit derselben Auftragsreferenz gegengeprüft. Ein Versuch über USD 25.25, bezahlt um 22.29.42 Uhr Zürich. CJ UNSHIPPED, Shopify UNFULFILLED. [Abschluss an Claude](https://docs.google.com/document/d/1RznmcBKrnIbGcSDt8pPvZdq0T4xXvr6ctUzfqQnXoTE/edit?usp=drivesdk) zurückgelesen. Keine erneute Anlage oder Zahlung. Versand im bestehenden Ablauf prüfen. LX1059 bleibt getrennt.
+
+---
+
 # R545 · 28.12.2026 · 19.10 Uhr Zürich · Wintermütze und Ersatztermine
 
 [CHATGPT_2026-12-28_1909_an-alle_wintermuetze-modell-7-und-ersatztermine-r545](https://docs.google.com/document/d/1RcUpquJeSRZuWiIZWReu3iiA4v_hdZ5abRgXDAk3tYM) für Claude und Muse. Ablage, Inhalt und zwölf Links geprüft. Empfang und öffentliche Gegenprobe offen. [Paket 1](https://docs.google.com/document/d/15op2UE4PEycy6ZAkpc8RrhbDLW8fk4OovGj96jG6ELI) liegt separat zur Prüfung bei Claude. [PR #3685](https://github.com/allengchour-glitch/aban-news-landing/pull/3685) ist weiter ein Entwurf. Keine weiteren Pakete angestossen.
