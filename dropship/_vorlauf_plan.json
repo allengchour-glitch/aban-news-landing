@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-28T10:45:13Z",
+ "pruefer_stand": "2026-12-28T12:50:13Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2015,20 +2015,18 @@
   "pin-20261228T1610": {
    "basis_utc": "2026-12-28T16:10:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Produkt katzen-trinkbrunnen-mit-filter-468697 nicht kaufbar/nicht veröffentlicht",
    "handle": "",
    "handles": [
     "katzen-trinkbrunnen-mit-filter",
     "pid:15523941745025"
    ],
    "letzter_versuch": "2026-12-22T00:46:23Z",
-   "mc_ids": [
-    479597838
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T00:46:23Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-28T16:10:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20261228T1840": {
    "basis_utc": "2026-12-28T18:40:00Z",
@@ -6231,6 +6229,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-28T12:34:14Z",
+ "stand": "2026-12-28T12:50:13Z",
  "version": 1
 }
