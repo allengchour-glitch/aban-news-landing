@@ -33,4 +33,5 @@ console.log(berichtText(bericht, trocken));
 const fehler = bericht.filter((r) => r.fehler).length;
 const geloescht = bericht.reduce((n, r) => n + r.geloescht.length, 0);
 console.log(`\nZusammen: ${geloescht} Bau-Ausloeser geloescht, ${fehler} Skript(e) nicht lesbar.`);
-process.exit(fehler ? 1 : 0);
+if (fehler) console.error("Cloudflare prüft die Rechte Workers Metadata Read-Only und Workers CI Read bzw. Write. Konto und Token prüfen.");
+process.exitCode = fehler || bericht.some((r) => r.loeschFehler) ? 1 : 0;

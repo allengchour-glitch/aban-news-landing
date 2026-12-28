@@ -8,7 +8,7 @@ name: "Workers Builds aufräumen (rote Checks abstellen)"
 #
 # Dieser Workflow läuft NUR von Hand (Actions → diesen Workflow → Run workflow).
 # Vorgabe ist „pruefen" = nur lesen. Erst „abschalten" löscht die Bau-Auslöser.
-# Das Token braucht dafür das Recht „Workers CI Write".
+# Das Token braucht „Workers Metadata Read-Only“ und „Workers CI Read“ (zum Löschen „Workers CI Write“).
 
 on:
   workflow_dispatch:
@@ -41,4 +41,7 @@ jobs:
           REPO: ${{ github.repository }}
           SKRIPTE: ${{ inputs.skripte }}
           SCHARF: ${{ inputs.aktion == 'abschalten' && '1' || '0' }}
-        run: node automation/cf_builds_abschalten.mjs | tee $GITHUB_STEP_SUMMARY
+        shell: bash
+        run: |
+          set -o pipefail
+          node automation/cf_builds_abschalten.mjs | tee "$GITHUB_STEP_SUMMARY"
