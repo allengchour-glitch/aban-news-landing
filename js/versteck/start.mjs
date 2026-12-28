@@ -15,7 +15,7 @@ import {
   garten,
   punkte,
 } from "./runde.mjs?v=3";
-import { grafik } from "./bild.mjs?v=3";
+import { grafik } from "./bild.mjs?v=4";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -138,6 +138,7 @@ function bonus(t, art) {
 }
 function betreten(m) {
   modus = m;
+  $("sicht").hidden = m === "titel";
   $("titel").hidden = m !== "titel";
   $("spiel").hidden = m === "titel";
   dialog.close();
@@ -723,6 +724,19 @@ function menü() {
     knopf("Weiter", () => dialog.close(), true),
   );
 }
+const ansichten = ["Normal", "Weit", "Nah"];
+const gespeichert = lesen("insel3d.sicht");
+let sicht = [0, 1, 2].includes(gespeichert) ? gespeichert : 0;
+function kameraText() {
+  $("sicht").textContent = ansichten[sicht];
+  $("sicht").setAttribute("aria-label", "Kamera " + ansichten[sicht] + ". Wechseln zu " + ansichten[(sicht+1)%3]);
+}
+kameraText();
+$("sicht").onclick = () => {
+  sicht = (sicht + 1) % 3;
+  speichern("insel3d.sicht", sicht);
+  kameraText();
+};
 $("mehr").onclick = menü;
 $("heim").onclick = heim;
 $("solo").onclick = () => auswahl(true);
@@ -1044,7 +1058,7 @@ function frame(t) {
     for (let d = dt; d > 0; d -= 0.025) tick(s, feld, steuer, Math.min(0.025, d));
   }
   for (const el of namen.values()) el.hidden = true;
-  bild(s, id, t / 1000, modus === "titel", nameZeigen);
+  bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht);
   if (t - pause > 80) {
     hud();
     pause = t;

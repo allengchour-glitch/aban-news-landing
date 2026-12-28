@@ -11,11 +11,11 @@
       name="description"
       content="Verwandle dich in eine Palme, einen Koffer oder einen Sessel. Spiele Verstecken in zwölf 3D-Welten mit bis zu zwölf Spielern."
     />
-    <link rel="stylesheet" href="/js/versteck/stil.css?v=3" />
+    <link rel="stylesheet" href="/js/versteck/stil.css?v=4" />
     <script defer src="/js/vendor/three.min.js"></script>
     <script defer src="/js/vendor/peerjs.min.js"></script>
     <script defer src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-    <script type="module" src="/js/versteck/start.mjs?v=3"></script>
+    <script type="module" src="/js/versteck/start.mjs?v=4"></script>
   </head>
   <body data-menue="eigen">
     <canvas id="welt" aria-label="3D-Spielfeld"></canvas>
@@ -28,6 +28,7 @@
     <header>
       <button id="heim" aria-label="Spielauswahl">‹ Arcade</button
       ><strong id="status" aria-live="polite">Lade Insel …</strong
+      ><button id="sicht" hidden title="Kamera wechseln">Normal</button
       ><button id="mehr" aria-label="Menü">•••</button>
     </header>
     <section id="titel" hidden>
