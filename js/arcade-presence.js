@@ -91,7 +91,7 @@
 
   /* ---------- Takt: anmelden, Liste, Post ---------- */
   let uhr, dran = false, erneut = false, listeUm = 0, tatUm = Date.now(), fehler = 0;
-  let lobby, gemeldet;
+  let lobby, gemeldet, wechsel = 0;
   const A = {
     platz(status) {
       if (!duell || lobby === status) return;
@@ -101,6 +101,7 @@
     },
     SPIELE, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
+    get spielbild() { return sichtbar()?.bild ?? 0; },
     get spielname() { return sichtbar()?.name || ""; },
     async push(action, endpoint) {
       if (!sichtbar()) throw Error("nicht online");
@@ -130,16 +131,23 @@
       return s.c === 6 ? s.p + "?sofort=1#raum=" + raum : s.p + "?raum=" + raum;
     },
     async anmelden(name, bild) {
+      const stand = ++wechsel;
       const alt = sichtbar();
       const token = alt?.token || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
       const status = lobby;
       await ruf("join", { token, name, bild, spiel: hier, lobby:status });
+      if (stand !== wechsel) {
+        if (sichtbar()?.token !== token) await ruf("leave",{token}).catch(()=>{});
+        return false;
+      }
       gemeldet = status;
       if (!leg(SICHTBAR, { token, name, bild, spiel: hier, time: Date.now() })) throw new Error("speicher");
       listeUm = 0;
       takt();
+      return true;
     },
     async abmelden() {
+      ++wechsel;
       const s = sichtbar();
       leg(SICHTBAR, null);
       aktualisierePost([], "");
