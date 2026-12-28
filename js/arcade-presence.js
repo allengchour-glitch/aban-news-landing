@@ -66,11 +66,13 @@
   const ort = location.pathname.replace(/(index)?\.html$/, "").replace(/\/$/, "");
   const duell = ort === "/spiele-duell";
   const hub = ort === "/spiele" || duell;
-  if (duell) Object.defineProperty(SPIELE,"offen",{value:{n:"Öffentlicher Raum",p:"/spiele-duell",max:2}});
+  if (hub) Object.defineProperty(SPIELE,"offen",{value:{n:"Öffentlicher Raum",p:"/spiele-duell",max:2}});
   function oeffneRaum(daten) {
     if (duell && typeof A.betreten === "function") return A.betreten(daten);
     // Übergabe nur an die nächste Seite in diesem Tab. Keine Kennung im Link.
+    if (daten.offen && daten.gast && wunsch) daten.wunsch = wunsch;
     sessionStorage.setItem("arcadeDirekt", JSON.stringify(daten));
+    unterwegs = true;
     location.assign("/spiele-duell");
     return true;
   }
@@ -91,8 +93,18 @@
 
   /* ---------- Takt: anmelden, Liste, Post ---------- */
   let uhr, dran = false, erneut = false, listeUm = 0, tatUm = Date.now(), fehler = 0;
-  let lobby, gemeldet, wechsel = 0;
+  let lobby, gemeldet, wechsel = 0, wunsch = "", unterwegs = false;
   const A = {
+    async oeffentlich(spiel) {
+      const s = sichtbar();
+      if (!s || !hub || duell) throw Error("nicht online");
+      const status = spiel === null ? "aus" : "frei";
+      await ruf("join",{name:s.name,bild:s.bild,spiel:spiel || "",lobby:status});
+      if (sichtbar()?.token !== s.token) throw Error("Profil gewechselt");
+      wunsch = spiel || "";
+      lobby = gemeldet = status === "frei" ? status : undefined;
+      A.auffrischen();
+    },
     platz(status) {
       if (!duell || lobby === status) return;
       lobby = status;
@@ -135,7 +147,7 @@
       const alt = sichtbar();
       const token = alt?.token || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
       const status = lobby;
-      await ruf("join", { token, name, bild, spiel: hier, lobby:status });
+      await ruf("join", { token, name, bild, spiel: wunsch || hier, lobby:status });
       if (stand !== wechsel) {
         if (sichtbar()?.token !== token) await ruf("leave",{token}).catch(()=>{});
         return false;
@@ -148,6 +160,7 @@
     },
     async abmelden() {
       ++wechsel;
+      if (!duell) { lobby = gemeldet = undefined; wunsch = ""; }
       const s = sichtbar();
       leg(SICHTBAR, null);
       aktualisierePost([], "");
@@ -212,7 +225,7 @@
       // Lebenszeichen alle zwei Minuten und beim Wechsel in ein anderes Spiel.
       if (s && (Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier || gemeldet !== lobby)) {
         const status = lobby;
-        await ruf("join", { name: s.name, bild: s.bild, spiel: hier, lobby:status });
+        await ruf("join", { name: s.name, bild: s.bild, spiel: wunsch || hier, lobby:status });
         gemeldet = status;
         const neu = sichtbar();
         if (neu?.token === s.token) leg(SICHTBAR, { ...neu, spiel: hier, time: jetzt });
@@ -243,18 +256,18 @@
     }
     dran = false;
     if (erneut) { listeUm = 0; return takt(); }
-    const ruhig = !duell && Date.now() - tatUm > 600000;
+    const ruhig = !duell && !lobby && Date.now() - tatUm > 600000;
     uhr = setTimeout(takt, fehler ? Math.min(60000, 5000 * 2 ** fehler) : window.ArcadeChat?.offen() ? 2200 : ruhig ? 30000 : hub ? 5000 : 9000);
   }
   for (const e of ["pointerdown", "keydown"]) addEventListener(e, () => { tatUm = Date.now(); }, { capture: true, passive: true });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) takt(); });
   addEventListener("online", () => { fehler = 0; takt(); });
-  if (duell) addEventListener("pagehide", () => {
+  if (hub) addEventListener("pagehide", () => {
     const s = sichtbar();
     gemeldet = undefined;
-    if (s && lobby) ruf("join",{name:s.name,bild:s.bild,spiel:hier,lobby:"aus"}).catch(()=>{});
+    if (s && lobby && !unterwegs) ruf("join",{name:s.name,bild:s.bild,spiel:hier,lobby:"aus"}).catch(()=>{});
   });
-  addEventListener("pageshow", (e) => { if (e.persisted) takt(); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { unterwegs=false; takt(); } });
   addEventListener("storage", (e) => { if (e.key === SICHTBAR) A.auffrischen(); });
 
   /* ---------- Post ---------- */
@@ -331,7 +344,7 @@
     }
     if (!b || alt.includes(b.id) || !post.some(q => q.id === b.id)) return;
     leg(GELESEN, [...alt, b.id].slice(-60));
-    if (duell && ["spielraum","offen"].includes(b.spiel)) return; // dauerhaft im Posteingang der Lobby
+    if ((hub && b.spiel === "offen") || (duell && b.spiel === "spielraum")) return; // dauerhaft im Posteingang der Lobby
     if (!A.hinweise || window.ArcadeChat?.offen()) return;
     const s = SPIELE[b.spiel], von = { id: b.von, name: b.name };
     const antwort = async art => {

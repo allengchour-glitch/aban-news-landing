@@ -217,7 +217,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <div id="stimme" hidden><span id="sprachStatus" role="status"></span><div class="row">
 <button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
-<script src="/js/arcade-presence.js?v=15"></script>
+<script src="/js/arcade-presence.js?v=17"></script>
 <script src="/js/arcade.js?v=2812"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
@@ -497,6 +497,7 @@ function connect(code,direct){
  });
  KoopRaum.partner='';
  wechsel=KoopAnbinden(s);
+ if(direct?.wunsch && KoopRaum.titel(direct.wunsch))KoopRaum.vorschlag(direct.wunsch);
  s.ready.catch(()=>{if(session===s)$('status').textContent=direct?'Verbindung fehlgeschlagen. Verlasse den Raum und frage erneut an.':'Verbindung fehlgeschlagen. Prüfe den Code und versuche es erneut.'});
  draw();
 }
@@ -691,7 +692,11 @@ online.betreten=data=>{
 try{
  const start=JSON.parse(sessionStorage.getItem('arcadeDirekt'));
  sessionStorage.removeItem('arcadeDirekt');
- if(start&&!online.betreten(start))feedback('Diese Einladung ist nicht mehr gültig.');
+ if(start){
+  accepting=!!(start.offen&&start.gast);
+  try{if(!online.betreten(start))feedback('Diese Einladung ist nicht mehr gültig.')}
+  finally{accepting=false}
+ }
 }catch{feedback('Für direkte Anfragen braucht die Arcade Browserspeicher.')}
 if(!session){online.platz('frei');listOpen(true)}
 postfach();
