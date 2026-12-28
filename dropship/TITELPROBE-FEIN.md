@@ -1,33 +1,40 @@
-# Titelprobe-Fein — Stand 2026-12-27 20:24 UTC
+# Titelprobe-Fein — Stand 2026-12-28 21:22 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 150 · gesetzt 150 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 38 · gesetzt 38 · fehler 0.
 
-- 88 → Shirts & Tops
-- 28 → Skirts
-- 11 → Pants
-- 6 → Nightgowns
-- 4 → Bracelets
-- 3 → Necklaces
-- 2 → Vests
-- 2 → Kimonos
-- 2 → Jumpsuits & Rompers
-- 1 → Rings
-- 1 → Coats & Jackets
-- 1 → Jewelry Sets
+- 15 → Shirts & Tops
+- 10 → Pants
+- 2 → Necklaces
+- 2 → Coats & Jackets
+- 1 → Charms & Pendants
 - 1 → Swimwear
+- 1 → Vests
+- 1 → Pajamas
+- 1 → Watches
+- 1 → Jewelry Sets
+- 1 → Rings
+- 1 → Bracelets
+- 1 → Outfit Sets
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (0)
 
 
-## Ohne Treffer — bleibt grob (105)
+## Ohne Treffer — bleibt grob (117)
 
 - Grosser Schal mit Muster und Fransen  [G: Coats & Jackets]
 - Sonnenhut mit Gesichtsmaske und breiter Krempe  [G: Swimwear]
 - Hüfttuch aus Spitze mit Bindeband  [G: Skirts]
+- Ballonmütze für Damen mit Riemen und Schnalle  [G: Necklaces]
 - Familien-Look mit Blumenprint: Kleid, Hemd oder Hose  [G: Skirts]
 - Damen- und Kind-Freizeitanzug mit Print  [G: Activewear]
+- Strick-Pullunder mit Lochmuster für Damen  [G: Vests]
+- Strick-Poncho mit V-Ausschnitt für Damen  [G: Vests]
+- Pullunder für Damen mit Rollkragen aus Plüsch  [G: Vests]
+- Weihnachts-Onesie für Damen mit Kapuze  [G: Jumpsuits & Rompers]
+- Langarmbody mit Spitzenkante für Damen  [G: Jumpsuits & Rompers]
 - Capri-Schwimmanzug mit Farbverlauf  [G: Swimwear]
 - Langes Trägerkleid mit gerafftem Oberteil  [G: Jumpsuits & Rompers]
+- Catsuit aus Netzstoff mit Farbverlauf für Damen  [G: Jumpsuits & Rompers]
 - Herren-Funktionsveste mit Taschen  [G: Vests]
 - Trägerbody mit eckigem Ausschnitt  [G: Jumpsuits & Rompers]
 - Midikleid mit Blumenprint und V-Ausschnitt  [G: Skirts]
@@ -45,7 +52,6 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 150 · ge
 - Foto-Medaillon in Herzform mit Blumen  [G: Necklaces]
 - Kurzer Sport-Einteiler mit gekreuztem Rücken  [G: Shorts]
 - Wickelkleid mit Blumenprint und V-Ausschnitt  [G: Skirts]
-- Einseitige Schulter, Meerjungfrau-Schnitt  [G: Dresses]
 - Ärmelloses Midikleid mit Blüten und Volantsaum  [G: Skirts]
 - Schulterfreies Maxikleid mit Federn  [G: Jumpsuits & Rompers]
 - Knöchelgerissene Kurzbeine für Damen  [G: Pants]
@@ -81,11 +87,15 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 150 · ge
 - Sommerkleid mit Volantärmeln  [G: Skirts]
 - Samtkleid mit hellem Kragen  [G: Skirts]
 - Kurzes Kleid mit Volantsaum  [G: Skirts]
+- Brusttasche mit Gurten für Outdoor und Wandern  [G: Vests]
 - Langes Bandeau-Kleid mit Schlitz  [G: Skirts]
-- Türkisfarbener Boho-Handgelenk-Band  [G: Bracelets]
+- Taktische Brusttasche mit MOLLE-Schlaufen und Gurten  [G: Vests]
+- Gestreifter Schulterwärmer aus Strick zum Binden  [G: Coats & Jackets]
 - Mittellanger Damen-Trench mit Taschen  [G: Coats & Jackets]
+- Brusttasche mit Trägern für Funkgerät und Handy  [G: Vests]
 - Mesh Maxi Cape mit Fledermausärmeln  [G: Dresses]
 - Langes Glitzerkleid mit weiten Ärmeln  [G: Skirts]
+- Halskordel für Anhänger mit Karabinerverschluss  [G: Bracelets]
 - Acryl-Hängeornament  [G: Necklaces]
 - Midikleid mit V-Ausschnitt und kurzen Ärmeln  [G: Skirts]
 - Petticoat aus Tüll  [G: Dresses]
@@ -100,12 +110,14 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 150 · ge
 - Eleganter Off-Shoulder-Maxi mit offenem Rücken  [G: Dresses]
 - Kurzes Samtkleid mit Rüschensaum  [G: Skirts]
 - Midikleid mit Stehkragen in Wickeloptik  [G: Skirts]
+- Dienstmädchen-Kostüm mit Schürze und Rüschenrock  [G: Dresses]
 - Kurzes A-Linien-Kleid mit Bubikragen  [G: Skirts]
 - Kurzes Kleid mit Puffärmeln und Raffung  [G: Skirts]
 - Kurzes Kleid mit geschlitzten Ärmeln  [G: Skirts]
 - Kurzes Neckholder-Kleid, figurbetont  [G: Skirts]
 - Schulterfreies Minikleid mit Federn  [G: Skirts]
 - Paillettenkleid mit Fransen  [G: Necklaces]
+- Handtasche in Rattan-Optik mit Henkel im Bambus-Look  [G: Necklaces]
 - Leder-Armmanschette mit Lebensbaum  [G: Bracelets]
 - Leidermansband mit gebundenem Design  [G: Bracelets]
 - Handgemachtes Herzband aus Naturstein & Leder  [G: Bracelets]

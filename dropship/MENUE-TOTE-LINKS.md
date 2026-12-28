@@ -685,3 +685,4 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/retro-vintage` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/pages/selbst-gestalten` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/blogs/ratgeber` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/collections/uhren-herren` — nicht im Online Store veroeffentlicht -> 404

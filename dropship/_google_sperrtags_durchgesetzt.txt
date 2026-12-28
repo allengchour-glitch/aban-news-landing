@@ -1349,3 +1349,12 @@
 2026-12-28T16:36:27Z	gid://shopify/Product/16767418564999	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	led-laserprojektor-mit-12-motivscheiben-ip44-733963
 2026-12-28T16:36:28Z	gid://shopify/Product/16788387922311	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	led-projektor-mit-bluetooth-lautsprecher-909a9a
 2026-12-28T16:36:29Z	gid://shopify/Product/16826252067207	waffe-pruefen	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	ohrlochpistole-mit-markierstift-und-zubehor-851840
+2026-12-28T21:21:41Z	gid://shopify/Product/15448582652289	google-gesperrt-adult	Google & YouTube	color-block-jumpsuit-mit-langen-armeln-602600
+2026-12-28T21:21:42Z	gid://shopify/Product/15485346972033	marken-pruefen	Google & YouTube	led-lade-indikator-519232
+2026-12-28T21:21:47Z	gid://shopify/Product/15501679755649	marken-pruefen	Google & YouTube	ladestation-fur-game-kontrollen-628200
+2026-12-28T21:21:48Z	gid://shopify/Product/16811165483399	google-gesperrt-adult	Google & YouTube	bikini-bluse-aus-polyester-321408
+2026-12-28T21:21:49Z	gid://shopify/Product/15493830672769	google-kanal-desinfektion	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	multifunktionale-sterilisations-und-desinfekti-19f32f
+2026-12-28T21:21:50Z	gid://shopify/Product/15497377972609	waffe-pruefen	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	kuchenregal-602500
+2026-12-28T21:21:51Z	gid://shopify/Product/15500484804993	google-kanal-desinfektion	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	uv-desinfektor-c2d9c4
+2026-12-28T21:21:53Z	gid://shopify/Product/15521225572737	google-kanal-desinfektion	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	babyflaschen-sterilisator-kompakt-usb-betriebe-7df948
+2026-12-28T21:21:53Z	gid://shopify/Product/16826252067207	waffe-pruefen	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	ohrlochpistole-mit-markierstift-und-zubehor-851840

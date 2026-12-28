@@ -551,3 +551,29 @@
 2026-12-28	gid://shopify/Product/16815853863303	natel	Kabelset mit Adaptern im Etui, auch Handyständer, 65 W
 2026-12-28	gid://shopify/Product/16817771446663	natel	Flaschentasche mit Handyfach und Schultergurt, schwarz
 2026-12-28	gid://shopify/Product/16731868955015	trottinett	Ladegerät für Kukirin G4 E-Scooter, 67.2 V und 2 A
+2026-12-28	gid://shopify/Product/15447567794561	natel	Bluetooth-Fernbedienungsring für das Smartphone
+2026-12-28	gid://shopify/Product/15448848793985	natel	Ausziehbares Handy-Gamepad mit zwei Rücktasten
+2026-12-28	gid://shopify/Product/15448851218817	natel	Handy-Gamepad mit ausziehbarer Mittelschiene
+2026-12-28	gid://shopify/Product/15449426755969	natel	Drehbarer Handyständer mit Gesichtsverfolgung
+2026-12-28	gid://shopify/Product/15449584075137	natel	Kartenetui für die Rückseite des Handys
+2026-12-28	gid://shopify/Product/15450170982785	natel	USB-Adapter fürs Auto zur kabellosen Handyverbindung
+2026-12-28	gid://shopify/Product/15450839548289	natel	Kabellose Ladestation mit Nachtlicht und Handyhalter
+2026-12-28	gid://shopify/Product/15454036558209	natel	Schlüsselfinder für iPhone und iPad in sechs Farben
+2026-12-28	gid://shopify/Product/15479635607937	natel	Ausziehbares Handy-Gamepad in drei Ausführungen
+2026-12-28	gid://shopify/Product/15495110984065	natel	Schultertasten fürs Smartphone zum Anklemmen
+2026-12-28	gid://shopify/Product/15495112196481	natel	Handy-Gamepad mit zwei oben liegenden Analogsticks
+2026-12-28	gid://shopify/Product/15495406289281	natel	Einhand-Gamepad fürs Handy mit Tasten links
+2026-12-28	gid://shopify/Product/15496263958913	natel	Handy-Ladeschale für ausgewählte Audi-Modelle
+2026-12-28	gid://shopify/Product/15496981643649	natel	Gaming-Griff für Smartphones mit Schultertasten
+2026-12-28	gid://shopify/Product/15497149022593	natel	Gaming-Griff fürs Handy mit vier Schultertasten
+2026-12-28	gid://shopify/Product/15497442918785	natel	Runde Ladestation für Huawei-Smartphones
+2026-12-28	gid://shopify/Product/15499244339585	natel	Handy-Ladestation mit ausklappbaren Flügeln, 15 W
+2026-12-28	gid://shopify/Product/15500001280385	natel	Klappbare Ladestation für Handy, Uhr und Kopfhörer
+2026-12-28	gid://shopify/Product/15500437979521	natel	Magnetischer Ladeständer für das iPhone
+2026-12-28	gid://shopify/Product/15500904137089	natel	Handy-Ladeschale für die Mercedes-Benz A-Klasse
+2026-12-28	gid://shopify/Product/15500928582017	natel	Handyhalterung fürs Auto mit kabelloser Ladefunktion
+2026-12-28	gid://shopify/Product/15524700684673	natel	Audio-Adapterkabel für Smartphone und Soundkarte
+2026-12-28	gid://shopify/Product/16655501558151	natel	Bluetooth-Lautsprecher mit Uhr und Handy-Ladefläche
+2026-12-28	gid://shopify/Product/16774030557575	natel	Adapter für Tastatur und Maus am Smartphone
+2026-12-28	gid://shopify/Product/16809477210503	natel	LED-Selfielicht fürs Handy mit Magnethalterung
+2026-12-28	gid://shopify/Product/16817220682119	natel	Handytasche für Damen und Herren mit Gürtelschlaufen
