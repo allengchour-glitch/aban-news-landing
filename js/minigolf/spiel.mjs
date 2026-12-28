@@ -1,6 +1,6 @@
 import {bahnen,limit,schlag,tick,schritt} from './physik.mjs?v=2';
 import {szene,farben} from './bild.mjs?v=2';
-import {geraeusch} from './klang.mjs';
+import {geraeusch} from './klang.mjs?v=2';
 import {platz as golfplatz} from './platz.mjs?v=4';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
@@ -196,6 +196,7 @@ function richten(){
  aim=[Math.atan2(a-x,z-c),Math.max(9,Math.round(15*Math.sqrt(Math.hypot(a-x,c-z)))),0];linie();
 }
 function linie(){
+ klangbild?.spannen(ton&&aufzug?aim[1]:0);
  $('los').style.setProperty('--grad',(aufzug||tasten?aim[1]:0)*2.7+'deg');
  $('los').lastElementChild.textContent=ball?'Rollt …':aufzug||tasten?aim[1]+' %':meins()?'Ziehen':'Warten';
  $('zugbild').style.setProperty('--grad',aim[1]*2.7+'deg');
@@ -222,11 +223,12 @@ function hud(){
  $('steuerung').disabled=!meins();tasten=false;linie();
 }
 function effekt(x,z,art){
- const bunt=art==='loch',zahl=spar?0:bunt?50:art==='wasser'?28:9;
+ const bunt=art==='loch',zahl=spar?0:bunt?40:art==='wasser'?24:art==='schlag'?6:9;
+ if(funken.length+zahl>42)funken.splice(0,funken.length+zahl-42);
  for(let i=0;i<zahl;i++){
   const a=Math.random()*6.283,d=Math.random()*(bunt?3:1.3);
-  funken.push({x,z,vx:Math.sin(a)*d,vz:Math.cos(a)*d,t:performance.now(),h:Math.random()*(bunt?15:5),
-   c:art==='wasser'?'#a1ffff':bunt?['#ffe170','#fff','#ef5427','#9ef4ce'][i%4]:'#ffefb0'});
+  funken.push({art,anfang:i===0,x,z,vx:Math.sin(a)*d,vz:Math.cos(a)*d,t:performance.now(),h:Math.random()*(bunt?15:5),
+   c:art==='schlag'?'#c2ed6d':art==='wasser'?'#a1ffff':bunt?['#ffe170','#fff','#ef5427','#9ef4ce'][i%4]:'#ffefb0'});
  }
 }
 function rollen(a){
@@ -256,7 +258,7 @@ function bildzeit(t){
  if(!ball&&!funken.length&&(fenster.open||t-letztes<(spar?160:aufzug?15:40)))return;
  letztes=t;
  if(ball){
-  if(t>=standzeit&&!treffer){treffer=true;klang('schlag')}
+  if(t>=standzeit&&!treffer){treffer=true;klang('schlag');effekt(ball.x,ball.z,'schlag')}
   while(!ball.fertig&&ball.t+schritt<=(t-standzeit)/1000){
    const x=ball.x,z=ball.z;
    tick(bahn(),ball);
