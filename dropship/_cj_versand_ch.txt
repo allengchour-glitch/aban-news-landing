@@ -3977,3 +3977,13 @@ gid://shopify/Product/15518578082177	ok	Smartwatch DM12 mit grossem Display
 gid://shopify/Product/15524359700865	ok	Smartwatch mit 1,28-Zoll-Display
 gid://shopify/Product/15525143019905	ok	Wasserdichte Smartwatch mit Schrittzähler
 gid://shopify/Product/15525514477953	ok	YG310 Mini Beamer Heimkino LED
+gid://shopify/Product/16603356397959	ok	Sonnenaufgangs-Wecker mit Bluetooth-Lautsprecher
+gid://shopify/Product/16604874604935	ok	Mini-Beamer YG300
+gid://shopify/Product/16612785422727	ok	Smartwatch 1,5" mit Herzfrequenz & Schlafanalyse
+gid://shopify/Product/16613765087623	ok	Mini-Projektor RD802 für Heimkino
+gid://shopify/Product/16638842536327	ok	Kompakter USB-Lautsprecher mit Alarmfunktion
+gid://shopify/Product/16740888314247	ok	Multifunktionale Reisekosmetiktasche mit LED-Licht
+gid://shopify/Product/16760416993671	ok	Aufladbarer Augenmassagegerät mit Luftdruck
+gid://shopify/Product/16769098187143	ok	LED-Projektor für Zuhause,, tragbar
+gid://shopify/Product/16777998729607	ok	Smartwatch 2-in-1 mit Bluetooth-Anruf
+gid://shopify/Product/16778485268871	ok	Smartwatch mit 1,3-Zoll-Touchscreen und Silikonarmband
