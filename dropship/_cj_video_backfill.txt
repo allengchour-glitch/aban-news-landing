@@ -4742,3 +4742,12 @@ gid://shopify/Product/15448961450369	ok-lokal
 gid://shopify/Product/16765480370567	ok-lokal
 gid://shopify/Product/15450144702849	ok-lokal
 gid://shopify/Product/15452706963841	ok-lokal
+gid://shopify/Product/16603337130375	ok	Schneemann-Leuchte mit Eiskristall
+gid://shopify/Product/16741026464135	ok	Enten-Nachtlicht aus Silikon mit USB-Ladefunktion
+gid://shopify/Product/16741400478087	ok	Tierische 3D-Lichtlampe – Nachtlicht mit farbigem Glas
+gid://shopify/Product/16741617467783	ok	RGB-Nachtlicht mit kabellosem Schnellladen & Bluetooth-Lauts
+gid://shopify/Product/16741638275463	ok	Astronaut-Projektionslampe mit Fernbedienung
+gid://shopify/Product/16741846253959	ok	Geister-Silikon Nachttischlampe mit Touch-Bedienung
+gid://shopify/Product/16742219874695	ok	Nachtlicht Rosenbouquet für Muttertag
+gid://shopify/Product/16742220923271	ok	3D-Rotierendes Nachtlicht in Herzform
+gid://shopify/Product/16743242334599	ok	Nachtlicht mit Sternenprojektion
