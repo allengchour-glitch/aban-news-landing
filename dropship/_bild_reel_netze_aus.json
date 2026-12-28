@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-27T21:57:40Z",
+ "zeit": "2026-12-28T02:03:42Z",
  "lernen_gelesen": true,
  "kanaele": [
   "tiktok",
@@ -13,12 +13,10 @@
  ],
  "gruende": {
   "youtube": "Bild-Median 59 < 0.7 × Video-Median 205 (n 15/83)",
-  "instagram": "Bild-Median 30 < 0.7 × Video-Median 95 (n 13/87)"
+  "instagram": "Bild-Median 30 < 0.7 × Video-Median 100.3 (n 13/88)"
  },
  "regel": "Bild-Median < 0.7 × Video-Median je Kanal, je ≥ 10 Posts (social/_lernen.json quelle_je_kanal)",
- "ersatz": [
-  "instagram"
- ],
+ "ersatz": [],
  "ersatz_faktor": 0.3,
  "ersatz_regel": "gesperrter Kanal, kein Video-Reel im Vorrat, Bild-Median ≥ 0.3 × Video-Median → höchstens 1 Bild-Reel je Kanal und Tag"
 }
