@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
 
-FALLBACK_PROMPTS = """# Erprobte KI-Prompts für {label}
+FALLBACK_PROMPTS = """# KI-Prompts für {label}
 
 > Kopieren, eckige Klammern ersetzen, Ergebnis IMMER selbst prüfen. KI liefert Entwürfe, keine Gewähr.
 
@@ -52,7 +52,7 @@ CHECKLIST = """# Umsetz-Checkliste — KI im Alltag
 - [ ] Was gut lief, als Vorlage speichern. Was nicht, weglassen.
 """
 
-FALLBACK_PROMPTS_EN = """# Proven AI prompts for {label}
+FALLBACK_PROMPTS_EN = """# AI prompts for {label}
 
 > Copy, replace the brackets, ALWAYS check the result. AI gives you drafts, no guarantees.
 
