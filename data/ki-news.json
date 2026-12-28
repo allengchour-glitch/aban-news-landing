@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T11:07:21Z",
+ "stand": "2026-12-28T13:00:17Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,76 +18,68 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Hackintosh 2.0: Projekt bringt MacOS 27 auf Raspberry Pi 5 und Ampere-CPU",
-   "u": "https://www.golem.de/news/hackintosh-2-0-projekt-bringt-macos-27-auf-raspberry-pi-5-und-ampere-cpu-2612-216742.html",
+   "t": "KI: Mistral erleidet Hackerangriff auf Sandboxes von Kunden",
+   "u": "https://www.golem.de/news/ki-mistral-erleidet-hackerangriff-auf-sandboxes-von-kunden-2612-216771.html",
    "q": "Golem",
-   "d": "2026-12-27T10:58:01Z",
-   "s": "Der Hackintosh ist doch nicht tot: Mit KI bringen Entwickler Apples Betriebssystem auf den Raspberry Pi 5 sowie weitere ARM-Plattformen. (MacOS, Apple)",
+   "d": "2026-12-28T12:44:02Z",
+   "s": "Bei Mistral AI hat es einen Sicherheitsvorfall gegeben. Welche Daten kopiert wurden, kann das Unternehmen nicht genau feststellen. (Mistral, KI)",
    "sprache": "de"
   },
   {
-   "t": "KI schickt immer mehr Menschen zum Giftnotruf",
-   "u": "https://www.heise.de/news/KI-Hinweise-treiben-Anrufe-beim-Giftnotruf-in-die-Hoehe-11572047.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-27T10:42:00Z",
-   "s": "Bei Fragen zu Pflanzen, Nahrung oder Chemikalien wird oft KI befragt. Das hat deutliche Auswirkungen für die Experten beim Giftnotruf.",
-   "sprache": "de"
-  },
-  {
-   "t": "Tanium Converge 2026: Dem KI-Wildwuchs begegnen",
-   "u": "https://www.heise.de/hintergrund/Tanium-Converge-2026-Dem-KI-Wildwuchs-begegnen-11571853.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-27T09:48:00Z",
-   "s": "Endpoint-Security-Spezialist Tanium nutzte seine Hauskonferenz, um Kurs in Richtung Agentic Defense zu setzen. Das hat auch mit den Usern zu tun. Ein Rückblick.",
-   "sprache": "de"
-  },
-  {
-   "t": "Universitäten: China setzt auf KI-Studiengänge statt auf Geisteswissenschaften",
-   "u": "https://www.golem.de/news/universitaeten-china-setzt-auf-ki-studiengaenge-statt-auf-geisteswissenschaften-2612-216741.html",
+   "t": "(g+) Codeberg, Grok und Github im Vergleich: Drei Plattformen, drei Strategien für die ...",
+   "u": "https://www.golem.de/news/codeberg-grok-und-github-im-vergleich-drei-plattformen-drei-strategien-fuer-die-ki-integration-2612-216767.html",
    "q": "Golem",
-   "d": "2026-12-27T09:39:02Z",
-   "s": "Chinas Führung will bei Technik an den USA vorbeiziehen. Um das zu ermöglichen, sollen die Absolventenzahlen technischer Studiengänge steigen. (Bildung, Roboter)",
+   "d": "2026-12-28T12:30:02Z",
+   "s": "Clevere Coding-Agenten schreiben und warten Software fast im Alleingang. Wir vergleichen, wie drei beliebte Entwicklungsplattformen KI integrieren. Eine Analyse von Tim Schürmann (Softwareentwicklung,…",
    "sprache": "de"
   },
   {
-   "t": "Methan-Lecks: Das unterschätzte Klimaproblem hinter dem KI-Boom",
-   "u": "https://t3n.de/news/methan-lecks-das-unterschaetzte-klimaproblem-hinter-dem-ki-boom-1779661/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "macOS: ChatGPT-App verliert Intel-Unterstützung",
+   "u": "https://www.heise.de/news/macOS-ChatGPT-App-verliert-Intel-Unterstuetzung-11572275.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-28T11:46:00Z",
+   "s": "Künftig können Besitzer von x86-Apple-Rechnern die Desktop-App von OpenAI nicht mehr nutzen. Doch bei dieser Abkündigung bleibt es nicht.",
+   "sprache": "de"
+  },
+  {
+   "t": "Singapur klagt früheren Nvidia-Kunden Megaspeed an",
+   "u": "https://www.heise.de/news/Singapur-klagt-frueheren-Nvidia-Kunden-Megaspeed-an-11572437.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-28T11:40:00Z",
+   "s": "Sind trotz US-Exportkontrollen leistungsstarke KI-Chips nach China gelangt? Eine Schlüsselfirma der Affäre muss sich nun in Singapur vor Gericht verantworten.",
+   "sprache": "de"
+  },
+  {
+   "t": "Gemini: Auch Google verpasst seiner KI zusätzliche Guardrails",
+   "u": "https://t3n.de/news/gemini-google-ki-guardrails-1780078/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-27T07:30:41Z",
-   "s": "Zahlreiche Rechenzentrums-Pläne in den USA sehen vor, die Anlagen netzunabhängig mit Strom zu versorgen – mithilfe spezieller Gasmotoren. Und genau das könnte eweiterlesen auf t3n.de",
+   "d": "2026-12-28T11:30:53Z",
+   "s": "Nach Anthropic und OpenAI: Jetzt hat auch Google seinen KI-Modellen freiwillig Sicherheitsrichtlinien auferlegt. Dabei geht es vor allem um Verschlüsselung. weiterlesen auf t3n.de",
    "sprache": "de"
   },
   {
-   "t": "Kostenlose Lightroom-Alternativen: Diese Open-Source-Tools solltet ihr kennen",
-   "u": "https://t3n.de/news/lightroom-alternativen-gratis-open-source-1771363/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "KI bei medizinischen Fragen: Chatbots können richtige Antworten geben – und trotzdem gefährlich werden",
+   "u": "https://t3n.de/news/ki-bei-medizinischen-fragen-chatbots-koennen-richtige-antworten-geben-und-trotzdem-gefaehrlich-werden-1780085/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-27T07:00:00Z",
-   "s": "Der Traum der kostenlosen, KI-generierten Lightroom-Alternative entpuppt sich bei genauerer Betrachtung leider doch als Luftschloss. Aber es gibt durchaus einigweiterlesen auf t3n.de",
+   "d": "2026-12-28T09:40:04Z",
+   "s": "Laut ihren Anbietern verfügen Chatbots über Sicherheitsvorkehrungen, um medizinische Fehlinformationen zu vermeiden und so die Nutzer:innen zu schützen. Dass diese nicht ausreichen, legt eine neue Stu…",
    "sprache": "de"
   },
   {
-   "t": "North Korean crypto hacks are reportedly powered by AI and social engineering",
-   "u": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+   "t": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+   "u": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
    "q": "TechCrunch AI",
-   "d": "2026-12-26T21:30:32Z",
-   "s": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto e…",
+   "d": "2026-12-27T22:15:00Z",
+   "s": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
    "sprache": "en"
   },
   {
-   "t": "Study finds AI chatbots abandon safe medical advice when users push back",
-   "u": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+   "t": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+   "u": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
    "q": "TechCrunch AI",
-   "d": "2026-12-26T18:25:12Z",
-   "s": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+   "d": "2026-12-27T19:32:22Z",
+   "s": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
    "sprache": "en"
-  },
-  {
-   "t": "Im Livestream oder vor Ort: 17 spannende Vorträge auf dem Chaos Communication Congress",
-   "u": "https://netzpolitik.org/2026/im-livestream-oder-vor-ort-17-spannende-vortraege-auf-dem-chaos-communication-congress/",
-   "q": "netzpolitik.org",
-   "d": "2026-12-25T07:08:51Z",
-   "s": "Szene vom 37C3. – CC-BY-NC 2.0: Karol Roller, Bearbeitung: netzpolitik.orgStudierende stürzen einen Autokraten, Aktivist*innen entlarven einen Spitzel und Betriebsräte bekämpfen KI. Wer nicht zu den V…",
-   "sprache": "de"
   }
  ]
 }
