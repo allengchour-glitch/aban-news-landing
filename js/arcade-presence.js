@@ -11,6 +11,7 @@
   const BUCHSTABEN = "ABCDEFGHJKLMNPQRSTUVWXYZ";
   // n Name, p Seite, max Spieler, c Länge des Raumcodes, t: läuft über den Zweierlink der Spieleseite
   const SPIELE = {
+    menschheit: { n: "Menschheit", p: "/menschheit.html", max: 2, c: 6 },
     wacht: { n: "Nexus-Wacht", p: "/nexus-wacht.html", max: 4, c: 4 },
     rallye: { n: "Prisma Rallye", p: "/prisma-rallye.html", max: 4, c: 4 },
     jump: { n: "Neon Jump", p: "/neon-jump-kampagne.html", max: 4, c: 4 },

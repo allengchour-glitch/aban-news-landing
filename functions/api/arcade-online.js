@@ -12,7 +12,7 @@ const ARTEN = ["einladung", "gruss", "ja", "nein", "gleich", ...CHATART];
 const SPIEL = /^[a-z]{2,16}$/;
 const RAUM = /^(?:[A-HJ-NP-Z]{4}|[A-HJ-NP-Z]{6}|[a-z0-9]{20})$/; // Raumcode oder Nummer eines Zweierteams
 // Eine zeitlich begrenzte Suche pro Online-Profil. Keine Raumcodes im öffentlichen Verzeichnis.
-const SPIELE = ["wacht","rallye","jump","tempel","rift","lebenspfad","flug","survivor","traumhaus","minis"];
+const SPIELE = ["menschheit","wacht","rallye","jump","tempel","rift","lebenspfad","flug","survivor","traumhaus","minis"];
 const STILE = ["locker","lernen","rekord"];
 const kosten = { suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
 const clients = new Map();

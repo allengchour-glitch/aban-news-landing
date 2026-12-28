@@ -1,33 +1,127 @@
-/* Beim Diktat und bei Vorschlägen bleibt die Frage vor dem Senden sichtbar. */
-#fragDaniel{gap:9px;max-height:min(88dvh,680px);padding-bottom:max(12px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
-#fragDaniel .fdKopf{gap:6px}
-#fragDaniel .fdKopf button{min-height:40px;padding-inline:9px}
-#fragDaniel #fdZu{min-width:40px;font-size:22px}
-#fdThema{font-size:13px;font-weight:750;color:var(--tap);line-height:1.4}
-#fdLog{flex:0 1 auto;min-height:116px;scroll-padding:4px;overscroll-behavior:contain}
-#fdLog:has(> :only-child){min-height:58px}
-#fdLog p{overflow-wrap:anywhere;max-width:95%;font-size:15px;line-height:1.45;flex:none}
-#fdLog .fdDaniel{border-bottom-left-radius:3px;background:#22332d}
-#fdLog .fdDu{border-bottom-right-radius:3px}
-#fdVorschlaege{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:none;overflow:visible}
-#fdVorschlaege button{min-height:40px;border-radius:10px;font-weight:700;padding:5px;white-space:normal;line-height:1.25}
-#fdVorschlaege button[aria-pressed=true]{color:var(--tap);background:#203b36;border-color:var(--tap)}
-#fdVorschlaege .fdAktion{background:#213932;border-color:#365d53;color:var(--tap)}
-#fdVorschlaege .fdNeu{color:var(--grey);border-color:transparent}
-#fdVorschlaege .fdAntwort{border-style:dashed}
-#fdForm{display:grid;grid-template-columns:auto 1fr 1.35fr;flex:none}
-#fdFrage{grid-column:1/-1;line-height:1.38;padding:9px 11px;resize:none;field-sizing:content;max-height:136px}
-#fdFrage:focus{border-color:var(--tap)}
-@supports not (field-sizing:content){#fdFrage:not(:placeholder-shown){height:104px}}
-#fdForm #fdMic{background:var(--soft);width:46px}
-#fdForm button{padding:5px 7px;font-size:14px;line-height:1.2;white-space:normal}
-#fdForm #fdOnline{background:var(--soft);color:var(--text)}
-#fdForm #fdSenden{background:var(--green);color:var(--ink)}
-#fdMic[hidden]+#fdSenden{grid-column:1/3}
-#fragDaniel .fdHinweis{opacity:1;color:var(--grey)}
-@media(max-height:680px){
- #fragDaniel{max-height:calc(100dvh - 18px);gap:6px;padding:10px}
- #fdFrage{max-height:132px}
+/* Der Chat bleibt neben der Bühne. Auf kleinen Bildschirmen scrollt zuerst der Verlauf. */
+#fragDaniel {
+  --fd-rand: 16px;
+  --fd-unten: max(var(--fd-rand), env(safe-area-inset-bottom));
+  --fd-gruen: #c7ed85;
+  --fd-linie: #494b43;
+  --fd-leise: #c3c4b9;
+  inset: auto var(--fd-rand) var(--fd-unten) auto;
+  width: min(444px, calc(100vw - 2 * var(--fd-rand)));
+  max-height: min(720px, calc(100dvh - var(--fd-unten) - max(var(--fd-rand), env(safe-area-inset-top))));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #66695e transparent;
+  border: 1px solid var(--fd-linie);
+  border-radius: 22px;
+  padding: 18px;
+  gap: 14px;
+  background: #1c1d1b;
+  box-shadow: 0 12px 64px #080907a6;
+  color: #f8f5eb;
+  font: 500 15px/1.5 Manrope, system-ui, sans-serif;
 }
-@media(max-width:380px){#fragDaniel{padding:10px}#fragDaniel .fdKopf strong{font-size:16px}#fragDaniel .fdKopf button{padding-inline:6px}#fdLog p{font-size:14px}}
-@media(max-height:560px){#fdLog{min-height:94px}#fdFrage{max-height:80px}#fdVorschlaege{display:flex;overflow-x:auto}#fdVorschlaege button{padding-inline:10px}}
+#fragDaniel .fdKopf {gap: 10px; padding-bottom: 13px; border-bottom: 1px solid #383a34}
+#fragDaniel .fdKopf::before {
+  content: "";
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid #606950;
+  background: #333b30 url(daniel-gesicht.webp?v=e8d6be595b) 0 0 / 400% 300% no-repeat;
+}
+#fragDaniel .fdKopf>div {flex: 1; min-width: 0}
+#fragDaniel .fdKopf strong {font-size: 18px; letter-spacing: -.03em}
+#fdThema {display: block; color: var(--fd-leise); font-size: 13px; font-weight: 600; overflow-wrap: anywhere}
+#fragDaniel .fdKopf button {min-height: 44px; padding-inline: 9px; font-weight: 650; border-color: var(--fd-linie)}
+#fragDaniel #fdTon[aria-pressed=true] {color: var(--fd-gruen); background: #2a3222; border-color: #424f36}
+#fragDaniel #fdZu {min-width: 44px; font-size: 25px; font-weight: 500; border-color: transparent}
+#fdLog {flex: 0 1 auto; min-height: 136px; gap: 10px; overscroll-behavior: contain}
+#fdLog:has(> :only-child) {min-height: 68px}
+#fdLog p {
+  flex: none;
+  max-width: 93%;
+  padding: 11px 14px;
+  font-size: 15px;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#fdLog .fdDaniel {border-bottom-left-radius: 4px; background: #2c2e29}
+#fdLog .fdDaniel small {display: block; margin-bottom: 3px; color: var(--fd-gruen); font-size: 12px; font-weight: 750}
+#fdLog .fdDu {border-bottom-right-radius: 4px; background: #404c32}
+#fdVorschlaege {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 8px;
+  flex: none;
+  overflow: visible;
+  padding: 0;
+}
+#fdVorschlaege button {
+  min-height: 44px;
+  border: 1px solid var(--fd-linie);
+  border-radius: 12px;
+  padding: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+#fdVorschlaege button[aria-pressed=true], #fdVorschlaege .fdAktion {
+  color: var(--fd-gruen);
+  background: #2a3222;
+  border-color: #63754b;
+}
+#fdVorschlaege .fdNeu {color: var(--fd-leise); border-color: transparent}
+#fdVorschlaege .fdAntwort {border-style: dashed}
+#fdForm {display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,1.2fr); gap: 8px; flex: none}
+#fdFrage {
+  grid-column: 1/-1;
+  min-height: 48px;
+  max-height: min(136px, 23dvh);
+  field-sizing: content;
+  padding: 11px 13px;
+  resize: none;
+  background: #141513;
+  line-height: 1.45;
+  border-color: #56584e;
+}
+#fdFrage::placeholder {color: #abaea1}
+#fdFrage:focus {border-color: var(--fd-gruen)}
+@supports not (field-sizing:content) {#fdFrage:not(:placeholder-shown) {height: 104px}}
+#fdForm button {min-height: 46px; padding: 6px; font-size: 14px; line-height: 1.25; white-space: normal}
+#fdForm #fdMic, #fdForm #fdOnline {background: #31332d; color: inherit; border: 1px solid var(--fd-linie)}
+#fdForm #fdMic {width: 46px}
+#fdForm #fdSenden {background: var(--fd-gruen); color: #1c2315}
+#fdForm button:disabled {opacity: .62}
+#fdMic[hidden]+#fdSenden {grid-column: 1/3}
+#fragDaniel .fdHinweis {opacity: 1; color: var(--fd-leise); line-height: 1.45}
+#fragDaniel :focus-visible {outline-color: var(--fd-gruen)}
+@media (hover:hover) {
+  #fdVorschlaege button:hover, #fragDaniel .fdKopf button:hover {border-color: var(--fd-gruen)}
+  #fdForm button:enabled:hover {filter: brightness(1.1)}
+}
+@media (max-width: 560px) {
+  #fragDaniel {--fd-rand: 8px; left: var(--fd-rand); width: auto; padding: 14px; gap: 12px}
+  #fragDaniel .fdKopf {gap: 7px; padding-bottom: 10px}
+  #fragDaniel .fdKopf::before {width: 37px; height: 37px}
+  #fragDaniel .fdKopf strong {font-size: 17px}
+  #fragDaniel .fdKopf button {padding-inline: 6px}
+}
+@media (max-width: 374px) {
+  #fragDaniel .fdKopf::before {display: none}
+  #fragDaniel {padding: 11px}
+  #fdForm button, #fdVorschlaege button {font-size: 13px}
+}
+@media (max-height: 660px) {
+  #fragDaniel {--fd-rand: 8px; gap: 9px; padding: 12px}
+  #fdLog {min-height: 106px}
+  #fdVorschlaege {gap: 6px}
+}
+@media (max-height: 560px) {
+  #fdVorschlaege {display: flex; overflow-x: auto; padding: 3px}
+  #fdVorschlaege button {padding-inline: 12px}
+}

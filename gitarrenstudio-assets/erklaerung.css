@@ -18,14 +18,18 @@ details.erk-schicht summary{min-height:44px;display:flex;align-items:center;curs
 .erk-auszug summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--gs-akzent,#a8e063)}
 .erk-auszug p{line-height:1.55;margin:.35rem 0}
 
-/* --- Lehrer immer sichtbar (Besitzer 13:26): kompakte Sticky-Bühne ---
- * Gross bleibt die Bühne im normalen Fluss (Bestand). Sobald der Nutzer in
- * den Lern-Bereich scrollt, setzt fortgeschrittene.js die Klasse gs-kompakt:
- * Die Bühne schrumpft auf eine Leiste (Gesicht + Griffbereich erkennbar),
- * bleibt per position:sticky oben und verschwindet nie. Tap = zurück nach oben. */
-section.stage.gs-kompakt{position:sticky;top:0;z-index:6;max-height:190px;overflow:hidden;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-@media (max-width:420px){
-  section.stage.gs-kompakt{max-height:150px}
+/* Der Abstand zum Text bleibt beim Wechsel aus #dcKontakt gleich. */
+body:has(#danielPlatz:not(:empty)) .stage :is(button,input,select,summary,a,textarea){scroll-margin-top:76px}
+#danielPlatz:empty{display:block;visibility:hidden;height:var(--gs-leistenhoehe,0px);border:0}
+#danielPlatz:has(.gs-kompakt){position:sticky;top:0;box-shadow:0 4px 12px #0003}
+#danielCoach button.gs-kompakt{position:relative;flex:none;min-height:44px;padding:0;margin-right:3px;border:0;border-radius:50%;background:none}
+#danielCoach button.gs-kompakt::after{content:"↑";position:absolute;bottom:-2px;right:-3px;width:18px;height:18px;border-radius:50%;background:#c8ea8b;color:#192110;font:800 15px/18px system-ui;text-align:center;box-shadow:0 0 0 2px #151713}
+#danielCoach button.gs-kompakt:hover{outline:2px solid #c8ea8b}
+@container (width < 655px){
+  #danielCoach button.gs-kompakt{width:44px;margin-inline:-2px -1px}
+}
+@container (width < 290px){
+  #danielCoach button.gs-kompakt{margin-inline:-5px -2px}
 }
 
 /* --- Live-Agent (API) --- */

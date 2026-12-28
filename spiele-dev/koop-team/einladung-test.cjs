@@ -7,7 +7,7 @@
 const assert = require("node:assert/strict");
 const { starteBrowser, geraet } = require("./geraet.cjs");
 const { starten } = require("./server.cjs");
-const SPIELE = ["wacht", "rallye", "jump", "tempel", "rift", "lebenspfad", "flug", "survivor", "traumhaus", "minis"];
+const SPIELE = ["menschheit", "wacht", "rallye", "jump", "tempel", "rift", "lebenspfad", "flug", "survivor", "traumhaus", "minis"];
 const was = process.argv.slice(2);
 if (!was.length) was.push("seite", ...SPIELE, "spaet:tempel", "spaet:rift");
 const bild = process.env.BILDER;
@@ -96,7 +96,10 @@ const sieht = (g, name, ms = 20000) => g.p.locator("#leute button", { hasText: n
           else await b.p.waitForTimeout(1500);
         } else {
           await Promise.all([a, b].map((g) => g.p.waitForFunction(() => window.__offen > 0, null, { timeout: 40000 })));
-          await zettel(a, tom + " kommt dazu", 15000);
+          if (fall === "menschheit") {
+            await b.p.waitForFunction(() => window.abDuo?.boot?.world?.cities[0].muehlbach, null, {timeout:40000});
+            await b.p.waitForSelector("#muehlbach[open] #mwLeiste");
+          } else await zettel(a, tom + " kommt dazu", 15000);
         }
         await b.p.waitForTimeout(1500);
       }

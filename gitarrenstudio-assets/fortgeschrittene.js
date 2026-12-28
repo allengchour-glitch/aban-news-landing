@@ -251,14 +251,9 @@ const TONART_ABDECKUNG = {
 };
 
 /* ---------- 5. Lehrer immer sichtbar (Besitzer 13:26) ---------- */
-/* Kompakt-Schwelle: Ab 320 px Scroll wird die Bühne kompakt + sticky,
- * unter 80 px wieder gross. Ehrliche Technik-Wahl: Die grosse Bühne wird
- * NICHT dauer-sticky gemacht (die Bestands-Sektion ist hoch; Dauer-Sticky
- * würde auf dem Handy den Lern-Inhalt verdecken – Bruch-Risiko). Stattdessen:
- * Sobald der Nutzer in den scrollbaren Lern-Bereich geht, bleibt Daniel als
- * kompakte Sticky-Bühne oben sichtbar und ein Tap springt zurück. */
+/* Im Browser bestimmt der tatsächliche Bildrand die Schwelle. */
 const BUEHNE_KOMPAKT_AB = 320, BUEHNE_GROSS_AB = 80;
-function buehneModus(scrollY) { return scrollY > BUEHNE_KOMPAKT_AB ? 'kompakt' : 'gross'; }
+function buehneModus(scrollY, bildende = BUEHNE_KOMPAKT_AB) { return scrollY > bildende ? 'kompakt' : 'gross'; }
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { CHECK_SCHLUESSEL, CHECK_AUFGABEN, aufgabeGekonnt, bewerteCheck, gekonnteThemen,
@@ -328,19 +323,47 @@ if (typeof document !== 'undefined') {
       });
       beobachter.observe(document.body, { childList: true, subtree: true });
 
-      /* Lehrer immer sichtbar: Kompakt-Sticky-Bühne (siehe buehneModus). */
+      /* Nur Daniels animiertes Porträt wird zum Rückweg. Die Bühne mit
+         Spielraster und Bedienelementen behält immer ihre volle Höhe. */
       const buehne = document.querySelector('section.stage');
-      if (buehne) {
-        let zustand = 'gross';
+      const platz = $('danielPlatz'), foto = $('photo'), kopf = $('dcKopf'), kontakt = $('dcKontakt');
+      if (buehne && platz && foto && kopf && kontakt) {
+        const zurueck = document.createElement('button');
+        zurueck.type = 'button';
+        zurueck.className = 'gs-kompakt';
+        zurueck.title = 'Zurück zur Bühne';
+        zurueck.setAttribute('aria-label', zurueck.title);
+        zurueck.onclick = () => {
+          if (kontakt.getAttribute('aria-expanded') === 'true') $('dcSchliessen').click();
+          const oben = buehne.getBoundingClientRect().top + window.scrollY - platz.offsetHeight - 8;
+          buehne.tabIndex = -1;
+          buehne.focus({ preventScroll: true });
+          window.scrollTo({ top: oben, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        };
         const pruefeScroll = () => {
-          const y = window.scrollY || 0;
-          if (zustand === 'gross' && buehneModus(y) === 'kompakt') { zustand = 'kompakt'; buehne.classList.add('gs-kompakt'); }
-          else if (zustand === 'kompakt' && y < BUEHNE_GROSS_AB) { zustand = 'gross'; buehne.classList.remove('gs-kompakt'); }
+          const kompakt = platz.contains(kontakt) && !foto.classList.contains('grossBild') &&
+            buehneModus(kontakt.parentElement.getBoundingClientRect().bottom, foto.getBoundingClientRect().bottom) === 'kompakt';
+          if (kompakt === zurueck.isConnected) return;
+          if (kompakt) {
+            kontakt.before(zurueck);
+            zurueck.append(kopf);
+          } else {
+            kontakt.prepend(kopf);
+            zurueck.remove();
+          }
         };
         window.addEventListener('scroll', pruefeScroll, { passive: true });
-        buehne.addEventListener('click', () => {
-          if (zustand === 'kompakt') window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Beim Wechsel in Dialoge und Vollbild wandert die Leiste mit.
+        // Ihr Platz bleibt frei, damit die Seite beim Schliessen nicht springt.
+        const groesse = new ResizeObserver(() => {
+          if (platz.contains(kontakt) && $('dcWunsch').hidden) {
+            platz.style.setProperty('--gs-leistenhoehe', platz.getBoundingClientRect().height + 'px');
+          }
+          pruefeScroll();
         });
+        for (const element of [platz, foto, buehne]) groesse.observe(element);
+        new MutationObserver(pruefeScroll).observe(platz, { childList: true });
+        pruefeScroll();
       }
     } catch (_) { /* Fortgeschrittenen-Block bleibt optional */ }
   });

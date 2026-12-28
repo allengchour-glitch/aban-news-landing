@@ -124,6 +124,14 @@
     if(reise){reiseUI.progress(nr,data);probe.update()}
     $('save').textContent=saved?'Fortschritt auf diesem Gerät gespeichert.':'Der Fortschritt gilt nur für diese Sitzung.';
   }
+  // Die Stufe 2 gehört zum Gitarren- und Percussionkurs. Die anderen
+  // Lernwege behalten ihre eigene Einteilung und die laufende Übung.
+  const anspruchsvoll=()=>$('kursNiveau').checked&&!pro&&!reise&&l.slug!=='drumming';
+  const kursAbschnitt=()=>anspruchsvoll()&&l.level<2?2:l.level;
+  $('kursNiveau').addEventListener('change',()=>{
+    section=kursAbschnitt();
+    chapters();
+  });
   function chapters(){
     $('progress').textContent=data.done.length+' / '+KURS.length+' geübt';
     $('fill').style.width=(data.done.length/KURS.length*100)+'%';
@@ -140,12 +148,13 @@
       return '<div class="chapter'+(fertig===ids.length?' fertig':'')+'"><button data-level="'+i+'" aria-expanded="'+(i===section)+'"><span class="level">'+stage+'</span>'+name+'<em>'+(fertig?fertig+' / ':'')+ids.length+'</em>'+icon('down')+'</button><div class="group" '+(section===i?'':'hidden')+'>'+items+'</div></div>';
     }).join('');
     // Wie in Lern-Apps: die nächste offene Lektion oben vorschlagen.
-    const offen=id=>!data.done.includes(id);
+    const offen=id=>!data.done.includes(id)&&(!anspruchsvoll()||KURS[id].level>=2);
     const ab=KURS.findIndex((v,id)=>id>=nr&&offen(id));
     const naechste=ab>=0?ab:KURS.findIndex((v,id)=>offen(id));
     $('weiter').hidden=naechste<0;
+    $('weiter').classList.toggle('aktuell',naechste===nr);
     if(naechste>=0){
-      $('weiter').querySelector('small').textContent=naechste===nr?'Weiter üben':'Als Nächstes';
+      $('weiter').querySelector('small').textContent=naechste===nr?'Weiter üben':anspruchsvoll()&&l.level<2?'Für Fortgeschrittene':'Als Nächstes';
       $('weiterTitel').textContent=(reise||pro?nr2(naechste+1):perc?letter(naechste):nr2(naechste+1))+' · '+KURS[naechste].title;
       $('weiter').dataset.lesson=naechste;
     }
@@ -284,7 +293,7 @@
   function load(id){
     if(!KURS[id])return;
     if(l.slug==='drumming'&&KURS[id].slug!=='drumming')resetSong();
-    stop();Unterricht.cancel(true);Handbild.closeView();nr=id;l=KURS[nr];section=l.level;bar='ab';mode='demo';tabs=!!l.solo;
+    stop();Unterricht.cancel(true);Handbild.closeView();nr=id;l=KURS[nr];section=kursAbschnitt();bar='ab';mode='demo';tabs=!!l.solo;
     if(pro&&['a','b','ab'].includes(data.range[id]))bar=data.range[id];
     restoreTempo();
     $('soloLive').hidden=!l.solo;
@@ -367,7 +376,7 @@
   window.addEventListener('hashchange',()=>{const r=route();switchTo(r.perc,r.id)});
   function showCourse(){
     stop();
-    section=l.level;
+    section=kursAbschnitt();
     if(matchMedia('(max-width:950px)').matches){
       if(!lib.open){lib.append(sidebar);lib.showModal()}
     }else sidebar.scrollIntoView({block:'nearest'});
@@ -406,9 +415,11 @@
     return f && KURS[f.nr]?f:null;
   }
   function stunde(naechste){
-    const box=$('stunde'),f=aufgabe();
+    const box=$('stunde'),fokus=aufgabe();
+    const passt=id=>!anspruchsvoll()||KURS[id].level>=2;
+    const f=fokus&&passt(fokus.nr)?fokus:null;
     if(reise&&!f){box.hidden=true;return}
-    const best=id=>Number(data.best[id]),geuebt=data.done.filter(id=>KURS[id] && id!==f?.nr);
+    const best=id=>Number(data.best[id]),geuebt=data.done.filter(id=>KURS[id]&&passt(id)&&id!==f?.nr);
     const tag=Math.floor(Date.now()/864e5);
     const sicher=geuebt.filter(id=>!(best(id)<80));
     const warm=sicher.length?sicher[tag%sicher.length]:-1;
@@ -1004,6 +1015,7 @@
       switchTo(ziel,i);return true;
     },
     starten:()=>start(),
+    vorspielen:()=>start(true),
     tempo:t=>{if(Number.isFinite(t)&&t!==bpm)speed(Math.round(t)-bpm)},
     mikroAus:()=>reiseUI.stopMic(),
     drumming:id=>drill.command(id),
