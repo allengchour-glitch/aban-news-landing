@@ -1,6 +1,6 @@
-import { pflaster } from "./landschaft.mjs?v=4";
-import { effekte as baueEffekte } from "./effekte.mjs?v=3";
-import { farben, welten, garten, karte, randfeld } from "./runde.mjs?v=3";
+import { pflaster } from "./landschaft.mjs?v=5";
+import { effekte as baueEffekte } from "./effekte.mjs?v=5";
+import { hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=5";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -385,6 +385,45 @@ function insel(n, platz, haus, menue, radius) {
       );
       o.position.set(x, 0, z);
       g.add(o);
+    } else if (typ === -6) {
+      // Stapler mit Schutzdach, Hubmast und zwei Gabeln.
+      box(g,gold,x,.34,z-.09,.82,.53,.72);
+      box(g,dunkel,x,.66,z-.15,.46,.21,.33);
+      box(g,gold,x,1.14,z-.13,.88,.1,.68);
+      for (const i of [-1,1]) {
+        for (const j of [-1,1]) rund(g,dunkel,x+i*.39,.18,z+j*.25,.35,.14,.35,pi/2);
+        box(g,dunkel,x+i*.32,.8,z-.32,.06,.65,.07);
+        box(g,dunkel,x+i*.24,.64,z+.26,.07,1.24,.08);
+        box(g,dunkel,x+i*.24,.12,z+.39,.1,.06,.34);
+      }
+      ball(g,rot,x,1.25,z-.16,.15,.15,.15);
+    } else if (typ === -7) {
+      for (const y of [.07,.84]) rund(g,0xc5864c,x,y,z,.94,.13,.94);
+      for (let i=0;i<5;i++) rund(g,i===2 ? gold : 0x204058,x,.2+i*.13,z,.76,.143,.76);
+      rund(g,dunkel,x,.92,z,.2,.035,.2);
+    } else if (typ === -8) {
+      box(g,0x23788a,x,.56,z,.74,1.12,.54);
+      for (const i of [-1,1]) {
+        ring(g,0xff582d,x,.69,z+i*.31,.82,.82,.74);
+        for(const j of [-1,1]) box(g,weiss,x+j*.3,.69,z+i*.31,.218,.15,.2);
+      }
+    } else if (typ === -9) {
+      for (let j=0;j<3;j++) ring(g,j===1 ? 0x394758 : 0x1f283a,x,.15+j*.24,z,.91,.91,1,0,pi/2);
+      box(g,gold,x,.42,z,.12,.84,.93);
+    } else if (typ === -4 || typ === -5) {
+      const farbe = [0xe85638,0x138997,0x3752a6,0xf8a328][Math.abs(Math.floor(x/3)+Math.floor(z/3)*2)%4];
+      const k = gruppe();
+      k.position.set(x,0,z);
+      if (typ===-5) k.rotation.y=pi/2;
+      box(k,farbe,0,.68,0,1,1.36,.96);
+      for (const seite of [-1,1]) {
+        for (const u of [-.37,-.12,.12,.37]) box(k,farbe,u,.68,seite*.477,.08,1.25,.055);
+        box(k,dunkel,0,.07,seite*.48,1,.09,.05);
+        box(k,weiss,.24,1.02,seite*.51,.31,.15,.018);
+        box(k,weiss,seite*.49,.68,.22,.035,1.15,.04);
+      }
+      box(k,farbe,0,1.36,0,1,.07,1);
+      g.add(k);
     } else if (typ === -2) {
       box(g, 0x15cdd9, x, 0.009, z, 1, 0.034, 1);
       for (let i = 0; i < 3; i++)
@@ -394,7 +433,7 @@ function insel(n, platz, haus, menue, radius) {
       kegel(g, 0xb94826, x, 1.36, z, 1.57, 0.91, 1.57).rotation.y = 0.785;
       box(g, holz, x, 0.34, z + 0.49, 0.34, 0.68, 0.046);
     } else {
-      let h = z === -a ? 1.66 : z === a ? 0.37 : 0.69;
+      let h = n===hafen ? .38 : z === -a ? 1.66 : z === a ? 0.37 : 0.69;
       box(g, rand, x, h / 2, z, 1, h, 1);
       box(g, weiss, x, h, z, 1, 0.094, 1);
       if (Math.abs(x)<a && Math.abs(z)<a) {
@@ -407,14 +446,73 @@ function insel(n, platz, haus, menue, radius) {
           box(g, akzent, x, h+.11, z, .36, .035, .36).rotation.y = pi/4;
         }
       }
-      if (z === -a && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
+      if (n!==hafen && z === -a && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
       if (n === 3 && Math.abs(x) < a && Math.abs(z) < a)
         for (let j = -1; j <= 1; j++)
           for (const k of [-1, 1])
             rund(g, k === 1 ? rot : gold, x + j * 0.29, h + 0.212, z + k * 0.237, 0.219, 0.35, 0.219);
     }
   }
-  for (let i = -5; i <= 5; i++) {
+  if (n===hafen) {
+    box(g,0x239bb0,0,-1.27,0,65,1,65);
+    for (let i=0;i<4;i++) {
+      const kai=gruppe();
+      kai.rotation.y=pi*i/2;
+      g.add(kai);
+      const z=-a-3;
+      if (i===0) {
+        // Portalkran mit Laufkatze, Seilen und schwebender Ladung.
+        for (const x of [-5,1]) {
+          box(kai,gold,x,3.5,z,.41,8.6,.55);
+          box(kai,holz,x,3.3,z-.55,.22,8.4,.27,0,.14);
+          box(kai,dunkel,x,1,z,.55,.65,.64);
+        }
+        box(kai,gold,-2,7.3,z,11,.54,.64);
+        box(kai,0x184259,1,6.44,z,1.39,1.2,1.35);
+        box(kai,0x87eaff,1,6.62,z+.68,1.22,.58,.07);
+        for (const x of [-2.8,-1.2]) box(kai,dunkel,x,5.65,z,.045,3,.045);
+        box(kai,0xd85337,-2,3.74,z,2.6,1.1,1);
+      } else if (i===1) {
+        // Westkai mit Frachter und Brücke.
+        box(kai,0x852d3d,0,.12,z,14,1.68,3);
+        box(kai,dunkel,0,1.1,z,14.3,.65,3.2);
+        for (let j=-2;j<=1;j++) for (let l=0;l<2;l++)
+          box(kai,[0xe95f3b,0x159c9a,0xffb133,0x3f619e][j+2+l&3],j*2.63,2+l*1.25,z,2.56,1.21,2.1);
+        box(kai,weiss,5,3.12,z,2.7,3.6,2.6);
+        box(kai,0x165069,5,4.4,z,2.9,.59,2.77);
+        box(kai,rot,5,5.68,z,.88,1.6,.9);
+      } else if (i===2) {
+        for (const x of [-4,0,4]) {
+          rund(kai,weiss,x,2.25,z,3.6,6,3.6);
+          rund(kai,0x2996b1,x,4,z,3.67,.66,3.67);
+          kegel(kai,0x354763,x,5.84,z,3.8,1.25,3.8);
+          box(kai,gold,x,2.6,z+1.8,.19,5.2,.17);
+        }
+      } else {
+        for (let j=0;j<6;j++) rund(kai,j%2 ? rot : weiss,0,j*1.13,z,2.9-j*.19,1.15,2.9-j*.19);
+        rund(kai,dunkel,0,6.36,z,2.6,.23,2.6);
+        rund(kai,0xffdd73,0,7,z,1.73,1.3,1.73);
+        kegel(kai,rot,0,8.2,z,2.57,1.2,2.57);
+      }
+      // Kleine Boote, Bojen und Wolken bleiben außerhalb der Laufwege.
+      for (const d of [-1,1]) {
+        const x=d*(a-3);
+        rund(kai,rot,x,-.25,z,1.18,1.1,1.18);
+        rund(kai,weiss,x,.31,z,.88,.32,.88);
+        kegel(kai,rot,x,.88,z,.8,.83,.8);
+        box(kai,weiss,x,.04,z-4,3.7,1.14,1.83);
+        box(kai,0x186778,x,.38,z-4,3.8,.17,1.94);
+        box(kai,holz,x,2.48,z-4,.09,4,.09);
+        kegel(kai,d>0 ? weiss : gold,x+.41,2.63,z-4,2,3.5,.26,.24);
+        for(let j=-1;j<=1;j++) ball(kai,0xfff4df,x+j*2,7.8+d-j*j*.41,z-5,4,1.78,2);
+      }
+      for (let j=-a;j<=a;j+=3) {
+        box(kai,dunkel,j,.59,-a,.28,.56,.28);
+        box(kai,gold,j,.9,-a,.36,.12,.36);
+        box(kai,0x74e6eb,j,-.75,z-2+Math.sin(j)*1.8,1.8,.03,.14);
+      }
+    }
+  } else for (let i = -5; i <= 5; i++) {
     const x = i * 2.82,
       z = -a - 2.28 - (i % 2),
       h = 2.89 + Math.sin(i * 7 + n) * 1.82;
@@ -644,7 +742,8 @@ export function grafik(canvas) {
     }
     konfetti.instanceMatrix.needsUpdate = true;
   }
-  return (s, id, t, menue, info, sicht = 0) => {
+  let sperren, hoehe = 0;
+  return (s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43) => {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
     langsam = dt > .032 ? langsam + 1 : Math.max(0, langsam - 1);
     schnell = dt < .021 ? schnell + 1 : 0;
@@ -683,6 +782,7 @@ export function grafik(canvas) {
         }
       }
       key = k;
+      sperren = new Set(karte(n,radius).teile.map(o => o.x+o.z*100));
       welt = insel(n, s.phase === "platz", s.haus, menue, radius);
       sz.add(welt);
       sz.background = new T.Color(welten[n][1]);
@@ -694,7 +794,32 @@ export function grafik(canvas) {
     ziel.set(folgt.x, 0, folgt.z);
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
     else focus.lerp(ziel, 1 - Math.exp(-dt * 13));
-    if (menue) {
+    const nah = !menue && sicht===3;
+    const fov = nah ? (cam.aspect<1 ? 72 : 58) : 40;
+    if (cam.fov!==fov) {
+      cam.fov=fov;
+      cam.updateProjectionMatrix();
+    }
+    if (nah) {
+      const x=Math.sin(blick), z=Math.cos(blick);
+      // Die Kamera steigt über Hindernisse im Rücken und sinkt sanft zurück.
+      let zielwinkel=neigung;
+      for (let d=.35;d<5.7;d+=.17) {
+        const a=focus.x+x*d, b=focus.z+z*d;
+        if (sperren.has(Math.round(a)+100*Math.round(b))) {
+          zielwinkel=Math.max(neigung,Math.atan2(.85,d));
+          break;
+        }
+      }
+      const tempo = zielwinkel>hoehe ? 17 : 6;
+      hoehe += (zielwinkel-hoehe)*(ruhig.matches || !hoehe ? 1 : 1-Math.exp(-dt*tempo));
+      const abstand=cam.aspect<1 ? 5.65 : 5.55;
+      const l=abstand*Math.cos(hoehe);
+      cam.position.set(focus.x+x*l, .85+Math.sin(hoehe)*abstand, focus.z+z*l);
+      cam.lookAt(focus.x,1.12,focus.z);
+      sz.fog.near=13;
+      sz.fog.far=36;
+    } else if (menue) {
       sz.fog.near = 9;
       sz.fog.far = 20;
       cam.position.set(2.21 + Math.sin(t * 0.3) * 0.6, 3.4, 5.11);
@@ -759,6 +884,7 @@ export function grafik(canvas) {
         }
       }
       o.rotation.y = p.schreck ? t * 14 : p.tanz ? t * 7 : p.form ? 0 : p.w;
+      if (nah && p===ich && !form && !p.schreck && !p.tanz) o.rotation.y=blick+pi;
       o.rotation.z = laeuft ? 0.085 * Math.sin(t * 12) : menue ? 0.067 * Math.sin(t * 3) : 0;
       o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : 1);
       if (form === 20) {
@@ -795,7 +921,7 @@ export function grafik(canvas) {
             Math.min(innerHeight - 176, Math.max(108, y)),
             Math.ceil(Math.hypot(ich.x - p.x, ich.z - p.z)),
           );
-        else if (x > 0 && x < innerWidth) info(p, x, y);
+        else if (v.z<1 && v.z>-1 && x > 0 && x < innerWidth) info(p, x, y);
       }
     }
     halo.visible = !menue && !ich.aus;
@@ -804,9 +930,9 @@ export function grafik(canvas) {
     zeiger.visible = halo.visible && s.phase !== "platz" && !ich.tanz;
     if (zeiger.visible) {
       zeiger.position.copy(halo.position);
-      zeiger.position.y = 1.95;
-      const groesse = cam.position.distanceTo(zeiger.position) * .728 / innerHeight;
-      zeiger.position.z -= groesse * 8;
+      zeiger.position.y = nah ? 1.66 : 1.95;
+      const groesse = cam.position.distanceTo(zeiger.position) * (nah ? 1.25 : .728) / innerHeight;
+      if (!nah) zeiger.position.z -= groesse * 8;
       zeiger.scale.setScalar(groesse * 22);
     }
     halo.material.color.set(ich.schutz ? 0x52e9ff : 0xffef76);

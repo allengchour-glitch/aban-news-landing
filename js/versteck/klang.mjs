@@ -1,113 +1,89 @@
-// Kurze, lokal erzeugte Klänge. Kein Download und kein Zugriff auf das Mikrofon.
+// Geräusche 0–28 aus Kenney Impact Sounds und Interface Sounds (CC0).
+// https://kenney.nl/assets/impact-sounds · https://kenney.nl/assets/interface-sounds
+// Danach Wind, Pfiff und Ente. Jede Spur belegt 600 ms, inklusive Ausklang.
+const klang = {
+  treffer:15, gefangen:16, gold:17, wechsel:18, kopie:19, serie:20, sieg:21,
+  jagd:22, fang:23, platsch:24, rutsch:25, scan:26, spur:26, verstecken:28,
+  ereignis:22, ende:18, tanz:19, mut:17, sprint:29, geist:29, tunnel:29,
+  tausch:29, wurf:29, pfiff:30, signal:30, quak:31, reingelegt:31, sahne:24,
+};
 export function tonstudio() {
-  let ctx, master, pegel, rauschen, takt = 0, schritt = 0, vorher, sekunde, phase;
-  const wecken = () => {
+  let ctx, master, bank, laden, pegel = 0, takt = 0, vorher, sekunde, phase, seite = 0, winkel = 0;
+  let strecke = 0, zuletzt = -1;
+  const ab = new Map();
+  function wecken() {
     try {
       if (!ctx) {
         ctx = new AudioContext();
         master = ctx.createGain();
-        master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
-        rauschen = ctx.createBuffer(1, ctx.sampleRate * 0.45, ctx.sampleRate);
-        const kanal = rauschen.getChannelData(0);
-        for (let i=0;i<kanal.length;i++) kanal[i]=Math.random()*2-1;
+        master.gain.value = pegel;
+        const schutz = ctx.createDynamicsCompressor();
+        schutz.threshold.value = -13;
+        schutz.ratio.value = 5;
+        master.connect(schutz).connect(ctx.destination);
       }
       if (ctx.state === "suspended") ctx.resume().catch(()=>{});
+      if (!laden) laden = fetch(new URL("./geraeusche.mp3?v=5", import.meta.url))
+        .then(r => r.arrayBuffer()).then(d => ctx.decodeAudioData(d))
+        .then(d => { bank = d; }).catch(()=>{ laden = null; });
     } catch {}
-  };
+  }
   document.addEventListener("pointerdown",wecken);
   document.addEventListener("keydown",wecken);
-  function laut(wert) {
-    if (!master || wert === pegel) return;
+  function laut(wert, blick = winkel) {
+    winkel = blick;
+    if (wert === pegel) return;
     pegel = wert;
-    master.gain.setTargetAtTime(wert,ctx.currentTime,0.015);
+    if (master) master.gain.setTargetAtTime(wert,ctx.currentTime,.018);
   }
-  function stimme(art, start, ende, dauer, pegel, zeit=0, ort=0) {
-    if (!master || document.hidden || ctx.state !== "running") return;
-    const t=ctx.currentTime+zeit, v=ctx.createGain(), luft=art==="luft";
-    const o=luft ? ctx.createBufferSource() : ctx.createOscillator();
-    let filter;
-    if (luft) {
-      o.buffer=rauschen;
-      filter=ctx.createBiquadFilter();
-      filter.type="bandpass";
-      filter.Q.value=1.4;
-      o.connect(filter).connect(v);
-    } else { o.type=art; o.connect(v); }
-    const frequenz=(filter || o).frequency;
-    frequenz.setValueAtTime(start,t);
-    frequenz.exponentialRampToValueAtTime(ende,t+dauer);
-    v.gain.setValueAtTime(0.0001,t);
-    v.gain.exponentialRampToValueAtTime(pegel,t+Math.min(0.024,dauer*0.17));
-    v.gain.exponentialRampToValueAtTime(0.0001,t+dauer);
+  function ton(n, v, tempo = 1, ort = 0, verzug = 0) {
+    if (!bank || !pegel || document.hidden || ctx.state !== "running") return;
+    const quelle = ctx.createBufferSource(), gain = ctx.createGain();
+    quelle.buffer = bank;
+    quelle.playbackRate.value = tempo * (.965 + Math.random()*.07);
+    gain.gain.value = v;
+    quelle.connect(gain);
     if (ort && ctx.createStereoPanner) {
-      const pan=ctx.createStereoPanner();
-      pan.pan.value=ort;
-      v.connect(pan).connect(master);
-    } else v.connect(master);
-    o.start(t); o.stop(t+dauer+0.015);
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = ort;
+      gain.connect(pan).connect(master);
+    } else gain.connect(master);
+    quelle.start(ctx.currentTime + verzug, n*.6, .59);
   }
-  const noten={
-    gold:[988,1480],serie:[784,1047,1319,1568,2093],mut:[659,988,1319],
-    kopie:[440,554,220,110],sprint:[180,380,720],reingelegt:[440,349,277,110,100],
-    ereignis:[523,784,1046],pfiff:[900,1300,1000],treffer:[420,610,880],
-    fang:[164,92],scan:[370,370,740],tanz:[392,494,587,784],geist:[700,430,340],
-    tunnel:[190,400,800],tausch:[988,494,247,988],spur:[330,660,990],wechsel:[470,640],
-    sieg:[523,659,784,1046,1318,1568],ende:[392,330,262],jagd:[196,392,587],
-    gefangen:[392,196,98],verstecken:[660,880],
-  };
   function spiele(a,e,p) {
-    const pan=e && p ? Math.tanh((e.x-p.x)/3)*0.9 : 0;
-    const v=e && p ? 1/(1+Math.hypot(e.x-p.x,e.z-p.z)*0.1):1;
-    if (a==="quak" || a==="reingelegt" || a==="sahne") {
-      for (const t of [0,.16]) {
-        stimme("sawtooth",376,179,.129,.047*v,t,pan);
-        stimme("triangle",745,411,.114,.082*v,t,pan);
-        stimme("luft",1540,820,.108,.14*v,t,pan);
-      }
-    }
-    if (a==="rutsch") {
-      stimme("sine",460,1510,.16,.118*v,0,pan);
-      stimme("sine",1490,109,.53,.13*v,.148,pan);
-      stimme("triangle",204,48,.22,.16*v,.62,pan);
-    }
-    if (a==="wurf") stimme("luft",521,3600,.32,.32*v,0,pan);
-    if (a==="sahne" || a==="platsch") {
-      stimme("luft",2100,260,.29,.57*v,0,pan);
-      for (let i=0;i<5;i++) stimme("sine",240+i*96,90,.099,.114*v,i*.047,pan);
-    }
-    const l=noten[a];
-    if (!l) return;
-    if (["sprint","fang","tausch","geist","tunnel","wechsel","spur"].includes(a))
-      stimme("luft",240,3200,0.34,0.28*v,0,pan);
-    if (["treffer","gefangen","reingelegt","jagd","serie"].includes(a))
-      stimme("sine",210,45,0.32,0.29*v,0,pan);
-    l.forEach((n,i)=>{
-      const zeit=i*(a==="gold"?0.064:0.097);
-      const gliss=a==="pfiff"?1.25:a==="tausch"?0.53:a==="scan"?1.6:1;
-      stimme(a==="pfiff"?"sine":"triangle",n,n*gliss,0.25,0.105*v,zeit,pan);
-      if (["serie","gold","sieg","pfiff"].includes(a))
-        stimme("sine",n*2,n*2*gliss,0.38,0.034*v,zeit+0.025,pan);
-    });
+    const n = klang[a];
+    if (!bank || n === undefined || ctx.currentTime < (ab.get(a) || 0)) return;
+    ab.set(a,ctx.currentTime + (n===31 ? .36 : .085));
+    const x = e && p ? e.x-p.x : 0, z = e && p ? e.z-p.z : 0;
+    const ort = Math.tanh((x*Math.cos(winkel)-z*Math.sin(winkel))/3)*.88;
+    const v = (n===30 ? .23 : n===31 ? .21 : .42)/(1+Math.hypot(x,z)*.14);
+    ton(n,v,n===17 ? 1.35 : n===29 ? 1.4 : 1,ort);
+    if (a==="sahne" || a==="rutsch") ton(16,v*.8,.95,ort,.09);
+    if (a==="treffer" || a==="sieg") ton(17,v*.65,1.2,ort,.12);
   }
   function umgebung(s,p,gefahr) {
-    if (!ctx || document.hidden) return;
+    if (!bank || document.hidden) return;
     const t=ctx.currentTime, sek=Math.ceil(s.zeit);
-    if (phase!==s.phase) { phase=s.phase; sekunde=null; vorher=null; }
-    if (sek!==sekunde && sek>0 && sek<=(s.phase==="jagd"?10:3))
-      stimme("sine",sek<=3?1050:720,540,0.14,0.095);
+    if (phase!==s.phase) { phase=s.phase; sekunde=null; vorher=null; strecke=0; }
+    if (sek!==sekunde && sek>0 && sek<=3) ton(27,.21,.87);
     sekunde=sek;
     if (p.aus) return;
     if (gefahr && t>takt) {
-      takt=t+0.95-gefahr*0.51;
-      stimme("sine",142,60,0.17,0.21*gefahr);
-      stimme("sine",115,54,0.14,0.16*gefahr,0.14);
+      takt=t+1.05-gefahr*.49;
+      ton(16,.26*gefahr,.53);
+      ton(16,.17*gefahr,.56,0,.15);
     }
-    if (vorher && t>schritt && Math.hypot(p.x-vorher.x,p.z-vorher.z)>0.04) {
-      schritt=t+(p.boost?0.135:0.235);
-      stimme("luft",s.welt===7?3800:960,210,0.12,0.14);
-      stimme("sine",140,69,0.084,0.075);
-    }
+    const weg = vorher ? Math.hypot(p.x-vorher.x,p.z-vorher.z) : 0;
     vorher={x:p.x,z:p.z};
+    if (weg>1.7 || weg<.002) return;
+    strecke+=weg;
+    if (strecke<.72) return;
+    strecke%=.72;
+    const boden = [5,9,12].includes(s.welt) ? 3 : s.welt===7 ? 6 :
+      [6,11].includes(s.welt) ? 9 : s.welt===4 ? 12 : 0;
+    zuletzt=(zuletzt+1+Math.floor(Math.random()*2))%3;
+    seite=1-seite;
+    ton(boden+zuletzt,p.boost ? .22 : .14,seite ? 1.04 : .96,seite ? .12 : -.12);
   }
   return {laut,spiele,umgebung};
 }

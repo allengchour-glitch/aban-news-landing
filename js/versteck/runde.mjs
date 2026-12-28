@@ -1,4 +1,5 @@
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
+export const hafen = 12;
 export const welten = [
   ["Villa Laguna", 0xffcf9f, 0x13968a, 0xfee4bb, 0xf57552, [1, 2, 3, 4], "Pool"],
   ["Galerie Aurora", 0xd2e6fd, 0x674297, 0xffdce2, 0xf75492, [5, 2, 1, 6], "Mode"],
@@ -12,6 +13,7 @@ export const welten = [
   ["Piratenbucht", 0x6cf0df, 0xa44a26, 0xffdb91, 0xe54135, [17, 13, 2, 4], "Schatzinsel"],
   ["Zuckerwatte", 0xffc7de, 0xad62b8, 0xffe2e9, 0x6be4dc, [18, 12, 5, 9], "Bonbonfabrik"],
   ["Drachenhain", 0x71609d, 0x493b66, 0x759b7a, 0xffaa3a, [19, 3, 14, 10], "Zauberwald"],
+  ["Sonnenkai", 0xffc898, 0x275573, 0x89949f, 0xffaf39, [10,13,8,7], "Containerhafen"],
 ];
 export const ereignisse = [
   "Poolwelle · seitliche Strömung!",
@@ -26,6 +28,7 @@ export const ereignisse = [
   "Goldrausch · alle Münzen zurück!",
   "Zuckerschock · Kostüme wechseln!",
   "Drachennebel · kurze Sicht!",
+  "Hafenpfiff · hör, aus welcher Richtung er kommt!",
 ];
 export const dinge = [
   "Figur",
@@ -95,6 +98,22 @@ export function karte(n, a = randfeld) {
   for (let x = -innen; x <= innen; x++)
     for (let z = -innen; z <= innen; z++) {
       if (!(x % 3) || !(z % 3)) continue;
+      if (n === hafen) {
+        // Versetzte Containerreihen, offene Ladebuchten und freie Querwege.
+        // Offener Umschlagplatz, freie Kurven an jeder zweiten Kreuzung.
+        if (Math.max(Math.abs(x),Math.abs(z))<=2) continue;
+        if (Math.abs(x)%6===1 && Math.abs(z)%6===1) continue;
+        const i = Math.floor(x/3), j = Math.floor(z/3);
+        const reihe = (i+j)%2 === 0;
+        const links = x-i*3 === 1, oben = z-j*3 === 1;
+        if ((reihe ? oben : links) && (i-j)%3 !== 0) add(x,z,reihe ? -4 : -5);
+        else {
+          const wahl=zufall();
+          if (wahl<.13) add(x,z,-6-Math.floor(zufall()*4));
+          else if (wahl<.53) add(x,z,arten[Math.floor(zufall()*4)]);
+        }
+        continue;
+      }
       if (n === 0 && x < -3 && z < -3) {
         add(x, z, -2);
         continue;
@@ -226,7 +245,7 @@ export function start(s, n, max, weiter = false) {
     });
   }
 }
-export function aktion(s, p, a, feld) {
+export function aktion(s, p, a, feld, wurfwinkel) {
   if (!p || !p.dabei || p.aus || !Object.hasOwn(dauer, a) || p.cd[a] > 0) return;
   const jagt = s.sucher === p.id;
   if (a === "quak") {
@@ -305,6 +324,7 @@ export function aktion(s, p, a, feld) {
         a = "treffer";
       } else if (s.chaos && !p.cd.torte) {
         // Ein verfehlter Griff schleudert eine Sahnetorte in Blickrichtung.
+        if (Number.isFinite(wurfwinkel)) p.w = wurfwinkel % (Math.PI*2);
         p.cd.torte = 4;
         s.torte = {id:"t"+ ++s.seq, x:p.x, z:p.z, w:p.w, t:0.85, form:22, dabei:true};
         s.effekte.push({x:p.x,z:p.z,a:"wurf",id:p.id,t:0.7,uid:++s.seq});
@@ -354,6 +374,11 @@ export function tick(s, feld, steuer, dt) {
     if (s.chaos && puls > s.puls) {
       s.puls = puls;
       s.einsatz = 7;
+      if (s.welt === hafen) {
+        const versteckt = s.spieler.filter(p => p.dabei && !p.aus && !p.schutz && p.id !== s.sucher);
+        const ziel = versteckt[(puls-1)%versteckt.length];
+        if (ziel) s.effekte.push({a:"signal",x:ziel.x,z:ziel.z,id:ziel.id,uid:++s.seq,t:1});
+      }
       if (s.welt === 9) for (const m of s.geld) m.weg = false;
       if (s.welt === 10)
         for (const p of s.spieler)

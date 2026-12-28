@@ -1,4 +1,4 @@
-import { tonstudio } from "./klang.mjs?v=3";
+import { tonstudio } from "./klang.mjs?v=5";
 import { wechsel } from "./wechsel.mjs";
 import {
   neu,
@@ -7,6 +7,7 @@ import {
   aktion,
   tick,
   weg,
+  hafen,
   welten,
   dinge,
   ereignisse,
@@ -14,8 +15,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=3";
-import { grafik } from "./bild.mjs?v=4";
+} from "./runde.mjs?v=5";
+import { grafik } from "./bild.mjs?v=5";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -155,8 +156,9 @@ function sende(m) {
   } else netzwerk?.senden(m);
 }
 function eingabe(a) {
-  if (host) aktion(s, ichJetzt(), a, feld);
-  else sende({ a });
+  const ziel = sicht===3 && a==="fang" ? blick+Math.PI : undefined;
+  if (host) aktion(s, ichJetzt(), a, feld, ziel);
+  else sende({ a, ziel });
 }
 function melden() {
   sende({ an: daten() });
@@ -300,7 +302,7 @@ function empfang(von, m) {
   }
   if (Array.isArray(m.v) && m.v.length === 2 && m.v.every((x) => Number.isFinite(x) && Math.abs(x) <= 1))
     steuer.set(von, m.v);
-  if (typeof m.a === "string") aktion(s, p, m.a, feld);
+  if (typeof m.a === "string") aktion(s, p, m.a, feld, m.ziel);
   if (typeof m.chat === "string" && Date.now() - (letzte.get(von) || 0) > 850) {
     letzte.set(von, Date.now());
     schreiben(p, m.chat);
@@ -471,7 +473,7 @@ function anziehen() {
 function auswahl(solo = false) {
   const welt = liste(
     welten.map((w) => w[0] + " · " + w[6]),
-    solo ? 0 : s.welt,
+    solo || s.phase === "platz" ? hafen : s.welt,
     "Schauplatz",
   );
   const art = liste(["Eine Runde", "Turnier · 3 Runden", "Liga · 5 Runden"], 0, "Spiellänge");
@@ -493,8 +495,9 @@ function auswahl(solo = false) {
   function vorschau() {
     const i = welt.selectedIndex;
     titel.textContent = welten[i][0];
-    nummer.textContent = "WELT " + String(i + 1).padStart(2, "0") + " / 12 ▾";
-    panorama.style.backgroundPosition = "center,center " + (100 * i) / 11 + "%";
+    nummer.textContent = "WELT " + String(i + 1).padStart(2, "0") + " / " + welten.length + " ▾";
+    panorama.classList.toggle("hafen",i === hafen);
+    panorama.style.backgroundPosition = i===hafen ? "center" : "center,center " + (100 * i) / 11 + "%";
 
     const sek = [140, 110, 85][grad.selectedIndex] + radius.selectedIndex * 12;
     tipp.textContent =
@@ -705,7 +708,7 @@ function menü() {
       knopf(ton ? "Effekte an" : "Effekte aus", (e) => {
         look.ton = ton = !ton;
         speichern(key, look);
-        studio.laut(ton && !document.hidden ? (mikro || duo ? 0.46 : 1) : 0);
+        studio.laut(ton && !document.hidden ? (mikro || duo ? 0.46 : 1) : 0, sicht===3 ? blick : 0);
         e.currentTarget.textContent = ton ? "Effekte an" : "Effekte aus";
         if (ton) klang("gold");
       }),
@@ -724,17 +727,44 @@ function menü() {
     knopf("Weiter", () => dialog.close(), true),
   );
 }
-const ansichten = ["Normal", "Weit", "Nah"];
+const ansichten = ["Normal", "Weit", "Nah", "3D"];
 const gespeichert = lesen("insel3d.sicht");
-let sicht = [0, 1, 2].includes(gespeichert) ? gespeichert : 0;
+let sicht = [0,1,2,3].includes(gespeichert) ? gespeichert : 0;
+let blick = 0, neigung = .52, drehen, rundenKey;
+function perspektive() {
+  const key = s.welt + ":" + s.nr + ":" + (s.phase==="platz");
+  if (key===rundenKey) return;
+  rundenKey=key;
+  blick=0;
+  neigung=.52;
+  const wahl = lesen(s.welt===hafen ? "insel3d.kai" : "insel3d.sicht");
+  sicht = [0,1,2,3].includes(wahl) ? wahl : s.welt===hafen ? 3 : 0;
+  kameraText();
+}
+addEventListener("pointerdown", e=>{
+  if (sicht!==3 || dialog.open || modus==="titel" || drehen || e.target.closest("button,footer,header,dialog")) return;
+  drehen={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+addEventListener("pointermove", e=>{
+  if (drehen?.id!==e.pointerId || sicht!==3) return;
+  blick-=(e.clientX-drehen.x)*.009;
+  neigung=Math.max(.16,Math.min(.93,neigung-(e.clientY-drehen.y)*.005));
+  drehen.x=e.clientX;
+  drehen.y=e.clientY;
+});
+function loslassen(e) { if (drehen?.id===e.pointerId) drehen=null; }
+addEventListener("pointerup",loslassen);
+addEventListener("pointercancel",loslassen);
+addEventListener("blur",()=>{ drehen=null; });
 function kameraText() {
   $("sicht").textContent = ansichten[sicht];
-  $("sicht").setAttribute("aria-label", "Kamera " + ansichten[sicht] + ". Wechseln zu " + ansichten[(sicht+1)%3]);
+  $("sicht").setAttribute("aria-label", "Kamera " + ansichten[sicht] + ". Wechseln zu " + ansichten[(sicht+1)%ansichten.length]);
 }
 kameraText();
 $("sicht").onclick = () => {
-  sicht = (sicht + 1) % 3;
-  speichern("insel3d.sicht", sicht);
+  sicht = (sicht + 1) % ansichten.length;
+  speichern(s.welt===hafen ? "insel3d.kai" : "insel3d.sicht", sicht);
+  if (sicht===3) info("Auf dem Spielfeld wischen zum Umsehen",2100);
   kameraText();
 };
 $("mehr").onclick = menü;
@@ -789,10 +819,13 @@ addEventListener("keyup", (e) => tasten.delete(e.code));
 addEventListener("blur", ruhe);
 function richtung() {
   const hat = (a, b) => Number(tasten.has(a) || tasten.has(b));
-  return [
+  const [x,z] = [
     hat("ArrowRight", "KeyD") - hat("ArrowLeft", "KeyA") || joystick[0],
     hat("ArrowDown", "KeyS") - hat("ArrowUp", "KeyW") || joystick[1],
   ];
+  if (sicht!==3) return [x,z];
+  const l = Math.max(1, Math.hypot(x,z));
+  return [(x*Math.cos(blick)+z*Math.sin(blick))/l, (z*Math.cos(blick)-x*Math.sin(blick))/l];
 }
 function botzug() {
   const j = spieler(s.sucher);
@@ -863,10 +896,56 @@ let fase = "",
   klangId = 0,
   vorher = performance.now(),
   pause = 0;
+const kompass = $("kompass"), pinsel = kompass.getContext("2d");
+let plan, breite;
+function lageplan(p) {
+  kompass.hidden = !p || p.aus || s.welt!==hafen || !["verstecken","jagd"].includes(s.phase);
+  if (kompass.hidden) return;
+  const r=s.radius || 11;
+  if (breite!==r) {
+    breite=r;
+    plan=document.createElement("canvas");
+    plan.width=plan.height=(2*r+1)*8;
+    const g=plan.getContext("2d");
+    g.fillStyle="#214558";
+    g.fillRect(0,0,plan.width,plan.height);
+    for (const {x,z,typ} of karte(hafen,r).teile) {
+      g.fillStyle=typ===-1 ? "#6396a8" : typ===-4 || typ===-5 ? "#dbf6ef" : "#8ca9ae";
+      g.fillRect((r+x)*8,(r+z)*8,8,8);
+    }
+    for(const {x,z} of garten) {
+      g.fillStyle="#22ffea";
+      g.beginPath();
+      g.arc((r+x+.5)*8,(r+z+.5)*8,6,0,Math.PI*2);
+      g.fill();
+    }
+  }
+  // Ausschließlich Gelände und die eigene Position zeichnen.
+  pinsel.save();
+  pinsel.clearRect(0,0,200,200);
+  pinsel.translate(100,100);
+  pinsel.rotate(sicht===3 ? blick : 0);
+  pinsel.drawImage(plan,-plan.width/2-p.x*8,-plan.height/2-p.z*8);
+  if (sicht===3) pinsel.rotate(-blick);
+  else pinsel.rotate(Math.PI-p.w);
+  pinsel.beginPath();
+  pinsel.moveTo(0,-17);
+  pinsel.lineTo(12,13);
+  pinsel.lineTo(0,8);
+  pinsel.lineTo(-12,13);
+  pinsel.closePath();
+  pinsel.strokeStyle="#102034";
+  pinsel.lineWidth=6;
+  pinsel.stroke();
+  pinsel.fillStyle="#ffdd46";
+  pinsel.fill();
+  pinsel.restore();
+}
 function hud() {
   const p = ichJetzt(),
     sucht = s.sucher === id,
     platzModus = s.phase === "platz";
+  lageplan(p);
   if (modus === "titel") {
     $("status").textContent = "";
     return;
@@ -892,6 +971,7 @@ function hud() {
           (sucht ? s.chaos ? "Tippe 3 Enten für +1 Punkt!" : "Präge dir die Gegenstände ein." : s.chaos ? "Pfeifen legt eine Bananenfalle!" : "Finde ein Versteck und bleib stehen."),
         4200,
       );
+    if (s.phase === "verstecken" && sicht===3) info("Wischen zum Umsehen · links laufen",2900);
     if (s.phase === "jagd" && !p.aus)
       info(sucht ? s.chaos ? "Fangen wirft bei Fehlschuss eine Torte!" : "Folge den Spuren und tippe aus der Nähe auf Fangen!" : "Der Sucher ist unterwegs! Achte auf den Herzschlag.");
   }
@@ -900,7 +980,7 @@ function hud() {
   const distanz = jagd && !sucht && !p.aus && spieler(s.sucher) ? abstand(p,spieler(s.sucher)) : Infinity;
   const gefahr = Math.max(0,1-distanz/5);
   const aktiv = jagd || s.phase === "verstecken";
-  studio.laut(ton && !document.hidden ? (mikro || duo ? 0.46 : 1) : 0);
+  studio.laut(ton && !document.hidden ? (mikro || duo ? 0.46 : 1) : 0, sicht===3 ? blick : 0);
   if (aktiv && ton) studio.umgebung(s,p,gefahr);
   $("reiz").className = !jagd || p.aus ? "" : p.scan ? "suche" : p.schutz ? "schutz" : p.boost ? "tempo" : gefahr ? "nah" : "";
   $("reiz").style.setProperty("--alarm",gefahr.toFixed(2));
@@ -912,7 +992,7 @@ function hud() {
   if (event && s.puls !== letzteWelle) {
     letzteWelle = s.puls;
     info(ereignisse[s.welt], 2800);
-    klang("ereignis");
+    if (s.welt!==hafen) klang("ereignis");
   }
   document.body.classList.toggle("nacht", event && [4, 11].includes(s.welt));
   document.body.classList.toggle("finale", jagd && s.zeit <= 20);
@@ -929,8 +1009,14 @@ function hud() {
   for (const e of s.effekte)
     if (e.uid > klangId) {
       klangId = e.uid;
-      if (e.id === id || ["treffer","reingelegt","pfiff","rutsch","sahne","platsch"].includes(e.a)
+      if (e.a==="signal" || e.id === id || ["treffer","reingelegt","pfiff","rutsch","sahne","platsch"].includes(e.a)
           || (jagd && e.a === "quak" && abstand(p,e)<7)) klang(e.a,e);
+      if (e.a==="signal" && sucht) {
+        const w=sicht===3 ? blick : 0;
+        const x=(e.x-p.x)*Math.cos(w)-(e.z-p.z)*Math.sin(w);
+        const z=(e.x-p.x)*Math.sin(w)+(e.z-p.z)*Math.cos(w);
+        info("Pfiff " + (Math.abs(x)>Math.abs(z) ? x<0?"links":"rechts" : z<0?"vor dir":"hinter dir"),1600);
+      }
       if (e.a === "sahne") {
         if (e.id === id) bonus("QUAAK! Du bist eine Ente!", "ente");
         else if (sucht) bonus("Sahne-Treffer!", "ente");
@@ -957,7 +1043,7 @@ function hud() {
         info((s.chaos ? spruch[p.faenge%4] : spruch[0]) + " +2 Punkte",1150);
       }
       if (e.a === "pfiff" && sucht)
-        info("Pfiff " + (e.x < p.x ? "links" : "rechts") + " " + (e.z < p.z ? "oben" : "unten"), 1250);
+        info(sicht===3 ? "Pfiff! Hör auf die Richtung." : "Pfiff " + (e.x < p.x ? "links" : "rechts") + " " + (e.z < p.z ? "oben" : "unten"), 1250);
     }
   const wartet = sucht && s.phase === "verstecken",
     tor = garten.some((t) => abstand(t, p) < 1.25);
@@ -1049,6 +1135,7 @@ function frame(t) {
     requestAnimationFrame(frame);
     return;
   }
+  perspektive();
   if (host && modus !== "titel" && läuft() && (!kanal || kanal.status === "connected")) {
     steuer.set(id, richtung());
     if (modus === "solo" && t - aktionZeit > 135) {
@@ -1058,7 +1145,7 @@ function frame(t) {
     for (let d = dt; d > 0; d -= 0.025) tick(s, feld, steuer, Math.min(0.025, d));
   }
   for (const el of namen.values()) el.hidden = true;
-  bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht);
+  bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht, blick, neigung);
   if (t - pause > 80) {
     hud();
     pause = t;
