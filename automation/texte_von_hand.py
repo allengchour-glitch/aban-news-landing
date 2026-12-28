@@ -4,7 +4,8 @@
 Eine Zeile JSON je Artikel: {"id", "titel"?, "kopf"?, "punkte"?: [..], "wissen"?: [[Stichwort, Satz], ..], "seo_titel"?, "seo_text"?, "ersetzen"?: [[alt, neu], ..], "fakten"?: {"Material": "Keramik", "Masse": ""}, "nur_tags"?: true}
  · fakten ändert Zeilen unter «Produktdetails» nach ihrem Stichwort: neuer Wert oder "" = Zeile weg (28.12.2026: «Material: Glas» stand unter einem Keramikteller).
  · Der Text wird immer frisch gelesen (nie aus einem Export). Ersetzt wird nur der Textkopf: alles vor dem Faktenblock, dem Sorglos-Kasten oder «Versand & Lieferung». Der Lieferzeit-Balken bleibt.
- · Steht im alten Kopf eine Tabelle oder ein Bild, bricht der Artikel ab («von Hand»), damit keine Grössentabelle verloren geht; mit "tabelle_weg": true gewollt.
+ · Steht im alten Kopf eine Tabelle oder ein Bild, bricht der Artikel ab («von Hand»); mit "tabelle_weg": true gewollt. Eine erkannte Grössentabelle (lx-groesse, ls-masstabelle, Überschrift «Grössentabelle») bleibt unter dem neuen Text stehen.
+ · Ein Wert unter "fakten", dessen Zeile fehlt, wird ergänzt; ohne Block «Produktdetails» wird er ausgelassen.
  · Vorher Sicherung nach dropship/texte-von-hand/sicherung.jsonl, danach Rücklesen. Zweiter Lauf = «schon so».
     python3 automation/texte_von_hand.py --selbsttest
     python3 automation/texte_von_hand.py DATEI.jsonl            # Probelauf
@@ -24,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 SICHER = os.path.join(os.path.dirname(HIER), "dropship", "texte-von-hand", "sicherung.jsonl")
-ENDEN = ('<div class="ls-produktdetails"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>")
+ENDEN = ('<div class="ls-produktdetails"', "<!-- ls-fakten-v1 -->", '<div class="ls-fakten"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>")
 ENDEN_CH = ("<h4>Details</h4>", "<h4>Warum bei LuxeStyle kaufen?</h4>")   # Artikel ab Schweizer Lager haben keinen Faktenblock; ohne diese Marke würden Details, Versandkasten und Warnhinweise mit ersetzt (28.12.2026)
 OHNE = lambda t: re.sub(r"\s+", "", t)
 SCHLOSS = threading.Lock()   # eine Sicherungszeile ist länger als der Schreibpuffer: ohne Schloss mischen sich gleichzeitige Zeilen
@@ -50,6 +51,9 @@ def baue(z, wasser=""):
     return t
 
 
+MASSBLOCK = re.compile(r'<!-- lx-groesse-v1 -->\s*<div class="lx-groesse".*?</table>\s*</div>\s*(?:<p\b[^>]*>.*?</p>\s*)?</div>|<div class="ls-masstabelle">.*?</div>\s*<!--/ls-masstabelle-->|(?:<h[34]>[^<]*(?:Grössentabelle|Masse)[^<]*</h[34]>\s*)<table\b.*?</table>', re.S)
+
+
 def neuer_text(alt, z):
     """→ (neuer Text, Grund). Grund gesetzt = nicht schreiben."""
     neu = alt
@@ -57,9 +61,10 @@ def neuer_text(alt, z):
         b = BALKEN.match(alt)
         a = b.end() if b else 0
         k = min([alt.index(e, a) for e in ENDEN if e in alt[a:]] or [alt.index(e, a) for e in ENDEN_CH if e in alt[a:]] or [len(alt)])
-        if not z.get("tabelle_weg") and re.search(r"<(?:table|img|iframe|video)\b", alt[a:k], re.I):
+        masse = "" if z.get("tabelle_weg") else "\n".join(MASSBLOCK.findall(alt[a:k])); rest = MASSBLOCK.sub("", alt[a:k])         # die Grössentabelle bleibt unter dem neuen Text stehen
+        if not z.get("tabelle_weg") and (re.search(r"<(?:table|img|iframe|video)\b", rest, re.I) or masse and "<div" in rest):
             return alt, "Tabelle oder Bild im alten Kopf"
-        neu = alt[:a] + (MARKE if MARKE in alt[a:k] else "") + baue(z, fest(alt[a:k], z)) + "\n" + alt[k:]
+        neu = alt[:a] + (MARKE if MARKE in alt[a:k] else "") + baue(z, fest(alt[a:k], z)) + "\n" + (masse + "\n" if masse else "") + alt[k:]
     for x, y in z.get("ersetzen") or []:
         if x not in neu and (re.search(r"\w{3}", y) and y in neu if y else bool(z.get("kopf")) and OHNE(baue(z, fest(alt, z))) in OHNE(alt)):   # schon ersetzt (ein kurzer Ersatz wie «.» beweist nichts); eine Streichung gilt nur als erledigt, wenn auch der neue Kopf schon steht
             continue
@@ -74,17 +79,16 @@ def neuer_text(alt, z):
 
 def fakten_aendern(text, F):
     """→ (Text, Grund). Zeilen im Block «Produktdetails» nach Stichwort ändern oder streichen; ist danach keine Zeile mehr da, fällt der ganze Block weg."""
-    m = re.search(r'<div class="ls-produktdetails"[^>]*>.*?</div>', text, re.S)
-    if not m:
-        return (text, "") if not any(F.values()) else (text, "kein Block «Produktdetails»")
+    m = re.search(r'<div class="ls-produktdetails"[^>]*>.*?</div>', text, re.S) or re.search(r'<div class="ls-fakten"[^>]*>.*?</div>', text, re.S)       # ls-fakten = ältere Tabelle «Technische Daten»
+    if not m: return text, ""                                                             # ohne Block gibt es nichts zu berichtigen, der Text darüber stimmt trotzdem
     b = m.group(0)
     for name, wert in F.items():
-        n = re.escape(H.escape(name, quote=False)); w = H.escape(str(wert).strip(), quote=False)
+        n_klar = H.escape(name, quote=False); n = re.escape(n_klar); w = H.escape(str(wert).strip(), quote=False)
         muster = (rf"(\s*<li>\s*<strong>{n}:?</strong>:?\s*)(.*?)(</li>)", rf"(\s*<tr>\s*<th[^>]*>{n}:?</th>\s*<td[^>]*>)(.*?)(</td>\s*</tr>)")
         T = [x for r in muster for x in re.finditer(r, b, re.S)]
         if not T:
-            if w: return text, f"«{name}» steht nicht unter Produktdetails"
-            continue                                                                    # schon gestrichen
+            if w and name not in ("Farbe", "Farben", "Muster", "Grösse", "Grössen"): b = re.sub(r"(\s*)(</ul>|</tbody>|</table>)", lambda x: (f"\n<li>\n<strong>{n_klar}:</strong> {w}</li>" if x.group(2) == "</ul>" else f"\n<tr>\n<th>{n_klar}</th>\n<td>{w}</td>\n</tr>") + x.group(0), b, count=1)   # geprüfter Wert, die Zeile fehlt (z. B. vom Reiniger gestrichen) → ergänzen; Farbe, Muster und Grösse stehen schon in der Auswahl
+            continue                                                                    # sonst: schon gestrichen
         if len(T) > 1: return text, f"«{name}» steht {len(T)}× unter Produktdetails"
         x = T[0]; b = b[:x.start()] + ((x.group(1).rstrip() + (" " if x.group(1).rstrip().endswith("</strong>") else "") + w + x.group(3)) if w else "") + b[x.end():]
     if not re.search(r"<li\b|<tr\b", b): b = ""
@@ -180,6 +184,19 @@ def selbsttest():
     ok("Balken bleibt", neuer_text(b + "<p>Alt</p>" + kasten, {"kopf": "Neu."})[0] == b + "<p>Neu.</p>\n" + kasten)
     tab = "<p>Alt</p><table><tr><td>S</td></tr></table>" + kasten
     ok("Tabelle hält an", neuer_text(tab, z)[1] and neuer_text(tab, z)[0] == tab)
+    lx = '<!-- lx-groesse-v1 --><div class="lx-groesse" style="m">\n<h4>Grössentabelle in cm</h4>\n<div style="o"><table><tr><td>M</td></tr>\n</table></div>\n<p style="k">Masse laut Hersteller.</p>\n</div>'
+    ls = '<div class="ls-masstabelle">\n<h4>📏 Masse dieses Modells (cm)</h4>\n<table><tr><td>S</td></tr></table>\n<p>Umfang</p>\n</div><!--/ls-masstabelle-->'
+    h4 = '<h4>📏 Grössentabelle (cm)</h4><table border="1"><tr><td>L</td></tr></table>'
+    for name, block in (("lx", lx), ("ls", ls), ("h4", h4)):
+        n1 = neuer_text("<p>Alt</p>" + block + "<p>Rest</p>" + fakten, z)
+        ok(f"Grössentabelle {name} bleibt", n1[1] == "" and n1[0].count(block) == 1 and "Alt" not in n1[0] and "Rest" not in n1[0] and n1[0].index("Neu.") < n1[0].index(block) < n1[0].index(fakten))
+        ok(f"Grössentabelle {name}: zweiter Lauf gleich", neuer_text(n1[0], z) == n1)
+        ok(f"Grössentabelle {name} gewollt weg", block not in neuer_text("<p>Alt</p>" + block + fakten, {**z, "tabelle_weg": True})[0])
+    ok("Grössentabelle neben fremdem Kasten hält an", neuer_text("<p>Alt</p>" + lx + "<div>Kundenfoto</div>" + fakten, z)[1])
+    ok("Grössentabelle neben anderer Tabelle hält an", neuer_text("<p>Alt</p>" + lx + "<table><tr><td>Akku</td></tr></table>" + fakten, z)[1])
+    af = '<!-- ls-fakten-v1 --><div class="ls-fakten" style="m">\n<h4>Technische Daten</h4>\n<table>\n<tr>\n<th>Material</th>\n<td>Andere</td>\n</tr>\n</table>\n</div><!-- /ls-fakten-v1 -->'
+    ok("ältere Tabelle «Technische Daten» bleibt", neuer_text("<p>Alt</p>" + af + kasten, z)[0].endswith("\n" + af + kasten))
+    ok("ältere Tabelle: Wert berichtigen", "<td>Holz</td>" in fakten_aendern(af, {"Material": "Holz"})[0])
     ok("Tabelle gewollt weg", not neuer_text(tab, {**z, "tabelle_weg": True})[1])
     ok("Tabelle im Faktenblock stört nicht", not neuer_text("<p>Alt</p>" + fakten.replace("<p>F</p>", "<table></table>"), z)[1])
     ok("ersetzen", neuer_text("<li>700 ml</li>", {"ersetzen": [["700 ml", "700 mAh"]]})[0] == "<li>700 mAh</li>")
@@ -194,7 +211,11 @@ def selbsttest():
     ok("Fakt ändern", fakten_aendern(fb, {"Material": "Keramik"}) == (fb.replace("Glas", "Keramik"), ""))
     ok("Fakt streichen", fakten_aendern(fb, {"Gewicht": ""}) == (fb.replace("\n<li>\n<strong>Gewicht:</strong> ca. 180 g</li>", ""), ""))
     ok("Fakt schon gestrichen", fakten_aendern(fb, {"Muster": ""}) == (fb, "") and fakten_aendern(kasten, {"Muster": ""}) == (kasten, ""))
-    ok("Fakt fehlt", fakten_aendern(fb, {"Muster": "Karo"})[1] and fakten_aendern(fb, {"Muster": "Karo"})[0] == fb and fakten_aendern(kasten, {"Muster": "Karo"})[1])
+    mk = fakten_aendern(fb, {"Leistung": "Karo & Punkt"})
+    ok("Fakt fehlt: Zeile kommt ans Ende der Liste", mk[1] == "" and mk[0].count("<strong>Leistung:</strong> Karo &amp; Punkt</li>") == 1 and mk[0].index("Leistung") > mk[0].index("Material") and mk[0].index("Leistung") < mk[0].index("</ul>", mk[0].index("ls-produktdetails")))
+    ok("Farbe wird nicht ergänzt", fakten_aendern(fb, {"Farbe": "Rot"}) == (fb, ""))
+    ok("Fakt ergänzen: zweiter Lauf ändert nichts", fakten_aendern(mk[0], {"Leistung": "Karo & Punkt"}) == mk)
+    ok("Fakt ohne Block: nichts erfinden, Text trotzdem schreiben", fakten_aendern(kasten, {"Muster": "Karo"}) == (kasten, ""))
     ok("letzte Zeile weg = Block weg", fakten_aendern(fb, {"Gewicht": "", "Material": ""}) == (kasten, ""))
     ok("Fakt mit Sonderzeichen", fakten_aendern(fb, {"Material": "Holz & Metall"})[0].count("Holz &amp; Metall") == 1)
     tb = '<div class="ls-produktdetails"><table><tr>\n<th style="a">Farbe</th>\n<td style="b">Rot</td>\n</tr><tr><th>Akku</th><td>5 mAh</td></tr></table></div>'

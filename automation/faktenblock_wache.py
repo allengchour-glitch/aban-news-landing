@@ -9,6 +9,7 @@ Es wird NICHTS erfunden: Einheiten werden nur ergänzt, wo das Feld sie festlegt
     python3 automation/faktenblock_wache.py [EXPORT.jsonl]                   # Trockenlauf mit Beispielen je Regel (ohne Export: Artikel der letzten 3 Tage)
     SCHARF=1 [WORKER=3] [CAP=n] python3 automation/faktenblock_wache.py [EXPORT.jsonl]   # schreibt (immer frisch gelesen, Textschloss), Sicherung dropship/_faktenblock_vorher.jsonl
     python3 automation/faktenblock_wache.py --zurueck ID,ID
+Auch die ältere Tabelle «Technische Daten» (class ls-fakten, 416 Artikel) läuft durch dieselben Regeln.
 Letzte Zeile = «FAKTENBLOCK: …»."""
 import collections
 import fcntl
@@ -33,7 +34,8 @@ ENGLISCH = re.compile(r"\b(?:lengths?|widths?|heights?|thick(?:ness)?|inch(?:es)
 MUSTERWORT = re.compile(r"muster|print|druck|motiv|streif|karo|kariert|blumen|blüten|floral|geblümt|leo|zebra|tupfen|punkt|zickzack|batik|paisley|blätter|tarn|camouf|camo|bunt|regenbogen|schriftzug|patchwork|tie-dye|hahnentritt|"
                         r"fischgr|animal|schlange|kuh|gras|stern|herz|farbverlauf|colorblock|mehrfarbig|ornament|mandala|norweger|weihnacht|totenkopf|schmetterling|graffiti", re.I)
 SPANNE = re.compile(r"^(?:0|1|20|21|35|36|55|56|75)\s*[-–]\s*(?:20|35|55|75)\s*l$|^(?:201|301|401|501|601|801)\s*(?:ml)?(?:\s*\(inclusive\))?\s*[-–]\s*(?:300|400|500|600|800|1000)\s*ml(?:\s*\(inclusive\))?$|^(?:500|800)\s*[-–]\s*1000\s*ml$|"
-                    r"^(?:below|under|less than|above|over|more than)\b|\bor (?:less|more)$", re.I)
+                    r"^(?:below|under|less than|above|over|more than|weniger als|mehr als)\b|\bor (?:less|more)$", re.I)
+ZELLE = re.compile(r"(?:10440|14500|16340|18350|18500|18650|20700|21700|26650|32700)$")          # Bauform der Akkuzelle, keine Kapazität
 GROESSEN = re.compile(r"^(?:\s*(?:\d{1,2}(?:\.5)?(?:\s*[-–/]\s*\d{1,2}(?:\.5)?)?)\s*[,;\s]\s*){2,}\d{0,2}(?:\s*[-–]\s*\d{1,2})?[,\s]*$|^\d{2}\s*[-–]\s*\d{2}(?:\s*,\s*\d{2}\s*[-–]\s*\d{2})*$")
 # Material: Titelwort → (Anzeige, was im Block dazu passt)
 MATERIAL = [(r"keramik|porzellan|steingut|steinzeug", "Keramik", r"keramik|porzellan|steingut|steinzeug|ton\b"), (r"edelstahl", "Edelstahl", r"stahl|metall|eisen"), (r"silikon", "Silikon", r"silikon|tpu|tpe|gummi"),
@@ -62,7 +64,8 @@ def einheiten(w):
     w = re.sub(r"(?<=[a-zA-Z])\s*\((?:ml|l|m|cm|mm|g|kg|v|w)\)$", "", w, flags=re.I); w = re.sub(r"(\d\s*[cm]m)\s*/\s*\d[\d.]*\s*[\"″”].*$", r"\1", w)   # «23L-27L (ml)», «3cm/7.67\" × …»
     for a, b in EINHEIT:
         w = re.sub(rf"(\d)\s*{a}(?![A-Za-zäöüÄÖÜ²³{'' if a in 'wva' else '/'}])", rf"\1 {b}", w, flags=re.I)
-    w = re.sub(r"(\d)\s*hz\b", r"\1 Hz", w, flags=re.I)
+    w = re.sub(r"(\d)\s*hz\b", r"\1 Hz", w, flags=re.I); w = re.sub(r"(\d) V\s*-+\.?\s*(\d+(?:\.\d+)? A)\b", r"\1 V / \2", w)          # «5V--2A 9V--1.6A»
+    w = re.sub(r"(\d A) (?=\d+(?:\.\d+)? V\b)", r"\1, ", w); w = re.sub(r"\bDC\s*/?\s*(?=\d)", "DC ", w); w = re.sub(r"(?<=\d)\s*X\s*(?=\d)", " × ", w); w = re.sub(r"(?<=[cm]m)\s*\+\s*(?=\d)", " + ", w)
     w = re.sub(r"(\d+(?:\.\d+)?) (l|ml)\s*[-–]\s*(\d+(?:\.\d+)?) \2\b", r"\1–\3 \2", w)
     w = re.sub(r"(\d+) V\s*[-–]\s*(\d+) V", r"\1–\2 V", w)
     w = re.sub(r"(?<=[a-zA-Z])\s*,\s*(?=\d)", ", ", re.sub(r"\b(cm|mm|m|ml)\s*(?=\d+(?:\.\d+)?\s*(?:cm|mm|m|ml)\b)", r"\1, ", w))   # «78 cm,90 cm», «1 m 2 m», «32 mm50 mm»
@@ -174,8 +177,9 @@ def putzen(Z, titel, typ, optionen, paket=None):
             if re.search(r"\bmAh\b", n, re.I) and not any(x == "Akku-Kapazität" for x, _ in Z): a, n = "Akku-Kapazität", einheiten(n)
             else: n = "" if SPANNE.search(n) or ENGLISCH.search(n) or not re.search(r"\d\s*\(?(?:ml|l|cl|kg|g|stk|liter)\b", n, re.I) or re.search(r"\bTB\b|Zoll", n) else einheiten(n)
         elif a == "Akku-Kapazität":
-            n = n + " mAh" if re.fullmatch(r"\d{2,5}", n) else "" if ENGLISCH.search(n) else einheiten(n)
-        elif a == "Leistung": n = n + " W" if re.fullmatch(r"\d+(?:\.\d+)?", n) else "" if ENGLISCH.search(n) else einheiten(n)
+            if ZELLE.match(n): a = "Akku"
+            else: n = n + " mAh" if re.fullmatch(r"\d{2,5}", n) else "" if ENGLISCH.search(n) else einheiten(n)
+        elif a == "Leistung": n = n + " W" if re.fullmatch(r"\d+(?:\.\d+)?", n) else "" if ENGLISCH.search(n) or re.search(r"\d\s*(?:g|kg|cm|mm|m)$", n, re.I) else einheiten(n)
         elif a == "Dicke": n = n + " mm" if re.fullmatch(r"\d{1,2}(?:\.\d+)?", n) else "" if ENGLISCH.search(n) or "appro" in n else re.sub(r"mm\s*\(?\s*mm\)?", "mm", einheiten(n))
         elif a == "Bildschirmgrösse":
             m = re.match(r"\s*(\d+(?:\.\d+)?)\s*(?:-?\s*(?:Zoll|inch)|$)", n, re.I); n = f"{m.group(1)} Zoll" if m and 0.4 <= float(m.group(1)) <= 120 else einheiten(n) if re.search(r"×.*[cm]m", n, re.I) or re.fullmatch(r"[\d.]+(?:\s*[-–/]\s*[\d.]+)+\s*Zoll", n) else ""
@@ -213,7 +217,49 @@ def lesen(text):
     return (m, [(re.sub(r"<[^>]+>", "", a).strip(" :"), H.unescape(re.sub(r"<[^>]+>", "", b)).strip()) for a, b in ZEILE.findall(m.group(0))]) if m else (None, [])
 
 
+# Ältere Fassung (416 Artikel aus dem Sommer): Tabelle «Technische Daten» mit «Material: Andere», «Anlass: Kindertag», «Akku: 650MAH»; 145 davon tragen daneben schon den neuen Block mit denselben Zeilen.
+ALT_BLOCK = re.compile(r'(?:<!-- ls-fakten-v1 -->\s*)?<div class="ls-fakten"[^>]*>.*?</div>(?:\s*<!-- /ls-fakten-v1 -->)?', re.S)
+ALT_ZEILE = re.compile(r"\s*<tr>\s*(<th[^>]*>)(.*?)</th>\s*(<td[^>]*>)(.*?)</td>\s*</tr>", re.S)
+ALT_NAME = {"Akku": "Akku-Kapazität", "Kapazität": "Fassungsvermögen", "Ärmel": "Ärmellänge", "Zielgruppe": "Für"}
+ALT_LEER = re.compile(r"andere[rs]?|sonstige[rs]?|normal|fashion|modisch|national|universal|alle jahreszeiten|vier jahreszeiten|ganzjährig", re.I)
+ALT_PACK = re.compile(r"^\s*(?:\d+\s*[x×]?\s*)?(?:\S*(?:verpackung|karton|tüte|opp-?beutel)|(?:geschenk)?box|schachtel|beutel)\s*$", re.I)
+
+
+def alt_lesen(text):
+    m = ALT_BLOCK.search(text or ""); klar = lambda x: H.unescape(re.sub(r"<[^>]+>", "", x)).strip(" :\n")
+    return (m, [(klar(a), klar(w)) for _, a, _, w in ALT_ZEILE.findall(m.group(0))]) if m else (None, [])
+
+
+def alt_neu(text, titel, typ, optionen, paket=None):
+    """Tabelle «Technische Daten» nach denselben Regeln putzen; was schon unter «Produktdetails» steht, fällt weg."""
+    m, Z = alt_lesen(text)
+    if not m: return text
+    b = m.group(0); schon = {a for a, _ in lesen(text)[1]}
+    name = lambda a, w: a if a == "Akku" and not re.search(r"\d\s*mah", w, re.I) else ALT_NAME.get(a, a)
+    N = [(a, w) for a, w in putzen([(name(a, w), re.sub(r"Japanisch/Koreanisch\s*", "", w) if a == "Stil" else w) for a, w in Z if a != "Anlass" and not ALT_LEER.fullmatch(w)], titel, typ, optionen, paket) if a not in schon]
+    if N != Z and Z:
+        L = list(ALT_ZEILE.finditer(b)); th, td = L[0].group(1), L[0].group(3)
+        if N: b = b[:L[0].start()] + "".join(f"\n<tr>\n{th}{H.escape(a, quote=False)}</th>\n{td}{H.escape(w, quote=False)}</td>\n</tr>" for a, w in N) + b[L[-1].end():]
+        else: b = re.sub(r"\s*(?:<h4>Technische Daten</h4>\s*)?<table\b.*?</table>", "", b, count=1, flags=re.S)
+    li = re.search(r"(<h4>Lieferumfang</h4>\s*<ul>)(.*?)(</ul>)", b, re.S)
+    if li:
+        P = re.findall(r"<li>.*?</li>", li.group(2), re.S); Q = [x for x in P if not ALT_PACK.match(H.unescape(re.sub(r"<[^>]+>", "", x)))]
+        if len(Q) < len(P): b = b[:li.start()] + (li.group(1) + "\n" + "\n".join(Q) + "\n" + li.group(3) if Q else "") + b[li.end():]
+    if b == m.group(0): return text
+    return text[:m.start()] + b + text[m.end():] if re.search(r"<tr\b|<li\b", b) else text[:m.start()].rstrip() + "\n" + text[m.end():].lstrip()
+
+
+def stand(text):
+    """Vergleichsbild für das Rücklesen: beide Blöcke, ohne Rücksicht auf Leerraum im HTML."""
+    m = ALT_BLOCK.search(text or "")
+    return lesen(text)[1], re.sub(r"\s+", "", H.unescape(re.sub(r"<[^>]+>", " ", m.group(0)))) if m else ""
+
+
 def neuer_text(text, titel, typ, optionen, paket=None):
+    return alt_neu(block_neu(text, titel, typ, optionen, paket), titel, typ, optionen, paket)
+
+
+def block_neu(text, titel, typ, optionen, paket=None):
     """→ neuer Text oder derselbe. Nur Blöcke mit <li>-Zeilen; Tabellenform bleibt unberührt."""
     m, Z = lesen(text)
     if not m or not Z or "<tr" in m.group(0): return text
@@ -258,7 +304,7 @@ def kandidaten(gql, export):
         for l in open(export, encoding="utf-8"):
             if re.fullmatch(r"\d+\s*", l): yield "gid://shopify/Product/" + l.strip(); continue                 # reine Nummernliste
             p = json.loads(l)
-            if "title" in p and "ls-produktdetails" in (p.get("descriptionHtml") or ""): yield p["id"]
+            if "title" in p and re.search(r'class="ls-(?:produktdetails|fakten)"', p.get("descriptionHtml") or ""): yield p["id"]
         return
     seit = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 3 * 86400)); c = None
     while True:
@@ -282,7 +328,7 @@ def lauf(gql, export, scharf, melde=print):
         with S:
             for k, (p, t, N) in enumerate(G):
                 a = e.get(f"a{k}") or {}
-                if a.get("userErrors") or not a.get("product") or lesen(a["product"]["descriptionHtml"])[1] != N: n["Fehler"] += 1; melde("  ⚠️", p["id"], a.get("userErrors") or "Rücklesen weicht ab")
+                if a.get("userErrors") or not a.get("product") or stand(a["product"]["descriptionHtml"]) != stand(t): n["Fehler"] += 1; melde("  ⚠️", p["id"], a.get("userErrors") or "Rücklesen weicht ab")
                 else:
                     n["geändert"] += 1
                     if n["geändert"] % 500 == 0: melde(f"  … {n['geändert']} geändert, {n['geprüft']} geprüft", flush=True)
@@ -299,7 +345,7 @@ def lauf(gql, export, scharf, melde=print):
             t = pruefen(p)
             with S: n["geprüft"] += 1
             if t == p["descriptionHtml"]: continue
-            _, A = lesen(p["descriptionHtml"]); _, N = lesen(t); d = dict(N)
+            A, N = lesen(p["descriptionHtml"])[1] + alt_lesen(p["descriptionHtml"])[1], lesen(t)[1] + alt_lesen(t)[1]; d = dict(N)
             with S:
                 if cap and n["geplant"] >= cap: break
                 n["geplant"] += 1
@@ -307,7 +353,7 @@ def lauf(gql, export, scharf, melde=print):
                     if d.get(a) != w: B[a + (" weg" if a not in d else " neu")].append((w, d.get(a, ""), p["title"], p["id"].split("/")[-1]))
                 n["Zeilen weg"] += len(A) - len(N); n["Zeilen neu"] += sum(d.get(a) not in (None, w) for a, w in A)
                 if not scharf: n["offen"] += 1; continue
-                with open(SICHER, "a", encoding="utf-8") as fh: fh.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "id": p["id"], "block": BLOCK.search(p["descriptionHtml"]).group(0)}, ensure_ascii=False) + "\n")
+                with open(SICHER, "a", encoding="utf-8") as fh: fh.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "id": p["id"], "block": (BLOCK.search(p["descriptionHtml"]) or [""])[0], "alt": (ALT_BLOCK.search(p["descriptionHtml"]) or [""])[0]}, ensure_ascii=False) + "\n")
             G.append((p, t, N))
         for k in range(0, len(G), 5): schreiben(G[k:k + 5])
     with ThreadPoolExecutor(int(os.environ.get("WORKER", "3"))) as ex: list(ex.map(stapel, [I[a:a + 25] for a in range(0, len(I), 25)]))
@@ -324,9 +370,12 @@ def zurueck(gql, ids):
     for l in open(SICHER, encoding="utf-8"):
         x = json.loads(l); S.setdefault(x["id"].split("/")[-1], x)
     for i in ids:
-        p = gql("query($i:ID!){product(id:$i){descriptionHtml}}", {"i": "gid://shopify/Product/" + i})["product"]; m = BLOCK.search(p["descriptionHtml"])
-        if m: print(i, gql("mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}", {"p": {"id": "gid://shopify/Product/" + i, "descriptionHtml": p["descriptionHtml"][:m.start()] + S[i]["block"] + p["descriptionHtml"][m.end():]}})["productUpdate"]["userErrors"])
-        else: print(i, "Block fehlt ganz, von Hand:", S[i]["block"][:200])
+        t = gql("query($i:ID!){product(id:$i){descriptionHtml}}", {"i": "gid://shopify/Product/" + i})["product"]["descriptionHtml"]; fehlt = []
+        for feld, muster in (("block", BLOCK), ("alt", ALT_BLOCK)):
+            m = muster.search(t); x = S[i].get(feld)
+            if x and m: t = t[:m.start()] + x + t[m.end():]
+            elif x: fehlt.append(x[:200])
+        print(i, gql("mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}", {"p": {"id": "gid://shopify/Product/" + i, "descriptionHtml": t}})["productUpdate"]["userErrors"], *("Block fehlt ganz, von Hand: " + x for x in fehlt))
 
 
 def selbsttest():
@@ -345,7 +394,8 @@ def selbsttest():
         ("Liter mit ml dahinter", E("Fassungsvermögen", "23L-27L (ml)", "Picknick-Rucksack", "Küche & Bar"), "23–27 l"), ("Komma mit Lücke", E("Höhe", "10. 1mm"), "10.1 mm"), ("Tausender mit Lücke", E("Länge", "ca. 1 80mm"), "ca. 180 mm"),
         ("Zoll dahinter", E("Verpackungsmasse", '19.5cm × 15.5cm × 3cm/7.67" × 6.10" × 1.18"'), "19.5 cm × 15.5 cm × 3 cm"), ("Einheit in Klammern", E("Masse", "44 × 18 × 30 (cm)"), "44 × 18 × 30 cm"), ("flacher Absatz", E("Absatzhöhe", "flach", "Sneaker mit flachem Absatz", "Herrenschuhe"), "flach"), ("Durchmesser", E("Masse", "80cm in diameter"), "Durchmesser 80 cm"), ("kaputte Zahl", E("Masse", "117. .8 × 133. .4 × 94. 9m"), ""), ("Kleinspannung", E("Spannung", "≤36V (V)"), ""), ("Netzspannung", E("Spannung", "220V (V)"), "220 V"), ("Spannung mit Strom", E("Spannung", "5V2A"), "5 V / 2 A"),
         ("Filterspanne", E("Fassungsvermögen", "36-55L"), ""), ("unter 20 l", E("Fassungsvermögen", "below 20L"), ""), ("Liter", E("Fassungsvermögen", "20L"), "20 l"), ("ml", E("Fassungsvermögen", "300ml"), "300 ml"), ("ohne Einheit", E("Fassungsvermögen", "100"), ""), ("Akku im falschen Feld", putzen([("Fassungsvermögen", "200 mAh")], "x", "Gadget", {}), [("Akku-Kapazität", "200 mAh")]),
-        ("Akku ohne Einheit", E("Akku-Kapazität", "800"), "800 mAh"), ("Leistung", E("Leistung", "10"), "10 W"), ("Dicke", E("Dicke", "11"), "11 mm"), ("doppelte Einheit", E("Dicke", "1.5mm (mm)"), "1.5 mm"), ("Bildschirm", E("Bildschirmgrösse", "1.57-Zoll TFT HD square screen"), "1.57 Zoll"), ("Bildschirm nackt", E("Bildschirmgrösse", "1.28"), "1.28 Zoll"), ("Gehäuse statt Bildschirm", E("Bildschirmgrösse", "49mm"), ""),
+        ("Akku ohne Einheit", E("Akku-Kapazität", "800"), "800 mAh"), ("Akkuzelle ist keine Kapazität", putzen([("Akku-Kapazität", "18650")], "Lampe", "Gadget", {}), [("Akku", "18650")]), ("Netzteilstufen", E("Spannung", "5V--2A 9V--1.6A 12V-.1.5A"), "5 V / 2 A, 9 V / 1.6 A, 12 V / 1.5 A"),
+        ("Gleichstrom", E("Spannung", "DC5V/ 1A"), "DC 5 V / 1 A"), ("grosses X", E("Masse", "87.6 X 87.6 x 13.4mm"), "87.6 × 87.6 × 13.4 mm"), ("Schliesskraft ist keine Leistung", E("Leistung", "800 G"), ""), ("weniger als", E("Fassungsvermögen", "weniger als 1 L"), ""), ("Drehmoment bleibt", E("Leistung", "12Nm"), "12Nm"), ("Leistung", E("Leistung", "10"), "10 W"), ("Dicke", E("Dicke", "11"), "11 mm"), ("doppelte Einheit", E("Dicke", "1.5mm (mm)"), "1.5 mm"), ("Bildschirm", E("Bildschirmgrösse", "1.57-Zoll TFT HD square screen"), "1.57 Zoll"), ("Bildschirm nackt", E("Bildschirmgrösse", "1.28"), "1.28 Zoll"), ("Gehäuse statt Bildschirm", E("Bildschirmgrösse", "49mm"), ""),
         ("Farbliste mit Auswahl", E("Farbe", "Schwarz, Weiss", opt={"Farbe": ["Schwarz", "Weiss"]}), ""), ("Farbliste ohne Auswahl", E("Farben", "Schwarz, Weiss"), ""), ("eine Farbe bleibt", E("Farbe", "Schwarz", opt={"Title": ["Default Title"]}), "Schwarz"), ("Grösse ohne Wahl", E("Grösse", "XS, S, M", opt={"Farbe": ["Rot", "Blau"]}), ""),
         ("Uni gegen Muster im Titel", E("Muster", "Unifarben", "Badekleid mit Blätterprint"), ""), ("Uni bleibt", E("Muster", "Unifarben", "Badekleid schwarz"), "Unifarben"), ("Muster doppelt", len(putzen([("Muster", "Karo"), ("Muster/Design", "kariert")], "Hemd", "Herrenmode", {})), 1),
         ("ärmellose Jacke", E("Ärmellänge", "Ärmellos", "Winterjacke für Damen", "Damenmode"), ""), ("ärmelloses Kleid", E("Ärmellänge", "Ärmellos", "Sommerkleid mit Trägern", "Damenmode"), "Ärmellos"), ("Ärmel am Handschuh", E("Ärmellänge", "Langarm", "Handschuhe für Damen", "Accessoires"), ""), ("Koreanisch", E("Stil", "Casual, Koreanisch"), "Casual"),
@@ -367,6 +417,22 @@ def selbsttest():
     gl("leerer Block verschwindet", neuer_text(T.replace("Glas", "Glas"), "Malkoffer", "Spielzeug & Spiele", {}), "<p>K</p>\n<h3>Versand</h3>")
     gl("zweiter Lauf ändert nichts", neuer_text(N, "Teller aus Keramik", "Küche & Bar", {}), N)
     gl("Sonderzeichen", lesen(neuer_text(T.replace("26", "20 × 30cm").replace("Glas", "Holz &amp; Metall"), "Brett", "Küche & Bar", {}))[1], [("Material", "Holz & Metall"), ("Masse", "20 × 30 cm")])
+    tr = lambda a, w: f'<tr>\n<th style="x">{a}</th>\n<td style="y">{w}</td>\n</tr>'
+    alt = lambda *Z, um="": '<p>K</p><!-- ls-fakten-v1 --><div class="ls-fakten" style="m">\n<h4>Technische Daten</h4>\n<table style="t">\n' + "\n".join(tr(a, w) for a, w in Z) + f'\n</table>\n{um}<p style="k">Angaben laut Hersteller.</p>\n</div><!-- /ls-fakten-v1 --><h3>Versand</h3>'
+    A = alt(("Material", "Andere"), ("Anlass", "Kindertag"), ("Akku", "650MAH"), ("Saison", "Alle Jahreszeiten"), ("Gewicht", "600 g"), ("Farbe", "Schwarz"))
+    B2 = neuer_text(A, "Lautsprecher", "Gadget", {"Farbe": ["Rot", "Blau"]})
+    gl("alter Block: leere Zeilen weg, Einheit richtig, Farbe steht in der Auswahl", (alt_lesen(B2)[1], B2.count('<th style="x">'), B2.startswith("<p>K</p><!-- ls-fakten-v1 -->"), B2.endswith("<!-- /ls-fakten-v1 --><h3>Versand</h3>")), ([("Akku-Kapazität", "650 mAh"), ("Gewicht", "600 g")], 2, True, True))
+    gl("alter Block: Zelle bleibt Zelle", alt_lesen(neuer_text(alt(("Akku", "18650"), ("Anlass", "x")), "Klingel", "Gadget", {}))[1], [("Akku", "18650")])
+    gl("alter Block: zweiter Lauf ändert nichts", neuer_text(B2, "Lautsprecher", "Gadget", {"Farbe": ["Rot", "Blau"]}), B2)
+    gl("alter Block: guter Stand bleibt Zeichen für Zeichen", neuer_text(alt(("Gewicht", "600 g")), "Lampe", "Gadget", {}), alt(("Gewicht", "600 g")))
+    gl("alter Block: nichts übrig = Block weg", neuer_text(alt(("Material", "Andere")), "Lampe", "Gadget", {}), "<p>K</p>\n<h3>Versand</h3>")
+    C = neuer_text(alt(("Anlass", "Kindertag"), um="<h4>Lieferumfang</h4>\n<ul><li>1 Handyhalter</li><li>1 Farbkartonverpackung</li></ul>\n"), "Halter", "Gadget", {})
+    gl("alter Block: Tabelle weg, Lieferumfang bleibt ohne Schachtel", ("<table" in C, "Technische Daten" in C, "Handyhalter" in C, "karton" in C, C.count("<h4>")), (False, False, True, False, 1))
+    gl("alter Block: Box als Ware bleibt", "Aufbewahrungsbox" in neuer_text(alt(("Gewicht", "1 kg"), um="<h4>Lieferumfang</h4><ul><li>1 Aufbewahrungsbox</li></ul>"), "Box", "Gadget", {}), True)
+    D = T.replace("26", "20 × 30 cm") + alt(("Material", "Metall"), ("Höhe", "10 mm"))
+    gl("alter Block neben neuem: doppelte Zeile weg", (alt_lesen(neuer_text(D, "Teller aus Keramik", "Küche & Bar", {}))[1], lesen(neuer_text(D, "Teller aus Keramik", "Küche & Bar", {}))[1][0]), ([("Höhe", "10 mm")], ("Material", "Keramik")))
+    gl("Vergleichsbild merkt eine andere Zeile im alten Block", stand(A) == stand(B2), False)
+    gl("Vergleichsbild überhört Leerraum", stand(B2) == stand(B2.replace("\n", "")), True)
     print("FAKTENBLOCK Selbsttest:", f"{len(f)} FEHLER {f}" if f else f"{k}/{k} grün")
     return 1 if f else 0
 
