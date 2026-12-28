@@ -1,4 +1,5 @@
-import {freunde} from '../v18/duo.js'
+import {freunde} from '../v18/duo.js?v=41d159f6ccf1'
+import {kompass} from './kompass.js?v=8694cf4419a8'
 import {stadtmenue} from '../v18/wechsel.js'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
@@ -96,7 +97,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=328ba9d38f1d',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=2163e899b29c',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -208,7 +209,7 @@ $('ton').onclick=async()=>{
  if(!lied.src)lied.src=new URL('../v1/keim.mp3',import.meta.url)
  try{await lied.play();if(!gestartet)$('ton').innerHTML=icon('ton')+'Musik aus'}catch{if(!gestartet)info('Die Musik konnte nicht starten.')}
 }
-const duo=freunde()
+const duo=freunde(kompass)
 function spielen(key,modus='',titel='',bach=false,zeit=5){
  if(gestartet)return
  gestartet=true
@@ -257,7 +258,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=328ba9d38f1d',import.meta.url)
+ script.src=new URL('./welt.js?v=2163e899b29c',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
