@@ -251,7 +251,7 @@ class PreisabgleichTest(unittest.TestCase):
 
 
 class LieferTest(unittest.TestCase):
-    kaufweg_dateien = ('_headers', 'sw.js', 'js/kit-preis.js', 'js/checkout-config.js',
+    kaufweg_dateien = ('_headers', 'sw.js', 'js/kit-preis.js', 'js/kit-download.js', 'js/checkout-config.js',
                        'functions/api/kit-download.js')
 
     def setUp(self):

@@ -32,7 +32,7 @@ function istKitKaufOderLieferung(url) {
     /^\/(?:en\/)?shop(?:\.html)?\/?$/.test(url.pathname) ||
     /^\/(?:ki-sichtbarkeit-audit|notfall-ordner)(?:\.html)?\/?$/.test(url.pathname) ||
     /^\/data\/shop-products(?:-en)?\.json$/.test(url.pathname) ||
-    /^\/js\/(?:shop-config(?:-en)?|kit-preis|checkout-config)\.js$/.test(url.pathname) ||
+    /^\/js\/(?:shop-config(?:-en)?|kit-preis|kit-download|checkout-config)\.js$/.test(url.pathname) ||
     /^\/(?:en\/)?danke-kit(?:\.html)?\/?$/.test(url.pathname) ||
     /^\/api\/kit-download\/?$/.test(url.pathname) ||
     url.pathname.startsWith("/downloads/kits/");

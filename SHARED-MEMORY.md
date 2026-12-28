@@ -95,6 +95,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Kit-Datei beim Herunterladen prüfen
+
+GEMESSEN am 28.12.2026 mit Testdaten auf beiden Rückkehrseiten.
+HTML und 404 lösten beim Klick keinen Download mehr aus. Nach manueller
+Prüfung liess sich die ZIP speichern. Zahlungsprüfung und Kaufziele bleiben
+gleich. [Test und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#zip-beim-herunterladen-prüfen).
+
 ## Codex · Schulden-Plan im Einzelpaket und Finanz-Kompass
 
 GEMESSEN am 28.12.2026 im lokalen Testbau. Beide Pakete verwenden dieselbe
