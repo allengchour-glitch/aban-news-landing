@@ -1179,5 +1179,95 @@
     "Venezianerkette"
    ]
   }
+ },
+ "16775806648711": {
+  "werte": {
+   "Cyan": "Dunkelblau",
+   "Ha Cyan": "Petrol",
+   "Rice Aprikose": "Cremeweiss"
+  }
+ },
+ "15454094950785": {
+  "werte": {
+   "Kitten khaki": "Karamell",
+   "Kitten Grau": "Grau",
+   "Kitten Rosa": "Rosa",
+   "Kleine Katze Hellgelb": "Hellgelb"
+  }
+ },
+ "15453956800897": {
+  "namen": {
+   "Farbe": "Hautton"
+  },
+  "werte": {
+   "Hellbraun": "Hellbraun",
+   "Bronze": "Bronze",
+   "Deep": "Dunkel",
+   "Hell": "Hell"
+  }
+ },
+ "15452317417857": {
+  "werte": {
+   "Perforiert Schwarz": "Schwarz, mit Lochmuster",
+   "Perforated Beige": "Beige, mit Lochmuster",
+   "Perforiert Beige": "Beige, mit Lochmuster",
+   "Perforiert Grau": "Grau, mit Lochmuster",
+   "Braun Perforiert": "Braun, mit Lochmuster",
+   "Doppelschnalle Schwarz": "Schwarz, zwei Schnallen",
+   "Doppelschnalle Beige": "Beige, zwei Schnallen",
+   "Doppelknopf grau": "Grau, zwei Schnallen",
+   "Doppelschnalle Braun": "Braun, zwei Schnallen"
+  }
+ },
+ "15454235132289": {
+  "namen": {
+   "Ausführung": "Farbe"
+  },
+  "werte": {
+   "VANILLA": "Vanille",
+   "VANILLE": "Vanille",
+   "LATTE": "Latte",
+   "CARAMEL": "Karamell",
+   "ESPRESSO": "Espresso"
+  }
+ },
+ "15454235361665": {
+  "namen": {
+   "Ausführung": "Farbe"
+  },
+  "werte": {
+   "Milkshake": "Milchbeige",
+   "Honey": "Honig",
+   "Caramel": "Karamell",
+   "Schokolade": "Schokolade"
+  }
+ },
+ "16751944368519": {
+  "namen": {
+   "Ausführung": "Set"
+  },
+  "werte": {
+   "Kombination1": "Set 1",
+   "Kombination2": "Set 2",
+   "Kombination3": "Set 3",
+   "Kombination4": "Set 4",
+   "Kombination5": "Set 5",
+   "Kombination6": "Set 6",
+   "Kombination7": "Set 7",
+   "Kombination8": "Set 8",
+   "Kombination9": "Set 9",
+   "Kombination10": "Set 10",
+   "Kombination11": "Set 11",
+   "Kombination12": "Set 12",
+   "Kombination13": "Set 13",
+   "Kombination14": "Set 14",
+   "Kombination15": "Set 15",
+   "Kombination16": "Set 16",
+   "Kombination17": "Set 17",
+   "Kombination18": "Set 18",
+   "Kombination19": "Set 19",
+   "Kombination20": "Set 20",
+   "Kombination21": "Set 21"
+  }
  }
 }
