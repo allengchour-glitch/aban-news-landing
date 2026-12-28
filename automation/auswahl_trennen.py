@@ -8,7 +8,7 @@ die Importer kennen zwei. Verwandt: groesse_im_farbwert.py (Grössenfeld gibt es
 REGEL (nichts raten): Jeder Wert des Feldes muss genau einen erkannten Grössen-, Geräte- oder Mengenteil tragen. Der Rest ist die Farbe oder das Motiv; trägt der Rest seinerseits ein
 volles Raster («gefüttert/ungefüttert», «Leder/Wildleder», «6 cm/8 cm»), wird er ein drittes Feld. Alles muss eindeutig bleiben, sonst Hand (`dropship/auswahl-trennen/manuell.md`).
 Varianten-IDs, SKUs, Preise, Bilder bleiben. Geschrieben wird nur, was in `dropship/auswahl-trennen/frei.json` steht (Plan gelesen) oder was die Regel «sicher» nennt.
-`dropship/auswahl-trennen/hand.json` = von Hand gelesene Fälle: {ID: {"namen": {Feld: neu}, "werte": {Teil: neu}}} oder ein ganzer Plan {"felder": [..], "zu": {alter Wert: [Teil je Feld]}}.
+`dropship/auswahl-trennen/hand.json` = von Hand gelesene Fälle: {ID: {"feld": Name bei zwei echten Feldern, "namen": {Feld: neu}, "werte": {Teil: neu}}} oder ein ganzer Plan {"felder": [..], "zu": {alter Wert: [Teil je Feld]}}.
 
   python3 automation/auswahl_trennen.py [ID ..]              Plan lesen (live), schreibt nichts
   SCHARF=1 python3 automation/auswahl_trennen.py [ID ..]     schreiben: productOptionsCreate (LEAVE_AS_IS) → productVariantsBulkUpdate → Rücklesen
@@ -211,10 +211,111 @@ def _gleich(v):
     return v.lower() if re.search(r"\d", v) else re.sub(r"[\s,·/–-]+", "", v.lower())
 
 
+# ---- Für wen? Familien- und Partnerlook («Rot · Papa S», «Weiss, Damen35», «36 Herren») ------------------------------------------------------------------------
+WER = [("Papa", r"papa|vater|dad(?:dy)?|father"), ("Mama", r"mama|mutter|mom(?:my)?|mother"), ("Baby", r"baby(?=[ ,-]|\d|$)|strampler|bodysuit|onesie|kletterkleidung|infants?|säuglinge?"), ("Junge", r"jungen?(?:anzug| anzug)?|knaben(?:anzug| anzug)?|boys?"),
+       ("Mädchen", r"mädchen(?:anzug| anzug)?|girls?"), ("Kind", r"kind(?:er)?(?:kleidung)?|kids?"), ("Hund", r"hunde?|pets?|dog|(?:haus)?tier(?:kleidung)?"), ("Erwachsene", r"erwachsene[rn]?"),
+       ("Herren", r"herren(?:bekleidung)?|männer"), ("Damen", r"damen(?:bekleidung)?|frauen")]
+PERSON = re.compile(r"(?<![A-Za-zäöüÄÖÜ])(?:" + "|".join(f"({r})" for _, r in WER) + r")(?=[^a-zäöü]|$)(?:[- ](?:modelle?|code))?", re.I)
+PGR = r"(?:\d{1,2}[TY]\d{2,3}|\d{2,3} \d{1,2} ?(?:[-–/]|to|bis) ?\d{1,2} ?m|[2-9]X[SL]|X{0,4}[SL]|M|\d{1,3}(?:[.,]5)?(?: ?(?:[-–/]|to|bis|oder|or| ) ?\d{1,3}(?:[.,]5)?)? ?(?:cm|m(?:onate?)?|j(?:ahre?)?|t|y)?)(?![A-Za-zÄÖÜäöü0-9])"
+NACH = re.compile(rf"^\s*[,·-]?\s*(?:gr\.? ?|grösse ?|us (?:gr\.? ?|grösse ?))?({PGR})", re.I)
+VOR = re.compile(rf"(?:^|(?<=[\s,·/-]))(?:gr\.? ?|grösse ?)?({PGR})[\s,·-]*$", re.I)
+
+ENDE = re.compile(rf"[\s,·-]\s*(?:gr\.? ?|grösse ?)?({PGR})$", re.I)
+
+
+def _pgroesse(t, wer):
+    """Grösse zur Person: «12» beim Baby sind Monate, beim Kind Jahre, ab 50 Zentimeter; Buchstaben und Schuhgrössen bleiben."""
+    t = t.strip().replace(",", ".")
+    m = re.fullmatch(r"(\d{1,2}) ?[ty] ?(\d{2,3})", t, re.I)
+    if m:
+        return f"{m[1]} Jahre ({m[2]} cm)"
+    m = re.fullmatch(r"\d{2,3} (\d{1,2}) ?(?:[-–/]|to|bis) ?(\d{1,2}) ?m", t, re.I)                # «90 12–18M»: das Alter genügt
+    if m:
+        return f"{m[1]}–{m[2]} Monate"
+    m = re.fullmatch(r"(\d{1,3}(?:\.5)?)(?: ?(?:[-–/]|to|bis|oder|or| ) ?(\d{1,3}(?:\.5)?))? ?(cm|m(?:onate?)?|j(?:ahre?)?|t|y)?", t, re.I)
+    if not m:
+        return t.upper()
+    a, b, e = m[1], m[2], (m[3] or "").lower()
+    if b and not float(a) < float(b):
+        return None
+    z = f"{a}–{b}" if b else a; h = float(b or a)
+    if e == "cm" or not e and wer in ("Baby", "Kind", "Junge", "Mädchen") and float(a) >= 50:
+        return z + " cm"
+    if e[:1] == "m" or not e and wer == "Baby" and h <= 36:
+        return z + (" Monat" if z == "1" else " Monate")
+    if e[:1] in ("j", "t", "y") or not e and wer in ("Kind", "Junge", "Mädchen") and h <= 17:
+        return z + (" Jahr" if z == "1" else " Jahre")
+    return z
+
+
+def plan_person(titel, name, werte):
+    """Design | Für | Grösse. None, wenn weniger als 90 % der Werte eine Person nennen oder nur eine Person vorkommt."""
+    zu = {}; ohne_p = []; familie = len({k for w in werte for m in PERSON.finditer(w) for k, g in enumerate(m.groups()) if g}) >= 2
+    for w0 in werte:
+        w = re.sub(r"(?i)\beltern[- ]kind\b", "", w0); M = list(PERSON.finditer(w))
+        if not M and familie:                                                                # «Rosa, 3M» zwischen Mama und Papa ist die Babygrösse, «Rosa, 150 cm» die Kindergrösse
+            x = re.search(r"(?:^|[\s,·-])(\d{1,3}(?: ?[-–] ?\d{1,3})? ?(m|cm))$", w, re.I)
+            if x:
+                wer = "Baby" if x[2].lower() == "m" else "Kind"; zu[w0] = [_gross(w[:x.start()].strip(" ,·/-:")), wer, _pgroesse(x[1], wer)]; continue
+        if len({k for m in M for k, g in enumerate(m.groups()) if g}) != 1:
+            ohne_p.append(w0); continue
+        m = M[0]; wer = WER[next(k for k, g in enumerate(m.groups()) if g)][0]; vor, nach = re.sub(r"(?i)\s*\bfür\s*$", "", w[:m.start()]), re.sub(r"(?i)^\s*anzug\b", "", w[m.end():])
+        n = NACH.match(nach); v = None if n else VOR.search(vor); e = None if n or v else ENDE.search(nach)
+        if e:
+            g, rest = e[1], vor + " , " + nach[:e.start()]
+        elif n:
+            g, rest = n[1], vor + " , " + nach[n.end():]
+        elif v:
+            g, rest = v[1], vor[:v.start()] + " , " + nach
+        else:
+            g, rest = "", vor + " , " + nach
+        g = _pgroesse(g, wer) if g else ""
+        if g is None:
+            return None
+        if not g:                                                                            # «Zufällig-18 m · Mädchen»: Grösse steht als eigener Teil im Rest
+            t = teile(rest); k = [k for k in range(0, len(t), 2) if (erkenne(t[k], wer not in ("Herren", "Damen")) or ("",))[0] == "Grösse"]
+            if len(k) == 1:
+                g = erkenne(t[k[0]])[2]; rest = "".join(ohne(t, k[0]))
+        rest = re.sub(r"\s*(?:[,·/|]|(?<=\s)-|-(?=\s|$)|^-)\s*(?:(?:[,·/|]|-)\s*)*", ", ", rest); zu[w0] = [_gross(rest.strip(" ,·/-:")), wer, g]
+    if len(ohne_p) > 0.1 * len(werte) or len({v[1] for v in zu.values()}) < 2:
+        return None
+    if ohne_p:
+        return {"sicher": False, "grund": f"ohne Person: {ohne_p[:4]}", "felder": [], "zu": {}}
+    groessen = [bool(v[2]) for v in zu.values()]; design = [bool(v[0]) for v in zu.values()]
+    if any(groessen) and not all(groessen):
+        return {"sicher": False, "grund": f"ohne Grösse: {[w for w in werte if not zu[w][2]][:4]}", "felder": [], "zu": {}}
+    if any(design) and not all(design):
+        return {"sicher": False, "grund": f"ohne Farbe oder Design: {[w for w in werte if not zu[w][0]][:4]}", "felder": [], "zu": {}}
+    D_ = {}
+    for w in werte:
+        D_.setdefault(_gleich(zu[w][0]), zu[w][0])
+    zu = {w: [D_[_gleich(v[0])], v[1], v[2]] for w, v in zu.items()}; spalten = []
+    if all(design):
+        spalten.append(("Farbe" if not farblos(D_.values()) else "Motiv" if len(D_) > 1 else "Ausführung", 0))
+    spalten.append(("Für", 1))
+    if all(groessen):
+        spalten.append(("Grösse", 2))
+    if len(spalten) < 2:
+        return None
+    if not all(groessen) and len(werte) < 1.4 * len(D_):                                     # jedes Modell nur für eine Person: das Trennen brächte nichts
+        return None
+    neu = {w: [zu[w][k] for _, k in spalten] for w in werte}; felder = []
+    for n, k in spalten:
+        x = list(dict.fromkeys(zu[w][k] for w in werte)); felder.append((n, sorted(x, key=rangfolge) if n == "Grösse" else x))
+    if len({tuple(x.lower() for x in v) for v in neu.values()}) != len(werte):
+        return {"sicher": False, "grund": "nicht eindeutig", "felder": felder, "zu": neu}
+    grund = [f"Zahl im Rest: {v}" for v in D_.values() if all(groessen) and MASSREST.search(v)][:1]
+    return {"sicher": not grund, "grund": "; ".join(grund), "felder": felder, "zu": neu}
+
+
 def plan(titel, name, werte):
     """→ {"felder": [(Name, [Werte in Reihenfolge])], "zu": {alter Wert: [Teil je Feld]}, "sicher": bool, "grund": str} | None (kein gemischtes Feld)."""
     if len(werte) < 4:
         return None
+    if sum(bool(PERSON.search(w)) for w in werte) >= 0.7 * len(werte):
+        p = plan_person(titel, name, werte)
+        if p:
+            return p
     kind = bool(KIND.search(titel or "")); T = {w: teile(w) for w in werte}
     if sum(len(t) >= 3 for t in T.values()) < 0.9 * len(werte):
         return None
@@ -311,7 +412,7 @@ def plan(titel, name, werte):
     return {"sicher": not grund, "grund": "; ".join(grund), "felder": felder, "zu": neu}
 
 
-ORDNEN = ("Grösse", "Länge", "Menge", "Absatzhöhe", "Dicke", "Durchmesser", "Breite", "Inhalt")
+ORDNEN = ("Grösse", "Länge", "Menge", "Absatzhöhe", "Dicke", "Durchmesser", "Breite", "Inhalt", "Sehstärke", "Speicherkarte")
 WFOLGE = ["Neugeboren", "Klein", "Mittel", "Gross", "Sehr gross", "Übergrösse", "Einheitsgrösse"]
 KFOLGE = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "2XL", "XXXL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL"]
 
@@ -324,6 +425,8 @@ def rangfolge(w):
     z = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", w)]
     if "Jahr" in w:
         z = [x * 12 for x in z]
+    if re.search(r"\d cm$", w):
+        return (1, 1, *(z[:1] or [1e9]), w) if len(z) < 2 else (1, 1, z[0] + z[1] / 1000, w)  # Zentimeter hinter Monate und Jahre
     return (1, 0, *(z[:1] or [1e9]), w) if len(z) < 2 else (1, 0, z[0] + z[1] / 1000, w)
 
 
@@ -361,8 +464,10 @@ def anpassen(z, h):
     return {"felder": felder, "zu": zu, "sicher": ok, "grund": "" if ok else "Handangabe nicht eindeutig"}
 
 
-def feld_waehlen(p):
-    """Das eine Feld mit mehreren Werten; die übrigen Felder müssen festen Wert haben und in die Grenze von drei passen."""
+def feld_waehlen(p, h=None):
+    """Das eine Feld mit mehreren Werten; die übrigen Felder müssen festen Wert haben und in die Grenze von drei passen. Eine Handangabe {"feld": Name} geht vor."""
+    if h and h.get("feld"):
+        return next((o for o in p["options"] if o["name"] == h["feld"]), None)
     mehr = [o for o in p["options"] if len({v["value"] for x in p["variants"] for v in x["selectedOptions"] if v["name"] == o["name"]}) > 1]
     return mehr[0] if len(mehr) == 1 else None
 
@@ -372,12 +477,17 @@ def schreiben(gql, p, o, z, sicher):
     if any(w not in z["zu"] for w in alt.values()):
         return "live anders"
     haupt = o["name"] if o["name"] in {f[0] for f in z["felder"]} else z["felder"][0][0]      # dieses Feld behält seinen Platz, notfalls unter neuem Namen
-    neu = [f for f in z["felder"] if f[0] != haupt]
+    # halbfertige Trennung von früher: das Feld «Grösse» steht schon da, aber jede Ausführung trägt denselben Wert → weiterbenutzen statt neu anlegen
+    fest = {x["name"]: next(s["value"] for s in p["variants"][0]["selectedOptions"] if s["name"] == x["name"]) for x in p["options"] if x["name"] != o["name"]}
+    da = {n: w for n, w in fest.items() if n in {f[0] for f in z["felder"]}}
+    if any(len({s["value"] for v in p["variants"] for s in v["selectedOptions"] if s["name"] == n}) > 1 for n in da):
+        return "Feldname gibt es schon"
+    neu = [f for f in z["felder"] if f[0] != haupt and f[0] not in da]
+    if haupt in da:
+        return "Feldname gibt es schon"
     if len(p["options"]) + len(neu) > 3:
         return "mehr als drei Felder"
-    if any(f[0] in {x["name"] for x in p["options"] if x["name"] != o["name"]} for f in z["felder"]):
-        return "Feldname gibt es schon"
-    sicher({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "id": p["id"], "titel": p["title"], "feld": o["name"], "alt": alt, "felder": z["felder"], "haupt": haupt, "neu": [f[0] for f in neu]})
+    sicher({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "id": p["id"], "titel": p["title"], "feld": o["name"], "alt": alt, "felder": z["felder"], "haupt": haupt, "neu": [f[0] for f in neu], "fest": da})
     if haupt != o["name"]:
         r = gql("mutation($p:ID!,$o:OptionUpdateInput!){productOptionUpdate(productId:$p,option:$o,variantStrategy:LEAVE_AS_IS){userErrors{message}}}", {"p": p["id"], "o": {"id": o["id"], "name": haupt}})["productOptionUpdate"]
         if r["userErrors"]:
@@ -424,7 +534,8 @@ def pruefen(vor, nach, feld, z):
 def zurueck(gql, gid):
     s = [json.loads(l) for l in open(os.path.join(D, "sicherung.jsonl"), encoding="utf-8")]
     s = [x for x in s if x["id"] == gid][-1]; p = lesen(gql, gid)
-    V = [{"id": i, "optionValues": [{"optionName": s.get("haupt", s["feld"]), "name": w}]} for i, w in s["alt"].items() if i in {v["id"] for v in p["variants"]}]
+    fest = [{"optionName": n, "name": w} for n, w in s.get("fest", {}).items()]
+    V = [{"id": i, "optionValues": [{"optionName": s.get("haupt", s["feld"]), "name": w}, *fest]} for i, w in s["alt"].items() if i in {v["id"] for v in p["variants"]}]
     for k in range(0, len(V), 100):
         r = gql("mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$p,variants:$v){userErrors{message}}}", {"p": gid, "v": V[k:k + 100]})["productVariantsBulkUpdate"]["userErrors"]
         if r:
@@ -441,13 +552,14 @@ def zurueck(gql, gid):
 
 
 def kandidaten():
+    h = _hand()
     for l in open(EXPORT, encoding="utf-8"):
         d = json.loads(l)
         if d.get("status", "ACTIVE") != "ACTIVE":
             continue
         O = [(o["name"], o.get("values") or [v["name"] for v in o.get("optionValues", [])]) for o in d.get("options") or []]
         O = [o for o in O if len(o[1]) > 1]
-        if len(O) == 1 and plan(d["title"], *O[0]):
+        if len(O) == 1 and plan(d["title"], *O[0]) or O and d["id"].split("/")[-1] in h:
             yield d["id"]
 
 
@@ -480,6 +592,19 @@ def selbsttest():
     ok("nur Zahlen als Farbe → Hand", f("Pfeffermühle", ["2, 1 Stück", "2, 2 Stück", "1, 1 Stück", "1, 2 Stück"])[1], False)
     ok("Uhrenarmband hat keine Schuhgrösse", f("Edelstahl-Uhrenarmband", ["Rot, 41", "Rot, 45", "Blau, 41", "Blau, 45"])[1], False)
     ok("Handangabe", (lambda z: (z["felder"], z["sicher"]))(anpassen(plan("Stoff-Armband", "Farbe", [f"{a}-{g} mm-{b}" for a in ("Rot", "Blau") for g in (22, 26) for b in ("Schwarz", "Silber")]), {"namen": {"Ausführung": "Schnalle"}, "werte": {"Rot": "Weinrot"}})), ([("Farbe", ["Weinrot", "Blau"]), ("Grösse", ["22 mm", "26 mm"]), ("Schnalle", ["Schwarz", "Silber"])], True))
+    ok("Familie: Farbe, Für, Grösse", f("Pyjama für die ganze Familie", ["Rot · Papa S", "Rot · Papa XL", "Rot · Mama S", "Rot · Kind 2T", "Rot · Kinder 10", "Rot · Baby 12m", "Rot · Baby 18", "Rot · Hund XXL"], "Ausführung & Grösse"),
+       ([("Farbe", ["Rot"]), ("Für", ["Papa", "Mama", "Kind", "Baby", "Hund"]), ("Grösse", ["S", "XL", "XXL", "12 Monate", "18 Monate", "2 Jahre", "10 Jahre"])], True))
+    ok("Damen35 und Herren 43", f("Freizeitschuhe", [f"Weiss-{p}{g}" for p in ("Damen", "Herren ") for g in (38, 39)])[0], [("Farbe", ["Weiss"]), ("Für", ["Damen", "Herren"]), ("Grösse", ["38", "39"])])
+    ok("36 Damen", f("Sneaker", ["Pink, 36 Damen", "Pink, 37 Damen", "Pink, 41 Herren", "Pink, 42 Herren"])[0][2], ("Grösse", ["36", "37", "41", "42"]))
+    ok("Paaruhr ohne Grösse", f("Uhr für Paare", ["Silber Herren", "Silber Damen", "Gold Herren", "Gold Damen"])[0], [("Farbe", ["Silber", "Gold"]), ("Für", ["Herren", "Damen"])])
+    ok("Junge 100 sind Zentimeter", f("Partnerlook", ["Lila, Junge 100", "Lila, Junge 110", "Lila, Mutter S", "Lila, Vater XL"])[0][2][1], ["S", "XL", "100 cm", "110 cm"])
+    ok("Babygrösse ohne Wort", f("Partnerlook", ["Rosa, 3M", "Rosa, 12M", "Rosa, Mutter S", "Rosa, Mutter M", "Rosa, Jungen XS", "Rosa, Vater L", "Rosa, Vater XL"])[0][1:], [("Für", ["Baby", "Mama", "Junge", "Papa"]), ("Grösse", ["XS", "S", "M", "L", "XL", "3 Monate", "12 Monate"])])
+    ok("Alter und Körperlänge", f("Pyjama", ["Weiss · Papa S", "Weiss · Mama M", "Weiss · Kind 2T90", "Weiss · Baby 90 12–18M"])[0][2][1], ["S", "M", "12–18 Monate", "2 Jahre (90 cm)"])
+    ok("Grösse als eigener Teil", f("Baby-Set", [f"Zufällig-{g} m, {p}" for g in (3, 6) for p in ("Jungen", "Mädchen")])[0], [("Farbe", ["Zufällig"]), ("Für", ["Junge", "Mädchen"]), ("Grösse", ["3 Monate", "6 Monate"])])
+    ok("jedes Modell nur für eine Person", plan("Sportuhr", "Farbe", ["31 Schwarz Herren", "32 Blau Herren", "33 Rot Damen", "34 Pink Damen", "35 Weiss Damen"]), None)
+    ok("nur Herren → kein Personenfeld", plan("Herrenuhr", "Farbe", ["Schwarz Herren", "Blau Herren", "Grün Herren", "Rot Herren"]), None)
+    ok("Papa ohne Grösse → Hand", f("Familie", ["Papa", "Rot · Papa S", "Rot · Papa M", "Rot · Mama S", "Rot · Mama M", "Rot · Mama L", "Rot · Baby 6", "Rot · Baby 9", "Rot · Baby 12", "Rot · Kind 2"])[1], False)
+    ok("doppelte US-Grösse bleibt liegen", (plan("Stiefel", "Farbe", ["Rot-5 Damen 4 Herren", "Rot-6 Damen 5 Herren", "Rot-7 Damen 6 Herren", "Rot-8 Damen 7 Herren"]) or {"sicher": False})["sicher"], False)
     ok("Dezimalkomma", f("Teller", ["Blau, 20,5 cm", "Blau, 25,5 cm", "Grün, 20,5 cm", "Grün, 25,5 cm"])[0], [("Farbe", ["Blau", "Grün"]), ("Grösse", ["20.5 cm", "25.5 cm"])])
     ok("Schuh 43 mit Absatz 20 cm", f("Laufsteg-Pumps", [f"Pink-{g}-{a} cm" for g in (42, 43) for a in (15, 20)] + [f"Rot-{g}-{a} cm" for g in (42, 43) for a in (15, 20)])[0][1], ("Grösse", ["42", "43"]))
     ok("«1 Stück» überall fällt weg", f("Armreif", [f"Muster {k}, 1 Stück" for k in range(1, 6)]), ([("Ausführung", [f"Muster {k}" for k in range(1, 6)])], True))
@@ -571,6 +696,18 @@ def selbsttest():
     for feld in ("Farbe", "Farbe & Grösse"):                                                 # das zweite Mal wird auch der Feldname geändert
         log = []; L, r = lauf(feld, W, log=log); open(os.path.join(D, "sicherung.jsonl"), "w", encoding="utf-8").write(json.dumps(log[0]) + "\n")
         ok(f"Rückweg {feld}", (r, zurueck(L.gql, G + "1"), [o["name"] for o in L.stand()["options"]], [v["o"][feld] for v in L.v]), ("ok", "ok", [feld], W))
+    L = Laden("Farbe", W); L.f.append("Grösse")                                              # halbfertig: Feld da, überall derselbe Wert
+    for v in L.v:
+        v["o"]["Grösse"] = "21"
+    log = []; p = lesen(L.gql, G + "1"); r = schreiben(L.gql, p, feld_waehlen(p), plan("Schuhe", "Farbe", W), log.append)
+    ok("halbfertige Trennung fertig machen", (r, [list(v["o"].values()) for v in L.v], L.f), ("ok", [["Braun", "22"], ["Braun", "21"], ["Rot", "22"], ["Rot", "21"]], ["Farbe", "Grösse"]))
+    open(os.path.join(D, "sicherung.jsonl"), "w", encoding="utf-8").write(json.dumps(log[0]) + "\n")
+    ok("Rückweg halbfertig", (zurueck(L.gql, G + "1"), {v["o"]["Grösse"] for v in L.v}, [v["o"]["Farbe"] for v in L.v]), ("ok", {"21"}, W))
+    L = Laden("Farbe", W); L.f.append("Grösse")
+    for k, v in enumerate(L.v):
+        v["o"]["Grösse"] = str(k)
+    p = lesen(L.gql, G + "1"); ok("echtes zweites Feld wird nie überschrieben", schreiben(L.gql, p, next(o for o in p["options"] if o["name"] == "Farbe"), plan("Schuhe", "Farbe", W), [].append), "Feldname gibt es schon")
+    ok("Handangabe wählt das Feld", (feld_waehlen(p), feld_waehlen(p, {"feld": "Farbe"})["name"]), (None, "Farbe"))
     D = alt_d
     print("AUSWAHL-TRENNEN Selbsttest:", f"OK ({N[0]})" if not F else "FEHLER\n  " + "\n  ".join(F))
     return 1 if F else 0
@@ -591,7 +728,7 @@ def main():
             fcntl.flock(fh, fcntl.LOCK_EX); fh.write(json.dumps(x, ensure_ascii=False) + "\n"); fh.flush()      # mehrere Läufe nebeneinander dürfen sich nicht in die Zeile schreiben
     for gid in ids:
         p = lesen(gql, gid); i = gid.split("/")[-1]
-        o = feld_waehlen(p) if p and p["status"] == "ACTIVE" else None
+        o = feld_waehlen(p, hand_an.get(i)) if p and p["status"] == "ACTIVE" else None
         werte = []
         for v in (p or {}).get("variants", []):
             w = next((s["value"] for s in v["selectedOptions"] if o and s["name"] == o["name"]), None)

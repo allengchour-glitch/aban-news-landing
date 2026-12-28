@@ -297,5 +297,843 @@
    "Auf Weiss": "Weiss",
    "Mit Gold": "Gold"
   }
+ },
+ "15447917330817": {
+  "felder": [
+   "Farbe",
+   "Sehstärke"
+  ],
+  "zu": {
+   "100 Grad, Rot": [
+    "Rot",
+    "+1.00"
+   ],
+   "100 Grad, Blau": [
+    "Blau",
+    "+1.00"
+   ],
+   "100 Grad, Schwarz": [
+    "Schwarz",
+    "+1.00"
+   ],
+   "100 Grad, Braun": [
+    "Braun",
+    "+1.00"
+   ],
+   "150 Grad, Rot": [
+    "Rot",
+    "+1.50"
+   ],
+   "150 Grad, Blau": [
+    "Blau",
+    "+1.50"
+   ],
+   "150 Grad, Schwarz": [
+    "Schwarz",
+    "+1.50"
+   ],
+   "150 Grad, Braun": [
+    "Braun",
+    "+1.50"
+   ],
+   "200 Grad, Rot": [
+    "Rot",
+    "+2.00"
+   ],
+   "200 Grad, Blau": [
+    "Blau",
+    "+2.00"
+   ],
+   "200 Grad, Schwarz": [
+    "Schwarz",
+    "+2.00"
+   ],
+   "200 Grad, Braun": [
+    "Braun",
+    "+2.00"
+   ],
+   "250 Grad, Rot": [
+    "Rot",
+    "+2.50"
+   ],
+   "250 Grad, Blau": [
+    "Blau",
+    "+2.50"
+   ],
+   "250 Grad, Schwarz": [
+    "Schwarz",
+    "+2.50"
+   ],
+   "250 Grad, Braun": [
+    "Braun",
+    "+2.50"
+   ],
+   "300 Grad, Rot": [
+    "Rot",
+    "+3.00"
+   ],
+   "300 Grad, Blau": [
+    "Blau",
+    "+3.00"
+   ],
+   "300 Grad, Schwarz": [
+    "Schwarz",
+    "+3.00"
+   ],
+   "300 Grad, Braun": [
+    "Braun",
+    "+3.00"
+   ],
+   "350 Grad, Rot": [
+    "Rot",
+    "+3.50"
+   ],
+   "350 Grad, Blau": [
+    "Blau",
+    "+3.50"
+   ],
+   "350 Grad, Schwarz": [
+    "Schwarz",
+    "+3.50"
+   ],
+   "350 Grad, Braun": [
+    "Braun",
+    "+3.50"
+   ]
+  }
+ },
+ "15447919722881": {
+  "felder": [
+   "Farbe",
+   "Sehstärke"
+  ],
+  "zu": {
+   "100 Grad, Schwarzer Rahmen, Rotes Seil": [
+    "Schwarz, rotes Band",
+    "+1.00"
+   ],
+   "100 Grad, Schwarzer Rahmen, Graues Seil": [
+    "Schwarz, graues Band",
+    "+1.00"
+   ],
+   "100 Grad, Brauner Rahmen, Schwarzes Seil": [
+    "Braun, schwarzes Band",
+    "+1.00"
+   ],
+   "100 Grad, Grauer Rahmen, Rotes Seil": [
+    "Grau, rotes Band",
+    "+1.00"
+   ],
+   "100 Grad, Schwarz": [
+    "Schwarz",
+    "+1.00"
+   ],
+   "100 Grad, Rot": [
+    "Rot",
+    "+1.00"
+   ],
+   "100 Grad, Grau": [
+    "Grau",
+    "+1.00"
+   ],
+   "125 Grad, Schwarzer Rahmen, Rotes Seil": [
+    "Schwarz, rotes Band",
+    "+1.25"
+   ],
+   "125 Grad, Schwarzer Rahmen, Graues Seil": [
+    "Schwarz, graues Band",
+    "+1.25"
+   ],
+   "125 Grad, Brauner Rahmen, Schwarzes Seil": [
+    "Braun, schwarzes Band",
+    "+1.25"
+   ],
+   "125 Grad, Grauer Rahmen, Rotes Seil": [
+    "Grau, rotes Band",
+    "+1.25"
+   ],
+   "125 Grad, Schwarz": [
+    "Schwarz",
+    "+1.25"
+   ],
+   "125 Grad, Rot": [
+    "Rot",
+    "+1.25"
+   ],
+   "125 Grad, Grau": [
+    "Grau",
+    "+1.25"
+   ],
+   "150 Grad, Schwarzer Rahmen, Rotes Seil": [
+    "Schwarz, rotes Band",
+    "+1.50"
+   ],
+   "150 Grad, Schwarzer Rahmen, Graues Seil": [
+    "Schwarz, graues Band",
+    "+1.50"
+   ],
+   "150 Grad, Brauner Rahmen, Schwarzes Seil": [
+    "Braun, schwarzes Band",
+    "+1.50"
+   ],
+   "150 Grad, Grauer Rahmen, Rotes Seil": [
+    "Grau, rotes Band",
+    "+1.50"
+   ],
+   "150 Grad, Schwarz": [
+    "Schwarz",
+    "+1.50"
+   ],
+   "150 Grad, Rot": [
+    "Rot",
+    "+1.50"
+   ],
+   "150 Grad, Grau": [
+    "Grau",
+    "+1.50"
+   ],
+   "175 Grad, Schwarzer Rahmen, Rotes Seil": [
+    "Schwarz, rotes Band",
+    "+1.75"
+   ],
+   "175 Grad, Schwarzer Rahmen, Graues Seil": [
+    "Schwarz, graues Band",
+    "+1.75"
+   ],
+   "175 Grad, Brauner Rahmen, Schwarzes Seil": [
+    "Braun, schwarzes Band",
+    "+1.75"
+   ],
+   "175 Grad, Grauer Rahmen, Rotes Seil": [
+    "Grau, rotes Band",
+    "+1.75"
+   ],
+   "175 Grad, Schwarz": [
+    "Schwarz",
+    "+1.75"
+   ],
+   "175 Grad, Rot": [
+    "Rot",
+    "+1.75"
+   ],
+   "175 Grad, Grau": [
+    "Grau",
+    "+1.75"
+   ],
+   "200 Grad, Schwarzer Rahmen, Rotes Seil": [
+    "Schwarz, rotes Band",
+    "+2.00"
+   ],
+   "200 Grad, Schwarzer Rahmen, Graues Seil": [
+    "Schwarz, graues Band",
+    "+2.00"
+   ],
+   "200 Grad, Brauner Rahmen, Schwarzes Seil": [
+    "Braun, schwarzes Band",
+    "+2.00"
+   ],
+   "200 Grad, Grauer Rahmen, Rotes Seil": [
+    "Grau, rotes Band",
+    "+2.00"
+   ],
+   "200 Grad, Schwarz": [
+    "Schwarz",
+    "+2.00"
+   ],
+   "200 Grad, Rot": [
+    "Rot",
+    "+2.00"
+   ],
+   "200 Grad, Grau": [
+    "Grau",
+    "+2.00"
+   ],
+   "225 Grad, Schwarzer Rahmen, Rotes Seil": [
+    "Schwarz, rotes Band",
+    "+2.25"
+   ],
+   "225 Grad, Schwarzer Rahmen, Graues Seil": [
+    "Schwarz, graues Band",
+    "+2.25"
+   ],
+   "225 Grad, Brauner Rahmen, Schwarzes Seil": [
+    "Braun, schwarzes Band",
+    "+2.25"
+   ],
+   "225 Grad, Grauer Rahmen, Rotes Seil": [
+    "Grau, rotes Band",
+    "+2.25"
+   ],
+   "225 Grad, Schwarz": [
+    "Schwarz",
+    "+2.25"
+   ],
+   "225 Grad, Rot": [
+    "Rot",
+    "+2.25"
+   ],
+   "225 Grad, Grau": [
+    "Grau",
+    "+2.25"
+   ],
+   "250 degrees, Schwarzer Rahmen, Rotes Seil": [
+    "Schwarz, rotes Band",
+    "+2.50"
+   ],
+   "250 degrees, Schwarzer Rahmen, Graues Seil": [
+    "Schwarz, graues Band",
+    "+2.50"
+   ],
+   "250 degrees, Brauner Rahmen, Schwarzes Seil": [
+    "Braun, schwarzes Band",
+    "+2.50"
+   ],
+   "250 degrees, Grauer Rahmen, Rotes Seil": [
+    "Grau, rotes Band",
+    "+2.50"
+   ],
+   "250 Grad, Schwarz": [
+    "Schwarz",
+    "+2.50"
+   ],
+   "250 Grad, Rot": [
+    "Rot",
+    "+2.50"
+   ],
+   "250 degrees, Grau": [
+    "Grau",
+    "+2.50"
+   ],
+   "275 degrees, Schwarzer Rahmen, Rotes Seil": [
+    "Schwarz, rotes Band",
+    "+2.75"
+   ],
+   "275 degrees, Schwarzer Rahmen, Graues Seil": [
+    "Schwarz, graues Band",
+    "+2.75"
+   ],
+   "275 degrees, Brauner Rahmen, Schwarzes Seil": [
+    "Braun, schwarzes Band",
+    "+2.75"
+   ],
+   "275 degrees, Grauer Rahmen, Rotes Seil": [
+    "Grau, rotes Band",
+    "+2.75"
+   ],
+   "275 degrees, Schwarz": [
+    "Schwarz",
+    "+2.75"
+   ],
+   "275 degrees, Rot": [
+    "Rot",
+    "+2.75"
+   ],
+   "275 degrees, Grau": [
+    "Grau",
+    "+2.75"
+   ],
+   "300 degrees, Schwarzer Rahmen, Rotes Seil": [
+    "Schwarz, rotes Band",
+    "+3.00"
+   ],
+   "300 degrees, Schwarzer Rahmen, Graues Seil": [
+    "Schwarz, graues Band",
+    "+3.00"
+   ],
+   "300 degrees, Brauner Rahmen, Schwarzes Seil": [
+    "Braun, schwarzes Band",
+    "+3.00"
+   ],
+   "300 degrees, Grauer Rahmen, Rotes Seil": [
+    "Grau, rotes Band",
+    "+3.00"
+   ]
+  }
+ },
+ "15447915790721": {
+  "felder": [
+   "Farbe",
+   "Sehstärke"
+  ],
+  "zu": {
+   "100 Degrees, Grau Bein": [
+    "Graue Bügel",
+    "+1.00"
+   ],
+   "100 Degrees, Blau Fuss": [
+    "Blaue Bügel",
+    "+1.00"
+   ],
+   "100 Degrees, Rot Füsse": [
+    "Rote Bügel",
+    "+1.00"
+   ],
+   "150 Degrees, Grau Bein": [
+    "Graue Bügel",
+    "+1.50"
+   ],
+   "150 Degrees, Blau Fuss": [
+    "Blaue Bügel",
+    "+1.50"
+   ],
+   "150 Degrees, Rot Füsse": [
+    "Rote Bügel",
+    "+1.50"
+   ],
+   "200 Degrees, Grau Bein": [
+    "Graue Bügel",
+    "+2.00"
+   ],
+   "200 Degrees, Blau Fuss": [
+    "Blaue Bügel",
+    "+2.00"
+   ],
+   "200 Degrees, Rot Füsse": [
+    "Rote Bügel",
+    "+2.00"
+   ],
+   "250 Degrees, Grau Bein": [
+    "Graue Bügel",
+    "+2.50"
+   ],
+   "250 Degrees, Blau Fuss": [
+    "Blaue Bügel",
+    "+2.50"
+   ],
+   "250 Degrees, Rot Füsse": [
+    "Rote Bügel",
+    "+2.50"
+   ],
+   "300 Degrees, Grau Bein": [
+    "Graue Bügel",
+    "+3.00"
+   ],
+   "300 Degrees, Blau Fuss": [
+    "Blaue Bügel",
+    "+3.00"
+   ],
+   "300 Degrees, Rot Füsse": [
+    "Rote Bügel",
+    "+3.00"
+   ],
+   "350 Degrees, Grau Bein": [
+    "Graue Bügel",
+    "+3.50"
+   ],
+   "350 Degrees, Blau Fuss": [
+    "Blaue Bügel",
+    "+3.50"
+   ],
+   "350 Degrees, Rot Füsse": [
+    "Rote Bügel",
+    "+3.50"
+   ],
+   "400 Degrees, Grau Bein": [
+    "Graue Bügel",
+    "+4.00"
+   ],
+   "400 Degrees, Blau Fuss": [
+    "Blaue Bügel",
+    "+4.00"
+   ],
+   "400 Degrees, Rot Füsse": [
+    "Rote Bügel",
+    "+4.00"
+   ]
+  }
+ },
+ "15447917068673": {
+  "felder": [
+   "Farbe",
+   "Sehstärke"
+  ],
+  "zu": {
+   "100 Blaulichtfilter, Rot AL001": [
+    "Rot",
+    "+1.00"
+   ],
+   "100 Blaulichtfilter, SchwarzAL001": [
+    "Schwarz",
+    "+1.00"
+   ],
+   "100 Blaulichtfilter, Blau AL001": [
+    "Blau",
+    "+1.00"
+   ],
+   "150 Blaulichtfilter, Rot AL001": [
+    "Rot",
+    "+1.50"
+   ],
+   "150 Blaulichtfilter, SchwarzAL001": [
+    "Schwarz",
+    "+1.50"
+   ],
+   "150 Blaulichtfilter, Blau AL001": [
+    "Blau",
+    "+1.50"
+   ],
+   "200 Blaulichtfilter, Rot AL001": [
+    "Rot",
+    "+2.00"
+   ],
+   "200 Blaulichtfilter, SchwarzAL001": [
+    "Schwarz",
+    "+2.00"
+   ],
+   "200 Blaulichtfilter, Blau AL001": [
+    "Blau",
+    "+2.00"
+   ],
+   "+250 (Blaulichtfilter), Rot AL001": [
+    "Rot",
+    "+2.50"
+   ],
+   "+250 (Blaulichtfilter), SchwarzAL001": [
+    "Schwarz",
+    "+2.50"
+   ],
+   "+250 (Blaulichtfilter), Blau AL001": [
+    "Blau",
+    "+2.50"
+   ],
+   "+300 Blaulichtfilter), Rot AL001": [
+    "Rot",
+    "+3.00"
+   ],
+   "+300 Blaulichtfilter), SchwarzAL001": [
+    "Schwarz",
+    "+3.00"
+   ],
+   "+300 Blaulichtfilter), Blau AL001": [
+    "Blau",
+    "+3.00"
+   ],
+   "350 Blaulichtfilter, Rot AL001": [
+    "Rot",
+    "+3.50"
+   ],
+   "350 Blaulichtfilter, SchwarzAL001": [
+    "Schwarz",
+    "+3.50"
+   ],
+   "350 Blaulichtfilter, Blau AL001": [
+    "Blau",
+    "+3.50"
+   ],
+   "400 Blaulichtfilter, Rot AL001": [
+    "Rot",
+    "+4.00"
+   ],
+   "400 Blaulichtfilter, SchwarzAL001": [
+    "Schwarz",
+    "+4.00"
+   ],
+   "400 Blaulichtfilter, Blau AL001": [
+    "Blau",
+    "+4.00"
+   ]
+  }
+ },
+ "15450857800065": {
+  "felder": [
+   "Farbe",
+   "Ausführung",
+   "Speicherkarte"
+  ],
+  "zu": {
+   "Schwarz, Basis 1080p, ohne Speicherkarte": [
+    "Schwarz",
+    "1080p, Basis",
+    "Ohne Speicherkarte"
+   ],
+   "Schwarz, Simple Match 1080p, 32 GB": [
+    "Schwarz",
+    "1080p, Basis",
+    "32 GB"
+   ],
+   "Schwarz, Simple Match 1080p, 64 GB": [
+    "Schwarz",
+    "1080p, Basis",
+    "64 GB"
+   ],
+   "Schwarz, Simple Match 1080p, 128 GB": [
+    "Schwarz",
+    "1080p, Basis",
+    "128 GB"
+   ],
+   "Weiss 4K-128 GB": [
+    "Weiss",
+    "4K",
+    "128 GB"
+   ],
+   "Weiss 4K-32 GB": [
+    "Weiss",
+    "4K",
+    "32 GB"
+   ],
+   "Weiss 4K-64 GB": [
+    "Weiss",
+    "4K",
+    "64 GB"
+   ],
+   "Weiss, 4K, Ohne Speicherkarte": [
+    "Weiss",
+    "4K",
+    "Ohne Speicherkarte"
+   ],
+   "Schwarz 4K-128 GB": [
+    "Schwarz",
+    "4K",
+    "128 GB"
+   ],
+   "Schwarz 4K-32 GB": [
+    "Schwarz",
+    "4K",
+    "32 GB"
+   ],
+   "Schwarz 4K-64 GB": [
+    "Schwarz",
+    "4K",
+    "64 GB"
+   ],
+   "Schwarz, 4K, Ohne Speicherkarte": [
+    "Schwarz",
+    "4K",
+    "Ohne Speicherkarte"
+   ],
+   "Weiss, Simple Match 1080p, 128 GB": [
+    "Weiss",
+    "1080p, Basis",
+    "128 GB"
+   ],
+   "Weiss, Simple Match 1080p, 32 GB": [
+    "Weiss",
+    "1080p, Basis",
+    "32 GB"
+   ],
+   "Weiss, Simple Match 1080p, 64 GB": [
+    "Weiss",
+    "1080p, Basis",
+    "64 GB"
+   ],
+   "Weiss, Basis 1080p, ohne Speicherkarte": [
+    "Weiss",
+    "1080p, Basis",
+    "Ohne Speicherkarte"
+   ],
+   "Weiss, Basis 1080p, Einzelkamera": [
+    "Weiss",
+    "1080p, High-End",
+    "Nur Kamera"
+   ],
+   "Weiss, High-End 1080P, 128 GB": [
+    "Weiss",
+    "1080p, High-End",
+    "128 GB"
+   ],
+   "Weiss, High-End 1080P, 32 GB": [
+    "Weiss",
+    "1080p, High-End",
+    "32 GB"
+   ],
+   "Weiss, High-End 1080P, 64 GB": [
+    "Weiss",
+    "1080p, High-End",
+    "64 GB"
+   ],
+   "Schwarz, High-End 1080P, 128 GB": [
+    "Schwarz",
+    "1080p, High-End",
+    "128 GB"
+   ],
+   "Schwarz, High-End 1080P, 32 GB": [
+    "Schwarz",
+    "1080p, High-End",
+    "32 GB"
+   ],
+   "Schwarz, High-End 1080P, 64 GB": [
+    "Schwarz",
+    "1080p, High-End",
+    "64 GB"
+   ],
+   "Schwarz, High-End 1080P, Einzelkamera": [
+    "Schwarz",
+    "1080p, High-End",
+    "Nur Kamera"
+   ],
+   "Weiss, High-End 4K, 128 GB": [
+    "Weiss",
+    "4K, High-End",
+    "128 GB"
+   ],
+   "Weiss, High-End 4K, 32 GB": [
+    "Weiss",
+    "4K, High-End",
+    "32 GB"
+   ],
+   "Weiss, High-End 4K, 64 GB": [
+    "Weiss",
+    "4K, High-End",
+    "64 GB"
+   ],
+   "Weiss, High-End 4K, Einzelkamera": [
+    "Weiss",
+    "4K, High-End",
+    "Nur Kamera"
+   ],
+   "Schwarz, High-End 4K, 128 GB": [
+    "Schwarz",
+    "4K, High-End",
+    "128 GB"
+   ],
+   "Schwarz, High-End 4K, 32 GB": [
+    "Schwarz",
+    "4K, High-End",
+    "32 GB"
+   ],
+   "Schwarz, High-End 4K, 64 GB": [
+    "Schwarz",
+    "4K, High-End",
+    "64 GB"
+   ],
+   "Schwarz, High-End 4K, Einzelkamera": [
+    "Schwarz",
+    "4K, High-End",
+    "Nur Kamera"
+   ],
+   "Weiss, Minimalist4K, 128 GB": [
+    "Weiss",
+    "4K, Minimalist",
+    "128 GB"
+   ],
+   "Weiss Minimalist4K, 32 GB": [
+    "Weiss",
+    "4K, Minimalist",
+    "32 GB"
+   ],
+   "Weiss Minimalist4K, 64 GB": [
+    "Weiss",
+    "4K, Minimalist",
+    "64 GB"
+   ],
+   "Weiss Minimalist4K, Ohne Speicherkarte": [
+    "Weiss",
+    "4K, Minimalist",
+    "Ohne Speicherkarte"
+   ],
+   "Schwarz Minimalist4K, 128 GB": [
+    "Schwarz",
+    "4K, Minimalist",
+    "128 GB"
+   ],
+   "Schwarz Minimalist4K, 32 GB": [
+    "Schwarz",
+    "4K, Minimalist",
+    "32 GB"
+   ],
+   "Schwarz Minimalist4K, 64 GB": [
+    "Schwarz",
+    "4K, Minimalist",
+    "64 GB"
+   ],
+   "Schwarz Minimalist4K, Ohne Speicherkarte": [
+    "Schwarz",
+    "4K, Minimalist",
+    "Ohne Speicherkarte"
+   ],
+   "Schwarz High-End 1080P, Ohne Speicherkarte": [
+    "Schwarz",
+    "1080p, High-End",
+    "Ohne Speicherkarte"
+   ],
+   "Schwarz High-End 4K, Ohne Speicherkarte": [
+    "Schwarz",
+    "4K, High-End",
+    "Ohne Speicherkarte"
+   ],
+   "Weiss High-End 1080P, Ohne Speicherkarte": [
+    "Weiss",
+    "1080p, High-End",
+    "Ohne Speicherkarte"
+   ],
+   "Weiss High-End 4K, Ohne Speicherkarte": [
+    "Weiss",
+    "4K, High-End",
+    "Ohne Speicherkarte"
+   ]
+  }
+ },
+ "16810441277831": {
+  "feld": "Grösse"
+ },
+ "16739507437959": {
+  "feld": "Grösse"
+ },
+ "16759012163975": {
+  "feld": "Grösse"
+ },
+ "15450021855617": {
+  "feld": "Farbe",
+  "namen": {
+   "Grösse": "Absatzhöhe"
+  }
+ },
+ "15450643366273": {
+  "feld": "Farbe",
+  "namen": {
+   "Grösse": "Absatzhöhe"
+  }
+ },
+ "15450847805825": {
+  "feld": "Farbe und Menge"
+ },
+ "15510308323713": {
+  "feld": "Farbe",
+  "felder": [
+   "Farbe",
+   "Absatzhöhe"
+  ],
+  "zu": {
+   "Blau, 5 cm, Innen, Wollsohle": [
+    "Blau, Wollsohle für drinnen",
+    "5 cm"
+   ],
+   "Blau, 5 cm, Aussen, Gummisohle": [
+    "Blau, Gummisohle für draussen",
+    "5 cm"
+   ],
+   "Blau, 6 cm, Innen, Wollsohle": [
+    "Blau, Wollsohle für drinnen",
+    "6 cm"
+   ],
+   "Blau, 6 cm, Aussen, Gummisohle": [
+    "Blau, Gummisohle für draussen",
+    "6 cm"
+   ],
+   "Blau, 8 cm, Innen, Wollsohle": [
+    "Blau, Wollsohle für drinnen",
+    "8 cm"
+   ],
+   "Blau, 8 cm, Aussen, Gummisohle": [
+    "Blau, Gummisohle für draussen",
+    "8 cm"
+   ],
+   "Silber, 6 cm, Innen, Wollsohle": [
+    "Silber, Wollsohle für drinnen",
+    "6 cm"
+   ],
+   "Silber, 6 cm, Aussen, Gummisohle": [
+    "Silber, Gummisohle für draussen",
+    "6 cm"
+   ],
+   "Silber, 8 cm, Innen, Wollsohle": [
+    "Silber, Wollsohle für drinnen",
+    "8 cm"
+   ],
+   "Silber, 8 cm, Aussen, Gummisohle": [
+    "Silber, Gummisohle für draussen",
+    "8 cm"
+   ]
+  }
  }
 }
