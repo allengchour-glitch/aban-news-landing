@@ -66,6 +66,7 @@
   const ort = location.pathname.replace(/(index)?\.html$/, "").replace(/\/$/, "");
   const duell = ort === "/spiele-duell";
   const hub = ort === "/spiele" || duell;
+  if (duell) Object.defineProperty(SPIELE,"offen",{value:{n:"Öffentlicher Raum",p:"/spiele-duell",max:2}});
   function oeffneRaum(daten) {
     if (duell && typeof A.betreten === "function") return A.betreten(daten);
     // Übergabe nur an die nächste Seite in diesem Tab. Keine Kennung im Link.
@@ -94,13 +95,17 @@
     SPIELE, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
     get spielname() { return sichtbar()?.name || ""; },
-    async anfragen(person) {
+    async push(action, endpoint) {
+      if (!sichtbar()) throw Error("nicht online");
+      return ruf(action,{endpoint});
+    },
+    async anfragen(person,offen=false) {
       const s = sichtbar();
       if (!s || !A.leute?.some(q=>q.id===person.id && !q.self)) throw Error("nicht online");
       const raum = Array.from(crypto.getRandomValues(new Uint8Array(10)), n=>n.toString(16).padStart(2,"0")).join("");
-      await A.sende(person.id,"einladung","spielraum",raum);
+      await A.sende(person.id,"einladung",offen?"offen":"spielraum",raum);
       if (sichtbar()?.token !== s.token) throw Error("Profil gewechselt");
-      return oeffneRaum({raum, gast:false, name:person.name, id:person.id, bis:Date.now()+180000});
+      return oeffneRaum({raum, offen, gast:false, name:person.name, id:person.id, bis:Date.now()+180000});
     },
     async kontakte() {
       const stumm = new Set(A.stumme().map(q => q.id));
@@ -267,14 +272,14 @@
     if (!(einladung ? ["ja","gleich","nein"].includes(art) : b.art === "gruss" && art === "gruss")) return false;
     sendet.add(id);
     try {
-      const direkt = b.spiel === "spielraum";
+      const direkt = b.spiel === "spielraum" || b.spiel === "offen";
       if (direkt && !/^[0-9a-f]{20}$/.test(b.raum)) return false;
       const antwort = A.sende(b.von,art,b.spiel || undefined,direkt ? b.raum : undefined);
       if (art === "ja") {
         await Promise.race([antwort.catch(() => {}), new Promise(r => setTimeout(r,2300))]);
         if (sichtbar()?.token !== token || !offenePost().some(q => q.id === id)) return false;
         if (direkt) {
-          if (!oeffneRaum({raum:b.raum, gast:true, name:b.name, id:b.von, bis:b.zeit+180000})) return false;
+          if (!oeffneRaum({raum:b.raum, offen:b.spiel==="offen", gast:true, name:b.name, id:b.von, bis:b.zeit+180000})) return false;
           abschliessen(id);
           return true;
         }
@@ -302,7 +307,7 @@
     }
     if (!b || alt.includes(b.id) || !post.some(q => q.id === b.id)) return;
     leg(GELESEN, [...alt, b.id].slice(-60));
-    if (duell && b.spiel === "spielraum") return; // dauerhaft im Posteingang der Lobby
+    if (duell && ["spielraum","offen"].includes(b.spiel)) return; // dauerhaft im Posteingang der Lobby
     if (!A.hinweise || window.ArcadeChat?.offen()) return;
     const s = SPIELE[b.spiel], von = { id: b.von, name: b.name };
     const antwort = async art => {

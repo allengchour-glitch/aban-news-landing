@@ -129,6 +129,35 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 }
 @media(max-width:385px){#friends span{display:none}#friends{width:38px;border-radius:50%}#count{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gesicht{display:inline-block;background:#35405e url(/assets/neon-jump/gesichter.webp) 0 0/600% 400%;border-radius:50%;width:38px;height:38px;flex:none}
+#profile .gesicht{width:100%;height:100%}
+#portrait{text-align:center}#portrait .gesicht{width:140px;height:140px;border:4px solid var(--lime)}
+#animals,#outfits{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+#outfits{grid-template-columns:repeat(6,1fr);margin-bottom:23px}
+#animals button,#outfits button{padding:3px;aspect-ratio:1;height:auto}
+#animals button[aria-pressed=true],#outfits button[aria-pressed=true]{border:2px solid var(--lime);background:#35412b}
+#animals i,#outfits i{width:100%;height:100%}
+#publicBox{display:grid;gap:8px;padding:12px;background:#242b40;border-radius:16px}
+#publish{color:var(--lime);font-weight:800}#publish[aria-pressed=true]{background:var(--lime);color:#102517}
+#room .duoFaces{justify-content:center;margin-top:8px}
+.duoFaces i{width:56px;height:56px}
+#editWaiting,#editLobby,#withCode{font-size:14px;padding:0 12px;flex:1}
+#tools{display:flex;gap:6px;flex-wrap:wrap}
+#tools button{white-space:nowrap}
+#alerts{color:var(--muted);line-height:1.35;font-size:14px}
+#alerts button{margin-top:8px}
+#stimme{font:600 14px system-ui;background:#161a28f5;box-shadow:0 4px 20px #0007;position:fixed;z-index:2147483646;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid var(--line);padding:7px 9px;border-radius:18px;text-align:center;max-width:96vw;width:max-content}
+#stimme .row{gap:5px;justify-content:center}
+#stimme button{font:600 13px system-ui;height:38px;padding:0 10px;border-radius:12px}
+#stimme #mikro{background:var(--lime);color:#151a24}
+#stimme.an #mikro{background:#ff8c8c}
+#sprachStatus{display:block;margin-bottom:5px;overflow-wrap:anywhere}
+#stimme.an #sprachStatus:before{content:"";display:inline-block;border-radius:100%;width:8px;height:8px;margin-right:6px;background:var(--lime)}
+#stimme.imSpiel{bottom:auto;top:env(safe-area-inset-top,0px);left:5px;transform:none}
+#stimme.klein #sprachStatus,#stimme.klein button:not(#fold){display:none}
+#stimme.klein{padding:0;border:none}
+#stimme.klein.an #fold{background:#9cf06e;color:#142306}
+@media(max-width:390px){#stimme button{padding:0 6px;font-size:12px}#tools button{font-size:13px}#stimme .row{flex-wrap:wrap}}
 </style>
 </head>
 <body data-menue="eigen">
@@ -141,7 +170,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <main>
 <div id="searchBox" hidden><input id="query" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"></div>
 <section id="direct" aria-label="Direkte Spielanfrage">
- <div class="row"><strong><i data-icon="people"></i> Zu zweit spielen</strong><button id="toggleList" aria-expanded="false" aria-controls="contacts">Anfragen</button></div>
+ <div class="row"><strong><i data-icon="people"></i> Zu zweit spielen</strong><button id="toggleList" aria-expanded="false" aria-controls="contacts">Lobby öffnen</button></div>
  <div id="inbox" aria-live="polite"></div>
  <div id="contacts" hidden>
   <form id="goOnline">
@@ -152,15 +181,18 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
   </form>
   <div id="directory" hidden>
    <div class="row"><span id="myName"></span><button id="offline">Offline gehen</button></div>
+   <div id="publicBox"><button id="publish">Öffentlichen Raum öffnen</button><small id="publicNote"></small></div>
+   <details id="alerts"><summary>Handy-Benachrichtigungen</summary><p>Bei einer Einladung oder einer Zusage. Auf dem Sperrbildschirm erscheinen keine Namen oder Chattexte. Für die Zustellung speichern wir die Push-Adresse bis zu 30 Tage. Offline gehen beendet die Benachrichtigungen.</p><button id="notifyMe">Mitteilungen aktivieren</button><p id="pushHelp" role="status"></p></details>
    <div class="row"><input id="who" type="search" placeholder="Mitspieler suchen" aria-label="Mitspieler suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
    <div id="players"></div>
   </div>
-  <button id="withCode">Mit Raumcode spielen</button>
+  <div id="tools"><button id="editLobby">Figur ändern</button><button id="withCode">Privat mit Code</button></div>
  </div>
  <div id="feedback" role="status"></div>
 </section>
 <section id="room" hidden aria-label="Gemeinsamer Spielraum">
 <div class="row"><button id="invite" title="Code kopieren"></button><button id="endRoom">Raum verlassen</button></div>
+<div class="row duoFaces"><span id="myAvatar"></span><span id="otherAvatar"></span><button id="editWaiting">Figur ändern</button></div>
 <p id="status" role="status"></p>
 <button id="pick" class="primary" hidden>Spiel auswählen</button>
 <div id="log" role="log"></div>
@@ -182,13 +214,17 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <p id="empty" hidden></p>
 </main>
 <footer><a href="/spiele">← Alle AbanNews-Spiele</a><button id="installBtn" hidden>App installieren</button><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
+<div id="stimme" hidden><span id="sprachStatus" role="status"></span><div class="row">
+<button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
-<script src="/js/arcade-presence.js?v=13"></script>
+<script src="/js/arcade-presence.js?v=14"></script>
 <script src="/js/arcade.js?v=2812"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js?v=duo7"></script>
-<script src="/js/koop-wechsel.js?v=9"></script>
+<script src="/js/arcade-net.js?v=3"></script>
+<script src="/js/arcade-stimme.js?v=1"></script>
+<script src="/js/mp.js?v=duo9"></script>
+<script src="/js/koop-wechsel.js?v=10"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -340,9 +376,10 @@ const nickname=()=>AbanArcade.profile().name||'';
 function profile(){$('profile').innerHTML=icon('user');if(nickname())$('profile').textContent=nickname().slice(0,2).toUpperCase()}
 profile();
 $('profile').onclick=()=>{
- openBox('<h2>Mein Profil</h2><form id="rename"><label for="nick">Spitzname auf diesem Gerät</label><input id="nick" maxlength="20"><button class="primary">Speichern</button></form><h3>Deine Erfolge</h3><div id="scores"></div>');
+ openBox('<h2>Mein Profil</h2><button id="look" style="margin-bottom:16px">Figur ändern</button><form id="rename"><label for="nick">Spitzname auf diesem Gerät</label><input id="nick" maxlength="20"><button class="primary">Speichern</button></form><h3>Deine Erfolge</h3><div id="scores"></div>');
+ $('look').onclick=editor;
  $('nick').value=nickname();
- $('rename').onsubmit=e=>{e.preventDefault();AbanArcade.setName($('nick').value);profile();$('modal').close()};
+ $('rename').onsubmit=e=>{e.preventDefault();AbanArcade.setName($('nick').value);paintAvatar();$('modal').close()};
  const records=[["coast4-solo-3", null, "🏁 Inselmarathon · # s"], ["rift.stats", "combo", "⚡ Rift Rush · # Treffer"], ["lp_save1", "round", "🎲 Lebenspfad · Runde #"], ["nw_save1", "level", "🌲 Wildnis · Level #"], ["ns_best", null, "⚔️ Arena · #s"], ["nj_best", null, "🏃 Parcours · #s"], ["nr_best", null, "🏎️ Rennstrecke · # m"], ["aether-pilot", "xp", "✈️ Aether Run · # XP"], ["tempel2_best", null, "✧ Tempel · # P"], ["prisma_racer_v1", "bestScore", "◆ Prisma · #"], ["aban_wdt_stats", "streak", "🔤 Wort · 🔥 #"]];
  for(const [k,f,label] of records){
   const val=AbanArcade.readBest(k,f);
@@ -369,6 +406,8 @@ function gemeinsam(g){
  return true;
 }
 function leave(){
+ voiceClose?.();voiceClose=null;
+ $('otherAvatar').replaceChildren();
  const previous=session;
  session=null;
  clearTimeout(deadline);
@@ -402,10 +441,13 @@ $('withCode').onclick=()=>{
  $('join').onsubmit=e=>{e.preventDefault();connect($('code').value.toUpperCase())};
 };
 function connect(code,direct){
+ if(direct?.offen && direct.gast)publicUntil=0;
+ else clearListing();
  const basis=direct?'abanpaar-'+direct.raum:'abanabend2';
  const s=session=direct
    ? (direct.gast?MP.join(basis,'DUEL'):MP._hostFixed(basis,'DUEL'))
    : (code?MP.join(basis,code):MP.host(basis));
+ voiceClose=window.raumStimme(s);
  $('direct').hidden=true;
  const self=(direct&&online.spielname)||nickname()||(code?'Gast':'Gastgeber');
  let other=direct?.name||'Mitspieler';
@@ -431,7 +473,7 @@ function connect(code,direct){
   $('chat').hidden=$('pick').hidden=!ready;
   $('invite').hidden=!!direct||s.status==='closed';
   $('status').textContent=ready?'Mit '+other+' verbunden. Wählt ein Spiel. Zum Wechseln im Spiel auf ⇄ tippen.':
-   ({lost:'Verbindung unterbrochen. Wir versuchen es erneut …',closed:'Raum geschlossen. Bitte verlasst den Raum und verbindet euch neu.',waiting:direct?'Anfrage an '+other+' gesendet. Warte auf Annahme …':'Teile den Code mit dem zweiten Handy.'})[s.status]||'Verbinde …';
+   ({lost:'Verbindung unterbrochen. Wir versuchen es erneut …',closed:'Raum geschlossen. Bitte verlasst den Raum und verbindet euch neu.',waiting:direct?.offen?'Warte auf den öffentlichen Raum …':direct?'Anfrage an '+other+' gesendet. Warte auf Annahme …':'Teile den Code mit dem zweiten Handy.'})[s.status]||'Verbinde …';
  }
  $('pick').onclick=()=>KoopRaum.auswahl();
  $('chat').onsubmit=e=>{
@@ -441,6 +483,7 @@ function connect(code,direct){
  };
  s.onMessage(m=>{
   if(session!==s||!m)return;
+  if(['hello','bild'].includes(m.type)&&Number.isInteger(m.bild)&&m.bild>=0&&m.bild<24)$('otherAvatar').replaceChildren(online.gesicht(m.bild));
   if(m.type==='hello'&&typeof m.name==='string'){
    other=m.name.slice(0,20);KoopRaum.partner=other;draw();
   }
@@ -448,7 +491,7 @@ function connect(code,direct){
  });
  s.onStatus(status=>{
   if(session!==s)return;
-  if(status==='connected'){clearTimeout(deadline);s.send({type:'hello',name:self})}
+  if(status==='connected'){clearTimeout(deadline);s.send({type:'hello',name:self,bild:avatar()})}
   draw();
  });
  KoopRaum.partner='';
@@ -459,11 +502,104 @@ function connect(code,direct){
 // Die Spielanfrage nutzt denselben Posteingang wie die Arcade-Startseite.
 const online=window.AbanOnline;
 let request=null,working=false,deadline;
+// Öffentliche Plätze sind zeitlich begrenzt. Es wird keine Raumkennung veröffentlicht.
+let publicUntil=0, accepting=false, voiceClose=null;
+const isOpen=p=>p.suche?.spiel==='offen' && p.suche.bis>Date.now();
+function publicInfo(){
+ const live=publicUntil>Date.now()&&online.sichtbar;
+ $('publish').textContent=live?'Raum schließen':'Öffentlichen Raum öffnen';
+ $('publish').setAttribute('aria-pressed',live);
+ $('publicNote').textContent=live?'Ein Platz frei · noch '+Math.ceil((publicUntil-Date.now())/60000)+' Min. Der erste Gast kommt direkt dazu.':
+ 'Privat · Öffnest du den Raum, kann 10 Minuten lang eine Person ohne Code beitreten. Dein Mikro bleibt aus.';
+}
+function clearListing(){
+ if(publicUntil>Date.now()&&online.sichtbar)online.suche('').catch(()=>feedback('Der Eintrag läuft automatisch ab.'));
+ publicUntil=0;
+ publicInfo();
+}
+$('publish').onclick=async()=>{
+ $('publish').disabled=true;feedback('');
+ try{
+  if(publicUntil>Date.now())clearListing();
+  else{
+   const search=await online.suche('offen','locker');
+   publicUntil=search.bis;
+   if(session)clearListing();
+   else{publicInfo();postfach()}
+  }
+ }catch{feedback('Raum konnte nicht geöffnet werden. Versuche es noch einmal.')}
+ finally{$('publish').disabled=false}
+};
+setInterval(()=>{
+ if(publicUntil && Date.now()>=publicUntil){publicUntil=0;showPeople()}
+ publicInfo();
+},10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)postfach()});
+async function takeSeat(b){
+ if(accepting||working||session||document.hidden||Date.now()>=publicUntil||b.zeit<publicUntil-600000)return;
+ accepting=true;
+ try{
+  const ok=await online.antworte(b.id,'ja');
+  if(!ok)feedback('Beitritt fehlgeschlagen. Öffne den Raum noch einmal.');
+ }finally{accepting=false}
+}
+
+// Vier Figuren mit je sechs Outfits aus dem gemeinsamen Arcade-Profil.
+const animals=['Fuchs','Katze','Bär','Hase'];
+function avatar(){
+ const data=read('abanProfile');
+ const active=data?.liste?.find(p=>p.id===data.aktiv);
+ const n=read('arcadeVisibleV1')?.bild??active?.bild??read('duoBild')??0;
+ return Number.isInteger(n)&&n>=0&&n<24?n:0;
+}
+function paintAvatar(){
+ $('profile').replaceChildren(online.gesicht(avatar()));
+ $('myAvatar').replaceChildren(online.gesicht(avatar()));
+ $('profile').setAttribute('aria-label','Profil und Charakter ändern');
+}
+function editor(){
+ let selection=avatar();
+ openBox(`<h2>Deine Figur</h2><div id="portrait"></div><div id="animals"></div><div id="outfits"></div>
+ <div class="row"><button id="shuffleLook">Zufall</button><button class="primary" id="saveLook">Übernehmen</button></div><p id="lookInfo" role="status">Für die Lobby und den Spielraum. Deine Spielfiguren in einzelnen Spielen bleiben erhalten.</p>`);
+ function paint(){
+  $('portrait').replaceChildren(online.gesicht(selection));
+  for(const [id,anzahl] of [['animals',4],['outfits',6]]){
+   const field=$(id);field.replaceChildren();
+   for(let i=0;i<anzahl;i++){
+    const b=document.createElement('button');
+    const n=id==='animals'?i*6+selection%6:selection-selection%6+i;
+    b.setAttribute('aria-label',id==='animals'?animals[i]:'Outfit '+(i+1));
+    b.setAttribute('aria-pressed',selection===n);
+    b.append(online.gesicht(n));
+    b.onclick=()=>{selection=n;paint()};
+    field.append(b);
+   }
+  }
+ }
+ $('shuffleLook').onclick=()=>{selection=(selection+1+Math.floor(Math.random()*23))%24;paint()};
+ $('saveLook').onclick=async()=>{
+  $('saveLook').disabled=true;
+  try{
+   if(online.sichtbar)await online.anmelden(online.spielname,selection);
+   const data=read('abanProfile'),active=data?.liste?.find(p=>p.id===data.aktiv);
+   if(active){active.bild=selection;save('abanProfile',data)}
+   save('duoBild',selection);
+   paintAvatar();
+   if(session?.status==='connected')session.send({type:'bild',bild:selection});
+   $('modal').close();
+  }catch{$('lookInfo').textContent='Speichern fehlgeschlagen. Versuche es erneut.'}
+  finally{$('saveLook').disabled=false}
+ };
+ paint();
+}
+$('editLobby').onclick=$('editWaiting').onclick=editor;
+paintAvatar();publicInfo();
+
 function feedback(text){$('feedback').textContent=text}
 function listOpen(show){
  $('contacts').hidden=!show;
  $('toggleList').setAttribute('aria-expanded',show);
- $('toggleList').textContent=show?'Schließen':'Anfragen';
+ $('toggleList').textContent=show?'Schließen':'Lobby öffnen';
  if(show){
   $('alias').value=nickname();
   online.auffrischen();
@@ -499,10 +635,11 @@ function showPeople(){
  field.replaceChildren();
  if(online.gestoert){field.textContent='Die Liste ist gerade nicht erreichbar.';return}
  if(!online.leute){field.textContent='Suche Mitspieler …';return}
- for(const p of online.leute){
+ for(const p of [...online.leute].sort((a,b)=>Number(isOpen(b))-Number(isOpen(a)))){
   if(p.self||!p.name.toLowerCase().includes(filter))continue;
   const row=personRow(p);
-  row.append(action('Anfragen',()=>online.anfragen(p)));
+  if(isOpen(p))row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:'Öffentlicher Raum'}));
+  row.append(action(isOpen(p)?'Beitreten':'Anfragen',()=>online.anfragen(p,isOpen(p))));
   field.append(row);
  }
  if(!field.children.length)field.textContent=filter?'Niemand mit diesem Namen online.':'Noch niemand da. Auf dem zweiten Handy ebenfalls online gehen.';
@@ -510,7 +647,10 @@ function showPeople(){
 function postfach(){
  const area=$('inbox');area.replaceChildren();
  for(const b of online.post()){
-  if(b.spiel!=='spielraum')continue;
+  if(!['offen','spielraum'].includes(b.spiel))continue;
+  if(b.spiel==='offen'&&!session&&b.art==='einladung'&&publicUntil>Date.now()&&b.zeit>=publicUntil-600000){
+   takeSeat(b);continue;
+  }
   if(session){
    if(request&&!request.gast&&b.von===request.id&&b.raum===request.raum&&session.status!=='connected'){
     if(b.art==='nein'){leave();feedback(b.name+' hat abgelehnt.');return}
@@ -524,7 +664,9 @@ function postfach(){
   const buttons=document.createElement('div');buttons.className='row';
   for(const [title,kind] of [['Annehmen','ja'],['Ablehnen','nein']]){
    buttons.append(action(title,async()=>{
-    if(!await online.antworte(b.id,kind))throw Error();
+    if(b.spiel==='offen'&&kind==='ja')accepting=true;
+    try{if(!await online.antworte(b.id,kind))throw Error()}
+    finally{accepting=false}
    }));
   }
   buttons.append(action('Stumm',()=>online.stumm({id:b.von,name:b.name})));
@@ -539,8 +681,8 @@ $('goOnline').onsubmit=async e=>{
  try{
   const data=read('abanProfile');
   const active=data?.liste?.find(p=>p.id===data.aktiv);
-  await online.anmelden(name,active?.bild||0);
-  AbanArcade.setName(name);profile();showPeople();
+  await online.anmelden(name,avatar());
+  AbanArcade.setName(name);paintAvatar();showPeople();
  }catch{feedback('Online-Anmeldung fehlgeschlagen. Prüfe die Verbindung und den Browserspeicher.')}
  finally{btn.disabled=false}
 };
@@ -548,6 +690,8 @@ $('offline').onclick=async()=>{
  const data=read('abanProfile');
  const active=data?.liste?.find(p=>p.id===data.aktiv);
  if(active){active.online=false;save('abanProfile',data)}
+ publicUntil=0;publicInfo();
+ await disablePush().catch(()=>{});
  await online.abmelden();
  feedback('Du bist offline.');showPeople();
 };
@@ -557,6 +701,7 @@ $('who').oninput=showPeople;
 addEventListener('arcade-post',postfach);
 addEventListener('arcade-leute',showPeople);
 online.betreten=data=>{
+ if(data?.offen&&data.gast&&!accepting)return false;
  if(session||!online.sichtbar||!data||!/^[0-9a-f]{20}$/.test(data.raum)||data.bis<=Date.now())return false;
  request=data;
  connect(null,data);
@@ -572,6 +717,73 @@ try{
 }catch{feedback('Für direkte Anfragen braucht die Arcade Browserspeicher.')}
 if(!session&&(online.sichtbar||location.hash==='#anfragen'))listOpen(true);
 postfach();
+$('fold').onclick=()=>{
+ const small=$('stimme').classList.toggle('klein');
+ $('fold').textContent=small?'Ton':'−';
+};
+window.addEventListener('koopstand',()=>{
+ const active=!!KoopRaum.spiel;
+ $('stimme').classList.toggle('imSpiel',active);
+ $('stimme').classList.toggle('klein',active);
+ $('fold').textContent=active?'Ton':'−';
+});
+const pushState='arcadePushBis';
+const notify=$('notifyMe');
+function pushLabel(){
+ const enabled=read(pushState)>Date.now()&&window.Notification?.permission==='granted';
+ notify.textContent=enabled?'Mitteilungen deaktivieren':'Mitteilungen aktivieren';
+ notify.setAttribute('aria-pressed',String(enabled));
+}
+async function disablePush(){
+ if(!read(pushState))return;
+ if('serviceWorker' in navigator){
+  const registration=await navigator.serviceWorker.getRegistration('/');
+  const sub=await registration?.pushManager?.getSubscription();
+  if(sub)await sub.unsubscribe();
+ }
+ if(read(pushState))await online.push('pushOff');
+ save(pushState,0);pushLabel();
+}
+notify.onclick=async()=>{
+ const info=$('pushHelp');
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
+  info.textContent='In Safari auf „Teilen“ und „Zum Home-Bildschirm“ tippen. Dann die App vom Home-Bildschirm öffnen und hier Mitteilungen aktivieren (ab iOS 16.4).';
+  return;
+ }
+ if(!window.PushManager||!navigator.serviceWorker||!window.Notification){
+  info.textContent='Dieser Browser unterstützt keine Push-Mitteilungen.';return;
+ }
+ notify.disabled=true;
+ try{
+  if(notify.getAttribute('aria-pressed')==='true'){
+   await disablePush();
+   info.textContent='Mitteilungen sind aus.';return;
+  }
+  const granted=await Notification.requestPermission();
+  if(granted!=='granted'){info.textContent='Bitte Mitteilungen in den Website-Einstellungen erlauben.';return}
+  info.textContent='Mitteilungen werden eingerichtet …';
+  const {key}=await online.push('pushKey');
+  const bytes=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-key.length%4)%4)),c=>c.charCodeAt(0));
+  const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,10000))]);
+  const old=await reg.pushManager.getSubscription();
+  if(old&&String(new Uint8Array(old.options.applicationServerKey))!==String(bytes))await old.unsubscribe();
+  const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
+  try{await online.push('pushOn',sub.endpoint)}
+  catch(e){await sub.unsubscribe();throw e}
+  save(pushState,Date.now()+29*86400000);
+  info.textContent='Aktiv. Anfragen gelten drei Minuten. Wenn du länger als 15 Minuten weg bist, verschwindest du aus der Online-Liste.';
+ }catch{info.textContent='Änderung fehlgeschlagen. Bitte prüfe die Freigabe und versuche es erneut.'}
+ finally{pushLabel();notify.disabled=false}
+};
+pushLabel();
+navigator.serviceWorker?.addEventListener('message',e=>{
+ if(e.data?.arcade==='zurueck'){
+  online.auffrischen();
+  if(!session)listOpen(true);
+  if(!KoopRaum.spiel)$(session?'room':'direct').scrollIntoView();
+ }
+});
+
 // ===== PWA: Service-Worker + Installieren =====
 (function(){
   if("serviceWorker" in navigator){
