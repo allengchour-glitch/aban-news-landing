@@ -39,7 +39,17 @@ import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAND = os.path.join(REPO, "dropship", "_saison_stand.json")
-VORLAUF_TAGE = 21      # Betreiber-Auftrag: drei Wochen vor dem Anlass
+VORLAUF_TAGE = 21      # Betreiber-Auftrag: drei Wochen vor dem Anlass (gilt für Rabatt-Anlässe ohne Zustelltermin)
+# 28.12.2026: Bei Anlässen, zu denen die Ware DA sein muss, reichen drei Wochen nicht: 20 Werktage sind 28 Kalendertage. Dazu zwei Wochen, in denen Leute
+# überhaupt erst suchen → sechs Wochen. Fasnacht noch früher, weil Luzern elf Tage vor Basel beginnt (Schmutziger Donnerstag 04.02.2027, Basel 15.02.).
+VORLAUF = {"black-week": 21, "singles-day": 21, "silvester": 42, "fasnacht": 56}
+VORLAUF_WARE = 42
+
+
+def vorlauf(aid):
+    return VORLAUF.get(aid, VORLAUF_WARE)
+
+
 ZU_SPAET_TAGE = 10     # weniger als 10 Tage vor dem Anlass kommt Direktversand (10–20 Werktage) nicht mehr an: keine «fällig»-Zeile
 RUECKBAU_TAGE = 10     # so lange nach dem Anlass meldet die Wache «Rückbau offen»
 SCHRITTE = ("kollektion", "klaviyo", "metricool", "banner")
@@ -388,7 +398,7 @@ def zeilen(heute):
     stand = lade_stand()
     out = []
     for aid, name, d in alle(heute):
-        start = d - dt.timedelta(days=VORLAUF_TAGE)
+        start = d - dt.timedelta(days=vorlauf(aid))
         e = stand.get(schluessel(aid, d), {})
         if start <= heute <= d - dt.timedelta(days=ZU_SPAET_TAGE):
             o = offen(stand, aid, d)
@@ -404,9 +414,9 @@ def zeilen(heute):
 
 def liste(heute):
     stand = lade_stand()
-    print(f"Kalender ab {heute:%d.%m.%Y} (Vorlauf {VORLAUF_TAGE} T)")
+    print(f"Kalender ab {heute:%d.%m.%Y} (Vorlauf {VORLAUF_WARE} T, Rabatt-Anlässe {VORLAUF_TAGE} T, Fasnacht {VORLAUF['fasnacht']} T)")
     for aid, name, d in alle(heute):
-        start = d - dt.timedelta(days=VORLAUF_TAGE)
+        start = d - dt.timedelta(days=vorlauf(aid))
         o = offen(stand, aid, d)
         zustand = ("erledigt" if not o and start <= heute else
                    "geplant" if heute < start else
@@ -467,14 +477,18 @@ def selbsttest():
     gleich("Black Friday 2026", a26["black-week"], dt.date(2026, 11, 27))
     gleich("Black Friday 2027", a27["black-week"], dt.date(2027, 11, 26))
     gleich("Muttertag ist Sonntag", a27["muttertag"].weekday(), 6)
-    # Zeilenlogik: Silvester 2026 am 10.12. fällig, am 09.12. nicht, nach Erledigung still
+    # Zeilenlogik: Silvester 2026 (sechs Wochen Vorlauf) am 19.11. fällig, am 18.11. nicht, nach Erledigung still
     global STAND
     alt = STAND
     STAND = "/nonexistent/stand.json"
     try:
-        gleich("09.12. still", [z for z in zeilen(dt.date(2026, 12, 9)) if "Silvester" in z], [])
-        z = [z for z in zeilen(dt.date(2026, 12, 10)) if "Silvester" in z]
-        gleich("10.12. fällig", len(z), 1)
+        gleich("18.11. still", [z for z in zeilen(dt.date(2026, 11, 18)) if "Silvester" in z], [])
+        z = [z for z in zeilen(dt.date(2026, 11, 19)) if "Silvester" in z]
+        gleich("19.11. fällig", len(z), 1)
+        # Vorlauf je Anlass: Ware, die da sein muss, sechs Wochen; Fasnacht acht; Rabatt-Anlässe drei
+        gleich("Fasnacht 2027: 20.12. still, 21.12. fällig", [len([z for z in zeilen(dt.date(2026, 12, t)) if "Fasnacht" in z]) for t in (20, 21)], [0, 1])
+        gleich("Valentinstag 2027: 02.01. still, 03.01. fällig", [len([z for z in zeilen(dt.date(2027, 1, t)) if "Valentinstag" in z]) for t in (2, 3)], [0, 1])
+        gleich("Black Friday 2027: 04.11. still, 05.11. fällig", [len([z for z in zeilen(dt.date(2027, 11, t)) if "Black" in z]) for t in (4, 5)], [0, 1])
         gleich("Zeile nennt Kollektion", "silvester-neujahr" in (z[0] if z else ""), True)
     finally:
         STAND = alt

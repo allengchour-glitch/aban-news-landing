@@ -72,6 +72,7 @@ const normT=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/
 const SIZEORD=['xs','s','s/m','m','m/l','l','l/xl','xl','xxl','xxxl','3xl','4xl'];
 const sizeRank=g=>{const i=SIZEORD.indexOf(String(g).toLowerCase());return i<0?99:i;};
 function parseCSV(text){const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else{if(c==='"')q=true;else if(c==='|'){row.push(f);f='';}else if(c==='\n'){row.push(f);rows.push(row);row=[];f='';}else if(c!=='\r')f+=c;}}if(f.length||row.length){row.push(f);rows.push(row);}return rows.filter(r=>r.length>1);}
+export function ohneGroesse(t){return String(t||'').replace(/[\s,·–-]*\bGr(?:össe|oesse|\.)?\s*[0-9A-Z]{1,5}(?:\s*[\/–-]\s*[0-9A-Z]{1,5})?(?:\s*cm)?(?:\s*\([^)]*\))?\s*$/i,'').trim();}
 function cleanTitle(t){let x=t.replace(/[,;]\s*$/,'').replace(/\s{2,}/g,' ').trim();if(x.length>66){x=x.slice(0,66);const sp=x.lastIndexOf(' ');if(sp>30)x=x.slice(0,sp);}for(let k=0;k<3;k++)x=x.replace(/[\s,]+(und|mit|inkl\.?|&|für|aus|im|in|zum|zur|von)\.?$/i,'').replace(/[\s,&-]+$/,'').trim();return x.slice(0,70).trim();}
 // 24.09.2026: EK beim Anlegen (VP1 × VE + DPD, × 1.081 — Shop nicht MWST-pflichtig), siehe fortura_ek_nachtragen.py
 function costOf(rec){const ek=num(pick(rec,COL.ekNetto)),ve=Math.max(1,Math.round(num(pick(rec,COL.ve))||1));return ek>0?{cost:((ek*ve+SHIP_CH)*1.081).toFixed(2)}:{};}
@@ -110,7 +111,11 @@ for(const [key,grp] of groups){
   // Nur lagernde Zeilen behalten
   const inStock=grp.filter(r=>bestand(r)>0);
   if(!inStock.length){continue;}   // 20.10.2026: KEIN Ledger-Eintrag — nach dem Auffüllen soll die Gruppe noch importierbar sein
-  const title=cleanTitle(pick(base,COL.titleDE));
+  // 28.12.2026: Titel vom LIEFERBAREN Eintrag, nie vom ersten des Sets. Vorher stand «Grösse 140 cm» im Titel, geliefert wurde 164 cm (Set S-9357).
+  // Bei mehreren Grössen steht die Grösse in der Auswahl, darum fällt sie im Titel weg.
+  const mehrere=new Set(inStock.map(grVon).filter(Boolean)).size>1;
+  const roh=cleanTitle(pick(inStock[0],COL.titleDE));
+  const title=mehrere?ohneGroesse(roh):roh;
   if(!title||title.length<4){skip++;fs.appendFileSync(LEDGER,'ftg:'+key+'\n');continue;}
   // Kleinticket-Filter (nur wenn ALLE Varianten drunter + kein Bündel)
   const ve=Math.max(1,Math.round(num(pick(base,COL.ve))||1));
@@ -129,23 +134,24 @@ for(const [key,grp] of groups){
     variants=uniq.map(r=>({optionValues:[{optionName:'Grösse',name:grVon(r)}],price:priceOf(r).toFixed(2),barcode:(/^\d{8,14}$/.test(pick(r,COL.ean))?pick(r,COL.ean):undefined),inventoryItem:{sku:('fortura-'+pick(r,COL.art)).slice(0,70),tracked:true,...costOf(r)},inventoryPolicy:'DENY',inventoryQuantities:[{locationId:LOC,name:'available',quantity:bestand(r)}]}));
   } else {
     const r=inStock[0];
-    optName='Titel'; optValues=['Standard'];
-    variants=[{optionValues:[{optionName:'Titel',name:'Standard'}],price:priceOf(r).toFixed(2),barcode:(/^\d{8,14}$/.test(pick(r,COL.ean))?pick(r,COL.ean):undefined),inventoryItem:{sku:('fortura-'+pick(r,COL.art)).slice(0,70),tracked:true,...costOf(r)},inventoryPolicy:'DENY',inventoryQuantities:[{locationId:LOC,name:'available',quantity:bestand(r)}]}];
+    const g1=grVon(r);   // 28.12.2026: eine einzelne lieferbare Grösse bleibt sichtbar (134 Kostüme zeigten sie nirgends)
+    optName=g1?'Grösse':'Titel'; optValues=[g1||'Standard'];
+    variants=[{optionValues:[{optionName:optName,name:optValues[0]}],price:priceOf(r).toFixed(2),barcode:(/^\d{8,14}$/.test(pick(r,COL.ean))?pick(r,COL.ean):undefined),inventoryItem:{sku:('fortura-'+pick(r,COL.art)).slice(0,70),tracked:true,...costOf(r)},inventoryPolicy:'DENY',inventoryQuantities:[{locationId:LOC,name:'available',quantity:bestand(r)}]}];
   }
   if(DRY){console.log(`[DRY] ${title} — ${variants.length} Variante(n) [${optName}: ${optValues.join('/')}] ab CHF ${variants[0].price}`);created++;continue;}
   if(img&&imgSeen.has(img)){/* Bild schon genutzt, trotzdem anlegen (Set kann Bild teilen) */}
   if(img&&!(await img200(img))){img='';}
-  const marketing=pick(base,COL.descDE)||pick(base,COL.zusatzDE)||`${title} – hochwertige Qualität ab Schweizer Lager.`;
+  const marketing=pick(base,COL.descDE)||pick(base,COL.zusatzDE)||`${title}, ab Schweizer Lager.`;
   const specs=[['Marke',pick(base,COL.marke)],['Farbe',pick(base,COL.farbe)],['Masse',pick(base,COL.dimension)],['Anlass',pick(base,COL.anlass)],['Lieferumfang',pick(base,COL.lieferumfangDE)]].filter(([,v])=>v);
   const specTable=specs.length?`<h4>Details</h4><ul>${specs.map(([k,v])=>`<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>`:'';
   const veNote=ve>1?`<p>📦 Verkauf in Bündeln zu ${ve} Stück.</p>`:'';
-  const desc=`<p>${marketing}</p>${specTable}${veNote}<h4>Warum bei LuxeStyle kaufen?</h4><ul><li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, in 5–20 Werktagen bei dir</li><li>📦 Gratis-Versand ab CHF 50</li><li>↩️ 30 Tage Rückgaberecht</li><li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li><li>💬 Schweizer Support: info@luxestyle.ch</li></ul>`;
+  const desc=`<p>${marketing}</p>${specTable}${veNote}<h4>Warum bei LuxeStyle kaufen?</h4><ul><li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, in 5–20 Werktagen bei dir</li><li>🚚 Bestellst du nur Artikel ab Schweizer Lager, ist der Versand in die Schweiz gratis</li><li>↩️ 30 Tage Rückgaberecht</li><li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li><li>💬 Schweizer Support: info@luxestyle.ch</li></ul>`;
   const slug=(normT(title).replace(/\s+/g,'-').slice(0,42))+'-fg'+key.replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,12);
   // 14.10.2026: Fanartikel sind keine Kostüme (kein kostuem-ch-front, sonst Länder-Caps in «Kostüme ab Schweizer Lager»).
   const grpTags=fortCatTags(base['Grp-Bez'],base['Kategorie'],title);
   const tags=[...new Set(['fortura','dropship','ch-lager','schweiz-versand','neu',...(grpTags.includes('fanartikel')?[]:kostuemFrontTag(forturaType(title),title)),...FT_TAGS,...grpTags,...catTags(title)])];
   const input={title,handle:slug,productType:forturaType(title),vendor:'LuxeStyle',status:'ACTIVE',tags,descriptionHtml:desc,
-    seo:{title:`${title} | LuxeStyle`.slice(0,70),description:`${title} – schnelle CH-Lieferung, Gratis-Versand ab CHF 50.`.slice(0,320)},
+    seo:{title:`${title} | LuxeStyle`.slice(0,70),description:`${title}. Ab Schweizer Lager, in 5–20 Werktagen bei dir. 30 Tage Rückgabe.`.slice(0,320)},
     productOptions:[{name:optName,values:optValues.map(v=>({name:v}))}],variants,
     files:img?[{originalSource:img,contentType:'IMAGE'}]:[]};
   const r=await sgql(SET,{input});

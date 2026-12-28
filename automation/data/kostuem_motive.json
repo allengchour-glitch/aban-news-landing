@@ -1,0 +1,223 @@
+{
+ "eltern": "kostueme-fasnacht",
+ "kern_tags": [
+  "kostuem-ch-front",
+  "kostuem-ch-zubehoer",
+  "kostueme",
+  "peruecke",
+  "kostuem-hut",
+  "kostuem-accessoire",
+  "maske",
+  "kinderkostuem",
+  "damenkostuem",
+  "herrenkostuem",
+  "unisexkostuem"
+ ],
+ "motive": [
+  {
+   "key": "waggis",
+   "tag": "motiv-waggis",
+   "handle": "waggis-kostuem",
+   "titel": "Waggis & Basler Fasnacht",
+   "seo_titel": "Waggis-Kostüm: Hose, Zipfelmütze & Ratsche | LuxeStyle",
+   "seo_text": "Waggis-Kostüm zusammenstellen: Waggishose in Blau und Gelb, Zipfelmütze, Holzratsche und Wurfbeutel. Ab Schweizer Lager, für Gross und Klein.",
+   "regex": "waggis|wurfbeutel|konfettitasche",
+   "nicht": "",
+   "thema": [],
+   "text": "<p>Der Waggis ist die bekannteste Figur der Basler Fasnacht: eine Karikatur des Elsässer Bauern, der früher sein Gemüse auf den Markt nach Basel brachte. Hier findest du die Teile für dein Waggis-Kostüm einzeln, damit du nur kaufst, was dir noch fehlt.</p><h3>Was gehört zum Waggis?</h3><ul><li><strong>Hose:</strong> kurze Waggishose aus Baumwolle, für Erwachsene und für Kinder.</li><li><strong>Kopf:</strong> Zipfelmütze in Weiss oder Schwarz.</li><li><strong>Lärm:</strong> eine grosse Holzratsche.</li><li><strong>Räppli:</strong> ein Wurfbeutel zum Umhängen, damit beide Hände frei bleiben.</li></ul><p>Dazu passen ein weites Hemd, ein Halstuch und Holzschuhe aus dem eigenen Schrank. Eine Larve bekommst du am besten bei einem Larvenatelier vor Ort, sie muss an deinen Kopf angepasst werden.</p><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "pirat",
+   "tag": "motiv-pirat",
+   "handle": "piratenkostueme",
+   "titel": "Piratenkostüme",
+   "seo_titel": "Piratenkostüm: Damen, Herren & Kinder | LuxeStyle",
+   "seo_text": "Piratenkostüme für Damen, Herren und Kinder, dazu Mantel, Hemd und Hut. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "pirat|korsar|freibeuter|seeräuber",
+   "nicht": "weihnachts",
+   "thema": [
+    "Piraten"
+   ],
+   "text": "<p>Piratinnen und Piraten für Fasnacht, Motto-Party und Kindergeburtstag: komplette Kostüme, dazu Mantel, Hemd und Hut zum Kombinieren.</p><h3>So wird der Look rund</h3><ul><li><strong>Schnell fertig:</strong> Ein Piratenhemd zu dunklen Hosen und Stiefeln aus dem Schrank genügt oft schon.</li><li><strong>Als Gruppe:</strong> Eine Person trägt den Mantel und ist Kapitän, die anderen kommen als Mannschaft im Hemd mit Kopftuch.</li><li><strong>Für Kinder:</strong> Kostüm eine Grösse grösser wählen, dann passt ein Pullover darunter.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "hexe",
+   "tag": "motiv-hexe",
+   "handle": "hexenkostueme",
+   "titel": "Hexenkostüme & Zauberer",
+   "seo_titel": "Hexenkostüm: Kinder, Damen & Zauberer | LuxeStyle",
+   "seo_text": "Hexenkostüme für Kinder und Damen, dazu Zauberer, Hexenhut und Umhang. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "\\bhexe|hexen|zauber|magier|merlin|malefizia|maleficent",
+   "nicht": "",
+   "thema": [
+    "Hexe & Zauberer"
+   ],
+   "text": "<p>Vom bunten Hexenkleid für Mädchen bis zum langen schwarzen Umhang: Kostüme für Hexen und Zauberer, an der Fasnacht genauso wie an Halloween.</p><h3>Was du brauchst</h3><ul><li><strong>Kind:</strong> Kleid und Hut sind meist zusammen im Set. Was dabei ist, steht beim Artikel unter «Lieferumfang».</li><li><strong>Erwachsene:</strong> Umhang mit Kapuze über schwarzer Kleidung, dazu ein spitzer Hut.</li><li><strong>Am Umzug:</strong> Ein Hut mit Gummiband oder Haarklammern bleibt auch bei Wind auf dem Kopf.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "cowboy",
+   "tag": "motiv-cowboy",
+   "handle": "cowboykostueme",
+   "titel": "Cowboy- & Western-Kostüme",
+   "seo_titel": "Cowboy-Kostüm: Cowgirl, Sheriff & Hut | LuxeStyle",
+   "seo_text": "Cowboy- und Cowgirl-Kostüme, Westen, Hüte und Western-Zubehör für Gross und Klein. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "cowboy|cowgirl|\\bwestern|sheriff|indianer|saloon|rodeo",
+   "nicht": "stiefel(?!.*kost)|steampunk|pirat|maske latex",
+   "thema": [
+    "Wilder Westen"
+   ],
+   "text": "<p>Kostüme und Zubehör für den Wilden Westen: Cowboy, Cowgirl und Sheriff, dazu Gilets und Hüte, die du mit Jeans und Karohemd aus dem eigenen Schrank kombinierst.</p><h3>Drei Wege zum Western-Look</h3><ul><li><strong>Nur das Nötigste:</strong> Hut und Gilet, der Rest ist schon im Schrank.</li><li><strong>Komplett:</strong> ein fertiges Kostüm, bei dem alles aufeinander abgestimmt ist.</li><li><strong>Als Paar:</strong> Cowboy und Cowgirl mit gleichem Hut.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "clown",
+   "tag": "motiv-clown",
+   "handle": "clownkostueme",
+   "titel": "Clown-Kostüme & Harlekin",
+   "seo_titel": "Clown-Kostüm: bunt, Harlekin & Joker | LuxeStyle",
+   "seo_text": "Clown-Kostüme, Harlekin und Joker für Erwachsene und Kinder, dazu Perücken und Hüte. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "clown|harlekin|pierrot|joker|zirkus",
+   "nicht": "",
+   "thema": [
+    "Clown & Zirkus"
+   ],
+   "text": "<p>Bunt, elegant oder zum Fürchten: Clown-Kostüme, Harlekin und Joker für die Fasnacht und die Motto-Party, dazu passende Perücken und Hüte.</p><h3>Gut zu wissen</h3><ul><li><strong>Weit geschnitten:</strong> Unter vielen Clown-Kostümen haben Pullover und Thermohose Platz, das ist am Umzug angenehm.</li><li><strong>Für Kinder:</strong> Lieber fröhliche Farben als Gruselclown, kleinere Kinder erschrecken sonst.</li><li><strong>Schminke:</strong> Erst an einer kleinen Stelle am Arm testen, am Vortag.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "hippie",
+   "tag": "motiv-hippie",
+   "handle": "hippie-kostueme",
+   "titel": "Hippie- & 70er-Jahre-Kostüme",
+   "seo_titel": "Hippie-Kostüm & 70er-Outfit: Damen, Herren | LuxeStyle",
+   "seo_text": "Hippie-Kostüme und 70er-Jahre-Outfits: Kleider, Schlaghosen, Gilets und Stirnbänder. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "hippie|flower power|woodstock|70er|schlaghose|boho",
+   "nicht": "",
+   "thema": [
+    "70er"
+   ],
+   "text": "<p>Schlaghose, Blumenmuster, Stirnband: Outfits im Stil der 60er und 70er Jahre für Fasnacht, Motto-Party und Festival.</p><h3>So stellst du den Look zusammen</h3><ul><li><strong>Damen:</strong> ein gemustertes Kleid mit weiten Ärmeln, dazu Stirnband und Stiefel.</li><li><strong>Herren:</strong> Fransen-Gilet über einem hellen Hemd, dazu Schlaghose und runde Brille.</li><li><strong>Kinder:</strong> Set aus Gilet und Kopfband über eigener Kleidung, das geht schnell und bleibt warm.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "80er",
+   "tag": "motiv-80er",
+   "handle": "80er-jahre-outfit",
+   "titel": "80er- & 90er-Jahre-Outfits",
+   "seo_titel": "80er-Jahre-Outfit: Trainer, Neon & Disco | LuxeStyle",
+   "seo_text": "80er- und 90er-Jahre-Outfits: Trainingsanzug, Neon-Tutu, Aerobic-Set und Disco-Jacke. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "80er|90er|\\bneon|bad taste|aerobic|trainingsanzug|trainingsjacke|\\btrainer\\b|vokuhila|disco|party fashion|rapper|hip-?hop",
+   "nicht": "mütze|mittelalter|petticoat|magd\\b|umhängetasche|perücke 70er",
+   "thema": [
+    "80er & Bad Taste"
+   ],
+   "text": "<p>Glänzende Trainer, Neonfarben, Glitzerjacken: Outfits für die 80er- und 90er-Party, den Polterabend und die Fasnacht.</p><h3>Welche Richtung passt zu dir?</h3><ul><li><strong>Bad Taste:</strong> Trainingsanzug im Retro-Muster, dazu weisse Socken und Vokuhila-Perücke.</li><li><strong>Aerobic:</strong> Neonfarben, Stulpen und Stirnband.</li><li><strong>Disco:</strong> Jacke mit Pailletten oder Glanz über einem einfachen schwarzen Shirt.</li></ul><p>Manche Stücke leuchten unter Schwarzlicht, das steht dann beim Artikel.</p><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "tier",
+   "tag": "motiv-tier",
+   "handle": "tierkostueme",
+   "titel": "Tierkostüme & Onesies",
+   "seo_titel": "Tierkostüm: Löwe, Tiger, Kuh & Onesie | LuxeStyle",
+   "seo_text": "Tierkostüme für Erwachsene, Kinder und Babys: Löwe, Tiger, Panda, Biene und Einhorn als warmer Plüsch-Overall. Ab Schweizer Lager.",
+   "regex": "\\b(?:löwe|tiger|panda|bären|eisbär|hasen|häschen|katzen?\\b|kätzchen|giraffe|elefant|affen?\\b|äffchen|gorilla|schweinchen|schwein\\b|ferkel|dalmatiner|husky|zebra|dino|drachen?\\b|drachenk|fuchs\\b|fuchskost|frosch|erdmännchen|papagei|flamingo|tukan|duschente|küken|schaf\\b|schäfchen|lämmchen|pinguin|krokodil|bienen?\\b|bienenk|hummel|marienkäfer|schmetterling|waschbär|koala|känguru|eichhörnchen|schnecke|heuschrecke|einhorn|oktopus)|\\b(?:bär|hase|hai|kuh|ente|huhn|hahn|maus|wolf|esel|igel|krake)\\b|(?:mause|maus|kuh|wolfs|hai|enten|hahnen)kostüm|onesie|kigurumi",
+   "nicht": "jacke|perücke|maske|deko|ballon|haarreif|brille|strumpf|bluse|schild|\\b(?:grüner|roter) papagei",
+   "thema": [
+    "Tiere",
+    "Einhorn"
+   ],
+   "text": "<p>Löwe, Tiger, Panda, Biene, Einhorn: Tierkostüme für Erwachsene, Kinder und Babys. Viele sind Overalls aus Plüsch mit Kapuze.</p><h3>Darum sind sie an der Fasnacht so beliebt</h3><ul><li><strong>Warm:</strong> Plüsch hält draussen besser warm als ein dünnes Kostüm.</li><li><strong>Schnell angezogen:</strong> ein Teil, Reissverschluss zu, fertig.</li><li><strong>Für Babys und Kleinkinder:</strong> Kapuze statt Maske, das Gesicht bleibt frei. Im Autositz das dicke Kostüm ausziehen, sonst sitzt der Gurt zu locker.</li></ul><p>Die Grösse richtet sich bei Overalls nach der Körpergrösse. Zwischen zwei Grössen nimmst du die grössere.</p><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "beruf",
+   "tag": "motiv-beruf",
+   "handle": "berufe-kostueme",
+   "titel": "Polizei, Matrose & andere Berufe",
+   "seo_titel": "Polizei-, Matrosen- & Piloten-Kostüm | LuxeStyle",
+   "seo_text": "Kostüme für Polizei, Feuerwehr, Matrose, Pilot, Arzt und Häftling, für Gross und Klein. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "polizei|polizist|\\bcop\\b|swat|s\\.w\\.a\\.t|feuerwehr|pilot|stewardess|matrose|marine\\b|kapitän|seemann|arzt|ärztin|chirurg|krankenschwester|pflegeberuf|\\bkoch\\b|bauarbeiter|häftling|gefangen|sträfling|soldat|kampfjet|rennfahrer|zimmermädchen|dienstmädchen|detektiv|nonne|mönch|priester|forscher|klempner|bankräuber",
+   "nicht": "römisch|pirat|holster|satanisch|zombie|fesseln",
+   "thema": [
+    "Polizei",
+    "Pilot",
+    "Feuerwehr",
+    "Arzt & Krankenschwester",
+    "Sträfling & Häftling",
+    "Maritim & Matrosen",
+    "Priester und Nonnen"
+   ],
+   "text": "<p>Kostüme, die jeder sofort erkennt: Polizei, Feuerwehr, Matrose, Pilot, Arzt, Mönch oder Häftling, für Erwachsene und viele auch für Kinder.</p><h3>Ideen für zwei und mehr</h3><ul><li><strong>Zu zweit:</strong> Polizistin und Häftling, Pilot und Stewardess, Nonne und Mönch.</li><li><strong>Als Gruppe:</strong> alle als Häftlinge, eine Person als Polizist. Das ist günstig und fällt auf.</li><li><strong>Für Kinder:</strong> Feuerwehr und Polizei gehören zu den Klassikern, weil Jacke und Helm schnell angezogen sind.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "maerchen",
+   "tag": "motiv-maerchen",
+   "handle": "prinzessin-maerchen-kostueme",
+   "titel": "Prinzessin, Königin & Märchen",
+   "seo_titel": "Prinzessinnen-Kostüm, Königin & Märchen | LuxeStyle",
+   "seo_text": "Kostüme für Prinzessin, Königin, Fee und Meerjungfrau, dazu Krone und Umhang. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "prinzess|\\bprinz\\b|königin|\\bkönig\\b|königs|\\bfee\\b|\\belfe|märchen|rotkäpp|schneewitt|meerjung|aladin|aladdin|baronin|barock|rokoko|diadem|tiara",
+   "nicht": "zauber|\\britter|onesie|brautschleier|kolonial|scheich|carmilla|piraten",
+   "thema": [
+    "Prinzessin & Prinz",
+    "Königin & König",
+    "Märchen",
+    "Barock"
+   ],
+   "text": "<p>Kleider und Zubehör für Prinzessinnen, Königinnen, Feen und Meerjungfrauen, dazu Kronen, Diademe und Umhänge.</p><h3>Tipps zur Auswahl</h3><ul><li><strong>Für Mädchen:</strong> Unter ein Prinzessinnenkleid passen Strumpfhose und ein eng anliegendes Langarmshirt in ähnlicher Farbe.</li><li><strong>Für Damen:</strong> Lange Kleider vor dem Umzug auf Schuhlänge prüfen, damit du nicht auf den Saum trittst.</li><li><strong>Krone oder Diadem:</strong> mit zwei Haarklammern feststecken, dann hält es den ganzen Tag.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "mittelalter",
+   "tag": "motiv-mittelalter",
+   "handle": "mittelalter-wikinger-kostueme",
+   "titel": "Mittelalter, Ritter & Wikinger",
+   "seo_titel": "Wikinger-, Ritter- & Mittelalter-Kostüm | LuxeStyle",
+   "seo_text": "Kostüme für Ritter, Wikinger, Burgfräulein und Magd, dazu Helm und Gürtel. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "mittelalter|mittelater|\\britter|wiking|gallier|burgfräulein|\\bmagd\\b|robin hood|bogenschütz|templer|barbar",
+   "nicht": "horror|clown",
+   "thema": [
+    "Mittelalter",
+    "Wikinger"
+   ],
+   "text": "<p>Kostüme für Ritter, Wikingerinnen, Burgfräulein und Mägde, für Fasnacht, Motto-Party und Mittelalterfest.</p><h3>Worauf es ankommt</h3><ul><li><strong>Wikinger:</strong> Umhang, breiter Gürtel und Helm mit Hörnern. Historisch trugen Wikinger zwar keine Hörner, an der Fasnacht erkennt dich damit aber jeder.</li><li><strong>Mittelalterkleid:</strong> schlicht geschnitten, mit Schnürung und weiten Ärmeln, auch für den Mittelaltermarkt im Sommer.</li><li><strong>Schichten:</strong> Unter Tunika und Umhang bleibt Platz für warme Kleidung.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "weltall",
+   "tag": "motiv-weltall",
+   "handle": "astronauten-weltall-kostueme",
+   "titel": "Astronauten & Weltall",
+   "seo_titel": "Astronautenkostüm: Kinder, Damen, Herren | LuxeStyle",
+   "seo_text": "Astronautenkostüme in Weiss, Orange und Blau für Kinder und Erwachsene, dazu Weltraum-Looks. Ab Schweizer Lager.",
+   "regex": "astronaut|weltraum|weltall|\\balien|ausserird|roboter",
+   "nicht": "",
+   "thema": [
+    "Science Fiction & Weltall"
+   ],
+   "text": "<p>Overalls für kleine und grosse Astronautinnen und Astronauten, in Weiss, Orange oder Blau, dazu weitere Kostüme rund ums Weltall.</p><h3>Darum ist der Overall praktisch</h3><ul><li><strong>Warm darunter:</strong> Pullover und lange Unterhosen haben Platz.</li><li><strong>Eltern und Kind:</strong> Den Astronauten-Overall gibt es in Erwachsenen- und Kindergrössen.</li><li><strong>Dazu:</strong> weisse Turnschuhe oder Winterstiefel, mehr braucht es nicht. Ein Helm gehört nur dazu, wenn er im Lieferumfang steht.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "antike",
+   "tag": "motiv-antike",
+   "handle": "roemer-aegypter-kostueme",
+   "titel": "Römer, Griechen & Ägypter",
+   "seo_titel": "Römer-, Cleopatra- & Göttinnen-Kostüm | LuxeStyle",
+   "seo_text": "Kostüme für Römer, Gladiator, griechische Göttin, Cleopatra und Pharao. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "\\brömer|römisch|römerin|gladiator|\\btoga|griech|göttin|cleopatra|kleopatra|ägypt|pharao|spartan",
+   "nicht": "",
+   "thema": [
+    "Römer & Griechen"
+   ],
+   "text": "<p>Tunika, Umhang, Goldgürtel: Kostüme für Römer, Gladiatoren, griechische Göttinnen, Cleopatra und Pharao.</p><h3>Gut kombiniert</h3><ul><li><strong>Als Paar:</strong> Cleopatra und Cäsar, Göttin und Gladiator.</li><li><strong>Schuhe:</strong> Sandalen passen am besten. Draussen im Februar sind hautfarbene Strümpfe und feste Schuhe die klügere Wahl.</li><li><strong>Schmuck:</strong> Goldener Armreif und Haarreif aus der eigenen Schublade reichen.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  },
+  {
+   "key": "20er",
+   "tag": "motiv-20er",
+   "handle": "20er-jahre-outfit",
+   "titel": "20er-Jahre-Outfits",
+   "seo_titel": "20er-Jahre-Outfit: Charleston-Kleid & mehr | LuxeStyle",
+   "seo_text": "20er-Jahre-Outfits: Charleston-Kleid mit Fransen, Set mit Stirnband, Hosenträger und Hut. Ab Schweizer Lager, 30 Tage Rückgabe.",
+   "regex": "20er|charleston|gatsby|flapper|gangster|mafia|burlesque|federboa|zigarettenhalter",
+   "nicht": "",
+   "thema": [
+    "20er & 30er"
+   ],
+   "text": "<p>Fransenkleid, Stirnband, Hosenträger: Outfits im Stil der 20er Jahre für Motto-Party, Silvester, Hochzeit und Fasnacht.</p><h3>Der Look in drei Teilen</h3><ul><li><strong>Damen:</strong> Charleston-Kleid mit Fransen, dazu Stirnband mit Feder und eine lange Perlenkette.</li><li><strong>Herren:</strong> Hose mit Hosenträgern, helles Hemd und Hut.</li><li><strong>Schnell gemacht:</strong> Ein Zubehör-Set macht aus einem schwarzen Kleid oder Anzug ein 20er-Outfit.</li></ul><p>Alles auf dieser Seite kommt ab Schweizer Lager und ist in 5–20 Werktagen bei dir. Der Versand ist gratis, wenn du nur Artikel ab Schweizer Lager bestellst. Passt die Grösse nicht, kannst du innert 30 Tagen zurückgeben.</p>"
+  }
+ ]
+}

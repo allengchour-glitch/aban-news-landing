@@ -222,7 +222,7 @@ for (const rec of recs.slice(0, LIMIT)) {
   existTitles.add(normT(title));
   if (img) { imgSeen.add(img); fs.appendFileSync(IMG_SEEN, img+'\n'); }
   // Reichhaltige Beschreibung: Marketing-Text + Spec-Tabelle + Anlass + Trust
-  const marketing = pick(rec, COLMAP.descDE) || pick(rec, COLMAP.zusatzDE) || `${title} – hochwertige Qualität ab Schweizer Lager.`;
+  const marketing = pick(rec, COLMAP.descDE) || pick(rec, COLMAP.zusatzDE) || `${title}, ab Schweizer Lager.`;
   const specs = [
     ['Marke', pick(rec, COLMAP.marke)],
     ['Farbe', pick(rec, COLMAP.farbe)],
@@ -238,7 +238,7 @@ for (const rec of recs.slice(0, LIMIT)) {
   const desc = `<p>${marketing}</p>${specTable}${veNote}`
     + `<h4>Warum bei LuxeStyle kaufen?</h4><ul>`
     + `<li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD, in 5–20 Werktagen bei dir</li>`
-    + `<li>📦 Gratis-Versand ab CHF 50</li>`
+    + `<li>🚚 Bestellst du nur Artikel ab Schweizer Lager, ist der Versand in die Schweiz gratis</li>`
     + `<li>↩️ 30 Tage Rückgaberecht</li>`
     + `<li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li>`
     + `<li>💬 Schweizer Support: info@luxestyle.ch</li></ul>`;
@@ -250,7 +250,7 @@ for (const rec of recs.slice(0, LIMIT)) {
     ...grpTags, ...catTags(title)])];
   const input = {
     title, handle: slug, productType: forturaType(title), vendor: 'LuxeStyle', status: 'ACTIVE', tags, descriptionHtml: desc,
-    seo: { title: `${title} | LuxeStyle`.slice(0,70), description: `${title} – schnelle CH-Lieferung aus der Schweiz, Gratis-Versand ab CHF 50.`.slice(0,320) },
+    seo: { title: `${title} | LuxeStyle`.slice(0,70), description: `${title}. Ab Schweizer Lager, in 5–20 Werktagen bei dir. 30 Tage Rückgabe.`.slice(0,320) },
     productOptions: [{ name: 'Titel', values: [{ name: 'Standard' }] }],
     variants: [{ optionValues: [{ optionName: 'Titel', name: 'Standard' }], price: price.toFixed(2),
       // 24.09.2026: EK gleich beim Anlegen (VP1 × VE + DPD, × 1.081 — Shop nicht MWST-pflichtig); ohne ihn kann
