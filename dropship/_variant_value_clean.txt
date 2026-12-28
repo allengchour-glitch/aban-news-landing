@@ -5310,3 +5310,4 @@ gid://shopify/Product/15447891050881	Farbe	1
 gid://shopify/Product/15475022987649	Füllung	1
 gid://shopify/Product/15493258543489	Modell	1
 gid://shopify/Product/15503085109633	Farbe	4
+gid://shopify/Product/16766050369927	Farbe	1

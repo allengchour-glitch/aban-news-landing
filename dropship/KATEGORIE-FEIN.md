@@ -1,24 +1,46 @@
-# Feinkategorie (automatisch, 2026-12-28 18:50 UTC)
+# Feinkategorie (automatisch, 2026-12-28 20:14 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 42116 |
-| shopify-feiner | 19902 |
-| anderer-zweig | 2202 |
-| kein-google | 1208 |
+| gleich | 41985 |
+| shopify-feiner | 19885 |
+| anderer-zweig | 2195 |
+| kein-google | 1206 |
 | rueckfall-grob | 1201 |
+| verfeinern | 49 |
 | ohne-kategorie | 20 |
 | titelprobe-nein | 13 |
-| kreuz | 10 |
-| schon-im-ledger | 10 |
+| kreuz | 9 |
+| schon-im-ledger | 7 |
 | keine-zuordnung | 2 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 49 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 12 → Clothing Accessories > Scarves & Shawls
+- 7 → Backpacks
+- 3 → Pet Supplies > Cat Supplies
+- 3 → Pet Supplies > Dog Supplies
+- 3 → Exercise & Fitness > Exercise Bands
+- 2 → Pet Supplies > Pet Leashes
+- 2 → Kitchen & Dining > Kitchen Tools & Utensils > Cutting Boards
+- 2 → Lighting > Lamps
+- 2 → Decor > Throw Pillows
+- 1 → Kitchen & Dining > Tableware > Drinkware > Mugs
+- 1 → Exercise & Fitness > Weight Lifting
+- 1 → Tools > Saws
+- 1 → Kitchen & Dining > Tableware > Coffee Servers & Tea Pots
+- 1 → Kitchen & Dining > Tableware > Drinkware
+- 1 → Kitchen & Dining > Kitchen Tools & Utensils
+- 1 → Decor > Chair & Sofa Cushions
+- 1 → Lighting
+- 1 → Kitchen & Dining > Kitchen Appliances > Coffee Makers & Espresso Machines
+- 1 → Exercise & Fitness > Exercise Balls
+- 1 → Handbags, Wallets & Cases > Handbags
+- 1 → Decor > Slipcovers
+- 1 → Tools > Soldering Irons
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
