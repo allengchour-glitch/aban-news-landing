@@ -12,6 +12,7 @@
     racer: ["Neon Racer", null, null, null, "🏁"],
     bruecke: ["Wortbrücke", null, null, null, "B"],
     wort: ["Wort des Tages", null, null, null, "W"],
+    minigolf: ["Alpengolf", null, null, null, "⛳"],
     lebenspfad: ["Lebenspfad", null, null, null, "🎲"],
     traumhaus: ["Traumhaus", "hostBtn", "mpCode", "joinBtn", "🏡"],
     flug: ["Neon-Flug", "hostBtn", "roomInput", "joinForm", "✈"],
@@ -36,7 +37,7 @@
     if (Object.hasOwn(duelle, key)) return duelle[key];
     return minis.has(key)
       ? "/minispiele/" + key
-      : ["traumhaus", "lebenspfad"].includes(key)
+      : ["traumhaus", "lebenspfad", "minigolf"].includes(key)
         ? "/" + key
         : key === "tempel"
           ? "/tempel-kampagne"
@@ -321,7 +322,7 @@
             const w = f.contentWindow,
               d = w.document;
             if (
-              (!w.MP && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
+              (!w.MP && o.key !== "minigolf" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
               w.location.pathname.replace(/\.html$/, "") !== path(o.key)
             )
               throw Error();
@@ -346,7 +347,7 @@
             d.head.append(css);
             if (Object.hasOwn(duelle, o.key)) {
               duell(o, w, s);
-            } else if (minis.has(o.key) || o.key === "lebenspfad") {
+            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "minigolf") {
               w.KoopStart(s, o.id);
             } else {
               w.MP.host = w.MP.join = () => s;
@@ -563,7 +564,7 @@
       o.frame.inert = false;
       o.frame.style.opacity = "1";
       o.frame.style.pointerEvents = "auto";
-      document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital") ? " · Duell" : " · Koop");
+      document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital" || game === "minigolf") ? " · Duell" : " · Koop");
       root.classList.toggle("mini", minis.has(game));
       tabZeigen();
       dialog.close();

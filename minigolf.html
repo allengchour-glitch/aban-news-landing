@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#083d37">
+<title>Alpengolf · Minigolf zu zweit online oder mit Freunden | aban Arcade</title>
+<meta name="description" content="Neun Minigolfbahnen auf dem Bergsee. Meistere Schanzen, Tunnel und Bandenschläge. Allein, zu viert am Bildschirm oder im Online-Duell.">
+<meta property="og:image" content="https://abannews.com/assets/minigolf/titel.webp">
+<link rel="canonical" href="https://abannews.com/minigolf">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/minigolf/stil.css?v=1">
+<link rel="preload" as="image" href="/assets/minigolf/see.webp">
+<script type="module" src="/js/minigolf/spiel.mjs?v=1"></script>
+</head>
+<body>
+<main id="spiel" class="start">
+ <div id="feld" aria-label="Minigolfbahn. Über die Bahn Richtung Ziel streichen und dann auf Schlagen tippen."><canvas></canvas><canvas></canvas></div>
+ <header>
+  <a class="rund" href="/spiele.html" aria-label="Alle Spiele">‹</a>
+  <div id="logos">aban <em>Arcade</em></div>
+  <div id="bahn" hidden><small></small><strong></strong></div>
+  <button class="rund" id="ton" aria-label="Ton" aria-pressed="true">♫</button>
+  <button class="rund" id="hilfe" aria-label="Spielregeln">?</button>
+ </header>
+ <div id="start">
+  <div id="titel"><span>✦ &nbsp; 9 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
+  <div id="auswahl" class="glas">
+   <button id="online" class="gold">Online-Duell <span>↗</span></button>
+   <div class="paar"><button id="solo">Allein spielen</button><button id="lokal">2–4 vor Ort</button></div>
+   <p id="rekord">Bergsee-Tour &nbsp; · &nbsp; Par 28</p>
+  </div>
+ </div>
+ <section id="runde" hidden>
+  <div id="punkte"></div>
+  <div id="info" role="status" hidden></div>
+  <div id="pult" class="glas">
+   <div class="zeile"><strong id="zug"></strong><button id="karte">Wertung</button></div>
+   <div id="tipp"></div>
+   <fieldset id="steuerung">
+    <div class="zeile"><label for="kraft">Kraft</label><input type="range" id="kraft" min="1" max="100" value="55"><output id="prozent"></output></div>
+    <div class="zeile"><button id="links" aria-label="Fein nach links">◀︎</button><button id="rechts" aria-label="Fein nach rechts">▶︎</button><button id="spin">Drall</button><button id="los" class="gold">Schlagen</button></div>
+   </fieldset>
+  </div>
+ </section>
+ <dialog id="fenster" aria-labelledby="titel2"><h2 id="titel2"></h2><div id="inhalt"></div></dialog>
+</main>
+<noscript>Alpengolf benötigt JavaScript.</noscript>
+</body></html>

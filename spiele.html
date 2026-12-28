@@ -31,9 +31,9 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=4">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=11"></script>
-<script defer src="/js/arcade-team.js?v=5"></script>
-<script defer src="/js/arcade-hub.js?v=10"></script>
+<script defer src="/js/arcade-presence.js?v=12"></script>
+<script defer src="/js/arcade-team.js?v=6"></script>
+<script defer src="/js/arcade-hub.js?v=11"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
 </head>
 <body data-menue="eigen">
@@ -78,7 +78,19 @@
   </nav>
   <div id="treffer" hidden><span role="status"></span><button id="reset">Alles anzeigen</button></div>
   <main class="library">
-    <article class="spiel breit" data-spiel="wacht" data-vier data-allein>
+    <article class="spiel breit" data-spiel="minigolf" data-allein>
+      <a class="bild" href="/minigolf.html" tabindex="-1" aria-hidden="true"><img src="/assets/minigolf/titel.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>
+      <div class="text">
+        <h2>Alpengolf</h2>
+        <p class="wer">Online-Duell · 1–4 an einem Gerät</p>
+        <p>Neun Bahnen auf dem Bergsee. Spiele mit Drall, spring über Wasser und versenke den Ball über Bande.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/minigolf.html" data-game-name="Alpengolf">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="wacht" data-vier data-allein>
       <a class="bild" href="/nexus-wacht.html" tabindex="-1" aria-hidden="true"><img src="/assets/nexus-wacht/titel.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>
       <div class="text">
         <h2>Nexus-Wacht</h2>
