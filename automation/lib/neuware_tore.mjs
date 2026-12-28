@@ -4,6 +4,7 @@
 import { rechtSperre } from './recht_sperre.mjs';
 import fs from 'node:fs';
 import { titelEnglisch, titelWirkung, saeubern } from './text_sauber.mjs';
+import { figur } from './figuren.mjs';
 
 // Eigene Ergänzung (28.12.2026): Baby- und Kleinkindware ohne Prüfbericht (Beissring, Schnullerkette, Babytrage, Badesitz, Schwimmsitz, Babyflasche …). Regel data/baby_sicherheit_regel.json = automation/baby_sicherheit.py (Bestand).
 let BABY = null;
@@ -12,6 +13,15 @@ export function babyTor(titel) {
   BABY ||= JSON.parse(fs.readFileSync(new URL('../data/baby_sicherheit_regel.json', import.meta.url), 'utf8')).klassen.map(([k, g, ja, nein]) => [k, g, new RegExp(ja, 'i'), new RegExp(nein, 'i')]);
   const t = String(titel ?? ''), x = BABY.find(([, , ja, nein]) => ja.test(t) && !nein.test(t));
   return x ? `baby-${x[0]}: ${x[1]}` : '';
+}
+
+// Eigene Ergänzung (28.12.2026): Geschirr und Küchenware aus Kunststoff mit Bambus-, Weizen-, Reis- oder Maisfasern ist in der Schweiz nicht verkehrsfähig (BLV-Informationsschreiben 2021/5). Regel data/fuellstoff_regel.json = automation/fuellstoff_wache.py (Bestand).
+let FUELL = null;
+/** → gefundener Füllstoff oder ''. Ware aus dem Titel, Füllstoff aus Titel oder Text (deutsch und CJ). */
+export function fuellstoffTor(titel, text) {
+  FUELL ||= (r => ({ stoff: new RegExp(r.fuellstoff, 'i'), ware: new RegExp(r.ware, 'i'), frei: new RegExp(r.frei, 'i') }))(JSON.parse(fs.readFileSync(new URL('../data/fuellstoff_regel.json', import.meta.url), 'utf8')));
+  const t = String(titel ?? '');
+  return FUELL.ware.test(t) && !FUELL.frei.test(t) ? (`${t} | ${String(text ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')}`.match(FUELL.stoff)?.[0] || '') : '';
 }
 
 // Eigene Ergänzung (28.12.2026): Tastatur mit fremder Beschriftung. AK-600 gab es bei CJ nur als «Russian Version», unser Text behauptete «US-Layout»; ein zweiter Fall zeigte kyrillische Tasten auf jedem Bild.
@@ -26,9 +36,16 @@ export function layoutTor({ titel = '', cjName = '', varianten = [] } = {}) {
   return alle || (NAME_FREMD.test(cjName) && !v.some(x => LATEIN.test(x) && !EINE.test(x))) ? `layout-fremd: Tasten nur fremd beschriftet (${(alle ? v[0] : cjName).slice(0, 60)})` : '';
 }
 
+// Eigene Ergänzung (28.12.2026): Artikel, den es NUR mit geschützten Figuren gibt (jede Ausführung heisst Snoopy, Stitch, Doraemon …). Einzelne solche Ausführungen nimmt lib/stecker_ch.mjs heraus.
+/** → «figur: Name» oder ''. */
+export function figurTor(varianten) {
+  const v = (varianten || []).map(x => String(x ?? '')).filter(Boolean);
+  return v.length && v.every(x => figur(x)) ? `figur: nur mit geschützter Figur lieferbar (${v[0].slice(0, 60)})` : '';
+}
+
 /** Darf die Ware gar nicht angelegt werden? → «kennung: Grund» oder ''. Fällt die Regel aus, wird NICHT angelegt (rechtlich heikel ist teurer als ein verlorener Import). */
-export function rechtTor({ titel = '', text = '', cjName = '', varianten = [] } = {}) {
-  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || layoutTor({ titel, cjName, varianten }); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
+export function rechtTor({ titel = '', text = '', cjName = '', cjText = '', varianten = [] } = {}) {
+  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || layoutTor({ titel, cjName, varianten }) || figurTor(varianten) || (f => f && `fuellstoff: Kunststoff mit ${f} darf kein Lebensmittel berühren (BLV 2021/5)`)(fuellstoffTor(titel, `${text} ${cjName} ${cjText}`)); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
 }
 /** Was am Namen stört → [Text …], leer = gut. Wirft nie. */
 export function namensMaengel(titel) {

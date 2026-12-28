@@ -375,7 +375,7 @@ for(const p of cand){
  { const wg=wimpernTor({titel:title, text:g.html||'', cjName:[p.productNameEn,d?.productNameEn].filter(Boolean).join(' | '), cjText:d?.description||''});
    if(wg){ console.log('  ⛔ skip(wimpernchemie) pid='+p.pid, wg, '|', title.slice(0,50), '|', nm.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
  // ⚖️ 27.12.2026 Rechts-Tor (automation/lib/neuware_tore.mjs → recht_sperre.mjs, gemeinsam mit main): verboten oder nur mit Nachweis verkäuflich → nicht anlegen. Danach Text säubern.
- { const rg=rechtTor({titel:title, text:g.html||'', cjName:p.productNameEn||d?.productNameEn||'', varianten:(d?.variants||[]).map(v=>v.variantNameEn||v.variantKey)});
+ { const rg=rechtTor({titel:title, text:g.html||'', cjName:p.productNameEn||d?.productNameEn||'', cjText:[d?.description,d?.materialNameEn].flat().filter(Boolean).join(' '), varianten:(d?.variants||[]).map(v=>v.variantNameEn||v.variantKey)});
    if(rg){ console.log('  ⛔ skip(recht-tor) pid='+p.pid, rg.slice(0,110), '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
  g={...g, html:textSauber(g.html,{typ:d?.categoryName||''})};
  // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).

@@ -99,6 +99,7 @@ def roh():
 def offen(ausfuehrlich=False):
     import stecker_ch
     from cj_stecker_pruefen import sku_rest
+    import figuren
     from chinesische_fassung import weg as cn_weg
     led = w._ki_ledger_lesen(); C, aus = collections.Counter(), []
     for p in roh():
@@ -106,6 +107,7 @@ def offen(ausfuehrlich=False):
         if len(vs) < 2:
             C["nur eine Variante"] += 1; continue
         r = set(cn_weg([v.get("variantKey") or "" for v in vs], p["titel"])); vs = [v for i, v in enumerate(vs) if i not in r]
+        r = set(figuren.weg([v.get("variantKey") or "" for v in vs])); vs = [v for i, v in enumerate(vs) if i not in r]   # wie der Planer: geschützte Figuren weg
         if len(vs) < 2:
             C["nach Abzug der chinesischen Fassung eine"] += 1; continue
         codes = stecker_ch.codes_je_variante(p["titel"], [[v.get("variantKey") or "", sku_rest(v.get("variantSku"))] for v in vs])

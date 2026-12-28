@@ -492,7 +492,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   { const sv = silberSperre({ title, html: g.html + '\n' + produktdetails(d, title), quelleName: d.productNameEn || '', quelleText: [d.description || '', d.materialNameEn || ''].join('\n'), varianten: (d.variants || []).map(v => v.variantNameEn || v.variantKey || '') });
     if (sv) { console.log('  ⛔ skip(silber-feingehalt)', sv.beleg.slice(0, 80), '|', title.slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
   // ⚖️ 27.12.2026 Rechts-Tor (automation/lib/neuware_tore.mjs → recht_sperre.mjs, gemeinsam mit main): verboten oder nur mit Nachweis verkäuflich → nicht anlegen. Danach Text säubern.
-  { const rg = rechtTor({ titel: title, text: g.html || '', cjName: d.productNameEn || '', varianten: (d.variants || []).map(v => v.variantNameEn || v.variantKey) });
+  { const rg = rechtTor({ titel: title, text: g.html || '', cjName: d.productNameEn || '', cjText: [d.description, d.materialNameEn].flat().filter(Boolean).join(' '), varianten: (d.variants || []).map(v => v.variantNameEn || v.variantKey) });
     if (rg) { console.log('  ⛔ skip(recht-tor) pid=' + pid, rg.slice(0, 110), '|', title.slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
   g = { ...g, html: textSauber(g.html, { typ: d.categoryName || '' }) };
   // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).

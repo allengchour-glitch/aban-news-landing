@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-28 01:59 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-28 03:17 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 130 · **66 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 50, teilweise: 13, keine: 3; Preisspanne > 2×: 12) · 1 CJ-Variante: 64 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 129 · **65 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 49, teilweise: 13, keine: 3; Preisspanne > 2×: 12) · 1 CJ-Variante: 64 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -58,7 +58,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 4L Trinkbrunnen für Haustiere (`4l-trinkbrunnen-fur-haustiere-634800`) | 5 | 4 | 15.38–18.92 | 38.90 | Water Droplet Shaped Window-US, Water Droplet Shaped Window-EU, Water Droplet Shaped Window-AU, Water Droplet Shaped Window-UK |
 | Carryan Herren-Quarzuhr mit Stahlarmband (`carryan-herren-quarzuhr-mit-stahlarmband-626200`) | 5 | 5 | 5.8–5.8 | 18.90 | White × White × White, White × White × Black, White × White × Green, White × White × Blue |
 | Automatischer Futterspender (5L) (`automatischer-futterspender-5l-622900`) | 5 | 5 | 16.42–29.19 | 64.90 | 5L Button-Single Bowl, 5L Button-Double Bowl, 5L WIFI-Single Bowl, 5L WIFI-Double Bowl |
-| Hoch elastisches Gummiband (`hoch-elastisches-gummiband-628100`) | 5 | 5 | 7.46–7.46 | 27.90 | 1745 Plain, 1745 Red, 1745 Green, 1745 Black |
 | Multifunktionale Wangenauflage-Tasche (`multifunktionale-wangenauflage-tasche-766016`) | 5 | 5 | 3.28–3.28 | 22.90 | Black, Wolf brown, Army Green, Desert digital |
 | Neun Farben Augen-Malpalette mit Glitzer (`neun-farben-augen-malpalette-mit-glitzer-731328`) | 5 | 5 | 2.46–2.46 | 16.90 | P102 Toffee, P103 Chocolate, P107 Peach Disk, P108 Purple Taro New Color |
 | Sportuhr mit Herzfrequenz& Sauerstoff (`sportuhr-mit-herzfrequenz-sauerstoff-878784`) | 5 | 5 | 34.04–34.04 | 45.90 | Black, Red, Silver brown, A black |

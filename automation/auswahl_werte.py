@@ -333,8 +333,15 @@ def _eindeutig(xs):
     return len({x.lower() for x in xs}) == len(xs) and all(xs)
 
 
+# 28.12.2026: «yards» ist bei Kinderschuhen die Grösse (码), bei Bändern, Garn und Stoff die Länge («10yards» wurde «Gr. 10» bzw. «10 Stück»)
+METERWARE = re.compile(r"(?<![a-zäöü])(?:band|bänder)(?![a-zäöü])|(?:rips|satin|schmuck|geschenk|zier|spitzen|gummi|klebe|webe|bastel|transfer|samt)-?b[aä]nd|garn|kordel|borte|schnur|meterware|stoffrolle", re.I)
+
+
 def dim_de(werte, titel=""):
     """Distinkte Werte EINER Dimension → (name, [übersetzt]) | None. Reihenfolge bleibt."""
+    y = [re.fullmatch(r"(\d+(?:[.,]\d+)?)\s*yards?", (w or "").strip(), re.I) for w in werte]
+    if all(y) and METERWARE.search(titel or ""):
+        return "Länge", [f"{float(m[1].replace(',', '.')) * 0.9144:.0f} m ({m[1]} Yards)" for m in y]
     formen = []
     for k in (list(werte), _gemeinsam_kuerzen(werte), _gemeinsam_kuerzen(werte, hinten_=False),
               _gemeinsam_kuerzen(werte, vorne=False)):
@@ -988,6 +995,10 @@ def selbsttest():
     plan, grund = plane_optionen(_v("1and8G", "1 8G"), "Kinder Tablet", ki=gleich_ki)
     if plan:
         fehler += 1; print("  ✗ nur gleiche Übersetzung: darf nichts bauen", plan["optionen"])
+    for titel, soll in (("Ripsband mit Tiermotiven", ("Länge", ["9 m (10 Yards)", "91 m (100 Yards)"])), ("Kinderschuhe mit Klettband-Verschluss", ("Grösse", ["Gr. 10", "Gr. 100"])), ("Armband", ("Grösse", ["Gr. 10", "Gr. 100"]))):
+        r = dim_de(["10yards", "100 yards"], titel)
+        if r != soll:
+            fehler += 1; print("  ✗ Yards:", titel, r)
     for titel, soll in (("SSD für Laptops", None), ("Deko-Kissen", "Modell")):
         r = dim_de(["K 60", "K 30"], titel)
         if (r and r[0]) != soll:

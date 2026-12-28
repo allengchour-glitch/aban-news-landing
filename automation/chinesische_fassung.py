@@ -31,6 +31,9 @@ NIE = re.compile(r"flagg|\bflag|fahne|wappen|tarn|camo|muster|pattern|design|gr[
 BUCH = re.compile(r"schmuck|halskette|gravur|buch|planer|kalender|heft\b|tastenkappen|keycap|lernkarten|\bbook\b|planner|notebook a5", re.I)   # dort ist die Sprache die Ware
 
 
+TASTATUR = re.compile(r"tastatur|keyboard", re.I)
+
+
 def form(t, rx):
     return re.sub(r"[\s,;/·-]+", " ", rx.sub("@", t)).strip().lower()
 
@@ -47,6 +50,9 @@ def weg(werte, titel=""):
     if not BUCH.search(titel or ""):
         hier = {form(w, REUROPA) for w in werte if len(REUROPA.findall(w)) == 1 and not RLAND.search(w) and not nie(w)}
         raus |= {i for i, w in enumerate(werte) if len(RLAND.findall(w)) == 1 and not REUROPA.search(w) and not nie(w) and form(w, RLAND) in hier}
+        if TASTATUR.search(titel or ""):                                                     # auf den Tasten steht die Schrift: «Schwarz, Spanisch» neben «Schwarz» (ohne Angabe = US)
+            ohne = [i for i, w in enumerate(werte) if not RLAND.search(w) and not RCN.search(w)]
+            raus |= {i for i, w in enumerate(werte) if ohne and RLAND.search(w) and not REUROPA.search(w) and not nie(w)}
     return sorted(raus)
 
 
@@ -75,6 +81,10 @@ FAELLE = [
     (["Japanisch", "Russisch"], []),                                                      # ohne Zwilling bleibt alles
     (["Weiss-Russian", "Weiss-English"], [0]),
     (["Grün Dschungelmuster / Anleitung auf Russisch", "Grün Dschungelmuster / Anleitung auf Englisch"], [0]),
+    (["Silberweiss, Spanisch", "Schwarz, Spanisch", "Schwarz", "Silber-Weiss"], [0, 1], "Faltbare Bluetooth-Tastatur mit Touchpad"),
+    (["Silberweiss, Spanisch", "Schwarz"], [], "Reisewecker"),
+    (["Schwarz Russisch", "Weiss Russisch"], [], "Kabellose Tastatur"),
+    (["Schwarz, Japanischer Stil", "Schwarz"], [], "Tastatur"),
     (["Spanisch", "Englisch"], [], "Geschichtenbuch"),
     (["Spanisch", "Englisch"], [0], "Gaming-Set mit Tastatur"),
 ]
@@ -87,14 +97,14 @@ def selbsttest():
         print("✗", x)
     mut = 0
     global RCN, RFR
-    global RLAND, REUROPA, NIE, BUCH
-    alt = (RCN, RFR, RLAND, REUROPA, NIE, BUCH); leer = re.compile("(?!x)x")
-    for k in range(6):
-        RCN, RFR, RLAND, REUROPA, NIE, BUCH = [leer if j == k else x for j, x in enumerate(alt)]
+    global RLAND, REUROPA, NIE, BUCH, TASTATUR
+    alt = (RCN, RFR, RLAND, REUROPA, NIE, BUCH, TASTATUR); leer = re.compile("(?!x)x")
+    for k in range(7):
+        RCN, RFR, RLAND, REUROPA, NIE, BUCH, TASTATUR = [leer if j == k else x for j, x in enumerate(alt)]
         mut += bool(lauf())
-    RCN, RFR, RLAND, REUROPA, NIE, BUCH = alt
-    print(f"Fälle {len(FAELLE) - len(f)}/{len(FAELLE)} · Mutanten {mut}/6")
-    return 0 if not f and mut == 6 else 1
+    RCN, RFR, RLAND, REUROPA, NIE, BUCH, TASTATUR = alt
+    print(f"Fälle {len(FAELLE) - len(f)}/{len(FAELLE)} · Mutanten {mut}/7")
+    return 0 if not f and mut == 7 else 1
 
 
 def kandidaten():

@@ -2,6 +2,7 @@
 // Gleiche Regeln wie automation/lib/stecker_ch.py: data/stecker_ch_regel.json; gleiche Fälle: data/stecker_ch_kanarien.json.
 //   node automation/lib/stecker_ch.mjs --selbsttest | --mutation
 import fs from 'node:fs';
+import { figur } from './figuren.mjs';
 const HIER = new URL('.', import.meta.url);
 export const REGEL = JSON.parse(fs.readFileSync(new URL('../../data/stecker_ch_regel.json', HIER), 'utf8'));
 const EDGE_L = '(?<![A-Za-zÄÖÜäöü0-9])';
@@ -130,6 +131,7 @@ const LAND_WORT = /(?<![a-z])(?:russian?|arabic|spanish|japan(?:ese)?|korean?|th
 const EUROPA_WORT = /(?<![a-z])(?:(?:pure|all)\s+)?(?:english|foreign(?:\s+language)?|overseas|international|european?|eu|global)(?![a-z])/gi;
 const NIE_WORT = /flag|camo|pattern|design|\bsize|\bstyle|card\b|puzzle|\bmap\b|flower|hook/i;
 const BUCH_TITEL = /schmuck|halskette|gravur|necklace|buch|planer|kalender|heft\b|tastenkappen|keycap|lernkarten|\bbook\b|planner/i;
+const TASTATUR_TITEL = /tastatur|keyboard/i;
 const nieFassung = t => t.split(/[/-]/).some(x => (x.match(LAND_WORT) || x.match(EUROPA_WORT)) && NIE_WORT.test(x));
 const form = (t, re) => t.replace(re, '@').replace(/[\s,;/·-]+/g, ' ').trim().toLowerCase();
 export function ohneChinesisch(varianten, titel = '') {
@@ -138,9 +140,13 @@ export function ohneChinesisch(varianten, titel = '') {
   const n = (t, re) => (t.match(re) || []).length;
   const fremde = new Set(k.filter(t => n(t, FREMD_WORT) === 1 && !n(t, CN_WORT)).map(t => form(t, FREMD_WORT)));
   const hier = BUCH_TITEL.test(titel || '') ? new Set() : new Set(k.filter(t => n(t, EUROPA_WORT) === 1 && !n(t, LAND_WORT) && !nieFassung(t)).map(t => form(t, EUROPA_WORT)));
-  const bleibt = vs.filter((v, i) => !(n(k[i], CN_WORT) === 1 && !n(k[i], FREMD_WORT) && fremde.has(form(k[i], CN_WORT)))
+  // Tastatur: die Schrift steht auf den Tasten, «Black Spanish» fällt weg, sobald eine Ausführung ohne Sprachangabe dasteht
+  const tasten = TASTATUR_TITEL.test(titel || '') && k.some(t => !n(t, LAND_WORT) && !n(t, CN_WORT));
+  const bleibt = vs.filter((v, i) => !(tasten && n(k[i], LAND_WORT) && !n(k[i], EUROPA_WORT) && !nieFassung(k[i])) && !(n(k[i], CN_WORT) === 1 && !n(k[i], FREMD_WORT) && fremde.has(form(k[i], CN_WORT)))
     && !(n(k[i], LAND_WORT) === 1 && !n(k[i], EUROPA_WORT) && !nieFassung(k[i]) && hier.has(form(k[i], LAND_WORT))));
-  return bleibt.length === vs.length ? { varianten: varianten || [], weg: 0 } : { varianten: bleibt, weg: vs.length - bleibt.length };
+  // 28.12.2026: Ausführungen mit geschützten Figuren («Travel Snoopy», «Blue Stitch») nicht anlegen; Zwilling automation/figuren.py, Regel data/figuren_regel.json
+  const ohneFigur = bleibt.filter(v => !figur(String(v.variantKey || ''))), ende = ohneFigur.length ? ohneFigur : bleibt;
+  return ende.length === vs.length ? { varianten: varianten || [], weg: 0 } : { varianten: ende, weg: vs.length - ende.length };
 }
 
 function nurStecker(titel, varianten, typ = '') {
@@ -182,6 +188,11 @@ const TOR_FAELLE = [ // echte CJ-Varianten (Abfragen 22.12.2026)
   ['Flaggen bleiben', 'Patch', [V('American flag', 'A'), V('English flag', 'B')], ['A', 'B'], null],
   ['Buchsprache bleibt', 'Kinderbuch LUZ', [V('Spanish', 'A'), V('English', 'B')], ['A', 'B'], null],
   ['ohne Zwilling bleibt', 'Keyboard', [V('Black Russian', 'A'), V('White Russian', 'B')], ['A', 'B'], null],
+  ['Tastatur: spanische Tasten neben neutralen', 'Faltbare Bluetooth-Tastatur', [V('Silvery white Spanish', 'A'), V('Black Spanish', 'B'), V('black', 'C')], ['C'], null],
+  ['spanische Fassung eines Weckers bleibt', 'Reisewecker', [V('Silvery white Spanish', 'A'), V('black', 'C')], ['A', 'C'], null],
+  ['geschützte Figur fällt weg', 'Kuscheldecke', [V('Travel Snoopy', 'A'), V('Camping', 'B'), V('Cross Stitch', 'C')], ['B', 'C'], null],
+  ['nur Figuren: hier bleibt alles, das Rechts-Tor sperrt den Artikel', 'Kuscheldecke', [V('Travel Snoopy', 'A'), V('Blue Stitch', 'B')], ['A', 'B'], null],
+  ['Tastatur: Stil ist keine Sprache', 'Keyboard', [V('Japanese style pink', 'A'), V('black', 'C')], ['A', 'C'], null],
   ['Farben nie', 'Elektrische Zahnbürste', [V('White', 'A'), V('China Red', 'B')], ['A', 'B'], null],
 ];
 export function selbsttest(leise = false) {

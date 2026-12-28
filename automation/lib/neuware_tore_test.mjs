@@ -12,7 +12,7 @@ const DATEIEN = ['recht_sperre.mjs', 'recht_sperre_test.mjs', 'text_sauber.mjs',
 const vonMain = (f) => execFileSync('git', ['show', 'origin/main:automation/lib/' + f], { cwd: REPO, encoding: 'utf8', maxBuffer: 2e7, stdio: ['ignore', 'pipe', 'ignore'] });
 
 async function selbsttest(modul) {
-  const { rechtTor, namensMaengel, textSauber, babyTor, layoutTor } = await import(modul), rot = []; let n = 0;
+  const { rechtTor, namensMaengel, textSauber, babyTor, layoutTor, fuellstoffTor, figurTor } = await import(modul), rot = []; let n = 0;
   const ok = (name, x) => { n++; if (!x) rot.push(name); };
   ok('verbotene Ware mit Kennung und Grund', /^laserpointer: /.test(rechtTor({ titel: 'Laserpointer mit USB-Ladefunktion' })) && /^helm: /.test(rechtTor({ titel: 'Velohelm für Erwachsene' })) && /^ipl: /.test(rechtTor({ titel: 'IPL-Haarentfernungsgerät für Damen' })));
   ok('eindeutiges Wort im Text zählt auch', /^radarwarner: /.test(rechtTor({ titel: 'Anzeige fürs Auto', text: '<p>Funktioniert als Radarwarner.</p>' })));
@@ -32,6 +32,14 @@ async function selbsttest(modul) {
     ok('Stil ist keine Beschriftung', l('Japanese style keyboard pad', ['Japanese style A', 'Japanese cherry B']) === '');
     ok('nur Tastaturen', layoutTor({ titel: 'Lesebuch', cjName: 'Russian version book', varianten: ['Russian'] }) === '' && layoutTor() === '' && layoutTor({ titel: 'Tastatur', varianten: [null, undefined] }) === '');
   }
+  {
+    const K = JSON.parse(fs.readFileSync(path.join(REPO, 'automation', 'data', 'fuellstoff_regel.json'), 'utf8')).kanarien;
+    ok('Geschirr mit Pflanzenfüllstoff gesperrt', K.sperre.every(([x, y]) => fuellstoffTor(x, y) !== '' && /^fuellstoff: /.test(rechtTor({ titel: x, text: y }))));
+    ok('… auch wenn nur CJ den Stoff nennt', /^fuellstoff: /.test(rechtTor({ titel: 'Lunchbox mit Fächern', text: '<p>Praktisch</p>', cjText: 'Material: <b>wheat straw</b>' })) && /^fuellstoff: /.test(rechtTor({ titel: 'Lunchbox mit Fächern', cjName: 'Wheat Straw Lunch Box' })));
+    ok('Bambusholz, Bagasse, Tiernapf und Stoff bleiben frei', K.frei.every(([x, y]) => fuellstoffTor(x, y) === '') && fuellstoffTor() === '' && fuellstoffTor(null, null) === '');
+  }
+  ok('nur geschützte Figuren → gesperrt', /^figur: /.test(rechtTor({ titel: 'Kuscheldecke', varianten: ['Travel Snoopy', 'Blue Stitch'] })));
+  ok('eine neutrale Ausführung oder keine Angabe → frei', rechtTor({ titel: 'Kuscheldecke', varianten: ['Travel Snoopy', 'Camping'] }) === '' && figurTor([]) === '' && figurTor() === '' && figurTor([null]) === '' && rechtTor({ titel: 'Kuscheldecke' }) === '');
   ok('Regel fällt aus → Sperre statt Durchlass', /^regel-fehler/.test(rechtTor({ titel: { toString() { throw new Error('kaputt'); } } })));
   ok('englische Wörter genannt, jedes einmal', namensMaengel('Silk-Schal aus Silk').join() === 'englische Wörter: Silk' && namensMaengel('Sandalen mit Chunky Heel')[0]?.startsWith('englische Wörter: '));
   ok('Wirkversprechen genannt', namensMaengel('Maske gegen Falten').includes('Wirkversprechen im Titel'));
@@ -39,7 +47,7 @@ async function selbsttest(modul) {
   const t = textSauber('<p>Das Printed Lace-Patchwork V-Neck Long-Sleeve Dress ist ein elegantes Kleid.</p><ul><li>Fischmaul</li></ul>', { typ: 'Damenmode' });
   ok('Text gesäubert', !/Printed|V-Neck/.test(t) && !/Fischmaul/.test(t) && /<ul>/.test(t));
   ok('leerer oder fehlender Text bleibt unverändert', textSauber('') === '' && textSauber(null) === null && textSauber('<p>Ein Kissen aus Leinen für das Sofa.</p>') === '<p>Ein Kissen aus Leinen für das Sofa.</p>');
-  for (const f of ['cj_category_fill.mjs', 'cj_sku_import.mjs', 'cj_trending_import.mjs']) { const q = fs.readFileSync(path.join(REPO, 'automation', f), 'utf8'); ok(f + ' gibt CJ-Name und Ausführungen ans Tor', /rechtTor\(\{ ?titel: ?title, [^;]*cjName: ?[^;]*productNameEn[^;]*varianten: ?\([^;]*variants[^;]*\}\)/.test(q)); ok(f + ' ruft Tor und Reinigung auf', /if\s?\(rg\)\s?\{ console\.log\('  ⛔ skip\(recht-tor\) pid='/.test(q) && /textSauber\(g\.html/.test(q)); }
+  for (const f of ['cj_category_fill.mjs', 'cj_sku_import.mjs', 'cj_trending_import.mjs']) { const q = fs.readFileSync(path.join(REPO, 'automation', f), 'utf8'); ok(f + ' gibt CJ-Name und Ausführungen ans Tor', /rechtTor\(\{ ?titel: ?title, [^;]*cjName: ?[^;]*productNameEn[^;]*cjText: ?\[[^;]*description[^;]*materialNameEn[^;]*varianten: ?\([^;]*variants[^;]*\}\)/.test(q)); ok(f + ' ruft Tor und Reinigung auf', /if\s?\(rg\)\s?\{ console\.log\('  ⛔ skip\(recht-tor\) pid='/.test(q) && /textSauber\(g\.html/.test(q)); }
   // 28.12.2026: die zwei Reserve-Importer (Handstart). Tor eingebaut, wirksam (continue) und VOR dem Anlegen
   for (const [f, anlegen] of [['cj_gaps_import.mjs', 'sgql(stok, SET, { input })'], ['premium_import.mjs', "SET, { input }"]]) {
     const q = fs.readFileSync(path.join(REPO, 'automation', f), 'utf8'), tor = q.search(/const rg = rechtTor\(\{ titel: (title|name), text: [^;]+\}\); if \(rg\) \{ console\.log\([^\n]*skip\(recht-tor\)[^\n]*continue; \} \}/);
@@ -56,7 +64,7 @@ if (process.argv.includes('--main')) {
 }
 if (process.argv.includes('--holen')) {
   const a = abweichung(); if (!a.length) { console.log('nichts zu holen'); process.exit(0); }
-  const d0 = fs.mkdtempSync(path.join(os.tmpdir(), 'neuware-')), d = path.join(d0, 'lib'); fs.mkdirSync(d); fs.symlinkSync(path.join(REPO, 'automation', 'data'), path.join(d0, 'data')); for (const f of DATEIEN) fs.writeFileSync(path.join(d, f), vonMain(f)); fs.copyFileSync(path.join(LIB, 'neuware_tore.mjs'), path.join(d, 'neuware_tore.mjs'));
+  const d0 = fs.mkdtempSync(path.join(os.tmpdir(), 'neuware-')), d = path.join(d0, 'lib'); fs.mkdirSync(d); fs.symlinkSync(path.join(REPO, 'automation', 'data'), path.join(d0, 'data')); for (const f of DATEIEN) fs.writeFileSync(path.join(d, f), vonMain(f)); for (const f of ['neuware_tore.mjs', 'figuren.mjs']) fs.copyFileSync(path.join(LIB, f), path.join(d, f));
   const gut = ['recht_sperre_test.mjs', 'text_sauber_test.mjs'].every(f => spawnSync(process.execPath, [path.join(d, f)], { stdio: 'ignore', timeout: 60000 }).status === 0), { rot } = await selbsttest(path.join(d, 'neuware_tore.mjs'));
   if (!gut || rot.length) { console.log('⚠️ neue Fassung NICHT übernommen: ' + (gut ? rot.join('; ') : 'ihre eigenen Tests sind rot')); fs.rmSync(d0, { recursive: true, force: true }); process.exit(1); }
   for (const f of a) fs.copyFileSync(path.join(d, f), path.join(LIB, f)); fs.rmSync(d0, { recursive: true, force: true }); console.log('übernommen: ' + a.join(', ')); process.exit(0);

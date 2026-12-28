@@ -193,6 +193,9 @@ PRUEFUNGEN = [
     # 28.12.2026: Der Import stand vier Tage, ohne dass eine Zeile es sagte
     ("KINDER-SICHERHEIT-TEST", ["python3", "automation/kinder_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
     ("BABY-SICHERHEIT-TEST", ["python3", "automation/baby_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("FUELLSTOFF-TEST", ["python3", "automation/fuellstoff_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("FIGUREN-TEST", ["python3", "automation/figuren.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("FIGUREN", ["python3", "automation/figuren.py", "--wache"], "wache", "--wache"),
     ("EINHEITEN-TEST", ["python3", "automation/einheiten_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("AUSWAHL-ETIKETTEN-TEST", ["python3", "automation/auswahl_etiketten.py", "--selbsttest"], "exit", "--selbsttest"),
     ("JIN-GEWICHT-TEST", ["python3", "automation/jin_gewicht.py", "--selbsttest"], "exit", "--selbsttest"),

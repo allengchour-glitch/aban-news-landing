@@ -154,6 +154,19 @@ def main():
     pruefe(A.mass_unbelegt([("Gewicht", ["3 kg", "10 kg"])], r((9, 500, ("3 kg",)), (9, 500, ("10 kg",))), "Küchenwaage") is None, "Waagen-Messbereich wird angehalten")
     pruefe(A.mass_unbelegt([("Farbe", ["1 m", "4 m"])], r((2, 5, ("1 m",)), (2, 5, ("4 m",)))) is None, "andere Optionen werden angehalten")
 
+    # 28.12.2026: Titel legt sich auf einen Wert fest
+    f = A.titel_legt_fest
+    pruefe(f("Mechanische Tastatur mit 104 Tasten", [("Ausführung", ["104 Tasten", "61 Tasten"])]) is not None, "Titel mit einem Wert von zweien: kein Halt")
+    pruefe(f("Keramiktasse 400 ml 3D Zebra", [("Farbe", ["Weiss", "Rot"]), ("Motiv", ["Zebra", "Elefant"])]) is not None, "zweite Option wird nicht geprüft")
+    pruefe(f("Hülle in Rot", [("Farbe", ["Rot", "Blau"])]) is None, "Farbe wird angehalten")
+    pruefe(f("Tasse", [("Motiv", ["Zebra", "Elefant"])]) is None and f("Tasse Zebra Elefant", [("Motiv", ["Zebra", "Elefant"])]) is None, "Titel ohne oder mit allen Werten wird angehalten")
+    pruefe(f("Hülle für AirPods 1/2 oder AirPods Pro", [("Modell", ["AirPods 1/2", "AirPods Pro (1. Generation)"])]) is None, "Klammerzusatz zählt als Unterschied")
+    pruefe(f("mSATA-SSD, 30 bis 120\u00a0GB", [("Speicher", ["60 GB", "30 GB", "120 GB"])]) is None, "Spanne im Titel wird angehalten")
+    pruefe(f("mSATA-SSD, 30 bis 120 GB", [("Speicher", ["60 GB", "120 GB", "240 GB"])]) is not None, "Wert ausserhalb der Spanne geht durch")
+    pruefe(f("Kabel 1 bis 300 m, 120 GB", [("Speicher", ["1 GB", "120 GB"])]) is not None, "Spanne mit anderer Einheit zählt")
+    pruefe(f("GT40 Mk1 Bausatz", [("Modell", ["GT40 Mk1", "GT40 Mk1 Dunkelgrau"])]) is None, "gemeinsamer Kern wird angehalten")
+    pruefe(f("Tastatur 61 Tasten", [("Ausführung", ["61 Tasten"])]) is None, "ein einziger Wert ist keine Auswahl")
+
     if fehler:
         print(f"SELBSTTEST FEHLER ({len(fehler)} von {n[0]}):")
         for x in fehler:

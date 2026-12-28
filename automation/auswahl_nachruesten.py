@@ -201,6 +201,27 @@ def cj_varianten(sku):
     return d, None
 
 
+def titel_legt_fest(titel, optionen):
+    """Nennt der Titel genau EINEN der Werte, widerspricht ihm die Auswahl → Grund, sonst None. Farben zählen nicht.
+    28.12.2026 kein Widerspruch: der Klammerzusatz zählt nicht («AirPods Pro (1. Generation)» steht als «AirPods Pro» im Titel), eine Spanne deckt alle Werte
+    («30 bis 120 GB»), und der Titelwert ist der gemeinsame Kern («GT40 Mk1» / «GT40 Mk1 Dunkelgrau»)."""
+    eng = lambda t: re.sub(r"[\s\u00a0\u202f]", "", re.sub(r"\s*\([^)]*\)", "", t).lower()) or t.lower()
+    tl = re.sub(r"[\s\u00a0\u202f]", "", titel.lower())
+    for name, ws in optionen:
+        if name == "Farbe":
+            continue
+        kern = [eng(w) for w in ws]
+        treffer = [i for i, k in enumerate(kern) if len(k) >= 2 and k in tl]
+        if len(treffer) != 1 or all(k.startswith(kern[treffer[0]]) for k in kern):
+            continue
+        z = [re.fullmatch(r"(\d+(?:\.\d+)?)([a-zäöü]+)", k) for k in kern]
+        spanne = re.search(r"(\d+(?:\.\d+)?)(?:bis|–|-)(\d+(?:\.\d+)?)([a-zäöü]+)", tl)
+        if spanne and all(m and spanne[3].startswith(m[2]) and float(spanne[1]) <= float(m[1]) <= float(spanne[2]) for m in z):
+            continue
+        return f"Titel nennt nur «{ws[treffer[0]]}» ({name}: {ws[:4]}) → Titel prüfen (Mensch)"
+    return None
+
+
 MASS_WERT = re.compile(r"(\d+(?:\.\d+)?)\s*(m|cm|ml|l|Stück|g|kg)")
 
 
@@ -278,6 +299,12 @@ def plane(zeile):
         vs = [v for i, v in enumerate(vs) if i not in _raus]
         if len(vs) < 2:
             return None, "nach Abzug der chinesischen Fassung keine Auswahl mehr"
+    import figuren                                    # 28.12.2026: Ausführungen mit geschützten Figuren («Travel Snoopy», «Blue Stitch») nie zur Wahl stellen
+    _figur = set(figuren.weg([v.get("variantKey") or "" for v in vs]))
+    if _figur:
+        vs = [v for i, v in enumerate(vs) if i not in _figur]
+        if len(vs) < 2:
+            return None, "nach Abzug der Ausführungen mit geschützter Figur keine Auswahl mehr"
     codes = stecker_ch.codes_je_variante(p["title"], [[v.get("variantKey") or "", sku_rest(v.get("variantSku"))] for v in vs])
     if any(stecker_ch.fremd(c) for c in codes):
         rest = [(v, c) for v, c in zip(vs, codes) if not stecker_ch.fremd(c)]
@@ -311,12 +338,9 @@ def plane(zeile):
         return None, f"Raster {raster} Kombinationen — productOptionsCreate legt jede an"
     # 08.10.2026: Der Titel legt sich auf EINEN Wert fest («Mechanische Tastatur mit 104 Tasten») — eine Auswahl 87/61
     # widerspräche ihm. Dann erst den Titel ändern (Mensch), nicht die Auswahl anbieten.
-    tl = p["title"].lower().replace(" ", "")
-    for name, ws in op["optionen"]:
-        if name != "Farbe" and len(ws) > 1:
-            treffer = [w for w in ws if len(w) >= 2 and w.lower().replace(" ", "") in tl]
-            if len(treffer) == 1:
-                return None, f"Titel nennt nur «{treffer[0]}» ({name}: {ws[:4]}) → Titel prüfen (Mensch)"
+    fest = titel_legt_fest(p["title"], op["optionen"])
+    if fest:
+        return None, fest
     m = MENGE.search(p["title"])
     if m:
         n = int(m.group(1) or m.group(2))
