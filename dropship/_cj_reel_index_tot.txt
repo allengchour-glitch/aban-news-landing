@@ -2964,3 +2964,8 @@ B80816EE-3016-43DD-8C16-12E07B1338CA	nicht-im-shop-auch-umkehr	2026-12-28
 2503030608421606800	sommerware-ausser-saison	2026-12-28
 2501110542431617900	sommerware-ausser-saison	2026-12-28
 1573105696869199872	nicht-im-shop-auch-umkehr	2026-12-28
+2410160650341625400	nicht-im-shop-auch-umkehr	2026-12-28
+3D2B19F8-0CB4-49B9-8895-6A89384CFFE5	nicht-im-shop-auch-umkehr	2026-12-28
+1738114553239580672	nicht-im-shop-auch-umkehr	2026-12-28
+60A92E65-F36D-4E5E-B928-546C6B6F5F20	nicht-im-shop-auch-umkehr	2026-12-28
+2506250204281622000	sommerware-ausser-saison	2026-12-28

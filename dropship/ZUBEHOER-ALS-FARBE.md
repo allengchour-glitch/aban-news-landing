@@ -15,8 +15,11 @@
 - `15449424953729` [Farbe] `Nur Ersatzfilter, 10 Stück`
 - `15449424953729` [Farbe] `Nur Ersatzfilter, 1 Stück`
 - `15450849345921` [Ausführung] `Nur Ersatzfilter (3 Lagen) – ohne Brunnen`
+- `15450850460033` [Ausführung] `Nur Kabel, 1 m, mit Datenübertragung`
 - `15454472667521` [Farbe] `ACF Ersatzfilterelement`
+- `15523129852289` [Ausführung] `Nur Kabel, mit Mikrofon`
+- `15523129852289` [Ausführung] `Nur Kabel, ohne Mikrofon`
 - `15523942072705` [Ausführung] `Nur 6 Ersatzfilter`
-- `16612712317319` [Farbe] `12 Sets Ersatzfilter`
+- `16741861130631` [Ausführung] `Nachfülltabletten`
 - `16817789665671` [Farbe] `Nur 6 Ersatzfilter`
 - `16817789665671` [Farbe] `Nur 12 Ersatzfilter`
