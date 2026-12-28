@@ -1,6 +1,6 @@
 # ChatGPT-Kanal — Trichter und Lücke (Messgerät `automation/chatgpt_kanal_messen.py`)
 
-Stand 2026-12-28 02:16 UTC. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Länder: CH+LI, Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).
+Stand 2026-12-28 08:16 UTC. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Länder: CH+LI, Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).
 
 Lesart: ChatGPT bringt rund die Hälfte der echten Besucher und legt doppelt so oft in den Warenkorb wie alle anderen. Dass nur etwa jede fünfte mobile Kasse mit einem
 Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt unten) KEIN Zahlungsfehler: ChatGPT-Besucher, die ihre E-Mail eingeben, kaufen so oft wie alle
@@ -13,7 +13,7 @@ Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt un
 | ChatGPT | mobile | 543 | 28 | 15 | 5 | 5,2 % | 54 % | 33 % |
 | ChatGPT | desktop | 99 | 6 | 2 | 1 | 6,1 % | 33 % | 50 % |
 | ChatGPT | tablet | 2 | 0 | 0 | 0 | 0,0 % | – | – |
-| übrige | mobile | 16417 | 28 | 16 | 7 | 0,2 % | 57 % | 44 % |
+| übrige | mobile | 16506 | 28 | 16 | 7 | 0,2 % | 57 % | 44 % |
 | übrige | desktop | 156 | 10 | 10 | 4 | 6,4 % | 100 % | 40 % |
 | übrige | tablet | 11 | 0 | 0 | 0 | 0,0 % | – | – |
 
@@ -24,7 +24,7 @@ Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt un
 | ChatGPT | mobile | 1041 | 70 | 36 | 8 | 6,7 % | 51 % | 22 % |
 | ChatGPT | desktop | 177 | 10 | 3 | 2 | 5,6 % | 30 % | 67 % |
 | ChatGPT | tablet | 2 | 0 | 0 | 0 | 0,0 % | – | – |
-| übrige | mobile | 16797 | 40 | 26 | 13 | 0,2 % | 65 % | 50 % |
+| übrige | mobile | 16886 | 40 | 26 | 13 | 0,2 % | 65 % | 50 % |
 | übrige | desktop | 293 | 18 | 13 | 6 | 6,1 % | 72 % | 46 % |
 | übrige | tablet | 12 | 0 | 0 | 0 | 0,0 % | – | – |
 
