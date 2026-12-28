@@ -58,11 +58,21 @@
   };
   for (const [key,n] of Object.entries(minis))
     SPIELE[key] = { n, p: "/minispiele/" + key + ".html", t: 1, max: 2, mini: true };
+  // Der Raum ist eine Einladung, kein zusätzlicher Eintrag im Spielekatalog.
+  Object.defineProperty(SPIELE, "spielraum", {value:{n:"Gemeinsamer Spielraum",p:"/spiele-duell",max:2}});
   const lies = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const leg = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
   const sichtbar = () => { const s = lies(SICHTBAR); return s && /^[0-9a-f]{64}$/.test(s.token) && s.name ? s : null; };
   const ort = location.pathname.replace(/(index)?\.html$/, "").replace(/\/$/, "");
-  const hub = ort === "/spiele";
+  const duell = ort === "/spiele-duell";
+  const hub = ort === "/spiele" || duell;
+  function oeffneRaum(daten) {
+    if (duell && typeof A.betreten === "function") return A.betreten(daten);
+    // Übergabe nur an die nächste Seite in diesem Tab. Keine Kennung im Link.
+    sessionStorage.setItem("arcadeDirekt", JSON.stringify(daten));
+    location.assign("/spiele-duell");
+    return true;
+  }
   const hier = Object.keys(SPIELE).find((k) => { const p = SPIELE[k].p.replace(/\.html$/, "").replace(/\/$/, ""); return p === ort; }) || "";
 
   async function ruf(action, mehr) {
@@ -83,6 +93,15 @@
   const A = {
     SPIELE, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
+    get spielname() { return sichtbar()?.name || ""; },
+    async anfragen(person) {
+      const s = sichtbar();
+      if (!s || !A.leute?.some(q=>q.id===person.id && !q.self)) throw Error("nicht online");
+      const raum = Array.from(crypto.getRandomValues(new Uint8Array(10)), n=>n.toString(16).padStart(2,"0")).join("");
+      await A.sende(person.id,"einladung","spielraum",raum);
+      if (sichtbar()?.token !== s.token) throw Error("Profil gewechselt");
+      return oeffneRaum({raum, gast:false, name:person.name, id:person.id, bis:Date.now()+180000});
+    },
     async kontakte() {
       const stumm = new Set(A.stumme().map(q => q.id));
       return (await ruf("list")).players.filter(q => !q.self && !stumm.has(q.id));
@@ -248,13 +267,20 @@
     if (!(einladung ? ["ja","gleich","nein"].includes(art) : b.art === "gruss" && art === "gruss")) return false;
     sendet.add(id);
     try {
-      const antwort = A.sende(b.von,art,b.spiel || undefined);
+      const direkt = b.spiel === "spielraum";
+      if (direkt && !/^[0-9a-f]{20}$/.test(b.raum)) return false;
+      const antwort = A.sende(b.von,art,b.spiel || undefined,direkt ? b.raum : undefined);
       if (art === "ja") {
         await Promise.race([antwort.catch(() => {}), new Promise(r => setTimeout(r,2300))]);
         if (sichtbar()?.token !== token || !offenePost().some(q => q.id === id)) return false;
+        if (direkt) {
+          if (!oeffneRaum({raum:b.raum, gast:true, name:b.name, id:b.von, bis:b.zeit+180000})) return false;
+          abschliessen(id);
+          return true;
+        }
         abschliessen(id);
         const ziel = A.adresse(b.spiel,b.raum,true,b.name);
-        if (SPIELE[b.spiel].t && hub) location.hash = ziel.split("#")[1];
+        if (SPIELE[b.spiel].t && hub && !duell) location.hash = ziel.split("#")[1];
         else location.href = ziel;
       } else {
         await antwort;
@@ -276,6 +302,7 @@
     }
     if (!b || alt.includes(b.id) || !post.some(q => q.id === b.id)) return;
     leg(GELESEN, [...alt, b.id].slice(-60));
+    if (duell && b.spiel === "spielraum") return; // dauerhaft im Posteingang der Lobby
     if (!A.hinweise || window.ArcadeChat?.offen()) return;
     const s = SPIELE[b.spiel], von = { id: b.von, name: b.name };
     const antwort = async art => {
@@ -285,7 +312,7 @@
     if (b.art === "einladung" && s) {
       hinweis.titel = b.name + " lädt dich ein";
       hinweis.bleibt = Math.min(18000, 180000 - (Date.now() - b.zeit));
-      hinweis.knoepfe = [["Mitspielen",()=>antwort("ja"),1],["Gleich",()=>antwort("gleich")],["Nein",()=>antwort("nein")]];
+      hinweis.knoepfe = [[b.spiel === "spielraum" ? "Annehmen" : "Mitspielen",()=>antwort("ja"),1],["Gleich",()=>antwort("gleich")],["Nein",()=>antwort("nein")]];
     } else if (b.art === "gruss") {
       hinweis.titel = b.name + " winkt dir";
       hinweis.knoepfe = [["Zurückwinken",()=>antwort("gruss"),1]];

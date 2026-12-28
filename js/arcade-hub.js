@@ -476,7 +476,13 @@
       try { await O.sende(q.id, "gruss"); k.textContent = "Gewinkt"; } catch { k.disabled = false; k.textContent = "Nochmals winken"; }
     }));
     st.append(aktionen,knopf(q.name + " stumm schalten", () => { O.stumm(q); zu(); }, "leise"));
-    const teile = [kopf,fehler];
+    const spielanfrage = knopf("Direkt zum Spielen anfragen", async () => {
+      spielanfrage.disabled = true;
+      fehler.textContent = "";
+      try { await O.anfragen(q); }
+      catch { spielanfrage.disabled = false; fehler.textContent = "Anfrage fehlgeschlagen. Prüfe, ob ihr beide online seid."; }
+    }, "knopf gelb gross");
+    const teile = [kopf,fehler,spielanfrage];
     if (gesucht) teile.push(knopf("Zu " + O.SPIELE[gesucht].n + " einladen", () => {
       const neu = O.leute?.find(a => a.id === q.id);
       if (!aktuell(neu) || neu.suche.bis !== q.suche.bis) {
