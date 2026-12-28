@@ -31,14 +31,14 @@ if(!stadt&&bild.kamera){
  hintergrund.src='/minigolf?panorama=1';
  addEventListener('message',e=>{
   if(e.origin!==location.origin||e.source!==hintergrund.contentWindow)return;
-  if(e.data==='stadt-bereit'){hintergrund.classList.add('da');schalter.textContent='Stadt live'}
+  if(e.data==='stadt-bereit'){hintergrund.classList.add('da');schalter.textContent='Stadtsimulation ausschalten'}
   if(e.data==='stadt-fehler')skyline(false);
  });
  const schalter=$('stadtblick');
  schalter.hidden=false;
  const skyline=an=>{
   schalter.setAttribute('aria-pressed',String(an));
-  schalter.textContent=an?'Stadt lädt …':'Stadt starten';
+  schalter.textContent=an?'Stadt lädt …':'Stadtsimulation einschalten';
   if(an&&!hintergrund.isConnected)document.body.prepend(hintergrund);
   if(!an){hintergrund.classList.remove('da');hintergrund.remove()}
  };
@@ -106,7 +106,8 @@ function hilfe(){
  text('Spielt reihum. Eure Bälle können sich nicht blockieren. Nach 18 Bahnen gewinnt die kleinste Summe.'),
  knopf('Verstanden',()=>{},true));
 }
-$('hilfe').onclick=hilfe;
+$('hilfe').onclick=()=>$('optionen').showModal();
+$('regeln').onclick=()=>{$('optionen').close();hilfe()};
 $('solo').onclick=()=>start([name]);
 $('online').onclick=()=>eingebettet?window.open('/spiele?einladen=minigolf','_blank','noopener'):location.assign('/spiele.html?einladen=minigolf');
 $('lokal').onclick=()=>zeige('Am selben Gerät',text('Gebt das Gerät nach jedem Schlag weiter. Auf jeder Bahn beginnt jemand anderes.'),
@@ -115,6 +116,7 @@ function kurzname(n,i){
  if(namen.length>2)return 'S'+(i+1);
  return n.length>9?n.slice(0,8)+'…':n;
 }
+function zwischenstand(i){return summe(i)+(punkte[stand.nr]?0:stand.balls[i].zahl)}
 function wertung(){
  const t=document.createElement('table');
  function row(gruppe,reihe){
@@ -124,7 +126,7 @@ function wertung(){
  row(t.createTHead(),['Bahn','Par',...namen.map(kurzname)]);
  const tb=t.createTBody();
  bahnen.forEach((b,i)=>row(tb,[i+1,b.par,...(punkte[i]||(stand.nr===i?stand.balls.map(p=>p.zahl||'–'):namen.map(()=>'–')))]));
- row(t.createTFoot(),['Σ',bahnen.slice(0,punkte.length).reduce((v,b)=>v+b.par,0),...namen.map((_,i)=>summe(i))]);
+ row(t.createTFoot(),['Σ',bahnen.slice(0,stand.nr+1).reduce((v,b)=>v+b.par,0),...namen.map((_,i)=>zwischenstand(i))]);
  return t;
 }
 $('karte').onclick=()=>zeige('Deine Runde',wertung(),knopf('Weiterspielen',()=>{},true),knopf(team?'Zum Spieleraum':'Runde verlassen',()=>zeige('Runde verlassen?',text('Der Zwischenstand geht verloren.'),knopf('Weiterspielen',()=>{},true),knopf('Verlassen',zurueck))));
@@ -177,7 +179,11 @@ function hud(){
   const p=stand.balls[i];e.title=n;
   e.append(f,kurzname(n,i)+' · '+p.zahl+(p.loch?' ✓':p.aus?' –':''));return e;
  }));
- $('zug').textContent=!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
+ const spieler=stand.wer;
+ const gesamt=zwischenstand(spieler);
+ $('karte').textContent='Σ '+gesamt+' · Wertung';
+ $('karte').setAttribute('aria-label','Wertung öffnen, '+namen[spieler]+' gesamt '+gesamt);
+ $('zug').textContent=!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
  $('tipp').textContent=!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':tipps[b.nr];
  $('steuerung').disabled=!meins();$('los').textContent=ball?'Rollt …':meins()?'Schlagen':'Warten';
 }
@@ -286,7 +292,7 @@ function starten(a){
 }
 $('los').onclick=abschlag;
 addEventListener('keydown',e=>{
- if(!meins()||fenster.open||e.target.matches('input,button,a'))return;
+ if(!meins()||fenster.open||$('optionen').open||e.target.matches('input,button,a'))return;
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))return;
  e.preventDefault();freigeben();
  if(e.key===' ')abschlag();
