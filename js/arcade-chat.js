@@ -1,4 +1,4 @@
-// Privater Kurzchat. Jede Unterhaltung gehört zu einem Profil und einer angenommenen Anfrage.
+// Öffentlicher Spielchat und getrennter privater Kurzchat. Jede Unterhaltung gehört zu einem Profil und einer angenommenen Anfrage.
 (() => {
   "use strict";
   if (parent !== window || window.ArcadeChat) return;
@@ -48,6 +48,16 @@
     .aktionen .ja{background:#69eedb;color:#082832}
     h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8df3de;margin:6px 0 10px}
     h3:not(:first-child){margin-top:20px}
+    .platz{background:linear-gradient(115deg,#12514e,#20385a);border:1px solid #43827f;margin-bottom:16px}
+    .raute{background:#91edda;color:#114342;font-size:24px;width:42px;line-height:42px;text-align:center;border-radius:15px}
+    .platz small{color:#c5ece7}
+    .platzlog .blase{background:#253859;max-width:94%;min-width:53%;padding:10px 13px}
+    .platzlog .eigen{background:#93ebd9;color:#103038}
+    .autor{display:flex;gap:7px;align-items:center;font-size:13px;margin-bottom:5px}
+    .autor .gesicht{width:26px;height:26px;border-radius:9px;border-width:1px}
+    .autor time{font-size:12px;margin:0 0 0 auto;white-space:nowrap}
+    .datum{font-size:12px;font-weight:700;text-align:center;margin:15px auto;color:#c7d6ea}
+    .stummschalten{padding:0;background:transparent;min-width:32px;min-height:30px;font-size:18px}
     @media(max-width:560px){#auf span{display:none}#auf{padding:0 9px}}
     @media(max-height:450px){header,footer{padding:5px 9px}dialog{height:98dvh}main{padding:5px 12px}}
   `);
@@ -169,20 +179,122 @@
       box.append(oben,aktionen); feld.append(box);
     }
   }
+  // Nur dieser ausdrücklich öffentliche Raum verwendet den gemeinsamen Verlauf.
+  const raum = "alle";
+  let generation = 0, abruf = false, beitraege = [], eigeneId = "", signatur = "";
+  async function platzAPI(action,mehr={}) {
+    let token;
+    try {token=JSON.parse(localStorage.arcadeVisibleV1 || "null")?.token} catch {}
+    const ab = new AbortController(), timer = setTimeout(()=>ab.abort(),10000);
+    try {
+      const r = await fetch("/api/arcade-online",{
+        method:"POST", headers:{"Content-Type":"application/json"},cache:"no-store",
+        signal:ab.signal,body:JSON.stringify({action,token,...mehr})
+      });
+      if (!r.ok) throw Object.assign(new Error("Chat"),{status:r.status});
+      return await r.json();
+    } finally {clearTimeout(timer)}
+  }
+  function zeichnePlatz(neu,unten=false) {
+    const stumm = new Set(online().stumme().map(p=>p.id));
+    const gesammelt = new Map();
+    for(const m of [...beitraege,...neu]) if(m.zeit>Date.now()-604800000) gesammelt.set(m.id,m);
+    beitraege=[...gesammelt.values()].sort((a,b)=>a.zeit-b.zeit||b.id.localeCompare(a.id)).slice(-100);
+    const sichtbar=beitraege.filter(m=>!stumm.has(m.von));
+    const stamp=eigeneId+"|"+sichtbar.map(m=>m.id).join();
+    if(stamp===signatur)return;
+    const folgen=unten || !signatur || feld.scrollHeight-feld.scrollTop-feld.clientHeight<65;
+    const abstand=feld.scrollHeight-feld.scrollTop;
+    signatur=stamp;
+    const log=el("div","","platzlog");
+    log.setAttribute("role","log");
+    if(!sichtbar.length) log.append(el("p","Noch keine Beiträge. Schreib die erste Nachricht, auch wenn du gerade allein bist.","mitte"));
+    let tag="";
+    for(const m of sichtbar) {
+      const datum=new Date(m.zeit), d=datum.toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"});
+      if(d!==tag){log.append(el("div",d,"datum"));tag=d}
+      const ich=m.von===eigeneId, box=el("article","",ich?"blase eigen":"blase");
+      const kopf=el("div","","autor"), uhr=el("time",datum.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}));
+      uhr.dateTime=datum.toISOString();uhr.title=datum.toLocaleString("de-DE");
+      kopf.append(online().gesicht(m.bild),el("b",m.name+(ich?" · Du":"")),uhr);
+      box.append(kopf,el("div",m.text));
+      if(!ich) {
+        const mute=taste("···",()=>{
+          if(!confirm(m.name+" stummschalten? Die Beiträge werden für dich ausgeblendet."))return;
+          online().stumm({id:m.von,name:m.name});zeichnePlatz([]);
+        },"stummschalten");
+        mute.setAttribute("aria-label",m.name+" stummschalten");
+        kopf.append(mute);
+      }
+      log.append(box);
+    }
+    feld.replaceChildren(log);
+    feld.scrollTop=folgen?feld.scrollHeight:feld.scrollHeight-abstand;
+  }
+  async function platzLaden() {
+    if(abruf||aktiv!==raum||document.hidden)return;
+    const g=generation;
+    abruf=true;
+    try {
+      const r=await platzAPI("platz");
+      if(g!==generation||aktiv!==raum)return;
+      eigeneId=r.ich;
+      zeichnePlatz(r.beitraege);
+      if($("#info").textContent.startsWith("Verlauf"))$("#info").textContent="";
+    } catch {
+      if(g===generation&&aktiv===raum)$("#info").textContent="Verlauf gerade nicht erreichbar. Neuer Versuch in Kürze.";
+    } finally {if(g===generation)abruf=false}
+  }
+  function platz() {
+    aktiv=raum;generation++;abruf=false;beitraege=[];eigeneId="";signatur="";
+    kopf("Chat für alle","Öffentlich · 100 Beiträge · 7 Tage");
+    feld.append(el("p","Verlauf wird geladen …","mitte"));
+    if(wer){
+      const form=el("form",""),input=el("input",""),send=el("button","Senden","gelb");
+      input.maxLength=96;input.placeholder="An alle schreiben …";input.autocomplete="off";
+      input.setAttribute("aria-label","Öffentliche Nachricht");
+      form.append(input,send);
+      fuss.append(el("small","Alle können mitlesen. Bitte keine privaten Daten."),form);
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        const text=input.value.trim(),g=generation;
+        if(!text||send.disabled)return;
+        input.readOnly=send.disabled=true;
+        $("#info").textContent="";
+        try {
+          const r=await platzAPI("schreiben",{text,oeffentlich:true});
+          if(aktiv!==raum||generation!==g)return;
+          eigeneId=r.beitrag.von;zeichnePlatz([r.beitrag],true);input.value="";
+        } catch(err) {
+          if(aktiv===raum&&generation===g)$("#info").textContent=err.status===409?"Bitte im Profil wieder online gehen.":err.status===429?"Bitte kurz warten und erneut senden.":"Senden nicht bestätigt. Prüfe den Verlauf.";
+        } finally {input.readOnly=send.disabled=false;if(form.isConnected)input.focus()}
+      };
+    } else {
+      fuss.append(taste("Zum Schreiben online gehen",()=>{fenster.close();document.getElementById("ich")?.click()},"gelb"));
+    }
+    platzLaden();
+  }
+  function platzKnopf(){
+    const b=taste("",platz,"reihe kontakt platz");
+    const name=el("span","Chat für alle");
+    name.append(el("small","Öffentlicher Verlauf · 7 Tage"));
+    b.append(el("b","#","raute"),name,el("strong","›"));feld.append(b);
+  }
   function liste() {
     aktiv = "";
-    kopf("Postfach","Spielanfragen und private Chats");
+    kopf("Postfach","Chat, Spielanfragen und Nachrichten");
+    platzKnopf();
     if (!wer) {
       feld.append(el("p","Geh online, um anderen eine Chat-Anfrage zu schicken. Dein Spitzname und deine Figur werden dann sichtbar.","mitte"));
       fuss.append(taste("Zum Profil",()=>{fenster.close();document.getElementById("ich").click();},"gelb"));
       return;
     }
     anfragen();
-    feld.append(el("h3","Chats"));
+    feld.append(el("h3","Private Chats"));
     const alle = new Map();
     for (const q of Object.values(daten.liste).filter(d=>d.status)) alle.set(q.id,q);
     for (const q of (online().leute || personen)) if (!q.self && !alle.has(q.id)) alle.set(q.id,q);
-    if (!alle.size) feld.append(el("p","Gerade ist niemand zum Chatten da. Sobald jemand online ist, erscheint hier der Spielname.","mitte"));
+    if (!alle.size) feld.append(el("p","Gerade ist niemand für einen privaten Chat online. Im Chat für alle kannst du trotzdem schreiben.","mitte"));
     for (const q of [...alle.values()].sort((x,y)=>Number(!!y.neu)-Number(!!x.neu))) {
       const b = taste("",()=>dialog(kontakt(q)),"reihe kontakt"), n=el("span",q.name);
       n.append(el("small",status[q.status] || online().SPIELE[q.spiel]?.n || "Online"));
@@ -281,6 +393,7 @@
   addEventListener("arcade-leute",()=>{laden();if(fenster.open && !aktiv)liste();});
   addEventListener("storage",laden);
   setInterval(()=>{
+    if(fenster.open && aktiv===raum){laden();platzLaden();return}
     const vorher=daten.liste[aktiv]?.log.length;
     laden();
     const d=daten.liste[aktiv];

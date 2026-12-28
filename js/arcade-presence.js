@@ -331,7 +331,7 @@
     const laden = () => {
       if (window.ArcadeChat) return;
       const script = document.createElement("script");
-      script.src = "/js/arcade-chat.js?v=2";
+      script.src = "/js/arcade-chat.js?v=3";
       document.head.append(script);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", laden, {once:true});
