@@ -1,3 +1,4 @@
+import { pflaster } from "./landschaft.mjs?v=4";
 import { effekte as baueEffekte } from "./effekte.mjs?v=3";
 import { farben, welten, garten, karte, randfeld } from "./runde.mjs?v=3";
 const T = THREE,
@@ -9,17 +10,49 @@ const T = THREE,
   gold = 0xffba25,
   gruen = 0x2dae71,
   rot = 0xfa4840;
+// Abgerundete Kanten spiegeln das Seitenlicht auch bei kleinen Figuren.
+function baustein() {
+  const geo = new T.BoxGeometry(1, 1, 1, 3, 3, 3);
+  const { position, normal } = geo.attributes;
+  const v = new T.Vector3(), kern = new T.Vector3();
+  const kante = x => Math.abs(x) < .4 ? Math.sign(x)*.43 : x;
+  for (let i=0; i<position.count; i++) {
+    v.set(kante(position.getX(i)), kante(position.getY(i)), kante(position.getZ(i)));
+    kern.copy(v).clampScalar(-.43, .43);
+    v.sub(kern).normalize();
+    normal.setXYZ(i, v.x, v.y, v.z);
+    kern.addScaledVector(v,.07);
+    position.setXYZ(i, kern.x, kern.y, kern.z);
+  }
+  return geo;
+}
+function sonnenschirm() {
+  const geo = new T.CylinderGeometry(.06, .5, 1, 12, 1, true).toNonIndexed();
+  const farben = [];
+  for (let i = 0; i < geo.attributes.position.count; i++)
+    farben.push(...(Math.floor(i/6)%2 ? [1,.92,.69] : [1,.42,.08]));
+  geo.setAttribute("color", new T.Float32BufferAttribute(farben, 3));
+  return geo;
+}
+const lack = (color = 0xffffff) => new T.MeshPhongMaterial({ color, specular: 0x241e2b, shininess: 21 });
 const formen = [
-    new T.BoxGeometry(),
+    baustein(),
     new T.CylinderGeometry(0.5, 0.5, 1, 16),
     new T.SphereGeometry(0.5, 14, 10),
     new T.ConeGeometry(0.5, 1, 10),
     new T.TorusGeometry(0.37, 0.13, 8, 24),
+    sonnenschirm(),
   ],
   mats = new Map();
 function teil(g, typ, c, x, y, z, w, h, d, rz = 0, rx = 0) {
-  if (!mats.has(c)) mats.set(c, new T.MeshLambertMaterial({ color: c }));
-  const o = new T.Mesh(formen[typ], mats.get(c));
+  const key = typ === 5 ? "schirm" : c;
+  if (!mats.has(key)) {
+    const material = lack(c);
+    material.vertexColors = !!formen[typ].attributes.color;
+    mats.set(key, material);
+  }
+  const o = new T.Mesh(formen[typ], mats.get(key));
+  o.castShadow = o.receiveShadow = true;
   o.position.set(x, y, z);
   o.scale.set(w, h, d);
   o.rotation.set(rx, 0, rz);
@@ -120,8 +153,9 @@ function ding(n, c, hut) {
     case 3:
       rund(g, holz, 0, 0.05, 0, 0.52, 0.1, 0.52);
       rund(g, gold, 0, 0.6, 0, 0.07, 1.15, 0.07);
-      kegel(g, 0xffb63d, 0, 1.18, 0, 0.91, 0.69, 0.91);
-      rund(g, weiss, 0, 0.87, 0, 0.87, 0.085, 0.87);
+      teil(g, 5, 0xffffff, 0, 1.075, 0, .98, .44, .98);
+      ball(g, gold, 0, 1.31, 0, .16, .13, .16);
+      rund(g, weiss, 0, 0.831, 0, 0.94, 0.055, 0.94);
       break;
     case 4:
       ring(g, 0xfc597a, 0, 0.18, 0, 0.96, 0.96, 1, 0, pi / 2);
@@ -298,7 +332,9 @@ function bündeln(src) {
   for (const teile of sammlung.values()) {
     const geo = teile[0].geometry;
     if (!geo.boundingBox) geo.computeBoundingBox();
-    const obj = new T.InstancedMesh(geo, geo === boden ? weich : new T.MeshLambertMaterial(), teile.length);
+    const obj = new T.InstancedMesh(geo, geo === boden ? weich : lack(), teile.length);
+    if (geo.attributes.color) obj.material.vertexColors = true;
+    obj.castShadow = obj.receiveShadow = geo !== boden;
     const grenzen = new T.Box3(),
       teilBox = new T.Box3();
     obj.userData.grenzen = grenzen;
@@ -314,6 +350,7 @@ function bündeln(src) {
 }
 function insel(n, platz, haus, menue, radius) {
   const a = menue ? 8 : radius;
+  const belag = pflaster(n, a);
   const g = gruppe(),
     [, , rand, grund, akzent] = welten[n],
     stil = haus?.stil ?? 0;
@@ -333,7 +370,7 @@ function insel(n, platz, haus, menue, radius) {
       if (n === 10 && (x + z) % 2) farbe = 0xffafa9;
       if (n === 11 && !(x % 3)) farbe = 0x977791;
       const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
-      box(g, c.getHex(), x, -0.055, z, 0.993, 0.1, 0.993);
+      belag.feld(x, z, c.getHex());
     }
   for (const { x, z, typ } of karte(n, a).teile) {
     if (typ > 0) {
@@ -360,6 +397,16 @@ function insel(n, platz, haus, menue, radius) {
       let h = z === -a ? 1.66 : z === a ? 0.37 : 0.69;
       box(g, rand, x, h / 2, z, 1, h, 1);
       box(g, weiss, x, h, z, 1, 0.094, 1);
+      if (Math.abs(x)<a && Math.abs(z)<a) {
+        const hecke = [0, 6, 11].includes(n);
+        box(g, hecke ? 0x219e75 : rand, x, h+.04, z, .91, .12, .91);
+        if (hecke) {
+          for (const j of [-1,1])
+            ball(g, j<0 ? 0x69ce57 : 0x38b860, x+j*.18, h+.105, z+j*.13, .55, .22, .69, 0, .12);
+        } else {
+          box(g, akzent, x, h+.11, z, .36, .035, .36).rotation.y = pi/4;
+        }
+      }
       if (z === -a && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
       if (n === 3 && Math.abs(x) < a && Math.abs(z) < a)
         for (let j = -1; j <= 1; j++)
@@ -482,24 +529,38 @@ function insel(n, platz, haus, menue, radius) {
       ball(g, n === 7 ? weiss : n === 9 ? 0xffedb5 : 0x885045, x, 0.021, z, 0.156, 0.114, 0.142);
     } else if (i % 3 === 0) box(g, akzent, x, 0.013, z, 0.08, 0.018, 0.08, 0, 0).rotation.y = 0.78;
   }
-  return bündeln(g);
+  const inselGruppe = bündeln(g);
+  inselGruppe.add(belag.bauen());
+  return inselGruppe;
 }
 export function grafik(canvas) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),
     sz = new T.Scene(),
     cam = new T.PerspectiveCamera(40, 1, 0.1, 70);
   const sonne = new T.DirectionalLight(0xffedcf, 0.56);
-  sonne.position.set(-5, 10, 4);
-  sz.add(sonne, new T.HemisphereLight(0xfff6f7, 0xb696cd, 0.53));
+  sonne.position.set(-16, 32, 13);
+  r.shadowMap.enabled = true;
+  r.shadowMap.type = T.PCFSoftShadowMap;
+  sonne.castShadow = true;
+  sonne.shadow.mapSize.set(1024,1024);
+  Object.assign(sonne.shadow.camera, {left:-23,right:23,top:23,bottom:-23,near:1,far:80});
+  sonne.shadow.camera.updateProjectionMatrix();
+  sonne.shadow.normalBias = .025;
+  sonne.shadow.bias = -.00035;
+  const saum = new T.DirectionalLight(0xc2eaff, .26);
+  saum.position.set(3, 2, -5);
+  sz.add(sonne, saum, new T.HemisphereLight(0xfff6ff, 0xbd9cdc, .62));
   let welt,
     key,
-    zoom = 1.5,
+    zoom = 2,
+    stufe = 1,
+    schnell = 0,
     letzte = 0,
     langsam = 0;
   function format() {
     cam.aspect = innerWidth / innerHeight;
     cam.updateProjectionMatrix();
-    r.setPixelRatio(Math.min(zoom, devicePixelRatio));
+    r.setPixelRatio(Math.min(zoom, devicePixelRatio, Math.sqrt(2800000 / (innerWidth * innerHeight))));
     r.setSize(innerWidth, innerHeight, false);
   }
   addEventListener("resize", format);
@@ -515,13 +576,35 @@ export function grafik(canvas) {
     new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide }),
   );
   halo.rotation.x = -pi / 2;
-  sz.add(halo);
+  const kontur = new T.Mesh(new T.RingGeometry(.55,.592,36),
+    new T.MeshBasicMaterial({color:0x502542, side:T.DoubleSide}));
+  kontur.rotation.x = -pi / 2;
+  // Die Markierung gehört nur zur eigenen Figur, auch hinter hohen Requisiten.
+  const pfeil = document.createElement("canvas");
+  pfeil.width = pfeil.height = 64;
+  const stift = pfeil.getContext("2d");
+  stift.beginPath();
+  stift.moveTo(7, 13);
+  stift.lineTo(57, 13);
+  stift.lineTo(32, 51);
+  stift.closePath();
+  stift.lineJoin = "round";
+  stift.lineWidth = 8;
+  stift.strokeStyle = "#41203d";
+  stift.stroke();
+  stift.fillStyle = "#ffe54c";
+  stift.fill();
+  const zeiger = new T.Sprite(new T.SpriteMaterial({
+    map: new T.CanvasTexture(pfeil), depthWrite:false, depthTest:false, fog:false,
+  }));
+  zeiger.renderOrder = 20;
+  sz.add(halo, kontur, zeiger);
   const muenzen = new T.InstancedMesh(
     formen[1],
     new T.MeshLambertMaterial({ color: 0xffca21, emissive: 0x9b4710 }),
     100,
   );
-  const konfetti = new T.InstancedMesh(formen[0], new T.MeshBasicMaterial(), 256);
+  const konfetti = new T.InstancedMesh(new T.BoxGeometry(), new T.MeshBasicMaterial(), 256);
   for (let i = 0; i < 256; i++)
     konfetti.setColorAt(i, new T.Color([0xffc431, 0xff6265, 0x4cfbdc, 0xffffff, 0xfd8fcd][i % 5]));
   muenzen.frustumCulled = konfetti.frustumCulled = false;
@@ -561,13 +644,23 @@ export function grafik(canvas) {
     }
     konfetti.instanceMatrix.needsUpdate = true;
   }
-  return (s, id, t, menue, info) => {
-    if (t - letzte > 0.029) langsam++;
-    else langsam = Math.max(0, langsam - 1);
-    if (langsam > 35 && zoom > 0.75) {
-      zoom -= 0.25;
+  return (s, id, t, menue, info, sicht = 0) => {
+    const dt = Math.min(.1, Math.max(.001, t - letzte));
+    langsam = dt > .032 ? langsam + 1 : Math.max(0, langsam - 1);
+    schnell = dt < .021 ? schnell + 1 : 0;
+    if (langsam > 40 && zoom > 1) {
+      zoom = Math.max(1, Math.min(devicePixelRatio,zoom) - .25);
       format();
       langsam = 0;
+    } else if (langsam > 40 && r.shadowMap.enabled) {
+      // Auf schwachen Geräten bleiben die weichen Kontaktschatten erhalten.
+      r.shadowMap.enabled = false;
+      sonne.castShadow = false;
+      langsam = 0;
+    } else if (schnell > 240 && zoom < Math.min(devicePixelRatio,2)) {
+      zoom += .25;
+      format();
+      schnell = 0;
     }
     letzte = t;
     const ich = s.spieler.find((p) => p.id === id) || s.spieler[0];
@@ -581,7 +674,11 @@ export function grafik(canvas) {
       if (welt) {
         sz.remove(welt);
         for (const o of welt.children) {
-          o.dispose();
+          if (o.isInstancedMesh) o.dispose();
+          else {
+            o.geometry.dispose();
+            o.material.map.dispose();
+          }
           if (o.material !== weich) o.material.dispose();
         }
       }
@@ -590,20 +687,29 @@ export function grafik(canvas) {
       sz.add(welt);
       sz.background = new T.Color(welten[n][1]);
       sz.fog = new T.Fog(welten[n][1], 15, 30);
-      sonne.intensity = n === 4 ? 0.34 : 0.56;
+      sonne.intensity = n === 4 ? 0.36 : 0.48;
       focus.set(ich.x, 0, ich.z);
     }
     const folgt = ich.aus ? sucher || ich : ich;
     ziel.set(folgt.x, 0, folgt.z);
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
-    else focus.lerp(ziel, 0.19);
+    else focus.lerp(ziel, 1 - Math.exp(-dt * 13));
     if (menue) {
+      sz.fog.near = 9;
+      sz.fog.far = 20;
       cam.position.set(2.21 + Math.sin(t * 0.3) * 0.6, 3.4, 5.11);
       cam.lookAt(0, cam.aspect > 1 ? 0.7 : 1.08, 0);
     } else {
-      const h = cam.aspect < 0.8 ? 10.9 : 8.6;
-      cam.position.set(focus.x, h, focus.z + h * 0.655);
-      cam.lookAt(focus.x, 0, focus.z);
+      // Mindestbreite im Hochformat, Mindesttiefe im Querformat.
+      const faktor = [1, 1.33, .76][sicht];
+      stufe += (faktor - stufe) * (ruhig.matches ? 1 : 1 - Math.exp(-dt * 10));
+      const d = Math.max(9.4, 7.6 / Math.max(.4, cam.aspect)) * stufe / (2 * Math.tan(pi/9));
+      const winkel = (30 - (stufe - 1) * 22) * pi / 180;
+      const z = focus.z + (cam.aspect < 1 ? .038 : .018) * d;
+      cam.position.set(focus.x, d * Math.cos(winkel), z + d * Math.sin(winkel));
+      cam.lookAt(focus.x, 0, z);
+      sz.fog.near = d * 1.16;
+      sz.fog.far = d * 1.85;
     }
     cam.updateMatrixWorld();
     ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -693,6 +799,16 @@ export function grafik(canvas) {
       }
     }
     halo.visible = !menue && !ich.aus;
+    kontur.visible = halo.visible;
+    kontur.position.copy(halo.position);
+    zeiger.visible = halo.visible && s.phase !== "platz" && !ich.tanz;
+    if (zeiger.visible) {
+      zeiger.position.copy(halo.position);
+      zeiger.position.y = 1.95;
+      const groesse = cam.position.distanceTo(zeiger.position) * .728 / innerHeight;
+      zeiger.position.z -= groesse * 8;
+      zeiger.scale.setScalar(groesse * 22);
+    }
     halo.material.color.set(ich.schutz ? 0x52e9ff : 0xffef76);
     for (const [id, o] of figuren)
       if (!aktiv.has(id)) {

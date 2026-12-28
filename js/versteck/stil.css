@@ -314,7 +314,7 @@ iframe {
   background: radial-gradient(ellipse at center, transparent 50%, #1a274332 100%);
 }
 .nacht #licht {
-  background: radial-gradient(circle, transparent 11%, #150e32b0 39%, #100f29f2 75%);
+  background: radial-gradient(circle, transparent 18%, #24184e77 48%, #100f29de 85%);
 }
 .finale #status {
   background: #8d2e36;
@@ -449,7 +449,7 @@ details select {
 }
 #uhr.knapp i { background:#ff5c4f }
 #bonus {
-  top:42%;
+  top:32%;
   left:50%;
   opacity:0;
   font:clamp(20px,5vw,32px) Titan,system-ui;
@@ -521,3 +521,25 @@ details select {
   -webkit-text-stroke:0;
 }
 @media(prefers-reduced-motion:reduce){#quak svg{animation:none}}
+#sicht {
+  color:#93ffed;
+  font-size:13px;
+  width:74px;
+  padding:0 4px;
+  margin-left:auto;
+}
+header:has(#sicht:not([hidden])) #status {
+  margin-left:auto;
+  font-size:14px;
+  padding:7px 9px;
+}
+@media (max-width:460px) {
+  header { gap:4px }
+  header:has(#sicht:not([hidden])) #heim { font-size:0; width:44px; padding:0 }
+  header:has(#sicht:not([hidden])) #heim::before { content:"‹"; font-size:25px }
+  #toast { font-size:13px; padding:6px 10px }
+}
+@media (max-height:460px) {
+  #toast { top:calc(max(12px,env(safe-area-inset-top)) + 66px); font-size:12px; max-width:50vw; padding:4px 8px }
+  #bonus { font-size:19px }
+}
