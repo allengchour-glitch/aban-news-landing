@@ -25,6 +25,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 SICHER = os.path.join(os.path.dirname(HIER), "dropship", "texte-von-hand", "sicherung.jsonl")
 ENDEN = ('<div class="ls-produktdetails"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>")
+ENDEN_CH = ("<h4>Details</h4>", "<h4>Warum bei LuxeStyle kaufen?</h4>")   # Artikel ab Schweizer Lager haben keinen Faktenblock; ohne diese Marke würden Details, Versandkasten und Warnhinweise mit ersetzt (28.12.2026)
 OHNE = lambda t: re.sub(r"\s+", "", t)
 SCHLOSS = threading.Lock()   # eine Sicherungszeile ist länger als der Schreibpuffer: ohne Schloss mischen sich gleichzeitige Zeilen
 BALKEN = re.compile(r'^\s*<p class="ls-liefer".*?</p>\s*', re.S)
@@ -55,7 +56,7 @@ def neuer_text(alt, z):
     if z.get("kopf"):
         b = BALKEN.match(alt)
         a = b.end() if b else 0
-        k = min([alt.index(e, a) for e in ENDEN if e in alt[a:]] or [len(alt)])
+        k = min([alt.index(e, a) for e in ENDEN if e in alt[a:]] or [alt.index(e, a) for e in ENDEN_CH if e in alt[a:]] or [len(alt)])
         if not z.get("tabelle_weg") and re.search(r"<(?:table|img|iframe|video)\b", alt[a:k], re.I):
             return alt, "Tabelle oder Bild im alten Kopf"
         neu = alt[:a] + (MARKE if MARKE in alt[a:k] else "") + baue(z, fest(alt[a:k], z)) + "\n" + alt[k:]
@@ -166,7 +167,8 @@ def selbsttest():
     ok("Marke im Titel bleibt", marke("LuxeStyle Tasche") == "LuxeStyle Tasche | LuxeStyle CH")
     z = {"id": "1", "kopf": "Neu.", "punkte": ["a"], "wissen": [["SIM", "nötig"]]}
     fakten, kasten, versand = '<div class="ls-produktdetails"><p>F</p></div>', '<div style="background:#f7faf7;">S</div>', "<h3>Versand &amp; Lieferung</h3><p>V</p>"
-    for name, ende in (("Fakten", fakten + kasten), ("Kasten", kasten), ("Versand", versand)):
+    for name, ende in (("Fakten", fakten + kasten), ("Kasten", kasten), ("Versand", versand), ("Schweizer Lager", "<h4>Details</h4><ul><li>M</li></ul><h4>Warum bei LuxeStyle kaufen?</h4>"), ("Schweizer Lager ohne Details", "<h4>Warum bei LuxeStyle kaufen?</h4><p>⚠️</p>"),
+                       ("Faktenblock schlägt altes Details", fakten + "<h4>Details</h4>")):
         t, g = neuer_text("<p>Alt</p><ul><li>x</li></ul>" + ende, z)
         ok(name, not g and "Alt" not in t and t.endswith(ende) and t.startswith("<p>Neu.</p>") and "<li>a</li>" in t and "<strong>SIM:</strong> nötig" in t)
     ok("ohne Ende ganzer Text", neuer_text("<p>Alt</p>", {"kopf": "Neu."})[0].strip() == "<p>Neu.</p>")

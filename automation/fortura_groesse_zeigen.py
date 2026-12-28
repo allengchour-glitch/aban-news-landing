@@ -23,6 +23,7 @@ from fasnacht_anlegen import groesse  # noqa: E402
 FEED = os.environ.get("FORTURA_CSV", "/tmp/fortura_feed.csv")
 LEDGER = os.path.join(os.path.dirname(HIER), "dropship", "_fortura_groesse.tsv")
 SCHARF = os.environ.get("SCHARF") == "1"
+KORREKTUR = {"fortura-CK464276": {"ArtikelTitelDE": "Kleiner Panda Kostüm aus Plüsch für Babys, Grösse 76 cm"}}   # Datenblatt nennt 96 cm bei 6–12 Monaten; Nummer und Alter sagen 76
 PLATZHALTER = {("Title", "Default Title"), ("Titel", "Standard"), ("Titel", "Default Title")}
 IM_TITEL = re.compile(r"\b(?:Gr(?:össe|\.)?\s*)([0-9]{2,3}(?:\s*[/–-]\s*[0-9]{2,3})?|X{0,3}[SML](?:\s*[/–-]\s*(?:X{0,3}L|[SML]))?)\b", re.I)
 
@@ -30,7 +31,11 @@ IM_TITEL = re.compile(r"\b(?:Gr(?:össe|\.)?\s*)([0-9]{2,3}(?:\s*[/–-]\s*[0-9]
 def feed():
     csv.field_size_limit(10 ** 9)
     with open(FEED, encoding="latin-1", newline="") as f:
-        return {"fortura-" + r["ArtNr"]: r for r in csv.DictReader(f, delimiter="|") if r.get("ArtNr")}
+        F = {"fortura-" + r["ArtNr"]: r for r in csv.DictReader(f, delimiter="|") if r.get("ArtNr")}
+    for sku, w in KORREKTUR.items():
+        if sku in F:
+            F[sku].update(w)
+    return F
 
 
 def norm(s):

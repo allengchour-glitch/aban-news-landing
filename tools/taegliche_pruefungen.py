@@ -204,6 +204,7 @@ PRUEFUNGEN = [
     ("SPERREN-LÖSEN-TEST", ["python3", "automation/sperre_loesen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("KOSTUEM-MOTIVE-TEST", ["python3", "automation/kostuem_motive.py", "--selbsttest"], "exit", "--selbsttest"),
     ("GROESSE-SICHTBAR-TEST", ["python3", "automation/fortura_groesse_zeigen.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("GROESSE-ERGAENZEN-TEST", ["python3", "automation/fortura_groesse_ergaenzen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FASNACHT-ANLEGEN-TEST", ["python3", "automation/fasnacht_anlegen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("TITEL-TEXT-SAMMELN-TEST", ["python3", "automation/titel_text_sammeln.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MASSNAHMEN-TEST", ["python3", "automation/massnahmen.py", "--selbsttest"], "exit", "--selbsttest"),

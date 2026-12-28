@@ -53,6 +53,12 @@ def paar(a, b, zeilen=()):
     return f"{a}–{b}" if y - x > 2 else f"{a}/{b}"
 
 
+def einig(zeilen):
+    """Grösse, die mindestens zwei Zeilen des Datenblatts gleich nennen («Grösse XL» in Titel und Zusatz); '' wenn nur eine oder verschiedene. Schlägt ein falsches Grössenfeld (XL mit Feld «S», 28.12.2026)."""
+    L = [m.group(1) for m in (re.search(rf"Gr(?:ö|oe)?(?:sse|\.)\s*({BUCHST}|\d{{2,3}})(?![A-Za-z0-9]|\s*[/-]\s*(?:{BUCHST}|\d))", b) for b in zeilen) if m]
+    return L[0] if len(L) >= 2 and len(set(L)) == 1 else ""
+
+
 def groesse(v):
     """Grösse einer Ausführung in lesbarer Form: «116 cm», «S/M», «1–2 Jahre», «42»; '' wenn es keine gibt. Quelle in dieser Reihenfolge: Artikeltitel («…, Grösse S-M»), Bez1, Bez2, Grössenfeld —
     das Feld ist im Datenblatt bei Doppelgrössen abgeschnitten («S» statt «S-M», «XXL» statt «XXL-XXXL», «48» statt «48-50»)."""
@@ -62,6 +68,12 @@ def groesse(v):
         d = re.search(rf"(?:Gr(?:ö|oe)?(?:sse|\.)\s*|(?<![A-Za-z/-]))({BUCHST})\s*[/-]\s*({BUCHST})(?![A-Za-z/-])", b) or re.search(r"Gr(?:ö|oe)?(?:sse|\.)\s*(\d{2})\s*[/-]\s*(\d{2})(?!\d|\s*cm)", b)
         if d and (not g or re.sub(r"\s", "", g) in (d.group(1), d.group(2), f"{d.group(1)}/{d.group(2)}", f"{d.group(1)}-{d.group(2)}")):
             return paar(d.group(1), d.group(2), zeilen)
+    e = einig(zeilen)
+    if e and g and e != re.sub(r"\s|cm", "", g):
+        g = e
+    if not g:
+        m = re.search(r"Gr(?:ö|oe)?(?:sse|\.)\s*(\d{2,3})\s*cm", zeilen[0])                   # «Einhorn Kostüm aus Plüsch, Grösse 86 cm»
+        g = m.group(1) + " cm" if m else ""
     if not g:                                                                          # «Bordeauxrot, Grösse XL» ohne Eintrag im Grössenfeld
         for b in zeilen:
             m = re.search(rf"Gr(?:ö|oe)?(?:sse|\.)\s*({BUCHST})(?![A-Za-z/-])", b)
@@ -230,7 +242,7 @@ def selbsttest():
         if a != b:
             f.append((n, a, b))
     import subprocess
-    proben = json.load(open(os.path.join(HIER, "data", "fortura_groesse_proben.json"), encoding="utf-8"))      # 60 Schreibweisen aus dem Datenblatt; Zwilling für die Importer in lib/fortura_groesse.mjs
+    proben = json.load(open(os.path.join(HIER, "data", "fortura_groesse_proben.json"), encoding="utf-8"))      # 67 Schreibweisen aus dem Datenblatt; Zwilling für die Importer in lib/fortura_groesse.mjs
     gl("Proben Python", [groesse({"gr": x["GrösseDE"], "titel": x["ArtikelTitelDE"], "bez1": x["Bez1DE"], "bez2": x["Bez2DE"]}) for x in proben], [x["soll"] for x in proben])
     js = subprocess.run(["/opt/node22/bin/node", os.path.join(HIER, "lib", "fortura_groesse.mjs"), "--stdin"], input=json.dumps(proben), capture_output=True, text=True).stdout
     gl("Proben Zwilling (Importer)", json.loads(js or "[]"), [x["soll"] for x in proben])

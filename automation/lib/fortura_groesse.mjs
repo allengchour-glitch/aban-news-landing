@@ -1,4 +1,4 @@
-// Grösse einer Fortura-Zeile in lesbarer Form (28.12.2026) — Zwilling von fasnacht_anlegen.groesse (Python); der Selbsttest von fasnacht_anlegen.py vergleicht beide an 60 Schreibweisen aus dem Datenblatt.
+// Grösse einer Fortura-Zeile in lesbarer Form (28.12.2026) — Zwilling von fasnacht_anlegen.groesse (Python); der Selbsttest von fasnacht_anlegen.py vergleicht beide an 67 Schreibweisen aus dem Datenblatt.
 // Quelle in dieser Reihenfolge: Artikeltitel («…, Grösse S-M»), Bez1DE, Bez2DE, GrösseDE. Das Feld GrösseDE ist bei Doppelgrössen abgeschnitten («S» statt «S-M», «48» statt «48-50»).
 const B = '(?:X{0,3}S|M|X{0,4}L|[2-6]XL)';
 const G = 'Gr(?:ö|oe)?(?:sse|\\.)\\s*';
@@ -14,6 +14,13 @@ function paar(a, b, zeilen = []) {
   return y - x > 2 ? `${a}–${b}` : `${a}/${b}`;                                                       // Schuhspanne «39–42», Konfektion «40/42»
 }
 
+// Grösse, die mindestens zwei Zeilen gleich nennen; schlägt ein falsches Grössenfeld (XL mit Feld «S», 28.12.2026)
+const EINIG = new RegExp(`${G}(${B}|\\d{2,3})(?![A-Za-z0-9]|\\s*[/-]\\s*(?:${B}|\\d))`);
+function einig(zeilen) {
+  const L = zeilen.map((b) => b.match(EINIG)?.[1]).filter(Boolean);
+  return L.length >= 2 && new Set(L).size === 1 ? L[0] : '';
+}
+
 export function groesse(r) {
   let g = String(r['GrösseDE'] || '').trim();
   const zeilen = ['ArtikelTitelDE', 'Bez1DE', 'Bez2DE'].map((k) => String(r[k] || '').replace(/\bSMM\b/g, 'S/M'));
@@ -21,6 +28,9 @@ export function groesse(r) {
     const d = b.match(DOPPEL) || b.match(ZAHLPAAR);
     if (d && (!g || [d[1], d[2], `${d[1]}/${d[2]}`, `${d[1]}-${d[2]}`].includes(g.replace(/\s/g, '')))) return paar(d[1], d[2], zeilen);
   }
+  const e = einig(zeilen);
+  if (e && g && e !== g.replace(/\s|cm/g, '')) g = e;
+  if (!g) { const m = zeilen[0].match(/Gr(?:ö|oe)?(?:sse|\.)\s*(\d{2,3})\s*cm/); g = m ? `${m[1]} cm` : ''; }       // «Einhorn Kostüm aus Plüsch, Grösse 86 cm»
   if (!g) for (const b of zeilen) { const m = b.match(EINZEL); if (m) return m[1]; }
   const b2 = zeilen[2];
   if (!g) { const m = b2.match(/Gr(?:ö|oe)?(?:sse|\.)?\s*(\d{2,3}(?:\s*[/-]\s*\d{2,3})?)/); g = m ? m[1].replace(/ /g, '') : ''; }
