@@ -31,9 +31,9 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=5">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=17"></script>
-<script defer src="/js/arcade-team.js?v=9"></script>
-<script defer src="/js/arcade-hub.js?v=17"></script>
+<script defer src="/js/arcade-presence.js?v=18"></script>
+<script defer src="/js/arcade-team.js?v=10"></script>
+<script defer src="/js/arcade-hub.js?v=18"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
 <style>
 #online{margin:4px 0 14px;padding:14px 16px;border-radius:22px;border:1px solid var(--linie);background:linear-gradient(125deg,#222e50,#181f3a 65%);box-shadow:0 8px 24px #070b1c38}
@@ -101,6 +101,18 @@
   </nav>
   <div id="treffer" hidden><span role="status"></span><button id="reset">Alles anzeigen</button></div>
   <main class="library">
+    <article class="spiel breit" data-spiel="versteck" data-vier data-allein>
+      <a class="bild" href="/versteck.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/versteck.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>
+      <div class="text">
+        <h2>Versteck dich 3D</h2>
+        <p class="wer">Duell · Gruppen bis 12 per Link</p>
+        <p>Welche Palme hat gerade gepfiffen? Versteckt euch als Gegenstände in zwölf Welten.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/versteck.html" data-game-name="Versteck dich 3D">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
     <article class="spiel breit" data-spiel="minigolf" data-allein>
       <a class="bild" href="/minigolf.html" tabindex="-1" aria-hidden="true"><img src="/assets/minigolf/dorfplatz.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>
       <div class="text">

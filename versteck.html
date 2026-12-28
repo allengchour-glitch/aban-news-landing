@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#132e39" />
+    <link rel="icon" href="/assets/arcade/versteck.webp" />
+    <title>Versteck dich 3D · aban Arcade</title>
+    <meta
+      name="description"
+      content="Verwandle dich in eine Palme, einen Koffer oder einen Sessel. Spiele Verstecken in zwölf 3D-Welten mit bis zu zwölf Spielern."
+    />
+    <link rel="stylesheet" href="/js/versteck/stil.css" />
+    <script defer src="/js/vendor/three.min.js"></script>
+    <script defer src="/js/vendor/peerjs.min.js"></script>
+    <script defer src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
+    <script type="module" src="/js/versteck/start.mjs"></script>
+  </head>
+  <body data-menue="eigen">
+    <canvas id="welt" aria-label="3D-Spielfeld"></canvas>
+    <div id="licht"></div>
+    <div id="stand" hidden></div>
+    <div id="namen"></div>
+    <header>
+      <button id="heim" aria-label="Spielauswahl">‹ Arcade</button
+      ><strong id="status" aria-live="polite">Lade Insel …</strong
+      ><button id="mehr" aria-label="Menü">•••</button>
+    </header>
+    <section id="titel" hidden>
+      <h1>Versteck<br /><em>dich!</em><small>3D</small></h1>
+      <div id="start">
+        <button id="gruppe" class="gold">Mit Freunden spielen</button>
+        <div><button id="solo">Solo üben</button><button id="kleid">Mein Look</button></div>
+      </div>
+    </section>
+    <div id="toast" role="status"></div>
+    <footer id="spiel" hidden>
+      <div id="pad"><b></b></div>
+      <div id="aktionen"></div>
+    </footer>
+    <dialog>
+      <form method="dialog"><button aria-label="Schließen">×</button></form>
+      <h2></h2>
+      <div id="inhalt"></div>
+    </dialog>
+    <script>
+      setTimeout(() => {
+        const el = document.getElementById("status");
+        if (el.textContent === "Lade Insel …") el.textContent = "3D lädt nicht. Prüfe WebGL und lade neu.";
+      }, 14000);
+    </script>
+  </body>
+</html>

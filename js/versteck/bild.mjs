@@ -1,0 +1,670 @@
+import { farben, welten, garten, karte, randfeld } from "./runde.mjs";
+const T = THREE,
+  pi = Math.PI,
+  gruppe = () => new T.Group(),
+  holz = 0xa65332,
+  weiss = 0xfff6df,
+  dunkel = 0x28213c,
+  gold = 0xffba25,
+  gruen = 0x2dae71,
+  rot = 0xfa4840;
+const formen = [
+    new T.BoxGeometry(),
+    new T.CylinderGeometry(0.5, 0.5, 1, 16),
+    new T.SphereGeometry(0.5, 14, 10),
+    new T.ConeGeometry(0.5, 1, 10),
+    new T.TorusGeometry(0.37, 0.13, 8, 24),
+  ],
+  mats = new Map();
+function teil(g, typ, c, x, y, z, w, h, d, rz = 0, rx = 0) {
+  if (!mats.has(c)) mats.set(c, new T.MeshLambertMaterial({ color: c }));
+  const o = new T.Mesh(formen[typ], mats.get(c));
+  o.position.set(x, y, z);
+  o.scale.set(w, h, d);
+  o.rotation.set(rx, 0, rz);
+  g.add(o);
+  return o;
+}
+const box = (g, ...a) => teil(g, 0, ...a),
+  rund = (g, ...a) => teil(g, 1, ...a),
+  ball = (g, ...a) => teil(g, 2, ...a),
+  kegel = (g, ...a) => teil(g, 3, ...a),
+  ring = (g, ...a) => teil(g, 4, ...a);
+const schatten = document.createElement("canvas");
+schatten.width = schatten.height = 64;
+const ctx = schatten.getContext("2d"),
+  verlauf = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+verlauf.addColorStop(0, "#21142399");
+verlauf.addColorStop(0.57, "#27112655");
+verlauf.addColorStop(1, "#25112d00");
+ctx.fillStyle = verlauf;
+ctx.fillRect(0, 0, 64, 64);
+const weich = new T.MeshBasicMaterial({
+    map: new T.CanvasTexture(schatten),
+    transparent: true,
+    depthWrite: false,
+  }),
+  boden = new T.PlaneGeometry();
+function schatt(g, r = 1.35) {
+  const o = new T.Mesh(boden, weich);
+  o.rotation.x = -pi / 2;
+  o.position.set(0.035, 0.014, 0.045);
+  o.scale.set(r, r * 0.87, 1);
+  g.add(o);
+}
+function ding(n, c, hut) {
+  const g = gruppe();
+  schatt(g);
+  const paar = [-1, 1];
+  switch (n) {
+    case 0: {
+      for (const i of paar) {
+        ball(g, dunkel, i * 0.134, 0.106, 0.047, 0.235, 0.21, 0.316).name = "schuh";
+        ball(g, weiss, i * 0.134, 0.065, 0.071, 0.244, 0.087, 0.303).name = "sohle";
+        ball(g, c, i * 0.26, 0.37, 0, 0.18, 0.34, 0.2, i * 0.35).name = "arm";
+        ball(g, weiss, i * 0.312, 0.23, 0.045, 0.157, 0.165, 0.19).name = "hand";
+      }
+      ball(g, c, 0, 0.372, 0, 0.54, 0.54, 0.46);
+      ball(g, weiss, 0, 0.38, 0.185, 0.28, 0.31, 0.12);
+      ring(g, 0xff873d, 0, 0.55, 0, 0.56, 0.66, 0.32, 0, pi / 2);
+      ball(g, gold, 0, 0.41, 0.25, 0.12, 0.12, 0.06);
+      ball(g, 0xffce97, 0, 0.86, 0, 0.78, 0.69, 0.72);
+      ball(g, dunkel, 0, 0.864, 0.15, 0.74, 0.52, 0.49);
+      for (const i of paar) {
+        ball(g, weiss, i * 0.136, 0.894, 0.376, 0.089, 0.158, 0.061);
+        ball(g, 0xff8180, i * 0.231, 0.81, 0.329, 0.096, 0.05, 0.028);
+      }
+      ball(g, c, 0, 1.094, -0.055, 0.84, 0.4, 0.8);
+      if (hut === 1) {
+        for (const i of paar) ball(g, c, i * 0.169, 1.369, -0.068, 0.187, 0.59, 0.185, -i * 0.22);
+      } else if (hut === 2) {
+        rund(g, gold, 0, 1.25, 0, 0.48, 0.2, 0.48);
+        for (let i = 0; i < 5; i++)
+          kegel(g, gold, 0.186 * Math.sin(i * 1.257), 1.42, 0.186 * Math.cos(i * 1.257), 0.161, 0.25, 0.164);
+      } else {
+        ball(g, c, 0, 1.088, 0.29, 0.8, 0.109, 0.46);
+        ball(g, gold, 0, 1.31, 0, 0.14, 0.14, 0.14);
+        ball(g, weiss, 0, 1.192, 0.3, 0.203, 0.201, 0.102);
+        ball(g, gold, 0, 1.192, 0.338, 0.152, 0.151, 0.063);
+      }
+      break;
+    }
+    case 1:
+      box(g, holz, 0, 0.19, 0, 0.76, 0.33, 0.72);
+      box(g, 0xe65c36, 0, 0.48, -0.315, 0.86, 0.83, 0.24);
+      box(g, 0xff955c, 0, 0.39, 0.06, 0.82, 0.21, 0.67);
+      for (const i of paar) box(g, 0xee7343, i * 0.365, 0.416, 0, 0.17, 0.46, 0.84);
+      box(g, weiss, 0, 0.61, -0.097, 0.39, 0.34, 0.19, 0.15);
+      break;
+    case 2:
+      rund(g, 0xcb6241, 0, 0.228, 0, 0.53, 0.456, 0.53);
+      rund(g, 0xff9064, 0, 0.405, 0, 0.61, 0.125, 0.61);
+      rund(g, holz, 0, 0.72, 0, 0.115, 0.72, 0.115);
+      for (let i = 0; i < 9; i++) {
+        const a = i * 2.4;
+        ball(
+          g,
+          [0x038566, 0x62ca55, gruen][i % 3],
+          0.218 * Math.cos(a),
+          1 + (i % 3) * 0.125,
+          0.21 * Math.sin(a),
+          0.36,
+          0.69,
+          0.35,
+          -Math.cos(a) * 0.88,
+          Math.sin(a) * 0.88,
+        );
+      }
+      break;
+    case 3:
+      rund(g, holz, 0, 0.05, 0, 0.52, 0.1, 0.52);
+      rund(g, gold, 0, 0.6, 0, 0.07, 1.15, 0.07);
+      kegel(g, 0xffb63d, 0, 1.18, 0, 0.91, 0.69, 0.91);
+      rund(g, weiss, 0, 0.87, 0, 0.87, 0.085, 0.87);
+      break;
+    case 4:
+      ring(g, 0xfc597a, 0, 0.18, 0, 0.96, 0.96, 1, 0, pi / 2);
+      for (const i of paar) box(g, weiss, i * 0.35, 0.18, 0, 0.255, 0.259, 0.156);
+      break;
+    case 5:
+      box(g, 0xf7426c, 0, 0.313, 0, 0.62, 0.625, 0.389);
+      ring(g, holz, 0, 0.664, 0, 0.3, 0.32, 0.25);
+      box(g, gold, 0, 0.308, 0.2, 0.26, 0.26, 0.028, 0.78);
+      break;
+    case 6:
+      rund(g, rot, 0, 0.324, 0, 0.425, 0.643, 0.425);
+      for (const i of paar) rund(g, weiss, 0, 0.32 + i * 0.29, 0, 0.44, 0.07, 0.44);
+      rund(g, gold, 0, 0.343, 0, 0.43, 0.2, 0.43);
+      break;
+    case 7:
+      box(g, 0x253869, 0, 0.442, 0, 0.63, 0.81, 0.422);
+      box(g, dunkel, 0, 0.91, 0, 0.22, 0.164, 0.096);
+      for (const i of paar) {
+        box(g, 0x5274ae, i * 0.18, 0.448, 0.214, 0.065, 0.76, 0.035);
+        ball(g, dunkel, i * 0.22, 0.073, 0, 0.13, 0.144, 0.128);
+      }
+      box(g, gold, 0, 0.6, 0.24, 0.16, 0.136, 0.03, 0.29);
+      break;
+    case 8:
+      box(g, rot, 0, 0.064, 0, 0.667, 0.129, 0.667);
+      kegel(g, 0xff6225, 0, 0.512, 0, 0.54, 0.91, 0.54);
+      kegel(g, weiss, 0, 0.646, 0, 0.414, 0.67, 0.414);
+      kegel(g, rot, 0, 0.748, 0, 0.291, 0.49, 0.29);
+      break;
+    case 9:
+      ball(g, 0x246133, 0, 0.337, 0, 0.792, 0.68, 0.766);
+      for (let i = 0; i < 5; i++) ball(g, 0x82c233, 0, 0.337, 0, 0.812, 0.702, 0.152).rotation.y = i * 0.63;
+      break;
+    case 10:
+      box(g, holz, 0, 0.36, 0, 0.778, 0.72, 0.754);
+      for (const i of paar) box(g, 0xffbd62, 0, 0.359, 0.39, 0.91, 0.099, 0.065, i * 0.744);
+      for (let i = 0; i < 3; i++) box(g, 0xe59741, 0, 0.74, i * 0.26 - 0.26, 0.78, 0.06, 0.225);
+      break;
+    case 11:
+      box(g, holz, 0, 0.411, 0, 0.86, 0.71, 0.51);
+      box(g, dunkel, 0, 0.435, 0.225, 0.739, 0.55, 0.16);
+      box(g, 0x54bed5, 0, 0.45, 0.276, 0.611, 0.4, 0.09);
+      for (const i of paar) rund(g, dunkel, i * 0.136, 0.922, 0, 0.035, 0.5, 0.035, -i * 0.59);
+      break;
+    case 12:
+      rund(g, rot, 0, 0.34, 0, 0.555, 0.65, 0.555);
+      for (let i = 0; i < 10; i++)
+        box(g, weiss, 0.266 * Math.cos(i * 0.628), 0.34, 0.266 * Math.sin(i * 0.628), 0.096, 0.629, 0.094);
+      for (let i = 0; i < 15; i++)
+        ball(
+          g,
+          i % 2 ? weiss : gold,
+          0.225 * Math.cos(i * 2.4),
+          0.69 + 0.07 * (i % 3),
+          0.219 * Math.sin(i * 2.4),
+          0.21,
+          0.24,
+          0.232,
+        );
+      break;
+    case 13:
+      rund(g, holz, 0, 0.381, 0, 0.695, 0.77, 0.695);
+      for (const i of paar) rund(g, dunkel, 0, 0.384 + i * 0.268, 0, 0.72, 0.104, 0.72);
+      break;
+    case 15:
+      ball(g, weiss, 0, 0.33, 0, 0.75, 0.715, 0.75);
+      ball(g, weiss, 0, 0.813, 0, 0.53, 0.51, 0.53);
+      for (const i of paar) ball(g, dunkel, i * 0.098, 0.865, 0.234, 0.064, 0.081, 0.064);
+      kegel(g, 0xff7418, 0, 0.777, 0.338, 0.119, 0.26, 0.119, 0, pi / 2);
+      rund(g, rot, 0, 0.62, 0, 0.497, 0.113, 0.496);
+      rund(g, dunkel, 0, 1.118, 0, 0.42, 0.222, 0.422);
+      rund(g, dunkel, 0, 1.026, 0, 0.58, 0.063, 0.58);
+      break;
+    case 16:
+      rund(g, weiss, 0, 0.62, 0, 0.542, 1, 0.54);
+      kegel(g, rot, 0, 1.32, 0, 0.56, 0.48, 0.56);
+      for (const i of paar) kegel(g, rot, i * 0.29, 0.271, 0, 0.311, 0.58, 0.36, -i * 0.19);
+      ball(g, dunkel, 0, 0.77, 0.258, 0.34, 0.34, 0.085);
+      ball(g, 0x73edff, 0, 0.77, 0.3, 0.264, 0.261, 0.065);
+      break;
+    case 17:
+      box(g, holz, 0, 0.25, 0, 0.811, 0.45, 0.605);
+      rund(g, holz, 0, 0.49, 0, 0.61, 0.806, 0.61, pi / 2);
+      for (const i of paar) {
+        box(g, gold, i * 0.291, 0.24, 0, 0.093, 0.497, 0.635);
+        rund(g, gold, i * 0.291, 0.476, 0, 0.64, 0.096, 0.64, pi / 2);
+      }
+      box(g, gold, 0, 0.42, 0.321, 0.197, 0.22, 0.054);
+      ball(g, dunkel, 0, 0.421, 0.355, 0.066, 0.116, 0.032);
+      break;
+    case 18:
+      rund(g, weiss, 0, 0.45, 0, 0.093, 0.91, 0.092);
+      rund(g, 0xff4785, 0, 0.965, 0, 0.784, 0.198, 0.776, 0, pi / 2);
+      ring(g, weiss, 0, 0.963, 0.104, 0.69, 0.69, 0.297);
+      ball(g, gold, 0, 0.966, 0.126, 0.221, 0.224, 0.075);
+      break;
+    case 19:
+      ball(g, weiss, 0, 0.332, 0, 0.42, 0.67, 0.42);
+      ball(g, 0xd93c50, 0, 0.692, 0, 0.96, 0.53, 0.96);
+      for (let i = 0; i < 6; i++)
+        ball(
+          g,
+          weiss,
+          0.328 * Math.cos((i * pi) / 3),
+          0.883,
+          0.328 * Math.sin((i * pi) / 3),
+          0.159,
+          0.063,
+          0.158,
+        );
+      for (const i of paar) ball(g, dunkel, i * 0.065, 0.31, 0.191, 0.049, 0.139, 0.047);
+      break;
+    case 14:
+      rund(g, holz, 0, 0.42, 0, 0.202, 0.84, 0.199);
+      for (let i = 0; i < 3; i++)
+        kegel(g, [0x146146, gruen, 0x89d649][i], 0, 0.768 + i * 0.361, 0, 1.12 - i * 0.22, 1, 1.13 - i * 0.22);
+      break;
+  }
+  return g;
+}
+// Unbewegliche Teile nach Geometrie bündeln. Auch der Markt bleibt bei wenigen Zeichenaufrufen.
+function bündeln(src) {
+  src.updateMatrixWorld(true);
+  const sammlung = new Map(),
+    g = gruppe();
+  src.traverse((o) => {
+    if (!o.isMesh) return;
+    // In der Nahansicht nur die sichtbaren Inselviertel zeichnen.
+    const pos = o.matrixWorld.elements;
+    const key = [o.geometry.id, Math.floor((pos[12] + 12) / 6), Math.floor((pos[14] + 12) / 6)].join(":");
+    if (!sammlung.has(key)) sammlung.set(key, []);
+    sammlung.get(key).push(o);
+  });
+  for (const teile of sammlung.values()) {
+    const geo = teile[0].geometry;
+    if (!geo.boundingBox) geo.computeBoundingBox();
+    const obj = new T.InstancedMesh(geo, geo === boden ? weich : new T.MeshLambertMaterial(), teile.length);
+    const grenzen = new T.Box3(),
+      teilBox = new T.Box3();
+    obj.userData.grenzen = grenzen;
+    teile.forEach((o, i) => {
+      grenzen.union(teilBox.copy(geo.boundingBox).applyMatrix4(o.matrixWorld));
+      obj.setMatrixAt(i, o.matrixWorld);
+      if (geo !== boden) obj.setColorAt(i, o.material.color);
+    });
+    obj.frustumCulled = false;
+    g.add(obj);
+  }
+  return g;
+}
+function insel(n, platz, haus, menue, radius) {
+  const a = menue ? 8 : radius;
+  const g = gruppe(),
+    [, , rand, grund, akzent] = welten[n],
+    stil = haus?.stil ?? 0;
+  const teppich = [0x148779, 0xca4c75, 0x498de1][stil];
+  box(g, rand, 0, -0.69, 0, 2 * a + 1.2, 1.272, 2 * a + 1.2);
+  for (let x = -a; x <= a; x++)
+    for (let z = -a; z <= a; z++) {
+      let farbe = grund;
+      if (n === 4 && (x === 0 || z === 0)) farbe = 0xb92149;
+      if (n === 3 && (x === 0 || z === 0)) farbe = 0xb7dcba;
+      if (n === 1 && Math.abs(x) === Math.abs(z)) farbe = 0x8bb9dd;
+      if (n === 5 && Math.abs(x) < 3 && Math.abs(z) < 3) farbe = (x + z) % 2 ? 0xe2564e : 0xffe6ac;
+      if (n === 6 && (x % 3 === 0 || z % 3 === 0)) farbe = 0xddb97f;
+      if (n === 7 && !(z % 3)) farbe = 0x8dd2f1;
+      if (n === 8 && !(x % 3)) farbe = 0xac715a;
+      if (n === 9 && !(z % 3)) farbe = 0xd99e5e;
+      if (n === 10 && (x + z) % 2) farbe = 0xffafa9;
+      if (n === 11 && !(x % 3)) farbe = 0x977791;
+      const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
+      box(g, c.getHex(), x, -0.055, z, 0.993, 0.1, 0.993);
+    }
+  for (const { x, z, typ } of karte(n, a).teile) {
+    if (typ > 0) {
+      const o = ding(
+        haus
+          ? [
+              [1, 2, 3, 11],
+              [1, 5, 3, 11],
+              [4, 2, 1, 7],
+            ][stil][(x + z + 16) % 4]
+          : typ,
+      );
+      o.position.set(x, 0, z);
+      g.add(o);
+    } else if (typ === -2) {
+      box(g, 0x15cdd9, x, 0.009, z, 1, 0.034, 1);
+      for (let i = 0; i < 3; i++)
+        box(g, 0x97fffa, x + Math.sin(i + x) * 0.22, 0.032, z + i * 0.24 - 0.3, 0.22, 0.01, 0.033);
+    } else if (typ === -3) {
+      box(g, 0xffc47a, x, 0.52, z, 0.97, 1.04, 0.98);
+      kegel(g, 0xb94826, x, 1.36, z, 1.57, 0.91, 1.57).rotation.y = 0.785;
+      box(g, holz, x, 0.34, z + 0.49, 0.34, 0.68, 0.046);
+    } else {
+      let h = z === -a ? 1.66 : z === a ? 0.37 : 0.69;
+      box(g, rand, x, h / 2, z, 1, h, 1);
+      box(g, weiss, x, h, z, 1, 0.094, 1);
+      if (z === -a && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
+      if (n === 3 && Math.abs(x) < a && Math.abs(z) < a)
+        for (let j = -1; j <= 1; j++)
+          for (const k of [-1, 1])
+            rund(g, k === 1 ? rot : gold, x + j * 0.29, h + 0.212, z + k * 0.237, 0.219, 0.35, 0.219);
+    }
+  }
+  for (let i = -5; i <= 5; i++) {
+    const x = i * 2.82,
+      z = -a - 2.28 - (i % 2),
+      h = 2.89 + Math.sin(i * 7 + n) * 1.82;
+    box(g, i % 2 ? rand : akzent, x, h / 2, z, 2.62, h, 2);
+    for (let k = 0; k < h - 0.56; k++)
+      for (let j = -1; j <= 1; j++)
+        box(g, n === 4 ? gold : weiss, x + j * 0.706, k + 0.43, z + 1.018, 0.381, 0.446, 0.041);
+    if (n === 0 || n === 6 || n === 4) kegel(g, holz, x, h + 0.41, z, 3.56, 1.33, 3.55);
+  }
+  if (n === 0) {
+    for (const x of [-6, -3])
+      for (const z of [-6, -3]) {
+        rund(g, 0xf2ae50, x, 0.008, z, 1.84, 0.012, 1.84);
+        rund(g, 0x18bfc0, x, 0.016, z, 1.68, 0.01, 1.68);
+      }
+  }
+  if (n === 4) {
+    for (let i = 1 - a; i < a; i++)
+      for (const x of [-0.39, 0.39]) {
+        box(g, gold, x, 0.007, i, 0.032, 0.013, 1);
+        box(g, gold, i, 0.007, x, 1, 0.013, 0.032);
+      }
+  }
+  if (n === 1 || n === 3) {
+    for (let x = 1 - a; x < a; x++) box(g, x % 2 ? weiss : akzent, x, 1.21, -a + 0.75, 1, 0.127, 1.1, 0, 0.19);
+  }
+  if (n === 6) {
+    for (const x of [-1, 1])
+      for (const z of [-1, 1]) {
+        if (platz) {
+          rund(g, 0xe6cab1, x * 3, 0.11, z * 3, 1.22, 0.22, 1.22);
+          rund(g, 0x6bdbfc, x * 3, 0.23, z * 3, 0.99, 0.04, 0.99);
+          ball(g, 0x8ff9ff, x * 3, 0.41, z * 3, 0.244, 0.64, 0.244);
+        }
+        for (let i = 0; i < 8; i++) {
+          const blume = x * (0.64 + i * 0.91);
+          ball(g, i % 2 ? weiss : gold, blume, 0.053, z * (a - 0.57), 0.137, 0.14, 0.135);
+        }
+      }
+  }
+  if (n === 2) {
+    for (const x of [-5, 5]) {
+      const flug = gruppe();
+      flug.position.set(x, 1.2, -a - 0.5);
+      flug.rotation.y = x * 0.17;
+      ball(flug, weiss, 0, 0.45, 0, 0.81, 0.77, 4.5);
+      box(flug, 0xed7441, 0, 0.5, 0, 4.88, 0.116, 0.834);
+      ball(flug, 0x1f4066, 0, 0.61, 1.6, 0.555, 0.42, 0.84);
+      box(flug, 0xe54634, 0, 0.98, -1.7, 0.152, 1.13, 0.52);
+      for (const i of [-1, 1]) rund(flug, 0x233446, i * 1.264, 0.282, 0.148, 0.46, 0.86, 0.461, 0, pi / 2);
+      g.add(flug);
+    }
+    box(g, 0x414763, 0, 0.016, 0, 2 * a - 1, 0.017, 1.51);
+    for (let i = 1 - a; i < a; i++) box(g, weiss, i, 0.03, 0, 0.54, 0.015, 0.09);
+  }
+  if (n === 5) {
+    for (let i = 0; i < 21; i++) {
+      const x = (i - 10) * 0.74;
+      kegel(
+        g,
+        [gold, 0xfa5861, 0x42bdbc][i % 3],
+        x,
+        1.87 + Math.cos(x) * 0.348,
+        -a + 0.73,
+        0.42,
+        0.63,
+        0.42,
+        pi,
+      );
+    }
+    ring(g, rot, 1, 3.4, -radius, 7, 7, 0.54);
+    for (let i = 0; i < 12; i++) {
+      const a = (i * pi) / 6;
+      box(g, gold, 1, 3.4, -radius, 0.075, 5.67, 0.08, a);
+      ball(
+        g,
+        i % 2 ? 0x35e6ed : gold,
+        1 + 2.7 * Math.sin(a),
+        3.4 + 2.7 * Math.cos(a),
+        -radius + 0.12,
+        0.67,
+        0.69,
+        0.69,
+      );
+    }
+  }
+  for (const { x, z } of garten) {
+    if (Math.abs(z) >= a) continue;
+    rund(g, dunkel, x, 0.013, z, 0.99, 0.024, 0.99);
+    ring(g, 0x55fafa, x, 0.048, z, 1, 1, 0.24, 0, pi / 2);
+  }
+  if (platz) {
+    if (!haus)
+      for (const x of [-1, 1]) {
+        rund(g, akzent, x, 0.065, 0, 0.8, 0.13, 0.8);
+        kegel(g, gold, x, 0.342, 0, 0.49, 0.49, 0.49);
+      }
+    if (haus) {
+      for (let i = -2; i <= 2; i++) box(g, teppich, i, 0.019, 0, 0.998, 0.03, 3);
+      ring(g, gold, 0, 0.04, 0, 2.1, 2.1, 0.068, 0, pi / 2);
+    }
+  }
+  // Kleine Details zwischen den großen Requisiten.
+  for (let i = 0; i < 125; i++) {
+    const x = (Math.sin(i * 85.17) * 0.48 + Math.cos(i * 3.21) * 0.5) * (a - 1),
+      z = Math.sin(i * 11.63) * (a - 1);
+    if (n === 6 || n === 11) {
+      for (let j = -1; j <= 1; j++)
+        kegel(g, j === 1 ? 0x82c94f : 0x419861, x + j * 0.07, 0.074, z, 0.065, 0.18, 0.062, -j * 0.47);
+      ball(g, i % 2 ? 0xff99c1 : weiss, x, 0.16, z, 0.092, 0.087, 0.104);
+    } else if (n === 7 || n === 8 || n === 9) {
+      ball(g, n === 7 ? weiss : n === 9 ? 0xffedb5 : 0x885045, x, 0.021, z, 0.156, 0.114, 0.142);
+    } else if (i % 3 === 0) box(g, akzent, x, 0.013, z, 0.08, 0.018, 0.08, 0, 0).rotation.y = 0.78;
+  }
+  return bündeln(g);
+}
+export function grafik(canvas) {
+  const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),
+    sz = new T.Scene(),
+    cam = new T.PerspectiveCamera(40, 1, 0.1, 70);
+  const sonne = new T.DirectionalLight(0xffedcf, 0.56);
+  sonne.position.set(-5, 10, 4);
+  sz.add(sonne, new T.HemisphereLight(0xfff6f7, 0xb696cd, 0.53));
+  let welt,
+    key,
+    zoom = 1.5,
+    letzte = 0,
+    langsam = 0;
+  function format() {
+    cam.aspect = innerWidth / innerHeight;
+    cam.updateProjectionMatrix();
+    r.setPixelRatio(Math.min(zoom, devicePixelRatio));
+    r.setSize(innerWidth, innerHeight, false);
+  }
+  addEventListener("resize", format);
+  format();
+  const ausschnitt = new T.Frustum(),
+    matrix = new T.Matrix4();
+  const figuren = new Map(),
+    ziel = new T.Vector3(),
+    focus = new T.Vector3(),
+    effekte = new Map();
+  const halo = new T.Mesh(
+    new T.RingGeometry(0.49, 0.553, 36),
+    new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide }),
+  );
+  halo.rotation.x = -pi / 2;
+  sz.add(halo);
+  const muenzen = new T.InstancedMesh(
+    formen[1],
+    new T.MeshLambertMaterial({ color: 0xffca21, emissive: 0x9b4710 }),
+    100,
+  );
+  const konfetti = new T.InstancedMesh(formen[0], new T.MeshBasicMaterial(), 256);
+  for (let i = 0; i < 256; i++)
+    konfetti.setColorAt(i, new T.Color([0xffc431, 0xff6265, 0x4cfbdc, 0xffffff, 0xfd8fcd][i % 5]));
+  muenzen.frustumCulled = konfetti.frustumCulled = false;
+  sz.add(muenzen, konfetti);
+  const tmp = new T.Object3D();
+  function partikel(s, t, ich) {
+    muenzen.count = 0;
+    konfetti.count = 0;
+    if (s.phase === "jagd")
+      for (const m of s.geld || []) {
+        if (m.weg || Math.abs(m.x - ich.x) > 14 || Math.abs(m.z - ich.z) > 12) continue;
+        tmp.position.set(m.x, 0.45 + 0.096 * Math.sin(4 * t + m.z), m.z);
+        tmp.scale.set(0.41, 0.116, 0.41);
+        tmp.rotation.set(pi / 2 + 0.43, 0, t * 2 + m.x);
+        tmp.updateMatrix();
+        muenzen.setMatrixAt(muenzen.count++, tmp.matrix);
+      }
+    muenzen.instanceMatrix.needsUpdate = true;
+    for (const e of s.effekte) {
+      if (!["treffer", "wechsel", "reingelegt", "gold", "mut", "tunnel", "kopie", "tanz"].includes(e.a))
+        continue;
+      const u = 1 - Math.min(1, e.t);
+      for (let i = 0; i < 19 && konfetti.count < 256; i++) {
+        const a = i * 2.4,
+          r = (0.13 + u) * (0.47 + (i % 5) * 0.27);
+        tmp.position.set(
+          e.x + Math.cos(a) * r,
+          0.17 + (1 - u) * (0.55 + u * (4 + (i % 8))),
+          e.z + Math.sin(a) * r,
+        );
+        tmp.scale.set(0.079 * (1 - u), 0.14 * (1 - u), 0.036);
+        tmp.rotation.set(a + t * 3, a, t * 6);
+        tmp.updateMatrix();
+        konfetti.setMatrixAt(konfetti.count++, tmp.matrix);
+      }
+    }
+    if (s.einsatz > 0 || s.welt === 7) {
+      for (let i = 0; i < 83 && konfetti.count < 256; i++) {
+        tmp.position.set(
+          ich.x + Math.sin(i * 15 + t * 0.22) * 5,
+          6 - ((t * 2.2 + i * 0.729) % 6),
+          ich.z + Math.cos(i * 14.03) * 6,
+        );
+        tmp.rotation.set(i + t, i, t);
+        tmp.scale.set(0.041, 0.081, 0.039);
+        tmp.updateMatrix();
+        konfetti.setMatrixAt(konfetti.count++, tmp.matrix);
+      }
+    }
+    konfetti.instanceMatrix.needsUpdate = true;
+  }
+  return (s, id, t, menue, info) => {
+    if (t - letzte > 0.029) langsam++;
+    else langsam = Math.max(0, langsam - 1);
+    if (langsam > 35 && zoom > 0.75) {
+      zoom -= 0.25;
+      format();
+      langsam = 0;
+    }
+    letzte = t;
+    const ich = s.spieler.find((p) => p.id === id) || s.spieler[0];
+    if (!ich) return;
+    const sucher = s.spieler.find((p) => p.id === s.sucher),
+      wartet = ich === sucher && s.phase === "verstecken";
+    const radius = s.phase === "platz" ? randfeld : s.radius || randfeld,
+      n = s.haus ? 0 : s.welt,
+      k = radius + "-" + n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
+    if (k !== key) {
+      if (welt) {
+        sz.remove(welt);
+        for (const o of welt.children) {
+          o.dispose();
+          if (o.material !== weich) o.material.dispose();
+        }
+      }
+      key = k;
+      welt = insel(n, s.phase === "platz", s.haus, menue, radius);
+      sz.add(welt);
+      sz.background = new T.Color(welten[n][1]);
+      sz.fog = new T.Fog(welten[n][1], 15, 30);
+      sonne.intensity = n === 4 ? 0.34 : 0.56;
+      focus.set(ich.x, 0, ich.z);
+    }
+    const folgt = ich.aus ? sucher || ich : ich;
+    ziel.set(folgt.x, 0, folgt.z);
+    focus.lerp(ziel, 0.19);
+    if (menue) {
+      cam.position.set(2.21 + Math.sin(t * 0.3) * 0.6, 3.4, 5.11);
+      cam.lookAt(0, cam.aspect > 1 ? 0.7 : 1.08, 0);
+    } else {
+      const h = cam.aspect < 0.8 ? 10.9 : 8.6;
+      cam.position.set(focus.x, h, focus.z + h * 0.655);
+      cam.lookAt(focus.x, 0, focus.z);
+    }
+    cam.updateMatrixWorld();
+    ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    for (const o of welt.children) o.visible = ausschnitt.intersectsBox(o.userData.grenzen);
+    const aktiv = new Set();
+    for (const p of [...s.spieler, ...(s.kopien || [])]) {
+      if (!p.dabei || p.aus || (wartet && p !== ich) || (p.schutz && p !== ich && !ich.scan)) continue;
+      aktiv.add(p.id);
+      let o = figuren.get(p.id);
+      const code = [p.form, p.farbe, p.hut].join();
+      if (o?.name !== code) {
+        if (o) sz.remove(o);
+        o = ding(p.form, farben[p.farbe], p.hut);
+        o.name = code;
+        figuren.set(p.id, o);
+        sz.add(o);
+        o.position.set(p.x, 0, p.z);
+      }
+      const laeuft = Math.hypot(o.position.x - p.x, o.position.z - p.z) > 0.026;
+      if (Math.abs(o.position.x - p.x) + Math.abs(o.position.z - p.z) > 3) o.position.set(p.x, 0, p.z);
+      o.position.x += (p.x - o.position.x) * 0.44;
+      o.position.z += (p.z - o.position.z) * 0.44;
+      o.position.y = p.tanz
+        ? 0.29 * Math.abs(Math.sin(t * 8))
+        : laeuft
+          ? 0.086 * Math.abs(Math.sin(t * 12))
+          : 0;
+      if (s.einsatz > 0 && (n === 5 || n === 8))
+        o.position.y += Math.abs(Math.sin(t * (n === 5 ? 6 : 2.5) + p.z * 0.25)) * (n === 5 ? 0.44 : 1.25);
+      if (!p.form) {
+        const beat = Math.sin(t * (p.tanz ? 16 : 11)),
+          lauf = laeuft || p.tanz ? beat : 0;
+        for (const glied of o.children) {
+          const seite = Math.sign(glied.position.x);
+          if (glied.name === "schuh" || glied.name === "sohle")
+            glied.position.z = (glied.name === "schuh" ? 0.047 : 0.071) + seite * lauf * 0.146;
+          if (glied.name === "arm" || glied.name === "hand") {
+            const hand = glied.name === "hand";
+            glied.position.z = (hand ? 0.045 : 0) - seite * lauf * (hand ? 0.16 : 0.09);
+            glied.position.y =
+              (hand ? 0.23 : 0.37) +
+              (p.tanz || (menue && seite < 0) ? (0.5 + 0.047 * Math.sin(t * 8)) * (hand ? 1 : 0.51) : 0);
+          }
+        }
+      }
+      o.rotation.y = p.schreck ? t * 14 : p.tanz ? t * 7 : p.form ? 0 : p.w;
+      o.rotation.z = laeuft ? 0.085 * Math.sin(t * 12) : menue ? 0.067 * Math.sin(t * 3) : 0;
+      o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : 1);
+      if (p === ich) halo.position.set(o.position.x, 0.048, o.position.z);
+      if (!menue && (s.phase === "platz" || p.tanz || (ich.scan && p !== ich))) {
+        const v = ziel.set(p.x, 1.62, p.z).project(cam);
+        const x = ((v.x + 1) * innerWidth) / 2,
+          y = ((1 - v.y) * innerHeight) / 2;
+        if (ich.scan && p !== ich)
+          info(
+            p,
+            Math.min(innerWidth - 25, Math.max(25, x)),
+            Math.min(innerHeight - 176, Math.max(108, y)),
+            Math.ceil(Math.hypot(ich.x - p.x, ich.z - p.z)),
+          );
+        else if (x > 0 && x < innerWidth) info(p, x, y);
+      }
+    }
+    halo.visible = !menue && !ich.aus;
+    halo.material.color.set(ich.schutz ? 0x52e9ff : 0xffef76);
+    for (const [id, o] of figuren)
+      if (!aktiv.has(id)) {
+        sz.remove(o);
+        figuren.delete(id);
+      }
+    for (const e of s.effekte) {
+      if (!["treffer", "fang", "pfiff", "scan", "tunnel"].includes(e.a)) continue;
+      let o = effekte.get(e.uid);
+      if (!o) {
+        o = halo.clone();
+        o.material = halo.material.clone();
+        o.material.color.set(e.a === "treffer" ? 0xff323d : 0xa7fffb);
+        effekte.set(e.uid, o);
+        sz.add(o);
+      }
+      o.position.set(e.x, 0.095, e.z);
+      o.scale.setScalar((1.12 - e.t) * (e.a === "scan" ? 12 : 3));
+    }
+    for (const [uid, o] of effekte)
+      if (!s.effekte.some((e) => e.uid === uid)) {
+        sz.remove(o);
+        o.material.dispose();
+        effekte.delete(uid);
+      }
+    partikel(s, t, folgt);
+    r.render(sz, cam);
+  };
+}
