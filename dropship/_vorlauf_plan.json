@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-27T22:19:09Z",
+ "pruefer_stand": "2026-12-28T00:26:23Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -686,10 +686,10 @@
   "karussell-20270104T2015": {
    "basis_utc": "2027-01-04T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (00:10 UTC)",
-   "letzter_versuch": "2026-12-28T00:10:04Z",
+   "grund": "Vorrat leer (00:25 UTC)",
+   "letzter_versuch": "2026-12-28T00:25:27Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-28T00:10:04Z",
+   "reserviert_um": "2026-12-28T00:25:27Z",
    "status": "offen",
    "termin_utc": "2027-01-04T20:15:00Z",
    "versuche": 0
@@ -3472,7 +3472,7 @@
   "reel_igfb-20270102T1715": {
    "basis_utc": "2027-01-02T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936): Text ab 37.90 ≠ live 38.90–45.90",
    "handle": "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936",
    "handles": [
     "pid:16826243383687",
@@ -3480,14 +3480,11 @@
     "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936"
    ],
    "letzter_versuch": "2026-12-27T22:17:46Z",
-   "mc_ids": [
-    488923873,
-    488923890
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-27T22:17:46Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-02T17:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20270103T1115": {
    "basis_utc": "2027-01-03T11:15:00Z",
@@ -3532,7 +3529,7 @@
   "reel_igfb-20270104T1115": {
    "basis_utc": "2027-01-04T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (elektrisches-gesichtsmassagegerat-mit-display-010560): Text 23.90 ≠ live 26.90–26.90",
    "handle": "elektrisches-gesichtsmassagegerat-mit-display-010560",
    "handles": [
     "elektrisches-gesichtsmassagegerat-mit-display",
@@ -3540,13 +3537,11 @@
     "pid:16826204258695"
    ],
    "letzter_versuch": "2026-12-27T21:46:11Z",
-   "mc_ids": [
-    488873420
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-27T21:46:11Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-04T11:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20270104T1715": {
    "basis_utc": "2027-01-04T17:15:00Z",
@@ -5215,7 +5210,7 @@
   "tiktok-20270104T0705": {
    "basis_utc": "2027-01-04T07:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (baby-strampler-mit-blumenstickerei-aus-baumwol-765760): Text 16.90 ≠ live 18.90–18.90",
    "handle": "baby-strampler-mit-blumenstickerei-aus-baumwol-765760",
    "handles": [
     "baby-strampler-mit-blumenstickerei-aus-baumwol",
@@ -5223,13 +5218,11 @@
     "pid:16825958957447"
    ],
    "letzter_versuch": "2026-12-27T21:45:30Z",
-   "mc_ids": [
-    488872711
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-27T21:45:30Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-04T07:05:00Z",
-   "versuche": 2
+   "versuche": 0
   },
   "tiktok-20270104T1205": {
    "basis_utc": "2027-01-04T12:05:00Z",
@@ -6226,6 +6219,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-28T00:10:13Z",
+ "stand": "2026-12-28T00:26:25Z",
  "version": 1
 }
