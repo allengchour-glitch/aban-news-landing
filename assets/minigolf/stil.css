@@ -169,3 +169,14 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
  #pult #karte{font-size:12px;padding-inline:5px}
  #pult #tipp{font-size:12px}
 }
+.bahnpreis{text-align:center;border-radius:18px;padding:8px;background:#062e2a}
+.bahnpreis p{margin:3px 0;color:#ffedbd;font-weight:800}
+.bahnpreis p:last-child{font-size:14px;color:#d4f2df}
+.bahnpreis span{display:inline-block;color:#9dbcb2;font:36px/1.2 system-ui;padding:0 4px}
+.bahnpreis span:nth-child(2){font-size:46px;animation-delay:.12s}
+.bahnpreis span:nth-child(3){animation-delay:.24s}
+.bahnpreis .verdient{color:#ffcf5d;text-shadow:0 3px 0 #ae6618}
+@media(prefers-reduced-motion:no-preference){
+ .verdient{animation:stern .38s cubic-bezier(.2,1.65,.5,1) backwards}
+ @keyframes stern{from{transform:scale(.1) rotate(-36deg);opacity:0}}
+}

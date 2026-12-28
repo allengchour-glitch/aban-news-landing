@@ -125,14 +125,41 @@ function wertung(){
  }
  row(t.createTHead(),['Bahn','Par',...namen.map(kurzname)]);
  const tb=t.createTBody();
- bahnen.forEach((b,i)=>row(tb,[i+1,b.par,...(punkte[i]||(stand.nr===i?stand.balls.map(p=>p.zahl||'–'):namen.map(()=>'–')))]));
+ bahnen.slice(0,stand.nr+1).forEach((b,i)=>row(tb,[i+1,b.par,...(punkte[i]||(stand.nr===i?stand.balls.map(p=>p.zahl||'–'):namen.map(()=>'–')))]));
  row(t.createTFoot(),['Σ',bahnen.slice(0,stand.nr+1).reduce((v,b)=>v+b.par,0),...namen.map((_,i)=>zwischenstand(i))]);
  return t;
 }
 $('karte').onclick=()=>zeige('Deine Runde',wertung(),knopf('Weiterspielen',()=>{},true),knopf(team?'Zum Spieleraum':'Runde verlassen',()=>zeige('Runde verlassen?',text('Der Zwischenstand geht verloren.'),knopf('Weiterspielen',()=>{},true),knopf('Verlassen',zurueck))));
+function bahnpreis(){
+ const b=bahn(),ich=raum?platz:0,p=stand.balls[ich];
+ const anzahl=p.loch?1+Number(p.zahl<=b.par)+Number(p.zahl<b.par):0;
+ const panel=document.createElement('div');
+ panel.className='bahnpreis';
+ if(namen.length>1){
+  const min=Math.min(...stand.balls.map(k=>k.loch?k.zahl:Infinity));
+  const sieger=namen.filter((_,i)=>stand.balls[i].loch&&stand.balls[i].zahl===min);
+  panel.append(text(!sieger.length?'Schlaglimit erreicht':sieger.length===1?sieger[0]+' gewinnt die Bahn':'Bahn unentschieden'));
+  if(!raum)return panel;
+ }
+ const sterne=document.createElement('div');
+ sterne.setAttribute('aria-label',anzahl+' von 3 Sternen');
+ for(let j=0;j<3;j++){
+  const stern=document.createElement('span');
+  stern.textContent=j<anzahl?'★':'☆';
+  if(j<anzahl)stern.className='verdient';
+  sterne.append(stern);
+ }
+ const key=best+'.bahn.'+b.nr,alt=Number(lies(key))||Infinity;
+ if(p.loch&&p.zahl<alt)merke(key,String(p.zahl));
+ const rekord=p.loch&&p.zahl<alt&&Number.isFinite(alt);
+ const ziel=anzahl===3?(p.zahl===1?'Hole-in-one!':'Unter Par!'):anzahl===2?'Unter Par für 3 Sterne':anzahl===1?'Par für 2 Sterne':'Einlochen für 1 Stern';
+ const wert=p.loch?Math.min(alt,p.zahl):alt;
+ panel.append(sterne,text(rekord?'Neuer Bahnrekord!':ziel),text(p.zahl+' '+(p.zahl===1?'Schlag':'Schläge')+' · Par '+b.par+(Number.isFinite(wert)?' · Bestwert '+wert:'')));
+ return panel;
+}
 function ergebnis(){
  const fertig=punkte.length===bahnen.length;
- let titel='Bahn '+(stand.nr+1)+' geschafft',teil=[];
+ let titel='Bahn '+(stand.nr+1)+' · '+bahn().name,teil=[bahnpreis()];
  if(fertig){
   const total=namen.map((_,i)=>summe(i)),min=Math.min(...total),sieger=namen.filter((_,i)=>total[i]===min);
   titel=namen.length===1?'Tour geschafft':sieger.length===1?sieger[0]+' gewinnt!':'Gleichstand!';
@@ -146,6 +173,10 @@ function ergebnis(){
   else{naechste(stand.nr+1);sync()}
  },true));
  else teil.push(text('Der Gastgeber startet die nächste Runde.'));
+ if(namen.length===1)teil.push(knopf('Bahn neu spielen · Ergebnis ersetzen',()=>{
+  punkte.length=stand.nr;
+  naechste(stand.nr);
+ }));
  zeige(titel,...teil,wertung(),knopf(team?'Zur Spielauswahl':'Zum Start',zurueck));
 }
 fenster.oncancel=e=>{if(aktiv&&ende())e.preventDefault()};
