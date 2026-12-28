@@ -3963,3 +3963,7 @@ gid://shopify/Product/16617716318599	ok	Smartwatch für Senioren mit GPS & Video
 gid://shopify/Product/16743484129671	ok	Flache LED-Bodenleuchte für den Garten, rund
 gid://shopify/Product/16769094779271	ok	LED-Panel mit rotem, gelbem und blauem Licht, vier Modelle
 gid://shopify/Product/16769674576263	ok	Smartwatch mit Schrittzähler und Bluetooth
+gid://shopify/Product/16778006593927	ok	Mini-Beamer mit elektronischem Fokus · 150 ANSI
+gid://shopify/Product/16826252165511	ok	Elektrisches Gesichtsmassagegerät mit zwei Massagekugeln
+gid://shopify/Product/16826763673991	ok	Kamerarucksack mit gepolsterten Fächern, Nylon
+gid://shopify/Product/15449129058689	ok	M3H HD Motorrad-DVR Anti-Shake Kamera
