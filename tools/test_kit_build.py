@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -856,6 +857,52 @@ class DeploySperreTest(unittest.TestCase):
         marker = "# Seitensuche-Index"
         self.assertIn(marker, source)
         return source.split(marker, 1)[0] + "\nprintf WEITER > weiter\n"
+
+    def test_hauptseite_braucht_pakete_vor_dem_austausch(self):
+        workflow = (ROOT / ".github/workflows/cf-deploy-mainsite.yml").read_text()
+        [befehl] = [zeile.strip()[5:] for zeile in workflow.splitlines()
+                    if zeile.strip().startswith("run: bash build-pages.sh")]
+        for ziel, args, extra in (
+            ("Direktupload", shlex.split(befehl), {}),
+            ("Pages", ["bash", "build-pages.sh"], {"CF_PAGES_BRANCH": "main"}),
+        ):
+            with self.subTest(ziel=ziel), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "build-pages.sh").write_text(self.prefix())
+                (root / "automation").mkdir()
+                (root / "automation/build_kit_zips.py").write_text("pass")
+                (root / "_site").mkdir()
+                alt = root / "_site/stand"
+                alt.write_text("alt")
+                for salt in (None, "", " \t ", "nur-demo"):
+                    env = {"PATH": os.environ["PATH"], **extra}
+                    if salt is not None:
+                        env["DOWNLOAD_SALT"] = salt
+                    lauf = subprocess.run(args, cwd=root, env=env, capture_output=True, timeout=10)
+                    bereit = salt == "nur-demo"
+                    self.assertEqual(lauf.returncode == 0, bereit)
+                    self.assertEqual((root / "weiter").exists(), bereit)
+                    self.assertEqual(alt.exists(), not bereit)
+                    self.assertNotIn(b"nur-demo", lauf.stdout + lauf.stderr)
+
+    def test_vorschau_kopiert_keine_alten_kit_dateien(self):
+        text = (ROOT / "build-pages.sh").read_text()
+        kopieren = text[text.index("# Portabel"):text.index("# Pflicht-Checks")]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paket = root / "downloads/kits/demo.zip"
+            paket.parent.mkdir(parents=True)
+            paket.write_bytes(b"DEMO")
+            (root / "shop.html").touch()
+            for salt in ("nur-demo", ""):
+                env = {"PATH": os.environ["PATH"], "DOWNLOAD_SALT": salt, "CF_PAGES_BRANCH": "vorschau"}
+                (root / "_site").mkdir(exist_ok=True)
+                subprocess.run(["bash", "-euo", "pipefail", "-c", kopieren],
+                               cwd=root, env=env, check=True, capture_output=True, timeout=10)
+                self.assertTrue((root / "_site/shop.html").is_file())
+                self.assertEqual((root / "_site/downloads/kits/demo.zip").is_file(), bool(salt))
+                self.assertEqual(paket.read_bytes(), b"DEMO")
+                shutil.rmtree(root / "_site")
 
     def test_shell_darf_einen_fehlgeschlagenen_paketbau_nicht_verschlucken(self):
         with tempfile.TemporaryDirectory() as tmp:

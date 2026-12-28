@@ -12,6 +12,20 @@
 #   Build output directory:   _site
 set -euo pipefail
 
+# Der Direktupload veröffentlicht immer auf main, auch bei einem Handstart.
+# Beim Git-Build setzt Cloudflare selbst den Zielzweig. Vor jeder Änderung
+# an _site abbrechen, wenn die geschützten Downloads nicht gebaut werden können.
+if [[ $# -gt 1 || ( $# -eq 1 && $1 != --produktion ) ]]; then
+  echo "Aufruf: bash build-pages.sh [--produktion]" >&2
+  exit 2
+fi
+if [[ ${1:-} == --produktion || ${CF_PAGES_BRANCH:-} == main ]]; then
+  if [[ ! ${DOWNLOAD_SALT:-} =~ [^[:space:]] ]]; then
+    echo "Hauptseite gestoppt. DOWNLOAD_SALT fehlt. Vor dem Wiederanlauf die vorhandene Konfiguration prüfen." >&2
+    exit 1
+  fi
+fi
+
 python3 tools/gen_markets_mini.py || true
 
 rm -rf _site
@@ -20,7 +34,7 @@ mkdir -p _site
 # Geschützte Kit-ZIPs aus DOWNLOAD_SALT (Cloudflare-Pages-Env) bauen →
 # downloads/kits/<sha256(slug:salt)[:24]>.zip, exakt wie kit-download.js sie ausliefert.
 # So funktioniert der Kauf-Download mit JEDEM dauerhaften Salt, ganz ohne GitHub Actions.
-# Ohne Salt weiterhin no-op; mit Salt darf ein unvollständiger Kit-Satz nicht live.
+# Nur die Vorschau darf ohne geschützte Pakete gebaut werden.
 if command -v python3 >/dev/null 2>&1; then
   # Wie bei der privaten Lieferprüfung nur mit den Projektmodulen und der
   # Standardbibliothek bauen. Eine fehlende Pflichtdatei stoppt vor dem Kopieren.
@@ -94,7 +108,13 @@ fi
 ( command -v python3 >/dev/null 2>&1 && python3 tools/build_feed.py ) || echo "build_feed übersprungen"
 
 # Portabel (kein rsync nötig): mit tar kopieren und dabei ausschließen.
+# Bei einer Vorschau ohne Schlüssel könnten noch ZIPs vom letzten Bau vorliegen.
+kit_filter=()
+if [[ -z ${DOWNLOAD_SALT:-} ]]; then
+  kit_filter=(--exclude='./downloads/kits')
+fi
 tar -cf - \
+  "${kit_filter[@]}" \
   --exclude='./.git' \
   --exclude='./.github' \
   --exclude='./_site' \

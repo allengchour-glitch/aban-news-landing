@@ -88,6 +88,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Paketprüfung vor Veröffentlichung
+
+GEMESSEN am 28.12.2026 im lokalen Wiederanlauf. Bei fehlendem Schlüssel
+stoppt der Hauptseitenbau vor dem Austausch. Die 52 bisherigen ZIPs
+blieben bytegleich. Die Vorschau ohne Schlüssel enthält keine Pakete.
+Siehe [Prüfung und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#hauptseite-nur-mit-geprüften-downloadpaketen).
+
 ## Codex · Textprodukte im deutschen Shop
 
 GEMESSEN am 27.12.2026 im lokalen Paketbau. 41 Prompts und 16 Vorlagen

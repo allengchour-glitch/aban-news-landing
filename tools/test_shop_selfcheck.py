@@ -322,6 +322,7 @@ class LieferTest(unittest.TestCase):
                 self.pruefe(0)
 
     def test_vorschau_ohne_pakete_prueft_trotzdem_die_kaufkarten(self):
+        self.pruefe(1, salt='')  # Aus einer früheren Ausgabe übernommene Pakete.
         for paket in self.pakete.values():
             paket.unlink()
         self.pruefe(0, salt='')
