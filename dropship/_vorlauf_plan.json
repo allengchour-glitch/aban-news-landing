@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-28T08:40:43Z",
+ "pruefer_stand": "2026-12-28T10:45:13Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2105,20 +2105,18 @@
   "pin-20261229T1840": {
    "basis_utc": "2026-12-29T18:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Produkt kugelhantel-aus-gusseisen-10-kg-150848 nicht kaufbar/nicht veröffentlicht",
    "handle": "",
    "handles": [
     "kugelhantel-aus-gusseisen-10-kg",
     "pid:16815050621319"
    ],
    "letzter_versuch": "2026-12-22T01:03:10Z",
-   "mc_ids": [
-    479612733
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T01:03:10Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-29T18:40:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20261229T2050": {
    "basis_utc": "2026-12-29T20:50:00Z",
@@ -6231,6 +6229,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-28T10:29:17Z",
+ "stand": "2026-12-28T10:45:13Z",
  "version": 1
 }
