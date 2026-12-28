@@ -4,7 +4,7 @@
 Eine Zeile JSON je Fall in dropship/handentscheide/faelle.jsonl:
   {"id", "grund", "entwurf": ["marken-faelschung-nicht-live"]}             ganzer Artikel vom Netz (Tag endet auf -nicht-live, damit ihn nichts wiederbelebt)
   {"id", "grund", "weg": ["Wert der Ausführung", ..]}                      nur diese Ausführungen entfernen, samt ihren Bildern, die keine andere Ausführung braucht
-Schranken: nie bei offener Bestellung auf der Ausführung, nie alle Ausführungen, nie ab 100 Ausführungen (Liste wäre unvollständig), Sicherung vor dem Löschen, Rücklesen danach. Zweiter Lauf = «schon so».
+Schranken: nie bei offener Bestellung auf der Ausführung, nie alle Ausführungen, alle Seiten der Ausführungsliste gelesen, Sicherung vor dem Löschen, Rücklesen danach. Zweiter Lauf = «schon so».
     python3 automation/handentscheide.py --selbsttest
     python3 automation/handentscheide.py [ID ..]             # Probelauf
     SCHARF=1 python3 automation/handentscheide.py [ID ..]    # vollstrecken
@@ -18,7 +18,20 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 D = os.path.join(os.path.dirname(HIER), "dropship", "handentscheide")
 G = "gid://shopify/Product/"
-FRAGE = "query($i:ID!){product(id:$i){id title status tags variants(first:100){nodes{id title sku price selectedOptions{name value} media(first:3){nodes{id}}}}}}"
+FRAGE = "query($i:ID!,$c:String){product(id:$i){id title status tags variants(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{id title sku price selectedOptions{name value} media(first:3){nodes{id}}}}}}"
+
+
+def lesen(gql, gid):
+    """Artikel mit ALLEN Ausführungen (Shopify gibt höchstens 100 je Seite)."""
+    p, c, V = None, None, []
+    while True:
+        q = gql(FRAGE, {"i": gid, "c": c})["product"]
+        if not q:
+            return None
+        p = p or q; V += q["variants"]["nodes"]; s = q["variants"].get("pageInfo") or {}
+        if not s.get("hasNextPage"):
+            return {**p, "variants": {"nodes": V}}
+        c = s["endCursor"]
 
 
 def plan(p, z, offen=()):
@@ -35,8 +48,6 @@ def plan(p, z, offen=()):
         return "schon", "keine der Ausführungen mehr da"
     if len(x) == len(V):
         return "halt", "alle Ausführungen betroffen → Entwurf statt Entfernen"
-    if len(V) >= 100:
-        return "halt", "100 oder mehr Ausführungen"
     ids, skus = {v["id"] for v in x}, {(v["sku"] or "").upper() for v in x} - {""}
     if any(o.get("vid") in ids or (o.get("sku") or "").upper() in skus for o in offen):
         return "halt", "offene Bestellung auf einer der Ausführungen"
@@ -48,7 +59,7 @@ def lauf(faelle, gql, offene, entwurf, scharf, sicher, melde=print):
     n = {}
     offen = offene() if any(z.get("weg") for z in faelle) else []
     for z in faelle:
-        i = str(z["id"]).split("/")[-1]; p = gql(FRAGE, {"i": G + i})["product"]; was, e = plan(p, z, offen)
+        i = str(z["id"]).split("/")[-1]; p = lesen(gql, G + i); was, e = plan(p, z, offen)
         n[was] = n.get(was, 0) + 1
         if was != "schon":
             melde(f"  {was:8} {i} {(p or {}).get('title', '')[:50]} | {z['grund'][:90]} | " + (f"{len(e['varianten'])} Ausführungen weg, {len(e['bilder'])} Bilder, {e['rest']} bleiben" if was == "weg" else str(e)))
@@ -62,7 +73,7 @@ def lauf(faelle, gql, offene, entwurf, scharf, sicher, melde=print):
             r = gql("mutation($p:ID!,$v:[ID!]!){productVariantsBulkDelete(productId:$p,variantsIds:$v){userErrors{message}}}", {"p": p["id"], "v": [v["id"] for v in e["varianten"]]})["productVariantsBulkDelete"]["userErrors"]
             if e["bilder"] and not r:
                 gql("mutation($p:ID!,$m:[ID!]!){productDeleteMedia(productId:$p,mediaIds:$m){deletedMediaIds mediaUserErrors{message}}}", {"p": p["id"], "m": e["bilder"]})
-            q = gql(FRAGE, {"i": G + i})["product"]; ok, w = not r and len(q["variants"]["nodes"]) == e["rest"], r or f"{len(q['variants']['nodes'])} übrig"
+            q = lesen(gql, G + i); ok, w = not r and len(q["variants"]["nodes"]) == e["rest"], r or f"{len(q['variants']['nodes'])} übrig"
         if not ok:
             n["Fehler"] = n.get("Fehler", 0) + 1; melde(f"    ⚠️ {w}")
     return n
@@ -79,7 +90,9 @@ def selbsttest():
     w, e = plan(P(A, B, C), {"weg": ["Blau"]})
     ok("eine weg, geteiltes Bild bleibt", w == "weg" and [x["id"] for x in e["varianten"]] == ["b"] and e["bilder"] == ["m2"] and e["rest"] == 2)
     ok("alle weg hält an", plan(P(A, B), {"weg": ["Rot", "Blau"]})[0] == "halt")
-    ok("100 Ausführungen halten an", plan(P(*[v(str(k), str(k)) for k in range(100)]), {"weg": ["5"]})[0] == "halt")
+    S = [{**P(*[v(str(k), str(k)) for k in range(100)])}, {**P(v("100", "100"), v("101", "101"))}]
+    S[0]["variants"] = {**S[0]["variants"], "pageInfo": {"hasNextPage": True, "endCursor": "x"}}
+    ok("alle Seiten gelesen", len(lesen(lambda q, x: {"product": S[1 if x["c"] == "x" else 0]}, "g")["variants"]["nodes"]) == 102)
     ok("offene Bestellung (Variante)", plan(P(A, B), {"weg": ["Rot"]}, [{"vid": "a", "sku": None}])[0] == "halt")
     ok("offene Bestellung (SKU)", plan(P(A, B), {"weg": ["Rot"]}, [{"vid": "z", "sku": "cj1"}])[0] == "halt")
     ok("leere SKU ist kein Treffer", plan(P(v("a", "Rot"), B), {"weg": ["Rot"]}, [{"vid": "z", "sku": ""}])[0] == "weg")

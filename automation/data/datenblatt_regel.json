@@ -426,6 +426,38 @@
    "nicht_name": [
     "\\bsoft[- ]?gel[- ](?:\\w+ )?tips\\b|\\bgel ?(?:pad|pillow|cushion|gloves?|socks?)\\b"
    ]
+  },
+  {
+   "n": "kontaktlinse",
+   "grund": "Kontaktlinsen, auch farbige ohne Stärke: Medizinprodukt, ohne CE-Beleg und Anpassung nicht verkäuflich (MepV)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:contact|circle|cosmetic|scleral) lens(?:es)?\\b",
+     "\\bcolou?r(?:ed)? lens(?:es)? for eyes?\\b",
+     "美瞳|隐形眼镜",
+     "kontaktlinse|(?:tages|monats|jahres|farb)linse"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:case|box|container|holder|remover|tweezers|cleaner|washer|inserter|applicator|storage|organizer)\\b|盒|清洗|behälter|etui|reiniger|pinzette|aufbewahrung"
+   ]
+  },
+  {
+   "n": "haarfarbe",
+   "grund": "Dauerhafte Haarfarbe: Oxidationsfarben brauchen Warnhinweise und Inhaltsstoffe in einer Amtssprache (VKos)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bhair (?:dye|dyeing|colou?ring)\\b",
+     "\\bhair colou?r (?:cream|paste|shampoo|gel|kit)\\b",
+     "染发(?:剂|膏|霜)",
+     "haarfarbe|haarfärbe(?:mittel|creme|shampoo)"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:chalk|comb|brush|bowl|mixing|wax|spray|temporary|disposable|one-?time|washable|pen|crayon|clips?|foil|cape|cap|wig|extensions?|gloves|powder|mascara|bottle|stick)\\b|kreide|kamm|pinsel|schüssel|auswaschbar|einweg|perücke|一次性|梳|刷|碗"
+   ]
   }
  ],
  "kanarien": [
@@ -1928,6 +1960,114 @@
    "",
    null,
    "echt (28.12.)"
+  ],
+  [
+   "Mini Series Daily Color Contact Lenses",
+   "",
+   "kontaktlinse",
+   "echt 16791412179335 (28.12. b)"
+  ],
+  [
+   "Natural Colored Lenses For Eyes Yearly",
+   "",
+   "kontaktlinse",
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Beauty Pupil Set | [\"美瞳大直径\"]",
+   "",
+   "kontaktlinse",
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Tageslinsen farbig, 14,1–14,2 mm",
+   "",
+   "kontaktlinse",
+   "echt 16791412179335 (28.12. b)"
+  ],
+  [
+   "Contact Lens Case With Mirror",
+   "",
+   null,
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Electric Contact Lens Cleaner Ultrasonic",
+   "",
+   null,
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Camera Lens Filter",
+   "",
+   null,
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Ammonia-free Hair Color Paste Monochrome Paste Cover White Hair Multi-segment Color One-step Black Tea Gray Blue Black Hair Dye",
+   "",
+   "haarfarbe",
+   "echt 15506223530369 (28.12. b)"
+  ],
+  [
+   "Plant Extract Hair Colour Cream",
+   "",
+   "haarfarbe",
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Household Black Cover | [\"染发膏植物\"]",
+   "",
+   "haarfarbe",
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Ammoniakfreie Haarfarbe für Grauabdeckung",
+   "",
+   "haarfarbe",
+   "echt 15506223530369 (28.12. b)"
+  ],
+  [
+   "Hair Dye Comb And Bowl Set",
+   "",
+   null,
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Temporary Hair Color Wax",
+   "",
+   null,
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Haarkreide-Kämme in 10 Farben",
+   "",
+   null,
+   "gebaut (28.12. b)"
+  ],
+  [
+   "8-Farben Einweg Haarfarbe & Puder-Set",
+   "",
+   null,
+   "echt 15520410272129 (28.12. b)"
+  ],
+  [
+   "Makeup Mirror With Light",
+   "suitable for putting in contact lenses",
+   null,
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Long Lasting Natural Black Hair Dye 100ml",
+   "",
+   "haarfarbe",
+   "gebaut (28.12. b)"
+  ],
+  [
+   "Waterproof Salon Apron Black",
+   "protects your clothes during hair dye",
+   null,
+   "gebaut (28.12. b)"
   ]
  ]
 }
