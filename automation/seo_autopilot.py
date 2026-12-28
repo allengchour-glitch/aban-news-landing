@@ -65,11 +65,24 @@ GUT = re.compile(r"waschbar|orthopäd|test|vergleich|welche|wie|kaufen|für |gr�
 
 
 # ---------------------------------------------------------------- Werkzeuge
+DROSSEL_RUNDEN = 60
+
+
+def _drossel_pause(j):
+    """Sekunden bis wieder genug Punkte im Eimer sind (aus throttleStatus); ohne Angabe 12, nie mehr als 30."""
+    k = (j.get("extensions") or {}).get("cost") or {}; s = k.get("throttleStatus") or {}
+    try: fehlt, rate = max(float(k.get("requestedQueryCost") or 0), 600.0) - float(s.get("currentlyAvailable") or 0), float(s.get("restoreRate") or 0)
+    except (TypeError, ValueError): return 12.0
+    return min(30.0, fehlt / rate + 0.5) if fehlt > 0 and rate > 0 else 12.0
+
+
 def gql(q, v=None, versuche=12):   # 01.12.2026: 8 → 12 (≈ 90 s → ≈ 210 s Geduld): Such-Boosts, Kategorien u. a. starben morgens (07–11 UTC) an «Throttled»,
     # weil Preislauf, Importer und Wächter den Eimer gemeinsam leeren; eine abgewiesene Anfrage kostet keine Punkte, Warten schadet also nichts.
     tok = (os.environ.get("SHOPIFY_ADMIN_TOKEN") or open("/tmp/cj_shop_token.txt").read()).strip()
-    letzter = ""
-    for a in range(versuche):
+    # 28.12.2026: Eine Drosselung ist kein Fehler. Sie zählt nicht als Versuch, sondern wartet, bis der gemeinsame Eimer wieder reicht (höchstens 60 Runden ≈ 15 Min.).
+    # ANLASS: Nach dem Neustart 20:12 UTC starben Einzelentscheide nach 12 Versuchen an «Throttled», obwohl jede abgewiesene Anfrage gratis ist; 48 Skripte nutzen diesen Helfer.
+    letzter, a, drossel = "", 0, 0
+    while a < versuche:
         try:
             r = urllib.request.Request(URL, data=json.dumps({"query": q, "variables": v or {}}).encode(),
                                        headers={"X-Shopify-Access-Token": tok, "Content-Type": "application/json"})
@@ -78,10 +91,15 @@ def gql(q, v=None, versuche=12):   # 01.12.2026: 8 → 12 (≈ 90 s → ≈ 210 
             if j.get("data") is not None and not j.get("errors"):
                 return j["data"]
             letzter = json.dumps(j.get("errors"))[:200]
+            if "THROTTLED" in letzter and drossel < DROSSEL_RUNDEN:
+                drossel += 1; time.sleep(_drossel_pause(j)); continue
         except Exception as e:
             letzter = f"{type(e).__name__}: {str(e)[:150]}"
-        if a + 1 < versuche:
-            time.sleep(4 + 3 * a)
+            if getattr(e, "code", 0) == 429 and drossel < DROSSEL_RUNDEN:
+                drossel += 1; time.sleep(6); continue
+        a += 1
+        if a < versuche:
+            time.sleep(1 + 3 * a)
     print("Shopify-Fehler: " + letzter, file=sys.stderr)
     raise RuntimeError(letzter)
 

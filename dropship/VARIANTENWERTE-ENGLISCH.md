@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-28 17:40 UTC, Stand 2026-12-28 20:22 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-28 17:40 UTC, Stand 2026-12-28 20:27 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **59'408**
-- Optionen mit englischen Werten (Kandidaten): 723
+- Produkte gesehen: **61'202**
+- Optionen mit englischen Werten (Kandidaten): 749
 - Optionen übersetzt: **5** · Werte übersetzt: **9**
 - Optionen nur codebereinigt: 1
-- Werte mit unbekanntem Wort (unverändert): 1'152
+- Werte mit unbekanntem Wort (unverändert): 1'184
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 20
+- übersprungen «kleidungsstueck-im-wert»: 21
 - übersprungen «kollision-nach-uebersetzung»: 2
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -23,6 +23,7 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren, Shorts | Damen-Shirt | Damen, Rock | Grün Cheongsam Anzug
 - `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
 - `16615656194439` [Farbe] **Petticoat aus Tüll** — jacke, oberteil, rock: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
+- `16798126735751` [Farbe] **Baby Strampler Set aus Baumwolle, 2-teilig** — jacke, overall · Titel nennt Set: Red coat | Baby romper
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -55,5 +56,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`elegant` 64, `avocado` 41, `one` 38, `carbon` 37, `lotus` 33, `high` 31, `basic` 31, `french` 24, `2er` 19, `obsidian` 17, `water` 16, `×` 16, `kaki` 15, `moonlight` 15, `tea` 15, `four` 15, `star` 15, `watch` 15, `speed` 15, `hard` 15, `disk` 15, `ink` 14, `rock` 13, `sunflower` 13, `3er` 13, `skin` 12, `end` 12, `rope` 11, `⟨satzbau:adjektiv-vor-nomen⟩` 11, `two` 10, `perforated` 10, `oxford` 10, `cloud` 9, `starlight` 9, `schnittstelle` 9, `touchpanels` 9, `degrees` 8, `4er` 8, `cherry` 8, `blossom` 8, `fog` 8, `stone` 8, `royal` 8, `1er` 8, `5er` 8, `you` 8, `grid` 7, `optik` 7, `⟨satzbau:praeposition⟩` 7, `night` 7, `ice` 7, `raw` 7, `wardrobe` 7, `all` 7, `full` 7, `happy` 7, `twilight` 7, `support` 7, `halsband` 7, `schwamm` 7
+`elegant` 65, `avocado` 41, `carbon` 38, `one` 38, `lotus` 35, `high` 32, `basic` 31, `french` 24, `2er` 19, `moonlight` 18, `obsidian` 18, `kaki` 16, `water` 16, `×` 16, `tea` 15, `four` 15, `star` 15, `watch` 15, `speed` 15, `hard` 15, `disk` 15, `ink` 14, `rock` 13, `end` 13, `sunflower` 13, `3er` 13, `⟨satzbau:adjektiv-vor-nomen⟩` 12, `skin` 12, `rope` 11, `two` 10, `perforated` 10, `oxford` 10, `raw` 9, `royal` 9, `cloud` 9, `starlight` 9, `schnittstelle` 9, `touchpanels` 9, `degrees` 8, `4er` 8, `cherry` 8, `blossom` 8, `fog` 8, `stone` 8, `1er` 8, `5er` 8, `you` 8, `grid` 7, `optik` 7, `⟨satzbau:praeposition⟩` 7, `night` 7, `ice` 7, `wardrobe` 7, `all` 7, `full` 7, `happy` 7, `twilight` 7, `support` 7, `halsband` 7, `schwamm` 7
 

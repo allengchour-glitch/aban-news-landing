@@ -210,6 +210,8 @@ PRUEFUNGEN = [
     ("GROESSEN-ORDNUNG-TEST", ["python3", "automation/groessen_ordnung.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FASNACHT-ANLEGEN-TEST", ["python3", "automation/fasnacht_anlegen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("TITEL-TEXT-SAMMELN-TEST", ["python3", "automation/titel_text_sammeln.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("CODEX-LIEFERUNG-TEST", ["python3", "automation/codex_lieferung.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("SHOPIFY-DROSSEL-TEST", ["python3", "automation/seo_autopilot_drossel_test.py"], "exit", "_test.py"),
     ("MASSNAHMEN-TEST", ["python3", "automation/massnahmen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UEBERSETZUNG-TEST", ["python3", "automation/uebersetzung_von_hand.py", "--selbsttest"], "exit", "--selbsttest"),
     ("TITEL-KATEGORIEN-TEST", ["python3", "automation/titel_kategorien.py", "--selbsttest"], "exit", "--selbsttest"),
