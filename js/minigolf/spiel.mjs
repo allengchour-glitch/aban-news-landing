@@ -63,13 +63,17 @@ $('solo').onclick=()=>start([name]);
 $('online').onclick=()=>location.assign('/spiele.html?einladen=minigolf');
 $('lokal').onclick=()=>zeige('Am selben Gerät',text('Gebt das Gerät nach jedem Schlag weiter. Auf jeder Bahn beginnt jemand anderes.'),
  ...[2,3,4].map(n=>knopf(n+' Spieler',()=>start(Array.from({length:n},(_,i)=>i?'Spieler '+(i+1):name)),n===2)),knopf('Zurück',()=>{}));
+function kurzname(n,i){
+ if(namen.length>2)return 'S'+(i+1);
+ return n.length>9?n.slice(0,8)+'…':n;
+}
 function wertung(){
  const t=document.createElement('table');
  function row(gruppe,reihe){
   const tr=gruppe.insertRow();
   for(const v of reihe){const td=document.createElement(gruppe===t.tHead?'th':'td');td.textContent=v;tr.append(td)}
  }
- row(t.createTHead(),['Bahn','Par',...namen]);
+ row(t.createTHead(),['Bahn','Par',...namen.map(kurzname)]);
  const tb=t.createTBody();
  bahnen.forEach((b,i)=>row(tb,[i+1,b.par,...(punkte[i]||(stand.nr===i?stand.balls.map(p=>p.zahl||'–'):namen.map(()=>'–')))]));
  row(t.createTFoot(),['Σ',bahnen.slice(0,punkte.length).reduce((v,b)=>v+b.par,0),...namen.map((_,i)=>summe(i))]);
@@ -121,8 +125,8 @@ function hud(){
  $('punkte').replaceChildren(...namen.map((n,i)=>{
   const e=document.createElement('span'),f=document.createElement('i');f.textContent='●';f.style.color=farben[i];
   if(i===stand.wer)e.className='dran';
-  const p=stand.balls[i],kurz=namen.length>2?4:12;
-  e.append(f,(n.length>kurz?n.slice(0,kurz)+'…':n)+' · '+p.zahl+(p.loch?' ✓':p.aus?' –':''));return e;
+  const p=stand.balls[i];e.title=n;
+  e.append(f,kurzname(n,i)+' · '+p.zahl+(p.loch?' ✓':p.aus?' –':''));return e;
  }));
  $('zug').textContent=!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
  $('tipp').textContent=!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':tipps[b.nr];
