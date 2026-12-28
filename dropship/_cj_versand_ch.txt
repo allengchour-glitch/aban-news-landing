@@ -4029,3 +4029,10 @@ gid://shopify/Product/15510925443457	ok	Smartwatch Bluetooth Armbanduhr Damen
 gid://shopify/Product/15518578180481	ok	T6 Robuste Smartwatch 1.3 Zoll
 gid://shopify/Product/15518808080769	ok	Multifunktionaler Bluetooth-Lautsprecher mit Uhr
 gid://shopify/Product/15522128593281	ok	WLAN Überwachungskamera mit Nachtsicht & Gegensprechfunktion
+gid://shopify/Product/15522128789889	ok	LED-Gesichtsmaske aus Silikon, 7 Lichtfarben
+gid://shopify/Product/15522194948481	ok	Smartwatch mit Bluetooth Headset 2-in-1
+gid://shopify/Product/15524887331201	ok	Smartwatch mit Bluetooth-Anruf-Funktion
+gid://shopify/Product/16603594785159	ok	Wandlampe mit kreativen LED-Farben
+gid://shopify/Product/16733545693575	ok	Minimalistisches Nachttisch-Licht mit Ladestation
+gid://shopify/Product/16742265454983	nicht-versendbar	Wandlampe mit LED-Beleuchtung
+gid://shopify/Product/16775601553799	ok	LED-Gesichtsmaske mit 7 Lichtfarben

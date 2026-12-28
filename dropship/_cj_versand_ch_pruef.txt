@@ -25551,3 +25551,10 @@ bange-umhangetasche-fur-herren-163200	1722536185601466368	16	11.31	ok	landeseite
 adler-drohne-mit-3-kanal-fernsteuerung-636400	2511171135281636800	7	22.91	ok	landeseite
 quarz-herrenuhr-mit-grossem-zifferblatt-629900	2501080901001621600	7	6.58	ok	landeseite
 umhangetasche-fur-herren-014976	1722532814551261184	16	10.24	ok	landeseite
+rc-kampfjet-modell-mit-usb-ladefunktion-601400	2511160139411601600	7	17.22	ok	landeseite
+smartwatch-mit-herzfrequenzmessung-unisex-1-32-touchscreen-605700	2501080229201606100	7	7.31	ok	landeseite
+munzbox-mit-federfunktion-410240	1722444066262102016	16	7.25	ok	landeseite
+interaktiver-puzzle-spielball-fur-hunde-601600	2406190632591601800	16	7.99	ok	landeseite
+mini-rc-helikopter-600600	2511120932581601000	7	8.02	ok	landeseite
+herrenuhr-mit-doppelter-zeitzone-626800	2501050824181627100	7	7.49	ok	landeseite
+4drc-v50-rc-flugzeug-fur-kinder-608900	2511020904241609000	7	15.08	ok	landeseite
