@@ -3945,3 +3945,10 @@ gid://shopify/Product/15517622174081	ok	Smartwatch für Sport und Alltag
 gid://shopify/Product/15520411091329	ok	Mini LED Heimkino-Projektor, Modell 2
 gid://shopify/Product/16603305345415	ok	Gaming-Set mit beleuchteter Tastatur, Maus, Headset und Lautsprechern
 gid://shopify/Product/16778382344583	ok	Kinder-Smartwatch mit Touchscreen, wasserdicht
+gid://shopify/Product/16780491030919	ok	Miniprojektor V16
+gid://shopify/Product/16799696093575	ok	Smartwatch mit Bluetooth, Herzfrequenz & SpO2
+gid://shopify/Product/16826258653575	nicht-versendbar	Automatischer Futterautomat mit Kamera für Haustiere
+gid://shopify/Product/15453618110849	ok	Kabellose HD-Kamera
+gid://shopify/Product/15479469834625	ok	Smartwatch für Herzfrequenz, Schlaf & Blutsauerstoff
+gid://shopify/Product/15482001162625	ok	In-Ear Bluetooth-Kopfhörer mit ANC
+gid://shopify/Product/15493864554881	ok	Smartwatch mit Touchscreen & Gesundheitsfunktionen
