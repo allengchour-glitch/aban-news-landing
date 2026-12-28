@@ -214,7 +214,7 @@ function team(code=''){
  $('ton').innerHTML=icon('stumm')+'Musik an'
  mache(()=>koop({code}))
 }
-$('koop').onclick=()=>abDuo.menu(team)
+$('koop').onclick=()=>abDuo.menu()
 function spielen(key,modus='',titel='',bach=false,zeit=5){
  if(gestartet)return
  gestartet=true

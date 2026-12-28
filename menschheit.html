@@ -22,7 +22,7 @@
 <script defer src="/js/arcade-presence.js?v=9"></script>
 <script defer src="/js/arcade-chat.js?v=2"></script>
 <script defer src="/assets/menschheit/v16/duo.js?v=2"></script>
-<script type="module" src="/assets/menschheit/v16/start.js?v=3"></script>
+<script type="module" src="/assets/menschheit/v16/start.js?v=4"></script>
 <style>
 #inselzeit{font:inherit;color:inherit;min-width:0;width:100%;background:white;border:1px solid #abc5bc;border-radius:12px;padding:12px 14px;cursor:pointer;color-scheme:light}
 @media(max-height:900px){
@@ -86,7 +86,8 @@ body #splash{background-image:radial-gradient(ellipse at center,#ffb24824,transp
  <nav aria-label="Hauptmenü">
   <button type="button" id="weiter" class="gold" hidden><i data-icon="play"></i><span>Weiterspielen<small></small></span><i data-icon="rechts"></i></button>
   <button type="button" id="steinzeit" class="gold"><i data-icon="feuer"></i><span>In der Steinzeit starten<small>Feuerhain · 24 Menschen · 10 Epochen</small></span><i data-icon="rechts"></i></button>
-  <button type="button" id="bach"><i data-icon="kompass"></i><span>Ego-Abenteuer<small>Am Mühlbach · 9 Missionen</small></span><i data-icon="rechts"></i></button>
+  <!-- Wunsch des Besitzers vom 28.12.: „Am Mühlbach" ist ein eigenes kleines Spiel und steht nicht mehr im Menü. Der Online-Koop startet darüber, darum bleibt die Taste im Dokument. -->
+  <button type="button" id="bach" hidden><i data-icon="kompass"></i><span>Ego-Abenteuer<small>Am Mühlbach · 9 Missionen</small></span><i data-icon="rechts"></i></button>
   <button type="button" id="kampagne"><i data-icon="buch"></i><span>Kampagne<small>Das Feuer von Feuerhain</small></span><i data-icon="rechts"></i></button>
   <div class="duo"><button type="button" id="neu"><i data-icon="welt"></i>Neue Welt</button>
    <button type="button" id="koop"><i data-icon="team"></i>Online-Koop</button></div>
