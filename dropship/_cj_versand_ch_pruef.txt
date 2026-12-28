@@ -25381,3 +25381,6 @@ punk-lederarmband-aus-edelstahl-617900	2603140204261618300	16	4.71	ok	klinge
 elliptischer-werkzeughalter-aus-kunststoff-c1bc56	6F9772E5-45AC-4EA0-BE88-B4D8854A418B	16	7.43	ok	klinge
 master-henzu-kuchenschere-1f87c8	DB077C1F-AB13-4851-8DA6-B68097F73001	1	13.09	ok	klinge
 multifunktionales-kuchenmorser-aus-siliziumkar-616500	2508020853231616800	16	11.31	ok	klinge
+chefkochinse-7-zoll-9c2e29	45CD2BF3-C1C7-4EB9-B16D-67BF198A6162	1	8.36	ok	klinge
+multikniffzange-mit-schere-drei-in-einem-schne-328b79	263349A5-E0E9-4289-A31E-D936192B410A	16	12.54	ok	klinge
+mehrzweck-reparaturset-aus-edelstahl-538560	1612271008352841728	0	-	KEINE CH-Option → DRAFT	klinge

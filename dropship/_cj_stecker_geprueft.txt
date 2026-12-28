@@ -1395,3 +1395,28 @@
 15499448484225	mehrere-varianten	2026-12-27	Lockenstab mit Klemme, Weiss und Gold
 15499448877441	mehrere-varianten	2026-12-27	Glätteisen mit Goldkeramik-Beschichtung
 15499594924417	mehrere-varianten	2026-12-27	Kabelloser Akku-Lockenstab mit automatischer Drehfunktion
+15499697389953	kein-stecker-merkmal	2026-12-27	Kabelloses Ladegerät mit Lautsprecher und Stimmungslicht
+15499697881473	eu-variante-belegt	2026-12-27	Dampf-Glätteisen mit Keramikplatten und Wassertank
+15499948786049	kein-stecker-merkmal	2026-12-27	Ladeständer aus Holz für Uhr, Handy und Tablet
+15500073140609	kein-stecker-merkmal	2026-12-27	Akku-Adapter von Bosch auf Makita
+15500154372481	eu-variante-belegt	2026-12-27	Heissluftpistole mit Temperaturregler
+15500199428481	mehrere-varianten	2026-12-27	Automatischer Lockenstab für grosse Wellen
+15500199821697	mehrere-varianten	2026-12-27	Vollautomatischer Lockenstab, 32 Watt
+15500200214913	mehrere-varianten	2026-12-27	Kabellose Glättbürste fürs Haar
+15500202836353	eu-variante-belegt	2026-12-27	Lockenstab mit einstellbarer Temperatur
+15500254019969	mehrere-varianten	2026-12-27	Glätteisen mit Glitzersteinen
+15500255166849	nur-eu-version	2026-12-27	Glätteisen mit Infrarot und Ionen, pink, Euro-Stecker
+15500281774465	kein-stecker-merkmal	2026-12-27	Auto-Schnellladegerät mit zwei Anschlüssen
+15500373688705	nur-eu-version	2026-12-27	Epilierer 2-in-1 mit Rasieraufsatz, wiederaufladbar, für Dam
+15500486607233	mehrere-varianten	2026-12-27	Warmluftbürste 3 in 1: Föhnen, Glätten, Locken
+15500486738305	mehrere-varianten	2026-12-27	Automatischer Lockenstab mit Display
+15500486869377	mehrere-varianten	2026-12-27	Kabelloses Mini-Glätteisen für glatt und gewellt
+15500487229825	mehrere-varianten	2026-12-27	Warmluftbürste 5-in-1 mit Wechselaufsätzen
+15500487426433	mehrere-varianten	2026-12-27	Kabellose Glättbürste mit Akku und Turmalin-Keramik
+15500487983489	mehrere-varianten	2026-12-27	Mini-Glätteisen für unterwegs mit Schutzkappe
+15500956959105	eu-variante-belegt	2026-12-27	Mini-Glätteisen und Lockenstab 2 in 1
+15501021872513	eu-variante-belegt	2026-12-27	Lockenstab für kleine Locken
+15501033636225	draft-kein-eu-stecker:UK/US	2026-12-27	Automatischer Lockenstab für grosse Wellen
+15501882098049	mehrere-varianten	2026-12-27	Beheizte Glättbürste
+15504089514369	mehrere-varianten	2026-12-27	Gurtschloss-Adapter für die Hundesicherung im Auto
+15506224513409	mehrere-varianten	2026-12-27	Federadapter für Surfskates

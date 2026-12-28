@@ -3855,3 +3855,6 @@ gid://shopify/Product/16805645123975	ok	LED-Gesichtsmaske mit 280 Lichtern, Schw
 gid://shopify/Product/16808703721863	ok	Projektor V6 950S – 300 ANSI-Lumen
 gid://shopify/Product/16811877368199	ok	LED-Gesichtsmaske mit Photonenlicht
 gid://shopify/Product/15451638169985	ok	WLAN Überwachungskamera mit Bewegungserkennung
+gid://shopify/Product/15495074840961	ok	Bluetooth-Lautsprecher mit Wecker und Ladefunktion
+gid://shopify/Product/15506242470273	ok	Q9 Smartwatch mit Herzfrequenz und Fitness-Tracker
+gid://shopify/Product/15519829361025	ok	Mini-Projektor mit Multi-Screen Funktion
