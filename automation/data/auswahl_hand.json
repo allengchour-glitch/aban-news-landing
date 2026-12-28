@@ -462,5 +462,97 @@
  },
  "15506325504385": {
   "aus": "Figurennamen einer Anime-Serie, Entwurf"
+ },
+ "15500542935425": {
+  "weg": "^PB8827",
+  "auswahl": [
+   "Modell",
+   {
+    "PB8824 Santana": "Kombi, Weiss-Braun",
+    "PB8839 Golf MK": "Kompaktwagen, Rot"
+   }
+  ],
+  "grund": "«Future Royal» ist das Auto aus einem Film; Modellnamen von Automarken entfallen"
+ },
+ "15448960139649": {
+  "auswahl": [
+   "Passend für",
+   {
+    "Old Style": "Model 3 und Y, vor Facelift",
+    "New And Refreshed Model": "Model 3, ab Facelift",
+    "ModelY YL": "Model Y und YL, ab Facelift"
+   }
+  ],
+  "grund": "nach den Bildern je Ausführung"
+ },
+ "16734498619783": {
+  "auswahl": [
+   "Motiv",
+   {
+    "40x32cm-USB": "Bulldogge auf Skateboard, Orange",
+    "Skateboard Puppy 405x32cm-USB": "Dackel auf Skateboard",
+    "Skateboard Puppy 40x30cm-USB": "Bulldogge auf Skateboard, Blau",
+    "Toy Dog With Glasses 40 X32cm-USB": "Katze mit Sonnenbrille",
+    "Horse Head 33 X32cm-USB": "Hund mit Hut"
+   }
+  ],
+  "grund": "«Horse Head» zeigt einen Hund mit Hut, «Toy Dog» eine Katze"
+ },
+ "16820911604103": {
+  "auswahl": [
+   "Grösse",
+   {
+    "Zebra wood log color-Big money": "Gross, 36 × 26.5 cm",
+    "Zebra wood log color-Small": "Klein, 30 × 20 cm"
+   }
+  ],
+  "grund": "Masse aus der Beschreibung"
+ },
+ "16798301454727": {
+  "auswahl": [
+   "Form",
+   {
+    "Jinshan Wine Decanter 1500ml": "Goldener Berg, 1.5 l",
+    "Iceberg Wine Decanter 1500ml": "Silberner Berg, 1.5 l",
+    "Flat Bottom Wine Decanter": "Flacher Boden",
+    "Jinshan 1800ml": "Goldener Berg, 1.8 l"
+   }
+  ],
+  "grund": "«Jinshan» ist der goldene Berg im Glasboden"
+ },
+ "16743524467079": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "B003 M  50x40x24cm": "Teddystoff Beige, M, 52 × 47 cm",
+    "B003 L 60x50x30cm": "Teddystoff Beige, L, 60 × 60 cm",
+    "B003 XL 70x55x48cm": "Teddystoff Beige, XL, 70 × 60 cm",
+    "B001 L  60x50x30cm": "Runde Lehne Rosa, L",
+    "B001 XL 70x55x48cm": "Runde Lehne Rosa, XL",
+    "B001gray sofa   L 60x50x30cm": "Runde Lehne Grau, L",
+    "B001 gray sofa XL70x55x48cm": "Runde Lehne Grau, XL",
+    "B006 beige board": "Sessel mit Holzrahmen, Beige"
+   }
+  ],
+  "grund": "Form und Masse nach den Bildern"
+ },
+ "15509402747265": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "ACU Digital": "Digitaltarn Grau",
+    "UPC Camo": "Waldtarn",
+    "Black 50L": "Schwarz, 50 l",
+    "Khaki 50L": "Khaki, 50 l",
+    "Army Green 50L": "Armeegrün, 50 l",
+    "UPC Camo 50L": "Waldtarn, 50 l",
+    "Camouflagegreen 50L": "Tarn Grün-Braun, 50 l",
+    "Camouflage": "Tarn Beige",
+    "Army Green": "Armeegrün",
+    "Khaki": "Khaki",
+    "Black": "Schwarz"
+   }
+  ],
+  "grund": "Tarnmuster nach den Bildern"
  }
 }

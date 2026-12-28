@@ -24,12 +24,20 @@ SICHER = os.path.join(os.path.dirname(HIER), "dropship", "texte-von-hand", "sich
 ENDEN = ('<div class="ls-produktdetails"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>")
 OHNE = lambda t: re.sub(r"\s+", "", t)
 BALKEN = re.compile(r'^\s*<p class="ls-liefer".*?</p>\s*', re.S)
+MARKE = "<!-- ls-var-v1 -->"
+WASSER = re.compile(r"<!-- lx-wasser-1612 -->\s*<p>.*?</p>", re.S)   # belegter Datenblatt-Stand (uhren_wasser_beleg.py) — bleibt beim Ersetzen des Kopfes stehen
 FRAGE = "query($i:ID!){product(id:$i){id title status tags descriptionHtml seo{title description}}}"
 
 
-def baue(z):
+def fest(alt_kopf, z):
+    """Der Wasserschutz-Absatz aus dem alten Kopf, ausser der neue Kopf sagt selbst etwas zum Wasserschutz."""
+    w = WASSER.search(alt_kopf)
+    return w.group(0) if w and "Wasserschutz" not in z.get("kopf", "") else ""
+
+
+def baue(z, wasser=""):
     li = lambda x: f"<li>{x}</li>"
-    t = z["kopf"] if z["kopf"].lstrip().startswith("<") else f'<p>{z["kopf"]}</p>'
+    t = (z["kopf"] if z["kopf"].lstrip().startswith("<") else f'<p>{z["kopf"]}</p>') + wasser
     if z.get("punkte"):
         t += "\n<h3>Das zeichnet es aus</h3><ul>\n" + "\n".join(map(li, z["punkte"])) + "\n</ul>"
     if z.get("wissen"):
@@ -46,9 +54,9 @@ def neuer_text(alt, z):
         k = min([alt.index(e, a) for e in ENDEN if e in alt[a:]] or [len(alt)])
         if not z.get("tabelle_weg") and re.search(r"<(?:table|img|iframe|video)\b", alt[a:k], re.I):
             return alt, "Tabelle oder Bild im alten Kopf"
-        neu = alt[:a] + baue(z) + "\n" + alt[k:]
+        neu = alt[:a] + (MARKE if MARKE in alt[a:k] else "") + baue(z, fest(alt[a:k], z)) + "\n" + alt[k:]
     for x, y in z.get("ersetzen") or []:
-        if x not in neu and (re.search(r"\w{3}", y) and y in neu if y else bool(z.get("kopf")) and OHNE(baue(z)) in OHNE(alt)):   # schon ersetzt (ein kurzer Ersatz wie «.» beweist nichts); eine Streichung gilt nur als erledigt, wenn auch der neue Kopf schon steht
+        if x not in neu and (re.search(r"\w{3}", y) and y in neu if y else bool(z.get("kopf")) and OHNE(baue(z, fest(alt, z))) in OHNE(alt)):   # schon ersetzt (ein kurzer Ersatz wie «.» beweist nichts); eine Streichung gilt nur als erledigt, wenn auch der neue Kopf schon steht
             continue
         if neu.count(x) != 1:
             return alt, f"«{x[:40]}» {neu.count(x)}× gefunden"
@@ -118,6 +126,10 @@ def selbsttest():
         t, g = neuer_text("<p>Alt</p><ul><li>x</li></ul>" + ende, z)
         ok(name, not g and "Alt" not in t and t.endswith(ende) and t.startswith("<p>Neu.</p>") and "<li>a</li>" in t and "<strong>SIM:</strong> nötig" in t)
     ok("ohne Ende ganzer Text", neuer_text("<p>Alt</p>", {"kopf": "Neu."})[0].strip() == "<p>Neu.</p>")
+    w = "<!-- lx-wasser-1612 --><p>Wasserschutz: 3 ATM</p>"
+    ok("Wasserabsatz und Marke bleiben", neuer_text(MARKE + "<p>Alt</p>" + w + "<ul><li>x</li></ul>" + fakten, z)[0] == MARKE + "<p>Neu.</p>" + w + baue(z)[len("<p>Neu.</p>"):] + "\n" + fakten)
+    ok("eigener Wassersatz ersetzt den alten", neuer_text("<p>Alt</p>" + w + fakten, {"kopf": "Wasserschutz: keiner."})[0] == "<p>Wasserschutz: keiner.</p>\n" + fakten)
+    ok("Streichung nach Lauf mit Wasserabsatz gilt als erledigt", neuer_text("<p>Neu.</p>" + w + "\n" + kasten, {"kopf": "Neu.", "ersetzen": [["<li>L</li>", ""]]})[1] == "")
     b = '<p class="ls-liefer" data-tier="direkt">Lieferzeit</p>\n'
     ok("Balken bleibt", neuer_text(b + "<p>Alt</p>" + kasten, {"kopf": "Neu."})[0] == b + "<p>Neu.</p>\n" + kasten)
     tab = "<p>Alt</p><table><tr><td>S</td></tr></table>" + kasten
