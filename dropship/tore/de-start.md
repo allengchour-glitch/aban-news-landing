@@ -21,3 +21,5 @@ Format siehe tools/tore.py. DE-Markt erst aktivieren, wenn alle Tore erfüllt si
 
 - [x] T-AUTOPILOT: Shopify-Campaign-Autopilot-Region vor Live-Schaltung der DE/AT/FR-Märkte auf «Schweiz» stellen (sonst bewirbt er DE sofort)
     HAND: Betreiber stellt um (Marketing → Autopilot → Konfiguration → Regionen) und schickt Screenshot — ✅ Betreiber 21.12. ~09:30 UTC: «ist schon» (Schweiz + Liechtenstein)
+- [ ] KLARNA-CCD2: Seit 20.11.2026 gilt in der EU die neue Verbraucherkredit-Richtlinie (Shopify-Mail Dezember 2026): Unsere eigenen Klarna-Texte müssen vor dem Start in Deutschland Klarnas Werberegeln für Deutschland entsprechen (keine eigenen Aussagen zu Raten/«0 %» ohne Pflichtangaben)
+    HAND: Klarna-Texte auf Produktseite, FAQ und Mails gegen Klarnas Vorgaben für Deutschland lesen

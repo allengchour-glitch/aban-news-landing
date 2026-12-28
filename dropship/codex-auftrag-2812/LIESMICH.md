@@ -1,0 +1,35 @@
+# Auftrag für ChatGPT / Codex: Titel und Texte nach dem Bild neu schreiben (Stand 28.12.2026)
+
+**Worum es geht.** Der Shop luxestyle.ch hat rund 66'000 Artikel, viele Titel stammen aus maschinellen Übersetzungen und treffen die Ware nicht. Rund 3'700 Artikel sind schon berichtigt.
+Hier liegen die nächsten rund 3'300: Bei jedem nennt der Titel ein falsches oder ungebräuchliches Wort. Du siehst dir die Bilder an und schreibst Titel, Kurztext und Suchtext neu.
+
+**So arbeitest du**
+1. Nimm das nächste Paket `ein_N.jsonl`, zu dem es noch kein `aus_N.jsonl` gibt (Paket 1 zuerst; vorne stehen die sicheren Fälle). Je Paket 100 Artikel, eine Zeile JSON je Artikel.
+2. Je Artikel: Karte lesen (`titel` = heute, `vorschlag` = Vorschlag aus einem einzigen Bild, etwa jeder zehnte ist falsch, `auswahl`, `text`, `fakten`, `gramm`), dann die Bilder unter `bilder` wirklich ansehen. `bilder[0]` ist das Hauptbild.
+3. Ergebnis als `aus_N.jsonl` in denselben Ordner schreiben, Format und Regeln unten.
+4. Prüfen: `python3 automation/titel_text_sammeln.py --paket dropship/codex-auftrag-2812 N` muss «sauber» sagen (braucht nur Python, kein Netz, keine Schlüssel).
+5. Abliefern: Entwurfs-PR von einem Branch `codex/titel-texte-2812`, darin NUR `dropship/codex-auftrag-2812/aus_*.jsonl`. Zwei bis fünf Pakete je PR sind gut.
+
+**Was du nicht tust:** nichts im Shop ändern, keine anderen Dateien im Repo ändern, nichts mergen, keine Schlüssel suchen oder verlangen, keine Zeitpläne anlegen. Claude prüft die Lieferung und schreibt sie in den Shop.
+Siehst du die Bilder nicht (Netz gesperrt), dann hör auf und melde das, statt nach dem alten Text zu raten.
+
+## Format und Regeln (dieselben, nach denen die ersten 3'700 geschrieben wurden)
+
+AUSGABE: aus_N.jsonl (N = Paketnummer, im selben Ordner), je Artikel eine Zeile JSON, Artikel in der Reihenfolge der nr, fortlaufend anhängen:
+{"id":"…","titel":"…","kopf":"…","punkte":["…","…","…"],"seo_text":"…"} dazu nur wenn nötig "seo_titel" (Pflicht, wenn der Titel über 55 Zeichen hat; höchstens 55), "wissen":[["Stichwort","Satz"]] (höchstens 2: was die Kundin wissen muss, um nichts Falsches zu bestellen, z. B. was NICHT dabei ist), "hauptbild":2|3|4 (nur wenn Bild 1 nichts taugt und ein anderes die Ware klar zeigt: Bild 1 ist Textbild, Masstabelle, Stoffausschnitt, nur ein Teil des Sets oder eine Ausführung, die man nicht wählen kann).
+Ebenfalls nur wenn nötig:
+ "fakten":{"Material":"Keramik","Masse":""} — wenn eine Zeile unter «Produktdetails» der Ware widerspricht oder nichts sagt (Material Glas beim Keramikteller, «Unifarben» bei gemustertem Stoff, «Ärmellos» trotz Ärmeln, 205 cm statt 205 mm, «Fassungsvermögen: 100», 340 g bei 2 kg Paketgewicht): richtiger Wert, wenn Bild, Auswahl oder Aufdruck ihn belegen, sonst "" (die Zeile verschwindet). Stichwort genau wie auf der Karte.
+ "auswahl_neu":[{"feld":"Farbe","feld_neu":"Ausführung","werte":{"Einzelnes Waschbecken":"Ein Napf"}}] — wenn ein Auswahlwert falsch, unverständlich oder ohne Einheit ist («Nippelabdeckung» für den Trinkdeckel, «37V» statt 3.7 V, Lieferantencode) oder das Feld falsch heisst («Farbe» mit Grössen oder Formen; dann feld_neu). Nur ändern, was das Bild der Ausführung oder der Zusammenhang klar belegt; Farbwörter nur, wenn das Bild eindeutig etwas anderes zeigt; nie zwei gleiche Werte.
+ "melden":[["art","ein Satz"]] — was jemand anderes klären muss. art ist eines von: doppelt (gleiche Ware wie nr/id …), wahl-fehlt (Bilder zeigen mehrere Farben oder Modelle, es gibt aber keine Auswahl), stecker (nur US-Stecker oder 110 V), funk (2G/3G, fremde Funkfrequenz), fremdes-bild (fremdes Logo, Figur, Waffe oder Lieferantenadresse nur auf EINEM Zusatzbild), gesundheit (Heil- oder Messversprechen nur auf einem Zusatzbild), lieferumfang (unklar, was geliefert wird), anderes.
+Statt Text: {"id":"…","lassen":true}, wenn der heutige Titel UND Text stimmen und gutes Deutsch sind; {"id":"…","verboten":"Grund"}, wenn die Ware nicht in den Laden gehört (Messer, Beil, Cutter oder Waffe, auch als Teil eines Sets; Name, Logo oder Muster einer BEKANNTEN fremden Marke auf der Ware, ein unbekannter Herstellername ist erlaubt; bekannte Film-, Spiel- oder Comicfigur; Erotik; Rauch- und Drogenzubehör; Medizinprodukt, Spritze, Nadelroller, Heilversprechen auf der Packung, Blutdruck- oder Blutzuckermessung als Hauptzweck; Kalender für ein vergangenes Jahr; gefährliche Babyware).
+
+REGELN
+1. Nur schreiben, was Bilder, Auswahl, Fakten oder Gewicht belegen. Nichts erfinden: kein Material, kein Mass, keine Leistung, keine Funktion, keine Norm, keine Wirkung. Zahlen aus dem alten Titel oder Text nur übernehmen, wenn Bilder, Auswahl oder Fakten ihnen nicht widersprechen. Im Zweifel weglassen.
+2. TITEL: 25 bis 60 Zeichen, beginnt mit der Ware beim üblichen deutschen Namen (das Wort, das man bei Google eingibt), dann ein bis zwei Merkmale, die für ALLE Ausführungen gelten. Zeigen die Bilder verschiedene Motive oder Muster, gehört kein einzelnes Motiv in den Titel («in 6 Motiven»). Zielgruppe nennen, wenn sie klar ist (Damen, Herren, Kinder, Hunde, Katzen). Passform behalten («für iPhone 15», «18 mm»). Keine Farbe, keine Lieferantennummer, keine fremde Marke, keine Werbewörter (elegant, stilvoll, edel, hochwertig, perfekt, modern, trendig, praktisch, multifunktional), kein Gedankenstrich, höchstens ein Komma. Der Vorschlag wurde nur nach Bild 1 gemacht und ist etwa bei jedem fünfzehnten Artikel falsch: Set statt Einzelstück, andere Warenart, falsche Passform. Halte ihn IMMER gegen die anderen Bilder, die Auswahl, den alten Text und das Gewicht. Zwei Artikel im Paket dürfen nicht denselben Titel tragen: nenne das Merkmal, das sie unterscheidet.
+3. KOPF: 1 bis 3 kurze Sätze in Du-Form: was es ist, wofür, was man wählt (Farbe, Grösse, Motiv). PUNKTE: 3 bis 5 kurze, sichtbare oder belegte Eigenschaften, keine Wiederholung des Kopfs. Konkrete Wörter statt Lob. Verboten sind: hochwertig, perfekt, ideal, stilvoll, elegant, Hingucker, sorgt für, unverzichtbar, zuverlässig, langlebig, Must-have, «Ob … oder …», Gedankenstriche.
+4. Schweizer Rechtschreibung (ss, nie ß), echte Umlaute, Masse mit × und Leerzeichen («45 × 45 cm»), Dezimalpunkt («2.5 cm»), Anführungszeichen « ».
+5. Keine Heil- oder Wirkversprechen, keine Altersempfehlung bei Kleinteilen, keine Preise, keine Lieferzeit im Kopf, kein Wort über Lieferant, Datenblatt oder Prüfung.
+6. SEO_TEXT: 110 bis 155 Zeichen, beginnt mit der Ware und endet mit «Lieferung 10–20 Werktage, 30 Tage Rückgabe.»
+
+## Nach der Lieferung (macht Claude)
+`python3 automation/titel_text_sammeln.py dropship/codex-auftrag-2812 dropship/texte-von-hand/codex-1.jsonl <Export>` · neue Hauptbilder ansehen · `SCHARF=1 WORKER=4 python3 automation/texte_von_hand.py …` · Bilder und Auswahl mit `handentscheide.py` und `massnahmen.py` · Übersetzungen mit `uebersetzung_von_hand.py --offen`.

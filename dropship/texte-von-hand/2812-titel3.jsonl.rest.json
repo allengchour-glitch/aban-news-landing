@@ -1,0 +1,3371 @@
+{
+ "verboten": [
+  {
+   "id": "15448880480641",
+   "grund": "Uhr mit Stromstössen auf die Haut: Bilder nennen «10 Levels of Electric Shock», «Can Actively Discharge» und «High Pressure 2nd Generation» und versprechen Abgewöhnen und Schutz vor Müdigkeit. Titel und Text verschweigen das und nennen eine Pulsuhr.",
+   "titel": "Smart Armband mit Herzfrequenzmessung"
+  },
+  {
+   "id": "15452680913281",
+   "grund": "Beamer mit Speicherkarte voller kopierter Konsolenspiele: alle Bilder werben mit «19000+ Games» für PlayStation, PSP, N64, Game Boy und Sega, dazu Logos von Netflix, YouTube, Spotify und Prime Video auf dem Karton.",
+   "titel": "4K-Wireless-Controller mit Android 11 & Bluetooth 5.0"
+  },
+  {
+   "id": "15512413176193",
+   "grund": "Aufnäher mit dem Logo der bekannten Marke Carhartt auf Leine und Geschirr (Bild 1, 2 und 4)",
+   "titel": "Hunde-Brustgeschirr mit Trainingsleine"
+  },
+  {
+   "id": "16811881333127",
+   "grund": "Bild 1 zeigt ein Gerät mit der Marke «ageLOC» von Nu Skin, die Geltuben gehören zu diesem System (bekannte fremde Marke)",
+   "titel": "Beruhigendes Gesichtsgel"
+  },
+  {
+   "id": "16766343283079",
+   "grund": "Plasma-Stift mit Stahlnadeln zum Wegbrennen von Warzen, Muttermalen, Flecken und Tattoos (Bild 3 und 4): Medizinprodukt, Verletzungsgefahr",
+   "titel": "Hautpflege-Stift mit LCD-Display und Ladestation"
+  },
+  {
+   "id": "16775597457799",
+   "grund": "Medizinprodukt: Inhaliergerät (Vernebler) mit Atemmasken und Mundstück, als Gesichtssprüher angeboten",
+   "titel": "Feuchtigkeits-Sprühgerät für das Gesicht – USB-Ladung"
+  },
+  {
+   "id": "15448829264257",
+   "grund": "Schachtel auf Bild 1 nennt «Nail Cleaning Laser Devices», also ein Lasergerät zur Nagelbehandlung (Medizinprodukt), Bild 4 dagegen eine UV/LED-Nagellampe: unklar, welches Gerät geliefert wird",
+   "titel": "Tragbare UV-Lampe für Gelnägel, U-Form"
+  },
+  {
+   "id": "15493500076417",
+   "grund": "Packung trägt den Schriftzug «Dashing Diva Magic Press», eine bekannte Marke für Kunstnägel",
+   "titel": "Farbige Pailletten für Nägel"
+  },
+  {
+   "id": "16645065343367",
+   "grund": "Braunes und schwarzes Schachbrettmuster wie das Damier-Muster von Louis Vuitton auf der ganzen Tasche",
+   "titel": "Karo-Rucksack für Pendler und Büro"
+  },
+  {
+   "id": "15500103876993",
+   "grund": "Naht-Übungsset mit Skalpellgriff, einzeln verpackten chirurgischen Klingen und chirurgischem Nahtmaterial mit Nadeln (Klingen im Set, Medizinprodukt)",
+   "titel": "Schnürkurs-Kit"
+  },
+  {
+   "id": "15511942824321",
+   "grund": "Babykissen mit Mulde (Kopfformkissen für Säuglinge): Kissen gehören wegen Erstickungsgefahr nicht ins Babybett, gefährliche Babyware",
+   "titel": "Rundes Memory-Schaum-Kopfkissen"
+  },
+  {
+   "id": "15520397394305",
+   "grund": "Grosses H auf Orange, geschmückte Pferde und Rundemblem: Muster der Luxusmarke Hermès.",
+   "titel": "Weicher Plüsch-Kissenbezug fürs Sofa"
+  },
+  {
+   "id": "15501054869889",
+   "grund": "Bekannte Filmfiguren: der kleine weisse Totoro und die Russmännchen aus «Mein Nachbar Totoro», auf dem Beutel steht der japanische Filmtitel.",
+   "titel": "Plüschkissen-Paar in Tierform"
+  }
+ ],
+ "melden": [
+  {
+   "id": "15477421965697",
+   "titel": "Hosenkette mit Karabiner und Schlüsselring, 50 cm",
+   "art": "fremdes-bild",
+   "was": "Bild 1 zeigt einen Gürtel mit GG-Schnalle (Gucci-Logo), der nicht zur Ware gehört."
+  },
+  {
+   "id": "15494643483009",
+   "titel": "Regal für den Spülunterschrank, Breite verstellbar",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen das Regal in Schwarz und Weiss, es gibt aber keine Farbwahl; unklar ist auch, was Typ A, B und D unterscheidet."
+  },
+  {
+   "id": "16815746613639",
+   "titel": "Brotkasten-Set mit 3 Dosen für Kaffee, Tee und Zucker",
+   "art": "fremdes-bild",
+   "was": "Bild 1, 3 und 4 tragen unten rechts blass eine Lieferantenadresse (1688.com)."
+  },
+  {
+   "id": "16809517515143",
+   "titel": "Müeslispender mit zwei Behältern und Drehknopf",
+   "art": "anderes",
+   "was": "Bild 4 zeigt neben den runden auch eckige Behälter, die nicht wählbar sind."
+  },
+  {
+   "id": "16767929254279",
+   "titel": "Dackel-Figur als Deko mit Ablage im Rücken",
+   "art": "wahl-fehlt",
+   "was": "Bild 3 und 4 zeigen den Dackel in Gold, wählbar sind nur Schwarz und Weiss."
+  },
+  {
+   "id": "15503871639937",
+   "titel": "Kosmetikkoffer mit Griff und Reissverschluss",
+   "art": "lieferumfang",
+   "was": "Der alte Text versprach einen eingebauten Spiegel, auf keinem Bild ist einer zu sehen."
+  },
+  {
+   "id": "15501053559169",
+   "titel": "Serviertablett aus Bambus mit durchsichtigem Deckel",
+   "art": "fremdes-bild",
+   "was": "Bild 4 (Masstabelle) trägt oben links das Logo «Farberware»."
+  },
+  {
+   "id": "15496393982337",
+   "titel": "Osterkörbchen aus Stoff mit Hase und Schleife",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen Körbchen mit Namen (Presley, Henry, Brooks, Olivia), es gibt kein Namensfeld; klären, ob sie ohne Namen kommen."
+  },
+  {
+   "id": "16770752053639",
+   "titel": "Uhrenbox für 24 Uhren mit Sichtfenster und Schublade",
+   "art": "anderes",
+   "was": "Die Felder Modell und Ausführung tragen beide «Modell 1» bis «Modell 3»; die Bilder zeigen Schwarz, Schwarz mit Braun und Holzoptik, die Zuordnung muss geklärt werden."
+  },
+  {
+   "id": "16770752053639",
+   "titel": "Uhrenbox für 24 Uhren mit Sichtfenster und Schublade",
+   "art": "anderes",
+   "was": "Alle vier Bilder tragen englischen Text, ein sauberes Hauptbild fehlt."
+  },
+  {
+   "id": "16760306467207",
+   "titel": "Karohose mit Hosenträgern und Schiebermütze fürs Baby",
+   "art": "anderes",
+   "was": "Es gibt keine Grösse zur Wahl und keine Angabe, für welches Alter das Set passt."
+  },
+  {
+   "id": "15504138502529",
+   "titel": "Baumwollstoff mit Herzen oder Punkten, 1.6 m breit",
+   "art": "lieferumfang",
+   "was": "Die Stofflänge pro Bestellung fehlt (Paket 1350 g)."
+  },
+  {
+   "id": "16615608091015",
+   "titel": "Bilderrahmen-Collage für 12 Fotos, 10 × 15 cm",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt den Rahmen in Beige, wählbar sind nur Weiss, Schwarz und Braun."
+  },
+  {
+   "id": "16615608091015",
+   "titel": "Bilderrahmen-Collage für 12 Fotos, 10 × 15 cm",
+   "art": "fremdes-bild",
+   "was": "Bild 3 trägt ein Werbebanner des Herstellers («Support foreign trade orders»)."
+  },
+  {
+   "id": "15454116544897",
+   "titel": "Deko-Baum als Skulptur auf Sockel, hoch oder breit",
+   "art": "anderes",
+   "was": "Auswahl «Typ A» und «Typ B»: klären, welcher die hohe Form (30 cm) und welcher die breite Form (22.5 cm hoch) ist."
+  },
+  {
+   "id": "15508409876865",
+   "titel": "Utensilienhalter aus Rattan geflochten, 3 Formen",
+   "art": "anderes",
+   "was": "Höhe und Durchmesser fehlen; bei 76 g Paketgewicht ist der Becher klein, für Kochlöffel ist die Höhe entscheidend."
+  },
+  {
+   "id": "15510321332609",
+   "titel": "Jacquard-Strickstoff mit Blümchenmuster, Meterware",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen sechs Farben (A bis F), wählbar ist nur die Länge; klären, welche Farbe geliefert wird."
+  },
+  {
+   "id": "15472274702721",
+   "titel": "Makramee-Vorhang für Tür oder Wand, 85 × 200 cm",
+   "art": "lieferumfang",
+   "was": "Unklar, ob der Holzstab mitkommt; Bild 4 zeigt ausserdem ein anderes Muster, das nicht wählbar ist."
+  },
+  {
+   "id": "15474789679489",
+   "titel": "Makramee-Wandbehang mit drei Spitzen am Holzstab",
+   "art": "anderes",
+   "was": "Breite und Höhe fehlen, für einen Wandbehang sind sie kaufentscheidend."
+  },
+  {
+   "id": "15495107379585",
+   "titel": "Rollbild im japanischen Stil aus Stoff, 10 Motive",
+   "art": "anderes",
+   "was": "Breite und Höhe fehlen; die zehn Motive brauchen Namen nach den Bildern der Ausführungen (Welle, Kraniche, Berge …)."
+  },
+  {
+   "id": "15507912819073",
+   "titel": "Wandtuch mit Leopard und Tiger, 150 × 130 cm",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen drei Motive (Raubkatzen auf Orange, Berglandschaft, Katze auf Schwarz), es gibt keine Auswahl; klären, welches Motiv kommt."
+  },
+  {
+   "id": "15455730762113",
+   "titel": "Hals-Tape zum Aufkleben, 10 oder 20 Streifen",
+   "art": "gesundheit",
+   "was": "Die Schachtel auf Bild 2 bis 4 wirbt mit «Instant Lifting & Firming» und «Long-lasting»: Wirkversprechen prüfen."
+  },
+  {
+   "id": "15448929796481",
+   "titel": "Warmluftbürste 2-in-1 zum Trocknen und Glätten",
+   "art": "stecker",
+   "was": "Bild 4 zeigt einen US-Stecker mit zwei flachen Stiften; klären, ob ein EU-Stecker kommt."
+  },
+  {
+   "id": "16808314208647",
+   "titel": "Tischspiegel mit Zierrahmen im Vintage-Stil, 25 × 31 cm",
+   "art": "anderes",
+   "was": "Unklar, ob der Spiegel einen Ständer oder eine Aufhängung hat: der alte Text sprach von Wandmontage, die Bilder zeigen ihn auf dem Tisch. Rahmenmaterial laut Text Kunstharz, laut Fakten Metall."
+  },
+  {
+   "id": "15448932647297",
+   "titel": "Welleneisen mit 10-mm-Platten für kleine Wellen",
+   "art": "anderes",
+   "was": "Bild 1 zeigt ein helles Flieder, wählbar ist ein kräftiges Violett (Bild 3)."
+  },
+  {
+   "id": "16733545693575",
+   "titel": "Nachttischlampe in Kegelform aus Glas, 23 cm hoch",
+   "art": "anderes",
+   "was": "Stromversorgung unklar: die Produktdetails nannten 220 V und Batterie/Akku zugleich, auf den Bildern ist kein Kabel zu sehen."
+  },
+  {
+   "id": "16740883333511",
+   "titel": "LED-Windlichter aus Glas im 3er-Set mit Fernbedienung",
+   "art": "lieferumfang",
+   "was": "Höhe der Gläser und Angaben zu den Batterien fehlen; Bild 2 zeigt kupferfarbenes Glas, das nicht wählbar ist."
+  },
+  {
+   "id": "16741622448519",
+   "titel": "Kristall-Tischlampe mit Touch und Tropfen-Lichtmuster",
+   "art": "anderes",
+   "was": "Unklar, welche Ausführungen einen Akku haben und welche nur mit USB-Kabel laufen."
+  },
+  {
+   "id": "16743248068999",
+   "titel": "LED-Tischlampe in Ringform, RGB mit Fernbedienung",
+   "art": "stecker",
+   "was": "Bild 2 trägt den Vermerk «UK», eine Steckerwahl gibt es nicht; klären, ob ein EU-Netzteil kommt."
+  },
+  {
+   "id": "16733178593671",
+   "titel": "Schwebende Lampe Saturn mit leuchtendem Magnetsockel",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen drei Aufsätze (Saturn, Mond, Glühbirne) und nennen sie wählbar, es gibt aber keine Auswahl."
+  },
+  {
+   "id": "16742010552711",
+   "titel": "Pyramiden-Lampe mit Farbeffekt und Touch, 20 cm hoch",
+   "art": "stecker",
+   "was": "Ausführung «Mit Stecker»: Steckertyp ist auf keinem Bild zu sehen."
+  },
+  {
+   "id": "16732384461191",
+   "titel": "LED-Stehlampe RGB für die Ecke mit App und Musikmodus",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt zwei Lampen, der alte Text nennt eine; die Höhe fehlt."
+  },
+  {
+   "id": "16740576952711",
+   "titel": "Tischlampe mit durchsichtigem Schirm in 3 Formen",
+   "art": "anderes",
+   "was": "Stromversorgung klären: kein Kabel auf den Bildern, die Fakten nennen Akku und höchstens 36 V."
+  },
+  {
+   "id": "16741665636743",
+   "titel": "Würfel-Tischlampe mit Geflecht und Holzfuss, USB",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen das Geflecht in Braun, Creme und Blau, es gibt aber keine Farbwahl."
+  },
+  {
+   "id": "16603766096263",
+   "titel": "Anatomisches Modell: Kniegelenk vom Hund auf Sockel",
+   "art": "fremdes-bild",
+   "was": "Bild 3 trägt englische Händlerwerbung («Shipping speed», «The manufacturer supplies ample stock»)."
+  },
+  {
+   "id": "15499992662401",
+   "titel": "Baumwollbluse mit Hemdkragen und gerafften Ärmeln",
+   "art": "fremdes-bild",
+   "was": "Die Handtasche auf den Bildern trägt ein fremdes Markenzeichen (goldenes «B»), sie ist nicht Teil der Ware."
+  },
+  {
+   "id": "15486184685953",
+   "titel": "Spitzenbluse aus Baumwolle mit langen Ärmeln",
+   "art": "fremdes-bild",
+   "was": "Bild 4 ist eine Collage mit fremdem Schriftzug und zeigt eine Weste, die nicht zur Ware gehört."
+  },
+  {
+   "id": "15448592515457",
+   "titel": "Kurzer Cardigan mit Kontrastblende und Ballonärmeln",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Pink, Khaki und Grün, wählbar ist nur die Grösse."
+  },
+  {
+   "id": "16760186372487",
+   "titel": "Dienstmädchen-Kostüm mit Schürze und Rüschenrock",
+   "art": "lieferumfang",
+   "was": "Unklar, ob Haarband, Halsband und Handmanschetten beiliegen."
+  },
+  {
+   "id": "16760186372487",
+   "titel": "Dienstmädchen-Kostüm mit Schürze und Rüschenrock",
+   "art": "fremdes-bild",
+   "was": "Bild 2 und 3 zeigen eine gezeichnete Figur und unkenntlich gemachte Schriftzüge."
+  },
+  {
+   "id": "15448573936001",
+   "titel": "Enger Jumpsuit mit Beinen aus Spitze, ärmellos",
+   "art": "lieferumfang",
+   "was": "Klären, ob die Spitzenhandschuhe auf allen Bildern zur Ware gehören."
+  },
+  {
+   "id": "15448588419457",
+   "titel": "Enges Midikleid mit Spitzenborten und langen Ärmeln",
+   "art": "wahl-fehlt",
+   "was": "Bild 3 zeigt ein hellblaues Kleid und einen Hosenanzug, wählbar ist nur die Grösse."
+  },
+  {
+   "id": "15470390641025",
+   "titel": "Enges Minikleid mit Strass und Fransen",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Beige und Schwarz, der alte Text nennt nur Schwarz, wählbar ist nur die Grösse. Farbe klären, dann das passende Hauptbild setzen."
+  },
+  {
+   "id": "16799835357575",
+   "titel": "One-Shoulder-Kleid mit Blockstreifen, eng und knielang",
+   "art": "anderes",
+   "was": "Die Grössen stehen in falscher Reihenfolge (M, S, L)."
+  },
+  {
+   "id": "15510325920129",
+   "titel": "Enges Streifenkleid mit V-Ausschnitt und Kordel",
+   "art": "anderes",
+   "was": "Der alte Titel nennt eine Kapuze (Hoodie-Kleid), auf den Bildern ist sie nicht eindeutig zu sehen."
+  },
+  {
+   "id": "15447897407873",
+   "titel": "Einweg-Gesichtsmasken mit Print, 10 Stück",
+   "art": "anderes",
+   "was": "Masken ohne Norm und Kennzeichnung: entscheiden, ob sie im Laden bleiben. Der Farbwechsel aus dem alten Titel ist nicht belegt."
+  },
+  {
+   "id": "15449109528961",
+   "titel": "Gestreifte Bluse mit Krawatte und Taillenband",
+   "art": "lieferumfang",
+   "was": "Bild 4 zeigt eine Krawatte aus dem gleichen Stoff, der alte Text nennt sie «Bindegürtel»: bestätigen, dass sie beiliegt."
+  },
+  {
+   "id": "15503309472129",
+   "titel": "Hemdbluse mit Blumenmuster und Knopfleiste",
+   "art": "fremdes-bild",
+   "was": "Im Hintergrund der Bilder ist ein fremder Ladenname («FIVE MU+») zu lesen."
+  },
+  {
+   "id": "15490596536705",
+   "titel": "Hemdblusenkleid mit Bindegürtel, kurzarm",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt das Kleid in Schwarz, diese Farbe ist nicht wählbar."
+  },
+  {
+   "id": "15448673026433",
+   "titel": "Jeansmantel für Damen mit Kapuze und Fleece-Futter",
+   "art": "anderes",
+   "was": "Bild 1 zeigt Klappentaschen ohne Kordel, Bild 3 und 4 eine Kordel in der Taille: klären, welches Modell kommt. Die Grössen stehen in falscher Reihenfolge (M, XL, L)."
+  },
+  {
+   "id": "15448015012225",
+   "titel": "Kurzarm-Bluse mit Rüschen, Schleife und Schösschen",
+   "art": "lieferumfang",
+   "was": "Auf Bild 1 ist unklar, ob unter dem Schösschen passende Shorts sitzen, und das Paketgewicht liegt je nach Grösse zwischen 150 und 370 g: klären, ob nur das Oberteil kommt."
+  },
+  {
+   "id": "15485407199617",
+   "titel": "Midikleid mit V-Ausschnitt und Flatterärmeln",
+   "art": "anderes",
+   "was": "Bild 2 zeigt einen glatten breiten Taillenbund, Bild 3 und 4 einen gerafften Einsatz mit Knoten: klären, welches Modell kommt."
+  },
+  {
+   "id": "15449109823873",
+   "titel": "Karierte Bluse mit Stehkragen und Tunnelzug am Saum",
+   "art": "fremdes-bild",
+   "was": "Bild 4 zeigt im Kragen ein Etikett «ZBZA», das dem Schriftzug einer bekannten Modekette nachempfunden ist: klären, ob die Ware so kommt, und das Bild entfernen."
+  },
+  {
+   "id": "15448017273217",
+   "titel": "Kurze Jeansjacke mit kurzen Puffärmeln",
+   "art": "fremdes-bild",
+   "was": "Auf allen drei Bildern liegt im Hintergrund ein Heft mit angeschnittenem Markenschriftzug."
+  },
+  {
+   "id": "16603332411783",
+   "titel": "Plüschjacke für Damen in Felloptik, hüftlang",
+   "art": "anderes",
+   "was": "Material unklar, der alte Text nennt Elasthan und Lammwolle: klären, ob echtes Fell verarbeitet ist (Deklarationspflicht für Pelz)."
+  },
+  {
+   "id": "16603332411783",
+   "titel": "Plüschjacke für Damen in Felloptik, hüftlang",
+   "art": "anderes",
+   "was": "Bild 3 zeigt eine Jacke mit kürzerem Flor und geradem Saum, die anderen Bilder eine mit langem Flor und runden Kanten: klären, welche kommt."
+  },
+  {
+   "id": "15448667685249",
+   "titel": "Kurze Kunstpelzjacke mit langem Flor, ohne Kragen",
+   "art": "wahl-fehlt",
+   "was": "Bild 2 und 4 zeigen die Jacke in Rosa, wählbar ist nur die Grösse."
+  },
+  {
+   "id": "15449057165697",
+   "titel": "Kurzer Half-Zip-Hoodie für Damen mit Fleece-Innenseite",
+   "art": "anderes",
+   "was": "Einzige Ausführung heisst «2to4» (vermutlich US-Grösse 2 bis 4), weitere Grössen und eine Masstabelle fehlen"
+  },
+  {
+   "id": "15510807544193",
+   "titel": "Kurzes Hemdblusenkleid für Damen mit Taschen",
+   "art": "anderes",
+   "was": "Bild 2 zeigt das Kleid so stark verkürzt, dass es wie eine Bluse aussieht"
+  },
+  {
+   "id": "15510916039041",
+   "titel": "Kurzes Mesh-Kleid mit Stehkragen und weiten Ärmeln",
+   "art": "wahl-fehlt",
+   "was": "Bild 2 zeigt das Kleid in Weiss, die übrigen Bilder in Beige; eine Farbwahl gibt es nicht"
+  },
+  {
+   "id": "15508680933761",
+   "titel": "Etuikleid mit Reverskragen, Langarm und Kontrastkanten",
+   "art": "fremdes-bild",
+   "was": "Bild 2 trägt den chinesischen Firmennamen und die 1688-Adresse des Herstellers"
+  },
+  {
+   "id": "15448042701185",
+   "titel": "Kurzes Strickkleid mit Kurzarm und Schleife am Hals",
+   "art": "fremdes-bild",
+   "was": "Bild 1 und Bild 4 tragen unten rechts ein chinesisches Wasserzeichen des Herstellers"
+  },
+  {
+   "id": "15512310415745",
+   "titel": "Kurzes Stufenkleid mit Rundhals und Flügelärmeln",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen Schwarz, Orange und Pink, zur Wahl steht aber nur die Grösse"
+  },
+  {
+   "id": "15503089598849",
+   "titel": "Kurzes Strickkleid mit Unterkleid und Rüschenkragen",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt ein braunes Unterkleid, unter dem weissen Kleid auf Bild 2 bis 4 liegt ein helles; unklar, welche Farbe das Unterkleid hat"
+  },
+  {
+   "id": "15490788983169",
+   "titel": "Jeansbluse für Damen mit Kurzarm und Kordelzug am Saum",
+   "art": "fremdes-bild",
+   "was": "Bild 2 zeigt eine Korbtasche mit dem Logo einer bekannten Modemarke"
+  },
+  {
+   "id": "15478568780161",
+   "titel": "Vokuhila-Kleid aus Spitze mit Volants und langen Ärmeln",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt das Kleid in Weiss und trägt eingeblendete Schrift, eine Farbwahl gibt es nicht"
+  },
+  {
+   "id": "15448660279681",
+   "titel": "Lange Hemdbluse für Damen mit Puffärmeln",
+   "art": "wahl-fehlt",
+   "was": "Nur eine Ausführung ohne Namen: weder Grösse noch Masse sind angegeben"
+  },
+  {
+   "id": "15448669880705",
+   "titel": "Langer Damenmantel mit Reverskragen und Gehschlitz",
+   "art": "anderes",
+   "was": "Der alte Text nennt Hellbraun und ärmellos, beide Bilder zeigen einen roten Mantel mit langen Ärmeln; Farbe und Schnitt müssen geklärt werden"
+  },
+  {
+   "id": "15448669880705",
+   "titel": "Langer Damenmantel mit Reverskragen und Gehschlitz",
+   "art": "lieferumfang",
+   "was": "Auf beiden Bildern sitzt ein brauner Gürtel, nirgends steht, dass er dabei ist"
+  },
+  {
+   "id": "16732160917895",
+   "titel": "Langer Damenmantel mit Stehkragen und weitem Rockteil",
+   "art": "anderes",
+   "was": "Der alte Titel sagt Wollmantel, der alte Text 100 % Polyester; Tags und Kategorie auf «Wolle» prüfen"
+  },
+  {
+   "id": "15466022633857",
+   "titel": "Langes Blumenkleid mit V-Ausschnitt und Volantsaum",
+   "art": "lieferumfang",
+   "was": "Alle Bilder zeigen ein Halsband aus demselben Stoff, nirgends steht, dass es dabei ist"
+  },
+  {
+   "id": "15495140311425",
+   "titel": "Langes Chiffonkleid in Wickeloptik mit Bindegürtel",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt Gelb-Orange, Bild 2 bis 4 zeigen Grün, zur Wahl steht nur die Grösse"
+  },
+  {
+   "id": "15495140311425",
+   "titel": "Langes Chiffonkleid in Wickeloptik mit Bindegürtel",
+   "art": "anderes",
+   "was": "Alter Text versprach Maulbeerseide, dafür gibt es keinen Beleg; im neuen Text weggelassen"
+  },
+  {
+   "id": "16767273599367",
+   "titel": "Langes Kaftankleid mit Chiffon-Überwurf und Zierborte",
+   "art": "lieferumfang",
+   "was": "Unklar, ob der Überwurf angenäht oder ein eigenes Teil ist"
+  },
+  {
+   "id": "16767273599367",
+   "titel": "Langes Kaftankleid mit Chiffon-Überwurf und Zierborte",
+   "art": "anderes",
+   "was": "Bild 3 ist eine englische Masstabelle mit falsch übersetzten Zeilen (Trousers waist, Ankle)"
+  },
+  {
+   "id": "15501059391873",
+   "titel": "Langes Hemdblusenkleid für Damen mit langen Ärmeln",
+   "art": "lieferumfang",
+   "was": "Der braune Gürtel ist auf Bild 1 bis 3 zu sehen, unklar, ob er mitkommt"
+  },
+  {
+   "id": "15501059391873",
+   "titel": "Langes Hemdblusenkleid für Damen mit langen Ärmeln",
+   "art": "anderes",
+   "was": "Bild 1 und 2 zeigen ein dunkles Jeansblau, Bild 3 und 4 ein kräftiges Blau; Bild 1 ist mit Gräsern ausgeschnitten"
+  },
+  {
+   "id": "15495610237313",
+   "titel": "Lange Spitzenjacke für Damen mit Volantkragen",
+   "art": "anderes",
+   "was": "Bisher als Shirt mit Pailletten verkauft; es ist eine offene, wadenlange Spitzenjacke, Kategorie und Schlagwörter prüfen"
+  },
+  {
+   "id": "15512268308865",
+   "titel": "Langes gepunktetes Kleid mit breiten Trägern",
+   "art": "lieferumfang",
+   "was": "Auf den Bildern sitzt ein gepunktetes Haargummi am Hals der Puppe, unklar, ob es mitkommt"
+  },
+  {
+   "id": "15508732871041",
+   "titel": "Langes Trägerkleid mit Spitze und Lagenrock",
+   "art": "lieferumfang",
+   "was": "Das schmale Halsband aus gleichem Stoff ist auf allen Bildern zu sehen, unklar, ob es mitkommt"
+  },
+  {
+   "id": "15466887446913",
+   "titel": "Langes Abendkleid mit Tüllrock und besticktem Oberteil",
+   "art": "anderes",
+   "was": "Bild 1 und 2 zeigen das Stück in hellem Gelb an einer Puppe mit Stoffarmen (keine Ärmel), Bild 3 und 4 ein Werbefoto in Gold; echte Farbe prüfen"
+  },
+  {
+   "id": "15500955844993",
+   "titel": "Langes enges Kleid mit Herzausschnitt und Trägern",
+   "art": "anderes",
+   "was": "Bild 1 wirkt apricot, Bild 2 bis 4 fast weiss; zur Wahl steht keine Farbe"
+  },
+  {
+   "id": "15502304641409",
+   "titel": "Langes Bandeau-Kleid mit buntem Blumenprint",
+   "art": "lieferumfang",
+   "was": "Auf allen Bildern liegt ein Schal aus gleichem Stoff um den Hals, der alte Text nennt einen Bindegürtel; unklar, was mitkommt"
+  },
+  {
+   "id": "15492326228353",
+   "titel": "Langes trägerloses Kleid mit Schlitz und Volants",
+   "art": "lieferumfang",
+   "was": "Auf allen Bildern liegt ein schmales helles Band um den Hals, unklar, ob es mitkommt"
+  },
+  {
+   "id": "15448603525505",
+   "titel": "Leggings in Lederoptik für Damen mit Schlitz am Saum",
+   "art": "fremdes-bild",
+   "was": "Bild 2 zeigt Turnschuhe mit dem Logo einer bekannten Sportmarke"
+  },
+  {
+   "id": "16799731319175",
+   "titel": "Midikleid mit Blumenmuster, Trägern und Schlitz",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt rote Blumen auf Creme, der alte Text nennt Gelb oder Rot, zur Wahl steht nur die Grösse"
+  },
+  {
+   "id": "16799731319175",
+   "titel": "Midikleid mit Blumenmuster, Trägern und Schlitz",
+   "art": "anderes",
+   "was": "Nur XS und M wählbar, S und L fehlen"
+  },
+  {
+   "id": "15448755536257",
+   "titel": "Langes Mantelkleid mit Tulpenmuster und Puffärmeln",
+   "art": "fremdes-bild",
+   "was": "Bild 2 zeigt ein ganz anderes, weisses Kleid mit kurzen Ärmeln"
+  },
+  {
+   "id": "15448110694785",
+   "titel": "Neckholder-Badeanzug mit Raffung am Bauch",
+   "art": "anderes",
+   "was": "Bisher als Body verkauft, die Bilder zeigen einen Badeanzug; Kategorie prüfen"
+  },
+  {
+   "id": "15448600150401",
+   "titel": "Zweiteiler für Damen aus schulterfreiem Top und Hose",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 und 4 zeigen das Set in Weiss, Bild 2 und 3 in Schwarz, der alte Text nennt Schwarz; zur Wahl steht nur die Grösse"
+  },
+  {
+   "id": "15447987356033",
+   "titel": "Bademode-Set mit One-Shoulder-Top und Wickelrock",
+   "art": "lieferumfang",
+   "was": "Alle Bilder zeigen ein bauchfreies Oberteil mit langem Wickelrock, der alte Text nennt nur ein Badekleid; unklar, ob Rock und Bikinihose mitkommen"
+  },
+  {
+   "id": "15523984736641",
+   "titel": "Satinbluse für Damen mit Spitze und Knopfleiste",
+   "art": "anderes",
+   "was": "Bild 1 zeigt die Bluse von hinten mit fast langen Ärmeln, Bild 2 bis 4 Ärmel bis zum Ellbogen; Ärmellänge klären"
+  },
+  {
+   "id": "15448546017665",
+   "titel": "Spitzen-Body mit Leo-Print und dünnen Trägern",
+   "art": "anderes",
+   "was": "Bisher als Jumpsuit mit Dreiviertelhose verkauft, die Bilder zeigen einen Body im Wäschestil; Kategorie prüfen"
+  },
+  {
+   "id": "15447882891649",
+   "titel": "Strick-Schulterschal für Damen, 100 × 41 cm",
+   "art": "anderes",
+   "was": "Ein Zusatzbild zeigt ein schwarz-weiss gemustertes Modell, das es nicht zur Auswahl gibt."
+  },
+  {
+   "id": "15449110970753",
+   "titel": "Sweatshirt für Damen mit bestickten Blumenärmeln",
+   "art": "fremdes-bild",
+   "was": "Auf mehreren Bildern liegt eine Handtasche mit Louis-Vuitton-Monogramm im Bild."
+  },
+  {
+   "id": "15523936272769",
+   "titel": "Oversize-Hemdbluse mit geraffter Front und Schnalle",
+   "art": "fremdes-bild",
+   "was": "Ein Zusatzbild zeigt Schachteln mit Chanel-Logo und ein chinesisches Shop-Wasserzeichen."
+  },
+  {
+   "id": "15497460679041",
+   "titel": "Maxikleid ohne Ärmel mit Knopfleiste und Spitzensaum",
+   "art": "anderes",
+   "was": "Von vorne wirkt der untere Teil wie zwei weite Hosenbeine, von hinten wie ein Rock; am Muster klären, ob Kleid oder Jumpsuit."
+  },
+  {
+   "id": "15448605163905",
+   "titel": "Pyjamahose für Damen mit Herz-Print, weites Bein",
+   "art": "lieferumfang",
+   "was": "Zusatzbilder zeigen Bandeau-Top und Shorts im gleichen Print, zur Wahl stehen nur Grössen."
+  },
+  {
+   "id": "15448537399681",
+   "titel": "Jumpsuit ohne Ärmel mit Print und Bindegürtel",
+   "art": "fremdes-bild",
+   "was": "Ein Zusatzbild (Rückansicht) trägt das Wasserzeichen «SHEIN»."
+  },
+  {
+   "id": "15496579711361",
+   "titel": "Ärmelloses Kleid mit Stehkragen und Pferde-Print",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen das Kleid ärmellos und mit kurzen Ärmeln, zur Wahl stehen nur Grössen."
+  },
+  {
+   "id": "16603332968839",
+   "titel": "Sandalen mit Blockabsatz, Perlenband und Schleife",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen Cremeweiss und Hellgelb, zur Wahl stehen nur Grössen."
+  },
+  {
+   "id": "16768259588487",
+   "titel": "Smart-Armband mit Strass und Pulsmessung für Damen",
+   "art": "fremdes-bild",
+   "was": "Auf dem Textbild trägt das Model eine Kappe mit Nike-Logo."
+  },
+  {
+   "id": "16800047432071",
+   "titel": "Bluetooth-Modul BT-1 für Solar-Laderegler",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text beschreiben einen Laderegler 12/24 V, 20 A. Alle Bilder und das Gewicht von 176 g zeigen nur das Modul BT-1."
+  },
+  {
+   "id": "15448877105537",
+   "titel": "Smartwatch mit Textilband und Pulsmessung, 1.3 Zoll",
+   "art": "wahl-fehlt",
+   "was": "Ein Zusatzbild zeigt eine beige Ausführung, die es nicht zur Auswahl gibt."
+  },
+  {
+   "id": "15481072550273",
+   "titel": "Smartwatch mit Silikon- oder Metallband, 1.3 Zoll",
+   "art": "wahl-fehlt",
+   "was": "Ein Zusatzbild zeigt ein schwarzes Metallband, das es nicht zur Auswahl gibt."
+  },
+  {
+   "id": "15448876810625",
+   "titel": "Smartwatch mit 1.2-Zoll-Farbdisplay, nur 31 g",
+   "art": "anderes",
+   "was": "Ein Zusatzbild zeigt auf dem Display eine Frau im BH."
+  },
+  {
+   "id": "15448880742785",
+   "titel": "Smartwatch mit länglichem Display, Puls und Schlaf",
+   "art": "gesundheit",
+   "was": "Ein Zusatzbild wirbt mit EKG, «Pulse Therapy» und «Viscera detection»."
+  },
+  {
+   "id": "15516154233217",
+   "titel": "Smartwatch mit 1.3-Zoll-Display und USB-Direktstecker",
+   "art": "gesundheit",
+   "was": "Ein Zusatzbild zeigt Uhr und App mit Blutdruckwert 115/66 mmHg."
+  },
+  {
+   "id": "15493915771265",
+   "titel": "Smartwatch mit seitlicher Taschenlampe, 1.54 Zoll",
+   "art": "gesundheit",
+   "was": "Zwei Zusatzbilder stellen die Anzeige neben ein Fieberthermometer mit 36.6 °C."
+  },
+  {
+   "id": "16809311895943",
+   "titel": "Ferrofluid-Lautsprecher mit rundem Sichtfenster",
+   "art": "anderes",
+   "was": "Ob der Lautsprecher über Bluetooth oder Kabel spielt, steht nicht auf der Karte und ist auf den Bildern nicht zu erkennen."
+  },
+  {
+   "id": "16613799985543",
+   "titel": "Silikon-Schutzset für Meta Quest 2 und Controller",
+   "art": "anderes",
+   "was": "Modell Meta Quest 2 ist nur an den Bildern erkannt, Passform bitte bestätigen. Das siebte Bild im Shop zeigt das ganze Set und taugt besser als Hauptbild."
+  },
+  {
+   "id": "15512414093697",
+   "titel": "Hybrid-Smartwatch mit Zeigern und kleinem Display",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen ein Silikonband und ein Metallband, zur Wahl steht nichts."
+  },
+  {
+   "id": "15448873468289",
+   "titel": "LED-Leuchtbrille im Cyberpunk-Look für die Fasnacht",
+   "art": "anderes",
+   "was": "Der Unterschied zwischen Einzel- und Doppelsteuerung ist nicht zu erkennen, und das Bild der schwarzen Akku-Ausführung zeigt weisse Bügel. Unklar ist auch, ob die Leuchtfarbe umschaltet."
+  },
+  {
+   "id": "16613828657543",
+   "titel": "LED-Ringlicht mit Handyhalter und Klemme",
+   "art": "lieferumfang",
+   "was": "Auf dem ersten Bild ist ein Fernauslöser zu sehen, im Text steht nichts davon."
+  },
+  {
+   "id": "16732212855175",
+   "titel": "Digitales Nachtsichtgerät mit Infrarot und Display",
+   "art": "anderes",
+   "was": "«Nachtsichtgerät» und «Nachtsichtgerät 2» zeigen dieselbe Bauform, der Unterschied ist nicht zu erkennen. Reichweiten auf den Bildern und im alten Text widersprechen sich."
+  },
+  {
+   "id": "15449128403329",
+   "titel": "GPS-Notrufuhr mit SOS-Taste und Pulsmessung",
+   "art": "funk",
+   "was": "Auf einem Bild steht nur «4G LTE», die Frequenzbänder sind nicht angegeben."
+  },
+  {
+   "id": "15447870112129",
+   "titel": "Powerbank mit 66 W und digitaler Akkuanzeige",
+   "art": "anderes",
+   "was": "Die Kapazität in mAh steht weder im Text noch auf den Bildern. Ein Zusatzbild zeigt ein anderes Modell mit 120 W."
+  },
+  {
+   "id": "15480484331905",
+   "titel": "NFC-Tags NTAG215 zum Beschreiben, 100 Stück",
+   "art": "anderes",
+   "was": "Bilder der Ausführungen sind vertauscht: «Rund» zeigt eckige Karten, «Eckig» zeigt runde Scheiben. Vor dem nächsten Verkauf klären, was welche Ausführung liefert."
+  },
+  {
+   "id": "15481076875649",
+   "titel": "Runde Smartwatch mit Puls- und Temperaturmessung",
+   "art": "anderes",
+   "was": "Vier Bilder zeigen ein anderes Modell mit Kompassring (rotes und schwarzes Band), das nicht zur Auswahl steht."
+  },
+  {
+   "id": "15512340300161",
+   "titel": "Flache runde Smartwatch mit Silikonband, 1.1 Zoll",
+   "art": "wahl-fehlt",
+   "was": "Mehrere Bilder zeigen eine dunkelgraue Ausführung, die es nicht zur Auswahl gibt."
+  },
+  {
+   "id": "15506291491201",
+   "titel": "Runde Smartwatch mit zwei Kronen, 1.3 Zoll",
+   "art": "wahl-fehlt",
+   "was": "Zwei Bilder zeigen eine rosa Ausführung, die es nicht zur Auswahl gibt."
+  },
+  {
+   "id": "15504149676417",
+   "titel": "Runde Smartwatch mit gelochtem Sportband, 1.3 Zoll",
+   "art": "gesundheit",
+   "was": "Zwei Zusatzbilder werben mit Blutdruckmessung."
+  },
+  {
+   "id": "15519833325953",
+   "titel": "Runde Smartwatch mit Metallband oder Band in Lederoptik",
+   "art": "gesundheit",
+   "was": "Bild 1 zeigt in der App Blutdruckwerte."
+  },
+  {
+   "id": "15504149578113",
+   "titel": "Runde Smartwatch mit Edelstahlgehäuse und Krone",
+   "art": "gesundheit",
+   "was": "Bild 1 und ein weiteres Bild werben mit EKG (ECG+PPG). Bild 1 zeigt zudem ein blaues Band, das es nicht zur Auswahl gibt."
+  },
+  {
+   "id": "15497434202497",
+   "titel": "Tassenwärmer mit kabelloser Ladefläche fürs Handy",
+   "art": "lieferumfang",
+   "was": "Der alte Text sagt, die Tasse habe ein eigenes Empfangsmodul. Das Gewicht von 253 g spricht für die Platte allein. Klären, ob sie mit jeder Tasse wärmt."
+  },
+  {
+   "id": "16797822386567",
+   "titel": "Uhrenbeweger für eine Automatikuhr mit LED-Licht",
+   "art": "lieferumfang",
+   "was": "Netzteil und Steckertyp sind auf keinem Bild zu sehen, im alten Text steht nur 100 bis 240 V."
+  },
+  {
+   "id": "15516196340097",
+   "titel": "Eckige Smartwatch mit IP68 und Silikonband, 1.3 Zoll",
+   "art": "gesundheit",
+   "was": "Ein Zusatzbild zeigt ein Symbol für Blutdruckmessung (BP)."
+  },
+  {
+   "id": "15503164703105",
+   "titel": "Wärmegurt für den Bauch mit 3 Heizstufen und Massage",
+   "art": "lieferumfang",
+   "was": "Unklar, ob der Akku mitkommt: ein Bild zeigt ihn in der Tasche am Band, im alten Text steht nur «wiederaufladbar». Das fünfte Bild im Shop zeigt den Gurt am klarsten."
+  },
+  {
+   "id": "15451639284097",
+   "titel": "FPV-Antennen 5.8 GHz mit SMA für Videobrillen, 1 Paar",
+   "art": "anderes",
+   "was": "Der alte Text nennt die Polarisation RHCP, die Bilder RHCP/LHCP. Klären, was geliefert wird."
+  },
+  {
+   "id": "15493751472513",
+   "titel": "Elektrischer Gua Sha fürs Gesicht mit Wärme und Vibration",
+   "art": "gesundheit",
+   "was": "Bilder werben mit «Red Light Therapy» und «acupuncture massage»."
+  },
+  {
+   "id": "15493751472513",
+   "titel": "Elektrischer Gua Sha fürs Gesicht mit Wärme und Vibration",
+   "art": "anderes",
+   "was": "Das fünfte Bild im Shop zeigt das Gerät ohne Werbetext und taugt am besten als Hauptbild."
+  },
+  {
+   "id": "15447564550529",
+   "titel": "Faltbare Drohne mit Kamera und Display-Fernsteuerung",
+   "art": "anderes",
+   "was": "«Dual-Elektro» im alten Titel heisst wohl zwei Akkus, auf den Bildern steht nichts davon. Bilder zeigen zwei verschiedene Fernsteuerungen."
+  },
+  {
+   "id": "15443496960385",
+   "titel": "Fitness-Tracker ohne Display mit Stoffarmband",
+   "art": "gesundheit",
+   "was": "Bild 1 wirbt mit Blutdruck, Blutsauerstoff und Stress."
+  },
+  {
+   "id": "15454914281857",
+   "titel": "Tuning-Set aus Metall für RC-Auto K989 mit Dämpfern",
+   "art": "anderes",
+   "was": "Zwei Bilder zeigen das Set ohne Antriebswellen, eines davon auch ohne Dämpfer. Die Bilder der beiden Ausführungen zeigen alles."
+  },
+  {
+   "id": "15443495846273",
+   "titel": "Mini-Beamer mit schwenkbarem Fuss und HDMI",
+   "art": "fremdes-bild",
+   "was": "Zwei Bilder zeigen Logos von YouTube, Netflix, Prime Video, Hulu, Disney und Google Play."
+  },
+  {
+   "id": "15443495846273",
+   "titel": "Mini-Beamer mit schwenkbarem Fuss und HDMI",
+   "art": "lieferumfang",
+   "was": "Ein Bild verspricht Fernbedienung, HDMI-Kabel und Leinwand als Geschenk, im alten Text steht nichts davon. Auflösung und Helligkeit sind nirgends angegeben."
+  },
+  {
+   "id": "15443497976193",
+   "titel": "Mini-Beamer 720p mit WLAN, Bluetooth und 200 ANSI-Lumen",
+   "art": "anderes",
+   "was": "Das Bild der weissen Ausführung zeigt einen schwarzen Beamer mit dem Wort «White»."
+  },
+  {
+   "id": "15447563272577",
+   "titel": "Mini-Drohne mit 360°-Flip und Propellerschutz",
+   "art": "anderes",
+   "was": "Ein Bild sagt «Record the beauty at any time», eine Kamera ist aber nirgends zu sehen. Bitte bestätigen, dass keine eingebaut ist."
+  },
+  {
+   "id": "15443495879041",
+   "titel": "Kinder-Nachtlicht mit Projektor, Karussell mit Häschen",
+   "art": "anderes",
+   "was": "Nur das fünfte Bild im Shop zeigt das Gerät (rosa Karussell mit Karton «Bunny’s Carousel Night Light Projector»), die anderen zeigen nur die Projektion. Dieses Bild gehört an die erste Stelle."
+  },
+  {
+   "id": "15472930062721",
+   "titel": "Audio-Mischpult für Streaming und Podcast mit USB-C",
+   "art": "anderes",
+   "was": "Tasten und Regler tragen auf den Bildern chinesische Schrift. Klären, ob es eine Ausführung mit englischer Beschriftung gibt."
+  },
+  {
+   "id": "15510927868289",
+   "titel": "Taschenalarm mit Handschlaufe und Schlüsselring",
+   "art": "anderes",
+   "was": "Der alte Text nennt mindestens 130 dB, die Packung 120 dB. Übernommen ist der Wert der Packung."
+  },
+  {
+   "id": "15523542303105",
+   "titel": "USB-MIDI-Kabel für Keyboard und E-Piano, 2 m",
+   "art": "anderes",
+   "was": "Bild 1 zeigt ein USB-Kabel mit RS232-Stecker, das nicht zur Ware gehört."
+  },
+  {
+   "id": "15523542303105",
+   "titel": "USB-MIDI-Kabel für Keyboard und E-Piano, 2 m",
+   "art": "wahl-fehlt",
+   "was": "Die Modelle A und B sehen auf den Bildern gleich aus, der Unterschied ist nicht zu erkennen."
+  },
+  {
+   "id": "15496270250369",
+   "titel": "AR-Spielpistole mit Handyhalter und Bluetooth",
+   "art": "lieferumfang",
+   "was": "Bild 4 zeigt eine Lupe mit Klemme, im alten Text steht nichts davon. Die nötige App ist nicht genannt."
+  },
+  {
+   "id": "15496270250369",
+   "titel": "AR-Spielpistole mit Handyhalter und Bluetooth",
+   "art": "anderes",
+   "was": "Spielzeug in Pistolenform (weiss, schwarz, rot, klar als Spielzeug erkennbar). Bitte entscheiden, ob es in den Laden passt."
+  },
+  {
+   "id": "15495127892353",
+   "titel": "Griffschalen für Xbox One Elite Controller Gen. 1, Paar",
+   "art": "lieferumfang",
+   "was": "Der alte Text nennt auch Seitenteile, Bodenabdeckung und Batteriefachdeckel, die Bilder zeigen nur zwei Griffe. Ein Bild zeigt den Controller der zweiten Generation, Passform bitte bestätigen."
+  },
+  {
+   "id": "15448847221121",
+   "titel": "Kabelloses Gamepad mit USB-Empfänger, 2 Modelle",
+   "art": "lieferumfang",
+   "was": "Bilder 1 bis 3 zeigen Etui, Ladestation und Wechselteile, der Text nennt nur Gamepad, Empfänger und Kabel. Eine Ausführung wiegt 870 g, die andere 420 g: klären, was dabei ist."
+  },
+  {
+   "id": "15454069227905",
+   "titel": "Handyständer mit Anschluss für Tastatur und Maus",
+   "art": "fremdes-bild",
+   "was": "Ein Zusatzbild zeigt Figuren aus bekannten Spielen."
+  },
+  {
+   "id": "15448849252737",
+   "titel": "Schutzhülle für Nintendo Switch, transparent mit Motiv",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen drei Motive (Let’s Music, Moon, Schachbrett) und zwei Konsolentypen (Switch und Switch OLED), zur Wahl steht nichts."
+  },
+  {
+   "id": "15446267625857",
+   "titel": "Controller-Paar für Nintendo Switch, kabellos",
+   "art": "fremdes-bild",
+   "was": "Zwei Zusatzbilder zeigen eine Szene aus einem Zelda-Spiel auf dem Bildschirm."
+  },
+  {
+   "id": "15458756657537",
+   "titel": "Magnetischer Selfie-Bildschirm fürs Handy",
+   "art": "anderes",
+   "was": "Ob das Modell ohne Touchscreen auch ein Fülllicht hat, zeigen die Bilder nicht. Welche Handys unterstützt werden (iPhone, Android), steht nirgends."
+  },
+  {
+   "id": "16774023283079",
+   "titel": "Aufbewahrungsbox für Schranktür und Wand zum Kleben",
+   "art": "lieferumfang",
+   "was": "Die meisten Bilder zeigen zwei Boxen übereinander, eine Stückzahl ist nirgends genannt."
+  },
+  {
+   "id": "16815010972039",
+   "titel": "Drohne mit Rädern für Boden und Luft, 2.4 GHz",
+   "art": "anderes",
+   "was": "Die Schachtel zeigt ein Kamera-Symbol. Ob die Ausführungen ohne 4K wirklich keine Kamera haben, bitte bestätigen."
+  },
+  {
+   "id": "15454001168769",
+   "titel": "Reinigungsbürste aus Gummi mit Abziehlippe und Griff",
+   "art": "anderes",
+   "was": "Wofür die Bürste gedacht ist (Tierhaare, Polster, Fenster), steht nirgends. Bitte klären, dann gehört das Wort in den Titel."
+  },
+  {
+   "id": "15476178092417",
+   "titel": "Tragbarer Gürtelventilator mit 5 Stufen, zum Umhängen",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen ein Umhängeband, der alte Text nennt als Lieferumfang nur den Ventilator."
+  },
+  {
+   "id": "16801400881543",
+   "titel": "Indoor-Kräutergarten mit LED-Pflanzenlampe",
+   "art": "stecker",
+   "was": "Die Lampe läuft mit 100 bis 240 V, der Steckertyp ist nirgends genannt."
+  },
+  {
+   "id": "15454162420097",
+   "titel": "Kleiner Turmventilator mit Fernbedienung, auch für die Wand",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen das Gitter in Blau und in Schwarz, zur Wahl steht keine Farbe."
+  },
+  {
+   "id": "15454162420097",
+   "titel": "Kleiner Turmventilator mit Fernbedienung, auch für die Wand",
+   "art": "anderes",
+   "was": "Das fünfte Bild im Shop zeigt den Ventilator ohne Werbetext auf Weiss und taugt am besten als Hauptbild."
+  },
+  {
+   "id": "15455374246273",
+   "titel": "Handventilator mit LED-Licht und Powerbank-Funktion",
+   "art": "anderes",
+   "was": "Die Kapazität des Akkus steht nirgends, für die Powerbank-Funktion wäre sie wichtig. Ein Bild nennt den Ventilator «hair dryer»."
+  },
+  {
+   "id": "16778347610503",
+   "titel": "Wein-Picknicktisch aus Holz für 2 Flaschen und 2 Gläser",
+   "art": "anderes",
+   "was": "Masse sind nirgends angegeben. Das alte Gewicht 594 g passt nicht zu 1308 g mit Verpackung."
+  },
+  {
+   "id": "15509389214081",
+   "titel": "Hundeleine aus Seil mit zwei Karabinern, 180 cm",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen auch Orange/Blau (und klein Blau), wählbar sind nur Rosa und «Pink / Grün»; die einzige Leine mit Grün ist auf dem Bild lila-grün, darum umbenannt."
+  },
+  {
+   "id": "15518548787585",
+   "titel": "Hundegeschirr mit Griff am Rücken, verstellbar",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text versprechen eine Leine, alle Bilder zeigen nur das Geschirr (120–130 g)."
+  },
+  {
+   "id": "15454499864961",
+   "titel": "Hundegeschirr mit breitem Rückenteil, S und M",
+   "art": "lieferumfang",
+   "was": "Alter Titel sprach von einem Halsband, alle Bilder zeigen ein Geschirr (145–165 g); Bild 4 zeigt zusätzlich eine Leine."
+  },
+  {
+   "id": "15508464992641",
+   "titel": "Hundehalsband mit Leine im Set, Tupfenmuster",
+   "art": "lieferumfang",
+   "was": "Alter Titel nennt nur das Halsband, drei von vier Bildern zeigen Halsband und Leine (80–125 g); bitte prüfen, ob die Leine dabei ist."
+  },
+  {
+   "id": "15500460491137",
+   "titel": "Halskrause für Hunde und Katzen als Leckschutz",
+   "art": "anderes",
+   "was": "Grössen 3, 4, 7, 9 und 10 stehen ohne Zentimeter; im alten Text stehen fünf Halsumfänge (16.5–25.4, 21.5–30.4, 24.1–37.4, 31.75–48.8, 38.7–59.6 cm). Zuordnung klären und in die Auswahl schreiben."
+  },
+  {
+   "id": "15517644063105",
+   "titel": "Hundegeschirr in Y-Form in 8 Farben, S bis XL",
+   "art": "lieferumfang",
+   "was": "Die Farbwahl enthält «Set · Schwarz», «Set · Pink» und «Set · Blau»; was zum Set gehört (wohl eine Leine), zeigt kein Bild. Danach Werte klar benennen."
+  },
+  {
+   "id": "15524867211649",
+   "titel": "Hundegeschirr mit Griff und Schriftzug, XS bis XXL",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt ein buntes Muster mit «SERVICE DOG», Bild 2 Dunkelblau-Camouflage mit «BEST FRIEND»; wählbar ist nur die Grösse. Klären, welches Muster und welcher Schriftzug geliefert wird."
+  },
+  {
+   "id": "15510929768833",
+   "titel": "Hundegeschirr mit Leine in 2 Mustern",
+   "art": "wahl-fehlt",
+   "was": "Keine Grössenangabe: Brustumfang und Leinenlänge fehlen, der alte Titel sagt nur «mittelgrosse Hunde»."
+  },
+  {
+   "id": "15517622567297",
+   "titel": "Hundegeschirr mit Griff und Reflexstreifen",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text versprechen eine Leine, alle Bilder zeigen nur das Geschirr."
+  },
+  {
+   "id": "16783008268679",
+   "titel": "Hundegeschirr-Set aus Samt mit Leine und Halsband",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen je Farbe unterschiedlich viele Teile: Rosa ohne sichtbare Leine, Lila ohne Stoffblume. Set-Inhalt je Farbe prüfen."
+  },
+  {
+   "id": "15496334147969",
+   "titel": "Hundehalsband oder passende Leine aus Stoff",
+   "art": "anderes",
+   "was": "Modell 1, 2 und 3 sind vermutlich die Halsbandgrössen XS (17–25 cm), S (21–31 cm) und M (24–38 cm) aus dem alten Text. Beim Lieferanten prüfen und so benennen."
+  },
+  {
+   "id": "16782969536903",
+   "titel": "Hundehalsband mit Bergmotiv, Grösse M oder L",
+   "art": "anderes",
+   "was": "Modell «Half P Kette» (Bild 2) ist ein Zughalsband. Klären, ob es einen Zugstopp hat; ohne Stopp ist es in der Schweiz nicht erlaubt und die Ausführung muss weg."
+  },
+  {
+   "id": "15500984222081",
+   "titel": "Hundeleine mit Blitzmuster, 120 cm lang",
+   "art": "lieferumfang",
+   "was": "Alter Text beschreibt nur ein Band von 120 cm (160 g), Bild 2 zeigt auch ein Halsband. Prüfen, ob es dabei ist."
+  },
+  {
+   "id": "15500984222081",
+   "titel": "Hundeleine mit Blitzmuster, 120 cm lang",
+   "art": "fremdes-bild",
+   "was": "Bild 4 zeigt ein fremdes Hundekopf-Logo und acht Muster, die man nicht wählen kann."
+  },
+  {
+   "id": "15503287484801",
+   "titel": "Hundehalsband aus Jeansstoff mit Leine und Fliege",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text nennen nur Halsband und Leine, zwei Bilder zeigen zusätzlich eine Fliege. Prüfen, ob sie dabei ist."
+  },
+  {
+   "id": "15503146680705",
+   "titel": "Halsband, Leine und Fliege aus Jeansstoff für Hunde",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text nennen nur das Halsband, Bilder und Gewicht (120–257 g) sprechen für das Set mit Leine und Fliege. Prüfen."
+  },
+  {
+   "id": "15496381694337",
+   "titel": "Hundeleine oder Halsband mit Schleife in 4 Farben",
+   "art": "anderes",
+   "was": "Bild 2 und 3 tragen einen englischen Hinweis zur Gravur («No remarks means no engraving»). Eine Gravur kann man nicht bestellen, Bilder ohne Textkasten verwenden."
+  },
+  {
+   "id": "15502306869633",
+   "titel": "Hundehalsband mit Leine und Fliege in Satinoptik",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text nennen nur Leine und Halsband, drei Bilder zeigen zusätzlich eine Fliege. Prüfen, ob sie dabei ist."
+  },
+  {
+   "id": "15510929703297",
+   "titel": "Hundehalsband mit Leine im Set, Drachenfrucht-Muster",
+   "art": "lieferumfang",
+   "was": "Alle vier Bilder zeigen nur die Leine, der alte Titel, der Text und die Grössen beschreiben das Halsband; 143–183 g passen zu einem Set aus beidem. Lieferumfang klären und Bild vom Halsband ergänzen."
+  },
+  {
+   "id": "15509347565953",
+   "titel": "Hundehalsband mit Leine im Set, Ethno-Muster",
+   "art": "lieferumfang",
+   "was": "Die Leine ist ganz abgebildet, das Halsband nur im Ausschnitt (120 g). Prüfen, ob beides geliefert wird, und ein Bild vom Set nach vorne nehmen. Gleiches Muster wie nr 49, dort mit Fliege."
+  },
+  {
+   "id": "15503147368833",
+   "titel": "Hundehalsband mit Leine und Fliege, Rautenmuster",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text nennen nur Halsband und Leine, zwei Bilder zeigen zusätzlich eine Fliege. Prüfen, ob sie dabei ist."
+  },
+  {
+   "id": "16743495926151",
+   "titel": "Katzenhaus in Holzoptik zum Zusammenstecken",
+   "art": "anderes",
+   "was": "Alter Titel und Text nennen Wellpappe, auf den Bildern sieht es nach dünner Holzplatte aus. Material und Masse klären."
+  },
+  {
+   "id": "15523238019457",
+   "titel": "Katzengeschirr mit Klickverschluss, S bis L",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text versprechen eine Leine, alle Bilder zeigen nur das Geschirr (40–80 g)."
+  },
+  {
+   "id": "15509354480001",
+   "titel": "Katzenhalsband mit Glöckchen und rundem Verschluss",
+   "art": "lieferumfang",
+   "was": "Jedes Bild zeigt zwei Halsbänder und eine Stoffblume, die Auswahl kennt nur Rosa und Blau (140 g). Klären, ob ein Set aus zwei Halsbändern und Blume geliefert wird. Halsumfang 21–50 cm aus dem alten Text ebenfalls prüfen."
+  },
+  {
+   "id": "15455516688769",
+   "titel": "Katzenhöhle im Weihnachtsbaum-Design, 2 Grössen",
+   "art": "anderes",
+   "was": "Masse für Klein und Gross fehlen."
+  },
+  {
+   "id": "15455516787073",
+   "titel": "Kratzspielzeug für Katzen mit Kugelbahn, 4 Modelle",
+   "art": "anderes",
+   "was": "Zum Modell «Säulenfangball» gibt es unter den vier Bildern kein eindeutiges; Bild und Masse je Modell ergänzen."
+  },
+  {
+   "id": "15495083917697",
+   "titel": "Kratzbaum für Katzen in Karottenform aus Sisal",
+   "art": "wahl-fehlt",
+   "was": "Bild 2 zeigt zwei Grössen, es gibt keine Auswahl; der alte Text nennt die mittlere Ausführung 26 × 26 × 29 cm."
+  },
+  {
+   "id": "15496430420353",
+   "titel": "Kratzbaum für Katzen mit Kugel und Hängeball, 40 cm",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen Orange und Grün, es gibt keine Farbauswahl. Klären, welche Farbe geliefert wird, oder Auswahl nachrüsten."
+  },
+  {
+   "id": "15454079648129",
+   "titel": "Kratzbaum mit transparenter Liegeschale und Plattformen",
+   "art": "wahl-fehlt",
+   "was": "Bild 2 zeigt einen anderen, höheren Kratzbaum mit Haus und Leiter, es gibt keine Auswahl. Gewicht 4.7 kg passt zum kleinen Modell; Bild 2 entfernen."
+  },
+  {
+   "id": "15496442020225",
+   "titel": "LED-Halsbandlicht für Hunde mit USB-Kabel",
+   "art": "anderes",
+   "was": "Die Auswahl nennt Frischrosa, Zartgrau, Sanftes Grün und Karamellmokka, das Licht ist auf allen Bildern weiss. Die Packungen unterscheiden sich in Farbe und Motivpaar (Knochen/Feder, Wurst/Herz, Hand/Fisch, Poulet/Knochen). Zuordnung klären und Auswahl nach Motiv benennen."
+  },
+  {
+   "id": "15496333623681",
+   "titel": "LED-Hundehalsband mit leuchtender Schrift",
+   "art": "anderes",
+   "was": "Es fehlt, wie man den Text einstellt (Tasten, App oder Bluetooth) und für welchen Halsumfang das Band passt."
+  },
+  {
+   "id": "15510926623105",
+   "titel": "Aquarium-Scheibenreiniger mit Magnet und Schaber",
+   "art": "anderes",
+   "was": "Zulässige Glasdicke je Grösse fehlt. Der Schaber hat eine Metallklinge (Bild 1), gegen die Klingen-Regel prüfen."
+  },
+  {
+   "id": "16769489502599",
+   "titel": "Mini-Kamera für Haustiere, mit oder ohne Halsband",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen die Kamera in Weiss und Schwarz, es gibt keine Farbauswahl."
+  },
+  {
+   "id": "16769489502599",
+   "titel": "Mini-Kamera für Haustiere, mit oder ohne Halsband",
+   "art": "lieferumfang",
+   "was": "Alter Text versprach eine wasserdichte Silikonhülle, Bild 2 führt sie als optionales Zubehör («Optional Accessories»)."
+  },
+  {
+   "id": "15452678717825",
+   "titel": "Napfständer für Hunde und Katzen aus Holz",
+   "art": "anderes",
+   "was": "Masse stehen nur unlesbar klein auf den Bildern, bitte ergänzen; Bilder vom Cloud-Napf und vom braunen Napf fehlen."
+  },
+  {
+   "id": "15512310284673",
+   "titel": "Hundegeschirr mit gepolsterter Brust, XS bis L",
+   "art": "lieferumfang",
+   "was": "Alter Titel verspricht eine Leine, alle Bilder zeigen nur das Geschirr (220–250 g)."
+  },
+  {
+   "id": "15516155380097",
+   "titel": "Hundeleine mit zwei Karabinern, 2.2 m lang",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text versprechen ein Set aus Leine, Brustgeschirr und Halsband, alle Bilder zeigen nur die Leine (326 g)."
+  },
+  {
+   "id": "15516058812801",
+   "titel": "Hundeleine mit zwei Griffen für grosse Hunde",
+   "art": "anderes",
+   "was": "Länge und Dicke der Leine fehlen in Text und Bildern."
+  },
+  {
+   "id": "15523085091201",
+   "titel": "Rollleine für Hunde mit Lampe, 5 oder 8 m",
+   "art": "anderes",
+   "was": "Der Auswahlwert «8cm» ist falsch, vermutlich 8 m wie «8M». Klären und zusammenlegen."
+  },
+  {
+   "id": "16743498350983",
+   "titel": "Katzentunnel in Ringform mit Weihnachtsmotiven, 80 cm",
+   "art": "anderes",
+   "was": "Alter Titel und Text versprechen Leuchten im Dunkeln, kein Bild zeigt es. Aussage weggelassen."
+  },
+  {
+   "id": "16820467073415",
+   "titel": "Tragegeschirr für Hunde mit Schultergurten, S bis 2XL",
+   "art": "anderes",
+   "was": "Gewicht oder Masse je Grösse fehlen. Auf den Bildern sind auch Labrador und Dobermann zu sehen, der Text nennt höchstens 27 kg."
+  },
+  {
+   "id": "15523952755073",
+   "titel": "Trinknapf mit Schwimmscheibe für Haustiere, 1 Liter",
+   "art": "anderes",
+   "was": "Alte Masse «20 cm Durchmesser, 4 cm Höhe» passen nicht zum viereckigen, höheren Napf. Masse ergänzen."
+  },
+  {
+   "id": "15512310776193",
+   "titel": "Hundegeschirr mit weichem Polster, S bis L",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text versprechen eine Leine («1x Zugseil»), alle Bilder zeigen nur das Geschirr (147–171 g)."
+  },
+  {
+   "id": "15512310776193",
+   "titel": "Hundegeschirr mit weichem Polster, S bis L",
+   "art": "anderes",
+   "was": "Auf Bild 1 und 2 ist ein Fleck schwarz übermalt, vermutlich ein Logo. Prüfen, was dort auf der Ware steht."
+  },
+  {
+   "id": "15502377222529",
+   "titel": "Hundehalsband aus Samt mit Metallverschluss, zweifarbig",
+   "art": "lieferumfang",
+   "was": "Titel und Text nennen nur das Halsband, Bild 1 zeigt die Leine, Bild 2 bis 4 das Halsband (140 g). Klären, was geliefert wird."
+  },
+  {
+   "id": "15502377222529",
+   "titel": "Hundehalsband aus Samt mit Metallverschluss, zweifarbig",
+   "art": "wahl-fehlt",
+   "was": "Es gibt keine Grössenauswahl und keine Angabe zum Halsumfang."
+  },
+  {
+   "id": "15522452537729",
+   "titel": "Hundeleine mit samtiger Oberfläche und Metallkarabiner",
+   "art": "lieferumfang",
+   "was": "Grössen XS bis XL passen zu einem Halsband, Bild 2 zeigt im Ausschnitt ein zweites Band mit Ring, der alte Text beschreibt nur die Leine (120–160 g). Klären, ob ein Halsband dabei ist und was die Grösse bedeutet."
+  },
+  {
+   "id": "16803743302023",
+   "titel": "Wärmende Augenmaske mit USB-Kabel, feste Form",
+   "art": "anderes",
+   "was": "Belegt ist nur die Wärmefunktion. Klären, ob das Gerät auch massiert und ob ein Akku eingebaut ist."
+  },
+  {
+   "id": "16803743302023",
+   "titel": "Wärmende Augenmaske mit USB-Kabel, feste Form",
+   "art": "lieferumfang",
+   "was": "Bild 3 zeigt Reiseartikel (Nackenkissen, Reiseadapter, Etui, Koffer), die nicht zur Maske gehören. Bild entfernen."
+  },
+  {
+   "id": "15507731743105",
+   "titel": "Augenmassagegerät mit Rotlicht, 2 Pads mit Box",
+   "art": "anderes",
+   "was": "Nirgends steht, wie die Pads geladen werden. Klären, ob die Box lädt und ob ein Kabel dabei ist."
+  },
+  {
+   "id": "16764983902599",
+   "titel": "Damenrasierer mit 4 Aufsätzen und Ladestation",
+   "art": "stecker",
+   "was": "Der Stecker des Netzteils ist auf keinem Bild zu erkennen. Prüfen, ob er in Schweizer oder EU-Steckdosen passt."
+  },
+  {
+   "id": "15448827036033",
+   "titel": "Eau de Parfum «Adventure» für Herren, 100 ml",
+   "art": "anderes",
+   "was": "Name, schwarzer Flakon, Pferde-Plakette und Duftnoten erinnern stark an Creed «Aventus». Ein fremder Markenname steht nicht auf der Ware; Markenprüfung nötig."
+  },
+  {
+   "id": "16760876335495",
+   "titel": "Elektrische Gesichtsreinigungsbürste mit 3 Aufsätzen",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text versprechen eine Feuchtigkeitscreme, kein Bild zeigt sie."
+  },
+  {
+   "id": "16803473588615",
+   "titel": "Massagegerät für den Körper mit Saugfunktion und Wärme",
+   "art": "stecker",
+   "was": "Der Stecker des Netzteils ist auf keinem Bild zu erkennen. Prüfen, ob er in Schweizer oder EU-Steckdosen passt."
+  },
+  {
+   "id": "16801876345223",
+   "titel": "Gesichtsmassage-Bügel mit zwei Polstern, ohne Strom",
+   "art": "lieferumfang",
+   "was": "Bild 3 zeigt eine andere Ware, eine Kinnbandage aus Stoff. Bild entfernen und klären, was geliefert wird."
+  },
+  {
+   "id": "15500460360065",
+   "titel": "Gesichtspflege-Set mit Retinol, 6-teilig",
+   "art": "gesundheit",
+   "was": "Bild 4 wirbt mit Vorher-Nachher-Bildern und «wrinkles −56.79 %», Bild 2 mit «45 % Retinol». Bilder entfernen."
+  },
+  {
+   "id": "15500460360065",
+   "titel": "Gesichtspflege-Set mit Retinol, 6-teilig",
+   "art": "anderes",
+   "was": "In der EU ist Retinol in Gesichtspflege auf 0.3 % begrenzt. Zusammensetzung beim Lieferanten anfordern, ohne Nachweis nicht verkaufen."
+  },
+  {
+   "id": "15495236485505",
+   "titel": "Gesichtspflege-Set mit Toner und Lotion, je 120 g",
+   "art": "lieferumfang",
+   "was": "Bild 2 und 4 zeigen zusätzlich einen Cremetiegel, der alte Text nennt Lotion und Creme, der alte Titel Toner und Lotion (1020 g). Klären, was im Set ist."
+  },
+  {
+   "id": "15495236485505",
+   "titel": "Gesichtspflege-Set mit Toner und Lotion, je 120 g",
+   "art": "anderes",
+   "was": "Bild 3 und 4 sind unten mit einer rosa Fläche übermalt; saubere Bilder besorgen."
+  },
+  {
+   "id": "15508423311745",
+   "titel": "Gesichtscreme mit Niacinamid und Hyaluronsäure",
+   "art": "gesundheit",
+   "was": "Bild 1, 3 und 4 werben mit Hautaufhellung («whitening», «brightening»). Bilder prüfen oder entfernen."
+  },
+  {
+   "id": "15508423311745",
+   "titel": "Gesichtscreme mit Niacinamid und Hyaluronsäure",
+   "art": "anderes",
+   "was": "Füllmenge und vollständige Inhaltsstoffe fehlen; der alte Titel nannte die Creme Concealer."
+  },
+  {
+   "id": "16740994384263",
+   "titel": "Gesichtsroller aus Stein mit Noppengriff, auch als 4er-Set",
+   "art": "anderes",
+   "was": "Die Modellnamen M2405, M2406, M3005 und M3006 sagen der Kundin nichts. Klären, welche Rolle gross und welche klein ist, und so benennen."
+  },
+  {
+   "id": "16740994384263",
+   "titel": "Gesichtsroller aus Stein mit Noppengriff, auch als 4er-Set",
+   "art": "anderes",
+   "was": "Der Stein ist rosa, alter Titel und Text nannten Jade. Steinart klären."
+  },
+  {
+   "id": "15493190058369",
+   "titel": "Pflegeset mit 2 Kollagen-Sticks und Augen-Pads",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text beschreiben nur Augen-Pads, Bild 4 zeigt 2 Stifte und 1 Packung Pads (222 g). Klären, ob das ganze Set geliefert wird."
+  },
+  {
+   "id": "16775429390727",
+   "titel": "Massagepistole mit 4 Aufsätzen und 30 Stufen",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt sechs Aufsätze, Bild 2 und der alte Text vier. Klären und Bild 1 anpassen."
+  },
+  {
+   "id": "15496530231681",
+   "titel": "Massageöl mit Pumpspender, 100 oder 500 ml",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text versprechen einen Massagestab, kein Bild zeigt ihn."
+  },
+  {
+   "id": "15496530231681",
+   "titel": "Massageöl mit Pumpspender, 100 oder 500 ml",
+   "art": "anderes",
+   "was": "Ingwer und Beifuss (Moxa) stehen nur im alten Text; Inhaltsstoffe klären. Beide Grössen wiegen fast gleich viel (538 und 572 g), das passt nicht zu 100 und 500 ml."
+  },
+  {
+   "id": "16802642231687",
+   "titel": "Mitesser-Sauger mit Saugköpfen und Schröpfaufsatz",
+   "art": "anderes",
+   "was": "Das Feld «Modell» hat nur den Wert «Englisch», vermutlich die Sprache der Anleitung. Am besten ganz entfernen."
+  },
+  {
+   "id": "16801432600967",
+   "titel": "Rasierset für Herren mit Pre-Shave-Öl und After Shave",
+   "art": "lieferumfang",
+   "was": "Bild 4 zeigt zusätzlich Rasierpinsel mit Ständer, Schale, Seife, Box und zwei Tücher, und 590 g passen nicht zu zwei kleinen Flaschen. Klären, was dabei ist, dann Text und Hauptbild ergänzen."
+  },
+  {
+   "id": "16803880108423",
+   "titel": "Trinkflasche mit Sprühfunktion und Trinkerinnerung",
+   "art": "anderes",
+   "was": "Füllmenge und Höhe fehlen, ebenso ob ein Akku eingebaut ist oder Batterien nötig sind."
+  },
+  {
+   "id": "16655826223495",
+   "titel": "Ergonomische Sitzschale mit Rückenstütze für den Stuhl",
+   "art": "gesundheit",
+   "was": "Bild 2 bis 4 werben mit «Correction of hunchback», «Posture Correction» und «Butt Lifting». Bilder ohne Text verwenden."
+  },
+  {
+   "id": "15520401260929",
+   "titel": "Kissenbezug aus Strick mit Holzknöpfen, 45 × 45 cm",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text nennen eine Faserfüllung; Name und 380 g sprechen für eine leere Hülle. Klären."
+  },
+  {
+   "id": "15477964767617",
+   "titel": "Dicke Strickjacke mit Schalkragen und Taschen",
+   "art": "anderes",
+   "was": "Der Artikel steht in der Herrenmode, die Bilder zeigen vermutlich eine Frau. Zielgruppe klären."
+  },
+  {
+   "id": "15485798121857",
+   "titel": "Herren-Strickpullover mit Streifen und Kreuz",
+   "art": "anderes",
+   "was": "Der alte Text nennt beim Kreuz «echtes Leder»; das ist nicht belegt. Material klären."
+  },
+  {
+   "id": "15497433579905",
+   "titel": "Gestreiftes Langarmhemd für Herren mit Schriftzug",
+   "art": "lieferumfang",
+   "was": "Drei Bilder zeigen eine Krawatte, der alte Text nennt keine. Klären, ob sie dabei ist."
+  },
+  {
+   "id": "16615658750343",
+   "titel": "Kapuzenjacke für Herren mit Reissverschluss und Nieten",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt eine Jacke mit schrägem Kragen ohne Nieten, Bild 2 bis 4 eine mit Nieten und Halbfinger-Handschuhen an den Ärmeln. Klären, welche geliefert wird, und falsches Bild entfernen."
+  },
+  {
+   "id": "16608883605895",
+   "titel": "Kariertes Langarmhemd für Herren in Leinenoptik",
+   "art": "anderes",
+   "was": "Der alte Text nennt 100 % Leinen; auf den Bildern nicht belegt. Material klären."
+  },
+  {
+   "id": "15500957974913",
+   "titel": "Kimonojacke für Herren mit Koi-Motiv am Rücken",
+   "art": "anderes",
+   "was": "Es ist nicht erkennbar, worin sich 01 und 07 unterscheiden; alle Bilder zeigen dasselbe Koi-Motiv. Klären und richtig benennen."
+  },
+  {
+   "id": "15523938795905",
+   "titel": "Kurzarmhemd für Herren mit Kubakragen und Blumenmotiv",
+   "art": "anderes",
+   "was": "Alter Titel und Text nennen das Hemd wasserdicht; nicht belegt, Aussage weggelassen."
+  },
+  {
+   "id": "16615657406855",
+   "titel": "Langarmhemd für Herren mit feinem Hahnentrittmuster",
+   "art": "lieferumfang",
+   "was": "Alle Bilder zeigen eine goldfarbene Kragennadel, am deutlichsten Bild 3. Klären, ob sie dabei ist."
+  },
+  {
+   "id": "15495214334337",
+   "titel": "Langarmshirt für Herren mit Kreuz und Rückenschrift",
+   "art": "anderes",
+   "was": "Vorne ist ein grosses rotes Kreuz aufgedruckt. Das Zeichen des Roten Kreuzes ist in der Schweiz gesetzlich geschützt; vor dem Verkauf rechtlich prüfen."
+  },
+  {
+   "id": "15454603215233",
+   "titel": "Weites Langarmhemd für Herren mit Kordelzug am Saum",
+   "art": "anderes",
+   "was": "Der alte Text nennt Grössen S bis 3XL, wählbar sind nur M und L."
+  },
+  {
+   "id": "15448574591361",
+   "titel": "Kurzer Baby-Strampler mit Spitzenkragen für Mädchen",
+   "art": "lieferumfang",
+   "was": "Bild 4 zeigt den Strampler mit einem Tüllrock, den man nicht wählen kann. Bild entfernen oder klären."
+  },
+  {
+   "id": "15500917342593",
+   "titel": "Hohe Bratpfanne aus Aluminium mit Glasdeckel, 24 cm",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt nur die Pfanne, Bild 2 und 4 zusätzlich Dämpfeinsatz, Eierform, Wender und Schwamm, Bild 3 Pfanne mit Deckel (24 cm). 3400 g sprechen für das ganze Set. Klären."
+  },
+  {
+   "id": "15500917342593",
+   "titel": "Hohe Bratpfanne aus Aluminium mit Glasdeckel, 24 cm",
+   "art": "anderes",
+   "was": "Der alte Titel sagt antihaft, der alte Text «nicht antihaftbeschichtet». Beschichtung und Induktion klären."
+  },
+  {
+   "id": "16776758493575",
+   "titel": "Auflaufform aus Keramik mit zwei Griffen",
+   "art": "lieferumfang",
+   "was": "Grösse unklar: Das Massbild nennt 8 Zoll (rund 20 cm), der alte Text 9.5 Zoll, und Bild 4 zeigt zwei verschieden grosse Formen."
+  },
+  {
+   "id": "15523180839297",
+   "titel": "Reisewasserkocher in Flaschenform, 600 ml",
+   "art": "stecker",
+   "was": "Kein Bild und kein Text nennt den Netzstecker, angegeben sind nur 110 bis 220 V."
+  },
+  {
+   "id": "15495212859777",
+   "titel": "Besteckeinsatz aus Bambus für die Schublade, 7 Fächer",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt einen Tragekasten mit Griff, Bilder 2 und 4 den Schubladeneinsatz; Gewicht (1600 bis 1900 g) und alter Text passen zum Einsatz."
+  },
+  {
+   "id": "15495212859777",
+   "titel": "Besteckeinsatz aus Bambus für die Schublade, 7 Fächer",
+   "art": "anderes",
+   "was": "Masse der Grössen Klein und Gross fehlen, der alte Text nennt unsinnige 120 Liter."
+  },
+  {
+   "id": "15500909150593",
+   "titel": "Butterdose mit Schneidegitter und transparentem Deckel",
+   "art": "lieferumfang",
+   "was": "Der alte Text nennt ein Buttermesser, auf der Packung sind nur Dose, Gitter und Deckel zu sehen."
+  },
+  {
+   "id": "15491394044289",
+   "titel": "Doppelwandiges Glas mit kleiner Figur im Boden",
+   "art": "anderes",
+   "was": "Die alten Angaben 400 ml, 100 × 92 mm und «mit Henkel» passen nicht zum hohen Glas ohne Henkel auf den Bildern."
+  },
+  {
+   "id": "16788119912839",
+   "titel": "Weindekanter mit Drehsockel, 1.1 l",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen neben dem Glasstopfen ein Döschen mit Reinigungsperlen: klären, ob es dabei ist."
+  },
+  {
+   "id": "16776396800391",
+   "titel": "Elektrischer Fleischwolf mit Wurstaufsatz",
+   "art": "stecker",
+   "was": "Der Netzstecker ist auf keinem Bild zu sehen, der alte Text nennt nur «über 240 V»."
+  },
+  {
+   "id": "16778359767431",
+   "titel": "Elektrischer Zerkleinerer mit Edelstahlschüssel, 300 W",
+   "art": "stecker",
+   "was": "Der alte Text nennt vier Steckertypen, eine Auswahl dafür gibt es nicht."
+  },
+  {
+   "id": "15448838930817",
+   "titel": "Crêpe-Pfanne aus Titan ohne Beschichtung, 28 bis 32 cm",
+   "art": "anderes",
+   "was": "Induktion unklar: Die Bilder nennen Induktion und Gas, der alte Text schliesst Induktion aus."
+  },
+  {
+   "id": "16776099234183",
+   "titel": "Kerzen-Bastelset mit Dochten und Klebepunkten",
+   "art": "lieferumfang",
+   "was": "Inhalt von Modell A, Modell B und Kombination Nr. 4 ist nicht zuzuordnen, die vier Bilder zeigen vier verschiedene Zusammenstellungen."
+  },
+  {
+   "id": "16609942110599",
+   "titel": "Kochtopf-Set aus Edelstahl mit Glasdeckeln, 5 Töpfe",
+   "art": "anderes",
+   "was": "Topfgrössen widersprechen sich: Das Bild nennt 18 bis 26 cm, der alte Text 16 bis 24 cm. Induktion steht nur im alten Text."
+  },
+  {
+   "id": "16778294624647",
+   "titel": "Messerhalter in Figurenform mit 5 Schlitzen",
+   "art": "anderes",
+   "was": "Die Figur gleicht dem bekannten Design-Messerblock «The Ex»: Designschutz prüfen."
+  },
+  {
+   "id": "16821100872071",
+   "titel": "Tragbarer Smoothie-Mixer mit USB-Akku",
+   "art": "anderes",
+   "was": "Der alte Text nennt 500 ml, das passt nicht zu einem Becher von 7 × 7 × 19.5 cm mit Motorfuss: Inhalt klären."
+  },
+  {
+   "id": "15501845070209",
+   "titel": "Wallholz aus Marmor mit Holzgriffen und Ständer",
+   "art": "wahl-fehlt",
+   "was": "Bilder 3 und 4 zeigen eine Ausführung mit Metallgriffen, wählbar ist sie nicht."
+  },
+  {
+   "id": "15508464632193",
+   "titel": "Airfryer-Zubehör-Set mit Backform, Dampfkorb und Rost",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen Backform, Dampfkorb, drei Spiesse und Rost, das Paketgewicht von 2520 g spricht für weitere Teile. Genaue Teileliste und Durchmesser fehlen."
+  },
+  {
+   "id": "15499875090817",
+   "titel": "Kuchenform aus Aluminiumguss mit Strahlenmuster",
+   "art": "fremdes-bild",
+   "was": "Auf Bild 1 ist auf zwei Strahlen eine Prägung zu sehen, vermutlich ein Herstellername: in Originalgrösse prüfen."
+  },
+  {
+   "id": "15499875090817",
+   "titel": "Kuchenform aus Aluminiumguss mit Strahlenmuster",
+   "art": "anderes",
+   "was": "Durchmesser und Inhalt der Form fehlen."
+  },
+  {
+   "id": "16799704383879",
+   "titel": "Sake-Set aus Keramik mit Flasche und 6 Bechern",
+   "art": "lieferumfang",
+   "was": "Der alte Text spricht von vier oder sechs Bechern, die Bilder aller vier Ausführungen zeigen sechs."
+  },
+  {
+   "id": "15458579480961",
+   "titel": "Schneidebrett-Set in Buchform mit Ständer, 3 Bretter",
+   "art": "lieferumfang",
+   "was": "Der alte Text sagt, laut Packliste komme ein Brett. Das Paketgewicht von 3550 g passt nur zu drei Brettern mit Ständer: klären."
+  },
+  {
+   "id": "15508406632833",
+   "titel": "Trommelreibe mit Handkurbel und Saugfuss für Gemüse",
+   "art": "lieferumfang",
+   "was": "Modelle A, B und F sagen der Kundin nichts: Trommeln, Farbe und Zubehör je Modell klären (nach der Bildfolge wohl A dunkelgrün, B grün mit fünf Trommeln und Box, F weiss). Bild 1 zeigt nur den Sparschäler."
+  },
+  {
+   "id": "15524698554753",
+   "titel": "Teetasse oder Teekanne aus Porzellan mit Goldrand",
+   "art": "fremdes-bild",
+   "was": "Auf Bild 1 liegt unter der Kanne ein Buch mit dem Schriftzug «Coco»."
+  },
+  {
+   "id": "15454180770177",
+   "titel": "Teeschale aus Keramik mit kleiner Tierfigur",
+   "art": "anderes",
+   "was": "Die Werte «Farbton 1», «Farbton 2» usw. stehen für verschiedene Tierfiguren, teils mit Geschenkbox: anhand der Bilder benennen."
+  },
+  {
+   "id": "15454644568449",
+   "titel": "Ramen-Schüssel in WC-Form mit Getränketank",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt Gabel, Löffel und Tragtasche: unklar, ob sie dabei sind."
+  },
+  {
+   "id": "16799696257415",
+   "titel": "Tragbarer Mixer mit Trinkhalm und Tragband, 1.2 l",
+   "art": "anderes",
+   "was": "Inhalt widerspricht sich: Drei Bilder nennen 1200 ml, der alte Titel 1.5 l."
+  },
+  {
+   "id": "15449463161217",
+   "titel": "Thermosflasche mit Strohhalm und Schultergurt, 700 ml",
+   "art": "anderes",
+   "was": "Die Bilder nennen 720 ml für Grün und Rot, 700 ml für Gelb, der alte Text überall 700 ml."
+  },
+  {
+   "id": "16798635557255",
+   "titel": "Untersetzer aus Holz in Wellenform, 2 Teile",
+   "art": "anderes",
+   "was": "Masse fehlen: 20 g Gewicht wirken zu wenig für den Topfuntersetzer auf Bild 3."
+  },
+  {
+   "id": "16791364403591",
+   "titel": "Wiederbefüllbare Kaffeekapsel aus Edelstahl mit Deckel",
+   "art": "anderes",
+   "was": "Das Kapselsystem fehlt: Ohne Angabe der passenden Maschine kann niemand richtig bestellen."
+  },
+  {
+   "id": "15508204159361",
+   "titel": "Make-up-Set zum Aufklappen mit 108 Farben",
+   "art": "anderes",
+   "was": "«Gelb» und «Marine» waren aus den Codes 7002-012Y und 7002-012N falsch übersetzt, die zwei Paletten unterscheiden sich im Rouge in der Mitte."
+  },
+  {
+   "id": "15525144822145",
+   "titel": "Lidschatten einzeln, matt oder mit Perlglanz",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt zwölf Farben, wählbar sind nur Matt und Perle."
+  },
+  {
+   "id": "15448797905281",
+   "titel": "Farbanpassende Foundation im Pumpspender, 30 ml",
+   "art": "anderes",
+   "was": "Auf Packung und Flasche steht eine SPF-Angabe (vermutlich 50): bewusst nicht im Text, weil ein Nachweis fehlt."
+  },
+  {
+   "id": "15448799609217",
+   "titel": "Foundation-Stick mit integriertem Pinsel",
+   "art": "anderes",
+   "was": "Farbton 1 bis 3 sind nicht beschrieben (hell, mittel, dunkel), alle vier Bilder zeigen denselben Stift."
+  },
+  {
+   "id": "15520410108289",
+   "titel": "Lidschatten-Stempel-Set mit Palette oder 12 Pinseln",
+   "art": "lieferumfang",
+   "was": "Set A, B und C sind nach der Reihenfolge der Bilder 2 bis 4 benannt: am Bild der Ausführung gegenprüfen."
+  },
+  {
+   "id": "15510320021889",
+   "titel": "Lidschattenpalette mit 20 Farben, matt und glitzernd",
+   "art": "anderes",
+   "was": "Im Deckel steht «JUDYDOLL», ein chinesischer Kosmetikhersteller: Markenrecht prüfen."
+  },
+  {
+   "id": "15523905012097",
+   "titel": "Kinder-Schminkset in Muschelform mit Spiegel",
+   "art": "fremdes-bild",
+   "was": "Auf der Schachtel (Bild 3) sind zwei gezeichnete Prinzessinnen, die bekannten Filmfiguren ähneln: prüfen."
+  },
+  {
+   "id": "15523905012097",
+   "titel": "Kinder-Schminkset in Muschelform mit Spiegel",
+   "art": "anderes",
+   "was": "Kosmetik für Kinder: Inhaltsstoffe und Altersangabe des Herstellers fehlen."
+  },
+  {
+   "id": "16815236120967",
+   "titel": "Make-up-Koffer zum Ausklappen mit Spiegel",
+   "art": "anderes",
+   "was": "«Asien» und «Südamerika» sind zwei schwarze Koffer (Codes 7007-006Y und N) mit anderem Farbsatz: Unterschied klären und in Worten nennen."
+  },
+  {
+   "id": "15493705499009",
+   "titel": "Make-up-Pinsel-Set mit 10 oder 13 Pinseln in Box",
+   "art": "lieferumfang",
+   "was": "Set 1 bis 5 sagen nicht, was drin ist: Bilder zeigen 13 Pinsel mit Box, 13 Pinsel mit Box, Rolltasche und Spiegel, 10 Pinsel mit Box, 10 Pinsel mit Box und Rolltasche. Set 5 ist nicht zu sehen."
+  },
+  {
+   "id": "15524003545473",
+   "titel": "Make-up-Geschenkset mit Cushion, Puder und Lippenstift",
+   "art": "anderes",
+   "was": "Farbton der Foundation und des Lippenstifts fehlt."
+  },
+  {
+   "id": "16655497036167",
+   "titel": "Schminkset aus Holz zum Spielen für Kinder, mit Beutel",
+   "art": "anderes",
+   "was": "Der alte Text nennt 0 bis 3 Jahre, obwohl Kleinteile dabei sind: Altersangabe nirgends übernehmen (auch nicht in Google-Feldern)."
+  },
+  {
+   "id": "15453570400641",
+   "titel": "Norwegerpullover für Damen mit Schneeflocken",
+   "art": "anderes",
+   "was": "Grösse und Masse fehlen, wählbar ist nur die Farbe. Die Ausführung in Rosarot ist auf keinem Bild zu sehen."
+  },
+  {
+   "id": "15503090319745",
+   "titel": "Akku-Nagelfräse mit Ladestation und 6 Aufsätzen",
+   "art": "lieferumfang",
+   "was": "«Schwarz» zeigt nur Gerät und Ladestation, «Schwarz 2» auch Aufsätze und Kabel: Unterschied klären und die Werte danach benennen."
+  },
+  {
+   "id": "15522211463553",
+   "titel": "Kurze Press-on-Nägel mit Schleifen, handgemacht",
+   "art": "fremdes-bild",
+   "was": "Bilder 2 und 3 zeigen ein anderes Motiv (grau mit blauem Stein), wählbar ist nur die Grösse."
+  },
+  {
+   "id": "15448832999809",
+   "titel": "Press-on-Nägel mit Leopardenmuster und Strass",
+   "art": "fremdes-bild",
+   "was": "Bild 1 zeigt ein anderes Motiv (durchsichtige Nägel mit Goldglitzer), das nicht wählbar ist."
+  },
+  {
+   "id": "15448836276609",
+   "titel": "French Press-on-Nägel mit Schleifen, 24 Stück",
+   "art": "fremdes-bild",
+   "was": "Bild 4 zeigt ein RoHS-Zertifikat mit Firmenangaben: aus der Galerie nehmen."
+  },
+  {
+   "id": "16801094009223",
+   "titel": "Nagelstaubabsauger für die Maniküre, 80 W",
+   "art": "anderes",
+   "was": "Netzanschluss fehlt in den Angaben: Stecker und Spannung klären."
+  },
+  {
+   "id": "15448897814913",
+   "titel": "Damen-Armband mit Zirkonia in 5 Motiven, verstellbar",
+   "art": "anderes",
+   "was": "«Muster 1» bis «Muster 5» sagen nichts über das Motiv: nach dem Bild der Ausführung benennen."
+  },
+  {
+   "id": "15524881432961",
+   "titel": "Damen-Armband mit drei Steinreihen, verstellbar",
+   "art": "anderes",
+   "was": "Farben sind nach der Reihenfolge der Bilder 2 bis 4 zugeordnet: am Bild der Ausführung gegenprüfen."
+  },
+  {
+   "id": "15448895881601",
+   "titel": "Damen-Armband mit farbigen Zirkonia-Steinen, 5 Motive",
+   "art": "anderes",
+   "was": "«Muster 1» bis «Muster 5» sagen nichts über das Motiv: nach dem Bild der Ausführung benennen."
+  },
+  {
+   "id": "15448892539265",
+   "titel": "Damen-Armband mit Zirkonia-Steinreihe, 5 Motive",
+   "art": "anderes",
+   "was": "«Muster 1» bis «Muster 5» sagen nichts über das Motiv: nach dem Bild der Ausführung benennen."
+  },
+  {
+   "id": "15448896340353",
+   "titel": "Damen-Armband mit bunten Zirkonia-Steinen, 5 Motive",
+   "art": "anderes",
+   "was": "«Muster 1» bis «Muster 5» sagen nichts über das Motiv: nach dem Bild der Ausführung benennen."
+  },
+  {
+   "id": "16798273995143",
+   "titel": "Gliederarmband mit Zirkonia im Motorradketten-Look",
+   "art": "anderes",
+   "was": "Der alte Titel nennt 21 cm, wählbar sind 7 und 8 (Zoll, also 18 und 20 cm): Länge klären."
+  },
+  {
+   "id": "16812106416519",
+   "titel": "Brosche in Muschelform mit Sternbild Wassermann",
+   "art": "lieferumfang",
+   "was": "Bild 4 zeigt eine schwarze Geschenkschachtel; bei 30 g Paketgewicht ist unklar, ob sie mitkommt."
+  },
+  {
+   "id": "15455797576065",
+   "titel": "Charm-Anhänger Basketballkorb aus 925er Silber",
+   "art": "anderes",
+   "was": "Bilder 1, 3 und 4 tragen den Stempel «925 Sterling Silver»: fällt unter die Silber-Regel vom 17.11.2026 (Feingehalt, bis zur Antwort der Edelmetallkontrolle auf Entwurf)."
+  },
+  {
+   "id": "15448902992257",
+   "titel": "Eckige Creolen in Rautenform für Damen",
+   "art": "anderes",
+   "was": "«Modell 1» und «Modell 2» stehen für goldfarben und silberfarben: nach dem Bild der Ausführung benennen."
+  },
+  {
+   "id": "15448896176513",
+   "titel": "Zirkonia-Armband für Damen in 5 Designs",
+   "art": "anderes",
+   "was": "«Muster 1» bis «Muster 5» sagen nichts über das Design: nach dem Bild der Ausführung benennen."
+  },
+  {
+   "id": "15491507126657",
+   "titel": "Geburtsstein-Armband aus Edelstahl, verstellbar",
+   "art": "anderes",
+   "was": "Bild 2 zeigt ein goldfarbenes Armband mit der Aufschrift «silver» und steht für die silberfarbene Ausführung: ersetzen."
+  },
+  {
+   "id": "15448895390081",
+   "titel": "Damen-Armband mit eckigen und ovalen Zirkonia, 5 Motive",
+   "art": "anderes",
+   "was": "«Muster 1» bis «Muster 5» sagen nichts über das Motiv: nach dem Bild der Ausführung benennen."
+  },
+  {
+   "id": "15448900960641",
+   "titel": "Ohrringe für Damen mit Schmucksteinen, 5 Motive",
+   "art": "anderes",
+   "was": "«Muster 1» bis «Muster 5» sagen nichts über das Motiv: nach dem Bild der Ausführung benennen."
+  },
+  {
+   "id": "15448899387777",
+   "titel": "Halskette mit Spiral-Anhänger und Band zum Binden",
+   "art": "fremdes-bild",
+   "was": "Bild 4 zeigt einen Armreif aus Kupfer, der nicht zu diesem Artikel gehört."
+  },
+  {
+   "id": "16769365868935",
+   "titel": "Handtasche in Rattan-Optik mit Henkel im Bambus-Look",
+   "art": "lieferumfang",
+   "was": "Der alte Text nennt Kette und Schulterriemen, auf den Bildern ist beides nicht zu sehen: klären."
+  },
+  {
+   "id": "16769365868935",
+   "titel": "Handtasche in Rattan-Optik mit Henkel im Bambus-Look",
+   "art": "anderes",
+   "was": "Der Verschluss wirkt auf den kleinen Bildern wie ein «H»: am grossen Bild prüfen, ob es ein fremdes Logo ist."
+  },
+  {
+   "id": "15523180151169",
+   "titel": "Perlenring mit beweglichen Perlen, Einheitsgrösse",
+   "art": "anderes",
+   "was": "Innendurchmesser des Rings fehlt (geschlossener Ring in Einheitsgrösse)."
+  },
+  {
+   "id": "16769016070535",
+   "titel": "Schlüssel-Organizer aus Metall zum Ausklappen",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen auch einen eingeklappten USB-Stick, der Text nennt keinen: klären, ob er dabei ist."
+  },
+  {
+   "id": "16733766222215",
+   "titel": "Brosche mit Blätterzweig und grossem Stein",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt eine Ausführung in Violett, wählbar sind nur Blau und Grün."
+  },
+  {
+   "id": "16817756438919",
+   "titel": "Garderobenständer mit Sitzbank und Schuhablage",
+   "art": "anderes",
+   "was": "Steht in der Warengruppe «Schuhe», gehört zu Möbel/Garderobe."
+  },
+  {
+   "id": "16815422701959",
+   "titel": "Apfelschäler mit Kurbel und Saugfuss",
+   "art": "anderes",
+   "was": "Steht in der Warengruppe «Sport & Outdoor», gehört zu Küche."
+  },
+  {
+   "id": "16820140343687",
+   "titel": "Ausstechrolle für Kekse mit Tiermotiven",
+   "art": "lieferumfang",
+   "was": "Anzahl der Motivplatten ist nicht angegeben: nachtragen."
+  },
+  {
+   "id": "16820140343687",
+   "titel": "Ausstechrolle für Kekse mit Tiermotiven",
+   "art": "anderes",
+   "was": "Steht in der Warengruppe «Sport & Outdoor», gehört zu Küche."
+  },
+  {
+   "id": "16820151878023",
+   "titel": "Bunte Mini-Stabkerzen 10 cm, 100 Stück",
+   "art": "anderes",
+   "was": "Durchmesser der Kerzen fehlt (wichtig für den Halter). Steht in der Warengruppe «Sport & Outdoor», gehört zu Kerzen/Wohnen."
+  },
+  {
+   "id": "15494856212865",
+   "titel": "Faltbox mit Deckel und Rollen, 22 l",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Grau mit orangem Streifen und Schwarz, es gibt aber keine Farbwahl."
+  },
+  {
+   "id": "16612711301511",
+   "titel": "Hula-Hoop-Reifen mit Gewicht und Zähler, zerlegbar",
+   "art": "anderes",
+   "was": "100/150/200 kg sind sehr wahrscheinlich chinesische Pfund (50/75/100 kg Körpergewicht), darum aus der Auswahl genommen. Innenumfang je Ausführung nachtragen."
+  },
+  {
+   "id": "16612711301511",
+   "titel": "Hula-Hoop-Reifen mit Gewicht und Zähler, zerlegbar",
+   "art": "gesundheit",
+   "was": "Bild 4 wirbt mit der Wirkung der Magnete am Bauch: aus der Galerie nehmen."
+  },
+  {
+   "id": "15454090559873",
+   "titel": "Velohelm für Kinder mit Motiv, 51 bis 56 cm",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt den Helm in Rot, wählbar sind nur Grün, Schwarz und Blau."
+  },
+  {
+   "id": "15454090559873",
+   "titel": "Velohelm für Kinder mit Motiv, 51 bis 56 cm",
+   "art": "anderes",
+   "was": "Prüfnorm für Kinderhelme (EN 1078) ist nirgends angegeben: fällt unter die Rechtssperre «helm», Nachweis verlangen oder auf Entwurf."
+  },
+  {
+   "id": "16813131334023",
+   "titel": "Kleine Handtasche mit Bügelhenkel und Schultergurt",
+   "art": "anderes",
+   "was": "Steht in der Warengruppe «Sport & Outdoor», gehört zu Taschen."
+  },
+  {
+   "id": "15455268667777",
+   "titel": "Helmpolster-Set aus Memory-Schaum für taktische Helme",
+   "art": "lieferumfang",
+   "was": "Bilder 3 und 4 zeigen zusätzlich Kinnriemen mit Drehrad und 16 Klettpunkte, das Gewicht schwankt zwischen 136 und 280 g: klären, was je Farbe geliefert wird."
+  },
+  {
+   "id": "15455268667777",
+   "titel": "Helmpolster-Set aus Memory-Schaum für taktische Helme",
+   "art": "fremdes-bild",
+   "was": "Bilder 3 und 4 tragen die Aufschrift «Wendy Suspension» (Name des Helmherstellers Team Wendy) und «Factory Direct Supply»."
+  },
+  {
+   "id": "16820372439431",
+   "titel": "Pedaltrainer für Arme und Beine, Mini-Heimtrainer",
+   "art": "lieferumfang",
+   "was": "Der alte Text nennt eine Anzeige für Distanz, Zeit, Kalorien und Herzfrequenz, auf keinem der vier Bilder ist ein Display zu sehen."
+  },
+  {
+   "id": "15453826908545",
+   "titel": "MTB-Helm mit Rücklicht und Schirm, 57 bis 62 cm",
+   "art": "anderes",
+   "was": "Prüfnorm EN 1078 ist nirgends angegeben: fällt unter die Rechtssperre «helm», Nachweis verlangen oder auf Entwurf."
+  },
+  {
+   "id": "15525509661057",
+   "titel": "LED-Taschenlampe mit Gurtschneider und Flaschenöffner",
+   "art": "anderes",
+   "was": "Eingelassene kleine Klinge zum Gurtschneiden: prüfen, ob der Versand in die Schweiz klappt."
+  },
+  {
+   "id": "16814745059719",
+   "titel": "Perlen-Cape für Damen, mehrreihige Schulterkette",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt ein anderes Modell mit Stehkragen und langen Perlenschlaufen, es gibt aber keine Auswahl."
+  },
+  {
+   "id": "16814745059719",
+   "titel": "Perlen-Cape für Damen, mehrreihige Schulterkette",
+   "art": "anderes",
+   "was": "Material der Perlen klären (der alte Text sagt Perlmutt). Steht in der Warengruppe «Sport & Outdoor», gehört zu Schmuck."
+  },
+  {
+   "id": "16813839909255",
+   "titel": "Pickleball-Tasche mit Schlägerfach, Ballfach und Haken",
+   "art": "anderes",
+   "was": "Bild 3 ist ein Werkstattfoto, die Tasche wirkt dort hellblau: aus der Galerie nehmen."
+  },
+  {
+   "id": "16812708626823",
+   "titel": "Reisetasche für Hundezubehör mit Futterbeutel",
+   "art": "lieferumfang",
+   "was": "Unklar, ob Futterbeutel und Decke auch beim Standardmodell dabei sind."
+  },
+  {
+   "id": "16812708626823",
+   "titel": "Reisetasche für Hundezubehör mit Futterbeutel",
+   "art": "anderes",
+   "was": "Steht in der Warengruppe «Sport & Outdoor», gehört zu Haustier. Alte Angabe 5 bis 6 l passt nicht zur Grösse auf den Bildern und fehlt darum."
+  },
+  {
+   "id": "15446272835969",
+   "titel": "Velo-Rücklicht mit Bremssensor und 400-mAh-Akku",
+   "art": "wahl-fehlt",
+   "was": "Der alte Text nennt zwei Versionen (49 LED einfarbig, 61 LED farbwechselnd), es gibt aber keine Auswahl."
+  },
+  {
+   "id": "16801090208135",
+   "titel": "Shopper mit Reissverschluss und Täschchen, 20 bis 35 l",
+   "art": "anderes",
+   "was": "Steht in der Warengruppe «Sport & Outdoor», gehört zu Taschen."
+  },
+  {
+   "id": "16814744764807",
+   "titel": "Umhängetasche im Messenger-Stil mit Steckschnallen",
+   "art": "anderes",
+   "was": "Steht in der Warengruppe «Sport & Outdoor», gehört zu Taschen."
+  },
+  {
+   "id": "15448951685505",
+   "titel": "Velohelm mit Visier für grosse Köpfe, 62 bis 65 cm",
+   "art": "anderes",
+   "was": "Prüfnorm EN 1078 ist nirgends angegeben: fällt unter die Rechtssperre «helm», Nachweis verlangen oder auf Entwurf."
+  },
+  {
+   "id": "15453769466241",
+   "titel": "Velohelm mit Frontlicht, Rücklicht und Fernbedienung",
+   "art": "anderes",
+   "was": "Kopfumfang und Prüfnorm EN 1078 fehlen: fällt unter die Rechtssperre «helm», Nachweis verlangen oder auf Entwurf."
+  },
+  {
+   "id": "16616502559111",
+   "titel": "Rolltop-Rucksack wasserdicht mit Brustgurt, 10 l",
+   "art": "anderes",
+   "was": "Die Literzahl im Aufdruck auf Bild 4 ist am Bogen nicht lesbar: gegen die Angabe 10 l prüfen."
+  },
+  {
+   "id": "15427280929153",
+   "titel": "T-Shirt «Hoi zäme» mit Mundart-Aufdruck, Unisex",
+   "art": "anderes",
+   "was": "Druckware auf Bestellung: Der alte Text nannte 7–14 Werktage Lieferzeit, der vorgeschriebene Schluss im Suchtext nennt 10–20 Werktage und 30 Tage Rückgabe."
+  },
+  {
+   "id": "16822476145031",
+   "titel": "Clutch mit Strass im Kreditkarten-Design «No Limit»",
+   "art": "lieferumfang",
+   "was": "Der alte Text nennt eine Kette als Henkel, auf den Bildern ist keine zu sehen."
+  },
+  {
+   "id": "16777999253895",
+   "titel": "Acryl-Clutch mit Auge-Motiv, kastenförmig",
+   "art": "lieferumfang",
+   "was": "Der alte Titel nennt einen Kettengriff, auf den Bildern ist keine Kette zu sehen."
+  },
+  {
+   "id": "15500281086337",
+   "titel": "Basketball-Rucksack mit Aufdruck 23 und Seitenfächern",
+   "art": "lieferumfang",
+   "was": "Der alte Titel nennt eine USB-Ladefunktion, auf den Bildern ist kein Anschluss zu sehen."
+  },
+  {
+   "id": "15449116443009",
+   "titel": "Bauchtasche aus Leder mit Kartenfach, 27 cm breit",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Schwarz und Braun, es gibt aber keine Farbwahl. Der alte Text nennt Schwarz."
+  },
+  {
+   "id": "15495118881153",
+   "titel": "Bauchtasche mit LED-Display für Pixelbilder",
+   "art": "lieferumfang",
+   "was": "Unklar, womit das Display läuft (Akku oder Powerbank) und wie man eigene Bilder lädt."
+  },
+  {
+   "id": "15502041153921",
+   "titel": "Bauchtasche mit LED-Display und fester Front",
+   "art": "lieferumfang",
+   "was": "Der alte Text widerspricht sich: Powerbank separat nötig und zugleich im Lieferumfang. Bild 1 zeigt neben der Tasche ein buntes Teil mit Schlaufe."
+  },
+  {
+   "id": "15502041153921",
+   "titel": "Bauchtasche mit LED-Display und fester Front",
+   "art": "fremdes-bild",
+   "was": "Ein Zusatzbild zeigt auf dem Display eine Figur, die an Ms. Pac-Man erinnert."
+  },
+  {
+   "id": "15502041153921",
+   "titel": "Bauchtasche mit LED-Display und fester Front",
+   "art": "anderes",
+   "was": "Auf der Front sitzt ein kleines Schild, vermutlich «Divoom» (Hersteller von Pixel-Displays). Am grossen Bild prüfen."
+  },
+  {
+   "id": "15502042038657",
+   "titel": "Bauchtasche mit LED-Display und App-Steuerung",
+   "art": "lieferumfang",
+   "was": "Unklar, womit das Display läuft (Akku oder Powerbank)."
+  },
+  {
+   "id": "15502042038657",
+   "titel": "Bauchtasche mit LED-Display und App-Steuerung",
+   "art": "anderes",
+   "was": "Massbild nennt 28 cm Höhe, neben dem Handy im Bild wirkt die Tasche deutlich niedriger."
+  },
+  {
+   "id": "16806269223303",
+   "titel": "Brusttasche aus Rindsleder für Herren, 30 cm hoch",
+   "art": "fremdes-bild",
+   "was": "Ein Zusatzbild mit der braunen Tasche zeigt im Hintergrund eine Whiskyflasche mit Markenetikett."
+  },
+  {
+   "id": "15516216557953",
+   "titel": "Brusttasche mit Zahlenschloss und Datenkabel",
+   "art": "anderes",
+   "was": "Der Auswahlwert «Fanfarbe Mit Datenkabel» ist unverständlich. Bild 4 zeigt eine Tasche in Petrol, die zu keinem Namen passt."
+  },
+  {
+   "id": "15448917442945",
+   "titel": "Brusttasche aus Leder für Herren mit Metallschnalle",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen neben Braun und Schwarz auch Weinrot. Diese Farbe gibt es in der Auswahl nicht."
+  },
+  {
+   "id": "15510305538433",
+   "titel": "Brusttasche aus Wachsleder für Herren im Retro-Look",
+   "art": "fremdes-bild",
+   "was": "Ein Zusatzbild zeigt neben der Tasche eine Cognacflasche mit Etikett und eine Zeitschrift mit dem Schriftzug Chanel."
+  },
+  {
+   "id": "15509379907969",
+   "titel": "Brusttasche für Herren mit Tabletfach, 18 × 12 × 28 cm",
+   "art": "doppelt",
+   "was": "Gleiche Tasche wie nr 44, id 16617237873031: gleiche Bilder, gleiche Masse 18 × 12 × 28 cm."
+  },
+  {
+   "id": "16617237873031",
+   "titel": "Brusttasche mit USB-Anschluss und aufklappbarer Front",
+   "art": "doppelt",
+   "was": "Gleiche Tasche wie nr 43, id 15509379907969: gleiche Bilder, gleiche Masse 18 × 12 × 28 cm."
+  },
+  {
+   "id": "15519830671745",
+   "titel": "Business-Rucksack aus Echtleder mit Flechtmuster",
+   "art": "anderes",
+   "was": "Unter den Bildern fehlt eine Vorderansicht des geschlossenen Rucksacks. Bild 1 zeigt nur den Rücken."
+  },
+  {
+   "id": "15519830671745",
+   "titel": "Business-Rucksack aus Echtleder mit Flechtmuster",
+   "art": "fremdes-bild",
+   "was": "Bild 1 und 2 zeigen eine Cognacflasche, Bild 2 zusätzlich eine Vogue."
+  },
+  {
+   "id": "16617235972487",
+   "titel": "Business-Rucksack in Lederoptik mit Tragegriff",
+   "art": "lieferumfang",
+   "was": "Der alte Text nennt einen Regenüberzug und einen abnehmbaren Griff, auf den Bildern ist kein Überzug zu sehen."
+  },
+  {
+   "id": "15501000245633",
+   "titel": "Aktentasche für Herren mit Schachbrettprägung",
+   "art": "anderes",
+   "was": "Das Schachbrettmuster erinnert an das Damier-Muster von Louis Vuitton. Ein fremdes Logo ist nicht zu sehen, die Bildprüfung hat die Tasche schon einmal zugelassen."
+  },
+  {
+   "id": "15516219146625",
+   "titel": "Canvas-Rucksack mit Lederriemen und Kordelzug",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen auch einen blauen und einen braunen Rucksack, wählbar sind nur Armeegrün und Grau."
+  },
+  {
+   "id": "15508292698497",
+   "titel": "Seesack aus Canvas für Herren mit Schultergurt",
+   "art": "anderes",
+   "was": "Der alte Text nennt 30 × 25 × 10 cm, auf den Bildern ist die Tasche deutlich höher als breit. Masse prüfen."
+  },
+  {
+   "id": "15523818439041",
+   "titel": "Clutch mit Nieten und geflügeltem Totenkopf",
+   "art": "lieferumfang",
+   "was": "Der alte Text nennt 35 × 26 × 1 cm und einen Schultergurt. Unklar ist, zu welcher der zwei Grössen das Mass gehört und ob ein langer Gurt dabei ist."
+  },
+  {
+   "id": "15508200128897",
+   "titel": "Damen-Rucksack mit Quasten und geflochtener Klappe",
+   "art": "anderes",
+   "was": "Das Material ist unklar: Der alte Titel nennt Kuhleder, der alte Text Stoff mit Fransen aus Kuhleder, die Bilder zeigen glatte Lederoptik."
+  },
+  {
+   "id": "15523039904129",
+   "titel": "Damen-Rucksack mit Schultergurt und Rückenfach",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen zwei Ausführungen: Front aus mattem Stoff (Bild 1 und 3) und glatte Lederoptik (Bild 4). Der alte Titel verspricht echtes Leder, eine Auswahl gibt es nicht."
+  },
+  {
+   "id": "15477130166657",
+   "titel": "Reiserucksack erweiterbar mit Vakuum-Kompression",
+   "art": "lieferumfang",
+   "was": "Unklar, ob eine Pumpe für das Vakuumfach dabei ist. Auf den Bildern ist keine zu sehen."
+  },
+  {
+   "id": "16798285398407",
+   "titel": "Brusttasche mit vier Frontfächern und Tabletfach",
+   "art": "anderes",
+   "was": "Eigengewicht ca. 200 g passt nicht zu 460 g mit Verpackung, die Zeile habe ich entfernt."
+  },
+  {
+   "id": "15495135068545",
+   "titel": "Kellner-Münztasche mit Münzspender für Euromünzen",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt ein flaches Etui mit acht Münzröhren, die Bilder 2 bis 4 eine grössere Kellnertasche mit Hüftgurt. Unklar, was geliefert wird (angegeben sind 205 × 80 mm, 210 g mit Verpackung)."
+  },
+  {
+   "id": "16809624535431",
+   "titel": "Herren-Clutch aus Kunstleder im Flechtmuster",
+   "art": "fremdes-bild",
+   "was": "Bild 1: Der Mann trägt eine Halskette mit dreieckigem Anhänger, der an das Prada-Logo erinnert."
+  },
+  {
+   "id": "15454271897985",
+   "titel": "Leder-Rucksack für Damen und Herren mit Vorderfach",
+   "art": "lieferumfang",
+   "was": "Der alte Titel nennt ein Set, die Bilder zeigen nur einen Rucksack."
+  },
+  {
+   "id": "15501741261185",
+   "titel": "Hartschalen-Rucksack für Laptop und Gaming",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen je Farbe eine Ausführung mit und eine ohne Schloss. Unklar, welche davon Luxus Edition und welche Ultimative Edition heisst."
+  },
+  {
+   "id": "16809620603271",
+   "titel": "Aktentasche aus Leder für Herren mit zwei Henkeln",
+   "art": "fremdes-bild",
+   "was": "Bild 4 zeigt in der Innentasche ein rotes Päckchen mit fremdem Aufdruck. Bild prüfen."
+  },
+  {
+   "id": "16614815170951",
+   "titel": "Brusttasche aus Rindsleder für Herren im Vintage-Look",
+   "art": "lieferumfang",
+   "was": "Die Bilder 1 bis 3 zeigen ein Modell mit zwei Frontfächern, Bild 4 ein Modell mit glatter Front. Unklar, welche Farbe zu welchem Modell gehört (auch «Dunkelgrau 1» und «Dunkelgrau 2»)."
+  },
+  {
+   "id": "15458674311553",
+   "titel": "Herren-Clutch aus Rindsleder mit Handschlaufe",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt eine Clutch mit abgesetztem Streifen und Schriftzug, die Bilder 2 und 3 ein ganz glattes Modell. Unklar, welches geliefert wird."
+  },
+  {
+   "id": "16751199682951",
+   "titel": "Herren-Umhängetasche aus Kunstleder im Hochformat",
+   "art": "lieferumfang",
+   "was": "Die Bilder 2 und 3 zeigen zusätzlich ein Portemonnaie, die Bilder 1 und 4 nur die Tasche. Unklar, was geliefert wird."
+  },
+  {
+   "id": "16732295037319",
+   "titel": "Kamerarucksack mit Rückenöffnung, 22 Liter",
+   "art": "fremdes-bild",
+   "was": "Die Bilder 2 bis 4 sind englische Werbebilder für ein Modell «OneMo Lite», Bild 1 ist ein Foto aus einer Werkstatt. Prüfen, ob es dieselbe Ware ist."
+  },
+  {
+   "id": "15524696785281",
+   "titel": "Rucksack für Drohnen und Kamera mit Stativhalterung",
+   "art": "anderes",
+   "was": "Gewicht ca. 320 g passt nicht zu 1420 g mit Verpackung, die Zeile habe ich entfernt."
+  },
+  {
+   "id": "15497443672449",
+   "titel": "Rucksack kariert, auch als Umhängetasche tragbar",
+   "art": "anderes",
+   "was": "Der alte Titel nennt einen Rucksack aus Rindsleder. Die Bilder zeigen karierten Stoff, nur die Vordertasche ist aus Leder oder Lederoptik."
+  },
+  {
+   "id": "15503288271233",
+   "titel": "Kinderwagentasche mit Schultergurt, 35 × 24 × 16 cm",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Grau und Schwarz, der alte Text nennt nur Schwarz. Eine Farbwahl gibt es nicht."
+  },
+  {
+   "id": "15503288271233",
+   "titel": "Kinderwagentasche mit Schultergurt, 35 × 24 × 16 cm",
+   "art": "fremdes-bild",
+   "was": "Die Bilder 2 und 3 zeigen Milchpulverdosen der Marke Nutrilon. Das kleine rote Etikett auf der Tasche am grossen Bild prüfen."
+  },
+  {
+   "id": "15454248731009",
+   "titel": "Molle-Tasche mit sechs Innenschlaufen und Steckschnalle",
+   "art": "fremdes-bild",
+   "was": "Bild 2 zeigt in den Schlaufen Gegenstände, die wie grosse Patronen aussehen. Bild entfernen."
+  },
+  {
+   "id": "16775625834887",
+   "titel": "Damen-Umhängetasche in Kameraform, 17 cm hoch",
+   "art": "fremdes-bild",
+   "was": "Bild 3 zeigt im Hintergrund eine Einkaufstasche mit angeschnittenem Schriftzug «CH…» (vermutlich fremde Marke)."
+  },
+  {
+   "id": "16644646142343",
+   "titel": "Herren-Umhängetasche im Kleinformat mit breitem Gurt",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Schwarz und Braun, der alte Text nennt nur Schwarz. Eine Farbwahl gibt es nicht."
+  },
+  {
+   "id": "15495193788801",
+   "titel": "Rucksack mit Überschlag, auch als Umhängetasche tragbar",
+   "art": "anderes",
+   "was": "Für M und L fehlen die Masse, deshalb steht im Text nicht, welcher Laptop hineinpasst."
+  },
+  {
+   "id": "15519900205441",
+   "titel": "Damen-Rucksack klein, auch vor der Brust tragbar",
+   "art": "anderes",
+   "was": "Die Namen der Muster habe ich nach der Reihenfolge der Bilder vergeben (Bild 3 bunte Kreise, Bild 4 Pfeile, Blume ohne Bild). Vor dem Schreiben am Bild der Ausführung gegenprüfen."
+  },
+  {
+   "id": "16604921364871",
+   "titel": "Schmucketui aus Leder mit Krokoprägung, 10 × 10 cm",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Hellbraun und Dunkelblau, eine Farbwahl gibt es nicht."
+  },
+  {
+   "id": "16614819168647",
+   "titel": "Transporttasche mit Aussenfächern, 100 cm lang",
+   "art": "anderes",
+   "was": "Taschen dieser Form werden sonst als Gewehrtasche verkauft, der alte Text nennt das Schiessen. Entscheiden, ob sie im Laden bleibt. Mein Text nennt nur neutrale Zwecke."
+  },
+  {
+   "id": "15496407777665",
+   "titel": "Laptoptasche aus Rindsleder mit zwei Henkeln",
+   "art": "lieferumfang",
+   "was": "Der alte Titel nennt eine Umhängetasche, auf keinem Bild ist ein Schultergurt zu sehen. Auch die Masse fehlen."
+  },
+  {
+   "id": "15493870944641",
+   "titel": "Bauchtasche aus Rindsleder mit Frontfach und Metallring",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder 1 und 4 zeigen Schwarz, das man nicht wählen kann. Auch der alte Text nennt Schwarz."
+  },
+  {
+   "id": "15512276304257",
+   "titel": "Bauchtasche aus weichem Rindsleder mit Innenfach",
+   "art": "anderes",
+   "was": "Auswahl «Schwarz» und «Nachtschwarz»: Bild 1 zeigt narbiges Leder mit Ziernähten, Bild 2 glattes Leder ohne. Unklar, welcher Wert wozu gehört."
+  },
+  {
+   "id": "15512276304257",
+   "titel": "Bauchtasche aus weichem Rindsleder mit Innenfach",
+   "art": "anderes",
+   "was": "Die alten Masse 18 × 3 × 15 cm passen nicht zu den Bildern am Körper, ich habe sie weggelassen."
+  },
+  {
+   "id": "15517576102273",
+   "titel": "Bauchtasche aus Rindsleder mit Metallschnalle, 38 cm",
+   "art": "fremdes-bild",
+   "was": "Bild 1 zeigt oben im Hintergrund eine Flasche mit fremdem Etikett (vermutlich Whisky)."
+  },
+  {
+   "id": "15505426743681",
+   "titel": "Herren-Clutch aus Leder mit Handschlaufe, 25 cm breit",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder 3 und 4 zeigen Khaki mit Braun und Grau, der alte Text nennt drei Farben. Eine Auswahl gibt es nicht."
+  },
+  {
+   "id": "15505426743681",
+   "titel": "Herren-Clutch aus Leder mit Handschlaufe, 25 cm breit",
+   "art": "anderes",
+   "was": "RFID-Schutz steht nur im alten Titel und ist nirgends belegt, ich habe ihn weggelassen."
+  },
+  {
+   "id": "15500344820097",
+   "titel": "Lederrucksack mit Rolltop für Laptops bis 16 Zoll",
+   "art": "wahl-fehlt",
+   "was": "Bild 3 zeigt geöltes Hellbraun, das man nicht wählen kann."
+  },
+  {
+   "id": "15500344820097",
+   "titel": "Lederrucksack mit Rolltop für Laptops bis 16 Zoll",
+   "art": "anderes",
+   "was": "«Hellglanz» habe ich nach Bild 1 als «Rotbraun glänzend» benannt. Vor dem Schreiben am Bild der Ausführung gegenprüfen."
+  },
+  {
+   "id": "15449071354241",
+   "titel": "Einkaufstrolley faltbar, auch als Sackkarre nutzbar",
+   "art": "lieferumfang",
+   "was": "Angegeben sind nur 500 g mit Verpackung. Für ein Gestell mit Rädern ist das viel zu wenig. Prüfen, ob nur die Tasche geliefert wird und was der Versand wirklich kostet."
+  },
+  {
+   "id": "15449071354241",
+   "titel": "Einkaufstrolley faltbar, auch als Sackkarre nutzbar",
+   "art": "anderes",
+   "was": "Der alte Text nennt einmal 50 kg und einmal 60 kg Tragkraft, ich habe beides weggelassen."
+  },
+  {
+   "id": "15447616061825",
+   "titel": "Sling-Rucksack mit Gummikordel und gepolstertem Träger",
+   "art": "fremdes-bild",
+   "was": "Auf allen Bildern hängt ein weisses Etikett mit kleinem Logo, das ich nicht lesen kann. Am grossen Bild prüfen."
+  },
+  {
+   "id": "15517530063233",
+   "titel": "Wanderrucksack mit Rückenpolster und Seitenfächern",
+   "art": "anderes",
+   "was": "Der alte Text nennt ein Tiermuster und Buchstaben, auf den Bildern ist kein Logo zu sehen. Form und Beschreibung erinnern an einen bekannten Markenrucksack. Am grossen Bild prüfen."
+  },
+  {
+   "id": "16617712648583",
+   "titel": "LED-Turnbeutel aus Leuchtfaser-Stoff mit 11 Lichtmodi",
+   "art": "anderes",
+   "was": "Akku-Kapazität 45 mAh ist für diese Zelle (602040) und 4 Stunden Ladezeit zu klein, vermutlich fehlt eine Null. Die Zeile habe ich entfernt."
+  },
+  {
+   "id": "16649365750151",
+   "titel": "LED-Turnbeutel mit Farbwechsel, 33 × 38 cm",
+   "art": "lieferumfang",
+   "was": "Unklar, ob das Licht mit Batterien oder mit einem Akku läuft und ob sie dabei sind."
+  },
+  {
+   "id": "15421502030209",
+   "titel": "Lippenstift-Etui mit Spiegel und Krokoprägung",
+   "art": "anderes",
+   "was": "Bei Material stand Leder, der alte Text nennt PU-Leder-Optik. Die Zeile habe ich entfernt."
+  },
+  {
+   "id": "16798281662855",
+   "titel": "Brusttasche mit verstärktem Vorderfach für Outdoor",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt Khaki-Braun. In der Auswahl steht dafür nur Armeegrün, bitte am Bild der Ausführung prüfen."
+  },
+  {
+   "id": "16615199408519",
+   "titel": "Brusttasche gross mit Nassfach, für Tablets bis 11 Zoll",
+   "art": "anderes",
+   "was": "USB-Anschluss steht nur im alten Titel und Text, auf den vier Bildern ist keiner zu sehen. «14 Zoll» sagt nicht, was gemessen wurde. Beides habe ich weggelassen."
+  },
+  {
+   "id": "15503933505921",
+   "titel": "Brusttasche in Eiform mit gelochter Kunststoffplatte",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt Schwarz, das man nicht wählen kann."
+  },
+  {
+   "id": "15502386102657",
+   "titel": "Militär-Rucksack mit Molle-System und Seitentaschen",
+   "art": "anderes",
+   "was": "Auswahlwert «Schwarz 1» ist unklar: Der alte Text nennt an dieser Stelle «CP», also ein Tarnmuster. Am Bild der Ausführung prüfen."
+  },
+  {
+   "id": "16769359872391",
+   "titel": "Oberrohrtasche fürs Velo mit Handyfach und Touchfenster",
+   "art": "anderes",
+   "was": "Auswahl heisst nur «Modell 1» bis «Modell 4»; die Modelle unterscheiden sich in Aufdruck und Handygrösse (bis 6.2 oder bis 6.7 Zoll), das steht nicht im Auswahlwert."
+  },
+  {
+   "id": "15500946342273",
+   "titel": "Reisetasche aus Kunstleder in Flechtoptik",
+   "art": "fremdes-bild",
+   "was": "Auf Bild 1 liegt neben der Tasche ein Heft, dessen Schriftzug wie «Chanel» aussieht; Bild ersetzen oder entfernen."
+  },
+  {
+   "id": "15448919081345",
+   "titel": "Bauchtasche aus Rindsleder mit mehreren Fächern",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen Schwarz, Cognacbraun und Dunkelbraun, der alte Text nennt drei Farben, es gibt aber keine Farbwahl."
+  },
+  {
+   "id": "15501022036353",
+   "titel": "Rucksack in Lederoptik mit geflochtener Front",
+   "art": "fremdes-bild",
+   "was": "Auf Bild 2 liegt neben dem Rucksack ein Buch mit einem Schriftzug, der wie «Chanel» aussieht."
+  },
+  {
+   "id": "15508755677569",
+   "titel": "Seesack-Rucksack in Tonnenform mit grossem Frontfach",
+   "art": "anderes",
+   "was": "Auf Bild 1 und 3 sind vom langen Schriftzug auf dem Band gerade die Buchstaben «LV» zu sehen, das kann wie das Zeichen von Louis Vuitton wirken; Schriftzug am grossen Bild prüfen."
+  },
+  {
+   "id": "15521247330689",
+   "titel": "Schulrucksack-Set mit Lunchtasche und Etui, geblümt",
+   "art": "lieferumfang",
+   "was": "Alle Bilder zeigen Rucksack, Lunchtasche und Etui, der alte Text nennt nur den Rucksack (Paket 787 g)."
+  },
+  {
+   "id": "15510312485249",
+   "titel": "Sling-Rucksack mit USB-Anschluss, 41 × 28 × 11 cm",
+   "art": "anderes",
+   "was": "Auswahl «Schwarz» und «Schwarz Folie»: Die Bilder zeigen eine Front mit Wabenmuster und eine glatte Front, welche zu welchem Wert gehört, ist nicht belegt."
+  },
+  {
+   "id": "15510310027649",
+   "titel": "Sling-Rucksack mit Blättermuster in 6 Ausführungen",
+   "art": "anderes",
+   "was": "Modell 1 bis 6 sind nicht beschrieben; zwei Bilder tragen den Aufdruck «USB», also haben wohl nur einige Modelle einen USB-Anschluss."
+  },
+  {
+   "id": "15448917279105",
+   "titel": "Brusttasche aus Leder mit zwei Reissverschlüssen vorne",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen die Tasche in Braun und in Schwarz, es gibt aber keine Farbauswahl."
+  },
+  {
+   "id": "15448915673473",
+   "titel": "Sportrucksack mit Ballnetz und Schuhfach am Boden",
+   "art": "lieferumfang",
+   "was": "Das Ballnetz hängt nur auf Bild 1 am Rucksack, auf Bild 2 und 3 fehlt es; klären, ob es zu jeder Grösse gehört."
+  },
+  {
+   "id": "15448915673473",
+   "titel": "Sportrucksack mit Ballnetz und Schuhfach am Boden",
+   "art": "fremdes-bild",
+   "was": "Bild 3 zeigt einen Mann im Trikot der Los Angeles Lakers."
+  },
+  {
+   "id": "15448915673473",
+   "titel": "Sportrucksack mit Ballnetz und Schuhfach am Boden",
+   "art": "anderes",
+   "was": "Für die Grössen M, L und XL fehlen die Masse."
+  },
+  {
+   "id": "15449070731649",
+   "titel": "Umhängetasche mit Schlaufenfach innen, 25 × 19.5 cm",
+   "art": "anderes",
+   "was": "«Schwarz Modell A» und «Schwarz Modell B» sind nirgends beschrieben; Unterschied klären und die Werte benennen."
+  },
+  {
+   "id": "15449070731649",
+   "titel": "Umhängetasche mit Schlaufenfach innen, 25 × 19.5 cm",
+   "art": "lieferumfang",
+   "was": "Der alte Titel nennt ein Holster mit magnetischem Schnellverschluss, auf den Bildern ist keines zu sehen."
+  },
+  {
+   "id": "15505483170177",
+   "titel": "Umhängetasche transparent mit breitem Gurt, 20 × 17 cm",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen einen dunkelgrünen und einen blauen Gurt, es gibt keine Auswahl; der alte Text nennt Royalblau."
+  },
+  {
+   "id": "15524878680449",
+   "titel": "Umhängetasche im Querformat mit Klappe und Frontfach",
+   "art": "anderes",
+   "was": "Die Auswahl hiess nur 1 bis 4 Farben; die Bilder zeigen Dunkelblau, Hellgrau, Schwarz und Schwarz mit Kartenetui. Am Bild der Ausführung benennen."
+  },
+  {
+   "id": "15524878680449",
+   "titel": "Umhängetasche im Querformat mit Klappe und Frontfach",
+   "art": "lieferumfang",
+   "was": "Das Kartenetui liegt nur auf Bild 1 neben der Tasche; klären, zu welcher Ausführung es gehört."
+  },
+  {
+   "id": "15455796232577",
+   "titel": "Bauchtasche aus Canvas mit zwei Frontfächern",
+   "art": "anderes",
+   "was": "Der alte Text nennt echtes Leder, die Bilder zeigen gewebten Stoff (Canvas); Material klären."
+  },
+  {
+   "id": "16639258820999",
+   "titel": "Sling-Rucksack mit USB- und Kopfhöreranschluss",
+   "art": "anderes",
+   "was": "Für die Grössen S und L fehlen die Masse."
+  },
+  {
+   "id": "15508464828801",
+   "titel": "Reiserucksack mit vier Griffen, 55 × 32 × 20 cm",
+   "art": "anderes",
+   "was": "«Kaffeebraun» ist auf keinem Bild zu sehen: Bild 2 zeigt Armeegrün, Bild 4 Camouflage. Farbe der Ausführung klären."
+  },
+  {
+   "id": "15508464828801",
+   "titel": "Reiserucksack mit vier Griffen, 55 × 32 × 20 cm",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text nennen ein Schloss, auf den Bildern ist keines zu sehen."
+  },
+  {
+   "id": "16769675002247",
+   "titel": "Sling-Rucksack mit Fach am Rücken, 30 × 18 × 8 cm",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt eine graue und eine schwarze Tasche, es gibt keine Auswahl; der alte Text nennt nur Schwarz."
+  },
+  {
+   "id": "16788889829767",
+   "titel": "Werkzeugtasche aus Oxford-Stoff mit Schultergurt",
+   "art": "lieferumfang",
+   "was": "Der alte Text versprach ein Werkzeugset; die Bilder der Ausführungen zeigen nur die Tasche mit Gurt."
+  },
+  {
+   "id": "15517783916929",
+   "titel": "Weste in Lederoptik mit Reissverschlusstaschen und Kette",
+   "art": "anderes",
+   "was": "Es fehlt eine Angabe zu Grösse oder Verstellbereich; der alte Text nennt echtes Leder, das Material ist zu klären."
+  },
+  {
+   "id": "15501033800065",
+   "titel": "Wickelrucksack mit Fläschchenfach und Tragegriffen",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen einen grauen und einen grünen Rucksack mit anderem Frontmuster, es gibt keine Auswahl."
+  },
+  {
+   "id": "16645201658247",
+   "titel": "Motorradtasche aus Kunstleder mit Zahlenschloss",
+   "art": "fremdes-bild",
+   "was": "Bild 4 trägt oben links ein weisses Fremdlogo und zeigt ein Motorrad mit Schriftzug am Tank."
+  },
+  {
+   "id": "15455792169345",
+   "titel": "Herrenuhr mit Holzlünette und Mineralglas",
+   "art": "anderes",
+   "was": "«Modell 1» bis «Modell 4» sagen nichts aus; die Bilder zeigen blaues Band, rotbraunes und gelbbraunes Holzband. Am Bild der Ausführung benennen."
+  },
+  {
+   "id": "15454089675137",
+   "titel": "Mechanische Herrenuhr mit drei Hilfszifferblättern",
+   "art": "anderes",
+   "was": "Bild 1 zeigt ein weisses Zifferblatt mit schwarzem Lederband; in der Auswahl steht «Zifferblatt Schwarz, Armband Leder». Klären, welche Farbe geliefert wird."
+  },
+  {
+   "id": "16656697360775",
+   "titel": "Automatikuhr mit römischen Ziffern und offener Unruh",
+   "art": "anderes",
+   "was": "«Modell 1» bis «Modell 6» sagen nichts aus; Bilder zeigen silberfarbene und roségoldfarbene Gehäuse mit hellem oder dunklem Zifferblatt. Am Bild der Ausführung benennen."
+  },
+  {
+   "id": "16656697360775",
+   "titel": "Automatikuhr mit römischen Ziffern und offener Unruh",
+   "art": "anderes",
+   "was": "Der alte Text nennt Quarzwerk, 5 mm Dicke und Edelstahlband, die Bilder zeigen ein Automatikwerk und Lederoptik; kleiner Schriftzug unten auf dem Zifferblatt nicht lesbar, auf fremde Marke prüfen."
+  },
+  {
+   "id": "16808682881415",
+   "titel": "Smartwatch für Damen mit 7 Wechselarmbändern",
+   "art": "anderes",
+   "was": "Es fehlen Angaben zu App, unterstützten Handys, Akkulaufzeit und Gehäusegrösse."
+  },
+  {
+   "id": "15488857768321",
+   "titel": "Damenuhr mit Strass und Zifferblatt mit Farbverlauf",
+   "art": "anderes",
+   "was": "Bild 2 ist eine englische Masstabelle und nennt ein Lederband, die Uhr hat ein Gliederband."
+  },
+  {
+   "id": "15503303508353",
+   "titel": "Digitaluhr für Herren mit Schrittzähler und Bluetooth",
+   "art": "anderes",
+   "was": "App und unterstützte Handys sind nirgends angegeben."
+  },
+  {
+   "id": "15503957885313",
+   "titel": "Smartwatch für Herren mit rundem Touchscreen, 46 mm",
+   "art": "anderes",
+   "was": "Der alte Text nennt nur iOS; klären, ob die Uhr auch mit Android läuft."
+  },
+  {
+   "id": "15479074062721",
+   "titel": "Smartwatch eckig mit zwei Kameras, 16 oder 64 GB",
+   "art": "funk",
+   "was": "Uhr mit Kamera, Videoanruf und eigenem Speicher hat vermutlich eine SIM-Karte; Netz und Frequenzen für die Schweiz klären."
+  },
+  {
+   "id": "15479074062721",
+   "titel": "Smartwatch eckig mit zwei Kameras, 16 oder 64 GB",
+   "art": "anderes",
+   "was": "Bild 1 ist ein englisches Textbild und nennt 128 GB, zur Wahl stehen nur 16 und 64 GB."
+  },
+  {
+   "id": "15454058283393",
+   "titel": "Herrenuhr eckig mit drei Hilfszifferblättern und Datum",
+   "art": "anderes",
+   "was": "Zu «Gold» zeigt das Bild eine ganz schwarze Uhr; Farben von «Gold» und «Gold-Roségold» klären."
+  },
+  {
+   "id": "15525513527681",
+   "titel": "Fitnessarmband mit Farbdisplay und Schrittzähler",
+   "art": "anderes",
+   "was": "App, unterstützte Handys und Ladeart sind nicht angegeben."
+  },
+  {
+   "id": "15523129328001",
+   "titel": "Fitnessarmband ohne Display mit Pulsmessung",
+   "art": "gesundheit",
+   "was": "Bild 4 ist ein englisches Textbild und wirbt mit «Vital signs monitoring» und IP68 bis 10 Meter Tiefe; prüfen oder entfernen."
+  },
+  {
+   "id": "15523129328001",
+   "titel": "Fitnessarmband ohne Display mit Pulsmessung",
+   "art": "anderes",
+   "was": "App und unterstützte Handys sind nicht angegeben, ohne Bildschirm braucht es beides."
+  },
+  {
+   "id": "15448904958337",
+   "titel": "Totenkopf-Uhr mit Armband im Set für Herren",
+   "art": "anderes",
+   "was": "Die Auswahl bestand aus Codes (20BZHA0861817, 18BZHA0861815, 19BZHA0861816 = Modell 1, 2, 3); die Bilder zeigen Totenkopf und Kette in Silber, Schwarz und Gold. Am Bild der Ausführung nach Farbe benennen."
+  },
+  {
+   "id": "15522039103873",
+   "titel": "Herrenuhr mit drei Zifferblättern und Metallband",
+   "art": "anderes",
+   "was": "Modell A bis D sagen nichts aus; nach den Bildern vermutlich A = Gold mit Blau, B = Silber mit Schwarz, C = Gold mit Schwarz, D ohne Bild. Am Bild der Ausführung benennen."
+  },
+  {
+   "id": "16809448079751",
+   "titel": "Geschenkset für Herren mit Uhr, Gürtel und Portemonnaie",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Produktdetails beschreiben nur die Uhr; Bild 1 und rund 500 g sprechen für das ganze Set. Lieferumfang bestätigen."
+  },
+  {
+   "id": "16809448079751",
+   "titel": "Geschenkset für Herren mit Uhr, Gürtel und Portemonnaie",
+   "art": "anderes",
+   "was": "Es fehlen die Länge des Gürtels und eine Angabe zum UV-Schutz der Sonnenbrille."
+  },
+  {
+   "id": "15524877959553",
+   "titel": "Geschenkset für Herren mit Uhr, Portemonnaie und Stift",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text beschreiben nur eine Uhr, die Bilder ein ganzes Set; bei Schwarz ist offen, ob die Uhr mit blauem Band (Bild 3) oder die schwarze (Bild 4) kommt."
+  },
+  {
+   "id": "15525140824449",
+   "titel": "Herrenuhr mit Datumsanzeige und Gliederarmband, 40 mm",
+   "art": "anderes",
+   "was": "«Gold / Weiss» und «Gold» zeigen dasselbe Bild mit goldfarbenem Zifferblatt; Farbe klären."
+  },
+  {
+   "id": "15510319071617",
+   "titel": "Herrenuhr mit grossen Ziffern, Armband in Lederoptik",
+   "art": "anderes",
+   "was": "Bild 4 ist ein englisches Werbebild mit Auto («Luxurious feast»)."
+  },
+  {
+   "id": "15504227500417",
+   "titel": "Herrenuhr-Set mit zwei Armbändern in Geschenkbox",
+   "art": "anderes",
+   "was": "«Modell 1» bis «Modell 3» sagen nichts aus; die Bilder zeigen Schwarz/Gold zweifarbig, Schwarz mit Gold und Silber/Grün. Am Bild der Ausführung benennen."
+  },
+  {
+   "id": "15504227500417",
+   "titel": "Herrenuhr-Set mit zwei Armbändern in Geschenkbox",
+   "art": "anderes",
+   "was": "Der alte Text nennt ein Lederband und eine Weltzeit-Anzeige, die Bilder zeigen ein Metallband und keine Weltzeit."
+  },
+  {
+   "id": "15454415454593",
+   "titel": "Automatikuhr für Herren mit offener Unruh",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt die Uhr ganz in Silber, Bild 4 in Silber mit Gold; es gibt keine Auswahl."
+  },
+  {
+   "id": "15454415454593",
+   "titel": "Automatikuhr für Herren mit offener Unruh",
+   "art": "lieferumfang",
+   "was": "Bild 2 zeigt «Two straps»: Stahlband und braunes Lederarmband; unklar, ob beide Bänder in der Packung liegen."
+  },
+  {
+   "id": "15524702093697",
+   "titel": "Herrenuhr mit Chronograph und Gliederarmband aus Metall",
+   "art": "anderes",
+   "was": "Der alte Text nannte 30 ATM (300 m) und «zum Schwimmen geeignet»; Bild 2 druckt «30M WATER-RESISTANT», also 3 ATM. Im neuen Text berichtigt."
+  },
+  {
+   "id": "15502253195649",
+   "titel": "Eckige Herrenuhr mit Chronograph und Kautschukarmband",
+   "art": "lieferumfang",
+   "was": "Jedes Bild einer Ausführung zeigt neben der Uhr ein zweites Armband mit Klettverschluss; unklar, ob es mitkommt."
+  },
+  {
+   "id": "16613760106887",
+   "titel": "Quadratische Herrenuhr mit Datum und Band in Stoffoptik",
+   "art": "anderes",
+   "was": "Der alte Text nannte ein Metallband aus Edelstahl, alle Bilder zeigen Bänder in Stoffoptik; Material des Bandes ist nicht belegt."
+  },
+  {
+   "id": "15524777787777",
+   "titel": "LED-Uhr mit Touch-Zifferblatt und Weltall-Motiv, 48 mm",
+   "art": "fremdes-bild",
+   "was": "Bild 1 zeigt zwei andere Uhren (rosa und blaue LED-Striche, kleine Hilfszifferblätter), Bild 4 Uhren mit Baum-Motiv; beides ist nicht wählbar."
+  },
+  {
+   "id": "15497432662401",
+   "titel": "Herrenuhr mit Sonnensystem-Zifferblatt und Lederarmband",
+   "art": "anderes",
+   "was": "Die Ausführungen «Rosafarben, schwarz, braunes Armband» und «ganz schwarz» tragen beide Bild 18 (silberne Uhr mit schwarzem Band); für die erste passt Bild 16, für «ganz schwarz» gibt es kein Bild."
+  },
+  {
+   "id": "15497432662401",
+   "titel": "Herrenuhr mit Sonnensystem-Zifferblatt und Lederarmband",
+   "art": "anderes",
+   "was": "Der alte Text sagt «kein Wasserschutz», Bild 4 und 14 drucken «30M Waterproof»; im neuen Text auf 30 m berichtigt."
+  },
+  {
+   "id": "15525141610881",
+   "titel": "Rechteckige Damenuhr mit Milanaise-Armband",
+   "art": "lieferumfang",
+   "was": "Bilder 1 bis 5 zeigen die Uhr mit Lederarmband, die Bilder der fünf wählbaren Ausführungen mit Milanaise-Armband; der Text folgt den Ausführungen."
+  },
+  {
+   "id": "15448872976769",
+   "titel": "Kabelloser Rufknopf für Restaurants mit 3 Tasten",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text beschreiben eine Pager-Armbanduhr, beide Bilder zeigen nur den Rufknopf «TONGPENG T001»; klären, ob Knopf oder Uhr geliefert wird und ob ein Empfänger dabei ist."
+  },
+  {
+   "id": "15448872976769",
+   "titel": "Kabelloser Rufknopf für Restaurants mit 3 Tasten",
+   "art": "funk",
+   "was": "Funkfrequenz ist nirgends angegeben."
+  },
+  {
+   "id": "16769293123975",
+   "titel": "Smartwatch mit Anruffunktion und kantigem Gehäuse",
+   "art": "lieferumfang",
+   "was": "Bilder 3 und 6 zeigen je Farbe eine Box mit drei Armbändern (Stahl, braunes Leder, farbiges Silikon); klären, ob alle drei mitkommen."
+  },
+  {
+   "id": "16769293123975",
+   "titel": "Smartwatch mit Anruffunktion und kantigem Gehäuse",
+   "art": "fremdes-bild",
+   "was": "Das Bild der Ausführung «Cremeweiss» zeigt das Stahlarmband statt des beigen Silikonbands."
+  },
+  {
+   "id": "15522097791361",
+   "titel": "Uhrenarmband aus Rindsleder im Vintage-Look, 22–26 mm",
+   "art": "wahl-fehlt",
+   "was": "Alle Bilder zeigen das Band mit silberner und mit schwarzer Schliesse; wählbar ist nur die Breite."
+  },
+  {
+   "id": "15473060708737",
+   "titel": "Räucherschale in Kelchform für Räucherholz, Steinoptik",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen die Schale in Beige, Grau und schwarzem Marmor; es gibt keine Auswahl."
+  },
+  {
+   "id": "15473060708737",
+   "titel": "Räucherschale in Kelchform für Räucherholz, Steinoptik",
+   "art": "anderes",
+   "was": "Material unklar: Der alte Text sagt Keramik, die Bilder sehen nach Stein oder Beton aus."
+  },
+  {
+   "id": "16815421456775",
+   "titel": "Beheizbare Wimpernzange mit 2 oder 3 Temperaturstufen",
+   "art": "anderes",
+   "was": "Artikel steht in der Gruppe Werkzeug & Heimwerken, gehört aber zu Beauty."
+  },
+  {
+   "id": "15510930194817",
+   "titel": "Diamant-Trennscheiben-Set für Multischleifer, 10 Stück",
+   "art": "lieferumfang",
+   "was": "Bilder 1 und 4 zeigen zehn Scheiben und zwei Spanndorne, der alte Text nennt nur die Scheiben; klären, ob die Dorne mitkommen."
+  },
+  {
+   "id": "16819949273479",
+   "titel": "Lötkolben-Set 80 W mit Temperaturanzeige und Ständer",
+   "art": "stecker",
+   "was": "Bild 1 zeigt einen US-Stecker, Bild 5 einen Schuko-Stecker, der alte Text nennt 110 V und 220 V; klären, was geliefert wird."
+  },
+  {
+   "id": "16617703539079",
+   "titel": "Elektrischer Nagelknipser für Finger- und Fussnägel",
+   "art": "anderes",
+   "was": "Artikel steht in der Gruppe Werkzeug & Heimwerken, gehört aber zu Beauty."
+  },
+  {
+   "id": "15475226018177",
+   "titel": "Unkrautbrenner mit 2 m Gasschlauch, US-Anschluss",
+   "art": "anderes",
+   "was": "Gasgerät mit US-Anschluss: passt ohne Adapter nicht auf Schweizer Gasflaschen; klären, ob der Artikel im Verkauf bleiben soll."
+  },
+  {
+   "id": "15475226018177",
+   "titel": "Unkrautbrenner mit 2 m Gasschlauch, US-Anschluss",
+   "art": "fremdes-bild",
+   "was": "Bilder der Ausführungen sind vertauscht: «Schwarz» zeigt den gelben Griff, «Gelb» den schwarzen."
+  },
+  {
+   "id": "15485424173441",
+   "titel": "Baustativ aus Aluminium für Nivelliergeräte",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen Stative aus Holz (Bild 1), Aluminium und Carbon, es gibt keine Auswahl; alter Titel, Text und 2.25 kg Gewicht sprechen für Aluminium."
+  },
+  {
+   "id": "15512183112065",
+   "titel": "Kamerastativ mit Querstange für Aufnahmen von oben",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen Videokopf mit Griff, Kugelkopf und Handyhalter, der alte Text sagt «hydraulischer oder sphärischer Kopf»; klären, welche Teile im Set liegen."
+  },
+  {
+   "id": "16800052281735",
+   "titel": "Klauenhammer 0.5 kg mit Holzstiel",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen drei Grössen (0.25, 0.5 und 0.75 kg), wählbar ist keine; Titel und Gewicht passen zu 0.5 kg."
+  },
+  {
+   "id": "15520384188801",
+   "titel": "Kleiner Messinghammer mit Holzgriff",
+   "art": "wahl-fehlt",
+   "was": "Bilder und alter Text zeigen mehrere Modelle (Doppelkopf in drei Grössen, Schlägel, Damaszener Stahl), es gibt keine Auswahl; klären, welches Modell geliefert wird."
+  },
+  {
+   "id": "16606127587719",
+   "titel": "Digital-Timer mit zwei Countdowns, Ton oder Blinklicht",
+   "art": "lieferumfang",
+   "was": "Alter Titel und Text sagen «2 Stück», alle Bilder zeigen ein Gerät mit zwei Anzeigen (T1/T2); Stückzahl klären."
+  },
+  {
+   "id": "16606126506375",
+   "titel": "Niederhalter für T-Nut-Schienen, 130 mm lang",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen zwei Niederhalter und zwei Bauarten (A mit Nutenstein, B mit T-Schraube), keine Auswahl; Stückzahl und Bauart klären."
+  },
+  {
+   "id": "16740946084231",
+   "titel": "Deko-Schild für Waschküche oder WC, auch Pferdefigur",
+   "art": "anderes",
+   "was": "Zwei verschiedene Waren in einem Artikel: drei Wandschilder und eine Pferdefigur; die Figur gehört in einen eigenen Artikel und die Ware nicht in die Gruppe Werkzeug."
+  },
+  {
+   "id": "16765481222535",
+   "titel": "Rasier-Set mit Rasierhobel, Pinsel und Ständer",
+   "art": "anderes",
+   "was": "Im Set liegen zehn lose Rasierklingen; klären, ob das unter die Klingen-Sperre beim Versand fällt. Der Artikel steht zudem in der Gruppe Werkzeug statt Pflege."
+  },
+  {
+   "id": "15494700106113",
+   "titel": "Selbstklebender Bootsbelag in Teakoptik, 56.6 × 46.6 cm",
+   "art": "fremdes-bild",
+   "was": "Bild 1 zeigt die Klebefolie mit vielen 3M-Logos."
+  },
+  {
+   "id": "15510332080513",
+   "titel": "T-Griff-Inbusschlüssel-Set mit Kugelkopf, 10-teilig",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt 20 Teile (Zoll und metrisch), Bild 2 zehn Teile in Zoll, der alte Text nennt Nr. 94223 mit zehn Teilen; klären, ob Zoll oder metrisch kommt."
+  },
+  {
+   "id": "16767316230535",
+   "titel": "Selbstspannender Universalschlüssel, 2er-Set",
+   "art": "lieferumfang",
+   "was": "Der alte Text nennt drei Zangen (Kombi-, Wasserpumpen- und Spitzzange), alle Bilder zeigen zwei Universalschlüssel; Packungsinhalt klären."
+  },
+  {
+   "id": "16767316230535",
+   "titel": "Selbstspannender Universalschlüssel, 2er-Set",
+   "art": "anderes",
+   "was": "Als Hauptbild noch besser wäre Bild 6 im Shop: beide Schlüssel gross auf Weiss."
+  },
+  {
+   "id": "16609720992135",
+   "titel": "Verstellbarer Ringschlüssel, einzeln oder im 2er-Set",
+   "art": "anderes",
+   "was": "Auf der Ware steht die Werkzeugmarke WORKPRO; klären, ob das erlaubt ist."
+  },
+  {
+   "id": "15493932482945",
+   "titel": "Wasserfilter für Dusche und Boiler aus Aluminium",
+   "art": "gesundheit",
+   "was": "Bild 2 verspricht das Entfernen von Bakterien, Schwermetallen und Chlor sowie Hautpflege durch Vitamin C; alle drei Bilder sind Textbilder."
+  },
+  {
+   "id": "15492096590209",
+   "titel": "Zentrierlehre zum Anreissen der Mitte von Holzkanten",
+   "art": "anderes",
+   "was": "Aufdruck «MT Center Gauge» und «Made in USA»: vermutlich Nachbau eines US-Werkzeugs, Herkunftsangabe prüfen."
+  },
+  {
+   "id": "15454109991297",
+   "titel": "Aufblasbarer Kindersessel in Bootsform mit Griffen",
+   "art": "lieferumfang",
+   "was": "Bilder der Farben Rosa und Blau zeigen zusätzlich ein aufblasbares Nackenkissen, die anderen Farben nicht; klären, ob es mitkommt."
+  },
+  {
+   "id": "16797644620167",
+   "titel": "Beheizbare Sitzauflage für Bürostuhl, 45 × 90 cm",
+   "art": "stecker",
+   "was": "Bilder zeigen keinen Netzstecker, der Handregler ist chinesisch beschriftet; klären, ob ein Stecker für Europa mitkommt."
+  },
+  {
+   "id": "16766841160071",
+   "titel": "Beleuchteter Weihnachts-Pinguin aus Stoff mit LED",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen Weihnachtsmann, zwei Schneemänner und einen Pinguin, es gibt keine Auswahl; alter Titel und Text nennen den Pinguin."
+  },
+  {
+   "id": "16766841160071",
+   "titel": "Beleuchteter Weihnachts-Pinguin aus Stoff mit LED",
+   "art": "anderes",
+   "was": "Die Höhe der Figur fehlt."
+  },
+  {
+   "id": "15508412760449",
+   "titel": "Dekokissen mit Tannenmuster, 45 × 45 cm",
+   "art": "wahl-fehlt",
+   "was": "Bilder 2 bis 4 zeigen Grau, Beige und ein längliches Format, wählbar ist nur Weiss mit schwarzen Tannen."
+  },
+  {
+   "id": "15502585561473",
+   "titel": "Lendenkissen mit Farbflächen, mit oder ohne Füllung",
+   "art": "anderes",
+   "was": "Die Grösse fehlt in Auswahl und Text; Bild 4 zeigt eine quadratische Version, die man nicht wählen kann."
+  },
+  {
+   "id": "15453896049025",
+   "titel": "Rutschfeste Duschmatte aus PVC, 60 × 90 cm",
+   "art": "wahl-fehlt",
+   "was": "Bilder und alter Text zeigen Blau und Grau, es gibt keine Auswahl; klären, welche Farbe geliefert wird."
+  },
+  {
+   "id": "15496408465793",
+   "titel": "Patchwork-Kissenhülle in Felloptik, 45 × 45 cm",
+   "art": "lieferumfang",
+   "was": "Der alte Text sagt einmal «ohne Füllung» und einmal «inklusive Baumwollkern», 1230 g sprechen für ein gefülltes Kissen; klären."
+  },
+  {
+   "id": "15496408465793",
+   "titel": "Patchwork-Kissenhülle in Felloptik, 45 × 45 cm",
+   "art": "anderes",
+   "was": "Die Vorderseite sieht nach echtem Rinderfell aus; Material klären und angeben."
+  },
+  {
+   "id": "15448923734401",
+   "titel": "Kissenbezug aus Chenille oder Kunstfell in 4 Designs",
+   "art": "anderes",
+   "was": "Die Grösse fehlt in Auswahl und Text («Standardgrösse»)."
+  },
+  {
+   "id": "15512252023169",
+   "titel": "Dekokissen mit geometrischem Muster, 45 oder 50 cm",
+   "art": "wahl-fehlt",
+   "was": "Bilder und alter Text nennen Orange und Schwarz, wählbar ist keine Farbe; alle Ausführungen tragen das orange Bild."
+  },
+  {
+   "id": "15496612839809",
+   "titel": "Elastischer Sofabezug mit Muster für 1- bis 4-Sitzer",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen Kissenbezüge im gleichen Muster; klären, ob einer mitkommt."
+  },
+  {
+   "id": "15496612839809",
+   "titel": "Elastischer Sofabezug mit Muster für 1- bis 4-Sitzer",
+   "art": "anderes",
+   "was": "Übrige Werte im Feld heissen noch «Modell»: 15 = Herbstzweige auf Weiss, 16 = Grosse Blumen in Grün und Orange, 17 = Rosa Blumen auf Dunkelgrün, 18 = Blumen auf Hellblau, 19 = Farbflächen in Grün, Gelb und Rot, 20 = Blätter und Farbflächen in Dunkelgrün; 21 und 22 gehören zu Bild 3 und 15."
+  },
+  {
+   "id": "15447619600769",
+   "titel": "Elastischer Sofabezug, einfarbig mit feiner Struktur",
+   "art": "anderes",
+   "was": "Die Auswahl heisst «Hellgrüne Streifen», alle Bilder zeigen einen dunkelgrünen Bezug ohne Streifen; klären, welche Farbe geliefert wird."
+  },
+  {
+   "id": "16775740457351",
+   "titel": "Elektrische Heizmatte fürs Sofa mit Timer, 150 cm",
+   "art": "stecker",
+   "was": "Bilder tragen das chinesische Prüfzeichen CCC und zeigen keinen Netzstecker; klären, ob Stecker und CE-Kennzeichnung für Europa passen."
+  },
+  {
+   "id": "16776899723655",
+   "titel": "Sitzschale mit Rückenstütze für Bürostuhl und Sofa",
+   "art": "gesundheit",
+   "was": "Die Bilder der Farben versprechen «Corrects posture», «Prevents hunching» und «Supports the lumbar spine»."
+  },
+  {
+   "id": "15448926617985",
+   "titel": "Gesteppter Kissenbezug als Kissenschoner, 48 × 74 cm",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen zwei Kissenbezüge und einen passenden Matratzenbezug; alter Text und 220 g sprechen für einen einzelnen Kissenbezug."
+  },
+  {
+   "id": "15448926617985",
+   "titel": "Gesteppter Kissenbezug als Kissenschoner, 48 × 74 cm",
+   "art": "anderes",
+   "was": "Ausführung «Baumwolle Apfelgrün» zeigt einen lachsrosa Bezug; Bild oder Name prüfen."
+  },
+  {
+   "id": "16817569563015",
+   "titel": "Getufteter Kissenbezug mit Zickzackmuster, 45 × 45 cm",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen vier verschiedene Bezüge (Zickzack, Grau mit Quasten, Hellgrau mit Flechtmuster, Braun mit Kreisflächen), es gibt keine Auswahl; der alte Titel nennt Quasten."
+  },
+  {
+   "id": "15512280727937",
+   "titel": "Getuftetes Dekokissen mit Rauten im Boho-Stil",
+   "art": "anderes",
+   "was": "Die Grösse in Zentimetern fehlt in Auswahl und Text."
+  },
+  {
+   "id": "16817507697031",
+   "titel": "Grosses Wal-Kuscheltier aus Plüsch, 90 cm",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen Wale in Grau und in Weiss, es gibt keine Auswahl."
+  },
+  {
+   "id": "16817507697031",
+   "titel": "Grosses Wal-Kuscheltier aus Plüsch, 90 cm",
+   "art": "anderes",
+   "was": "Bilder 1, 3 und 5 zeigen schlafende Babys auf oder neben dem Wal; kein sicherer Schlafplatz, Bilder besser entfernen."
+  },
+  {
+   "id": "15503146713473",
+   "titel": "Fotobox aus Holz mit Handkurbel und Beleuchtung",
+   "art": "lieferumfang",
+   "was": "Unklar, ob man die Fotos selbst einlegt oder zum Drucken einschickt; Grösse und Stromversorgung fehlen ebenfalls."
+  },
+  {
+   "id": "15500897026433",
+   "titel": "Keilkissen fürs Bett als Rückenlehne, 50 × 50 × 26 cm",
+   "art": "fremdes-bild",
+   "was": "Bild 3 trägt das Logo «Tex Stead» und ein Magen-Symbol als Hinweis auf eine Heilwirkung."
+  },
+  {
+   "id": "15508402372993",
+   "titel": "Dekokissen mit Zeichnungen, Knotenkissen oder 3er-Set",
+   "art": "lieferumfang",
+   "was": "Die Ausführung «Gestreifte Vase» trägt das Bild des Knotenkissens, der Name passt aber eher zum gestreiften Kissen mit Loch auf Bild 1; klären, welches Kissen kommt."
+  },
+  {
+   "id": "15508402372993",
+   "titel": "Dekokissen mit Zeichnungen, Knotenkissen oder 3er-Set",
+   "art": "anderes",
+   "was": "Die Grösse der Kissen fehlt."
+  },
+  {
+   "id": "15447625630081",
+   "titel": "Kissenbezug mit aufgesetztem Rahmenstreifen",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen den Rahmen in Schwarz und in Dunkelblau, mit und ohne Paspel; es gibt keine Auswahl."
+  },
+  {
+   "id": "15447625630081",
+   "titel": "Kissenbezug mit aufgesetztem Rahmenstreifen",
+   "art": "anderes",
+   "was": "Die Grösse fehlt; der alte Text sagt Samt, die Bilder zeigen glatten Stoff."
+  },
+  {
+   "id": "15495733444993",
+   "titel": "Kissenbezug in Samtoptik mit Zierstreifen am Rand",
+   "art": "wahl-fehlt",
+   "was": "Bilder zeigen Blau, Orange, Grau, Braun und Beige, mit Zierlinien oder gesticktem Ornament, quadratisch und länglich; es gibt keine Auswahl."
+  },
+  {
+   "id": "15495733444993",
+   "titel": "Kissenbezug in Samtoptik mit Zierstreifen am Rand",
+   "art": "anderes",
+   "was": "Die Grösse fehlt; 970 g Paketgewicht sind für einen einzelnen Bezug zu viel."
+  },
+  {
+   "id": "15503146320257",
+   "titel": "Kissenbezug aus Satin mit Dschungelmotiv",
+   "art": "anderes",
+   "was": "Die Grösse fehlt."
+  },
+  {
+   "id": "15512251761025",
+   "titel": "Kissenbezug mit Hahnentritt, Karo oder Motiv",
+   "art": "anderes",
+   "was": "Übrige Werte im Feld heissen nur nach Farbe und Nummer: Gelb 1 und Weiss 2 = Gesicht, Weiss 1 = Kreuze, Orange 2 = Pferdekopf, Schwarz 2 = Karo mit schwarzer Paspel, Braun = Karo Orange-Schwarz, Grau 1, Gelb 2, Orange 1 und Dunkelgrün 1 = uni."
+  },
+  {
+   "id": "15447625204097",
+   "titel": "Kissenbezug in Leinenoptik mit Naturmotiv, 45 × 45 cm",
+   "art": "anderes",
+   "was": "«Libelle B» zeigt ein längliches Kissen, die Grösse sagt 45 × 45 cm; der alte Text nennt dafür 30 × 50 cm."
+  },
+  {
+   "id": "15496335589761",
+   "titel": "Kissenbezug im Barockstil mit Kordelrand, 45 × 45 cm",
+   "art": "wahl-fehlt",
+   "was": "Bild 2 zeigt gelbe Kissen mit blauem Muster, die man nicht wählen kann."
+  },
+  {
+   "id": "15495126188417",
+   "titel": "Dekokissen mit Tiger oder Leopard, 45 × 45 cm",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 und 3 zeigen einen Löwen, den man nicht wählen kann."
+  },
+  {
+   "id": "15448926159233",
+   "titel": "Kuschelkissen in Tierform, 8 Tiere zur Wahl",
+   "art": "wahl-fehlt",
+   "was": "Bild 7 zeigt eine weisse Robbe, die man nicht wählen kann."
+  },
+  {
+   "id": "15448926159233",
+   "titel": "Kuschelkissen in Tierform, 8 Tiere zur Wahl",
+   "art": "anderes",
+   "was": "Die Grösse fehlt."
+  },
+  {
+   "id": "15454132404609",
+   "titel": "Teppich in Lederoptik mit Fliesenmuster",
+   "art": "anderes",
+   "was": "Alter Titel und Text sagen «Leder»; rund 1 kg pro Quadratmeter und die bedruckte, glatte Fläche sprechen für Kunstleder. Material klären."
+  },
+  {
+   "id": "15448927863169",
+   "titel": "Lesekissen für den Schoss mit Seitentasche",
+   "art": "gesundheit",
+   "was": "Bild 2 verspricht weniger Druck auf Schultern, Rücken und Beine und gutes Sehen."
+  },
+  {
+   "id": "15509393539457",
+   "titel": "Plüschkissen in Wellen-, Ring- oder Bogenform",
+   "art": "doppelt",
+   "was": "Gleiche Bilder und Formen wie nr 145 (15508405977473), dort zusätzlich ein LOVE-Set."
+  },
+  {
+   "id": "15509393539457",
+   "titel": "Plüschkissen in Wellen-, Ring- oder Bogenform",
+   "art": "anderes",
+   "was": "Die Masse fehlen."
+  },
+  {
+   "id": "15485424828801",
+   "titel": "Makramee-Lampenschirm mit Fransen, Ø 30 cm",
+   "art": "lieferumfang",
+   "was": "Bilder 2 bis 6 zeigen Wandbehänge, einen Traumfänger und eine Hängeampel ohne Auswahl, der alte Titel sagt Wandteppich; klären, was geliefert wird."
+  },
+  {
+   "id": "15497525756289",
+   "titel": "Memory-Schaum-Kissen in Zitronenform, 60 × 40 × 12 cm",
+   "art": "gesundheit",
+   "was": "Bild 6 wirbt mit antibakterieller Wirkung, Bild 9 mit Entlastung der Halswirbelsäule."
+  },
+  {
+   "id": "16767501828487",
+   "titel": "Book Nook Bausatz aus Holz, asiatische Gasse",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen Licht im Modell; klären, ob LED und Batterien dabei sind."
+  },
+  {
+   "id": "16764878750087",
+   "titel": "Nackenkissen aus Memory-Schaum, 58 × 30 cm",
+   "art": "gesundheit",
+   "was": "Bild 4 trägt die Aufschrift «Pre-vertebral repair special pillow», Bild 2 «USB hyperthermia»."
+  },
+  {
+   "id": "15506299060609",
+   "titel": "Nackenkissen in U-Form oder Rückenkissen fürs Büro",
+   "art": "lieferumfang",
+   "was": "«Grün» zeigt ein Rückenkissen, «Milchgrün» ein Nackenkissen, beide mit 1350 g; klären, ob wirklich zwei verschiedene Waren kommen."
+  },
+  {
+   "id": "15520400933249",
+   "titel": "Nackenstütze zum Liegen mit verstellbaren Füssen",
+   "art": "gesundheit",
+   "was": "Bild 2 nennt «Physiotherapy», Bild 4 «Traction adjustment»; prüfen, ob die Stütze als Medizinprodukt gilt."
+  },
+  {
+   "id": "15523185787265",
+   "titel": "Nackenstrecker mit gewellter Schaumstoffauflage",
+   "art": "gesundheit",
+   "was": "Bild 2 verspricht gelöste Verspannungen in Nacken, Schultern und Kiefer; Bild 1 und 3 zeigen trotz «2PCS» und «3PCS» nur ein Stück."
+  },
+  {
+   "id": "15458646884737",
+   "titel": "Obstschale aus farbigem Glas mit Standfuss",
+   "art": "anderes",
+   "was": "Die Masse der Schale fehlen."
+  },
+  {
+   "id": "15508405977473",
+   "titel": "Plüschkissen in Buchstabenform oder als LOVE-Set",
+   "art": "doppelt",
+   "was": "Gleiche Bilder und Formen wie nr 133 (15509393539457), dort ohne LOVE-Set, aber mit einem Bogen."
+  },
+  {
+   "id": "16742091915655",
+   "titel": "Dekokissen in Lederoptik mit Flechtmuster, 30 × 50 cm",
+   "art": "fremdes-bild",
+   "was": "Bild 1 trägt oben links ein fremdes Logo."
+  },
+  {
+   "id": "16816284631431",
+   "titel": "Runder Weihnachtsteppich, 120 cm Durchmesser",
+   "art": "wahl-fehlt",
+   "was": "17 Bilder zeigen 15 verschiedene Motive (Lebkuchenmännchen, Kranz, Tannenbaum, Karo, Samichlaus), es gibt keine Auswahl; der alte Titel nennt den Weihnachtsmann, Bild 1 zeigt den Schriftzug «It's Christmas Time»."
+  },
+  {
+   "id": "16816284631431",
+   "titel": "Runder Weihnachtsteppich, 120 cm Durchmesser",
+   "art": "fremdes-bild",
+   "was": "Bild 1 und 15 tragen oben chinesische Schrift."
+  },
+  {
+   "id": "16784933683591",
+   "titel": "Schwangerschaftskissen für Bauch und Rücken, 60 × 35 cm",
+   "art": "anderes",
+   "was": "Bilder 2, 5 und 8 werben mit einem Siegel «Lenzing Tencel», der alte Text nennt Polyester; Material der Tencel-Ausführungen klären."
+  },
+  {
+   "id": "15475057426817",
+   "titel": "Sesselschoner aus Plüsch für Relaxsessel, 4-teilig",
+   "art": "anderes",
+   "was": "Die Masse der vier Teile fehlen."
+  },
+  {
+   "id": "16816694526343",
+   "titel": "Sesselschoner für Relaxsessel, 200 × 55 cm",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen auch Auflagen für beide Armlehnen, der alte Text nennt nur 1 Bezug; klären, ob sie dabei sind."
+  },
+  {
+   "id": "16816694526343",
+   "titel": "Sesselschoner für Relaxsessel, 200 × 55 cm",
+   "art": "anderes",
+   "was": "Alter Titel nennt Alpaka-Wolle, die Bilder zeigen Chenille oder Plüsch; Material klären."
+  },
+  {
+   "id": "15502251622785",
+   "titel": "Sitzkissen mit Rückenlehne für Stuhl und Bürostuhl",
+   "art": "anderes",
+   "was": "Der alte Text nennt Baumwolle und Leinen, vier der fünf Ausführungen zeigen samtigen Plüsch; Material klären."
+  },
+  {
+   "id": "15517531472257",
+   "titel": "Zeigersetzer-Set für Uhren, 3-teilig",
+   "art": "anderes",
+   "was": "Der Artikel steht in der Gruppe Wohnen & Deko, es ist Uhrmacherwerkzeug."
+  }
+ ]
+}
