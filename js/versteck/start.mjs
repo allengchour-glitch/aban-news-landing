@@ -8,6 +8,7 @@ import {
   weg,
   welten,
   dinge,
+  ereignisse,
   karte,
   abstand,
   garten,
@@ -116,9 +117,28 @@ document.addEventListener("pointerdown", () => {
     if (tonraum.state === "suspended") tonraum.resume();
   } catch {}
 });
+const musik = new Audio("/assets/arcade/inseljagd.mp3");
+musik.preload = "none";
+musik.loop = true;
+function musizieren() {
+  if (!ton || document.hidden || mix.aktiv || !["verstecken", "jagd"].includes(s.phase)) {
+    musik.pause();
+    return;
+  }
+  musik.volume = mikro ? 0.075 : s.phase === "jagd" ? 0.39 : 0.21;
+  musik.playbackRate = s.phase === "jagd" && s.zeit <= 20 ? 1.16 : 1;
+  if (musik.paused) musik.play().catch(() => {});
+}
+document.addEventListener("pointerup", musizieren);
 function klang(a) {
   if (!tonraum || !ton) return;
   const noten = {
+    gold: [784, 1175, 1568],
+    mut: [659, 988, 1319],
+    kopie: [440, 554, 220, 110],
+    sprint: [180, 380, 720],
+    reingelegt: [440, 349, 277, 110, 100],
+    ereignis: [523, 784, 1046],
     pfiff: [900, 1300, 1000],
     treffer: [420, 610, 880],
     fang: [164, 92],
@@ -332,13 +352,17 @@ function abgang(k) {
 }
 function ort(n) {
   s.welt = n;
-  feld = karte(n);
+  feld = karte(n, s.phase === "platz" && s.haus ? 11 : s.radius || 11);
   alt = "";
 }
 function platz(haus = null) {
   dialog.close();
   s.phase = "platz";
   s.sucher = null;
+  s.radius = 11;
+  s.geld = [];
+  s.kopien = [];
+  s.einsatz = 0;
   s.haus = haus;
   s.effekte = [];
   ort(haus ? 0 : 6);
@@ -468,14 +492,46 @@ function auswahl(solo = false) {
     solo ? 0 : s.welt,
     "Schauplatz",
   );
-  const art = liste(["Eine Runde", "Turnier · 3 Runden"], 0, "Spiellänge");
+  const art = liste(["Eine Runde", "Turnier · 3 Runden", "Liga · 5 Runden"], 0, "Spiellänge");
+  const grad = liste(["Locker", "Knifflig", "Profi"], look.grad ?? 1, "Schwierigkeit");
+  const radius = liste(["Groß · 23 × 23", "XL · 29 × 29", "Riesig · 35 × 35"], look.groesse ?? 1, "Größe");
+  const wahl = liste(["Chaos · Weltereignisse", "Klassisch"], 0, "Regeln");
+  const zahl = liste(["2 Gegner", "4 Gegner", "7 Gegner", "11 Gegner"], 1, "Computergegner");
+  const tipp = text("");
+  const panorama = document.createElement("div"),
+    titel = document.createElement("strong"),
+    nummer = document.createElement("span");
+  panorama.className = "ortskarte";
+  panorama.append(nummer, titel, welt);
+  const regeln = document.createElement("details"),
+    kopf = document.createElement("summary");
+  kopf.textContent = "Rundenzahl und Regeln";
+  regeln.append(kopf, wahl, art);
+
+  function vorschau() {
+    const i = welt.selectedIndex;
+    titel.textContent = welten[i][0];
+    nummer.textContent = "WELT " + String(i + 1).padStart(2, "0") + " / 12 ▾";
+    panorama.style.backgroundPosition = "center,center " + (100 * i) / 11 + "%";
+
+    const sek = [140, 110, 85][grad.selectedIndex] + radius.selectedIndex * 12;
+    tipp.textContent =
+      "15 s verstecken · " +
+      sek +
+      " s suchen. " +
+      (grad.selectedIndex === 2 ? "Fehlgriff bremst, Wärmebild nur kurz. " : "") +
+      (wahl.selectedIndex ? "" : ereignisse[welt.selectedIndex]);
+  }
+  for (const f of [grad, radius, wahl, welt]) f.onchange = vorschau;
+  vorschau();
   const rolle = liste(["Ich suche", "Ich verstecke mich"], 0, "Rolle");
   fenster(
     "Neue Runde",
-    welt,
-    art,
-    ...(solo ? [rolle] : []),
-    text("15 Sekunden zum Verstecken. Danach hat der Sucher 110 Sekunden. Im Turnier wechselt die Rolle."),
+    panorama,
+    reihe(grad, radius),
+    ...(solo ? [reihe(rolle, zahl)] : []),
+    regeln,
+    tipp,
     knopf(
       "Los geht’s",
       () => {
@@ -483,8 +539,13 @@ function auswahl(solo = false) {
           s = neu();
           s.spieler.push(figur(id));
           bots.clear();
-          for (let i = 1; i <= 4; i++) {
-            const p = person("bot" + i, ["", "Pip", "Nova", "Kiki", "Milo"][i], i, i % 3);
+          for (let i = 1; i <= [2, 4, 7, 11][zahl.selectedIndex]; i++) {
+            const p = person(
+              "bot" + i,
+              ["", "Pip", "Nova", "Kiki", "Milo", "Balu", "Maja", "Lulu", "Toto", "Flitz", "Rudi", "Pico"][i],
+              i % 6,
+              i % 3,
+            );
             bots.set(p.id, {});
             s.spieler.push(p);
           }
@@ -499,7 +560,12 @@ function auswahl(solo = false) {
           );
           return;
         }
-        runde(welt.selectedIndex, art.selectedIndex ? 3 : 1, false);
+        s.chaos = wahl.selectedIndex === 0;
+        s.level = look.grad = grad.selectedIndex;
+        look.groesse = radius.selectedIndex;
+        s.radius = 11 + 3 * look.groesse;
+        speichern(key, look);
+        runde(welt.selectedIndex, [1, 3, 5][art.selectedIndex], false);
       },
       true,
     ),
@@ -510,17 +576,35 @@ function runde(n, max, weiter) {
   ruhe();
   ort(n);
   start(s, n, max, weiter);
+  musik.currentTime = 0;
+  musizieren();
   stand = 0;
   for (const k of bots.keys()) bots.set(k, {});
 }
 function ende() {
   const weiter = s.nr < s.max;
+  const rang = [...s.spieler].sort((a, b) => b.punkte - a.punkte);
+  const rek = look.rekord || 0;
+  if (ichJetzt()?.punkte > rek) {
+    look.rekord = ichJetzt().punkte;
+    speichern(key, look);
+  }
+  klang("mut");
   fenster(
     weiter ? "Zwischenstand" : s.sieg,
     ...(s.max > 1 ? [text("Turnier · Runde " + s.nr + " von " + s.max)] : []),
-    ...[...s.spieler].sort((a, b) => b.punkte - a.punkte).map((p) => text(p.name + " · " + p.punkte + " P.")),
+    text("Mein Bestwert · " + (look.rekord || 0) + " P."),
+    ...rang.map((p, i) =>
+      text((["🥇", "🥈", "🥉"][i] || i + 1 + ".") + " " + p.name + " · " + p.punkte + " P."),
+    ),
     ...(host
-      ? [knopf(weiter ? "Nächste Runde" : "Revanche", () => runde((s.welt + 1) % 7, s.max, weiter), true)]
+      ? [
+          knopf(
+            weiter ? "Nächste Runde" : "Revanche",
+            () => runde((s.welt + 1) % welten.length, s.max, weiter),
+            true,
+          ),
+        ]
       : [text("Warte auf den Gastgeber …")]),
     ...(host && modus !== "solo" ? [knopf("Zum Stadtplatz", () => platz())] : []),
     knopf("Spielauswahl", heim),
@@ -598,6 +682,9 @@ function menü() {
     "Versteck dich",
     text(welten[s.welt][0] + " · " + welten[s.welt][6]),
     text(
+      "Münzen bringen Punkte. Tanze nahe am Sucher für einen Bonus oder schick deine Kopie vor. Wer eine Attrappe fängt, dreht sich im Kreis.",
+    ),
+    text(
       "Ziehe am Kreis oder nutze WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Die türkisfarbenen Schächte verbinden beide Seiten.",
     ),
     ...(modus === "gruppe" || modus === "duo"
@@ -607,11 +694,13 @@ function menü() {
     ...(modus !== "solo" ? [knopf("Mein Look", anziehen)] : []),
     knopf(ton ? "Ton ausschalten" : "Ton einschalten", () => {
       ton = !ton;
+      musizieren();
       dialog.close();
     }),
     ...(host && s.phase !== "platz" && modus !== "solo"
       ? [knopf("Runde beenden und zurück zum Platz", () => platz())]
       : []),
+    ...(host && modus === "solo" ? [knopf("Andere Welt spielen", () => auswahl(true))] : []),
     knopf("Zur Spielauswahl", heim),
     knopf("Weiter", () => dialog.close(), true),
   );
@@ -678,33 +767,44 @@ function botzug() {
     let q = b.ziel;
     if (p === j) {
       if (s.phase === "verstecken") continue;
-      const nahe = s.spieler
+      const nahe = [...s.spieler, ...s.kopien]
         .filter((o) => o !== p && !o.aus && !o.schutz)
         .sort((a, b) => abstand(p, a) - abstand(p, b))[0];
       if (!nahe) continue;
-      if (abstand(p, nahe) < 1.38 && feld.blick(p, nahe)) {
+      if (abstand(p, nahe) < (s.level === 2 ? 1.18 : 1.38) && feld.blick(p, nahe)) {
         aktion(s, p, "fang", feld);
         continue;
       }
-      if (s.zeit < 23 || (abstand(p, nahe) < 4 && feld.blick(p, nahe) && Math.random() < 0.33))
+      if (s.level === 2 && abstand(p, nahe) < 4) aktion(s, p, "sprint", feld);
+      if (
+        s.zeit < [16, 30, 55][s.level] ||
+        (abstand(p, nahe) < 4 && feld.blick(p, nahe) && Math.random() < 0.33)
+      )
         b.ziel = q = nahe;
-      if (q?.aus || q?.schutz) q = null;
+      if (q?.aus || q?.schutz || q?.t <= 0) q = null;
+    } else if (s.phase === "jagd" && abstand(p, j) < 3.25 && s.level > 0) {
+      if (Math.random() < 0.23) aktion(s, p, "kopie", feld);
+      if (s.level === 2 && Math.random() < 0.11) aktion(s, p, "geist", feld);
+      if (!q || abstand(q, j) < 3.5)
+        q = b.ziel = { x: Math.sign(p.x - j.x || 1) * (s.radius - 2), z: Math.sign(p.z - j.z || 1) * 6 };
     } else if (s.phase === "jagd" && abstand(p, j) > 2.6) {
       steuer.set(k, [0, 0]);
-      if (Math.random() < 0.013) aktion(s, p, "pfiff", feld);
+      if (Math.random() < 0.006) aktion(s, p, "pfiff", feld);
       continue;
     }
     if (!q || abstand(p, q) < 0.55 || Math.random() < 0.026) {
       const [x, z] = punkte[Math.floor(Math.random() * punkte.length)];
       q = b.ziel = { x, z };
     }
+    const tempo = [0.54, 0.71, 0.9][s.level];
     const [x, z] = weg(feld, p, q),
       dx = x - p.x,
       dz = z - p.z,
       l = Math.max(0.26, Math.hypot(dx, dz));
-    steuer.set(k, [(dx / l) * 0.62, (dz / l) * 0.62]);
+    steuer.set(k, [(dx / l) * tempo, (dz / l) * tempo]);
   }
 }
+let letzteWelle = 0;
 let fase = "",
   klangId = 0,
   vorher = performance.now(),
@@ -725,6 +825,8 @@ function hud() {
   if (fase !== s.phase + s.nr) {
     fase = s.phase + s.nr;
     klangId = 0;
+    letzteWelle = 0;
+    musizieren();
     if (s.phase === "ende") ende();
     if (p.aus && s.phase === "jagd") info("Du schaust bis zur nächsten Runde zu.");
     if (s.phase === "verstecken")
@@ -737,10 +839,29 @@ function hud() {
     if (s.phase === "jagd" && !p.aus)
       info(sucht ? "Geh nah heran und tippe auf Fangen!" : "Der Sucher ist unterwegs!");
   }
+  const jagd = s.phase === "jagd";
+  const event = jagd && s.einsatz > 0;
+  if (event && s.puls !== letzteWelle) {
+    letzteWelle = s.puls;
+    info(ereignisse[s.welt], 2800);
+    klang("ereignis");
+  }
+  document.body.classList.toggle("nacht", event && [4, 11].includes(s.welt));
+  document.body.classList.toggle("finale", jagd && s.zeit <= 20);
+  if (jagd && s.zeit <= 20 && musik.playbackRate === 1) musizieren();
+  $("stand").hidden = !jagd;
+  if (jagd) {
+    const offen = da.filter((q) => !q.aus && q.id !== s.sucher).length;
+    const wert = "★ " + p.punkte + "   ·   " + offen + " übrig";
+    if ($("stand").textContent !== wert) $("stand").textContent = wert;
+  }
   for (const e of s.effekte)
     if (e.uid > klangId) {
       klangId = e.uid;
-      klang(e.a);
+      if (e.id === id || ["treffer", "reingelegt", "pfiff"].includes(e.a)) klang(e.a);
+      if (e.a === "reingelegt") info("Reingelegt! Nur eine Attrappe.", 1300);
+      if (e.a === "mut") info("Mutiger Tanz! Bonuspunkte", 1050);
+      if (e.a === "kopie" && e.id === id) info("Dein Doppelgänger rennt los!", 960);
       if (e.a === "treffer") info("Erwischt!", 950);
       if (e.a === "pfiff" && sucht)
         info("Pfiff " + (e.x < p.x ? "links" : "rechts") + " " + (e.z < p.z ? "oben" : "unten"), 1250);
@@ -779,8 +900,10 @@ function hud() {
       if (sucht) {
         add("fang", "Fangen", true);
         add("scan", "Wärmebild");
+        add("sprint", "Sprint");
       } else {
         add("wechsel", "Wechseln", true);
+        add("kopie", "Kopie");
         add("pfiff", "Pfeifen");
         add("geist", "Tarnen");
         add("tanz", "Tanz");
@@ -824,6 +947,7 @@ function frame(t) {
   const dt = Math.min(0.5, (t - vorher) / 1000);
   vorher = t;
   if (mix.aktiv) {
+    if (!musik.paused) musik.pause();
     requestAnimationFrame(frame);
     return;
   }
@@ -866,6 +990,7 @@ setInterval(() => {
 }, 80);
 document.addEventListener("visibilitychange", () => {
   vorher = performance.now();
+  musizieren();
   ruhe();
   if (document.hidden && mikro) {
     netzwerk.mikro();

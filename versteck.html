@@ -4,10 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
     <meta name="theme-color" content="#132e39" />
+    <link rel="icon" href="/assets/arcade/versteck.webp" />
     <title>Versteck dich 3D · aban Arcade</title>
     <meta
       name="description"
-      content="Verwandle dich in eine Palme, einen Koffer oder einen Sessel. Spiele Verstecken in sieben 3D-Welten mit bis zu zwölf Freunden."
+      content="Verwandle dich in eine Palme, einen Koffer oder einen Sessel. Spiele Verstecken in zwölf 3D-Welten mit bis zu zwölf Spielern."
     />
     <link rel="stylesheet" href="/js/versteck/stil.css" />
     <script defer src="/js/vendor/three.min.js"></script>
@@ -17,6 +18,8 @@
   </head>
   <body data-menue="eigen">
     <canvas id="welt" aria-label="3D-Spielfeld"></canvas>
+    <div id="licht"></div>
+    <div id="stand" hidden></div>
     <div id="namen"></div>
     <header>
       <button id="heim" aria-label="Spielauswahl">‹ Arcade</button

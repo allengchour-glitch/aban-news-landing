@@ -307,3 +307,104 @@ iframe {
   padding: 5px 10px;
   background: #102939e8;
 }
+#licht {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, #1a274332 100%);
+}
+.nacht #licht {
+  background: radial-gradient(circle, transparent 11%, #150e32b0 39%, #100f29f2 75%);
+}
+.finale #status {
+  background: #8d2e36;
+  border-color: #ffb041;
+}
+#stand {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--p) + 2px);
+  transform: translateX(-50%);
+  background: #102939e6;
+  padding: 5px 13px;
+  border-radius: 16px;
+  color: #ffe493;
+  font-size: 14px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+footer {
+  bottom: calc(var(--p) + 38px);
+}
+@media (max-width: 395px) {
+  #aktionen button {
+    padding-inline: 8px;
+  }
+  #aktionen .gold {
+    min-width: 94px;
+  }
+}
+@media (max-height: 510px) {
+  footer {
+    bottom: var(--p);
+  }
+}
+.ortskarte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 6px;
+  background-image:
+    linear-gradient(90deg, #0a2237 0%, #0a2237db 33%, transparent 64%), url(/assets/arcade/versteck-orte.webp);
+  background-size:
+    100% 100%,
+    100% 1200%;
+  border-radius: 17px;
+  aspect-ratio: 640/180;
+  padding-left: 12px;
+  box-shadow: inset 0 0 0 1px #ffffff2b;
+}
+.ortskarte select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.ortskarte:focus-within {
+  outline: 2px solid var(--g);
+}
+.ortskarte strong {
+  max-width: 49%;
+  font: clamp(16px, 5vw, 21px)/1.12 Titan;
+  text-shadow: 0 2px 4px #142236;
+}
+.ortskarte span {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--g);
+}
+summary {
+  cursor: pointer;
+  min-height: 38px;
+  padding: 9px 0;
+  color: #99ede0;
+}
+details select {
+  margin-bottom: 9px;
+}
+#inhalt select {
+  padding: 8px;
+  font-size: 16px;
+}
+@media (max-width: 375px) {
+  #inhalt select {
+    padding: 5px;
+    font-size: 14px;
+  }
+  dialog {
+    padding: 15px;
+  }
+}

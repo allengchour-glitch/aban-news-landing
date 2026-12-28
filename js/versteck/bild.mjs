@@ -186,6 +186,54 @@ function ding(n, c, hut) {
       rund(g, holz, 0, 0.381, 0, 0.695, 0.77, 0.695);
       for (const i of paar) rund(g, dunkel, 0, 0.384 + i * 0.268, 0, 0.72, 0.104, 0.72);
       break;
+    case 15:
+      ball(g, weiss, 0, 0.33, 0, 0.75, 0.715, 0.75);
+      ball(g, weiss, 0, 0.813, 0, 0.53, 0.51, 0.53);
+      for (const i of paar) ball(g, dunkel, i * 0.098, 0.865, 0.234, 0.064, 0.081, 0.064);
+      kegel(g, 0xff7418, 0, 0.777, 0.338, 0.119, 0.26, 0.119, 0, pi / 2);
+      rund(g, rot, 0, 0.62, 0, 0.497, 0.113, 0.496);
+      rund(g, dunkel, 0, 1.118, 0, 0.42, 0.222, 0.422);
+      rund(g, dunkel, 0, 1.026, 0, 0.58, 0.063, 0.58);
+      break;
+    case 16:
+      rund(g, weiss, 0, 0.62, 0, 0.542, 1, 0.54);
+      kegel(g, rot, 0, 1.32, 0, 0.56, 0.48, 0.56);
+      for (const i of paar) kegel(g, rot, i * 0.29, 0.271, 0, 0.311, 0.58, 0.36, -i * 0.19);
+      ball(g, dunkel, 0, 0.77, 0.258, 0.34, 0.34, 0.085);
+      ball(g, 0x73edff, 0, 0.77, 0.3, 0.264, 0.261, 0.065);
+      break;
+    case 17:
+      box(g, holz, 0, 0.25, 0, 0.811, 0.45, 0.605);
+      rund(g, holz, 0, 0.49, 0, 0.61, 0.806, 0.61, pi / 2);
+      for (const i of paar) {
+        box(g, gold, i * 0.291, 0.24, 0, 0.093, 0.497, 0.635);
+        rund(g, gold, i * 0.291, 0.476, 0, 0.64, 0.096, 0.64, pi / 2);
+      }
+      box(g, gold, 0, 0.42, 0.321, 0.197, 0.22, 0.054);
+      ball(g, dunkel, 0, 0.421, 0.355, 0.066, 0.116, 0.032);
+      break;
+    case 18:
+      rund(g, weiss, 0, 0.45, 0, 0.093, 0.91, 0.092);
+      rund(g, 0xff4785, 0, 0.965, 0, 0.784, 0.198, 0.776, 0, pi / 2);
+      ring(g, weiss, 0, 0.963, 0.104, 0.69, 0.69, 0.297);
+      ball(g, gold, 0, 0.966, 0.126, 0.221, 0.224, 0.075);
+      break;
+    case 19:
+      ball(g, weiss, 0, 0.332, 0, 0.42, 0.67, 0.42);
+      ball(g, 0xd93c50, 0, 0.692, 0, 0.96, 0.53, 0.96);
+      for (let i = 0; i < 6; i++)
+        ball(
+          g,
+          weiss,
+          0.328 * Math.cos((i * pi) / 3),
+          0.883,
+          0.328 * Math.sin((i * pi) / 3),
+          0.159,
+          0.063,
+          0.158,
+        );
+      for (const i of paar) ball(g, dunkel, i * 0.065, 0.31, 0.191, 0.049, 0.139, 0.047);
+      break;
     case 14:
       rund(g, holz, 0, 0.42, 0, 0.202, 0.84, 0.199);
       for (let i = 0; i < 3; i++)
@@ -224,8 +272,8 @@ function bündeln(src) {
   }
   return g;
 }
-function insel(n, platz, haus, menue) {
-  const a = menue ? 8 : randfeld;
+function insel(n, platz, haus, menue, radius) {
+  const a = menue ? 8 : radius;
   const g = gruppe(),
     [, , rand, grund, akzent] = welten[n],
     stil = haus?.stil ?? 0;
@@ -239,6 +287,11 @@ function insel(n, platz, haus, menue) {
       if (n === 1 && Math.abs(x) === Math.abs(z)) farbe = 0x8bb9dd;
       if (n === 5 && Math.abs(x) < 3 && Math.abs(z) < 3) farbe = (x + z) % 2 ? 0xe2564e : 0xffe6ac;
       if (n === 6 && (x % 3 === 0 || z % 3 === 0)) farbe = 0xddb97f;
+      if (n === 7 && !(z % 3)) farbe = 0x8dd2f1;
+      if (n === 8 && !(x % 3)) farbe = 0xac715a;
+      if (n === 9 && !(z % 3)) farbe = 0xd99e5e;
+      if (n === 10 && (x + z) % 2) farbe = 0xffafa9;
+      if (n === 11 && !(x % 3)) farbe = 0x977791;
       const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
       box(g, c.getHex(), x, -0.055, z, 0.993, 0.1, 0.993);
     }
@@ -345,16 +398,16 @@ function insel(n, platz, haus, menue) {
         pi,
       );
     }
-    ring(g, rot, 1, 3.4, -randfeld, 7, 7, 0.54);
+    ring(g, rot, 1, 3.4, -radius, 7, 7, 0.54);
     for (let i = 0; i < 12; i++) {
       const a = (i * pi) / 6;
-      box(g, gold, 1, 3.4, -randfeld, 0.075, 5.67, 0.08, a);
+      box(g, gold, 1, 3.4, -radius, 0.075, 5.67, 0.08, a);
       ball(
         g,
         i % 2 ? 0x35e6ed : gold,
         1 + 2.7 * Math.sin(a),
         3.4 + 2.7 * Math.cos(a),
-        -randfeld + 0.12,
+        -radius + 0.12,
         0.67,
         0.69,
         0.69,
@@ -376,6 +429,18 @@ function insel(n, platz, haus, menue) {
       for (let i = -2; i <= 2; i++) box(g, teppich, i, 0.019, 0, 0.998, 0.03, 3);
       ring(g, gold, 0, 0.04, 0, 2.1, 2.1, 0.068, 0, pi / 2);
     }
+  }
+  // Kleine Details zwischen den großen Requisiten.
+  for (let i = 0; i < 125; i++) {
+    const x = (Math.sin(i * 85.17) * 0.48 + Math.cos(i * 3.21) * 0.5) * (a - 1),
+      z = Math.sin(i * 11.63) * (a - 1);
+    if (n === 6 || n === 11) {
+      for (let j = -1; j <= 1; j++)
+        kegel(g, j === 1 ? 0x82c94f : 0x419861, x + j * 0.07, 0.074, z, 0.065, 0.18, 0.062, -j * 0.47);
+      ball(g, i % 2 ? 0xff99c1 : weiss, x, 0.16, z, 0.092, 0.087, 0.104);
+    } else if (n === 7 || n === 8 || n === 9) {
+      ball(g, n === 7 ? weiss : n === 9 ? 0xffedb5 : 0x885045, x, 0.021, z, 0.156, 0.114, 0.142);
+    } else if (i % 3 === 0) box(g, akzent, x, 0.013, z, 0.08, 0.018, 0.08, 0, 0).rotation.y = 0.78;
   }
   return bündeln(g);
 }
@@ -411,6 +476,63 @@ export function grafik(canvas) {
   );
   halo.rotation.x = -pi / 2;
   sz.add(halo);
+  const muenzen = new T.InstancedMesh(
+    formen[1],
+    new T.MeshLambertMaterial({ color: 0xffca21, emissive: 0x9b4710 }),
+    100,
+  );
+  const konfetti = new T.InstancedMesh(formen[0], new T.MeshBasicMaterial(), 256);
+  for (let i = 0; i < 256; i++)
+    konfetti.setColorAt(i, new T.Color([0xffc431, 0xff6265, 0x4cfbdc, 0xffffff, 0xfd8fcd][i % 5]));
+  muenzen.frustumCulled = konfetti.frustumCulled = false;
+  sz.add(muenzen, konfetti);
+  const tmp = new T.Object3D();
+  function partikel(s, t, ich) {
+    muenzen.count = 0;
+    konfetti.count = 0;
+    if (s.phase === "jagd")
+      for (const m of s.geld || []) {
+        if (m.weg || Math.abs(m.x - ich.x) > 14 || Math.abs(m.z - ich.z) > 12) continue;
+        tmp.position.set(m.x, 0.45 + 0.096 * Math.sin(4 * t + m.z), m.z);
+        tmp.scale.set(0.41, 0.116, 0.41);
+        tmp.rotation.set(pi / 2 + 0.43, 0, t * 2 + m.x);
+        tmp.updateMatrix();
+        muenzen.setMatrixAt(muenzen.count++, tmp.matrix);
+      }
+    muenzen.instanceMatrix.needsUpdate = true;
+    for (const e of s.effekte) {
+      if (!["treffer", "wechsel", "reingelegt", "gold", "mut", "tunnel", "kopie", "tanz"].includes(e.a))
+        continue;
+      const u = 1 - Math.min(1, e.t);
+      for (let i = 0; i < 19 && konfetti.count < 256; i++) {
+        const a = i * 2.4,
+          r = (0.13 + u) * (0.47 + (i % 5) * 0.27);
+        tmp.position.set(
+          e.x + Math.cos(a) * r,
+          0.17 + (1 - u) * (0.55 + u * (4 + (i % 8))),
+          e.z + Math.sin(a) * r,
+        );
+        tmp.scale.set(0.079 * (1 - u), 0.14 * (1 - u), 0.036);
+        tmp.rotation.set(a + t * 3, a, t * 6);
+        tmp.updateMatrix();
+        konfetti.setMatrixAt(konfetti.count++, tmp.matrix);
+      }
+    }
+    if (s.einsatz > 0 || s.welt === 7) {
+      for (let i = 0; i < 83 && konfetti.count < 256; i++) {
+        tmp.position.set(
+          ich.x + Math.sin(i * 15 + t * 0.22) * 5,
+          6 - ((t * 2.2 + i * 0.729) % 6),
+          ich.z + Math.cos(i * 14.03) * 6,
+        );
+        tmp.rotation.set(i + t, i, t);
+        tmp.scale.set(0.041, 0.081, 0.039);
+        tmp.updateMatrix();
+        konfetti.setMatrixAt(konfetti.count++, tmp.matrix);
+      }
+    }
+    konfetti.instanceMatrix.needsUpdate = true;
+  }
   return (s, id, t, menue, info) => {
     if (t - letzte > 0.029) langsam++;
     else langsam = Math.max(0, langsam - 1);
@@ -424,8 +546,9 @@ export function grafik(canvas) {
     if (!ich) return;
     const sucher = s.spieler.find((p) => p.id === s.sucher),
       wartet = ich === sucher && s.phase === "verstecken";
-    const n = s.haus ? 0 : s.welt,
-      k = n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
+    const radius = s.phase === "platz" ? randfeld : s.radius || randfeld,
+      n = s.haus ? 0 : s.welt,
+      k = radius + "-" + n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
     if (k !== key) {
       if (welt) {
         sz.remove(welt);
@@ -435,7 +558,7 @@ export function grafik(canvas) {
         }
       }
       key = k;
-      welt = insel(n, s.phase === "platz", s.haus, menue);
+      welt = insel(n, s.phase === "platz", s.haus, menue, radius);
       sz.add(welt);
       sz.background = new T.Color(welten[n][1]);
       sz.fog = new T.Fog(welten[n][1], 15, 30);
@@ -457,7 +580,7 @@ export function grafik(canvas) {
     ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     for (const o of welt.children) o.visible = ausschnitt.intersectsBox(o.userData.grenzen);
     const aktiv = new Set();
-    for (const p of s.spieler) {
+    for (const p of [...s.spieler, ...(s.kopien || [])]) {
       if (!p.dabei || p.aus || (wartet && p !== ich) || (p.schutz && p !== ich && !ich.scan)) continue;
       aktiv.add(p.id);
       let o = figuren.get(p.id);
@@ -479,6 +602,8 @@ export function grafik(canvas) {
         : laeuft
           ? 0.086 * Math.abs(Math.sin(t * 12))
           : 0;
+      if (s.einsatz > 0 && (n === 5 || n === 8))
+        o.position.y += Math.abs(Math.sin(t * (n === 5 ? 6 : 2.5) + p.z * 0.25)) * (n === 5 ? 0.44 : 1.25);
       if (!p.form) {
         const beat = Math.sin(t * (p.tanz ? 16 : 11)),
           lauf = laeuft || p.tanz ? beat : 0;
@@ -495,7 +620,7 @@ export function grafik(canvas) {
           }
         }
       }
-      o.rotation.y = p.tanz ? t * 7 : p.form ? 0 : p.w;
+      o.rotation.y = p.schreck ? t * 14 : p.tanz ? t * 7 : p.form ? 0 : p.w;
       o.rotation.z = laeuft ? 0.085 * Math.sin(t * 12) : menue ? 0.067 * Math.sin(t * 3) : 0;
       o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : 1);
       if (p === ich) halo.position.set(o.position.x, 0.048, o.position.z);
@@ -539,6 +664,7 @@ export function grafik(canvas) {
         o.material.dispose();
         effekte.delete(uid);
       }
+    partikel(s, t, folgt);
     r.render(sz, cam);
   };
 }

@@ -86,3 +86,48 @@ test("Große Insel und zweiter Geheimgang", () => {
   aktion(s, p, "tunnel", f);
   assert.equal(p.z, -9);
 });
+test("Attrappe täuscht den Sucher, gibt einen Punkt und hat Wartezeit", () => {
+  const s = gruppe(),
+    f = karte(1),
+    [j, p] = s.spieler;
+  start(s, 1, 1);
+  tick(s, f, new Map(), 15);
+  p.x = 1;
+  p.z = 0;
+  aktion(s, p, "kopie", f);
+  aktion(s, p, "kopie", f);
+  assert.equal(s.kopien.length, 1);
+  aktion(s, j, "fang", f);
+  assert.ok(j.schreck > 0);
+  assert.equal(p.aus, false);
+  assert.equal(p.punkte, 1);
+  tick(s, f, new Map(), 0.02);
+  assert.equal(s.kopien.length, 0);
+});
+test("Alle 36 Kombinationen aus Welt und Größe mit Ereignis, Münzen und zwölf Figuren", () => {
+  for (let n = 0; n < welten.length; n++)
+    for (const radius of [11, 14, 17]) {
+      const s = gruppe(12),
+        f = karte(n, radius);
+      Object.assign(s, { level: 2, radius, chaos: true });
+      start(s, n, 5);
+      assert(s.geld.every((m) => f.frei(m.x, m.z)));
+      tick(s, f, new Map(), 15);
+      for (let i = 0; i < 121; i++) tick(s, f, new Map(), 0.1);
+      assert(s.einsatz > 0);
+      assert(s.spieler.every((p) => f.frei(p.x, p.z) && Number.isFinite(p.punkte)));
+    }
+});
+test("Bonus fürs Tanzen in Sichtweite und kein mehrfaches Kassieren", () => {
+  const s = gruppe(),
+    f = karte(6),
+    p = s.spieler[1];
+  start(s, 6, 3);
+  tick(s, f, new Map(), 15);
+  p.x = 1;
+  p.z = 0;
+  aktion(s, p, "tanz", f);
+  tick(s, f, new Map(), 0.1);
+  tick(s, f, new Map(), 0.1);
+  assert.equal(p.punkte, 2);
+});
