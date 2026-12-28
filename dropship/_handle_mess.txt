@@ -502,3 +502,10 @@ gid://shopify/Product/15480282710401	herren-lederboots-mit-patchwork-und-blockab
 gid://shopify/Product/15480283103617	retro-casual-outdoor-lederstiefel-mit-reissver-628000	retro-casual-outdoor-kunstlederstiefel-mit-reissverschluss-628000	301
 gid://shopify/Product/15480833606017	martin-boots-leder-high-top-621300	high-top-worker-boots-aus-kunstleder-621300	301
 gid://shopify/Product/15460761174401	leder-business-commuter-umhangetasche-630200	umhangetasche-aus-rindsleder-im-hochformat-630200	301
+gid://shopify/Product/15481755730305	stylische-slip-on-casual-lederschuhe-fur-herre-630400	stylische-slip-on-casual-kunstlederschuhe-fur-herren-630400	301
+gid://shopify/Product/15481756057985	erhohende-leder-schuhe-fur-herren-mit-dicker-s-617200	erhohende-kunstleder-schuhe-fur-herren-mit-dicker-sohle-617200	301
+gid://shopify/Product/15481774276993	elegante-preppy-leder-schuhe-mit-chunky-absatz-625400	elegante-preppy-kunstleder-schuhe-mit-chunky-absatz-625400	301
+gid://shopify/Product/15481817497985	lederpantoffeln-628300	kunstlederpantoffeln-herren-628300	301
+gid://shopify/Product/15484369830273	leder-slip-on-schuhe-610800	loafer-fur-herren-mit-geschlitztem-querriegel-610800	301
+gid://shopify/Product/15484521644417	leder-aufbewahrungsbox-625800	schlusselablage-als-flache-schale-22-5-13-5-cm-625800	301
+gid://shopify/Product/15484605235585	crazy-horse-leder-umhangetasche-fur-herren-612500	umhangetasche-fur-herren-mit-griff-und-frontfach-612500	301
