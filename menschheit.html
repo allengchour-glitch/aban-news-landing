@@ -55,6 +55,14 @@
 :is(#kampagne,#bach):not(.gold) small{color:#ffe09b}
 @media(max-height:780px){#eingang nav{gap:8px;margin-top:18px}#eingang nav button{min-height:45px;padding-block:8px}}
 @media(max-height:490px) and (orientation:landscape){#eingang nav{gap:6px;margin-top:9px}#eingang nav button{min-height:37px;padding-block:4px}#kampagne small{display:none}}
+/* Wunsch des Besitzers vom 28.12.: Im Menü steht nur das Aufbauspiel. "Am Mühlbach" und "Rettet die Mühle"
+   sind eigene kleine Spiele. Ihre Tasten bleiben für start.js im Dokument, sind aber ausgeblendet. */
+#eingang .duo:has(#koop[hidden]){grid-template-columns:1fr}
+#eingang .duo:has(#koop[hidden]) #neu{justify-content:flex-start;gap:16px;padding-inline:20px;font-size:1.15rem}
+#eingang .duo:has(#koop[hidden]) #neu i:first-child{width:25px;height:25px}
+@media(max-width:700px){#eingang .duo:has(#koop[hidden]) #neu{font-size:1.04rem;padding-inline:18px}}
+#weiter[hidden]~.duo #neu{color:#39280b;background:linear-gradient(170deg,#ffe19a,#f6bd48);border-color:#ffe8ad;box-shadow:0 3px 0 #9f5f1a,var(--schatten)}
+#weiter[hidden]~.duo #neu i:first-child{color:inherit}
 </style>
 <style data-spielfeld>
 /* Feiner Kompassrand und Licht zum Kartenrand, unter den Bedienelementen. */
@@ -79,10 +87,10 @@ body #splash{background-image:radial-gradient(ellipse at center,#ffb24824,transp
  <p class="motiv">Vom ersten Feuer bis zur Metropole</p>
  <nav aria-label="Hauptmenü">
   <button type="button" id="weiter" class="gold" hidden><i data-icon="play"></i><span>Weiterspielen<small></small></span><i data-icon="rechts"></i></button>
-  <button type="button" id="bach" class="gold"><i data-icon="kompass"></i><span>Ego-Abenteuer<small>Am Mühlbach · 9 Missionen</small></span><i data-icon="rechts"></i></button>
-  <button type="button" id="kampagne"><i data-icon="feuer"></i><span>Kampagne<small>Das Feuer von Feuerhain</small></span><i data-icon="rechts"></i></button>
+  <button type="button" id="bach" hidden><i data-icon="kompass"></i><span>Ego-Abenteuer<small>Am Mühlbach · 9 Missionen</small></span><i data-icon="rechts"></i></button>
   <div class="duo"><button type="button" id="neu"><i data-icon="welt"></i>Neue Welt</button>
-   <button type="button" id="koop"><i data-icon="team"></i>Koop</button></div>
+   <button type="button" id="koop" hidden><i data-icon="team"></i>Koop</button></div>
+  <button type="button" id="kampagne"><i data-icon="feuer"></i><span>Kampagne<small>Das Feuer von Feuerhain</small></span><i data-icon="rechts"></i></button>
   <button type="button" id="staende"><i data-icon="ordner"></i>Spielstände<span class="anzahl" hidden></span><i data-icon="rechts"></i></button>
   <button type="button" id="hilfe"><i data-icon="buch"></i>Spielhilfe<i data-icon="rechts"></i></button>
  </nav>
