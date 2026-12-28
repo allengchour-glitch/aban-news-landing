@@ -1,14 +1,14 @@
 # Auftrag für ChatGPT / Codex: Titel und Texte nach dem Bild neu schreiben (Stand 28.12.2026)
 
 **Worum es geht.** Der Shop luxestyle.ch hat rund 66'000 Artikel, viele Titel stammen aus maschinellen Übersetzungen und treffen die Ware nicht. Rund 3'700 Artikel sind schon berichtigt.
-Hier liegen die nächsten rund 3'300: Bei jedem nennt der Titel ein falsches oder ungebräuchliches Wort. Du siehst dir die Bilder an und schreibst Titel, Kurztext und Suchtext neu.
+Hier liegen die nächsten. In den Paketen 1 bis 34 nennt jeder Titel ein falsches oder ungebräuchliches Wort: Du siehst dir die Bilder an und schreibst Titel, Kurztext und Suchtext neu. Ab Paket 35 kommen zwei weitere Arten dazu, siehe letzter Abschnitt.
 
 **So arbeitest du**
-1. Nimm das nächste Paket `ein_N.jsonl`, zu dem es noch kein `aus_N.jsonl` gibt (Paket 1 zuerst; vorne stehen die sicheren Fälle). Je Paket 100 Artikel, eine Zeile JSON je Artikel.
+1. Nimm das nächste Paket `ein_N.jsonl`, zu dem es noch kein `aus_N.jsonl` gibt (kleinste Nummer zuerst). Je Paket 100 Artikel, eine Zeile JSON je Artikel.
 2. Je Artikel: Karte lesen (`titel` = heute, `vorschlag` = Vorschlag aus einem einzigen Bild, etwa jeder zehnte ist falsch, `auswahl`, `text`, `fakten`, `gramm`), dann die Bilder unter `bilder` wirklich ansehen. `bilder[0]` ist das Hauptbild.
 3. Ergebnis als `aus_N.jsonl` in denselben Ordner schreiben, Format und Regeln unten.
 4. Prüfen: `python3 automation/titel_text_sammeln.py --paket dropship/codex-auftrag-2812 N` muss «sauber» sagen (braucht nur Python, kein Netz, keine Schlüssel).
-5. Abliefern: Entwurfs-PR von einem Branch `codex/titel-texte-2812`, darin NUR `dropship/codex-auftrag-2812/aus_*.jsonl`. Zwei bis fünf Pakete je PR sind gut.
+5. Abliefern: Entwurfs-PR von einem Branch `codex/titel-texte-2812`, darin NUR `dropship/codex-auftrag-2812/aus_*.jsonl`. Alle Pakete kommen in dieselbe Entwurfs-PR, jedes als eigener Commit.
 
 **Was du nicht tust:** nichts im Shop ändern, keine anderen Dateien im Repo ändern, nichts mergen, keine Schlüssel suchen oder verlangen, keine Zeitpläne anlegen. Claude prüft die Lieferung und schreibt sie in den Shop.
 Siehst du die Bilder nicht (Netz gesperrt), dann hör auf und melde das, statt nach dem alten Text zu raten.
