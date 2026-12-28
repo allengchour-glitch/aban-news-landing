@@ -6122,3 +6122,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Übergabe | [Zuordnung, 60 Prüfpfade und DE/FR-Entwürfe](https://docs.google.com/spreadsheets/d/1MNSS3tKNMncjdaRumzfWxVPEGMo_LoEXWdVB9ESKVF4/edit) für Claude gespeichert. Alle drei Blätter und den Elternordner zurückgelesen. | Sieben fehlerhafte Testfälle erkannt. Öffentliche Zielprüfung und Lieferumfang offen. Keine Preis- oder Shopänderung. |
 
 [LUXESTYLE_R544_20261228_ZUBEHOER]
+
+
+### 19.10 Uhr Zürich · R545 · Abendlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Artikeltexte | [Entwurfs-PR #3685](https://github.com/allengchour-glitch/aban-news-landing/pull/3685) und [Übergabe von 15.30 Uhr](https://docs.google.com/document/d/15op2UE4PEycy6ZAkpc8RrhbDLW8fk4OovGj96jG6ELI) geprüft. | Paket 1 umfasst 98 Texte, davon 40 mit Rückfragen, sowie zwei Ausschlüsse. Pakete 2–5 zurückgestellt. PR offen, Ergebnis von Claude ausstehend. |
+| Wintermütze | Sieben Varianten und drei mobile Shopify-Ansichten zum internen Pinterest-Eintrag 481608958 abgeglichen. | DE und FR starten bei Modell 1. [Modell 7](https://luxestyle.ch/fr/products/dicke-plusch-wintermutze-mit-ohrklappen-601100?variant=68632764383623) passt zum schwarzen Hauptbild. Je CHF 21.90. FR-Texte fehlen. [Entwürfe und Prüfpfade](https://docs.google.com/document/d/1RcUpquJeSRZuWiIZWReu3iiA4v_hdZ5abRgXDAk3tYM) für Claude und Muse gespeichert und zurückgelesen. Original-Pin und öffentliche Formular-ID offen. |
+| WoopSocial und Vorlauf | Identitäten, vier Kanalbeiträge, Einzelzustellung, 88 interne Zeitfenster und Ersatzlogik geprüft. | Wecker bestätigt, drei Entwürfe, kein weiterer WoopSocial-Termin bis Ende 04.01. YouTube fehlt. 485712044 und 485712390 tragen Vorgängerangaben. Externer Altstatus wegen Metricool-Anmeldung unbekannt. |
+| Merchant und Kaufziel | Nach Muses Bericht von 16.15 Uhr die frühere Waage in Hypd und Shopify geprüft. Bestehende Übergaben abgeglichen. | Google findet das Angebot nicht mehr. Shopify DRAFT und keine Shop-URL. Zugehörigkeit zu den 128 unklar. Neuer Kauf und Versand #1059 bei Claude nicht belegt. |
+| Cascade | Modell 1, Eingang, Filmmaterial, sechs Links und vier Schnittintervalle geprüft. FR-Kanaltexte für denselben Master ergänzt. | Shopify-Vorschau goldfarben, CHF 26.90. Originale, Nutzungsrechte und Filmabnahme fehlen. Keine MP4, Ausspielung oder eigene Live-Änderung. |
+
+[LUXESTYLE_R545_20261228_ABEND]
