@@ -1,0 +1,59 @@
+name: Anime-Kritik von Gemini
+
+# Rendert Standbilder von tools/anime/ein-schlag im Läufer und fragt Gemini nach einer Bildkritik (tools/anime/kritik/frage.md).
+# Läuft nur von Hand oder wenn in einem Pull Request die Frage geändert wurde. Schreibt nichts ins Repo; die Antwort steht im Protokoll.
+on:
+  workflow_dispatch:
+    inputs:
+      bilder:
+        description: 'Bildnummern mit Komma'
+        default: '60,150,206,226,300,333,341,512'
+  pull_request:
+    paths:
+      - 'tools/anime/kritik/frage.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: anime-kritik
+  cancel-in-progress: true
+
+jobs:
+  kritik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/anime
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Werkzeuge
+        run: |
+          pip install --quiet pillow numpy
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Standbilder rendern
+        env:
+          ANIME_ORDNER: ${{ runner.temp }}/anime
+          BILDER: ${{ github.event.inputs.bilder || '60,150,206,226,300,333,341,512' }}
+        run: |
+          mkdir -p "$ANIME_ORDNER"
+          cd tools/anime/ein-schlag
+          python3 film.py folien
+          n=1
+          for b in ${BILDER//,/ }; do python3 film.py probe "$ANIME_ORDNER/still-$n.jpg" "$b" 1; n=$((n+1)); done
+          ls -la "$ANIME_ORDNER"/still-*.jpg
+      - name: Gemini fragen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          ANIME_ORDNER: ${{ runner.temp }}/anime
+        run: node tools/anime/kritik/kritik.mjs tools/anime/kritik/frage.md "$ANIME_ORDNER"/still-*.jpg | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
