@@ -13,8 +13,9 @@
     staub: "M42 32a10 10 0 1 1-20 0a10 10 0 1 1 20 0",
   };
   const welten = {
-    "neon-realm": ["rune",0xb572ff,0x74f7ef,48,.57,.69,.3,.73],
-    "neon-racer": ["funke",0x58e2ff,0xff568d,39,.47,1.7,-.92,.72],
+    menschheit: ["staub", 0xffac4e, 0xffeca4, 32, 0.13, 0.31, 0.48, 0.39],
+    "neon-realm": ["rune", 0xb572ff, 0x74f7ef, 48, 0.57, 0.69, 0.3, 0.73],
+    "neon-racer": ["funke", 0x58e2ff, 0xff568d, 39, 0.47, 1.7, -0.92, 0.72],
     lebenspfad: ["bluete", 0xff7773, 0xffe5b2, 40, 0.54, -0.87, 0.66, 0.86],
     "neon-park": ["band", 0xff367e, 0x33e7ff, 26, 0.25, -1.8, 1.45, 0.93],
     "neon-wildnis": ["blatt", 0xe5c045, 0x80cc46, 23, 0.32, -0.69, 0.53, 0.87],
@@ -46,12 +47,200 @@
     "nexus-wacht": ["wabe", 0x62e6ff, 0xc192ff, 56, 0.84, 1.21, 0, 0.53],
     "prisma-rallye": ["band", 0xffce35, 0xf580f1, 31, 0.4, -2.12, 1.46, 0.87],
   };
+  // Farbtemperaturen, Motiv und Sichtweite der beleuchteten Luft pro Schauplatz.
+  const lichtplan = {
+    lebenspfad: ["morgen", "#ffbf63", "#ffe7b6", 11, 0.52, -1],
+    traumhaus: ["fenster", "#ffb381", "#ffe9b4", 5, 0.46, 1],
+    menschheit: ["rauch", "#ff9856", "#ffda96", 7, 0.46, -1],
+    "neon-park": ["show", "#ff5185", "#70eaff", 15, 0.66, 1],
+    "neon-wildnis": ["wald", "#98db91", "#ffec95", 10, 0.59, -1],
+    "neon-dungeon": ["krypta", "#ff8a37", "#9484ff", 8, 0.69, 1],
+    "neon-survivor": ["reaktor", "#ff6627", "#32f4f0", 14, 0.56, -1],
+    "neon-racer": ["tunnel", "#ff5e98", "#45eeff", 18, 0.67, 1],
+    "neon-jump": ["polar", "#ee65e5", "#5aeaff", 9, 0.73, -1],
+    "neon-zusammen": ["elemente", "#ff8f45", "#38cfff", 6, 0.57, -1],
+    "neon-jump-kampagne": ["konzert", "#ff7eab", "#ffed87", 10, 0.49, 1],
+    "tempel-kampagne": ["ruine", "#ffc477", "#57dfb0", 6, 0.62, -1],
+    "nexus-wacht": ["schild", "#54eaff", "#a27cff", 9, 0.58, 1],
+    "prisma-rallye": ["prisma", "#fc88d2", "#ffdf78", 10, 0.59, -1],
+  };
+  // Licht einmal in eine Textur backen. Tiefentest hält nahe Figuren und Hindernisse frei.
+  function luft(T, scene, name) {
+    const [typ, warm, kalt, tiefe, kraft, seite] = lichtplan[name];
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 256;
+    const c = canvas.getContext("2d");
+    let seed = typ.charCodeAt(0) * 31 + typ.length;
+    const rnd = () =>
+      (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+    c.globalCompositeOperation = "lighter";
+    function schein(x, y, w, h, col, alpha) {
+      c.save();
+      c.translate(x, y);
+      c.scale(w, h);
+      c.globalAlpha = alpha;
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, col);
+      g.addColorStop(0.32, col + "78");
+      g.addColorStop(1, col + "00");
+      c.fillStyle = g;
+      c.fillRect(-1, -1, 2, 2);
+      c.restore();
+    }
+    function strahl(x, y, z, end, b, col, alpha) {
+      const g = c.createLinearGradient(x, y, z, end);
+      g.addColorStop(0, col);
+      g.addColorStop(1, col + "00");
+      c.save();
+      c.globalAlpha = alpha;
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(x - b * 0.19, y);
+      c.lineTo(x + b * 0.19, y);
+      c.lineTo(z + b, end);
+      c.lineTo(z - b, end);
+      c.fill();
+      c.restore();
+    }
+    const x = 256 + seite * 157;
+    if (["morgen", "wald", "fenster", "ruine", "krypta"].includes(typ)) {
+      schein(x, 6, 181, 153, kalt, 0.52);
+      const n = typ === "fenster" ? 4 : typ === "wald" ? 46 : 19;
+      for (let i = 0; i < n; i++) {
+        const a = typ === "fenster" ? i * 31 - 50 : (rnd() - 0.5) * 148;
+        strahl(
+          x + a,
+          -5,
+          x + a * 1.8 - seite * 98,
+          139 + 90 * rnd(),
+          typ === "fenster" ? 22 : 2 + rnd() * 10,
+          kalt,
+          typ === "fenster" ? 0.23 : 0.04 + rnd() * 0.16,
+        );
+      }
+      if (typ === "krypta" || typ === "ruine")
+        schein(75, 140, 128, 78, warm, 0.42);
+      if (typ === "morgen") schein(263, 85, 302, 33, warm, 0.22);
+    } else if (typ === "polar" || typ === "rauch") {
+      for (let i = 0; i < 512; i += 2) {
+        const y =
+          typ === "polar"
+            ? 57 + 24 * Math.sin(i * 0.022) + 9 * Math.cos(i * 0.054)
+            : 109 + 13 * Math.sin(i * 0.013);
+        schein(
+          i,
+          y,
+          typ === "polar" ? 5 : 31,
+          12 + rnd() * 64,
+          i < 247 ? warm : kalt,
+          typ === "polar" ? 0.12 : 0.017,
+        );
+      }
+    } else if (typ === "show" || typ === "konzert" || typ === "prisma") {
+      for (let j = 0; j < 2; j++) {
+        const a = j ? 434 : 78,
+          col = j ? warm : kalt;
+        const top = typ === "konzert" ? 0 : 113;
+        schein(a, top, 116, 86, col, 0.53);
+        for (let i = -2; i <= 2; i++)
+          strahl(a, top, a + i * 74, top ? -8 : 176, 18, col, 0.19);
+        if (typ === "prisma")
+          for (let i = 0; i < 4; i++)
+            schein(
+              a,
+              82 + i * 2,
+              106,
+              2,
+              ["#f35b9e", "#fbc337", "#74d2ff", "#b699ff"][i],
+              0.38,
+            );
+      }
+    } else {
+      for (let j = 0; j < 2; j++) {
+        const a = j ? 450 : 62,
+          col = j ? kalt : warm;
+        schein(a, 98, 150, 128, col, 0.38);
+        if (typ === "tunnel" || typ === "reaktor")
+          for (let i = 0; i < 14; i++) {
+            const y = 50 + rnd() * 111;
+            strahl(a, y, 256, 119, 1 + rnd() * 4, col, 0.23);
+            schein(a, y, 42, 2, col, 0.38);
+          }
+        if (typ === "schild")
+          for (let i = 0; i < 8; i++) schein(a, 25 + 19 * i, 35, 8, col, 0.22);
+        if (typ === "elemente")
+          for (let i = 0; i < 42; i++)
+            schein(a + 60 * rnd() - 30, 34 + 154 * rnd(), 2, 8, col, 0.28);
+      }
+    }
+    const tex = new T.CanvasTexture(canvas);
+    tex.premultiplyAlpha = true;
+    const mat = new T.ShaderMaterial({
+      uniforms: {
+        bild: { value: tex },
+        kraft: { value: kraft },
+        distanz: { value: tiefe },
+        versatz: { value: 0 },
+      },
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+      vertexShader: `uniform float distanz,versatz; varying vec2 st;
+       void main(){st=vec2(.06+.88*uv.x+versatz,uv.y);
+       vec4 z=projectionMatrix*vec4(0.,0.,-distanz,1.);
+       gl_Position=vec4(position.xy,z.z/z.w,1.);}`,
+      fragmentShader: `uniform sampler2D bild; uniform float kraft; varying vec2 st;
+       void main(){gl_FragColor=vec4(texture2D(bild,st).rgb*kraft,1.);}`,
+    });
+    const licht = new T.Mesh(new T.PlaneGeometry(2, 2), mat);
+    licht.name = "Lichtstrahlen " + typ;
+    licht.frustumCulled = false;
+    licht.renderOrder = -30;
+    licht.raycast = () => {};
+    let last = 0,
+      slow = 0;
+    licht.onBeforeRender = (renderer, s, camera) => {
+      const now = performance.now(),
+        dt = now - last;
+      if (dt > 4 && dt < 2500 && !document.hidden)
+        slow = slow * 0.955 + (dt > 33 ? 0.045 : 0);
+      last = now;
+      mat.uniforms.versatz.value = 0.052 * camera.matrixWorld.elements[8];
+      // Unter Last nur das normale Partikelfeld weiterzeichnen.
+      licht.geometry.setDrawRange(0, slow > 0.64 ? 0 : 6);
+    };
+    mat.addEventListener("dispose", () => tex.dispose());
+    scene.add(licht);
+  }
+  // Nur die Auflösung der 3D-Szene ändern. Eingaben und Spielzeit bleiben unabhängig.
+  window.AbanBildtakt = (renderer, puffer) => {
+    if (!matchMedia("(pointer:coarse)").matches || !window.AbanSchaerfe)
+      return () => {};
+    const max = renderer.getPixelRatio();
+    let vorher = 0;
+    const takt = AbanSchaerfe(
+      (wert) => {
+        renderer.setPixelRatio(wert);
+        puffer(wert);
+      },
+      { start: Math.min(max, 1.2), hoechstens: max },
+    );
+    return (now) => {
+      const dt = now - vorher;
+      if (!document.hidden && vorher && dt < 1000)
+        takt(Math.min(0.19, dt / 1000));
+      vorher = now;
+    };
+  };
   window.AbanLicht = (T, scene, name) => {
     if (
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       navigator.connection?.saveData
     )
       return;
+    if (!welten[name]) return;
+    if (lichtplan[name]) luft(T, scene, name);
     const [motiv, a, b, r, size, v, wind, alpha] = welten[name];
     const solid = ["blatt", "bluete", "band"].includes(motiv);
     const sprite = document.createElement("canvas");
@@ -68,16 +257,21 @@
     g.fill(new Path2D(motive[motiv]), "evenodd");
     // Geäder im Gegenlicht, ein heller Saum und eine Schattenkante für Blätter.
     if (solid) {
-      g.globalCompositeOperation="source-atop";
-      const licht=g.createLinearGradient(6,5,46,56);
-      licht.addColorStop(0,"#fff");
-      licht.addColorStop(.54,"#fff0");
-      licht.addColorStop(1,"#42263cab");
-      g.fillStyle=licht;
-      g.fillRect(0,0,64,64);
-      if(motiv==="blatt"){
-        g.strokeStyle="#7345228c";g.lineWidth=2;
-        g.stroke(new Path2D("M14 50L49 17M24 40L24 23M34 31L36 14M24 40L42 38M35 30L49 29"));
+      g.globalCompositeOperation = "source-atop";
+      const licht = g.createLinearGradient(6, 5, 46, 56);
+      licht.addColorStop(0, "#fff");
+      licht.addColorStop(0.54, "#fff0");
+      licht.addColorStop(1, "#42263cab");
+      g.fillStyle = licht;
+      g.fillRect(0, 0, 64, 64);
+      if (motiv === "blatt") {
+        g.strokeStyle = "#7345228c";
+        g.lineWidth = 2;
+        g.stroke(
+          new Path2D(
+            "M14 50L49 17M24 40L24 23M34 31L36 14M24 40L42 38M35 30L49 29",
+          ),
+        );
       }
     }
     const n = matchMedia("(pointer:coarse)").matches ? 128 : 256;

@@ -70,7 +70,7 @@
 <script src="/js/arcade.js?v=2412"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=4f0cd754ff99">
+<link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 </head>
 <body>
 <div id="app">
@@ -302,6 +302,15 @@
     /* paddles */
     drawPaddle(1); drawPaddle(2);
 
+    // Reflektiertes Balllicht, proportional zur Nähe der Bande.
+    var glow=ctx.createRadialGradient(ball.x,ball.y,0,ball.x,ball.y,ballR*7);
+    glow.addColorStop(0,"#ffb74566");glow.addColorStop(1,"#ffb74500");
+    ctx.fillStyle=glow;ctx.fillRect(ball.x-ballR*7,ball.y-ballR*7,ballR*14,ballR*14);
+    if(trail.length>1){
+      ctx.save();ctx.beginPath();ctx.moveTo(trail[0].x,trail[0].y);
+      for(var j=1;j<trail.length;j++)ctx.lineTo(trail[j].x,trail[j].y);
+      ctx.lineTo(ball.x,ball.y);ctx.lineWidth=ballR*.43;ctx.strokeStyle="#ffdf8255";ctx.stroke();ctx.restore();
+    }
     /* Ball-Trail */
     for (var i = 0; i < trail.length; i++){
       var t = trail[i], f = (i + 1) / trail.length;
