@@ -31,10 +31,30 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=5">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=16"></script>
-<script defer src="/js/arcade-team.js?v=10"></script>
-<script defer src="/js/arcade-hub.js?v=16"></script>
+<script defer src="/js/arcade-presence.js?v=17"></script>
+<script defer src="/js/arcade-team.js?v=9"></script>
+<script defer src="/js/arcade-hub.js?v=17"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
+<style>
+#online{margin:4px 0 14px;padding:14px 16px;border-radius:22px;border:1px solid var(--linie);background:linear-gradient(125deg,#222e50,#181f3a 65%);box-shadow:0 8px 24px #070b1c38}
+.lobbyKopf,#sichtbarInfo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#online [hidden],#online p:empty,#team[data-stand=allein]:not(:has(input)){display:none!important}
+#online h2{margin:0;font-size:22px}
+#online #treff{padding:0;font:inherit;background:none}
+#treff:after{display:none}
+#online #posten{min-height:44px;background:var(--gelb);color:#17132e;font-size:16px;font-weight:800;padding:8px 13px}
+#online #posten[aria-pressed=true]{background:#313e5d;color:white}
+#sichtbarInfo,#leer,#meldung,#zurLobby{font-size:14px;line-height:1.4;color:var(--matt);margin-top:6px}
+#sichtbarInfo{gap:2px 8px}
+#verbergen,#zurLobby{color:var(--blau);font-weight:700;padding:6px 0}
+#meldung{color:var(--gelb)}
+#zurLobby{display:inline-block}
+#leute.spielerreihe li.frei button{border-color:#54dfbe80;background:#183743}
+#leute.spielerreihe li.frei strong{color:#0c242a;background:var(--blau)}
+#leute.spielerreihe strong{flex:none}
+#leute.spielerreihe button:disabled{opacity:.65}
+@media(max-width:420px){#online{padding:12px}#online h2{font-size:19px}#online #posten{font-size:14px;padding:8px 10px}#leute.spielerreihe button{gap:7px}#leute.spielerreihe .gesicht{width:38px;height:38px}}
+</style>
 </head>
 <body data-menue="eigen">
 <div class="wrap">
@@ -43,30 +63,27 @@
     <button type="button" id="ich" aria-label="Mein Profil"></button>
   </header>
 
-  <div id="sichtbarInfo" hidden style="font-size:14px;line-height:1.5;margin-top:10px">
-    <span id="sichtbarText" role="status"></span>
-    <button type="button" id="verbergen" style="background:none;border:0;color:inherit;text-decoration:underline;padding:8px 4px;cursor:pointer">Offline gehen</button>
-  </div>
-  <div class="spielrunde">
-  <nav class="treff" aria-label="Arcade-Menü">
-    <button id="treff" aria-expanded="false" aria-controls="online"><i></i><span id="zahl" role="status">Lobby</span><span id="aktiv"></span></button>
-    <a id="zurLobby" href="/spiele-duell#anfragen" aria-label="Öffentliche Lobby">Lobby</a>
-  </nav>
-  <div id="team" class="team" data-stand="allein" data-kompakt>
+  <section id="online" aria-labelledby="onlineTitel">
+    <div class="lobbyKopf">
+      <h2 id="onlineTitel"><span id="treff"><i></i><span id="zahl" role="status">Online</span></span></h2>
+      <button id="posten" type="button">＋ Lobby erstellen</button>
+    </div>
+    <div id="sichtbarInfo" hidden>
+      <span id="sichtbarText" role="status"></span>
+      <button type="button" id="verbergen">Offline gehen</button>
+    </div>
+    <p id="meldung" role="status"></p>
+    <input class="feld" id="personen" type="search" autocomplete="off" aria-label="Spieler oder Spiel suchen" placeholder="Spieler oder Spiel suchen" hidden>
+    <ul id="leute" hidden></ul>
+    <p id="leer"></p>
+    <button type="button" id="geh" class="knopf blau" hidden>Online gehen</button>
+    <a id="zurLobby" href="/spiele-duell#anfragen" hidden>Figur &amp; Benachrichtigungen →</a>
+  </section>
+  <div id="team" class="team" data-stand="allein">
     <div class="team-text"><p>Link teilen und gemeinsam das Spiel wechseln.</p></div>
     <div class="team-knoepfe"><button type="button" class="haupt">Zu zweit spielen</button></div>
   </div>
-  </div>
-  <section id="online" hidden aria-labelledby="onlineTitel">
-    <div class="zeile"><h2 id="onlineTitel">Jetzt online</h2><button id="aktuell" type="button">Aktualisieren ↻</button></div>
-    <button id="posten">＋ Mitspieler suchen</button>
-    <input class="feld" id="personen" type="search" autocomplete="off" aria-label="Mitspieler oder Spiel suchen" placeholder="Spielname oder Spiel suchen">
-    <p id="meldung" role="status"></p>
-    <div id="brett"></div>
-    <p id="leer"></p>
-    <ul id="leute" hidden></ul>
-    <button type="button" id="geh" class="knopf blau" hidden>Online gehen</button>
-  </section>
+
   <div id="contBar" hidden><a id="contLink" class="knopf" href="/spiele.html"><span>Weiter mit <b id="contName"></b></span></a></div>
 
   <div class="finder" role="search">
