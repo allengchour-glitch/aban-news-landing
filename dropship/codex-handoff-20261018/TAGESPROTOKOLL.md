@@ -6135,3 +6135,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | Modell 1, Eingang, Filmmaterial, sechs Links und vier Schnittintervalle geprüft. FR-Kanaltexte für denselben Master ergänzt. | Shopify-Vorschau goldfarben, CHF 26.90. Originale, Nutzungsrechte und Filmabnahme fehlen. Keine MP4, Ausspielung oder eigene Live-Änderung. |
 
 [LUXESTYLE_R545_20261228_ABEND]
+
+### 22.33 Uhr Zürich · R546 · Auftrag #1073
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Kaufziel 26.12. | Shopify und die erste Bestellung nach dem Stichtag chronologisch gegengeprüft. | #1073, CHF 42.80, PAID und erfolgreicher SALE ohne Test, Storno oder Erstattung. Nur diese Kaufwache beendet, keine Attribution. |
+| Lieferant | Auftrag an Claude übergeben. Zehnerset, [Anlage](https://github.com/allengchour-glitch/aban-news-landing/blob/19822eaba5d4eeeb77546794655ad667d8e1114e/dropship/_cj_orders_done.txt#L42) und [Zahlungsprotokoll](https://github.com/allengchour-glitch/aban-news-landing/blob/19822eaba5d4eeeb77546794655ad667d8e1114e/dropship/_cj_autozahlung.tsv#L5-L6) abgeglichen. | Bestehende Automatik hat LX1073 einmal angelegt und USD 25.25 bezahlt. CJ UNSHIPPED. [Abschluss](https://docs.google.com/document/d/1RznmcBKrnIbGcSDt8pPvZdq0T4xXvr6ctUzfqQnXoTE/edit?usp=drivesdk) im Ordner bestätigt, Versand noch offen. |
+
+[LUXESTYLE_R546_20261228_LX1073]
