@@ -1,4 +1,4 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T18:43:18Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T18:44:02Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
@@ -183,7 +183,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Griffverdickungen für Besteck und Stifte, 6 oder `16816961323399` | [78711036051847](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b3274936-9ee1-4338-9a29-f5ec40af86ef_fine.jpg) | 5 | WORKS WITH MOST EVERY OBJECTS | offen |
 | Intelligente Drohne mit Dual-Kamera `15453743579521` | [69926293143937](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5cc44047-9a24-4841-86e2-5b3cbe033c66_trans.jpg) | 4 | Pro Max camera drone | offen |
 | Sparkling Augen-Schatten `15453767827841` | [69926687244673](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/46acf1d0-7f47-4253-9504-5389146d893f.jpg) | 4 | Rose Gold Eye Shadow | offen |
-| Robuste, isolierte Arbeitsschuhe für Herren `15453775266177` | [69926703202689](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1b7186a8-0b50-4337-b8a7-1890840a6613_trans.jpg) | 4 | Suede leather breathable protection | offen |
+| Robuste Arbeitsschuhe aus Rindsleder für Herren `15453775266177` | [69926703202689](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1b7186a8-0b50-4337-b8a7-1890840a6613_trans.jpg) | 4 | Suede leather breathable protection | offen |
 | Gänse-Jagd-Spielzeug für Katzen `15453790536065` | [69926763266433](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6f49f688-f0ae-4e7b-b31a-43f8d80c3eac_trans.jpg) | 4 | wings sound accompanying lon | offen |
 | Tragbarer FPV-Farbregler `15453742924161` | [69926291833217](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fa9ea343-d559-42cd-87eb-aac84abce14a.jpg) | 4 | SLATE GREY CHERRY RED | offen |
 | Katzen-Spielball mit Spasseffekt `15453763240321` | [69926634258817](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a4d77259-7e07-41e9-ac68-d1ecda4e62bb.jpg) | 4 | Master entertainment All day | offen |
