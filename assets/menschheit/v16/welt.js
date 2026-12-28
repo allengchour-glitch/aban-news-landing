@@ -3223,7 +3223,7 @@ Bild `+t.innen.join("×")+" → "+t.aussen.join("×")+`
  save:()=>Sb(),state:()=>({world:ct,city:xa,speed:zr}),
  farm(){
   if(xa!==0||!Vt().frontier||!Vt().population||!V6t()||ape||yv())return Xn("Wechsle zur Übersicht deiner Hauptinsel.");
-  EYo();wYo();Xn("Wähle einen Bauplatz. Ein Hof kostet "+men(Vt())+".")
+  EYo();wYo();Xn("Wähle einen Bauplatz · "+men(Vt())+".")
  },
  clock(d){if(d.day===ct.day&&Number.isFinite(d.hour))ct.hour=Ot(d.hour,0,23.999);if(J6t.includes(d.speed))zr=d.speed},
  toggle(){if(ape)return ape();if(no)ys();if(V6t())s7n();else Xn("Kehre zuerst zur Stadtansicht zurück.")},
