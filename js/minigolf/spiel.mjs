@@ -1,7 +1,7 @@
 import {bahnen,limit,schlag,tick,schritt} from './physik.mjs?v=2';
 import {szene,farben} from './bild.mjs?v=2';
 import {geraeusch} from './klang.mjs';
-import {platz as golfplatz} from './platz.mjs';
+import {platz as golfplatz} from './platz.mjs?v=3';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -11,7 +11,13 @@ try{
  document.documentElement.classList.add('raum');
 }catch(e){console.warn(e.stack);bild=szene($('feld'))}
 if(bild.kamera){
- $('sicht').onclick=()=>{$('sicht').textContent=bild.kamera()?'Nahansicht':'Übersicht'};
+ const tasten=[...$('sicht').querySelectorAll('button')];
+ for(const taste of tasten)taste.onclick=()=>{
+  if(finger)abbrechen();
+  bild.kamera(taste.dataset.blick);
+  tasten.forEach(b=>b.setAttribute('aria-pressed',String(b===taste)));
+  klang('klick');
+ };
 }
 const eingebettet=stadt||parent!==window&&new URLSearchParams(location.search).has('eingang');
 if(eingebettet){
@@ -94,6 +100,7 @@ function zurueck(){
 }
 function hilfe(){
  zeige('Der perfekte Schlag',text('Zieh auf der Bahn entgegen der Schlagrichtung und lass los. Weiter ziehen gibt mehr Kraft. Zurück zum Startpunkt des Zugs bricht ab. Die Punkte zeigen die Flugbahn.'),
+ text('Stadt zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
  text('Passe die Kraft an und tippe auf Schlagen. Die Pfeile drehen um ein halbes Grad. Drall biegt den Lauf nach links oder rechts. Am Computer gehen auch die Pfeiltasten und die Leertaste.'),
  text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach acht Schlägen endet die Bahn für dich.'),
  text('Spielt reihum. Eure Bälle können sich nicht blockieren. Nach 18 Bahnen gewinnt die kleinste Summe.'),
@@ -230,9 +237,12 @@ function zielen(e){
  const anzeige=$('zugbild');
  aufzug=d<12?0:1;
  if(!aufzug){aim=finger.alt.slice();anzeige.hidden=true;anpassen();return}
- aim=[Math.atan2(dx,dz),Math.min(100,Math.max(1,Math.round((d-11)*100/(max-11)))),aim[2]];
+ const winkel=Math.atan2(dx,dz);
+ // In Augenhöhe bedeutet gerade zurückziehen einen Schlag in Blickrichtung.
+ const ziel=winkel+(bild.ego?finger.alt[0]:0);
+ aim=[Math.atan2(Math.sin(ziel),Math.cos(ziel)),Math.min(100,Math.max(1,Math.round((d-11)*100/(max-11)))),aim[2]];
  anzeige.hidden=false;anzeige.style.left=finger.x+'px';anzeige.style.top=finger.y+'px';
- anzeige.firstElementChild.style.transform='rotate('+aim[0]+'rad)';
+ anzeige.firstElementChild.style.transform='rotate('+winkel+'rad)';
  anzeige.firstElementChild.style.height=Math.min(max,d)+'px';
  anzeige.lastElementChild.textContent=aim[1]+' %';
  if(!finger.aktiv){klang('zug');finger.aktiv=true}

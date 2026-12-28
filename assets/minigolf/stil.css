@@ -91,3 +91,19 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 #stadtblick[aria-pressed=true]::before{content:'● ';color:#5debb2}
 @media(orientation:landscape) and (max-height:640px){.raum #stadtblick{top:var(--oben);left:118px}}
 @media(max-width:360px){.start #stadtblick{top:calc(var(--oben) + 43px);font-size:11px;min-height:28px}}
+#sicht:not([hidden]){display:flex;align-items:center;background:#fffbef;color:#143f36;border:1px solid #fffce4;box-shadow:0 3px 12px #1e271d36;gap:1px;padding:3px;border-radius:24px;min-height:0}
+#sicht button{padding:6px 10px;min-height:34px;box-shadow:none;color:#17483f;background:transparent;border:0;border-radius:20px;font-weight:800;font-size:14px}
+#sicht button[aria-pressed=true]{background:#12665b;color:white}
+@media(max-width:358px){#sicht button{padding-inline:7px;font-size:13px}#stadtblick{font-size:12px;padding-inline:7px}}
+@media(orientation:landscape) and (max-height:640px){.raum .aktiv #stadtblick{top:calc(var(--oben) + 49px);left:10px}}
+/* Farben und Bedienelemente der Siedlung. */
+.aktiv header .rund,.aktiv #bahn,#stadtblick,#pult{color:#123b34;background:#fffdf3f7;border:1px solid #fff8df;box-shadow:0 3px 12px #29251633}
+.aktiv #bahn small,#tipp{color:#51685b}
+.aktiv #bahn strong{font:800 clamp(14px,4.2vw,20px)/1.04 Georgia,serif}
+.aktiv #karte{background:#e2ede2;color:#124b43;border-color:#c9ddce}
+.aktiv #zug,.aktiv output{color:#105b50}
+#pult .gold{background:#ffc552;color:#2c361c;box-shadow:0 2px 0 #d1953c}
+#pult input{accent-color:#10695c}
+#stadtblick[aria-pressed=true]::before{color:#128165}
+#pult #links,#pult #rechts{font:700 23px/1 system-ui}
+@media(max-height:670px) and (orientation:portrait){#sicht:not([hidden]){top:calc(var(--oben) + 87px)}.raum .aktiv #feld{bottom:56px}}

@@ -1,3 +1,4 @@
+import {bewohner,siedlung} from './siedlung.mjs';
 import {hoehe,schlag,tick} from './physik.mjs?v=2';
 import {farben} from './bild.mjs?v=2';
 const pi=Math.PI;
@@ -26,46 +27,20 @@ export function platz(feld){
  }
  const box=(p,c,...a)=>mesh(p,quader,c,...a),oval=(p,c,...a)=>mesh(p,rund,c,...a);
  const zyl=(p,c,x,y,z,r,h)=>mesh(p,rohr,c,x,y,z,r,h,r);
- const weiss='#fff8df',dunkel='#1b263f',gold='#f8ab30',rot='#e03842',mint='#33ffcc';
+ const weiss='#fff8df',dunkel='#1b263f',gold='#d69b4a',rot='#ad4431';
  const schatten=new T.MeshBasicMaterial({color:0x102641,transparent:true,opacity:.29,depthWrite:false});
  const schirm=new T.MeshBasicMaterial({color:0xfffaca}),schwarz=new T.MeshBasicMaterial({color:0x061224});
- const holz='#904935';
+ const holz='#68422c';
  function stange(o,x,y,z,u,v,w,r,c){
   const a=new T.Vector3(u-x,v-y,w-z),m=zyl(o,c,(x+u)/2,(y+v)/2,(z+w)/2,r,a.length());
   m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),a.normalize());return m;
  }
- // Kurze Gliedmassen, Cap und Handschuh. Beide Hände und der Putter pendeln um dieselbe Schulterachse.
- const figur=gruppe(),koerper=gruppe(figur,-1.02,.69,0),kopf=gruppe(koerper,.18,.89,0),arm=gruppe(koerper,.12,.51,0);
- const haut='#c9794b',haar='#49273a',jacke=new T.MeshPhongMaterial({color:0x0dc6b8}),hose='#26355b';
- for(const d of [-1,1]){
-  oval(figur,schatten,-1.09,.012,d*.245,.34,.01,.175);
-  oval(figur,weiss,-1.03,.12,d*.245,.267,.12,.151);
-  box(figur,hose,-1.03,.055,d*.245,.425,.054,.253);
-  stange(figur,-1.08,.18,d*.245,-.94,.42,d*.21,.117,hose);
-  stange(figur,-.94,.42,d*.21,-1.04,.75,d*.17,.146,hose);
-  oval(kopf,haut,.02,0,d*.312,.093,.118,.082);
-  oval(kopf,dunkel,.315,.004,d*.15,.036,.073,.039);
-  oval(kopf,weiss,.346,.03,d*.153,.012,.018,.013);
-  stange(arm,0,0,d*.255,.135,-.21,d*.18,.115,jacke);
-  stange(arm,.135,-.21,d*.18,.27,-.4,d*.045,.078,haut);
-  oval(arm,weiss,.27,-.4,d*.045,.107,.096,.084);
- }
- oval(koerper,jacke,.045,.285,0,.282,.398,.343).rotation.z=-.22;
- oval(koerper,rot,-.201,.32,0,.155,.25,.24);
- box(koerper,gold,-.342,.34,0,.035,.057,.34);
- zyl(koerper,weiss,.115,.572,0,.23,.1);
- oval(kopf,haut,.01,-.015,0,.35,.368,.347);
- oval(kopf,haar,-.089,.058,0,.35,.394,.374);
- oval(kopf,haut,.36,-.077,0,.063,.057,.063);
- oval(kopf,rot,-.026,.26,0,.404,.282,.401);
- oval(kopf,rot,.316,.173,0,.321,.047,.379);
- oval(kopf,weiss,-.018,.532,0,.055,.038,.055);
- oval(kopf,gold,.341,.29,0,.033,.074,.072);
- stange(arm,.22,-.34,.055,.9,-1.073,.21,.026,'#b8d6df');
- stange(arm,.18,-.29,.049,.39,-.529,.093,.048,dunkel);
- box(arm,dunkel,.9,-1.085,.251,.43,.147,.115);
- box(arm,gold,.9,-1.054,.186,.408,.09,.026);
- oval(figur,schatten,-1.21,.02,.16,.54,.012,.52);
+ const werkzeug={T,gruppe,box,stange,schatten,oval,mesh,zyl,quader};
+ const spieler=bewohner(werkzeug,welt,0,true);
+ const {wurzel:figur,rumpf:koerper,kopf,arm}=spieler;
+ const leben=siedlung(werkzeug);
+ const ansichten=['stadt','person','ego'];
+ let sicht='stadt';
  const marke=mesh(welt,new T.RingGeometry(.29,.326,48),schirm,0,.023,0);
  marke.rotation.x=-pi/2;
  const kugeln=farben.map(c=>oval(welt,c,0,0,0,.175,.175,.175)),schattenBall=oval(welt,schatten,0,0,0,.205,.012,.205);
@@ -82,9 +57,13 @@ export function platz(feld){
  const fahnenzahl=schild.getContext('2d');
  const muster=document.createElement('canvas');muster.width=muster.height=256;
  const ctx=muster.getContext('2d');
- ctx.fillStyle='#408c55';ctx.fillRect(0,0,256,256);
+ ctx.fillStyle='#789446';ctx.fillRect(0,0,256,256);
  for(let i=0;i<45000;i++){ctx.fillStyle=Math.random()<.46?'#fcffab13':'#06424824';ctx.fillRect(Math.random()*256,Math.random()*256,1,2)}
- ctx.fillStyle='#f2feae1b';ctx.fillRect(0,0,256,128);
+ ctx.fillStyle='#fde9b411';ctx.fillRect(0,0,256,128);
+ for(let j=0;j<170;j++){
+  ctx.fillStyle=j%2?'#d6cc8016':'#3b611422';ctx.beginPath();
+  ctx.arc(Math.random()*256,Math.random()*256,3+Math.random()*11,0,pi*2);ctx.fill();
+ }
  const gras=new T.CanvasTexture(muster);gras.wrapS=gras.wrapT=T.RepeatWrapping;gras.anisotropy=4;
  const gruen=new T.MeshLambertMaterial({map:gras,side:T.DoubleSide});
  function eigen(g){neu.push(g);return g}
@@ -108,14 +87,15 @@ export function platz(feld){
  }
  function bande(x,z,u,v,innen=false){
   const a=gruppe(brett,(x+u)/2,0,(z+v)/2),l=Math.hypot(x-u,z-v)+.08;a.rotation.y=-Math.atan2(v-z,u-x);
-  box(a,innen?rot:holz,0,innen?.16:-.22,0,l,innen?.32:.67,.21);
-  box(a,innen?weiss:gold,0,innen?.33:.142,0,l,.066,.23);
-  if(!innen){
-   box(a,dunkel,0,-.39,0,l,.29,.232);box(a,mint,0,-.28,0,l,.048,.24);
-   box(a,'#3c852f',0,.002,.0,l,.005,.43);
+  box(a,holz,0,innen?.135:.032,0,l,innen?.29:.205,.216);
+  const anzahl=Math.ceil(l/.86);
+  for(let i=0;i<anzahl;i++){
+   const X=-l/2+(i+.5)*l/anzahl;
+   box(a,innen?'#bd7951':i%2?'#ad8656':'#bb975f',X,innen?.303:.127,0,l/anzahl-.011,.066,.232);
+   box(a,'#594433',X-l/anzahl*.38,innen?.34:.164,0,.033,.012,.039);
   }
  }
- let b,oben=false,letzteZeit,folgen=true,rotor=false;
+ let b,letzteZeit,folgen=true,rotor=false;
  // Viele wiederkehrende Teile werden mit einem einzigen Zeichenaufruf pro Material gezeichnet.
  function buendeln(){
   brett.updateMatrixWorld(true);
@@ -178,9 +158,9 @@ export function platz(feld){
     for(const d of [-1,1]){
      const X=a+d*1.07;
      oval(brett,schatten,X-.21,.01,c+.14,.74,.01,.5);
-     zyl(brett,m?'#fbdeb3':'#99a7c4',X,.76,c,.402,1.52);
+     zyl(brett,m?'#e8c891':'#a3957f',X,.76,c,.402,1.52);
      for(const y of [.14,.84,1.5])zyl(brett,holz,X,y,c,.425,.087);
-     mesh(brett,eigen(new T.ConeGeometry(.59,.82,8)),m?rot:'#434677',X,1.95,c);
+     mesh(brett,eigen(new T.ConeGeometry(.59,.82,8)),m?'#9c482d':'#544a45',X,1.95,c);
      box(brett,dunkel,X,1.17,c+.39,.23,.37,.04);
     }
     box(brett,holz,a,1.34,c,1.75,.36,.6);
@@ -195,20 +175,14 @@ export function platz(feld){
     }
    }
   }
-  for(const d of [-1,1])for(const j of [1,b.profil.length-2]){
-   const [z,l,r]=b.profil[j],x=(d<0?l:r)+d*.39;
-   const beet=gruppe(brett,x,-.1,z);
-   zyl(beet,dunkel,0,-.09,0,.59,.42);
-   zyl(beet,gold,0,.11,0,.602,.065);
-   zyl(beet,'#206446',0,.18,0,.57,.11);
-   for(let k=0;k<10;k++){
-    const a=k*2.4,X=Math.cos(a)*.38,Z=Math.sin(a)*.38;
-    oval(beet,'#398743',X,.28,Z,.2,.18,.2);
-    oval(beet,[rot,weiss,gold][(k+b.nr)%3],X,.42+.044*(k%3),Z,.085,.087,.085);
-   }
-   if(j===1){
-    zyl(beet,holz,0,.74,0,.112,1.16);
-    for(let k=0;k<3;k++)oval(beet,['#167559','#268c52','#89bb44'][k],0,.99+.34*k,0,.49-k*.105,.62,.49-k*.105);
+  // Lokale Gräser am Übergang vom kurz gemähten Rasen zum Feldweg.
+  for(const [x,z,u,v] of b.rand){
+   const laenge=Math.hypot(u-x,v-z);
+   for(let i=0;i<laenge*9;i++){
+    const t=(i+.5)/(laenge*9),f=.19+.11*Math.cos(i*6.94);
+    const X=x+(u-x)*t-(v-z)*f/laenge,Z=z+(v-z)*t+(u-x)*f/laenge;
+    box(brett,i%2?'#73893c':'#87954a',X,.027,Z,.042,.13+.06*Math.sin(4*i),.047).rotation.z=.54*Math.sin(i);
+    if(i%7===0)box(brett,i%3?weiss:gold,X,.132,Z,.064,.043,.055);
    }
   }
   buendeln();
@@ -238,31 +212,45 @@ export function platz(feld){
   const langsam=1-Math.exp(-7*dt);
   cx+=(vx-cx)*langsam;cz+=(vz-cz)*langsam;
   const breite=cam.aspect;
-  if(oben){
-   rad.visible=true;
-   cam.position.set(0,Math.max(16.4,7.7/breite),4.3);cam.lookAt(0,0,0);
+  const start=feld.parentElement.classList.contains('start');
+  const modus=start?'person':sicht;
+  const ego=modus==='ego'&&(!ball||zeit<.25);
+  const fov=ego?73:53;
+  if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
+  rad.visible=true;
+  if(modus==='stadt'){
+   const abstand=Math.max(18.5,9.42/breite);
+   cam.position.set(0,abstand*.785,abstand*.621+1.15);
+   cam.lookAt(0,0,1.15);
+  }else if(ego){
+   const a=aim[0],c=Math.cos(a),s=Math.sin(a),h=hoehe(b,x,z);
+   cam.position.set(x-.66*c-1.08*s,h+1.61,z-.66*s+1.08*c);
+   cam.lookAt(x+.90*s+.092*c,h,z-.90*c+.092*s);
   }else{
-   const weit=Math.max(1,Math.min(1.7,.55/breite));
+   const weit=Math.max(1,Math.min(1.8,.56/breite));
    const f=ball?Math.min(1,Math.max(0,zeit*2.2)):0;
-   cam.position.set(cx*.95,(3.72+.93*f)*weit+hoehe(b,cx,cz),cz+4.88*weit);
-   cam.rotation.set(-.465-.109*f,0,0);
-   // Nach dem Tor bleiben die Flügel hinter der Kameraansicht.
+   cam.position.set(cx*.95,(4.25+.85*f)*weit+hoehe(b,cx,cz),cz+5.08*weit);
+   cam.rotation.set(-.507-.109*f,0,0);
    rad.visible=!rotor||vz>rad.position.z-.46;
    if(rotor&&vz<rad.position.z-.46&&vz>rad.position.z-3.1){
     cam.position.y+=1.9;cam.rotation.x-=.21;
    }
   }
+  leben(t);
+  kopf.visible=!ego;
+  for(const bein of spieler.schritte)bein.visible=!ego;
+  koerper.children.forEach(o=>{if(o!==arm&&o!==kopf)o.visible=!ego});
   if(rotor)rad.rotation.z=-t*.00092;
   tuch.rotation.y=.22*Math.sin(t*.0025);
-  figur.visible=!p.aus&&(!ball||zeit<.63);
+  figur.visible=!p.aus&&(modus==="stadt"||!ball||zeit<.63);
   figur.position.set(x,hoehe(b,x,z),z);figur.rotation.y=-aim[0];
-  jacke.color.set(['#10ac9b','#ff742e','#2696f0','#a248e0'][i]);
+  spieler.wechsel(i);
   const kraft=aim[1]/100;
   const swing=ball?(zeit<0?Math.min(1,-zeit/.135):-Math.sin(Math.min(1,zeit/.55)*pi)):zug;
   arm.rotation.x=-swing*(.26+kraft*.81);
   koerper.rotation.y=swing*kraft*.16;
   kopf.rotation.z=-.22+Math.sin(t*.003)*.024;
-  kopf.rotation.y=.44+.08*Math.sin(t*.002);
+  kopf.rotation.y=(start?-.86:-.23)+.08*Math.sin(t*.002);
   if(!ball&&effekte.length>14)ruhe=jetzt;
   if(!ball&&jetzt-ruhe<600)figur.position.y+=.17*Math.sin((jetzt-ruhe)*pi/600);
   for(let j=0;j<4;j++){
@@ -288,5 +276,5 @@ export function platz(feld){
   });
   renderer.render(welt,cam);
  }
- return {software,bauen,vorschau,male,kamera(){oben=!oben;return oben}};
+ return {software,bauen,vorschau,male,get ego(){return sicht==="ego"},kamera(wahl){if(ansichten.includes(wahl))sicht=wahl}};
 }

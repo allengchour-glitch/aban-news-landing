@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#083d37">
 <title>Alpengolf · Minigolf zu zweit online oder mit Freunden | aban Arcade</title>
 <meta name="description" content="18 Minigolfbahnen über der Stadt aus Menschheit. Meistere Schanzen, Tunnel und Bandenschläge. Allein, zu viert am Bildschirm oder im Online-Duell.">
-<meta property="og:image" content="https://abannews.com/assets/minigolf/stadtgolf.webp">
+<meta property="og:image" content="https://abannews.com/assets/minigolf/dorfplatz.webp">
 <link rel="canonical" href="https://abannews.com/minigolf">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/minigolf/stil.css?v=2">
+<link rel="stylesheet" href="/assets/minigolf/stil.css?v=3">
 <link rel="preload" as="image" href="/assets/minigolf/simulation.webp">
 <script defer src="/js/vendor/three.min.js"></script>
-<script type="module" src="/js/minigolf/start.mjs?v=2"></script>
+<script type="module" src="/js/minigolf/start.mjs?v=3"></script>
 </head>
 <body>
 <main id="spiel" class="start">
@@ -25,7 +25,11 @@
   <button type="button" class="rund" id="hilfe" aria-label="Spielregeln">?</button>
  </header>
  <button type="button" id="stadtblick" hidden>Stadt starten</button>
- <button type="button" id="sicht" hidden>Übersicht</button>
+ <div id="sicht" role="group" aria-label="Kamera" hidden>
+  <button type="button" data-blick="stadt" aria-pressed="true">Stadt</button>
+  <button type="button" data-blick="person" aria-pressed="false">Person</button>
+  <button type="button" data-blick="ego" aria-pressed="false">Ego</button>
+ </div>
  <div id="zugbild" hidden><b></b><span></span></div>
  <div id="start">
   <div id="titel"><span>✦ &nbsp; 18 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
@@ -43,7 +47,7 @@
    <div id="tipp"></div>
    <fieldset id="steuerung"><legend>Schlag einstellen</legend>
     <div class="zeile"><label for="kraft">Kraft</label><input type="range" id="kraft" min="1" max="100" value="55"><output id="prozent"></output></div>
-    <div class="zeile"><button type="button" id="links" aria-label="Fein nach links">◀︎</button><button type="button" id="rechts" aria-label="Fein nach rechts">▶︎</button><button type="button" id="spin">Drall</button><button type="button" id="los" class="gold">Schlagen</button></div>
+    <div class="zeile"><button type="button" id="links" aria-label="Fein nach links">‹</button><button type="button" id="rechts" aria-label="Fein nach rechts">›</button><button type="button" id="spin">Drall</button><button type="button" id="los" class="gold">Schlagen</button></div>
    </fieldset>
   </div>
  </section>
