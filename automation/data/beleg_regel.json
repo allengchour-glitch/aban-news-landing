@@ -1,0 +1,26 @@
+{
+ "_doku": "Eigenschaften, die ein Neuimport nur behaupten darf, wenn der englische CJ-Text sie stützt (28.12.2026). [Name, deutsches Muster, englischer Beleg]. Ohne Beleg fällt der Stichpunkt bzw. der Satz, nicht das Produkt. Werbewörter wie «robust» oder «weich» bleiben (nicht messbar).",
+ "klassen": [
+  ["waschbar", "maschinenwaschbar|waschmaschinen(?:fest|geeignet)|in der (?:Wasch)?[Mm]aschine (?:zu )?wasch|(?:hand|kalt|kochfest )?waschbar|waschbar bei|pflegeleicht", "wash|easy.?care|easy to clean|launder"],
+  ["spuelmaschine", "spülmaschinen(?:fest|geeignet)|in die Spülmaschine", "dish.?wash"],
+  ["atmungsaktiv", "atmungsaktiv", "breath|ventil|air.?perme|mesh"],
+  ["handgefertigt", "handgefertigt|handgemacht|handgearbeitet|von Hand (?:gefertigt|genäht|gemacht|bemalt|geschnitzt|gewebt)|in Handarbeit|handgeknüpft|handgewebt|handgestrickt|handgeschnitzt|handbemalt", "hand.{0,3}(?:made|craft|wove|knit|sew|sewn|paint|carv|stitch|polish|tied|work)|manual"],
+  ["aufladbar", "aufladbar|wieder aufladbar|integrierte[rn]? Akku|eingebaute[rn]? Akku", "charg|batter|usb|mah|lithium"],
+  ["leise", "geräuscharm|geräuschlos|lautlos|flüsterleise|leise[rnms]? (?:Betrieb|Motor|Lauf|Arbeit)|(?:arbeitet|läuft|bleibt) (?:sehr |besonders |angenehm )?leise", "silent|quiet|nois|mute|\\bdb\\b|decibel"],
+  ["hautfreundlich", "hypoallergen|hautfreundlich|hautverträglich|antiallergisch|dermatologisch", "allerg|skin|nickel|dermat"],
+  ["uv", "UV-?Schutz|UV-?beständig|UV-?Strahl|UPF|UV ?400|Sonnenschutz(?:faktor|klasse)", "\\buv|upf|sun.?(?:proof|protect|screen|block)|ultraviolet"],
+  ["rostfrei", "rostfrei|rostbeständig|rostgeschützt|korrosionsbeständig|korrosionsfest|läuft nicht an|anlaufgeschützt", "rust|stainless|corros|tarnish|fade|oxid|titanium|zinc"],
+  ["kratzfest", "kratzfest|kratzbeständig|kratzunempfindlich", "scratch|wear.?resist|sapphire|hardness|\\b9h"],
+  ["umwelt", "umweltfreundlich|umweltschonend|nachhaltig|biologisch abbaubar|recycelt|ökologisch|plastikfrei", "\\beco|environment|recycl|degrad|sustain|green material"],
+  ["schadstoff", "BPA-?frei|schadstofffrei|ungiftig|lebensmittelecht|geruchlos|geruchsneutral|geruchsfrei", "bpa|toxic|food.?grade|odou?r|harmless|smell|taste"],
+  ["hitze", "hitzebeständig|feuerfest|temperaturbeständig|hitzefest", "heat|high.?temp|temperature|fire|°"],
+  ["rutschfest", "rutschfest|rutschhemmend|antirutsch|anti-?rutsch|rutschsicher", "slip|skid|grip|traction|friction"],
+  ["wasser", "wasserdicht|wasserfest|wasserabweisend|spritzwassergeschützt|regenfest|wasserresistent", "water|splash|rain|\\bip\\s?x?\\d|moisture|proof"],
+  ["faltbar", "zusammenklappbar|zusammenfaltbar|(?<![a-zäöü])faltbar|(?<![a-zäöü])klappbar", "fold|collaps|flip"],
+  ["knitter", "knitterfrei|knitterarm|bügelfrei", "wrinkl|iron|crease|crumpl"],
+  ["elastisch", "(?<![a-zäöüA-ZÄÖÜ])(?:hoch)?elastisch|dehnbar|(?<![a-zäöü])Stretch(?:-|anteil|stoff)", "elast|stretch|spandex|lycra|flex"],
+  ["geschenkbox", "Geschenk(?:box|verpackung|karton|schachtel)", "gift|\\bbox|packag"]
+ ],
+ "stoffe": "Seide|Maulbeerseide|Wolle|Schurwolle|Merinowolle|Baumwolle|Leinen|Leder|Rindsleder|Kaschmir|Kaschmirwolle|Bambus|Viskose|Polyester|Nylon|Polyamid|Silikon|Holz|Messing|Kupfer|Edelstahl|Silber",
+ "stoff_beleg": "100\\s*%|\\b100 ?percent|\\bpure\\b|\\bfull\\b|\\ball[- ](?:wool|silk|cotton|linen|leather)"
+}

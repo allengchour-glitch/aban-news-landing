@@ -1830,3 +1830,6 @@ slug:sicherheitsschuh-mit-stahlkappe-und-mesh-oberm
 slug:kurze-kapuzenjacke-mit-fellkragen
 slug:4k-hd-wasserdichte-action-kamera-mit-fernbedie
 slug:badteppich-set-3-teilig
+name:verstellbarerhandtrainer1040kg
+pid:15450830504321
+slug:verstellbarer-handtrainer-10-40-kg-321e16

@@ -1,3 +1,4 @@
+import { umlautSicher } from './lib/umlaut_fehlt.mjs';
 import fs from 'node:fs';
 import { nagelTitel, hart as nagelHart } from './nagel_titel.mjs';
 import { titelFix as haendlerTitel, textFix as haendlerText } from './haendlerwort.mjs';
@@ -408,6 +409,7 @@ export function versprechenSicher(o) {
   return o;
 }
 export function textPolieren(o) {
+  o = umlautSicher(o);   // 28.12.2026: «fur», «verfugbar», «verschiedenen Grossen», «Das kompaktes Design» — vor allen anderen Regeln, die Umlaute erwarten
   o = klimaSicher(o);   // 08.10.2026: alle drei CJ-Importer rufen textPolieren — EIN Einhängepunkt
   o = wasserSicher(o);   // 16.12.2026: Uhren ohne Wasseraussage im Freitext (Beleg = Faktenblock aus dem Datenblatt)
   o = versprechenSicher(o);   // 08.10.2026: Liefer-/Eigenversprechen (CJ = nie Schweizer Lager)

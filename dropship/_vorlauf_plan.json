@@ -3479,12 +3479,12 @@
     "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm",
     "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936"
    ],
-   "letzter_versuch": "2026-12-27T22:17:46Z",
+   "letzter_versuch": "2026-12-28T00:41:51Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-27T22:17:46Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-28T00:41:51Z",
+   "status": "reserviert",
    "termin_utc": "2027-01-02T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270103T1115": {
    "basis_utc": "2027-01-03T11:15:00Z",
@@ -5210,19 +5210,20 @@
   "tiktok-20270104T0705": {
    "basis_utc": "2027-01-04T07:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Preis veraltet (baby-strampler-mit-blumenstickerei-aus-baumwol-765760): Text 16.90 ≠ live 18.90–18.90",
-   "handle": "baby-strampler-mit-blumenstickerei-aus-baumwol-765760",
+   "grund": "",
+   "handle": "verstellbarer-handtrainer-10-40-kg-321e16",
    "handles": [
-    "baby-strampler-mit-blumenstickerei-aus-baumwol",
-    "baby-strampler-mit-blumenstickerei-aus-baumwol-765760",
-    "pid:16825958957447"
+    "pid:15450830504321",
+    "verstellbarer-handtrainer-10-40-kg-321e16"
    ],
-   "letzter_versuch": "2026-12-27T21:45:30Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-27T21:45:30Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-28T00:41:32Z",
+   "mc_ids": [
+    489078040
+   ],
+   "reserviert_um": "2026-12-28T00:41:32Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T07:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20270104T1205": {
    "basis_utc": "2027-01-04T12:05:00Z",
@@ -6219,6 +6220,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-28T00:26:25Z",
+ "stand": "2026-12-28T00:41:51Z",
  "version": 1
 }

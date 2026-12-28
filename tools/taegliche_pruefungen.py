@@ -191,6 +191,9 @@ PRUEFUNGEN = [
     ("NICHT-LIVE", ["python3", "automation/nicht_live.py", "--wache"], "wache", "--wache"),
     ("NICHT-LIVE-TEST", ["python3", "automation/nicht_live.py", "--selbsttest"], "exit", "--selbsttest"),
     # 28.12.2026: Der Import stand vier Tage, ohne dass eine Zeile es sagte
+    ("KINDER-SICHERHEIT-TEST", ["python3", "automation/kinder_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("UMLAUT-FEHLT-TEST", ["python3", "automation/umlaut_fehlt_heilen.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("UMLAUT-IMPORT-TEST", [NODE, "automation/lib/umlaut_fehlt_test.mjs"], "exit", "_test.mjs"),
     ("IMPORT-TAKT-TEST", ["python3", "automation/import_takt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("IMPORT-TAKT-MUTATION", ["python3", "automation/import_takt_wache.py", "--mutation"], "exit", "--mutation"),
     # 22.12.2026 Keramik-Stein (dropship/keramik-stein-2212/): CJ «Stone» ≠ Stein bei Keramik-Ware. Liest nur (Bulk ≤ 6 h); ⚠️ = Keramik-Titel mit «Material: Stein».
