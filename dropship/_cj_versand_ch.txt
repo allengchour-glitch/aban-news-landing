@@ -4021,3 +4021,11 @@ gid://shopify/Product/15479485333889	ok	Multifunktions-Smartwatch für Kinder
 gid://shopify/Product/15480830755201	ok	Selfie Stick Stativ mit LED-Ringlicht
 gid://shopify/Product/15497447408001	ok	Wasserdichter Bluetooth Lautsprecher für das Bad
 gid://shopify/Product/15499808506241	ok	GaN-Schnellladegerät 65W mit USB-C Kabel
+gid://shopify/Product/15503124758913	ok	Knochenschall-Kopfhörer 5.0 Stereo
+gid://shopify/Product/15503165030785	ok	Nacken- und Schultermassagegerät mit Wärmefunktion
+gid://shopify/Product/15509346156929	ok	Smartwatch im eleganten Look für Damen
+gid://shopify/Product/15510336897409	ok	Smartwatch mit Bluetooth-Musikplayer und Anruffunktion
+gid://shopify/Product/15510925443457	ok	Smartwatch Bluetooth Armbanduhr Damen
+gid://shopify/Product/15518578180481	ok	T6 Robuste Smartwatch 1.3 Zoll
+gid://shopify/Product/15518808080769	ok	Multifunktionaler Bluetooth-Lautsprecher mit Uhr
+gid://shopify/Product/15522128593281	ok	WLAN Überwachungskamera mit Nachtsicht & Gegensprechfunktion
