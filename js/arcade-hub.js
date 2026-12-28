@@ -102,7 +102,7 @@
       f.onsubmit = (e) => { e.preventDefault(); fertig(alt.online); };
     } else {
       const s = el("button", "knopf gelb gross", "Online spielen"); s.type = "submit";
-      st.append(s, el("p", "hinweis", "Online sehen andere deinen Spitznamen und deine Figur und können dich einladen. Dein Profil bleibt auf diesem Gerät."), knopf("Nur für mich spielen", () => fertig(false), "leise"));
+      st.append(s, el("p", "hinweis", "Andere sehen deinen Spitznamen und deine Figur bis zu 15 Minuten nach deiner letzten Verbindung. Dein Profil bleibt auf diesem Gerät."), knopf("Nur für mich spielen", () => fertig(false), "leise"));
       f.onsubmit = (e) => { e.preventDefault(); fertig(true); };
     }
     if (D.liste.length) st.append(knopf("Zurück", () => (ich() ? an.close() : anmeldung()), "leise"));
@@ -278,6 +278,31 @@
   }
 
   /* ---------- Kopf und Liste ---------- */
+  function status(q) {
+    return aktuell(q) ? "Sucht · " + O.SPIELE[q.suche.spiel].n : O.SPIELE[q.spiel]?.n || "Online";
+  }
+  function profilkopf(q, info) {
+    const kopf = el("div","person meinprofil"), text = el("div");
+    text.append(el("h2","",q.name),el("p","",info));
+    kopf.append(O.gesicht(q.bild),text);
+    return kopf;
+  }
+  function spielerListe(ul, leute) {
+    const sortiert = [...leute].sort((a,b) => Number(!!aktuell(b))-Number(!!aktuell(a)) || a.name.localeCompare(b.name,"de")).slice(0,80);
+    const stand = JSON.stringify(sortiert.map(q => [q.id,q.name,q.bild,status(q)]));
+    if (ul.stand === stand) return;
+    ul.stand = stand;
+    ul.classList.add("spielerreihe");
+    ul.replaceChildren(...sortiert.map(q => {
+      const li = el("li"), k = knopf("", () => person(q), "");
+      const text = el("span");
+      text.append(el("b","",q.name),el("small","",status(q)));
+      k.append(O.gesicht(q.bild),text,el("strong","","Einladen"));
+      k.setAttribute("aria-label",q.name + " einladen");
+      li.append(k);
+      return li;
+    }));
+  }
   function male() {
     const p = ich();
     if (!p) return;
@@ -298,13 +323,8 @@
     }
     $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" : (liste.filter(q => !q.self).length + Number(O.sichtbar)) + " online";
     $("leute").hidden = !andere.length;
-    $("leute").replaceChildren(...andere.sort((x, y) => x.name.localeCompare(y.name, "de")).slice(0, 80).map((q) => {
-      const li = el("li"), k = knopf("", () => person(q), "");
-      k.append(O.gesicht(q.bild), el("b", "", q.name), el("small", q.spiel ? "spielt" : "", aktuell(q) ? "Sucht · " + O.SPIELE[q.suche.spiel].n : O.SPIELE[q.spiel]?.n || "Spieleseite"));
-      k.setAttribute("aria-label", q.name + " einladen");
-      li.append(k);
-      return li;
-    }));
+    spielerListe($("leute"),andere);
+    fenster.profilListe?.();
     $("leer").textContent = O.gestoert ? "Die Liste lädt gerade nicht. Ich versuche es weiter."
       : !O.leute ? "Ich schaue nach, wer da ist …"
       : $("personen").value && !andere.length ? "Keine weiteren Treffer."
@@ -316,18 +336,24 @@
   addEventListener("arcade-leute", male);
   $("geh").onclick = online_an;
   $("ich").onclick = () => {
-    const p = ich(), st = el("div", "stapel"), kopf = el("div", "person");
-    const daten = el("div");
-    daten.append(el("h2","",p.name),el("p","",ARTEN[Math.floor(p.bild/6)] + " · " + p.sterne.length + (p.sterne.length === 1 ? " Favorit" : " Favoriten")));
-    kopf.classList.add("meinprofil");
-    kopf.append(O.gesicht(p.bild), daten);
-    st.append(
-      O.sichtbar ? knopf("Unsichtbar werden", () => { zu(); online_aus(); }) : knopf("Online gehen", () => { zu(); online_an(); }, "knopf blau"),
-      knopf("Meine Favoriten", () => { zu(); $("reset").click(); $("lieblinge").click(); $("lieblinge").scrollIntoView({block:"center"}); }),
-      knopf(eigene() ? "Meine Suche bearbeiten" : "Mitspieler suchen", () => entwurf()),
-      knopf("Name und Figur ändern", () => { zu(); anmeldung(p); }),
-      knopf("Profil wechseln", async () => { zu(); await O.abmelden(); D.aktiv = ""; sichern(); anmeldung(); }),
-    );
+    const p = ich(), st = el("div","stapel"), kopf = profilkopf(p,O.sichtbar ? "Online" : "Privat");
+    const mehr = el("details","optionen"), extras = el("div","stapel");
+    mehr.append(el("summary","","Profil & Einstellungen"),extras);
+    const aktionen = el("div","aktionen");
+    aktionen.append(knopf("Postfach öffnen", () => { zu(); window.ArcadeChat.zeige(); },"knopf blau"),
+      knopf("Favoriten · " + p.sterne.length, () => { zu(); $("reset").click(); $("lieblinge").click(); $("lieblinge").scrollIntoView({block:"center"}); }));
+    const liste = el("ul"), titel = el("h3"), leer = el("p");
+    function aktualisieren() {
+      const andere = (O.leute || []).filter(q => !q.self);
+      titel.textContent = "Einladen · " + andere.length + " online";
+      spielerListe(liste,andere);
+      leer.hidden = !!andere.length;
+      leer.textContent = O.gestoert ? "Liste wird neu geladen …" : !O.leute ? "Lade Spieler …" : "Gerade ist niemand sonst online.";
+    }
+    if (!O.sichtbar) st.append(knopf("Online gehen",async () => { if (await online_an()) $("ich").click(); },"knopf gelb"));
+    st.append(aktionen,titel,liste,leer,knopf(eigene() ? "Meine Suche bearbeiten" : "Mitspieler suchen", () => entwurf()),mehr);
+    extras.append(knopf("Name und Figur ändern", () => { zu(); anmeldung(p); }),
+      knopf("Profil wechseln", async () => { zu(); await O.abmelden(); D.aktiv = ""; sichern(); anmeldung(); }));
     const hinweise = knopf("", () => { O.hinweise = !O.hinweise; schalter(); }, "schalter");
     hinweise.setAttribute("role","switch");
     hinweise.setAttribute("aria-label","Spielanfragen einblenden");
@@ -336,29 +362,33 @@
       hinweise.replaceChildren(el("span","","Spielanfragen einblenden"),el("b","",O.hinweise ? "An" : "Aus"));
     }
     schalter();
-    st.prepend(knopf("Postfach öffnen", () => { zu(); window.ArcadeChat.zeige(); },"knopf blau"),hinweise);
-    if (D.liste.length < HOECHSTENS) st.append(knopf("Neues Profil erstellen", () => {
-      zu(); anmeldung({});
-    }));
+    extras.prepend(hinweise);
+    if (D.liste.length < HOECHSTENS) extras.append(knopf("Neues Profil erstellen", () => { zu(); anmeldung({}); }));
+    if (O.sichtbar) extras.append(knopf("Unsichtbar werden", () => { zu(); online_aus(); }),
+      el("small","","Nach dem letzten Lebenszeichen bleibst du bis zu 15 Minuten sichtbar. Du kannst dich jederzeit ausblenden."));
     const stumme = O.stumme();
-    const teile = [kopf, el("p", "", O.sichtbar ? "Online · Andere sehen deinen Spielnamen und können dich einladen." : "Privat · Nur auf diesem Gerät sichtbar."), st];
     if (stumme.length) {
       const l = el("div", "stapel");
       for (const q of stumme) l.append(knopf(q.name + " wieder zeigen", (e) => { O.laut(q.id); e.target.remove(); }, "leise"));
-      teile.push(el("h3", "", "Stumm geschaltet"), l);
+      extras.append(el("h3", "", "Stumm geschaltet"), l);
     }
-    if (D.liste.length > 1) teile.push(knopf("Profil löschen", (e) => {
+    if (D.liste.length > 1) extras.append(knopf("Profil löschen", (e) => {
       if (e.target.textContent !== "Wirklich löschen?") { e.target.textContent = "Wirklich löschen?"; return; }
       zu(); O.abmelden(); D.liste = D.liste.filter((q) => q.id !== p.id); D.aktiv = ""; sichern(); anmeldung();
     }, "leise"));
-    blatt(...teile);
+    aktualisieren();
+    blatt(kopf,st);
+    fenster.profilListe = aktualisieren;
+    O.auffrischen();
   };
 
   /* ---------- Fenster ---------- */
   const fenster = $("blatt");
   const zu = () => fenster.close();
+  fenster.addEventListener("close", () => { if (!fenster.open) fenster.profilListe = null; });
   fenster.addEventListener("click", (e) => { if (e.target === fenster) zu(); });
   function blatt(...teile) {
+    fenster.profilListe = null;
     fenster.aktualisiereSuche = null;
     const x = knopf("×", zu, "zu");
     x.setAttribute("aria-label", "Schliessen");
@@ -372,31 +402,43 @@
   const mitTeam = (spiel) => window.AbanTeam?.verbunden && ["tempel", "flug", "survivor", "lebenspfad", "traumhaus", "minis"].includes(spiel);
 
   function person(q) {
-    const kopf = el("div", "person"), w = el("div"), g = el("div", "kacheln"), fehler = el("p", "fehler"), st = el("div", "stapel");
-    w.append(el("h2", "", q.name), el("p", "", q.spiel && O.SPIELE[q.spiel] ? "spielt gerade " + O.SPIELE[q.spiel].n : "ist auf der Spieleseite"));
-    kopf.append(O.gesicht(q.bild), w);
+    const kopf = profilkopf(q,status(q)), g = el("div","kacheln spielwahl"), fehler = el("p","fehler"), st = el("div","stapel");
+    fehler.setAttribute("role","alert");
+    const senden = spiel => {
+      const jetzt = O.leute?.find(a => a.id === q.id && !a.self);
+      if (!jetzt) { fehler.textContent = q.name + " ist nicht mehr online."; return; }
+      einladen(spiel,[jetzt],fehler);
+    };
     if (!O.sichtbar) {
       st.append(knopf("Online gehen und einladen", async () => { if (await online_an()) person(q); }, "knopf gelb gross"));
       return blatt(kopf, st);
     }
+    const gesucht = aktuell(q) && q.suche.spiel;
     for (const spiel of Object.keys(O.SPIELE)) {
-      const b = knopf("", () => einladen(spiel, [q], fehler), ""), i = el("img");
+      if (spiel === gesucht) continue;
+      const b = knopf("", () => senden(spiel), ""), i = el("img");
       i.src = bildVon(spiel); i.alt = ""; i.loading = "lazy";
       b.append(i, el("span", "", O.SPIELE[spiel].n));
       g.append(b);
     }
-    st.append(knopf("Nur winken", async (e) => {
+    const chat = knopf("Chat öffnen", () => { zu(); window.ArcadeChat.zeige(q); }, "knopf blau");
+    const aktionen = el("div","aktionen");
+    aktionen.append(chat,knopf("Winken", async (e) => {
       const k = e.target;
       k.disabled = true;
       try { await O.sende(q.id, "gruss"); k.textContent = "Gewinkt"; } catch { k.disabled = false; k.textContent = "Nochmals winken"; }
-    }), knopf(q.name + " stumm schalten", () => { O.stumm(q); zu(); }, "leise"));
-    const chat = knopf("Chat öffnen", () => { zu(); window.ArcadeChat.zeige(q); }, "knopf blau");
-    const teile = [kopf];
-    if (aktuell(q)) {
-      const spiel = q.suche.spiel;
-      teile.push(knopf("Zu " + O.SPIELE[spiel].n + " einladen", () => einladen(spiel,[q],fehler),"knopf gelb"));
-    }
-    blatt(...teile,chat,el("h3","","Mit einem Tipp einladen"),fehler,g,st);
+    }));
+    st.append(aktionen,knopf(q.name + " stumm schalten", () => { O.stumm(q); zu(); }, "leise"));
+    const teile = [kopf,fehler];
+    if (gesucht) teile.push(knopf("Zu " + O.SPIELE[gesucht].n + " einladen", () => {
+      const neu = O.leute?.find(a => a.id === q.id);
+      if (!aktuell(neu) || neu.suche.bis !== q.suche.bis) {
+        fehler.textContent = "Diese Suche ist abgelaufen. Wähle ein anderes Spiel.";
+        return;
+      }
+      senden(gesucht);
+    },"knopf gelb direkt"));
+    blatt(...teile,el("h3","",gesucht ? "Anderes Spiel wählen" : "Spiel antippen und einladen"),g,st);
   }
 
   /* ---------- Einladen: Einladung verschicken und selbst den Raum öffnen ---------- */
@@ -485,7 +527,7 @@
       andere.slice(0, 40).forEach((q, i) => {
         const li = el("li"), l = el("label"), c = el("input"), n = el("span", "", q.name);
         c.type = s.max === 2 ? "radio" : "checkbox"; c.name = "wen"; c.value = i;
-        if (q.spiel && O.SPIELE[q.spiel]) n.append(el("small", "", "spielt " + O.SPIELE[q.spiel].n));
+        n.append(el("small","",status(q)));
         l.append(c, O.gesicht(q.bild), n);
         li.append(l);
         ul.append(li);

@@ -4,7 +4,6 @@
 const CHAT = "arcade:dialog:v1:", DAUER = 1800;
 const CHATART = ["chatfrage", "chatja", "chatnein", "chat", "chatende"];
 const DA = "arcade:live:v2:", POST = "arcade:post:v1:";
-const FRIST = 300;      // so lange gilt jemand nach dem letzten Lebenszeichen als online (Sekunden)
 /* Der KV-Speicher erlaubt je nach Tarif nur rund 1000 Schreibvorgänge am Tag, für die ganze Website zusammen.
    Darum steht das Lebenszeichen vor allem im Zwischenspeicher am Standort; KV bekommt es nur alle zehn Minuten. */
 const KV_TAKT = 600, KV_FRIST = 900;
@@ -67,8 +66,8 @@ async function anwesende(kv, lager) {
     if (!(p.seen > jetzt - KV_FRIST * 1000)) continue;
     if (!(alle.get(p.id)?.seen > p.seen)) alle.set(p.id, p);
   }
-  // «kv» trägt nur, wen dieser Standort selbst kennt: dort gilt die kurze Frist.
-  return [...alle.values()].filter(p => p.name && (!p.kv || p.seen > jetzt - FRIST * 1000));
+  // Überall dieselbe Frist von 15 Minuten. Ein explizites Abmelden hat keinen Namen.
+  return [...alle.values()].filter(p => p.name);
 }
 // Parallele Anmeldungen am selben Standort dürfen sich in der Liste nicht überschreiben.
 let speichern = Promise.resolve();

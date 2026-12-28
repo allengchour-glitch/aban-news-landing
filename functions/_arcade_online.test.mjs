@@ -66,9 +66,10 @@ zeit += 181e3; gleich((await ruf({ action: "holen", token: B })).post, []);
 zeit += 120e3; gleich((await ruf({ action: "list" })).players.length, 2, "Ein anderer Standort kennt nur KV: dort gilt die lange Frist");
 zeit += 600e3; gleich((await ruf({ action: "list" })).players, []);
 for (const [k, e] of kv.m) ok(e.ttl >= 60 && e.ttl <= 900, k);
-// Gleicher Standort: nach fünf Minuten weg, auch wenn KV den Eintrag noch hat
+// Gleicher Standort: 15 Minuten ab dem letzten Lebenszeichen
 setzeLager(new Lager()); kv.m.clear(); await ruf({ action: "join", token: A, name: "Mia" });
-zeit += 299e3; gleich((await ruf({ action: "list" })).players.length, 1);
+zeit += 301e3; gleich((await ruf({ action: "list" })).players.length, 1, "Kurzer App-Wechsel");
+zeit += 598e3; gleich((await ruf({ action: "list" })).players.length, 1);
 zeit += 2e3; gleich((await ruf({ action: "list" })).players, []);
 // Eine Stunde online, alle zwei Minuten ein Lebenszeichen: höchstens sieben Schreibvorgänge
 let schreibt = 0; const put = kv.put; kv.put = function (...x) { schreibt++; return put.apply(this, x); };
