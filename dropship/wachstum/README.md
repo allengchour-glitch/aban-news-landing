@@ -51,6 +51,8 @@ Geplante Aufgaben (wecken die Sitzung, die sie angelegt hat; Kennungen in `aufga
   schreibt Aufträge an Muse als `CLAUDE_…_an-muse_…` in den Drive-Ordner. Plant nichts ein, veröffentlicht nichts.
 - **5 Geld-Bilanz:** Abfragen `abfragen.graphql`, Datei `bilanz/JJJJ-MM-TT.md`: Bestellungen und Umsatz je Woche, Warenkörbe und Käufe je
   Herkunft, Gratis gegen bezahlt mit Werbekosten, Google-Klicks je Woche, die besten Landeseiten, was jede Maschine in der Woche getan hat und ob es half. Dem Besitzer höchstens fünf Zeilen.
+  Rät der Lauf, Werbung zu stoppen: zuerst Anzeigentage und Tageskosten messen und den Entwurf bei HYPD anlegen (ändert nichts), dann EINE
+  Frage mit Ersparnis und dem Hinweis des Werkzeugs. HYPD gibt erst frei, wenn er auch den Hinweis gesehen hat; am 28.12. brauchte es darum zwei Ja.
 
 ## Muse mit Gemini Pro (Besitzer 27.12.: «muse kann gemini pro nutzen»)
 Angabe des Besitzers, von Claude nicht gemessen. Folge für die Maschinen: Arbeit, die viel Lesen oder Bildsichtung braucht und
@@ -72,3 +74,4 @@ Urteil dahinter steht. Mehrere Änderungen am selben Tag lassen sich nicht trenn
 | 27.12.2026, 22:02 UTC | Startseite: kurze Namen, «Gern gekauft» nur aus Bestellungen, weniger Wischreihen (`dropship/startseite-anzeige-2712`) | Käufe mit Einstieg Startseite; Käufe der acht «Gern gekauft»-Artikel | offen, frühestens 26.01. |
 | 27.12.2026, 22:02 UTC | Warenkorb: richtiger Betrag bis zum Gratisversand, Liechtenstein (`dropship/warenkorb-2712`) | Anteil Warenkörbe mit Kauf (Schweiz, 30.11. bis 27.12.: 18 von 72); Anteil Bestellungen ab CHF 50 | offen, frühestens 26.01. |
 | 27.12.2026, 23:05 UTC | 149 falsche Import-Preise in 43 Artikeln gesenkt (`dropship/preise-2712`) | Bestellungen dieser Artikel | offen, frühestens 26.01. |
+| 28.12.2026, 08:22 UTC | Google-Werbung «Bessere Produkte 1712» pausiert, Ja des Besitzers (`bilanz/2026-12-28.md`) | Käufe je Woche insgesamt und Werbekosten je Woche (erwartet: gleich viele Käufe, weniger Kosten) | offen, frühestens 26.01. |
