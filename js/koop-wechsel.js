@@ -396,7 +396,7 @@
       arm(minis.has(o.key) ? 45000 : 120000); // grosse Spiele laden auf langsamen Handys lange
       const f = (o.frame = document.createElement("iframe"));
       f.title = games[o.key][0];
-      f.allow = "autoplay; fullscreen";
+      f.allow = "autoplay; fullscreen; microphone 'none'";
       f.style.cssText =
         "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483644;background:#091329;opacity:0;pointer-events:none";
       f.inert = true;

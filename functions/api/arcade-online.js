@@ -15,7 +15,7 @@ const RAUM = /^(?:[A-HJ-NP-Z]{4}|[A-HJ-NP-Z]{6}|[a-z0-9]{20})$/; // Raumcode ode
 const SPIELE = ["minigolf","menschheit","wacht","rallye","jump","tempel","rift","lebenspfad","flug","orbital","survivor","traumhaus","minis","wort","bruecke","racer","sprung","park","wildnis","dungeon","zusammen",
   "drei-gewinnt","vier-gewinnt","memory","schere-stein-papier","reaktions-duell","tap-duell","pong","tauziehen","mathe-duell","farb-klick","elfmeter","hoch-tief","simon","schlange-duell","ballon-pump","auto-rennen","maulwurf","quiz-buzzer","stapel-turm","punkte-jagd"];
 const STILE = ["locker","lernen","rekord"];
-const kosten = { platz: 1, schreiben: 18, suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
+const kosten = { pushKey: 12, pushOn: 12, pushOff: 3, platz: 1, schreiben: 18, suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
 const clients = new Map();
 let minute = 0;
 
@@ -143,7 +143,7 @@ async function platzSenden(kv,lager,person,ich,text) {
   return beitrag;
 }
 
-export async function onRequest({ request, env }) {
+export async function onRequest({ request, env, waitUntil }) {
   const h = request.headers;
   if (request.method !== "POST") return reply({}, 405);
   const origin = new URL(request.url).origin;
@@ -168,7 +168,7 @@ export async function onRequest({ request, env }) {
   try { data = JSON.parse(new TextDecoder().decode(buf.subarray(0, length))); }
   catch { return reply({}, 400); }
   const { action, token, name, bild, spiel, an, art, raum } = data || {};
-  if (action === "suche" && !(spiel === "" || (SPIELE.includes(spiel) && STILE.includes(art)))) return reply({}, 400);
+  if (action === "suche" && !(spiel === "" || ((spiel==="offen" || SPIELE.includes(spiel)) && STILE.includes(art)))) return reply({}, 400);
   if (typeof action !== "string" || !Object.hasOwn(kosten, action) ||
       (!((action === "list" || action === "platz") && token === undefined) &&
        (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)))) return reply({}, 400);
@@ -205,12 +205,17 @@ export async function onRequest({ request, env }) {
     });
     if (action === "holen") return reply({ post: await kasten(kv, lager, ich) });
     if (action === "leave") {
+      if (await kv.get(PUSH + ich).catch(()=>null)) await kv.delete(PUSH + ich);
       await kv.delete(DA + lang).catch(() => {});
       await merke(lager, { id: ich, name: "", seen: Date.now(), kv: 1 });
       return reply({ ok: true });
     }
     const profil = async () => (await lager.lies("neu"))?.[ich] ||
       (await kv.getWithMetadata?.(DA + lang).catch(() => null))?.metadata;
+    if (action === "pushKey" || action === "pushOn" || action === "pushOff") {
+      if (action !== "pushOff" && !(await profil())?.name) return reply({},409);
+      return await pushEinstellung(kv, ich, action, data.endpoint);
+    }
     if (action === "schreiben") {
       if (data.oeffentlich !== true || typeof data.text !== "string" || !data.text.trim() ||
           data.text.length > 96 || /[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(data.text)) return reply({},400);
@@ -303,6 +308,69 @@ export async function onRequest({ request, env }) {
       }
     }
     await lager.leg("post-" + an, neu, POST_FRIST);
+    // Nur bestätigte Online-Absender. Ein Push trägt keinerlei Spieler- oder Raumdaten.
+    if (waitUntil && (art==="einladung" || (art==="ja" && ["offen","spielraum"].includes(spiel)))) {
+      waitUntil((async()=>{
+        const sender=await profil();
+        if (!sender?.name || sender.seen < Date.now()-KV_FRIST*1000) return;
+        await benachrichtige(kv,lager,an);
+      })().catch(()=>{}));
+    }
     return reply({ ok: true });
   } catch { return reply({}, 503); }
+}
+
+// Pro Gerät ein VAPID-Schlüssel. Der private Teil bleibt im bestehenden KV.
+// Die Browser erhalten einen leeren Web Push (RFC 8030), der Service Worker zeigt einen festen Text.
+const PUSH="arcade:push:v1:", PUSH_TTL=30*86400;
+function url64(bytes) {
+  return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_");
+}
+function pushZiel(endpoint) {
+  if(typeof endpoint!=="string" || endpoint.length>360) return null;
+  try {
+    const u=new URL(endpoint);
+    if(u.protocol!=="https:" || u.port || u.username || u.password || u.hash || u.search) return null;
+    if(u.hostname==="fcm.googleapis.com" && /^\/(fcm|wp)\/[^/]+/.test(u.pathname)) return u;
+    if(u.hostname==="updates.push.services.mozilla.com" && u.pathname.startsWith("/wpush/")) return u;
+    if(u.hostname==="web.push.apple.com" && u.pathname.length>12) return u;
+  } catch {}
+  return null;
+}
+async function pushEinstellung(kv, ich, art, endpoint) {
+  const key=PUSH+ich;
+  if(art==="pushOff") {await kv.delete(key);return reply({ok:true})}
+  let record=await kv.get(key,"json");
+  if(art==="pushKey") {
+    if(!record){
+      const pair=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+      record={pub:url64(await crypto.subtle.exportKey("raw",pair.publicKey)),priv:await crypto.subtle.exportKey("jwk",pair.privateKey),zeit:Date.now()};
+      await kv.put(key,JSON.stringify(record),{expirationTtl:600});
+    }
+    return reply({key:record.pub});
+  }
+  const target=pushZiel(endpoint);
+  if(!target || !record) return reply({},400);
+  await warteAufSchreibfenster(record.zeit);
+  record.endpoint=target.href;
+  record.zeit=Date.now();
+  await kv.put(key,JSON.stringify(record),{expirationTtl:PUSH_TTL});
+  return reply({ok:true});
+}
+async function benachrichtige(kv,lager,an) {
+  const sperre="push-pause-"+an;
+  if(await lager.lies(sperre))return;
+  const record=await kv.get(PUSH+an,"json");
+  const u=pushZiel(record?.endpoint);
+  if(!u)return;
+  await lager.leg(sperre,true,25);
+  const enc=new TextEncoder();
+  const json=value=>url64(enc.encode(JSON.stringify(value)));
+  const unsigned=json({typ:"JWT",alg:"ES256"})+"."+json({aud:u.origin,exp:Math.floor(Date.now()/1000)+3600,sub:"https://abannews.com/impressum"});
+  const key=await crypto.subtle.importKey("jwk",record.priv,{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
+  const sig=await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},key,enc.encode(unsigned));
+  const res=await fetch(u.href,{method:"POST",redirect:"error",headers:{
+    Authorization:"vapid t="+unsigned+"."+url64(sig)+", k="+record.pub,TTL:"150",Urgency:"high"
+  }});
+  if(res.status===404 || res.status===410)await kv.delete(PUSH+an);
 }

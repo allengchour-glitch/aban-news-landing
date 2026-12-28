@@ -559,6 +559,7 @@
 
   var MP = window.MP = {
     localMode: FORCE_LOCAL,
+    audioConfig: () => FORCE_LOCAL ? {iceServers:[]} : mpPeerCfg().config,
     makeCode: makeCode,
     host: function (gameId) {
       var S = mkSession("host", makeCode());
