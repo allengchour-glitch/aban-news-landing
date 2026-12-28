@@ -4,6 +4,7 @@
   python3 automation/titel_text_paket.py BEFUNDE.jsonl ORDNER PAKETE [JE=150] [ARTEN=falsch,merkmal,wort] [VORRANG=ids.json]
      BEFUNDE = ORDNER/befunde.jsonl aus titel_bild_boegen.py --auswerten (id, titel, art, ware, neu, grund, sicher)
      schreibt je Paket p: ein_p.jsonl (id, Nummer, alter und vorgeschlagener Titel, Auswahl, Text, Fakten) und b_p_n.jpg (36 Artikel je Bogen, 4 Bilder je Artikel, Nummer im ersten Bild)
+  bild_ids = Medien-Nummern der vier gezeigten Bilder (für «hauptbild» 2–4, siehe titel_text_sammeln.py).
   Artikel, deren Titel sich seit der Prüfung geändert hat oder die nicht mehr aktiv sind, fallen heraus. VORRANG = Liste von IDs, die zuerst drankommen."""
 import sys, os, re, io, json, time, html, urllib.request, concurrent.futures as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,16 +23,16 @@ def bilder(p):
     for m in M:
         if len(weit) >= 4: break
         if m['id'] not in weit: weit.append(m['id'])
-    return [U[i] for i in weit[:4]]
+    return [(i.split('/')[-1], U[i]) for i in weit[:4]]
 
 def karte(p, b):
     d = p['descriptionHtml'] or ''; k = min([d.index(e) for e in ENDEN if e in d] or [len(d)])
     f = re.search(r'<div class="ls-produktdetails">.*?</div>', d, re.S)
-    G = sorted({round((((v['inventoryItem'].get('measurement') or {}).get('weight') or {}).get('value') or 0)) for v in p['variants']['nodes']} - {0})
+    W = bilder(p); G = sorted({round((((v['inventoryItem'].get('measurement') or {}).get('weight') or {}).get('value') or 0)) for v in p['variants']['nodes']} - {0})
     return {'id': p['id'].split('/')[-1], 'titel': p['title'], 'vorschlag': b.get('neu', ''), 'befund': f"{b['art']}: {b.get('grund','')} (Bild 1 zeigt: {b.get('ware','')})", 'gruppe': p['productType'],
             'auswahl': {o['name']: [v['name'] for v in o['optionValues'] if v['hasVariants']][:14] + (['…'] if sum(v['hasVariants'] for v in o['optionValues']) > 14 else []) for o in p['options'] if o['name'] != 'Title'},
             'text': KLAR(d[:k])[:900], 'fakten': KLAR(f.group(0))[:500] if f else '', 'gramm': (f'{G[0]}–{G[-1]}' if len(G) > 1 else str(G[0])) if G else '',
-            **({'tabelle': True} if re.search(r'<(?:table|img|iframe|video)\b', d[:k], re.I) else {})}, bilder(p)
+            **({'tabelle': True} if re.search(r'<(?:table|img|iframe|video)\b', d[:k], re.I) else {}), 'bild_ids': [i for i, _ in W]}, [u for _, u in W]
 
 def bogen(a):
     from PIL import Image, ImageDraw, ImageFont

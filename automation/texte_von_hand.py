@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """texte_von_hand.py — von Hand (oder nach Bildprüfung) geschriebene Produkttexte sicher in den Shop bringen (28.12.2026).
 
-Eine Zeile JSON je Artikel: {"id", "titel"?, "kopf"?, "punkte"?: [..], "wissen"?: [[Stichwort, Satz], ..], "seo_titel"?, "seo_text"?, "ersetzen"?: [[alt, neu], ..], "nur_tags"?: true}
+Eine Zeile JSON je Artikel: {"id", "titel"?, "kopf"?, "punkte"?: [..], "wissen"?: [[Stichwort, Satz], ..], "seo_titel"?, "seo_text"?, "ersetzen"?: [[alt, neu], ..], "fakten"?: {"Material": "Keramik", "Masse": ""}, "nur_tags"?: true}
+ · fakten ändert Zeilen unter «Produktdetails» nach ihrem Stichwort: neuer Wert oder "" = Zeile weg (28.12.2026: «Material: Glas» stand unter einem Keramikteller).
  · Der Text wird immer frisch gelesen (nie aus einem Export). Ersetzt wird nur der Textkopf: alles vor dem Faktenblock, dem Sorglos-Kasten oder «Versand & Lieferung». Der Lieferzeit-Balken bleibt.
  · Steht im alten Kopf eine Tabelle oder ein Bild, bricht der Artikel ab («von Hand»), damit keine Grössentabelle verloren geht; mit "tabelle_weg": true gewollt.
  · Vorher Sicherung nach dropship/texte-von-hand/sicherung.jsonl, danach Rücklesen. Zweiter Lauf = «schon so».
@@ -64,7 +65,29 @@ def neuer_text(alt, z):
         if neu.count(x) != 1:
             return alt, f"«{x[:40]}» {neu.count(x)}× gefunden"
         neu = neu.replace(x, y)
+    if z.get("fakten"):
+        neu, grund = fakten_aendern(neu, z["fakten"])
+        if grund: return alt, grund
     return neu, ""
+
+
+def fakten_aendern(text, F):
+    """→ (Text, Grund). Zeilen im Block «Produktdetails» nach Stichwort ändern oder streichen; ist danach keine Zeile mehr da, fällt der ganze Block weg."""
+    m = re.search(r'<div class="ls-produktdetails"[^>]*>.*?</div>', text, re.S)
+    if not m:
+        return (text, "") if not any(F.values()) else (text, "kein Block «Produktdetails»")
+    b = m.group(0)
+    for name, wert in F.items():
+        n = re.escape(H.escape(name, quote=False)); w = H.escape(str(wert).strip(), quote=False)
+        muster = (rf"(\s*<li>\s*<strong>{n}:?</strong>:?\s*)(.*?)(</li>)", rf"(\s*<tr>\s*<th[^>]*>{n}:?</th>\s*<td[^>]*>)(.*?)(</td>\s*</tr>)")
+        T = [x for r in muster for x in re.finditer(r, b, re.S)]
+        if not T:
+            if w: return text, f"«{name}» steht nicht unter Produktdetails"
+            continue                                                                    # schon gestrichen
+        if len(T) > 1: return text, f"«{name}» steht {len(T)}× unter Produktdetails"
+        x = T[0]; b = b[:x.start()] + ((x.group(1).rstrip() + (" " if x.group(1).rstrip().endswith("</strong>") else "") + w + x.group(3)) if w else "") + b[x.end():]
+    if not re.search(r"<li\b|<tr\b", b): b = ""
+    return text[:m.start()] + b + text[m.end():], ""
 
 
 def pruefe(z):
@@ -72,7 +95,7 @@ def pruefe(z):
     if len(z.get("titel") or "") > 70: f.append(f"Titel {len(z['titel'])}")
     if len(z.get("seo_titel") or "") > 55: f.append(f"Suchtitel {len(z['seo_titel'])}")
     if len(z.get("seo_text") or "") > 160: f.append(f"Suchtext {len(z['seo_text'])}")
-    t = " ".join([z.get("titel") or "", baue(z) if z.get("kopf") else "", z.get("seo_titel") or "", z.get("seo_text") or ""])
+    t = " ".join([z.get("titel") or "", baue(z) if z.get("kopf") else "", z.get("seo_titel") or "", z.get("seo_text") or "", *map(str, (z.get("fakten") or {}).values())])
     if "ß" in t: f.append("ß")
     if re.search(r"\s[–—]\s", t): f.append("Gedankenstrich")
     if re.search(r"\b(?:hochwertig|perfekt|ideal|sorgt für|unverzichtbar|zuverlässig)", t, re.I): f.append("Floskel")
@@ -165,6 +188,18 @@ def selbsttest():
     ok("streichen", neuer_text("<p>Alt</p>" + kasten + "<li>L</li>", weg) == ("<p>Neu.</p>\n" + kasten, ""))
     ok("streichen schon getan", neuer_text("<p>Neu.</p>\n" + kasten, weg)[1] == "")
     ok("streichen: Stelle fehlt beim ersten Lauf", neuer_text("<p>Alt</p>" + kasten, weg)[1])
+    fb = '<div class="ls-produktdetails">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Glas</li>\n<li>\n<strong>Gewicht:</strong> ca. 180 g</li>\n</ul>\n</div>' + kasten
+    ok("Fakt ändern", fakten_aendern(fb, {"Material": "Keramik"}) == (fb.replace("Glas", "Keramik"), ""))
+    ok("Fakt streichen", fakten_aendern(fb, {"Gewicht": ""}) == (fb.replace("\n<li>\n<strong>Gewicht:</strong> ca. 180 g</li>", ""), ""))
+    ok("Fakt schon gestrichen", fakten_aendern(fb, {"Muster": ""}) == (fb, "") and fakten_aendern(kasten, {"Muster": ""}) == (kasten, ""))
+    ok("Fakt fehlt", fakten_aendern(fb, {"Muster": "Karo"})[1] and fakten_aendern(fb, {"Muster": "Karo"})[0] == fb and fakten_aendern(kasten, {"Muster": "Karo"})[1])
+    ok("letzte Zeile weg = Block weg", fakten_aendern(fb, {"Gewicht": "", "Material": ""}) == (kasten, ""))
+    ok("Fakt mit Sonderzeichen", fakten_aendern(fb, {"Material": "Holz & Metall"})[0].count("Holz &amp; Metall") == 1)
+    tb = '<div class="ls-produktdetails"><table><tr>\n<th style="a">Farbe</th>\n<td style="b">Rot</td>\n</tr><tr><th>Akku</th><td>5 mAh</td></tr></table></div>'
+    ok("Fakt in Tabelle", fakten_aendern(tb, {"Farbe": "Blau", "Akku": ""})[0] == tb.replace("Rot", "Blau").replace("<tr><th>Akku</th><td>5 mAh</td></tr>", ""))
+    ok("Fakt mit neuem Kopf", neuer_text("<p>Alt</p>" + fb, {"kopf": "Neu.", "fakten": {"Material": "Keramik"}}) == ("<p>Neu.</p>\n" + fb.replace("Glas", "Keramik"), ""))
+    ok("Fakt zweiter Lauf", neuer_text("<p>Neu.</p>\n" + fb.replace("Glas", "Keramik"), {"kopf": "Neu.", "fakten": {"Material": "Keramik"}})[0] == "<p>Neu.</p>\n" + fb.replace("Glas", "Keramik"))
+    ok("Material im Kopf bleibt unberührt", "<li><strong>Material:</strong> Glas</li>" in neuer_text("<ul><li><strong>Material:</strong> Glas</li></ul>" + fb, {"fakten": {"Material": "Keramik"}})[0])
     ok("Prüfung", pruefe({"titel": "x" * 71}) and pruefe({"seo_titel": "x" * 56}) and pruefe({"seo_text": "x" * 161}) and pruefe({"kopf": "Mit Straß"}) and pruefe({"kopf": "Gut – und schön"}) and pruefe({"kopf": "Ideal für dich"}) and not pruefe({"titel": "Gut", "kopf": "10–20 Werktage", "seo_titel": "Gut", "seo_text": "Gut"}))
     S = {"1": {"id": "gid://shopify/Product/1", "title": "Alt", "status": "ACTIVE", "tags": [], "descriptionHtml": "<p>Alt</p>" + kasten, "seo": {"title": "A", "description": "B"}},
          "2": {"id": "gid://shopify/Product/2", "title": "Alt", "status": "ACTIVE", "tags": ["x-nicht-live"], "descriptionHtml": "", "seo": {"title": "A", "description": "B"}}}

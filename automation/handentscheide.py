@@ -45,8 +45,8 @@ def plan(p, z, offen=()):
             return "halt", "Tag muss auf -nicht-live enden"
         return ("entwurf", z["entwurf"]) if p["status"] == "ACTIVE" else ("schon", p["status"])
     V = p["variants"]["nodes"]; werte = set(z.get("weg") or [])
-    if "bilder_weg" in z:
-        M = [m["id"] for m in (p.get("media") or {}).get("nodes") or []]; will = {str(b) for b in z["bilder_weg"]}; nr = lambda m: m.split("/")[-1]
+    if z.get("bilder_weg") or z.get("erstes"):                                            # «erstes» allein galt bis 28.12.2026 still als «schon» (150 Hauptbilder nicht gesetzt)
+        M = [m["id"] for m in (p.get("media") or {}).get("nodes") or []]; will = {str(b) for b in z.get("bilder_weg") or []}; nr = lambda m: m.split("/")[-1]
         x = [m for m in M if nr(m) in will]; erstes = next((m for m in M if nr(m) == str(z.get("erstes"))), None)
         if z.get("erstes") and (not erstes or erstes in x):
             return "halt", "Hauptbild «erstes» fehlt in der Galerie oder soll selbst weg"
@@ -57,6 +57,8 @@ def plan(p, z, offen=()):
         if set(x) & {m["id"] for v in V for m in v["media"]["nodes"]}:
             return "halt", "Bild gehört zu einer Ausführung → zuerst die Ausführung klären"
         return "bilder", {"bilder": x, "urls": [m.get("image", {}).get("url") for m in p["media"]["nodes"] if m["id"] in x], "erstes": erstes, "rest": len(M) - len(x)}
+    if not werte:
+        return "halt", "Zeile ohne Auftrag (entwurf, weg, bilder_weg oder erstes)"
     x = [v for v in V if any(o["value"] in werte for o in v["selectedOptions"]) or " / ".join(o["value"] for o in v["selectedOptions"]) in werte]
     if not x:
         return "schon", "keine der Ausführungen mehr da"
@@ -81,7 +83,7 @@ def lauf(faelle, gql, offene, entwurf, scharf, sicher, melde=print, warte=time.s
         if not scharf or was in ("schon", "halt"):
             continue
         ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        sicher({"t": ts, "id": p["id"], "titel": p["title"], "grund": z["grund"], "was": was, "tags": p["tags"], "varianten": e["varianten"] if was == "weg" else None, **({"bilder": list(zip(e["bilder"], e["urls"]))} if was == "bilder" else {})})
+        sicher({"t": ts, "id": p["id"], "titel": p["title"], "grund": z["grund"], "was": was, "tags": p["tags"], "varianten": e["varianten"] if was == "weg" else None, **({"hauptbild_alt": p["media"]["nodes"][0]["id"]} if was == "bilder" and e["erstes"] else {}), **({"bilder": list(zip(e["bilder"], e["urls"]))} if was == "bilder" else {})})
         if was == "entwurf":
             ok, w = entwurf(gql, p["id"], e)
         elif was == "bilder":
@@ -147,6 +149,9 @@ def selbsttest():
     ok("Bild einer Ausführung hält an", plan(g(9, 2), {"bilder_weg": ["9"]})[0] == "halt")
     ok("Hauptbild fehlt oder soll weg", plan(g(1, 2), {"bilder_weg": ["1"], "erstes": "7"})[0] == "halt" and plan(g(1, 2), {"bilder_weg": ["1"], "erstes": "1"})[0] == "halt")
     ok("Bilder schon weg", plan(g(3), {"bilder_weg": ["1"]})[0] == "schon" and plan(g(3, 4), {"bilder_weg": ["1"], "erstes": "3"})[0] == "schon" and plan(g(4, 3), {"bilder_weg": ["1"], "erstes": "3"})[0] == "bilder")
+    w, e = plan(g(1, 2, 3), {"erstes": "3"})
+    ok("nur neues Hauptbild", w == "bilder" and not e["bilder"] and e["erstes"].endswith("/3") and e["rest"] == 3 and plan(g(3, 1), {"erstes": 3})[0] == "schon")
+    ok("Zeile ohne Auftrag hält an", plan(g(1), {})[0] == "halt" and plan(g(1), {"bilder_weg": []})[0] == "halt")
     Y = {"n": [1, 2, 3], "zaeh": 0}
 
     def gql2(q, x):
