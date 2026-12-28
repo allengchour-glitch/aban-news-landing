@@ -1,53 +1,157 @@
-# Auswahl nachrüsten — scharf 2026-12-28 02:20 UTC
+# Auswahl nachrüsten — scharf 2026-12-28 03:38 UTC
 
-umgebaut: 5 · MANUELL: 41 · Fehler: 0
+umgebaut: 10 · MANUELL: 145 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Glanzende Stola aus Satin (`glanzende-stola-aus-satin-229440`): hat inzwischen mehrere Varianten
-- Karierte Damenstola mit Fransen (`karierte-damenstola-mit-fransen-921472`): hat inzwischen mehrere Varianten
-- Plüsch-Mütze mit dickem Winter-Schal-Set (`plusch-bonnet-mit-dickem-winter-schal-set-206464`): hat inzwischen mehrere Varianten
-- Künstliche Wimpern mit flacher Basis (`kunstliche-wimpern-mit-flacher-basis-472576`): Ausführung-Auswahl, aber Variantenbilder nicht unterscheidbar
-- Gehäuse-Lichtblende für Netzteilabdeckung (`gehause-lichtblende-fur-netzteilabdeckung-734784`): Ausführung-Auswahl, aber Variantenbilder nicht unterscheidbar
-- Lange Röhre mit Tierpfote – Katzen-Spielzeug (`lange-rohre-mit-tierpfote-katzen-spielzeug-601000`): hat inzwischen mehrere Varianten
-- Thermosbecher aus Edelstahl mit Bambus, 500 ml (`thermosbecher-aus-edelstahl-mit-bambus-500-ml-155584`): hat inzwischen mehrere Varianten
-- Herren Radhose für Mountainbike (`herren-radhose-fur-mountainbike-533184`): hat inzwischen mehrere Varianten
-- Keramikbecher in Kühlschrankform mit Strohhalm (`keramikbecher-in-kuhlschrankform-mit-strohhalm-623200`): hat inzwischen mehrere Varianten
-- Trinkflasche 1500 ml (`trinkflasche-1500-ml-083904`): hat inzwischen mehrere Varianten
-- Trinkflasche mit Naturkristallen (`trinkflasche-mit-naturkristallen-e9fac1`): hat inzwischen mehrere Varianten
-- Manuelle Kaffeemühle (`manuelle-kaffeemuhle-941248`): hat inzwischen mehrere Varianten
-- Futterlöffel für Katzenleckerlis aus Kunststoff (`futterloffel-fur-katzenleckerlis-aus-kunststof-823168`): hat inzwischen mehrere Varianten
-- Trekkingstock Carbonfaser – matte schwarz (`trekkingstock-carbonfaser-matte-schwarz-3974d4`): hat inzwischen mehrere Varianten
-- Biss-Hundespielzeug Tumbler verstellbar (`biss-hundespielzeug-tumbler-verstellbar-815488`): hat inzwischen mehrere Varianten
-- Induktions-Feeder mit Doppelbecher für Hunde (`induktions-feeder-mit-doppelbecher-fur-hunde-653632`): hat inzwischen mehrere Varianten
-- Interaktiver Hunde- und Katzenprojektor mit Mausmuster (`interaktiver-hunde-und-katzenprojektor-mit-mau-618500`): hat inzwischen mehrere Varianten
 - Schnabler-Set aus Edelstahl – 6 Stück (`schnabler-set-aus-edelstahl-6-stuck-d68ca7`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis ohne Antwort — HTTP 402: {
   "error": {
     "code": 402,
  
-- Digitale Küchenwaage aus Kunststoff (`digitale-kuchenwaage-aus-kunststoff-992620`): Ausführung-Auswahl, aber Variantenbilder nicht unterscheidbar
-- Kissenbezug aus Seide (`kissenbezug-aus-seide-d4ad98`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 02:12 UTC (stoerung) · Kimi-Guthaben USD 8.00
-- Sofabezug aus Baumwollsamt (`sofabezug-aus-baumwollsamt-669000`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 02:12 UTC (stoerung) · Kimi-Guthaben USD 8.00
-- Sofakissen im Vintage-Stil 45 x 45 cm (`sofakissen-im-vintage-stil-45-x-45-cm-441536`): KI-Übersetzung fehlt/abgelehnt: ['Mocha 45x45cm', 'Tan Fenghua 45x45cm', 'Vertical Beam Coffee 45x45cm', 'Yangmei Tree Milk Tea 45x45cm'] | ['Single Pillowcase', 'Pillow case and pillow core']
-- Notizbuch Zauberer von Oz mit festem Einband (`notizbuch-zauberer-von-oz-mit-festem-einband-613700`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 02:12 UTC (stoerung) · Kimi-Guthaben USD 8.00
-- Kissenbezug mit Quasten 45 x 45 cm (`kissenbezug-mit-quasten-45-x-45-cm-750848`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 02:12 UTC (stoerung) · Kimi-Guthaben USD 8.00
-- Hundegeschirr aus Oxford-Gewebe (`hundegeschirr-aus-oxford-gewebe-623600`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis ohne Antwort — HTTP 402: {
+- Kissenbezug aus Seide (`kissenbezug-aus-seide-d4ad98`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 03:29 UTC (stoerung) · Kimi-Guthaben USD 8.00
+- Notizbuch Zauberer von Oz mit festem Einband (`notizbuch-zauberer-von-oz-mit-festem-einband-613700`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 03:29 UTC (stoerung) · Kimi-Guthaben USD 8.00
+- Kissenbezug mit Quasten 45 x 45 cm (`kissenbezug-mit-quasten-45-x-45-cm-750848`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 03:29 UTC (stoerung) · Kimi-Guthaben USD 8.00
+- Kilim-Handgewebte Kissenhülle – Amerikanischer Landhausstil (`kilim-handgewebte-kissenhulle-amerikanischer-l-332032`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 03:29 UTC (stoerung) · Kimi-Guthaben USD 8.00
+- Acryl-Graffiti-Stift-Set (`acryl-graffiti-stift-set-530944`): hat inzwischen mehrere Varianten
+- Griffschlauch 6er-Pack – 10 mm bis 20 mm (`griffschlauch-6er-pack-10-mm-bis-20-mm-607000`): hat inzwischen mehrere Varianten
+- Vintage Kilim Geometrisches Kissenbezug Extra Large (`vintage-kilim-geometrisches-kissenbezug-extra-606800`): hat inzwischen mehrere Varianten
+- Pastorale Blumen-Studenten-Stiftbeutel (`pastorale-blumen-studenten-stiftbeutel-541056`): hat inzwischen mehrere Varianten
+- RGB-LED-Grafikkartenhalter mit Lichtleiste (`rgb-led-grafikkartenhalter-mit-lichtleiste-974336`): hat inzwischen mehrere Varianten
+- Touchscreen-Stift für iPhone & iPad (`touchscreen-stift-fur-iphone-ipad-682688`): hat inzwischen mehrere Varianten
+- Büro- und Schreibset mit Holzstift (`buro-und-schreibset-mit-holzstift-339651`): hat inzwischen mehrere Varianten
+- Notizbuch mit Soft-Leder-Cover, 416 Seiten (`notizbuch-mit-soft-leder-cover-416-seiten-931264`): nicht mehr aktiv
+- 12-Farben-Stift mit Doppelkopf – Set (`12-farben-stift-mit-doppelkopf-set-009408`): hat inzwischen mehrere Varianten
+- Retro-Stamp Ring aus 304 Edelstahl (`retro-stamp-ring-aus-304-edelstahl-662200`): hat inzwischen mehrere Varianten
+- Herzpendant-Set für Paare – Kette & Ring (`herzpendant-set-fur-paare-kette-ring-666900`): hat inzwischen mehrere Varianten
+- Rutschfeste, fleckenresistente Küchenmatte (`rutschfeste-fleckenresistente-kuchenmatte-638300`): Preisspreizung > 4× (2.65–12.5)
+- Americanischer Weihnachtsmann Rundteppich 120×120 cm (`americanischer-weihnachtsmann-rundteppich-120-620400`): Titel nennt nur «120×120 cm» (Grösse: ['100×100 cm', '120×120 cm', '140×140 cm', '160×160 cm']) → Titel prüfen (Mensch)
+- Weihnachtskissenbezug mit Elch- und Schneeflockenmuster (`weihnachtskissenbezug-mit-elch-und-schneeflock-662300`): hat inzwischen mehrere Varianten
+- Englisches Bilderbuch aus Karton für Kinder (`englisches-bilderbuch-aus-karton-fur-kinder-979968`): hat inzwischen mehrere Varianten
+- DIY 3D-Druckstift mit Federmechanismus (`diy-3d-druckstift-mit-federmechanismus-770514`): nicht mehr aktiv
+- Federmäppchen aus Baumwolle und Leinen (`federmappchen-aus-baumwolle-und-leinen-126016`): hat inzwischen mehrere Varianten
+- Heringechenille Sofa-Bezug – Katzenresistent (`heringechenille-sofa-bezug-katzenresistent-601900`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis ohne Antwort — HTTP 402: {
   "error": {
     "code": 402,
  
-- Gesticktes Kissenbezug (`gesticktes-kissenbezug-382272`): KI-Übersetzung fehlt/abgelehnt: ['Childlike', 'Elegant Beige', 'Elegant Dark Blue', 'Fanxin Beige']
-- Mutterstützkissen U-Form zum Seitenschlafen (`mutterstutzkissen-u-form-zum-seitenschlafen-626300`): hat inzwischen mehrere Varianten
-- Uhrarmband für iWatch – Transparent Braun (`uhrarmband-fur-iwatch-transparent-braun-605952`): hat inzwischen mehrere Varianten
-- Lendenkissen mit Krone, Plüsch, 56 x 36 cm (`lendenkissen-mit-krone-plusch-56-x-36-cm-980348`): Titel verspricht «56 x», CJ führt 42 Einzelvarianten → Titel prüfen (Mensch)
-- Bauklötze Set Hochzeit 200-400 Teile (`bauklotze-set-hochzeit-200-400-teile-748736`): hat inzwischen mehrere Varianten
-- Hundebike-Anhänger-Leine aus Edelstahl (`hundebike-anhanger-leine-aus-edelstahl-619400`): hat inzwischen mehrere Varianten
-- Thermisches Etikettpapier 50 mm × 40 mm (`thermisches-etikettpapier-50-mm-40-mm-953088`): hat inzwischen mehrere Varianten
-- Schreibfeder mit Metallverpackung – Blau/Schwarz (`schreibfeder-mit-metallverpackung-blau-schwarz-043648`): KI-Übersetzung fehlt/abgelehnt: ['Single black core', 'Single blue core', 'Single 5 black cores', 'Single 5 Blue cores']
-- Mosaik-Puzzle-Set 17 × 8 × 8 cm (`mosaik-puzzle-set-17-8-8-cm-909120`): KI-Übersetzung fehlt/abgelehnt: ['G63 Black Knight', 'G63 Mairui white', 'G63 Mairui black', 'AMG GTR']
-- Cartoon A5 Notizbuch 30 Blatt (`cartoon-a5-notizbuch-30-blatt-596800`): hat inzwischen mehrere Varianten
-- Type-C-Kabel 1,2 m – 100 W PD (`type-c-kabel-1-2-m-100-w-pd-132480`): nicht mehr aktiv
-- Sofa-Herzblatt-chenille Kissenhülle (`sofa-herzblatt-chenille-kissenhulle-161088`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 02:23 UTC (stoerung) · Kimi-Guthaben USD 8.00
-- Acrylmarker-Set 0,9 mm – 8 Farben (`acrylmarker-set-0-9-mm-8-farben-755776`): hat inzwischen mehrere Varianten
-- Bluetooth-Tastatur mit 3-Modus (`bluetooth-tastatur-mit-3-modus-443008`): KI-Übersetzung fehlt/abgelehnt: ['Xinghe Cable', 'Sea And Air Shaft Pro']
-- Handwärmer Tischmatte aus PVC-Leder (`handwarmer-tischmatte-aus-pvc-leder-caaab4`): nicht mehr aktiv
-- Kilim-Handgewebte Kissenhülle – Amerikanischer Landhausstil (`kilim-handgewebte-kissenhulle-amerikanischer-l-332032`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 02:23 UTC (stoerung) · Kimi-Guthaben USD 8.00
+- Drehbares Heftgerät mit 8 Richtungen (`drehbares-heftgerat-mit-8-richtungen-998528`): hat inzwischen mehrere Varianten
+- Mechanische Tastatur mit Beleuchtung (`mechanische-tastatur-mit-beleuchtung-098018`): hat inzwischen mehrere Varianten
+- Chronograph mit Quarzwerk und Lederarmband (`chronograph-mit-quarzwerk-und-lederarmband-490560`): hat inzwischen mehrere Varianten
+- Schlüsselkappe aus Silikon mit Tiermotiv (`schlusselkappe-aus-silikon-mit-tiermotiv-238912`): Motiv-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Quarz-Armbanduhr mit Sonnen- und Mondanzeige (`quarz-armbanduhr-mit-sonnen-und-mondanzeige-623400`): hat inzwischen mehrere Varianten
+- Sport-Shorts mit hohem B (`sport-shorts-mit-hohem-b-258368`): hat inzwischen mehrere Varianten
+- Damen-Sportshorts aus Nylon (`damen-sportshorts-aus-nylon-643976`): Farbe-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Polka-Dot-Velvet-Sitzkissenbezug (`polka-dot-velvet-sitzkissenbezug-660200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 03:40 UTC (stoerung) · Kimi-Guthaben USD 8.00
+- Bambus-gestickter Fan 7" (`bambus-gestickter-fan-7-856960`): hat inzwischen mehrere Varianten
+- Sitzorthese für Aufrechte Haltung (`sitzorthese-fur-aufrechte-haltung-169216`): hat inzwischen mehrere Varianten
+- Kompakter Selfie-Stick mit Stativ und Bluetooth (`kompakter-selfie-stick-mit-stativ-und-bluetoot-327936`): hat inzwischen mehrere Varianten
+- Campingzelt für 2 Personen (`campingzelt-fur-2-personen-7628a8`): hat inzwischen mehrere Varianten
+- Sportshorts für Kampfsport und Training (`sportshorts-fur-kampfsport-und-training-5e80e2`): hat inzwischen mehrere Varianten
+- Titanium Stahlarmband mit Kupfer und Magnet (`titanium-stahlarmband-mit-kupfer-und-magnet-700032`): hat inzwischen mehrere Varianten
+- Laptop- und Tablet-Ständer aus Metall und ABS (`laptop-und-tablet-stander-aus-metall-und-abs-e71cdb`): hat inzwischen mehrere Varianten
+- Faltbare Camping-Aufbewahrungstasche aus Segeltuch (`faltbare-camping-aufbewahrungstasche-aus-segel-205440`): hat inzwischen mehrere Varianten
+- Ski-Rennschutz-Shorts mit Stossschutz (`ski-rennschutz-shorts-mit-stossschutz-9637fd`): hat inzwischen mehrere Varianten
+- Wandbild Kranich und Frau im japanischen Stil (`wandbild-kranich-und-frau-im-japanischen-stil-468352`): hat inzwischen mehrere Varianten
+- Smarte WLAN-Steckdose mit USB-Anschluss (`smarte-wlan-steckdose-mit-usb-anschluss-434304`): SKU ist nicht mehr CJ-<pid> ('CJJY101142602BY') — schon umgestellt?
+- Künstliche 3D-Wimpern · 7 Paare · 7 Stück (`kunstliche-3d-wimpern-7-paare-7-stuck-0dfbb6`): hat inzwischen mehrere Varianten
+- Kurze Sportshorts für Damen (`kurze-sportshorts-fur-damen-064576`): hat inzwischen mehrere Varianten
+- Magnetisches Wimpern-Set mit Eyeliner (`magnetisches-wimpern-set-mit-eyeliner-314496`): hat inzwischen mehrere Varianten
+- Radhose für draussen (`radhose-fur-draussen-acc55d`): hat inzwischen mehrere Varianten
+- Oberfräser-Set aus Hartmetall · 12 Stück (`oberfraser-set-aus-hartmetall-12-stuck-b9739c`): hat inzwischen mehrere Varianten
+- Kompakter USB-C-Hub mit Aluminiumgehäuse (`kompakter-usb-c-hub-mit-aluminiumgehause-fdb6d9`): hat inzwischen mehrere Varianten
+- Faltbare Netz-Hängematte (`faltbare-netz-hangematte-527744`): hat inzwischen mehrere Varianten
+- Magnetische künstliche Wimpern (`magnetische-kunstliche-wimpern-e69977`): hat inzwischen mehrere Varianten
+- Toilettenhocker aus Kunststoff (`toilettenhocker-aus-kunststoff-037568`): hat inzwischen mehrere Varianten
+- LED-Handbrause mit Temperaturanzeige (`led-handbrause-mit-temperaturanzeige-996224`): hat inzwischen mehrere Varianten
+- Magnetische Wimpern mit Pinzette und Spiegelbox (`magnetische-wimpern-mit-pinzette-und-spiegelbo-c1084c`): hat inzwischen mehrere Varianten
+- Einfüllspritze für schlauchlose Fahrradreifen (`einfullspritze-fur-schlauchlose-fahrradreifen-353600`): hat inzwischen mehrere Varianten
+- Elektrische Fussmassagematte mit EMS (`elektrische-fussmassagematte-mit-ems-950336`): hat inzwischen mehrere Varianten
+- Rutschfeste Yogamatte aus Gummi (`rutschfeste-yogamatte-aus-gummi-9d5280`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 03:40 UTC (stoerung) · Kimi-Guthaben USD 8.00
+- Kopflupe mit Licht und Acryllinsen (`kopflupe-mit-licht-und-acryllinsen-c90427`): hat inzwischen mehrere Varianten
+- Gegengewichtstasche für Helme (`gegengewichtstasche-fur-helme-188096`): hat inzwischen mehrere Varianten
+- Lippenstift Matte Little Angel – 3,5 g (`lippenstift-matte-little-angel-3-5-g-367936`): hat inzwischen mehrere Varianten
+- Befüllbare Fitness-Hantel mit Wasser (`befullbare-fitness-hantel-mit-wasser-009057`): hat inzwischen mehrere Varianten
+- Motorrad-Klemmbausteine Modell (`motorrad-klemmbausteine-modell-948608`): hat inzwischen mehrere Varianten
+- Babyphone mit 4,3-Zoll-Monitor (`babyphone-mit-4-3-zoll-monitor-726976`): SKU ist nicht mehr CJ-<pid> ('CJYD159598202BY') — schon umgestellt?
+- Yoga-Dehnungsgurt mit Türverankerung (`yoga-dehnungsgurt-mit-turverankerung-7c61e9`): hat inzwischen mehrere Varianten
+- Elektronischer Digital-Schieblehrer 0–100 mm (`elektronischer-digital-schieblehrer-0-100-mm-336640`): hat inzwischen mehrere Varianten
+- Fitness-Fussgelenkband mit Neoprenpolster (`fitness-fussgelenkband-mit-neoprenpolster-398848`): hat inzwischen mehrere Varianten
+- Elektrische Sprungseil mit Zähler (`elektrische-sprungseil-mit-zahler-d78a8a`): hat inzwischen mehrere Varianten
+- Automatik-Schirm 8 Rippen 210T (`automatik-schirm-8-rippen-210t-054464`): hat inzwischen mehrere Varianten
+- USB-Air Cooler mit Wasserbehälter (`usb-air-cooler-mit-wasserbehalter-207680`): hat inzwischen mehrere Varianten
+- Feuchtigkeitsspendender Jelly-Lippenstift (`feuchtigkeitsspendender-jelly-lippenstift-0db878`): hat inzwischen mehrere Varianten
+- LED-Basketballkorbleuchte mit Treffererkennung (`led-basketballkorbleuchte-mit-treffererkennung-22f4b2`): hat inzwischen mehrere Varianten
+- Klebstift 20 W mit 100–240 V (`klebstift-20-w-mit-100-240-v-ade92e`): SKU ist nicht mehr CJ-<pid> ('CJJZGJSD00611-EU') — schon umgestellt?
+- Lipgloss mit Spiegel – rot (`lipgloss-mit-spiegel-rot-756992`): hat inzwischen mehrere Varianten
+- Boxing Trainingsgürtel (`boxing-trainingsgurtel-5f7323`): hat inzwischen mehrere Varianten
+- Mittelalterlicher Mönch-Kostüm (`mittelalterlicher-monch-kostum-253952`): hat inzwischen mehrere Varianten
+- Leuchtender Reflektierender Basketball Grösse 7 (`leuchtender-reflektierender-basketball-grosse-711778`): hat inzwischen mehrere Varianten
+- Mini Taschenregenschirm (`mini-taschenregenschirm-c25105`): hat inzwischen mehrere Varianten
+- Drehschleife mit Doppelpedal (`drehschleife-mit-doppelpedal-412608`): hat inzwischen mehrere Varianten
+- Air Cushion BB-Creme – 2,5 g (`air-cushion-bb-creme-2-5-g-986368`): hat inzwischen mehrere Varianten
+- Garten-Bandring für Pflanzenbefestigung (`garten-bandring-fur-pflanzenbefestigung-663680`): hat inzwischen mehrere Varianten
+- Beadengarn Satin A-Linien Abendkleid (`beadengarn-satin-a-linien-abendkleid-752256`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Smart Rope zum Zählen von Sprüngen (`smart-rope-zum-zahlen-von-sprungen-a5ace9`): hat inzwischen mehrere Varianten
+- Badminton-Trainingsanzug mit Schnelltrocknung (`badminton-trainingsanzug-mit-schnelltrocknung-419200`): hat inzwischen mehrere Varianten
+- High Waist Running Set – Top & Hose (`high-waist-running-set-top-hose-185728`): hat inzwischen mehrere Varianten
+- Edelstahl-Sechskant-Innensechskantschraube (`edelstahl-sechskant-innensechskantschraube-168896`): hat inzwischen mehrere Varianten
+- Weihnachtsburg Musikbox Bausatz – über 800 Teile (`weihnachtsburg-musikbox-bausatz-uber-800-teile-462208`): hat inzwischen mehrere Varianten
+- Karbide-Lochbohrer für Handbohrer (`karbide-lochbohrer-fur-handbohrer-f08ac5`): hat inzwischen mehrere Varianten
+- Mattes Lippen-Glanz-Flüssig 2 g (`mattes-lippen-glanz-flussig-2-g-003328`): hat inzwischen mehrere Varianten
+- Kleine Bausteine Mini-Puzzle für Kinder (`kleine-bausteine-mini-puzzle-fur-kinder-b93d5f`): hat inzwischen mehrere Varianten
+- Zahnpasta-Dispenser aus Polypropylen (`zahnpasta-dispenser-aus-polypropylen-730944`): hat inzwischen mehrere Varianten
+- Fünfspaltige Bausteine aus Kiefernholz (`funfspaltige-bausteine-aus-kiefernholz-9128a7`): hat inzwischen mehrere Varianten
+- Mini-Thermoprintern mit Bluetooth (`mini-thermoprintern-mit-bluetooth-588160`): hat inzwischen mehrere Varianten
+- Plastik-Kernreduktion PVC-Rohrverbindung (`plastik-kernreduktion-pvc-rohrverbindung-170368`): hat inzwischen mehrere Varianten
+- Rindsleder-Board Schuhe Herren (`rindsleder-board-schuhe-herren-624704`): hat inzwischen mehrere Varianten
+- Ski-Goggles Outdoor Sport Klettergoggles (`ski-goggles-outdoor-sport-klettergoggles-604032`): hat inzwischen mehrere Varianten
+- Männlicher Casual-Anzug – langärmlig, atmungsaktiv (`mannlicher-casual-anzug-langarmlig-atmungsakti-850afd`): hat inzwischen mehrere Varianten
+- 18-Zoll-Farbroller mit variabler Borstenlänge (`18-zoll-farbroller-mit-variabler-borstenlange-731712`): hat inzwischen mehrere Varianten
+- Eyebrow Enhancer Serum für vollere Augenbrauen (`eyebrow-enhancer-serum-fur-vollere-augenbrauen-75fa26`): hat inzwischen mehrere Varianten
+- Kabelloser elektrischer Rührbesen – Mixer (`kabelloser-elektrischer-ruhrbesen-mixer-629696`): hat inzwischen mehrere Varianten
+- Aluminiumprofil 7″/12″ Dreiecksschablone 90°/45° (`aluminiumprofil-7-12-dreiecksschablone-90-45-38653e`): hat inzwischen mehrere Varianten
+- Rote und schwarze Leder-Oxford-Schuhe (`rote-und-schwarze-leder-oxford-schuhe-054016`): hat inzwischen mehrere Varianten
+- Türstopper mit blinkendem Einbruchalarm (`turstopper-mit-blinkendem-einbruchalarm-469056`): hat inzwischen mehrere Varianten
+- Elektrischer Haarschlag-Stylinggerät mit 2/3 Temperatur (`elektrischer-haarschlag-stylinggerat-mit-2-3-t-601000`): hat inzwischen mehrere Varianten
+- Weisses Damen-Sneaker, flache Sohle (`weisses-damen-sneaker-flache-sohle-767680`): hat inzwischen mehrere Varianten
+- Lammwollplaid-Decke 100x140 cm (`lammwollplaid-decke-100x140-cm-705472`): hat inzwischen mehrere Varianten
+- Headset-Ständer mit RGB-Beleuchtung (`headset-stander-mit-rgb-beleuchtung-463808`): hat inzwischen mehrere Varianten
+- Springseil mit Zählfunktion und Schweissgürtel (`springseil-mit-zahlfunktion-und-schweissgurtel-545472`): hat inzwischen mehrere Varianten
+- Automatisches Angel-Float-Set (`automatisches-angel-float-set-e730ff`): hat inzwischen mehrere Varianten
+- Fingerlose Outdoor-Bike-Licht-Handschuhe (`fingerlose-outdoor-bike-licht-handschuhe-548096`): hat inzwischen mehrere Varianten
+- Smart Split Musik-Boxing-Target (`smart-split-musik-boxing-target-601300`): hat inzwischen mehrere Varianten
+- Ratschenschlüssel-Set für Autoreparatur (`ratschenschlussel-set-fur-autoreparatur-617000`): hat inzwischen mehrere Varianten
+- Bluetooth Kopftuch mit Lautsprecher (`bluetooth-kopftuch-mit-lautsprecher-416384`): hat inzwischen mehrere Varianten
+- Schmetterlings-Wandsticker Set – 12 Stück (`schmetterlings-wandsticker-set-12-stuck-693888`): hat inzwischen mehrere Varianten
+- Brustschutz für Boxen und Sanda (`brustschutz-fur-boxen-und-sanda-c36b20`): hat inzwischen mehrere Varianten
+- Sportarmband mit Fingerbuckle – 15-23 cm (`sportarmband-mit-fingerbuckle-15-23-cm-56d633`): hat inzwischen mehrere Varianten
+- Diamantbogen-Lippenstift (`diamantbogen-lippenstift-7b8821`): nicht mehr aktiv
+- Bausteine Grosse Partikel – Set für Kinder 4–6 Jahre (`bausteine-grosse-partikel-set-fur-kinder-4-6-j-381952`): hat inzwischen mehrere Varianten
+- Kabelgebundene Tastatur für Computer und Büro (`kabelgebundene-tastatur-fur-computer-und-buro-488128`): hat inzwischen mehrere Varianten
+- Boxhandschuhe für Training und Wettkampf (`boxhandschuhe-fur-training-und-wettkampf-414727`): hat inzwischen mehrere Varianten
+- Platin-wasserfester, mattes Lippenstift (`platin-wasserfester-mattes-lippenstift-284224`): hat inzwischen mehrere Varianten
+- Mini Luftwinkel-Drehen mit 90° Kopf (`mini-luftwinkel-drehen-mit-90-kopf-836928`): hat inzwischen mehrere Varianten
+- Echtleder Watch-Armband für Apple Watch (`echtleder-watch-armband-fur-apple-watch-593920`): KI-Übersetzung fehlt/abgelehnt: ['Pink', 'Orange', 'Yellow', 'Black'] | ['38mm123 general purpose', '42mm123 general purpose', '40mm456 generation SE', '44mm456 generation SE']
+- Aluminium-Handbohrer mit 10 Mini-Drehtiefen (`aluminium-handbohrer-mit-10-mini-drehtiefen-a1075d`): hat inzwischen mehrere Varianten
+- Leisure Sneaker aus Leder – Herren (`leisure-sneaker-aus-leder-herren-045312`): hat inzwischen mehrere Varianten
+- Kondensatorfreies Springseil mit Zähler (`kondensatorfreies-springseil-mit-zahler-2ef452`): hat inzwischen mehrere Varianten
+- Treppenmassstab aus Edelstahl (`treppenmassstab-aus-edelstahl-608400`): hat inzwischen mehrere Varianten
+- Fünfseitige Sublimation Keycap – 137 Stück (`funfseitige-sublimation-keycap-137-stuck-748224`): hat inzwischen mehrere Varianten
+- Makeup-Set mit 8-Farben-Palette (`makeup-set-mit-8-farben-palette-405952`): hat inzwischen mehrere Varianten
+- Geldbörse aus Leder mit Kartenhalter – Crazy Horse (`geldborse-aus-leder-mit-kartenhalter-crazy-hor-763904`): hat inzwischen mehrere Varianten
+- 8-in-1 Multifunktionaler Steckschlüssel (`8-in-1-multifunktionaler-steckschlussel-a5eb2e`): hat inzwischen mehrere Varianten
+- Kameradschafts-Sonnenbrille mit Polarisierung (`kameradschafts-sonnenbrille-mit-polarisierung-ee810c`): hat inzwischen mehrere Varianten
+- Outdoor-Rucksack 40 L – Wandern & Sport (`outdoor-rucksack-40-l-wandern-sport-180416`): hat inzwischen mehrere Varianten
+- Auto-Feed für Haustiere – 2,7 L (`auto-feed-fur-haustiere-2-7-l-504960`): hat inzwischen mehrere Varianten
+- Rotierende Aufbewahrungsbox (`rotierende-aufbewahrungsbox-448128`): hat inzwischen mehrere Varianten
+- Boxhandschuhe aus PU (`boxhandschuhe-aus-pu-437ecd`): hat inzwischen mehrere Varianten
+- Lippenglasur mit Spiegeleffekt (`lippenglasur-mit-spiegeleffekt-202688`): hat inzwischen mehrere Varianten
+- Mini-Laufband für Zuhause (`mini-laufband-fur-zuhause-611000`): hat inzwischen mehrere Varianten
+- Sportbekleidungsset elastisch (`sportbekleidungsset-elastisch-e783f7`): hat inzwischen mehrere Varianten
+- Gymnastikstab für Schultern und Rücken (`gymnastikstab-fur-schultern-und-rucken-766208`): hat inzwischen mehrere Varianten
+- Eiswürfelform aus Silikon mit Deckel (`eiswurfelform-aus-silikon-mit-deckel-130304`): hat inzwischen mehrere Varianten
+- Trinkbrunnen fuer Katzen (`trinkbrunnen-fuer-katzen-998848`): hat inzwischen mehrere Varianten
+- Feuchtigkeitsspendender Lippenstift mit Perlmuttglanz (`feuchtigkeitsspendender-lippenstift-mit-perlmu-172096`): hat inzwischen mehrere Varianten
+- Elektrisches Kässeli mit Gesichtsmotiv (`elektrisches-kasseli-mit-gesichtsmotiv-338584`): hat inzwischen mehrere Varianten
+- Strandkleid aus Strick (`strandkleid-aus-strick-671040`): hat inzwischen mehrere Varianten
+- Lauf-Gürteltasche für Mobiltelefone (`lauf-gurteltasche-fur-mobiltelefone-618810`): hat inzwischen mehrere Varianten
+- Yogamatte aus TPE 183 x 61 cm (8 mm) (`yogamatte-aus-tpe-183-x-61-cm-8-mm-517184`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini gratis gesperrt bis 03:40 UTC (stoerung) · Kimi-Guthaben USD 8.00

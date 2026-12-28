@@ -5825,3 +5825,4 @@
 16816113123719	Variante:2:2+ki	2026-12-28	stationares-3g-mobilfunktelefon-ets-6688-23ab39
 16815822995847	Farbe:5:5+ki	2026-12-28	herrenuhr-mit-quarzuhrwerk-und-armband-728320
 16815741010311	Ausführung:15:15+ki	2026-12-28	camping-schlafsack-aus-baumwolle-601500
+16815227175303	Farbe:3+Ausführung:4:12+ki	2026-12-28	mini-stahl-kaufwagen-mit-klappfunktion-696192
