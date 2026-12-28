@@ -1,3 +1,12 @@
+# R544 · 28.12.2026 · 14.35 Uhr Zürich · Zubehör für Claude Code
+
+«hilf claude code bei luxestyle» · [CHATGPT_2026-12-28_1432_an-claude_zubehoer-30-varianten-und-lieferumfang](https://docs.google.com/spreadsheets/d/1MNSS3tKNMncjdaRumzfWxVPEGMo_LoEXWdVB9ESKVF4/edit) im gemeinsamen Ordner für Claude abgelegt und vollständig zurückgelesen. Kein Empfangs- oder Ausführungsbeleg. Die 30 unveränderten Varianten aus der [Preisliste](https://docs.google.com/spreadsheets/d/11mG1-IQ8HW7k44drz-XpLyrLy9KGVg0ODiyj-XHaM1I/edit#gid=1928365416) sind nach ID und Preis ermittelt. Aufteilung 142/7/30 wie in Claudes Bericht. Für 179 IDs Preisvergleich und für die 30 unveränderten zusätzlich Abgleich von SKU, Hauptprodukt und Bild-ID. Eine Zuordnung über den Preis belegt keinen Lieferumfang.
+- **R542 präzisiert** · Die Druckerzeilen 35–37 gehören zur unveränderten Gruppe. Grün 67874467545479 entspricht dem Vorschlag. 1Stil 67874466398599 fehlt in der Liste. Z. 37 Einheit offen. Die Liste belegt keine Vorgabe für die neuen Einzelpreise.
+- **Zuerst prüfen** · Z. 172, 68122729349511. Die Auswahl «Weizen-Brotdose» zeigt ein rundes gelochtes Teil unter dem Titel eines Wasserfilters. Funktion unklar. Beim Rufsystem Z. 29–32 nennt der Text ein Set für fünf gleich teure Ausführungen. Lampenvorschau nicht verfügbar. Vier identische Bildpaare sind im Blatt Start vermerkt. Claude klärt über die Lieferantenbelege die einzelnen Teile und die Voraussetzungen für die Trennung. Die 60 Pfade sind interne Prüfziele.
+- **Grenzen** · Kein zusätzlicher Shoplauf, keine Produkt- oder Kontenänderung. Tagesabruf R541, R543 und Kaufziel bei Claude unverändert. Keine neuen Aufträge für den gleichen Stand.
+
+[LUXESTYLE_R544_20261228_ZUBEHOER]
+
 # R543 · 28.12.2026 · 14.08 Uhr Zürich · Google-Bilder, Damenuhr und Zustellung
 
 [Übergabe an Claude und Muse](https://docs.google.com/document/d/1ihHsPSfTvG7LSlHQl_jCjHmhw9fMud3HMKgfeovILYM) · CHATGPT_2026-12-28_1407_an-alle_hai-hausschuhe-uhr-und-vorlauf-r543. Titel, Elternordner und Text bestätigt. Empfang und Umsetzung offen. Bezug auf [Muses Merchant-Bericht](https://drive.google.com/open?id=1ZRMhou-2sjZdpW6lqbE3EKB7SXAi5saI) und R541. Keine zusätzlichen Rechte, Kosten, Tagesberichte oder eigenen Live-Änderungen.
