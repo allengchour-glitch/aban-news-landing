@@ -83,6 +83,22 @@ dialog p{color:#c8ccda;line-height:1.4}
 form,.stack{display:grid;gap:12px}
 select,form input{min-height:46px;width:100%}
 #code{text-transform:uppercase;letter-spacing:3px}
+#direct{background:#171b27;border:1px solid var(--line);margin-bottom:18px;padding:14px 18px;border-radius:20px}
+#direct .row{justify-content:space-between;gap:8px}
+#direct strong{display:flex;gap:8px;align-items:center;font-size:18px}
+#direct strong svg{color:var(--lime)}
+#toggleList,#players button,#inbox button:first-child{background:var(--lime);color:#14200a}
+#contacts,#directory,#players,#inbox:not(:empty){display:grid;gap:12px;margin-top:12px}
+#contacts small,#players,#feedback{color:var(--muted)}
+#feedback:not(:empty){padding-top:10px}
+#players{max-height:240px;overflow:auto}
+#direct b,#myName{flex:1;overflow-wrap:anywhere;color:white}
+#direct .gesicht{flex:none;width:38px;height:38px;border-radius:50%;background:#35405e url(/assets/neon-jump/gesichter.webp) 0 0/600% 400%}
+#withCode,#offline{background:none;color:var(--muted)}
+#withCode{border:0}
+#inbox button{padding:0 10px;font-size:14px}
+#inbox:not(:empty){border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:380px){#direct{padding:12px}#direct strong{font-size:16px}#direct button{padding:0 9px}}
 #room{background:#181e2c;border-radius:24px;padding:20px;border:1px solid var(--line);margin-top:6px}
 #room .row{justify-content:space-between}
 #status{margin:14px 0;line-height:1.45}
@@ -124,6 +140,25 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 </header>
 <main>
 <div id="searchBox" hidden><input id="query" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"></div>
+<section id="direct" aria-label="Direkte Spielanfrage">
+ <div class="row"><strong><i data-icon="people"></i> Zu zweit spielen</strong><button id="toggleList" aria-expanded="false" aria-controls="contacts">Anfragen</button></div>
+ <div id="inbox" aria-live="polite"></div>
+ <div id="contacts" hidden>
+  <form id="goOnline">
+   <label for="alias">Dein Spitzname</label>
+   <input id="alias" required maxlength="14" autocomplete="nickname" placeholder="Spitzname">
+   <small>Dein Spitzname ist für andere in der Arcade sichtbar, bis du offline gehst. Nutze keinen echten Namen.</small>
+   <button class="primary">Online gehen</button>
+  </form>
+  <div id="directory" hidden>
+   <div class="row"><span id="myName"></span><button id="offline">Offline gehen</button></div>
+   <div class="row"><input id="who" type="search" placeholder="Mitspieler suchen" aria-label="Mitspieler suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
+   <div id="players"></div>
+  </div>
+  <button id="withCode">Mit Raumcode spielen</button>
+ </div>
+ <div id="feedback" role="status"></div>
+</section>
 <section id="room" hidden aria-label="Gemeinsamer Spielraum">
 <div class="row"><button id="invite" title="Code kopieren"></button><button id="endRoom">Raum verlassen</button></div>
 <p id="status" role="status"></p>
@@ -140,7 +175,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <div id="slides" class="row"><div id="dots"></div><button class="round" id="prev" aria-label="Vorheriges Spiel">❮</button><button class="round" id="next" aria-label="Nächstes Spiel">❯</button></div>
 </section>
 <a id="resume" hidden></a>
-<button id="quickRoom" style="margin-top:18px;width:100%;color:#cbff57"><i data-icon="people"></i>Spielraum erstellen oder beitreten</button>
+<button id="quickRoom" style="margin-top:18px;width:100%;color:#cbff57"><i data-icon="people"></i>Mitspieler anfragen oder Raum öffnen</button>
 <nav id="filters" aria-label="Spiele filtern"></nav>
 <div class="row"><h2><span id="heading">Alle Spiele</span> <span id="count"></span></h2><button id="random"><i data-icon="shuffle"></i>Zufallsspiel</button></div>
 <section id="grid" aria-label="Spiele"></section>
@@ -148,6 +183,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 </main>
 <footer><a href="/spiele">← Alle AbanNews-Spiele</a><button id="installBtn" hidden>App installieren</button><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
+<script src="/js/arcade-presence.js?v=13"></script>
 <script src="/js/arcade.js?v=2812"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
@@ -335,6 +371,9 @@ function gemeinsam(g){
 function leave(){
  const previous=session;
  session=null;
+ clearTimeout(deadline);
+ request=null;
+ $('direct').hidden=false;
  clearInterval(ticker);
  wechsel?.dispose();
  wechsel=null;
@@ -344,23 +383,32 @@ function leave(){
  $('log').replaceChildren();
  $('message').value='';
  $('friends').querySelector('span').textContent='Spielraum';
+ postfach();showPeople();
  render();
 }
 $('endRoom').onclick=leave;
 window.addEventListener('pagehide',()=>{if(session)leave()});
 $('quickRoom').onclick=$('friends').onclick=()=>{
  if(session)return $('room').scrollIntoView({block:'center'});
- openBox(`<h2>Zu zweit spielen</h2><p>Erstellt einen Raum und gebt den Code einmal auf dem zweiten Handy ein. Danach könnt ihr beide Spiele auswählen und wechseln.</p>
+ listOpen(true);
+ $('direct').scrollIntoView({block:'start'});
+};
+$('withCode').onclick=()=>{
+ openBox(`<h2>Mit Code spielen</h2><p>Erstellt einen Raum und gebt den Code einmal auf dem zweiten Handy ein. Danach könnt ihr beide Spiele auswählen und wechseln.</p>
  <button class="primary" style="width:100%" id="host">Raum erstellen</button>
  <h3>Du hast einen Code?</h3><form class="row" id="join"><input required id="code" aria-label="Raumcode" placeholder="ABCD" pattern="[a-zA-Z]{4}" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Beitreten</button></form>
  <p>Teile den Code nur mit Freunden. Dein Spitzname ist im Raum sichtbar. Die Verbindung läuft über PeerJS und WebRTC.</p>`);
  $('host').onclick=()=>connect();
  $('join').onsubmit=e=>{e.preventDefault();connect($('code').value.toUpperCase())};
 };
-function connect(code){
- const s=session=code?MP.join('abanabend2',code):MP.host('abanabend2');
- const self=nickname()||(code?'Gast':'Gastgeber');
- let other='Mitspieler';
+function connect(code,direct){
+ const basis=direct?'abanpaar-'+direct.raum:'abanabend2';
+ const s=session=direct
+   ? (direct.gast?MP.join(basis,'DUEL'):MP._hostFixed(basis,'DUEL'))
+   : (code?MP.join(basis,code):MP.host(basis));
+ $('direct').hidden=true;
+ const self=(direct&&online.spielname)||nickname()||(code?'Gast':'Gastgeber');
+ let other=direct?.name||'Mitspieler';
  $('modal').close();
  $('room').hidden=false;
  $('quickRoom').hidden=true;
@@ -368,7 +416,7 @@ function connect(code){
  render();
  $('room').scrollIntoView({block:'start'});
  function refresh(){if(session===s)$('invite').textContent='Code '+s.code}
- refresh();ticker=setInterval(refresh,2000);
+ if(!direct){refresh();ticker=setInterval(refresh,2000)}
  $('invite').onclick=async()=>{
   try{await navigator.clipboard.writeText(s.code);if(session===s)$('invite').textContent='Kopiert ✓'}
   catch{if(session===s)$('invite').textContent=s.code}
@@ -381,9 +429,9 @@ function connect(code){
   if(session!==s)return;
   const ready=s.status==='connected';
   $('chat').hidden=$('pick').hidden=!ready;
-  $('invite').hidden=s.status==='closed';
+  $('invite').hidden=!!direct||s.status==='closed';
   $('status').textContent=ready?'Mit '+other+' verbunden. Wählt ein Spiel. Zum Wechseln im Spiel auf ⇄ tippen.':
-   ({lost:'Verbindung unterbrochen. Wir versuchen es erneut …',closed:'Raum geschlossen. Bitte verlasst den Raum und verbindet euch neu.',waiting:'Teile den Code mit dem zweiten Handy.'})[s.status]||'Verbinde …';
+   ({lost:'Verbindung unterbrochen. Wir versuchen es erneut …',closed:'Raum geschlossen. Bitte verlasst den Raum und verbindet euch neu.',waiting:direct?'Anfrage an '+other+' gesendet. Warte auf Annahme …':'Teile den Code mit dem zweiten Handy.'})[s.status]||'Verbinde …';
  }
  $('pick').onclick=()=>KoopRaum.auswahl();
  $('chat').onsubmit=e=>{
@@ -400,14 +448,130 @@ function connect(code){
  });
  s.onStatus(status=>{
   if(session!==s)return;
-  if(status==='connected')s.send({type:'hello',name:self});
+  if(status==='connected'){clearTimeout(deadline);s.send({type:'hello',name:self})}
   draw();
  });
  KoopRaum.partner='';
  wechsel=KoopAnbinden(s);
- s.ready.catch(()=>{if(session===s)$('status').textContent='Verbindung fehlgeschlagen. Prüfe den Code und versuche es erneut.'});
+ s.ready.catch(()=>{if(session===s)$('status').textContent=direct?'Verbindung fehlgeschlagen. Verlasse den Raum und frage erneut an.':'Verbindung fehlgeschlagen. Prüfe den Code und versuche es erneut.'});
  draw();
 }
+// Die Spielanfrage nutzt denselben Posteingang wie die Arcade-Startseite.
+const online=window.AbanOnline;
+let request=null,working=false,deadline;
+function feedback(text){$('feedback').textContent=text}
+function listOpen(show){
+ $('contacts').hidden=!show;
+ $('toggleList').setAttribute('aria-expanded',show);
+ $('toggleList').textContent=show?'Schließen':'Anfragen';
+ if(show){
+  $('alias').value=nickname();
+  online.auffrischen();
+  showPeople();
+ }
+}
+function personRow(p){
+ const row=document.createElement('div'),name=document.createElement('b');
+ row.className='row';
+ name.textContent=p.name;
+ row.append(online.gesicht(p.bild),name);
+ return row;
+}
+function action(title,fn){
+ const button=document.createElement('button');
+ button.textContent=title;button.disabled=working;
+ button.onclick=async()=>{
+  if(working)return;
+  working=true;button.disabled=true;feedback('');
+  try{await fn()}
+  catch(e){feedback(e.status===429?'Bitte warte kurz und versuche es erneut.':'Nicht gesendet. Prüft, ob ihr beide online seid.')}
+  finally{working=false;showPeople();postfach()}
+ };
+ return button;
+}
+function showPeople(){
+ if(session||$('contacts').hidden)return;
+ $('goOnline').hidden=online.sichtbar;
+ $('directory').hidden=!online.sichtbar;
+ if(!online.sichtbar)return;
+ $('myName').textContent='Online als '+online.spielname;
+ const field=$('players'),filter=$('who').value.toLowerCase().trim();
+ field.replaceChildren();
+ if(online.gestoert){field.textContent='Die Liste ist gerade nicht erreichbar.';return}
+ if(!online.leute){field.textContent='Suche Mitspieler …';return}
+ for(const p of online.leute){
+  if(p.self||!p.name.toLowerCase().includes(filter))continue;
+  const row=personRow(p);
+  row.append(action('Anfragen',()=>online.anfragen(p)));
+  field.append(row);
+ }
+ if(!field.children.length)field.textContent=filter?'Niemand mit diesem Namen online.':'Noch niemand da. Auf dem zweiten Handy ebenfalls online gehen.';
+}
+function postfach(){
+ const area=$('inbox');area.replaceChildren();
+ for(const b of online.post()){
+  if(b.spiel!=='spielraum')continue;
+  if(session){
+   if(request&&!request.gast&&b.von===request.id&&b.raum===request.raum&&session.status!=='connected'){
+    if(b.art==='nein'){leave();feedback(b.name+' hat abgelehnt.');return}
+    if(b.art==='gleich')$('status').textContent=b.name+' kommt gleich.';
+   }
+   continue;
+  }
+  if(b.art!=='einladung'||!/^[0-9a-f]{20}$/.test(b.raum))continue;
+  const row=personRow(b);
+  row.querySelector('b').textContent=b.name+' möchte mit dir spielen';
+  const buttons=document.createElement('div');buttons.className='row';
+  for(const [title,kind] of [['Annehmen','ja'],['Ablehnen','nein']]){
+   buttons.append(action(title,async()=>{
+    if(!await online.antworte(b.id,kind))throw Error();
+   }));
+  }
+  buttons.append(action('Stumm',()=>online.stumm({id:b.von,name:b.name})));
+  area.append(row,buttons);
+ }
+}
+$('goOnline').onsubmit=async e=>{
+ e.preventDefault();
+ const name=$('alias').value.trim();
+ if(!name||/[<>&"'`\p{Cc}\p{Cf}]/u.test(name))return feedback('Bitte wähle einen anderen Spitznamen.');
+ const btn=e.target.querySelector('button');btn.disabled=true;feedback('');
+ try{
+  const data=read('abanProfile');
+  const active=data?.liste?.find(p=>p.id===data.aktiv);
+  await online.anmelden(name,active?.bild||0);
+  AbanArcade.setName(name);profile();showPeople();
+ }catch{feedback('Online-Anmeldung fehlgeschlagen. Prüfe die Verbindung und den Browserspeicher.')}
+ finally{btn.disabled=false}
+};
+$('offline').onclick=async()=>{
+ const data=read('abanProfile');
+ const active=data?.liste?.find(p=>p.id===data.aktiv);
+ if(active){active.online=false;save('abanProfile',data)}
+ await online.abmelden();
+ feedback('Du bist offline.');showPeople();
+};
+$('toggleList').onclick=()=>listOpen($('contacts').hidden);
+$('update').onclick=()=>online.auffrischen();
+$('who').oninput=showPeople;
+addEventListener('arcade-post',postfach);
+addEventListener('arcade-leute',showPeople);
+online.betreten=data=>{
+ if(session||!online.sichtbar||!data||!/^[0-9a-f]{20}$/.test(data.raum)||data.bis<=Date.now())return false;
+ request=data;
+ connect(null,data);
+ deadline=setTimeout(()=>{
+  if(request===data&&session?.status!=='connected'){leave();feedback('Die Anfrage ist abgelaufen.')}
+ },Math.max(0,data.bis-Date.now()));
+ return true;
+};
+try{
+ const start=JSON.parse(sessionStorage.getItem('arcadeDirekt'));
+ sessionStorage.removeItem('arcadeDirekt');
+ if(start&&!online.betreten(start))feedback('Diese Einladung ist nicht mehr gültig.');
+}catch{feedback('Für direkte Anfragen braucht die Arcade Browserspeicher.')}
+if(!session&&(online.sichtbar||location.hash==='#anfragen'))listOpen(true);
+postfach();
 // ===== PWA: Service-Worker + Installieren =====
 (function(){
   if("serviceWorker" in navigator){
