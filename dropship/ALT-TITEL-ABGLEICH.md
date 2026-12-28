@@ -1,35 +1,33 @@
-# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-27 21:47 UTC
+# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-28 21:38 UTC
 
-Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 67262 aktive · Produkte geändert: 819 · Alt-Texte: 6868 · Fehler: 0 · offen für den nächsten Lauf: 8730
+Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 67262 aktive · Produkte geändert: 554 · Alt-Texte: 4811 · Fehler: 0 · offen für den nächsten Lauf: 8181
 
-## anderer titel (809 Produkte)
+## anderer titel (546 Produkte)
 
-- «Rugged Smartwatch X5 – 5 ATM Wasserdicht, GPS, Bluetooth-Calling – Bild 1 | LuxeStyle» → «Robuste Smartwatch X5 mit GPS, 5 ATM und Bluetooth-Anrufen – Bild 1 | LuxeStyle»
-- «Kühlende Sommerdecke – Cool-Feel, atmungsaktiv & waschbar – Bild 1 | LuxeStyle» → «Kühlende Sommerdecke, atmungsaktiv und waschbar – Bild 1 | LuxeStyle»
-- «Polarisierte Sonnenbrille – blendfrei, UV-Schutz, Fashion-Look (Herren) – Bild 1 | LuxeStyle» → «Polarisierte Herren-Sonnenbrille mit UV-Schutz – Bild 1 | LuxeStyle»
-- «Herz-Ring Roségold · Zirkonia verziert – Bild 1 | LuxeStyle» → «Herz-Ring mit Zirkonia, goldfarben – Bild 1 | LuxeStyle»
-- «Mechanische Tastatur mit 104 Tasten, USB-C, Blue Switches – Bild 1 | LuxeStyle» → «Mechanische Tastatur mit 104 Tasten, USB-C, blaue Schalter – Bild 1 | LuxeStyle»
-- «UV Nagellack Set – Glitzer & Uni-Farben – Bild 1 | LuxeStyle» → «UV-Nagellack-Set mit 6 Farben, 20 Farbsets zur Wahl – Bild 1 | LuxeStyle»
-- «Painless Fast Nail Art Extension Set – Bild 1 | LuxeStyle» → «Set zur Nagelverlängerung – Bild 1 | LuxeStyle»
-- «L-förmige Coral Fleece Küchenmatte – Bild 1 | LuxeStyle» → «L-förmige Küchenmatte aus Korallenfleece – Bild 1 | LuxeStyle»
-- «Mikrojet-Reispapier für Kunstreproduktionen – Bild 1 | LuxeStyle» → «Reispapier-Rolle für Kunstdrucke, wasserfest – Bild 1 | LuxeStyle»
-- «Rhinestone-Lotusring im Retro-Stil – Bild 1 | LuxeStyle» → «Lotusring mit Strass im Retro-Stil – Bild 1 | LuxeStyle»
-- «Hip-Hop Uhren-, Armband- & Halsketten-Set – Bild 1 | LuxeStyle» → «Hip-Hop-Set: Uhr, Armband und Kette – Bild 1 | LuxeStyle»
-- «Hollowed-out Casual Chic Minimalist Unisex Watch – Bild 1 | LuxeStyle» → «Unisex-Uhr mit offenem Zifferblatt – Bild 1 | LuxeStyle»
+- «Sporttaschen mit Affen-Motiv für Brust und Schuhe – Bild 6 | LuxeStyle» → «Sporttasche mit Affenmotiv in zwei Ausführungen – Bild 6 | LuxeStyle»
+- «Wellen-Lockenstab mit drei Heizrollen – Bild 4 | LuxeStyle» → «Welleneisen mit drei parallelen Heizstäben – Bild 4 | LuxeStyle»
+- «Gesichtssprüher mit Hochdruck, Schwarz oder Weiss – Bild 4 | LuxeStyle» → «Airbrush für die Gesichtspflege mit Mini-Kompressor – Bild 4 | LuxeStyle»
+- «Sandalen mit Blockabsatz, champagnerfarben – Bild 1 | LuxeStyle» → «Slingback-Ballerinas mit kleinem Blockabsatz – Bild 1 | LuxeStyle»
+- «Rundes, atmungsaktives Sitzkissen aus Memory-Schaum – Bild 1 | LuxeStyle» → «Ring-Sitzkissen aus Memory-Schaum, 45 × 41 cm – Bild 1 | LuxeStyle»
+- «Midikleid im Patchwork-Look, kurzärmlig – Bild 5 | LuxeStyle» → «Midikleid für Damen mit gestreiften Keileinsätzen – Bild 5 | LuxeStyle»
+- «Rundes Sitzkissen in Blütenform – Bild 2 | LuxeStyle» → «Zierkissen in Blütenform, als Schleife oder eckig – Bild 2 | LuxeStyle»
+- «Teller-Set aus Keramik – Bild 2 | LuxeStyle» → «Geschirr-Set aus Keramik mit Tellern und Schalen – Bild 2 | LuxeStyle»
+- «Gesichtscreme mit Retinol – Bild 2 | LuxeStyle» → «Gesichtspflege-Set mit Retinol, 6-teilig – Bild 2 | LuxeStyle»
+- «Nacken- und Schultermassagegerät mit Wärme – Bild 3 | LuxeStyle» → «Rotlicht-Auflage für Nacken und Schultern mit Wärme – Bild 3 | LuxeStyle»
+- «Langes Sommerkleid mit weitem Rock – Bild 1 | LuxeStyle» → «Weites Midikleid mit Zickzackmuster und Knopfleiste – Bild 1 | LuxeStyle»
+- «Gestreiftes Poloshirt – Bild 1 | LuxeStyle» → «Langarmhemd für Herren mit grafischem Linienmuster – Bild 1 | LuxeStyle»
 
-## titel+zusatz (9 Produkte)
+## titel+zusatz (7 Produkte)
 
-- «Geflochtenes Lederarmband mit Totenkopf-Edelstahl – Bild 2 | LuxeStyle» → «Geflochtenes Lederarmband mit Totenkopf – Bild 2 | LuxeStyle»
-- «Mechanische Taschenuhr im Zahnrad-Design, schwarz – Bild 1 | LuxeStyle» → «Mechanische Taschenuhr im Zahnrad-Design – Bild 1 | LuxeStyle»
-- «LED-Hundehalsband Fashion – Bild 1 | LuxeStyle» → «LED-Hundehalsband – Bild 1 | LuxeStyle»
-- «Polo-Shirt Strick Dunkelgrün – Bild 1 | LuxeStyle» → «Polo-Shirt Strick – Bild 1 | LuxeStyle»
-- «Bestickter Kissenbezug aus Baumwolle und Kaschmir – Bild 1 | LuxeStyle» → «Bestickter Kissenbezug aus Baumwolle – Bild 1 | LuxeStyle»
-- «Sofakissenhülle mit Quasten im europäischen Stil – Bild 1 | LuxeStyle» → «Sofakissenhülle mit Quasten – Bild 1 | LuxeStyle»
-- «Herren Sneaker Atmungsaktiv Weiss – Bild 1 | LuxeStyle» → «Herren Sneaker Atmungsaktiv – Bild 1 | LuxeStyle»
-- «Herren-Rucksack in Flechtoptik aus Mikrofaserleder, schwarz – Bild 1 | LuxeStyle» → «Herren-Rucksack in Flechtoptik aus Mikrofaserleder – Bild 1 | LuxeStyle»
-- «Mini-Dampfkochtopf 2L Orange – Bild 1 | LuxeStyle» → «Mini-Dampfkochtopf 2L – Bild 1 | LuxeStyle»
+- «Faltbarer Basketballkorb mit Saugnapf/Haken – Bild 1 | LuxeStyle» → «Faltbarer Basketballkorb mit Saugnapf – Bild 1 | LuxeStyle»
+- «Küchenarmatur ausziehbar, Schwarz – Bild 3 | LuxeStyle» → «Küchenarmatur ausziehbar – Bild 3 | LuxeStyle»
+- «Leder Freizeit-Sneaker Schwarz | LuxeStyle» → «Leder Freizeit-Sneaker | LuxeStyle»
+- «Herren Langarmshirt V-Ausschnitt Weiss | LuxeStyle» → «Herren Langarmshirt V-Ausschnitt | LuxeStyle»
+- «Mechanische Holzuhr mit grauem Armband | LuxeStyle» → «Mechanische Holzuhr | LuxeStyle»
+- «Selbstklebende Wandpolsterung Soft Wrap | LuxeStyle» → «Selbstklebende Wandpolsterung | LuxeStyle»
+- «Halsband für Hunde, Samt, Himmelblau | LuxeStyle» → «Halsband für Hunde, Samt | LuxeStyle»
 
 ## titel gekürzt (1 Produkte)
 
-- «Kinder-Webrahmen – Bild 5 | LuxeStyle» → «Kinder-Webrahmen, weiss, zum Weben von Schals – Bild 5 | LuxeStyle»
+- «Grosse Bausteine | LuxeStyle» → «Grosse Bausteine mit elektrischer Drehscheibe | LuxeStyle»
 
