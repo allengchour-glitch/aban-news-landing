@@ -6102,3 +6102,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Entwurf und Weiterarbeit | [Auswahltexte DE/FR und Variantenbelege](https://docs.google.com/document/d/1XyDunlfKIb03msAvaZ_PbzT6a8cFCJ5CbjghemZvXPQ) für Claude und Muse gespeichert und zurückgelesen. Kaufauftrag und aktive Zeitpläne abgeglichen. | Keine eigene Live-Änderung. Öffentlicher Wechseltest offen. Kein neuer Kaufbeleg. Keine zusätzliche Automation, Bestell- oder Tagesabfrage. |
 
 [LUXESTYLE_R542_20261228_MANUELL]
+
+### 14.08 Uhr Zürich · R543 · Nachmittagslauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Threads und Planung | Shopify, WoopSocial, fünf Konten, vier Kanalobjekte und den Wecker einzeln zurückgelesen. | WoopSocial bestätigt den bestehenden [Wecker-Beitrag](https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh) um 11.00 Uhr. Drei Entwürfe, keine weiteren bestätigten Termine bis 04.01. YouTube fehlt. |
+| Vorlauf | Interne Zeitfenster mit der Halteliste, Medienpfaden, Tonprotokollen und Shopify abgeglichen. | 91 von 92 Fenstern ab 14 Uhr intern belegt. Pinterest 17.10 Uhr intern zurückgezogen, Katzenbrunnen in Shopify Entwurf. Vier TikTok-IDs mit archivierter Zusatzmusik und Originalpegel 0. Metricool nicht autorisiert, externe Termine offen. |
+| Google CH und Kaufweg | Nach Muses Hinweis 30 beanstandete Angebote eingegrenzt, vier einzeln mit Shopify verglichen. Hai-Hausschuhe und Damenuhr in der mobilen Theme-Vorschau geprüft. | 16 Ablehnungen wegen Bildaufdruck bei vier Variantenbildern eines Produkts. FR-Texte fehlen. Uhr startet in Schwarz, Direktlink Grau zeigt Grau für CHF 23.90. Öffentliche Formularprüfung bei Muse offen. |
+| Entwürfe und Übergabe | [Texte, Varianten und Prüfaufträge](https://docs.google.com/document/d/1ihHsPSfTvG7LSlHQl_jCjHmhw9fMud3HMKgfeovILYM) für Claude und Muse abgelegt und zurückgelesen. Materialeingang und Referenz für Cascade geprüft. | DE/FR-Grössenhinweis zur Entscheidung. FR-Einblendungen für denselben Master entworfen. Originale und Rechte fehlen. Keine eigene Live-Änderung. Zum Kaufziel und Versand #1059 kein neuer Beleg von Claude. |
+
+[LUXESTYLE_R543_20261228_NACHMITTAG]
