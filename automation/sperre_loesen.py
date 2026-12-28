@@ -42,6 +42,7 @@ def urteil(v, offen, typ, boden):
     if preis < boden(float(uc)) - 0.01: return 'bleibt', 'Preis deckt die Kosten nicht'
     if not offen: return 'bleibt', 'keine offene Ausführung zum Vergleich'
     t = max(offen, key=lambda x: float(x['price'])); q = preis / float(t['price'])
+    if gramm(v) > GRAMM_MAX: return 'bleibt', f'{gramm(v)/1000:.1f} kg: Fracht frisst den Preis'
     if q <= SPRUNG: return 'frei', f'Preis {q:.2f}× der teuersten offenen'
     if any(k in typ.lower() for k in KLEIDER): return 'bleibt', f'Kleidung/Schuhe mit Preissprung {q:.2f}× (Gewicht bei CJ falsch)'
     if preis > PREIS_MAX or gramm(v) > GRAMM_MAX or q > SPRUNG_SCHWER: return 'bleibt', f'Preissprung {q:.2f}×, CHF {preis:.0f}, {gramm(v)/1000:.1f} kg'
@@ -87,6 +88,7 @@ def selbsttest():
           ('zu teuer', V(431.9, 300, 9000), [V(226.9, 150, 4000)], 'Sport & Outdoor', 'bleibt'),
           ('zu schwer', V(268.9, 200, 11000), [V(126.9, 90, 4600)], 'Sport & Outdoor', 'bleibt'),
           ('Sprung über 4.5', V(168.9, 130, 5850), [V(30.9, 22, 1200)], 'Heimtextilien', 'bleibt'),
+          ('schwer ohne Sprung', V(221.9, 170, 10050), [V(180.9, 140, 8020)], 'Sport & Outdoor', 'bleibt'),
           ('genau 1.8', V(54.0, 40), [V(30.0, 22)], 'Damenmode', 'frei')]
     ok = 0
     for name, v, offen, typ, soll in F_:
@@ -114,6 +116,7 @@ def main():
             n += len(vs)
         print('SPERREN-LÖSEN zurück:', n, 'Ausführungen', '' if scharf else '(Trockenlauf)'); return
     S = aus_protokoll() - ohne_lager(); I = sorted(S)
+    eigene = {z.split('\t')[2] for z in open(BUCH, encoding='utf-8') if z.count('\t') > 3} if os.path.exists(BUCH) else set()
     def stand(b): return gql('query($i:[ID!]!){nodes(ids:$i){... on ProductVariant{id inventoryPolicy inventoryQuantity inventoryItem{tracked} product{id status}}}}', {'i': b})['nodes']
     P = set()
     with F.ThreadPoolExecutor(3) as ex:
@@ -124,7 +127,9 @@ def main():
     with F.ThreadPoolExecutor(3) as ex:
         for r in ex.map(lies, [P[k:k+10] for k in range(0, len(P), 10)]):
             for p in r:
-                V = p['variants']['nodes']; offen = [v for v in V if not gesperrt(v)]; frei = []
+                # Vergleich nur mit Ausführungen, die NIE gesperrt waren: sonst hebt jede Freigabe die Latte, und der nächste Tageslauf gibt die
+                # nächstteurere frei (28.12.: Kettlebell 24 kg für CHF 519.90 kam erst im zweiten Lauf durch).
+                V = p['variants']['nodes']; offen = [v for v in V if not gesperrt(v) and v['id'] not in eigene] or [v for v in V if not gesperrt(v)]; frei = []
                 for v in V:
                     if not gesperrt(v) or v['id'] not in S: continue
                     u, g = urteil(v, offen, p['productType'], boden); st[u] += 1; gruende[(u, g.split(' ')[0] + ' ' + (g.split(' ')[1] if ' ' in g else ''))] += 1
