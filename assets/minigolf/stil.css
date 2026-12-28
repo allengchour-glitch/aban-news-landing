@@ -86,16 +86,10 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 #zugbild b{position:absolute;width:7px;left:-3px;transform-origin:50% 0;background:linear-gradient(#a2f6ff,#ffe259,#ff6d28);border-radius:10px;box-shadow:0 0 0 2px #142333aa}
 #zugbild span{position:absolute;left:-33px;top:-43px;width:66px;text-align:center;padding:7px 0;border-radius:14px;color:#ffe687;background:#0c2d3e}
 @media(orientation:landscape) and (max-height:640px){.raum #feld{right:45%}#sicht{left:10px;right:auto;top:var(--oben)}}
-#stadtblick{position:absolute;top:calc(var(--oben) + 94px);left:11px;padding:7px 11px;min-height:34px;font-size:14px;background:#073934ef}
-.start #stadtblick{top:calc(var(--oben) + 51px);left:8px;font-size:12px}
 #stadtblick[aria-pressed=true]::before{content:'● ';color:#5debb2}
-@media(orientation:landscape) and (max-height:640px){.raum #stadtblick{top:var(--oben);left:118px}}
-@media(max-width:360px){.start #stadtblick{top:calc(var(--oben) + 43px);font-size:11px;min-height:28px}}
 #sicht:not([hidden]){display:flex;align-items:center;background:#fffbef;color:#143f36;border:1px solid #fffce4;box-shadow:0 3px 12px #1e271d36;gap:1px;padding:3px;border-radius:24px;min-height:0}
 #sicht button{padding:6px 10px;min-height:34px;box-shadow:none;color:#17483f;background:transparent;border:0;border-radius:20px;font-weight:800;font-size:14px}
 #sicht button[aria-pressed=true]{background:#12665b;color:white}
-@media(max-width:358px){#sicht button{padding-inline:7px;font-size:13px}#stadtblick{font-size:12px;padding-inline:7px}}
-@media(orientation:landscape) and (max-height:640px){.raum .aktiv #stadtblick{top:calc(var(--oben) + 49px);left:10px}}
 /* Farben und Bedienelemente der Siedlung. */
 .aktiv header .rund,.aktiv #bahn,#stadtblick,#pult{color:#123b34;background:#fffdf3f7;border:1px solid #fff8df;box-shadow:0 3px 12px #29251633}
 .aktiv #bahn small,#tipp{color:#51685b}
@@ -107,3 +101,50 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 #stadtblick[aria-pressed=true]::before{color:#128165}
 #pult #links,#pult #rechts{font:700 23px/1 system-ui}
 @media(max-height:670px) and (orientation:portrait){#sicht:not([hidden]){top:calc(var(--oben) + 87px)}.raum .aktiv #feld{bottom:56px}}
+
+#hilfe{font:700 21px/1 system-ui}
+#optionen #stadtblick{position:static;font-size:16px}
+#punkte span:only-child{display:none}
+@media(max-width:760px),(max-height:640px){
+ #punkte{display:none}
+ .aktiv #bahn{padding:5px 10px;flex:1;max-width:none;min-width:0}
+ #bahn small{letter-spacing:.5px;font-size:11px;white-space:nowrap}
+ .aktiv #bahn strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ header .rund{flex:none}
+ #pult{padding:7px 12px 12px;border-radius:21px}
+ #pult #karte{min-height:40px;white-space:nowrap;flex:none;border-radius:16px;padding:5px 10px}
+ #zug{overflow-wrap:anywhere;line-height:1.12;font-size:16px}
+ #tipp{margin:0;font-weight:600}
+ #steuerung .zeile:first-of-type{height:38px;margin:0 0 2px}
+ #steuerung button{min-width:44px;min-height:46px}
+ #steuerung input{min-height:38px}
+ #sicht button{min-height:38px;min-width:50px;padding:6px 14px}
+ #los{font-size:16px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .raum .aktiv #sicht:not([hidden]){top:calc(var(--oben) + 54px);left:50%;right:auto;transform:translateX(-50%)}
+ #pult{bottom:max(8px,env(safe-area-inset-bottom))}
+ .aktiv header{gap:6px}
+}
+@media(max-width:359px),(orientation:landscape) and (max-height:400px){
+ #pult{padding:5px 8px 9px}
+ #zug{font-size:14px}
+ #steuerung button{min-width:42px;min-height:42px}
+ #steuerung .zeile:first-of-type{height:34px}
+ #pult #karte{font-size:13px;padding:4px 7px}
+ #los{font-size:14px}
+ #sicht button{min-width:43px;padding-inline:8px}
+ .paar button{padding-inline:4px}
+}
+@media(orientation:landscape) and (max-height:640px){
+ .aktiv header,.aktiv #pult{width:45%;right:max(2%,env(safe-area-inset-right));gap:4px}
+ .aktiv #bahn{padding:5px}
+ .aktiv #sicht{left:auto;right:max(2%,env(safe-area-inset-right));top:calc(var(--oben) + 53px);width:45%;max-width:340px}
+ .aktiv #sicht button{flex:1;padding-inline:4px}
+ .aktiv #bahn strong{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:360px){
+ .aktiv #bahn small{font-size:10px;letter-spacing:0}
+ .aktiv #bahn strong{font-size:13px}
+ .aktiv #sicht button{min-height:34px}
+}

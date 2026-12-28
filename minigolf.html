@@ -10,10 +10,10 @@
 <meta property="og:image" content="https://abannews.com/assets/minigolf/dorfplatz.webp">
 <link rel="canonical" href="https://abannews.com/minigolf">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/minigolf/stil.css?v=3">
+<link rel="stylesheet" href="/assets/minigolf/stil.css?v=4">
 <link rel="preload" as="image" href="/assets/minigolf/simulation.webp">
 <script defer src="/js/vendor/three.min.js"></script>
-<script type="module" src="/js/minigolf/start.mjs?v=4"></script>
+<script type="module" src="/js/minigolf/start.mjs?v=5"></script>
 </head>
 <body>
 <main id="spiel" class="start" inert>
@@ -23,9 +23,14 @@
   <div id="logos">aban <em>Arcade</em></div>
   <div id="bahn" hidden><small></small><strong></strong></div>
   <button type="button" class="rund" id="ton" aria-label="Ton" aria-pressed="true">♫</button>
-  <button type="button" class="rund" id="hilfe" aria-label="Spielregeln">?</button>
+  <button type="button" class="rund" id="hilfe" aria-label="Spielmenü" aria-haspopup="dialog">☰</button>
  </header>
- <button type="button" id="stadtblick" hidden>Stadt starten</button>
+ <dialog id="optionen" aria-labelledby="menutitel">
+  <h2 id="menutitel">Spielmenü</h2>
+  <button type="button" id="regeln">So spielst du</button>
+  <button type="button" id="stadtblick" hidden>Stadt starten</button>
+  <form method="dialog"><button class="gold">Zurück</button></form>
+ </dialog>
  <div id="sicht" role="group" aria-label="Kamera" hidden>
   <button type="button" data-blick="stadt" aria-pressed="true">Stadt</button>
   <button type="button" data-blick="person" aria-pressed="false">Person</button>
@@ -36,7 +41,7 @@
   <div id="titel"><span>✦ &nbsp; 18 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
   <div id="auswahl" class="glas">
    <button type="button" id="online" class="gold">Online-Duell <span>↗</span></button>
-   <div class="paar"><button type="button" id="solo">Allein spielen</button><button type="button" id="lokal">2–4 vor Ort</button></div>
+   <div class="paar"><button type="button" id="solo">Allein spielen</button><button type="button" id="lokal">2–4 am Gerät</button></div>
    <p id="rekord">Stadttour &nbsp; · &nbsp; Par 56</p>
   </div>
  </div>
@@ -44,7 +49,7 @@
   <div id="punkte"></div>
   <div id="info" role="status" hidden></div>
   <div id="pult" class="glas">
-   <div class="zeile"><strong id="zug"></strong><button type="button" id="karte">Wertung</button></div>
+   <div class="zeile"><strong id="zug"></strong><button type="button" id="karte" aria-haspopup="dialog">Wertung</button></div>
    <div id="tipp"></div>
    <fieldset id="steuerung"><legend>Schlag einstellen</legend>
     <div class="zeile"><label for="kraft">Kraft</label><input type="range" id="kraft" min="1" max="100" value="55"><output id="prozent"></output></div>
