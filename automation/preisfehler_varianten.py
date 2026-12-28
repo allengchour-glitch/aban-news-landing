@@ -48,6 +48,7 @@ verdächtig → PAUSE ohne Schreiben; CAP Produkte je Lauf; Klassen-Ausnahmen `A
   * Mengen-/Grössenvarianten (Optionswert mit Zahl + ml/g/cm/Stück/Pack/Set/er oder Grösse XS–XXL, ohne Zubehörwort) fallen NICHT mehr unter die
     Teile-Regel (Kühlschrank-Box: 7 Dosen 35–1000 ml für 47.90 bei EK ~5–6 waren als «Teile» ausgenommen). Dafür Leiter je Einheit (`leiter_pruefen`):
     grössere Menge mit EK < 80 % der kleineren, oder neuer Preis unter einer kleineren fairen/gesenkten Variante → zurück, melden.
+  * 28.12.2026: «schief» = geerbter Höchstpreis (Regel und Messung bei SCHIEF_KLAR), im ALLE-Modus immer dabei; NUR_SCHIEF=1 nur diese, TEIL=k/n parallele Läufe.
   * EK unplausibel (CJ < 5.00 = unter dem Fracht-Boden, sonst < 3.00) → melden statt senken. Preisleitern der 6 am 06.12. gesenkten Produkte gesperrt.
   * HAND_AUSNAHME: Handsichtung der ≥ 5×-Fälle (Lockvogel-Waren unter fremdem Titel, Sperrgut-nah).
 
@@ -128,6 +129,12 @@ HAND_AUSNAHME = {
     "laufwasser-rucksack-mit-reflektoren-dd36a3": "Trinkflaschen/Beutel unter dem Rucksack-Titel (Lockvogel)",
     "transferpapier-a4-dunkel-und-hell-d1ed4d": "1 Blatt als «ab»-Preis eines Papier-Sets — Stückelung von Hand entscheiden",
     "pectoral-trainingsgerat-36-kg-bis-90-kg-802176": "Kraftgerät 36–90 kg: Fracht/Gewicht (970 g) nicht belastbar, Sperrgut-nah",
+    "minimalistisches-schwarzes-moissanit-tennis-ar-639400": "28.12.: 4 mm / 20 cm mit EK 9.30 neben 50–115 — Silber mit Moissanit gibt es dafür nicht, andere Ware oder falscher EK",
+    "mikrojet-reispapier-fur-kunstreproduktionen-168000": "28.12.: 50-m-Rolle mit 85 g Versandgewicht — Gewicht falsch, damit auch die Fracht im EK",
+    "stickschal-195-cm-627600": "28.12.: nur «Rosa» mit halbem EK bei gleichem Gewicht — EK prüfen",
+    "elegante-stiletto-high-heels-mit-spitzer-zehe-637000": "28.12.: 35 / 5 cm mit 391 g neben 1'030 g derselben Reihe — Gewicht falsch",
+    "tragbare-sponge-matratze-fur-kinder-und-studen-623616": "28.12.: Matratze 60 × 200 cm mit 270 g — Gewicht falsch, damit auch die Fracht im EK",
+    "samtkissenbezug-mit-spitze-632500": "28.12.: «Mit Füllung» 150 g, «Nur Bezug» 470 g — Bezeichnungen vertauscht, erst die Namen berichtigen",
 }
 # HAND_AUSNAHME (16.12.2026 abends, Prüfer-Befund 2): Der Lauf 14:01 (alter Code) senkte beim Etikettendrucker die Drucker UND «40x60mm 5Stück»
 # (30.90) — damit war eine Etikettenpackung der tiefste Preis des Produkts («Drucker ab 30.90»), während «1Rolle 50x30mm», «40x60mm 1Stück» und
@@ -227,6 +234,30 @@ def unter_neunzig(p):
 def boden_variante(e):
     """Tiefster erlaubter Preis einer Variante: max(EK + 8 auf .90, eigener Sollpreis)."""
     return max(ziel_plus(e["ek"]), sollpreis_aus_ek(e["ek"], e.get("gramm")))
+
+
+# 28.12.2026 — GEERBTER HÖCHSTPREIS («schief»): Der Importer preist nach dem oberen Ende der CJ-Spanne, jede Ausführung erbt diesen Preis. Steht die TEUERSTE
+# Ausführung auf der Hausformel (≤ SCHIEF_OBEN × Sollpreis), gilt die Formel für diesen Artikel — dann ist eine kleinere Ausführung über SCHIEF_KLAR × Sollpreis kein
+# «Grauzonen-Fall» mehr, sondern derselbe Fehler (Sofaauflage 70 × 70 cm für 46.90 statt 17.90, weil 110 × 380 cm so viel kostet). Gemessen 28.12.: 528 Artikel,
+# 1'847 Ausführungen. Alle Ausnahmen (Teile, Zubehör, Sperrgut, Editor, Handsichtung, Mengen- und Wertleiter) gelten unverändert.
+SCHIEF_KLAR = float(os.environ.get("SCHIEF_KLAR", "1.35"))
+SCHIEF_OBEN = float(os.environ.get("SCHIEF_OBEN", "1.2"))
+
+
+def schief(paare):
+    """paare = [(preis, ek, gramm|None)] ALLER Ausführungen → True, wenn die teuerste auf der Hausformel steht und eine andere mindestens SCHIEF_KLAR × darüber."""
+    if len(paare) < 2 or any(not ek or ek <= 0 for _, ek, _ in paare):
+        return False
+    r = [(ek, preis / sollpreis_aus_ek(ek, g)) for preis, ek, g in paare]
+    oben = max(ek for ek, _ in r)
+    return max(x for ek, x in r if ek >= oben * 0.98) <= SCHIEF_OBEN + 1e-9 and any(x > SCHIEF_KLAR + 1e-9 for _, x in r)
+
+
+def regel_fuer(p, klar):
+    """Schwellen je Artikel: «schief» → SCHIEF_KLAR ohne die 3×-EK-Hürde, sonst die alte Regel. klar = 0 (Handauswahl NUR_HANDLE) bleibt unberührt."""
+    if klar and schief([(v["preis"], v.get("ek"), v.get("gramm")) for v in p["varianten"]]):
+        return {"klar": min(klar, SCHIEF_KLAR), "schwelle": 1.0}
+    return {"klar": klar}
 
 
 def _preis_jetzt(e):
@@ -445,7 +476,7 @@ def bewerte(prod, schwelle=None, sperrgut_g=None, sperrgut_titel=None, teile=Tru
             if sperrgut_titel.search(prod.get("titel") or "") or (v.get("gramm") or 0) > sperrgut_g:
                 e.update(aktion="ausgenommen", grund="Sperrgut (Hantel/Kettlebell/Fotorahmen oder > 10 kg)"); continue
             if klar and prod.get("handle") in HAND_AUSNAHME:
-                e.update(aktion="ausgenommen", grund=f"Handsichtung 16.12.: {HAND_AUSNAHME[prod['handle']]}"); continue
+                e.update(aktion="ausgenommen", grund=f"Handsichtung: {HAND_AUSNAHME[prod['handle']]}"); continue
             if klar and prod.get("handle") in PREISLEITER_GESPERRT:
                 e.update(aktion="ausgenommen", grund="Preisleiter 06.12. gesenkt — weitere Senkung nur nach Betreiber-Freigabe"); continue
             if ek_unplausibel(ek, v.get("sku")):
@@ -593,6 +624,11 @@ def kandidaten_aus_export(prod, schwelle=None, klar=None, toleranz=0.0):
     return sorted(out)
 
 
+def schiefe_aus_export(prod):
+    """Handles mit geerbtem Höchstpreis (Regel `schief`, ohne Gewicht = höchster möglicher Sollpreis → nie zu viele). Vorauswahl, entschieden wird live."""
+    return sorted(p["handle"] for p in prod.values() if schief([(preis, ek, None) for preis, ek in p.get("paare") or []]))
+
+
 HAND_MARKE = "<!-- HANDABSCHNITTE: alles ab hier überlebt den Trockenlauf -->"
 
 
@@ -652,7 +688,7 @@ def lauf(handles, klar=0.0, cap=None, kandidaten=None):
             print(f"  ✗ {h}: nicht gefunden", flush=True)
             continue
         produkte.append(p)
-        plan.append((p, bewerte(p, klar=klar)))
+        plan.append((p, bewerte(p, **regel_fuer(p, klar))))
     summe = {"senken": 0, "anheben": 0, "ausgenommen": 0, "ok": 0}
     for p, ents in plan:
         z = {"senken": 0, "anheben": 0, "ausgenommen": 0, "ok": 0}
@@ -1132,6 +1168,25 @@ def selbsttest():
                         and abs(_preis_jetzt(a) - boden_variante(a)) > 0.005):   # a schon auf dem eigenen Boden: tiefer geht nicht (b war vorher zu billig)
                     verstoss.append(f"#{i} {a['werte']} {_preis_jetzt(a)} (EK {a['ek']}) über {b['werte']} {_preis_jetzt(b)} (EK {b['ek']})")
     pruefe(not verstoss, f"Eigenschaft Wertleiter/Boden verletzt ({len(verstoss)}): {verstoss[:3]}")
+    # 28.12.2026: geerbter Höchstpreis — teuerste Ausführung auf der Formel, kleine tragen denselben Preis
+    s30, s10, s18 = sollpreis_aus_ek(30, 500), sollpreis_aus_ek(10, 150), sollpreis_aus_ek(18, 300)
+    pruefe(schief([(s30, 30, 500), (s30, 10, 150)]), "schief: 10er-EK zum Preis des 30er-EK muss auffallen")
+    pruefe(not schief([(s30 * 1.4, 30, 500), (s30 * 1.4, 10, 150)]), "schief: teuerste Ausführung weit über der Formel → Formel gilt hier nicht")
+    pruefe(schief([(s30 * 1.19, 30, 500), (s30, 10, 150)]) and not schief([(s30 * 1.25, 30, 500), (s30, 10, 150)]), "schief: Grenze 1.2 an der teuersten Ausführung")
+    pruefe(not schief([(s30, 30, 500), (s10 * 1.3, 10, 150)]) and schief([(s30, 30, 500), (s10 * 1.4, 10, 150)]), "schief: Grenze 1.35 an der kleinen Ausführung")
+    pruefe(not schief([(s30, 30, 500)]) and not schief([(s30, 30, 500), (s30, None, 150)]) and not schief([(s30, 30, 500), (s30, 0, 150)]), "schief: eine Ausführung oder fehlender EK zählt nicht")
+    pruefe(not schief([(s30, 30, 500), (s30 * 2, 29.8, 500), (s30, 10, 150)]), "schief: fast gleich teure Ausführung weit über der Formel → Formel gilt hier nicht")
+    ps = {"handle": "h", "titel": "Sofaauflage", "status": "ACTIVE", "tags": [], "varianten": [
+        {"id": "a", "sku": "CJA", "preis": s30, "streich": None, "ek": 30.0, "gramm": 500, "werte": "110 × 240 cm"},
+        {"id": "b", "sku": "CJB", "preis": s30, "streich": None, "ek": 18.0, "gramm": 300, "werte": "90 × 160 cm"},
+        {"id": "c", "sku": "CJC", "preis": s30, "streich": None, "ek": 10.0, "gramm": 150, "werte": "70 × 70 cm"}]}
+    pruefe(regel_fuer(ps, 2.0) == {"klar": 1.35, "schwelle": 1.0} and regel_fuer(ps, 0.0) == {"klar": 0.0}, "schief: Schwellen je Artikel, Handauswahl unberührt")
+    r = {e["id"]: (e["aktion"], e["neu"]) for e in bewerte(ps, **regel_fuer(ps, 2.0))}
+    pruefe(r["a"][1] is None and r["b"] == ("senken", s18) and r["c"] == ("senken", s10), f"schief: kleine Grössen auf ihren eigenen Sollpreis: {r}")
+    gerade = {**ps, "varianten": [{**v, "preis": sollpreis_aus_ek(v["ek"], v["gramm"])} for v in ps["varianten"]]}
+    pruefe(regel_fuer(gerade, 2.0) == {"klar": 2.0} and all(e["aktion"] == "ok" for e in bewerte(gerade, **regel_fuer(gerade, 2.0))), "schief: gerade Leiter bleibt")
+    pruefe(schiefe_aus_export({"1": {"handle": "krumm", "paare": [(38.9, 30), (38.9, 10)]}, "2": {"handle": "gut", "paare": [(38.9, 30), (18.9, 10)]}, "3": {"handle": "leer"}}) == ["krumm"],
+           "schief: Vorauswahl aus dem Export")
     # Tagesdeckel zählt Produkte je UTC-Tag aus dem Ledger
     import tempfile
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".tsv") as tf:
@@ -1147,17 +1202,29 @@ def selbsttest():
     return True
 
 
+def pruefe_geraet():
+    """Selbsttest mit den Regelwerten (SCHWELLE 3, KLAR 2, MIN 0): Ein Lauf mit schärferer Schwelle (28.12.2026: SCHWELLE=1.8 KLAR_FAKTOR=1.35 für die Grauzone)
+    prüft das Gerät, nicht seine Einstellung — sonst brach jeder solche Lauf mit «Selbsttest rot» ab."""
+    global SCHWELLE, KLAR_FAKTOR, MIN_FAKTOR
+    alt = SCHWELLE, KLAR_FAKTOR, MIN_FAKTOR
+    SCHWELLE, KLAR_FAKTOR, MIN_FAKTOR = 3.0, 2.0, 0.0
+    try:
+        return selbsttest()
+    finally:
+        SCHWELLE, KLAR_FAKTOR, MIN_FAKTOR = alt
+
+
 def main():
     if "--selbsttest" in sys.argv:
-        sys.exit(0 if selbsttest() else 1)
+        sys.exit(0 if pruefe_geraet() else 1)
     if "--zurueck" in sys.argv:
         sys.exit(zurueck())
     if os.environ.get("LEITER_REPARATUR") == "1":
-        if not selbsttest():
+        if not pruefe_geraet():
             print("ABBRUCH: Selbsttest rot")
             sys.exit(2)
         sys.exit(reparatur())
-    if not selbsttest():
+    if not pruefe_geraet():
         print("ABBRUCH: Selbsttest rot — kein Lauf mit totem Messgerät")
         sys.exit(2)
     nur = [h.strip() for h in os.environ.get("NUR_HANDLE", "").split(",") if h.strip()]
@@ -1167,7 +1234,12 @@ def main():
             print("PREISFEHLER: PAUSE — kein brauchbarer Export (nichts geschrieben)")
             sys.exit(3)
         prod = lies_export(CACHE)
-        kand = kandidaten_aus_export(prod)
+        kand = [] if os.environ.get("NUR_SCHIEF") == "1" else kandidaten_aus_export(prod)
+        krumm = schiefe_aus_export(prod)
+        print(f"  davon geerbter Höchstpreis (teuerste Ausführung auf der Formel, kleinere ab {SCHIEF_KLAR:g}× Soll): {len(krumm)}", flush=True)
+        kand = sorted(set(kand) | set(krumm))
+        if os.environ.get("TEIL"):                       # mehrere Läufe nebeneinander: TEIL=0/3, 1/3, 2/3
+            k, n = map(int, os.environ["TEIL"].split("/")); kand = kand[k::n]
         print(f"  Export: {len(prod)} aktive Produkte · {len(kand)} Kandidaten (> {SCHWELLE:g}× EK und > {KLAR_FAKTOR:g}× Sollpreis)", flush=True)
         if len(prod) < 1000 or len(kand) > MAX_KANDIDATEN:
             print(f"PREISFEHLER: PAUSE — Export verdächtig ({len(prod)} aktive, {len(kand)} Kandidaten > {MAX_KANDIDATEN}); nichts geschrieben")
