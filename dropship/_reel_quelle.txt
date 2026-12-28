@@ -833,3 +833,5 @@ CJJJJTYS01691-Black	2026-12-28	cj	720	fremdmarke
 CJNSSYWY01529-Light	2026-12-28	vorrat	540	schnitt-3	schwach<720
 CJLY154480357EV	2026-12-28	vorrat	540	ready	schwach<720
 CJQB202605001AZ	2026-12-28	vorrat	540	ready	schwach<720
+CJNSSYCS02870-Pink-M	2026-12-28	vorrat	540	anderes-produkt	schwach<720
+CJLY196507601AZ	2026-12-28	vorrat	540	fremdmarke	schwach<720

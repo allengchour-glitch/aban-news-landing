@@ -414,3 +414,5 @@ CJLY183190201AZ	2026-12-28	FREMDMARKE: L'ATELIER
 CJLS226491301AZ	2026-12-28	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 2.2 < 2.5) — Hook-Regel <= 1,3 s verletzt
 CJJJJTYS01691-Black	2026-12-28	FREMDMARKE: ecoco, YANDY FM
 CJNSSYWY01529-Light	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 3 lateinische Woerter (cozy, olution, solution); Fremdtext: Textzeilen in 100% der Bilder ohne lesbares Latein (Verdacht chinesische/fremde Schrift — OCR liest Szenentext nicht); Fremdtext: Tex
+CJNSSYCS02870-Pink-M	2026-12-28	FILM ZEIGT ANDERES PRODUKT: weisse Hemdbluse/Button-up-Bluse, schlicht ohne sichtbaren Vogel-Print
+CJLY196507601AZ	2026-12-28	FREMDMARKE: CHRISTIAN DIOR

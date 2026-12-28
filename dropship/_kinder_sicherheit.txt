@@ -2439,3 +2439,44 @@ gid://shopify/Product/15509311422849	a	kids
 gid://shopify/Product/16779133550983	a	kids
 gid://shopify/Product/16807490126215	k	ab 12 Monaten → ab 3 Jahren	Schnecken-Traktor aus Buchenholz für Kinder
 gid://shopify/Product/16826219463047	k	ab 12 Monaten bis 14 Jahre → ab 3 Jahren bis 14 Jahre	Buntes Steckbaustein-Set für Kinder zum Konstruieren
+gid://shopify/Product/15448943198593	w	Kleinteile	Grosses Plüschtier sitzend 40 cm, 5 Tiere zur Wahl
+gid://shopify/Product/15448943427969	w	Kleinteile	Luchs Plüschtier naturgetreu
+gid://shopify/Product/15449127420289	w	Kleinteile	Kuscheltier Schottisches Hochlandrind
+gid://shopify/Product/15453788766593	w	Kleinteile	Plüschhund Cavalier King Charles Spaniel, 20 cm
+gid://shopify/Product/15453790044545	w	Kleinteile	Plüschtier Hochlandrind
+gid://shopify/Product/15454017028481	w	Kleinteile	Plüschtier Elefant, Fuchs, Schwein oder Pinguin, 25 oder 35 cm
+gid://shopify/Product/15455601033601	w	Kleinteile	Plüsch-Robbe, 15 cm
+gid://shopify/Product/15461840519553	w	Magnete	Magnetisches Spielzeug
+gid://shopify/Product/15500542935425	w	Kleinteile	Auto aus Klemmbausteinen mit Container als Garage
+gid://shopify/Product/15501903069569	w	Kleinteile	Holz-Bausatz mit Fernsteuerung: Roboter, Panzer, Auto, Boot
+gid://shopify/Product/15525463818625	w	Kleinteile	Holzbausteine mit bunten Acryl-Scheiben, 5, 15 oder 25 Steine
+gid://shopify/Product/16747798724999	w	Kleinteile	Malkoffer für Kinder, 168-teilig mit Stiften und Farben
+gid://shopify/Product/15469963477377	a	toddler
+gid://shopify/Product/16604932997511	a	toddler
+gid://shopify/Product/16655497036167	a	kids
+gid://shopify/Product/16788907360647	a	kids
+gid://shopify/Product/16851961676167	a	kids
+gid://shopify/Product/16851962102151	a	kids
+gid://shopify/Product/16851962265991	a	kids
+gid://shopify/Product/16851962593671	a	kids
+gid://shopify/Product/16851963937159	a	kids
+gid://shopify/Product/16851963969927	a	kids
+gid://shopify/Product/16851964002695	a	kids
+gid://shopify/Product/16851964035463	a	toddler
+gid://shopify/Product/16851964068231	a	toddler
+gid://shopify/Product/16851964100999	a	toddler
+gid://shopify/Product/16851964133767	a	toddler
+gid://shopify/Product/16851964232071	a	kids
+gid://shopify/Product/16851964264839	a	kids
+gid://shopify/Product/16851964526983	a	kids
+gid://shopify/Product/16851964887431	a	kids
+gid://shopify/Product/16851965018503	a	toddler
+gid://shopify/Product/16851965444487	a	toddler
+gid://shopify/Product/16851965510023	a	kids
+gid://shopify/Product/16851965542791	a	kids
+gid://shopify/Product/16851965641095	a	toddler
+gid://shopify/Product/16851965739399	a	toddler
+gid://shopify/Product/16851965772167	a	kids
+gid://shopify/Product/16851966820743	a	kids
+gid://shopify/Product/16851967738247	a	kids
+gid://shopify/Product/16851968229767	a	kids
