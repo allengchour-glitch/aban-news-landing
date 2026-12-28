@@ -32,7 +32,7 @@ LEDGER = os.path.join(os.path.dirname(HIER), "dropship", "_verkaufsverbot.tsv")
 CAP, SCHARF = int(os.environ.get("CAP", "20")), os.environ.get("SCHARF") == "1"
 # Klasse → Tags beim Sperren. Der erste endet auf «-nicht-live» und schützt vor den Wiederbelebern (nicht_live.py).
 KLASSEN = {"nagelgel": ["uv-nagelgel-nicht-live"], "hund-zwanghalsband": ["tierschutz-nicht-live", "tierschutz-tschv76"], "tier-laser": ["laserpointer-nicht-live", "laserpointer-v-nissg"],
-           "wimpernserum": ["wimpernserum-nicht-live"], "skalpell": ["klinge-nicht-live"], "winkelschleifer-saege": ["sicherheit-nicht-live"],
+           "wimpernserum": ["wimpernserum-nicht-live"], "skalpell": ["klinge-nicht-live"], "winkelschleifer-saege": ["sicherheit-nicht-live"], "gasgeraet": ["sicherheit-nicht-live"], "ipl-haarentfernung": ["medizinprodukt-nicht-live"],
            **{k: ["medizinprodukt-nicht-live"] for k in ("nadelgeraet", "inhalator", "hoergeraet", "ohr-endoskop", "nagelpilz", "urinauffang", "spritze", "kontaktlinse")}}
 
 

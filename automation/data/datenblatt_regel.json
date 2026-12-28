@@ -620,6 +620,47 @@
    "nicht_name": [
     "\\b(?:costume|toy|doll)\\b|kostüm|spielzeug"
    ]
+  },
+  {
+   "n": "gasgeraet",
+   "grund": "Gaskocher oder Gasheizer ohne Baumusterprüfung und Papiere (Gasgeräteverordnung)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bgas[- ]?(?:camping|wok )?(?:kocher|herd|brenner|heizer|heizaufsatz|ofen)",
+     "kassettenkocher|kartuschen(?:kocher|ofen)",
+     "\\b(?:gas|butane|propane|cassette) (?:stove|burner|cooker|heater|furnace)"
+    ]
+   ],
+   "nicht_name": [
+    "für (?:den |die |das )?(?:camping-?)?gas",
+    "gasherd-?zünd|igniter|lighter",
+    "induktion|induction",
+    "\\bfor (?:[a-z-]+ ){0,3}gas (?:stove|burner|cooker|range)",
+    "\\bgas (?:stove|burner|cooker)s? (?:protect|cover|liner|knob|mat|rack|stand|clean|grate)"
+   ]
+  },
+  {
+   "n": "ipl-haarentfernung",
+   "grund": "Haarentfernung mit Lichtimpulsen oder Laser gilt als Medizinprodukt (MepV Anhang 1)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bipl\\b",
+     "photon",
+     "\\blicht(?:basiert|impuls)|pulsed light",
+     "\\blaser",
+     "光子|脱毛仪|激光"
+    ],
+    [
+     "haarentfern|epilier",
+     "hair[- ]?remov|epilat",
+     "脱毛"
+    ]
+   ],
+   "nicht_name": [
+    "cr[eè]me?\\b|cream|kühlgel|\\bgel\\b|goggle|brille|wachs|\\bwax"
+   ]
   }
  ],
  "kanarien": [
@@ -1100,8 +1141,8 @@
   [
    "IPL Hair Removal Device",
    "reduce hair growth, use after shaving lotion",
-   null,
-   "gebaut"
+   "ipl-haarentfernung",
+   "gebaut; seit 28.12. eigene Klasse"
   ],
   [
    "Beard Shaver",
@@ -2716,6 +2757,168 @@
    "holds your eyelash growth serum",
    null,
    "gebaut: nur der Name zählt (28.12. d)"
+  ],
+  [
+   "Tragbarer Outdoor-Gaskocher für Camping",
+   "",
+   "gasgeraet",
+   "echt 15506668847489 (28.12.)"
+  ],
+  [
+   "Gas Wok Kocher aus Gusseisen mit Ständer",
+   "",
+   "gasgeraet",
+   "echt 15474480447873 (28.12.)"
+  ],
+  [
+   "Gas-Heizaufsatz für Campingkocher",
+   "",
+   "gasgeraet",
+   "echt 15455656345985 (28.12.)"
+  ],
+  [
+   "Tragbarer Kassettenkocher",
+   "",
+   "gasgeraet",
+   "echt 15493190320513 (28.12.)"
+  ],
+  [
+   "Portable Gas Burner Fishing Outdoor Cooking Camping Picnic Cook Stove Tool W",
+   "",
+   "gasgeraet",
+   "echt, CJ-Name aus _cj_name_en.tsv"
+  ],
+  [
+   "Gusseiserner Wok für den Gasherd",
+   "",
+   null,
+   "echt 15499998593409: Topf, kein Gerät"
+  ],
+  [
+   "Tragbare Grillplatte für Gaskocher",
+   "",
+   null,
+   "echt 15503122268545: Zubehör"
+  ],
+  [
+   "Elektronischer Gasherd-Zünder",
+   "",
+   null,
+   "echt 15509384135041: Zünder"
+  ],
+  [
+   "Antihaft-Wok – Induktion & Gasherd Universal",
+   "",
+   null,
+   "echt 15520409780609: Pfanne"
+  ],
+  [
+   "Cast Iron Griddle Plate For Outdoor Gas Stove",
+   "",
+   null,
+   "Gegenfall: Platte für einen Kocher"
+  ],
+  [
+   "Silicone Gas Stove Protector Mat",
+   "",
+   null,
+   "Gegenfall: Schutzmatte"
+  ],
+  [
+   "IPL-1 PRO Haarentfernungsgerät",
+   "",
+   "ipl-haarentfernung",
+   "echt 16805970084231 (28.12.)"
+  ],
+  [
+   "Photon Haarentfernungsgerät",
+   "",
+   "ipl-haarentfernung",
+   "echt 15502587756929 (28.12.)"
+  ],
+  [
+   "Lichtbasiertes Haarentfernungsgerät",
+   "",
+   "ipl-haarentfernung",
+   "echt 16815759327623 (28.12.)"
+  ],
+  [
+   "Photon Gesichts- und Augenmassagegerät",
+   "",
+   null,
+   "echt 15446065021313: keine Haarentfernung"
+  ],
+  [
+   "Elektrisches Haarentfernungsgerät für Zuhause",
+   "",
+   null,
+   "echt 16801438105991: mechanisch"
+  ],
+  [
+   "Sanfte Haarentfernungscreme",
+   "",
+   null,
+   "echt 15523906421121: Creme"
+  ],
+  [
+   "Kühlgel für die IPL Haarentfernung",
+   "",
+   null,
+   "Gegenfall: Gel"
+  ],
+  [
+   "Damenrasierer mit Trimmer",
+   "nicht nach einer IPL Haarentfernung verwenden",
+   null,
+   "Gegenfall: nur im Text"
+  ],
+  [
+   "Topfset aus Edelstahl",
+   "passt auf Gaskocher und Kochplatte",
+   null,
+   "Gegenfall: nur im Text"
+  ],
+  [
+   "Wok für Gaskocher",
+   "",
+   null,
+   "Gegenfall: Topf für den Kocher"
+  ],
+  [
+   "Griddle for outdoor gas stove",
+   "",
+   null,
+   "Gegenfall: Platte für den Kocher"
+  ],
+  [
+   "Gas Stove Cover",
+   "",
+   null,
+   "Gegenfall: Abdeckung"
+  ],
+  [
+   "Gasherd-Zünder",
+   "",
+   null,
+   "Gegenfall: Zünder"
+  ],
+  [
+   "Antihaft-Pfanne Induktion Gasherd",
+   "",
+   null,
+   "Gegenfall: Pfanne"
+  ],
+  [
+   "Smooth Skin Laser Epilator",
+   "",
+   "ipl-haarentfernung",
+   "gebaut: Laser"
+  ],
+  [
+   "家用激光脱毛仪",
+   "",
+   "ipl-haarentfernung",
+   "gebaut: chinesischer Name"
   ]
  ]
 }
