@@ -1,11 +1,11 @@
 import {bahnen,limit,schlag,tick,schritt} from './physik.mjs?v=2';
 import {szene,farben} from './bild.mjs?v=2';
-import {geraeusch} from './klang.mjs';
-import {platz as golfplatz} from './platz.mjs?v=3';
+import {geraeusch} from './klang.mjs?v=2';
+import {platz as golfplatz} from './platz.mjs?v=4';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
-let bild,klangbild,aufzug=0,treffer=false;
+let bild,klangbild,tasten=false,aufzug=0,treffer=false;
 try{
  bild=golfplatz($('feld'));
  document.documentElement.classList.add('raum');
@@ -80,7 +80,7 @@ let aktiv=false,raum,platz=-1,folge=0,wartet=false,verbunden=true,standzeit=0,le
 const bahn=()=>bahnen[stand.nr],dran=()=>stand.balls[stand.wer],ende=()=>stand.balls.every(p=>p.aus);
 const meins=()=>aktiv&&!ende()&&!ball&&!wartet&&verbunden&&(!raum||platz===stand.wer);
 const summe=i=>punkte.reduce((n,row)=>n+row[i],0);
-const tipps=['Nach hinten ziehen und loslassen.','Gerade in den Ring mit mindestens 50 % Kraft.','Über den Graben und durchs Burgtor.','Spiele die Hangneigung mit ein.','Über die äussere Bande um das Wasser.','Spiele schräg an der Sperre vorbei.','Plane zwei Bandenschläge ein.','Bergauf braucht der Ball mehr Schwung.','Erst durch den Ring, dann durchs Tor.','Nach hinten ziehen und loslassen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
+const tipps=['Ball hochziehen und loslassen.','Gerade in den Ring mit mindestens 50 % Kraft.','Über den Graben und durchs Burgtor.','Spiele die Hangneigung mit ein.','Über die äussere Bande um das Wasser.','Spiele schräg an der Sperre vorbei.','Plane zwei Bandenschläge ein.','Bergauf braucht der Ball mehr Schwung.','Erst durch den Ring, dann durchs Tor.','Ball hochziehen und loslassen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
 function text(t){const e=document.createElement('p');e.textContent=t;return e}
 function knopf(t,fn,gold=false){
  const b=document.createElement('button');b.textContent=t;if(gold)b.className='gold';
@@ -101,7 +101,7 @@ function zurueck(){
 function hilfe(){
  zeige('Der perfekte Schlag',text('Zieh auf der Bahn entgegen der Schlagrichtung und lass los. Weiter ziehen gibt mehr Kraft. Zurück zum Startpunkt des Zugs bricht ab. Die Punkte zeigen die Flugbahn.'),
  text('Stadt zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
- text('Passe die Kraft an und tippe auf Schlagen. Die Pfeile drehen um ein halbes Grad. Drall biegt den Lauf nach links oder rechts. Am Computer gehen auch die Pfeiltasten und die Leertaste.'),
+ text('Zieh den weißen Ball unten nach oben, um mit fester Richtung zu schlagen. Zurückziehen bricht ab. Loslassen schlägt. Die Pfeile drehen um ein halbes Grad. Drall biegt den Lauf nach links oder rechts. Am Computer gehen auch die Pfeiltasten und die Leertaste.'),
  text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach acht Schlägen endet die Bahn für dich.'),
  text('Spielt reihum. Eure Bälle können sich nicht blockieren. Nach 18 Bahnen gewinnt die kleinste Summe.'),
  knopf('Verstanden',()=>{},true));
@@ -125,14 +125,41 @@ function wertung(){
  }
  row(t.createTHead(),['Bahn','Par',...namen.map(kurzname)]);
  const tb=t.createTBody();
- bahnen.forEach((b,i)=>row(tb,[i+1,b.par,...(punkte[i]||(stand.nr===i?stand.balls.map(p=>p.zahl||'–'):namen.map(()=>'–')))]));
+ bahnen.slice(0,stand.nr+1).forEach((b,i)=>row(tb,[i+1,b.par,...(punkte[i]||(stand.nr===i?stand.balls.map(p=>p.zahl||'–'):namen.map(()=>'–')))]));
  row(t.createTFoot(),['Σ',bahnen.slice(0,stand.nr+1).reduce((v,b)=>v+b.par,0),...namen.map((_,i)=>zwischenstand(i))]);
  return t;
 }
 $('karte').onclick=()=>zeige('Deine Runde',wertung(),knopf('Weiterspielen',()=>{},true),knopf(team?'Zum Spieleraum':'Runde verlassen',()=>zeige('Runde verlassen?',text('Der Zwischenstand geht verloren.'),knopf('Weiterspielen',()=>{},true),knopf('Verlassen',zurueck))));
+function bahnpreis(){
+ const b=bahn(),ich=raum?platz:0,p=stand.balls[ich];
+ const anzahl=p.loch?1+Number(p.zahl<=b.par)+Number(p.zahl<b.par):0;
+ const panel=document.createElement('div');
+ panel.className='bahnpreis';
+ if(namen.length>1){
+  const min=Math.min(...stand.balls.map(k=>k.loch?k.zahl:Infinity));
+  const sieger=namen.filter((_,i)=>stand.balls[i].loch&&stand.balls[i].zahl===min);
+  panel.append(text(!sieger.length?'Schlaglimit erreicht':sieger.length===1?sieger[0]+' gewinnt die Bahn':'Bahn unentschieden'));
+  if(!raum)return panel;
+ }
+ const sterne=document.createElement('div');
+ sterne.setAttribute('aria-label',anzahl+' von 3 Sternen');
+ for(let j=0;j<3;j++){
+  const stern=document.createElement('span');
+  stern.textContent=j<anzahl?'★':'☆';
+  if(j<anzahl)stern.className='verdient';
+  sterne.append(stern);
+ }
+ const key=best+'.bahn.'+b.nr,alt=Number(lies(key))||Infinity;
+ if(p.loch&&p.zahl<alt)merke(key,String(p.zahl));
+ const rekord=p.loch&&p.zahl<alt&&Number.isFinite(alt);
+ const ziel=anzahl===3?(p.zahl===1?'Hole-in-one!':'Unter Par!'):anzahl===2?'Unter Par für 3 Sterne':anzahl===1?'Par für 2 Sterne':'Einlochen für 1 Stern';
+ const wert=p.loch?Math.min(alt,p.zahl):alt;
+ panel.append(sterne,text(rekord?'Neuer Bahnrekord!':ziel),text(p.zahl+' '+(p.zahl===1?'Schlag':'Schläge')+' · Par '+b.par+(Number.isFinite(wert)?' · Bestwert '+wert:'')));
+ return panel;
+}
 function ergebnis(){
  const fertig=punkte.length===bahnen.length;
- let titel='Bahn '+(stand.nr+1)+' geschafft',teil=[];
+ let titel='Bahn '+(stand.nr+1)+' · '+bahn().name,teil=[bahnpreis()];
  if(fertig){
   const total=namen.map((_,i)=>summe(i)),min=Math.min(...total),sieger=namen.filter((_,i)=>total[i]===min);
   titel=namen.length===1?'Tour geschafft':sieger.length===1?sieger[0]+' gewinnt!':'Gleichstand!';
@@ -146,6 +173,10 @@ function ergebnis(){
   else{naechste(stand.nr+1);sync()}
  },true));
  else teil.push(text('Der Gastgeber startet die nächste Runde.'));
+ if(namen.length===1)teil.push(knopf('Bahn neu spielen · Ergebnis ersetzen',()=>{
+  punkte.length=stand.nr;
+  naechste(stand.nr);
+ }));
  zeige(titel,...teil,wertung(),knopf(team?'Zur Spielauswahl':'Zum Start',zurueck));
 }
 fenster.oncancel=e=>{if(aktiv&&ende())e.preventDefault()};
@@ -165,7 +196,11 @@ function richten(){
  aim=[Math.atan2(a-x,z-c),Math.max(9,Math.round(15*Math.sqrt(Math.hypot(a-x,c-z)))),0];linie();
 }
 function linie(){
- $('kraft').value=aim[1];$('prozent').textContent=aim[1]+' %';
+ klangbild?.spannen(ton&&aufzug?aim[1]:0);
+ $('los').style.setProperty('--grad',(aufzug||tasten?aim[1]:0)*2.7+'deg');
+ $('los').lastElementChild.textContent=ball?'Rollt …':aufzug||tasten?aim[1]+' %':meins()?'Ziehen':'Warten';
+ $('zugbild').style.setProperty('--grad',aim[1]*2.7+'deg');
+ $('zugbild').lastElementChild.textContent=aim[1]+' %';
  $('spin').textContent=['↶ Links','Drall','Rechts ↷'][aim[2]+1];
  pfad=ball||ende()?[]:bild.vorschau(dran().pos,aim);
 }
@@ -185,14 +220,15 @@ function hud(){
  $('karte').setAttribute('aria-label','Wertung öffnen, '+namen[spieler]+' gesamt '+gesamt);
  $('zug').textContent=!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
  $('tipp').textContent=!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':tipps[b.nr];
- $('steuerung').disabled=!meins();$('los').textContent=ball?'Rollt …':meins()?'Schlagen':'Warten';
+ $('steuerung').disabled=!meins();tasten=false;linie();
 }
 function effekt(x,z,art){
- const bunt=art==='loch',zahl=spar?0:bunt?50:art==='wasser'?28:9;
+ const bunt=art==='loch',zahl=spar?0:bunt?40:art==='wasser'?24:art==='schlag'?6:9;
+ if(funken.length+zahl>42)funken.splice(0,funken.length+zahl-42);
  for(let i=0;i<zahl;i++){
   const a=Math.random()*6.283,d=Math.random()*(bunt?3:1.3);
-  funken.push({x,z,vx:Math.sin(a)*d,vz:Math.cos(a)*d,t:performance.now(),h:Math.random()*(bunt?15:5),
-   c:art==='wasser'?'#a1ffff':bunt?['#ffe170','#fff','#ef5427','#9ef4ce'][i%4]:'#ffefb0'});
+  funken.push({art,anfang:i===0,x,z,vx:Math.sin(a)*d,vz:Math.cos(a)*d,t:performance.now(),h:Math.random()*(bunt?15:5),
+   c:art==='schlag'?'#c2ed6d':art==='wasser'?'#a1ffff':bunt?['#ffe170','#fff','#ef5427','#9ef4ce'][i%4]:'#ffefb0'});
  }
 }
 function rollen(a){
@@ -222,7 +258,7 @@ function bildzeit(t){
  if(!ball&&!funken.length&&(fenster.open||t-letztes<(spar?160:aufzug?15:40)))return;
  letztes=t;
  if(ball){
-  if(t>=standzeit&&!treffer){treffer=true;klang('schlag')}
+  if(t>=standzeit&&!treffer){treffer=true;klang('schlag');effekt(ball.x,ball.z,'schlag')}
   while(!ball.fertig&&ball.t+schritt<=(t-standzeit)/1000){
    const x=ball.x,z=ball.z;
    tick(bahn(),ball);
@@ -233,24 +269,29 @@ function bildzeit(t){
  }
  funken=funken.filter(p=>t-p.t<800);
  klangbild?.roll(ton&&ball&&treffer&&ball.y<.03?Math.hypot(ball.vx,ball.vz):0);
- bild.male(spar?0:t,stand,ball,pfad,funken,spur,aim,aufzug,(t-standzeit)/1000);
+ const punkt=bild.male(spar?0:t,stand,ball,pfad,funken,spur,aim,aufzug,(t-standzeit)/1000);
+ const ring=$('zugbild');
+ ring.hidden=!aufzug||!!ball||!aktiv;
+ if(!ring.hidden){
+  const r=$('feld').getBoundingClientRect();
+  const x=punkt?r.left+r.width*(1+punkt.x)/2:r.left+r.width/2;
+  const y=punkt?r.top+r.height*(1-punkt.y)/2:r.top+r.height/2;
+  ring.style.left=Math.max(50,Math.min(r.right-50,x))+'px';
+  ring.style.top=Math.max(54,Math.min(innerHeight-65,y))+'px';
+ }
 }
 let finger=null;
 function zielen(e){
  if(!finger||finger.id!==e.pointerId||!meins())return;
- const dx=finger.x-e.clientX,dz=e.clientY-finger.y,d=Math.hypot(dx,dz);
- const max=Math.min(165,innerHeight*.225,innerWidth*.39);
- const anzeige=$('zugbild');
+ const fest=finger.fest,dx=finger.x-e.clientX,dz=e.clientY-finger.y;
+ const d=fest?-dz:Math.hypot(dx,dz);
+ const max=fest?Math.min(235,innerHeight*.42):Math.min(165,innerHeight*.225,innerWidth*.39);
  aufzug=d<12?0:1;
- if(!aufzug){aim=finger.alt.slice();anzeige.hidden=true;anpassen();return}
- const winkel=Math.atan2(dx,dz);
- // In Augenhöhe bedeutet gerade zurückziehen einen Schlag in Blickrichtung.
- const ziel=winkel+(bild.ego?finger.alt[0]:0);
- aim=[Math.atan2(Math.sin(ziel),Math.cos(ziel)),Math.min(100,Math.max(1,Math.round((d-11)*100/(max-11)))),aim[2]];
- anzeige.hidden=false;anzeige.style.left=finger.x+'px';anzeige.style.top=finger.y+'px';
- anzeige.firstElementChild.style.transform='rotate('+winkel+'rad)';
- anzeige.firstElementChild.style.height=Math.min(max,d)+'px';
- anzeige.lastElementChild.textContent=aim[1]+' %';
+ if(!aufzug){aim=finger.alt.slice();anpassen();return}
+ const ziel=fest?finger.alt[0]:Math.atan2(dx,dz)+(bild.ego?finger.alt[0]:0);
+ // Längerer Weg für kurze Putts bei festgehaltener Richtung.
+ const anteil=Math.min(1,(d-11)/(max-11));
+ aim=[Math.atan2(Math.sin(ziel),Math.cos(ziel)),Math.max(1,Math.round(100*(fest?anteil**1.35:anteil))),aim[2]];
  if(!finger.aktiv){klang('zug');finger.aktiv=true}
  anpassen();
 }
@@ -258,18 +299,23 @@ function abbrechen(){
  if(finger&&meins())aim=finger.alt;
  aufzug=0;finger=null;$('zugbild').hidden=true;anpassen(true);
 }
-$('feld').onpointerdown=e=>{
- if(!meins()||finger||e.button!==0)return;
- $('feld').setPointerCapture(e.pointerId);finger={x:e.clientX,y:e.clientY,id:e.pointerId,alt:aim.slice()};
-};
-$('feld').onpointermove=zielen;
-$('feld').onpointerup=e=>{
- if(!finger||finger.id!==e.pointerId)return;
- zielen(e);
- if(!aufzug||!meins())return abbrechen();
- finger=null;$('zugbild').hidden=true;aufzug=0;anpassen(true);abschlag();
-};
-$('feld').onpointercancel=abbrechen;
+for(const flaeche of [$('feld'),$('los')]){
+ flaeche.onpointerdown=e=>{
+  if(!meins()||finger||e.button!==0)return;
+  tasten=false;
+  flaeche.setPointerCapture(e.pointerId);
+  finger={x:e.clientX,y:e.clientY,id:e.pointerId,alt:aim.slice(),fest:flaeche===$('los')};
+ };
+ flaeche.onpointermove=zielen;
+ flaeche.onpointerup=e=>{
+  if(!finger||finger.id!==e.pointerId)return;
+  zielen(e);
+  if(!aufzug||!meins())return abbrechen();
+  finger=null;$('zugbild').hidden=true;aufzug=0;anpassen(true);abschlag();
+ };
+ flaeche.onpointercancel=flaeche.onlostpointercapture=e=>{if(finger?.id===e.pointerId)abbrechen()};
+}
+$('los').oncontextmenu=e=>e.preventDefault();
 addEventListener('blur',()=>{if(finger)abbrechen()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){klangbild?.roll(0);if(finger)abbrechen()}});
 function anpassen(sofort=false){
@@ -278,8 +324,6 @@ function anpassen(sofort=false){
 }
 function fein(dir){if(meins()){aim[0]+=dir*Math.PI/360;anpassen(true)}}
 $('links').onclick=()=>fein(-1);$('rechts').onclick=()=>fein(1);
-$('kraft').oninput=e=>{if(meins()){aim[1]=+e.target.value;anpassen()}};
-$('kraft').onchange=()=>anpassen(true);
 $('spin').onclick=()=>{if(meins()){aim[2]=aim[2]===1?-1:aim[2]+1;anpassen(true);klang('klick')}};
 function abschlag(){
  if(!meins())return;
@@ -290,14 +334,14 @@ function abschlag(){
 function starten(a){
  raum?.send({art:'los',folge,a});rollen(a);
 }
-$('los').onclick=abschlag;
+$('los').onclick=e=>{if(!e.detail&&!finger)abschlag()};
 addEventListener('keydown',e=>{
- if(!meins()||fenster.open||$('optionen').open||e.target.matches('input,button,a'))return;
+ if(finger||!meins()||fenster.open||$('optionen').open||(e.target!==$('los')&&e.target.matches('input,button,a')))return;
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))return;
  e.preventDefault();freigeben();
  if(e.key===' ')abschlag();
  else if(e.key==='ArrowLeft'||e.key==='ArrowRight')fein(e.key==='ArrowLeft'?-1:1);
- else{aim[1]=Math.max(1,Math.min(100,aim[1]+(e.key==='ArrowUp'?1:-1)));anpassen(true)}
+ else{tasten=true;aim[1]=Math.max(1,Math.min(100,aim[1]+(e.key==='ArrowUp'?1:-1)));anpassen(true)}
 });
 // Der Gastgeber entscheidet die Reihenfolge. Nach dem Schuss gleicht der Gast seinen Stand ab.
 function sync(){
@@ -330,7 +374,7 @@ window.KoopStart=s=>{
  function auffrischen(){if(platz===0)sync();else s.send({art:'holen'})}
  // Auch bei verlorener Bestätigung den autoritativen Stand nachfordern.
  setInterval(()=>{if(verbunden&&wartet)auffrischen()},3500);
- s.onStatus(st=>{verbunden=st==='connected';hud();if(verbunden)auffrischen()});
+ s.onStatus(st=>{if(finger)abbrechen();verbunden=st==='connected';hud();if(verbunden)auffrischen()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)auffrischen()});
 };
 // Im Online-Raum baut erst KoopStart die Bahn. Vorher weder zeichnen noch den Raum verlassen.

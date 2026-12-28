@@ -46,14 +46,20 @@ export function platz(feld){
  const kugeln=farben.map(c=>oval(welt,c,0,0,0,.175,.175,.175)),schattenBall=oval(welt,schatten,0,0,0,.205,.012,.205);
  const punkte=Array.from({length:27},()=>oval(welt,schirm,0,0,0,.052,.052,.052));
  const spur=Array.from({length:7},()=>oval(welt,schirm,0,0,0,.06,.06,.06));
+ const kreis=new T.RingGeometry(.88,1,48);
+ const wellen=Array.from({length:4},()=>{
+  const m=mesh(welt,kreis,new T.MeshBasicMaterial({transparent:true,depthWrite:false,side:T.DoubleSide}),0,0,0);
+  m.rotation.x=-pi/2;return m;
+ });
  const sterne=Array.from({length:42},()=>box(welt,gold,0,0,0,.06,.085,.037));
  const brett=gruppe(),neu=[],fahne=gruppe(),rad=gruppe();
  zyl(fahne,weiss,.34,.88,0,.027,1.76);
  const schild=document.createElement('canvas');schild.width=128;schild.height=80;
  const nummer=new T.CanvasTexture(schild);
  const tuch=gruppe(fahne,.34,1.56,0);
- box(tuch,rot,.34,0,0,.69,.409,.036);
- mesh(tuch,new T.PlaneGeometry(.66,.4),new T.MeshBasicMaterial({map:nummer}),.34,0,.02);
+ const stoff=new T.PlaneGeometry(.72,.43,12,2);
+ mesh(tuch,stoff,new T.MeshBasicMaterial({map:nummer,side:T.DoubleSide}),.36,0,0);
+ const saum=stoff.attributes.position;
  const fahnenzahl=schild.getContext('2d');
  const muster=document.createElement('canvas');muster.width=muster.height=256;
  const ctx=muster.getContext('2d');
@@ -203,6 +209,7 @@ export function platz(feld){
   return liste;
  }
  let cx=0,cz=0,letzterZug=-1,ruhe=0;
+ const punkt=new T.Vector3();
  function male(t,stand,ball,pfad,effekte,spuren,aim,zug,zeit){
   const i=stand.wer,p=stand.balls[i],[x,z]=p.pos,jetzt=performance.now();
   const dt=Math.min(.1,(jetzt-(letzteZeit||jetzt))/1000);letzteZeit=jetzt;
@@ -242,6 +249,11 @@ export function platz(feld){
   koerper.children.forEach(o=>{if(o!==arm&&o!==kopf)o.visible=!ego});
   if(rotor)rad.rotation.z=-t*.00092;
   tuch.rotation.y=.22*Math.sin(t*.0025);
+  for(let j=0;j<saum.count;j++){
+   const u=stoff.attributes.uv.getX(j);
+   saum.setZ(j,u*(.085*Math.sin(8*u-t*.006)+.035*Math.sin(13*u-t*.009)));
+  }
+  saum.needsUpdate=true;
   figur.visible=!p.aus&&(modus==="stadt"||!ball||zeit<.63);
   figur.position.set(x,hoehe(b,x,z),z);figur.rotation.y=-aim[0];
   spieler.wechsel(i);
@@ -251,7 +263,7 @@ export function platz(feld){
   koerper.rotation.y=swing*kraft*.16;
   kopf.rotation.z=-.22+Math.sin(t*.003)*.024;
   kopf.rotation.y=(start?-.86:-.23)+.08*Math.sin(t*.002);
-  if(!ball&&effekte.length>14)ruhe=jetzt;
+  if(!ball&&effekte.some(k=>k.art==='loch'))ruhe=jetzt;
   if(!ball&&jetzt-ruhe<600)figur.position.y+=.17*Math.sin((jetzt-ruhe)*pi/600);
   for(let j=0;j<4;j++){
    const k=kugeln[j],s=stand.balls[j];k.visible=!!s&&!s.aus;
@@ -269,12 +281,30 @@ export function platz(feld){
    m.position.set(...pfad[j]);m.scale.setScalar(.046+.012*Math.sin(t*.009-j*.64));
   });
   spur.forEach((m,j)=>{const k=spuren[j];m.visible=!!k;if(k){m.position.set(k[0],k[2]+hoehe(b,k[0],k[1]),k[1]);m.scale.setScalar(.014+j*.011)}});
+  let index=0;
+  for(const k of effekte){
+   if(!k.anfang||index>=wellen.length)continue;
+   const ziel=k.art==='loch',wasser=k.art==='wasser';
+   for(let j=0;j<(ziel||wasser?2:1)&&index<wellen.length;j++){
+    const w=wellen[index++],u=(t-k.t-j*105)/(ziel?625:wasser?545:270);
+    w.visible=u>=0&&u<1;
+    if(!w.visible)continue;
+    w.position.set(k.x,hoehe(b,k.x,k.z)+.052,k.z);
+    w.material.color.set(ziel?'#ffda58':wasser?'#9bfaff':k.art==='tor'?'#c684ff':'#fff7c9');
+    w.material.opacity=.86*(1-u);
+    w.scale.setScalar(.15+(ziel?1.6:wasser?1.14:.64)*(1-(1-u)**2));
+   }
+  }
+  for(;index<wellen.length;index++)wellen[index].visible=false;
   sterne.forEach((m,j)=>{
    const k=effekte[j];m.visible=!!k;if(!k)return;
    const a=(t-k.t)/800;m.material=material(k.c);m.rotation.set(a*8,j,a*12);
+   const groesse=(k.art==='loch'?1.85:k.art==='wasser'?1.4:1.14)*Math.max(0,1-a*a);
+   m.scale.set(.06*groesse,(k.art==='bande'?.175:.1)*groesse,.045*groesse);
    m.position.set(k.x+k.vx*a,hoehe(b,k.x,k.z)+.16+k.h*a*(1-a),k.z+k.vz*a);
   });
   renderer.render(welt,cam);
+  if(zug)return punkt.copy(kugeln[i].position).project(cam);
  }
  return {software,bauen,vorschau,male,get ego(){return sicht==="ego"},kamera(wahl){if(ansichten.includes(wahl))sicht=wahl}};
 }
