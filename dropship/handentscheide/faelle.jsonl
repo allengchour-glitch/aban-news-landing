@@ -66,3 +66,16 @@
 {"id": "15497422143873", "erstes": "77862381257095", "grund": "Titel-Bild-Abgleich: dieses Bild zeigt die Ware klarer"}
 {"id": "15450857275777", "grund": "Ausführungen ohne EU-Stecker (Lieferant führt die EU-Fassung eigens) — passen hier in keine Dose", "weg": ["USB-Anschluss", "USB Bluetooth"]}
 {"id": "15496358789505", "grund": "Vier parallele Streifen auf der Schuhseite — zu nah an der Streifenmarke von Adidas; die drei Farben ohne Streifen bleiben", "weg": ["Schwarz", "Blau", "Schwarz / Weiss", "Grün", "Rot"]}
+{"id": "15448880480641", "grund": "Uhr mit Stromstössen auf die Haut: Bilder nennen «10 Levels of Electric Shock», «Can Actively Discharge» und «High Pressure 2nd Generation» und versprechen Abgewöhnen und Schutz vor Müdigkeit. Titel und Text verschweigen das und nennen eine Pulsuhr.", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "15452680913281", "grund": "Beamer mit Speicherkarte voller kopierter Konsolenspiele: alle Bilder werben mit «19000+ Games» für PlayStation, PSP, N64, Game Boy und Sega, dazu Logos von Netflix, YouTube, Spotify und Prime Video auf dem Karton.", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "15512413176193", "grund": "Aufnäher mit dem Logo der bekannten Marke Carhartt auf Leine und Geschirr (Bild 1, 2 und 4)", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "16811881333127", "grund": "Bild 1 zeigt ein Gerät mit der Marke «ageLOC» von Nu Skin, die Geltuben gehören zu diesem System (bekannte fremde Marke)", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "16766343283079", "grund": "Plasma-Stift mit Stahlnadeln zum Wegbrennen von Warzen, Muttermalen, Flecken und Tattoos (Bild 3 und 4): Medizinprodukt, Verletzungsgefahr", "entwurf": ["medizinprodukt-nicht-live"]}
+{"id": "16775597457799", "grund": "Medizinprodukt: Inhaliergerät (Vernebler) mit Atemmasken und Mundstück, als Gesichtssprüher angeboten", "entwurf": ["medizinprodukt-nicht-live"]}
+{"id": "15448829264257", "grund": "Schachtel auf Bild 1 nennt «Nail Cleaning Laser Devices», also ein Lasergerät zur Nagelbehandlung (Medizinprodukt), Bild 4 dagegen eine UV/LED-Nagellampe: unklar, welches Gerät geliefert wird", "entwurf": ["falsche-ware-nicht-live"]}
+{"id": "15493500076417", "grund": "Packung trägt den Schriftzug «Dashing Diva Magic Press», eine bekannte Marke für Kunstnägel", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "16645065343367", "grund": "Braunes und schwarzes Schachbrettmuster wie das Damier-Muster von Louis Vuitton auf der ganzen Tasche", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "15500103876993", "grund": "Naht-Übungsset mit Skalpellgriff, einzeln verpackten chirurgischen Klingen und chirurgischem Nahtmaterial mit Nadeln (Klingen im Set, Medizinprodukt)", "entwurf": ["klinge-nicht-live"]}
+{"id": "15511942824321", "grund": "Babykissen mit Mulde (Kopfformkissen für Säuglinge): Kissen gehören wegen Erstickungsgefahr nicht ins Babybett, gefährliche Babyware", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "15520397394305", "grund": "Grosses H auf Orange, geschmückte Pferde und Rundemblem: Muster der Luxusmarke Hermès.", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "15501054869889", "grund": "Bekannte Filmfiguren: der kleine weisse Totoro und die Russmännchen aus «Mein Nachbar Totoro», auf dem Beutel steht der japanische Filmtitel.", "entwurf": ["lizenzfigur-nicht-live"]}

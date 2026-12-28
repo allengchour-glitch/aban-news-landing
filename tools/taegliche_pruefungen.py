@@ -206,6 +206,7 @@ PRUEFUNGEN = [
     ("GROESSE-SICHTBAR-TEST", ["python3", "automation/fortura_groesse_zeigen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("GROESSE-ERGAENZEN-TEST", ["python3", "automation/fortura_groesse_ergaenzen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FAKTENBLOCK-TEST", ["python3", "automation/faktenblock_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("FARBWERT-DUBLETTEN-TEST", ["python3", "automation/farbwert_dubletten.py", "--selbsttest"], "exit", "--selbsttest"),
     ("GROESSEN-ORDNUNG-TEST", ["python3", "automation/groessen_ordnung.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FASNACHT-ANLEGEN-TEST", ["python3", "automation/fasnacht_anlegen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("TITEL-TEXT-SAMMELN-TEST", ["python3", "automation/titel_text_sammeln.py", "--selbsttest"], "exit", "--selbsttest"),

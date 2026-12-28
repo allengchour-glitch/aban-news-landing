@@ -4,6 +4,8 @@
 ANLASS: 3'054 von 26'489 Grössenfeldern standen durcheinander («45, 44, 37, 40, 43, 38, 35 …», «M, XL, L»): Shopify zeigt die Werte in der Reihenfolge, in der der Lieferant sie liefert.
 Geändert wird NUR die Reihenfolge (productOptionsReorder): Ausführungen, Preise, Bestand, SKU und Bilder bleiben.
  · Nur Felder mit einem Grössen-Namen und nur, wenn JEDER Wert lesbar ist (Buchstaben ODER Zahlen, nie gemischt) und kein Rang doppelt vorkommt («M Damen, L Damen, M Herren» bleibt so).
+ · Shopify zeigt die Werte in der Reihenfolge, in der sie an den Ausführungen ZUERST vorkommen. Fehlt der ersten Farbe die kleinste Grösse, bleibt die Liste trotz Umordnen durcheinander
+   («L, XL, XXL, 3XL, M»): dann kommt eine Farbe mit allen Grössen nach vorn, aber nur, wenn die Farbe auf dem Hauptbild dabei nicht nach hinten rutscht.
  · Vorher Sicherung nach dropship/groessen-ordnung/sicherung.jsonl, danach Rücklesen. Zweiter Lauf = «schon so».
     python3 automation/groessen_ordnung.py --selbsttest
     python3 automation/groessen_ordnung.py [EXPORT.jsonl|IDS.txt]            # Probelauf; ohne Datei die neuen Artikel der letzten 3 Tage (Tageslauf im Aufseher)
@@ -29,7 +31,8 @@ VORSATZ = r"^(?:eu|us|uk|gr\.?|grösse|nr\.?|ca\.?|ø|bis)?\s*"
 BUCHSTABE = re.compile(VORSATZ + r"(x{1,4}[sl]|\d{1,2}x[sl]|[sml])(?![a-z0-9])")
 EINHEIT = {"mm": .1, "cm": 1, "m": 100, "zoll": 2.54, "ml": 1, "cl": 10, "l": 1000, "mg": .001, "g": 1, "kg": 1000, "mb": .001, "gb": 1, "tb": 1000, "mah": 1, "w": 1, "kw": 1000, "monate": 1, "monat": 1, "jahre": 12, "jahr": 12}
 ZAHL = re.compile(VORSATZ + r"(\d+(?:\.\d+)?)(?:\s*(?:bis|[-–—/x×*+])\s*(\d+(?:\.\d+)?))?(?:\s*[x×*]\s*(\d+(?:\.\d+)?))?\s*(" + "|".join(sorted(EINHEIT, key=len, reverse=True)) + r"|er(?:[- ]?(?:set|pack))?|stück|paar|\"|″)?(?![a-z0-9.,])")
-FRAGE = "query($i:ID!){product(id:$i){id title status options{id name optionValues{name hasVariants}}}}"
+FRAGE = "query($i:ID!){product(id:$i){id title status featuredMedia{id} options{id name optionValues{name hasVariants}} variants(first:250){pageInfo{hasNextPage} nodes{selectedOptions{name value} media(first:1){nodes{id}}}}}}"
+KURZ = "query($i:ID!){product(id:$i){id title status options{id name optionValues{name hasVariants}}}}"
 
 
 def rang(w):
@@ -66,6 +69,27 @@ def plan(optionen):
     return neu if anders else None
 
 
+def sichtbar(optionen, V):
+    """Reihenfolge, wie Shopify sie nach dem Umordnen zeigt: Ausführungen nach den Feldern sortiert, je Feld die Werte in der Folge ihres ersten Auftretens. V = [{Feld: Wert}]"""
+    platz = [{w: k for k, w in enumerate(W)} for _, W in optionen]; S = sorted(V, key=lambda v: [platz[k][v[n]] for k, (n, _) in enumerate(optionen)])
+    return [(n, list(dict.fromkeys(v[n] for v in S))) for n, _ in optionen]
+
+
+def mit_farbe(optionen, V, bild, haupt):
+    """(zu setzende Ordnung, sichtbare Ordnung danach) oder None. Nur die Grössenfelder müssen stimmen. bild = {(Feld, Wert): Bildnummer}, haupt = Hauptbild des Artikels."""
+    def gut(o):
+        x = sichtbar(o, V)
+        return x if all(a == b for a, b in zip(o, x) if FELD.search(a[0])) else None
+    if not V or gut(optionen):
+        return optionen, (gut(optionen) if V else optionen)
+    n, W = optionen[0]; vorn = bild.get((n, W[0])) == haupt and haupt is not None      # die erste Farbe ist die auf dem Hauptbild
+    for w in sorted(W[1:], key=lambda x: bild.get((n, x)) != haupt):
+        o = [(n, [w] + [x for x in W if x != w])] + optionen[1:]
+        if gut(o) and (not vorn or bild.get((n, w)) == haupt):
+            return o, gut(o)
+    return None
+
+
 def felder(p):
     """Werte mit Ausführung zuerst, leere Reste (hasVariants false) dahinter."""
     return [(o["name"], [v["name"] for v in o["optionValues"] if v.get("hasVariants", True)] + [v["name"] for v in o["optionValues"] if not v.get("hasVariants", True)]) for o in p["options"]]
@@ -81,6 +105,17 @@ def ordne(gql, i, scharf, sicher, warte=time.sleep):
     neu = plan(voll)
     if not neu:
         return "schon so", p["title"], ""
+    if p["variants"]["pageInfo"]["hasNextPage"]:
+        return "über 250 Ausführungen", p["title"], ""
+    V = [{o["name"]: o["value"] for o in v["selectedOptions"]} for v in p["variants"]["nodes"]]; bild = {}
+    for v, x in zip(V, p["variants"]["nodes"]):
+        for m in x["media"]["nodes"][:1]:
+            for n in v.items():
+                bild.setdefault(n, m["id"])
+    neu = mit_farbe(neu, V, bild, (p.get("featuredMedia") or {}).get("id"))
+    if not neu:
+        return "bliebe durcheinander", p["title"], ""
+    neu, soll = neu
     rest = {n: [x for x in w if x not in dict(voll)[n]] for n, w in alt} if leer else {}
     zeig = " | ".join(f"{n}: {', '.join(a[:9])} ⇒ {', '.join(b[:9])}" for (n, a), (_, b) in zip(voll, neu) if a != b)
     if not scharf:
@@ -90,8 +125,8 @@ def ordne(gql, i, scharf, sicher, warte=time.sleep):
     if e:
         return "Fehler", p["title"], e
     for k in range(4):
-        q = gql(FRAGE, {"i": G + str(i)})["product"]
-        if [(o["name"], [v["name"] for v in o["optionValues"] if v.get("hasVariants", True)]) for o in q["options"]] == neu:
+        q = gql(KURZ, {"i": G + str(i)})["product"]
+        if [(o["name"], [v["name"] for v in o["optionValues"] if v.get("hasVariants", True)]) for o in q["options"]] == soll:
             return "geordnet", p["title"], zeig
         warte(1 + k)
     return "Fehler", p["title"], "Rücklesen abweichend"
@@ -159,7 +194,11 @@ def selbsttest():
             if not Z["stumm"]:
                 Z["o"] = [[o["name"], [v["name"] for v in o["values"]]] for o in x["o"]]
             return {"productOptionsReorder": {"userErrors": []}}
-        return {"product": {"id": "g", "title": "T", "status": Z["st"], "options": [{"id": n, "name": n, "optionValues": [{"name": v, "hasVariants": v not in Z["leer"]} for v in w]} for n, w in Z["o"]]}}
+        A = [[]]
+        for n, w in Z["o"]:
+            A = [a + [{"name": n, "value": v}] for a in A for v in w if v not in Z["leer"]]
+        return {"product": {"id": "g", "title": "T", "status": Z["st"], "featuredMedia": {"id": "h"}, "options": [{"id": n, "name": n, "optionValues": [{"name": v, "hasVariants": v not in Z["leer"]} for v in w]} for n, w in Z["o"]],
+                            "variants": {"pageInfo": {"hasNextPage": Z.get("viele", False)}, "nodes": [{"selectedOptions": a, "media": {"nodes": []}} for a in A]}}}
     W = lambda *_: None
     ok("Probelauf schreibt nicht", ordne(gql, 1, False, ges.append, W)[0] == "offen" and not ges and "mutation" not in log)
     ok("scharf", ordne(gql, 1, True, ges.append, W)[0] == "geordnet" and Z["o"][1][1] == T("S|M|L") and Z["o"][0][1] == T("Rot|Blau") and ges[0]["alt"][1][1] == T("M|S|L"))
@@ -168,8 +207,17 @@ def selbsttest():
     ok("leerer Rest dahinter", ordne(gql, 1, True, ges.append, W)[0] == "geordnet" and Z["o"][0][1] == T("S|M|XL"))
     Z.update(o=[["Grösse", T("M|S")]], leer=[], stumm=True)
     ok("Shopify nimmt es nicht an = Fehler", ordne(gql, 1, True, ges.append, W)[0] == "Fehler")
+    Z.update(o=[["Grösse", T("M|S")]], stumm=False, viele=True); ok("zu viele Ausführungen", ordne(gql, 1, True, ges.append, W)[0] == "über 250 Ausführungen"); Z["viele"] = False
+    V = [{"Farbe": f, "Grösse": g} for f, G_ in (("Blau", "L|XL"), ("Pink", "M|L|XL"), ("Rot", "M|L|XL")) for g in T(G_)]; o = [("Farbe", T("Blau|Pink|Rot")), ("Grösse", T("M|L|XL"))]
+    ok("so zeigt es Shopify", sichtbar(o, V)[1][1] == T("L|XL|M"))
+    f = lambda *a: (mit_farbe(*a) or [None])[0]
+    ok("volle Farbe nach vorn", f(o, V, {}, "h") == [("Farbe", T("Pink|Blau|Rot")), o[1]])
+    ok("volle Farbe mit dem Hauptbild geht vor", f(o, V, {("Farbe", "Rot"): "h", ("Farbe", "Blau"): "x"}, "h") == [("Farbe", T("Rot|Blau|Pink")), o[1]])
+    ok("Farbe auf dem Hauptbild bleibt vorn", f(o, V, {("Farbe", "Blau"): "h", ("Farbe", "Pink"): "x"}, "h") is None)
+    ok("Grösse als erstes Feld geht immer, Farben zeigt Shopify nach Auftreten", mit_farbe(o[::-1], V, {("Farbe", "Blau"): "h"}, "h") == (o[::-1], [o[1], ("Farbe", T("Pink|Rot|Blau"))]))
+    ok("keine Farbe hat alle: bleibt", f(o, [{"Farbe": "Blau", "Grösse": "XL"}, {"Farbe": "Pink", "Grösse": "L"}, {"Farbe": "Rot", "Grösse": "M"}], {}, "h") is None)
     Z.update(st="DRAFT"); ok("Entwurf wird nicht angefasst", ordne(gql, 1, True, ges.append, W)[0] == "nicht aktiv")
-    print("GROESSEN-ORDNUNG Selbsttest:", "OK (24)" if not F else "FEHLER " + ", ".join(F))
+    print("GROESSEN-ORDNUNG Selbsttest:", "OK (31)" if not F else "FEHLER " + ", ".join(F))
     return 1 if F else 0
 
 
