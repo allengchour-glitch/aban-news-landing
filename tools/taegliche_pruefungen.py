@@ -194,6 +194,7 @@ PRUEFUNGEN = [
     ("KINDER-SICHERHEIT-TEST", ["python3", "automation/kinder_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
     ("BABY-SICHERHEIT-TEST", ["python3", "automation/baby_sicherheit.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FUELLSTOFF-TEST", ["python3", "automation/fuellstoff_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("MOBILFUNK-TEST", ["python3", "automation/mobilfunk_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FIGUREN-TEST", ["python3", "automation/figuren.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FIGUREN", ["python3", "automation/figuren.py", "--wache"], "wache", "--wache"),
     ("EINHEITEN-TEST", ["python3", "automation/einheiten_wache.py", "--selbsttest"], "exit", "--selbsttest"),

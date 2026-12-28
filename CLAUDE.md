@@ -462,6 +462,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-28 · 🍽️ **Kunststoffgeschirr mit Bambus/Weizenstroh ist hier verboten (`fuellstoff_wache.py`), 2G/3G-Geräte funktionieren hier nicht (`mobilfunk_wache.py`); Figuren und fremde Tasten stecken im Namen der AUSFÜHRUNG; Titel immer gegen den englischen CJ-Namen lesen («Draw Box» = Lostrommel).** Journal 28.12. 🍽️
 - 2026-12-28 · 📏 **Auswahlwerte vom Artikel her denken («32 g» = 32 GB; Passform und Kapazität nie nummerieren): `einheiten_wache.py` täglich; meldet die Ampel «AUSWAHL-LAUF» übersprungene Artikel, übersetzt die Sitzung selbst (`dropship/auswahl-etiketten-2812/LIESMICH.md`).** Journal 28.12. 📏
 - 2026-12-28 · ⚖️ **CJ schreibt chinesische Pfund als «kg» («M 80–100 kg» = 40–50 kg): `jin_gewicht.py` täglich; nach jedem Schreiblauf denselben Probelauf noch einmal, er muss «nichts zu tun» sagen.** Journal 28.12. ⚖️
 - 2026-12-28 · 👜 **Markenkopien: Name, Logo, Monogramm oder Etikett AUF der Ware = raus, Ähnlichkeit ohne Zeichen = bleibt; 37 von 2'494 gedraftet, Import-Bildfrage kennt jetzt Luxusmuster.** Journal 28.12. 👜
@@ -469,7 +470,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-28 · 🛑 **Import stand 4 Tage (10–25 statt ~750 Produkte am Tag): Google-Bildprüfung ohne Guthaben, auch der Gratis-Schlüssel (gleiches Zahlungskonto) → Groq-Ersatz ~85 am Tag, Ampel «IMPORT-TAKT» (`import_takt_wache.py`); jede Notbremse braucht eine Zeile «heute X statt Y», jede Mutationsprobe eine unveränderte Kopie, die grün ist.** Journal 28.12. 🛑
 - 2026-12-28 · ⛔ **Alle drei CJ-Importer prüfen Recht, Namen und Text VOR dem Anlegen (`lib/neuware_tore.mjs`, täglich mit `main` verglichen); Tags auf `-nicht-live` werden nie wiederbelebt (`nicht_live.py`).** Journal 28.12. ⛔
 - 2026-12-28 · ⭐ **Label mit Zahl braucht einen Nachrechner (`bestbewertet_wache.py`); Index-Klicks wirken (9 von 10 Seiten in Stunden bei Google); Play-Belege liegen im Papierkorb → bei Mail-Suche `includeTrash`.** Journal 28.12. ⭐
-- 2026-12-27 · 🥾 **Arbeitsschuhe versprachen Schutz ohne Prüfung, ein Erwachsenen-Kissen hiess «für Babys», Orthesen waren im Verkauf → Wächter nach ZWECK statt Name; ein gemeinsames Schloss nie über das Lesen halten (ein Lauf > 35 min blockierte alle Text-Schreiber).** Journal 27.12. 🥾
 
 - 2026-10-06 · ⛔ **Betreiber «1 nein 2 nein»: KEINE Creator-Anfragen, KEINE eigenen Gesichts-/Handyvideos — nicht erneut vorschlagen; Reichweite nur automatisch.** → Journal 06.10. 19:40
 

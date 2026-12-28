@@ -76,26 +76,26 @@ M = "mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{status} 
 T = "mutation($i:ID!,$t:[String!]!){%s(id:$i,tags:$t){userErrors{message}}}"
 
 
-def merken(pid, aktion, titel):
-    with open(LEDGER, "a", encoding="utf-8") as f:
-        f.write("\t".join([time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), pid.split("/")[-1], aktion, titel]) + "\n")
+def lauf(name, urteil, selbsttest, sperrtag, freitag, ledger, fragen=None):
+    """Gemeinsamer Lauf der Verkaufssperren (FUELLSTOFF, MOBILFUNK): Export lesen, Treffer live nachlesen, Entwurf + Sperrtag, Ledger, Schlusszeile. fragen(p) → Grund: nur melden."""
+    def merken(pid, aktion, titel):
+        with open(ledger, "a", encoding="utf-8") as f:
+            f.write("\t".join([time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), pid.split("/")[-1], aktion, titel]) + "\n")
 
-
-def main():
     if "--selbsttest" in sys.argv:
         return 0 if selbsttest() else 1
     if not selbsttest():
-        print("FUELLSTOFF: ABBRUCH, Selbsttest rot")
+        print(f"{name}: ABBRUCH, Selbsttest rot")
         return 1
     from kaufwille_zeile import gql
     if "--zurueck" in sys.argv:
         for i in sys.argv[sys.argv.index("--zurueck") + 1].split(","):
             g = "gid://shopify/Product/" + i.strip()
-            gql(T % "tagsRemove", {"i": g, "t": [SPERRTAG]}); gql(T % "tagsAdd", {"i": g, "t": [FREITAG]})
+            gql(T % "tagsRemove", {"i": g, "t": [sperrtag]}); gql(T % "tagsAdd", {"i": g, "t": [freitag]})
             print(i, gql(M, {"p": {"id": g, "status": "ACTIVE"}})["productUpdate"])
             merken(g, "zurueck", "")
         return 0
-    n, treffer = 0, []
+    n, treffer, offene = 0, [], []
     for l in open(EXPORT, encoding="utf-8"):
         try:
             p = json.loads(l)
@@ -105,8 +105,10 @@ def main():
             n += 1
             if urteil(p):
                 treffer.append(p["id"])
+            elif fragen and fragen(p):
+                offene.append(p["id"])
     if n < 40000:
-        print(f"FUELLSTOFF: ABBRUCH, Export unvollständig ({n} Produkte)")
+        print(f"{name}: ABBRUCH, Export unvollständig ({n} Produkte)")
         return 1
     weg = fehler = offen = 0
     for k in range(0, len(treffer), 50):
@@ -118,16 +120,23 @@ def main():
                 offen += 1
                 print(f"  {p['id'].split('/')[-1]} {u}: {p['title'][:80]}")
                 continue
-            t = gql(T % "tagsAdd", {"i": p["id"], "t": [SPERRTAG]})["tagsAdd"]["userErrors"]
+            t = gql(T % "tagsAdd", {"i": p["id"], "t": [sperrtag]})["tagsAdd"]["userErrors"]
             r = gql(M, {"p": {"id": p["id"], "status": "DRAFT"}})["productUpdate"]
             ok = not t and not r["userErrors"] and r["product"]["status"] == "DRAFT"
             weg += ok
             fehler += not ok
             merken(p["id"], f"entwurf:{u}" if ok else "FEHLER", p["title"])
             print(f"  {p['id'].split('/')[-1]} → Entwurf ({u}): {p['title'][:70]}" if ok else f"  FEHLER {p['id']} {t or r['userErrors']}")
-    print(f"FUELLSTOFF: {weg} auf Entwurf, {offen} offen" + (f" · ⚠️ {fehler} Fehler" if fehler else "") + f" ({n} aktive Produkte gelesen)")
+    unklar = 0
+    for k in range(0, len(offene), 50):
+        for p in gql(Q, {"i": offene[k:k + 50]})["nodes"]:
+            g = p and p["status"] == "ACTIVE" and not urteil(p) and fragen(p)
+            if g:
+                unklar += 1
+                print(f"  ansehen {p['id'].split('/')[-1]} {g}: {p['title'][:80]}")
+    print(f"{name}: {weg} auf Entwurf, {offen} offen" + (f" · ⚠️ {unklar} ansehen" if unklar else "") + (f" · ⚠️ {fehler} Fehler" if fehler else "") + f" ({n} aktive Produkte gelesen)")
     return 1 if fehler else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(lauf("FUELLSTOFF", urteil, selbsttest, SPERRTAG, FREITAG, LEDGER))

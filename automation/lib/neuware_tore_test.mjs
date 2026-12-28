@@ -12,7 +12,7 @@ const DATEIEN = ['recht_sperre.mjs', 'recht_sperre_test.mjs', 'text_sauber.mjs',
 const vonMain = (f) => execFileSync('git', ['show', 'origin/main:automation/lib/' + f], { cwd: REPO, encoding: 'utf8', maxBuffer: 2e7, stdio: ['ignore', 'pipe', 'ignore'] });
 
 async function selbsttest(modul) {
-  const { rechtTor, namensMaengel, textSauber, babyTor, layoutTor, fuellstoffTor, figurTor } = await import(modul), rot = []; let n = 0;
+  const { rechtTor, namensMaengel, textSauber, babyTor, layoutTor, fuellstoffTor, figurTor, mobilfunkTor } = await import(modul), rot = []; let n = 0;
   const ok = (name, x) => { n++; if (!x) rot.push(name); };
   ok('verbotene Ware mit Kennung und Grund', /^laserpointer: /.test(rechtTor({ titel: 'Laserpointer mit USB-Ladefunktion' })) && /^helm: /.test(rechtTor({ titel: 'Velohelm für Erwachsene' })) && /^ipl: /.test(rechtTor({ titel: 'IPL-Haarentfernungsgerät für Damen' })));
   ok('eindeutiges Wort im Text zählt auch', /^radarwarner: /.test(rechtTor({ titel: 'Anzeige fürs Auto', text: '<p>Funktioniert als Radarwarner.</p>' })));
@@ -37,6 +37,13 @@ async function selbsttest(modul) {
     ok('Geschirr mit Pflanzenfüllstoff gesperrt', K.sperre.every(([x, y]) => fuellstoffTor(x, y) !== '' && /^fuellstoff: /.test(rechtTor({ titel: x, text: y }))));
     ok('… auch wenn nur CJ den Stoff nennt', /^fuellstoff: /.test(rechtTor({ titel: 'Lunchbox mit Fächern', text: '<p>Praktisch</p>', cjText: 'Material: <b>wheat straw</b>' })) && /^fuellstoff: /.test(rechtTor({ titel: 'Lunchbox mit Fächern', cjName: 'Wheat Straw Lunch Box' })));
     ok('Bambusholz, Bagasse, Tiernapf und Stoff bleiben frei', K.frei.every(([x, y]) => fuellstoffTor(x, y) === '') && fuellstoffTor() === '' && fuellstoffTor(null, null) === '');
+  }
+  {
+    const K = JSON.parse(fs.readFileSync(path.join(REPO, 'automation', 'data', 'mobilfunk_regel.json'), 'utf8')).kanarien;
+    ok('nur 2G/3G gesperrt, Netz genannt', K.alt.every(([x, y]) => /^nur /.test(mobilfunkTor(x, y)) && /^mobilfunk: nur /.test(rechtTor({ titel: x, text: y }))));
+    ok('SIM-Karte ohne Netzangabe gesperrt', K.unbekannt.every(([x, y]) => / ohne Netzangabe$/.test(mobilfunkTor(x, y)) && /^mobilfunk: /.test(rechtTor({ titel: x, text: y }))));
+    ok('4G, Bluetooth, Stoffgewicht und Zubehör bleiben frei', K.frei.every(([x, y]) => mobilfunkTor(x, y) === '') && mobilfunkTor() === '' && mobilfunkTor(null, null) === '');
+    ok('… auch wenn nur CJ das Netz nennt', /^mobilfunk: nur GSM/.test(rechtTor({ titel: 'Kinderuhr mit Kamera', text: '<p>Schön</p>', cjText: '<p>Call function <b>GSM</b>850/900/1800/1900</p>' })) && rechtTor({ titel: 'Kinderuhr', text: '<p>mit SIM-Karte</p>', cjName: '4G Kids Watch' }) === '');
   }
   ok('nur geschützte Figuren → gesperrt', /^figur: /.test(rechtTor({ titel: 'Kuscheldecke', varianten: ['Travel Snoopy', 'Blue Stitch'] })));
   ok('eine neutrale Ausführung oder keine Angabe → frei', rechtTor({ titel: 'Kuscheldecke', varianten: ['Travel Snoopy', 'Camping'] }) === '' && figurTor([]) === '' && figurTor() === '' && figurTor([null]) === '' && rechtTor({ titel: 'Kuscheldecke' }) === '');
