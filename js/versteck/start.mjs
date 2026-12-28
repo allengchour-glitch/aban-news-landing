@@ -610,6 +610,14 @@ function ende() {
     knopf("Spielauswahl", heim),
   );
 }
+function mikroStatus() {
+  $("mehr").textContent = mikro ? "🎙" : "•••";
+  $("mehr").title = mikro ? "Mikrofon aktiv · Menü" : "Menü";
+  $("mehr").style.background = mikro ? "#b33641" : "";
+  if (host) ichJetzt().mikro = mikro;
+  else melden();
+  musizieren();
+}
 function schreibenFenster() {
   const verlauf = document.createElement("div");
   verlauf.id = "verlauf";
@@ -635,13 +643,15 @@ function schreibenFenster() {
     knopf("Senden", los, true),
     ...(netzwerk
       ? [
-          knopf(mikro ? "Mikro ausschalten" : "Sprachchat starten", async () => {
+          knopf(mikro ? "Mikro ausschalten" : "Sprachchat starten", async (e) => {
+            const taste = e.currentTarget;
+            taste.disabled = true;
             try {
               mikro = await netzwerk.mikro();
-              if (host) ichJetzt().mikro = mikro;
-              else melden();
-              schreibenFenster();
+              mikroStatus();
+              if (dialog.open && taste.isConnected) schreibenFenster();
             } catch {
+              taste.disabled = false;
               ui.append(text("Kein Mikrofonzugriff. Du kannst weiter schreiben."));
             }
           }),
@@ -995,8 +1005,8 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && mikro) {
     netzwerk.mikro();
     mikro = false;
-    if (host) ichJetzt().mikro = false;
-    else melden();
+    mikroStatus();
+    if ($("verlauf") && dialog.open) schreibenFenster();
   }
   if (!host) {
     sende({ v: [0, 0] });

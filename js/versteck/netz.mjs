@@ -92,6 +92,12 @@ export function netz(code, host, empfang, abgang, meldung) {
   function anruf(c) {
     if (!c) return;
     anrufe.set(c.peer, c);
+    const frist = setTimeout(() => {
+      if (anrufe.get(c.peer) === c && !ton.has(c.peer)) {
+        ende();
+        c.close();
+      }
+    }, 12000);
     c.on("stream", (s) => {
       if (ton.has(c.peer)) return;
       const a = new Audio();
@@ -100,6 +106,7 @@ export function netz(code, host, empfang, abgang, meldung) {
       a.play().catch(() => meldung("Ton im Sprachmenü erneut aktivieren"));
     });
     const ende = () => {
+      clearTimeout(frist);
       if (anrufe.get(c.peer) !== c) return;
       anrufe.delete(c.peer);
       const a = ton.get(c.peer);
@@ -112,8 +119,11 @@ export function netz(code, host, empfang, abgang, meldung) {
     c.on("close", ende);
     c.on("error", ende);
   }
-  peer.on("call", (c) => {
-    if (stumm || !stimmen.includes(c.peer) || anrufe.has(c.peer)) {
+  peer.on("call", async (c) => {
+    // Die Signalisierung kann vor der Freigabe des anderen Spielers eintreffen.
+    for (let i = 0; i < 20 && !stumm && !stimmen.includes(c.peer); i++)
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    if (aus || stumm || !stimmen.includes(c.peer) || anrufe.has(c.peer)) {
       c.close();
       return;
     }
@@ -122,7 +132,17 @@ export function netz(code, host, empfang, abgang, meldung) {
   });
   function sprechen(liste) {
     stimmen = liste;
-    for (const [id, c] of anrufe) if (!liste.includes(id) || stumm) c.close();
+    for (const [id, c] of anrufe)
+      if (!liste.includes(id) || stumm) {
+        c.close();
+        anrufe.delete(id);
+        const a = ton.get(id);
+        if (a) {
+          a.pause();
+          a.srcObject = null;
+          ton.delete(id);
+        }
+      }
     if (!stumm) for (const id of liste) if (id > peer.id && !anrufe.has(id)) anruf(peer.call(id, stream));
   }
   function stop() {
@@ -136,7 +156,7 @@ export function netz(code, host, empfang, abgang, meldung) {
       return false;
     }
     stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true }, video: false });
-    if (aus) {
+    if (aus || document.hidden) {
       stop();
       return false;
     }
