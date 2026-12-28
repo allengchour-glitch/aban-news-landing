@@ -58,9 +58,12 @@ def einheiten(w):
     w = re.sub(r"(\d\s*)(mah|wh|kg|mm|cm|ml|g|l|m|w|v|a|h)\s*\(\s*\2\s*\)", r"\1\2", w, flags=re.I)   # «220V (V)»
     w = re.sub(r"(\d)\s*\(\s*(mah|wh|kg|mm|cm|ml|g|l|m|w|v|a|h)\s*\)", r"\1 \2", w, flags=re.I)
     w = re.sub(r"(\d)\s*(v)\s*[/ ]?\s*(\d)", r"\1 V / \3", w, flags=re.I) if re.search(r"\d\s*v\s*[/ ]?\s*\d+(?:\.\d+)?\s*a\b", w, re.I) else w
+    w = re.sub(r"(\d)\.\s+(\d)", r"\1.\2", w); w = re.sub(r"^((?:ca\. )?\d) (\d\d)(?=\s*[cm]m\b)", r"\1\2", w)          # «10. 1mm», «1 80mm»
+    w = re.sub(r"(?<=[a-zA-Z])\s*\((?:ml|l|m|cm|mm|g|kg|v|w)\)$", "", w, flags=re.I); w = re.sub(r"(\d\s*[cm]m)\s*/\s*\d[\d.]*\s*[\"″”].*$", r"\1", w)   # «23L-27L (ml)», «3cm/7.67\" × …»
     for a, b in EINHEIT:
         w = re.sub(rf"(\d)\s*{a}(?![A-Za-zäöüÄÖÜ²³{'' if a in 'wva' else '/'}])", rf"\1 {b}", w, flags=re.I)
     w = re.sub(r"(\d)\s*hz\b", r"\1 Hz", w, flags=re.I)
+    w = re.sub(r"(\d+(?:\.\d+)?) (l|ml)\s*[-–]\s*(\d+(?:\.\d+)?) \2\b", r"\1–\3 \2", w)
     w = re.sub(r"(\d+) V\s*[-–]\s*(\d+) V", r"\1–\2 V", w)
     w = re.sub(r"(?<=[a-zA-Z])\s*,\s*(?=\d)", ", ", re.sub(r"\b(cm|mm|m|ml)\s*(?=\d+(?:\.\d+)?\s*(?:cm|mm|m|ml)\b)", r"\1, ", w))   # «78 cm,90 cm», «1 m 2 m», «32 mm50 mm»
     w = re.sub(r"\b(\d+)\.0(?=\s*(?:kg|g|l|ml|cm|mm|m|W|V)\b)", r"\1", w)
@@ -140,12 +143,12 @@ def material(w, titel, typ):
     return w
 
 
-def gewicht(w, paket):
+def gewicht(w, paket, typ=""):
     """paket = (leichtestes, schwerstes Paketgewicht in g). Nettogewicht weit unter oder über dem Paket ist falsch → streichen."""
     w = re.sub(r"\s*\((?:the weight of|with pack)[^)]*\)?", "", w, flags=re.I)
     if ENGLISCH.search(w): return ""
     G = [float(a) * (1000 if b.lower() == "kg" else 1) for a, b in re.findall(r"(\d+(?:\.\d+)?)\s*(kg|g)\b", w, re.I)]
-    if G and paket and paket[1] >= 200 and (max(G) < 0.45 * paket[0] and paket[0] - max(G) > 150 or min(G) > 1.6 * paket[1]): return ""
+    if G and paket and paket[1] >= 200 and (max(G) < (0.45 if re.search(r"schuh|sneaker", typ, re.I) else 0.36) * paket[0] and paket[0] - max(G) > 150 or min(G) > 1.6 * paket[1]): return ""
     return einheiten(w)
 
 
@@ -190,7 +193,7 @@ def putzen(Z, titel, typ, optionen, paket=None):
             L = [x for x in re.split(r"\s*,\s*", n) if x not in ("Koreanisch", "Europäisch") and not (x == "Japanisch" and typ not in ("Küche & Bar", "Wohnen & Deko", "Haushalt & Wohnen", "Beleuchtung", "Heimtextilien"))]; n = ", ".join(L)
         elif a in ("Stoffdicke", "Passform") and n == "normal": n = ""
         elif a == "Material": n = material(n, titel, typ)
-        elif a == "Gewicht": n = gewicht(n, paket)
+        elif a == "Gewicht": n = gewicht(n, paket, typ)
         elif a == "Für":
             t = titel.lower()
             if n == "Damen" and re.search(r"\bherren", t) and "damen" not in t or n == "Herren" and re.search(r"\bdamen", t) and "herren" not in t: n = ""
@@ -226,7 +229,21 @@ def neuer_text(text, titel, typ, optionen, paket=None):
 FRAGE = "query($i:[ID!]!){nodes(ids:$i){... on Product{id title status productType descriptionHtml options{name values} variants(first:100){nodes{inventoryItem{measurement{weight{value unit}}}}}}}}"
 
 
+KURZ = "query($i:[ID!]!){nodes(ids:$i){... on Product{id title status productType descriptionHtml options{name values}}}}"
+PAKET = {}
+
+
+def gewichte_laden(pfad):
+    """Alle Paketgewichte aus einem Varianten-Export (GEWICHTE=…): spart im grossen Lauf die teure Varianten-Abfrage."""
+    for l in open(pfad, encoding="utf-8"):
+        v = json.loads(l)
+        if "__parentId" in v:
+            g = ((v.get("inventoryItem") or {}).get("measurement") or {}).get("weight") or {}
+            if g.get("value"): PAKET.setdefault(v["__parentId"], []).append(g["value"] * (1000 if g["unit"] == "KILOGRAMS" else 1))
+
+
 def paketgewicht(p):
+    if "variants" not in p: return (min(PAKET[p["id"]]), max(PAKET[p["id"]])) if PAKET.get(p["id"]) else None
     G = [v["inventoryItem"]["measurement"]["weight"] for v in p["variants"]["nodes"] if v["inventoryItem"]["measurement"]["weight"]]
     G = [g["value"] * (1000 if g["unit"] == "KILOGRAMS" else 1) for g in G if g["value"]]
     return (min(G), max(G)) if G else None
@@ -239,6 +256,7 @@ def pruefen(p):
 def kandidaten(gql, export):
     if export:
         for l in open(export, encoding="utf-8"):
+            if re.fullmatch(r"\d+\s*", l): yield "gid://shopify/Product/" + l.strip(); continue                 # reine Nummernliste
             p = json.loads(l)
             if "title" in p and "ls-produktdetails" in (p.get("descriptionHtml") or ""): yield p["id"]
         return
@@ -251,13 +269,31 @@ def kandidaten(gql, export):
 
 def lauf(gql, export, scharf, melde=print):
     I = list(kandidaten(gql, export)); cap = int(os.environ.get("CAP", "0")) or None; n = collections.Counter(); B = collections.defaultdict(list); S = threading.Lock()
+    if os.environ.get("GEWICHTE"): gewichte_laden(os.environ["GEWICHTE"])
+
+    def schreiben(G):
+        """Bis zu fünf Artikel in einem Aufruf, jeder mit eigener Quittung."""
+        try:
+            e = gql("mutation(" + ",".join(f"$p{k}:ProductUpdateInput!" for k in range(len(G))) + "){" + " ".join(f"a{k}:productUpdate(product:$p{k}){{product{{descriptionHtml}} userErrors{{message}}}}" for k in range(len(G))) + "}",
+                    {f"p{k}": {"id": p["id"], "descriptionHtml": t} for k, (p, t, N) in enumerate(G)})
+        except Exception as x:
+            with S: n["Fehler"] += len(G); melde("  ⚠️", str(x)[:120])
+            return
+        with S:
+            for k, (p, t, N) in enumerate(G):
+                a = e.get(f"a{k}") or {}
+                if a.get("userErrors") or not a.get("product") or lesen(a["product"]["descriptionHtml"])[1] != N: n["Fehler"] += 1; melde("  ⚠️", p["id"], a.get("userErrors") or "Rücklesen weicht ab")
+                else:
+                    n["geändert"] += 1
+                    if n["geändert"] % 500 == 0: melde(f"  … {n['geändert']} geändert, {n['geprüft']} geprüft", flush=True)
 
     def stapel(ids):
-        try:
-            P = gql(FRAGE, {"i": ids})["nodes"]
+        if cap and n["geändert"] + n["offen"] >= cap: return
+        try: P = gql(KURZ if PAKET else FRAGE, {"i": ids})["nodes"]
         except Exception as e:                                                           # ein Stapel darf den Lauf nicht kippen
             with S: n["Fehler"] += len(ids); melde("  ⚠️", str(e)[:120])
             return
+        G = []
         for p in P:
             if not p or p["status"] != "ACTIVE": continue
             t = pruefen(p)
@@ -265,22 +301,21 @@ def lauf(gql, export, scharf, melde=print):
             if t == p["descriptionHtml"]: continue
             _, A = lesen(p["descriptionHtml"]); _, N = lesen(t); d = dict(N)
             with S:
-                if cap and n["geändert"] + n["offen"] >= cap: return
+                if cap and n["geplant"] >= cap: break
+                n["geplant"] += 1
                 for a, w in A:
                     if d.get(a) != w: B[a + (" weg" if a not in d else " neu")].append((w, d.get(a, ""), p["title"], p["id"].split("/")[-1]))
                 n["Zeilen weg"] += len(A) - len(N); n["Zeilen neu"] += sum(d.get(a) not in (None, w) for a, w in A)
                 if not scharf: n["offen"] += 1; continue
                 with open(SICHER, "a", encoding="utf-8") as fh: fh.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "id": p["id"], "block": BLOCK.search(p["descriptionHtml"]).group(0)}, ensure_ascii=False) + "\n")
-            e = gql("mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{descriptionHtml} userErrors{message}}}", {"p": {"id": p["id"], "descriptionHtml": t}})["productUpdate"]
-            with S:
-                if e["userErrors"] or lesen(e["product"]["descriptionHtml"])[1] != N: n["Fehler"] += 1; melde("  ⚠️", p["id"], e["userErrors"] or "Rücklesen weicht ab")
-                else: n["geändert"] += 1
-                if (n["geändert"]) % 500 == 0 and n["geändert"]: melde(f"  … {n['geändert']} geändert, {n['geprüft']} geprüft")
+            G.append((p, t, N))
+        for k in range(0, len(G), 5): schreiben(G[k:k + 5])
     with ThreadPoolExecutor(int(os.environ.get("WORKER", "3"))) as ex: list(ex.map(stapel, [I[a:a + 25] for a in range(0, len(I), 25)]))
     if not scharf:
         for k, L in sorted(B.items(), key=lambda x: -len(x[1])):
             melde(f"  {k} {len(L)}: " + " | ".join(f"{a[:46]}{' → ' + b if b else ''} [{t[:30]}]" for a, b, t, _ in random.Random(3).sample(L, min(6, len(L)))))
     melde(f"FAKTENBLOCK: {n['geprüft']} geprüft · {n['geändert'] if scharf else n['offen']} Artikel {'berichtigt' if scharf else 'zu berichtigen'} ({n['Zeilen neu']} Zeilen neu, {n['Zeilen weg']} gestrichen){' · ⚠️ ' + str(n['Fehler']) + ' Fehler' if n['Fehler'] else ''}")
+    if scharf and not n["Fehler"]: melde(f"FERTIG {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}: FAKTENBLOCK")          # der Aufseher ruht darauf 20 h
     return 1 if n["Fehler"] else 0
 
 
@@ -307,7 +342,8 @@ def selbsttest():
         ("Grossbuchstaben", E("Länge", "260MM"), "260 mm"), ("Meter", E("Länge", "3M"), "3 m"), ("Zollzeichen", E("Länge", "11.81‘’"), "ca. 30 cm"), ("Masse englisch", E("Masse", "width 33cm, length 43cm, height 31cm"), "Länge 43 cm, Breite 33 cm, Höhe 31 cm"),
         ("Masse ohne Einheit", E("Masse", "26"), ""), ("Schuhgrössen unter Masse", E("Masse", "35, 36, 37, 38"), ""), ("Schuhspanne unter Masse", E("Masse", "35-39"), ""), ("Schuhgrössen ohne Komma", E("Masse", "35 36 37 38 39 40"), ""), ("Zoll umgerechnet", E("Masse", "7.5 Zoll", typ="Küche & Bar"), "ca. 19 cm"),
         ("Zollpaare", E("Masse", "6×4 Zoll, 8×5 Zoll", typ="Beleuchtung"), "ca. 15 × 10 cm, 20 × 13 cm"), ("Zoll bei Taschen", E("Masse", "15.6 Zoll", typ="Taschen"), ""), ("Einheit abgesetzt", E("Masse", "10 × 20 × 5cm"), "10 × 20 × 5 cm"), ("gute Masse bleiben", E("Masse", "40 × 60 cm"), "40 × 60 cm"),
-        ("Einheit in Klammern", E("Masse", "44 × 18 × 30 (cm)"), "44 × 18 × 30 cm"), ("flacher Absatz", E("Absatzhöhe", "flach", "Sneaker mit flachem Absatz", "Herrenschuhe"), "flach"), ("Durchmesser", E("Masse", "80cm in diameter"), "Durchmesser 80 cm"), ("kaputte Zahl", E("Masse", "117. .8 × 133. .4 × 94. 9m"), ""), ("Kleinspannung", E("Spannung", "≤36V (V)"), ""), ("Netzspannung", E("Spannung", "220V (V)"), "220 V"), ("Spannung mit Strom", E("Spannung", "5V2A"), "5 V / 2 A"),
+        ("Liter mit ml dahinter", E("Fassungsvermögen", "23L-27L (ml)", "Picknick-Rucksack", "Küche & Bar"), "23–27 l"), ("Komma mit Lücke", E("Höhe", "10. 1mm"), "10.1 mm"), ("Tausender mit Lücke", E("Länge", "ca. 1 80mm"), "ca. 180 mm"),
+        ("Zoll dahinter", E("Verpackungsmasse", '19.5cm × 15.5cm × 3cm/7.67" × 6.10" × 1.18"'), "19.5 cm × 15.5 cm × 3 cm"), ("Einheit in Klammern", E("Masse", "44 × 18 × 30 (cm)"), "44 × 18 × 30 cm"), ("flacher Absatz", E("Absatzhöhe", "flach", "Sneaker mit flachem Absatz", "Herrenschuhe"), "flach"), ("Durchmesser", E("Masse", "80cm in diameter"), "Durchmesser 80 cm"), ("kaputte Zahl", E("Masse", "117. .8 × 133. .4 × 94. 9m"), ""), ("Kleinspannung", E("Spannung", "≤36V (V)"), ""), ("Netzspannung", E("Spannung", "220V (V)"), "220 V"), ("Spannung mit Strom", E("Spannung", "5V2A"), "5 V / 2 A"),
         ("Filterspanne", E("Fassungsvermögen", "36-55L"), ""), ("unter 20 l", E("Fassungsvermögen", "below 20L"), ""), ("Liter", E("Fassungsvermögen", "20L"), "20 l"), ("ml", E("Fassungsvermögen", "300ml"), "300 ml"), ("ohne Einheit", E("Fassungsvermögen", "100"), ""), ("Akku im falschen Feld", putzen([("Fassungsvermögen", "200 mAh")], "x", "Gadget", {}), [("Akku-Kapazität", "200 mAh")]),
         ("Akku ohne Einheit", E("Akku-Kapazität", "800"), "800 mAh"), ("Leistung", E("Leistung", "10"), "10 W"), ("Dicke", E("Dicke", "11"), "11 mm"), ("doppelte Einheit", E("Dicke", "1.5mm (mm)"), "1.5 mm"), ("Bildschirm", E("Bildschirmgrösse", "1.57-Zoll TFT HD square screen"), "1.57 Zoll"), ("Bildschirm nackt", E("Bildschirmgrösse", "1.28"), "1.28 Zoll"), ("Gehäuse statt Bildschirm", E("Bildschirmgrösse", "49mm"), ""),
         ("Farbliste mit Auswahl", E("Farbe", "Schwarz, Weiss", opt={"Farbe": ["Schwarz", "Weiss"]}), ""), ("Farbliste ohne Auswahl", E("Farben", "Schwarz, Weiss"), ""), ("eine Farbe bleibt", E("Farbe", "Schwarz", opt={"Title": ["Default Title"]}), "Schwarz"), ("Grösse ohne Wahl", E("Grösse", "XS, S, M", opt={"Farbe": ["Rot", "Blau"]}), ""),
