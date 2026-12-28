@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 542,
-  "updatedAt": "2026-12-28T08:30:38Z",
+  "revision": 543,
+  "updatedAt": "2026-12-28T13:08:38Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -103639,5 +103639,579 @@
     "adsChanges": false,
     "socialChanges": false,
     "workflowChanges": false
+  },
+  "addendum543": {
+    "run": "R543",
+    "at": "2026-12-28T13:08:38Z",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": {
+      "id": "1WInA8wgpflXxYot1dMXfH_SVsFPc7Z2aX20wLETbS7A",
+      "modified": "2026-12-26T18:03:36.770Z",
+      "ownerAccepted": "V3",
+      "shopSocial": "Claude",
+      "browserFilmAds": "Muse",
+      "reviewCopy": "ChatGPT"
+    },
+    "handoffs": [
+      {
+        "title": "CHATGPT_2026-12-28_1407_an-alle_hai-hausschuhe-uhr-und-vorlauf-r543",
+        "id": "1ihHsPSfTvG7LSlHQl_jCjHmhw9fMud3HMKgfeovILYM",
+        "ok": true,
+        "url": "https://docs.google.com/document/d/1ihHsPSfTvG7LSlHQl_jCjHmhw9fMud3HMKgfeovILYM"
+      }
+    ],
+    "acceptanceUnknown": true,
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt. Kein neuer Beleg von Claude. Keine Parallelabfrage.",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "UID": "Kein neuer BFS-Nachweis im gemeinsamen Ordner. Keine Mailabfrage durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-28",
+      "timezone": "Europe/Zurich",
+      "attempted": [
+        "WoopSocial metrics 21.–27.12.",
+        "Ads 27.12.",
+        "MERCHANT-CH",
+        "GSC CH",
+        "Klaviyo",
+        "SEO-KAUFWEG",
+        "FOTOTASSE",
+        "Bio und Altbeitrag"
+      ],
+      "noRepeat": "Keine Wiederholung heute ausser gezielter Gegenprobe bei neuem Befund. Fehlende Werte unbekannt.",
+      "CJ_EU": "Bei Claude. Kein paralleler Test oder bestätigter EU-Weg.",
+      "basis": "R541. Nur neue gezielte Gegenprobe zum Merchant-Hinweis von Muse um 13.38 Uhr. Keine neue Tagesauswertung."
+    },
+    "VORLAUF": {
+      "platform": "THREADS",
+      "projectId": "210007068004843520",
+      "accountId": "210009771783225344",
+      "postId": "210388415013715968",
+      "channelPostId": "210388415038881792",
+      "deliveryStatus": "PUBLISHED",
+      "schedule": {
+        "type": "SCHEDULE_FOR_LATER",
+        "scheduledFor": "2026-12-28T10:00:00Z"
+      },
+      "mediaId": "210388288668696576",
+      "product": "16603356397959",
+      "variant": "67610349830535",
+      "priceCHF": "51.90",
+      "next": "Wecker zugestellt. Kein Ersatz. Claude prüft die alten Einzelobjekte, sobald lesbar. Nächstes internes Zeitfenster 28.12. 14.40 Uhr Pinterest 479597246.",
+      "through": "2027-01-04T23:59:59+01:00",
+      "since": "2026-12-28T14:00:00+01:00",
+      "connected": [
+        {
+          "platform": "FACEBOOK",
+          "id": "210009373085270016",
+          "username": "LuxeStyle CH",
+          "externalAccountId": "1049840534888592",
+          "status": "CONNECTED"
+        },
+        {
+          "platform": "INSTAGRAM",
+          "id": "210008673651523584",
+          "username": "luxestyle.ch",
+          "externalAccountId": "29462330360075408",
+          "status": "CONNECTED"
+        },
+        {
+          "platform": "PINTEREST",
+          "id": "210009039914926080",
+          "username": "luxestyleCH",
+          "externalAccountId": "1111333782956748766",
+          "status": "CONNECTED"
+        },
+        {
+          "platform": "THREADS",
+          "id": "210009771783225344",
+          "username": "luxestyle.ch",
+          "externalAccountId": "29590745807218689",
+          "status": "CONNECTED"
+        },
+        {
+          "platform": "TIKTOK",
+          "id": "210008200345288704",
+          "username": "luxestyle.ch",
+          "externalAccountId": "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon",
+          "status": "CONNECTED"
+        }
+      ],
+      "channelPosts": [
+        [
+          "THREADS",
+          "210388415013715968",
+          "210388415038881792",
+          "210009771783225344",
+          "210388288668696576",
+          "PUBLISHED",
+          {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          }
+        ],
+        [
+          "THREADS",
+          "210388515735732224",
+          "210388515756703744",
+          "210009771783225344",
+          "210388299028627456",
+          "NOT_STARTED",
+          {
+            "type": "DRAFT"
+          }
+        ],
+        [
+          "THREADS",
+          "210388467115360256",
+          "210388467136331776",
+          "210009771783225344",
+          "210388294133874688",
+          "NOT_STARTED",
+          {
+            "type": "DRAFT"
+          }
+        ],
+        [
+          "THREADS",
+          "210388365420265472",
+          "210388365453819904",
+          "210009771783225344",
+          "210388284382117888",
+          "NOT_STARTED",
+          {
+            "type": "DRAFT"
+          }
+        ]
+      ],
+      "woopOnly": "Kein weiterer belegter Termin. Threads 29.12.–04.01. und Instagram, Facebook, Pinterest, TikTok 28.12.–04.01. offen. YouTube im Projekt nicht verbunden. Altstatus unbekannt.",
+      "internal": {
+        "source": "claude/luxestyle-status-tztnn1",
+        "plan": "f38a2b6f72c23bb42237bff47e7bee92300a4045",
+        "numbers": "f5e2270f9bda5273ce9ecad91a255401b48f3570",
+        "log": "15c420197415066a50f6da8e30e3d9fe7719fdc1",
+        "holdMain": "caef8e7ef294621a772284e800d4bb79061ebbaf",
+        "rules": "7ea43db17a30a0fb9e18d6d288a5bc449b3d56dd",
+        "holdUUIDsOnMain": 21,
+        "slots": 92,
+        "withIds": 91,
+        "distinctIds": 101,
+        "singleMetaIdSlots": 5,
+        "reels": 62,
+        "pathMatch": 60,
+        "noPath": [
+          "485712044",
+          "485712390"
+        ],
+        "paths": "Kein doppelter Medienpfad pro Kanal in den 60 Zuordnungen. Keine vollständige Historie.",
+        "metricool": "6227837 UNAUTHORIZED, Termine und Zustellung der Altobjekte unbekannt.",
+        "changes": [
+          "28.12. 17.10 PIN 479597838 Katzenbrunnen intern zurückgezogen. Shopify 15523941745025 DRAFT ohne Shop-URL.",
+          "29.12. 19.40 PIN 479612733 → 489747483 A5-Notizbuch",
+          "30.12. 17.10 PIN 479577459 → 489558382 Tierbrunnen 3 l",
+          "31.12. 21.50 PIN 479615975 → 489560622 Hemd",
+          "03.01. 16.05 YT 479646887 → 489557582 Kleid"
+        ],
+        "conflicts": [
+          "28.12. 14.40 PIN 479597246 siehe SEO-KAUFWEG",
+          "28.12. 16.05 YT 488868374 Küchenbürste 15450836500865. Seed L5252–56, historisch luxe-epic-spielerisch.wav, kein aktueller Tonbeleg.",
+          "28.12. 18.15 IG/FB Becherhalter 485865245/485865250 → 488837991/488838014 rueckhol-0907. 12 V im Auto, Büro-Hinweis ungesichert.",
+          "28.12. 20.05 TikTok 485712044 Wecker oder Kopfhörer ungeklärt.",
+          "29.12. 08.05 TikTok 479558127 UUID 4902884855346842644 → 488838840. 31.12. 20.05 TikTok 479562698 UUID -937813995367021682 → 488848274. R518 Zusatzmusik und Pegel 0 nur historisch. UUID nicht übertragen."
+        ],
+        "tiktokArchive": {
+          "evidence": "social/_tt_trend_verlauf.txt d0b119c0ef281216396dc0e7a39bab7de68054b7 L38,41–43. automation/reels_seed.csv 4063c10ad1a8e85950d327f935adebd451c7c166 L4960,5226,5274,5284. automation/lib/tt_trend.mjs 613509716f47d44d4b4ec529a027aa2e62b5e29c L122–125. social/_musik_verlauf.txt 57be81f03ce4655c07a3020d4c1154b2325d731e L991,979,993,923.",
+          "fields": "Zürich, Plan-ID, Titel, soundVolume, originalVolume. Nur historisch. Keine gesicherte UUID, keine Freigabe.",
+          "rows": [
+            [
+              "2026-12-30 13:05",
+              "488870471",
+              "What's Your Vibe",
+              48,
+              0
+            ],
+            [
+              "2026-12-30 20:05",
+              "486555306",
+              "Presentation",
+              56,
+              0
+            ],
+            [
+              "2026-12-31 08:05",
+              "488871027",
+              "Menina super dimais",
+              60,
+              0
+            ],
+            [
+              "2027-01-03 20:05",
+              "479566796",
+              "Neon Nights",
+              98,
+              0
+            ]
+          ]
+        }
+      },
+      "deliveryCompletedAt": "2026-12-28T10:00:53Z",
+      "externalPostId": "18119951788841822",
+      "externalPostUrl": "https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh",
+      "checkedBy": "WoopSocial Liste und Einzelobjekt, Termin bereits vorhanden. Keine eigene Publikation."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-28",
+      "format": "Instagram Reel",
+      "subject": "Cascade Modell 1",
+      "partialMetrics": [
+        [
+          "FACEBOOK",
+          {
+            "followers": [
+              70,
+              6,
+              "2026-12-21",
+              "2026-12-26"
+            ],
+            "views": [
+              2888,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "engagements": [
+              11,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ]
+          }
+        ],
+        [
+          "INSTAGRAM",
+          {
+            "followers": [
+              170,
+              1,
+              "2026-12-26",
+              "2026-12-26"
+            ],
+            "views": [
+              2516,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "engagements": [
+              9,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "likes": [
+              7,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "comments": [
+              0,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "shares": [
+              1,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "saves": [
+              0,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ]
+          }
+        ],
+        [
+          "PINTEREST",
+          {
+            "followers": [
+              4,
+              1,
+              "2026-12-26",
+              "2026-12-26"
+            ],
+            "impressions": [
+              1267,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "views": [
+              14,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "engagements": [
+              23,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "saves": [
+              1,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "clicks": [
+              22,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ]
+          }
+        ],
+        [
+          "THREADS",
+          {
+            "followers": [
+              4,
+              3,
+              "2026-12-25",
+              "2026-12-27"
+            ],
+            "likes": [
+              1,
+              5,
+              "2026-12-21",
+              "2026-12-25"
+            ],
+            "comments": [
+              0,
+              5,
+              "2026-12-21",
+              "2026-12-25"
+            ],
+            "shares": [
+              0,
+              5,
+              "2026-12-21",
+              "2026-12-25"
+            ],
+            "clicks": [
+              0,
+              5,
+              "2026-12-21",
+              "2026-12-25"
+            ]
+          }
+        ],
+        [
+          "TIKTOK",
+          {
+            "followers": [
+              569,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "views": [
+              2934,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "likes": [
+              6,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "comments": [
+              1,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "shares": [
+              0,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ]
+          }
+        ]
+      ],
+      "fields": "Wert, Zahl der belegten Tage, erster und letzter Tag. Bei Followers letzter Stand. Kein Ersatz fehlender Impressionen durch Views.",
+      "pinterest": "21.–22.12. 0,79 Speicherungen und 17,36 Klicks je 1000 Impressionen. Keine gesicherten externen Klicks. Keine vergleichbaren Beitragsdaten.",
+      "baseline": "R516 Wanduhr 112 Aufrufe Ø 3,165 s, Rosen 23 Ø 2,039 s",
+      "onlyChange": "Erste Zeile «Was hält den Tropfen?»",
+      "review": "Erster Tagesabruf ab PUBLISHED + 72 h. Offen. Keine Kaufableitung.",
+      "metricsSource": "R541, unveränderte Teilzeiträume"
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "priceCHF": "26.90",
+      "shopify": "ACTIVE, 16 Tags ohne festgestellte Sperre, untracked CONTINUE availableForSale. Öffentlicher Warenkorb nicht erneut belegt.",
+      "missing": "A/B/C und kommerzielle Rechte. Eingang 167WUXHi_ssPCjPhc1mImngI0bJXuinzs leer. Kein MP4-Beleg. Historie unbekannt. Kein Publikationsregister angelegt.",
+      "audio": "Nur R498 Suno A «Licht auf Gold» 18 s, Soll SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b. Lokale Datei und Hörabnahme offen.",
+      "board": "1111333714239531707 Schmuck & Accessoires",
+      "next": "FR-Einblendungen für R541 mit Bildnummern, interner Entwurf. Kein zusätzlicher Schnitt. Neue Originale und Rechte bei Muse, danach Claude prüft. Bio-Ziel und YouTube-Verbindung offen. Keine Produktion.",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331"
+    },
+    "SEO-KAUFWEG": {
+      "baseline": "R541 und R542 unverändert. CH-Vergleich zum Ratgeber frühestens 03.01.2027.",
+      "theme": "217034654087, 390 px Vorschau. Kein öffentlicher Formularnachweis.",
+      "product": "16655539503495",
+      "planId": "479597246",
+      "pinVerified": false,
+      "black": [
+        "/fr/products/damen-uhr-mit-strasssteinen-625300",
+        "67801759252871",
+        "77794706391431",
+        "23.90"
+      ],
+      "grey": [
+        "/fr/products/damen-uhr-mit-strasssteinen-625300?variant=67801759285639",
+        "67801759285639",
+        "77794706293127",
+        "23.90"
+      ],
+      "finding": "Ohne Parameter erscheint Silber / Schwarz. Shopify-Hauptbild gehört zu Grau. Titel, Varianten und Text in FR deutsch. DE-Grammatik in Beschreibung und Meta fehlerhaft. Durchmesser und Dicke separat belegen.",
+      "next": "Claude prüft das Pin-Original und die Angaben. Muse wechselt Grau → Schwarz und prüft die Formular-ID. Keine bestätigte Änderung."
+    },
+    "MERCHANT-CH": {
+      "account": "5797470070",
+      "source": [
+        "MUSE_2026-12-28_1338_merchant-gratis-fixes.md",
+        "1ZRMhou-2sjZdpW6lqbE3EKB7SXAi5saI"
+      ],
+      "limit": "30 beanstandete Angebote in einer Teilprobe. Keine Hochrechnung, keine Bestätigung der 128 gemeldeten Seitenfehler.",
+      "countsCHFree": {
+        "image_unwanted_overlays": 28,
+        "tobacco_policy_violation": 2
+      },
+      "product": "15450835943809",
+      "url": "https://luxestyle.ch/products/winter-hai-slippers-flauschige-hausschuhe-478720",
+      "shopStatus": "ACTIVE",
+      "blocks": [
+        "rueckhol-0907"
+      ],
+      "shopVariants": 18,
+      "inventory": "18 verfügbar, untracked, CONTINUE. Keine Lagerzusage.",
+      "offerPrefix": "shopify_ZZ_15450835943809_",
+      "evidence": "Je Gruppe ein Detailabruf. Google-Angebots-ID und erstes Variantenbild bei 16 abgelehnten Varianten zugeordnet. Kein Google-Status für Hellgrau und Blau in 36/37 aus dieser Probe.",
+      "groups": [
+        {
+          "id": "55889774903681",
+          "name": "Schwarz / Dunkelgrau / 36/37",
+          "price": "24.90",
+          "priceMatch": true,
+          "link": true,
+          "image": "69887054938497",
+          "equal": true,
+          "source": "accounts/5797470070/dataSources/10667445201",
+          "issue": "image_unwanted_overlays",
+          "skumatch": true,
+          "ids": [
+            "55889774903681",
+            "55889775034753",
+            "55889775165825",
+            "55889775296897",
+            "55889775395201"
+          ]
+        },
+        {
+          "id": "55889775001985",
+          "name": "Pink / 36/37",
+          "price": "24.90",
+          "priceMatch": true,
+          "link": true,
+          "image": "69887054872961",
+          "equal": true,
+          "source": "accounts/5797470070/dataSources/10667445201",
+          "issue": "image_unwanted_overlays",
+          "skumatch": true,
+          "ids": [
+            "55889775001985",
+            "55889775133057",
+            "55889775264129"
+          ]
+        },
+        {
+          "id": "55889775067521",
+          "name": "Hellgrau / 38/39",
+          "price": "25.90",
+          "priceMatch": true,
+          "link": true,
+          "image": "69887055200641",
+          "equal": true,
+          "source": "accounts/5797470070/dataSources/10667445201",
+          "issue": "image_unwanted_overlays",
+          "skumatch": true,
+          "ids": [
+            "55889775067521",
+            "55889775198593",
+            "55889775329665",
+            "55889775427969"
+          ]
+        },
+        {
+          "id": "55889775100289",
+          "name": "Blau / 38/39",
+          "price": "25.90",
+          "priceMatch": true,
+          "link": true,
+          "image": "69887055135105",
+          "equal": true,
+          "source": "accounts/5797470070/dataSources/10667445201",
+          "issue": "image_unwanted_overlays",
+          "skumatch": true,
+          "ids": [
+            "55889775100289",
+            "55889775231361",
+            "55889775362433",
+            "55889775460737"
+          ]
+        }
+      ],
+      "screens": [
+        "/products/winter-hai-slippers-flauschige-hausschuhe-478720?variant=55889775001985&country=CH&currency=CHF",
+        "/fr/products/winter-hai-slippers-flauschige-hausschuhe-478720?variant=55889774903681"
+      ],
+      "texts": "FR für Produkttitel, Beschreibung, SEO, Optionsnamen und vier Farbwerte fehlt. Entwürfe in der Übergabe. Frage 1 nur zum ergänzten Grössenhinweis im ersten Absatz DE/FR. Entscheidung offen.",
+      "next": "Claude prüft Verfügbarkeit und Rechte für ein textfreies Original 55889774903681. Muse prüft Pink 36/37 → Blau 42/43 CHF 26.90, Variante 55889775362433. Keine Werbung, kein Bild-, Feed- oder Statuswechsel."
+    },
+    "limitations": "Lokale Cloud-Umgebung nicht verfügbar. Formularwechsel, DNS, Filmdatei und Musik nicht lokal bestätigt. Metricool UNAUTHORIZED. GSC und Klaviyo siehe R541.",
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false,
+    "logCommit": "67671ee1e7ef6f0145c2f82fa5dd83dfeaab531c",
+    "notesCommit": "d2d39c85298dd04e5b9da35b5685d6af45310f3b"
   }
 }
