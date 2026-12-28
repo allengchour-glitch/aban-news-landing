@@ -56,6 +56,12 @@ def zusatz(z, e):
     for m in z.get('melden') or []:
         if not (isinstance(m, list) and len(m) == 2 and m[0] in MELDEN and str(m[1]).strip()): F.append(f'melden: {str(m)[:60]} (erlaubt: {", ".join(sorted(MELDEN))})')
     if z.get('hauptbild') is not None and z['hauptbild'] not in range(2, 1 + max(4, len(e.get('bild_ids') or []))): F.append(f"hauptbild {z['hauptbild']}")
+    B, weg = len(e.get('bild_ids') or []), z.get('bild_weg') or []                            # [[Bildnummer, Grund], …]: Zusatzbild mit fremder Marke, Heilversprechen, fremder Adresse
+    for w in weg:
+        if not (isinstance(w, list) and len(w) == 2 and w[0] in range(1, B + 1) and str(w[1]).strip()): F.append(f'bild_weg: {str(w)[:60]} (erlaubt: [Bildnummer, "Grund"])')
+    N = {w[0] for w in weg if isinstance(w, list) and w}
+    if weg and len(N) >= B: F.append('bild_weg: es bleibt kein Bild übrig')
+    if z.get('hauptbild') in N: F.append(f"hauptbild {z['hauptbild']} soll gleichzeitig weg")
     return F
 
 def lade(f):
@@ -107,7 +113,11 @@ def sammeln(o, ziel, export):
         g = (a.get('fakten') or {}).get('Material')
         if not zusatz(a, e) and (a.get('auswahl_neu') or g is not None):
             mass.append({'id': a['id'], 'grund': 'Titel-Bild-Abgleich: Auswahl oder Material passt nicht zur Ware', **({'umbenennen': a['auswahl_neu']} if a.get('auswahl_neu') else {}), **({'google': {'material': g}} if g is not None else {})})
-        if a.get('hauptbild') and not zusatz({'hauptbild': a['hauptbild']}, e) and len(e.get('bild_ids') or []) >= a['hauptbild']: bild.append({'id': a['id'], 'erstes': e['bild_ids'][a['hauptbild'] - 1], 'grund': 'Titel-Bild-Abgleich: dieses Bild zeigt die Ware klarer'})
+        h, w, B = a.get('hauptbild'), a.get('bild_weg') or [], e.get('bild_ids') or []
+        if (h or w) and not zusatz({'hauptbild': h, 'bild_weg': w}, e) and len(B) >= (h or 1):
+            weg = {x[0] for x in w}; h = h or (next(n for n in range(1, len(B) + 1) if n not in weg) if 1 in weg else None)
+            bild.append({'id': a['id'], **({'erstes': B[h - 1]} if h else {}), **({'bilder_weg': [B[n - 1] for n in sorted(weg)]} if weg else {}),
+                         'grund': 'Titel-Bild-Abgleich: ' + ('Bild entfernt, ' + ', '.join(str(x[1]) for x in w) if w else 'dieses Bild zeigt die Ware klarer')})
         if a.get('lassen'):
             if a.get('fakten') and not zusatz(a, e): gut.append({'id': a['id'], 'fakten': a['fakten']})
             continue
@@ -141,7 +151,8 @@ def selbsttest():
     Z = [('Fakt', {'fakten': {'Material': 'Keramik', 'Gewicht': ''}}, 0), ('Fakt fremd', {'fakten': {'Muster': 'Karo'}}, 1), ('Fakt Zahl', {'fakten': {'Gewicht': 'ca. 1,5 kg'}}, 1), ('Fakt Teilwort', {'fakten': {'terial': 'x'}}, 1),
          ('Wert', {'auswahl_neu': [{'feld': 'Farbe', 'werte': {'Rot': 'Dunkelrot'}}]}, 0), ('Wert fremd', {'auswahl_neu': [{'feld': 'Farbe', 'werte': {'Grün': 'x'}}]}, 1), ('Wert gleich', {'auswahl_neu': [{'feld': 'Farbe', 'werte': {'Rot': 'blau'}}]}, 1),
          ('Feld fremd', {'auswahl_neu': [{'feld': 'Grösse', 'werte': {'Rot': 'x'}}]}, 1), ('Feld neu', {'auswahl_neu': [{'feld': 'Farbe', 'feld_neu': 'Motiv'}]}, 0), ('nichts', {'auswahl_neu': [{'feld': 'Farbe'}]}, 1), ('gekürzte Liste', {'auswahl_neu': [{'feld': 'Modell', 'werte': {'Z': 'Gross'}}]}, 0),
-         ('melden', {'melden': [['stecker', 'US-Stecker im Bild']]}, 0), ('melden Art', {'melden': [['egal', 'x']]}, 1), ('Bild', {'hauptbild': 3}, 0), ('Bild 1', {'hauptbild': 1}, 1), ('Bild 5', {'hauptbild': 5}, 1)]
+         ('melden', {'melden': [['stecker', 'US-Stecker im Bild']]}, 0), ('melden Art', {'melden': [['egal', 'x']]}, 1), ('Bild', {'hauptbild': 3}, 0), ('Bild 1', {'hauptbild': 1}, 1), ('Bild 5', {'hauptbild': 5}, 1),
+         ('Bild weg', {'bild_weg': [[3, 'fremdes Logo']]}, 0), ('Bild weg ohne Grund', {'bild_weg': [[3, ' ']]}, 1), ('Bild weg fremd', {'bild_weg': [[4, 'x']]}, 1), ('alle weg', {'bild_weg': [[1, 'x'], [2, 'x'], [3, 'x']]}, 1), ('Hauptbild weg', {'hauptbild': 2, 'bild_weg': [[2, 'x']]}, 1)]
     for n, d, s in Z:
         if bool(zusatz(d, e)) != bool(s): print('✗', n, zusatz(d, e))
     ok += sum(bool(zusatz(d, e)) == bool(s) for _, d, s in Z)
@@ -150,12 +161,12 @@ def selbsttest():
         T = {'kopf': g['kopf'], 'punkte': g['punkte'], 'seo_text': g['seo_text']}
         open(o + '/ein_1.jsonl', 'w', encoding='utf-8').write(''.join(json.dumps({'nr': i, 'id': str(i), 'titel': 'Alt', **e}, ensure_ascii=False) + '\n' for i in range(1, 6)))
         L = [{'id': '1', 'titel': 'Strickjacke für Damen mit Knöpfen', **T, 'fakten': {'Material': 'Keramik'}, 'auswahl_neu': [{'feld': 'Farbe', 'werte': {'Rot': 'Dunkelrot'}}], 'hauptbild': 2, 'melden': [['doppelt', 'gleich wie 2']]},
-             {'id': '2', 'lassen': True, 'fakten': {'Gewicht': ''}}, {'id': '3', 'verboten': 'Messer', 'hauptbild': 2}, {'id': '4', 'titel': 'Strickjacke für Damen mit Zopfmuster', **T, 'fakten': {'Muster': 'x'}}, {'id': '5', 'lassen': True}]
+             {'id': '2', 'lassen': True, 'fakten': {'Gewicht': ''}}, {'id': '3', 'verboten': 'Messer', 'hauptbild': 2}, {'id': '4', 'titel': 'Strickjacke für Damen mit Zopfmuster', **T, 'fakten': {'Muster': 'x'}}, {'id': '5', 'lassen': True, 'bild_weg': [[1, 'Logo'], [3, 'Werbung']]}]
         open(o + '/aus_1.jsonl', 'w', encoding='utf-8').write(''.join(json.dumps(z, ensure_ascii=False) + '\n' for z in L))
         with contextlib.redirect_stdout(None): sammeln(o, o + '/z.jsonl', None)
         liest = lambda x: [json.loads(z) for z in open(o + '/z.jsonl' + x, encoding='utf-8')]; r = json.load(open(o + '/z.jsonl.rest.json', encoding='utf-8'))
         P = [('Texte', [(z['id'], z.get('fakten')) for z in liest('')], [('1', {'Material': 'Keramik'}), ('2', {'Gewicht': ''})]), ('Massnahmen', [(z['id'], z.get('google'), bool(z.get('umbenennen'))) for z in liest('.massnahmen.jsonl')], [('1', {'material': 'Keramik'}, True)]),
-             ('Bilder', [(z['id'], z['erstes']) for z in liest('.bilder.jsonl')], [('1', '2')]), ('Rest', ([z['id'] for z in r['verboten']], [z['art'] for z in r['melden']]), (['3'], ['doppelt']))]
+             ('Bilder', [(z['id'], z.get('erstes'), z.get('bilder_weg')) for z in liest('.bilder.jsonl')], [('1', '2', None), ('5', '2', ['1', '3'])]), ('Rest', ([z['id'] for z in r['verboten']], [z['art'] for z in r['melden']]), (['3'], ['doppelt']))]
         for n, a, s in P:
             if a != s: print('✗', n, a, s)
         ok += sum(a == s for _, a, s in P)

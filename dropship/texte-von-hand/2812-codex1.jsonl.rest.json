@@ -1,0 +1,1182 @@
+{
+ "verboten": [
+  {
+   "id": "15509985788289",
+   "grund": "Auf der Klebepistole steht der Markenname HOTO, in Bild 3 gut lesbar.",
+   "titel": "Intelligente Akku-Klebemaschine"
+  },
+  {
+   "id": "15522153365889",
+   "grund": "Der Baumwollstoff trägt das bekannte Blumenmuster «Ciara» der Marke Liberty.",
+   "titel": "CIARA Liberty Popeline Baumwollstoff, lila Blumen · 80 Stück"
+  },
+  {
+   "id": "15500203655553",
+   "grund": "Bilder 2 und 3 zeigen das Glätteisen mit dem Schriftzug der Haarstylingmarke Lizze und der Verpackung «Lizze Extreme».",
+   "titel": "Professioneller Glätteisen und Lockenstab"
+  },
+  {
+   "id": "15454204330369",
+   "grund": "Die Sets zeigen neben den Haarscheren einen Schneidekamm mit Klinge und bei Modell B ein klappbares Rasiermesser.",
+   "titel": "Fransen- und Dünnschneider Set"
+  },
+  {
+   "id": "15448935793025",
+   "grund": "Die Lichtmaske wird auf Bild 2 zur Phototherapie und auf Bild 3 ausdrücklich zur Heilung von Verletzungen beworben.",
+   "titel": "Hautpflege-Gerät mit Photonentechnologie"
+  },
+  {
+   "id": "16603444806023",
+   "grund": "Auf Bild 2 ist die bekannte Taschenlampenmarke NITECORE mehrfach gross auf dem Stirnband aufgedruckt.",
+   "titel": "Kopflicht mit langer Batterielebensdauer"
+  }
+ ],
+ "melden": [
+  {
+   "id": "16603319533959",
+   "titel": "Hüftgürtel für Damen mit Nieten und Fransen",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob die beiden Ausführungen mit «Quaste» im Namen nur den Fransenbesatz enthalten."
+  },
+  {
+   "id": "16617685549447",
+   "titel": "Leichter Chiffonschal für Damen mit Motivdruck",
+   "art": "anderes",
+   "was": "Bitte die Bildrechte zu den erkennbaren Markenzeichen auf Taschen und Dekoration klären."
+  },
+  {
+   "id": "15451910570369",
+   "titel": "Ausziehbares Schrankregal aus Metall",
+   "art": "lieferumfang",
+   "was": "Bitte die Stückzahl klären, da Bild 3 zwei Regale übereinander zeigt."
+  },
+  {
+   "id": "16822087319943",
+   "titel": "Gewürzdose aus Keramik mit Holzdeckel",
+   "art": "lieferumfang",
+   "was": "Bitte Typ A, B und C den Bildern mit einer, zwei und drei Dosen zuordnen und je Typ Tablett und Löffel klären."
+  },
+  {
+   "id": "16806368477575",
+   "titel": "Schmucktasche mit transparenten Fächern zum Blättern",
+   "art": "anderes",
+   "was": "Die Angaben 23.5 × 7.6 × 19 cm und 20 × 25 × 8 cm widersprechen sich. Bitte die Aussenmasse klären."
+  },
+  {
+   "id": "15453779788161",
+   "titel": "Handtuchhalter für die Wand mit oberer Ablage",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen ein schwarzes und ein goldfarbenes Gestell ohne Farbauswahl."
+  },
+  {
+   "id": "16740617388423",
+   "titel": "Kabelbox für Steckdosenleisten mit Deckel",
+   "art": "lieferumfang",
+   "was": "Bitte den Setumfang und die Deckel klären, da Bild 2 drei Grössen und ein Paketgewicht von 1.8 kg nennt."
+  },
+  {
+   "id": "16732295364999",
+   "titel": "Küchenregal mit Schrank für die Arbeitsplatte",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen verschiedene Türvarianten und Fachaufteilungen ohne Modellauswahl."
+  },
+  {
+   "id": "16786600460679",
+   "titel": "Schubladenregal für Küche und Bad mit zwei Körben",
+   "art": "anderes",
+   "was": "Bitte die Unterschiede zwischen Gross B und Gross C sowie die Zuordnung der Rollen abgleichen."
+  },
+  {
+   "id": "15508463649153",
+   "titel": "Kosmetiktuchbox mit Bambusdeckel",
+   "art": "lieferumfang",
+   "was": "Bilder 3 und 4 zeigen einen anderen Behälter und eine Seifenschale ohne eigene Auswahl."
+  },
+  {
+   "id": "15500492276097",
+   "titel": "Uhrenbox mit Sichtfenster für fünf Armbanduhren",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen helle und dunkle Uhrenkissen, eine Farbauswahl fehlt."
+  },
+  {
+   "id": "15493845877121",
+   "titel": "WC-Regal mit drei Ablagen",
+   "art": "anderes",
+   "was": "Welcher Rahmen zu 03 und welcher zu 04 gehört, ist auf den Bildern nicht beschriftet."
+  },
+  {
+   "id": "15499951243649",
+   "titel": "Abtropfgestell für Geschirr mit zwei Ebenen",
+   "art": "anderes",
+   "was": "Die Bilder zeigen verschiedene Untergestelle, lassen sich aber «Langsohle» und «Langrohrbasis» nicht eindeutig zuordnen."
+  },
+  {
+   "id": "15450252804481",
+   "titel": "Funkschlüssel für Peugeot mit Klappbart und 2 Tasten",
+   "art": "anderes",
+   "was": "Bild 4 nennt Peugeot und 433 ASK, die ebenfalls genannte Passform für Citroën und die genaue Modellliste sind offen."
+  },
+  {
+   "id": "16736598196615",
+   "titel": "Rückenkissen mit Gurten für Autositz und Bürostuhl",
+   "art": "gesundheit",
+   "was": "Bild 3 wirbt mit Schmerzlinderung im unteren Rückenbereich."
+  },
+  {
+   "id": "16752243442055",
+   "titel": "Baby-Fotoset mit Blumenbody und Schleifenband",
+   "art": "lieferumfang",
+   "was": "Bitte klären, welche Dekorationen und digitalen Vorlagen zum Set gehören und welche Konfektionsgrösse «100Days» bezeichnet."
+  },
+  {
+   "id": "16615796474247",
+   "titel": "Baby-Overall mit Steppung und Hasenmotiven",
+   "art": "anderes",
+   "was": "Die bisherigen Angaben zum Stoff nennen sowohl Baumwolle als auch Polyester, die Zusammensetzung ist offen."
+  },
+  {
+   "id": "16752416686471",
+   "titel": "Prinzessinnenkleid für Mädchen mit Tüllrock",
+   "art": "anderes",
+   "was": "Für «Modell 1» fehlt die Grössenangabe."
+  },
+  {
+   "id": "15525460771201",
+   "titel": "3D-Notizblock mit Kalender 2026 und Papiertorte",
+   "art": "anderes",
+   "was": "Nur 2026 ist wählbar und die Lieferfrist reicht ins Jahr 2027, daher vor Übernahme auf Aktualität prüfen."
+  },
+  {
+   "id": "15521246052737",
+   "titel": "Baumwollstoff mit Beerenmuster, 110 cm breit",
+   "art": "lieferumfang",
+   "was": "Die Stoffbreite ist angegeben, die Länge pro Bestelleinheit fehlt."
+  },
+  {
+   "id": "15510923510145",
+   "titel": "Malen nach Zahlen mit Menschen unter Regenschirmen",
+   "art": "anderes",
+   "was": "Bild 4 zeigt beim Zubehör ein anderes Motiv als die Regenschirme auf Bild 1."
+  },
+  {
+   "id": "15509389050241",
+   "titel": "Bilderrahmen mit Rosen und geschwungenem Rand",
+   "art": "fremdes-bild",
+   "was": "Am linken Rand von Bild 2 ist ein Teil einer fremden Webadresse zu sehen."
+  },
+  {
+   "id": "16806267158919",
+   "titel": "Keramikdeko mit aufgesetzten Blüten",
+   "art": "lieferumfang",
+   "was": "Bitte klären, welche Optionen die Vase, den Blumenschmuck oder das Fischpaar enthalten und ob die Geschenkbox leer ist."
+  },
+  {
+   "id": "15521248838017",
+   "titel": "Pferdefigur mit Akrobat und Kugel",
+   "art": "anderes",
+   "was": "Für vier Optionen sind nur drei eindeutige Farbkombinationen zu sehen, bitte die Zuordnung der Kugelfarben klären."
+  },
+  {
+   "id": "15520406471041",
+   "titel": "Aufbewahrungsbox mit Landschaftsmotiv",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob das Bild fertig angebracht ist oder Zubehör zum Selbstgestalten beiliegt."
+  },
+  {
+   "id": "15520406471041",
+   "titel": "Aufbewahrungsbox mit Landschaftsmotiv",
+   "art": "anderes",
+   "was": "Für die vier Landschaften fehlt die Zuordnung zu den Modellen A bis D."
+  },
+  {
+   "id": "15523905667457",
+   "titel": "Fensterbild aus Glas mit Vogelmotiv und Kette",
+   "art": "wahl-fehlt",
+   "was": "Bild 3 zeigt zwei Vögel, die übrigen Bilder zeigen drei, eine Motivauswahl fehlt."
+  },
+  {
+   "id": "15509388624257",
+   "titel": "Runder Kissenbezug mit gehäkeltem Ringmuster",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob ein Bezug oder ein Sitzkissen geliefert wird, Bild 2 zeigt zudem ein quadratisches Kissen."
+  },
+  {
+   "id": "15522165391745",
+   "titel": "Jacquardstoff mit Strukturmuster, 145 cm breit",
+   "art": "anderes",
+   "was": "Der Titel nennt Seide, der Text 100 % Polyester, bitte die Zusammensetzung klären."
+  },
+  {
+   "id": "15522165391745",
+   "titel": "Jacquardstoff mit Strukturmuster, 145 cm breit",
+   "art": "lieferumfang",
+   "was": "Die Stofflänge pro Bestelleinheit fehlt."
+  },
+  {
+   "id": "16611901505927",
+   "titel": "Knüpfunterlage für Teppiche, 100 × 60 cm",
+   "art": "lieferumfang",
+   "was": "Bitte prüfen, ob nur das Gitter geliefert wird und welche Form es hat, da runde und rechteckige Beispiele zu sehen sind."
+  },
+  {
+   "id": "15450112164225",
+   "titel": "Kreuzstich-Set mit Hasenmotiv im Hochformat",
+   "art": "fremdes-bild",
+   "was": "Bild 4 zeigt das DMC-Logo auf der Garnverpackung, die Zuordnung zum Set ist offen."
+  },
+  {
+   "id": "15450112164225",
+   "titel": "Kreuzstich-Set mit Hasenmotiv im Hochformat",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob der abgebildete Rahmen zum Set gehört."
+  },
+  {
+   "id": "15510332178817",
+   "titel": "Kunstleder mit feiner Narbung für Möbel und Taschen",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen zahlreiche Farben, es gibt keine Farbauswahl."
+  },
+  {
+   "id": "15510332178817",
+   "titel": "Kunstleder mit feiner Narbung für Möbel und Taschen",
+   "art": "lieferumfang",
+   "was": "Länge, Breite und Farbe des gelieferten Zuschnitts sind offen."
+  },
+  {
+   "id": "16604922741127",
+   "titel": "Kuscheldecke mit Hund oder Katze, 130 × 170 cm",
+   "art": "wahl-fehlt",
+   "was": "Bilder 3 und 4 zeigen eine weitere Katzendecke ohne passende Auswahl."
+  },
+  {
+   "id": "15508422328705",
+   "titel": "Obertransportfuss für Nähmaschinen mit Kantenführung",
+   "art": "anderes",
+   "was": "Die passenden Nähmaschinen und der Unterschied zwischen «Spezial Weiss» und «Weiss» sind offen."
+  },
+  {
+   "id": "15507912065409",
+   "titel": "Punch-Needle-Set mit Wechselnadeln und Einfädler",
+   "art": "lieferumfang",
+   "was": "Bitte die Nadelgrössen und die Zuordnung der Bilder zu den Sets A und B klären."
+  },
+  {
+   "id": "15509384659329",
+   "titel": "Rillenzieher für Lederkanten mit Holzgriff",
+   "art": "anderes",
+   "was": "Bitte die drei Grössen den Optionen A2A, A3A und A4A zuordnen und vor Übernahme ausschliessen, dass es sich um ein Schneidwerkzeug handelt."
+  },
+  {
+   "id": "15454116381057",
+   "titel": "Räucherkegelhalter mit Hand und Lotusblüte",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob der separate Halter für Räucherstäbchen auf Bild 3 dazugehört."
+  },
+  {
+   "id": "15509371158913",
+   "titel": "Stickschere mit verziertem Griff, 11 cm",
+   "art": "anderes",
+   "was": "Die Bilder zeigen Gold, Bronze und Silber, die Zuordnung zu Modell 2, 1 und 3 fehlt."
+  },
+  {
+   "id": "15525460279681",
+   "titel": "Tambour-Sticknadel mit Holzgriff und Wechselnadeln",
+   "art": "lieferumfang",
+   "was": "Bitte «Haruki», «Set» und «Set 1» den Bildern zuordnen und das jeweilige Zubehör angeben."
+  },
+  {
+   "id": "15524001186177",
+   "titel": "Wandkerzenhalter in Nischenform mit Naturmotiven",
+   "art": "anderes",
+   "was": "Bitte die Eignung des Kunststoffhalters für offene Flammen vor dem Verkauf klären."
+  },
+  {
+   "id": "15521243890049",
+   "titel": "Jacquardbezug für das Kopfteil am Bett",
+   "art": "anderes",
+   "was": "Die passenden Masse für Breite, Höhe und Tiefe des Kopfteils fehlen."
+  },
+  {
+   "id": "15491888021889",
+   "titel": "Schallzahnbürste mit wechselbarem Bürstenkopf",
+   "art": "stecker",
+   "was": "Bitte die Steckerversion der Ladestation klären, da Bild 3 eine US-Steckdose zeigt."
+  },
+  {
+   "id": "15458625094017",
+   "titel": "Kopfmassagegerät mit Luftkissen und Wärmefunktion",
+   "art": "fremdes-bild",
+   "was": "Bild 3 enthält einen Aufruf des Herstellers zur Vertriebspartnersuche."
+  },
+  {
+   "id": "15458625094017",
+   "titel": "Kopfmassagegerät mit Luftkissen und Wärmefunktion",
+   "art": "gesundheit",
+   "was": "Bild 1 wirbt mit einer Linderung von Müdigkeit."
+  },
+  {
+   "id": "15467099488641",
+   "titel": "Munddusche mit vier oder sieben Aufsätzen",
+   "art": "lieferumfang",
+   "was": "Bitte die Zählweise klären, da neben den vier oder sieben losen Aufsätzen auch eine montierte Düse zu sehen ist."
+  },
+  {
+   "id": "15463493599617",
+   "titel": "Wachserhitzer für Hartwachs mit Deckel",
+   "art": "lieferumfang",
+   "was": "Bitte bestätigen, ob Wachsperlen und Holzspatel bei allen Farben beiliegen."
+  },
+  {
+   "id": "15463493599617",
+   "titel": "Wachserhitzer für Hartwachs mit Deckel",
+   "art": "anderes",
+   "was": "Mehrere Fotos tragen Wasserzeichen mit chinesischen Schriftzeichen."
+  },
+  {
+   "id": "15452708241793",
+   "titel": "Warmluftstyler mit Bürsten und Diffusor",
+   "art": "stecker",
+   "was": "Das schwarze Modell zeigt einen US-Stecker, bitte Zubehör und Netzstecker je Farbe klären."
+  },
+  {
+   "id": "15454915625345",
+   "titel": "Lockenstab mit Rundbürste und vier Stabaufsätzen",
+   "art": "lieferumfang",
+   "was": "Bitte den Setumfang und den Netzstecker klären, da im bisherigen Text Haarschals und mehrere Steckertypen stehen."
+  },
+  {
+   "id": "15495320568193",
+   "titel": "Warmluftstyler mit Lockenaufsätzen und Rundbürste",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob das Etui aus Bild 4 und alle gezeigten Aufsätze bei beiden Farben enthalten sind."
+  },
+  {
+   "id": "15495320568193",
+   "titel": "Warmluftstyler mit Lockenaufsätzen und Rundbürste",
+   "art": "anderes",
+   "was": "Die Auswahl nennt keine Steckerversion, bitte Netzspannung und Anschluss für die Schweiz prüfen."
+  },
+  {
+   "id": "15448936415617",
+   "titel": "Airbrush-Sprühgerät für die Gesichtspflege",
+   "art": "gesundheit",
+   "was": "Bild 4 wirbt mit einer Tiefenwirkung in der Haut, die für das Gerät nicht belegt ist."
+  },
+  {
+   "id": "15454106780033",
+   "titel": "Akku-Haarschneider mit Ladestation und Anzeige",
+   "art": "stecker",
+   "was": "Die abgebildeten Netzteile haben flache Kontakte, bitte die Steckerversion prüfen."
+  },
+  {
+   "id": "15449125224833",
+   "titel": "Akku-Munddusche mit durchsichtigem Wassertank",
+   "art": "lieferumfang",
+   "was": "Neben vier losen Aufsätzen ist eine montierte Düse zu sehen, bitte die Gesamtzahl klären."
+  },
+  {
+   "id": "15449125224833",
+   "titel": "Akku-Munddusche mit durchsichtigem Wassertank",
+   "art": "anderes",
+   "was": "Die Anordnung der Tasten auf Bild 4 weicht von den ersten drei Bildern ab."
+  },
+  {
+   "id": "16808312373639",
+   "titel": "Gesichtscreme im facettierten Tiegel",
+   "art": "anderes",
+   "was": "Bitte Inhaltsstoffe und Nettofüllmenge klären, da der Tiegel keine lesbare Produktkennzeichnung zeigt."
+  },
+  {
+   "id": "15522129084801",
+   "titel": "LED-Augenmaske mit seitlichen Bügeln",
+   "art": "anderes",
+   "was": "Bitte die beiden Ausführungen und ihre Funktionen zuordnen, da die Bilder LED-Licht, aber keine Massage zeigen."
+  },
+  {
+   "id": "15454915690881",
+   "titel": "Lockenstab mit Bärengesicht und 28 mm Durchmesser",
+   "art": "lieferumfang",
+   "was": "Bitte die Zuordnung von FSH208 und den Lieferumfang mit Kamm und Haarclips pro Modell klären."
+  },
+  {
+   "id": "15454915199361",
+   "titel": "Elektrische Rundbürste mit Schalter am Griff",
+   "art": "lieferumfang",
+   "was": "Bitte vor Übernahme klären, ob Bürste, Spray, Clips oder das Set geliefert werden, da eine Auswahl fehlt und nur 2 g Paketgewicht erfasst sind."
+  },
+  {
+   "id": "15466893869441",
+   "titel": "Schminkspiegel mit Wandarm und 3-facher Vergrösserung",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen schwarze und silberfarbene Rahmen, zur Wahl steht nur der Durchmesser."
+  },
+  {
+   "id": "16741847171463",
+   "titel": "EMS-Gesichtsband für Kinn und Wangen",
+   "art": "gesundheit",
+   "was": "Bild 3 wirbt mit einer Wirkung auf die Kollagenbildung."
+  },
+  {
+   "id": "15495190348161",
+   "titel": "Glättbürste mit ovalem Kopf und Leuchtanzeige",
+   "art": "anderes",
+   "was": "Die Auswahl nennt einen EU-Stecker, die Stecker auf den Bildern 2 und 3 wirken flach und sollten abgeglichen werden."
+  },
+  {
+   "id": "15472275718529",
+   "titel": "Farbmischer für Tattoofarben in Fläschchen",
+   "art": "stecker",
+   "was": "Die Bilder zeigen nur US-Netzteile und die Auswahl bietet keine Möglichkeit, einen EU-Stecker zu wählen."
+  },
+  {
+   "id": "15453810065793",
+   "titel": "Porenreiniger mit Saugfunktion und Wechselaufsätzen",
+   "art": "anderes",
+   "was": "Bild 4 zeigt Vorher-nachher-Vergleiche zur Hautveränderung."
+  },
+  {
+   "id": "16775652901255",
+   "titel": "Elektrischer Räucherkamm für Duftstoffe",
+   "art": "fremdes-bild",
+   "was": "Nur Bild 2 zeigt einen goldenen Schriftzug auf dem schwarzen Griff."
+  },
+  {
+   "id": "15455531434369",
+   "titel": "Elektrisches Schröpfgerät mit transparentem Aufsatz",
+   "art": "anderes",
+   "was": "Bitte prüfen, ob das Schröpfgerät als Medizinprodukt einzustufen ist."
+  },
+  {
+   "id": "15449123455361",
+   "titel": "Porenreiniger mit Wasser und Saugfunktion",
+   "art": "gesundheit",
+   "was": "Bild 3 stellt eine Wirkung gegen Akne in Aussicht."
+  },
+  {
+   "id": "15449123455361",
+   "titel": "Porenreiniger mit Wasser und Saugfunktion",
+   "art": "lieferumfang",
+   "was": "Bild 2 zeigt ein anderes Handstück als die übrigen Bilder, bitte das Zubehör der beiden Ausführungen klären."
+  },
+  {
+   "id": "15509377548673",
+   "titel": "Gesichtssauna mit langem Arm und Wassertank",
+   "art": "wahl-fehlt",
+   "was": "EU-, US- und UK-Stecker sind aufgeführt, der gelieferte Steckertyp ist weder erkennbar noch wählbar."
+  },
+  {
+   "id": "15448932778369",
+   "titel": "Glätteisen mit Kaltluft und gewölbten Platten",
+   "art": "anderes",
+   "was": "Bild 4 zeigt den Betrieb und Zertifikate anstelle des Geräts."
+  },
+  {
+   "id": "15524074160513",
+   "titel": "Glätteisen mit breiten Platten und fünf Heizstufen",
+   "art": "lieferumfang",
+   "was": "Der Text nennt EU-, US- und UK-Stecker, die tatsächliche Steckervariante lässt sich nicht zuordnen."
+  },
+  {
+   "id": "15454106845569",
+   "titel": "Glätteisen mit Display und schmalen Platten",
+   "art": "stecker",
+   "was": "Bild 1 zeigt einen AU-Adapter, der mitgelieferte Netzstecker ist unklar."
+  },
+  {
+   "id": "15454106845569",
+   "titel": "Glätteisen mit Display und schmalen Platten",
+   "art": "anderes",
+   "was": "Das rote Licht auf Bild 4 und die Angabe 40 bis 80 °C könnten auf ein Haarpflegegerät statt eines Glätteisens hindeuten."
+  },
+  {
+   "id": "15501022200193",
+   "titel": "Heizwickler für Locken mit Heizstation und Clips",
+   "art": "stecker",
+   "was": "Bild 1 zeigt flache Steckerstifte und der alte Text nennt höchstens 220 V, bitte die Eignung für die Schweiz klären."
+  },
+  {
+   "id": "15452708569473",
+   "titel": "Akku-Glätteisen mit wählbarem Ladesockel",
+   "art": "doppelt",
+   "was": "Gehäuse, Bedienfeld und Sockel entsprechen Nr. 67 (15447632576897), bitte Varianten und Zubehör vergleichen."
+  },
+  {
+   "id": "15454204232065",
+   "titel": "Automatischer Lockenstab mit Akku und Display",
+   "art": "anderes",
+   "was": "Die Auswahl nennt Rosenrot, die Fotos zeigen neben Grün auch Rosa, Dunkelgrau und einen hellen Farbton."
+  },
+  {
+   "id": "15447632576897",
+   "titel": "Kabelloses Glätteisen mit drei Temperaturstufen",
+   "art": "wahl-fehlt",
+   "was": "Bilder 2 und 3 zeigen vier Gehäusefarben, eine Farbauswahl fehlt."
+  },
+  {
+   "id": "15447632576897",
+   "titel": "Kabelloses Glätteisen mit drei Temperaturstufen",
+   "art": "doppelt",
+   "was": "Das gezeigte Modell mit pinker Innenseite entspricht optisch Nr. 65 (15452708569473), bitte den Lieferumfang abgleichen."
+  },
+  {
+   "id": "15500256477569",
+   "titel": "Lockenaufsatz für Haartrockner, 28 mm Durchmesser",
+   "art": "anderes",
+   "was": "Bitte kompatible Föhnmodelle und die Wickelrichtung des Einzelaufsatzes klären."
+  },
+  {
+   "id": "15499447239041",
+   "titel": "Lockenstab mit Klemme und Temperaturanzeige",
+   "art": "lieferumfang",
+   "was": "Der Text nennt US-, EU- und UK-Anschlüsse, die gelieferte Steckervariante bleibt offen."
+  },
+  {
+   "id": "15500256870785",
+   "titel": "Lockenstab mit wechselbaren Aufsätzen",
+   "art": "lieferumfang",
+   "was": "Bilder 1 und 4 zeigen sechs Aufsätze, beide wählbaren Ausführungen heissen jedoch 5 in 1."
+  },
+  {
+   "id": "16741861130631",
+   "titel": "Gesichtsmaskengerät oder Nachfülltabletten",
+   "art": "lieferumfang",
+   "was": "Bitte den Umfang der beiden Gerätesets und die Zuordnung des UK-Steckers auf Bild 1 bestätigen."
+  },
+  {
+   "id": "15522098217345",
+   "titel": "Gesichtsmassagegerät mit Farblicht und Wärme",
+   "art": "gesundheit",
+   "was": "Bild 1 enthält Aussagen zu Hautwirkung und Durchblutung."
+  },
+  {
+   "id": "15522098217345",
+   "titel": "Gesichtsmassagegerät mit Farblicht und Wärme",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt Weiss und Rosa, eine Farbauswahl fehlt."
+  },
+  {
+   "id": "15455081464193",
+   "titel": "Gesichtsreinigungsbürste mit rundem Bürstenkopf",
+   "art": "lieferumfang",
+   "was": "Bild 2 zeigt drei verschiedene Bürstenköpfe, deren Lieferumfang unklar ist."
+  },
+  {
+   "id": "15524869144961",
+   "titel": "Handpoke-Tattoo-Set mit Nadelhalter und Tinte",
+   "art": "anderes",
+   "was": "Bitte die Zulässigkeit von Tätowiernadeln und Tinte vor dem Verkauf klären."
+  },
+  {
+   "id": "15449123324289",
+   "titel": "Gesichtszerstäuber mit Wassertank und USB-Ladung",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen mehrere Farben, die lieferbare Ausführung ist nicht auswählbar."
+  },
+  {
+   "id": "15523907633537",
+   "titel": "Ultraschall-Peelinggerät für das Gesicht mit Spatel",
+   "art": "doppelt",
+   "was": "Nr. 87 (15463671005569) zeigt dasselbe Gerät in denselben Farben."
+  },
+  {
+   "id": "15523907633537",
+   "titel": "Ultraschall-Peelinggerät für das Gesicht mit Spatel",
+   "art": "anderes",
+   "was": "Das schwarze Modell auf Bild 2 hat eine andere Programmbeschriftung als die übrigen Farben."
+  },
+  {
+   "id": "15463671005569",
+   "titel": "Ultraschall-Peelinggerät in Stiftform mit Kappe",
+   "art": "doppelt",
+   "was": "Nr. 86 (15523907633537) zeigt dasselbe Gerät in denselben Farben."
+  },
+  {
+   "id": "16741636833671",
+   "titel": "Warmluftbürste mit breitem Rundbürstenkopf",
+   "art": "fremdes-bild",
+   "was": "Bild 4 trägt unten rechts eine fremde Internetadresse."
+  },
+  {
+   "id": "16741636833671",
+   "titel": "Warmluftbürste mit breitem Rundbürstenkopf",
+   "art": "anderes",
+   "was": "Bitte Netzstecker und Eignung für 230 V klären, die alte Angabe endet bei 220 V."
+  },
+  {
+   "id": "15452708307329",
+   "titel": "Haartrockner mit getrennter Luft- und Wärmeregelung",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen vier Aufsätze, der bisherige Text nennt nur den Haartrockner."
+  },
+  {
+   "id": "15452708307329",
+   "titel": "Haartrockner mit getrennter Luft- und Wärmeregelung",
+   "art": "anderes",
+   "was": "Bitte die gelieferte Steckerversion klären, Bild 2 zeigt verschiedene Stecker."
+  },
+  {
+   "id": "15454218879361",
+   "titel": "Kreppeisen für schmale Wellen im Haar",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Beige und Grün ohne Farbauswahl."
+  },
+  {
+   "id": "15454218879361",
+   "titel": "Kreppeisen für schmale Wellen im Haar",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob die beiden abgebildeten Haarklammern beiliegen."
+  },
+  {
+   "id": "15502558527873",
+   "titel": "Welleneisen mit drei Heizstäben und Aufhängeöse",
+   "art": "wahl-fehlt",
+   "was": "Die Heizstäbe sind auf den Bildern silberfarben und rosa, eine Auswahl fehlt."
+  },
+  {
+   "id": "15502558527873",
+   "titel": "Welleneisen mit drei Heizstäben und Aufhängeöse",
+   "art": "anderes",
+   "was": "Bitte Steckertyp und Netzspannung klären, das Kabelende in Bild 2 ist nicht eindeutig."
+  },
+  {
+   "id": "16732279341447",
+   "titel": "Kellnerrufsystem mit Tischlampe und Zubehör zur Wahl",
+   "art": "lieferumfang",
+   "was": "Bitte den Inhalt des Rufsystems und den Lampenschirm klären, der auf Bild 1 und 3 fehlt."
+  },
+  {
+   "id": "16732279341447",
+   "titel": "Kellnerrufsystem mit Tischlampe und Zubehör zur Wahl",
+   "art": "anderes",
+   "was": "Die Frequenz und Kompatibilität der einzelnen Komponenten sind offen."
+  },
+  {
+   "id": "16732281930119",
+   "titel": "Tischlampe mit Tischnummer oder Ladepad",
+   "art": "lieferumfang",
+   "was": "Bitte «Lichter» und «4» den Modellen zuordnen, die Nummernwahl und die Anzahl der Ladeplätze klären."
+  },
+  {
+   "id": "16741399134599",
+   "titel": "Bluetooth-Lautsprecher mit dimmbarem Leuchtring",
+   "art": "anderes",
+   "was": "Bitte klären, wie sich der aufrechte Leuchtring in Bild 1 zu den flachen Geräten in Bild 2 bis 4 verhält."
+  },
+  {
+   "id": "16603586691463",
+   "titel": "Kerzenwärmer mit dimmbarer Lampe und Timer",
+   "art": "anderes",
+   "was": "Bild 4 zeigt die nicht wählbare Japan-Ausführung, bitte vor Übernahme abgleichen."
+  },
+  {
+   "id": "16733469114759",
+   "titel": "Dimmbare LED-Tischlampe in Pilzform",
+   "art": "wahl-fehlt",
+   "was": "Bilder 2 und 3 zeigen eine Akku- und eine USB-Version ohne Modellauswahl."
+  },
+  {
+   "id": "16733469114759",
+   "titel": "Dimmbare LED-Tischlampe in Pilzform",
+   "art": "anderes",
+   "was": "Alle vier Bilder tragen einen Anbieteraufdruck am Rand."
+  },
+  {
+   "id": "16740935729543",
+   "titel": "Tischlampe mit gewelltem Schirm und gebogenem Stiel",
+   "art": "anderes",
+   "was": "Bild 3 zeigt einen Adapter, bitte die Steckerausführung klären."
+  },
+  {
+   "id": "16743249183111",
+   "titel": "Drachen-Nachtlicht mit ausgebreiteten Flügeln",
+   "art": "anderes",
+   "was": "Die Angaben 200 mm und 18 × 12 cm sind den verschiedenen Sockelformen nicht eindeutig zugeordnet."
+  },
+  {
+   "id": "16775714406791",
+   "titel": "Kerzenwärmer in Figurenform mit geneigtem Schirm",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob neben der Leuchte auch der abgebildete Untersetzer und das Kerzenglas beiliegen."
+  },
+  {
+   "id": "16732219048327",
+   "titel": "Kerzenwärmer mit gebogenem Arm und Metallschirm",
+   "art": "lieferumfang",
+   "was": "Bitte Steckerversion und Anzahl der Leuchtmittel für beide Modelle prüfen."
+  },
+  {
+   "id": "16603432681863",
+   "titel": "Kerzenwärmer mit Lampenschirm aus Glasmosaik",
+   "art": "lieferumfang",
+   "was": "Bitte Set 1 und Set 2 den Leuchtmitteln, dem Kerzenglas und dem Kabelschalter zuordnen, ein Luftbefeuchter ist nicht erkennbar."
+  },
+  {
+   "id": "16603587740039",
+   "titel": "LED-Schreibtischlampe mit zwei Leisten und Klemme",
+   "art": "anderes",
+   "was": "Bitte den Netzanschluss klären, da sowohl USB als auch EU-Stecker genannt werden."
+  },
+  {
+   "id": "16805763318151",
+   "titel": "LED-Monitorlampe zum Aufstecken, 50 cm",
+   "art": "anderes",
+   "was": "Bitte prüfen, welche Angaben der Variante TB 30S auch für TB 30SD gelten."
+  },
+  {
+   "id": "16615782482311",
+   "titel": "LED-Nachtlicht als Hochlandrind in Mosaikoptik",
+   "art": "anderes",
+   "was": "Bitte den Unterschied zwischen «Knopf-Stil» und «USB-Version» sowie die Zuordnung der Blumenmotive klären."
+  },
+  {
+   "id": "16744425980295",
+   "titel": "LED-Nachtlicht mit Leuchtmotiv unter einer Haube",
+   "art": "anderes",
+   "was": "Bitte die vier abgebildeten Motive den fünf Modellen A bis E zuordnen und das fehlende Motiv klären."
+  },
+  {
+   "id": "16740778049927",
+   "titel": "LED-Leuchtschild «Coffee» in Neonoptik",
+   "art": "anderes",
+   "was": "Bitte «Kaffeebraun» und «2Coffee» den vier gezeigten Schildern zuordnen."
+  },
+  {
+   "id": "16742220235143",
+   "titel": "Tischlampe mit geschwungenem Leuchtband",
+   "art": "anderes",
+   "was": "Bitte die Formen der Leuchtbänder den Varianten A bis C zuordnen."
+  },
+  {
+   "id": "16745083699591",
+   "titel": "LED-Wandleuchte mit 60 cm langer Lichtleiste",
+   "art": "anderes",
+   "was": "Die Bilder zeigen warmes und weisses Licht, die Zuordnung zu Modell 1 und 2 ist nicht beschriftet."
+  },
+  {
+   "id": "16733434610055",
+   "titel": "Nachtlicht in Puddingform mit Kirsche",
+   "art": "anderes",
+   "was": "Bitte die ungewöhnliche Spannungsangabe von 0.5 V kontrollieren."
+  },
+  {
+   "id": "16800694862215",
+   "titel": "Nachttischlampe mit Kugelschirm im Mondbogen",
+   "art": "lieferumfang",
+   "was": "Die Auswahl nennt Glühbirne und LED-Birne, der alte Text beschreibt die Lieferung ohne Lichtquelle."
+  },
+  {
+   "id": "15455730499969",
+   "titel": "Projektor-Nachtlicht mit vier Motivfolien",
+   "art": "fremdes-bild",
+   "was": "Bild 3 enthält neben der Lampe eine fremde Produktabbildung und einen Bildschirm mit Diagrammen."
+  },
+  {
+   "id": "16744368537991",
+   "titel": "Salzlampe in Totenkopfform mit USB-Anschluss",
+   "art": "gesundheit",
+   "was": "Bild 3 verspricht unter anderem eine Linderung von Allergiesymptomen."
+  },
+  {
+   "id": "16743125352839",
+   "titel": "Tischlampe mit magnetisch schwebender Glühbirne",
+   "art": "anderes",
+   "was": "Das angegebene Gewicht von 930 g übersteigt das erfasste Versandgewicht von 894 g."
+  },
+  {
+   "id": "16740883399047",
+   "titel": "Lichtprojektor mit Rosenmotiv und Fernbedienung",
+   "art": "anderes",
+   "was": "Bitte klären, wie sich «Rosa Lichteffekte» und «USB-Stromanschluss» bei Stromversorgung und Ausstattung unterscheiden."
+  },
+  {
+   "id": "16740974199175",
+   "titel": "Akku-Tischlampe mit gewelltem Schirmrand",
+   "art": "anderes",
+   "was": "Die Bilder 2 bis 4 nennen 1.4 W statt 5 W und zeigen unterschiedliche Formen des Lampenfusses."
+  },
+  {
+   "id": "16733173875079",
+   "titel": "LED-Tischlampe in Pilzform mit bauchigem Fuss",
+   "art": "anderes",
+   "was": "Bei der Stromversorgung widersprechen sich Netzspannung im Text und Akku in den Produktdetails."
+  },
+  {
+   "id": "16732938928519",
+   "titel": "Tischlampe in Stossdämpferform mit Leuchtspirale",
+   "art": "fremdes-bild",
+   "was": "Auf Bild 2 ist neben der Lampe eine Figur von Iron Man zu sehen."
+  },
+  {
+   "id": "16732938928519",
+   "titel": "Tischlampe in Stossdämpferform mit Leuchtspirale",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen mehrere Sockel und Ausführungen, eine Auswahl fehlt."
+  },
+  {
+   "id": "15450835157377",
+   "titel": "Tischventilator mit Sprühnebel und Tragegriff",
+   "art": "lieferumfang",
+   "was": "Zubehör ist auf Bild 3 zu sehen, die Unterschiede zwischen den Sets 1 bis 3 sind unklar."
+  },
+  {
+   "id": "16734366597511",
+   "titel": "Wandleuchte mit rundem Glasschirm, 20 cm",
+   "art": "wahl-fehlt",
+   "was": "Bild 3 zeigt eine Ausführung ohne den langen Stab der übrigen Bilder, eine Auswahl fehlt."
+  },
+  {
+   "id": "16820275904903",
+   "titel": "A6-Ringbuch mit Hirschmotiv und Verschlusslasche",
+   "art": "lieferumfang",
+   "was": "Bitte die fünf Modelle den Bildern zuordnen und klären, welche Varianten Stift, Schachtel und Tasche enthalten."
+  },
+  {
+   "id": "16801172390279",
+   "titel": "Mechanische Tastatur mit 87 Tasten und Beleuchtung",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Tastenkappen in Rosa und Blau, eine Farbauswahl fehlt."
+  },
+  {
+   "id": "15447883383169",
+   "titel": "Damenschal mit Tiermuster, 190 × 80 cm",
+   "art": "anderes",
+   "was": "Die Materialangaben zu Baumwolle, Leinen und Polyester widersprechen sich."
+  },
+  {
+   "id": "15448605229441",
+   "titel": "Damenstrumpfhose mit breitem Spitzenbund",
+   "art": "anderes",
+   "was": "Bitte die geschlossenen Fussteile für die schwarze Ausführung bestätigen, Bild 2 zeigt sie in Braun."
+  },
+  {
+   "id": "15448102961537",
+   "titel": "Offene Damenjacke mit Ornamentmuster und Bordüren",
+   "art": "anderes",
+   "was": "Verlauf und Farben des Musters auf dem Tragebild weichen von den Bildern 3 und 4 ab."
+  },
+  {
+   "id": "15448666964353",
+   "titel": "Damenkurzmantel mit Kapuze und Bindegürtel",
+   "art": "fremdes-bild",
+   "was": "Auf Bild 2 ist eine Tasche mit fremdem Markenmuster zu sehen."
+  },
+  {
+   "id": "16798888427911",
+   "titel": "Midikleid für Damen in Wickeloptik mit Knopfreihe",
+   "art": "anderes",
+   "was": "Das Grössensystem für 6, 8 und 10 ist unklar."
+  },
+  {
+   "id": "15447932338561",
+   "titel": "Füsslinge für Damen mit Spitzenrand im Zweierpack",
+   "art": "anderes",
+   "was": "Bitte die passenden Schuhgrössen und die Verteilung der Spitzenmuster je Packung klären."
+  },
+  {
+   "id": "15500956369281",
+   "titel": "Trägerkleid für Damen mit Blumenmuster und weitem Rock",
+   "art": "lieferumfang",
+   "was": "Bitte bestätigen, ob das abgebildete Shirt separat ist, und die Masse der Einheitsgrösse ergänzen."
+  },
+  {
+   "id": "15493798232449",
+   "titel": "Kurzarmbluse für Damen mit Streifen und Hemdkragen",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen blau-weisse und rosa-weisse Streifen, es lässt sich nur die Grösse wählen."
+  },
+  {
+   "id": "15448110825857",
+   "titel": "Badeanzug für Damen mit Wickeloptik und Seitenraffung",
+   "art": "wahl-fehlt",
+   "was": "Zu den verschiedenen Farbkombinationen und dem abweichenden Rückenmuster auf Bild 4 fehlt die Auswahl."
+  },
+  {
+   "id": "15447882137985",
+   "titel": "Jacquardschal für Damen mit Streifen und Fransen",
+   "art": "anderes",
+   "was": "Bitte die Faserzusammensetzung klären, da Titel, Text und Materialangabe bei Baumwolle, Leinen und Polyester voneinander abweichen."
+  },
+  {
+   "id": "16766842864007",
+   "titel": "Kurzmantel für Damen mit Stehkragen und Knopfleiste",
+   "art": "anderes",
+   "was": "Bitte die Zusammensetzung des Stoffes klären, da der Titel Wolle nennt und der Text 100 % Polyester."
+  },
+  {
+   "id": "15454132863361",
+   "titel": "Damenjeans mit hohem Bund und Blattverzierungen",
+   "art": "lieferumfang",
+   "was": "Die Jeans ist mit Gürtel abgebildet, ob er dazugehört, ist unklar."
+  },
+  {
+   "id": "15447891673473",
+   "titel": "Damenschal mit feinem Paisleymuster und Fransen",
+   "art": "anderes",
+   "was": "Die Farbe von «Muster 9» ist den Bildern nicht eindeutig zuzuordnen."
+  },
+  {
+   "id": "15447891902849",
+   "titel": "Damenschal mit grossem Paisleymuster und Bordüre",
+   "art": "anderes",
+   "was": "Die Farbangaben «Rot / Loch Blau», «Loch Blau» und «Roter Bart, Reinrot / Schwarz» lassen sich den Bildern nicht sicher zuordnen."
+  },
+  {
+   "id": "15453810983297",
+   "titel": "Jeanslatzhose mit Kontrasttaschen und breitem Bein",
+   "art": "fremdes-bild",
+   "was": "Bild 2 zeigt den zusätzlichen Schriftzug «MODI&DICHAO» unter der Latzhose."
+  },
+  {
+   "id": "15449104318849",
+   "titel": "Damenstrickjacke mit Kapuze und Reissverschluss",
+   "art": "fremdes-bild",
+   "was": "Bild 2 zeigt einen separaten Gürtel mit einer auffälligen Doppel-G-Schnalle."
+  },
+  {
+   "id": "15448666800513",
+   "titel": "Damen-T-Shirt mit zwei Schleifen am Rücken",
+   "art": "anderes",
+   "was": "Bild 2 nennt reine Baumwolle, der bisherige Text dagegen überwiegend Polyester."
+  },
+  {
+   "id": "15448111251841",
+   "titel": "Damen-Kurzoverall mit Blümchen und langen Ärmeln",
+   "art": "fremdes-bild",
+   "was": "Bild 3 enthält ein quer über das Motiv laufendes fremdes Wasserzeichen."
+  },
+  {
+   "id": "15449096094081",
+   "titel": "Damenkleid mit Hemdkragen und kurzem Faltenrock",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob Oberteil und Rock verbunden sind und ob Gürtel und Spitzenunterrock dazugehören."
+  },
+  {
+   "id": "15448674435457",
+   "titel": "Langer Steppmantel für Damen mit hohem Kragen",
+   "art": "wahl-fehlt",
+   "was": "Es sind drei Mantelfarben abgebildet, wählbar ist nur die Grösse."
+  },
+  {
+   "id": "15455431852417",
+   "titel": "Langer Damenrock mit transparenten Lagen und Volant",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt zwei Rockfarben, wählbar ist nur die Grösse."
+  },
+  {
+   "id": "15455431852417",
+   "titel": "Langer Damenrock mit transparenten Lagen und Volant",
+   "art": "anderes",
+   "was": "Den widersprüchlichen Angaben zu Seide und Warentyp lässt sich die Faserzusammensetzung nicht sicher entnehmen."
+  },
+  {
+   "id": "16654282948999",
+   "titel": "Karierter Damenmantel mit zwei Knopfreihen",
+   "art": "anderes",
+   "was": "Die angegebenen 600 bis 680 g weichen stark vom Gewicht von 1011 bis 1091 g auf der Karte ab."
+  },
+  {
+   "id": "15459845833089",
+   "titel": "Maxikleid für Damen in Häkeloptik mit Fransen",
+   "art": "anderes",
+   "was": "Die Ärmel reichen mit Fransen bis zu den Handgelenken, bitte die Angabe Dreiviertelärmel klären."
+  },
+  {
+   "id": "15513553338753",
+   "titel": "Maxikleid für Damen mit grossen Rosenblüten",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob die weiten Ärmel zum Kleid oder zu einem separaten Überwurf gehören."
+  },
+  {
+   "id": "15508756300161",
+   "titel": "Maxikleid für Damen mit V-Ausschnitt und Spitze",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 zeigt das Kleid in Rot, die Farbe ist nicht wählbar."
+  },
+  {
+   "id": "15502037221761",
+   "titel": "Spitzenkleid für Damen mit Rundhals und Knopfreihe",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob Oberteil und Rock getrennt sind und ob der Gürtel beiliegt."
+  },
+  {
+   "id": "15453726540161",
+   "titel": "Damenkleid in Rippstrickoptik mit Querstreifen",
+   "art": "anderes",
+   "was": "Der Ausschnitt auf Bild 4 ist deutlich tiefer als auf den übrigen Bildern."
+  },
+  {
+   "id": "15501679919489",
+   "titel": "Stufenkleid für Damen mit Rüschenträgern",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob Oberteil und Rock zusammengenäht sind oder als Zweiteiler geliefert werden."
+  },
+  {
+   "id": "15496372781441",
+   "titel": "Hochgeschlossenes Maxikleid für Damen mit Ballonärmeln",
+   "art": "lieferumfang",
+   "was": "Bitte prüfen, ob das abgebildete Kopftuch separat ist."
+  },
+  {
+   "id": "15448553161089",
+   "titel": "Neckholder-Maxikleid für Damen mit weitem Rock",
+   "art": "anderes",
+   "was": "Die Zusammensetzung aus Leinen oder einer Baumwoll-Leinen-Mischung ist offen."
+  },
+  {
+   "id": "15448553161089",
+   "titel": "Neckholder-Maxikleid für Damen mit weitem Rock",
+   "art": "fremdes-bild",
+   "was": "Auf Bild 3 ist ein fremdes Markenlogo am Schuh zu sehen."
+  },
+  {
+   "id": "15447899079041",
+   "titel": "Gürtel mit zwei Ösenreihen und Kreuzschnalle",
+   "art": "anderes",
+   "was": "Bitte Material und Gürtellänge klären, da der Titel Vollnarbenleder und die Details Denim nennen."
+  },
+  {
+   "id": "15468962120065",
+   "titel": "Midikleid für Damen mit Print und weitem Faltenrock",
+   "art": "anderes",
+   "was": "Bitte die Zuordnung der vier Muster zu den Modellen 1 bis 4 bestätigen."
+  },
+  {
+   "id": "15495086309761",
+   "titel": "Maxikleid für Damen mit Plissee und Passe in Jeansoptik",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt drei Grundfarben, die Auswahl enthält nur Grössen."
+  },
+  {
+   "id": "16799305597319",
+   "titel": "Sportkleid für Damen mit gekreuzten Rückenträgern",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Schwarz, Weiss und Hellblau, wählbar ist nur die Grösse."
+  },
+  {
+   "id": "15448092377473",
+   "titel": "Damen-Strickoberteil mit gestickten Blütenranken",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob die hellen Ärmel angenäht sind oder zu einer separat getragenen Bluse gehören."
+  },
+  {
+   "id": "15447997251969",
+   "titel": "Damen-Strickweste mit V-Ausschnitt und Knöpfen",
+   "art": "anderes",
+   "was": "Auf den Bildern 1 und 2 ist das Apple-Logo auf einem Handy zu sehen, die Weste selbst zeigt kein Logo."
+  },
+  {
+   "id": "15453726572929",
+   "titel": "Damenkleid mit Knopfleiste und Kontrastkanten",
+   "art": "anderes",
+   "was": "Für das Kleid fehlen sowohl eine Grössenangabe als auch Masse."
+  },
+  {
+   "id": "15448665653633",
+   "titel": "Damenmantel mit breitem Revers und zwei Knopfreihen",
+   "art": "anderes",
+   "was": "Die Fotos passen nicht zur Längenangabe 40 bis 50 cm und das Material ist widersprüchlich beschrieben."
+  },
+  {
+   "id": "15500913246593",
+   "titel": "Ärmelloses Umstandskleid in Rippstrickoptik",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen eine helle und eine schwarze Ausführung ohne Farbauswahl."
+  },
+  {
+   "id": "15520381567361",
+   "titel": "Damensandalen mit Spiralriemen und Strass",
+   "art": "wahl-fehlt",
+   "was": "Neben dem silberfarbenen Paar zeigt Bild 4 schwarze Sandalen, eine Farbauswahl fehlt."
+  },
+  {
+   "id": "15520381567361",
+   "titel": "Damensandalen mit Spiralriemen und Strass",
+   "art": "fremdes-bild",
+   "was": "Auf Bild 4 ist ein fremder Markenname auf dem Magazin zu sehen."
+  },
+  {
+   "id": "16617334210951",
+   "titel": "Damenpantoletten in Flechtoptik mit Pompons",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob ein Paar geliefert wird und welche der grünen Varianten zu den beiden Grössen gehört."
+  },
+  {
+   "id": "16617334210951",
+   "titel": "Damenpantoletten in Flechtoptik mit Pompons",
+   "art": "fremdes-bild",
+   "was": "Bild 3 trägt einen fremden Schriftzug."
+  },
+  {
+   "id": "15523199058305",
+   "titel": "Zehentrenner für Damen mit grosser Stoffschleife",
+   "art": "anderes",
+   "was": "Die Bilder 1 bis 3 enthalten Accessoires mit fremden Markenlogos, bitte ihre Verwendung prüfen."
+  },
+  {
+   "id": "15452681011585",
+   "titel": "Hologramm-Display im quadratischen Tischrahmen",
+   "art": "anderes",
+   "was": "Bitte den Schuko-Stecker der EU-Version und den Anschluss für die Schweiz vor Übernahme klären."
+  },
+  {
+   "id": "16775649558919",
+   "titel": "USB-C-Hub mit Doppelstecker und sieben Anschlüssen",
+   "art": "anderes",
+   "was": "Kunststoff und Metalllegierung sind widersprüchlich angegeben, der Steckerabstand fehlt."
+  },
+  {
+   "id": "16775649558919",
+   "titel": "USB-C-Hub mit Doppelstecker und sieben Anschlüssen",
+   "art": "fremdes-bild",
+   "was": "Bild 4 zeigt eine Speicherkarte mit fremdem Markenschriftzug."
+  },
+  {
+   "id": "16613823840647",
+   "titel": "ARGB-LED-Streifen für PC-Gehäuse, 550 mm",
+   "art": "fremdes-bild",
+   "was": "Bild 4 zeigt eine Verpackung mit dem Phanteks-Logo, bitte die Produktzuordnung prüfen."
+  },
+  {
+   "id": "15500928582017",
+   "titel": "Handyhalterung fürs Auto mit kabelloser Ladefunktion",
+   "art": "anderes",
+   "was": "Befestigungsart im Auto und unterstützte Handybreiten sind offen."
+  },
+  {
+   "id": "16738219098503",
+   "titel": "WC-Spülaufsatz mit Sprachsteuerung und Sensor",
+   "art": "anderes",
+   "was": "Bitte klären, welche Sprachen und Spültasten unterstützt werden."
+  },
+  {
+   "id": "15452681503105",
+   "titel": "Bluetooth-Lautsprecher in Oldtimerform mit LED-Licht",
+   "art": "anderes",
+   "was": "Bitte vor Übernahme das Emblem auf der Motorhaube auf eine fremde Automarke prüfen."
+  },
+  {
+   "id": "16799705104775",
+   "titel": "Bluetooth-Lautsprecher mit Stoffbezug und Schlaufe",
+   "art": "anderes",
+   "was": "Bauart und Format eines möglichen Speicherkartensteckplatzes sind nicht erkennbar."
+  },
+  {
+   "id": "16797645701511",
+   "titel": "Funkklingel mit batterielosem Taster und Empfänger",
+   "art": "stecker",
+   "was": "Der Empfänger ist mit US-Flachkontakten abgebildet, eine Version für die Schweiz ist nicht auswählbar."
+  },
+  {
+   "id": "16797645701511",
+   "titel": "Funkklingel mit batterielosem Taster und Empfänger",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen einen oder zwei Taster, bitte die Stückzahl klären."
+  },
+  {
+   "id": "15500001280385",
+   "titel": "Klappbare Ladestation für Handy, Uhr und Kopfhörer",
+   "art": "anderes",
+   "was": "Bitte Anschlussvarianten und kompatible Uhrenmodelle klären, sechs Ladeplätze sind nicht belegt."
+  }
+ ]
+}

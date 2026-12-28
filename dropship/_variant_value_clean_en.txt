@@ -27443,3 +27443,4 @@ gid://shopify/Product/16798977524103	Farbe	gid://shopify/ProductOptionValue/6017
 gid://shopify/Product/16802641904007	Modell	gid://shopify/ProductOptionValue/60195759096199	Südjade, grün	Südjade, Grün	2026-12-27T21:00Z
 gid://shopify/Product/16844340920711	Farbe	gid://shopify/ProductOptionValue/60360972370311	Pink Coffee Farbe	Pink-Kaffeebraun Farbe	2026-12-27T21:03Z
 gid://shopify/Product/15447891050881	Farbe	gid://shopify/ProductOptionValue/12309917925761	Apricot	Aprikose	2026-12-28T18:13Z
+gid://shopify/Product/15475022987649	Füllung	gid://shopify/ProductOptionValue/60380787179911	Plaid ohne Füllung	Kariert ohne Füllung	2026-12-28T18:31Z

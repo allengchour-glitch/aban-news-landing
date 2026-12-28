@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-28 17:40 UTC, Stand 2026-12-28 18:16 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-28 17:40 UTC, Stand 2026-12-28 18:32 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **10'229**
-- Optionen mit englischen Werten (Kandidaten): 176
-- Optionen übersetzt: **1** · Werte übersetzt: **1**
+- Produkte gesehen: **19'824**
+- Optionen mit englischen Werten (Kandidaten): 327
+- Optionen übersetzt: **2** · Werte übersetzt: **2**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 270
+- Werte mit unbekanntem Wort (unverändert): 545
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 6
-- übersprungen «kollision-nach-uebersetzung»: 1
+- übersprungen «kleidungsstueck-im-wert»: 7
+- übersprungen «kollision-nach-uebersetzung»: 2
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -27,6 +27,7 @@
 > Die Übersetzung ergäbe zwei gleichlautende Werte (meist «Blue» neben «Blau»). Zusammenlegen ist Sache von `farbwert_dubletten.py` bzw. eines Menschen.
 
 - `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -52,5 +53,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`carbon` 15, `water` 10, `perforated` 10, `elegant` 9, `degrees` 8, `rope` 8, `stone` 7, `basic` 7, `obsidian` 6, `hot` 6, `one` 6, `cherry` 6, `blossom` 6, `washed` 6, `universal` 6, `lotus` 5, `avocado` 5, `night` 5, `high` 5, `sunflower` 5, `moonlight` 4, `⟨satzbau:adjektiv-vor-nomen⟩` 4, `tea` 4, `machine` 4, `halskette` 4, `mokka` 4, `ice` 4, `fiber` 4, `end` 4, `kaki` 3, `grid` 3, `handle` 3, `fog` 3, `deep` 3, `c1color` 3, `c2color` 3, `c3color` 3, `c4color` 3, `c5color` 3, `skin` 3, `milk` 3, `cocoa` 3, `pearl` 3, `zifferblatt` 3, `facelift` 3, `knives` 3, `forged` 3, `rock` 3, `stierkopf` 2, `sweet` 2, `european` 2, `extended` 2, `pinseltasche` 2, `smoke` 2, `making` 2, `use` 2, `optik` 2, `copperplated` 2, `c6color` 2, `⟨satzbau:adjektivfolge⟩` 2
+`one` 24, `french` 24, `high` 23, `carbon` 21, `elegant` 20, `basic` 15, `speed` 15, `hard` 15, `disk` 15, `lotus` 13, `avocado` 12, `tea` 11, `watch` 11, `water` 10, `perforated` 10, `four` 10, `oxford` 10, `ink` 10, `kaki` 9, `obsidian` 9, `cloud` 9, `degrees` 8, `rope` 8, `cherry` 8, `blossom` 8, `stone` 8, `you` 8, `two` 7, `sunflower` 7, `wardrobe` 7, `happy` 7, `twilight` 7, `support` 7, `⟨satzbau:adjektiv-vor-nomen⟩` 6, `hot` 6, `ice` 6, `washed` 6, `universal` 6, `color` 6, `hand` 6, `schnittstelle` 6, `grid` 5, `moonlight` 5, `halskette` 5, `fog` 5, `deep` 5, `night` 5, `pearl` 5, `zu` 5, `rock` 5, `core` 5, `mango` 5, `starlight` 5, `eins` 5, `machine` 4, `optik` 4, `mokka` 4, `skin` 4, `fiber` 4, `fruit` 4
 
