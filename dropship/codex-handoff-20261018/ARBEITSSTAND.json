@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 541,
-  "updatedAt": "2026-12-28T07:19:22Z",
+  "revision": 542,
+  "updatedAt": "2026-12-28T08:30:38Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -103484,5 +103484,160 @@
     "workflowChanges": false,
     "logCommit": "ccfcff8a48f51ac9a76722ef8513beb98e3dd032",
     "notesCommit": "9e73de2bc822460321919b9e25b4d201ae5933b8"
+  },
+  "addendum542": {
+    "run": "R542",
+    "at": "2026-12-28T08:30:38Z",
+    "manual": true,
+    "scope": "Zubehör, ein Kaufweg. Kein weiterer Shoplauf.",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt. Kein neuer Beleg von Claude. Keine Parallelabfrage.",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-28",
+      "basis": "R541. Keine Wiederholung der Tagesabfragen."
+    },
+    "schedules": {
+      "enabled": true,
+      "shop": "08/14/19 Europe/Zurich",
+      "inbox": "stündlich",
+      "changed": false
+    },
+    "handoff": {
+      "title": "CHATGPT_2026-12-28_0930_an-alle_etikettendrucker-rolle-oder-geraet-r542",
+      "id": "1XyDunlfKIb03msAvaZ_PbzT6a8cFCJ5CbjghemZvXPQ",
+      "ok": true,
+      "url": "https://docs.google.com/document/d/1XyDunlfKIb03msAvaZ_PbzT6a8cFCJ5CbjghemZvXPQ"
+    },
+    "accessories": {
+      "product": "16609854456199",
+      "updatedAt": "2026-12-27T22:46:33Z",
+      "mainTheme": "217034654087",
+      "count": 36,
+      "variantsFromEvidence": [
+        {
+          "id": "67874466398599",
+          "label": "1Stil",
+          "price": "38.90",
+          "sku": "CJJZGJSD00777-1style",
+          "media": "77468533555591"
+        },
+        {
+          "id": "67874466562439",
+          "label": "6Stil",
+          "price": "59.90",
+          "sku": "CJJZGJSD00777-6style",
+          "media": "77468533358983"
+        },
+        {
+          "id": "67874466595207",
+          "label": "7Stil",
+          "price": "61.90",
+          "sku": "CJJZGJSD00777-7style",
+          "media": "77468533358983"
+        },
+        {
+          "id": "67874466890119",
+          "label": "16Stil",
+          "price": "178.90",
+          "sku": "CJJZGJSD00777-16style",
+          "media": "77468533522823"
+        },
+        {
+          "id": "67874466955655",
+          "label": "18Stil",
+          "price": "182.90",
+          "sku": "CJJZGJSD00777-18style",
+          "media": "77468533522823"
+        },
+        {
+          "id": "67874467217799",
+          "label": "Dreiteilig",
+          "price": "63.90",
+          "sku": "CJJZGJSD00777-Threepiece",
+          "media": "77925344674183"
+        },
+        {
+          "id": "67874467250567",
+          "label": "1Rolle 50x30mm",
+          "price": "39.90",
+          "sku": "CJJZGJSD00777-1roll 50x30mm",
+          "media": "77468533686663"
+        },
+        {
+          "id": "67874467316103",
+          "label": "40x60mm 1Stück",
+          "price": "39.90",
+          "sku": "CJJZGJSD00777-40x60mm 1pc",
+          "media": "77468533326215"
+        },
+        {
+          "id": "67874467348871",
+          "label": "40x60mm 5Stück",
+          "price": "39.90",
+          "sku": "CJJZGJSD00777-40x60mm 5pcs",
+          "media": "77925344739719"
+        },
+        {
+          "id": "67874467381639",
+          "label": "50x30 Meter Grün",
+          "price": "39.90",
+          "sku": "CJJZGJSD00777-50x30 meters green",
+          "media": "77925344772487"
+        },
+        {
+          "id": "67874467545479",
+          "label": "Grün",
+          "price": "72.90",
+          "sku": "CJJZGJSD00777-Green",
+          "media": "77925344870791"
+        }
+      ],
+      "themePreviews": [
+        {
+          "path": "/products/etikettendrucker-mini-3c80f3",
+          "ok": true,
+          "width": 390,
+          "err": false
+        },
+        {
+          "path": "/fr/products/etikettendrucker-mini-3c80f3?variant=67874467250567",
+          "ok": true,
+          "width": 390,
+          "err": false
+        },
+        {
+          "path": "/products/etikettendrucker-mini-3c80f3?variant=67874467545479",
+          "ok": true,
+          "width": 390,
+          "err": false
+        }
+      ],
+      "finding": "DE ohne Auswahlparameter Rollenbild 1Stil CHF 38.90 beim Druckertitel. FR Einzelrolle CHF 39.90 mit deutschem Text. DE Grün CHF 72.90. Paare 6/7 und 16/18 jeweils gleiches erstes Bild bei unterschiedlichen Preisen.",
+      "status": "Entwurf. Kein Beleg des Lieferumfangs oder der Zugehörigkeit zu den 30 Zubehörteilen.",
+      "next": "Claude SKU, Lieferumfang und konkreten Entscheid abgleichen. Muse vergleicht DE/FR öffentlich bis zur Varianten-ID im Formular."
+    },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
   }
 }
