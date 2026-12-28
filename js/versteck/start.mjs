@@ -1,3 +1,4 @@
+import { tonstudio } from "./klang.mjs?v=2";
 import { wechsel } from "./wechsel.mjs";
 import {
   neu,
@@ -13,8 +14,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs";
-import { grafik } from "./bild.mjs";
+} from "./runde.mjs?v=2";
+import { grafik } from "./bild.mjs?v=2";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -57,8 +58,7 @@ let s = neu(),
   netzwerk,
   kanal,
   mikro = false,
-  ton = true,
-  tonraum,
+  ton = look.ton !== false,
   stand = 0,
   toastZeit,
   alt = "",
@@ -111,56 +111,30 @@ function ruhe() {
   $("pad").firstChild.style.transform = "";
   steuer.set(id, [0, 0]);
 }
-document.addEventListener("pointerdown", () => {
-  try {
-    tonraum ??= new AudioContext();
-    if (tonraum.state === "suspended") tonraum.resume();
-  } catch {}
-});
+const studio = tonstudio();
+function klang(a, e) {
+  if (ton && !mix.aktiv) studio.spiele(a, e, ichJetzt());
+}
 const musik = new Audio("/assets/arcade/inseljagd.mp3");
 musik.preload = "none";
 musik.loop = true;
 function musizieren() {
-  if (!ton || document.hidden || mix.aktiv || !["verstecken", "jagd"].includes(s.phase)) {
+  if (!look.musik || document.hidden || mix.aktiv || !["verstecken", "jagd"].includes(s.phase)) {
     musik.pause();
     return;
   }
-  musik.volume = mikro ? 0.075 : s.phase === "jagd" ? 0.39 : 0.21;
+  musik.volume = mikro || duo ? 0.055 : s.phase === "jagd" ? 0.19 : 0.12;
   musik.playbackRate = s.phase === "jagd" && s.zeit <= 20 ? 1.16 : 1;
   if (musik.paused) musik.play().catch(() => {});
 }
 document.addEventListener("pointerup", musizieren);
-function klang(a) {
-  if (!tonraum || !ton) return;
-  const noten = {
-    gold: [784, 1175, 1568],
-    mut: [659, 988, 1319],
-    kopie: [440, 554, 220, 110],
-    sprint: [180, 380, 720],
-    reingelegt: [440, 349, 277, 110, 100],
-    ereignis: [523, 784, 1046],
-    pfiff: [900, 1300, 1000],
-    treffer: [420, 610, 880],
-    fang: [164, 92],
-    scan: [370, 370, 740],
-    tanz: [392, 494, 587, 784],
-    geist: [700, 430, 340],
-    tunnel: [190, 400, 800],
-  }[a] || [470, 640];
-  noten.forEach((n, i) => {
-    const o = tonraum.createOscillator(),
-      v = tonraum.createGain(),
-      t = tonraum.currentTime + i * 0.105;
-    o.type = a === "pfiff" ? "sine" : "triangle";
-    o.frequency.setValueAtTime(n, t);
-    o.frequency.exponentialRampToValueAtTime(n * 1.17, t + 0.11);
-    v.gain.setValueAtTime(0.0001, t);
-    v.gain.exponentialRampToValueAtTime(0.105, t + 0.012);
-    v.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-    o.connect(v).connect(tonraum.destination);
-    o.start(t);
-    o.stop(t + 0.24);
-  });
+function bonus(t, art) {
+  const el = $("bonus");
+  el.textContent = t;
+  el.dataset.art = art;
+  el.classList.remove("auf");
+  void el.offsetWidth;
+  el.classList.add("auf");
 }
 function betreten(m) {
   modus = m;
@@ -374,6 +348,8 @@ function platz(haus = null) {
       form: 0,
       schutz: 0,
       scan: 0,
+      spur: 0,
+      boost: 0,
       cd: {},
     }),
   );
@@ -576,6 +552,7 @@ function runde(n, max, weiter) {
   ruhe();
   ort(n);
   start(s, n, max, weiter);
+  fase = "";
   musik.currentTime = 0;
   musizieren();
   stand = 0;
@@ -589,10 +566,24 @@ function ende() {
     look.rekord = ichJetzt().punkte;
     speichern(key, look);
   }
-  klang("mut");
+  const p = ichJetzt();
+  const gewonnen = s.sieg === (s.sucher === id ? "Sucher gewinnt" : "Versteckte gewinnen");
+  klang(gewonnen ? "sieg" : "ende");
+  const statistik = reihe(...[
+    [p?.gold ?? 0,"Gold"], [p?.serien ?? 0,"Serien"],
+    s.sucher === id ? [p?.faenge ?? 0,"Gefangen"] : [p?.tricks ?? 0,"Getäuscht"],
+  ].map(([zahl,name])=>{
+    const el = text(name);
+    const wert = document.createElement("b");
+    wert.textContent = zahl;
+    el.prepend(wert);
+    return el;
+  }));
+  statistik.classList.add("bilanz");
   fenster(
     weiter ? "Zwischenstand" : s.sieg,
     ...(s.max > 1 ? [text("Turnier · Runde " + s.nr + " von " + s.max)] : []),
+    statistik,
     text("Mein Bestwert · " + (look.rekord || 0) + " P."),
     ...rang.map((p, i) =>
       text((["🥇", "🥈", "🥉"][i] || i + 1 + ".") + " " + p.name + " · " + p.punkte + " P."),
@@ -692,21 +683,32 @@ function menü() {
     "Versteck dich",
     text(welten[s.welt][0] + " · " + welten[s.welt][6]),
     text(
-      "Münzen bringen Punkte. Tanze nahe am Sucher für einen Bonus oder schick deine Kopie vor. Wer eine Attrappe fängt, dreht sich im Kreis.",
+      "Sammle 3 Münzen mit höchstens 5 Sekunden Abstand für 2 Extrapunkte. Auch ein Tanz nahe am Sucher bringt Punkte.",
     ),
     text(
       "Ziehe am Kreis oder nutze WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Die türkisfarbenen Schächte verbinden beide Seiten.",
     ),
+    text("Mit „Spuren“ siehst du 5 Sekunden lang frische Fußabdrücke, auch die von Kopien. Als Versteckter kannst du einmal mit deiner laufenden Kopie tauschen. Beides geht auch mit E."),
     ...(modus === "gruppe" || modus === "duo"
       ? [reihe(knopf("Chat", schreibenFenster), knopf("Gruppe", freunde))]
       : []),
     ...(modus === "gruppe" ? [knopf("Link teilen", teilen)] : []),
     ...(modus !== "solo" ? [knopf("Mein Look", anziehen)] : []),
-    knopf(ton ? "Ton ausschalten" : "Ton einschalten", () => {
-      ton = !ton;
-      musizieren();
-      dialog.close();
-    }),
+    reihe(
+      knopf(ton ? "Effekte an" : "Effekte aus", (e) => {
+        look.ton = ton = !ton;
+        speichern(key, look);
+        studio.laut(ton && !document.hidden ? (mikro || duo ? 0.46 : 1) : 0);
+        e.currentTarget.textContent = ton ? "Effekte an" : "Effekte aus";
+        if (ton) klang("gold");
+      }),
+      knopf(look.musik ? "Musik an" : "Musik aus", (e) => {
+        look.musik = !look.musik;
+        speichern(key, look);
+        musizieren();
+        e.currentTarget.textContent = look.musik ? "Musik an" : "Musik aus";
+      }),
+    ),
     ...(host && s.phase !== "platz" && modus !== "solo"
       ? [knopf("Runde beenden und zurück zum Platz", () => platz())]
       : []),
@@ -754,6 +756,9 @@ pad.onlostpointercapture = (e) => {
 addEventListener("keydown", (e) => {
   if (dialog.open || modus === "titel") return;
   tasten.add(e.code);
+  if (e.code === "KeyE" && !e.repeat) {
+    eingabe(s.sucher === id ? "spur" : kopieDa() ? "tausch" : "kopie");
+  }
   if (e.code === "Space" && !e.repeat) {
     e.preventDefault();
     eingabe(s.sucher === id ? "fang" : "wechsel");
@@ -814,6 +819,7 @@ function botzug() {
     steuer.set(k, [(dx / l) * tempo, (dz / l) * tempo]);
   }
 }
+const kopieDa = () => s.kopien?.find(q => q.von === id && !q.getauscht && q.t > 0);
 let letzteWelle = 0;
 let fase = "",
   klangId = 0,
@@ -834,7 +840,8 @@ function hud() {
   const da = s.spieler.filter((q) => q.dabei);
   if (fase !== s.phase + s.nr) {
     fase = s.phase + s.nr;
-    klangId = 0;
+    if (s.phase === "verstecken" || s.phase === "platz") klangId = 0;
+    if (s.phase === "verstecken" || s.phase === "jagd") klang(s.phase);
     letzteWelle = 0;
     musizieren();
     if (s.phase === "ende") ende();
@@ -847,10 +854,22 @@ function hud() {
         4200,
       );
     if (s.phase === "jagd" && !p.aus)
-      info(sucht ? "Geh nah heran und tippe auf Fangen!" : "Der Sucher ist unterwegs!");
+      info(sucht ? "Folge den Spuren und tippe aus der Nähe auf Fangen!" : "Der Sucher ist unterwegs! Achte auf den Herzschlag.");
   }
   const jagd = s.phase === "jagd";
   const event = jagd && s.einsatz > 0;
+  const distanz = jagd && !sucht && !p.aus && spieler(s.sucher) ? abstand(p,spieler(s.sucher)) : Infinity;
+  const gefahr = Math.max(0,1-distanz/5);
+  const aktiv = jagd || s.phase === "verstecken";
+  studio.laut(ton && !document.hidden ? (mikro || duo ? 0.46 : 1) : 0);
+  if (aktiv && ton) studio.umgebung(s,p,gefahr);
+  $("reiz").className = !jagd || p.aus ? "" : p.scan ? "suche" : p.schutz ? "schutz" : p.boost ? "tempo" : gefahr ? "nah" : "";
+  $("reiz").style.setProperty("--alarm",gefahr.toFixed(2));
+  $("uhr").hidden = !aktiv;
+  if (aktiv) {
+    $("uhr").firstChild.style.transform = "scaleX(" + Math.max(0,s.zeit/(jagd?s.dauer:15)) + ")";
+    $("uhr").className = jagd && s.zeit<=10 ? "knapp" : "";
+  }
   if (event && s.puls !== letzteWelle) {
     letzteWelle = s.puls;
     info(ereignisse[s.welt], 2800);
@@ -858,21 +877,31 @@ function hud() {
   }
   document.body.classList.toggle("nacht", event && [4, 11].includes(s.welt));
   document.body.classList.toggle("finale", jagd && s.zeit <= 20);
-  if (jagd && s.zeit <= 20 && musik.playbackRate === 1) musizieren();
+  if (look.musik && jagd && s.zeit <= 20 && musik.playbackRate === 1) musizieren();
   $("stand").hidden = !jagd;
   if (jagd) {
     const offen = da.filter((q) => !q.aus && q.id !== s.sucher).length;
-    const wert = "★ " + p.punkte + "   ·   " + offen + " übrig";
+    const extra = p.aus ? "" : p.spur ? "Spuren " + Math.ceil(p.spur) + " s"
+      : p.scan ? "Wärmebild " + Math.ceil(p.scan) + " s"
+      : gefahr ? "♥ Sucher nah" : p.fenster ? p.kette + "/3 · " + Math.ceil(p.fenster) + " s" : "";
+    const wert = "★ " + p.punkte + "   ·   " + offen + " übrig" + (extra ? "   ·   " + extra : "");
     if ($("stand").textContent !== wert) $("stand").textContent = wert;
   }
   for (const e of s.effekte)
     if (e.uid > klangId) {
       klangId = e.uid;
-      if (e.id === id || ["treffer", "reingelegt", "pfiff"].includes(e.a)) klang(e.a);
+      if (e.id === id || ["treffer", "reingelegt", "pfiff"].includes(e.a)) klang(e.a, e);
+      if (e.id === id) {
+        if (e.a === "gold") bonus("+" + e.wert + " ★", e.a);
+        if (e.a === "serie") bonus("Dreierserie  +" + e.wert + " ★", e.a);
+        if (e.a === "tausch") bonus("Getauscht!", e.a);
+        if (e.a === "gefangen") bonus("Erwischt!", e.a);
+        if (e.a === "spur") info("Frische Spuren sind rot. Auch Kopien laufen!", 1900);
+      }
       if (e.a === "reingelegt") info("Reingelegt! Nur eine Attrappe.", 1300);
       if (e.a === "mut") info("Mutiger Tanz! Bonuspunkte", 1050);
-      if (e.a === "kopie" && e.id === id) info("Dein Doppelgänger rennt los!", 960);
-      if (e.a === "treffer") info("Erwischt!", 950);
+      if (e.a === "kopie" && e.id === id) info("Tippe auf Tauschen, um zur Kopie zu springen!", 2000);
+      if (e.a === "treffer" && sucht) info("Erwischt! +2 Punkte", 950);
       if (e.a === "pfiff" && sucht)
         info("Pfiff " + (e.x < p.x ? "links" : "rechts") + " " + (e.z < p.z ? "oben" : "unten"), 1250);
     }
@@ -887,7 +916,8 @@ function hud() {
         Math.ceil(s.zeit) +
         " s";
   if ($("status").textContent !== label) $("status").textContent = label;
-  const sign = [s.phase, p.aus, sucht, tor, host, da.length, !!s.haus].join();
+  const kopie = kopieDa();
+  const sign = [s.phase, p.aus, sucht, tor, host, da.length, !!s.haus, !!kopie].join();
   if (sign !== alt) {
     alt = sign;
     const liste = [];
@@ -910,10 +940,12 @@ function hud() {
       if (sucht) {
         add("fang", "Fangen", true);
         add("scan", "Wärmebild");
+        add("spur", "Spuren");
         add("sprint", "Sprint");
       } else {
         add("wechsel", "Wechseln", true);
-        add("kopie", "Kopie");
+        if (kopie) add("tausch","Tauschen",true);
+        else add("kopie", "Kopie");
         add("pfiff", "Pfeifen");
         add("geist", "Tarnen");
         add("tanz", "Tanz");
@@ -926,7 +958,7 @@ function hud() {
   for (const b of $("aktionen").querySelectorAll("[data-a]")) {
     const cd = Math.ceil(p.cd[b.dataset.a] || 0);
     b.disabled = cd > 0;
-    const t = b.dataset.t + (cd ? " " + cd : "");
+    const t = b.dataset.t + (cd ? " " + cd : b.dataset.a === "tausch" && kopie ? " " + Math.ceil(kopie.t) : "");
     if (b.textContent !== t) b.textContent = t;
   }
 }
@@ -957,6 +989,7 @@ function frame(t) {
   const dt = Math.min(0.5, (t - vorher) / 1000);
   vorher = t;
   if (mix.aktiv) {
+    studio.laut(0);
     if (!musik.paused) musik.pause();
     requestAnimationFrame(frame);
     return;
@@ -1000,6 +1033,7 @@ setInterval(() => {
 }, 80);
 document.addEventListener("visibilitychange", () => {
   vorher = performance.now();
+  if (document.hidden) studio.laut(0);
   musizieren();
   ruhe();
   if (document.hidden && mikro) {

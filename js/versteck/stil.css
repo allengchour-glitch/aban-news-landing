@@ -408,3 +408,77 @@ details select {
     padding: 15px;
   }
 }
+
+/* Anzeigen bleiben außerhalb der Touch-Steuerung. */
+#reiz, #uhr, #bonus {
+  position: fixed;
+  pointer-events: none;
+}
+#reiz { inset:0 }
+#reiz.nah {
+  box-shadow: inset 0 0 80px 15px #ff244e;
+  opacity:var(--alarm);
+  animation: alarm .86s ease-in-out infinite alternate;
+}
+@keyframes alarm { to { opacity:calc(var(--alarm)*.36) } }
+#reiz.suche {
+  background: repeating-linear-gradient(transparent 0 5px,#49fff427 5px 6px);
+  box-shadow:inset 0 0 62px #39ffed99;
+  background-size:100% 12px;
+  animation: radar .6s linear infinite;
+}
+@keyframes radar { to { background-position:0 12px } }
+#reiz.schutz { box-shadow:inset 0 0 70px #8064ff99 }
+#reiz.tempo { box-shadow:inset 0 0 52px #ffd649a8 }
+#uhr {
+  top:calc(max(12px,env(safe-area-inset-top)) + 55px);
+  width:min(55vw,315px);
+  left:50%;
+  transform:translateX(-50%);
+  background:#0b2339cb;
+  border-radius:12px;
+  padding:2px;
+}
+#uhr i {
+  display:block;
+  border-radius:10px;
+  height:5px;
+  transform-origin:left;
+  background:linear-gradient(90deg,#58f9ca,#fcfb9b);
+  transition:transform .1s linear;
+}
+#uhr.knapp i { background:#ff5c4f }
+#bonus {
+  top:42%;
+  left:50%;
+  opacity:0;
+  font:clamp(20px,5vw,32px) Titan,system-ui;
+  color:#ffde50;
+  white-space:nowrap;
+  text-shadow:0 3px 0 #65301e,0 0 9px #43230a;
+  -webkit-text-stroke:1px #633b10;
+}
+#bonus[data-art=tausch] { color:#70fff6 }
+#bonus[data-art=gefangen] { color:#ff826b }
+#bonus.auf { animation: aufstieg 1s ease-out }
+@keyframes aufstieg {
+  0% { opacity:0;transform:translate(-50%,0) scale(.7) }
+  18% { opacity:1;transform:translate(-50%,-16px) scale(1.1) }
+  68% { opacity:1 }
+  100% { opacity:0;transform:translate(-50%,-63px) scale(.94) }
+}
+#aktionen [data-a=tausch] { font-variant-numeric:tabular-nums;background:#70ffeb;color:#093b4c }
+#aktionen [data-a=spur] { background:#8b3b2a;color:#fff7cb }
+#aktionen button:disabled { background:#17364a;color:#fff;opacity:.78 }
+.bilanz p { display:grid;text-align:center;margin:0;border-radius:14px;background:#0c243a;padding:9px 3px;font-size:14px }
+.bilanz b { color:var(--g);font:23px Titan,system-ui }
+@media (max-height:510px) {
+  #aktionen { gap:6px;max-width:52vw }
+  #aktionen button { min-height:40px;padding:6px 10px }
+  #stand { left:122px;transform:none;font-size:13px;max-width:calc(48vw - 135px);white-space:normal }
+}
+@media (prefers-reduced-motion:reduce) {
+  #reiz.nah,#reiz.suche { animation:none }
+  #bonus.auf { animation:still 1s linear;transform:translate(-50%,-24px) }
+  @keyframes still { 0%,80% { opacity:1 } 100% { opacity:0 } }
+}

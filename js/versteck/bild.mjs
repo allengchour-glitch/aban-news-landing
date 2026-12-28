@@ -1,4 +1,5 @@
-import { farben, welten, garten, karte, randfeld } from "./runde.mjs";
+import { effekte as baueEffekte } from "./effekte.mjs?v=2";
+import { farben, welten, garten, karte, randfeld } from "./runde.mjs?v=2";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -486,8 +487,9 @@ export function grafik(canvas) {
     konfetti.setColorAt(i, new T.Color([0xffc431, 0xff6265, 0x4cfbdc, 0xffffff, 0xfd8fcd][i % 5]));
   muenzen.frustumCulled = konfetti.frustumCulled = false;
   sz.add(muenzen, konfetti);
-  const tmp = new T.Object3D();
-  function partikel(s, t, ich) {
+  const tmp = new T.Object3D(), extras = baueEffekte(sz);
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)");
+  function partikel(s, t, ich, sichtbar) {
     muenzen.count = 0;
     konfetti.count = 0;
     if (s.phase === "jagd")
@@ -500,11 +502,11 @@ export function grafik(canvas) {
         muenzen.setMatrixAt(muenzen.count++, tmp.matrix);
       }
     muenzen.instanceMatrix.needsUpdate = true;
-    for (const e of s.effekte) {
-      if (!["treffer", "wechsel", "reingelegt", "gold", "mut", "tunnel", "kopie", "tanz"].includes(e.a))
+    for (const e of sichtbar) {
+      if (!["serie", "gefangen", "treffer", "wechsel", "reingelegt", "gold", "mut", "tunnel", "kopie", "tanz"].includes(e.a))
         continue;
       const u = 1 - Math.min(1, e.t);
-      for (let i = 0; i < 19 && konfetti.count < 256; i++) {
+      for (let i = 0; i < (ruhig.matches ? 0 : 19) && konfetti.count < 256; i++) {
         const a = i * 2.4,
           r = (0.13 + u) * (0.47 + (i % 5) * 0.27);
         tmp.position.set(
@@ -514,19 +516,6 @@ export function grafik(canvas) {
         );
         tmp.scale.set(0.079 * (1 - u), 0.14 * (1 - u), 0.036);
         tmp.rotation.set(a + t * 3, a, t * 6);
-        tmp.updateMatrix();
-        konfetti.setMatrixAt(konfetti.count++, tmp.matrix);
-      }
-    }
-    if (s.einsatz > 0 || s.welt === 7) {
-      for (let i = 0; i < 83 && konfetti.count < 256; i++) {
-        tmp.position.set(
-          ich.x + Math.sin(i * 15 + t * 0.22) * 5,
-          6 - ((t * 2.2 + i * 0.729) % 6),
-          ich.z + Math.cos(i * 14.03) * 6,
-        );
-        tmp.rotation.set(i + t, i, t);
-        tmp.scale.set(0.041, 0.081, 0.039);
         tmp.updateMatrix();
         konfetti.setMatrixAt(konfetti.count++, tmp.matrix);
       }
@@ -645,7 +634,10 @@ export function grafik(canvas) {
         sz.remove(o);
         figuren.delete(id);
       }
-    for (const e of s.effekte) {
+    // Tarnung, Gold und Kopien verraten dem Sucher nicht versehentlich den Standort.
+    const sichtbar = s.effekte.filter(e => e.id === ich.id || (!wartet &&
+      ["treffer","fang","pfiff","scan","reingelegt","mut","tanz","gefangen"].includes(e.a)));
+    for (const e of sichtbar) {
       if (!["treffer", "fang", "pfiff", "scan", "tunnel"].includes(e.a)) continue;
       let o = effekte.get(e.uid);
       if (!o) {
@@ -659,12 +651,13 @@ export function grafik(canvas) {
       o.scale.setScalar((1.12 - e.t) * (e.a === "scan" ? 12 : 3));
     }
     for (const [uid, o] of effekte)
-      if (!s.effekte.some((e) => e.uid === uid)) {
+      if (!sichtbar.some((e) => e.uid === uid)) {
         sz.remove(o);
         o.material.dispose();
         effekte.delete(uid);
       }
-    partikel(s, t, folgt);
+    partikel(s, t, folgt, sichtbar);
+    extras(s, ich, folgt, t, menue);
     r.render(sz, cam);
   };
 }
