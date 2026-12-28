@@ -3878,3 +3878,13 @@ gid://shopify/Product/15481077760385	ok	I7S Smartwatch mit Herzfrequenzsensor
 gid://shopify/Product/15497472770433	ok	Kabelloser Ladelautsprecher WN1
 gid://shopify/Product/15523116777857	ok	Eckige Smartwatch mit eingebauten Kopfhörern
 gid://shopify/Product/16612779524487	ok	Heim-Projektor mit Sprachsteuerung
+gid://shopify/Product/16638076354951	ok	Kamerarucksack aus Canvas und Leder
+gid://shopify/Product/16742220136839	ok	LED-Wasserkandelausleuchtung mit Glitzerwechsel
+gid://shopify/Product/16760306794887	ok	LED-Maske für Gesicht oder Hals
+gid://shopify/Product/16803743596935	ok	Massagegerät für den unteren Rücken, mit Wärme und Vibration
+gid://shopify/Product/16808747958663	ok	Projektor Y3 H723 – 200 ANSI-Lumen, Android 14
+gid://shopify/Product/16817573429639	ok	Mikrostrom-Massagegerät
+gid://shopify/Product/15449124209025	ok	LED-Maske aus Silikon für Gesicht und Hals, USB
+gid://shopify/Product/15479450337665	ok	1080P Cloud IP Kamera
+gid://shopify/Product/15500487557505	ok	Haartrockner mit Absaugfunktion
+gid://shopify/Product/15502390591873	ok	Megapixel Wifi Aussenkamera 4K
