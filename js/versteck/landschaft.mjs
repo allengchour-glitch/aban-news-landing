@@ -32,7 +32,18 @@ export function pflaster(n, radius) {
     licht.addColorStop(1,"#48124319");
     g.fillStyle = licht;
     g.fillRect(0,0,48,48);
-    if (wiese) {
+    if (n===12) {
+      linie("#27334877",1.2,0,48,0,0,48,0);
+      if (!(x%3)) {
+        for (const u of [2,46]) linie("#ffce52",2,u,0,u,48);
+        linie("#fff5d080",2,24,10,24,30);
+      } else if (!(z%3)) {
+        for (const v of [2,46]) linie("#ffce52",2,0,v,48,v);
+        linie("#fff5d080",2,10,24,30,24);
+      } else {
+        for (let j=0;j<6;j++) linie("#32485652",1,0,j*8,48,j*8);
+      }
+    } else if (wiese) {
       for (let i = 0; i < 5; i++) {
         const u = 6 + zufall()*36, v = 6 + zufall()*36;
         linie(i%2 ? "#19444340" : "#f2ff9990", 1.8, u-3,v-2,u,v,u+2,v-4);

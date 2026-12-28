@@ -1,6 +1,6 @@
-import { pflaster } from "./landschaft.mjs?v=4";
-import { effekte as baueEffekte } from "./effekte.mjs?v=3";
-import { farben, welten, garten, karte, randfeld } from "./runde.mjs?v=3";
+import { pflaster } from "./landschaft.mjs?v=5";
+import { effekte as baueEffekte } from "./effekte.mjs?v=5";
+import { hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=5";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -385,6 +385,20 @@ function insel(n, platz, haus, menue, radius) {
       );
       o.position.set(x, 0, z);
       g.add(o);
+    } else if (typ === -4 || typ === -5) {
+      const farbe = [0xe85638,0x138997,0x3752a6,0xf8a328][Math.abs(Math.floor(x/3)+Math.floor(z/3)*2)%4];
+      const k = gruppe();
+      k.position.set(x,0,z);
+      if (typ===-5) k.rotation.y=pi/2;
+      box(k,farbe,0,.68,0,1,1.36,.96);
+      for (const seite of [-1,1]) {
+        for (const u of [-.37,-.12,.12,.37]) box(k,farbe,u,.68,seite*.477,.08,1.25,.055);
+        box(k,dunkel,0,.07,seite*.48,1,.09,.05);
+        box(k,weiss,.24,1.02,seite*.51,.31,.15,.018);
+        box(k,weiss,seite*.49,.68,.22,.035,1.15,.04);
+      }
+      box(k,farbe,0,1.36,0,1,.07,1);
+      g.add(k);
     } else if (typ === -2) {
       box(g, 0x15cdd9, x, 0.009, z, 1, 0.034, 1);
       for (let i = 0; i < 3; i++)
@@ -394,7 +408,7 @@ function insel(n, platz, haus, menue, radius) {
       kegel(g, 0xb94826, x, 1.36, z, 1.57, 0.91, 1.57).rotation.y = 0.785;
       box(g, holz, x, 0.34, z + 0.49, 0.34, 0.68, 0.046);
     } else {
-      let h = z === -a ? 1.66 : z === a ? 0.37 : 0.69;
+      let h = n===hafen ? .38 : z === -a ? 1.66 : z === a ? 0.37 : 0.69;
       box(g, rand, x, h / 2, z, 1, h, 1);
       box(g, weiss, x, h, z, 1, 0.094, 1);
       if (Math.abs(x)<a && Math.abs(z)<a) {
@@ -407,14 +421,41 @@ function insel(n, platz, haus, menue, radius) {
           box(g, akzent, x, h+.11, z, .36, .035, .36).rotation.y = pi/4;
         }
       }
-      if (z === -a && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
+      if (n!==hafen && z === -a && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
       if (n === 3 && Math.abs(x) < a && Math.abs(z) < a)
         for (let j = -1; j <= 1; j++)
           for (const k of [-1, 1])
             rund(g, k === 1 ? rot : gold, x + j * 0.29, h + 0.212, z + k * 0.237, 0.219, 0.35, 0.219);
     }
   }
-  for (let i = -5; i <= 5; i++) {
+  if (n===hafen) {
+    box(g,0x239bb0,0,-1.27,0,65,1,65);
+    for (let i=0;i<4;i++) {
+      const kai=gruppe();
+      kai.rotation.y=pi*i/2;
+      g.add(kai);
+      const z=-a-3;
+      // Portalkran mit Laufkatze, Seilen und schwebender Ladung.
+      for (const x of [-5,1]) {
+        box(kai,gold,x,3.5,z,.41,8.6,.55);
+        box(kai,holz,x,3.3,z-.55,.22,8.4,.27,0,.14);
+        box(kai,dunkel,x,1,z,.55,.65,.64);
+      }
+      box(kai,gold,-2,7.3,z,11,.54,.64);
+      box(kai,0x184259,1,6.44,z,1.39,1.2,1.35);
+      box(kai,0x87eaff,1,6.62,z+.68,1.22,.58,.07);
+      for (const x of [-2.8,-1.2]) box(kai,dunkel,x,5.65,z,.045,3,.045);
+      box(kai,0xd85337,-2,3.74,z,2.6,1.1,1);
+      for (let j=0;j<5;j++) rund(kai,j%2 ? rot : weiss,7,j*1.13,z-2,2-j*.18,1.15,2-j*.18);
+      rund(kai,gold,7,5.5,z-2,1.39,1,1.39);
+      kegel(kai,rot,7,6.55,z-2,2.1,1.2,2.1);
+      for (let j=-a;j<=a;j+=3) {
+        box(kai,dunkel,j,.59,-a,.28,.56,.28);
+        box(kai,gold,j,.9,-a,.36,.12,.36);
+        box(kai,0x74e6eb,j,-.75,z-2+Math.sin(j)*1.8,1.8,.03,.14);
+      }
+    }
+  } else for (let i = -5; i <= 5; i++) {
     const x = i * 2.82,
       z = -a - 2.28 - (i % 2),
       h = 2.89 + Math.sin(i * 7 + n) * 1.82;
@@ -644,7 +685,8 @@ export function grafik(canvas) {
     }
     konfetti.instanceMatrix.needsUpdate = true;
   }
-  return (s, id, t, menue, info, sicht = 0) => {
+  let sperren, hoehe = 0;
+  return (s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43) => {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
     langsam = dt > .032 ? langsam + 1 : Math.max(0, langsam - 1);
     schnell = dt < .021 ? schnell + 1 : 0;
@@ -683,6 +725,7 @@ export function grafik(canvas) {
         }
       }
       key = k;
+      sperren = new Set(karte(n,radius).teile.map(o => o.x+o.z*100));
       welt = insel(n, s.phase === "platz", s.haus, menue, radius);
       sz.add(welt);
       sz.background = new T.Color(welten[n][1]);
@@ -694,7 +737,32 @@ export function grafik(canvas) {
     ziel.set(folgt.x, 0, folgt.z);
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
     else focus.lerp(ziel, 1 - Math.exp(-dt * 13));
-    if (menue) {
+    const nah = !menue && sicht===3;
+    const fov = nah ? (cam.aspect<1 ? 72 : 58) : 40;
+    if (cam.fov!==fov) {
+      cam.fov=fov;
+      cam.updateProjectionMatrix();
+    }
+    if (nah) {
+      const x=Math.sin(blick), z=Math.cos(blick);
+      // Die Kamera steigt über Hindernisse im Rücken und sinkt sanft zurück.
+      let zielwinkel=neigung;
+      for (let d=.35;d<4.6;d+=.17) {
+        const a=focus.x+x*d, b=focus.z+z*d;
+        if (sperren.has(Math.round(a)+100*Math.round(b))) {
+          zielwinkel=Math.max(neigung,Math.atan2(.85,d));
+          break;
+        }
+      }
+      const tempo = zielwinkel>hoehe ? 17 : 6;
+      hoehe += (zielwinkel-hoehe)*(ruhig.matches || !hoehe ? 1 : 1-Math.exp(-dt*tempo));
+      const abstand=cam.aspect<1 ? 4.2 : 4.9;
+      const l=abstand*Math.cos(hoehe);
+      cam.position.set(focus.x+x*l, .85+Math.sin(hoehe)*abstand, focus.z+z*l);
+      cam.lookAt(focus.x,1.12,focus.z);
+      sz.fog.near=10;
+      sz.fog.far=31;
+    } else if (menue) {
       sz.fog.near = 9;
       sz.fog.far = 20;
       cam.position.set(2.21 + Math.sin(t * 0.3) * 0.6, 3.4, 5.11);
@@ -759,6 +827,7 @@ export function grafik(canvas) {
         }
       }
       o.rotation.y = p.schreck ? t * 14 : p.tanz ? t * 7 : p.form ? 0 : p.w;
+      if (nah && p===ich && !form && !p.schreck && !p.tanz) o.rotation.y=blick+pi;
       o.rotation.z = laeuft ? 0.085 * Math.sin(t * 12) : menue ? 0.067 * Math.sin(t * 3) : 0;
       o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : 1);
       if (form === 20) {
@@ -795,7 +864,7 @@ export function grafik(canvas) {
             Math.min(innerHeight - 176, Math.max(108, y)),
             Math.ceil(Math.hypot(ich.x - p.x, ich.z - p.z)),
           );
-        else if (x > 0 && x < innerWidth) info(p, x, y);
+        else if (v.z<1 && v.z>-1 && x > 0 && x < innerWidth) info(p, x, y);
       }
     }
     halo.visible = !menue && !ich.aus;
@@ -804,9 +873,9 @@ export function grafik(canvas) {
     zeiger.visible = halo.visible && s.phase !== "platz" && !ich.tanz;
     if (zeiger.visible) {
       zeiger.position.copy(halo.position);
-      zeiger.position.y = 1.95;
-      const groesse = cam.position.distanceTo(zeiger.position) * .728 / innerHeight;
-      zeiger.position.z -= groesse * 8;
+      zeiger.position.y = nah ? 1.66 : 1.95;
+      const groesse = cam.position.distanceTo(zeiger.position) * (nah ? 1.25 : .728) / innerHeight;
+      if (!nah) zeiger.position.z -= groesse * 8;
       zeiger.scale.setScalar(groesse * 22);
     }
     halo.material.color.set(ich.schutz ? 0x52e9ff : 0xffef76);

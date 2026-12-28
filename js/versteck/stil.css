@@ -543,3 +543,7 @@ header:has(#sicht:not([hidden])) #status {
   #toast { top:calc(max(12px,env(safe-area-inset-top)) + 66px); font-size:12px; max-width:50vw; padding:4px 8px }
   #bonus { font-size:19px }
 }
+.ortskarte.hafen {
+  background-image: linear-gradient(90deg,#081c32f2,#081c3299 48%,transparent),url(./sonnenkai.png?v=5);
+  background-size:100% 100%,cover;
+}
