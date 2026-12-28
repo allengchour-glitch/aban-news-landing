@@ -3261,7 +3261,17 @@
    "sku": "CJQB2173688",
    "bild": "https://cf.cjdropshipping.com/quick/product/0770d087-f7b1-4813-a4a5-db5a8af689bf.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 3,
+   "ek_usd": 197.22,
+   "gramm": 1610,
+   "ch_wege": 16,
+   "fracht_usd": 25.42,
+   "vk_chf": "280.90",
+   "bilder": 6,
+   "material": [
+    "Cloth"
+   ]
   },
   {
    "pid": "1570678432453898240",
@@ -3845,7 +3855,17 @@
    "sku": "CJPK1773690",
    "bild": "https://cf.cjdropshipping.com/9e0790b6-a68c-4993-9354-ccdb54789b96.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 7,
+   "ek_usd": 173.27,
+   "gramm": 1270,
+   "ch_wege": 16,
+   "fracht_usd": 21.08,
+   "vk_chf": "242.90",
+   "bilder": 10,
+   "material": [
+    "Leather"
+   ]
   },
   {
    "pid": "B1DDA2E7-8A14-475F-A8D7-19D9C3FD2A7E",
@@ -4388,7 +4408,17 @@
    "sku": "CJYM1605132",
    "bild": "https://cf.cjdropshipping.com/3820880a-b4f0-4b08-9225-851bda6cf955.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 5,
+   "ek_usd": 165.27,
+   "gramm": 1720,
+   "ch_wege": 16,
+   "fracht_usd": 26.82,
+   "vk_chf": "242.90",
+   "bilder": 5,
+   "material": [
+    "Cloth"
+   ]
   },
   {
    "pid": "2039528751559131138",
@@ -5238,7 +5268,17 @@
    "sku": "CJJK1557302",
    "bild": "https://cf.cjdropshipping.com/4320a3cc-b551-43b4-aacd-37a75dfe8e33.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 17,
+   "ek_usd": 148.37,
+   "gramm": 218,
+   "ch_wege": 16,
+   "fracht_usd": 7.39,
+   "vk_chf": "187.90",
+   "bilder": 6,
+   "material": [
+    "Cloth"
+   ]
   },
   {
    "pid": "2611130826381638500",
@@ -6228,7 +6268,18 @@
    "sku": "CJFY1641766",
    "bild": "https://cf.cjdropshipping.com/3939a538-b622-4cb2-9e92-28c339845dd0.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 12,
+   "ek_usd": 136.56,
+   "gramm": 1520,
+   "ch_wege": 16,
+   "fracht_usd": 24.27,
+   "vk_chf": "201.90",
+   "bilder": 6,
+   "material": [
+    "Cloth",
+    "Others"
+   ]
   },
   {
    "pid": "2603190749221617700",
@@ -10877,7 +10928,17 @@
    "sku": "CJYR1739276",
    "bild": "https://cf.cjdropshipping.com/3670b1b4-a2ac-48fa-9ee2-5d049505c51f.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 20,
+   "ek_usd": 100.75,
+   "gramm": 1020,
+   "ch_wege": 16,
+   "fracht_usd": 17.88,
+   "vk_chf": "145.90",
+   "bilder": 6,
+   "material": [
+    "Cloth"
+   ]
   },
   {
    "pid": "2507100635061620400",
@@ -11503,7 +11564,17 @@
    "sku": "CJJK1629886",
    "bild": "https://cf.cjdropshipping.com/93b07658-5364-4e2d-9344-bc80f514d89d.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 8,
+   "ek_usd": 98.16,
+   "gramm": 1020,
+   "ch_wege": 16,
+   "fracht_usd": 17.88,
+   "vk_chf": "142.90",
+   "bilder": 8,
+   "material": [
+    "Cloth"
+   ]
   },
   {
    "pid": "2501020632391614000",
@@ -12199,7 +12270,18 @@
    "sku": "CJNS1716790",
    "bild": "https://cf.cjdropshipping.com/1fae6381-ae87-4af0-8d56-4161dc54ac07.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 2,
+   "ek_usd": 102.33,
+   "gramm": 315,
+   "ch_wege": 16,
+   "fracht_usd": 9.19,
+   "vk_chf": "131.90",
+   "bilder": 5,
+   "material": [
+    "Leather",
+    "Others"
+   ]
   },
   {
    "pid": "1466704303812120576",
@@ -13349,7 +13431,17 @@
    "sku": "CJJT1080244",
    "bild": "https://cf.cjdropshipping.com/1618391591112.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 3,
+   "ek_usd": 85.65,
+   "gramm": 2320,
+   "ch_wege": 3,
+   "fracht_usd": 38.71,
+   "vk_chf": "155.90",
+   "bilder": 5,
+   "material": [
+    "Plastic"
+   ]
   },
   {
    "pid": "1869626368414601216",

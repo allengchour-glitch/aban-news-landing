@@ -4751,3 +4751,12 @@ gid://shopify/Product/16741846253959	ok	Geister-Silikon Nachttischlampe mit Touc
 gid://shopify/Product/16742219874695	ok	Nachtlicht Rosenbouquet für Muttertag
 gid://shopify/Product/16742220923271	ok	3D-Rotierendes Nachtlicht in Herzform
 gid://shopify/Product/16743242334599	ok	Nachtlicht mit Sternenprojektion
+gid://shopify/Product/16743501955463	ok	Wecklicht mit Sonnenaufgangssimulation
+gid://shopify/Product/16743863386503	ok	Kuh-Nachtlampe mit USB-Anschluss
+gid://shopify/Product/16744057438599	ok	Wolken-Nachtlicht aus Silikon
+gid://shopify/Product/16744368832903	ok	Tischlampe zum Aufsetzen auf Flaschen, USB
+gid://shopify/Product/16744384627079	ok	Silikon-Weihnachtsbaum Nachtlicht USB
+gid://shopify/Product/16744849179015	ok	Astronauten-Nachtlicht mit Projektion
+gid://shopify/Product/16745040281991	ok	Pilz-Tischlampe mit warmem LED-Licht
+gid://shopify/Product/16745040871815	ok	Nachtlicht mit Panda-Design
+gid://shopify/Product/16756074807687	ok	Quallen-Lampe – LED-Nachtlicht

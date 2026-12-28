@@ -2421,3 +2421,19 @@ gid://shopify/Product/16770168160647	a	toddler
 gid://shopify/Product/16800081969543	a	toddler
 gid://shopify/Product/16801165771143	a	kids
 gid://shopify/Product/16822255878535	a	kids
+gid://shopify/Product/15519830573441	k	von 0 bis 3 Jahren → ab 3 Jahren	Holz-Wippe mit Tiermotiv für Kinder
+gid://shopify/Product/15519835095425	k	ab 2 Jahren → ab 3 Jahren; ab 2 Jahren → ab 3 Jahren	Geometrisches Holzpuzzle
+gid://shopify/Product/16604895117703	k	ab 18 Monaten → ab 3 Jahren	Holzbausteine mit Pflanzen-Einlagen aus Acryl · 24 Teile
+gid://shopify/Product/16743993246087	k	von 1 bis 6 Jahren → von 3 bis 6 Jahren	Holzspielzeug Zug mit Anhängern und Bausteinen
+gid://shopify/Product/16744966783367	k	ab einem Jahr → ab 3 Jahren; ab 1 Jahr → ab 3 Jahren	Holzbausteine mit 16 Löchern – Pinie, wasserbasierte Farbe
+gid://shopify/Product/16769366491527	k	ab 1 Jahr → ab 3 Jahren; Ab 1 Jahr → Ab 3 Jahren	Steckspiel aus Holz mit Formen
+gid://shopify/Product/16769368981895	k	Ab 18 Monaten → Ab 3 Jahren; ab 18 Monaten → ab 3 Jahren	Motorikspiel mit Holzperlen
+gid://shopify/Product/16775620460935	k	ab 2 Jahren → ab 3 Jahren; ab 2 Jahren → ab 3 Jahren	Kinderbausteine aus Holz – Tiermotive
+gid://shopify/Product/16776629354887	k	ab 18 Monaten → ab 3 Jahren	Halbrunde Brücken-Bausteine
+gid://shopify/Product/16806368608647	k	ab 12 Monaten bis 14 Jahre → ab 3 Jahren bis 14 Jahre	Bristle-Bausteine Puzzle Set
+gid://shopify/Product/16807377371527	k	ab 2 Jahren → ab 3 Jahren	Magnetische Bausteine – Grosses Puzzle
+gid://shopify/Product/16809405088135	k	ab 18 Monaten → ab 3 Jahren	Steckspiel mit 13 Öffnungen
+gid://shopify/Product/16827463401863	k	von null bis drei Jahren → ab 3 Jahren	Spielzeug-Küchengerät aus Holz für Kinder
+gid://shopify/Product/15496251343233	a	kids
+gid://shopify/Product/15509311422849	a	kids
+gid://shopify/Product/16779133550983	a	kids
