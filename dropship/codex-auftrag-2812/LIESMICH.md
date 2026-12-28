@@ -35,6 +35,17 @@ REGELN
 ## Nach der Lieferung (macht Claude)
 `python3 automation/titel_text_sammeln.py dropship/codex-auftrag-2812 dropship/texte-von-hand/codex-1.jsonl <Export>` · neue Hauptbilder ansehen · `SCHARF=1 WORKER=4 python3 automation/texte_von_hand.py …` · Bilder und Auswahl mit `handentscheide.py` und `massnahmen.py` · Übersetzungen mit `uebersetzung_von_hand.py --offen`.
 
-## Stand 28.12.2026
+## Stand 28.12.2026, Auftrag «alles und weiter»
 
-Pakete 1 bis 5 sind geprüft (Stichprobe 36 von 36 richtig) und im Shop. **Weiter mit Paket 6 bis 34**, gleiche Entwurfs-PR, gleiche Arbeitsweise. Neu ist nur das Feld `bild_weg`. Unter `melden` bitte nur, was eine Kundin falsch bestellen lässt oder gefährlich ist (Stecker, fehlende Auswahl, unklarer Lieferumfang, doppelte Ware); kleine Widersprüche bei Material oder Massen mit `fakten` leeren statt melden.
+Pakete 1 bis 5 sind geprüft (Stichprobe 36 von 36 richtig) und im Shop. **Jetzt: alle Pakete `ein_N.jsonl`, zu denen es noch kein `aus_N.jsonl` gibt, der Reihe nach, ohne Rückfrage.**
+
+1. Hole vor dem Start und nach je zehn Paketen den neuesten Stand von `claude/luxestyle-status-tztnn1`. Dort kommen neue Pakete dazu.
+2. Liefere jedes fertige Paket sofort als eigenen Commit in die bestehende Entwurfs-PR (`codex/titel-texte-2812`). Nichts zusammenführen, nichts veröffentlichen.
+3. Prüfe jedes Paket mit dem Befehl oben, bis «sauber» dasteht.
+4. Sieh dir bei jedem Artikel alle Bilder an. Rate nie: was weder Bild noch Karte belegt, bleibt weg.
+
+Neu ist das Feld `bild_weg` (oben beschrieben). Unter `melden` nur, was eine Kundin falsch bestellen lässt oder gefährlich ist (Stecker, fehlende Auswahl, unklarer Lieferumfang, doppelte Ware). Kleine Widersprüche bei Material oder Massen mit `fakten` leeren statt melden.
+
+**Pakete mit «bild:» im Feld `befund`:** Titel und Text stimmen meist. Dann genügt `{"id":"…","lassen":true,"hauptbild":3}`, also nur das bessere Hauptbild. Zeigt kein anderes Bild die Ware klarer: `{"id":"…","lassen":true}`.
+
+**Pakete mit leerem `befund`:** Diese Artikel hat noch niemand mit dem Bild verglichen. Stimmen Titel und Text und ist das Deutsch gut, genügt `{"id":"…","lassen":true}`. Neu schreiben, wenn der Titel eine andere Ware nennt, unverständlich oder wörtlich übersetzt ist, eine falsche Eigenschaft behauptet oder der Text nichts über die Ware sagt.
