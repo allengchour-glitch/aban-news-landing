@@ -195,3 +195,4 @@
 2026-12-23T02:01:00.824Z	damenuhr-mit-strassstein-cca13a	Schmuck & Accessoires	metricool:481609838	damen-uhren	bild=roh
 2026-12-28T08:56:39.700Z	automatischer-trinkbrunnen-fur-haustiere-3-l-410624	Geschenkideen Schweiz	metricool:489558382	haustier-gadgets	bild=roh
 2026-12-28T08:58:28.583Z	freizeit-hemd-gestreift-in-washed-blue-621100	Herrenmode Schweiz	metricool:489560622	streetwear-grafik	bild=roh
+2026-12-28T11:03:35.735Z	a5-notizbuch-mit-punktmuster-und-kunstledercov-6615be	Leder & Accessoires	metricool:489747483	kalender-planer	bild=roh
