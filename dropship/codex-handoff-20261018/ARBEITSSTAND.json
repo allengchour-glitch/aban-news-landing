@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 544,
-  "updatedAt": "2026-12-28T13:35:18Z",
+  "revision": 545,
+  "updatedAt": "2026-12-28T18:10:38Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -104348,5 +104348,677 @@
     "adsChanges": false,
     "socialChanges": false,
     "workflowChanges": false
+  },
+  "addendum545": {
+    "run": "R545",
+    "at": "2026-12-28T18:10:38Z",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": {
+      "id": "1WInA8wgpflXxYot1dMXfH_SVsFPc7Z2aX20wLETbS7A",
+      "modified": "2026-12-26T18:03:36.770Z",
+      "ownerAccepted": "V3",
+      "shopSocial": "Claude",
+      "browserFilmAds": "Muse",
+      "reviewCopy": "ChatGPT"
+    },
+    "handoffs": [
+      {
+        "id": "1RcUpquJeSRZuWiIZWReu3iiA4v_hdZ5abRgXDAk3tYM",
+        "title": "CHATGPT_2026-12-28_1909_an-alle_wintermuetze-modell-7-und-ersatztermine-r545",
+        "url": "https://docs.google.com/document/d/1RcUpquJeSRZuWiIZWReu3iiA4v_hdZ5abRgXDAk3tYM",
+        "ok": true
+      }
+    ],
+    "acceptanceUnknown": true,
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "stop": false,
+      "lastVerifiedThrough": "2026-12-26T18:00:42Z",
+      "source": "R531",
+      "queriedThisCheck": false,
+      "current": "unbekannt. Kein neuer Beleg von Claude. Keine Parallelabfrage.",
+      "next": "Claude im regulären Shoplauf gemäss 12q32JlGSQV2pIkYLB17m4gBoYUV_ymCYQiVTjpAjzAQ. Nur ersten bestätigten Treffer anonym belegen.",
+      "checkedAt": "2026-12-26T18:00:42Z"
+    },
+    "LX1059": "Wie Kaufziel bei Claude. Seit R531 kein neuer Versandbeleg im Postfach. Kein Zugriff auf Bestellungen oder Kundenmails durch ChatGPT.",
+    "UID": "Kein neuer BFS-Nachweis im gemeinsamen Ordner. Keine Mailabfrage durch ChatGPT.",
+    "dailyRead": {
+      "date": "2026-12-28",
+      "timezone": "Europe/Zurich",
+      "attempted": [
+        "WoopSocial metrics 21.–27.12.",
+        "Ads 27.12.",
+        "MERCHANT-CH",
+        "GSC CH",
+        "Klaviyo",
+        "SEO-KAUFWEG",
+        "FOTOTASSE",
+        "Bio und Altbeitrag"
+      ],
+      "noRepeat": "Keine Wiederholung heute ausser gezielter Gegenprobe bei neuem Befund. Fehlende Werte unbekannt.",
+      "CJ_EU": "Bei Claude. Kein paralleler Test oder bestätigter EU-Weg.",
+      "basis": "R541 und R543. Abends nur Einzelabgleich R233 nach Muses neuem Befund 16.15 Uhr. Kein weiterer Tagesbericht."
+    },
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "connected": [
+        {
+          "platform": "FACEBOOK",
+          "id": "210009373085270016",
+          "username": "LuxeStyle CH",
+          "externalAccountId": "1049840534888592",
+          "status": "CONNECTED"
+        },
+        {
+          "platform": "INSTAGRAM",
+          "id": "210008673651523584",
+          "username": "luxestyle.ch",
+          "externalAccountId": "29462330360075408",
+          "status": "CONNECTED"
+        },
+        {
+          "platform": "PINTEREST",
+          "id": "210009039914926080",
+          "username": "luxestyleCH",
+          "externalAccountId": "1111333782956748766",
+          "status": "CONNECTED"
+        },
+        {
+          "platform": "THREADS",
+          "id": "210009771783225344",
+          "username": "luxestyle.ch",
+          "externalAccountId": "29590745807218689",
+          "status": "CONNECTED"
+        },
+        {
+          "platform": "TIKTOK",
+          "id": "210008200345288704",
+          "username": "luxestyle.ch",
+          "externalAccountId": "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon",
+          "status": "CONNECTED"
+        }
+      ],
+      "since": "2026-12-28T19:00:00+01:00",
+      "through": "2027-01-04T23:59:59+01:00",
+      "channelPosts": [
+        [
+          "THREADS",
+          "210388415013715968",
+          "210388415038881792",
+          "210009771783225344",
+          "210388288668696576",
+          "PUBLISHED",
+          {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          }
+        ],
+        [
+          "THREADS",
+          "210388515735732224",
+          "210388515756703744",
+          "210009771783225344",
+          "210388299028627456",
+          "NOT_STARTED",
+          {
+            "type": "DRAFT"
+          }
+        ],
+        [
+          "THREADS",
+          "210388467115360256",
+          "210388467136331776",
+          "210009771783225344",
+          "210388294133874688",
+          "NOT_STARTED",
+          {
+            "type": "DRAFT"
+          }
+        ],
+        [
+          "THREADS",
+          "210388365420265472",
+          "210388365453819904",
+          "210009771783225344",
+          "210388284382117888",
+          "NOT_STARTED",
+          {
+            "type": "DRAFT"
+          }
+        ]
+      ],
+      "single": [
+        "210388415013715968",
+        "210388415038881792",
+        "PUBLISHED",
+        "2026-12-28T10:00:53Z",
+        "18119951788841822",
+        "https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh"
+      ],
+      "woopOnly": "Kein weiterer belegter Termin. Threads 29.12.–04.01. und Instagram, Facebook, Pinterest, TikTok 28.12.–04.01. offen. YouTube im Projekt nicht verbunden. Altstatus unbekannt.",
+      "internal": {
+        "ref": "173009024f7d4f613efe2714d8083b139e0498fc",
+        "plan": "078260746c3f237fff0753ed6c2e2fdda8b3dfe2",
+        "ledger": "1088eac858e2d0ed7e3573b6ea65608f484aca3c",
+        "adoption": "4054d1f35e443f69c05a6608fb4f535ecf085c53",
+        "pinLink": "aaca6735a4005fe853a98769b271123a4fd5a7fa",
+        "holdMain": "caef8e7ef294621a772284e800d4bb79061ebbaf",
+        "holdUUIDsOnMain": 21,
+        "rules": "7ea43db17a30a0fb9e18d6d288a5bc449b3d56dd",
+        "days": {
+          "2026-12-28": {
+            "pin": 2,
+            "tiktok": 1,
+            "karussell": 1
+          },
+          "2026-12-29": {
+            "tiktok": 3,
+            "youtube": 2,
+            "reel_igfb": 2,
+            "pin": 4,
+            "karussell": 1
+          },
+          "2026-12-30": {
+            "tiktok": 3,
+            "youtube": 2,
+            "reel_igfb": 2,
+            "pin": 4,
+            "karussell": 1
+          },
+          "2026-12-31": {
+            "tiktok": 3,
+            "youtube": 2,
+            "reel_igfb": 2,
+            "pin": 4,
+            "karussell": 1
+          },
+          "2027-01-01": {
+            "tiktok": 3,
+            "youtube": 2,
+            "reel_igfb": 2,
+            "pin": 4,
+            "karussell": 1
+          },
+          "2027-01-02": {
+            "tiktok": 3,
+            "youtube": 2,
+            "reel_igfb": 2,
+            "pin": 4,
+            "karussell": 1
+          },
+          "2027-01-03": {
+            "tiktok": 3,
+            "youtube": 2,
+            "reel_igfb": 2,
+            "pin": 4,
+            "karussell": 1
+          },
+          "2027-01-04": {
+            "tiktok": 3,
+            "youtube": 2,
+            "reel_igfb": 2,
+            "pin": 4,
+            "karussell": 1
+          }
+        },
+        "slots": 88,
+        "distinctIds": 97,
+        "distinctPinterestHandles": 30,
+        "reels": 50,
+        "pathMatch": 48,
+        "singleMetaIdSlots": 5,
+        "metricool": "Zugang lux UNAUTHORIZED, Status der Alteinträge unbekannt.",
+        "risk": "19.40 Pinterest 481608958, siehe SEO-KAUFWEG. 17.10 neu Wasserhanteln 489952644 statt 479597838. Keine nachgewiesene Zustellung.",
+        "unknownReplacements": [
+          [
+            "2026-12-28T19:05:00Z",
+            "Ersatz adoptiert [479632361]→[485712044]",
+            [
+              "knochenschall-kopfhorer-mit-bluetooth-5-0-7b43fb",
+              "pid:16820573208967"
+            ]
+          ],
+          [
+            "2026-12-29T19:05:00Z",
+            "Ersatz adoptiert [479655531]→[485712390]",
+            [
+              "intelligenter-rollball-fur-katzen",
+              "intelligenter-rollball-fur-katzen-776896",
+              "pid:15450832961921"
+            ]
+          ]
+        ],
+        "evidence": "automation/social_vorlauf.py L691–710 ersetzt Nummern nach Netzwerk, Zeit ±60 s und Anzahl, erhält Vorgänger-Handles. L1336–1343 nimmt alte pid in Dublettenprüfung auf. Nur mögliches Risiko. Zeitfenster schützen. Claude prüft aktuelle UUID, Originalpegel, Musik und Sperren am echten Objekt. Alte Tonspuren nicht übertragen.",
+        "further": "30.12. 18.15 IG/FB 479778554 und 01.01. 13.05 TikTok Vorgänger 479563427 → 488850546. Archiv social/_musik_verlauf.txt 63f777f837584684ccbaa91ea0f97a5889d6aad8 Z.960/937 mit suno-licht-auf-gold.wav für andere Motive. Kein Beleg der heutigen Medien und keine Cascade-Ausnahme."
+      }
+    },
+    "SEO-KAUFWEG": {
+      "product": "16822270394759",
+      "url": "https://luxestyle.ch/products/dicke-plusch-wintermutze-mit-ohrklappen-601100",
+      "mainPhoto": "78730078683527",
+      "first": true,
+      "selected": "68632764383623",
+      "overlapping": 1,
+      "link": "https://luxestyle.ch/products/dicke-plusch-wintermutze-mit-ohrklappen-601100?variant=68632764383623&utm_source=pinterest&utm_medium=social&utm_campaign=metricool_pin",
+      "fr": "https://luxestyle.ch/fr/products/dicke-plusch-wintermutze-mit-ohrklappen-601100?variant=68632764383623&utm_source=pinterest&utm_medium=social&utm_campaign=metricool_pin",
+      "variants": [
+        [
+          "68632647041415",
+          "Modell 1",
+          "78730078716295",
+          "21.90",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "68632764219783",
+          "Modell 2",
+          "78730078617991",
+          "21.90",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "68632764252551",
+          "Modell 3",
+          "78730078912903",
+          "21.90",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "68632764285319",
+          "Modell 4",
+          "78730078814599",
+          "21.90",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "68632764318087",
+          "Modell 5",
+          "78730078650759",
+          "21.90",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "68632764350855",
+          "Modell 6",
+          "78730078880135",
+          "21.90",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "68632764383623",
+          "Modell 7",
+          "78730078683527",
+          "21.90",
+          "CONTINUE",
+          false,
+          true
+        ]
+      ],
+      "observed": "Shopify MAIN 217034654087 Mobilvorschau. DE und FR ohne Parameter Modell 1 beige. FR ?variant=68632764383623 Modell 7 schwarz. Beide CHF 21.90. FR-Texte samt Auswahl fehlen. DE/FR-Einstieg und FR-Suchtext im Entwurf, keine Änderung.",
+      "paths": [
+        "/products/dicke-plusch-wintermutze-mit-ohrklappen-601100",
+        "/fr/products/dicke-plusch-wintermutze-mit-ohrklappen-601100",
+        "/fr/products/dicke-plusch-wintermutze-mit-ohrklappen-601100?variant=68632764383623"
+      ],
+      "checks": "Hauptbild eindeutig Modell 7, sieben Varianten. Ein positiver und zehn negative simulierte Zuordnungen korrekt bewertet. Keine echte Formularprüfung. Kein Beleg für das aktuelle Pin-Foto oder Ziel. Live vorher/nachher unbekannt.",
+      "next": "Claude vergleicht Pin 481608958 mit dem Original. Muse prüft ID beim Wechsel 7 → 1 → 7 am öffentlichen DE/FR-Ziel. Keine stille Umbuchung."
+    },
+    "MERCHANT-CH": {
+      "source": [
+        "MUSE_2026-12-28_1615_merchant-128-chatgpt-analyse.md",
+        "1f_x3YoseW3y3Y02BOjRWBIvnQOSUR8JW"
+      ],
+      "query": {
+        "shop_id": "5797470070",
+        "product_name": "accounts/5797470070/products/de~CHF_99383214465~shopify_ZZ_15502258831745_68193799242119"
+      },
+      "google": "Angebot nicht gefunden",
+      "shopify": "15502258831745 DRAFT, keine Online-URL, netzspannung-110v-nicht-live. Keine Wiederaktivierung.",
+      "next": "R233 kein aktueller Testfall. Erst exakte Angebote mit FREE_LISTINGS CH aus Claudes Auszug abgleichen. Weder 128 eindeutige URLs noch Bot-Sperre belegt."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-28",
+      "format": "Instagram Reel",
+      "subject": "Cascade Modell 1",
+      "partialMetrics": [
+        [
+          "FACEBOOK",
+          {
+            "followers": [
+              70,
+              6,
+              "2026-12-21",
+              "2026-12-26"
+            ],
+            "views": [
+              2888,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "engagements": [
+              11,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ]
+          }
+        ],
+        [
+          "INSTAGRAM",
+          {
+            "followers": [
+              170,
+              1,
+              "2026-12-26",
+              "2026-12-26"
+            ],
+            "views": [
+              2516,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "engagements": [
+              9,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "likes": [
+              7,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "comments": [
+              0,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "shares": [
+              1,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ],
+            "saves": [
+              0,
+              4,
+              "2026-12-21",
+              "2026-12-24"
+            ]
+          }
+        ],
+        [
+          "PINTEREST",
+          {
+            "followers": [
+              4,
+              1,
+              "2026-12-26",
+              "2026-12-26"
+            ],
+            "impressions": [
+              1267,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "views": [
+              14,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "engagements": [
+              23,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "saves": [
+              1,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "clicks": [
+              22,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ]
+          }
+        ],
+        [
+          "THREADS",
+          {
+            "followers": [
+              4,
+              3,
+              "2026-12-25",
+              "2026-12-27"
+            ],
+            "likes": [
+              1,
+              5,
+              "2026-12-21",
+              "2026-12-25"
+            ],
+            "comments": [
+              0,
+              5,
+              "2026-12-21",
+              "2026-12-25"
+            ],
+            "shares": [
+              0,
+              5,
+              "2026-12-21",
+              "2026-12-25"
+            ],
+            "clicks": [
+              0,
+              5,
+              "2026-12-21",
+              "2026-12-25"
+            ]
+          }
+        ],
+        [
+          "TIKTOK",
+          {
+            "followers": [
+              569,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "views": [
+              2934,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "likes": [
+              6,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "comments": [
+              1,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ],
+            "shares": [
+              0,
+              2,
+              "2026-12-21",
+              "2026-12-22"
+            ]
+          }
+        ]
+      ],
+      "fields": "Wert, Zahl der belegten Tage, erster und letzter Tag. Bei Followers letzter Stand. Kein Ersatz fehlender Impressionen durch Views.",
+      "pinterest": "21.–22.12. 0,79 Speicherungen und 17,36 Klicks je 1000 Impressionen. Keine gesicherten externen Klicks. Keine vergleichbaren Beitragsdaten.",
+      "baseline": "R516 Wanduhr 112 Aufrufe Ø 3,165 s, Rosen 23 Ø 2,039 s",
+      "onlyChange": "Erste Zeile «Was hält den Tropfen?»",
+      "review": "Erster Tagesabruf ab PUBLISHED + 72 h. Offen. Keine Kaufableitung.",
+      "metricsSource": "R541, unveränderte Teilzeiträume"
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "priceCHF": "26.90",
+      "shopify": "ACTIVE, 16 Tags ohne Sperre, Modell 1 CHF 26.90, untracked CONTINUE, availableForSale. MAIN-Mobilvorschau goldfarben mit Warenkorbschaltfläche. Keine Bestellung. Vier Fotos und altes Video 69697518698881 vom 02.11.",
+      "missing": "A/B/C und kommerzielle Rechte. Eingang 167WUXHi_ssPCjPhc1mImngI0bJXuinzs leer. Kein MP4-Beleg. Historie unbekannt. Kein Publikationsregister angelegt.",
+      "audio": "Nur R498 Suno A «Licht auf Gold» 18 s, Soll SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b. Lokale Datei und Hörabnahme offen.",
+      "board": "1111333714239531707 Schmuck & Accessoires",
+      "next": "R541 und R543 in einer FR-Lesefassung zusammengeführt. Nur ein Master, nur Suno A R498. Einstellung B fehlt weiterhin. Erst mit Belegen weiterproduzieren.",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "frDraft": {
+        "cut": [
+          [
+            0,
+            120,
+            "B",
+            3,
+            7,
+            6,
+            105,
+            "Qu’est-ce qui retient la goutte ?"
+          ],
+          [
+            120,
+            300,
+            "A",
+            1,
+            7,
+            150,
+            240,
+            "Deux créoles, deux gouttes"
+          ],
+          [
+            300,
+            450,
+            "C",
+            1,
+            6,
+            315,
+            420,
+            "Le petit anneau qui les relie"
+          ],
+          [
+            450,
+            540,
+            "A",
+            7,
+            10,
+            450,
+            540,
+            "Cascade · Modèle 1\nVoir en boutique"
+          ]
+        ],
+        "check": [
+          [
+            1,
+            true,
+            10
+          ],
+          [
+            2,
+            true,
+            8.7
+          ],
+          [
+            3,
+            true,
+            8.3
+          ],
+          [
+            4,
+            true,
+            11.7
+          ]
+        ],
+        "links": [
+          [
+            "instagram",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=instagram&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "tiktok",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=tiktok&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "youtube",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=youtube&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "facebook",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "threads",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "pinterest",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ]
+        ],
+        "captions": [
+          "Qu’est-ce qui retient la goutte ? Suivez LuxeStyle pour voir les bijoux de près.",
+          "Une sphère, une goutte. Avez-vous repéré le petit anneau entre les deux ?",
+          "Créoles Cascade, modèle 1 | Le détail qui relie la sphère à la goutte",
+          "Entre la sphère et la goutte, un petit anneau. Découvrez les créoles Cascade en coloris doré.",
+          "Sur ces créoles, vous remarquez d’abord la sphère ou la goutte ?",
+          "Créoles dorées à pendentif goutte | Cascade, modèle 1. À enregistrer parmi vos idées de bijoux."
+        ],
+        "unit": "Bildintervalle ab null, Ende exklusiv, 30 fps. Länge und Quelle geprüft, Zeichen pro Sekunde ohne optische Abnahme. UTM-Ziele intern."
+      }
+    },
+    "Paket1": {
+      "pr": "https://github.com/allengchour-glitch/aban-news-landing/pull/3685",
+      "head": "e8746fb7cc6afcfc786a9a8bd32a46a8076f7124",
+      "draft": true,
+      "merged": false,
+      "handoff": "15op2UE4PEycy6ZAkpc8RrhbDLW8fk4OovGj96jG6ELI",
+      "review": "Paket 1 übergeben. 98 Texte, 40 davon mit Rückfragen, 2 Ausschlüsse. Pakete 2–5 zurückgestellt. Keine Claude-Rückmeldung belegt."
+    },
+    "limitations": "Cloud-Umgebung nicht verfügbar. DNS zuletzt R481 belegt, keine Reparatur. Lokale Filmdateien und Publikationsregister unbekannt. GSC und Klaviyo R541. Metricool verlangt erneute Anmeldung.",
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false,
+    "logCommit": "cfa2aaff72647a3b87d2ac21b2f0b3f2634ebd11",
+    "notesCommit": "5be7d9827befc36615184e60e947954c276e805f"
   }
 }
