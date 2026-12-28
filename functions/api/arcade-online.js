@@ -200,7 +200,7 @@ export async function onRequest({ request, env, waitUntil }) {
     if (action === "list") return reply({
       players: (await anwesende(kv, lager)).map(p => ({
         id: p.id, name: p.name, bild: bildOk(p.bild), spiel: p.spiel || "", self: p.id === ich,
-        suche: p.suche?.bis > Date.now() ? p.suche : null,
+        lobby: p.lobby || undefined, suche: p.suche?.bis > Date.now() ? p.suche : null,
       })),
     });
     if (action === "holen") return reply({ post: await kasten(kv, lager, ich) });
@@ -240,11 +240,18 @@ export async function onRequest({ request, env, waitUntil }) {
         return reply({ok:true, suche});
       }
       const person = { name: name.trim(), bild: bildOk(bild), spiel: spiel || "", seen: Date.now() };
-      if (alt?.suche?.bis > Date.now()) person.suche = alt.suche;
+      if (data.lobby === "aus" && !alt?.lobby) return reply({ok:true,id:ich});
+      // Die Zweierlobby gilt für die ganze Anwesenheit, unabhängig von zeitlich begrenzten Spielgesuchen.
+      if (data.lobby === "frei" || data.lobby === "voll") person.lobby = data.lobby;
+      else if (data.lobby !== "aus" && alt?.lobby && alt.seen > Date.now() - KV_FRIST*1000) person.lobby = alt.lobby;
+      if (alt?.suche?.bis > Date.now() && !(data.lobby && alt.suche.spiel === "offen")) person.suche = alt.suche;
       let stand = alt?.name === person.name && alt.bild === person.bild ? alt.kv : 0;
+      if (alt?.lobby !== person.lobby) {
+        await warteAufSchreibfenster(alt?.kv || alt?.seen);
+        stand = 0;
+      }
       if (!(stand > Date.now() - KV_TAKT * 1000)) {
-        await kv.put(DA + lang, "1", { expirationTtl: KV_FRIST, metadata: person }).catch(() => {});
-        stand = Date.now();
+        await kv.put(DA + lang, "1", { expirationTtl: KV_FRIST, metadata: person }).then(() => { stand = Date.now(); }).catch(() => { stand = 0; });
       }
       await merke(lager, { ...person, id: ich, kv: stand });
       return reply({ ok: true, id: ich });
