@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Duell zu zweit – aban Arcade | AbanNews</title>
+<title>Gemeinsamer Spielraum – aban Arcade | AbanNews</title>
 <meta name="description" content="Kostenlos zusammen spielen bei AbanNews. Starte Prisma Rallye, Traumhaus oder Rift Rush, entdecke Minispiele oder lade Freunde in einen privaten Raum ein.">
 <link rel="canonical" href="https://abannews.com/spiele">
 <meta property="og:image" content="https://abannews.com/assets/spiele/kueste.webp">
@@ -83,11 +83,13 @@ dialog p{color:#c8ccda;line-height:1.4}
 form,.stack{display:grid;gap:12px}
 select,form input{min-height:46px;width:100%}
 #code{text-transform:uppercase;letter-spacing:3px}
-#board{display:grid;gap:5px;margin:14px auto;max-width:min(100%,44vh)}
-#board button{aspect-ratio:1;padding:0;height:auto;border-radius:20%;font-size:clamp(20px,5vh,38px)}
-#board button:disabled{cursor:default}
-#board .p1{background:#cbff57;color:#151a24}
-#board .p2{background:#c4acff;color:#151a24}
+#room{background:#181e2c;border-radius:24px;padding:20px;border:1px solid var(--line);margin-top:6px}
+#room .row{justify-content:space-between}
+#status{margin:14px 0;line-height:1.45}
+#pick{width:100%}
+#endRoom{color:#ffb7bd;background:none;border:none;padding:0 5px}
+#invite{font-size:18px}
+@media(max-width:380px){#room{padding:12px}#invite{font-size:15px;padding:0 8px}}
 #log{max-height:86px;overflow:auto;overflow-wrap:anywhere;color:#c9cde0;margin:10px 0}
 #invite{color:var(--lime);letter-spacing:2px}
 @media(max-width:960px){#grid{grid-template-columns:repeat(3,1fr)}.hero{min-height:320px}}
@@ -122,6 +124,13 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 </header>
 <main>
 <div id="searchBox" hidden><input id="query" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"></div>
+<section id="room" hidden aria-label="Gemeinsamer Spielraum">
+<div class="row"><button id="invite" title="Code kopieren"></button><button id="endRoom">Raum verlassen</button></div>
+<p id="status" role="status"></p>
+<button id="pick" class="primary" hidden>Spiel auswählen</button>
+<div id="log" role="log"></div>
+<form id="chat" class="row" hidden><input id="message" aria-label="Nachricht" maxlength="160" placeholder="Nachricht …" required autocomplete="off"><button>Senden</button></form>
+</section>
 <section class="hero" aria-label="Empfehlungen">
 <img id="scene" src="/assets/spiele/kueste.webp" alt="" fetchpriority="high">
 <div class="kicker"><i data-icon="bolt"></i>Im Spotlight</div>
@@ -142,7 +151,8 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <script src="/js/arcade.js?v=2812"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js?v=duell1"></script>
+<script src="/js/mp.js?v=duo7"></script>
+<script src="/js/koop-wechsel.js?v=9"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -169,7 +179,7 @@ const games=[
  ['Nexus-Wacht','nexus-wacht','nexus-wacht/titel.webp','Strategie','1–4','solo online vier'],
  ['Neon Jump','neon-jump-kampagne','neon-jump/titel.webp','Parcours','1–4','solo online vier'],
  ['Tempel · Klassiker','neon-zusammen','tempel-zwei/cover-v1.webp','Koop','2','online'],
- ['Mix Arena','minispiele/',7,'Turnier','2','lokal'],
+ ['Mix Arena','minispiele/',7,'Minispielauswahl','2','lokal online'],
  ['Prisma Rallye','prisma-rallye','spiele/kueste.webp','Rennen','1–4','solo online vier'],
  ['Lebenspfad','lebenspfad',0,'Brettspiel','1–4','solo online vier'],
  ['Neon Wildnis','neon-wildnis',1,'Abenteuer','1–2','solo online'],
@@ -180,7 +190,7 @@ const games=[
  ['Katakomben des Koloss','neon-dungeon',6,'Abenteuer','1–2','solo online'],
  ['Wort des Tages','wort-des-tages',null,'Rätsel','1','solo','🔤'],
  ['Wortbrücke','wortbruecke',null,'Rätsel','1','solo','🌉'],
- ...(window.MixCatalog||[]).map(g=>[g.n,'minispiele/'+g.s,null,'Minispiel','2','lokal mini',g.e])
+ ...(window.MixCatalog||[]).map(g=>[g.n,'minispiele/'+g.s,null,'Minispiel','2','lokal mini online',g.e])
 ].map(([name,path,pic,genre,num,tags,emoji])=>({
  name,path,genre,num,tags:tags.split(' '),emoji,
  href:'/'+path+(/\/$|\.html/.test(path)?'':'.html'),
@@ -194,7 +204,7 @@ const lastHref=read('aban_last_game')?.href;
 const last=games.find(g=>g.href===lastHref);
 function bind(link,g){
  link.href=g.href;
- link.onclick=()=>save('aban_last_game',{name:g.name,href:g.href});
+ link.onclick=e=>{if(gemeinsam(g))e.preventDefault()};
 }
 if(last){
  $('resume').hidden=false;
@@ -220,6 +230,7 @@ $('scene').parentNode.addEventListener('touchend',e=>{
  const d=start-e.changedTouches[0].clientX;if(Math.abs(d)>65)show(Math.sign(d));
 });
 show(0);
+let session=null,ticker,wechsel;
 let visible=[];
 function current(){
  const p=new URLSearchParams(location.search);
@@ -235,7 +246,7 @@ function render(){
  $('empty').hidden=!!visible.length;
  $('empty').textContent=key==='fav'&&!q?'Tippe auf das Herz eines Spiels, um es hier zu speichern.':'Kein Treffer. Ändere den Suchbegriff oder den Filter.';
  $('random').disabled=!visible.length;
- document.querySelector('.hero').hidden=key!=='alle'||!$('searchBox').hidden;
+ document.querySelector('.hero').hidden=!!session||key!=='alle'||!$('searchBox').hidden;
  visible.forEach((g,i)=>{
   const card=document.createElement('article'),fav=favorites.has(g.href);
   card.innerHTML='<a class="card"><div class="art"></div><strong></strong><small>'+icon('people')+g.num+' Spieler · '+g.genre+'</small></a><button class="heart '+(fav?'active':'')+'" aria-pressed="'+fav+'">'+icon('heart')+'</button>';
@@ -281,7 +292,7 @@ $('search').onclick=()=>{
 $('query').oninput=render;
 $('random').onclick=()=>{
  const g=visible[Math.floor(Math.random()*visible.length)];
- save('aban_last_game',{name:g.name,href:g.href});location.assign(g.href);
+ if(!gemeinsam(g))location.assign(g.href);
 };
 render();
 function openBox(html){
@@ -304,82 +315,77 @@ $('profile').onclick=()=>{
  if(read('th_save1')?.walls)$('scores').append('Traumhaus · Stadt gespeichert');
  if(!$('scores').textContent)$('scores').textContent='Hier erscheinen deine ersten Rekorde.';
 };
-// Der Gastgeber prüft alle Züge. Nachrichten bleiben im geöffneten Raum.
-let session=null,ticker;
-function leave(){
- const previous=session;session=null;clearInterval(ticker);previous?.close();
- $('content').replaceChildren();
+// Eine Verbindung für den ganzen Spieleabend. Der Chat bleibt beim Wechsel erhalten.
+
+function gemeinsam(g){
+ save('aban_last_game',{name:g.name,href:g.href});
+ if(!session)return false;
+ if(session.status!=='connected'){
+  $('room').scrollIntoView({block:'center'});
+  return true;
+ }
+ if(g.path==='minispiele/')KoopRaum.auswahl(true);
+ else{
+  const key=KoopRaum.schluessel(g.href);
+  if(key)KoopRaum.vorschlag(key);
+  else $('status').textContent='Dieses Spiel ist im Raum noch nicht verfügbar.';
+ }
+ return true;
 }
-$('modal').addEventListener('close',leave);
-window.addEventListener('pagehide',()=>{if(session)$('modal').close()});
+function leave(){
+ const previous=session;
+ session=null;
+ clearInterval(ticker);
+ wechsel?.dispose();
+ wechsel=null;
+ previous?.close();
+ $('room').hidden=true;
+ $('quickRoom').hidden=false;
+ $('log').replaceChildren();
+ $('message').value='';
+ $('friends').querySelector('span').textContent='Spielraum';
+ render();
+}
+$('endRoom').onclick=leave;
+window.addEventListener('pagehide',()=>{if(session)leave()});
 $('quickRoom').onclick=$('friends').onclick=()=>{
- openBox(`<h2>Spielraum</h2><p>Zu zweit auf zwei Geräten. Teile den Code nur mit Freunden. Zur Verbindung nutzen wir PeerJS und WebRTC. Dein Spitzname ist im Raum sichtbar.</p>
- <div class="stack"><select aria-label="Spiel" id="mode"><option value="3">Drei gewinnt</option><option value="4">Vier gewinnt</option></select><button class="primary" id="host">Raum erstellen</button></div>
- <h3>Du hast einen Code?</h3><form class="row" id="join"><input required id="code" aria-label="Raumcode" placeholder="ABCD" pattern="[a-zA-Z]{4}" maxlength="4" autocomplete="off"><button>Beitreten</button></form>
- <p>Für andere Online-Spiele öffnet ihr den Raum direkt im jeweiligen Spiel.</p>`);
- $('host').onclick=()=>connect(+$('mode').value);
- $('join').onsubmit=e=>{e.preventDefault();connect(0,$('code').value.toUpperCase())};
+ if(session)return $('room').scrollIntoView({block:'center'});
+ openBox(`<h2>Zu zweit spielen</h2><p>Erstellt einen Raum und gebt den Code einmal auf dem zweiten Handy ein. Danach könnt ihr beide Spiele auswählen und wechseln.</p>
+ <button class="primary" style="width:100%" id="host">Raum erstellen</button>
+ <h3>Du hast einen Code?</h3><form class="row" id="join"><input required id="code" aria-label="Raumcode" placeholder="ABCD" pattern="[a-zA-Z]{4}" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Beitreten</button></form>
+ <p>Teile den Code nur mit Freunden. Dein Spitzname ist im Raum sichtbar. Die Verbindung läuft über PeerJS und WebRTC.</p>`);
+ $('host').onclick=()=>connect();
+ $('join').onsubmit=e=>{e.preventDefault();connect($('code').value.toUpperCase())};
 };
-function connect(mode,code){
- const host=!code,me=host?1:2,peer=3-me;
- const s=session=host?MP.host('abanbrett1'):MP.join('abanbrett1',code);
- openBox(`<h2 id="gameTitle">Spielraum</h2><button id="invite" title="Code kopieren"></button>
- <p id="status" role="status"></p><div id="board"></div><button hidden id="again">Revanche</button>
- <div id="log" role="log"></div><form id="chat" class="row" hidden><input id="message" aria-label="Nachricht" maxlength="160" placeholder="Nachricht …" required autocomplete="off"><button>Senden</button></form>`);
- let cells=[],turn=1,round=0,win=0,other='Gast',width,height;
- const self=nickname()||(host?'Gastgeber':'Gast');
+function connect(code){
+ const s=session=code?MP.join('abanabend2',code):MP.host('abanabend2');
+ const self=nickname()||(code?'Gast':'Gastgeber');
+ let other='Mitspieler';
+ $('modal').close();
+ $('room').hidden=false;
+ $('quickRoom').hidden=true;
+ $('friends').querySelector('span').textContent='Mein Raum';
+ render();
+ $('room').scrollIntoView({block:'start'});
  function refresh(){if(session===s)$('invite').textContent='Code '+s.code}
- refresh();ticker=setInterval(refresh,1500);
+ refresh();ticker=setInterval(refresh,2000);
  $('invite').onclick=async()=>{
-  try{await navigator.clipboard.writeText(s.code);if(session===s)$('invite').textContent='Kopiert ✓'}catch{if(session===s)$('invite').textContent=s.code}
+  try{await navigator.clipboard.writeText(s.code);if(session===s)$('invite').textContent='Kopiert ✓'}
+  catch{if(session===s)$('invite').textContent=s.code}
  };
  function say(name,text){
-  const p=document.createElement('div');p.textContent=name+' · '+text;
-  const log=$('log');log.append(p);if(log.childElementCount>40)log.firstChild.remove();log.scrollTop=log.scrollHeight;
- }
- function reset(){
-  round++;cells=Array(mode===3?9:42).fill(0);turn=round%2?1:2;win=0;sendBoard();draw();
- }
- function sendBoard(){s.send({type:'board',mode,cells,turn,round,win})}
- function move(i,who){
-  if(!host||win||turn!==who||!Number.isInteger(i)||i<0||i>=cells.length||s.status!=='connected')return;
-  if(mode===4){i%=7;while(i+7<42&&!cells[i+7])i+=7}
-  if(cells[i])return;
-  cells[i]=who;
-  const x=i%width,y=Math.floor(i/width);
-  for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){
-   let count=1;
-   for(const sign of [-1,1]){
-    for(let k=sign;k!==sign*mode;k+=sign){
-     const a=x+k*dx,b=y+k*dy;
-     if(a<0||a>=width||b<0||b>=height||cells[b*width+a]!==who)break;
-     count++;
-    }
-   }
-   if(count>=mode)win=who;
-  }
-  if(!win&&!cells.includes(0))win=3;
-  turn=3-turn;sendBoard();draw();
+  const line=document.createElement('div');line.textContent=name+' · '+text;
+  const log=$('log');log.append(line);if(log.childElementCount>40)log.firstChild.remove();log.scrollTop=log.scrollHeight;
  }
  function draw(){
-  const connected=s.status==='connected';
-  $('chat').hidden=!connected;
-  $('again').hidden=!connected||!host||!win;
-  $('status').textContent=({connecting:'Verbinde …',waiting:host?'Warte auf Mitspieler …':'Verbinde …',lost:'Verbindung unterbrochen …',closed:'Raum geschlossen. Öffne einen neuen Spielraum.'})[s.status]||'Warte auf Spiel …';
-  if(!cells.length)return;
-  width=mode===3?3:7;height=mode===3?3:6;
-  $('gameTitle').textContent=mode===3?'Drei gewinnt':'Vier gewinnt';
-  if(connected)$('status').textContent=(me===1?'Du (×) · ':'Du (○) · ')+(win?(win===3?'Unentschieden':win===me?'Du gewinnst!':other+' gewinnt!'):turn===me?'Du bist dran':other+' ist dran');
-  const board=$('board');board.replaceChildren();board.style.gridTemplateColumns='repeat('+width+',1fr)';
-  cells.forEach((v,i)=>{
-   const b=document.createElement('button');b.className='p'+v;b.textContent=['','×','○'][v];
-   b.setAttribute('aria-label','Feld '+(i+1)+' '+b.textContent);
-   b.disabled=!connected||!!win||turn!==me||!!cells[mode===3?i:i%7];
-   b.onclick=()=>host?move(i,me):s.send({type:'move',i,round,step:cells.filter(Boolean).length});
-   board.append(b);
-  });
+  if(session!==s)return;
+  const ready=s.status==='connected';
+  $('chat').hidden=$('pick').hidden=!ready;
+  $('invite').hidden=s.status==='closed';
+  $('status').textContent=ready?'Mit '+other+' verbunden. Wählt ein Spiel. Zum Wechseln im Spiel auf ⇄ tippen.':
+   ({lost:'Verbindung unterbrochen. Wir versuchen es erneut …',closed:'Raum geschlossen. Bitte verlasst den Raum und verbindet euch neu.',waiting:'Teile den Code mit dem zweiten Handy.'})[s.status]||'Verbinde …';
  }
- $('again').onclick=reset;
+ $('pick').onclick=()=>KoopRaum.auswahl();
  $('chat').onsubmit=e=>{
   e.preventDefault();const text=$('message').value.trim();
   if(!text||s.status!=='connected')return;
@@ -388,23 +394,17 @@ function connect(mode,code){
  s.onMessage(m=>{
   if(session!==s||!m)return;
   if(m.type==='hello'&&typeof m.name==='string'){
-   other=m.name.slice(0,20);
-   if(host&&cells.length)sendBoard();draw();
+   other=m.name.slice(0,20);KoopRaum.partner=other;draw();
   }
   if(m.type==='chat'&&typeof m.text==='string')say(other,m.text.slice(0,160));
-  if(host&&m.type==='move'&&round===m.round&&m.step===cells.filter(Boolean).length)move(m.i,peer);
-  if(!host&&m.type==='board'&&[3,4].includes(m.mode)&&Array.isArray(m.cells)&&m.cells.length===(m.mode===3?9:42)&&m.cells.every(v=>[0,1,2].includes(v))){
-   ({cells,mode,turn,win,round}=m);draw();
-  }
  });
  s.onStatus(status=>{
   if(session!==s)return;
-  if(status==='connected'){
-   s.send({type:'hello',name:self});
-   if(host){if(cells.length)sendBoard();else reset()}
-  }
+  if(status==='connected')s.send({type:'hello',name:self});
   draw();
  });
+ KoopRaum.partner='';
+ wechsel=KoopAnbinden(s);
  s.ready.catch(()=>{if(session===s)$('status').textContent='Verbindung fehlgeschlagen. Prüfe den Code und versuche es erneut.'});
  draw();
 }

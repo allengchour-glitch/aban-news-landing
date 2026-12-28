@@ -25,7 +25,46 @@
     .split("/")
     .pop()
     .replace(/^(neon-)|(-kampagne)?(\.html)?$/g, "");
-  const zentrale = initial === "spiele";
+  const zentrale = initial === "spiele" || initial === "spiele-duell";
+  // Spiele mit eigener Netzwerklogik erhalten eine einmalige Einladung pro Runde.
+  // Der gemeinsame Kanal bleibt währenddessen für Wechsel und Rückkehr offen.
+  const eigene = {
+    rallye: ["/prisma-rallye", "Prisma Rallye", "🏎️"],
+    jump: ["/neon-jump-kampagne", "Neon Jump", "⚡"],
+    wacht: ["/nexus-wacht", "Nexus-Wacht", "🛡️"],
+    rift: ["/rift-rush", "Rift Rush", "🥊"],
+    menschheit: ["/menschheit", "Menschheit", "🌍"],
+  };
+  if (zentrale) for (const [key, [,name,icon]] of Object.entries(eigene))
+    games[key] = [name, null, null, null, icon];
+
+  function einladung(key) {
+    if (key === "menschheit")
+      return Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2,"0")).join("");
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    return Array.from(crypto.getRandomValues(new Uint32Array(key === "rift" ? 6 : 4)), n => alphabet[n % alphabet.length]).join("");
+  }
+  function gueltig(key, id) {
+    const [runde, code, ...rest] = id.split(":");
+    if (rest.length || !/^[gh]\d{1,10}-\d{1,10}$/.test(runde)) return false;
+    if (!Object.hasOwn(eigene,key)) return code === undefined;
+    if (key === "menschheit") return /^[a-f0-9]{64}$/.test(code || "");
+    return (key === "rift" ? /^[A-HJ-NP-Z]{6}$/ : /^[A-HJ-NP-Z]{4}$/).test(code || "");
+  }
+  function spielAdresse(o) {
+    const url = path(o.key) + ".html";
+    if (!Object.hasOwn(eigene,o.key))
+      return url + "?duo=1&seed=" + o.id.slice(1).split("-")[0] + (o.key === "orbital" ? "&pvp=1" : "");
+    const code = o.id.split(":")[1];
+    if (o.key === "menschheit") {
+      if (localStorage.getItem("menschheit.offline") === "1") throw Error();
+      if (o.incoming) return url + "#raum=" + code;
+      sessionStorage.setItem("arcadeNeueStadt", code);
+      return url + "#neue-stadt";
+    }
+    if (!o.incoming) return url + "?gastgeber=" + code;
+    return url + (o.key === "rift" ? "?sofort=1#raum=" : "?raum=") + code;
+  }
   const minis = new Set();
   for (const { s, n, e } of window.MixCatalog || []) {
     if (!/^[a-z-]+$/.test(s)) continue;
@@ -33,6 +72,7 @@
     games[s] = [n, null, null, null, e];
   }
   function path(key) {
+    if (Object.hasOwn(eigene,key)) return eigene[key][0];
     if (key === "orbital") return "/neon-flug";
     if (Object.hasOwn(duelle, key)) return duelle[key];
     return minis.has(key)
@@ -69,6 +109,10 @@
     get spiel() {
       return current?.spiel() || "";
     },
+    schluessel: (href) => {
+      const ziel = new URL(href, location.href).pathname.replace(/\.html$/, "");
+      return Object.keys(games).find(k => path(k) === ziel);
+    },
     titel: (key) => (Object.hasOwn(games, key) ? games[key][0] : ""),
     vorschlag: (key) => current?.vorschlag(key),
     auswahl: (nurMinis) => current?.auswahl(nurMinis),
@@ -85,6 +129,7 @@
     current = room(wire, () => wire.retire?.());
     return current;
   };
+  if (initial === "spiele-duell") return; // Die Lobby bindet ihren Kanal selbst an.
   window.MP = Object.create(api);
   for (const name of initial === "traumhaus"
     ? ["mehrHost", "joinMehr"]
@@ -314,7 +359,7 @@
       try {
         eigenes = !!(active ? active.frame.contentDocument : document).querySelector("[data-koop-menue]");
       } catch {}
-      tab.hidden = (zentrale && !active) || eigenes;
+      tab.hidden = (zentrale && !active) || (!zentrale && eigenes);
     }
     function arm(frist = 45000) {
       clearTimeout(timer);
@@ -323,7 +368,8 @@
     function propose(key) {
       const token =
         (host ? "h" : "g") +
-        crypto.getRandomValues(new Uint32Array(2)).join("-");
+        crypto.getRandomValues(new Uint32Array(2)).join("-") +
+        (Object.hasOwn(eigene,key) ? ":" + einladung(key) : "");
       offer = { key, id: token };
       arm();
       screen(
@@ -333,7 +379,7 @@
           : "Warte auf die Zusage deines Partners …",
         "Abbrechen",
       );
-      if (zentrale && !active && !minis.has(key))
+      if (initial === "spiele" && !active && !minis.has(key))
         option("Lieber allein spielen", () => {
           cancel();
           location.href = path(key) + ".html";
@@ -377,7 +423,7 @@
             const w = f.contentWindow,
               d = w.document;
             if (
-              (!w.MP && o.key !== "minigolf" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
+              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "minigolf" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
               w.location.pathname.replace(/\.html$/, "") !== path(o.key)
             )
               throw Error();
@@ -400,9 +446,15 @@
             const css = d.createElement("style");
             css.textContent = "#aban-recht{display:none!important}";
             d.head.append(css);
-            if (Object.hasOwn(duelle, o.key)) {
+            if (Object.hasOwn(eigene, o.key)) {
+              // Das Spiel baut seine eigene Verbindung auf. Der Rahmen steuert nur den Wechsel.
+            } else if (Object.hasOwn(duelle, o.key)) {
               duell(o, w, s);
             } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "minigolf") {
+              if (initial === "spiele-duell" && w.MiniSound?.bus) {
+                w.MiniSound.bus.music = 0;
+                w.MiniSound.bus.mix();
+              }
               w.KoopStart(s, o.id);
             } else {
               w.MP.host = w.MP.join = () => s;
@@ -429,7 +481,7 @@
                 else button.click();
               }
             }
-            if (!s.listeners.length) throw Error();
+            if (!Object.hasOwn(eigene,o.key) && !s.listeners.length) throw Error();
             // Nach der Ladebestätigung entscheidet nur der Host über Start oder Abbruch.
             if (!host) {
               clearTimeout(timer);
@@ -464,7 +516,8 @@
         };
         o.fit();
       }
-      f.src = path(o.key) + ".html?duo=1&seed=" + o.id.slice(1).split("-")[0] + (o.key === "orbital" ? "&pvp=1" : "");
+      try { f.src = spielAdresse(o); }
+      catch { return cancel("Für Menschheit die Online-Verbindung und den Browserspeicher aktivieren."); }
       document.documentElement.append(f);
     }
     // Beide Geräte rechnen ihre eigene Runde. Übertragen werden nur Zahlen, keine Lösungswörter.
@@ -733,7 +786,7 @@
         !compatible ||
         typeof m.key !== "string" ||
         typeof m.id !== "string" ||
-        !/^[gh]\d{1,10}-\d{1,10}$/.test(m.id) ||
+        !gueltig(m.key, m.id) ||
         !Object.hasOwn(games, m.key) ||
         (game === m.key && !active) // dasselbe Spiel nur als neue Runde im Rahmen
       )
