@@ -27,7 +27,8 @@ console.log(`Repository: ${repo}`);
 console.log(`Skripte:    ${skripte.join(", ")}`);
 console.log(trocken ? "Modus:      Trockenlauf (SCHARF=1 loescht wirklich)\n" : "Modus:      SCHARF — Bau-Ausloeser werden geloescht\n");
 
-const bericht = await bauAusloeserAbschalten({ konto, token, skripte, repo, trocken });
+const checks = process.env.CF_CHECKS ? JSON.parse((await import("node:fs")).readFileSync(process.env.CF_CHECKS, "utf8")) : [];
+const bericht = await bauAusloeserAbschalten({ konto, token, skripte, repo, trocken, checks });
 console.log(berichtText(bericht, trocken));
 
 const fehler = bericht.filter((r) => r.fehler).length;

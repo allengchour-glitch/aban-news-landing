@@ -132,5 +132,22 @@ console.log('\n— Fehler bleiben Fehler (keine stillen No-ops) —')
   pruef('Metadaten nur einmal lesen', f.rufe.filter(r => r.endsWith('/workers/scripts')).length === 1)
   pruef('Cloudflare-Zweigliste im Bericht', b.every(r => r.gefunden[0].zweig === 'main'))
 }
+{
+  const id = '11111111-2222-4333-8444-555555555555'
+  const tag = 'a'.repeat(32)
+  const link = 'https://dash.cloudflare.com/k/workers/services/view/aban-a/production/builds/' + id
+  const auswahl = TABELLE['aban-a'][0]
+  const impl = async url => {
+    const result = url.endsWith('/workers/scripts') ? [] :
+      url.endsWith('/builds/builds/' + id) ? { build_uuid: id, trigger: { external_script_id: tag, trigger_uuid: auswahl.trigger_uuid } } :
+        url.endsWith('/' + tag + '/triggers') ? [auswahl, ...TABELLE['aban-news-landing']].map(t => ({ ...t, external_script_id: tag })) : null
+    if (!result) throw new Error('Nicht erwarteter Pfad')
+    return { ok: true, json: async () => ({ success: true, result }) }
+  }
+  const pruefen = (konto) => bauAusloeserAbschalten({ konto, token: 'x', skripte: ['aban-a'], repo: REPO, checks: [link], fetchImpl: impl })
+  const zeile = (await pruefen('k'))[0]
+  pruef('Nur den Auslöser des gemeldeten Builds prüfen', zeile.gefunden.length === 1 && zeile.gefunden[0].uuid === auswahl.trigger_uuid)
+  pruef('Falsches Konto im Build-Link ablehnen', !!(await pruefen('anders'))[0].fehler)
+}
 console.log('\n' + (fehl ? '❌ ' : '✅ ') + ok + ' ok, ' + fehl + ' fehlgeschlagen\n')
 process.exit(fehl ? 1 : 0)
