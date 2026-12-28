@@ -424,3 +424,5 @@ CJLY225143701AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 0.8 s sauberes Material (<
 CJLY239323501AZ	2026-12-28	schnitt 4: PRUEFUNG: Schnittversatz [0, -3, 0, 0, 0, 0] (Soll -1..1)
 CJLY263844456DW	2026-12-28	DAUER 5.0 s
 CJLY231395301AZ	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+CJLY231529201AZ	2026-12-28	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 1.5 < 2.5) — Hook-Regel <= 1,3 s verletzt
+CJLY200497716PK	2026-12-28	JURY 7: Das Kleid ist zwar gross sichtbar, aber der Einstieg zeigt nur die Rückseite auf einer Schneiderpuppe in einem unruhigen

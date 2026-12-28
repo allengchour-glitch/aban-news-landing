@@ -848,3 +848,5 @@ CJLY263844456DW	2026-12-28	vorrat	540	meisterwerk-4	schwach<720
 CJLY231395301AZ	2026-12-28	vorrat	720	schnitt-3	
 CJLY214883601AZ	2026-12-28	vorrat	540	ready	schwach<720
 CJLY205529713MN	2026-12-28	vorrat	540	ready	schwach<720
+CJLY231529201AZ	2026-12-28	cj-video2	540	schnitt-4	schwach<720
+CJLY200497716PK	2026-12-28	vorrat	540	jury	schwach<720
