@@ -2,6 +2,7 @@
 
 Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führen ins Leere oder in eine leere Kategorie.
 
+- `/en/collections/valentinstag` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/damen-kleider` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/damen-kleider` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/damen-kleider-mini` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
