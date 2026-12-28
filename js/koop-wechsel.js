@@ -148,8 +148,24 @@
       small{font:bold 11px system-ui;letter-spacing:2px;color:#80f7de}h2{font:bold 22px system-ui;margin:8px 0}p{color:#c2ccdf;margin:0 0 14px}
       section{display:grid;gap:7px;overflow-y:auto;max-height:49dvh;overscroll-behavior:contain}section h3{font-size:12px;letter-spacing:1px;color:#9bdedd;margin:8px 0 2px}section button{text-align:left;display:flex;align-items:center;gap:13px}i{font:21px system-ui;color:#8ff8e2;width:24px;text-align:center}
       #yes{background:#7af6df;color:#092938;justify-content:center}#back{width:100%;margin-top:9px;background:transparent}
+      dialog.wahl{width:min(480px,96vw);padding:15px}
+      .wahl section{grid-template-columns:repeat(2,minmax(0,1fr));max-height:46dvh}
+      .wahl section h3{grid-column:1/-1}
+      .wahl section button{font-size:13px;padding:9px 6px;gap:5px;hyphens:auto;overflow-wrap:anywhere}
+      .wahl section i{flex:none;width:21px;font-style:normal;font-size:18px}
+      footer{display:flex;gap:7px}
+      footer button{flex:1;padding:8px;margin-top:9px;font-size:14px}
+      #schnell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+      #schnell button{padding:8px;background:#124742;border-color:#43bca2;font-size:14px}
+      #schnell input[type=search],#schnell label,#schnell button:only-of-type{grid-column:1/-1}
+      #schnell input[type=search]{width:100%;font:16px system-ui;background:#08152a;color:white;border:1px solid #719ab6;border-radius:12px;padding:10px}
+      #schnell label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;font-size:14px}
+      #schnell input[type=checkbox]{width:20px;height:20px;accent-color:#7af6df}
+      .wahl p{margin-bottom:8px;font-size:13px}
+      .wahl h2{margin:3px 0}
+      @media(max-height:540px){.wahl section{max-height:none}.wahl small,.wahl p{display:none}}
     </style><button id="open" aria-label="Spiel wechseln"><b>⇄</b>Spiel</button><div id="dreh">Hochkant ist das Spielfeld grösser.</div>
-    <dialog aria-labelledby="heading"><small></small><h2 id="heading"></h2><p></p><section></section><button id="back">Zurück</button></dialog>`;
+    <dialog aria-labelledby="heading"><small></small><h2 id="heading"></h2><p></p><div id="schnell"></div><section></section><footer><button id="back">Zurück</button></footer></dialog>`;
     document.documentElement.append(root);
     const fit = () => active?.fit?.();
     addEventListener("resize", fit);
@@ -169,6 +185,7 @@
       verlust,
       hello,
       compatible = false,
+      sofort = false,
       zuletzt = {}, // welches Spiel wann zu Ende ging
       disposed = false;
     function send(op, token = id, key = game) {
@@ -179,6 +196,10 @@
       el("small").textContent = zentrale ? "ZU ZWEIT" : "KOOP · RAUM " + wire.code;
       el("h2").textContent = title;
       el("p").textContent = detail;
+      el("#heim")?.remove();
+      dialog.classList.remove("wahl");
+      dialog.scrollTop = 0;
+      el("#schnell").replaceChildren();
       el("section").replaceChildren();
       el("section").scrollTop = 0;
       delete dialog.dataset.verlust;
@@ -229,28 +250,62 @@
         );
         return;
       }
-      screen(
-        active || !zentrale ? "Spiel wechseln" : "Was spielt ihr?",
-        active || !zentrale
-          ? "Ihr bleibt zusammen. Die laufende Runde endet erst, wenn ihr beide bereit seid."
-          : "Das Spiel startet bei euch beiden.",
-      );
+      if (offer) return;
+      const laeuft = active || !zentrale;
+      screen(laeuft ? "Spiel wechseln" : "Was spielt ihr?",
+        laeuft ? "Die Runde endet erst, wenn das neue Spiel bei beiden geladen ist." : "Ihr startet zusammen.",
+        laeuft ? "Weiterspielen" : "Zurück");
+      dialog.classList.add("wahl");
+      const schnell = el("#schnell");
+      const liste = Object.keys(games).filter(k => k !== game && (!nurMinis || minis.has(k)));
+      function direkt(text, key) {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.onclick = () => propose(key || liste[Math.floor(Math.random() * liste.length)]);
+        schnell.append(b);
+      }
+      if (liste.includes(zuletzt.key)) direkt("↩ " + games[zuletzt.key][0], zuletzt.key);
+      if (liste.length) direkt("⚄ Zufallsspiel");
+      const suche = document.createElement("input");
+      suche.type = "search";
+      suche.placeholder = "Spiel suchen";
+      suche.setAttribute("aria-label", suche.placeholder);
+      schnell.append(suche);
+      if (laeuft) {
+        const label = document.createElement("label"), an = document.createElement("input");
+        an.type = "checkbox";
+        an.checked = sofort;
+        an.onchange = () => { sofort = an.checked; };
+        label.append(an, "In diesem Raum sofort mitwechseln");
+        schnell.append(label);
+      }
+      const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+      function zeige() {
+        const feld = el("section"), q = normal(suche.value);
+        feld.replaceChildren();
+        feld.scrollTop = 0;
+        const zuerst = nurMinis || minis.has(game);
+        for (const mini of nurMinis ? [true] : [zuerst, !zuerst]) {
+          const treffer = liste.filter(k => minis.has(k) === mini &&
+            (!q || normal(games[k][0]).includes(q) || normal(k).includes(q)));
+          if (!treffer.length) continue;
+          const heading = document.createElement("h3");
+          heading.textContent = mini ? "MINISPIELE" : "ABENTEUER & DUELLE";
+          feld.append(heading);
+          for (const key of treffer)
+            option(games[key][0].replace("Elfmeterschiessen", "Elfmeter\u00adschiessen") + (Object.hasOwn(duelle, key) ? " · Duell" : ""), () => propose(key), key);
+        }
+        if (!feld.children.length) feld.textContent = "Kein Spiel gefunden.";
+      }
       if (zentrale && active) {
-        const b = option("‹ Zur Spielauswahl", () => {
-          send("leave");
-          heim();
-        });
-        b.id = "heim";
+        const zurLobby = document.createElement("button");
+        zurLobby.id = "heim";
+        zurLobby.textContent = "Zum Spielraum";
+        zurLobby.onclick = () => { send("leave"); heim(); };
+        el("footer").prepend(zurLobby);
       }
-      const zuerst = nurMinis || minis.has(game);
-      for (const mini of nurMinis ? [true] : [zuerst, !zuerst]) {
-        const heading = document.createElement("h3");
-        heading.textContent = mini ? minis.size + " MINISPIELE" : "ABENTEUER";
-        el("section").append(heading);
-        for (const key of Object.keys(games))
-          if (game !== key && minis.has(key) === mini)
-            option(games[key][0] + (Object.hasOwn(duelle, key) ? " · Duell" : ""), () => propose(key), key);
-      }
+      suche.oninput = zeige;
+      zeige();
     }
     tab.onclick = () => auswahl();
     // Führt das Menü des Spiels selbst zur Auswahl (data-koop-menue), liegt kein zweiter Knopf über dem Bild.
@@ -336,7 +391,7 @@
                 e.preventDefault();
                 if (!/^\/(mini)?spiele(\/|\.html|$)/.test(new URL(a.href).pathname))
                   window.open(a.href, "_blank", "noopener");
-                else if (zentrale) s.close();
+                else if (zentrale && !a.hasAttribute("data-koop-menue")) s.close();
                 else auswahl();
               },
               true,
@@ -555,6 +610,7 @@
         old.frame.remove();
       }
       o.fit?.();
+      if (game !== o.key && Object.hasOwn(games, game)) zuletzt = { key: game, um: Date.now() };
       game = o.key;
       id = o.id;
       active = o;
@@ -707,9 +763,9 @@
           prepare(o);
         };
         arm();
+        if (sofort && !document.hidden && wire.status === "connected") return los();
         if (zentrale && !active) {
-          // In der Auswahl stört nichts: nach drei Sekunden geht es von selbst los.
-          let rest = 3;
+          let rest = 2;
           const wieder = zuletzt.key === m.key && Date.now() - zuletzt.um < 3000;
           const text = () => wer() + (wieder ? " will nochmal spielen. Los in " : " startet das Spiel. Los in ") + rest + " …";
           screen(games[m.key][0], text(), "Nicht jetzt");
