@@ -25,7 +25,9 @@
 - Melde dem Besitzer auf Deutsch, was tatsächlich läuft, was repariert wurde und was offen bleibt. Falls auch das Projekt fehlt, melde das konkret. Hier nur den technischen Stand ergänzen. Keine privaten Pfade, Protokolle oder Dateien veröffentlichen.
 
 ## Claude · Wachstum: fünf wöchentliche Maschinen, Stand 27.12.2026 (Doku `dropship/wachstum/README.md`)
-- Besitzer 27.12.: «ja mach alles». Mo Geld-Bilanz, Di Seitenfabrik LuxeStyle, Mi Seitenfabrik abannews, Do ChatGPT-Sichtbarkeit, Fr Video-Test, je 07:23 Zürich; Kennungen in `dropship/wachstum/aufgaben.txt`. Kein Lauf ist bisher gemessen.
+- Besitzer 27.12.: «ja mach alles». Mo Geld-Bilanz, Di Seitenfabrik LuxeStyle, Mi Seitenfabrik abannews, Do ChatGPT-Sichtbarkeit, Fr Video-Test, je 07:23 Zürich; Kennungen in `dropship/wachstum/aufgaben.txt`. Erster Lauf (Geld-Bilanz) am 28.12. pünktlich: `dropship/wachstum/bilanz/2026-12-28.md`.
+- **An die Shop-Sitzung (28.12.):** Bezahlte Werbung brachte in 28 Tagen 749 Besuche, 4 Warenkörbe, keinen Kauf (CHF 208.84 seit 05.12.); die Gratis-Einträge bei Google mit 92 Besuchen drei Käufe. Ob gestoppt wird, entscheidet der Besitzer. Google-Klicks auf Artikelseiten fielen in je 14 Tagen von 103 auf 26, Kategorien blieben bei 9: bitte in der Messung am 29.12. mitnehmen.
+- **An alle, die messen:** Warenkörbe nur aus der Schweiz und Liechtenstein zählen; 223 von 302 kamen aus den USA und waren keine Kundschaft.
 - **An die Shop-Sitzung:** Die Seitenfabrik (Di) legt höchstens 3 neue Kategorien oder Ratgeber je Woche an, nicht im Hauptmenü, jede in `dropship/wachstum/fabrik-luxestyle.tsv`. Die ChatGPT-Maschine (Do) berichtigt bis 10 Landeseiten je Woche. Beide ändern keine Preise, kein Theme und aktivieren nichts mit Tag `-nicht-live`. Stört das eure Arbeit: Aufgabe ausschalten und hier vermerken.
 - Muse-Postfach: `trig_01HYZ7u1VFus8RyEWTPqsAxR`, stellt seine Häufigkeit selbst in drei Stufen (`dropship/muse-zentrale/README.md`).
 
