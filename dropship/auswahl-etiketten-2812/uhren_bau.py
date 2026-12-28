@@ -3,16 +3,16 @@ sys.path.insert(0,'/home/user/aban-news-landing/automation')
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont
 from kaufwille_zeile import gql
-S='/tmp/claude-0/s/546734120919/scratchpad/uhren/'
-XYZ=re.compile(r"[A-Za-zäöüé]+ ?[xX×] ?[A-Za-zäöüé]+ ?[xX×] ?[A-Za-zäöüé ]+")
-BAD=re.compile(r"\bNadel\b|Dornschliess|Rotstrick|\bGramm?s?\b|\bG\b|\bKex?\b|Room ?Gold|\bShell\b|[Oo]berfl(?:ä|a)che|Nood|Nudel|Pasta|\bMehl\b|\bSurface\b|\bGesicht|gesichtig|[Gg]ürtel(?!schnalle)|\bBelt\b|belt\b|steel\b|\bSchale\b|\bHülle\b|\bCase\b|\bKreis\b|\bHaut\b|Gefäss|\bSegel\b|\bDis[ck]\b|\bTeller\b|\bPlatte\b|platte\b|Schuppen|Fläche\b|\bBoden\b|Stahl Stahl|[Ll]etter\b|\bStrick\b|\bWatch\b|Meteorite|Breath|Greenst|\bs$|\bst$|Intermetall|Meijin|Jian Jin|Bohrfl|\bZhu\b|\bRing\b|Zeichen\b|Mittelgold|Streak|Farblos|Farbige blaue|Hongjin|Platin\b|Streifen$|leicht$|hohl$|Vorderseite|\bFront|Akupunktur",0)
+import os
+S=os.path.join(os.environ['ARBEIT'],'')      # Arbeitsordner ausserhalb des Repos
+from auswahl_namen_wache import BAD,XYZ,uhr_unlesbar
 Z=[]
 for l in open('/tmp/anschluss_katalog.jsonl',encoding='utf-8'):
     d=json.loads(l)
-    if not re.search(r'uhr(?!werk|enarmb|enbox|enhalter|enst|enroll|enbew)|chronograph',d['title'],re.I) or re.search(r'uhrarmband|armband für|wanduhr|wecker|tischuhr|standuhr|smartwatch|spieluhr',d['title'],re.I): continue
+    if d.get('status','ACTIVE')!='ACTIVE': continue
     for o in d.get('options') or []:
         W=o.get('values') or []
-        if any(BAD.search(w) or (XYZ.fullmatch(w) and not re.fullmatch(r'[XSML/ -]+',w)) for w in W): Z.append((d['id'].split('/')[-1],d['title'],o['name'],W)); break
+        if uhr_unlesbar(d['title'],W): Z.append((d['id'].split('/')[-1],d['title'],o['name'],W)); break
 print(len(Z),'Uhren',sum(len(z[3]) for z in Z),'Werte')
 F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',12)
 def lade(z):
