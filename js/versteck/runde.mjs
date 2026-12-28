@@ -100,11 +100,18 @@ export function karte(n, a = randfeld) {
       if (!(x % 3) || !(z % 3)) continue;
       if (n === hafen) {
         // Versetzte Containerreihen, offene Ladebuchten und freie Querwege.
+        // Offener Umschlagplatz, freie Kurven an jeder zweiten Kreuzung.
+        if (Math.max(Math.abs(x),Math.abs(z))<=2) continue;
+        if (Math.abs(x)%6===1 && Math.abs(z)%6===1) continue;
         const i = Math.floor(x/3), j = Math.floor(z/3);
         const reihe = (i+j)%2 === 0;
         const links = x-i*3 === 1, oben = z-j*3 === 1;
         if ((reihe ? oben : links) && (i-j)%3 !== 0) add(x,z,reihe ? -4 : -5);
-        else if (zufall()<.59) add(x,z,arten[Math.floor(zufall()*4)]);
+        else {
+          const wahl=zufall();
+          if (wahl<.13) add(x,z,-6-Math.floor(zufall()*4));
+          else if (wahl<.53) add(x,z,arten[Math.floor(zufall()*4)]);
+        }
         continue;
       }
       if (n === 0 && x < -3 && z < -3) {

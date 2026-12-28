@@ -385,6 +385,31 @@ function insel(n, platz, haus, menue, radius) {
       );
       o.position.set(x, 0, z);
       g.add(o);
+    } else if (typ === -6) {
+      // Stapler mit Schutzdach, Hubmast und zwei Gabeln.
+      box(g,gold,x,.34,z-.09,.82,.53,.72);
+      box(g,dunkel,x,.66,z-.15,.46,.21,.33);
+      box(g,gold,x,1.14,z-.13,.88,.1,.68);
+      for (const i of [-1,1]) {
+        for (const j of [-1,1]) rund(g,dunkel,x+i*.39,.18,z+j*.25,.35,.14,.35,pi/2);
+        box(g,dunkel,x+i*.32,.8,z-.32,.06,.65,.07);
+        box(g,dunkel,x+i*.24,.64,z+.26,.07,1.24,.08);
+        box(g,dunkel,x+i*.24,.12,z+.39,.1,.06,.34);
+      }
+      ball(g,rot,x,1.25,z-.16,.15,.15,.15);
+    } else if (typ === -7) {
+      for (const y of [.07,.84]) rund(g,0xc5864c,x,y,z,.94,.13,.94);
+      for (let i=0;i<5;i++) rund(g,i===2 ? gold : 0x204058,x,.2+i*.13,z,.76,.143,.76);
+      rund(g,dunkel,x,.92,z,.2,.035,.2);
+    } else if (typ === -8) {
+      box(g,0x23788a,x,.56,z,.74,1.12,.54);
+      for (const i of [-1,1]) {
+        ring(g,0xff582d,x,.69,z+i*.31,.82,.82,.74);
+        for(const j of [-1,1]) box(g,weiss,x+j*.3,.69,z+i*.31,.218,.15,.2);
+      }
+    } else if (typ === -9) {
+      for (let j=0;j<3;j++) ring(g,j===1 ? 0x394758 : 0x1f283a,x,.15+j*.24,z,.91,.91,1,0,pi/2);
+      box(g,gold,x,.42,z,.12,.84,.93);
     } else if (typ === -4 || typ === -5) {
       const farbe = [0xe85638,0x138997,0x3752a6,0xf8a328][Math.abs(Math.floor(x/3)+Math.floor(z/3)*2)%4];
       const k = gruppe();
@@ -435,20 +460,52 @@ function insel(n, platz, haus, menue, radius) {
       kai.rotation.y=pi*i/2;
       g.add(kai);
       const z=-a-3;
-      // Portalkran mit Laufkatze, Seilen und schwebender Ladung.
-      for (const x of [-5,1]) {
-        box(kai,gold,x,3.5,z,.41,8.6,.55);
-        box(kai,holz,x,3.3,z-.55,.22,8.4,.27,0,.14);
-        box(kai,dunkel,x,1,z,.55,.65,.64);
+      if (i===0) {
+        // Portalkran mit Laufkatze, Seilen und schwebender Ladung.
+        for (const x of [-5,1]) {
+          box(kai,gold,x,3.5,z,.41,8.6,.55);
+          box(kai,holz,x,3.3,z-.55,.22,8.4,.27,0,.14);
+          box(kai,dunkel,x,1,z,.55,.65,.64);
+        }
+        box(kai,gold,-2,7.3,z,11,.54,.64);
+        box(kai,0x184259,1,6.44,z,1.39,1.2,1.35);
+        box(kai,0x87eaff,1,6.62,z+.68,1.22,.58,.07);
+        for (const x of [-2.8,-1.2]) box(kai,dunkel,x,5.65,z,.045,3,.045);
+        box(kai,0xd85337,-2,3.74,z,2.6,1.1,1);
+      } else if (i===1) {
+        // Westkai mit Frachter und Brücke.
+        box(kai,0x852d3d,0,.12,z,14,1.68,3);
+        box(kai,dunkel,0,1.1,z,14.3,.65,3.2);
+        for (let j=-2;j<=1;j++) for (let l=0;l<2;l++)
+          box(kai,[0xe95f3b,0x159c9a,0xffb133,0x3f619e][j+2+l&3],j*2.63,2+l*1.25,z,2.56,1.21,2.1);
+        box(kai,weiss,5,3.12,z,2.7,3.6,2.6);
+        box(kai,0x165069,5,4.4,z,2.9,.59,2.77);
+        box(kai,rot,5,5.68,z,.88,1.6,.9);
+      } else if (i===2) {
+        for (const x of [-4,0,4]) {
+          rund(kai,weiss,x,2.25,z,3.6,6,3.6);
+          rund(kai,0x2996b1,x,4,z,3.67,.66,3.67);
+          kegel(kai,0x354763,x,5.84,z,3.8,1.25,3.8);
+          box(kai,gold,x,2.6,z+1.8,.19,5.2,.17);
+        }
+      } else {
+        for (let j=0;j<6;j++) rund(kai,j%2 ? rot : weiss,0,j*1.13,z,2.9-j*.19,1.15,2.9-j*.19);
+        rund(kai,dunkel,0,6.36,z,2.6,.23,2.6);
+        rund(kai,0xffdd73,0,7,z,1.73,1.3,1.73);
+        kegel(kai,rot,0,8.2,z,2.57,1.2,2.57);
       }
-      box(kai,gold,-2,7.3,z,11,.54,.64);
-      box(kai,0x184259,1,6.44,z,1.39,1.2,1.35);
-      box(kai,0x87eaff,1,6.62,z+.68,1.22,.58,.07);
-      for (const x of [-2.8,-1.2]) box(kai,dunkel,x,5.65,z,.045,3,.045);
-      box(kai,0xd85337,-2,3.74,z,2.6,1.1,1);
-      for (let j=0;j<5;j++) rund(kai,j%2 ? rot : weiss,7,j*1.13,z-2,2-j*.18,1.15,2-j*.18);
-      rund(kai,gold,7,5.5,z-2,1.39,1,1.39);
-      kegel(kai,rot,7,6.55,z-2,2.1,1.2,2.1);
+      // Kleine Boote, Bojen und Wolken bleiben außerhalb der Laufwege.
+      for (const d of [-1,1]) {
+        const x=d*(a-3);
+        rund(kai,rot,x,-.25,z,1.18,1.1,1.18);
+        rund(kai,weiss,x,.31,z,.88,.32,.88);
+        kegel(kai,rot,x,.88,z,.8,.83,.8);
+        box(kai,weiss,x,.04,z-4,3.7,1.14,1.83);
+        box(kai,0x186778,x,.38,z-4,3.8,.17,1.94);
+        box(kai,holz,x,2.48,z-4,.09,4,.09);
+        kegel(kai,d>0 ? weiss : gold,x+.41,2.63,z-4,2,3.5,.26,.24);
+        for(let j=-1;j<=1;j++) ball(kai,0xfff4df,x+j*2,7.8+d-j*j*.41,z-5,4,1.78,2);
+      }
       for (let j=-a;j<=a;j+=3) {
         box(kai,dunkel,j,.59,-a,.28,.56,.28);
         box(kai,gold,j,.9,-a,.36,.12,.36);
@@ -747,7 +804,7 @@ export function grafik(canvas) {
       const x=Math.sin(blick), z=Math.cos(blick);
       // Die Kamera steigt über Hindernisse im Rücken und sinkt sanft zurück.
       let zielwinkel=neigung;
-      for (let d=.35;d<4.6;d+=.17) {
+      for (let d=.35;d<5.7;d+=.17) {
         const a=focus.x+x*d, b=focus.z+z*d;
         if (sperren.has(Math.round(a)+100*Math.round(b))) {
           zielwinkel=Math.max(neigung,Math.atan2(.85,d));
@@ -756,12 +813,12 @@ export function grafik(canvas) {
       }
       const tempo = zielwinkel>hoehe ? 17 : 6;
       hoehe += (zielwinkel-hoehe)*(ruhig.matches || !hoehe ? 1 : 1-Math.exp(-dt*tempo));
-      const abstand=cam.aspect<1 ? 4.2 : 4.9;
+      const abstand=cam.aspect<1 ? 5.65 : 5.55;
       const l=abstand*Math.cos(hoehe);
       cam.position.set(focus.x+x*l, .85+Math.sin(hoehe)*abstand, focus.z+z*l);
       cam.lookAt(focus.x,1.12,focus.z);
-      sz.fog.near=10;
-      sz.fog.far=31;
+      sz.fog.near=13;
+      sz.fog.far=36;
     } else if (menue) {
       sz.fog.near = 9;
       sz.fog.far = 20;

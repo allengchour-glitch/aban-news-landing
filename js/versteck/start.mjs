@@ -730,13 +730,13 @@ function menü() {
 const ansichten = ["Normal", "Weit", "Nah", "3D"];
 const gespeichert = lesen("insel3d.sicht");
 let sicht = [0,1,2,3].includes(gespeichert) ? gespeichert : 0;
-let blick = 0, neigung = .43, drehen, rundenKey;
+let blick = 0, neigung = .52, drehen, rundenKey;
 function perspektive() {
   const key = s.welt + ":" + s.nr + ":" + (s.phase==="platz");
   if (key===rundenKey) return;
   rundenKey=key;
   blick=0;
-  neigung=.43;
+  neigung=.52;
   const wahl = lesen(s.welt===hafen ? "insel3d.kai" : "insel3d.sicht");
   sicht = [0,1,2,3].includes(wahl) ? wahl : s.welt===hafen ? 3 : 0;
   kameraText();
@@ -896,10 +896,56 @@ let fase = "",
   klangId = 0,
   vorher = performance.now(),
   pause = 0;
+const kompass = $("kompass"), pinsel = kompass.getContext("2d");
+let plan, breite;
+function lageplan(p) {
+  kompass.hidden = !p || p.aus || s.welt!==hafen || !["verstecken","jagd"].includes(s.phase);
+  if (kompass.hidden) return;
+  const r=s.radius || 11;
+  if (breite!==r) {
+    breite=r;
+    plan=document.createElement("canvas");
+    plan.width=plan.height=(2*r+1)*8;
+    const g=plan.getContext("2d");
+    g.fillStyle="#214558";
+    g.fillRect(0,0,plan.width,plan.height);
+    for (const {x,z,typ} of karte(hafen,r).teile) {
+      g.fillStyle=typ===-1 ? "#6396a8" : typ===-4 || typ===-5 ? "#dbf6ef" : "#8ca9ae";
+      g.fillRect((r+x)*8,(r+z)*8,8,8);
+    }
+    for(const {x,z} of garten) {
+      g.fillStyle="#22ffea";
+      g.beginPath();
+      g.arc((r+x+.5)*8,(r+z+.5)*8,6,0,Math.PI*2);
+      g.fill();
+    }
+  }
+  // Ausschließlich Gelände und die eigene Position zeichnen.
+  pinsel.save();
+  pinsel.clearRect(0,0,200,200);
+  pinsel.translate(100,100);
+  pinsel.rotate(sicht===3 ? blick : 0);
+  pinsel.drawImage(plan,-plan.width/2-p.x*8,-plan.height/2-p.z*8);
+  if (sicht===3) pinsel.rotate(-blick);
+  else pinsel.rotate(Math.PI-p.w);
+  pinsel.beginPath();
+  pinsel.moveTo(0,-17);
+  pinsel.lineTo(12,13);
+  pinsel.lineTo(0,8);
+  pinsel.lineTo(-12,13);
+  pinsel.closePath();
+  pinsel.strokeStyle="#102034";
+  pinsel.lineWidth=6;
+  pinsel.stroke();
+  pinsel.fillStyle="#ffdd46";
+  pinsel.fill();
+  pinsel.restore();
+}
 function hud() {
   const p = ichJetzt(),
     sucht = s.sucher === id,
     platzModus = s.phase === "platz";
+  lageplan(p);
   if (modus === "titel") {
     $("status").textContent = "";
     return;
