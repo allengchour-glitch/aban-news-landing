@@ -1,16 +1,13 @@
 name: Anime-Kritik von Gemini
 
 # Rendert Standbilder von tools/anime/ein-schlag im Läufer und fragt Gemini nach einer Bildkritik (tools/anime/kritik/frage.md).
-# Läuft nur von Hand oder wenn in einem Pull Request die Frage geändert wurde. Schreibt nichts ins Repo; die Antwort steht im Protokoll.
+# Läuft nur von Hand. Schreibt nichts ins Repo; die Antwort steht im Protokoll. Braucht Guthaben auf dem Gemini-Schlüssel.
 on:
   workflow_dispatch:
     inputs:
       bilder:
         description: 'Bildnummern mit Komma'
         default: '60,150,206,226,300,333,341,512'
-  pull_request:
-    paths:
-      - 'tools/anime/kritik/frage.md'
 
 permissions:
   contents: read

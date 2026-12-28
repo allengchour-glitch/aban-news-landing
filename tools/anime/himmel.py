@@ -2,7 +2,7 @@
   python3 himmel.py <ziel.png>"""
 import numpy as np, sys, os
 from PIL import Image, ImageFilter
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); from folie import kuwahara
+from folie import kuwahara
 B, H = 2304, 1296; R = np.random.default_rng(12)
 def rauschen(sx, sy, okt=5, saat=1):
     r = np.random.default_rng(saat); out = np.zeros((H, B), np.float32); a = 1.0; s = 0

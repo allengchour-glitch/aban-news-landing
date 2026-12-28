@@ -18,27 +18,32 @@ description: Nutzen, wenn der Besitzer einen Anime, eine Anime-Szene, einen Schw
 | Lage | Weg |
 |---|---|
 | Es gibt schon einen Film oder Bilder | `tools/anime/neuschnitt/`: saubere Schlüsselbilder heraussuchen, in Folien umwandeln, neu schneiden |
-| Neue Szene | `tools/anime/ein-schlag/` als Muster nehmen, Figuren mit `stift.js` selbst zeichnen |
+| Neue Szene | `tools/anime/fuchs/` kopieren (kleinstes Beispiel, 48 Bilder), Figuren mit `stift.js` selbst zeichnen. Grosses Beispiel: `ein-schlag/` |
 | Nur beurteilen | Alle Einzelbilder ausgeben, Kontaktbogen ansehen, Liste «Fallen» durchgehen |
 
 ```bash
 export ANIME_ORDNER=<Ordner im Scratchpad>      # nie ins Repo rendern
-cd tools/anime/ein-schlag
-python3 film.py folien                          # 159 Zeichnungen, rund 5 Sekunden
-python3 film.py probe $ANIME_ORDNER/bogen.jpg 60,206,300,470 2     # danach mit Read ansehen
-python3 film.py film $ANIME_ORDNER/stumm-a.mp4 0 330               # zwei Teile im Hintergrund, je rund eine Minute
-python3 ton.py $ANIME_ORDNER/ton.wav
+cd tools/anime/fuchs
+python3 film.py folien                          # Zeichnungen und Himmel, wenige Sekunden
+python3 film.py probe $ANIME_ORDNER/bogen.jpg 0,23,26,47 2      # danach mit Read ansehen
+python3 film.py film $ANIME_ORDNER/stumm.mp4    # rund 6 Bilder je Sekunde; über 300 Bilder in Teilen: ... stumm-a.mp4 0 330
 ```
 
-Eigene Szene: Ordner kopieren, Zeichenfunktionen in `.js` schreiben, `liste()` (welche Folien), `E` (Einstellungen mit Längen) und `bild(n)` (was in Bild n liegt) anpassen. `folie.py` lässt sich auch allein auf einen Ordner mit Bildern anwenden.
+**Neue Szene in drei Teilen** (`film.py`, Vorlage `fuchs/`):
+- `E`: Einstellungen mit Länge in Bildern.
+- `liste()`: welche Folien gerendert werden. `f` = Zeichenfunktion, `p` = ihr Parameter, `setze: [x, y, höhe]` = Fusspunkt und Grösse. Figuren werden in einem Raster mit Höhe 1000 gezeichnet, Ursprung zwischen den Füssen, nach oben negativ. Grosse Folien (Totale) haben 2304 × 1296, Nahaufnahmen 1920 × 1080. `fenster` setzt Regler wie `W` (Windphase 0 bis 1), `WIND`, `STILL`.
+- `bild(n)`: was in Bild n liegt. Bausteine in `tools/anime/szene.py`: `totale` (Himmel, drei Lagen Gras aus `ein-schlag/weit.js`, Figuren), `nah_hg`, `blick` (Kamera), `staub`, `linien`, `strahlen`, `nachher` (Licht und Korn). Die Sonne steht im Himmel bei 1152 / 800.
 
-`stift.js`: `form(punkte, farbe, {innen, rand})` füllt und schneidet Schatten am Rand ab, `linie(punkte, breite, {an, ab})` zieht mit Druck, `straehne(mittellinie, breite, farbe, {schatten, glanz})` macht Haar. Ein dritter Wert 1 im Punkt heisst Ecke.
+**Zeichnen** mit `stift.js`, die Leinwand heisst `C`: `form(punkte, farbe, {innen, rand})` füllt und schneidet Schatten am Rand ab, `fl(punkte, farbe)` ist eine Fläche ohne Rand, `linie(punkte, breite, {an, ab})` zieht mit Druck, `straehne(mittellinie, breite, farbe, {schatten, glanz})` macht Haar. Ein dritter Wert 1 im Punkt heisst Ecke. Lichtrand: Form in der Randfarbe füllen, dieselbe Form in Dunkel um 10 bis 18 Punkte versetzt darüber (`fsil` in `fuchs.js`). Kopf mit Ohren oder Haar als einen Umriss zeichnen, sonst entsteht eine Naht.
+
+`folie.py` lässt sich auch allein auf einen Ordner mit Bildern anwenden.
 
 ## Timing bei 24 Bildern je Sekunde
 
 | Was | Bilder |
 |---|---|
 | Wind, Haar, Stoff | alle 3 (acht Zeichnungen im Kreis) |
+| Ruhige Geste (Kopf drehen) | halten, dann je 3: ausholen, Mitte, überschwingen; wieder halten |
 | Schnelle Bewegung | alle 2 oder 3, ohne Zwischenbild |
 | Kamera, Bildwackeln, Geschwindigkeitslinien | jedes Bild neu |
 | Regen, Funken, Korn | alle 2, als eigene Ebene |
@@ -71,6 +76,9 @@ Nie Zwischenbilder berechnen lassen und nie überblenden, ausser Anfang und Ende
 | Haar weht, obwohl der Wind weg ist | Regler `WIND` 0, in drei Zeichnungen fallen lassen |
 | Zwei Figuren verdecken sich im Einschlagbild | getrennt setzen, als Umriss prüfen |
 | Schwarzer Rand neben dem Hintergrund | Ausschnitt begrenzen wie in `nah_hg` |
-| Teil verschwindet, bevor es aus dem Bild ist | Flugweit bis unter den Rand rechnen |
+| Teil verschwindet, bevor es aus dem Bild ist | Flugbahn bis unter den Rand rechnen |
+| Staubpunkte sitzen im Gesicht | Kopf nach `staub` noch einmal auflegen |
 
 Belege und was offen ist: `quellen.md`.
+
+**Zweitmeinung:** `.github/workflows/anime-kritik.yml` (Handstart) rendert Standbilder und fragt Gemini. Am 28.12.2026 scheiterte es am leeren Guthaben des ersten und am ungültigen zweiten Schlüssel.
