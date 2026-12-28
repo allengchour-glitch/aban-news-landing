@@ -820,3 +820,6 @@ CJNS169551101AZ	2026-12-28	vorrat	540	fremdmarke	schwach<720
 CJBJPFST00536-Purple	2026-12-28	cj	546	schnitt-4	schwach<720
 CJLY244535201AZ	2026-12-28	vorrat	540	ready	schwach<720
 CJYD224305804DW	2026-12-28	vorrat	540	ready	schwach<720
+CJYDQTLY00023-Green	2026-12-28	cj	540	fremdmarke	schwach<720
+CJNS160988301AZ	2026-12-28	cj-video2	720	meisterwerk-4	
+CJLY241044601AZ	2026-12-28	vorrat	722	schnitt-3	
