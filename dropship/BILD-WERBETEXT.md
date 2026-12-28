@@ -1,8 +1,8 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T19:04:35Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T19:07:03Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5088** in 1342 Produkten
+- Medien geprüft: **5090** in 1342 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
@@ -106,7 +106,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Smart-Armband für Damen `15504142664065` | [70586155827585](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/691402992569.jpg) | 9 | and luxurious The Beauty Art Concentrate the beauty | offen |
 | Trockenkorb für Gemüse `15453785784705` | [69926751797633](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f0075ec1-cb10-41cd-86f7-dfe85080a843.jpg) | 9 | SPACIOUS Easily accommodate array vegetables pads the bottom | offen |
 | Französische Stickerei mit Metallgriff `15453761601921` | [69926631735681](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d5101e94-1e7c-4117-8616-dd4248dcec28_trans.jpg) | 9 | Metal handle Comfortable handle durable and not tiring | offen |
-| Faltbarer Kleiderbügel aus Aluminiumlegierung mi `15453780509057` | [69926727713153](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c734b268-eaed-4ed7-bc51-dea2beeffc75.jpg) | 9 | Foldable Aluminum Alloy Storage Rack Thickened Saves Wardrobe | offen |
+| Kleiderbügel-Halter aus Alu für 8 Bügel, faltbar `15453780509057` | [69926727713153](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c734b268-eaed-4ed7-bc51-dea2beeffc75.jpg) | 9 | Foldable Aluminum Alloy Storage Rack Thickened Saves Wardrobe | offen |
 | Reise-Kopfkissen mit Memory-Schaum `15453780902273` | [69926729220481](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/801be488-eef3-4631-b76e-676c2444a202_trans.jpg) | 9 | support Quiet sleep pillow train and airplane travel | offen |
 | Halbrunde Kleiderbügel mit Haken `15453782278529` | [69926734496129](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bc870123-ffff-4714-82b5-243c721a1d24_trans.jpg) | 9 | WipetoLikeNew Wipe dry with damp cloth make shine | offen |
 | Yoga-Set mit Dehnband und Massagebällen `15453792240001` | [69926765527425](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0eed1b67-3414-4379-8d18-33d83591584e.jpg) | 8 | Yoga stretch belt Meet various training force regulation | ENTFERNT |

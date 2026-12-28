@@ -418,3 +418,4 @@ CJNSSYCS02870-Pink-M	2026-12-28	FILM ZEIGT ANDERES PRODUKT: weisse Hemdbluse/But
 CJLY196507601AZ	2026-12-28	FREMDMARKE: CHRISTIAN DIOR
 CJLY189600901AZ	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Textzeilen in 22% der Bilder ohne lesbares Latein (Verdacht chinesische/fremde Schrift — OCR liest Szenentext nicht))
 CJCS231517201AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 2.4 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+CJLY197786801AZ	2026-12-28	JURY 7: Das Produkt ist im ersten Bild gross, aber das Video wirkt unscharf, komprimiert und etwas billig gefilmt. Die gezeigte 
