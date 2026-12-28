@@ -292,7 +292,7 @@
     var netzNeu = false;
     function netzFehler() {
       if (!netzNeu) {
-        netzNeu = true;
+        netzNeu = true; S._andererWeg = true;
         if (weiterSuchen(false, true)) return;
       }
       S._netz = true;
@@ -409,7 +409,17 @@
     S.send = function (o) { try { if (main && main.open) main.send(o); else if (S.status !== "closed" && sendQ.length < 200) sendQ.push(o); } catch (e) {} }; /* 🩹 Schwarm4: puffern statt verwerfen — sonst gehen Boss-Treffer/GameOver im Reconnect-Fenster für immer verloren */
     S.sendFast = function (o) { try { if (fast && fast.open) fast.send(o); else if (main && main.open) main.send(o); } catch (e) {} };
     S.close = function () { byUs = true; clearTimeout(tmo); clearTimeout(rt); if (wd) clearInterval(wd); S._setStatus("closed"); try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {} };
-    boot();
+    // Beim Direktlink startet der Gast oft vor der Antwort mit den TURN-Zugängen.
+    // Kurze Obergrenze, damit ein langsamer Dienst den Raum nicht blockiert.
+    if (gameId === "tempelk1" && window.AbanNet && window.AbanNet.umleitung) {
+      var fristStart = setTimeout(beginnen, 1800);
+      function beginnen() {
+        if (!fristStart) return;
+        clearTimeout(fristStart); fristStart = null;
+        if (!byUs) boot();
+      }
+      window.AbanNet.umleitung().then(beginnen, beginnen);
+    } else boot();
   }
 
   // ===== Engine B: rohes WebRTC + BroadcastChannel-Signaling (nur Test) ====

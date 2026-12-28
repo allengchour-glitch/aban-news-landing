@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abannews.com/assets/tempel-zwei/cover-v1.webp">
-<link rel="stylesheet" href="/js/tempel-zwei/kampagne/stil.css?v=4">
+<link rel="stylesheet" href="/js/tempel-zwei/kampagne/stil.css?v=5">
 <script src="/js/arcade.js?v=2612"></script>
 <script defer src="/js/arcade-chat.js?v=1"></script>
 <script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
@@ -48,12 +48,12 @@
 
 <main id="menue">
   <section id="start" class="blatt">
-    <p class="reihe">Für zwei. Oder für dich allein.</p>
+    <p class="reihe">Feuer &amp; Wasser</p>
     <h1>Tempel<br><em>der Zwei</em></h1>
-    <p id="spruch">27 Level, fünf Wächter und ein Herz, das wieder schlagen soll.</p>
+    <p id="spruch">27 Level · 5 Wächter · 1 Tempelherz</p>
     <button id="bWeiter" class="gross" type="button"><span id="weiterText">Abenteuer beginnen</span><small id="weiterSub"></small></button>
     <div class="paar">
-      <button id="bOnline" type="button" style="grid-column:1/-1">Online zu zweit<small>Code schicken, loslegen</small></button>
+      <button id="bOnline" type="button" style="grid-column:1/-1">Online zu zweit<small>Raum öffnen oder Code eingeben</small></button>
     </div>
     <div class="paar">
       <button id="bKarte" type="button">Karte<small id="karteSub"></small></button>
@@ -75,12 +75,16 @@
   </section>
 
   <section id="online" class="blatt" data-lage="leer" hidden aria-labelledby="hOnline">
-    <header><h2 id="hOnline">Online zu zweit</h2><button class="zu" type="button">Schliessen</button></header>
-    <p id="onlineText">Jeder spielt am eigenen Gerät. Eine Figur trägt Feuer, die andere Wasser.</p>
+    <header><h2 id="hOnline">Online zu zweit</h2><button class="zu" type="button" aria-label="Schliessen">×</button></header>
+    <div class="elemente" aria-hidden="true">
+      <span><svg viewBox="0 0 32 32"><path d="M14 2c2 9-11 12-8 21a11 11 0 0 0 21-4q-1-5-5-9 1 6-3 7Q23 9 14 2Z"/><path fill="#fff4b9" d="M16 17q-9 10 0 13 8-3 0-13"/></svg>Ember</span>
+      <span><svg viewBox="0 0 32 32"><path d="M16 2C13 8 5 15 5 20a11 11 0 0 0 22 0c0-5-8-12-11-18Z"/><path d="M10 20q0 5 5 6" stroke="#edffff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Aqua</span>
+    </div>
+    <p id="onlineText">Öffne einen Raum für euch oder gib den Code deines Partners ein.</p>
     <p id="netzText" role="status"></p>
     <button id="bRaum" class="gross" type="button">Raum öffnen</button>
     <div id="raum" hidden><span>Dein Code</span><strong id="code"></strong><button id="bLink" type="button">Link schicken</button></div>
-    <form id="beitritt"><label for="codeFeld">Du hast einen Code?</label><div><input id="codeFeld" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button type="submit">Beitreten</button></div></form>
+    <form id="beitritt"><label for="codeFeld">Raumcode</label><div><input id="codeFeld" type="text" maxlength="4" enterkeyhint="go" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button type="submit">Beitreten</button></div></form>
     <button id="bAbbruch" class="zu still" type="button" hidden>Raum verlassen</button>
   </section>
 
@@ -124,8 +128,8 @@
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/arcade-net.js?v=2"></script>
-<script src="/js/mp.js?v=duo6"></script>
+<script src="/js/arcade-net.js?v=3"></script>
+<script src="/js/mp.js?v=duo7"></script>
 <script src="/js/tempel-zwei/heroes.js"></script>
 <script src="/js/tempel-zwei/kampagne/kern.js?v=3"></script>
 <script src="/js/tempel-zwei/kampagne/level.js?v=3"></script>
@@ -133,6 +137,6 @@
 <script src="/js/tempel-zwei/kampagne/effekte.js?v=1"></script>
 <script src="/js/tempel-zwei/kampagne/buehne.js?v=a6fae79d24c6"></script>
 <script src="/js/tempel-zwei/kampagne/klang.js?v=2"></script>
-<script src="/js/tempel-zwei/kampagne/spiel.js?v=6"></script>
+<script src="/js/tempel-zwei/kampagne/spiel.js?v=7"></script>
 </body>
 </html>
