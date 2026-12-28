@@ -1,0 +1,172 @@
+// Ortsdaten bleiben im privaten WebRTC-Raum. Der Gastgeber vergibt Nummern
+// und Namen. Empfänger können keine Position für einen anderen Gast setzen.
+const arten={karte:'Blick',ego:'Ego',innen:'Im Haus',geschichte:'Kampagne',pause:'Pausiert'}
+const runde=x=>Math.round(10*x)/10
+const grenze=(x,a,b)=>Math.max(a,Math.min(b,x))
+const gastNr=i=>Number.isInteger(i)&&i>=1&&i<=4
+const titel=p=>p.nr?p.name+' · '+p.nr:p.name
+const knopf=(text,klick)=>{
+ const b=document.createElement('button')
+ b.type='button';b.textContent=text;b.onclick=klick
+ return b
+}
+export function pruefeOrt(o){
+ if(!o||!Number.isInteger(o.city)||o.city<0||o.city>4095||typeof o.art!=='string'||!Object.hasOwn(arten,o.art))return null
+ const {city,art,x,y,z}=o
+ if(art!=='karte'&&art!=='ego')return {city,art}
+ if(![x,y,z].every(n=>Number.isFinite(n)&&Math.abs(n)<=20000))return null
+ return {city,art,x:runde(x),y:runde(y),z:runde(z)}
+}
+export function auswahl(alle,ich){
+ const gesehen=new Set(),liste=[]
+ if(!Array.isArray(alle)||alle.length>5)return liste
+ for(const p of alle){
+  if(!p||p.nr===ich||gesehen.has(p.nr)||!(p.nr===0||gastNr(p.nr))||typeof p.name!=='string')continue
+  gesehen.add(p.nr)
+  liste.push({nr:p.nr,name:p.name.trim().slice(0,24)||(p.nr?'Gast':'Gastgeber'),ort:pruefeOrt(p.ort)})
+ }
+ return liste
+}
+const meter=m=>m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m)+' m'
+// Bei gleicher Position übereinander stapeln. Auch hinter der Kamera
+// bleibt die Richtung auf dem Bildschirm, unabhängig von der Zoomstufe.
+export function anordnung(q,w,h,belegt){
+ const klein=h<500,halb=klein?51:58
+ const links=halb+8,rechts=w-links,oben=klein?81:143,unten=Math.max(oben,h-(klein?81:160))
+ const da=q?.visible&&q.x>=links&&q.x<=rechts&&q.y>=oben+27&&q.y<=unten+27
+ const a=q?.winkel||0,dx=Math.sin(a),dy=-Math.cos(a)
+ const s=Math.min((rechts-links)/2/(Math.abs(dx)||.0001),(unten-oben)/2/(Math.abs(dy)||.0001))
+ const x=da?q.x:q?w/2+dx*s:links
+ const y=da?q.y-27:q?(oben+unten)/2+dy*s:oben
+ const frei=(x,y)=>belegt.every(p=>Math.abs(p.x-x)>halb*2+2||Math.abs(p.y-y)>=42)
+ let ort
+ for(const sx of [x,links,rechts,w/2]){
+  if(ort)break
+  for(const d of [0,1,-1,2,-2,3,-3,4,-4]){
+   const sy=grenze(y+d*45,oben,unten)
+   if(frei(sx,sy)){ort={x:sx,y:sy};break}
+  }
+ }
+ ort??={x,y}
+ belegt.push(ort)
+ return {...ort,innen:!!da,gedreht:da?Math.atan2(q.x-ort.x,ort.y-q.y):a}
+}
+
+export function kompass({gast,liste,spiel,kanal,sende,name}){
+ const schild=new Map(),raum=document.createElement('div')
+ raum.id='mwOrte';raum.setAttribute('role','group');raum.setAttribute('aria-label','Mitspieler auf der Karte')
+ let ich=0,uhr,letztes='',zeit=0,empfangen=0,gruppe=[],tafel
+ function springe(nr){
+  const p=gruppe.find(p=>p.nr===nr)
+  if(p?.ort?.x==null||gast&&Date.now()-empfangen>10000)return
+  document.getElementById('mwRaum')?.close()
+  spiel()?.zeigeOrt?.(p.ort)
+ }
+ function entferne(){
+  raum.remove();raum.replaceChildren();schild.clear();gruppe=[]
+  if(tafel)tafel.replaceChildren()
+ }
+ function ende(){
+  clearInterval(uhr);uhr=null;ich=zeit=empfangen=0;letztes=''
+  entferne()
+ }
+ function male(){
+  const g=spiel()
+  if(!g?.peilung)return
+  if(!gruppe.length)return entferne()
+  const ziel=document.querySelector('#muehlbach.mbStadt[open]')||document.body
+  if(raum.parentElement!==ziel)ziel.append(raum)
+  const belegt=[],jetzt=new Set()
+  for(const p of gruppe){
+   jetzt.add(p.nr)
+   let el=schild.get(p.nr)
+   if(!el){
+    const b=knopf('',()=>springe(p.nr)),pfeil=document.createElement('i'),wer=document.createElement('strong'),info=document.createElement('small')
+    pfeil.setAttribute('aria-hidden','true')
+    b.dataset.nr=p.nr
+    b.append(pfeil,wer,info);raum.append(b)
+    el={b,pfeil,wer,info};schild.set(p.nr,el)
+   }
+   const {b,pfeil,wer,info}=el
+   const o=p.ort,stadt=o&&g.stadtname(o.city)
+   const q=stadt&&o.x!=null?g.peilung(o):null
+   const was=stadt?arten[o.art]:'Verbindet …'
+   const text=q?was+' · '+meter(q.meter):stadt?o.x==null?was:stadt:was
+   const a=anordnung(q,innerWidth,innerHeight,belegt)
+   const ziel=!!stadt&&o.x!=null
+   const label=titel(p)+' · '+(stadt?stadt+' · ':'')+text+(ziel?' · Auf Karte zeigen':'')
+   if(wer.textContent!==titel(p))wer.textContent=titel(p)
+   if(info.textContent!==text)info.textContent=text
+   b.setAttribute('aria-label',label);b.title=label;b.disabled=!ziel
+   b.style.transform='translate('+Math.round(a.x)+'px,'+Math.round(a.y)+'px) translate(-50%,-50%)'
+   b.classList.toggle('mwImBild',a.innen)
+   pfeil.hidden=!q
+   pfeil.style.transform='rotate('+a.gedreht+'rad)'
+   if(tafel?.isConnected){
+    let zeile=tafel.querySelector('[data-ort="'+p.nr+'"]')
+    if(!zeile){zeile=knopf('',()=>springe(p.nr));zeile.dataset.ort=p.nr;tafel.append(zeile)}
+    const beschriftung=titel(p)+' · '+(stadt||'')+' · '+text+(ziel?' →':'')
+    if(zeile.textContent!==beschriftung)zeile.textContent=beschriftung
+    zeile.disabled=!ziel
+   }
+  }
+  for(const [nr,e] of schild)if(!jetzt.has(nr)){
+   e.b.remove();schild.delete(nr)
+   tafel?.querySelector('[data-ort="'+nr+'"]')?.remove()
+  }
+ }
+ function takt(){
+  const g=spiel()
+  if(!g?.ort)return
+  const nun=Date.now(),ort=pruefeOrt(g.ort())
+  // Ein gestauter Zustandsversand erhält Vorrang. Bei Stillstand genügt
+  // ein Lebenszeichen alle drei Sekunden. Keine zusätzlichen Serverzugriffe.
+  let d
+  if(gast){
+   if(!ich||!kanal()?.open)return
+   if(nun-empfangen>10000)for(const p of gruppe)p.ort=null
+   d={t:'ort',ort}
+  }else{
+   const alle=[{nr:0,name:name(),ort}]
+   for(const p of liste.values())alle.push({nr:p.nr,name:p.name,ort:nun-p.gesehen<10000?p.ort:null})
+   gruppe=auswahl(alle,0)
+   d={t:'orte',alle}
+  }
+  const text=JSON.stringify(d)
+  if(text!==letztes||nun-zeit>=3000){
+   let ok=true
+   for(const c of gast?[kanal()]:liste.keys()){
+    if(!c?.open||c.bufferSize>20||c.dataChannel?.bufferedAmount>400000||!sende(c,d))ok=false
+   }
+   if(ok){letztes=text;zeit=nun}
+  }
+  male()
+ }
+ return {
+  anmelden(nr){ich=gastNr(nr)?nr:0},
+  gastort(p,d){
+   const nun=Date.now()
+   if(nun-p.gesehen<90)return
+   const ort=pruefeOrt(d)
+   if(ort){p.ort=ort;p.gesehen=nun}
+  },
+  empfang(alle){
+   if(!ich||Date.now()-empfangen<65)return
+   const neu=auswahl(alle,ich)
+   if(!neu.some(p=>p.nr===0))return
+   gruppe=neu;empfangen=Date.now()
+  },
+  abgleich(){
+   if(gast?!kanal()?.open:!liste.size)return ende()
+   if(!spiel()?.ort)return
+   letztes=''
+   if(!uhr)uhr=setInterval(takt,180)
+   takt()
+  },
+  liste(){
+   tafel=document.createElement('section');tafel.className='mwOrtsliste'
+   return tafel
+  },
+  ende
+ }
+}

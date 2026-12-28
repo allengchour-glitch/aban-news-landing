@@ -21,13 +21,16 @@ function name(gast){
 }
 const MAX=4,block=3500,grenze=16000000
 const moeglich=['origin','village','rundgang','nacht','saga']
-export function freunde(){
+export function freunde(kompass){
  const einladung=new URLSearchParams(location.hash.slice(1)).get('raum')
  const gast=gueltig(einladung)
  const raeume=new Map(),liste=new Map(),verbindungen=new Map()
  let raum=gast?einladung:'',offline=!gast&&lese('menschheit.offline')==='1'
  let stadt,spiel,boot,start,peer,wieder,versuch=0,offen=false,server=0,geplant,letzte=0,version=0
  let empfangen=0,rechte=false,host,kanal,anzeige,weg=false
+ // Den gleichen privaten Kanal nutzen. Positionsmeldungen haben weder
+ // Schreibrechte auf die Stadt noch Einfluss auf die Spielstandsversion.
+ const orte=kompass?.({gast,liste,spiel:()=>spiel,kanal:()=>kanal,sende,name:()=>name(false)})
  const feld=el('dialog')
  feld.oncancel=e=>{if(gast&&!spiel)e.preventDefault()}
  feld.id='mwRaum';feld.setAttribute('aria-label','Freunde')
@@ -49,6 +52,7 @@ export function freunde(){
   trennen();raum=token;verbinde()
  }
  function aktualisiere(){
+  orte?.abgleich()
   const zustand=offline?'Offline':(gast?!!host:offen)?'Verbunden':'Verbinde …'
   document.documentElement.dataset.stadtnetz=offline?'aus':zustand==='Verbunden'?'an':'wartet'
   for(const t of document.querySelectorAll('#menuKey,[data-explore=menu],[data-fuss=menue]'))t.title='Menü · '+zustand
@@ -67,6 +71,7 @@ export function freunde(){
     el('p',rechte?'Du darfst mitbauen. Der Gastgeber speichert die Stadt.':'Du schaust zu. Der Gastgeber kann dich mitbauen lassen.'),
     el('button','Besuch beenden',()=>location.assign('/menschheit')))
    if(!spiel)zu.hidden=true
+   else if(host&&orte)feld.append(orte.liste(feld))
   }else if(offline){
    feld.append(el('p','Du spielst offline. In den Einstellungen kannst du deine Stadt wieder verbinden.'))
   }else{
@@ -90,6 +95,7 @@ export function freunde(){
    }),status)
    teile.append(rechts)
    feld.append(teile,el('h3','In der Stadt · '+(1+liste.size)),el('p',name(false)+' · Du'))
+   if(liste.size&&orte)feld.append(orte.liste(feld))
    for(const [c,p] of liste){
     const row=el('div');row.className='mwPerson'
     row.append(el('b',p.name+' · '+p.nr),el('button',p.darf?'Recht entziehen':'Mitbauen erlauben',()=>{
@@ -174,12 +180,13 @@ export function freunde(){
     if(d.t!=='hello'||typeof d.name!=='string'||(!gast&&(liste.size>=MAX||d.token!==raum.slice(32)))){c.close();return}
     clearTimeout(frist);begruesst=true
     if(gast){
+     orte?.anmelden(d.nr)
      host=d.name.slice(0,24)||'Gastgeber';rechte=false;kanal=c;empfangen=0;versuch=0;clearTimeout(wieder)
     }else{
      const belegt=new Set(Array.from(liste.values(),p=>p.nr))
      const id=[1,2,3,4].find(n=>!belegt.has(n))
      liste.set(c,{name:d.name.trim().slice(0,24)||'Gast',nr:id,darf:false,i:0})
-     sende(c,{t:'hello',name:name(false)})
+     sende(c,{t:'hello',name:name(false),nr:id})
      publish()
     }
     aktualisiere();return
@@ -187,6 +194,7 @@ export function freunde(){
    if(!gast){
     const p=liste.get(c)
     if(!p||stadt!==spiel.id())return
+    if(d.t==='ort'){orte?.gastort(p,d.ort);return}
     if(d.t==='refresh')publish()
     if(d.t==='act'&&p.darf&&Date.now()-ab>150&&JSON.stringify(d.a||{}).length<=4096){
      if(d.v!==version){
@@ -200,6 +208,7 @@ export function freunde(){
     return
    }
    if(kanal!==c)return
+   if(d.t==='orte'){orte?.empfang(d.alle);return}
    if(d.t==='recht'){rechte=d.darf===true;aktualisiere();spiel?.update();return}
    if(d.t==='clock'){spiel?.clock(d);return}
    if(d.t==='hinweis'){spiel?.note(String(d.s).slice(0,120));return}
@@ -224,6 +233,7 @@ export function freunde(){
  function trennen(){
   clearTimeout(wieder);wieder=null;clearTimeout(geplant);geplant=null
   const alt=peer;peer=null;offen=false;host=null;kanal=null;rechte=false
+  orte?.ende()
   for(const p of liste.values())clearTimeout(p.timer)
   liste.clear()
   const altverbindungen=[...verbindungen];verbindungen.clear()
@@ -271,6 +281,7 @@ export function freunde(){
   else if(!peer)verbinde()
   else publish()
  }
+ addEventListener('pageshow',e=>{if(e.persisted){weg=false;wach()}})
  addEventListener('online',wach)
  addEventListener('offline',trennen)
  addEventListener('pagehide',()=>{weg=true;trennen()})

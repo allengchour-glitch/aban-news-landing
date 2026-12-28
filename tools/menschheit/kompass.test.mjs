@@ -1,0 +1,37 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {pruefeOrt,auswahl,anordnung} from '../../assets/menschheit/v19/kompass.js'
+
+const ort={art:'ego',city:0,x:-2.47,y:1.7,z:25}
+test('Nur gerundete Koordinaten in der Spielwelt und bekannte Ansichten',()=>{
+ assert.deepEqual(pruefeOrt({...ort,name:'fremd',nr:0,darf:true}),{...ort,x:-2.5})
+ for(const art of ['innen','pause','geschichte'])assert.deepEqual(pruefeOrt({...ort,art}),{city:0,art})
+ for(const v of [{city:-1},{city:'0'},{art:'constructor'},{art:'__proto__'},{y:NaN},{z:1e10},{x:Infinity},{x:null}]){
+  assert.equal(pruefeOrt({...ort,...v}),null)
+ }
+})
+test('Eigener Platz und doppelte oder unbekannte Gäste erscheinen nie',()=>{
+ const p=nr=>({nr,name:'Frieda',ort})
+ assert.deepEqual(auswahl([p(0),p(1),p(2),p(2),p(7)],1).map(p=>p.nr),[0,2])
+ assert.equal(auswahl(Array(6).fill(p(1)),0).length,0)
+ assert.equal(auswahl([{nr:4,name:'x'.repeat(100),ort}],0)[0].name.length,24)
+ assert.deepEqual(auswahl([p(0),p(1),p(2),p(3),p(4)],0).map(p=>p.nr),[1,2,3,4])
+})
+test('Vier Personen am gleichen Ort bleiben getrennt und erreichbar',()=>{
+ for(const [w,h] of [[320,568],[390,740],[740,360],[1280,720]]){
+  for(const sichtbar of [true,false]){
+   const pins=[]
+   for(let i=0;i<4;i++){
+    const a=anordnung({visible:sichtbar,x:w/2,y:h/2,winkel:Math.PI},w,h,pins)
+    assert.ok(a.x>50&&a.x<w-50&&a.y>57&&a.y<h-57)
+    for(const p of pins.slice(0,-1))assert.ok(Math.abs(p.y-a.y)>=40||Math.abs(p.x-a.x)>=100)
+   }
+  }
+ }
+})
+test('Richtung hinter der Kamera bleibt im Blickfeld',()=>{
+ for(const [winkel,x,y] of [[0,0,-1],[Math.PI,0,1],[-Math.PI/2,-1,0],[Math.PI/2,1,0]]){
+  const p=anordnung({visible:false,winkel},390,780,[])
+  assert.ok(x?p.x*x>195*x:p.y*y>390*y)
+ }
+})
