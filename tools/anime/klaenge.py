@@ -42,6 +42,15 @@ def reissen(d=.5):
     n = int(d*SR); y = np.zeros(n)
     for i in np.sort(R.integers(0, n-900, 70)): l = R.integers(90, 700); y[i:i+l] += hoch(R.normal(size=l), 1500)*np.exp(-np.arange(l)/(l/4))*R.random()*(1-i/n*.7)
     return norm(y)
+def schritte(d, takt=9.5, schwer=.5):
+    """Rennen durch hohes Gras: jeder Schritt ein kurzer Reiber mit dumpfem Tritt"""
+    n = int(d*SR); y = np.zeros(n); t0 = 0.0
+    while t0 < d-.12:
+        i = int(t0*SR); l = int(.11*SR); u = np.arange(l)/SR; q = hoch(R.normal(size=l), 1800)*np.sin(np.pi*np.minimum(1, u/.11))**1.5*.8+schwer*3.2*tief(R.normal(size=l), 160)*np.exp(-u/.03); y[i:i+l] += q[:max(0, n-i)]*R.uniform(.75, 1); t0 += 1/takt*R.uniform(.93, 1.07)
+    return norm(y)
+def glockengrille(d=3.0, f=4250):
+    """Glockengrille (suzumushi): feines, helles Klingeln in der Daemmerung"""
+    t = zeit(d); h = np.maximum(0, np.sin(2*np.pi*13.5*t))**1.5*(.55+.45*np.sin(2*np.pi*.62*t-1.2)); return norm(np.sin(2*np.pi*f*t+.6*np.sin(2*np.pi*27*t))*h*np.minimum(1, t/.5)*np.minimum(1, (d-t)/.7))
 class Spur:
     def __init__(s, d): s.n = int(d*SR); s.a = np.zeros((s.n, 2))
     def setz(s, t, y, g=1.0, pan=0.0):
@@ -50,6 +59,9 @@ class Spur:
         i = int(t*SR); y = y[:max(0, s.n-i)]; w = (np.linspace(von, bis, len(y))+1)*np.pi/4; s.a[i:i+len(y), 0] += y*g*np.cos(w)*1.41; s.a[i:i+len(y), 1] += y*g*np.sin(w)*1.41
     def bett(s, y, punkte, g, versatz=0):
         h = np.interp(np.arange(s.n)/SR, [p[0] for p in punkte], [p[1] for p in punkte]); y = y[:s.n]; s.a[:, 0] += y*h*g; s.a[:, 1] += np.roll(y, versatz)*h*g
+    def daempfen(s, von, bis, rest=.03):
+        """Alles bisher Gesetzte ab hier wegnehmen (harte Stille nach dem Schlag); spaeter Gesetztes bleibt"""
+        i, j = int(von*SR), int(bis*SR); s.a[i:j] *= np.linspace(1, rest**.5, j-i)[:, None]**2; s.a[j:] *= rest
     def schreiben(s, pfad, spitze=.86, aus=.4):
         y = np.tanh(s.a*1.1)/1.1; e = int(aus*SR); y[-e:] *= np.linspace(1, 0, e)[:, None]; y *= spitze/np.abs(y).max()
         with wave.open(pfad, 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((y*32767).astype('<i2').tobytes())

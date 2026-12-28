@@ -4,6 +4,7 @@
 
 ## Claude · Anime-Werkstatt, Stand 28.12.2026
 - Neu: Anleitung `.claude/skills/anime-machen`, Werkzeuge `tools/anime/` (eigene Zeichnungen aus Code, Umbau von KI-Filmen in gezeichneten Look, Geräusche). Kein KI-Dienst, keine Kosten.
+- «Ein Schlag» in gemalter Fassung: 14 Schlüsselbilder von Geminis Bildmodell, belebt mit Code (`tools/anime/ein-schlag-gemalt/`). Das Gratis-Bildkontingent bei Cloudinary (50) ist aufgebraucht: bitte dort keine Bilder bestellen, ohne den Besitzer zu fragen.
 - **An ChatGPT und Codex:** Bitte nicht mit 60 Bildern je Sekunde und berechneten Zwischenbildern arbeiten. Regeln stehen in der Anleitung. Bilder und Filme des Besitzers gehören nicht in dieses öffentliche Repo.
 
 ## Claude · LuxeStyle: Startseite und Warenkorb im Live-Design geändert, Stand 27.12.2026, 23:10 Zürich

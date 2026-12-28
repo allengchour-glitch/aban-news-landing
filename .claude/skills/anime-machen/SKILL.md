@@ -1,6 +1,6 @@
 ---
 name: anime-machen
-description: Nutzen, wenn der Besitzer einen Anime, eine Anime-Szene, einen Schwertkampf oder einen gezeichneten Look will, wenn KI-Bilder oder ein KI-Film nicht wie Anime aussehen (weich, glänzend, alles bewegt sich ständig, Doppelbilder, 60 Bilder je Sekunde), oder wenn ein Anime-Film beurteilt werden soll. Stichworte: Cel-Look, Folie, Belichtungsbogen, Impact Frame, Sturmklinge, Gegenstrom, tools/anime.
+description: Nutzen, wenn der Besitzer einen Anime, eine Anime-Szene, einen Schwertkampf oder einen gezeichneten Look will, wenn KI-Bilder oder ein KI-Film nicht wie Anime aussehen (weich, glänzend, alles bewegt sich ständig, Doppelbilder, 60 Bilder je Sekunde), oder wenn ein Anime-Film beurteilt werden soll. Stichworte: Cel-Look, Folie, Belichtungsbogen, Impact Frame, Schlüsselbild, gemalt, Ein Schlag, Sturmklinge, Gegenstrom, tools/anime.
 ---
 
 # Anime machen
@@ -8,6 +8,7 @@ description: Nutzen, wenn der Besitzer einen Anime, eine Anime-Szene, einen Schw
 **Kern:** Echter Anime ist eine Folge weniger starker Zeichnungen, die verschieden lang stehen. Figuren haben Tuschelinie und flache Farben, der Hintergrund ist gemalt und hat keine Linie. Wucht kommt aus Stillstand vor und nach dem Schlag.
 
 ## Vorgaben des Besitzers
+- Urteil am 28.12.2026: «Sturmklinge ist doof», «Ein Schlag» gefällt («schon ein Film»), aber «mehr bessere Grafik».
 - Nur Geräusche: keine Musik (auch kein Trommelschlag), keine Stimme.
 - Nichts veröffentlichen und keine bezahlte KI-Erzeugung ohne sein Ja. Film als Datei schicken.
 - Eigene Figuren. Weisse Stachelhaare mit Gesichtsmaske sehen aus wie Kakashi aus Naruto: vor jeder Veröffentlichung umzeichnen.
@@ -18,7 +19,8 @@ description: Nutzen, wenn der Besitzer einen Anime, eine Anime-Szene, einen Schw
 | Lage | Weg |
 |---|---|
 | Es gibt schon einen Film oder Bilder | `tools/anime/neuschnitt/`: saubere Schlüsselbilder heraussuchen, in Folien umwandeln, neu schneiden |
-| Neue Szene | `tools/anime/fuchs/` kopieren (kleinstes Beispiel, 48 Bilder), Figuren mit `stift.js` selbst zeichnen. Grosses Beispiel: `ein-schlag/` |
+| Neue Szene, beste Grafik (das will der Besitzer) | Gemalte Schlüsselbilder beleben: erst `gemalt.md` lesen, Muster `tools/anime/ein-schlag-gemalt/` |
+| Neue Szene ganz ohne Bildmodell | `tools/anime/fuchs/` kopieren (kleinstes Beispiel, 48 Bilder), Figuren mit `stift.js` selbst zeichnen. Grosses Beispiel: `ein-schlag/` |
 | Nur beurteilen | Alle Einzelbilder ausgeben, Kontaktbogen ansehen, Liste «Fallen» durchgehen |
 
 ```bash
