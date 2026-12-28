@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Duell zu zweit – aban Arcade | AbanNews</title>
-<meta name="description" content="Kostenlos zusammen spielen bei AbanNews. Starte Coast Rush, Traumhaus oder Rift Rush, entdecke Minispiele oder lade Freunde in einen privaten Raum ein.">
+<meta name="description" content="Kostenlos zusammen spielen bei AbanNews. Starte Prisma Rallye, Traumhaus oder Rift Rush, entdecke Minispiele oder lade Freunde in einen privaten Raum ein.">
 <link rel="canonical" href="https://abannews.com/spiele">
 <meta property="og:image" content="https://abannews.com/assets/spiele/kueste.webp">
 <meta name="theme-color" content="#0b0d14">
@@ -125,9 +125,9 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <section class="hero" aria-label="Empfehlungen">
 <img id="scene" src="/assets/spiele/kueste.webp" alt="" fetchpriority="high">
 <div class="kicker"><i data-icon="bolt"></i>Im Spotlight</div>
-<h1 id="title">Coast Rush</h1>
+<h1 id="title">Prisma Rallye</h1>
 <div id="meta" class="row"></div>
-<a id="launch" class="primary pill" href="/coast-rush.html"><i data-icon="play"></i>Jetzt spielen</a>
+<a id="launch" class="primary pill" href="/prisma-rallye.html"><i data-icon="play"></i>Jetzt spielen</a>
 <div id="slides" class="row"><div id="dots"></div><button class="round" id="prev" aria-label="Vorheriges Spiel">❮</button><button class="round" id="next" aria-label="Nächstes Spiel">❯</button></div>
 </section>
 <a id="resume" hidden></a>
@@ -161,18 +161,23 @@ document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.i
 // Bildnummern verweisen auf assets/spiele/cover-N.webp. Der Pfad ist zugleich der Favoritenschlüssel.
 const games=[
  ['Rift Rush','rift-rush','rift-rush/v1/hero0.webp','Kampf','1–4','solo online vier'],
- ['Tempel der Zwei','neon-zusammen','tempel-zwei/cover-v1.webp','Koop','2','online'],
+ ['Tempel der Zwei','tempel-kampagne','tempel-zwei/cover-v1.webp','Koop','1–2','solo online'],
  ['Traumhaus','traumhaus','traumhaus/stadt-v1.webp','Aufbau','1–4','solo online vier'],
- ['Aether Run','neon-flug','neon-flug/aether-cover-v1.webp','Flug','2','online'],
+ ['Aether Run','neon-flug','neon-flug/aether-cover-v1.webp','Flug','1–2','solo online'],
+ ['Alpengolf','minigolf','minigolf/titel.webp','Sport','1–4','solo online lokal'],
+ ['Menschheit','menschheit','menschheit/v1/feuerhain.webp','Aufbau','1–2','solo online'],
+ ['Nexus-Wacht','nexus-wacht','nexus-wacht/titel.webp','Strategie','1–4','solo online vier'],
+ ['Neon Jump','neon-jump-kampagne','neon-jump/titel.webp','Parcours','1–4','solo online vier'],
+ ['Tempel · Klassiker','neon-zusammen','tempel-zwei/cover-v1.webp','Koop','2','online'],
  ['Mix Arena','minispiele/',7,'Turnier','2','lokal'],
- ['Coast Rush','coast-rush','spiele/kueste.webp','Rennen','1–8','solo online vier'],
+ ['Prisma Rallye','prisma-rallye','spiele/kueste.webp','Rennen','1–4','solo online vier'],
  ['Lebenspfad','lebenspfad',0,'Brettspiel','1–4','solo online vier'],
  ['Neon Wildnis','neon-wildnis',1,'Abenteuer','1–2','solo online'],
- ['Prisma Rallye','neon-racer.html?station=1',2,'Rennen','1','solo'],
- ['Lichtschienen','neon-jump.html?station=1',3,'Parcours','1–2','solo lokal'],
+ ['Neon Racer','neon-racer',2,'Rennen','2','online'],
+ ['Neon Jump · Klassiker','neon-jump',3,'Parcours','2','online'],
  ['Lichterpremiere','neon-park',4,'Freizeitpark','1–2','solo online'],
- ['Nexus-Wacht','neon-survivor.html?station=1',5,'Strategie','1–2','solo online'],
- ['Katakomben des Koloss','neon-dungeon.html?station=1',6,'Abenteuer','1–2','solo online'],
+ ['Neon Survivor','neon-survivor',5,'Strategie','1–2','solo online'],
+ ['Katakomben des Koloss','neon-dungeon',6,'Abenteuer','1–2','solo online'],
  ['Wort des Tages','wort-des-tages',null,'Rätsel','1','solo','🔤'],
  ['Wortbrücke','wortbruecke',null,'Rätsel','1','solo','🌉'],
  ...(window.MixCatalog||[]).map(g=>[g.n,'minispiele/'+g.s,null,'Minispiel','2','lokal mini',g.e])
@@ -196,7 +201,7 @@ if(last){
  $('resume').textContent='Weiterspielen → '+last.name;
  bind($('resume'),last);
 }
-const featured=['coast-rush','neon-zusammen','rift-rush','traumhaus'].map(path=>games.find(g=>g.path===path)).filter(Boolean);
+const featured=['prisma-rallye','tempel-kampagne','rift-rush','traumhaus'].map(path=>games.find(g=>g.path===path)).filter(Boolean);
 let slide=0;
 function show(step){
  slide=(slide+step+featured.length)%featured.length;
@@ -238,7 +243,7 @@ function render(){
   const art=card.querySelector('.art');
   if(g.img){
    const img=new Image();img.alt='';img.loading=i<4?'eager':'lazy';img.src=g.img;
-   if(g.path==='coast-rush')img.style.objectPosition='75%';
+   if(g.path==='prisma-rallye')img.style.objectPosition='75%';
    art.append(img);
   }else{
    art.textContent=g.emoji;
