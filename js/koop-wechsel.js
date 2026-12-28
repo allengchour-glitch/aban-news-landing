@@ -12,6 +12,7 @@
     racer: ["Neon Racer", null, null, null, "🏁"],
     bruecke: ["Wortbrücke", null, null, null, "B"],
     wort: ["Wort des Tages", null, null, null, "W"],
+    versteck: ["Versteck dich 3D", null, null, null, "🌴"],
     minigolf: ["Alpengolf", null, null, null, "⛳"],
     lebenspfad: ["Lebenspfad", null, null, null, "🎲"],
     traumhaus: ["Traumhaus", "hostBtn", "mpCode", "joinBtn", "🏡"],
@@ -77,7 +78,7 @@
     if (Object.hasOwn(duelle, key)) return duelle[key];
     return minis.has(key)
       ? "/minispiele/" + key
-      : ["traumhaus", "lebenspfad", "minigolf"].includes(key)
+      : ["traumhaus", "lebenspfad", "versteck", "minigolf"].includes(key)
         ? "/" + key
         : key === "tempel"
           ? "/tempel-kampagne"
@@ -423,7 +424,7 @@
             const w = f.contentWindow,
               d = w.document;
             if (
-              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "minigolf" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
+              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "versteck" && o.key !== "minigolf" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
               w.location.pathname.replace(/\.html$/, "") !== path(o.key)
             )
               throw Error();
@@ -450,7 +451,7 @@
               // Das Spiel baut seine eigene Verbindung auf. Der Rahmen steuert nur den Wechsel.
             } else if (Object.hasOwn(duelle, o.key)) {
               duell(o, w, s);
-            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "minigolf") {
+            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "versteck" || o.key === "minigolf") {
               if (initial === "spiele-duell" && w.MiniSound?.bus) {
                 w.MiniSound.bus.music = 0;
                 w.MiniSound.bus.mix();
@@ -673,7 +674,7 @@
       o.frame.inert = false;
       o.frame.style.opacity = "1";
       o.frame.style.pointerEvents = "auto";
-      document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital" || game === "minigolf") ? " · Duell" : " · Koop");
+      document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital" || game === "versteck" || game === "minigolf") ? " · Duell" : " · Koop");
       root.classList.toggle("mini", minis.has(game));
       tabZeigen();
       dialog.close();

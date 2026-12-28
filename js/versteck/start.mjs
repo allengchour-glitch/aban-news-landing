@@ -1,0 +1,887 @@
+import { wechsel } from "./wechsel.mjs";
+import {
+  neu,
+  person,
+  start,
+  aktion,
+  tick,
+  weg,
+  welten,
+  dinge,
+  karte,
+  abstand,
+  garten,
+  punkte,
+} from "./runde.mjs";
+import { grafik } from "./bild.mjs";
+import { netz, zufall } from "./netz.mjs";
+const $ = (id) => document.getElementById(id),
+  dialog = document.querySelector("dialog"),
+  ui = $("inhalt");
+const duo = window !== parent && new URLSearchParams(location.search).get("duo") === "1";
+function lesen(k) {
+  try {
+    return JSON.parse(localStorage.getItem(k));
+  } catch {
+    return null;
+  }
+}
+function speichern(k, v) {
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch {}
+}
+const profil = lesen("abanProfile"),
+  ich = profil?.liste?.find((p) => p.id === profil.aktiv);
+const key = "insel3d." + (ich?.id || "gast"),
+  look = lesen(key) || {
+    name: ich?.name || "Fuchs " + Math.ceil(Math.random() * 999),
+    farbe: 0,
+    hut: 0,
+    freunde: [],
+    haus: 0,
+  };
+const bild = grafik($("welt")),
+  steuer = new Map(),
+  letzte = new Map(),
+  bots = new Map(),
+  tasten = new Set(),
+  chat = [];
+let s = neu(),
+  feld = karte(0),
+  id = "host",
+  host = true,
+  modus = "titel",
+  code = "",
+  netzwerk,
+  kanal,
+  mikro = false,
+  ton = true,
+  tonraum,
+  stand = 0,
+  toastZeit,
+  alt = "",
+  joystick = [0, 0],
+  aktionZeit = 0,
+  letzterChat = 0;
+const spieler = (k) => s.spieler.find((p) => p.id === k),
+  ichJetzt = () => spieler(id);
+const figur = (k) => person(k, look.name, look.farbe, look.hut);
+s.spieler.push(figur(id));
+function info(t, ms = 3200) {
+  $("toast").textContent = t;
+  clearTimeout(toastZeit);
+  toastZeit = setTimeout(() => ($("toast").textContent = ""), ms);
+}
+function knopf(t, f, g = false) {
+  const b = document.createElement("button");
+  b.textContent = t;
+  b.onclick = f;
+  if (g) b.className = "gold";
+  return b;
+}
+function text(t) {
+  const p = document.createElement("p");
+  p.textContent = t;
+  return p;
+}
+function reihe(...k) {
+  const el = document.createElement("div");
+  el.className = "reihe";
+  el.append(...k);
+  return el;
+}
+function liste(werte, i, name) {
+  const el = document.createElement("select");
+  el.setAttribute("aria-label", name);
+  werte.forEach((w, j) => el.add(new Option(w, j)));
+  el.selectedIndex = i;
+  return el;
+}
+function fenster(t, ...teile) {
+  dialog.querySelector("h2").textContent = t;
+  ui.replaceChildren(...teile);
+  if (!dialog.open) dialog.showModal();
+  ruhe();
+}
+function ruhe() {
+  joystick = [0, 0];
+  tasten.clear();
+  $("pad").firstChild.style.transform = "";
+  steuer.set(id, [0, 0]);
+}
+document.addEventListener("pointerdown", () => {
+  try {
+    tonraum ??= new AudioContext();
+    if (tonraum.state === "suspended") tonraum.resume();
+  } catch {}
+});
+function klang(a) {
+  if (!tonraum || !ton) return;
+  const noten = {
+    pfiff: [900, 1300, 1000],
+    treffer: [420, 610, 880],
+    fang: [164, 92],
+    scan: [370, 370, 740],
+    tanz: [392, 494, 587, 784],
+    geist: [700, 430, 340],
+    tunnel: [190, 400, 800],
+  }[a] || [470, 640];
+  noten.forEach((n, i) => {
+    const o = tonraum.createOscillator(),
+      v = tonraum.createGain(),
+      t = tonraum.currentTime + i * 0.105;
+    o.type = a === "pfiff" ? "sine" : "triangle";
+    o.frequency.setValueAtTime(n, t);
+    o.frequency.exponentialRampToValueAtTime(n * 1.17, t + 0.11);
+    v.gain.setValueAtTime(0.0001, t);
+    v.gain.exponentialRampToValueAtTime(0.105, t + 0.012);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    o.connect(v).connect(tonraum.destination);
+    o.start(t);
+    o.stop(t + 0.24);
+  });
+}
+function betreten(m) {
+  modus = m;
+  $("titel").hidden = m !== "titel";
+  $("spiel").hidden = m === "titel";
+  dialog.close();
+  alt = "";
+  stand = 0;
+  ruhe();
+}
+function daten() {
+  return { name: look.name, farbe: look.farbe, hut: look.hut, haus: look.haus, mikro };
+}
+function sende(m) {
+  if (kanal) {
+    if (kanal.status === "connected") kanal.send(m);
+  } else netzwerk?.senden(m);
+}
+function eingabe(a) {
+  if (host) aktion(s, ichJetzt(), a, feld);
+  else sende({ a });
+}
+function melden() {
+  sende({ an: daten() });
+}
+function einstellen(p, q) {
+  p.name = String(q.name || "Gast").slice(0, 16);
+  p.farbe = Number.isInteger(q.farbe) && q.farbe >= 0 && q.farbe < 6 ? q.farbe : 0;
+  p.hut = [0, 1, 2].includes(q.hut) ? q.hut : 0;
+  p.haus = [0, 1, 2].includes(q.haus) ? q.haus : 0;
+  p.mikro = q.mikro === true;
+}
+dialog.addEventListener("close", () => {
+  if (!dialog.open) ui.replaceChildren();
+});
+function zeile(m) {
+  chat.push(m);
+  if (chat.length > 40) chat.shift();
+  if ($("verlauf")) {
+    const el = $("verlauf");
+    el.append(text(m));
+    el.scrollTop = el.scrollHeight;
+  } else if (!dialog.open) info(m);
+}
+function schreiben(p, t) {
+  const m = p.name + " · " + t.slice(0, 96);
+  zeile(m);
+  sende({ zeile: m });
+}
+const mix = wechsel(
+  () => host,
+  () => id,
+  () => netzwerk,
+  () => {
+    s.mix = null;
+    mix.anzeigen(null);
+    ruhe();
+    alt = "";
+  },
+);
+function minispiele() {
+  if (duo) {
+    dialog.close();
+    parent.KoopRaum.auswahl(true);
+    return;
+  }
+  const da = s.spieler.filter((p) => p.dabei).map((p) => p.id),
+    auswahl = liste(
+      window.MixCatalog.map((e) => e.n),
+      0,
+      "Minispiel",
+    );
+  if (da.length % 2) {
+    fenster(
+      "Zweierteams",
+      text("Für die Duelle braucht ihr eine gerade Spielerzahl. Lade noch jemanden ein."),
+      knopf("Einladen", teilen, true),
+    );
+    return;
+  }
+  fenster(
+    "Minispiele",
+    text("Ihr spielt paarweise. Mit „Platz“ kommt die Gruppe wieder zusammen."),
+    auswahl,
+    knopf(
+      "Zusammen wechseln",
+      () => {
+        dialog.close();
+        ruhe();
+        s.mix = { key: window.MixCatalog[auswahl.selectedIndex].s, id: Date.now(), paar: da };
+        mix.anzeigen(s.mix);
+      },
+      true,
+    ),
+  );
+}
+function empfang(von, m) {
+  if (!m || typeof m !== "object") return;
+  if (!host) {
+    if (m.voll) {
+      netzwerk.ende();
+      netzwerk = null;
+      info("Dieser Raum ist voll.", 10000);
+      return;
+    }
+    if (m.spiel) {
+      mix.lesen(m);
+      return;
+    }
+    if (m.zeile) {
+      zeile(String(m.zeile).slice(0, 120));
+      return;
+    }
+    if (!m.stand || !Array.isArray(m.stand.spieler) || m.stand.spieler.length > 12 || !welten[m.stand.welt])
+      return;
+    const vorher = s.phase;
+    s = m.stand;
+    if (!ichJetzt()) {
+      melden();
+      return;
+    }
+    if (netzwerk) mix.anzeigen(s.mix);
+    if (vorher !== s.phase) {
+      dialog.close();
+      ruhe();
+      alt = "";
+    }
+    return;
+  }
+  let p = spieler(von);
+  if (m.an && typeof m.an === "object") {
+    if (!p) {
+      if (s.spieler.length >= 12) {
+        netzwerk?.an(von, { voll: true });
+        return;
+      }
+      p = person(von, "Gast");
+      p.aus = s.phase === "jagd";
+      if (s.phase === "verstecken") p.form = welten[s.welt][5][s.spieler.length % 4];
+      const index = s.spieler.length;
+      if (s.phase === "platz") {
+        p.x = (index % 5) - 2;
+        p.z = 3 * Math.floor(index / 5);
+      } else [p.x, p.z] = punkte[index];
+      s.spieler.push(p);
+      info(String(m.an.name).slice(0, 16) + " ist da");
+      alt = "";
+    }
+    einstellen(p, m.an);
+    p.dabei = true;
+    return;
+  }
+  if (!p || !p.dabei) return;
+  if (s.mix && s.mix.paar.includes(von)) {
+    if (m.ende === s.mix.id) {
+      s.mix = null;
+      mix.anzeigen(null);
+      ruhe();
+      alt = "";
+    } else if (m.spiel === s.mix.id) mix.weiter(von, m);
+    return;
+  }
+  if (Array.isArray(m.v) && m.v.length === 2 && m.v.every((x) => Number.isFinite(x) && Math.abs(x) <= 1))
+    steuer.set(von, m.v);
+  if (typeof m.a === "string") aktion(s, p, m.a, feld);
+  if (typeof m.chat === "string" && Date.now() - (letzte.get(von) || 0) > 850) {
+    letzte.set(von, Date.now());
+    schreiben(p, m.chat);
+  }
+}
+function abgang(k) {
+  const p = spieler(k);
+  if (!p) return;
+  if (s.mix) {
+    s.mix = null;
+    mix.anzeigen(null);
+    alt = "";
+  }
+  p.dabei = false;
+  p.mikro = false;
+  steuer.delete(k);
+  info(p.name + " hat die Verbindung verloren");
+  setTimeout(() => {
+    if (!p.dabei && spieler(k) === p) {
+      s.spieler = s.spieler.filter((q) => q !== p);
+      letzte.delete(k);
+    }
+  }, 60000);
+}
+function ort(n) {
+  s.welt = n;
+  feld = karte(n);
+  alt = "";
+}
+function platz(haus = null) {
+  dialog.close();
+  s.phase = "platz";
+  s.sucher = null;
+  s.haus = haus;
+  s.effekte = [];
+  ort(haus ? 0 : 6);
+  s.spieler.forEach((p, i) =>
+    Object.assign(p, {
+      x: (i % 5) - 2,
+      z: 3 * Math.floor(i / 5),
+      aus: false,
+      form: 0,
+      schutz: 0,
+      scan: 0,
+      cd: {},
+    }),
+  );
+  ruhe();
+}
+function gruppe(raum) {
+  host = !raum;
+  code = raum || zufall();
+  id = host ? "host" : "wartet";
+  s = neu();
+  if (host) s.spieler.push(figur(id));
+  betreten("gruppe");
+  platz();
+  info("Öffne Treffpunkt …", 12000);
+  netzwerk = netz(code, host, empfang, abgang, (m) => {
+    if (m === "bereit") {
+      info("Dein Treffpunkt ist offen");
+      teilen();
+    } else if (m === "da") {
+      id = netzwerk.id;
+      melden();
+      info("Verbunden");
+    } else info(m, 7000);
+  });
+}
+function teilen() {
+  const link = location.origin + "/versteck#" + code;
+  const feld = document.createElement("input");
+  feld.readOnly = true;
+  feld.value = link;
+  feld.setAttribute("aria-label", "Einladungslink");
+  feld.onclick = () => feld.select();
+  const kopie = knopf("Link kopieren", async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      kopie.textContent = "Kopiert ✓";
+    } catch {
+      feld.select();
+      kopie.textContent = "Link markieren und kopieren";
+    }
+  });
+  fenster(
+    "Freunde einladen",
+    text("Bis zu 12 Personen. Wer den Link hat, kann beitreten. Lass als Gastgeber den Raum geöffnet."),
+    feld,
+    kopie,
+    ...(navigator.share
+      ? [
+          knopf(
+            "Link teilen",
+            () => navigator.share({ title: "Versteck dich 3D", url: link }).catch(() => {}),
+            true,
+          ),
+        ]
+      : []),
+    knopf("Zum Stadtplatz", () => dialog.close()),
+  );
+}
+window.KoopStart = (w) => {
+  kanal = w;
+  host = w.role === "host";
+  id = host ? "host" : "gast";
+  s = neu();
+  if (host) s.spieler.push(figur(id));
+  if (host) einstellen(ichJetzt(), daten());
+  betreten("duo");
+  platz();
+  w.onMessage((m) => empfang(host ? "gast" : "host", m));
+  w.onStatus((st) => {
+    if (st === "connected") {
+      if (!host) melden();
+      info("Verbunden");
+    } else {
+      ruhe();
+      info("Verbinde erneut …");
+    }
+  });
+  if (!host) melden();
+};
+function anziehen() {
+  const name = document.createElement("input");
+  name.value = look.name;
+  name.maxLength = 16;
+  name.setAttribute("aria-label", "Spielname");
+  const farbe = liste(["Türkis", "Koralle", "Flieder", "Honig", "Limette", "Himbeere"], look.farbe, "Kleidung"),
+    hut = liste(["Schirmmütze", "Hasenohren", "Krone"], look.hut, "Kopfschmuck");
+  const haus = liste(["Sonnenloft", "Rosensuite", "Meeresblick"], look.haus, "Wohnung");
+  fenster(
+    "Mein Look",
+    name,
+    farbe,
+    hut,
+    text("Meine Wohnung"),
+    haus,
+    knopf(
+      "Speichern",
+      () => {
+        Object.assign(look, {
+          name: name.value.trim() || look.name,
+          farbe: farbe.selectedIndex,
+          hut: hut.selectedIndex,
+          haus: haus.selectedIndex,
+        });
+        speichern(key, look);
+        if (host) einstellen(ichJetzt(), daten());
+        else melden();
+        dialog.close();
+      },
+      true,
+    ),
+  );
+}
+function auswahl(solo = false) {
+  const welt = liste(
+    welten.map((w) => w[0] + " · " + w[6]),
+    solo ? 0 : s.welt,
+    "Schauplatz",
+  );
+  const art = liste(["Eine Runde", "Turnier · 3 Runden"], 0, "Spiellänge");
+  const rolle = liste(["Ich suche", "Ich verstecke mich"], 0, "Rolle");
+  fenster(
+    "Neue Runde",
+    welt,
+    art,
+    ...(solo ? [rolle] : []),
+    text("15 Sekunden zum Verstecken. Danach hat der Sucher 85 Sekunden. Im Turnier wechselt die Rolle."),
+    knopf(
+      "Los geht’s",
+      () => {
+        if (solo) {
+          s = neu();
+          s.spieler.push(figur(id));
+          bots.clear();
+          for (let i = 1; i <= 4; i++) {
+            const p = person("bot" + i, ["", "Pip", "Nova", "Kiki", "Milo"][i], i, i % 3);
+            bots.set(p.id, {});
+            s.spieler.push(p);
+          }
+          if (rolle.selectedIndex) s.spieler.push(s.spieler.shift());
+          betreten("solo");
+        }
+        if (s.spieler.filter((p) => p.dabei).length < 2) {
+          fenster(
+            "Noch allein",
+            text("Warte auf einen Mitspieler."),
+            knopf("Zurück", () => dialog.close()),
+          );
+          return;
+        }
+        runde(welt.selectedIndex, art.selectedIndex ? 3 : 1, false);
+      },
+      true,
+    ),
+  );
+}
+function runde(n, max, weiter) {
+  dialog.close();
+  ruhe();
+  ort(n);
+  start(s, n, max, weiter);
+  stand = 0;
+  for (const k of bots.keys()) bots.set(k, {});
+}
+function ende() {
+  const weiter = s.nr < s.max;
+  fenster(
+    weiter ? "Zwischenstand" : s.sieg,
+    ...(s.max > 1 ? [text("Turnier · Runde " + s.nr + " von " + s.max)] : []),
+    ...[...s.spieler].sort((a, b) => b.punkte - a.punkte).map((p) => text(p.name + " · " + p.punkte + " P.")),
+    ...(host
+      ? [knopf(weiter ? "Nächste Runde" : "Revanche", () => runde((s.welt + 1) % 7, s.max, weiter), true)]
+      : [text("Warte auf den Gastgeber …")]),
+    ...(host && modus !== "solo" ? [knopf("Zum Stadtplatz", () => platz())] : []),
+    knopf("Spielauswahl", heim),
+  );
+}
+function schreibenFenster() {
+  const verlauf = document.createElement("div");
+  verlauf.id = "verlauf";
+  verlauf.append(...chat.map(text));
+  const el = document.createElement("input");
+  el.placeholder = "Nachricht im Raum";
+  el.maxLength = 96;
+  function los() {
+    const t = el.value.trim();
+    if (!t || Date.now() - letzterChat < 900) return;
+    letzterChat = Date.now();
+    if (host) schreiben(ichJetzt(), t);
+    else sende({ chat: t });
+    el.value = "";
+  }
+  el.onkeydown = (e) => {
+    if (e.key === "Enter") los();
+  };
+  fenster(
+    "Raumchat",
+    verlauf,
+    el,
+    knopf("Senden", los, true),
+    ...(netzwerk
+      ? [
+          knopf(mikro ? "Mikro ausschalten" : "Sprachchat starten", async () => {
+            try {
+              mikro = await netzwerk.mikro();
+              if (host) ichJetzt().mikro = mikro;
+              else melden();
+              schreibenFenster();
+            } catch {
+              ui.append(text("Kein Mikrofonzugriff. Du kannst weiter schreiben."));
+            }
+          }),
+        ]
+      : []),
+  );
+  verlauf.scrollTop = verlauf.scrollHeight;
+}
+function freunde() {
+  fenster(
+    "Meine Gruppe",
+    ...s.spieler
+      .filter((p) => p.dabei)
+      .map((p) =>
+        knopf((look.freunde.includes(p.name) ? "★ " : "☆ ") + p.name + (p.mikro ? " · Mikro an" : ""), () => {
+          look.freunde = look.freunde.includes(p.name)
+            ? look.freunde.filter((n) => n !== p.name)
+            : [...look.freunde, p.name];
+          speichern(key, look);
+          freunde();
+        }),
+      ),
+    text("Auf diesem Gerät gemerkte Namen · " + (look.freunde.join(", ") || "Keine")),
+    ...(host && s.phase === "platz"
+      ? s.spieler
+          .filter((p) => p.dabei)
+          .map((p) => knopf("Zu " + p.name + " nach Hause", () => platz({ name: p.name, stil: p.haus || 0 })))
+      : []),
+  );
+}
+function heim() {
+  if (duo) parent.postMessage("mini-back", location.origin);
+  else if (modus === "solo") location.replace("/versteck");
+  else location.assign("/spiele");
+}
+function menü() {
+  fenster(
+    "Versteck dich",
+    text(welten[s.welt][0] + " · " + welten[s.welt][6]),
+    text(
+      "Ziehe am Kreis oder nutze WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Die türkisfarbenen Schächte verbinden beide Seiten.",
+    ),
+    ...(modus === "gruppe" || modus === "duo"
+      ? [reihe(knopf("Chat", schreibenFenster), knopf("Gruppe", freunde))]
+      : []),
+    ...(modus === "gruppe" ? [knopf("Link teilen", teilen)] : []),
+    ...(modus !== "solo" ? [knopf("Mein Look", anziehen)] : []),
+    knopf(ton ? "Ton ausschalten" : "Ton einschalten", () => {
+      ton = !ton;
+      dialog.close();
+    }),
+    ...(host && s.phase !== "platz" && modus !== "solo"
+      ? [knopf("Runde beenden und zurück zum Platz", () => platz())]
+      : []),
+    knopf("Zur Spielauswahl", heim),
+    knopf("Weiter", () => dialog.close(), true),
+  );
+}
+$("mehr").onclick = menü;
+$("heim").onclick = heim;
+$("solo").onclick = () => auswahl(true);
+$("kleid").onclick = anziehen;
+$("gruppe").onclick = () =>
+  fenster(
+    "Zusammen spielen",
+    knopf("Gruppe erstellen", () => gruppe(), true),
+    text("2 bis 12 Personen über einen privaten Link. Im Raum könnt ihr schreiben und sprechen."),
+    knopf("Über Arcade einladen", () => location.assign("/spiele?einladen=versteck")),
+    text("Zu zweit mit Profil und schnellem Spielwechsel."),
+  );
+const pad = $("pad");
+let finger;
+function lenken(e) {
+  if (e.pointerId !== finger) return;
+  const b = pad.getBoundingClientRect(),
+    x = e.clientX - b.left - b.width / 2,
+    z = e.clientY - b.top - b.height / 2,
+    l = Math.max(Math.hypot(x, z), b.width * 0.29);
+  joystick = [x / l, z / l];
+  pad.firstChild.style.transform =
+    "translate(" + joystick[0] * b.width * 0.27 + "px," + joystick[1] * b.width * 0.27 + "px)";
+}
+pad.onpointerdown = (e) => {
+  finger = e.pointerId;
+  pad.setPointerCapture(finger);
+  lenken(e);
+};
+pad.onpointermove = lenken;
+pad.onlostpointercapture = (e) => {
+  if (e.pointerId === finger) {
+    finger = null;
+    ruhe();
+  }
+};
+addEventListener("keydown", (e) => {
+  if (dialog.open || modus === "titel") return;
+  tasten.add(e.code);
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    eingabe(s.sucher === id ? "fang" : "wechsel");
+  }
+});
+addEventListener("keyup", (e) => tasten.delete(e.code));
+addEventListener("blur", ruhe);
+function richtung() {
+  const hat = (a, b) => Number(tasten.has(a) || tasten.has(b));
+  return [
+    hat("ArrowRight", "KeyD") - hat("ArrowLeft", "KeyA") || joystick[0],
+    hat("ArrowDown", "KeyS") - hat("ArrowUp", "KeyW") || joystick[1],
+  ];
+}
+function botzug() {
+  const j = spieler(s.sucher);
+  if (!j || s.phase === "ende") return;
+  for (const [k, b] of bots) {
+    const p = spieler(k);
+    if (!p || p.aus) continue;
+    let q = b.ziel;
+    if (p === j) {
+      if (s.phase === "verstecken") continue;
+      const nahe = s.spieler
+        .filter((o) => o !== p && !o.aus && !o.schutz)
+        .sort((a, b) => abstand(p, a) - abstand(p, b))[0];
+      if (!nahe) continue;
+      if (abstand(p, nahe) < 1.38 && feld.blick(p, nahe)) {
+        aktion(s, p, "fang", feld);
+        continue;
+      }
+      if (s.zeit < 23 || (abstand(p, nahe) < 4 && feld.blick(p, nahe) && Math.random() < 0.33))
+        b.ziel = q = nahe;
+      if (q?.aus || q?.schutz) q = null;
+    } else if (s.phase === "jagd" && abstand(p, j) > 2.6) {
+      steuer.set(k, [0, 0]);
+      if (Math.random() < 0.013) aktion(s, p, "pfiff", feld);
+      continue;
+    }
+    if (!q || abstand(p, q) < 0.55 || Math.random() < 0.026) {
+      const [x, z] = punkte[Math.floor(Math.random() * punkte.length)];
+      q = b.ziel = { x, z };
+    }
+    const [x, z] = weg(feld, p, q),
+      dx = x - p.x,
+      dz = z - p.z,
+      l = Math.max(0.26, Math.hypot(dx, dz));
+    steuer.set(k, [(dx / l) * 0.62, (dz / l) * 0.62]);
+  }
+}
+let fase = "",
+  klangId = 0,
+  vorher = performance.now(),
+  pause = 0;
+function hud() {
+  const p = ichJetzt(),
+    sucht = s.sucher === id,
+    platzModus = s.phase === "platz";
+  if (modus === "titel") {
+    $("status").textContent = "";
+    return;
+  }
+  if (!p) {
+    $("status").textContent = "Verbinde …";
+    return;
+  }
+  const da = s.spieler.filter((q) => q.dabei);
+  if (fase !== s.phase + s.nr) {
+    fase = s.phase + s.nr;
+    klangId = 0;
+    if (s.phase === "ende") ende();
+    if (p.aus && s.phase === "jagd") info("Du schaust bis zur nächsten Runde zu.");
+    if (s.phase === "verstecken")
+      info(
+        welten[s.welt][0] +
+          " · " +
+          (sucht ? "Präge dir die Gegenstände ein." : "Finde ein Versteck und bleib stehen."),
+        4200,
+      );
+    if (s.phase === "jagd" && !p.aus)
+      info(sucht ? "Geh nah heran und tippe auf Fangen!" : "Der Sucher ist unterwegs!");
+  }
+  for (const e of s.effekte)
+    if (e.uid > klangId) {
+      klangId = e.uid;
+      klang(e.a);
+      if (e.a === "treffer") info("Erwischt!", 950);
+      if (e.a === "pfiff" && sucht)
+        info("Pfiff " + (e.x < p.x ? "links" : "rechts") + " " + (e.z < p.z ? "oben" : "unten"), 1250);
+    }
+  const wartet = sucht && s.phase === "verstecken",
+    tor = garten.some((t) => abstand(t, p) < 1.25);
+  const label = platzModus
+    ? (s.haus ? "Bei " + s.haus.name : "Stadtplatz") + " · " + da.length
+    : s.phase === "ende"
+      ? s.sieg
+      : (p.aus ? "Zuschauen" : wartet ? "Warte" : sucht ? "Suche" : p.schutz ? "Unsichtbar" : dinge[p.form]) +
+        " · " +
+        Math.ceil(s.zeit) +
+        " s";
+  if ($("status").textContent !== label) $("status").textContent = label;
+  const sign = [s.phase, p.aus, sucht, tor, host, da.length, !!s.haus].join();
+  if (sign !== alt) {
+    alt = sign;
+    const liste = [];
+    const add = (a, t, g = false) => {
+      const b = knopf(t, () => eingabe(a), g);
+      b.dataset.a = a;
+      b.dataset.t = t;
+      liste.push(b);
+    };
+    if (s.phase === "ende") liste.push(knopf("Ergebnis", ende, true));
+    else if (platzModus) {
+      if ((host || duo) && da.length > 1) liste.push(knopf("Minispiele", minispiele));
+      if (host) liste.push(knopf("Runde starten", () => auswahl(), true));
+      else if (!s.haus) liste.push(knopf("Gruppe", freunde));
+      if (modus === "gruppe") liste.push(knopf("Einladen", teilen));
+      liste.push(knopf("Chat", schreibenFenster));
+      add("tanz", "Tanz");
+      if (host && s.haus) liste.push(knopf("Stadtplatz", () => platz()));
+    } else if (!p.aus && !wartet) {
+      if (sucht) {
+        add("fang", "Fangen", true);
+        add("scan", "Wärmebild");
+      } else {
+        add("wechsel", "Wechseln", true);
+        add("pfiff", "Pfeifen");
+        add("geist", "Tarnen");
+        add("tanz", "Tanz");
+      }
+      if (tor) add("tunnel", "Schacht");
+    }
+    $("aktionen").replaceChildren(...liste);
+    pad.style.visibility = p.aus || wartet || s.phase === "ende" ? "hidden" : "visible";
+  }
+  for (const b of $("aktionen").querySelectorAll("[data-a]")) {
+    const cd = Math.ceil(p.cd[b.dataset.a] || 0);
+    b.disabled = cd > 0;
+    const t = b.dataset.t + (cd ? " " + cd : "");
+    if (b.textContent !== t) b.textContent = t;
+  }
+}
+const namen = new Map();
+function nameZeigen(p, x, y, entfernung) {
+  let el = namen.get(p.id);
+  if (!el) {
+    el = document.createElement("span");
+    namen.set(p.id, el);
+    $("namen").append(el);
+  }
+  el.hidden = false;
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+  const t = entfernung ? "🔥 " + entfernung : p.tanz ? "♫" : s.phase === "platz" ? p.name : "🔥";
+  if (el.textContent !== t) el.textContent = t;
+}
+function läuft() {
+  return !(
+    host &&
+    modus !== "solo" &&
+    s.phase !== "platz" &&
+    s.phase !== "ende" &&
+    s.spieler.some((p) => !p.dabei && !p.aus)
+  );
+}
+function frame(t) {
+  const dt = Math.min(0.5, (t - vorher) / 1000);
+  vorher = t;
+  if (mix.aktiv) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  if (host && modus !== "titel" && läuft() && (!kanal || kanal.status === "connected")) {
+    steuer.set(id, richtung());
+    if (modus === "solo" && t - aktionZeit > 135) {
+      botzug();
+      aktionZeit = t;
+    }
+    for (let d = dt; d > 0; d -= 0.025) tick(s, feld, steuer, Math.min(0.025, d));
+  }
+  for (const el of namen.values()) el.hidden = true;
+  bild(s, id, t / 1000, modus === "titel", nameZeigen);
+  if (t - pause > 80) {
+    hud();
+    pause = t;
+  }
+  requestAnimationFrame(frame);
+}
+setInterval(() => {
+  if (!netzwerk && !kanal) return;
+  if (host) {
+    if (netzwerk) s.stimme = netzwerk.id;
+    if (!läuft() && Date.now() - stand > 3500) {
+      info("Warte auf Rückkehr …");
+      stand = Date.now();
+    }
+    if (s.mix) mix.anzeigen(s.mix);
+    sende({ stand: s });
+  } else if (!ichJetzt()) {
+    if (kanal?.status === "connected" || netzwerk?.offen) melden();
+  } else sende({ v: richtung() });
+  if (netzwerk && mikro)
+    netzwerk.sprechen(
+      s.spieler
+        .filter((p) => p.mikro && p.dabei && p.id !== id)
+        .map((p) => (p.id === "host" ? s.stimme : p.id))
+        .filter(Boolean),
+    );
+}, 80);
+document.addEventListener("visibilitychange", () => {
+  vorher = performance.now();
+  ruhe();
+  if (document.hidden && mikro) {
+    netzwerk.mikro();
+    mikro = false;
+    if (host) ichJetzt().mikro = false;
+    else melden();
+  }
+  if (!host) {
+    sende({ v: [0, 0] });
+    if (!document.hidden) melden();
+  }
+});
+addEventListener("pagehide", (e) => {
+  if (!e.persisted) netzwerk?.ende();
+});
+if (!duo && /^#[a-f0-9]{32}$/.test(location.hash)) gruppe(location.hash.slice(1));
+else if (!duo) betreten("titel");
+else $("status").textContent = "Warte auf den Raum …";
+requestAnimationFrame(frame);
