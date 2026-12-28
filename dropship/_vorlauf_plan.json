@@ -686,10 +686,10 @@
   "karussell-20270104T2015": {
    "basis_utc": "2027-01-04T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (00:42 UTC)",
-   "letzter_versuch": "2026-12-28T00:42:03Z",
+   "grund": "Vorrat leer (00:57 UTC)",
+   "letzter_versuch": "2026-12-28T00:57:31Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-28T00:42:03Z",
+   "reserviert_um": "2026-12-28T00:57:31Z",
    "status": "offen",
    "termin_utc": "2027-01-04T20:15:00Z",
    "versuche": 0
@@ -3472,16 +3472,16 @@
   "reel_igfb-20270102T1715": {
    "basis_utc": "2027-01-02T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (00:42 UTC)",
+   "grund": "Vorrat leer (00:57 UTC)",
    "handle": "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936",
    "handles": [
     "pid:16826243383687",
     "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm",
     "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936"
    ],
-   "letzter_versuch": "2026-12-28T00:41:51Z",
+   "letzter_versuch": "2026-12-28T00:57:19Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-28T00:41:51Z",
+   "reserviert_um": "2026-12-28T00:57:19Z",
    "status": "offen",
    "termin_utc": "2027-01-02T17:15:00Z",
    "versuche": 0
@@ -6220,6 +6220,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-28T00:42:13Z",
+ "stand": "2026-12-28T00:57:40Z",
  "version": 1
 }
