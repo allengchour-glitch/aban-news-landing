@@ -1,0 +1,1062 @@
+{
+ "sonnenbrillen-damen": {
+  "id": "gid://shopify/Collection/689167434113",
+  "handle": "sonnenbrillen-damen",
+  "title": "Sonnenbrillen Damen",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 390
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "damen-sonnenbrille"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "cat-eye"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "cat eye"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "oversized"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "schmetterling"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Schleier aus Seide mit Schmetterlingsdruck"
+    },
+    {
+     "title": "Nagelfeile in Schmetterlingsform · 11 Stück"
+    },
+    {
+     "title": "Babysandale mit Schmetterlingen für Mädchen"
+    },
+    {
+     "title": "Sandaletten mit Stilettoabsatz und Schmetterlingen"
+    },
+    {
+     "title": "Gartenstecker Set mit Katzen und Schmetterling"
+    },
+    {
+     "title": "Kurzarmhemd mit Schmetterlingsmuster für Herren"
+    },
+    {
+     "title": "Schwarzes Minikleid mit Schmetterling am Rücken"
+    },
+    {
+     "title": "Damen Sandalen mit spitzer Zehenpartie und Schmetterlings-Absatz"
+    },
+    {
+     "title": "Brosche Schmetterling aus vergoldetem Metall"
+    },
+    {
+     "title": "Retro-Brosche mit Schmetterling aus Emaille"
+    },
+    {
+     "title": "Goldfarbene Schmetterlingsbrosche mit Muster"
+    },
+    {
+     "title": "Ring mit Schmetterling aus Strass in Rosa und Lila"
+    },
+    {
+     "title": "Press-on-Nägel mit Schmetterling und Perlen · 10 Stück"
+    },
+    {
+     "title": "Solar-Gartenleuchte Schmetterling mit RGB-Licht"
+    }
+   ]
+  }
+ },
+ "licht-solar-aussen": {
+  "id": "gid://shopify/Collection/690626691457",
+  "handle": "licht-solar-aussen",
+  "title": "Solarleuchten & Aussenleuchten",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 138
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Solarlampe"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Solarleuchte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Solar-"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Aussenleuchte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Gartenleuchte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Wegleuchte"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Solarleuchte in Heissluftballon-Form zum Aufhängen"
+    },
+    {
+     "title": "Solar-Gartenleuchte Schmetterling mit RGB-Licht"
+    },
+    {
+     "title": "LED-Solarlampe mit Akku"
+    },
+    {
+     "title": "Solar-Lüfter fürs Autofenster"
+    },
+    {
+     "title": "Solar-Laderegler 12V/24V · 20A"
+    },
+    {
+     "title": "Solar-Hausnummernleuchte mit Erdspiess · 5 W"
+    },
+    {
+     "title": "Solar-LED-Lichterkette marokkanisch, wasserdicht"
+    },
+    {
+     "title": "Solar-Schneeflocken-Gartenleuchte mit Erdspiess"
+    },
+    {
+     "title": "Solar-Licht für Garten und Innenhof"
+    },
+    {
+     "title": "Wasserbehälter 20 L – Solar-Bademischung"
+    },
+    {
+     "title": "Solar-Licht für Camping – faltbare, wasserdichte Laterne"
+    },
+    {
+     "title": "Solar-Tischlampe für Aussenbereiche"
+    },
+    {
+     "title": "Solar-Wandlampe mit Bewegungssensor"
+    },
+    {
+     "title": "Solar Gartenleuchte zum Aufhängen"
+    }
+   ]
+  }
+ },
+ "spielzeug-musik": {
+  "id": "gid://shopify/Collection/688732897665",
+  "handle": "spielzeug-musik",
+  "title": "Musik-Spielzeug",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 87
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Trommel"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kinder-Gitarre"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Klavier"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Musik-"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Musik-Cat Metall-Desktop-Buchständer"
+    },
+    {
+     "title": "Futterspielzeug in Trommelform"
+    },
+    {
+     "title": "Notenmappe aus ABS für Klaviernoten"
+    },
+    {
+     "title": "Musik-Boxtrainer mit Zielscheibe"
+    },
+    {
+     "title": "Stirnband mit Bluetooth und Musik-Label"
+    },
+    {
+     "title": "Kleid mit Klaviermotiv, Midi-Länge"
+    },
+    {
+     "title": "Gemüseschneider mit 3 Edelstahl-Trommeln"
+    },
+    {
+     "title": "Musik-Spieluhr Weihnachtsbaum aus Bausteinen · 400–800 Teile"
+    },
+    {
+     "title": "Wanduhr mit Notenschlüssel und Klaviertasten"
+    },
+    {
+     "title": "Gemüseschneider Handtrommel"
+    },
+    {
+     "title": "Kalimba Daumenklavier 17-Töne"
+    },
+    {
+     "title": "Schutzabdeckung für elektronisches Klavier – wasserfest"
+    },
+    {
+     "title": "Licht-Musik-3D-Kuchen-Grusskarte"
+    },
+    {
+     "title": "Stiller Musik-Luftbefeuchter fürs Schlafzimmer"
+    }
+   ]
+  }
+ },
+ "bastel-diy": {
+  "id": "gid://shopify/Collection/688929997185",
+  "handle": "bastel-diy",
+  "title": "Basteln & DIY",
+  "sortOrder": "BEST_SELLING",
+  "productsCount": {
+   "count": 686
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Bastel"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "DIY"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Häkel"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Stick-Set"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Diamond Painting"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Nähset"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Gehäkelte Figur mit Weihnachtsmütze auf Holzsockel"
+    },
+    {
+     "title": "Nähset mit Garnrollen und Nähzubehör in Tasche"
+    },
+    {
+     "title": "Kurzarmhemd für Herren in Häkeloptik mit Kragen"
+    },
+    {
+     "title": "Herrenhemd mit Streifenmuster in Häkeloptik"
+    },
+    {
+     "title": "Kurzarm-Häkelhemd mit Knopfleiste für Herren"
+    },
+    {
+     "title": "Portables Button-Freundschaftsarmband DIY-Set"
+    },
+    {
+     "title": "Rosenstrauss-Decke aus Häkelblumen, rund"
+    },
+    {
+     "title": "Häkel-Strandkleid mit V-Ausschnitt"
+    },
+    {
+     "title": "Notizbuch für Diamond Painting, A5, 50 Seiten"
+    },
+    {
+     "title": "DIY 3D-Druckstift mit Federmechanismus"
+    },
+    {
+     "title": "Leuchtstift für Diamond Painting mit Licht"
+    },
+    {
+     "title": "DIY Puzzle-Bausatz aus ABS-Kunststoff"
+    },
+    {
+     "title": "Herz-Style Lipstick-Set"
+    },
+    {
+     "title": "DIY-Kissenhülle zum Knüpfen Panda · 43 × 43 cm"
+    }
+   ]
+  }
+ },
+ "speicher-datentraeger": {
+  "id": "gid://shopify/Collection/689713152385",
+  "handle": "speicher-datentraeger",
+  "title": "Speicher & Datenträger",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 233
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "ssd"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "usb-stick"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "speicherkarte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "sd-karte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "externe festplatte"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "USB-Stick in Blatt-Form mit Strassbesatz"
+    },
+    {
+     "title": "XPG SSD-Speicher mit Kühlkörper für Computer"
+    },
+    {
+     "title": "M.2 NVMe SSD-Gehäuse USB-C"
+    },
+    {
+     "title": "Reflektierender Hundeharnisch mit Stossdämpfung"
+    },
+    {
+     "title": "SD-Kartenleser USB 2.0 · 10 cm"
+    },
+    {
+     "title": "USB-C Adapter mit SD-Kartenleser"
+    },
+    {
+     "title": "Halsband mit Weissdornblüten-Muster"
+    },
+    {
+     "title": "Kingston A2000 NVMe SSD 500 GB"
+    },
+    {
+     "title": "Herrenschuhe Wanderschuhe mit Stossdämpfung"
+    },
+    {
+     "title": "4-in-1-USB-Stick für iPhone und Android"
+    },
+    {
+     "title": "Tragbare Flanell-Heissdecke Grau"
+    },
+    {
+     "title": "Schiessdecke Training 200x75 cm 1000D Nylon"
+    },
+    {
+     "title": "Mini Metall-USB-Stick 8 GB"
+    },
+    {
+     "title": "Adapterplatine M.2-SSD auf USB 3.1"
+    }
+   ]
+  }
+ },
+ "camping-schlafen": {
+  "id": "gid://shopify/Collection/689160520065",
+  "handle": "camping-schlafen",
+  "title": "Zelte & Schlafsäcke",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 242
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "zelt"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "schlafsack"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "isomatte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "feldbett"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "luftbett"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "schlafmatte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "campingmatte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "luftmatratze"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Babyschlafsack mit Zopfmuster und Knopfverschluss"
+    },
+    {
+     "title": "Campingbett mit Zeltaufsatz für Outdoor-Übernachtungen"
+    },
+    {
+     "title": "Winterschlafsack in Eiform"
+    },
+    {
+     "title": "Automatisches Campingzelt für 6 bis 8 Personen"
+    },
+    {
+     "title": "Outdoor-Schlafsack 190 x 75 cm"
+    },
+    {
+     "title": "Campingzelt für 2 Personen"
+    },
+    {
+     "title": "Camping-Schlafsack aus Baumwolle"
+    },
+    {
+     "title": "Campingzelt für 3–4 Personen – 200×280×120 cm"
+    },
+    {
+     "title": "Notfall-Schlafsack aus PE-Aluminiumfolie · 2er-Set"
+    },
+    {
+     "title": "Aufblasbare Doppel-Isomatte fürs Camping"
+    },
+    {
+     "title": "Katzenbett Zelt – halbgeschlossenes Plüschhaus"
+    },
+    {
+     "title": "Retro Herrenzelt-Hemd im chinesischen Stil"
+    },
+    {
+     "title": "Portabler Baumwoll-Babyschlafsack"
+    },
+    {
+     "title": "Automatikzelt für Camping · 245 x 150 x 105 cm"
+    }
+   ]
+  }
+ },
+ "spielzeug-schminkset": {
+  "id": "gid://shopify/Collection/688732930433",
+  "handle": "spielzeug-schminkset",
+  "title": "Kinder-Schminksets",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 78
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Schmink"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Schönheitsset"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Schminkkoffer mit Zubehör für Kinder"
+    },
+    {
+     "title": "Gesichtsreinigung zum Abschminken im Tiegel mit Spatel"
+    },
+    {
+     "title": "Schminkübungstafel für Augen-Make-up"
+    },
+    {
+     "title": "Magnetisches Schminkpinsel-Set 5-in-1"
+    },
+    {
+     "title": "LED-Schminkspiegel mit Metallrahmen"
+    },
+    {
+     "title": "Schminkpinsel-Set · 32 Stück"
+    },
+    {
+     "title": "5-in-1 Schminkpinsel-Set mit Schutzhülle"
+    },
+    {
+     "title": "Klappbarer Schminkspiegel mit LED, doppelseitig, 10-fach Vergrösserung"
+    },
+    {
+     "title": "Runder Schminkspiegel 30 cm – Aufladbar"
+    },
+    {
+     "title": "Faltbarer LED-Schminkspiegel mit einstellbarer Beleuchtung"
+    },
+    {
+     "title": "Dreiteiliger Schminkspiegel mit LED-Beleuchtung"
+    },
+    {
+     "title": "Schmuckkästchen mit Schminkspiegel, 2 kg"
+    },
+    {
+     "title": "Kinderschmink-Set in Box mit Tasche"
+    },
+    {
+     "title": "Waschbare Abschminkpads aus Bambusfaser · 8 cm · 50 Stück"
+    }
+   ]
+  }
+ },
+ "garten-deko-outdoor": {
+  "id": "gid://shopify/Collection/689160454529",
+  "handle": "garten-deko-outdoor",
+  "title": "Gartendeko",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 65
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "gartenfigur"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "gartendeko"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "vogelhaus"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "windspiel"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "dekofigur"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "gartenstecker"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "gartenzwerg"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "deko-figur"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Gartenstecker Set mit Katzen und Schmetterling"
+    },
+    {
+     "title": "Dekofigur Maus als Matrose in Tasse mit Segel"
+    },
+    {
+     "title": "Pferd-Dekofigur aus Keramik, goldfarben"
+    },
+    {
+     "title": "Dekofigur Gorilla aus Kunstharz"
+    },
+    {
+     "title": "Segelschiff-Dekofigur aus Harz"
+    },
+    {
+     "title": "Dekofigur Skelett mit Banjo"
+    },
+    {
+     "title": "Schwan-Dekofigur aus weissem Porzellan"
+    },
+    {
+     "title": "Dekofigur Bulldogge aus Harz"
+    },
+    {
+     "title": "Dekofigur Tiger aus glasiertem Keramik"
+    },
+    {
+     "title": "Dekofigur: drei Elefanten auf einem Ast"
+    },
+    {
+     "title": "Dekofigur aus Kunstharz · 30 cm"
+    },
+    {
+     "title": "Halloween-Dekofigur Fledermaus-Wichtel"
+    },
+    {
+     "title": "Gartenstecker aus Metall zur Weihnachtsdekoration"
+    },
+    {
+     "title": "Nordische Deko-Figur"
+    }
+   ]
+  }
+ },
+ "sub-trinkflaschen": {
+  "id": "gid://shopify/Collection/688564404609",
+  "handle": "sub-trinkflaschen",
+  "title": "Trinkflaschen & Thermo",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 366
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Trinkflasche"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermosflasche"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermoskanne"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermosbecher"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermobecher"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermobeker"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermowasserflasche"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermoswasserflasche"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermos-Lunchbox"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermos-Flaschenwärmer"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermosflaschen"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Isolier"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Trinkflasche für Hunde mit integriertem Napf"
+    },
+    {
+     "title": "Trinkflasche mit Napf für Haustiere, höhenverstellbar"
+    },
+    {
+     "title": "Isolierflasche mit digitaler Temperaturanzeige"
+    },
+    {
+     "title": "Grosse Sport-Trinkflasche mit Zeitmarkierung"
+    },
+    {
+     "title": "Trinkflasche mit strukturierter Hülle und Trinkhalm"
+    },
+    {
+     "title": "Isolierbecher mit Strohhalm und Tragegriff"
+    },
+    {
+     "title": "Trinkflasche mit Trageschlaufe und Klappdeckel aus Tritan"
+    },
+    {
+     "title": "Isolierflasche mit Temperaturanzeige und Teesieb"
+    },
+    {
+     "title": "Trinkflasche mit Trinkhalm und Klappverschluss"
+    },
+    {
+     "title": "Trinkflasche aus Glas mit Silikonhülle"
+    },
+    {
+     "title": "Isolierflasche mit Trinkhalm und Klappverschluss"
+    },
+    {
+     "title": "Trinkflasche mit Trinkhalm und Tragegriff"
+    },
+    {
+     "title": "Trinkflasche mit integriertem Handyfach für Sport"
+    },
+    {
+     "title": "Isolierbecher mit Tragegriff aus Edelstahl"
+    }
+   ]
+  }
+ },
+ "kaffee-ecke": {
+  "id": "gid://shopify/Collection/689884168577",
+  "handle": "kaffee-ecke",
+  "title": "Kaffee-Ecke",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 255
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kaffeemaschine"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kaffeebereiter"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Espresso"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kaffeekapsel"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kaffeebohne"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kaffeemühle"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kaffeemuehle"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "French Press"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Milchaufschäumer"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kaffeebecher"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kaffeetasse"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Cold Brew"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Barista"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Mokka"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Cappuccino"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kaffeevollautomat"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Kompakte Kaffeemaschine mit Tasse für Einzelportionen"
+    },
+    {
+     "title": "Handkaffeemühle aus Edelstahl"
+    },
+    {
+     "title": "Elektrische Kaffeemühle, per USB aufladbar"
+    },
+    {
+     "title": "Kaffeetasse aus Keramik im Golf-Design"
+    },
+    {
+     "title": "Selbstrührender Kaffeebecher mit Magnet"
+    },
+    {
+     "title": "Kaffeetasse aus Keramik mit Untertasse · 300 ml"
+    },
+    {
+     "title": "Kaffeetasse Rosé aus Emaille-Porzellan mit Löffel"
+    },
+    {
+     "title": "Manuelle Kaffeemühle"
+    },
+    {
+     "title": "Kaffeetasse aus Porzellan mit Papagei-Motiv"
+    },
+    {
+     "title": "Kaffeetasse mit 3D-Motiv"
+    },
+    {
+     "title": "Kaffeetasse aus Porzellan mit Unterteller"
+    },
+    {
+     "title": "Kaffeebecher aus Keramik mit Farbverlauf"
+    },
+    {
+     "title": "Kaffeetasse aus Keramik mit Akazienholz"
+    },
+    {
+     "title": "Selbstrührende magnetische Kaffeetasse"
+    }
+   ]
+  }
+ },
+ "geschenkverpackung": {
+  "id": "gid://shopify/Collection/689777049985",
+  "handle": "geschenkverpackung",
+  "title": "Geschenkverpackung",
+  "sortOrder": "MANUAL",
+  "productsCount": {
+   "count": 110
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "geschenkverpackung"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Geschenkpapier"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Geschenktüte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Geschenkbeutel"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Geschenkbox"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Geschenkband"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Geschenkanhänger"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Geschenkschleife"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Bleistiftset mit Radiergummis in Geschenkbox"
+    },
+    {
+     "title": "Kosmetikset mit Lippenstiften und Puder in Geschenkbox"
+    },
+    {
+     "title": "Geschenkbox mit 24 Fächern"
+    },
+    {
+     "title": "Füllfederhalter Geschenkbox – Personalisierte Dekoration"
+    },
+    {
+     "title": "Schreibwaren-Set im Geschenkbeutel, 29- oder 31-teilig"
+    },
+    {
+     "title": "Füllfederhalter-Set mit Geschenkbox"
+    },
+    {
+     "title": "Schreibfeder-Set mit Siegelstempel in Geschenkbox"
+    },
+    {
+     "title": "Washi-Tape-Set mit Grundmustern in Geschenkbox"
+    },
+    {
+     "title": "Dreidimensionales Schreibset in Geschenkbox"
+    },
+    {
+     "title": "Beard Care Kit mit Bürste, Kamm & Geschenkbox"
+    },
+    {
+     "title": "Lippenstift-Set · 16 Lippengläser in Geschenkbox"
+    },
+    {
+     "title": "Notizbuch-Set mit Stift in Geschenkbox"
+    },
+    {
+     "title": "Make-up Geschenkbox mit 24 Produkten · 24 Stück"
+    },
+    {
+     "title": "Make-up-Set 20-teilig mit Geschenkbeutel"
+    }
+   ]
+  }
+ }
+}

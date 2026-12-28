@@ -686,10 +686,10 @@
   "karussell-20270104T2015": {
    "basis_utc": "2027-01-04T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (00:25 UTC)",
-   "letzter_versuch": "2026-12-28T00:25:27Z",
+   "grund": "Vorrat leer (00:42 UTC)",
+   "letzter_versuch": "2026-12-28T00:42:03Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-28T00:25:27Z",
+   "reserviert_um": "2026-12-28T00:42:03Z",
    "status": "offen",
    "termin_utc": "2027-01-04T20:15:00Z",
    "versuche": 0
@@ -3472,7 +3472,7 @@
   "reel_igfb-20270102T1715": {
    "basis_utc": "2027-01-02T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Preis veraltet (sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936): Text ab 37.90 ≠ live 38.90–45.90",
+   "grund": "Vorrat leer (00:42 UTC)",
    "handle": "sicherheitsschuh-mit-stahlkappe-und-mesh-oberm-087936",
    "handles": [
     "pid:16826243383687",
@@ -3482,9 +3482,9 @@
    "letzter_versuch": "2026-12-28T00:41:51Z",
    "mc_ids": [],
    "reserviert_um": "2026-12-28T00:41:51Z",
-   "status": "reserviert",
+   "status": "offen",
    "termin_utc": "2027-01-02T17:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20270103T1115": {
    "basis_utc": "2027-01-03T11:15:00Z",
@@ -6220,6 +6220,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-28T00:41:51Z",
+ "stand": "2026-12-28T00:42:13Z",
  "version": 1
 }
