@@ -149,6 +149,7 @@
   const normal = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const passt = (text, eingabe) => normal(eingabe).split(" ").every(w => normal(text).includes(w));
   const genre = {
+    minigolf:"minigolf golf sport physik",
     rallye:"kart racing auto rennen coast rush", jump:"jump and run platformer hüpfen",
     wacht:"tower defense strategie", tempel:"puzzle rätsel plattform", rift:"kampf fighting",
     lebenspfad:"brettspiel würfel", minis:"minispiele duell", flug:"neon flug fliegen shooter",
@@ -156,6 +157,7 @@
     menschheit:"aufbau stadtbau strategie simulation geschichte steinzeit mittelalter gegenwart"
   };
   const modus = {
+    minigolf:"Duell",
     menschheit:"Koop", wacht:"Koop", rallye:"Koop · Duell", jump:"Koop",
     tempel:"Koop", rift:"Duell", lebenspfad:"Koop · Duell", flug:"Koop · Duell", orbital:"Duell",
     survivor:"Koop", traumhaus:"Koop", minis:"Duell", wort:"Duell", bruecke:"Duell",
@@ -703,5 +705,10 @@
     if (n && n !== p.name && !p.name.startsWith(n)) { p.name = n; sichern(); }
     male();
     if (p.online && !O.sichtbar) online_an();
+  }
+  if (new URLSearchParams(location.search).get("einladen") === "minigolf") {
+    const oeffne = () => zusammen("minigolf");
+    if (an.open) an.addEventListener("close", oeffne, {once:true});
+    else oeffne();
   }
 })();
