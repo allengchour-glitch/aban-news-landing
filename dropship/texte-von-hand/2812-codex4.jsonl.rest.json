@@ -1,0 +1,610 @@
+{
+ "verboten": [
+  {
+   "id": "15453623746945",
+   "grund": "Bild 2 bewirbt EKG und Blutdruckmessung, Bild 3 bezeichnet die Ware als EKG-Ring und zeigt die Elektroden. Wegen der medizinischen Hauptfunktion bis zur Klärung zurückstellen.",
+   "titel": "Q520 Gesundheitsring für Schlaf, Herzfrequenz und Sauerstoff"
+  },
+  {
+   "id": "15449078366593",
+   "grund": "Das violette Armband zeigt mehrfach Hello Kitty mit Schleife.",
+   "titel": "Armbanduhren-Ersatzband"
+  }
+ ],
+ "melden": [
+  {
+   "id": "15522215559553",
+   "titel": "Schminkspiegel mit LED-Rahmen und Standfuss",
+   "art": "lieferumfang",
+   "was": "Nur das weisse Modell auf Bild 2 zeigt einen kleinen runden Zusatzspiegel. Bitte den Lieferumfang prüfen."
+  },
+  {
+   "id": "15478611706241",
+   "titel": "Einzelwimpern mit spitz zulaufenden Büscheln",
+   "art": "anderes",
+   "was": "Einige Biegungen enthalten bereits eine Länge. Bitte die Kombinationen mit dem separaten Längenfeld abgleichen."
+  },
+  {
+   "id": "15450847805825",
+   "titel": "Gefütterte Haussocken mit Noppen an der Sohle",
+   "art": "anderes",
+   "was": "Die technischen Angaben nennen pauschal ein Paar und Sommer. Bitte die Stückzahl an die Auswahl anpassen und die Saisonangabe weglassen."
+  },
+  {
+   "id": "15455682724225",
+   "titel": "Gitarrensaiten aus Nylon für Konzertgitarren",
+   "art": "wahl-fehlt",
+   "was": "Die Fotos nennen normale und hohe Saitenspannung. Bitte die gelieferte Ausführung bestätigen."
+  },
+  {
+   "id": "15449469714817",
+   "titel": "Elektronisches Schlagzeug mit Spielmatte und Pedalen",
+   "art": "anderes",
+   "was": "Die Matten zeigen sieben oder neun Spielflächen. Bitte Anzahl und Zubehör pro Modell zuordnen."
+  },
+  {
+   "id": "15524560077185",
+   "titel": "Schlagbrett für Westerngitarre mit Blumenmuster",
+   "art": "wahl-fehlt",
+   "was": "Bild 1 zeigt zwei unterschiedliche Formen. Bitte die gelieferte Kontur bestätigen."
+  },
+  {
+   "id": "15449469813121",
+   "titel": "Stahlzungentrommel mit 11 Tönen, 6 Zoll",
+   "art": "wahl-fehlt",
+   "was": "Die Fotos zeigen dunkle und türkisfarbene Trommeln ohne Farbauswahl. Ein neutrales Produktfoto fehlt."
+  },
+  {
+   "id": "15449469878657",
+   "titel": "Zungentrommel mit Bärengesicht und 11 Tönen",
+   "art": "wahl-fehlt",
+   "was": "Auf der Übersicht sind drei Farben abgebildet. Bitte die lieferbare Farbe bestätigen."
+  },
+  {
+   "id": "16801121665415",
+   "titel": "Nagelpulver-Set mit acht Farben und Zubehör",
+   "art": "anderes",
+   "was": "Die vier Farbkombinationen sind auf den Bildern nicht mit Modellnummern versehen. Zuordnung bitte vor Übernahme prüfen."
+  },
+  {
+   "id": "15445275771265",
+   "titel": "Nagelpulver für die Dip-Maniküre in sechs Farben",
+   "art": "anderes",
+   "was": "Bitte Modell 1 und 2 der Kombination mit Grau und Violett oder dem Set mit Rosé und Beige zuordnen."
+  },
+  {
+   "id": "16786597577095",
+   "titel": "Elektrische Nagelfräse mit Drehregler und Handstück",
+   "art": "stecker",
+   "was": "Der Text nennt 110 bis 120 V sowie 220 bis 240 V. Bitte Netzversion und Lieferumfang mit Fussregler für jede Farbe klären."
+  },
+  {
+   "id": "16603348435335",
+   "titel": "Press-on-Nägel mit Perlen und Glitzer",
+   "art": "lieferumfang",
+   "was": "Im Text sind 24 Stück genannt, die Fotos zeigen zehn Kunstnägel. Bitte die Stückzahl bestätigen."
+  },
+  {
+   "id": "16786597740935",
+   "titel": "LED-Nagellampe mit abnehmbarem Boden, 120 W",
+   "art": "stecker",
+   "was": "Bild 4 zeigt ausschliesslich einen US-Stecker. Bitte die Ausführung für die Schweiz klären."
+  },
+  {
+   "id": "15523863527809",
+   "titel": "Nagelknipser aus Metall in zwei Längen",
+   "art": "lieferumfang",
+   "was": "Die enthaltenen Längen bei den beiden Zweiersets sind nicht angegeben."
+  },
+  {
+   "id": "15497442722177",
+   "titel": "Nagelstempel in Stiftform mit Silikonspitzen",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen 30 Stifte mit verschiedenen Motiven, der Text nennt einen Stift. Bitte die Stückzahl bestätigen."
+  },
+  {
+   "id": "15516219441537",
+   "titel": "UV/LED-Nagellampe mit facettierter Haube",
+   "art": "stecker",
+   "was": "Die Bilder zeigen Flachstifte und Rundstifte, doch die Auswahl nennt nur die Gehäusefarbe."
+  },
+  {
+   "id": "15523139060097",
+   "titel": "UV/LED-Nagellampe mit vier Timerstufen",
+   "art": "stecker",
+   "was": "Bild 3 zeigt flache und Bild 4 runde Steckerstifte, die Steckerart ist nicht wählbar."
+  },
+  {
+   "id": "15430462701953",
+   "titel": "Herren-Strickpullover mit kurzem Reissverschluss",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Grau, Schwarz und Creme, zur Wahl steht nur die Grösse."
+  },
+  {
+   "id": "15525499765121",
+   "titel": "Armreif mit Herz und Unendlichkeitsschleife",
+   "art": "lieferumfang",
+   "was": "Der Unterschied zwischen den beiden silberfarbenen Ausführungen mit Karte ist nicht ersichtlich."
+  },
+  {
+   "id": "15521600700801",
+   "titel": "Armreif mit kleinen gefassten Schmucksteinen",
+   "art": "wahl-fehlt",
+   "was": "Die Fotos zeigen einen geschlossenen Knotenreif, einen offenen Schlangenreif und ein Blütenmodell, aber nur die Farbe ist wählbar."
+  },
+  {
+   "id": "15510316417409",
+   "titel": "Armreif mit erhabenem Blattmuster",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob das zusätzliche Schmetterlingsarmband dazugehört."
+  },
+  {
+   "id": "15510316417409",
+   "titel": "Armreif mit erhabenem Blattmuster",
+   "art": "anderes",
+   "was": "Für die Grössen 56 bis 64 fehlen Massart und Einheit, der genannte Umfang von 40 bis 45 cm passt nicht zum Reif."
+  },
+  {
+   "id": "15447585030529",
+   "titel": "Damenring mit drei Reihen Strass",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder 1 und 4 zeigen Silber- und Goldoptik, zur Wahl steht nur die Ringgrösse."
+  },
+  {
+   "id": "15523180740993",
+   "titel": "Ring mit grossem Steinbesatz in drei Formen",
+   "art": "anderes",
+   "was": "Für die drei unterschiedlichen Ringformen fehlt der passende Innenumfang."
+  },
+  {
+   "id": "16769099268487",
+   "titel": "Gliederarmband aus Titanstahl mit V-Muster",
+   "art": "anderes",
+   "was": "Bitte Breite, Länge und Metallfarbe den Modellen 1 bis 4 zuordnen, für Bild 3 fehlen die Masse."
+  },
+  {
+   "id": "16800371540359",
+   "titel": "Damenuhr mit Farbverlauf im Schmuckset",
+   "art": "lieferumfang",
+   "was": "Bilder 1 bis 3 zeigen auch eine Halskette, bitte klären, ob diese neben Uhr und Armband enthalten ist."
+  },
+  {
+   "id": "15521661845889",
+   "titel": "Wickelarmband mit Perlen in drei Reihen",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen unter anderem ein gestreiftes Herz, ein rosa Herz und einen runden Stein, die Auswahl fehlt."
+  },
+  {
+   "id": "15449116803457",
+   "titel": "Halskette aus Edelstahl mit rechteckigem Stein",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen eine goldfarbene und eine silberfarbene Kette, eine Farbwahl fehlt."
+  },
+  {
+   "id": "15524876779905",
+   "titel": "Handkette aus Edelstahl mit Fingerschlaufe",
+   "art": "anderes",
+   "was": "Die Masse unterscheiden sich je nach Bild, bitte die Längen für Armband und Handrücken den vier Varianten zuordnen."
+  },
+  {
+   "id": "16812005589383",
+   "titel": "Brosche mit Meeresmotiv aus Metall",
+   "art": "anderes",
+   "was": "Zu den Modellen A bis D sind nur Fisch, Nautilus und Pfeilschwanzkrebs erkennbar, die Zuordnung fehlt."
+  },
+  {
+   "id": "15449117360513",
+   "titel": "Ohrstecker mit gebogener Schmucksteinreihe",
+   "art": "anderes",
+   "was": "Bitte die Modelle 1 bis 3 den goldfarbenen, schwarzen und silberfarbenen Ohrsteckern zuordnen."
+  },
+  {
+   "id": "15509363458433",
+   "titel": "Gliederarmband für Damen mit Strassbesatz",
+   "art": "lieferumfang",
+   "was": "Auf den Bildern 3 und 4 ist ein zweites, schmaleres Armband zu sehen. Bitte die beiden Modelle und den jeweiligen Lieferumfang klären."
+  },
+  {
+   "id": "15449595380097",
+   "titel": "Halskette mit rundem Anhänger und Schmucksteinen",
+   "art": "anderes",
+   "was": "Bitte den Unterschied zwischen Modell 1 und 2 klären. Die Bilder sind nicht nummeriert."
+  },
+  {
+   "id": "16791888494983",
+   "titel": "Kugelarmband für Herren mit Krone oder Totenkopf",
+   "art": "lieferumfang",
+   "was": "Bild 2 zeigt zwei Armbänder zusammen. Bitte prüfen, ob «Gekrönter Totenkopf» ein Set oder ein einzelnes Band bezeichnet."
+  },
+  {
+   "id": "15448901058945",
+   "titel": "Lange Ohrhänger für Damen in fünf Ausführungen",
+   "art": "wahl-fehlt",
+   "was": "Fünf Muster sind wählbar, vier abgebildet. Bitte das fünfte Bild ergänzen und alle Nummern zuordnen."
+  },
+  {
+   "id": "15448901452161",
+   "titel": "Ohrhänger für Damen mit Blüten oder Steinfransen",
+   "art": "anderes",
+   "was": "Bitte die Nummern 1 bis 4 den beiden Fransenmodellen, dem Blattmotiv und den Rosen zuordnen."
+  },
+  {
+   "id": "15449117426049",
+   "titel": "Ohrhänger für Damen mit Fächer- oder Blütenmotiv",
+   "art": "anderes",
+   "was": "Die Bilder 3 und 4 zeigen das gleiche Blütenmotiv. Bei vier Mustern fehlt die eindeutige Zuordnung."
+  },
+  {
+   "id": "15448901124481",
+   "titel": "Ohrhänger mit Steinfransen oder Tropfenanhängern",
+   "art": "anderes",
+   "was": "Nur vier von fünf Modellen sind zu sehen. Bitte Zuordnung und Bild des fünften Modells ergänzen."
+  },
+  {
+   "id": "15448902238593",
+   "titel": "Ohrringe für Damen in fünf Modellen mit Schmuckbesatz",
+   "art": "anderes",
+   "was": "Fünf Modelle sind auswählbar, nur vier sind zu sehen. Bitte die Modellnummern den Fotos zuordnen."
+  },
+  {
+   "id": "15449117524353",
+   "titel": "Ohrringe für Damen mit Fransen oder Schmetterlingen",
+   "art": "anderes",
+   "was": "Bitte die fünf Muster den vier abgebildeten Varianten und dem noch fehlenden Motiv zuordnen."
+  },
+  {
+   "id": "15449595019649",
+   "titel": "Y-Halskette mit Schmucksteinen in drei Formen",
+   "art": "anderes",
+   "was": "Die drei Steinformen sind abgebildet, aber nicht mit den Modellnummern verknüpft."
+  },
+  {
+   "id": "15448901583233",
+   "titel": "Damenohrringe mit plastischen Formen in fünf Designs",
+   "art": "anderes",
+   "was": "Die vier Bildmotive sind den fünf auswählbaren Mustern nicht eindeutig zugeordnet."
+  },
+  {
+   "id": "15448901648769",
+   "titel": "Ohrstecker für Damen in fünf Ausführungen",
+   "art": "anderes",
+   "was": "Die Nummern der fünf Muster fehlen auf den vier gezeigten Ausführungen."
+  },
+  {
+   "id": "15449592365441",
+   "titel": "Fingerring in Apfelform mit kleinem Blatt",
+   "art": "anderes",
+   "was": "Bitte bestätigen, ob die Grössen 15 bis 19 den Innendurchmesser in Millimetern bezeichnen."
+  },
+  {
+   "id": "15503282569601",
+   "titel": "Damenring mit rechteckigem Schmuckstein",
+   "art": "anderes",
+   "was": "Die Farbwerte «S X Weiss» und «S W Weiss» lassen sich der gold- und silberfarbenen Ringschiene nicht eindeutig zuordnen."
+  },
+  {
+   "id": "16799840207239",
+   "titel": "Schlüsselanhänger mit Fitnessmotiven und Schlaufe",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen einen Schlüsselanhänger mit mehreren Miniaturen, der Text nennt vier einzelne Anhänger."
+  },
+  {
+   "id": "15487316492673",
+   "titel": "Siegelring mit rundem Schmuckstein und Schriftzug",
+   "art": "anderes",
+   "was": "Bitte klären, ob der Ring mit den abgebildeten Namen und dem Schriftzug «West Carleton» geliefert wird."
+  },
+  {
+   "id": "15449478889857",
+   "titel": "Süsswasserperlen am Strang für Schmuck",
+   "art": "lieferumfang",
+   "was": "Die Fotos zeigen mehrere Stränge, der bisherige Lieferumfang nennt eine Perle. Bitte Menge und Stranglänge klären."
+  },
+  {
+   "id": "15461840519553",
+   "titel": "Schlangenspiel mit Fernsteuerung und Magnetgliedern",
+   "art": "anderes",
+   "was": "Vor Übernahme bitte klären, ob sich verschluckbare Magnete aus den einzeln abnehmbaren Gliedern lösen können."
+  },
+  {
+   "id": "16814830944647",
+   "titel": "Standboxsack zum Aufblasen mit befüllbarem Fuss",
+   "art": "anderes",
+   "was": "Bitte die schwarzen Modelle den abgebildeten Standfüssen und Zielmarkierungen zuordnen."
+  },
+  {
+   "id": "15503164375425",
+   "titel": "Bauchroller mit breiten Rädern und Rücklauf",
+   "art": "lieferumfang",
+   "was": "Bitte prüfen, ob bei den Varianten die bisher genannte Yogamatte enthalten ist, sie ist auf keinem Bild zu sehen."
+  },
+  {
+   "id": "15495187890561",
+   "titel": "Airsoft-Halbmaske mit Stahlgitter und Ohrpartien",
+   "art": "anderes",
+   "was": "Vor Übernahme die Eignung für Airsoft klären, der frühere Belastungswert ist nicht belegt."
+  },
+  {
+   "id": "15497425355137",
+   "titel": "Kabelzug mit Wandhalterung und Gewichtsaufnahme",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob die gezeigten Hantelscheiben, Einzelgriffe und die lange Zugstange mitgeliefert werden."
+  },
+  {
+   "id": "15524001841537",
+   "titel": "Massagerolle mit Noppen für Hände und Füsse",
+   "art": "wahl-fehlt",
+   "was": "Die Enden sind in mehreren Farben abgebildet, eine Farbauswahl fehlt."
+  },
+  {
+   "id": "15502138605953",
+   "titel": "Pilatesbrett mit Schienen und Zugseilen",
+   "art": "lieferumfang",
+   "was": "Bitte klären, welches Zubehör die beiden Setvarianten enthalten."
+  },
+  {
+   "id": "15454105731457",
+   "titel": "Velohelm mit Längsschlitzen für 54 bis 62 cm",
+   "art": "anderes",
+   "was": "Bluetooth ist auf den Bildern nicht belegt. Vor dem Verkauf bitte Passform und Sicherheitsnachweise prüfen."
+  },
+  {
+   "id": "15448957092225",
+   "titel": "Veloreflektor mit Schelle für die Sattelstütze",
+   "art": "wahl-fehlt",
+   "was": "Bild 4 nennt fünf Rohrdurchmesser. Bitte prüfen, welche Schellen enthalten sind."
+  },
+  {
+   "id": "15453769957761",
+   "titel": "Velohelm mit kurzem Schirm und Lichtleiste",
+   "art": "wahl-fehlt",
+   "was": "Es fehlt die Angabe zum passenden Kopfumfang."
+  },
+  {
+   "id": "15454092591489",
+   "titel": "Velohelm für Damen und Herren mit Heckleuchte",
+   "art": "wahl-fehlt",
+   "was": "Der passende Kopfumfang ist nicht angegeben."
+  },
+  {
+   "id": "15523184476545",
+   "titel": "Yoga-Set mit Matte und Übungsband",
+   "art": "lieferumfang",
+   "was": "A und B sind den Breiten und den verschiedenen im Text genannten Trainingsgeräten nicht zugeordnet."
+  },
+  {
+   "id": "15454218224001",
+   "titel": "Arbeitsschuhe für Herren mit Netzgewebe",
+   "art": "anderes",
+   "was": "Stahlkappe und Schutzklasse sind nicht nachgewiesen. Bitte vor dem Verkauf als Arbeitsschuh klären."
+  },
+  {
+   "id": "15450742063489",
+   "titel": "Laufschuhe mit gebogener Sohle und Fersenlasche",
+   "art": "wahl-fehlt",
+   "was": "Die Fotos zeigen verschiedene Farben und teils Drachenmotive, wählbar ist nur die Grösse."
+  },
+  {
+   "id": "16804344496519",
+   "titel": "Brusttasche für Herren aus Leder mit Vorderfach",
+   "art": "anderes",
+   "was": "Die sechs Modelle lassen sich den vier abgebildeten Vorderseiten nicht eindeutig zuordnen."
+  },
+  {
+   "id": "16649050456455",
+   "titel": "Rucksack für Damen und Herren mit grosser Vortasche",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob der auf allen Fotos abgebildete Froschanhänger mitgeliefert wird."
+  },
+  {
+   "id": "15509282226561",
+   "titel": "Rucksack für Herren mit gewölbter Front",
+   "art": "wahl-fehlt",
+   "was": "Schwarze und orangefarbene Seiten sind abgebildet, die Farbauswahl fehlt."
+  },
+  {
+   "id": "15516202631553",
+   "titel": "Rucksack für Herren mit Kordelzug und Klappe",
+   "art": "anderes",
+   "was": "Die Bezeichnung «Derm» lässt sich keiner belegten Materialausführung zuordnen."
+  },
+  {
+   "id": "15509506097537",
+   "titel": "Rucksack für Herren mit Klappe und Zugband",
+   "art": "anderes",
+   "was": "Bitte klären, wie sich die neue Version von der 14-Zoll-Ausführung unterscheidet und welche Anschlüsse vorhanden sind."
+  },
+  {
+   "id": "16650218865031",
+   "titel": "Lederrucksack für Herren mit zwei Seitentaschen",
+   "art": "anderes",
+   "was": "Die Massgrafik zeigt 18 statt 15 cm Tiefe. Beim Laptopfach stehen 14 und 15 Zoll im Text."
+  },
+  {
+   "id": "15506664128897",
+   "titel": "Rucksack für Herren mit geschwungener Frontklappe",
+   "art": "wahl-fehlt",
+   "was": "Die blaue und die gemusterte Variante sind den beiden wählbaren Farben nicht eindeutig zuzuordnen."
+  },
+  {
+   "id": "16743990690183",
+   "titel": "Aktentasche für Herren mit Henkeln und Schultergurt",
+   "art": "anderes",
+   "was": "Die Millimeterangabe im Text passt nicht zu 15 Zoll. Laptopfach vor einer Grössenangabe ausmessen."
+  },
+  {
+   "id": "15430408438145",
+   "titel": "Ledertasche für Herren mit Druckknopfklappe",
+   "art": "wahl-fehlt",
+   "was": "Die Fotos zeigen mehrere Brauntöne und Schwarz, eine Farbauswahl fehlt."
+  },
+  {
+   "id": "16644641423751",
+   "titel": "Laptoprucksack mit Tragegriff und Vorderfach",
+   "art": "anderes",
+   "was": "Die fünf Ausführungen lassen sich den Bildern nicht eindeutig zuordnen, auf der schwarzen Klappe steht zudem der Platzhalter «logo»."
+  },
+  {
+   "id": "15509379645825",
+   "titel": "Laptoprucksack für 15.6 Zoll mit Frontklappe",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen unterschiedliche Extras an den Trägern, die Zuordnung zu den Modellen A bis D fehlt."
+  },
+  {
+   "id": "16607607882119",
+   "titel": "Portemonnaie aus Rindsleder mit Blumenprägung",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen verschiedene Lederfarben und Blumenmuster, aber es gibt keine Auswahl."
+  },
+  {
+   "id": "15454852776321",
+   "titel": "Motorrad-Beintasche für Herren mit Hüftgurt",
+   "art": "lieferumfang",
+   "was": "Das Set zeigt drei Farben, der Lieferumfang nennt nur eine Tasche. Bitte die Stückzahl für das Set klären."
+  },
+  {
+   "id": "16647703003527",
+   "titel": "Rucksack mit Seitentaschen und Laptopfach bis 15 Zoll",
+   "art": "lieferumfang",
+   "was": "Das Modell «Rucksack 3 Stück» ist kaum schwerer als der einzelne Rucksack. Bitte den Setinhalt klären."
+  },
+  {
+   "id": "15509355397505",
+   "titel": "Rucksack aus gewachstem Canvas mit Lederriemen",
+   "art": "anderes",
+   "was": "Bitte die Ausführung «Koralle Cyan» einer Abbildung zuordnen, die Auswahl und die drei Stofffarben sind nicht eindeutig."
+  },
+  {
+   "id": "15510017114497",
+   "titel": "Rucksack mit USB-Anschluss und abgesetztem Boden",
+   "art": "anderes",
+   "was": "Die Ausstattung von Standard und High Edition ist den Varianten nicht eindeutig zugeordnet."
+  },
+  {
+   "id": "15493923701121",
+   "titel": "Schulrucksack für Kinder mit zwei Motiven zur Wahl",
+   "art": "lieferumfang",
+   "was": "Gehört das seitlich eingehängte Etui zum Rucksack?"
+  },
+  {
+   "id": "15520395919745",
+   "titel": "Schulrucksack mit drei aufgesetzten Frontfächern",
+   "art": "lieferumfang",
+   "was": "Bitte klären, ob der abgebildete dreieckige Anhänger mitgeliefert wird."
+  },
+  {
+   "id": "15495108788609",
+   "titel": "Schulrucksack mit Schachbrettmuster und Klappe",
+   "art": "wahl-fehlt",
+   "was": "Bitte die beiden ähnlich benannten Karovarianten zuordnen. Die helle Variante auf Bild 1 und 4 ist nicht eindeutig wählbar."
+  },
+  {
+   "id": "16768855540103",
+   "titel": "Umhängerucksack mit Flechtgriff und Fronttasche",
+   "art": "anderes",
+   "was": "Die Bezeichnung «Skorpion» lässt sich keinem der abgebildeten Muster eindeutig zuordnen."
+  },
+  {
+   "id": "15449069289857",
+   "titel": "Schulterrucksack für Herren mit seitlichen Netzfächern",
+   "art": "anderes",
+   "was": "Farbe 2 bis 6 sind den Motiven auf den Bildern nicht eindeutig zugeordnet."
+  },
+  {
+   "id": "16752464265607",
+   "titel": "Schulterrucksack mit zwei aufgesetzten Taschen",
+   "art": "anderes",
+   "was": "Auf den Bildern wirkt die dunkle Tasche blau. Bitte prüfen, welche Fotos zur Auswahl Schwarz gehören."
+  },
+  {
+   "id": "15520406208897",
+   "titel": "Rucksack mit gekreuzter Kordel auf der Vorderseite",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen neben Schwarz zwei helle Stoffe. Bitte das zur Auswahl Blau gehörende Foto bestätigen."
+  },
+  {
+   "id": "15493500371329",
+   "titel": "Rucksack mit Rollverschluss und langen Schnallenriemen",
+   "art": "anderes",
+   "was": "Die dunkle Ausführung in Bild 3 ist der Farbauswahl nicht eindeutig zuzuordnen."
+  },
+  {
+   "id": "15508494287233",
+   "titel": "Wanderrucksack für Herren mit Frontgurten",
+   "art": "anderes",
+   "was": "Die Aufschrift 60 l passt nicht zu den genannten Aussenmassen. Bitte Volumen prüfen."
+  },
+  {
+   "id": "15501034062209",
+   "titel": "Kamerarucksack mit unterem Reissverschlussfach",
+   "art": "anderes",
+   "was": "Die Innenaufteilung für die Kamera und die Ausführung «Schwarze Streifen» sind auf den Fotos nicht erkennbar."
+  },
+  {
+   "id": "15517529604481",
+   "titel": "Rucksack für Spielkonsolen mit Fächern für Zubehör",
+   "art": "anderes",
+   "was": "Die Innenmasse und die genaue Konsolenkompatibilität sind nicht belegt."
+  },
+  {
+   "id": "16647562461575",
+   "titel": "Laptoprucksack für 15 oder 17 Zoll mit USB-Anschluss",
+   "art": "anderes",
+   "was": "Bitte klären, ob Typ A das Modell oder den Anschluss bezeichnet."
+  },
+  {
+   "id": "15454641488257",
+   "titel": "Herrenuhr mit offener Unruh und römischen Ziffern",
+   "art": "anderes",
+   "was": "Die sechs Modellnummern sind den vier Fotos nicht eindeutig zuzuordnen, und neben jeder Uhr liegt ein Autoschlüssel mit fremdem Markenemblem."
+  },
+  {
+   "id": "15454600593793",
+   "titel": "Skelettuhr für Herren mit Sonnenmotiv",
+   "art": "anderes",
+   "was": "Die Auswahl nennt weisses und goldfarbenes Leder, die Fotos zeigen braune und schwarze Bänder."
+  },
+  {
+   "id": "15497445212545",
+   "titel": "Damen-Quarzuhr mit Strass und Gliederarmband",
+   "art": "anderes",
+   "was": "Bei sechs Modellen mit gleicher Farbangabe fehlt die Zuordnung zu den Uhrenformen und alle Fotos zeigen ein fremdes Autologo."
+  },
+  {
+   "id": "15481074942337",
+   "titel": "Leder-Wickelarmband für die Apple Watch",
+   "art": "anderes",
+   "was": "Die passende Gehäusegrösse der Apple Watch ist weder angegeben noch wählbar."
+  },
+  {
+   "id": "15525196136833",
+   "titel": "Edelstahlarmband mit Faltschliesse für SBDX001",
+   "art": "anderes",
+   "was": "Bei der Auswahl mit 24 mm fehlt die Angabe, welches Mass gemeint ist und wie das Band zur SBDX001 passt."
+  },
+  {
+   "id": "15458649670017",
+   "titel": "Herrenuhr mit Bambusgehäuse und Lederarmband",
+   "art": "wahl-fehlt",
+   "was": "Die Fotos zeigen Zifferblätter mit und ohne Stundenmarkierungen, eine Modellauswahl fehlt."
+  },
+  {
+   "id": "15458699706753",
+   "titel": "Herrenuhr mit zweigeteiltem Zifferblatt",
+   "art": "lieferumfang",
+   "was": "Bitte die gelieferte Grösse und Stückzahl klären, da die Bilder zwei Uhrengrössen ohne Auswahl zeigen."
+  },
+  {
+   "id": "15512295309697",
+   "titel": "Herren-Quarzuhr mit achteckigem Rand und Datum",
+   "art": "anderes",
+   "was": "Die Fotos zeigen nur das Datumsfenster, bitte für das Modell mit Wochentag das passende Variantenbild klären."
+  },
+  {
+   "id": "15478713516417",
+   "titel": "Herrenuhr mit offenem Zifferblatt und Schrauben",
+   "art": "anderes",
+   "was": "Den fünf Modellnummern sind die abgebildeten Band- und Gehäusefarben nicht eindeutig zugeordnet."
+  }
+ ]
+}
