@@ -237,6 +237,7 @@ window.KoopStart=s=>{
  raum=s;platz=s.role==='host'?0:1;
  const partner=parent.KoopRaum?.partner||'Gast';
  start(platz?[partner,name]:[name,partner]);
+ anzeigen();
  s.onMessage(m=>{
   if(!m||!aktiv)return;
   if(m.art==='holen'&&platz===0){sync();return}
@@ -252,5 +253,9 @@ window.KoopStart=s=>{
  s.onStatus(st=>{verbunden=st==='connected';hud();if(verbunden)auffrischen()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)auffrischen()});
 };
-addEventListener('resize',bauen);
-zurueck();requestAnimationFrame(bildzeit);
+// Im Online-Raum baut erst KoopStart die Bahn. Vorher weder zeichnen noch den Raum verlassen.
+function anzeigen(){
+ addEventListener('resize',bauen);
+ requestAnimationFrame(bildzeit);
+}
+if(!team){zurueck();anzeigen()}
