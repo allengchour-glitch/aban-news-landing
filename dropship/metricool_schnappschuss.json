@@ -1,13 +1,13 @@
 {
  "_doku": "Metricool-Schnappschuss für die Postzeiten des 7-Tage-Vorlaufs (automation/metricool_zeiten.py, Bericht dropship/METRICOOL-AUTOMATIK-2112.md). bestzeit = Metricools Bestzeit-Tabelle je Netz (Wochentag 1 = Montag … 7, 24 Stunden Zürich; höher = besser). raster = Uhrzeiten, die social_vorlauf.py für NEUE Slots nimmt, solange dieser Schnappschuss ≤ 10 Tage alt und gültig ist (sonst Raster aus automation/data/vorlauf_regeln.json). Jede Zeit, die nicht im Raster vom 18.10. steht, braucht einen Eintrag in «entscheide» mit Beleg (Metricool je Netz ≥ +20 Punkte UND eigene Messung ≥ 1,2× bei n ≥ 10, oder alte Zeit im Sperrfenster). Aufgefrischt wird von der Metricool-Runde (dropship/metricool_runde_prompt.txt) oder automatisch per REST (Aufseher, metricool_zeiten.py --zeile --auffrischen, ab 7 Tagen Alter). Nur Kurven, Stand und Analytics ändern sich dabei; Raster und Entscheide ändert nur eine Sitzung mit neuem Beleg.",
  "version": 1,
- "stand": "2026-12-21T17:58:42Z",
+ "stand": "2026-12-28T18:17:08Z",
  "marke": "6227837",
  "zeitzone": "Europe/Zurich",
- "quelle": "REST GET /v2/scheduler/besttimes (nur lesend, 21.12.2026 17:58 UTC) — identisch mit getBestTimeToPostByNetwork des Konnektors (TikTok 17:38 UTC, Späher 16:50 UTC)",
+ "quelle": "REST GET /v2/scheduler/besttimes (nur lesend)",
  "zeitraum": {
-  "von": "2026-12-22",
-  "bis": "2026-12-28"
+  "von": "2026-12-29",
+  "bis": "2027-01-04"
  },
  "ohne_bestzeit": [
   "pinterest",
@@ -1385,6 +1385,10 @@
   {
    "stand": "2026-12-21T17:58:42Z",
    "quelle": "Erstanlage (Bauer 21.12.2026)"
+  },
+  {
+   "stand": "2026-12-28T18:17:08Z",
+   "quelle": "REST GET /v2/scheduler/besttimes (nur lesend)"
   }
  ]
 }

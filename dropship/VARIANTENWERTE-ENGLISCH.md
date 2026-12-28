@@ -1,31 +1,32 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-28 17:40 UTC, Stand 2026-12-28 17:44 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-28 17:40 UTC, Stand 2026-12-28 18:16 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **1'021**
-- Optionen mit englischen Werten (Kandidaten): 15
-- Optionen übersetzt: **0** · Werte übersetzt: **0**
+- Produkte gesehen: **10'229**
+- Optionen mit englischen Werten (Kandidaten): 176
+- Optionen übersetzt: **1** · Werte übersetzt: **1**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 25
+- Werte mit unbekanntem Wort (unverändert): 270
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 2
+- übersprungen «kleidungsstueck-im-wert»: 6
+- übersprungen «kollision-nach-uebersetzung»: 1
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
 > Zwei verschiedene Kleidungsstücke in EINER Option, oder ein Kleidungsstück, das nicht zum Titel passt. Beispiel Jeansjacke: «Blue Coat» / «Blue Pants» — die zweite «Farbe» ist eine Hose. Entscheid am Bild und Preis: Option umbenennen (z. B. «Artikel»: Jacke/Hose) oder Variante entfernen.
 
 - `15448011178369` [Motiv] **T-Shirt mit Print für Damen, 12 Motive** · 21 Sitzungen/30 T — pullover: Schriftzug «Delicious» | Schriftzug «Hoodie» | Schriftzug «Paradise» | Schriftzug «Motors» | Schriftzug «Potro» | Schriftzug «Vintage League» | Hase mit Schrift | California mit Palmen
+- `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren, Shorts | Damen-Shirt | Damen, Rock | Grün Cheongsam Anzug
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
 > Die Übersetzung ergäbe zwei gleichlautende Werte (meist «Blue» neben «Blau»). Zusammenlegen ist Sache von `farbwert_dubletten.py` bzw. eines Menschen.
 
-_keine_
-
+- `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -51,5 +52,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`degrees` 8, `rope` 8, `lotus` 3, `stierkopf` 2, `european` 2, `schulterdruck` 1, `reiter` 1, `spruch` 1, `sweet` 1, `heart` 1, `lachsrosa` 1, `kaki` 1, `blume` 1, `grid` 1, `covered` 1, `avocado` 1, `size` 1, `code` 1, `carbon` 1, `smoky` 1, `moonlight` 1, `⟨satzbau:adjektiv-vor-nomen⟩` 1
+`carbon` 15, `water` 10, `perforated` 10, `elegant` 9, `degrees` 8, `rope` 8, `stone` 7, `basic` 7, `obsidian` 6, `hot` 6, `one` 6, `cherry` 6, `blossom` 6, `washed` 6, `universal` 6, `lotus` 5, `avocado` 5, `night` 5, `high` 5, `sunflower` 5, `moonlight` 4, `⟨satzbau:adjektiv-vor-nomen⟩` 4, `tea` 4, `machine` 4, `halskette` 4, `mokka` 4, `ice` 4, `fiber` 4, `end` 4, `kaki` 3, `grid` 3, `handle` 3, `fog` 3, `deep` 3, `c1color` 3, `c2color` 3, `c3color` 3, `c4color` 3, `c5color` 3, `skin` 3, `milk` 3, `cocoa` 3, `pearl` 3, `zifferblatt` 3, `facelift` 3, `knives` 3, `forged` 3, `rock` 3, `stierkopf` 2, `sweet` 2, `european` 2, `extended` 2, `pinseltasche` 2, `smoke` 2, `making` 2, `use` 2, `optik` 2, `copperplated` 2, `c6color` 2, `⟨satzbau:adjektivfolge⟩` 2
 
