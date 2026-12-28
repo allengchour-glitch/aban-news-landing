@@ -40004,5 +40004,1114 @@
     "Metall schwarz"
    ]
   }
+ },
+ "16791380918663": {
+  "feld": "Ausführung",
+  "felder": [
+   "Farbe",
+   "Ringgrösse"
+  ],
+  "zu": {
+   "Rubinrot · Grösse 7": [
+    "Rubinrot",
+    "7 (Umfang 54 mm)"
+   ],
+   "Rubinrot · Grösse 8": [
+    "Rubinrot",
+    "8 (Umfang 57 mm)"
+   ],
+   "Rubinrot · Grösse 9": [
+    "Rubinrot",
+    "9 (Umfang 60 mm)"
+   ],
+   "Rubinrot · Grösse 10": [
+    "Rubinrot",
+    "10 (Umfang 62 mm)"
+   ],
+   "Rubinrot · Grösse 11": [
+    "Rubinrot",
+    "11 (Umfang 65 mm)"
+   ],
+   "Rubinrot · Grösse 12": [
+    "Rubinrot",
+    "12 (Umfang 67 mm)"
+   ],
+   "Rubinrot · Grösse 13": [
+    "Rubinrot",
+    "13 (Umfang 70 mm)"
+   ],
+   "Onyxschwarz · Grösse 7": [
+    "Onyxschwarz",
+    "7 (Umfang 54 mm)"
+   ],
+   "Onyxschwarz · Grösse 8": [
+    "Onyxschwarz",
+    "8 (Umfang 57 mm)"
+   ],
+   "Onyxschwarz · Grösse 9": [
+    "Onyxschwarz",
+    "9 (Umfang 60 mm)"
+   ],
+   "Onyxschwarz · Grösse 10": [
+    "Onyxschwarz",
+    "10 (Umfang 62 mm)"
+   ],
+   "Onyxschwarz · Grösse 11": [
+    "Onyxschwarz",
+    "11 (Umfang 65 mm)"
+   ],
+   "Onyxschwarz · Grösse 12": [
+    "Onyxschwarz",
+    "12 (Umfang 67 mm)"
+   ],
+   "Onyxschwarz · Grösse 13": [
+    "Onyxschwarz",
+    "13 (Umfang 70 mm)"
+   ]
+  }
+ },
+ "15449452675457": {
+  "feld": "Ausführung",
+  "felder": [
+   "Farbe",
+   "Ringgrösse",
+   "Zubehör"
+  ],
+  "zu": {
+   "Silber · Grösse 8": [
+    "Silber",
+    "8 (Umfang 57 mm)",
+    "Ohne Ladebox"
+   ],
+   "Silber · Grösse 9": [
+    "Silber",
+    "9 (Umfang 60 mm)",
+    "Ohne Ladebox"
+   ],
+   "Silber · Grösse 10": [
+    "Silber",
+    "10 (Umfang 62 mm)",
+    "Ohne Ladebox"
+   ],
+   "Silber · Grösse 8, mit Ladebox": [
+    "Silber",
+    "8 (Umfang 57 mm)",
+    "Mit Ladebox"
+   ],
+   "Silber · Grösse 9, mit Ladebox": [
+    "Silber",
+    "9 (Umfang 60 mm)",
+    "Mit Ladebox"
+   ],
+   "Silber · Grösse 10, mit Ladebox": [
+    "Silber",
+    "10 (Umfang 62 mm)",
+    "Mit Ladebox"
+   ],
+   "Gold · Grösse 8": [
+    "Gold",
+    "8 (Umfang 57 mm)",
+    "Ohne Ladebox"
+   ],
+   "Gold · Grösse 9": [
+    "Gold",
+    "9 (Umfang 60 mm)",
+    "Ohne Ladebox"
+   ],
+   "Gold · Grösse 10": [
+    "Gold",
+    "10 (Umfang 62 mm)",
+    "Ohne Ladebox"
+   ],
+   "Gold · Grösse 8, mit Ladebox": [
+    "Gold",
+    "8 (Umfang 57 mm)",
+    "Mit Ladebox"
+   ],
+   "Gold · Grösse 9, mit Ladebox": [
+    "Gold",
+    "9 (Umfang 60 mm)",
+    "Mit Ladebox"
+   ],
+   "Gold · Grösse 10, mit Ladebox": [
+    "Gold",
+    "10 (Umfang 62 mm)",
+    "Mit Ladebox"
+   ],
+   "Silber · Grösse 11": [
+    "Silber",
+    "11 (Umfang 65 mm)",
+    "Ohne Ladebox"
+   ],
+   "Silber · Grösse 12": [
+    "Silber",
+    "12 (Umfang 67 mm)",
+    "Ohne Ladebox"
+   ],
+   "Silber · Grösse 13": [
+    "Silber",
+    "13 (Umfang 70 mm)",
+    "Ohne Ladebox"
+   ],
+   "Silber · Grösse 11, mit Ladebox": [
+    "Silber",
+    "11 (Umfang 65 mm)",
+    "Mit Ladebox"
+   ],
+   "Silber · Grösse 12, mit Ladebox": [
+    "Silber",
+    "12 (Umfang 67 mm)",
+    "Mit Ladebox"
+   ],
+   "Silber · Grösse 13, mit Ladebox": [
+    "Silber",
+    "13 (Umfang 70 mm)",
+    "Mit Ladebox"
+   ]
+  }
+ },
+ "15480825217409": {
+  "feld": "Farbe",
+  "felder": [
+   "Farbe",
+   "Material"
+  ],
+  "zu": {
+   "Lila, ABS": [
+    "Lila",
+    "ABS"
+   ],
+   "Braun, PLA": [
+    "Braun",
+    "PLA"
+   ],
+   "Rot, PLA": [
+    "Rot",
+    "PLA"
+   ],
+   "Purpurrot, ABS": [
+    "Purpurrot",
+    "ABS"
+   ],
+   "Rosa, PLA": [
+    "Rosa",
+    "PLA"
+   ],
+   "Neongrün, ABS": [
+    "Neongrün",
+    "ABS"
+   ],
+   "Mehrfarbig, ABS": [
+    "Mehrfarbig",
+    "ABS"
+   ],
+   "Grün, PLA": [
+    "Grün",
+    "PLA"
+   ],
+   "Purpurrot, PLA": [
+    "Purpurrot",
+    "PLA"
+   ],
+   "Transparent, ABS": [
+    "Transparent",
+    "ABS"
+   ],
+   "Saphirblau, PLA": [
+    "Saphirblau",
+    "PLA"
+   ],
+   "Mehrfarbig, PLA": [
+    "Mehrfarbig",
+    "PLA"
+   ],
+   "Cyanblau, PLA": [
+    "Cyanblau",
+    "PLA"
+   ],
+   "Neongelb, ABS": [
+    "Neongelb",
+    "ABS"
+   ],
+   "Blau, ABS": [
+    "Blau",
+    "ABS"
+   ],
+   "Rosenrosa, PLA": [
+    "Rosenrosa",
+    "PLA"
+   ],
+   "Hellblau, ABS": [
+    "Hellblau",
+    "ABS"
+   ],
+   "Transparent, PLA": [
+    "Transparent",
+    "PLA"
+   ],
+   "Gelb, ABS": [
+    "Gelb",
+    "ABS"
+   ],
+   "Lila, PLA": [
+    "Lila",
+    "PLA"
+   ],
+   "Blau, PLA": [
+    "Blau",
+    "PLA"
+   ],
+   "Orange, PLA": [
+    "Orange",
+    "PLA"
+   ],
+   "Orange, ABS": [
+    "Orange",
+    "ABS"
+   ],
+   "Leuchtgrün, PLA": [
+    "Leuchtgrün",
+    "PLA"
+   ],
+   "Leuchtgrün, ABS": [
+    "Leuchtgrün",
+    "ABS"
+   ],
+   "Neongelb, PLA": [
+    "Neongelb",
+    "PLA"
+   ],
+   "Hautfarben, PLA": [
+    "Hautfarben",
+    "PLA"
+   ],
+   "Rosa, ABS": [
+    "Rosa",
+    "ABS"
+   ],
+   "Schwarz, PLA": [
+    "Schwarz",
+    "PLA"
+   ],
+   "Grün, ABS": [
+    "Grün",
+    "ABS"
+   ],
+   "Silber, ABS": [
+    "Silber",
+    "ABS"
+   ],
+   "Saphirblau, ABS": [
+    "Saphirblau",
+    "ABS"
+   ],
+   "Weiss, ABS": [
+    "Weiss",
+    "ABS"
+   ],
+   "Silber, PLA": [
+    "Silber",
+    "PLA"
+   ],
+   "Cyanblau, ABS": [
+    "Cyanblau",
+    "ABS"
+   ],
+   "Gelb, PLA": [
+    "Gelb",
+    "PLA"
+   ],
+   "Dunkelorange, PLA": [
+    "Dunkelorange",
+    "PLA"
+   ],
+   "Rot, ABS": [
+    "Rot",
+    "ABS"
+   ],
+   "Dunkelorange, ABS": [
+    "Dunkelorange",
+    "ABS"
+   ],
+   "Rosenrosa, ABS": [
+    "Rosenrosa",
+    "ABS"
+   ],
+   "Hellblau, PLA": [
+    "Hellblau",
+    "PLA"
+   ],
+   "Gold, PLA": [
+    "Gold",
+    "PLA"
+   ],
+   "Schwarz, ABS": [
+    "Schwarz",
+    "ABS"
+   ],
+   "Neongrün, PLA": [
+    "Neongrün",
+    "PLA"
+   ],
+   "Braun, ABS": [
+    "Braun",
+    "ABS"
+   ],
+   "Gold, ABS": [
+    "Gold",
+    "ABS"
+   ],
+   "Weiss, PLA": [
+    "Weiss",
+    "PLA"
+   ],
+   "Hautfarben, ABS": [
+    "Hautfarben",
+    "ABS"
+   ]
+  }
+ },
+ "16802627060103": {
+  "feld": "Ausführung",
+  "felder": [
+   "Länge",
+   "Farbe"
+  ],
+  "zu": {
+   "18 cm Gold": [
+    "18 cm",
+    "Gold"
+   ],
+   "18 cm Silber": [
+    "18 cm",
+    "Silber"
+   ],
+   "20 cm Gold": [
+    "20 cm",
+    "Gold"
+   ],
+   "20 cm Silber": [
+    "20 cm",
+    "Silber"
+   ],
+   "23 cm Gold": [
+    "23 cm",
+    "Gold"
+   ],
+   "23 cm Silber": [
+    "23 cm",
+    "Silber"
+   ],
+   "18 cm Silber, Weiss-Rosa": [
+    "18 cm",
+    "Silber, Weiss-Rosa"
+   ],
+   "20 cm Silber, Weiss-Rosa": [
+    "20 cm",
+    "Silber, Weiss-Rosa"
+   ]
+  }
+ },
+ "16812901073287": {
+  "feld": "Ausführung",
+  "felder": [
+   "Farbe",
+   "Ausführung"
+  ],
+  "zu": {
+   "2-teilig Rosa": [
+    "Rosa",
+    "2-teilig"
+   ],
+   "2-teilig Malachitgrün": [
+    "Malachitgrün",
+    "2-teilig"
+   ],
+   "2-teilig Fuchsia": [
+    "Fuchsia",
+    "2-teilig"
+   ],
+   "2-teilig Schwarz-Weiss": [
+    "Schwarz-Weiss",
+    "2-teilig"
+   ],
+   "2-teilig Blau": [
+    "Blau",
+    "2-teilig"
+   ],
+   "2-teilig Cremeweiss": [
+    "Cremeweiss",
+    "2-teilig"
+   ],
+   "2-teilig Kräftiges Rot": [
+    "Kräftiges Rot",
+    "2-teilig"
+   ],
+   "2-teilig Schwarz": [
+    "Schwarz",
+    "2-teilig"
+   ],
+   "3-teilig Armeegrün": [
+    "Armeegrün",
+    "3-teilig"
+   ],
+   "3-teilig Rosa": [
+    "Rosa",
+    "3-teilig"
+   ],
+   "3-teilig Malachitgrün": [
+    "Malachitgrün",
+    "3-teilig"
+   ],
+   "3-teilig Schwarz-Weiss": [
+    "Schwarz-Weiss",
+    "3-teilig"
+   ],
+   "3-teilig Fuchsia": [
+    "Fuchsia",
+    "3-teilig"
+   ],
+   "3-teilig Cremeweiss": [
+    "Cremeweiss",
+    "3-teilig"
+   ],
+   "3-teilig Kräftiges Rot": [
+    "Kräftiges Rot",
+    "3-teilig"
+   ],
+   "3-teilig Rosa-Lila": [
+    "Rosa-Lila",
+    "3-teilig"
+   ],
+   "3-teilig Grün": [
+    "Grün",
+    "3-teilig"
+   ],
+   "2-teilig Armeegrün": [
+    "Armeegrün",
+    "2-teilig"
+   ],
+   "2-teilig Rosa-Lila": [
+    "Rosa-Lila",
+    "2-teilig"
+   ],
+   "2-teilig Grün": [
+    "Grün",
+    "2-teilig"
+   ],
+   "3-teilig Schwarz": [
+    "Schwarz",
+    "3-teilig"
+   ],
+   "3-teilig Himmelblau": [
+    "Himmelblau",
+    "3-teilig"
+   ],
+   "2-teilig Himmelblau": [
+    "Himmelblau",
+    "2-teilig"
+   ]
+  }
+ },
+ "16742786171271": {
+  "feld": "Motiv",
+  "felder": [
+   "Motiv",
+   "Grösse"
+  ],
+  "zu": {
+   "Rose 6 cm": [
+    "Rose",
+    "6 cm"
+   ],
+   "Kleeblatt 6 cm": [
+    "Kleeblatt",
+    "6 cm"
+   ],
+   "Mädchen mit Schirm 6 cm": [
+    "Mädchen mit Schirm",
+    "6 cm"
+   ],
+   "Hirsch 6 cm": [
+    "Hirsch",
+    "6 cm"
+   ],
+   "Einhorn 6 cm": [
+    "Einhorn",
+    "6 cm"
+   ],
+   "Liebeswolke 6 cm": [
+    "Liebeswolke",
+    "6 cm"
+   ],
+   "Wal 6 cm": [
+    "Wal",
+    "6 cm"
+   ],
+   "Sonnensystem 6 cm": [
+    "Sonnensystem",
+    "6 cm"
+   ],
+   "Planetenspaziergang 6 cm": [
+    "Planetenspaziergang",
+    "6 cm"
+   ],
+   "Galaxie 6 cm": [
+    "Galaxie",
+    "6 cm"
+   ],
+   "Saturn 6 cm": [
+    "Saturn",
+    "6 cm"
+   ],
+   "Raumfähre 6 cm": [
+    "Raumfähre",
+    "6 cm"
+   ],
+   "Rose 8 cm": [
+    "Rose",
+    "8 cm"
+   ],
+   "Kleeblatt 8 cm": [
+    "Kleeblatt",
+    "8 cm"
+   ],
+   "Mädchen mit Schirm 8 cm": [
+    "Mädchen mit Schirm",
+    "8 cm"
+   ],
+   "Hirsch 8 cm": [
+    "Hirsch",
+    "8 cm"
+   ],
+   "Einhorn 8 cm": [
+    "Einhorn",
+    "8 cm"
+   ],
+   "Liebeswolke 8 cm": [
+    "Liebeswolke",
+    "8 cm"
+   ],
+   "Wal 8 cm": [
+    "Wal",
+    "8 cm"
+   ],
+   "Sonnensystem 8 cm": [
+    "Sonnensystem",
+    "8 cm"
+   ],
+   "Planetenspaziergang 8 cm": [
+    "Planetenspaziergang",
+    "8 cm"
+   ],
+   "Galaxie 8 cm": [
+    "Galaxie",
+    "8 cm"
+   ],
+   "Saturn 8 cm": [
+    "Saturn",
+    "8 cm"
+   ],
+   "Raumfähre 8 cm": [
+    "Raumfähre",
+    "8 cm"
+   ]
+  }
+ },
+ "15523237364097": {
+  "feld": "Ausführung",
+  "felder": [
+   "Farbe",
+   "Länge"
+  ],
+  "zu": {
+   "Bronze 1.5 m": [
+    "Bronze",
+    "1.5 m"
+   ],
+   "Bronze 2 m": [
+    "Bronze",
+    "2 m"
+   ],
+   "Bronze 3 m": [
+    "Bronze",
+    "3 m"
+   ],
+   "Altsilber 1.5 m": [
+    "Altsilber",
+    "1.5 m"
+   ],
+   "Altsilber 2 m": [
+    "Altsilber",
+    "2 m"
+   ],
+   "Altsilber 3 m": [
+    "Altsilber",
+    "3 m"
+   ],
+   "Schwarz 1.5 m": [
+    "Schwarz",
+    "1.5 m"
+   ],
+   "Schwarz 2 m": [
+    "Schwarz",
+    "2 m"
+   ],
+   "Schwarz 3 m": [
+    "Schwarz",
+    "3 m"
+   ]
+  }
+ },
+ "15496500347265": {
+  "feld": "Farbe",
+  "felder": [
+   "Farbe",
+   "Leine"
+  ],
+  "zu": {
+   "Blau · 3 m": [
+    "Blau",
+    "3 m"
+   ],
+   "Blau · 5 m": [
+    "Blau",
+    "5 m"
+   ],
+   "Weinrot · 3 m": [
+    "Weinrot",
+    "3 m"
+   ],
+   "Weinrot · 5 m": [
+    "Weinrot",
+    "5 m"
+   ],
+   "Braun · 3 m": [
+    "Braun",
+    "3 m"
+   ],
+   "Braun · 5 m": [
+    "Braun",
+    "5 m"
+   ],
+   "Blau · 3 m mit Beutelspender": [
+    "Blau",
+    "3 m mit Beutelspender"
+   ],
+   "Blau · 5 m mit Beutelspender": [
+    "Blau",
+    "5 m mit Beutelspender"
+   ],
+   "Weinrot · 3 m mit Beutelspender": [
+    "Weinrot",
+    "3 m mit Beutelspender"
+   ],
+   "Weinrot · 5 m mit Beutelspender": [
+    "Weinrot",
+    "5 m mit Beutelspender"
+   ],
+   "Braun · 3 m mit Beutelspender": [
+    "Braun",
+    "3 m mit Beutelspender"
+   ],
+   "Braun · 5 m mit Beutelspender": [
+    "Braun",
+    "5 m mit Beutelspender"
+   ]
+  }
+ },
+ "15493088346497": {
+  "feld": "Ausführung",
+  "felder": [
+   "Grösse",
+   "Ausführung"
+  ],
+  "zu": {
+   "30×50 cm nur Bezug": [
+    "30×50 cm",
+    "Nur Bezug"
+   ],
+   "45×45 cm nur Bezug": [
+    "45×45 cm",
+    "Nur Bezug"
+   ],
+   "50×50 cm nur Bezug": [
+    "50×50 cm",
+    "Nur Bezug"
+   ],
+   "30×50 cm mit Füllung": [
+    "30×50 cm",
+    "Mit Füllung"
+   ],
+   "45×45 cm mit Füllung": [
+    "45×45 cm",
+    "Mit Füllung"
+   ],
+   "40×40 cm nur Bezug": [
+    "40×40 cm",
+    "Nur Bezug"
+   ],
+   "55×55 cm nur Bezug": [
+    "55×55 cm",
+    "Nur Bezug"
+   ],
+   "60×60 cm nur Bezug": [
+    "60×60 cm",
+    "Nur Bezug"
+   ],
+   "65×65 cm nur Bezug": [
+    "65×65 cm",
+    "Nur Bezug"
+   ]
+  }
+ },
+ "16826246922631": {
+  "feld": "Ausführung",
+  "felder": [
+   "Grösse",
+   "Ausführung"
+  ],
+  "zu": {
+   "45×45 cm, nur Bezug": [
+    "45×45 cm",
+    "Nur Bezug"
+   ],
+   "45×45 cm, mit Füllung": [
+    "45×45 cm",
+    "Mit Füllung"
+   ],
+   "30×50 cm, mit Füllung": [
+    "30×50 cm",
+    "Mit Füllung"
+   ],
+   "30×50 cm, nur Bezug": [
+    "30×50 cm",
+    "Nur Bezug"
+   ]
+  }
+ },
+ "15509355692417": {
+  "feld": "Ausführung",
+  "felder": [
+   "Volumen",
+   "Farbe"
+  ],
+  "zu": {
+   "80 L · Schwarz": [
+    "80 l",
+    "Schwarz"
+   ],
+   "80 L · Blau": [
+    "80 l",
+    "Blau"
+   ],
+   "80 L · Dunkelblau": [
+    "80 l",
+    "Dunkelblau"
+   ],
+   "80 L · Orange": [
+    "80 l",
+    "Orange"
+   ],
+   "80 L · Rot": [
+    "80 l",
+    "Rot"
+   ],
+   "Orange": [
+    "100 l",
+    "Orange"
+   ],
+   "Schwarz": [
+    "100 l",
+    "Schwarz"
+   ],
+   "Blau": [
+    "100 l",
+    "Blau"
+   ],
+   "Dunkelblau": [
+    "100 l",
+    "Dunkelblau"
+   ],
+   "Rot": [
+    "100 l",
+    "Rot"
+   ]
+  }
+ },
+ "15517643964801": {
+  "feld": "Ausführung",
+  "felder": [
+   "Artikel",
+   "Farbe",
+   "Grösse"
+  ],
+  "zu": {
+   "Brustgeschirr XS · Graublau": [
+    "Geschirr",
+    "Graublau",
+    "XS"
+   ],
+   "Brustgeschirr S · Graublau": [
+    "Geschirr",
+    "Graublau",
+    "S"
+   ],
+   "Brustgeschirr M · Graublau": [
+    "Geschirr",
+    "Graublau",
+    "M"
+   ],
+   "Brustgeschirr L · Graublau": [
+    "Geschirr",
+    "Graublau",
+    "L"
+   ],
+   "Brustgeschirr XS · Rehbraun": [
+    "Geschirr",
+    "Rehbraun",
+    "XS"
+   ],
+   "Brustgeschirr S · Rehbraun": [
+    "Geschirr",
+    "Rehbraun",
+    "S"
+   ],
+   "Brustgeschirr M · Rehbraun": [
+    "Geschirr",
+    "Rehbraun",
+    "M"
+   ],
+   "Brustgeschirr L · Rehbraun": [
+    "Geschirr",
+    "Rehbraun",
+    "L"
+   ],
+   "Brustgeschirr XS · Kristallrosa": [
+    "Geschirr",
+    "Kristallrosa",
+    "XS"
+   ],
+   "Brustgeschirr S · Kristallrosa": [
+    "Geschirr",
+    "Kristallrosa",
+    "S"
+   ],
+   "Brustgeschirr M · Kristallrosa": [
+    "Geschirr",
+    "Kristallrosa",
+    "M"
+   ],
+   "Brustgeschirr L · Kristallrosa": [
+    "Geschirr",
+    "Kristallrosa",
+    "L"
+   ],
+   "Brustgeschirr XS · Leuchtgelb": [
+    "Geschirr",
+    "Leuchtgelb",
+    "XS"
+   ],
+   "Brustgeschirr S · Leuchtgelb": [
+    "Geschirr",
+    "Leuchtgelb",
+    "S"
+   ],
+   "Brustgeschirr M · Leuchtgelb": [
+    "Geschirr",
+    "Leuchtgelb",
+    "M"
+   ],
+   "Brustgeschirr L · Leuchtgelb": [
+    "Geschirr",
+    "Leuchtgelb",
+    "L"
+   ],
+   "Brustgeschirr XS · Quarzgrau": [
+    "Geschirr",
+    "Quarzgrau",
+    "XS"
+   ],
+   "Brustgeschirr S · Quarzgrau": [
+    "Geschirr",
+    "Quarzgrau",
+    "S"
+   ],
+   "Brustgeschirr M · Quarzgrau": [
+    "Geschirr",
+    "Quarzgrau",
+    "M"
+   ],
+   "Brustgeschirr L · Quarzgrau": [
+    "Geschirr",
+    "Quarzgrau",
+    "L"
+   ],
+   "Leine 150×2.0 cm · Blau": [
+    "Leine",
+    "Blau",
+    "150 × 2 cm"
+   ],
+   "Leine 150×1.5 cm · Braun": [
+    "Leine",
+    "Braun",
+    "150 × 1.5 cm"
+   ],
+   "Leine 150×2.0 cm · Braun": [
+    "Leine",
+    "Braun",
+    "150 × 2 cm"
+   ],
+   "Leine 150×1.5 cm · Rosa": [
+    "Leine",
+    "Rosa",
+    "150 × 1.5 cm"
+   ],
+   "Leine 150×2.0 cm · Rosa": [
+    "Leine",
+    "Rosa",
+    "150 × 2 cm"
+   ],
+   "Leine 150×1.5 cm · Leuchtgelb": [
+    "Leine",
+    "Leuchtgelb",
+    "150 × 1.5 cm"
+   ],
+   "Leine 150×2 cm · Leuchtgelb": [
+    "Leine",
+    "Leuchtgelb",
+    "150 × 2 cm"
+   ],
+   "Leine 150×1.5 cm · Grau": [
+    "Leine",
+    "Grau",
+    "150 × 1.5 cm"
+   ],
+   "Leine 150×2 cm · Grau": [
+    "Leine",
+    "Grau",
+    "150 × 2 cm"
+   ],
+   "Beutel 10×7 cm · Blau": [
+    "Beuteltasche",
+    "Blau",
+    "10 × 7 cm"
+   ],
+   "Beutel 10×7 cm · Braun": [
+    "Beuteltasche",
+    "Braun",
+    "10 × 7 cm"
+   ],
+   "Beutel 10×7 cm · Rosa": [
+    "Beuteltasche",
+    "Rosa",
+    "10 × 7 cm"
+   ],
+   "Beutel 10×7 cm · Gelb": [
+    "Beuteltasche",
+    "Gelb",
+    "10 × 7 cm"
+   ],
+   "Beutel 10×7 cm · Grau": [
+    "Beuteltasche",
+    "Grau",
+    "10 × 7 cm"
+   ],
+   "Beutel 10×7 cm · Grün": [
+    "Beuteltasche",
+    "Grün",
+    "10 × 7 cm"
+   ],
+   "Set XS · Leuchtgelb": [
+    "Geschirr und Leine",
+    "Leuchtgelb",
+    "XS"
+   ],
+   "Set S · Leuchtgelb": [
+    "Geschirr und Leine",
+    "Leuchtgelb",
+    "S"
+   ],
+   "Set M · Leuchtgelb": [
+    "Geschirr und Leine",
+    "Leuchtgelb",
+    "M"
+   ],
+   "Set L · Leuchtgelb": [
+    "Geschirr und Leine",
+    "Leuchtgelb",
+    "L"
+   ],
+   "Set XS · Kristallrosa": [
+    "Geschirr und Leine",
+    "Kristallrosa",
+    "XS"
+   ],
+   "Set S · Kristallrosa": [
+    "Geschirr und Leine",
+    "Kristallrosa",
+    "S"
+   ],
+   "Set M · Kristallrosa": [
+    "Geschirr und Leine",
+    "Kristallrosa",
+    "M"
+   ],
+   "Set L · Kristallrosa": [
+    "Geschirr und Leine",
+    "Kristallrosa",
+    "L"
+   ],
+   "Set XS · Rehbraun": [
+    "Geschirr und Leine",
+    "Rehbraun",
+    "XS"
+   ],
+   "Set S · Rehbraun": [
+    "Geschirr und Leine",
+    "Rehbraun",
+    "S"
+   ],
+   "Set M · Rehbraun": [
+    "Geschirr und Leine",
+    "Rehbraun",
+    "M"
+   ],
+   "Set L · Rehbraun": [
+    "Geschirr und Leine",
+    "Rehbraun",
+    "L"
+   ],
+   "Set XS · Quarzgrau": [
+    "Geschirr und Leine",
+    "Quarzgrau",
+    "XS"
+   ],
+   "Set S · Quarzgrau": [
+    "Geschirr und Leine",
+    "Quarzgrau",
+    "S"
+   ],
+   "Set M · Quarzgrau": [
+    "Geschirr und Leine",
+    "Quarzgrau",
+    "M"
+   ],
+   "Set L · Quarzgrau": [
+    "Geschirr und Leine",
+    "Quarzgrau",
+    "L"
+   ],
+   "Set M · Graublau": [
+    "Geschirr und Leine",
+    "Graublau",
+    "M"
+   ],
+   "Set L · Graublau": [
+    "Geschirr und Leine",
+    "Graublau",
+    "L"
+   ]
+  }
  }
 }
