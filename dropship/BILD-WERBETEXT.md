@@ -1,8 +1,8 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T18:47:36Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T18:48:59Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5085** in 1342 Produkten
+- Medien geprüft: **5086** in 1342 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
@@ -16,7 +16,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Edelstahl-Trinkflasche «Hydro» 570 ml `15412899676545` | [69552061284737](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94a0e0da-1f2f-47ce-ad2f-33ec82e8fea7_water_trans.jpg) | 48 | Convenient advantages are visible open insulated cup operation | ENTFERNT |
 | Handgemachte Fake Nails für Maniküre `15510318940545` | [70633075310977](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2403080358360323100.jpg) | 43 | buy free Nail Size Chart Dimensions index middle | offen |
 | Beruhigungsspielzeug für Haustiere `15453791551873` | [69926764544385](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c62c7d1d-a718-48da-9706-17a884df65b5.jpg) | 38 | THIS SNUGGLY SLOTH THE ULTIMATE SLEEP AID ENSURING | offen |
-| Heizbare Winterhaube für Fahrrad & Ski `15453769859457` | [69926690554241](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1722437663757307904.jpg) | 35 | hea Resist the cold Cheeks feel hot two | offen |
+| Sturmhaube mit Heizung für Velo und Ski, 3 Stufe `15453769859457` | [69926690554241](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1722437663757307904.jpg) | 35 | hea Resist the cold Cheeks feel hot two | offen |
 | Velolicht vorne mit Halterung, 350 Lumen `15448957223297` | [69862628753793](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6ec0a3dc-5ff7-4919-9833-ca59f27106b0_trans.jpg) | 34 | Smart gesture sensing Wave sensor lighting switch When | ENTFERNT |
 | Fahrradhelm für sicheres Radfahren `15453769073025` | [69926689276289](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7069a30b-403b-43cf-9d90-e5b3dbb7eea6_trans.jpg) | 31 | adjust the wrapping floating adjustment system design The | ENTFERNT |
 | Kabelloser Audio-Adapter für TV & Kopfhörer `15504083288449` | [70584177918337](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9165c63c-fb2b-4df7-b0c0-c45b2180e9f4.jpg) | 31 | Bluetooth Super Guarantee AUDIO DELAY with these super | offen |
