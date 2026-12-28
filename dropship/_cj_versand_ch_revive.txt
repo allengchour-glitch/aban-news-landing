@@ -1263,3 +1263,5 @@
 15495066878337	keine-linie	vollautomatisches-auto-und-fahrzeugladegerat-602500
 15495082475905	keine-linie	weinroter-kunstnagel-zum-aufkleben-extra-lang-651600
 15495115833729	keine-linie	dunkle-prinzessin-gipsrose-zum-aufkleben-628400
+15467040539009	lieferbar-aber-verlust	zweifacher-handrasenmaher-609000	-1.78
+15481700876673	wiederbelebt	bluetooth-speaker-mit-mikrofon-stage-lights-610300	119.55	19.38

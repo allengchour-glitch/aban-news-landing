@@ -1370,3 +1370,28 @@
 16822068412807	draft-kein-eu-stecker:US	2026-12-21	Mini-Reiskocher 1,2 l – 200 W
 16822083322247	unklar-eu-vorhanden:EU/UK	2026-12-21	Elektrischer Fritteuse 3,5 L
 16822087352711	draft-kein-eu-stecker:US	2026-12-21	Heizdecke mit Temperaturregler, waschbar
+15447875715457	mehrere-varianten	2026-12-27	Kabelloser Bildschirm-Adapter fürs Smartphone
+15448807735681	kein-stecker-merkmal	2026-12-27	Lipliner- und Lipgloss-Set
+15448932516225	mehrere-varianten	2026-12-27	Lockenstab 2-in-1 für Volumen und Glätte
+15448933958017	mehrere-varianten	2026-12-27	Lockenstab mit Ionen für Wasserwellen
+15449131123073	mehrere-varianten	2026-12-27	Kabelloser Bildschirm-Adapter G100 für iPhone und iPad
+15449131581825	kein-stecker-merkmal	2026-12-27	Recovery-Adapter für iPhone-Reparaturen (USB-C)
+15449425543553	mehrere-varianten	2026-12-27	Tischlampe in Schwebe-Optik mit Ladestation
+15449428328833	mehrere-varianten	2026-12-27	Epilierer 2-in-1 für den ganzen Körper
+15449431048577	mehrere-varianten	2026-12-27	Mini-Dampfbügeleisen für unterwegs
+15450109215105	mehrere-varianten	2026-12-27	Malen nach Zahlen «Heissluftballone am See»
+15453767074177	kein-stecker-merkmal	2026-12-27	Samtmatter Lipliner
+15453824876929	mehrere-varianten	2026-12-27	Lipliner und Lippenpflege im Set
+15454002381185	mehrere-varianten	2026-12-27	Tragbarer Mini-Standmixer
+15454107369857	mehrere-varianten	2026-12-27	Glättbürste für glattes und welliges Haar
+15454124278145	mehrere-varianten	2026-12-27	Automatischer Lockenstab
+15454914249089	kein-stecker-merkmal	2026-12-27	Adapter VGA auf HDMI-Buchse mit USB und Audio
+15454915428737	nur-eu-version	2026-12-27	Glätteisen mit Ionen, auch für Wellen
+15454915789185	mehrere-varianten	2026-12-27	Automatischer Lockenstab, 32 mm
+15454915887489	mehrere-varianten	2026-12-27	Lockenstab mit Infrarot
+15496402895233	eu-variante-belegt	2026-12-27	Kabelloses Glätteisen für die Haarspitzen
+15499444650369	eu-variante-belegt	2026-12-27	Elektrische Glättbürste
+15499445174657	mehrere-varianten	2026-12-27	Kompaktes kabelloses Glätteisen
+15499448484225	mehrere-varianten	2026-12-27	Lockenstab mit Klemme, Weiss und Gold
+15499448877441	mehrere-varianten	2026-12-27	Glätteisen mit Goldkeramik-Beschichtung
+15499594924417	mehrere-varianten	2026-12-27	Kabelloser Akku-Lockenstab mit automatischer Drehfunktion

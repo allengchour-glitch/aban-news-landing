@@ -3850,3 +3850,8 @@ gid://shopify/Product/15499781276033	ok	Multifunktionales Wireless-Ladegerät
 gid://shopify/Product/15500511412609	ok	Weilanda Schnellladegerät fürs Auto
 gid://shopify/Product/15516155707777	ok	Kinder-Smartwatch E7 mit 4G, Videoanruf und GPS
 gid://shopify/Product/16652091752839	ok	Smartwatch mit Kamera und Sportfunktionen
+gid://shopify/Product/16778000499079	ok	Smartwatch mit Bluetooth, Schrittzähler & Nachrichten
+gid://shopify/Product/16805645123975	ok	LED-Gesichtsmaske mit 280 Lichtern, Schwarz-Gold
+gid://shopify/Product/16808703721863	ok	Projektor V6 950S – 300 ANSI-Lumen
+gid://shopify/Product/16811877368199	ok	LED-Gesichtsmaske mit Photonenlicht
+gid://shopify/Product/15451638169985	ok	WLAN Überwachungskamera mit Bewegungserkennung

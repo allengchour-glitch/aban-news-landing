@@ -1,23 +1,4 @@
 {
- "2026-11-24": {
-  "suchen": 13,
-  "irrelevant": 350,
-  "ohne_treffer": 3
- },
- "2026-11-25": {
-  "suchen": 40,
-  "irrelevant": 1779,
-  "relevant": 37,
-  "angelegt": 19,
-  "ohne_treffer": 22
- },
- "2026-11-26": {
-  "suchen": 5,
-  "irrelevant": 222,
-  "relevant": 8,
-  "ohne_treffer": 2,
-  "angelegt": 3
- },
  "2026-12-04": {
   "suchen": 36,
   "irrelevant": 1365,
@@ -121,5 +102,10 @@
   "relevant": 4,
   "angelegt": 2,
   "ohne_treffer": 2
+ },
+ "2026-12-28": {
+  "suchen": 1,
+  "irrelevant": 50,
+  "ohne_treffer": 1
  }
 }
