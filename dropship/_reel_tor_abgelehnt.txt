@@ -408,3 +408,5 @@ CJBJPFST00536-Purple	2026-12-28	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, -3, 0
 CJYDQTLY00023-Green	2026-12-28	FREMDMARKE: FLAME
 CJNS160988301AZ	2026-12-28	BILDPREIS 27.99 ≠ Caption 27.90
 CJLY241044601AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 4.6 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJQB223640401AZ	2026-12-28	JURY 6.33: Das erste Bild zeigt die Jacke zwar gross, wirkt aber wie fremdes Lifestyle-Material mit unscharfen Balken und sichtbare
+CJLY106265201AZ	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
