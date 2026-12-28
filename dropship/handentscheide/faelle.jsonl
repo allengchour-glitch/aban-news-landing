@@ -79,3 +79,42 @@
 {"id": "15511942824321", "grund": "Babykissen mit Mulde (Kopfformkissen für Säuglinge): Kissen gehören wegen Erstickungsgefahr nicht ins Babybett, gefährliche Babyware", "entwurf": ["sicherheit-nicht-live"]}
 {"id": "15520397394305", "grund": "Grosses H auf Orange, geschmückte Pferde und Rundemblem: Muster der Luxusmarke Hermès.", "entwurf": ["marken-faelschung-nicht-live"]}
 {"id": "15501054869889", "grund": "Bekannte Filmfiguren: der kleine weisse Totoro und die Russmännchen aus «Mein Nachbar Totoro», auf dem Beutel steht der japanische Filmtitel.", "entwurf": ["lizenzfigur-nicht-live"]}
+{"id": "16604931916167", "grund": "Zusatzpolster für den Auto-Kindersitz ohne Prüfnachweis (UN R44/R129)", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "16779018699143", "grund": "Notruf-Armband, dessen Funk und Notruf hier nicht belegt sind", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "15447909007745", "grund": "Kratzerspray fürs Brillenglas: unmögliches Versprechen, Isopropylalkohol ohne deutschen Gefahrenhinweis", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "16612772086151", "grund": "2800 W, eine Schweizer Steckdose trägt 2300 W", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "15497451831681", "grund": "Teeservice aus Zinklegierung ohne Nachweis für Lebensmittelkontakt", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "15496371339649", "grund": "Schweisserkleidung (Schutzausrüstung) ohne CE-Zeichen und Norm", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "16801423982983", "grund": "Akku-Kettensäge ohne CE-Erklärung und deutsche Anleitung, Leistungsangaben widersprechen sich", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "15459128672641", "grund": "Badesitz für Babys ohne belegte Norm, Ertrinkungsgefahr", "entwurf": ["sicherheit-nicht-live"]}
+{"id": "15509370274177", "grund": "Kapseln zum Aufhellen der Haut, fremde Markennamen auf der Packung, keine Inhaltsstoffe", "entwurf": ["kosmetik-ungeklaert-nicht-live"]}
+{"id": "15499059888513", "grund": "Serum mit 4 % Tranexamsäure, Zulässigkeit als Kosmetik nicht belegt", "entwurf": ["kosmetik-ungeklaert-nicht-live"]}
+{"id": "16805962973575", "grund": "Auf Fläschchen und Dosen steht «gegen Akne»", "entwurf": ["heilversprechen-nicht-live"]}
+{"id": "15516215542145", "grund": "Elektronisches Mückenarmband ohne belegte Wirkung", "entwurf": ["heilversprechen-nicht-live"]}
+{"id": "16820004979079", "grund": "Schachtel und Schalen tragen SUREFEED (Sure Petcare)", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "15507783582081", "grund": "Etikett AIRTAC, Echtheit nicht belegt", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "15503164604801", "grund": "Balance-Board mit den Fotos des Herstellers Stapelstein", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "16651378065799", "grund": "IRON MAN auf dem Bodenfach", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id": "16812148949383", "grund": "IPL-Haarentfernung: MepV Anhang 1, ohne Konformitätspapiere", "entwurf": ["medizinprodukt-nicht-live"]}
+{"id": "15502587756929", "grund": "IPL-Haarentfernung: MepV Anhang 1, ohne Konformitätspapiere", "entwurf": ["medizinprodukt-nicht-live"]}
+{"id": "16815759327623", "grund": "IPL-Haarentfernung: MepV Anhang 1, ohne Konformitätspapiere", "entwurf": ["medizinprodukt-nicht-live"]}
+{"id": "16825880707463", "grund": "IPL-Haarentfernung: MepV Anhang 1, ohne Konformitätspapiere", "entwurf": ["medizinprodukt-nicht-live"]}
+{"id": "15493800100225", "grund": "Etui mit Kralle und Krokodilschuppen, keine CITES-Papiere", "entwurf": ["artenschutz-nicht-live"]}
+{"id": "15522152677761", "grund": "Echtes Fell ohne Angabe der Tierart", "entwurf": ["pelz-ungeklaert-nicht-live"]}
+{"id": "15448883528065", "grund": "Funkschlüssel 370/315 MHz, hier nicht frei nutzbar", "entwurf": ["funk-nicht-live"]}
+{"id": "15522128593281", "grund": "Kamera im Gehäuse einer Tischlampe (Art. 179sexies StGB)", "entwurf": ["spionage-nicht-live"]}
+{"id": "16809518498183", "grund": "Netzteil mit US-Stecker, keine EU-Ausführung", "entwurf": ["netzspannung-110v-nicht-live"]}
+{"id": "16611604234631", "grund": "Pumpe mit US-Stecker, keine EU-Ausführung", "entwurf": ["netzspannung-110v-nicht-live"]}
+{"id": "15501382189441", "grund": "Elektropfanne mit chinesischem Stecker", "entwurf": ["netzspannung-110v-nicht-live"]}
+{"id": "15510321987969", "grund": "18 Muster auf den Bildern ohne Wahl, Haargummi für CHF 26.90", "entwurf": ["falsche-ware-nicht-live"]}
+{"id": "15500511412609", "grund": "Ablage nur für ein Auto, das es hier nicht gibt (Toyota Wildlander)", "entwurf": ["falsche-ware-nicht-live"]}
+{"id": "15448965054849", "grund": "Sandwichform, bei der niemand sagt, wie sie heizt", "entwurf": ["falsche-ware-nicht-live"]}
+{"id": "15496579023233", "grund": "Armband mit Namen, es fehlt das Feld für den Namen", "entwurf": ["falsche-ware-nicht-live"]}
+{"id": "16610070364551", "grund": "Beistelltisch für CHF 341.90, Einkauf mit Fracht rund CHF 250", "entwurf": ["preis-unverkaeuflich-nicht-live"]}
+{"id": "15480486920577", "grund": "MicroSD mit 8 GB für CHF 43.90", "entwurf": ["preis-unverkaeuflich-nicht-live"]}
+{"id": "15448876220801", "grund": "Ausführung für CHF 122.90 zeigt ein normales Silikonband", "weg": ["Orange (Ledergeflecht)"]}
+{"id": "15447969956225", "grund": "Set für CHF 155.90 ohne bekannten Inhalt", "weg": ["Familien · Set"]}
+{"id": "16816200712583", "grund": "Zwei Motive tragen fremde Namen gross auf der Ware (STARWARS GAIDEN, GMK AWAKEN)", "weg": ["Hase im Weltraum, rosa", "Cyber-Muster, schwarz und rot"]}
+{"id": "16604930769287", "grund": "Blüte mit verschlungenen Bögen wie bei Chanel", "weg": ["Schwarz mit Kamelien"]}
+{"id": "15508415185281", "grund": "Nur vier Ersatzfilter zum Preis des ganzen Brunnens", "weg": ["Nur 4 Ersatzfilter, ohne Brunnen"]}
+{"id": "16603469087111", "grund": "Kabel mit US-Stecker auf dem Bild", "weg": ["Grünes Glas, mit Kabel und Stecker"]}
