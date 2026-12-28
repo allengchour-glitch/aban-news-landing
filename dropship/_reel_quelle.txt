@@ -815,3 +815,5 @@ CJLY274850901AZ	2026-12-28	vorrat	718	ready	schwach<720
 CJLY240782701AZ	2026-12-28	vorrat	720	schnitt-3	
 CJLY185319601AZ	2026-12-28	vorrat	540	ready	schwach<720
 CJYD183329501AZ	2026-12-28	cj	540	ready	schwach<720
+CJJJJTCF01378-Black	2026-12-28	cj-video3	540	schnitt-3	schwach<720
+CJNS169551101AZ	2026-12-28	vorrat	540	fremdmarke	schwach<720

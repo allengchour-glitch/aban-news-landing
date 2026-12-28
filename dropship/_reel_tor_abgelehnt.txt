@@ -402,3 +402,5 @@ CJYD198596701AZ	2026-12-28	FILM DOPPELT: cjreel-CJZN285469601AZ (0.29, 2026-12-2
 CJLY205907601AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 1.2 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJLY236555001AZ	2026-12-28	JURY 5.5: Das erste Bild zeigt das Kleid nur unvorteilhaft angeschnitten auf einer Plastikpuppe vor zerknittertem Hintergrund; das
 CJLY240782701AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 3.1 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJJJJTCF01378-Black	2026-12-28	schnitt 3: UNGEEIGNET: nur 4.9 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+CJNS169551101AZ	2026-12-28	FREMDMARKE: TMA
