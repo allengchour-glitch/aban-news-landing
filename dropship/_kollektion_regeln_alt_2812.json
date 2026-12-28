@@ -1058,5 +1058,570 @@
     }
    ]
   }
+ },
+ "katzenwelt": {
+  "id": "gid://shopify/Collection/689884070273",
+  "handle": "katzenwelt",
+  "title": "Katzenwelt",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 1473
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Katzen"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Schal mit Katzenmotiv und Fransen"
+    },
+    {
+     "title": "Malen nach Zahlen – Malen-nach-Zahlen-Set mit Katzenmotiv"
+    },
+    {
+     "title": "Hundepullover mit Kapuze und Katzenmotiv"
+    },
+    {
+     "title": "Ovale Futtermatte für Hunde und Katzen"
+    },
+    {
+     "title": "Langes Katzen-Plüschtier als Kuschelkissen"
+    },
+    {
+     "title": "Gesichtssprüher mit Katzenohren-Design"
+    },
+    {
+     "title": "Nachtlicht mit Katzenpfoten-Motiv und Magnet"
+    },
+    {
+     "title": "Gartenstecker Set mit Katzen und Schmetterling"
+    },
+    {
+     "title": "Kurzes Portemonnaie mit Katzenmuster"
+    },
+    {
+     "title": "Elektronische Maus für Katzen"
+    },
+    {
+     "title": "Katzenkissen fürs Sofa"
+    },
+    {
+     "title": "Katzenkissen 60×28 cm – Kurzplüsch, schwarz/grau/gelb"
+    },
+    {
+     "title": "Buchstütze Katzenbüro, Holz-Bausatz"
+    },
+    {
+     "title": "Katzenstreu-Filterbeutel mit Zugband · 7 Stück"
+    }
+   ]
+  }
+ },
+ "haustier-napf-futter": {
+  "id": "gid://shopify/Collection/690626527617",
+  "handle": "haustier-napf-futter",
+  "title": "Näpfe & Futter-Zubehör",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 658
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Napf"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Fressnapf"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Futternapf"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Trinkbrunnen"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Futterspender"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Trinkflasche für Hunde mit integriertem Napf"
+    },
+    {
+     "title": "Trinkflasche mit Napf für Haustiere, höhenverstellbar"
+    },
+    {
+     "title": "Antischlingnapf für Hunde mit Labyrinth-Struktur"
+    },
+    {
+     "title": "Box-Speedball mit Saugnapf"
+    },
+    {
+     "title": "Trinkbecher aus Glas mit Saugnapffuss · 470 ml"
+    },
+    {
+     "title": "Trinkbrunnen für Hunde und Katzen 2,5 l"
+    },
+    {
+     "title": "Futternapf-Station aus Holz mit 3 Näpfen"
+    },
+    {
+     "title": "Erhöhter Doppelnapf aus Edelstahl"
+    },
+    {
+     "title": "Futternapf und Heuraufe zum Aufhängen"
+    },
+    {
+     "title": "Sit-up-Stange mit Saugnapf verstellbar"
+    },
+    {
+     "title": "6L Futterspender für Hund und Katze"
+    },
+    {
+     "title": "Futterspender mit Trinknapf für Hund & Katze"
+    },
+    {
+     "title": "Automatischer Futternapf mit Trinkschale für Katze"
+    },
+    {
+     "title": "Silikonsaugnapf Hundeschüssel"
+    }
+   ]
+  }
+ },
+ "hautpflege": {
+  "id": "gid://shopify/Collection/689027481985",
+  "handle": "hautpflege",
+  "title": "Gesichtspflege & Hautpflege",
+  "sortOrder": "CREATED_DESC",
+  "productsCount": {
+   "count": 1004
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Serum"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Gesichtspflege"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Feuchtigkeit"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Anti-Aging"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Hautpflege"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Eye-Patch"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Gesichtsmaske"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Feuchtigkeitsmaske"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Tuchmaske"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Augenmaske"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Peel-off"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Gesichtscreme"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Handcreme"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Hautcreme"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Pflegecreme"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Nachtcreme"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Tagescreme"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Augencreme"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Körpercreme"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Schnürsenkel-Beutel für Schuhe – Staub & Feuchtigkeitsschutz"
+    },
+    {
+     "title": "Gesichtsmaskenbereiter für selbstgemachte Masken"
+    },
+    {
+     "title": "LED-Gesichtsmaske mit Halsaufsatz für LED-Licht"
+    },
+    {
+     "title": "Körperöl zur Hautpflege in der Pipettenflasche"
+    },
+    {
+     "title": "Gesichtsbehandlungsgerät mit Blaulicht zur Hautpflege"
+    },
+    {
+     "title": "LED-Lichtgerät mit Ladestation für die Gesichtspflege"
+    },
+    {
+     "title": "Gesichtsmassageroller für die Hautpflege"
+    },
+    {
+     "title": "Gesichtsmaske mit LED-Licht zur Hautpflege"
+    },
+    {
+     "title": "Porenreiniger mit Kamera zur Gesichtspflege"
+    },
+    {
+     "title": "Aftershave-Spray zur Gesichtspflege für Herren"
+    },
+    {
+     "title": "Magnetische Gesichtsmaske mit Applikator"
+    },
+    {
+     "title": "Gesichtscreme im Tiegel für Damen 4 g"
+    },
+    {
+     "title": "Kurkuma Hautpflege-Set für die Gesichtspflege · 10 Stück"
+    },
+    {
+     "title": "Gesichtsmaske zur Feuchtigkeitspflege im Set · 5 Stück"
+    }
+   ]
+  }
+ },
+ "camping-outdoor": {
+  "id": "gid://shopify/Collection/689118773633",
+  "handle": "camping-outdoor",
+  "title": "Camping & Outdoor",
+  "sortOrder": "MANUAL",
+  "productsCount": {
+   "count": 799
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "camping"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Camping"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Campingzelt"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Wurfzelt"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Strandzelt"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kuppelzelt"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Isomatte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Schlafsack"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Gaskocher"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kühlbox"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Picknick"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Stirnlampe"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Hängematte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Survival"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Trekking"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Wanderrucksack"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Leichter Trekking-Rucksack"
+    },
+    {
+     "title": "Outdoor Rucksack 50L – Wandern, Camping, Reisen"
+    },
+    {
+     "title": "Ultraleichter, tragbarer Outdoor Gaskocher"
+    },
+    {
+     "title": "Portabler Gaskocher für Outdoor"
+    },
+    {
+     "title": "Vintage-Petroleumlampe für Camping"
+    },
+    {
+     "title": "Katzen-Hängematte für Fenster"
+    },
+    {
+     "title": "Leichtes Strandzelt für 2-3 Personen"
+    },
+    {
+     "title": "Hundebett Warmer Schlafsack"
+    },
+    {
+     "title": "LED-Stirnlampe mit Bewegungssensor"
+    },
+    {
+     "title": "Kohlenmonoxidmelder für Zuhause & Camping"
+    },
+    {
+     "title": "Camping-Topfset aus harteloxiertem Aluminium"
+    },
+    {
+     "title": "Hängematte mit Moskitonetz, Pop-up"
+    },
+    {
+     "title": "Outdoor-Hängematte mit Sonnenschutz"
+    },
+    {
+     "title": "Leichter Wanderrucksack mit grossem Volumen"
+    }
+   ]
+  }
+ },
+ "wandern-trekking": {
+  "id": "gid://shopify/Collection/689778033025",
+  "handle": "wandern-trekking",
+  "title": "Wandern & Trekking",
+  "sortOrder": "MANUAL",
+  "productsCount": {
+   "count": 340
+  },
+  "ruleSet": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "wandern"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Wanderstock"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Trekkingstock"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Wanderrucksack"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Stirnlampe"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Thermosflasche"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Isomatte"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Camping-Schlafsack"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Wanderschuhe"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Trekking"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Kompass"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Fernglas"
+    }
+   ]
+  },
+  "products": {
+   "nodes": [
+    {
+     "title": "Leichter Trekking-Rucksack"
+    },
+    {
+     "title": "Outdoor-Wanderschuhe mit Fünf-Finger-Design"
+    },
+    {
+     "title": "Smarte Thermosflasche 450ml"
+    },
+    {
+     "title": "Digitaluhr Sport mit Höhenmesser, Barometer und Kompass"
+    },
+    {
+     "title": "LED-Stirnlampe mit Bewegungssensor"
+    },
+    {
+     "title": "Leichter Wanderrucksack mit grossem Volumen"
+    },
+    {
+     "title": "Kompass mit Ledergehäuse Vintage Taschenuhr"
+    },
+    {
+     "title": "Leichter Wanderrucksack 25 L für Outdoor-Trekking"
+    },
+    {
+     "title": "Outdoor Trekking Rucksack 70 l"
+    },
+    {
+     "title": "Trekking-Rucksack für Outdoor-Sport"
+    },
+    {
+     "title": "Trekking-Rucksack 35 L"
+    },
+    {
+     "title": "Leichter Trekkingrucksack, 11 Liter"
+    },
+    {
+     "title": "Wasserdichter Nylon Wanderrucksack 20-35 L"
+    },
+    {
+     "title": "Wanderrucksack 45 L, wasserfest"
+    }
+   ]
+  }
  }
 }

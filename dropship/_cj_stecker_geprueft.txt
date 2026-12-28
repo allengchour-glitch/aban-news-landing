@@ -1420,3 +1420,43 @@
 15501882098049	mehrere-varianten	2026-12-27	Beheizte Glättbürste
 15504089514369	mehrere-varianten	2026-12-27	Gurtschloss-Adapter für die Hundesicherung im Auto
 15506224513409	mehrere-varianten	2026-12-27	Federadapter für Surfskates
+15508461879681	mehrere-varianten	2026-12-27	Zubehör für Insta360 ONE X2: Schutz, Stick, Halter und Lades
+15508464632193	kein-stecker-merkmal	2026-12-27	Dampfkorb und Pizzaform für den Airfryer
+15509370470785	kein-stecker-merkmal	2026-12-27	Stapelbarer Halter für Nähmaschinenspulen
+15509836988801	kein-stecker-merkmal	2026-12-27	Bretzeli- und Waffeleisen für den Herd, für Hörnchen und dün
+15523938992513	kein-stecker-merkmal	2026-12-27	Kabelloser Bildschirm-Adapter für den Fernseher
+16612772675975	mehrere-varianten	2026-12-27	Kabelloser Gemüsereiniger mit Ladestation
+16615669072263	mehrere-varianten	2026-12-27	Glätteisen und Lockenstab mit Ionen
+16731870167431	kein-stecker-merkmal	2026-12-27	Kabellose Ladeschale für Ford F150 Raptor
+16732105736583	mehrere-varianten	2026-12-27	Heizdecke mit Graphen, 150 × 80 cm
+16800047071623	kein-stecker-merkmal	2026-12-27	Lipliner-Set matt, 12 Farben
+16811573051783	mehrere-varianten	2026-12-27	Elektrische Silikon-Gesichtsbürste mit Ladestation
+16815853863303	mehrere-varianten	2026-12-27	Kabelset mit Adaptern im Etui, auch Handyständer, 65 W
+16822280880519	mehrere-varianten	2026-12-27	Industrie-Staubsauger-Filterbeutel – Ersatzteil
+16822551085447	kein-stecker-merkmal	2026-12-27	Gehäuse-Lichtblende für Netzteilabdeckung
+16825202704775	kein-stecker-merkmal	2026-12-27	Ladestation für Switch Controller mit LED-Anzeige
+16825777258887	eu-variante-belegt	2026-12-27	Kompakte Kaffeemaschine mit Tasse für Einzelportionen
+16825779945863	mehrere-varianten	2026-12-27	Elektrischer Reiskocher mit Digitalanzeige
+16825825001863	mehrere-varianten	2026-12-27	Tragbarer USB-Standmixer für Smoothies und Säfte
+16825869894023	kein-stecker-merkmal	2026-12-27	Lipliner Set mit zwölf matten Konturenstiften
+16825882640775	mehrere-varianten	2026-12-27	Elektrischer Epilierer mit vier Aufsätzen für Damen
+16825914950023	kein-stecker-merkmal	2026-12-27	Bluetooth-Adapter mit Drehregler und Audio-Anschlüssen
+16825928483207	mehrere-varianten	2026-12-27	Gesichtsmassagegerät mit LCD-Bildschirm und Ladestation
+16825937494407	mehrere-varianten	2026-12-27	Ladestation mit integrierter Leuchte für Smartphones
+16826243711367	kein-stecker-merkmal	2026-12-27	Gesichtsmassagegerät mit Ladestation und Display
+16826255835527	mehrere-varianten	2026-12-27	Kompakter Epilierer für Damen
+16826257637767	mehrere-varianten	2026-12-27	Externer USB-Audioadapter mit Lautstärkeregler
+16826257998215	mehrere-varianten	2026-12-27	Elektrischer Epilierer mit Aufsätzen für Damen
+16827072872839	kein-stecker-merkmal	2026-12-27	Tragbarer Standmixer mit Akku und Deckel
+16827373158791	kein-stecker-merkmal	2026-12-27	LED-Lichtgerät mit Ladestation für die Gesichtspflege
+16827513340295	kein-stecker-merkmal	2026-12-27	Multifunktions-Epilierer mit Aufsätzen für Damen
+15466876830081	mehrere-varianten	2026-12-27	Garnrollenständer aus Kunststoff für die Nähmaschine
+15479375724929	mehrere-varianten	2026-12-27	Ladeadapter mit Abschaltung bei vollem Akku
+15479416783233	mehrere-varianten	2026-12-27	Schnellladegerät mit 2 Anschlüssen, 100 W, EU-Stecker
+15481681215873	kein-stecker-merkmal	2026-12-27	EZCast2: kabelloser Bildschirm-Adapter 4K
+15481887883649	kein-stecker-merkmal	2026-12-27	Ring zum Abschluss mit Doktorhut und Diplomrolle, verstellba
+15485346972033	mehrere-varianten	2026-12-27	Ladestation für zwei PS5-Controller mit Anzeige
+15485541876097	kein-stecker-merkmal	2026-12-27	Mini-Glättbürste mit Akku und Schutzdeckel
+15495086997889	kein-stecker-merkmal	2026-12-27	Kabelloses Mini-Glätteisen mit Akku, schwarz
+15495121797505	eu-variante-belegt	2026-12-27	Schmales Glätteisen mit Temperaturstufen, blau-silber
+15496332870017	kein-stecker-merkmal	2026-12-27	Hunde-Suchspielzeug in Toasterform

@@ -3858,3 +3858,12 @@ gid://shopify/Product/15451638169985	ok	WLAN Überwachungskamera mit Bewegungser
 gid://shopify/Product/15495074840961	ok	Bluetooth-Lautsprecher mit Wecker und Ladefunktion
 gid://shopify/Product/15506242470273	ok	Q9 Smartwatch mit Herzfrequenz und Fitness-Tracker
 gid://shopify/Product/15519829361025	ok	Mini-Projektor mit Multi-Screen Funktion
+gid://shopify/Product/16609737933191	ok	Multifunktionales Smart-Ladegerät
+gid://shopify/Product/16613793268103	ok	Smart Eye Massagegerät mit Luftdruck und Wärme
+gid://shopify/Product/16615802110343	ok	Bluetooth Smartwatch mit Herzfrequenz & Blutsauerstoff
+gid://shopify/Product/16616556986759	ok	Fotorucksack für Kamera und Zubehör
+gid://shopify/Product/16638827594119	ok	Mini-Projektor für Heimkino
+gid://shopify/Product/16780488311175	ok	Projektor mit manuellem Fokus
+gid://shopify/Product/16788387922311	ok	LED-Projektor mit Bluetooth-Lautsprecher
+gid://shopify/Product/16803837378951	ok	Smartwatch WS10 mit 128 GB Speicher
+gid://shopify/Product/16809620078983	ok	Smartwatch mit Bluetooth-Telefonie und Silikonarmband
