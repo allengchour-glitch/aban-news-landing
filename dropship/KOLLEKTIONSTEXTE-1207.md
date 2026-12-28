@@ -89,3 +89,24 @@ Differenz-in-Differenzen Impressionen je Tag: 0.71 / 0.66 = **1.08** (behandelt 
 - **GSC für dieselben Seiten** (Impressionen vor → nach, Position): herren-winterschuhe 159 → 78 (56.5 → 45.5), herren-aktentaschen 134 → 74 (56.6 → 60.9), herren-hosen-cargo 160 → 47 (47.2 → 35.7), haustier-katzen 49 → 24 (61.1 → 62.8), teller-schalen-geschirrsets 12 → 14 (52.7 → 44.0), damen-hausschuhe 25 → 11 (53.5 → 53.0). Die Werte nach dem Start hatte `gsc.py` von Hand übertragen; sie stimmen mit der neuen Abfrage überein. Es fehlt keine Gruppen-Seite. Die Gruppensummen 956/362 und 328/116 lassen sich mit `gsc.py` wiederholen.
 - **Ergänzung zur Deutung:** 6 der 10 zusätzlichen Kontroll-Sitzungen kommen von einer einzigen Seite (`herren-umhaengetaschen`, 0 → 6). Ohne diese Seite steht die Kontrolle bei 11 → 15 (+4) und die behandelte Gruppe bei 9 → 12 (+3), also praktisch gleich. Die «−7» erklärt damit ein einzelner Ausreisser und kein Muster. Der Nenner 15 Tage für GSC unterschätzt beide Gruppen gleich (die letzten ~3 Tage sind unvollständig); auf das Verhältnis 1.08 wirkt das kaum.
 - **Urteil:** Kein Schaden (bestätigt). Die Sitzungen der behandelten Gruppe steigen, Warenkörbe gibt es weder vorher noch nachher, und bei Google entwickelt sie sich gleich wie die Kontrolle oder etwas besser. Es gibt keinen Rückweg und keine Entscheidung zum Ausrollen. Die Erfolgsschwelle vom 28.12. ist weiterhin klar verfehlt.
+
+## 7. Endmessung 28.12.2026 (~12:45 UTC) und Entscheid
+
+**Shop-Sitzungen (`--messen`, volle 21 Tage vor gegen 21 Tage nach dem 07.12., echte Besucher, Landeseite Kollektion):**
+
+| Quelle | Gruppe | Sitzungen vor → nach | Warenkörbe vor → nach |
+|---|---|---:|---:|
+| alle Quellen | behandelt (80) | 15 → 13 | 0 → 0 |
+| alle Quellen | Kontrolle (86) | 15 → 22 | 1 → 0 |
+| ChatGPT | behandelt | 11 → 10 | 0 → 0 |
+| ChatGPT | Kontrolle | 11 → 20 | 1 → 0 |
+
+**Google (OpenSEO, Dimension page, 18.11.–06.12. gegen 07.12.–25.12., je 19 Tage, ohne Parameter-Varianten):**
+
+| Gruppe | Impressionen vor → nach | Position (gewichtet) vor → nach | Klicks vor → nach |
+|---|---:|---:|---:|
+| behandelt | 777 → 494 (−36 %) | 53.1 → 42.7 | 2 → 1 |
+| Kontrolle | 278 → 149 (−46 %) | 53.3 → 50.5 | 2 → 0 |
+
+**Entscheid nach der vorher festgelegten Regel (§5):** Schwelle verfehlt (verlangt: mindestens doppelt so viele Sitzungen wie die Kontrolle und rund 15 mehr). Es werden KEINE weiteren Kollektionstexte in Serie geschrieben. Die 80 Texte bleiben, denn ein Schaden ist nicht gemessen; der einzige Hinweis auf Wirkung ist die Position bei Google (behandelt gut 10 Plätze besser, Kontrolle knapp 3), aber auf Platz 40 bis 50 bringt das keine Klicks. Die Kontrollgruppe ist damit frei.
+Daneben: `wanderschuhe-trekking` zeigt 07.12.–25.12. 3'794 Impressionen auf Position 9.8 ohne Klick. Das ist KEINE Nachfrage: fast alles fällt auf vier Tage (16.–18.12. und 22.12.), am Handy, verteilt auf Länder wie Argentinien, Kolumbien und Mexiko (gleicher Befund wie 22.12., Journal 🔎).
