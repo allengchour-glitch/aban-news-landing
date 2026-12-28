@@ -806,3 +806,5 @@ CJYDQTJM00080-Green2pc	2026-12-27	cj	682	schnitt-3	schwach<720
 CJJM296703801AZ	2026-12-28	shopify	960	schnitt-3	
 CJLY195184401AZ	2026-12-28	vorrat	720	schnitt-3	
 CJMY295667401AZ	2026-12-28	shopify	540	ready	schwach<720
+CJYD198596701AZ	2026-12-28	vorrat	540	film-doppelt	schwach<720
+CJLY178237501AZ	2026-12-28	vorrat	542	ready	schwach<720

@@ -398,3 +398,4 @@ CJJM123281201AZ	2026-12-27	JURY 4.67: Das Produkt ist zwar passend, aber die ers
 CJYDQTJM00080-Green2pc	2026-12-27	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: CJ-Wasserzeichen bei [130, 525, 140, 90] (You, sell))
 CJJM296703801AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 2.6 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJLY195184401AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 3.6 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJYD198596701AZ	2026-12-28	FILM DOPPELT: cjreel-CJZN285469601AZ (0.29, 2026-12-21)
