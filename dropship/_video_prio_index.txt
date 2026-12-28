@@ -5,11 +5,9 @@ gid://shopify/Product/15480462639489
 gid://shopify/Product/15493847843201
 gid://shopify/Product/15493863178625
 gid://shopify/Product/15495087456641
-gid://shopify/Product/15495226261889
 gid://shopify/Product/15495227572609
 gid://shopify/Product/15495233569153
 gid://shopify/Product/15496304132481
-gid://shopify/Product/15496529052033
 gid://shopify/Product/15496530821505
 gid://shopify/Product/15497361228161
 gid://shopify/Product/15497496527233
@@ -20,14 +18,12 @@ gid://shopify/Product/15510641410433
 gid://shopify/Product/15510919119233
 gid://shopify/Product/15524004561281
 gid://shopify/Product/16604908192135
-gid://shopify/Product/16613821350279
 gid://shopify/Product/16617707307399
 gid://shopify/Product/16741761974663
 gid://shopify/Product/16741840454023
 gid://shopify/Product/16743247413639
 gid://shopify/Product/16752078979463
 gid://shopify/Product/16767468929415
-gid://shopify/Product/16767469355399
 gid://shopify/Product/16768257687943
 gid://shopify/Product/16769099039111
 gid://shopify/Product/16769325072775
