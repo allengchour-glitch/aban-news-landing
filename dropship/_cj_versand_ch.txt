@@ -3929,3 +3929,12 @@ gid://shopify/Product/15518576869761	ok	3S HD Smartwatch mit Touchscreen
 gid://shopify/Product/15522128953729	ok	LED-Gesichtsmaske im Waben-Design, drei Farben
 gid://shopify/Product/15524697506177	ok	Outdoor Bluetooth Lautsprecher mit Licht
 gid://shopify/Product/16639103402375	ok	Kamerarucksack aus Baumwolle
+gid://shopify/Product/16745115386247	nicht-versendbar	Wandleuchte mit LED-Beleuchtung
+gid://shopify/Product/16778345808263	ok	Smartwatch mit Bluetooth-Anruf, Herzfrequenz & GPS
+gid://shopify/Product/16778408788359	ok	Smartwatch mit Bluetooth-Anruf, Touchscreen, wasserdicht
+gid://shopify/Product/16778491822471	ok	Smartwatch Disc, Zinklegierung, Herzfrequenz
+gid://shopify/Product/16780485591431	ok	Projektor F20 Mali G31
+gid://shopify/Product/16798254793095	ok	Bluetooth-Lautsprecher mit Wecker · 4400 mAh
+gid://shopify/Product/16817770004871	ok	Kosmetikkoffer mit LED-Spiegel 31 cm
+gid://shopify/Product/15443496960385	ok	Smartwatch «PulseFit» · Fitness & Anrufe
+gid://shopify/Product/15449128501633	ok	4K Dual-Objektiv Sportkamera mit Nachtsicht

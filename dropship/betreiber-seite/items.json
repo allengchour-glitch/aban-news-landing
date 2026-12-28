@@ -42,18 +42,6 @@
       "claude.ai/code → Umgebung bearbeiten → Umgebungsvariablen: Zeile `NTFY_TOPIC=` und direkt dahinter den Namen einfügen → Speichern."
      ],
      "danach": "Ab dem nächsten Neustart der Sitzung prüfe ich, ob die Nachrichten ankommen. So bleibt der Name dauerhaft erhalten."
-    },
-    {
-     "id": "meta_one_januar",
-     "titel": "Meta One: kündigen vor dem 25.01. (sonst nochmals CHF 74)",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "warum": "Der Test lief am 25.12. ab und Google Play hat CHF 74 abgebucht (Beleg vom 25.12.). Nach deiner Regel vom 18.12. (mindestens 1 Kauf oder 100 Besuche mit 3 Warenkörben) hiess das Ergebnis am 23.12. «kündigen»: 6 Besuche aus der Schweiz, 0 Warenkörbe, 0 Käufe.",
-     "schritte": [
-      "Google Play Store → Profilbild → **Zahlungen und Abos** → **Abos** → **Meta One** → **Abo kündigen**. Die bezahlte Zeit läuft trotzdem bis zum 25.01. weiter.",
-      "Willst du es behalten, musst du nichts tun."
-     ],
-     "danach": "Ich messe weiter und sage dir am 18.01., ob es sich bis dahin gelohnt hat."
     }
    ]
   },
