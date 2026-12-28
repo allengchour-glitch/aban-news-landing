@@ -158,3 +158,25 @@ body{background:radial-gradient(ellipse 780px 540px at 12% 0,#382b64,transparent
 .aktionen [data-art][aria-pressed="true"]{background:var(--blau);color:#101831}
 .spielwahl [hidden]{display:none!important}
 .spiel .text select{margin-top:10px;font-size:15px}
+
+/* Die Teamleiste wächst bei Einladungen und laufenden Partien. */
+.spielrunde{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.spielrunde .treff{flex:1 1 165px;margin:0}
+#zurLobby{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--blau);font-weight:750;text-decoration:none}
+#posten{min-height:44px;width:100%;margin:10px 0;font-weight:750}
+.spielrunde #team{flex-basis:100%;margin:0}
+.spielrunde #team[data-kompakt][data-stand=allein]{flex:0 0 auto;background:none;box-shadow:none;border:none;min-height:0;padding:0}
+#team[data-kompakt]::before,#team[data-kompakt] .team-text,nav.auswahl[hidden]{display:none}
+.finder{float:none;width:100%}
+#spielart{font:inherit;font-size:16px;font-weight:700;color:var(--blau);background:#28334f;border:0;border-radius:11px;min-height:44px;padding:0 6px;cursor:pointer}
+@media(max-width:480px){
+ #lieblinge span{display:none}
+ #lieblinge{min-width:44px}
+ .spielrunde #team[data-kompakt] button,#zurLobby,#treff{font-size:14px;padding-inline:7px}
+}
+@media(max-width:355px){
+ .finder svg,#treff i{display:none}
+ .spielrunde{gap:4px}
+ .spielrunde .treff{flex-basis:144px}
+ #zurLobby,#treff{padding-inline:3px}
+}

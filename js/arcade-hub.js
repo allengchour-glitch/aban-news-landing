@@ -240,7 +240,7 @@
   $("reset").onclick = () => { nurSterne = false; $("finden").value = ""; filter[0].click(); $("finden").focus(); };
 
   /* Öffentliche, befristete Spielsuche. Die Einladung bleibt privat. */
-  let meldung, lobbyGewählt = false;
+  let meldung;
   const stile = {locker:"Lockere Runde", lernen:"Zusammen üben", rekord:"Auf Rekordjagd"};
   const aktuell = q => q?.suche?.bis > Date.now() && O.SPIELE[q.suche.spiel] && stile[q.suche.art];
   const eigene = () => O.sichtbar && O.leute?.find(q => q.self && aktuell(q))?.suche;
@@ -248,7 +248,7 @@
     $("online").hidden = !offen;
     $("treff").setAttribute("aria-expanded",String(offen));
   }
-  $("treff").onclick = () => { lobbyGewählt = true; lobby($("online").hidden); if (!$("online").hidden) O.auffrischen(); };
+  $("treff").onclick = () => { lobby($("online").hidden); if (!$("online").hidden) O.auffrischen(); };
   $("aktuell").onclick = () => O.auffrischen();
   $("personen").oninput = male;
   $("posten").onclick = () => entwurf();
@@ -359,7 +359,6 @@
     const liste = (O.leute || []).filter(q => !q.self || O.sichtbar);
     const treffer = liste.filter(q => passt([q.name,O.SPIELE[q.spiel]?.n,O.SPIELE[q.suche?.spiel]?.n,stile[q.suche?.art]].join(" "),$("personen").value));
     const andere = treffer.filter(q => !q.self);
-    if (!lobbyGewählt && O.sichtbar && andere.length) lobby(true);
     brett(treffer);
     fenster.aktualisiereSuche?.();
     for (const {k} of karten) {
@@ -709,8 +708,16 @@
 
   /* ---------- Auswahl der Karten ---------- */
   const filter = [...document.querySelectorAll(".auswahl a")];
+  const modusMenue = document.createElement("select");
+  modusMenue.id = "spielart";
+  modusMenue.setAttribute("aria-label", "Spielmodus");
+  for (const a of filter) modusMenue.add(new Option(a.textContent, a.dataset.g));
+  $("finden").after(modusMenue);
+  filter[0].parentElement.hidden = true;
+  modusMenue.onchange = () => filter[modusMenue.selectedIndex].click();
   function gruppe() {
     const q = new URLSearchParams(location.search), g = q.get("spieler") === "4" ? "vier" : /^(online|allein|koop|duell)$/.test(q.get("spiele")) ? q.get("spiele") : "";
+    modusMenue.value = g;
     document.documentElement.dataset.gruppe = g;
     suchen();
     for (const a of filter) a.dataset.g === g ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");

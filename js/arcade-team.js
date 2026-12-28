@@ -476,6 +476,7 @@
     if (gleich && document.activeElement?.id === "teamName") return;
     const n = wer(),
       warte = wunsch && wunsch !== "minis" ? spielName(wunsch) : "";
+    box.toggleAttribute("data-kompakt", bild === "allein" && !fragt && !warte && !hinweis && !notiz);
     const [titel, satz] = {
       allein: [
         "",
