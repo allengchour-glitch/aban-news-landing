@@ -1158,22 +1158,28 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 @media(orientation:landscape) and (max-height:480px){.start{padding-top:calc(6px + var(--st));padding-bottom:calc(9px + var(--sb));gap:2px}.start h1{font-size:25px}.zeitkopf small{display:none}.zeitkopf .rund{width:42px;height:42px}.malerei{margin:0 0 4px}}
 
 .buehne{color:#f7ecd8;font:16px/1.25 'Nunito Sans Variable',system-ui,sans-serif}
-.heimweg{position:fixed;display:flex;gap:6px;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 10px);transition:top .18s}
+.heimweg{position:fixed;display:flex;gap:6px;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 10px);align-items:center}
 .heimweg button{border-radius:24px;background:rgba(19,42,39,.91);border:1px solid #fbe9be61;padding:4px 14px;min-height:44px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 10px #14090333;font-size:14px;font-weight:750;text-align:left;line-height:1.15}
 .heimweg button:hover,.heimweg button:focus-visible{background:#205649}
 .heimweg svg{color:#ffce8a;flex-shrink:0}
 .heim span span,.heim b{display:block;max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .heim span span{font-size:12px;color:#c0e7d9}
 .heimweg .lager{background:#352519de}
-.spielt:not(.imfilm)~.heimweg{top:calc(env(safe-area-inset-top,0px) + 70px)}
+.spielt:not(.imfilm)~.heimweg{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
 @media(max-width:620px),(max-height:520px){
  .heimweg{left:calc(env(safe-area-inset-left,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + 5px)}
  .heimweg button{padding:3px 9px;gap:5px;font-size:13px}
  .spielt:not(.imfilm)~.heimweg .lager span{display:none}
  .spielt:not(.imfilm)~.heimweg .lager{width:44px;justify-content:center}
- .spielt:not(.imfilm)~.heimweg{top:calc(env(safe-area-inset-top,0px) + 63px)}
+ .spielt:not(.imfilm)~.heimweg{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
 }
-.kampagne:has(.tafel:not(:empty))~.heimweg{display:none}
+.kampagne:has(.tafel:not(:empty),.wahl)~.heimweg{display:none}
+@media(max-width:380px){
+ .worum{font-size:13px;padding:6px 9px;gap:3px 5px}
+ .oben{left:calc(7px + var(--sl));right:calc(7px + var(--sr));gap:5px}
+ .tempo button{width:32px}
+ .teil{gap:3px}
+}
 `),p=oV("div","buehne"),f=oV("div");f.id="welt",f.setAttribute("aria-label","Kampagne steuern"),p.append(f),k.append(U,p),S.append(w);let u=oV("nav","heimweg"),K=oV("button","heim"),m=oV("span"),R=oV("span"),D=oV("button","lager");K.append(pn("haus",19),R),R.append(oV("b","",V.name),m),K.setAttribute("aria-label","Zur\xFCck in die Stadt"),D.append(pn("flamme",18),oV("span","","Am Feuer")),D.title="Kurze Auftr\xE4ge am Feuer",D.setAttribute("aria-label",D.title),u.append(K,D);let J=new AbortController;function G(d=!1){if(!S.open)return;I.loslassen(),I.klang.ruhe(!0),Y();let{filter:j,transform:b}=q.domElement.style;M={filter:j,transform:b},S.close(),Q(),g(d)}K.onclick=()=>G(),D.onclick=()=>G(!0),S.oncancel=d=>d.preventDefault();let x=()=>{S.open&&(I.loslassen(),I.klang.ruhe(document.hidden))};document.addEventListener("visibilitychange",x,{signal:J.signal}),window.addEventListener("blur",()=>I?.loslassen(),{signal:J.signal});function F(){Q=WwA(q,n);try{S.isConnected||document.body.append(S),S.showModal(),I?(Object.assign(q.domElement.style,M),I.klang.ruhe(!1)):(Wx(0),I=MqA(p,f,eA,C,{zurueck:()=>G(),lohn:d=>s(d,C)},{rollen:l,ausgabe:q,schwach:n,sichern:Y,name:V.name}),p.append(u),h=LwA(I.ui.h,l),I.klang.start(),I.fortsetzen().catch(d=>{console.error(d),G()}),Y()),q.shadowMap.enabled=!n,f.focus({preventScroll:!0})}catch(d){throw S.close(),Q(),d}}function T(d){I.schritt(d);let j=Math.floor(A.hour*60),b=String(Math.floor(j/60)).padStart(2,"0")+":"+String(j%60).padStart(2,"0"),W=(r()?b:"Pause")+" \xB7 "+(C.name||"Du");c!==W&&(m.textContent=W,c=W)}function y(){S.open&&G(),J.abort(),h?.disconnect(),S.remove(),I&&(I.klang.schliessen(),I.welt.scene.traverse(d=>{d.geometry?.dispose();for(let j of[].concat(d.material||[]))j.map?.dispose(),j.dispose();d.shadow?.map?.dispose()}))}return{w:A,c:V,ich:l.ich,anzeigen:F,bild:T,verlassen:G,entfernen:y,get aktiv(){return S.open}}}export{uDV as stadtfilm};
 /*! Bundled license information:
 
