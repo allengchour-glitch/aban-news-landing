@@ -1,11 +1,211 @@
-# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-27 21:13 UTC
+# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-28 00:50 UTC
 
-Regel: `automation/material_widerspruch.py` (Leder automatisch, Rest gemeldet). Geändert: 0 · Fehler: 0 · nur gemeldet: 1
+Regel: `automation/material_widerspruch.py` (Leder automatisch, Rest gemeldet). Zu ändern: 190 · Fehler: 0 · nur gemeldet: 12
 
 ## Änderungen
 
-
+- `knaben-sportschuhe-aus-leder-mit-weicher-sohle-625600` (leder, Material «hren. Das Obermaterial aus hochwertigem »): «Knaben-Sportschuhe aus Leder mit weicher Sohle» → «Knaben-Sportschuhe aus Kunstleder mit weicher Sohle»
+- `buben-leder-halbschuhe-mit-klettverschluss-620900` (leder, Material «schen Buben-Halbschuhe aus hochwertigem »): «Buben Leder-Halbschuhe mit Klettverschluss» → «Buben Kunstleder-Halbschuhe mit Klettverschluss»
+- `business-freizeit-lederschuhe-mit-spitzer-zehe-605400` (leder, Material «e zu jedem Outfit. Das Obermaterial aus »): «Business-Freizeit Lederschuhe mit spitzer Zehenkappe» → «Business-Freizeit Kunstlederschuhe mit spitzer Zehenkappe» · Text angepasst
+- `patent-leder-sandalen-634900` (leder, Material «ein edles Design besticht. Sie sind aus »): «Patent Leder Sandalen» → «Patent Kunstleder Sandalen»
+- `atmosphere-basic-slip-on-lederschuhe-601400` (leder, Material «und Gardenia Yellow · · Hergestellt aus »): «Schlichte Leder-Slipper für Herren» → «Schlichte Kunstleder-Slipper für Herren»
+- `bequeme-leder-freizeitschuhe-641100` (leder, Material «s jedem Outfit an. Das Obermaterial aus »): «Bequeme Leder-Freizeitschuhe» → «Bequeme Kunstleder-Freizeitschuhe»
+- `geflochtenes-lederarmband-aus-mikrofaser-612900` (leder, Material «stilvolle Armband ist aus hochwertigem M»): «Geflochtenes Lederarmband aus Mikrofaser» → «Geflochtenes Kunstlederarmband aus Mikrofaser»
+- `vier-jahreszeiten-leder-slipper-fur-herren-605600` (leder, Material «iten. Das Obermaterial aus hochwertigem »): «Vier Jahreszeiten Leder Slipper für Herren» → «Vier Jahreszeiten Kunstleder Slipper für Herren»
+- `retro-plateau-sandalen-aus-weichem-leder-614000` (leder, Material «amenschuhsammlung. Das Obermaterial aus »): «Retro Plateau-Sandalen aus weichem Leder» → «Retro Plateau-Sandalen aus weichem Kunstleder»
+- `spitze-leder-sandalen-mit-kreuzriemen-613900` (leder, Material «eganten Damen-Sandalen sind aus weichem »): «Spitze Leder-Sandalen mit Kreuzriemen» → «Spitze Kunstleder-Sandalen mit Kreuzriemen»
+- `robuste-freizeit-lederschuhe-fur-herren-602200` (leder, Material «tfits kombinieren. Das Obermaterial aus »): «Robuste Freizeit-Lederschuhe für Herren» → «Robuste Freizeit-Kunstlederschuhe für Herren»
+- `herren-leder-halbschuhe-mit-handnaht-606200` (leder, Material «andgenähte Details · · Obermaterial aus »): «Herren Leder-Halbschuhe mit Handnaht» → «Herren Kunstleder-Halbschuhe mit Handnaht»
+- `britische-wildleder-arbeitsschuhe-fur-herren-612900` (leder, Material «rt und Stil. Gefertigt aus hochwertigem »): «Britische Wildleder-Arbeitsschuhe für Herren» → «Britische Kunstwildleder-Arbeitsschuhe für Herren»
+- `hautleder-halsband-fur-hunde-626496` (leder, Material «u ein Halsband für deinen Hund, das aus »): «Hautleder Halsband für Hunde» → «Haut-Kunstleder Halsband für Hunde»
+- `schwarze-oder-braune-lederschuhe-610100` (leder, Material «en zu jedem Outfit. Die Schuhe sind aus »): «Schwarze oder braune Lederschuhe» → «Schwarze oder braune Kunstlederschuhe»
+- `herren-freizeit-lederschuhe-gommino-low-top-628800` (leder, Material «dernen Mann. Gefertigt aus hochwertigem »): «Herren Freizeit-Lederschuhe Gommino Low Top» → «Herren Freizeit-Kunstlederschuhe Gommino Low Top»
+- `leder-schnurschuh-casual-605100` (leder, Material «· Der vielseitige Schnürschuh aus PU-Led»): «Leder-Schnürschuh Casual» → «Kunstleder-Schnürschuh Casual»
+- `leder-sneaker-mit-elastikband-325120` (leder, Material «ltag und Freizeit. Das Obermaterial aus »): «Leder-Sneaker mit Elastikband» → «Kunstleder-Sneaker mit Elastikband»
+- `marmor-leder-untersetzer-6er-set-158016` (leder, Material «es 6er-Set Untersetzer aus hochwertigem »): «Marmor-Leder-Untersetzer (6er-Set)» → «Marmor-Kunstleder-Untersetzer (6er-Set)»
+- `bequeme-oxford-lederhalbschuhe-fur-damen-650112` (leder, Material «äten. Das Obermaterial aus hochwertigem »): «Bequeme Oxford-Lederhalbschuhe für Damen» → «Bequeme Oxford-Kunstlederhalbschuhe für Damen»
+- `damen-sandalen-mit-dicker-sohle-aus-leder-627800` (leder, Material «ässe. Das Obermaterial aus hochwertigem »): «Damen Sandalen mit dicker Sohle aus Leder» → «Damen Sandalen mit dicker Sohle aus Kunstleder»
+- `britische-casual-lederschuhe-mit-metallschnall-605000` (leder, Material «eitig kombinieren. Das Obermaterial aus »): «Britische Casual-Lederschuhe mit Metallschnalle» → «Britische Casual-Kunstlederschuhe mit Metallschnalle»
+- `atmungsaktive-wildleder-freizeitschuhe-fur-her-607700` (leder, Material «Obermaterial besteht aus Wildleder mit P»): «Atmungsaktive Wildleder-Freizeitschuhe für Herren» → «Atmungsaktive Kunstwildleder-Freizeitschuhe für Herren»
+- `leder-sneaker-fur-herren-leicht-und-vielseitig-845824` (leder, Material «rt für den Alltag. Das Obermaterial aus »): «Leder-Sneaker für Herren, leicht und vielseitig» → «Kunstleder-Sneaker für Herren, leicht und vielseitig»
+- `leather-slip-on-schuhe-609600` (leder, Material «. · · Der Schuhobermaterial besteht aus »): «Leder-Slipper für Herren im britischen Stil» → «Kunstleder-Slipper für Herren im britischen Stil» · Text angepasst
+- `kurze-leder-boots-fur-jungen-48a77a` (leder, Material «nd darüber hinaus. Das Obermaterial aus »): «Kurze Leder-Boots für Jungen» → «Kurze Kunstleder-Boots für Jungen»
+- `kroko-leder-tischset-wasserdicht-b43b90` (leder, Material «· Dieses elegante Tischset aus PU-Leder »): «Kroko-Leder-Tischset, wasserdicht» → «Kroko-Kunstleder-Tischset, wasserdicht»
+- `herren-leder-outdoor-schuhe-mit-dicker-sohle-623700` (leder, Material «en und den Alltag. Das Obermaterial aus »): «Herren Leder Outdoor-Schuhe mit dicker Sohle» → «Herren Kunstleder Outdoor-Schuhe mit dicker Sohle»
+- `britische-freizeit-lederschuhe-610200` (leder, Material «eren. Das Obermaterial aus hochwertigem »): «Britische Freizeit-Lederschuhe» → «Britische Freizeit-Kunstlederschuhe»
+- `prinzessinnen-leder-lauflernschuhe-fur-madchen-061312` (leder, Material «ne Prinzessinnen. Gefertigt aus weichem »): «Prinzessinnen Leder-Lauflernschuhe für Mädchen» → «Prinzessinnen Kunstleder-Lauflernschuhe für Mädchen»
+- `lackleder-schuhe-fur-madchen-im-brit-stil-565696` (leder, Material «n Begleiter. Gefertigt aus hochwertigem »): «Lackleder-Schuhe für Mädchen im Brit-Stil» → «Lack-Kunstleder-Schuhe für Mädchen im Brit-Stil»
+- `kinder-lederschuhe-im-britischen-stil-018048` (leder, Material «erbstsaison. Gefertigt aus hochwertigem »): «Kinder Lederschuhe im Britischen Stil» → «Kinder Kunstlederschuhe im Britischen Stil»
+- `lala-pig-baby-sandalen-aus-mikrofaserleder-266432` (leder, Material «e Mädchen. Gefertigt aus atmungsaktivem »): «Lala pig Baby-Sandalen aus Mikrofaserleder» → «Lala pig Baby-Sandalen aus Mikrofaser-Kunstleder»
+- `herren-lackleder-business-schuhe-627500` (leder, Material «Obermaterial aus glänzendem Lackleder (K»): «Herren Lackleder Business-Schuhe» → «Herren Lack-Kunstleder Business-Schuhe» · Text angepasst
+- `herren-outdoor-freizeit-slipper-aus-leder-628900` (leder, Material «ltag. Das Obermaterial aus hochwertigem »): «Herren Outdoor Freizeit Slipper aus Leder» → «Herren Outdoor Freizeit Slipper aus Kunstleder»
+- `dokumenten-umhangetasche-aus-leder-620032` (leder, Material «ilvolle und schlichte Umhängetasche aus »): «Dokumenten-Umhängetasche aus Leder» → «Dokumenten-Umhängetasche aus Kunstleder»
+- `retro-motorradstiefel-aus-leder-mit-reissversc-422336` (leder, Material «Look. Das Obermaterial aus hochwertigem »): «Retro Motorradstiefel aus Leder mit Reissverschluss» → «Retro Motorradstiefel aus Kunstleder mit Reissverschluss»
+- `vintage-leder-boots-mit-fleecefutter-785344` (leder, Material «· · Strapazierfähiges Obermaterial aus K»): «Vintage Leder-Boots mit Fleecefutter» → «Vintage Kunstleder-Boots mit Fleecefutter»
+- `kinder-lederschuhe-mit-perlen-und-strass-721280` (leder, Material «Silber erhältlich und aus hochwertigem P»): «Kinder Lederschuhe mit Perlen und Strass» → «Kinder Kunstlederschuhe mit Perlen und Strass»
+- `vintage-leder-schuhe-im-british-style-617200` (leder, Material «age British Style sind aus hochwertigem »): «Vintage Leder-Schuhe im British Style» → «Vintage Kunstleder-Schuhe im British Style»
+- `herren-leder-sneaker-mit-plateau-sohle-629500` (leder, Material «r schlichte und bequeme Herrenschuh aus »): «Herren Leder-Sneaker mit Plateau-Sohle» → «Herren Kunstleder-Sneaker mit Plateau-Sohle»
+- `herrenschuhe-kroko-muster-lackleder-621300` (leder, Material «ter auf dem Obermaterial aus glänzendem »): «Herrenschuhe Kroko-Muster Lackleder» → «Herrenschuhe Kroko-Muster Lack-Kunstleder»
+- `kinder-leder-sneakers-mit-klettverschluss-019fc7` (leder, Material «Tage. Das Obermaterial aus hochwertigem »): «Kinder Leder-Sneakers mit Klettverschluss» → «Kinder Kunstleder-Sneakers mit Klettverschluss»
+- `wildleder-samt-blazer-mit-pattentaschen-633800` (leder, Material «· Dieser elegante Blazer aus Wildlederim»): «Wildleder-Samt-Blazer mit Pattentaschen» → «Kunstwildleder-Samt-Blazer mit Pattentaschen»
+- `kleine-lederfinkli-fur-jungen-d88500` (leder, Material «kt für den Herbst. Das Obermaterial aus »): «Kleine Lederfinkli für Jungen» → «Kleine Kunstlederfinkli für Jungen»
+- `herren-loafer-aus-wildleder-620900` (leder, Material «jede Gelegenheit. Das Obermaterial aus k»): «Herren Loafer aus Wildleder» → «Herren Loafer aus Kunstwildleder»
+- `glanzende-lederstiefel-fur-madchen-691712` (leder, Material «die Übergangszeit. Das Obermaterial aus »): «Glänzende Lederstiefel für Mädchen» → «Glänzende Kunstlederstiefel für Mädchen»
+- `madchen-lauflernschuhe-aus-mikrofaserleder-142976` (leder, Material «ner Kleinen. Gefertigt aus hochwertigem »): «Mädchen Lauflernschuhe aus Mikrofaserleder» → «Mädchen Lauflernschuhe aus Mikrofaser-Kunstleder»
+- `madchen-lederstiefeletten-mit-reissverschluss-994496` (leder, Material «· Obermaterial aus Mikrofaser-Leder und »): «Mädchen-Lederstiefeletten mit Reissverschluss» → «Mädchen-Kunstlederstiefeletten mit Reissverschluss»
+- `madchen-leder-barenstiefel-mit-reissverschluss-174656` (leder, Material «bequeme Passform. Das Obermaterial aus P»): «Mädchen Leder-Bärenstiefel mit Reissverschluss» → «Mädchen Kunstleder-Bärenstiefel mit Reissverschluss»
+- `lederjacke-im-korean-style-fur-herren-636600` (leder, Material «. · · Das zeichnet es aus · · · Lässige »): «Lederjacke im Korean Style für Herren» → «Kunstlederjacke im Korean Style für Herren»
+- `gommino-leder-slipper-fur-herren-611300` (leder, Material «den Alltag suchen. Das Obermaterial aus »): «Gommino Leder Slipper für Herren» → «Gommino Kunstleder Slipper für Herren»
+- `kinder-martin-boots-freizeit-lederstiefel-528512` (leder, Material «ährend das hochwertige Obermaterial aus »): «Kinder Worker-Boots – Freizeit-Lederstiefel» → «Kinder Worker-Boots – Freizeit-Kunstlederstiefel»
+- `leder-sneaker-mit-weicher-sohle-613200` (leder, Material «urch sein Obermaterial aus hochwertigem »): «Leder-Sneaker mit weicher Sohle» → «Kunstleder-Sneaker mit weicher Sohle»
+- `retro-lederfinkli-fur-kinder-im-british-style-181952` (leder, Material «tfit. Das Obermaterial aus hochwertigem »): «Retro-Lederfinkli für Kinder im British Style» → «Retro-Kunstlederfinkli für Kinder im British Style»
+- `atmungsaktive-lederschuhe-fur-kinder-050240` (leder, Material «til für jeden Tag. Das Obermaterial aus »): «Atmungsaktive Lederschuhe für Kinder» → «Atmungsaktive Kunstlederschuhe für Kinder»
+- `wasserdichte-tonneau-herrenuhr-mit-lederarmban-623360` (leder, Material «eit sorgt. Ein komfortables Armband aus »): «Wasserdichte Tonneau-Herrenuhr mit Lederarmband» → «Wasserdichte Tonneau-Herrenuhr mit Kunstlederarmband»
+- `flache-ledersandalen-fur-damen-624800` (leder, Material «tzen. Das Obermaterial aus hochwertigem »): «Flache Ledersandalen für Damen» → «Flache Kunstledersandalen für Damen»
+- `britische-high-top-casual-lederschuhe-629800` (leder, Material «rren. Das Obermaterial aus hochwertigem »): «Britische High-Top Casual Lederschuhe» → «Britische High-Top Casual Kunstlederschuhe»
+- `leder-sneaker-herren-knochelhoch-603400` (leder, Material «· · Obermaterial aus strapazierfähigem K»): «Leder-Sneaker Herren, knöchelhoch» → «Kunstleder-Sneaker Herren, knöchelhoch»
+- `shell-toe-leder-sneaker-fur-herren-610800` (leder, Material «eitig kombinieren. Das Obermaterial aus »): «Leder-Sneaker mit Gummikappe für Herren» → «Kunstleder-Sneaker mit Gummikappe für Herren»
+- `freizeit-slipper-aus-leder-fur-herren-620800` (leder, Material «s Obermaterial besteht aus hochwertigem »): «Freizeit-Slipper aus Leder für Herren» → «Freizeit-Slipper aus Kunstleder für Herren»
+- `lassige-leder-halbschuhe-fur-herren-607100` (leder, Material «en, dicken Absatz. Das Obermaterial aus »): «Lässige Leder-Halbschuhe für Herren» → «Lässige Kunstleder-Halbschuhe für Herren»
+- `reise-und-freizeitrucksack-aus-leder-df920a` (leder, Material «urztrip. · · Gefertigt aus hochwertigem »): «Reise- und Freizeitrucksack aus Leder» → «Reise- und Freizeitrucksack aus Kunstleder»
+- `trendige-freizeit-lederschuhe-im-koreanischen-603100` (leder, Material «endigen Freizeitschuhe aus hochwertigem »): «Trendige Freizeit-Lederschuhe im Koreanischen Stil» → «Trendige Freizeit-Kunstlederschuhe im Koreanischen Stil»
+- `lassige-leder-outdoorschuhe-fur-herren-604300` (leder, Material «stilvollen Design. Das Obermaterial aus »): «Lässige Leder-Outdoorschuhe für Herren» → «Lässige Kunstleder-Outdoorschuhe für Herren»
+- `warme-kinder-stiefeletten-aus-mikrofaserleder-242176` (leder, Material «nen sicheren Halt. Das Obermaterial aus »): «Warme Kinder-Stiefeletten aus Mikrofaserleder» → «Warme Kinder-Stiefeletten aus Mikrofaser-Kunstleder»
+- `business-slipper-aus-leder-620400` (leder, Material «· · Strapazierfähiges Obermaterial aus k»): «Business Slipper aus Leder» → «Business Slipper aus Kunstleder»
+- `leder-lauflernschuhe-mit-weicher-sohle-079104` (leder, Material «Stil mit Komfort. Das Obermaterial aus M»): «Leder-Lauflernschuhe mit weicher Sohle» → «Kunstleder-Lauflernschuhe mit weicher Sohle»
+- `madchen-leder-ballerinas-fur-fruhling-sommer-830144` (leder, Material «nd Sommer. Hergestellt aus hochwertigem »): «Mädchen Leder-Ballerinas für Frühling & Sommer» → «Mädchen Kunstleder-Ballerinas für Frühling & Sommer»
+- `kinder-prinzessinnen-stiefel-aus-mikrofaserled-610496` (leder, Material «für kleine Füsse. Das Obermaterial aus M»): «Kinder Prinzessinnen Stiefel aus Mikrofaserleder» → «Kinder Prinzessinnen Stiefel aus Mikrofaser-Kunstleder»
+- `mikrofaserleder-armband-fur-apple-watch-550720` (leder, Material «· Dieses stilvolle Armband aus Mikrofase»): «Mikrofaserleder-Armband für Apple Watch» → «Mikrofaser-Kunstleder-Armband für Apple Watch»
+- `kinder-lederschuhe-im-britischen-stil-mit-klet-624960` (leder, Material «on 1 bis 6 Jahren. Das Obermaterial aus »): «Kinder Lederschuhe im britischen Stil mit Klettverschluss» → «Kinder Kunstlederschuhe im britischen Stil mit Klettverschluss»
+- `kinder-martin-boots-aus-leder-rutschfest-521984` (leder, Material «Boots für Kinder sind aus hochwertigem K»): «Kinder Worker-Boots aus Leder, rutschfest» → «Kinder Worker-Boots aus Kunstleder, rutschfest»
+- `leder-reisetasche-freizeit-a05537` (leder, Material «z für deine Essentials. Das hochwertige »): «Leder Reisetasche Freizeit» → «Kunstleder Reisetasche Freizeit»
+- `madchen-leder-boots-mit-mittlerem-schnitt-902400` (leder, Material «ohen Stiefel sind aus strapazierfähigem »): «Mädchen Leder Boots mit mittlerem Schnitt» → «Mädchen Kunstleder Boots mit mittlerem Schnitt»
+- `leder-freizeit-und-reiseschuh-fur-herren-605800` (leder, Material «· Dieser vielseitige Herrenschuh aus syn»): «Leder Freizeit- und Reiseschuh für Herren» → «Kunstleder Freizeit- und Reiseschuh für Herren»
+- `outdoor-leder-freizeitschuh-fur-herren-619200` (leder, Material «er vielseitige Herren-Freizeitschuh aus »): «Outdoor Leder-Freizeitschuh für Herren» → «Outdoor Kunstleder-Freizeitschuh für Herren»
+- `madchen-prinzessin-leder-ballerinas-mit-strass-126464` (leder, Material «zessinnen. Hergestellt aus hochwertigem »): «Mädchen Prinzessin Leder-Ballerinas mit Strass-Schleife» → «Mädchen Prinzessin Kunstleder-Ballerinas mit Strass-Schleife»
+- `baby-princess-lederschuhe-mit-weicher-sohle-755072` (leder, Material «rfen. Das Obermaterial aus hochwertigem »): «Baby Princess Lederschuhe mit weicher Sohle» → «Baby Princess Kunstlederschuhe mit weicher Sohle»
+- `lassiger-leder-rucksack-fur-herren-901df0` (leder, Material «· · Auf einen Blick · · · Aus robustem P»): «Lässige Herren-Brusttasche aus Leder» → «Lässige Herren-Brusttasche aus Kunstleder»
+- `britische-business-lederschuhe-mit-quasten-628500` (leder, Material «en Freizeit-Looks. Das Obermaterial aus »): «Britische Business Lederschuhe mit Quasten» → «Britische Business Kunstlederschuhe mit Quasten»
+- `vintage-leder-boots-mit-chunky-sohle-612800` (leder, Material «tergarderobe. Sie sind aus hochwertigem »): «Vintage Leder-Boots mit Chunky-Sohle» → «Vintage Kunstleder-Boots mit Chunky-Sohle»
+- `winter-high-top-leder-sneaker-mit-plateau-614000` (leder, Material «zeichnet es aus · · · Obermaterial aus K»): «Winter High-Top Leder-Sneaker mit Plateau» → «Winter High-Top Kunstleder-Sneaker mit Plateau»
+- `samtgefutterte-mid-calf-lederboots-600300` (leder, Material «eren Jahreszeiten. Das Obermaterial aus »): «Samtgefütterte Mid-Calf Lederboots» → «Samtgefütterte Mid-Calf Kunstlederboots»
+- `business-casual-lederschuhe-617600` (leder, Material «aus · · · Obermaterial aus hochwertigem »): «Business Casual Lederschuhe» → «Business Casual Kunstlederschuhe»
+- `spitze-wildleder-schuhe-fur-herren-606100` (leder, Material «urch sein Obermaterial aus hochwertigem »): «Spitze Wildleder-Schuhe für Herren» → «Spitze Kunstwildleder-Schuhe für Herren»
+- `madchen-leder-ballerinas-mit-schleife-608320` (leder, Material «n. Das Obermaterial aus  § material aus »): «Mädchen Leder-Ballerinas mit Schleife» → «Mädchen Kunstleder-Ballerinas mit Schleife»
+- `herren-freizeit-lederschuhe-ubergrossen-607800` (leder, Material «tzen. Das Obermaterial aus hochwertigem »): «Herren Freizeit-Lederschuhe Übergrössen» → «Herren Freizeit-Kunstlederschuhe Übergrössen»
+- `handliche-leder-umhangetasche-furs-smartphone-694400` (leder, Material «· · Diese stilvolle Umhängetasche aus PU»): «Handliche Leder-Umhängetasche fürs Smartphone» → «Handliche Kunstleder-Umhängetasche fürs Smartphone»
+- `einfaches-lederhalsband-fur-hunde-687808` (leder, Material «· · Das stilvolle Hundehalsband aus PU-L»): «Einfaches Lederhalsband für Hunde» → «Einfaches Kunstlederhalsband für Hunde»
+- `halskette-mit-lederleine-fur-hunde-711104` (leder, Material «es aus · · · Gefertigt aus hochwertigem »): «Halskette mit Lederleine für Hunde» → «Halskette mit Kunstlederleine für Hunde»
+- `lederrucksack-beetle-fur-studentinnen-614900` (leder, Material «r für den Alltag. Gefertigt aus weichem »): «Lederrucksack Beetle für Studentinnen» → «Kunstlederrucksack Beetle für Studentinnen»
+- `hundeleine-aus-mikrofaserleder-mit-edelstahlke-973184` (leder, Material «Spaziergang. Gefertigt aus hochwertigem »): «Hundeleine aus Mikrofaserleder mit Edelstahlkette» → «Hundeleine aus Mikrofaser-Kunstleder mit Edelstahlkette»
+- `weiches-wildleder-katzenhalsband-mit-leine-876416` (leder, Material «· · Dieses Katzenhalsband aus weichem Wi»): «Weiches Wildleder-Katzenhalsband mit Leine» → «Weiches Kunstwildleder-Katzenhalsband mit Leine»
+- `keilabsatz-sandalen-aus-wildleder-mit-peep-toe-505664` (leder, Material «obe. Das Obermaterial aus Mikrofaser in »): «Keilabsatz-Sandalen aus Wildleder mit Peep Toe» → «Keilabsatz-Sandalen aus Kunstwildleder mit Peep Toe»
+- `leder-sneaker-fur-herbst-und-winter-616200` (leder, Material «se Freizeitschuhe sind aus hochwertigem »): «Leder-Sneaker für Herbst und Winter» → «Kunstleder-Sneaker für Herbst und Winter»
+- `retro-crazy-horse-lederstoff-fur-taschen-mobel-438592` (leder, Material «ires · · Materialzusammensetzung: PVC + »): «Retro Crazy Horse Lederstoff für Taschen & Möbel» → «Retro Crazy Horse Kunstlederstoff für Taschen & Möbel»
+- `plateaustiefel-aus-schwarzem-leder-965696` (leder, Material «n Tragekomfort. Er ist aus hochwertigem »): «Plateaustiefel aus schwarzem Leder» → «Plateaustiefel aus schwarzem Kunstleder»
+- `englischer-stil-leder-schuhe-mit-blockabsatz-297024` (leder, Material «ltag. Das Obermaterial aus hochwertigem »): «Lederschuhe im englischen Stil mit Blockabsatz» → «Kunstlederschuhe im englischen Stil mit Blockabsatz»
+- `herren-freizeit-lederschuhe-rundspitze-604500` (leder, Material «iter für jeden Tag. Das Obermaterial in »): «Herren Freizeit-Lederschuhe Rundspitze» → «Herren Freizeit-Kunstlederschuhe Rundspitze»
+- `bequeme-leder-freizeitschuhe-fur-herren-386752` (leder, Material «Diese minimalistischen Herrenschuhe aus »): «Bequeme Leder-Freizeitschuhe für Herren» → «Bequeme Kunstleder-Freizeitschuhe für Herren»
+- `vintage-leder-halbschuhe-fur-madchen-337728` (leder, Material «ühling und Herbst. Das Obermaterial aus »): «Vintage Leder-Halbschuhe für Mädchen» → «Vintage Kunstleder-Halbschuhe für Mädchen»
+- `madchen-casual-lederschuhe-mit-klettverschluss-137856` (leder, Material «zeichnet es aus · · · Obermaterial aus P»): «Mädchen Casual Lederschuhe mit Klettverschluss» → «Mädchen Casual Kunstlederschuhe mit Klettverschluss»
+- `krokodillmuster-lederschuhe-mit-metallbremse-630900` (leder, Material «allbremse. Das Obermaterial besteht aus »): «Herren-Lederschuhe mit Krokomuster und Metallschnallen» → «Herren-Kunstlederschuhe mit Krokomuster und Metallschnallen»
+- `madchen-lederschuhe-mit-spitzer-zehe-und-schle-687104` (leder, Material «zeichnet es aus · · · Obermaterial aus k»): «Mädchen Lederschuhe mit spitzer Zehe und Schleife» → «Mädchen Kunstlederschuhe mit spitzer Zehe und Schleife»
+- `kinderlaufschuhe-mikrofaserleder-niedrig-klett-ff1a6c` (leder, Material «fest anliegen. Die Schuhe bestehen aus M»): «Kinderlaufschuhe Mikrofaserleder, niedrig, Klettverschluss» → «Kinderlaufschuhe Mikrofaser-Kunstleder, niedrig, Klettverschluss»
+- `lederjacke-im-biker-style-gefuttert-631100` (leder, Material «ss suchst, bietet diese Biker‑Jacke aus »): «Lederjacke im Biker-Style, gefüttert» → «Kunstlederjacke im Biker-Style, gefüttert»
+- `leder-sandale-fur-babys-6-12-monate-12a005` (leder, Material «Sommer trägt dieses leichte Modell aus K»): «Leder-Sandale für Babys, 6–12 Monate» → «Kunstleder-Sandale für Babys, 6–12 Monate»
+- `freizeit-sneaker-aus-superfaserleder-187648` (leder, Material «Kunstkurzplüsch für weiche Passform · · »): «Freizeit Sneaker aus Superfaserleder» → «Freizeit Sneaker aus Superfaser-Kunstleder»
+- `handtasche-mit-schultergurt-aus-leder-0df16b` (leder, Material «misst 35 cm × 25 cm × 12 cm und hat ein »): «Handtasche mit Schultergurt aus Leder» → «Handtasche mit Schultergurt aus Kunstleder»
+- `herren-lederstiefel-mit-runder-kappe-cecc3c` (leder, Material «eren Halt. Das Obermaterial besteht aus »): «Herren-Lederstiefel mit runder Kappe» → «Herren-Kunstlederstiefel mit runder Kappe»
+- `lederreparaturcreme-fur-lenkrad-30-g-633100` (leder, Material «Die Packung enthält 30 g wasserbasierte »): «Lederreparaturcreme für Lenkrad 30 g» → «Kunstlederreparaturcreme für Lenkrad 30 g»
+- `geschlossene-lederschuhe-aus-polyurethan-601600` (leder, Material «Spaziergang. Die Oberseite besteht aus P»): «Geschlossene Lederschuhe aus Polyurethan» → «Geschlossene Kunstlederschuhe aus Polyurethan»
+- `lederarmband-mit-usb-c-ladekabel-149696` (leder, Material «nd andere Geräte. Das schwarze, gewebte »): «Lederarmband mit USB-C-Ladekabel» → «Kunstlederarmband mit USB-C-Ladekabel»
+- `motorradstiefel-aus-mikrofaserleder-18-cm-hoch-7a4045` (leder, Material «3 cm dick. Das Obermaterial besteht aus »): «Motorradstiefel aus Mikrofaserleder, 18 cm hoch» → «Motorradstiefel aus Mikrofaser-Kunstleder, 18 cm hoch»
+- `modische-armbanduhr-mit-lederarmband-909568` (leder, Material «piegelmaterial. Das Armband besteht aus »): «Modische Armbanduhr mit Lederarmband» → «Modische Armbanduhr mit Kunstlederarmband»
+- `umhangetasche-aus-mikrofaserleder-14-zoll-535d00` (leder, Material «eordnet. Das Aussenmaterial besteht aus »): «Umhängetasche aus Mikrofaserleder 14 Zoll» → «Umhängetasche aus Mikrofaser-Kunstleder 14 Zoll»
+- `damen-wildleder-stiefeletten-mit-spitzer-kappe-613500` (leder, Material «ieren lässt. Gefertigt aus hochwertigem »): «Damen Wildleder-Stiefeletten mit spitzer Kappe» → «Damen Kunstwildleder-Stiefeletten mit spitzer Kappe»
+- `bestickte-knight-leder-boots-mit-hohem-absatz-639000` (leder, Material «ilbewusste Männer. Das Obermaterial aus »): «Bestickte Knight Leder Boots mit hohem Absatz» → «Bestickte Knight Kunstleder Boots mit hohem Absatz»
+- `retro-halbschuhe-aus-mikrofaserleder-612400` (leder, Material «modernem Komfort. Das Obermaterial aus M»): «Retro-Halbschuhe aus Mikrofaserleder» → «Retro-Halbschuhe aus Mikrofaser-Kunstleder»
+- `herrenschuhe-aus-weichem-leder-mit-glanz-finis-615600` (leder, Material «ese stilvollen Herrenschuhe aus weichem »): «Herrenschuhe aus weichem Leder mit Glanz-Finish» → «Herrenschuhe aus weichem Kunstleder mit Glanz-Finish»
+- `business-lederschuhe-mit-spitzer-zehe-619500` (leder, Material «ormellen Anlässen. Das Obermaterial aus »): «Business-Lederschuhe mit spitzer Zehe» → «Business-Kunstlederschuhe mit spitzer Zehe»
+- `leder-sneaker-fur-kinder-mit-klettverschluss-622500` (leder, Material «weils mit einer robusten Oberfläche aus »): «Leder-Sneaker für Kinder mit Klettverschluss» → «Kunstleder-Sneaker für Kinder mit Klettverschluss»
+- `grosse-herren-lederschuhe-im-britischen-stil-ca0c1e` (leder, Material «Garderobe. Hergestellt aus hochwertigem »): «Grosse Herren Lederschuhe im britischen Stil» → «Grosse Herren Kunstlederschuhe im britischen Stil»
+- `weiche-lederschuhe-fur-babys-623900` (leder, Material «· Diese Schuhe sind aus weichem, synthet»): «Weiche Lederschuhe für Babys» → «Weiche Kunstlederschuhe für Babys»
+- `lederarmbanduhr-mit-kleinem-zifferblatt-616300` (leder, Material «· Diese sportliche Armbanduhr aus Kunstl»): «Lederarmbanduhr mit kleinem Zifferblatt» → «Kunstlederarmbanduhr mit kleinem Zifferblatt»
+- `mannlicher-business-clutch-aus-weichem-leder-625600` (leder, Material «ch und bietet viel Stauraum. Er ist aus »): «Business-Clutch für Herren aus weichem Leder» → «Business-Clutch für Herren aus weichem Kunstleder»
+- `warmes-velcro-leder-schuh-fur-baby-madchen-606000` (leder, Material «lichen Schuhe für Baby Mädchen sind aus »): «Warmes Velcro-Leder-Schuh für Baby Mädchen» → «Warmes Velcro-Kunstleder-Schuh für Baby Mädchen»
+- `schwarze-lederstiefel-fur-madchen-600700` (leder, Material «arzen Lederstiefel für Mädchen sind aus »): «Lederstiefel für Mädchen» → «Kunstlederstiefel für Mädchen»
+- `weiche-rindflechtlaschensohle-sandalen-623100` (leder, Material «ind gleichzeitig aus umweltfreundlichem »): «Sandalen mit weicher Sohle aus Rindsleder» → «Sandalen mit weicher Sohle aus Kunstleder»
+- `weisse-lederflats-fur-madchen-292672` (leder, Material «nd rosa Oberfläche. Die Schuhe sind aus »): «Flache Lederschuhe für Mädchen» → «Flache Kunstlederschuhe für Mädchen»
+- `lederjacke-mit-fleece-futter-603000` (leder, Material «Schnitt für eine moderne Silhouette · · »): «Lederjacke mit Fleece-Futter» → «Kunstlederjacke mit Fleece-Futter»
+- `mannlicher-leder-clutch-mit-zahlencode-schloss-617100` (leder, Material «· Dieser stylische Clutch aus PU-Leder i»): «Clutch für Herren aus Leder mit Zahlenschloss» → «Clutch für Herren aus Kunstleder mit Zahlenschloss»
+- `retro-ledergurtel-mit-nieten-604900` (leder, Material «ein markantes Accessoire. Gefertigt aus »): «Retro-Ledergürtel mit Nieten» → «Retro-Kunstledergürtel mit Nieten»
+- `eleganter-ledergurtel-mit-metallschnalle-a-636300` (leder, Material «Garderobe. Hergestellt aus hochwertigem »): «Eleganter Ledergürtel mit Metallschnalle A» → «Eleganter Kunstledergürtel mit Metallschnalle A»
+- `vintage-wildleder-gurtel-mit-dornschliesse-609600` (leder, Material «ielseitige Gürtel aus strapazierfähigem »): «Vintage Wildleder-Gürtel mit Dornschliesse» → «Vintage Kunstwildleder-Gürtel mit Dornschliesse»
+- `carbon-leder-geldborse-mit-anti-diebstahl-funk-619700` (leder, Material «· Die Carbon-Leder Geldbörse ist aus PU-»): «Carbon-Leder Geldbörse mit Anti-Diebstahl-Funktion» → «Carbon-Kunstleder Geldbörse mit Anti-Diebstahl-Funktion»
+- `herren-slim-fit-lederjacke-fur-fruhling-und-he-612700` (leder, Material «Begleiter für Frühling und Herbst. Mit s»): «Herren Slim Fit Lederjacke für Frühling und Herbst» → «Herren Slim Fit Kunstlederjacke für Frühling und Herbst»
+- `lederfarbe-balsam-607400` (leder, Material «tzen von Lederartikeln. Die Wasserborne »): «Lederfarbe-Balsam» → «Kunstlederfarbe-Balsam»
+- `madchen-leder-prinzessinnen-schuhe-mit-sticker-615200` (leder, Material «e bezaubernden Prinzessinnen-Schuhe aus »): «Mädchen Leder Prinzessinnen-Schuhe mit Stickerei» → «Mädchen Kunstleder Prinzessinnen-Schuhe mit Stickerei»
+- `madchen-prinzessin-leder-ballerinas-mit-klettv-927552` (leder, Material «· Deine Vorteile · · · Obermaterial aus »): «Mädchen Prinzessin Leder-Ballerinas mit Klettverschluss» → «Mädchen Prinzessin Kunstleder-Ballerinas mit Klettverschluss»
+- `wasserdichte-quarzuhr-fur-herren-mit-lederarmb-605000` (leder, Material «Vorteile · · · Armband aus hochwertigem »): «Quarzuhr für Herren mit Lederarmband» → «Quarzuhr für Herren mit Kunstlederarmband»
+- `gro-e-lederhandtasche-602400` (leder, Material «d ist ideal für den Alltag. Sie ist aus »): «Grosse Lederhandtasche» → «Grosse Kunstlederhandtasche»
+- `leder-halbschuhe-fur-jungen-240000` (leder, Material «til. Diese Schuhe sind aus hochwertigem »): «Leder-Halbschuhe für Jungen» → «Kunstleder-Halbschuhe für Jungen»
+- `kinder-soft-sohlen-leder-freizeitschuhe-mit-gl-979968` (leder, Material «l für aktive Tage. Das Obermaterial aus »): «Kinder-Lederschuhe mit weicher Sohle und Glitzer» → «Kinder-Kunstlederschuhe mit weicher Sohle und Glitzer»
+- `herren-sandalen-aus-geflochtenem-leder-622900` (leder, Material «ischen Herren-Sandalen aus geflochtenem »): «Herren Sandalen aus geflochtenem Leder» → «Herren Sandalen aus geflochtenem Kunstleder»
+- `herren-leder-slipper-ubergrossen-630600` (leder, Material «· Dieser klassische Herren Slipper aus P»): «Herren Leder Slipper Übergrössen» → «Herren Kunstleder Slipper Übergrössen»
+- `elegante-stiefeletten-aus-mattem-wildleder-613800` (leder, Material «terial aus elastischem Stoff mit matter »): «Elegante Stiefeletten aus mattem Wildleder» → «Elegante Stiefeletten aus mattem Kunstwildleder»
+- `keilabsatz-sandalen-aus-lackleder-613600` (leder, Material «Look. Das Obermaterial aus hochwertigem »): «Keilabsatz-Sandalen aus Lackleder» → «Keilabsatz-Sandalen aus Lack-Kunstleder»
+- `herren-business-casual-lederschuhe-619000` (leder, Material «hl für Herbsttage. Das Obermaterial aus »): «Herren Business-Casual Lederschuhe» → «Herren Business-Casual Kunstlederschuhe»
+- `herren-high-top-fashion-ankle-boots-aus-leder-622700` (leder, Material «eizeitaktivitäten. Das Obermaterial aus »): «Hohe Herren-Stiefeletten aus Leder» → «Hohe Herren-Stiefeletten aus Kunstleder»
+- `freizeitschuhe-aus-leder-mit-muster-626400` (leder, Material «40 Jahre). Das Obermaterial besteht aus »): «Freizeitschuhe aus Leder mit Muster» → «Freizeitschuhe aus Kunstleder mit Muster»
+- `stylische-slip-on-lederschuhe-fur-herren-629300` (leder, Material «ohen Tragekomfort. Das Obermaterial aus »): «Stylische Slip-on Lederschuhe für Herren» → «Stylische Slip-on Kunstlederschuhe für Herren»
+- `freizeitschuhe-herren-leder-steinmuster-638100` (leder, Material «schuhe für Herren sind aus hochwertigem »): «Freizeitschuhe Herren Leder Steinmuster» → «Freizeitschuhe Herren Kunstleder Steinmuster»
+- `freizeit-slipper-aus-veloursleder-602900` (leder, Material «in den Grössen 39 bis 45 · · Insole aus »): «Freizeit-Slipper aus Veloursleder» → «Freizeit-Slipper aus Velours-Kunstleder»
+- `leder-sandalen-610900` (leder, Material «sind ideal für den Alltag. Sie sind aus »): «Leder-Sandalen · Herren» → «Kunstleder-Sandalen · Herren»
+- `lassiger-leder-slipper-fur-herren-625000` (leder, Material «n Freizeitoutfits. Das Obermaterial aus »): «Lässiger Leder-Slipper für Herren» → «Lässiger Kunstleder-Slipper für Herren»
+- `herren-lederschuhe-im-koreanischen-stil-606800` (leder, Material «ür jede Garderobe. Das Obermaterial aus »): «Herren-Lederschuhe im Koreanischen Stil» → «Herren-Kunstlederschuhe im Koreanischen Stil»
+- `herren-business-schuhe-aus-mikrofaserleder-636700` (leder, Material «heinungsbild legt. Das Obermaterial aus »): «Herren Business-Schuhe aus Mikrofaserleder» → «Herren Business-Schuhe aus Mikrofaser-Kunstleder»
+- `herren-business-casual-lederschuhe-glanzend-629000` (leder, Material «gem Komfort. Gefertigt aus hochwertigem »): «Herren Business-Casual Lederschuhe glänzend» → «Herren Business-Casual Kunstlederschuhe glänzend»
+- `chelsea-boots-aus-leder-fur-herren-625500` (leder, Material «robe. Das Obermaterial aus hochwertigem »): «Chelsea Boots aus Leder für Herren» → «Chelsea Boots aus Kunstleder für Herren»
+- `herren-business-high-top-stiefel-aus-rotem-led-608900` (leder, Material «Mann. Das Obermaterial aus hochwertigem »): «Herren Business High-Top Stiefel aus rotem Leder» → «Herren Business High-Top Stiefel aus rotem Kunstleder»
+- `schwarze-leder-high-top-martin-boots-633000` (leder, Material «e Garderobe. Gefertigt aus hochwertigem »): «Leder High-Top Worker-Boots» → «Kunstleder High-Top Worker-Boots»
+- `herren-lederboots-mit-patchwork-und-blockabsat-615500` (leder, Material «s. Das Obermaterial aus  § material aus »): «Herren-Lederboots mit Patchwork und Blockabsatz» → «Herren-Kunstlederboots mit Patchwork und Blockabsatz»
+- `retro-casual-outdoor-lederstiefel-mit-reissver-628000` (leder, Material «look. Das Obermaterial aus hochwertigem »): «Retro Casual Outdoor Lederstiefel mit Reissverschluss» → «Retro Casual Outdoor Kunstlederstiefel mit Reissverschluss»
+- `elegante-wildleder-schuhe-fur-herren-623400` (leder, Material «tilvollen Herrenschuhe aus hochwertigem »): «Elegante Wildleder-Schuhe für Herren» → «Elegante Kunstwildleder-Schuhe für Herren»
+- `stylische-slip-on-casual-lederschuhe-fur-herre-630400` (leder, Material «de Traktion und Haltbarkeit bietet. Das »): «Stylische Slip-on Casual Lederschuhe für Herren» → «Stylische Slip-on Casual Kunstlederschuhe für Herren»
+- `erhohende-leder-schuhe-fur-herren-mit-dicker-s-617200` (leder, Material «und Komfort legen. Das Obermaterial aus »): «Erhöhende Leder-Schuhe für Herren mit dicker Sohle» → «Erhöhende Kunstleder-Schuhe für Herren mit dicker Sohle»
+- `elegante-preppy-leder-schuhe-mit-chunky-absatz-625400` (leder, Material «n lässigen Alltag. Das Obermaterial aus »): «Elegante Preppy-Leder-Schuhe mit Chunky-Absatz» → «Elegante Preppy-Kunstleder-Schuhe mit Chunky-Absatz»
+- `lederpantoffeln-628300` (leder, Material «ütlichen Tag zu Hause. Sie bestehen aus »): «Lederpantoffeln · Herren» → «Kunstlederpantoffeln · Herren»
+- `bequeme-leder-schuhe-mit-eckiger-spitze-600700` (leder, Material «odernem Design. Er ist aus hochwertigem »): «Bequeme Leder-Schuhe mit eckiger Spitze» → «Bequeme Kunstleder-Schuhe mit eckiger Spitze»
+- `kinder-leder-halbschuhe-mit-klettverschluss-634100` (leder, Material «iese Kinder-Halbschuhe aus hochwertigem »): «Kinder Leder-Halbschuhe mit Klettverschluss» → «Kinder Kunstleder-Halbschuhe mit Klettverschluss»
+- `damen-schuhe-aus-leder-604000` (leder, Material «den alltäglichen Gebrauch. Sie sind aus »): «Damen-Schuhe aus Leder» → «Damen-Schuhe aus Kunstleder» · Text angepasst
+- `leder-loafer-617000` (leder, Material «n geeignet ist. Er ist aus hochwertigem »): «Leder-Loafer · Herren» → «Kunstleder-Loafer · Herren»
+- `business-slipper-aus-leder-mit-spitzer-zehenpa-625500` (leder, Material «ilbewusste Männer. Das Obermaterial aus »): «Business Slipper aus Leder mit spitzer Zehenpartie» → «Business Slipper aus Kunstleder mit spitzer Zehenpartie»
+- `britische-lederstiefeletten-fur-herren-614700` (leder, Material «rhältlich. Das Obermaterial besteht aus »): «Britische Lederstiefeletten für Herren» → «Britische Kunstlederstiefeletten für Herren» · Text angepasst
+- `spitze-lederstiefel-fur-herren-249920` (leder, Material «nischem Stil. Sie sind aus hochwertigem »): «Spitze Lederstiefel für Herren» → «Spitze Kunstlederstiefel für Herren»
+- `herren-mid-top-schnurstiefeletten-mattleder-842496` (leder, Material «ktivitäten. Das Obermaterial aus mattem »): «Herren Mid-Top Schnürstiefeletten Mattleder» → «Herren Mid-Top Schnürstiefeletten Matt-Kunstleder»
+- `madchen-leder-prinzessinnen-schuhe-mit-strass-939904` (leder, Material «e bezaubernden Prinzessinnen-Schuhe aus »): «Mädchen Leder Prinzessinnen-Schuhe mit Strass» → «Mädchen Kunstleder Prinzessinnen-Schuhe mit Strass»
+- `lederpflege-glanzschutz-fur-auto-haushalt-9f1c47` (leder, Material «· · Egal ob Armaturenbrett, Ledersitze, »): «Lederpflege für Auto und Haushalt» → «Kunstlederpflege für Auto und Haushalt»
+- `retro-leder-slipper-fur-kinder-482240` (leder, Material «esign · · Hochwertiges Obermaterial aus »): «Retro Leder Slipper für Kinder» → «Retro Kunstleder Slipper für Kinder»
+- `sleeker-leder-sneaker-im-color-blocking-design-635100` (leder, Material «· Dieser minimalistische Sneaker aus Mik»): «Schlichte Leder-Sneaker im Color-Block-Design» → «Schlichte Kunstleder-Sneaker im Color-Block-Design»
+- `usb-lederrucksack-fur-herren-605900` (leder, Material «ucksack für Herren ist aus hochwertigem »): «USB-Lederrucksack für Herren» → «USB-Kunstlederrucksack für Herren»
+- `retro-leder-schultertasche-972992` (leder, Material «Aussenmaterial besteht aus hochwertigem »): «Retro Leder Schultertasche» → «Retro Kunstleder Schultertasche»
+- `kinder-performance-lederschuhe-824640` (leder, Material «ins Teenageralter. Das Obermaterial aus »): «Kinder Performance Lederschuhe» → «Kinder Performance Kunstlederschuhe»
+- `winter-lederstiefel-fur-kinder-mit-fleecefutte-632100` (leder, Material «an kalten Tagen mollig warm. Das weiche »): «Winter-Lederstiefel für Kinder mit Fleecefutter» → «Winter-Kunstlederstiefel für Kinder mit Fleecefutter»
+- `rote-lederjacke-fur-herren-633300` (leder, Material «· Diese rote Lederjacke aus PU-Leder ist»): «Rote Lederjacke für Herren» → «Rote Kunstlederjacke für Herren»
+- `schmuckkassette-mit-schlussel-mikrofaserleder-620900` (leder, Material «Lieblingsstücke. Gefertigt aus robustem »): «Schmuckkassette mit Schlüssel – Mikrofaserleder» → «Schmuckkassette mit Schlüssel – Mikrofaser-Kunstleder»
+- `hundehalsband-aus-mikrofaserleder-615100` (leder, Material «Robustheit. Gefertigt aus hochwertigem M»): «Hundehalsband aus Mikrofaserleder» → «Hundehalsband aus Mikrofaser-Kunstleder»
 
 ## Nur gemeldet (Sichtprüfung)
 
+- `madchen-prinzessinnen-tanzschuhe-aus-leder-608100` (leder-unklar): «Mädchen Prinzessinnen-Tanzschuhe aus Leder» — Material «s Obermaterial besteht aus hochwertigem PU-Leder, »
+- `herren-leder-casual-halbschuh-610000` (leder-unklar): «Herren Leder Casual Halbschuh» — Material «rhältlich. Das Obermaterial besteht aus PU-Leder m»
+- `madchen-prinzessin-martin-boots-aus-glanzleder-436672` (leder-unklar): «Mädchen Prinzessin Worker-Boots aus Glanzleder» — Material «ine Prinzessinnen. Das Obermaterial aus Kunstleder»
+- `retro-leder-boots-im-britischen-stil-629400` (leder-unklar): «Retro Leder Boots im Britischen Stil» — Material «fort. Das Obermaterial aus hochwertigem Kunst-PU m»
+- `patent-leder-sandalen-mit-mittelhohem-absatz-112896` (leder-unklar): «Patent-Leder Sandalen mit mittelhohem Absatz» — Material «under Zehenbereich · · Obermaterial aus PU · · Gum»
+- `atmungsaktiver-herren-sneaker-aus-mesh-und-led-604500` (leder-unklar): «Atmungsaktiver Herren-Sneaker aus Mesh und Leder» — Material «Obermaterial besteht aus Spaltleder und Kunstleder»
+- `lederarmband-mit-schnalle-und-fenrir-motiv-821568` (leder-unklar): «Lederarmband mit Schnalle und Fenrir-Motiv» — Material «Kombination aus Rindsleder, Legierung, PU und Eise»
 - `langes-kleid-aus-seide-mit-schragem-ausschnitt-984256` (seide): «Langes Kleid aus Seide mit schrägem Ausschnitt» — Material «kunstseide»
+- `herren-leder-boots-mit-hufeisenabsatz-600900` (leder-unklar): «Herren Leder Boots mit Hufeisenabsatz» — Material «· Robuste Herren Boots aus hochwertigem PU-Leder m»
+- `martin-boots-leder-high-top-621300` (leder-unklar): «Worker-Boots Leder High-Top» — Material «e High-Top-Schuhe sind aus hochwertigem PU-Leder g»
+- `retro-leder-casual-boots-fur-herren-033600` (leder-unklar): «Retro Leder Casual Boots für Herren» — Material «ussten Mann. Gefertigt aus hochwertigem Kunst-PU-O»
+- `leder-uhrenarmband-mit-flaggenmuster-954688` (leder-unklar): «Leder-Uhrenarmband mit Flaggenmuster» — Material «aus einer Kombination von echtem Leder, PU und Kun»
