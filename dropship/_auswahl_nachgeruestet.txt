@@ -5811,3 +5811,7 @@
 16842231906695	Modell:5:5	2026-12-28	leoparden-print-schal-aus-imitationskaschmir-027392
 16844341379463	Modell:5:5	2026-12-28	cashmere-ahnlicher-blumen-schal-300224
 16824042520967	Ausführung:4:4	2026-12-28	kuhlrucksack-mit-reissverschluss-und-aussentas-630200
+16849234395527	Farbe:6:6+ki	2026-12-28	warmer-schals-180-cm-x-70-cm-137088
+16842234364295	Modell:4+Grösse:2:4+ki	2026-12-28	schal-retro-ethnic-style-voile-baumwolle-leine-041920
+16822626124167	Ausführung:4:4+ki	2026-12-28	klassische-quarzuhr-mit-kunstlederarmband-359744
+16820098793863	Farbe:9:9+ki	2026-12-28	silikonsaugnapf-hundeschussel-348288

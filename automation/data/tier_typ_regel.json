@@ -397,5 +397,123 @@
     null
    ]
   ]
+ },
+ "aus_tier": {
+  "_zweck": "28.12.2026: Gegenrichtung. CJ führt Ware mit Tiermotiv unter Haustierbedarf («Malen nach Zahlen … Katzenmotiv», «Buchstütze Katzenbüro»), darum stand sie in Katzenwelt und Hundewelt. Nur für diese Gruppe und nur, wenn der Titel kein Tier als Nutzer nennt; erste passende Zeile gewinnt.",
+  "zeilen": [
+   [
+    "[Mm]alen nach Zahlen|Diamond Painting|[Kk]reuzstich",
+    "Basteln & DIY"
+   ],
+   [
+    "[Bb]uchstütze|[Bb]uchständer|[Bb]uchhalter",
+    "Büro & Home Office"
+   ],
+   [
+    "[Ss]chlüsselanhänger",
+    "Accessoires"
+   ],
+   [
+    "(?<![A-Za-zÄÖÜäöüß])[Aa]ngel(?:schnur|rute|haken|rolle|köder)",
+    "Sport & Outdoor"
+   ],
+   [
+    "[Ii]nsektenha|[Ii]nsektenhotel|[Nn]istkasten",
+    "Garten & Pflanzen"
+   ],
+   [
+    "[Ww]eihnachtskranz|[Tt]ürkranz|[Dd]ekorationskranz",
+    "Wohnen & Deko"
+   ],
+   [
+    "[Ww]andregal",
+    "Aufbewahrung & Organizer"
+   ]
+  ],
+  "tags_weg": "^(?:haustier|heimtier|tierbedarf|hunde?|katzen?|k(?:ä|ae)tzchen|welpen?|pet|kat-(?:haustier|hunde|katzen)|sort-(?:haustier|hunde|katzen|tier-.*)|sub-tier.*)$",
+  "tags_dazu": {
+   "Basteln & DIY": [
+    "basteln"
+   ],
+   "Garten & Pflanzen": [
+    "garten"
+   ],
+   "Wohnen & Deko": [
+    "wohnen",
+    "dekoration"
+   ],
+   "Aufbewahrung & Organizer": [
+    "aufbewahrung"
+   ],
+   "Sport & Outdoor": [
+    "sport",
+    "outdoor"
+   ],
+   "Spielzeug & Spiele": [
+    "spielzeug"
+   ]
+  },
+  "kanarien": [
+   [
+    "Malen nach Zahlen – Malen-nach-Zahlen-Set mit Katzenmotiv",
+    "Basteln & DIY"
+   ],
+   [
+    "Buchstütze Katzenbüro, Holz-Bausatz",
+    "Büro & Home Office"
+   ],
+   [
+    "Schlüsselanhänger mit Katzen-Spielkarte",
+    "Accessoires"
+   ],
+   [
+    "Dama Geflochtene Angelschnur 275m",
+    "Sport & Outdoor"
+   ],
+   [
+    "Holz-Nistkasten für Fledermäuse",
+    "Garten & Pflanzen"
+   ],
+   [
+    "Weihnachtskranz mit lächelnder Katze, 20 cm",
+    "Wohnen & Deko"
+   ],
+   [
+    "Makramee-Wandregal mit Holzbrett, mintgrün",
+    "Aufbewahrung & Organizer"
+   ],
+   [
+    "Hundepullover mit Kapuze und Katzenmotiv",
+    null
+   ],
+   [
+    "Katzenangel mit Federbüschel",
+    null
+   ],
+   [
+    "Spielangel mit Angelschnur für Katzen",
+    null
+   ],
+   [
+    "Wandregal für Katzen aus Holz",
+    null
+   ],
+   [
+    "Halskette für Hunde, Edelstahl, Gold/Silber",
+    null
+   ],
+   [
+    "Schlüsselanhänger für Hunde mit Namensgravur",
+    null
+   ],
+   [
+    "Solar-Vogelfutterhaus mit Kronen-Design",
+    null
+   ],
+   [
+    "Futter-Puzzle-Schüssel für Katzen",
+    null
+   ]
+  ]
  }
 }

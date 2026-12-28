@@ -16,9 +16,18 @@ export function ausSpielzeug(title, tags = []) {
   const s = tags.filter(x => String(x).startsWith('sort-'));
   return z === 'Damenmode' && s.some(x => x.startsWith('sort-herren-')) && !s.some(x => x.startsWith('sort-damen-')) ? 'Herrenmode' : z;
 }
+const A = R.aus_tier, A_ZEILEN = A.zeilen.map(([a, b]) => [new RegExp(a), b]), A_WEG = new RegExp(A.tags_weg, 'i');
+/** Tiermotiv ist kein Tierartikel: → richtige Gruppe oder null, wenn der Titel ein Tier als Nutzer nennt */
+export const ausTier = title => TIER.some(r => r.test(String(title || ''))) ? null : (A_ZEILEN.find(([r]) => r.test(String(title || ''))) || [])[1] || null;
 /** → {type, tags}: unverändert, wenn der Titel keinen Tierartikel nennt oder die Gruppe schon stimmt. */
 export function tierTyp(title, type, tags) {
-  if (type === R.typ) return { type, tags };
+  if (type === R.typ) {
+    const z = ausTier(title);
+    if (!z) return { type, tags };
+    const neu = (tags || []).filter(t => !A_WEG.test(String(t)));
+    for (const t of A.tags_dazu[z] || []) if (!neu.some(x => String(x).toLowerCase() === t)) neu.push(t);
+    return { type: z, tags: neu };
+  }
   if (!istTierartikel(title)) {
     const z = type === S.von ? ausSpielzeug(title, tags || []) : null;
     return z ? { type: z, tags: (tags || []).filter(t => !S.tags_weg.includes(String(t).toLowerCase())) } : { type, tags };
@@ -28,4 +37,4 @@ export function tierTyp(title, type, tags) {
   for (const t of R.tags_dazu) if (!neu.some(x => String(x).toLowerCase() === t)) neu.push(t);
   return { type: R.typ, tags: neu };
 }
-export const KANARIEN = R.kanarien, KANARIEN_SPIELZEUG = S.kanarien;
+export const KANARIEN = R.kanarien, KANARIEN_SPIELZEUG = S.kanarien, KANARIEN_AUS_TIER = A.kanarien;
