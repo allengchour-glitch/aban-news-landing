@@ -1135,5 +1135,49 @@
     "8 cm"
    ]
   }
+ },
+ "15475998884225": {
+  "felder": [
+   "Farbe",
+   "Kette"
+  ],
+  "zu": {
+   "Jingou Cuban Link Chain": [
+    "Gold",
+    "Panzerkette, Ausführung 2"
+   ],
+   "Goldene Hanfblüten Kette": [
+    "Gold",
+    "Kordelkette"
+   ],
+   "Goldene Cuban Gliederkette": [
+    "Gold",
+    "Panzerkette"
+   ],
+   "Goldene NK Kette": [
+    "Gold",
+    "Figarokette"
+   ],
+   "Goldene Quadratperlen Kette": [
+    "Gold",
+    "Venezianerkette"
+   ],
+   "Silberne Hanfblüten Kette": [
+    "Silber",
+    "Kordelkette"
+   ],
+   "Silberne Cuban Gliederkette": [
+    "Silber",
+    "Panzerkette"
+   ],
+   "Silberne NK Kette": [
+    "Silber",
+    "Figarokette"
+   ],
+   "Silberne Quadratperlen Kette": [
+    "Silber",
+    "Venezianerkette"
+   ]
+  }
  }
 }
