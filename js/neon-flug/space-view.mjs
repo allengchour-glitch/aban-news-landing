@@ -962,12 +962,8 @@ export class SpaceView {
       pos.addScaledVector(right(p), -p.steer * (w < h ? 0.46 : 0.82));
       pos.addScaledVector(up, 0.28 * Math.abs(p.steer));
     }
-    if (
-      !this.lastGoal ||
-      this.run !== s.runId ||
-      reduced ||
-      cam.position.distanceTo(pos) > 24
-    )
+    const neueSicht = !this.lastGoal || this.run !== s.runId || reduced || cam.position.distanceTo(pos)>24;
+    if (neueSicht)
       cam.position.copy(pos);
     else followCamera(cam.position, this.lastGoal, pos, dt);
     this.lastGoal = pos;
@@ -976,12 +972,15 @@ export class SpaceView {
       cam.position.copy(p).addScaledVector(forward, -4).addScaledVector(up, 1);
     cam.up.copy(up);
     cam.aspect = w / h;
-    cam.fov =
+    const zielFov =
       (w < h ? 76 : 62) +
       (reduced ? 0 : Math.min(13, Math.max(0, p.speed - 32) * 0.24));
+    const nachlauf = neueSicht ? 1 : 1-Math.exp(-12*dt);
+    cam.fov += (zielFov-cam.fov)*nachlauf;
+    this.neigung = (this.neigung || 0)*(1-nachlauf) + (reduced ? 0 : -p.steer*.16)*nachlauf;
     cam.updateProjectionMatrix();
     cam.lookAt(v(p).addScaledVector(forward, 45));
-    cam.rotateZ(reduced ? 0 : -p.steer * 0.16);
+    cam.rotateZ(this.neigung);
     if (!reduced) {
       const impact = a.fx.find(
         (e) =>

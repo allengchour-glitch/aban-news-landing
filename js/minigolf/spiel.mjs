@@ -1,7 +1,7 @@
 import {bahnen,limit,schlag,tick,schritt} from './physik.mjs?v=2';
 import {szene,farben} from './bild.mjs?v=2';
 import {geraeusch} from './klang.mjs?v=2';
-import {platz as golfplatz} from './platz.mjs?v=5';
+import {platz as golfplatz} from './platz.mjs?v=6';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');

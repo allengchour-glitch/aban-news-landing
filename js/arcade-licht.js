@@ -49,6 +49,7 @@
   };
   // Farbtemperaturen, Motiv und Sichtweite der beleuchteten Luft pro Schauplatz.
   const lichtplan = {
+    "neon-realm": ["polar", "#9357f3", "#63ede5", 17, 0.46, 1],
     lebenspfad: ["morgen", "#ffbf63", "#ffe7b6", 11, 0.52, -1],
     traumhaus: ["fenster", "#ffb381", "#ffe9b4", 5, 0.46, 1],
     menschheit: ["rauch", "#ff9856", "#ffda96", 7, 0.46, -1],
@@ -174,6 +175,16 @@
             schein(a + 60 * rnd() - 30, 34 + 154 * rnd(), 2, 8, col, 0.28);
       }
     }
+    // Zweite, schwächere Streuung um die Lichtkerne direkt in die Textur backen.
+    // Die Mitte bleibt klar, die Ränder bekommen Farbtiefe ohne zusätzlichen Renderpass.
+    const weich = document.createElement("canvas");
+    weich.width=64; weich.height=32;
+    weich.getContext("2d").drawImage(canvas,0,0,64,32);
+    c.save();
+    c.globalCompositeOperation="lighter";
+    c.globalAlpha=0.26;
+    c.drawImage(weich,-5,-3,522,262);
+    c.restore();
     const tex = new T.CanvasTexture(canvas);
     tex.premultiplyAlpha = true;
     const mat = new T.ShaderMaterial({
@@ -198,7 +209,7 @@
     licht.frustumCulled = false;
     licht.renderOrder = -30;
     licht.raycast = () => {};
-    let last = 0,
+    let staerke = 1, last = 0,
       slow = 0;
     licht.onBeforeRender = (renderer, s, camera) => {
       const now = performance.now(),
@@ -208,7 +219,11 @@
       last = now;
       mat.uniforms.versatz.value = 0.052 * camera.matrixWorld.elements[8];
       // Unter Last nur das normale Partikelfeld weiterzeichnen.
-      licht.geometry.setDrawRange(0, slow > 0.64 ? 0 : 6);
+      // Sanft wechseln, auch wenn die Bildrate um den Grenzwert pendelt.
+      const ziel = slow > 0.64 ? 0 : slow < 0.45 ? 1 : staerke;
+      staerke += (ziel-staerke)*(1-Math.exp(-Math.min(100,dt)*0.009));
+      mat.uniforms.kraft.value=kraft*staerke;
+      licht.geometry.setDrawRange(0, staerke < 0.01 ? 0 : 6);
     };
     mat.addEventListener("dispose", () => tex.dispose());
     scene.add(licht);
@@ -293,12 +308,14 @@
         bild: { value: map },
         pixel: { value: 1 },
         papier: { value: solid ? 1 : 0 },
+        stroemung: { value: ["neon-racer","prisma-rallye"].includes(name) ? 1 : 0 },
+        aufwind: { value: ["neon-survivor","neon-dungeon","menschheit"].includes(name) ? 1 : 0 },
       },
       transparent: true,
       depthWrite: false,
       blending: solid ? T.NormalBlending : T.AdditiveBlending,
       vertexShader: `
-   uniform float zeit,radius,groesse,hell,pixel,papier;
+   uniform float zeit,radius,groesse,hell,pixel,papier,stroemung,aufwind;
    uniform vec2 tempo;
    uniform vec3 tinte,gold;
    varying vec4 farbe;
@@ -313,6 +330,10 @@
     p.x+=(sin(phase)*1.9+welle*.8)*groesse;
     p.z+=cos(phase*.7)*groesse*1.55;
     p.y+=sin(phase*1.7)*groesse*.48;
+    // Fahrtwind, ungleichmäßiger Auftrieb über Feuer und Böen in den Blättern.
+    p.z+=stroemung*zeit*radius*(.29+.18*position.y);
+    p.x+=groesse*(papier*1.7+aufwind*.95)*sin(.85*zeit+p.y*.31);
+    p.y+=aufwind*groesse*sin(phase*2.+p.z);
     vec3 delta=mod(p-cameraPosition,radius)-radius*.5;
     vec4 eye=viewMatrix*vec4(cameraPosition+delta,1.);
     float dist=length(delta)/radius;
@@ -322,6 +343,11 @@
     float kippen=.5+.5*cos(phase*2.3);
     form=vec2(staub,mix(1.,1.05+1.95*kippen,papier));
     float angle=phase*.61+sin(phase)*.75;
+    if(stroemung>.5 && length(eye.xy)>.001) angle=atan(eye.y,eye.x)-1.5708;
+    form.y+=stroemung*1.5;
+    // Warme Funken glühen kurz auf und kühlen mit der Höhe ab.
+    farbe.rgb*=1.+aufwind*.38*max(0.,sin(phase*3.));
+    farbe.a*=1.-.36*smoothstep(.22,.5,dist);
     farbe.a*=mix(mix(.64,1.,kippen),.73,staub);
     dreh=vec2(cos(angle),sin(angle));
     gl_Position=projectionMatrix*eye;

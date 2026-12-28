@@ -190,10 +190,19 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
   }
   function hint(){
     if(done)return;
-    if(revealed<ANS.length-1){revealed++;hints++;renderSlots();upStats();setMsg("Ein weiterer Buchstabe ist aufgedeckt.");saveProgress();}
+    if(revealed<ANS.length-1){revealed++;hints++;renderSlots();verbindung(false);upStats();setMsg("Ein weiterer Buchstabe ist aufgedeckt.");saveProgress();}
     else{setMsg("Fast alles verraten — jetzt raten! 😄");}
   }
+  function verbindung(geloest){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const worte=document.querySelectorAll('.bridge .word');
+    worte.forEach((el,i)=>{
+      if(!el.animate||(!geloest&&i!==1))return;
+      el.animate([{translate:(i-1)*6+'px 0'},{translate:'0 -4px',boxShadow:'0 6px 0 #ad7947,0 0 17px #ffbd4caa',offset:.5},{translate:'0 0'}],{duration:360,delay:geloest?i*85:0});
+    });
+  }
   function win(){
+    if(st.day!==dayNo)verbindung(true);
     done=true;
     document.getElementById("play").classList.add("hide");
     document.getElementById("slots").textContent=ANS;

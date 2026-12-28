@@ -45,7 +45,16 @@ export function platz(feld){
  let sicht='stadt';
  const marke=mesh(welt,new T.RingGeometry(.29,.326,48),schirm,0,.023,0);
  marke.rotation.x=-pi/2;
- const kugeln=farben.map(c=>oval(welt,c,0,0,0,.175,.175,.175)),schattenBall=oval(welt,schatten,0,0,0,.205,.012,.205);
+ const kugeln=farben.map(c=>oval(welt,c,0,0,0,.175,.175,.175));
+ // Der Halbschatten öffnet sich mit der Flughöhe. Eine Textur für alle Bahnen.
+ const kontakt=document.createElement('canvas');kontakt.width=kontakt.height=64;
+ const pinsel=kontakt.getContext('2d'),verlauf=pinsel.createRadialGradient(32,32,0,32,32,32);
+ verlauf.addColorStop(0,'#061919');verlauf.addColorStop(.44,'#0a201ccc');verlauf.addColorStop(1,'#081c1600');
+ pinsel.fillStyle=verlauf;pinsel.fillRect(0,0,64,64);
+ const schattenBall=mesh(welt,new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({
+  map:new T.CanvasTexture(kontakt),transparent:true,depthWrite:false
+ }),0,0,0);
+ schattenBall.rotation.x=-pi/2;
  // Zielpunkte und Schweif nutzen dasselbe unbeleuchtete Material.
  const dots=new T.InstancedMesh(new T.SphereGeometry(1,8,6),schirm,34);
  const matrix=new T.Matrix4();
@@ -232,7 +241,7 @@ export function platz(feld){
   return liste;
  }
  let cx=0,cz=0,letzterZug=-1,ruhe=0;
- const punkt=new T.Vector3();
+ const punkt=new T.Vector3(),normalZ=new T.Vector3(0,0,1),hang=new T.Vector3();
  function male(t,stand,ball,pfad,effekte,spuren,aim,zug,zeit){
   const i=stand.wer,p=stand.balls[i],[x,z]=p.pos,jetzt=performance.now();
   const delta=(jetzt-(letzteZeit||jetzt))/1000;letzteZeit=jetzt;
@@ -300,7 +309,16 @@ export function platz(feld){
   }
   marke.visible=!p.aus&&!ball;marke.position.set(vx,hoehe(b,vx,vz)+.028,vz);
   marke.scale.setScalar(1+zug*kraft*.74+.038*Math.cos(t*.006));
-  schattenBall.visible=!p.aus;schattenBall.position.set(vx,hoehe(b,vx,vz)+.018,vz);
+  const flug=Math.min(2,Math.max(0,ball?.y||0)),sx=vx-.045-.09*flug,sz=vz+.026;
+  schattenBall.visible=!p.aus;
+  schattenBall.position.set(sx,hoehe(b,sx,sz)+.019,sz);
+  schattenBall.scale.set(.65+flug*.29,.55+flug*.25,1);
+  schattenBall.material.opacity=.76/(1+flug*1.7);
+  if(b.berg){
+   const dx=hoehe(b,sx+.05,sz)-hoehe(b,sx-.05,sz);
+   const dz=hoehe(b,sx,sz+.05)-hoehe(b,sx,sz-.05);
+   schattenBall.quaternion.setFromUnitVectors(normalZ,hang.set(-dx,.1,-dz).normalize());
+  }else schattenBall.rotation.x=-pi/2;
   dots.count=0;
   for(let j=0;j<pfad.length;j++){
    const p=pfad[j];dot(p[0],p[1],p[2],.046+.012*Math.sin(t*.009-j*.64));
