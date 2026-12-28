@@ -3874,3 +3874,7 @@ gid://shopify/Product/15451638759809	ok	Kabellose Solar-Überwachungskamera
 gid://shopify/Product/15455300845953	ok	Gesichtsgerät mit Wärme, LED-Licht und Stromimpulsen
 gid://shopify/Product/15461853528449	nicht-versendbar	LED-Tischlampe
 gid://shopify/Product/15480458576257	ok	Smartwatch T95 mit eingebauten Kopfhörern
+gid://shopify/Product/15481077760385	ok	I7S Smartwatch mit Herzfrequenzsensor
+gid://shopify/Product/15497472770433	ok	Kabelloser Ladelautsprecher WN1
+gid://shopify/Product/15523116777857	ok	Eckige Smartwatch mit eingebauten Kopfhörern
+gid://shopify/Product/16612779524487	ok	Heim-Projektor mit Sprachsteuerung
