@@ -365,6 +365,20 @@ def hand_auswahl(pid, vs, hand=None):
     return {"optionen": list(zip(namen, listen)), "zeilen": zeilen, "stecker_gefiltert": 0, "ki": False}
 
 
+def hand_einzel(pid, vs, hand=None):
+    """28.12.2026 {"nur": variantKey}: Ohne verständliche Auswahl wird genau EINE Ausführung verkauft (die das Hauptbild zeigt) → deren CJ-Zeile oder None.
+    Fehlt der Name bei CJ oder steht er doppelt da, ist das ein Fehler, kein Rückfall auf die erste Ausführung."""
+    if hand is None:
+        hand = json.load(open(HAND_DATEI, encoding="utf-8"))
+    name = (hand.get(str(pid).split("/")[-1]) or {}).get("nur")
+    if not name:
+        return None
+    z = [v for v in vs if (v.get("variantKey") or "").strip() == name.strip()]
+    if len(z) != 1:
+        raise ValueError(f"Einzelausführung {pid}: «{name}» steht {len(z)}× bei CJ")
+    return z[0]
+
+
 METERWARE = re.compile(r"(?<![a-zäöü])(?:band|bänder)(?![a-zäöü])|(?:rips|satin|schmuck|geschenk|zier|spitzen|gummi|klebe|webe|bastel|transfer|samt)-?b[aä]nd|garn|kordel|borte|schnur|meterware|stoffrolle", re.I)
 
 
@@ -1036,7 +1050,8 @@ def selbsttest():
         if pid.startswith("_"):
             continue
         try:
-            assert len({"weg", "aus", "auswahl"} & set(h)) == 1 and pid.isdigit()
+            assert len({"weg", "aus", "auswahl", "nur"} & set(h)) == 1 and pid.isdigit()
+            assert "nur" not in h or hand_einzel(pid, [{"variantKey": h["nur"]}])
             re.compile(h.get("weg") or "")
             assert "auswahl" not in h or hand_auswahl(pid, [{"variantKey": k} for k in h["auswahl"][1]])
         except Exception as e:
@@ -1049,6 +1064,14 @@ def selbsttest():
     except ValueError:
         pass
     HV3 = HV + [{"variantKey": "Russian-A"}]
+    HE = {"1": {"nur": "English-A"}, "2": {"nur": "fehlt"}, "3": {"weg": "x"}}
+    if hand_einzel("gid://shopify/Product/1", HV, HE) is not HV[1] or hand_einzel("3", HV, HE) is not None or hand_einzel("9", HV, HE) is not None:
+        fehler += 1; print("  ✗ Einzelausführung")
+    for pid, liste in (("2", HV), ("1", HV + [{"variantKey": "English-A "}])):
+        try:
+            hand_einzel(pid, liste, HE); fehler += 1; print("  ✗ Einzelausführung angenommen:", pid)
+        except ValueError:
+            pass
     if [z[0]["variantKey"] for z in hand_auswahl("1", HV3, HA)["zeilen"]] != ["Chinese-A", "English-A"]:
         fehler += 1; print("  ✗ Handauswahl: nicht genannte Ausführung bleibt")
     A, B, C = "Chinese-A", "English-A", "Russian-A"

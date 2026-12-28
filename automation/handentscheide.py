@@ -4,6 +4,7 @@
 Eine Zeile JSON je Fall in dropship/handentscheide/faelle.jsonl:
   {"id", "grund", "entwurf": ["marken-faelschung-nicht-live"]}             ganzer Artikel vom Netz (Tag endet auf -nicht-live, damit ihn nichts wiederbelebt)
   {"id", "grund", "weg": ["Wert der Ausführung" | "Wert / Wert", ..]}      nur diese Ausführungen entfernen (eine Kombination mit « / »), samt ihren Bildern, die keine andere Ausführung braucht
+  {"id", "grund", "bilder_weg": ["Bild-Nummer", ..], "erstes": "Bild-Nummer"}   einzelne Bilder aus der Galerie (fremde Marke, verbotenes Gerät), «erstes» = wird Hauptbild; nie alle, nie das Bild einer Ausführung
 Schranken: nie bei offener Bestellung auf der Ausführung, nie alle Ausführungen, alle Seiten der Ausführungsliste gelesen, Sicherung vor dem Löschen, Rücklesen danach. Zweiter Lauf = «schon so».
     python3 automation/handentscheide.py --selbsttest
     python3 automation/handentscheide.py [ID ..]             # Probelauf
@@ -18,7 +19,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 D = os.path.join(os.path.dirname(HIER), "dropship", "handentscheide")
 G = "gid://shopify/Product/"
-FRAGE = "query($i:ID!,$c:String){product(id:$i){id title status tags variants(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{id title sku price selectedOptions{name value} media(first:3){nodes{id}}}}}}"
+FRAGE = "query($i:ID!,$c:String){product(id:$i){id title status tags media(first:100){nodes{id ... on MediaImage{image{url}}}} variants(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{id title sku price selectedOptions{name value} media(first:3){nodes{id}}}}}}"
 
 
 def lesen(gql, gid):
@@ -43,6 +44,18 @@ def plan(p, z, offen=()):
             return "halt", "Tag muss auf -nicht-live enden"
         return ("entwurf", z["entwurf"]) if p["status"] == "ACTIVE" else ("schon", p["status"])
     V = p["variants"]["nodes"]; werte = set(z.get("weg") or [])
+    if "bilder_weg" in z:
+        M = [m["id"] for m in (p.get("media") or {}).get("nodes") or []]; will = {str(b) for b in z["bilder_weg"]}; nr = lambda m: m.split("/")[-1]
+        x = [m for m in M if nr(m) in will]; erstes = next((m for m in M if nr(m) == str(z.get("erstes"))), None)
+        if z.get("erstes") and (not erstes or erstes in x):
+            return "halt", "Hauptbild «erstes» fehlt in der Galerie oder soll selbst weg"
+        if not x and (not erstes or M[0] == erstes):
+            return "schon", "keines der Bilder mehr da"
+        if len(x) == len(M):
+            return "halt", "alle Bilder betroffen"
+        if set(x) & {m["id"] for v in V for m in v["media"]["nodes"]}:
+            return "halt", "Bild gehört zu einer Ausführung → zuerst die Ausführung klären"
+        return "bilder", {"bilder": x, "urls": [m.get("image", {}).get("url") for m in p["media"]["nodes"] if m["id"] in x], "erstes": erstes, "rest": len(M) - len(x)}
     x = [v for v in V if any(o["value"] in werte for o in v["selectedOptions"]) or " / ".join(o["value"] for o in v["selectedOptions"]) in werte]
     if not x:
         return "schon", "keine der Ausführungen mehr da"
@@ -55,20 +68,33 @@ def plan(p, z, offen=()):
     return "weg", {"varianten": x, "bilder": sorted(bild), "rest": len(V) - len(x)}
 
 
-def lauf(faelle, gql, offene, entwurf, scharf, sicher, melde=print):
+def lauf(faelle, gql, offene, entwurf, scharf, sicher, melde=print, warte=time.sleep):
     n = {}
     offen = offene() if any(z.get("weg") for z in faelle) else []
     for z in faelle:
         i = str(z["id"]).split("/")[-1]; p = lesen(gql, G + i); was, e = plan(p, z, offen)
         n[was] = n.get(was, 0) + 1
         if was != "schon":
-            melde(f"  {was:8} {i} {(p or {}).get('title', '')[:50]} | {z['grund'][:90]} | " + (f"{len(e['varianten'])} Ausführungen weg, {len(e['bilder'])} Bilder, {e['rest']} bleiben" if was == "weg" else str(e)))
+            melde(f"  {was:8} {i} {(p or {}).get('title', '')[:50]} | {z['grund'][:90]} | " + (f"{len(e['varianten'])} Ausführungen weg, {len(e['bilder'])} Bilder, {e['rest']} bleiben" if was == "weg" else
+                  f"{len(e['bilder'])} Bilder weg, {e['rest']} bleiben" + (", neues Hauptbild" if e["erstes"] else "") if was == "bilder" else str(e)))
         if not scharf or was in ("schon", "halt"):
             continue
         ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        sicher({"t": ts, "id": p["id"], "titel": p["title"], "grund": z["grund"], "was": was, "tags": p["tags"], "varianten": e["varianten"] if was == "weg" else None})
+        sicher({"t": ts, "id": p["id"], "titel": p["title"], "grund": z["grund"], "was": was, "tags": p["tags"], "varianten": e["varianten"] if was == "weg" else None, **({"bilder": list(zip(e["bilder"], e["urls"]))} if was == "bilder" else {})})
         if was == "entwurf":
             ok, w = entwurf(gql, p["id"], e)
+        elif was == "bilder":
+            r = []
+            if e["bilder"]:
+                r += gql("mutation($p:ID!,$m:[ID!]!){productDeleteMedia(productId:$p,mediaIds:$m){deletedMediaIds mediaUserErrors{message}}}", {"p": p["id"], "m": e["bilder"]})["productDeleteMedia"]["mediaUserErrors"]
+            if e["erstes"] and not r:
+                r += gql("mutation($p:ID!,$v:[MoveInput!]!){productReorderMedia(id:$p,moves:$v){mediaUserErrors{message}}}", {"p": p["id"], "v": [{"id": e["erstes"], "newPosition": "0"}]})["productReorderMedia"]["mediaUserErrors"]
+            for k in range(6):      # Löschen und Umsortieren laufen bei Shopify nach
+                M = [m["id"] for m in lesen(gql, G + i)["media"]["nodes"]]
+                if not set(M) & set(e["bilder"]) and (not e["erstes"] or M[0] == e["erstes"]):
+                    break
+                warte(3)
+            ok, w = not r and len(M) == e["rest"] and (not e["erstes"] or M[0] == e["erstes"]), r or f"{len(M)} Bilder übrig, Hauptbild {M[:1]}"
         else:
             r = gql("mutation($p:ID!,$v:[ID!]!){productVariantsBulkDelete(productId:$p,variantsIds:$v){userErrors{message}}}", {"p": p["id"], "v": [v["id"] for v in e["varianten"]]})["productVariantsBulkDelete"]["userErrors"]
             if e["bilder"] and not r:
@@ -111,7 +137,28 @@ def selbsttest():
     n = lauf(ein, gql, lambda: [], None, False, gesichert.append, lambda *_: None); ok("Probelauf schreibt nicht", n == {"weg": 1} and not gesichert and not any("mutation" in q for q in log))
     n = lauf(ein, gql, lambda: [], None, True, gesichert.append, lambda *_: None); ok("scharf mit Sicherung und Rücklesen", n == {"weg": 1} and len(gesichert) == 1 and gesichert[0]["varianten"][0]["id"] == "a")
     ok("zweiter Lauf", lauf(ein, gql, lambda: [], None, True, gesichert.append, lambda *_: None) == {"schon": 1})
-    print("HANDENTSCHEIDE Selbsttest:", "OK (14)" if not F else "FEHLER " + ", ".join(F))
+    # einzelne Bilder
+    m = lambda n: {"id": f"gid://shopify/MediaImage/{n}", "image": {"url": f"u{n}"}}
+    g = lambda *n: {**P(v("a", "Rot", ["gid://shopify/MediaImage/9"])), "media": {"nodes": [m(k) for k in n]}}
+    w, e = plan(g(1, 2, 3), {"bilder_weg": ["1", 2], "erstes": "3"})
+    ok("zwei Bilder weg, drittes wird Hauptbild", w == "bilder" and [x[-1] for x in e["bilder"]] == ["1", "2"] and e["urls"] == ["u1", "u2"] and e["erstes"].endswith("/3") and e["rest"] == 1)
+    ok("alle Bilder hält an", plan(g(1, 2), {"bilder_weg": ["1", "2"]})[0] == "halt")
+    ok("Bild einer Ausführung hält an", plan(g(9, 2), {"bilder_weg": ["9"]})[0] == "halt")
+    ok("Hauptbild fehlt oder soll weg", plan(g(1, 2), {"bilder_weg": ["1"], "erstes": "7"})[0] == "halt" and plan(g(1, 2), {"bilder_weg": ["1"], "erstes": "1"})[0] == "halt")
+    ok("Bilder schon weg", plan(g(3), {"bilder_weg": ["1"]})[0] == "schon" and plan(g(3, 4), {"bilder_weg": ["1"], "erstes": "3"})[0] == "schon" and plan(g(4, 3), {"bilder_weg": ["1"], "erstes": "3"})[0] == "bilder")
+    Y = {"n": [1, 2, 3], "zaeh": 0}
+
+    def gql2(q, x):
+        if "DeleteMedia" in q:
+            Y["n"] = [k for k in Y["n"] if f"gid://shopify/MediaImage/{k}" not in x["m"]]; return {"productDeleteMedia": {"mediaUserErrors": []}}
+        if "ReorderMedia" in q:
+            k = int(x["v"][0]["id"].split("/")[-1]); Y["n"] = [k] + [j for j in Y["n"] if j != k]; return {"productReorderMedia": {"mediaUserErrors": []}}
+        return {"product": g(*Y["n"])}
+    zb = [{"id": "1", "grund": "g", "bilder_weg": ["1"], "erstes": "3"}]; ges = []
+    ok("Bilder: Probelauf schreibt nicht", lauf(zb, gql2, lambda: [], None, False, ges.append, lambda *_: None) == {"bilder": 1} and Y["n"] == [1, 2, 3] and not ges)
+    ok("Bilder: scharf, Sicherung mit Adresse", lauf(zb, gql2, lambda: [], None, True, ges.append, lambda *_: None, lambda s_: None) == {"bilder": 1} and Y["n"] == [3, 2] and ges[0]["bilder"] == [("gid://shopify/MediaImage/1", "u1")])
+    ok("Bilder: Shopify löscht nicht = Fehler", lauf([{"id": "1", "grund": "g", "bilder_weg": ["2"]}], lambda q, x: {"productDeleteMedia": {"mediaUserErrors": []}} if "DeleteMedia" in q else {"product": g(3, 2)}, lambda: [], None, True, ges.append, lambda *_: None, lambda s_: None) == {"bilder": 1, "Fehler": 1})
+    print("HANDENTSCHEIDE Selbsttest:", "OK (22)" if not F else "FEHLER " + ", ".join(F))
     return 1 if F else 0
 
 

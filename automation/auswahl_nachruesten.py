@@ -49,7 +49,7 @@ import stecker_ch                                             # noqa: E402
 from cj_stecker_eu_varianten import farbe_deutsch            # noqa: E402
 from kollektionstexte_nachbessern import gql                 # noqa: E402
 from auswahl_fehlt_messen import stamm                       # noqa: E402
-from auswahl_werte import (farbe, ausfuehrung, hand_auswahl, hand_filter, plane_optionen,  # noqa: E402,F401  (farbe/ausfuehrung: alte Aufrufer)
+from auswahl_werte import (farbe, ausfuehrung, hand_auswahl, hand_einzel, hand_filter, plane_optionen,  # noqa: E402,F401  (farbe/ausfuehrung: alte Aufrufer)
                            uebersetze_ki, uebersetze_tabelle)
 from werbetest_sperre import gesperrt as werbetest_gesperrt, HINWEIS as WERBETEST_HINWEIS  # noqa: E402
 from preisfehler_varianten import (kosten_cj, sollpreis_cj, sollpreis_aus_ek, gewicht_gramm,  # noqa: E402
@@ -249,6 +249,31 @@ def titel_geprueft(pid):
     return str(pid).split("/")[-1] in (json.load(open(HAND_DATEI, encoding="utf-8")).get("_titel_ok") or {})
 
 
+def ohne_bild_ok(pid):
+    """28.12.2026: von Hand gelesen, dass jeder Wert ohne eigenes Bild verständlich ist («WLAN · Weiss», «Mit Füllung», «0.07 mm»).
+    «Modell 3», «Motiv B» oder «Silber 1 / Silber 2» gehören NIE hierher: dort weiss die Kundin ohne Bild nicht, was sie wählt."""
+    from auswahl_werte import HAND_DATEI
+    return str(pid).split("/")[-1] in (json.load(open(HAND_DATEI, encoding="utf-8")).get("_ohne_bild_ok") or {})
+
+
+def spreizung_ok(pid):
+    """28.12.2026: von Hand gelesen, dass die grosse Preisspanne echt ist (Bezug und gefülltes Kissen, Einzelstück und Set). Dann kostet jede Ausführung ihren
+    eigenen Hauspreis; das Verhältnis auf den Preisboden zu rechnen machte aus 5 m Klettband CHF 91.90."""
+    from auswahl_werte import HAND_DATEI
+    return str(pid).split("/")[-1] in (json.load(open(HAND_DATEI, encoding="utf-8")).get("_spreizung_ok") or {})
+
+
+def preis_einzel(heute, streich, v, gew_shop=None):
+    """28.12.2026 Eine feste CJ-Ausführung statt «irgendeine»: → {preis, ek, streich} oder None (Gewicht fehlt). Der heutige Preis bleibt, solange er zwischen Verlustschutz
+    und dem 1.2-Fachen des Hauspreises liegt; sonst gilt der Hauspreis (Projektor zum Preis des Dreierpacks: 87.90 → 28.90)."""
+    g = float(v.get("variantWeight") or 0) or gew_shop
+    if not g or preis(v) <= 0:
+        return None
+    ek, soll = kosten_cj(preis(v), g), sollpreis_cj(preis(v), g)
+    neu = heute if boden_verlustschutz(ek) <= heute + 1e-9 and heute <= SCHIEF_OBEN * soll + 1e-9 else soll
+    return {"preis": f"{neu:.2f}", "ek": f"{ek:.2f}", "streich": f"{rund90(neu * streich / heute):.2f}" if streich and streich > heute else None}
+
+
 MASS_WERT = re.compile(r"(\d+(?:\.\d+)?)\s*(m|cm|ml|l|Stück|g|kg)")
 
 
@@ -382,6 +407,16 @@ def plane(zeile):
     vs = d["data"].get("variants") or []
     if len(vs) < 2:
         return None, f"CJ führt {len(vs)} Variante(n)"
+    einzel = hand_einzel(p["id"], vs)                 # 28.12.2026: keine Auswahl möglich → genau die Ausführung vom Hauptbild, mit ihrem Preis
+    if einzel:
+        if not SKU_BESTELLBAR.fullmatch(einzel.get("variantSku") or ""):
+            return None, f"CJ-variantSku passt nicht zum Bestell-Automaten: {einzel.get('variantSku')!r}"
+        pz = preis_einzel(float(var["price"]), float(var["compareAtPrice"]) if var.get("compareAtPrice") else None, einzel,
+                          gewicht_gramm((((var.get("inventoryItem") or {}).get("measurement") or {}).get("weight"))))
+        if not pz:
+            return None, "Einzelausführung ohne CJ-Gewicht oder Preis"
+        return {"p": p, "var": var, "optionen": [], "plan": [{"werte": (), "sku": einzel["variantSku"], **pz}],
+                "preis_hinweis": f"feste Ausführung «{einzel.get('variantKey')}»: {float(var['price']):.2f} → {pz['preis']}"}, None
     von_hand = hand_auswahl(p["id"], vs)              # 28.12.2026: Handentscheide (data/auswahl_hand.json); fertige Bezeichnungen gehen vor jede Regel
     if von_hand:
         vs = [v for v, _ in von_hand["zeilen"]]
@@ -478,10 +513,13 @@ def plane(zeile):
         rows = [(v, w) for v, w in rows if w[i_g] not in ohne_g]
         op = {**op, "optionen": [(n, [x for x in ws if any(w[k] == x for _, w in rows)]) for k, (n, ws) in enumerate(op["optionen"])]}
         cmin, stufen = min(preis(v) for v, _ in rows), sorted({preis(v) for v, _ in rows})
-    if stufen[-1] > (12 if flaeche else 4) * cmin:
+    # Von Hand ausgewählt und teurere Ausführungen (Dreierpack, grosses Set) weggelassen: `heute` war deren Preis → jede Ausführung kostet ihren eigenen Hauspreis
+    # (Yogamatte 83.90 = Preis des Sets → 31.90).
+    weit = spreizung_ok(p["id"]) or bool(von_hand) and len(von_hand["zeilen"]) < len(d["data"].get("variants") or [])
+    if stufen[-1] > (12 if flaeche else 4) * cmin and not weit:
         return None, f"Preisspreizung > 4× ({cmin}–{stufen[-1]})"
     sprung = max((b / a for a, b in zip(stufen, stufen[1:]) if a > 0), default=1)
-    if sprung > 2.5 and not flaeche:
+    if sprung > 2.5 and not flaeche and not weit:
         return None, f"Preissprung {sprung:.1f}× zwischen zwei Varianten — Datenfehler oder Zubehör? → Mensch"
     medien = {stamm(n["image"]["url"]): n["id"] for n in p["media"]["nodes"] if n.get("image")}
     # Bildpflicht: jede Option, die man SEHEN muss (Farbe, Modell, Motiv …), braucht je Wert ein eigenes Bild.
@@ -495,7 +533,7 @@ def plane(zeile):
         for v, w in rows:
             bild_je_wert.setdefault(w[i], set()).add(stamm(v["variantImage"]))
         # Jeder Wert muss ein ANDERES Bild zeigen (Bildmenge je Wert verschieden) — fünfmal dasselbe Bild ist keine Wahl.
-        if len({frozenset(bs) for bs in bild_je_wert.values()}) < len(ws):
+        if len({frozenset(bs) for bs in bild_je_wert.values()}) < len(ws) and not ohne_bild_ok(p["id"]):
             return None, f"{name}-Auswahl, aber Variantenbilder nicht unterscheidbar"
     fehlt = {}
     for v, _ in rows:
@@ -509,7 +547,7 @@ def plane(zeile):
     ek = float(((var.get("inventoryItem") or {}).get("unitCost") or {}).get("amount") or 0) or None
     streich = float(var["compareAtPrice"]) if var.get("compareAtPrice") else None
     gew_shop = gewicht_gramm((((var.get("inventoryItem") or {}).get("measurement") or {}).get("weight")))
-    preise, preis_hinweis, preis_fehler = preis_plan(heute, ek, streich, rows, cmin, gew_shop, flaeche=flaeche and (stufen[-1] > 4 * cmin or sprung > 2.5))
+    preise, preis_hinweis, preis_fehler = preis_plan(heute, ek, streich, rows, cmin, gew_shop, flaeche=weit or flaeche and (stufen[-1] > 4 * cmin or sprung > 2.5))
     if preis_fehler:
         return None, preis_fehler
     deckel_fehler = mengen_deckel(rows, preise)
@@ -619,6 +657,18 @@ def schreibe(pl):
     p, plan, optionen, var = pl["p"], pl["plan"], pl["optionen"], pl["var"]
     if not optionen:                          # Stecker: nur die EU-SKU setzen
         x = plan[0]
+        if x.get("preis"):                    # 28.12.2026 feste Ausführung: Artikelnummer, Preis und Einkaufspreis zusammen, danach zurücklesen
+            u = {"id": var["id"], "price": x["preis"], "compareAtPrice": x["streich"], "inventoryItem": {"sku": x["sku"], "cost": x["ek"]}}
+            r = gql('mutation($pid:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$pid,variants:$v){'
+                    'productVariants{sku price compareAtPrice inventoryItem{unitCost{amount}}} userErrors{message}}}', {"pid": p["id"], "v": [u]})["productVariantsBulkUpdate"]
+            pv = (r.get("productVariants") or [{}])[0]
+            ist = (pv.get("sku"), f"{float(pv.get('price') or 0):.2f}", f"{float(((pv.get('inventoryItem') or {}).get('unitCost') or {}).get('amount') or 0):.2f}")
+            if r["userErrors"] or ist != (x["sku"], x["preis"], x["ek"]):
+                return f"feste Ausführung nicht bestätigt: {r['userErrors']} {ist}"
+            tag(p["id"], "feste-ausfuehrung")
+            with open(LEDGER, "a") as fh:
+                fh.write(f"{p['id'].split('/')[-1]}\tfeste-ausfuehrung:{var['sku']}:{var['price']}→{x['preis']}\t{HEUTE}\t{p['handle']}\n")
+            return None
         r = gql('mutation($pid:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$pid,variants:$v){'
                 'productVariants{sku} userErrors{message}}}',
                 {"pid": p["id"], "v": [{"id": var["id"], "inventoryItem": {"sku": x["sku"]}}]})["productVariantsBulkUpdate"]

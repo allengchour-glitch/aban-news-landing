@@ -178,6 +178,71 @@ def main():
     pruefe(pl2 is not None and pl2["preis_hinweis"] == "" and [{k: x[k] for k in ("preis", "ek", "streich")} for x in pl2["plan"]] == erw,
            f"plane() im Normalfall weicht von der alten Rechnung ab: {grund2} {pl2 and pl2['plan']}")
 
+    # 28.12.2026 feste Ausführung: Preis des Dreierpacks weg, vernünftiger Preis bleibt, unter dem Verlustschutz geht es hinauf
+    e1 = cjv(13.46, 600, "CJJM300000001AZ", "Black", "a"); haus, ek1 = A.sollpreis_cj(13.46, 600), kosten_cj(13.46, 600)
+    pz = A.preis_einzel(3 * haus, None, e1)
+    pruefe(pz == {"preis": f"{haus:.2f}", "ek": f"{ek1:.2f}", "streich": None}, f"feste Ausführung behält den Preis des Mehrfachpacks: {pz}")
+    pruefe(A.preis_einzel(round(1.15 * haus, 2), None, e1)["preis"] == f"{1.15 * haus:.2f}", "Preis im 1.2-Fachen des Hauspreises wird verändert")
+    pruefe(A.preis_einzel(round(1.25 * haus, 2), None, e1)["preis"] == f"{haus:.2f}", "Preis über dem 1.2-Fachen bleibt stehen")
+    pruefe(A.preis_einzel(round(ek1, 2), None, e1)["preis"] == f"{haus:.2f}", "Preis unter dem Verlustschutz bleibt stehen")
+    pruefe(A.preis_einzel(100.0, 150.0, e1)["streich"] == f"{A.rund90(haus * 1.5):.2f}" and A.preis_einzel(100.0, 90.0, e1)["streich"] is None, "Streichpreis der festen Ausführung falsch")
+    ohne_g = {**e1, "variantWeight": None}
+    pruefe(A.preis_einzel(20.0, None, ohne_g) is None and A.preis_einzel(20.0, None, ohne_g, 600)["ek"] == f"{ek1:.2f}" and A.preis_einzel(20.0, None, {**e1, "variantSellPrice": 0}) is None,
+           "ohne Gewicht oder Preis darf keine feste Ausführung entstehen")
+
+    def mit(namen, tun):
+        orig = {k: getattr(A, k) for k in namen}
+        try:
+            for k, f_ in namen.items():
+                setattr(A, k, f_)
+            return tun()
+        finally:
+            for k, f_ in orig.items():
+                setattr(A, k, f_)
+    dreier = [e1, cjv(26.92, 1172, "CJJM300000002BY", "Black 2pcs", "a"), cjv(40.38, 1758, "CJJM300000003CX", "Black 3pcs", "a")]
+    h3 = A.sollpreis_cj(40.38, 1758)
+    pl3, g3 = mit({"hand_einzel": lambda pid, vs: vs[0]}, lambda: plane_mit(dreier, h3, kosten_cj(40.38, 1758), 1758))
+    pruefe(g3 is None and pl3["optionen"] == [] and pl3["plan"] == [{"werte": (), "sku": "CJJM300000001AZ", "preis": f"{haus:.2f}", "ek": f"{ek1:.2f}", "streich": None}], f"plane(): feste Ausführung falsch: {g3} {pl3 and pl3['plan']}")
+    pl4, g4 = mit({"hand_einzel": lambda pid, vs: {**vs[0], "variantSku": "CJ-2605291307171625900"}, "SKU_BESTELLBAR": A.re.compile(r"CJ[A-Z]+\d+[A-Z]+")}, lambda: plane_mit(dreier, h3, 40, 1758))
+    pruefe(pl4 is None and "Bestell-Automaten" in g4, "feste Ausführung mit nicht bestellbarer Artikelnummer geht durch")
+    pl5, g5 = plane_mit(dreier, h3, 40, 1758)
+    pruefe(pl5 is None and "nicht unterscheidbar" in g5, f"gleiches Bild je Ausführung ohne Handfreigabe: {g5}")
+    pl6, g6 = mit({"ohne_bild_ok": lambda pid: True}, lambda: plane_mit(dreier, h3, 40, 1758))
+    pruefe(g6 is None and [x["preis"] for x in pl6["plan"]] == [f"{A.sollpreis_cj(u, g_):.2f}" for u, g_ in ((13.46, 600), (26.92, 1172), (40.38, 1758))], f"Handfreigabe «ohne Bild» wirkt nicht: {g6}")
+    # grosse Spanne: ohne Freigabe Halt, mit Freigabe Hauspreis je Ausführung statt Verhältnis auf den Preisboden
+    klett = [cjv(0.17, 30, "CJJM400000001AZ", "1 m", "a"), cjv(0.92, 60, "CJJM400000002BY", "5 m", "b")]
+    pl7, g7 = plane_mit(klett, 16.90, kosten_cj(0.17, 30), 30)
+    pruefe(pl7 is None and "Preisspreizung" in g7, f"grosse Spanne ohne Freigabe geht durch: {g7}")
+    pl8, g8 = mit({"spreizung_ok": lambda pid: True}, lambda: plane_mit(klett, 16.90, kosten_cj(0.17, 30), 30))
+    pruefe(g8 is None and [x["preis"] for x in pl8["plan"]] == [f"{A.sollpreis_cj(0.17, 30):.2f}", f"{A.sollpreis_cj(0.92, 60):.2f}"], f"grosse Spanne: Preise {pl8 and [x['preis'] for x in pl8['plan']]}")
+    sprung = [cjv(3.0, 300, "CJJM500000001AZ", "Bezug", "a"), cjv(9.0, 900, "CJJM500000002BY", "Set", "b")]
+    pl9, g9 = plane_mit(sprung, A.sollpreis_cj(3.0, 300), kosten_cj(3.0, 300), 300)
+    pruefe(pl9 is None and "Preissprung" in g9, f"Preissprung ohne Freigabe geht durch: {g9}")
+    pl10, g10 = mit({"spreizung_ok": lambda pid: True}, lambda: plane_mit(sprung, A.sollpreis_cj(3.0, 300), kosten_cj(3.0, 300), 300))
+    pruefe(g10 is None and pl10["plan"][1]["preis"] == f"{A.sollpreis_cj(9.0, 900):.2f}", f"Preissprung mit Freigabe: {g10}")
+    # Handauswahl lässt das teure Set weg: heute war dessen Preis, die übrigen kosten ihren eigenen
+    matten = [cjv(7.29, 1138, "CJJM600000001AZ", "Purple", "a"), cjv(7.29, 959, "CJJM600000002BY", "Black", "b"), cjv(17.17, 1916, "CJJM600000003CX", "Set3", "c")]
+    wahl = lambda pid, vs: {"optionen": [("Farbe", ["Lila", "Schwarz"])], "zeilen": [(vs[0], ("Lila",)), (vs[1], ("Schwarz",))], "stecker_gefiltert": 0, "ki": False}
+    h_m = round(1.6 * A.sollpreis_cj(7.29, 1138), 2)
+    pl11, g11 = mit({"hand_auswahl": wahl}, lambda: plane_mit(matten, h_m, 30, 1138))
+    pruefe(g11 is None and [x["preis"] for x in pl11["plan"]] == [f"{A.sollpreis_cj(7.29, 1138):.2f}", f"{A.sollpreis_cj(7.29, 959):.2f}"], f"Handauswahl behält den Preis des weggelassenen Sets: {g11} {pl11 and [x['preis'] for x in pl11['plan']]}")
+    pl12, g12 = mit({"hand_auswahl": wahl}, lambda: plane_mit(matten[:2], h_m, 30, 1138))
+    pruefe(g12 is None and pl12["plan"][0]["preis"] == f"{h_m:.2f}", f"vollständige Handauswahl ändert den Preis: {g12} {pl12 and pl12['plan'][0]}")
+    # Schreiben der festen Ausführung: alles in einem Aufruf, Rücklesen entscheidet
+    import tempfile
+    for was, antwort, soll_ok in (("bestätigt", {"sku": "CJJM300000001AZ", "price": f"{haus:.2f}", "inventoryItem": {"unitCost": {"amount": f"{ek1:.2f}"}}}, True),
+                                  ("falscher Preis", {"sku": "CJJM300000001AZ", "price": "87.90", "inventoryItem": {"unitCost": {"amount": f"{ek1:.2f}"}}}, False),
+                                  ("falsche Artikelnummer", {"sku": "CJ-1", "price": f"{haus:.2f}", "inventoryItem": {"unitCost": {"amount": f"{ek1:.2f}"}}}, False),
+                                  ("falscher Einkaufspreis", {"sku": "CJJM300000001AZ", "price": f"{haus:.2f}", "inventoryItem": {"unitCost": None}}, False)):
+        gesendet, marken = [], []
+        with tempfile.TemporaryDirectory() as td:
+            f13 = mit({"gql": lambda q, v=None: (gesendet.append(v), {"productVariantsBulkUpdate": {"productVariants": [antwort], "userErrors": []}})[1], "tag": lambda pid, t: marken.append(t), "LEDGER": td + "/l.tsv"},
+                      lambda: A.schreibe(pl3))
+            zeilen = open(td + "/l.tsv").read() if A.os.path.exists(td + "/l.tsv") else ""
+        u = gesendet[0]["v"][0]
+        pruefe((f13 is None) == soll_ok and bool(marken) == soll_ok and bool(zeilen) == soll_ok, f"feste Ausführung schreiben ({was}): {f13} {marken}")
+        pruefe(len(gesendet) == 1 and u["price"] == f"{haus:.2f}" and u["inventoryItem"] == {"sku": "CJJM300000001AZ", "cost": f"{ek1:.2f}"} and u["compareAtPrice"] is None, f"feste Ausführung sendet {u}")
+
     # 28.12.2026: doppelte Länge/Menge ohne Unterschied bei Preis und Gewicht (Kunstleder 1–4 m, «1 Stück … 12 Stück»)
     r = lambda *z: [({"variantSellPrice": p_, "variantWeight": g_}, w_) for p_, g_, w_ in z]
     leder = r((2.68, 520, ("Gold", "1 m")), (2.68, 560, ("Gold", "4 m")), (2.68, 520, ("Silber", "1 m")), (2.68, 560, ("Silber", "4 m")))
