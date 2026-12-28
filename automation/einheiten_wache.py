@@ -11,6 +11,7 @@ REGELN (jede nur mit Beleg im Titel oder in der Schreibweise, sonst bleibt der W
   kissen     vier Ziffern + cm = zwei runde Kissenmasse (30–90) → «30×50 cm»; sechs Ziffern + cm = zwei Masse von 100 bis 300 → «132×160 cm»
   uhr        Folge aus Apple-Watch-Grössen + mm → «38/40/41 mm»
   rosa       «Powder/Puder/Pulver» als Farbe ist CJs Übersetzung von 粉 = Rosa (61 Artikel berichtigt 28.12.); nie bei Kosmetik, Nagelware und echten Pulvern
+  uhrfarbe   «Weiss X Weiss X G» = Armband × Gehäuse × Zifferblatt (21 Uhren am Bild geprüft 28.12.), «G/Gramm» = Schwarz, «Weiss» am Metallband = Silber
 Heisst die Option «Gewicht/Volumen/Inhalt» und sind alle Werte Speichergrössen, heisst sie danach «Speicher».
 
   python3 automation/einheiten_wache.py                 Probe (liest /tmp/anschluss_katalog.jsonl, sonst EXPORT=…)
@@ -35,8 +36,43 @@ PUDER_WARE = re.compile(r"puder|pulver|powder|lidschatt|rouge|make-?up|foundatio
 ROSA = re.compile(r"(?<![a-zäöü])(?:powder|puder|pulver)(?![a-zäöü])(?![ -]?(?:blue|blau|coat|besch|lack|room))", re.I)
 
 
+UHR_TITEL = re.compile(r"uhr(?!werk|enarmb|enbox|enhalter|enst|enroll|enbew)|chronograph", re.I)
+UHR_KEINE = re.compile(r"wanduhr|wecker|tischuhr|standuhr|spieluhr|smartwatch|armband für", re.I)
+WEICHBAND = re.compile(r"leder|silikon|kautschuk|gummi|nylon|stoffband|textil", re.I)
+XYZ = re.compile(r"([A-Za-zäöüéß]+) ?[xX×] ?([A-Za-zäöüéß]+) ?[xX×] ?([A-Za-zäöüéß]+)")
+UFARBE = {**dict.fromkeys(("g", "gram", "gramm", "grams", "ke", "schwarz", "black"), "Schwarz"), **dict.fromkeys(("weiss", "white"), "Weiss"), **dict.fromkeys(("silber", "silver"), "Silber"),
+          **dict.fromkeys(("rosa", "rosé", "rose", "may", "roségold", "pink"), "Roségold"), **dict.fromkeys(("kaffee", "kaffeebraun", "coffee", "braun", "brown"), "Braun"), **dict.fromkeys(("blau", "blue"), "Blau"),
+          **dict.fromkeys(("grün", "green"), "Grün"), **dict.fromkeys(("grau", "gray", "grey"), "Grau"), **dict.fromkeys(("rot", "red"), "Rot"), **dict.fromkeys(("gelb", "yellow"), "Gelb"), "gold": "Gold", "orange": "Orange", "beige": "Beige"}
+
+
+def uhrfarbe(titel, werte):
+    """«A X B X C» bei Armbanduhren → verständlicher Name; {} wenn auch nur ein Teil keine bekannte Farbe ist."""
+    if not UHR_TITEL.search(titel or "") or UHR_KEINE.search(titel or ""):
+        return {}
+    weich, aus = bool(WEICHBAND.search(titel or "")), {}
+    for w in werte:
+        m = XYZ.fullmatch(w.strip())
+        if not m:
+            continue
+        t = [UFARBE.get(x.lower()) for x in m.groups()]
+        if not all(t):
+            return {}
+        band, geh, blatt = t
+        geh = "Silber" if geh == "Weiss" else geh
+        band = "Silber" if band == "Weiss" and not weich else band
+        blatt = "Rosa" if blatt == "Roségold" else blatt
+        aus[w] = (band if band == geh == blatt else f"{band}, Zifferblatt {blatt}" if band == geh else f"{band}, Gehäuse {geh}" if band == blatt
+                  else f"Band {band}, Gehäuse {geh}" if geh == blatt else f"Band {band}, Zifferblatt {blatt}")
+    if len({x.lower() for x in aus.values()}) != len(aus):                     # zwei gleich → alle drei Teile nennen
+        aus = {w: "Band {}, {}, Blatt {}".format(*[UFARBE[x.lower()] for x in XYZ.fullmatch(w.strip()).groups()]) for w in aus}
+    return aus
+
+
 def neu(titel, werte):
     """{alt: neu} für die Werte einer Option."""
+    uf = uhrfarbe(titel, werte)
+    if uf:
+        return uf
     aus = {}; sp_ok = bool(SP_TITEL.search(titel or ""))
     andere = {m[1] for w in werte for m in SP.finditer(w)} | {m[1] for w in werte for m in re.finditer(rf"(?<!\d)({SP_ZAHL}) ?gb\b", w, re.I)}
     for w in werte:
@@ -125,7 +161,14 @@ def selbsttest():
     ok("Zusammenfall verhindert den Umbau", plan("USB-Stick", [{"name": "Inhalt", "values": ["32 g", "32 GB"]}]), [])
     ok("Optionsname nur bei reinen Speicherwerten", plan("Innenkamera mit Karte", [{"name": "Volumen", "values": ["Kein Speicher", "16GB", "32g"]}, {"name": "Modell", "values": ["Kamera", "32G Karte"]}]),
        [("Volumen", "Speicher", {"32g": "32 GB"}), ("Modell", "Modell", {"32G Karte": "32 GB Karte"})])
-    print("EINHEITEN-SELBSTTEST", "OK (20 Fälle)" if not F else f"{F} FEHLER"); return F
+    ok("Uhr aus Metall", neu("Herren-Armbanduhr mit 6 Zeigern", ["Weiss X Weiss X Weiss", "G X Rosa X G", "G X G X Weiss", "Kaffee X Rosa X Kaffee", "G X G X G"]),
+       {"Weiss X Weiss X Weiss": "Silber, Zifferblatt Weiss", "G X Rosa X G": "Schwarz, Gehäuse Roségold", "G X G X Weiss": "Schwarz, Zifferblatt Weiss", "Kaffee X Rosa X Kaffee": "Braun, Gehäuse Roségold", "G X G X G": "Schwarz"})
+    ok("Uhr mit Silikonband", neu("Unisex-Uhr mit Silikonarmband", ["Weiss X Weiss X Weiss", "Rot X G X Blau", "Grau X Schwarz X Schwarz"]),
+       {"Weiss X Weiss X Weiss": "Weiss, Gehäuse Silber", "Rot X G X Blau": "Band Rot, Zifferblatt Blau", "Grau X Schwarz X Schwarz": "Band Grau, Gehäuse Schwarz"})
+    ok("gleiche Namen → alle drei Teile", neu("Quarzuhr mit Lederarmband", ["Rot X Gold X Blau", "Rot X G X Blau"]), {"Rot X Gold X Blau": "Band Rot, Gold, Blatt Blau", "Rot X G X Blau": "Band Rot, Schwarz, Blatt Blau"})
+    ok("unbekannte Farbe → nichts anfassen", neu("Herrenuhr", ["G X Rosa X G", "Kex X Jin X Bai"]), {})
+    ok("keine Uhr, Grösse XXL", [neu("Kissen", ["G X G X G"]), neu("Herrenuhr", ["XXL", "XXXL"]), neu("Wanduhr", ["G X G X G"]), neu("Armband für Apple Watch, passt zur Uhr", ["G X G X G"])], [{}, {}, {}, {}])
+    print("EINHEITEN-SELBSTTEST", "OK (25 Fälle)" if not F else f"{F} FEHLER"); return F
 
 
 def main():

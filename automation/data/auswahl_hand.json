@@ -406,5 +406,61 @@
    }
   ],
   "grund": "nur die Europa-Version: die 2G-Fassung funktioniert in der Schweiz nicht, die 4G-Fassung ist chinesisch"
+ },
+ "15503286108545": {
+  "weg": "^Spirited Away",
+  "grund": "Filmmotiv «Chihiros Reise»"
+ },
+ "15502301823361": {
+  "weg": "^Colorful H",
+  "grund": "H-Muster einer Luxusmarke"
+ },
+ "15486322114945": {
+  "weg": "^Dumbo",
+  "grund": "Disney-Figur Dumbo"
+ },
+ "15496529052033": {
+  "weg": "Pepsi|Coca",
+  "grund": "Getränkemarken auf dem Flugzeugmodell"
+ },
+ "15450214629761": {
+  "weg": "Chanel|Hilton|Jo Malone|Shangri|Westin",
+  "grund": "Marken als Duftnamen"
+ },
+ "15493852791169": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "Black-Euro 220V": "Gerät mit 5 Aufsätzen",
+    "Black set-Euro 220V": "Mit Haarspangen und Haargummi"
+   }
+  ],
+  "grund": "nur der EU-Stecker; UK und 110 V entfallen"
+ },
+ "15504116351361": {
+  "auswahl": [
+   "Sensoren",
+   {
+    "Ultimate Edition-External": "Aussen, auf dem Ventil",
+    "Ultimate Edition-Builtin": "Innen, im Reifen"
+   }
+  ],
+  "grund": "«package inst» ist der Einbau in China"
+ },
+ "16825939853703": {
+  "auswahl": [
+   "Grösse",
+   {
+    "Gold EU-Small-Button Switch": "Klein, 31 cm hoch",
+    "Gold EU-Large-Button Switch": "Gross"
+   }
+  ],
+  "grund": "nur der EU-Stecker"
+ },
+ "15501003358593": {
+  "aus": "Creme mit Parfümnamen, am 28.12. auf Entwurf"
+ },
+ "15506325504385": {
+  "aus": "Figurennamen einer Anime-Serie, Entwurf"
  }
 }
