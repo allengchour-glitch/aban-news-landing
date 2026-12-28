@@ -1787,3 +1787,5 @@ berufe-kostueme	ok	42	Polizei, Matrose & andere Berufe
 prinzessin-maerchen-kostueme	ok	42	Prinzessin, Königin & Märchen
 mittelalter-wikinger-kostueme	ok	39	Mittelalter, Ritter & Wikinger
 astronauten-weltall-kostueme	ok	24	Astronauten & Weltall
+roemer-aegypter-kostueme	ok	19	Römer, Griechen & Ägypter
+20er-jahre-outfit	ok	20	20er-Jahre-Outfits
