@@ -3,7 +3,7 @@
 
 Eine Zeile JSON je Fall in dropship/handentscheide/faelle.jsonl:
   {"id", "grund", "entwurf": ["marken-faelschung-nicht-live"]}             ganzer Artikel vom Netz (Tag endet auf -nicht-live, damit ihn nichts wiederbelebt)
-  {"id", "grund", "weg": ["Wert der Ausführung", ..]}                      nur diese Ausführungen entfernen, samt ihren Bildern, die keine andere Ausführung braucht
+  {"id", "grund", "weg": ["Wert der Ausführung" | "Wert / Wert", ..]}      nur diese Ausführungen entfernen (eine Kombination mit « / »), samt ihren Bildern, die keine andere Ausführung braucht
 Schranken: nie bei offener Bestellung auf der Ausführung, nie alle Ausführungen, alle Seiten der Ausführungsliste gelesen, Sicherung vor dem Löschen, Rücklesen danach. Zweiter Lauf = «schon so».
     python3 automation/handentscheide.py --selbsttest
     python3 automation/handentscheide.py [ID ..]             # Probelauf
@@ -43,7 +43,7 @@ def plan(p, z, offen=()):
             return "halt", "Tag muss auf -nicht-live enden"
         return ("entwurf", z["entwurf"]) if p["status"] == "ACTIVE" else ("schon", p["status"])
     V = p["variants"]["nodes"]; werte = set(z.get("weg") or [])
-    x = [v for v in V if any(o["value"] in werte for o in v["selectedOptions"])]
+    x = [v for v in V if any(o["value"] in werte for o in v["selectedOptions"]) or " / ".join(o["value"] for o in v["selectedOptions"]) in werte]
     if not x:
         return "schon", "keine der Ausführungen mehr da"
     if len(x) == len(V):
@@ -89,6 +89,9 @@ def selbsttest():
     ok("schon Entwurf", plan(P(A, st="DRAFT"), {"entwurf": ["x-nicht-live"]})[0] == "schon")
     w, e = plan(P(A, B, C), {"weg": ["Blau"]})
     ok("eine weg, geteiltes Bild bleibt", w == "weg" and [x["id"] for x in e["varianten"]] == ["b"] and e["bilder"] == ["m2"] and e["rest"] == 2)
+    k = lambda i, a_, b_: {**v(i, a_), "selectedOptions": [{"name": "Farbe", "value": a_}, {"name": "Grösse", "value": b_}]}
+    w, e = plan(P(k("1", "Rot", "S"), k("2", "Rot", "M"), k("3", "Blau", "S")), {"weg": ["Rot / S"]})
+    ok("Kombination trifft nur diese eine", w == "weg" and [x["id"] for x in e["varianten"]] == ["1"])
     ok("alle weg hält an", plan(P(A, B), {"weg": ["Rot", "Blau"]})[0] == "halt")
     S = [{**P(*[v(str(k), str(k)) for k in range(100)])}, {**P(v("100", "100"), v("101", "101"))}]
     S[0]["variants"] = {**S[0]["variants"], "pageInfo": {"hasNextPage": True, "endCursor": "x"}}
@@ -108,7 +111,7 @@ def selbsttest():
     n = lauf(ein, gql, lambda: [], None, False, gesichert.append, lambda *_: None); ok("Probelauf schreibt nicht", n == {"weg": 1} and not gesichert and not any("mutation" in q for q in log))
     n = lauf(ein, gql, lambda: [], None, True, gesichert.append, lambda *_: None); ok("scharf mit Sicherung und Rücklesen", n == {"weg": 1} and len(gesichert) == 1 and gesichert[0]["varianten"][0]["id"] == "a")
     ok("zweiter Lauf", lauf(ein, gql, lambda: [], None, True, gesichert.append, lambda *_: None) == {"schon": 1})
-    print("HANDENTSCHEIDE Selbsttest:", "OK (13)" if not F else "FEHLER " + ", ".join(F))
+    print("HANDENTSCHEIDE Selbsttest:", "OK (14)" if not F else "FEHLER " + ", ".join(F))
     return 1 if F else 0
 
 

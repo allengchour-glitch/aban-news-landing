@@ -464,7 +464,6 @@
   "aus": "Figurennamen einer Anime-Serie, Entwurf"
  },
  "15500542935425": {
-  "weg": "^PB8827",
   "auswahl": [
    "Modell",
    {
@@ -554,5 +553,36 @@
    }
   ],
   "grund": "Tarnmuster nach den Bildern"
+ },
+ "16777665216903": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "Basic Style": "Basis",
+    "Induction Brake Model": "Mit Bremserkennung"
+   }
+  ],
+  "grund": "Ausführungen mit Laserlinie entfallen, die Laserklasse ist nicht belegt"
+ },
+ "15497444065665": {
+  "aus": "Brosche; die übrigen Ausführungen sind Ringe, Ohrstecker und Haarspangen, also andere Ware als der Titel"
+ },
+ "_titel_ok": {
+  "15500279710081": "Kissen oder nur Bezug, beides zum Titel passend",
+  "15500937625985": "10 Stück gilt je Grösse und Farbe",
+  "15508201046401": "8 Farben gilt je Palette",
+  "16603938259335": "26 Stück gilt je Farbe",
+  "16615686570375": "Titel nennt kleinste und grösste Grösse",
+  "16615812825479": "40 bis 44 Stück gilt je Farbe",
+  "16756404617607": "alle Motive sind Roségold",
+  "16775748878727": "Titel nennt die Spanne 400 ml bis 1,1 Liter",
+  "16776240529799": "Titel nennt beide Grössen",
+  "16777665216903": "Titel sagt «auf Wunsch mit Bremserkennung»",
+  "16786829803911": "15 Farben gilt je Palette",
+  "16788314456455": "Titel nennt beide Grössen",
+  "16800052117895": "Titel nennt Rouge, Kontur und Highlighter",
+  "16801263649159": "10 Stück gilt je Grösse",
+  "16821617295751": "6 Stück gilt je Grösse",
+  "16825893912967": "8 Stück gilt je Modell"
  }
 }

@@ -53,7 +53,7 @@ from auswahl_werte import (farbe, ausfuehrung, hand_auswahl, hand_filter, plane_
                            uebersetze_ki, uebersetze_tabelle)
 from werbetest_sperre import gesperrt as werbetest_gesperrt, HINWEIS as WERBETEST_HINWEIS  # noqa: E402
 from preisfehler_varianten import (kosten_cj, sollpreis_cj, sollpreis_aus_ek, gewicht_gramm,  # noqa: E402
-                                   PREIS_EK_MAX)
+                                   SCHIEF_KLAR, SCHIEF_OBEN, PREIS_EK_MAX)
 
 MESSUNG = os.environ.get("MESSUNG", "dropship/_auswahl_fehlt.jsonl")
 VORRANG = os.environ.get("VORRANG", "")
@@ -83,7 +83,7 @@ except Exception:
     CACHE = {}
 
 GR = r"(?:X{0,3}S|M|X{0,3}L)"
-MENGE = re.compile(r"\b(\d{1,3})\s*(?:-\s*)?(?:Farben|Designs?|Motive|Stück|Stk\.?|teilig\w*|tlg\.?|pcs?|er[- ]?(?:Set|Pack)|x)(?!\w)"
+MENGE = re.compile(r"\b(\d{1,3})\s*(?:-\s*)?(?:Farben|Designs?|Motive|Stück|Stk\.?|teilig\w*|tlg\.?|pcs?|er[- ]?(?:Set|Pack)|x(?!\s*\d))(?!\w)"
                    r"|\bSet\s+(?:mit|aus|à)\s+(\d{1,3})\b", re.I)
 # 08.10.2026: auch die Produkt-SKU-Form «CJ-CJYD2852650» (ohne Varianten-Endung) — sie ist so unbestimmt wie die pid
 SKU_ALT = re.compile(r"^CJ-(?:\d{10,}|[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}|CJ[A-Z]{2}\d{7,10})$")
@@ -125,11 +125,11 @@ def boden_verlustschutz(ek):
     return round(b if b >= roh - 1e-9 else b + 1.0, 2)
 
 
-def preis_plan(heute, ek, streich, rows, cmin, gew_shop=None, max_faktor=None, gate=True):
+def preis_plan(heute, ek, streich, rows, cmin, gew_shop=None, max_faktor=None, gate=True, flaeche=False, geerbt_an=True):
     """Preis/EK/Streichpreis je Plan-Zeile (Reihenfolge wie `rows`). REINE Funktion → (zeilen, hinweis, fehler).
     Normalfall: wie bisher («wie heute», teurere proportional, nie billiger). Ausnahme siehe Kopf der Datei (06.12.2026): liegt `heute` über dem
-    3-fachen der Kosten der GÜNSTIGSTEN Variante (aus deren CJ-Preis und -Gewicht), kommt jede Zeile aus ihren eigenen CJ-Daten. `max_faktor`/`gate`
-    sind nur für die Mutationsprobe offen."""
+    3-fachen der Kosten der GÜNSTIGSTEN Variante (aus deren CJ-Preis und -Gewicht), kommt jede Zeile aus ihren eigenen CJ-Daten. `max_faktor`/`gate`/
+    `geerbt_an` sind nur für die Mutationsprobe offen."""
     mf = PREIS_EK_MAX if max_faktor is None else max_faktor
     gew = [float(v.get("variantWeight") or 0) or (gew_shop or 0) or None for v, _ in rows]
     i_min = min(range(len(rows)), key=lambda i: preis(rows[i][0]))
@@ -137,8 +137,19 @@ def preis_plan(heute, ek, streich, rows, cmin, gew_shop=None, max_faktor=None, g
     # Preisfehler = Basis über dem 3-fachen der Kosten der günstigsten Variante UND über deren eigenem Sollpreis (der Preisboden 16.90 liegt bei
     # Kosten ≤ 5.63 legitim über 3× und ist kein Fehler).
     ueber = bool(kmin) and heute > mf * kmin and heute > sollpreis_cj(preis(rows[i_min][0]), gew[i_min]) + 0.005
+    # 28.12.2026 geerbter Höchstpreis: Der Import preist nach dem oberen Ende der CJ-Spanne. Steht `heute` auf dem Hauspreis der TEUERSTEN Ausführung und deutlich
+    # über dem der günstigsten, kostet jede Ausführung ihren eigenen Hauspreis (Bezug 17.90 statt 27.90 wie das gefüllte Kissen; dieselbe Regel wie
+    # preisfehler_varianten.schief, das den Altbestand täglich berichtigt).
+    soll = [sollpreis_cj(preis(v), g) for (v, _), g in zip(rows, gew)] if all(gew) else []
+    i_max = max(range(len(rows)), key=lambda i: kosten_cj(preis(rows[i][0]), gew[i])) if soll else None
+    geerbt = geerbt_an and bool(soll) and not ueber and heute > SCHIEF_KLAR * min(soll) + 1e-9 and heute <= SCHIEF_OBEN * soll[i_max] + 1e-9
     zeilen, hinweis = [], ""
-    if ueber:
+    if geerbt:
+        for (v, _), g, vk in zip(rows, gew, soll):
+            zeilen.append({"preis": f"{vk:.2f}", "ek": f"{kosten_cj(preis(v), g):.2f}",
+                           "streich": f"{rund90(vk * streich / heute):.2f}" if streich and streich > heute else None})
+        hinweis = f"Preis je Variante neu aus CJ-Daten: heute {heute:.2f} = Hauspreis der teuersten Ausführung"
+    elif ueber:
         if any(not g for g in gew):
             return None, "", (f"Preis {heute:.2f} über dem {mf:g}-fachen der Kosten der günstigsten Variante ({kmin:.2f}), aber bei Varianten fehlt das "
                               f"CJ-Gewicht — Preis nicht neu rechenbar → Mensch")
@@ -147,6 +158,15 @@ def preis_plan(heute, ek, streich, rows, cmin, gew_shop=None, max_faktor=None, g
             zeilen.append({"preis": f"{vk:.2f}", "ek": f"{kosten_cj(preis(v), g):.2f}",
                            "streich": f"{rund90(vk * streich / heute):.2f}" if streich and streich > heute else None})
         hinweis = f"Preis je Variante neu aus CJ-Daten: heute {heute:.2f} = {heute / kmin:.1f}× Kosten der günstigsten"
+    elif flaeche and all(gew):
+        # 28.12.2026 Flächenstaffel: der kleinste Preis ist oft der Preisboden (16.90); ihn mit dem Kostenverhältnis malzunehmen machte «110×240 cm» zum
+        # 4-fachen Bodenpreis. Darum jede Grösse nach der Hausformel aus ihrem eigenen CJ-Preis und Gewicht. Auch nach unten: der Import nahm den Preis der
+        # grössten Grösse (Kunstleder-Überwurf 46.90 = 180×420 cm), «180×130 cm» kostet nach Formel 27.90.
+        for (v, _), g in zip(rows, gew):
+            vk = sollpreis_cj(preis(v), g)
+            zeilen.append({"preis": f"{vk:.2f}", "ek": f"{kosten_cj(preis(v), g):.2f}",
+                           "streich": f"{rund90(vk * streich / heute):.2f}" if streich and streich > heute else None})
+        hinweis = "Preis je Grösse aus CJ-Preis und Gewicht (Flächenstaffel)"
     else:
         for v, _ in rows:
             faktor = 1.0 if preis(v) <= cmin * 1.15 else preis(v) / cmin
@@ -211,7 +231,9 @@ def titel_legt_fest(titel, optionen):
         if name == "Farbe":
             continue
         kern = [eng(w) for w in ws]
-        treffer = [i for i, k in enumerate(kern) if len(k) >= 2 and k in tl]
+        # 28.12.2026: «XS» steckt in «Refle-XS-treifen» — Kleidergrössen nur als eigenes Wort
+        im_titel = lambda k: bool(re.search(rf"(?<![a-zäöü0-9]){re.escape(k)}(?![a-zäöü0-9])", titel.lower())) if re.fullmatch(r"\d?x{0,4}[sml]", k) else k in tl
+        treffer = [i for i, k in enumerate(kern) if len(k) >= 2 and im_titel(k)]
         if len(treffer) != 1 or all(k.startswith(kern[treffer[0]]) for k in kern):
             continue
         z = [re.fullmatch(r"(\d+(?:\.\d+)?)([a-zäöü]+)", k) for k in kern]
@@ -220,6 +242,11 @@ def titel_legt_fest(titel, optionen):
             continue
         return f"Titel nennt nur «{ws[treffer[0]]}» ({name}: {ws[:4]}) → Titel prüfen (Mensch)"
     return None
+
+
+def titel_geprueft(pid):
+    from auswahl_werte import HAND_DATEI
+    return str(pid).split("/")[-1] in (json.load(open(HAND_DATEI, encoding="utf-8")).get("_titel_ok") or {})
 
 
 MASS_WERT = re.compile(r"(\d+(?:\.\d+)?)\s*(m|cm|ml|l|Stück|g|kg)")
@@ -267,6 +294,61 @@ def mass_unbelegt(optionen, rows, titel=""):
         if paare and all(b[0] >= 2 * a[0] and b[1] <= 1.05 * a[1] and b[2] <= 1.15 * a[2] for a, b in paare):
             return f"{name} {ws[0]} … {ws[-1]} ohne Unterschied bei Preis und Gewicht → Angabe nicht glaubhaft (Mensch)"
     return None
+
+
+def _flaeche(w):
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:cm)?\s*[×x]\s*(\d+(?:[.,]\d+)?)\s*(cm|m)\b", w or "")
+    return float(m[1].replace(",", ".")) * float(m[2].replace(",", ".")) * (1 if m[3] == "cm" else 1e4) if m else None
+
+
+STOFFWARE = re.compile(r"sofa|bez[uü]g|decke|teppich|matte|vorhang|vorhänge|kissen|tuch\b|laken|überwurf|läufer|schoner|fussabtreter", re.I)
+
+
+def mit_cm(optionen, rows, titel):
+    """«180×130» ohne Einheit ist bei Bezügen, Decken und Teppichen ein Zentimetermass → «180×130 cm». Nur wenn jeder Wert der Liste so aussieht."""
+    if not STOFFWARE.search(titel or ""):
+        return optionen, rows
+    um = [bool(ws) and all(re.fullmatch(r"\d{2,3}×\d{2,3}", x) and min(map(int, x.split("×"))) >= 25 for x in ws) for _, ws in optionen]
+    if not any(um):
+        return optionen, rows
+    return ([(n, [x + " cm" for x in ws] if u else ws) for (n, ws), u in zip(optionen, um)],
+            [(v, tuple(x + " cm" if u else x for x, u in zip(w, um))) for v, w in rows])
+
+
+def staffel_nach_flaeche(optionen, rows, max_weg=0.12):
+    """28.12.2026: Sofaüberzüge, Tischdecken und Teppiche kosten von 70×70 bis 110×240 cm das 2- bis 8-Fache, weil die Fläche wächst — eine Staffel, kein
+    Datenfehler. → (True/False, wegzulassende Grössen). Staffel heisst: Der Preis wächst nie schneller als die Fläche (25 % Luft), das Grössere ist nie viel
+    billiger (−30 %), die übrigen Wahlfelder (Farbe, Muster) verdoppeln ihn höchstens. Einzelne Grössen mit verrutschtem CJ-Preis («70×70 cm» teurer als
+    «90×240 cm») fallen weg, höchstens jede achte; mehr davon = verrutschte Tabelle → keine Staffel."""
+    i = next((k for k, (n, _) in enumerate(optionen) if n in ("Grösse", "Abmessung", "Masse")), None)
+    if i is None or any(not _flaeche(w[i]) or preis(v) <= 0 for v, w in rows):
+        return False, set()
+    je = {}
+    for v, w in rows:
+        je.setdefault(w[i], []).append(preis(v))
+    if any(max(p) > 2 * min(p) for p in je.values()):
+        return False, set()
+
+    def brueche(weg):
+        g = {}
+        for v, w in rows:
+            if w[i] not in weg:
+                g.setdefault(w[:i] + w[i + 1:], []).append((_flaeche(w[i]), preis(v), w[i]))
+        z = {}
+        for r in g.values():
+            r.sort()
+            for (f1, p1, a), (f2, p2, b) in zip(r, r[1:]):
+                if p2 > p1 * f2 / f1 * 1.25 or p2 < p1 * 0.7:
+                    z[a] = z.get(a, 0) + 1; z[b] = z.get(b, 0) + 1
+        return z
+
+    weg = set()
+    while brueche(weg):
+        z = brueche(weg)
+        if len(weg) + 1 > max(1, int(len(je) * max_weg)) or len(je) < 4:
+            return False, set()
+        weg.add(min(z, key=lambda x: (sum(brueche(weg | {x}).values()), x)))      # die Grösse, ohne die am wenigsten Brüche bleiben
+    return len(je) - len(weg) >= 3, weg
 
 
 def plane(zeile):
@@ -356,6 +438,8 @@ def plane(zeile):
         if preis(v) > cmin_alle * 1.15:
             return None, f"EU-Variante teurer ({preis(v)} vs. {cmin_alle}) — Preis/EK müssten mit → Mensch"
         return {"p": p, "var": var, "optionen": [], "plan": [{"werte": (), "sku": v["variantSku"]}]}, None
+    o_neu, rows = mit_cm(op["optionen"], rows, p["title"])
+    op = {**op, "optionen": o_neu}
     # 08.10.2026: Grenzen je AUSWAHLLISTE statt je Produkt — 12 Farben × 6 Grössen (72) sind zwei kurze Listen, 60 Farben
     # in EINER Liste sind keine Wahl mehr.
     if len(rows) > 250:
@@ -370,10 +454,11 @@ def plane(zeile):
         return None, f"Raster {raster} Kombinationen — productOptionsCreate legt jede an"
     # 08.10.2026: Der Titel legt sich auf EINEN Wert fest («Mechanische Tastatur mit 104 Tasten») — eine Auswahl 87/61
     # widerspräche ihm. Dann erst den Titel ändern (Mensch), nicht die Auswahl anbieten.
-    fest = titel_legt_fest(p["title"], op["optionen"])
+    geprueft = titel_geprueft(p["id"])          # 28.12.2026: von Hand bestätigt, dass Titel und Auswahl zusammenpassen («26 Stück» gilt je Farbe)
+    fest = None if geprueft else titel_legt_fest(p["title"], op["optionen"])
     if fest:
         return None, fest
-    m = MENGE.search(p["title"])
+    m = None if geprueft else MENGE.search(p["title"])
     if m:
         n = int(m.group(1) or m.group(2))
         if n >= 2 and (n >= 0.8 * len(rows) or re.search(r"\b(Set|Kit)\b", p["title"], re.I)):
@@ -387,10 +472,16 @@ def plane(zeile):
     # Preisspreizung: echte Staffeln (Kissen 40×40 bis 60×60) steigen in Stufen; ein Datenfehler springt (Sandale 147 → 1'332,
     # cj_category_fill 21.08.). Bis 4× zulässig, solange kein Preis mehr als 2,5× über dem nächstkleineren liegt.
     stufen = sorted({preis(v) for v, _ in rows})
-    if stufen[-1] > 4 * cmin:
+    flaeche, ohne_g = staffel_nach_flaeche(op["optionen"], rows)
+    if flaeche and ohne_g:                                   # Grösse mit verrutschtem CJ-Preis nicht anbieten
+        i_g = next(k for k, (n, _) in enumerate(op["optionen"]) if n in ("Grösse", "Abmessung", "Masse"))
+        rows = [(v, w) for v, w in rows if w[i_g] not in ohne_g]
+        op = {**op, "optionen": [(n, [x for x in ws if any(w[k] == x for _, w in rows)]) for k, (n, ws) in enumerate(op["optionen"])]}
+        cmin, stufen = min(preis(v) for v, _ in rows), sorted({preis(v) for v, _ in rows})
+    if stufen[-1] > (12 if flaeche else 4) * cmin:
         return None, f"Preisspreizung > 4× ({cmin}–{stufen[-1]})"
     sprung = max((b / a for a, b in zip(stufen, stufen[1:]) if a > 0), default=1)
-    if sprung > 2.5:
+    if sprung > 2.5 and not flaeche:
         return None, f"Preissprung {sprung:.1f}× zwischen zwei Varianten — Datenfehler oder Zubehör? → Mensch"
     medien = {stamm(n["image"]["url"]): n["id"] for n in p["media"]["nodes"] if n.get("image")}
     # Bildpflicht: jede Option, die man SEHEN muss (Farbe, Modell, Motiv …), braucht je Wert ein eigenes Bild.
@@ -418,7 +509,7 @@ def plane(zeile):
     ek = float(((var.get("inventoryItem") or {}).get("unitCost") or {}).get("amount") or 0) or None
     streich = float(var["compareAtPrice"]) if var.get("compareAtPrice") else None
     gew_shop = gewicht_gramm((((var.get("inventoryItem") or {}).get("measurement") or {}).get("weight")))
-    preise, preis_hinweis, preis_fehler = preis_plan(heute, ek, streich, rows, cmin, gew_shop)
+    preise, preis_hinweis, preis_fehler = preis_plan(heute, ek, streich, rows, cmin, gew_shop, flaeche=flaeche and (stufen[-1] > 4 * cmin or sprung > 2.5))
     if preis_fehler:
         return None, preis_fehler
     deckel_fehler = mengen_deckel(rows, preise)

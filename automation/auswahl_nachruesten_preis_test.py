@@ -18,7 +18,7 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import auswahl_nachruesten as A  # noqa: E402
-from preisfehler_varianten import chf_cj, kosten_cj  # noqa: E402
+from preisfehler_varianten import chf_cj, kosten_cj, sollpreis_cj  # noqa: E402
 
 
 def cj(usd, gramm, sku):
@@ -97,13 +97,49 @@ def main():
     pruefe(f8 is None and z8 is not None, f"Preisboden 16.90 bei EK 5.00 (3.4×) ist legitim und darf nicht abgelehnt werden: {f8}")
 
     # 5) Mutationsprobe: jede ausgebaute Bedingung MUSS einen Köder kippen
-    mut = [("max_faktor=100 (Erkennung aus)", dict(max_faktor=100.0), lambda: A.preis_plan(heute_f, ek_f, None, schwer, 5.0, None, max_faktor=100.0)[1] == "", "Preisfehler-Klasse"),
+    mut = [("max_faktor=100 (Erkennung aus)", dict(max_faktor=100.0), lambda: A.preis_plan(heute_f, ek_f, None, schwer, 5.0, None, max_faktor=100.0, geerbt_an=False)[1] == "", "Preisfehler-Klasse"),
            ("gate aus", dict(gate=False), lambda: A.preis_plan(60.0, 10.0, None, [(cj(30.0, 500, "S1"), ("a",)), (cj(31.0, 500, "S2"), ("b",))], 30.0, 500, gate=False)[0] is not None, "Tor 6×")]
     for name, kw, kippt, kopf in mut:
         pruefe(kippt(), f"Mutation «{name}» kippt den Köder «{kopf}» NICHT — die Bedingung wird nicht geprüft")
     # Gewichtsprüfung: ohne sie würde ein Plan mit geratenem (leichtestem) Gewicht entstehen → die Zeile hätte weniger Fracht → zu niedriger Preis
     z9, _, _ = A.preis_plan(heute_f, ek_f, None, teil, 5.0, None)
     pruefe(z9 is None, "Köder Gewichtsprüfung")
+
+    # 5b) 28.12.2026 geerbter Höchstpreis: der Import nahm den Preis der teuersten Ausführung (gefülltes Kissen), der Bezug kostet seinen eigenen Hauspreis
+    paar = [(cj(8.0, 300, "K1"), ("Nur Bezug",)), (cj(12.0, 600, "K2"), ("Mit Füllung",))]
+    oben, unten = sollpreis_cj(12.0, 600), sollpreis_cj(8.0, 300)
+    zg, hg, fg = A.preis_plan(oben, kosten_cj(12.0, 600), None, paar, 8.0, None)
+    pruefe(fg is None and "teuersten Ausführung" in hg and [x["preis"] for x in zg] == [f"{unten:.2f}", f"{oben:.2f}"]
+           and [x["ek"] for x in zg] == [f"{kosten_cj(8.0, 300):.2f}", f"{kosten_cj(12.0, 600):.2f}"], f"geerbter Höchstpreis: {zg} {hg} {fg}")
+    pruefe(float(A.preis_plan(oben, kosten_cj(12.0, 600), None, paar, 8.0, None, geerbt_an=False)[0][0]["preis"]) >= oben, "Mutation «geerbt aus» kippt den Köder nicht")
+    pruefe(A.preis_plan(round(oben * 1.3, 2), kosten_cj(12.0, 600), None, paar, 8.0, None)[1] == "", "heute weit über dem Hauspreis der teuersten: andere Preislogik, nicht anfassen")
+    pruefe(A.preis_plan(round(unten * 1.3, 2), kosten_cj(8.0, 300), None, paar, 8.0, None)[1] == "", "heute nahe am Hauspreis der günstigsten: Normalfall")
+    pruefe(A.preis_plan(oben, kosten_cj(12.0, 600), None, [(cj(8.0, 0, "K1"), ("a",)), (cj(12.0, 600, "K2"), ("b",))], 8.0, None)[1] == "", "ohne Gewicht kein neuer Preis")
+    pruefe(A.preis_plan(oben, kosten_cj(12.0, 600), round(oben * 1.5, 2), paar, 8.0, None)[0][0]["streich"] == f"{A.rund90(unten * round(oben * 1.5, 2) / oben):.2f}", "Streichpreis behält seinen Abstand")
+
+    # 5c) 28.12.2026 Flächenstaffel (Sofaauflagen 70×70 bis 110×240 cm)
+    gr = [("70 × 70 cm", 2.0), ("70 × 150 cm", 3.6), ("90 × 160 cm", 4.8), ("90 × 210 cm", 6.0), ("110 × 240 cm", 8.2)]
+    st = [(cj(u * k, 300, f"S{i}{j}"), (fa, g)) for j, (fa, k) in enumerate((("Beige", 1.0), ("Grau", 1.1))) for i, (g, u) in enumerate(gr)]
+    op = [("Farbe", ["Beige", "Grau"]), ("Grösse", [g for g, _ in gr])]
+    pruefe(A.staffel_nach_flaeche(op, st) == (True, set()), f"saubere Staffel nicht erkannt: {A.staffel_nach_flaeche(op, st)}")
+    neun = [(f"{b} × {h} cm", round(b * h / 2500, 2)) for b, h in ((70, 70), (70, 90), (70, 120), (70, 150), (90, 160), (90, 180), (90, 210), (110, 210), (110, 240))]
+    lang = [(cj(u, 300, f"N{i}"), (g,)) for i, (g, u) in enumerate(neun)]
+    on = [("Grösse", [g for g, _ in neun])]
+    pruefe(A.staffel_nach_flaeche(on, lang) == (True, set()), "neun Grössen ohne Bruch")
+    krumm = [(cj(30.0 if w == ("70 × 150 cm",) else v["variantSellPrice"], 300, v["variantSku"]), w) for v, w in lang]
+    pruefe(A.staffel_nach_flaeche(on, krumm) == (True, {"70 × 150 cm"}), f"eine verrutschte Grösse fällt weg: {A.staffel_nach_flaeche(on, krumm)}")
+    zwei = [(cj(30.0 if w in (("70 × 150 cm",), ("90 × 210 cm",)) else v["variantSellPrice"], 300, v["variantSku"]), w) for v, w in lang]
+    pruefe(A.staffel_nach_flaeche(on, zwei)[0] is False, "zwei verrutschte von neun Grössen sind keine Staffel mehr")
+    pruefe(A.staffel_nach_flaeche(op, [(cj(v["variantSellPrice"] * (3 if w[0] == "Grau" else 1), 300, "x"), w) for v, w in st])[0] is False, "Farbe verdreifacht den Preis: keine Flächenstaffel")
+    pruefe(A.staffel_nach_flaeche([("Farbe", ["a"])], [(cj(1, 1, "x"), ("a",))]) == (False, set()) and A.staffel_nach_flaeche([("Grösse", ["S", "M"])], [(cj(1, 1, "x"), ("S",)), (cj(2, 1, "y"), ("M",))]) == (False, set()), "ohne Mass keine Staffel")
+    zf, hf, ff = A.preis_plan(chf_cj(8.2, 300), 20.0, None, [r for r in st if r[1][0] == "Beige"], 2.0, None, flaeche=True)
+    pruefe(ff is None and [x["preis"] for x in zf] == [f"{sollpreis_cj(u, 300):.2f}" for _, u in gr], f"jede Grösse zu ihrem Hauspreis: {zf} {hf}")
+    # 5d) Zentimeter ergänzen, «XS» nur als eigenes Wort, Handfreigabe des Titels
+    pruefe(A.mit_cm([("Grösse", ["180×130", "90×70"])], [({}, ("180×130",)), ({}, ("90×70",))], "Sofaüberwurf") == ([("Grösse", ["180×130 cm", "90×70 cm"])], [({}, ("180×130 cm",)), ({}, ("90×70 cm",))]), "Mass ohne Einheit bei Stoffware")
+    pruefe(A.mit_cm([("Grösse", ["180×130"])], [({}, ("180×130",))], "Bilderrahmen")[0] == [("Grösse", ["180×130"])], "andere Ware bleibt")
+    pruefe(A.mit_cm([("Grösse", ["180×130", "XL"])], [({}, ("180×130",)), ({}, ("XL",))], "Decke")[0] == [("Grösse", ["180×130", "XL"])] and A.mit_cm([("Grösse", ["12×18"])], [({}, ("12×18",))], "Teppich")[0] == [("Grösse", ["12×18"])], "gemischte Liste oder Zoll bleibt")
+    pruefe(A.titel_legt_fest("Leine mit Reflexstreifen", [("Grösse", ["XS", "S", "M"])]) is None, "«XS» in «Reflexstreifen» ist keine Grösse")
+    pruefe(A.titel_legt_fest("Hundepullover XS", [("Grösse", ["XS", "S", "M"])]) is not None, "«XS» als eigenes Wort legt fest")
 
     # 6) Einbau in plane(): Shopify/CJ/Optionsplan durch Attrappen ersetzt (kein Netz, nichts geschrieben), der Rest von plane() läuft echt
     def plane_mit(vs, heute, ek, gramm):
