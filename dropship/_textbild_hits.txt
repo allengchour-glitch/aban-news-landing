@@ -22719,3 +22719,7 @@ gid://shopify/Product/15495730299265	99->0	Rutschfestes Stuhlkissen für Kinder 
 gid://shopify/Product/15495731151233	23->0	F181 Smart Glare UFO Ferngesteuertes Fluggerät
 gid://shopify/Product/15495731544449	13->0	Mini-Drohne im Koffer, mit Kamera
 gid://shopify/Product/15495748223361	14->0	Schnüffelspielzeug Avocado oder Erdbeere aus Plüsch
+gid://shopify/Product/15496251113857	97->0	Malen nach Zahlen: Skelett am Klavier
+gid://shopify/Product/15496251212161	153->0	Malen nach Zahlen: Kleiner klarer Bach
+gid://shopify/Product/15496251376001	29->0	Tragbares Velo-Scheibenbremsenschloss
+gid://shopify/Product/15496251441537	108->0	Malen nach Zahlen: Dschungelszene
