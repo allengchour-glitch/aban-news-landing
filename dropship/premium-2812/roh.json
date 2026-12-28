@@ -2102,7 +2102,17 @@
    "sku": "CJLX1483865",
    "bild": "https://cf.cjdropshipping.com/973d6d5c-618e-45cb-ac8b-cbd280cf75d6.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 2,
+   "ek_usd": 268.14,
+   "gramm": 50,
+   "ch_wege": 16,
+   "fracht_usd": 5.12,
+   "vk_chf": "337.90",
+   "bilder": 6,
+   "material": [
+    "Metal"
+   ]
   },
   {
    "pid": "1540617734223048704",
@@ -3247,7 +3257,18 @@
    "sku": "CJNS1501724",
    "bild": "https://cf.cjdropshipping.com/f164c84b-861b-499c-a336-e6b3ed924373.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 10,
+   "ek_usd": 197.71,
+   "gramm": 4220,
+   "ch_wege": 3,
+   "fracht_usd": 83.96,
+   "vk_chf": "340.90",
+   "bilder": 6,
+   "material": [
+    "Plastic",
+    "Metal"
+   ]
   },
   {
    "pid": "2410280516221622900",
@@ -11780,7 +11801,17 @@
    "sku": "CJZP1549381",
    "bild": "https://cf.cjdropshipping.com/62538229-2af3-4238-b205-b51ff3661723.jpg",
    "kat": null,
-   "typ": "0"
+   "typ": "0",
+   "varianten": 7,
+   "ek_usd": 96.83,
+   "gramm": 2060,
+   "ch_wege": 11,
+   "fracht_usd": 34.42,
+   "vk_chf": "164.90",
+   "bilder": 5,
+   "material": [
+    "Leather"
+   ]
   },
   {
    "pid": "2605100336051606900",

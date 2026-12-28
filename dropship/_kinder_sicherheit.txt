@@ -2437,3 +2437,5 @@ gid://shopify/Product/16827463401863	k	von null bis drei Jahren → ab 3 Jahren	
 gid://shopify/Product/15496251343233	a	kids
 gid://shopify/Product/15509311422849	a	kids
 gid://shopify/Product/16779133550983	a	kids
+gid://shopify/Product/16807490126215	k	ab 12 Monaten → ab 3 Jahren	Schnecken-Traktor aus Buchenholz für Kinder
+gid://shopify/Product/16826219463047	k	ab 12 Monaten bis 14 Jahre → ab 3 Jahren bis 14 Jahre	Buntes Steckbaustein-Set für Kinder zum Konstruieren

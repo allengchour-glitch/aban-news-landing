@@ -4760,3 +4760,4 @@ gid://shopify/Product/16744849179015	ok	Astronauten-Nachtlicht mit Projektion
 gid://shopify/Product/16745040281991	ok	Pilz-Tischlampe mit warmem LED-Licht
 gid://shopify/Product/16745040871815	ok	Nachtlicht mit Panda-Design
 gid://shopify/Product/16756074807687	ok	Quallen-Lampe – LED-Nachtlicht
+gid://shopify/Product/16770145681799	ok	Sprachgesteuertes USB-Nachtlicht mit Dimmfunktion
