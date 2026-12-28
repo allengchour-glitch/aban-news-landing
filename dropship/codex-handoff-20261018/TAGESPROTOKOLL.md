@@ -6093,3 +6093,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Zugänge und Nachweise | Fototassen-Skript verglichen, Klaviyo-Zugänge und Helferbelege geprüft. | Klaviyo nicht autorisiert. Cloud-Umgebung ausgefallen, öffentlicher Formulartest offen. Kaufziel und Versand #1059 bei Claude ohne neuen Beleg. Keine parallele Bestellabfrage. |
 
 [LUXESTYLE_R541_20261228_MORGEN]
+
+### 09.30 Uhr Zürich · R542 · Manuelle Gegenprobe
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Etikettendrucker Mini | Ein Produkt mit 36 Varianten und drei mobilen Einstiegen geprüft. | Beim DE-Einstieg stehen CHF 38.90 und ein Rollenbild unter dem Druckertitel. Der FR-Link zur Einzelrolle zeigt CHF 39.90 und deutschen Text. Grün zeigt das Gerät für CHF 72.90. Lieferumfang offen. |
+| Entwurf und Weiterarbeit | [Auswahltexte DE/FR und Variantenbelege](https://docs.google.com/document/d/1XyDunlfKIb03msAvaZ_PbzT6a8cFCJ5CbjghemZvXPQ) für Claude und Muse gespeichert und zurückgelesen. Kaufauftrag und aktive Zeitpläne abgeglichen. | Keine eigene Live-Änderung. Öffentlicher Wechseltest offen. Kein neuer Kaufbeleg. Keine zusätzliche Automation, Bestell- oder Tagesabfrage. |
+
+[LUXESTYLE_R542_20261228_MANUELL]
