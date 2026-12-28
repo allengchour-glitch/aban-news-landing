@@ -11208,3 +11208,5 @@ gid://shopify/Product/15500983206273	zugeordnet	20	Serpentine Pumps mit spitzer 
 gid://shopify/Product/15500983632257	zugeordnet	20	Sommer-Plattform-Sandalen mit Klettverschluss
 gid://shopify/Product/15500984779137	zugeordnet	18	Atmungsaktive Stoffschuhe für Herren
 gid://shopify/Product/16800969032071	zugeordnet	70	Cardigan-Jacke aus Polyester
+gid://shopify/Product/15450849837441	zugeordnet	29	LED-Halsband für Hunde – Leopard-Muster
+gid://shopify/Product/15480826331521	zugeordnet	18	Lederarmband für Fitbit Charge 3/4
