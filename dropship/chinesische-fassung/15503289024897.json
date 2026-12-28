@@ -1,0 +1,302 @@
+{
+ "id": "gid://shopify/Product/15503289024897",
+ "title": "Torntisc Smartwatch für Kinder mit GPS & SOS",
+ "handle": "torntisc-smartwatch-fur-kinder-mit-gps-sos-33b81f",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-kinder-baby",
+  "netz-geprueft",
+  "sort-kinder-baby",
+  "sort-smartwatches",
+  "sort-smartwatches-gps",
+  "sort-smartwatches-kinder",
+  "such-smartband",
+  "tech",
+  "uhren",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Uhren",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Die Torntisc Smartwatch wurde speziell für Kinder entwickelt und bietet Eltern mehr Sicherheit. Dank integriertem GPS, WLAN, LBS und AGPS kannst du den Standort deines Kindes jederzeit präzise verfolgen. Im Notfall kann dein Kind über die SOS-Funktion schnell Hilfe rufen. Die Uhr unterstützt 4G-Anrufe sowie Videoanrufe, sodass du stets in Kontakt bleibst. Eine Zwei-Wege-Kommunikation ist ebenso möglich wie Sprachchats und das Hinzufügen von Freunden.</p><h3>Das zeichnet es aus</h3><ul>\n<li>1,4 Zoll IPS Touchscreen (240x240 Pixel)</li>\n<li>SOS-Notruffunktion</li>\n<li>GPS, WLAN, LBS und AGPS Ortung</li>\n<li>Telefon- und Videoanrufe (4G)</li>\n<li>Sprachchat und Freundesfunktion</li>\n<li>Elektronischer Zaun und Routenverlauf</li>\n<li>Schrittzähler</li>\n<li>Kompatibel mit Android und iOS App</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17949348757889",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624958923143",
+     "name": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624958955911",
+     "name": "Rosa"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19621050057095",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624958988679",
+     "name": "Europa Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624959021447",
+     "name": "Asien-Pazifik Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67801654002055",
+   "title": "Blau / Europa Version",
+   "sku": "CJXFZNKC00082-Blue-Europe version",
+   "position": 1,
+   "price": "64.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Europa Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843048726919"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789727359367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801654034823",
+   "title": "Rosa / Europa Version",
+   "sku": "CJXFZNKC00082-Pink-Europe version",
+   "position": 2,
+   "price": "64.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "Europa Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843048759687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789727392135",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801654067591",
+   "title": "Rosa / Asien-Pazifik Version",
+   "sku": "CJXFZNKC00082-Pink-Asia Pacific Version",
+   "position": 3,
+   "price": "64.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "Asien-Pazifik Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843048759687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789727424903",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.36"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801654100359",
+   "title": "Blau / Asien-Pazifik Version",
+   "sku": "CJXFZNKC00082-Blue-Asia Pacific Version",
+   "position": 4,
+   "price": "64.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Asien-Pazifik Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843048726919"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789727457671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 210.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

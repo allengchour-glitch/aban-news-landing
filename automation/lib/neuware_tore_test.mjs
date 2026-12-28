@@ -41,6 +41,7 @@ async function selbsttest(modul) {
   {
     const K = JSON.parse(fs.readFileSync(path.join(REPO, 'automation', 'data', 'mobilfunk_regel.json'), 'utf8')).kanarien;
     ok('nur 2G/3G gesperrt, Netz genannt', K.alt.every(([x, y]) => /^nur /.test(mobilfunkTor(x, y)) && /^mobilfunk: nur /.test(rechtTor({ titel: x, text: y }))));
+    ok('reine China-Fassung gesperrt', K.china.every(([x, y]) => /^reine China-Fassung/.test(mobilfunkTor(x, y)) && /^mobilfunk: /.test(rechtTor({ titel: x, text: y }))));
     ok('SIM-Karte ohne Netzangabe gesperrt', K.unbekannt.every(([x, y]) => / ohne Netzangabe$/.test(mobilfunkTor(x, y)) && /^mobilfunk: /.test(rechtTor({ titel: x, text: y }))));
     ok('4G, Bluetooth, Stoffgewicht und Zubehör bleiben frei', K.frei.every(([x, y]) => mobilfunkTor(x, y) === '') && mobilfunkTor() === '' && mobilfunkTor(null, null) === '');
     ok('… auch wenn nur CJ das Netz nennt', /^mobilfunk: nur GSM/.test(rechtTor({ titel: 'Kinderuhr mit Kamera', text: '<p>Schön</p>', cjText: '<p>Call function <b>GSM</b>850/900/1800/1900</p>' })) && rechtTor({ titel: 'Kinderuhr', text: '<p>mit SIM-Karte</p>', cjName: '4G Kids Watch' }) === '');

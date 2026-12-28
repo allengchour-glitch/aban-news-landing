@@ -45,18 +45,20 @@ export function figurTor(varianten) {
 
 // Eigene Ergänzung (28.12.2026): Geräte mit eigener SIM-Karte, die nur 2G/3G können. 2G ist in der Schweiz abgeschaltet, 3G bei Swisscom und Sunrise auch. Regel data/mobilfunk_regel.json = automation/mobilfunk_wache.py (Bestand)
 let FUNK = null;
-/** → «nur GSM» / «SIM-Karte ohne Netzangabe» oder ''. Titel und Text (deutsch und CJ), Gross- und Kleinschreibung zählt («180 GSM» ist Stoff, «3 g» ein Gewicht). */
+/** → «nur GSM» / «reine China-Fassung (Alipay)» / «SIM-Karte ohne Netzangabe» oder ''. Titel und Text (deutsch und CJ), Gross- und Kleinschreibung zählt («180 GSM» ist Stoff, «3 g» ein Gewicht). */
 export function mobilfunkTor(titel, text) {
-  FUNK ||= (r => ({ neu: new RegExp(r.neu), alt: new RegExp(r.alt), sim: new RegExp(r.sim), frei: new RegExp(r.frei, 'i') }))(JSON.parse(fs.readFileSync(new URL('../data/mobilfunk_regel.json', import.meta.url), 'utf8')));
+  FUNK ||= (r => ({ neu: new RegExp(r.neu), alt: new RegExp(r.alt), sim: new RegExp(r.sim), frei: new RegExp(r.frei, 'i'), china: new RegExp(r.china), ausland: new RegExp(r.ausland, 'i'), geraet: new RegExp(r.geraet, 'i') }))(JSON.parse(fs.readFileSync(new URL('../data/mobilfunk_regel.json', import.meta.url), 'utf8')));
   const t = String(titel ?? ''), x = `${t} | ${String(text ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`;
-  if (FUNK.frei.test(t) || FUNK.neu.test(x)) return '';
+  if (FUNK.frei.test(t)) return '';
+  const c = FUNK.geraet.test(t) && !FUNK.ausland.test(x) && x.match(FUNK.china); if (c) return `reine China-Fassung (${c[0]})`;
+  if (FUNK.neu.test(x)) return '';
   const a = x.match(FUNK.alt), s = x.match(FUNK.sim);
   return a ? `nur ${a[0]}` : s ? `${s[0]} ohne Netzangabe` : '';
 }
 
 /** Darf die Ware gar nicht angelegt werden? → «kennung: Grund» oder ''. Fällt die Regel aus, wird NICHT angelegt (rechtlich heikel ist teurer als ein verlorener Import). */
 export function rechtTor({ titel = '', text = '', cjName = '', cjText = '', varianten = [] } = {}) {
-  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || layoutTor({ titel, cjName, varianten }) || figurTor(varianten) || (f => f && `fuellstoff: Kunststoff mit ${f} darf kein Lebensmittel berühren (BLV 2021/5)`)(fuellstoffTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `mobilfunk: ${f}, in der Schweiz gibt es kein 2G mehr`)(mobilfunkTor(titel, `${text} ${cjName} ${cjText}`)); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
+  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || layoutTor({ titel, cjName, varianten }) || figurTor(varianten) || (f => f && `fuellstoff: Kunststoff mit ${f} darf kein Lebensmittel berühren (BLV 2021/5)`)(fuellstoffTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `mobilfunk: ${f}, in der Schweiz nicht nutzbar`)(mobilfunkTor(titel, `${text} ${cjName} ${cjText}`)); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
 }
 /** Was am Namen stört → [Text …], leer = gut. Wirft nie. */
 export function namensMaengel(titel) {

@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""texte_von_hand.py — von Hand (oder nach Bildprüfung) geschriebene Produkttexte sicher in den Shop bringen (28.12.2026).
+
+Eine Zeile JSON je Artikel: {"id", "titel"?, "kopf"?, "punkte"?: [..], "wissen"?: [[Stichwort, Satz], ..], "seo_titel"?, "seo_text"?, "ersetzen"?: [[alt, neu], ..]}
+ · Der Text wird immer frisch gelesen (nie aus einem Export). Ersetzt wird nur der Textkopf: alles vor dem Faktenblock, dem Sorglos-Kasten oder «Versand & Lieferung». Der Lieferzeit-Balken bleibt.
+ · Steht im alten Kopf eine Tabelle oder ein Bild, bricht der Artikel ab («von Hand»), damit keine Grössentabelle verloren geht; mit "tabelle_weg": true gewollt.
+ · Vorher Sicherung nach dropship/texte-von-hand/sicherung.jsonl, danach Rücklesen. Zweiter Lauf = «schon so».
+    python3 automation/texte_von_hand.py --selbsttest
+    python3 automation/texte_von_hand.py DATEI.jsonl            # Probelauf
+    SCHARF=1 python3 automation/texte_von_hand.py DATEI.jsonl   # schreiben (Textschloss /tmp/lock_produkttext.lock)
+    python3 automation/texte_von_hand.py --zurueck ID,ID        # letzte Sicherung zurück
+"""
+import fcntl
+import html as H
+import json
+import os
+import re
+import sys
+import time
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+SICHER = os.path.join(os.path.dirname(HIER), "dropship", "texte-von-hand", "sicherung.jsonl")
+ENDEN = ('<div class="ls-produktdetails"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>")
+BALKEN = re.compile(r'^\s*<p class="ls-liefer".*?</p>\s*', re.S)
+FRAGE = "query($i:ID!){product(id:$i){id title status tags descriptionHtml seo{title description}}}"
+
+
+def baue(z):
+    li = lambda x: f"<li>{x}</li>"
+    t = z["kopf"] if z["kopf"].lstrip().startswith("<") else f'<p>{z["kopf"]}</p>'
+    if z.get("punkte"):
+        t += "\n<h3>Das zeichnet es aus</h3><ul>\n" + "\n".join(map(li, z["punkte"])) + "\n</ul>"
+    if z.get("wissen"):
+        t += "\n<h3>Das solltest du vor dem Kauf wissen</h3><ul>\n" + "\n".join(li(f"<strong>{a}:</strong> {b}") for a, b in z["wissen"]) + "\n</ul>"
+    return t
+
+
+def neuer_text(alt, z):
+    """→ (neuer Text, Grund). Grund gesetzt = nicht schreiben."""
+    neu = alt
+    if z.get("kopf"):
+        b = BALKEN.match(alt)
+        a = b.end() if b else 0
+        k = min([alt.index(e, a) for e in ENDEN if e in alt[a:]] or [len(alt)])
+        if not z.get("tabelle_weg") and re.search(r"<(?:table|img|iframe|video)\b", alt[a:k], re.I):
+            return alt, "Tabelle oder Bild im alten Kopf"
+        neu = alt[:a] + baue(z) + "\n" + alt[k:]
+    for x, y in z.get("ersetzen") or []:
+        if x not in neu and y and y in neu:
+            continue
+        if neu.count(x) != 1:
+            return alt, f"«{x[:40]}» {neu.count(x)}× gefunden"
+        neu = neu.replace(x, y)
+    return neu, ""
+
+
+def pruefe(z):
+    f = []
+    if len(z.get("titel") or "") > 70: f.append(f"Titel {len(z['titel'])}")
+    if len(z.get("seo_titel") or "") > 55: f.append(f"Suchtitel {len(z['seo_titel'])}")
+    if len(z.get("seo_text") or "") > 160: f.append(f"Suchtext {len(z['seo_text'])}")
+    t = " ".join([z.get("titel") or "", baue(z) if z.get("kopf") else "", z.get("seo_titel") or "", z.get("seo_text") or ""])
+    if "ß" in t: f.append("ß")
+    if re.search(r"\s[–—]\s", t): f.append("Gedankenstrich")
+    if re.search(r"\b(?:hochwertig|perfekt|ideal|sorgt für|unverzichtbar|zuverlässig)", t, re.I): f.append("Floskel")
+    return f
+
+
+def lauf(zeilen, gql, scharf, melde=print):
+    n = {"geschrieben": 0, "offen": 0, "gleich": 0, "von Hand": 0, "Fehler": 0}
+    for z in zeilen:
+        g = "gid://shopify/Product/" + str(z["id"]).split("/")[-1]
+        p = gql(FRAGE, {"i": g})["product"]
+        if not p or p["status"] != "ACTIVE" or any(t.endswith("-nicht-live") for t in p["tags"]):
+            n["von Hand"] += 1; melde(f"  ↷ {z['id']} nicht aktiv"); continue
+        text, grund = neuer_text(p["descriptionHtml"], z); f = pruefe(z)
+        if grund or f:
+            n["von Hand"] += 1; melde(f"  ↷ {z['id']} {p['title'][:50]}: {grund or ', '.join(f)}"); continue
+        soll = {"title": z.get("titel") or p["title"], "descriptionHtml": text,
+                "seo": {"title": (z["seo_titel"] + " | LuxeStyle CH") if z.get("seo_titel") else p["seo"]["title"], "description": z.get("seo_text") or p["seo"]["description"]}}
+        norm = lambda h: re.sub(r"\s+", "", H.unescape(re.sub(r"<[^>]+>", "", h or "")))
+        gleich = lambda q: q["title"] == soll["title"] and norm(q["descriptionHtml"]) == norm(text) and q["seo"]["title"] == soll["seo"]["title"] and q["seo"]["description"] == soll["seo"]["description"]
+        if gleich(p):
+            n["gleich"] += 1; continue
+        melde(f"  {'→' if scharf else '·'} {z['id']} {p['title'][:60]} ⇒ {soll['title']}")
+        if not scharf:
+            n["offen"] += 1; continue
+        with open(SICHER, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "vorher": p}, ensure_ascii=False) + "\n")
+        r = gql("mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}", {"p": {"id": g, **soll}})["productUpdate"]
+        ok = not r["userErrors"] and gleich(gql(FRAGE, {"i": g})["product"])
+        n["geschrieben" if ok else "Fehler"] += 1
+        if not ok: melde(f"    ⚠️ {r['userErrors'] or 'Rücklesen weicht ab'}")
+    return n
+
+
+def zurueck(ids, gql):
+    letzte = {}
+    for l in open(SICHER, encoding="utf-8"):
+        p = json.loads(l)["vorher"]; letzte[p["id"].split("/")[-1]] = p
+    for i in ids:
+        p = letzte.get(i)
+        print(i, gql("mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}", {"p": {k: p[k] for k in ("id", "title", "descriptionHtml", "seo")}})["productUpdate"]["userErrors"] or "zurück" if p else "keine Sicherung")
+
+
+def selbsttest():
+    F, n = [], 0
+
+    def ok(name, x):
+        nonlocal n
+        n += 1
+        if not x: F.append(name)
+    z = {"id": "1", "kopf": "Neu.", "punkte": ["a"], "wissen": [["SIM", "nötig"]]}
+    fakten, kasten, versand = '<div class="ls-produktdetails"><p>F</p></div>', '<div style="background:#f7faf7;">S</div>', "<h3>Versand &amp; Lieferung</h3><p>V</p>"
+    for name, ende in (("Fakten", fakten + kasten), ("Kasten", kasten), ("Versand", versand)):
+        t, g = neuer_text("<p>Alt</p><ul><li>x</li></ul>" + ende, z)
+        ok(name, not g and "Alt" not in t and t.endswith(ende) and t.startswith("<p>Neu.</p>") and "<li>a</li>" in t and "<strong>SIM:</strong> nötig" in t)
+    ok("ohne Ende ganzer Text", neuer_text("<p>Alt</p>", {"kopf": "Neu."})[0].strip() == "<p>Neu.</p>")
+    b = '<p class="ls-liefer" data-tier="direkt">Lieferzeit</p>\n'
+    ok("Balken bleibt", neuer_text(b + "<p>Alt</p>" + kasten, {"kopf": "Neu."})[0] == b + "<p>Neu.</p>\n" + kasten)
+    tab = "<p>Alt</p><table><tr><td>S</td></tr></table>" + kasten
+    ok("Tabelle hält an", neuer_text(tab, z)[1] and neuer_text(tab, z)[0] == tab)
+    ok("Tabelle gewollt weg", not neuer_text(tab, {**z, "tabelle_weg": True})[1])
+    ok("Tabelle im Faktenblock stört nicht", not neuer_text("<p>Alt</p>" + fakten.replace("<p>F</p>", "<table></table>"), z)[1])
+    ok("ersetzen", neuer_text("<li>700 ml</li>", {"ersetzen": [["700 ml", "700 mAh"]]})[0] == "<li>700 mAh</li>")
+    ok("ersetzen nur eindeutig", neuer_text("a a", {"ersetzen": [["a", "b"]]})[1])
+    ok("ersetzen schon getan", neuer_text("<li>700 mAh</li>", {"ersetzen": [["700 ml", "700 mAh"]]}) == ("<li>700 mAh</li>", ""))
+    ok("Prüfung", pruefe({"titel": "x" * 71}) and pruefe({"seo_titel": "x" * 56}) and pruefe({"seo_text": "x" * 161}) and pruefe({"kopf": "Mit Straß"}) and pruefe({"kopf": "Gut – und schön"}) and pruefe({"kopf": "Ideal für dich"}) and not pruefe({"titel": "Gut", "kopf": "10–20 Werktage", "seo_titel": "Gut", "seo_text": "Gut"}))
+    S = {"1": {"id": "gid://shopify/Product/1", "title": "Alt", "status": "ACTIVE", "tags": [], "descriptionHtml": "<p>Alt</p>" + kasten, "seo": {"title": "A", "description": "B"}},
+         "2": {"id": "gid://shopify/Product/2", "title": "Alt", "status": "ACTIVE", "tags": ["x-nicht-live"], "descriptionHtml": "", "seo": {"title": "A", "description": "B"}}}
+    schrieb = []
+
+    def gql(q, v):
+        if "productUpdate" in q:
+            schrieb.append(v); S[v["p"]["id"].split("/")[-1]].update({k: w for k, w in v["p"].items() if k != "id"}); return {"productUpdate": {"userErrors": []}}
+        return {"product": json.loads(json.dumps(S.get(v["i"].split("/")[-1])))}
+    global SICHER
+    alt, SICHER = SICHER, os.devnull
+    Z = [{"id": "1", "titel": "Neu", "kopf": "Neu.", "seo_titel": "Neu"}, {"id": "2", "kopf": "Neu."}, {"id": "3", "kopf": "Neu."}]
+    still = lambda *a: None
+    ok("Probelauf schreibt nicht", lauf(Z, gql, False, still)["offen"] == 1 and not schrieb)
+    r = lauf(Z, gql, True, still)
+    ok("schreibt, überspringt gesperrte und fehlende", r["geschrieben"] == 1 and r["von Hand"] == 2 and len(schrieb) == 1 and S["1"]["seo"] == {"title": "Neu | LuxeStyle CH", "description": "B"})
+    ok("zweiter Lauf tut nichts", lauf(Z, gql, True, still)["gleich"] == 1 and len(schrieb) == 1)
+    S["1"]["title"] = "Alt"
+    ok("Rücklesen meldet Abweichung", lauf(Z[:1], lambda q, v: {"productUpdate": {"userErrors": []}} if "productUpdate" in q else gql(q, v), True, still)["Fehler"] == 1)
+    SICHER = alt
+    print(f"texte_von_hand Selbsttest: {n - len(F)}/{n}", *F)
+    return not F
+
+
+def main():
+    if "--selbsttest" in sys.argv:
+        return 0 if selbsttest() else 1
+    from kaufwille_zeile import gql
+    if "--zurueck" in sys.argv:
+        zurueck(sys.argv[sys.argv.index("--zurueck") + 1].split(","), gql); return 0
+    zeilen = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8") if l.strip()]
+    scharf = os.environ.get("SCHARF") == "1"
+    os.makedirs(os.path.dirname(SICHER), exist_ok=True)
+    with open("/tmp/lock_produkttext.lock", "w") as s:
+        if scharf: fcntl.flock(s, fcntl.LOCK_EX)
+        n = lauf(zeilen, gql, scharf)
+    print("TEXTE VON HAND:", ", ".join(f"{v} {k}" for k, v in n.items() if v) or "nichts")
+    return 1 if n["Fehler"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

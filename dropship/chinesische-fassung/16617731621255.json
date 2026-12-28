@@ -1,0 +1,153 @@
+{
+ "id": "gid://shopify/Product/16617731621255",
+ "title": "Tragbarer 4G WLAN Router",
+ "handle": "tragbarer-4g-wlan-router-603200",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "netz-geprueft",
+  "neuheit",
+  "sort-netzwerk",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für den Zugang zum Internet, wo du auch bist, ist dieser tragbare 4G WLAN Router eine praktische Lösung. Er eignet sich für mittelgrosse Haushalte und bietet Konnektivität für deine Geräte. Der Router misst 11 × 7,5 × 2,8 cm und wird mit einem Datenkabel und einer Bedienungsanleitung geliefert.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompakte Abmessungen</li>\n<li>Einfache Einrichtung</li>\n<li>Für unterwegs geeignet</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 137 g – 180 g (je nach Variante)</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n📖 <strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/ratgeber/netzwerk-test-und-wlan-optimieren\">Netzwerk Test und WLAN optimieren für Zuhause</a>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19566227259783",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58678419882375",
+     "name": "M65 Asien Edition"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678419915143",
+     "name": "M6E Eurasien Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67843414688135",
+   "title": "M65 Asien Edition",
+   "sku": "CJYD282885101AZ",
+   "position": 1,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "M65 Asien Edition"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77507494150535"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838837186951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843414720903",
+   "title": "M6E Eurasien Version",
+   "sku": "CJYD282885102BY",
+   "position": 2,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "M6E Eurasien Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77507494150535"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838837219719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

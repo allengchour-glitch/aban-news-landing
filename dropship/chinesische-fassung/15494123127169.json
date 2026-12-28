@@ -1,0 +1,160 @@
+{
+ "id": "gid://shopify/Product/15494123127169",
+ "title": "GPS-Tracker für Kinder, Senioren und Haustiere",
+ "handle": "gps-tracker-fur-kinder-senioren-und-haustiere-609000",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "katze",
+  "neuheit",
+  "pet",
+  "rueckhol-0907",
+  "sort-gps-tracker-ortung",
+  "sort-haustier",
+  "sort-kinder-baby",
+  "sort-tier-tracker",
+  "such-gps-tracker",
+  "text-optimiert-2026",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Haustierbedarf",
+ "descriptionHtml": "<p>Dieser kompakte GPS-Tracker dient zur Ortung und ist für dein Fahrzeug ebenso gedacht wie für Kinder, Senioren und Haustiere. Mit 50 x 32 x 18 mm und 100 g ist er klein und leicht genug, um ihn überallhin mitzunehmen.</p><h4>Material und Ausführung</h4><p>Das Gehäuse besteht aus ABS-Kunststoff. Es gibt zwei Ausführungen, eine mit 2G und eine mit 4G, wähle also diejenige, die zu deinem Einsatzzweck passt. Im Lieferumfang ist ein Ortungsgerät enthalten. Setzt du den Tracker bei einer Person ein, tu das bitte nur mit deren Wissen und Einverständnis.</p>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><div class=\"ls-fakten\" style=\"margin:16px 0;\">\n<h4>Technische Daten</h4>\n<table style=\"border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;\">\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Material</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">ABS Kunststoff</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Gewicht</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">100 g</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Zielgruppe</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Kinder</td>\n</tr>\n</table>\n<h4>Lieferumfang</h4>\n<ul><li>1 Ortungsgerät</li></ul>\n<p style=\"font-size:12px;opacity:.7;margin-top:10px;\">Angaben laut Hersteller. Kleine Abweichungen bei Mass und Farbe sind möglich.</p>\n</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17938344542593",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60056184062343",
+     "name": "2G Streifen 904"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60056184095111",
+     "name": "4G Streifen 904L"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68400451060103",
+   "title": "2G Streifen 904",
+   "sku": "CJYD226175401AZ",
+   "position": 1,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "2G Streifen 904"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70486979412353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70343716831623",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68400451092871",
+   "title": "4G Streifen 904L",
+   "sku": "CJYD226175402BY",
+   "position": 2,
+   "price": "50.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "4G Streifen 904L"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70486979117441"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70343716864391",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

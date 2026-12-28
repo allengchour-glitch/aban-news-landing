@@ -21,8 +21,71 @@
   "grund": "Nagellampe: SunX7 mit unbekanntem Stecker und US-Fassungen entfallen"
  },
  "16610127217031": {
-  "weg": "\\bDiy\\b",
-  "grund": "USB-Stick zum Bedrucken: diese Leistung bieten wir nicht an"
+  "auswahl": [
+   [
+    "Holz",
+    "Speicher",
+    "Verpackung"
+   ],
+   {
+    "Carbonization-32GBbox": [
+     "Bambus dunkel",
+     "32 GB",
+     "Mit Schachtel"
+    ],
+    "Bamboo-16GB": [
+     "Bambus hell",
+     "16 GB",
+     "Ohne Schachtel"
+    ],
+    "Redwood-16GB": [
+     "Rotholz",
+     "16 GB",
+     "Ohne Schachtel"
+    ],
+    "Carbonization-16GB box": [
+     "Bambus dunkel",
+     "16 GB",
+     "Mit Schachtel"
+    ],
+    "Maple-16GB": [
+     "Ahorn",
+     "16 GB",
+     "Ohne Schachtel"
+    ],
+    "Walnut-16GB box": [
+     "Nussbaum",
+     "16 GB",
+     "Mit Schachtel"
+    ],
+    "Walnut-16GB": [
+     "Nussbaum",
+     "16 GB",
+     "Ohne Schachtel"
+    ],
+    "Redwood-16GB box": [
+     "Rotholz",
+     "16 GB",
+     "Mit Schachtel"
+    ],
+    "Carbonization-16GB": [
+     "Bambus dunkel",
+     "16 GB",
+     "Ohne Schachtel"
+    ],
+    "Bamboo-16GB box": [
+     "Bambus hell",
+     "16 GB",
+     "Mit Schachtel"
+    ],
+    "Maple-16GB box": [
+     "Ahorn",
+     "16 GB",
+     "Mit Schachtel"
+    ]
+   }
+  ],
+  "grund": "USB-Stick aus Holz; die Fassungen zum Bedrucken (Diy) bieten wir nicht an"
  },
  "16826244399495": {
   "aus": "Porenreiniger: zwei Geräte für 40.90 und 91.90, Unterschied nicht belegbar"
@@ -317,5 +380,31 @@
    }
   ],
   "grund": "«Black three seater» und «Black» sind dieselbe Farbe"
+ },
+ "15521596014977": {
+  "auswahl": [
+   "Modell",
+   {
+    "Flamma Orange": "Geländewagen Orange",
+    "Audi RS6": "Kombi Grau"
+   }
+  ],
+  "grund": "Automarken nicht nennen, Unterschied nur auf dem Bild"
+ },
+ "15509395145089": {
+  "aus": "Serum: acht Wirkstoffe, für die uns die Inhaltsangaben fehlen"
+ },
+ "16798979228039": {
+  "auswahl": [
+   "Farbe",
+   {
+    "Blue-European version": "Blau",
+    "Red-European version": "Rot",
+    "Purple-European version": "Lila",
+    "Green-European version": "Grün",
+    "Black-European version": "Schwarz"
+   }
+  ],
+  "grund": "nur die Europa-Version: die 2G-Fassung funktioniert in der Schweiz nicht, die 4G-Fassung ist chinesisch"
  }
 }

@@ -1,0 +1,637 @@
+{
+ "id": "gid://shopify/Product/15496442151297",
+ "title": "GPS-Tracker für Haustiere mit Anti-Verlust-Alarm",
+ "handle": "gps-tracker-fur-haustiere-mit-anti-verlust-ala-616500",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "katze",
+  "netz-geprueft",
+  "neuheit",
+  "pet",
+  "sort-haustier",
+  "sort-tier-tracker",
+  "such-gps-tracker",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Haustierbedarf",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Mit diesem GPS-Tracker weisst du immer, wo sich dein geliebtes Haustier gerade aufhält. Das Gerät wurde speziell für die Tierortung entwickelt und ist mit den meisten Apple- und Android-Geräten kompatibel. Es bietet eine zuverlässige globale Positionierung, damit du deinen Vierbeiner jederzeit und überall finden kannst. Die integrierte Sound-Suchfunktion hilft dir zusätzlich, dein Tier in der Nähe zu orten.</p><p>Die lange Batterielaufzeit von 360 Tagen sorgt für eine sorgenfreie Nutzung. Einige Versionen beinhalten zudem ein Halsband und bieten eine lebenslange Nutzung ohne zusätzliche Kosten. So kannst du beruhigt sein, dass dein Haustier sicher ist und du es im Notfall schnell wiederfindest.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Unterstützt GPS-Funktion für globale Positionierung</li>\n<li>Kompatibel mit Apple- und Android-Geräten</li>\n<li>Sound-Suchfunktion zur einfachen Ortung</li>\n<li>Lange Batterielaufzeit von 360 Tagen</li>\n<li>Einige Versionen mit Halsband und lebenslanger kostenloser Nutzung</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17941229076865",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039264647",
+     "name": "Modell 1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039297415",
+     "name": "Modell 2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039330183",
+     "name": "Modell 3"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039362951",
+     "name": "Modell 4"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039395719",
+     "name": "Modell 5"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039428487",
+     "name": "Modell 6"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039461255",
+     "name": "Modell 7"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039494023",
+     "name": "Modell 8"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039526791",
+     "name": "Modell 9"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800039559559",
+     "name": "Modell 10"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948252496263",
+   "title": "Modell 1",
+   "sku": "CJYD210990202BY",
+   "position": 1,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70511135129985"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601404807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 50.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948252529031",
+   "title": "Modell 2",
+   "sku": "CJYD210990203CX",
+   "position": 2,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70511135097217"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601437575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948252561799",
+   "title": "Modell 3",
+   "sku": "CJYD210990204DW",
+   "position": 3,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 3"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70511134835073"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601470343",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948252594567",
+   "title": "Modell 4",
+   "sku": "CJYD210990205EV",
+   "position": 4,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 4"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70511134966145"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601503111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948252627335",
+   "title": "Modell 5",
+   "sku": "CJYD210990206FU",
+   "position": 5,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 5"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70511134867841"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601535879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 50.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948252660103",
+   "title": "Modell 6",
+   "sku": "CJYD210990207GT",
+   "position": 6,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 6"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70511135064449"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601568647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 60.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948252692871",
+   "title": "Modell 7",
+   "sku": "CJYD210990208HS",
+   "position": 7,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 7"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70511135031681"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601601415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948252725639",
+   "title": "Modell 8",
+   "sku": "CJYD210990209IR",
+   "position": 8,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 8"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70511134933377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601634183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948252758407",
+   "title": "Modell 9",
+   "sku": "CJYD210990210JQ",
+   "position": 9,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 9"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949827580295"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601666951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948252791175",
+   "title": "Modell 10",
+   "sku": "CJYD210990211KP",
+   "position": 10,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Modell 10"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70511134900609"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934601699719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

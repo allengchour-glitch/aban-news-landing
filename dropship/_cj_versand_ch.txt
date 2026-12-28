@@ -3998,3 +3998,13 @@ gid://shopify/Product/15480161337729	ok	Smartwatch mit Bluetooth-Anruffunktion �
 gid://shopify/Product/15493245305217	ok	Kamerarucksack aus Canvas
 gid://shopify/Product/15493865144705	ok	Sport Smartwatch
 gid://shopify/Product/15508411416961	ok	Zeblaze Ares 2 Smartwatch
+gid://shopify/Product/15509364998529	ok	Kabelloser Lade-Bluetooth-Lautsprecher mit LED-Wecker
+gid://shopify/Product/15518521196929	ok	Smartwatch für Damen mit Musik & Gesundheits-Tracking
+gid://shopify/Product/15518595318145	ok	Smartwatch für Kinder mit Video und Touch
+gid://shopify/Product/15519823069569	ok	Smartwatch mit Dual-Zeitzonenanzeige
+gid://shopify/Product/15522128265601	ok	LED-Gesichtsmaske mit Vibration, vier Stufen
+gid://shopify/Product/15522167587201	ok	Smartwatch: Bluetooth-Anrufe, Herzfrequenz & mehr
+gid://shopify/Product/15523923657089	ok	Sport- und Gesundheits-Smartwatch
+gid://shopify/Product/16603336049031	ok	Smartwatch mit Herzfrequenz, SpO2 und Bluetooth
+gid://shopify/Product/16603444740487	ok	Minimalistische LED-Wandlampe für Balkon
+gid://shopify/Product/16652450857351	ok	USB-LED-Taste für Gaming-Controller

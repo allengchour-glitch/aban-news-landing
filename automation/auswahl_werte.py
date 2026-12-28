@@ -360,7 +360,7 @@ def hand_auswahl(pid, vs, hand=None):
     namen = h[0] if isinstance(h[0], list) else [h[0]]; W = {k: tuple(x if isinstance(x, list) else [x]) for k, x in h[1].items()}
     zeilen = [(v, W[v.get("variantKey")]) for v in vs if v.get("variantKey") in W]
     listen = [list(dict.fromkeys(z[1][i] for z in zeilen)) for i in range(len(namen))]
-    if len(zeilen) < 2 or len({z[1] for z in zeilen}) != len(zeilen) or any(len(z[1]) != len(namen) for z in zeilen) or any(len(l) < 2 or not _eindeutig(l) or max(map(len, l)) > 32 for l in listen):
+    if len({z[1] for z in zeilen}) != len(zeilen) or any(len(z[1]) != len(namen) for z in zeilen) or any(len(l) < 2 or not _eindeutig(l) or max(map(len, l)) > 32 for l in listen):
         raise ValueError(f"Handauswahl {pid} passt nicht: {len(zeilen)} Zeilen, {listen}")
     return {"optionen": list(zip(namen, listen)), "zeilen": zeilen, "stecker_gefiltert": 0, "ki": False}
 
@@ -1032,8 +1032,15 @@ def selbsttest():
         r = hand_filter(pid, HV, {"1": {"weg": "^chinese"}, "2": {"aus": "doppelt"}, "4": {"weg": "-A"}}); r = ([v["variantKey"] for v in r[0]] if r[0] is not None else None, r[1])
         if r != soll:
             fehler += 1; print("  ✗ Handentscheid:", pid, r)
-    if hand_filter("16610127217031", [{"variantKey": "Bamboo-16GB Diy"}, {"variantKey": "Bamboo-16GB"}])[0] != [{"variantKey": "Bamboo-16GB"}]:
-        fehler += 1; print("  ✗ Handentscheid-Datei")
+    for pid, h in json.load(open(HAND_DATEI, encoding="utf-8")).items():          # jede Zeile der Datei muss für sich gültig sein
+        if pid.startswith("_"):
+            continue
+        try:
+            assert len({"weg", "aus", "auswahl"} & set(h)) == 1 and pid.isdigit()
+            re.compile(h.get("weg") or "")
+            assert "auswahl" not in h or hand_auswahl(pid, [{"variantKey": k} for k in h["auswahl"][1]])
+        except Exception as e:
+            fehler += 1; print("  ✗ Handentscheid-Datei", pid, str(e)[:120])
     HA = {"1": {"auswahl": ["Farbe", {"Chinese-A": "Rot", "English-A": "Blau"}]}, "2": {"auswahl": [["Farbe", "Grösse"], {"Chinese-A": ["Rot", "S"], "English-A": ["Rot", "M"]}]}, "3": {"weg": "x"}}
     if hand_auswahl("1", HV, HA) != {"optionen": [("Farbe", ["Rot", "Blau"])], "zeilen": [(HV[0], ("Rot",)), (HV[1], ("Blau",))], "stecker_gefiltert": 0, "ki": False} or hand_auswahl("3", HV, HA) or hand_auswahl("9", HV, HA):
         fehler += 1; print("  ✗ Handauswahl")
@@ -1041,6 +1048,16 @@ def selbsttest():
         hand_auswahl("2", HV, HA); fehler += 1; print("  ✗ Handauswahl: Feld mit nur einem Wert angenommen")
     except ValueError:
         pass
+    HV3 = HV + [{"variantKey": "Russian-A"}]
+    if [z[0]["variantKey"] for z in hand_auswahl("1", HV3, HA)["zeilen"]] != ["Chinese-A", "English-A"]:
+        fehler += 1; print("  ✗ Handauswahl: nicht genannte Ausführung bleibt")
+    A, B, C = "Chinese-A", "English-A", "Russian-A"
+    for was, plan in (("doppelte Kombination", ["Farbe", {A: "Rot", B: "Blau", C: "Rot"}]), ("Name zu lang", ["Farbe", {A: "Rot", B: "B" * 33}]), ("nur eine Ausführung", ["Farbe", {A: "Rot", "fehlt bei CJ": "Blau"}]),
+                      ("Wert fehlt für die zweite Auswahl", [["Farbe", "Grösse"], {A: ["Rot", "S"], B: ["Blau", "M"], C: ["Grün", "L", "x"]}])):
+        try:
+            hand_auswahl("5", HV3, {"5": {"auswahl": plan}}); fehler += 1; print("  ✗ Handauswahl angenommen:", was)
+        except ValueError:
+            pass
     for titel, soll in (("Ripsband mit Tiermotiven", ("Länge", ["9 m (10 Yards)", "91 m (100 Yards)"])), ("Kinderschuhe mit Klettband-Verschluss", ("Grösse", ["Gr. 10", "Gr. 100"])), ("Armband", ("Grösse", ["Gr. 10", "Gr. 100"]))):
         r = dim_de(["10yards", "100 yards"], titel)
         if r != soll:
