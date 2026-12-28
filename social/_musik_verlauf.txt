@@ -1040,3 +1040,4 @@
 2026-12-28T18:57:15.916Z	mixkit-dreamy-jazz-645.mp3	36	mode	cjreel-CJLY182277701AZ	stimme:nein	anteil		ab:A
 2026-12-28T19:00:51.333Z	luxe-epic-winter.wav	5.25	mode	cjreel-CJLY152128401AZ	stimme:nein	anteil		ab:A
 2026-12-28T20:36:01.550Z	luxe-epic-trailer.wav	31.05	mode	cjreel-CJLY261178701AZ	stimme:nein	anteil		ab:B
+2026-12-28T20:41:36.907Z	mixkit-new-york-427.mp3	73	mode	cjreel-CJLY214883601AZ	stimme:nein	anteil		ab:B
