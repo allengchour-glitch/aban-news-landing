@@ -62,3 +62,9 @@ body.open>#mwLeiste,body.open>#arcadeChat,body:has(#bewohnerBlick[open])>#mwLeis
 #mwDoerfer section small{display:block;color:#45675f;font-size:12px}
 #mwDoerfer strong{display:grid;place-items:center;border-radius:50%;width:34px;height:34px;background:#ffdf99}
 @media(max-height:540px){#mwLeiste:not(.mwFuss){top:26%;gap:3px}#mwLeiste:not(.mwFuss) button{min-height:32px;padding:6px}}
+/* Eine zusätzliche Zeile oberhalb des bisherigen Koop-Knopfs lässt Platz für den Chat. */
+body:has(> #view) #mwLeiste:not(.mwFuss):has(button:nth-child(3):not([hidden])){top:calc(40% - 48px)}
+@media(max-height:540px){
+ body:has(> #view) #mwLeiste:not(.mwFuss):has(button:nth-child(3):not([hidden])){top:26%}
+ body:has(> #view) #arcadeChat{top:calc(26% + 148px)!important}
+}
