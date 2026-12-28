@@ -428,6 +428,27 @@
    ]
   },
   {
+   "n": "wimpernserum",
+   "grund": "Wachstumsserum für Wimpern oder Augenbrauen ohne Inhaltsstoffliste: kann Prostaglandin-Abkömmlinge enthalten (Risiko fürs Auge, Verkaufsverbote bestätigt: OVG Lüneburg 13 ME 301/25, Warnung LGL Bayern)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:eye ?lash|lash|eye ?brow|brow)(?:es|s)?\\b",
+     "睫毛|眉毛",
+     "wimper|(?:augen)?brauen"
+    ],
+    [
+     "\\bgrowth\\b|\\bgrow(?:ing|er|s)?\\b|\\benhanc(?:er|ing|ement)\\b",
+     "\\b(?:serum|essence|essential oil|nourish(?:ing|ment|er)?|nutrient|nutrition|nutritive) ?\\b",
+     "增长|生长|滋养|精华|营养",
+     "serum|wachstum|wuchs|nährlösung|nährflüssigkeit|essenz"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:glue|adhesive|false|fake|artificial|magnetic|strip|extensions?|tweezers?|curler|comb|brush|tint|stencil|razor|trimmer|remover)\\b|kleber|künstliche|falsche|magnetisch|wimpernzange|pinzette|rasierer|trimmer|entferner|bürste"
+   ]
+  },
+  {
    "n": "kontaktlinse",
    "grund": "Kontaktlinsen, auch farbige ohne Stärke: Medizinprodukt, ohne CE-Beleg und Anpassung nicht verkäuflich (MepV)",
    "wo": "name",
@@ -2068,6 +2089,66 @@
    "protects your clothes during hair dye",
    null,
    "gebaut (28.12. b)"
+  ],
+  [
+   "Nährendes Wimpernserum",
+   "",
+   "wimpernserum",
+   "echt 15497430925697 (28.12. c)"
+  ],
+  [
+   "Eyelash Growth Liquid 3ml",
+   "",
+   "wimpernserum",
+   "echt 16804028612999, englischer Name nach Etikett (28.12. c)"
+  ],
+  [
+   "Eyebrow Enhancer Conditioner",
+   "",
+   "wimpernserum",
+   "gebaut (28.12. c)"
+  ],
+  [
+   "Lashes Nourishing Liquid",
+   "",
+   "wimpernserum",
+   "gebaut (28.12. c)"
+  ],
+  [
+   "CAVILLA | [\"睫毛增长液\"]",
+   "",
+   "wimpernserum",
+   "gebaut nach dem Etikett von 15524004725121 (28.12. c)"
+  ],
+  [
+   "Wimpern Nährlösung für Länge & Dichte",
+   "",
+   "wimpernserum",
+   "echt 15503163687297 (28.12. c)"
+  ],
+  [
+   "Magnetic False Eyelash Growth Kit",
+   "",
+   null,
+   "gebaut: falsche Wimpern sind kein Serum (28.12. c)"
+  ],
+  [
+   "Wimpernkleber mit Serum-Applikator, transparent",
+   "",
+   null,
+   "gebaut (28.12. c)"
+  ],
+  [
+   "Gesichtsserum mit Vitamin C, 30 ml",
+   "",
+   null,
+   "gebaut (28.12. c)"
+  ],
+  [
+   "Waterproof Lengthening Mascara For Eyelashes",
+   "",
+   null,
+   "gebaut: Mascara ohne Wachstum bleibt (28.12. c)"
   ]
  ]
 }

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""verkaufsverbot_wache.py — Ware, die hier nicht verkauft werden darf, aus dem Verkauf: UV-Nagelgel, Zwanghalsbänder für Hunde, Laser für Tiere (28.12.2026).
+"""verkaufsverbot_wache.py — Ware, die hier nicht verkauft werden darf, aus dem Verkauf: UV-Nagelgel, Zwanghalsbänder für Hunde, Laser für Tiere, Wachstumsseren für Wimpern (28.12.2026).
 
 BEFUND (GEMESSEN 28.12.): rund 160 UV-Gele standen im Verkauf, keines mit Inhaltsstoffen. TPO ist in Kosmetik seit 01.09.2025 verboten, ohne Abverkaufsfrist (BLV-Schreiben 18.07.2025); das Kantonslabor
 Basel-Stadt sperrte 22 von 28 geprüften Gel-Lacken aus Schweizer Onlineshops. 14 Halsbänder und Leinen verstiessen gegen die Tierschutzverordnung (Art. 73 Abs. 2 Bst. b: Zughalsband ohne Stopp, Stachelhalsband;
 Art. 76 Abs. 2: Geräte, die elektrisieren), sie hiessen «Halskette für Hunde». Drei Katzenspielzeuge warfen einen Laserstrahl ohne Angabe der Klasse (V-NISSG).
 
-REGEL in data/datenblatt_regel.json (Regeln nagelgel, hund-zwanghalsband, tier-laser), ausgewertet von lib/datenblatt_tor.mjs. Die Importer prüfen damit den englischen UND den chinesischen Lieferantennamen,
+REGEL in data/datenblatt_regel.json (Regeln nagelgel, hund-zwanghalsband, tier-laser, wimpernserum), ausgewertet von lib/datenblatt_tor.mjs. Die Importer prüfen damit den englischen UND den chinesischen Lieferantennamen,
 dieser Wächter die deutschen Titel im Bestand. Was der Titel verschweigt, steht in dropship/verkaufsverbot-2812/*.tsv (Entscheid nach Bild und Lieferantentext).
     python3 automation/verkaufsverbot_wache.py --selbsttest
     python3 automation/verkaufsverbot_wache.py                                  # Trockenlauf über alle Titel
@@ -29,7 +29,8 @@ EXPORT = os.environ.get("EXPORT", "/tmp/versprechen_export.jsonl")
 LEDGER = os.path.join(os.path.dirname(HIER), "dropship", "_verkaufsverbot.tsv")
 CAP, SCHARF = int(os.environ.get("CAP", "20")), os.environ.get("SCHARF") == "1"
 # Klasse → Tags beim Sperren. Der erste endet auf «-nicht-live» und schützt vor den Wiederbelebern (nicht_live.py).
-KLASSEN = {"nagelgel": ["uv-nagelgel-nicht-live"], "hund-zwanghalsband": ["tierschutz-nicht-live", "tierschutz-tschv76"], "tier-laser": ["laserpointer-nicht-live", "laserpointer-v-nissg"]}
+KLASSEN = {"nagelgel": ["uv-nagelgel-nicht-live"], "hund-zwanghalsband": ["tierschutz-nicht-live", "tierschutz-tschv76"], "tier-laser": ["laserpointer-nicht-live", "laserpointer-v-nissg"],
+           "wimpernserum": ["wimpernserum-nicht-live"]}
 
 
 def frei_tag(klasse):
@@ -59,7 +60,7 @@ def liste_lesen(pfad):
 def selbsttest():
     faelle = [("UV-Nagellack-Set mit 6 Farben", "nagelgel"), ("Polygel-Set: 3 Tuben und 48 Schablonen", "nagelgel"), ("Transparentes Verlängerungsgel für Nägel", "nagelgel"), ("P-Kette für Hunde aus Edelstahl", "hund-zwanghalsband"),
               ("Infrarot Halsband mit Fernbedienung für Katzen", "tier-laser"), ("80W UV/LED Nagellampe für Gel-Nägel", ""), ("Press-on-Nägel mit Cat-Eye-Effekt", ""), ("Retrieverleine aus Nylon mit Zugstopp, 2,1 m", ""), ("Nagellack mit Glitzer", ""),
-              ("Halsband für kleine Hunde", ""), ("Katzenbrunnen mit Infrarotsensor", ""), ("Babytrage mit Gurt", ""), (None, "")]
+              ("Halsband für kleine Hunde", ""), ("Wimpern- & Augenbrauenserum", "wimpernserum"), ("Wimpernzange mit Ersatzpolstern", ""), ("Mascara mit Bürste für lange Wimpern", ""), ("Katzenbrunnen mit Infrarotsensor", ""), ("Babytrage mit Gurt", ""), (None, "")]
     aus = klassen([t for t, _ in faelle])
     fehler = [f"{t}: {a or 'frei'} statt {s or 'frei'}" for (t, s), a in zip(faelle, aus) if a != s]
     p = {"status": "ACTIVE", "tags": ["cj-real"]}

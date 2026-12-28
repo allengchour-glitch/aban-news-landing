@@ -11,7 +11,7 @@ REGELN (jede nur mit Beleg im Titel oder in der Schreibweise, sonst bleibt der W
   kissen     vier Ziffern + cm = zwei runde Kissenmasse (30–90) → «30×50 cm»; sechs Ziffern + cm = zwei Masse von 100 bis 300 → «132×160 cm»
   uhr        Folge aus Apple-Watch-Grössen + mm → «38/40/41 mm»
   rosa       «Powder/Puder/Pulver» als Farbe ist CJs Übersetzung von 粉 = Rosa (61 Artikel berichtigt 28.12.); nie bei Kosmetik, Nagelware und echten Pulvern
-  ring       «7», «No 7», «US7» beim Fingerring → «7 (Umfang 54 mm)», Option «Ringgrösse»: Schweizer Ringe tragen den Umfang in mm. Nur wenn alle Zahlen zwischen 4 und 14 liegen
+  ring       «7», «No 7», «US7» beim Fingerring → «54 mm (US 7)» (so steht es an den übrigen Ringen im Shop), Option «Ringgrösse»: Schweizer Ringe tragen den Umfang in mm. Nur wenn alle Zahlen zwischen 4 und 14 liegen
              und die kleinste höchstens 8 ist (US-Reihe); chinesische Reihen (9–20) und Durchmesser (15–19) bleiben für die Hand
   spanne     «135 to 165cm» → «135–165 cm»
   uhrfarbe   «Weiss X Weiss X G» = Armband × Gehäuse × Zifferblatt (21 Uhren am Bild geprüft 28.12.), «G/Gramm» = Schwarz, «Weiss» am Metallband = Silber
@@ -75,7 +75,7 @@ def uhrfarbe(titel, werte):
 RING_JA = re.compile(r"(?<![a-zäöü])(?:(?:finger|siegel|verlobungs|ehe|trau|partner|herren|damen|herz|statement|moissanit|natur|edel|stein|paar|smart|zirkonia?|perlen|band|birthstone|geburtsstein)*-?ring(?:e|s|set|-set)?)(?![a-zäöü])", re.I)
 RING_NEIN = re.compile(r"ohr|schl[üu]ssel|sicherung|gymnastik|sandale|zehen|sticker|beiss|teeth|schwimm|dichtung|serviette|vorhang|gardin|o-ring|d-ring|ringlicht|ring ?light|halter|zange|werkzeug|fessel|nasen|septum|piercing|boxring|stick|karabiner|binder|ordner|hantel|fitness|yoga|pilates", re.I)
 US_UMFANG = {4: 47, 5: 49, 6: 52, 7: 54, 8: 57, 9: 60, 10: 62, 11: 65, 12: 67, 13: 70, 14: 72}      # US-Ringgrösse → Innenumfang in mm (US 7 = 54.4)
-RZ = re.compile(r"(?:US ?|Nr\.? ?|No\.? ?|Grösse ?|Size ?|#)?(\d{1,2})", re.I)
+RZ = re.compile(r"(?:US ?|Nr\.? ?|No\.? ?|Grösse ?|Size ?|#)?(\d{1,2})(?: \(Umfang \d\d mm\))?", re.I)
 RING_FEST = re.compile(r"verstellbar|adjustable.*|offen|freie grösse|einheitsgrösse", re.I)
 
 
@@ -88,7 +88,7 @@ def ringgroesse(titel, name, werte):
         return {}
     if len(n) < 2 and len(werte) > 1:
         return {}
-    return {w: f"{int(m[1])} (Umfang {US_UMFANG[int(m[1])]} mm)" if m else "Verstellbar" for w, m in z.items() if m or w != "Verstellbar"}
+    return {w: f"{US_UMFANG[int(m[1])]} mm (US {int(m[1])})" if m else "Verstellbar" for w, m in z.items() if m or w != "Verstellbar"}
 
 
 SPANNE = re.compile(r"(?<![\d.,])(\d+(?:[.,]\d+)?) ?to ?(\d+(?:[.,]\d+)?) ?((?:[cm]m|kg|g|ml|m|l)(?![a-zäöü])|CM|MM|KG|ML|L|M)(?![a-zäöü])", re.I)
@@ -215,14 +215,15 @@ def selbsttest():
     ok("unbekannte Farbe → nichts anfassen", neu("Herrenuhr", ["G X Rosa X G", "Kex X Jin X Bai"]), {})
     ok("keine Uhr, Grösse XXL", [neu("Kissen", ["G X G X G"]), neu("Herrenuhr", ["XXL", "XXXL"]), neu("Wanduhr", ["G X G X G"]), neu("Armband für Apple Watch, passt zur Uhr", ["G X G X G"])], [{}, {}, {}, {}])
     r = lambda t, w, n="Grösse": plan(t, [{"name": n, "values": w}])
-    ok("Ring US-Reihe", r("Statement-Ring Zirkonia · Grosser Kristall", ["No 6", "No 7", "US8", "9"]), [("Grösse", "Ringgrösse", {"No 6": "6 (Umfang 52 mm)", "No 7": "7 (Umfang 54 mm)", "US8": "8 (Umfang 57 mm)", "9": "9 (Umfang 60 mm)"})])
-    ok("Ring mit verstellbarer Ausführung", r("Hao Stone Herzring für Damen", ["5", "Adjustable Opening", "14"]), [("Grösse", "Ringgrösse", {"5": "5 (Umfang 49 mm)", "Adjustable Opening": "Verstellbar", "14": "14 (Umfang 72 mm)"})])
-    ok("Ring schon umgestellt", r("Herz-Ring", ["6 (Umfang 52 mm)", "7 (Umfang 54 mm)"], "Ringgrösse"), [])
+    ok("Ring US-Reihe", r("Statement-Ring Zirkonia · Grosser Kristall", ["No 6", "No 7", "US8", "9"]), [("Grösse", "Ringgrösse", {"No 6": "52 mm (US 6)", "No 7": "54 mm (US 7)", "US8": "57 mm (US 8)", "9": "60 mm (US 9)"})])
+    ok("Ring mit verstellbarer Ausführung", r("Hao Stone Herzring für Damen", ["5", "Adjustable Opening", "14"]), [("Grösse", "Ringgrösse", {"5": "49 mm (US 5)", "Adjustable Opening": "Verstellbar", "14": "72 mm (US 14)"})])
+    ok("Ring aus dem Zwischenstand vom 28.12.", r("Herz-Ring", ["6 (Umfang 52 mm)", "7 (Umfang 54 mm)"], "Ringgrösse"), [("Ringgrösse", "Ringgrösse", {"6 (Umfang 52 mm)": "52 mm (US 6)", "7 (Umfang 54 mm)": "54 mm (US 7)"})])
+    ok("Ring schon umgestellt", r("Herz-Ring", ["52 mm (US 6)", "54 mm (US 7)"], "Ringgrösse"), [])
     ok("chinesische Reihe und Durchmesser bleiben", [r("Ring mit Moissanit", ["9", "10", "20"]), r("Breiter Ring", ["16", "17", "18"]), r("Ring mit Moissanit", ["9", "10", "12"]), r("Smarter Ring", ["7", "15"])], [[], [], [], []])
     ok("kein Fingerring", [r(t, ["6", "7", "9"]) for t in ("Sicherungsringzangen-Set", "Ohrringe mit Perle", "Römersandale mit D-Ring", "Zehenring-Sandale", "Federring", "Handy-Ringhalter")], [[]] * 6)
     ok("fremder Wert daneben → Hand", r("Herz-Ring", ["6", "7", "Rot"]), [])
-    ok("Ring mit einer einzigen Grösse", r("Herren-Ring", ["8"]), [("Grösse", "Ringgrösse", {"8": "8 (Umfang 57 mm)"})])
-    ok("Ringgrösse gibt es schon → Name bleibt", plan("Herz-Ring", [{"name": "Grösse", "values": ["6", "7"]}, {"name": "Ringgrösse", "values": ["A"]}]), [("Grösse", "Grösse", {"6": "6 (Umfang 52 mm)", "7": "7 (Umfang 54 mm)"})])
+    ok("Ring mit einer einzigen Grösse", r("Herren-Ring", ["8"]), [("Grösse", "Ringgrösse", {"8": "57 mm (US 8)"})])
+    ok("Ringgrösse gibt es schon → Name bleibt", plan("Herz-Ring", [{"name": "Grösse", "values": ["6", "7"]}, {"name": "Ringgrösse", "values": ["A"]}]), [("Grösse", "Grösse", {"6": "52 mm (US 6)", "7": "54 mm (US 7)"})])
     ok("andere Option am Ring bleibt", r("Herz-Ring", ["6", "7"], "Farbe"), [])
     ok("doppelt nach der Umstellung → unverändert", r("Smart Ring", ["7", "Grösse 7", "8"]), [])
     ok("Spanne", neu("Sofabezug", ["L 135 to 165cm", "XL 165 to200cm", "1.5to2 m", "2 bis 4 cm", "90 to 60 cm", "Back to 2 cm", "3 to 5L"]), {"L 135 to 165cm": "L 135–165 cm", "XL 165 to200cm": "XL 165–200 cm", "1.5to2 m": "1.5–2 m", "3 to 5L": "3–5 l"})

@@ -9,6 +9,7 @@ Schranken: nie bei offener Bestellung auf der Ausführung, nie alle Ausführunge
     python3 automation/handentscheide.py --selbsttest
     python3 automation/handentscheide.py [ID ..]             # Probelauf
     SCHARF=1 python3 automation/handentscheide.py [ID ..]    # vollstrecken
+    FAELLE=datei.jsonl …                                     # andere Eingabedatei (Workflow massnahmen-umsetzen)
 """
 import json
 import os
@@ -169,7 +170,7 @@ if __name__ == "__main__":
     from fuellstoff_wache import auf_entwurf
     import cj_stecker_ch_heilen as H
     os.makedirs(D, exist_ok=True); nur = {a for a in sys.argv[1:] if a.isdigit()}
-    faelle = [z for z in map(json.loads, open(os.path.join(D, "faelle.jsonl"), encoding="utf-8")) if not nur or str(z["id"]) in nur]
+    faelle = [z for z in map(json.loads, open(os.environ.get("FAELLE") or os.path.join(D, "faelle.jsonl"), encoding="utf-8")) if not nur or str(z["id"]) in nur]
 
     def sicher(x):
         with open(os.path.join(D, "sicherung.jsonl"), "a", encoding="utf-8") as fh:
