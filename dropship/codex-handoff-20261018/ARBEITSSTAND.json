@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 545,
-  "updatedAt": "2026-12-28T18:10:38Z",
+  "revision": 546,
+  "updatedAt": "2026-12-28T21:33:35Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -105020,5 +105020,58 @@
     "workflowChanges": false,
     "logCommit": "cfa2aaff72647a3b87d2ac21b2f0b3f2634ebd11",
     "notesCommit": "5be7d9827befc36615184e60e947954c276e805f"
+  },
+  "addendum546": {
+    "run": "R546",
+    "at": "2026-12-28T21:33:35Z",
+    "scope": "Manueller Inhaberauftrag zu #1073, Koordination und Gegenprüfung",
+    "shop": "94368563585 luxestyle.ch CHF Europe/Zurich",
+    "KAUFZIEL_20261226": {
+      "status": "ERREICHT",
+      "stop": true,
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "lastVerifiedThrough": "2026-12-28T21:12:03Z",
+      "source": "Shopify #1073, chronologisch ab Start bis zum Treffer einschliesslich. Genau ein Ergebnis, keine Folgeseite.",
+      "order": "#1073",
+      "createdAt": "2026-12-28T21:12:03Z",
+      "amountCHF": "42.80",
+      "financialStatus": "PAID",
+      "test": false,
+      "cancelledAt": null,
+      "refundedCHF": "0.00",
+      "transaction": {
+        "kind": "SALE",
+        "status": "SUCCESS",
+        "processedAt": "2026-12-28T21:10:51Z",
+        "test": false,
+        "amountCHF": "42.80"
+      },
+      "attribution": null,
+      "next": "Nur diese Wache beendet. Treffer nicht erneut melden. Kein neuer Start."
+    },
+    "LX1073": {
+      "variant": "67879879737735",
+      "sku": "CJYD328677804DW",
+      "quantity": 1,
+      "selection": "10 Teile",
+      "coordinator": "Claude",
+      "ownerRequest": "1073 bestellung gekommen anlegen bezahlen",
+      "handoff": "https://docs.google.com/document/d/1jnoHq0KpyCSuoMrGxXHyvoguqZBtLrokzGMvcv_9qZ4/edit?usp=drivesdk",
+      "closure": "https://docs.google.com/document/d/1RznmcBKrnIbGcSDt8pPvZdq0T4xXvr6ctUzfqQnXoTE/edit?usp=drivesdk",
+      "ordered": "https://github.com/allengchour-glitch/aban-news-landing/blob/19822eaba5d4eeeb77546794655ad667d8e1114e/dropship/_cj_orders_done.txt#L42",
+      "payment": "https://github.com/allengchour-glitch/aban-news-landing/blob/19822eaba5d4eeeb77546794655ad667d8e1114e/dropship/_cj_autozahlung.tsv#L5-L6",
+      "amountUSD": "25.25",
+      "paidAt": "2026-12-28T21:29:42Z",
+      "attempts": 1,
+      "confirmed": "bezahlt",
+      "cjStatus": "UNSHIPPED",
+      "shopifyFulfillment": "UNFULFILLED",
+      "next": "Bestehender Versandabgleich. Keine erneute Anlage oder Zahlung."
+    },
+    "ownAction": "Shopify gelesen, Auftrag weitergegeben, bestehende CJ-Automatik anhand beider Protokolle gegengeprüft. Keine eigene Zahlung.",
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
   }
 }
