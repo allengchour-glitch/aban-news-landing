@@ -78,7 +78,43 @@ ERK = [
     ("Grösse", re.compile(r"^us ?(?:gr\.? ?|size ?)?(\d{1,2}(?:[.,]5)?)$", re.I), None),
     ("Grösse", re.compile(rf"^(?:innenlänge ?)?({Z}) ?(cm|mm|m|zoll)$", re.I), None),
     ("Menge", re.compile(r"^(\d{1,3}) ?(stück|stk\.?|pcs?|paar|er[- ]?(?:set|pack))$", re.I), None),
+    ("Grösse", re.compile(rf"^({KLEID})–({KLEID})$", re.I), None),
+    ("Grösse", re.compile(r"^(\d{2,3}(?:/\d{2,3})?) ?([A-H]{1,2})$"), None),                                                   # Körbchen «34B», «75C»
+    ("Grösse", re.compile(r"^us ?(?:gr\.? ?|size ?|grösse ?)?(\d{1,2}) ?w$", re.I), None),
+    ("Grösse", re.compile(r"^(\d)\u2011Sitzer$"), None),
+    ("Speicher", re.compile(r"^(\d{1,4}) ?(gb|tb)$", re.I), None),
+    ("Inhalt", re.compile(rf"^({Z}) ?(ml|l|liter)$", re.I), None),
 ]
+
+
+BUCH = r"(?:[2-9]x[sl]|x{0,4}[sl]|m)"
+BUSEN = re.compile(r"\bbh\b|bustier|korsett|corsage|bikini|badeanzug|dessous|büsten|bralette|bodysuit|sport-?bh", re.I)
+SITZWARE = re.compile(r"sofa|sessel|couch|sitzer|überwurf|husse|überzug", re.I)
+SITZE = {"ein": 1, "einzel": 1, "zwei": 2, "zweier": 2, "doppel": 2, "drei": 3, "dreier": 3, "vier": 4, "vierer": 4}
+
+
+def _nah(a, b, bis, form):
+    return form if 0 < int(b) - int(a) <= bis else None
+
+
+def vorform(w, titel=""):
+    """Lieferanten-Schreibweisen der Grösse in die übliche Form («US65CN37» → «37», «165 M» → «M», «0to3» → «0–3 M», «Zweier-Sitzer» → «2-Sitzer»)."""
+    kind = bool(KIND.search(titel or "")); t = w
+    t = re.sub(r"(?i)(?<![a-z])us ?\d{1,3} ?(?:cn|eur?) ?([2-5]\d)(?!\d)", r"\1", t)
+    t = re.sub(rf"(?i)(?<![\w.,])(?:1[4-9]\d|20\d) ({BUCH})(?![a-z0-9])", lambda m: m[1].upper(), t)
+    t = re.sub(rf"(?i)(?<![\w.,])(?:\d{{2,3}}) (?:oder|or) ({BUCH})(?![a-z0-9])", lambda m: m[1].upper(), t)
+    t = re.sub(rf"(?i)(?<![\w.,])({BUCH}) ?(?:to|bis) ?({BUCH})(?![a-z0-9])", lambda m: f"{m[1].upper()}–{m[2].upper()}", t)
+    if kind:
+        t = re.sub(r"(?i)(?<![\w.,])(?:x{1,2}s|xl|[sml])(?=\d{1,2} \d{1,2} ?m\b)", "", t)                                      # «XS0 6M»
+        t = re.sub(r"(?i)(?<![\w.,])(\d{1,2}) ?(?:to|or|oder|bis|/) ?(\d{1,2}) ?(m|y|t)(?![a-zäöü])", lambda m: _nah(m[1], m[2], 12, f"{m[1]}–{m[2]} {m[3]}") or m[0], t)
+        t = re.sub(r"(?i)(?<![\w.,])(\d{1,2})(?:to|or)(\d{1,2})(?!\w)", lambda m: _nah(m[1], m[2], 6, f"{m[1]}–{m[2]} M") or m[0], t)
+        if SCHUHWARE.search(titel or ""):
+            t = re.sub(r"(?i)(?<![a-zäöü])gr\.? ?(1[1-9]\d|2[0-4]\d)(?!\d)", lambda m: f"Innenlänge {int(m[1]) / 10:g} cm", t)
+    t = re.sub(r"(?i)(?<![\w.,])([1-5]\d) ?(?:oder|or) ?([1-5]\d)(?![\w.,]\d|\w)", lambda m: _nah(m[1], m[2], 2, f"{m[1]}–{m[2]}") or m[0], t)
+    t = re.sub(r"(?i)\bgrösse ([1-4]\d)([1-4]\d)(?!\d)", lambda m: _nah(m[1], m[2], 2, f"{m[1]}–{m[2]}") or m[0], t)
+    if SITZWARE.search(titel or ""):
+        t = re.sub(r"(?i)(?<![\wäöü])(einzel|ein|zweier|zwei|dreier|drei|vierer|vier|doppel|[1-6])[- ]?(?:sitzer|sitzplätze|sitze?|personen|person)(?![a-zäöü])", lambda m: f"{SITZE.get(m[1].lower(), m[1])}\u2011Sitzer", t)   # geschützter Bindestrich, damit «2-Sitzer» ganz bleibt
+    return t
 
 
 def _hand():
@@ -112,6 +148,18 @@ def erkenne(teil, kind=True):
             return feld, "laenge", ("Innenlänge " if t.lower().startswith("innen") else "") + m[1].replace(",", ".") + " " + ("Zoll" if m[2].lower() == "zoll" else m[2].lower())
         if k == 8:
             e = m[2].lower(); return feld, "menge", m[1] + (" Paar" if e == "paar" else "er-Set" if e.startswith("er") else " Stück")
+        if k == 9:
+            return feld, "kleid", f"{m[1].upper()}–{m[2].upper()}"
+        if k == 10:
+            return feld, "korb", m[1] + m[2]
+        if k == 11:
+            return feld, "us", f"US {m[1]}W"
+        if k == 12:
+            return feld, "sitze", m[1] + "-Sitzer"
+        if k == 13:
+            return feld, "speicher", f"{m[1]} {m[2].upper()}"
+        if k == 14:
+            return feld, "inhalt", f"{m[1].replace(',', '.')} {'ml' if m[2].lower() == 'ml' else 'l'}"
         return feld, ("geraet", "mass", "alter")[k], form(m)
     return None
 
@@ -316,13 +364,13 @@ def plan(titel, name, werte):
         p = plan_person(titel, name, werte)
         if p:
             return p
-    kind = bool(KIND.search(titel or "")); T = {w: teile(w) for w in werte}
+    kind = bool(KIND.search(titel or "")); T = {w: teile(vorform(w, titel)) for w in werte}
     if sum(len(t) >= 3 for t in T.values()) < 0.9 * len(werte):
         return None
-    rang = {"geraet": 0, "schuh": 1, "kleid": 1, "alter": 1, "us": 1, "wort": 2, "mass": 2, "laenge": 3, "menge": 4}
+    rang = {"geraet": 0, "schuh": 1, "kleid": 1, "alter": 1, "us": 1, "wort": 2, "mass": 2, "laenge": 3, "menge": 4, "korb": 1, "sitze": 1, "speicher": 2, "inhalt": 3}
     zu, klassen, unklar, nah = {}, collections.Counter(), [], {}
     for w, t in T.items():
-        tr = [(i, e) for i, e in ((i, erkenne(t[i], kind)) for i in range(0, len(t), 2)) if e]
+        tr = [(i, e) for i, e in ((i, erkenne(t[i], kind)) for i in range(0, len(t), 2)) if e and (e[1] != "korb" or BUSEN.search(titel or ""))]
         if len(t) < 3 or not tr:
             unklar.append(w); continue
         tr.sort(key=lambda x: (rang[x[1][1]], -x[0]))                                        # die Schuhgrösse geht vor Absatzhöhe und Menge
@@ -412,7 +460,7 @@ def plan(titel, name, werte):
     return {"sicher": not grund, "grund": "; ".join(grund), "felder": felder, "zu": neu}
 
 
-ORDNEN = ("Grösse", "Länge", "Menge", "Absatzhöhe", "Dicke", "Durchmesser", "Breite", "Inhalt", "Sehstärke", "Speicherkarte")
+ORDNEN = ("Grösse", "Länge", "Menge", "Absatzhöhe", "Dicke", "Durchmesser", "Breite", "Inhalt", "Sehstärke", "Speicherkarte", "Speicher")
 WFOLGE = ["Neugeboren", "Klein", "Mittel", "Gross", "Sehr gross", "Übergrösse", "Einheitsgrösse"]
 KFOLGE = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "2XL", "XXXL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL"]
 
@@ -425,6 +473,8 @@ def rangfolge(w):
     z = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", w)]
     if "Jahr" in w:
         z = [x * 12 for x in z]
+    if re.search(r"\d (?:TB|l)$", w):
+        z = [x * 1000 for x in z]
     if re.search(r"\d cm$", w):
         return (1, 1, *(z[:1] or [1e9]), w) if len(z) < 2 else (1, 1, z[0] + z[1] / 1000, w)  # Zentimeter hinter Monate und Jahre
     return (1, 0, *(z[:1] or [1e9]), w) if len(z) < 2 else (1, 0, z[0] + z[1] / 1000, w)
@@ -709,6 +759,16 @@ def selbsttest():
     p = lesen(L.gql, G + "1"); ok("echtes zweites Feld wird nie überschrieben", schreiben(L.gql, p, next(o for o in p["options"] if o["name"] == "Farbe"), plan("Schuhe", "Farbe", W), [].append), "Feldname gibt es schon")
     ok("Handangabe wählt das Feld", (feld_waehlen(p), feld_waehlen(p, {"feld": "Farbe"})["name"]), (None, "Farbe"))
     D = alt_d
+    for a, t, b in (("Schwarz-US6CN36", "Schuhe", "Schwarz-36"), ("Schwarz-US65CN37", "Schuhe", "Schwarz-37"), ("Blau-165 M", "Pullover", "Blau-M"), ("Schwarz-105 oder 2XL", "Cardigan", "Schwarz-2XL"), ("Latte-XStoS", "Leggings", "Latte-XS–S"),
+                    ("Rot-0to3", "Baby-Overall", "Rot-0–3 M"), ("Rot-0to3", "Schal", "Rot-0to3"), ("Beige-XS0 6M", "Baby-Set", "Beige-0 6M"), ("Weiss-9 To 12m", "Babyanzug", "Weiss-9–12 m"), ("Pink-Gr. 150", "Kinder-Stiefel", "Pink-Innenlänge 15 cm"),
+                    ("Beige, 24 oder 25", "Sandalen", "Beige, 24–25"), ("Rosa, Grösse 2829", "Laufschuhe", "Rosa, 28–29"), ("Karo, Zweier-Sitzer", "Sofabezug", "Karo, 2\u2011Sitzer"), ("Grau, 3 Personen", "Sofaüberzug", "Grau, 3\u2011Sitzer"), ("Grün, 3 Personen", "Zelt", "Grün, 3 Personen"),
+                    ("Weiss, 24 oder 38", "Sandalen", "Weiss, 24 oder 38")):
+        ok("Vorform " + a, vorform(a, t), b)
+    z = plan("Sofaüberzug aus Maisvlies", "Farbe", [f"{c}, {n} Personen" for c in ("Rot", "Blau") for n in (2, 3)]); ok("Sitzer", (z["sicher"], z["felder"][1]), (True, ("Grösse", ["2-Sitzer", "3-Sitzer"])))
+    z = plan("Korsett-Top", "Farbe", [f"{c}-{n}" for c in ("Rot", "Blau") for n in ("34B", "36B")]); ok("Körbchen", (z["sicher"], z["felder"][1]), (True, ("Grösse", ["34B", "36B"])))
+    ok("Körbchen nur bei Wäsche", plan("Lampe", "Farbe", [f"{c}-{n}" for c in ("Rot", "Blau") for n in ("34B", "36B")]), None)
+    z = plan("USB-Stick", "Farbe", [f"{c}-{n}" for c in ("Rot", "Blau") for n in ("512 GB", "1 TB", "64GB")]); ok("Speicher", (z["sicher"], z["felder"][1]), (True, ("Speicher", ["64 GB", "512 GB", "1 TB"])))
+    z = plan("Trinkflasche", "Farbe", [f"{c}, {n}" for c in ("Rot", "Blau") for n in ("500ml", "1L")]); ok("Inhalt", z["felder"][1], ("Inhalt", ["500 ml", "1 l"]))
     print("AUSWAHL-TRENNEN Selbsttest:", f"OK ({N[0]})" if not F else "FEHLER\n  " + "\n  ".join(F))
     return 1 if F else 0
 
