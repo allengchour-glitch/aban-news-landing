@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="stapel-turm" lang="de">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -56,9 +56,10 @@
   .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d97a1e}
   .big{font-size:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.15))}
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=2812"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 </head>
 <body>
   <div class="top">
@@ -250,6 +251,12 @@
     /* Glanzkante oben */
     ctx.fillStyle="rgba(255,255,255,.4)";
     roundRect(x+4,y+3,Math.max(6,w-8),4,2); ctx.fill();
+    // Fensterband des Turms. Das Muster bleibt beim Stapeln fest am Stockwerk.
+    if(h>15)for(var k=7;k<w-9;k+=11){
+      ctx.fillStyle="#18234494";ctx.fillRect(x+k,y+8,7,h-14);
+      ctx.fillStyle=(k+i*3)%7<4?"#ffe399":"#8fcee4";
+      ctx.fillRect(x+k+1,y+9,5,h-16);
+    }
     /* dunkle Kante unten */
     ctx.fillStyle="rgba(0,0,0,.12)";
     roundRect(x+3,y+h-8,Math.max(6,w-6),4,2); ctx.fill();
@@ -282,8 +289,8 @@
     for(var layer=0;layer<2;layer++){
       for(var house=0;house<15;house++){
         var left=house*W/14-layer*8, roof=H*(.64+layer*.12+.15*Math.sin(house*13.7+layer));
-        ctx.fillStyle=layer?"#5378a463":"#92b3ce8c";ctx.fillRect(left,roof,W/14+1,H-roof);
-        ctx.fillStyle="#fff6c999";
+        ctx.fillStyle=layer?"#323362ac":"#6e578c8c";ctx.fillRect(left,roof,W/14+1,H-roof);
+        ctx.fillStyle="#fff2baed";
         for(var row=0;row<4;row++)ctx.fillRect(left+4,roof+7+row*9,Math.max(2,W/42),4);
       }
     }

@@ -1,0 +1,137 @@
+html[data-bild="auto-rennen"]{--panorama:url("/assets/minispiele-mix/auto-rennen.svg");--tinte:#241e50;--glanz:#ffd79b}
+html[data-bild="ballon-pump"]{--panorama:url("/assets/minispiele-mix/ballon-pump.svg");--tinte:#194880;--glanz:#ffe8c1}
+html[data-bild="drei-gewinnt"]{--panorama:url("/assets/minispiele-mix/drei-gewinnt.svg");--tinte:#245062;--glanz:#f7cb91}
+html[data-bild="elfmeter"]{--panorama:url("/assets/minispiele-mix/elfmeter.svg");--tinte:#134362;--glanz:#fff6c8}
+html[data-bild="farb-klick"]{--panorama:url("/assets/minispiele-mix/farb-klick.svg");--tinte:#352e70;--glanz:#ffdd7c}
+html[data-bild="hoch-tief"]{--panorama:url("/assets/minispiele-mix/hoch-tief.svg");--tinte:#713634;--glanz:#f4bb78}
+html[data-bild="mathe-duell"]{--panorama:url("/assets/minispiele-mix/mathe-duell.svg");--tinte:#173663;--glanz:#f7e89d}
+html[data-bild="maulwurf"]{--panorama:url("/assets/minispiele-mix/maulwurf.svg");--tinte:#184a40;--glanz:#ffeeaf}
+html[data-bild="memory"]{--panorama:url("/assets/minispiele-mix/memory.svg");--tinte:#3b3265;--glanz:#ffd9ac}
+html[data-bild="pong"]{--panorama:url("/assets/minispiele-mix/pong.svg");--tinte:#101834;--glanz:#f98480}
+html[data-bild="punkte-jagd"]{--panorama:url("/assets/minispiele-mix/punkte-jagd.svg");--tinte:#211445;--glanz:#f580a5}
+html[data-bild="quiz-buzzer"]{--panorama:url("/assets/minispiele-mix/quiz-buzzer.svg");--tinte:#3f326b;--glanz:#e4caff}
+html[data-bild="reaktions-duell"]{--panorama:url("/assets/minispiele-mix/reaktions-duell.svg");--tinte:#112e44;--glanz:#5fdfbf}
+html[data-bild="schere-stein-papier"]{--panorama:url("/assets/minispiele-mix/schere-stein-papier.svg");--tinte:#52305a;--glanz:#ffba94}
+html[data-bild="schlange-duell"]{--panorama:url("/assets/minispiele-mix/schlange-duell.svg");--tinte:#143947;--glanz:#fbe39b}
+html[data-bild="simon"]{--panorama:url("/assets/minispiele-mix/simon.svg");--tinte:#423169;--glanz:#f9c4dd}
+html[data-bild="stapel-turm"]{--panorama:url("/assets/minispiele-mix/stapel-turm.svg");--tinte:#323061;--glanz:#f5a183}
+html[data-bild="tap-duell"]{--panorama:url("/assets/minispiele-mix/tap-duell.svg");--tinte:#251949;--glanz:#f9789e}
+html[data-bild="tauziehen"]{--panorama:url("/assets/minispiele-mix/tauziehen.svg");--tinte:#51294c;--glanz:#ffc083}
+html[data-bild="vier-gewinnt"]{--panorama:url("/assets/minispiele-mix/vier-gewinnt.svg");--tinte:#145170;--glanz:#f7d288}
+/* Panorama und Materialfarben bleiben an den jeweiligen Spielort gebunden. */
+html[data-bild] body{background:linear-gradient(#fff6 0%,transparent 30%,transparent 75%,#13234424),var(--panorama) center/cover no-repeat,#e2effb;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+html[data-bild] body :is(.scorebar .sc,.scard,.pcard,.scores>.score,.scores>.sc){background:linear-gradient(#fff,#fffaf0);box-shadow:0 4px 0 #10204527,0 7px 14px #15224019;border-radius:18px}
+html[data-bild] body :is(.scores,.scorebar,.scoreboard,.status,.turn){font-variant-numeric:tabular-nums}
+html[data-bild] body :is(.scard,.pcard,.scores>.score,.scores>.sc,.scorebar .sc) :is(.name,.pname,.who,.lbl,.n){font-weight:850}
+html[data-bild] :is(.topbar .title,.wrap>h1,body>h1,.top>h1){color:var(--tinte);letter-spacing:-.04em;text-shadow:0 1px 1px #ffffffe6;text-wrap:balance}
+html[data-bild] :is(#ovStart,#startScreen,#startOv,#startOverlay,#startO,#start):has(>.card),
+html[data-bild=auto-rennen] #overlay{background:var(--panorama) center/cover no-repeat var(--tinte);backdrop-filter:none;-webkit-backdrop-filter:none;overflow-y:auto;overscroll-behavior:contain}
+html[data-bild] :is(#ovStart,#startScreen,#startOv,#startOverlay,#startO,#start)>.card{
+ background:linear-gradient(158deg,#fffcf3,#fff 40%,#f6faff);
+ box-shadow:inset 0 0 0 2px #fff,0 6px 0 #12234038,0 16px 46px #08183652;
+ border-radius:28px;border:1px solid #fff;color:var(--tinte);text-wrap:pretty}
+html[data-bild] .card>svg{background:radial-gradient(ellipse closest-side,var(--glanz),transparent);filter:drop-shadow(0 4px 1px #19234322)}
+html[data-bild] .card>h1{color:var(--tinte);font-weight:900;letter-spacing:-.045em;text-shadow:none;line-height:1.1}
+html[data-bild] .card>p{color:#33455d;line-height:1.4}
+html[data-bild] :is(#startBtn,#btnStart,#ovBtn){background:linear-gradient(#fff292,#ffc24c);color:#44260c;text-shadow:none;border:2px solid #ffed9c;box-shadow:0 4px 0 #bd651d,0 7px 12px #5d413930;letter-spacing:-.02em;font-weight:900;border-radius:17px}
+html[data-bild] :is(#startBtn,#btnStart,#ovBtn):active{translate:0 3px;box-shadow:0 1px 0 #bc601c}
+html[data-bild] button:focus-visible{outline:3px solid #00b8b0;outline-offset:3px}
+html[data-bild] #aban-recht{opacity:.86!important;background:#132542db!important;color:white!important;border-radius:8px}
+html[data-bild] :is(#scP1,#scP2,.scorebar .sc,.pcard,.scard,.scores>.sc,.scores>.score){color:#17263e}
+html[data-bild=auto-rennen] :is(#ovTitle,.title),html[data-bild=pong] .title,html[data-bild=tauziehen] body>h1{color:#fff!important;text-shadow:0 2px 3px #271d42}
+html[data-bild=auto-rennen] #ovText{color:#17263e;background:#fff9ee;border:2px solid white;box-shadow:0 5px 0 #26194333}
+html[data-bild=pong] #ov{background:radial-gradient(ellipse at 50% 0,#42386dba,transparent 70%),#11152beb}
+html[data-bild=pong] #ov h2{letter-spacing:-.04em;color:#ffdf8e}
+html[data-bild=pong] .stagewrap{box-shadow:0 0 0 3px #a8d9ff59,0 10px 28px #100f2c70;border-radius:18px}
+html[data-bild=vier-gewinnt] #board{background:linear-gradient(140deg,#347bf1,#1e459f 90%);box-shadow:inset 0 2px 0 #a3d8ff,0 7px 0 #112f67,0 12px 16px #102b604d}
+html[data-bild=vier-gewinnt] .hint,html[data-bild=hoch-tief] .round,html[data-bild=drei-gewinnt] .sub,html[data-bild=quiz-buzzer] .sub{color:#172942;text-shadow:0 1px 2px white}
+html[data-bild=drei-gewinnt] #board{box-shadow:0 6px 0 #142038,0 16px 26px #23375052,inset 0 2px #8ba7bf}
+html[data-bild=memory] #board .front{background:radial-gradient(circle,#172859 26%,transparent 27%),repeating-linear-gradient(45deg,transparent 0 6px,#fcd0782e 6px 7px),linear-gradient(125deg,#564996,#241a4b);box-shadow:inset 0 0 0 2px #ffe8b0,inset 0 0 0 5px #3c2a5a,0 3px 0 #382955}
+html[data-bild=hoch-tief] #nextCard.back{background:repeating-linear-gradient(45deg,#fff1 0 3px,transparent 3px 8px),linear-gradient(120deg,#bf5147,#692e40);box-shadow:inset 0 0 0 5px #f9e6bd,0 5px 0 #69343a48}
+html[data-bild=simon] #board .pad{border-radius:36% 18%;box-shadow:inset 0 4px 3px #fff9,inset 0 -8px 6px #230a4b35,0 7px 0 #31204488}
+html[data-bild=simon] #board .pad.lit{filter:brightness(1.4);box-shadow:0 0 18px #fff,inset 0 0 0 6px #fff}
+html[data-bild=stapel-turm] canvas#cv{background:linear-gradient(#789ddf,#ffc28e 58%,#cb7994);border-radius:22px}
+html[data-bild=elfmeter] canvas{box-shadow:0 5px 0 #1b6857,0 12px 24px #17496840}
+html[data-bild=quiz-buzzer] #question{font-weight:850;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+html[data-bild=maulwurf] .grid{background:radial-gradient(#63964b42 1px,transparent 2px) 0 0/15px 13px,linear-gradient(#c7e778,#79af46);border-radius:22px;box-shadow:inset 0 3px 0 #edffad,0 4px 0 #558641}
+html[data-bild=schere-stein-papier] .player,html[data-bild=ballon-pump] .half,html[data-bild=mathe-duell] .half,html[data-bild=tap-duell] .half,html[data-bild=punkte-jagd] .field,html[data-bild=farb-klick] .haelfte,html[data-bild=tauziehen] .pad{
+ background-image:radial-gradient(ellipse at 50% 25%,#fff5,transparent 75%),repeating-linear-gradient(120deg,#fff1 0 2px,transparent 2px 14px);box-shadow:inset 0 0 0 3px #ffffff52,inset 0 -12px 46px #1b174815}
+html[data-bild=reaktions-duell] #arena .pane.go{box-shadow:inset 0 0 0 7px #fff,inset 0 0 66px #fcfe9377}
+html[data-bild=schlange-duell] #board{background:#143b44;box-shadow:0 0 0 3px #befff2,0 8px 0 #102f40}
+@media(prefers-reduced-motion:no-preference){
+ html[data-bild] :is(#start,#startScreen,#startOverlay,#ovStart,#startO,#startOv)>.card>svg{animation:auftakt .55s cubic-bezier(.2,.85,.25,1.28) both}
+ @keyframes auftakt{from{transform:translateY(-12px) rotate(-9deg) scale(.8)}to{transform:none}}
+}
+html[data-bild=ballon-pump] .half :is(.who,.score,.filltxt){color:#15365d;text-shadow:0 1px #fffb}
+html[data-bild=ballon-pump] .half.top :is(.who,.score,.filltxt){color:#752638}
+html[data-bild=auto-rennen] #msg{background:#172340;color:#fff8dc;border-radius:8px}
+/* Trainingshalle */
+#einzeln .card{background:linear-gradient(#0f11243d,#0f1124ed 77%),var(--motiv) center 55%/cover;text-shadow:0 2px 5px #000}
+#einzeln .card span:last-child{color:#e1e4ff}
+html[data-bild] #aban-recht a{color:#fff;text-shadow:0 1px 2px #000;background:#0f1b37d9;padding:2px 4px;border-radius:4px}
+#einzeln .card[href="arena.html"]{--motiv:url("/assets/minispiele-mix/arena.svg")}
+#einzeln .card[href="auto-rennen.html"]{--motiv:url("/assets/minispiele-mix/auto-rennen.svg")}
+#einzeln .card[href="ballon-pump.html"]{--motiv:url("/assets/minispiele-mix/ballon-pump.svg")}
+#einzeln .card[href="drei-gewinnt.html"]{--motiv:url("/assets/minispiele-mix/drei-gewinnt.svg")}
+#einzeln .card[href="elfmeter.html"]{--motiv:url("/assets/minispiele-mix/elfmeter.svg")}
+#einzeln .card[href="farb-klick.html"]{--motiv:url("/assets/minispiele-mix/farb-klick.svg")}
+#einzeln .card[href="hoch-tief.html"]{--motiv:url("/assets/minispiele-mix/hoch-tief.svg")}
+#einzeln .card[href="mathe-duell.html"]{--motiv:url("/assets/minispiele-mix/mathe-duell.svg")}
+#einzeln .card[href="maulwurf.html"]{--motiv:url("/assets/minispiele-mix/maulwurf.svg")}
+#einzeln .card[href="memory.html"]{--motiv:url("/assets/minispiele-mix/memory.svg")}
+#einzeln .card[href="pong.html"]{--motiv:url("/assets/minispiele-mix/pong.svg")}
+#einzeln .card[href="punkte-jagd.html"]{--motiv:url("/assets/minispiele-mix/punkte-jagd.svg")}
+#einzeln .card[href="quiz-buzzer.html"]{--motiv:url("/assets/minispiele-mix/quiz-buzzer.svg")}
+#einzeln .card[href="reaktions-duell.html"]{--motiv:url("/assets/minispiele-mix/reaktions-duell.svg")}
+#einzeln .card[href="schere-stein-papier.html"]{--motiv:url("/assets/minispiele-mix/schere-stein-papier.svg")}
+#einzeln .card[href="schlange-duell.html"]{--motiv:url("/assets/minispiele-mix/schlange-duell.svg")}
+#einzeln .card[href="simon.html"]{--motiv:url("/assets/minispiele-mix/simon.svg")}
+#einzeln .card[href="stapel-turm.html"]{--motiv:url("/assets/minispiele-mix/stapel-turm.svg")}
+#einzeln .card[href="tap-duell.html"]{--motiv:url("/assets/minispiele-mix/tap-duell.svg")}
+#einzeln .card[href="tauziehen.html"]{--motiv:url("/assets/minispiele-mix/tauziehen.svg")}
+#einzeln .card[href="vier-gewinnt.html"]{--motiv:url("/assets/minispiele-mix/vier-gewinnt.svg")}
+
+/* Material und Licht reagieren direkt auf den Spielzustand. */
+html[data-bild=ballon-pump] .balloon{filter:drop-shadow(-4px 6px 4px #50245140) drop-shadow(0 0 10px #fffab7)}
+html[data-bild=ballon-pump] .fillbar>i{box-shadow:inset 0 3px 2px #fff8,inset 0 -3px 3px #7d201f45}
+html[data-bild=ballon-pump] .half:has(.pumpbtn:active) .balloon{filter:drop-shadow(0 0 16px #fff)}
+html[data-bild=drei-gewinnt] #board .cell{background-image:linear-gradient(155deg,#fff9,transparent 55%,#5c7cab24);box-shadow:inset 0 -5px 0 #15355822,0 4px 7px #1232574a}
+html[data-bild=drei-gewinnt] #board .cell.x{background-color:#ffe3da;text-shadow:0 3px #bf432545}
+html[data-bild=drei-gewinnt] #board .cell.o{background-color:#d9f2ff;text-shadow:0 3px #0b5c9645}
+html[data-bild=drei-gewinnt] #board .cell.win{background:#ffe78c;box-shadow:inset 0 0 0 4px #fff3b5,0 0 16px #fda928}
+html[data-bild=farb-klick] .knoepfe .fbtn{background-image:linear-gradient(120deg,transparent 35%,#fff2 36% 42%,transparent 43%),linear-gradient(#fff2,transparent 45%,#0001);box-shadow:inset 0 3px 1px #fff9,inset 0 -5px 1px #24163338,0 4px 5px #38255433}
+html[data-bild=farb-klick] .haelfte.aktiv .zielwort{box-shadow:0 0 0 3px #fff8,0 5px 12px #3a226b33}
+html[data-bild=hoch-tief] .cardrow .card:not(.back){background:radial-gradient(#ad7b3d16 .8px,transparent 1px) 0 0/5px 5px,linear-gradient(135deg,#fff,#ffefd2);box-shadow:inset 0 0 0 4px #fffcf7,inset 0 0 0 6px #ad763c5c,0 6px 0 #82543960,0 10px 18px #59363133}
+html[data-bild=hoch-tief] .cardrow .mid{filter:drop-shadow(0 3px 1px #75442d33)}
+html[data-bild=mathe-duell] .half .question{background:repeating-linear-gradient(transparent 0 17px,#4c8cd319 17px 18px),#fffdf4;border-radius:12px;box-shadow:0 3px 0 #1c436533,inset 4px 0 #f18970}
+html[data-bild=mathe-duell] .answers .ans.right{box-shadow:0 0 0 4px #116245,inset 0 0 0 3px white}
+html[data-bild=mathe-duell] .answers .ans.wrong{box-shadow:0 0 0 4px #9a303a,inset 0 0 0 3px white}
+html[data-bild=maulwurf] .grid .hole.up{box-shadow:inset 0 9px 14px #2c1d10,0 3px 0 #ffdf6b,0 0 14px #fff67a}
+html[data-bild=maulwurf] .grid .hole.bonk{background-image:repeating-conic-gradient(#ffba38 0deg 16deg,#fff7ae 17deg 30deg)}
+html[data-bild=memory] #board .card.matched .back-face{background:linear-gradient(150deg,#fbffd5,#a8f3ca);box-shadow:inset 0 0 0 3px #268954,inset 0 0 0 5px #fff9cd,0 4px 10px #14433350}
+html[data-bild=memory] #board .card.flipped:not(.matched) .back-face{box-shadow:inset 0 0 0 3px #ffd165,0 0 14px #ffd574}
+html[data-bild=punkte-jagd] .field .star::after{content:"";pointer-events:none;position:absolute;inset:-7%;border-radius:50%;background:repeating-conic-gradient(#fff9 0deg 3deg,transparent 3deg 36deg);mask:radial-gradient(transparent 49%,black 52% 63%,transparent 65%)}
+html[data-bild=quiz-buzzer] #buzzers .buzzer{box-shadow:inset 0 3px 0 #fff9,inset 0 -6px #1d183a38,0 6px 8px #17112b42}
+html[data-bild=quiz-buzzer] .scores .active{outline:3px solid #ffcf63;box-shadow:0 0 16px #ffdd74}
+html[data-bild=quiz-buzzer] #answers .ans.correct{box-shadow:inset 0 0 0 3px #0a6949,0 0 12px #69f9b8}
+html[data-bild=reaktions-duell] #arena .pane.armed{background-image:radial-gradient(ellipse at 50% 50%,#f5ffff,#b3cde3)!important}
+html[data-bild=reaktions-duell] #arena .pane.go{background-image:radial-gradient(#bcff87,#4cea79 43%,#19be58)!important}
+html[data-bild=reaktions-duell] .pane.win{background-image:repeating-conic-gradient(#fff2 0deg 10deg,transparent 10deg 20deg)!important}
+html[data-bild=schere-stein-papier] .choices .choice{background-image:linear-gradient(145deg,#fff8,transparent 56%,#de7b232e);border-radius:36% 36% 45% 45%;box-shadow:inset 0 -4px #94421933,0 4px 8px #5c272c30}
+html[data-bild=schere-stein-papier] .revealRow .bighand{filter:drop-shadow(0 6px 3px #582c664d)}
+html[data-bild=simon] #board .pad{background-image:radial-gradient(ellipse at 40% 24%,#fff7,transparent 43%),radial-gradient(transparent 49%,#23145738)}
+html[data-bild=simon] #board .pad.lit{background-image:radial-gradient(#fffe,#fff5 28%,transparent 62%);box-shadow:0 0 0 5px #201044,0 0 26px 7px #fff,inset 0 0 0 6px #fff}
+html[data-bild=tap-duell] .half .bar{background:repeating-linear-gradient(90deg,#384a662b 0 1px,transparent 1px 5%),#fffc;box-shadow:0 0 0 2px #19233b70,inset 0 3px 6px #20366035}
+html[data-bild=tap-duell] .half .bar>i{box-shadow:0 0 6px 2px #560e94a1}
+html[data-bild=tap-duell] .half.pulse .bar{box-shadow:0 0 0 4px #ffe570,0 0 14px white}
+html[data-bild=tauziehen] #track{background:repeating-linear-gradient(120deg,#7a431e 0 2px,#dda657 3px 6px,#ffe197 7px 9px,#b97834 10px 13px);box-shadow:inset 0 4px 4px #fff5,inset 0 -5px 4px #4e270970,0 4px 8px #552b2036}
+html[data-bild=tauziehen] #flag{filter:drop-shadow(0 2px 2px #472614aa)}
+html[data-bild=tauziehen] .pad.held .energy{box-shadow:0 0 0 3px #fff,0 0 12px #ffe874}
+#lobby .heroArt{background:radial-gradient(ellipse at 50% 62%,#ac7cff38,transparent 66%)}
+#stage .stageVisual{background:repeating-conic-gradient(#fff1 0deg 1deg,transparent 1deg 20deg),radial-gradient(ellipse,#923cce4d,transparent 71%)}
+@media(prefers-reduced-motion:no-preference){
+ html[data-bild=punkte-jagd] .star::after{animation:sternfunken .57s ease-out both}
+ html[data-bild=quiz-buzzer] .ans.correct,html[data-bild=mathe-duell] .ans.right,html[data-bild=drei-gewinnt] .cell.win{animation:leuchtsieg .38s ease-out}
+ @keyframes sternfunken{from{transform:scale(.74) rotate(-30deg);opacity:0}to{transform:scale(1.22);opacity:1}}
+ @keyframes leuchtsieg{50%{filter:brightness(1.18);scale:1.035}}
+}

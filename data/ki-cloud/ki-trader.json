@@ -1156,6 +1156,34 @@
     "btc": 49297.64453125,
     "eth": 1578.08056640625
    }
+  },
+  {
+   "stand": "2026-12-27",
+   "zeit": "2026-12-28T13:11:24+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1685,
+   "tokens_aus": 688,
+   "kosten_usd": 0.020922,
+   "stufe": "opus",
+   "eskaliert": {
+    "von": "claude-haiku-5-5",
+    "grund": "Haiku nur 0.35 sicher bei Bitcoin"
+   },
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Klarer Abwärtstrend: -41 % in 90 T., 11 % unter dem 50-Tage-Schnitt, 28 % unter dem 200-Tage-Schnitt. Seit dem Tief bei 43'989 hat sich der Kurs um rund 12 % erholt und hält sich bei 49'000–49'900. Dazu kommen Extremangst (16), MVRV 0,99 und neutrales Funding. Das spricht für eine kleine Long-Position mit Gegenbewegungs-Chance, aber nicht für mehr. Unverändert zu lassen spart die Gebühr.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.15,
+    "begruendung": "Relativ stärker als BTC: nur 3,6 % unter dem 50-Tage-Schnitt, 30 T. nur -5 %. Seit dem Tief bei 1'359 steigen die Tiefs an. MVRV 0,83 deutet auf Unterbewertung, Funding ist leicht negativ (Longs zahlen nichts). Der Haupttrend bleibt abwärts, daher bleibt die Position klein bei +0,15.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Beide Positionen bleiben unverändert, es fällt also keine Gebühr an. Der übergeordnete Bärenmarkt läuft weiter. Die kleinen Longs setzen nur auf die laufende Erholung bei Extremangst und MVRV unter 1. Kippt BTC unter rund 46'000 oder ETH unter rund 1'480, wird reduziert.",
+   "kurse": {
+    "btc": 49236.98828125,
+    "eth": 1577.5526123046875
+   }
   }
  ]
 }

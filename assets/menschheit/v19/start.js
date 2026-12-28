@@ -96,7 +96,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=745243a898dc',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -235,7 +235,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  if(alt)key=id()
  const haupt=stadtmenue({duo,zurueck,fehler,bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}})
  window.abSpiel=Object.assign(Object.create(duo),{
-  haupt,alt, datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js':'../v2/'+name,import.meta.url).href,
+  haupt,alt, datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=d20f08f0ec89':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   neueId:id,freispiel(key){tab('besuch',key);location.reload()},
   id:key,modus,titel,bank:bank(),laden:!modus&&!alt,zurueck,gesichert,fehler,
@@ -257,7 +257,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js',import.meta.url)
+ script.src=new URL('./welt.js?v=745243a898dc',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
@@ -274,6 +274,18 @@ async function start(){
  if(duo.gast){
   info('Dein Besuch beginnt, sobald die Stadt geöffnet ist.')
   return duo.besuch(()=>spielen(id(),duo.boot.mode))
+ }
+ // Nur der einladende Tab hat diesen Schlüssel. Nie eine vorhandene Welt freigeben.
+ if(location.hash==='#neue-stadt'){
+  history.replaceState(history.state,'',location.pathname+location.search)
+  const token=sessionStorage.getItem('arcadeNeueStadt')
+  sessionStorage.removeItem('arcadeNeueStadt')
+  if(/^[a-f0-9]{64}$/.test(token)){
+   konto=await wieder()
+   const key=id()
+   duo.raumFuer(key,token)
+   return spielen(key,'origin','Feuerhain')
+  }
  }
  const notiz=tab('hinweis')
  tab('hinweis',null)

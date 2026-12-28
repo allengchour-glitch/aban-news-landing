@@ -1,0 +1,66 @@
+/* Titelpanoramen. Farbe und Motiv folgen dem jeweiligen Spiel. */
+html[data-szene] :is(#start,#ov).edition{
+  background:radial-gradient(ellipse 80% 48% at 50% 0%,color-mix(in srgb,var(--accent) 23%,transparent),transparent),var(--paper);
+}
+html[data-szene] :is(#start,#ov).edition>h1{
+  text-wrap:balance; text-shadow:0 3px 10px color-mix(in srgb,var(--accent) 20%,transparent);
+}
+html[data-szene] :is(#start,#ov).edition :is(#startBtn,#bSolo,#bCoop,#dCoopBtn):not(.hide){
+  box-shadow:inset 0 2px 0 #ffffff61,inset 0 -3px 0 #0002,0 6px 16px #05072133;
+}
+@media(max-width:859px) and (min-height:650px){
+  html[data-szene] :is(#start,#ov).edition::before{
+    height:clamp(164px,27svh,320px);
+    background:linear-gradient(transparent 66%,var(--paper)),radial-gradient(ellipse at 66% 28%,#fff3,transparent 42%),var(--scene) 62% center/cover no-repeat;
+  }
+  html:is([data-szene=neon-park],[data-szene=neon-dungeon]) #ov.edition::before{height:30svh}
+  html[data-szene=neon-wildnis] #ov.edition::before{height:18svh}
+}
+html[data-szene=neon-wildnis] #ov #startBtn{position:relative;bottom:auto}
+html[data-szene=neon-wildnis] #charPrev{border-color:#9ef4d166;box-shadow:0 0 24px #3efbb921,inset 0 -24px 38px #37d0ac24}
+@media(max-width:600px){
+  html[data-szene=neon-wildnis] #charPrev{width:108px;height:132px}
+  #menu .menu-art{background-position:73% center}
+  #menu .hero-description,#menu .hero-detail{text-shadow:0 2px 5px #071228,0 0 8px #071228}
+}
+/* Kantenlicht auf den primären Bedienelementen. */
+#menu #trainingBtn,#eingang nav .gold,#start .start-play #soloBtn,#menue #bWeiter,#menue .stapel button:first-child{
+  outline:1px solid #fff8;outline-offset:-5px;
+}
+#eingang nav .gold{
+  background-image:linear-gradient(114deg,#fff0 17%,#fff4 18% 23%,#fff0 24% 27%,#fff3 28% 30%,#fff0 31%),linear-gradient(170deg,#ffe19a,#f6bd48);
+}
+#eingang main h1{text-shadow:0 3px 0 #3b2b1d,0 6px 18px #0c201d,0 0 34px #ffdda866}
+#eingang nav button:not(.gold){box-shadow:inset 0 1px 0 #ffefc555,0 5px 14px #0003}
+#start .start-shell .start-play{background-image:radial-gradient(ellipse at 92% 0%,#ffcf8561,transparent 50%)}
+#start .start-house{filter:drop-shadow(0 12px 14px #65365830)}
+#menue #bOnline{outline:1px solid #adfaffaa;outline-offset:-5px}
+html[data-szene=neon-zusammen] #leiste{box-shadow:inset 0 -1px #a7f8e355,0 6px 22px #07181333}
+html[data-szene=rift-rush] #duel{box-shadow:0 8px 24px #0006}
+html[data-szene=neon-flug] #hud .crew{box-shadow:inset 0 1px #b7faff42,0 4px 18px #080c2138}
+/* Buchdruck, geprägte Spielsteine und Tasten. Bewertungsfarben bleiben erhalten. */
+html[data-szene^=wort] body{
+  background:radial-gradient(#8c662319 .8px,transparent 1px) 0 0/6px 6px,linear-gradient(100deg,#f6e8cb,#fffaf0 25% 74%,#f5e6c9);
+}
+html[data-szene^=wort] main h1{font-size:clamp(25px,6vw,37px);color:#253e40}
+html[data-szene^=wort] .stats{border-block:3px double #a5763f70;padding-block:10px}
+html[data-szene^=wort] .stats b{font-family:Georgia,serif;color:#19554f}
+#board .tile,#kb .key,.bridge .word,#guessform #guess{
+  box-shadow:0 3px 0 #88551f3b,0 5px 7px #6a481014,inset 0 2px #ffffff69;
+}
+#board .tile:not(.ok,.mid,.no){background:linear-gradient(#fffffe,#fff9eb)}
+#board .tile.filled:not(.ok,.mid,.no),#guessform #guess:focus{border-color:#236964}
+#kb .key:not(.ok,.mid,.no){background:linear-gradient(#f5f5ee,#d8dfdc);color:#203f43}
+#kb .key:active{transform:translateY(2px);box-shadow:none}
+.bridge #left,.bridge #right{background:linear-gradient(#285954,#163c3b);color:#fff9ea;border-color:#163c3b}
+.bridge .word.mid{background:linear-gradient(#ffe8a4,#ffd577);color:#503112}
+#guessform #go{background:linear-gradient(#bb6229,#904114);color:white}
+html:is([data-szene=nexus-wacht],[data-szene=prisma-rallye]) #menue .r-neu .figurwahl{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#menue .r-neu .figurwahl button{min-width:0;padding:6px 1px 8px;font-size:clamp(13px,4vw,18px)}
+#menue .r-neu .figurwahl .gesicht{width:min(100%,60px);height:auto;aspect-ratio:1}
+@media(max-width:600px){
+ #menue .r-neu.blatt{padding:12px 12px 18px;gap:10px;max-height:70%}
+ #menue .r-neu .b-kopf h2{font-size:clamp(22px,6vw,30px)}
+ #menue .r-neu .b-kopf{gap:10px}
+ #menue .r-neu .teilung button{padding-inline:3px}
+}

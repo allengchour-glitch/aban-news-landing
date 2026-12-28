@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-racer" lang="de">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -63,8 +63,11 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/prisma-racer.css?v=71ac9b805c7d">
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=2812"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=75d7836ac866"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
 </head>
 <body>
 <div id="wrap"></div>
@@ -132,7 +135,7 @@ var renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,IS_COARSE?1.4:2)); renderer.setSize(W,H);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;renderer.outputEncoding=THREE.sRGBEncoding;
 document.getElementById("wrap").appendChild(renderer.domElement);
-var scene=new THREE.Scene(); scene.background=new THREE.Color(0x04050d); scene.fog=new THREE.Fog(0x04050d,65,265);
+var scene=new THREE.Scene();window.AbanLicht?.(THREE,scene,"neon-racer"); scene.background=new THREE.Color(0x04050d); scene.fog=new THREE.Fog(0x04050d,65,265);
 var camera=new THREE.PerspectiveCamera(72,W/H,0.1,400);
 scene.add(new THREE.AmbientLight(0x4a5590,1.1));
 var sun=new THREE.DirectionalLight(0xffffff,0.7); sun.position.set(5,12,8); scene.add(sun);
@@ -247,7 +250,7 @@ var rimLight=new THREE.PointLight(0xff6ec7,0.55,16);scene.add(rimLight);
 
 // Strecken-Boden (Ribbon-Segmente) + Rail-Posten (werden je Frame neu positioniert)
 var N=50, SP=5.0, BACK=4; // vier zusätzliche Abschnitte hinter Spieler und Kamera
-var leftRail=[],rightRail=[],tiles=[];
+
 // ---- Realistische Asphalt-Textur (hochaufgelöst, feine Körnung, Anisotropie) ----
 // Ein geteiltes Material für alle Tiles: da repeat.y ganzzahlig ist, sind die
 // Segment-Nähte lückenlos (fract stimmt überein), die Textur scrollt global mit dist.
@@ -291,15 +294,47 @@ function grassTex(){
 var grassT=grassTex();grassT.repeat.set(3,2);
 // Lambert (per-Vertex-Licht) statt Standard: grosse Fläche → deutlich günstiger, Look bleibt
 var vergeMat=new THREE.MeshLambertMaterial({map:grassT,color:0x9ad889,emissive:0x123a17,emissiveIntensity:0.6});
-var VW=14,vergeL=[],vergeR=[];  // grüne Schulterstreifen links/rechts der Strecke (flache Planes)
+var VW=14;  // grüne Schulterstreifen links/rechts der Strecke (flache Planes)
 function vergeMesh(){var m=new THREE.Mesh(new THREE.PlaneGeometry(VW,SP),vergeMat);m.rotation.x=-Math.PI/2;scene.add(m);return m;}
 // Randstein-Curbs (rot/weiss gestreift, Streifen scrollen je Frame) — niedrig, blenden nicht mehr aus
 function railMesh(c){var m=new THREE.Mesh(roundedBarGeo(0.72,0.5,SP*0.98,0.17),mat(c,c,0.3));scene.add(m);return m;}
 function tileMesh(){var m=new THREE.Mesh(new THREE.BoxGeometry(HALF*2,0.12,SP),roadMat);scene.add(m);return m;}
-var midLine=[],edgeL=[],edgeR=[];
+
 function midMesh(){var m=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.14,SP*0.5),mat(0xfff2d6,0xfff2d6,0.55));scene.add(m);return m;}
 function edgeMesh(){var m=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.13,SP),mat(0xf2f7ff,0xf2f7ff,0.4));scene.add(m);return m;}
-for(var i=0;i<N+BACK;i++){leftRail.push(railMesh(0xff2d55));rightRail.push(railMesh(0xff2d55));tiles.push(tileMesh());midLine.push(midMesh());edgeL.push(edgeMesh());edgeR.push(edgeMesh());vergeL.push(vergeMesh());vergeR.push(vergeMesh());}
+// Pro Material ein dynamischer Puffer, keine neuen Objekte während der Fahrt.
+function streifen(obj){
+  scene.remove(obj);
+  var inst=new THREE.InstancedMesh(obj.geometry,obj.material,2*(N+BACK));
+  inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  inst.frustumCulled=false; inst.count=0;scene.add(inst);return inst;
+}
+var rotRand=streifen(railMesh(0xff2d55)),weissRand=streifen(railMesh(0xf4f7ff));
+var asphalt=streifen(tileMesh()),rasen=streifen(vergeMesh()),rand=streifen(edgeMesh()),mitte=streifen(midMesh());
+var bahnen=[rotRand,weissRand,asphalt,rasen,rand,mitte],lage=new THREE.Matrix4();
+// Das logische Streckenraster behält die Koordinaten für Kollisionen und Landschaftsprüfung.
+function raster(){
+  return Array.from({length:N+BACK},function(){return {position:new THREE.Vector3()};});
+}
+var leftRail=raster(),rightRail=raster(),tiles=raster(),midLine=raster(),edgeL=raster(),edgeR=raster(),vergeL=raster(),vergeR=raster();
+function abschnitt(inst,p){
+  lage.makeTranslation(p.x,p.y,p.z);
+  if(inst===rasen)lage.multiply(wieseDrehung);
+  inst.setMatrixAt(inst.count++,lage);
+}
+function zeichneStrecke(){
+  for(var ba=0;ba<bahnen.length;ba++)bahnen[ba].count=0;
+  for(var i=0;i<N+BACK;i++){
+    var curb=midLine[i].visible?weissRand:rotRand;
+    abschnitt(curb,leftRail[i].position);abschnitt(curb,rightRail[i].position);
+    abschnitt(asphalt,tiles[i].position);
+    abschnitt(rasen,vergeL[i].position);abschnitt(rasen,vergeR[i].position);
+    abschnitt(rand,edgeL[i].position);abschnitt(rand,edgeR[i].position);
+    if(midLine[i].visible)abschnitt(mitte,midLine[i].position);
+  }
+  for(var ba=0;ba<bahnen.length;ba++)bahnen[ba].instanceMatrix.needsUpdate=true;
+}
+var wieseDrehung=new THREE.Matrix4().makeRotationX(-Math.PI/2);
 
 
 // Animierter Retrowave-Grid-Boden (Shader: scrollende Neon-Linien, Puls, Horizont-Fade)
@@ -408,7 +443,7 @@ function updGreen(){
    h.rotation.y=Math.random()*6.283;scene.add(h);}})();
 /* Sterne mit weicher Radial-Textur (vorher harte Quadrat-Pixel) + mehr davon — der Himmel war ein leeres schwarzes Loch */
 var starTex=new THREE.CanvasTexture((function(){var cv=document.createElement("canvas");cv.width=cv.height=32;var x=cv.getContext("2d");var g=x.createRadialGradient(16,16,1,16,16,15);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,32,32);return cv;})());
-var stG=new THREE.BufferGeometry();var sp=new Float32Array(320*3);for(i=0;i<320;i++){sp[i*3]=(Math.random()-.5)*440;sp[i*3+1]=Math.random()*95+12;sp[i*3+2]=-Math.random()*360;}stG.setAttribute("position",new THREE.BufferAttribute(sp,3));scene.add(new THREE.Points(stG,new THREE.PointsMaterial({color:0xb9c2ee,size:1.1,map:starTex,transparent:true,opacity:.75,depthWrite:false})));
+var stG=new THREE.BufferGeometry();var sp=new Float32Array(320*3);for(var i=0;i<320;i++){sp[i*3]=(Math.random()-.5)*440;sp[i*3+1]=Math.random()*95+12;sp[i*3+2]=-Math.random()*360;}stG.setAttribute("position",new THREE.BufferAttribute(sp,3));scene.add(new THREE.Points(stG,new THREE.PointsMaterial({color:0xb9c2ee,size:1.1,map:starTex,transparent:true,opacity:.75,depthWrite:false})));
 /* Retrowave-Horizontglut hinter dem Bergring: füllt den leeren Nachthimmel, Violett→Cyan */
 var horizonA=new THREE.Mesh(new THREE.PlaneGeometry(560,180),new THREE.MeshBasicMaterial({map:radialTex("rgba(255,255,255,.75)","rgba(255,255,255,0)"),color:0x7a4dff,transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
 horizonA.position.set(0,8,-338);scene.add(horizonA);
@@ -438,7 +473,7 @@ function thingMesh(){
   pad.material.map.needsUpdate=true;pad.rotation.x=-Math.PI/2;pad.visible=false;scene.add(pad);
   return {bar:bar,pad:pad,active:false,d:0,off:0,boost:false};
 }
-for(i=0;i<14;i++)things.push(thingMesh());
+for(var i=0;i<14;i++)things.push(thingMesh());
 
 // ---- Münzen (einsammeln → Punkte + Mini-Boost) ----
 var coins=[],coinScore=0;
@@ -473,7 +508,7 @@ var bvert="varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,
 var rtOpt={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter};
 // Geräte-Auflösung fürs Szenen-RT (sonst wird 1x -> 2x-Canvas hochskaliert = pixelige Fahrbahnränder)
 var PR=renderer.getPixelRatio();function _dw(){return Math.max(1,Math.round(W*PR));}function _dh(){return Math.max(1,Math.round(H*PR));}
-var rtScene=(renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget)?new THREE.WebGLMultisampleRenderTarget(_dw(),_dh(),rtOpt):new THREE.WebGLRenderTarget(_dw(),_dh(),rtOpt);
+var rtScene=(!matchMedia("(pointer:coarse)").matches&&renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget)?new THREE.WebGLMultisampleRenderTarget(_dw(),_dh(),rtOpt):new THREE.WebGLRenderTarget(_dw(),_dh(),rtOpt);
 var bw=Math.max(1,_dw()>>1),bh=Math.max(1,_dh()>>1);
 var rtA=new THREE.WebGLRenderTarget(bw,bh,rtOpt),rtB=new THREE.WebGLRenderTarget(bw,bh,rtOpt);
 var qScene=new THREE.Scene(),qCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
@@ -609,7 +644,16 @@ function burst(x,y,z,c){shake=Math.max(shake,0.35);}
 
 function start(){reset();running=true;setPaused(false);document.getElementById("pauseBtn").classList.remove("hide");document.getElementById("start").classList.add("hide");document.getElementById("over").classList.add("hide");document.getElementById("hud").classList.remove("hide");document.getElementById("shieldwrap").classList.remove("hide");brakeBtnVis(true);raceHud(true);profileHud();musSync();}
 function showBest(){var b=bestM();document.getElementById("best").textContent=b;document.getElementById("best2").textContent=b>0?("🏆 Rekord: "+b+" m"):"";}
-function gameOver(){if(!running)return;var rr=PrismaRace.result(race,shield,coinScore,dist);setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;shake=1.4;var m=Math.floor(dist),b=bestM(),rec=m>b;if(rec)setBestM(m);
+window.duellStopp=function(){setPaused(true);};
+window.duellStart=function(){
+  document.getElementById("over").style.setProperty("display","none","important");
+  raceMode="race";
+  start();
+  setInterval(function(){if(running)window.duellStand({zahl:Math.floor(dist),wert:0});},500);
+};
+function gameOver(){if(!running)return;
+  // Distanz vor Resonanzen, bei Gleichstand entscheidet die Zeit.
+  window.duellStand?.({zahl:Math.floor(dist),wert:Math.floor(dist)*2000000+race.matched*100000+Math.max(0,99999-Math.round(race.time*100)),ende:true});var rr=PrismaRace.result(race,shield,coinScore,dist);setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;shake=1.4;var m=Math.floor(dist),b=bestM(),rec=m>b;if(rec)setBestM(m);
   raceProfile=PrismaRace.record(raceProfile,rr);try{localStorage.setItem("prisma_racer_v1",JSON.stringify(raceProfile));}catch(e){}
   document.getElementById("raceResultTag").textContent=rr&&rr.won?"Ziel erreicht · "+rr.medal:rr&&rr.mode==="race"&&m>=PrismaRace.length?"Qualifikation: mindestens 8 Resonanzen":"Nächster Versuch, neue Linie";
   document.getElementById("finalT").textContent=rr&&rr.won?"PRISMA · "+rr.medal:m+" m";
@@ -627,7 +671,12 @@ document.getElementById("againBtn").onclick=start;
 document.getElementById("raceModeBack").onclick=function(){document.getElementById("over").classList.add("hide");document.getElementById("hud").classList.add("hide");document.getElementById("start").classList.remove("hide");profileHud();};
 document.getElementById("shareBtn").onclick=function(){var txt="Prisma Rallye ◆ — "+(race.mode==="race"?race.matched+"/18 Resonanzen, "+race.time.toFixed(2)+" s":Math.floor(dist)+" m Endlos-Training")+"\nGratis spielen: abannews.com/neon-racer.html";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
 
+function kinopuffer(){rtScene.setSize(_dw(),_dh());bw=Math.max(1,_dw()>>1);bh=Math.max(1,_dh()>>1);rtA.setSize(bw,bh);rtB.setSize(bw,bh);}
+var bildTakt;
 function loop(now){
+  if(!bildTakt)bildTakt=window.AbanBildtakt?.(renderer,function(wert){PR=wert;kinopuffer();})||function(){};
+  bildTakt(now);
+
   requestAnimationFrame(loop);
   var dt=Math.max(0,Math.min(0.05,(now-last)/1000)); last=now;
   if(paused){renderBloom();return;}
@@ -658,14 +707,12 @@ function loop(now){
     for(var i=0;i<N+BACK;i++){var segment=Math.floor(dist/SP)+i-BACK;
       var di=segment*SP;var cx=centerX(di);var z=dist-di;
       leftRail[i].position.set(cx-HALF-0.3,0.28,z); rightRail[i].position.set(cx+HALF+0.3,0.28,z);
-      var stripe=(Math.floor(di/SP)&1)?0xff2d55:0xf4f7ff;      // rot/weiss Randstein
-      leftRail[i].material.color.setHex(stripe); leftRail[i].material.emissive.setHex(stripe);
-      rightRail[i].material.color.setHex(stripe); rightRail[i].material.emissive.setHex(stripe);
       tiles[i].position.set(cx,0.0,z);
       vergeL[i].position.set(cx-HALF-0.3-VW/2,-0.03,z); vergeR[i].position.set(cx+HALF+0.3+VW/2,-0.03,z);
       edgeL[i].position.set(cx-HALF+0.35,0.07,z); edgeR[i].position.set(cx+HALF-0.35,0.07,z);
       midLine[i].position.set(cx,0.08,z); midLine[i].visible=(segment%2===0);
     }
+    zeichneStrecke();
     // Kart-Position / Banking / Wippen / Räder / Boost-Flammen
     var trackC=centerX(dist);
     ship.position.x=shipX; ship.position.y=0.12+Math.sin(now*0.006)*0.05;
@@ -730,7 +777,7 @@ function loop(now){
   renderBloom();
 }
 reset(); showBest(); profileHud(); requestAnimationFrame(loop);
-addEventListener("resize",function(){W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);rtScene.setSize(_dw(),_dh());bw=Math.max(1,_dw()>>1);bh=Math.max(1,_dh()>>1);rtA.setSize(bw,bh);rtB.setSize(bw,bh);});
+addEventListener("resize",function(){W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);kinopuffer();});
 
 /* ===================== 🌲 Stations-Modus (Wildnis-Fusion): läuft als Iframe-Station in neon-wildnis =====================
    Ausserhalb des Iframes (window.parent===window) ändert sich NICHTS am Verhalten. */

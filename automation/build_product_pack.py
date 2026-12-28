@@ -160,6 +160,15 @@ PFLICHTDATEIEN_DE["finanz-kompass"] = (
 )
 
 
+def schuldenplan_html(quellen: Path) -> str:
+    """Die Offline-App für Einzelkauf und Finanz-Kompass aus derselben Vorlage bauen."""
+    vorlage = (quellen / "schulden-plan.src.html").read_text(encoding="utf-8")
+    engine = (quellen / "engine.js").read_text(encoding="utf-8")
+    if vorlage.count("/*ENGINE*/") != 1 or not engine.strip():
+        raise ValueError("Schulden-Plan ohne eindeutige Vorlage oder Rechenprogramm")
+    return vorlage.replace("/*ENGINE*/", engine)
+
+
 def textpaket_abgleichen(pack: Path, slug: str) -> None:
     """Nur die Mengenangabe in der Lieferkopie erneuern. Fehlende Texte stoppen den Bau."""
     if slug == "prompt-bibliothek":
@@ -288,6 +297,13 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool,
                 shutil.copy(REPO / quelle, pack / zieldatei)
         if lang == "de":
             textpaket_abgleichen(pack, slug)
+            if slug in ("schulden-plan", "finanz-kompass"):
+                # Erst nach dem Kopieren des Manifests und nur im temporären Paket.
+                ordner = pack if slug == "schulden-plan" else pack / "3 Schulden"
+                app = ordner / "schulden-plan.html"
+                if not app.is_file() or not app.read_bytes().strip():
+                    raise ValueError("Schulden-Plan fehlt in der Produktquelle")
+                app.write_text(schuldenplan_html(REPO / "tools" / "schulden"), encoding="utf-8")
         if not (pack / "LIESMICH.txt").exists():
             (pack / "LIESMICH.txt").write_text(
                 f"{label_from_slug(slug)} — aban news\n\n"

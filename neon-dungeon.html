@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-dungeon" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -68,9 +68,11 @@
 #resumeBtn{border:0;background:#ffce8a;color:#140a20}#pauseLayer a{border:2px solid #6a4a9a;color:#e6d8ff}
 </style>
 <link rel="stylesheet" href="/css/dungeon-trials.css?v=71aca788e383">
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=2812"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
-<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
+<script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=75d7836ac866"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
 </head>
 <body>
 <div id="hud">
@@ -110,7 +112,7 @@
 <script src="/js/arcade-net.js?v=2"></script>
 <script src="/js/mp.js?v=duo4"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=5"></script>
+<script src="/js/koop-wechsel.js?v=6"></script>
 <script src="/js/dungeon-trials/state.js?v=1c52bbf044bc"></script>
 <script src="/js/dungeon-trials/view.js?v=13b2c678b33b"></script>
 <script>
@@ -731,7 +733,11 @@ document.getElementById("startBtn").onclick=start;
 var lastT=performance.now(),sceneT=0;
 var wechselBeendet=false;
 addEventListener("koopwechsel",function(){wechselBeendet=true;running=false;stopAmbience();if(AC)AC.close();AC=null;renderer.dispose();},{once:true});
-function frame(now){if(wechselBeendet)return;requestAnimationFrame(frame);
+var bildTakt;
+function frame(now){
+  if(!bildTakt)bildTakt=window.AbanBildtakt?.(renderer,function(wert){DPR=wert;})||function(){};
+  bildTakt(now);
+if(wechselBeendet)return;requestAnimationFrame(frame);
   var dt=Math.max(0,Math.min(0.05,(now-lastT)/1000));lastT=now;
   if(paused){renderer.render(scene,camera);return;}
   sceneT+=dt;var t=sceneT;

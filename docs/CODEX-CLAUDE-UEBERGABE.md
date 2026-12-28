@@ -1,5 +1,24 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Schulden-Plan im Einzelpaket und Finanz-Kompass
+
+GEMESSEN am 28.12.2026 in Chromium mit erfundenen Einträgen. Bei leerem
+Monatsplan enthielten 16 von 16 CSV-Exporten noch die alten Daten. Nach der
+Korrektur blieb der Export in allen 16 Fällen gesperrt. Neue Eingaben
+liessen sich exportieren. «Beispiel laden» stellte die Vorlage wieder her.
+
+Der Paketbau setzt die App in beiden Lieferkopien aus der Vorlage und der
+Rechenfunktion zusammen. Bei einem Abbruch zuerst die Quellen unter
+`tools/schulden` und die Zuordnung im Finanz-Kompass prüfen. Dann
+`python3 -B -m unittest discover -s tools -p 'test_kit_build.py'` ausführen
+und den regulären Paketbau wiederholen. Keine erzeugte App oder ZIP einchecken.
+
+GEMESSEN vor dem Update auf den öffentlichen Rechnerseiten für Budget und
+Schulden. Beide nannten eine Excel-Datei. Die Einzelpläne exportieren CSV.
+Der Finanz-Kompass enthält für beide zusätzlich XLSX-Vorlagen. Im lokalen
+Testbau mit Testschlüssel waren beide Kopien des Schulden-Plans identisch.
+Keine Zahlung oder Kundenlieferung getestet. Wirtschaftliche Wirkung offen.
+
 ## Einzelkit und Sammelpaket im Branchenvergleich
 
 GEMESSEN am 28.12.2026 im isolierten Paketbau mit Testschlüssel. Je Sprache

@@ -20,3 +20,28 @@ main .lead{max-width:42ch;margin-inline:auto;text-wrap:balance;color:#49453e}
   main:has(#kb) #msg:empty{display:none}
   main:has(#kb) .stats{order:1}
 }
+/* Das gelöste Mittelwort schließt die Brücke über dem Fluss. */
+html[data-szene=wortbruecke] main .bridge{
+  background:#fee5b2 url(/assets/arcade/wortfluss.svg) center/100% 100% no-repeat;
+  padding-block:clamp(18px,4svh,38px) clamp(34px,6svh,68px);
+  box-shadow:0 5px 0 #79481c2b,inset 0 0 0 3px #ffffff75
+}
+html[data-szene=wortbruecke] main .bridge::after{display:none}
+html[data-szene=wortbruecke] .bridge .plus{color:#102c30;text-shadow:0 1px white,0 0 6px #fff}
+html[data-szene=wortbruecke] main:has(#solved:not(.hide)) .bridge .word.mid{background:#ffe18e;box-shadow:inset 0 0 0 2px #fff8d1,0 0 16px #ffda73}
+html[data-szene=wortbruecke] #solved{background:linear-gradient(120deg,#ddf3e1,#fffbe8);border:3px double #358172;border-radius:18px}
+html[data-szene=wort-des-tages] #board .tile{
+  background-image:linear-gradient(160deg,#fff3,transparent 45%,#0001);
+  border-radius:9px
+}
+html[data-szene=wort-des-tages] #board .tile.filled:not(.ok,.no,.mid){
+  background:linear-gradient(153deg,#fffef4,#ffe8ad);color:#412e1c
+}
+html[data-szene=wort-des-tages] #board .row:has(.filled):not(:has(.no,.mid,.ok)) .tile:not(.filled){border-color:#b67c38}
+html[data-szene=wort-des-tages] #kb .key.wide{font-size:clamp(9px,2.6vw,12px);padding-inline:1px;background:linear-gradient(#36635d,#18403d);color:#fff}
+html[data-szene=wort-des-tages] #board .tile.ok,html[data-szene=wort-des-tages] #kb .key.ok{background-color:#216448}
+html[data-szene=wort-des-tages] #board .tile.mid,html[data-szene=wort-des-tages] #kb .key.mid{background-color:#96500e}
+@media(prefers-reduced-motion:no-preference){
+ html[data-szene=wort-des-tages] #board .tile.filled:is(.ok,.mid,.no):not(.dance){animation:buchstabe .32s ease-out}
+ @keyframes buchstabe{from{transform:perspective(280px) rotateX(65deg)}to{transform:none}}
+}

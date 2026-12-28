@@ -237,7 +237,44 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                     [produkt] = [p for p in daten if p['slug'] == slug]
                     self.assertTrue(produkt['desc'].startswith(umfang + ' '), name)
 
+    def demo_schuldenplan(self):
+        quellen = self.root / 'tools/schulden'
+        quellen.mkdir(parents=True)
+        (quellen / 'engine.js').write_text('DEMO')
+        (quellen / 'schulden-plan.src.html').write_text('<script>/*ENGINE*/</script>')
+        return quellen
+
+    def test_monatsplan_export_nach_dem_leeren(self):
+        html = produktbau.schuldenplan_html(ROOT / 'tools/schulden')
+        subprocess.run(['node', ROOT / 'tools/schulden/test_export.mjs'],
+                       input=html, text=True, check=True, timeout=15)
+
+    def test_schuldenplan_erneuern_ohne_die_quelle_zu_aendern(self):
+        slug = 'schulden-plan'
+        self.katalog('de', [{'slug': slug, 'standalone': True}])
+        quellen = self.demo_schuldenplan()
+        quelle = self.root / 'content/packs/de' / slug
+        quelle.mkdir(parents=True)
+        (quelle / 'ANLEITUNG.md').write_text('HILFE')
+        app = quelle / 'schulden-plan.html'
+        pack, archiv, vorher = self.altstand(slug, 'de')
+        with patch.object(produktbau, 'REPO', self.root):
+            with self.assertRaises(ValueError):
+                produktbau.build_single(slug)
+            app.write_text('ALTER STAND')
+            for engine, vorlage in [('', '/*ENGINE*/'), ('DEMO', 'leer'), ('DEMO', '/*ENGINE*/' * 2)]:
+                (quellen / 'engine.js').write_text(engine)
+                (quellen / 'schulden-plan.src.html').write_text(vorlage)
+                with self.assertRaises(ValueError):
+                    produktbau.build_single(slug)
+                self.unveraendert(pack, archiv, vorher)
+            (quellen / 'schulden-plan.src.html').write_text('<script>/*ENGINE*/</script>')
+            with zipfile.ZipFile(produktbau.build_single(slug)) as z:
+                self.assertEqual(z.read(app.name), b'<script>DEMO</script>')
+            self.assertEqual(app.read_text(), 'ALTER STAND')
+
     def test_finanz_kompass_braucht_auch_die_zugesagten_teilpakete(self):
+        self.demo_schuldenplan()
         slug = 'finanz-kompass'
         self.katalog('de', [{'slug': slug, 'standalone': True}])
         self.katalog('en', [])
@@ -271,6 +308,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
             neu, = kits.iterdir()
             with zipfile.ZipFile(neu) as z:
                 self.assertEqual(z.read(excel), b'TEST')
+                self.assertEqual(z.read('3 Schulden/schulden-plan.html'), b'<script>DEMO</script>')
 
     def test_einzelprodukt_wird_nicht_zur_branche_oder_zum_bundle(self):
         slug = 'budget-plan'

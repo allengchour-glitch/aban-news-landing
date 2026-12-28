@@ -26,6 +26,7 @@ label{display:block;font-size:.8rem;font-weight:700;color:var(--ink2);margin-bot
 .hint{font-size:.8rem;color:var(--muted);margin-top:3px}
 button{font:inherit;cursor:pointer;border-radius:8px;padding:8px 13px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 button.haupt{background:var(--akz);border-color:var(--akz);color:#fff;font-weight:700}
+button:disabled{cursor:default;opacity:.55}
 button.x{padding:6px 10px;color:var(--muted)}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .zahl{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
@@ -75,7 +76,7 @@ tbody tr.frei td{color:var(--gut);font-weight:700}
 <h2>5 · Monatsplan</h2>
 <p class="klein">Mit der gewählten Methode und dem Extra-Betrag. Grün: Monat, in dem eine Schuld getilgt ist.</p>
 <div class="scroll"><table id="plan"></table></div>
-<div class="leiste noprint"><button id="csv">Plan als CSV (Excel)</button><button onclick="window.print()">Drucken / als PDF</button></div>
+<div class="leiste noprint"><button id="csv" disabled>Plan als CSV (Excel)</button><button onclick="window.print()">Drucken / als PDF</button></div>
 </section>
 
 <p class="klein">Schulden-Plan Schweiz 1.0 · aban news · Modellrechnung ohne Gebühren, Verzugszinsen und Steuern auf Erträgen. Keine Finanz- oder Schuldenberatung. Kostenlose Beratung: Schuldenberatung Schweiz, schulden.ch.</p>
@@ -89,7 +90,9 @@ tbody tr.frei td{color:var(--gut);font-weight:700}
   "use strict";
   var E=window.SchuldenEngine,K="schulden-plan-v1";
   var BEISPIEL=[{name:"Kreditkarte",betrag:3200,zins:12,rate:120},{name:"Kleinkredit",betrag:15000,zins:7.9,rate:350},{name:"Auto-Leasing",betrag:9000,zins:4.9,rate:280},{name:"Darlehen Familie",betrag:2000,zins:0,rate:50}];
-  var st={schulden:BEISPIEL.slice(),extra:300,jahre:10,steuer:0,r:[0,4,7],methode:"lawine"};
+  function beispiel(){return BEISPIEL.map(function(d){return Object.assign({},d)})}
+  var st={schulden:beispiel(),extra:300,jahre:10,steuer:0,r:[0,4,7],methode:"lawine"};
+  var exportZeilen=[];
   try{var g=JSON.parse(localStorage.getItem(K)||"null");if(g&&g.schulden)st=g}catch(e){}
   var $=function(id){return document.getElementById(id)};
   function chf(x){return "CHF "+Math.round(x).toLocaleString("de-CH")}
@@ -107,6 +110,9 @@ tbody tr.frei td{color:var(--gut);font-weight:700}
   }
   function opts(extra){return{extra:extra,monate:st.jahre*12,steuer:st.steuer/100,methode:st.methode}}
   function rechnen(){
+    // Nur die Zeilen des neu berechneten Monatsplans dürfen in die CSV.
+    exportZeilen=[];
+    $("csv").disabled=true;
     var S=st.schulden.filter(function(d){return d.betrag>0});
     var box=$("ergebnis");
     if(!S.length){box.innerHTML="<p>Trag oben mindestens eine Schuld ein.</p>";$("plan").innerHTML="";return}
@@ -146,7 +152,8 @@ tbody tr.frei td{color:var(--gut);font-weight:700}
     var rows=p.plan.filter(function(x){return x.monat<=Math.max(12,(p.schuldenfrei||120))});
     $("plan").innerHTML='<thead><tr><th>Monat</th><th>noch offen</th><th>Zinsen im Monat</th><th>getilgt</th></tr></thead><tbody>'
       +rows.map(function(x){return '<tr'+(frei[x.monat]?' class="frei"':'')+'><td>'+x.monat+' · '+datum(x.monat)+'</td><td>'+chf(x.offen)+'</td><td>'+chf(x.zinsen)+'</td><td>'+esc(frei[x.monat]||"")+'</td></tr>'}).join("")+'</tbody>';
-    window.__plan=rows.map(function(x){return [x.monat,datum(x.monat),x.offen.toFixed(2),x.zinsen.toFixed(2),frei[x.monat]||""]});
+    exportZeilen=rows.map(function(x){return [x.monat,datum(x.monat),x.offen.toFixed(2),x.zinsen.toFixed(2),frei[x.monat]||""]});
+    $("csv").disabled=!exportZeilen.length;
   }
   document.addEventListener("input",function(e){
     var t=e.target,i=t.getAttribute("data-i");
@@ -163,12 +170,14 @@ tbody tr.frei td{color:var(--gut);font-weight:700}
     if(w!==null&&w!==undefined){st.schulden.splice(+w,1);speichern();liste();rechnen()}
   });
   $("neu").onclick=function(){st.schulden.push({name:"Neue Schuld",betrag:1000,zins:8,rate:50});speichern();liste();rechnen()};
-  $("beispiel").onclick=function(){st.schulden=BEISPIEL.map(function(d){return Object.assign({},d)});speichern();liste();rechnen()};
+  $("beispiel").onclick=function(){st.schulden=beispiel();speichern();liste();rechnen()};
   $("leeren").onclick=function(){st.schulden=[];speichern();liste();rechnen()};
   $("csv").onclick=function(){
-    var z=[["Monat","Datum","noch offen CHF","Zinsen CHF","getilgt"]].concat(window.__plan||[]);
+    if(!exportZeilen.length)return;
+    var z=[["Monat","Datum","noch offen CHF","Zinsen CHF","getilgt"]].concat(exportZeilen);
     var csv="﻿"+z.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n");
     var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="schulden-plan.csv";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
   };
   $("extra").value=st.extra;$("jahre").value=st.jahre;$("steuer").value=st.steuer;$("r1").value=st.r[0];$("r2").value=st.r[1];$("r3").value=st.r[2];
   liste();rechnen();

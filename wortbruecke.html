@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="wortbruecke" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,14 +73,15 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
   .bridge .mid{min-width:65px}.bridge .slots{letter-spacing:2px}.bridge .plus{font-size:1rem}
 }
 </style>
-<script src="/js/arcade.js?v=2412"></script>
-<link rel="stylesheet" href="/assets/arcade/paper.css">
+<script src="/js/arcade.js?v=2812"></script>
+<link rel="stylesheet" href="/assets/arcade/paper.css?v=63ab378aa018">
 <style data-spielfeld>
 .bridge{position:relative;padding-bottom:20px}
 .bridge::after{content:"";position:absolute;inset:auto 4% 0;height:16px;border-top:3px solid #97551d;background:radial-gradient(ellipse at bottom,transparent 57%,#b97334 59% 68%,transparent 70%) center/25% 100%}
 .bridge .word{background-image:linear-gradient(112deg,#ffedcc36,transparent 70%);box-shadow:0 4px #c79957,0 7px 12px #562e141c}
 .bridge .mid{box-shadow:inset 0 3px 5px #9d49221f}
 </style>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wortbrücke · tägliches Kompositum-Rätsel</span></header>
@@ -143,21 +144,31 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
   function norm(s){return (s||"").toUpperCase().replace(/Ä/g,"AE").replace(/Ö/g,"OE").replace(/Ü/g,"UE").replace(/ß/g,"SS").replace(/[^A-Z]/g,"");}
 
   var dayNo=Math.floor(Date.now()/864e5);
+  var duell=parent!==window&&new URLSearchParams(location.search).get("duo")==="1";
+  if(duell)dayNo=Number(new URLSearchParams(location.search).get("seed"))>>>0;
   var idx=((dayNo%P.length)+P.length)%P.length;
   var cur=P[idx], LEFT=cur[0], ANS=cur[1], RIGHT=cur[2];
-  document.getElementById("puzzlenr").textContent="(Rätsel #"+(dayNo+1)+")";
+  document.getElementById("puzzlenr").textContent=duell?"":("(Rätsel #"+(dayNo+1)+")");
+  if(duell){
+    document.querySelector("header").hidden=true;
+    document.querySelector(".stats").style.display="none";
+    var stil=document.createElement("style");
+    stil.textContent="header,.cta,footer{display:none!important}";
+    document.head.append(stil);
+  }
   document.getElementById("left").textContent=LEFT;
   document.getElementById("right").textContent=RIGHT;
 
+  if(duell)document.querySelectorAll(".lead")[1].textContent="Duell · Weniger Versuche gewinnen. Jeder Hinweis zählt extra.";
   var SK="aban_brk", st=load();
   var tries=0, hints=0, revealed=0, done=false;
 
-  function load(){try{var o=JSON.parse(localStorage.getItem(SK)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch(e){return {};}}
+  function load(){if(duell)return {};try{var o=JSON.parse(localStorage.getItem(SK)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch(e){return {};}}
   function saveProgress(){
     if(done)return;
     st.progress={day:dayNo,tries:tries,hints:hints,revealed:revealed,draft:document.getElementById("guess").value};save();
   }
-  function save(){try{localStorage.setItem(SK,JSON.stringify(st));}catch(e){}}
+  function save(){if(duell)return;try{localStorage.setItem(SK,JSON.stringify(st));}catch(e){}}
 
   function renderSlots(){
     var s="";
@@ -165,7 +176,8 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
     document.getElementById("slots").textContent=s;
   }
   function setMsg(t){document.getElementById("msg").textContent=t;}
-  function upStats(){document.getElementById("tries").textContent=tries;document.getElementById("hints").textContent=hints;document.getElementById("streak").textContent=st.lastDay<dayNo-1?0:(st.streak||0);}
+  function upStats(){
+    window.duellStand?.({zahl:tries+hints,wert:done?Math.max(1,1000000-tries-hints):0,ende:done});document.getElementById("tries").textContent=tries;document.getElementById("hints").textContent=hints;document.getElementById("streak").textContent=st.lastDay<dayNo-1?0:(st.streak||0);}
 
   function guess(){
     if(done)return;

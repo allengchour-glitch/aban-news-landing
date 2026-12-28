@@ -12,7 +12,8 @@ const ARTEN = ["einladung", "gruss", "ja", "nein", "gleich", ...CHATART];
 const SPIEL = /^[a-z]{2,16}$/;
 const RAUM = /^(?:[A-HJ-NP-Z]{4}|[A-HJ-NP-Z]{6}|[a-z0-9]{20})$/; // Raumcode oder Nummer eines Zweierteams
 // Eine zeitlich begrenzte Suche pro Online-Profil. Keine Raumcodes im öffentlichen Verzeichnis.
-const SPIELE = ["menschheit","wacht","rallye","jump","tempel","rift","lebenspfad","flug","survivor","traumhaus","minis"];
+const SPIELE = ["menschheit","wacht","rallye","jump","tempel","rift","lebenspfad","flug","orbital","survivor","traumhaus","minis","wort","bruecke","racer","sprung","park","wildnis","dungeon","zusammen",
+  "drei-gewinnt","vier-gewinnt","memory","schere-stein-papier","reaktions-duell","tap-duell","pong","tauziehen","mathe-duell","farb-klick","elfmeter","hoch-tief","simon","schlange-duell","ballon-pump","auto-rennen","maulwurf","quiz-buzzer","stapel-turm","punkte-jagd"];
 const STILE = ["locker","lernen","rekord"];
 const kosten = { platz: 1, schreiben: 18, suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
 const clients = new Map();
@@ -172,9 +173,9 @@ export async function onRequest({ request, env }) {
       (!((action === "list" || action === "platz") && token === undefined) &&
        (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)))) return reply({}, 400);
   if ((action === "join" || (action === "post" && !CHATART.includes(art))) && !nameOk(name)) return reply({}, 400);
-  if (spiel !== undefined && spiel !== "" && (typeof spiel !== "string" || !SPIEL.test(spiel))) return reply({}, 400);
+  if (spiel !== undefined && spiel !== "" && (typeof spiel !== "string" || (!SPIEL.test(spiel) && !SPIELE.includes(spiel)))) return reply({}, 400);
   if (action === "post" && (typeof an !== "string" || !/^[0-9a-f]{16}$/.test(an) || !ARTEN.includes(art) ||
-      (raum !== undefined && (typeof raum !== "string" || !RAUM.test(raum))) ||
+      (raum !== undefined && (typeof raum !== "string" || !(spiel === "menschheit" ? /^[a-f0-9]{64}$/ : RAUM).test(raum))) ||
       (art === "einladung" && !(spiel && raum)))) return reply({}, 400);
 
   const dialog = action === "post" && CHATART.includes(art);

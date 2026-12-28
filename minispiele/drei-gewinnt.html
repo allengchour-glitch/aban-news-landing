@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="drei-gewinnt" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -113,7 +113,7 @@
   }
   @keyframes cfall{to{transform:translateY(112vh) rotate(720deg)}}
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=2812"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 <style data-spielfeld>
@@ -122,6 +122,7 @@
 #board .cell.x{filter:drop-shadow(0 0 6px #fb897653)}
 #board .cell.o{filter:drop-shadow(0 0 6px #448aff63)}
 </style>
+<link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 </head>
 <body>
   <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
