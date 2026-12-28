@@ -1,5 +1,23 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Hauptseite nur mit geprüften Downloadpaketen
+
+GEMESSEN am 28.12.2026 im isolierten Test. Mit leerem Schlüssel meldete
+der Bau trotz 52 Kaufzielen und fehlender ZIPs Erfolg. Eine anschliessende
+Vorschau ohne Schlüssel übernahm nach einem gültigen Bau dessen 52 Pakete.
+Ein Ausfall im laufenden Shop ist damit nicht belegt.
+
+Der Direktupload fordert mit `bash build-pages.sh --produktion` den Paketbau
+an. Beim Git-Build von Pages gilt das auch für den Zweig `main`. Fehlt der
+Schlüssel, bleibt die alte Ausgabe erhalten. Die vorhandene Konfiguration
+prüfen und nach Behebung den regulären Bau wiederholen. Keine Vorschau
+hochladen. Die Vorschau ohne Schlüssel prüft weiterhin beide Shopsprachen
+und schliesst alte Paketdateien aus.
+
+GEMESSEN im Test nach dem Wiederanlauf mit Testschlüssel. Alle 32 deutschen
+und 20 englischen Pakete stimmten mit der Ausgabe überein. Gegenproben in
+`tools/test_kit_build.py` und `tools/test_shop_selfcheck.py`. Kein Kauf.
+
 ## Lieferumfang der deutschen Textprodukte
 
 GEMESSEN am 27.12.2026 im lokalen ZIP-Bau mit Testschlüssel. Die Bibliothek
