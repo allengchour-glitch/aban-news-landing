@@ -24287,6 +24287,9 @@ Tiefe über Neustarts hinweg weiter statt jedes Mal die erschöpften Top-Seiten 
 
 ## 📚 Index-Archiv: zwei Einzeilen vom 24.11.2026 (🎄🔋 🖼️, aus CLAUDE.md verschoben am 26.11.2026)
 
+(verschoben 28.12.2026 aus «Aktueller Stand»)
+- **🗓️ 12-TAGE-PLAN «Webseite pimpen» ABGESCHLOSSEN 12.10.2026 (Bilanz `dropship/WEBSEITE-12-TAGE-BILANZ.md`, Messgerät `tools/webseite_bilanz.py`):** Nachfolger «Kauf-Strecke» 13.–24.10. (§6 im Bericht) — JEDE Verbesserungsrunde nimmt den Punkt des Tages daraus (messen → ändern → nachmessen → abhaken). Hausregeln gelten weiter.
+
 (Verschoben 17.12.2026 aus CLAUDE.md, verbatim:)
 - 2026-12-16 · 🏠 **Startseite (HYPD-Hebel 5): 138 von 158 Bildern ohne alt → 2 (nur JS-Vorlagen), onpage 84,5→87,5; Lazy/LCP stimmten schon, Reihen haben 4–8 sichtbare Karten (nichts gekürzt). HTML-Masse liegt NICHT in der Section (25 %), sondern in der Handy-Menü-Schublade (394 KB, 708 Links, jede Seite) = nächster Hebel. Marke `LX-STARTSEITE-SCHLANK-1612`.** `dropship/STARTSEITE-SCHLANK-1612.md`
 - 2026-12-16 · ⌚ **Uhren-Seiten (7 mit Shopping-Klicks, 0 Warenkörbe): Einleitung = was + 2 belegte Gründe + 10–20 Werktage China + Rückgabe, Faktenblock direkt darunter, Wassersatz aus `uhren_wasser_beleg`, Unbelegtes raus (Gangreserve 40 h, Faltschliesse, Kratzfestigkeit), Box/Kette auf Bildern ≠ Packliste benannt, Alt-Texte je Ausführung, FR Executive neu. Nachmessung ab 23.12.** `dropship/UHREN-SEITEN-1612.md`
