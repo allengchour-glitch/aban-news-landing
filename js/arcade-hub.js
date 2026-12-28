@@ -366,7 +366,7 @@
     $("leer").textContent = O.gestoert ? "Die Liste lädt gerade nicht. Ich versuche es weiter."
       : !O.leute ? "Ich schaue nach, wer da ist …"
       : $("personen").value && !andere.length ? "Keine weiteren Treffer."
-      : andere.length || platz !== null ? "" : "Noch niemand da. Erstelle eine öffentliche Lobby.";
+      : "";
     const wartet = anmeldungLaeuft?.profil === p && !O.sichtbar;
     $("geh").hidden = O.sichtbar || wartet;
     $("sichtbarInfo").hidden = !O.sichtbar && !wartet;
@@ -700,8 +700,16 @@
 
   /* ---------- Auswahl der Karten ---------- */
   const filter = [...document.querySelectorAll(".auswahl a")];
+  const modusMenue = document.createElement("select");
+  modusMenue.id = "spielart";
+  modusMenue.setAttribute("aria-label", "Spielmodus");
+  for (const a of filter) modusMenue.add(new Option(a.textContent, a.dataset.g));
+  $("finden").after(modusMenue);
+  filter[0].parentElement.hidden = true;
+  modusMenue.onchange = () => filter[modusMenue.selectedIndex].click();
   function gruppe() {
     const q = new URLSearchParams(location.search), g = q.get("spieler") === "4" ? "vier" : /^(online|allein|koop|duell)$/.test(q.get("spiele")) ? q.get("spiele") : "";
+    modusMenue.value = g;
     document.documentElement.dataset.gruppe = g;
     suchen();
     for (const a of filter) a.dataset.g === g ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
