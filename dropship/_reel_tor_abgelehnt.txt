@@ -417,3 +417,4 @@ CJNSSYWY01529-Light	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (Fr
 CJNSSYCS02870-Pink-M	2026-12-28	FILM ZEIGT ANDERES PRODUKT: weisse Hemdbluse/Button-up-Bluse, schlicht ohne sichtbaren Vogel-Print
 CJLY196507601AZ	2026-12-28	FREMDMARKE: CHRISTIAN DIOR
 CJLY189600901AZ	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Textzeilen in 22% der Bilder ohne lesbares Latein (Verdacht chinesische/fremde Schrift — OCR liest Szenentext nicht))
+CJCS231517201AZ	2026-12-28	schnitt 3: UNGEEIGNET: nur 2.4 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
