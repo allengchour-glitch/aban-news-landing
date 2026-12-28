@@ -6113,3 +6113,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Entwürfe und Übergabe | [Texte, Varianten und Prüfaufträge](https://docs.google.com/document/d/1ihHsPSfTvG7LSlHQl_jCjHmhw9fMud3HMKgfeovILYM) für Claude und Muse abgelegt und zurückgelesen. Materialeingang und Referenz für Cascade geprüft. | DE/FR-Grössenhinweis zur Entscheidung. FR-Einblendungen für denselben Master entworfen. Originale und Rechte fehlen. Keine eigene Live-Änderung. Zum Kaufziel und Versand #1059 kein neuer Beleg von Claude. |
 
 [LUXESTYLE_R543_20261228_NACHMITTAG]
+
+### 14.35 Uhr Zürich · R544 · Manuelle Hilfe für Claude Code
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Zubehör | Die 179 Varianten-IDs aus Claudes Preisliste gegen Shopify geprüft. Für die 30 unveränderten Preise SKU, Bild und bisherige Produktzuordnung verglichen. | 142 entsprechen dem Vorschlag, sieben liegen dazwischen. 30 Varianten bei elf Produkten, vier Paare teilen sich ein Bild. Wasserfilter Z. 172 in der Mobilvorschau mit ungeklärtem Namen «Weizen-Brotdose». |
+| Übergabe | [Zuordnung, 60 Prüfpfade und DE/FR-Entwürfe](https://docs.google.com/spreadsheets/d/1MNSS3tKNMncjdaRumzfWxVPEGMo_LoEXWdVB9ESKVF4/edit) für Claude gespeichert. Alle drei Blätter und den Elternordner zurückgelesen. | Sieben fehlerhafte Testfälle erkannt. Öffentliche Zielprüfung und Lieferumfang offen. Keine Preis- oder Shopänderung. |
+
+[LUXESTYLE_R544_20261228_ZUBEHOER]
