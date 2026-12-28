@@ -33,8 +33,8 @@ def z(s):
     return s.replace(",", ".").rstrip("0").rstrip(".") if re.search(r"[.,]", s) else s
 
 
-def pruefe(stapel, fertig):
-    """→ [(nr, Beanstandung), …]"""
+def pruefe(stapel, fertig, zahl_ok=()):
+    """→ [(nr, Beanstandung), …]; zahl_ok = Artikel, deren Zahlen von Hand gelesen sind («Iwatch 845mm» = Serie 8 · 45 mm)"""
     F, D = [], {x["nr"]: x for x in fertig}
     for a in stapel:
         x = D.get(a["nr"])
@@ -61,7 +61,7 @@ def pruefe(stapel, fertig):
                     F.append((a["nr"], f"Zeichen: {v!r}"))
                 zahlen = {z(q) for q in re.findall(r"\d+(?:[.,]\d+)?", v)}
                 for m in EINH.finditer(FARBE_METERS.sub("white", b)):
-                    if z(m[1]) not in zahlen and z(m[1]) != "1":
+                    if z(m[1]) not in zahlen and z(m[1]) != "1" and a["nr"] not in zahl_ok:
                         F.append((a["nr"], f"Mass/Menge {m[0]!r} fehlt: {b!r} → {v!r}"))
                 for m in CODE.finditer(v):
                     if not CODE_OK.search(m[0]) and not any(m[0].lower() in e for e in eigen):
@@ -76,9 +76,9 @@ def pruefe(stapel, fertig):
     return F
 
 
-def zeilen(stapel, fertig, ohne=(), marke_ok=()):
+def zeilen(stapel, fertig, ohne=(), marke_ok=(), zahl_ok=()):
     """Übersetzungstabellen-Zeilen der Artikel, die ganz sauber sind. → (Zeilen, {Grund: [nr]})"""
-    beanstandet = {n for n, _ in pruefe(stapel, fertig)}; D = {x["nr"]: x for x in fertig}; Z, weg = [], collections.defaultdict(list)
+    beanstandet = {n for n, _ in pruefe(stapel, fertig, zahl_ok)}; D = {x["nr"]: x for x in fertig}; Z, weg = [], collections.defaultdict(list)
     for a in stapel:
         x = D.get(a["nr"]) or {}; n = a["nr"]
         grund = ("von Hand ausgenommen" if n in ohne else "fehlt" if not x else "ausgelassen" if x.get("auslassen") else "beanstandet" if n in beanstandet
@@ -104,6 +104,11 @@ def offen(ausfuehrlich=False):
     led = w._ki_ledger_lesen(); C, aus = collections.Counter(), []
     for p in roh():
         vs = [dict(v) for v in p["variants"]]; off = []
+        if w.hand_auswahl(p["id"], vs):
+            C["von Hand bezeichnet"] += 1; continue
+        vs, hand = w.hand_filter(p["id"], vs)
+        if hand:
+            C[hand[:40]] += 1; continue
         if len(vs) < 2:
             C["nur eine Variante"] += 1; continue
         r = set(cn_weg([v.get("variantKey") or "" for v in vs], p["titel"])); vs = [v for i, v in enumerate(vs) if i not in r]
@@ -179,6 +184,7 @@ def selbsttest():
     v = lambda *we: a(1, listen=[{"name": "Ausführung", "werte": list(we)}])
     ok("sauber (auch «Meters White» ist kein Mass)", p(gut), [])
     ok("echtes Mass darf nicht verschwinden", p(v("Schwarz", "Kissen mit Füllung", "Cremeweiss")), [1])
+    ok("Zahl von Hand gelesen", ([n for n, _ in pruefe(st, v("Schwarz", "Kissen mit Füllung", "Cremeweiss"), {1})], len(zeilen(st, v("Schwarz", "Kissen mit Füllung", "Cremeweiss"), zahl_ok={1})[0]), sorted({n for n, _ in pruefe(st, v("Black", "Kissen", "Weiss"), {1})})), ([], 2, [1]))
     ok("16 Meter Kabel bleibt ein Mass", [n for n, _ in pruefe([{"nr": 1, "titel": "Kabel", "listen": [["16 Meters Cable"]]}], [{"nr": 1, "listen": [{"name": "Länge", "werte": ["Kabel"]}]}])], [1])
     ok("Anzahl", p(v("Schwarz", "45×45 cm mit Füllung")), [1])
     ok("doppelt", p(v("Weiss", "45×45 cm", "weiss")), [1])
@@ -195,7 +201,7 @@ def selbsttest():
     ok("Marke freigegeben", len(zeilen(st, a(2, marke="X"), marke_ok={2})[0]), 2)
     ok("beanstandet bleibt draussen", zeilen(st, v("Black", "45×45 cm mit Füllung", "Cremeweiss"))[1], {"beanstandet": [1]})
     ok("von Hand", zeilen(st, gut, ohne={1})[1], {"von Hand ausgenommen": [1]})
-    print("AUSWAHL-ETIKETTEN-SELBSTTEST", "OK (19 Fälle)" if not F else f"{F} FEHLER"); return F
+    print("AUSWAHL-ETIKETTEN-SELBSTTEST", "OK (20 Fälle)" if not F else f"{F} FEHLER"); return F
 
 
 if __name__ == "__main__":
@@ -209,12 +215,12 @@ if __name__ == "__main__":
     elif a[0] == "stapel":
         stapeln(int(a[1]), int(a[2]) if len(a) > 2 else 99)
     elif a[0] == "pruefen":
-        F = pruefe(lade("stapel", a[1]), lade("fertig", a[1])); print(len(F), "Beanstandungen")
+        F = pruefe(lade("stapel", a[1]), lade("fertig", a[1]), zahlen("--zahl-ok")); print(len(F), "Beanstandungen")
         for f in F[:60]:
             print(" ", *f)
         sys.exit(1 if F else 0)
     elif a[0] == "uebernehmen":
-        Z, weg = zeilen(lade("stapel", a[1]), lade("fertig", a[1]), zahlen("--ohne"), zahlen("--marke-ok")); da = w._ki_ledger_lesen()
+        Z, weg = zeilen(lade("stapel", a[1]), lade("fertig", a[1]), zahlen("--ohne"), zahlen("--marke-ok"), zahlen("--zahl-ok")); da = w._ki_ledger_lesen()
         neu = [x for x in Z if not (da.get(json.dumps(x["original"], ensure_ascii=False)) or {}).get("ok")]
         with open(w.KI_LEDGER, "a", encoding="utf-8") as fh:
             fh.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in neu)

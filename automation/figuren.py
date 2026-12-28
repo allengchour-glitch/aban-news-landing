@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """figuren.py — Ausführungen mit geschützten Figuren (Snoopy, Stitch, Doraemon …) nicht zur Wahl stellen (28.12.2026)
 
-ANLASS: Beim Nachrüsten fehlender Auswahlen fanden sich «Travel Snoopy», «Heiio Cat» und eine Spieluhr mit Filmlogos; im Bestand Doraemon, Stitch, Elsa, ein Mickey-Kopf und eine
-Batman-Maske als wählbare Ausführung. Regel data/figuren_regel.json, Zwilling im Importer lib/stecker_ch.mjs (ohneChinesisch). Der Name beweist die Figur nicht («Mickey color» war Taupe):
+ANLASS: Beim Nachrüsten fehlender Auswahlen fanden sich «Travel Snoopy», «Heiio Cat» und eine Spieluhr mit Filmlogos; im Bestand Doraemon, Stitch, Elsa und ein Mickey-Kopf
+als wählbare Ausführung. Regel data/figuren_regel.json, Zwilling im Importer lib/stecker_ch.mjs (ohneChinesisch). Der Name beweist die Figur nicht («Mickey color» war Taupe):
 im Bestand meldet der Wächter nur, entfernt wird von Hand nach Blick aufs Bild (Sicherung dropship/_marken_varianten_weg.jsonl).
   python3 automation/figuren.py --selbsttest
   python3 automation/figuren.py --wache      liest /tmp/anschluss_katalog.jsonl; Exit 1 = neue Fälle (gesichtete stehen in dropship/_figuren_gesichtet.json)

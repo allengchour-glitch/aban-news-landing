@@ -334,6 +334,37 @@ def _eindeutig(xs):
 
 
 # 28.12.2026: «yards» ist bei Kinderschuhen die Grösse (码), bei Bändern, Garn und Stoff die Länge («10yards» wurde «Gr. 10» bzw. «10 Stück»)
+HAND_DATEI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "auswahl_hand.json")
+
+
+def hand_filter(pid, vs, hand=None):
+    """28.12.2026 Handentscheide (data/auswahl_hand.json): → (Varianten ohne die gesperrten, None) oder (None, Grund), wenn der Artikel keine Auswahl bekommen soll."""
+    if hand is None:
+        hand = json.load(open(HAND_DATEI, encoding="utf-8"))
+    h = hand.get(str(pid).split("/")[-1])
+    if not h:
+        return vs, None
+    if h.get("aus"):
+        return None, "Handentscheid: " + h["aus"]
+    r = re.compile(h["weg"], re.I); rest = [v for v in vs if not r.search(v.get("variantKey") or "")]
+    return (rest, None) if rest else (None, "Handentscheid: keine Ausführung übrig")
+
+
+def hand_auswahl(pid, vs, hand=None):
+    """28.12.2026 fertige Handbezeichnungen: {"auswahl": [Name | [Namen], {variantKey: Wert | [Werte]}]} → op wie plane_optionen oder None. Nicht genannte Ausführungen entfallen."""
+    if hand is None:
+        hand = json.load(open(HAND_DATEI, encoding="utf-8"))
+    h = (hand.get(str(pid).split("/")[-1]) or {}).get("auswahl")
+    if not h:
+        return None
+    namen = h[0] if isinstance(h[0], list) else [h[0]]; W = {k: tuple(x if isinstance(x, list) else [x]) for k, x in h[1].items()}
+    zeilen = [(v, W[v.get("variantKey")]) for v in vs if v.get("variantKey") in W]
+    listen = [list(dict.fromkeys(z[1][i] for z in zeilen)) for i in range(len(namen))]
+    if len(zeilen) < 2 or len({z[1] for z in zeilen}) != len(zeilen) or any(len(z[1]) != len(namen) for z in zeilen) or any(len(l) < 2 or not _eindeutig(l) or max(map(len, l)) > 32 for l in listen):
+        raise ValueError(f"Handauswahl {pid} passt nicht: {len(zeilen)} Zeilen, {listen}")
+    return {"optionen": list(zip(namen, listen)), "zeilen": zeilen, "stecker_gefiltert": 0, "ki": False}
+
+
 METERWARE = re.compile(r"(?<![a-zäöü])(?:band|bänder)(?![a-zäöü])|(?:rips|satin|schmuck|geschenk|zier|spitzen|gummi|klebe|webe|bastel|transfer|samt)-?b[aä]nd|garn|kordel|borte|schnur|meterware|stoffrolle", re.I)
 
 
@@ -662,7 +693,8 @@ GLEICH_DE = {"generation", "version", "edition", "khaki", "beige", "orange", "pi
              # Pinyin-Reste (Xuan, Fanghua, Huayu, Penglai), Splicing, Crazy, Mason, Macron — die bleiben abgelehnt.
              "box", "pedal", "avocado", "wok", "taro", "wolf", "sakura", "digital", "polaroid", "osmanthus", "apricot",
              "jacquard", "sand", "futon", "elegant", "beagle", "neutral", "extra", "greige", "oolong", "hand",
-             "morandi", "kanagawa", "tiangong"}
+             "morandi", "kanagawa", "tiangong",
+             "giraffe", "gorilla", "lemur", "husky", "schnauzer", "massage", "taxi", "aloe", "vera", "opal", "amethyst"}   # 28.12.2026: von Hand gelesen, auf Deutsch gleich
 
 # Schon deutsch im Original (CJ liefert manche Werte deutsch: «Schwarz», «Grün geblümt», «Dunkelkaffeebraun», «Gepunktet»)
 # — exakter Treffer im eigenen Farbwortschatz oder ein Kompositum, das GANZ aus deutschen Teilen besteht und auf einen
@@ -995,6 +1027,20 @@ def selbsttest():
     plan, grund = plane_optionen(_v("1and8G", "1 8G"), "Kinder Tablet", ki=gleich_ki)
     if plan:
         fehler += 1; print("  ✗ nur gleiche Übersetzung: darf nichts bauen", plan["optionen"])
+    HV = [{"variantKey": "Chinese-A"}, {"variantKey": "English-A"}]
+    for pid, soll in (("gid://shopify/Product/1", (["English-A"], None)), ("2", (None, "Handentscheid: doppelt")), ("3", (["Chinese-A", "English-A"], None)), ("4", (None, "Handentscheid: keine Ausführung übrig"))):
+        r = hand_filter(pid, HV, {"1": {"weg": "^chinese"}, "2": {"aus": "doppelt"}, "4": {"weg": "-A"}}); r = ([v["variantKey"] for v in r[0]] if r[0] is not None else None, r[1])
+        if r != soll:
+            fehler += 1; print("  ✗ Handentscheid:", pid, r)
+    if hand_filter("16610127217031", [{"variantKey": "Bamboo-16GB Diy"}, {"variantKey": "Bamboo-16GB"}])[0] != [{"variantKey": "Bamboo-16GB"}]:
+        fehler += 1; print("  ✗ Handentscheid-Datei")
+    HA = {"1": {"auswahl": ["Farbe", {"Chinese-A": "Rot", "English-A": "Blau"}]}, "2": {"auswahl": [["Farbe", "Grösse"], {"Chinese-A": ["Rot", "S"], "English-A": ["Rot", "M"]}]}, "3": {"weg": "x"}}
+    if hand_auswahl("1", HV, HA) != {"optionen": [("Farbe", ["Rot", "Blau"])], "zeilen": [(HV[0], ("Rot",)), (HV[1], ("Blau",))], "stecker_gefiltert": 0, "ki": False} or hand_auswahl("3", HV, HA) or hand_auswahl("9", HV, HA):
+        fehler += 1; print("  ✗ Handauswahl")
+    try:
+        hand_auswahl("2", HV, HA); fehler += 1; print("  ✗ Handauswahl: Feld mit nur einem Wert angenommen")
+    except ValueError:
+        pass
     for titel, soll in (("Ripsband mit Tiermotiven", ("Länge", ["9 m (10 Yards)", "91 m (100 Yards)"])), ("Kinderschuhe mit Klettband-Verschluss", ("Grösse", ["Gr. 10", "Gr. 100"])), ("Armband", ("Grösse", ["Gr. 10", "Gr. 100"]))):
         r = dim_de(["10yards", "100 yards"], titel)
         if r != soll:

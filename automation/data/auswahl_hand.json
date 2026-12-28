@@ -1,0 +1,321 @@
+{
+ "_zweck": "Handentscheide für das Nachrüsten fehlender Auswahlen, je Shopify-Produktnummer. weg = Ausdruck auf den CJ-Ausführungsnamen, diese Ausführungen werden nie angeboten; aus = Grund, warum der Artikel gar keine Auswahl bekommt; auswahl = fertige Bezeichnungen nach Blick aufs Bild ([Name, {CJ-Name: Wert}] oder [[Name 1, Name 2], {CJ-Name: [Wert 1, Wert 2]}]), nicht genannte Ausführungen entfallen. Gelesen von auswahl_nachruesten.py und auswahl_etiketten.py (auswahl_werte.hand_filter).",
+ "16747801837959": {
+  "auswahl": [
+   "Modell",
+   {
+    "English-MS349 Computing Methods": "MS349",
+    "English-ES417 Calculation Methods": "ES417"
+   }
+  ],
+  "grund": "nur die englischen Fassungen"
+ },
+ "16801103020423": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "A": "Weiss, mit USB-Kabel",
+    "Pink EU": "Rosa, EU-Stecker"
+   }
+  ],
+  "grund": "Nagellampe: SunX7 mit unbekanntem Stecker und US-Fassungen entfallen"
+ },
+ "16610127217031": {
+  "weg": "\\bDiy\\b",
+  "grund": "USB-Stick zum Bedrucken: diese Leistung bieten wir nicht an"
+ },
+ "16826244399495": {
+  "aus": "Porenreiniger: zwei Geräte für 40.90 und 91.90, Unterschied nicht belegbar"
+ },
+ "16800043958663": {
+  "aus": "zwei schwarze Geräte zum selben Preis, Unterschied nicht belegbar"
+ },
+ "16807269499271": {
+  "auswahl": [
+   "Modell",
+   {
+    "Uros module 372pcs": "Geländewagen Rot, 372 Teile",
+    "Subaru WRX Sti": "Sportwagen Blau"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "16817387405703": {
+  "auswahl": [
+   "Modell",
+   {
+    "The M12115 vintage vintage car": "Oldtimer, 155 Teile",
+    "M12114 Vintage vintage car": "Oldtimer-Kombi, 169 Teile",
+    "M1111 recorded detection3": "Geländewagen, 154 Teile",
+    "M10154 Lambo Dirt Roadster": "Sportwagen, 164 Teile"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "16817572839815": {
+  "auswahl": [
+   "Motiv",
+   {
+    "Gebus": "Bunte Formen",
+    "1 Lofi": "Balken, Dunkelblau",
+    "Langley": "Patchwork, Rosa",
+    "2 Lofi": "Balken, Creme",
+    "1 Hannes": "Tupfen, Weiss",
+    "2 Hannes": "Tupfen, Dunkelblau",
+    "Morocco": "Zickzack, länglich"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "16818468290951": {
+  "auswahl": [
+   "Farbe",
+   {
+    "Red": "Dunkelrot",
+    "Dark blue": "Blauschwarz",
+    "Glad": "Gold",
+    "Li Yinghong": "Rotschwarz"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "15523128574337": {
+  "auswahl": [
+   "Farbe",
+   {
+    "Green": "Grün",
+    "Black": "Schwarz",
+    "Grey": "Grau",
+    "Set 1": "Grün, mit Ansteckern"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "15504112288129": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "STR 1": "Komplettset mit Stange und Seil",
+    "4piece set": "Basisset, 4 Teile"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "15454015095169": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "JL M02 B": "Nur Lostrommel",
+    "3piece set": "Mit Zubehör, 3-teilig"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "16741846253959": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "0.5W-Light Yellow": "Geist",
+    "0.5W-Set 1": "Geist + Kürbislampe + Kürbisse"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "15449076924801": {
+  "auswahl": [
+   "Farbe",
+   {
+    "Ke X Ke X Ke": "Schwarz-Orange",
+    "Orange X Cream X White": "Weiss, Band Orange",
+    "Gray X Grams X Gray": "Grau"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "16732213051783": {
+  "auswahl": [
+   [
+    "Ausführung",
+    "Grösse"
+   ],
+   {
+    "1 Soft Style-SorM": [
+     "Schlicht",
+     "S/M"
+    ],
+    "1 Soft Style-LorXL": [
+     "Schlicht",
+     "L/XL"
+    ],
+    "2 Soft Style-SorM": [
+     "Mit Grip und Riemen",
+     "S/M"
+    ],
+    "2 Soft Style-LorXL": [
+     "Mit Grip und Riemen",
+     "L/XL"
+    ]
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "15480632050049": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "TypeC PU3082B": "USB-C, 1 Mikrofon",
+    "Apple PU3083B": "Lightning, 1 Mikrofon",
+    "Apple One Drag Two": "Lightning, 2 Mikrofone",
+    "TypeC One For Two": "USB-C, 2 Mikrofone",
+    "Apple One To One": "Lightning, 1 × mit Windschutz",
+    "TypeC One To One": "USB-C, 1 × mit Windschutz",
+    "1 For iPhone": "Lightning, 2 × mit Windschutz",
+    "Type C One Drag Two": "USB-C, 2 × mit Windschutz"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "15493258674561": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "XY SA10": "XY-SA10, ohne WLAN",
+    "XY SA10 W": "XY-SA10W, mit WLAN"
+   }
+  ],
+  "grund": "Titel versprach WLAN, die verkaufte Fassung hat keines"
+ },
+ "16767129780615": {
+  "auswahl": [
+   [
+    "Muster",
+    "Grösse"
+   ],
+   {
+    "Hairy geometric-50x80mm": [
+     "Flauschig geometrisch",
+     "50×80 cm"
+    ],
+    "Hairy geometric-60x90mm": [
+     "Flauschig geometrisch",
+     "60×90 cm"
+    ],
+    "Ripple-50x80mm": [
+     "Zickzack",
+     "50×80 cm"
+    ],
+    "Ripple-60x90mm": [
+     "Zickzack",
+     "60×90 cm"
+    ],
+    "Wave-50x80mm": [
+     "Wellen",
+     "50×80 cm"
+    ],
+    "Wave-60x90mm": [
+     "Wellen",
+     "60×90 cm"
+    ]
+   }
+  ],
+  "grund": "CJ schreibt mm, gemeint sind cm (620 und 820 g)"
+ },
+ "16741635588487": {
+  "auswahl": [
+   "Ausführung",
+   {
+    "L20 Without Lock": "Schaft 20 mm",
+    "L30 Without Lock": "Schaft 30 mm",
+    "L30 With Lock": "Schaft 30 mm, mit Schliesswinkel",
+    "L30 Lock With Gasket": "Schaft 30 mm, Winkel, 2 Platten",
+    "L20 Horizontal": "Schaft 20 mm, quer",
+    "L30 Horizontal": "Schaft 30 mm, quer",
+    "L30 Horizontal With Lock": "Schaft 30 mm, quer, mit Winkel",
+    "L20 Metal Material": "Metall, Schaft 20 mm",
+    "L30 Metal Material": "Metall, Schaft 30 mm",
+    "L30 Metal Material With Lock": "Metall, Schaft 30 mm, mit Winkel",
+    "L20 With Lock": "Schaft 20 mm, mit Schliesswinkel"
+   }
+  ],
+  "grund": "Unterschied nur auf dem Bild zu sehen"
+ },
+ "16798070440327": {
+  "auswahl": [
+   [
+    "Farbe",
+    "Grösse"
+   ],
+   {
+    "Black three seater-3 Seater": [
+     "Schwarz",
+     "3-Sitzer"
+    ],
+    "Gray Three seater-3 Seater": [
+     "Grau",
+     "3-Sitzer"
+    ],
+    "Pink Three seater-3 Seater": [
+     "Rosa",
+     "3-Sitzer"
+    ],
+    "Royal Blue Three seater-3 Seater": [
+     "Königsblau",
+     "3-Sitzer"
+    ],
+    "Beige Three seater-3 Seater": [
+     "Beige",
+     "3-Sitzer"
+    ],
+    "Green Three seater-3 Seater": [
+     "Grün",
+     "3-Sitzer"
+    ],
+    "White Three seater-3 Seater": [
+     "Weiss",
+     "3-Sitzer"
+    ],
+    "Beige-2 Seater": [
+     "Beige",
+     "2-Sitzer"
+    ],
+    "Beige-1 Seater": [
+     "Beige",
+     "1-Sitzer"
+    ],
+    "Black-2 Seater": [
+     "Schwarz",
+     "2-Sitzer"
+    ],
+    "Black-1 Seater": [
+     "Schwarz",
+     "1-Sitzer"
+    ],
+    "Gray-2 Seater": [
+     "Grau",
+     "2-Sitzer"
+    ],
+    "Gray-1 Seater": [
+     "Grau",
+     "1-Sitzer"
+    ],
+    "Pink-2 Seater": [
+     "Rosa",
+     "2-Sitzer"
+    ],
+    "Pink-1 Seater": [
+     "Rosa",
+     "1-Sitzer"
+    ],
+    "White-2 Seater": [
+     "Weiss",
+     "2-Sitzer"
+    ],
+    "White-1 Seater": [
+     "Weiss",
+     "1-Sitzer"
+    ]
+   }
+  ],
+  "grund": "«Black three seater» und «Black» sind dieselbe Farbe"
+ }
+}

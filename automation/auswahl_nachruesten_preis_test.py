@@ -155,6 +155,15 @@ def main():
     pruefe(A.mass_unbelegt([("Farbe", ["1 m", "4 m"])], r((2, 5, ("1 m",)), (2, 5, ("4 m",)))) is None, "andere Optionen werden angehalten")
 
     # 28.12.2026: Titel legt sich auf einen Wert fest
+    # 28.12.2026 Mehrfachpack nie teurer als n Einzelne
+    md = lambda *P: (lambda z: (A.mengen_deckel([(None, w) for w, _, _ in P], z), [x["preis"] for x in z]))([{"preis": f"{p:.2f}", "ek": f"{e:.2f}" if e else None} for _, p, e in P])
+    pruefe(md((("1 Stück",), 36.90, 14), (("2 Stück",), 77.90, 29)) == (None, ["36.90", "72.90"]), "2 Stück teurer als 2 × 1 Stück bleibt stehen")
+    pruefe(md((("Marineblau",), 22.90, 8), (("Marineblau, 2 Stück",), 46.90, 16), (("Rot",), 22.90, 8)) == (None, ["22.90", "44.90", "22.90"]), "«Marineblau, 2 Stück» nicht gedeckelt")
+    pruefe(md((("Blau", "1 Stück"), 19.95, 5), (("Blau", "2 Stück"), 39.90, 9), (("Blau", "3 Stück"), 52.90, 13)) == (None, ["19.95", "39.90", "52.90"]), "fairer Mehrfachpreis wird verändert")
+    pruefe(md((("Blau", "1 Stück"), 20.90, 6), (("Blau", "2 Stück"), 45.90, 12), (("Rot", "1 Stück"), 99.90, 30)) == (None, ["20.90", "40.90", "99.90"]), "Deckel innerhalb derselben Farbe fehlt")
+    pruefe(md((("Rot", "1 Stück"), 10.90, 3), (("Blau", "2 Stück"), 40.90, 9)) == (None, ["10.90", "40.90"]), "Deckel über eine andere Farbe gezogen")
+    pruefe(md((("2 Stück",), 40.90, 9), (("4 Stück",), 99.90, 18)) == (None, ["40.90", "99.90"]), "ohne Einzelstück gedeckelt")
+    pruefe("Verlustschutz" in (md((("1 Stück",), 20.90, 14), (("2 Stück",), 77.90, 60))[0] or ""), "Deckel unter dem Verlustschutz ohne Halt")
     f = A.titel_legt_fest
     pruefe(f("Mechanische Tastatur mit 104 Tasten", [("Ausführung", ["104 Tasten", "61 Tasten"])]) is not None, "Titel mit einem Wert von zweien: kein Halt")
     pruefe(f("Keramiktasse 400 ml 3D Zebra", [("Farbe", ["Weiss", "Rot"]), ("Motiv", ["Zebra", "Elefant"])]) is not None, "zweite Option wird nicht geprüft")

@@ -40,7 +40,7 @@ ERSTEN Fehler ab (MAX_FEHLER, Std. 1) — ein systematischer Fehler darf nicht 3
 Variante (SKU, Preis, Bild, EK, Streichpreis, Gewicht), erst dann Ledger + Tag `auswahl-nachgeruestet`.
 DRY ist Standard: SCHARF=1 schreibt. NUR_HANDLE=… für einen Fall, CAP=… Versuche je Lauf.
 """
-import json, os, re, sys, time
+import json, math, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.environ.get("REPO", "/home/user/aban-news-landing"))
 from cj_stecker_pruefen import cj, cj_url, sku_rest          # noqa: E402
@@ -49,7 +49,7 @@ import stecker_ch                                             # noqa: E402
 from cj_stecker_eu_varianten import farbe_deutsch            # noqa: E402
 from kollektionstexte_nachbessern import gql                 # noqa: E402
 from auswahl_fehlt_messen import stamm                       # noqa: E402
-from auswahl_werte import (farbe, ausfuehrung, plane_optionen,  # noqa: E402,F401  (farbe/ausfuehrung: alte Aufrufer)
+from auswahl_werte import (farbe, ausfuehrung, hand_auswahl, hand_filter, plane_optionen,  # noqa: E402,F401  (farbe/ausfuehrung: alte Aufrufer)
                            uebersetze_ki, uebersetze_tabelle)
 from werbetest_sperre import gesperrt as werbetest_gesperrt, HINWEIS as WERBETEST_HINWEIS  # noqa: E402
 from preisfehler_varianten import (kosten_cj, sollpreis_cj, sollpreis_aus_ek, gewicht_gramm,  # noqa: E402
@@ -225,6 +225,32 @@ def titel_legt_fest(titel, optionen):
 MASS_WERT = re.compile(r"(\d+(?:\.\d+)?)\s*(m|cm|ml|l|Stück|g|kg)")
 
 
+STUECK = re.compile(r"^(?:(.*?)\s*[,·]?\s+)?(\d+)\s*(Stück|Paar)$")
+
+
+def mengen_deckel(rows, zeilen):
+    """28.12.2026: Ein Mehrfachpack kostet nie mehr als dieselbe Zahl Einzelner («2 Stück» 77.90 neben «1 Stück» 36.90; «Marineblau, 2 Stück» 46.90 neben «Marineblau» 22.90).
+    Senkt `zeilen[i]["preis"]` auf den nächsten .90-Preis bis n × Einzelpreis. → None oder Fehlergrund, wenn der Verlustschutz-Boden darüber liegt."""
+    wo = {w: i for i, (_, w) in enumerate(rows)}
+    for i, (_, w) in enumerate(rows):
+        for d, x in enumerate(w):
+            m = STUECK.match(x or "")
+            if not m or int(m[2]) < 2:
+                continue
+            rest, n = (m[1] or "").strip(" ,·"), int(m[2])
+            einzeln = ([rest, f"{rest}, 1 {m[3]}", f"{rest} · 1 {m[3]}"] if rest else [f"1 {m[3]}"])
+            j = next((wo[k] for e in einzeln for k in [w[:d] + (e,) + w[d + 1:]] if k in wo), None)
+            if j is None:
+                continue
+            deckel = n * float(zeilen[j]["preis"])
+            if float(zeilen[i]["preis"]) > deckel + 1e-9:
+                neu = math.floor(deckel + 0.1 + 1e-9) - 0.10
+                if zeilen[i]["ek"] and neu < boden_verlustschutz(float(zeilen[i]["ek"])) - 1e-9:
+                    return f"{x!r} kostet mehr als {n} Einzelne, der Deckel {neu:.2f} liegt unter dem Verlustschutz → Mensch"
+                zeilen[i]["preis"] = f"{neu:.2f}"
+    return None
+
+
 def mass_unbelegt(optionen, rows, titel=""):
     """28.12.2026: Kunstleder «1 m … 4 m» zum selben CJ-Preis und fast gleichen Gewicht (520–560 g), «1x-1M … 12x-1M» wurde «1 Stück … 12 Stück» für je CHF 21.90.
     Doppelte Länge/Menge ohne jeden Unterschied bei Preis UND Gewicht ist nicht glaubhaft → Mensch. → Grund oder None"""
@@ -274,6 +300,12 @@ def plane(zeile):
     vs = d["data"].get("variants") or []
     if len(vs) < 2:
         return None, f"CJ führt {len(vs)} Variante(n)"
+    von_hand = hand_auswahl(p["id"], vs)              # 28.12.2026: Handentscheide (data/auswahl_hand.json); fertige Bezeichnungen gehen vor jede Regel
+    if von_hand:
+        vs = [v for v, _ in von_hand["zeilen"]]
+    vs, grund = hand_filter(p["id"], vs) if not von_hand else (vs, None)
+    if grund or len(vs) < 2:
+        return None, grund or "nach dem Handentscheid keine Auswahl mehr"
     for v in vs:
         s_ = v.get("variantSku") or ""
         if s_ != s_.strip() or not SKU_BESTELLBAR.fullmatch(s_) or re.match(r"^CJ-\d{10,}$", s_, re.I):
@@ -315,7 +347,7 @@ def plane(zeile):
             if rest[0][1] != "EU" or preis(vs[0]) > cmin_alle * 1.15:
                 return None, "nach Stecker-Filter eine Variante ohne sicheren EU-Stecker / teurer → Mensch"
             return {"p": p, "var": var, "optionen": [], "plan": [{"werte": (), "sku": vs[0]["variantSku"]}]}, None
-    op, grund = plane_optionen(vs, p["title"], ki=(uebersetze_tabelle if NUR_TABELLE else uebersetze_ki) if KI else None)
+    op, grund = (von_hand, None) if von_hand else plane_optionen(vs, p["title"], ki=(uebersetze_tabelle if NUR_TABELLE else uebersetze_ki) if KI else None)
     if not op:
         return None, grund
     rows = op["zeilen"]
@@ -389,6 +421,9 @@ def plane(zeile):
     preise, preis_hinweis, preis_fehler = preis_plan(heute, ek, streich, rows, cmin, gew_shop)
     if preis_fehler:
         return None, preis_fehler
+    deckel_fehler = mengen_deckel(rows, preise)
+    if deckel_fehler:
+        return None, deckel_fehler
     plan = []
     for (v, w), pz in zip(rows, preise):
         bild = stamm(v["variantImage"]) if v.get("variantImage") else None
