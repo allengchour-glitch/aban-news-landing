@@ -1017,3 +1017,5 @@
 2026-12-24T06:46:01.263Z	luxe-epic-warm.wav	17.04	allgemein	cjreel-2007350314581913601	stimme:nein	anteil		ab:A
 2026-12-27T22:06:06.412Z	mixkit-dreamy-jazz-645.mp3	11	mode	cjreel-CJNS170497001AZ	stimme:nein	anteil		ab:A
 2026-12-27T22:14:26.123Z	luxe-epic-winter.wav	19.32	allgemein	cjreel-CJYDQTJM00036-Red	stimme:nein	anteil		ab:A
+2026-12-28T02:05:46.000Z	mixkit-serene-view-443.mp3	38.25	home	bildreel-seidenkissenbezug-25-momme-48x74cm-619400	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-28T02:08:38.000Z	luxe-epic-trailer.wav	44.5	mode	bildreel-geblumter-damen-schal-mit-quasten-215808	stimme:nein	anteil	quelle:bild	ab:B
