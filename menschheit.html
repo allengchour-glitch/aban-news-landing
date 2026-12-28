@@ -16,13 +16,12 @@
 <link rel="preload" href="/assets/menschheit/v1/feuerhain.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/menschheit/v1/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link id="startstil" rel="stylesheet" href="/assets/menschheit/v1/start.css">
-<link rel="stylesheet" href="/assets/menschheit/v16/duo.css?v=2">
+<link rel="stylesheet" href="/assets/menschheit/v18/duo.css">
 <script defer src="/js/vendor/peerjs.min.js"></script>
 <script defer src="/js/arcade-net.js?v=3"></script>
-<script defer src="/js/arcade-presence.js?v=9"></script>
-<script defer src="/js/arcade-chat.js?v=2"></script>
-<script defer src="/assets/menschheit/v16/duo.js?v=3"></script>
-<script type="module" src="/assets/menschheit/v16/start.js?v=5"></script>
+<script defer src="/js/arcade-presence.js?v=10"></script>
+<script defer src="/js/vendor/qrcode-generator.js"></script>
+<script type="module" src="/assets/menschheit/v18/start.js"></script>
 <style>
 #inselzeit{font:inherit;color:inherit;min-width:0;width:100%;background:white;border:1px solid #abc5bc;border-radius:12px;padding:12px 14px;cursor:pointer;color-scheme:light}
 @media(max-height:900px){
@@ -52,15 +51,8 @@
  #formen [data-wahl]{padding:3px 9px}
  #formen form:has(#epocheWahl) :is(label,.aktion){grid-column:2}
 }
-#eingang .duo{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
-#eingang .duo button{justify-content:center;gap:8px;padding-inline:7px}
-#eingang .duo button i{margin:0;opacity:1}
-#eingang #koop{background:linear-gradient(155deg,#1d7467,#0e4841);color:#ffedbb;border-color:#c4ddac91}
-@media(max-width:365px){#eingang .duo button{font-size:14px}}
-:is(#kampagne,#bach) span{display:flex;flex-direction:column;min-width:0}
-:is(#kampagne,#bach):not(.gold) small{color:#ffe09b}
 @media(max-height:780px){#eingang nav{gap:8px;margin-top:18px}#eingang nav button{min-height:45px;padding-block:8px}}
-@media(max-height:490px) and (orientation:landscape){#eingang nav{gap:6px;margin-top:9px}#eingang nav button{min-height:37px;padding-block:4px}#kampagne small{display:none}}
+@media(max-height:490px) and (orientation:landscape){#eingang nav{gap:6px;margin-top:9px}#eingang nav button{min-height:37px;padding-block:4px}}
 </style>
 <style data-spielfeld>
 /* Feiner Kompassrand und Licht zum Kartenrand, unter den Bedienelementen. */
@@ -86,11 +78,6 @@ body #splash{background-image:radial-gradient(ellipse at center,#ffb24824,transp
  <nav aria-label="Hauptmenü">
   <button type="button" id="weiter" class="gold" hidden><i data-icon="play"></i><span>Weiterspielen<small></small></span><i data-icon="rechts"></i></button>
   <button type="button" id="steinzeit" class="gold"><i data-icon="feuer"></i><span>In der Steinzeit starten<small>Feuerhain · 24 Menschen · 10 Epochen</small></span><i data-icon="rechts"></i></button>
-  <!-- Wunsch des Besitzers vom 28.12.: „Am Mühlbach" ist ein eigenes kleines Spiel und steht nicht mehr im Menü. Der Online-Koop startet darüber, darum bleibt die Taste im Dokument. -->
-  <button type="button" id="bach" hidden><i data-icon="kompass"></i><span>Ego-Abenteuer<small>Am Mühlbach · 9 Missionen</small></span><i data-icon="rechts"></i></button>
-  <button type="button" id="kampagne"><i data-icon="buch"></i><span>Kampagne<small>Das Feuer von Feuerhain</small></span><i data-icon="rechts"></i></button>
-  <div class="duo"><button type="button" id="neu"><i data-icon="welt"></i>Neue Welt</button>
-   <button type="button" id="koop"><i data-icon="team"></i>Online-Koop</button></div>
   <button type="button" id="staende"><i data-icon="ordner"></i>Spielstände<span class="anzahl" hidden></span><i data-icon="rechts"></i></button>
   <button type="button" id="hilfe"><i data-icon="buch"></i>Spielhilfe<i data-icon="rechts"></i></button>
  </nav>
