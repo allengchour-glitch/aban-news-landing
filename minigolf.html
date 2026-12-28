@@ -15,19 +15,19 @@
 </head>
 <body>
 <main id="spiel" class="start">
- <div id="feld" aria-label="Minigolfbahn. Über die Bahn Richtung Ziel streichen und dann auf Schlagen tippen."><canvas></canvas><canvas></canvas></div>
+ <div role="group" id="feld" aria-label="Minigolfbahn. Über die Bahn Richtung Ziel streichen und dann auf Schlagen tippen."><canvas></canvas><canvas></canvas></div>
  <header>
   <a class="rund" href="/spiele.html" aria-label="Alle Spiele">‹</a>
   <div id="logos">aban <em>Arcade</em></div>
   <div id="bahn" hidden><small></small><strong></strong></div>
-  <button class="rund" id="ton" aria-label="Ton" aria-pressed="true">♫</button>
-  <button class="rund" id="hilfe" aria-label="Spielregeln">?</button>
+  <button type="button" class="rund" id="ton" aria-label="Ton" aria-pressed="true">♫</button>
+  <button type="button" class="rund" id="hilfe" aria-label="Spielregeln">?</button>
  </header>
  <div id="start">
   <div id="titel"><span>✦ &nbsp; 9 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
   <div id="auswahl" class="glas">
-   <button id="online" class="gold">Online-Duell <span>↗</span></button>
-   <div class="paar"><button id="solo">Allein spielen</button><button id="lokal">2–4 vor Ort</button></div>
+   <button type="button" id="online" class="gold">Online-Duell <span>↗</span></button>
+   <div class="paar"><button type="button" id="solo">Allein spielen</button><button type="button" id="lokal">2–4 vor Ort</button></div>
    <p id="rekord">Bergsee-Tour &nbsp; · &nbsp; Par 28</p>
   </div>
  </div>
@@ -35,15 +35,15 @@
   <div id="punkte"></div>
   <div id="info" role="status" hidden></div>
   <div id="pult" class="glas">
-   <div class="zeile"><strong id="zug"></strong><button id="karte">Wertung</button></div>
+   <div class="zeile"><strong id="zug"></strong><button type="button" id="karte">Wertung</button></div>
    <div id="tipp"></div>
-   <fieldset id="steuerung">
+   <fieldset id="steuerung"><legend>Schlag einstellen</legend>
     <div class="zeile"><label for="kraft">Kraft</label><input type="range" id="kraft" min="1" max="100" value="55"><output id="prozent"></output></div>
-    <div class="zeile"><button id="links" aria-label="Fein nach links">◀︎</button><button id="rechts" aria-label="Fein nach rechts">▶︎</button><button id="spin">Drall</button><button id="los" class="gold">Schlagen</button></div>
+    <div class="zeile"><button type="button" id="links" aria-label="Fein nach links">◀︎</button><button type="button" id="rechts" aria-label="Fein nach rechts">▶︎</button><button type="button" id="spin">Drall</button><button type="button" id="los" class="gold">Schlagen</button></div>
    </fieldset>
   </div>
  </section>
- <dialog id="fenster" aria-labelledby="titel2"><h2 id="titel2"></h2><div id="inhalt"></div></dialog>
+ <dialog id="fenster" aria-labelledby="titel2"><h2 id="titel2">Alpengolf</h2><div id="inhalt"></div></dialog>
 </main>
 <noscript>Alpengolf benötigt JavaScript.</noscript>
 </body></html>

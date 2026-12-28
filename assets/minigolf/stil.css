@@ -44,8 +44,9 @@ h1 i{font-style:normal;color:var(--gold)}
 .zeile{justify-content:space-between}
 #zug{color:#ffe28b;font-weight:800}#karte{background:none;box-shadow:none;min-height:32px;padding:3px 10px;font-size:14px}
 #tipp{color:#d9efe1;font-size:14px;margin:3px 0;min-height:17px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 fieldset{padding:0;border:0;min-width:0}
-#steuerung .zeile:first-child{height:37px;margin-bottom:5px}
+#steuerung .zeile:first-of-type{height:37px;margin-bottom:5px}
 #steuerung button{padding:6px;min-width:42px}
 #los{flex:1}#spin{font-size:14px;width:22%}
 input{accent-color:var(--gold);width:40px;flex:1;min-height:33px;cursor:pointer}
@@ -72,4 +73,4 @@ tfoot{background:#062e26;color:#ffde81}
  #steuerung button{min-width:34px;font-size:14px}.zeile{gap:4px}
  #tipp{font-size:12px}#logos{font-size:14px}#bahn{padding:5px}#bahn strong{font-size:14px}
 }
-@media(max-height:390px) and (orientation:landscape){.glas,header,#punkte{width:46%;right:1%}#titel{top:22%}#feld,.start #feld{right:47%}#rekord{display:none}#tipp{margin:0}#steuerung .zeile:first-child{height:28px}#punkte{top:64px}}
+@media(max-height:390px) and (orientation:landscape){.glas,header,#punkte{width:46%;right:1%}#titel{top:22%}#feld,.start #feld{right:47%}#rekord{display:none}#tipp{margin:0}#steuerung .zeile:first-of-type{height:28px}#punkte{top:64px}}
