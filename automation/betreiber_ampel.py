@@ -1151,6 +1151,20 @@ def fortura_bestand_alter():
         return f"FORTURA-BESTAND: unklar ({type(e).__name__})"
 
 
+def kollektion_teilwort():
+    """KOLL-TEILWORT: neue Kategorie-Regeln, die fremde Ware hereinziehen — Stand von automation/kollektion_teilwort_wache.py (täglich, nur neue Fälle)."""
+    b = os.path.join(REPO, "dropship", "KOLLEKTION-TEILWORT.md")
+    try:
+        t = open(b, encoding="utf-8").read()
+        alt = (time.time() - os.path.getmtime(b)) / 3600
+        n = int(re.search(r"davon (\d+) neu", t).group(1))
+    except (OSError, AttributeError, ValueError):
+        return "KOLL-TEILWORT: unklar (kein Bericht)"
+    if alt > 50:
+        return f"KOLL-TEILWORT: unklar (Bericht {alt:.0f} h alt)"
+    return f"KOLL-TEILWORT: ⚠️ {n} neue Kategorie-Regel(n) mit fremder Ware → dropship/KOLLEKTION-TEILWORT.md" if n else None
+
+
 def kollektion_doppel_offen():
     """KOLL-DOPPEL: n offene Gruppen mit gleicher Regel und zwei Web-Adressen — Stand von automation/kollektion_doppel.py
     (23.09.2026, täglich scharf im Aufseher). Liest die Kopfzeile «OFFEN: n» des Berichts; 0 → keine Zeile."""
@@ -2062,7 +2076,7 @@ AMPEL_ALLE_HINWEIS = "python3 automation/betreiber_ampel.py --alle zeigt alles"
 AMPEL_DAUERPOSTEN = frozenset({
     "bot_puls", "guard_vollpass_netz", "indexnow_netz", "theme_marken_netz", "headless_netz", "unterkat_netz", "server_platte_netz",
     "filtergrenze_netz", "claude_md_groesse", "merkliste_netz", "echte_bewertungen_netz", "lux_assistent_netz", "google_feedback",
-    "merchant_sperren", "kategorie_offen", "kollektion_doppel_offen", "metricool_kanaele", "social_meta_live", "azure_stimme", "datei_speicher_voll",
+    "merchant_sperren", "kategorie_offen", "kollektion_doppel_offen", "kollektion_teilwort", "metricool_kanaele", "social_meta_live", "azure_stimme", "datei_speicher_voll",
     "video_deckel", "tiktok_queue_alt", "ki_textstufe", "groq_kontingent", "eimer_tief", "ki_guthaben", "codex_github", "server_waechter",
     "judgeme_verdacht", "startseiten_optik", "startseiten_gewicht", "such_boosts", "social_sperre", "gsc_tot", "index_stand",
     "chatgpt_landeseiten", "ki_antworten", "wearable_seo", "koll_versprechen", "koll_leer", "texte_angehalten", "cj_suche_tor",

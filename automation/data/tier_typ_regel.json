@@ -1,0 +1,401 @@
+{
+ "_zweck": "Tierartikel mit falscher Warengruppe (28.12.2026). Gemessen am Export vom 27.12.: 150 von 67'262 aktiven Produkten («Plüschtier für Hunde» unter Spielzeug & Spiele, «Trinkbrunnen für Katzen» unter Sport). Gelesen von tier_typ_heilen.py und lib/tier_typ.mjs.",
+ "typ": "Haustierbedarf",
+ "tier": [
+  "(?<![A-Za-zÄÖÜäöüß])für (?:[A-Za-zÄÖÜäöüß]+ )?(?:(?:kleine|grosse|mittelgrosse|mittlere) )?(?:Hund|Hunde|Hunden|Katze|Katzen|Haustier|Haustiere|Haustieren|Welpen|Kätzchen|Kleintiere|Reptilien|Aquarien)(?![A-Za-zÄÖÜäöüß])",
+  "(?<![A-Za-zÄÖÜäöüß])(?:Hunde|Katzen|Haustier|Welpen)-?(?:[Bb]ett|[Nn]apf|[Ll]eine|[Hh]alsband|[Gg]eschirr|[Ss]pielzeug|[Mm]antel|[Jj]acke|[Pp]ullover|[Dd]ecke|[Bb]ox|[Rr]ucksack|[Bb]ürste|[Tt]oilette|[Kk]lo|[Ss]treu|[Zz]elt|[Hh]öhle|[Kk]orb|[Tt]rage|[Kk]leidung|[Ff]utter|[Tt]reppe|[Rr]ampe|[Ss]chuhe|[Mm]atte|[Tt]unnel|[Aa]ngel|[Mm]inze|[Bb]aum|[Tt]asche mit|[Tt]asche aus|[Tt]asche Outdoor|[Ss]ofa)",
+  "(?<![A-Za-zÄÖÜäöüß])Hunde- und Katzen(?:rucksack|bett|decke|napf|spielzeug)",
+  "(?<![A-Za-zÄÖÜäöüß])(?:Hunde|Katzen)(?:toilettenbeutel|kratzbaum|wasserbrunnen|spielmatte)"
+ ],
+ "nicht": "Besitzer|Menschen|Motiv|Muster-Kissen|Kissenbezug|[Kk]issen (?:für Mädchen|fürs Sofa|aus Plüsch)|Sofabezug|Sofaabdeckung|Sofa-Überwurf|Hoodie|Kapuzen-?Sweatshirt|T-Shirt|Print|Design|Rucksack mit Allover|Allover-Print|Puzzle|Diamond Painting|Malen nach Zahlen|Kreuzstich|Sticker|Aufkleber|Wandbild|Brosche|Ohrring|Kette mit|Schlüsselanhänger|(?<![A-Za-z])Tasse|Becher|Fussmatte|Hausschuhe für (?:Damen|Herren|Kinder)|Schild(?!kröte)|Meditation",
+ "tags_weg": {
+  "Spielzeug & Spiele": [
+   "spielzeug",
+   "kinder",
+   "plueschtier",
+   "pluesch",
+   "spielzeug-ch-front"
+  ],
+  "Spass-Elektronik": [
+   "spielzeug",
+   "kinder",
+   "rc",
+   "gadgets",
+   "gadget",
+   "elektronik",
+   "tech"
+  ],
+  "Gadget": [
+   "gadgets",
+   "gadget",
+   "elektronik",
+   "tech",
+   "trend"
+  ],
+  "Elektronik": [
+   "gadgets",
+   "gadget",
+   "elektronik",
+   "tech"
+  ],
+  "Taschen": [
+   "tasche",
+   "taschen",
+   "accessoire",
+   "kategorie-tasche",
+   "kat-taschen",
+   "damen-taschen",
+   "sort-damen-weitere-taschen",
+   "sort-herren-weitere-taschen",
+   "rucksack"
+  ],
+  "Küche & Bar": [
+   "kueche",
+   "kochen",
+   "haushalt"
+  ],
+  "Wohnen & Deko": [
+   "wohnen",
+   "dekoration",
+   "haushalt"
+  ],
+  "Haushalt & Wohnen": [
+   "wohnen",
+   "dekoration",
+   "haushalt"
+  ],
+  "Heimtextilien": [
+   "wohnen",
+   "dekoration",
+   "haushalt"
+  ],
+  "Aufbewahrung & Organizer": [
+   "aufbewahrung",
+   "organizer",
+   "haushalt",
+   "wohnen"
+  ],
+  "Partydeko & Ballone": [
+   "partydeko",
+   "party",
+   "ballon"
+  ],
+  "Damenmode": [
+   "damen",
+   "mode"
+  ],
+  "Herrenmode": [
+   "herren",
+   "mode"
+  ],
+  "Mode": [
+   "mode",
+   "damen"
+  ],
+  "Beauty-Tools": [
+   "beauty"
+  ],
+  "Beauty & Pflege": [
+   "beauty"
+  ],
+  "Nageldesign": [
+   "beauty",
+   "nageldesign",
+   "naegel"
+  ],
+  "Kinderschuhe": [
+   "schuhe",
+   "kinder",
+   "kinderschuhe"
+  ],
+  "Herrenschuhe": [
+   "schuhe",
+   "herren",
+   "herrenschuhe"
+  ],
+  "Werkzeug & Heimwerken": [
+   "werkzeug",
+   "heimwerken"
+  ],
+  "Sport & Outdoor": [
+   "sport",
+   "outdoor",
+   "fitness"
+  ],
+  "Auto-Zubehör": [
+   "auto"
+  ],
+  "Basteln & DIY": [
+   "basteln",
+   "diy"
+  ]
+ },
+ "tags_dazu": [
+  "haustier",
+  "pet"
+ ],
+ "kanarien": [
+  [
+   "Beissfestes Plüschtier mit Sound für Hunde",
+   true
+  ],
+  [
+   "Trinkbrunnen für Katzen",
+   true
+  ],
+  [
+   "Hunde- und Katzenrucksack für unterwegs",
+   true
+  ],
+  [
+   "Haustier-Rucksack mit Sichtfenster, bis 10 kg",
+   true
+  ],
+  [
+   "Plüsch-Hundespielzeug mit Knisterpapier",
+   true
+  ],
+  [
+   "Katzenangel mit Herz-Quaste",
+   true
+  ],
+  [
+   "Winter-Hundejacke mit vier Beinen",
+   true
+  ],
+  [
+   "Geruchshemmender Abfalleimer für Katzenstreu",
+   true
+  ],
+  [
+   "Digitales pH-Messgerät für Aquarien",
+   true
+  ],
+  [
+   "Plüsch-Nest für Kleintiere – & waschbar",
+   true
+  ],
+  [
+   "Interaktives Plüschspielzeug für grosse Hunde",
+   true
+  ],
+  [
+   "Hoodie mit Katzentasche, Langarm",
+   false
+  ],
+  [
+   "Tie-Dye Hoodie für Haustiere & Besitzer",
+   false
+  ],
+  [
+   "Niedliches Katzen-Kissen für Mädchen",
+   false
+  ],
+  [
+   "Einkaufstasche mit Katzen-Print",
+   false
+  ],
+  [
+   "Rucksack mit Katzenmotiv",
+   false
+  ],
+  [
+   "Aufladbare Elektroscheren für Haustiere und Menschen",
+   false
+  ],
+  [
+   "Katzen Diamond Painting Set",
+   false
+  ],
+  [
+   "Niedlicher Katzen-Rucksack mit Allover-Print",
+   false
+  ],
+  [
+   "Bodenmatte für Hundertwasser-Fans",
+   false
+  ],
+  [
+   "Plüschtier Hund, 30 cm, für Kinder",
+   false
+  ],
+  [
+   "Süsse Katzen-Slipper für Damen und Herren",
+   false
+  ],
+  [
+   "Katzenauge-Nagellack",
+   false
+  ],
+  [
+   "Kostüm Hund für Kinder",
+   false
+  ],
+  [
+   "Robuster Haustier-Sofabezug (einzeln)",
+   false
+  ],
+  [
+   "Hundespielzeug Schildkröte oder Maus, fährt und macht Geräusche",
+   true
+  ],
+  [
+   "Schild «Vorsicht vor dem Hund» für Hunde",
+   false
+  ]
+ ],
+ "aus_spielzeug": {
+  "_zweck": "28.12.2026: «plüsch» im Titel setzte in cj_category_fill.mjs jede Ware auf «Spielzeug & Spiele» (Mantel, Winterstiefel, Handtasche, Lenkradbezug standen beim Kinderspielzeug). Nur für diese Gruppe; erste passende Zeile gewinnt; «echt» = es IST ein Spielzeug.",
+  "von": "Spielzeug & Spiele",
+  "echt": "[Pp]lüschtier|[Kk]uscheltier|[Ss]tofftier|[Pp]uppe|[Ff]igur|[Ss]piel|BRUDER|bworld|[Bb]austein|[Pp]uzzle|[Ss]chlüsselanhänger|[Aa]nhänger|[Ss]prinkler|[Kk]issen|Barbie|LEGO|Playmobil|[Pp]lanschbecken|[Pp]lüschbär-Kostüm",
+  "zeilen": [
+   [
+    "(?:[Bb]aby|[Kk]inder|[Kk]leinkind|[Mm]ädchen|[Jj]ungen|[Ll]auflern).*(?:[Ss]chuh|[Ss]tiefel|[Bb]oots|[Ss]neaker|[Ff]inkli|[Ss]lipper)|(?:[Ss]chuh|[Ss]tiefel|[Bb]oots|[Ss]neaker|[Ff]inkli|[Ss]lipper).*(?:[Bb]aby|[Kk]inder|[Kk]leinkind|[Mm]ädchen|[Jj]ungen)",
+    "Kinderschuhe"
+   ],
+   [
+    "[Hh]ausschuh|[Ww]interstiefel|[Ss]chneestiefel|[Pp]antoffel|[Ss]neaker(?![a-z])",
+    "Schuhe"
+   ],
+   [
+    "[Kk]ostüm|[Oo]verall.*(?:Erwachsene|Löwe|Fuchs|Katze)",
+    "Kostüme & Verkleidung"
+   ],
+   [
+    "[Ss]trampler|(?:Baby|Kinder)[- ].*(?:[Oo]verall|[Ss]et mit Kapuze|[Jj]acke|[Pp]ullover|[Hh]ose)|[Oo]verall für Babys",
+    "Baby & Kinder"
+   ],
+   [
+    "[Hh]erren.*(?:[Mm]antel|[Jj]acke|[Pp]ullover|[Hh]oodie|[Hh]ose|[Pp]yjama)",
+    "Herrenmode"
+   ],
+   [
+    "[Mm]antel|[Jj]acke(?![a-z])|[Pp]ullover|[Hh]oodie|[Ll]oungewear|[Pp]yjama|[Bb]ademantel",
+    "Damenmode"
+   ],
+   [
+    "[Hh]andtasche|[Uu]mhängetasche|[Kk]osmetiktasche|[Pp]lüschtasche|[Ss]tofftasche|[Tt]aschen-Set|[Rr]ucksack",
+    "Taschen"
+   ],
+   [
+    "[Mm]ütze|[Ss]chal(?![a-z])|[Pp]lüschschal|[Hh]andschuhe|[Oo]hrenwärmer",
+    "Accessoires"
+   ],
+   [
+    "[Ll]enkradbezug|[Aa]utositz",
+    "Auto-Zubehör"
+   ],
+   [
+    "[Ww]eihnachtsbaumdecke",
+    "Partydeko & Ballone"
+   ],
+   [
+    "[Kk]uscheldecke|(?<![A-Za-zÄÖÜäöüß-])[Dd]ecke mit|[Ff]ussmatte|[Tt]eppich",
+    "Wohnen & Deko"
+   ],
+   [
+    "[Tt]aschentuchbox|[Aa]ufbewahrungsbox",
+    "Aufbewahrung & Organizer"
+   ]
+  ],
+  "tags_weg": [
+   "spielzeug",
+   "plueschtier",
+   "spielzeug-ch-front"
+  ],
+  "kanarien": [
+   [
+    "Herren Plüsch-Mantel mit Leopardenmuster",
+    "Herrenmode"
+   ],
+   [
+    "Baby Lauflernschuhe mit Plüschfutter",
+    "Kinderschuhe"
+   ],
+   [
+    "Mädchen Plüsch-Winterstiefel",
+    "Kinderschuhe"
+   ],
+   [
+    "Plüsch-Hausschuhe mit Bärenmotiv, flache Sohle, Gr. 36–45",
+    "Schuhe"
+   ],
+   [
+    "Plüsch-Overall Katze für Erwachsene",
+    "Kostüme & Verkleidung"
+   ],
+   [
+    "Plüsch Baby Strampler mit langen Ärmeln",
+    "Baby & Kinder"
+   ],
+   [
+    "Flauschige Plüschtasche für Damen",
+    "Taschen"
+   ],
+   [
+    "Dicke Plüsch-Wintermütze mit Ohrklappen",
+    "Accessoires"
+   ],
+   [
+    "Plüschschal für Herbst und Winter",
+    "Accessoires"
+   ],
+   [
+    "Lenkradbezug Plüsch Leopard",
+    "Auto-Zubehör"
+   ],
+   [
+    "Plüsch-Weihnachtsbaumdecke · 78 cm",
+    "Partydeko & Ballone"
+   ],
+   [
+    "Kuscheldecke mit kurzen Plüschfasern · 110 x 150 cm",
+    "Wohnen & Deko"
+   ],
+   [
+    "Kürbis-Plüsch-Taschentuchbox",
+    "Aufbewahrung & Organizer"
+   ],
+   [
+    "Kapuzenpullover aus Plüsch",
+    "Damenmode"
+   ],
+   [
+    "Plüschtier-Rucksack für Kinder",
+    null
+   ],
+   [
+    "Shiba Inu Plüschkissen",
+    null
+   ],
+   [
+    "BRUDER bworld Frau mit hellem Hauttyp und blauer Hose",
+    null
+   ],
+   [
+    "Puppenhaus Sofa für Kinder",
+    null
+   ],
+   [
+    "Plüschtier Hase, 30 cm",
+    null
+   ],
+   [
+    "Kinder-Kostüm Pirat",
+    "Kostüme & Verkleidung"
+   ],
+   [
+    "Ankleidespiel aus Holz mit Hasen und Bären",
+    null
+   ],
+   [
+    "Transparente 3D Plüsch-Puppen Aufbewahrungstasche – 2-Pack",
+    null
+   ],
+   [
+    "30 cm Plüschbär-Kostüm – Schneemann-Set",
+    null
+   ]
+  ]
+ }
+}

@@ -3867,3 +3867,10 @@ gid://shopify/Product/16780488311175	ok	Projektor mit manuellem Fokus
 gid://shopify/Product/16788387922311	ok	LED-Projektor mit Bluetooth-Lautsprecher
 gid://shopify/Product/16803837378951	ok	Smartwatch WS10 mit 128 GB Speicher
 gid://shopify/Product/16809620078983	ok	Smartwatch mit Bluetooth-Telefonie und Silikonarmband
+gid://shopify/Product/16825915212167	ok	Gesichtsmassagegerät mit LED-Licht und Ultraschall
+gid://shopify/Product/15449481642369	ok	Portables LED-Makeup-Spiegelset
+gid://shopify/Product/15450857865601	ok	Nacken- und Schultermassagegerät mit Knetfunktion
+gid://shopify/Product/15451638759809	ok	Kabellose Solar-Überwachungskamera
+gid://shopify/Product/15455300845953	ok	Gesichtsgerät mit Wärme, LED-Licht und Stromimpulsen
+gid://shopify/Product/15461853528449	nicht-versendbar	LED-Tischlampe
+gid://shopify/Product/15480458576257	ok	Smartwatch T95 mit eingebauten Kopfhörern

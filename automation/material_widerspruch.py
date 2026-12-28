@@ -20,18 +20,19 @@ dropship/_material_widerspruch.tsv (id, alt_titel, neu_titel). Bericht dropship/
 Quelle: /tmp/versprechen_export.jsonl (Bulk von versprechen_wache.py, < 30 h) — sonst eigener Export.
   python3 automation/material_widerspruch.py --selbsttest
 """
-import json, os, re, sys, time
+import fcntl, json, os, re, sys, time
 
 HIER = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 SCHARF = os.environ.get("SCHARF") == "1"
 DATEN = json.load(open(os.path.join(HIER, "data", "material_widerspruch.json"), encoding="utf-8"))
 LEDGER = os.path.join(REPO, "dropship", "_material_widerspruch.tsv")
+VORHER = os.path.join(REPO, "dropship", "_material_widerspruch_vorher.jsonl")   # Titel, Text und SEO vor jeder Änderung (seit 28.12.2026)
 BERICHT = os.path.join(REPO, "dropship", "MATERIAL-WIDERSPRUCH.md")
 
 MATERIALZEILE = re.compile(r"Material:\s*([^·|\n]{2,80}?)(?:\s{2,}|Gewicht:|Muster:|Farbe:|Grösse:|Stil:|Masse:|$)")
 TITEL_LEDER = re.compile(r"leder", re.I)
-TITEL_SCHON_EHRLICH = re.compile(r"\bpu\b|kunst-?leder|lederimitat|kunstleder|vegan|faux|optik|look|imitat|öko-?leder", re.I)
+TITEL_SCHON_EHRLICH = re.compile(r"\bpu\b|pvc|mi[kc]rofaser-?leder|superfaser|synthetik|textur|kunstwild|kunst-?leder|lederimitat|kunstleder|vegan|faux|optik|look|imitat|öko-?leder", re.I)
 ERSATZ = re.compile(r"\bpu\b|pu-?leder|kunstleder|polyurethan|lederimitat|synthetisch\w*\s+(?:leder|pu)|synthetisches leder", re.I)
 ECHT_IN_MATERIAL = re.compile(r"(?<![a-z])(?:echt|rinds?|kalbs|schafs|ziegen|vollnarben|nappa|wild)?leder(?![a-z])", re.I)
 ANDERE = {   # nur melden
@@ -43,16 +44,42 @@ ANDERE = {   # nur melden
 ANDERE_AUSN = re.compile(r"optik|look|gefühl|haptik|print|seidenmatt|seidig|leine|halsband|hunde|katzen|für (?:glas|holz|seide)", re.I)
 
 
+# 28.12.2026: zweite Quelle. Die Regel oben sah nur Produkte mit einer Zeile «Material: …»; bei 152 aktiven Titeln mit «Leder» stand der Beleg im
+# Fliesstext («Das Obermaterial aus hochwertigem Kunst-PU»). Futter, Sohle, Absatz und Einlage aus PU zählen nicht: das kann echtes Leder aussen sein.
+KUNST = (r"(?:Kunst-?PU|künstliche[mnrs]? (?:PU|Leder)|synthetische[mnrs]? (?:PU|Leder)|PU[-‑ ]?Lederimitat|PU[-‑ ]?Leder|PU-(?:Ober)?[Mm]aterial|Kunstleder|Kunstwildleder|(?:Wild|Spalt)?[Ll]ederimitat|"
+         r"Mi[kc]rofaserleder|Polyurethan|Lederoptik|Wildlederoptik|\bPU\b)")
+INNEN = re.compile(r"(?:Innen(?:futter|sohle|material|seite|leben)|Insole|Futter|[Ss]ohle|Einlage|Polster(?:ung)?|Beschichtung|[Aa]bsatz|Füllung|ausgekleidet)[^.;<·]{0,45}?" + KUNST
+                   + r"|" + KUNST + r"[-‑ ]?(?:und \w+ )?(?:Innen|Futter|Sohle|Aussensohle|Laufsohle|Beschichtung|Zwischensohle|Schaum|Polster|Absatz|Kapuze|Einlage|ausgekleidet)")
+KUNST_RX = re.compile(KUNST)
+ECHT_TEXT = re.compile(r"[Ee]cht(?:es|em|er)? ?(?:Rinds?|Kalbs|Schafs)?[Ll]eder|Rinds?leder|Kuhleder|Vollnarb|Schweinsleder|Schafleder|Naturleder|Spaltleder(?!imitat)|Nappaleder")
+
+
+# Pflege, Farbe und Werkzeug FÜR Leder nennen «Leder» als Einsatzort, nicht als Material («Lederpflege», «Lederreparaturcreme»)
+FUER_LEDER = re.compile(r"leder\w*[- ]?(?:pflege|reparatur|creme|balsam|farbe|fett|wachs|reinig|politur|spray|nadel|ahle|loch|stanz|kleber|schneid|schärf|werkzeug|näh)|für leder", re.I)
+
+
+def fliesstext_befund(html):
+    """→ ("kunst", Fundstelle) | ("unklar", …) | None — sagt der Text, dass die AUSSENSEITE künstlich ist?"""
+    t = re.sub(r'<div style="background:#f7faf7.*?</div>', " ", html or "", flags=re.S)
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " · ", t))
+    r = INNEN.sub(" § ", t)
+    m = KUNST_RX.search(r)
+    if not m:
+        return None
+    stelle = r[max(0, m.start() - 40):m.end() + 12].strip()
+    return ("unklar" if ECHT_TEXT.search(t) else "kunst"), stelle
+
+
 def kunstleder_titel(t):
     """Leder-Versprechen im Titel → Kunstleder (deterministisch, für Neuzugänge)."""
     VOR = r"(?:(?:Echt|Rinds?|Kalbs|Vollnarben|Vollschale|Nappa)[- ]?)*"
-    n = t
+    n = re.sub(r"\b[Ww]ildleder(?=[a-zäöü-]|\b)", lambda m: "Kunstwildleder" if m.group(0)[0] == "W" else "kunstwildleder", t)
     n = re.sub(r"\b(aus\s+(?:\w+(?:em|er)\s+)?)" + VOR + r"[Ll]eder\b", r"\1Kunstleder", n)
     n = re.sub(r"\b(?:Echt|Rinds?|Kalbs|Vollnarben|Nappa)[- ]?leder\b", "Kunstleder", n)
     n = re.sub(r"\bLeder(?=-\w)", "Kunstleder", n)
     n = re.sub(r"\bLeder(?=[a-zäöü])", "Kunstleder", n)
     n = re.sub(r"\bLeder\b(?=\s+[A-ZÄÖÜ])", "Kunstleder", n)
-    n = re.sub(r"(?<=[a-zäöü])(?<![Kk]unst)leder(?=[a-zäöü]|\b)", "-Kunstleder", n)   # «Flachledertasche» → «Flach-Kunstledertasche»
+    n = re.sub(r"(?<=[a-zäöü])(?<![Kk]unst)(?<!unstwild)leder(?=[a-zäöü]|\b)", "-Kunstleder", n)   # «Flachledertasche» → «Flach-Kunstledertasche»
     n = re.sub(r"--+", "-", n)
     return n
 
@@ -72,10 +99,23 @@ def text_kunstleder(h):
     return n
 
 
+def seo_text(d, alt_t, neu_t):
+    """Suchtext nachziehen: er wiederholt bei vielen Produkten den alten Titel wörtlich («… Leder-Uhrenarmband mit Flaggenmuster bei LuxeStyle»)."""
+    n = text_kunstleder((d or "").replace(alt_t, neu_t))
+    n = re.sub(r"(?<![\w-])Leder(?=-?[a-zäöü])(?!imitat|optik|pflege)", "Kunstleder", n) if "kunst" in neu_t.lower() else n
+    if len(n) > 160:
+        n = re.sub(r"\s+\S*$", "", n[:158]).rstrip(" ,·–-") + "…" if not re.search(r"[.!]\s", n[80:160]) else n[:80 + [m.end() for m in re.finditer(r"[.!](?=\s)", n[80:160])][-1]]
+    return n
+
+
 def befund(p):
     """→ (klasse, materialzeile) | None"""
     t = p["title"]; h = re.sub(r"<[^>]+>", " ", p.get("descriptionHtml") or "")
     m = MATERIALZEILE.search(h)
+    if TITEL_LEDER.search(t) and not TITEL_SCHON_EHRLICH.search(t) and not FUER_LEDER.search(t) and not (m and ECHT_IN_MATERIAL.search(re.sub(r"pu-?leder|kunstleder|synthetisches leder", "", m.group(1).lower()))):
+        f = fliesstext_befund(p.get("descriptionHtml"))
+        if f:
+            return ("leder" if f[0] == "kunst" else "leder-unklar"), f[1]
     if not m:
         return None
     mat = m.group(1).strip().lower()
@@ -104,7 +144,14 @@ def selbsttest():
         b = befund({"title": titel, "descriptionHtml": f"<p>Material: {mat}</p>"})
         if (b[0] if b else None) != soll:
             f += 1; print(f"  ✗ Befund {titel!r} / {mat!r} → {b} (soll {soll!r})")
-    n = len(DATEN["kanarien_titel"]) + len(DATEN["kanarien_text"]) + len(DATEN["kanarien_befund"])
+    for titel, html, soll in DATEN["kanarien_fliesstext"]:
+        b = befund({"title": titel, "descriptionHtml": html})
+        if (b[0] if b else None) != soll:
+            f += 1; print(f"  ✗ Fliesstext {titel!r} → {b} (soll {soll!r})")
+    for d, a, b, soll in DATEN["kanarien_seo"]:
+        if seo_text(d, a, b) != soll:
+            f += 1; print(f"  ✗ Suchtext {d!r} → {seo_text(d, a, b)!r} (soll {soll!r})")
+    n = sum(len(DATEN[k]) for k in ("kanarien_seo", "kanarien_titel", "kanarien_text", "kanarien_befund", "kanarien_fliesstext"))
     print(f"Selbsttest: {n - f}/{n} ok")
     return f == 0
 
@@ -112,6 +159,20 @@ def selbsttest():
 def main():
     if "--selbsttest" in sys.argv:
         sys.exit(0 if selbsttest() else 1)
+    if "--zurueck" in sys.argv:                             # stellt Titel, Text und SEO aus VORHER wieder her: --zurueck [JJJJ-MM-TT]
+        from kollektionstexte_nachbessern import gql
+        ab = sys.argv[sys.argv.index("--zurueck") + 1] if len(sys.argv) > sys.argv.index("--zurueck") + 1 else ""
+        erst = {}
+        for l in open(VORHER, encoding="utf-8"):
+            z = json.loads(l)
+            if z["ts"] >= ab:
+                erst.setdefault(z["id"], z)
+        for z in erst.values():
+            e = {"id": z["id"], "title": z["title"], "seo": z["seo"]}
+            if z["descriptionHtml"] is not None:
+                e["descriptionHtml"] = z["descriptionHtml"]
+            print(z["title"], gql("mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}", {"p": e})["productUpdate"]["userErrors"] or "zurück") if SCHARF else print("DRY", z["title"])
+        return
     if not selbsttest():
         raise SystemExit("Kanarien rot — nichts geschrieben")
     import versprechen_wache as vw
@@ -126,7 +187,7 @@ def main():
             continue
         k, mat = b
         if k != "leder":
-            if p["handle"] in hand:
+            if p["handle"] in hand and (k != "leder-unklar" or hand[p["handle"]].get("geprueft")):
                 plan.append((p, k, mat))
             else:
                 melden.append((p, k, mat))
@@ -134,20 +195,33 @@ def main():
         plan.append((p, k, mat))
     ok = fehl = 0
     zeilen = []
+    # LIVE lesen, nicht aus dem Export schreiben (28.12.2026): der Export ist bis 30 h alt, andere Heiler haben den Text inzwischen vielleicht berichtigt
+    live = {}
+    ids = [p["id"] for p, _, _ in plan]
+    for i in range(0, len(ids), 40):
+        for n in gql("query($i:[ID!]!){nodes(ids:$i){... on Product{id handle title status descriptionHtml seo{title description}}}}", {"i": ids[i:i + 40]})["nodes"]:
+            if n:
+                live[n["id"]] = n
     for p, k, mat in plan:
+        p = live.get(p["id"])
+        if not p or p["status"] != "ACTIVE":
+            continue
+        b = befund(p)                                       # am Live-Stand noch einmal prüfen
+        if k in ("leder", "leder-unklar") and (not b or b[0] != "leder") and not hand.get(p["handle"], {}).get("geprueft"):
+            continue
         h = hand.get(p["handle"], {})
         if h.get("skip"):
             continue
         neu_t = h.get("titel") or kunstleder_titel(p["title"])
         html = p.get("descriptionHtml") or ""
         neu_h = html
-        for a, b in h.get("text", []):
-            neu_h = neu_h.replace(a, b)
+        for x, y in h.get("text", []):
+            neu_h = neu_h.replace(x, y)
         if k == "leder":
             neu_h = text_kunstleder(neu_h)
         if neu_t == p["title"] and neu_h == html:
             continue
-        zeilen.append(f"- `{p['handle']}` ({k}, Material «{mat[:40]}»): «{p['title']}» → «{neu_t}»" + (" · Text angepasst" if neu_h != html else ""))
+        zeilen.append(f"- `{p['handle']}` ({k}, Beleg «{mat[:60]}»): «{p['title']}» → «{neu_t}»" + (" · Text angepasst" if neu_h != html else ""))
         print(f"  {k:6} {p['title'][:55]:55} → {neu_t[:60]}" + ("  [+Text]" if neu_h != html else ""), flush=True)
         if not SCHARF:
             ok += 1; continue
@@ -155,9 +229,14 @@ def main():
         eingabe = {"id": p["id"], "title": neu_t}
         if neu_h != html:
             eingabe["descriptionHtml"] = neu_h
-        if seo.get("title") and re.search(r"leder|wolle|seide|holz|925|silber", seo["title"], re.I):
-            eingabe["seo"] = {"title": neu_t[:70], "description": seo.get("description")}
-        r = gql("mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{title} userErrors{message}}}", {"p": eingabe})["productUpdate"]
+        neu_d = seo_text(seo.get("description"), p["title"], neu_t) if k.startswith("leder") else (seo.get("description") or "").replace(p["title"], neu_t)
+        if (seo.get("title") and re.search(r"leder|wolle|seide|holz|925|silber", seo["title"], re.I)) or neu_d != (seo.get("description") or ""):
+            eingabe["seo"] = {"title": neu_t[:70] if seo.get("title") else None, "description": neu_d or None}
+        with open(VORHER, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"id": p["id"], "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "title": p["title"], "seo": seo, "descriptionHtml": html if neu_h != html else None}, ensure_ascii=False) + "\n")
+        with open("/tmp/lock_produkttext.lock", "w") as lk:                                    # kurz halten: nur um das Schreiben
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            r = gql("mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{title} userErrors{message}}}", {"p": eingabe})["productUpdate"]
         if r["userErrors"] or (r.get("product") or {}).get("title") != neu_t:
             fehl += 1; print("    ⛔", r["userErrors"]); continue
         ok += 1

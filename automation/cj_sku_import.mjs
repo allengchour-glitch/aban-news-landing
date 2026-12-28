@@ -55,6 +55,7 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } f
 import { istSchusswaffenZubehoer, kanarienFehler as swzKanarienFehler } from './schusswaffen_zubehoer.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
 import { wimpernTor } from './lib/wimpernchemie_tor.mjs';   // 22.12.2026: Wimpernfarbe/-Dauerwelle nur für gewerbliche Verwendung → nicht anlegen (data/wimpernchemie_regel.json)
+import { tierTyp } from './lib/tier_typ.mjs';   // 🐾 28.12.2026: «… für Hunde/Katzen» bekommt Haustierbedarf statt Spielzeug, Taschen, Sport (data/tier_typ_regel.json, Bestand: tier_typ_heilen.py)
 import { rechtTor, textSauber } from './lib/neuware_tore.mjs';   // ⚖️ 27.12.2026: verbotene/nachweispflichtige Ware nicht anlegen, Lieferantentext säubern (Regeln wortgleich mit main)
 import { istErotikCj, erotikTor, kanarienFehler as eroKanarienFehler } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 // 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json). Kanal-Liste: cj_publish.pubsNurLaden().
@@ -562,7 +563,9 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // 👁️ 22.12.2026 Wimpernchemie (automation/lib/wimpernchemie_tor.mjs, VO (EG) 1223/2009 Anhang III): Wimpernfarbe/-Dauerwelle nur gewerblich → nicht anlegen.
   { const wg = wimpernTor({ titel: title, text: g.html || '', cjName: d.productNameEn || '', cjText: d.description || '' });
     if (wg) { console.log('  ⛔ skip(wimpernchemie) pid=' + pid, wg, '|', title.slice(0, 50), '|', String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
-  const input = { title, handle: slug, productType: typImport, vendor: 'LuxeStyle',
+  const tier = tierTyp(title, typImport, tagsFinal);   // 🐾 28.12.2026
+  if (tier.type !== typImport) tagsFinal.splice(0, tagsFinal.length, ...tier.tags);
+  const input = { title, handle: slug, productType: tier.type, vendor: 'LuxeStyle',
     status: (med || tsch || ess) ? 'DRAFT' : 'ACTIVE',
     tags: tagsFinal,
     descriptionHtml: (g.html + '\n' + produktdetails(d, title) + '\n<p>🚚 Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · 🇨🇭 LuxeStyle</p>').replace(/ß/g, 'ss').replace(/ẞ/g, 'SS'),

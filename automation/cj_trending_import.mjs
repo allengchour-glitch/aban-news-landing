@@ -39,6 +39,7 @@ const LEDGER='dropship/cj_niche_done.txt';
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör = nur Onlineshop + Shop
 import { wimpernTor } from './lib/wimpernchemie_tor.mjs';   // 22.12.2026: Wimpernfarbe/-Dauerwelle nur für gewerbliche Verwendung → nicht anlegen (data/wimpernchemie_regel.json)
+import { tierTyp } from './lib/tier_typ.mjs';   // 🐾 28.12.2026: «… für Hunde/Katzen» bekommt Haustierbedarf statt Sammeltyp (data/tier_typ_regel.json, Bestand: tier_typ_heilen.py)
 import { rechtTor, textSauber } from './lib/neuware_tore.mjs';   // ⚖️ 27.12.2026: verbotene/nachweispflichtige Ware nicht anlegen, Lieferantentext säubern (Regeln wortgleich mit main)
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
@@ -446,6 +447,7 @@ for(const p of cand){
    {namespace:'mm-google-shopping',key:'age_group',value:'adult',type:'single_line_text_field'},
   ],
   productOptions,variants,files:[{originalSource:imgs[0],contentType:'IMAGE',alt:(title+' | LuxeStyle').slice(0,120)}]};
+ { const tier=tierTyp(title,input.productType,input.tags); input.productType=tier.type; input.tags=tier.tags; }   // 🐾 28.12.2026
  // Dubletten-Wache: gleicher Titel schon aktiv? → überspringen (Lieferant listet gleiche Artikel mehrfach)
  const dq=await sgql(st,`query($q:String!){products(first:1,query:$q){edges{node{id}}}}`,{q:`title:"${title.replace(/"/g,'')}" status:active`});
  if(dq.data?.products?.edges?.length){console.log('  skip(dup-titel)',title.slice(0,40));continue;}

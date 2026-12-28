@@ -1,0 +1,262 @@
+{
+"AUSREISSER|bastel-diy|diy|": {
+"anzahl": 102,
+"seit": "2026-12-28"
+},
+"AUSREISSER|beauty-duefte|parfüm|": {
+"anzahl": 6,
+"seit": "2026-12-28"
+},
+"AUSREISSER|beauty-tools|massage|": {
+"anzahl": 216,
+"seit": "2026-12-28"
+},
+"AUSREISSER|beauty-tools|pinsel|": {
+"anzahl": 335,
+"seit": "2026-12-28"
+},
+"AUSREISSER|camping-kueche|campingkocher|": {
+"anzahl": 3,
+"seit": "2026-12-28"
+},
+"AUSREISSER|camping-schlafen|luftmatratze|": {
+"anzahl": 5,
+"seit": "2026-12-28"
+},
+"AUSREISSER|computer-zubehoer|mauspad|": {
+"anzahl": 37,
+"seit": "2026-12-28"
+},
+"AUSREISSER|drohnen-kameras|drohne|": {
+"anzahl": 36,
+"seit": "2026-12-28"
+},
+"AUSREISSER|elektronik-handy|handyhalter|": {
+"anzahl": 50,
+"seit": "2026-12-28"
+},
+"AUSREISSER|elektronik-handy|handyhülle|": {
+"anzahl": 9,
+"seit": "2026-12-28"
+},
+"AUSREISSER|ersatzteile-zubehoer|ladekabel|": {
+"anzahl": 35,
+"seit": "2026-12-28"
+},
+"AUSREISSER|ersatzteile-zubehoer|uhrenarmband|": {
+"anzahl": 153,
+"seit": "2026-12-28"
+},
+"AUSREISSER|fussball-fanshop|fussball|": {
+"anzahl": 27,
+"seit": "2026-12-28"
+},
+"AUSREISSER|fussball-fanshop|trikot|": {
+"anzahl": 4,
+"seit": "2026-12-28"
+},
+"AUSREISSER|garten-deko-outdoor|windspiel|": {
+"anzahl": 5,
+"seit": "2026-12-28"
+},
+"AUSREISSER|garten-pflanzgefaesse|blumentopf|": {
+"anzahl": 14,
+"seit": "2026-12-28"
+},
+"AUSREISSER|garten-werkzeug-pflege|rasenmäher|": {
+"anzahl": 4,
+"seit": "2026-12-28"
+},
+"AUSREISSER|gravur-personalisiert|graviert|": {
+"anzahl": 5,
+"seit": "2026-12-28"
+},
+"AUSREISSER|home-office-setup|kabel-organizer|": {
+"anzahl": 8,
+"seit": "2026-12-28"
+},
+"AUSREISSER|home-office-setup|schreibtischlampe|": {
+"anzahl": 32,
+"seit": "2026-12-28"
+},
+"AUSREISSER|led-ambiente|led-streifen|": {
+"anzahl": 3,
+"seit": "2026-12-28"
+},
+"AUSREISSER|lederwaren|lederarmband|": {
+"anzahl": 195,
+"seit": "2026-12-28"
+},
+"AUSREISSER|licht-led-strip|led-streifen|": {
+"anzahl": 3,
+"seit": "2026-12-28"
+},
+"AUSREISSER|licht-led-strip|lichtband|": {
+"anzahl": 3,
+"seit": "2026-12-28"
+},
+"AUSREISSER|nachhaltig-eco|bambus|": {
+"anzahl": 162,
+"seit": "2026-12-28"
+},
+"AUSREISSER|pool-schwimmen|luftmatratze|": {
+"anzahl": 6,
+"seit": "2026-12-28"
+},
+"AUSREISSER|pool-schwimmen|pool|": {
+"anzahl": 10,
+"seit": "2026-12-28"
+},
+"AUSREISSER|pool-schwimmen|schwimmbrille|": {
+"anzahl": 11,
+"seit": "2026-12-28"
+},
+"AUSREISSER|pool|luftmatratze|": {
+"anzahl": 6,
+"seit": "2026-12-28"
+},
+"AUSREISSER|pool|pool|": {
+"anzahl": 10,
+"seit": "2026-12-28"
+},
+"AUSREISSER|pool|schwimmbrille|": {
+"anzahl": 11,
+"seit": "2026-12-28"
+},
+"AUSREISSER|recovery|massagegerät|": {
+"anzahl": 172,
+"seit": "2026-12-28"
+},
+"AUSREISSER|schwimmen-badi|schwimmbrille|": {
+"anzahl": 11,
+"seit": "2026-12-28"
+},
+"AUSREISSER|sommer-2026|sandale|": {
+"anzahl": 1995,
+"seit": "2026-12-28"
+},
+"AUSREISSER|sommer|sonnenbrille|": {
+"anzahl": 51,
+"seit": "2026-12-28"
+},
+"AUSREISSER|spass-elektronik|drohne|": {
+"anzahl": 63,
+"seit": "2026-12-28"
+},
+"AUSREISSER|spielzeug-musik|spieldose|": {
+"anzahl": 3,
+"seit": "2026-12-28"
+},
+"AUSREISSER|spielzeug-outdoor-wasser|rollschuh|": {
+"anzahl": 19,
+"seit": "2026-12-28"
+},
+"AUSREISSER|spielzeug-outdoor-wasser|schwimmring|": {
+"anzahl": 3,
+"seit": "2026-12-28"
+},
+"AUSREISSER|waerme-komfort|heizjacke|": {
+"anzahl": 3,
+"seit": "2026-12-28"
+},
+"AUSREISSER|waerme-komfort|heizkissen|": {
+"anzahl": 6,
+"seit": "2026-12-28"
+},
+"AUSREISSER|waerme-komfort|heizschal|": {
+"anzahl": 3,
+"seit": "2026-12-28"
+},
+"AUSREISSER|wellness-selfcare|augenmassagegerät|": {
+"anzahl": 39,
+"seit": "2026-12-28"
+},
+"AUSREISSER|wellness-selfcare|diffuser|": {
+"anzahl": 69,
+"seit": "2026-12-28"
+},
+"AUSREISSER|wellness-selfcare|faszienrolle|": {
+"anzahl": 15,
+"seit": "2026-12-28"
+},
+"MITTEN|beauty-tools|massage|": {
+"anzahl": 137,
+"seit": "2026-12-28"
+},
+"MITTEN|sub-massage|massage|": {
+"anzahl": 137,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|baby-kleinkind|baby|babyflaschen": {
+"anzahl": 5,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|baby-kleinkind|baby|babykissen": {
+"anzahl": 4,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|baby-kleinkind|baby|babynahrung": {
+"anzahl": 7,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|beauty-tools|massage|massagekissen": {
+"anzahl": 11,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|beauty-tools|massage|nackenmassagekissen": {
+"anzahl": 5,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|beauty-tools|massage|schultermassagegerät": {
+"anzahl": 5,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|beauty-tools|pinsel|pinselhalter": {
+"anzahl": 4,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|camping-outdoor|picknick|picknickdecke": {
+"anzahl": 8,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|camping-outdoor|picknick|picknickmatte": {
+"anzahl": 4,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|lederwaren|lederhandschuh|lederhandschuhe": {
+"anzahl": 6,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|lederwaren|lederjacke|kunstlederjacke": {
+"anzahl": 5,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|picknick-strand|picknick|picknickmatte": {
+"anzahl": 4,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|sommer-2026|sonnenbrille|sonnenbrillen": {
+"anzahl": 5,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|sommer-2026|ventilator|handventilator": {
+"anzahl": 15,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|sommer-2026|ventilator|tischventilator": {
+"anzahl": 9,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|sommer|sonnenbrille|sonnenbrillen": {
+"anzahl": 5,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|sub-massage|massage|massagekissen": {
+"anzahl": 10,
+"seit": "2026-12-28"
+},
+"ZUSAMMEN|sub-massage|massage|nackenmassagekissen": {
+"anzahl": 5,
+"seit": "2026-12-28"
+}
+}

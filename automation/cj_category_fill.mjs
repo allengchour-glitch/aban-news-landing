@@ -75,6 +75,7 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } f
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
 import { wimpernTor } from './lib/wimpernchemie_tor.mjs';   // 22.12.2026: Wimpernfarbe/-Dauerwelle nur für gewerbliche Verwendung → nicht anlegen (data/wimpernchemie_regel.json)
+import { tierTyp } from './lib/tier_typ.mjs';   // 🐾 28.12.2026: «… für Hunde/Katzen» bekommt Haustierbedarf statt Spielzeug, Taschen, Sport (data/tier_typ_regel.json, Bestand: tier_typ_heilen.py)
 import { rechtTor, textSauber } from './lib/neuware_tore.mjs';   // ⚖️ 27.12.2026: verbotene/nachweispflichtige Ware nicht anlegen, Lieferantentext säubern (Regeln wortgleich mit main)
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 import { steckerTor } from './lib/stecker_ch.mjs';   // 22.12.2026: US/UK/AU/CN…-Stecker gar nicht anlegen, EU zuerst (data/stecker_ch_regel.json)
@@ -1063,6 +1064,7 @@ for(const [cat,label] of grp.cats){
    // Regel data/gruppenstempel_typ.json (= Bestand-Wächter gruppenstempel_typ.py); Tag «elektronik» bleibt.
    if(GRUPPENSTEMPEL_OK){ const sk=stempelKorrigieren(typeFinal,googleKategorie(title,tagsFinal,typeFinal),title,tagsFinal);
      if(sk){ typeFinal=sk.typ; tagsFinal=sk.tags; } }
+   ({type:typeFinal,tags:tagsFinal}=tierTyp(title,typeFinal,tagsFinal));   // 🐾 28.12.2026
    // CJ_REAL_PFLICHT (14.10.2026): Gruppe «cjwerkzeug» (cj_groups_extra.json) trug kein «cj-real» → 1'331 aktive CJ-Produkte
    // waren für ALLE Lieferbarkeits-Wächter unsichtbar (sie wählen über tag:cj-real) und blieben kaufbar, auch wenn CJ
    // ausverkauft hatte (Ghost-Sale #1019). Regel: jede Ware mit CJ-SKU trägt «cj-real», unabhängig von den Gruppen-Tags —

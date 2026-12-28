@@ -104,7 +104,7 @@
   },
   "reisepasshalter-aus-vollschale-rindleder-615800": {
    "skip": true,
-   "_grund": "Text nennt Vollschale-Rindleder UND PU-Füllung — Materialzeile meint vermutlich die Füllung; nicht raten"
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Genuine leather, full-grain cowhide"
   },
   "golfschuhtasche-aus-leder-litchi-muster-614700": {
    "titel": "Golfschuhtasche aus Kunstleder, Litchi-Muster",
@@ -299,6 +299,123 @@
      "mit geschmeidigem Kunstleder"
     ]
    ]
+  },
+  "hautleder-halsband-fur-hunde-626496": {
+   "titel": "Hundehalsband aus Kunstleder"
+  },
+  "marmor-leder-untersetzer-6er-set-158016": {
+   "titel": "Untersetzer aus Kunstleder in Marmoroptik (6er-Set)"
+  },
+  "halskette-mit-lederleine-fur-hunde-711104": {
+   "titel": "Hundeleine aus Edelstahlkette und Kunstleder"
+  },
+  "retro-crazy-horse-lederstoff-fur-taschen-mobel-438592": {
+   "titel": "Kunstlederstoff im Crazy-Horse-Look für Taschen & Möbel"
+  },
+  "handtasche-mit-schultergurt-aus-leder-0df16b": {
+   "titel": "Handtasche aus Kunstleder mit Schultergurt"
+  },
+  "geschlossene-lederschuhe-aus-polyurethan-601600": {
+   "titel": "Geschlossene Schuhe aus Kunstleder"
+  },
+  "lederarmband-mit-usb-c-ladekabel-149696": {
+   "titel": "Armband aus Kunstleder mit USB-C-Ladekabel"
+  },
+  "lederarmbanduhr-mit-kleinem-zifferblatt-616300": {
+   "titel": "Armbanduhr mit Kunstlederarmband und kleinem Zifferblatt"
+  },
+  "warmes-velcro-leder-schuh-fur-baby-madchen-606000": {
+   "titel": "Warme Baby-Schuhe aus Kunstleder mit Klettverschluss"
+  },
+  "carbon-leder-geldborse-mit-anti-diebstahl-funk-619700": {
+   "titel": "Geldbörse aus Kunstleder in Carbon-Optik mit Diebstahlschutz"
+  },
+  "freizeitschuhe-herren-leder-steinmuster-638100": {
+   "titel": "Freizeitschuhe aus Kunstleder mit Steinmuster für Herren"
+  },
+  "herren-mid-top-schnurstiefeletten-mattleder-842496": {
+   "titel": "Mid-Top-Schnürstiefeletten aus mattem Kunstleder für Herren"
+  },
+  "patent-leder-sandalen-634900": {
+   "titel": "Sandalen aus Lack-Kunstleder"
+  },
+  "kroko-leder-tischset-wasserdicht-b43b90": {
+   "titel": "Tischset aus Kunstleder im Kroko-Look, wasserdicht"
+  },
+  "lackleder-schuhe-fur-madchen-im-brit-stil-565696": {
+   "titel": "Schuhe aus Lack-Kunstleder für Mädchen im Brit-Stil"
+  },
+  "herren-lackleder-business-schuhe-627500": {
+   "titel": "Business-Schuhe aus Lack-Kunstleder für Herren"
+  },
+  "herrenschuhe-kroko-muster-lackleder-621300": {
+   "titel": "Herrenschuhe aus Lack-Kunstleder mit Kroko-Muster"
+  },
+  "uhrenbox-aus-karbonfaser-leder-fur-12-uhren-0de6de": {
+   "titel": "Uhrenbox aus Kunstleder in Carbon-Optik für 12 Uhren"
+  },
+  "elegante-stiefeletten-aus-mattem-wildleder-613800": {
+   "titel": "Elegante Stiefeletten aus Stoff in matter Wildlederoptik"
+  },
+  "vier-jahreszeiten-leder-slipper-fur-herren-605600": {
+   "titel": "Slipper aus Kunstleder für Herren, alle Jahreszeiten"
+  },
+  "wildleder-samt-blazer-mit-pattentaschen-633800": {
+   "titel": "Blazer aus Kunstwildleder und Samt mit Pattentaschen"
+  },
+  "vintage-wildleder-gurtel-mit-dornschliesse-609600": {
+   "titel": "Vintage-Gürtel in Wildlederoptik mit Dornschliesse"
+  },
+  "lederjacke-mit-fleece-futter-603000": {
+   "titel": "Kunstlederjacke mit Fleece-Futter"
+  },
+  "madchen-prinzessinnen-tanzschuhe-aus-leder-608100": {
+   "titel": "Prinzessinnen-Tanzschuhe aus Kunstleder für Mädchen",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Obermaterial artificial PU, Futter Leder"
+  },
+  "herren-leder-casual-halbschuh-610000": {
+   "titel": "Lässige Halbschuhe aus Kunstleder für Herren",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Obermaterial PU leather"
+  },
+  "madchen-prinzessin-martin-boots-aus-glanzleder-436672": {
+   "titel": "Prinzessinnen-Boots aus glänzendem Kunstleder für Mädchen",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Obermaterial artificial leather"
+  },
+  "retro-leder-boots-im-britischen-stil-629400": {
+   "titel": "Retro Boots aus Kunstleder im britischen Stil",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Obermaterial artificial PU"
+  },
+  "patent-leder-sandalen-mit-mittelhohem-absatz-112896": {
+   "titel": "Sandalen aus Lack-Kunstleder mit mittelhohem Absatz",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Obermaterial PU, Futter Schweinsleder"
+  },
+  "atmungsaktiver-herren-sneaker-aus-mesh-und-led-604500": {
+   "titel": "Atmungsaktiver Herren-Sneaker aus Mesh und Kunstleder",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Mesh, Spaltleder/Kunstleder"
+  },
+  "herren-leder-boots-mit-hufeisenabsatz-600900": {
+   "titel": "Boots aus Kunstleder mit Hufeisenabsatz für Herren",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Obermaterial artificial PU"
+  },
+  "martin-boots-leder-high-top-621300": {
+   "titel": "High-Top Worker-Boots aus Kunstleder",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Obermaterial PU leather"
+  },
+  "retro-leder-casual-boots-fur-herren-033600": {
+   "titel": "Retro Casual Boots aus Kunstleder für Herren",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: Obermaterial artificial PU"
+  },
+  "leder-uhrenarmband-mit-flaggenmuster-954688": {
+   "titel": "Uhrenarmband mit Flaggenmuster",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: imitation leather, genuine leather, PU"
+  },
+  "langes-kleid-aus-seide-mit-schragem-ausschnitt-984256": {
+   "titel": "Langes Partykleid mit schrägem Ausschnitt",
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: milk silk = Kunstfaser"
+  },
+  "lederarmband-mit-schnalle-und-fenrir-motiv-821568": {
+   "skip": true,
+   "geprueft": "28.12.2026 am CJ-Datenblatt geprüft: cowhide + alloy + PU + iron"
   }
  },
  "kanarien_titel": [
@@ -333,6 +450,18 @@
   [
    "Plateau-Wedge-Heels aus Lackleder",
    "Plateau-Wedge-Heels aus Lack-Kunstleder"
+  ],
+  [
+   "Britische Wildleder-Arbeitsschuhe für Herren",
+   "Britische Kunstwildleder-Arbeitsschuhe für Herren"
+  ],
+  [
+   "Herren Loafer aus Wildleder",
+   "Herren Loafer aus Kunstwildleder"
+  ],
+  [
+   "Vintage Wildledergürtel",
+   "Vintage Kunstwildledergürtel"
   ]
  ],
  "kanarien_text": [
@@ -403,6 +532,99 @@
    "Ledertasche aus Rindsleder",
    "Rindsleder, PU-Futter",
    null
+  ]
+ ],
+ "kanarien_fliesstext": [
+  [
+   "Leder-Sneaker für Herren",
+   "<p>Das Obermaterial aus hochwertigem Kunst-PU ist robust.</p>",
+   "leder"
+  ],
+  [
+   "Lederstiefel für Damen",
+   "<p>Das Obermaterial aus Rindsleder. Das Innenfutter aus PU ist weich.</p>",
+   null
+  ],
+  [
+   "Lederstiefel für Damen",
+   "<p>Weiche Stiefel mit robuster Sohle aus Polyurethan.</p>",
+   null
+  ],
+  [
+   "Lederstiefel für Damen",
+   "<p>Die PU-Sohle ist rutschfest.</p>",
+   null
+  ],
+  [
+   "Slipper aus Veloursleder",
+   "<p>Obermaterial Veloursleder</p><ul><li>Insole aus PU-Material</li></ul>",
+   null
+  ],
+  [
+   "Leder-Gürtel mit Schnalle",
+   "<p>Aus PU-Leder gefertigt.</p>",
+   "leder"
+  ],
+  [
+   "Lederpflege für Auto",
+   "<p>Für Ledersitze und Kunstleder geeignet.</p>",
+   null
+  ],
+  [
+   "Lederreparaturcreme 30 g",
+   "<p>Enthält Polyurethan-Emulsion.</p>",
+   null
+  ],
+  [
+   "Umhängetasche aus Mikrofaserleder",
+   "<p>Gefertigt aus Mikrofaserleder.</p>",
+   null
+  ],
+  [
+   "Leder Boots im Retro-Stil",
+   "<p>Das Obermaterial aus Kunst-PU mit Kuhleder-Einsätzen.</p>",
+   "leder-unklar"
+  ],
+  [
+   "Rucksack aus Leinen",
+   "<p>Mit Details aus PU-Leder.</p>",
+   null
+  ],
+  [
+   "Tasche aus Rindsleder",
+   "<p>Material: Rindsleder</p><p>Mit Details aus PU-Leder.</p>",
+   null
+  ],
+  [
+   "Lederjacke Damen",
+   "<p>Schöne Jacke.</p><div style=\"background:#f7faf7;x\">Alternative: Jacke aus Kunstleder</div>",
+   null
+  ]
+ ],
+ "kanarien_seo": [
+  [
+   "Leder-Sneaker Damen bei LuxeStyle – Schweizer Online-Shop.",
+   "Leder-Sneaker Damen",
+   "Kunstleder-Sneaker Damen",
+   "Kunstleder-Sneaker Damen bei LuxeStyle – Schweizer Online-Shop."
+  ],
+  [
+   "Bequeme Lederschuhe für den Alltag.",
+   "Herren Lederschuhe",
+   "Herren Kunstlederschuhe",
+   "Bequeme Kunstlederschuhe für den Alltag."
+  ],
+  [
+   "Obermaterial aus PU-Leder, Innenfutter weich.",
+   "Leder-Boots",
+   "Kunstleder-Boots",
+   "Obermaterial aus PU-Leder, Innenfutter weich."
+  ],
+  [
+   "Schönes Kleid aus Kunstseide.",
+   "Kleid aus Seide",
+   "Kleid",
+   "Schönes Kleid aus Kunstseide."
   ]
  ]
 }
