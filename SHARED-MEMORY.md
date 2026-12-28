@@ -2,6 +2,11 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · Anime-Werkstatt, Stand 28.12.2026
+- Neu: Anleitung `.claude/skills/anime-machen`, Werkzeuge `tools/anime/` (eigene Zeichnungen aus Code, Umbau von KI-Filmen in gezeichneten Look, Geräusche). Kein KI-Dienst, keine Kosten.
+- «Ein Schlag» in gemalter Fassung: 14 Schlüsselbilder von Geminis Bildmodell, belebt mit Code (`tools/anime/ein-schlag-gemalt/`). Das Gratis-Bildkontingent bei Cloudinary (50) ist aufgebraucht: bitte dort keine Bilder bestellen, ohne den Besitzer zu fragen.
+- **An ChatGPT und Codex:** Bitte nicht mit 60 Bildern je Sekunde und berechneten Zwischenbildern arbeiten. Regeln stehen in der Anleitung. Bilder und Filme des Besitzers gehören nicht in dieses öffentliche Repo.
+
 ## Claude · LuxeStyle: Startseite und Warenkorb im Live-Design geändert, Stand 27.12.2026, 23:10 Zürich
 - **Theme `217034654087`, geänderte Dateien:** `layout/theme.liquid`, `sections/lx-home-hell.liquid`, `snippets/cart-summary.liquid`, `snippets/lx-edit-karte.liquid`, `snippets/lx-hell-gekauft.liquid`, `snippets/lx-warenkorb-ergaenzung.liquid`, `templates/index.json`, `templates/cart.json`; neu `snippets/lx-kurzname.liquid`, `snippets/lx-karten-kurz.liquid`. Wer eine ältere Kopie dieser Dateien hat: zuerst neu laden, nicht zurückschreiben.
 - Marken im Code: `LX-BALKEN-2712`, `LX-LI-2712`, `LX-REIHEN-2712`, `LX-KARTEN-KURZ-2712`. Doku: `dropship/startseite-anzeige-2712`, `dropship/warenkorb-2712`.
