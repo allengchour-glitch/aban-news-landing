@@ -1,9 +1,11 @@
 {
- "zeit": "2026-12-27T21:01Z",
+ "zeit": "2026-12-28T21:04Z",
  "plan": 96,
- "ok": 95,
+ "ok": 93,
  "befunde": [
-  "personalisierte-armbaender: Abschnitt fehlt"
+  "personalisierte-armbaender: Abschnitt fehlt",
+  "damen-uhren: nicht veröffentlicht",
+  "uhren-herren: nicht veröffentlicht"
  ],
  "seo_abweichend": [
   "powerbanks",
@@ -55,7 +57,6 @@
   "kinder-sneaker",
   "herren-uhren",
   "uhren-damen",
-  "damen-uhren",
   "chronographen-automatik",
   "herrenuhren-schmuck",
   "schmuck",
@@ -65,7 +66,6 @@
   "damen-jacken-winter",
   "haustier-hunde",
   "raeucherwerk-duftoele",
-  "uhren-herren",
   "kuechenhelfer-vorrat",
   "kueche-kochen",
   "hautpflege-skincare"
@@ -80,13 +80,13 @@
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 494,
+   "produkte": 684,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
   },
   {
    "handle": "pc-homeoffice",
    "woerter": 25,
-   "produkte": 309,
+   "produkte": 308,
    "pfad": "Elektronik > PC & Computer"
   },
   {
@@ -104,7 +104,7 @@
   {
    "handle": "ventilatoren",
    "woerter": 41,
-   "produkte": 96,
+   "produkte": 95,
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung"
   },
   {
@@ -132,22 +132,22 @@
    "pfad": "Elektronik > TV, Beamer & Streaming > TV-Boxen, Streaming & HDMI"
   },
   {
-   "handle": "pc-bauteile",
-   "woerter": 12,
-   "produkte": 25,
-   "pfad": "Elektronik > PC & Computer > PC-Bauteile"
-  },
-  {
    "handle": "auto-multimedia-navi",
    "woerter": 19,
-   "produkte": 24,
+   "produkte": 25,
    "pfad": "Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation"
   },
   {
    "handle": "desinfektion-reinigungsgeraete",
    "woerter": 13,
-   "produkte": 24,
+   "produkte": 25,
    "pfad": "Wohnen & Garten > Putzen & Haushalt > Desinfektions- & Reinigungsgeräte"
+  },
+  {
+   "handle": "pc-bauteile",
+   "woerter": 12,
+   "produkte": 25,
+   "pfad": "Elektronik > PC & Computer > PC-Bauteile"
   },
   {
    "handle": "3d-drucker-zubehoer",

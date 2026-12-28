@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-27T21:01Z · 95/96 Abschnitte da · 1 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-28T21:04Z · 93/96 Abschnitte da · 3 Befunde · SEO-Titel/-Meta abweichend: 61
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -8,6 +8,8 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 ## Befunde
 
 - personalisierte-armbaender: Abschnitt fehlt
+- damen-uhren: nicht veröffentlicht
+- uhren-herren: nicht veröffentlicht
 
 ## SEO-Titel/-Meta weichen vom Plan ab (anderer Schreiber? absichtlich?)
 
@@ -60,7 +62,6 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 - kinder-sneaker
 - herren-uhren
 - uhren-damen
-- damen-uhren
 - chronographen-automatik
 - herrenuhren-schmuck
 - schmuck
@@ -70,7 +71,6 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 - damen-jacken-winter
 - haustier-hunde
 - raeucherwerk-duftoele
-- uhren-herren
 - kuechenhelfer-vorrat
 - kueche-kochen
 - hautpflege-skincare
@@ -80,18 +80,18 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | Produkte | Wörter | Kollektion | Menüpfad |
 |---:|---:|---|---|
 | 725 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
-| 494 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
-| 309 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
+| 684 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
+| 308 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
 | 198 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
 | 154 | 27 | `haushaltsgeraete` | Küche > Küchengeräte > Haushaltsgeräte |
-| 96 | 41 | `ventilatoren` | Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung |
+| 95 | 41 | `ventilatoren` | Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung |
 | 94 | 7 | `wasserkocher-kaffeemaschinen` | Küche > Küchengeräte > Wasserkocher & Kaffeemaschinen |
 | 31 | 14 | `radios-audioplayer-diktiergeraete` | Elektronik > Kopfhörer & Audio > Radios & MP3-Player |
 | 28 | 15 | `auto-diagnose-messgeraete` | Auto & Motorrad > Auto-Elektronik & Laden > Diagnose, Messgeräte & Anzeigen |
 | 27 | 14 | `streaming-hdmi-adapter` | Elektronik > TV, Beamer & Streaming > TV-Boxen, Streaming & HDMI |
+| 25 | 19 | `auto-multimedia-navi` | Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation |
+| 25 | 13 | `desinfektion-reinigungsgeraete` | Wohnen & Garten > Putzen & Haushalt > Desinfektions- & Reinigungsgeräte |
 | 25 | 12 | `pc-bauteile` | Elektronik > PC & Computer > PC-Bauteile |
-| 24 | 19 | `auto-multimedia-navi` | Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation |
-| 24 | 13 | `desinfektion-reinigungsgeraete` | Wohnen & Garten > Putzen & Haushalt > Desinfektions- & Reinigungsgeräte |
 | 24 | 11 | `3d-drucker-zubehoer` | Elektronik > 3D-Drucker & Zubehör |
 | 22 | 14 | `arbeitsschutz-masken` | Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken |
 | 21 | 19 | `drucker-scanner-bueromaschinen` | Elektronik > Büro & Drucker > Drucker & Scanner |
