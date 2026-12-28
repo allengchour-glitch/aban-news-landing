@@ -1,4 +1,4 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T20:49:20Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-28T20:50:54Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1337 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
@@ -41,7 +41,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Luftbefeuchter in Holzoptik, Modell 2 `15453772153217` | [69926698451329](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/92451689-d71f-4c27-be0d-757de9de3bc5_trans.jpg) | 20 | Enjoy sweet sleep Light tone humidification company does | ENTFERNT |
 | K52 Bluetooth Anruf Smartwatch Ultra-lange Stand `15523922149761` | [70771616350593](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2403041355130327300.jpg) | 20 | Screen IPS material screen makes color saturation are | offen |
 | Bauch-Fitnessgerät `15453793321345` | [69926766707073](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c3952d36-5d67-4b41-9636-e63f2e612682_trans.jpg) | 20 | New upgraded model steel Silent and noiseless Target | offen |
-| Magnetische falsche Wimpern mit Seifenhalter `15453769138561` | [69926689341825](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/139c7f2f-5dd6-4bde-8996-51550972abd7_fine.jpg) | 19 | Added magnetic groove Adsorbed eyelashes Upward curved clip | offen |
+| Magnetische Wimpern mit Applikator im Etui `15453769138561` | [69926689341825](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/139c7f2f-5dd6-4bde-8996-51550972abd7_fine.jpg) | 19 | Added magnetic groove Adsorbed eyelashes Upward curved clip | offen |
 | Sommer-Schlafsack für Baby & Kleinkind `15453792534913` | [69926765855105](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ba293841-75d1-444d-9134-e6bf7cc99b53_trans.jpg) | 19 | Soft bamboo cotton Breathable and comfortable Infant sleeping | offen |
 | Kinderkissen aus Silikon, 3 bis 9 cm hoch `15523940270465` | [70772000784769](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8a5a282f-1435-44e1-a408-ca1c456133df_trans.jpg) | 19 | Cloud Deep Sleep Silicone Pillow Grade Antibacterial and | offen |
 | Multi-Funktions-Nähmaschine Elektrisch Automatis `15453761012097` | [69926630785409](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d1c1f8ee-bc95-4122-8644-d9859679065a_trans.jpg) | 19 | new upgraded model Bottom Line original needles Power | offen |
@@ -84,7 +84,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Grillabdeckung aus Oxford-Gewebe `15448959910273` | [69862680527233](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/09436e7d-1a60-47bf-8225-e236c3f372d9.jpg) | 10 | Suitable for most machines with width Please ensure | offen |
 | Hindernisvermeidende Drohne für Luftaufnahmen `15453743481217` | [69926292881793](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6c946bda-8782-4759-9d82-90a6b13f1808.jpg) | 10 | Intelligent perception obstacle avoidance Four way detection and | ENTFERNT |
 | Futterautomat mit Kamera für Katzen und Hunde `15453764714881` | [69926639731073](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/30ca7178-06d7-4015-809a-de4d4490f015_fine.jpg) | 10 | Fully Automatic Feeding Remote Mobile Control Full Machine | ENTFERNT |
-| Kratzbrett für Katzen · schont Möbel und Krallen `15453763731841` | [69926634914177](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05847a99-5b79-432c-af45-69f17ee95c61_trans.jpg) | 10 | ZiHaiWan INCREASE AND DEEPEN Durablejute sway left and | offen |
+| Kratzball für Katzen mit Hörnern und Fledermausf `15453763731841` | [69926634914177](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05847a99-5b79-432c-af45-69f17ee95c61_trans.jpg) | 10 | ZiHaiWan INCREASE AND DEEPEN Durablejute sway left and | offen |
 | Wimpern ohne Kleber `15500157813121` | [70541742047617](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f98d12d0-b9a7-4517-9133-529303db99a0_trans.jpg) | 10 | Japanese magazi vitality makeup Animal Mouse Series Smart | offen |
 | Fahrradtasche für Mountainbikes `15453778018689` | [69926715261313](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/558ea824-0c7d-4549-a8df-4fe21f514035_fine.jpg) | 10 | Split front cover Waterproof fabric Hem buckle Taped | ENTFERNT |
 | Grillabdeckung aus Oxford-Gewebe `15448959910273` | [77485690421639](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ed80ed51-39b5-47ba-8846-64b676761daa.png) | 10 | Suitable for most machines with width Please ensure | offen |
