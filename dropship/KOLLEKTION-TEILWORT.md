@@ -1,11 +1,18 @@
-# Kategorie-Regeln, die fremde Ware hereinziehen (28.12.2026 14:10 UTC)
+# Kategorie-Regeln, die fremde Ware hereinziehen (28.12.2026 14:17 UTC)
 
-1724 Regel-Kategorien geprüft, 54 Auffälligkeiten, davon 7 neu.
+1724 Regel-Kategorien geprüft, 41 Auffälligkeiten, davon 14 neu.
 
+- **Wellness & Selfcare** (wellness-selfcare): Regel «massage», AUSREISSER, 178 Artikel, z. B. Massage-Roller mit Griff, Handliches Massagegerät – Vibrations-Massage, Sandelholz Massagekamm für Haar und Kopfhaut, 3-in-1 Hals- & Gesichtsmassagegerät mit Vibr
+- **Wellness & Selfcare** (wellness-selfcare): Regel «massage», MITTEN, 137 Artikel, z. B. Augenmassagegerät mit Wärme & Musik – Blueto, Photon Gesichts- und Augenmassagegerät, Augenmassagegerät mit Wärmekompresse, 3-in-1 Hals- & Gesichtsmassagegerät mit Vibr
 - **Trinken & Barware** (trinken-barware): Regel «tasse «», AUSREISSER, 46 Artikel, z. B. Tasse «Alphorn», Tasse «1. August», Tasse «Alpaufzug», Tasse «Apéro Time»
 - **Pool** (pool): Regel «wasserschuh», AUSREISSER, 16 Artikel, z. B. Barfuss- und Wasserschuhe zum Schnüren, Multifunktions-Wasserschuhe für Herren, Multifunktions-Wasserschuhe, Schnelltrocknende Wasserschuhe
 - **Pool & Schwimmen** (pool-schwimmen): Regel «wasserschuh», AUSREISSER, 16 Artikel, z. B. Barfuss- und Wasserschuhe zum Schnüren, Multifunktions-Wasserschuhe für Herren, Multifunktions-Wasserschuhe, Schnelltrocknende Wasserschuhe
+- **Wellness & Selfcare** (wellness-selfcare): Regel «massage» → massagekissen, ZUSAMMEN, 11 Artikel, z. B. Massagekissen mit rotierenden Köpfen für den, Massagekissen mit Heizfunktion für Nacken & , Nacken- & Lendenwirbel-Massagekissen, U-förmiges Massagekissen mit Bluetooth-Musik
 - **PC-Gaming** (pc-gaming): Regel «für mechanische tastatur», AUSREISSER, 9 Artikel, z. B. Beheizbare Tastenkappe für mechanische Tasta, PBT Space Bar Tastenkappe für mechanische Ta, Milchtee-Bär Tastenkappen für mechanische Ta, Zubehör-Set für mechanische Tastaturen
+- **Picknick & Strand** (picknick-strand): Regel «strandtuch», AUSREISSER, 9 Artikel, z. B. Strandtuch-Wandteppich, Wandteppich Strandtuch «Nordic Art», Rundes Strandtuch 150 × 150 cm, Baumwoll-Leinen Strandtuch mit Quasten
 - **Outdoor & Wasser** (spielzeug-outdoor-wasser): Regel «schwimmbrille», AUSREISSER, 8 Artikel, z. B. HD-Schwimmbrille für Kinder mit Nasenschutz, Kinder Schwimmbrille mit grossem Rahmen, Kinder Schwimmbrille, Kinder Schwimmbrille HD, wasserdicht, Antibe
 - **Massage & Wellness** (sub-massage): Regel «massage» → schultermassagegerät, ZUSAMMEN, 5 Artikel, z. B. Nacken- und Schultermassagegerät mit Wärmefu, Nacken- und Schultermassagegerät mit Fernbed, Intelligentes Nacken- und Schultermassageger, Kabelloses Nacken- und Schultermassagegerät 
 - **Basteln & Kneten** (spielzeug-basteln): Regel «bastelset», AUSREISSER, 5 Artikel, z. B. Solar-Bastelset Häuschen aus Holz für Experi, Weihnachts-Bastelset, DIY Mikro-Landschaft Bastelset mit Pflanzen, Schmuck-Bastelset mit Perlen, Zangen und Sor
+- **Wellness & Selfcare** (wellness-selfcare): Regel «massage» → nackenmassagekissen, ZUSAMMEN, 5 Artikel, z. B. Nackenmassagekissen zur Entspannung, Nackenmassagekissen aus weichem Schaumstoff, Nackenmassagekissen mit Wärmefunktion, Nackenmassagekissen mit Airbag-Knetfunktion
+- **Wellness & Selfcare** (wellness-selfcare): Regel «massage» → schultermassagegerät, ZUSAMMEN, 5 Artikel, z. B. Nacken- und Schultermassagegerät mit Wärmefu, Nacken- und Schultermassagegerät mit Fernbed, Intelligentes Nacken- und Schultermassageger, Kabelloses Nacken- und Schultermassagegerät 
+- **Ersatzteile & Zubehör** (ersatzteile-zubehoer): Regel «-ersatz», MITTEN, 5 Artikel, z. B. Faltbare Drohnen-Ersatzpropeller 4,7 Zoll, S, Armbanduhren-Ersatzband, Titan-Ersatzarmband für Apple Watch, Ofen- und Herdknopf-Ersatzteil
