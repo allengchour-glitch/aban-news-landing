@@ -74,3 +74,20 @@ tfoot{background:#062e26;color:#ffde81}
  #tipp{font-size:12px}#logos{font-size:14px}#bahn{padding:5px}#bahn strong{font-size:14px}
 }
 @media(max-height:390px) and (orientation:landscape){.glas,header,#punkte{width:46%;right:1%}#titel{top:22%}#feld,.start #feld{right:47%}#rekord{display:none}#tipp{margin:0}#steuerung .zeile:first-of-type{height:28px}#punkte{top:64px}}
+body{background:#0c454e url(simulation.webp) center/cover}
+main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304977)}
+.inStadt body,.inStadt{background:transparent}
+#kulisse{position:fixed;inset:0;border:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity 1s;filter:saturate(1.26) contrast(1.13)}
+#kulisse.da{opacity:1}
+.raum #feld{inset:0;cursor:grab}
+.raum #feld:active{cursor:grabbing}
+#sicht{position:absolute;top:calc(var(--oben) + 94px);right:11px;min-height:34px;padding:7px 11px;font-size:14px;background:#073934ef}
+#zugbild{pointer-events:none;position:absolute;z-index:5}
+#zugbild b{position:absolute;width:7px;left:-3px;transform-origin:50% 0;background:linear-gradient(#a2f6ff,#ffe259,#ff6d28);border-radius:10px;box-shadow:0 0 0 2px #142333aa}
+#zugbild span{position:absolute;left:-33px;top:-43px;width:66px;text-align:center;padding:7px 0;border-radius:14px;color:#ffe687;background:#0c2d3e}
+@media(orientation:landscape) and (max-height:640px){.raum #feld{right:45%}#sicht{left:10px;right:auto;top:var(--oben)}}
+#stadtblick{position:absolute;top:calc(var(--oben) + 94px);left:11px;padding:7px 11px;min-height:34px;font-size:14px;background:#073934ef}
+.start #stadtblick{top:calc(var(--oben) + 51px);left:8px;font-size:12px}
+#stadtblick[aria-pressed=true]::before{content:'● ';color:#5debb2}
+@media(orientation:landscape) and (max-height:640px){.raum #stadtblick{top:var(--oben);left:118px}}
+@media(max-width:360px){.start #stadtblick{top:calc(var(--oben) + 43px);font-size:11px;min-height:28px}}

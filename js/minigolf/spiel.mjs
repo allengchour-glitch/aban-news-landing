@@ -1,16 +1,56 @@
-import {bahnen,limit,schlag,tick,schritt} from './physik.mjs';
-import {szene,farben} from './bild.mjs';
-const $=id=>document.getElementById(id), bild=szene($('feld')), fenster=$('fenster');
+import {bahnen,limit,schlag,tick,schritt} from './physik.mjs?v=2';
+import {szene,farben} from './bild.mjs?v=2';
+import {geraeusch} from './klang.mjs';
+import {platz as golfplatz} from './platz.mjs';
+export function spielen(){
+const $=id=>document.getElementById(id),fenster=$('fenster');
+const stadt=document.documentElement.classList.contains('inStadt');
+let bild,klangbild,aufzug=0,treffer=false;
+try{
+ bild=golfplatz($('feld'));
+ document.documentElement.classList.add('raum');
+}catch(e){console.warn(e.stack);bild=szene($('feld'))}
+if(bild.kamera){
+ $('sicht').onclick=()=>{$('sicht').textContent=bild.kamera()?'Nahansicht':'Übersicht'};
+}
+const eingebettet=stadt||parent!==window&&new URLSearchParams(location.search).has('eingang');
+if(eingebettet){
+ const back=document.querySelector('header a');
+ back.setAttribute('aria-label','Zur Stadt');
+ back.onclick=e=>{e.preventDefault();parent.postMessage('golf-ende',location.origin)};
+}
+if(!stadt&&bild.kamera){
+ const hintergrund=document.createElement('iframe');
+ hintergrund.title='Menschheit · Zukunftsstadt';hintergrund.id='kulisse';hintergrund.inert=true;
+ hintergrund.src='/minigolf?panorama=1';
+ addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==hintergrund.contentWindow)return;
+  if(e.data==='stadt-bereit'){hintergrund.classList.add('da');schalter.textContent='Stadt live'}
+  if(e.data==='stadt-fehler')skyline(false);
+ });
+ const schalter=$('stadtblick');
+ schalter.hidden=false;
+ const skyline=an=>{
+  schalter.setAttribute('aria-pressed',String(an));
+  schalter.textContent=an?'Stadt lädt …':'Stadt starten';
+  if(an&&!hintergrund.isConnected)document.body.prepend(hintergrund);
+  if(!an){hintergrund.classList.remove('da');hintergrund.remove()}
+ };
+ if(!bild.software&&!navigator.connection?.saveData)setTimeout(()=>{if(!schalter.hasAttribute('aria-pressed'))skyline(true)},1200);
+ else skyline(false);
+ schalter.onclick=()=>skyline(!hintergrund.isConnected);
+}
 const team=parent!==window&&new URLSearchParams(location.search).get('duo')==='1';
 const spar=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lies=key=>{try{return localStorage.getItem(key)}catch{return null}};
 const merke=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
 let profil;
 try{const p=JSON.parse(lies('abanProfile'));profil=p.liste.find(q=>q.id===p.aktiv)}catch{}
-const name=profil?.name?.slice(0,14)||'Spieler 1',best='alpengolf.best.'+(profil?.id||'gast');
+const name=profil?.name?.slice(0,14)||'Spieler 1',best='alpengolf.18.best.'+(profil?.id||'gast');
 let ton=lies('alpengolf.ton')!=='aus',audio;
 function klang(art){
  if(!ton||!audio)return;
+ if(klangbild?.akzent(art,aim[1]/100))return;
  const noten={schlag:[176,450],bande:[290],pilz:[587,880],loch:[523,659,784,1047],wasser:[380,196,120],land:[146],tor:[392,622,988],sprung:[330,660],klick:[650]};
  (noten[art]||[]).forEach((hz,i)=>{
   const zeit=audio.currentTime+i*(art==='schlag'?.016:.081),o=audio.createOscillator(),g=audio.createGain();
@@ -22,19 +62,19 @@ function klang(art){
  });
 }
 function freigeben(){
- try{if(ton){audio||=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{})}}catch{}
+ try{if(ton){audio||=new AudioContext();klangbild||=geraeusch(audio);if(audio.state==='suspended')audio.resume().catch(()=>{})}}catch{}
 }
 addEventListener('pointerdown',freigeben,{passive:true});
 function tonbild(){$('ton').textContent=ton?'♫':'×';$('ton').setAttribute('aria-pressed',String(ton))}
 $('ton').onclick=()=>{ton=!ton;tonbild();merke('alpengolf.ton',ton?'an':'aus');freigeben();klang('klick')};
 tonbild();
 const neu=(nr,n)=>({nr,wer:nr%n,balls:Array.from({length:n},()=>({pos:bahnen[nr].start,zahl:0,aus:false}))});
-let stand=neu(0,1),namen=[name],punkte=[],aim=[.192,58,0],pfad=[],ball=null,spur=[],funken=[];
+let stand=neu(0,1),namen=[name],punkte=[],aim=[0,55,0],pfad=[],ball=null,spur=[],funken=[];
 let aktiv=false,raum,platz=-1,folge=0,wartet=false,verbunden=true,standzeit=0,letztes=0,sendezeit=0;
 const bahn=()=>bahnen[stand.nr],dran=()=>stand.balls[stand.wer],ende=()=>stand.balls.every(p=>p.aus);
 const meins=()=>aktiv&&!ende()&&!ball&&!wartet&&verbunden&&(!raum||platz===stand.wer);
 const summe=i=>punkte.reduce((n,row)=>n+row[i],0);
-const tipps=['Streiche zum Ziel. Dann tippe auf Schlagen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
+const tipps=['Nach hinten ziehen und loslassen.','Gerade in den Ring mit mindestens 50 % Kraft.','Über den Graben und durchs Burgtor.','Spiele die Hangneigung mit ein.','Über die äussere Bande um das Wasser.','Spiele schräg an der Sperre vorbei.','Plane zwei Bandenschläge ein.','Bergauf braucht der Ball mehr Schwung.','Erst durch den Ring, dann durchs Tor.','Nach hinten ziehen und loslassen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
 function text(t){const e=document.createElement('p');e.textContent=t;return e}
 function knopf(t,fn,gold=false){
  const b=document.createElement('button');b.textContent=t;if(gold)b.className='gold';
@@ -46,21 +86,22 @@ function zeige(t,...inhalt){
 }
 function zurueck(){
  if(team){parent.postMessage('mini-back',location.origin);return}
- aktiv=false;stand=neu(0,1);ball=null;aim=[.192,58,0];spur=[];funken=[];folge++;
+ $('sicht').hidden=true;klangbild?.roll(0);
+ aktiv=false;stand=neu(0,1);ball=null;aim=[0,55,0];spur=[];funken=[];folge++;
  $('spiel').className='start';$('runde').hidden=$('bahn').hidden=true;$('start').hidden=$('logos').hidden=false;
  if(lies(best))$('rekord').textContent='Dein Rekord · '+lies(best)+' Schläge';
  bauen();
 }
 function hilfe(){
- zeige('Der perfekte Schlag',text('Streiche auf der Bahn in die gewünschte Richtung. Du kannst überall ansetzen. Die Punkte zeigen den ersten Teil der Flugbahn.'),
+ zeige('Der perfekte Schlag',text('Zieh auf der Bahn entgegen der Schlagrichtung und lass los. Weiter ziehen gibt mehr Kraft. Zurück zum Startpunkt des Zugs bricht ab. Die Punkte zeigen die Flugbahn.'),
  text('Passe die Kraft an und tippe auf Schlagen. Die Pfeile drehen um ein halbes Grad. Drall biegt den Lauf nach links oder rechts. Am Computer gehen auch die Pfeiltasten und die Leertaste.'),
  text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach acht Schlägen endet die Bahn für dich.'),
- text('Spielt reihum. Eure Bälle können sich nicht blockieren. Nach neun Bahnen gewinnt die kleinste Summe.'),
+ text('Spielt reihum. Eure Bälle können sich nicht blockieren. Nach 18 Bahnen gewinnt die kleinste Summe.'),
  knopf('Verstanden',()=>{},true));
 }
 $('hilfe').onclick=hilfe;
 $('solo').onclick=()=>start([name]);
-$('online').onclick=()=>location.assign('/spiele.html?einladen=minigolf');
+$('online').onclick=()=>eingebettet?window.open('/spiele?einladen=minigolf','_blank','noopener'):location.assign('/spiele.html?einladen=minigolf');
 $('lokal').onclick=()=>zeige('Am selben Gerät',text('Gebt das Gerät nach jedem Schlag weiter. Auf jeder Bahn beginnt jemand anderes.'),
  ...[2,3,4].map(n=>knopf(n+' Spieler',()=>start(Array.from({length:n},(_,i)=>i?'Spieler '+(i+1):name)),n===2)),knopf('Zurück',()=>{}));
 function kurzname(n,i){
@@ -96,16 +137,17 @@ function ergebnis(){
   else{naechste(stand.nr+1);sync()}
  },true));
  else teil.push(text('Der Gastgeber startet die nächste Runde.'));
- zeige(titel,wertung(),...teil,knopf(team?'Zur Spielauswahl':'Zum Start',zurueck));
+ zeige(titel,...teil,wertung(),knopf(team?'Zur Spielauswahl':'Zum Start',zurueck));
 }
 fenster.oncancel=e=>{if(aktiv&&ende())e.preventDefault()};
 function start(liste){
  namen=liste;punkte=[];aktiv=true;folge++;fenster.close();
+ $('sicht').hidden=!bild.kamera;
  $('spiel').className='aktiv';$('runde').hidden=$('bahn').hidden=false;$('start').hidden=$('logos').hidden=true;
  naechste(0);
 }
 function naechste(nr){
- stand=neu(nr,namen.length);folge++;ball=null;wartet=false;spur=[];funken=[];fenster.close();$('info').hidden=true;
+ stand=neu(nr,namen.length);folge++;ball=null;wartet=false;spur=[];funken=[];fenster.close();$('info').hidden=true;aufzug=0;
  bauen();richten();hud();
 }
 function bauen(){bild.bauen(bahn());linie()}
@@ -120,7 +162,7 @@ function linie(){
 }
 function hud(){
  const b=bahn();
- $('bahn').firstElementChild.textContent='BAHN '+(b.nr+1)+'/9  ·  PAR '+b.par;
+ $('bahn').firstElementChild.textContent='BAHN '+(b.nr+1)+'/18  ·  PAR '+b.par;
  $('bahn').lastElementChild.textContent=b.name;
  $('punkte').replaceChildren(...namen.map((n,i)=>{
   const e=document.createElement('span'),f=document.createElement('i');f.textContent='●';f.style.color=farben[i];
@@ -141,8 +183,8 @@ function effekt(x,z,art){
  }
 }
 function rollen(a){
- aim=a;ball=schlag(bahn(),dran().pos,...aim);dran().zahl++;wartet=false;pfad=[];spur=[];standzeit=performance.now();
- $('info').hidden=true;klang('schlag');hud();
+ aim=a;ball=schlag(bahn(),dran().pos,...aim);dran().zahl++;wartet=false;pfad=[];spur=[];standzeit=performance.now()+145;aufzug=0;treffer=false;
+ $('info').hidden=true;klang('schwung');hud();
 }
 function endeSchlag(){
  const p=dran(),k=ball;
@@ -164,37 +206,59 @@ function endeSchlag(){
 }
 function bildzeit(t){
  requestAnimationFrame(bildzeit);
- if(!ball&&!funken.length&&(fenster.open||t-letztes<(spar?160:55)))return;
+ if(!ball&&!funken.length&&(fenster.open||t-letztes<(spar?160:aufzug?15:40)))return;
  letztes=t;
  if(ball){
+  if(t>=standzeit&&!treffer){treffer=true;klang('schlag')}
   while(!ball.fertig&&ball.t+schritt<=(t-standzeit)/1000){
    const x=ball.x,z=ball.z;
    tick(bahn(),ball);
    if(ball.ton){klang(ball.ton);effekt(x,z,ball.ton)}
   }
-  if(!spar){spur.push([ball.x,ball.z,ball.y+.15]);if(spur.length>7)spur.shift()}
+  if(!spar&&t>standzeit){spur.push([ball.x,ball.z,ball.y+.15]);if(spur.length>7)spur.shift()}
   if(ball.fertig)endeSchlag();
  }
  funken=funken.filter(p=>t-p.t<800);
- bild.male(spar?0:t,stand,ball,pfad,funken,spur);
+ klangbild?.roll(ton&&ball&&treffer&&ball.y<.03?Math.hypot(ball.vx,ball.vz):0);
+ bild.male(spar?0:t,stand,ball,pfad,funken,spur,aim,aufzug,(t-standzeit)/1000);
 }
 let finger=null;
 function zielen(e){
  if(!finger||finger.id!==e.pointerId||!meins())return;
- const dx=e.clientX-finger.x,dz=(e.clientY-finger.y)/.765;
- if(Math.hypot(dx,dz)<7)return;
- aim[0]=Math.atan2(dx,-dz);anpassen();
+ const dx=finger.x-e.clientX,dz=e.clientY-finger.y,d=Math.hypot(dx,dz);
+ const max=Math.min(165,innerHeight*.225,innerWidth*.39);
+ const anzeige=$('zugbild');
+ aufzug=d<12?0:1;
+ if(!aufzug){aim=finger.alt.slice();anzeige.hidden=true;anpassen();return}
+ aim=[Math.atan2(dx,dz),Math.min(100,Math.max(1,Math.round((d-11)*100/(max-11)))),aim[2]];
+ anzeige.hidden=false;anzeige.style.left=finger.x+'px';anzeige.style.top=finger.y+'px';
+ anzeige.firstElementChild.style.transform='rotate('+aim[0]+'rad)';
+ anzeige.firstElementChild.style.height=Math.min(max,d)+'px';
+ anzeige.lastElementChild.textContent=aim[1]+' %';
+ if(!finger.aktiv){klang('zug');finger.aktiv=true}
+ anpassen();
+}
+function abbrechen(){
+ if(finger&&meins())aim=finger.alt;
+ aufzug=0;finger=null;$('zugbild').hidden=true;anpassen(true);
 }
 $('feld').onpointerdown=e=>{
- if(!meins())return;
- $('feld').setPointerCapture(e.pointerId);finger={x:e.clientX,y:e.clientY,id:e.pointerId};
+ if(!meins()||finger||e.button!==0)return;
+ $('feld').setPointerCapture(e.pointerId);finger={x:e.clientX,y:e.clientY,id:e.pointerId,alt:aim.slice()};
 };
 $('feld').onpointermove=zielen;
-$('feld').onpointerup=e=>{zielen(e);finger=null;anpassen(true)};
-$('feld').onpointercancel=()=>finger=null;
+$('feld').onpointerup=e=>{
+ if(!finger||finger.id!==e.pointerId)return;
+ zielen(e);
+ if(!aufzug||!meins())return abbrechen();
+ finger=null;$('zugbild').hidden=true;aufzug=0;anpassen(true);abschlag();
+};
+$('feld').onpointercancel=abbrechen;
+addEventListener('blur',()=>{if(finger)abbrechen()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){klangbild?.roll(0);if(finger)abbrechen()}});
 function anpassen(sofort=false){
  if(!meins())return;
- linie();if(raum&&(sofort||performance.now()-sendezeit>110)){sendezeit=performance.now();raum.sendFast({art:'ziel',folge,a:aim})}
+ linie();if(raum&&(sofort||performance.now()-sendezeit>110)){sendezeit=performance.now();raum.sendFast({art:'ziel',folge,a:aim,zug:aufzug})}
 }
 function fein(dir){if(meins()){aim[0]+=dir*Math.PI/360;anpassen(true)}}
 $('links').onclick=()=>fein(-1);$('rechts').onclick=()=>fein(1);
@@ -228,7 +292,7 @@ function uebernehmen(m){
  if(m.folge<folge||!m.stand||!bahnen[m.stand.nr]||!Array.isArray(m.stand.balls)||m.stand.balls.length!==2||!passt(m.aim)||!Array.isArray(m.punkte)||!Array.isArray(m.namen))return;
  const laden=!aktiv||stand.nr!==m.stand.nr,neu=m.folge!==folge||laden;
  namen=m.namen;folge=m.folge;stand=m.stand;punkte=m.punkte;wartet=false;ball=null;spur=[];
- if(laden){fenster.close();$('info').hidden=true;bauen()}
+ if(laden){fenster.close();$('info').hidden=true;aufzug=0;bauen()}
  if(neu||stand.wer!==platz)aim=m.aim;
  linie();hud();
  if(ende()&&neu)ergebnis();
@@ -243,7 +307,7 @@ window.KoopStart=s=>{
   if(m.art==='holen'&&platz===0){sync();return}
   if(m.art==='stand'&&platz===1){uebernehmen(m);return}
   if(ende()||ball||m.folge!==folge||!passt(m.a))return;
-  if(m.art==='ziel'&&stand.wer!==platz){aim=m.a;linie()}
+  if(m.art==='ziel'&&stand.wer!==platz){aim=m.a;aufzug=m.zug===1?1:0;linie()}
   if(m.art==='wunsch'&&platz===0&&stand.wer===1)starten(m.a);
   if(m.art==='los'&&platz===1)rollen(m.a);
  });
@@ -259,3 +323,5 @@ function anzeigen(){
  requestAnimationFrame(bildzeit);
 }
 if(!team){zurueck();anzeigen()}
+
+}

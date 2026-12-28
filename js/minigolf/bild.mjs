@@ -1,5 +1,5 @@
 // Feststehende Kamera. Gelände, Holz, Schatten und Vegetation nur beim Bahnwechsel zeichnen.
-import {schlag,tick} from './physik.mjs';
+import {schlag,tick} from './physik.mjs?v=2';
 export const farben=['#fffdf4','#ff8440','#58d4ff','#f79af2'];
 export function szene(feld){
  const boden=feld.querySelector('canvas'),film=feld.querySelectorAll('canvas')[1];
@@ -65,6 +65,16 @@ export function szene(feld){
  }
  function obstacle([art,x,z,a,c]){
   const [u,v]=ort(x,z),d=sk(z);
+  if(['muehle','burg','berg','loop'].includes(art)){
+   if(art==='berg')for(let j=1;j<=4;j++)oval(u,v,a*d*j/4,a*d*.77*j/4,'#ffffab24');
+   if(art==='loop'){
+    ctx.strokeStyle='#ffba43';ctx.lineWidth=.14*d;ctx.beginPath();ctx.ellipse(u+.55*d,v-a*d*.66,a*d*.72,a*d,0,0,Math.PI*2);ctx.stroke();
+   }
+   if(art==='muehle'||art==='burg')for(const dir of [-1,1]){
+    const x=u+dir*1.07*d;oval(x,v,.4*d,.32*d,'#6d493c');oval(x,v-.28*d,.43*d,.39*d,'#ec6041');
+   }
+   return;
+  }
   if(art==='b'){
    const p=[ort(x,z),ort(a,c)];
    linie(p.map(([u,v])=>[u-d*.08,v+d*.09]),'#16381a66',d*.35);
@@ -158,7 +168,7 @@ export function szene(feld){
   for(const o of b.teile)if(!['wasser','sand'].includes(o[0]))obstacle(o);
   for(const dir of [-1,1]){
    decor(dir*3.7,-5.25,2);decor(dir*4.14,3.66,1);
-   if(b.nr===0||b.nr===2)decor(dir*2.95,.45,2);
+   if(b.profil.length===8&&b.profil[3][1]===-2)decor(dir*2.95,.45,2);
   }
   ctx=film.getContext('2d');
  }
