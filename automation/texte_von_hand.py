@@ -7,7 +7,7 @@ Eine Zeile JSON je Artikel: {"id", "titel"?, "kopf"?, "punkte"?: [..], "wissen"?
  · Vorher Sicherung nach dropship/texte-von-hand/sicherung.jsonl, danach Rücklesen. Zweiter Lauf = «schon so».
     python3 automation/texte_von_hand.py --selbsttest
     python3 automation/texte_von_hand.py DATEI.jsonl            # Probelauf
-    SCHARF=1 python3 automation/texte_von_hand.py DATEI.jsonl   # schreiben (Textschloss /tmp/lock_produkttext.lock)
+    SCHARF=1 [WORKER=4] python3 automation/texte_von_hand.py DATEI.jsonl   # schreiben (Textschloss /tmp/lock_produkttext.lock); WORKER = Artikel gleichzeitig
     python3 automation/texte_von_hand.py --zurueck ID,ID        # letzte Sicherung zurück
 """
 import fcntl
@@ -16,13 +16,16 @@ import json
 import os
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 SICHER = os.path.join(os.path.dirname(HIER), "dropship", "texte-von-hand", "sicherung.jsonl")
 ENDEN = ('<div class="ls-produktdetails"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>")
 OHNE = lambda t: re.sub(r"\s+", "", t)
+SCHLOSS = threading.Lock()   # eine Sicherungszeile ist länger als der Schreibpuffer: ohne Schloss mischen sich gleichzeitige Zeilen
 BALKEN = re.compile(r'^\s*<p class="ls-liefer".*?</p>\s*', re.S)
 MARKE = "<!-- ls-var-v1 -->"
 WASSER = re.compile(r"<!-- lx-wasser-1612 -->\s*<p>.*?</p>", re.S)   # belegter Datenblatt-Stand (uhren_wasser_beleg.py) — bleibt beim Ersetzen des Kopfes stehen
@@ -100,13 +103,24 @@ def lauf(zeilen, gql, scharf, melde=print):
         melde(f"  {'→' if scharf else '·'} {z['id']} {p['title'][:60]} ⇒ {soll['title']}")
         if not scharf:
             n["offen"] += 1; continue
-        with open(SICHER, "a", encoding="utf-8") as fh:
+        with SCHLOSS, open(SICHER, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "vorher": p}, ensure_ascii=False) + "\n")
         r = gql("mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}", {"p": {"id": g, **soll}})["productUpdate"]
         ok = not r["userErrors"] and gleich(gql(FRAGE, {"i": g})["product"])
         n["geschrieben" if ok else "Fehler"] += 1
         if not ok: melde(f"    ⚠️ {r['userErrors'] or 'Rücklesen weicht ab'}")
     return n
+
+
+def gleichzeitig(zeilen, gql, scharf, worker, melde=print):
+    """Mehrere Artikel gleichzeitig; alle Zeilen EINES Artikels bleiben beim selben Arbeiter und in ihrer Reihenfolge."""
+    teile = [[] for _ in range(max(1, worker))]
+    wer = {}
+    for z in zeilen:
+        teile[wer.setdefault(str(z["id"]).split("/")[-1], len(wer) % len(teile))].append(z)
+    with ThreadPoolExecutor(len(teile)) as ex:
+        E = list(ex.map(lambda t: lauf(t, gql, scharf, melde), teile))
+    return {k: sum(e[k] for e in E) for k in E[0]}
 
 
 def zurueck(ids, gql):
@@ -170,6 +184,22 @@ def selbsttest():
     ok("zweiter Lauf tut nichts", lauf(Z, gql, True, still)["gleich"] == 1 and len(schrieb) == 1)
     S["1"]["title"] = "Alt"
     ok("Rücklesen meldet Abweichung", lauf(Z[:1], lambda q, v: {"productUpdate": {"userErrors": []}} if "productUpdate" in q else gql(q, v), True, still)["Fehler"] == 1)
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        SICHER = os.path.join(d, "s.jsonl")
+        S2 = {str(i): {"id": f"gid://shopify/Product/{i}", "title": "Alt", "status": "ACTIVE", "tags": [], "descriptionHtml": "<p>" + str(i) * 9000 + "</p>" + kasten, "seo": {"title": "A", "description": "B"}} for i in range(1, 31)}
+        folge = []
+
+        def gql2(q, v):
+            if "productUpdate" in q:
+                k = v["p"]["id"].split("/")[-1]; time.sleep(0.08 if v["p"]["title"] == "T7" else 0); folge.append((k, v["p"]["title"])); S2[k].update({a: w for a, w in v["p"].items() if a != "id"}); return {"productUpdate": {"userErrors": []}}
+            time.sleep(0.001); return {"product": json.loads(json.dumps(S2.get(v["i"].split("/")[-1])))}
+        Z2 = [{"id": "7", "titel": t, "kopf": "Neu."} for t in ("T7", "T7b")] + [{"id": str(i), "titel": f"T{i}", "kopf": "Neu."} for i in range(1, 31) if i != 7]
+        r2 = gleichzeitig(Z2, gql2, True, 4, still)
+        ok("gleichzeitig: alle geschrieben", r2["geschrieben"] == 31 and all(S2[str(i)]["title"] == ("T7b" if i == 7 else f"T{i}") for i in range(1, 31)))
+        ok("gleichzeitig: gleicher Artikel in Reihenfolge", [t for k, t in folge if k == "7"] == ["T7", "T7b"])
+        L2 = open(SICHER, encoding="utf-8").read().splitlines()
+        ok("gleichzeitig: jede Sicherungszeile lesbar", len(L2) == 31 and all(json.loads(l)["vorher"]["title"] for l in L2))
     SICHER = alt
     print(f"texte_von_hand Selbsttest: {n - len(F)}/{n}", *F)
     return not F
@@ -186,7 +216,7 @@ def main():
     os.makedirs(os.path.dirname(SICHER), exist_ok=True)
     with open("/tmp/lock_produkttext.lock", "w") as s:
         if scharf: fcntl.flock(s, fcntl.LOCK_EX)
-        n = lauf(zeilen, gql, scharf)
+        n = gleichzeitig(zeilen, gql, scharf, int(os.environ.get("WORKER") or 1))
     print("TEXTE VON HAND:", ", ".join(f"{v} {k}" for k, v in n.items() if v) or "nichts")
     return 1 if n["Fehler"] else 0
 

@@ -30,6 +30,7 @@ PAKET, MINDESTGEWINN = 9.50, 6.0
 SCHARF = os.environ.get("SCHARF") == "1"
 MOTIV = {"pirat": "pirat", "hexe": "hexe", "cowboy": "cowboy", "clown": "clown", "hippie": "hippie", "80er": "80er", "20er": "20er", "tier": "tier", "einhorn": "tier", "beruf": "beruf",
          "prinzessin": "maerchen", "maerchen": "maerchen", "meerjungfrau": "maerchen", "mittelalter": "mittelalter", "wikinger": "mittelalter", "weltall": "weltall", "roemer": "antike", "waggis": "waggis"}
+BUCHST = r"(?:X{0,3}S|M|X{0,4}L|[2-6]XL)"
 FOLGE = ["XS", "S", "S/M", "M", "M/L", "L", "L/XL", "XL", "XXL", "XXXL"]
 
 
@@ -40,13 +41,33 @@ def preis(vp1, vp2, ve=1):
     return round(r if r >= p - 0.11 else r + 1, 2)
 
 
+def paar(a, b, zeilen=()):
+    """Zwei Werte lesbar: Buchstaben «S/M», Kindergrösse «98–104 cm», Kinderalter «10–12 Jahre», Schuhspanne «39–42», Konfektion «40/42»."""
+    if not a.isdigit():
+        return f"{a}/{b}"
+    x, y = int(a), int(b)
+    if 74 <= x < y <= 190 and y - x <= 24 and x % 2 == y % 2 == 0:                      # Startnummern «101-150» sind keine Kindergrösse
+        return f"{a}–{b} cm"
+    if y <= 16:
+        return f"{a}–{b}" + (" Jahre" if any(re.search(r"Jahr|\bJ\b", z) for z in zeilen) else "")
+    return f"{a}–{b}" if y - x > 2 else f"{a}/{b}"
+
+
 def groesse(v):
-    """Grösse einer Ausführung in lesbarer Form: «116 cm», «S/M», «1–2 Jahre», «42»; '' wenn es keine gibt."""
+    """Grösse einer Ausführung in lesbarer Form: «116 cm», «S/M», «1–2 Jahre», «42»; '' wenn es keine gibt. Quelle in dieser Reihenfolge: Artikeltitel («…, Grösse S-M»), Bez1, Bez2, Grössenfeld —
+    das Feld ist im Datenblatt bei Doppelgrössen abgeschnitten («S» statt «S-M», «XXL» statt «XXL-XXXL», «48» statt «48-50»)."""
     g = (v.get("gr") or "").strip()
-    b = v.get("bez2") or ""
-    d = re.search(r"Gr(?:ö|oe)sse\s+([0-9A-Z]{1,5}\s*/\s*[0-9A-Z]{1,5})\b", b)       # das Feld ist im Datenblatt abgeschnitten («M» statt «M/L»)
-    if d and (not g or g in d.group(1).replace(" ", "").split("/")):
-        g = d.group(1).replace(" ", "")
+    zeilen = [re.sub(r"\bSMM\b", "S/M", v.get(k) or "") for k in ("titel", "bez1", "bez2")]
+    for b in zeilen:
+        d = re.search(rf"(?:Gr(?:ö|oe)?(?:sse|\.)\s*|(?<![A-Za-z/-]))({BUCHST})\s*[/-]\s*({BUCHST})(?![A-Za-z/-])", b) or re.search(r"Gr(?:ö|oe)?(?:sse|\.)\s*(\d{2})\s*[/-]\s*(\d{2})(?!\d|\s*cm)", b)
+        if d and (not g or re.sub(r"\s", "", g) in (d.group(1), d.group(2), f"{d.group(1)}/{d.group(2)}", f"{d.group(1)}-{d.group(2)}")):
+            return paar(d.group(1), d.group(2), zeilen)
+    if not g:                                                                          # «Bordeauxrot, Grösse XL» ohne Eintrag im Grössenfeld
+        for b in zeilen:
+            m = re.search(rf"Gr(?:ö|oe)?(?:sse|\.)\s*({BUCHST})(?![A-Za-z/-])", b)
+            if m:
+                return m.group(1)
+    b = zeilen[2]
     if not g:
         m = re.search(r"Gr(?:ö|oe)?(?:sse|\.)?\s*(\d{2,3}(?:\s*[/-]\s*\d{2,3})?)", b)
         g = m.group(1).replace(" ", "") if m else ""
@@ -62,8 +83,9 @@ def groesse(v):
         g += " cm"
     if g == "75 cm" or g == "75":
         g = "76 cm"
-    if g == "80/92":
-        g = "80–92 cm"
+    m = re.fullmatch(r"(\d{1,4})\s*[/-]\s*(\d{1,4})(?:\s*cm)?", g)
+    if m:
+        g = paar(m.group(1), m.group(2), zeilen)
     return g
 
 
@@ -130,7 +152,9 @@ def artikel(t, gr):
     seo = t["titel"] if len(t["titel"]) > 48 else t["titel"] + " | LuxeStyle"
     bilder = list(gr["bilder"])
     k = min(max(1, int(t.get("startbild") or 1)), max(1, len(bilder))) - 1
-    bilder = bilder[k:k + 1] + bilder[:k] + bilder[k + 1:]
+    folge = [k] + list(range(k + 1, len(bilder))) + list(range(k - 1, -1, -1))        # Startbild, dann die folgenden; Verpackungskarte (Bild 1) und Textcollage ans Ende
+    weg = {int(x) - 1 for x in t.get("bilder_weg") or []}
+    bilder = list(t.get("bilder_vorn") or []) + [bilder[i] for i in folge if i < len(bilder) and i not in weg]
     varianten = []
     for g, v in (V if mit else V[:1]):
         varianten.append({"optionValues": [{"optionName": "Grösse" if mit else "Title", "name": g if mit else "Default Title"}], "price": f"{preis(v['vp1'], v['vp2'], v['ve']):.2f}",
@@ -198,11 +222,18 @@ def lauf(ordner):
 
 
 def selbsttest():
-    f = []
+    f, zahl = [], 0
 
     def gl(n, a, b):
+        nonlocal zahl
+        zahl += 1
         if a != b:
             f.append((n, a, b))
+    import subprocess
+    proben = json.load(open(os.path.join(HIER, "data", "fortura_groesse_proben.json"), encoding="utf-8"))      # 60 Schreibweisen aus dem Datenblatt; Zwilling für die Importer in lib/fortura_groesse.mjs
+    gl("Proben Python", [groesse({"gr": x["GrösseDE"], "titel": x["ArtikelTitelDE"], "bez1": x["Bez1DE"], "bez2": x["Bez2DE"]}) for x in proben], [x["soll"] for x in proben])
+    js = subprocess.run(["/opt/node22/bin/node", os.path.join(HIER, "lib", "fortura_groesse.mjs"), "--stdin"], input=json.dumps(proben), capture_output=True, text=True).stdout
+    gl("Proben Zwilling (Importer)", json.loads(js or "[]"), [x["soll"] for x in proben])
     gl("Preis Lieferant", preis(33.5, 58.0), 58.9)
     gl("Preisboden", preis(19.9, 19.5), 35.9)
     gl("Preis 38", preis(21.5, 38.0), 38.9)
@@ -214,6 +245,23 @@ def selbsttest():
     gl("aus Bez2", groesse({"gr": "", "bez2": "Grösse 42, 100% Baumwolle"}), "42")
     gl("Doppelgrösse aus Zusatz", groesse({"gr": "M", "bez2": "Grösse M/L Kleid"}), "M/L")
     gl("ohne", groesse({"gr": "", "bez2": "schwarz 120 cm"}), "")
+    gl("S statt S/M", groesse({"gr": "S", "bez2": "Overall mit Kapuze, S/M"}), "S/M")
+    gl("Gr. S/M", groesse({"gr": "S", "bez2": "mit Jungem, Gr. S/M"}), "S/M")
+    gl("Tippfehler SMM", groesse({"gr": "S", "bez2": "Overall Grösse SMM"}), "S/M")
+    gl("Feld leer, XL im Zusatz", groesse({"gr": "", "bez2": "Bordeauxrot, Grösse XL"}), "XL")
+    gl("andere Doppelgrösse im Text ändert XXL nicht", groesse({"gr": "XXL", "bez2": "Overall S/M"}), "XXL")
+    gl("Artikeltitel S-M schlägt Feld S", groesse({"gr": "S", "titel": "Schlaghose schwarz, Grösse S-M ", "bez1": "", "bez2": "95 % Baumwolle"}), "S/M")
+    gl("XXL-XXXL", groesse({"gr": "XXL", "titel": "Kostüm Baronin für Damen, Grösse XXL-XXXL ", "bez2": ""}), "XXL/XXXL")
+    gl("48-50", groesse({"gr": "48", "titel": "", "bez2": "weinrot, Grösse 48-50 Kleid"}), "48/50")
+    gl("36-38 einheitlich", groesse({"gr": "36-38", "bez2": "rot, Grösse 36-38 Kleid"}), "36/38")
+    gl("Baby 80 cm bleibt Spanne", groesse({"gr": "80/92", "titel": "Löwe Kostüm für Babys, Grösse 80-92 cm", "bez2": "Overall mit Kapuze Grösse 80cm"}), "80–92 cm")
+    gl("Kindergrösse Paar", groesse({"gr": "98/104", "titel": "", "bez2": ""}), "98–104 cm")
+    gl("Konfektion Paar", groesse({"gr": "40/42", "titel": "", "bez2": ""}), "40/42")
+    gl("Kindergrösse aus dem Titel", groesse({"gr": "86/92", "titel": "Pinguin, Grösse 86-92", "bez2": ""}), "86–92 cm")
+    gl("Alter", groesse({"gr": "10-12", "titel": "Arztkittel, Grösse 10-12 Jahre", "bez2": ""}), "10–12 Jahre")
+    gl("Schuhspanne", groesse({"gr": "39-42", "titel": "Clownschuhe, Grösse 39-42 ", "bez2": ""}), "39–42")
+    gl("einfaches XL bleibt", groesse({"gr": "XL", "titel": "Klempner Kostüm, Grösse XL ", "bez2": "rot/blau Hose, Shirt"}), "XL")
+    gl("kein Fund in Wörtern", groesse({"gr": "", "bez2": "Set mit LED / Maske"}), "")
     v = lambda g, a="1": {"gr": g, "bez2": "", "art": a, "vp1": 10, "vp2": 30, "ve": 1, "lager": 5, "ean": "", "bild": ""}
     gr = {"key": "S:S-1", "v": [v("XL", "b"), v("S/M", "a"), v("XL", "c")], "grp": "Verkleidung Kostüme Erwachsene", "fuer": "Frauen", "mass": "", "bilder": ["http://x/1.jpg", "http://x/2.jpg"]}
     t = {"titel": "Tigerkostüm als Plüsch-Overall", "kopf": "A.", "punkte": ["B"], "seo_text": "C", "motive": ["tier", "einhorn"], "startbild": 2}
@@ -221,11 +269,14 @@ def selbsttest():
     gl("Grössen sortiert, ohne Dublette", [o["name"] for o in e["productOptions"][0]["values"]], ["S/M", "XL"])
     gl("Artikelnummer zur Grösse", [x["inventoryItem"]["sku"] for x in e["variants"]], ["fortura-a", "fortura-b"])
     gl("Startbild zuerst", [x["originalSource"] for x in e["files"]], ["https://x/2.jpg", "https://x/1.jpg"])
+    b5 = gr | {"bilder": [f"http://x/{i}.jpg" for i in range(1, 6)]}
+    gl("Bildfolge", [x["originalSource"][-5] for x in artikel(t | {"startbild": 4}, b5)["files"]], ["4", "5", "3", "2", "1"])
+    gl("Bilder weg und eigenes vorn", [x["originalSource"] for x in artikel(t | {"startbild": 2, "bilder_weg": [1, 3, 4, 5], "bilder_vorn": ["https://c/z.jpg"]}, b5)["files"]], ["https://c/z.jpg", "https://x/2.jpg"])
     gl("Bestand mit Puffer", e["variants"][0]["inventoryQuantities"][0]["quantity"], 4)
     gl("Motiv einmal", [x for x in e["tags"] if x.startswith("motiv")], ["motiv-tier"])
     gl("eine Grösse bleibt sichtbar", artikel(t, gr | {"v": [v("M")]})["productOptions"][0]["values"], [{"name": "M"}])
     gl("nie Google", "302872297857" in KANAELE, False)
-    print("FASNACHT-ANLEGEN Selbsttest: " + (f"{len(f)} FEHLER {f}" if f else "18/18 grün"))
+    print("FASNACHT-ANLEGEN Selbsttest: " + (f"{len(f)} FEHLER {f}" if f else f"{zahl}/{zahl} grün"))
     return 1 if f else 0
 
 

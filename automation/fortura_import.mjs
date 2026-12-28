@@ -21,6 +21,7 @@
  * Lauf: /opt/node22/bin/node automation/fortura_import.mjs
  */
 import fs from 'node:fs';
+import { groesse, stehtImTitel } from './lib/fortura_groesse.mjs';
 import { catTags } from './cat_tags.mjs';
 import { fortCatTags } from './fortura_cat.mjs';
 
@@ -179,15 +180,12 @@ for (const rec of recs.slice(0, LIMIT)) {
   if (EXCLUDE.test(catBlob)) { skip++; fs.appendFileSync(LEDGER,'ft:'+art+'\n'); continue; }
   // Titel = kuratierter ArtikelTitelDE (Fallback Bez1DE) + Grösse (Kostüme haben viele ArtNr je Grösse → nicht dedupen)
   let baseTitle = pick(rec, COLMAP.titleDE).replace(/[,;]\s*$/,'').trim();
-  // 24.09.2026: volle Doppelgrösse aus Bez2DE bevorzugen (GrösseDE ist abgeschnitten, s. fortura_doppelgroesse.py)
-  const _m = String(rec['Bez2DE'] || '').match(/Gr(?:ö|oe)sse\s+([0-9A-Z]{1,5}\s*\/\s*[0-9A-Z]{1,5})/);
-  const _g = pick(rec, COLMAP.groesse);
-  const gr = _m && (!_g || _m[1].replace(/\s/g, '').split('/').includes(String(_g).trim())) ? _m[1].replace(/\s/g, '') : _g;
+  const gr = groesse(rec);   // eine Regel für beide Importer (lib/fortura_groesse.mjs): volle Doppelgrösse aus dem Artikeltitel statt des abgeschnittenen Feldes GrösseDE
   let title = baseTitle.replace(/\s{2,}/g,' ').trim();
   // Sauber kürzen: an Wortgrenze ≤66 abschneiden, baumelnde Konjunktionen/Kommas strippen (kein Mid-Word-Cut)
   if (title.length > 66) { title = title.slice(0,66); const sp = title.lastIndexOf(' '); if (sp > 30) title = title.slice(0, sp); }
   for (let k=0;k<3;k++) title = title.replace(/[\s,]+(und|mit|inkl\.?|&|für|aus|im|in|zum|zur|von)\.?$/i,'').replace(/[\s,&-]+$/,'').trim();
-  if (gr && gr.length <= 8 && !new RegExp(`\\b${gr.replace(/[^\w]/g,'')}\\b`,'i').test(title)) title += ` · Gr. ${gr}`;
+  if (gr && gr.length <= 8 && !stehtImTitel(title, gr)) title += ` · Gr. ${gr}`;
   title = title.slice(0,70).trim();
   if (!title || title.length < 4) { skip++; fs.appendFileSync(LEDGER,'ft:'+art+'\n'); continue; }
   const status = pick(rec, COLMAP.status).toLowerCase();

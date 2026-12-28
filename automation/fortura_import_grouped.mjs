@@ -10,6 +10,7 @@
  * ENV: SHOPIFY_CLIENT_ID/SECRET, FORTURA_CSV, [LIMIT], [DRY=1], [MIN_VK], [FT_FILTER], [FT_TAGS], [FT_SHARD].
  */
 import fs from 'node:fs';
+import { groesse } from './lib/fortura_groesse.mjs';
 import { catTags } from './cat_tags.mjs';
 import { fortCatTags } from './fortura_cat.mjs';
 // 06.12.2026 (Landeseiten-QA E9): aufblasbare Frauen-/Männerpuppen (Scherzartikel für Erwachsene, Fortura/Widmann «Scherz & Sexy & Derbes») sind KEIN Kinderspielzeug —
@@ -60,9 +61,8 @@ const SHARD=(()=>{const m=(process.env.FT_SHARD||'').match(/^(\d+)\/(\d+)$/);ret
 const shardHash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
 const EXCLUDE=/pistole|gewehr|revolver|\bwaffe|schwert|dolch|machete|\baxt\b|munition|patrone|halfter|kontaktlinse|\blinsen\b|erotik|dessous|bondage|fifty shades|eintritt|ersatzteil|nachschub|karton à|display à|\bdisplay\b/i;
 const COL={art:['ArtNr'],ean:['EAN'],titleDE:['ArtikelTitelDE','Bez1DE'],groesse:['GrösseDE'],farbe:['FarbeDE'],dimension:['DimensionDE'],marke:['Marke'],anlass:['Anlass1DE','Thema1DE'],descDE:['InternetTextDE','ArtikelLieferumfangDE'],zusatzDE:['ArtikelTitelZusatzDE'],lieferumfangDE:['ArtikelLieferumfangDE'],ve:['Internet_VE'],stock:['Lagerbestand Fortura'],ekNetto:['VP1'],vkEmpf:['VP2','Nettopreis inkl'],imgs:['Bild_1','Bild_2','Bild_3','Bild_4','Bild_5'],setNr:['Set-Nummer']};
-// 24.09.2026: GrösseDE ist im Feed abgeschnitten («S» statt «S/M»); die volle Doppelgrösse steht in Bez2DE («Grösse S/M»).
-// 154 Varianten waren im Shop falsch beschriftet (fortura_doppelgroesse.py hat den Bestand repariert).
-const grVon=(r)=>{const m=String(r['Bez2DE']||'').match(/Gr(?:ö|oe)sse\s+([0-9A-Z]{1,5}\s*\/\s*[0-9A-Z]{1,5})/);const g=pick(r,COL.groesse);return m&&(!g||m[1].replace(/\s/g,'').split('/').includes(g.trim()))?m[1].replace(/\s/g,''):g;};
+// Grösse aus dem Artikeltitel («…, Grösse S-M»), nicht aus dem abgeschnittenen Feld GrösseDE («S») — eine Regel für beide Importer und die Wächter (28.12.2026: 24 Artikel zeigten «S» statt «S/M»).
+const grVon=groesse;
 const pick=(o,ks)=>{for(const k of ks)if(o[k]!=null&&String(o[k]).trim()!=='')return String(o[k]).trim();return '';};
 const num=s=>{const n=parseFloat(String(s).replace(/[^0-9.,-]/g,'').replace(',','.'));return isFinite(n)?n:0;};
 // 20.10.2026: Bestand = Lagerbestand Fortura − Puffer (NIE 'Lagerbestand Total': Bazar-Bestand liefert Fortura nicht aus, Fall #1027)
