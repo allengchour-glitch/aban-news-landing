@@ -113,10 +113,10 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   const arten = welten[n][5];
   // Empfang im Nordosten, Teesalon gegenüber, Gepäck rechts am Eingang.
   const lobby=n===4 && !platz ? new Map([
-    ["1,-3",-29],["2,-3",-30],["3,-4",-21],["3,-1",-28],
-    ["-3,-4",-27],["-2,-3",-25],["-1,-3",-26],["-3,-1",-28],
+    ["2,-3",-29],["3,-3",-30],["2,-4",-21],["3,-2",-28],
+    ["-3,-4",-27],["-2,-3",-25],["-2,-4",-26],["-3,-2",-28],
     ["2,2",-20],["2,3",-20],["3,4",-24],
-    ["-2,2",-25],["-1,3",-26],["-3,4",-23],
+    ["-2,2",-25],["-2,3",-26],["-3,4",-23],
   ]) : null;
   const empfang=(x,z)=>lobby && Math.abs(x)<4 && Math.abs(z)<5;
   const bau=!platz && n!==hafen && architektur(n,a);
@@ -261,17 +261,63 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
       nischen.splice(beste,1)[0].typ=-26-i%3;
     }
   }
+  // Die Hauptwege sind durchgehend drei Felder breit. An den vier
+  // Startplätzen und Treppenabsätzen bleibt Platz zum Wenden.
+  function wegzone(x,z){
+    const u=Math.abs(x),v=Math.abs(z);
+    if(Math.min(u,v)<=1)return true;
+    if(platz)return u<=3 && v<=7;
+    return (Math.abs(u-6)<=1 && Math.abs(v-6)<=1) ||
+      (u>=5 && u<=8 && v===6) || (u===6 && v>=6) ||
+      ((v===6 || v===7) && u<=6);
+  }
+  // Ausweichspur neben schmalen Türen. Die Wand neben dem Durchgang
+  // öffnet sich zur längeren Seite. Treppengeländer bleiben unverändert.
+  const breiter=new Set();
+  if(bau)for(const id of bau.tuer){
+    const [x,z]=id.split(",").map(Number);
+    for(const [dx,dz,typ] of [[1,0,-17],[0,1,-18]]){
+      if(bau.wand.get((x+dx)+","+(z+dz))!==typ ||
+         bau.wand.get((x-dx)+","+(z-dz))!==typ)continue;
+      const d=bau.wand.get((x+2*dx)+","+(z+2*dz))===typ?1:-1;
+      breiter.add(key(x+d*dx,z+d*dz));
+    }
+  }
+  const behalten=new Map(),entfernt=new Set();
+  for(let i=teile.length-1;i>=0;i--){
+    const t=teile[i],{x,z,typ}=t;
+    if(Math.max(Math.abs(x),Math.abs(z))===a || typ===-19)continue;
+    if(wegzone(x,z)||breiter.has(key(x,z))){
+      block.delete(key(x,z));
+      teile.splice(i,1);
+      entfernt.add(typ);
+    }else behalten.set(typ,(behalten.get(typ)||0)+1);
+  }
+  // Seltene Tarnungen erhalten einen Ersatzplatz außerhalb der Laufwege.
+  if(!platz){
+    for(const typ of [...arten,...deko,-26,-27,-28]) entfernt.add(typ);
+    if(n!==hafen)for(let i=20;i<=25;i++)entfernt.add(-i);
+    if(lobby){entfernt.add(-29);entfernt.add(-30);}
+  }
+  for(const typ of entfernt){
+    if(behalten.has(typ)||[-1,-17,-18].includes(typ))continue;
+    const ersatz=teile.filter(t=>(t.typ>0 || t.typ<=-20) && behalten.get(t.typ)>1 && !empfang(t.x,t.z))
+      .sort((a,b)=>behalten.get(b.typ)-behalten.get(a.typ))[0];
+    if(!ersatz)continue;
+    behalten.set(ersatz.typ,behalten.get(ersatz.typ)-1);
+    ersatz.typ=typ;
+  }
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
-  const waende=new Set(teile.filter(t=>t.typ<0 && t.typ>-26).map(t=>key(t.x,t.z)));
+  const waende=new Set(teile.filter(t=>t.typ<0 && t.typ>-20).map(t=>key(t.x,t.z)));
   function frei(x, z) {
     if (Math.max(Math.abs(x), Math.abs(z)) > innen + .11) return false;
     for (let i=Math.floor(x);i<=Math.ceil(x);i++)
       for (let j=Math.floor(z);j<=Math.ceil(z);j++) {
         if (!block.has(key(i,j))) continue;
-        const halb=waende.has(key(i,j)) ? .5 : .43;
+        const halb=waende.has(key(i,j)) ? .49 : .38;
         const dx=Math.max(0,Math.abs(x-i)-halb), dz=Math.max(0,Math.abs(z-j)-halb);
-        if (dx*dx+dz*dz < .38*.38) return false;
+        if (dx*dx+dz*dz < .29*.29) return false;
       }
     return true;
   }
@@ -558,13 +604,13 @@ function bewegen(feld,p,dx,dz,hilfe=false) {
     if(hilfe){
       const x=Math.round(p.x), z=Math.round(p.z);
       const schritt=Math.max(Math.abs(dx),Math.abs(dz));
-      const mitte=d=>Math.sign(d)*Math.min(Math.abs(d),schritt);
-      if(Math.abs(dx)>2*Math.abs(dz) && Math.abs(p.z-z)<.43 &&
+      const mitte=d=>Math.sign(d)*Math.min(Math.abs(d),schritt*1.22);
+      if(Math.abs(dx)>2*Math.abs(dz) && Math.abs(p.z-z)<.5 &&
           feld.frei(p.x+dx,z) && feld.frei(p.x,p.z+mitte(z-p.z))){
         p.z+=mitte(z-p.z);
         continue;
       }
-      if(Math.abs(dz)>2*Math.abs(dx) && Math.abs(p.x-x)<.43 &&
+      if(Math.abs(dz)>2*Math.abs(dx) && Math.abs(p.x-x)<.5 &&
           feld.frei(x,p.z+dz) && feld.frei(p.x+mitte(x-p.x),p.z)){
         p.x+=mitte(x-p.x);
         continue;
@@ -585,9 +631,10 @@ function trennen(feld,spieler,wartet) {
       if(b.aus||!b.dabei) continue;
       if(feld.oben && (lauf(a.x,a.z)||lauf(b.x,b.z)))continue;
       const d=abstand(a,b);
-      if(d>=.89) continue;
+      // Wer läuft, kann auch in einer Tür an einer anderen Figur vorbei.
+      if(d>=.77 || Math.hypot(a.vx,a.vz)>.15 || Math.hypot(b.vx,b.vz)>.15) continue;
       const x=d?(a.x-b.x)/d:1,z=d?(a.z-b.z)/d:0;
-      const k=(.89-d)/2;
+      const k=(.77-d)/2;
       const freiA=a.id!==wartet && (a.og?feld.oben:feld).frei(a.x+x*k,a.z+z*k);
       const freiB=b.id!==wartet && (b.og?feld.oben:feld).frei(b.x-x*k,b.z-z*k);
       if(freiA) bewegen(feld,a,x*k*(freiB?1:2),z*k*(freiB?1:2));
@@ -663,7 +710,7 @@ export function tick(s, feld, steuer, dt) {
     let [dx, dz] = steuer.get(p.id) || [0, 0];
     if (event === 0) dx += Math.sin(s.zeit * 2.9) * 0.63;
     const gleiten = event === 7 || event === 3;
-    const folge = 1 - Math.exp(-dt * (gleiten ? 3.3 : dx || dz ? 19 : 32));
+    const folge = 1 - Math.exp(-dt * (gleiten ? 3.3 : dx || dz ? 26 : 40));
     p.vx = (p.vx || 0) * (1 - folge) + dx * folge;
     p.vz = (p.vz || 0) * (1 - folge) + dz * folge;
     dx = p.vx;

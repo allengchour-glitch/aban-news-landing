@@ -7,7 +7,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
 import { pflaster } from "./landschaft.mjs?v=14";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=14";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=15";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -1295,7 +1295,7 @@ export function grafik(canvas) {
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
     else focus.lerp(ziel, 1 - Math.exp(-dt * 18));
     const nah = !menue && sicht===3;
-    const fov = nah ? (cam.aspect<1 ? 72 : 58) : 40;
+    const fov = nah ? (cam.aspect<1 ? 76 : 61) : 40;
     if (cam.fov!==fov) {
       cam.fov=fov;
       cam.updateProjectionMatrix();
@@ -1305,15 +1305,16 @@ export function grafik(canvas) {
       // Die Hand bestimmt die Neigung. Im Sprint öffnet sich der Bildausschnitt.
       // Beim Abstieg muss der Blick steiler sein als der Treppenlauf.
       const d=Math.sign(folgt.x),tiefe=d*folgt.z;
-      const nahe=sperren.oben && Math.abs(Math.abs(folgt.x)-6.5)<2.7 && tiefe>-.5 && tiefe<7.5;
-      const winkel=nahe ? Math.max(neigung,.4+.56*Math.max(0,d*z),aufgang ? .82 : 0) : neigung;
-      hoehe+=(winkel-hoehe)*(ruhig.matches || (nahe && hoehe<winkel && dt===0) ? 1 : 1-Math.exp(-dt*16));
+      const randabstand=Math.max(Math.abs(Math.abs(folgt.x)-6.5)-1,1.5-tiefe,tiefe-5.5);
+      const naehe=sperren.oben?Math.max(0,Math.min(1,1-randabstand/2)):0;
+      const winkel=neigung+naehe*Math.max(0,.4+.56*Math.max(0,d*z)-neigung,.82-neigung);
+      hoehe+=(winkel-hoehe)*(ruhig.matches || dt===0 ? 1 : 1-Math.exp(-dt*16));
       vorlauf+=((folgt.boost && !ruhig.matches ? .54 : 0)-vorlauf)*(1-Math.exp(-dt*5));
-      const abstand=(cam.aspect<1 ? 6.65 : 6.1)+vorlauf;
-      const neig=nahe?Math.max(hoehe,winkel):hoehe;
+      const abstand=(cam.aspect<1 ? 7.45 : 6.55)+vorlauf;
+      const neig=Math.max(hoehe,winkel);
       const l=abstand*Math.cos(neig);
       cam.position.set(focus.x+x*l, .85+Math.sin(neig)*abstand, focus.z+z*l);
-      cam.lookAt(focus.x-x*.65,1.16,focus.z-z*.65);
+      cam.lookAt(focus.x-x*1.15,1.05,focus.z-z*1.15);
       sz.fog.near=13;
       sz.fog.far=36;
     } else if (menue) {

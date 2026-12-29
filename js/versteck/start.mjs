@@ -1,6 +1,6 @@
 import {lauf} from "./etagen.mjs?v=14";
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=14";
-import { plaetze, etagenzug } from "./tarnung.mjs?v=14";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=15";
+import { plaetze, etagenzug } from "./tarnung.mjs?v=15";
 import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=13";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
@@ -21,8 +21,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=14";
-import { grafik } from "./bild.mjs?v=14";
+} from "./runde.mjs?v=15";
+import { grafik } from "./bild.mjs?v=15";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -115,6 +115,7 @@ function fenster(t, ...teile) {
 }
 function ruhe() {
   finger=null;
+  kameraFinger=false;
   drehen=null;
   joystick = [0, 0];
   tasten.clear();
@@ -721,7 +722,7 @@ function menü() {
       "Sammle 3 Münzen mit höchstens 5 Sekunden Abstand für 2 Extrapunkte. Auch ein Tanz nahe am Sucher bringt Punkte.",
     ),
     text(
-      "Ziehe am Kreis oder nutze WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Lauf die gelben Treppen hoch. Im OG sind die Abgänge türkis markiert. Die runden Schächte im EG verbinden beide Seiten.",
+      "Links laufen, rechts wischen zum Umsehen. Tippe auf die Minikarte, um die Kamera auszurichten. Am Computer läufst du mit WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Lauf die gelben Treppen hoch. Im OG sind die Abgänge türkis markiert. Die runden Schächte im EG verbinden beide Seiten.",
     ),
     ...(s.chaos || modus === "titel" ? [text("Party: Pfeifen legt eine Bananenschale. Verfehlst du beim Fangen dein Ziel, fliegt alle 4 Sekunden eine Torte in Blickrichtung. Sie macht aus einem Versteck kurz eine Ente!")] : []),
     text("Mit „Spuren“ siehst du 5 Sekunden lang frische Fußabdrücke, auch die von Kopien. Als Versteckter kannst du einmal mit deiner laufenden Kopie tauschen. Beides geht auch mit E."),
@@ -756,15 +757,33 @@ function menü() {
 const ansichten = ["Normal", "Weit", "Nah", "3D"];
 const gespeichert = lesen("insel3d.sicht");
 let sicht = [0,1,2,3].includes(gespeichert) ? gespeichert : 0;
-let blick = 0, neigung = .52, drehen, rundenKey;
+let blick=0, neigung=.68, drehen, rundenKey, zielBlick=0, zielNeigung=.68;
+function ausrichten(){
+  const p=ichJetzt();
+  // Vom Rand entlang des freien Quergangs ins Spielfeld schauen.
+  zielBlick=!p || s.phase==="platz" ? 0 : Math.abs(p.x)>=3
+    ? Math.sign(p.x)*Math.PI/2 : p.z<0 ? Math.PI : 0;
+  zielNeigung=.68;
+  blick=zielBlick;
+  neigung=zielNeigung;
+}
+function kameraBewegen(dt){
+  if(sicht!==3)return;
+  if(kameraFinger && finger!=null && s.phase==="verstecken"){
+    zielBlick-=joystick[0]*Math.min(.06,dt)*2.45;
+    zielNeigung=Math.max(.38,Math.min(1.12,zielNeigung-joystick[1]*Math.min(.06,dt)));
+  }
+  const k=1-Math.exp(-dt*32);
+  blick+=(zielBlick-blick)*k;
+  neigung+=(zielNeigung-neigung)*k;
+}
 function perspektive() {
   const key = s.welt + ":" + s.nr + ":" + (s.phase==="platz");
   if (key===rundenKey) return;
   rundenKey=key;
-  blick=0;
-  neigung=s.welt===hafen ? .64 : .76;
+  ausrichten();
   const wahl = lesen(s.welt===hafen ? "insel3d.kai" : "insel3d.sicht");
-  sicht = [0,1,2,3].includes(wahl) ? wahl : s.phase==="platz" ? 0 : 3;
+  sicht = [0,1,2,3].includes(wahl) ? wahl : 3;
   kameraText();
 }
 function darfKopieren() {
@@ -799,19 +818,27 @@ function objekte() {
 }
 addEventListener("pointerdown", e=>{
   if (dialog.open || modus==="titel" || drehen || mix.aktiv ||
-      e.target.closest("button,footer,header,dialog") || e.button!==0) return;
+      e.target.closest("button,footer,header,dialog,#kompass") || e.button!==0) return;
   e.target.setPointerCapture(e.pointerId);
   drehen={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,gezogen:false};
 });
 addEventListener("pointermove", e=>{
   if (drehen?.id!==e.pointerId) return;
-  if (Math.hypot(e.clientX-drehen.startX,e.clientY-drehen.startY)>8) drehen.gezogen=true;
+  if(!drehen.gezogen && Math.hypot(e.clientX-drehen.startX,e.clientY-drehen.startY)>7){
+    drehen.gezogen=true;
+    if(sicht!==3){
+      sicht=3;
+      blick=zielBlick=0;
+      kameraText();
+    }
+  }
   if (!drehen.gezogen || sicht!==3) return;
-  blick-=(e.clientX-drehen.x)*.009;
-  neigung=Math.max(.42,Math.min(1.05,neigung-(e.clientY-drehen.y)*.005));
+  const faktor=Math.PI/Math.max(370,Math.min(610,innerWidth));
+  zielBlick-=(e.clientX-drehen.x)*faktor;
+  zielNeigung=Math.max(.38,Math.min(1.12,zielNeigung-(e.clientY-drehen.y)*faktor*.48));
   drehen.x=e.clientX;
   drehen.y=e.clientY;
-  if(finger!=null)lenkungSenden();
+
 });
 function loslassen(e) {
   if (drehen?.id!==e.pointerId) return;
@@ -849,7 +876,7 @@ $("gruppe").onclick = () =>
     text("Zu zweit mit Profil und schnellem Spielwechsel."),
   );
 const pad = $("pad");
-let finger;
+let finger,kameraFinger=false;
 // Änderungen sofort übertragen, die regelmäßigen Pakete sichern den Zustand ab.
 let letzteLenkung=-Infinity, steht=true;
 function lenkungSenden(stopp=false){
@@ -867,7 +894,7 @@ function lenken(e) {
     x = e.clientX - b.left - b.width / 2,
     z = e.clientY - b.top - b.height / 2,
     l = Math.hypot(x,z),
-    tempo = Math.min(1, Math.max(0,(l/b.width-.055)/.205));
+    tempo = Math.min(1, Math.max(0,(l/b.width-.035)/.23));
   joystick = l ? [tempo*x/l,tempo*z/l] : [0,0];
   lenkungSenden(!tempo);
   pad.firstChild.style.transform =
@@ -875,6 +902,8 @@ function lenken(e) {
 }
 pad.onpointerdown = (e) => {
   if (finger!=null || e.button!==0) return;
+  kameraFinger=s.sucher===id && s.phase==="verstecken";
+  if(kameraFinger && sicht!==3){sicht=3;blick=zielBlick=0;kameraText();}
   finger = e.pointerId;
   pad.setPointerCapture(finger);
   lenken(e);
@@ -883,6 +912,7 @@ pad.onpointermove = lenken;
 pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = (e) => {
   if (e.pointerId === finger) {
     finger = null;
+    kameraFinger=false;
     joystick = [0,0];
     pad.firstChild.style.transform = "";
     steuer.set(id,richtung());
@@ -904,6 +934,7 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => tasten.delete(e.code));
 addEventListener("blur", ruhe);
 function richtung() {
+  if(kameraFinger && s.phase==="verstecken")return [0,0];
   const hat = (a, b) => Number(tasten.has(a) || tasten.has(b));
   const [x,z] = [
     hat("ArrowRight", "KeyD") - hat("ArrowLeft", "KeyA") || joystick[0],
@@ -948,6 +979,12 @@ let fase = "",
   pause = 0;
 const kompass = $("kompass"), pinsel = kompass.getContext("2d");
 let plan, breite;
+kompass.onclick=()=>{
+  if(dialog.open||mix.aktiv)return;
+  sicht=3;
+  ausrichten();
+  kameraText();
+};
 function lageplan(p) {
   kompass.hidden = !p || p.aus || !["verstecken","jagd"].includes(s.phase);
   if (kompass.hidden) return;
@@ -1043,8 +1080,8 @@ function hud() {
           (sucht ? s.chaos ? "Tippe 3 Enten für +1 Punkt!" : "Präge dir die Gegenstände ein." : s.chaos ? "Pfeifen legt eine Bananenfalle!" : "Finde ein Versteck und bleib stehen."),
         4200,
       );
-    if (s.phase === "verstecken" && !sucht) info("Objekt zum Tarnen antippen · Gelbe Treppen führen ins OG",3900);
-    else if (s.phase === "verstecken") info("Du suchst auf zwei Etagen. Gelbe Treppen führen nach oben.",3500);
+    if (s.phase === "verstecken" && !sucht) info("Links laufen · Rechts umsehen · Objekt zum Tarnen antippen",3900);
+    else if (s.phase === "verstecken") info("Jetzt umsehen · Laufen nach dem Countdown",3500);
     if (s.phase === "jagd" && !p.aus)
       info(sucht ? s.chaos ? "Fangen wirft bei Fehlschuss eine Torte!" : "Folge den Spuren und tippe aus der Nähe auf Fangen!" : "Der Sucher ist unterwegs! Achte auf den Herzschlag.");
   }
@@ -1178,7 +1215,9 @@ function hud() {
       if (tor) add("tunnel", "Schacht");
     }
     $("aktionen").replaceChildren(...liste);
-    pad.style.visibility = p.aus || wartet || s.phase === "ende" ? "hidden" : "visible";
+    pad.style.visibility = p.aus || s.phase === "ende" ? "hidden" : "visible";
+    pad.classList.toggle("umsehen",wartet);
+    pad.setAttribute("aria-label",wartet?"Kamera drehen":"Laufen");
   }
   for (const b of $("aktionen").querySelectorAll("[data-a]")) {
     const cd = Math.ceil(p.cd[b.dataset.a] || 0);
@@ -1221,6 +1260,7 @@ function frame(t) {
     return;
   }
   perspektive();
+  kameraBewegen(dt);
   if (host && modus !== "titel" && läuft() && (!kanal || kanal.status === "connected")) {
     steuer.set(id, richtung());
     for (let d=dt;d>0;d-=.025){
