@@ -1,3 +1,4 @@
+import {umfeld} from "./umfeld.mjs?v=21";
 import {einzelstueck} from "./werkstatt.mjs?v=20";
 import {ebene} from "./hotel.mjs?v=20";
 import {inventar,hotelwand,hoteldekor} from "./hotelbau.mjs?v=20";
@@ -9,7 +10,7 @@ import {requisit} from "./requisiten.mjs?v=20";
 import {kulisse,panorama,nacht} from "./kulisse.mjs?v=13";
 import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
-import { pflaster } from "./landschaft.mjs?v=20";
+import { pflaster } from "./landschaft.mjs?v=21";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
 import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=20";
 const mobil = matchMedia("(pointer: coarse)").matches;
@@ -1348,7 +1349,7 @@ export function grafik(canvas,klang) {
     konfetti.instanceMatrix.needsUpdate = true;
   }
   let stockwerke=[],aktuell;
-  let sperren, hoehe = 0, meer, himmel, vorlauf=0;
+  let umgebung, sperren, hoehe = 0, meer, himmel, vorlauf=0;
   const strahl = new T.Raycaster();
   function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43,abstand3D=1,leitweg) {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
@@ -1394,6 +1395,8 @@ export function grafik(canvas,klang) {
       sperren=karte(n,radius,!spiel,planNr);
       aktuell=-1;
       himmel?.entfernen();
+      umgebung?.entfernen();
+      umgebung=spiel ? umfeld(sz,n,radius,sperren.teile) : null;
       himmel=spiel && n!==hafen ? panorama(sz,n) : null;
       hoehe=neigung;
       vorlauf=0;
@@ -1494,6 +1497,7 @@ export function grafik(canvas,klang) {
     const rand=radius-.55;
     const pos=lokal(cam.position);
     const verdeckt=[pos.z < -rand,pos.x < -rand,pos.z > rand,pos.x > rand,false,!!og,!og];
+    umgebung?.zeichnen(verdeckt,welt.rotation.y,ruhig.matches?0:t,canvas.height*cam.projectionMatrix.elements[5]*.5,og);
     for (const o of welt.children)
       o.visible = !verdeckt[o.userData.ufer] && ausschnitt.intersectsBox(o.userData.grenzen);
     const aktiv = new Set();
