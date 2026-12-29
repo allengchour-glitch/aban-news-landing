@@ -6821,3 +6821,4 @@
 16803743433095	Farbe:18+Grösse:5:57+ki	2026-12-28	taktisches-outdoor-training-reflektierendes-hu-312000
 15508396245377	Farbe:2:2	2026-12-29	ionen-dampfgerat-fur-zuhause-a9ea46
 15496846901633	stecker-eu	2026-12-29	retroflag-superpi-case-box-mit-kabel-controlle-729202
+15454192992641	stecker-eu	2026-12-29	heizschussel-fur-haustiere-628800

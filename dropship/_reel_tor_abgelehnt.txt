@@ -430,3 +430,5 @@ CJLY242351901AZ	2026-12-28	schnitt 3: UNGEEIGNET: keine Einstellung lang genug f
 CJMY216651601AZ	2026-12-28	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 CJLY231544301AZ	2026-12-28	JURY 5.67: Die ersten Sequenzen zeigen ein anderes, helles Kleid in einem privaten Schlafzimmer; das beworbene schwarze Maxikleid e
 CJLY196479206FU	2026-12-28	schnitt 3: UNGEEIGNET: nur 0.9 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJLY197662208HS	2026-12-29	JURY 7: Das erste Bild zeigt nur einen stark gezoomten Stoffausschnitt, das Kleid ist nicht sofort als Neckholder-Minikleid erke
+CJPK157314131EV	2026-12-29	FREMDMARKE: AIOPESON

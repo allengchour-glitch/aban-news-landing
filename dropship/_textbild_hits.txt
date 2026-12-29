@@ -23190,3 +23190,95 @@ gid://shopify/Product/15523828859265	11->1	Press-on-Nägel mit Rosenrelief und M
 gid://shopify/Product/15523850682753	20->1	Rucksack in Eulenform mit abnehmbaren Trägern
 gid://shopify/Product/15523851469185	8->3	Ablaufsieb mit Stöpsel für Badewanne und Lavabo
 gid://shopify/Product/15523864871297	11->3	Ölkanne aus Edelstahl mit Sieb und Frittierkorb
+gid://shopify/Product/15523903832449	70->2	Nähkästchen aus Holz mit Garn und Zubehör
+gid://shopify/Product/15523904455041	63->0	Make-up-Box mit Lidschatten, Rouge und Spiegel
+gid://shopify/Product/15523905896833	24->1	Weihnachtsbaumdecke aus Leinen 98CM
+gid://shopify/Product/15523907207553	26->0	Smartwatch mit Temperatur- und Herzfrequenzmessung
+gid://shopify/Product/15523921297793	15->0	Armband für Apple Watch mit Blüten und Strass
+gid://shopify/Product/15523922477441	9->0	Geschenkset für ihn: Uhr, Geldbörse, Stift, Manschettenknöpf
+gid://shopify/Product/15523936698753	43->0	Transparente Bluse mit Ballonärmeln und Rüschensaum
+gid://shopify/Product/15523951935873	9->0	Keramiknapf mit Motiven für Hunde und Katzen
+gid://shopify/Product/15523954393473	109->0	Kühlweste für Hunde mit Reissverschluss, XXS bis XXL
+gid://shopify/Product/15523984736641	148->0	Satinbluse für Damen mit Spitze und Knopfleiste
+gid://shopify/Product/15523986080129	12->0	Tragbarer Fotodrucker mit Bluetooth
+gid://shopify/Product/15523989225857	89->0	Hundeleine mit LED-Beleuchtung
+gid://shopify/Product/15523990274433	41->0	Doppel-Autogurt für Haustiere
+gid://shopify/Product/15523996107137	21->1	Plateau-Schuhe mit Metall-Details
+gid://shopify/Product/15524003545473	142->0	Make-up-Geschenkset mit Cushion, Puder und Lippenstift
+gid://shopify/Product/15524003938689	15->1	Eyeliner-Stift in 13 Farben, einzeln, 3er-Pack oder 10er-Set
+gid://shopify/Product/15524004790657	19->0	Make-up-Palette mit Lidschatten, Rouge und Spiegel
+gid://shopify/Product/15524023239041	37->0	Rindsleder Rucksack für Business Laptop
+gid://shopify/Product/15524159390081	18->0	Memory-Foam-Kissen mit Nackenstütze
+gid://shopify/Product/15524229874049	35->0	Sprechende Armbanduhr mit Zeigern und Digitalanzeige
+gid://shopify/Product/15524694655361	195->0	Faltbarer Wein-Tisch für Picknicks
+gid://shopify/Product/15524698554753	86->1	Teetasse oder Teekanne aus Porzellan mit Goldrand
+gid://shopify/Product/15524699505025	16->0	Mückenlampe für drinnen
+gid://shopify/Product/15524700225921	30->2	DC-Stecker-Set für Notebook-Netzteile mit Kabel
+gid://shopify/Product/15524700455297	58->2	Digitaler Zeitschalter mit Display
+gid://shopify/Product/15524777787777	66->1	LED-Uhr mit Touch-Zifferblatt und Weltall-Motiv, 48 mm
+gid://shopify/Product/15524858036609	21->0	Duschvorhang mit Bauernhof-Kuh-Motiv
+gid://shopify/Product/15524858986881	25->0	Katzenspielzeug mit Licht, Feder und Leckerlifach
+gid://shopify/Product/15524868555137	10->2	Tattoo-Maschine in Stiftform, kabellos mit Akku
+gid://shopify/Product/15524877959553	33->0	Geschenkset für Herren mit Uhr, Portemonnaie und Stift
+gid://shopify/Product/15524889624961	49->0	Leuchtgeschirr für Hunde mit USB-Ladeanschluss
+gid://shopify/Product/15524898963841	11->0	Katzengeschirr mit Leine, reflektierend, Grösse S bis XXXL
+gid://shopify/Product/15524899160449	56->0	Flugcontroller F7 für Drohnen
+gid://shopify/Product/15524929700225	63->0	Makramee-Flaschentasche aus Baumwolle mit Henkel
+gid://shopify/Product/15524929765761	16->3	3-in-1 Bauchtrainer-Rad für dein Muskeltraining
+gid://shopify/Product/15524930814337	41->0	Hemd mit Windsor-Kragen
+gid://shopify/Product/15524966924673	15->0	Schminkpinsel im Achterset mit Reissverschlussetui
+gid://shopify/Product/15524967055745	21->0	Magnetarmband in Kupferoptik mit bunten Steinen
+gid://shopify/Product/15524971053441	50->0	Kinderteppich mit Rakete und Planeten, waschbar
+gid://shopify/Product/15525142036865	80->3	Holzuhr mit drei kleinen Zifferblättern und Gliederband
+gid://shopify/Product/15525190074753	79->0	Make-up-Pinselset mit zehn Pinseln aus Kunstfaser
+gid://shopify/Product/15525192958337	53->0	Kinderschminkset in Lolliform mit Spiegel
+gid://shopify/Product/15525266063745	8->1	Ansatzpuder für die Haare mit Doppelpinsel
+gid://shopify/Product/15525456871809	38->0	Augenbrauenstift mit 4 Farben in einem Stift
+gid://shopify/Product/15525488165249	23->3	Topfregal mit 8 verstellbaren Ebenen
+gid://shopify/Product/15525492785537	9->3	Fetttrennkanne aus Edelstahl mit Ausguss, 1 l
+gid://shopify/Product/15525492982145	29->0	Drehbares Gewürzregal mit 6 Behältern
+gid://shopify/Product/15525493178753	9->0	Kleiner Luftreiniger mit USB für Räume bis 10 m²
+gid://shopify/Product/15525495472513	23->0	USB-Mixer für unterwegs
+gid://shopify/Product/15525496848769	11->0	Gewürzdosen-Set aus Keramik mit Löffeln und Tablett
+gid://shopify/Product/15525497176449	44->2	Besteck-Aufbewahrungsbox mit Deckel
+gid://shopify/Product/15525499011457	105->0	Weindekanter drehbar 1.5 Liter oder Rotweingläser
+gid://shopify/Product/15525499535745	39->2	Gothic-Armband mit Spitzen, handgemacht
+gid://shopify/Product/16603324285319	18->0	Kurzer wattierter Baumwollmantel mit Kapuze
+gid://shopify/Product/16603324514695	18->3	Damen-Mantel mit Fellkragen
+gid://shopify/Product/16603329954183	31->0	Kurzmantel mit Kapuze aus Polyester
+gid://shopify/Product/16603330937223	81->0	Weit sitzende Pufferjacke mit Kapuze
+gid://shopify/Product/16603331658119	74->0	Lange Steppweste mit Kapuze
+gid://shopify/Product/16603331920263	9->0	Schwarzer Mantel mit Kapuze, 100 cm Länge
+gid://shopify/Product/16603333689735	43->3	12V Solarpanel aus polykristallinem Silizium
+gid://shopify/Product/16603333722503	20->0	Langer Steppmantel für Damen mit Kapuze und Kunstfell, Schwa
+gid://shopify/Product/16603333886343	24->0	Gesteppte Jacke mit V-Ausschnitt im japanischen Stil
+gid://shopify/Product/16603337720199	45->0	Leuchtende Hexenfigur mit Laterne, Halloween-Deko
+gid://shopify/Product/16603433992583	52->1	Leselampe für Boot und Yacht, Innenbereich
+gid://shopify/Product/16603588067719	16->0	45-Farben-Lidschatten für den Frühling
+gid://shopify/Product/16603588723079	37->0	Handgemachter Lippenstift mit Rosensamen
+gid://shopify/Product/16603589181831	27->0	Lippenstiftset mit vier Farben und Kettentasche
+gid://shopify/Product/16603593310599	31->0	Künstliche Augenbrauen, handgeknüpft
+gid://shopify/Product/16603593867655	38->0	RGB Smart LED Streifen 30 Stück
+gid://shopify/Product/16603689517447	46->0	Kinder Langarm-Badeanzug mit Cartoon-Muster
+gid://shopify/Product/16603737883015	30->0	Kinder-Set: lockeres Top und breite Hose
+gid://shopify/Product/16603738243463	10->1	Zweiteiliges Set mit Trägertop und Hose
+gid://shopify/Product/16603739062663	57->0	Tuya Smart WiFi Tür- und Fenstersensor
+gid://shopify/Product/16603764621703	32->0	Multifunktionsuhr mit grossem Bildschirm
+gid://shopify/Product/16603766718855	13->0	Baby-Body langarm mit Schriftzug «lil sis»
+gid://shopify/Product/16603787493767	12->0	3-in-1 Elektrischer Aktenvernichter
+gid://shopify/Product/16603787624839	41->0	Grosse faltbare Bettlaken-Aufbewahrungsbox
+gid://shopify/Product/16603859288455	21->2	Keramik-Vorratsdose mit Bambusdeckel
+gid://shopify/Product/16603863318919	110->0	Herren Stehkragen-Sweatshirt Langarm
+gid://shopify/Product/16604818801031	16->3	Nahtloser Slip mit Baumwollzwickel
+gid://shopify/Product/16604874703239	37->0	Jeansjacke für Herren mit Schriftzug am Rücken
+gid://shopify/Product/16604921823623	24->0	Baumwoll-Cordhemd mit langen Ärmeln
+gid://shopify/Product/16604931948935	20->0	Senioren-Telefonuhr mit 4G, SOS-Taste und Videoanruf
+gid://shopify/Product/16604955312519	22->1	Badteppich mit Schleifenmuster
+gid://shopify/Product/16606017683847	19->0	Vintage-Motorradjacke aus PU-Kunstleder
+gid://shopify/Product/16606037737863	120->0	Camouflage-Jacke aus Nylon
+gid://shopify/Product/16606106026375	41->0	Bambus-Drainagematte für Bad – rutschfest
+gid://shopify/Product/16606106812807	15->3	Keramiktasse mit Untertasse und gewelltem Rand
+gid://shopify/Product/16606107599239	9->0	Sportrucksack mit Kordelzug und Fronttasche
+gid://shopify/Product/16606108320135	92->0	Tropfer für die Bewässerung, einstellbar, auch im Set
+gid://shopify/Product/16606124867975	140->0	Schneidebretter aus Bambus im 3er-Set mit Ständer
+gid://shopify/Product/16606124966279	8->2	Flache Mini-Ratsche mit 2 Bits im Griff, 1/4 Zoll
