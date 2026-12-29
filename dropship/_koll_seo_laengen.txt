@@ -145,3 +145,4 @@
 2026-12-05T21:36:03Z	startseite-pool-glamour	titel		Startseite Pool Glamour kaufen | LuxeStyle Schweiz
 2026-12-17T05:09:11Z	startseite-pool-silvester	titel		Startseite Pool Silvester kaufen | LuxeStyle Schweiz
 2026-12-17T05:09:12Z	warenkorb-ergaenzung	titel		Warenkorb-Ergänzung kaufen | LuxeStyle Schweiz
+2026-12-29T16:21:03Z	neu-bei-luxestyle	titel		Neu bei LuxeStyle kaufen | LuxeStyle Schweiz

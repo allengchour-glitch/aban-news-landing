@@ -80,3 +80,4 @@
 2026-12-27	gid://shopify/Product/16817386127751	title+description	nackenstutzkissen-2-generation-blau-567616
 2026-12-27	gid://shopify/Product/16826207437191	title+description	gesichtsreinigungsgerat-mit-display-und-aufsat-823168
 2026-12-27	gid://shopify/Product/15469922058625	title+description	latex-flussig-in-flasche-ftpc10802
+2026-12-29	gid://shopify/Product/16738327200135	title+description	lehrmodell-rheumatischer-handflachenlasionen-602900
