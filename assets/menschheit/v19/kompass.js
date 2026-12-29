@@ -22,6 +22,9 @@ export function pruefeOrt(o){
   if((art==='ego'||art==='figur')&&Number.isInteger(o.pferd)&&o.pferd>=0&&o.pferd<6&&Number.isInteger(o.hof)&&o.hof>=0&&o.hof<36){
    ort.pferd=o.pferd;ort.hof=o.hof;ort.galopp=o.galopp===true
   }
+  if((art==='ego'||art==='figur')&&ort.pferd==null&&Number.isInteger(o.boot)&&o.boot>=1&&o.boot<=3&&Number.isInteger(o.hof)&&o.hof>=0&&o.hof<36){
+   ort.boot=o.boot;ort.hof=o.hof
+  }
   if(Number.isSafeInteger(o.id)&&o.id>=0&&o.id<1e9){
    ort.id=o.id
    if(Number.isInteger(o.k)&&o.k>=0&&o.k<4)ort.k=o.k
@@ -42,9 +45,9 @@ export function auswahl(alle,ich){
 const meter=m=>m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m)+' m'
 // Bei gleicher Position übereinander stapeln. Auch hinter der Kamera
 // bleibt die Richtung auf dem Bildschirm, unabhängig von der Zoomstufe.
-export function anordnung(q,w,h,belegt){
+export function anordnung(q,w,h,belegt,bord=h){
  const klein=h<500,halb=klein?51:58
- const links=halb+8,rechts=w-links,oben=klein?81:143,unten=Math.max(oben,h-(klein?81:160))
+ const links=halb+8,rechts=w-links,oben=klein?81:143,unten=Math.max(oben,Math.min(bord-30,h-(klein?81:160)))
  const da=q?.visible&&q.x>=links&&q.x<=rechts&&q.y>=oben+27&&q.y<=unten+27
  const a=q?.winkel||0,dx=Math.sin(a),dy=-Math.cos(a)
  const s=Math.min((rechts-links)/2/(Math.abs(dx)||.0001),(unten-oben)/2/(Math.abs(dy)||.0001))
@@ -91,6 +94,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
   const ziel=document.querySelector('#muehlbach.mbStadt[open]')||document.body
   if(raum.parentElement!==ziel)ziel.append(raum)
   const belegt=[],jetzt=new Set()
+  const bord=ziel.classList.contains('swAnBord')?ziel.querySelector('.swBord')?.getBoundingClientRect().top:undefined
   for(const p of gruppe){
    jetzt.add(p.nr)
    let el=schild.get(p.nr)
@@ -104,9 +108,9 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    const {b,pfeil,wer,info}=el
    const o=p.ort,stadt=o&&g.stadtname(o.city)
    const q=stadt&&o.x!=null?g.peilung(o):null
-   const was=stadt?o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
+   const was=stadt?o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
    const text=q?was+' · '+meter(q.meter):stadt?o.x==null?was:stadt:was
-   const a=anordnung(q,innerWidth,innerHeight,belegt)
+   const a=anordnung(q,innerWidth,innerHeight,belegt,bord||innerHeight)
    const ziel=!!stadt&&o.x!=null
    const label=titel(p)+' · '+(stadt?stadt+' · ':'')+text+(ziel?' · Auf Karte zeigen':'')
    if(wer.textContent!==titel(p))wer.textContent=titel(p)
@@ -162,6 +166,10 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    const nun=Date.now()
    if(nun-p.gesehen<90)return
    const ort=pruefeOrt(d)
+   if(ort?.boot){
+    const h=spiel()?.state().world.cities[ort.city]?.heime?.find(h=>h.id===p.heim)
+    if(h?.nr!==ort.hof||h?.boot?.stufe!==ort.boot){delete ort.boot;delete ort.hof}
+   }
    if(ort?.pferd!=null){
     const h=spiel()?.state().world.cities[ort.city]?.heime?.find(h=>h.id===p.heim)
     if(!h||h.nr!==ort.hof||h.pferd!==ort.pferd){

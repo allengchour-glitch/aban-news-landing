@@ -1,5 +1,5 @@
-import {freunde} from '../v18/duo.js?v=ea895f2f6e57'
-import {kompass} from './kompass.js?v=c6ef6e9f883a'
+import {freunde} from '../v18/duo.js?v=15651bdf76e5'
+import {kompass} from './kompass.js?v=0532371cc604'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
@@ -97,7 +97,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=980efc790ea3',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=5d51c0912360',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -246,7 +246,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  }catch{}
  window.abSpiel=Object.assign(Object.create(duo),{
   startton,
-  haupt,alt,filme:()=>import('../v21/filme.js?v=b6abfffabbf5'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=0f777564dfa7':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=b6abfffabbf5'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=5e3e3a4b6f1e':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
@@ -272,7 +272,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=980efc790ea3',import.meta.url)
+ script.src=new URL('./welt.js?v=5d51c0912360',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
