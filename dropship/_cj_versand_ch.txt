@@ -4073,3 +4073,10 @@ gid://shopify/Product/15525498913153	ok	Mini-Mixer mit Akku und Anzeige, 460 ml
 gid://shopify/Product/16613799068039	ok	Akku-Handstaubsauger mit Saug- und Blasfunktion
 gid://shopify/Product/16732273738119	nicht-versendbar	Akku-Tischlampe mit Dreibein aus Holz, 27 cm hoch
 gid://shopify/Product/16775892042119	ok	Futternapf mit automatischem Deckel und Akku
+gid://shopify/Product/15455035261313	ok	Zeltheringe zum Eindrehen mit Akkuschrauber, 12 Stück
+gid://shopify/Product/15467141497217	ok	Glättbürste kabellos mit Akku und Ionen, 243 g
+gid://shopify/Product/15510309863809	ok	Akku-Munddusche mit 180 ml Wassertank
+gid://shopify/Product/15523999187329	ok	Poliermaschine fürs Auto mit Akku und Polierpads
+gid://shopify/Product/15454198497665	ok	Elektrischer Staubbläser mit Akku und Aufsatzdüse
+gid://shopify/Product/15522625094017	ok	E-Scooter-Ladegerät 42 V / 2 A für 36-V-Akkus, Xiaomi-Anschluss
+gid://shopify/Product/16749899219335	ok	Grafiktablett mit Stift ohne Batterie, 15.5 × 10 cm
