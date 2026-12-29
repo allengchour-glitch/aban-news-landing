@@ -1,5 +1,6 @@
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=13";
-import { plaetze, tarnzug, suchzug } from "./tarnung.mjs?v=13";
+import {lauf} from "./etagen.mjs?v=14";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=14";
+import { plaetze, etagenzug } from "./tarnung.mjs?v=14";
 import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=13";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
@@ -20,8 +21,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=13";
-import { grafik } from "./bild.mjs?v=13";
+} from "./runde.mjs?v=14";
+import { grafik } from "./bild.mjs?v=14";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -356,7 +357,7 @@ function platz(haus = null) {
   ort(haus ? 0 : 6,true);
   s.spieler.forEach((p, i) =>
     Object.assign(p, {
-      x: (i % 5) - 2,
+      og:0,x: (i % 5) - 2,
       z: 3 * Math.floor(i / 5),
       aus: false,
       form: 0,
@@ -522,7 +523,7 @@ function auswahl(solo = false) {
     tipp.textContent =
       (solo ? vorlauf(11+3*radius.selectedIndex) : 15)+" s verstecken · " +
       sek +
-      " s suchen. Finde 3 geheime Truhen für je 3 Sterne. " +
+      " s suchen. Zwei Treppen verbinden EG und OG. Finde drei Truhen für je 3 Sterne. " +
       (grad.selectedIndex === 2 ? "Fehlgriff bremst, Wärmebild nur kurz. " : "") +
       (wahl.selectedIndex ? "" : "Party · Enten, Torten & Bananen! " + ereignisse[welt.selectedIndex]);
   }
@@ -581,7 +582,9 @@ function runde(n, max, weiter) {
   ruhe();
   start(s, n, max, weiter, modus==="solo",1+Math.floor(Math.random()*1e9));
   ort(n);
-  ziele=modus==="solo" ? plaetze({...feld,teile:feld.teile.map(o=>o.typ<=-20?{...o,typ:kostuem(o)}:o)}) : null;
+  ziele=modus==="solo" ? [feld,feld.oben].map(f=>plaetze({
+    frei:f.route.frei,teile:f.teile.map(o=>o.typ<=-20?{...o,typ:kostuem(o)}:o)
+  })) : null;
   aktionZeit=0;
   fase = "";
   musik.currentTime = 0;
@@ -718,7 +721,7 @@ function menü() {
       "Sammle 3 Münzen mit höchstens 5 Sekunden Abstand für 2 Extrapunkte. Auch ein Tanz nahe am Sucher bringt Punkte.",
     ),
     text(
-      "Ziehe am Kreis oder nutze WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Die türkisfarbenen Schächte verbinden beide Seiten.",
+      "Ziehe am Kreis oder nutze WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Lauf die gelben Treppen hoch. Im OG sind die Abgänge türkis markiert. Die runden Schächte im EG verbinden beide Seiten.",
     ),
     ...(s.chaos || modus === "titel" ? [text("Party: Pfeifen legt eine Bananenschale. Verfehlst du beim Fangen dein Ziel, fliegt alle 4 Sekunden eine Torte in Blickrichtung. Sie macht aus einem Versteck kurz eine Ente!")] : []),
     text("Mit „Spuren“ siehst du 5 Sekunden lang frische Fußabdrücke, auch die von Kopien. Als Versteckter kannst du einmal mit deiner laufenden Kopie tauschen. Beides geht auch mit E."),
@@ -922,7 +925,7 @@ function botzug(dt) {
   for (const [k, b] of bots) {
     const p = spieler(k);
     if (!p || p.aus) continue;
-    steuer.set(k,p===j ? suchzug(s,feld,p,b,ziele,dt) : tarnzug(s,feld,p,j,b,bots,ziele,dt));
+    steuer.set(k,etagenzug(s,feld,p,j,b,bots,ziele,dt));
   }
 }
 const quak=$("quak");
@@ -937,7 +940,7 @@ function entenJagd(p, wartet) {
   const t="Ente " + (p.enten+1) + "/3";
   if (quak.lastElementChild.textContent !== t) quak.lastElementChild.textContent=t;
 }
-const kopieDa = () => s.kopien?.find(q => q.von === id && !q.getauscht && q.t > 0);
+const kopieDa = () => s.kopien?.find(q => q.von === id && q.og===ichJetzt()?.og && !q.getauscht && q.t > 0);
 let letzteWelle = 0;
 let fase = "",
   klangId = 0,
@@ -949,7 +952,7 @@ function lageplan(p) {
   kompass.hidden = !p || p.aus || !["verstecken","jagd"].includes(s.phase);
   if (kompass.hidden) return;
   const r=s.radius || 11;
-  const kartenschluessel=[s.welt,r,s.planNr].join("/");
+  const kartenschluessel=[s.welt,r,s.planNr,p.og].join("/");
   if (breite!==kartenschluessel) {
     breite=kartenschluessel;
     plan=document.createElement("canvas");
@@ -960,16 +963,23 @@ function lageplan(p) {
     for (let i=0;i<4;i++) {
       g.save();
       g.translate(8*r+4,8*r+4);
-      g.rotate(-Math.PI*i/2);
+      g.rotate(-Math.PI*i/2+(p.og?Math.PI:0));
       g.fillStyle=(s.welt===hafen ? bezirke[i][2] : farbweg(s.welt,i))+"88";
       g.fillRect(-9,-8*r,18,8*(r-2));
       g.restore();
     }
-    for (const {x,z,typ} of karte(s.welt,r,false,s.planNr).teile) {
+    const etagen=karte(s.welt,r,false,s.planNr);
+    for (const {x,z,typ} of (p.og?etagen.oben:etagen).teile) {
       g.fillStyle=typ===-1 ? "#6396a8" : [-4,-5,-17,-18].includes(typ) ? "#dbf6ef" : "#8ca9ae";
       g.fillRect((r+x)*8,(r+z)*8,8,8);
     }
-    for(const {x,z} of garten) {
+    for(const d of [-1,1]){
+      g.fillStyle=p.og?"#51fff0":"#ffca41";
+      g.fillRect(8*r+4+52*d-9,8*r+4+28*d-16,18,32);
+      g.fillStyle="#15283a";
+      for(let i=-1;i<=1;i++)g.fillRect(8*r+4+52*d-7,8*r+3+28*d+i*7,14,3);
+    }
+    if(!p.og)for(const {x,z} of garten) {
       g.fillStyle="#22ffea";
       g.beginPath();
       g.arc((r+x+.5)*8,(r+z+.5)*8,6,0,Math.PI*2);
@@ -996,6 +1006,11 @@ function lageplan(p) {
   pinsel.fillStyle="#ffdd46";
   pinsel.fill();
   pinsel.restore();
+  pinsel.fillStyle="#081f31";
+  pinsel.fillRect(59,155,82,39);
+  pinsel.fillStyle=p.og?"#51fff0":"#ffca41";
+  pinsel.font="bold 30px system-ui";pinsel.textAlign="center";
+  pinsel.fillText(p.og?"OG":"EG",100,185);
 }
 function hud() {
   const p = ichJetzt(),
@@ -1028,8 +1043,8 @@ function hud() {
           (sucht ? s.chaos ? "Tippe 3 Enten für +1 Punkt!" : "Präge dir die Gegenstände ein." : s.chaos ? "Pfeifen legt eine Bananenfalle!" : "Finde ein Versteck und bleib stehen."),
         4200,
       );
-    if (s.phase === "verstecken" && !sucht) info("Zum Verwandeln Objekt antippen · alle unter „Objekte“",3900);
-    else if (s.phase === "verstecken") info("Du suchst. Nach dem Countdown kannst du laufen.",3500);
+    if (s.phase === "verstecken" && !sucht) info("Objekt zum Tarnen antippen · Gelbe Treppen führen ins OG",3900);
+    else if (s.phase === "verstecken") info("Du suchst auf zwei Etagen. Gelbe Treppen führen nach oben.",3500);
     if (s.phase === "jagd" && !p.aus)
       info(sucht ? s.chaos ? "Fangen wirft bei Fehlschuss eine Torte!" : "Folge den Spuren und tippe aus der Nähe auf Fangen!" : "Der Sucher ist unterwegs! Achte auf den Herzschlag.");
   }
@@ -1061,10 +1076,10 @@ function hud() {
     const extra = p.aus ? "" : s.pfiffIn>0 && s.pfiffIn<=4 ? "Pfiff in "+Math.ceil(s.pfiffIn)+" s" : p.spur ? "Spuren " + Math.ceil(p.spur) + " s"
       : p.scan ? "Wärmebild " + Math.ceil(p.scan) + " s"
       : gefahr ? "♥ Sucher nah" : p.fenster ? p.kette + "/3 · " + Math.ceil(p.fenster) + " s" : "";
-    const sektor=bezirk(p.x,p.z);
+    const sektor=p.og?bezirk(-p.x,-p.z):bezirk(p.x,p.z);
     const ort = !extra && !p.aus ? " · "+ (Math.hypot(p.x,p.z)<2.2 ? "Mitte" :
       s.welt===hafen ? bezirke[sektor][1] : reise[s.welt].orte[sektor]) : "";
-    const wert = "★ " + p.punkte + "   ·   " + offen + " übrig" + (extra ? "   ·   " + extra : ort);
+    const wert = (lauf(p.x,p.z)?"Treppe · ":p.og?"OG · ":"EG · ")+"★ " + p.punkte + "   ·   " + offen + " übrig" + (extra ? "   ·   " + extra : ort);
     if ($("stand").textContent !== wert) $("stand").textContent = wert;
   }
   for (const e of s.effekte)
@@ -1077,7 +1092,8 @@ function hud() {
         const x=(e.x-p.x)*Math.cos(w)-(e.z-p.z)*Math.sin(w);
         const z=(e.x-p.x)*Math.sin(w)+(e.z-p.z)*Math.cos(w);
         const d=Math.hypot(x,z);
-        info("Pfiff "+(Math.abs(x)>Math.abs(z) ? x<0?"links":"rechts" : z<0?"vor dir":"hinter dir")+
+        if(e.og!==p.og) info(e.og?"Pfiff aus dem Obergeschoss":"Pfiff aus dem Erdgeschoss",1900);
+        else info("Pfiff "+(Math.abs(x)>Math.abs(z) ? x<0?"links":"rechts" : z<0?"vor dir":"hinter dir")+
           (d<4?" · ganz nah":d<9?" · in der Nähe":" · weit weg"),1900);
       }else if(e.a==="signal" && e.id===id){
         info("Dein Pfiff war zu hören. Zeit zum Wechseln!",1800);
@@ -1110,11 +1126,12 @@ function hud() {
         const spruch=["Erwischt!","Das Möbelstück hat Beine!","Endstation Sofakissen!","Du wackelst verdächtig!"];
         info((s.chaos ? spruch[p.faenge%4] : spruch[0]) + " +2 Punkte",1150);
       }
-      if (e.a === "pfiff" && sucht)
+      if(e.a==="pfiff" && sucht && e.og!==p.og)info(e.og?"Pfiff aus dem OG":"Pfiff aus dem EG",1600);
+      else if (e.a === "pfiff" && sucht)
         info(sicht===3 ? "Pfiff! Hör auf die Richtung." : "Pfiff " + (e.x < p.x ? "links" : "rechts") + " " + (e.z < p.z ? "oben" : "unten"), 1250);
     }
   const wartet = sucht && s.phase === "verstecken",
-    tor = garten.some((t) => abstand(t, p) < 1.25);
+    tor = !p.og && garten.some((t) => abstand(t, p) < 1.25);
   const label = platzModus
     ? (s.haus ? "Bei " + s.haus.name : "Stadtplatz") + " · " + da.length
     : s.phase === "ende"

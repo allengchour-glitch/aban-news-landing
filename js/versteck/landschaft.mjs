@@ -1,3 +1,4 @@
+import {lauf} from "./etagen.mjs?v=14";
 import { wege } from "./kulisse.mjs?v=13";
 import { beton } from "./werft.mjs?v=8";
 // Eine Textur pro Insel. Alle Muster entstehen einmal beim Kartenwechsel.
@@ -131,7 +132,15 @@ export function pflaster(n, radius, spiel) {
     }
     const textur = new THREE.CanvasTexture(leinwand);
     textur.anisotropy=4;
-    const flaeche = new THREE.Mesh(new THREE.PlaneGeometry(breite,breite),
+    const geo=new THREE.PlaneGeometry(breite,breite,breite,breite);
+    if(spiel){
+      // Je zwei Dreiecke pro Zelle. Beide Treppenschächte offen lassen.
+      geo.setIndex(Array.from(geo.index.array).filter((_,i)=>{
+        const k=Math.floor(i/6);
+        return !lauf(k%breite-radius,Math.floor(k/breite)-radius);
+      }));
+    }
+    const flaeche = new THREE.Mesh(geo,
       new THREE.MeshLambertMaterial({map:textur}));
     flaeche.rotation.x = -Math.PI/2;
     flaeche.position.y = -.005;

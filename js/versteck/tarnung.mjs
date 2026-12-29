@@ -1,5 +1,6 @@
+import {lauf} from "./etagen.mjs?v=14";
 // Wege über freie Zellmitten. Für jede Flucht nur eine lokale Breitensuche.
-import { abstand, aktion, weg } from "./runde.mjs?v=13";
+import { abstand, aktion, weg } from "./runde.mjs?v=14";
 const schritte=[[1,0],[0,1],[-1,0],[0,-1]];
 const key=(x,z)=>x+z*100;
 export function plaetze(feld){
@@ -20,7 +21,7 @@ function planen(s,feld,p,j,b,bots,ziele,flucht){
   const offen=[start], besucht=new Set([key(start.x,start.z)]);
   const belegt=new Set();
   for(const m of s.schaetze)if(!m.weg)belegt.add(key(m.x,m.z));
-  for(const q of s.spieler) if(q!==p&&!q.aus){
+  for(const q of s.spieler) if(q!==p&&!q.aus&&q.og===p.og){
     belegt.add(key(Math.round(q.x),Math.round(q.z)));
     const ziel=bots.get(q.id)?.versteck;
     if(ziel) belegt.add(key(ziel.x,ziel.z));
@@ -179,4 +180,56 @@ export function suchzug(s,feld,p,b,ziele,dt){
   const dx=x-p.x,dz=z-p.z;
   const v=[.58,.78,.96][l]/Math.max(.32,Math.hypot(dx,dz));
   return [dx*v,dz*v];
+}
+
+// Auf beiden Stockwerken die Treppenabsätze ansteuern, anschließend
+// gerade durchlaufen. Die normale Patrouille plant nur auf einer Ebene.
+export function etagenzug(s,feld,p,j,b,bots,ziele,dt){
+  const sucht=p===j;
+  if(sucht && s.phase!=="jagd")return [0,0];
+  const f=p.og?feld.oben:feld;
+  if(b.oben===undefined){
+    b.oben=sucht?false:[...bots.keys()].filter(id=>id!==j.id).indexOf(p.id)%2===0;
+    b.bis=s.zeit-12;
+  }
+  if(sucht && !p.schreck){
+    // Auch wer auf halber Höhe stehen bleibt, kann verfolgt werden.
+    const ziel=[...s.spieler,...s.kopien].find(q=>q!==p && q.dabei && !q.aus &&
+      !q.schutz && lauf(q.x,q.z) && abstand(p,q)<3.6 && f.blick(p,q));
+    if(ziel){
+      if(abstand(p,ziel)<[1.7,1.45,1.2][s.level]){
+        aktion(s,p,"fang",feld);
+        return [0,0];
+      }
+      if(!b.treppe){
+        const d=Math.sign(ziel.x);
+        b.oben=!p.og;
+        b.treppe={d,x:Math.round(ziel.x),z:d*(p.og?6:1)};
+      }
+    }
+  }
+  if(sucht && !b.treppe){
+    const pfiff=s.effekte.find(e=>e.a==="signal" && e.uid>(b.pfiff||0));
+    if(pfiff){b.pfiff=pfiff.uid;b.oben=!!pfiff.og;b.bis=s.zeit-22;}
+    if(s.zeit<b.bis && !b.verfolgt){b.oben=!p.og;b.bis=s.zeit-26;}
+  }
+  if(!b.treppe && b.oben!==!!p.og){
+    const d=Math.sign(p.x||p.z||1);
+    b.treppe={d,x:d*(Math.abs(p.x)>6.5?7:6),z:d*(p.og?6:1)};
+  }
+  const t=b.treppe;
+  if(t){
+    if(!t.lauf && abstand(p,t)<.21)t.lauf=true;
+    if(t.lauf){
+      if(b.oben?t.d*p.z<5.94:t.d*p.z>1.06)
+        return [Math.max(-.6,Math.min(.6,t.x-p.x)),t.d*(b.oben?1:-1)];
+      bots.set(p.id,{oben:b.oben,bis:s.zeit-22,pfiff:b.pfiff});
+      return [0,0];
+    }
+    const [x,z]=weg(f.route,p,t);
+    const v=.95/Math.max(.27,Math.hypot(x-p.x,z-p.z));
+    return [(x-p.x)*v,(z-p.z)*v];
+  }
+  const ebene={...f,frei:f.route.frei},orte=ziele[p.og];
+  return sucht?suchzug(s,ebene,p,b,orte,dt):tarnzug(s,ebene,p,j,b,bots,orte,dt);
 }

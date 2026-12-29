@@ -1,3 +1,4 @@
+import {gleich,lauf,stufe,treppenhaus,geländer,eintritt,hoehe} from "./etagen.mjs?v=14";
 import { lage,architektur } from "./viertel.mjs?v=13";
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
 export const hafen = 12;
@@ -57,7 +58,9 @@ export const dinge = [
 Object.assign(dinge,{100:"Boje",101:"Kühlbox",102:"Hummerkorb",103:"Scheinwerfer",
   104:"Teekanne",105:"Kaktus",106:"Radio",107:"Reisetasche"});
 export const farben = [0x28d4cf, 0xff7055, 0xbd92ff, 0xffc344, 0x7ccb55, 0xf982c5];
-export const abstand = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+export const abstand = (a, b) => a.og===undefined || b.og===undefined
+  ? Math.hypot(a.x-b.x,a.z-b.z)
+  : gleich(a,b) ? Math.hypot(a.x-b.x,a.z-b.z,hoehe*(stufe(a)-stufe(b))) : Infinity;
 export const randfeld = 11;
 export const garten = [
   { x: 0, z: -9 },
@@ -125,6 +128,10 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   }
   for (let x = -innen; x <= innen; x++)
     for (let z = -innen; z <= innen; z++) {
+      if(!platz && treppenhaus(x,z)){
+        if(geländer(x,z))add(x,z,-19);
+        continue;
+      }
       if (n===hafen) {
         // Vier Ladehöfe um die freien Hauptachsen. Ein Feld zwischen den Höfen
         // bleibt als Fluchtweg offen. Münzen, Schächte und Starts bleiben frei.
@@ -194,7 +201,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     while(besucht.size+block.size<(2*a+1)**2){
       let wahl=-1,best=0;
       teile.forEach(({x,z,typ},i)=>{
-        if(typ===-1)return;
+        if(typ===-1||typ===-19)return;
         const k=key(x,z);
         if(!schritte.some(d=>besucht.has(k+d)))return;
         const wert=(schritte.some(d=>!block.has(k+d)&&!besucht.has(k+d))?4:0)+(typ===-17||typ===-18?1:2);
@@ -214,7 +221,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   const ring=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
   const plaetze=[];
   for(let x=-innen+1;x<innen;x++) for(let z=-innen+1;z<innen;z++){
-    if(empfang(x,z)||durchgang.has(key(x,z))) continue;
+    if((!platz && treppenhaus(x,z))||empfang(x,z)||durchgang.has(key(x,z))) continue;
     if(n===hafen && Math.min(Math.abs(x),Math.abs(z))===1 && Math.max(Math.abs(x),Math.abs(z))<=5) continue;
     if(!x || !z || x*x+z*z<13 || block.has(key(x,z)) || (!(x%3)&&!(z%3))) continue;
     if(n===hafen ? !(x%6)||!(z%6)||Math.abs(x)===Math.abs(z) : !(x%3)||!(z%3)) continue;
@@ -269,13 +276,28 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     return true;
   }
   function blick(a, b) {
-    const l = Math.ceil(abstand(a, b) * 6);
+    if(a.og!==undefined && b.og!==undefined && !gleich(a,b))return false;
+    const l = Math.ceil(Math.hypot(a.x-b.x,a.z-b.z)*6);
     for (let i = 1; i < l; i++)
       if (block.has(key(Math.round(a.x + ((b.x - a.x) * i) / l), Math.round(a.z + ((b.z - a.z) * i) / l))))
         return false;
     return true;
   }
-  return { teile, frei, blick };
+  const unten={teile,frei,blick};
+  if(platz)return unten;
+  // Oben liegen die Zimmer und Verstecke um 180 Grad versetzt.
+  const drehen=p=>({...p,x:-p.x,z:-p.z});
+  const oben={teile:teile.map(drehen),frei:(x,z)=>frei(-x,-z),blick:(a,b)=>blick(drehen(a),drehen(b))};
+  unten.blick=(a,b)=>a.og ? oben.blick(a,b) : blick(a,b);
+  for(const [og,f] of [unten,oben].entries()){
+    const test=f.frei;
+    f.og=og;
+    f.frei=(x,z)=>test(x,z) && (!lauf(x,z) || (og ? Math.abs(z)>=3.25 : Math.abs(z)<=3.75));
+    f.laufen={frei:(x,z)=>test(x,z)};
+    f.route={frei:(x,z)=>f.frei(x,z)&&!lauf(x,z)};
+  }
+  unten.oben=oben;
+  return unten;
 }
 export function neu() {
   return { phase: "platz", welt: 0, zeit: 0, nr: 0, seq: 0, max: 1, spieler: [], effekte: [], haus: null };
@@ -286,6 +308,7 @@ export function person(id, name, farbe = 0, hut = 0) {
     name,
     farbe,
     hut,
+    og: 0,
     x: 0,
     z: 0,
     w: 0,
@@ -329,7 +352,7 @@ export function start(s, n, max, weiter = false, solo = false, planNr = 0) {
   s.puls = 0;
   for (let x = -s.radius + 2; x < s.radius; x += 3)
     for (let z = -s.radius + 2; z < s.radius; z += 3) {
-      if ((x || z) && (x + z) % 6 !== 0) s.geld.push({ x, z, weg: false });
+      if ((x || z) && (x + z) % 6 !== 0 && !lauf(x,z)) s.geld.push({ x, z, og:Math.abs(x+2*z)%2, weg: false });
     }
   if (!weiter) {
     s.nr = 0;
@@ -354,9 +377,10 @@ export function start(s, n, max, weiter = false, solo = false, planNr = 0) {
   s.schaetze=[];
   for(const o of orte){
     const x=o.x+Math.sign(o.x),z=o.z;
-    if(!feld.frei(x,z) || Math.hypot(x,z)<5 || !z || !x || (!(x%3)&&!(z%3)) ||
+    if(lauf(x,z)|| !feld.frei(x,z) || Math.hypot(x,z)<5 || !z || !x || (!(x%3)&&!(z%3)) ||
        s.schaetze.some(m=>Math.hypot(m.x-x,m.z-z)<s.radius*.65)) continue;
-    s.schaetze.push({x,z});
+    const og=Number(s.schaetze.length===1);
+    s.schaetze.push(og?{x:-x,z:-z,og}:{x,z,og});
     if(s.schaetze.length===3) break;
   }
   s.effekte = [];
@@ -371,7 +395,7 @@ export function start(s, n, max, weiter = false, solo = false, planNr = 0) {
     Object.assign(p, {
       x,
       z,
-      w: 0,
+      w: 0, og:0,
       form: sucht ? 0 : welten[n][5][k % 4],
       aus: !p.dabei,
       vx: 0,
@@ -403,7 +427,7 @@ export function aktion(s, p, a, feld, wurfwinkel, maske, auswahl) {
     if (!s.chaos || !jagt || s.phase !== "verstecken" || p.enten >= 3) return;
     p.cd.quak = dauer.quak;
     if (++p.enten === 3) p.punkte++;
-    s.effekte.push({x:p.x,z:p.z,a,id:p.id,t:0.75,uid:++s.seq});
+    s.effekte.push({og:p.og,x:p.x,z:p.z,a,id:p.id,t:0.75,uid:++s.seq});
     return;
   }
   if (p.schreck > 0 || (p.ente && ["wechsel","geist","tausch"].includes(a))) return;
@@ -422,27 +446,28 @@ export function aktion(s, p, a, feld, wurfwinkel, maske, auswahl) {
   }
   if (s.chaos && a === "pfiff") {
     s.schalen = s.schalen.filter(b => b.von !== p.id);
-    s.schalen.push({id:"b"+ ++s.seq, von:p.id, x:p.x, z:p.z, t:9, form:21, dabei:true});
+    s.schalen.push({id:"b"+ ++s.seq, von:p.id, og:p.og, x:p.x, z:p.z, t:9, form:21, dabei:true});
   }
   if (a === "sprint") p.boost = 1.2;
   if (a === "kopie") {
-    s.kopien.push({ id: "d" + ++s.seq, von: p.id, form: p.form, x: p.x, z: p.z, w: p.w, dabei: true, t: 5 });
+    s.kopien.push({ id: "d" + ++s.seq, von: p.id, og:p.og, form: p.form, x: p.x, z: p.z, w: p.w, dabei: true, t: 5 });
   }
   if (a === "tausch") {
     const d = s.kopien.find((q) => q.von === p.id && q.t > 0 && !q.getauscht);
-    if (!d || !feld.frei(d.x, d.z)) return;
+    if (!d || d.og!==p.og || !(p.og?feld.oben:feld).frei(d.x, d.z)) return;
     [p.x, d.x] = [d.x, p.x];
     [p.z, d.z] = [d.z, p.z];
     [p.w, d.w] = [d.w, p.w];
     p.vx = p.vz = 0;
     d.getauscht = true;
-    s.effekte.push({ x:d.x, z:d.z, a:"portal", id:p.id, t:1, uid:++s.seq });
+    s.effekte.push({og:d.og, x:d.x, z:d.z, a:"portal", id:p.id, t:1, uid:++s.seq });
   }
   if (a === "spur") p.spur = 5;
   if (a === "geist") p.schutz = 3;
   if (a === "scan") p.scan = [4, 3, 1.8][s.level];
   if (a === "tanz") p.tanz = 2;
   if (a === "tunnel") {
+    if(p.og)return;
     const tor = garten.find((t) => abstand(t, p) < 1.25);
     if (!tor) return;
     p.vx=p.vz=0;
@@ -474,21 +499,21 @@ export function aktion(s, p, a, feld, wurfwinkel, maske, auswahl) {
       if (ziel) {
         ziel.aus = true;
         p.faenge++;
-        s.effekte.push({ x:ziel.x, z:ziel.z, a:"gefangen", id:ziel.id, t:1.1, uid:++s.seq });
+        s.effekte.push({og:ziel.og, x:ziel.x, z:ziel.z, a:"gefangen", id:ziel.id, t:1.1, uid:++s.seq });
         p.punkte += 2;
         a = "treffer";
       } else if (s.chaos && !p.cd.torte) {
         // Ein verfehlter Griff schleudert eine Sahnetorte in Blickrichtung.
         if (Number.isFinite(wurfwinkel)) p.w = wurfwinkel % (Math.PI*2);
         p.cd.torte = 4;
-        s.torte = {id:"t"+ ++s.seq, x:p.x, z:p.z, w:p.w, t:0.85, form:22, dabei:true};
-        s.effekte.push({x:p.x,z:p.z,a:"wurf",id:p.id,t:0.7,uid:++s.seq});
+        s.torte = {id:"t"+ ++s.seq, og:p.og, x:p.x, z:p.z, w:p.w, t:0.85, form:22, dabei:true};
+        s.effekte.push({og:p.og,x:p.x,z:p.z,a:"wurf",id:p.id,t:0.7,uid:++s.seq});
       } else if (s.level === 2) p.schreck = 0.65;
     }
   }
   const taste = ["treffer", "reingelegt"].includes(a) ? "fang" : a;
   p.cd[taste] = taste === "scan" ? [12, 18, 25][s.level] : dauer[taste];
-  s.effekte.push({ x: p.x, z: p.z, a, id: p.id, t: 1.1, uid: ++s.seq });
+  s.effekte.push({og:p.og, x:p.x, z: p.z, a, id: p.id, t: 1.1, uid: ++s.seq });
 }
 function party(s, feld, dt) {
   const j = s.spieler.find(p => p.id === s.sucher);
@@ -502,29 +527,32 @@ function party(s, feld, dt) {
     j.boost = 0;
     const narr = s.spieler.find(p => p.id === b.von);
     if (narr) { narr.tricks++; narr.punkte++; }
-    s.effekte.push({x:j.x,z:j.z,a:"rutsch",id:j.id,von:b.von,t:1.1,uid:++s.seq});
+    s.effekte.push({og:j.og,x:j.x,z:j.z,a:"rutsch",id:j.id,von:b.von,t:1.1,uid:++s.seq});
     return false;
   });
   const k = s.torte;
   if (!k) return;
   k.t -= dt;
   const x=k.x+Math.sin(k.w)*dt*7.6, z=k.z+Math.cos(k.w)*dt*7.6;
-  const frei=feld.frei(x,z);
+  const frei=(k.og?feld.oben:feld).frei(x,z)&&!lauf(x,z);
   if (frei) { k.x=x; k.z=z; }
   const ziel=s.spieler.find(p=>p!==j && !p.aus && p.dabei && !p.schutz && abstand(p,k)<0.7 && feld.blick(k,p));
   if (!frei || k.t <= 0 || ziel) {
     if (ziel) ziel.ente=3.2;
-    s.effekte.push({x:k.x,z:k.z,a:ziel?"sahne":"platsch",id:ziel?.id || j.id,t:1,uid:++s.seq});
+    s.effekte.push({og:k.og,x:k.x,z:k.z,a:ziel?"sahne":"platsch",id:ziel?.id || j.id,t:1,uid:++s.seq});
     s.torte=null;
   }
 }
 // Kleine Teilschritte verhindern Durchspringen beim Sprinten und auf Eis.
 // Bei Kontakt bleibt die Bewegung entlang der Wand erhalten.
 function bewegen(feld,p,dx,dz,hilfe=false) {
+  const basis=feld;
+  if(basis.oben)feld={frei:(x,z)=>eintritt(p,x,z) && (p.og?basis.oben:basis).laufen.frei(x,z)};
   const schritte=Math.ceil(Math.hypot(dx,dz)/.075);
   if (!schritte || !Number.isFinite(schritte)) return;
   dx/=schritte; dz/=schritte;
   for(let i=0;i<schritte;i++){
+    if(basis.oben&&lauf(p.x,p.z))p.og=Number(Math.abs(p.z)>=3.5);
     if(feld.frei(p.x+dx,p.z+dz)){ p.x+=dx; p.z+=dz; continue; }
     // Bei fast geradem Anlauf in eine schmale Gasse zur offenen Spur führen.
     if(hilfe){
@@ -555,12 +583,13 @@ function trennen(feld,spieler,wartet) {
     for(let j=0;j<i;j++){
       const b=spieler[j];
       if(b.aus||!b.dabei) continue;
+      if(feld.oben && (lauf(a.x,a.z)||lauf(b.x,b.z)))continue;
       const d=abstand(a,b);
       if(d>=.89) continue;
       const x=d?(a.x-b.x)/d:1,z=d?(a.z-b.z)/d:0;
       const k=(.89-d)/2;
-      const freiA=a.id!==wartet && feld.frei(a.x+x*k,a.z+z*k);
-      const freiB=b.id!==wartet && feld.frei(b.x-x*k,b.z-z*k);
+      const freiA=a.id!==wartet && (a.og?feld.oben:feld).frei(a.x+x*k,a.z+z*k);
+      const freiB=b.id!==wartet && (b.og?feld.oben:feld).frei(b.x-x*k,b.z-z*k);
       if(freiA) bewegen(feld,a,x*k*(freiB?1:2),z*k*(freiB?1:2));
       if(freiB) bewegen(feld,b,-x*k*(freiA?1:2),-z*k*(freiA?1:2));
     }
@@ -578,7 +607,7 @@ export function tick(s, feld, steuer, dt) {
       const frei=s.spieler.filter(p=>p.dabei&&!p.aus&&!p.schutz&&p.id!==s.sucher);
       if(frei.length){
         const p=frei[s.pfiffNr++%frei.length];
-        s.effekte.push({a:"signal",x:p.x,z:p.z,id:p.id,uid:++s.seq,t:1});
+        s.effekte.push({og:p.og,a:"signal",x:p.x,z:p.z,id:p.id,uid:++s.seq,t:1});
       }
       s.pfiffIn=s.zeit<=30 ? 9 : [16,20,24][s.level];
     }
@@ -590,7 +619,7 @@ export function tick(s, feld, steuer, dt) {
       if (s.welt === hafen && !s.pfiffIn) {
         const versteckt = s.spieler.filter(p => p.dabei && !p.aus && !p.schutz && p.id !== s.sucher);
         const ziel = versteckt[(puls-1)%versteckt.length];
-        if (ziel) s.effekte.push({a:"signal",x:ziel.x,z:ziel.z,id:ziel.id,uid:++s.seq,t:1});
+        if (ziel) s.effekte.push({og:ziel.og,a:"signal",x:ziel.x,z:ziel.z,id:ziel.id,uid:++s.seq,t:1});
       }
       if (s.welt === 9) for (const m of s.geld) m.weg = false;
       if (s.welt === 10)
@@ -608,13 +637,13 @@ export function tick(s, feld, steuer, dt) {
       if(d.warten>0){d.warten-=dt;continue;}
       if (s.chaos && d.t < 3.1 && !d.ente) {
         d.ente = true;
-        s.effekte.push({x:d.x,z:d.z,a:"quak",id:d.von,t:0.9,uid:++s.seq});
+        s.effekte.push({og:d.og,x:d.x,z:d.z,a:"quak",id:d.von,t:0.9,uid:++s.seq});
       }
       const j = d.ente && s.spieler.find(p=>p.id===s.sucher);
       if (j && abstand(d,j)<3.4 && feld.blick(d,j)) d.w=Math.atan2(d.x-j.x,d.z-j.z);
       const x = d.x + Math.sin(d.w) * dt * 3,
         z = d.z + Math.cos(d.w) * dt * 3;
-      if (feld.frei(x, z)) {
+      if ((d.og?feld.oben:feld).frei(x,z)&&!lauf(x,z)) {
         d.x = x;
         d.z = z;
       } else d.w += Math.PI / 2;
@@ -643,7 +672,7 @@ export function tick(s, feld, steuer, dt) {
       for(const m of s.schaetze||[]) if(!m.weg && abstand(m,p)<.58){
         m.weg=true;
         p.punkte+=3;
-        s.effekte.push({x:m.x,z:m.z,a:"schatz",wert:3,id:p.id,t:1,uid:++s.seq});
+        s.effekte.push({og:m.og,x:m.x,z:m.z,a:"schatz",wert:3,id:p.id,t:1,uid:++s.seq});
       }
       for (const m of s.geld)
         if (!m.weg && abstand(m, p) < 0.52) {
@@ -659,14 +688,14 @@ export function tick(s, feld, steuer, dt) {
             p.kette = 0;
           }
           p.fenster = serie ? 0 : 5;
-          s.effekte.push({ x:m.x, z:m.z, a:serie ? "serie" : "gold", wert, id:p.id, t:0.88, uid:++s.seq });
+          s.effekte.push({og:m.og, x:m.x, z:m.z, a:serie ? "serie" : "gold", wert, id:p.id, t:0.88, uid:++s.seq });
         }
       if (p.tanz && p.id !== s.sucher && !p.schutz && !p.cd.mut) {
         const j = s.spieler.find((q) => q.id === s.sucher);
         if (j && abstand(p, j) < 3.5 && feld.blick(p, j)) {
           p.cd.mut = 8;
           p.punkte += event === 6 ? 4 : 2;
-          s.effekte.push({ x: p.x, z: p.z, a: "mut", id: p.id, t: 1, uid: ++s.seq });
+          s.effekte.push({og:p.og, x:p.x, z: p.z, a: "mut", id: p.id, t: 1, uid: ++s.seq });
         }
       }
     }
@@ -674,6 +703,7 @@ export function tick(s, feld, steuer, dt) {
       v = (dt * (p.boost ? 6.9 : event === 2 ? 5.8 : p.id === s.sucher ? 3.75 : 3.12)) / Math.max(1, l);
     if (l > 0.05) p.w = Math.atan2(dx, dz);
     bewegen(feld,p,dx*v,dz*v,!gleiten);
+    if(feld.oben && lauf(p.x,p.z)) p.og=Number(Math.abs(p.z)>=3.5);
   }
   trennen(feld,s.spieler,s.phase==="verstecken" ? s.sucher : null);
   if (s.phase === "platz") return;
