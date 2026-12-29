@@ -11210,3 +11210,5 @@ gid://shopify/Product/15500984779137	zugeordnet	18	Atmungsaktive Stoffschuhe fü
 gid://shopify/Product/16800969032071	zugeordnet	70	Cardigan-Jacke aus Polyester
 gid://shopify/Product/15450849837441	zugeordnet	29	LED-Halsband für Hunde – Leopard-Muster
 gid://shopify/Product/15480826331521	zugeordnet	18	Lederarmband für Fitbit Charge 3/4
+gid://shopify/Product/15448817828225	zugeordnet	8	Sturmhaube für Kinder mit Augenausschnitt
+gid://shopify/Product/15493059838337	zugeordnet	5	T-Shirt-Kleid für Damen mit V-Ausschnitt und Rundsaum

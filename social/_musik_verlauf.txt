@@ -1057,3 +1057,4 @@
 2026-12-29T12:36:47.523Z	luxe-adventure-uplift.wav	33.28	allgemein	cjreel-CJNSSYCS00008-black	stimme:nein	anteil		ab:A
 2026-12-29T12:40:10.435Z	luxe-epic-warm.wav	49.67	kueche	cjreel-CJCF147582801AZ	stimme:nein	anteil		ab:A
 2026-12-29T15:46:11.914Z	mixkit-violin-uplift-675.mp3	76.5	allgemein	cjreel-CJCF173030701AZ	stimme:nein	anteil		ab:B
+2026-12-29T15:48:29.181Z	luxe-epic-anime.wav	17.33	mode	cjreel-CJNS178517801AZ	stimme:nein	anteil		ab:A
