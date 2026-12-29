@@ -1358,3 +1358,11 @@
 2026-12-28T21:21:51Z	gid://shopify/Product/15500484804993	google-kanal-desinfektion	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	uv-desinfektor-c2d9c4
 2026-12-28T21:21:53Z	gid://shopify/Product/15521225572737	google-kanal-desinfektion	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	babyflaschen-sterilisator-kompakt-usb-betriebe-7df948
 2026-12-28T21:21:53Z	gid://shopify/Product/16826252067207	waffe-pruefen	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	ohrlochpistole-mit-markierstift-und-zubehor-851840
+2026-12-29T09:08:45Z	gid://shopify/Product/15481680593281	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	usb-weltraum-kapsel-sternenprojektor-624401
+2026-12-29T09:08:46Z	gid://shopify/Product/15481681150337	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	graffiti-sky-projektionslampe-sternenhimmel-510400
+2026-12-29T09:08:48Z	gid://shopify/Product/15500485656961	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	sternenleuchte-2268c3
+2026-12-29T09:08:49Z	gid://shopify/Product/15521255686529	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	snail-sternenhimmel-projektionslampe-813184
+2026-12-29T09:08:50Z	gid://shopify/Product/16733178691975	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	lichtprojektor-aurora-borealis-nachtlicht-626000
+2026-12-29T09:08:51Z	gid://shopify/Product/16743124664711	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	nordlicht-projektionslampe-mit-sprachsteuerung-986752
+2026-12-29T09:08:52Z	gid://shopify/Product/16784613245319	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	projektionslampe-mit-sternenhimmel-und-bluetoo-643400
+2026-12-29T09:08:53Z	gid://shopify/Product/15481692291457	nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	sternenhimmel-projektor-mit-musik-und-app-306688
