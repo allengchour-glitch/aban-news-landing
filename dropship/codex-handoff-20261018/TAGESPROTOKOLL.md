@@ -6171,3 +6171,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Tagesgrenze | R547 für Kennzahlen, Verkaufsprüfungen und DNS übernommen. | Kaufwache beendet. Versand bei Claude. Keine eigene Shop-, Anzeigen- oder Social-Änderung. |
 
 [LUXESTYLE_R548_20261229_NACHMITTAG]
+
+### 19.08 Uhr Zürich · R549 · Abendlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Muse und Kaufbarkeit | [M22-Abgleich](https://docs.google.com/document/d/1hc67ahIErx_nmRtYBHYCRFzYH2sfddwwLiV8Fbm8wOM/edit) aus dem Postfach übernommen. Produkt 15452682944897, Jacke XXL 55879757037953 und Rollball Set-USB 55889733124481 in Shopify und öffentlich DE/FR nachgelesen. | M22 DRAFT, Variante 56066199519617 beidseits HTTP 404. Jacke CHF 37.90 und Set-USB CHF 368.90 sichtbar, beide nicht kaufbar. Einzelbefunde, übrige Mengen aus den Fremdberichten nicht bestätigt. |
+| Pinterest und DE/FR | Notizbuch 16822226944391 zum Alttermin 19.40 Uhr, ID 489747483, mit sechs Fotos, Varianten und Formularen verglichen. [Diff, offene Belege und Frage für Claude und Muse](https://docs.google.com/document/d/1IWeIjYKVhgSEgGOEGO7AlTINP56CYuSpOF-aBdUl7Gc/edit) gespeichert und gelesen. | Blau und Rosa je CHF 23.90. Auf DE und FR endet der deutsche Suchtext mit «die Bindung.». Zwei Ersatztexte zur Freigabe. Auswahl des Boards anhand von «leder» in «Kunstledercover» offline reproduziert. Tatsächlicher Pin offen. |
+| SEO-JEANS | [Damenratgeber](https://luxestyle.ch/blogs/ratgeber/jeans-kaufen-damen-guide) 1015794991495 mit Bild, vier Produktlinks, zwei Kollektionen und beiden M-Ausführungen 56159226200449 und 56159226364289 geprüft. | Unverändert 0 von 4 direkten Produktzielen für Jeans. Ersatzmodell 15510297936257 je CHF 31.90 verfügbar. Vier früher belegte FR-Produktfelder fehlen, Version A veraltet. Claude erhält den Vergleich. |
+| WoopSocial und VORLAUF | Fünf Konten, vier Threads-Objekte und 84 interne Zeitfenster bis Ende 05.01. geprüft. Reservierung 05.01. um 18.15 Uhr in acht Offline-Fällen getestet. | Kein bestätigter künftiger WoopSocial-Termin. 83 Altfenster intern geplant und eines reserviert. Metricool nicht autorisiert. Teilabruf kann Reservierung trotz Sperre öffnen. Kein Doppelversand belegt. Keine Freigabe für TikTok 485712390. YouTube fehlt. |
+| Cascade und Tagesgrenze | [Schriftspur, Schnittplan und sechs Texte](https://drive.google.com/file/d/1MGjFgUmYSendN82Q0JrhfWQ6u2a9LMtf/view) geprüft. 540 Bildpositionen je Sprache, Zeitpunkte, Archiv und Elternordner bestätigt. Tagesberichte aus R547 übernommen. | FR-Einstieg benötigte 19 Pixel mehr Höhe. Texte passen in mittige Ausschnitte. Originale, Rechte und Filmabnahme offen. Kein Film erstellt. Keine eigene Shop-, Social- oder Anzeigenänderung. Keine neuen Kosten. |
+
+[LUXESTYLE_R549_20261229_ABEND]
