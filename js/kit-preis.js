@@ -47,13 +47,38 @@
   }
   var kaesten = document.querySelectorAll('[data-aban-kit][data-kit-slug], a[data-rechner-kauf]');
   if (!kaesten.length) return;
+  // Wer „im Shop ansehen“ gewählt hat, soll beim Loslassen genau dort landen.
+  // Bei Touch kommt der Fokus teils erst nach der Katalogantwort.
+  var gedrueckt = new WeakSet();
+  var shoplinks = Array.prototype.map.call(kaesten, function (kasten) {
+    return kasten.getAttribute('data-rechner-kauf') ? kasten : kasten.querySelector('[data-kit-kaufen]');
+  }).filter(function (link) {
+    return link && /^\/shop\.html#kit-/.test(link.getAttribute('href'));
+  });
+  function merken(event) { gedrueckt.add(event.currentTarget); }
+  function beobachten(start) {
+    shoplinks.forEach(function (link) {
+      ['pointerdown', 'mousedown', 'touchstart'].forEach(function (art) {
+        if (start) link.addEventListener(art, merken, { passive: true });
+        else link.removeEventListener(art, merken);
+      });
+    });
+  }
+  function shopBehalten(link) {
+    return shoplinks.indexOf(link) !== -1 &&
+      (gedrueckt.has(link) || document.activeElement === link || link.matches(':active'));
+  }
+  beobachten(true);
   fetch('/data/shop-products.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (liste) {
       if (!Array.isArray(liste)) return;
       Array.prototype.forEach.call(kaesten, function (kasten) {
         var kurzname = kasten.getAttribute('data-rechner-kauf');
-        if (kurzname) return rechnerKauf(kasten, kurzname, liste);
+        if (kurzname) {
+          if (!shopBehalten(kasten)) rechnerKauf(kasten, kurzname, liste);
+          return;
+        }
         var slug = kasten.getAttribute('data-kit-slug');
         var treffer = liste.filter(function (x) { return x && x.slug === slug; });
         var knopf = kasten.querySelector('[data-kit-kaufen]');
@@ -74,7 +99,7 @@
           knopf.removeAttribute('rel');
           knopf.textContent = titel + ' im Shop ansehen';
           kasten.setAttribute('aria-label', titel + ' im Shop ansehen');
-        } else if (ziel && typeof p.price === 'string' && p.price.trim()) {
+        } else if (ziel && typeof p.price === 'string' && p.price.trim() && !shopBehalten(knopf)) {
           knopf.href = ziel;
           knopf.rel = 'noopener';
           knopf.target = '_blank';
@@ -83,5 +108,6 @@
         }
       });
     })
-    .catch(function () { /* Kasten bleibt mit den gebauten Werten stehen. */ });
+    .catch(function () { /* Kasten bleibt mit den gebauten Werten stehen. */ })
+    .then(function () { beobachten(false); });
 })();
