@@ -23820,3 +23820,14 @@ gid://shopify/Product/15448755536257	31->0	Langes Mantelkleid mit Tulpenmuster u
 gid://shopify/Product/15448756879745	50->0	Falten Jupe aus Lederimitat
 gid://shopify/Product/15448793776513	21->0	Taillierte Jeansjacke für Herren
 gid://shopify/Product/15448794726785	108->2	Schlanke Jeansjacke
+gid://shopify/Product/15448794956161	16->0	Jeansjacke für Herren mit Schriftaufnähern
+gid://shopify/Product/15448795283841	9->0	Schlanke Jeansjacke für Herren
+gid://shopify/Product/15448804065665	144->0	Lippenstift mit fünf stapelbaren Farbtönen
+gid://shopify/Product/15448818778497	126->0	Steampunk Halbmaske für Maskenbälle
+gid://shopify/Product/15448822382977	12->0	Jaysuing Kurkuma Hautcreme
+gid://shopify/Product/15448832803201	42->0	Nageldesign-Stifte mit zwei Spitzen im Set
+gid://shopify/Product/15448832999809	29->1	Press-on-Nägel mit Leopardenmuster und Strass
+gid://shopify/Product/15448844468609	69->2	Burgerpresse mit gerilltem Boden und Griff
+gid://shopify/Product/15448847712641	40->0	Mini-Bitcoin-Miner mit 2,8-Zoll-Display
+gid://shopify/Product/15448873730433	10->0	Nackenventilator wiederaufladbar mit drei Stufen
+gid://shopify/Product/15448876810625	10->0	Smartwatch mit 1.2-Zoll-Farbdisplay, nur 31 g
