@@ -23894,3 +23894,5 @@ gid://shopify/Product/15452993585537	20->0	Halskette mit Herz und Buchstabe A–
 gid://shopify/Product/15453727785345	55->3	Tastenkappen mit Wellenmotiv für mechanische Tastaturen
 gid://shopify/Product/15453770776961	86->0	Velohelm mit Schirm, Rücklicht per USB aufladbar
 gid://shopify/Product/15453809410433	87->0	Gesichtsreinigungsbürste aus Silikon mit fünf Stufen
+gid://shopify/Product/15453956505985	54->1	Schlüsselbrett aus Holz mit Ablage und 7 Haken
+gid://shopify/Product/15454002872705	66->3	Matcha-Set 8-teilig mit bemalter Schale und Sieb
