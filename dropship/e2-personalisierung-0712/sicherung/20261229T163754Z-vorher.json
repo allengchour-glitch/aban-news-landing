@@ -1,0 +1,41 @@
+{
+ "zeit": "2026-12-29T16:37:54.946066+00:00",
+ "tag": "personalisierung-ohne-upload-0312",
+ "anzahl": 2,
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15506199150977",
+   "handle": "holzgehause-uhr-mit-braunem-zifferblatt-835776",
+   "titel": "Holz-Armbanduhr mit englischer Gravur für Sohn oder Enkel",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "accessoire",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "kategorie-uhr",
+    "uhr",
+    "uhren",
+    "varianten-nachgezogen-1025"
+   ],
+   "grund": "gravur"
+  },
+  {
+   "id": "gid://shopify/Product/15510929179009",
+   "handle": "mikro-schaufelgriff-fur-goldschmiedearbeiten-106112",
+   "titel": "Stichelgriff mit Kugelknauf für Gravuren",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "basteln",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "neu",
+    "varianten-nachgezogen-1025"
+   ],
+   "grund": "gravur"
+  }
+ ]
+}
