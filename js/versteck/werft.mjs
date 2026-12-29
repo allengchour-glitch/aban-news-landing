@@ -41,11 +41,86 @@ export function beton(g,r,teile) {
       for(let j=0;j<7;j++) g.fillRect(x+.44+j*.09,z+.17,.034,.3);
     }
   }
+  // Die vier Arbeitsflächen werden einmalig in die Bodentextur gezeichnet.
+  for(let i=0;i<4;i++){
+    g.save();
+    g.rotate(-i*Math.PI/2);
+    g.beginPath();
+    g.moveTo(-2.2,-2.2);g.lineTo(2.2,-2.2);
+    g.lineTo(r,-r);g.lineTo(-r,-r);g.closePath();g.clip();
+    if(i===0){
+      // Eingelassene Schienen und Stahlschwellen am Kran.
+      g.fillStyle="#62544855";g.fillRect(-r,-r,2*r,r);
+      for(const j of [-1,1]){
+        const x=j*1.9;
+        g.fillStyle="#242538";g.fillRect(x-.15,-r,.3,r);
+        for(let k=2;k<r;k+=.36){
+          g.fillStyle="#ab7043";g.fillRect(x-.24,-k,.48,.115);
+          g.fillStyle="#312f38";g.fillRect(x+.14,-k,.055,.07);
+        }
+        g.fillStyle="#434050";g.fillRect(x-.078,-r,.156,r);
+        g.fillStyle="#ffe3ab";g.fillRect(x-.035,-r,.056,r);
+      }
+    }else if(i===1){
+      // Gestaffelte Ladebuchten mit weißen Ecken und gelben Sperrflächen.
+      g.fillStyle="#07576b80";g.fillRect(-r,-r,2*r,r);
+      for(let x=-r;x<r;x+=3) for(let z=-r;z<-2;z+=3){
+        g.fillStyle="#79e5d93b";g.fillRect(x,z,2.88,2.88);
+        g.fillStyle="#e9fff5ba";
+        g.fillRect(x,z,.48,.06);g.fillRect(x,z,.06,.48);
+        g.fillRect(x+2.4,z+2.82,.48,.06);g.fillRect(x+2.82,z+2.4,.06,.48);
+      }
+    }else if(i===2){
+      // Rostrote Tankfelder und Abflussgitter.
+      g.fillStyle="#983e3080";g.fillRect(-r,-r,2*r,r);
+      for(let z=-r+2;z<-2;z+=3){
+        g.fillStyle="#392935";g.fillRect(-r,z-.17,2*r,.34);
+        g.fillStyle="#b98a73";
+        for(let x=-r;x<r;x+=.13)g.fillRect(x,z-.16,.052,.32);
+      }
+      g.strokeStyle="#ffe3a9";g.lineWidth=.046;
+      for(const o of teile) if(o.typ===-12){
+        g.beginPath();g.arc(-o.x,-o.z,.615,0,2*Math.PI);g.stroke();
+      }
+    }else{
+      // Am Leuchtturm liegen verschraubte, salzgebleichte Holzbohlen.
+      g.fillStyle="#392a30";g.fillRect(-r,-r,2*r,r);
+      for(let z=-r;z<-2;z+=.34)for(let x=-r-random()*2;x<r;x+=3.8){
+        g.fillStyle=["#b77853","#c38657","#d1996d","#ab7152"][Math.floor(random()*4)];
+        g.fillRect(x,z,3.775,.316);
+        for(let j=0;j<6;j++){
+          g.fillStyle=j%2?"#fff1b82e":"#6d31252b";
+          g.fillRect(x+random()*2,z+.27*random(),.42+random(),.023);
+        }
+        g.fillStyle="#523636";
+        for(const d of [.035,3.67])g.fillRect(x+d,z+.11,.068,.068);
+      }
+    }
+    g.restore();
+  }
+  // Windrose aus Messing und blauer Emaille am Treffpunkt.
+  g.save();
+  for(const [mass,farbe] of [[2.09,"#2c3846"],[2.03,"#f7c579"],[1.93,"#264f65"],[1.58,"#183444"]]){
+    g.fillStyle=farbe;g.beginPath();g.arc(0,0,mass,0,2*Math.PI);g.fill();
+  }
+  for(let i=0;i<48;i++){
+    g.fillStyle=i%3?"#74aaaa":"#ffe6ad";
+    g.fillRect(-.023,-1.9,.046,i%3?.11:.24);
+    g.rotate(Math.PI/24);
+  }
+  for(let i=0;i<8;i++){
+    for(const j of [-1,1]){
+      g.fillStyle=j<0?"#ffda91":i===0?"#ff6848":"#5bbaba";
+      g.beginPath();g.moveTo(0,0);g.lineTo(.32*j,-.56);g.lineTo(0,i%2?-1.11:-1.67);g.fill();
+    }
+    g.rotate(Math.PI/4);
+  }
+  g.restore();
   for(let i=0;i<4;i++) {
     const [nr,name,c]=bezirke[i];
     g.save();
     g.rotate(-i*Math.PI/2);
-    g.fillStyle="#43556777";
+    g.fillStyle=["#57433280","#0e384d7d","#39293f80","#5f3b3140"][i];
     g.fillRect(-1.48,-r,2.96,r-2.2);
     g.fillStyle=c;
     for(const x of [-1.48,1.4]) g.fillRect(x,-r,.08,r-2.2);

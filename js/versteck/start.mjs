@@ -1,4 +1,4 @@
-import { bezirke, bezirk } from "./werft.mjs?v=7";
+import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=5";
 import { wechsel } from "./wechsel.mjs";
 import {
@@ -16,8 +16,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=7";
-import { grafik } from "./bild.mjs?v=7";
+} from "./runde.mjs?v=8";
+import { grafik } from "./bild.mjs?v=8";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -738,7 +738,7 @@ function perspektive() {
   if (key===rundenKey) return;
   rundenKey=key;
   blick=0;
-  neigung=s.welt===hafen ? .39 : .52;
+  neigung=s.welt===hafen ? .49 : .52;
   const wahl = lesen(s.welt===hafen ? "insel3d.kai" : "insel3d.sicht");
   sicht = [0,1,2,3].includes(wahl) ? wahl : s.welt===hafen ? 3 : 0;
   kameraText();

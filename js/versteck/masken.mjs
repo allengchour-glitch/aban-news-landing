@@ -30,7 +30,7 @@ export function garderobe() {
       const mitte = rahmen.getCenter(new T.Vector3());
       const mass = rahmen.getSize(new T.Vector3());
       // Große Kulissen verkleinern, winzige Requisiten sichtbar halten.
-      const faktor = Math.min(1.7/mass.y, 1.32/Math.max(mass.x,mass.z),
+      const faktor = Math.min(1.7/mass.y, .91/Math.max(mass.x,mass.z),
         Math.max(1,.58/Math.max(mass.x,mass.y,mass.z)));
       modell.scale.setScalar(faktor);
       modell.position.set(-mitte.x,-rahmen.min.y,-mitte.z).multiplyScalar(faktor);
