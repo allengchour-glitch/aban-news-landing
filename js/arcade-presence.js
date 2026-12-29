@@ -101,7 +101,7 @@
       const s = sichtbar();
       if (!s || !hub || duell) throw Error("nicht online");
       const status = spiel === null ? "aus" : "frei";
-      await ruf("join",{name:s.name,bild:s.bild,spiel:spiel || "",lobby:status});
+      await ruf("join",{name:s.name,bild:s.bild,spiel:spiel || "",lobby:status,auto:status==="frei"});
       if (sichtbar()?.token !== s.token) throw Error("Profil gewechselt");
       wunsch = spiel || "";
       lobby = gemeldet = status === "frei" ? status : undefined;
@@ -149,7 +149,7 @@
       const alt = sichtbar();
       const token = alt?.token || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
       const status = lobby;
-      await ruf("join", { token, name, bild, spiel: wunsch || hier, lobby:status });
+      await ruf("join", { token, name, bild, spiel: wunsch || hier, lobby:status, auto:!duell && status==="frei" });
       if (stand !== wechsel) {
         if (sichtbar()?.token !== token) await ruf("leave",{token}).catch(()=>{});
         return false;
@@ -227,7 +227,7 @@
       // Lebenszeichen alle zwei Minuten und beim Wechsel in ein anderes Spiel.
       if (s && (Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier || gemeldet !== lobby)) {
         const status = lobby;
-        await ruf("join", { name: s.name, bild: s.bild, spiel: wunsch || hier, lobby:status });
+        await ruf("join", { name: s.name, bild: s.bild, spiel: wunsch || hier, lobby:status, auto:!duell && status==="frei" });
         gemeldet = status;
         const neu = sichtbar();
         if (neu?.token === s.token) leg(SICHTBAR, { ...neu, spiel: hier, time: jetzt });
