@@ -23529,3 +23529,16 @@ gid://shopify/Product/16769340866951	12->0	Fusselrasierer mit Akku für Kleider 
 gid://shopify/Product/16769368228231	116->0	3D-Holzpuzzle · 283 x 100 x 338 mm
 gid://shopify/Product/16769397686663	110->0	Tischset aus Leinen-Mischgewebe, 30 x 45 cm
 gid://shopify/Product/16769401291143	128->1	Herren-Cordhemd, locker, Langarm
+gid://shopify/Product/16769639514503	9->0	Aktentasche aus Leder mit Schultergurt, 38 cm breit
+gid://shopify/Product/16770243625351	29->0	Bestickter Kissenbezug, auch für Lendenkissen
+gid://shopify/Product/16770785935751	40->0	Kinder Hand- und Fussabdruck-Rahmen
+gid://shopify/Product/16770875457927	37->0	Midikleid mit eckigem Ausschnitt in Wickeloptik
+gid://shopify/Product/16774041698695	24->0	Reagenzglas-Vasen aus Glas, 15 cm
+gid://shopify/Product/16775383941511	36->0	Elektrisches Gesichtsmassagegerät mit fünf Aufsätzen
+gid://shopify/Product/16775391838599	43->0	Netzwerk-Kabel Werkzeug-Set LQ-TZ315B-029
+gid://shopify/Product/16775642972551	64->0	Baumwoll-Top und Rock im Zweiteiler
+gid://shopify/Product/16775647166855	28->0	Airbrush-Kompressor, einzeln oder als Set mit Pistole
+gid://shopify/Product/16775714406791	13->1	Kerzenwärmer in Figurenform mit geneigtem Schirm
+gid://shopify/Product/16775748288903	17->0	Spiralschneider für Gemüse mit Kurbel und Behälter
+gid://shopify/Product/16775748485511	12->2	Tasche für Campinggeschirr mit Tragegriffen, 24 bis 42 Liter
+gid://shopify/Product/16775803568519	55->0	UV-Shirt mit Kapuze für Herren
