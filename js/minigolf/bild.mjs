@@ -1,5 +1,5 @@
 // Feststehende Kamera. Gelände, Holz, Schatten und Vegetation nur beim Bahnwechsel zeichnen.
-import {schlag,tick} from './physik.mjs?v=3';
+import {schlag,tick} from './physik.mjs?v=4';
 export const farben=['#fffdf4','#ff8440','#58d4ff','#f79af2'];
 export function szene(feld){
  const boden=feld.querySelector('canvas'),film=feld.querySelectorAll('canvas')[1];
@@ -122,6 +122,12 @@ export function szene(feld){
   }
   ctx=boden.getContext('2d');
   s=Math.min(w/8.82,h/12.92);mitte=h*.5-s*.94;
+  if(b.tropen){
+   const nacht=b.nr===4||b.nr===8;
+   ctx.fillStyle=nacht?verlauf(0,0,w,h,'#1e295e','#2e7681','#302764'):verlauf(0,0,w,h,'#027eb6','#4ce0ca','#117a9b');
+   ctx.fillRect(0,0,w,h);
+   for(let i=0;i<370;i++)oval(zuf()*w,zuf()*h,s*(.03+zuf()*.21),.65,'#eaffff66');
+  }
   const umriss=y=>b.ecken.map(([x,z])=>ort(x,z,y));
   const unten=umriss(-.98);
   for(let i=0;i<5;i++)linie([...unten,unten[0]],'#07515929',s*(1.24-i*.18));

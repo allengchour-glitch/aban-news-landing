@@ -6,22 +6,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#083d37">
 <title>Alpengolf · Minigolf zu zweit online oder mit Freunden | aban Arcade</title>
-<meta name="description" content="21 Minigolfbahnen über der Stadt aus Menschheit. Meistere Schanzen, Tunnel und Bandenschläge. Allein, zu viert am Bildschirm oder im Online-Duell.">
+<meta name="description" content="30 Minigolfbahnen über der Stadt aus Menschheit. Meistere Schanzen, Tunnel und Bandenschläge. Allein, zu viert am Bildschirm oder im Online-Duell.">
 <meta property="og:image" content="https://abannews.com/assets/minigolf/dorfplatz.webp">
 <link rel="canonical" href="https://abannews.com/minigolf">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/minigolf/stil.css?v=6">
+<link rel="stylesheet" href="/assets/minigolf/stil.css?v=7">
 <link rel="preload" as="image" href="/assets/minigolf/simulation.webp">
 <script defer src="/js/vendor/three.min.js"></script>
-<script type="module" src="/js/minigolf/start.mjs?v=10"></script>
+<script type="module" src="/js/minigolf/start.mjs?v=11"></script>
 </head>
 <body>
 <main id="spiel" class="start" inert>
- <div role="group" id="feld" aria-label="Minigolfbahn. Zum Schlagen nach hinten ziehen und loslassen."><canvas></canvas><canvas></canvas></div>
+ <div role="group" id="feld" aria-label="Minigolfbahn. Seitwärts wischen zum Zielen. Zum Schlagen nach unten ziehen und loslassen."><canvas></canvas><canvas></canvas></div>
  <header>
   <a class="rund" href="/spiele.html" aria-label="Alle Spiele">‹</a>
   <div id="logos">aban <em>Arcade</em></div>
   <div id="bahn" hidden><small></small><strong></strong></div>
+  <button type="button" class="rund" id="kamera" aria-label="Kamera wählen" aria-controls="sicht" aria-expanded="false" hidden>
+   <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>
+  </button>
   <button type="button" class="rund" id="ton" aria-label="Ton" aria-pressed="true">♫</button>
   <button type="button" class="rund" id="hilfe" aria-label="Spielmenü" aria-haspopup="dialog">☰</button>
  </header>
@@ -32,17 +35,17 @@
   <form method="dialog"><button class="gold">Zurück</button></form>
  </dialog>
  <div id="sicht" role="group" aria-label="Kamera" hidden>
-  <button type="button" data-blick="stadt" aria-pressed="true">Stadt</button>
+  <button type="button" data-blick="stadt" aria-pressed="true">Übersicht</button>
   <button type="button" data-blick="person" aria-pressed="false">Person</button>
   <button type="button" data-blick="ego" aria-pressed="false">Ego</button>
  </div>
  <div id="zugbild" hidden aria-hidden="true"><i></i><span></span></div>
  <div id="start">
-  <div id="titel"><span>✦ &nbsp; 21 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
+  <div id="titel"><span>✦ &nbsp; 30 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
   <div id="auswahl" class="glas">
    <button type="button" id="online" class="gold">Online-Duell <span>↗</span></button>
    <div class="paar"><button type="button" id="solo">Allein spielen</button><button type="button" id="lokal">2–4 am Gerät</button></div>
-   <button type="button" id="kurz">Gipfelcup · 3 Bahnen</button>
+   <div class="paar"><button type="button" id="insel">Tropen · 9</button><button type="button" id="kurz">Gipfelcup · 3</button></div>
    <p id="rekord">Stadttour &nbsp; · &nbsp; Par 56</p>
   </div>
  </div>
@@ -51,11 +54,10 @@
   <div id="info" role="status" hidden></div>
   <div id="pult" class="glas">
    <div class="zeile"><strong id="zug"></strong><button type="button" id="karte" aria-haspopup="dialog">Wertung</button></div>
-   <button type="button" hidden id="duocup">Gipfelcup · gleichzeitig</button>
+   <div id="kurse" hidden><button id="duotropen">Tropen · 9</button><button id="duocup">Gipfelcup · 3</button></div>
    <div id="tipp"></div>
    <fieldset id="steuerung"><legend>Schlag einstellen</legend>
-    <div class="zeile"><button type="button" id="links" aria-label="Fein nach links">‹</button><button type="button" id="rechts" aria-label="Fein nach rechts">›</button><button type="button" id="spin">Drall</button></div>
-    <button type="button" id="los" aria-label="Ball nach oben ziehen und loslassen. Mit Pfeiltasten dosieren und mit Leertaste schlagen."><i></i><span>Ziehen</span></button>
+    <output id="los">↔ Zielen · ↓ Aufziehen</output><button type="button" id="spin">Drall</button>
    </fieldset>
   </div>
  </section>

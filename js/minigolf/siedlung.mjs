@@ -207,6 +207,7 @@ export function siedlung(werkzeug){
  }
  let thema;
  return function leben(t,platz){
+  g.visible=!platz.tropen;if(!g.visible)return;
   const n=platz.cup?platz.nr:-1;
   if(n!==thema){
    thema=n;feuer.visible=n<1;

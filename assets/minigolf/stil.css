@@ -91,7 +91,6 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 .aktiv #karte{background:#e2ede2;color:#124b43;border-color:#c9ddce}
 .aktiv #zug{color:#105b50}
 #stadtblick[aria-pressed=true]::before{color:#128165}
-#pult #links,#pult #rechts{font:700 23px/1 system-ui}
 @media(max-height:670px) and (orientation:portrait){#sicht:not([hidden]){top:calc(var(--oben) + 87px)}.raum .aktiv #feld{bottom:56px}}
 
 #hilfe{font:700 21px/1 system-ui}
@@ -136,36 +135,22 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
  .aktiv #sicht button{min-height:34px}
 }
 
-/* Aufziehen am Ball. Die freie Bahn bleibt zum Zielen verfügbar. */
+/* Kraftanzeige am Ball und mobiles Bedienfeld. */
 #pult{padding:10px 122px 13px 14px;min-height:138px;color:#fffbed;
  background:repeating-linear-gradient(118deg,#ffffff03 0 1px,transparent 1px 5px),linear-gradient(125deg,#17594b,#092e2c 78%);
  border:1px solid #fff4c882;box-shadow:0 3px 14px #06231e55,inset 0 0 0 4px #082e293b}
 #pult #zug{color:#fff7dd}
 #pult #karte{min-height:36px;background:#062d2c80;color:#ffe39d;border:1px solid #ffd88660;font-size:13px}
 #pult #tipp{color:#c5e2d6;margin:2px 0 7px;font-size:13px}
-#pult #steuerung .zeile{height:auto;margin:0;gap:6px}
 #steuerung #spin{flex:1;white-space:nowrap}
-#pult #steuerung .zeile button{background:#266357;border:1px solid #ffffff2b;color:white;box-shadow:0 2px #051e1c;min-height:44px}
-#pult #los,#zugbild{--grad:0deg;position:absolute;width:102px;height:102px;border-radius:50%;padding:0;
- background:radial-gradient(circle,#123c36 58%,transparent 59%),conic-gradient(from 225deg,#ffce62 var(--grad),#416760 0 270deg,#123c36 0);
- border:3px solid #072c28;box-shadow:0 2px 0 #548379,0 0 0 1px #a69767;touch-action:none;-webkit-touch-callout:none;user-select:none;color:#fff3c6}
-#pult #los{top:50%;right:12px;transform:translateY(-50%);cursor:grab}
-#los i{display:block;position:absolute;width:55%;height:55%;left:22.5%;top:13%;border-radius:50%;
- background:radial-gradient(circle at 30% 22%,#fff9,transparent 63%,#1e4b5277 96%),radial-gradient(circle,#7d949a80 15%,transparent 45%) 0 0/6px 6px,radial-gradient(circle,#7d949a80 15%,transparent 45%) 3px 3px/6px 6px,#fffcf0;box-shadow:0 5px 5px #001e1bcc,inset -3px -5px 6px #3653524d}
-#los i:after{content:'⌃';display:grid;place-items:center;height:100%;font:bold 27px/1 system-ui;color:#164d44;padding-top:4px}
-#los:active i{transform:translateY(-4px)}
-#los span,#zugbild span{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font:800 13px/1.3 Baloo,sans-serif;white-space:nowrap}
+#zugbild{--grad:0deg;position:absolute;pointer-events:none;color:#fff3c6}
+#zugbild span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 #zugbild{z-index:6;pointer-events:none;transform:translate(-50%,-50%);background:none;box-shadow:none;border:0;width:90px;height:90px}
 #zugbild i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 225deg,#9effd8,#ffdb62 155deg,#ff7834 270deg,transparent 270deg);mask:radial-gradient(transparent 52%,black 54% 64%,transparent 66%) intersect,conic-gradient(from 225deg,black var(--grad),transparent 0)}
 #zugbild:before{content:'';position:absolute;inset:2px;border:10px solid #092e2de8;border-radius:50%}
 #zugbild span{bottom:-9px;background:#092e2d;color:#ffe298;padding:2px 10px;border-radius:16px;font-size:17px}
 @media(max-width:365px),(orientation:landscape) and (max-height:640px){
  #pult{padding:7px 97px 10px 9px;min-height:120px}
- #pult #los{width:84px;height:84px;right:7px}
- #los span{font-size:11px}
- #pult #steuerung .zeile{gap:4px}
- #pult #steuerung .zeile button{min-width:38px;padding-inline:3px;font-size:13px}
- #pult #steuerung .zeile #links,#pult #steuerung .zeile #rechts{font-size:21px}
  #pult #karte{font-size:12px;padding-inline:5px}
  #pult #tipp{font-size:12px}
 }
@@ -183,5 +168,17 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 #auswahl #kurz,#pult #duocup{color:#ffe9ab;background:#103c38;border:1px solid #e5c37188;width:100%;font-weight:750}
 #pult #duocup{padding:4px 3px;min-height:32px;font-size:13px;margin:3px 0 6px}
 #auswahl #kurz{min-height:40px}
-#pult #los:active{box-shadow:0 0 0 4px #ffde8277,0 0 25px #ffca6877}
 @media(max-height:660px){#auswahl #rekord{display:none}}
+#auswahl #insel,#kurse button{background:#05756c;color:#fff5cb;border:1px solid #98ead6;font-weight:850}
+#auswahl #insel{background:linear-gradient(125deg,#03796d,#06615b);min-height:40px}
+#pult{padding:9px 14px 11px;min-height:0}
+#kurse:not([hidden]){display:flex;gap:6px;margin:4px 0}
+#pult #kurse button{min-height:38px;margin:0;width:50%;font-size:14px;padding:3px}
+#pult #steuerung{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:0}
+#pult #los{position:static;inset:auto;transform:none;border-radius:0;box-shadow:none;background:none;border:0;width:auto;height:auto;font:800 15px/1.25 Baloo,system-ui;cursor:default}
+#pult #spin{flex:none;padding:6px 12px;min-height:39px;font-size:14px}
+#pult #tipp{margin:1px 0}
+#zugbild{background:none}
+@media(max-height:500px){#pult{padding:5px 8px}#pult #los{font-size:12px}#pult #spin{padding:3px 5px}}
+
+@media(max-width:375px){.aktiv header{gap:4px;left:6px;right:6px}.aktiv header .rund{width:39px;height:41px;min-height:41px}.aktiv #bahn{padding:5px 6px}.aktiv #bahn strong{font-size:13px}.aktiv #bahn small{font-size:10px}}
