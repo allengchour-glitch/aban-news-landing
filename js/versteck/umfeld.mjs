@@ -188,8 +188,94 @@ function sockel(n,plan){
   return fertig();
 }
 
+// Flugbahn außerhalb der Spielfläche. Die Silhouette bleibt auch auf kleinen Displays lesbar.
+function flug(n,r,gruppe){
+  const {b,o,u,k,fertig}=werkbank(),farbe=farben[n];
+  const vogel=[0,7,9,12].includes(n),drache=n===11;
+  const fluegel=[];
+  if(vogel||drache){
+    const haut=drache?0x6240aa:n===9?0xe34a31:creme;
+    for(let j=0;j<(drache?1:3);j++){
+      const x=j?-1.48*j:0,z=j===1?1.4:j===2?-1.4:0,y=j*.29;
+      o(haut,x,y,z,1.14,.55,.49);
+      o(haut,x+.42,y+.21,z,.52);
+      o(messing,x+.74,y+.18,z,.35,.16,.22);
+      for(const d of [-1,1]){
+        o(tief,x+.51,y+.27,z+d*.207,.083);
+        if(drache){
+          k(messing,x+.29,y+.54,d*.144,.12,.58,.13,.43);
+          b(minze,x+.38,y+.08,d*.204,.24,.068,.067);
+        }
+        const w=werkbank();
+        const c=drache?0xb378f9:n===9?0x28bade:0xf5f8fe;
+        w.o(c,.01,0,d*.48,.66,.15,1.16,0,d*.15);
+        for(let i=0;i<4;i++)
+          w.o(drache?i%2?minze:0x805be0:n===9?blau:0x415570,-.17-i*.133,-i*.038,d*(1.01+.135*i),.42,.104,.71,0,-d*.52);
+        const fluegelteil=w.fertig();
+        fluegelteil.position.set(x,y+.07,z);fluegelteil.userData.seite=d;fluegel.push(fluegelteil);
+      }
+    }
+    if(drache)for(let i=0;i<10;i++){
+      const x=-.38-i*.21,y=.14*Math.sin(i*.7)-.1;
+      o(haut,x,y,0,.44,.43-.03*i,.44-.031*i);
+      k(minze,x,y+.24-i*.012,0,.185,.24,.15,.42);
+    }
+  }else if(n===2||n===8){
+    // Verkehrsflugzeug oder orbitaler Forschungsgleiter
+    const mars=n===8;
+    o(creme,0,0,0,5.6,1.02,1.04);
+    o(blau,2.05,.13,0,1.04,.45,.71);
+    for(const d of [-1,1]){
+      b(mars?blau:eis,-.42,0,d*1.64,1.03,.12,3.12,0,-d*.4);
+      b(farbe,-1.98,.22,d*.69,.62,.12,1.46,0,-d*.45);
+      b(farbe,-1.02,.16,d*3.01,1,.4,.12);
+      o(mars?minze:blau,.15,-.22,d*1.33,1.34,.52,.5);
+      for(let j=-4;j<=4;j++)o(blau,j*.34,.14,d*(.503-.0048*j*j),.13,.15,.1);
+    }
+    b(farbe,-2.05,.6,0,.75,1.38,.14,.49);
+    if(mars)for(const d of [-1,1])o(minze,-1.2,-.22,d*1.33,1.62,.22,.22);
+  }else if(n===4||n===5){
+    // Passagierluftschiff mit umlaufender Fensterreihe und Heckflossen
+    o(creme,0,0,0,6.6,2.56,2.49);
+    for(const d of [-1,1]){
+      o(farbe,0,.07,d*.95,4.45,.78,.66);
+      b(blau,-2.47,0,d*.83,1.31,.13,1.34,0,-d*.32);
+      for(let j=-3;j<=3;j++)b(0xffdb83,j*.31,-1.26,d*.33,.214,.26,.05);
+      b(farbe,-2.44,d*.85,0,1.12,1.43,.13,d*.42);
+    }
+    b(tief,0,-1.26,0,2.27,.62,.64);
+    b(messing,0,-1.57,0,2.4,.11,.71);
+  }else{
+    // Stoffbahnen, Brenner und Weidenkorb
+    const bunt=n===10?minze:n===3?blatt:n===6?0xa62521:0x9056cf;
+    for(let j=0;j<12;j++){
+      const a=j*pi/6;
+      o(j%2?farbe:j%4?creme:bunt,.91*Math.cos(a),.5,.91*Math.sin(a),1.34,3.69,1.15,0,-a);
+    }
+    u(bunt,0,-1,0,1.43,.46,1.43);
+    for(const d of [-1,1])for(const e of [-1,1])b(holz,d*.46,-1.78,e*.46,.046,1.34,.046);
+    o(0xffd55f,0,-1.63,0,.29,.65,.29);
+    b(holz,0,-2.47,0,1,.71,1);
+    b(messing,0,-2.17,0,1.11,.15,1.11);
+  }
+  const modell=fertig();
+  for(const w of fluegel)modell.add(w);
+  gruppe.add(modell);
+  const radius=r*1.43+2.8,tempo=n===2?.19:vogel?.118:drache?.086:.054;
+  return (t,verdeckt)=>{
+    const a=(t-5)*tempo+.21;
+    const x=Math.sin(a),z=-Math.cos(a);
+    modell.visible=!verdeckt[Math.abs(x)>Math.abs(z)?x<0?1:3:z<0?0:2];
+    modell.position.set(radius*x,(vogel?8.6:10.4)+.61*Math.sin(t*.83),radius*z);
+    modell.rotation.set(.09*Math.sin(t),-a,.073*Math.cos(t*.85),"YXZ");
+    modell.scale.setScalar(drache?1.65:vogel?.83:1);
+    for(const w of fluegel)w.rotation.x=w.userData.seite*(.59*Math.sin(t*(drache?3.6:6)+w.position.x)-.15);
+  };
+}
+
 export function umfeld(szene,n,r,plan){
   const gruppe=new T.Group(),seiten=[],pos=[],rgb=[],art=[];
+  const fliegen=flug(n,r,gruppe);
   function punkt(x,y,z,c,typ){
     pos.push(x,y,z);
     const f=new T.Color(c);rgb.push(f.r,f.g,f.b);art.push(typ);
@@ -267,6 +353,7 @@ export function umfeld(szene,n,r,plan){
     zeichnen(verdeckt,winkel,t,hoehe,og){
       gruppe.visible=og===0||n===4&&og===1;
       gruppe.rotation.y=winkel;
+      fliegen(t,verdeckt);
       for(let i=0;i<4;i++){
         seiten[i].visible=!verdeckt[i];
         material.uniforms.sicht.value.setComponent(i,verdeckt[i]?0:1);
@@ -276,7 +363,7 @@ export function umfeld(szene,n,r,plan){
     },
     entfernen(){
       szene.remove(gruppe);
-      for(const o of gruppe.children){o.geometry.dispose();o.material.dispose()}
+      gruppe.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}});
     }
   };
 }

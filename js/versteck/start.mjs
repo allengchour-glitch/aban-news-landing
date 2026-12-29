@@ -1,12 +1,12 @@
-import {stock,raum} from "./stockwerke.mjs?v=22";
+import {stock,raum} from "./stockwerke.mjs?v=23";
 import {ebene,etage} from "./hotel.mjs?v=20";
 import {absprung,amLift} from "./flucht.mjs?v=20";
-import {lernweg} from "./einstieg.mjs?v=22";
+import {lernweg} from "./einstieg.mjs?v=23";
 import {lauf} from "./etagen.mjs?v=14";
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=22";
-import { plaetze, etagenzug } from "./tarnung.mjs?v=22";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=23";
+import { plaetze, etagenzug } from "./tarnung.mjs?v=23";
 import {reise,kostuem} from "./viertel.mjs?v=13";
-import {farbweg} from "./kulisse.mjs?v=22";
+import {farbweg} from "./kulisse.mjs?v=23";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=20";
 import { wechsel } from "./wechsel.mjs";
@@ -25,8 +25,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=22";
-import { grafik } from "./bild.mjs?v=22";
+} from "./runde.mjs?v=23";
+import { grafik } from "./bild.mjs?v=23";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -540,7 +540,7 @@ function auswahl(solo = false) {
   panorama.append(etage);
   function zeigeEtage(i){
     const zusatz=ansicht?"-"+ansicht:"";
-    panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+zusatz+".webp?v="+(i===4?20:22)+")");
+    panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+zusatz+".webp?v="+(i===4?20:23)+")");
     etage.hidden=i===4;
     etage.textContent=["EG","OG","UG"][ansicht]+" · "+stock(i,ansicht).name+" ›";
     etage.setAttribute("aria-label","Etagenvorschau wechseln, aktuell "+etage.textContent.slice(0,-2));

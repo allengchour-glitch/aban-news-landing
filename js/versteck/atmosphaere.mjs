@@ -1,4 +1,4 @@
-import {stock} from "./stockwerke.mjs?v=22";
+import {stock} from "./stockwerke.mjs?v=23";
 import {schild} from "./werft.mjs?v=8";
 const pi=Math.PI,dunkel=0x192539,hell=0xfff5d8,bronze=0xc78d57;
 const hex=c=>"#"+c.toString(16).padStart(6,"0");

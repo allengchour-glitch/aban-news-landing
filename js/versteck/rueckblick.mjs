@@ -1,10 +1,10 @@
-import {stock,raum} from "./stockwerke.mjs?v=22";
+import {stock,raum} from "./stockwerke.mjs?v=23";
 import {ebene,etage} from "./hotel.mjs?v=20";
 // Lokale Momentaufnahmen, nur im Ergebnis zugänglich. Keine Chat- oder Profildaten.
 import { reise } from "./viertel.mjs?v=10";
-import { farbweg } from "./kulisse.mjs?v=22";
+import { farbweg } from "./kulisse.mjs?v=23";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
-import { karte, dinge, hafen, garten } from "./runde.mjs?v=22";
+import { karte, dinge, hafen, garten } from "./runde.mjs?v=23";
 let bilder=[], runde;
 export function aufzeichnen(s){
   const key=[s.nr,s.planNr,s.welt].join("/");

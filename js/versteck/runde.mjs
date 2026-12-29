@@ -1,4 +1,4 @@
-import {grundriss,liftort} from "./stockwerke.mjs?v=22";
+import {grundriss,liftort} from "./stockwerke.mjs?v=23";
 import {hotelplan,ebene} from "./hotel.mjs?v=20";
 import {sprungStart,fliegen,durchgaenge,amLift} from "./flucht.mjs?v=20";
 import {gleich,lauf,stufe,eintritt,hoehe} from "./etagen.mjs?v=14";

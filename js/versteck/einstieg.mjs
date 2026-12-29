@@ -1,5 +1,5 @@
 import {lauf,eintritt} from "./etagen.mjs?v=14";
-import {abstand} from "./runde.mjs?v=22";
+import {abstand} from "./runde.mjs?v=23";
 
 // Nur das lokale Training kennt die Verstecke der Computergegner.
 // Auf der Treppe gehören die ersten beiden Stufenfelder zum EG.

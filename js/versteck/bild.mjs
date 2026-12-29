@@ -1,7 +1,7 @@
-import {sammelstueck} from "./sammlung.mjs?v=22";
-import {innenwand,horizont} from "./atmosphaere.mjs?v=22";
-import {stock as stockdaten} from "./stockwerke.mjs?v=22";
-import {umfeld} from "./umfeld.mjs?v=22";
+import {sammelstueck} from "./sammlung.mjs?v=23";
+import {innenwand,horizont} from "./atmosphaere.mjs?v=23";
+import {stock as stockdaten} from "./stockwerke.mjs?v=23";
+import {umfeld} from "./umfeld.mjs?v=23";
 import {einzelstueck} from "./werkstatt.mjs?v=20";
 import {ebene} from "./hotel.mjs?v=20";
 import {inventar,hotelwand,hoteldekor} from "./hotelbau.mjs?v=20";
@@ -10,12 +10,12 @@ import {lauf,stufe as treppenstand,hoehe as geschosshoehe,gleich} from "./etagen
 import {fundstueck} from "./fundstuecke.mjs?v=13";
 import {reise,architektur,kostuem} from "./viertel.mjs?v=13";
 import {requisit} from "./requisiten.mjs?v=20";
-import {kulisse,panorama,nacht} from "./kulisse.mjs?v=22";
+import {kulisse,panorama,nacht} from "./kulisse.mjs?v=23";
 import { bezirke, schild, kueste } from "./werft.mjs?v=8";
-import { garderobe, vorschau } from "./masken.mjs?v=22";
-import { pflaster } from "./landschaft.mjs?v=22";
+import { garderobe, vorschau } from "./masken.mjs?v=23";
+import { pflaster } from "./landschaft.mjs?v=23";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=22";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=23";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -1461,7 +1461,8 @@ export function grafik(canvas,klang) {
     const hub=aufgang && sperren.oben ? geschosshoehe*(treppenstand(folgt)-og) : 0;
 
     tueren?.bewegen(s,folgt,og,dt,wartet);
-
+    const boden=welt.userData.belag;
+    if(boden.userData.zeit)boden.userData.zeit.value=ruhig.matches?0:t;
     ziel.set(folgt.x, 0, folgt.z);
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
     else focus.lerp(ziel, 1 - Math.exp(-dt * 18));
