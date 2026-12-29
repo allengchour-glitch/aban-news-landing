@@ -4053,3 +4053,15 @@ gid://shopify/Product/15521225572737	ok	UV-Sterilisator mit Akku zum Auflegen au
 gid://shopify/Product/16770755985799	ok	Akku-Munddusche mit Wechselaufsätzen und Etui
 gid://shopify/Product/15509392097665	ok	Nagelfräse mit Akku, Drehregler und Display
 gid://shopify/Product/16742016450951	ok	Faltbare Akku-Laterne mit Holzgriff
+gid://shopify/Product/16733435593095	ok	Akku-Tischlampe in Birnenform mit Stoffschirm, 28 cm
+gid://shopify/Product/16733919641991	ok	Akku-Tischlampe in Kristalloptik, 26 cm hoch
+gid://shopify/Product/15517549166977	ok	Runde Smartwatch mit Pulsmessung und 460-mAh-Akku
+gid://shopify/Product/15451639579009	ok	Kopfband mit Powerbank für VR-Brillen, 5200 mAh
+gid://shopify/Product/15452708569473	ok	Akku-Glätteisen mit wählbarem Ladesockel
+gid://shopify/Product/15453808918913	ok	Velo-Rücklicht mit Bremssensor und Akku
+gid://shopify/Product/15503241380225	ok	Tragbarer Smoothie-Mixer mit Akku und Trinkdeckel
+gid://shopify/Product/16603593507207	ok	Akku-Nachttischlampe mit Ketten- oder Säulenfuss
+gid://shopify/Product/15454108418433	ok	Velolampe für den Lenker mit 2600-mAh-Akku
+gid://shopify/Product/15455657591169	ok	Akku-Grasschere und Strauchschere 2-in-1, 7.2 V
+gid://shopify/Product/15506809848193	ok	Drohnenkoffer für DJI Flip mit Schaumstoffeinlage
+gid://shopify/Product/15450837090689	ok	Akku-Staubbläser mit abnehmbarer Düse

@@ -440,3 +440,6 @@ CJLY293344101AZ	2026-12-29	schnitt 3: UNGEEIGNET: nur 0.6 s sauberes Material (<
 CJLY158035186HS	2026-12-29	JURY 6.83: Das Kleid ist gross erkennbar, wirkt aber durch die Schaufensterpuppe, den einfachen Raum und die mässige Videoqualität 
 CJLY255900901AZ	2026-12-29	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 CJLY255786901AZ	2026-12-29	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Textzeilen in 43% der Bilder ohne lesbares Latein (Verdacht chinesische/fremde Schrift — OCR liest Szenentext nicht))
+CJLY275701701AZ	2026-12-29	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+CJLY189991701AZ	2026-12-29	schnitt 3: UNGEEIGNET: nur 1.0 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+CJLY197756601AZ	2026-12-29	schnitt 3: UNGEEIGNET: nur 0.9 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
