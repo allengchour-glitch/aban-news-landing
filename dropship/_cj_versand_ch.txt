@@ -4066,3 +4066,9 @@ gid://shopify/Product/15455657591169	ok	Akku-Grasschere und Strauchschere 2-in-1
 gid://shopify/Product/15506809848193	ok	Drohnenkoffer für DJI Flip mit Schaumstoffeinlage
 gid://shopify/Product/15450837090689	ok	Akku-Staubbläser mit abnehmbarer Düse
 gid://shopify/Product/15450855047553	ok	Nackenmassagegerät mit Akku, Wärme und Knetköpfen in Handform
+gid://shopify/Product/16734482039175	ok	Tischlampe Hase mit Touch-Dimmer und Akku
+gid://shopify/Product/15447563272577	nicht-versendbar	Mini-Drohne mit 360°-Flip und Propellerschutz
+gid://shopify/Product/15524886086017	ok	Mini-Mixer mit Akku und 4 Klingen, 350 ml
+gid://shopify/Product/15525498913153	ok	Mini-Mixer mit Akku und Anzeige, 460 ml
+gid://shopify/Product/16613799068039	ok	Akku-Handstaubsauger mit Saug- und Blasfunktion
+gid://shopify/Product/16732273738119	nicht-versendbar	Akku-Tischlampe mit Dreibein aus Holz, 27 cm hoch

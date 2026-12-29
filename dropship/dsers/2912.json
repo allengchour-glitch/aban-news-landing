@@ -1,0 +1,72 @@
+{
+ "16853810905479": {
+  "kategorie": "hg-1-15",
+  "handle": "automatischer-seifenspender-wand-500-ml",
+  "preis": 30.9,
+  "kanaele": true
+ },
+ "16853810971015": {
+  "felder_weg": [
+   "Color"
+  ],
+  "kategorie": "hg-13-9-1",
+  "handle": "led-lichtleiste-bewegungsmelder-schrank-kueche",
+  "kanaele": true
+ },
+ "16853811003783": {
+  "kategorie": "hg-13-10",
+  "handle": "led-nachtlicht-bewegungsmelder-akku-quadratisch",
+  "kanaele": true
+ },
+ "16853811036551": {
+  "felder_weg": [
+   "Emitting Color",
+   "Wattage|Ships From"
+  ],
+  "kategorie": "hg-13-10-2",
+  "handle": "sonnenuntergangslampe-16-farben-fernbedienung",
+  "kanaele": true
+ },
+ "16853811069319": {
+  "felder_weg": [
+   "Emitting Color",
+   "Plug Type"
+  ],
+  "kategorie": "hg-13-10-2",
+  "handle": "sternenprojektor-13-motivscheiben-360-grad",
+  "kanaele": true
+ },
+ "16853811102087": {
+  "felder_weg": [
+   "Color"
+  ],
+  "kategorie": "hg-11-7-32",
+  "handle": "elektrischer-milchaufschaeumer-3-in-1-akku",
+  "kanaele": true
+ },
+ "16853811134855": {
+  "felder_weg": [
+   "Color"
+  ],
+  "kategorie": "hg-10-9-6",
+  "handle": "elektrischer-fusselrasierer-akku",
+  "kanaele": true
+ },
+ "16853811167623": {
+  "felder_weg": [
+   "Color"
+  ],
+  "kategorie": "hg-1-15",
+  "handle": "schaumseifenspender-beruehrungslos-akku",
+  "kanaele": true
+ },
+ "16853841707399": {
+  "felder_weg": [
+   "Emitting Color",
+   "Body Color",
+   "Ships From|Battery Type"
+  ],
+  "kategorie": "ha-15-16-1-1",
+  "kanaele": true
+ }
+}
