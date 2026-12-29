@@ -4072,3 +4072,4 @@ gid://shopify/Product/15524886086017	ok	Mini-Mixer mit Akku und 4 Klingen, 350 m
 gid://shopify/Product/15525498913153	ok	Mini-Mixer mit Akku und Anzeige, 460 ml
 gid://shopify/Product/16613799068039	ok	Akku-Handstaubsauger mit Saug- und Blasfunktion
 gid://shopify/Product/16732273738119	nicht-versendbar	Akku-Tischlampe mit Dreibein aus Holz, 27 cm hoch
+gid://shopify/Product/16775892042119	ok	Futternapf mit automatischem Deckel und Akku
