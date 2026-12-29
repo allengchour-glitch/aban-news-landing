@@ -67,7 +67,7 @@ export function requisit(n,id,stil,formen) {
       rollen();b(c,0,.61,0,.73,.94,.56);for(const d of paar)b(dunkel,d*.17,1.12,0,.05,.69,.06);
       b(f,0,1.45,0,.43,.08,.09);b(f,0,.54,.28,.56,.41,.07);break;
     case "Flugkiste":
-      kiste(0x648399,.78);for(const d of paar)b(c,d*.27,.4,0,.1,.91,.78);b(weiss,0,.42,.36,.24,.2,.04);break;
+      kiste(0x648399,.78);for(const d of paar)b(c,d*.27,.43,0,.1,.86,.78);b(weiss,0,.42,.36,.24,.2,.04);break;
     case "Radar":
       basis(dunkel);mast(.9,blau);u(f,0,.94,0,.92,.17,.92,0,1.08);o(c,0,1.05,.29,.18);break;
     case "Lotsenlicht":
@@ -85,7 +85,7 @@ export function requisit(n,id,stil,formen) {
     case "Blumenkübel":
       rad(holz,0,.32,0,.7,.64);deckel(f,.61,.79);kugeln(gruen,.79);kreis(6,.23,(x,z,i)=>o(i%2?rot:c,x,1+i*.04,z,.27));break;
     case "Honigtopf":
-      rundung(.42,gold);deckel(c,.81,.61);b(f,0,.42,.377,.42,.22,.04);break;
+      basis(holz,.52);rundung(.42,gold);deckel(c,.81,.61);b(f,0,.42,.377,.42,.22,.04);break;
     case "Gepäckwagen":
       rollen();b(gold,0,.23,0,.86,.11,.66);for(const d of paar)b(gold,d*.4,.81,0,.05,1.16,.06);r(gold,0,1.36,0,.85,.43);
       for(let i=0;i<3;i++)b(i%2?c:holz,0,.41+i*.27,0,.72-i*.08,.26,.52);break;
@@ -192,7 +192,7 @@ export function requisit(n,id,stil,formen) {
     case "Laterne":
       basis(dunkel);mast(.92);deckel(holz,.86,.66);o(gold,0,1.13,0,.54,.64,.54);k(c,0,1.57,0,.87,.37,.87);break;
     case "Kessel":
-      rundung(.51,dunkel);deckel(c,.87,.64);for(const d of paar){r(gold,d*.37,.66,0,.24);o(c,d*.14,1.12+d*.1,0,.15)}break;
+      kreis(3,.176,(x,z)=>rad(holz,x,.148,z,.105,.296));rundung(.51,dunkel);deckel(c,.87,.64);for(const d of paar){r(gold,d*.37,.66,0,.24);o(c,d*.14,1.12+d*.1,0,.15)}break;
     default: throw Error("Unbekanntes Modell: "+name);
   }
   return g;
