@@ -88,4 +88,33 @@ t(!reich.schritte.some((s) => s.art === 'start' || s.art === 'voll') && reich.sc
 // 12. Monatsnamen lokal, ohne UTC-Versatz (Fund 12), leerer Start (Fund 6)
 t(K.monatName('2026-10', 1) === 'November 2026' && K.monatName('2026-10-31', 4) === 'Februar 2027' && K.monatName('2026-01', 0) === 'Januar 2026', 'Monatsnamen korrekt');
 t(/20\d\d$/.test(K.monatName('', 0)) && !K.monatName('', 0).includes('2001'), 'leerer Startmonat → aktueller Monat');
+// 13. Nach der Start-Reserve zählt die Restschuld zu Beginn der Extra-Zahlungen.
+const basis = { einnahmen: [{ betrag: 4000 }], ausgaben: [{ betrag: 3000, gruppe: 'bedarf' }] };
+const mix = K.plan({ budget: basis, schulden: [
+  { name: 'Kurz', betrag: 200, zins: 12, rate: 150 },
+  { name: 'Lang', betrag: 5000, zins: 4, rate: 250 }
+] }, dep);
+const tilgung = mix.schritte.find(s => s.art === 'schulden');
+t(mix.reihenfolge.join(',') === 'Lang' && tilgung.von === 6 && tilgung.proMonat === 1000 && mix.schuldenfrei === 9,
+  'Lawine: getilgter Kredit entfällt, seine Rate rollt genau einmal weiter');
+const ball = K.plan({ budget: basis, methode: 'schneeball', schulden: [
+  { name: 'A', betrag: 1000, rate: 50 }, { name: 'B', betrag: 1300, rate: 200 }
+] }, dep);
+t(ball.reihenfolge.join(',') === 'B,A', 'Schneeball nach vier Raten: 500 vor 800');
+
+// 14. Nach der letzten Rate steht auch während des Reserveaufbaus das ganze Budget bereit.
+for (const rate of [900, 999, 1000]) {
+  const kurz = K.plan({ budget: basis, schulden: [{ betrag: rate, rate }] }, dep);
+  t(kurz.schuldenfrei === 1 && kurz.schritte.find(s => s.art === 'start').bis === 4 &&
+    kurz.ziel === 10 && kurz.danachFrei === 1000 && !kurz.schritte.some(s => s.art === 'schulden'),
+    'Nach einer Rate von ' + rate + ' ist die volle Reserve in Monat 10 erreicht');
+}
+const teil = K.plan({ budget: { ...basis, reserve: 2600 }, schulden: [{ betrag: 2400, rate: 900 }] }, dep);
+t(teil.schritte.find(s => s.art === 'start').bis === 3 && teil.ziel === 9,
+  'Letzte Rate während des Sparens: 300 Rest gehen sofort in die Reserve');
+const extra = K.plan({ budget: { ...basis, reserve: 3200 }, schulden: [{ betrag: 3100, rate: 100 }] }, dep);
+t(extra.schuldenfrei === 4 && extra.ziel === 9, 'Auch nach der letzten Extra-Zahlung bleiben 900 zum Sparen');
+const langsam = K.plan({ budget: { ...basis, ausgaben: [{ betrag: 3998 }] }, schulden: [{ betrag: 1, rate: 1 }] }, dep);
+t(langsam.zuLang && langsam.schuldenfrei === 1 && langsam.ziel == null,
+  'Über 50 Jahre bis zur Reserve, aber schuldenfrei im ersten Monat');
 process.exit(ok ? 0 : 1);
