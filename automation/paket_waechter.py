@@ -23,7 +23,16 @@ SEIT 01.12.2026 (Verbesserungsrunde «weiter verb. alles mögliche», gemessen a
     vorher einen CJ-Dispute-Entwurf für ein Paket, das nie bei CJ war.
   · BEARBEITET: steht in der Shopify-Bestellnotiz «… Bis ca. 08.12. …» (Kunde gefragt, Frist gesetzt), zeigt die Ampel die Sendung bis
     dahin als Info («PAKET bearbeitet: …») statt als ⚠️ und die Handy-Meldung bleibt aus. Danach wird sie wieder ein Alarm.
-  · «[zugestellt]» in der Bestellnotiz = zugestellt (Printful/Lettische Post melden keine Ereignisse).
+  · «[zugestellt]» in der Bestellnotiz = zugestellt.
+SEIT 29.12.2026 (#1033 stand acht Wochen als «FRIST», war aber am 09.11. zugestellt): Nummern der LETTISCHEN POST («LY…LV», Printful) werden
+  direkt bei track.pasts.lv gelesen (HTML, gratis, keine Anmeldung). Shopify und Printful melden für sie wirklich keine Ereignisse, die Post schon.
+  Die Post vergibt Nummern mehrfach (Probe LY000000000LV: Stationen von 2020) → es zählen nur Stationen ab unserem Versand.
+  · NEUE NUMMER: Kommt ein Paket ins Abgangslager zurück, verschickt CJ es still mit einer anderen Nummer (#1067: 23.12.). Der Shop zeigte weiter
+    die tote Nummer. `--messen` vergleicht mit dem CJ-Bestellstand, fragt CJ bei Abweichung frisch und trägt die neue Nummer im Shop ein
+    (ohne Kundenmail; die Bestellstatus-Seite stimmt sofort). Höchstens MAX_NEU je Lauf.
+  · Eine LEERE Antwort löscht keinen bekannten Stand (#1067: «Returned» verschwand am 24.12. und mit ihm der Alarm).
+  · Printful auch ohne Tag: Versanddienst «Printful» an der Sendung (#1070).
+  · Entwürfe liegen nur noch zu offenen Befunden in dropship/paket-waechter/; erledigte räumt die Messung weg.
   · Erstattete/stornierte Bestellungen werden nicht mehr verfolgt (#1017 stand seit 16.09. als FRIST/STILLSTAND in jeder Ampel, obwohl voll erstattet).
 
 MODI:
@@ -33,6 +42,7 @@ MODI:
   python3 automation/paket_waechter.py --selbsttest
 """
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -49,9 +59,18 @@ STILL_TAGE = int(os.environ.get("PAKET_STILL_TAGE", "6"))
 FRIST_WT = int(os.environ.get("PAKET_FRIST_WT", "21"))
 MAX_ABFRAGEN = int(os.environ.get("PAKET_MAX", "12"))
 PRUEF_H = int(os.environ.get("PAKET_PRUEF_H", "12"))
+MAX_NEU = int(os.environ.get("PAKET_MAX_NEU", "3"))
+BESTELLSTAND = os.path.join(REPO, "dropship", "_cj_order_watch_state.json")
+CJ_API = "https://developers.cjdropshipping.com/api2.0/v1/"
+ENTWURF_DATEIEN = ("cj_dispute.txt", "printful_anfrage.txt", "kunde_entwurf.txt")
 ZEIT_SCHLUESSEL = ("acceptTime", "time", "date", "dateTime", "datetime", "createTime", "occurTime", "trackTime", "operateTime", "updateTime",
                    "scanTime", "eventTime", "timestamp", "pickupTime")
 RE_ZEIT = re.compile(r"(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})")
+LV_URL = "https://track.pasts.lv/consignment/tracking?type=pasts&id="   # ohne «language-picker-language»: der Zusatz leitet um und verliert die Nummer
+LV_DA = ("item delivered", "sendung erfolgreich zugestellt")               # Sprache folgt Accept-Language; ohne Kopfzeile kommt Deutsch
+RE_LV_NR = re.compile(r"^[A-Z]{2}\d{9}LV$")
+RE_LV_STATION = re.compile(r'<td class="time">.*?<h4>\s*(\d{1,2}):(\d{2})\s*</h4>.*?<p>\s*(\d{2})\.(\d{2})\.(\d{4})\s*</p>'
+                           r'.*?<td class="status">\s*<h4>(.*?)</h4>', re.S)
 
 
 def jetzt():
@@ -134,10 +153,62 @@ def auswerten(info):
     return (info.get("trackingStatus") or "?"), len(routen), letzte[0], letzte[1]
 
 
+def cj_antwort_eintragen(e, d):
+    """Trägt eine CJ-Antwort ein. Eine leere Antwort löscht nie einen bekannten Stand (24.12., #1067: «Returned» verschwand und mit ihm der Alarm)."""
+    status, n, letzte, text = auswerten(d)
+    if n == 0 and (e.get("stationen") or 0) > 0:
+        e["fehler"] = "leere Antwort, letzter Stand bleibt"
+        return
+    e.update({"status": status, "stationen": n, "letzter_text": text, "quelle": "cj", "fehler": ""})
+    e["letzte_zeit"] = letzte.strftime("%Y-%m-%dT%H:%MZ") if letzte else None
+    if status.lower().startswith("deliver"):
+        e["zugestellt"] = True
+
+
+def neue_nummer(s, bestellstand):
+    """CJ führt für denselben Auftrag eine andere Nummer als der Shop? → diese Nummer, sonst None. Nur ein Verdacht, CJ wird danach frisch gefragt."""
+    if s.get("printful") or s.get("erstattet") or s.get("zugestellt") or s.get("mehrere"):
+        return None                     # mehrere Nummern je Bestellung (Teilsendungen): nicht entscheidbar, welche ersetzt wurde
+    c = bestellstand.get(lx(s["bestellung"])) or {}
+    n = str(c.get("tracking") or "").strip()
+    return n if n and n != s["nr"] and str(c.get("status") or "").upper() in ("SHIPPED", "DELIVERED") else None
+
+
+def lv_auswerten(seite, versandt):
+    """Trackingseite der lettischen Post → (zugestellt, anzahl_stationen, letzte_zeit|None, letzter_text). Nur Stationen ab unserem Versand."""
+    ab = zeit_aus(versandt)
+    ab = ab - dt.timedelta(days=2) if ab else None      # das Etikett kann vor der Versandmeldung an Shopify entstehen
+    st = []
+    for h, mi, t, mo, j, text in RE_LV_STATION.findall(seite or ""):
+        try:
+            z = min(dt.datetime(int(j), int(mo), int(t), int(h), int(mi), tzinfo=dt.timezone.utc), jetzt())
+        except ValueError:
+            continue
+        if ab and z >= ab:                              # ohne Versanddatum ist nicht prüfbar, ob die Nummer schon einmal vergeben war
+            st.append((z, re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()[:80]))
+    if not st:
+        return False, 0, None, ""
+    fertig = [x for x in st if x[1].lower().startswith(LV_DA)]
+    letzte = max(fertig or st, key=lambda x: x[0])
+    return bool(fertig), len(st), letzte[0], letzte[1]
+
+
+def lv_seite(nr):
+    r = urllib.request.Request(LV_URL + nr, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/141.0 Safari/537.36", "Accept-Language": "en"})
+    return lv_gueltig(urllib.request.urlopen(r, timeout=30).read().decode("utf-8", "replace"), nr)
+
+
+def lv_gueltig(seite, nr):
+    """Eine Antwort ohne die gefragte Nummer ist ein Fehler, nie «keine Station» (29.12.: die Umleitung lieferte genau so eine Seite)."""
+    if nr not in seite:
+        raise ValueError("Antwort ohne Sendungsnummer")
+    return seite
+
+
 def befunde(eintrag, heute):
     """Gibt Liste von Befundarten für eine NICHT zugestellte Sendung zurück."""
-    if eintrag.get("zugestellt") or eintrag.get("erstattet"):
-        return []                       # zugestellt, oder die Bestellung ist erstattet/storniert (01.12.2026: #1017 stand seit 16.09. als Alarm in jeder Ampel)
+    if eintrag.get("zugestellt") or eintrag.get("erstattet") or eintrag.get("ersetzt"):
+        return []                       # zugestellt, durch eine neue Nummer ersetzt, oder die Bestellung ist erstattet/storniert (01.12.2026: #1017 stand seit 16.09. als Alarm in jeder Ampel)
     out = []
     if not (eintrag.get("geprueft") or eintrag.get("quelle")):
         return out                      # nie gemessen → «unklar», kein Befund (30.11.: 11 Altsendungen waren sonst Fehlalarm «FRIST»)
@@ -163,9 +234,9 @@ def befunde(eintrag, heute):
 
 
 # ───────── Shopify / CJ ─────────
-def shop(q):
+def shop(q, v=None):
     tok = open("/tmp/cj_shop_token.txt").read().strip()
-    r = urllib.request.Request(f"https://{SHOP}/admin/api/2026-01/graphql.json", data=json.dumps({"query": q}).encode(),
+    r = urllib.request.Request(f"https://{SHOP}/admin/api/2026-01/graphql.json", data=json.dumps({"query": q, "variables": v or {}}).encode(),
                                headers={"X-Shopify-Access-Token": tok, "Content-Type": "application/json"})
     d = json.load(urllib.request.urlopen(r, timeout=30))
     if d.get("errors"):
@@ -175,24 +246,94 @@ def shop(q):
 
 def sendungen(heute):
     seit = (heute - dt.timedelta(days=90)).strftime("%Y-%m-%d")
-    q = ('{orders(first:50,query:"fulfillment_status:shipped AND created_at:>' + seit + '",sortKey:CREATED_AT,reverse:true){nodes{name createdAt note tags '
-         'displayFinancialStatus cancelledAt '
-         'fulfillments{createdAt deliveredAt trackingInfo{number company} events(first:5){nodes{status happenedAt}}}}}}')
+    q = ('query($c:String){orders(first:50,after:$c,query:"fulfillment_status:shipped AND created_at:>' + seit + '",sortKey:CREATED_AT,reverse:true)'
+         '{pageInfo{hasNextPage endCursor} nodes{name createdAt note tags displayFinancialStatus cancelledAt '
+         'fulfillments{id createdAt deliveredAt service{serviceName} trackingInfo{number company} events(first:5){nodes{status happenedAt}}}}}}')
+    bestellungen, c = [], None
+    for _ in range(20):                                 # 29.12.: 45 von höchstens 50 Bestellungen, die älteste wäre bald still herausgefallen
+        r = shop(q, {"c": c})["orders"]
+        bestellungen += r["nodes"]
+        if not r["pageInfo"]["hasNextPage"]:
+            break
+        c = r["pageInfo"]["endCursor"]
     out = []
-    for o in shop(q)["orders"]["nodes"]:
+    for o in bestellungen:
         erstattet = bool(o.get("cancelledAt")) or o.get("displayFinancialStatus") in ("REFUNDED", "VOIDED")   # kein Paket mehr zu verfolgen (#1017)
         printful = any(str(t).lower().startswith("printful") for t in (o.get("tags") or []))
         bis = bearbeitet_bis(o.get("note"), heute)
         note_zugestellt = "[zugestellt]" in (o.get("note") or "").lower()
+        nummern = {t["number"] for f in o["fulfillments"] or [] for t in f["trackingInfo"] or [] if t.get("number")}
         for f in o["fulfillments"] or []:
+            dienst = ((f.get("service") or {}).get("serviceName") or "").lower()
             for t in f["trackingInfo"] or []:
                 if t.get("number"):
                     ev = (f.get("events") or {}).get("nodes") or []
                     out.append({"nr": t["number"], "bestellung": o["name"], "bestellt": o["createdAt"], "versandt": f["createdAt"],
                                 "firma": t.get("company") or "", "zugestellt": bool(f.get("deliveredAt")) or note_zugestellt,
-                                "printful": printful, "bearbeitet_bis": bis, "erstattet": erstattet,
+                                "printful": printful or dienst == "printful", "bearbeitet_bis": bis, "erstattet": erstattet,
+                                "sendung": f["id"], "mehrere": len(nummern) > 1,
                                 "shopify_ereignis": max((e["happenedAt"] for e in ev), default=None)})
     return out
+
+
+def cj_nummer(auftrag, tok, cj):
+    """Aktuelle Sendungsnummer und Versandart des CJ-Auftrags, frisch gefragt: der Bestellstand kann älter sein als der Shop."""
+    j, _ = cj(CJ_API + "shopping/order/list?pageNum=1&pageSize=100", tok)
+    for o in ((j or {}).get("data") or {}).get("list") or []:
+        if o.get("orderNum") == auftrag:
+            d, _ = cj(CJ_API + "shopping/order/getOrderDetail?orderId=" + str(o.get("orderId")), tok)
+            d = (d or {}).get("data") or {}
+            return str(d.get("trackNumber") or "").strip(), d.get("logisticName") or ""
+    return "", ""
+
+
+def nummern_uebernehmen(lst, stand):
+    """Neue CJ-Nummern (Zweitversand nach Rücklauf) in den Shop schreiben, zurücklesen und die alte Nummer im Stand als ersetzt führen."""
+    try:
+        bestellstand = json.load(open(BESTELLSTAND, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return
+    offen = [s for s in lst if neue_nummer(s, bestellstand)][:MAX_NEU]
+    if not offen:
+        return
+    from versand_stillstand import cj, cj_token
+    from cj_fulfill_engine import carrier_name
+    tok = cj_token()
+    for s in offen:
+        neu, art = cj_nummer(lx(s["bestellung"]), tok, cj)
+        if not neu or neu == s["nr"]:
+            continue                                    # CJ bestätigt den Verdacht nicht
+        m = ("mutation($id:ID!,$t:FulfillmentTrackingInput!){fulfillmentTrackingInfoUpdate(fulfillmentId:$id,trackingInfoInput:$t,notifyCustomer:false)"
+             "{fulfillment{trackingInfo{number}} userErrors{field message}}}")
+        firma = carrier_name("", art)
+        try:
+            r = shop(m, {"id": s["sendung"], "t": {"number": neu, "company": firma, "url": f"https://t.17track.net/en#nums={neu}"}})["fulfillmentTrackingInfoUpdate"]
+        except Exception as x:  # noqa: BLE001
+            print(f"PAKET-NUMMER: {s['bestellung']} nicht geschrieben ({type(x).__name__})")
+            continue
+        da = [t.get("number") for t in ((r.get("fulfillment") or {}).get("trackingInfo") or [])]
+        if r.get("userErrors") or da != [neu]:
+            print(f"PAKET-NUMMER: {s['bestellung']} nicht geschrieben ({str(r.get('userErrors'))[:120]})")
+            continue
+        stand.setdefault(s["nr"], {}).update({"bestellung": s["bestellung"], "ersetzt": neu})
+        print(f"PAKET-NUMMER: {s['bestellung']} neue Sendungsnummer übernommen (CJ hat nach einem Rücklauf nochmals verschickt)")
+        s["nr"], s["firma"] = neu, firma
+
+
+def entwuerfe_raeumen(stand, heute):
+    """Entwürfe gibt es nur zu offenen Befunden: ein alter Entwurf zu einem zugestellten Paket würde sonst irgendwann gesendet."""
+    offen = {e.get("bestellung", "").lstrip("#") for e in stand.values() if befunde(e, heute)}
+    if not stand or not os.path.isdir(ENTWURF_DIR):
+        return
+    for name in os.listdir(ENTWURF_DIR):
+        ordner = os.path.join(ENTWURF_DIR, name)
+        if not name.isdigit() or name in offen or not os.path.isdir(ordner):
+            continue
+        for datei in ENTWURF_DATEIEN:
+            if os.path.exists(os.path.join(ordner, datei)):
+                os.remove(os.path.join(ordner, datei))
+        if not os.listdir(ordner):
+            os.rmdir(ordner)
 
 
 def messen():
@@ -204,6 +345,7 @@ def messen():
         print(f"PAKET: unklar (Shopify: {str(e)[:80]})")
         return 0
     from versand_stillstand import cj, cj_token
+    nummern_uebernehmen(lst, stand)
     tok = None
     n_abfr = 0
     lst.sort(key=lambda s: (bool(stand.get(s["nr"], {}).get("geprueft")), stand.get(s["nr"], {}).get("geprueft") or ""))
@@ -220,6 +362,18 @@ def messen():
             continue
         if s.get("printful"):                           # Printful (LPS u. a.): CJ kennt die Nummer nicht — kein CJ-Aufruf, die Frist zählt ab Bestelldatum
             e["quelle"] = "printful"
+            alt = zeit_aus(e.get("geprueft")) if e.get("lv_gelesen") else None
+            if RE_LV_NR.match(s["nr"]) and not (alt and (heute - alt).total_seconds() < PRUEF_H * 3600):
+                try:
+                    fertig, n, letzte, text = lv_auswerten(lv_seite(s["nr"]), s["versandt"])
+                    e.update({"stationen": n, "letzter_text": text, "fehler": "", "lv_gelesen": True,
+                              "geprueft": heute.strftime("%Y-%m-%dT%H:%MZ")})
+                    if letzte:
+                        e["letzte_zeit"] = letzte.strftime("%Y-%m-%dT%H:%MZ")
+                    if fertig:
+                        e["zugestellt"] = True
+                except Exception as x:  # noqa: BLE001 — die Post antwortet nicht: alter Stand bleibt, der nächste Lauf versucht es wieder
+                    e["fehler"] = f"lettische Post: {type(x).__name__}"
             e.setdefault("geprueft", heute.strftime("%Y-%m-%dT%H:%MZ"))
             continue
         gepr = zeit_aus(e.get("geprueft"))
@@ -241,18 +395,15 @@ def messen():
             with open(os.path.join(ENTWURF_DIR, "_roh_beispiel.json"), "w", encoding="utf-8") as f:
                 json.dump({k: d.get(k) for k in ("trackingStatus", "logisticName", "routes")}, f, ensure_ascii=False, indent=1)
             e["roh_gesichert"] = True
-        status, n, letzte, text = auswerten(d)
-        e.update({"status": status, "stationen": n, "letzter_text": text, "quelle": "cj", "fehler": ""})
-        e["letzte_zeit"] = letzte.strftime("%Y-%m-%dT%H:%MZ") if letzte else None
-        if status.lower().startswith("deliver"):
-            e["zugestellt"] = True
+        cj_antwort_eintragen(e, d)
     speichere(stand)
     for nr, e in stand.items():
         for art in befunde(e, heute):
             entwurf(nr, e, art, heute)
             if not quittiert(e, heute):                  # bearbeitet (Notiz «Bis ca. TT.MM.»): keine Handy-Meldung bis zur Frist
                 melden(nr, e, art)
-    unklar = sum(1 for e in stand.values() if not e.get("zugestellt") and not e.get("letzte_zeit"))
+    entwuerfe_raeumen(stand, heute)
+    unklar = sum(1 for e in stand.values() if not (e.get("zugestellt") or e.get("ersetzt")) and not e.get("letzte_zeit"))
     print(f"PAKET-MESSUNG: {n_abfr} CJ-Abfragen · {sum(1 for e in stand.values() if e.get('zugestellt'))} zugestellt · {unklar} ohne Zeitdaten")
     return 0
 
@@ -338,8 +489,8 @@ def ampel():
                 bearbeitet.append(f"{z} — bearbeitet bis {dt.date.fromisoformat(e['bearbeitet_bis']):%d.%m.}")
             else:
                 zeilen.append(z)
-    alt = [e for e in stand.values() if (zeit_aus(e.get("geprueft")) or heute - dt.timedelta(days=99)) < heute - dt.timedelta(days=3)
-           and not e.get("zugestellt") and e.get("quelle") not in ("shopify", "printful")]
+    alt = [e for e in stand.values() if (zeit_aus(e.get("geprueft")) or zeit_aus(e.get("versandt")) or heute - dt.timedelta(days=99)) < heute - dt.timedelta(days=3)
+           and not (e.get("zugestellt") or e.get("erstattet") or e.get("ersetzt")) and e.get("quelle") not in ("shopify", "printful")]
     if zeilen:
         print("⚠️ PAKET: " + " · ".join(zeilen) + " — Entwürfe dropship/paket-waechter/<Nr>/ (Dispute/Anfrage nur Betreiber: CJ-Portal bzw. Printful-Dashboard)")
     if bearbeitet:
@@ -400,6 +551,58 @@ def selbsttest():
     st, n, z, t = auswerten({"trackingStatus": "In transit", "routes": [{"remark": "Departed", "time": "2026-11-20 10:00:00"},
                                                                        {"remark": "Arrived", "time": "2026-11-22 09:00:00"}]})
     gl("auswerten", (st, n, z.day, t), ("In transit", 2, 22, "Arrived"))
+    # 29.12.2026: leere Antwort, Zweitversand mit neuer Nummer (#1067)
+    e = {"status": "Unsuccessful Delivery", "stationen": 5, "letzter_text": "Returned", "letzte_zeit": "2026-12-23T01:34Z"}
+    cj_antwort_eintragen(e, {})
+    gl("leere Antwort löscht den Rücklauf nicht", (e["status"], e["letzter_text"], e["stationen"], bool(e["fehler"])), ("Unsuccessful Delivery", "Returned", 5, True))
+    e = {}
+    cj_antwort_eintragen(e, {})
+    gl("leere Antwort ohne Vorgeschichte wird eingetragen", (e["status"], e["stationen"], e["quelle"]), ("?", 0, "cj"))
+    e = {"stationen": 5, "status": "En Route"}
+    cj_antwort_eintragen(e, {"trackingStatus": "Delivered", "routes": [{"remark": "Delivered", "time": "2026-11-22 09:00:00"}]})
+    gl("neue Antwort gewinnt", (e.get("zugestellt"), e["stationen"], e["fehler"]), (True, 1, ""))
+    bst = {"LX1067": {"status": "SHIPPED", "tracking": "ZH1"}, "LX1073": {"status": "UNSHIPPED", "tracking": "EQ9"}, "LX1074": {"status": "SHIPPED", "tracking": ""}}
+    b = {"bestellung": "#1067", "nr": "YT1"}
+    gl("Zweitversand erkannt", neue_nummer(b, bst), "ZH1")
+    gl("gleiche Nummer → nichts", neue_nummer({**b, "nr": "ZH1"}, bst), None)
+    gl("noch nicht verschickt → nichts", neue_nummer({"bestellung": "#1073", "nr": "YT1"}, bst), None)
+    gl("CJ ohne Nummer → nichts", neue_nummer({"bestellung": "#1074", "nr": "YT1"}, bst), None)
+    gl("Auftrag unbekannt → nichts", neue_nummer({"bestellung": "#9", "nr": "YT1"}, bst), None)
+    for k in ("printful", "erstattet", "zugestellt", "mehrere"):
+        gl(f"{k} → Nummer bleibt", neue_nummer({**b, k: True}, bst), None)
+    gl("ersetzte Nummer → kein Befund", befunde({"ersetzt": "ZH1", "status": "Unsuccessful Delivery", "geprueft": "2026-12-16T00:00Z", "letzte_zeit": "2026-10-01T00:00Z", "bestellt": "2026-09-01T00:00:00Z"}, h), [])
+    ruf = []
+    def cj_attrappe(url, tok):
+        ruf.append(url)
+        return ({"data": {"list": [{"orderNum": "LX1", "orderId": "A"}, {"orderNum": "LX1067", "orderId": "B"}]}} if "order/list" in url
+                else {"data": {"trackNumber": " ZH1 ", "logisticName": "CJPacket Sensitive Z"}}), None
+    gl("CJ frisch gefragt", (cj_nummer("LX1067", "t", cj_attrappe), ruf[-1].endswith("orderId=B")), (("ZH1", "CJPacket Sensitive Z"), True))
+    gl("CJ kennt den Auftrag nicht", cj_nummer("LX2", "t", cj_attrappe), ("", ""))
+    # 29.12.2026: lettische Post (Aufbau der echten Seite, gemessen an #1033)
+    def reihe(uhr, tag, text):
+        return (f'<tr><td class="time">\n <h4>{uhr}</h4>\n\n<p>{tag}</p>\n</td>\n<td class="place"><p>SWITZERLAND</p>\n</td>\n'
+                f'<td class="status">\n<h4>{text}</h4>\n</td></tr>')
+    da = reihe("10:24", "09.11.2026", "Item delivered") + reihe("06:15", "09.11.2026", "Item received at delivery location") + reihe("23:39", "03.11.2026", "Item sent abroad")
+    ok, n, z, t = lv_auswerten(da, "2026-11-03T13:47:38Z")
+    gl("LV zugestellt (#1033)", (ok, n, z.strftime("%d.%m. %H:%M"), t), (True, 3, "09.11. 10:24", "Item delivered"))
+    ok, n, z, t = lv_auswerten(reihe("06:15", "09.11.2026", "Item received at delivery location") + reihe("23:39", "03.11.2026", "Item sent abroad"), "2026-11-03T13:47:38Z")
+    gl("LV unterwegs", (ok, n, z.day, t), (False, 2, 9, "Item received at delivery location"))
+    gl("LV alte Vergabe derselben Nummer zählt nicht", lv_auswerten(reihe("12:28", "02.07.2020", "Item delivered"), "2026-11-03T13:47:38Z"), (False, 0, None, ""))
+    ok, n, z, t = lv_auswerten(reihe("12:28", "02.07.2020", "Item delivered") + reihe("23:39", "03.11.2026", "Item sent abroad"), "2026-11-03T13:47:38Z")
+    gl("LV alte Zustellung plus neue Station = unterwegs", (ok, n, t), (False, 1, "Item sent abroad"))
+    gl("LV Fehlversuch ist keine Zustellung", lv_auswerten(reihe("09:00", "09.11.2026", "Unsuccessful item delivery attempt; item delivered to post office"), "2026-11-03T13:47:38Z")[0], False)
+    gl("LV ohne Versanddatum → nichts behaupten", lv_auswerten(da, None), (False, 0, None, ""))
+    gl("LV leere Seite", lv_auswerten("", "2026-11-03T13:47:38Z"), (False, 0, None, ""))
+    gl("LV Etikett einen Tag vor der Versandmeldung zählt", lv_auswerten(reihe("15:35", "02.11.2026", "Item information received"), "2026-11-03T13:47:38Z")[1], 1)
+    gl("LV unmögliches Datum übergangen", lv_auswerten(reihe("10:00", "31.02.2027", "Item delivered"), "2026-11-03T13:47:38Z"), (False, 0, None, ""))
+    gl("LV deutsche Seite zählt auch", lv_auswerten(reihe("10:24", "09.11.2026", "Sendung erfolgreich zugestellt"), "2026-11-03T13:47:38Z")[0], True)
+    try:
+        lv_gueltig("<html>Suche</html>", "LY076164335LV")
+        gl("LV Antwort ohne Nummer ist ein Fehler", "kein Fehler", "Fehler")
+    except ValueError:
+        gl("LV Antwort ohne Nummer ist ein Fehler", "Fehler", "Fehler")
+    gl("LV Antwort mit Nummer gilt", lv_gueltig("x LY076164335LV y", "LY076164335LV"), "x LY076164335LV y")
+    gl("LV Nummernform", [bool(RE_LV_NR.match(x)) for x in ("LY076164335LV", "LX076164335NL", "EQKPT8613924043YQ", "LY07616433LV")], [True, False, False, False])
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1

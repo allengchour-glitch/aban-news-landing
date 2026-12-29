@@ -628,8 +628,16 @@
   "bestellt": "2026-12-28T21:12:03Z",
   "bestellung": "#1073",
   "erstattet": false,
+  "fehler": "",
   "firma": "CJPacket",
+  "geprueft": "2026-12-29T12:26Z",
+  "letzte_zeit": "2026-12-29T05:31Z",
+  "letzter_text": "Shipping Label Created",
   "printful": false,
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 2,
+  "status": "Dispatched",
   "versandt": "2026-12-29T12:14:21Z"
  },
  "JD014600012856577708": {
@@ -670,8 +678,8 @@
   "geprueft": "2026-12-29T09:55Z",
   "letzte_zeit": null,
   "letzter_text": "",
-  "printful": false,
-  "quelle": "cj",
+  "printful": true,
+  "quelle": "printful",
   "stationen": 0,
   "status": "?",
   "versandt": "2026-12-24T09:36:20Z"
@@ -770,6 +778,7 @@
   "bearbeitet_bis": null,
   "bestellt": "2026-12-17T18:35:36Z",
   "bestellung": "#1067",
+  "ersetzt": "ZHPHD261223195424ML",
   "erstattet": false,
   "fehler": "",
   "firma": "YunExpress",
@@ -816,5 +825,22 @@
   "stationen": 11,
   "status": "Arrived Courier Facility",
   "versandt": "2026-12-19T13:18:24Z"
+ },
+ "ZHPHD261223195424ML": {
+  "bearbeitet_bis": null,
+  "bestellt": "2026-12-17T18:35:36Z",
+  "bestellung": "#1067",
+  "erstattet": false,
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-12-29T12:26Z",
+  "letzte_zeit": "2026-12-27T12:02Z",
+  "letzter_text": "Export customs declaration completed",
+  "printful": false,
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 6,
+  "status": "En Route",
+  "versandt": "2026-12-20T04:17:21Z"
  }
 }

@@ -1,15 +1,35 @@
 {
- "trackingStatus": "Dispatched",
- "logisticName": "CJPacket Ordinary F",
+ "trackingStatus": "En Route",
+ "logisticName": "CJPacket Sensitive Z",
  "routes": [
   {
-   "acceptAddress": "CHINA",
-   "acceptTime": "2026-12-25 02:47:03",
-   "remark": "Shipping Label Created"
+   "acceptAddress": "CN",
+   "acceptTime": "2026-12-27 12:02:22",
+   "remark": "Export customs declaration completed"
+  },
+  {
+   "acceptAddress": "CN",
+   "acceptTime": "2026-12-25 21:02:46",
+   "remark": "Departed from the original facility"
+  },
+  {
+   "acceptAddress": "CN",
+   "acceptTime": "2026-12-24 19:15:49",
+   "remark": "Parcel has been packed and is ready for outbound shipping"
+  },
+  {
+   "acceptAddress": "CN",
+   "acceptTime": "2026-12-24 16:01:08",
+   "remark": "Parcel has been received and processed at original facility"
   },
   {
    "acceptAddress": "",
-   "acceptTime": "2026-12-24 18:47:03",
+   "acceptTime": "2026-12-23 15:46:50",
+   "remark": "Parcel electronic information received"
+  },
+  {
+   "acceptAddress": "",
+   "acceptTime": "2026-12-23 07:46:51",
    "remark": "Label created. Warehouse is processing this order. Please wait in patience."
   }
  ]

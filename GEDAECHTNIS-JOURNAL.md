@@ -7,6 +7,15 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 29.12.2026 📮 Tote Sendungsnummern: zugestellt seit sieben Wochen, und ein Zweitversand, den der Shop nicht kannte
+
+Anlass: Ampelzeile «PAKET: #1033 FRIST [Printful]», ~12:20 UTC. Statt den Betreiber an die Meldung bei Printful zu erinnern, habe ich die Nummer bei der Post selbst nachgesehen.
+- **#1033 (drei Sticker, Printful, lettische Post):** am **09.11. 10:24 zugestellt** (`track.pasts.lv`, 12 Stationen). Unsere Notizen sagten acht Wochen lang «die lettische Post meldet keine Ereignisse». Das stimmt nur für Shopify und Printful. Notiz an der Bestellung mit `[zugestellt]` ergänzt, die Meldung an Printful entfällt. **Lehre: Vor «der Kunde wartet» die Trackingseite der Post selbst lesen, nicht nur das, was Zwischenhändler durchreichen.**
+- **#1067 (Powerbank, Eigenbestellung):** YunExpress schickte das Paket am 22.12. zurück («Warehouse out and return», 23.12. «Returned»). CJ verschickte es am 23.12. über «CJPacket Sensitive Z» neu, mit anderer Nummer und ohne Aufpreis. Im Shop stand weiter die tote Nummer, und eine leere CJ-Antwort vom 24.12. hatte den Rücklauf-Alarm gelöscht. Neue Nummer eingetragen und zurückgelesen (ohne Kundenmail); Stand 27.12.: Exportzoll erledigt.
+- **Gebaut in `automation/paket_waechter.py` (65 Prüfungen, 17 von 17 Mutationen erkannt):** (1) Nummern «LY…LV» direkt bei der lettischen Post; nur Stationen ab unserem Versand, weil die Post Nummern mehrfach vergibt (Probe: Stationen von 2020); eine Antwort ohne die gefragte Nummer ist ein Fehler, nie «keine Station». (2) Weicht die Nummer im CJ-Bestellstand ab, wird CJ frisch gefragt und die neue Nummer im Shop eingetragen (höchstens 3 je Lauf). (3) Eine leere Antwort löscht keinen bekannten Stand. (4) Printful auch am Versanddienst erkannt (#1070 hatte kein Kennzeichen). (5) Die Bestellliste blättert, sie stand bei 45 von höchstens 50. (6) Entwürfe gibt es nur noch zu offenen Befunden. Vergleich aller 45 Sendungen aus 90 Tagen: nur #1067 wich ab.
+- **Grenze:** SPRING/PostNL («LX…NL», #1070) sperrt unsere Abfrage (403), dort bleibt der Termin am 30.12.
+- **Pinterest:** drei Anmeldungen am 29.12. zwischen 11:41 und 12:09 Uhr, Chrome auf Linux aus Bern, also passend zum Betreiber. Mails abgelegt, ebenso Ahrefs und Firecrawl.
+
 ## 29.12.2026 🔁 Ein Werkzeug räumt auf, das andere schreibt es wieder hin · 7-Tage-Messung der Google-Titel
 
 **Messung (Plan §7, Bericht `dropship/GOOGLE-TITEL-2112.md` §7b):** Merchant hält (Richtlinien-Fälle 15 wie am 23.12., «Title under review» 0, Stichprobe 6/6 ohne Shop-Zusatz, Versand 4.90/gratis ab 50). Unbezahlte Einblendungen KW 14.12. 574 → KW 21.12. 1'485 (4 Klicks), am 28.12. allein 720. Feiertage, nur Richtung.
@@ -26050,3 +26059,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 
 ## 📚 Index-Archiv: Einzeile vom 28.12.2026 (👜 Markenkopien), aus CLAUDE.md verschoben 29.12.2026 (Platz für 🔁, Index > 70 KB; Verschiebe-Liste: + 👜 28.12.)
 - 2026-12-28 · 👜 **Markenkopien: Name, Logo, Monogramm oder Etikett AUF der Ware = raus, Ähnlichkeit ohne Zeichen = bleibt; 37 von 2'494 gedraftet, Import-Bildfrage kennt jetzt Luxusmuster.** Journal 28.12. 👜
+
+## 📚 Index-Archiv: Einzeile vom 28.12.2026 (📏 Auswahlwerte), aus CLAUDE.md verschoben 29.12.2026 (Platz für 📮, Index > 70 KB; Verschiebe-Liste: 28.12. 📏)
+
+- 2026-12-28 · 📏 **Auswahlwerte vom Artikel her denken («32 g» = 32 GB; Passform und Kapazität nie nummerieren): `einheiten_wache.py` täglich; meldet die Ampel «AUSWAHL-LAUF» übersprungene Artikel, übersetzt die Sitzung selbst (`dropship/auswahl-etiketten-2812/LIESMICH.md`).** Journal 28.12. 📏

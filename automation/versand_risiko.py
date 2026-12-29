@@ -5,6 +5,9 @@
   * «CJPacket Sensitive», «CJPacket EQ Sensitive» und «(CJPacket) Ordinary VIP» laufen nach CH über den Spediteur
     equick (Sendungsnummer EQKPT…). equick weist Drohnen als verbotene Ware ab: LX1061 (M22-Drohne) kam am 14.12. nach
     Shanghai zurück. Nur die YT-/YunExpress-Linien gingen bisher an Yunexpress. CJ-Support schlug «CJPacket Sensitive Z» vor.
+  * 29.12.2026: Auch YunExpress weist Akku-Ware ab: LX1067 (Powerbank 20'000 mAh, Nummer YT26…) «Warehouse out and return» am 22.12.; CJ
+    verschickte am 23.12. ohne Aufpreis über «CJPacket Sensitive Z». Rang 2 bleibt trotzdem erlaubt (sonst gäbe es ohne Z gar keinen Versand),
+    die neue Nummer trägt paket_waechter.py in den Shop ein.
   * Ein Angebot von freightCalculate heisst NICHT, dass die Linie Drohnen annimmt (Lehre #1017). Darum wählt der Motor
     für diese Klasse NUR aus einer Vorzugsliste (Z → YunExpress Sensitive → andere YT/Yun-Linien) und nie aus dem
     übrigen Angebot. Die Sperrliste dropship/_versand_sperre_drohne.txt nimmt darüber hinaus jede Linie heraus, auch eine,
