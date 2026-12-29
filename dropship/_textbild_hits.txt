@@ -23880,3 +23880,17 @@ gid://shopify/Product/15450170982785	40->0	USB-Adapter fürs Auto zur kabellosen
 gid://shopify/Product/15450253328769	46->0	Leder-Sitzauflage atmungsaktiv · 45 × 38 cm
 gid://shopify/Product/15450727973249	8->0	Schmetterling-Mules mit Perlen und Stickerei
 gid://shopify/Product/15450831683969	30->0	Katzenball mit LED-Licht, rollt von selbst
+gid://shopify/Product/15450835059073	9->1	Kabelloser Handstaubsauger für Auto & Zuhause
+gid://shopify/Product/15450835452289	61->0	Apfelschäler mit Kurbel, einzeln oder mit Apfelteiler
+gid://shopify/Product/15450836205953	11->0	Tierhaarentferner-Handschuh für Hunde & Katzen
+gid://shopify/Product/15450849608065	39->0	Smarter Türstopper-Alarm für mehr Sicherheit
+gid://shopify/Product/15450850427265	25->0	Magnetisches Ladekabel für Lightning, Micro-USB oder USB-C
+gid://shopify/Product/15451638759809	95->0	Kabellose Solar-Überwachungskamera
+gid://shopify/Product/15451638956417	10->0	Ring-Makroblitz für Kameras
+gid://shopify/Product/15452599746945	55->0	Fischentschupper mit Auffangbehälter für die Schuppen
+gid://shopify/Product/15452708241793	42->2	Warmluftstyler mit Bürsten und Diffusor
+gid://shopify/Product/15452708569473	20->1	Akku-Glätteisen mit wählbarem Ladesockel
+gid://shopify/Product/15452993585537	20->0	Halskette mit Herz und Buchstabe A–Z, goldfarben
+gid://shopify/Product/15453727785345	55->3	Tastenkappen mit Wellenmotiv für mechanische Tastaturen
+gid://shopify/Product/15453770776961	86->0	Velohelm mit Schirm, Rücklicht per USB aufladbar
+gid://shopify/Product/15453809410433	87->0	Gesichtsreinigungsbürste aus Silikon mit fünf Stufen
