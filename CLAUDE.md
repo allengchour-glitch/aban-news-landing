@@ -462,6 +462,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-29 · 🛍️ **DSers-Artikel (AliExpress, Betreiber hat DSers abonniert): Bestellung nur von Hand in DSers; `dsers_pflege.py` stündlich, Handpflege nach `dropship/dsers/LIESMICH.md`. «Pelzkragen» = echter Pelz → `lib/pelz.mjs` schreibt «Kunstfell».** Journal 29.12. 🛍️
 - 2026-12-29 · 📦 **Ohne Auswahl zählt, was CJ schickt: Führt CJ nur EINE Ausführung, gehört ihr Bild nach vorn und ihre Farbe in den Text (25 von 66 zeigten eine Farbe, die niemand liefert); `geliefert.py` misst, `lib/eine_ausfuehrung.mjs` im Import.** Journal 29.12. 📦
 - 2026-12-28 · 🤝 **Grössen stehen jetzt aufsteigend (`groessen_ordnung.py` täglich); zwei gleich benannte Ausführungen = Name nach dem Bild; bearbeitete Mails: Etikett + gelesen, ungelesen nur, was ER tun muss.** Journal 28.12. 🤝
 - 2026-12-28 · 🖼️ **Ein Drittel der Titel passte nicht zum Bild: Leser am Bogen + zweiter Schreiber mit Artikelkarte, nie der Vorschlag aus einem Bild allein; Kategorien brauchen Warengruppe + Wörter; Produktdetails putzt `faktenblock_wache.py` täglich.** Journal 28.12. 🖼️
@@ -469,7 +470,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-28 · 🐕 **Hier verboten: Würge-/Stachelhalsband, Katzen-Laser, UV-Nagelgel, Gaskocher, IPL-Haarentfernung (`verkaufsverbot_wache.py`), Geräte nur für 110 V (`netzspannung_wache.py`); CJs chinesischer Name (`productName`) verrät die Klasse; ohne Auswahl bestimmt das HAUPTBILD, was geliefert wird; `\b` kennt in JS keine Umlaute.** Journal 28.12. 🐕
 - 2026-12-28 · 🍽️ **Kunststoffgeschirr mit Bambus/Weizenstroh ist hier verboten (`fuellstoff_wache.py`), 2G/3G-Geräte funktionieren hier nicht (`mobilfunk_wache.py`); Figuren und fremde Tasten stecken im Namen der AUSFÜHRUNG; Titel immer gegen den englischen CJ-Namen lesen («Draw Box» = Lostrommel).** Journal 28.12. 🍽️
 - 2026-12-28 · 📏 **Auswahlwerte vom Artikel her denken («32 g» = 32 GB; Passform und Kapazität nie nummerieren): `einheiten_wache.py` täglich; meldet die Ampel «AUSWAHL-LAUF» übersprungene Artikel, übersetzt die Sitzung selbst (`dropship/auswahl-etiketten-2812/LIESMICH.md`).** Journal 28.12. 📏
-- 2026-12-28 · ⚖️ **CJ schreibt chinesische Pfund als «kg» («M 80–100 kg» = 40–50 kg): `jin_gewicht.py` täglich; nach jedem Schreiblauf denselben Probelauf noch einmal, er muss «nichts zu tun» sagen.** Journal 28.12. ⚖️
 - 2026-12-28 · 👜 **Markenkopien: Name, Logo, Monogramm oder Etikett AUF der Ware = raus, Ähnlichkeit ohne Zeichen = bleibt; 37 von 2'494 gedraftet, Import-Bildfrage kennt jetzt Luxusmuster.** Journal 28.12. 👜
 - 2026-12-28 · 🧺 **`TITLE CONTAINS` kennt keine Wortgrenze (16 Kategorien mit fremder Ware); Warengruppe aus dem Titel in beide Richtungen; Textläufe fassen Linkadressen nie an.** Journal 28.12. 🧺
 

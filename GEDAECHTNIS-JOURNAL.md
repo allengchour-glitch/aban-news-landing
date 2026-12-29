@@ -14,10 +14,12 @@
 - **Sie wären still verschwunden:** `ohne_lieferantenref_guard.py` hätte sie am Nachmittag gedraftet (keine bekannte Nummernform). Neu gilt ein Artikel im Verzeichnis `dropship/_dsers_artikel.tsv` als belegt.
 - Verkaufbar auch bei Lager 0, Einkaufspreis als Streichpreis öffentlich in den Artikeldaten, drei Preise unter der Verlustgrenze, Auswahl «Ships From: China Mainland», nur im Onlineshop, keine Kategorie, keine Tags, englische Adressen, Hauptbild mit Werbetext oder in einer Farbe, die niemand liefert.
 - **Werkzeug `automation/dsers_pflege.py`** (Selbsttest 25/25, stündlich im Aufseher, Log /tmp/dsers_pflege.log) erkennt neue Artikel, sichert Lager und Preis, nimmt Ausverkauftes heraus und holt es zurück; was von Hand fehlt, steht als «DSERS: … ungepflegt» im Keepalive. Ablauf und Vorlagen: `dropship/dsers/LIESMICH.md`.
+- **Der Betreiber hat DSers selbst abonniert** (Shopify-Mail 29.12. 01:36 UTC: Plan «Advanced», USD 19.90 alle 30 Tage, erste Abbuchung am 29.12.) → es kommen vermutlich weitere Artikel. Ende Januar messen, ob die Ware den Betrag einspielt (Tag `quelle-dsers`).
 - Alle neun gepflegt und zurückgelesen: 8 im Verkauf in allen sechs Kanälen, Nachtlicht im Entwurf (Lager 0, das zweite Stück kostet das Vierfache). Preise: Seifenspender 30.90, Projektor 37.90.
 
 **🧥 Pelz.** Zwei Mäntel aus Polyester kamen um 04:13 als «Langer Damenmantel mit Pelzkragen» in den Shop. In der Schweiz verlangt die Pelzdeklarationsverordnung für echten Pelz Tierart, Herkunft und Gewinnungsart; wer Kunstfell «Pelz» nennt, täuscht ausserdem. Im Katalog vom 28.12. standen 25 Titel und 103 Texte mit «Fellkragen», «Pelzkragen», «Fellbesatz» ohne «Kunst».
 - **Regel `automation/lib/pelz.mjs`** (Test 28/28) in allen vier Importwegen: Lieferant sagt «faux», «仿…» oder nennt nur Kunstfaser → «Kunstfell…»; er schweigt → «Plüsch…»; er nennt echten Pelz → Artikel kommt nicht in den Shop. Haustierware («Fellpflege») bleibt unberührt. Auch im ChatGPT-Auftrag.
+- **Bestand:** 123 Artikel bei CJ nachgelesen (93 Kunstfaser oder «faux», 18 ohne Angabe, 1 Bommel aus echtem Kaninchenfell → Entwurf `pelz-ungeklaert-nicht-live`), 111 Texte und 20 Titel richtiggestellt (`dropship/texte-von-hand/2912-pelz.jsonl`). Falle: «Fabric Name: Rabbit Fur» bei «100% Polyester» ist Plüsch, kein Fell.
 - Die vier Mäntel von 04:13 von Hand neu beschrieben; beim Western-Mantel waren die fünf «Farben» in Wahrheit fünf Muster (Blumen, Rauten, Punkte, Wellen, kariert), beim schwarzen Mantel zeigte ein Bild einen roten.
 
 ## 29.12.2026 📦 Ohne Auswahl zählt, was der Lieferant schickt: Hauptbild und Text zeigten oft eine andere Farbe
@@ -26007,6 +26009,10 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: zwei Einzeilen vom 28.12.2026 (⭐ «Label mit Zahl», ⛔ «Tore in den CJ-Importern»), aus CLAUDE.md verschoben 28.12.2026 ~12:30 UTC (Platz für die 🖼️- und 🔓-Zeile, Index > 70 KB; Verschiebe-Liste: + ⭐ ⛔ 28.12.)
 - 2026-12-28 · ⛔ **Alle drei CJ-Importer prüfen Recht, Namen und Text VOR dem Anlegen (`lib/neuware_tore.mjs`, täglich mit `main` verglichen); Tags auf `-nicht-live` werden nie wiederbelebt (`nicht_live.py`).** Journal 28.12. ⛔
 - 2026-12-28 · ⭐ **Label mit Zahl braucht einen Nachrechner (`bestbewertet_wache.py`); Index-Klicks wirken (9 von 10 Seiten in Stunden bei Google); Play-Belege liegen im Papierkorb → bei Mail-Suche `includeTrash`.** Journal 28.12. ⭐
+
+## 📚 Index-Archiv: Einzeile vom 28.12.2026 (⚖️ «kg» = chinesische Pfund), aus CLAUDE.md verschoben 29.12.2026 (Platz für 🛍️, Index > 70 KB; Verschiebe-Liste: + ⚖️ 28.12.)
+
+- 2026-12-28 · ⚖️ **CJ schreibt chinesische Pfund als «kg» («M 80–100 kg» = 40–50 kg): `jin_gewicht.py` täglich; nach jedem Schreiblauf denselben Probelauf noch einmal, er muss «nichts zu tun» sagen.** Journal 28.12. ⚖️
 
 ## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🛑 «Import stand 4 Tage»), aus CLAUDE.md verschoben 29.12.2026 (Platz für 📦, Index > 70 KB; Verschiebe-Liste: + 🛑 28.12.)
 

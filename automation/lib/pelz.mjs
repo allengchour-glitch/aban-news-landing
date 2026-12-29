@@ -10,10 +10,13 @@ const KUNST = /\b(?:faux|fake|artificial|imitation|imitated|synthetic|eco|vegan|
 const FASER = /\b(?:polyester|acrylic|acryl|nylon|spandex|polyamide)\b|聚酯|腈纶|涤纶/i;
 const ECHT = /\b(?:real|genuine|natural)\s+(?:[a-z]+\s+){0,2}fur\b|(?<!faux |fake |imitation |artificial )\b(?:fox|mink|rabbit|raccoon|chinchilla|beaver|sable|marten)\s+(?:fur|hair)\b|真(?:皮草|毛领|狐狸?毛|貉子?毛|兔毛|水?貂)|(?<!仿)(?:貉子毛|狐狸毛|獭兔毛|水貂毛)/i;
 
+const ECHT_KLAR = /\b(?:real|genuine|natural)\s+(?:[a-z]+\s+){0,2}fur\b|真(?:皮草|毛领|狐狸?毛|貉子?毛|兔毛|水?貂)/i;
+
 /** 'kunst' | 'echt' | 'unklar' aus dem Lieferantentext (Name englisch + chinesisch + Beschreibung + Material) */
 export function pelzStand(text) {
   const t = String(text || '').replace(/<[^>]+>/g, ' ');
   if (KUNST.test(t)) return 'kunst';
+  if (/100\s*%\s*(?:polyester|acrylic|acryl)|(?:polyester|acrylic)[^.]{0,20}100\s*%/i.test(t) && !ECHT_KLAR.test(t)) return 'kunst';   // «Fabric Name: Rabbit Fur, 100% Polyester» ist Plüsch
   if (ECHT.test(t)) return 'echt';
   return FASER.test(t) ? 'kunst' : 'unklar';
 }
@@ -35,7 +38,6 @@ export function pelzRichtig(text, stand) {
     .replace(ALLEIN, m => gross(vor || 'kunstpelz', m.replace(/^echt\w*\s+/i, '')));
 }
 
-const ECHT_KLAR = /\b(?:real|genuine|natural)\s+(?:[a-z]+\s+){0,2}fur\b|真(?:皮草|毛领|狐狸?毛|貉子?毛|兔毛|水?貂)/i;
 
 /** Tor für die Importer: null = nichts zu tun; {sperre, grund} = echter Pelz ohne Deklaration; sonst {titel, html, stand} mit richtiggestellten Wörtern */
 export function pelzTor({ titel, html, quelle }) {

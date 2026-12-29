@@ -4106,3 +4106,4 @@ gid://shopify/Product/16603592655239	nicht-versendbar	Akku-Tischlampe mit Plisse
 gid://shopify/Product/16742220464519	ok	Akku-Stableuchte mit pulsierendem Licht, 30 cm
 gid://shopify/Product/16745331491207	ok	Akku-Tischlampe mit transparentem Leuchtenkörper
 gid://shopify/Product/16766138876295	ok	Ladebox für AA- und AAA-Lithiumakkus mit Deckel
+gid://shopify/Product/15448957518209	ok	Velolicht vorne mit 2000 Lumen und USB-C-Akku

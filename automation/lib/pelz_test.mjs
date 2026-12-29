@@ -6,6 +6,7 @@ ok('imitation rabbit fur → kunst', pelzStand('Imitation rabbit fur collar') ==
 ok('nur Polyester → kunst', pelzStand('Main fabric composition: Polyester (polyester fiber)') === 'kunst');
 ok('real fox fur → echt', pelzStand('Down jacket with real fox fur collar, polyester') === 'echt');
 ok('fox fur ohne faux → echt', pelzStand('Big fox fur collar') === 'echt');
+ok('«Rabbit Fur» aus 100% Polyester → kunst', pelzStand('Main fabric composition: 100% Polyester Fabric Name: Rabbit Fur') === 'kunst' && pelzStand('100% Polyester lining, real rabbit fur collar') === 'echt');
 ok('faux fox fur → kunst', pelzStand('Big faux fox fur collar') === 'kunst');
 ok('貉子毛 → echt', pelzStand('羽绒服女大貉子毛领') === 'echt');
 ok('仿貉子毛 → kunst', pelzStand('棉服女仿貉子毛领') === 'kunst');
