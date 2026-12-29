@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 547,
-  "updatedAt": "2026-12-29T07:17:49Z",
+  "revision": 548,
+  "updatedAt": "2026-12-29T13:23:16Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -105497,6 +105497,328 @@
     "DNS": "29.12. öffentliche Google-DNS-Prüfung alle vier erwarteten Einträge vorhanden. Kein Eingriff.",
     "logCommit": "51625354dd9c58b7eb5f0d770f98d76f6955f75e",
     "notesCommit": "75b2a319fd56fb8b9b35d8663e545ef08fec0b49",
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum548": {
+    "run": "R548",
+    "at": "2026-12-29T13:23:16Z",
+    "shop": "94368563585 luxestyle.ch CHF Europe/Zurich",
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. ChatGPT Gegenprobe und Entwurf. Claude Shop, Bestellungen und Kalender. Muse Browser, Video und Anzeigen. Kein neuer Kostenauftrag.",
+    "handoffs": [
+      {
+        "name": "CHATGPT_2026-12-29_1418_an-alle_mesh-damenuhr-fr-und-pinterest-r548",
+        "url": "https://docs.google.com/document/d/1NpOiYbTJf0SXArIa1Vww4z9sfCNg2HdxhP_x6PpztJQ/edit?usp=drivesdk",
+        "checked": "Ordner und Volltext verifiziert"
+      },
+      {
+        "name": "CHATGPT_2026-12-29_1419_an-alle_cascade-einblendungen-fr-r548.zip",
+        "url": "https://drive.google.com/file/d/1iNu9MFMkSiBiA6FDo7vVjt7vs9gjTs46/view?usp=drivesdk",
+        "sha256": "5d07cc68c6d729002258134c81171a1af1a437948c99cfeb3d9b48891b1839ab",
+        "checked": "Ordner und SHA-256 verifiziert"
+      }
+    ],
+    "acceptanceUnknown": true,
+    "KAUFZIEL_20261226": {
+      "status": "ERREICHT",
+      "stop": true,
+      "source": "addendum546",
+      "queried": false
+    },
+    "LX1059": "Versand offen bei Claude. Getrennt von LX1073. Keine eigene Mail- oder Bestellabfrage.",
+    "LX1073": "R546 bleibt massgebend. Keine Wiederholung. Neuer Versandbeleg unbekannt.",
+    "UID": "Kein neuer BFS-Beleg im Ordner",
+    "dailyRead": {
+      "date": "2026-12-29",
+      "timezone": "Europe/Zurich",
+      "source": "addendum547",
+      "repeat": false,
+      "notes": "R547 gilt für Bio, Altpost, FOTOTASSE-CH, Merchant, GSC, Anzeigen, Klaviyo, CJ, DNS und Kennzahlen. Keine neue Messung. Klaviyo UNAUTHORIZED, CHF/USD getrennt. DNS 4/4."
+    },
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "since": "2026-12-29T14:08:00+01:00",
+      "through": "2027-01-05T23:59:59+01:00",
+      "connected": [
+        {
+          "id": "210009373085270016",
+          "externalAccountId": "1049840534888592",
+          "platform": "FACEBOOK",
+          "username": "LuxeStyle CH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008673651523584",
+          "externalAccountId": "29462330360075408",
+          "platform": "INSTAGRAM",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009039914926080",
+          "externalAccountId": "1111333782956748766",
+          "platform": "PINTEREST",
+          "username": "luxestyleCH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009771783225344",
+          "externalAccountId": "29590745807218689",
+          "platform": "THREADS",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008200345288704",
+          "externalAccountId": "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon",
+          "platform": "TIKTOK",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        }
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt. Frühere vier Entwürfe madeForKids=false, separat.",
+      "woop": [
+        {
+          "socialAccountPostId": "210388415038881792",
+          "postId": "210388415013715968",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "deliveryStatus": "PUBLISHED",
+          "externalPostUrl": "https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh",
+          "externalPostId": "18119951788841822",
+          "deliveryCompletedAt": "2026-12-28T10:00:53Z",
+          "platform": "THREADS",
+          "media": [
+            "210388288668696576"
+          ]
+        },
+        {
+          "socialAccountPostId": "210388515756703744",
+          "postId": "210388515735732224",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "platform": "THREADS",
+          "media": [
+            "210388299028627456"
+          ]
+        },
+        {
+          "socialAccountPostId": "210388467136331776",
+          "postId": "210388467115360256",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "platform": "THREADS",
+          "media": [
+            "210388294133874688"
+          ]
+        },
+        {
+          "socialAccountPostId": "210388365453819904",
+          "postId": "210388365420265472",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "platform": "THREADS",
+          "media": [
+            "210388284382117888"
+          ]
+        }
+      ],
+      "coverage": "Alle vier Threads-Objekte einzeln geprüft. Keine kommenden WoopSocial-Termine je Kanal. Vollständige Belegung aller Tage extern offen. Kein eigener Post.",
+      "legacy": {
+        "brand": "6227837",
+        "status": "Metricool nicht autorisiert",
+        "plan": "9bf86a26e09d26fd3cc90dc39a27eaaa5dd1cc21 dropship/_vorlauf_plan.json 29.12. 13.16.25 Zürich. Ende rollend. main 6a874f65b3cf69863c07f189c7ee2c87769a68e8 Planpfad HTTP 404, Halteliste vorhanden.",
+        "windows": 84,
+        "ids": 93,
+        "overlapUnchanged": 80,
+        "knownUUIDs": 15,
+        "knownMediaPaths": 31,
+        "holds": 21,
+        "collision": "Kein Treffer in diesem Ausschnitt von R518 und auf der Halteliste. Rest unbekannt. Keine Planung ableiten.",
+        "newIds": [
+          {
+            "time": "05.01.2027 08.05",
+            "channel": "TikTok",
+            "legacy": "491622952",
+            "subject": "Cardigan",
+            "pid": "15449059328385",
+            "quality": "540 · ready · schwach<720",
+            "source": "dropship/_reel_quelle.txt L808",
+            "audio": "luxe-epic-anime.wav",
+            "musicRef": "social/_musik_verlauf.txt L1023"
+          },
+          {
+            "time": "05.01.2027 10.05",
+            "channel": "YouTube",
+            "legacy": "491695166",
+            "subject": "Kleid",
+            "pid": "16817638932871",
+            "quality": "542 · ready · schwach<720",
+            "source": "dropship/_reel_quelle.txt L810",
+            "audio": "luxe-epic-glamour.wav",
+            "musicRef": "social/_musik_verlauf.txt L1024"
+          },
+          {
+            "time": "05.01.2027 12.15",
+            "channel": "Instagram und Facebook",
+            "legacy": "491965061 / 491965097",
+            "subject": "Wasserhahn-Aufsatz",
+            "pid": "15449428623745",
+            "quality": "540 · ready · schwach<720",
+            "source": "dropship/_reel_quelle.txt L817",
+            "audio": "luxe-adventure-uplift.wav",
+            "musicRef": "social/_musik_verlauf.txt L1031"
+          },
+          {
+            "time": "05.01.2027 13.05",
+            "channel": "TikTok",
+            "legacy": "491964371",
+            "subject": "Wasserschuhe",
+            "pid": "16810679763335",
+            "quality": "540 · ready · schwach<720",
+            "source": "dropship/_reel_quelle.txt L811",
+            "audio": "luxe-epic-hero.wav",
+            "musicRef": "social/_musik_verlauf.txt L1025"
+          }
+        ],
+        "latest": "05.01.2027 13.05 Zürich. Anschliessend und auf Threads intern offen.",
+        "dueUnknown": [
+          "08.05 TT 488838840",
+          "10.05 YT 488838953",
+          "12.15 IG/FB 488925923 / 488925938",
+          "13.05 TT 488866379"
+        ]
+      },
+      "risks": [
+        "14.40 Pin 479574352 siehe PIN-MESH",
+        "16.05 YT 479632692 → 488841592 Quelle 540, luxe-epic-glamour.wav",
+        "18.15 FB 479572258 UUID -4697829779548519378 Kosmetikbox Quelle Bild",
+        "20.05 TikTok 479655531 → 485712390. Rollball oder Smartwatch, rueckhol-0907. Aktuelle UUID, Original, music und originalVolume offen. R547 bei Claude. Kein Nachsenden."
+      ],
+      "register": "Unbekannt, keine Initialisierung, kein Write. Lokale Kristallfassung nicht bestätigt. 11 Sperren erhalten."
+    },
+    "PIN-MESH": {
+      "source": "R518, _vorlauf_log.tsv Z.809, automation/metricool_pinterest_pin.mjs Z.413/433",
+      "legacyId": "479574352",
+      "archiveUuid": "551519596551094578",
+      "archiveImage": "1400737157537.png",
+      "livePinUrl": null,
+      "product": "16800407683463",
+      "blue": [
+        "68543623561607",
+        "78619865678215",
+        "CHF 36.90"
+      ],
+      "default": [
+        "68543623299463",
+        "78627283042695",
+        "CHF 37.90",
+        "schwarzes Zweierset"
+      ],
+      "probes": [
+        "https://luxestyle.ch/products/schlichte-damenuhr-mit-mesh-armband-46f20c?utm_source=pinterest&utm_medium=social&utm_campaign=metricool_pin",
+        "https://luxestyle.ch/products/schlichte-damenuhr-mit-mesh-armband-46f20c?variant=68543623561607&utm_source=pinterest&utm_medium=social&utm_campaign=metricool_pin",
+        "https://luxestyle.ch/fr/products/schlichte-damenuhr-mit-mesh-armband-46f20c?variant=68543623561607&utm_source=pinterest&utm_medium=social&utm_campaign=metricool_pin"
+      ],
+      "result": "ACTIVE, 9 Tags ohne Sperre, nicht verfolgt, CONTINUE und verfügbar. 10 mobile HTML-Abrufe DE/FR mit und ohne UTM. Erste Abbildung, aktive Option, Formular-ID und Preis je Auswahl passend. Keine Warenkorbmutation.",
+      "translation": "15 Fotos und Varianten auf DE/FR abgeglichen. 19 FR-Quellfelder ohne Übersetzung. Frage 1 im Dokument 14.18. Claude erst nach Ja, Diff und Neuprüfung. Muse nur Pinziel prüfen. Kein Live-Eingriff."
+    },
+    "PIN-ALT": {
+      "source": "MUSE_2026-12-29_1331_pinterest-produkte-verschwunden.md",
+      "fileId": "1X9KC5LCvoDpZ5rkkxk8qpmA1WsSKG-4o",
+      "tests": [
+        "1111333645588142222 /products/6er-set-matter-flussig-lippenstifte-665153 404 DE/FR",
+        "1111333645588779468 möglicher Eierkocher /products/eierkocher-fur-7-eier-350-w-schwarz-rot-848128 mit/ohne 68462766621063 DE/FR HTTP 301 zur Gesamtkollektion",
+        "1111333645588446223 Wandleuchte unklar"
+      ],
+      "next": "Zwei URLs bei Muse. Shopstatus bereits bei Claude. Keine gemeldete Pin-Änderung unabhängig bestätigt."
+    },
+    "SEO-KAUFWEG": {
+      "id": "SEO-JUMP",
+      "article": "1015841194375",
+      "updatedAt": "2026-12-15T16:51:24Z",
+      "url": "https://luxestyle.ch/blogs/ratgeber/jumpsuits-damen-kaufen-guide",
+      "targetsBefore": 0,
+      "targetsAfter": 0,
+      "proof": "DE und FR HTTP 200, deutsche Überschrift, Foto mit drei Babybodys, vier Babyziele und ein Hundeziel. R538 bei Claude. Nach konkreter Umsetzung erneut prüfen."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "source": "addendum547",
+      "date": "2026-12-29",
+      "format": "Instagram Reel",
+      "subject": "Cascade Modell 1",
+      "baseline": "R516 Wanduhr 112 Aufrufe Ø 3,165 s, Rosen 23 Ø 2,039 s. Aktuelle Sehdauer offen.",
+      "onlyChange": "Nur erste Einblendung «Was hält den Tropfen?» aus R541. B «Ein Ring. Zwei Formen.» bleibt eine Textalternative.",
+      "review": "Tagesabruf frühestens ab bestätigter Publikation + 72 h. Offen, keine Verkaufsableitung."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "priceCHF": "26.90",
+      "shopify": "ACTIVE, 16 Tags ohne Sperre, untracked CONTINUE verfügbar. DE/FR Bild, Auswahl und Formular 67870931517831. Altes Video 69697518698881 mit 9 s ungeeignet.",
+      "missing": "Drive-Eingang 167WUXHi_ssPCjPhc1mImngI0bJXuinzs leer. A/B/C, kommerzielle Rechte und Hörabnahme am Film fehlen. Keine MP4 freigabefähig. Muse Originale, Claude Prüfung, Inhaber Abnahme.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur.",
+      "board": "1111333714239531707 Schmuck & Accessoires",
+      "links": [
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=instagram&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=tiktok&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=youtube&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de"
+      ],
+      "next": "Muse Originale und Rechte, Claude Anschluss Bild 119/120, Film, Ton und Ausschnitte prüfen. Bio-Ziele und YouTube-Zielgruppe offen. Inhaberabnahme ausstehend.",
+      "referenceSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "fr": {
+        "srt": "1\n00:00:00,200 --> 00:00:02,800\nQu’est-ce qui retient\nla goutte ?\n\n2\n00:00:04,600 --> 00:00:07,400\nLes deux créoles\n\n3\n00:00:11,000 --> 00:00:13,200\nDe profil\n\n4\n00:00:15,000 --> 00:00:18,000\nCascade · Modèle 1\nVoir le modèle\n",
+        "test": "ffprobe deckungsgleich R498 · Frames 6–84, 138–222, 330–396, 450–540, Ende exklusiv. Maximal 632 px DejaVu Sans Bold 54, 12,7 Zeichen/s. 6 eindeutige UTM-Ziele strukturell geprüft. Kein Film.",
+        "links": [
+          [
+            "instagram",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=instagram&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "tiktok",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=tiktok&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "youtube",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=youtube&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "facebook",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "threads",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "pinterest",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ]
+        ]
+      }
+    },
+    "logCommit": "47c7ba54d695aa6a555a19c7fbdb2714a7038e99",
+    "notesCommit": "1717bd7d957455e86abb70446392b5fd76edd260",
     "shopChanges": false,
     "adsChanges": false,
     "socialChanges": false,
