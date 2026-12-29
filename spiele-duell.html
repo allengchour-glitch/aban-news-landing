@@ -223,7 +223,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=3"></script>
 <script src="/js/arcade-stimme.js?v=1"></script>
-<script src="/js/mp.js?v=duo9"></script>
+<script src="/js/mp.js?v=duo10"></script>
 <script src="/js/koop-wechsel.js?v=11"></script>
 <script>
 'use strict';
@@ -406,7 +406,18 @@ function gemeinsam(g){
  }
  return true;
 }
+let retryTimer, retryNow;
+function stopRetry(){
+ clearTimeout(retryTimer);
+ retryNow=null;
+}
+function wakeRoom(){
+ if(!document.hidden&&navigator.onLine!==false)retryNow?.();
+}
+window.addEventListener('online',wakeRoom);
+document.addEventListener('visibilitychange',wakeRoom);
 function leave(){
+ stopRetry();
  voiceClose?.();voiceClose=null;
  $('otherAvatar').replaceChildren();
  const previous=session;
@@ -428,8 +439,8 @@ function leave(){
  render();
 }
 $('endRoom').onclick=leave;
-window.addEventListener('pagehide',()=>{if(session)leave()});
-window.addEventListener('pageshow',e=>{if(e.persisted&&!session)online.platz('frei')});
+window.addEventListener('pagehide',e=>{if(session&&!e.persisted)leave()});
+window.addEventListener('pageshow',e=>{if(e.persisted){online.platz(session?'voll':'frei');wakeRoom()}});
 $('quickRoom').onclick=$('friends').onclick=()=>{
  if(session)return $('room').scrollIntoView({block:'center'});
  listOpen(true);
@@ -443,7 +454,7 @@ $('withCode').onclick=()=>{
  $('host').onclick=()=>connect();
  $('join').onsubmit=e=>{e.preventDefault();connect($('code').value.toUpperCase())};
 };
-function connect(code,direct){
+function connect(code,direct,attempt=0){
  online.platz('voll');
  const basis=direct?'abanpaar-'+direct.raum:'abanabend2';
  const s=session=direct
@@ -493,13 +504,32 @@ function connect(code,direct){
  });
  s.onStatus(status=>{
   if(session!==s)return;
-  if(status==='connected'){clearTimeout(deadline);s.send({type:'hello',name:self,bild:avatar()})}
+  if(status==='connected'){stopRetry();clearTimeout(deadline);s.send({type:'hello',name:self,bild:avatar()})}
   draw();
  });
  KoopRaum.partner='';
  wechsel=KoopAnbinden(s);
  if(direct?.wunsch && KoopRaum.titel(direct.wunsch))KoopRaum.vorschlag(direct.wunsch);
- s.ready.catch(()=>{if(session===s)$('status').textContent=direct?'Verbindung fehlgeschlagen. Verlasse den Raum und frage erneut an.':'Verbindung fehlgeschlagen. Prüfe den Code und versuche es erneut.'});
+ s.ready.catch(()=>{
+  if(session!==s)return;
+  if(!direct){$('status').textContent='Verbindung fehlgeschlagen. Prüfe den Code und versuche es erneut.';return}
+  if(s._voll||!window.Peer){
+   leave();
+   feedback(s._voll?'Der Platz ist schon besetzt.':'Verbindungsdienst fehlt. Bitte lade die Seite neu.');
+   return;
+  }
+  // Nur den Transport ersetzen. Die Einladung, Rolle und ursprüngliche Frist bleiben bestehen.
+  $('status').textContent=s._netz?'Kein direkter Kontakt. Wir verbinden euch erneut …':'Verbindung unterbrochen. Wir versuchen es automatisch erneut …';
+  retryNow=()=>{
+   if(session!==s||request!==direct||Date.now()>=direct.bis)return;
+   stopRetry();
+   voiceClose?.();
+   wechsel?.dispose();
+   s.close();
+   connect(null,direct,attempt+1);
+  };
+  retryTimer=setTimeout(wakeRoom,Math.min(12000,2000*2**attempt));
+ });
  draw();
 }
 // Die Spielanfrage nutzt denselben Posteingang wie die Arcade-Startseite.
@@ -682,11 +712,14 @@ addEventListener('arcade-post',postfach);
 addEventListener('arcade-leute',showPeople);
 online.betreten=data=>{
  if(data?.offen&&data.gast&&!accepting)return false;
- if(session||!online.sichtbar||!data||!/^[0-9a-f]{20}$/.test(data.raum)||data.bis<=Date.now())return false;
+ if(session||!online.sichtbar||!data||!/^[0-9a-f]{20}$/.test(data.raum)||!Number.isFinite(data.bis)||data.bis<=Date.now())return false;
  request=data;
  connect(null,data);
  deadline=setTimeout(()=>{
-  if(request===data&&session?.status!=='connected'){leave();feedback('Die Anfrage ist abgelaufen.')}
+  if(request!==data||session?.status==='connected')return;
+  const netz=session?._netz||session?._netzFehler;
+  leave();
+  feedback(netz?'Eure Geräte finden keinen Verbindungsweg. Versucht es über WLAN oder ein anderes Netz.':'Die Anfrage ist abgelaufen.');
  },Math.max(0,data.bis-Date.now()));
  return true;
 };

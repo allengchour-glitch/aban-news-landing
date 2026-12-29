@@ -106,7 +106,10 @@
     var pinned = broker === 0 || broker === 1;
     // Bei gleichzeitiger Schnellsuche denselben öffentlichen Raum beanspruchen,
     // auch wenn die Geräte zuletzt unterschiedliche Vermittler genutzt haben.
-    S._broker = pinned ? broker : isHost && noRegen && (S.code === "OFEN" || /^PUB[A-F]$/.test(S.code)) ? 0 : startBroker();
+    // Auch bei Einladungen gemeinsam starten. Bei Ausfall bleibt der Ersatzserver verfügbar.
+    var paar = S.code === "DUEL" && /^abanpaar-[0-9a-f]{20}$/.test(gameId);
+    var publikum = isHost && noRegen && (S.code === "OFEN" || /^PUB[A-F]$/.test(S.code));
+    S._broker = pinned ? broker : (paar || publikum) ? 0 : startBroker();
     if (!window.Peer) { S._setStatus("closed"); S._rej(new Error("PeerJS nicht geladen (js/vendor/peerjs.min.js)")); return; }
     var peer = null, main = null, fast = null, ever = false, byUs = false, dying = false /* absichtliches Zerstoeren — unterdrueckt den Reconnect-Handler */, tmo = null, tries = 0, brokerVersuche = 0;
     var lastRecv = 0, wd = null, reconns = 0, MAX_RECONN = 5;
