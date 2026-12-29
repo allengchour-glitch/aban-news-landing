@@ -6248,8 +6248,27 @@
    "status": "geplant",
    "termin_utc": "2027-01-04T15:05:00Z",
    "versuche": 1
+  },
+  "youtube-20270105T0905": {
+   "basis_utc": "2027-01-05T09:05:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "ruckenfreies-abendkleid-in-weiss-134080",
+   "handles": [
+    "pid:16817638932871",
+    "ruckenfreies-abendkleid-in-weiss",
+    "ruckenfreies-abendkleid-in-weiss-134080"
+   ],
+   "letzter_versuch": "2026-12-29T09:14:09Z",
+   "mc_ids": [
+    491695166
+   ],
+   "reserviert_um": "2026-12-29T09:14:09Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-05T09:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-29T08:57:23Z",
+ "stand": "2026-12-29T09:14:28Z",
  "version": 1
 }

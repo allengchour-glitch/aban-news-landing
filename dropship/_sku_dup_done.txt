@@ -769,3 +769,6 @@ gid://shopify/Product/16826226639239	CJJJJFZT00781-BLUE	Aufblasbares Reisekissen
 gid://shopify/Product/16824543904135	CJNS153528601AZ	Tragetasche für ferngesteuerte Modellautos
 gid://shopify/Product/16775770538375	CJYD254788901AZ	Elektrischer Mixer, Entsafter & Grinder
 gid://shopify/Product/16826252853639	CJPF210772801AZ	Gesichtsmassagegerät mit LED-Licht und Ladestation
+gid://shopify/Product/16801099350407	CJZJ108156501AZ	Nagelschmuck-Set Gold und Silber · Mondform
+gid://shopify/Product/16826234208647	CJJM121326401AZ	Buntes Baustein-Set mit Steckelementen für Kinder
+gid://shopify/Product/16854276735367	CJBHNSNS12165-PURPLE	Crochet-Werkzeug- und Wollaufbewahrungsbeutel

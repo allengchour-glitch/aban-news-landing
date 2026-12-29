@@ -577,3 +577,5 @@
 2026-12-28	gid://shopify/Product/16774030557575	natel	Adapter für Tastatur und Maus am Smartphone
 2026-12-28	gid://shopify/Product/16809477210503	natel	LED-Selfielicht fürs Handy mit Magnethalterung
 2026-12-28	gid://shopify/Product/16817220682119	natel	Handytasche für Damen und Herren mit Gürtelschlaufen
+2026-12-29	gid://shopify/Product/15495067664769	natel	Bauchroller mit Unterarmstützen und Handyhalterung
+2026-12-29	gid://shopify/Product/16732218196359	finken	Gefütterte Kinder-Hausschuhe mit Kordelzug

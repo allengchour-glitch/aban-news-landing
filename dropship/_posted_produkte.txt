@@ -1854,3 +1854,6 @@ slug:befullbare-kurzhanteln-mit-wasser-20-25-kg-54f85a
 slug:cjreel-cjmy295667401az
 pid:15449059328385
 slug:luftiger-strick-cardigan-mit-glockenarmeln
+name:kurzesrückenfreieskleidmitschleife
+pid:16817638932871
+slug:ruckenfreies-abendkleid-in-weiss
