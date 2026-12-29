@@ -17,9 +17,12 @@
 - **Der Betreiber hat DSers selbst abonniert** (Shopify-Mail 29.12. 01:36 UTC: Plan «Advanced», USD 19.90 alle 30 Tage, erste Abbuchung am 29.12.) → es kommen vermutlich weitere Artikel. Ende Januar messen, ob die Ware den Betrag einspielt (Tag `quelle-dsers`).
 - Alle neun gepflegt und zurückgelesen: 8 im Verkauf in allen sechs Kanälen, Nachtlicht im Entwurf (Lager 0, das zweite Stück kostet das Vierfache). Preise: Seifenspender 30.90, Projektor 37.90.
 
+**Runde 04:25 UTC, sonst:** 59 Neuimporte seit 00:25 (50 CJ, 9 DSers), 25 Reels bereit, 343 Social-Slots ohne Befund, Erinnerungs-Sonde an, keine neuen Haken auf der Seite. Index-Runde vom 29.12. ausgelassen: Sparmodus (keine Workflows), die Liste vom 28.12. steht noch ungeklickt auf der Seite. `geliefert` in 253 offene Artikel der ChatGPT-Pakete eingetragen.
+
 **🧥 Pelz.** Zwei Mäntel aus Polyester kamen um 04:13 als «Langer Damenmantel mit Pelzkragen» in den Shop. In der Schweiz verlangt die Pelzdeklarationsverordnung für echten Pelz Tierart, Herkunft und Gewinnungsart; wer Kunstfell «Pelz» nennt, täuscht ausserdem. Im Katalog vom 28.12. standen 25 Titel und 103 Texte mit «Fellkragen», «Pelzkragen», «Fellbesatz» ohne «Kunst».
 - **Regel `automation/lib/pelz.mjs`** (Test 28/28) in allen vier Importwegen: Lieferant sagt «faux», «仿…» oder nennt nur Kunstfaser → «Kunstfell…»; er schweigt → «Plüsch…»; er nennt echten Pelz → Artikel kommt nicht in den Shop. Haustierware («Fellpflege») bleibt unberührt. Auch im ChatGPT-Auftrag.
 - **Bestand:** 123 Artikel bei CJ nachgelesen (93 Kunstfaser oder «faux», 18 ohne Angabe, 1 Bommel aus echtem Kaninchenfell → Entwurf `pelz-ungeklaert-nicht-live`), 111 Texte und 20 Titel richtiggestellt (`dropship/texte-von-hand/2912-pelz.jsonl`). Falle: «Fabric Name: Rabbit Fur» bei «100% Polyester» ist Plüsch, kein Fell.
+- **Rücklesen 05:13 UTC:** 112 von 112 gelesen, kein «Fell-/Pelzkragen» ohne «Kunst» mehr im Verkauf.
 - Die vier Mäntel von 04:13 von Hand neu beschrieben; beim Western-Mantel waren die fünf «Farben» in Wahrheit fünf Muster (Blumen, Rauten, Punkte, Wellen, kariert), beim schwarzen Mantel zeigte ein Bild einen roten.
 
 ## 29.12.2026 📦 Ohne Auswahl zählt, was der Lieferant schickt: Hauptbild und Text zeigten oft eine andere Farbe

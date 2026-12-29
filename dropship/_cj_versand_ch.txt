@@ -4125,3 +4125,14 @@ gid://shopify/Product/16617731621255	ok	Mobiler 4G-WLAN-Router M6E mit Akku
 gid://shopify/Product/16820156072327	ok	LED-Taschenlampe mit Zoom, per USB ladbar, mit oder ohne Akku
 gid://shopify/Product/15493084184961	ok	Beheizter Wimpernformer mit Display und USB-Akku
 gid://shopify/Product/15503090319745	ok	Akku-Nagelfräse mit Ladestation und 6 Aufsätzen
+gid://shopify/Product/16821100872071	ok	Tragbarer Smoothie-Mixer mit USB-Akku
+gid://shopify/Product/16800043958663	ok	Mitesser-Sauger mit Akku und Stufenanzeige
+gid://shopify/Product/15455374246273	ok	Handventilator mit LED-Licht und Powerbank-Funktion
+gid://shopify/Product/15446272835969	ok	Velo-Rücklicht mit Bremssensor und 400-mAh-Akku
+gid://shopify/Product/15446272999809	nicht-versendbar	Velorücklicht mit Blinkpfeilen und 500-mAh-Akku
+gid://shopify/Product/15481774342529	ok	USB-Stick in Werkzeugform, Hammer oder Akkuschrauber, 4–64 GB
+gid://shopify/Product/15447571661185	nicht-versendbar	LED-Platine für 3D-gedruckte Mondlampe, mit Akku
+gid://shopify/Product/16649360310663	ok	Lederrucksack mit Magnetknöpfen und Seitentaschen
+gid://shopify/Product/15458673656193	ok	Wokpfanne mit Glasdeckel für Induktion und Gas, 32 cm
+gid://shopify/Product/15481080250753	ok	Magnetischer Handy-Kameragriff mit Fernauslöser
+gid://shopify/Product/15458675065217	ok	Stielkasserolle mit Glasdeckel für Induktion und Gas
