@@ -211,6 +211,23 @@ for datei in _headers sw.js js/kit-preis.js js/kit-download.js js/checkout-confi
   fi
 done
 
+# Die Zahlungsprüfung muss auch bei hängenden Skriptabrufen starten.
+# Nur das geprüfte Browser-Skript einbetten, keine Paketdaten.
+python3 -I -B - <<'PY'
+from pathlib import Path
+
+site = Path('_site')
+skript = (site / 'js/kit-download.js').read_text(encoding='utf-8')
+if not skript.strip() or '</script' in skript.lower():
+    raise SystemExit('ZIP-Prüfung fehlt oder kann nicht sicher eingebettet werden.')
+tag = '<script src="/js/kit-download.js"></script>'
+for seite in (site / 'danke-kit.html', site / 'en/danke-kit.html'):
+    html = seite.read_text(encoding='utf-8')
+    if html.count(tag) != 1:
+        raise SystemExit(f'{seite} muss die ZIP-Prüfung genau einmal laden.')
+    seite.write_text(html.replace(tag, f'<script data-kit-download>\n{skript}</script>'), encoding='utf-8')
+PY
+
 # Erst die fertige Ausgabe abgleichen. Die Kaufkarten müssen auch in
 # der Vorschau ohne geschützte Pakete zum gespeicherten Preis passen.
 if [ -n "${DOWNLOAD_SALT:-}" ]; then

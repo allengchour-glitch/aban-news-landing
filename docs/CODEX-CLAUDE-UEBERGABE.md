@@ -1,5 +1,22 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kit-Download bei stockender Verbindung
+
+GEMESSEN am 29.12.2026 mit den öffentlichen Rückkehrseiten in Chromium
+und simulierten Bestellungen. Hielt der Browser das ZIP-Skript oder
+die E-Mail-Hilfe von Cloudflare auf, startete die Zahlungsprüfung auf
+Deutsch und Englisch auch nach 16 Sekunden nicht. Die Prüftaste blieb
+verborgen. Der Seitenbau bettet jetzt die gemeinsame ZIP-Prüfung ein.
+Die Zahlung wird vor dem Supportabschnitt geprüft.
+
+Im lokalen Test mit blockierten externen Skripten liess sich die Prüfung
+nach einem Zeitablauf erneut starten und ein fehlerhafter Abruf wiederholen.
+Alle 52 Testpakete kamen bei simulierter Freigabe bytegleich an. Keine
+echte Zahlung. Bei einem Baufehler den Skriptverweis in beiden Vorlagen
+und `js/kit-download.js` prüfen. Danach mit
+`python3 -B -m unittest discover -s tools -p test_shop_selfcheck.py` und
+`node functions/_kit_download.test.mjs` gegenprüfen und frisch bauen.
+
 ## Finanz-Kompass nach der letzten Rate
 
 GEMESSEN am 29.12.2026 mit erfundenen Eingaben. Die öffentliche Vorschau
