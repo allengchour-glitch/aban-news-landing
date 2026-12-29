@@ -77,6 +77,44 @@
   ]}
   </script>
 <style>.skip{position:absolute;left:-9999px;top:0;z-index:100;background:#1c2530;color:#fff;padding:.7rem 1rem;border-radius:0 0 14px 0;font-weight:700;text-decoration:none}.skip:focus{left:0}</style>
+
+  <style>
+    /* === Design-Rollout 2026-12-29 (Upgrade-Reihe Schritt 1) — Design-System der Startseite === */
+    :root{--bg:#fffaf2;--ink:#1c2530;--inkbg:#131c26;--gold:#f0a93a;--amber:#e8890c;--line:#e9e2d2;--muted:#5c6773}
+    .wrap{max-width:1160px}
+    header{background:var(--inkbg);border-bottom:0;padding:.9rem 0}
+    .brand{color:#fff}
+    nav a{color:#a9bccd}
+    nav a:hover{color:var(--gold)}
+    .btn{background:var(--amber);color:var(--inkbg)}
+    .btn:hover{background:var(--gold)}
+    .hero{background:var(--inkbg);border-radius:24px;padding:clamp(1.6rem,3.5vw,2.8rem);margin-top:1.5rem;text-align:left;display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+    .hero .badge{background:rgba(240,169,58,.16);color:var(--gold)}
+    .hero h1{color:#fff;font-size:clamp(2.4rem,5.2vw,3.9rem);line-height:1.04;letter-spacing:-.03em}
+    .hero .lead{color:#a9bccd;margin:0;max-width:52ch}
+    .hero-img{margin:0}
+    .hero-img img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid rgba(240,169,58,.5);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+    section.block{padding:2.5rem 0 .6rem;border-top:0}
+    section.block h2{font-size:clamp(1.95rem,4.2vw,2.95rem);letter-spacing:-.03em;line-height:1.08;margin-bottom:1.2rem}
+    .faq details{border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(28,37,48,.07)}
+    .faq summary{padding:1.05rem 1.2rem;padding-right:2.6rem}
+    .faq summary::after{color:var(--amber-dk);right:1.2rem}
+    .faq .a{padding:0 1.2rem 1.15rem}
+    @media (min-width:1024px){
+      section.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;align-items:start}
+      section.faq h2{grid-column:1/-1}
+      section.faq details{margin-bottom:.6rem}
+    }
+    @media (max-width:820px){
+      .hero{grid-template-columns:1fr;gap:1.5rem}
+    }
+    .cta-box{background:var(--inkbg);border:0;border-top:4px solid var(--gold);border-radius:24px;padding:clamp(1.8rem,4vw,2.8rem);margin:2.5rem 0}
+    .cta-box h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.3rem)}
+    .cta-box p{color:#a9bccd}
+    footer{background:var(--inkbg);border-top:4px solid var(--gold);color:#a9bccd;padding:2rem 0;margin-top:1rem}
+    footer a{color:#a9bccd}
+    footer a:hover{color:var(--gold)}
+  </style>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -96,9 +134,12 @@
   <div class="wrap">
 
     <div class="hero">
-      <span class="badge">FAQ &amp; Hilfe</span>
-      <h1>Häufige Fragen</h1>
-      <p class="lead">Kurz und ohne Drumherum: hier findest du die Antworten auf das, was am häufigsten gefragt wird. Wenn etwas fehlt, schreib uns einfach.</p>
+      <div class="hero-txt">
+        <span class="badge">FAQ &amp; Hilfe</span>
+        <h1>Häufige Fragen</h1>
+        <p class="lead">Kurz und ohne Drumherum: hier findest du die Antworten auf das, was am häufigsten gefragt wird. Wenn etwas fehlt, schreib uns einfach.</p>
+      </div>
+      <figure class="hero-img"><img src="/assets/faq-beratung.webp" alt="Ruhige Beratung am Tisch mit Laptop im Morgenlicht" loading="lazy" decoding="async" width="1280" height="960"></figure>
     </div>
 
     <section class="block faq">
