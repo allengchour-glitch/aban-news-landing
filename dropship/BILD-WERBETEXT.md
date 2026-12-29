@@ -1,8 +1,8 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-29T20:53:22Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-29T20:54:46Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1343 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5092** in 1342 Produkten
+- Medien geprüft: **5093** in 1342 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
@@ -38,7 +38,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | SouthMoon Mugwort Bein-Patches `15448822907265` | [69861107401089](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/271cdf1d-42bb-4d8d-a235-4901202c9bb1.jpg) | 21 | legs easily not easy stick your figure Post | ENTFERNT |
 | Edelstahl-Trinkflasche «Hydro» 570 ml `15412899676545` | [69551858450817](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/30121526-a689-45d1-9ed4-91e88a11b644_water_trans.jpg) | 21 | Stainless Steel Tea Storage Drink tea with peace | offen |
 | Automatischer Futter- und Wasserspender `15453774545281` | [69926702219649](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bc25f831-6463-4c16-b5ba-d6f4edb9a0cb_trans.jpg) | 21 | Shiguang Feeder capacity for both water and food | offen |
-| Luftbefeuchter in Holzoptik, Modell 2 `15453772153217` | [69926698451329](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/92451689-d71f-4c27-be0d-757de9de3bc5_trans.jpg) | 20 | Enjoy sweet sleep Light tone humidification company does | ENTFERNT |
+| Luftbefeuchter in Holzoptik mit Farblicht `15453772153217` | [69926698451329](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/92451689-d71f-4c27-be0d-757de9de3bc5_trans.jpg) | 20 | Enjoy sweet sleep Light tone humidification company does | ENTFERNT |
 | K52 Bluetooth Anruf Smartwatch Ultra-lange Stand `15523922149761` | [70771616350593](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2403041355130327300.jpg) | 20 | Screen IPS material screen makes color saturation are | offen |
 | Bauch-Fitnessgerät `15453793321345` | [69926766707073](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c3952d36-5d67-4b41-9636-e63f2e612682_trans.jpg) | 20 | New upgraded model steel Silent and noiseless Target | offen |
 | Magnetische Wimpern mit Applikator im Etui `15453769138561` | [69926689341825](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/139c7f2f-5dd6-4bde-8996-51550972abd7_fine.jpg) | 19 | Added magnetic groove Adsorbed eyelashes Upward curved clip | offen |

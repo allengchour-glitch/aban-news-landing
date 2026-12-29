@@ -4213,3 +4213,6 @@ gid://shopify/Product/15496499003777	ok	Heckrahmen-Bügel mit LED-Rücklicht fü
 gid://shopify/Product/15517526327681	ok	Smartwatch mit länglichem 1.8-Zoll-Farbdisplay
 gid://shopify/Product/15479513514369	ok	Runde Smartwatch mit Pulsanzeige und Musiksteuerung
 gid://shopify/Product/15480161993089	ok	Smartwatch für Herren mit AMOLED-Display und Bluetooth
+gid://shopify/Product/15480178835841	ok	Smartwatch mit Körperanalyse & Bluetooth-Anruf
+gid://shopify/Product/15480479252865	ok	Smartwatch mit Gesundheits- und Anruffunktion
+gid://shopify/Product/15484227486081	ok	Smartwatch mit Sauerstoffmessung

@@ -1,8 +1,13 @@
 {
- "stand": "2026-12-28T10:24:55Z",
+ "stand": "2026-12-29T20:50:29Z",
  "schichten": {
   "Standort: cjdropshipping": {
    "proben": 3,
+   "ohne_tarif": [],
+   "unklar": 0
+  },
+  "Standort: dsers-fulfillment-service": {
+   "proben": 4,
    "ohne_tarif": [],
    "unklar": 0
   },
