@@ -213,6 +213,8 @@ PRUEFUNGEN = [
     ("CODEX-LIEFERUNG-TEST", ["python3", "automation/codex_lieferung.py", "--selbsttest"], "exit", "--selbsttest"),
     ("SHOPIFY-DROSSEL-TEST", ["python3", "automation/seo_autopilot_drossel_test.py"], "exit", "_test.py"),
     ("GELIEFERT-TEST", ["python3", "automation/geliefert.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("PELZ-TEST", [NODE, "automation/lib/pelz_test.mjs"], "exit", "_test.mjs"),
+    ("DSERS-TEST", ["python3", "automation/dsers_pflege.py", "--selbsttest"], "exit", "--selbsttest"),
     ("EINE-AUSFUEHRUNG-TEST", [NODE, "automation/lib/eine_ausfuehrung_test.mjs"], "exit", "_test.mjs"),
     ("MASSNAHMEN-TEST", ["python3", "automation/massnahmen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UEBERSETZUNG-TEST", ["python3", "automation/uebersetzung_von_hand.py", "--selbsttest"], "exit", "--selbsttest"),

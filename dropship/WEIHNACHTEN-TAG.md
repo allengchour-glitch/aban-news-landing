@@ -1,11 +1,11 @@
-# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-12-27 22:12 UTC
+# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-12-29 04:45 UTC
 
-Aktiv mit Tag: 450 · verdient (Weihnachtswort im Titel): 443 · unverdient Partydeko: 1 → entfernt 1, Fehler 0 · unverdient andere Quelle (nur gemeldet): 6
+Aktiv mit Tag: 448 · verdient (Weihnachtswort im Titel): 442 · unverdient Partydeko: 0 → entfernt 0, Fehler 0 · unverdient andere Quelle (nur gemeldet): 6
 
 Regel: `data/weihnachten_tag_regel.json`.
 
 ## Unverdient, Partydeko
-- Deko-Stühlchen mit Spruchtafel für den Baum (`weihnachts-ornament-heaven-chair-947072`)
+
 
 ## Unverdient, andere Quelle (nur gemeldet)
 - Lange Kapuzenjacke in Strick-Optik mit Muster — Damenmode (`cape-jacke-mit-abstraktem-3d-weihnachtsdruck-629600`)

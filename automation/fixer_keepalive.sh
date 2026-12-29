@@ -3157,6 +3157,15 @@ fi
       fi
     fi
   fi
+  # 🛍️ DSERS (29.12.2026): Artikel, die über die App DSers (AliExpress) in den Shop kommen, kennt kein anderer Automat. Stündlich: neue erkennen (Verzeichnis
+  # dropship/_dsers_artikel.tsv, schützt vor ohne_lieferantenref_guard), nur Lagerware verkaufen, Einkaufspreis als Streichpreis weg, Verlustpreise heben,
+  # ausverkauft → Entwurf und zurück. Was von Hand fehlt, steht in /tmp/dsers_stand.txt und erscheint im Keepalive. Ablauf: dropship/dsers/LIESMICH.md
+  DS=/tmp/dsers_pflege.log
+  if [ -f "$REPO/automation/dsers_pflege.py" ] && [ $(( $(date +%s) - $(stat -c %Y "$DS" 2>/dev/null || echo 0) )) -gt 3300 ]; then
+    touch "$DS"
+    ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_dsers.lock; flock -n 9 || exit 0; exec >> \"$DS\" 2>&1; echo \"START \$(date -u +%FT%TZ)\"; SCHARF=1 timeout 300 python3 automation/dsers_pflege.py" 9>&- & )
+    if tail -n 6 "$DS" 2>/dev/null | grep -q "Traceback\|FEHLER\|abweichend"; then echo "$(date -u +%H:%M) ⚠️ dsers: letzter Lauf mit Fehler ($DS)"; else echo "$(date -u +%H:%M) dsers gestartet"; fi
+  fi
   # 📦 WAS KOMMT AN? (29.12.2026): Artikel ohne Auswahl, deren Bilder mehrere Farben zeigen — geliefert.py fragt CJ, welche EINE Ausführung geschickt
   # wird (dropship/_geliefert.tsv, 10 Punkte je Artikel, idempotent), und schreibt sie als Feld «geliefert» in die offenen ChatGPT-Pakete, damit das
   # Hauptbild die gelieferte Farbe zeigt. Stündlich höchstens 60 gemeldete + 240 aus den Paketen; ist alles gemessen, kostet der Lauf keine Punkte.

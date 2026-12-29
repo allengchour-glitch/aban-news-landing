@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import { chf as preisBasis, kosten, gewicht } from './cj_preis.mjs';
 import { ausfuehrungZuerst } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn
+import { pelzRichtig, pelzStand } from './lib/pelz.mjs';   // 29.12.2026: «Pelzkragen» aus Polyester heisst Kunstpelz, echter Pelz kommt nicht in den Shop
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand; dieser nur von Hand gestartete Importer kannte die Regel nicht
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): 4. CJ-Anlegepfad ohne Tor — keine Erwachsenen-Ware anlegen (dropship/EROTIK-TOR-2112.md)
 import { rechtTor } from './lib/neuware_tore.mjs';   // ⚖️ 28.12.2026: auch dieser Reserve-Importer (nur Handstart, .github/workflows/cj-gaps.yml) legt keine verbotene oder nachweispflichtige Ware an
@@ -265,7 +266,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
     const collId = await ensureColl(cfg);
     for (let i = 0; i < picks.length; i++) {
       const p = picks[i];
-      const title = (titles[i] || p.nameEn).replace(/["<>]/g, '').trim();
+      const title = pelzRichtig((titles[i] || p.nameEn).replace(/["<>]/g, '').trim(), pelzStand(p.nameEn));
       const price = chf(p.cost);
       const handle = (title.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')).slice(0, 60) || ('cj-' + p.pid);
       // Varianten: Farbe/Grösse aus CJ ableiten (sonst Einheit)

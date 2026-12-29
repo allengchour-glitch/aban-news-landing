@@ -707,6 +707,7 @@ fi
 
 [ -f "$REPO_AUTO/printful_entwurf_wache.py" ] && { ( cd "$REPO_AUTO/.." && SCHARF=1 timeout 90 python3 "$REPO_AUTO/printful_entwurf_wache.py" 2>/dev/null | grep "⚠️" ) || true; }   # 23.12. (#1070): Kundenbild statt Muster
 timeout 180 python3 "$REPO_AUTO/bestell_ampel.py" 2>/dev/null || echo "BESTELLUNGEN: unklar (Ampel-Skript fehlt oder > 180 s)"   # 19.10. (AMP-6): timeout
+[ -s /tmp/dsers_stand.txt ] && cat /tmp/dsers_stand.txt   # 29.12.2026: nur wenn DSers-Artikel (AliExpress) noch von Hand zu pflegen sind (dropship/dsers/LIESMICH.md)
 # 19.10.2026: Pflichten, die nur eine Claude-Sitzung erledigen kann (Search Console über den OpenSEO-Konnektor): als Zeile, die die 4-h-Routine liest
 python3 "$REPO/tools/gsc_schnappschuss.py" --faellig 2>/dev/null || true
 # 21.12.2026 (Betreiber «index in 24 h automatisieren»): steht die Index-Liste von heute? Die Runde läuft täglich über die Routine «Index-Runde täglich» + Workflow

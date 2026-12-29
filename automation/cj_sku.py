@@ -98,6 +98,16 @@ def leerzeichen_form(sku):
 _EIGENER_WEG = re.compile(r"^(?:fortura-\S+|\d{6,8}_\d{4,6}|GLOBAL-\S+)$", re.I)
 
 
+# 29.12.2026: Artikel aus der App DSers tragen AliExpress-Merkmalnummern («14:193», «136:173#Black;200000531:193#4000K»). Bestellen kann sie nur ein Mensch in DSers → familie «ohne»,
+# aber mit eigenem Hinweis in der Bestell-Ampel; belegt ist die Quelle über dropship/_dsers_artikel.tsv (dsers_pflege.py).
+_ALI = re.compile(r"^\d{1,12}:-?\d+(?:#[^;]*)?(?:;\d{1,12}:-?\d+(?:#[^;]*)?)*$")
+
+
+def aliexpress_form(sku):
+    """True für die Merkmalnummern, die DSers als Artikelnummer schreibt."""
+    return bool(_ALI.match((sku or "").strip()))
+
+
 def eigener_weg(sku):
     """True, wenn ein anderer Automat als der CJ-Bestellmotor diese Ware bestellt (Fortura, Printful, Prodigi). CJ selbst zählt NICHT dazu."""
     return bool(_EIGENER_WEG.match((sku or "").strip()))
@@ -220,6 +230,9 @@ def _selbsttest():
         ok(f"eigener Weg verworfen: {s!r}", not eigener_weg(s))
     # familie(): EINE Antwort für Motor und Ampel
     ok("familie cj", all(familie(x) == "cj" for x in ("CJ-2608071241571604000", "cj-slug-egal", "CJYDQXHB00011-BROWN-39", "CJY 104734501AZ", "CJLS291603531EV")))
+    ok("AliExpress-Form (DSers): Merkmalnummern ja, CJ/Printful/Uhrzeit-artige Slugs nein, Bestellweg bleibt «ohne»",
+       all(aliexpress_form(x) and familie(x) == "ohne" for x in ("14:193", "14:691#P4D Silver Foam;200007763:201336100", "136:173#Black;200000531:193#4000K;200007763:201336100;272777098:1669#with 18650 battery", "14:29#3 colors; "[:-2]))
+       and not any(aliexpress_form(x) for x in ("CJ-2608071241571604000", "CJYD385792501AZ", "5599797_4012", "", None, "fortura-14:193", "14:", "SET-14:193", "14:193;")))
     ok("familie eigen", all(familie(x) == "eigen" for x in ("fortura-1234", "5599797_4012", "9000001_10163", "GLOBAL-FAP-A4")))
     ok("familie ohne", all(familie(x) == "ohne" for x in ("SET-AURA-3", "", None, "BB-659558", "TRANSFER-A3", "WM-TRIKOT-RO-XL", "LX-BUNDLE-ABC", "9000001_4012_x")))
     ok("familie: belegte Zuordnung macht eine Fremd-SKU zu 'cj'", familie("LX-23-KRISTALL-SET-3-TEILIG", lambda s: s == "LX-23-KRISTALL-SET-3-TEILIG") == "cj"

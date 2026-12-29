@@ -70,6 +70,7 @@ import { familienWerte, kanarienGruen as familiensetKanarien } from './familiens
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 24.11.2026: Einzel-Akkus/Powerstations = kein CH-Versand
 import { keyNorm, kanarienGruen as punktKanarien, dreiGroesse, dreiKanarienGruen } from './lib/punktgroesse.mjs';
 import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
+import { pelzTor } from './lib/pelz.mjs';   // 29.12.2026: «Pelzkragen» aus Polyester heisst Kunstpelz, echter Pelz kommt nicht in den Shop
 import { wertDeListe } from './lib/wert_de_bruecke.mjs';   // 17.12.2026 Reste: «Black Sleeve» → «Schwarz Ärmel» schon beim Import   // 17.12.2026: «Yellow-36.» → Farbe + Grösse 36 (data/punktgroesse_regel.json)
 const PUNKT_OK=punktKanarien(); if(!PUNKT_OK)console.error('punktgroesse: Kanarien rot — variantKey bleibt roh');
 const DREI_OK=dreiKanarienGruen(); if(!DREI_OK)console.error('punktgroesse drei: Kanarien rot — dreistellige Grösse bleibt Farbe');
@@ -380,6 +381,9 @@ for(const p of cand){
  { const rg=rechtTor({titel:title, text:g.html||'', cjName:p.productNameEn||d?.productNameEn||'', cjText:[d?.description,d?.materialNameEn].flat().filter(Boolean).join(' '), varianten:(d?.variants||[]).map(v=>v.variantNameEn||v.variantKey)});
    if(rg){ console.log('  ⛔ skip(recht-tor) pid='+p.pid, rg.slice(0,110), '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
  g={...g, html:textSauber(g.html,{typ:d?.categoryName||''})};
+ { const pz=pelzTor({titel:title, html:g.html||'', quelle:[p.productNameEn,d?.productNameEn,d?.productName,d?.description,d?.materialNameEn].flat().filter(Boolean).join(' ')});
+   if(pz?.sperre){ console.log('  ⛔ skip(pelz) pid='+p.pid, pz.grund, '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
+   if(pz){ console.log('  🧥 pelz →', pz.stand, pz.titel.slice(0,60)); title=pz.titel; g={...g, html:pz.html}; } }
  // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
  { const tw=technikWache(title, g.html||'');
    if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

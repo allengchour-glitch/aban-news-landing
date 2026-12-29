@@ -1460,3 +1460,4 @@
 15495086997889	kein-stecker-merkmal	2026-12-27	Kabelloses Mini-Glätteisen mit Akku, schwarz
 15495121797505	eu-variante-belegt	2026-12-27	Schmales Glätteisen mit Temperaturstufen, blau-silber
 15496332870017	kein-stecker-merkmal	2026-12-27	Hunde-Suchspielzeug in Toasterform
+16853741699463	mehrere-varianten	2026-12-29	Hundespielzeug in Föhnform mit Kordel

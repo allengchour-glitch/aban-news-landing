@@ -71,9 +71,18 @@ def gueltige_ref(sku):
     return any(k.match(kern) for k in _KERN)
 
 
-def hat_quelle(p):
-    """Produkt gilt als bestellbar, wenn IRGENDEINE Variante eine formgültige Referenz trägt."""
-    return any(gueltige_ref(v["sku"]) for v in p["variants"]["nodes"])
+def dsers_artikel(pfad="dropship/_dsers_artikel.tsv"):
+    """29.12.2026: Artikel aus der App DSers — ihre Quelle steht in DSers, nicht in der Artikelnummer (Verzeichnis: dsers_pflege.py)."""
+    try:
+        return {z.split("\t")[0] for z in open(pfad, encoding="utf-8") if z[:1].isdigit()}
+    except OSError:
+        return set()
+
+
+def hat_quelle(p, dsers=None):
+    """Produkt gilt als bestellbar, wenn IRGENDEINE Variante eine formgültige Referenz trägt oder es im DSers-Verzeichnis steht."""
+    return any(gueltige_ref(v["sku"]) for v in p["variants"]["nodes"]) or \
+        str(p.get("id") or "").split("/")[-1] in (dsers_artikel() if dsers is None else dsers)
 
 
 def gql(q, v=None):

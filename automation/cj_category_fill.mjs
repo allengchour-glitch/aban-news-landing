@@ -58,6 +58,7 @@ import { teilAlsGeraet } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
 import { produktdetails } from './cj_specs.mjs';
 import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe, geliefertZeile } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
+import { pelzTor } from './lib/pelz.mjs';   // 29.12.2026: «Pelzkragen» aus Polyester heisst Kunstpelz, echter Pelz kommt nicht in den Shop
 import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei, textKiDa } from './groq_text.mjs';
@@ -909,6 +910,9 @@ for(const [cat,label] of grp.cats){
    // ⚖️ 27.12.2026 Rechts-Tor (automation/lib/neuware_tore.mjs → recht_sperre.mjs, gemeinsam mit main): verboten oder nur mit Nachweis verkäuflich → nicht anlegen.
    { const rg=rechtTor({titel:title, text:g.html||'', cjName:d.productNameEn||p.productNameEn||'', cjText:[d.description,d.materialNameEn].flat().filter(Boolean).join(' '), varianten:(d.variants||[]).map(v=>v.variantNameEn||v.variantKey)});
      if(rg){ console.log('  ⛔ skip(recht-tor) pid='+p.pid, rg.slice(0,110), '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
+   { const pz=pelzTor({titel:title, html:g.html||'', quelle:[d.productNameEn,p.productNameEn,d.productName,d.description,d.materialNameEn].flat().filter(Boolean).join(' ')});
+     if(pz?.sperre){ console.log('  ⛔ skip(pelz) pid='+p.pid, pz.grund, '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
+     if(pz){ console.log('  🧥 pelz →', pz.stand, pz.titel.slice(0,60)); title=pz.titel; g={...g, html:pz.html}; } }
    { const tw=technikWache(title, g.html||'');
      if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
      if(tw.grund) console.log('  technik-korrigiert', tw.grund);

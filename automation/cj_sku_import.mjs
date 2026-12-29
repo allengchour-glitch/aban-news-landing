@@ -25,6 +25,7 @@ import { bildFrage, bildFrei, bildTitelTor } from './lib/bild_frage.mjs';   // 2
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { produktdetails } from './cj_specs.mjs';
 import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
+import { pelzTor } from './lib/pelz.mjs';   // 29.12.2026: «Pelzkragen» aus Polyester heisst Kunstpelz, echter Pelz kommt nicht in den Shop
 import { googleKategorie } from './google_kategorie.mjs';
 import { typAusKategorie } from './produkttyp_aus_kategorie.mjs';   // 05.10.: Typ statt «Trend-Produkt»
 import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
@@ -496,6 +497,9 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   { const rg = rechtTor({ titel: title, text: g.html || '', cjName: d.productNameEn || '', cjText: [d.description, d.materialNameEn].flat().filter(Boolean).join(' '), varianten: (d.variants || []).map(v => v.variantNameEn || v.variantKey) });
     if (rg) { console.log('  ⛔ skip(recht-tor) pid=' + pid, rg.slice(0, 110), '|', title.slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
   g = { ...g, html: textSauber(g.html, { typ: d.categoryName || '' }) };
+  { const pz = pelzTor({ titel: title, html: g.html || '', quelle: [d.productNameEn, d.productName, d.description, d.materialNameEn].flat().filter(Boolean).join(' ') });
+    if (pz?.sperre) { console.log('  ⛔ skip(pelz) pid=' + pid, pz.grund, '|', title.slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
+    if (pz) { console.log('  🧥 pelz →', pz.stand, pz.titel.slice(0, 60)); title = pz.titel; g = { ...g, html: pz.html }; } }
   // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
   { const tw=technikWache(title, g.html||'');
     if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

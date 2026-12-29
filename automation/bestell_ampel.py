@@ -718,8 +718,13 @@ def _bestellungen(holen=None, watch=None, jetzt=None):
             fam = [cj_sku.familie(x, _zuordnung) for x in skus]
             warn = warnung(h, [watch[k].get("status") for k in lx], o.get("displayFulfillmentStatus") == "UNFULFILLED", fam)
             ohne_skus = sorted({(x or "").strip() or "ohne SKU" for x, f in zip(skus, fam) if f == "ohne"})
-            if not lx and ohne_skus and "cj" not in fam:
-                st += f", kein Bestellweg für {', '.join(ohne_skus)[:80]}"
+            ali = [x for x in ohne_skus if cj_sku.aliexpress_form(x)]   # 29.12.2026: Ware aus der App DSers bestellt kein Automat — sagen, wo es geht, auch im Mischkorb
+            rest = [x for x in ohne_skus if x not in ali]
+            if not lx and rest and "cj" not in fam:
+                st += f", kein Bestellweg für {', '.join(rest)[:80]}"
+            if ali:
+                st += f", {len(ali)}× AliExpress-Ware: nur von Hand in der App DSers bestellbar (Shopify → Apps → DSers → Bestellungen)"
+                warn = warn or (" ⚠️" if h > 0.75 else "")
             warn = warn or unversandt_warnung([watch[k].get("status") for k in lx], h)
             texte = [f"{li.get('title') or ''} {li.get('variantTitle') or ''}" for li in o["lineItems"]["nodes"]]
             eqw = drohne_equick_warnung(texte, {k: watch[k] for k in lx}, _eq_quittiert())

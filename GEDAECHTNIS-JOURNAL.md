@@ -7,6 +7,19 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 29.12.2026 🛍️ Artikel aus DSers (AliExpress) kennt kein Automat · 🧥 «Pelzkragen» heisst hier echter Pelz
+
+**🛍️ DSers.** Zwischen 01:54 und 02:33 UTC legte die App «DSers-AliExpress Dropshipping» neun Artikel an (Seifenspender, Lichtleiste, Nachtlicht, Sonnenuntergangslampe, Sternenprojektor, Milchaufschäumer, Fusselrasierer, Schaumspender, Wurkkos FC11C). Titel und Text waren gut, alles andere fehlte:
+- **Kein Bestellweg:** Artikelnummern wie «14:193» oder «136:173#Black;…» kennt weder `cj_order_engine.py` noch ein anderer Automat. Bestellen geht nur von Hand in DSers. Neu sagt das die Bestell-Ampel im Klartext (auch im Mischkorb), ⚠️ nach 45 Minuten.
+- **Sie wären still verschwunden:** `ohne_lieferantenref_guard.py` hätte sie am Nachmittag gedraftet (keine bekannte Nummernform). Neu gilt ein Artikel im Verzeichnis `dropship/_dsers_artikel.tsv` als belegt.
+- Verkaufbar auch bei Lager 0, Einkaufspreis als Streichpreis öffentlich in den Artikeldaten, drei Preise unter der Verlustgrenze, Auswahl «Ships From: China Mainland», nur im Onlineshop, keine Kategorie, keine Tags, englische Adressen, Hauptbild mit Werbetext oder in einer Farbe, die niemand liefert.
+- **Werkzeug `automation/dsers_pflege.py`** (Selbsttest 25/25, stündlich im Aufseher, Log /tmp/dsers_pflege.log) erkennt neue Artikel, sichert Lager und Preis, nimmt Ausverkauftes heraus und holt es zurück; was von Hand fehlt, steht als «DSERS: … ungepflegt» im Keepalive. Ablauf und Vorlagen: `dropship/dsers/LIESMICH.md`.
+- Alle neun gepflegt und zurückgelesen: 8 im Verkauf in allen sechs Kanälen, Nachtlicht im Entwurf (Lager 0, das zweite Stück kostet das Vierfache). Preise: Seifenspender 30.90, Projektor 37.90.
+
+**🧥 Pelz.** Zwei Mäntel aus Polyester kamen um 04:13 als «Langer Damenmantel mit Pelzkragen» in den Shop. In der Schweiz verlangt die Pelzdeklarationsverordnung für echten Pelz Tierart, Herkunft und Gewinnungsart; wer Kunstfell «Pelz» nennt, täuscht ausserdem. Im Katalog vom 28.12. standen 25 Titel und 103 Texte mit «Fellkragen», «Pelzkragen», «Fellbesatz» ohne «Kunst».
+- **Regel `automation/lib/pelz.mjs`** (Test 28/28) in allen vier Importwegen: Lieferant sagt «faux», «仿…» oder nennt nur Kunstfaser → «Kunstfell…»; er schweigt → «Plüsch…»; er nennt echten Pelz → Artikel kommt nicht in den Shop. Haustierware («Fellpflege») bleibt unberührt. Auch im ChatGPT-Auftrag.
+- Die vier Mäntel von 04:13 von Hand neu beschrieben; beim Western-Mantel waren die fünf «Farben» in Wahrheit fünf Muster (Blumen, Rauten, Punkte, Wellen, kariert), beim schwarzen Mantel zeigte ein Bild einen roten.
+
 ## 29.12.2026 📦 Ohne Auswahl zählt, was der Lieferant schickt: Hauptbild und Text zeigten oft eine andere Farbe
 
 Verbesserungsrunde 00:25 UTC. ChatGPT meldete in den Paketen 1–31 bei 117 Artikeln «Bilder zeigen mehrere Farben, es gibt keine Auswahl» (`wahl-fehlt`).
