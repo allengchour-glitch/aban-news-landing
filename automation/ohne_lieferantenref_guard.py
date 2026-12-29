@@ -85,6 +85,12 @@ def hat_quelle(p, dsers=None):
         str(p.get("id") or "").split("/")[-1] in (dsers_artikel() if dsers is None else dsers)
 
 
+def ist_dienstleistung(p):
+    """29.12.2026: Der Betreiber legt über die App Muse eigene Dienstleistungen an (Typ «Dienstleistung», kein Versand, keine Artikelnummer).
+    Dahinter steht kein Lieferant; ob sie verkauft werden, entscheidet er. Nur der genaue Typ zählt."""
+    return str(p.get("productType") or "").strip().lower() == "dienstleistung"
+
+
 def gql(q, v=None):
     with open("/tmp/_or.json", "w") as f:
         f.write(json.dumps({"query": q, "variables": v or {}}))
@@ -182,10 +188,11 @@ def main():
         return wiederbeleben()
     cur, treffer, geprueft, pod = None, [], 0, 0
     gk = 0        # 29.11.2026: Geschenkkarten haben nie eine Lieferanten-SKU (Shopify liefert den Code) -> verschont
+    dienst = 0
     schein = []   # SKU sieht aus wie eine Referenz, ist aber keine
     while True:
         d = gql('query($c:String){products(first:100,after:$c,query:"status:ACTIVE"){'
-                'pageInfo{hasNextPage endCursor} nodes{id title tags isGiftCard '
+                'pageInfo{hasNextPage endCursor} nodes{id title tags isGiftCard productType '
                 'variants(first:60){nodes{sku}}}}}', {"c": cur})
         pg = (d.get("data") or {}).get("products")
         if not pg:
@@ -194,6 +201,9 @@ def main():
             geprueft += 1
             if p.get("isGiftCard"):
                 gk += 1                        # 29.11.2026: luxestyle-gutschein wurde 11:36 UTC gedraftet (Seite 404)
+                continue
+            if ist_dienstleistung(p):
+                dienst += 1                    # 29.12.2026: Dienstleistung des Betreibers (App Muse), nie eine Lieferanten-SKU
                 continue
             if any((v["sku"] or "").strip() for v in p["variants"]["nodes"]):
                 # SKU vorhanden — aber trägt sie die FORM einer echten Referenz?
@@ -218,7 +228,7 @@ def main():
         cur = pg["pageInfo"]["endCursor"]
 
     print(f"{geprueft} aktive Produkte | ohne jede Lieferanten-SKU: {len(treffer)} "
-          f"| POD ausgenommen: {pod} | Geschenkkarten verschont: {gk}", flush=True)
+          f"| POD ausgenommen: {pod} | Geschenkkarten verschont: {gk} | Dienstleistungen verschont: {dienst}", flush=True)
     if schein:
         print(f"⚠️ {len(schein)} Produkte tragen eine SKU OHNE gültige Referenzform "
               f"(getarnte Slugs wie 'CJ-ANTIGRAV-HUMID' / 'cool-turtle') — nur gemeldet:",

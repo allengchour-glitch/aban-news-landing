@@ -464,3 +464,4 @@ CJYS128839801AZ	2026-12-29	JURY 4.83: Das erste Bild ist unscharf und zeigt den 
 CJLY202779001AZ	2026-12-29	JURY 7: Das erste Bild zeigt nur einen stark angeschnittenen schwarzen Träger/Teil des Kleids, dadurch erkennt man auf dem Handy
 CJJJCWGY02714-Pink-300ml	2026-12-29	JURY 5.67: Das Produkt ist im ersten Bild zwar erkennbar, aber relativ klein und der Hund dominiert stärker als die Trinkflasche. D
 CJJS119111001AZ	2026-12-29	JURY 7: Das erste Bild zeigt nur einen Stoff-/Saum-Close-up; als Kundin erkenne ich nicht sofort Yoga-Hosen und schon gar nicht 
+CJGY191930702BY	2026-12-29	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, 0, 0, 0, 0, 3, 0, 3, 0] (Soll -1..1) | Loop-Naht 15.3 > 1,3 x Referenz 11.48

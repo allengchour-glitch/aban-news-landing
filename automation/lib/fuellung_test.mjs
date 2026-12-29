@@ -23,6 +23,8 @@ ok('keine Daunen bleibt', r('Füllung aus Polyester, keine Daunen') === 'Füllun
 ok('Daunen‑ und Baumwollfüllung', r('Daunen‑ und Baumwollfüllung') === 'Wattefüllung' && r('Down‑Baumwollfüllung') === 'Wattefüllung' && r('mit einer Daunen-Polyester-Mischfüllung') === 'mit einer Wattefüllung');
 ok('Fütterung aus', r('Dicke Fütterung aus Daunen und Baumwolle') === 'Dicke Fütterung aus Watte');
 ok('kein doppeltes mit', r('Plus-Size Steppjacke mit Kapuze aus Baumwolle') === 'Plus-Size Steppjacke mit Kapuze und Wattefüllung' && r('Kinderwintermantel aus Baumwolle mit Kapuze') === 'Kinderwintermantel mit Wattefüllung und Kapuze' && r('Wattierte Damenjacke mit Daunen-Baumwolle') === 'Wattierte Damenjacke');
+ok('englischer Rest «Down‑Cotton»', r('ist mit Down‑Cotton gefüllt') === 'ist mit Watte gefüllt' && r('Down‑Cotton‑Füllung') === 'Wattefüllung' && r('Down Cotton Wattierung') === 'Wattierung');
+ok('englischer Rest «Polyester‑Cotton» nur als Füllung', r('Füllmaterial aus Polyester‑Cotton') === 'Füllmaterial aus Polyesterwatte' && r('gefüttert mit PP Cotton') === 'gefüttert mit Polyesterwatte' && r('Stoff: Polyester-Cotton') === 'Stoff: Polyester-Cotton');
 ok('leer', r('') === '' && r(null) === null);
 ok('Reinigungsmittel für Daunenjacken: Tor greift ohne Watte-Quelle nicht', fuellungTor({ titel: 'Reinigungsmittel für Daunenjacken', html: '', quelle: 'Down jacket cleaner foam' }) === null);
 ok('Tor: echte Daune bleibt', fuellungTor({ titel: 'Kurze Daunenjacke', html: '<p>Daunen</p>', quelle: '白鸭绒羽绒服' }) === null);

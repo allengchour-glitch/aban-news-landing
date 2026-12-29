@@ -2153,5 +2153,28 @@
  "16652814975367": {
   "weg": "110×1[16]0cm",
   "grund": "CJ führt 110×110 und 110×160 cm teurer als 110×240 cm, Preis verrutscht"
+ },
+ "16855559078279": {
+  "auswahl": [
+   "Motiv",
+   {
+    "A Style": "Santas Werkstatt",
+    "B Style": "Weihnachtsladen",
+    "C Style": "Kaminzimmer",
+    "D Style": "Geschmücktes Haus"
+   }
+  ]
+ },
+ "16855594762631": {
+  "auswahl": [
+   "Farbe",
+   {
+    "Red": "Rot",
+    "Black": "Schwarz",
+    "Camouflage": "Camouflage",
+    "Mud color": "Braun",
+    "Green": "Olivgrün"
+   }
+  ]
  }
 }

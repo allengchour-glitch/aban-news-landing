@@ -462,6 +462,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-29 · 📏 **Grössen im Text folgen der Auswahl: 690 Texte nannten andere, meist fehlten die grossen (`groessen_text_wache.py` täglich). Artikel vom Typ «Dienstleistung» gehören dem Betreiber, kein Wächter nimmt sie heraus.** Journal 29.12. 📏
 - 2026-12-29 · 🧾 **Vor jeder Nachfrage beim Lieferanten die eigene Quelle lesen: Der Lieferschein zu #1059 lag 19 Tage bei Fortura (`fortura_xml.py --liste`), weil «bestellt» als erledigt galt; kein Zustand ist unbefristet «in Ordnung».** Journal 29.12. 🧾
 - 2026-12-29 · 📮 **Sendungsnummer bei der Post selbst nachsehen, bevor es heisst «nicht angekommen» (#1033 war seit 7 Wochen zugestellt); nach einem Rücklauf verschickt CJ mit NEUER Nummer, `paket_waechter.py` trägt sie im Shop ein; eine leere Antwort löscht keinen Stand.** Journal 29.12. 📮
 - 2026-12-29 · 🔁 **Suchtitel tragen KEINEN Shop-Zusatz, egal welches Werkzeug schreibt (`seo_titel_grenze.MARKE`): 465 bereinigte Titel hatten ihn nach den ChatGPT-Lieferungen wieder.** Journal 29.12. 🔁
@@ -470,7 +471,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-29 · 📦 **Ohne Auswahl zählt, was CJ schickt: Führt CJ nur EINE Ausführung, gehört ihr Bild nach vorn und ihre Farbe in den Text (25 von 66 zeigten eine Farbe, die niemand liefert); `geliefert.py` misst, `lib/eine_ausfuehrung.mjs` im Import.** Journal 29.12. 📦
 - 2026-12-28 · 🤝 **Grössen stehen jetzt aufsteigend (`groessen_ordnung.py` täglich); zwei gleich benannte Ausführungen = Name nach dem Bild; bearbeitete Mails: Etikett + gelesen, ungelesen nur, was ER tun muss.** Journal 28.12. 🤝
 - 2026-12-28 · 🖼️ **Ein Drittel der Titel passte nicht zum Bild: Leser am Bogen + zweiter Schreiber mit Artikelkarte, nie der Vorschlag aus einem Bild allein; Kategorien brauchen Warengruppe + Wörter; Produktdetails putzt `faktenblock_wache.py` täglich.** Journal 28.12. 🖼️
-- 2026-12-28 · 🔓 **Jede Sperre braucht das Skript, das sie aufhebt (3'584 Ausführungen monatelang «ausverkauft»); «schon so» nur nach Lesen des Zielzustands; nach neuen CH-Lager-Ausführungen immer `ch_lager_profil.py --scharf`.** Journal 28.12. 🖼️
 - 2026-12-28 · 🐕 **Hier verboten: Würge-/Stachelhalsband, Katzen-Laser, UV-Nagelgel, Gaskocher, IPL-Haarentfernung (`verkaufsverbot_wache.py`), Geräte nur für 110 V (`netzspannung_wache.py`); CJs chinesischer Name (`productName`) verrät die Klasse; ohne Auswahl bestimmt das HAUPTBILD, was geliefert wird; `\b` kennt in JS keine Umlaute.** Journal 28.12. 🐕
 
 - 2026-10-06 · ⛔ **Betreiber «1 nein 2 nein»: KEINE Creator-Anfragen, KEINE eigenen Gesichts-/Handyvideos — nicht erneut vorschlagen; Reichweite nur automatisch.** → Journal 06.10. 19:40

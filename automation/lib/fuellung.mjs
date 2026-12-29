@@ -30,6 +30,9 @@ export function fuellungRichtig(text, { baumwolle = false } = {}) {
   if (!text) return text;
   let t = String(text)
     .replace(KLEID, (m, w, teil, e = '') => (baumwolle && !/daunen/i.test(m) ? m : gross('winter' + teil.toLowerCase() + (e || ''), m)))
+    // 29.12.2026: Die Text-KI liess das englische Wort stehen («mit Down‑Cotton gefüllt», «Füllmaterial aus Polyester‑Cotton»)
+    .replace(/(?<![\p{L}])(?:Down|Daunen)[\s‐‑–-]*(?:Cotton|Velvet)(?:[\s‐‑–-]*(füllung|futter|fütterung|polsterung|wattierung))?(?![\p{L}])/giu, (m, a = '') => ('Watte' + a.toLowerCase()).replace('Wattewattierung', 'Wattierung'))
+    .replace(/((?:Füllmaterial|Füllung|Futter|Fütterung)\s+(?:aus|mit)\s+|(?:gefüllt|gefüttert|wattiert)\s+mit\s+)(?:Polyester|PP|Silk|Space)[\s‐‑–-]*Cotton(?![\p{L}])/giu, '$1Polyesterwatte')
     .replace(/(?:Daunen|Down)(?:-|‑)?\s*(?:und|&|\/)?\s*(?:-|‑)?\s*(?:Baumwoll|Polyester)[-‑ ]?(?:misch)?(füllung|futter|fütterung|wattierung)/giu, (m, a) => 'Watte' + a.toLowerCase())
     .replace(/Daunen(?:-|‑)?\s*(?:und|&|\/)?\s*(?:-|‑)?\s*(?:Baumwoll|Polyester)[-‑ ]?(?:mischung|gemisch)/giu, 'Watte')
     .replace(/Daunen\s*(?:und|&|\/|-|‑)?\s*(?:weicher\s+)?Baumwolle/giu, 'Watte').replace(/Baumwolle\s*(?:und|&|\/)\s*Daunen/giu, 'Watte')

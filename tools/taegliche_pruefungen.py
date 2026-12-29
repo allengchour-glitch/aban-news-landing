@@ -208,6 +208,7 @@ PRUEFUNGEN = [
     ("FAKTENBLOCK-TEST", ["python3", "automation/faktenblock_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FARBWERT-DUBLETTEN-TEST", ["python3", "automation/farbwert_dubletten.py", "--selbsttest"], "exit", "--selbsttest"),
     ("GROESSEN-ORDNUNG-TEST", ["python3", "automation/groessen_ordnung.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("GROESSEN-TEXT-TEST", ["python3", "automation/groessen_text_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FASNACHT-ANLEGEN-TEST", ["python3", "automation/fasnacht_anlegen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("TITEL-TEXT-SAMMELN-TEST", ["python3", "automation/titel_text_sammeln.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CODEX-LIEFERUNG-TEST", ["python3", "automation/codex_lieferung.py", "--selbsttest"], "exit", "--selbsttest"),

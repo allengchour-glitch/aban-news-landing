@@ -7,6 +7,16 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 29.12.2026 📏 690 Texte nannten andere Grössen als die Auswahl, meist fehlten die grossen
+
+Anlass: Verbesserungsrunde 16:25 UTC, zehn neue Importe gelesen. In einem Mantel mit sieben Grössen stand «Er ist in der Grösse M erhältlich», in einer Jacke «Down‑Cotton», in einer anderen ein Körpergewicht als Jackengewicht («90 kg (S)»).
+- **Gemessen (Katalog-Export vom 28.12., 66'780 aktive Artikel):** 690 Texte passen nicht zur Grössen-Auswahl. 137-mal «in der Grösse M erhältlich» bei mehreren Grössen, sonst Spannen und Listen («S bis XXL» bei Auswahl bis 5XL, «36 bis 46» bei 35 bis 47). Wer 3XL oder Schuhgrösse 47 sucht, liest «gibt es nicht» und geht.
+- **Behoben:** `automation/groessen_text_wache.py` (36 Prüfungen). Massgebend ist die Auswahl; geändert wird nur, wenn jeder Wert eine reine Buchstaben- oder Zahlengrösse ist. Stehen bleiben Sätze mit Massen je Grösse, «bei Grösse M–XL», «weitere Grössen …», «nicht verfügbar» und Texte, die zwei Gruppen beschreiben. 660 Artikel geschrieben und live nachgemessen: 0 falsch (30 waren seit dem Export schon neu geschrieben oder im Entwurf). Bericht `dropship/_groessen_text.tsv`, Rückweg `texte_von_hand.py --zurueck ID`. Läuft täglich im Aufseher über die Neuware der letzten drei Tage.
+- **Zehn neue Artikel von Hand** (`dropship/texte-von-hand/2912-neu2.jsonl`, `massnahmen/2912-neu2.jsonl`, `handentscheide/neu2-2912.jsonl`): «Knilange Steppjacke» → «Langer Puffermantel für Damen mit Stehkragen», das Hauptbild zeigte einen weissen Mantel, den es nicht gibt; Grösse S war beim Lieferanten fast doppelt so teuer und ist raus. Zwei Weihnachtsartikel haben jetzt ihre Auswahl (vier Puzzle-Motive, fünf Strumpf-Farben).
+- **`lib/fuellung.mjs` (30 Prüfungen):** «Down‑Cotton» und «Füllmaterial aus Polyester‑Cotton» waren englisch stehen geblieben → Watte, Polyesterwatte.
+- **`ohne_lieferantenref_guard.py`:** Artikel vom Typ «Dienstleistung» (der Betreiber legt sie über die App Muse an, derzeit 15 Entwürfe) haben nie eine Lieferantennummer und werden nicht mehr aus dem Verkauf genommen.
+- **Nächste Klasse, gemessen, noch offen:** «PP-Baumwolle» in 512 Texten ist Kunstfaserwatte, keine Baumwolle (Folgeaufgabe 55).
+
 ## 29.12.2026 🧾 Der Lieferschein zu #1059 lag 19 Tage bei Fortura, und niemand las ihn
 
 Anlass: Termin «Antwort von Fortura zu LX1059 prüfen», 15:28 UTC. Im Postfach war nichts, darum zuerst der Ordner auf dem Fortura-Server (`python3 automation/fortura_xml.py --liste`).
@@ -26081,3 +26091,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🍽️ Kunststoffgeschirr, 2G), aus CLAUDE.md verschoben 29.12.2026 (Platz für 🧾, Index > 70 KB; Verschiebe-Liste: 28.12. 🍽️)
 
 - 2026-12-28 · 🍽️ **Kunststoffgeschirr mit Bambus/Weizenstroh ist hier verboten (`fuellstoff_wache.py`), 2G/3G-Geräte funktionieren hier nicht (`mobilfunk_wache.py`); Figuren und fremde Tasten stecken im Namen der AUSFÜHRUNG; Titel immer gegen den englischen CJ-Namen lesen («Draw Box» = Lostrommel).** Journal 28.12. 🍽️
+
+## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🔓 Sperren aufheben), aus CLAUDE.md verschoben 29.12.2026 (Platz für 📏, Index > 70 KB; Verschiebe-Liste: 28.12. 🔓)
+
+- 2026-12-28 · 🔓 **Jede Sperre braucht das Skript, das sie aufhebt (3'584 Ausführungen monatelang «ausverkauft»); «schon so» nur nach Lesen des Zielzustands; nach neuen CH-Lager-Ausführungen immer `ch_lager_profil.py --scharf`.** Journal 28.12. 🖼️
