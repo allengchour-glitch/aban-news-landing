@@ -38,7 +38,8 @@ export function auswahl(alle,ich){
  for(const p of alle){
   if(!p||p.nr===ich||gesehen.has(p.nr)||!(p.nr===0||gastNr(p.nr))||typeof p.name!=='string')continue
   gesehen.add(p.nr)
-  liste.push({nr:p.nr,name:p.name.trim().slice(0,24)||(p.nr?'Gast':'Gastgeber'),ort:pruefeOrt(p.ort)})
+  const stil=typeof p.stil==='string'&&/^[0-9]{12}$/.test(p.stil)?{stil:p.stil}:{}
+  liste.push({...stil,nr:p.nr,name:p.name.trim().slice(0,24)||(p.nr?'Gast':'Gastgeber'),ort:pruefeOrt(p.ort)})
  }
  return liste
 }
@@ -143,10 +144,10 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
   if(gast){
    if(!ich||!kanal()?.open)return
    if(nun-empfangen>10000)for(const p of gruppe)p.ort=null
-   d={t:'ort',ort}
+   d={t:'ort',ort,figur:g.figur?.()}
   }else{
-   const alle=[{nr:0,name:name(),ort}]
-   for(const p of liste.values())alle.push({nr:p.nr,name:p.name,ort:nun-p.gesehen<10000?p.ort:null})
+   const alle=[{nr:0,name:name(),ort,stil:g.figur?.()?.stil}]
+   for(const p of liste.values())alle.push({nr:p.nr,name:p.name,stil:p.stil,ort:nun-p.gesehen<10000?p.ort:null})
    gruppe=auswahl(alle,0)
    d={t:'orte',alle}
   }
@@ -162,7 +163,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
  }
  return {
   anmelden(nr){ich=gastNr(nr)?nr:0},
-  gastort(p,d){
+  gastort(p,d,figur){
    const nun=Date.now()
    if(nun-p.gesehen<90)return
    const ort=pruefeOrt(d)
@@ -176,13 +177,18 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
      delete ort.pferd;delete ort.hof;delete ort.galopp
     }
    }
-   if(ort){p.ort=ort;p.gesehen=nun}
+   if(ort){
+    const f=spiel()?.pruefeFigur?.(figur)
+    if(f){p.name=f.name;p.stil=f.stil}
+    p.ort=ort;p.gesehen=nun
+   }
   },
   empfang(alle){
    if(!ich||Date.now()-empfangen<65)return
    const neu=auswahl(alle,ich)
    if(!neu.some(p=>p.nr===0))return
    gruppe=neu;empfangen=Date.now()
+   return neu.find(p=>p.nr===0).name
   },
   abgleich(){
    if(gast?!kanal()?.open:!liste.size)return ende()
