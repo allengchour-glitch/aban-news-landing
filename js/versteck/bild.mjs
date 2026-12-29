@@ -7,7 +7,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
 import { pflaster } from "./landschaft.mjs?v=14";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=15";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=16";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -1221,7 +1221,7 @@ export function grafik(canvas) {
   }
   let sperren, hoehe = 0, meer, himmel, vorlauf=0;
   const strahl = new T.Raycaster();
-  function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43) {
+  function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43,abstand3D=1) {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
     langsam = dt > .032 ? langsam + 1 : Math.max(0, langsam - 1);
     schnell = dt < .021 ? schnell + 1 : 0;
@@ -1310,7 +1310,7 @@ export function grafik(canvas) {
       const winkel=neigung+naehe*Math.max(0,.4+.56*Math.max(0,d*z)-neigung,.82-neigung);
       hoehe+=(winkel-hoehe)*(ruhig.matches || dt===0 ? 1 : 1-Math.exp(-dt*16));
       vorlauf+=((folgt.boost && !ruhig.matches ? .54 : 0)-vorlauf)*(1-Math.exp(-dt*5));
-      const abstand=(cam.aspect<1 ? 7.45 : 6.55)+vorlauf;
+      const abstand=(cam.aspect<1 ? 7.45 : 6.55)*abstand3D+vorlauf;
       const neig=Math.max(hoehe,winkel);
       const l=abstand*Math.cos(neig);
       cam.position.set(focus.x+x*l, .85+Math.sin(neig)*abstand, focus.z+z*l);

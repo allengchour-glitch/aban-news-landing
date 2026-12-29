@@ -1,6 +1,6 @@
 import {lauf} from "./etagen.mjs?v=14";
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=15";
-import { plaetze, etagenzug } from "./tarnung.mjs?v=15";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=16";
+import { plaetze, etagenzug } from "./tarnung.mjs?v=16";
 import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=13";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
@@ -21,8 +21,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=15";
-import { grafik } from "./bild.mjs?v=15";
+} from "./runde.mjs?v=16";
+import { grafik } from "./bild.mjs?v=16";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -116,7 +116,8 @@ function fenster(t, ...teile) {
 function ruhe() {
   finger=null;
   kameraFinger=false;
-  drehen=null;
+  drehen=zweiter=ursprung=null;
+  $("pad").style.transform="";
   joystick = [0, 0];
   tasten.clear();
   $("pad").firstChild.style.transform = "";
@@ -722,7 +723,7 @@ function menü() {
       "Sammle 3 Münzen mit höchstens 5 Sekunden Abstand für 2 Extrapunkte. Auch ein Tanz nahe am Sucher bringt Punkte.",
     ),
     text(
-      "Links laufen, rechts wischen zum Umsehen. Tippe auf die Minikarte, um die Kamera auszurichten. Am Computer läufst du mit WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Lauf die gelben Treppen hoch. Im OG sind die Abgänge türkis markiert. Die runden Schächte im EG verbinden beide Seiten.",
+      "Unten links ziehen zum Laufen, rechts wischen zum Umsehen. Ziehe zwei Finger im oberen Bildbereich auseinander oder zusammen, um die Entfernung zu ändern. Tippe auf die Minikarte, um die Kamera auszurichten. Am Computer läufst du mit WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Lauf die gelben Treppen hoch. Im OG sind die Abgänge türkis markiert. Die runden Schächte im EG verbinden beide Seiten.",
     ),
     ...(s.chaos || modus === "titel" ? [text("Party: Pfeifen legt eine Bananenschale. Verfehlst du beim Fangen dein Ziel, fliegt alle 4 Sekunden eine Torte in Blickrichtung. Sie macht aus einem Versteck kurz eine Ente!")] : []),
     text("Mit „Spuren“ siehst du 5 Sekunden lang frische Fußabdrücke, auch die von Kopien. Als Versteckter kannst du einmal mit deiner laufenden Kopie tauschen. Beides geht auch mit E."),
@@ -758,7 +759,13 @@ const ansichten = ["Normal", "Weit", "Nah", "3D"];
 const gespeichert = lesen("insel3d.sicht");
 let sicht = [0,1,2,3].includes(gespeichert) ? gespeichert : 0;
 let blick=0, neigung=.68, drehen, rundenKey, zielBlick=0, zielNeigung=.68;
+let zweiter,ursprung,abstand3D=1,zielAbstand=1;
+function zoomen(faktor){
+  if(sicht!==3){sicht=3;blick=zielBlick=0;kameraText();}
+  zielAbstand=Math.max(.74,Math.min(1.46,zielAbstand*faktor));
+}
 function ausrichten(){
+  zielAbstand=1;
   const p=ichJetzt();
   // Vom Rand entlang des freien Quergangs ins Spielfeld schauen.
   zielBlick=!p || s.phase==="platz" ? 0 : Math.abs(p.x)>=3
@@ -773,7 +780,8 @@ function kameraBewegen(dt){
     zielBlick-=joystick[0]*Math.min(.06,dt)*2.45;
     zielNeigung=Math.max(.38,Math.min(1.12,zielNeigung-joystick[1]*Math.min(.06,dt)));
   }
-  const k=1-Math.exp(-dt*32);
+  const k=1-Math.exp(-Math.max(0,dt)*32);
+  abstand3D+=(zielAbstand-abstand3D)*k;
   blick+=(zielBlick-blick)*k;
   neigung+=(zielNeigung-neigung)*k;
 }
@@ -817,12 +825,35 @@ function objekte() {
   fenster("Objekt wählen",text("Oder tippe im Spiel direkt auf einen Gegenstand."),liste);
 }
 addEventListener("pointerdown", e=>{
-  if (dialog.open || modus==="titel" || drehen || mix.aktiv ||
+  if (dialog.open || modus==="titel" || mix.aktiv ||
       e.target.closest("button,footer,header,dialog,#kompass") || e.button!==0) return;
+  if(e.pointerType==="touch" && finger==null && e.clientX<innerWidth*.43 &&
+      e.clientY>innerHeight*.49 && pad.style.visibility!=="hidden"){
+    const b=pad.getBoundingClientRect();
+    ursprung={x:e.clientX,y:e.clientY,gezogen:false};
+    pad.style.transform="translate("+(e.clientX-b.left-b.width/2)+"px,"+(e.clientY-b.top-b.height/2)+"px)";
+    startLenken(e);
+    return;
+  }
+  if(zweiter)return;
   e.target.setPointerCapture(e.pointerId);
+  if(drehen){
+    drehen.gezogen=true;
+    zweiter={id:e.pointerId,x:e.clientX,y:e.clientY};
+    return;
+  }
   drehen={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,gezogen:false};
 });
 addEventListener("pointermove", e=>{
+  if(zweiter && drehen){
+    const punkt=e.pointerId===zweiter.id?zweiter:e.pointerId===drehen.id?drehen:null;
+    if(!punkt)return;
+    const distanz=()=>Math.max(28,Math.hypot(zweiter.x-drehen.x,zweiter.y-drehen.y));
+    const alt=distanz();
+    punkt.x=e.clientX;punkt.y=e.clientY;
+    zoomen(alt/distanz());
+    return;
+  }
   if (drehen?.id!==e.pointerId) return;
   if(!drehen.gezogen && Math.hypot(e.clientX-drehen.startX,e.clientY-drehen.startY)>7){
     drehen.gezogen=true;
@@ -840,11 +871,21 @@ addEventListener("pointermove", e=>{
   drehen.y=e.clientY;
 
 });
+$("welt").addEventListener("wheel",e=>{
+  if(dialog.open||modus==="titel"||mix.aktiv||e.ctrlKey)return;
+  e.preventDefault();
+  zoomen(Math.exp(e.deltaY*.0012));
+},{passive:false});
 function loslassen(e) {
+  if(zweiter?.id===e.pointerId){zweiter=null;return;}
+  if(drehen?.id===e.pointerId && zweiter){drehen={...zweiter,gezogen:true};zweiter=null;return;}
   if (drehen?.id!==e.pointerId) return;
   const tipp=!drehen.gezogen && Math.hypot(e.clientX-drehen.startX,e.clientY-drehen.startY)<=8;
   drehen=null;
   if (e.type!=="pointerup" || !tipp || dialog.open || !darfKopieren()) return;
+  objektTipp(e);
+}
+function objektTipp(e){
   const form=bild.treffer(e.clientX,e.clientY);
   if (form!==undefined) verwandeln(form);
   else info("Tippe auf ein Objekt oder öffne „Objekte“",1100);
@@ -891,16 +932,21 @@ function lenkungSenden(stopp=false){
 function lenken(e) {
   if (e.pointerId !== finger) return;
   const b = pad.getBoundingClientRect(),
-    x = e.clientX - b.left - b.width / 2,
-    z = e.clientY - b.top - b.height / 2,
+    x = e.clientX - (ursprung?.x ?? b.left+b.width/2),
+    z = e.clientY - (ursprung?.y ?? b.top+b.height/2),
     l = Math.hypot(x,z),
     tempo = Math.min(1, Math.max(0,(l/b.width-.035)/.23));
+  if(ursprung&&!ursprung.gezogen){
+    if(l<7)return;
+    ursprung.gezogen=true;
+  }
   joystick = l ? [tempo*x/l,tempo*z/l] : [0,0];
   lenkungSenden(!tempo);
   pad.firstChild.style.transform =
     "translate(" + joystick[0] * b.width * 0.27 + "px," + joystick[1] * b.width * 0.27 + "px)";
 }
-pad.onpointerdown = (e) => {
+pad.onpointerdown=startLenken;
+function startLenken(e){
   if (finger!=null || e.button!==0) return;
   kameraFinger=s.sucher===id && s.phase==="verstecken";
   if(kameraFinger && sicht!==3){sicht=3;blick=zielBlick=0;kameraText();}
@@ -908,15 +954,21 @@ pad.onpointerdown = (e) => {
   pad.setPointerCapture(finger);
   lenken(e);
 };
-pad.onpointermove = lenken;
-pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = (e) => {
+addEventListener("pointermove",lenken);
+for(const art of ["pointerup","pointercancel","lostpointercapture"])addEventListener(art,endeLenken);
+function endeLenken(e){
+  if(e.type==="lostpointercapture" && e.target!==pad)return;
   if (e.pointerId === finger) {
+    const tipp=ursprung && !ursprung.gezogen && e.type==="pointerup";
+    ursprung=null;
+    pad.style.transform="";
     finger = null;
     kameraFinger=false;
     joystick = [0,0];
     pad.firstChild.style.transform = "";
     steuer.set(id,richtung());
     lenkungSenden(true);
+    if(tipp && darfKopieren())objektTipp(e);
   }
 };
 addEventListener("keydown", (e) => {
@@ -1273,7 +1325,7 @@ function frame(t) {
     }
   }
   for (const el of namen.values()) el.hidden = true;
-  bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht, blick, neigung);
+  bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht, blick, neigung,abstand3D);
   if (t - pause > 80) {
     aufzeichnen(s);
     hud();
