@@ -1,0 +1,282 @@
+{
+ "stand": "2026-12-29",
+ "hinweis": "Regeln und Texte der drei ersten Fabrikseiten, wie sie im Shop stehen. Als Vorlage fuer die naechsten.",
+ "seiten": {
+  "damen-clutches": {
+   "title": "Abendtaschen & Clutches für Damen",
+   "seo": {
+    "title": "Abendtaschen & Clutches für Damen | LuxeStyle",
+    "description": "Abendtaschen und Clutches für Damen: mit Strass, Glitzersteinen oder aus Acryl, viele mit Kette. So findest du die passende Grösse für Handy und Karten."
+   },
+   "sources": [
+    {
+     "source": {
+      "title": "Abendtaschen Damen",
+      "targetType": "PRODUCTS",
+      "inclusion": {
+       "matchType": "ALL",
+       "conditions": [
+        {
+         "productTag": {
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+           "sort-damen-weitere-taschen",
+           "sort-damen-handtaschen",
+           "sort-damen-geldboersen",
+           "sort-herren-clutches"
+          ]
+         }
+        },
+        {
+         "productTitle": {
+          "matchType": "ANY",
+          "relation": "CONTAINS",
+          "values": [
+           "Clutch",
+           "Abendtasche"
+          ]
+         }
+        },
+        {
+         "productTitle": {
+          "matchType": "ANY",
+          "relation": "CONTAINS",
+          "values": [
+           "Abendtasche",
+           "Abendclutch",
+           "Abend-Clutch",
+           "Strass",
+           "Glitzer",
+           "Acryl",
+           "Marmor",
+           "Stickerei",
+           "Bambus",
+           "Blumenmuster",
+           "Kristall",
+           "Perlen",
+           "Pailletten",
+           "Satin"
+          ]
+         }
+        },
+        {
+         "productTitle": {
+          "matchType": "ALL",
+          "relation": "DOES_NOT_CONTAIN",
+          "values": [
+           "Herren",
+           "Männer",
+           "Geldbörse",
+           "Portemonnaie"
+          ]
+         }
+        }
+       ]
+      },
+      "exclusion": {
+       "matchType": "ANY",
+       "conditions": [
+        {
+         "productTag": {
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+           "adult-nicht-bewerben",
+           "18plus",
+           "gmc-adult-pull",
+           "raucher-rueckhol-0809",
+           "nicht-bewerben",
+           "compliance-pruefen",
+           "waffenzubehoer-nicht-verkaufen",
+           "stecker-nicht-ch",
+           "google-gesperrt-adult",
+           "lizenz-nicht-bewerben",
+           "fortura",
+           "niedrig-bewertet-nicht-bewerben",
+           "laser-klasse-offen"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "descriptionHtml": "<p>Für Hochzeit, Theater, Ball oder ein Essen zu zweit: kleine Taschen mit Strass und Glitzersteinen, in Marmoroptik oder schlicht. Viele haben eine Kette, so bleiben die Hände frei.</p>\n<h2>Abendtasche kaufen: so wählst du</h2>\n<ul>\n<li>\n<strong>Grösse:</strong> Miss zuerst dein Handy. Grosse Modelle sind rund 16 cm lang, und manche Abendtasche ist innen kaum länger. Die Masse stehen beim Artikel, wenn der Lieferant sie angibt.</li>\n<li>\n<strong>Tragen:</strong> Mit Kette hängst du die Tasche über die Schulter, ohne Kette hältst du sie in der Hand. Beim Stehapéro ist eine Kette praktischer.</li>\n<li>\n<strong>Form:</strong> Feste Taschen aus Acryl behalten ihre Form und schützen, was drin ist. Weiche aus Stoff oder Kunstleder geben etwas nach.</li>\n<li>\n<strong>Farbe:</strong> Schwarz, Silber und Gold passen zu fast jedem Kleid. Zu einem schlichten Kleid darf die Tasche glitzern, zu einem auffälligen eher ruhig sein.</li>\n</ul>\n<h3>Was passt in eine Clutch?</h3>\n<p>Karten, Schlüssel, Lippenstift und je nach Modell das Handy. Das grosse Portemonnaie bleibt besser daheim: Ein <a href=\"/collections/damen-kartenetuis\">Kartenetui</a> braucht viel weniger Platz.</p>\n<h3>Welche Tasche passt zum Abendkleid?</h3>\n<p>Nimm eine Farbe aus dem Schmuck oder den Schuhen auf. Kleider dazu findest du bei den <a href=\"/collections/damen-kleider-abend\">Abendkleidern</a>, grössere Taschen für den Tag bei den <a href=\"/collections/damen-handtaschen\">Handtaschen</a>.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/sub-taschen\">Taschen &amp; Rucksäcke</a></p><!-- /ls-verwandt -->",
+   "fr": {
+    "title": "Pochettes & sacs de soirée pour femme",
+    "meta_title": "Pochettes & sacs de soirée pour femme | LuxeStyle",
+    "meta_description": "Pochettes et sacs de soirée pour femme : strass, pierres scintillantes ou acrylique, souvent avec chaînette. Trouvez la bonne taille pour votre téléphone.",
+    "body_html": "<p>Pour un mariage, le théâtre, un bal ou un dîner à deux : de petits sacs ornés de strass et de pierres scintillantes, effet marbre ou tout simples. Beaucoup ont une chaînette, vous gardez ainsi les mains libres.</p>\n<h2>Acheter un sac de soirée : comment choisir</h2>\n<ul>\n<li>\n<strong>Taille :</strong> mesurez d’abord votre téléphone. Les grands modèles font environ 16 cm de long, et certains sacs de soirée sont à peine plus longs à l’intérieur. Les dimensions figurent sur la page de l’article lorsque le fournisseur les indique.</li>\n<li>\n<strong>Porter :</strong> avec une chaînette, le sac se porte à l’épaule ; sans chaînette, il se tient à la main. Pour un apéritif debout, la chaînette est plus pratique.</li>\n<li>\n<strong>Forme :</strong> les sacs rigides en acrylique gardent leur forme et protègent leur contenu. Les modèles souples en tissu ou en similicuir cèdent un peu.</li>\n<li>\n<strong>Couleur :</strong> le noir, l’argenté et le doré vont avec presque toutes les robes. Avec une robe sobre, le sac peut scintiller ; avec une robe voyante, un modèle discret convient mieux.</li>\n</ul>\n<h3>Que peut-on mettre dans une pochette ?</h3>\n<p>Des cartes, des clés, un rouge à lèvres et, selon le modèle, le téléphone. Le grand porte-monnaie reste à la maison : un <a href=\"/fr/collections/damen-kartenetuis\">porte-cartes</a> prend beaucoup moins de place.</p>\n<h3>Quel sac avec une robe de soirée ?</h3>\n<p>Reprenez une couleur des bijoux ou des chaussures. Vous trouverez les robes parmi les <a href=\"/fr/collections/damen-kleider-abend\">robes de soirée</a> et des sacs plus grands pour la journée parmi les <a href=\"/fr/collections/damen-handtaschen\">sacs à main</a>.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Vers la vue d’ensemble : <a href=\"/fr/collections/sub-taschen\">Sacs &amp; sacs à dos</a></p><!-- /ls-verwandt -->"
+   },
+   "it": {
+    "title": "Borse da sera e pochette da donna"
+   }
+  },
+  "sternenhimmel-projektoren": {
+   "title": "Sternenhimmel-Projektoren",
+   "seo": {
+    "title": "Sternenhimmel-Projektor: Sterne & Wasserwellen | LuxeStyle",
+    "description": "Sternenhimmel-Projektoren für Schlafzimmer und Wohnzimmer: Sterne, Planeten oder Wasserwellen, viele mit USB, einige mit Fernbedienung oder Bluetooth."
+   },
+   "sources": [
+    {
+     "source": {
+      "title": "Sternenhimmel-Projektoren",
+      "targetType": "PRODUCTS",
+      "inclusion": {
+       "matchType": "ALL",
+       "conditions": [
+        {
+         "productTag": {
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+           "sort-nachtlichter",
+           "kat-nachtlicht-projektor"
+          ]
+         }
+        },
+        {
+         "productTitle": {
+          "matchType": "ANY",
+          "relation": "CONTAINS",
+          "values": [
+           "Sternenhimmel",
+           "Sternenprojektor",
+           "Sternprojektor",
+           "Sternenlicht-Projektor",
+           "Sternenprojektion",
+           "Galaxy-Projektor",
+           "Galaxy Projektor",
+           "Wasserwellen"
+          ]
+         }
+        }
+       ]
+      },
+      "exclusion": {
+       "matchType": "ANY",
+       "conditions": [
+        {
+         "productTag": {
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+           "adult-nicht-bewerben",
+           "18plus",
+           "gmc-adult-pull",
+           "raucher-rueckhol-0809",
+           "nicht-bewerben",
+           "compliance-pruefen",
+           "waffenzubehoer-nicht-verkaufen",
+           "stecker-nicht-ch",
+           "google-gesperrt-adult",
+           "lizenz-nicht-bewerben",
+           "fortura",
+           "niedrig-bewertet-nicht-bewerben",
+           "laser-klasse-offen",
+           "sort-auto-aussen-dekor-licht",
+           "sort-luftbefeuchter-licht",
+           "sort-klima"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "descriptionHtml": "<p>Sterne, Planeten oder ruhige Wasserwellen an Decke und Wand: Hier stehen die Lichtprojektoren beisammen, vom kleinen USB-Licht bis zum Modell mit Fernbedienung oder Lautsprecher.</p>\n<h2>Sternenhimmel-Projektor kaufen: so wählst du</h2>\n<ul>\n<li>\n<strong>Motiv:</strong> Die meisten zeigen Sterne, einige auch Mond und Planeten. Suchst du Wasserwellen, achte auf den Titel. Bei Modellen mit Motivscheiben wechselst du das Bild.</li>\n<li>\n<strong>Strom:</strong> Viele laufen über USB, rechne damit, dass kein Netzteil dabei ist. Einige haben einen Akku oder brauchen Batterien. Lies dazu die Angaben beim Artikel.</li>\n<li>\n<strong>Bedienung:</strong> Mit einer Fernbedienung schaltest du vom Bett aus um. Kleine Modelle haben nur Knöpfe am Gerät.</li>\n<li>\n<strong>Ton:</strong> Modelle mit Bluetooth spielen Musik vom Handy ab.</li>\n</ul>\n<h3>Wie dunkel muss das Zimmer sein?</h3>\n<p>Je dunkler, desto klarer das Bild. Bei Tageslicht oder mit eingeschalteter Deckenlampe siehst du wenig. Am besten wirkt das Licht auf einer hellen, glatten Decke.</p>\n<h3>Darf der Projektor ins Kinderzimmer?</h3>\n<p>Nur ein Modell, das mit LED arbeitet. Scharfe grüne Sternpunkte deuten auf einen Laser hin, und Laserlicht kann die Augen verletzen. Steht beim Artikel nichts dazu, gehört das Gerät ins Wohnzimmer. Stell es ausser Reichweite auf, das Licht zeigt zur Decke. Mehr dazu steht im <a href=\"/blogs/magazin/sternenhimmel-projektor-baby-eltern-guide\">Ratgeber für Eltern</a>.</p>\n<h3>Lieber ein ruhiges Licht ohne Projektion?</h3>\n<p>Dann passen die <a href=\"/collections/nachtlichter-ambiente\">Nachtlichter und Ambiente-Lichter</a>.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/sub-beleuchtung\">Beleuchtung</a></p><!-- /ls-verwandt -->",
+   "fr": {
+    "title": "Projecteurs ciel étoilé",
+    "meta_title": "Projecteur ciel étoilé : étoiles & effet d’eau | LuxeStyle",
+    "meta_description": "Projecteurs ciel étoilé pour la chambre et le salon : étoiles, planètes ou effet d’eau, souvent en USB, parfois avec télécommande ou Bluetooth.",
+    "body_html": "<p>Étoiles, planètes ou vagues paisibles au plafond et au mur : voici nos projecteurs de lumière, de la petite lampe USB au modèle avec télécommande ou haut-parleur.</p>\n<h2>Acheter un projecteur ciel étoilé : comment choisir</h2>\n<ul>\n<li>\n<strong>Motif :</strong> la plupart montrent des étoiles, certains aussi la lune et des planètes. Pour un effet d’eau, regardez le titre. Les modèles à disques permettent de changer d’image.</li>\n<li>\n<strong>Alimentation :</strong> beaucoup fonctionnent en USB ; attendez-vous à ce que l’adaptateur secteur ne soit pas fourni. Certains ont une batterie ou des piles. Lisez les indications sur la page de l’article.</li>\n<li>\n<strong>Commande :</strong> avec une télécommande, vous changez de mode depuis le lit. Les petits modèles n’ont que des boutons sur l’appareil.</li>\n<li>\n<strong>Son :</strong> les modèles Bluetooth diffusent la musique de votre téléphone.</li>\n</ul>\n<h3>Faut-il une pièce très sombre ?</h3>\n<p>Plus il fait sombre, plus l’image est nette. En plein jour ou avec le plafonnier allumé, on voit peu de chose. Le rendu est le meilleur sur un plafond clair et lisse.</p>\n<h3>Le projecteur convient-il à une chambre d’enfant ?</h3>\n<p>Seulement un modèle à LED. Des points verts très nets indiquent un laser, et la lumière laser peut blesser les yeux. Si la page de l’article ne précise rien, placez l’appareil au salon. Installez-le hors de portée, la lumière dirigée vers le plafond. Vous en saurez plus dans notre <a href=\"/fr/blogs/magazin/sternenhimmel-projektor-baby-eltern-guide\">guide pour les parents</a> (en allemand).</p>\n<h3>Plutôt une lumière douce sans projection ?</h3>\n<p>Découvrez nos <a href=\"/fr/collections/nachtlichter-ambiente\">veilleuses et lumières d’ambiance</a>.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Vers la vue d’ensemble : <a href=\"/fr/collections/sub-beleuchtung\">Éclairage</a></p><!-- /ls-verwandt -->"
+   },
+   "it": {
+    "title": "Proiettori di cielo stellato"
+   }
+  },
+  "katzen-haengematten": {
+   "title": "Katzen-Hängematten & Fensterliegen",
+   "seo": {
+    "title": "Katzen-Hängematten & Fensterliegen | LuxeStyle",
+    "description": "Hängematten und Fensterliegen für Katzen: mit Saugnäpfen am Glas, an der Fensterbank, an der Wand oder mit Gestell. Masse und Tipps für sicheren Halt."
+   },
+   "sources": [
+    {
+     "source": {
+      "title": "Katzen-Hängematten",
+      "targetType": "PRODUCTS",
+      "inclusion": {
+       "matchType": "ALL",
+       "conditions": [
+        {
+         "productTag": {
+          "matchType": "ALL",
+          "relation": "TAGGED_WITH",
+          "values": [
+           "sort-tier-betten",
+           "kat-katzen"
+          ]
+         }
+        },
+        {
+         "productTitle": {
+          "matchType": "ANY",
+          "relation": "CONTAINS",
+          "values": [
+           "Hängematte",
+           "hängematte",
+           "Fensterliege",
+           "Fensterbank"
+          ]
+         }
+        }
+       ]
+      },
+      "exclusion": {
+       "matchType": "ANY",
+       "conditions": [
+        {
+         "productTag": {
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+           "adult-nicht-bewerben",
+           "18plus",
+           "gmc-adult-pull",
+           "raucher-rueckhol-0809",
+           "nicht-bewerben",
+           "compliance-pruefen",
+           "waffenzubehoer-nicht-verkaufen",
+           "stecker-nicht-ch",
+           "google-gesperrt-adult",
+           "lizenz-nicht-bewerben",
+           "fortura",
+           "niedrig-bewertet-nicht-bewerben",
+           "laser-klasse-offen",
+           "kat-hunde"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "descriptionHtml": "<p>Ein Platz mit Aussicht: Hängematten und Liegen für Katzen, die du ans Fenster, an die Fensterbank oder an die Wand hängst, dazu Modelle mit eigenem Gestell.</p>\n<h2>Katzen-Hängematte kaufen: so wählst du</h2>\n<ul>\n<li>\n<strong>Befestigung:</strong> Saugnäpfe halten an glattem Glas, ohne Bohren. Eine Liege für die Fensterbank hängt an Haken und braucht dort eine freie Kante. Wandmodelle werden fest montiert.</li>\n<li>\n<strong>Grösse:</strong> Die Liegeflächen mit Saugnäpfen sind 43 bis 58 cm lang und 30 bis 35 cm breit. Miss deine Katze, wenn sie ausgestreckt liegt.</li>\n<li>\n<strong>Gewicht:</strong> Wie viel ein Modell trägt, steht beim Artikel, wenn der Lieferant es angibt. Nimm für eine schwere Katze eines mit dieser Angabe.</li>\n<li>\n<strong>Halt:</strong> Reinige das Glas gründlich, drück die Saugnäpfe fest an und prüfe den Halt mit der Hand, bevor deine Katze daraufspringt. Kontrolliere ihn danach regelmässig.</li>\n</ul>\n<h3>Meine Katze geht nicht in die Hängematte. Was tun?</h3>\n<p>Häng sie dort auf, wo deine Katze ohnehin gern sitzt, und leg eine Decke mit vertrautem Geruch hinein. Ein Leckerli auf der Liegefläche macht neugierig. Gib ihr ein paar Tage Zeit.</p>\n<h3>Am Fenster oder mit Gestell?</h3>\n<p>Am Fenster braucht die Liege keinen Platz am Boden, und es gibt etwas zu sehen. Ein Modell mit Gestell stellst du hin, wo du willst. Höhlen und Nester zum Zurückziehen findest du bei den <a href=\"/collections/tier-betten-katzen\">Betten und Nestern für Katzen</a>.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/haustier-katzen\">Katzen</a></p><!-- /ls-verwandt -->",
+   "fr": {
+    "title": "Hamacs & lits de fenêtre pour chats",
+    "meta_title": "Hamacs & lits de fenêtre pour chats | LuxeStyle",
+    "meta_description": "Hamacs et couchettes de fenêtre pour chats : à ventouses, sur le rebord, au mur ou sur pied. Dimensions et conseils pour une fixation sûre.",
+    "body_html": "<p>Une place avec vue : des hamacs et des couchettes pour chats à fixer à la fenêtre, au rebord de la fenêtre ou au mur, et des modèles sur pied.</p>\n<h2>Acheter un hamac pour chat : comment choisir</h2>\n<ul>\n<li>\n<strong>Fixation :</strong> les ventouses tiennent sur le verre lisse, sans perçage. Une couchette pour rebord de fenêtre s’accroche et demande un bord libre. Les modèles muraux se fixent solidement au mur.</li>\n<li>\n<strong>Taille :</strong> les couchettes à ventouses mesurent 43 à 58 cm de long et 30 à 35 cm de large. Mesurez votre chat lorsqu’il est allongé.</li>\n<li>\n<strong>Poids :</strong> la charge supportée figure sur la page de l’article lorsque le fournisseur l’indique. Pour un chat lourd, prenez un modèle avec cette indication.</li>\n<li>\n<strong>Tenue :</strong> nettoyez bien la vitre, appuyez fermement sur les ventouses et vérifiez la tenue à la main avant que votre chat n’y saute. Contrôlez-la ensuite régulièrement.</li>\n</ul>\n<h3>Mon chat n’utilise pas le hamac. Que faire ?</h3>\n<p>Accrochez-le là où votre chat aime déjà s’installer et posez-y une couverture à l’odeur familière. Une friandise sur la couchette éveille sa curiosité. Laissez-lui quelques jours.</p>\n<h3>À la fenêtre ou sur pied ?</h3>\n<p>À la fenêtre, la couchette ne prend pas de place au sol et il y a de quoi regarder. Un modèle sur pied se place où vous voulez. Vous trouverez des niches et des nids pour se cacher parmi les <a href=\"/fr/collections/tier-betten-katzen\">lits et nids pour chats</a>.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Vers la vue d’ensemble : <a href=\"/fr/collections/haustier-katzen\">Chats</a></p><!-- /ls-verwandt -->"
+   },
+   "it": {
+    "title": "Amache e letti da finestra per gatti"
+   }
+  }
+ }
+}

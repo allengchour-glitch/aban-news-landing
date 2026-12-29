@@ -75,3 +75,32 @@ Urteil dahinter steht. Mehrere Änderungen am selben Tag lassen sich nicht trenn
 | 27.12.2026, 22:02 UTC | Warenkorb: richtiger Betrag bis zum Gratisversand, Liechtenstein (`dropship/warenkorb-2712`) | Anteil Warenkörbe mit Kauf (Schweiz, 30.11. bis 27.12.: 18 von 72); Anteil Bestellungen ab CHF 50 | offen, frühestens 26.01. |
 | 27.12.2026, 23:05 UTC | 149 falsche Import-Preise in 43 Artikeln gesenkt (`dropship/preise-2712`) | Bestellungen dieser Artikel | offen, frühestens 26.01. |
 | 28.12.2026, 08:22 UTC | Google-Werbung «Bessere Produkte 1712» pausiert, Ja des Besitzers (`bilanz/2026-12-28.md`) | Käufe je Woche insgesamt und Werbekosten je Woche (erwartet: gleich viele Käufe, weniger Kosten) | offen, frühestens 26.01. |
+| 29.12.2026, 06:39 UTC | Drei Fabrikseiten: `damen-clutches`, `sternenhimmel-projektoren`, `katzen-haengematten` (`fabrik-luxestyle.tsv`) | Google-Klicks und Warenkörbe je Seite (Schweiz, Liechtenstein) | offen, frühestens 26.01.; Schliessen frühestens 27.02. |
+
+## Maschine 1: so entsteht eine Seite (erster Lauf 29.12.2026)
+Vorlagen mit Regel und Texten: `fabrik/2026-12-29.json`, alte Texte der berührten Seiten: `fabrik/2026-12-29-texte-vorher.json.gz`.
+1. **Auswählen:** Landeseiten über der Schwelle, dann die Suchanfragen je Monat (HYPD, `research_get_search_volume`, Schweiz, Deutsch). Vorher
+   alle Sammlungen nach Titel, Suchtitel und Umleitung durchsuchen. Auch gleichlautende Titel zählen: `herren-clutches` heisst im Shop
+   «Clutches & Abendtaschen», darum heisst die neue Seite «Abendtaschen & Clutches für Damen».
+2. **Anlegen:** `collectionCreate(collection: …)` mit `sources`; `ruleSet` und `input` lehnt der Anschluss seit 2026-10 ab. Regel aus
+   vorhandenen Tags UND Titelwörtern, Sperr-Tags ausschliessen, einzelne Artikel über `exclusion.selections`. Dann
+   `publishablePublish` auf dieselben sieben Kanäle wie die Nachbarn, Reihenfolge (gekaufter Artikel zuerst, Fotos mit Massstrichen
+   ans Ende), Bild mit Alt-Text, Französisch ganz, Italienisch den Titel.
+3. **Zurücklesen:** `translatableResource … digest` ist die SHA-256 des Textes. Damit lassen sich Sicherung und geschriebener Text ohne
+   Abtippen genau vergleichen; so fielen auch unsichtbare schmale Leerzeichen auf.
+4. **Ansehen:** jede Seite am Desktop und Handy, dazu von aussen abrufen. Jeden Verweis im Text prüfen: Mein erster zeigte auf
+   `/blogs/ratgeber/…`, der Ratgeber liegt unter `/blogs/magazin/…`.
+5. **Verlinken:** ein Absatz in zwei bis drei Nachbar-Kategorien (nur ergänzen, nie überschreiben). Produktlisten in Ratgebern laufen
+   über `dropship/ratgeber-listen/zuordnung.json`, nie von Hand.
+
+**Lehre:** Die Regel stimmte, die Bilder nicht: Acht der 49 Sternenprojektoren waren am Foto als Laser erkennbar (grüne Punkte, Warnschild,
+Hinweis des Lieferanten), im Text stand davon nichts. Sie sind von der Seite weg und tragen jetzt nach der Regel vom 27.12. den
+Sicherheitshinweis und `nicht-bewerben`. Was am Bild unklar blieb, steht ebenfalls nicht auf der Seite.
+
+**Nächste Vorschläge (Messwert 29.12., Suchanfragen je Monat):** Herrenuhren mit Lederarmband (vier Uhren zusammen 23 Besuche,
+4 Warenkörbe, 1 Kauf; 590) · Spinnen- und Insektenfänger (4 Besuche, 1 Warenkorb, 1 Kauf; 880 und 480) · Partnerlook Mutter und Tochter
+(Familien-Looks 14 Besuche, 2 Warenkörbe; 70). Nicht möglich: Kinder-Telefonuhren und Drohnen (gesperrt), Rizinusöl (Seite, Ratgeber
+und Kategorie gibt es schon).
+
+**Für Maschine 3 notiert:** `herren-clutches` enthält Abendtaschen für Damen · Bambus-Clutch mit «28,5 in (ca. 72 cm)» und eine Clutch mit
+«3 × 3 × 3 cm» · ein Katzenbett in Pferdeform heisst «Hanfseil-Säule» · weitere Sternenprojektoren mit Kristallkuppel am Foto prüfen.
