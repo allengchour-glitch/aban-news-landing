@@ -4239,3 +4239,5 @@ gid://shopify/Product/15452708307329	ok	Haartrockner mit getrennter Luft- und W√
 gid://shopify/Product/15454469390721	ok	Smartwatch mit Bluetooth und Temperaturmessung
 gid://shopify/Product/15479484154241	ok	GTS8 Smartwatch mit Bluetooth
 gid://shopify/Product/15479488250241	ok	Retro-Bluetooth-Lautsprecher mit Liedtext-Anzeige
+gid://shopify/Product/15480461918593	ok	Sport Smartwatch mit Bluetooth-Anruffunktion
+gid://shopify/Product/15494498550145	ok	Nylon Kameratasche f√ºr DSLR

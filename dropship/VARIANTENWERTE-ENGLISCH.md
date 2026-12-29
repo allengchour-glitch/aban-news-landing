@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **62'447**
-- Optionen mit englischen Werten (Kandidaten): 737
+- Produkte gesehen: **63'007**
+- Optionen mit englischen Werten (Kandidaten): 740
 - Optionen übersetzt: **1** · Werte übersetzt: **2**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'172
+- Werte mit unbekanntem Wort (unverändert): 1'175
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 22
 - übersprungen «kollision-nach-uebersetzung»: 2
@@ -56,5 +56,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`elegant` 65, `avocado` 40, `carbon` 37, `lotus` 35, `one` 33, `high` 33, `basic` 31, `french` 24, `2er` 19, `obsidian` 18, `moonlight` 17, `watch` 17, `water` 16, `×` 16, `kaki` 15, `tea` 15, `four` 15, `star` 15, `ink` 15, `speed` 15, `hard` 15, `disk` 15, `rock` 13, `end` 13, `sunflower` 13, `3er` 13, `skin` 12, `rope` 11, `⟨satzbau:adjektiv-vor-nomen⟩` 11, `two` 10, `perforated` 10, `oxford` 10, `raw` 9, `cloud` 9, `starlight` 9, `touchpanels` 9, `degrees` 8, `4er` 8, `fog` 8, `stone` 8, `royal` 8, `1er` 8, `all` 8, `5er` 8, `you` 8, `schnittstelle` 8, `optik` 7, `⟨satzbau:praeposition⟩` 7, `night` 7, `ice` 7, `cherry` 7, `blossom` 7, `wardrobe` 7, `full` 7, `happy` 7, `twilight` 7, `support` 7, `halsband` 7, `schwamm` 7, `elevator` 7
+`elegant` 66, `avocado` 40, `carbon` 37, `lotus` 35, `one` 33, `high` 33, `basic` 31, `french` 24, `obsidian` 19, `2er` 19, `moonlight` 17, `watch` 17, `water` 16, `×` 16, `kaki` 15, `tea` 15, `four` 15, `star` 15, `ink` 15, `speed` 15, `hard` 15, `disk` 15, `rock` 13, `end` 13, `sunflower` 13, `3er` 13, `skin` 12, `rope` 11, `⟨satzbau:adjektiv-vor-nomen⟩` 11, `two` 10, `perforated` 10, `oxford` 10, `raw` 9, `cloud` 9, `starlight` 9, `touchpanels` 9, `degrees` 8, `4er` 8, `fog` 8, `stone` 8, `royal` 8, `1er` 8, `all` 8, `5er` 8, `you` 8, `schnittstelle` 8, `optik` 7, `⟨satzbau:praeposition⟩` 7, `night` 7, `ice` 7, `cherry` 7, `blossom` 7, `wardrobe` 7, `full` 7, `happy` 7, `twilight` 7, `support` 7, `halsband` 7, `schwamm` 7, `elevator` 7
 
