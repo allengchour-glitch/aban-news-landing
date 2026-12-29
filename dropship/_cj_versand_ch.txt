@@ -4250,3 +4250,4 @@ gid://shopify/Product/15516195815809	ok	Eckige Smartwatch mit Silikon-, Leder- o
 gid://shopify/Product/15518550065537	ok	Smartwatch mit Runddisplay und Silikonarmband
 gid://shopify/Product/15524257038721	ok	Smartwatch M68 Plus mit eingebauten Kopfhörern
 gid://shopify/Product/16603336737159	ok	Bluetooth Smartwatch MAX7 – 1,32" Display
+gid://shopify/Product/16604867985799	ok	Smartwatch mit Bluetooth-Telefonie & NFC
