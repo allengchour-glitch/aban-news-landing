@@ -4043,3 +4043,13 @@ gid://shopify/Product/16825919242631	nicht-versendbar	Lautsprechersystem mit Sub
 gid://shopify/Product/15447569891713	ok	Flight Controller H743 für FPV-Drohnen mit 2 Gyroskopen
 gid://shopify/Product/15524696785281	ok	Rucksack für Drohnen und Kamera mit Stativhalterung
 gid://shopify/Product/15496531149185	ok	Akku-Staubbläser mit 6 Aufsätzen, auch zum Aufblasen
+gid://shopify/Product/15450833551745	ok	Roboterhund für Kinder mit Fernbedienung und Akku
+gid://shopify/Product/15447564550529	nicht-versendbar	Faltbare Drohne mit Kamera und Display-Fernsteuerung
+gid://shopify/Product/15500105089409	ok	Akku-Fenstersauger mit Sprühflasche und Wischaufsatz
+gid://shopify/Product/15501939212673	ok	Nackenmassagegerät mit Schultergurten und Akku
+gid://shopify/Product/15497421259137	ok	Akku-Glätteisen mit Sprühfunktion und drei Stufen
+gid://shopify/Product/15500001378689	ok	Akku-Fenstersauger mit Sprühflasche und Wischbezug
+gid://shopify/Product/15521225572737	ok	UV-Sterilisator mit Akku zum Auflegen auf Geschirr
+gid://shopify/Product/16770755985799	ok	Akku-Munddusche mit Wechselaufsätzen und Etui
+gid://shopify/Product/15509392097665	ok	Nagelfräse mit Akku, Drehregler und Display
+gid://shopify/Product/16742016450951	ok	Faltbare Akku-Laterne mit Holzgriff
