@@ -656,3 +656,47 @@ body:has(#toast:not(:empty)) #lotse { visibility:hidden }
   color:var(--g);
   font-size:14px;
 }
+
+#gruppenstimme {
+  display:flex;
+  clear:both;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+  padding-bottom:12px;
+}
+#gruppenstimme button {
+  font:700 15px/1.15 Baloo,system-ui;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:6px 10px;
+  color:#fff;
+}
+#gruppenstimme button:first-child {flex:1;background:#305b78}
+#gruppenstimme.live button:first-child {background:#67f6d2;color:#082f33}
+#gruppenstimme.live .strich {display:none}
+#gruppenstimme button:nth-child(2) {background:#823444}
+#gruppenstimme p {width:100%;font:600 14px/1.2 Baloo,system-ui;margin:0}
+html > #gruppenstimme {
+  position:fixed;
+  z-index:2147483645;
+  right:env(safe-area-inset-right,0px);
+  top:calc(33% + 52px);
+  flex-direction:column;
+  align-items:flex-end;
+  gap:3px;
+  padding:0;
+  width:46px;
+}
+html > #gruppenstimme button {
+  min-width:46px;
+  padding:4px;
+  flex-direction:column;
+  gap:1px;
+  font-size:12px;
+  border-radius:14px 0 0 14px;
+}
+html > #gruppenstimme button:nth-child(2) {font-size:23px}
+html > #gruppenstimme p {width:190px;padding:8px;border-radius:10px;background:#102939}
