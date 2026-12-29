@@ -4107,3 +4107,9 @@ gid://shopify/Product/16742220464519	ok	Akku-Stableuchte mit pulsierendem Licht,
 gid://shopify/Product/16745331491207	ok	Akku-Tischlampe mit transparentem Leuchtenkörper
 gid://shopify/Product/16766138876295	ok	Ladebox für AA- und AAA-Lithiumakkus mit Deckel
 gid://shopify/Product/15448957518209	ok	Velolicht vorne mit 2000 Lumen und USB-C-Akku
+gid://shopify/Product/15449430425985	ok	Pilz-Nachtlicht aus Holz mit Akku und Touch-Schalter
+gid://shopify/Product/15454197481857	ok	Nackenventilator mit Akku und Digitalanzeige
+gid://shopify/Product/15460584653185	ok	Akku-Schraubenzieher-Set mit Bits, USB-Ladung
+gid://shopify/Product/16603589542279	ok	Akku-Tischlampe mit Bewegungsmelder, auch für die Wand
+gid://shopify/Product/16638446043527	ok	Mini-Luftpumpe mit Akku und USB-C-Anschluss
+gid://shopify/Product/16805962383751	ok	Akku-Körperrasierer mit Trimmer und Bürstenaufsatz
