@@ -247,6 +247,7 @@ function minispiele() {
     ),
   );
 }
+let gastKarte;
 function empfang(von, m) {
   if (!m || typeof m !== "object") return;
   if (!host) {
@@ -266,6 +267,17 @@ function empfang(von, m) {
     }
     if (!m.stand || !Array.isArray(m.stand.spieler) || m.stand.spieler.length > 12 || !welten[m.stand.welt])
       return;
+    // Auch der Gast braucht den aktuellen Grundriss für Lift, Sprünge und Ton.
+    if(m.stand.phase==="jagd" || m.stand.phase==="verstecken"){
+      const {welt,radius,planNr}=m.stand;
+      if(![11,14,17].includes(radius))return;
+      const plan=[welt,radius,planNr].join("/");
+      if(gastKarte!==plan){
+        feld=karte(welt,radius,false,planNr);
+        gastKarte=plan;
+        alt="";
+      }
+    }else gastKarte=null;
     const vorher = s.phase;
     s = m.stand;
     if (!ichJetzt()) {
@@ -342,6 +354,7 @@ function abgang(k) {
   }, 60000);
 }
 function ort(n, platz=false) {
+  gastKarte=null;
   s.welt = n;
   feld = karte(n, s.radius || 11, platz,platz?0:s.planNr);
   alt = "";
