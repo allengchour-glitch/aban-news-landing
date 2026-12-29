@@ -1,4 +1,4 @@
-import { wege } from "./kulisse.mjs?v=9";
+import { wege } from "./kulisse.mjs?v=10";
 import { beton } from "./werft.mjs?v=8";
 // Eine Textur pro Insel. Alle Muster entstehen einmal beim Kartenwechsel.
 export function pflaster(n, radius, spiel) {

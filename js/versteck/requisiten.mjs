@@ -1,4 +1,4 @@
-import {reise} from "./viertel.mjs?v=9";
+import {reise} from "./viertel.mjs?v=10";
 
 const pi=Math.PI, paar=[-1,1], weiss=0xfff4df, eis=0x97efff, holz=0x9c5534,
   gold=0xffba32, dunkel=0x202038, blau=0x256595, rot=0xe94c44, gruen=0x379351;

@@ -97,3 +97,9 @@ export function architektur(n,r) {
   }
   return {dach,wand,tuer};
 }
+
+// Spieler und Computergegner verwenden die gleiche Farbvariante wie das Vorbild.
+export function kostuem({x,z,typ}){
+  const id=-20-typ;
+  return 200+3*id+(Math.abs(x*7+z*5)+id)%3;
+}

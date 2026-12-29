@@ -1,4 +1,4 @@
-import { lage,architektur } from "./viertel.mjs?v=9";
+import { lage,architektur } from "./viertel.mjs?v=10";
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
 export const hafen = 12;
 export const welten = [
@@ -53,6 +53,9 @@ export const dinge = [
   "Lolli",
   "Pilz",
 ];
+// Eigener Nummernbereich außerhalb der dynamisch erzeugten Kulissen.
+Object.assign(dinge,{100:"Boje",101:"Kühlbox",102:"Hummerkorb",103:"Scheinwerfer",
+  104:"Teekanne",105:"Kaktus",106:"Radio",107:"Reisetasche"});
 export const farben = [0x28d4cf, 0xff7055, 0xbd92ff, 0xffc344, 0x7ccb55, 0xf982c5];
 export const abstand = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 export const randfeld = 11;
@@ -173,6 +176,27 @@ export function karte(n, a = randfeld, platz=false) {
       block.delete(k);fuellen(k);
     }
   }
+  // Nischen am Rand der Wege. Ein freier Ring oder ein zusammenhängender
+  // Bogen um das neue Objekt garantiert, dass kein Weg abgeschnitten wird.
+  const deko = n===hafen ? [100,101,102,103,105,106,107,104] :
+    [[105,101,107],[104,106,107],[103,107,106],[105,104,101],[104,107,106],
+     [100,101,106],[105,104,107],[101,103,107],[105,103,106],[100,102,101],
+     [104,101,106],[104,105,103]][n];
+  const ring=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+  const plaetze=[];
+  for(let x=-innen+1;x<innen;x++) for(let z=-innen+1;z<innen;z++){
+    if(bau && bau.tuer.has(x+","+z)) continue;
+    if(!x || !z || x*x+z*z<13 || block.has(key(x,z)) || (!(x%3)&&!(z%3))) continue;
+    if(n===hafen ? !(x%6)||!(z%6)||Math.abs(x)===Math.abs(z) : !(x%3)||!(z%3)) continue;
+    plaetze.push({x,z,los:zufall()});
+  }
+  let gesetzt=0;
+  for(const {x,z} of plaetze.sort((a,b)=>a.los-b.los)){
+    if(gesetzt>=Math.round(a*a*(n===hafen ? .31 : .18))) break;
+    const belegt=ring.map(([i,j])=>block.has(key(x+i,z+j)));
+    if(belegt.filter((b,i)=>b&&!belegt[(i+1)%8]).length>1 || belegt.filter(Boolean).length>4) continue;
+    add(x,z,deko[gesetzt++%deko.length]);
+  }
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
   function frei(x, z) {
@@ -233,7 +257,8 @@ export const dauer = {
   fang: 0.75,
   scan: 18,
 };
-export function start(s, n, max, weiter = false) {
+export const vorlauf = radius => 20 + (radius-11)*4/3;
+export function start(s, n, max, weiter = false, solo = false) {
   s.radius ??= randfeld;
   s.level ??= 1;
   s.dauer = [140, 110, 85][s.level] + (s.radius - 11) * 4;
@@ -255,7 +280,23 @@ export function start(s, n, max, weiter = false) {
   s.nr++;
   s.welt = n;
   s.phase = "verstecken";
-  s.zeit = 15;
+  s.zeit = s.vorlauf = solo ? vorlauf(s.radius) : 15;
+  s.scanRadius=solo ? [0,8,5][s.level] : 0;
+  // Drei kleine Schätze an wechselnden, freien Stellen hinter den Requisiten.
+  const feld=karte(n,s.radius);
+  const orte=feld.teile.filter(o=>o.typ>0);
+  for(let i=orte.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [orte[i],orte[j]]=[orte[j],orte[i]];
+  }
+  s.schaetze=[];
+  for(const o of orte){
+    const x=o.x+Math.sign(o.x),z=o.z;
+    if(!feld.frei(x,z) || Math.hypot(x,z)<5 || !z || !x || (!(x%3)&&!(z%3)) ||
+       s.schaetze.some(m=>Math.hypot(m.x-x,m.z-z)<s.radius*.65)) continue;
+    s.schaetze.push({x,z});
+    if(s.schaetze.length===3) break;
+  }
   s.effekte = [];
   s.haus = null;
   const da = s.spieler.filter((p) => p.dabei);
@@ -526,6 +567,11 @@ export function tick(s, feld, steuer, dt) {
     dx = p.vx;
     dz = p.vz;
     if (jagd) {
+      for(const m of s.schaetze||[]) if(!m.weg && abstand(m,p)<.58){
+        m.weg=true;
+        p.punkte+=3;
+        s.effekte.push({x:m.x,z:m.z,a:"schatz",wert:3,id:p.id,t:1,uid:++s.seq});
+      }
       for (const m of s.geld)
         if (!m.weg && abstand(m, p) < 0.52) {
           m.weg = true;

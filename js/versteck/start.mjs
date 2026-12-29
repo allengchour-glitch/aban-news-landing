@@ -1,10 +1,12 @@
-import {reise} from "./viertel.mjs?v=9";
-import {farbweg} from "./kulisse.mjs?v=9";
+import {reise,kostuem} from "./viertel.mjs?v=10";
+import {farbweg} from "./kulisse.mjs?v=10";
+import { plaetze, tarnzug } from "./tarnung.mjs?v=10";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=5";
 import { wechsel } from "./wechsel.mjs";
 import {
   neu,
+  vorlauf,
   person,
   start,
   aktion,
@@ -18,8 +20,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=9";
-import { grafik } from "./bild.mjs?v=9";
+} from "./runde.mjs?v=10";
+import { grafik } from "./bild.mjs?v=10";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -54,6 +56,7 @@ const bild = grafik($("welt")),
   tasten = new Set(),
   chat = [];
 let s = neu(),
+  ziele,
   feld = karte(0),
   id = "host",
   host = true,
@@ -510,15 +513,15 @@ function auswahl(solo = false) {
     titel.textContent = welten[i][0];
     nummer.textContent = "WELT " + String(i + 1).padStart(2, "0") + " / " + welten.length + " ▾";
     panorama.classList.toggle("hafen",i === hafen);
-    panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+".webp?v=9)");
+    panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+".webp?v=10)");
     nummer.textContent += i===hafen ? " · Außen" : [1,4,10].includes(i) ? " · Innen" : " · Innen & außen";
 
     const sek = [140, 110, 85][grad.selectedIndex] + radius.selectedIndex * 12;
     tipp.textContent =
-      "15 s verstecken · " +
+      (solo ? vorlauf(11+3*radius.selectedIndex) : 15)+" s verstecken · " +
       sek +
-      " s suchen. " +
-      ["","Wärmebild bis 9 Felder. ","Wärmebild bis 6 Felder. "][grad.selectedIndex] +
+      " s suchen. Finde 3 geheime Truhen für je 3 Sterne. " +
+      (grad.selectedIndex === 2 ? "Fehlgriff bremst, Wärmebild nur kurz. " : "") +
       (wahl.selectedIndex ? "" : "Party · Enten, Torten & Bananen! " + ereignisse[welt.selectedIndex]);
   }
   for (const f of [grad, radius, wahl, welt]) f.onchange = vorschau;
@@ -574,8 +577,10 @@ function auswahl(solo = false) {
 function runde(n, max, weiter) {
   dialog.close();
   ruhe();
+  start(s, n, max, weiter, modus==="solo");
   ort(n);
-  start(s, n, max, weiter);
+  ziele=modus==="solo" ? plaetze({...feld,teile:feld.teile.map(o=>o.typ<=-20?{...o,typ:kostuem(o)}:o)}) : null;
+  aktionZeit=0;
   fase = "";
   musik.currentTime = 0;
   musizieren();
@@ -883,26 +888,7 @@ function richtung() {
   const l = Math.max(1, Math.hypot(x,z));
   return [(x*Math.cos(blick)+z*Math.sin(blick))/l, (z*Math.cos(blick)-x*Math.sin(blick))/l];
 }
-// Zwischen gleichartigen Gegenständen tarnen, dabei Fluchtwege freihalten.
-function deckung(p,j){
-  let ziel, best=-Infinity;
-  const richtung=[[1,0],[-1,0],[0,1],[0,-1]];
-  for(const t of feld.teile){
-    if(abstand(p,t)>8)continue;
-    const form=t.typ>0?t.typ:reise[s.welt]?.dinge[-20-t.typ];
-    if(!form)continue;
-    for(const [dx,dz] of richtung){
-      const x=t.x+dx,z=t.z+dz,q={x,z,form};
-      if(!feld.frei(x,z)||abstand(q,p)<2||abstand(q,j)<4)continue;
-      const wege=richtung.filter(([i,k])=>feld.frei(x+i,z+k)).length;
-      if(wege<2||s.spieler.some(o=>!o.aus&&abstand(q,o)<1))continue;
-      const wert=wege+Math.random()*4+(feld.blick(j,q)?0:3)+Math.min(10,abstand(j,q))*.55;
-      if(wert>best){best=wert;ziel=q}
-    }
-  }
-  return ziel;
-}
-function botzug() {
+function botzug(dt) {
   const j = spieler(s.sucher);
   if (!j || s.phase === "ende") return;
   for (const [k, b] of bots) {
@@ -930,29 +916,11 @@ function botzug() {
       )
         b.ziel = q = nahe;
       if (q?.aus || q?.schutz || q?.t <= 0) q = null;
-    } else if (s.level>0) {
-      const flucht=s.phase==="jagd" && abstand(p,j)<(s.level===2?4.25:3.4) && feld.blick(p,j);
-      if(!q || (flucht && (abstand(q,j)<4 || abstand(p,q)<.5))){
-        if(flucht){
-          if(s.chaos) aktion(s,p,"pfiff",feld);
-          aktion(s,p,"kopie",feld);
-          if(s.level===2)aktion(s,p,"geist",feld);
-        }
-        q=b.ziel=deckung(p,j) || {x:-Math.sign(j.x||1)*6,z:-Math.sign(j.z||1)*6};
-      }
-      if(abstand(p,q)<.35){
-        steuer.set(k,[0,0]);
-        if(typeof q.form==="string" && bild.masken)
-          q.form=[...bild.masken].find(([,m])=>m.name===q.form)?.[0];
-        if(q.form && p.form!==q.form)aktion(s,p,"wechsel",feld,undefined,q.form,bild.masken);
-        continue;
-      }
-    } else if (s.phase === "jagd" && abstand(p, j) > 2.6) {
-      steuer.set(k, [0, 0]);
-      if (Math.random() < 0.006) aktion(s, p, "pfiff", feld);
+    } else {
+      steuer.set(k,tarnzug(s,feld,p,j,b,bots,ziele,dt));
       continue;
     }
-    if (!q || ((p===j || !s.level) && (abstand(p,q)<.55 || Math.random()<.026))) {
+    if (!q || abstand(p,q)<.55 || Math.random()<.026) {
       const [x, z] = punkte[Math.floor(Math.random() * punkte.length)];
       q = b.ziel = { x, z };
     }
@@ -1083,7 +1051,7 @@ function hud() {
   $("reiz").style.setProperty("--alarm",gefahr.toFixed(2));
   $("uhr").hidden = !aktiv;
   if (aktiv) {
-    $("uhr").firstChild.style.transform = "scaleX(" + Math.max(0,s.zeit/(jagd?s.dauer:15)) + ")";
+    $("uhr").firstChild.style.transform = "scaleX(" + Math.max(0,s.zeit/(jagd?s.dauer:(s.vorlauf||15))) + ")";
     $("uhr").className = jagd && s.zeit<=10 ? "knapp" : "";
   }
   if (event && s.puls !== letzteWelle) {
@@ -1110,7 +1078,7 @@ function hud() {
     if (e.uid > klangId) {
       klangId = e.uid;
       if (e.a==="signal" || e.id === id || ["treffer","reingelegt","pfiff","rutsch","sahne","platsch"].includes(e.a)
-          || (jagd && e.a === "quak" && abstand(p,e)<7)) klang(e.a,e);
+          || (jagd && e.a === "quak" && abstand(p,e)<7)) klang(e.a==="schatz"?"gold":e.a,e);
       if (e.a==="signal" && sucht) {
         const w=sicht===3 ? blick : 0;
         const x=(e.x-p.x)*Math.cos(w)-(e.z-p.z)*Math.sin(w);
@@ -1130,10 +1098,12 @@ function hud() {
         if (e.a === "wechsel") bonus(bild.masken.get(p.form)?.name || "Getarnt", "wechsel");
         if (e.a === "quak") bonus(sucht && p.enten === 3 ? "Entenkönig! +1 ★" : "QUAAK!", "ente");
         if (e.a === "pfiff" && s.chaos) info("Banane liegt! Jetzt schnell weg.",1350);
+        if (e.a === "schatz") bonus("Schatz gefunden! +3 ★", "serie");
         if (e.a === "gold") bonus("+" + e.wert + " ★", e.a);
         if (e.a === "serie") bonus("Dreierserie  +" + e.wert + " ★", e.a);
         if (e.a === "tausch") bonus("Getauscht!", e.a);
         if (e.a === "gefangen") bonus("Erwischt!", e.a);
+        if (e.a === "scan" && s.scanRadius) info("Wärmebild bis "+s.scanRadius+" Felder",1200);
         if (e.a === "spur") info("Frische Spuren sind rot. Auch Kopien laufen!", 1900);
       }
       if (e.a === "reingelegt") info("Reingelegt! Nur eine Attrappe.", 1300);
@@ -1239,11 +1209,14 @@ function frame(t) {
   perspektive();
   if (host && modus !== "titel" && läuft() && (!kanal || kanal.status === "connected")) {
     steuer.set(id, richtung());
-    if (modus === "solo" && t - aktionZeit > 135) {
-      botzug();
-      aktionZeit = t;
+    for (let d=dt;d>0;d-=.025){
+      const schritt=Math.min(.025,d);
+      if(modus==="solo" && (aktionZeit-=schritt)<=0){
+        botzug(.1);
+        aktionZeit+=.1;
+      }
+      tick(s,feld,steuer,schritt);
     }
-    for (let d = dt; d > 0; d -= 0.025) tick(s, feld, steuer, Math.min(0.025, d));
   }
   for (const el of namen.values()) el.hidden = true;
   bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht, blick, neigung);

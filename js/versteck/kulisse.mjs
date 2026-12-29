@@ -1,6 +1,6 @@
-import {reise} from "./viertel.mjs?v=9";
+import {reise} from "./viertel.mjs?v=10";
 import {schild} from "./werft.mjs?v=8";
-import {requisit} from "./requisiten.mjs?v=9";
+import {requisit} from "./requisiten.mjs?v=10";
 
 const T=THREE, pi=Math.PI, paar=[-1,1], hell=0xfff4de, gold=0xffba32, licht=0xffed91,
   dunkel=0x23243c,holz=0x934828,rot=0xe9443b, eis=0x92e7ff,gruen=0x208663;
