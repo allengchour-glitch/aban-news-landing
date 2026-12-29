@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-28T11:35:45Z",
+ "stand": "2026-12-29T08:40:52Z",
  "scharf": true,
  "leer_gefunden": 0,
- "duenn": 5,
+ "duenn": 6,
  "abgemeldet": 0,
  "leer_nach_lauf": 0,
  "wiederholt": [],
@@ -11,10 +11,12 @@
  "fehler": [],
  "veroeffentlicht_48h": {
   "apps": {
+   "Shopify Claude Connector App": 21,
+   "Shopify Web": 9,
    "autopilot2": 91
   },
   "von": "2026-12-27T11:03:40Z",
-  "bis": "2026-12-28T10:41:49Z",
-  "gesamt": 91
+  "bis": "2026-12-29T06:38:35Z",
+  "gesamt": 121
  }
 }
