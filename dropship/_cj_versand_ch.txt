@@ -4080,3 +4080,7 @@ gid://shopify/Product/15523999187329	ok	Poliermaschine fürs Auto mit Akku und P
 gid://shopify/Product/15454198497665	ok	Elektrischer Staubbläser mit Akku und Aufsatzdüse
 gid://shopify/Product/15522625094017	ok	E-Scooter-Ladegerät 42 V / 2 A für 36-V-Akkus, Xiaomi-Anschluss
 gid://shopify/Product/16749899219335	ok	Grafiktablett mit Stift ohne Batterie, 15.5 × 10 cm
+gid://shopify/Product/15495191265665	ok	Akku-Glätteisen mit drei Temperaturstufen
+gid://shopify/Product/16609740095879	ok	Turbo-Handgebläse mit Akku und 3 Stufen, USB-C
+gid://shopify/Product/16800691028359	ok	Nachtlicht Wal oder Robbe mit Farbwechsel und Akku
+gid://shopify/Product/15504114418049	ok	Elektrische Luftpumpe fürs Auto, mit Kabel oder Akku
