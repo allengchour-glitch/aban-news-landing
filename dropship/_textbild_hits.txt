@@ -23628,3 +23628,68 @@ gid://shopify/Product/16806269223303	34->0	Brusttasche aus Rindsleder für Herre
 gid://shopify/Product/16806277316999	9->0	Langärmliges Schwimmshirt und lange Schwimmhose für Herren
 gid://shopify/Product/16806446760327	113->0	Kochbesteck aus Edelstahl mit Holzgriff, 4-teilig
 gid://shopify/Product/16806960136583	45->0	Karomuster Hundepullover
+gid://shopify/Product/16807489896839	26->0	Klemmbausteine-Set Herz, rot
+gid://shopify/Product/16807956808071	9->0	Spliss-Schneider für lange Haare mit Kämmen und Etui
+gid://shopify/Product/16809224765831	15->0	Hundegeschirr mit Griff und Aufschrift «SERVICE DOG»
+gid://shopify/Product/16809245180295	20->3	Hunde-Set: Geschirr, Leine, Taschen und Flaschenhalter
+gid://shopify/Product/16809482879367	68->1	Würfelwecker mit Baum-Motiv und Farblicht, magnetisch
+gid://shopify/Product/16809594421639	37->0	Make-up-Set 8-teilig mit Lippenstift und BB-Cream
+gid://shopify/Product/16809597895047	42->0	Midikleid in Zweiteiler-Optik, grosse Grössen
+gid://shopify/Product/16809613427079	93->0	Ärmelloses Abendkleid mit Schlitz
+gid://shopify/Product/16809624371591	40->0	Aufblasbare Doppel-Isomatte fürs Camping
+gid://shopify/Product/16809624535431	33->1	Herren-Clutch aus Kunstleder im Flechtmuster
+gid://shopify/Product/16809625944455	19->0	Gefütterte Winterjacke mit Stickerei
+gid://shopify/Product/16809662513543	114->0	Weihnachtsbaumfuss aus Flanell · 120 x 120 cm
+gid://shopify/Product/16809662710151	100->0	Weihnachtsbaum-Schürze aus Samt mit Stickerei
+gid://shopify/Product/16810786357639	53->1	HSS-Bohr- und Schraubaufsätze mit Drehkopf im Koffer
+gid://shopify/Product/16811406426503	26->0	Geometrischer Seidenschal 180×90 cm
+gid://shopify/Product/16812015124871	9->0	Langarm-Poloshirt für Herren mit Kontrastkragen
+gid://shopify/Product/16812078104967	26->0	Herrenhemd mit Blumenmuster aus Baumwolle
+gid://shopify/Product/16812112019847	69->0	Langarmhemd für Herren mit Batikmuster
+gid://shopify/Product/16812117229959	72->0	Brosche mit Tiermotiv
+gid://shopify/Product/16812127781255	73->0	Silberfarbene Brosche mit feinen Kettchen
+gid://shopify/Product/16812129911175	13->0	Herren-Poloshirt langarm mit Streifenmuster
+gid://shopify/Product/16812142559623	107->0	Herrenjacke mit Seitentaschen
+gid://shopify/Product/16812167954823	21->2	Hunde- und Katzenpullover mit Kapuze und Bommel
+gid://shopify/Product/16813133595015	19->0	Brosche Yin und Yang mit zwei Katzen
+gid://shopify/Product/16814262780295	13->0	Herrenrucksack mit Laptopfach und USB-Anschluss
+gid://shopify/Product/16814786314631	94->0	Fitnessbänder-Set mit Griffen und Türanker, 11-teilig
+gid://shopify/Product/16815010972039	35->0	Drohne mit Rädern für Boden und Luft, 2.4 GHz
+gid://shopify/Product/16815051309447	85->0	Wandtuch mit Sternzeichen-Motiv, blau
+gid://shopify/Product/16815227175303	33->2	Faltbarer Transportwagen mit Teleskopgriff
+gid://shopify/Product/16815236120967	47->0	Make-up-Koffer zum Ausklappen mit Spiegel
+gid://shopify/Product/16815266791815	18->1	Klimmzugstange für Türrahmen von 66 bis 90 cm
+gid://shopify/Product/16815423291783	52->0	Bühnenhintergrund aus Stoff, schwarz oder weiss
+gid://shopify/Product/16815728755079	39->0	Miniatur-Wohnwagen in Pink, Bausatz zum Selberbauen
+gid://shopify/Product/16815740125575	21->0	Magnetische künstliche Wimpern
+gid://shopify/Product/16815768207751	14->0	Mauspad aus Aluminiumlegierung mit PU-Leder
+gid://shopify/Product/16815851110791	8->1	Kompaktes Diktiergerät mit Sprachaktivierung
+gid://shopify/Product/16816199598471	31->0	Bluetooth-Adapter B20, 2-in-1
+gid://shopify/Product/16816200712583	189->3	Mauspad XXL in 8 Grössen bis 120 × 60 cm, 7 Motive
+gid://shopify/Product/16816960864647	20->0	Grosser Zeichenstift-Behälter mit Doppelschliesse
+gid://shopify/Product/16817621336455	111->0	Beintasche mit Hüftgurt aus Nylon, 26 × 11 × 33 cm
+gid://shopify/Product/16817638605191	9->0	WLAN-Endoskopkamera für Smartphones
+gid://shopify/Product/16817638867335	117->1	Ladekabel mit Abschaltautomatik für Apple
+gid://shopify/Product/16817638900103	42->0	Kissenbezug aus Baumwollimitat
+gid://shopify/Product/16817639162247	10->0	Kurzgardine mit Spitzenkante
+gid://shopify/Product/16817644306823	127->0	Kurzes Tunikakleid in Weiss mit weiten Ärmeln
+gid://shopify/Product/16817724096903	22->0	Festplattenhalter für fünf 3.5-Zoll-Laufwerke
+gid://shopify/Product/16817789665671	26->0	Trinkbrunnen für Katzen und Hunde, 3 Liter, leise
+gid://shopify/Product/16818545033607	73->0	Umhängetasche aus Kunstleder mit Ringen
+gid://shopify/Product/16818641961351	27->0	Bestickter Einteiler mit Bügel aus Acryl
+gid://shopify/Product/16818995265927	8->0	Herrenlangarmshirt in Armeegrün
+gid://shopify/Product/16819510378887	88->2	Baby-Body mit Tierkapuze oder Hose, einzeln wählbar
+gid://shopify/Product/16819956810119	48->0	Cocktailshaker-Set aus Edelstahl, 8-teilig
+gid://shopify/Product/16820096336263	37->0	Kurzarm-Strickhemd für Herren mit Patchworkmuster
+gid://shopify/Product/16820381221255	20->0	Teleskop-Faszienrolle für Yoga und Fitness
+gid://shopify/Product/16820384334215	51->0	Futterautomat mit Timer für Hunde und Katzen, 5 Liter
+gid://shopify/Product/16820498203015	20->1	Fitnessarmband mit eingebauten Bluetooth-Kopfhörern
+gid://shopify/Product/16820519633287	29->3	Angelzange aus Edelstahl
+gid://shopify/Product/16821520466311	8->0	Mädchen-Set: Body, Schlaghose mit Blumen und Haarband
+gid://shopify/Product/16822083551623	77->0	Kabelloses Bluetooth BBQ-Thermometer
+gid://shopify/Product/16822087418247	35->0	Kopfkissen aus Memory-Schaum, 50 × 30 cm
+gid://shopify/Product/16822340944263	21->0	Holz-Stapelspiel · 54 Teile
+gid://shopify/Product/16822476145031	56->0	Clutch mit Strass im Kreditkarten-Design «No Limit»
+gid://shopify/Product/16825199886727	11->0	Elektrisches USB-Feuerzeug mit Ringhalter
+gid://shopify/Product/16825981141383	9->0	Zweiteiliges Kinder-Set mit Reissverschluss
+gid://shopify/Product/16825984549255	96->1	Mädchen-Set: Strickshirt, Plüschweste und Plisseerock

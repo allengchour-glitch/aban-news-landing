@@ -623,6 +623,15 @@
   "status": "En Route",
   "versandt": "2026-12-26T15:29:19Z"
  },
+ "EQKPT8613924043YQ": {
+  "bearbeitet_bis": null,
+  "bestellt": "2026-12-28T21:12:03Z",
+  "bestellung": "#1073",
+  "erstattet": false,
+  "firma": "CJPacket",
+  "printful": false,
+  "versandt": "2026-12-29T12:14:21Z"
+ },
  "JD014600012856577708": {
   "bearbeitet_bis": null,
   "bestellt": "2026-11-08T10:41:42Z",
@@ -674,14 +683,16 @@
   "erstattet": false,
   "fehler": "",
   "firma": "Latvian Postal Services",
-  "geprueft": "2026-12-01T16:29Z",
-  "letzte_zeit": null,
-  "letzter_text": "",
+  "geprueft": "2026-12-29T12:22Z",
+  "letzte_zeit": "2026-11-09T10:24Z",
+  "letzter_text": "Item delivered",
+  "lv_gelesen": true,
   "printful": true,
   "quelle": "printful",
-  "stationen": 0,
+  "stationen": 12,
   "status": "?",
-  "versandt": "2026-11-03T13:47:38Z"
+  "versandt": "2026-11-03T13:47:38Z",
+  "zugestellt": true
  },
  "YT2632800708577403": {
   "bearbeitet_bis": null,
