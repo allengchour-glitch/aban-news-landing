@@ -1,7 +1,7 @@
 import {ebene} from "./hotel.mjs?v=20";
 import {lauf} from "./etagen.mjs?v=14";
 // Wege über freie Zellmitten. Für jede Flucht nur eine lokale Breitensuche.
-import { abstand, aktion, weg } from "./runde.mjs?v=20";
+import { abstand, aktion, weg } from "./runde.mjs?v=22";
 const schritte=[[1,0],[0,1],[-1,0],[0,-1]];
 const key=(x,z)=>x+z*100;
 export function plaetze(feld){
@@ -189,8 +189,13 @@ export function etagenzug(s,feld,p,j,b,bots,ziele,dt){
   const sucht=p===j;
   if(sucht && s.phase!=="jagd")return [0,0];
   const f=ebene(feld,p);
-  if(feld.keller && sucht && !b.treppe){
-    const signal=s.effekte.find(e=>e.a==="signal" && e.uid>(b.kellerSignal||0));
+  if(!sucht && feld.keller){
+    if(p.og===2)return tarnzug(s,{...f,frei:f.route.frei},p,j,b,bots,ziele[2],dt);
+    if(b.inKeller===undefined)b.inKeller=[...bots.keys()].filter(id=>id!==j.id).indexOf(p.id)%3===2;
+  }
+  if(feld.keller && (sucht||b.inKeller) && !b.treppe){
+
+    const signal=sucht && s.effekte.find(e=>e.a==="signal" && e.uid>(b.kellerSignal||0));
     if(signal){
       b.kellerSignal=signal.uid;
       b.inKeller=signal.og===2;

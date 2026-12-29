@@ -1,13 +1,14 @@
-import {tageslicht} from "./umfeld.mjs?v=21";
+import {muster} from "./atmosphaere.mjs?v=22";
+import {tageslicht} from "./umfeld.mjs?v=22";
 import {intarsien} from "./intarsien.mjs?v=19";
 import {lauf} from "./etagen.mjs?v=14";
-import { wege } from "./kulisse.mjs?v=13";
+import { wege } from "./kulisse.mjs?v=22";
 import { beton } from "./werft.mjs?v=8";
 // Eine Textur pro Insel. Alle Muster entstehen einmal beim Kartenwechsel.
 export function pflaster(n, radius, spiel,og=0) {
   const breite = 2 * radius + 1;
   const leinwand = document.createElement("canvas");
-  leinwand.width = leinwand.height = breite > 24 ? (n===4?1536:2048) : 1024;
+  leinwand.width = leinwand.height = breite > 24 ? 1536 : 1024;
   const g = leinwand.getContext("2d", { alpha: false });
   const k = leinwand.width / breite / 48;
   let seed = n + 1;
@@ -113,15 +114,16 @@ export function pflaster(n, radius, spiel,og=0) {
     }
   }
   function bauen(teile) {
-    if(spiel && (n===6||n===11))waldboden(g,n,radius);
-    if (n===12) beton(g,radius,teile);
-    else if (spiel && n!==4) wege(g,n,radius,teile);
+    if(!og && spiel && (n===6||n===11))waldboden(g,n,radius);
+    if (!og && n===12) beton(g,radius,teile);
+    else if (!og && spiel && n!==4) wege(g,n,radius,teile);
     if(spiel){
       // Weiche Stand- und Lichtflecken bleiben auch ohne Echtzeitschatten sichtbar.
       const schritt=leinwand.width/breite;
       g.save();
       g.setTransform(schritt,0,0,schritt,leinwand.width/2,leinwand.height/2);
-      if(n!==4)intarsien(g,n);
+      if(n!==4 && og)muster(g,n,og,radius);
+      else if(n!==4)intarsien(g,n);
       if(n===4){
         // Messingbordüre, eingewebte Rauten und Läufer vor den Zimmertüren.
         function teppich(x,z,w,h,farbe){

@@ -1,4 +1,7 @@
-import {umfeld} from "./umfeld.mjs?v=21";
+import {sammelstueck} from "./sammlung.mjs?v=22";
+import {innenwand,horizont} from "./atmosphaere.mjs?v=22";
+import {stock as stockdaten} from "./stockwerke.mjs?v=22";
+import {umfeld} from "./umfeld.mjs?v=22";
 import {einzelstueck} from "./werkstatt.mjs?v=20";
 import {ebene} from "./hotel.mjs?v=20";
 import {inventar,hotelwand,hoteldekor} from "./hotelbau.mjs?v=20";
@@ -7,12 +10,12 @@ import {lauf,stufe as treppenstand,hoehe as geschosshoehe,gleich} from "./etagen
 import {fundstueck} from "./fundstuecke.mjs?v=13";
 import {reise,architektur,kostuem} from "./viertel.mjs?v=13";
 import {requisit} from "./requisiten.mjs?v=20";
-import {kulisse,panorama,nacht} from "./kulisse.mjs?v=13";
+import {kulisse,panorama,nacht} from "./kulisse.mjs?v=22";
 import { bezirke, schild, kueste } from "./werft.mjs?v=8";
-import { garderobe, vorschau } from "./masken.mjs?v=8";
-import { pflaster } from "./landschaft.mjs?v=21";
+import { garderobe, vorschau } from "./masken.mjs?v=22";
+import { pflaster } from "./landschaft.mjs?v=22";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=20";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=22";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -641,13 +644,13 @@ function treppenBauen(g,n){
     });
   }
 }
-function insel(n, platz, haus, menue, radius, plan, og=0) {
+function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   const a = menue ? 8 : radius;
   const frei= !platz && !menue && !haus;
   const hotel=frei && n===4;
   const belag = pflaster(n, a, frei,og);
   const werkzeug={box,rund,kegel,ball,ring};
-  const {merken, abschliessen} = garderobe();
+  const {merken, abschliessen} = garderobe(nummern);
   const g = gruppe(),
     [, , rand, grund, akzent] = welten[n],
     stil = haus?.stil ?? 0;
@@ -655,7 +658,8 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
   if(frei){
     if(og!==2)treppenBauen(g,n);
     if(hotel)hoteldekor(g,a,og,werkzeug);
-    else auslagen(g,n,a,werkzeug,schild);
+    else if(!og)auslagen(g,n,a,werkzeug,schild);
+    else horizont(g,n,a,og,werkzeug);
   }
   else box(g, rand, 0, -0.69, 0, 2 * a + 1.2, 1.272, 2 * a + 1.2);
   for (let x = -a; x <= a; x++)
@@ -675,7 +679,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
       belag.feld(x, z, c.getHex());
     }
   if(menue) plan=karte(n,a,true).teile;
-  const wand=hotel?hotelwand(g,a,og,werkzeug):frei&&n!==hafen&&ausbau(g,n,a,plan);
+  const wand=hotel?hotelwand(g,a,og,werkzeug):frei&&(og||n===hafen)?innenwand(g,n,a,og,werkzeug):frei&&n!==hafen&&ausbau(g,n,a,plan);
   for (const { x, z, typ, winkel, w=0 } of plan) {
     const ab = g.children.length;
     if(typ===-19)continue;
@@ -693,6 +697,13 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
       );
       o.position.set(x, 0, z);
       g.add(o);
+    } else if(!hotel && typ<=-34){
+      const {modell,name}=sammelstueck(n,-34-typ,werkzeug);
+      modell.position.set(x,0,z);
+      modell.rotation.y=(winkel||0)*pi/180;
+      g.add(modell);
+      const nummer=kostuem({x,z,typ});
+      merken(g,ab,name,nummer,nummer);
     } else if(hotel && typ<=-32){
       const {modell,name}=inventar(typ,werkzeug);
       modell.position.set(x,0,z);
@@ -884,6 +895,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
       merken(g,ab,({2:"Pool",3:"Hütte",6:"Stapler",7:"Kabelrolle",8:"Rettungsring",9:"Reifen",10:"Werkstatt",11:"Paletten",12:"Tank",13:"Frachtbox",14:"Fischkiste",15:"Lotsenfeuer",16:"Strandhafer"})[-typ]);
     }
   }
+  if(!og){
   if (n===hafen) {
 
     for (let i=0;i<4;i++) {
@@ -1089,13 +1101,14 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
     merken(g,ab,"Riesenrad");
     for(let i=ab;i<g.children.length;i++)g.children[i].userData.ufer=0;
   }
-  if(!og)for (const { x, z } of garten) {
+  for (const { x, z } of garten) {
     if (Math.abs(z) >= a) continue;
     rund(g, dunkel, x, 0.013, z, 0.99, 0.024, 0.99);
     ring(g, 0x55fafa, x, 0.048, z, 1, 1, 0.24, 0, pi / 2);
     merken(g,g.children.length-2,"Schacht");
     g.children.at(-1).userData.ufer=5;
     g.children.at(-2).userData.ufer=5;
+  }
   }
   if (platz) {
     if (!haus)
@@ -1109,7 +1122,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
     }
   }
   // Kleine Details zwischen den großen Requisiten.
-  for (let i = 0; i < (hotel?0:125); i++) {
+  for (let i = 0; i < (hotel||og?0:125); i++) {
     const x = (Math.sin(i * 85.17) * 0.48 + Math.cos(i * 3.21) * 0.5) * (a - 1),
       z = Math.sin(i * 11.63) * (a - 1);
     const ab=g.children.length;
@@ -1140,7 +1153,8 @@ function schiebetueren(sz,feld,n,klang){
     g.position.set(q.x,0,q.z);
     g.rotation.y=q.quer?0:pi/2;
     const lift=q===tore[0];
-    const farbe=lift?0xbb7029:welten[n][2],kante=lift?gold:welten[n][4];
+    const stil=n===4?null:stockdaten(n,feld.og);
+    const farbe=lift?(stil?.wand??0xbb7029):(stil?.wand??welten[n][2]),kante=lift?gold:(stil?.akzent??welten[n][4]);
     if(lift){
       box(g,dunkel,0,2.31,0,.85,.44,.19);
       q.pfeile=[];
@@ -1183,10 +1197,9 @@ function schiebetueren(sz,feld,n,klang){
   function bewegen(s,p,og,dt,wartet){
     let neu=etage!==og;
     etage=og;
-    const d=og&&n!==4?-1:1;
-    rahmen.rotation.y=d<0?pi:0;
+
     for(const q of tore){
-      const x=q.x*d,z=q.z*d;
+      const {x,z}=q;
       if(q.pfeile)for(const o of q.pfeile)o.rotation.z=-Math.sign(o.position.x)*(og===1?-1:1)*.7;
       const nah=o=>Math.abs(o.x-x)<(q.quer?q.breite/2+.5:1.85)&&
         Math.abs(o.z-z)<(q.quer?1.85:q.breite/2+.5);
@@ -1404,7 +1417,8 @@ export function grafik(canvas,klang) {
       sonne.position.set(n===hafen ? 17 : -16,32,n===hafen ? -24 : 13);
       sonne.color.set(n===hafen ? 0xffd6a8 : nacht(n) ? 0xa7c8ff : 0xffedcf);
       const plaene=sperren.keller?[sperren,sperren.oben,sperren.keller]:[sperren];
-      stockwerke=plaene.map((f,i)=>insel(n,s.phase==="platz",s.haus,menue,radius,f.teile,i));
+      const nummern=new Map();
+      stockwerke=plaene.map((f,i)=>insel(n,s.phase==="platz",s.haus,menue,radius,f.teile,i,nummern));
       zeichnen.masken=new Map();
       for(const stock of stockwerke)for(const [nummer,maske] of stock.userData.masken)
         if(!zeichnen.masken.has(nummer))zeichnen.masken.set(nummer,maske);
@@ -1420,7 +1434,7 @@ export function grafik(canvas,klang) {
       focus.set(ich.x, 0, ich.z);
     }
     const folgt = ich.aus ? sucher || ich : ich;
-    const og=folgt.og||0,richtung=og&&!sperren.keller?-1:1;
+    const og=folgt.og||0;
     const index=sperren.keller?og:0;
     if(aktuell!==index){
       if(welt)sz.remove(welt);
@@ -1429,7 +1443,14 @@ export function grafik(canvas,klang) {
       sz.add(welt);
       tueren?.entfernen();
       tueren=sperren.oben?schiebetueren(sz,index?ebene(sperren,folgt):sperren,n,klang):null;
-      if(sperren.keller){
+      if(sperren.keller && n!==4){
+        const f=stockdaten(n,og);
+        sonne.color.set(og===2?f.akzent:og===1?0xffeddb:nacht(n)?0xc3c4ff:0xffdfac);
+        sonne.intensity=og===2?.6:og===1?.7:.55;
+        sz.fog.color.set(og?f.wand:!himmel?welten[n][1]:reise[n].farben[2]);
+        sz.background.set(og===2?0x142235:welten[n][1]);
+        focus.set(folgt.x,0,folgt.z);
+      }else if(sperren.keller){
         sonne.color.set([0xffd0a7,0xb8e6ff,0xa8d6dd][og]);
         sonne.intensity=[.54,.61,.4][og];
         sz.fog.color.set([0x623b59,0x527ab5,0x1c2b33][og]);
@@ -1438,10 +1459,9 @@ export function grafik(canvas,klang) {
     }
     const aufgang=lauf(folgt.x,folgt.z);
     const hub=aufgang && sperren.oben ? geschosshoehe*(treppenstand(folgt)-og) : 0;
-    welt.rotation.y=richtung<0?pi:0;
+
     tueren?.bewegen(s,folgt,og,dt,wartet);
-    const boden=welt.userData.belag;
-    boden.material.color.set(richtung<0?0x9eeaff:0xffffff);
+
     ziel.set(folgt.x, 0, folgt.z);
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
     else focus.lerp(ziel, 1 - Math.exp(-dt * 18));
@@ -1486,9 +1506,9 @@ export function grafik(canvas,klang) {
       sz.fog.far = d * 1.85;
     }
     cam.position.y+=hub;
-    const lokal=o=>({x:o.x*richtung,y:o.y-hub,z:o.z*richtung});
+    const lokal=o=>({x:o.x,y:o.y-hub,z:o.z});
     freistellen(welt,{position:lokal(cam.position)},lokal(focus),dt,!menue,ruhig);
-    himmel?.folgen(cam);
+    himmel?.folgen(cam,og!==2);
     meer?.(n===hafen,cam,ruhig.matches ? 0 : t);
     cam.updateMatrixWorld();
     welt.updateMatrix();
