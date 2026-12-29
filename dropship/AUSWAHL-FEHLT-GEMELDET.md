@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-29 04:41 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-29 08:30 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 74 · **7 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 6, teilweise: 1, keine: 0; Preisspanne > 2×: 1) · 1 CJ-Variante: 67 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 81 · **13 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 12, teilweise: 1, keine: 0; Preisspanne > 2×: 1) · 1 CJ-Variante: 68 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -9,7 +9,13 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kunstleder mit feiner Narbung für Möbel und Taschen (`kunstleder-lychee-muster-fur-mobel-diy-614784`) | 56 | 56 | 2.7–4.2 | 38.90 | Color1-1.8M, Color2-1.8M, Color3-1.8M, Color4-1.8M |
 | Echtleder Watch-Armband für Apple Watch (`echtleder-watch-armband-fur-apple-watch-593920`) | 56 | 56 | 11.58–11.58 | 20.90 | Pink-38mm123 general purpose, Pink-42mm123 general purpose, Pink-40mm456 generation SE, Pink-44mm456 generation SE |
 | Lipgloss mit Perlglanz im Standbeutel (`crystal-color-lip-gloss-mit-perlglanz-441216`) | 50 | 50 | 3.08–3.08 | 25.90 | High light1-50ml, High light2-50ml, High light3-50ml, High light4-50ml |
+| Tutu Samt-Bettwäsche, 4-teilig (`tutu-samt-bettwasche-4-teilig-878528`) | 48 | 48 | 36.16–45.67 | 58.90 | Bean-1.2m, Bean-1.5m, Bean-1.5mbed, Bean-1.8m |
 | Kunstleder für Taschen und Tischsets, 1.8 mm stark (`pvc-leder-fur-taschen-und-dekoration-282240`) | 44 | 44 | 3.46–3.46 | 31.90 | B288-Color1, B288-Color2, B288-Color3, B288-Color4 |
 | Atmungsaktiver Keramik-Blumentopf aus Lila Ton (`atmungsaktiver-keramik-blumentopf-aus-lila-ton-607900`) | 38 | 19 | 3.09–7.99 | 32.90 | Yellow Oversized-Medium Purple Sand, Gao Lan Medium-Medium Purple Sand, Gao Lan Large-Medium Purple Sand, Galant Large-Medium Purple Sand |
 | LED Neonlicht mit Pilz-Muster (`led-neonlicht-mit-pilz-muster-609300`) | 14 | 14 | 9.12–12.44 | 30.90 | Z9 33x31cm-Adjustable Brightness, Z9 33x31cm-Unadjustable Brightness, Z0 33x31cm-Adjustable Brightness, Z0 33x31cm-Unadjustable Brightness |
 | Sitzlücken-Organizer (`sitzlucken-organizer-9e8e33`) | 12 | 12 | 5.12–10.12 | 27.90 | Black-2-Main driving copilot, Beige-1-Main driving, Black-1-Copilot, Grey-1-Copilot |
+| Aromatherapieöl für Auto – 100–200 ml (`aromatherapieol-fur-auto-100-200-ml-672100`) | 11 | 11 | 3.11–3.11 | 21.90 | LULU Store Fragrance, Big Orange Benefit, Longjing Spring Tea, Manlonggui Rain |
+| Herzform-Sitzkissen mit Kissen · 68 x 54 cm (`herzform-sitzkissen-mit-kissen-68-x-54-cm-629500`) | 4 | 4 | 11.39–12.67 | 29.90 | Autumn Gardenia Heart Pleat-Pillow 40cm × 35cm, Autumn Gardenia Heart Pleat-Chair Cushion 68cm × 54cm, Xidian Xinlan-Pillow 40cm × 35cm, Xidian Xinlan-Chair Cushion 68cm × 54cm |
+| Haarglätter Bürste (`haarglatter-burste-679424`) | 3 | 3 | 14.32–15.87 | 40.90 | Grey-US, Grey-UK, Grey-EU |
+| Mini Beamer für Smartphone-Projektion (`mini-beamer-fur-smartphone-projektion-872128`) | 3 | 3 | 99.55–99.55 | 184.90 | Integrated lifting projector-US, Integrated lifting projector-UK, Integrated lifting projector-EU |
+| Kaltluft-Haarglätter (`kaltluft-haarglatter-276096`) | 3 | 3 | 10.78–13.1 | 34.90 | European Standard, US, UK |
