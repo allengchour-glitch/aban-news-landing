@@ -61,7 +61,7 @@ import { chf, kosten, gewicht, versandGewicht, spanneZuWeit } from './cj_preis.m
 // im Farbwaehler). Neue Farben NUR dort nachtragen.
 import { FARBEN as DECOLOR, deColor } from './farben_de.mjs';
 import { titelMitMenge } from './stueckzahl.mjs';
-import { SIZESET, SORDER } from './cj_groessen.mjs';
+import { SIZESET, SORDER, groesseName } from './cj_groessen.mjs';
 import { dubletteFinden, slugMerken } from './cj_dublette.mjs';
 import { snippet } from './cj_snippet.mjs';   // Google-Suchergebnis-Text, EINE Quelle
 import { codesNummerieren, kanarienGruen as farbcodeKanarien } from './farbcode_modell.mjs';   // 09.10.2026: Codes im Farbfeld → «Modell N»
@@ -71,6 +71,8 @@ import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 24.11.2026: Einzel-Ak
 import { keyNorm, kanarienGruen as punktKanarien, dreiGroesse, dreiKanarienGruen } from './lib/punktgroesse.mjs';
 import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
 import { pelzTor } from './lib/pelz.mjs';   // 29.12.2026: «Pelzkragen» aus Polyester heisst Kunstpelz, echter Pelz kommt nicht in den Shop
+import { fuellungTor } from './lib/fuellung.mjs';   // 29.12.2026: 棉服/«down cotton» ist Kunstfaser-Watte, weder Daune noch Baumwolle
+import { laengeHeil } from './lib/laengenspanne.mjs';   // 29.12.2026: «Short (40cm<length≤50cm)» verlor beim Entfernen der Tags die obere Grenze → «Länge 40 cm»
 import { wertDeListe } from './lib/wert_de_bruecke.mjs';   // 17.12.2026 Reste: «Black Sleeve» → «Schwarz Ärmel» schon beim Import   // 17.12.2026: «Yellow-36.» → Farbe + Grösse 36 (data/punktgroesse_regel.json)
 const PUNKT_OK=punktKanarien(); if(!PUNKT_OK)console.error('punktgroesse: Kanarien rot — variantKey bleibt roh');
 const DREI_OK=dreiKanarienGruen(); if(!DREI_OK)console.error('punktgroesse drei: Kanarien rot — dreistellige Grösse bleibt Farbe');
@@ -106,8 +108,8 @@ const codeMap=colors=>{const neu=colors.map(c=>deColor(ohneCode(c)));
 const isSize=s=>{const u=(s||'').trim().toUpperCase();return SIZESET.has(u)||/^\d{1,2}$/.test(u)||/^(EU|US|UK)?\s?\d{2}$/.test(u);};
 
 function parseVar(v){const k=PUNKT_OK?keyNorm(v.variantKey||''):(v.variantKey||'').trim();const i=k.lastIndexOf('-');let color=null,size=null;
- if(i>0){const a=k.slice(0,i).trim(),b=k.slice(i+1).trim();if(isSize(b)){color=a;size=b.toUpperCase();}else if(DREI_OK&&dreiGroesse(b,PV_NAME)&&!/\d$/.test(a)){color=a;size=b;}else color=k;}
- else if(isSize(k))size=k.toUpperCase();else color=k||null;
+ if(i>0){const a=k.slice(0,i).trim(),b=k.slice(i+1).trim();if(isSize(b)){color=a;size=groesseName(b.toUpperCase());}else if(DREI_OK&&dreiGroesse(b,PV_NAME)&&!/\d$/.test(a)){color=a;size=b;}else color=k;}
+ else if(isSize(k))size=groesseName(k.toUpperCase());else color=k||null;
  return {color:color?deColor(color):null,size:size||null,price:v.variantSellPrice||v.variantSellPrice===0?v.variantSellPrice:v.sellPrice,sku:v.variantSku||'',weight:versandGewicht(v.variantWeight, v.packingWeight)};}
 // 16.12.2026: Schweizer Shop — Auswahlwerte ohne «ß» (448 Bestandsprodukte hatten «Weiß», «Größe» …; Wächter variantennamen_korrigieren.py).
 const ssCH=x=>x==null?x:String(x).replace(/ß/g,'ss').replace(/ẞ/g,'SS');
@@ -319,7 +321,7 @@ for(const p of cand){
  imgs=ausfuehrungZuerst(imgs,d.variants);
  if(imgs.length<2){continue;}
  if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'',d.description||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage
- const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+ const feats=laengeHeil(d.description).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
  // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs), wie in cj_category_fill.
  { const db=datenblattTor({name:[nm,d.productNameEn,d.productName].filter(Boolean).join(' | '), text:d.description||''});
    if(db){ console.log('  ⛔ skip(datenblatt)', db.regel, '|', nm.slice(0,60), '|', db.stelle.slice(0,90)); if(!DRY){ datenblattMelden('cj_trending_import',p.pid,db,nm); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
@@ -384,6 +386,8 @@ for(const p of cand){
  { const pz=pelzTor({titel:title, html:g.html||'', quelle:[p.productNameEn,d?.productNameEn,d?.productName,d?.description,d?.materialNameEn].flat().filter(Boolean).join(' ')});
    if(pz?.sperre){ console.log('  ⛔ skip(pelz) pid='+p.pid, pz.grund, '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
    if(pz){ console.log('  🧥 pelz →', pz.stand, pz.titel.slice(0,60)); title=pz.titel; g={...g, html:pz.html}; } }
+ { const fz=fuellungTor({titel:title, html:g.html||'', quelle:[p.productNameEn,d?.productNameEn,d?.productName,d?.description,d?.materialNameEn].flat().filter(Boolean).join(' ')});
+   if(fz){ console.log('  🧶 füllung → Watte statt Daune/Baumwolle:', fz.titel.slice(0,60)); title=fz.titel; g={...g, html:fz.html}; } }
  // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
  { const tw=technikWache(title, g.html||'');
    if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

@@ -19,5 +19,10 @@
 export const SORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL',
   '0XL', '1XL', '2XL', '3XL', '4XL', '5XL', '6XL', '7XL', '8XL', '9XL', '10XL', '11XL'];
 
-export const SIZESET = new Set([...SORDER, 'XXXL',
+// 29.12.2026: «Camel-XXXXL» kannte die Liste nicht → «Camel-XXXXL» stand im Farbfeld, daneben die Platzhaltergrösse «L» (18 Ausführungen in 2 Artikeln einer Nacht).
+export const SIZESET = new Set([...SORDER, 'XXXL', 'XXXXL', 'XXXXXL', 'XXXXXXL', 'XXXS',
   'ONE SIZE', 'ONESIZE', 'FREE SIZE', 'FREESIZE', 'F']);
+
+const LANG = { XXXXL: '4XL', XXXXXL: '5XL', XXXXXXL: '6XL' };
+/** Schreibweise für die Kundin: «XXXXL» → «4XL», alles andere bleibt. */
+export const groesseName = u => LANG[String(u || '').trim().toUpperCase()] || u;

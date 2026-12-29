@@ -7,6 +7,17 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 29.12.2026 🧶 «Daunenjacke» ohne Daunen, «Baumwollmantel» ohne Baumwolle · 📏 «Länge 40 cm» · 📦 neue Artikel täglich zu ChatGPT
+
+**Anlass:** Runde 08:25 UTC, 77 neue CJ-Artikel seit dem Export vom 28.12. Die Gratis-Text-KI schrieb «Kurzärmiger Wollmantel» über eine langärmlige Kunstfelljacke, «Acryl-Latzchen-Jacke» über eine Steppjacke, «Fellkragen» stand noch in drei Titeln (vor dem Pelz-Tor angelegt).
+- **Füllung (gemessen an 249 Artikeln beim Lieferanten):** Beim Lieferanten heisst 棉服/棉衣 «wattiert» (englisch «cotton-padded», «cotton coat») und 羽绒棉/«down cotton» Daunen-IMITAT. Von 127 Artikeln mit «Daune» im Text waren rund 45 Kunstfaser-Watte, dazu 30 «Baumwolljacken» aus Polyester. Echte Daune erkennt man an 鸭绒/鹅绒, «duck/goose down» oder 羽绒服 ohne 棉. Regel `automation/lib/fuellung.mjs` (28 Tests) in allen vier Importern: «Daunenjacke» → «Winterjacke», «aus Daunen und Baumwolle» → «Watte»; «Baumwolle» bleibt, wenn der STOFF belegt ist. Bestand: 94 Texte (`texte-von-hand/2912-fuellung.jsonl`), dazu 24 neue Jacken ganz neu geschrieben (`2912-jacken.jsonl`). Zurückgelesen: 0 falsche Titel, 0 «Daunen» ohne Daune.
+- **Längen:** CJ liefert «Length: Short (40cm<length≤50cm)», oft als kaputtes HTML `<length ≤="" 50cm)<="" p="">`. Unser Tag-Entferner löschte die obere Grenze samt Rest der Zeile, die KI schrieb «Länge 40 cm». Bei 361 Artikeln stand sogar die Formel «(50cm < Länge ≤ 65cm)» im Text. `automation/lib/laengenspanne.mjs` (10 Tests) rettet die Spanne VOR dem Entfernen der Tags; 317 Bestandstexte auf «50–65 cm» gestellt. Offen: rund 60 Texte mit «Gesamtlänge 50 cm» ohne Klassenwort.
+- **Auswahlwerte:** Das Pelz-Tor las Titel und Text, nicht die Auswahl: «Blau / Blau Pelzkragen», «Kaninchenfell Beige», «Wolffell» (17 Artikel, `massnahmen/2912-fell-auswahl.jsonl`). Beim nächsten Wort-Verbot IMMER auch die Ausführungen suchen (`productVariants(query:"title:*Wort*")`).
+- **XXXXL** fehlte in `cj_groessen.mjs`: «Camel-XXXXL» stand als Farbe, daneben die Platzhaltergrösse «L». Ergänzt, heisst für Kundinnen «4XL».
+- **Neue Artikel → ChatGPT:** `automation/codex_neuware.py` (täglich im Aufseher) baut aus allen CJ-Artikeln, die in keinem Paket und keinem Handtext stehen, ein Schreibpaket, sobald 25 warten. Paket 78 (59 Artikel) liegt bereit; im Auftrag steht «zuerst 78 und später, dann 33 bis 77».
+- **Fallen:** `texte_von_hand.py` prüft bei Ersetzungen den ganzen neuen Satz auf Floskeln → nur die falsche Stelle ersetzen, nicht den Absatz. `created_at` mit 14 Tagen Fenster lief in den Timeout, ab dem Vollabgleich (28.12. 09:50) genügt.
+- Index-Runde ausgelassen (Sparmodus, Liste vom 28.12. noch ohne Haken). Haken der Seite: keine neuen. Mails: Händler-Werbung und Auszahlung CHF 34.46 (Shopify) abgelegt.
+
 ## 29.12.2026 🛍️ Artikel aus DSers (AliExpress) kennt kein Automat · 🧥 «Pelzkragen» heisst hier echter Pelz
 
 **🛍️ DSers.** Zwischen 01:54 und 02:33 UTC legte die App «DSers-AliExpress Dropshipping» neun Artikel an (Seifenspender, Lichtleiste, Nachtlicht, Sonnenuntergangslampe, Sternenprojektor, Milchaufschäumer, Fusselrasierer, Schaumspender, Wurkkos FC11C). Titel und Text waren gut, alles andere fehlte:
@@ -26018,5 +26029,6 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 - 2026-12-28 · ⚖️ **CJ schreibt chinesische Pfund als «kg» («M 80–100 kg» = 40–50 kg): `jin_gewicht.py` täglich; nach jedem Schreiblauf denselben Probelauf noch einmal, er muss «nichts zu tun» sagen.** Journal 28.12. ⚖️
 
 ## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🛑 «Import stand 4 Tage»), aus CLAUDE.md verschoben 29.12.2026 (Platz für 📦, Index > 70 KB; Verschiebe-Liste: + 🛑 28.12.)
+- 2026-12-28 · 🧺 **`TITLE CONTAINS` kennt keine Wortgrenze (16 Kategorien mit fremder Ware); Warengruppe aus dem Titel in beide Richtungen; Textläufe fassen Linkadressen nie an.** Journal 28.12. 🧺
 
 - 2026-12-28 · 🛑 **Import stand 4 Tage (10–25 statt ~750 Produkte am Tag): Google-Bildprüfung ohne Guthaben, auch der Gratis-Schlüssel (gleiches Zahlungskonto) → Groq-Ersatz ~85 am Tag, Ampel «IMPORT-TAKT» (`import_takt_wache.py`); jede Notbremse braucht eine Zeile «heute X statt Y», jede Mutationsprobe eine unveränderte Kopie, die grün ist.** Journal 28.12. 🛑

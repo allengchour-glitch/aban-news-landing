@@ -59,6 +59,8 @@ import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brenns
 import { produktdetails } from './cj_specs.mjs';
 import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe, geliefertZeile } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
 import { pelzTor } from './lib/pelz.mjs';   // 29.12.2026: «Pelzkragen» aus Polyester heisst Kunstpelz, echter Pelz kommt nicht in den Shop
+import { fuellungTor } from './lib/fuellung.mjs';   // 29.12.2026: 棉服/«down cotton» ist Kunstfaser-Watte, weder Daune noch Baumwolle
+import { laengeHeil } from './lib/laengenspanne.mjs';   // 29.12.2026: «Short (40cm<length≤50cm)» verlor beim Entfernen der Tags die obere Grenze → «Länge 40 cm»
 import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei, textKiDa } from './groq_text.mjs';
@@ -106,7 +108,7 @@ import { chf, kosten, gewicht, versandGewicht, spanneZuWeit } from './cj_preis.m
 // im Farbwaehler). Neue Farben NUR dort nachtragen.
 import { FARBEN as DECOLOR, deColor } from './farben_de.mjs';
 import { titelMitMenge } from './stueckzahl.mjs';
-import { SIZESET, SORDER } from './cj_groessen.mjs';
+import { SIZESET, SORDER, groesseName } from './cj_groessen.mjs';
 import { slugStamm, laufSlugs } from './cj_dublette.mjs';
 import { snippet } from './cj_snippet.mjs';   // Google-Suchergebnis-Text, EINE Quelle
 import { pidNotieren } from './lib/cj_pid.mjs';   // 27.12.2026: Artikelnummer → CJ-pid beim Anlegen notieren (sonst 10 Punkte je Nachschlag)
@@ -146,7 +148,7 @@ const isSize=s=>{const u=(s||'').trim().toUpperCase();return SIZESET.has(u)||CMS
 // «Einheitsgrösse»; «Free Size» liest sich auf Deutsch sogar wie «Grösse gratis» (14.08.2026).
 const EINHEITSGROESSE=new Set(['ONE SIZE','ONESIZE','FREE SIZE','FREESIZE','F']);
 const deSize=s=>{const t=(s||'').trim(),u=t.toUpperCase();const cm=t.match(CMSIZE);
- return EINHEITSGROESSE.has(u)?'Einheitsgrösse':(cm?(+cm[1])+' cm':u);};
+ return EINHEITSGROESSE.has(u)?'Einheitsgrösse':(cm?(+cm[1])+' cm':groesseName(u));};
 // CJ übersetzt das chinesische 码 (= Grösse) wörtlich mit «yards»: «Gold-17 Yards» ist die
 // Schuhgrösse 17, «Gray-160 Yards» die Körpergrösse 160 cm. Die Ziffern MÜSSEN unmittelbar vor
 // dem Wort stehen — sonst greift das Muster in «Vineyard» und «lanyard» (14.08.2026).
@@ -810,7 +812,7 @@ for(const [cat,label] of grp.cats){
      imgs=ausfuehrungZuerst(imgs,d.variants);
      if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'',d.description||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage (die Liste kann kürzer sein)
    }
-   const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+   const feats=laengeHeil(d.description).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
    // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs): englischer Name UND Beschreibung, vor der Text-KI (spart sie) und vor dem DRY-Ausstieg; Ledger und Meldung nur scharf.
    { const db=datenblattTor({name:[nm,d.productNameEn,d.productName].filter(Boolean).join(' | '), text:d.description||''});
      if(db){ console.log('  ⛔ skip(datenblatt)', db.regel, '|', nm.slice(0,60), '|', db.stelle.slice(0,90)); if(!DRY){ datenblattMelden('cj_category_fill',p.pid,db,nm); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
@@ -913,6 +915,8 @@ for(const [cat,label] of grp.cats){
    { const pz=pelzTor({titel:title, html:g.html||'', quelle:[d.productNameEn,p.productNameEn,d.productName,d.description,d.materialNameEn].flat().filter(Boolean).join(' ')});
      if(pz?.sperre){ console.log('  ⛔ skip(pelz) pid='+p.pid, pz.grund, '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
      if(pz){ console.log('  🧥 pelz →', pz.stand, pz.titel.slice(0,60)); title=pz.titel; g={...g, html:pz.html}; } }
+   { const fz=fuellungTor({titel:title, html:g.html||'', quelle:[d.productNameEn,p.productNameEn,d.productName,d.description,d.materialNameEn].flat().filter(Boolean).join(' ')});
+     if(fz){ console.log('  🧶 füllung → Watte statt Daune/Baumwolle:', fz.titel.slice(0,60)); title=fz.titel; g={...g, html:fz.html}; } }
    { const tw=technikWache(title, g.html||'');
      if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
      if(tw.grund) console.log('  technik-korrigiert', tw.grund);

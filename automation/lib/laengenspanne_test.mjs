@@ -1,0 +1,13 @@
+import { laengeHeil } from './laengenspanne.mjs';
+let gut = 0, alle = 0; const ok = (n, b) => { alle++; if (b) gut++; else console.log('  FALSCH', n); }; const f = t => laengeHeil(t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+ok('kaputtes HTML, Absatzende', f('Cotton<br/>Length: Short (40cm \n <length ≤="" 50cm)<="" p="">\n  <b>Note:</b>\n </length></p>1. Asian') === 'Cotton Length: Short (40 to 50 cm) Note: 1. Asian');
+ok('kaputtes HTML, Zeilenumbruch', f('Length: normal (50cm \n <length ≤="" 65cm)<br="" /> Version: Loose<br> Gender') === 'Length: normal (50 to 65 cm) Version: Loose Gender');
+ok('mid-length', f('<br/>Length: mid-length (65cm \n  <length ≤="" 80cm)<br=""/>Applicable Gender: Female') === 'Length: mid-length (65 to 80 cm) Applicable Gender: Female');
+ok('ohne obere Grenze', f('Length: Extended (100cm \n  <length)<br />Applicable Gender: Female</p>') === 'Length: Extended (more than 100 cm) Applicable Gender: Female');
+ok('sauber geschrieben', f('Length: Regular length (50cm<length≤65cm)<br>Sleeve') === 'Length: Regular length (50 to 65 cm) Sleeve');
+ok('als Zeichenkürzel', f('Length: Long (80 cm &lt; length ≤ 100 cm)<br>Gender') === 'Length: Long (80 to 100 cm) Gender');
+ok('Ärmellänge mit Zusatzwort', f('(40cm<sleeve length≤50cm)') === '(40 to 50 cm)');
+ok('gewöhnliche Masse bleiben', f('Size: 40 cm x 50 cm<br>Length: 65cm<br>Width') === 'Size: 40 cm x 50 cm Length: 65cm Width');
+ok('Ultra-Short bleibt', f('Length: Ultra-Short (≤40 cm)<br>x') === 'Length: Ultra-Short (≤40 cm) x');
+ok('leer', laengeHeil(null) === '' && laengeHeil('') === '');
+console.log(gut, 'von', alle, gut === alle ? 'LAENGE-OK' : 'FEHLER'); process.exit(gut === alle ? 0 : 1);
