@@ -95,6 +95,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Shoplink beim Antippen behalten
+
+GEMESSEN am 29.12.2026 in Chromium. Auf 14 Seiten wechselte der
+gewählte Shoplink bei später Katalogantwort zum Checkout. Nach der
+Korrektur bestanden 196 von 196 Proben mit Testzielen.
+[Gegenprobe und offene Rechenfälle im Finanz-Kompass](docs/CODEX-CLAUDE-UEBERGABE.md#shoplink-beim-antippen-behalten).
+
 ## Codex · Sparquote im Budget-Plan und Finanz-Kompass
 
 GEMESSEN am 29.12.2026 im lokalen Paketbau. Die Reserve rechnet mit dem

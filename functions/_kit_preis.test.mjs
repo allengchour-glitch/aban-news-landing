@@ -10,9 +10,21 @@ function pruefe(wert, text) {
   if (!wert) { fehler++; console.error('FEHLER: ' + text); }
 }
 
+function bedienung() {
+  const aktiv = new Map();
+  return {
+    addEventListener(typ, fn) { aktiv.set(typ, fn); },
+    removeEventListener(typ, fn) { if (aktiv.get(typ) === fn) aktiv.delete(typ); },
+    druecken(typ) { aktiv.get(typ)?.({ currentTarget: this }); },
+    matches(s) { return s === ':active' && !!this.aktiv; },
+    abgemeldet() { return aktiv.size === 0; },
+  };
+}
+
 function kasten(slug = 'demo', mitKnopf = true) {
   let href = 'https://example.invalid/alter-checkout';
   const knopf = {
+    ...bedienung(),
     target: '_blank', rel: 'noopener',
     textContent: 'Alter Titel — CHF 19',
     getAttribute(name) { return name === 'href' ? href : this[name] ?? null; },
@@ -36,13 +48,14 @@ function kasten(slug = 'demo', mitKnopf = true) {
   };
 }
 
-async function lauf(liste, { kaesten = [kasten()], ok = true, netzfehler = false, jsonfehler = false, ersatz } = {}) {
+async function lauf(liste, { kaesten = [kasten()], ok = true, netzfehler = false, jsonfehler = false, ersatz, fokus, vorAntwort } = {}) {
   const aufrufe = [];
   vm.runInNewContext(quelle, {
     URL, window: { ABAN_SHOP: ersatz },
-    document: { querySelectorAll: () => kaesten },
+    document: { querySelectorAll: () => kaesten, activeElement: fokus },
     fetch: async (url, optionen) => {
       aufrufe.push({ url, optionen });
+      vorAntwort?.();
       if (netzfehler) throw new Error('Nur synthetischer Netzfehler');
       return { ok, json: async () => {
         if (jsonfehler) throw new Error('Nur synthetischer JSON-Fehler');
@@ -221,6 +234,7 @@ function seite(name) {
 }
 function rechnerLink(slug, titel) {
   return {
+    ...bedienung(),
     href: '/shop.html#kit-' + slug, textContent: titel + ' im Shop ansehen',
     getAttribute(key) { return key === 'data-rechner-kauf' ? titel : this[key] ?? null; },
   };
@@ -330,6 +344,38 @@ const kaufziele = html => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m =>
 const zwei = { ...beispiel, slug: 'zwei', buy: 'https://buy.stripe.com/Zwei' };
 const drei = { ...beispiel, slug: 'drei', buy: 'https://buy.stripe.com/Drei' };
 const bestand = [beispiel, zwei, drei];
+// Der Katalog kommt zwischen Drücken und Loslassen oder vor der Eingabetaste.
+for (const typ of ['pointerdown', 'mousedown', 'touchstart', 'Fokus', 'Schon gedrückt']) {
+  for (const rechner of [true, false]) {
+    const k = rechner ? rechnerLink('demo', 'Demo') : kasten();
+    const link = rechner ? k : k.knopf;
+    link.href = '/shop.html#kit-demo';
+    link.textContent = 'Demo im Shop ansehen';
+    delete link.target;
+    delete link.rel;
+    const anderer = rechnerLink('zwei', 'Zwei');
+    const fall = (rechner ? 'Rechner ' : 'Ratgeber ') + typ;
+    link.aktiv = typ === 'Schon gedrückt';
+    const { aufrufe } = await lauf(bestand, {
+      kaesten: [k, anderer], ersatz: bestand, fokus: typ === 'Fokus' ? link : null,
+      vorAntwort: () => link.druecken(typ),
+    });
+    pruefe(link.getAttribute('href') === '/shop.html#kit-demo' && !link.target && !link.rel &&
+      link.textContent === 'Demo im Shop ansehen', fall + ': gewählte Shopkarte und Beschriftung behalten');
+    pruefe(anderer.href === zwei.buy && aufrufe.length === 1, fall + ': nur diesen Link schützen');
+    pruefe(link.abgemeldet() && anderer.abgemeldet(), fall + ': Beobachtung nach Abgleich beendet');
+  }
+}
+{
+  const k = kasten();
+  k.knopf.href = beispiel.buy;
+  await lauf([bestaetigt], { kaesten: [k], fokus: k.knopf, vorAntwort: () => k.knopf.druecken('pointerdown') });
+  pruefe(k.knopf.getAttribute('href') === '/shop.html#kit-demo' && !k.knopf.target,
+    'Ein zurückgezogener Checkout bleibt auch während der Bedienung gesperrt');
+  const a = rechnerLink('demo', 'Demo');
+  await lauf(bestand, { kaesten: [a], ersatz: bestand, netzfehler: true });
+  pruefe(a.abgemeldet() && a.href === '/shop.html#kit-demo', 'Nach Netzfehler bleibt die Karte ohne Beobachtung');
+}
 for (const [fall, zeilen] of [
   ['Tausch', [{ ...beispiel, buy: zwei.buy }, { ...zwei, buy: beispiel.buy }]],
   ['Doppeltes Ziel', [beispiel, { ...zwei, buy: beispiel.buy }]],

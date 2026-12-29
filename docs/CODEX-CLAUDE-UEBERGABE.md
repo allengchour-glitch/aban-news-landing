@@ -1,5 +1,44 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Shoplink beim Antippen behalten
+
+GEMESSEN am 29.12.2026 in Chromium auf 14 Rechner- und Themenseiten.
+Kam der Katalog nach dem Drücken oder Fokussieren von „im Shop ansehen“,
+führte derselbe Klick oder die Eingabetaste in 112 Fällen zum simulierten
+Checkout. Der öffentliche Stand von `js/kit-preis.js` entsprach der
+geprüften Ausgangsversion.
+
+Der gewählte Link führt weiter zur Shopkarte. Unberührte Links können
+nach dem Abgleich direkt zum Kauf führen. Ein zurückgezogener Checkout
+wird auch während der Bedienung entfernt.
+
+GEMESSEN nach der Korrektur mit Testzielen. Alle 196 Browserproben
+bestanden, einschliesslich sofortiger Antwort und Ausfall. Mit lokalen
+Kopien der öffentlichen Seiten stimmten bei 320 und 1440 Pixeln Breite
+alle 28 Wege bis zur Karte mit Preis und Kaufziel. Kein externer Klick,
+keine Zahlung, keine Messung der finanziellen Wirkung.
+
+QUELLE und Wiederanlauf mit `node functions/_kit_preis.test.mjs`.
+Für die Browserprobe die Antwort von `/data/shop-products.json` bis
+zum Drücken des Links zurückhalten, dann vor dem Loslassen erlauben.
+Bei Ausfall bleibt die Shopkarte erreichbar. Nach Korrektur neu laden
+und ohne Verzögerung auch die Zuordnung zum Kaufziel prüfen.
+
+### Offene Gegenproben im Finanz-Kompass
+
+GEMESSEN am 29.12.2026 mit erfundenen Monatswerten in CHF. In beiden
+Fällen 4000 Einnahmen, 3000 Muss-Ausgaben und keine Ersparnisse.
+
+- Kurz (200, 12 %, Rate 150) und Lang (5000, 4 %, Rate 250). Mit der
+  Lawine nennt Schritt 4 ab Monat 6 noch Kurz als Ziel, obwohl die
+  Schuldenrechnung Kurz schon in Monat 2 tilgt.
+- Nur ein Kredit (900, 0 %, Rate 900). Ab Monat 2 sind monatlich 1000
+  verfügbar. Die Reserve von 9000 ist in Monat 10 erreicht. Der Plan
+  nennt Monat 30.
+
+QUELLE `tools/kompass/engine.js` und `tools/kompass/kompass.src.html`.
+Die Reihenfolge und die Dauer der Startreserve sind noch zu korrigieren.
+
 ## Budget-Plan und Notreserve
 
 GEMESSEN am 29.12.2026 mit lokalen Testdaten. Bei CHF 3000 Einnahmen,
