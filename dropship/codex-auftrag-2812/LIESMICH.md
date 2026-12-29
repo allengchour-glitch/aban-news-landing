@@ -45,6 +45,7 @@ Pakete 1 bis 5 sind geprüft (Stichprobe 36 von 36 richtig) und im Shop. **Jetzt
 4. Sieh dir bei jedem Artikel alle Bilder an. Rate nie: was weder Bild noch Karte belegt, bleibt weg.
 
 **Marken, klarer gefasst (gilt ab sofort):** Verboten sind Nachahmungen, also Name, Logo oder Muster einer Marke, die diese Ware nicht selbst so verkauft (Cadillac auf dem Modellauto, Hermès auf dem Kissen, KIKO auf der Palette), dazu Nitecore, SATA, HOTO, Voyager, Flower Knows und alle bekannten Figuren. **Erlaubt** sind chinesische Hersteller, die ihre eigene Ware liefern, auch wenn der Name darauf steht: SKMEI, SANDA, CURREN, LIGE, NAVIFORCE, PAGANI DESIGN, FAIRWHALE, NORTH EDGE, BENYAR, TEVISE, ROCKBROS, Rhinowalk, BANGE, KINGSONS, Arctic Hunter, K&F Concept, DOSS, iPega, GameSir, 8BitDo, Truelove, JINHAO, Beauty Glazed und ähnliche. Dann normal schreiben, nur ohne Markennamen in Titel und Text.
+**Schweizer Herkunft:** Trägt die Ware selbst ein Schweizer Kreuz oder «Swiss», «Swiss Technology», «Swiss Made», «Switzerland» (oft klein auf dem Gerät), ist sie `verboten`, Grund «falsche Schweizer Herkunft». Steht es nur auf einem Zusatzbild: `bild_weg`.
 **Erlaubt sind auch** Lesebrillen, Rasierer und Augenbrauenrasierer (auch im Schminkset), Nagelscheren und Pinzetten.
 **Küche und Basteln:** Apfelteiler, Reiben, Schäler, Scheren, Fleischwolf-Aufsätze, Fliesen- und Glasschneider mit Rädchen sind erlaubt. Verboten bleiben Messer, Beile, Cutter, Kreisschneider mit Cutterklinge und Tortensägen.
 

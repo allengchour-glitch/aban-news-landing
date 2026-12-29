@@ -710,3 +710,4 @@ gid://shopify/Product/16820910195079	herrn-messenger-tasche-aus-leder-68a820	sli
 gid://shopify/Product/16820911309191	cortical-leder-manner-brusttasche-538dd1	herrenbrusttasche-mit-zwei-schragen-reissverschlussen-538dd1	301
 gid://shopify/Product/16821102084487	diagonal-business-leder-crossbody-tasche-c873a9	umhangetasche-fur-herren-mit-abgesetzter-klappe-c873a9	301
 gid://shopify/Product/16822341239175	messenger-tasche-mit-pu-leder-schwarzer-beiger-819136	umhangetasche-aus-kunstleder-mit-kleinem-etui-819136	301
+gid://shopify/Product/15525479383425	doppelanzeige-quarzuhr-mit-lederarmband-dbe85f	armbanduhr-mit-zeigern-und-drei-digitalfeldern-dbe85f	301
