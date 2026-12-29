@@ -23169,3 +23169,24 @@ gid://shopify/Product/15522215100801	24->0	Kleine Leder-Umhängetasche in Zylind
 gid://shopify/Product/15522242855297	49->0	Fitnessbänder aus Stoff, 3er-Set mit Beutel
 gid://shopify/Product/15522243445121	16->3	Feuchtigkeitsgel fürs Gesicht mit Gua-Sha-Applikator
 gid://shopify/Product/15522273886593	14->0	Keramik-Turmheizlüfter mit Display und Schwenkfunktion
+gid://shopify/Product/15522444181889	25->0	Kopfkissen für Nackenstütze – Hotellerie-Qualität
+gid://shopify/Product/15522459419009	11->0	Hundehalsband und Leine im Set mit Metallschnalle
+gid://shopify/Product/15522644623745	22->3	Hemdbluse mit Streifen und Einsätzen in Strickoptik
+gid://shopify/Product/15522710716801	24->0	Bauchtasche mit kantiger Front und Klappe, 35 cm breit
+gid://shopify/Product/15522930917761	20->0	Laptoprucksack für 15.6 Zoll mit aufklappbarem Fach
+gid://shopify/Product/15523085091201	28->2	Rollleine für Hunde mit Lampe, 5 oder 8 m
+gid://shopify/Product/15523115532673	12->0	Brusttasche für Herren aus Leder im Vintage-Look
+gid://shopify/Product/15523129131393	22->0	Hundegeschirr mit Anti-Zug-Funktion
+gid://shopify/Product/15523178283393	20->0	Tragbarer Wäschetrockner mit faltbarer Stoffhülle
+gid://shopify/Product/15523181003137	126->0	Leichtes Kurzarmhemd für Herren
+gid://shopify/Product/15523184574849	32->0	Torsoskulptur aus Kunstharz mit rundem Standfuss
+gid://shopify/Product/15523184738689	9->0	Deko-Ananas mit facettierter Oberfläche
+gid://shopify/Product/15523199287681	22->2	Smartwatch mit Anruffunktion
+gid://shopify/Product/15523534176641	76->0	Digitales Multimeter mit grossem Display
+gid://shopify/Product/15523542303105	10->1	USB-MIDI-Kabel für Keyboard und E-Piano, 2 m
+gid://shopify/Product/15523759686017	27->0	Gestreifte Loose-Fit Bluse für Damen
+gid://shopify/Product/15523818439041	35->0	Clutch mit Nieten und geflügeltem Totenkopf
+gid://shopify/Product/15523828859265	11->1	Press-on-Nägel mit Rosenrelief und Marmorierung
+gid://shopify/Product/15523850682753	20->1	Rucksack in Eulenform mit abnehmbaren Trägern
+gid://shopify/Product/15523851469185	8->3	Ablaufsieb mit Stöpsel für Badewanne und Lavabo
+gid://shopify/Product/15523864871297	11->3	Ölkanne aus Edelstahl mit Sieb und Frittierkorb
