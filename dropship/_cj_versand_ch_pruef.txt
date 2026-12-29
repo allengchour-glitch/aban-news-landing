@@ -25684,3 +25684,8 @@ m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not 
 abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
 bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
 teddy-hundebett-fur-kleine-hunde-c0ff5a	8C339DBB-0AB2-4993-9753-87D924F83AC7	11	40.63	ok	landeseite
+multifunktionale-kuhltasche-mit-print-622700	2604170540341623200	16	11.76	ok	landeseite
+kreative-quadratische-hundematte-5944f2	0DA4B258-0ED9-4281-A41A-70CBF8D90511	16	14.73	ok	landeseite
+faltbare-einkaufstasche-mit-rollen-620500	2604170511201621000	16	20.50	ok	landeseite
+faltbarer-katzenliegesessel-748736	1652224867560857600	11	186.54	ok	landeseite
+abnehmbares-und-waschbares-haustierbett-12b0de	909F7CA4-C267-4236-A2AD-8E06B23AB5E4	11	34.29	ok	landeseite
