@@ -4090,3 +4090,9 @@ gid://shopify/Product/16740780835207	ok	Akku-Tischlampe mit quadratischem Fuss
 gid://shopify/Product/15453742825857	ok	Brushless-Motor 1404 für FPV-Drohnen
 gid://shopify/Product/15501941899649	ok	Mini-Überwachungskamera mit Standfuss und Akku
 gid://shopify/Product/16740974199175	nicht-versendbar	Akku-Tischlampe mit gewelltem Schirmrand
+gid://shopify/Product/15452708635009	ok	Glättbürste kabellos mit Akku, 160 bis 200 °C
+gid://shopify/Product/15521228292481	ok	Nachtlicht in Walform mit Akku und USB-Anschluss
+gid://shopify/Product/15448958992769	nicht-versendbar	Velolicht vorne mit Powerbank, 4000 mAh und Display
+gid://shopify/Product/15447870112129	nicht-versendbar	Powerbank mit 66 W und digitaler Akkuanzeige
+gid://shopify/Product/15449125224833	ok	Akku-Munddusche mit durchsichtigem Wassertank
+gid://shopify/Product/15454106780033	ok	Akku-Haarschneider mit Ladestation und Anzeige
