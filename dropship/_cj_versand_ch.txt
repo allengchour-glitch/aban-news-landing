@@ -4168,3 +4168,10 @@ gid://shopify/Product/15454271308161	ok	Handmassagegerät mit Wärme und Druckma
 gid://shopify/Product/15493851840897	ok	Glättbürste kabellos mit Ladestation und Ionen
 gid://shopify/Product/15497474474369	ok	Rucksack für Laptops bis 15.6 Zoll mit LED-Anzeige
 gid://shopify/Product/15508679852417	ok	LED-Rucksack mit quadratischem Display und WLAN
+gid://shopify/Product/15502041153921	nicht-versendbar	Bauchtasche mit LED-Display und fester Front
+gid://shopify/Product/15449452347777	ok	Nackenmassagegerät mit Haltegurt und drei Stufen
+gid://shopify/Product/15453771006337	ok	LED-Gesichtsmaske mit separatem Bedienteil
+gid://shopify/Product/15503290106241	ok	Motorrad-Dashcam mit zwei Kameras und 4-Zoll-Display
+gid://shopify/Product/15496361345409	ok	Sprachübersetzer mit Touchscreen und Kamera
+gid://shopify/Product/16805298995591	ok	LED-Gesichtsmaske mit Steuergerät und Katzenohren
+gid://shopify/Product/16826258063751	ok	Mini-Massagegerät mit Elektroden-Pads, 16 Programme
