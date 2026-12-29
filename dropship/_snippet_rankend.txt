@@ -12947,3 +12947,6 @@ wimpernstempel-eyeliner-2-in-1-577600	Dieser Eyeliner ist ein praktisches 2-in-1
 15499304010113	Dieses innovative magnetische Ladekabel vereinfacht das Laden deiner Geräte erheblich. 3-in-1 Kompatibilität (Android, Apple, USB-C).
 15499304206721	Diese faltbare Matratzenauflage ist eine praktische und komfortable Lösung für Studenten-Wohnheime oder andere kleine Wohnräume.
 15499304468865	Dieses Ladegerät ist speziell für 18650 Lithium-Ionen-Akkus konzipiert und bietet eine zuverlässige Energieversorgung für deine Geräte.
+15499306074497	Dieses praktische 2-in-1 Gerät ist mehr als nur ein USB-Ladegerät für dein Auto. Eingang: 12 V.
+15499444420993	Der Schuh ist ein solidfarbiger, universell einsetzbarer Schuh mit niedriger Oberkante und flachem Absatz. Wasserdicht.
+15499444650369	Das Haar-Eisen-Strähner ist ein elektrisches Haareisen mit einer Kombination aus Eisen und Strähner.

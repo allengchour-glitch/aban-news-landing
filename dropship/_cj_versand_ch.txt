@@ -4160,3 +4160,5 @@ gid://shopify/Product/15485736288641	ok	Bluetooth-Tracker mit Magnet für Velo, 
 gid://shopify/Product/16638858920327	ok	Handykühler mit Lüfter, magnetisch oder mit Klemme
 gid://shopify/Product/15447583064449	ok	Magnetarmband aus Kupfer, offener Reif mit Flechtmuster
 gid://shopify/Product/15517622337921	ok	Magnetisches Lederarmband für Apple Watch, gerippt
+gid://shopify/Product/15447583752577	ok	Fingerring mit Blütenrelief und zwei Magneten
+gid://shopify/Product/15449129025921	ok	Digitalkamera mit 4K-Video und Klappdisplay
