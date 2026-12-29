@@ -9,6 +9,10 @@ Bewusst NICHT auf Recht-/Utility-/Listen-Seiten (Impressum, Archiv, Presse …).
 Sicher & idempotent: vorhandener Block wird ersetzt; Seiten mit bereits vorhandener
 beehiiv-Anmeldung werden übersprungen (kein Doppel-CTA).
 
+Texte: Die Versprechen in BLOCK/BLOCK_EN sind dieselben zentralen Texte wie in
+tools/kontext_cta.py (SUB/FOOT) — Neustart- und KI-Hinweis inklusive. Bei einer
+Textänderung beide Tools angleichen und neu laufen lassen (Fix #3606a).
+
     python3 tools/add_newsletter_cta.py [--dry]
 """
 from __future__ import annotations
@@ -38,15 +42,15 @@ ROOT_CONTENT = ["ki-videos-erstellen.html", "ki-lifestyle.html", "ki-stimmen.htm
 EN_CONTENT = ["en/about.html", "en/faq.html"]
 
 BLOCK = f"""<aside {MARKER} aria-label="Newsletter abonnieren" style="max-width:760px;margin:2rem auto;padding:1.2rem 1.4rem;border:1px solid #ece3d4;border-radius:14px;background:#fffbf5;text-align:center">
-  <h2 style="margin:0 0 .4rem;font-size:1.1rem;color:#1f2937">KI verständlich, werktäglich</h2>
-  <p style="margin:0 0 .9rem;color:#374151;font-size:.95rem;line-height:1.6">aban news ist ein kurzer, ehrlicher KI-Newsletter für DACH-Profis — 3–5 Minuten, kein Hype.</p>
+  <h2 style="margin:0 0 .4rem;font-size:1.1rem;color:#1f2937">Der aban news KI-Newsletter</h2>
+  <p style="margin:0 0 .9rem;color:#374151;font-size:.95rem;line-height:1.6">Neustart in Vorbereitung: werktags in rund 5 Minuten 3 KI-Updates mit klarem Urteil, 1 vorgestelltes Tool und 1 Prompt zum Kopieren. Mit KI erstellt, jede Meldung mit Quelle.<br><span style="font-size:.82rem;color:#6b7280">Gratis · 1-Klick-Abmeldung · kein Tracking-Pixel.</span></p>
   <a href="https://abannews.beehiiv.com/subscribe" style="display:inline-block;background:#b45309;color:#fff;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:8px;font-size:.95rem">Gratis abonnieren →</a>
 </aside>
 """
 
 BLOCK_EN = f"""<aside {MARKER} aria-label="Subscribe to the newsletter" style="max-width:760px;margin:2rem auto;padding:1.2rem 1.4rem;border:1px solid #ece3d4;border-radius:14px;background:#fffbf5;text-align:center">
-  <h2 style="margin:0 0 .4rem;font-size:1.1rem;color:#1f2937">AI made clear, every weekday</h2>
-  <p style="margin:0 0 .9rem;color:#374151;font-size:.95rem;line-height:1.6">aban news is a short, honest AI newsletter for professionals — 3–5 minutes, no hype.</p>
+  <h2 style="margin:0 0 .4rem;font-size:1.1rem;color:#1f2937">The aban news AI newsletter</h2>
+  <p style="margin:0 0 .9rem;color:#374151;font-size:.95rem;line-height:1.6">Relaunch in preparation: on weekdays, in about 5 minutes, 3 AI updates with a clear verdict, 1 featured tool and 1 prompt to copy. Created with AI, every item with a source.<br><span style="font-size:.82rem;color:#6b7280">Free · 1-click unsubscribe · no tracking pixel.</span></p>
   <a href="https://abannews.beehiiv.com/subscribe" style="display:inline-block;background:#b45309;color:#fff;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:8px;font-size:.95rem">Subscribe free →</a>
 </aside>
 """
