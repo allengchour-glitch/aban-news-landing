@@ -4089,3 +4089,4 @@ gid://shopify/Product/16615782220167	ok	Akku-Tischlampe mit Rüschenschirm und P
 gid://shopify/Product/16740780835207	ok	Akku-Tischlampe mit quadratischem Fuss
 gid://shopify/Product/15453742825857	ok	Brushless-Motor 1404 für FPV-Drohnen
 gid://shopify/Product/15501941899649	ok	Mini-Überwachungskamera mit Standfuss und Akku
+gid://shopify/Product/16740974199175	nicht-versendbar	Akku-Tischlampe mit gewelltem Schirmrand

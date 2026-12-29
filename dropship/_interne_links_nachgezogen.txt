@@ -56,3 +56,4 @@ article	1001546449281	geschenkboxen-sets-verschenken-ideen	diamantbesetzte-schlu
 article	1001936093569	winter-warme-zuhause-heizdecke-kuscheldecke-co-richtig-wahlen	small-blanket-nap-blanket-61368a -> kuscheldecke-klein-fuers-nickerchen-61368a
 article	1001547235713	yoga-anfaenger-zuhause-starten	elektrisch-leitende-yogamatte-aus-leder-654700 -> elektrisch-leitende-yogamatte-aus-kunstleder-654700
 article	1015923736967	tastaturen-test-fuer-deine-beduerfnisse	tastenkappen-set-fur-tastaturen-katzenmotiv-603800 -> tastenkappen-set-fur-tastaturen-welpe-611900
+article	1016770658695	valentinstag-geschenke-ideen	herren-portemonnaie-aus-leder-605760 -> herren-portemonnaie-aus-rindsleder-mit-munzfach-braun-605760
