@@ -36,6 +36,7 @@
   .hnav{margin-left:auto;display:flex;align-items:center;gap:1.1rem;font-size:.92rem;flex-wrap:wrap}
   .hnav a{color:var(--muted);text-decoration:none}
   .btn{display:inline-block;background:var(--amber-dk);color:#fff;text-decoration:none;font-weight:600;padding:12px 15px;border-radius:8px;font-size:.9rem}
+  .hnav a.btn{color:#fff} /* Fix #3604: Button-Text in der Hauptnavigation lesbar (Spezifität gegen .hnav a) */
   main{max-width:760px;margin:0 auto;padding:0 20px}
   h1{font-size:2rem;line-height:1.2;margin:34px 0 10px}
   .lead{font-size:1.12rem;color:var(--ink2)}
@@ -55,7 +56,7 @@
 
   /* A11y-Paket 2612: sichtbarer Fokus + Skip-Link (Seiten-Muster wie faq.html) */
   :focus-visible{outline:3px solid #d97706;outline-offset:2px;border-radius:8px}
-  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:#1c2530;color:#fff;padding:.7rem 1rem;border-radius:0 0 14px 0;font-weight:700;text-decoration:none}
+  .skip{position:absolute;left:-9999px;top:0;z-index:10000;background:#1c2530;color:#fff;padding:.7rem 1rem;border-radius:0 0 14px 0;font-weight:700;text-decoration:none}
   .skip:focus{left:0}
 </style>
 <script type="application/ld+json" data-aban-article>{"@context": "https://schema.org", "@type": "Article", "headline": "Lohnt sich ein KI-Abo?", "datePublished": "2026-06-11", "dateModified": "2026-06-25", "author": {"@id": "https://abannews.com/#person"}, "publisher": {"@id": "https://abannews.com/#org"}, "mainEntityOfPage": "https://abannews.com/ki-abo-lohnt-sich.html", "inLanguage": "de-CH", "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".answer-first"]}}</script>

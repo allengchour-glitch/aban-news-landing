@@ -111,7 +111,7 @@ footer a{color:var(--muted)}
 .hubgrid a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:600}
 .hubgrid a:hover{border-color:var(--amber)}
 :focus-visible{outline:3px solid #d97706;outline-offset:2px;border-radius:8px}
-.skip{position:absolute;left:-9999px;top:0;z-index:100;background:#1c2530;color:#fff;padding:.7rem 1rem;border-radius:0 0 14px 0;font-weight:700;text-decoration:none}
+.skip{position:absolute;left:-9999px;top:0;z-index:10000;background:#1c2530;color:#fff;padding:.7rem 1rem;border-radius:0 0 14px 0;font-weight:700;text-decoration:none}
 .skip:focus{left:0}"""
 
 
@@ -147,6 +147,7 @@ def page(A, B):
 <style>{CSS}</style>
 </head><body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
+<script>document.addEventListener("DOMContentLoaded",function(){{var s=document.querySelector("a.skip");if(s&&document.body.firstChild!==s){{document.body.insertBefore(s,document.body.firstChild);}}}});</script>
 <header class="site"><div class="wrap"><a href="/" class="brand">aban news</a>
 <a href="/welche-ki-fuer-was.html" class="btn ghost">Tool-Finder</a></div></header>
 <main id="main"><div class="wrap">
@@ -187,6 +188,7 @@ def hub(items, by):
 <style>{CSS}</style>
 </head><body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
+<script>document.addEventListener("DOMContentLoaded",function(){{var s=document.querySelector("a.skip");if(s&&document.body.firstChild!==s){{document.body.insertBefore(s,document.body.firstChild);}}}});</script>
 <header class="site"><div class="wrap"><a href="/" class="brand">aban news</a>
 <a href="/welche-ki-fuer-was.html" class="btn ghost">Tool-Finder</a></div></header>
 <main id="main"><div class="wrap">
