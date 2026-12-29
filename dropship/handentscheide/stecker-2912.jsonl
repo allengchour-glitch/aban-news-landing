@@ -1,0 +1,7 @@
+{"id": "15501022200193", "grund": "nur eine Ausführung mit flachen Steckerstiften, kein EU-Stecker", "entwurf": ["netzspannung-110v-nicht-live"]}
+{"id": "16803468738951", "grund": "Ladegerät mit flachen US-Stiften, keine EU-Ausführung", "entwurf": ["netzspannung-110v-nicht-live"]}
+{"id": "15491888021889", "grund": "Ladestation nur mit US-Stecker gezeigt, keine EU-Ausführung", "entwurf": ["netzspannung-110v-nicht-live"]}
+{"id": "15479340073345", "grund": "Tracker ohne Angabe von Netz oder Ortungsverfahren, Betrieb in der Schweiz nicht belegt", "entwurf": ["mobilfunk-nicht-live"]}
+{"id": "15517525574017", "grund": "Rufempfänger ohne Sender und ohne Angabe der Funkfrequenz", "entwurf": ["funk-nicht-live"]}
+{"id": "15449826165121", "grund": "Netzteil mit flachen Stiften, EU-Stecker nicht belegt", "weg": ["Schwarz / Mit Kabel und 20-W-Netzteil", "Weiss / Mit Kabel und 20-W-Netzteil"]}
+{"id": "15450830668161", "grund": "gleiche Ware wie «Weiss, Set» (Stecker passt bei beiden)", "weg": ["Weiss, Set «German»"]}
