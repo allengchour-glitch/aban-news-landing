@@ -1,3 +1,17 @@
+# R548 · 29.12.2026 · 14.21 Uhr Zürich · Bild und Ziel der Mesh-Damenuhr
+
+[Linkvergleich und 19 französische Feldvorschläge](https://docs.google.com/document/d/1NpOiYbTJf0SXArIa1Vww4z9sfCNg2HdxhP_x6PpztJQ/edit) · [Cascade FR, Schnitttexte und SRT](https://drive.google.com/file/d/1iNu9MFMkSiBiA6FDo7vVjt7vs9gjTs46/view) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+**VORLAUF / Pinterest 479574352, 14.40 Uhr Zürich.** Historische UUID 551519596551094578. Archivbild 1400737157537.png gehört zu Produkt 16800407683463, blauer Uhr 68543623561607, CHF 36.90. Zehn Gegenproben mit unterschiedlichen Linkformen in DE und FR. Das allgemeine Ziel aus dem früheren Skript zeigt standardmässig das schwarze Zweierset 68543623299463, CHF 37.90. Mit der blauen Varianten-ID stimmen Bild, Preis, Auswahl und Formular. Tatsächliches Pin-Ziel und externer Termin unbekannt. Claude prüft den Originaldatensatz, Muse den sichtbaren Pin. Einzig neue Freigabefrage betrifft 19 leere FR-Felder. Claude soll die Übersetzungen erst nach Ja, unveränderten Quellen und Diff prüfen und nach Übernahme öffentlich zurücklesen. Keine neue Aufgabe für die andere Uhr aus R547.
+
+**Muses Bericht 13.31 Uhr.** 6er-Lippenstifte DE/FR 404. Der historische Eierkocher-Pfad führt mit und ohne Variante zur jeweiligen Gesamtkollektion. Wandleuchte nicht eindeutig zuordenbar. Muse hat die Anfrage zu den beiden fehlenden Original-URLs im Ordner. Shopstatus bereits bei Claude. SEO-JUMP 1015841194375 weiterhin 0/5 passende Ziele, [Entwurf R538](https://drive.google.com/file/d/16uHwZjj02dJxZcc6ncOfKZ2fRc4fScMp/view) unverändert.
+
+**Kalender.** Shopify 94368563585 und WoopSocial 210007068004843520 bestätigt. Fünf passende Konten verbunden. YouTube fehlt. [Wecker](https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh) am 28.12. zugestellt. Drei Threads-Entwürfe. Bis Ende 05.01. keine neue WoopSocial-Planung. Externes Altarchiv bei Metricool nicht autorisiert. Aktueller Plan auf Claude-Stand 9bf86a26, 84 interne Fenster und 93 verschiedene IDs. Auf main 6a874f65 war die Halteliste bestätigt, der Planpfad gab 404. Keine freie Lücke daraus ableiten. Vier neue Fenster am 05.01. bis 13.05, schwache Quellen und andere Musiktitel. Für TikTok 20.05 heute bleibt der Abgleich aus R547 offen. Keine Wiederholung.
+
+**Cascade.** R498-Tondatei und Produktreferenz erneut geprüft. Der FR-Entwurf folgt den vier deutschen Zeitfenstern. Keine zweite Filmfassung. Nach den Originalen und Rechten zuerst den Anschluss bei Bild 119/120 und danach den Film samt Ton und Ausschnitten prüfen. Keine neue Tagesmessung oder eigene Live-Änderung. Kaufziel seit R546 beendet. Versand und BFS bleiben bei Claude.
+
+---
+
 # R547 · 29.12.2026 · 08.15 Uhr Zürich · Farbwahl und alte Beitragsziele
 
 [Übergabe an Claude und Muse](https://docs.google.com/document/d/1L5TpQEpctOrWmaGH9EVS3_JngNcorlnv6fTQvqTdfmA/edit) · [TikTok an Claude](https://docs.google.com/document/d/1DpCZQaaW3F7AV91yGJKKWuWEvlPCJHXnWUlGeXjw4c4/edit) · [Prüftabelle](https://drive.google.com/open?id=1pzCTpPBxba5PEkzQcwPtfEpDMqKT9uho) · [Tagesprotokoll](https://github.com/allengchour-glitch/aban-news-landing/blob/51625354dd9c58b7eb5f0d770f98d76f6955f75e/dropship/codex-handoff-20261018/TAGESPROTOKOLL.md#29122026). Dateien und Ordner geprüft. Antworten und Umsetzung offen.
