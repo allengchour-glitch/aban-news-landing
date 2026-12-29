@@ -596,3 +596,10 @@ body:has(#toast:not(:empty)) #kompass { visibility:hidden }
   dialog:has(#objekte) p { display:none }
   #objekte { grid-template-columns:repeat(5,minmax(0,1fr));max-height:58dvh }
 }
+.rueckblick{border:1px solid #47768a;background:#102f41;padding:0 12px;border-radius:16px}
+.rueckblick summary{padding:13px 0;color:#8bf6e0;cursor:pointer}
+.rueckblick canvas{pointer-events:auto;cursor:pointer;touch-action:pan-y;display:block;width:min(100%,36dvh);height:auto;margin:0 auto 10px;border-radius:10px;position:static}
+.rueckblick select{width:100%;margin-bottom:10px}
+.rueckblick output{display:block;text-align:center;color:#ffdb83;font-variant-numeric:tabular-nums}
+.rueckblick input{width:100%;padding:0;box-shadow:none;accent-color:#64ffda;touch-action:pan-y}
+.rueckblick p{font-size:12px;text-align:center;margin:0 0 12px}

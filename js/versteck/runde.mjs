@@ -88,7 +88,7 @@ const hoefe = [
   [[".....",".F.SS","...SS",".D...",".D.B."],["..B..","S..FF","S....","..DD.","E...."]],
   [[".....",".N.HH","...HH",".B..W",".E.V."],[".W...","..HH.","E.HH.","....T","..PN."]],
 ];
-export function karte(n, a = randfeld, platz=false) {
+export function karte(n, a = randfeld, platz=false, planNr=0) {
   const innen = a - 1;
   const teile = [],
     block = new Set(),
@@ -149,6 +149,16 @@ export function karte(n, a = randfeld, platz=false) {
       if ((n === 3 && Math.abs(x) % 3 === 1) || (n === 2 && z === -4) || r < 0.34) add(x, z, -1);
       else add(x, z, arten[Math.floor(zufall() * 4)]);
     }
+  // Gleiche Zufallsfolge auf jedem Gerät. Die vier Hauptachsen und alle
+  // Startpunkte bleiben erhalten, nur die bewegliche Einrichtung wechselt.
+  if(planNr){
+    seed=1+((planNr>>>0)%2147483646);
+    const mobil=teile.filter(t=>t.typ>0);
+    for(let i=mobil.length-1;i>0;i--){
+      const j=Math.floor(zufall()*(i+1));
+      [mobil[i].typ,mobil[j].typ]=[mobil[j].typ,mobil[i].typ];
+    }
+  }
   // Fluchtwege offen halten. Bei einer abgeschnittenen Nische zuerst
   // ein Möbelstück, nur bei Bedarf ein Wandstück zum Durchgang machen.
   if(bau){
@@ -195,7 +205,15 @@ export function karte(n, a = randfeld, platz=false) {
     if(gesetzt>=Math.round(a*a*(n===hafen ? .31 : .18))) break;
     const belegt=ring.map(([i,j])=>block.has(key(x+i,z+j)));
     if(belegt.filter((b,i)=>b&&!belegt[(i+1)%8]).length>1 || belegt.filter(Boolean).length>4) continue;
-    add(x,z,deko[gesetzt++%deko.length]);
+    // Auch die Kulisse enthält echte Paare. Ein doppeltes Objekt allein
+    // verrät damit keinen Spieler, der sich neben sein Vorbild stellt.
+    let typ=deko[gesetzt%deko.length];
+    if(planNr && gesetzt>=deko.length && zufall()<.55){
+      const nachbar=teile.find(o=>o.typ>0 && Math.abs(o.x-x)+Math.abs(o.z-z)===1);
+      if(nachbar)typ=nachbar.typ;
+    }
+    add(x,z,typ);
+    gesetzt++;
   }
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
@@ -258,7 +276,7 @@ export const dauer = {
   scan: 18,
 };
 export const vorlauf = radius => 20 + (radius-11)*4/3;
-export function start(s, n, max, weiter = false, solo = false) {
+export function start(s, n, max, weiter = false, solo = false, planNr = 0) {
   s.radius ??= randfeld;
   s.level ??= 1;
   s.dauer = [140, 110, 85][s.level] + (s.radius - 11) * 4;
@@ -281,10 +299,13 @@ export function start(s, n, max, weiter = false, solo = false) {
   s.welt = n;
   s.phase = "verstecken";
   s.zeit = s.vorlauf = solo ? vorlauf(s.radius) : 15;
+  s.planNr=planNr;
+  s.pfiffIn=solo ? 16 : 0;
+  s.pfiffNr=0;
   s.scanRadius=solo ? [0,8,5][s.level] : 0;
   // Drei kleine Schätze an wechselnden, freien Stellen hinter den Requisiten.
-  const feld=karte(n,s.radius);
-  const orte=feld.teile.filter(o=>o.typ>0);
+  const feld=karte(n,s.radius,false,planNr);
+  const orte=feld.teile.filter(o=>o.typ>0 || o.typ<=-20);
   for(let i=orte.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [orte[i],orte[j]]=[orte[j],orte[i]];
@@ -510,12 +531,22 @@ export function tick(s, feld, steuer, dt) {
   const jagd = s.phase === "jagd";
   if (jagd) {
     if (s.chaos) party(s, feld, dt);
+    // Im Training folgt ein akustischer Hinweis auf die letzte bekannte
+    // Position. Bei wenig Restzeit werden die Abstände kürzer.
+    if(s.pfiffIn>0 && (s.pfiffIn-=dt)<=0){
+      const frei=s.spieler.filter(p=>p.dabei&&!p.aus&&!p.schutz&&p.id!==s.sucher);
+      if(frei.length){
+        const p=frei[s.pfiffNr++%frei.length];
+        s.effekte.push({a:"signal",x:p.x,z:p.z,id:p.id,uid:++s.seq,t:1});
+      }
+      s.pfiffIn=s.zeit<=30 ? 9 : [16,20,24][s.level];
+    }
     s.einsatz = Math.max(0, s.einsatz - dt);
     const puls = Math.floor((s.dauer - s.zeit + 13) / 23);
     if (s.chaos && puls > s.puls) {
       s.puls = puls;
       s.einsatz = 7;
-      if (s.welt === hafen) {
+      if (s.welt === hafen && !s.pfiffIn) {
         const versteckt = s.spieler.filter(p => p.dabei && !p.aus && !p.schutz && p.id !== s.sucher);
         const ziel = versteckt[(puls-1)%versteckt.length];
         if (ziel) s.effekte.push({a:"signal",x:ziel.x,z:ziel.z,id:ziel.id,uid:++s.seq,t:1});
@@ -533,6 +564,7 @@ export function tick(s, feld, steuer, dt) {
   if (s.kopien) {
     s.kopien = s.kopien.filter((d) => (d.t -= dt) > 0);
     for (const d of s.kopien) {
+      if(d.warten>0){d.warten-=dt;continue;}
       if (s.chaos && d.t < 3.1 && !d.ente) {
         d.ente = true;
         s.effekte.push({x:d.x,z:d.z,a:"quak",id:d.von,t:0.9,uid:++s.seq});
