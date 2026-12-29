@@ -1,4 +1,4 @@
-import {landschaft} from './landschaft.mjs?v=1';
+import {landschaft} from './landschaft.mjs?v=2';
 import {panorama} from "./panorama.mjs?v=1";
 import {inselwelt} from "./tropen.mjs?v=1";
 import {golfer,golfbaelle} from './golfer.mjs?v=1';
@@ -77,7 +77,8 @@ export function platz(feld){
  const sterne=new T.InstancedMesh(quader,new T.MeshLambertMaterial(),42);
  const splitter=new T.Object3D(),farbe=new T.Color();
  welt.add(sterne);
- const brett=gruppe(),neu=[],fahne=gruppe(),rad=gruppe();
+ const brett=gruppe(),neu=[],fahne=gruppe(),aufbau=gruppe(),tor=gruppe(aufbau),rad=gruppe(tor);
+ const torFarben=new Map();
  zyl(fahne,weiss,.34,.88,0,.027,1.76);
  for(let i=0;i<4;i++)zyl(fahne,rot,.34,.21+i*.324,0,.029,.162);
  oval(fahne,gold,.34,1.83,0,.064,.065,.064);
@@ -109,7 +110,7 @@ export function platz(feld){
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(index);g.computeVertexNormals();
   const flaeche=mesh(brett,g,gruen,0,0,0);flaeche.receiveShadow=true;flaeche.castShadow=false;
  }
- let b,letzteZeit,folgen=true,rotor=false;
+ let b,letzteZeit,folgen=true,rotor=false,torTiefe=null;
  // Viele wiederkehrende Teile werden mit einem einzigen Zeichenaufruf pro Material gezeichnet.
  const farbig=new T.MeshPhongMaterial({shininess:19,specular:0x18171c});
  // Hohe Kulissen auf der Kameraseite dürfen die Kugel nicht verdecken.
@@ -199,11 +200,13 @@ export function platz(feld){
   fahnenzahl.fillRect(0,0,7,80);
   fahnenzahl.textAlign='center';fahnenzahl.fillStyle='white';fahnenzahl.font='bold 66px sans-serif';
   fahnenzahl.fillText(b.nr+1,65,64);nummer.needsUpdate=true;
-  brett.children.forEach(m=>{if(m.isInstancedMesh)m.dispose()});brett.clear();rad.clear();rotor=false;
+  brett.children.forEach(m=>{if(m.isInstancedMesh)m.dispose()});brett.clear();
+  aufbau.clear();tor.clear();rad.clear();aufbau.add(tor);tor.add(rad);
+  rotor=false;torTiefe=null;
   neu.splice(0).forEach(g=>g.dispose());
   licht.color.set(b.tropen?['#fff1cd','#fcdfac','#cbeffe','#f3e4ac','#bbd8ff','#ffaa69','#ffe8bd','#ffbc90','#c5adff'][b.nr]:b.cup?['#fff1d3','#dbfbff','#ffd6e7'][b.nr]:'#ffedd1');
   insel.bauen(brett,b);reise.bauen(brett,b,licht);
-  szene.bauen(b,brett,eigen);
+  szene.bauen(b,brett,eigen,aufbau);
   if(b.cup)gipfelwelt(b.nr);
   boden(b);
   const [x,z]=b.ziel;fahne.position.set(x,hoehe(b,x,z)+.013,z);
@@ -233,14 +236,14 @@ export function platz(feld){
     }
    }
    if(typ==='muehle'||typ==='burg'){
+    tor.position.set(a,0,c);torTiefe=c;
     const m=typ==='muehle';
     for(const d of [-1,1]){
-     const X=a+d*1.07;
-     oval(brett,schatten,X-.21,.01,c+.14,.74,.01,.5);
+     oval(tor,schatten,d*1.07-.21,.01,.14,.74,.01,.5);
     }
-    box(brett,holz,a,1.34,c,1.75,.36,.6);
+    box(tor,holz,0,1.34,0,1.75,.36,.6);
     if(m){
-     rotor=true;rad.position.set(a,2.03,c+.63);oval(rad,gold,0,0,.07,.19,.19,.19);
+     rotor=true;rad.position.set(0,2.27,.63);oval(rad,gold,0,0,.07,.19,.19,.19);
      for(let j=0;j<4;j++){
       const g=gruppe(rad);g.rotation.z=j*pi/2;
       box(g,holz,0,.72,0,.095,1.47,.084);
@@ -250,6 +253,16 @@ export function platz(feld){
     }
    }
   }
+  // Eigene Materialien, damit beim Ausblenden die Banden deckend bleiben.
+  if(torTiefe!==null)aufbau.traverse(m=>{
+   if(!m.isMesh)return;
+   const alt=m.material;
+   if(!torFarben.has(alt)){
+    const farbe=alt.clone();farbe.transparent=true;
+    torFarben.set(alt,farbe);
+   }
+   m.material=torFarben.get(alt);
+  });
   buendeln();
   groesse();
  }
@@ -264,10 +277,11 @@ export function platz(feld){
  }
  // Nur im aktiven Spiel messen. Menüpausen und App-Wechsel zählen nicht.
  function budget(dt,aktiv){
-  if(!aktiv||dt>.3){langsamSeit=schnellSeit=0;return}
+  if(!aktiv||dt>1){langsamSeit=schnellSeit=0;return}
+  dt=Math.min(dt,.15);
   langsamSeit=dt>.025?langsamSeit+dt:Math.max(0,langsamSeit-2*dt);
   schnellSeit=dt<.019?schnellSeit+dt:0;
-  if(langsamSeit>.42&&faktor>.75){faktor-=.125;langsamSeit=0;groesse()}
+  if(langsamSeit>.42&&faktor>(dt>.045?.625:.75)){faktor-=.125;langsamSeit=0;groesse()}
   else if(schnellSeit>2.5&&faktor<1){faktor+=.125;schnellSeit=0;groesse()}
  }
  function vorschau(pos,aim){
@@ -302,7 +316,17 @@ export function platz(feld){
   naehe+=(zielZoom-naehe)*(1-Math.exp(-6*dt));
   const fov=ego?73:53;
   if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
-  rad.visible=true;
+  // Im Durchgang bleiben nur die kollidierenden Banden stehen.
+  if(torTiefe!==null){
+   const abstand=Math.abs(vz-torTiefe),grenze=modus==='stadt'?2.55:3.45;
+   const deckung=T.MathUtils.smoothstep(abstand,grenze,grenze+1.15);
+   if(aufbau.visible!==(deckung>0))schattenAb=0;
+   aufbau.visible=deckung>0;
+   for(const [original,farbe] of torFarben){
+    farbe.opacity=original.opacity*deckung;
+    farbe.depthWrite=original.depthWrite&&deckung===1;
+   }
+  }
   schnitt.value=0;
   if(modus==='stadt'){
    const abstand=Math.max(b.titel?20.5:b.tropen?19.3:18.5,9.42/breite),mitte=b.titel?.92:b.tropen?.44:1.15;
@@ -322,10 +346,6 @@ export function platz(feld){
    cam.position.set(cx-Math.sin(winkel)*dist,h+hoehe(b,cx,cz),cz+Math.cos(winkel)*dist);
    cam.rotation.set((b.tropen||b.titel?-.449:-.507)-.109*f-.102*naehe,-winkel,0,'YXZ');
    if(!start)schnitt.value=Math.hypot(h,dist)-1.27;
-   rad.visible=!rotor||vz>rad.position.z-.46;
-   if(rotor&&vz<rad.position.z-.46&&vz>rad.position.z-3.1){
-    cam.position.y+=1.9;cam.rotation.x-=.21;
-   }
   }
   leben(t,b);insel.zeit(t);reise.zeit(t);
   kopf.visible=!ego;

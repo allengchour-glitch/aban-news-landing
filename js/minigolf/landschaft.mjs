@@ -29,16 +29,22 @@ export function landschaft(T,schnitt){
   pinsel.fillRect(los()*256,los()*256,1,1+los()*2);
  }
  const muster=g.createPattern(korn,'repeat');
- function bauen(b,brett,eigen){
+ function bauen(b,brett,eigen,aufbau){
   const [thema,daten]=kurse.get(b.name);
   const palette=farben[thema].map(f=>new T.Color('#'+f));
   const plan=new DataView(Uint8Array.from(atob(daten),c=>c.charCodeAt(0)).buffer);
-  let n=0;
-  for(let i=0;i<plan.byteLength;i+=13)n+=modelle[plan.getUint8(i)][1].length/4;
-  const anker=new Float32Array(9*n),punkte=new Float32Array(9*n),lack=new Uint8Array(9*n);
-  let k=0;
+  // Beide Türme liegen am Pufferende und blenden zusammen mit dem Querbalken aus.
+  let n=0,tor=0;
   for(let i=0;i<plan.byteLength;i+=13){
-   const [p,f]=modelle[plan.getUint8(i)],wert=j=>plan.getInt16(i+j,true)/1000;
+   const modell=modelle[plan.getUint8(i)],zahl=modell[1].length/4;
+   n+=zahl;if(modell===formen.Turm)tor+=zahl;
+  }
+  const anker=new Float32Array(9*n),punkte=new Float32Array(9*n),lack=new Uint8Array(9*n);
+  let normal=0,turm=(n-tor)*9;
+  for(let i=0;i<plan.byteLength;i+=13){
+   const modell=modelle[plan.getUint8(i)],oben=modell===formen.Turm;
+   let k=oben?turm:normal;
+   const [p,f]=modell,wert=j=>plan.getInt16(i+j,true)/1000;
    const x=wert(1),z=wert(3),a=wert(5),w=wert(7)/1000,h=wert(9)/1000,d=wert(11)/1000;
    const c=Math.cos(a),s=Math.sin(a);
    const hoch=p.some((v,j)=>j%3===1&&v*h>.58);
@@ -52,6 +58,7 @@ export function landschaft(T,schnitt){
      punkte[k]=z-s*u+c*t;lack[k++]=Math.round(farbe.b*255);
     }
    }
+   if(oben)turm=k;else normal=k;
   }
   const geo=eigen(new T.BufferGeometry());
   geo.setAttribute('anker',new T.BufferAttribute(anker,3));
@@ -60,6 +67,13 @@ export function landschaft(T,schnitt){
   geo.computeVertexNormals();
   const m=new T.Mesh(geo,stoff);m.castShadow=true;brett.add(m);
   malen(b,thema);
+  if(tor){
+   geo.setDrawRange(0,normal/3);
+   const oben=eigen(new T.BufferGeometry());
+   for(const [name,attribut] of Object.entries(geo.attributes))oben.setAttribute(name,attribut);
+   oben.setDrawRange(normal/3,tor*3);
+   const tuerme=new T.Mesh(oben,stoff);tuerme.castShadow=true;aufbau.add(tuerme);
+  }
  }
  function malen(b,thema){
   seed=19+thema*179+b.nr*71;
