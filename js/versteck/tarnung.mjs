@@ -1,5 +1,5 @@
 // Wege über freie Zellmitten. Für jede Flucht nur eine lokale Breitensuche.
-import { abstand, aktion } from "./runde.mjs?v=9";
+import { abstand, aktion } from "./runde.mjs?v=10";
 const schritte=[[1,0],[0,1],[-1,0],[0,-1]];
 const key=(x,z)=>x+z*100;
 export function plaetze(feld){
