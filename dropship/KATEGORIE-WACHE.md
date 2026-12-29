@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-29T17:40Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-29T18:44Z
 
 Aktive gescannt: 18 · ohne Kategorie: 18 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
 
@@ -12,5 +12,5 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- keks-brosche-mit-3d-relief-661312 · Schmuck → Apparel & Accessories > Jewelry
+- brosche-blumenstrauss-mit-grunen-blattern-db2bc3 · Schmuck → Apparel & Accessories > Jewelry
 
