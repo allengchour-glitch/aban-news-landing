@@ -766,3 +766,4 @@ gid://shopify/Product/15449595969921	Mehrfarbig
 gid://shopify/Product/15448908202369	Mehrfarbig
 gid://shopify/Product/16854272082311	Schwarz
 gid://shopify/Product/16854275785095	Schwarz
+gid://shopify/Product/16855721083271	Grün
