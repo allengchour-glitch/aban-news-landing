@@ -4113,3 +4113,15 @@ gid://shopify/Product/15460584653185	ok	Akku-Schraubenzieher-Set mit Bits, USB-L
 gid://shopify/Product/16603589542279	ok	Akku-Tischlampe mit Bewegungsmelder, auch für die Wand
 gid://shopify/Product/16638446043527	ok	Mini-Luftpumpe mit Akku und USB-C-Anschluss
 gid://shopify/Product/16805962383751	ok	Akku-Körperrasierer mit Trimmer und Bürstenaufsatz
+gid://shopify/Product/15448933925249	ok	Kabelloser Lockenstab mit Akku für unterwegs
+gid://shopify/Product/15506323538305	ok	Akku-Haarschneider mit sechs Aufsteckkämmen
+gid://shopify/Product/16797645701511	ok	Funkklingel mit batterielosem Taster, zwei Empfänger
+gid://shopify/Product/15481259753857	ok	LED-Akkulampe für 12-V-Akkus von DeWalt oder Makita
+gid://shopify/Product/16744500101511	ok	Flaschenlampe zum Aufsetzen mit Akku, dimmbar
+gid://shopify/Product/16769428849031	ok	Epilierer für Damen mit Batteriefach und Schalter
+gid://shopify/Product/16788370194823	ok	Mini-Mixer in Becherform mit Akku und Schlaufe
+gid://shopify/Product/15523850781057	ok	Mini-Zerkleinerer mit Akku für Gemüse und Fleisch
+gid://shopify/Product/16617731621255	ok	Mobiler 4G-WLAN-Router M6E mit Akku
+gid://shopify/Product/16820156072327	ok	LED-Taschenlampe mit Zoom, per USB ladbar, mit oder ohne Akku
+gid://shopify/Product/15493084184961	ok	Beheizter Wimpernformer mit Display und USB-Akku
+gid://shopify/Product/15503090319745	ok	Akku-Nagelfräse mit Ladestation und 6 Aufsätzen
