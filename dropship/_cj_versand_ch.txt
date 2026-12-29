@@ -4065,3 +4065,4 @@ gid://shopify/Product/15454108418433	ok	Velolampe für den Lenker mit 2600-mAh-A
 gid://shopify/Product/15455657591169	ok	Akku-Grasschere und Strauchschere 2-in-1, 7.2 V
 gid://shopify/Product/15506809848193	ok	Drohnenkoffer für DJI Flip mit Schaumstoffeinlage
 gid://shopify/Product/15450837090689	ok	Akku-Staubbläser mit abnehmbarer Düse
+gid://shopify/Product/15450855047553	ok	Nackenmassagegerät mit Akku, Wärme und Knetköpfen in Handform
