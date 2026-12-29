@@ -649,3 +649,10 @@ body:has(#toast:not(:empty)) #lotse { visibility:hidden }
   box-shadow:0 0 0 3px white,0 0 20px #4affca;
   color:#082534;
 }
+#inhalt:has(.gruppennamen) { gap:10px }
+.gruppennamen {
+  max-height:4.5em;
+  overflow:auto;
+  color:var(--g);
+  font-size:14px;
+}
