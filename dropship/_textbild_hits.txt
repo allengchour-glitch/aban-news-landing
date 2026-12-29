@@ -23363,3 +23363,23 @@ gid://shopify/Product/16615811613063	21->0	Gestreiftes Langarmshirt aus Baumwoll
 gid://shopify/Product/16615815512455	43->0	Brosche in Schleifenform, mit Strass besetzt
 gid://shopify/Product/16616501313927	51->0	Wanderrucksack mit Laptopfach, 60 × 36 × 20 cm
 gid://shopify/Product/16616518517127	9->1	Babyschuhe aus Rindsleder – weiche Sohle
+gid://shopify/Product/16616526741895	116->0	Bauchtasche für Sport und Outdoor
+gid://shopify/Product/16616685175175	110->0	Kleines Ringbuch A7 aus PU-Leder mit Schnalle
+gid://shopify/Product/16616693891463	57->0	Spiralförmiger Buch- und Zeitschriftenhalter aus Metall
+gid://shopify/Product/16616723775879	105->1	Abtropfmatte für Küche und Bad
+gid://shopify/Product/16617001582983	121->0	Rutschfeste Eingangsmatte 43x75 cm
+gid://shopify/Product/16617639379335	13->0	Männer Lederrucksack – 30x12x42 cm
+gid://shopify/Product/16617679389063	27->1	Yoga-Set 5-teilig mit Matte, Ball, Block und Tuch
+gid://shopify/Product/16617679585671	48->0	Springseil mit Zähler für Kalorienverbrennung
+gid://shopify/Product/16617685385607	88->0	Poncho-Umhang mit flauschigem Kragen und Saum
+gid://shopify/Product/16617693118855	10->0	Medizinball für Kraft und Gleichgewicht
+gid://shopify/Product/16617693872519	9->0	Blumentopf mit Wellenrand und Abflusslöchern, 30 cm
+gid://shopify/Product/16617701147015	28->0	Kühlstab mit Ausgiesser für Flaschen, Edelstahl
+gid://shopify/Product/16617725231495	26->0	Kapuzenpullover oder Hose mit Leopard-Streifen
+gid://shopify/Product/16618013327751	89->1	Reise-Dokumententasche PU, wasserfest, anti-Diebstahl
+gid://shopify/Product/16618158031239	41->2	Edelstahl-Sechskant-Schrauben-Set mit Muttern
+gid://shopify/Product/16638438703495	28->1	Unterbauchstützband aus Nylon – verstellbar
+gid://shopify/Product/16638641734023	146->0	Warme Jacke mit Blume für Katzen und kleine Hunde
+gid://shopify/Product/16638857904519	14->2	Streaming-Steuerpult mit 15 Displaytasten
+gid://shopify/Product/16638910398855	12->3	Mehrsprachiger Übersetzer
+gid://shopify/Product/16638910497159	104->0	Malen nach Zahlen «Fluss im Wald», Set ohne Rahmen
