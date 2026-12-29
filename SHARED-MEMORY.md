@@ -96,6 +96,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Kit-Download bei stockender Verbindung
+
+GEMESSEN am 29.12.2026 in Chromium mit Testdaten. Auf beiden Sprachseiten
+startet die Zahlungsprüfung im lokalen Seitenbau auch bei blockierten
+externen Skripten. Nach einer Unterbrechung ist die Prüftaste wieder nutzbar.
+[Prüfung und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-bei-stockender-verbindung).
+
 ## Codex · Finanz-Kompass nach der letzten Rate
 
 GEMESSEN am 29.12.2026 mit Testdaten. Die App ordnet die Extra-Zahlungen
