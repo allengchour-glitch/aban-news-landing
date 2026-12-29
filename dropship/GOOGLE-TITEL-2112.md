@@ -147,6 +147,18 @@ Regeln der 20'715 offenen: «Zusatz weg» 20'567, «aus Produkttitel (Kern gekü
 ### 7a. Prüfung 23.12.2026 08:50 UTC — bestanden, Welle 2 frei
 30 zufällige Ledger-Angebote (Seed 2312), 29 in Merchant gefunden (1 fehlt: 15448646451585): Titel ohne «LuxeStyle» 29/29, Gratis-Eintrag CH freigegeben 29/29, Preis 29/29, Versand 4.90 mit Gratis-Schwelle 50 bei 28, CH-Lager-Ware 0. Zeitstempel alle 21.12. Probleme (Stichprobe 5'000): Richtlinien-Fälle 14 (Basis 8, +6 = Varianten zweier Strumpfhosen, die seit 29.11. nicht mehr im Google-Kanal sind), Bild-Overlay 1, «Title under review» 0; Anzeigen-Kapazität 710 (Basis 491, betrifft nur Shopping-Anzeigen). `--pruefen` Rückfall 0. Seitentitel «… – LuxeStyle» (2 Seiten, aus dem gerenderten Text gelesen). PR #3507 gemergt 21.12. 17:55 UTC. `frei.txt`: bis 31.01.2027, 3'000 je Tag, ohne Impressionen-Produkte.
 
+### 7b. 7-Tage-Messung 29.12.2026 09:15–09:25 UTC — Google hält, Rückfall hausgemacht und behoben
+- **Merchant (Stichprobe 5'000):** Richtlinien-Fälle 15 (23.12.: 14, dieselben zwei Strumpfhosen ausserhalb des Google-Kanals), Bild-Overlay 1, «Title under review» 0;
+  Anzeigen-Kapazität 806 (nur Shopping-Anzeigen). 6 zufällige Ledger-Angebote der Wellen 23.–28.12.: Titel ohne «LuxeStyle» 6/6, Gratis-Eintrag CH/LI frei 6/6,
+  Versand 4.90 mit Gratis-Schwelle 50 6/6.
+- **Unbezahlte Einträge (Impressionen/Klicks je Woche, neu gelesen):** KW 07.12. 715/20 · KW 14.12. 574/3 · **KW 21.12. 1'485/4** · 28.12. (ein Tag) 720/0. Richtung stimmt,
+  Klicks noch nicht; Feiertage, darum kein Urteil.
+- **Rückfall 465:** alle 465 aus `texte_von_hand.py` (ChatGPT-Lieferungen 2–5). Dort stand « | LuxeStyle CH» fest im Code. Jetzt dieselbe Weiche wie bei den Importern
+  (`seo_titel_grenze.MARKE`), ebenso `kissen_fuellung_wache.py`; Rücklesen kennt den null-Fall (Suchtitel = Produkttitel).
+- **Tempo:** Der Lauf wartete täglich auf den Shop-Autopiloten, obwohl der seit dem 21.12. 17:55 keinen Zusatz mehr setzt; die Sperre entfällt, solange die Marke auf main steht.
+  Tageszähler und «letzter Nachlauf» kommen jetzt aus dem Ledger (`stand.json` stand seit dem 22.12. still, weil Neustarts den Lauf vor dem Schlussschreiben beendeten).
+- **Offen:** FR/IT-Angebote tragen im Titel weiter «| LuxeStyle» (Übersetzung von meta_title, §8 Punkt 5).
+
 ## 8. Offen (Hauptsitzung)
 1. Committen/pushen (dieser Bauer hat nichts committet). Zwischenstände sind über die Sammel-Commits e408c7606e/7ff3b98711 der Hauptsitzung
    und den Auto-Committer schon auf dem Zweig; **offen im Arbeitsbaum: `automation/google_titel_2112.py` (Schreib-Sperre!),
