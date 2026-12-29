@@ -1,11 +1,12 @@
-import {lernweg} from "./einstieg.mjs?v=17";
+import {absprung,amLift} from "./flucht.mjs?v=18";
+import {lernweg} from "./einstieg.mjs?v=18";
 import {lauf} from "./etagen.mjs?v=14";
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=17";
-import { plaetze, etagenzug } from "./tarnung.mjs?v=17";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=18";
+import { plaetze, etagenzug } from "./tarnung.mjs?v=18";
 import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=13";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
-import { tonstudio } from "./klang.mjs?v=5";
+import { tonstudio } from "./klang.mjs?v=18";
 import { wechsel } from "./wechsel.mjs";
 import {
   neu,
@@ -22,8 +23,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=17";
-import { grafik } from "./bild.mjs?v=17";
+} from "./runde.mjs?v=18";
+import { grafik } from "./bild.mjs?v=18";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -51,7 +52,7 @@ const key = "insel3d." + (ich?.id || "gast"),
     freunde: [],
     haus: 0,
   };
-const bild = grafik($("welt")),
+const bild = grafik($("welt"),klang),
   steuer = new Map(),
   letzte = new Map(),
   bots = new Map(),
@@ -246,6 +247,7 @@ function minispiele() {
     ),
   );
 }
+let gastKarte;
 function empfang(von, m) {
   if (!m || typeof m !== "object") return;
   if (!host) {
@@ -265,6 +267,17 @@ function empfang(von, m) {
     }
     if (!m.stand || !Array.isArray(m.stand.spieler) || m.stand.spieler.length > 12 || !welten[m.stand.welt])
       return;
+    // Auch der Gast braucht den aktuellen Grundriss für Lift, Sprünge und Ton.
+    if(m.stand.phase==="jagd" || m.stand.phase==="verstecken"){
+      const {welt,radius,planNr}=m.stand;
+      if(![11,14,17].includes(radius))return;
+      const plan=[welt,radius,planNr].join("/");
+      if(gastKarte!==plan){
+        feld=karte(welt,radius,false,planNr);
+        gastKarte=plan;
+        alt="";
+      }
+    }else gastKarte=null;
     const vorher = s.phase;
     s = m.stand;
     if (!ichJetzt()) {
@@ -341,6 +354,7 @@ function abgang(k) {
   }, 60000);
 }
 function ort(n, platz=false) {
+  gastKarte=null;
   s.welt = n;
   feld = karte(n, s.radius || 11, platz,platz?0:s.planNr);
   alt = "";
@@ -735,6 +749,7 @@ function menü() {
       "Unten links ziehen zum Laufen, rechts wischen zum Umsehen. Ziehe zwei Finger im oberen Bildbereich auseinander oder zusammen, um die Entfernung zu ändern. Tippe auf die Minikarte, um die Kamera auszurichten. Am Computer läufst du mit WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Lauf die gelben Treppen hoch. Im OG sind die Abgänge türkis markiert. Die runden Schächte im EG verbinden beide Seiten.",
     ),
     ...(s.chaos || modus === "titel" ? [text("Party: Pfeifen legt eine Bananenschale. Verfehlst du beim Fangen dein Ziel, fliegt alle 4 Sekunden eine Torte in Blickrichtung. Sie macht aus einem Versteck kurz eine Ente!")] : []),
+    text("Lauf auf eine Kiste oder einen Koffer zu und tippe kurz davor auf Springen (F). Türen öffnen von allein. An der goldenen Tür kannst du mit dem Lift ins andere Stockwerk fahren. Unter Objekte kannst du deine Tarnung drehen (R). Wer dem Sucher mit einem Sprung entwischt, sammelt 2 Sterne."),
     text("Mit „Spuren“ siehst du 5 Sekunden lang frische Fußabdrücke, auch die von Kopien. Als Versteckter kannst du einmal mit deiner laufenden Kopie tauschen. Beides geht auch mit E."),
     ...(modus === "gruppe" || modus === "duo"
       ? [reihe(knopf("Chat", schreibenFenster), knopf("Gruppe", freunde))]
@@ -811,7 +826,7 @@ function darfKopieren() {
 function verwandeln(form) {
   if (!darfKopieren() || !bild.masken.has(form)) return;
   const p=ichJetzt();
-  if (p.form===form) return info("Du bist schon getarnt als " + bild.masken.get(form).name,950);
+  if(p.form===form){eingabe("drehen");return info("Tarnung gedreht",750);}
   if (p.cd.wechsel>0) return info("Wechsel in " + Math.ceil(p.cd.wechsel) + " s",750);
   eingabe("wechsel",form);
 }
@@ -831,7 +846,10 @@ function objekte() {
     b.prepend(eintrag.bild);
     liste.append(b);
   }
-  fenster("Objekt wählen",text("Oder tippe im Spiel direkt auf einen Gegenstand."),liste);
+  fenster("Objekt wählen",knopf("Tarnung um 90° drehen",()=>{
+    eingabe("drehen");
+    dialog.close();
+  }),text("Oder tippe im Spiel direkt auf einen Gegenstand."),liste);
 }
 addEventListener("pointerdown", e=>{
   if (dialog.open || modus==="titel" || mix.aktiv ||
@@ -983,6 +1001,8 @@ function endeLenken(e){
 addEventListener("keydown", (e) => {
   if (dialog.open || modus === "titel") return;
   tasten.add(e.code);
+  if(e.code==="KeyF" && !e.repeat)eingabe("sprung");
+  if(e.code==="KeyR" && !e.repeat && darfKopieren())eingabe("drehen");
   if (e.code === "KeyQ" && !e.repeat) eingabe("quak");
   if (e.code === "KeyE" && !e.repeat) {
     eingabe(s.sucher === id ? "spur" : kopieDa() ? "tausch" : "kopie");
@@ -1076,6 +1096,15 @@ function lageplan(p) {
       g.fillRect(8*r+4+52*d-9,8*r+4+28*d-16,18,32);
       g.fillStyle="#15283a";
       for(let i=-1;i<=1;i++)g.fillRect(8*r+4+52*d-7,8*r+3+28*d+i*7,14,3);
+    }
+    const lift=(p.og?etagen.oben:etagen).lift;
+    if(lift){
+      const x=8*(r+lift.x)+4,z=8*(r+lift.z)+4;
+      g.fillStyle="#ffce45";
+      g.fillRect(x-8,z-8,16,16);
+      g.fillStyle="#15283a";
+      g.font="bold 15px system-ui";
+      g.fillText(p.og?"↓":"↑",x-6,z+5);
     }
     if(!p.og)for(const {x,z} of garten) {
       g.fillStyle="#22ffea";
@@ -1174,7 +1203,7 @@ function hud() {
   const gefahr = Math.max(0,1-distanz/5);
   const aktiv = jagd || s.phase === "verstecken";
   studio.laut(ton && !document.hidden ? (mikro || duo ? 0.46 : 1) : 0, sicht===3 ? blick : 0);
-  if (aktiv && ton) studio.umgebung(s,p,gefahr);
+  if (aktiv && ton) studio.umgebung(s,p,gefahr,feld);
   $("reiz").className = !jagd || p.aus ? "" : p.scan ? "suche" : p.schutz ? "schutz" : p.boost ? "tempo" : gefahr ? "nah" : "";
   $("reiz").style.setProperty("--alarm",gefahr.toFixed(2));
   $("uhr").hidden = !aktiv;
@@ -1231,6 +1260,8 @@ function hud() {
         if (e.a === "wechsel") bonus(bild.masken.get(p.form)?.name || "Getarnt", "wechsel");
         if (e.a === "quak") bonus(sucht && p.enten === 3 ? "Entenkönig! +1 ★" : "QUAAK!", "ente");
         if (e.a === "pfiff" && s.chaos) info("Banane liegt! Jetzt schnell weg.",1350);
+        if(e.a==="lift")info(e.og?"Lift · Obergeschoss":"Lift · Erdgeschoss",1200);
+        if(e.a==="flucht")bonus("Entwischt! +2 ★","serie");
         if (e.a === "schatz") bonus("Schatz gefunden! +3 ★", "serie");
         if (e.a === "gold") bonus("+" + e.wert + " ★", e.a);
         if (e.a === "serie") bonus("Dreierserie  +" + e.wert + " ★", e.a);
@@ -1263,7 +1294,8 @@ function hud() {
   if ($("status").textContent !== label) $("status").textContent = label;
   const kopie = kopieDa();
   const einfach=ueben && !s.chaos;
-  const sign = [einfach,s.phase, p.aus, sucht, tor, host, da.length, !!s.haus, !!kopie].join();
+  const lift=aktiv && amLift(p.og?feld.oben:feld,p);
+  const sign = [einfach,lift,lift&&p.og,s.phase, p.aus, sucht, tor, host, da.length, !!s.haus, !!kopie].join();
   if (sign !== alt) {
     alt = sign;
     const liste = [];
@@ -1300,6 +1332,8 @@ function hud() {
         }
         add("geist", einfach?"Unsichtbar":"Tarnen");
       }
+      add("sprung","Springen");
+      if(lift)add("lift",p.og?"Lift ↓ EG":"Lift ↑ OG",true);
       if (tor) add("tunnel", "Schacht");
     }
     $("aktionen").replaceChildren(...liste);
@@ -1308,6 +1342,7 @@ function hud() {
     pad.setAttribute("aria-label",wartet?"Kamera drehen":"Laufen");
   }
   for (const b of $("aktionen").querySelectorAll("[data-a]")) {
+    if(b.dataset.a==="sprung")b.classList.toggle("bereit",!p.cd.sprung && !!absprung(p.og?feld.oben:feld,p));
     if(b.dataset.a==="fang")b.classList.toggle("bereit",!!hilfe?.fangen && !p.cd.fang);
     const cd = Math.ceil(p.cd[b.dataset.a] || 0);
     b.disabled = cd > 0 || p.schreck > 0 || (!!p.ente && ["wechsel","tausch","geist"].includes(b.dataset.a));

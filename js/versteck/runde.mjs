@@ -1,3 +1,4 @@
+import {sprungStart,fliegen,durchgaenge,amLift} from "./flucht.mjs?v=18";
 import {gleich,lauf,stufe,treppenhaus,geländer,eintritt,hoehe} from "./etagen.mjs?v=14";
 import { lage,architektur } from "./viertel.mjs?v=13";
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
@@ -344,11 +345,11 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
   const waende=new Set(teile.filter(t=>t.typ<0 && t.typ>-20).map(t=>key(t.x,t.z)));
-  function frei(x, z) {
+  function frei(x, z, sprungX, sprungZ) {
     if (Math.max(Math.abs(x), Math.abs(z)) > innen + .11) return false;
     for (let i=Math.floor(x);i<=Math.ceil(x);i++)
       for (let j=Math.floor(z);j<=Math.ceil(z);j++) {
-        if (!block.has(key(i,j))) continue;
+        if ((i===sprungX && j===sprungZ) || !block.has(key(i,j))) continue;
         const halb=waende.has(key(i,j)) ? .49 : .38;
         const dx=Math.max(0,Math.abs(x-i)-halb), dz=Math.max(0,Math.abs(z-j)-halb);
         if (dx*dx+dz*dz < .29*.29) return false;
@@ -367,14 +368,20 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   if(platz)return unten;
   // Oben liegen die Zimmer und Verstecke um 180 Grad versetzt.
   const drehen=p=>({...p,x:-p.x,z:-p.z});
-  const oben={teile:teile.map(drehen),frei:(x,z)=>frei(-x,-z),blick:(a,b)=>blick(drehen(a),drehen(b))};
+  const oben={teile:teile.map(drehen),frei:(x,z,u,v)=>frei(-x,-z,-u,-v),blick:(a,b)=>blick(drehen(a),drehen(b))};
   unten.blick=(a,b)=>a.og ? oben.blick(a,b) : blick(a,b);
   for(const [og,f] of [unten,oben].entries()){
     const test=f.frei;
     f.og=og;
-    f.frei=(x,z)=>test(x,z) && (!lauf(x,z) || (og ? Math.abs(z)>=3.25 : Math.abs(z)<=3.75));
+    f.frei=(x,z,u,v)=>test(x,z,u,v) && (!lauf(x,z) || (og ? Math.abs(z)>=3.25 : Math.abs(z)<=3.75));
     f.laufen={frei:(x,z)=>test(x,z)};
     f.route={frei:(x,z)=>f.frei(x,z)&&!lauf(x,z)};
+  }
+  unten.tore=durchgaenge(unten,a);
+  const lift=unten.tore[0];
+  if(lift){
+    unten.lift={x:lift.x,z:lift.z,og:0};
+    oben.lift={x:-lift.x,z:-lift.z,og:1};
   }
   unten.oben=oben;
   return unten;
@@ -407,6 +414,9 @@ export function person(id, name, farbe = 0, hut = 0) {
 }
 export const dauer = {
   quak: 0.42,
+  sprung: 1.1,
+  lift: 6,
+  drehen: .25,
   kopie: 14,
   tausch: 5,
   spur: 13,
@@ -475,7 +485,7 @@ export function start(s, n, max, weiter = false, solo = false, planNr = 0) {
     Object.assign(p, {
       x,
       z,
-      w: 0, og:0,
+      w: 0, og:0, flug:null, drehung:0,
       form: sucht ? 0 : welten[n][5][k % 4],
       aus: !p.dabei,
       vx: 0,
@@ -517,6 +527,25 @@ export function aktion(s, p, a, feld, wurfwinkel, maske, auswahl) {
     (!jagt && ["fang", "scan", "sprint", "spur"].includes(a))
   )
     return;
+  if(p.flug && ["tunnel","tausch","kopie","sprung"].includes(a))return;
+  if(a==="lift"){
+    if(p.flug||p.rutsch||!amLift(p.og?feld.oben:feld,p))return;
+    const ziel=p.og?feld:feld.oben;
+    if(!ziel.lift || !ziel.frei(ziel.lift.x,ziel.lift.z))return;
+    Object.assign(p,ziel.lift,{vx:0,vz:0});
+  }
+  if(a==="sprung"){
+    if(p.rutsch)return;
+    sprungStart(s,p,feld);
+    p.cd.sprung=dauer.sprung;
+    return;
+  }
+  if(a==="drehen"){
+    if(jagt||!p.form||p.ente)return;
+    p.drehung=((p.drehung||0)+1)%4;
+    p.cd.drehen=dauer.drehen;
+    return;
+  }
   if (a === "wechsel") {
     const d = welten[s.welt][5];
     if (maske!==undefined) {
@@ -524,13 +553,14 @@ export function aktion(s, p, a, feld, wurfwinkel, maske, auswahl) {
       p.form=maske;
     } else p.form = d[(d.indexOf(p.form) + 1) % 4];
   }
+  if(a==="wechsel")p.drehung=0;
   if (s.chaos && a === "pfiff") {
     s.schalen = s.schalen.filter(b => b.von !== p.id);
     s.schalen.push({id:"b"+ ++s.seq, von:p.id, og:p.og, x:p.x, z:p.z, t:9, form:21, dabei:true});
   }
   if (a === "sprint") p.boost = 1.2;
   if (a === "kopie") {
-    s.kopien.push({ id: "d" + ++s.seq, von: p.id, og:p.og, form: p.form, x: p.x, z: p.z, w: p.w, dabei: true, t: 5 });
+    s.kopien.push({ id: "d" + ++s.seq, von: p.id, og:p.og, drehung:p.drehung, form: p.form, x: p.x, z: p.z, w: p.w, dabei: true, t: 5 });
   }
   if (a === "tausch") {
     const d = s.kopien.find((q) => q.von === p.id && q.t > 0 && !q.getauscht);
@@ -667,7 +697,7 @@ function trennen(feld,spieler,wartet) {
     if(a.aus||!a.dabei) continue;
     for(let j=0;j<i;j++){
       const b=spieler[j];
-      if(b.aus||!b.dabei) continue;
+      if(b.aus||!b.dabei||b.flug||a.flug) continue;
       if(feld.oben && (lauf(a.x,a.z)||lauf(b.x,b.z)))continue;
       const d=abstand(a,b);
       // Wer läuft, kann auch in einer Tür an einer anderen Figur vorbei.
@@ -741,6 +771,7 @@ export function tick(s, feld, steuer, dt) {
     if (!p.fenster) p.kette = 0;
     for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - dt);
     if (s.phase === "verstecken" && p.id === s.sucher) continue;
+    if(fliegen(s,p,dt))continue;
     if (p.rutsch) {
       const v = 7.2*p.rutsch*dt;
       bewegen(feld,p,Math.sin(p.w)*v,Math.cos(p.w)*v);
