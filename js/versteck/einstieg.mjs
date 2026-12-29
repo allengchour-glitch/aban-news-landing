@@ -1,10 +1,15 @@
 import {lauf,eintritt} from "./etagen.mjs?v=14";
-import {abstand} from "./runde.mjs?v=18";
+import {abstand} from "./runde.mjs?v=19";
 
 // Nur das lokale Training kennt die Verstecke der Computergegner.
 // Auf der Treppe gehören die ersten beiden Stufenfelder zum EG.
 const key=(x,z,og)=>x+64*z+4096*og;
 export function lernweg(s,feld,p){
+  if(p.og===2){
+    const lift=feld.keller.lift;
+    const hinweis=lernweg({spieler:[{...lift,dabei:true,og:0}]},feld.keller,{...p,og:0});
+    return {weg:hinweis?.weg||[]};
+  }
   const ziele=new Set();
   for(const q of s.spieler){
     if(q===p||q.aus||!q.dabei||q.schutz)continue;
@@ -25,6 +30,7 @@ export function lernweg(s,feld,p){
     }
     for(const [dx,dz] of [[0,-1],[1,0],[0,1],[-1,0]]){
       const x=o.x+dx,z=o.z+dz;
+      if(!feld.oben && lauf(x,z))continue;
       const og=lauf(x,z)?Number(Math.abs(z)>3):o.og;
       const id=key(x,z,og);
       if(gesehen.has(id)||!eintritt(o,x,z)||!(og?feld.oben:feld).frei(x,z))continue;

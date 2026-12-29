@@ -5,7 +5,7 @@ const klang = {
   treffer:15, gefangen:16, gold:17, wechsel:18, kopie:19, serie:20, sieg:21,
   jagd:22, fang:23, platsch:24, rutsch:25, scan:26, spur:26, verstecken:28,
   ereignis:22, ende:18, tanz:19, mut:17, sprint:29, geist:29, tunnel:29,
-  lift:17, tausch:29, wurf:29, pfiff:30, signal:30, quak:31, reingelegt:31, sahne:24,
+  lift:17, keller:17, tausch:29, wurf:29, pfiff:30, signal:30, quak:31, reingelegt:31, sahne:24,
 };
 export function tonstudio() {
   let ctx, master, bank, laden, pegel = 0, takt = 0, vorher, sekunde, phase, seite = 0, winkel = 0;
@@ -82,7 +82,7 @@ export function tonstudio() {
       ton(16,.17*gefahr,.56,0,.15);
     }
     const boden = [5,9,12].includes(s.welt) ? 3 : s.welt===7 ? 6 :
-      [6,11].includes(s.welt) ? 9 : s.welt===4 ? 12 : 0;
+      [6,11].includes(s.welt) ? 9 : s.welt===4 ? [12,9,6][p.og] : 0;
     // Schritte werden aus den tatsächlich gelaufenen Strecken berechnet.
     // Kopien klingen wie echte Spieler, Teleports bleiben still.
     const aktiv=new Set();

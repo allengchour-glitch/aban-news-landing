@@ -1,3 +1,4 @@
+import {ebene} from "./hotel.mjs?v=19";
 import {lauf} from "./etagen.mjs?v=14";
 
 // Ein Sprung über ein Möbelstück braucht einen freien Korridor auf
@@ -18,7 +19,7 @@ export function absprung(f,p){
   return {x:p.x,z:p.z,X,Z};
 }
 export function sprungStart(s,p,feld){
-  const ziel=absprung(p.og?feld.oben:feld,p);
+  const ziel=absprung(ebene(feld,p),p);
   p.flug={ziel,t:0};
   if(!ziel||s.phase!=="jagd"||p.id===s.sucher||p.cd.flucht)return;
   const j=s.spieler.find(o=>o.id===s.sucher && o.dabei);

@@ -1,8 +1,9 @@
+import {ebene,etage,zimmer,bereiche} from "./hotel.mjs?v=19";
 // Lokale Momentaufnahmen, nur im Ergebnis zugänglich. Keine Chat- oder Profildaten.
 import { reise } from "./viertel.mjs?v=10";
 import { farbweg } from "./kulisse.mjs?v=10";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
-import { karte, dinge, hafen, garten } from "./runde.mjs?v=18";
+import { karte, dinge, hafen, garten } from "./runde.mjs?v=19";
 let bilder=[], runde;
 export function aufzeichnen(s){
   const key=[s.nr,s.planNr,s.welt].join("/");
@@ -42,7 +43,7 @@ export function rueckblick(s,masken){
       g.fillStyle="#0a2637";g.fillRect(0,0,w,w);
       for(let i=0;i<4;i++){
         g.save();g.translate(w/2,w/2);g.rotate(-i*Math.PI/2);
-        const zone=zonen[(i+2*og)%4];
+        const zone=s.welt===4?[i,bereiche[og][i],zonen[i][2]]:zonen[(i+2*og)%4];
         g.fillStyle=zone[2]+"1d";
         g.beginPath();g.moveTo(0,0);g.lineTo(w/2,-w/2);g.lineTo(-w/2,-w/2);g.fill();
         g.fillStyle=zone[2];g.font="bold 20px system-ui";g.textAlign="center";
@@ -51,11 +52,11 @@ export function rueckblick(s,masken){
       if(!og)for(const tor of garten){
         g.strokeStyle="#7ae9ec";g.lineWidth=3;g.beginPath();g.arc(pos(tor.x),pos(tor.z),mass*.32,0,Math.PI*2);g.stroke();
       }
-      for(const o of (og?etagen.oben:etagen).teile){
+      for(const o of ebene(etagen,{og}).teile){
         g.fillStyle=o.typ<0?"#386077":"#25465c";
         g.fillRect(pos(o.x)-mass*.45,pos(o.z)-mass*.45,mass*.9,mass*.9);
       }
-      for(const d of [-1,1]){
+      if(og!==2)for(const d of [-1,1]){
         g.fillStyle=og?"#51fff0":"#ffca41";
         for(let j=0;j<6;j++)g.fillRect(pos(6.5*d)-mass,pos(3.5*d)+(j-2.5)*mass*.62,mass*2,mass*.35);
       }
@@ -93,8 +94,8 @@ export function rueckblick(s,masken){
         c.fill();c.lineWidth=p.id===id?4:2;c.strokeStyle=p.id===id?"white":"#071823";c.stroke();
       }
       const art=alt?.aus?"Gefangen":id===s.sucher?"Sucher":masken.get(alt?.form)?.name||dinge[alt?.form]||"–";
-      const ort=alt ? " · "+(Math.hypot(alt.x,alt.z)<2.2?"Mitte":zonen[og?bezirk(-alt.x,-alt.z):bezirk(alt.x,alt.z)][1]):"";
-      zeit.textContent=Math.round(bild.zeit)+" s · "+(og?"OG":"EG")+" · "+art+ort;
+      const ort=alt ? " · "+(s.welt===4?zimmer(alt):Math.hypot(alt.x,alt.z)<2.2?"Mitte":zonen[og?bezirk(-alt.x,-alt.z):bezirk(alt.x,alt.z)][1]):"";
+      zeit.textContent=Math.round(bild.zeit)+" s · "+etage[og]+" · "+art+ort;
     }
     karteBild.onclick=e=>{
       const rect=karteBild.getBoundingClientRect();

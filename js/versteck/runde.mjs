@@ -1,4 +1,5 @@
-import {sprungStart,fliegen,durchgaenge,amLift} from "./flucht.mjs?v=18";
+import {hotelplan,ebene} from "./hotel.mjs?v=19";
+import {sprungStart,fliegen,durchgaenge,amLift} from "./flucht.mjs?v=19";
 import {gleich,lauf,stufe,treppenhaus,geländer,eintritt,hoehe} from "./etagen.mjs?v=14";
 import { lage,architektur } from "./viertel.mjs?v=13";
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
@@ -92,7 +93,51 @@ const hoefe = [
   [[".....",".F.SS","...SS",".D...",".D.B."],["..B..","S..FF","S....","..DD.","E...."]],
   [[".....",".N.HH","...HH",".B..W",".E.V."],[".W...","..HH.","E.HH.","....T","..PN."]],
 ];
+// Möbel aus Sackgassen an Stellplätze mit seitlichem Zugang versetzen.
+// Ein zusammenhängender Ring um den neuen Platz erhält alle Laufwege.
+function einrichten(teile,a){
+  const k=(x,z)=>x+64*z;
+  const belegt=new Map(teile.map(t=>[k(t.x,t.z),t]));
+  for(const d of [-1,1])for(const x of [6,7])for(let z=2;z<=5;z++)
+    belegt.set(k(d*x,d*z),{typ:-19});
+  const seiten=[1,64,-1,-64],ring=[1,65,64,63,-1,-65,-64,-63];
+  const wege=i=>seiten.filter(d=>!belegt.has(i+d)).length;
+  const wand=t=>t&&t.typ<0&&t.typ>=-18;
+  const ziele=[];
+  for(let x=2-a;x<a-1;x++)for(let z=2-a;z<a-1;z++){
+    const i=k(x,z);
+    if(Math.abs(x)<2||Math.abs(z)<2||belegt.has(i)||!(x%3)||!(z%3)||treppenhaus(x,z))continue;
+    if(seiten.some(d=>wand(belegt.get(i+d))))ziele.push({x,z,i});
+  }
+  for(const t of teile){
+    if(t.typ===-31||t.typ<0&&t.typ>-20)continue;
+    const i=k(t.x,t.z);
+    if(!seiten.some(d=>!belegt.has(i+d)&&wege(i+d)===1)||wege(i)<2)continue;
+    let ziel,wert=Infinity;
+    for(const o of ziele){
+      const j=o.i;
+      if(belegt.has(j)||wege(j)<2||seiten.some(d=>!belegt.has(j+d)&&wege(j+d)<3))continue;
+      const b=ring.map(d=>belegt.has(j+d));
+      if(b.filter((v,m)=>v&&!b[(m+1)%8]).length!==1)continue;
+      const preis=Math.hypot(t.x-o.x,t.z-o.z)-(ring.some(d=>belegt.get(j+d)?.typ===t.typ)?4:0);
+      if(preis<wert){ziel=o;wert=preis}
+    }
+    if(!ziel)continue;
+    belegt.delete(i);belegt.set(ziel.i,t);
+    t.x=ziel.x;t.z=ziel.z;
+  }
+}
 export function karte(n, a = randfeld, platz=false, planNr=0) {
+  if(n===4 && !platz){
+    const stock=[0,1,2].map(og=>{
+      const f=kollision(hotelplan(a,og,planNr),a);
+      f.lift={x:0,z:-5,og};
+      f.tore=[{x:0,z:-5,quer:true,breite:3},
+        ...durchgaenge(f,a).filter(q=>Math.hypot(q.x,q.z+5)>3)];
+      return f;
+    });
+    return verbinden(stock);
+  }
   const innen = a - 1;
   const teile = [],
     block = new Set(),
@@ -112,14 +157,6 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     }
   }
   const arten = welten[n][5];
-  // Empfang im Nordosten, Teesalon gegenüber, Gepäck rechts am Eingang.
-  const lobby=n===4 && !platz ? new Map([
-    ["2,-3",-29],["3,-3",-30],["2,-4",-21],["3,-2",-28],
-    ["-3,-4",-27],["-2,-3",-25],["-2,-4",-26],["-3,-2",-28],
-    ["2,2",-20],["2,3",-20],["3,4",-24],
-    ["-2,2",-25],["-2,3",-26],["-3,4",-23],
-  ]) : null;
-  const empfang=(x,z)=>lobby && Math.abs(x)<4 && Math.abs(z)<5;
   const bau=!platz && n!==hafen && architektur(n,a);
   // Vor und hinter den Durchgängen Platz zum Einlenken lassen.
   const durchgang=new Set();
@@ -150,10 +187,6 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
       if (!platz) {
         const id=x+","+z;
         if(!x || !z) continue;
-        if(empfang(x,z)){
-          if(lobby.has(id)) add(x,z,lobby.get(id));
-          continue;
-        }
         const typ=bau.wand.get(id) || (!durchgang.has(key(x,z)) && lage(n,x,z,innen,arten));
         if(typ) add(x,z,typ);
         continue;
@@ -222,7 +255,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   const ring=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
   const plaetze=[];
   for(let x=-innen+1;x<innen;x++) for(let z=-innen+1;z<innen;z++){
-    if((!platz && treppenhaus(x,z))||empfang(x,z)||durchgang.has(key(x,z))) continue;
+    if((!platz && treppenhaus(x,z))||durchgang.has(key(x,z))) continue;
     if(n===hafen && Math.min(Math.abs(x),Math.abs(z))===1 && Math.max(Math.abs(x),Math.abs(z))<=5) continue;
     if(!x || !z || x*x+z*z<13 || block.has(key(x,z)) || (!(x%3)&&!(z%3))) continue;
     if(n===hafen ? !(x%6)||!(z%6)||Math.abs(x)===Math.abs(z) : !(x%3)||!(z%3)) continue;
@@ -298,11 +331,10 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   if(!platz){
     for(const typ of [...arten,...deko,-26,-27,-28]) entfernt.add(typ);
     if(n!==hafen)for(let i=20;i<=25;i++)entfernt.add(-i);
-    if(lobby){entfernt.add(-29);entfernt.add(-30);}
   }
   for(const typ of entfernt){
     if(behalten.has(typ)||[-1,-17,-18].includes(typ))continue;
-    const ersatz=teile.filter(t=>(t.typ>0 || t.typ<=-20) && behalten.get(t.typ)>1 && !empfang(t.x,t.z))
+    const ersatz=teile.filter(t=>(t.typ>0 || t.typ<=-20) && behalten.get(t.typ)>1)
       .sort((a,b)=>behalten.get(b.typ)-behalten.get(a.typ))[0];
     if(!ersatz)continue;
     behalten.set(ersatz.typ,behalten.get(ersatz.typ)-1);
@@ -317,7 +349,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     let budget=Math.round(a*.72);
     for(let i=teile.length-1;i>=0 && budget;i--){
       const {x,z,typ}=teile[i];
-      if((typ<0 && typ>-20) || behalten.get(typ)<3 || empfang(x,z))continue;
+      if((typ<0 && typ>-20) || behalten.get(typ)<3)continue;
       const k=key(x,z);
       const verbindet=[1,2*a+1].some(d=>!block.has(k-d)&&!block.has(k+d) &&
         (ausgaenge(k-d)===1||ausgaenge(k+d)===1));
@@ -333,7 +365,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   if(!platz){
     for(const d of [-1,1]){
       const kandidaten=teile.filter(t=>(t.typ>0||t.typ<=-20) && behalten.get(t.typ)>1 &&
-        !empfang(t.x,t.z) && !treppenhaus(t.x,t.z) &&
+        !treppenhaus(t.x,t.z) &&
         [1,-1,2*a+1,-2*a-1].some(i=>!block.has(key(t.x,t.z)+i)));
       const preis=t=>Math.hypot(t.x-d*(a-4),t.z+a-2);
       const o=kandidaten.sort((a,b)=>preis(a)-preis(b))[0];
@@ -342,6 +374,37 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
       o.typ=-31;
     }
   }
+  if(!platz){
+    einrichten(teile,a);
+    // Doppelte Kleinteile zu passenden Gruppen zusammenstellen. Die
+    // festen Plätze und seltenen Masken bleiben dabei erhalten.
+    const paare=teile.filter(t=>t.typ>0);
+    const frei=new Set(paare);
+    for(const o of paare){
+      if(!frei.delete(o))continue;
+      const nachbar=paare.find(t=>frei.has(t) && Math.abs(t.x-o.x)+Math.abs(t.z-o.z)===1);
+      if(!nachbar)continue;
+      const gleich=paare.find(t=>frei.has(t)&&t.typ===o.typ);
+      if(!gleich)continue;
+      [nachbar.typ,gleich.typ]=[gleich.typ,nachbar.typ];
+      frei.delete(nachbar);
+    }
+  }
+  const unten=kollision(teile,a);
+  if(platz)return unten;
+  const drehen=p=>({...p,x:-p.x,z:-p.z});
+  const oben=kollision(teile.map(drehen),a);
+  unten.tore=durchgaenge(unten,a);
+  const lift=unten.tore[0];
+  if(lift){
+    unten.lift={x:lift.x,z:lift.z,og:0};
+    oben.lift={x:-lift.x,z:-lift.z,og:1};
+  }
+  return verbinden([unten,oben]);
+}
+function kollision(teile,a){
+  const innen=a-1,key=(x,z)=>x+(a*2+1)*z;
+  const block=new Set(teile.map(t=>key(t.x,t.z)));
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
   const waende=new Set(teile.filter(t=>t.typ<0 && t.typ>-20).map(t=>key(t.x,t.z)));
@@ -364,25 +427,20 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
         return false;
     return true;
   }
-  const unten={teile,frei,blick};
-  if(platz)return unten;
-  // Oben liegen die Zimmer und Verstecke um 180 Grad versetzt.
-  const drehen=p=>({...p,x:-p.x,z:-p.z});
-  const oben={teile:teile.map(drehen),frei:(x,z,u,v)=>frei(-x,-z,-u,-v),blick:(a,b)=>blick(drehen(a),drehen(b))};
-  unten.blick=(a,b)=>a.og ? oben.blick(a,b) : blick(a,b);
-  for(const [og,f] of [unten,oben].entries()){
+  return {teile,frei,blick};
+}
+function verbinden(stock){
+  const [unten,oben,keller]=stock;
+  const blick=unten.blick;
+  unten.blick=(a,b)=>a.og ? stock[a.og].blick(a,b) : blick(a,b);
+  for(const [og,f] of stock.entries()){
     const test=f.frei;
     f.og=og;
     f.frei=(x,z,u,v)=>test(x,z,u,v) && (!lauf(x,z) || (og ? Math.abs(z)>=3.25 : Math.abs(z)<=3.75));
     f.laufen={frei:(x,z)=>test(x,z)};
     f.route={frei:(x,z)=>f.frei(x,z)&&!lauf(x,z)};
   }
-  unten.tore=durchgaenge(unten,a);
-  const lift=unten.tore[0];
-  if(lift){
-    unten.lift={x:lift.x,z:lift.z,og:0};
-    oben.lift={x:-lift.x,z:-lift.z,og:1};
-  }
+  if(keller)unten.keller=keller;
   unten.oben=oben;
   return unten;
 }
@@ -416,6 +474,7 @@ export const dauer = {
   quak: 0.42,
   sprung: 1.1,
   lift: 6,
+  keller: 6,
   drehen: .25,
   kopie: 14,
   tausch: 5,
@@ -459,7 +518,11 @@ export function start(s, n, max, weiter = false, solo = false, planNr = 0) {
   s.scanRadius=solo ? [0,8,5][s.level] : 0;
   // Drei kleine Schätze an wechselnden, freien Stellen hinter den Requisiten.
   const feld=karte(n,s.radius,false,planNr);
-  const orte=feld.teile.filter(o=>o.typ>0 || o.typ<=-20);
+  if(feld.keller){
+    s.geld=s.geld.filter(m=>feld.route.frei(m.x,m.z)&&ebene(feld,m).route.frei(m.x,m.z));
+    for(const m of s.geld)if(m.og && feld.keller.route.frei(m.x,m.z) && m.z>0)m.og=2;
+  }
+  const orte=feld.keller?[]:feld.teile.filter(o=>o.typ>0 || o.typ<=-20);
   for(let i=orte.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [orte[i],orte[j]]=[orte[j],orte[i]];
@@ -472,6 +535,22 @@ export function start(s, n, max, weiter = false, solo = false, planNr = 0) {
     const og=Number(s.schaetze.length===1);
     s.schaetze.push(og?{x:-x,z:-z,og}:{x,z,og});
     if(s.schaetze.length===3) break;
+  }
+  if(feld.keller){
+    // Je eine Truhe pro Stockwerk, mit Abstand vom Eingang des Lifts.
+    const etagen=[feld,feld.oben,feld.keller];
+    s.schaetze=etagen.map((f,og)=>{
+      const stellen=[];
+      for(const t of f.teile){
+        if(t.typ>-20 && t.typ<0)continue;
+        for(const d of [-1,1]){
+          const x=t.x+d,z=t.z;
+          if(Math.hypot(x,z)<5||Math.hypot(x,z+5)<4||!x||!z||(!(x%3)&&!(z%3)))continue;
+          if(f.route.frei(x,z)&&feld.oben.route.frei(x,z))stellen.push({x,z,og});
+        }
+      }
+      return stellen[Math.floor(Math.random()*stellen.length)]||{x:0,z:7,og};
+    });
   }
   s.effekte = [];
   s.haus = null;
@@ -528,9 +607,10 @@ export function aktion(s, p, a, feld, wurfwinkel, maske, auswahl) {
   )
     return;
   if(p.flug && ["tunnel","tausch","kopie","sprung"].includes(a))return;
-  if(a==="lift"){
-    if(p.flug||p.rutsch||!amLift(p.og?feld.oben:feld,p))return;
-    const ziel=p.og?feld:feld.oben;
+  if(a==="lift"||a==="keller"){
+    if(p.cd.lift||p.cd.keller||(a==="keller" && (!feld.keller||p.og)))return;
+    if(p.flug||p.rutsch||!amLift(ebene(feld,p),p))return;
+    const ziel=a==="keller"?feld.keller:p.og?feld:feld.oben;
     if(!ziel.lift || !ziel.frei(ziel.lift.x,ziel.lift.z))return;
     Object.assign(p,ziel.lift,{vx:0,vz:0});
   }
@@ -564,7 +644,7 @@ export function aktion(s, p, a, feld, wurfwinkel, maske, auswahl) {
   }
   if (a === "tausch") {
     const d = s.kopien.find((q) => q.von === p.id && q.t > 0 && !q.getauscht);
-    if (!d || d.og!==p.og || !(p.og?feld.oben:feld).frei(d.x, d.z)) return;
+    if (!d || d.og!==p.og || !(ebene(feld,p)).frei(d.x, d.z)) return;
     [p.x, d.x] = [d.x, p.x];
     [p.z, d.z] = [d.z, p.z];
     [p.w, d.w] = [d.w, p.w];
@@ -644,7 +724,7 @@ function party(s, feld, dt) {
   if (!k) return;
   k.t -= dt;
   const x=k.x+Math.sin(k.w)*dt*7.6, z=k.z+Math.cos(k.w)*dt*7.6;
-  const frei=(k.og?feld.oben:feld).frei(x,z)&&!lauf(x,z);
+  const frei=(ebene(feld,k)).frei(x,z)&&!lauf(x,z);
   if (frei) { k.x=x; k.z=z; }
   const ziel=s.spieler.find(p=>p!==j && !p.aus && p.dabei && !p.schutz && abstand(p,k)<0.7 && feld.blick(k,p));
   if (!frei || k.t <= 0 || ziel) {
@@ -657,7 +737,7 @@ function party(s, feld, dt) {
 // Bei Kontakt bleibt die Bewegung entlang der Wand erhalten.
 function bewegen(feld,p,dx,dz,hilfe=false) {
   const basis=feld;
-  if(basis.oben)feld={frei:(x,z)=>eintritt(p,x,z) && (p.og?basis.oben:basis).laufen.frei(x,z)};
+  if(basis.oben)feld={frei:(x,z)=>eintritt(p,x,z) && (ebene(basis,p)).laufen.frei(x,z)};
   const schritte=Math.ceil(Math.hypot(dx,dz)/.075);
   if (!schritte || !Number.isFinite(schritte)) return;
   dx/=schritte; dz/=schritte;
@@ -704,8 +784,8 @@ function trennen(feld,spieler,wartet) {
       if(d>=.77 || Math.hypot(a.vx,a.vz)>.15 || Math.hypot(b.vx,b.vz)>.15) continue;
       const x=d?(a.x-b.x)/d:1,z=d?(a.z-b.z)/d:0;
       const k=(.77-d)/2;
-      const freiA=a.id!==wartet && (a.og?feld.oben:feld).frei(a.x+x*k,a.z+z*k);
-      const freiB=b.id!==wartet && (b.og?feld.oben:feld).frei(b.x-x*k,b.z-z*k);
+      const freiA=a.id!==wartet && (ebene(feld,a)).frei(a.x+x*k,a.z+z*k);
+      const freiB=b.id!==wartet && (ebene(feld,b)).frei(b.x-x*k,b.z-z*k);
       if(freiA) bewegen(feld,a,x*k*(freiB?1:2),z*k*(freiB?1:2));
       if(freiB) bewegen(feld,b,-x*k*(freiA?1:2),-z*k*(freiA?1:2));
     }
@@ -759,7 +839,7 @@ export function tick(s, feld, steuer, dt) {
       if (j && abstand(d,j)<3.4 && feld.blick(d,j)) d.w=Math.atan2(d.x-j.x,d.z-j.z);
       const x = d.x + Math.sin(d.w) * dt * 3,
         z = d.z + Math.cos(d.w) * dt * 3;
-      if ((d.og?feld.oben:feld).frei(x,z)&&!lauf(x,z)) {
+      if ((ebene(feld,d)).frei(x,z)&&!lauf(x,z)) {
         d.x = x;
         d.z = z;
       } else d.w += Math.PI / 2;
