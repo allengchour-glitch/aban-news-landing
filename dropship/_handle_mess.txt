@@ -562,3 +562,10 @@ gid://shopify/Product/15500946604417	herren-low-top-lederschuhe-839552	schnursch
 gid://shopify/Product/15500948078977	bequeme-oxford-lederhalbschuhe-fur-damen-650112	bequeme-oxford-kunstlederhalbschuhe-fur-damen-650112	301
 gid://shopify/Product/15500982452609	damen-sandalen-mit-dicker-sohle-aus-leder-627800	damen-sandalen-mit-dicker-sohle-aus-kunstleder-627800	301
 gid://shopify/Product/15500984680833	britische-casual-lederschuhe-mit-metallschnall-605000	britische-casual-kunstlederschuhe-mit-metallschnalle-605000	301
+gid://shopify/Product/15501003719041	leder-sneaker-fur-herren-leicht-und-vielseitig-845824	kunstleder-sneaker-fur-herren-leicht-und-vielseitig-845824	301
+gid://shopify/Product/15501900022145	kurze-leder-boots-fur-jungen-48a77a	kurze-kunstleder-boots-fur-jungen-48a77a	301
+gid://shopify/Product/15502585725313	kroko-leder-tischset-wasserdicht-b43b90	tischset-aus-kunstleder-im-kroko-look-wasserdicht-b43b90	301
+gid://shopify/Product/15502598275457	herren-leder-outdoor-schuhe-mit-dicker-sohle-623700	herren-kunstleder-outdoor-schuhe-mit-dicker-sohle-623700	301
+gid://shopify/Product/15502600831361	britische-freizeit-lederschuhe-610200	britische-freizeit-kunstlederschuhe-610200	301
+gid://shopify/Product/15502662009217	prinzessinnen-leder-lauflernschuhe-fur-madchen-061312	prinzessinnen-kunstleder-lauflernschuhe-fur-madchen-061312	301
+gid://shopify/Product/15502875197825	kinder-lederschuhe-im-britischen-stil-018048	kinder-kunstlederschuhe-im-britischen-stil-018048	301
