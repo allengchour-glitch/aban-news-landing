@@ -111,6 +111,11 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-29 früh (geplante Aufgabe «Seitenfabrik LuxeStyle», erster Lauf; Grundlage: Besitzer 27.12. «wen seite gut läuft mehr seite erstellen», «ja mach alles»; Zweig `claude/lucid-volta-1nrpqc`):**
+- **LIVE (GEMESSEN: zurückgelesen, am Desktop und Handy angesehen, von aussen HTTP 200):** drei neue Kategorien nach Vorbild gut laufender Seiten: `damen-clutches` (17 Artikel), `sternenhimmel-projektoren` (33), `katzen-haengematten` (9), mit Kaufberatung, Französisch und Verweisen aus vier Nachbar-Kategorien. Nicht im Menü. Protokoll `dropship/wachstum/fabrik-luxestyle.tsv`, Rezept und nächste Vorschläge `dropship/wachstum/README.md`.
+- **Fund:** Acht Sternenprojektoren arbeiten laut Foto mit Laser, im Text stand nichts: Sicherheitshinweis ergänzt, nicht mehr beworben, nicht auf der neuen Seite.
+- **Ungemessen:** Besucher, Google, Käufe. Urteil frühestens 26.01.; Seiten ohne Klick und Warenkorb nach 60 Tagen schliessen.
+- **Lehre:** Eine Regel aus Tags und Titeln kann rechnerisch stimmen und trotzdem falsche Ware zeigen: vor dem Freischalten jedes Foto ansehen.
 **📌 2026-12-28 («lerne du alles wie man ein echter anime aussieht und macht», «grafik muss wie anime sein gezeichnet», «okey okey das ist schon eim film», «mehr bessere grafik, frag gemini», «sturmklinge ist doof», dazu ein Kling-Kurzvideo; Zweig `claude/lucid-volta-1nrpqc`):**
 - **«Ein Schlag» neu gemalt (33 s, Full HD):** Geminis Bildmodell malte 14 Schlüsselbilder, alles andere macht Code (Wind, Tiefe, getrennte Figuren, Licht, Schlagbilder, Geräusche). Muster `tools/anime/ein-schlag-gemalt/` (Einstieg `wind.py`, 18 Zeilen), Werkzeug `tools/anime/gemaelde.py`, Anleitung `.claude/skills/anime-machen` (zuerst lesen, `gemalt.md` für diesen Weg). Dem Besitzer als Datei geschickt, nichts veröffentlicht, Urteil steht aus.
 - **Kein Geld ausgegeben, aber das Gratis-Kontingent ist leer:** Cloudinary 50 von 50 Bild-Credits. Davon gingen 18 verloren, weil ein fertiger Bogen in die Zeitgrenze des Werkzeugs lief: **Bilder immer mit `async: true` bestellen und abholen.** Der Besitzer hat zwei Cloudinary-Adressen in der Umgebung «Default» erlaubt.
