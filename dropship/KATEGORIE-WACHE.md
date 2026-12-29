@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-29T05:17Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-29T06:46Z
 
-Aktive gescannt: 18 · ohne Kategorie: 18 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
+Aktive gescannt: 20 · ohne Kategorie: 20 · heute gesetzt: 3 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,5 +12,7 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- pantolette-mit-dickem-absatz-und-mesh-oberteil-621400 · Damenschuhe → Apparel & Accessories > Shoes
+- langer-gesteppter-mantel-mit-kapuze-661500 · Damenmode → Apparel & Accessories > Clothing
+- kariertes-damen-langarmmantel-mit-reverskragen-601100 · Damenmode → Apparel & Accessories > Clothing
+- kunstpelzmantel-mit-kapuze-und-gurtel-662100 · Damenmode → Apparel & Accessories > Clothing
 
