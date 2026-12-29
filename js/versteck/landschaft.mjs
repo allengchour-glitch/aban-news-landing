@@ -1,3 +1,4 @@
+import {tageslicht} from "./umfeld.mjs?v=21";
 import {intarsien} from "./intarsien.mjs?v=19";
 import {lauf} from "./etagen.mjs?v=14";
 import { wege } from "./kulisse.mjs?v=13";
@@ -25,7 +26,7 @@ export function pflaster(n, radius, spiel,og=0) {
     g.stroke();
   }
   function feld(x, z, farbe) {
-    if (n===12) return;
+    if (n===12 || spiel && (n===6||n===11)) return;
     g.setTransform(k, 0, 0, k, (x + radius) * 48 * k, (z + radius) * 48 * k);
     if(n===4 && spiel){
       const gang=Math.abs(x)<=1||Math.abs(z)<=1;
@@ -112,6 +113,7 @@ export function pflaster(n, radius, spiel,og=0) {
     }
   }
   function bauen(teile) {
+    if(spiel && (n===6||n===11))waldboden(g,n,radius);
     if (n===12) beton(g,radius,teile);
     else if (spiel && n!==4) wege(g,n,radius,teile);
     if(spiel){
@@ -165,6 +167,7 @@ export function pflaster(n, radius, spiel,og=0) {
         }
         if(typ===-15||typ===-28&&[6,7,12].includes(n))fleck(x,z,1.5,"#ffc44f77");
       }
+      tageslicht(g,n,radius,teile,og);
       g.restore();
     }
     const textur = new THREE.CanvasTexture(leinwand);
@@ -186,4 +189,58 @@ export function pflaster(n, radius, spiel,og=0) {
     return flaeche;
   }
   return {feld,bauen};
+}
+// Die Ränder folgen den Hauptachsen und Querwegen, ohne das Raster nachzuzeichnen.
+function waldboden(g,n,r){
+  const elfen=n===11,s=g.canvas.width/(2*r+1);
+  let seed=n*997;
+  const los=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  g.save();
+  g.setTransform(s,0,0,s,g.canvas.width/2,g.canvas.height/2);
+  function fleck(x,z,w,h,c){
+    g.fillStyle=c;g.beginPath();g.ellipse(x,z,w,h,los()*3,0,Math.PI*2);g.fill();
+  }
+  g.fillStyle=elfen?"#38776a":"#82af50";
+  g.fillRect(-r-1,-r-1,2*r+2,2*r+2);
+  for(let i=0;i<r*r*8;i++){
+    const x=(los()*2-1)*(r+.5),z=(los()*2-1)*(r+.5);
+    fleck(x,z,.25+los()*.72,.17+los()*.38,i%2?"#dfee7e16":"#0c524427");
+    if(i%3)continue;
+    for(let j=0;j<3;j++)fleck(x+j*.05,z,.021,.095,j===1?"#daf57596":"#24512c69");
+    if(i%12===0){
+      for(const d of [-1,1]){
+        fleck(x+d*.051,z,.044,.037,elfen?"#f4baff":"#fff9da");
+        fleck(x,z+d*.051,.044,.037,elfen?"#f4baff":"#fff9da");
+      }
+      fleck(x,z,.034,.034,"#ffb937");
+    }
+  }
+  const linien=[];
+  for(let j=-Math.floor(r/6);j<=Math.floor(r/6);j++){
+    for(const quer of [true,false]){
+      const weg=new Path2D();
+      const w=j?1.24:2.87;
+      for(let i=-r-1;i<=r+1;i+=.25){
+        const v=j*6+Math.sin(i*1.08+j)*.098+Math.cos(i*.73)*.067+los()*.058;
+        weg.lineTo(quer?i:v,quer?v:i);
+      }
+      linien.push({weg,w});
+    }
+  }
+  g.lineJoin="round";
+  for(const [breite,c] of [[.34,"#24371440"],[.15,elfen?"#604879":"#987440"],[0,elfen?"#886ba3":"#dcb272"]]){
+    g.strokeStyle=c;
+    for(const {weg,w} of linien){g.lineWidth=w+breite;g.stroke(weg)}
+  }
+  for(let i=0;i<r*r*23;i++){
+    const x=(los()*2-1)*r,z=(los()*2-1)*r;
+    const rand=v=>Math.abs(v-Math.round(v/6)*6)-(Math.abs(v)<3?1.43:.62);
+    const d=Math.min(rand(x),rand(z));
+    if(d<-.12)fleck(x,z,.03+los()*.096,.025+los()*.057,i%3?"#6a3a3524":"#fffbc442");
+    else if(d<.27){
+      fleck(x,z,.164,.084,"#153c353d");
+      fleck(x-.041,z-.026,.109,.069,i%3?"#78a649":"#b3bf60");
+    }
+  }
+  g.restore();
 }
