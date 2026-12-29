@@ -1,7 +1,7 @@
-import {bahnen as tour,gipfel,lauf,limit,schlag,tick,schritt} from './physik.mjs?v=3';
-import {szene,farben} from './bild.mjs?v=3';
+import {bahnen as tour,gipfel,tropen,lauf,limit,schlag,tick,schritt} from './physik.mjs?v=4';
+import {szene,farben} from './bild.mjs?v=4';
 import {geraeusch} from './klang.mjs?v=3';
-import {platz as golfplatz} from './platz.mjs?v=7';
+import {platz as golfplatz} from './platz.mjs?v=8';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -10,11 +10,19 @@ try{
  bild=golfplatz($('feld'));
  document.documentElement.classList.add('raum');
 }catch(e){console.warn(e.stack);bild=szene($('feld'))}
+function kameraMenue(offen){
+ $('sicht').hidden=!offen;
+ $('kamera').setAttribute('aria-expanded',String(offen));
+}
 if(bild.kamera){
+ $('kamera').onclick=()=>kameraMenue($('sicht').hidden);
+ document.addEventListener('pointerdown',e=>{
+  if(!$('sicht').hidden&&!e.target.closest('#kamera,#sicht'))kameraMenue(false);
+ },true);
  const tasten=[...$('sicht').querySelectorAll('button')];
  for(const taste of tasten)taste.onclick=()=>{
   if(finger)abbrechen();
-  bild.kamera(taste.dataset.blick);
+  bild.kamera(taste.dataset.blick);kameraMenue(false);
   tasten.forEach(b=>b.setAttribute('aria-pressed',String(b===taste)));
   klang('klick');
  };
@@ -25,6 +33,7 @@ if(eingebettet){
  back.setAttribute('aria-label','Zur Stadt');
  back.onclick=e=>{e.preventDefault();parent.postMessage('golf-ende',location.origin)};
 }
+let umgebung=()=>{};
 if(!stadt&&bild.kamera){
  const hintergrund=document.createElement('iframe');
  hintergrund.title='Menschheit · Zukunftsstadt';hintergrund.id='kulisse';hintergrund.inert=true;
@@ -44,6 +53,15 @@ if(!stadt&&bild.kamera){
  };
  if(!bild.software&&!navigator.connection?.saveData)setTimeout(()=>{if(!schalter.hasAttribute('aria-pressed'))skyline(true)},1200);
  else skyline(false);
+ let fortsetzen=false;
+ umgebung=insel=>{
+  if(insel&&!schalter.hidden){
+   fortsetzen=hintergrund.isConnected;
+   skyline(false);schalter.hidden=true;
+  }else if(!insel&&schalter.hidden){
+   schalter.hidden=false;if(fortsetzen)skyline(true);
+  }
+ };
  schalter.onclick=()=>skyline(!hintergrund.isConnected);
 }
 const team=parent!==window&&new URLSearchParams(location.search).get('duo')==='1';
@@ -81,7 +99,7 @@ let aktiv=false,raum,platz=-1,folge=0,wartet=false,verbunden=true,standzeit=0,le
 const bahn=()=>bahnen[stand.nr],dran=()=>stand.balls[stand.wer],ende=()=>stand.balls.every(p=>p.aus);
 const meins=()=>aktiv&&!ende()&&!ball&&!wartet&&verbunden&&(!raum||platz===stand.wer)&&!dran().aus;
 const summe=i=>punkte.reduce((n,row)=>n+row[i],0);
-const tipps=['Ball hochziehen und loslassen.','Gerade in den Ring mit mindestens 50 % Kraft.','Über den Graben und durchs Burgtor.','Spiele die Hangneigung mit ein.','Über die äussere Bande um das Wasser.','Spiele schräg an der Sperre vorbei.','Plane zwei Bandenschläge ein.','Bergauf braucht der Ball mehr Schwung.','Erst durch den Ring, dann durchs Tor.','Ball hochziehen und loslassen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
+const tipps=['Nach unten ziehen und loslassen.','Gerade in den Ring mit mindestens 50 % Kraft.','Über den Graben und durchs Burgtor.','Spiele die Hangneigung mit ein.','Über die äussere Bande um das Wasser.','Spiele schräg an der Sperre vorbei.','Plane zwei Bandenschläge ein.','Bergauf braucht der Ball mehr Schwung.','Erst durch den Ring, dann durchs Tor.','Nach unten ziehen und loslassen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
 function text(t){const e=document.createElement('p');e.textContent=t;return e}
 function knopf(t,fn,gold=false){
  const b=document.createElement('button');b.textContent=t;if(gold)b.className='gold';
@@ -94,22 +112,27 @@ function zeige(t,...inhalt){
 function zurueck(){
  if(team){parent.postMessage('mini-back',location.origin);return}
  bahnen=tour;
- $('sicht').hidden=true;klangbild?.roll(0);
+ kameraMenue(false);$('kamera').hidden=true;klangbild?.roll(0);
  aktiv=false;stand=neu(0,1);ball=null;aim=[0,55,0];spur=[];funken=[];folge++;
  $('spiel').className='start';$('runde').hidden=$('bahn').hidden=true;$('start').hidden=$('logos').hidden=false;
  if(lies(best))$('rekord').textContent='Dein Rekord · '+lies(best)+' Schläge';
  bauen();
 }
 function hilfe(){
- zeige('Der perfekte Schlag',text('Zieh auf der Bahn entgegen der Schlagrichtung und lass los. Weiter ziehen gibt mehr Kraft. Zurück zum Startpunkt des Zugs bricht ab. Die Punkte zeigen die Flugbahn.'),
- text('Stadt zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
- text('Zieh den weißen Ball unten nach oben, um mit fester Richtung zu schlagen. Zurückziehen bricht ab. Loslassen schlägt. Die Pfeile drehen um ein halbes Grad. Drall biegt den Lauf nach links oder rechts. Am Computer gehen auch die Pfeiltasten und die Leertaste.'),
+ zeige('Der perfekte Schlag',text('Wische auf der Bahn nach links oder rechts. Hebe den Finger zum Festlegen der Richtung. Ziehe dann von der Bildschirmmitte nach unten. Loslassen schlägt, zurück zum Startpunkt bricht ab.'),
+ text('Die Übersicht zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
+ text('Die Farbe am Ball zeigt die Kraft. Drall krümmt den Lauf. Mit der Tastatur zielst und dosierst du mit den Pfeiltasten und schlägst mit der Leertaste.'),
  text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach acht Schlägen endet die Bahn für dich.'),
- text(parallel()?'Im Gipfelcup spielt ihr gleichzeitig. Nach drei Bahnen gewinnt die kleinste Summe.':'Spielt reihum. Eure Bälle können sich nicht blockieren. Am Ende gewinnt die kleinste Summe.'),
+ text(parallel()?'Ihr spielt gleichzeitig. Am Ende gewinnt die kleinste Summe.':'Spielt reihum. Eure Bälle können sich nicht blockieren. Am Ende gewinnt die kleinste Summe.'),
  knopf('Verstanden',()=>{},true));
 }
 $('hilfe').onclick=()=>$('optionen').showModal();
 $('regeln').onclick=()=>{$('optionen').close();hilfe()};
+$('insel').onclick=()=>zeige('Tropen',text('Neun Bahnen vom Korallenbogen bis zur Sonnenfinsternis. Online spielt ihr gleichzeitig.'),
+ knopf('Allein starten',()=>start([name],tropen),true),knopf('Online einladen',()=>{
+  if(!eingebettet)try{sessionStorage.setItem('alpengolf.insel',String(Date.now()))}catch{}
+  $('online').click()
+ }),...[2,3,4].map(n=>knopf(n+' am Gerät',()=>start(Array.from({length:n},(_,i)=>i?'Spieler '+(i+1):name),tropen))),knopf('Zurück',()=>{}));
 $('kurz').onclick=()=>zeige('Gipfelcup',text('Drei Bahnen, die wenigsten Schläge gewinnen. Online startet der Gastgeber den Cup vor dem ersten Schlag. Beide spielen gleichzeitig.'),
  knopf('Allein starten',()=>start([name],gipfel),true),knopf('Online einladen',()=>$('online').click()),
  ...[2,3,4].map(n=>knopf(n+' am Gerät',()=>start(Array.from({length:n},(_,i)=>i?'Spieler '+(i+1):name),gipfel))),knopf('Zurück',()=>{}));
@@ -154,7 +177,7 @@ function bahnpreis(){
   if(j<anzahl)stern.className='verdient';
   sterne.append(stern);
  }
- const key=best+(bahnen===gipfel?'.cup.':'.bahn.')+b.nr,alt=Number(lies(key))||Infinity;
+ const key=best+(bahnen===tropen?'.insel.':bahnen===gipfel?'.cup.':'.bahn.')+b.nr,alt=Number(lies(key))||Infinity;
  if(p.loch&&p.zahl<alt)merke(key,String(p.zahl));
  const rekord=p.loch&&p.zahl<alt&&Number.isFinite(alt);
  const ziel=anzahl===3?(p.zahl===1?'Hole-in-one!':'Unter Par!'):anzahl===2?'Unter Par für 3 Sterne':anzahl===1?'Par für 2 Sterne':'Einlochen für 1 Stern';
@@ -170,7 +193,7 @@ function ergebnis(){
   titel=namen.length===1?'Tour geschafft':sieger.length===1?sieger[0]+' gewinnt!':'Gleichstand!';
   const diff=min-bahnen.reduce((n,b)=>n+b.par,0);
   teil.push(text(min+' Schläge · '+(diff?Math.abs(diff)+(diff<0?' unter':' über')+' Par':'Genau Par')));
-  const rekord=bahnen===gipfel?best+'.cup':best;
+  const rekord=bahnen===tropen?best+'.insel':bahnen===gipfel?best+'.cup':best;
   if(total[raum?platz:0]<Number(lies(rekord)||Infinity))merke(rekord,String(total[raum?platz:0]));
  }
  if(!raum||platz===0)teil.push(knopf(fertig?'Noch eine Tour':'Weiter · '+bahnen[stand.nr+1].name,()=>{
@@ -189,7 +212,7 @@ fenster.oncancel=e=>{if(aktiv&&ende())e.preventDefault()};
 function start(liste,kurs=tour){
  bahnen=kurs;
  namen=liste;punkte=[];aktiv=true;folge++;fenster.close();
- $('sicht').hidden=!bild.kamera;
+ kameraMenue(false);$('kamera').hidden=!bild.kamera;
  $('spiel').className='aktiv';$('runde').hidden=$('bahn').hidden=false;$('start').hidden=$('logos').hidden=true;
  naechste(0);
 }
@@ -198,7 +221,7 @@ function naechste(nr){
  stand=neu(nr,namen.length);if(parallel())stand.wer=platz;folge++;ball=null;wartet=false;spur=[];funken=[];fenster.close();$('info').hidden=true;aufzug=0;
  bauen();richten();hud();
 }
-function bauen(){bild.bauen(bahn());linie()}
+function bauen(){umgebung(!!bahn().tropen);bild.bauen(bahn());linie()}
 function richten(){
  const [x,z]=dran().pos,[a,c]=bahn().ziel;
  aim=[Math.atan2(a-x,z-c),Math.max(9,Math.round(15*Math.sqrt(Math.hypot(a-x,c-z)))),0];linie();
@@ -206,8 +229,7 @@ function richten(){
 let vorschauNeu=true;
 function linie(){
  klangbild?.spannen(ton&&aufzug?aim[1]:0);
- $('los').style.setProperty('--grad',(aufzug||tasten?aim[1]:0)*2.7+'deg');
- $('los').lastElementChild.textContent=ball?'Rollt …':aufzug||tasten?aim[1]+' %':meins()?'Ziehen':'Warten';
+ $('los').textContent=ball?'Ball unterwegs …':aufzug||tasten?aim[1]+' % · '+(aufzug?'Loslassen':'Leertaste'):meins()?(finger?.modus==='ziel'?'Zielen · Finger heben':'↔ Zielen · ↓ Aufziehen'):'Warten …';
  $('zugbild').style.setProperty('--grad',aim[1]*2.7+'deg');
  $('zugbild').lastElementChild.textContent=aim[1]+' %';
  $('spin').textContent=['↶ Links','Drall','Rechts ↷'][aim[2]+1];
@@ -215,7 +237,7 @@ function linie(){
 }
 function hud(){
  const b=bahn();
- $('bahn').firstElementChild.textContent=(b.cup?'CUP ':'BAHN ')+(b.nr+1)+'/'+bahnen.length+' · PAR '+b.par;
+ $('bahn').firstElementChild.textContent=(b.tropen?'INSEL ':b.cup?'CUP ':'BAHN ')+(b.nr+1)+'/'+bahnen.length+' · PAR '+b.par;
  $('bahn').lastElementChild.textContent=b.name;
  $('punkte').replaceChildren(...namen.map((n,i)=>{
   const e=document.createElement('span'),f=document.createElement('i');f.textContent='●';f.style.color=farben[i];
@@ -227,10 +249,10 @@ function hud(){
  const gesamt=zwischenstand(spieler);
  $('karte').textContent=parallel()?gesamt+' : '+zwischenstand(1-platz)+' · Punkte':'Σ '+gesamt+' · Wertung';
  $('karte').setAttribute('aria-label','Wertung öffnen, '+namen[spieler]+' gesamt '+gesamt);
- const wahl=raum&&platz===0&&!b.cup&&!stand.nr&&!ball&&!dran().zahl;
- $('duocup').hidden=!wahl;$('duocup').disabled=!verbunden;$('tipp').hidden=!!wahl;
+ const wahl=raum&&platz===0&&!parallel()&&!stand.nr&&!ball&&!dran().zahl;
+ $('kurse').hidden=!wahl;$('duotropen').disabled=$('duocup').disabled=!verbunden;$('tipp').hidden=!!wahl;
  $('zug').textContent=parallel()&&dran().aus&&verbunden&&!ende()?(dran().loch?'Im Ziel':'Limit erreicht'):!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
- $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
+ $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':b.tropen?['Rechts außen um die Sperre.','Links vorbei, dann über die Bande.','Mit Schwung über die Lagune.','In Etappen durch die Kurven.','Der linke Tunnel kürzt ab.','Schwung für den Gipfel sparen.','Gerade durch den Looping.','Links springen, rechts vorbei.','Rechts liegt das erste Portal.'][b.nr]:b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
  $('steuerung').disabled=!meins();tasten=false;linie();
 }
 function effekt(x,z,art){
@@ -309,47 +331,52 @@ function puls(ms){
  if(!spar&&navigator.userActivation?.hasBeenActive)try{navigator.vibrate?.(ms)}catch{}
 }
 let finger=null;
+// Seitwärts wischen stellt die Richtung ein, Abwärtsziehen hält sie fest.
+// Ein abgebrochener Zug übernimmt weder den Schlag noch eine Richtungsänderung.
 function zielen(e){
  if(!finger||finger.id!==e.pointerId||!meins())return;
- const fest=finger.fest,dx=finger.x-e.clientX,dz=e.clientY-finger.y;
- const d=fest?-dz:Math.hypot(dx,dz);
- const max=fest?Math.min(235,innerHeight*.42):Math.min(165,innerHeight*.225,innerWidth*.39);
- aufzug=d<12?0:1;
- if(!aufzug){aim=finger.alt.slice();anpassen();return}
- const ziel=fest?finger.alt[0]:Math.atan2(dx,dz)+(bild.ego?finger.alt[0]:0);
- // Längerer Weg für kurze Putts bei festgehaltener Richtung.
- const anteil=Math.min(1,(d-11)/(max-11));
- // Die eingeschlagene Richtung lässt sich mit kleinen seitlichen Bewegungen fein korrigieren.
- const delta=Math.atan2(Math.sin(ziel-aim[0]),Math.cos(ziel-aim[0]));
- const winkel=fest||!finger.aktiv||d<=60?ziel:Math.abs(delta)<.002?aim[0]:aim[0]+delta*.75;
- aim=[Math.atan2(Math.sin(winkel),Math.cos(winkel)),Math.max(1,Math.round(100*(fest?anteil**1.35:anteil))),aim[2]];
- if(!finger.aktiv){klang('zug');finger.aktiv=true}
+ const f=finger,dx=e.clientX-f.x,dy=e.clientY-f.y;
+ if(!f.modus){
+  if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy))f.modus='ziel';
+  else if(dy>13)f.modus='kraft';
+  else return;
+ }
+ if(f.modus==='ziel'){
+  // Kleine Korrekturen bleiben präzise, eine lange Geste dreht bis über 180°.
+  const s=dx/f.breite,w=f.alt[0]+s*(1.22+4.5*Math.abs(s));
+  aim=[Math.atan2(Math.sin(w),Math.cos(w)),f.alt[1],f.alt[2]];
+  anpassen();return;
+ }
+ aufzug=dy>13?1:0;
+ if(!aufzug){aim=f.alt.slice();anpassen();return}
+ const zug=Math.min(1,(dy-13)/f.laenge);
+ aim=[f.alt[0],Math.max(1,Math.round(100*zug**1.28)),f.alt[2]];
+ if(!f.aktiv){klang('zug');f.aktiv=true}
  const raster=Math.floor(aim[1]/25);
- if(!spar&&raster>0&&raster!==finger.raster&&e.pointerType==='touch')puls(raster===4?10:4);
- finger.raster=raster;
- anpassen();
+ if(raster>0&&raster!==f.raster&&e.pointerType==='touch')puls(raster===4?10:4);
+ f.raster=raster;anpassen();
 }
 function abbrechen(){
  if(finger&&meins())aim=finger.alt;
  aufzug=0;finger=null;$('zugbild').hidden=true;anpassen(true);
 }
-for(const flaeche of [$('feld'),$('los')]){
- flaeche.onpointerdown=e=>{
-  if(!meins()||finger||e.button!==0)return;
-  tasten=false;
-  flaeche.setPointerCapture(e.pointerId);
-  finger={x:e.clientX,y:e.clientY,id:e.pointerId,alt:aim.slice(),fest:flaeche===$('los')};
- };
- flaeche.onpointermove=zielen;
- flaeche.onpointerup=e=>{
-  if(!finger||finger.id!==e.pointerId)return;
-  zielen(e);
-  if(!aufzug||!meins())return abbrechen();
-  finger=null;$('zugbild').hidden=true;aufzug=0;anpassen(true);abschlag();
- };
- flaeche.onpointercancel=flaeche.onlostpointercapture=e=>{if(finger?.id===e.pointerId)abbrechen()};
-}
-$('los').oncontextmenu=e=>e.preventDefault();
+const flaeche=$('feld');
+flaeche.onpointerdown=e=>{
+ if(!meins()||finger||e.button!==0)return;
+ tasten=false;flaeche.setPointerCapture(e.pointerId);
+ finger={x:e.clientX,y:e.clientY,id:e.pointerId,alt:aim.slice(),breite:Math.min(470,flaeche.clientWidth),
+  laenge:Math.max(48,Math.min(196,innerHeight*.25,innerHeight-e.clientY-30))};
+};
+flaeche.onpointermove=zielen;
+flaeche.onpointerup=e=>{
+ if(!finger||finger.id!==e.pointerId)return;
+ zielen(e);
+ if(finger.modus==='ziel'&&meins()){finger=null;anpassen(true);return}
+ if(!aufzug||!meins())return abbrechen();
+ finger=null;$('zugbild').hidden=true;aufzug=0;anpassen(true);abschlag();
+};
+flaeche.onpointercancel=flaeche.onlostpointercapture=e=>{if(finger?.id===e.pointerId)abbrechen()};
+flaeche.oncontextmenu=e=>e.preventDefault();
 function unterbrechen(){
  klangbild?.roll(0);
  if(finger)abbrechen();
@@ -372,7 +399,7 @@ function anpassen(sofort=false){
  linie();if(raum&&!parallel()&&(sofort||performance.now()-sendezeit>110)){sendezeit=performance.now();raum.sendFast({art:'ziel',folge,a:aim,zug:aufzug})}
 }
 function fein(dir){if(meins()){aim[0]+=dir*Math.PI/360;anpassen(true)}}
-$('links').onclick=()=>fein(-1);$('rechts').onclick=()=>fein(1);
+
 $('spin').onclick=()=>{if(meins()){aim[2]=aim[2]===1?-1:aim[2]+1;anpassen(true);klang('klick')}};
 function abschlag(){
  if(!meins())return;
@@ -384,9 +411,9 @@ function abschlag(){
 function starten(a){
  raum?.send({art:'los',folge,a});rollen(a);
 }
-$('los').onclick=e=>{if(!e.detail&&!finger)abschlag()};
+
 addEventListener('keydown',e=>{
- if(finger||!meins()||fenster.open||$('optionen').open||(e.target!==$('los')&&e.target.matches('input,button,a')))return;
+ if(finger||!meins()||fenster.open||$('optionen').open||e.target.matches('input,button,a'))return;
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))return;
  e.preventDefault();freigeben();
  if(e.key===' ')abschlag();
@@ -396,15 +423,16 @@ addEventListener('keydown',e=>{
 // Jeder spielt seinen eigenen Ball. Die kurze Schlagliste erlaubt nach
 // Unterbrechungen eine deterministische Wiederholung ohne Positionsdaten.
 let protokoll=[[],[]],gegner=null,abgespielt=0,letzterAbgleich=0;
-function parallel(){return !!raum&&bahnen===gipfel}
-function cupStart(){
+function parallel(){return !!raum&&bahnen!==tour}
+function cupStart(kurs){
  if(!raum||!verbunden||platz!==0||ball||stand.nr||dran().zahl||parallel())return;
- unterbrechen();start(namen,gipfel);sync();
+ unterbrechen();start(namen,kurs);sync();
 }
-$('duocup').onclick=cupStart;
+$('duocup').onclick=()=>cupStart(gipfel);
+$('duotropen').onclick=()=>cupStart(tropen);
 function cupSenden(){
  if(!parallel())return;
- const paket={art:'cup',nr:stand.nr,zuege:protokoll[platz]};
+ const paket={art:'cup',insel:bahnen===tropen,nr:stand.nr,zuege:protokoll[platz]};
  if(platz===0){
   paket.bisher=punkte.slice(0,stand.nr);
   paket.gast=protokoll[1];
@@ -413,12 +441,14 @@ function cupSenden(){
 }
 function gueltig(liste){return Array.isArray(liste)&&liste.length<=limit&&liste.every(passt)}
 function cupEmpfang(m){
- if(!gipfel[m.nr]||!Number.isInteger(m.nr)||!gueltig(m.zuege))return;
+ const kurs=m.insel?tropen:gipfel;
+ if(parallel()&&kurs!==bahnen)return;
+ if(!kurs[m.nr]||!Number.isInteger(m.nr)||!gueltig(m.zuege))return;
  if(platz===1){
   if(!gueltig(m.gast)||!Array.isArray(m.bisher)||m.bisher.length!==m.nr||
     !m.bisher.every(row=>Array.isArray(row)&&row.length===2&&row.every(v=>Number.isInteger(v)&&v>=1&&v<=limit)))return;
   if(!parallel()||m.nr>stand.nr){
-   unterbrechen();bahnen=gipfel;punkte=m.bisher;naechste(m.nr);
+   unterbrechen();bahnen=kurs;punkte=m.bisher;naechste(m.nr);
   }
   // Nach einem Neustart des Gastfensters eigene bereits gespielte Schläge nachholen.
   if(m.nr===stand.nr&&m.gast.length>protokoll[1].length&&!ball){
@@ -489,6 +519,10 @@ window.KoopStart=s=>{
   if(m.art==='wunsch'&&platz===0&&stand.wer===1)starten(m.a);
   if(m.art==='los'&&platz===1)rollen(m.a);
  });
+ if(platz===0)try{
+  const zeit=Number(sessionStorage.getItem('alpengolf.insel'));sessionStorage.removeItem('alpengolf.insel');
+  if(zeit>0&&Date.now()-zeit<600000)cupStart(tropen);
+ }catch{}
  function auffrischen(){if(parallel())cupSenden();else if(platz===0)sync();else s.send({art:'holen'})}
  // Auch bei verlorener Bestätigung den autoritativen Stand nachfordern.
  setInterval(()=>{if(verbunden&&wartet)auffrischen()},3500);

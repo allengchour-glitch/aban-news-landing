@@ -1,6 +1,7 @@
-import {bewohner,siedlung} from './siedlung.mjs?v=3';
-import {hoehe,schlag,tick} from './physik.mjs?v=3';
-import {farben} from './bild.mjs?v=3';
+import {inselwelt} from "./tropen.mjs?v=1";
+import {bewohner,siedlung} from './siedlung.mjs?v=4';
+import {hoehe,schlag,tick} from './physik.mjs?v=4';
+import {farben} from './bild.mjs?v=4';
 const pi=Math.PI;
 export function platz(feld){
  const T=window.THREE;
@@ -40,7 +41,8 @@ export function platz(feld){
  const werkzeug={halm,T,gruppe,box,stange,schatten,oval,mesh,zyl,quader};
  const spieler=bewohner(werkzeug,welt,0,true);
  const {wurzel:figur,rumpf:koerper,kopf,arm}=spieler;
- const leben=siedlung(werkzeug);
+ const kiesel=new T.SphereGeometry(1,9,6);
+ const leben=siedlung(werkzeug),insel=inselwelt({...werkzeug,oval:(p,c,...a)=>mesh(p,kiesel,c,...a)},welt);
  const ansichten=['stadt','person','ego'];
  let sicht='stadt';
  const marke=mesh(welt,new T.RingGeometry(.29,.326,48),schirm,0,.023,0);
@@ -123,11 +125,22 @@ export function platz(feld){
  let b,letzteZeit,folgen=true,rotor=false;
  // Viele wiederkehrende Teile werden mit einem einzigen Zeichenaufruf pro Material gezeichnet.
  const farbig=new T.MeshPhongMaterial({shininess:19,specular:0x18171c});
+ // Hohe Kulissen auf der Kameraseite dürfen die Kugel nicht verdecken.
+ const schnitt={value:0};
+ farbig.onBeforeCompile=shader=>{
+  shader.uniforms.freieSicht=schnitt;
+  shader.vertexShader='uniform float freieSicht;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   #ifdef USE_INSTANCING
+    vec3 mitte=(modelViewMatrix*instanceMatrix[3]).xyz;
+    if(freieSicht>0. && -mitte.z<freieSicht && instanceMatrix[3].y>.38)gl_Position=vec4(2.,2.,2.,1.);
+   #endif`);
+ };
  function buendeln(){
   brett.updateMatrixWorld(true);
   const alle=new Map();
   brett.traverse(m=>{
-   if(!m.isMesh||m.material.transparent||!m.material.isMeshPhongMaterial||![quader,rohr,rund,halm].includes(m.geometry))return;
+   if(!m.isMesh||m.material.transparent||!m.material.isMeshPhongMaterial||![quader,rohr,rund,halm,kiesel].includes(m.geometry))return;
    const k=m.geometry.id;
    if(!alle.has(k))alle.set(k,[]);
    alle.get(k).push(m);
@@ -200,8 +213,9 @@ export function platz(feld){
   fahnenzahl.fillText(b.nr+1,65,64);nummer.needsUpdate=true;
   brett.children.forEach(m=>{if(m.isInstancedMesh)m.dispose()});brett.clear();rad.clear();rotor=false;
   neu.splice(0).forEach(g=>g.dispose());
-  licht.color.set(b.cup?['#fff1d3','#dbfbff','#ffd6e7'][b.nr]:'#ffedd1');
-  gruen.color.set(b.cup?['#c3ffe2','#ade6ff','#b8cafa'][b.nr]:'#ffffff');
+  licht.color.set(b.tropen?['#fff1cd','#fcdfac','#cbeffe','#f3e4ac','#bbd8ff','#ffaa69','#ffe8bd','#ffbc90','#c5adff'][b.nr]:b.cup?['#fff1d3','#dbfbff','#ffd6e7'][b.nr]:'#ffedd1');
+  const farbton=insel.bauen(brett,b);
+  gruen.color.set(farbton?farbton:b.cup?['#c3ffe2','#ade6ff','#b8cafa'][b.nr]:'#ffffff');
   if(b.cup)gipfelwelt(b.nr);
   boden(b);for(const w of b.rand)bande(...w);
   const [x,z]=b.ziel;fahne.position.set(x,hoehe(b,x,z)+.013,z);
@@ -324,11 +338,13 @@ export function platz(feld){
   const fov=ego?73:53;
   if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
   rad.visible=true;
+  schnitt.value=0;
   if(modus==='stadt'){
-   const abstand=Math.max(18.5,9.42/breite);
-   cam.position.set(0,abstand*.785,abstand*.621+1.15);
-   cam.lookAt(0,0,1.15);
+   const abstand=Math.max(b.tropen?19.3:18.5,9.42/breite),mitte=b.tropen?.44:1.15;
+   cam.position.set(0,abstand*.785,abstand*.621+mitte);
+   cam.lookAt(0,0,mitte);
   }else if(ego){
+   schnitt.value=1.06;
    const a=aim[0],c=Math.cos(a),s=Math.sin(a),h=hoehe(b,x,z);
    cam.position.set(x-.66*c-1.08*s,h+1.61,z-.66*s+1.08*c);
    cam.lookAt(x+.90*s+.092*c,h,z-.90*c+.092*s);
@@ -336,14 +352,17 @@ export function platz(feld){
    const weit=Math.max(1,Math.min(1.8,.56/breite));
    const f=ball?Math.min(1,Math.max(0,zeit*2.2)):0;
    const sprung=Math.min(2,Math.max(0,ball?.y||0));
-   cam.position.set(cx*.95,(4.25+.85*f-.94*naehe)*weit+hoehe(b,cx,cz)+sprung*.57,cz+(5.08-1.24*naehe)*weit);
-   cam.rotation.set(-.507-.109*f-.102*naehe,0,0);
+   const winkel=start?0:aim[0],h=(4.25+.85*f-.94*naehe)*weit+sprung*.57;
+   const dist=(5.08-1.24*naehe)*weit;
+   cam.position.set(cx-Math.sin(winkel)*dist,h+hoehe(b,cx,cz),cz+Math.cos(winkel)*dist);
+   cam.rotation.set((b.tropen?-.449:-.507)-.109*f-.102*naehe,-winkel,0,'YXZ');
+   if(!start)schnitt.value=Math.hypot(h,dist)-1.27;
    rad.visible=!rotor||vz>rad.position.z-.46;
    if(rotor&&vz<rad.position.z-.46&&vz>rad.position.z-3.1){
     cam.position.y+=1.9;cam.rotation.x-=.21;
    }
   }
-  leben(t,b);
+  leben(t,b);insel.zeit(t);
   kopf.visible=!ego;
   for(const bein of spieler.schritte)bein.visible=!ego;
   koerper.children.forEach(o=>{if(o!==arm&&o!==kopf)o.visible=!ego});
