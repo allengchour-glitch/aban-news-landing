@@ -58,3 +58,8 @@ Die heutige Meta behauptet pauschal «rutschfeste Sohle für Damen und Herren» 
 12 Produkte richtig benannt und beschrieben: Gamaschen, Veloschuhe, zwei Sandalen, Mules und ein Slip-on-Sneaker aus «Wanderschuhe» in die passende Kategorie; 626200 ist ein Damenmodell (Grössen 36–40, stand unter Herren); «FiveFingers» (fremde Marke) entfernt.
 Drei Hauptbilder: Rückansicht oder Collage durch Seitenansicht ersetzt. Titel, Text und Meta der Kollektion bleiben bis 29.12. gesperrt.
 Offen: 15454046552449 (Farbliste mit Grössen vermischt, «Meirot»), 15495087915393 (Slogan einer Marke auf den Socken im Bild).
+
+## Nachtrag 29.12.2026 09:35 UTC: Texte live
+- Endmessung des Kollektionstext-Versuchs liegt vor (KOLLEKTIONSTEXTE-1207.md §7), darum `text_ab_2912.py --scharf`: Suchtitel, Beschreibung, Kopftext und vier Fragen auf Deutsch und Französisch, zurückgelesen und öffentlich gesehen.
+- Die Ratgeberseite `wanderziele-schweiz-2026` ist seit dem 28.12. zurückgezogen (301 auf den Trekkingrucksack-Artikel), der Link dort war also unsichtbar. Er steht jetzt in den Artikeln «Wanderschuhe richtig wählen» (samt Herren- und Damen-Kollektion) und «Outdoor-Ausrüstung für Wanderungen» (`artikel_links_2912.py`, Rückweg `--zurueck`).
+- Nachmessung mit der Seite-1-Runde am 08.01.2027.

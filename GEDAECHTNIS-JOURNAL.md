@@ -17,6 +17,7 @@
 - **Offen:** FR/IT-Titel bei Google tragen noch «| LuxeStyle» (Übersetzungen von meta_title).
 - **Stand 09:32 UTC:** 465 von 465 live ohne Zusatz zurückgelesen, `impressionen=ja` gesetzt, der Tageslauf geht mit Neuem weiter (heute bis 3'000).
 - **Wiedervorlagen 29.12.:** Musikvergleich TikTok noch ohne Ergebnis (eigene Musik n=18 Ø 2.02 s, Trendton n=13 Ø 2.32 s; nötig je 30, neuer Termin 10.01.). Warenkorb-Mail XEGbTB seit 15.12.: 0 Empfänger, 0 Rückläufer. Das ist KEIN Defekt: In Shopify gab es seither nur drei abgebrochene Kassen, alle Testroboter, die der Filter ausschliesst; die Vorlage trägt seit dem 27.12. «5–20 Werktage». BAZL: nur die Autoantwort vom 19.12., neuer Termin 05.01.
+- **Wanderschuhe-Kollektion:** Kopftext, Suchtexte und vier Fragen live (DE + FR). Das am 22.12. vorbereitete Skript setzte den Ratgeber-Link auf eine Seite, die am 28.12. zurückgezogen worden war → Link in zwei Artikel gelegt. Lehre: Ein Skript, das Tage auf seinen Termin wartet, prüft vor dem Schreiben, ob sein Ziel noch veröffentlicht ist (`isPublished`), nicht nur, ob es existiert.
 - Mails: Agentur-Werbung (Zoho) und fünf Hinweise (Gmail: Auszahlung, Pinterest, DSers-Abo, #1073, Ahrefs abannews) abgelegt. HubSpot schliesst das unbenutzte Gratis-Konto «Aban» heute, falls niemand sich anmeldet; der Shop nutzt es nicht.
 
 ## 29.12.2026 🧶 «Daunenjacke» ohne Daunen, «Baumwollmantel» ohne Baumwolle · 📏 «Länge 40 cm» · 📦 neue Artikel täglich zu ChatGPT
