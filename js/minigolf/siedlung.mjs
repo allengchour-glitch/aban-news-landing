@@ -97,17 +97,6 @@ export function siedlung(werkzeug){
  const {T,gruppe,mesh}=werkzeug;
  const fels=new T.DodecahedronGeometry(1),laub=new T.IcosahedronGeometry(1,0);
  const pal=['#758541','#858f43','#526d39','#9fa247','#485d2c','#955b35','#645743','#b5a28b','#899093','#e9ab5b','#f4dfa6','#ac5631'];
- // Ein gemeinsamer Zeichenaufruf pro beweglichem Körperteil statt eines pro Würfel.
- function zusammenfassen(teil){
-  const wuerfel=teil.children.filter(m=>m.geometry===werkzeug.quader);
-  if(wuerfel.length<2)return;
-  const gruppe=new T.InstancedMesh(werkzeug.quader,stoff,wuerfel.length);
-  wuerfel.forEach((m,i)=>{
-   m.updateMatrix();gruppe.setMatrixAt(i,m.matrix);gruppe.setColorAt(i,m.material.color);
-   teil.remove(m);
-  });
-  gruppe.castShadow=true;teil.add(gruppe);
- }
  const g=gruppe(),feuer=gruppe(g,2.1,.01,-8.22),leute=[];
  const zufall=(()=>{let seed=416;return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)})();
  const stoff=new T.MeshLambertMaterial();
@@ -202,19 +191,29 @@ export function siedlung(werkzeug){
  }
  for(let j=0;j<4;j++){
   const mensch=bewohner(werkzeug,g,j);
-  for(const teil of [mensch.kopf,mensch.rumpf,...mensch.schritte,...mensch.haende])zusammenfassen(teil);
+
   mensch.wurzel.scale.setScalar(.73);leute.push(mensch);
  }
- let thema;
+ // Alle Bewohner teilen sich einen Würfelsatz. Die Gelenke bleiben beweglich.
+ const teile=[];
+ for(const {wurzel} of leute)wurzel.traverse(m=>{
+  if(m.geometry===werkzeug.quader){teile.push(m);m.visible=false}
+ });
+ const menge=new T.InstancedMesh(werkzeug.quader,stoff,teile.length);
+ teile.forEach((m,i)=>menge.setColorAt(i,m.material.color));
+ menge.frustumCulled=false;menge.castShadow=true;g.add(menge);
+ let thema,naechsteBewegung=0;
  return function leben(t,platz){
   g.visible=!platz.tropen&&!platz.titel;if(!g.visible)return;
   const n=platz.cup?platz.nr:-1;
   if(n!==thema){
-   thema=n;feuer.visible=n<1;
+   thema=n;naechsteBewegung=0;feuer.visible=n<1;
    for(const [inst,frei,gesamt] of bauten)inst.count=n<1?gesamt:frei;
    flur.material.color.set(n===1?'#b5eeff':n===2?'#7168be':'#ffffff');
    stoff.color.set(n===1?'#a6ddff':n===2?'#8e80bd':'#ffffff');
   }
+  if(t<naechsteBewegung)return;
+  naechsteBewegung=t+33;
   const u=t*.001;
   feuer.scale.y=1+.15*Math.sin(14*u)+.08*Math.cos(31*u);
   leute.forEach(({wurzel,kopf,schritte,haende},i)=>{
@@ -227,5 +226,8 @@ export function siedlung(werkzeug){
    schritte[0].rotation.z=schritt;schritte[1].rotation.z=-schritt;
    haende[0].rotation.z=-schritt;haende[1].rotation.z=schritt;
   });
+  for(const {wurzel} of leute)wurzel.updateMatrixWorld(true);
+  teile.forEach((m,i)=>menge.setMatrixAt(i,m.matrixWorld));
+  menge.instanceMatrix.needsUpdate=true;
  };
 }
