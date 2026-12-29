@@ -1,6 +1,7 @@
 import {panorama} from "./panorama.mjs?v=1";
 import {inselwelt} from "./tropen.mjs?v=1";
-import {bewohner,siedlung} from './siedlung.mjs?v=5';
+import {golfer,golfbaelle} from './golfer.mjs?v=1';
+import {siedlung} from './siedlung.mjs?v=5';
 import {hoehe,schlag,tick} from './physik.mjs?v=5';
 import {farben} from './bild.mjs?v=5';
 const pi=Math.PI;
@@ -40,7 +41,7 @@ export function platz(feld){
  // Vier Flächen pro Grashalm, auch aus Bodennähe beidseitig sichtbar.
  const halm=new T.TetrahedronGeometry(.87);
  const werkzeug={halm,T,gruppe,box,stange,schatten,oval,mesh,zyl,quader};
- const spieler=bewohner(werkzeug,welt,0,true);
+ const spieler=golfer(werkzeug,welt);
  const {wurzel:figur,rumpf:koerper,kopf,arm}=spieler;
  const kiesel=new T.SphereGeometry(1,9,6);
  const kulisse={...werkzeug,oval:(p,c,...a)=>mesh(p,kiesel,c,...a)};
@@ -49,7 +50,7 @@ export function platz(feld){
  let sicht='stadt';
  const marke=mesh(welt,new T.RingGeometry(.29,.326,48),schirm,0,.023,0);
  marke.rotation.x=-pi/2;
- const kugeln=farben.map(c=>oval(welt,c,0,0,0,.175,.175,.175));
+ const kugeln=golfbaelle(werkzeug,welt,farben),achse=new T.Vector3();
  // Der Halbschatten öffnet sich mit der Flughöhe. Eine Textur für alle Bahnen.
  const kontakt=document.createElement('canvas');kontakt.width=kontakt.height=64;
  const pinsel=kontakt.getContext('2d'),verlauf=pinsel.createRadialGradient(32,32,0,32,32,32);
@@ -383,8 +384,9 @@ export function platz(feld){
   const swing=ball?(zeit<0?Math.min(1,-zeit/.135):-Math.sin(Math.min(1,zeit/.55)*pi)):zug;
   arm.rotation.x=-swing*(.26+kraft*.81);
   koerper.rotation.y=swing*kraft*.16;
-  kopf.rotation.z=-.22+Math.sin(t*.003)*.024;
-  kopf.rotation.y=(start?-.86:-.23)+.08*Math.sin(t*.002);
+  kopf.rotation.x=start?-.45:0;
+  kopf.rotation.z=(start?.12:-.22)+Math.sin(t*.003)*.024;
+  kopf.rotation.y=(start?-1.21:-.23)+.08*Math.sin(t*.002);
   if(!ball&&effekte.some(k=>k.art==='loch'))ruhe=jetzt;
   if(!ball&&jetzt-ruhe<600)figur.position.y+=.17*Math.sin((jetzt-ruhe)*pi/600);
   for(let j=0;j<4;j++){
@@ -392,6 +394,8 @@ export function platz(feld){
    if(!k.visible)continue;
    const [a,c]=s.pos;
    if(j!==i&&Math.hypot(a-vx,c-vz)<.39)k.visible=false;
+   const dx=vx-k.position.x,dz=vz-k.position.z,weg=Math.hypot(dx,dz);
+   if(j===i&&ball&&weg>0&&weg<1)k.rotateOnWorldAxis(achse.set(dz,0,-dx).normalize(),weg/.175);
    if(j===i)k.position.set(vx,hoehe(b,vx,vz)+.175+(ball?.y||0),vz);
    else k.position.set(a,hoehe(b,a,c)+.175+(s.h||0),c);
   }
