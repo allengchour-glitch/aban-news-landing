@@ -1,4 +1,4 @@
-import { wege } from "./kulisse.mjs?v=10";
+import { wege } from "./kulisse.mjs?v=13";
 import { beton } from "./werft.mjs?v=8";
 // Eine Textur pro Insel. Alle Muster entstehen einmal beim Kartenwechsel.
 export function pflaster(n, radius, spiel) {
@@ -83,6 +83,52 @@ export function pflaster(n, radius, spiel) {
   function bauen(teile) {
     if (n===12) beton(g,radius,teile);
     else if (spiel) wege(g,n,radius,teile);
+    if(spiel){
+      // Weiche Stand- und Lichtflecken bleiben auch ohne Echtzeitschatten sichtbar.
+      const schritt=leinwand.width/breite;
+      g.save();
+      g.setTransform(schritt,0,0,schritt,leinwand.width/2,leinwand.height/2);
+      if(n===4){
+        // Messingbordüre, eingewebte Rauten und Läufer vor den Zimmertüren.
+        function teppich(x,z,w,h,farbe){
+          g.fillStyle=farbe;g.fillRect(x-w/2,z-h/2,w,h);
+          g.strokeStyle="#f7bd78";g.lineWidth=.04;
+          for(const d of [.08,.16])g.strokeRect(x-w/2+d,z-h/2+d,w-2*d,h-2*d);
+          for(const i of [-1,1])for(const j of [-1,1]){
+            g.save();g.translate(x+i*(w/2-.32),z+j*(h/2-.32));g.rotate(Math.PI/4);
+            g.strokeRect(-.086,-.086,.172,.172);g.restore();
+          }
+        }
+        teppich(-2.16,-2.86,2.68,2.56,"#234957");
+        teppich(-2.16,2.86,2.68,2.56,"#234957");
+        teppich(1.96,-2.74,2.26,1.94,"#792841");
+        g.font="bold .29px serif";g.textAlign="center";
+        for(const d of [-1,1])for(const z of [-8,-2,2,8]){
+          teppich(d*4,z,1.36,.88,"#452035");
+          g.fillStyle="#ffd88a";g.fillText(String((d<0?100:200)+z+9),d*4,z+.09);
+        }
+      }
+      function fleck(x,z,r,farbe){
+        const licht=g.createRadialGradient(x,z,0,x,z,r);
+        licht.addColorStop(0,farbe);licht.addColorStop(1,farbe.slice(0,7)+"00");
+        g.fillStyle=licht;
+        g.fillRect(x-r,z-r,r*2,r*2);
+      }
+      for(const {x,z,typ} of teile){
+        if(typ===-2)continue;
+        const mauer=typ===-1||typ===-17||typ===-18;
+        fleck(x+.16,z-.13,mauer?1.12:.87,mauer?"#211436ad":"#26133692");
+        fleck(x,z,.58,"#1c0f2f91");
+      }
+      for(const {x,z,typ} of teile){
+        if((typ===-17||typ===-18) && (x+z)%3===0 && [4,7,8,11].includes(n)){
+          const a=typ===-17?0:.68,b=typ===-17?.68:0;
+          for(const d of [-1,1]) fleck(x+d*a,z+d*b,1.42,n===4?"#ffad405d":"#62eaff52");
+        }
+        if(typ===-15||typ===-28&&[6,7,12].includes(n))fleck(x,z,1.5,"#ffc44f77");
+      }
+      g.restore();
+    }
     const textur = new THREE.CanvasTexture(leinwand);
     textur.anisotropy=4;
     const flaeche = new THREE.Mesh(new THREE.PlaneGeometry(breite,breite),

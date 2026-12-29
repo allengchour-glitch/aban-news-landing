@@ -1,7 +1,7 @@
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=12";
-import { plaetze, tarnzug, suchzug } from "./tarnung.mjs?v=12";
-import {reise,kostuem} from "./viertel.mjs?v=10";
-import {farbweg} from "./kulisse.mjs?v=10";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=13";
+import { plaetze, tarnzug, suchzug } from "./tarnung.mjs?v=13";
+import {reise,kostuem} from "./viertel.mjs?v=13";
+import {farbweg} from "./kulisse.mjs?v=13";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=5";
 import { wechsel } from "./wechsel.mjs";
@@ -20,8 +20,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=12";
-import { grafik } from "./bild.mjs?v=12";
+} from "./runde.mjs?v=13";
+import { grafik } from "./bild.mjs?v=13";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -808,6 +808,7 @@ addEventListener("pointermove", e=>{
   neigung=Math.max(.42,Math.min(1.05,neigung-(e.clientY-drehen.y)*.005));
   drehen.x=e.clientX;
   drehen.y=e.clientY;
+  if(finger!=null)lenkungSenden();
 });
 function loslassen(e) {
   if (drehen?.id!==e.pointerId) return;
@@ -846,6 +847,17 @@ $("gruppe").onclick = () =>
   );
 const pad = $("pad");
 let finger;
+// Änderungen sofort übertragen, die regelmäßigen Pakete sichern den Zustand ab.
+let letzteLenkung=-Infinity, steht=true;
+function lenkungSenden(stopp=false){
+  if(host || (!kanal && !netzwerk))return;
+  const jetzt=performance.now();
+  if(!steht && !stopp && jetzt-letzteLenkung<32)return;
+  if(steht && stopp && finger!=null)return;
+  steht=stopp;
+  letzteLenkung=jetzt;
+  sende({v:richtung()});
+}
 function lenken(e) {
   if (e.pointerId !== finger) return;
   const b = pad.getBoundingClientRect(),
@@ -854,6 +866,7 @@ function lenken(e) {
     l = Math.hypot(x,z),
     tempo = Math.min(1, Math.max(0,(l/b.width-.055)/.205));
   joystick = l ? [tempo*x/l,tempo*z/l] : [0,0];
+  lenkungSenden(!tempo);
   pad.firstChild.style.transform =
     "translate(" + joystick[0] * b.width * 0.27 + "px," + joystick[1] * b.width * 0.27 + "px)";
 }
@@ -870,6 +883,7 @@ pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = (e) => {
     joystick = [0,0];
     pad.firstChild.style.transform = "";
     steuer.set(id,richtung());
+    lenkungSenden(true);
   }
 };
 addEventListener("keydown", (e) => {
@@ -897,8 +911,8 @@ function richtung() {
   const dx=(x*Math.cos(w)+z*Math.sin(w))/l, dz=(z*Math.cos(w)-x*Math.sin(w))/l;
   // Kleine Daumenabweichungen entlang der Gänge ausgleichen.
   if(finger!=null){
-    if(Math.abs(dx)<.2*Math.abs(dz)) return [0,Math.sign(dz)*Math.hypot(dx,dz)];
-    if(Math.abs(dz)<.2*Math.abs(dx)) return [Math.sign(dx)*Math.hypot(dx,dz),0];
+    if(Math.abs(dx)<.2*Math.abs(dz)) return [0,Math.sign(dz)*Math.min(1,Math.hypot(dx,dz))];
+    if(Math.abs(dz)<.2*Math.abs(dx)) return [Math.sign(dx)*Math.min(1,Math.hypot(dx,dz)),0];
   }
   return [dx,dz];
 }
@@ -1236,6 +1250,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) studio.laut(0);
   musizieren();
   ruhe();
+  if (document.hidden) lenkungSenden(true);
   if (document.hidden && mikro) {
     netzwerk.mikro();
     mikro = false;

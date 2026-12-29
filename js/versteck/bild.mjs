@@ -1,11 +1,13 @@
-import {reise,architektur,kostuem} from "./viertel.mjs?v=10";
+import {fundstueck} from "./fundstuecke.mjs?v=13";
+import {reise,architektur,kostuem} from "./viertel.mjs?v=13";
 import {requisit} from "./requisiten.mjs?v=10";
-import {kulisse,panorama,nacht} from "./kulisse.mjs?v=10";
+import {kulisse,panorama,nacht} from "./kulisse.mjs?v=13";
 import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
-import { pflaster } from "./landschaft.mjs?v=10";
+import { pflaster } from "./landschaft.mjs?v=13";
 import { effekte as baueEffekte } from "./effekte.mjs?v=5";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=12";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=13";
+const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -42,10 +44,10 @@ function sonnenschirm() {
 const lack = (color = 0xffffff) => new T.MeshPhongMaterial({ color, specular: 0x241e2b, shininess: 21 });
 const formen = [
     baustein(),
-    new T.CylinderGeometry(0.5, 0.5, 1, 16),
-    new T.SphereGeometry(0.5, 14, 10),
+    new T.CylinderGeometry(0.5, 0.5, 1, mobil?12:16),
+    new T.SphereGeometry(0.5, mobil?10:14, mobil?7:10),
     new T.ConeGeometry(0.5, 1, 10),
-    new T.TorusGeometry(0.37, 0.13, 8, 24),
+    new T.TorusGeometry(0.37, 0.13, mobil?6:8, mobil?16:24),
     sonnenschirm(),
   ],
   mats = new Map();
@@ -401,6 +403,7 @@ function ding(n, c, hut) {
   return g;
 }
 // Unbewegliche Teile nach Geometrie bündeln. Auch der Markt bleibt bei wenigen Zeichenaufrufen.
+const leiste = new T.BoxGeometry();
 function bündeln(src) {
   src.updateMatrixWorld(true);
   // Pro Hindernis nur die betroffenen Instanzen verändern. Kein zweiter Renderpass.
@@ -411,6 +414,9 @@ function bündeln(src) {
     if (!o.isMesh) return;
     // In der Nahansicht nur die sichtbaren Inselviertel zeichnen.
     const pos = o.matrixWorld.elements;
+    // Dünne Leisten brauchen keine 108 Dreiecke für die Rundung.
+    if(mobil && o.geometry===formen[0] && Math.min(o.scale.x,o.scale.y,o.scale.z)<.15)
+      o.geometry=leiste;
     const key = [o.geometry.id, o.userData.ufer, Math.floor((pos[12] + 12) / 6), Math.floor((pos[14] + 12) / 6)].join(":");
     if (!sammlung.has(key)) sammlung.set(key, []);
     sammlung.get(key).push(o);
@@ -435,6 +441,8 @@ function bündeln(src) {
       obj.setMatrixAt(i, o.matrixWorld);
       const ort=o.userData.ort;
       if(ort && geo!==boden){
+        // Auch abgesenkte Teile unterhalb ihrer ursprünglichen Höhe berücksichtigen.
+        grenzen.min.y=Math.min(grenzen.min.y,0);
         if(!hindernisse.has(ort)) hindernisse.set(ort,{...ort,h:0,f:1,teile:[]});
         const block=hindernisse.get(ort);
         block.h=Math.max(block.h,teilBox.max.y);
@@ -622,10 +630,24 @@ function insel(n, platz, haus, menue, radius, plan) {
       );
       o.position.set(x, 0, z);
       g.add(o);
+    } else if(typ<=-26) {
+      const {modell,name}=fundstueck(n,-26-typ,werkzeug);
+      modell.position.set(x,0,z);
+      g.add(modell);
+      const nummer=kostuem({x,z,typ});
+      merken(g,ab,name,nummer,nummer);
     } else if(typ<=-20) {
       const id=-20-typ;
       const nummer=kostuem({x,z,typ}),stil=(nummer-200)%3;
       const o=requisit(n,id,stil,werkzeug);
+      // Sitzmöbel zur Gruppe drehen, die Front eines Schranks zum Gang.
+      if(n===4 && Math.abs(x)<4 && Math.abs(z)<5){
+        if(id===5)o.rotation.y=z<0?1.18:.72;
+        if(id===0)o.rotation.y=-pi/2;
+      }else if([0,1,2,4,5].includes(id)){
+        const wand=plan.find(t=>(t.typ===-17||t.typ===-18)&&Math.abs(x-t.x)+Math.abs(z-t.z)===1);
+        if(wand)o.rotation.y=Math.atan2(x-wand.x,z-wand.z);
+      }
       o.position.set(x,0,z);
       g.add(o);
       const name=reise[n].dinge[id];
@@ -1033,12 +1055,12 @@ function insel(n, platz, haus, menue, radius, plan) {
 export function grafik(canvas) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),
     sz = new T.Scene(),
-    cam = new T.PerspectiveCamera(40, 1, 0.1, 70);
+    cam = new T.PerspectiveCamera(40, 1, 0.22, 70);
   const sonne = new T.DirectionalLight(0xffedcf, 0.56);
   sonne.position.set(-16, 32, 13);
-  r.shadowMap.enabled = true;
+  r.shadowMap.enabled = !mobil;
   r.shadowMap.type = T.PCFSoftShadowMap;
-  sonne.castShadow = true;
+  sonne.castShadow = !mobil;
   sonne.shadow.mapSize.set(1024,1024);
   Object.assign(sonne.shadow.camera, {left:-23,right:23,top:23,bottom:-23,near:1,far:80});
   sonne.shadow.camera.updateProjectionMatrix();
@@ -1147,7 +1169,7 @@ export function grafik(canvas) {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
     langsam = dt > .032 ? langsam + 1 : Math.max(0, langsam - 1);
     schnell = dt < .021 ? schnell + 1 : 0;
-    if (langsam > 40 && zoom > 1) {
+    if (langsam > 40 && Math.min(zoom,devicePixelRatio) > 1) {
       zoom = Math.max(1, Math.min(devicePixelRatio,zoom) - .25);
       format();
       langsam = 0;
@@ -1157,7 +1179,7 @@ export function grafik(canvas) {
       sonne.castShadow = false;
       langsam = 0;
     } else if (schnell > 240 && zoom < Math.min(devicePixelRatio,2)) {
-      zoom += .25;
+      zoom = Math.min(zoom+.25,devicePixelRatio,2);
       format();
       schnell = 0;
     }
@@ -1209,7 +1231,7 @@ export function grafik(canvas) {
     const folgt = ich.aus ? sucher || ich : ich;
     ziel.set(folgt.x, 0, folgt.z);
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
-    else focus.lerp(ziel, 1 - Math.exp(-dt * 13));
+    else focus.lerp(ziel, 1 - Math.exp(-dt * 18));
     const nah = !menue && sicht===3;
     const fov = nah ? (cam.aspect<1 ? 72 : 58) : 40;
     if (cam.fov!==fov) {
@@ -1244,7 +1266,7 @@ export function grafik(canvas) {
       sz.fog.near = d * 1.16;
       sz.fog.far = d * 1.85;
     }
-    freistellen(welt,cam,folgt,dt,!menue,ruhig);
+    freistellen(welt,cam,focus,dt,!menue,ruhig);
     himmel?.folgen(cam);
     meer?.(n===hafen,cam,ruhig.matches ? 0 : t);
     cam.updateMatrixWorld();
