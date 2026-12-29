@@ -4197,3 +4197,10 @@ gid://shopify/Product/15504149578113	ok	Runde Smartwatch mit Edelstahlgehäuse u
 gid://shopify/Product/15516154626433	ok	Smartwatch mit eckigem Display und Aluminiumgehäuse
 gid://shopify/Product/16732316402055	nicht-versendbar	LED-Spiegelleuchte mit schwenkbarem Arm
 gid://shopify/Product/16801400881543	ok	Indoor-Kräutergarten mit LED-Pflanzenlampe
+gid://shopify/Product/15448958697857	ok	LED-Velolampe mit Halter, auch als Taschenlampe
+gid://shopify/Product/15470368457089	ok	Intervall-Timer mit LED-Anzeige und Fernbedienung
+gid://shopify/Product/16797797745031	ok	LED-Neonschild «My Happy Place», 45 × 28 cm
+gid://shopify/Product/15460584718721	ok	LED-Pendelleuchte in Ringform aus Edelstahl
+gid://shopify/Product/16639645122951	ok	Kamerarucksack mit Laptopfach für 15.6 Zoll
+gid://shopify/Product/15480461296001	ok	Outdoor-Smartwatch mit 1.43-Zoll-AMOLED-Display
+gid://shopify/Product/15509354840449	ok	Kinder-Smartwatch mit 4G, Videoanruf und GPS, rundes Display

@@ -466,3 +466,5 @@ CJJJCWGY02714-Pink-300ml	2026-12-29	JURY 5.67: Das Produkt ist im ersten Bild zw
 CJJS119111001AZ	2026-12-29	JURY 7: Das erste Bild zeigt nur einen Stoff-/Saum-Close-up; als Kundin erkenne ich nicht sofort Yoga-Hosen und schon gar nicht 
 CJGY191930702BY	2026-12-29	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, 0, 0, 0, 0, 3, 0, 3, 0] (Soll -1..1) | Loop-Naht 15.3 > 1,3 x Referenz 11.48
 CJCF147589901AZ	2026-12-29	FREMDMARKE: D.P.P
+CJNS243937601AZ	2026-12-29	schnitt 3: UNGEEIGNET: nur 2.4 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJGY191930702BY	2026-12-29	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, 0, 0, 0, 0, 3, 0, 3, 0] (Soll -1..1) | Loop-Naht 15.3 > 1,3 x Referenz 11.48
