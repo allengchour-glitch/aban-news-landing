@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **1'259**
-- Optionen mit englischen Werten (Kandidaten): 16
+- Produkte gesehen: **1'857**
+- Optionen mit englischen Werten (Kandidaten): 22
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 30
+- Werte mit unbekanntem Wort (unverändert): 37
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 2
 
@@ -51,5 +51,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`degrees` 8, `rope` 8, `core` 4, `stierkopf` 2, `lotus` 2, `dudu` 2, `waist` 2, `european` 2, `⟨satzbau:adjektiv-vor-nomen⟩` 2, `schulterdruck` 1, `reiter` 1, `spruch` 1, `sweet` 1, `heart` 1, `lachsrosa` 1, `bottom` 1, `kaki` 1, `blume` 1, `size` 1, `code` 1, `smoky` 1, `python` 1, `half` 1, `meters` 1, `vanilla` 1, `color` 1, `fluorescent` 1, `tea` 1
+`degrees` 8, `rope` 8, `core` 4, `stierkopf` 2, `lotus` 2, `sweet` 2, `kaki` 2, `dudu` 2, `waist` 2, `european` 2, `⟨satzbau:adjektiv-vor-nomen⟩` 2, `pinseltasche` 2, `schulterdruck` 1, `reiter` 1, `spruch` 1, `heart` 1, `lachsrosa` 1, `bottom` 1, `blume` 1, `size` 1, `code` 1, `smoky` 1, `python` 1, `half` 1, `meters` 1, `vanilla` 1, `color` 1, `fluorescent` 1, `tea` 1, `extended` 1, `4er` 1, `obsidian` 1, `neutraler` 1, `cool` 1, `hot` 1
 

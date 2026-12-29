@@ -23810,3 +23810,13 @@ gid://shopify/Product/15448595661185	11->0	Strickpullover mit Herzen an den Ärm
 gid://shopify/Product/15448597594497	39->0	Zweiteiler: Wickelbluse und langer Rock
 gid://shopify/Product/15448597856641	143->0	Set aus Crop Top und langem Rock mit Rautenmuster
 gid://shopify/Product/15448607195521	60->0	Eleganter, figurbetonter Jupe mit Schlitz
+gid://shopify/Product/15448647958913	49->0	Yoga-Leggings mit Print, Modell 2
+gid://shopify/Product/15448652120449	58->1	Weite Karohose für Damen mit Gummibund
+gid://shopify/Product/15448666964353	79->0	Damenkurzmantel mit Kapuze und Bindegürtel
+gid://shopify/Product/15448667292033	45->1	Zweifarbige Teddyjacke für Damen mit Stehkragen
+gid://shopify/Product/15448668438913	13->0	Taillierte Damenjacke mit Stehkragen und Knöpfen
+gid://shopify/Product/15448716509569	19->0	Polohemd für Herren mit Struktur und Brusttasche
+gid://shopify/Product/15448755536257	31->0	Langes Mantelkleid mit Tulpenmuster und Puffärmeln
+gid://shopify/Product/15448756879745	50->0	Falten Jupe aus Lederimitat
+gid://shopify/Product/15448793776513	21->0	Taillierte Jeansjacke für Herren
+gid://shopify/Product/15448794726785	108->2	Schlanke Jeansjacke
