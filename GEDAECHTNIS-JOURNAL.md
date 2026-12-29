@@ -7,6 +7,16 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 29.12.2026 🧾 Der Lieferschein zu #1059 lag 19 Tage bei Fortura, und niemand las ihn
+
+Anlass: Termin «Antwort von Fortura zu LX1059 prüfen», 15:28 UTC. Im Postfach war nichts, darum zuerst der Ordner auf dem Fortura-Server (`python3 automation/fortura_xml.py --liste`).
+- **Gefunden:** `/home/DESADV` enthielt seit dem **10.12. 07:48** den Lieferschein 813861 zu LX1059 (Artikel 59774, 10 von 10 Stück, DPD 06085107387890). Die Ware ging also zwei Werktage nach unserer Mail raus. Im Shop stand die Bestellung 21 Tage auf «offen», am 24.12. fragten wir Fortura unnötig nach dem Stand, und am 27.12. zählte sie als Beleg für «Fortura liefert langsam».
+- **Ursache:** Eine per Mail bestellte Bestellung bekommt im Ledger den Zustand «bestellt». Der fehlte in `OFFEN_STATI`, darum meldete sich die Automatik gar nicht erst bei Fortura an. Der Fehler war seit dem 08.12. bekannt: Ein Test hielt ihn als «Messung (A0)» fest und war grün. **Ein Test, der einen Mangel als Soll festschreibt, ist ein vergrabener Auftrag; so etwas gehört in `automation/termine.json`.**
+- **Behoben (`fortura_bestell_engine.py`, 263 Prüfungen, 14 neue Gegenproben alle erkannt):** «bestellt» gilt als offen, der Lieferschein wird gelesen und die Sendung eingetragen. Fortura zählt Stück (10), wir verkaufen «· 10 Stück» als eine Einheit: Die Packungsgrösse aus dem Feed rechnet um, 5 von 10 bleibt eine Teillieferung. Ist der Lieferschein älter als 4 Tage, geht keine Versandmail mehr raus («unterwegs» wäre falsch). Ohne Lieferschein warnt die Zeile nach der üblichen Frist, die Bestell-Ampel nach 72 Werktage-Stunden. Eine erstattete Mail-Bestellung wird «storniert-xml», weil Fortura sonst trotzdem liefert.
+- **#1059:** Sendung um 15:37 UTC in Shopify eingetragen (ohne Mail an die Kundin), Notiz an der Bestellung. Den Zustelltag zeigt DPD unserer Leitung nicht (403); er kommt vielleicht über Shopifys Sendungsverfolgung.
+- **Offen:** Die Lieferzeit «5–20 Werktage ab Schweizer Lager» (27.12.) stützte sich auf diesen Fehler. Belegt sind jetzt #1031 mit 6 Werktagen bis zur Zustellung und #1059 mit 2 Werktagen bis zum Versand. Neuer Entscheid bis 05.01., Termin `ch-lager-lieferzeit-neu`. Shopifys DPD-Link führt auf die niederländische DPD-Seite; einen Schweizer Link konnte ich nicht prüfen, darum bleibt er.
+- **Regel:** Vor jeder Nachfrage beim Lieferanten zuerst die eigene Quelle lesen (Ordner, Schnittstelle, Portal). Und kein Zustand gilt unbefristet als «in Ordnung».
+
 ## 29.12.2026 📮 Tote Sendungsnummern: zugestellt seit sieben Wochen, und ein Zweitversand, den der Shop nicht kannte
 
 Anlass: Ampelzeile «PAKET: #1033 FRIST [Printful]», ~12:20 UTC. Statt den Betreiber an die Meldung bei Printful zu erinnern, habe ich die Nummer bei der Post selbst nachgesehen.
@@ -226,6 +236,7 @@ Betreiber 13:27 UTC «kann ChatGPT dir helfen», 13:28 «deine nutzungsdaten sin
 ## 2026-12-27 · 🚚 «Ab Schweizer Lager 2–3 Werktage» war nie belegt → 5–20 Werktage
 
 - Gemessen an allen Bestellungen mit Fortura-Ware: #1027 storniert (nicht lagernd), #1031 5 Werktage bis zur Übergabe, #1059 nach 12 Werktagen offen. Keine einzige in 2–3 Werktagen.
+- ⚠️ **Berichtigt 29.12.:** #1059 war nicht offen. Fortura hatte sie nach 2 Werktagen verschickt, wir lasen den Lieferschein nicht (29.12. 🧾). Die Spanne wird bis 05.01. neu entschieden.
 - Kasse, Google-Versandmarkup, Theme, Richtlinie, Seiten, Artikel, Kollektionen, Klaviyo-Vorlage und Produkttexte sagen jetzt «5–20 Werktage» (`ch_lager_lieferzeit_2712.py`, Sicherung `_ch_lager_lieferzeit_2712_vorher.jsonl`, Rückweg `--zurueck`). Zurück auf 2–3 Tage nur mit schriftlicher Zusage von Fortura UND einer belegten Zustellung.
 - **Regel:** Eine Lieferzusage braucht eine gemessene Zustellung, nicht den Satz des Lieferanten.
 
@@ -26066,3 +26077,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: Einzeile vom 28.12.2026 (📏 Auswahlwerte), aus CLAUDE.md verschoben 29.12.2026 (Platz für 📮, Index > 70 KB; Verschiebe-Liste: 28.12. 📏)
 
 - 2026-12-28 · 📏 **Auswahlwerte vom Artikel her denken («32 g» = 32 GB; Passform und Kapazität nie nummerieren): `einheiten_wache.py` täglich; meldet die Ampel «AUSWAHL-LAUF» übersprungene Artikel, übersetzt die Sitzung selbst (`dropship/auswahl-etiketten-2812/LIESMICH.md`).** Journal 28.12. 📏
+
+## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🍽️ Kunststoffgeschirr, 2G), aus CLAUDE.md verschoben 29.12.2026 (Platz für 🧾, Index > 70 KB; Verschiebe-Liste: 28.12. 🍽️)
+
+- 2026-12-28 · 🍽️ **Kunststoffgeschirr mit Bambus/Weizenstroh ist hier verboten (`fuellstoff_wache.py`), 2G/3G-Geräte funktionieren hier nicht (`mobilfunk_wache.py`); Figuren und fremde Tasten stecken im Namen der AUSFÜHRUNG; Titel immer gegen den englischen CJ-Namen lesen («Draw Box» = Lostrommel).** Journal 28.12. 🍽️

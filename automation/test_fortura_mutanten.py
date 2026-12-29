@@ -49,7 +49,7 @@ MUTANTEN = [
     ('M09', 'F1 Schlüssel «Zugang» mit Datum und ältester Bestellung', E, [("_push_vormerken(f'fortura-zugang-{art}-{heute}-LX{aelteste}',", "_push_vormerken(f'fortura-zugang-{art}',")], []),
     ('M10', 'F1 Lauf-Stempel «beendet» wird geschrieben', E, [('stempel_schreiben(beendet=_jetzt_s(), rc=0,', 'stempel_schreiben(gestartet=_jetzt_s(), rc=0,')], []),
     ('M11', 'F1 Lauf-Stempel trägt rc 0 nur bei Erfolg', E, [("stempel_schreiben(beendet=_jetzt_s(), rc=0, zugang=", "stempel_schreiben(beendet=_jetzt_s(), rc=1, zugang=")], []),
-    ('M12', 'F1 «offen»-Liste der Engine = die der Wache', E, [("OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml')", "OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'storniert-xml')")], []),
+    ('M12', 'F1 «offen»-Liste der Engine = die der Wache', E, [("OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'bestellt', 'versandt', 'storniert-xml')", "OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'bestellt', 'storniert-xml')")], []),
     ('M13', 'F1 Push höchstens zwei Zeilen', E, [("text = '\\n'.join(z[:120] for z in str(text).split('\\n')[:2])", "text = str(text)")], []),
     # ───────── F1 Frist «kein Lieferschein» ─────────
     ('M14', 'F1 Weihnachtsfrist ab 15.12. entfällt', X, [('    if beginn <= lokal < ende:', '    if False:')], []),
@@ -66,7 +66,7 @@ MUTANTEN = [
     ('M24', 'F1 Wache: Abgelehnt-Marke unterscheidet «abgelehnt» von «weg»', W, [("art = 'abgelehnt' if (marke_da and grund == 'Zugangsdatei fehlt') else 'weg'", "art = 'weg'")], []),
     ('M25', 'F1 Wache: ein Lauf mit rc ≠ 0 ist kein Lebenszeichen', W, [("if st and st.get('rc') == 0 else None", 'if st else None')], []),
     ('M26', 'F1 Wache: ohne Stempel erst nach 3 h melden («erster Blick»)', W, [('            blick_zeit = jetzt\n', '            blick_zeit = jetzt - dt.timedelta(days=1)\n')], []),
-    ('M27', 'F1 Wache: «offen»-Liste = die der Engine', W, [("OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml')", "OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt')")], []),
+    ('M27', 'F1 Wache: «offen»-Liste = die der Engine', W, [("OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'bestellt', 'versandt', 'storniert-xml')", "OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'bestellt', 'versandt')")], []),
     ('M28', 'F1 Wache: schickt den Push', W, [('    if not trocken:\n        pushes_senden([(s, ti, x) for _z, s, ti, x in gefunden if s])', '    if not trocken:\n        pass')], []),
     ('M29', 'F1 Wache: --trocken schickt nie einen Push', W, [('    if not trocken:\n        pushes_senden(', '    if True:\n        pushes_senden(')], []),
     ('M30', 'F1 Wache: Zugangs-Befund aus dem Stempel nur solange er frisch ist', W, [('and (jetzt - st_beendet).total_seconds() < schwelle * 3600:', ':')], []),
@@ -101,9 +101,9 @@ MUTANTEN = [
     ('M59', 'F4 Ordner-Änderungszeit wird gelesen', X, [("        if f.get('isdir') and f.get('name') == name:", "        if f.get('isdir') and f.get('name') == name and False:")], []),
     ('M60', 'F4 Marge 300 s zwischen den Uhren', X, [('ORDNER_MARGE_S = 300 ', 'ORDNER_MARGE_S = 0 ')], []),
     # ───────── F5 Sendung ohne Nummer ─────────
-    ('M61', 'F5 Sendung auch ohne Trackingnummer anlegen', E, [("ok, info = sendung_eintragen(nr, d['tracking'], geliefert)\n", "ok, info = sendung_eintragen(nr, d['tracking'], geliefert) if d['tracking'] else sendung_eintragen(nr, [], geliefert, nur_pruefen=True)\n")], []),
+    ('M61', 'F5 Sendung auch ohne Trackingnummer anlegen', E, [("ok, info = sendung_eintragen(nr, d['tracking'], geliefert, **({'mail': False} if spaet else {}))\n", "ok, info = sendung_eintragen(nr, d['tracking'], geliefert, **({'mail': False} if spaet else {})) if d['tracking'] else sendung_eintragen(nr, [], geliefert, nur_pruefen=True)\n")], []),
     ('M62', 'F5 ohne Nummer KEIN leeres trackingInfo', E, [("    if tracking:\n        sendung['trackingInfo']", "    if True:\n        sendung['trackingInfo']")], []),
-    ('M63', 'F5 ohne Nummer: notifyCustomer wie im Pfad mit Nummer', E, [("'notifyCustomer': NOTIFY}\n    if tracking:", "'notifyCustomer': bool(tracking) and NOTIFY}\n    if tracking:")], []),
+    ('M63', 'F5 ohne Nummer: notifyCustomer wie im Pfad mit Nummer', E, [("'notifyCustomer': bool(NOTIFY and mail)}\n    if tracking:", "'notifyCustomer': bool(tracking and NOTIFY and mail)}\n    if tracking:")], []),
     ('M64', 'F5 Idempotenz: keine offene Position = erledigt (kein zweites Anlegen, keine Dauerwarnung)', E, [("            return True, 'bereits eingetragen (Lieferschein ohne Tracking)'\n        return False, 'keine offene Fortura-Position'", "            return False, 'bereits eingetragen (Lieferschein ohne Tracking)'\n        return False, 'keine offene Fortura-Position'")], []),
     ('M65', 'F5 Lieferschein ohne gelieferte Menge legt keine Sendung an', E, [("            if not any(int(v) > 0 for v in geliefert.values()):", "            if False:")], []),
     # ───────── F6 Hostname-Schutz ─────────
@@ -167,7 +167,7 @@ MUTANTEN = [
     # Mangel 3: drei Schutzstellen, die kein Test belegt hatte
     ('M110', 'N3 absichtlich Gehaltenes kennt die Engine schon VOR dem Login (kein «hängt» bei gescheitertem Login)', E, [("            gruende[nr_] = 'haelt-shopify'\n    try:\n        return _stufe2", "            pass\n    try:\n        return _stufe2")], []),
     ('M111', 'N3 ein Fehler in meldungen_pruefen kippt den Lauf nie (except Exception)', E, [("        except Exception as e:                      # eine Meldung darf den Lauf nie kippen", "        except KeyError as e:                      # eine Meldung darf den Lauf nie kippen")], []),
-    ('M112', 'N3 nur «xml-hochgeladen» meldet «kein Lieferschein» (nie eine erledigte Bestellung)', E, [("        if t[3] == 'xml-hochgeladen' and t0 is not None:\n            ueber, frist", "        if t[3] in ('xml-hochgeladen', 'erfuellt') and t0 is not None:\n            ueber, frist")], []),
+    ('M112', 'N3 nur «xml-hochgeladen» meldet «kein Lieferschein» (nie eine erledigte Bestellung)', E, [("        if t[3] in ('xml-hochgeladen', 'bestellt') and t0 is not None:\n            ueber, frist", "        if t[3] in ('xml-hochgeladen', 'bestellt', 'erfuellt') and t0 is not None:\n            ueber, frist")], []),
     # Mangel 5: Login-Urteil
     ('M113', 'N5 ein gemerktes Urteil verhindert den neuen Login-Versuch', X, [("    urteil = fz.login_sperre(u, p)\n    if urteil:", "    urteil = None\n    if urteil:")], []),
     ('M114', 'N5 abgelehnt/gesperrt wird gemerkt', X, [("            fz.login_sperre_setzen(u, p, art)          #", "            pass          #")], []),
@@ -200,6 +200,21 @@ MUTANTEN = [
     ('M139', 'N2 Wache: der Versand-Prozess liest auch seine Fehlerausgabe', W, [("stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True, text=True", "stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True, text=True")], []),
     ('M140', 'N2 Engine: FORTURA_PUSH_ORT wird aus der Umgebung gelesen (Test-Haken für Unterprozesse)', E, [("PUSH_ORT = os.environ.get('FORTURA_PUSH_ORT') or None", "PUSH_ORT = None")], []),
     ('M141', 'N2 Wache: FORTURA_PUSH_ORT wird aus der Umgebung gelesen (Test-Haken für Unterprozesse)', W, [("PUSH_ORT = os.environ.get('FORTURA_PUSH_ORT') or None", "PUSH_ORT = None")], []),
+    # 29.12.2026 (#1059): Mail-Bestellung, Packungseinheit, alter Lieferschein
+    ('M160', '#1059 «bestellt» öffnet das Tor zur Stufe 2 (Engine)', E, [("'xml-unterwegs', 'bestellt', 'versandt', 'storniert-xml')   # «offen» für Stufe 2", "'xml-unterwegs', 'versandt', 'storniert-xml')   # «offen» für Stufe 2")], []),
+    ('M161', '#1059 der Lieferschein einer Mail-Bestellung wird verarbeitet', E, [("WARTET_AUF_LIEFERSCHEIN = ('xml-hochgeladen', 'xml-unterwegs', 'bestellt')", "WARTET_AUF_LIEFERSCHEIN = ('xml-hochgeladen', 'xml-unterwegs')")], []),
+    ('M162', '#1059 Packungseinheit geht in den Abgleich', E, [("d['positionen'], fx.ve_aus_feed(list(bestellt_)))", "d['positionen'])")], []),
+    ('M163', '#1059 alter Lieferschein → ohne Versandmail', E, [("**({'mail': False} if spaet else {}))", "**({'mail': True} if spaet else {}))")], []),
+    ('M164', '#1059 Altersgrenze genau', E, [("spaet = _tage_seit(d['datum']) > VERSANDMAIL_MAX_TAGE", "spaet = _tage_seit(d['datum']) >= VERSANDMAIL_MAX_TAGE")], []),
+    ('M165', '#1059 «mail» wirkt in der Sendung', E, [("'notifyCustomer': bool(NOTIFY and mail)}", "'notifyCustomer': bool(NOTIFY)}")], []),
+    ('M166', '#1059 Mail-Bestellung ohne Lieferschein warnt', E, [("            if t[3] in ('xml-hochgeladen', 'bestellt') and nr not in neu:", "            if t[3] == 'xml-hochgeladen' and nr not in neu:")], []),
+    ('M167', '#1059 … und pusht «kein-lieferschein»', E, [("        if t[3] in ('xml-hochgeladen', 'bestellt') and t0 is not None:", "        if t[3] == 'xml-hochgeladen' and t0 is not None:")], []),
+    ('M168', '#1059 erstattete Mail-Bestellung wird «storniert-xml»', E, [("'xml-unterwegs', 'bestellt', 'nicht-lagernd') and nr not in gesehen", "'xml-unterwegs', 'nicht-lagernd') and nr not in gesehen")], []),
+    ('M169', '#1059 halbe Packung ist keine volle Lieferung', X, [("                if g < stueck:\n                    fehlt.append(f'{a} {g}/{stueck} Stück')\n", "")], []),
+    ('M170', '#1059 mehr als bestellt bleibt «zu viel»', X, [("            if g <= stueck:\n", "            if True:\n")], []),
+    ('M171', '#1059 Stück werden in Verkaufseinheiten umgerechnet', X, [("                geliefert[n] = g // packung[n]\n", "")], []),
+    ('M172', '#1059 unlesbares Datum → Normalweg', E, [("    except ValueError:\n        return 0\n    return ((heute", "    except ValueError:\n        return 999\n    return ((heute")], []),
+    ('M173', '#1059 Totmann-Wache führt «bestellt» als offen', W, [("'xml-unterwegs', 'bestellt', 'versandt', 'storniert-xml')", "'xml-unterwegs', 'versandt', 'storniert-xml')")], []),
 ]
 
 

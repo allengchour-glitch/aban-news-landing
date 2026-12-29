@@ -125,7 +125,7 @@ SCHALTER = os.path.join(REPO, 'dropship', '_fortura_xml_aktiv')
 NOTIFY = os.environ.get('NOTIFY', '1') == '1'     # wie cj_fulfill_engine: Shopifys normale Versandbestätigung an die Kundin
 
 
-def sendung_eintragen(nr, tracking, geliefert, nur_pruefen=False):
+def sendung_eintragen(nr, tracking, geliefert, nur_pruefen=False, mail=True):
     """06.10.2026: DPD-Tracking aus dem Fortura-Lieferschein als Sendung in Shopify — NUR die Fortura-Positionen
     (gemischte Bestellungen: CJ-Teil bleibt offen für den CJ-Automaten), Menge = geliefert laut DELVRY.
     geliefert: {artnr: menge}. Rückgabe (ok, text).
@@ -166,7 +166,7 @@ def sendung_eintragen(nr, tracking, geliefert, nur_pruefen=False):
         return False, 'keine offene Fortura-Position'
     m = ('mutation($f:FulfillmentInput!){fulfillmentCreate(fulfillment:$f){fulfillment{status trackingInfo{number company}} '
          'userErrors{message}}}')
-    sendung = {'lineItemsByFulfillmentOrder': gruppen, 'notifyCustomer': NOTIFY}
+    sendung = {'lineItemsByFulfillmentOrder': gruppen, 'notifyCustomer': bool(NOTIFY and mail)}
     if tracking:
         sendung['trackingInfo'] = {'company': 'DPD', 'numbers': tracking}
     r = gql(m, {'f': sendung})['fulfillmentCreate']
@@ -178,6 +178,15 @@ def sendung_eintragen(nr, tracking, geliefert, nur_pruefen=False):
 def _fx():
     import fortura_xml
     return fortura_xml
+
+
+def _tage_seit(datum, heute=None):
+    """Lieferschein-Datum «12.12.2026» → Tage bis heute; unlesbar → 0 (dann gilt der Normalweg mit Versandmail)."""
+    try:
+        tag = dt.datetime.strptime(str(datum or '').strip(), '%d.%m.%Y').date()
+    except ValueError:
+        return 0
+    return ((heute or dt.datetime.now(dt.timezone.utc).date()) - tag).days
 
 
 def feed_pruefen(pfad, jetzt=None):
@@ -221,7 +230,10 @@ def frischer_feed():
         return None
 
 
-OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml')   # «offen» für Stufe 2 UND für den Totmann-Wächter (fortura_totmann_wache.py pinnt dieselbe Liste per Test)
+OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'bestellt', 'versandt', 'storniert-xml')   # «offen» für Stufe 2 UND für den Totmann-Wächter (fortura_totmann_wache.py pinnt dieselbe Liste per Test)
+# 29.12.2026 (#1059): «bestellt» (per Mail/von Hand bestellt) gehört dazu. Ohne das las niemand den Lieferschein: er lag ab 10.12. samt DPD-Nummer bei Fortura, der Shop zeigte 19 Tage «offen».
+WARTET_AUF_LIEFERSCHEIN = ('xml-hochgeladen', 'xml-unterwegs', 'bestellt')   # die Bestellung liegt bei Fortura, der Lieferschein fehlt noch
+VERSANDMAIL_MAX_TAGE = 4                # Lieferschein älter als das: Sendung OHNE Shopify-Versandmail eintragen («unterwegs» wäre falsch, das Paket ist längst da; DPD meldet sich bei der Kundin selbst)
 ABSICHT = ('haelt-shopify', 'li')       # Gründe, aus denen eine «bereit»-Bestellung ABSICHTLICH nicht gesendet wird (storniert/zurückgehalten; LI hat seinen eigenen Push): kein «hängt»-Alarm
 PUSH = None                             # Test-Haken (im Prozess): Ersatz für den ganzen Versand — betreiber_push.senden(schluessel, titel, text, prio=, tags=) → True/False
 PUSH_BEFEHL = None                      # Test-Haken: argv-Liste des Versand-Kindprozesses statt des echten (z. B. ein hängender Prozess = ausgefallener Kanal)
@@ -375,7 +387,7 @@ def meldungen_pruefen(led, gruende, zugang, jetzt=None, server_lesbar=True):
                 else:
                     text = f'#{nr}: Bestelldatei vor {minuten:.0f} Min. gesendet, Eingang bei Fortura unklar.\nNichts doppelt bestellen — die Sitzung prüft es.'
                 _push_vormerken(f'fortura-LX{nr}-haengt-{t[3]}', f'Fortura #{nr}: hängt', text)
-        if t[3] == 'xml-hochgeladen' and t0 is not None:
+        if t[3] in ('xml-hochgeladen', 'bestellt') and t0 is not None:
             ueber, frist = fx.lieferschein_ueberfaellig(t0, jetzt)
             if ueber:
                 std = fx.werktag_stunden(t0, jetzt)
@@ -676,18 +688,22 @@ def _stufe2(led, zeilen, offen, gehalten, gruende, zugang):
                         neu[nr] = (f"⚠️ FORTURA: #{nr} Fortura hat trotz Storno/Erstattung VERSANDT {d['datum']} · DPD {','.join(d['tracking']) or 'ohne Trackingnummer'} "
                                    f"(Lieferschein {d['doc_no']}) — Sendung abfangen/Rücknahme klären; danach `--geklaert {nr}`")
                         continue
-                    if nr in led and led[nr][3] in ('xml-hochgeladen', 'xml-unterwegs', 'versandt'):
+                    if nr in led and led[nr][3] in WARTET_AUF_LIEFERSCHEIN + ('versandt',):
                         trk = ','.join(d['tracking']) or 'ohne Trackingnummer'
-                        if led[nr][3] in ('xml-hochgeladen', 'xml-unterwegs'):
+                        if led[nr][3] in WARTET_AUF_LIEFERSCHEIN:
                             led[nr][4] = f"{led[nr][4]} · Lieferschein {d['doc_no']} {d['datum']} · DPD {trk}"
                         # 13.10.2026 Nachtrag (N2/N3): Abgleich gegen UNSERE Bestellung (Ledger), Artikelnummer normalisiert, Mengen
                         # numerisch. Früher: Text «2» ≠ «2.000» → falscher Teillieferungs-Alarm, «2,000» → Absturz, Ersatzartikel mit
                         # anderer ARTICLE_NO → still «erfuellt», das bestellte Teil blieb in Shopify offen.
-                        geliefert, teil, fremd = fx.abgleich(fx.positionen_aus_text(led[nr][2]), d['positionen'])
+                        bestellt_ = fx.positionen_aus_text(led[nr][2])
+                        geliefert, teil, fremd = fx.abgleich(bestellt_, d['positionen'], fx.ve_aus_feed(list(bestellt_)))
                         led[nr][3] = 'versandt'; schreibe(led)       # Härtung: Zustand VOR der Shopify-Sendung sichern (Kill danach darf nicht zur Dauer-Falschmeldung werden)
                         # 08.12.2026 (Prüfer F5): der echte Lieferschein hat eine LEERE Trackingliste — die Sendung wird trotzdem angelegt (Versandmail an die Kundin);
                         # Idempotenz: der Ledger-Zustand «versandt» steht schon, und eine offene Position gibt es nach der Sendung nicht mehr (zweiter Lauf legt nichts an).
-                        ok, info = sendung_eintragen(nr, d['tracking'], geliefert)
+                        spaet = _tage_seit(d['datum']) > VERSANDMAIL_MAX_TAGE
+                        ok, info = sendung_eintragen(nr, d['tracking'], geliefert, **({'mail': False} if spaet else {}))
+                        if ok and spaet:
+                            info += ' · ohne Versandmail (Lieferschein schon alt)'
                         if fremd and (ok or info == 'keine offene Fortura-Position'):
                             led[nr][3] = 'abweichend'
                         elif ok:
@@ -706,7 +722,7 @@ def _stufe2(led, zeilen, offen, gehalten, gruende, zugang):
                 neu[f'_{datei}'] = (f'⚠️ FORTURA-XML: Lieferschein {datei} nicht verarbeitet ({e.__class__.__name__}: {str(e)[:80]}) — '
                                     f'die übrigen laufen weiter, der nächste Lauf versucht es erneut')
         for nr, t in led.items():
-            if t[3] == 'xml-hochgeladen' and nr not in neu:
+            if t[3] in ('xml-hochgeladen', 'bestellt') and nr not in neu:
                 t0 = dt.datetime.fromisoformat(t[1].replace('Z', '+00:00')); jetzt = dt.datetime.now(dt.timezone.utc)
                 alter = (jetzt - t0).total_seconds() / 3600
                 # 20.10.2026 (#1027): Fortura stornierte nach 20,7 h per MAIL (kein Rückkanal im Ordner: /home/ORDERS und /home/DESADV leer,
@@ -714,7 +730,7 @@ def _stufe2(led, zeilen, offen, gehalten, gruende, zugang):
                 # Härtung 6: gezählt werden Werktage-Stunden (Fortura arbeitet Mo–Fr): Freitag-Abend-Bestellung warnt nicht am Samstag.
                 # 08.12.2026 (Prüfer F1): ab 15.12. 12 Werktags-Stunden, spätestens 23.12. 10 Uhr Ortszeit (fx.lieferschein_ueberfaellig); sonst wie bisher 24.
                 warn, frist = fx.lieferschein_ueberfaellig(t0, jetzt)
-                neu[nr] = (f"{'⚠️ ' if warn else ''}FORTURA: #{nr} XML seit {alter:.0f} h bei Fortura, noch kein Lieferschein"
+                neu[nr] = (f"{'⚠️ ' if warn else ''}FORTURA: #{nr} {'Mail-Bestellung' if t[3] == 'bestellt' else 'XML'} seit {alter:.0f} h bei Fortura, noch kein Lieferschein"
                            + (f' ({frist}) — Posteingang info@luxestyle.ch auf Storno-Mail von fortura.ch prüfen, sonst nachfragen' if warn else ''))
     except Exception as e:
         neu['_'] = f'⚠️ FORTURA-XML: {str(e)[:140]}'
@@ -887,8 +903,8 @@ def main():
     # «bereit»/«nicht-lagernd» machte sonst für immer «XML seit n h, noch kein Lieferschein» (ab 24 h mit ⚠️). Beendet wird nur bei
     # belegtem Storno/voller Erstattung (_ist_beendet), nie, weil die Bestellung bloss nicht in der Liste auftaucht.
     for nr, t in sorted(led.items()):
-        if t[3] in ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'nicht-lagernd') and nr not in gesehen and _ist_beendet(nr):
-            if t[3] in ('xml-hochgeladen', 'xml-unterwegs'):
+        if t[3] in ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'bestellt', 'nicht-lagernd') and nr not in gesehen and _ist_beendet(nr):
+            if t[3] in WARTET_AUF_LIEFERSCHEIN:
                 # Härtung (Prüfer): das XML liegt bei Fortura — «storniert» wäre still, Fortura liefert trotz Erstattung. Dauerzeile bis `--geklaert`.
                 t[3] = 'storniert-xml'; t[4] = f"{t[4]} · Shopify storniert/erstattet {dt.datetime.now(dt.timezone.utc):%Y-%m-%d}, XML lag bei Fortura"
             else:
@@ -2062,11 +2078,12 @@ def _test_urlopen(req, timeout=0):
 
         # ---------- F5: Sendung OHNE Trackingnummer (Lieferschein in ECHTER Form) ----------
         POS1 = (('93583', 'Testartikel Kostüm Grösse M', '4000000000001', '1', '1'),)
-        lief_bytes = fx.desadv_fixture(order_no='LX3201', positionen=POS1)
+        heute_ch = dt.datetime.now(U).strftime('%d.%m.%Y')            # 29.12.2026: Lieferschein von heute — ein alter wird ohne Versandmail eingetragen (eigene Fälle weiter unten)
+        lief_bytes = fx.desadv_fixture(order_no='LX3201', positionen=POS1, lieferdatum=heute_ch)
         d_ = fx.lies_delvry(lief_bytes)
         pruef('F8 Parser liest den Lieferschein in echter Form (Wurzel Opacc.DESADV, UTF-8-BOM ohne Deklaration, ORDER_DATE, leere Trackingliste)',
               lief_bytes.startswith(b'\xef\xbb\xbf<Opacc.DESADV>') and d_ and d_[0]['order_no'] == 'LX3201' and d_[0]['tracking'] == [] and d_[0]['order_datum'] == '01.12.26'
-              and d_[0]['datum'] == '04.12.2026' and d_[0]['positionen'][0][:3] == ('93583', '1', '1'), d_)
+              and d_[0]['datum'] == heute_ch and d_[0]['positionen'][0][:3] == ('93583', '1', '1'), d_)
         led = neu_ledger(); led['3201'] = ['3201', iso_vor(60 * 30), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3201.xml']; schreibe(led)
         desadv['20261201-100000_FO_M10_DESADV_SND_V00001'] = lief_bytes
         shop['3201'] = [('fortura-93583', 1)]
@@ -2096,13 +2113,13 @@ def _test_urlopen(req, timeout=0):
         pruef('F5 Lieferschein ohne gelieferte Menge (alles 0) → KEINE Sendung, Warnzeile «ohne gelieferte Menge»', not gesendet_voll and led['3204'][3] == 'versandt'
               and any('#3204' in x and 'ohne gelieferte Menge' in x for x in z), (led['3204'], z))
         led = neu_ledger(); led['3205'] = ['3205', iso_vor(600), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3205.xml']; schreibe(led)
-        desadv.clear(); desadv['20261201-140000_FO_M10_DESADV_SND_V00005'] = fx.desadv_fixture(order_no='LX3205', tracking=('0150912345678',), positionen=POS1)
+        desadv.clear(); desadv['20261201-140000_FO_M10_DESADV_SND_V00005'] = fx.desadv_fixture(order_no='LX3205', tracking=('0150912345678',), positionen=POS1, lieferdatum=heute_ch)
         shop['3205'] = [('fortura-93583', 1)]
         stufe2(led, [], {})
         pruef('F5 Gegenprobe: MIT Nummer bleibt alles wie heute (trackingInfo DPD + Nummer, notifyCustomer)', len(gesendet_voll) == 1 and gesendet_voll[0].get('trackingInfo') == {'company': 'DPD', 'numbers': ['0150912345678']}
               and gesendet_voll[0]['notifyCustomer'] is NOTIFY and 'DPD 0150912345678' in led['3205'][4], (gesendet_voll, led['3205']))
         led = neu_ledger(); led['3206'] = ['3206', iso_vor(600), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3206.xml']; schreibe(led)
-        desadv.clear(); desadv['20261201-150000_FO_M10_DESADV_SND_V00006'] = fx.desadv_fixture(order_no='LX3206', positionen=POS1)
+        desadv.clear(); desadv['20261201-150000_FO_M10_DESADV_SND_V00006'] = fx.desadv_fixture(order_no='LX3206', positionen=POS1, lieferdatum=heute_ch)
         shop['3206'] = [('fortura-93583', 1)]
         NOTIFY_alt, NOTIFY = NOTIFY, False
         try:
@@ -2110,6 +2127,77 @@ def _test_urlopen(req, timeout=0):
         finally:
             NOTIFY = NOTIFY_alt
         pruef('F5 NOTIFY=0 schaltet die Versandmail auch ohne Nummer ab (notifyCustomer False)', len(gesendet_voll) == 1 and gesendet_voll[0]['notifyCustomer'] is False, gesendet_voll)
+        desadv.clear()
+
+        # ---------- 29.12.2026 (#1059): Mail-Bestellung («bestellt»), Packungseinheit 10, alter Lieferschein ----------
+        feed_vorher_1059 = open(fx.FEED, encoding='cp1252').read()
+        with open(fx.FEED, 'w', encoding='cp1252') as f:
+            f.write('ArtNr|Internet_VE|Lagerbestand Fortura|\n93583|1|50|\n59774|10|50|\n')
+        gql_vor_1059 = gql
+        beendet_ = set()                                          # Nummern, die Shopify als voll erstattet führt
+
+        def _gql_1059(q, v=None):
+            if 'financial_status:paid' in q:
+                return {'orders': {'pageInfo': {'hasNextPage': False}, 'nodes': []}}
+            if 'displayFinancialStatus' in q:
+                nr_ = v['q'].split('#')[1]
+                return {'orders': {'nodes': [{'name': '#' + nr_, 'cancelledAt': None, 'displayFinancialStatus': 'REFUNDED' if nr_ in beendet_ else 'PAID', 'transactions': []}]}}
+            return _gql(q, v)
+        gql = _gql_1059
+
+        def tag_vor(n_):
+            return (dt.datetime.now(U) - dt.timedelta(days=n_)).strftime('%d.%m.%Y')
+
+        def zehn(menge_, art_='59774'):
+            return ((art_, 'Testartikel', '4000000000002', '10', str(menge_)),)
+
+        def lauf_1059(nr_, menge_, datum_, pos_='59774×1', status_='bestellt', lief_=True, alt_min=60 * 24 * 21):
+            """Ein ganzer main()-Lauf: im Ledger steht NUR diese eine Bestellung. Rückgabe: Ausgabe."""
+            l_ = neu_ledger(); l_[nr_] = [nr_, iso_vor(alt_min), pos_, status_, 'Mail an den Lieferanten']; schreibe(l_)
+            shop[nr_] = [('fortura-' + pos_.split('×')[0], int(pos_.split('×')[1]))]
+            if lief_:
+                desadv['20261210-074804_FO_M10_DESADV_SND_V0009.XML'] = fx.desadv_fixture(order_no='LX' + nr_, tracking=('06085100000001',), positionen=zehn(menge_), lieferdatum=datum_)
+            sys.argv = ['x']; b_ = io.StringIO()
+            with contextlib.redirect_stdout(b_):
+                main()
+            return b_.getvalue()
+        try:
+            a_ = lauf_1059('4001', 10, tag_vor(17))
+            pruef('#1059 main(): die einzige offene Bestellung ist per MAIL bestellt («bestellt») → der Lieferschein wird gelesen, genau eine Sendung mit DPD-Nummer, Ledger «erfuellt»',
+                  ledger()['4001'][3] == 'erfuellt' and len(gesendet_voll) == 1 and gesendet_voll[0]['trackingInfo'] == {'company': 'DPD', 'numbers': ['06085100000001']}
+                  and 'DPD 06085100000001' in ledger()['4001'][4] and 'Lieferschein' in ledger()['4001'][4], (ledger().get('4001'), gesendet_voll, a_))
+            pruef('#1059 zehn Stück auf dem Lieferschein = EINE Verkaufseinheit «· 10 Stück» (Packungseinheit 10): Menge 1, weder «zu viel» noch Warnzeile',
+                  gesendet_voll and gesendet_voll[0]['lineItemsByFulfillmentOrder'][0]['fulfillmentOrderLineItems'] == [{'id': 'li-fortura-59774', 'quantity': 1}] and '⚠️' not in a_ and 'zu viel' not in a_, (gesendet_voll, a_))
+            pruef('#1059 Lieferschein 17 Tage alt → Sendung OHNE Versandmail, die Zeile sagt es', gesendet_voll and gesendet_voll[0]['notifyCustomer'] is False and 'ohne Versandmail' in a_, (gesendet_voll, a_))
+            lauf_1059('4002', 10, tag_vor(VERSANDMAIL_MAX_TAGE))
+            pruef('#1059 Grenze: Lieferschein genau so alt wie erlaubt → Versandmail wie immer', len(gesendet_voll) == 1 and gesendet_voll[0]['notifyCustomer'] is NOTIFY, gesendet_voll)
+            lauf_1059('4003', 10, tag_vor(VERSANDMAIL_MAX_TAGE + 1))
+            pruef('#1059 Grenze: ein Tag älter → ohne Versandmail', len(gesendet_voll) == 1 and gesendet_voll[0]['notifyCustomer'] is False, gesendet_voll)
+            lauf_1059('4004', 10, 'unlesbar')
+            pruef('#1059 Datum unlesbar → Normalweg mit Versandmail', len(gesendet_voll) == 1 and gesendet_voll[0]['notifyCustomer'] is NOTIFY, gesendet_voll)
+            lauf_1059('4005', 1, tag_vor(1))
+            pruef('#1059 Fortura zählt Einheiten statt Stück (1 von 1) → ebenfalls voll geliefert', ledger()['4005'][3] == 'erfuellt' and len(gesendet_voll) == 1, (ledger().get('4005'), gesendet_voll))
+            a_ = lauf_1059('4006', 5, tag_vor(1))
+            pruef('#1059 Gegenprobe: 5 von 10 Stück → KEINE volle Einheit, keine Sendung, Warnzeile «Teillieferung 59774 5/10 Stück»', not gesendet_voll and '⚠️' in a_ and '59774 5/10 Stück' in a_, (gesendet_voll, a_))
+            lauf_1059('4007', 20, tag_vor(1))
+            pruef('#1059 Gegenprobe: 20 Stück statt 10 → «abweichend» (zu viel)', ledger()['4007'][3] == 'abweichend' and 'zu viel' in ledger()['4007'][4], ledger().get('4007'))
+            lauf_1059('4008', 10, tag_vor(1), pos_='93583×1')
+            pruef('#1059 Gegenprobe: fremde Artikelnummer auf dem Lieferschein bleibt «abweichend»', 'nicht bestellt' in ledger()['4008'][4] or ledger()['4008'][3] in ('abweichend', 'versandt'), ledger().get('4008'))
+            os.rename(fx.FEED, fx.FEED + '.weg')
+            lauf_1059('4009', 10, tag_vor(1))
+            os.rename(fx.FEED + '.weg', fx.FEED)
+            pruef('#1059 ohne Feed keine Packungseinheit → strenge Regel wie bisher («abweichend», 10/1 zu viel)', ledger()['4009'][3] == 'abweichend' and '10/1 zu viel' in ledger()['4009'][4], ledger().get('4009'))
+            a_ = lauf_1059('4010', 0, '', lief_=False)
+            pruef('#1059 per Mail bestellt, seit 21 Tagen kein Lieferschein → Warnzeile «Mail-Bestellung seit …» und EIN Push «kein-lieferschein»',
+                  '⚠️ FORTURA: #4010 Mail-Bestellung seit' in a_ and 'noch kein Lieferschein' in a_ and len([x_ for x_ in gepusht if x_[0] == 'fortura-LX4010-kein-lieferschein']) == 1, (a_, gepusht))
+            a_ = lauf_1059('4011', 0, '', lief_=False, alt_min=5)
+            pruef('#1059 Gegenprobe: vor 5 Minuten per Mail bestellt → Zeile ohne ⚠️, kein Push', 'FORTURA: #4011 Mail-Bestellung seit' in a_ and '⚠️' not in a_ and not gepusht, (a_, gepusht))
+            beendet_.add('4012')
+            a_ = lauf_1059('4012', 0, '', lief_=False)
+            pruef('#1059 per Mail bestellt, in Shopify voll erstattet → «storniert-xml» (Fortura liefert sonst trotzdem), Dauerzeile', ledger()['4012'][3] == 'storniert-xml', (ledger().get('4012'), a_))
+        finally:
+            gql = gql_vor_1059
+            open(fx.FEED, 'w', encoding='cp1252').write(feed_vorher_1059)
         desadv.clear()
 
         # ---------- F8: Land LI, nicht darstellbare Zeichen, typografische Satzzeichen ----------

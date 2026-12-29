@@ -243,6 +243,7 @@ def bestand_hinweis(nr, lesen=None, ledger=None):
 
 
 FORTURA_LEDGER = os.path.join(REPO, "dropship/_fortura_bestellungen.tsv")
+FORTURA_MAIL_FRIST_H = 72      # Werktage-Stunden, bis eine per Mail/von Hand bestellte Fortura-Bestellung ohne Lieferschein auffällt
 
 
 def fortura_stand(nr, h, pfad=FORTURA_LEDGER, jetzt=None):
@@ -265,7 +266,9 @@ def fortura_stand(nr, h, pfad=FORTURA_LEDGER, jetzt=None):
         h_frist = werktag_stunden(_jetzt - _dt.timedelta(hours=h), _jetzt)
     except Exception:
         h_frist = h
-    ok = fst == "bestellt" or (fst == "xml-hochgeladen" and h_frist <= 24)   # 20.10.2026: 48 → 24 h (#1027: Fortura stornierte nach 20,7 h per Mail)
+    ok = (fst == "bestellt" and h_frist <= FORTURA_MAIL_FRIST_H) or (fst == "xml-hochgeladen" and h_frist <= 24)   # 20.10.2026: 48 → 24 h (#1027: Fortura stornierte nach 20,7 h per Mail)
+    if fst == "bestellt" and not ok:      # 29.12.2026 (#1059): «bestellt» galt für immer als in Ordnung; 21 Tage fiel niemandem auf, dass der Lieferschein seit dem 10.12. bei Fortura lag
+        return "Fortura: bestellt, kein Lieferschein gelesen → python3 automation/fortura_xml.py --liste", " ⚠️"
     # 20.10.2026 (Härtung 2): «xml-unterwegs» = Absturz zwischen Senden und Quittung — der Betreiber muss bei Fortura nachfragen (`--erneut`/`--bestellt`)
     if fst == "xml-unterwegs":
         return f"Fortura: UPLOAD-UNKLAR · {info[:80]}", " ⚠️"
@@ -413,7 +416,8 @@ def selbsttest():
                (fortura_stand("1030", 60, f.name, jetzt=mi), ("Fortura: xml-hochgeladen", " ⚠️")),
                (fortura_stand("1030", 40, f.name, jetzt=so), ("Fortura: xml-hochgeladen", "")),      # Freitag-Abend-Bestellung warnt nicht am Wochenende
                (fortura_stand("1031", 1, f.name), ("Fortura: bereit", " ⚠️")),
-               (fortura_stand("1032", 90, f.name), ("Fortura: bestellt", "")),
+               (fortura_stand("1032", 90, f.name, jetzt=mi), ("Fortura: bestellt", "")),              # 60 Werktage-Stunden
+               (fortura_stand("1032", 21 * 24, f.name, jetzt=mi), ("Fortura: bestellt, kein Lieferschein gelesen → python3 automation/fortura_xml.py --liste", " ⚠️")),   # 29.12.: #1059
                (fortura_stand("1099", 1, f.name), ("Fortura: unbekannt", " ⚠️"))]
     os.unlink(f.name)
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".tsv") as f:     # 13.10.2026 Nachtrag N2

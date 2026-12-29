@@ -6758,3 +6758,21 @@ gid://shopify/Product/15495135068545	taschen	Kellner-Münztasche mit Münzspende
 gid://shopify/Product/15495136117121	kleider	Ballonkleid für Damen mit Karreeausschnitt und Taschen
 gid://shopify/Product/15495136870785	kleider	Langes Spitzenkleid mit V-Ausschnitt und langen Ärmeln
 gid://shopify/Product/15495140311425	kleider	Langes Chiffonkleid in Wickeloptik mit Bindegürtel
+gid://shopify/Product/15495193788801	taschen	Rucksack mit Überschlag, auch als Umhängetasche tragbar
+gid://shopify/Product/15495195033985	kleider	Midikleid für Damen mit Rosenmuster und Faltenrock
+gid://shopify/Product/15495212794241	kleider	Minikleid für Damen mit Neckholder und Plüschbesatz
+gid://shopify/Product/15495223476609	kleider	Neckholderkleid für Damen mit Wasserfallausschnitt
+gid://shopify/Product/15495229407617	taschen	Umhängetasche für Herren mit Doppelreissverschluss
+gid://shopify/Product/15495405633921	kleider	Kurzes Damenkleid mit asymmetrischem Plissee
+gid://shopify/Product/15495408550273	kleider	Damen-Minikleid mit Plisseesaum und Zierknöpfen
+gid://shopify/Product/15495409828225	kleider	Plisseekleid für Damen mit asymmetrischem Ausschnitt
+gid://shopify/Product/15495589462401	kleider	Damen-Maxikleid mit Streifenmuster und Bindeband
+gid://shopify/Product/15495725187457	kleider	Minikleid für Damen in Samtoptik mit Rüschensaum
+gid://shopify/Product/15496274182529	kleider	Minikleid für Damen mit Carmen-Ausschnitt und Plissee
+gid://shopify/Product/15496335458689	kleider	Damenkleid mit Ballonärmeln im Leopardenmuster
+gid://shopify/Product/15496335982977	kleider	Chiffonkleid mit freien Schultern in grossen Grössen
+gid://shopify/Product/15496358887809	taschen	Rucksack für Herren mit zwei Pattentaschen
+gid://shopify/Product/15496372781441	kleider	Hochgeschlossenes Maxikleid für Damen mit Ballonärmeln
+gid://shopify/Product/15496384151937	taschen	Satteltasche mit LED-Blinker und Warnzeichen
+gid://shopify/Product/15496410038657	taschen	Sporttasche mit Affenmotiv in zwei Ausführungen
+gid://shopify/Product/15496425996673	kleider	Neckholderkleid für Damen mit seitlicher Raffung

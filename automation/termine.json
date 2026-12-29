@@ -350,6 +350,15 @@
    "quelle": "ERINNERUNGEN-SICHERUNG.tsv:167; dropship/cj-queue-2112/"
   },
   {
+   "id": "ch-lager-lieferzeit-neu",
+   "titel": "Lieferzeit «ab Schweizer Lager» neu entscheiden (heute 5–20 Werktage)",
+   "ab": "2026-12-30T08:00Z",
+   "bis": "2027-01-05T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Die Grundlage vom 27.12. war falsch: #1059 war nicht 12 Werktage offen, Fortura hat nach 2 Werktagen verschickt (Bestellung 08.12., Lieferschein-Datei 10.12.). #1031: Zustellung nach 6 Werktagen. Zustelltag von #1059 aus Shopify lesen (fulfillments displayStatus/deliveredAt/events) und auf eine Fortura-Antwort im Thread LX1059 schauen. Liegen beide Zustellungen bei höchstens 6 Werktagen: Spanne auf 3–8 Werktage (ch_lager_lieferzeit_2712.py mit SPANNE=3-8, vorher Muster für «5–20» prüfen, Wächter-Konstanten im Patch, Kasse und Google über versand_transit_wache.py, Klaviyo-Vorlage). Sonst 5–20 lassen. Vor der Fasnacht entscheiden.",
+   "quelle": "GEDAECHTNIS-JOURNAL.md 29.12.2026 📦 Lieferschein; 27.12.2026 🚚"
+  },
+  {
    "id": "fortura-pauschale",
    "titel": "Fortura-Versandpauschale ab 01.04.: Margen messen, Preisplan",
    "ab": "2027-03-01T09:07Z",

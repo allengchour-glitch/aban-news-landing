@@ -556,11 +556,14 @@ def positionen_aus_text(txt):
     return out
 
 
-def abgleich(bestellt, positionen):
+def abgleich(bestellt, positionen, ve=None):
     """13.10.2026 Nachtrag (N2/N3): Lieferschein gegen UNSERE Bestellung — nie die Mengen des Lieferscheins gegen sich selbst.
     bestellt: {artnr: menge} (Ledger); positionen: lies_delvry()[i]['positionen'].
     → (geliefert {norm_artnr: menge} NUR für bestellte Artikel, fehlt [«A g/b»], fremd [«…»]).
-    fremd = Position mit unbekannter Artikelnummer (Ersatzartikel), unlesbare Menge oder Mehrlieferung → Status «abweichend»."""
+    fremd = Position mit unbekannter Artikelnummer (Ersatzartikel), unlesbare Menge oder Mehrlieferung → Status «abweichend».
+    29.12.2026 (#1059): ve = {artnr: Packungseinheit} aus dem Feed. Wir verkaufen «· 10 Stück» als EINE Einheit, Fortura zählt auf dem Lieferschein je nach Artikel Stück (10)
+    oder Einheiten (1; schriftlich bestätigt 09.12.). Beides ist eine volle Lieferung; dazwischen (5 von 10) ist eine Teillieferung. Ohne ve gilt die strenge Regel wie bisher."""
+    packung = {norm_artnr(a): int(v) for a, v in (ve or {}).items() if v and int(v) > 1}
     soll = {}
     for a, m in bestellt.items():
         soll[norm_artnr(a)] = (a, soll.get(norm_artnr(a), (a, 0))[1] + m)
@@ -577,6 +580,13 @@ def abgleich(bestellt, positionen):
     fehlt = []
     for n, (a, m) in soll.items():
         g = geliefert.get(n, 0)
+        if n in packung and g > m:              # in Stück gezählt → in unsere Verkaufseinheiten umrechnen
+            stueck = m * packung[n]
+            if g <= stueck:
+                geliefert[n] = g // packung[n]
+                if g < stueck:
+                    fehlt.append(f'{a} {g}/{stueck} Stück')
+                continue
         if g < m:
             fehlt.append(f'{a} {g}/{m}')
         elif g > m:

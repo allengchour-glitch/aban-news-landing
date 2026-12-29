@@ -1264,10 +1264,10 @@ def abn_engine():
             engine_kennt_mail = 'mail-gesendet' in E.RANG
             if engine_kennt_mail:
                 pruefe('8 Engine kennt «mail-gesendet» (A2 eingebaut): Lieferschein → versandt/erfuellt', T.zeile('9502')[3] in ('versandt', 'erfuellt', 'teilgeliefert', 'abweichend'), T.zeile('9502'))
-                pruefe('8 …und auch für «bestellt» (von Hand oder per Mail bestellt, Lage von #1059): Lieferschein → versandt/erfuellt', T.zeile('9503')[3] in ('versandt', 'erfuellt', 'teilgeliefert', 'abweichend'), T.zeile('9503'))
             else:
-                print('  Hinweis: die Engine kennt «mail-gesendet» noch nicht (A2 offen) — ein Lieferschein zu «mail-gesendet»/«bestellt» wird derzeit still übergangen; Zeilen bleiben unversehrt')
-                pruefe('8 Engine (A0): ein Lieferschein zu «mail-gesendet»/«bestellt» zerstört die Zeile nicht (er wird übergangen, nichts geht verloren)', T.zeile('9502') == vor['9502'] and T.zeile('9503') == vor['9503'], (T.zeile('9502'), T.zeile('9503')))
+                print('  Hinweis: die Engine kennt «mail-gesendet» noch nicht (A2 offen) — ein Lieferschein zu «mail-gesendet» wird derzeit still übergangen; die Zeile bleibt unversehrt')
+                pruefe('8 Engine (A0): ein Lieferschein zu «mail-gesendet» zerstört die Zeile nicht (er wird übergangen, nichts geht verloren)', T.zeile('9502') == vor['9502'], T.zeile('9502'))
+            pruefe('8 «bestellt» (von Hand oder per Mail bestellt, Lage von #1059, behoben 29.12.2026): Lieferschein → versandt/erfuellt', T.zeile('9503')[3] in ('versandt', 'erfuellt', 'teilgeliefert', 'abweichend'), T.zeile('9503'))
             # doppelte Zeilen (git merge --union): später «bereit», früher «mail-gesendet» — die Engine nimmt bei gleichem Rang die spätere
             if not engine_kennt_mail:
                 open(E.LEDGER, 'w').write('nr\tzeit\tpositionen\tstatus\tfortura_auftrag\n9510\tz\t59774×1\tmail-gesendet\tmail\n9510\tz\t59774×1\tbereit\t\n')
@@ -1282,12 +1282,8 @@ def abn_engine():
             T.bestellung('9520', status='bestellt', spalte5='Mail an die Lieferantin (von Hand)')
             desadv['D9520.xml'] = lieferschein('9520')
             lauf_engine()
-            if engine_kennt_mail:
-                pruefe('8 A2: die einzige offene Bestellung steht auf «bestellt» (Lage von #1059): die Engine liest den Lieferschein und trägt die Sendung ein',
-                       T.zeile('9520')[3] in ('versandt', 'erfuellt', 'teilgeliefert', 'abweichend') and len(gesendet_sendung) == 1, (T.zeile('9520'), len(gesendet_sendung)))
-            else:
-                pruefe('8 Messung (A0): die einzige offene Bestellung steht auf «bestellt» (Lage von #1059): die Engine liest den Lieferschein heute NICHT (das Tor OFFEN_STATI schliesst stufe2) → A2 muss Tor und Zustandsliste der Lieferscheine erweitern, BEVOR der erste Lieferschein zu #1059 kommt',
-                       T.zeile('9520')[3] == 'bestellt' and not gesendet_sendung, (T.zeile('9520'), len(gesendet_sendung)))
+            pruefe('8 A2: die einzige offene Bestellung steht auf «bestellt» (Lage von #1059, behoben 29.12.2026): die Engine liest den Lieferschein und trägt die Sendung ein',
+                   T.zeile('9520')[3] in ('versandt', 'erfuellt', 'teilgeliefert', 'abweichend') and len(gesendet_sendung) == 1, (T.zeile('9520'), len(gesendet_sendung)))
             if engine_kennt_mail:
                 # VE-Artikel «bereit», Schalter an: die Engine legt den Mail-Auftrag an statt «im Portal bestellen»; der Nachbar mit VE 1 geht weiter als XML
                 open(E.LEDGER, 'w').write(kopf)
