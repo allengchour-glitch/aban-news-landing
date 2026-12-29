@@ -180,3 +180,8 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
  .verdient{animation:stern .38s cubic-bezier(.2,1.65,.5,1) backwards}
  @keyframes stern{from{transform:scale(.1) rotate(-36deg);opacity:0}}
 }
+#auswahl #kurz,#pult #duocup{color:#ffe9ab;background:#103c38;border:1px solid #e5c37188;width:100%;font-weight:750}
+#pult #duocup{padding:4px 3px;min-height:32px;font-size:13px;margin:3px 0 6px}
+#auswahl #kurz{min-height:40px}
+#pult #los:active{box-shadow:0 0 0 4px #ffde8277,0 0 25px #ffca6877}
+@media(max-height:660px){#auswahl #rekord{display:none}}

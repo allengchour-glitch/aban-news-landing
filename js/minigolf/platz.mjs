@@ -1,6 +1,6 @@
-import {bewohner,siedlung} from './siedlung.mjs?v=2';
-import {hoehe,schlag,tick} from './physik.mjs?v=2';
-import {farben} from './bild.mjs?v=2';
+import {bewohner,siedlung} from './siedlung.mjs?v=3';
+import {hoehe,schlag,tick} from './physik.mjs?v=3';
+import {farben} from './bild.mjs?v=3';
 const pi=Math.PI;
 export function platz(feld){
  const T=window.THREE;
@@ -139,6 +139,59 @@ export function platz(feld){
    gruppe.castShadow=true;brett.add(gruppe);
   }
  }
+ // Fest verankerte Kulissen außerhalb der spielbaren Banden. Alle Teile
+ // verwenden dieselben Geometrien wie die Bahn und werden mit ihr gebündelt.
+ function gipfelwelt(n){
+  const kupfer='#db8544',mint='#70eddf',schiefer='#304062',schnee='#e3fbff';
+  for(const d of [-1,1]){
+   const x=d*(n===1?3.66:3.85);
+   if(n===0){
+    // Zwei Hängestege mit Kreuzstreben und Messinglaternen am See.
+    box(brett,holz,x,.08,0,.66,.16,4.1);
+    for(let j=-9;j<=9;j++)box(brett,j%3?gold:kupfer,x,.18,j*.214,.7,.075,.197);
+    for(let i=-1;i<=1;i++){
+     const z=i*1.9;
+     zyl(brett,holz,x,.71,z,.093,1.56);
+     zyl(brett,kupfer,x,1.51,z,.158,.13);
+     zyl(brett,'#ffdf78',x,1.71,z,.122,.28);
+     zyl(brett,schiefer,x,1.9,z,.186,.09);
+     if(i<1)for(const s of [-1,1])stange(brett,x,.7+s*.4,z,x,.7-s*.4,z+1.9,.036,holz);
+    }
+    for(let j=0;j<4;j++){
+     const a=x+.26*d,c=-3.72-j*.58;
+     zyl(brett,holz,a,.42,c,.078,.84);
+     for(let k=0;k<3;k++)oval(brett,k===2?'#579b69':'#1b654f',a,.7+k*.39,c,.53-.089*k,.59,.47-.08*k);
+    }
+   }else if(n===1){
+    for(let j=0;j<6;j++){
+     const z=-5.9+1.85*j+.32*d;
+     oval(brett,schnee,x,.09,z,.59,.25,.77);
+     for(let i=0;i<3;i++){
+      const h=.67+.48*Math.cos(j*7+d+i)+.55*(j<3);
+      const q=box(brett,[mint,'#5693d2','#bab2ff'][i],x+(i-1)*.29,h*.46,z+.13*i,.29,h,.29);
+      q.rotation.z=(1-i)*.23;q.rotation.y=.67;
+      box(brett,schnee,q.position.x+.09,h*.75,z+.13*i+.18,.05,h*.39,.042).rotation.z=q.rotation.z;
+     }
+    }
+   }else{
+    // Kuppeln mit goldenen Meridianen und nach außen gerichteten Fernrohren
+    const a=d*2.41,c=-7.94;
+    zyl(brett,schiefer,a,.81,c,1.02,1.62);
+    oval(brett,'#4e789a',a,1.6,c,1.03,1.02,1.03);
+    for(const y of [.17,1.49,1.67])zyl(brett,kupfer,a,y,c,1.08,.084);
+    for(let j=-3;j<=3;j++){
+     const w=j*.39;
+     box(brett,'#ffe898',a+.999*Math.sin(w),.9,c+.999*Math.cos(w),.16,.41,.08).rotation.y=w;
+    }
+    stange(brett,a,2,c,a+d*1.26,3.22,c,.22,schiefer);
+    stange(brett,a+d*1.16,3.12,c,a+d*1.32,3.28,c,.274,gold);
+    for(let j=-5;j<=5;j++){
+     zyl(brett,schiefer,x,.22,j,.083,.44);
+     oval(brett,j%2?mint:'#f8d36c',x,.52,j,.12,.12,.12);
+    }
+   }
+  }
+ }
  function bauen(bahn){
   if(b===bahn){groesse();return}
   b=bahn;folgen=true;schattenAb=0;
@@ -147,12 +200,19 @@ export function platz(feld){
   fahnenzahl.fillText(b.nr+1,65,64);nummer.needsUpdate=true;
   brett.children.forEach(m=>{if(m.isInstancedMesh)m.dispose()});brett.clear();rad.clear();rotor=false;
   neu.splice(0).forEach(g=>g.dispose());
+  licht.color.set(b.cup?['#fff1d3','#dbfbff','#ffd6e7'][b.nr]:'#ffedd1');
+  gruen.color.set(b.cup?['#c3ffe2','#ade6ff','#b8cafa'][b.nr]:'#ffffff');
+  if(b.cup)gipfelwelt(b.nr);
   boden(b);for(const w of b.rand)bande(...w);
   const [x,z]=b.ziel;fahne.position.set(x,hoehe(b,x,z)+.013,z);
   zyl(brett,weiss,x,fahne.position.y,z,.369,.028);
   zyl(brett,schwarz,x,fahne.position.y+.017,z,.334,.027);
   for(const [typ,a,c,r,h] of b.teile){
    if(typ==='b'){bande(a,c,r,h,true);continue}
+   if(typ==='eis'){
+    oval(brett,'#6fc8ec',a,.015,c,r,.024,h);
+    for(let j=-3;j<=3;j++)box(brett,'#cffbff',a+j*.29,.041,c+.25*Math.sin(j),.04,.004,1.52+.66*Math.cos(j)).rotation.y=-.29;
+   }
    if(typ==='wasser'||typ==='sand'){
     const wasser=typ==='wasser';
     oval(brett,wasser?'#00b7d5':'#edbe74',a,.015,c,r,.024,h);
@@ -240,6 +300,7 @@ export function platz(feld){
   }
   return liste;
  }
+ let naehe=0;
  let cx=0,cz=0,letzterZug=-1,ruhe=0;
  const punkt=new T.Vector3(),normalZ=new T.Vector3(0,0,1),hang=new T.Vector3();
  function male(t,stand,ball,pfad,effekte,spuren,aim,zug,zeit){
@@ -256,6 +317,10 @@ export function platz(feld){
   const start=feld.parentElement.classList.contains('start');
   const modus=start?'person':sicht;
   const ego=modus==='ego'&&(!ball||zeit<.25);
+  // Den Ball beim Landen begleiten, vor der Fahne sanft näher kommen.
+  const distanz=Math.hypot(vx-b.ziel[0],vz-b.ziel[1]);
+  const zielZoom=t&&ball&&modus==='person'?Math.max(0,1-distanz/3.6):0;
+  naehe+=(zielZoom-naehe)*(1-Math.exp(-6*dt));
   const fov=ego?73:53;
   if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
   rad.visible=true;
@@ -270,14 +335,15 @@ export function platz(feld){
   }else{
    const weit=Math.max(1,Math.min(1.8,.56/breite));
    const f=ball?Math.min(1,Math.max(0,zeit*2.2)):0;
-   cam.position.set(cx*.95,(4.25+.85*f)*weit+hoehe(b,cx,cz),cz+5.08*weit);
-   cam.rotation.set(-.507-.109*f,0,0);
+   const sprung=Math.min(2,Math.max(0,ball?.y||0));
+   cam.position.set(cx*.95,(4.25+.85*f-.94*naehe)*weit+hoehe(b,cx,cz)+sprung*.57,cz+(5.08-1.24*naehe)*weit);
+   cam.rotation.set(-.507-.109*f-.102*naehe,0,0);
    rad.visible=!rotor||vz>rad.position.z-.46;
    if(rotor&&vz<rad.position.z-.46&&vz>rad.position.z-3.1){
     cam.position.y+=1.9;cam.rotation.x-=.21;
    }
   }
-  leben(t);
+  leben(t,b);
   kopf.visible=!ego;
   for(const bein of spieler.schritte)bein.visible=!ego;
   koerper.children.forEach(o=>{if(o!==arm&&o!==kopf)o.visible=!ego});
@@ -305,7 +371,7 @@ export function platz(feld){
    const [a,c]=s.pos;
    if(j!==i&&Math.hypot(a-vx,c-vz)<.39)k.visible=false;
    if(j===i)k.position.set(vx,hoehe(b,vx,vz)+.175+(ball?.y||0),vz);
-   else k.position.set(a,hoehe(b,a,c)+.175,c);
+   else k.position.set(a,hoehe(b,a,c)+.175+(s.h||0),c);
   }
   marke.visible=!p.aus&&!ball;marke.position.set(vx,hoehe(b,vx,vz)+.028,vz);
   marke.scale.setScalar(1+zug*kraft*.74+.038*Math.cos(t*.006));

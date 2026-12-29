@@ -26,7 +26,11 @@ export function geraeusch(a){
    }
    stufe=neu;
   },
-  roll(v){rollen.g.setTargetAtTime(Math.min(.11,v*.016),a.currentTime,.035);rollen.f.frequency.value=200+v*48},
+  roll(v,belag){
+   const eis=belag==='eis',sand=belag==='sand';
+   rollen.g.setTargetAtTime(Math.min(sand?.16:eis?.065:.11,v*.016),a.currentTime,.035);
+   rollen.f.frequency.setTargetAtTime((eis?1420:sand?580:200)+v*(eis?107:48),a.currentTime,.045);
+  },
   akzent(art,kraft){
    const jetzt=a.currentTime;
    if(art==='schlag'){

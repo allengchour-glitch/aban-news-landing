@@ -1,5 +1,5 @@
 // Feststehende Kamera. Gelände, Holz, Schatten und Vegetation nur beim Bahnwechsel zeichnen.
-import {schlag,tick} from './physik.mjs?v=2';
+import {schlag,tick} from './physik.mjs?v=3';
 export const farben=['#fffdf4','#ff8440','#58d4ff','#f79af2'];
 export function szene(feld){
  const boden=feld.querySelector('canvas'),film=feld.querySelectorAll('canvas')[1];
@@ -98,10 +98,10 @@ export function szene(feld){
    }
    return;
   }
-  const pool=art==='wasser'||art==='sand';
+  const pool=art==='wasser'||art==='sand'||art==='eis';
   if(pool){
    oval(u,v,d*a+.04*d,d*c*.77+.04*d,'#fce59a');
-   oval(u,v,d*a,d*c*.77,art==='wasser'?verlauf(u,v-d*c,u,v+d*c,'#075883','#11bace','#a9ffff'):verlauf(u,v-d*c,u,v+d*c,'#bd793b','#ffdf94','#f2cd7b'));
+   oval(u,v,d*a,d*c*.77,art==='eis'?'#a3ecff':art==='wasser'?verlauf(u,v-d*c,u,v+d*c,'#075883','#11bace','#a9ffff'):verlauf(u,v-d*c,u,v+d*c,'#bd793b','#ffdf94','#f2cd7b'));
    ctx.save();ctx.clip();
    for(let i=0;i<170;i++)oval(u+d*a*(2*zuf()-1),v+d*c*(1.6*zuf()-.8),d*(art==='wasser'?.13:.026),d*.013,i%2?'#ffffff6e':'#21392d2a');
    ctx.restore();
@@ -146,7 +146,7 @@ export function szene(feld){
    ctx.fillRect(...ort(zuf()*7-3.5,zuf()*14-7),.026*s,.038*s);
   }
   for(let i=0;i<9;i++)linie([...p,p[0]],'#06412316',s*(1.12-i*.11));
-  for(const o of b.teile)if(o[0]==='wasser'||o[0]==='sand')obstacle(o);
+  for(const o of b.teile)if(o[0]==='wasser'||o[0]==='sand'||o[0]==='eis')obstacle(o);
   const [x,z]=b.ziel,f=sk(z);
   oval(...ort(x,z),1.02*f,.77*f,'#e1ff9335');
   oval(...ort(x,z),.347*f,.27*f,'#f7f3be');
@@ -165,7 +165,7 @@ export function szene(feld){
    oval(...ort(x,z,.24),s*.12,s*.095,'#fbd274');
    oval(...ort(x,z,.24),s*.041,s*.033,'#733620');
   }
-  for(const o of b.teile)if(!['wasser','sand'].includes(o[0]))obstacle(o);
+  for(const o of b.teile)if(!['wasser','sand','eis'].includes(o[0]))obstacle(o);
   for(const dir of [-1,1]){
    decor(dir*3.7,-5.25,2);decor(dir*4.14,3.66,1);
    if(b.profil.length===8&&b.profil[3][1]===-2)decor(dir*2.95,.45,2);
