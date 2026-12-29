@@ -4194,3 +4194,5 @@ gid://shopify/Product/15504189522305	ok	Fitness-Tracker mit Bluetooth-Kopfhörer
 gid://shopify/Product/16603739816327	ok	Beintasche mit LED-Display, auch zum Umhängen
 gid://shopify/Product/15449429410177	ok	Bluetooth-Lautsprecher mit kabelloser Ladestation
 gid://shopify/Product/15504149578113	ok	Runde Smartwatch mit Edelstahlgehäuse und Krone
+gid://shopify/Product/15516154626433	ok	Smartwatch mit eckigem Display und Aluminiumgehäuse
+gid://shopify/Product/16732316402055	nicht-versendbar	LED-Spiegelleuchte mit schwenkbarem Arm
