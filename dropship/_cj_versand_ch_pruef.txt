@@ -25623,3 +25623,8 @@ statement-ohrstecker-etincelle-blute-kristall	-	-	-	unklar keine CJ-SKU	landesei
 ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
 trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
+bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+mini-futterschalen-fur-heimtiere-12er-set-605700	2604090755451606100	16	5.00	ok	landeseite
+armelloses-jeanskleid-mit-rundhals-624900	2607161143101625600	16	10.09	ok	landeseite
+led-projektionswecker-mit-sprachfunktion-986368	1387220434889609216	7	8.38	ok	landeseite
