@@ -8,9 +8,9 @@ async function adresse(schluessel){
   const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(schluessel));
   return Array.from(new Uint8Array(hash,0,16),x=>x.toString(16).padStart(2,"0")).join("");
 }
-const phasen=["platz","verstecken","jagd","ende"];
+const phasen=["platz","verstecken","jagd","ende","paar","wartet"];
 function gueltig(d){
-  return phasen.includes(d.phase) && Array.isArray(d.namen) && d.namen.length>0 &&
+  return (d.spiel===undefined || typeof d.spiel==="string" && /^[a-z-]{2,32}$/.test(d.spiel)) && phasen.includes(d.phase) && Array.isArray(d.namen) && d.namen.length>0 &&
     d.namen.length<=12 && d.namen.every(n=>typeof n==="string" && n.trim() &&
       n.length<=16 && !/[<>&\p{Cc}\p{Cf}]/u.test(n));
 }
@@ -56,7 +56,7 @@ export async function onRequest({request,env}){
       for(const g of [...fern,...Object.values(nah)]){
         if(g.bis>jetzt && !(alle.get(g.id)?.bis>g.bis))alle.set(g.id,g);
       }
-      const gruppen=[...alle.values()].filter(gueltig).map(({id,namen,phase})=>({id,namen,phase}));
+      const gruppen=[...alle.values()].filter(gueltig).map(({id,namen,phase,spiel})=>({id,namen,phase,spiel}));
       return antwort({gruppen});
     }
     const id=await adresse(d.key);
@@ -70,8 +70,8 @@ export async function onRequest({request,env}){
       for(const k in nah)if(nah[k].bis<=jetzt)delete nah[k];
       const alt=nah[id],ende=d.art==="ende";
       if(ende && alt && !alt.namen.length)return;
-      const g={id,bis:jetzt+frist,namen:ende?[]:d.namen,phase:ende?"":d.phase};
-      const vergleich=JSON.stringify([g.namen,g.phase]);
+      const g={id,spiel:d.spiel,bis:jetzt+frist,namen:ende?[]:d.namen,phase:ende?"":d.phase};
+      const vergleich=JSON.stringify([g.namen,g.phase,g.spiel]);
       const neu=!alt || ende || jetzt-alt.fern>=100000 ||
         (jetzt-alt.fern>=4000 && vergleich!==alt.stand);
       let gespeichert=false;

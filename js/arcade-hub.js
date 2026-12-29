@@ -243,7 +243,23 @@
   let platz = null, schreibt = false, wechselt = false;
   const aktuell = q => q?.suche?.bis > Date.now() && O.SPIELE[q.suche.spiel];
   $("personen").oninput = male;
-  $("posten").onclick = () => schalten(platz === null ? "" : null);
+  function gruppenstart(spiel){
+    if(spiel==="minis")spiel=minis[0][0];
+    try{sessionStorage.setItem("arcadeGruppenstart",spiel)}catch{}
+    location.assign("/versteck#gruppe="+spiel);
+  }
+  function gruppenwahl(){
+    const feld=el("select","feld");
+    feld.setAttribute("aria-label","Gruppenspiel");
+    for(const [key,s] of Object.entries(O.SPIELE)){
+      if(key!=="minis")feld.add(new Option(s.n,key));
+    }
+    blatt(el("h2","","Gruppe erstellen"),feld,
+      el("p","","Bis zu 12 Personen. Spielnamen sind öffentlich. Ihr könnt das Spiel in der Gruppe wechseln."),
+      knopf("Öffentliche Gruppe erstellen",()=>gruppenstart(feld.value),"knopf gelb gross"),
+      knopf("Lobby für zwei öffnen",()=>schalten("")));
+  }
+  $("posten").onclick = () => platz===null?gruppenwahl():schalten(null);
   function hinweis(text) { $("meldung").textContent = text; }
   async function schalten(spiel) {
     if (schreibt || wechselt) return;
@@ -620,6 +636,7 @@
       teile.push(knopf(spiel === "flug" ? "Zum Orbitalduell wechseln" : "Zum Koop wechseln", () => zusammen(spiel === "flug" ? "orbital" : "flug")));
     }
     if (s.mini || spiel === "minis") teile.push(miniWahl(spiel, zusammen));
+    teile.push(knopf("Öffentliche Gruppe erstellen",()=>gruppenstart(spiel),"knopf gelb gross"));
     const angebote = el("div","stapel");
     passende(spiel,angebote,fehler);
     teile.push(angebote);
@@ -653,7 +670,7 @@
       else teile.push(el("h3", "", "Gerade ist niemand sonst online"));
     }
     const st = el("div", "stapel");
-    st.append(knopf("Öffentliche Lobby erstellen", () => schalten(spiel)));
+    st.append(knopf("Lobby für zwei öffnen", () => schalten(spiel)));
     st.append(knopf("Link schicken", () => linkSchicken(spiel, fehler), andere.length && O.sichtbar ? "knopf" : "knopf gelb gross"));
     if (s.stadt) {
       st.append(knopf("Eigene Stadt öffnen", () => location.href = s.p));

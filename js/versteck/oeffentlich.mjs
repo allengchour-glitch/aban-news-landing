@@ -16,7 +16,10 @@ export function anzeigen(key,zustand,status){
     const s=zustand();
     const namen=s.spieler.filter(p=>p.dabei).map(p=>
       p.name.replace(/[<>&\p{Cc}\p{Cf}]/gu,"").trim().slice(0,16)||"Gast");
-    const daten={phase:s.phase,namen},stand=JSON.stringify(daten);
+    const wartet=s.mix && s.spieler.some(p=>p.dabei&&!s.mix.paar.includes(p.id));
+    const phase=s.mix?(wartet?"wartet":"paar"):s.phase;
+    const daten={phase,spiel:s.mix?.key||s.gruppenspiel||"versteck",namen};
+    const stand=JSON.stringify(daten);
     if(stand===letzter && Date.now()-zeit<24000)return;
     sendet=true;
     try{
@@ -59,12 +62,13 @@ export function gruppenliste(box){
       const neu=JSON.stringify(gruppen);
       if(stand===neu)return;
       const karten=[];
-      for(const {namen,id,phase} of gruppen){
+      for(const {namen,id,phase,spiel} of gruppen){
         if(!/^[a-f0-9]{32}$/.test(id))continue;
         const voll=namen.length>=12;
         const karte=el("div",""),info=el("div","");
-        const hinweis={platz:"Wartet auf euch",verstecken:"Versteckzeit",jagd:"Jagd · erst zuschauen",ende:"Rundenende"}[phase];
-        info.append(el("b",namen.join(" · ")),el("small",namen.length+"/12 · "+hinweis));
+        const titel=window.AbanOnline?.SPIELE[spiel]?.n||"Versteck dich 3D";
+        const hinweis={wartet:"Partner gesucht",paar:"Runde läuft",platz:"Wartet auf euch",verstecken:"Versteckzeit",jagd:"Jagd · erst zuschauen",ende:"Rundenende"}[phase];
+        info.append(el("b",titel),el("small",namen.join(" · ")),el("small",namen.length+"/12 · "+hinweis));
         const taste=el("button",voll?"Voll":"Beitreten");
         taste.type="button";
         taste.disabled=voll;
@@ -75,7 +79,7 @@ export function gruppenliste(box){
         karte.append(info,taste);
         karten.push(karte);
       }
-      box.replaceChildren(el("strong","Versteck dich 3D · Öffentliche Gruppen"),
+      box.replaceChildren(el("strong","Öffentliche Spielgruppen"),
         el("small","Beim Beitritt erscheint dein Spielname hier."),...karten);
       box.hidden=!karten.length;
       stand=neu;

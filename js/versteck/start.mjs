@@ -1,4 +1,4 @@
-import {adresse,anzeigen} from "./oeffentlich.mjs?v=25";
+import {adresse,anzeigen} from "./oeffentlich.mjs?v=26";
 import {stock,raum} from "./stockwerke.mjs?v=23";
 import {ebene,etage} from "./hotel.mjs?v=20";
 import {absprung,amLift} from "./flucht.mjs?v=20";
@@ -10,7 +10,7 @@ import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=23";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=20";
-import { wechsel } from "./wechsel.mjs";
+import { wechsel } from "./wechsel.mjs?v=26";
 import {
   neu,
   vorlauf,
@@ -203,54 +203,48 @@ function schreiben(p, t) {
   zeile(m);
   sende({ zeile: m });
 }
-const mix = wechsel(
-  () => host,
-  () => id,
-  () => netzwerk,
-  () => {
-    s.mix = null;
-    mix.anzeigen(null);
-    ruhe();
-    alt = "";
-  },
-);
-function minispiele() {
-  if (duo) {
-    dialog.close();
-    parent.KoopRaum.auswahl(true);
-    return;
-  }
-  const da = s.spieler.filter((p) => p.dabei).map((p) => p.id),
-    auswahl = liste(
-      window.MixCatalog.map((e) => e.n),
-      0,
-      "Minispiel",
-    );
-  if (da.length % 2) {
-    fenster(
-      "Zweierteams",
-      text("Für die Duelle braucht ihr eine gerade Spielerzahl. Lade noch jemanden ein."),
-      knopf("Einladen", teilen, true),
-    );
-    return;
-  }
-  fenster(
-    "Minispiele",
-    text("Ihr spielt paarweise. Mit „Platz“ kommt die Gruppe wieder zusammen."),
-    auswahl,
-    knopf(
-      "Zusammen wechseln",
-      () => {
-        dialog.close();
-        ruhe();
-        s.mix = { key: window.MixCatalog[auswahl.selectedIndex].s, id: Date.now(), paar: da };
-        mix.anzeigen(s.mix);
-      },
-      true,
-    ),
-  );
+function zurAuswahl(){
+  s.mix=null;
+  mix.anzeigen(null);
+  ruhe();
+  alt="";
+  if(host && modus==="gruppe")auswahl();
 }
-let gastKarte;
+const mix=wechsel(()=>host,()=>id,()=>netzwerk,zurAuswahl,m=>info(m,4500));
+function paarVerlassen(von){
+  const i=s.mix?.paar.indexOf(von)??-1;
+  if(i<0)return;
+  if(s.mix.tische){
+    const tisch=s.mix.tische.find(t=>t.ids.includes(von));
+    if(tisch.ids[0]==="host" && (von==="host" || tisch.ids.filter(Boolean).length<=2))return zurAuswahl();
+    const bleibt=tisch.ids[0]!==von && tisch.ids.filter(Boolean).length>2;
+    for(const id of tisch.ids)if(id && (!bleibt || id===von))s.mix.paar[s.mix.paar.indexOf(id)]=null;
+    if(bleibt)tisch.ids[tisch.ids.indexOf(von)]=null;
+    else tisch.ids=[];
+    return;
+  }
+  if(i<2)return zurAuswahl();
+  // Die anderen Paare behalten die laufende Runde.
+  s.mix.paar[i]=s.mix.paar[i^1]=null;
+}
+function nachruecken(von){
+  const m=s.mix;
+  if(!m || m.paar.includes(von))return;
+  const frei=s.spieler.find(p=>p.dabei&&p.id!==von&&!m.paar.includes(p.id));
+  if(frei){
+    if(m.tische)m.tische.push({code:window.KoopRaum.tischcode(m.key),ids:[frei.id,von]});
+    m.paar.push(frei.id,von);
+  }
+}
+function spielStarten(key,da){
+  dialog.close();
+  ruhe();
+  const ids=da.map(p=>p.id);
+  const tische=window.KoopRaum.tische(key,ids);
+  s.mix={key,id:Date.now(),tische,paar:tische?ids:ids.slice(0,ids.length-ids.length%2)};
+  mix.anzeigen(s.mix);
+}
+let gastKarte,gastWartet;
 function empfang(von, m) {
   if (!m || typeof m !== "object") return;
   if (!host) {
@@ -287,7 +281,15 @@ function empfang(von, m) {
       melden();
       return;
     }
-    if (netzwerk) mix.anzeigen(s.mix);
+    if(netzwerk){
+      const vorherAktiv=mix.aktiv;
+      mix.anzeigen(s.mix);
+      if(mix.aktiv && !vorherAktiv)dialog.close();
+      if(s.mix && !mix.aktiv && !vorherAktiv && !s.mix.paar.includes(id) && gastWartet!==s.mix.id){
+        gastWartet=s.mix.id;
+        info("Du bleibst in der Gruppe. Warte auf einen Spielpartner.",7000);
+      }
+    }
     if (vorher !== s.phase) {
       dialog.close();
       ruhe();
@@ -298,6 +300,8 @@ function empfang(von, m) {
   let p = spieler(von);
   if (m.an && typeof m.an === "object") {
     if (!p) {
+      if(s.phase==="platz" && s.spieler.length>=12)
+        s.spieler=s.spieler.filter(q=>q.dabei);
       if (s.spieler.length >= 12) {
         netzwerk?.an(von, { voll: true });
         return;
@@ -314,18 +318,18 @@ function empfang(von, m) {
       info(String(m.an.name).slice(0, 16) + " ist da");
       alt = "";
     }
+    const neuDabei=!p.dabei || !p.gemeldet;
     einstellen(p, m.an);
+    p.gemeldet=true;
     p.dabei = true;
+    if(neuDabei)nachruecken(von);
     gruppenstatus?.();
     return;
   }
   if (!p || !p.dabei) return;
   if (s.mix && s.mix.paar.includes(von)) {
     if (m.ende === s.mix.id) {
-      s.mix = null;
-      mix.anzeigen(null);
-      ruhe();
-      alt = "";
+      paarVerlassen(von);
     } else if (m.spiel === s.mix.id) mix.weiter(von, m);
     return;
   }
@@ -341,12 +345,8 @@ function empfang(von, m) {
 function abgang(k) {
   const p = spieler(k);
   if (!p) return;
-  if (s.mix) {
-    s.mix = null;
-    mix.anzeigen(null);
-    alt = "";
-  }
   p.dabei = false;
+  paarVerlassen(k);
   gruppenstatus?.();
   p.mikro = false;
   steuer.delete(k);
@@ -367,6 +367,7 @@ function ort(n, platz=false) {
 function platz(haus = null) {
   dialog.close();
   s.phase = "platz";
+  s.gruppenspiel="versteck";
   s.sucher = null;
   s.radius = 11;
   s.geld = [];
@@ -396,7 +397,7 @@ function platz(haus = null) {
   ruhe();
 }
 let gruppenstatus, gruppenwahl, offen=false;
-let gelistet,abmelden;
+let gelistet,abmelden,startspiel="versteck";
 async function oeffentlich(){
   $("oeffentlich").disabled=true;
   const key=zufall();
@@ -411,6 +412,7 @@ function gruppe(raum,angebot) {
   if (host) s.spieler.push(figur(id));
   betreten("gruppe");
   platz();
+  s.gruppenspiel=startspiel;
   if(host) auswahl();
   else {
     info("Öffne Treffpunkt …",12000);
@@ -651,6 +653,24 @@ function auswahl(solo = false) {
     const namen=text("");
     namen.className="gruppennamen";
     const einladen=senden?reihe(senden,kopie):kopie;
+    const spiele=window.KoopRaum.spiele;
+    const spiel=document.createElement("select");
+    spiel.setAttribute("aria-label","Gruppenspiel");
+    for(const e of spiele)spiel.add(new Option(e.name,e.key));
+    spiel.value=s.gruppenspiel||"versteck";
+    const einstellungen=reihe(grad,radius);
+    const paare=text("");
+    spiel.onchange=()=>{
+      s.gruppenspiel=spiel.value;
+      gruppenstatus();
+    };
+    const verstecken=los.onclick;
+    los.onclick=()=>{
+      const da=s.spieler.filter(p=>p.dabei);
+      if(da.length<2)return;
+      if(spiel.value==="versteck")verstecken();
+      else spielStarten(spiel.value,da);
+    };
     regeln.append(tipp);
     gruppenstatus=()=>{
       const da=s.spieler.filter(p=>p.dabei);
@@ -660,12 +680,17 @@ function auswahl(solo = false) {
       namen.textContent=da.map(p=>p.id===id?(sichtbar?"Du ("+p.name+")":"Du"):p.name).join(" · ");
       kopie.disabled=!offen;
       if(senden)senden.disabled=!offen;
+      const paarspiel=spiel.value!=="versteck";
+      panorama.hidden=einstellungen.hidden=regeln.hidden=paarspiel;
+      paare.hidden=!paarspiel;
+      paare.textContent=window.KoopRaum.vierer(spiel.value)?"Bis zu vier pro Runde. Größere Gruppen spielen parallel.":da.length<3?"Ihr spielt zu zweit. Die Gruppe bleibt beim Wechsel offen.":
+        "Ihr spielt in Zweierteams."+(da.length%2?" "+da.at(-1).name+" wartet auf einen Partner.":"");
       los.disabled=!offen||da.length<2;
       los.textContent=los.disabled?"Warte auf Mitspieler …":"Runde starten";
     };
     gruppenwahl=()=>{
       gruppenstatus();
-      fenster("Deine Gruppe",infozeile,einladen,feld,namen,panorama,reihe(grad,radius),regeln,los);
+      fenster("Deine Gruppe",infozeile,einladen,feld,namen,spiel,panorama,einstellungen,regeln,paare,los);
       dialog.scrollTop=0;
     };
     gruppenwahl();
@@ -822,6 +847,7 @@ function menü() {
       knopf("Private Gruppe erstellen",()=>gruppe()),
       knopf("Zu zweit über Arcade",()=>location.assign("/spiele?einladen=versteck"))
     ]:[]),
+    ...(modus==="gruppe" && host && s.phase!=="platz"?[knopf("Spiel wechseln",()=>{platz();auswahl()},true)]:[]),
     ...(modus==="gruppe" && host && s.phase==="platz"?[knopf("Deine Gruppe",()=>auswahl(),true)]:[]),
     text(welten[s.welt][0] + " · " + welten[s.welt][6]),
     text(
@@ -1358,7 +1384,7 @@ function hud() {
   const wartet = sucht && s.phase === "verstecken",
     tor = !p.og && garten.some((t) => abstand(t, p) < 1.25);
   const label = platzModus
-    ? (s.haus ? "Bei " + s.haus.name : "Stadtplatz") + " · " + da.length
+    ? s.mix ? "Warte auf Partner · "+window.KoopRaum.titel(s.mix.key) : (s.haus ? "Bei " + s.haus.name : "Stadtplatz") + " · " + da.length
     : s.phase === "ende"
       ? s.sieg
       : (p.aus ? "Zuschauen" : wartet ? "Suche in" : p.rutsch ? "Rutsch!" : p.ente ? "Ente" : sucht ? "Suche" : p.schutz ? "Unsichtbar" : bild.masken.get(p.form)?.name || dinge[p.form] || "Getarnt") +
@@ -1381,7 +1407,7 @@ function hud() {
     };
     if (s.phase === "ende") liste.push(knopf("Ergebnis", ende, true));
     else if (platzModus) {
-      if ((host || duo) && da.length > 1) liste.push(knopf("Minispiele", minispiele));
+      if (duo && da.length > 1) liste.push(knopf("Minispiele",()=>parent.KoopRaum.auswahl(true)));
       if (host) liste.push(knopf(modus==="gruppe"?"Deine Gruppe":"Runde starten", () => auswahl(), true));
       else if (!s.haus) liste.push(knopf("Gruppe", freunde));
       if (modus === "gruppe") liste.push(knopf("Einladen", teilen));
@@ -1525,7 +1551,18 @@ document.addEventListener("visibilitychange", () => {
 addEventListener("pagehide", (e) => {
   if (!e.persisted) netzwerk?.ende();
 });
-if(!duo && /^#offen-[a-f0-9]{32}$/.test(location.hash)){
+const gruppenwunsch=new URLSearchParams(location.hash.slice(1)).get("gruppe");
+if(!duo && gruppenwunsch && window.KoopRaum?.titel(gruppenwunsch)){
+  startspiel=gruppenwunsch;
+  history.replaceState(null,"",location.pathname);
+  betreten("titel");
+  try{
+    if(sessionStorage.getItem("arcadeGruppenstart")===gruppenwunsch){
+      sessionStorage.removeItem("arcadeGruppenstart");
+      oeffentlich();
+    }
+  }catch{}
+}else if(!duo && /^#offen-[a-f0-9]{32}$/.test(location.hash)){
   const ziel=location.hash.slice(1);
   let direkt=false;
   try{
