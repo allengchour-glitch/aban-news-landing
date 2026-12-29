@@ -1,15 +1,17 @@
-import {einzelstueck} from "./werkstatt.mjs?v=19";
-import {modell as ausstellungsstueck,auslagen} from "./schaufenster.mjs?v=18";
+import {einzelstueck} from "./werkstatt.mjs?v=20";
+import {ebene} from "./hotel.mjs?v=20";
+import {inventar,hotelwand,hoteldekor} from "./hotelbau.mjs?v=20";
+import {modell as ausstellungsstueck,auslagen} from "./schaufenster.mjs?v=20";
 import {lauf,stufe as treppenstand,hoehe as geschosshoehe,gleich} from "./etagen.mjs?v=14";
 import {fundstueck} from "./fundstuecke.mjs?v=13";
 import {reise,architektur,kostuem} from "./viertel.mjs?v=13";
-import {requisit} from "./requisiten.mjs?v=19";
+import {requisit} from "./requisiten.mjs?v=20";
 import {kulisse,panorama,nacht} from "./kulisse.mjs?v=13";
 import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
-import { pflaster } from "./landschaft.mjs?v=19";
+import { pflaster } from "./landschaft.mjs?v=20";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=19";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=20";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -638,17 +640,22 @@ function treppenBauen(g,n){
     });
   }
 }
-function insel(n, platz, haus, menue, radius, plan) {
+function insel(n, platz, haus, menue, radius, plan, og=0) {
   const a = menue ? 8 : radius;
   const frei= !platz && !menue && !haus;
-  const belag = pflaster(n, a, frei);
+  const hotel=frei && n===4;
+  const belag = pflaster(n, a, frei,og);
   const werkzeug={box,rund,kegel,ball,ring};
   const {merken, abschliessen} = garderobe();
   const g = gruppe(),
     [, , rand, grund, akzent] = welten[n],
     stil = haus?.stil ?? 0;
   const teppich = [0x148779, 0xca4c75, 0x498de1][stil];
-  if(frei){treppenBauen(g,n);auslagen(g,n,a,werkzeug,schild);}
+  if(frei){
+    if(og!==2)treppenBauen(g,n);
+    if(hotel)hoteldekor(g,a,og,werkzeug);
+    else auslagen(g,n,a,werkzeug,schild);
+  }
   else box(g, rand, 0, -0.69, 0, 2 * a + 1.2, 1.272, 2 * a + 1.2);
   for (let x = -a; x <= a; x++)
     for (let z = -a; z <= a; z++) {
@@ -667,12 +674,12 @@ function insel(n, platz, haus, menue, radius, plan) {
       belag.feld(x, z, c.getHex());
     }
   if(menue) plan=karte(n,a,true).teile;
-  const wand=frei&&n!==hafen&&ausbau(g,n,a,plan);
-  for (const { x, z, typ, winkel } of plan) {
+  const wand=hotel?hotelwand(g,a,og,werkzeug):frei&&n!==hafen&&ausbau(g,n,a,plan);
+  for (const { x, z, typ, winkel, w=0 } of plan) {
     const ab = g.children.length;
     if(typ===-19)continue;
     const mauer=wand && [-17,-18,-1].includes(typ) && wand(x,z,typ);
-    if(mauer) merken(g,ab,"Wand", "Wand"+typ);
+    if(mauer) merken(g,ab,"Wand",hotel?"Wand":"Wand"+typ);
     else if (typ > 0) {
       const o = ding(
         haus
@@ -685,6 +692,13 @@ function insel(n, platz, haus, menue, radius, plan) {
       );
       o.position.set(x, 0, z);
       g.add(o);
+    } else if(hotel && typ<=-32){
+      const {modell,name}=inventar(typ,werkzeug);
+      modell.position.set(x,0,z);
+      modell.rotation.y=w*pi/2;
+      g.add(modell);
+      const nummer=kostuem({x,z,typ});
+      merken(g,ab,name,nummer,nummer);
     } else if(typ<=-26) {
       const {modell,name}=typ<=-32?einzelstueck(n,typ,werkzeug):typ===-31?ausstellungsstueck(n,werkzeug):fundstueck(n,-26-typ,werkzeug);
       modell.position.set(x,0,z);
@@ -698,6 +712,7 @@ function insel(n, platz, haus, menue, radius, plan) {
       const o=requisit(n,id,stil,werkzeug);
       // Sitzmöbel zur Gruppe drehen, die Front eines Schranks zum Gang.
       if(winkel!==undefined)o.rotation.y=winkel*pi/180;
+      else if(hotel && w)o.rotation.y=w*pi/2;
       else if(n===4 && Math.abs(x)<4 && Math.abs(z)<5){
         if(id===5)o.rotation.y=z<0?1.18:.72;
         if(id===0)o.rotation.y=-pi/2;
@@ -970,6 +985,8 @@ function insel(n, platz, haus, menue, radius, plan) {
       }
       kai.traverse(o => { if (o.isMesh) o.userData.ufer=i; });
     }
+  } else if(hotel){
+    // Die Fassaden gehören zum jeweiligen Stockwerk.
   } else if (frei) {
     kulisse(g,n,a,merken,werkzeug);
   } else for (let i = -5; i <= 5; i++) {
@@ -992,7 +1009,7 @@ function insel(n, platz, haus, menue, radius, plan) {
         merken(g,g.children.length-2,"Wasserbecken");
       }
   }
-  if (n === 4) {
+  if (n === 4 && !hotel) {
     for (let i = 1 - a; i < a; i++)
       for (const x of [-0.39, 0.39]) {
         box(g, gold, x, 0.007, i, 0.032, 0.013, 1);
@@ -1071,7 +1088,7 @@ function insel(n, platz, haus, menue, radius, plan) {
     merken(g,ab,"Riesenrad");
     for(let i=ab;i<g.children.length;i++)g.children[i].userData.ufer=0;
   }
-  for (const { x, z } of garten) {
+  if(!og)for (const { x, z } of garten) {
     if (Math.abs(z) >= a) continue;
     rund(g, dunkel, x, 0.013, z, 0.99, 0.024, 0.99);
     ring(g, 0x55fafa, x, 0.048, z, 1, 1, 0.24, 0, pi / 2);
@@ -1091,7 +1108,7 @@ function insel(n, platz, haus, menue, radius, plan) {
     }
   }
   // Kleine Details zwischen den großen Requisiten.
-  for (let i = 0; i < 125; i++) {
+  for (let i = 0; i < (hotel?0:125); i++) {
     const x = (Math.sin(i * 85.17) * 0.48 + Math.cos(i * 3.21) * 0.5) * (a - 1),
       z = Math.sin(i * 11.63) * (a - 1);
     const ab=g.children.length;
@@ -1165,11 +1182,11 @@ function schiebetueren(sz,feld,n,klang){
   function bewegen(s,p,og,dt,wartet){
     let neu=etage!==og;
     etage=og;
-    const d=og?-1:1;
-    rahmen.rotation.y=og?pi:0;
+    const d=og&&n!==4?-1:1;
+    rahmen.rotation.y=d<0?pi:0;
     for(const q of tore){
       const x=q.x*d,z=q.z*d;
-      if(q.pfeile)for(const o of q.pfeile)o.rotation.z=-Math.sign(o.position.x)*d*.7;
+      if(q.pfeile)for(const o of q.pfeile)o.rotation.z=-Math.sign(o.position.x)*(og===1?-1:1)*.7;
       const nah=o=>Math.abs(o.x-x)<(q.quer?q.breite/2+.5:1.85)&&
         Math.abs(o.z-z)<(q.quer?1.85:q.breite/2+.5);
       const offen=nah(p)||(!wartet && s.spieler.some(o=>o.dabei&&!o.aus&&!o.schutz&&o.og===og&&nah(o)));
@@ -1330,6 +1347,7 @@ export function grafik(canvas,klang) {
     }
     konfetti.instanceMatrix.needsUpdate = true;
   }
+  let stockwerke=[],aktuell;
   let sperren, hoehe = 0, meer, himmel, vorlauf=0;
   const strahl = new T.Raycaster();
   function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43,abstand3D=1,leitweg) {
@@ -1360,9 +1378,9 @@ export function grafik(canvas,klang) {
       planNr=s.phase==="platz" ? 0 : s.planNr || 0,
       k = planNr + "/" + radius + "-" + n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
     if (k !== key) {
-      if (welt) {
-        sz.remove(welt);
-        for (const o of welt.children) {
+      if(welt)sz.remove(welt);
+      for(const alt of stockwerke){
+        for (const o of alt.children) {
           if (o.isInstancedMesh) o.dispose();
           else {
             o.geometry.dispose();
@@ -1374,8 +1392,7 @@ export function grafik(canvas,klang) {
       key = k;
       const spiel=!menue && s.phase!=="platz" && !s.haus;
       sperren=karte(n,radius,!spiel,planNr);
-      tueren?.entfernen();
-      tueren=spiel?schiebetueren(sz,sperren,n,klang):null;
+      aktuell=-1;
       himmel?.entfernen();
       himmel=spiel && n!==hafen ? panorama(sz,n) : null;
       hoehe=neigung;
@@ -1383,9 +1400,11 @@ export function grafik(canvas,klang) {
       if (n===hafen && !meer) meer=kueste(sz);
       sonne.position.set(n===hafen ? 17 : -16,32,n===hafen ? -24 : 13);
       sonne.color.set(n===hafen ? 0xffd6a8 : nacht(n) ? 0xa7c8ff : 0xffedcf);
-      welt = insel(n, s.phase === "platz", s.haus, menue, radius,sperren.teile);
-      sz.add(welt);
-      zeichnen.masken = welt.userData.masken;
+      const plaene=sperren.keller?[sperren,sperren.oben,sperren.keller]:[sperren];
+      stockwerke=plaene.map((f,i)=>insel(n,s.phase==="platz",s.haus,menue,radius,f.teile,i));
+      zeichnen.masken=new Map();
+      for(const stock of stockwerke)for(const [nummer,maske] of stock.userData.masken)
+        if(!zeichnen.masken.has(nummer))zeichnen.masken.set(nummer,maske);
       const extras = [new T.Mesh(formen[1],muenzen.material),ding(21),ding(22),ding(20)];
       extras[0].scale.set(.41,.116,.41);
       extras[0].rotation.x=pi/2+.43;
@@ -1398,13 +1417,28 @@ export function grafik(canvas,klang) {
       focus.set(ich.x, 0, ich.z);
     }
     const folgt = ich.aus ? sucher || ich : ich;
-    const og=folgt.og||0,richtung=og?-1:1;
+    const og=folgt.og||0,richtung=og&&!sperren.keller?-1:1;
+    const index=sperren.keller?og:0;
+    if(aktuell!==index){
+      if(welt)sz.remove(welt);
+      aktuell=index;
+      welt=stockwerke[index];
+      sz.add(welt);
+      tueren?.entfernen();
+      tueren=sperren.oben?schiebetueren(sz,index?ebene(sperren,folgt):sperren,n,klang):null;
+      if(sperren.keller){
+        sonne.color.set([0xffd0a7,0xb8e6ff,0xa8d6dd][og]);
+        sonne.intensity=[.54,.61,.4][og];
+        sz.fog.color.set([0x623b59,0x527ab5,0x1c2b33][og]);
+        focus.set(folgt.x,0,folgt.z);
+      }
+    }
     const aufgang=lauf(folgt.x,folgt.z);
     const hub=aufgang && sperren.oben ? geschosshoehe*(treppenstand(folgt)-og) : 0;
-    welt.rotation.y=og?pi:0;
+    welt.rotation.y=richtung<0?pi:0;
     tueren?.bewegen(s,folgt,og,dt,wartet);
     const boden=welt.userData.belag;
-    boden.material.color.set(og?0x9eeaff:0xffffff);
+    boden.material.color.set(richtung<0?0x9eeaff:0xffffff);
     ziel.set(folgt.x, 0, folgt.z);
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
     else focus.lerp(ziel, 1 - Math.exp(-dt * 18));
@@ -1490,7 +1524,7 @@ export function grafik(canvas,klang) {
       if (Math.abs(o.position.x - p.x) + Math.abs(o.position.z - p.z) > 3) o.position.set(p.x, 0, p.z);
       const nachlauf=1-Math.exp(-dt*28);
       const nx=o.position.x+(p.x-o.position.x)*nachlauf,nz=o.position.z+(p.z-o.position.z)*nachlauf;
-      if((og?sperren.oben:sperren).frei(nx,nz)){o.position.x=nx;o.position.z=nz;}
+      if(ebene(sperren,folgt).frei(nx,nz)){o.position.x=nx;o.position.z=nz;}
       else {o.position.x=p.x;o.position.z=p.z;}
       o.position.y = p.tanz
         ? 0.29 * Math.abs(Math.sin(t * 8))

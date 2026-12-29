@@ -3,10 +3,10 @@ import {lauf} from "./etagen.mjs?v=14";
 import { wege } from "./kulisse.mjs?v=13";
 import { beton } from "./werft.mjs?v=8";
 // Eine Textur pro Insel. Alle Muster entstehen einmal beim Kartenwechsel.
-export function pflaster(n, radius, spiel) {
+export function pflaster(n, radius, spiel,og=0) {
   const breite = 2 * radius + 1;
   const leinwand = document.createElement("canvas");
-  leinwand.width = leinwand.height = breite > 24 ? 2048 : 1024;
+  leinwand.width = leinwand.height = breite > 24 ? (n===4?1536:2048) : 1024;
   const g = leinwand.getContext("2d", { alpha: false });
   const k = leinwand.width / breite / 48;
   let seed = n + 1;
@@ -27,6 +27,35 @@ export function pflaster(n, radius, spiel) {
   function feld(x, z, farbe) {
     if (n===12) return;
     g.setTransform(k, 0, 0, k, (x + radius) * 48 * k, (z + radius) * 48 * k);
+    if(n===4 && spiel){
+      const gang=Math.abs(x)<=1||Math.abs(z)<=1;
+      const holz=og===1&&z< -5;
+      const fliese=!og&&x< -4||og===1&&Math.abs(x)<4&&z>1;
+      const farbe=holz?"#986246":gang?["#a51e45","#166069","#435966"][og]:
+        og===2?"#485361":fliese?((x+z)%2?"#e6d7b2":"#346b71"):og?"#b77660":"#be8058";
+      g.fillStyle=farbe;g.fillRect(-1,-1,50,50);
+      if(holz||!gang&&!fliese&&og!==2){
+        for(let i=0;i<4;i++){
+          const y=i*12;
+          linie("#48263788",1,0,y,48,y);linie("#ffe49c77",1,0,y+1,48,y+1);
+          const q=8+zufall()*32;
+          linie("#53253277",1,q,y,q,y+12);
+          linie("#39182544",.7,2,y+5,18,y+6,28,y+5,40,y+7);
+        }
+      }else if(gang&&og!==2){
+        linie("#ffda8e50",1,0,24,24,0,48,24,24,48,0,24);
+        punkt(24,24,2,"#ffdc85");
+        for(const d of [-1,1])if(x===d&&Math.abs(z)>1||z===d&&Math.abs(x)>1){
+          const a=d<0?4:44;
+          for(const b of [a,a-d*3])if(x===d)linie("#f9cd72",1,b,0,b,48);
+          else linie("#f9cd72",1,0,b,48,b);
+        }
+      }else{
+        linie("#17293988",1.4,0,48,0,0,48,0);
+        if(og===2)for(const u of [5,43])for(const v of [5,43])punkt(u,v,1.2,"#1d3346");
+      }
+      return;
+    }
     const wiese = (n === 0 || n === 6 || n === 11) && x % 3 && z % 3;
     const steg = n === 9 || (n === 5 && (Math.abs(x) >= 3 || Math.abs(z) >= 3));
     const teppich = n === 4 && (!x || !z);
@@ -84,7 +113,7 @@ export function pflaster(n, radius, spiel) {
   }
   function bauen(teile) {
     if (n===12) beton(g,radius,teile);
-    else if (spiel) wege(g,n,radius,teile);
+    else if (spiel && n!==4) wege(g,n,radius,teile);
     if(spiel){
       // Weiche Stand- und Lichtflecken bleiben auch ohne Echtzeitschatten sichtbar.
       const schritt=leinwand.width/breite;
@@ -102,13 +131,19 @@ export function pflaster(n, radius, spiel) {
             g.strokeRect(-.086,-.086,.172,.172);g.restore();
           }
         }
-        teppich(-2.16,-2.86,2.68,2.56,"#234957");
-        teppich(-2.16,2.86,2.68,2.56,"#234957");
-        teppich(1.96,-2.74,2.26,1.94,"#792841");
-        g.font="bold .29px serif";g.textAlign="center";
-        for(const d of [-1,1])for(const z of [-8,-2,2,8]){
-          teppich(d*4,z,1.36,.88,"#452035");
-          g.fillStyle="#ffd88a";g.fillText(String((d<0?100:200)+z+9),d*4,z+.09);
+        if(!og){
+          teppich(-2.7,-2.8,2.28,2.34,"#175462");
+          teppich(2.55,-3.1,2.04,2.39,"#702440");
+          teppich(2.5,2.7,2.36,2.58,"#204553");
+        }else if(og===1)for(const d of [-1,1]){
+          teppich(d*2.7,-2.86,2.4,2.46,"#393256");
+          teppich(d*8,radius-1.83,3.31,2.52,"#25485c");
+        }
+        if(og===2)for(const d of [-1,1]){
+          g.fillStyle="#ffc156";
+          for(let i=1-radius;i<radius;i++){
+            g.fillRect(d*1.36,i-.3,.09,.55);g.fillRect(i-.3,d*1.36,.55,.09);
+          }
         }
       }
       function fleck(x,z,r,farbe){
@@ -135,7 +170,7 @@ export function pflaster(n, radius, spiel) {
     const textur = new THREE.CanvasTexture(leinwand);
     textur.anisotropy=4;
     const geo=new THREE.PlaneGeometry(breite,breite,breite,breite);
-    if(spiel){
+    if(spiel && og!==2){
       // Je zwei Dreiecke pro Zelle. Beide Treppenschächte offen lassen.
       geo.setIndex(Array.from(geo.index.array).filter((_,i)=>{
         const k=Math.floor(i/6);

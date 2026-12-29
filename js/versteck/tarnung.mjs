@@ -1,6 +1,7 @@
+import {ebene} from "./hotel.mjs?v=20";
 import {lauf} from "./etagen.mjs?v=14";
 // Wege über freie Zellmitten. Für jede Flucht nur eine lokale Breitensuche.
-import { abstand, aktion, weg } from "./runde.mjs?v=19";
+import { abstand, aktion, weg } from "./runde.mjs?v=20";
 const schritte=[[1,0],[0,1],[-1,0],[0,-1]];
 const key=(x,z)=>x+z*100;
 export function plaetze(feld){
@@ -187,7 +188,28 @@ export function suchzug(s,feld,p,b,ziele,dt){
 export function etagenzug(s,feld,p,j,b,bots,ziele,dt){
   const sucht=p===j;
   if(sucht && s.phase!=="jagd")return [0,0];
-  const f=p.og?feld.oben:feld;
+  const f=ebene(feld,p);
+  if(feld.keller && sucht && !b.treppe){
+    const signal=s.effekte.find(e=>e.a==="signal" && e.uid>(b.kellerSignal||0));
+    if(signal){
+      b.kellerSignal=signal.uid;
+      b.inKeller=signal.og===2;
+    }
+    if(p.og===2 && b.inKeller)return suchzug(s,{...f,frei:f.route.frei},p,b,ziele[2],dt);
+    if(p.og===2 || b.inKeller){
+      if(abstand(p,f.lift)<.9){
+        const alt=p.og;
+        aktion(s,p,!p.og?"keller":"lift",feld);
+        if(alt!==p.og){
+          b.oben=false;b.bis=s.zeit-20;b.ziel=null;b.verfolgt=null;
+        }
+        return [0,0];
+      }
+      const [x,z]=weg(f.route,p,f.lift);
+      const v=.82/Math.max(.25,Math.hypot(x-p.x,z-p.z));
+      return [(x-p.x)*v,(z-p.z)*v];
+    }
+  }
   if(b.oben===undefined){
     b.oben=sucht?false:[...bots.keys()].filter(id=>id!==j.id).indexOf(p.id)%2===0;
     b.bis=s.zeit-12;
@@ -230,6 +252,6 @@ export function etagenzug(s,feld,p,j,b,bots,ziele,dt){
     const v=.95/Math.max(.27,Math.hypot(x-p.x,z-p.z));
     return [(x-p.x)*v,(z-p.z)*v];
   }
-  const ebene={...f,frei:f.route.frei},orte=ziele[p.og];
-  return sucht?suchzug(s,ebene,p,b,orte,dt):tarnzug(s,ebene,p,j,b,bots,orte,dt);
+  const grund={...f,frei:f.route.frei},orte=ziele[p.og];
+  return sucht?suchzug(s,grund,p,b,orte,dt):tarnzug(s,grund,p,j,b,bots,orte,dt);
 }
