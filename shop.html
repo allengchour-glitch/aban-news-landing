@@ -52,7 +52,7 @@
     :root{--bg:#fffaf2;--ink:#1c2530;--inkbg:#131c26;--gold:#f0a93a;--amber:#e8890c;--line:#e9e2d2;--muted:#5c6773;--card:#ffffff}
     body{background:var(--bg);color:var(--ink)}
     .wrap{max-width:1160px;padding-left:20px;padding-right:20px}
-    header{background:var(--inkbg);border-bottom:0}
+    header{background:var(--inkbg);border-bottom:4px solid var(--gold)}
     a.brand{color:#fff}
     h1{font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.03em;margin:2.5rem 0 1rem}
     .lead{color:var(--muted);font-size:1.13rem;line-height:1.6;margin:0 0 1.5rem}
@@ -85,7 +85,12 @@
     /* Dunkler Footer mit Gold-Kante wie auf der Startseite */
     footer{background:var(--inkbg);border-top:4px solid var(--gold);color:#a9bccd;margin-top:4rem}
     footer a{color:#a9bccd!important}
-    footer a:hover{color:var(--gold)}
+    footer a:hover{color:var(--gold)!important}
+    /* Alle Buttons mind. 52px hoch: auch Newsletter-Button (Header) und Details-Buttons (HR-Panel) */
+    header .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px}
+    main>section:last-of-type a{display:inline-flex;align-items:center;min-height:52px}
+    /* 320px: HR-Panel — Sektions-Padding kleiner und Grid einspaltig, sonst laeuft das 220px-Minimum der Karten ueber */
+    @media(max-width:560px){main>section:last-of-type{padding:1.25rem!important}main>section:last-of-type>div{grid-template-columns:minmax(0,1fr)!important}}
     @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
   </style>
 </head>
