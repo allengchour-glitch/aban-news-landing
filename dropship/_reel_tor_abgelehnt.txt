@@ -460,3 +460,5 @@ CJJJCFCF00121-Blue	2026-12-29	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (St
 CJCF183873501AZ	2026-12-29	JURY 3.67: Das erste Bild zeigt eine schwarze Tasche statt des Wasserspenders; dadurch wirkt der Hook komplett falsch. Zusätzlich s
 CJLS226491322VE	2026-12-29	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 2.2 < 2.5) — Hook-Regel <= 1,3 s verletzt
 CJCF102548401AZ	2026-12-29	JURY 6: Das Produkt passt zur Caption und ist gut erkennbar, aber der englische Untertitel «High quality 7pcs kitchen set for yo
+CJYS128839801AZ	2026-12-29	JURY 4.83: Das erste Bild ist unscharf und zeigt den Duschkopf nur teilweise in der Hand; in späteren Frames ist das Produkt teils 
+CJLY202779001AZ	2026-12-29	JURY 7: Das erste Bild zeigt nur einen stark angeschnittenen schwarzen Träger/Teil des Kleids, dadurch erkennt man auf dem Handy
