@@ -1,7 +1,7 @@
 import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt} from './physik.mjs?v=5';
 import {szene,farben} from './bild.mjs?v=5';
 import {geraeusch} from './klang.mjs?v=3';
-import {platz as golfplatz} from './platz.mjs?v=10';
+import {platz as golfplatz} from './platz.mjs?v=11';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -51,7 +51,9 @@ if(!stadt&&bild.kamera){
   if(an&&!hintergrund.isConnected)document.body.prepend(hintergrund);
   if(!an){hintergrund.classList.remove('da');hintergrund.remove()}
  };
- if(!bild.software&&!navigator.connection?.saveData)setTimeout(()=>{if(!schalter.hasAttribute('aria-pressed'))skyline(true)},1200);
+ // Die zweite 3D-Simulation auf kleinen Geräten erst auf Wunsch laden.
+ const knapp=navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4;
+ if(!knapp&&!bild.software&&!navigator.connection?.saveData)setTimeout(()=>{if(!schalter.hasAttribute('aria-pressed'))skyline(true)},1200);
  else skyline(false);
  let fortsetzen=false;
  umgebung=insel=>{

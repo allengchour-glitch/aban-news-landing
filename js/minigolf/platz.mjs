@@ -1,7 +1,8 @@
+import {landschaft} from './landschaft.mjs?v=1';
 import {panorama} from "./panorama.mjs?v=1";
 import {inselwelt} from "./tropen.mjs?v=1";
 import {golfer,golfbaelle} from './golfer.mjs?v=1';
-import {siedlung} from './siedlung.mjs?v=5';
+import {siedlung} from './siedlung.mjs?v=6';
 import {hoehe,schlag,tick} from './physik.mjs?v=5';
 import {farben} from './bild.mjs?v=5';
 const pi=Math.PI;
@@ -18,7 +19,7 @@ export function platz(feld){
  licht.castShadow=true;licht.shadow.mapSize.set(1024,1024);
  Object.assign(licht.shadow.camera,{left:-9,right:9,bottom:-9,top:9,near:.2,far:26});
  licht.shadow.camera.updateProjectionMatrix();licht.shadow.bias=-.00045;licht.shadow.normalBias=.018;
- const mat=new Map(),quader=new T.BoxGeometry(),rund=new T.SphereGeometry(1,16,12),rohr=new T.CylinderGeometry(1,1,1,20);
+ const mat=new Map(),quader=new T.BoxGeometry(),rund=new T.SphereGeometry(1,12,8),rohr=new T.CylinderGeometry(1,1,1,12);
  function gruppe(p=welt,x=0,y=0,z=0){const o=new T.Group();p.add(o);o.position.set(x,y,z);return o}
  function material(c){
   if(typeof c!=='string')return c;
@@ -43,8 +44,8 @@ export function platz(feld){
  const werkzeug={halm,T,gruppe,box,stange,schatten,oval,mesh,zyl,quader};
  const spieler=golfer(werkzeug,welt);
  const {wurzel:figur,rumpf:koerper,kopf,arm}=spieler;
- const kiesel=new T.SphereGeometry(1,9,6);
- const kulisse={...werkzeug,oval:(p,c,...a)=>mesh(p,kiesel,c,...a)};
+ const kiesel=new T.IcosahedronGeometry(1,0),pfosten=new T.CylinderGeometry(1,1,1,8);
+ const kulisse={...werkzeug,zyl:(p,c,x,y,z,r,h)=>mesh(p,pfosten,c,x,y,z,r,h,r),oval:(p,c,...a)=>mesh(p,kiesel,c,...a)};
  const leben=siedlung(werkzeug),insel=inselwelt(kulisse,welt),reise=panorama(kulisse,welt);
  const ansichten=['stadt','person','ego'];
  let sicht='stadt';
@@ -78,6 +79,8 @@ export function platz(feld){
  welt.add(sterne);
  const brett=gruppe(),neu=[],fahne=gruppe(),rad=gruppe();
  zyl(fahne,weiss,.34,.88,0,.027,1.76);
+ for(let i=0;i<4;i++)zyl(fahne,rot,.34,.21+i*.324,0,.029,.162);
+ oval(fahne,gold,.34,1.83,0,.064,.065,.064);
  const schild=document.createElement('canvas');schild.width=128;schild.height=80;
  const nummer=new T.CanvasTexture(schild);
  const tuch=gruppe(fahne,.34,1.56,0);
@@ -85,17 +88,8 @@ export function platz(feld){
  mesh(tuch,stoff,new T.MeshBasicMaterial({map:nummer,side:T.DoubleSide}),.36,0,0);
  const saum=stoff.attributes.position;
  const fahnenzahl=schild.getContext('2d');
- const muster=document.createElement('canvas');muster.width=muster.height=256;
- const ctx=muster.getContext('2d');
- ctx.fillStyle='#789446';ctx.fillRect(0,0,256,256);
- for(let i=0;i<45000;i++){ctx.fillStyle=Math.random()<.46?'#fcffab13':'#06424824';ctx.fillRect(Math.random()*256,Math.random()*256,1,2)}
- ctx.fillStyle='#fde9b411';ctx.fillRect(0,0,256,128);
- for(let j=0;j<170;j++){
-  ctx.fillStyle=j%2?'#d6cc8016':'#3b611422';ctx.beginPath();
-  ctx.arc(Math.random()*256,Math.random()*256,3+Math.random()*11,0,pi*2);ctx.fill();
- }
- const gras=new T.CanvasTexture(muster);gras.wrapS=gras.wrapT=T.RepeatWrapping;gras.anisotropy=4;
- const gruen=new T.MeshLambertMaterial({map:gras,side:T.DoubleSide});
+ const schnitt={value:0},szene=landschaft(T,schnitt);
+ const gruen=new T.MeshLambertMaterial({map:szene.map,side:T.DoubleSide});
  function eigen(g){neu.push(g);return g}
  function boden(b){
   const pos=[],uv=[],index=[],reihe=b.berg?32:1;
@@ -106,7 +100,7 @@ export function platz(feld){
     const v=j/n,l=l0+(l1-l0)*v,r=r0+(r1-r0)*v,z=z0+(z1-z0)*v;
     for(let h=0;h<=reihe;h++){
      const x=l+(r-l)*h/reihe,k=pos.length/3;
-     pos.push(x,hoehe(b,x,z),z);uv.push(x/2,z/2);
+     pos.push(x,hoehe(b,x,z),z);uv.push(.5+x/8,.5-z/16);
      if(h&&j)index.push(k-reihe-2,k-1,k,k,k-reihe-1,k-reihe-2);
     }
    }
@@ -115,21 +109,10 @@ export function platz(feld){
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(index);g.computeVertexNormals();
   const flaeche=mesh(brett,g,gruen,0,0,0);flaeche.receiveShadow=true;flaeche.castShadow=false;
  }
- function bande(x,z,u,v,innen=false){
-  const a=gruppe(brett,(x+u)/2,0,(z+v)/2),l=Math.hypot(x-u,z-v)+.08;a.rotation.y=-Math.atan2(v-z,u-x);
-  box(a,holz,0,innen?.135:.032,0,l,innen?.29:.205,.216);
-  const anzahl=Math.ceil(l/.86);
-  for(let i=0;i<anzahl;i++){
-   const X=-l/2+(i+.5)*l/anzahl;
-   box(a,innen?'#bd7951':i%2?'#ad8656':'#bb975f',X,innen?.303:.127,0,l/anzahl-.011,.066,.232);
-   box(a,'#594433',X-l/anzahl*.38,innen?.34:.164,0,.033,.012,.039);
-  }
- }
  let b,letzteZeit,folgen=true,rotor=false;
  // Viele wiederkehrende Teile werden mit einem einzigen Zeichenaufruf pro Material gezeichnet.
  const farbig=new T.MeshPhongMaterial({shininess:19,specular:0x18171c});
  // Hohe Kulissen auf der Kameraseite dürfen die Kugel nicht verdecken.
- const schnitt={value:0};
  farbig.onBeforeCompile=shader=>{
   shader.uniforms.freieSicht=schnitt;
   shader.vertexShader='uniform float freieSicht;\n'+shader.vertexShader.replace('#include <project_vertex>',`
@@ -143,7 +126,7 @@ export function platz(feld){
   brett.updateMatrixWorld(true);
   const alle=new Map();
   brett.traverse(m=>{
-   if(!m.isMesh||m.material.transparent||!m.material.isMeshPhongMaterial||![quader,rohr,rund,halm,kiesel].includes(m.geometry))return;
+   if(!m.isMesh||m.material.transparent||!m.material.isMeshPhongMaterial||![quader,rohr,rund,halm,kiesel,pfosten].includes(m.geometry))return;
    const k=m.geometry.id;
    if(!alle.has(k))alle.set(k,[]);
    alle.get(k).push(m);
@@ -212,40 +195,32 @@ export function platz(feld){
   if(b===bahn){groesse();return}
   b=bahn;folgen=true;schattenAb=0;
   fahnenzahl.fillStyle='#ca173a';fahnenzahl.fillRect(0,0,128,80);
+  fahnenzahl.fillStyle='#ffe5a5';fahnenzahl.fillRect(0,0,128,5);fahnenzahl.fillRect(0,75,128,5);
+  fahnenzahl.fillRect(0,0,7,80);
   fahnenzahl.textAlign='center';fahnenzahl.fillStyle='white';fahnenzahl.font='bold 66px sans-serif';
   fahnenzahl.fillText(b.nr+1,65,64);nummer.needsUpdate=true;
   brett.children.forEach(m=>{if(m.isInstancedMesh)m.dispose()});brett.clear();rad.clear();rotor=false;
   neu.splice(0).forEach(g=>g.dispose());
   licht.color.set(b.tropen?['#fff1cd','#fcdfac','#cbeffe','#f3e4ac','#bbd8ff','#ffaa69','#ffe8bd','#ffbc90','#c5adff'][b.nr]:b.cup?['#fff1d3','#dbfbff','#ffd6e7'][b.nr]:'#ffedd1');
-  const tropenfarbe=insel.bauen(brett,b);
-  const farbton=reise.bauen(brett,b,licht)||tropenfarbe;
-  gruen.color.set(farbton?farbton:b.cup?['#c3ffe2','#ade6ff','#b8cafa'][b.nr]:'#ffffff');
+  insel.bauen(brett,b);reise.bauen(brett,b,licht);
+  szene.bauen(b,brett,eigen);
   if(b.cup)gipfelwelt(b.nr);
-  boden(b);for(const w of b.rand)bande(...w);
+  boden(b);
   const [x,z]=b.ziel;fahne.position.set(x,hoehe(b,x,z)+.013,z);
   zyl(brett,weiss,x,fahne.position.y,z,.369,.028);
   zyl(brett,schwarz,x,fahne.position.y+.017,z,.334,.027);
   for(const [typ,a,c,r,h] of b.teile){
-   if(typ==='b'){bande(a,c,r,h,true);continue}
-   if(typ==='eis'){
-    oval(brett,'#6fc8ec',a,.015,c,r,.024,h);
-    for(let j=-3;j<=3;j++)box(brett,'#cffbff',a+j*.29,.041,c+.25*Math.sin(j),.04,.004,1.52+.66*Math.cos(j)).rotation.y=-.29;
-   }
-   if(typ==='wasser'||typ==='sand'){
-    const wasser=typ==='wasser';
-    oval(brett,wasser?b.welt===3?'#ff5418':b.welt===4?'#1b092e':'#00b7d5':'#edbe74',a,.015,c,r,.024,h);
-    for(let j=0;j<17;j++)oval(brett,wasser?b.welt===3?'#ffdb5a':b.welt===4?'#c58aff':'#b1fffb':'#c48650',a+Math.sin(8*j)*r*.63,.039,c+Math.cos(3*j)*h*.72,wasser?.115:.038,.007,.012);
-   }
    if(typ==='pilz'||typ==='tor'){
     oval(brett,schatten,a-.12,.015,c+.11,r+.12,.013,r+.03);
-    const pilz=typ==='pilz';
-    zyl(brett,pilz?(['#176887','#bd3a35','#7938ac','#573636','#35699b'][b.welt]||rot):'#411a7e',a,pilz?.28:.03,c,r,pilz?.56:.06);
-    for(const y of pilz?[.18,.44]:[.07])mesh(brett,eigen(new T.TorusGeometry(r,.052,7,32)),pilz?weiss:'#ff8bff',a,y,c).rotation.x=pi/2;
-    if(pilz)for(let k=0;k<2;k++)box(brett,weiss,a,.565,c,.15,.027,r*1.25).rotation.y=k*pi/2;
+    if(typ==='tor'){
+     zyl(brett,'#411a7e',a,.03,c,r,.06);
+     mesh(brett,eigen(new T.TorusGeometry(r,.052,7,32)),'#ff8bff',a,.07,c).rotation.x=pi/2;
+    }
    }
-   if(typ==='rampe'||typ==='schub'){
-    const g=gruppe(brett,a,typ==='rampe'?.24:.02,c);g.rotation.x=typ==='rampe'?.285:0;
-    box(g,typ==='rampe'?gold:'#16aa87',0,0,0,2*r,.07,2*h);
+   if(typ==='schub'){
+    const g=gruppe(brett,a,.02,c);
+    box(g,'#075760',0,0,0,2*r,.07,2*h);
+    for(const d of [-1,1])box(g,'#2de7a3',d*(r-.06),.04,0,.088,.035,2*h);
     for(let i=-1;i<=1;i++)for(const d of [-1,1])box(g,weiss,d*.23,.05,i*.42,.56,.03,.096).rotation.y=-d*.48;
    }
    if(typ==='loop'){
@@ -262,10 +237,6 @@ export function platz(feld){
     for(const d of [-1,1]){
      const X=a+d*1.07;
      oval(brett,schatten,X-.21,.01,c+.14,.74,.01,.5);
-     zyl(brett,m?'#e8c891':'#a3957f',X,.76,c,.402,1.52);
-     for(const y of [.14,.84,1.5])zyl(brett,holz,X,y,c,.425,.087);
-     mesh(brett,eigen(new T.ConeGeometry(.59,.82,8)),m?'#9c482d':'#544a45',X,1.95,c);
-     box(brett,dunkel,X,1.17,c+.39,.23,.37,.04);
     }
     box(brett,holz,a,1.34,c,1.75,.36,.6);
     if(m){
@@ -277,16 +248,6 @@ export function platz(feld){
       box(g,rot,.158,1.38,.035,.25,.142,.04);
      }
     }
-   }
-  }
-  // Lokale Gräser am Übergang vom kurz gemähten Rasen zum Feldweg.
-  for(const [x,z,u,v] of b.rand){
-   const laenge=Math.hypot(u-x,v-z);
-   for(let i=0;i<laenge*9;i++){
-    const t=(i+.5)/(laenge*9),f=.19+.11*Math.cos(i*6.94);
-    const X=x+(u-x)*t-(v-z)*f/laenge,Z=z+(v-z)*t+(u-x)*f/laenge;
-    mesh(brett,halm,i%2?'#73893c':'#87954a',X,.027,Z,.042,.13+.06*Math.sin(4*i),.047).rotation.z=.54*Math.sin(i);
-    if(i%7===0)box(brett,i%3?weiss:gold,X,.132,Z,.064,.043,.055);
    }
   }
   buendeln();
@@ -446,7 +407,10 @@ export function platz(feld){
    splitter.updateMatrix();sterne.setMatrixAt(j,splitter.matrix);sterne.setColorAt(j,farbe.set(k.c));
   }
   if(sterne.visible){sterne.instanceColor.needsUpdate=true;sterne.instanceMatrix.needsUpdate=true}
-  if(jetzt>=schattenAb){renderer.shadowMap.needsUpdate=true;schattenAb=jetzt+48}
+  if(jetzt>=schattenAb){
+   renderer.shadowMap.needsUpdate=true;
+   schattenAb=jetzt+(faktor<1?125:ball||zug?48:96);
+  }
   renderer.render(welt,cam);
   if(zug)return punkt.copy(kugeln[i].position).project(cam);
  }
