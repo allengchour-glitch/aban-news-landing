@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T13:00:17Z",
+ "stand": "2026-12-29T12:25:05Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,67 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "KI: Mistral erleidet Hackerangriff auf Sandboxes von Kunden",
-   "u": "https://www.golem.de/news/ki-mistral-erleidet-hackerangriff-auf-sandboxes-von-kunden-2612-216771.html",
-   "q": "Golem",
-   "d": "2026-12-28T12:44:02Z",
-   "s": "Bei Mistral AI hat es einen Sicherheitsvorfall gegeben. Welche Daten kopiert wurden, kann das Unternehmen nicht genau feststellen. (Mistral, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "(g+) Codeberg, Grok und Github im Vergleich: Drei Plattformen, drei Strategien für die ...",
-   "u": "https://www.golem.de/news/codeberg-grok-und-github-im-vergleich-drei-plattformen-drei-strategien-fuer-die-ki-integration-2612-216767.html",
-   "q": "Golem",
-   "d": "2026-12-28T12:30:02Z",
-   "s": "Clevere Coding-Agenten schreiben und warten Software fast im Alleingang. Wir vergleichen, wie drei beliebte Entwicklungsplattformen KI integrieren. Eine Analyse von Tim Schürmann (Softwareentwicklung,…",
-   "sprache": "de"
-  },
-  {
-   "t": "macOS: ChatGPT-App verliert Intel-Unterstützung",
-   "u": "https://www.heise.de/news/macOS-ChatGPT-App-verliert-Intel-Unterstuetzung-11572275.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-28T11:46:00Z",
-   "s": "Künftig können Besitzer von x86-Apple-Rechnern die Desktop-App von OpenAI nicht mehr nutzen. Doch bei dieser Abkündigung bleibt es nicht.",
-   "sprache": "de"
-  },
-  {
-   "t": "Singapur klagt früheren Nvidia-Kunden Megaspeed an",
-   "u": "https://www.heise.de/news/Singapur-klagt-frueheren-Nvidia-Kunden-Megaspeed-an-11572437.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-28T11:40:00Z",
-   "s": "Sind trotz US-Exportkontrollen leistungsstarke KI-Chips nach China gelangt? Eine Schlüsselfirma der Affäre muss sich nun in Singapur vor Gericht verantworten.",
-   "sprache": "de"
-  },
-  {
-   "t": "Gemini: Auch Google verpasst seiner KI zusätzliche Guardrails",
-   "u": "https://t3n.de/news/gemini-google-ki-guardrails-1780078/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Anthropic hatte Trojaner in Claude versteckt: So siehst du, ob du betroffen warst",
+   "u": "https://t3n.de/news/anthropic-hatte-trojaner-in-claude-versteckt-so-siehst-du-ob-du-betroffen-warst-1780173/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-28T11:30:53Z",
-   "s": "Nach Anthropic und OpenAI: Jetzt hat auch Google seinen KI-Modellen freiwillig Sicherheitsrichtlinien auferlegt. Dabei geht es vor allem um Verschlüsselung. weiterlesen auf t3n.de",
+   "d": "2026-12-29T11:00:16Z",
+   "s": "Laut Angaben von Anthropic lief das Programm auf rund zehn Prozent aller Free-, Pro-, Max- und Ultra-Konten. Ob das auch für den eigenen Account gilt, können Nutzer:innen jetzt mithilfe eines Tools pr…",
    "sprache": "de"
   },
   {
-   "t": "KI bei medizinischen Fragen: Chatbots können richtige Antworten geben – und trotzdem gefährlich werden",
-   "u": "https://t3n.de/news/ki-bei-medizinischen-fragen-chatbots-koennen-richtige-antworten-geben-und-trotzdem-gefaehrlich-werden-1780085/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Tag 2 des 40C3: Netzneutralität, Nachrichtendienstreform und Pendeluhren",
+   "u": "https://www.heise.de/news/Tag-2-des-40C3-Netzneutralitaet-Nachrichtendienstreform-und-Pendeluhren-11572832.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-29T10:40:00Z",
+   "s": "Am zweiten Congress-Tag beschäftigten sich Vorträge mit staatlichen Angriffen auf die Bürgerrechte, Chancen und Gefahren von KI-Nutzung, aber auch dem Uhrenbau.",
+   "sprache": "de"
+  },
+  {
+   "t": "Mängel bei Datenschutz und Transparenz: Verbraucherzentrale mahnt Meta wegen KI-Agent Muse ab",
+   "u": "https://t3n.de/news/maengel-bei-datenschutz-und-transparenz-verbraucherzentrale-mahnt-meta-wegen-ki-agent-muse-ab-1780156/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-28T09:40:04Z",
-   "s": "Laut ihren Anbietern verfügen Chatbots über Sicherheitsvorkehrungen, um medizinische Fehlinformationen zu vermeiden und so die Nutzer:innen zu schützen. Dass diese nicht ausreichen, legt eine neue Stu…",
+   "d": "2026-12-29T10:01:39Z",
+   "s": "Wer Muse nutzen möchte, sollte genau prüfen, welche Dienste verbunden und welche Informationen geteilt werden. Denn Meta hat in den Nutzungsbedingungen zahlreiche fragwürdige Klauseln versteckt. weite…",
    "sprache": "de"
   },
   {
-   "t": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-   "u": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-27T22:15:00Z",
-   "s": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
+   "t": "Four predictions for cybersecurity in 2027",
+   "u": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-29T10:00:00Z",
+   "s": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune.…",
    "sprache": "en"
   },
   {
-   "t": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
-   "u": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+   "t": "KI-Detektor Pangram: Der Schreibstil kann verdächtig machen",
+   "u": "https://www.heise.de/news/KI-Detektor-Pangram-Altmodischer-Stil-kann-KI-Texte-tarnen-11572750.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-29T09:58:00Z",
+   "s": "Pangram lernt anhand älterer Texte, wie Menschen schreiben. Eine umfangreiche Untersuchung zeigt, warum das ein Problem sein könnte.",
+   "sprache": "de"
+  },
+  {
+   "t": "Giftnotruf: KI schiebt heikle Fragen ans Telefon ab",
+   "u": "https://www.golem.de/news/giftnotruf-ki-schiebt-heikle-fragen-ans-telefon-ab-2612-216791.html",
+   "q": "Golem",
+   "d": "2026-12-29T09:10:01Z",
+   "s": "Rund 32.450 Anrufe zählt das Giftinformationszentrum in Erfurt. Mehr Personal gibt es für den Ansturm aber bisher nicht. (Chatbots, Google)",
+   "sprache": "de"
+  },
+  {
+   "t": "Datenübertragung: Hohle Glasfaser schickt 77,6 TBit/s über 249 Kilometer",
+   "u": "https://www.golem.de/news/datenuebertragung-hohle-glasfaser-schickt-77-6-tbit-s-ueber-249-kilometer-2612-216790.html",
+   "q": "Golem",
+   "d": "2026-12-29T08:47:01Z",
+   "s": "Die beteiligte Hochschule spricht von einer Weltpremiere. Ähnliche Versuche gab es in China allerdings schon vorher. (Glasfaser, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "AI’s gift to workers in 2027 could be more security holes to patch",
+   "u": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
    "q": "TechCrunch AI",
-   "d": "2026-12-27T19:32:22Z",
-   "s": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
+   "d": "2026-12-28T22:30:28Z",
+   "s": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+   "sprache": "en"
+  },
+  {
+   "t": "Can a word-guessing game keep AI under control?",
+   "u": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-28T21:27:00Z",
+   "s": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+   "sprache": "en"
+  },
+  {
+   "t": "6 ways to stick to your 2027 resolutions with Search",
+   "u": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+   "q": "Google AI",
+   "d": "2026-12-28T16:00:00Z",
+   "s": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
    "sprache": "en"
   }
  ]
