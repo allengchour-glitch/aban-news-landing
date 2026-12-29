@@ -1,4 +1,4 @@
-import {leseStand,schreibeStand,geschafft,folgen,merkzettel} from '../v20/stand.js'
+import {leseStand,schreibeStand,geschafft,folgen,merkzettel} from '../v22/stand.js?v=5b8b2737f43b'
 
 // Alte Kapitelstände einmal der zuerst geöffneten Stadt zuordnen.
 export function stadtmenue({duo,zurueck,fehler,bereit,slot}){
