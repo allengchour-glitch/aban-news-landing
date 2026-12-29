@@ -1,5 +1,6 @@
+import {farbenReise} from "./panorama.mjs?v=1";
 // Feststehende Kamera. Gelände, Holz, Schatten und Vegetation nur beim Bahnwechsel zeichnen.
-import {schlag,tick} from './physik.mjs?v=4';
+import {schlag,tick} from './physik.mjs?v=5';
 export const farben=['#fffdf4','#ff8440','#58d4ff','#f79af2'];
 export function szene(feld){
  const boden=feld.querySelector('canvas'),film=feld.querySelectorAll('canvas')[1];
@@ -101,7 +102,7 @@ export function szene(feld){
   const pool=art==='wasser'||art==='sand'||art==='eis';
   if(pool){
    oval(u,v,d*a+.04*d,d*c*.77+.04*d,'#fce59a');
-   oval(u,v,d*a,d*c*.77,art==='eis'?'#a3ecff':art==='wasser'?verlauf(u,v-d*c,u,v+d*c,'#075883','#11bace','#a9ffff'):verlauf(u,v-d*c,u,v+d*c,'#bd793b','#ffdf94','#f2cd7b'));
+   oval(u,v,d*a,d*c*.77,art==='eis'?'#a3ecff':art==='wasser'&&b.welt===3?'#fa501c':art==='wasser'&&b.welt===4?'#27133f':art==='wasser'?verlauf(u,v-d*c,u,v+d*c,'#075883','#11bace','#a9ffff'):verlauf(u,v-d*c,u,v+d*c,'#bd793b','#ffdf94','#f2cd7b'));
    ctx.save();ctx.clip();
    for(let i=0;i<170;i++)oval(u+d*a*(2*zuf()-1),v+d*c*(1.6*zuf()-.8),d*(art==='wasser'?.13:.026),d*.013,i%2?'#ffffff6e':'#21392d2a');
    ctx.restore();
@@ -122,6 +123,11 @@ export function szene(feld){
   }
   ctx=boden.getContext('2d');
   s=Math.min(w/8.82,h/12.92);mitte=h*.5-s*.94;
+  if(b.titel){
+   const [himmel,basis,glanz]=farbenReise[b.welt];
+   ctx.fillStyle=verlauf(0,0,w,h,himmel,basis,glanz);ctx.fillRect(0,0,w,h);
+   for(let i=0;i<680;i++)oval(zuf()*w,zuf()*h,1+zuf()*2,1.4,'#ffffff66');
+  }
   if(b.tropen){
    const nacht=b.nr===4||b.nr===8;
    ctx.fillStyle=nacht?verlauf(0,0,w,h,'#1e295e','#2e7681','#302764'):verlauf(0,0,w,h,'#027eb6','#4ce0ca','#117a9b');

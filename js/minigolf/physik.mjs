@@ -1,3 +1,4 @@
+import {reise} from './reise.mjs?v=1';
 // Meter, Sekunden. Die Stirnseiten der Banden zählen als runde Kappen.
 export const r=.175, schritt=1/180, limit=8;
 const rund=[[-7,-1.9,1.9],[-6,-3,3],[-4,-3.1,3.1],[-1,-2,2],[1,-2,2],[4,-3.1,3.1],[6,-3,3],[7,-1.9,1.9]];
@@ -34,11 +35,15 @@ const alle=[
  ['Wirbelwind',4,[-.59,5.54],[-1.76,-5.47],weit,[['loop',-.59,1.42,.83],['b',-3.4,1.42,-1.26,1.42],['b',1.16,1.42,3.4,1.42],['b',-1.19,-1.02,2.11,-2.21],['wasser',-.43,-3.71,1.12,.8],['pilz',-2.53,-2.18,.37]]],
  ['Wrackküste',5,[2.15,5.48],[-1.97,-5.34],weit,[['b',-.75,3.34,1.31,2.1],['b',1.31,2.1,3.4,2.1],['rampe',-1.7,1.63,.92,.62],['wasser',-1.15,-.18,2.34,1.22],['b',-3.4,-2.18,.63,-2.18],['pilz',1.55,-3.03,.46],['b',-.4,-3.68,-.4,-5.18],['sand',-2.46,-3.43,.7,.75]]],
  ['Sonnenfinsternis',5,[-2,5.48],[1.85,-5.43],weit,[['b',-3.4,3.18,.48,3.18],['tor',2.37,4.64,.54],['tor',-2.37,-1.87,.54],['pilz',1.86,1.96,.45],['wasser',-.21,.14,2.03,1.02],['b',-1.14,-.96,-1.14,-4.5],['b',-.52,-3.03,3.4,-3.03],['pilz',.5,-5.24,.45],['sand',1.97,-1.91,.99,.6]]]
-].map(([name,par,start,ziel,profil,teile],nr)=>{
+].map(grundriss);
+function grundriss([name,par,start,ziel,profil,teile],nr){
  const ecken=profil.map(([z,x])=>[x,z]).concat(profil.map(([z,,x])=>[x,z]).reverse());
  const rand=ecken.map((p,i)=>[...p,...ecken[(i+1)%ecken.length]]);
  return {name,par,start,ziel,profil,teile,nr,ecken,rand,berg:teile.find(o=>o[0]==='berg'),tor:teile.filter(o=>o[0]==='tor')};
-});
+}
+export const welten=reise.map(([titel,tipp,daten],welt)=>daten.map(([name,par,x,z,profil,...teile],nr)=>({
+ ...grundriss([name,par,[x,5.33],[z,-5.33],profil,teile],nr),titel,tipp,welt
+})));
 export const bahnen=alle.slice(0,18),gipfel=alle.slice(18,21).map((b,nr)=>({...b,nr,cup:true}));
 export const tropen=alle.slice(21).map((b,nr)=>({...b,nr,tropen:true}));
 export function hoehe(b,x,z){
@@ -96,7 +101,7 @@ export function tick(b,k){
  }
  const vorher=k.z;
  k.x+=k.vx*dt;k.z+=k.vz*dt;
- k.vy-=9.81*dt;k.y+=k.vy*dt;
+ k.vy-=(b.welt===4?6.5:9.81)*dt;k.y+=k.vy*dt;
  if(k.y<0){
   if(k.vy<-1.5)k.ton='land';
   k.vy=k.vy<-1.3?-k.vy*.24:0;k.y=0;
