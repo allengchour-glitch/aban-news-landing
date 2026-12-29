@@ -22623,3 +22623,13 @@ gid://shopify/Product/15500897026433	kissen	Keilkissen fürs Bett als Rückenleh
 gid://shopify/Product/15500900401537	grill	Elektrischer Tischgrill mit achteckiger Grillplatte
 gid://shopify/Product/15500901286273	kleid	Langes Trägerkleid mit Blumenprint und V-Ausschnitt
 gid://shopify/Product/15500904956289	lampe	LED-Tischlampe mit Lautsprecher und Handy-Ladefläche
+gid://shopify/Product/15500911378817	topf	Kochtopf aus Keramik mit Glasdeckel, 2.5 oder 3.5 Liter
+gid://shopify/Product/15500911509889	topf	Keramiktopf mit Deckel und Griffen in Marmoroptik
+gid://shopify/Product/15500911575425	kamm	Elektrischer Glättkamm fürs Haar, hellgrün
+gid://shopify/Product/15500912853377	kleid	Damenkleid mit bestickter Borte und weiten Ärmeln
+gid://shopify/Product/15500913770881	kleid	Damen-Minikleid in Lederoptik mit Reissverschluss
+gid://shopify/Product/15500915147137	kleid	Minikleid für Damen mit Tupfen und Schleife
+gid://shopify/Product/15500915409281	kleid	Schulterfreies Damenkleid mit asymmetrischem Saum
+gid://shopify/Product/15500917211521	pfanne	Tiefe Antihaftpfanne mit Dämpfeinsatz und Deckel
+gid://shopify/Product/15500917342593	pfanne	Hohe Bratpfanne aus Aluminium mit Glasdeckel, 24 cm
+gid://shopify/Product/15500939493761	flasche	Thermosflasche aus Titan mit Teesieb, 450 ml
