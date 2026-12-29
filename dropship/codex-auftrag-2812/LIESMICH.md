@@ -50,6 +50,12 @@ Pakete 1 bis 5 sind geprüft (Stichprobe 36 von 36 richtig) und im Shop. **Jetzt
 
 Neu ist das Feld `bild_weg` (oben beschrieben). Unter `melden` nur, was eine Kundin falsch bestellen lässt oder gefährlich ist (Stecker, fehlende Auswahl, unklarer Lieferumfang, doppelte Ware). Kleine Widersprüche bei Material oder Massen mit `fakten` leeren statt melden.
 
+**Feld `geliefert` (neu seit 29.12.2026):** Der Artikel hat keine Auswahl. `ausfuehrung` ist der Name beim Lieferanten («Gold», «Dark brown»), `bild` die Nummer des Bildes, das sie zeigt (0 = keines). Genau diese Ausführung kommt bei der Kundin an. Darum:
+- Zeigt Bild 1 eine andere Farbe oder Form, setze `hauptbild` auf ein Bild, das die gelieferte Ausführung klar zeigt (meist `bild`, es darf auch Nummer 5 sein). Das gilt auch, wenn Titel und Text stimmen.
+- Nenne die gelieferte Farbe in einem der Punkte («Farbe: Gold»), nie im Titel. Fehlt sie im heutigen Text, schreibe den Text neu statt `lassen`.
+- Bilder, die nur andere Farben zeigen, mit `bild_weg` entfernen, Grund «andere Farbe, nicht lieferbar».
+- `wahl-fehlt` brauchst du hier nicht mehr zu melden. Passen Name und Bild nicht zusammen («Black», das Bild zeigt Weiss), melde `lieferumfang`.
+
 **Pakete mit «bild:» im Feld `befund`:** Titel und Text stimmen meist. Dann genügt `{"id":"…","lassen":true,"hauptbild":3}`, also nur das bessere Hauptbild. Zeigt kein anderes Bild die Ware klarer: `{"id":"…","lassen":true}`.
 
 **Pakete mit leerem `befund`:** Diese Artikel hat noch niemand mit dem Bild verglichen. Stimmen Titel und Text und ist das Deutsch gut, genügt `{"id":"…","lassen":true}`. Neu schreiben, wenn der Titel eine andere Ware nennt, unverständlich oder wörtlich übersetzt ist, eine falsche Eigenschaft behauptet oder der Text nichts über die Ware sagt.

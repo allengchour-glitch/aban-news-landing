@@ -285,6 +285,25 @@ def stecker_im_wort(vs, keys):
     return nv, nk, len(vs) - len(nv)
 
 
+def stecker_zwilling(vs, keys):
+    """29.12.2026, Gesichtssauna 15449…: CJ beschriftet gemischt («Violet», «Violet US», «Violet EU»). Hat jeder Name ohne Stecker eine
+    Ausführung mit EU-Stecker, bleiben nur die EU-Ausführungen; sonst stünde «Violett» ohne Stecker neben «Violett · EU» zur Wahl.
+    → (vs, keys, n) | (None, None, grund) | unverändert, wenn es keinen EU-Schlüssel gibt oder jeder Schlüssel einen Stecker trägt."""
+    def rest(k):
+        return re.sub(r"[\s-]+", " ", STECKER_WORT.sub(" ", k)).strip().lower()
+    t = [STECKER_WORT.findall(k) for k in keys]
+    eu = {rest(k) for k, x in zip(keys, t) if len(x) == 1 and STECKER_EU.match(x[0].strip())}
+    if not eu or all(t) or not all(re.search(r"[a-zäöü]{3}", e) for e in eu):      # «38» neben «EU 38» ist eine Grösse
+        return vs, keys, 0
+    if any(not x and rest(k) not in eu for k, x in zip(keys, t)):
+        return None, None, "Stecker nur bei einem Teil der Ausführungen, EU-Ausführung fehlt"
+    nv, nk = [], []
+    for v, k, x in zip(vs, keys, t):
+        if len(x) == 1 and STECKER_EU.match(x[0].strip()):
+            nv.append(v); nk.append(re.sub(r"\s+", " ", STECKER_WORT.sub(" ", k)).strip(" -"))
+    return nv, nk, len(vs) - len(nv)
+
+
 def stecker_filtern(vs, keys):
     """Teilt jeden Schlüssel am Bindestrich; trägt JEDER genau einen Stecker-Teil, bleiben nur EU-Varianten.
     → (vs, keys, n_gefiltert) | (None, None, grund) | unverändert, wenn kein Stecker-Teil vorkommt."""
@@ -495,9 +514,13 @@ def plane_optionen(vs, titel="", ki=None):
     keys = [(v.get("variantKey") or "").strip() for v in vs]
     if not all(keys):
         return None, "CJ-Variante ohne variantKey"
-    vs2, keys2, n_st = stecker_filtern(vs, keys)
+    vs2, keys2, n_st = stecker_zwilling(vs, keys)
     if vs2 is None:
         return None, n_st
+    if not n_st:
+        vs2, keys2, n_st = stecker_filtern(vs, keys)
+        if vs2 is None:
+            return None, n_st
     if not n_st:
         vs2, keys2, n_st = stecker_im_wort(vs2, keys2)
         if vs2 is None:
@@ -985,6 +1008,8 @@ KANARIEN = [
     (_v("Blue Mind Machine", "Red Big Mouth Monster"), None),
     (_v("Black-EU", "Black-US"), [("__eine__", [])]),                       # nur EU übrig → eine Variante
     (_v("Black-US", "Black-UK"), "kein EU-Stecker bei CJ"),
+    (_v("Violet", "Pink", "Pink EU", "Violet US", "Violet EU"), [("Farbe", ["Rosa", "Violett"])]),      # gemischt beschriftet: nur die EU-Zwillinge
+    (_v("Black", "White", "White-EU"), "Stecker nur bei einem Teil der Ausführungen, EU-Ausführung fehlt"),
     (_v("Short Ellipse XS", "Long Almond M"), [("Ausführung", ["Kurz Oval · XS", "Lang Mandel · M"])]),
     (_v("Gold-17 Yards", "Gold-18 Yards"), [("Grösse", ["Gr. 17", "Gr. 18"])]),
     (_v("L", "XL", "M"), [("Grösse", ["M", "L", "XL"])]),
@@ -1139,7 +1164,9 @@ def selbsttest():
     if not ok:
         fehler += 1
         print(f"  ✗ Ledger-Nachprüfung: {r!r}")
-    print(f"Selbsttest: {len(KANARIEN) + len(ki_faelle) + 1 - fehler}/{len(KANARIEN) + len(ki_faelle) + 1} ok")
+    if stecker_zwilling(_v("38", "EU 38"), ["38", "EU 38"])[2] != 0:                                        # Grössen sind keine Stecker
+        fehler += 1; print("  ✗ stecker_zwilling fasst Grössen an")
+    print(f"Selbsttest: {len(KANARIEN) + len(ki_faelle) + 2 - fehler}/{len(KANARIEN) + len(ki_faelle) + 2} ok")
     return fehler == 0
 
 

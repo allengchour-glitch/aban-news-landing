@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = W + '/dropship/codex-auftrag-2812'; T = W + '/dropship/texte-von-hand'; LEDGER = A + '/_abgenommen.tsv'
 REF = 'refs/remotes/origin/codex/titel-texte-2812'
+WAHL = W + '/dropship/_klassen/auswahl-gemeldet.txt'
 WICHTIG = {'doppelt', 'stecker', 'funk', 'gesundheit'}
 RISIKO = re.compile(r'gefähr|Norm\b|Marke|Logo|andere Ware|Verschluck|Baby|Brand|Akku|Volt|Laser|\bUV|verspricht|wirbt|Gesundheit', re.I)
 
@@ -49,6 +50,14 @@ def bogen(L, ziel, SP, K, text=True):
     B.save(ziel, quality=82); print('Bogen', ziel, B.size, len(L))
 
 
+def wahl_melden(melden, pfad=WAHL):
+    """Gemeldete Artikel ohne Auswahl → Liste, die der Aufseher stündlich bei CJ nachmisst und nachrüstet (auswahl_fehlt_messen → auswahl_nachruesten)."""
+    da = {z.split('\t')[0] for z in open(pfad, encoding='utf-8')} if os.path.exists(pfad) else set(); L = [z for z in melden if z['art'] == 'wahl-fehlt' and str(z['id']) not in da]
+    if L:
+        with open(pfad, 'a', encoding='utf-8') as f: f.writelines(f"{z['id']}\t{' '.join(z['titel'].split())}\n" for z in {str(z['id']): z for z in L}.values())
+    return len({str(z['id']) for z in L})
+
+
 def holen(ordner, bis):
     os.makedirs(ordner, exist_ok=True)
     if git('fetch', '-q', 'origin', f'+refs/heads/codex/titel-texte-2812:{REF}').returncode: sys.exit('Holen fehlgeschlagen')      # eigener Name: FETCH_HEAD überschreibt der Auto-Committer jede Minute
@@ -71,7 +80,7 @@ def holen(ordner, bis):
             for z in open(f'{tmp}/{x}_{n}.jsonl', encoding='utf-8'): a = json.loads(z); D[a['id']] = a
     r = json.load(open(ziel + '.rest.json', encoding='utf-8')); print(f"\nVERBOTEN {len(r['verboten'])}")
     for z in r['verboten']: print(' ', z['id'], '|', E[z['id']]['titel'][:50], '|', str(R[z['id']]['verboten'])[:150], '|', ', '.join(f"{a}: {'/'.join(v[:4])}" for a, v in E[z['id']]['auswahl'].items())[:70])
-    print('\nMELDUNGEN', dict(collections.Counter(z['art'] for z in r['melden'])))
+    print('\nMELDUNGEN', dict(collections.Counter(z['art'] for z in r['melden'])), '· neu zum Nachrüsten der Auswahl vorgemerkt:', wahl_melden(r['melden']))
     for z in r['melden']:
         if z['art'] in WICHTIG or z['art'] == 'anderes' and RISIKO.search(z['was']): print(' ', z['art'], z['id'], '|', z['titel'][:50], '|', z['was'][:170])
     bild = lambda i, n: E[i]['bilder'][n - 1]; random.seed(k); G = [i for i, a in R.items() if a.get('titel') and not a.get('verboten')]; H = [i for i, a in R.items() if a.get('hauptbild') and not a.get('verboten')]
@@ -97,7 +106,8 @@ def selbsttest():
     P = [('neu', neue(n, {1: 'codex1'}), [7, 12]), ('Deckel', neue(n, {}, 7), [1, 7]), ('alles erledigt', neue(n, {1: 'a', 7: 'a', 12: 'a'}), []), ('Risiko', bool(RISIKO.search('Bitte Marke klären')), True), ('kein Risiko', bool(RISIKO.search('Bitte Länge klären')), False)]
     import tempfile
     with tempfile.NamedTemporaryFile('w', suffix='.tsv', delete=False) as f: f.write('# Kopf\n6\tcodex2\t2026\n7\tcodex2\t2026\n')
-    P.append(('Verzeichnis', abgenommen(f.name), {6: 'codex2', 7: 'codex2'})); os.unlink(f.name); s = [p for p in P if p[1] != p[2]]
+    P.append(('Verzeichnis', abgenommen(f.name), {6: 'codex2', 7: 'codex2'})); os.unlink(f.name); M = [{'art': 'wahl-fehlt', 'id': '5', 'titel': 'A\tB'}, {'art': 'wahl-fehlt', 'id': 5, 'titel': 'A B'}, {'art': 'stecker', 'id': '6', 'titel': 'C'}]
+    P += [('Wahl neu', wahl_melden(M, f.name), 1), ('Wahl schon da', wahl_melden(M, f.name), 0), ('Wahl Zeile', open(f.name, encoding='utf-8').read(), '5\tA B\n')]; os.unlink(f.name); s = [p for p in P if p[1] != p[2]]
     print(*[f'✗ {p}' for p in s], sep='\n') if s else None; print(f'Selbsttest: {len(P) - len(s)}/{len(P)}'); sys.exit(bool(s))
 
 

@@ -3157,6 +3157,18 @@ fi
       fi
     fi
   fi
+  # 📦 WAS KOMMT AN? (29.12.2026): Artikel ohne Auswahl, deren Bilder mehrere Farben zeigen — geliefert.py fragt CJ, welche EINE Ausführung geschickt
+  # wird (dropship/_geliefert.tsv, 10 Punkte je Artikel, idempotent), und schreibt sie als Feld «geliefert» in die offenen ChatGPT-Pakete, damit das
+  # Hauptbild die gelieferte Farbe zeigt. Stündlich höchstens 60 gemeldete + 240 aus den Paketen; ist alles gemessen, kostet der Lauf keine Punkte.
+  GL=/tmp/geliefert.log
+  if [ -f "$REPO/automation/geliefert.py" ] && [ $(( $(date +%s) - $(stat -c %Y "$GL" 2>/dev/null || echo 0) )) -gt 3300 ]; then
+    touch "$GL"
+    ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_geliefert.lock; flock -n 9 || exit 0; exec >> \"$GL\" 2>&1; echo \"START \$(date -u +%FT%TZ)\"; \
+        timeout 900 python3 automation/geliefert.py --messen dropship/_klassen/auswahl-gemeldet.txt 60 | tail -1; \
+        timeout 2400 python3 automation/geliefert.py --messen pakete 240 | tail -1; \
+        timeout 600 python3 automation/geliefert.py --pakete | tail -1" 9>&- & )
+    if tail -n 8 "$GL" 2>/dev/null | grep -q "Traceback\|Error"; then echo "$(date -u +%H:%M) ⚠️ geliefert: letzter Lauf mit Fehler ($GL)"; else echo "$(date -u +%H:%M) geliefert gestartet"; fi
+  fi
   # 🎨 AUSWAHL NACHRÜSTEN (08.10.2026, Betreiber am «Adventskalender Geschenkbox»: «rot oder pink auswahl, checke das auch bei
   # anderen produkten»). Die Klassenliste oben (5'511 aktive mit EINER Variante, deren Text eine Wahl verspricht — seit heute
   # auch nackte Farbnamen «in Rot oder Pink erhältlich») wird bei CJ nachgemessen (auswahl_fehlt_messen, idempotent, ~1'200/h
@@ -3172,6 +3184,8 @@ fi
   # CJ-Ware der letzten 3 Tage (idempotent über _auswahl_fehlt.jsonl); der Nachrüster baut, wo CJ mehrere Varianten führt.
   # 09.10.2026 21:15 («verbessere mehr»): ZUERST die besuchten Seiten (90 T, auswahl_besucht_liste.py, täglich neu) — 812 aktive
   # Ein-Varianten-CJ-Seiten mit 1'036 Sitzungen, 16 gemessen; der Nachrüster nimmt sie per VORRANG vor allen anderen.
+  # 29.12.2026: Beim Bildvergleich gemeldete Artikel (Bilder zeigen mehrere Ausführungen, Auswahl fehlt) stehen in
+  # dropship/_klassen/auswahl-gemeldet.txt (schreibt codex_lieferung.py --holen) und werden vor der Klassenliste gemessen.
   AN=/tmp/auswahl_nachruesten.log
   if [ -f "$REPO/automation/auswahl_nachruesten.py" ] && [ -s "$REPO/dropship/_klassen/auswahl-versprechen-bei-einer-variante.txt" ]; then
     ALTER=$(( $(date +%s) - $(stat -c %Y "$AN" 2>/dev/null || echo 0) ))
@@ -3184,6 +3198,8 @@ fi
             timeout 300 python3 automation/auswahl_besucht_liste.py 2>&1 | tail -1; fi; \
           LISTE=\$BL MIN_BILDER=1 LIMIT=1500 BERICHT=dropship/AUSWAHL-FEHLT-BESUCHT.md \
             timeout 900 python3 automation/auswahl_fehlt_messen.py 2>&1 | tail -2; \
+          if [ -s dropship/_klassen/auswahl-gemeldet.txt ]; then LISTE=dropship/_klassen/auswahl-gemeldet.txt MIN_BILDER=1 LIMIT=2000 BERICHT=dropship/AUSWAHL-FEHLT-GEMELDET.md \
+            timeout 900 python3 automation/auswahl_fehlt_messen.py 2>&1 | tail -2; fi; \
           LISTE=dropship/_klassen/auswahl-versprechen-bei-einer-variante.txt MIN_BILDER=1 LIMIT=6000 \
             timeout 1800 python3 automation/auswahl_fehlt_messen.py 2>&1 | tail -2; \
           QUERY=\"status:active AND created_at:>=\$(date -u -d '3 days ago' +%F)\" MIN_BILDER=1 LIMIT=1500 \
