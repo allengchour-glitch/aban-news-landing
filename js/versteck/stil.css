@@ -559,3 +559,35 @@ header:has(#sicht:not([hidden])) #status {
   z-index:1;
 }
 body:has(#toast:not(:empty)) #kompass { visibility:hidden }
+#objekte {
+  display:grid;
+  grid-auto-rows:max-content;
+  align-content:start;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  max-height:52dvh;
+  overflow:auto;
+  touch-action:pan-y;
+}
+#objekte button {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-height:104px;
+  justify-content:flex-start;
+  background:#17384b;
+  border:1px solid #ffffff29;
+  border-radius:14px;
+  box-shadow:none;
+  padding:4px 2px 7px;
+  font:700 13px/1.08 Baloo,system-ui;
+  overflow-wrap:anywhere;
+  touch-action:pan-y;
+}
+#objekte button:disabled { opacity:1; color:#ffda55; border:2px solid #ffda55 }
+#objekte canvas { position:static; width:100%; max-width:74px; height:auto; border-radius:10px }
+@media(max-height:500px) {
+  dialog:has(#objekte) { padding:10px; width:min(96%,620px) }
+  dialog:has(#objekte) p { display:none }
+  #objekte { grid-template-columns:repeat(5,minmax(0,1fr));max-height:58dvh }
+}

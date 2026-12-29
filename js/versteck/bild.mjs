@@ -1,6 +1,7 @@
+import { garderobe, vorschau } from "./masken.mjs?v=6";
 import { pflaster } from "./landschaft.mjs?v=5";
 import { effekte as baueEffekte } from "./effekte.mjs?v=5";
-import { hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=5";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=6";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -338,6 +339,7 @@ function bündeln(src) {
     const grenzen = new T.Box3(),
       teilBox = new T.Box3();
     obj.userData.grenzen = grenzen;
+    if (geo!==boden) obj.userData.masken = teile.map(o => o.userData.maske);
     teile.forEach((o, i) => {
       grenzen.union(teilBox.copy(geo.boundingBox).applyMatrix4(o.matrixWorld));
       obj.setMatrixAt(i, o.matrixWorld);
@@ -351,6 +353,7 @@ function bündeln(src) {
 function insel(n, platz, haus, menue, radius) {
   const a = menue ? 8 : radius;
   const belag = pflaster(n, a);
+  const {merken, abschliessen} = garderobe();
   const g = gruppe(),
     [, , rand, grund, akzent] = welten[n],
     stil = haus?.stil ?? 0;
@@ -373,6 +376,7 @@ function insel(n, platz, haus, menue, radius) {
       belag.feld(x, z, c.getHex());
     }
   for (const { x, z, typ } of karte(n, a).teile) {
+    const ab = g.children.length;
     if (typ > 0) {
       const o = ding(
         haus
@@ -411,7 +415,8 @@ function insel(n, platz, haus, menue, radius) {
       for (let j=0;j<3;j++) ring(g,j===1 ? 0x394758 : 0x1f283a,x,.15+j*.24,z,.91,.91,1,0,pi/2);
       box(g,gold,x,.42,z,.12,.84,.93);
     } else if (typ === -4 || typ === -5) {
-      const farbe = [0xe85638,0x138997,0x3752a6,0xf8a328][Math.abs(Math.floor(x/3)+Math.floor(z/3)*2)%4];
+      const index = Math.abs(Math.floor(x/3)+Math.floor(z/3)*2)%4;
+      const farbe = [0xe85638,0x138997,0x3752a6,0xf8a328][index];
       const k = gruppe();
       k.position.set(x,0,z);
       if (typ===-5) k.rotation.y=pi/2;
@@ -424,6 +429,8 @@ function insel(n, platz, haus, menue, radius) {
       }
       box(k,farbe,0,1.36,0,1,.07,1);
       g.add(k);
+      const name = "Container " + ["Rot","Türkis","Blau","Gelb"][index];
+      merken(g,ab,name,name+typ);
     } else if (typ === -2) {
       box(g, 0x15cdd9, x, 0.009, z, 1, 0.034, 1);
       for (let i = 0; i < 3; i++)
@@ -452,6 +459,15 @@ function insel(n, platz, haus, menue, radius) {
           for (const k of [-1, 1])
             rund(g, k === 1 ? rot : gold, x + j * 0.29, h + 0.212, z + k * 0.237, 0.219, 0.35, 0.219);
     }
+    if (typ>0) merken(g,ab,dinge[typ],typ,typ);
+    else if (typ===-1) {
+      const innen=Math.max(Math.abs(x),Math.abs(z))<a;
+      const name=innen ? [0,6,11].includes(n) ? "Hecke" : n===3 ? "Marktstand" : "Mauer"
+        : n===hafen ? "Kaimauer" : z===-a ? x%3 ? "Fenster" : "Fassade" : z===a ? "Brüstung" : "Randstein";
+      merken(g,ab,name);
+    } else if (typ!==-4 && typ!==-5) {
+      merken(g,ab,({2:"Pool",3:"Hütte",6:"Stapler",7:"Kabelrolle",8:"Rettungsring",9:"Reifen"})[-typ]);
+    }
   }
   if (n===hafen) {
     box(g,0x239bb0,0,-1.27,0,65,1,65);
@@ -460,6 +476,7 @@ function insel(n, platz, haus, menue, radius) {
       kai.rotation.y=pi*i/2;
       g.add(kai);
       const z=-a-3;
+      const anfang=kai.children.length;
       if (i===0) {
         // Portalkran mit Laufkatze, Seilen und schwebender Ladung.
         for (const x of [-5,1]) {
@@ -494,25 +511,31 @@ function insel(n, platz, haus, menue, radius) {
         rund(kai,0xffdd73,0,7,z,1.73,1.3,1.73);
         kegel(kai,rot,0,8.2,z,2.57,1.2,2.57);
       }
+      merken(kai,anfang,["Kran","Frachter","Silos","Leuchtturm"][i]);
       // Kleine Boote, Bojen und Wolken bleiben außerhalb der Laufwege.
       for (const d of [-1,1]) {
         const x=d*(a-3);
         rund(kai,rot,x,-.25,z,1.18,1.1,1.18);
         rund(kai,weiss,x,.31,z,.88,.32,.88);
         kegel(kai,rot,x,.88,z,.8,.83,.8);
+        merken(kai,kai.children.length-3,"Boje");
         box(kai,weiss,x,.04,z-4,3.7,1.14,1.83);
         box(kai,0x186778,x,.38,z-4,3.8,.17,1.94);
         box(kai,holz,x,2.48,z-4,.09,4,.09);
         kegel(kai,d>0 ? weiss : gold,x+.41,2.63,z-4,2,3.5,.26,.24);
+        merken(kai,kai.children.length-4,"Segelboot","Boot"+d);
         for(let j=-1;j<=1;j++) ball(kai,0xfff4df,x+j*2,7.8+d-j*j*.41,z-5,4,1.78,2);
+        merken(kai,kai.children.length-3,"Wolke");
       }
       for (let j=-a;j<=a;j+=3) {
         box(kai,dunkel,j,.59,-a,.28,.56,.28);
         box(kai,gold,j,.9,-a,.36,.12,.36);
+        merken(kai,kai.children.length-2,"Poller");
         box(kai,0x74e6eb,j,-.75,z-2+Math.sin(j)*1.8,1.8,.03,.14);
       }
     }
   } else for (let i = -5; i <= 5; i++) {
+    const ab=g.children.length;
     const x = i * 2.82,
       z = -a - 2.28 - (i % 2),
       h = 2.89 + Math.sin(i * 7 + n) * 1.82;
@@ -521,12 +544,14 @@ function insel(n, platz, haus, menue, radius) {
       for (let j = -1; j <= 1; j++)
         box(g, n === 4 ? gold : weiss, x + j * 0.706, k + 0.43, z + 1.018, 0.381, 0.446, 0.041);
     if (n === 0 || n === 6 || n === 4) kegel(g, holz, x, h + 0.41, z, 3.56, 1.33, 3.55);
+    merken(g,ab,"Haus","Haus"+i);
   }
   if (n === 0) {
     for (const x of [-6, -3])
       for (const z of [-6, -3]) {
         rund(g, 0xf2ae50, x, 0.008, z, 1.84, 0.012, 1.84);
         rund(g, 0x18bfc0, x, 0.016, z, 1.68, 0.01, 1.68);
+        merken(g,g.children.length-2,"Wasserbecken");
       }
   }
   if (n === 4) {
@@ -537,7 +562,10 @@ function insel(n, platz, haus, menue, radius) {
       }
   }
   if (n === 1 || n === 3) {
-    for (let x = 1 - a; x < a; x++) box(g, x % 2 ? weiss : akzent, x, 1.21, -a + 0.75, 1, 0.127, 1.1, 0, 0.19);
+    for (let x = 1 - a; x < a; x++) {
+      box(g, x % 2 ? weiss : akzent, x, 1.21, -a + 0.75, 1, 0.127, 1.1, 0, 0.19);
+      merken(g,g.children.length-1,"Markise","Markise"+(x%2 ? 1 : 0));
+    }
   }
   if (n === 6) {
     for (const x of [-1, 1])
@@ -550,6 +578,7 @@ function insel(n, platz, haus, menue, radius) {
         for (let i = 0; i < 8; i++) {
           const blume = x * (0.64 + i * 0.91);
           ball(g, i % 2 ? weiss : gold, blume, 0.053, z * (a - 0.57), 0.137, 0.14, 0.135);
+          merken(g,g.children.length-1,"Blüte","Blüte"+i%2);
         }
       }
   }
@@ -564,6 +593,7 @@ function insel(n, platz, haus, menue, radius) {
       box(flug, 0xe54634, 0, 0.98, -1.7, 0.152, 1.13, 0.52);
       for (const i of [-1, 1]) rund(flug, 0x233446, i * 1.264, 0.282, 0.148, 0.46, 0.86, 0.461, 0, pi / 2);
       g.add(flug);
+      merken(g,g.children.length-1,"Flugzeug","Flugzeug"+x);
     }
     box(g, 0x414763, 0, 0.016, 0, 2 * a - 1, 0.017, 1.51);
     for (let i = 1 - a; i < a; i++) box(g, weiss, i, 0.03, 0, 0.54, 0.015, 0.09);
@@ -582,7 +612,9 @@ function insel(n, platz, haus, menue, radius) {
         0.42,
         pi,
       );
+      merken(g,g.children.length-1,"Wimpel","Wimpel"+i%3);
     }
+    const ab=g.children.length;
     ring(g, rot, 1, 3.4, -radius, 7, 7, 0.54);
     for (let i = 0; i < 12; i++) {
       const a = (i * pi) / 6;
@@ -598,11 +630,13 @@ function insel(n, platz, haus, menue, radius) {
         0.69,
       );
     }
+    merken(g,ab,"Riesenrad");
   }
   for (const { x, z } of garten) {
     if (Math.abs(z) >= a) continue;
     rund(g, dunkel, x, 0.013, z, 0.99, 0.024, 0.99);
     ring(g, 0x55fafa, x, 0.048, z, 1, 1, 0.24, 0, pi / 2);
+    merken(g,g.children.length-2,"Schacht");
   }
   if (platz) {
     if (!haus)
@@ -619,6 +653,7 @@ function insel(n, platz, haus, menue, radius) {
   for (let i = 0; i < 125; i++) {
     const x = (Math.sin(i * 85.17) * 0.48 + Math.cos(i * 3.21) * 0.5) * (a - 1),
       z = Math.sin(i * 11.63) * (a - 1);
+    const ab=g.children.length;
     if (n === 6 || n === 11) {
       for (let j = -1; j <= 1; j++)
         kegel(g, j === 1 ? 0x82c94f : 0x419861, x + j * 0.07, 0.074, z, 0.065, 0.18, 0.062, -j * 0.47);
@@ -626,8 +661,12 @@ function insel(n, platz, haus, menue, radius) {
     } else if (n === 7 || n === 8 || n === 9) {
       ball(g, n === 7 ? weiss : n === 9 ? 0xffedb5 : 0x885045, x, 0.021, z, 0.156, 0.114, 0.142);
     } else if (i % 3 === 0) box(g, akzent, x, 0.013, z, 0.08, 0.018, 0.08, 0, 0).rotation.y = 0.78;
+    if (n===6 || n===11) merken(g,ab,"Blume","Blume"+i%2);
+    if ([7,8,9].includes(n)) merken(g,ab,"Stein");
   }
   const inselGruppe = bündeln(g);
+  // Die originalen Weltmatrizen stehen nach dem Bündeln fest.
+  inselGruppe.userData.masken = abschliessen();
   inselGruppe.add(belag.bauen());
   return inselGruppe;
 }
@@ -743,7 +782,8 @@ export function grafik(canvas) {
     konfetti.instanceMatrix.needsUpdate = true;
   }
   let sperren, hoehe = 0;
-  return (s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43) => {
+  const strahl = new T.Raycaster();
+  function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43) {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
     langsam = dt > .032 ? langsam + 1 : Math.max(0, langsam - 1);
     schnell = dt < .021 ? schnell + 1 : 0;
@@ -785,6 +825,13 @@ export function grafik(canvas) {
       sperren = new Set(karte(n,radius).teile.map(o => o.x+o.z*100));
       welt = insel(n, s.phase === "platz", s.haus, menue, radius);
       sz.add(welt);
+      zeichnen.masken = welt.userData.masken;
+      const extras = [new T.Mesh(formen[1],muenzen.material),ding(21),ding(22),ding(20)];
+      extras[0].scale.set(.41,.116,.41);
+      extras[0].rotation.x=pi/2+.43;
+      extras[0].position.y=.45;
+      extras[2].position.y=.12;
+      extras.forEach((modell,i)=>zeichnen.masken.set(1000+i,{modell,name:["Münze","Banane","Torte","Ente"][i]}));
       sz.background = new T.Color(welten[n][1]);
       sz.fog = new T.Fog(welten[n][1], 15, 30);
       sonne.intensity = n === 4 ? 0.36 : 0.48;
@@ -847,10 +894,12 @@ export function grafik(canvas) {
       aktiv.add(p.id);
       let o = figuren.get(p.id);
       const form=p.ente ? 20 : p.form;
-      const code = [form, p.farbe, p.hut].join();
+      const code = [k, form, p.farbe, p.hut].join();
       if (o?.name !== code) {
         if (o) sz.remove(o);
-        o = ding(form, farben[p.farbe], p.hut);
+        const vorlage = form>=23 && zeichnen.masken.get(form);
+        o = vorlage ? gruppe() : ding(form, farben[p.farbe], p.hut);
+        if (vorlage) o.add(vorlage.modell.clone());
         o.name = code;
         figuren.set(p.id, o);
         sz.add(o);
@@ -900,6 +949,10 @@ export function grafik(canvas) {
           if (teil.name==="schnabel") teil.position.y=.8+.046*flattern;
         }
       }
+      if (form===1000) {
+        o.children[0].rotation.z=t*2+p.x;
+        o.children[0].position.y=.45+.096*Math.sin(4*t+p.z);
+      }
       if (form===21) o.scale.setScalar(1+Math.sin(t*7)*.075);
       if (form===22) {
         o.position.set(p.x,.61+Math.sin(pi*p.t/.85)*.72,p.z);
@@ -910,7 +963,7 @@ export function grafik(canvas) {
         o.position.y=.34+Math.sin(t*15)*.14;
       }
       if (p === ich) halo.position.set(o.position.x, 0.048, o.position.z);
-      if (form<21 && !menue && (s.phase === "platz" || p.tanz || (ich.scan && p !== ich))) {
+      if (form!==21 && form!==22 && !menue && (s.phase === "platz" || p.tanz || (ich.scan && p !== ich))) {
         const v = ziel.set(p.x, 1.62, p.z).project(cam);
         const x = ((v.x + 1) * innerWidth) / 2,
           y = ((1 - v.y) * innerHeight) / 2;
@@ -966,5 +1019,24 @@ export function grafik(canvas) {
     partikel(s, t, folgt, sichtbar);
     extras(s, ich, folgt, t, menue);
     r.render(sz, cam);
+  }
+  zeichnen.vorschau = () => vorschau(r,zeichnen.masken);
+  zeichnen.treffer = (x,z) => {
+    const rect=canvas.getBoundingClientRect();
+    strahl.setFromCamera({x:2*(x-rect.left)/rect.width-1,y:1-2*(z-rect.top)/rect.height},cam);
+    const objekte=welt.children.filter(o=>o.visible && o.userData.masken);
+    objekte.push(muenzen);
+    for (const [id,o] of figuren) {
+      const form=Number(o.name.split(",")[1]);
+      if (form>=20 && form<=22) objekte.push(o);
+    }
+    const treffer=strahl.intersectObjects(objekte,true)[0];
+    if (!treffer) return;
+    if (treffer.object===muenzen) return 1000;
+    if (treffer.instanceId!==undefined) return treffer.object.userData.masken[treffer.instanceId];
+    let o=treffer.object;
+    while(o.parent && o.parent!==sz) o=o.parent;
+    return ({20:1003,21:1001,22:1002})[o.name.split(",")[1]];
   };
+  return zeichnen;
 }

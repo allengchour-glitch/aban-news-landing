@@ -15,8 +15,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=5";
-import { grafik } from "./bild.mjs?v=5";
+} from "./runde.mjs?v=6";
+import { grafik } from "./bild.mjs?v=6";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -155,10 +155,10 @@ function sende(m) {
     if (kanal.status === "connected") kanal.send(m);
   } else netzwerk?.senden(m);
 }
-function eingabe(a) {
+function eingabe(a, maske) {
   const ziel = sicht===3 && a==="fang" ? blick+Math.PI : undefined;
-  if (host) aktion(s, ichJetzt(), a, feld, ziel);
-  else sende({ a, ziel });
+  if (host) aktion(s, ichJetzt(), a, feld, ziel, maske, bild.masken);
+  else sende({ a, ziel, maske, welt:s.welt, nr:s.nr });
 }
 function melden() {
   sende({ an: daten() });
@@ -302,7 +302,8 @@ function empfang(von, m) {
   }
   if (Array.isArray(m.v) && m.v.length === 2 && m.v.every((x) => Number.isFinite(x) && Math.abs(x) <= 1))
     steuer.set(von, m.v);
-  if (typeof m.a === "string") aktion(s, p, m.a, feld, m.ziel);
+  if (typeof m.a === "string" && (m.maske===undefined || (m.welt===s.welt && m.nr===s.nr)))
+    aktion(s, p, m.a, feld, m.ziel, m.maske, bild.masken);
   if (typeof m.chat === "string" && Date.now() - (letzte.get(von) || 0) > 850) {
     letzte.set(von, Date.now());
     schreiben(p, m.chat);
@@ -741,18 +742,59 @@ function perspektive() {
   sicht = [0,1,2,3].includes(wahl) ? wahl : s.welt===hafen ? 3 : 0;
   kameraText();
 }
+function darfKopieren() {
+  const p=ichJetzt();
+  return p && p.dabei && !p.aus && !p.ente && !p.schreck && s.sucher!==id &&
+    (s.phase==="verstecken" || s.phase==="jagd") && !mix.aktiv;
+}
+function verwandeln(form) {
+  if (!darfKopieren() || !bild.masken.has(form)) return;
+  const p=ichJetzt();
+  if (p.form===form) return info("Du bist schon getarnt als " + bild.masken.get(form).name,950);
+  if (p.cd.wechsel>0) return info("Wechsel in " + Math.ceil(p.cd.wechsel) + " s",750);
+  eingabe("wechsel",form);
+}
+function objekte() {
+  if (!darfKopieren() || !bild.masken?.size) return;
+  bild.vorschau();
+  const liste=document.createElement("div");
+  liste.id="objekte";
+  const reihenfolge = ([id,m]) => id<20 ? 0 : m.name==="Haus" ? 2 : 1;
+  for (const [form,eintrag] of [...bild.masken].sort((a,b)=>reihenfolge(a)-reihenfolge(b))) {
+    const b=knopf(eintrag.name,()=>{
+      dialog.close();
+      verwandeln(form);
+    });
+    b.dataset.form=form;
+    b.disabled=ichJetzt().form===form;
+    b.prepend(eintrag.bild);
+    liste.append(b);
+  }
+  fenster("Objekt wählen",text("Oder tippe im Spiel direkt auf einen Gegenstand."),liste);
+}
 addEventListener("pointerdown", e=>{
-  if (sicht!==3 || dialog.open || modus==="titel" || drehen || e.target.closest("button,footer,header,dialog")) return;
-  drehen={id:e.pointerId,x:e.clientX,y:e.clientY};
+  if (dialog.open || modus==="titel" || drehen || mix.aktiv ||
+      e.target.closest("button,footer,header,dialog") || e.button!==0) return;
+  drehen={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,gezogen:false};
 });
 addEventListener("pointermove", e=>{
-  if (drehen?.id!==e.pointerId || sicht!==3) return;
+  if (drehen?.id!==e.pointerId) return;
+  if (Math.hypot(e.clientX-drehen.startX,e.clientY-drehen.startY)>8) drehen.gezogen=true;
+  if (!drehen.gezogen || sicht!==3) return;
   blick-=(e.clientX-drehen.x)*.009;
   neigung=Math.max(.16,Math.min(.93,neigung-(e.clientY-drehen.y)*.005));
   drehen.x=e.clientX;
   drehen.y=e.clientY;
 });
-function loslassen(e) { if (drehen?.id===e.pointerId) drehen=null; }
+function loslassen(e) {
+  if (drehen?.id!==e.pointerId) return;
+  const tipp=!drehen.gezogen && Math.hypot(e.clientX-drehen.startX,e.clientY-drehen.startY)<=8;
+  drehen=null;
+  if (e.type!=="pointerup" || !tipp || dialog.open || !darfKopieren()) return;
+  const form=bild.treffer(e.clientX,e.clientY);
+  if (form!==undefined) verwandeln(form);
+  else info("Tippe auf ein Objekt oder öffne „Objekte“",1100);
+}
 addEventListener("pointerup",loslassen);
 addEventListener("pointercancel",loslassen);
 addEventListener("blur",()=>{ drehen=null; });
@@ -812,7 +854,7 @@ addEventListener("keydown", (e) => {
   }
   if (e.code === "Space" && !e.repeat) {
     e.preventDefault();
-    eingabe(s.sucher === id ? "fang" : "wechsel");
+    s.sucher === id ? eingabe("fang") : objekte();
   }
 });
 addEventListener("keyup", (e) => tasten.delete(e.code));
@@ -954,6 +996,7 @@ function hud() {
     $("status").textContent = "Verbinde …";
     return;
   }
+  if (dialog.open && $("objekte") && !darfKopieren()) dialog.close();
   entenJagd(p,sucht && s.phase==="verstecken");
   const da = s.spieler.filter((q) => q.dabei);
   if (fase !== s.phase + s.nr) {
@@ -971,7 +1014,8 @@ function hud() {
           (sucht ? s.chaos ? "Tippe 3 Enten für +1 Punkt!" : "Präge dir die Gegenstände ein." : s.chaos ? "Pfeifen legt eine Bananenfalle!" : "Finde ein Versteck und bleib stehen."),
         4200,
       );
-    if (s.phase === "verstecken" && sicht===3) info("Wischen zum Umsehen · links laufen",2900);
+    if (s.phase === "verstecken" && !sucht) info("Zum Verwandeln Objekt antippen · alle unter „Objekte“",3900);
+    else if (s.phase === "verstecken" && sicht===3) info("Wischen zum Umsehen · links laufen",2900);
     if (s.phase === "jagd" && !p.aus)
       info(sucht ? s.chaos ? "Fangen wirft bei Fehlschuss eine Torte!" : "Folge den Spuren und tippe aus der Nähe auf Fangen!" : "Der Sucher ist unterwegs! Achte auf den Herzschlag.");
   }
@@ -1027,6 +1071,7 @@ function hud() {
       }
       if (e.a === "wurf" && sucht) bonus("Flieg, Torte!", "wurf");
       if (e.id === id) {
+        if (e.a === "wechsel") bonus(bild.masken.get(p.form)?.name || "Getarnt", "wechsel");
         if (e.a === "quak") bonus(sucht && p.enten === 3 ? "Entenkönig! +1 ★" : "QUAAK!", "ente");
         if (e.a === "pfiff" && s.chaos) info("Banane liegt! Jetzt schnell weg.",1350);
         if (e.a === "gold") bonus("+" + e.wert + " ★", e.a);
@@ -1051,7 +1096,7 @@ function hud() {
     ? (s.haus ? "Bei " + s.haus.name : "Stadtplatz") + " · " + da.length
     : s.phase === "ende"
       ? s.sieg
-      : (p.aus ? "Zuschauen" : wartet ? "Warte" : p.rutsch ? "Rutsch!" : p.ente ? "Ente" : sucht ? "Suche" : p.schutz ? "Unsichtbar" : dinge[p.form]) +
+      : (p.aus ? "Zuschauen" : wartet ? "Warte" : p.rutsch ? "Rutsch!" : p.ente ? "Ente" : sucht ? "Suche" : p.schutz ? "Unsichtbar" : bild.masken.get(p.form)?.name || dinge[p.form] || "Getarnt") +
         " · " +
         Math.ceil(s.zeit) +
         " s";
@@ -1062,7 +1107,7 @@ function hud() {
     alt = sign;
     const liste = [];
     const add = (a, t, g = false) => {
-      const b = knopf(t, () => eingabe(a), g);
+      const b = knopf(t, a==="wechsel" ? objekte : () => eingabe(a), g);
       b.dataset.a = a;
       b.dataset.t = t;
       liste.push(b);
@@ -1083,7 +1128,7 @@ function hud() {
         add("spur", "Spuren");
         add("sprint", "Sprint");
       } else {
-        add("wechsel", "Wechseln", true);
+        add("wechsel", "Objekte", true);
         if (kopie) add("tausch","Tauschen",true);
         else add("kopie", "Kopie");
         add("pfiff",s.chaos ? "🍌 Pfeifen" : "Pfeifen");
