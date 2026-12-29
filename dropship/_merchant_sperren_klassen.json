@@ -1,6 +1,6 @@
 {
  "stand": "2026-12-27T23:14Z",
- "gezaehlt": "2026-12-28T21:04Z",
+ "gezaehlt": "2026-12-29T21:08Z",
  "klassen": {
   "image_unwanted_overlays": {
    "lebend": 15,
@@ -38,5 +38,5 @@
   }
  },
  "import_wartezustand": 0,
- "zeile": "MERCHANT-SPERREN: 24 lebende Angebote (Overlay 15 (7 P.) · Tabak 5 (4 P.) · lebende Tiere 4 (2 P.)) · 104 laufen aus (tot/Draft/ohne Kanal) · Import-Wartezustand 0 · Stand 2026-12-27T23:14Z (0.9 T)"
+ "zeile": "MERCHANT-SPERREN: 24 lebende Angebote (Overlay 15 (7 P.) · Tabak 5 (4 P.) · lebende Tiere 4 (2 P.)) · 104 laufen aus (tot/Draft/ohne Kanal) · Import-Wartezustand 0 · Stand 2026-12-27T23:14Z (1.9 T)"
 }

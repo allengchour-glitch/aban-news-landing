@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-28T21:04Z · 93/96 Abschnitte da · 3 Befunde · SEO-Titel/-Meta abweichend: 61
+Stand 2026-12-29T21:09Z · 93/96 Abschnitte da · 3 Befunde · SEO-Titel/-Meta abweichend: 61
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -85,7 +85,7 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 198 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
 | 154 | 27 | `haushaltsgeraete` | Küche > Küchengeräte > Haushaltsgeräte |
 | 95 | 41 | `ventilatoren` | Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung |
-| 94 | 7 | `wasserkocher-kaffeemaschinen` | Küche > Küchengeräte > Wasserkocher & Kaffeemaschinen |
+| 95 | 7 | `wasserkocher-kaffeemaschinen` | Küche > Küchengeräte > Wasserkocher & Kaffeemaschinen |
 | 31 | 14 | `radios-audioplayer-diktiergeraete` | Elektronik > Kopfhörer & Audio > Radios & MP3-Player |
 | 28 | 15 | `auto-diagnose-messgeraete` | Auto & Motorrad > Auto-Elektronik & Laden > Diagnose, Messgeräte & Anzeigen |
 | 27 | 14 | `streaming-hdmi-adapter` | Elektronik > TV, Beamer & Streaming > TV-Boxen, Streaming & HDMI |

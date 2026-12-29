@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-28T21:04Z",
+ "zeit": "2026-12-29T21:09Z",
  "plan": 96,
  "ok": 93,
  "befunde": [
@@ -110,7 +110,7 @@
   {
    "handle": "wasserkocher-kaffeemaschinen",
    "woerter": 7,
-   "produkte": 94,
+   "produkte": 95,
    "pfad": "Küche > Küchengeräte > Wasserkocher & Kaffeemaschinen"
   },
   {

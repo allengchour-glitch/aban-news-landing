@@ -4244,3 +4244,9 @@ gid://shopify/Product/15494498550145	ok	Nylon Kameratasche für DSLR
 gid://shopify/Product/15497378988417	ok	Kamerarucksack mit unterteiltem Objektivfach
 gid://shopify/Product/15497472115073	ok	Solar-Ladegerät für Handy & Tablet
 gid://shopify/Product/15504105931137	ok	Smartwatch für Outdoor & Sport mit Bluetooth-Anruf
+gid://shopify/Product/15506187059585	ok	Smartwatch mit Bluetooth-Telefonie und Gesundheitsmonitor
+gid://shopify/Product/15506272223617	ok	3-in-1 Wireless Ladestation für Uhr & Kopfhörer
+gid://shopify/Product/15516195815809	ok	Eckige Smartwatch mit Silikon-, Leder- oder Stahlband
+gid://shopify/Product/15518550065537	ok	Smartwatch mit Runddisplay und Silikonarmband
+gid://shopify/Product/15524257038721	ok	Smartwatch M68 Plus mit eingebauten Kopfhörern
+gid://shopify/Product/16603336737159	ok	Bluetooth Smartwatch MAX7 – 1,32" Display
