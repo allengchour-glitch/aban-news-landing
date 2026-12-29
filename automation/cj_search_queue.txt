@@ -18,10 +18,10 @@
 # 2026-12-27 google_nachfrage_luecke.py: Google-Besucher landeten auf heute toten Seiten → Ersatz suchen
 #ohne-treffer 2026-12-28 search:quartz steel watch
 # 2026-12-28 google_nachfrage_luecke.py: Google-Besucher landeten auf heute toten Seiten → Ersatz suchen
-search:unicorn blush compact
-search:plush dog toy
-search:gel nail polish pen
-search:kids multilingual alarm clock
+#ohne-treffer 2026-12-29 search:unicorn blush compact
+#done search:plush dog toy
+#ohne-treffer 2026-12-29 search:gel nail polish pen
+#ohne-treffer 2026-12-29 search:kids multilingual alarm clock
 #done search:leather sewing kit
 #done search:cat litter box furniture
 #done search:collapsible water container with tap

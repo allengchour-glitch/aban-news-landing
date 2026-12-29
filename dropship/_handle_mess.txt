@@ -561,3 +561,4 @@ gid://shopify/Product/15500946342273	schmucktasche-aus-pu-leder-534912	reisetasc
 gid://shopify/Product/15500946604417	herren-low-top-lederschuhe-839552	schnurschuhe-fur-herren-mit-glanzender-oberflache-839552	301
 gid://shopify/Product/15500948078977	bequeme-oxford-lederhalbschuhe-fur-damen-650112	bequeme-oxford-kunstlederhalbschuhe-fur-damen-650112	301
 gid://shopify/Product/15500982452609	damen-sandalen-mit-dicker-sohle-aus-leder-627800	damen-sandalen-mit-dicker-sohle-aus-kunstleder-627800	301
+gid://shopify/Product/15500984680833	britische-casual-lederschuhe-mit-metallschnall-605000	britische-casual-kunstlederschuhe-mit-metallschnalle-605000	301

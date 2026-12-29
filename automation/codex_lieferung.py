@@ -12,6 +12,7 @@ import collections, glob, io, json, os, random, re, subprocess, sys, textwrap, t
 from concurrent.futures import ThreadPoolExecutor
 
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = W + '/dropship/codex-auftrag-2812'; T = W + '/dropship/texte-von-hand'; LEDGER = A + '/_abgenommen.tsv'
+REF = 'refs/remotes/origin/codex/titel-texte-2812'
 WICHTIG = {'doppelt', 'stecker', 'funk', 'gesundheit'}
 RISIKO = re.compile(r'gefähr|Norm\b|Marke|Logo|andere Ware|Verschluck|Baby|Brand|Akku|Volt|Laser|\bUV|verspricht|wirbt|Gesundheit', re.I)
 
@@ -50,12 +51,12 @@ def bogen(L, ziel, SP, K, text=True):
 
 def holen(ordner, bis):
     os.makedirs(ordner, exist_ok=True)
-    if git('fetch', '-q', 'origin', 'codex/titel-texte-2812').returncode: sys.exit('Holen fehlgeschlagen')
-    namen = git('ls-tree', '--name-only', 'FETCH_HEAD', 'dropship/codex-auftrag-2812/').stdout.split('\n'); fertig = abgenommen(); N = neue(namen, fertig, bis); k = 1 + max([int(re.sub(r'\D', '', v) or 0) for v in fertig.values()] or [0])
+    if git('fetch', '-q', 'origin', f'+refs/heads/codex/titel-texte-2812:{REF}').returncode: sys.exit('Holen fehlgeschlagen')      # eigener Name: FETCH_HEAD überschreibt der Auto-Committer jede Minute
+    namen = git('ls-tree', '--name-only', REF, 'dropship/codex-auftrag-2812/').stdout.split('\n'); fertig = abgenommen(); N = neue(namen, fertig, bis); k = 1 + max([int(re.sub(r'\D', '', v) or 0) for v in fertig.values()] or [0])
     if not N: print('keine neuen Pakete'); return
     tmp = f'{ordner}/pakete'; subprocess.run(['rm', '-rf', tmp]); os.makedirs(tmp); gut = []
     for n in N:
-        t = git('show', f'FETCH_HEAD:dropship/codex-auftrag-2812/aus_{n}.jsonl').stdout; open(f'{tmp}/aus_{n}.jsonl', 'w', encoding='utf-8').write(t)
+        t = git('show', f'{REF}:dropship/codex-auftrag-2812/aus_{n}.jsonl').stdout; open(f'{tmp}/aus_{n}.jsonl', 'w', encoding='utf-8').write(t)
         if not os.path.exists(f'{A}/ein_{n}.jsonl'): print(f'Paket {n}: ein_{n}.jsonl fehlt'); os.remove(f'{tmp}/aus_{n}.jsonl'); continue
         open(f'{tmp}/ein_{n}.jsonl', 'w', encoding='utf-8').write(open(f'{A}/ein_{n}.jsonl', encoding='utf-8').read())
         r = subprocess.run([sys.executable, W + '/automation/titel_text_sammeln.py', '--paket', tmp, str(n)], capture_output=True, text=True).stdout.strip().split('\n')
