@@ -8,7 +8,8 @@ import {farben} from './bild.mjs?v=5';
 const pi=Math.PI;
 export function platz(feld){
  const T=window.THREE;
- const canvas=document.createElement('canvas'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:devicePixelRatio<1.5});
+ const klein=navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4;
+ const canvas=document.createElement('canvas'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:devicePixelRatio<1.5&&!klein});
  const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
  const software=debug&&/swiftshader|llvmpipe/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
  feld.replaceChildren(canvas);
@@ -16,7 +17,7 @@ export function platz(feld){
  const licht=new T.DirectionalLight(0xffedd1,.72);licht.position.set(5,9,-2);
  welt.add(new T.HemisphereLight(0xfffaff,0xb2c8df,.76),licht);
  renderer.shadowMap.enabled=!software;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
- licht.castShadow=true;licht.shadow.mapSize.set(1024,1024);
+ licht.castShadow=true;licht.shadow.mapSize.setScalar(klein?512:1024);
  Object.assign(licht.shadow.camera,{left:-9,right:9,bottom:-9,top:9,near:.2,far:26});
  licht.shadow.camera.updateProjectionMatrix();licht.shadow.bias=-.00045;licht.shadow.normalBias=.018;
  const mat=new Map(),quader=new T.BoxGeometry(),rund=new T.SphereGeometry(1,12,8),rohr=new T.CylinderGeometry(1,1,1,12);
@@ -109,6 +110,8 @@ export function platz(feld){
   const g=eigen(new T.BufferGeometry());
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(index);g.computeVertexNormals();
   const flaeche=mesh(brett,g,gruen,0,0,0);flaeche.receiveShadow=true;flaeche.castShadow=false;
+  // Erst den Rasen zeichnen. Das verdeckte Meer braucht keine Wellenberechnung.
+  flaeche.renderOrder=-1;
  }
  let b,letzteZeit,folgen=true,rotor=false,torTiefe=null;
  // Viele wiederkehrende Teile werden mit einem einzigen Zeichenaufruf pro Material gezeichnet.
@@ -269,7 +272,7 @@ export function platz(feld){
  let faktor=software?.875:1,w=0,h=0,schattenAb=0,langsamSeit=0,schnellSeit=0;
  function groesse(){
   const breite=feld.clientWidth||1,hoehe=feld.clientHeight||1;
-  const ratio=Math.min(devicePixelRatio,1.6,Math.sqrt(1150000/(breite*hoehe)))*faktor;
+  const ratio=Math.min(devicePixelRatio,klein?1.35:1.6,Math.sqrt((klein?720000:1150000)/(breite*hoehe)))*faktor;
   if(w===breite&&h===hoehe&&renderer.getPixelRatio()===ratio)return;
   w=breite;h=hoehe;
   renderer.setDrawingBufferSize(w,h,ratio);
@@ -434,5 +437,5 @@ export function platz(feld){
   renderer.render(welt,cam);
   if(zug)return punkt.copy(kugeln[i].position).project(cam);
  }
- return {software,bauen,vorschau,male,get ego(){return sicht==="ego"},kamera(wahl){if(ansichten.includes(wahl))sicht=wahl}};
+ return {software,klein,bauen,vorschau,male,get ego(){return sicht==="ego"},kamera(wahl){if(ansichten.includes(wahl))sicht=wahl}};
 }
