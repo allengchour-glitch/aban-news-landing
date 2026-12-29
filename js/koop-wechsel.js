@@ -26,7 +26,8 @@
     .split("/")
     .pop()
     .replace(/^(neon-)|(-kampagne)?(\.html)?$/g, "");
-  const zentrale = initial === "spiele" || initial === "spiele-duell";
+  const gruppenraum = initial === "versteck" && parent === window && document.body.hasAttribute("data-gruppenraum");
+  const zentrale = gruppenraum || initial === "spiele" || initial === "spiele-duell";
   // Spiele mit eigener Netzwerklogik erhalten eine einmalige Einladung pro Runde.
   // Der gemeinsame Kanal bleibt währenddessen für Wechsel und Rückkehr offen.
   const eigene = {
@@ -52,9 +53,12 @@
     if (key === "menschheit") return /^[a-f0-9]{64}$/.test(code || "");
     return (key === "rift" ? /^[A-HJ-NP-Z]{6}$/ : /^[A-HJ-NP-Z]{4}$/).test(code || "");
   }
+  const kampagnen={rallye:"PrismaRallye",jump:"NeonJump",wacht:"NexusWacht"};
+  const vierer=new Set(["wacht","jump","rallye","rift","lebenspfad","traumhaus"]);
   function spielAdresse(o) {
     const url = path(o.key) + ".html";
-    if (!Object.hasOwn(eigene,o.key))
+    if(o.tisch && (o.key==="traumhaus"||Object.hasOwn(kampagnen,o.key)))return url+"?duo=1";
+    if (!o.tisch && !Object.hasOwn(eigene,o.key))
       return url + "?duo=1&seed=" + o.id.slice(1).split("-")[0] + (o.key === "orbital" ? "&pvp=1" : "");
     const code = o.id.split(":")[1];
     if (o.key === "menschheit") {
@@ -85,7 +89,7 @@
           : "/neon-" + key;
   }
   const api = window.MP;
-  if (!api || (!zentrale && !Object.hasOwn(games, initial))) return;
+  if ((!api && !gruppenraum) || (!zentrale && !Object.hasOwn(games, initial))) return;
   if (
     parent !== window &&
     new URLSearchParams(location.search).get("duo") === "1"
@@ -130,6 +134,23 @@
     current = room(wire, () => wire.retire?.());
     return current;
   };
+  if(gruppenraum){
+    window.KoopRaum.tischcode=einladung;
+    window.KoopRaum.vierer=key=>vierer.has(key);
+    window.KoopRaum.tische=(key,ids)=>{
+      if(!vierer.has(key)||ids.length<2||ids.length===2&&!Object.hasOwn(kampagnen,key))return null;
+      // Fünf Personen werden zu 3+2 statt 4+1.
+      const tische=[];
+      for(let i=0;i<ids.length;){
+        const n=ids.length-i===5?3:Math.min(4,ids.length-i);
+        tische.push({code:einladung(key),ids:ids.slice(i,i+n)});
+        i+=n;
+      }
+      return tische;
+    };
+    window.KoopRaum.spiele=Object.entries(games).map(([key,[name]])=>({key,name}));
+    return;
+  }
   if (initial === "spiele-duell") return; // Die Lobby bindet ihren Kanal selbst an.
   window.MP = Object.create(api);
   for (const name of initial === "traumhaus"
@@ -173,6 +194,10 @@
 
   function room(wire, retire) {
     const host = wire.role === "host";
+    const gruppe=wire.gruppe;
+    function zurGruppe(){
+      if(!disposed)wire.zurGruppe();
+    }
     const root = document.createElement("div");
     root.id = "koopWechsel";
     const ui = root.attachShadow({ mode: "open" });
@@ -267,6 +292,11 @@
       return b;
     }
     function cancel(note, notify = true) {
+      if(gruppe){
+        if(note)wire.fehler(note);
+        zurGruppe();
+        return;
+      }
       if (offer) {
         if (notify) send("cancel", offer.id, offer.key);
         offer.frame?.remove();
@@ -289,6 +319,7 @@
     };
     el("#back").onclick = () => cancel();
     function auswahl(nurMinis) {
+      if(gruppe)return zurGruppe();
       if (!compatible || wire.status !== "connected") {
         screen(
           "Verbindung wird geprüft",
@@ -353,6 +384,10 @@
       suche.oninput = zeige;
       zeige();
     }
+    if(gruppe){
+      tab.textContent=wire.wechseln?"⇄ Spiel":"‹ Gruppe";
+      tab.setAttribute("aria-label",wire.wechseln?"Spiel wechseln":"Zur Gruppe");
+    }
     tab.onclick = () => auswahl();
     // Führt das Menü des Spiels selbst zur Auswahl (data-koop-menue), liegt kein zweiter Knopf über dem Bild.
     function tabZeigen() {
@@ -360,7 +395,7 @@
       try {
         eigenes = !!(active ? active.frame.contentDocument : document).querySelector("[data-koop-menue]");
       } catch {}
-      tab.hidden = (zentrale && !active) || (!zentrale && eigenes);
+      tab.hidden = gruppe ? !active : (zentrale && !active) || (!zentrale && eigenes);
     }
     function arm(frist = 45000) {
       clearTimeout(timer);
@@ -447,7 +482,35 @@
             const css = d.createElement("style");
             css.textContent = "#aban-recht{display:none!important}";
             d.head.append(css);
-            if (Object.hasOwn(eigene, o.key)) {
+            if(o.tisch && (o.key==="traumhaus"||Object.hasOwn(kampagnen,o.key))){
+              // Die Kampagnen nutzen den Gruppenkanal direkt, auch bei vier Geräten.
+              w.MP.host=w.MP.mehrHost=w.MP.joinMehr=wire.mehr;
+              if(o.key==="traumhaus"){
+                css.textContent+="#mpEinladung,#mpCodeShow{display:none!important}";
+                const zeile=d.getElementById("mpLobby").firstChild;
+                if(zeile?.nodeType===3)zeile.textContent="Deine Gruppe";
+                if(o.incoming)d.getElementById("mpCode").value=o.tisch;
+                d.getElementById(o.incoming?"joinBtn":"hostBtn").click();
+              }else{
+                const spiel=w[kampagnen[o.key]];
+                // Der Raum ist schon verbunden. Ein zweiter Einladungslink würde
+                // zu einer anderen Sitzung führen.
+                css.textContent+=".r-code,.r-raumcode{display:none!important}";
+                const menue=d.getElementById("menue");
+                const vereinfachen=()=>{
+                  if(!menue.querySelector(".r-code,.r-raumcode"))return;
+                  for(const b of menue.querySelectorAll("button span")){
+                    if(["Einladen","QR-Code"].includes(b.textContent.trim()))
+                      b.closest("button").remove();
+                  }
+                  for(const p of menue.querySelectorAll("p"))
+                    if(p.textContent.startsWith("Schick den Code."))p.textContent="Die Gruppe verbindet sich …";
+                };
+                new w.MutationObserver(vereinfachen).observe(menue,{childList:true,subtree:true});
+                spiel.frage[o.incoming?"raum":"gastgeber"]=o.tisch;
+                spiel.nachOeffnen();
+              }
+            }else if(o.tisch || Object.hasOwn(eigene, o.key)) {
               // Das Spiel baut seine eigene Verbindung auf. Der Rahmen steuert nur den Wechsel.
             } else if (Object.hasOwn(duelle, o.key)) {
               duell(o, w, s);
@@ -482,6 +545,7 @@
                 else button.click();
               }
             }
+            if(o.tisch)return activate(o);
             if (!Object.hasOwn(eigene,o.key) && !s.listeners.length) throw Error();
             // Nach der Ladebestätigung entscheidet nur der Host über Start oder Abbruch.
             if (!host) {
@@ -707,6 +771,7 @@
       if (dialog.open) dialog.close();
       scrollTo({ top: hoehe, behavior: "instant" });
       if (history.state?.koop) history.back();
+      if(gruppe)zurGruppe();
       dispatchEvent(new CustomEvent("koopstand", { detail: note }));
     }
     function zurueck() {
@@ -717,7 +782,7 @@
     function nochmal() {
       const key = game;
       active.session.close();
-      if (zentrale) vorschlag(key);
+      if (zentrale && !gruppe) vorschlag(key);
     }
     // Spiele im Rahmen melden «mini-back» für die Auswahl und «nochmal» für eine neue Runde.
     // Ohne Spieleseite (Raum mit Code) bleibt ihr dabei verbunden: Auswahl als Fenster, neue Runde als Vorschlag.
@@ -734,6 +799,7 @@
     }
     function dispose() {
       disposed = true;
+      if(gruppe && active)heim();
       removeEventListener("popstate", zurueck);
       removeEventListener("message", ausDemSpiel);
       clearTimeout(timer);
@@ -801,6 +867,7 @@
         send("leave", m.id, m.key);
         return;
       }
+      if(gruppe && (m.key!==gruppe || (host && m.op==="offer")))return;
       if (m.op === "offer") {
         if (offer) {
           if (offer.id === m.id) return;
@@ -817,6 +884,7 @@
           prepare(o);
         };
         arm();
+        if (gruppe)return los();
         if (sofort && !document.hidden && wire.status === "connected") return los();
         if (zentrale && !active) {
           let rest = 2;
@@ -895,7 +963,9 @@
           option("‹ Zur Spielauswahl", () => heim()).id = "heim";
         }, 2500);
     });
-    handshake();
+    if(wire.tisch && vierer.has(gruppe)){
+      prepare(offer={id:"h1-1:"+wire.tisch,key:gruppe,tisch:wire.tisch,incoming:!host});
+    }else handshake();
     return {
       wire,
       dispose,
