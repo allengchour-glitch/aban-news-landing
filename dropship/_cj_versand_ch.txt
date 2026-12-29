@@ -4087,3 +4087,5 @@ gid://shopify/Product/15504114418049	ok	Elektrische Luftpumpe fürs Auto, mit Ka
 gid://shopify/Product/16603302199687	ok	Elektrische Grillbürste mit Akku und Walzenkopf
 gid://shopify/Product/16615782220167	ok	Akku-Tischlampe mit Rüschenschirm und Perlenketten
 gid://shopify/Product/16740780835207	ok	Akku-Tischlampe mit quadratischem Fuss
+gid://shopify/Product/15453742825857	ok	Brushless-Motor 1404 für FPV-Drohnen
+gid://shopify/Product/15501941899649	ok	Mini-Überwachungskamera mit Standfuss und Akku
