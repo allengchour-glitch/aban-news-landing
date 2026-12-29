@@ -451,3 +451,4 @@ CJLY239323501AZ	2026-12-29	schnitt 4: PRUEFUNG: Schnittversatz [0, -3, 0, 0, 0, 
 CJJJJTJT16949-Black1-1PCS	2026-12-29	JURY 4.67: Im ersten Bild ist der Türschliesser winzig und kaum sofort erkennbar; der Daumen wird dadurch schwach gestoppt. Zudem w
 CJJJCFCF00121-Blue	2026-12-29	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 2.3 < 2.5) — Hook-Regel <= 1,3 s verletzt
 CJGX159744101AZ	2026-12-29	JURY 7: Das erste Bild zeigt vor allem Hände und ein kleines schwarzes Teil; der AirTag-Halter bzw. das Halsband ist nicht sofor
+CJNSXZDD00486-Green-S	2026-12-29	JURY 6.17: Das Produkt ist zwar sofort gross sichtbar, aber der extreme Schritt-/Po-Close-up wirkt unvorteilhaft und billig; zudem 
