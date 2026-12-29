@@ -7,6 +7,16 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 29.12.2026 📦 Ohne Auswahl zählt, was der Lieferant schickt: Hauptbild und Text zeigten oft eine andere Farbe
+
+Verbesserungsrunde 00:25 UTC. ChatGPT meldete in den Paketen 1–31 bei 117 Artikeln «Bilder zeigen mehrere Farben, es gibt keine Auswahl» (`wahl-fehlt`).
+- **Gemessen:** 39 hatten inzwischen eine Auswahl, 73 bei CJ nachgefragt: 7 mit mehreren Ausführungen, **66 mit genau EINER**. Ihr Bild lag bei 49 davon nicht vorn (Stelle 2 bis 16), und auf einem Bogen (links Hauptbild, rechts CJ-Bild) zeigten rund 25 vorne eine Farbe oder Form, die niemand liefert: Handtuchhalter schwarz statt gold, Wanderrucksack beige statt schwarz, Kreppeisen beige statt grün, Wandtuch mit falschem Motiv UND falscher Grösse (148 × 200 statt 150 × 130 cm). In keinem Text stand die Farbe.
+- **Getan:** 33 Artikel mit neuem Hauptbild oder ohne die nicht lieferbaren Bilder (`dropship/handentscheide/geliefert-2912.jsonl`), 57 Texte mit der Zeile «Farbe: …» (`texte-von-hand/2912-geliefert.jsonl`), 59 von 59 zurückgelesen. Unklar gelassen (Name und Bild widersprechen sich): 16614830801287 Hula-Hoop, 15523180347777 Palette, 15449469813121 Trommel, 15509389181313 Buddha Grösse S, 15455682724225 Saiten.
+- **Dauerhaft:** (1) `automation/geliefert.py` misst je Artikel die eine CJ-Ausführung (10 Punkte, `dropship/_geliefert.tsv`), schreibt sie als Feld `geliefert` in die offenen ChatGPT-Pakete (Regel in deren LIESMICH) und malt den Vergleichsbogen (`--bogen`); Aufseher stündlich, höchstens 300. (2) `automation/lib/eine_ausfuehrung.mjs` in allen vier CJ-Importern: bei einer einzigen Ausführung kommt ihr Bild nach vorn, eine sichere Farbe in die Produktdetails. (3) `codex_lieferung.py --holen` merkt jede Meldung `wahl-fehlt` in `_klassen/auswahl-gemeldet.txt` vor, der Aufseher misst sie und rüstet nach. (4) `auswahl_werte.stecker_zwilling`: CJ beschriftet gemischt («Violet», «Violet US», «Violet EU») → nur die EU-Ausführungen.
+- **Stecker-Meldungen (26 + 3 Funk):** 14 Geräte tragen schon die EU-Artikelnummer (die Bilder zeigen nur den US-Stecker). Umgestellt auf EU: Wassernapf 15454192992641, Rollomotor 15454066934145, Funkklingel 16797645701511 (ein Taster, zwei Empfänger, Text neu), Gehäuse für Raspberry Pi, Gesichtssauna 15508396245377 (jetzt Rosa/Violett zur Wahl). Aus dem Verkauf: 15501022200193, 16803468738951, 15491888021889 (nur US-Stecker), 15479340073345 (Tracker ohne Netzangabe), 15517525574017 (Rufempfänger ohne Sender). Weg: Netzteil-Ausführungen der Ladestation 15449826165121, doppelte Ausführung am Föhn 15450830668161. Rückweg der Artikelnummern: `dropship/_sku_eu_2912.tsv`.
+- **Technik:** `codex_lieferung.py` liest den fremden Zweig jetzt unter eigenem Namen (`refs/remotes/origin/codex/…`); `FETCH_HEAD` überschreibt der Auto-Committer jede Minute (am 29.12. stand dort plötzlich der eigene Zweig).
+- **Offen:** rund 25'000 Artikel mit einer Ausführung sind noch nicht gegen das CJ-Bild gemessen (je 10 Punkte; zuerst die besuchten Seiten). ChatGPT steht seit 21:34 UTC bei Paket 32 (45 offen), der Betreiber hat den Befehl zum erneuten Schicken.
+
 ## 28.12.2026 🤝 Kontingent fast leer: Arbeit an ChatGPT übergeben; Grössen-Reihenfolge, gleiche Namen, Mail-Ordnung
 
 Betreiber 13:27 UTC «kann ChatGPT dir helfen», 13:28 «deine nutzungsdaten sind bald fertig». Seither: keine neuen Abläufe mit vielen Agenten, nur fertigstellen, sichern, übergeben.
@@ -25983,3 +25993,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: zwei Einzeilen vom 28.12.2026 (⭐ «Label mit Zahl», ⛔ «Tore in den CJ-Importern»), aus CLAUDE.md verschoben 28.12.2026 ~12:30 UTC (Platz für die 🖼️- und 🔓-Zeile, Index > 70 KB; Verschiebe-Liste: + ⭐ ⛔ 28.12.)
 - 2026-12-28 · ⛔ **Alle drei CJ-Importer prüfen Recht, Namen und Text VOR dem Anlegen (`lib/neuware_tore.mjs`, täglich mit `main` verglichen); Tags auf `-nicht-live` werden nie wiederbelebt (`nicht_live.py`).** Journal 28.12. ⛔
 - 2026-12-28 · ⭐ **Label mit Zahl braucht einen Nachrechner (`bestbewertet_wache.py`); Index-Klicks wirken (9 von 10 Seiten in Stunden bei Google); Play-Belege liegen im Papierkorb → bei Mail-Suche `includeTrash`.** Journal 28.12. ⭐
+
+## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🛑 «Import stand 4 Tage»), aus CLAUDE.md verschoben 29.12.2026 (Platz für 📦, Index > 70 KB; Verschiebe-Liste: + 🛑 28.12.)
+
+- 2026-12-28 · 🛑 **Import stand 4 Tage (10–25 statt ~750 Produkte am Tag): Google-Bildprüfung ohne Guthaben, auch der Gratis-Schlüssel (gleiches Zahlungskonto) → Groq-Ersatz ~85 am Tag, Ampel «IMPORT-TAKT» (`import_takt_wache.py`); jede Notbremse braucht eine Zeile «heute X statt Y», jede Mutationsprobe eine unveränderte Kopie, die grün ist.** Journal 28.12. 🛑

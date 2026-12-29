@@ -69,6 +69,7 @@ import { praefixWeg, kanarienGruen as farbpraefixKanarien } from './farbcode_pra
 import { familienWerte, kanarienGruen as familiensetKanarien } from './familienset_werte.mjs';   // 10.10.2026: «Gray-Father S» → «Grau · Papa S»
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 24.11.2026: Einzel-Akkus/Powerstations = kein CH-Versand
 import { keyNorm, kanarienGruen as punktKanarien, dreiGroesse, dreiKanarienGruen } from './lib/punktgroesse.mjs';
+import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
 import { wertDeListe } from './lib/wert_de_bruecke.mjs';   // 17.12.2026 Reste: «Black Sleeve» → «Schwarz Ärmel» schon beim Import   // 17.12.2026: «Yellow-36.» → Farbe + Grösse 36 (data/punktgroesse_regel.json)
 const PUNKT_OK=punktKanarien(); if(!PUNKT_OK)console.error('punktgroesse: Kanarien rot — variantKey bleibt roh');
 const DREI_OK=dreiKanarienGruen(); if(!DREI_OK)console.error('punktgroesse drei: Kanarien rot — dreistellige Grösse bleibt Farbe');
@@ -309,11 +310,12 @@ for(const p of cand){
  if(!kontingentFrei()){console.log('PAUSE: Text-KI leer — Welle endet, keine weitere CJ-Abfrage');break;}   // 03.12.2026: die Detailabfrage unten kostet Punkte
  const nm=p.productNameEn||'';
  const dj=await cj(`/product/query?pid=${p.pid}`); await sleep(CJSLEEP);
- const d=dj.data||{}; const imgs=((d.productImageSet)||[]).filter(u=>/^https/.test(u)).slice(0,20);
+ const d=dj.data||{}; let imgs=((d.productImageSet)||[]).filter(u=>/^https/.test(u)).slice(0,20);
  // 🔌 22.12.2026 Stecker-Tor (automation/lib/stecker_ch.mjs): Varianten mit US/UK/AU/CN-Stecker raus, EU zuerst; nur falsche Stecker → nicht anlegen.
  { const st=steckerTor([p.productNameEn,d.productNameEn].filter(Boolean).join(' | '), d.variants, d.categoryName||p.categoryName||'');
    if(st.sperre){ console.log('  ⛔ skip(stecker)', st.sperre, '|', String(p.productNameEn||'').slice(0,60)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
    if(st.weg){ console.log('  🔌 stecker:', st.weg, 'fremde Variante(n) nicht angelegt'); d.variants=st.varianten; d._steckerSku=st.einzelSku; } }
+ imgs=ausfuehrungZuerst(imgs,d.variants);
  if(imgs.length<2){continue;}
  if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'',d.description||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage
  const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
@@ -398,7 +400,7 @@ for(const p of cand){
  // ⛔ 08.09.2026 KORREKTUR: Das Tor hing an `!fash` — `buildFashion` liefert aber auch bei
  // EINER CJ-Variante ein Objekt. Gefragt wird jetzt die VARIANTENZAHL selbst.
  if(variants.length===1) g=wahlSicher(g);
- const html=`${g.html}\n${produktdetails(d, title, variants)}\n${TRUST}`.replace(/ß/g,'ss').replace(/ẞ/g,'SS'); // Faktenblock: cj_specs.mjs (02.09.2026)
+ const html=`${g.html}\n${mitFarbe(produktdetails(d, title, variants), gelieferteFarbe(d.variants))}\n${TRUST}`.replace(/ß/g,'ss').replace(/ẞ/g,'SS'); // Faktenblock: cj_specs.mjs (02.09.2026)
  // 🥈 21.12.2026 Silber-Feingehalt (automation/lib/silber_tor.mjs): deutscher Text UND CJ-Quelle; Treffer = nicht anlegen (Grund «silber-feingehalt»).
  { const sv=silberSperre({title, html, quelleName:p.productNameEn||d?.productNameEn||'', quelleText:[d?.description||'', d?.materialNameEn||''].join('\n'), varianten:(d?.variants||[]).map(v=>v.variantNameEn||v.variantKey||'')});
    if(sv){ console.log('  ⛔ skip(silber-feingehalt)', sv.beleg.slice(0,80), '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }

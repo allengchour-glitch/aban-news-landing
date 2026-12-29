@@ -23349,3 +23349,10 @@ gid://shopify/Product/16615395033479	26->2	Messerhalter mit 2 Fächern für Koch
 gid://shopify/Product/16615414628743	89->0	Boho-Tuch mit Fransen: Kleid und Überwurf
 gid://shopify/Product/16615516275079	13->0	Damen-Kleid mit V-Ausschnitt und Rüschenärmeln
 gid://shopify/Product/16615607402887	106->0	Romantische Sommerblumen Wandbild
+gid://shopify/Product/16615657341319	63->0	Langarmhemd mit Streifen-Patchwork
+gid://shopify/Product/16615663698311	97->0	Holz-Bausatz Globus oder Teleskop, 3D-Puzzle
+gid://shopify/Product/16615672512903	10->0	LED-Gesichtsmaske aus Silikon, sechs Muster
+gid://shopify/Product/16615690502535	14->3	Sichtschutzvorhang für Regal und Schrank mit Klett
+gid://shopify/Product/16615701217671	155->0	Malen nach Zahlen – Sonnenblumen-Vase
+gid://shopify/Product/16615795655047	118->0	Einfarbiger Strickschal zum Layering
+gid://shopify/Product/16615803355527	8->0	Schwarzer Gürtel mit Metallschnalle, 3,5 cm breit

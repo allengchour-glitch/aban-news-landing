@@ -57,6 +57,7 @@ import { technikWache } from './technik_plausibel.mjs';
 import { teilAlsGeraet } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne»)
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
 import { produktdetails } from './cj_specs.mjs';
+import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe, geliefertZeile } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
 import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei, textKiDa } from './groq_text.mjs';
@@ -805,6 +806,7 @@ for(const [cat,label] of grp.cats){
      { const st=steckerTor([nm,d.productNameEn].filter(Boolean).join(' | '), d.variants, d.categoryName||p.categoryName||'');
        if(st.sperre){ console.log('  ⛔ skip(stecker)', st.sperre, '|', nm.slice(0,60)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
        if(st.weg){ console.log('  🔌 stecker:', st.weg, 'fremde Variante(n) nicht angelegt |', nm.slice(0,50)); d.variants=st.varianten; d._steckerSku=st.einzelSku; } }
+     imgs=ausfuehrungZuerst(imgs,d.variants);
      if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'',d.description||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage (die Liste kann kürzer sein)
    }
    const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
@@ -968,7 +970,7 @@ for(const [cat,label] of grp.cats){
    if(variants.length===1) g=wahlSicher(g);
    g={...g, html:textSauber(g.html,{typ:grp.type||'', kategorie:grp.fashion?'Apparel & Accessories':''})};   // 27.12.2026
    // 📋 Faktenblock (02.09.2026): Material/Gewicht/Masse aus CJ → Tabelle «Spezifikationen» im Theme. Quelle: cj_specs.mjs
-   const html=`${g.html}\n${produktdetails(d, title, variants)}\n${TRUST}`.replace(/ß/g,'ss').replace(/ẞ/g,'SS');
+   const html=`${g.html}\n${mitFarbe(produktdetails(d, title, variants), gelieferteFarbe(d.variants))}\n${TRUST}`.replace(/ß/g,'ss').replace(/ẞ/g,'SS');
    // 🥈 21.12.2026 Silber-Feingehalt (automation/lib/silber_tor.mjs): deutscher Text UND CJ-Quelle; Treffer = nicht anlegen (Grund «silber-feingehalt»).
    { const sv=silberSperre({title, html, quelleName:d.productNameEn||p.productNameEn||'', quelleText:[d.description||'', d.materialNameEn||''].join('\n'), varianten:(d.variants||[]).map(v=>v.variantNameEn||v.variantKey||'')});
      if(sv){ console.log('  ⛔ skip(silber-feingehalt)', sv.beleg.slice(0,80), '|', title.slice(0,50)); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); continue; } }
@@ -1301,6 +1303,7 @@ for(const [cat,label] of grp.cats){
    // Fehlt eine ID (Antwort ohne `media`, abweichende Zahl), bleibt `galerie` für diese URL leer → altes Verhalten (neues Medium).
    const galerie={};
    pidNotieren(variants[0]?.inventoryItem?.sku,p.pid);
+   { const z=geliefertZeile(pid,d.variants); if(z) fs.appendFileSync('dropship/_geliefert.tsv',z); }
    try{ const m0=r.data?.productSet?.product?.media?.nodes||[]; if(m0.length===1&&m0[0]?.id&&imgs[0])galerie[imgs[0]]=m0[0].id; }catch{}
    if(media.length){
     const mr=await sgql(st,MED,{id:pid,m:media});

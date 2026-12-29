@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import { chf as preisBasis, kosten, gewicht } from './cj_preis.mjs';
+import { ausfuehrungZuerst } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand; dieser nur von Hand gestartete Importer kannte die Regel nicht
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): 4. CJ-Anlegepfad ohne Tor — keine Erwachsenen-Ware anlegen (dropship/EROTIK-TOR-2112.md)
 import { rechtTor } from './lib/neuware_tore.mjs';   // ⚖️ 28.12.2026: auch dieser Reserve-Importer (nur Handstart, .github/workflows/cj-gaps.yml) legt keine verbotene oder nachweispflichtige Ware an
@@ -249,7 +250,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
       const costs = vs.map(v => Number(v.variantSellPrice)).filter(Boolean);
       const cost = costs.length ? Math.min(...costs) : Number(d.sellPrice);
       if (!cost || cost > (cfg.maxCost || MAX_COST)) continue; // zu teuer = kein Impulskauf
-      const imgsAll = (d.productImageSet || []).slice(0, 8);
+      const imgsAll = ausfuehrungZuerst((d.productImageSet || []).slice(0, 8), vs, 8);
       const good = [];
       for (const u of imgsAll) { if (await img200(u)) good.push(u); if (good.length >= 6) break; }
       if (good.length < 2) continue;                           // zu wenig gute Bilder

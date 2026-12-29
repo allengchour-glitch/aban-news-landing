@@ -24,6 +24,7 @@ import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.
 import { bildFrage, bildFrei, bildTitelTor } from './lib/bild_frage.mjs';   // 22.12.2026: Bildfrage vor der Texterzeugung (Ware, fremde Marke, Tarnkamera), Titel gegen das Foto; aus mit BILD_FRAGE=0 oder dropship/_bild_frage_aus.txt
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { produktdetails } from './cj_specs.mjs';
+import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
 import { googleKategorie } from './google_kategorie.mjs';
 import { typAusKategorie } from './produkttyp_aus_kategorie.mjs';   // 05.10.: Typ statt «Trend-Produkt»
 import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
@@ -418,7 +419,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
     if (st.sperre) { console.log('  ⛔ skip(stecker)', st.sperre, '|', String(d.productNameEn || '').slice(0, 60)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
     if (st.weg) { console.log('  🔌 stecker:', st.weg, 'fremde Variante(n) verworfen'); d.variants = st.varianten; d._steckerSku = st.einzelSku; } }
   { const ag = akkuGrund(d.productNameEn || '', d.categoryName || '', d.description || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(d.productNameEn || '').slice(0, 70)}`); continue; } }   // 07.12.2026: Gegenprüfung mit der Detail-Kategorie (Einzelaufträge «pid:» kommen ohne Listeneintrag)
-  const imgs = (d.productImageSet || []).filter(u => /^https/.test(u)).slice(0, 20);
+  const imgs = ausfuehrungZuerst((d.productImageSet || []).filter(u => /^https/.test(u)).slice(0, 20), d.variants);
   if (imgs.length < 2) { console.log('✗ zu wenig Bilder:', item); continue; }
   const feats = (d.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs): englischer CJ-Name UND Beschreibung, vor der Text-KI; Treffer = nicht anlegen, quittieren, melden.
@@ -568,7 +569,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   const input = { title, handle: slug, productType: tier.type, vendor: 'LuxeStyle',
     status: (med || tsch || ess) ? 'DRAFT' : 'ACTIVE',
     tags: tagsFinal,
-    descriptionHtml: (g.html + '\n' + produktdetails(d, title) + '\n<p>🚚 Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · 🇨🇭 LuxeStyle</p>').replace(/ß/g, 'ss').replace(/ẞ/g, 'SS'),
+    descriptionHtml: (g.html + '\n' + mitFarbe(produktdetails(d, title), gelieferteFarbe(d.variants)) + '\n<p>🚚 Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · 🇨🇭 LuxeStyle</p>').replace(/ß/g, 'ss').replace(/ẞ/g, 'SS'),
     seo: { title: seoTitel(title),   // 05.10.: 70er-Grenze an der Wortgrenze, nie halbe Marke (seo_titel.mjs)
            description: snippet(g.html, title).slice(0, 320) },
     // 09.10.2026: «Title / Default Title» statt «Variante / Standard» (Wahlfeld mit einem Knopf, Nachrüster gesperrt)

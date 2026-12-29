@@ -212,6 +212,8 @@ PRUEFUNGEN = [
     ("TITEL-TEXT-SAMMELN-TEST", ["python3", "automation/titel_text_sammeln.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CODEX-LIEFERUNG-TEST", ["python3", "automation/codex_lieferung.py", "--selbsttest"], "exit", "--selbsttest"),
     ("SHOPIFY-DROSSEL-TEST", ["python3", "automation/seo_autopilot_drossel_test.py"], "exit", "_test.py"),
+    ("GELIEFERT-TEST", ["python3", "automation/geliefert.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("EINE-AUSFUEHRUNG-TEST", [NODE, "automation/lib/eine_ausfuehrung_test.mjs"], "exit", "_test.mjs"),
     ("MASSNAHMEN-TEST", ["python3", "automation/massnahmen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UEBERSETZUNG-TEST", ["python3", "automation/uebersetzung_von_hand.py", "--selbsttest"], "exit", "--selbsttest"),
     ("TITEL-KATEGORIEN-TEST", ["python3", "automation/titel_kategorien.py", "--selbsttest"], "exit", "--selbsttest"),

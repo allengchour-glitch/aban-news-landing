@@ -462,6 +462,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-29 · 📦 **Ohne Auswahl zählt, was CJ schickt: Führt CJ nur EINE Ausführung, gehört ihr Bild nach vorn und ihre Farbe in den Text (25 von 66 zeigten eine Farbe, die niemand liefert); `geliefert.py` misst, `lib/eine_ausfuehrung.mjs` im Import.** Journal 29.12. 📦
 - 2026-12-28 · 🤝 **Grössen stehen jetzt aufsteigend (`groessen_ordnung.py` täglich); zwei gleich benannte Ausführungen = Name nach dem Bild; bearbeitete Mails: Etikett + gelesen, ungelesen nur, was ER tun muss.** Journal 28.12. 🤝
 - 2026-12-28 · 🖼️ **Ein Drittel der Titel passte nicht zum Bild: Leser am Bogen + zweiter Schreiber mit Artikelkarte, nie der Vorschlag aus einem Bild allein; Kategorien brauchen Warengruppe + Wörter; Produktdetails putzt `faktenblock_wache.py` täglich.** Journal 28.12. 🖼️
 - 2026-12-28 · 🔓 **Jede Sperre braucht das Skript, das sie aufhebt (3'584 Ausführungen monatelang «ausverkauft»); «schon so» nur nach Lesen des Zielzustands; nach neuen CH-Lager-Ausführungen immer `ch_lager_profil.py --scharf`.** Journal 28.12. 🖼️
@@ -471,7 +472,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-28 · ⚖️ **CJ schreibt chinesische Pfund als «kg» («M 80–100 kg» = 40–50 kg): `jin_gewicht.py` täglich; nach jedem Schreiblauf denselben Probelauf noch einmal, er muss «nichts zu tun» sagen.** Journal 28.12. ⚖️
 - 2026-12-28 · 👜 **Markenkopien: Name, Logo, Monogramm oder Etikett AUF der Ware = raus, Ähnlichkeit ohne Zeichen = bleibt; 37 von 2'494 gedraftet, Import-Bildfrage kennt jetzt Luxusmuster.** Journal 28.12. 👜
 - 2026-12-28 · 🧺 **`TITLE CONTAINS` kennt keine Wortgrenze (16 Kategorien mit fremder Ware); Warengruppe aus dem Titel in beide Richtungen; Textläufe fassen Linkadressen nie an.** Journal 28.12. 🧺
-- 2026-12-28 · 🛑 **Import stand 4 Tage (10–25 statt ~750 Produkte am Tag): Google-Bildprüfung ohne Guthaben, auch der Gratis-Schlüssel (gleiches Zahlungskonto) → Groq-Ersatz ~85 am Tag, Ampel «IMPORT-TAKT» (`import_takt_wache.py`); jede Notbremse braucht eine Zeile «heute X statt Y», jede Mutationsprobe eine unveränderte Kopie, die grün ist.** Journal 28.12. 🛑
 
 - 2026-10-06 · ⛔ **Betreiber «1 nein 2 nein»: KEINE Creator-Anfragen, KEINE eigenen Gesichts-/Handyvideos — nicht erneut vorschlagen; Reichweite nur automatisch.** → Journal 06.10. 19:40
 
