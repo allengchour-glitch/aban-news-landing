@@ -7908,3 +7908,4 @@ rizinusol-wickel-wiederverwendbar-bauch-nacken	gesetzt-1
 kleidungsstuck-607100	gesetzt-2
 herren-hemd-bugelfrei-mit-langen-armeln-605500	gesetzt-4
 grobstrickpullover-mit-puffaermeln-638600	gesetzt-3
+kurzarmliges-cardigan-hemd-fur-herren-610600	gesetzt-1

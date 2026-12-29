@@ -4162,3 +4162,9 @@ gid://shopify/Product/15447583064449	ok	Magnetarmband aus Kupfer, offener Reif m
 gid://shopify/Product/15517622337921	ok	Magnetisches Lederarmband für Apple Watch, gerippt
 gid://shopify/Product/15447583752577	ok	Fingerring mit Blütenrelief und zwei Magneten
 gid://shopify/Product/15449129025921	ok	Digitalkamera mit 4K-Video und Klappdisplay
+gid://shopify/Product/15454233985409	ok	Sprachübersetzer mit Kamera und Offline-Funktion
+gid://shopify/Product/16644529160583	ok	LED-Rucksack mit leuchtendem Pixel-Display
+gid://shopify/Product/15454271308161	ok	Handmassagegerät mit Wärme und Druckmassage
+gid://shopify/Product/15493851840897	ok	Glättbürste kabellos mit Ladestation und Ionen
+gid://shopify/Product/15497474474369	ok	Rucksack für Laptops bis 15.6 Zoll mit LED-Anzeige
+gid://shopify/Product/15508679852417	ok	LED-Rucksack mit quadratischem Display und WLAN

@@ -1,10 +1,34 @@
 {
- "stand": "2026-12-28T05:08Z",
- "ziele": 1534,
- "waisen": 0,
- "liste": [],
+ "stand": "2026-12-29T05:26Z",
+ "ziele": 1545,
+ "waisen": 1,
+ "liste": [
+  {
+   "handle": "pfannen-woks-woks",
+   "titel": "Woks",
+   "aktiv": 22
+  }
+ ],
  "verzeichnis_veroeffentlicht": true,
- "nicht_im_verzeichnis": [],
+ "nicht_im_verzeichnis": [
+  "20er-jahre-outfit",
+  "80er-jahre-outfit",
+  "astronauten-weltall-kostueme",
+  "berufe-kostueme",
+  "clownkostueme",
+  "cowboykostueme",
+  "hexenkostueme",
+  "hippie-kostueme",
+  "mittelalter-wikinger-kostueme",
+  "neu-bei-luxestyle",
+  "pfannen-woks-woks",
+  "piratenkostueme",
+  "prinzessin-maerchen-kostueme",
+  "roemer-aegypter-kostueme",
+  "rucksaecke-laptop",
+  "tierkostueme",
+  "waggis-kostuem"
+ ],
  "ausgelassen_intern": [
   "bestseller-premium-heroes",
   "frauen-favoriten",
@@ -37,14 +61,13 @@
   "startseite-pool-wohnen"
  ],
  "ausgelassen_doppel": [
-  "gaming",
-  "pfannen-woks-woks"
+  "gaming"
  ],
  "ausgelassen_gleichnamig": [
   "besteck-essstaebchen",
+  "laptop-business-rucksaecke",
   "maeuse-gaming",
   "motorrad-rucksaecke",
-  "rucksaecke-laptop",
   "schneidebretter",
   "tier-kratz-baeume",
   "uhrenarmbaender",
