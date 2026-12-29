@@ -1,5 +1,5 @@
-import {freunde} from '../v18/duo.js?v=15651bdf76e5'
-import {kompass} from './kompass.js?v=0532371cc604'
+import {freunde} from '../v18/duo.js?v=57767b55401c'
+import {kompass} from './kompass.js?v=7ac83016099e'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
@@ -97,7 +97,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=5d51c0912360',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=ff9e4bc66b0b',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -198,7 +198,7 @@ function profil(){
  },true)
 }
 function hilfe(){
- zeige('Spielhilfe','<section><h3>Deine Stadt</h3><p>„In der Steinzeit starten“ gründet eine neue Stadt. „Weiterspielen“ öffnet deine letzte Stadt. Unter „Spielstände“ kannst du weitere Städte anlegen, eine andere Epoche erkunden oder eine Welt exportieren.</p></section><section><h3>Stadt, Ego und Kampagne</h3><p>Wechsle unten die Ansicht. Die Kampagne öffnet sich auch am Geschichtenfeuer. Wenn du zurückkommst, erinnern Bildersteine an deine Erfolge. In der Ego-Sicht führt dich die Karte zu aktuellen Baustellen. Tippe auf die Aktion oder drücke F, um mitzubauen.</p></section><section><h3>Freunde</h3><p>Deine Stadt ist beim Öffnen privat erreichbar. Tippe im Stadtmenü auf „Freunde“ und teile den Link oder den QR-Code. Gäste schauen zuerst zu. Du erlaubst das Mitbauen einzeln und kannst es jederzeit beenden. Die Stadt wird bei dir gespeichert und ruht, wenn du gehst. Unter Einstellungen kannst du offline spielen.</p></section><button id="verstanden" class="aktion">Verstanden</button>')
+ zeige('Spielhilfe','<section><h3>Deine Stadt</h3><p>Bei „In der Steinzeit starten“ erstellst du deine Figur. Unter „Quests → Figur“ kannst du sie später ändern. „Weiterspielen“ öffnet deine letzte Stadt. Unter „Spielstände“ kannst du weitere Städte anlegen, eine andere Epoche erkunden oder eine Welt exportieren.</p></section><section><h3>Stadt, Ego und Kampagne</h3><p>Wechsle unten die Ansicht. Die Kampagne öffnet sich auch am Geschichtenfeuer. Wenn du zurückkommst, erinnern Bildersteine an deine Erfolge. In der Ego-Sicht führt dich die Karte zu aktuellen Baustellen. Tippe auf die Aktion oder drücke F, um mitzubauen.</p></section><section><h3>Freunde</h3><p>Deine Stadt ist beim Öffnen privat erreichbar. Tippe im Stadtmenü auf „Freunde“ und teile den Link oder den QR-Code. Gäste schauen zuerst zu. Du erlaubst das Mitbauen einzeln und kannst es jederzeit beenden. Die Stadt wird bei dir gespeichert und ruht, wenn du gehst. Unter Einstellungen kannst du offline spielen.</p></section><button id="verstanden" class="aktion">Verstanden</button>')
  $('verstanden').onclick=()=>dialog.close()
 }
 
@@ -219,7 +219,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  for(const el of document.querySelectorAll('#eingang > :not(#laden)'))el.inert=true
  const zurueck=()=>location.assign(location.pathname)
  knopf.onclick=zurueck
- const hilfe=setTimeout(()=>{knopf.hidden=false},12000)
+ let hilfe=setTimeout(()=>{knopf.hidden=false},12000)
  const fehler=msg=>{
   knopf.hidden=false
   l.querySelector('h2').textContent='Spielstart unterbrochen'
@@ -246,7 +246,11 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  }catch{}
  window.abSpiel=Object.assign(Object.create(duo),{
   startton,
-  haupt,alt,filme:()=>import('../v21/filme.js?v=b6abfffabbf5'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=5e3e3a4b6f1e':'../v2/'+name,import.meta.url).href,
+  wahl(aktiv){
+   clearTimeout(hilfe);knopf.hidden=true
+   if(!aktiv)hilfe=setTimeout(()=>{knopf.hidden=false},12000)
+  },
+  haupt,alt,filme:()=>import('../v21/filme.js?v=6c22b85daf35'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=385feff84d4f':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
@@ -272,7 +276,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=5d51c0912360',import.meta.url)
+ script.src=new URL('./welt.js?v=ff9e4bc66b0b',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
