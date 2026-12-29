@@ -68720,3 +68720,6 @@ pantolette-mit-dickem-absatz-und-mesh-oberteil-621400	aa-8	Damenschuhe	2026-12-2
 langer-gesteppter-mantel-mit-kapuze-661500	aa-1	Damenmode	2026-12-29T06:46Z
 kariertes-damen-langarmmantel-mit-reverskragen-601100	aa-1	Damenmode	2026-12-29T06:46Z
 kunstpelzmantel-mit-kapuze-und-gurtel-662100	aa-1	Damenmode	2026-12-29T06:46Z
+steppjacke-mit-fleecefutter-und-taschen-626100	aa-1	Damenmode	2026-12-29T08:15Z
+jacke-mit-leopardenmuster-und-kragen-625300	aa-1	Damenmode	2026-12-29T08:15Z
+jacke-mit-pelzoptik-und-reissverschluss-602100	aa-1	Damenmode	2026-12-29T08:15Z

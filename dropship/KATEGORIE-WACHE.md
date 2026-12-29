@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-29T06:46Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-29T08:15Z
 
 Aktive gescannt: 20 · ohne Kategorie: 20 · heute gesetzt: 3 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
 
@@ -12,7 +12,7 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- langer-gesteppter-mantel-mit-kapuze-661500 · Damenmode → Apparel & Accessories > Clothing
-- kariertes-damen-langarmmantel-mit-reverskragen-601100 · Damenmode → Apparel & Accessories > Clothing
-- kunstpelzmantel-mit-kapuze-und-gurtel-662100 · Damenmode → Apparel & Accessories > Clothing
+- steppjacke-mit-fleecefutter-und-taschen-626100 · Damenmode → Apparel & Accessories > Clothing
+- jacke-mit-leopardenmuster-und-kragen-625300 · Damenmode → Apparel & Accessories > Clothing
+- jacke-mit-pelzoptik-und-reissverschluss-602100 · Damenmode → Apparel & Accessories > Clothing
 
