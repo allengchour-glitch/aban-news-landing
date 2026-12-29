@@ -1,4 +1,4 @@
-import { beton } from "./werft.mjs?v=7";
+import { beton } from "./werft.mjs?v=8";
 // Eine Textur pro Insel. Alle Muster entstehen einmal beim Kartenwechsel.
 export function pflaster(n, radius) {
   const breite = 2 * radius + 1;

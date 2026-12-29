@@ -1,8 +1,8 @@
-import { bezirke, schild, kueste } from "./werft.mjs?v=7";
-import { garderobe, vorschau } from "./masken.mjs?v=6";
-import { pflaster } from "./landschaft.mjs?v=7";
+import { bezirke, schild, kueste } from "./werft.mjs?v=8";
+import { garderobe, vorschau } from "./masken.mjs?v=8";
+import { pflaster } from "./landschaft.mjs?v=8";
 import { effekte as baueEffekte } from "./effekte.mjs?v=5";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=7";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=8";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -334,6 +334,8 @@ function ding(n, c, hut) {
 // Unbewegliche Teile nach Geometrie bündeln. Auch der Markt bleibt bei wenigen Zeichenaufrufen.
 function bündeln(src) {
   src.updateMatrixWorld(true);
+  // Pro Hindernis nur die betroffenen Instanzen verändern. Kein zweiter Renderpass.
+  const hindernisse=new Map();
   const sammlung = new Map(),
     g = gruppe();
   src.traverse((o) => {
@@ -362,12 +364,41 @@ function bündeln(src) {
     teile.forEach((o, i) => {
       grenzen.union(teilBox.copy(geo.boundingBox).applyMatrix4(o.matrixWorld));
       obj.setMatrixAt(i, o.matrixWorld);
+      const ort=o.userData.ort;
+      if(ort && geo!==boden){
+        if(!hindernisse.has(ort)) hindernisse.set(ort,{...ort,h:0,f:1,teile:[]});
+        const block=hindernisse.get(ort);
+        block.h=Math.max(block.h,teilBox.max.y);
+        block.teile.push({obj,i,original:o.matrixWorld.elements});
+      }
       if (geo !== boden) obj.setColorAt(i, o.material.color);
     });
     obj.frustumCulled = false;
     g.add(obj);
   }
+  g.userData.bloecke=[...hindernisse.values()];
   return g;
+}
+function freistellen(welt,cam,p,dt,aktiv,ruhig){
+  const x=cam.position.x-p.x,z=cam.position.z-p.z;
+  const dist=Math.max(.01,Math.hypot(x,z)), steigung=(cam.position.y-.36)/dist;
+  for(const block of welt.userData.bloecke){
+    const a=block.x-p.x,b=block.z-p.z;
+    if(block.f===1 && (!aktiv || a*a+b*b>49)) continue;
+    const tiefe=(a*x+b*z)/dist;
+    const seite=Math.abs(a*z-b*x)/dist;
+    const trifft=aktiv && tiefe>.35 && tiefe<dist+.7 && seite<.94 &&
+      block.h>.36+Math.max(0,tiefe-.62)*steigung;
+    const ziel=trifft ? Math.min(1,(.18+Math.max(0,tiefe-.68)*steigung)/block.h) : 1;
+    if(block.f===ziel) continue;
+    block.f+=(ziel-block.f)*(ruhig.matches ? 1 : 1-Math.exp(-dt*(ziel<block.f?32:10)));
+    if(Math.abs(block.f-ziel)<.003) block.f=ziel;
+    for(const {obj,i,original} of block.teile){
+      const m=obj.instanceMatrix;
+      for(let j=1;j<16;j+=4) m.array[i*16+j]=original[j]*block.f;
+      m.needsUpdate=true;
+    }
+  }
 }
 function insel(n, platz, haus, menue, radius) {
   const a = menue ? 8 : radius;
@@ -409,6 +440,41 @@ function insel(n, platz, haus, menue, radius) {
       );
       o.position.set(x, 0, z);
       g.add(o);
+    } else if(typ===-14){
+      // Fischkiste auf Eis mit Metallbeschlägen.
+      box(g,0x125972,x,.21,z,.88,.42,.78);
+      box(g,0xb6f5ef,x,.44,z,.81,.06,.69);
+      for(const j of [-1,1]){
+        box(g,0x259594,x,.43,z+j*.37,.94,.12,.08);
+        box(g,0x259594,x+j*.43,.43,z,.08,.12,.82);
+        box(g,0xffcf73,x,.26,z+j*.39,.37,.08,.03);
+      }
+      for(let j=-1;j<=1;j++){
+        const t=z+j*.2,d=j===0?-1:1;
+        ball(g,j===0?0xff865c:0x5896c9,x,.51,t,.51,.14,.167);
+        kegel(g,0x37536b,x-.253*d,.51,t,.18,.19,.17,-d*pi/2);
+        ball(g,dunkel,x+.142*d,.566,t,.054,.052,.054);
+      }
+    } else if(typ===-15){
+      // Lotsenfeuer mit Kupferdach und Glaslaterne.
+      rund(g,0x263751,x,.11,z,.92,.22,.92);
+      rund(g,rot,x,.61,z,.61,.91,.61);
+      for(const y of [.42,.83])rund(g,weiss,x,y,z,.63,.18,.63);
+      rund(g,dunkel,x,1.08,z,.85,.11,.85);
+      rund(g,0xffdc73,x,1.3,z,.51,.41,.51);
+      for(const i of [-1,1])for(const j of [-1,1])rund(g,dunkel,x+i*.23,1.3,z+j*.23,.056,.45,.056);
+      kegel(g,0x13858a,x,1.63,z,.94,.34,.94);
+      ball(g,gold,x,1.82,z,.15,.15,.15);
+    } else if(typ===-16){
+      // Strandhafer und kleine Blüten in alten Holzkübeln.
+      rund(g,holz,x,.28,z,.82,.56,.82);
+      for(const y of [.11,.48])rund(g,0x364953,x,y,z,.85,.064,.85);
+      for(let j=0;j<9;j++){
+        const a=j*2.4;
+        const blatt=ball(g,[0x519542,0x9aba42,0x178965][j%3],x+.19*Math.sin(a),.72,z+.19*Math.cos(a),.14,.69,.17);
+        blatt.rotation.set(.68*Math.cos(a),0,-.68*Math.sin(a));
+        if(j%2)ball(g,j%3?0xff715c:gold,x+.25*Math.sin(a),1.02,z+.25*Math.cos(a),.16,.14,.16);
+      }
     } else if (typ===-10) {
       // Wellblech der Werkstatt mit beleuchtetem Fenster, Fallrohr und Vordach.
       box(g,0x32566a,x,1.16,z,1,2.32,1);
@@ -518,6 +584,10 @@ function insel(n, platz, haus, menue, radius) {
           for (const k of [-1, 1])
             rund(g, k === 1 ? rot : gold, x + j * 0.29, h + 0.212, z + k * 0.237, 0.219, 0.35, 0.219);
     }
+    const ort={x,z};
+    for(let i=ab;i<g.children.length;i++) g.children[i].traverse(o=>{
+      if(o.isMesh) o.userData.ort=ort;
+    });
     if (typ>0) merken(g,ab,dinge[typ],typ,typ);
     else if (typ===-1) {
       const innen=Math.max(Math.abs(x),Math.abs(z))<a;
@@ -525,7 +595,7 @@ function insel(n, platz, haus, menue, radius) {
         : n===hafen ? "Kaimauer" : z===-a ? x%3 ? "Fenster" : "Fassade" : z===a ? "Brüstung" : "Randstein";
       merken(g,ab,name);
     } else if (typ!==-4 && typ!==-5) {
-      merken(g,ab,({2:"Pool",3:"Hütte",6:"Stapler",7:"Kabelrolle",8:"Rettungsring",9:"Reifen",10:"Werkstatt",11:"Paletten",12:"Tank",13:"Frachtbox"})[-typ]);
+      merken(g,ab,({2:"Pool",3:"Hütte",6:"Stapler",7:"Kabelrolle",8:"Rettungsring",9:"Reifen",10:"Werkstatt",11:"Paletten",12:"Tank",13:"Frachtbox",14:"Fischkiste",15:"Lotsenfeuer",16:"Strandhafer"})[-typ]);
     }
   }
   if (n===hafen) {
@@ -877,7 +947,7 @@ export function grafik(canvas) {
     }
     konfetti.instanceMatrix.needsUpdate = true;
   }
-  let sperren, hoehe = 0, meer;
+  let sperren, hoehe = 0, meer, vorlauf=0;
   const strahl = new T.Raycaster();
   function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43) {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
@@ -918,8 +988,9 @@ export function grafik(canvas) {
         }
       }
       key = k;
-      sperren = new Map(karte(n,radius).teile.map(o => [o.x+o.z*100,
-        o.typ===-10 ? 2.48 : o.typ===-12 ? 2.2 : o.typ===-1 && n===hafen ? .5 : 1.58]));
+      sperren=karte(n,radius);
+      hoehe=neigung;
+      vorlauf=0;
       if (n===hafen && !meer) meer=kueste(sz);
       sonne.position.set(n===hafen ? 17 : -16,32,n===hafen ? -24 : 13);
       sonne.color.set(n===hafen ? 0xffd6a8 : 0xffedcf);
@@ -949,19 +1020,13 @@ export function grafik(canvas) {
     }
     if (nah) {
       const x=Math.sin(blick), z=Math.cos(blick);
-      // Die Kamera steigt über Hindernisse im Rücken und sinkt sanft zurück.
-      let zielwinkel=neigung;
-      for (let d=.35;d<5.7;d+=.17) {
-        const a=focus.x+x*d, b=focus.z+z*d;
-        const h=sperren.get(Math.round(a)+100*Math.round(b));
-        if (h) zielwinkel=Math.max(zielwinkel,Math.atan2(h-.73,d));
-      }
-      const tempo = zielwinkel>hoehe ? 17 : 6;
-      hoehe += (zielwinkel-hoehe)*(ruhig.matches || !hoehe ? 1 : 1-Math.exp(-dt*tempo));
-      const abstand=cam.aspect<1 ? 5.65 : 5.55;
+      // Die Hand bestimmt die Neigung. Im Sprint öffnet sich der Bildausschnitt.
+      hoehe+=(neigung-hoehe)*(ruhig.matches ? 1 : 1-Math.exp(-dt*16));
+      vorlauf+=((folgt.boost && !ruhig.matches ? .54 : 0)-vorlauf)*(1-Math.exp(-dt*5));
+      const abstand=(cam.aspect<1 ? 6.05 : 5.7)+vorlauf;
       const l=abstand*Math.cos(hoehe);
       cam.position.set(focus.x+x*l, .85+Math.sin(hoehe)*abstand, focus.z+z*l);
-      cam.lookAt(focus.x,n===hafen ? 1.35 : 1.12,focus.z);
+      cam.lookAt(focus.x-x*.65,1.16,focus.z-z*.65);
       sz.fog.near=13;
       sz.fog.far=36;
     } else if (menue) {
@@ -981,6 +1046,7 @@ export function grafik(canvas) {
       sz.fog.near = d * 1.16;
       sz.fog.far = d * 1.85;
     }
+    freistellen(welt,cam,folgt,dt,!menue,ruhig);
     meer?.(n===hafen,cam,ruhig.matches ? 0 : t);
     cam.updateMatrixWorld();
     ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -1010,8 +1076,10 @@ export function grafik(canvas) {
       }
       const laeuft = Math.hypot(o.position.x - p.x, o.position.z - p.z) > 0.026;
       if (Math.abs(o.position.x - p.x) + Math.abs(o.position.z - p.z) > 3) o.position.set(p.x, 0, p.z);
-      o.position.x += (p.x - o.position.x) * 0.44;
-      o.position.z += (p.z - o.position.z) * 0.44;
+      const nachlauf=1-Math.exp(-dt*28);
+      const nx=o.position.x+(p.x-o.position.x)*nachlauf,nz=o.position.z+(p.z-o.position.z)*nachlauf;
+      if(sperren.frei(nx,nz)){o.position.x=nx;o.position.z=nz;}
+      else {o.position.x=p.x;o.position.z=p.z;}
       o.position.y = p.tanz
         ? 0.29 * Math.abs(Math.sin(t * 8))
         : laeuft
@@ -1038,7 +1106,7 @@ export function grafik(canvas) {
       o.rotation.y = p.schreck ? t * 14 : p.tanz ? t * 7 : p.form ? 0 : p.w;
       if (nah && p===ich && !form && !p.schreck && !p.tanz) o.rotation.y=blick+pi;
       o.rotation.z = laeuft ? 0.085 * Math.sin(t * 12) : menue ? 0.067 * Math.sin(t * 3) : 0;
-      o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : 1);
+      o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : 0.94);
       if (form === 20) {
         const trab=Math.sin(t*17), flattern=Math.cos(t*23);
         o.rotation.y=p.schreck ? t*10 : p.w;

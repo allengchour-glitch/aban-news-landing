@@ -75,14 +75,14 @@ export const punkte = [
   [3, 0],
   [0, 3],
 ];
-const ladung = {C:-4,L:-5,G:-6,R:-7,B:-8,T:-9,H:-10,P:-11,S:-12,D:-13,F:13,K:10,A:7,V:8};
+const ladung = {C:-4,L:-5,G:-6,R:-7,B:-8,T:-9,H:-10,P:-11,S:-12,D:-13,N:-14,E:-15,W:-16,F:13,K:10,A:7,V:8};
+// Jeder Kai hat eine eigene Silhouette. Zeilen laufen vom Platz nach außen.
+// Freie Querstraßen trennen die Blöcke, diagonale Gassen verbinden die Bezirke.
 const hoefe = [
-  ["..V..",".L.KF",".L...",".L.HH","...B."],
-  ["...RC",".F..C","..KT.","..P..","V.CCC"],
-  ["..GT.","..CCK","F....",".D.SS",".D..."],
-  ["...K.","..PR.",".A..L","CC..L","..B.."],
-  ["F..VG",".HH..","...LT","K..L.",".R..."],
-  [".K.L.","CC.LF",".....",".SS.P","B..TA"],
+  [[".....",".V.RR","...G.",".L...",".L.KP"],["..A..","R..LL","...LL","G....","..K.V"]],
+  [[".....","..KK.","....L",".CC.L",".CC.."],["..PL.",".F.L.","....A","CCC..","...K."]],
+  [[".....",".F.SS","...SS",".D...",".D.B."],["..B..","S..FF","S....","..DD.","E...."]],
+  [[".....",".N.HH","...HH",".B..W",".E.V."],[".W...","..HH.","E.HH.","....T","..PN."]],
 ];
 export function karte(n, a = randfeld) {
   const innen = a - 1;
@@ -110,10 +110,12 @@ export function karte(n, a = randfeld) {
         // Vier Ladehöfe um die freien Hauptachsen. Ein Feld zwischen den Höfen
         // bleibt als Fluchtweg offen. Münzen, Schächte und Starts bleiben frei.
         if (Math.max(Math.abs(x),Math.abs(z))===innen || !x || !z || !(x%6) || !(z%6) || (!(x%3) && !(z%3))) continue;
-        const u=Math.abs(x)-1, v=Math.abs(z)-1;
-        const i=Math.floor(u/6), j=Math.floor(v/6);
-        const hof=(x<0 ? z<0 ? 0 : 1 : z<0 ? 2 : 3);
-        const plan=hoefe[(hof+i+3*j)%hoefe.length];
+        if (Math.abs(x)===Math.abs(z)) continue;
+        const quer=Math.abs(x)>Math.abs(z);
+        const hof=quer ? x<0 ? 1 : 3 : z<0 ? 0 : 2;
+        const u=Math.abs(quer ? z : x)-1, v=Math.abs(quer ? x : z)-1;
+        const variante=(Math.floor(u/6)+Math.floor(v/6)+(quer ? z<0 : x>0))%2;
+        const plan=hoefe[hof][variante];
         const k=plan[v%6][u%6];
         if (k!==".") add(x,z,ladung[k]);
         continue;
@@ -136,10 +138,16 @@ export function karte(n, a = randfeld) {
       if ((n === 3 && Math.abs(x) % 3 === 1) || (n === 2 && z === -4) || r < 0.34) add(x, z, -1);
       else add(x, z, arten[Math.floor(zufall() * 4)]);
     }
+  // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
+  // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
   function frei(x, z) {
-    if (Math.max(Math.abs(x), Math.abs(z)) > innen + 0.3) return false;
-    for (const i of [-0.21, 0.21])
-      for (const j of [-0.21, 0.21]) if (block.has(key(Math.round(x + i), Math.round(z + j)))) return false;
+    if (Math.max(Math.abs(x), Math.abs(z)) > innen + .04) return false;
+    for (let i=Math.floor(x);i<=Math.ceil(x);i++)
+      for (let j=Math.floor(z);j<=Math.ceil(z);j++) {
+        if (!block.has(key(i,j))) continue;
+        const dx=Math.max(0,Math.abs(x-i)-.53), dz=Math.max(0,Math.abs(z-j)-.53);
+        if (dx*dx+dz*dz < .43*.43) return false;
+      }
     return true;
   }
   function blick(a, b) {
@@ -299,6 +307,7 @@ export function aktion(s, p, a, feld, wurfwinkel, maske, auswahl) {
   if (a === "tunnel") {
     const tor = garten.find((t) => abstand(t, p) < 1.25);
     if (!tor) return;
+    p.vx=p.vz=0;
     p.x = -tor.x;
     p.z = -tor.z;
   }
@@ -371,6 +380,54 @@ function party(s, feld, dt) {
     s.torte=null;
   }
 }
+// Kleine Teilschritte verhindern Durchspringen beim Sprinten und auf Eis.
+// Bei Kontakt bleibt die Bewegung entlang der Wand erhalten.
+function bewegen(feld,p,dx,dz,hilfe=false) {
+  const schritte=Math.ceil(Math.hypot(dx,dz)/.075);
+  if (!schritte || !Number.isFinite(schritte)) return;
+  dx/=schritte; dz/=schritte;
+  for(let i=0;i<schritte;i++){
+    if(feld.frei(p.x+dx,p.z+dz)){ p.x+=dx; p.z+=dz; continue; }
+    // Bei fast geradem Anlauf in eine schmale Gasse zur offenen Spur führen.
+    if(hilfe){
+      const x=Math.round(p.x), z=Math.round(p.z);
+      const schritt=Math.max(Math.abs(dx),Math.abs(dz));
+      const mitte=d=>Math.sign(d)*Math.min(Math.abs(d),schritt);
+      if(Math.abs(dx)>3*Math.abs(dz) && Math.abs(p.z-z)<.31 &&
+          feld.frei(p.x+dx,z) && feld.frei(p.x,p.z+mitte(z-p.z))){
+        p.z+=mitte(z-p.z);
+        continue;
+      }
+      if(Math.abs(dz)>3*Math.abs(dx) && Math.abs(p.x-x)<.31 &&
+          feld.frei(x,p.z+dz) && feld.frei(p.x+mitte(x-p.x),p.z)){
+        p.x+=mitte(x-p.x);
+        continue;
+      }
+    }
+    if(feld.frei(p.x+dx,p.z)) p.x+=dx;
+    else p.vx=0;
+    if(feld.frei(p.x,p.z+dz)) p.z+=dz;
+    else p.vz=0;
+  }
+}
+function trennen(feld,spieler,wartet) {
+  for(let i=0;i<spieler.length;i++){
+    const a=spieler[i];
+    if(a.aus||!a.dabei) continue;
+    for(let j=0;j<i;j++){
+      const b=spieler[j];
+      if(b.aus||!b.dabei) continue;
+      const d=abstand(a,b);
+      if(d>=.89) continue;
+      const x=d?(a.x-b.x)/d:1,z=d?(a.z-b.z)/d:0;
+      const k=(.89-d)/2;
+      const freiA=a.id!==wartet && feld.frei(a.x+x*k,a.z+z*k);
+      const freiB=b.id!==wartet && feld.frei(b.x-x*k,b.z-z*k);
+      if(freiA) bewegen(feld,a,x*k*(freiB?1:2),z*k*(freiB?1:2));
+      if(freiB) bewegen(feld,b,-x*k*(freiA?1:2),-z*k*(freiA?1:2));
+    }
+  }
+}
 export function tick(s, feld, steuer, dt) {
   if (s.phase === "ende") return;
   s.effekte = s.effekte.filter((e) => (e.t -= dt) > 0);
@@ -422,14 +479,13 @@ export function tick(s, feld, steuer, dt) {
     if (s.phase === "verstecken" && p.id === s.sucher) continue;
     if (p.rutsch) {
       const v = 7.2*p.rutsch*dt;
-      if (feld.frei(p.x+Math.sin(p.w)*v,p.z)) p.x+=Math.sin(p.w)*v;
-      if (feld.frei(p.x,p.z+Math.cos(p.w)*v)) p.z+=Math.cos(p.w)*v;
+      bewegen(feld,p,Math.sin(p.w)*v,Math.cos(p.w)*v);
     }
     if (p.schreck) continue;
     let [dx, dz] = steuer.get(p.id) || [0, 0];
     if (event === 0) dx += Math.sin(s.zeit * 2.9) * 0.63;
     const gleiten = event === 7 || event === 3;
-    const folge = gleiten ? 1 - Math.exp(-dt * 3.3) : 1;
+    const folge = 1 - Math.exp(-dt * (gleiten ? 3.3 : dx || dz ? 19 : 32));
     p.vx = (p.vx || 0) * (1 - folge) + dx * folge;
     p.vz = (p.vz || 0) * (1 - folge) + dz * folge;
     dx = p.vx;
@@ -463,9 +519,9 @@ export function tick(s, feld, steuer, dt) {
     const l = Math.hypot(dx, dz),
       v = (dt * (p.boost ? 6.9 : event === 2 ? 5.8 : p.id === s.sucher ? 3.75 : 3.12)) / Math.max(1, l);
     if (l > 0.05) p.w = Math.atan2(dx, dz);
-    if (feld.frei(p.x + dx * v, p.z)) p.x += dx * v;
-    if (feld.frei(p.x, p.z + dz * v)) p.z += dz * v;
+    bewegen(feld,p,dx*v,dz*v,!gleiten);
   }
+  trennen(feld,s.spieler,s.phase==="verstecken" ? s.sucher : null);
   if (s.phase === "platz") return;
   if (!s.spieler.some((p) => p.id === s.sucher)) {
     s.torte = null;
