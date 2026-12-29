@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-29T17:40:12Z",
+ "pruefer_stand": "2026-12-29T20:18:46Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -703,10 +703,17 @@
   "karussell-20270105T2015": {
    "basis_utc": "2027-01-05T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "gps-haustier-tracker-fur-katzen-und-hunde"
+   ],
    "letzter_versuch": "2026-12-29T20:16:14Z",
-   "mc_ids": [],
+   "mc_ids": [
+    492822343
+   ],
    "reserviert_um": "2026-12-29T20:16:14Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-05T20:15:00Z",
    "versuche": 1
   },
@@ -6430,6 +6437,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-29T20:16:14Z",
+ "stand": "2026-12-29T20:18:46Z",
  "version": 1
 }
