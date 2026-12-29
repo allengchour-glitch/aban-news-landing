@@ -1184,6 +1184,30 @@
     "btc": 49236.98828125,
     "eth": 1577.5526123046875
    }
+  },
+  {
+   "stand": "2026-12-28",
+   "zeit": "2026-12-29T12:35:37+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 899,
+   "kosten_usd": 0.024672,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Übergeordnet klarer Abwärtstrend: 90 T. -41 %, Kurs 28–30 % unter dem 150- und 200-Tage-Schnitt. Kurzfristig hat sich der Kurs von rund 44'000 auf etwa 49'000 erholt (7 T. +8,8 %). Seit vier Tagen stockt er aber knapp unter 50'000. Angst&Gier 13 und MVRV 0,99 sprechen für Erschöpfung der Verkäufer. Das tiefe Funding zeigt, dass kaum gehebelt long gehandelt wird. Das reicht für einen kleinen Long, nicht für mehr. Ich halte +0,10 und spare mir die Änderungsgebühr.",
+    "sicherheit": 0.35
+   },
+   "eth": {
+    "position": 0.15,
+    "begruendung": "ETH ist relativ stärker als BTC: nur -3,2 % unter dem 50-Tage-Schnitt (BTC -11 %) und 30 T. -4,4 % (BTC -17,5 %). Das Tief bei rund 1'360 hielt, seitdem gab es eine Erholung auf 1'573 mit Seitwärtsphase um 1'575. MVRV 0,83 deutet auf Unterbewertung hin. Der langfristige Trend bleibt negativ (-26 % zum 150-Tage-Schnitt). Ich halte +0,15 unverändert. Ein Ausbau wäre erst bei einem Schluss klar über dem 50-Tage-Schnitt sinnvoll.",
+    "sicherheit": 0.35
+   },
+   "kommentar": "Bärenmarkt mit extremer Angst und kurzfristiger Stabilisierung. Kleine Longs bleiben, keine Umschichtung, also keine Gebühren. Funding mit rund 0,009 %/Tag ist günstiger als die angenommenen 0,03 %. Risiko: Ein Bruch unter 46'000 (BTC) bzw. 1'480 (ETH) wäre ein Grund, auf 0 zu gehen.",
+   "kurse": {
+    "btc": 48965.03125,
+    "eth": 1572.8896484375
+   }
   }
  ]
 }
