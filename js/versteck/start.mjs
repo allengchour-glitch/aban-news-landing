@@ -1,4 +1,5 @@
-import { plaetze, tarnzug } from "./tarnung.mjs?v=9";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=10";
+import { plaetze, tarnzug, suchzug } from "./tarnung.mjs?v=10";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=5";
 import { wechsel } from "./wechsel.mjs";
@@ -9,7 +10,6 @@ import {
   start,
   aktion,
   tick,
-  weg,
   hafen,
   welten,
   dinge,
@@ -18,8 +18,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=9";
-import { grafik } from "./bild.mjs?v=9";
+} from "./runde.mjs?v=10";
+import { grafik } from "./bild.mjs?v=10";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -334,7 +334,7 @@ function abgang(k) {
 }
 function ort(n) {
   s.welt = n;
-  feld = karte(n, s.phase === "platz" && s.haus ? 11 : s.radius || 11);
+  feld = karte(n, s.phase === "platz" && s.haus ? 11 : s.radius || 11,s.phase==="platz"?0:s.planNr);
   alt = "";
 }
 function platz(haus = null) {
@@ -564,7 +564,7 @@ function auswahl(solo = false) {
 function runde(n, max, weiter) {
   dialog.close();
   ruhe();
-  start(s, n, max, weiter, modus==="solo");
+  start(s, n, max, weiter, modus==="solo",1+Math.floor(Math.random()*1e9));
   ort(n);
   ziele=modus==="solo" ? plaetze(feld) : null;
   aktionZeit=0;
@@ -600,6 +600,7 @@ function ende() {
     weiter ? "Zwischenstand" : s.sieg,
     ...(s.max > 1 ? [text("Turnier · Runde " + s.nr + " von " + s.max)] : []),
     statistik,
+    rueckblick(s,bild.masken),
     text("Mein Bestwert · " + (look.rekord || 0) + " P."),
     ...rang.map((p, i) =>
       text((["🥇", "🥈", "🥉"][i] || i + 1 + ".") + " " + p.name + " · " + p.punkte + " P."),
@@ -881,42 +882,7 @@ function botzug(dt) {
   for (const [k, b] of bots) {
     const p = spieler(k);
     if (!p || p.aus) continue;
-    let q = b.ziel;
-    if (p === j) {
-      if (s.phase === "verstecken") continue;
-      const nahe = [...s.spieler, ...s.kopien]
-        .filter((o) => o !== p && !o.aus && !o.schutz)
-        .sort((a, b) => abstand(p, a) - abstand(p, b))[0];
-      if (!nahe) continue;
-      if (abstand(p, nahe) < (s.level === 2 ? 1.18 : 1.38) && feld.blick(p, nahe)) {
-        aktion(s, p, "fang", feld);
-        continue;
-      }
-      if (s.chaos && !p.cd.torte && abstand(p,nahe)<5 && feld.blick(p,nahe) && Math.random()<.12) {
-        p.w=Math.atan2(nahe.x-p.x,nahe.z-p.z);
-        aktion(s,p,"fang",feld);
-      }
-      if (s.level === 2 && abstand(p, nahe) < 4) aktion(s, p, "sprint", feld);
-      if (
-        s.zeit < [16, 30, 55][s.level] ||
-        (abstand(p, nahe) < 4 && feld.blick(p, nahe) && Math.random() < 0.33)
-      )
-        b.ziel = q = nahe;
-      if (q?.aus || q?.schutz || q?.t <= 0) q = null;
-    } else {
-      steuer.set(k,tarnzug(s,feld,p,j,b,bots,ziele,dt));
-      continue;
-    }
-    if (!q || abstand(p, q) < 0.55 || Math.random() < 0.026) {
-      const [x, z] = punkte[Math.floor(Math.random() * punkte.length)];
-      q = b.ziel = { x, z };
-    }
-    const tempo = [0.54, 0.71, 0.9][s.level];
-    const [x, z] = weg(feld, p, q),
-      dx = x - p.x,
-      dz = z - p.z,
-      l = Math.max(0.26, Math.hypot(dx, dz));
-    steuer.set(k, [(dx / l) * tempo, (dz / l) * tempo]);
+    steuer.set(k,p===j ? suchzug(s,feld,p,b,ziele,dt) : tarnzug(s,feld,p,j,b,bots,ziele,dt));
   }
 }
 const quak=$("quak");
@@ -943,8 +909,9 @@ function lageplan(p) {
   kompass.hidden = !p || p.aus || s.welt!==hafen || !["verstecken","jagd"].includes(s.phase);
   if (kompass.hidden) return;
   const r=s.radius || 11;
-  if (breite!==r) {
-    breite=r;
+  const schluessel=r+"/"+s.planNr;
+  if (breite!==schluessel) {
+    breite=schluessel;
     plan=document.createElement("canvas");
     plan.width=plan.height=(2*r+1)*8;
     const g=plan.getContext("2d");
@@ -958,7 +925,7 @@ function lageplan(p) {
       g.fillRect(-9,-8*r,18,8*(r-2));
       g.restore();
     }
-    for (const {x,z,typ} of karte(hafen,r).teile) {
+    for (const {x,z,typ} of karte(hafen,r,s.planNr).teile) {
       g.fillStyle=typ===-1 ? "#6396a8" : typ===-4 || typ===-5 ? "#dbf6ef" : "#8ca9ae";
       g.fillRect((r+x)*8,(r+z)*8,8,8);
     }
@@ -1042,7 +1009,7 @@ function hud() {
   }
   if (event && s.puls !== letzteWelle) {
     letzteWelle = s.puls;
-    info(ereignisse[s.welt], 2800);
+    if(s.welt!==hafen || !s.pfiffIn) info(ereignisse[s.welt], 2800);
     if (s.welt!==hafen) klang("ereignis");
   }
   document.body.classList.toggle("nacht", event && [4, 11].includes(s.welt));
@@ -1051,7 +1018,7 @@ function hud() {
   $("stand").hidden = !jagd;
   if (jagd) {
     const offen = da.filter((q) => !q.aus && q.id !== s.sucher).length;
-    const extra = p.aus ? "" : p.spur ? "Spuren " + Math.ceil(p.spur) + " s"
+    const extra = p.aus ? "" : s.pfiffIn>0 && s.pfiffIn<=4 ? "Pfiff in "+Math.ceil(s.pfiffIn)+" s" : p.spur ? "Spuren " + Math.ceil(p.spur) + " s"
       : p.scan ? "Wärmebild " + Math.ceil(p.scan) + " s"
       : gefahr ? "♥ Sucher nah" : p.fenster ? p.kette + "/3 · " + Math.ceil(p.fenster) + " s" : "";
     const ort = s.welt===hafen && !extra && !p.aus ? " · "+ (Math.hypot(p.x,p.z)<2.2 ? "Mitte" : bezirke[bezirk(p.x,p.z)][1]) : "";
@@ -1067,7 +1034,11 @@ function hud() {
         const w=sicht===3 ? blick : 0;
         const x=(e.x-p.x)*Math.cos(w)-(e.z-p.z)*Math.sin(w);
         const z=(e.x-p.x)*Math.sin(w)+(e.z-p.z)*Math.cos(w);
-        info("Pfiff " + (Math.abs(x)>Math.abs(z) ? x<0?"links":"rechts" : z<0?"vor dir":"hinter dir"),1600);
+        const d=Math.hypot(x,z);
+        info("Pfiff "+(Math.abs(x)>Math.abs(z) ? x<0?"links":"rechts" : z<0?"vor dir":"hinter dir")+
+          (d<4?" · ganz nah":d<9?" · in der Nähe":" · weit weg"),1900);
+      }else if(e.a==="signal" && e.id===id){
+        info("Dein Pfiff war zu hören. Zeit zum Wechseln!",1800);
       }
       if (e.a === "sahne") {
         if (e.id === id) bonus("QUAAK! Du bist eine Ente!", "ente");
@@ -1205,6 +1176,7 @@ function frame(t) {
   for (const el of namen.values()) el.hidden = true;
   bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht, blick, neigung);
   if (t - pause > 80) {
+    aufzeichnen(s);
     hud();
     pause = t;
   }

@@ -2,7 +2,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
 import { pflaster } from "./landschaft.mjs?v=8";
 import { effekte as baueEffekte } from "./effekte.mjs?v=5";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=9";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=10";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -466,7 +466,7 @@ function freistellen(welt,cam,p,dt,aktiv,ruhig){
     }
   }
 }
-function insel(n, platz, haus, menue, radius) {
+function insel(n, platz, haus, menue, radius, plan) {
   const a = menue ? 8 : radius;
   const belag = pflaster(n, a);
   const {merken, abschliessen} = garderobe();
@@ -491,7 +491,7 @@ function insel(n, platz, haus, menue, radius) {
       const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
       belag.feld(x, z, c.getHex());
     }
-  const plan=karte(n,a).teile;
+  if(menue) plan=karte(n,a).teile;
   for (const { x, z, typ } of plan) {
     const ab = g.children.length;
     if (typ > 0) {
@@ -1040,7 +1040,8 @@ export function grafik(canvas) {
       wartet = ich === sucher && s.phase === "verstecken";
     const radius = s.phase === "platz" ? randfeld : s.radius || randfeld,
       n = s.haus ? 0 : s.welt,
-      k = radius + "-" + n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
+      planNr=s.phase==="platz" ? 0 : s.planNr || 0,
+      k = planNr + "/" + radius + "-" + n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
     if (k !== key) {
       if (welt) {
         sz.remove(welt);
@@ -1054,13 +1055,13 @@ export function grafik(canvas) {
         }
       }
       key = k;
-      sperren=karte(n,radius);
+      sperren=karte(n,radius,planNr);
       hoehe=neigung;
       vorlauf=0;
       if (n===hafen && !meer) meer=kueste(sz);
       sonne.position.set(n===hafen ? 17 : -16,32,n===hafen ? -24 : 13);
       sonne.color.set(n===hafen ? 0xffd6a8 : 0xffedcf);
-      welt = insel(n, s.phase === "platz", s.haus, menue, radius);
+      welt = insel(n, s.phase === "platz", s.haus, menue, radius,sperren.teile);
       sz.add(welt);
       zeichnen.masken = welt.userData.masken;
       const extras = [new T.Mesh(formen[1],muenzen.material),ding(21),ding(22),ding(20)];

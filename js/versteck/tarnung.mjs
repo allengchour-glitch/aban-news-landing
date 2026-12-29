@@ -1,5 +1,5 @@
 // Wege über freie Zellmitten. Für jede Flucht nur eine lokale Breitensuche.
-import { abstand, aktion } from "./runde.mjs?v=9";
+import { abstand, aktion, weg } from "./runde.mjs?v=10";
 const schritte=[[1,0],[0,1],[-1,0],[0,-1]];
 const key=(x,z)=>x+z*100;
 export function plaetze(feld){
@@ -65,15 +65,25 @@ export function tarnzug(s,feld,p,j,b,bots,ziele,dt){
       p.x=ziel.x;p.z=ziel.z;p.vx=p.vz=0;
     }
   }
-  const gefahr=jagd && !b.pause && abstand(p,j)<[1.85,2.65,3.35][l] && feld.blick(j,p);
+  // Manche bleiben reglos, andere laufen früh. Nach einem verräterischen
+  // Pfiff wird ein gedeckter Wechsel möglich, ohne ständig herumzulaufen.
+  b.bleibt ??= Math.random() < [.18,.42,.56][l];
+  const signal=jagd && s.effekte.find(e=>e.a==="signal" && e.id===p.id && e.uid!==b.signal);
+  const sicht=feld.blick(j,p), distanz=abstand(p,j);
+  const wechseln=signal && l>0 && !sicht && distanz<10 && b.angekommen;
+  if(signal)b.signal=signal.uid;
+  const alarm=sicht && distanz<(b.bleibt && !j.scan ? 1.16 : [1.85,2.65,3.35][l]);
+  const gefahr=jagd && !b.pause && (alarm || wechseln);
   if(!b.versteck || gefahr || b.still>.9){
     const neu=planen(s,feld,p,j,b,bots,ziele,jagd);
     if(gefahr){
       b.pause=[6,4,3][l];
       if(l && neu){
+        const vorher=s.kopien.length;
         aktion(s,p,"kopie",feld);
-        if(s.chaos)aktion(s,p,"pfiff",feld);
-        if(l===2)aktion(s,p,"geist",feld);
+        if(s.kopien.length>vorher && (wechseln || b.bleibt))s.kopien.at(-1).warten=2.6;
+        if(s.chaos && alarm)aktion(s,p,"pfiff",feld);
+        if(l===2 && alarm)aktion(s,p,"geist",feld);
       }
     }
     if(!neu){b.still=0;return [0,0];}
@@ -92,4 +102,81 @@ export function tarnzug(s,feld,p,j,b,bots,ziele,dt){
   b.letztes=ziel;b.rest=d;
   const tempo=Math.min(jagd?[.66,.89,1][l]:.94,d*3.2)/d;
   return [(ziel.x-p.x)*tempo,(ziel.z-p.z)*tempo];
+}
+
+// Der Sucher kennt nur den letzten gehörten oder gesehenen Ort.
+// Je besser die Tarnung, desto länger muss er hinschauen.
+export function suchzug(s,feld,p,b,ziele,dt){
+  if(s.phase!=="jagd" || p.schreck) return [0,0];
+  const l=s.level;
+  b.spur=Math.max(0,(b.spur||0)-dt);
+  const ton=s.effekte.find(e=>e.uid>(b.gehoert||0) && ["signal","pfiff","tanz"].includes(e.a) && e.id!==p.id);
+  if(ton){
+    b.gehoert=ton.uid;
+    // Ein Pfiff verrät die Gegend, nicht die genaue Zelle.
+    const d=abstand(p,ton);
+    if(d<[9,14,23][l]){
+      const e=Math.min([4.5,3,1.8][l],d*.38);
+      const pos=[...ziele.values()].filter(v=>abstand(v,ton)<=e);
+      const ort=pos[Math.floor(Math.random()*pos.length)];
+      if(ort){b.ziel={x:ort.x,z:ort.z};b.spur=9;}
+    }
+  }
+  let kandidat=null,entfernung=Infinity;
+  for(const q of [...s.kopien,...s.spieler]){
+    if(q===p || !q.dabei || q.aus || q.schutz || q.t<=0) continue;
+    const d=abstand(p,q);
+    const bewegt=q.tanz || q.von || Math.hypot(q.vx,q.vz)>.12;
+    if(d>=(bewegt?[4,6,8]:[1.9,2.7,3.6])[l] || d>=entfernung || !feld.blick(p,q)) continue;
+    kandidat=q;
+    entfernung=d;
+  }
+  if(kandidat && l<2 && !kandidat.von && !kandidat.tanz && Math.hypot(kandidat.vx,kandidat.vz)<.12){
+    // Eine ruhende, zum Umfeld passende Tarnung kann übersehen werden.
+    if(b.prueft!==kandidat.id){
+      b.prueft=kandidat.id;
+      b.unauffaellig=Math.random()<(l===0 ? .65 : .32);
+    }
+    if(b.unauffaellig && entfernung>1.05) kandidat=null;
+  }else b.prueft=null;
+  if(kandidat){
+    b.blick=b.zuletzt===kandidat.id ? b.blick+dt : dt;
+    b.zuletzt=kandidat.id;
+    const bewegt=kandidat.von || kandidat.tanz || Math.hypot(kandidat.vx,kandidat.vz)>.12;
+    if(b.blick>=(bewegt ? .18 : [.95,.6,.35][l]) || b.verfolgt===kandidat.id){
+      b.verfolgt=kandidat.id;
+      b.ziel={x:kandidat.x,z:kandidat.z};
+      b.spur=4;
+      if(entfernung<[1.7,1.45,1.2][l]){
+        aktion(s,p,"fang",feld);
+        if(kandidat.aus || !kandidat.t && kandidat.von){b.ziel=null;b.spur=0;}
+        return [0,0];
+      }
+      if(l===2 && bewegt && entfernung<5) aktion(s,p,"sprint",feld);
+      if(s.chaos && bewegt && entfernung<4 && !p.cd.torte && !p.cd.fang)
+        aktion(s,p,"fang",feld,Math.atan2(kandidat.x-p.x,kandidat.z-p.z));
+    }else return [0,0];
+  }else{
+    b.zuletzt=null;
+    b.verfolgt=null;
+  }
+  if(!b.ziel || abstand(p,b.ziel)<.32 || b.stau>.85 || (b.hinweis && !b.spur)){
+    // Patrouillen besuchen auch die Randbereiche und vermeiden Wiederholungen.
+    if(!b.rundgang?.length) b.rundgang=[...ziele.values()];
+    let i=0,beste=Infinity;
+    for(let k=0;k<b.rundgang.length;k++){
+      const d=abstand(p,b.rundgang[k]),wert=Math.abs(d-5)+Math.random()*3;
+      if(wert<beste){beste=wert;i=k;}
+    }
+    b.ziel=b.rundgang.splice(i,1)[0];
+    b.stau=0;b.spur=0;
+  }
+  if(!b.ziel)return [0,0];
+  b.hinweis=b.spur>0;
+  b.stau=b.alt && abstand(p,b.alt)<.025 ? (b.stau||0)+dt : 0;
+  b.alt={x:p.x,z:p.z};
+  const [x,z]=weg(feld,p,b.ziel);
+  const dx=x-p.x,dz=z-p.z;
+  const v=[.58,.78,.96][l]/Math.max(.32,Math.hypot(dx,dz));
+  return [dx*v,dz*v];
 }
