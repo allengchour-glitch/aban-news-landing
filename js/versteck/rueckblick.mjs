@@ -2,7 +2,7 @@
 import { reise } from "./viertel.mjs?v=10";
 import { farbweg } from "./kulisse.mjs?v=10";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
-import { karte, dinge, hafen, garten } from "./runde.mjs?v=16";
+import { karte, dinge, hafen, garten } from "./runde.mjs?v=17";
 let bilder=[], runde;
 export function aufzeichnen(s){
   const key=[s.nr,s.planNr,s.welt].join("/");

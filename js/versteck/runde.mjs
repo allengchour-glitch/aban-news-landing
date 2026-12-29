@@ -327,6 +327,20 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
       budget--;
     }
   }
+  // Zwei Ausstellungsstücke mit Platz zum Dazustellen. Die Wege
+  // bleiben unverändert, auch bei unterschiedlichen Rundennummern.
+  if(!platz){
+    for(const d of [-1,1]){
+      const kandidaten=teile.filter(t=>(t.typ>0||t.typ<=-20) && behalten.get(t.typ)>1 &&
+        !empfang(t.x,t.z) && !treppenhaus(t.x,t.z) &&
+        [1,-1,2*a+1,-2*a-1].some(i=>!block.has(key(t.x,t.z)+i)));
+      const preis=t=>Math.hypot(t.x-d*(a-4),t.z+a-2);
+      const o=kandidaten.sort((a,b)=>preis(a)-preis(b))[0];
+      if(!o)break;
+      behalten.set(o.typ,behalten.get(o.typ)-1);
+      o.typ=-31;
+    }
+  }
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
   const waende=new Set(teile.filter(t=>t.typ<0 && t.typ>-20).map(t=>key(t.x,t.z)));

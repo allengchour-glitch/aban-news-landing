@@ -1,6 +1,6 @@
 import {lauf} from "./etagen.mjs?v=14";
 // Wege über freie Zellmitten. Für jede Flucht nur eine lokale Breitensuche.
-import { abstand, aktion, weg } from "./runde.mjs?v=16";
+import { abstand, aktion, weg } from "./runde.mjs?v=17";
 const schritte=[[1,0],[0,1],[-1,0],[0,-1]];
 const key=(x,z)=>x+z*100;
 export function plaetze(feld){
@@ -74,7 +74,7 @@ export function tarnzug(s,feld,p,j,b,bots,ziele,dt){
   const wechseln=signal && l>0 && !sicht && distanz<10 && b.angekommen;
   if(signal)b.signal=signal.uid;
   const alarm=sicht && distanz<(b.bleibt && !j.scan ? 1.16 : [1.85,2.65,3.35][l]);
-  const gefahr=jagd && !b.pause && (alarm || wechseln);
+  const gefahr=jagd && l>0 && !b.pause && (alarm || wechseln);
   if(!b.versteck || gefahr || b.still>.9){
     const neu=planen(s,feld,p,j,b,bots,ziele,jagd);
     if(gefahr){
@@ -144,7 +144,7 @@ export function suchzug(s,feld,p,b,ziele,dt){
     b.blick=b.zuletzt===kandidat.id ? b.blick+dt : dt;
     b.zuletzt=kandidat.id;
     const bewegt=kandidat.von || kandidat.tanz || Math.hypot(kandidat.vx,kandidat.vz)>.12;
-    if(b.blick>=(bewegt ? .18 : [.95,.6,.35][l]) || b.verfolgt===kandidat.id){
+    if(b.blick>=(bewegt ? (l===0 ? .45 : .18) : [1.25,.6,.35][l]) || b.verfolgt===kandidat.id){
       b.verfolgt=kandidat.id;
       b.ziel={x:kandidat.x,z:kandidat.z};
       b.spur=4;
@@ -178,7 +178,7 @@ export function suchzug(s,feld,p,b,ziele,dt){
   b.alt={x:p.x,z:p.z};
   const [x,z]=weg(feld,p,b.ziel);
   const dx=x-p.x,dz=z-p.z;
-  const v=[.58,.78,.96][l]/Math.max(.32,Math.hypot(dx,dz));
+  const v=[.48,.78,.96][l]/Math.max(.32,Math.hypot(dx,dz));
   return [dx*v,dz*v];
 }
 
