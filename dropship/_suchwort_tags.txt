@@ -22593,3 +22593,33 @@ gid://shopify/Product/15499447796097	huelle	Schutzhülle für Apple Watch 4 in C
 gid://shopify/Product/15499947475329	kleid	Minikleid mit Blumenmuster und transparenten Puffärmeln
 gid://shopify/Product/15499948294529	kleid	Maxikleid für Damen mit einer freien Schulter
 gid://shopify/Product/15499955962241	rucksack	Laptoprucksack mit Klappe und seitlichen Zugbändern
+gid://shopify/Product/15500000919937	pfanne	Geteilte Bratpfanne mit drei Fächern, eckig
+gid://shopify/Product/15500070191489	lampe	Schreibtischlampe mit kabelloser 3-in-1-Ladestation
+gid://shopify/Product/15500074156417	hemd	Langarmhemd für Herren mit feinen Längsstreifen
+gid://shopify/Product/15500108071297	zange	Falzzange zum Biegen von Blech, 75 oder 150 mm breit
+gid://shopify/Product/15500113183105	ring	Fingerring mit gewölbter Oberfläche in drei Breiten
+gid://shopify/Product/15500162531713	buerste	Elektrische Kopfhaut-Massagebürste mit Rotlicht
+gid://shopify/Product/15500203196801	buerste	Beheizte Rundbürste mit 3 Temperaturstufen, 55 W
+gid://shopify/Product/15500253168001	bluse	Wickelbluse für Damen, kurz mit Reverskragen
+gid://shopify/Product/15500259393921	huelle	Schutzhülle für Gartenstühle und Stapelstühle, 2 Stück
+gid://shopify/Product/15500261785985	shirt	Langarmshirt mit Spitzenärmeln und Reissverschluss
+gid://shopify/Product/15500285542785	kleid	Sommerkleid für Damen mit durchscheinendem Oberstoff
+gid://shopify/Product/15500344820097	rucksack	Lederrucksack mit Rolltop für Laptops bis 16 Zoll
+gid://shopify/Product/15500350292353	pfanne	Bratpfanne aus Eisen mit Holzgriff, 28 oder 30 cm
+gid://shopify/Product/15500439028097	uhr	Herrenuhr mit arabischen Ziffern und Gliederband
+gid://shopify/Product/15500457247105	spiegel	Schminkspiegel mit LED-Beleuchtung in mehreren Formen
+gid://shopify/Product/15500484673921	maske	Lichtmaske für Gesicht und Hals mit sieben Farben
+gid://shopify/Product/15500487098753	buerste	Kopfhaut-Massagebürste mit Rotlicht und Vibration
+gid://shopify/Product/15500487688577	buerste	Glättbürste mit fester Temperatur von 200 °C
+gid://shopify/Product/15500507939201	kleid	Damenkleid im Qipao-Stil mit Stehkragen
+gid://shopify/Product/15500542345601	hemd	Kurzarm-Strickhemd für Herren mit Kontraststreifen
+gid://shopify/Product/15500652577153	kette	Gliederkette mit Schmucksteinen in vier Längen
+gid://shopify/Product/15500657099137	hemd	Langarmhemd für Herren mit grafischem Linienmuster
+gid://shopify/Product/15500681806209	uhr	Herrenuhr in Chronographen-Optik, Stahl-, Leder- oder Milanaiseband
+gid://shopify/Product/15500743868801	rasierer	Elektrischer Kopfrasierer mit fünf Scherköpfen
+gid://shopify/Product/15500836372865	decke	Wohndecke mit Gesicht als Strichzeichnung
+gid://shopify/Product/15500891292033	kissen	Massagekissen mit Wärme für Nacken und Rücken
+gid://shopify/Product/15500897026433	kissen	Keilkissen fürs Bett als Rückenlehne, 50 × 50 × 26 cm
+gid://shopify/Product/15500900401537	grill	Elektrischer Tischgrill mit achteckiger Grillplatte
+gid://shopify/Product/15500901286273	kleid	Langes Trägerkleid mit Blumenprint und V-Ausschnitt
+gid://shopify/Product/15500904956289	lampe	LED-Tischlampe mit Lautsprecher und Handy-Ladefläche
