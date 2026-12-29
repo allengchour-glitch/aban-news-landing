@@ -2609,10 +2609,18 @@
   "pin-20270105T1840": {
    "basis_utc": "2027-01-05T18:40:00Z",
    "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "damen-armbanduhr-mit-stahlband-und-quarzwerk",
+    "pid:16822626353543"
+   ],
    "letzter_versuch": "2026-12-29T18:42:51Z",
-   "mc_ids": [],
+   "mc_ids": [
+    492661116
+   ],
    "reserviert_um": "2026-12-29T18:42:51Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-05T18:40:00Z",
    "versuche": 1
   },
@@ -6393,6 +6401,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-29T18:42:51Z",
+ "stand": "2026-12-29T18:43:31Z",
  "version": 1
 }
