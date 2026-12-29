@@ -16,27 +16,17 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-28T18:45:29Z — SCHARF
+## Letzter Lauf 2026-12-29T16:29:09Z — SCHARF
 
-Gescannt 66572 aktive von 66572 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 25x gewartet, 106 s gesamt.
+Gescannt 66563 aktive von 66563 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 0x gewartet, 0 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
-| vintage-baseball-cap-liberty-washed-schwarz | USED-TEXT | Beschreibung | ok |
-| grauer-distressed-hoodie-mit-uberschnittenen-a-609300 | USED-TEXT | Beschreibung | ok |
-| herren-vintage-distressed-jeans-629400 | USED-TEXT | Beschreibung | ok |
-| vintage-distressed-jeansjacke-fur-herren-620000 | USED-TEXT | Beschreibung | ok |
-| vintage-patchwork-distressed-jeansjacke-fur-he-619500 | USED-TEXT | Beschreibung | ok |
-| distressed-fransen-weste-fur-herren-615800 | USED-TEXT | Beschreibung | ok |
-| retro-distressed-denim-jacke-mit-schulterpolst-625300 | USED-TEXT | Beschreibung | ok |
-| distressed-biker-schuhe-mit-stollen-632500 | USED-TEXT | Beschreibung | ok |
-| distressed-overalls-622800 | USED-TEXT | Beschreibung | ok |
-| retro-tattered-denim-shorts-fur-herren-604300 | USED-TEXT | Beschreibung | ok |
-| denim-jacke-mit-rissen-fur-herren-628100 | USED | Titel «Jeansjacke für Herren mit Farbspritzern im Used-Look» → «Jeansjacke für Herren mit Farbspritzern im Vintage-Look»; SEO | ok |
 
 ## Beständig gemeldet, kein Titelbefund (beobachten, nicht umschreiben)
 
 - cap-serbien-fga66369: Inappropriate title
+- multifunktionaler-eierkocher-a80578: Inappropriate title
 
 ## Ledger gesamt
 
@@ -170,43 +160,4 @@ Typ-/Tag-Korrekturen (rückgelesen):
 
 ## Nachmessung (≥ 20 h nach dem Schreiben, Google live)
 
-- vintage-baseball-cap-liberty-washed-schwarz: keine Google-Meldung
-- distressed-nyc-patchwork-baseball-cap-148033: keine Google-Meldung
-- baseball-cap-mit-stickerei-und-distressed-look-979137: keine Google-Meldung
-- grauer-distressed-hoodie-mit-uberschnittenen-a-609300: keine Google-Meldung
-- patchwork-wide-leg-distressed-jeans-618000: keine Google-Meldung
-- herren-vintage-distressed-jeans-629400: keine Google-Meldung
-- vintage-distressed-jeansjacke-fur-herren-620000: keine Google-Meldung
-- vintage-patchwork-distressed-jeansjacke-fur-he-619500: keine Google-Meldung
-- distressed-fransen-weste-fur-herren-615800: keine Google-Meldung
-- retro-distressed-denim-jacke-mit-schulterpolst-625300: keine Google-Meldung
-- distressed-hoodie-mit-drop-shoulder-626100: keine Google-Meldung
-- bugelhose-mit-burger-stickerei-638100: keine Google-Meldung
-- schwarze-distressed-jeans-626300: keine Google-Meldung
-- vintage-slim-hosen-mit-zip-629400: keine Google-Meldung
-- distressed-biker-schuhe-mit-stollen-632500: keine Google-Meldung
-- coton-sweatpants-mit-distressed-finish-601000: keine Google-Meldung
-- distressed-slim-fit-jeans-606100: keine Google-Meldung
-- distressed-overalls-622800: keine Google-Meldung
-- graue-cropped-jeans-603800: keine Google-Meldung
-- hochtaillierte-abgenutzte-gelbe-jeansrock-620700: keine Google-Meldung
-- sommer-t-shirt-kurzarm-gewaschen-abgenutzt-620700: keine Google-Meldung
-- retro-distressed-bootcut-jeans-mit-invertierte-605300: keine Google-Meldung
-- distressed-patchwork-jeans-im-street-style-626700: keine Google-Meldung
-- retro-distressed-damen-jeans-608400: keine Google-Meldung
-- baggy-t-shirt-mit-rundhals-und-distressed-look-626900: keine Google-Meldung
-- vintage-distressed-scimitar-jeans-fur-herren-625100: keine Google-Meldung
-- retro-distressed-scythe-jeans-fur-herren-637900: keine Google-Meldung
-- ombre-distressed-t-shirt-fur-herren-613800: keine Google-Meldung
-- distressed-jeans-fur-herren-632300: keine Google-Meldung
-- herren-vintage-distressed-bootcut-jeans-610100: keine Google-Meldung
-- retro-gelb-gefarbte-distressed-jeans-fur-herre-601900: keine Google-Meldung
-- vintage-distressed-jeans-fur-herren-615900: keine Google-Meldung
-- loose-fit-jeans-mit-distressed-effekt-653600: keine Google-Meldung
-- langarmshirt-aus-baumwolle-mit-kordelzug-620000: keine Google-Meldung
-- retro-tattered-denim-shorts-fur-herren-604300: keine Google-Meldung
-- vierstufen-kaffeemuhle-835904: keine Google-Meldung
-- windfester-schmuck-objektstander-294592: keine Google-Meldung
-- distressed-loose-fit-baumwoll-shirt-611100: keine Google-Meldung
-- elektrischer-anzundofen-fur-kokoskohle-724352: keine Google-Meldung
-- kristall-feuerzeughalter-mit-diamantmuster-608201: keine Google-Meldung
+- denim-jacke-mit-rissen-fur-herren-628100: keine Google-Meldung

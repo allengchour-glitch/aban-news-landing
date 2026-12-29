@@ -238,3 +238,6 @@
 2026-12-28T18:14Z	gid://shopify/Product/16610153759111	+	ig-seit-2026-12-28	faltbare-katzenhangematte-mit-saugnapfen-639500
 2026-12-28T18:14Z	gid://shopify/Product/15414490399105	-	ig-gepostet,ig-seit-2026-11-27	oversized-sonnenbrille-street-getont-square-style-3-farben
 2026-12-28T18:14Z	gid://shopify/Product/15421564912001	-	ig-gepostet,ig-seit-2026-11-27	samt-cap-velours-retro-baseball-mutze-verstellbar
+2026-12-29T16:26Z	gid://shopify/Product/15422403051905	-	ig-gepostet,ig-seit-2026-11-28	plateau-pumps-wild-leoparden-print-knochelriemen
+2026-12-29T16:26Z	gid://shopify/Product/15422787453313	-	ig-gepostet,ig-seit-2026-11-28	mary-jane-ballerina-dolce-lack-mit-riemchen
+2026-12-29T16:26Z	gid://shopify/Product/15500927074689	-	ig-gepostet,ig-seit-2026-11-28	herren-kunstfellmantel-mit-leopardenmuster-614000

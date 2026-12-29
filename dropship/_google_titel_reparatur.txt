@@ -702,3 +702,4 @@
 2026-12-28T18:45:28Z	NACHMESSUNG	gid://shopify/Product/15522212053377	distressed-loose-fit-baumwoll-shirt-611100	-	google		keine Google-Meldung	ok
 2026-12-28T18:45:29Z	NACHMESSUNG	gid://shopify/Product/15524699439489	elektrischer-anzundofen-fur-kokoskohle-724352	-	google		keine Google-Meldung	ok
 2026-12-28T18:45:29Z	NACHMESSUNG	gid://shopify/Product/16769444020615	kristall-feuerzeughalter-mit-diamantmuster-608201	-	google		keine Google-Meldung	ok
+2026-12-29T16:29:09Z	NACHMESSUNG	gid://shopify/Product/16615657275783	denim-jacke-mit-rissen-fur-herren-628100	-	google		keine Google-Meldung	ok
