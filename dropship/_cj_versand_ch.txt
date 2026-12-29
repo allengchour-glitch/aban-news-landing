@@ -4175,3 +4175,8 @@ gid://shopify/Product/15503290106241	ok	Motorrad-Dashcam mit zwei Kameras und 4-
 gid://shopify/Product/15496361345409	ok	Sprachübersetzer mit Touchscreen und Kamera
 gid://shopify/Product/16805298995591	ok	LED-Gesichtsmaske mit Steuergerät und Katzenohren
 gid://shopify/Product/16826258063751	ok	Mini-Massagegerät mit Elektroden-Pads, 16 Programme
+gid://shopify/Product/16854020948359	ok	Langer gesteppter Mantel mit Kapuze
+gid://shopify/Product/16733173875079	ok	LED-Tischlampe in Pilzform mit bauchigem Fuss
+gid://shopify/Product/16733412098439	ok	LED-Aussenwandleuchte in Mondform
+gid://shopify/Product/15503122956673	ok	Sprachübersetzer mit Kamera und Touchscreen
+gid://shopify/Product/15500999623041	ok	UV/LED-Nagellampe mit zwei Lichtvarianten

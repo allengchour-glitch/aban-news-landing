@@ -459,3 +459,4 @@ CJBHNSNS32548-Black	2026-12-29	schnitt 3: UNGEEIGNET: nur 0.7 s sauberes Materia
 CJJJCFCF00121-Blue	2026-12-29	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 2.3 < 2.5) — Hook-Regel <= 1,3 s verletzt
 CJCF183873501AZ	2026-12-29	JURY 3.67: Das erste Bild zeigt eine schwarze Tasche statt des Wasserspenders; dadurch wirkt der Hook komplett falsch. Zusätzlich s
 CJLS226491322VE	2026-12-29	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 2.2 < 2.5) — Hook-Regel <= 1,3 s verletzt
+CJCF102548401AZ	2026-12-29	JURY 6: Das Produkt passt zur Caption und ist gut erkennbar, aber der englische Untertitel «High quality 7pcs kitchen set for yo
