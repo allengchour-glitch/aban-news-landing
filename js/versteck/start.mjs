@@ -1,5 +1,5 @@
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=11";
-import { plaetze, tarnzug, suchzug } from "./tarnung.mjs?v=11";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=12";
+import { plaetze, tarnzug, suchzug } from "./tarnung.mjs?v=12";
 import {reise,kostuem} from "./viertel.mjs?v=10";
 import {farbweg} from "./kulisse.mjs?v=10";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
@@ -20,8 +20,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=11";
-import { grafik } from "./bild.mjs?v=11";
+} from "./runde.mjs?v=12";
+import { grafik } from "./bild.mjs?v=12";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -113,6 +113,8 @@ function fenster(t, ...teile) {
   ruhe();
 }
 function ruhe() {
+  finger=null;
+  drehen=null;
   joystick = [0, 0];
   tasten.clear();
   $("pad").firstChild.style.transform = "";
@@ -757,7 +759,7 @@ function perspektive() {
   if (key===rundenKey) return;
   rundenKey=key;
   blick=0;
-  neigung=s.welt===hafen ? .49 : .41;
+  neigung=s.welt===hafen ? .64 : .76;
   const wahl = lesen(s.welt===hafen ? "insel3d.kai" : "insel3d.sicht");
   sicht = [0,1,2,3].includes(wahl) ? wahl : s.phase==="platz" ? 0 : 3;
   kameraText();
@@ -795,6 +797,7 @@ function objekte() {
 addEventListener("pointerdown", e=>{
   if (dialog.open || modus==="titel" || drehen || mix.aktiv ||
       e.target.closest("button,footer,header,dialog") || e.button!==0) return;
+  e.target.setPointerCapture(e.pointerId);
   drehen={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,gezogen:false};
 });
 addEventListener("pointermove", e=>{
@@ -802,7 +805,7 @@ addEventListener("pointermove", e=>{
   if (Math.hypot(e.clientX-drehen.startX,e.clientY-drehen.startY)>8) drehen.gezogen=true;
   if (!drehen.gezogen || sicht!==3) return;
   blick-=(e.clientX-drehen.x)*.009;
-  neigung=Math.max(.16,Math.min(.93,neigung-(e.clientY-drehen.y)*.005));
+  neigung=Math.max(.42,Math.min(1.05,neigung-(e.clientY-drehen.y)*.005));
   drehen.x=e.clientX;
   drehen.y=e.clientY;
 });
@@ -817,7 +820,7 @@ function loslassen(e) {
 }
 addEventListener("pointerup",loslassen);
 addEventListener("pointercancel",loslassen);
-addEventListener("blur",()=>{ drehen=null; });
+addEventListener("lostpointercapture",loslassen);
 function kameraText() {
   $("sicht").textContent = ansichten[sicht];
   $("sicht").setAttribute("aria-label", "Kamera " + ansichten[sicht] + ". Wechseln zu " + ansichten[(sicht+1)%ansichten.length]);
@@ -848,21 +851,25 @@ function lenken(e) {
   const b = pad.getBoundingClientRect(),
     x = e.clientX - b.left - b.width / 2,
     z = e.clientY - b.top - b.height / 2,
-    l = Math.max(Math.hypot(x, z), b.width * 0.29);
-  joystick = [x / l, z / l];
+    l = Math.hypot(x,z),
+    tempo = Math.min(1, Math.max(0,(l/b.width-.055)/.205));
+  joystick = l ? [tempo*x/l,tempo*z/l] : [0,0];
   pad.firstChild.style.transform =
     "translate(" + joystick[0] * b.width * 0.27 + "px," + joystick[1] * b.width * 0.27 + "px)";
 }
 pad.onpointerdown = (e) => {
+  if (finger!=null || e.button!==0) return;
   finger = e.pointerId;
   pad.setPointerCapture(finger);
   lenken(e);
 };
 pad.onpointermove = lenken;
-pad.onlostpointercapture = (e) => {
+pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = (e) => {
   if (e.pointerId === finger) {
     finger = null;
-    ruhe();
+    joystick = [0,0];
+    pad.firstChild.style.transform = "";
+    steuer.set(id,richtung());
   }
 };
 addEventListener("keydown", (e) => {
@@ -885,9 +892,15 @@ function richtung() {
     hat("ArrowRight", "KeyD") - hat("ArrowLeft", "KeyA") || joystick[0],
     hat("ArrowDown", "KeyS") - hat("ArrowUp", "KeyW") || joystick[1],
   ];
-  if (sicht!==3) return [x,z];
+  const w = sicht===3 ? blick : 0;
   const l = Math.max(1, Math.hypot(x,z));
-  return [(x*Math.cos(blick)+z*Math.sin(blick))/l, (z*Math.cos(blick)-x*Math.sin(blick))/l];
+  const dx=(x*Math.cos(w)+z*Math.sin(w))/l, dz=(z*Math.cos(w)-x*Math.sin(w))/l;
+  // Kleine Daumenabweichungen entlang der Gänge ausgleichen.
+  if(finger!=null){
+    if(Math.abs(dx)<.2*Math.abs(dz)) return [0,Math.sign(dz)*Math.hypot(dx,dz)];
+    if(Math.abs(dz)<.2*Math.abs(dx)) return [Math.sign(dx)*Math.hypot(dx,dz),0];
+  }
+  return [dx,dz];
 }
 function botzug(dt) {
   const j = spieler(s.sucher);
@@ -1002,7 +1015,7 @@ function hud() {
         4200,
       );
     if (s.phase === "verstecken" && !sucht) info("Zum Verwandeln Objekt antippen · alle unter „Objekte“",3900);
-    else if (s.phase === "verstecken" && sicht===3) info("Wischen zum Umsehen · links laufen",2900);
+    else if (s.phase === "verstecken") info("Du suchst. Nach dem Countdown kannst du laufen.",3500);
     if (s.phase === "jagd" && !p.aus)
       info(sucht ? s.chaos ? "Fangen wirft bei Fehlschuss eine Torte!" : "Folge den Spuren und tippe aus der Nähe auf Fangen!" : "Der Sucher ist unterwegs! Achte auf den Herzschlag.");
   }
@@ -1092,8 +1105,8 @@ function hud() {
     ? (s.haus ? "Bei " + s.haus.name : "Stadtplatz") + " · " + da.length
     : s.phase === "ende"
       ? s.sieg
-      : (p.aus ? "Zuschauen" : wartet ? "Warte" : p.rutsch ? "Rutsch!" : p.ente ? "Ente" : sucht ? "Suche" : p.schutz ? "Unsichtbar" : bild.masken.get(p.form)?.name || dinge[p.form] || "Getarnt") +
-        " · " +
+      : (p.aus ? "Zuschauen" : wartet ? "Suche in" : p.rutsch ? "Rutsch!" : p.ente ? "Ente" : sucht ? "Suche" : p.schutz ? "Unsichtbar" : bild.masken.get(p.form)?.name || dinge[p.form] || "Getarnt") +
+        (wartet ? " " : " · ") +
         Math.ceil(s.zeit) +
         " s";
   if ($("status").textContent !== label) $("status").textContent = label;

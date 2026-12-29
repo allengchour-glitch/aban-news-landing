@@ -109,6 +109,12 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   }
   const arten = welten[n][5];
   const bau=!platz && n!==hafen && architektur(n,a);
+  // Vor und hinter den Durchgängen Platz zum Einlenken lassen.
+  const durchgang=new Set();
+  if(bau) for(const id of bau.tuer){
+    const [x,z]=id.split(",").map(Number);
+    for(const [i,j] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]) durchgang.add(key(x+i,z+j));
+  }
   for (let x = -innen; x <= innen; x++)
     for (let z = -innen; z <= innen; z++) {
       if (n===hafen) {
@@ -127,7 +133,8 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
       }
       if (!platz) {
         const id=x+","+z;
-        const typ=bau.wand.get(id) || (!bau.tuer.has(id) && lage(n,x,z,innen,arten));
+        if(!x || !z) continue;
+        const typ=bau.wand.get(id) || (!durchgang.has(key(x,z)) && lage(n,x,z,innen,arten));
         if(typ) add(x,z,typ);
         continue;
       }
@@ -195,7 +202,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   const ring=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
   const plaetze=[];
   for(let x=-innen+1;x<innen;x++) for(let z=-innen+1;z<innen;z++){
-    if(bau && bau.tuer.has(x+","+z)) continue;
+    if(durchgang.has(key(x,z))) continue;
     if(!x || !z || x*x+z*z<13 || block.has(key(x,z)) || (!(x%3)&&!(z%3))) continue;
     if(n===hafen ? !(x%6)||!(z%6)||Math.abs(x)===Math.abs(z) : !(x%3)||!(z%3)) continue;
     plaetze.push({x,z,los:zufall()});
@@ -217,13 +224,15 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   }
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
+  const waende=new Set(teile.filter(t=>t.typ<0).map(t=>key(t.x,t.z)));
   function frei(x, z) {
-    if (Math.max(Math.abs(x), Math.abs(z)) > innen + .04) return false;
+    if (Math.max(Math.abs(x), Math.abs(z)) > innen + .11) return false;
     for (let i=Math.floor(x);i<=Math.ceil(x);i++)
       for (let j=Math.floor(z);j<=Math.ceil(z);j++) {
         if (!block.has(key(i,j))) continue;
-        const dx=Math.max(0,Math.abs(x-i)-.53), dz=Math.max(0,Math.abs(z-j)-.53);
-        if (dx*dx+dz*dz < .43*.43) return false;
+        const halb=waende.has(key(i,j)) ? .5 : .43;
+        const dx=Math.max(0,Math.abs(x-i)-halb), dz=Math.max(0,Math.abs(z-j)-halb);
+        if (dx*dx+dz*dz < .38*.38) return false;
       }
     return true;
   }
@@ -490,12 +499,12 @@ function bewegen(feld,p,dx,dz,hilfe=false) {
       const x=Math.round(p.x), z=Math.round(p.z);
       const schritt=Math.max(Math.abs(dx),Math.abs(dz));
       const mitte=d=>Math.sign(d)*Math.min(Math.abs(d),schritt);
-      if(Math.abs(dx)>3*Math.abs(dz) && Math.abs(p.z-z)<.31 &&
+      if(Math.abs(dx)>2*Math.abs(dz) && Math.abs(p.z-z)<.43 &&
           feld.frei(p.x+dx,z) && feld.frei(p.x,p.z+mitte(z-p.z))){
         p.z+=mitte(z-p.z);
         continue;
       }
-      if(Math.abs(dz)>3*Math.abs(dx) && Math.abs(p.x-x)<.31 &&
+      if(Math.abs(dz)>2*Math.abs(dx) && Math.abs(p.x-x)<.43 &&
           feld.frei(x,p.z+dz) && feld.frei(p.x+mitte(x-p.x),p.z)){
         p.x+=mitte(x-p.x);
         continue;

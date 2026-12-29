@@ -1,11 +1,11 @@
 import {reise,architektur,kostuem} from "./viertel.mjs?v=10";
 import {requisit} from "./requisiten.mjs?v=10";
 import {kulisse,panorama,nacht} from "./kulisse.mjs?v=10";
-import { bezirk, bezirke, schild, kueste } from "./werft.mjs?v=8";
+import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
 import { pflaster } from "./landschaft.mjs?v=10";
 import { effekte as baueEffekte } from "./effekte.mjs?v=5";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=11";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=12";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -453,14 +453,17 @@ function freistellen(welt,cam,p,dt,aktiv,ruhig){
   const dist=Math.max(.01,Math.hypot(x,z)), steigung=(cam.position.y-.36)/dist;
   for(const block of welt.userData.bloecke){
     const a=block.x-p.x,b=block.z-p.z;
-    if(block.f===1 && (!aktiv || a*a+b*b>49)) continue;
+    // Niedriger, offener Grundriss. Nur unmittelbar vor der Figur sanft absenken.
+    const basis=block.mauer ? Math.min(1,1.85/block.h) : 1;
+    if(block.f===basis && (!aktiv || a*a+b*b>49)) continue;
     const tiefe=(a*x+b*z)/dist;
     const seite=Math.abs(a*z-b*x)/dist;
-    const trifft=aktiv && tiefe>.35 && tiefe<dist+.7 && seite<(block.h>2? .89+tiefe*.66:.94) &&
-      block.h>.36+Math.max(0,tiefe-.62)*steigung;
-    const ziel=trifft ? Math.min(1,(.18+Math.max(0,tiefe-.68)*steigung)/block.h) : 1;
+    const anteil=aktiv ? Math.max(0,Math.min(1,(1.42-seite)*2,(tiefe-.08)*2.4,(dist+.8-tiefe)*2)) : 0;
+    const frei=Math.min(basis,(.24+Math.max(0,tiefe-.58)*steigung)/block.h);
+    const ziel=basis+(frei-basis)*anteil*anteil*(3-2*anteil);
     if(block.f===ziel) continue;
-    block.f+=(ziel-block.f)*(ruhig.matches || (block.h>2 && ziel<block.f) ? 1 : 1-Math.exp(-dt*(ziel<block.f?32:10)));
+    block.f+=(ziel-block.f)*(ruhig.matches || !block.bereit ? 1 : 1-Math.exp(-dt*18));
+    block.bereit=true;
     if(Math.abs(block.f-ziel)<.003) block.f=ziel;
     for(const {obj,i,original} of block.teile){
       const m=obj.instanceMatrix;
@@ -480,35 +483,18 @@ function ausbau(g,n,a,plan) {
     [0xffbbcf,0x843160,0xfc6295,0xfff5c4],[0x594874,0x252642,0x352c51,0x56ece7]
   ][n];
   const drinnen=(x,z)=>dach.some(([l,t,r,b])=>x>=l&&x<=r&&z>=t&&z<=b);
-  // Die Decken verschwinden beim Wechsel in die Vogelperspektive.
-  for(const [x,z,X,Z] of dach){
-    const ab=g.children.length;
-    box(g,sockel,(x+X)/2,4.72,(z+Z)/2,X-x+1,.12,Z-z+1);
-    for(let i=x+1;i<X;i+=3){
-      box(g,leiste,i,4.59,(z+Z)/2,.22,.14,Z-z);
-      for(let j=z+2;j<Z;j+=4)box(g,licht,i,4.49,j,.17,.07,1.55);
-    }
-    for(let i=ab;i<g.children.length;i++)g.children[i].userData.ufer=4;
-  }
-  // Türsturz mit beleuchteter Schwelle. Erst nach der Wegprüfung setzen.
+  // Offene Türpfosten halten den Blick entlang des Ganges frei.
   const waende=new Set(plan.filter(t=>t.typ===-17||t.typ===-18).map(t=>t.x+","+t.z));
   for(const id of tuer){
     const [x,z]=id.split(",").map(Number);
     if(!drinnen(x,z))continue;
     const quer=waende.has((x-1)+","+z)&&waende.has((x+1)+","+z);
     if(!quer&&!(waende.has(x+","+(z-1))&&waende.has(x+","+(z+1))))continue;
-    const ab=g.children.length, ort={x,z};
-    box(g,putz,x,3.66,z,quer?1:.92,2.02,quer?.92:1);
-    box(g,sockel,x,2.68,z,quer?1.34:1.06,.25,quer?1.06:1.34);
+    const ab=g.children.length, ort={x,z,mauer:true};
     for(const d of [-1,1]){
       const u=x+(quer?d*.49:0),v=z+(quer?0:d*.49);
       box(g,leiste,u,1.29,v,quer?.11:1.05,2.58,quer?1.05:.11);
       box(g,licht,u,2.27,v,quer?.12:1.07,.32,quer?1.07:.12);
-    }
-    if(quer?Math.abs(x)<=2:Math.abs(z)<=2){
-      const i=bezirk(x,z);
-      for(const d of [-1,1])schild(g,reise[n].orte[i],reise[n].farben[4],
-        x+(quer?0:d*.55),3.11,z+(quer?d*.55:0),1.89,.69,quer?d>0?0:pi:d*pi/2);
     }
     for(let i=ab;i<g.children.length;i++)g.children[i].userData.ort=ort;
   }
@@ -524,7 +510,8 @@ function ausbau(g,n,a,plan) {
     platte(putz,h/2,1,h,.92);
     platte(sockel,.47,1,.94);
     platte(leiste,.95,1,.09,1.018);
-    platte(leiste,h-.13,1,.26);
+    // Die Abdeckung liegt über der Wand, damit beide Oberseiten nicht flimmern.
+    platte(leiste,h-.09,1,.26);
     if(!innen && (n===11||n===7)){
       kegel(g,n===7?0xd9fbff:0x9175bf,x,h,z,.97,1+Math.abs(i%3)*.6,.97);
     } else if(n===3||n===5){
@@ -578,7 +565,7 @@ function ausbau(g,n,a,plan) {
     } else if(innen){
       platte(leiste,2.13,.84,1.73,.96);
       platte(sockel,2.13,.74,1.61,.98);
-      platte(i%2?0x4b7993:0xc27067,2.13,.62,1.44,1);
+      platte(i%2?0x4b7993:0xc27067,2.13,.62,1.44,1.012);
       for(const d of [-1,1]){
         const u=x+(quer?0:d*.5),v=z+(quer?d*.5:0);
         ball(g,licht,u,2.39,v,.33,.33,.33);
@@ -787,7 +774,7 @@ function insel(n, platz, haus, menue, radius, plan) {
           for (const k of [-1, 1])
             rund(g, k === 1 ? rot : gold, x + j * 0.29, h + 0.212, z + k * 0.237, 0.219, 0.35, 0.219);
     }
-    const ort={x,z};
+    const ort={x,z,mauer};
     for(let i=ab;i<g.children.length;i++) g.children[i].traverse(o=>{
       if(o.isMesh) o.userData.ort=ort;
     });
@@ -1234,7 +1221,7 @@ export function grafik(canvas) {
       // Die Hand bestimmt die Neigung. Im Sprint öffnet sich der Bildausschnitt.
       hoehe+=(neigung-hoehe)*(ruhig.matches ? 1 : 1-Math.exp(-dt*16));
       vorlauf+=((folgt.boost && !ruhig.matches ? .54 : 0)-vorlauf)*(1-Math.exp(-dt*5));
-      const abstand=(cam.aspect<1 ? 6.05 : 5.7)+vorlauf;
+      const abstand=(cam.aspect<1 ? 6.65 : 6.1)+vorlauf;
       const l=abstand*Math.cos(hoehe);
       cam.position.set(focus.x+x*l, .85+Math.sin(hoehe)*abstand, focus.z+z*l);
       cam.lookAt(focus.x-x*.65,1.16,focus.z-z*.65);
@@ -1264,7 +1251,7 @@ export function grafik(canvas) {
     ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     // Die Kulisse der Kameraseite darf den Blick über die Kaimauer nicht versperren.
     const rand=radius-.55;
-    const verdeckt=[cam.position.z < -rand,cam.position.x < -rand,cam.position.z > rand,cam.position.x > rand,!nah||cam.position.y>4.34];
+    const verdeckt=[cam.position.z < -rand,cam.position.x < -rand,cam.position.z > rand,cam.position.x > rand];
     for (const o of welt.children)
       o.visible = !verdeckt[o.userData.ufer] && ausschnitt.intersectsBox(o.userData.grenzen);
     const aktiv = new Set();
