@@ -1,6 +1,6 @@
 # SEO-Autopilot — Wirkung
 
-Stand 2026-12-28 07:03 UTC · Quelle ShopifyQL (human, 90 T)
+Stand 2026-12-29 08:20 UTC · Quelle ShopifyQL (human, 90 T)
 
 | Datum | Artikel | Phrase | Sitzungen | Warenkörbe | Urteil |
 |---|---|---|---|---|---|
@@ -29,16 +29,16 @@ Stand 2026-12-28 07:03 UTC · Quelle ShopifyQL (human, 90 T)
 | 2026-11-25 | [jumpsuits-fuer-hochzeitsgaeste-elegante-auswahl-tipps](https://luxestyle.ch/blogs/ratgeber/jumpsuits-fuer-hochzeitsgaeste-elegante-auswahl-tipps) | jumpsuits für hochzeitsgäste | 0 | 0 | überarbeiten |
 | 2026-11-26 | [weihnachtsmann-bart-kaufen-ratgeber](https://luxestyle.ch/blogs/ratgeber/weihnachtsmann-bart-kaufen-ratgeber) | weihnachtsmann bart kaufen | 0 | 0 | überarbeiten |
 | 2026-11-30 | [klemmbausteine-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/klemmbausteine-weihnachten-ratgeber) | klemmbausteine weihnachten | 0 | 0 | überarbeiten |
-| 2026-12-01 | [hoodies-kaufen-herren-ratgeber](https://luxestyle.ch/blogs/ratgeber/hoodies-kaufen-herren-ratgeber) | hoodies kaufen herren | 0 | 0 | zu jung (27 T) |
-| 2026-12-08 | [beleuchtung-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/beleuchtung-weihnachten-ratgeber) | beleuchtung weihnachten | 0 | 0 | zu jung (20 T) |
-| 2026-12-15 | [elektronik-kleinteile-ratgeber](https://luxestyle.ch/blogs/ratgeber/elektronik-kleinteile-ratgeber) | elektronik kleinteile | 0 | 0 | zu jung (13 T) |
-| 2026-12-16 | [netzwerk-test-und-wlan-optimieren](https://luxestyle.ch/blogs/ratgeber/netzwerk-test-und-wlan-optimieren) | netzwerk test | 0 | 0 | zu jung (12 T) |
-| 2026-12-18 | [herren-pullover-kaufen-ratgeber](https://luxestyle.ch/blogs/ratgeber/herren-pullover-kaufen-ratgeber) | herren pullover kaufen | 0 | 0 | zu jung (10 T) |
-| 2026-12-19 | [geschenke-fuer-kinder-ratgeber](https://luxestyle.ch/blogs/ratgeber/geschenke-fuer-kinder-ratgeber) | geschenke für kinder | 0 | 0 | zu jung (9 T) |
-| 2026-12-20 | [muetzen-kaufen-damen-ratgeber](https://luxestyle.ch/blogs/ratgeber/muetzen-kaufen-damen-ratgeber) | mützen kaufen damen | 0 | 0 | zu jung (8 T) |
-| 2026-12-21 | [bademode-fuer-mollige-ratgeber](https://luxestyle.ch/blogs/ratgeber/bademode-fuer-mollige-ratgeber) | bademode für mollige | 0 | 0 | zu jung (7 T) |
-| 2026-12-22 | [pc-komponenten-test-ratgeber](https://luxestyle.ch/blogs/ratgeber/pc-komponenten-test-ratgeber) | pc komponenten test | 0 | 0 | zu jung (6 T) |
-| 2026-12-23 | [rucksaecke-fuer-studenten-ratgeber](https://luxestyle.ch/blogs/ratgeber/rucksaecke-fuer-studenten-ratgeber) | rucksäcke für studenten | 0 | 0 | zu jung (5 T) |
-| 2026-12-23 | [hosen-kaufen-damen-ratgeber](https://luxestyle.ch/blogs/ratgeber/hosen-kaufen-damen-ratgeber) | hosen kaufen damen | 0 | 0 | zu jung (5 T) |
-| 2026-12-27 | [blazer-kaufen-damen-ratgeber](https://luxestyle.ch/blogs/ratgeber/blazer-kaufen-damen-ratgeber) | blazer kaufen damen | 0 | 0 | zu jung (1 T) |
-| 2026-12-28 | [fell-kaufen-fuer-jacke-ratgeber](https://luxestyle.ch/blogs/ratgeber/fell-kaufen-fuer-jacke-ratgeber) | fell kaufen für jacke | 0 | 0 | zu jung (0 T) |
+| 2026-12-01 | [hoodies-kaufen-herren-ratgeber](https://luxestyle.ch/blogs/ratgeber/hoodies-kaufen-herren-ratgeber) | hoodies kaufen herren | 0 | 0 | überarbeiten |
+| 2026-12-08 | [beleuchtung-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/beleuchtung-weihnachten-ratgeber) | beleuchtung weihnachten | 0 | 0 | zu jung (21 T) |
+| 2026-12-15 | [elektronik-kleinteile-ratgeber](https://luxestyle.ch/blogs/ratgeber/elektronik-kleinteile-ratgeber) | elektronik kleinteile | 0 | 0 | zu jung (14 T) |
+| 2026-12-16 | [netzwerk-test-und-wlan-optimieren](https://luxestyle.ch/blogs/ratgeber/netzwerk-test-und-wlan-optimieren) | netzwerk test | 0 | 0 | zu jung (13 T) |
+| 2026-12-18 | [herren-pullover-kaufen-ratgeber](https://luxestyle.ch/blogs/ratgeber/herren-pullover-kaufen-ratgeber) | herren pullover kaufen | 0 | 0 | zu jung (11 T) |
+| 2026-12-19 | [geschenke-fuer-kinder-ratgeber](https://luxestyle.ch/blogs/ratgeber/geschenke-fuer-kinder-ratgeber) | geschenke für kinder | 0 | 0 | zu jung (10 T) |
+| 2026-12-20 | [muetzen-kaufen-damen-ratgeber](https://luxestyle.ch/blogs/ratgeber/muetzen-kaufen-damen-ratgeber) | mützen kaufen damen | 0 | 0 | zu jung (9 T) |
+| 2026-12-21 | [bademode-fuer-mollige-ratgeber](https://luxestyle.ch/blogs/ratgeber/bademode-fuer-mollige-ratgeber) | bademode für mollige | 0 | 0 | zu jung (8 T) |
+| 2026-12-22 | [pc-komponenten-test-ratgeber](https://luxestyle.ch/blogs/ratgeber/pc-komponenten-test-ratgeber) | pc komponenten test | 0 | 0 | zu jung (7 T) |
+| 2026-12-23 | [rucksaecke-fuer-studenten-ratgeber](https://luxestyle.ch/blogs/ratgeber/rucksaecke-fuer-studenten-ratgeber) | rucksäcke für studenten | 0 | 0 | zu jung (6 T) |
+| 2026-12-23 | [hosen-kaufen-damen-ratgeber](https://luxestyle.ch/blogs/ratgeber/hosen-kaufen-damen-ratgeber) | hosen kaufen damen | 0 | 0 | zu jung (6 T) |
+| 2026-12-27 | [blazer-kaufen-damen-ratgeber](https://luxestyle.ch/blogs/ratgeber/blazer-kaufen-damen-ratgeber) | blazer kaufen damen | 0 | 0 | zu jung (2 T) |
+| 2026-12-28 | [fell-kaufen-fuer-jacke-ratgeber](https://luxestyle.ch/blogs/ratgeber/fell-kaufen-fuer-jacke-ratgeber) | fell kaufen für jacke | 0 | 0 | zu jung (1 T) |
