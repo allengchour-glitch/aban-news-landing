@@ -23541,3 +23541,33 @@ gid://shopify/Product/15492097409409	koffer	Hydraulik-Messkoffer mit 4 Manometer
 gid://shopify/Product/15492996596097	rock	Stufenrock kariert mit Spitze und Schleifen
 gid://shopify/Product/15493060297089	pullover	Strickpullover für Damen mit Orca-Motiv und Rundhals
 gid://shopify/Product/15493084545409	bluse	Tunikabluse mit Blumenmuster und 3/4-Ärmeln
+gid://shopify/Product/15493443355009	rucksack	Herrenrucksack mit zwei Reissverschlüssen vorne
+gid://shopify/Product/15493499683201	rucksack	Reiserucksack mit Tragegriff oben und an der Seite
+gid://shopify/Product/15493705171329	jacke	Damenstrickjacke mit Kontrastkanten und Taschen
+gid://shopify/Product/15493716672897	anzug	Herren-Trainingsanzug mit Fleecefutter: Kapuzenjacke und Hose
+gid://shopify/Product/15493751177601	kissen	Kopfkissen mit Memory-Schaumflocken im Zweierset
+gid://shopify/Product/15493798232449	bluse	Kurzarmbluse für Damen mit Streifen und Hemdkragen
+gid://shopify/Product/15493807178113	rucksack	Laptoprucksack von 36 auf 48 Liter erweiterbar
+gid://shopify/Product/15493811929473	kleid	Neckholder-Minikleid mit Blumenprint
+gid://shopify/Product/15493827756417	kleid	Kurzes Blusenkleid mit Tüllärmeln und Ballonsaum
+gid://shopify/Product/15493836243329	hose	Cargohose für Herren mit Steckschnallen und Bändern
+gid://shopify/Product/15493838078337	pullover	Damenpullover mit grossem Buchstabenmuster
+gid://shopify/Product/15493847974273	topf	Keramiktopf mit Deckel für den Gasherd, 2 oder 2.8 l
+gid://shopify/Product/15493848170881	becher	Trinkbecher mit Henkel und Trinkhalm, 960 oder 1180 ml
+gid://shopify/Product/15493851840897	buerste	Glättbürste kabellos mit Ladestation und Ionen
+gid://shopify/Product/15493852725633	regal	Duschregal zum Einhängen mit zwei Körben
+gid://shopify/Product/15493852791169	buerste	Warmluftbürste 5-in-1 mit Föhn- und Lockenaufsatz
+gid://shopify/Product/15493857837441	waage	Tonarmwaage für Plattenspieler mit Digitalanzeige
+gid://shopify/Product/15493858689409	rucksack	Motorradrucksack mit Helmfach, auch fürs Velo
+gid://shopify/Product/15493862031745	regal	Makramee-Wandregal mit drei Holzböden, 44 × 140 cm
+gid://shopify/Product/15493863047553	kabel	Ladekabel-Set im Etui mit Adaptern und Handyständer
+gid://shopify/Product/15493870125441	armband	Uhrenarmband mit Gehäuse für Apple Watch Ultra 49 mm
+gid://shopify/Product/15493870387585	rucksack	Wickelrucksack in Lederoptik, 45 × 26.5 × 17 cm
+gid://shopify/Product/15493870682497	kamm	Glättkamm mit LED-Anzeige und sechs Temperaturstufen
+gid://shopify/Product/15493870780801	buerste	Glättbürste kabellos mit Turmalin-Keramik
+gid://shopify/Product/15493871796609	kleid	Langes Trägerkleid in grossen Grössen mit Stufenrock
+gid://shopify/Product/15493871993217	flasche	Thermosflasche 1.5 Liter mit Griff und Tragriemen
+gid://shopify/Product/15493911019905	kissen	Zierkissen in Blau-Weiss mit Pagode oder geometrischem Muster
+gid://shopify/Product/15493915672961	kleid	Partykleid in grossen Grössen mit Schleife am Rücken
+gid://shopify/Product/15493916459393	buerste	Glättbürste 2-in-1 mit Display und 6 Temperaturstufen
+gid://shopify/Product/15493916590465	kleid	Midikleid für Damen mit Blumen und Puffärmeln
