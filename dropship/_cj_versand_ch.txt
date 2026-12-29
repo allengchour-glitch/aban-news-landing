@@ -4096,3 +4096,13 @@ gid://shopify/Product/15448958992769	nicht-versendbar	Velolicht vorne mit Powerb
 gid://shopify/Product/15447870112129	nicht-versendbar	Powerbank mit 66 W und digitaler Akkuanzeige
 gid://shopify/Product/15449125224833	ok	Akku-Munddusche mit durchsichtigem Wassertank
 gid://shopify/Product/15454106780033	ok	Akku-Haarschneider mit Ladestation und Anzeige
+gid://shopify/Product/15454204232065	ok	Automatischer Lockenstab mit Akku und Display
+gid://shopify/Product/15493810389377	ok	Mini-Standmixer mit Akku für Smoothies, 150 W
+gid://shopify/Product/15521228620161	ok	Runder Bodenreinigungsroboter mit Akku
+gid://shopify/Product/16638320148871	ok	Akku-Tischlampe in Laternenform mit Tragebügel
+gid://shopify/Product/16655152480647	ok	Akku-Tischlampe mit durchscheinendem Kegelschirm
+gid://shopify/Product/16801386135943	ok	Munddusche mit zwei Stufen und Batteriebetrieb
+gid://shopify/Product/16603592655239	nicht-versendbar	Akku-Tischlampe mit Plisseeschirm und drei Lichtfarben
+gid://shopify/Product/16742220464519	ok	Akku-Stableuchte mit pulsierendem Licht, 30 cm
+gid://shopify/Product/16745331491207	ok	Akku-Tischlampe mit transparentem Leuchtenkörper
+gid://shopify/Product/16766138876295	ok	Ladebox für AA- und AAA-Lithiumakkus mit Deckel
