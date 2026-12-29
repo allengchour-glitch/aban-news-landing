@@ -1,5 +1,30 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Finanz-Kompass nach der letzten Rate
+
+GEMESSEN am 29.12.2026 mit erfundenen Eingaben. Die öffentliche Vorschau
+verwendete denselben Rechenblock wie der lokale Paketbau. In der App
+verweist Schritt 4 ab Monat 6 nur noch auf Lang. Beim Schneeball zählt
+die dann offene Summe. Eine frei gewordene Rate fliesst bis zur letzten
+Schuld in die Tilgung. Der Rest der letzten Zahlung geht in die Reserve.
+Im Beispiel mit einer Rate über CHF 900 ist die Startreserve in Monat 4
+erreicht, die volle Reserve in Monat 10. Die Vorschau ignoriert eine
+stehen gebliebene Rate ohne Schuld und beginnt im lokalen Kalendermonat.
+
+GEMESSEN in Chromium bei 320, 390 und 1440 Pixeln mit der App aus dem
+Testpaket und der Vorschau. Zuvor bestanden 6 von 33 Proben, danach alle
+33. Eingaben und Druckansicht blieben erhalten. Im Vergleich aller 52
+lokal gebauten ZIPs änderte sich nur die App im Finanz-Kompass.
+Keine echte Zahlung, keine Messung der finanziellen Wirkung.
+
+QUELLE und Wiederanlauf. Bei Abweichungen zuerst `tools/kompass/engine.js`
+und `tools/kompass/kompass.src.html` prüfen. Den Rechenblock der Vorschau
+mit `plan_bauen` aus `automation/build_product_pack.py` abgleichen.
+`python3 -B -m unittest discover -s tools -p 'test_kit_build.py'`
+prüft auch die Anzeigen beider Fassungen. Nach erfolgreicher Gegenprobe
+den bestehenden Paketbau verwenden. Keine Lieferkopie einchecken.
+Bereits gespeicherte Offline-Dateien ändern sich nicht.
+
 ## Shoplink beim Antippen behalten
 
 GEMESSEN am 29.12.2026 in Chromium auf 14 Rechner- und Themenseiten.
@@ -24,7 +49,7 @@ zum Drücken des Links zurückhalten, dann vor dem Loslassen erlauben.
 Bei Ausfall bleibt die Shopkarte erreichbar. Nach Korrektur neu laden
 und ohne Verzögerung auch die Zuordnung zum Kaufziel prüfen.
 
-### Offene Gegenproben im Finanz-Kompass
+### Gegenproben im Finanz-Kompass vor der Korrektur
 
 GEMESSEN am 29.12.2026 mit erfundenen Monatswerten in CHF. In beiden
 Fällen 4000 Einnahmen, 3000 Muss-Ausgaben und keine Ersparnisse.
@@ -37,7 +62,7 @@ Fällen 4000 Einnahmen, 3000 Muss-Ausgaben und keine Ersparnisse.
   nennt Monat 30.
 
 QUELLE `tools/kompass/engine.js` und `tools/kompass/kompass.src.html`.
-Die Reihenfolge und die Dauer der Startreserve sind noch zu korrigieren.
+Die [Korrektur und Nachprüfung](#finanz-kompass-nach-der-letzten-rate) steht oben.
 
 ## Budget-Plan und Notreserve
 

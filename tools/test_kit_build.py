@@ -255,9 +255,9 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
             html, engine = produktbau.plan_bauen(tools, slug)
             self.assertIn(engine, html)
             self.assertIn('/*ENGINE-START*/\n' + engine + '\n/*ENGINE-END*/', (ROOT / seite).read_text())
-            if slug == 'budget-plan':
-                subprocess.run(['node', tools / 'budget/test_anzeige.mjs'], input=html,
-                               text=True, check=True, timeout=15)
+            modul = 'budget' if slug == 'budget-plan' else 'kompass'
+            subprocess.run(['node', tools / modul / 'test_anzeige.mjs'], input=html,
+                           text=True, check=True, timeout=15)
         subprocess.run(['node', tools / 'budget/test_engine.js'], check=True, timeout=15)
         subprocess.run(['node', tools / 'kompass/test_engine.js'], check=True, timeout=15)
 
