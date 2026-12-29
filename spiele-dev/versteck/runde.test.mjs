@@ -131,3 +131,15 @@ test("Bonus fürs Tanzen in Sichtweite und kein mehrfaches Kassieren", () => {
   tick(s, f, new Map(), 0.1);
   assert.equal(p.punkte, 2);
 });
+
+test("Freie Hauptwege mit Spielraum für den Daumen in allen Kartengrößen", () => {
+  for (const n of welten.keys()) for (const radius of [11,14,17]) {
+    const f = karte(n,radius,false,42);
+    for (let i = 1-radius; i <= radius-1; i += .125) {
+      for (const versatz of [-.1,.1]) {
+        assert.ok(f.frei(i,versatz) && f.frei(versatz,i), welten[n][0]+" bei "+i);
+      }
+    }
+    for (const t of f.teile) assert.ok(!f.frei(t.x,t.z));
+  }
+});

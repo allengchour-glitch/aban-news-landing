@@ -177,6 +177,7 @@ footer {
   align-items: end;
 }
 #pad {
+  flex-shrink: 0;
   touch-action: none;
   background: #0d314572;
   box-shadow:
@@ -427,12 +428,8 @@ details select {
 }
 @keyframes alarm { to { opacity:calc(var(--alarm)*.36) } }
 #reiz.suche {
-  background: repeating-linear-gradient(transparent 0 5px,#49fff427 5px 6px);
   box-shadow:inset 0 0 62px #39ffed99;
-  background-size:100% 12px;
-  animation: radar .6s linear infinite;
 }
-@keyframes radar { to { background-position:0 12px } }
 #reiz.schutz { box-shadow:inset 0 0 70px #8064ff99 }
 #reiz.tempo { box-shadow:inset 0 0 52px #ffd649a8 }
 #uhr {
