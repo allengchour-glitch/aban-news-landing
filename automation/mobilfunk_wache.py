@@ -5,7 +5,7 @@ BEFUND (GEMESSEN 28.12.): aktive Smartwatches, Alarmanlagen und ein Tischtelefon
 abgeschaltet (BAKOM 01.12.2025), 3G bei Swisscom und Sunrise auch. Die Hauptfunktion geht hier also nicht. Frei: Ware mit genanntem 4G/LTE/5G, reine Bluetooth-Geräte, Tag `mobilfunk-geprueft`.
 
 REGEL in data/mobilfunk_regel.json, dieselbe sperrt neue Importe (lib/neuware_tore.mjs, mobilfunkTor). Nennt ein Gerät eine SIM-Karte, aber kein Netz, oder ist es eine reine China-Fassung (Menü chinesisch,
-Alipay, Full Netcom ohne andere Sprache): im Bestand «ansehen», im Import gesperrt. Entscheide nach Blick auf Bild und Lieferantentext stehen unter «hand».
+Alipay, Full Netcom ohne andere Sprache): im Bestand «ansehen», im Import gesperrt. Seit 29.12. auch Geräte für Fernsehen über Antenne (DVB-T ist hier seit 2019 abgeschaltet). Entscheide nach Blick auf Bild und Lieferantentext stehen unter «hand».
     python3 automation/mobilfunk_wache.py --selbsttest
     python3 automation/mobilfunk_wache.py                    # Trockenlauf über den Export
     SCHARF=1 CAP=20 python3 automation/mobilfunk_wache.py    # Aufseher täglich: Entwurf + Tag mobilfunk-nicht-live
@@ -27,11 +27,15 @@ REGEL = json.load(open(os.path.join(HIER, "data", "mobilfunk_regel.json"), encod
 NEU, ALT, SIM = (re.compile(REGEL[k]) for k in ("neu", "alt", "sim"))
 NEIN, AUSLAND, GERAET = (re.compile(REGEL[k], re.I) for k in ("frei", "ausland", "geraet"))
 CHINA = re.compile(REGEL["china"])
+TV, TV_FREI = (re.compile(REGEL[k], re.I) for k in ("tv", "tv_frei"))
 
 
 def mobilfunk(titel, text=""):
     """→ ('alt', Fundstelle) nur 2G/3G genannt · ('china', …) reine China-Fassung · ('unbekannt', …) SIM-Karte ohne Netzangabe · ('', '')."""
     t = (titel or "") + " | " + nackt(text)
+    tv = not NEIN.search(titel or "") and TV.search(titel or "")
+    if tv and not TV_FREI.search(t):
+        return "alt", f"TV-Empfang über Antenne ({tv[0]})"
     c = not NEIN.search(titel or "") and GERAET.search(titel or "") and not AUSLAND.search(t) and CHINA.search(t)
     if c:
         return "china", c[0]

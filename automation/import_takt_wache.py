@@ -102,20 +102,25 @@ def grund_lesen():
     return f"Bildfrage: {m.group(1)} ungeprüft angelegt, {m.group(2)} vertagt" if m and int(m.group(2)) > 0 else ""
 
 
+def fragen(jetzt, heute):
+    """Die Zählfragen. Zeitpunkte stehen in einfachen Anführungszeichen: ohne sie liest Shopify nur das Datum (29.12.2026 gemessen: 240 statt 92 in 24 h)."""
+    def z(name, q):
+        return f'{name}:productsCount(query:"{q}",limit:null){{count}}'
+
+    f = "'%Y-%m-%dT%H:%M:%SZ'"
+    teile = [z("r", f"created_at:>={(jetzt - dt.timedelta(hours=24)).strftime(f)}"), z("k", "created_at:>='2099-01-01T00:00:00Z'")]
+    for i in range(1, TAGE + 1):
+        a = heute - dt.timedelta(days=i)
+        teile.append(z(f"t{i}", f"created_at:>={a.strftime(f)} created_at:<{(a + dt.timedelta(days=1)).strftime(f)}"))
+    return teile
+
+
 def messen(jetzt):
     sys.path.insert(0, HIER)
     from kaufwille_zeile import gql
     heute = dt.datetime(jetzt.year, jetzt.month, jetzt.day, tzinfo=UTC)
 
-    def z(name, q):
-        return f'{name}:productsCount(query:"{q}",limit:null){{count}}'
-
-    f = "%Y-%m-%dT%H:%M:%SZ"
-    teile = [z("r", f"created_at:>={(jetzt - dt.timedelta(hours=24)).strftime(f)}"), z("k", "created_at:>=2099-01-01T00:00:00Z")]
-    for i in range(1, TAGE + 1):
-        a = heute - dt.timedelta(days=i)
-        teile.append(z(f"t{i}", f"created_at:>={a.strftime(f)} created_at:<{(a + dt.timedelta(days=1)).strftime(f)}"))
-    d = gql("query{" + " ".join(teile) + "}")
+    d = gql("query{" + " ".join(fragen(jetzt, heute)) + "}")
     wert = lambda n: (d.get(n) or {}).get("count")  # noqa: E731
     return wert("r"), [wert(f"t{i}") for i in range(TAGE, 0, -1)], wert("k")
 
@@ -186,6 +191,11 @@ def selbsttest():
     p("gewollte Ruhe ist kein Alarm", c == 0 and "gewollte Ruhe (Runner-Zahl 0)" in z and "⚠️" not in z)
     p("Grund steht in der Zeile", "Google-Test" in urteil(1, normal, 0, "", "Google-Test")[1])
     p("ohne Grund ein Prüfhinweis", "CJ-Punkte prüfen" in urteil(1, normal, 0)[1])
+    j = dt.datetime(2026, 12, 29, 12, 30, tzinfo=UTC)
+    fr = fragen(j, dt.datetime(2026, 12, 29, tzinfo=UTC))
+    p("29.12.: jeder Zeitpunkt steht in Anführungszeichen", len(fr) == TAGE + 2 and all(re.findall(r"created_at:[<>]=?(.)", x) and set(re.findall(r"created_at:[<>]=?(.)", x)) == {"'"} for x in fr))
+    p("24 Stunden zurück auf die Sekunde", "created_at:>='2026-12-28T12:30:00Z'" in fr[0])
+    p("ganze Tage lückenlos", "created_at:>='2026-12-28T00:00:00Z' created_at:<'2026-12-29T00:00:00Z'" in fr[2])
     tmp = tempfile.mkdtemp(prefix="import_takt_")
     try:
         os.makedirs(os.path.join(tmp, "dropship"))

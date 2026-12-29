@@ -47,9 +47,10 @@ export function figurTor(varianten) {
 let FUNK = null;
 /** → «nur GSM» / «reine China-Fassung (Alipay)» / «SIM-Karte ohne Netzangabe» oder ''. Titel und Text (deutsch und CJ), Gross- und Kleinschreibung zählt («180 GSM» ist Stoff, «3 g» ein Gewicht). */
 export function mobilfunkTor(titel, text) {
-  FUNK ||= (r => ({ neu: new RegExp(r.neu), alt: new RegExp(r.alt), sim: new RegExp(r.sim), frei: new RegExp(r.frei, 'i'), china: new RegExp(r.china), ausland: new RegExp(r.ausland, 'i'), geraet: new RegExp(r.geraet, 'i') }))(JSON.parse(fs.readFileSync(new URL('../data/mobilfunk_regel.json', import.meta.url), 'utf8')));
+  FUNK ||= (r => ({ tv: new RegExp(r.tv, 'i'), tvFrei: new RegExp(r.tv_frei, 'i'), neu: new RegExp(r.neu), alt: new RegExp(r.alt), sim: new RegExp(r.sim), frei: new RegExp(r.frei, 'i'), china: new RegExp(r.china), ausland: new RegExp(r.ausland, 'i'), geraet: new RegExp(r.geraet, 'i') }))(JSON.parse(fs.readFileSync(new URL('../data/mobilfunk_regel.json', import.meta.url), 'utf8')));
   const t = String(titel ?? ''), x = `${t} | ${String(text ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`;
   if (FUNK.frei.test(t)) return '';
+  const tv = t.match(FUNK.tv); if (tv && !FUNK.tvFrei.test(x)) return `nur TV-Empfang über Antenne (${tv[0]})`;
   const c = FUNK.geraet.test(t) && !FUNK.ausland.test(x) && x.match(FUNK.china); if (c) return `reine China-Fassung (${c[0]})`;
   if (FUNK.neu.test(x)) return '';
   const a = x.match(FUNK.alt), s = x.match(FUNK.sim);
