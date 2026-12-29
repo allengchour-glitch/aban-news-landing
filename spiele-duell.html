@@ -217,14 +217,14 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <div id="stimme" hidden><span id="sprachStatus" role="status"></span><div class="row">
 <button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
-<script src="/js/arcade-presence.js?v=18"></script>
+<script src="/js/arcade-presence.js?v=19"></script>
 <script src="/js/arcade.js?v=2812"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=3"></script>
 <script src="/js/arcade-stimme.js?v=1"></script>
 <script src="/js/mp.js?v=duo10"></script>
-<script src="/js/koop-wechsel.js?v=11"></script>
+<script src="/js/koop-wechsel.js?v=12"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -242,6 +242,7 @@ document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.i
 // Katalog für Updates. Neue Reihe mit Titel, Pfad, Bild, Genre, Spielerzahl und Modi ergänzen.
 // Bildnummern verweisen auf assets/spiele/cover-N.webp. Der Pfad ist zugleich der Favoritenschlüssel.
 const games=[
+ ['Kritzelblitz','kritzelblitz','kritzelblitz/cover.svg','Party','1–2','solo online'],
  ['Rift Rush','rift-rush','rift-rush/v1/hero0.webp','Kampf','1–4','solo online vier'],
  ['Tempel der Zwei','tempel-kampagne','tempel-zwei/cover-v1.webp','Koop','1–2','solo online'],
  ['Traumhaus','traumhaus','traumhaus/stadt-v1.webp','Aufbau','1–4','solo online vier'],

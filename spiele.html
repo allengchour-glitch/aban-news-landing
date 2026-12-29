@@ -31,9 +31,9 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=5">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=18"></script>
-<script defer src="/js/arcade-team.js?v=10"></script>
-<script defer src="/js/arcade-hub.js?v=26"></script>
+<script defer src="/js/arcade-presence.js?v=19"></script>
+<script defer src="/js/arcade-team.js?v=11"></script>
+<script defer src="/js/arcade-hub.js?v=27"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
 <script type="module">
 import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=26";
@@ -113,6 +113,18 @@ gruppenliste(document.getElementById("versteckGruppen"));
   </nav>
   <div id="treffer" hidden><span role="status"></span><button id="reset">Alles anzeigen</button></div>
   <main class="library">
+    <article class="spiel breit" data-spiel="kritzelblitz" data-allein>
+      <a class="bild" href="/kritzelblitz.html" tabindex="-1" aria-hidden="true"><img src="/assets/kritzelblitz/cover.svg" alt="" width="720" height="400" fetchpriority="high"></a>
+      <div class="text">
+        <h2>Kritzelblitz</h2>
+        <p class="wer">Online-Koop · Solo raten</p>
+        <p>Ein Wort, ein Stift, 45 Sekunden. Zeichnet und ratet abwechselnd für euren Teamrekord.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/kritzelblitz.html" data-game-name="Kritzelblitz">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
     <article class="spiel breit" data-spiel="versteck" data-vier data-allein>
       <a class="bild" href="/versteck.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/versteck.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>
       <div class="text">
