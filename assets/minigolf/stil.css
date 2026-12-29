@@ -169,8 +169,8 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 #pult #duocup{padding:4px 3px;min-height:32px;font-size:13px;margin:3px 0 6px}
 #auswahl #kurz{min-height:40px}
 @media(max-height:660px){#auswahl #rekord{display:none}}
-#auswahl #insel,#kurse button{background:#05756c;color:#fff5cb;border:1px solid #98ead6;font-weight:850}
-#auswahl #insel{background:linear-gradient(125deg,#03796d,#06615b);min-height:40px}
+#auswahl #reise,#kurse button{background:#05756c;color:#fff5cb;border:1px solid #98ead6;font-weight:850}
+#auswahl #reise{background:linear-gradient(125deg,#03796d,#06615b);min-height:40px}
 #pult{padding:9px 14px 11px;min-height:0}
 #kurse:not([hidden]){display:flex;gap:6px;margin:4px 0}
 #pult #kurse button{min-height:38px;margin:0;width:50%;font-size:14px;padding:3px}
@@ -182,3 +182,17 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 @media(max-height:500px){#pult{padding:5px 8px}#pult #los{font-size:12px}#pult #spin{padding:3px 5px}}
 
 @media(max-width:375px){.aktiv header{gap:4px;left:6px;right:6px}.aktiv header .rund{width:39px;height:41px;min-height:41px}.aktiv #bahn{padding:5px 6px}.aktiv #bahn strong{font-size:13px}.aktiv #bahn small{font-size:10px}}
+.weltwahl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 4px}
+.weltwahl button{position:relative;isolation:isolate;overflow:hidden;padding:49px 8px 10px;margin:0;text-align:left;font-size:16px;background:linear-gradient(170deg,var(--himmel),var(--land) 65%);color:white;text-shadow:0 1px 3px #0007}
+.weltwahl button:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 72% 23%,#fff5ba 0 10px,#ffdc9940 11px,transparent 28px)}
+.weltwahl button:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff9,var(--land) 55%);clip-path:polygon(0 31%,18% 17%,28% 27%,43% 10%,78% 40%,100% 23%,100% 100%,0 100%)}
+.weltwahl small{display:block;font-size:12px;margin-top:5px;color:#fff1c8}
+[data-welt="0"]{--himmel:#8bcded;--land:#244062}
+[data-welt="1"]{--himmel:#ffadbe;--land:#9b3857}
+[data-welt="2"]{--himmel:#947aff;--land:#392778}
+.weltwahl [data-welt="2"]:after{clip-path:polygon(0 17%,10% 17%,10% 39%,20% 39%,20% 6%,31% 6%,31% 27%,48% 27%,48% 13%,57% 13%,57% 43%,81% 43%,81% 27%,100% 27%,100% 100%,0 100%)}
+[data-welt="3"]{--himmel:#ff912d;--land:#84281b}
+[data-welt="4"]{--himmel:#334285;--land:#191733}
+.weltwahl [data-welt="4"]:after{clip-path:ellipse(74% 64% at 30% 90%)}
+[data-welt="5"]{--himmel:#10c4c6;--land:#006453}
+.weltwahl [data-welt="5"]:after{clip-path:ellipse(85% 69% at 81% 93%)}

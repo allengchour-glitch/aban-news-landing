@@ -1,7 +1,8 @@
+import {panorama} from "./panorama.mjs?v=1";
 import {inselwelt} from "./tropen.mjs?v=1";
-import {bewohner,siedlung} from './siedlung.mjs?v=4';
-import {hoehe,schlag,tick} from './physik.mjs?v=4';
-import {farben} from './bild.mjs?v=4';
+import {bewohner,siedlung} from './siedlung.mjs?v=5';
+import {hoehe,schlag,tick} from './physik.mjs?v=5';
+import {farben} from './bild.mjs?v=5';
 const pi=Math.PI;
 export function platz(feld){
  const T=window.THREE;
@@ -42,7 +43,8 @@ export function platz(feld){
  const spieler=bewohner(werkzeug,welt,0,true);
  const {wurzel:figur,rumpf:koerper,kopf,arm}=spieler;
  const kiesel=new T.SphereGeometry(1,9,6);
- const leben=siedlung(werkzeug),insel=inselwelt({...werkzeug,oval:(p,c,...a)=>mesh(p,kiesel,c,...a)},welt);
+ const kulisse={...werkzeug,oval:(p,c,...a)=>mesh(p,kiesel,c,...a)};
+ const leben=siedlung(werkzeug),insel=inselwelt(kulisse,welt),reise=panorama(kulisse,welt);
  const ansichten=['stadt','person','ego'];
  let sicht='stadt';
  const marke=mesh(welt,new T.RingGeometry(.29,.326,48),schirm,0,.023,0);
@@ -214,7 +216,8 @@ export function platz(feld){
   brett.children.forEach(m=>{if(m.isInstancedMesh)m.dispose()});brett.clear();rad.clear();rotor=false;
   neu.splice(0).forEach(g=>g.dispose());
   licht.color.set(b.tropen?['#fff1cd','#fcdfac','#cbeffe','#f3e4ac','#bbd8ff','#ffaa69','#ffe8bd','#ffbc90','#c5adff'][b.nr]:b.cup?['#fff1d3','#dbfbff','#ffd6e7'][b.nr]:'#ffedd1');
-  const farbton=insel.bauen(brett,b);
+  const tropenfarbe=insel.bauen(brett,b);
+  const farbton=reise.bauen(brett,b,licht)||tropenfarbe;
   gruen.color.set(farbton?farbton:b.cup?['#c3ffe2','#ade6ff','#b8cafa'][b.nr]:'#ffffff');
   if(b.cup)gipfelwelt(b.nr);
   boden(b);for(const w of b.rand)bande(...w);
@@ -229,13 +232,13 @@ export function platz(feld){
    }
    if(typ==='wasser'||typ==='sand'){
     const wasser=typ==='wasser';
-    oval(brett,wasser?'#00b7d5':'#edbe74',a,.015,c,r,.024,h);
-    for(let j=0;j<17;j++)oval(brett,wasser?'#b1fffb':'#c48650',a+Math.sin(8*j)*r*.63,.039,c+Math.cos(3*j)*h*.72,wasser?.115:.038,.007,.012);
+    oval(brett,wasser?b.welt===3?'#ff5418':b.welt===4?'#1b092e':'#00b7d5':'#edbe74',a,.015,c,r,.024,h);
+    for(let j=0;j<17;j++)oval(brett,wasser?b.welt===3?'#ffdb5a':b.welt===4?'#c58aff':'#b1fffb':'#c48650',a+Math.sin(8*j)*r*.63,.039,c+Math.cos(3*j)*h*.72,wasser?.115:.038,.007,.012);
    }
    if(typ==='pilz'||typ==='tor'){
     oval(brett,schatten,a-.12,.015,c+.11,r+.12,.013,r+.03);
     const pilz=typ==='pilz';
-    zyl(brett,pilz?rot:'#411a7e',a,pilz?.28:.03,c,r,pilz?.56:.06);
+    zyl(brett,pilz?(['#176887','#bd3a35','#7938ac','#573636','#35699b'][b.welt]||rot):'#411a7e',a,pilz?.28:.03,c,r,pilz?.56:.06);
     for(const y of pilz?[.18,.44]:[.07])mesh(brett,eigen(new T.TorusGeometry(r,.052,7,32)),pilz?weiss:'#ff8bff',a,y,c).rotation.x=pi/2;
     if(pilz)for(let k=0;k<2;k++)box(brett,weiss,a,.565,c,.15,.027,r*1.25).rotation.y=k*pi/2;
    }
@@ -340,7 +343,7 @@ export function platz(feld){
   rad.visible=true;
   schnitt.value=0;
   if(modus==='stadt'){
-   const abstand=Math.max(b.tropen?19.3:18.5,9.42/breite),mitte=b.tropen?.44:1.15;
+   const abstand=Math.max(b.titel?20.5:b.tropen?19.3:18.5,9.42/breite),mitte=b.titel?.92:b.tropen?.44:1.15;
    cam.position.set(0,abstand*.785,abstand*.621+mitte);
    cam.lookAt(0,0,mitte);
   }else if(ego){
@@ -355,14 +358,14 @@ export function platz(feld){
    const winkel=start?0:aim[0],h=(4.25+.85*f-.94*naehe)*weit+sprung*.57;
    const dist=(5.08-1.24*naehe)*weit;
    cam.position.set(cx-Math.sin(winkel)*dist,h+hoehe(b,cx,cz),cz+Math.cos(winkel)*dist);
-   cam.rotation.set((b.tropen?-.449:-.507)-.109*f-.102*naehe,-winkel,0,'YXZ');
+   cam.rotation.set((b.tropen||b.titel?-.449:-.507)-.109*f-.102*naehe,-winkel,0,'YXZ');
    if(!start)schnitt.value=Math.hypot(h,dist)-1.27;
    rad.visible=!rotor||vz>rad.position.z-.46;
    if(rotor&&vz<rad.position.z-.46&&vz>rad.position.z-3.1){
     cam.position.y+=1.9;cam.rotation.x-=.21;
    }
   }
-  leben(t,b);insel.zeit(t);
+  leben(t,b);insel.zeit(t);reise.zeit(t);
   kopf.visible=!ego;
   for(const bein of spieler.schritte)bein.visible=!ego;
   koerper.children.forEach(o=>{if(o!==arm&&o!==kopf)o.visible=!ego});
