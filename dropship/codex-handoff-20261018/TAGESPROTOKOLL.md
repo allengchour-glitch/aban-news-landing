@@ -6144,3 +6144,18 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Lieferant | Auftrag an Claude übergeben. Zehnerset, [Anlage](https://github.com/allengchour-glitch/aban-news-landing/blob/19822eaba5d4eeeb77546794655ad667d8e1114e/dropship/_cj_orders_done.txt#L42) und [Zahlungsprotokoll](https://github.com/allengchour-glitch/aban-news-landing/blob/19822eaba5d4eeeb77546794655ad667d8e1114e/dropship/_cj_autozahlung.tsv#L5-L6) abgeglichen. | Bestehende Automatik hat LX1073 einmal angelegt und USD 25.25 bezahlt. CJ UNSHIPPED. [Abschluss](https://docs.google.com/document/d/1RznmcBKrnIbGcSDt8pPvZdq0T4xXvr6ctUzfqQnXoTE/edit?usp=drivesdk) im Ordner bestätigt, Versand noch offen. |
 
 [LUXESTYLE_R546_20261228_LX1073]
+
+## 29.12.2026
+
+### 08.15 Uhr Zürich · R547 · Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-KAUFWEG und MERCHANT-CH | [Armbanduhr](https://luxestyle.ch/products/business-armbanduhr-mechanisch-wasserdicht-30-666240?variant=68513061306759) 16789755593095 mit fünf Fotos, zwei Varianten und sechs CH-Angeboten verglichen. [SEO-30](https://luxestyle.ch/blogs/ratgeber/geschenke-unter-30-franken-2026) 1002368401793 mit Bild und Links DE/FR geprüft. | Uhr CHF 26.90, «Schwarz» hat ein silberfarbenes Band. Alle Fotos zeigen Zeiger. [Farbwahl und Textentwurf](https://docs.google.com/document/d/1L5TpQEpctOrWmaGH9EVS3_JngNcorlnv6fTQvqTdfmA/edit) bei Claude. SEO-30 unverändert zwei Produktziele und eine Kollektion je Sprache, Ladegerät nur in Kurztexten. R541 nicht erneut zugestellt. |
+| Bio und Altbeitrag | 36 Karten DE/FR, 35 Vorschläge und IG 488837991 mit Video und Formular verglichen. 28 interne Pins mit der Pin-Liste abgeglichen. | 36 Pfade stimmen, 33 gleiche Titel. Becherhalter 15450833617281 auf Platz 20, 55889746755969 schwarz CHF 33.90. Bürohinweis und reales Profilziel bei Muse offen, rueckhol-0907. Brunnen 479574709 mit vollständiger Endung -629200 im Protokoll. |
+| WoopSocial und VORLAUF | Shopify 94368563585, Projekt 210007068004843520, fünf Konten und vier Threads-Objekte geprüft. [84 interne Zeitfenster](https://drive.google.com/open?id=1pzCTpPBxba5PEkzQcwPtfEpDMqKT9uho) mit 93 IDs abgeglichen. Zuordnungsfehler 488873094 offline reproduziert. [Ton- und Sperrbelege](https://docs.google.com/document/d/1DpCZQaaW3F7AV91yGJKKWuWEvlPCJHXnWUlGeXjw4c4/edit) an Claude. | Keine bestätigten WoopSocial-Termine bis 05.01. einschliesslich. Drei Entwürfe. YouTube fehlt. Metricool nicht autorisiert. Zustellung 488838840 offen. Keine eigene Publikation. |
+| Tagesdaten | Kanalwerte und Merchant 22.–28.12., Google und Meta, GSC, TikTok Ads, Klaviyo, DNS und CJ-Zugang geprüft. | Teilfenster. Drei DE-Uhrentitel zusammen 1’568 organische Impressionen und 0 Klicks ohne Länderfilter. Google und Meta pausiert. GSC CH, TikTok Ads, Klaviyo und CJ-EU offen. DNS 4/4 bestätigt. Kaufwache seit R546 beendet, Versand bei Claude. |
+| FOTOTASSE-CH | Zusätzlichen Editor mit R519 verglichen. DE/FR für 325 und 444 ml samt Druckzuordnung und Fehlauswahl offline getestet. | Nur der Schlusskommentar des Theme-Skripts hat sich geändert. Vier Fälle mit je einem Editor und einer korrekten simulierten Übergabe. Kosten und CHF-Kaufmessung offen. |
+| Cascade | Modell 1, Materialeingang, R498, drei Schnitte und sechs Links im [Dreh- und Textentwurf](https://drive.google.com/open?id=1DALdZv7ynNWTt210W9LEnPiSlNizrXVA) geprüft. | A/B/C, Rechte, fertiger Film und Abnahme fehlen. Vier neue Drive-Dateien mit Inhalt oder Prüfsumme und Elternordner bestätigt. Keine eigene Shop-, Anzeigen- oder Social-Änderung. |
+
+[LUXESTYLE_R547_20261229_MORGEN]
