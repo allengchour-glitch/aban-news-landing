@@ -22543,3 +22543,13 @@ gid://shopify/Product/15454603215233	hemd	Weites Langarmhemd für Herren mit Kor
 gid://shopify/Product/15454603641217	uhr	Herrenuhr mit Sichtfenster und nummerierter Lünette
 gid://shopify/Product/15454646403457	hemd	Herrenhemd mit Stehkragen und Knotenknöpfen
 gid://shopify/Product/15454647091585	uhr	Automatische Skelettuhr für Herren mit Gliederband
+gid://shopify/Product/15454766301569	uhr	Automatikuhr für Herren mit offenem Zifferblatt, 5 Farben
+gid://shopify/Product/15454781833601	jacke	Leichte Kimonojacke für Herren mit Paisley-Muster
+gid://shopify/Product/15454852514177	buerste	Glättbürste mit Sprühfunktion und Netzkabel
+gid://shopify/Product/15454894588289	kleid	Trägerkleid für Damen mit Rippenstruktur und V-Ausschnitt
+gid://shopify/Product/15454894850433	weste	Warme Hundeweste mit eingenähtem Geschirr
+gid://shopify/Product/15454915199361	buerste	Elektrische Rundbürste mit Schalter am Griff
+gid://shopify/Product/15454915297665	staubsauger	Stielstaubsauger mit abnehmbarem Handteil
+gid://shopify/Product/15454915887489	buerste	Beheizte Rundbürste mit Display, mit oder ohne Infrarot
+gid://shopify/Product/15454915985793	buerste	Kabellose Glättbürste mit Temperaturwahl
+gid://shopify/Product/15454916116865	flasche	Thermosflasche mit Tragebügel und 580 ml Volumen
