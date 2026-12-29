@@ -236,6 +236,8 @@ export function freunde(kompass){
      if(!p.darf)return antworte({error:'Du schaust zurzeit zu.'})
      if(Date.now()-ab<150||d.id<=(p.letzteArbeit||0))return antworte({error:'Prüfe zuerst den aktuellen Fortschritt.'})
      ab=Date.now();p.letzteArbeit=d.id
+     if(d.m.art==='heim'&&d.m.was==='liefern'&&(!p.ort||p.ort.city!==d.m.city||p.ort.pferd!==d.m.pferd||Date.now()-p.gesehen>10000))
+      return antworte({error:'Dein Pferd ist noch nicht zu sehen. Setze den Ritt im Stall fort.'})
      if(d.m.art==='dienst'&&d.v!==version)return antworte({error:'Die Stadt hat sich verändert. Prüfe die Schicht erneut.'})
      let r
      try{r=spiel.helfen?.(d.m,p.nr,p.heim)}catch{}

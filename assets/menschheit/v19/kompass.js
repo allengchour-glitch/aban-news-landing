@@ -19,6 +19,9 @@ export function pruefeOrt(o){
  if(art!=='karte'){
   if(Number.isFinite(o.a)&&Math.abs(o.a)<=7)ort.a=runde(o.a)
   if(Number.isFinite(o.boden)&&Math.abs(y-o.boden)<3)ort.boden=runde(o.boden)
+  if((art==='ego'||art==='figur')&&Number.isInteger(o.pferd)&&o.pferd>=0&&o.pferd<6&&Number.isInteger(o.hof)&&o.hof>=0&&o.hof<36){
+   ort.pferd=o.pferd;ort.hof=o.hof;ort.galopp=o.galopp===true
+  }
   if(Number.isSafeInteger(o.id)&&o.id>=0&&o.id<1e9){
    ort.id=o.id
    if(Number.isInteger(o.k)&&o.k>=0&&o.k<4)ort.k=o.k
@@ -101,7 +104,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    const {b,pfeil,wer,info}=el
    const o=p.ort,stadt=o&&g.stadtname(o.city)
    const q=stadt&&o.x!=null?g.peilung(o):null
-   const was=stadt?arten[o.art]:'Verbindet …'
+   const was=stadt?o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
    const text=q?was+' · '+meter(q.meter):stadt?o.x==null?was:stadt:was
    const a=anordnung(q,innerWidth,innerHeight,belegt)
    const ziel=!!stadt&&o.x!=null
@@ -159,6 +162,12 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    const nun=Date.now()
    if(nun-p.gesehen<90)return
    const ort=pruefeOrt(d)
+   if(ort?.pferd!=null){
+    const h=spiel()?.state().world.cities[ort.city]?.heime?.find(h=>h.id===p.heim)
+    if(!h||h.nr!==ort.hof||h.pferd!==ort.pferd){
+     delete ort.pferd;delete ort.hof;delete ort.galopp
+    }
+   }
    if(ort){p.ort=ort;p.gesehen=nun}
   },
   empfang(alle){
