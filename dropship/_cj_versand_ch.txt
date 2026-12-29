@@ -4040,3 +4040,4 @@ gid://shopify/Product/16788377338247	ok	Mini-Beamer mit HDMI und USB, 20–80 Zo
 gid://shopify/Product/16788901069191	ok	Smartwatch mit Videoanruf und GPS-Tracking
 gid://shopify/Product/16801433223559	ok	GPS-Sportuhr mit AMOLED-Display · 47 mm
 gid://shopify/Product/16825919242631	nicht-versendbar	Lautsprechersystem mit Subwoofer und Bluetooth aus Holz
+gid://shopify/Product/15447569891713	ok	Flight Controller H743 für FPV-Drohnen mit 2 Gyroskopen
