@@ -236,7 +236,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  if(alt)key=id()
  const haupt=stadtmenue({duo,slot:key,zurueck,fehler,bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}})
  window.abSpiel=Object.assign(Object.create(duo),{
-  haupt,alt,filme:()=>import('../v21/filme.js?v=5db6021188f3'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=aacf7b5221ab':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=bfca5558a1f9'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=aacf7b5221ab':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
