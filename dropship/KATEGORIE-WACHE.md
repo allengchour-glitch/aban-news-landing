@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-29T21:06Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-29T21:45Z
 
-Aktive gescannt: 18 · ohne Kategorie: 18 · heute gesetzt: 1 (SCHARF, CAP 3000) · danach offen: 17 · Fehler: 0
+Aktive gescannt: 17 · ohne Kategorie: 17 · heute gesetzt: 0 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -9,8 +9,4 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 - Büro & Home Office: 14
 - Trend-Produkt: 3
-
-## Beispiele (heute gesetzt)
-
-- spaghettikleid-mit-pailletten-und-stickerei-627700 · Damenmode → Apparel & Accessories > Clothing
 

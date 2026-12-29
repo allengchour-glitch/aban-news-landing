@@ -23896,3 +23896,17 @@ gid://shopify/Product/15453770776961	86->0	Velohelm mit Schirm, Rücklicht per U
 gid://shopify/Product/15453809410433	87->0	Gesichtsreinigungsbürste aus Silikon mit fünf Stufen
 gid://shopify/Product/15453956505985	54->1	Schlüsselbrett aus Holz mit Ablage und 7 Haken
 gid://shopify/Product/15454002872705	66->3	Matcha-Set 8-teilig mit bemalter Schale und Sieb
+gid://shopify/Product/15454014636417	30->2	Verdunkelungsvorhang, tragbar und zuschneidbar
+gid://shopify/Product/15454015095169	21->1	Lostrommel aus Acryl mit Kurbel, 33 × 17,5 × 27 cm
+gid://shopify/Product/15454045897089	9->3	Universeller Fernbediener für DISH 20.1
+gid://shopify/Product/15454048551297	79->0	Velohelm für Erwachsene mit Rücklicht und Schirm
+gid://shopify/Product/15454106517889	96->0	Kopfhautmassage-Bürste mit Vibration
+gid://shopify/Product/15454106780033	74->0	Akku-Haarschneider mit Ladestation und Anzeige
+gid://shopify/Product/15454110777729	33->3	Stoffquadrate aus Baumwolle für Patchwork, 100 Stück
+gid://shopify/Product/15454116446593	30->0	Schminkspiegel mit LED-Licht, aufklappbar mit Schublade
+gid://shopify/Product/15454118019457	8->1	Leder-Clutch mit Handschlaufe, 22.5 × 13 × 5 cm
+gid://shopify/Product/15454132732289	36->0	Damenjeans mit Längsstreifen und Knopfreihen
+gid://shopify/Product/15454201184641	37->0	Stoffmaske aus Baumwolle im 10er-Pack, mit Filterfach
+gid://shopify/Product/15454247387521	29->0	Sportuhr mit Zeigern und beleuchteter Digitalanzeige
+gid://shopify/Product/15454351524225	148->0	Strickjacke für Herren mit Kapuze und Reissverschluss
+gid://shopify/Product/15454414733697	114->0	Herrenuhr mit Sichtfenster und Gliederarmband
