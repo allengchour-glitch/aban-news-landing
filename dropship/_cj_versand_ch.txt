@@ -4136,3 +4136,8 @@ gid://shopify/Product/16649360310663	ok	Lederrucksack mit Magnetknöpfen und Sei
 gid://shopify/Product/15458673656193	ok	Wokpfanne mit Glasdeckel für Induktion und Gas, 32 cm
 gid://shopify/Product/15481080250753	ok	Magnetischer Handy-Kameragriff mit Fernauslöser
 gid://shopify/Product/15458675065217	ok	Stielkasserolle mit Glasdeckel für Induktion und Gas
+gid://shopify/Product/15501076857217	ok	Messerhalter aus Holz mit Magnet zum Hinstellen
+gid://shopify/Product/15523995713921	ok	Dreigeteilte Bratpfanne für Induktion und Gas
+gid://shopify/Product/16822508355975	ok	Magnetisches Legespiel aus Holz mit Vorlagen
+gid://shopify/Product/15458756657537	ok	Magnetischer Selfie-Bildschirm fürs Handy
+gid://shopify/Product/15500437979521	ok	Magnetischer Ladeständer für das iPhone
