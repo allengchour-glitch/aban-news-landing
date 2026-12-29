@@ -435,3 +435,4 @@ CJPK157314131EV	2026-12-29	FREMDMARKE: AIOPESON
 CJLY209797101AZ	2026-12-29	JURY 6.67: Das Kleid ist zwar gross sichtbar, aber das erste Bild zeigt nur die Rückseite auf einer Puppe in einem unaufgeräumten A
 CJLY233788601AZ	2026-12-29	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 CJLY255191201AZ	2026-12-29	schnitt 3: UNGEEIGNET: nur 5.1 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJLY155980701AZ	2026-12-29	schnitt 3: UNGEEIGNET: nur 1.9 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)

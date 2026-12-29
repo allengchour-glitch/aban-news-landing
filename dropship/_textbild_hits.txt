@@ -23356,3 +23356,10 @@ gid://shopify/Product/16615690502535	14->3	Sichtschutzvorhang für Regal und Sch
 gid://shopify/Product/16615701217671	155->0	Malen nach Zahlen – Sonnenblumen-Vase
 gid://shopify/Product/16615795655047	118->0	Einfarbiger Strickschal zum Layering
 gid://shopify/Product/16615803355527	8->0	Schwarzer Gürtel mit Metallschnalle, 3,5 cm breit
+gid://shopify/Product/16615808369031	60->0	Weicher Strickpullover für Herren
+gid://shopify/Product/16615809810823	19->0	Uhrenarmband aus Legierung mit Strass und Quicksand
+gid://shopify/Product/16615811023239	60->1	Weihnachtsdeko mit Zweigen
+gid://shopify/Product/16615811613063	21->0	Gestreiftes Langarmshirt aus Baumwolle
+gid://shopify/Product/16615815512455	43->0	Brosche in Schleifenform, mit Strass besetzt
+gid://shopify/Product/16616501313927	51->0	Wanderrucksack mit Laptopfach, 60 × 36 × 20 cm
+gid://shopify/Product/16616518517127	9->1	Babyschuhe aus Rindsleder – weiche Sohle
