@@ -1043,3 +1043,5 @@
 2026-12-28T20:41:36.907Z	mixkit-new-york-427.mp3	73	mode	cjreel-CJLY214883601AZ	stimme:nein	anteil		ab:B
 2026-12-28T20:44:06.035Z	luxe-epic-anime.wav	2.02	mode	cjreel-CJLY205529713MN	stimme:nein	anteil		ab:A
 2026-12-28T20:56:21.315Z	luxe-epic-glamour.wav	16.44	mode	cjreel-CJLY191058301AZ	stimme:nein	anteil		ab:B
+2026-12-29T00:17:04.000Z	luxe-epic-fantasy.wav	39.18	kinder	bildreel-kinder-strick-sneaker-atmungsaktiv-a29578	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-29T00:18:30.000Z	suno-licht-auf-gold.wav	3.25	beauty	bildreel-99-farben-lidschatten-palette-218304	stimme:nein	anteil	quelle:bild	ab:B
