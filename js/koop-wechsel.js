@@ -13,6 +13,7 @@
     bruecke: ["Wortbrücke", null, null, null, "B"],
     wort: ["Wort des Tages", null, null, null, "W"],
     versteck: ["Versteck dich 3D", null, null, null, "🌴"],
+    kritzelblitz: ["Kritzelblitz", null, null, null, "✏️"],
     minigolf: ["Alpengolf", null, null, null, "⛳"],
     lebenspfad: ["Lebenspfad", null, null, null, "🎲"],
     traumhaus: ["Traumhaus", "hostBtn", "mpCode", "joinBtn", "🏡"],
@@ -82,7 +83,7 @@
     if (Object.hasOwn(duelle, key)) return duelle[key];
     return minis.has(key)
       ? "/minispiele/" + key
-      : ["traumhaus", "lebenspfad", "versteck", "minigolf"].includes(key)
+      : ["traumhaus", "lebenspfad", "versteck", "minigolf", "kritzelblitz"].includes(key)
         ? "/" + key
         : key === "tempel"
           ? "/tempel-kampagne"
@@ -207,6 +208,7 @@
       button:hover,button:focus-visible{background:#26455c;outline:2px solid #7ff3ea}
       #open{padding:5px 9px;border-radius:14px 0 0 14px;font-size:10px;background:#08172de8;color:#96fff1;box-shadow:0 3px 15px #020b244d}
       #open b{display:block;font-size:21px;line-height:1}
+      :host(.stift){top:max(12px,env(safe-area-inset-top,0px))}
       :host(.mini){top:env(safe-area-inset-top,0px)}
       :host(.mini) #open{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:0 0 0 14px;font-size:13px}
       :host(.mini) #open b{font-size:16px}
@@ -459,7 +461,7 @@
             const w = f.contentWindow,
               d = w.document;
             if (
-              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "versteck" && o.key !== "minigolf" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
+              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "versteck" && o.key !== "minigolf" && o.key !== "kritzelblitz" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
               w.location.pathname.replace(/\.html$/, "") !== path(o.key)
             )
               throw Error();
@@ -514,7 +516,7 @@
               // Das Spiel baut seine eigene Verbindung auf. Der Rahmen steuert nur den Wechsel.
             } else if (Object.hasOwn(duelle, o.key)) {
               duell(o, w, s);
-            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "versteck" || o.key === "minigolf") {
+            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "versteck" || o.key === "minigolf" || o.key === "kritzelblitz") {
               if (initial === "spiele-duell" && w.MiniSound?.bus) {
                 w.MiniSound.bus.music = 0;
                 w.MiniSound.bus.mix();
@@ -740,6 +742,7 @@
       o.frame.style.pointerEvents = "auto";
       document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital" || game === "versteck" || game === "minigolf") ? " · Duell" : " · Koop");
       root.classList.toggle("mini", minis.has(game));
+      root.classList.toggle("stift", game==="kritzelblitz");
       tabZeigen();
       dialog.close();
       o.frame.focus();

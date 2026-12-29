@@ -163,7 +163,7 @@
   const normal = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const passt = (text, eingabe) => normal(eingabe).split(" ").every(w => normal(text).includes(w));
   const genre = {
-    versteck:"verstecken prop hunt party 3d versteck dich", minigolf:"minigolf golf sport physik",
+    kritzelblitz:"malen kritzel zeichnen raten party", versteck:"verstecken prop hunt party 3d versteck dich", minigolf:"minigolf golf sport physik",
     rallye:"kart racing auto rennen coast rush", jump:"jump and run platformer hüpfen",
     wacht:"tower defense strategie", tempel:"puzzle rätsel plattform", rift:"kampf fighting",
     lebenspfad:"brettspiel würfel", minis:"minispiele duell", flug:"neon flug fliegen shooter",
@@ -171,7 +171,7 @@
     menschheit:"aufbau stadtbau strategie simulation geschichte steinzeit mittelalter gegenwart"
   };
   const modus = {
-    versteck:"Duell", minigolf:"Duell",
+    kritzelblitz:"Koop", versteck:"Duell", minigolf:"Duell",
     menschheit:"Koop", wacht:"Koop", rallye:"Koop · Duell", jump:"Koop",
     tempel:"Koop", rift:"Duell", lebenspfad:"Koop · Duell", flug:"Koop · Duell", orbital:"Duell",
     survivor:"Koop", traumhaus:"Koop", minis:"Duell", wort:"Duell", bruecke:"Duell",
@@ -772,7 +772,7 @@
     else male();
   }
   const wunsch = new URLSearchParams(location.search).get("einladen");
-  if (["minigolf","versteck"].includes(wunsch)) {
+  if (["minigolf","versteck","kritzelblitz"].includes(wunsch)) {
     const oeffne = () => zusammen(wunsch);
     if (an.open) an.addEventListener("close", oeffne, {once:true});
     else oeffne();
