@@ -101,5 +101,6 @@ export function architektur(n,r) {
 // Spieler und Computergegner verwenden die gleiche Farbvariante wie das Vorbild.
 export function kostuem({x,z,typ}){
   const id=-20-typ;
+  if(id>=6)return 200+3*id;
   return 200+3*id+(Math.abs(x*7+z*5)+id)%3;
 }

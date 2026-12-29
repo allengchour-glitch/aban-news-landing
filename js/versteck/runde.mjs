@@ -1,4 +1,4 @@
-import { lage,architektur } from "./viertel.mjs?v=10";
+import { lage,architektur } from "./viertel.mjs?v=13";
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
 export const hafen = 12;
 export const welten = [
@@ -108,6 +108,14 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     }
   }
   const arten = welten[n][5];
+  // Empfang im Nordosten, Teesalon gegenüber, Gepäck rechts am Eingang.
+  const lobby=n===4 && !platz ? new Map([
+    ["1,-3",-29],["2,-3",-30],["3,-4",-21],["3,-1",-28],
+    ["-3,-4",-27],["-2,-3",-25],["-1,-3",-26],["-3,-1",-28],
+    ["2,2",-20],["2,3",-20],["3,4",-24],
+    ["-2,2",-25],["-1,3",-26],["-3,4",-23],
+  ]) : null;
+  const empfang=(x,z)=>lobby && Math.abs(x)<4 && Math.abs(z)<5;
   const bau=!platz && n!==hafen && architektur(n,a);
   // Vor und hinter den Durchgängen Platz zum Einlenken lassen.
   const durchgang=new Set();
@@ -134,6 +142,10 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
       if (!platz) {
         const id=x+","+z;
         if(!x || !z) continue;
+        if(empfang(x,z)){
+          if(lobby.has(id)) add(x,z,lobby.get(id));
+          continue;
+        }
         const typ=bau.wand.get(id) || (!durchgang.has(key(x,z)) && lage(n,x,z,innen,arten));
         if(typ) add(x,z,typ);
         continue;
@@ -202,11 +214,13 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   const ring=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
   const plaetze=[];
   for(let x=-innen+1;x<innen;x++) for(let z=-innen+1;z<innen;z++){
-    if(durchgang.has(key(x,z))) continue;
+    if(empfang(x,z)||durchgang.has(key(x,z))) continue;
+    if(n===hafen && Math.min(Math.abs(x),Math.abs(z))===1 && Math.max(Math.abs(x),Math.abs(z))<=5) continue;
     if(!x || !z || x*x+z*z<13 || block.has(key(x,z)) || (!(x%3)&&!(z%3))) continue;
     if(n===hafen ? !(x%6)||!(z%6)||Math.abs(x)===Math.abs(z) : !(x%3)||!(z%3)) continue;
     plaetze.push({x,z,los:zufall()});
   }
+  const nischen=[];
   let gesetzt=0;
   for(const {x,z} of plaetze.sort((a,b)=>a.los-b.los)){
     if(gesetzt>=Math.round(a*a*(n===hafen ? .31 : .18))) break;
@@ -220,11 +234,29 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
       if(nachbar)typ=nachbar.typ;
     }
     add(x,z,typ);
+    nischen.push(teile.at(-1));
     gesetzt++;
+  }
+  // Bestehende Stellplätze nutzen. Jede neue Tarnung hat zwei Vorbilder.
+  if(!platz){
+    // Passende Nachbarn, etwa Truhen am Check-in und Pilze am Holzstoß.
+    const partner=[
+      [-24,-22,-20],[-22,-20,-25],[-20,-23,-24],[-21,-20,-24],
+      [-25,-21,-23],[-23,-25,-21],[-22,-21,-24],[-21,-24,-20],
+      [-25,-21,-20],[-21,-22,-25],[-20,-22,-24],[-23,-25,-24],[-8,-11,-10]
+    ][n];
+    for(let i=0;i<6 && nischen.length;i++){
+      const ziele=teile.filter(t=>t.typ===partner[i%3]);
+      const wert=t=>Math.min(50,...ziele.map(o=>(t.x-o.x)**2+(t.z-o.z)**2))+
+        .045*(t.x*t.x+t.z*t.z)+(i>=3 && t.x>0 ? 5 : 0);
+      let beste=0,dist=Infinity;
+      nischen.forEach((t,j)=>{const d=wert(t);if(d<dist){beste=j;dist=d}});
+      nischen.splice(beste,1)[0].typ=-26-i%3;
+    }
   }
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
-  const waende=new Set(teile.filter(t=>t.typ<0).map(t=>key(t.x,t.z)));
+  const waende=new Set(teile.filter(t=>t.typ<0 && t.typ>-26).map(t=>key(t.x,t.z)));
   function frei(x, z) {
     if (Math.max(Math.abs(x), Math.abs(z)) > innen + .11) return false;
     for (let i=Math.floor(x);i<=Math.ceil(x);i++)

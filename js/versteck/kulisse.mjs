@@ -253,10 +253,13 @@ export function wege(g,n,r,teile) {
       g.strokeStyle="#fff8dfce";g.lineWidth=.078;
       g.beginPath();g.moveTo(-.25,-j);g.lineTo(0,-j-.26);g.lineTo(.25,-j);g.stroke();
     }
-    g.fillStyle=f[3];g.fillRect(-1.22,-3.46,2.44,.94);
-    g.fillStyle=c;g.fillRect(-1.22,-3.46,.13,.94);
-    g.translate(0,-2.79);g.scale(.008,.008);g.fillStyle="#fff6dd";g.font="900 65px sans-serif";g.textAlign="center";
-    g.fillText(reise[n].orte[i],0,0,240);g.restore();
+    // Schmale Kompassspitzen bleiben auch zwischen zwei Türpfosten lesbar.
+    g.translate(0,-2.18);
+    g.fillStyle=f[3];
+    g.beginPath();g.moveTo(0,-.47);g.lineTo(.35,.28);g.lineTo(0,.14);g.lineTo(-.35,.28);g.closePath();
+    g.fill();g.strokeStyle="#ffedc5";g.lineWidth=.044;g.stroke();
+    g.fillStyle=c;g.beginPath();g.moveTo(0,-.38);g.lineTo(.29,.22);g.lineTo(0,.08);g.fill();
+    g.restore();
   }
   for(const r of [1.32,1.5]){
     g.strokeStyle=f[3]+"a0";g.lineWidth=.075;g.beginPath();g.arc(0,0,r,0,pi*2);g.stroke();
