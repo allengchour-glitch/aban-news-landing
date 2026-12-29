@@ -68749,3 +68749,8 @@ neonlicht-mit-einhorn-motiv-und-tischsockel-878e04	hg-13	Beleuchtung	2026-12-29T
 steppjacke-mit-kapuze-und-seitentaschen-608300	aa-1	Damenmode	2026-12-29T12:16Z
 steppjacke-mit-kapuze-und-reissverschluss-627100	aa-1	Damenmode	2026-12-29T12:16Z
 steppjacke-mit-gurtel-und-kragen-620400	aa-1	Damenmode	2026-12-29T12:16Z
+langarmliges-sweatshirt-mit-rundhalsausschnitt-609000	aa-1	Herrenmode	2026-12-29T15:36Z
+lange-steppjacke-mit-kapuze-und-knopfleiste-621200	aa-1	Damenmode	2026-12-29T15:36Z
+knilange-steppjacke-mit-stehkragen-620800	aa-1	Damenmode	2026-12-29T15:36Z
+langer-steppmantel-mit-kapuze-und-reissverschl-612400	aa-1	Damenmode	2026-12-29T15:36Z
+gestickte-kinderschuhe-mit-schnurung-652000	aa-8	Kinderschuhe	2026-12-29T15:36Z

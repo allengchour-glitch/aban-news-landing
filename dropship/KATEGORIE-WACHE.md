@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-29T12:16Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-29T15:36Z
 
-Aktive gescannt: 21 · ohne Kategorie: 21 · heute gesetzt: 4 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
+Aktive gescannt: 22 · ohne Kategorie: 22 · heute gesetzt: 5 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,8 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- neonlicht-mit-einhorn-motiv-und-tischsockel-878e04 · Beleuchtung → Home & Garden > Lighting
-- steppjacke-mit-kapuze-und-seitentaschen-608300 · Damenmode → Apparel & Accessories > Clothing
-- steppjacke-mit-kapuze-und-reissverschluss-627100 · Damenmode → Apparel & Accessories > Clothing
-- steppjacke-mit-gurtel-und-kragen-620400 · Damenmode → Apparel & Accessories > Clothing
+- langarmliges-sweatshirt-mit-rundhalsausschnitt-609000 · Herrenmode → Apparel & Accessories > Clothing
+- lange-steppjacke-mit-kapuze-und-knopfleiste-621200 · Damenmode → Apparel & Accessories > Clothing
+- knilange-steppjacke-mit-stehkragen-620800 · Damenmode → Apparel & Accessories > Clothing
+- langer-steppmantel-mit-kapuze-und-reissverschl-612400 · Damenmode → Apparel & Accessories > Clothing
+- gestickte-kinderschuhe-mit-schnurung-652000 · Kinderschuhe → Apparel & Accessories > Shoes
 
