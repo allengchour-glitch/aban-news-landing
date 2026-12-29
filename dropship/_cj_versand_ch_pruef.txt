@@ -25691,3 +25691,12 @@ faltbarer-katzenliegesessel-748736	1652224867560857600	11	186.54	ok	landeseite
 abnehmbares-und-waschbares-haustierbett-12b0de	909F7CA4-C267-4236-A2AD-8E06B23AB5E4	11	34.29	ok	landeseite
 holz-kosmetiktuchbox-im-modernen-minimalistisc-606200	2604170406311606700	16	20.04	ok	landeseite
 multifunktionaler-katzenbaum-mit-kratzstange-433792	1643796844394319872	16	22.10	ok	landeseite
+pluschtier-mit-sound-fur-hunde-butter-croissan-393792	1693148727260753920	16	5.02	ok	landeseite
+kratzbaum-mit-tauchturm-327296	1643557700074213376	9	87.76	ok	landeseite
+herren-baumwollweste-mit-kapuze-ubergrossen-636800	2606280606331633300	16	15.12	ok	landeseite
+freizeit-hemdjacke-im-revers-stil-fur-herren-600100	2606271547081600800	16	11.50	ok	landeseite
+korb-aus-baumwollseil-mit-buchstaben-stickerei-602800	2604160729241603400	16	11.16	ok	landeseite
+kabel-und-kopfhorer-organizer-637800	2604150836281638300	16	5.96	ok	landeseite
+katzenbaum-mit-kratzbrett-und-liegeflache-290880	1621763159570788352	11	74.11	ok	landeseite
+retro-schmuck-aufbewahrungsbox-639800	2604150746071630400	16	6.93	ok	landeseite
+induktives-velo-rucklicht-59a184	2FC63B0B-302B-40E6-AEE3-0FDFE5314E4E	7	7.13	ok	landeseite
