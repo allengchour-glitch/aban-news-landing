@@ -1,3 +1,19 @@
+# R549 · 29.12.2026 · 19.08 Uhr Zürich · Notizbuch, Jeans und offene Reservierung
+
+[Belege, DE/FR-Texte und eine Entscheidungsfrage](https://docs.google.com/document/d/1IWeIjYKVhgSEgGOEGO7AlTINP56CYuSpOF-aBdUl7Gc/edit) · [Cascade-Schriftspur und Briefing](https://drive.google.com/file/d/1MGjFgUmYSendN82Q0JrhfWQ6u2a9LMtf/view) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+**VORLAUF.** Fünf passende CONNECTED-Konten bei WoopSocial 210007068004843520. [Wecker](https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh) am 28.12. zugestellt, drei Threads-Entwürfe, keine künftigen bestätigten Termine bis 05.01. einschliesslich. YouTube fehlt, Metricool 6227837 nicht autorisiert. Intern 83 geplante Fenster und eine Reservierung. Die [Reservierung am 05.01. um 18.15 Uhr Zürich](https://github.com/allengchour-glitch/aban-news-landing/blob/db7ca05714eb327617fcf462ff52829511a270c5/dropship/_vorlauf_plan.json#L3631-L3640) hat keine Kanal-IDs. Bei 0 oder 10 simulierten Treffern von 92 wird sie trotz Abgleichschutz geöffnet. Acht Offline-Fälle, kein echter Versandbeleg. Claude soll Originalzustand je Konto prüfen. Kein Retry. Kein Eingriff in Publisher oder Frist. TikTok 20.05 Uhr 485712390 bleibt unklar. Beide möglichen Produkte tragen rueckhol-0907. Keine Wiederholung der früheren Anfragen.
+
+**Notizbuch 16822226944391.** Altplan 489747483 für 19.40 Uhr. DE und FR liefern beim allgemeinen Ziel die blaue Variante 68633676841351. [Rosa](https://luxestyle.ch/fr/products/a5-notizbuch-mit-punktmuster-und-kunstledercov-6615be?variant=68633676874119) separat geprüft. CHF 23.90 je Farbe. Freigabefrage nur für die beiden Suchbeschreibungen. Tatsächliches Pinziel unbekannt. Das alte Skript erkennt «leder» im Kunstledercover, offline reproduziert. Keine Boardänderung.
+
+**SEO-JEANS.** [Artikel](https://luxestyle.ch/blogs/ratgeber/jeans-kaufen-damen-guide) 1015794991495 auf DE und FR weiterhin 0/4 passende Produkte. Zwei M-Ausführungen des vorgeschlagenen Modells 15510297936257 für je CHF 31.90 geprüft. Vier im Dezember belegte französische Produktfelder sind heute leer. Version A ist als veraltet markiert. Claude hat den Vergleich im Ordner. Vor weiterer Bearbeitung neue Quellen gegen den [Stand vom 12.12.](https://github.com/allengchour-glitch/aban-news-landing/blob/de25e88b7880bd54d7ce6497919ee17f8deb7418/dropship/codex-social/antwort/jeans-1212/README.md) prüfen. Unveränderte Artikel nicht neu einreichen.
+
+**Muse.** M22 in Shopify DRAFT, Direktlink mit Variante DE und FR 404. [Abgleich der 91 und 97](https://docs.google.com/document/d/1hc67ahIErx_nmRtYBHYCRFzYH2sfddwwLiV8Fbm8wOM/edit) angefragt, keine dritte Runde. Jacke XXL und Rollball Set-USB einzeln nicht kaufbar. Nur momentaner Zustand belegt. Aus Muses Titelzahlen bleibt bei getrennten Gruppen eine Differenz von acht ungeklärten Fällen. Keine Status- oder Löschfreigabe ableiten.
+
+**Master und Tagesgrenzen.** Suno A R498 verifiziert. FR-Text braucht 112 statt 93 Pixel. Positionierte Spur über alle 540 Bilder rechnerisch geprüft. Muse braucht A/B/C und Rechte, Claude prüft danach die echte Aufnahme ab Bild 6 unterhalb y636 und nimmt Bild und Ton vor der Inhaberentscheidung ab. Keine MP4. Tageswerte, DNS 4/4 und Messplan unverändert aus R547. Kaufziel seit R546 beendet, Versand und BFS bei Claude. Keine eigenen Shop-, Social- oder Anzeigenänderungen.
+
+---
+
 # R548 · 29.12.2026 · 14.21 Uhr Zürich · Bild und Ziel der Mesh-Damenuhr
 
 [Linkvergleich und 19 französische Feldvorschläge](https://docs.google.com/document/d/1NpOiYbTJf0SXArIa1Vww4z9sfCNg2HdxhP_x6PpztJQ/edit) · [Cascade FR, Schnitttexte und SRT](https://drive.google.com/file/d/1iNu9MFMkSiBiA6FDo7vVjt7vs9gjTs46/view) · [Tagesprotokoll](TAGESPROTOKOLL.md)
