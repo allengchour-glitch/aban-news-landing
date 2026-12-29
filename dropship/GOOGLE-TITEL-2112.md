@@ -155,6 +155,7 @@ Regeln der 20'715 offenen: «Zusatz weg» 20'567, «aus Produkttitel (Kern gekü
   Klicks noch nicht; Feiertage, darum kein Urteil.
 - **Rückfall 465:** alle 465 aus `texte_von_hand.py` (ChatGPT-Lieferungen 2–5). Dort stand « | LuxeStyle CH» fest im Code. Jetzt dieselbe Weiche wie bei den Importern
   (`seo_titel_grenze.MARKE`), ebenso `kissen_fuellung_wache.py`; Rücklesen kennt den null-Fall (Suchtitel = Produkttitel).
+  Repariert und live zurückgelesen 09:32 UTC: 465 von 465 ohne Zusatz. `frei.txt`: `impressionen=ja` (62 Artikel mit Google-Einblendungen laufen ab dem nächsten Lauf mit).
 - **Tempo:** Der Lauf wartete täglich auf den Shop-Autopiloten, obwohl der seit dem 21.12. 17:55 keinen Zusatz mehr setzt; die Sperre entfällt, solange die Marke auf main steht.
   Tageszähler und «letzter Nachlauf» kommen jetzt aus dem Ledger (`stand.json` stand seit dem 22.12. still, weil Neustarts den Lauf vor dem Schlussschreiben beendeten).
 - **Offen:** FR/IT-Angebote tragen im Titel weiter «| LuxeStyle» (Übersetzung von meta_title, §8 Punkt 5).

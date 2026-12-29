@@ -1,6 +1,6 @@
 # Freigabe für automation/google_titel_2112.py (SCHARF). Datei löschen = Stopp. Ohne gültiges bis= schreibt das Werkzeug nichts.
 # Welle 2 (23.12.2026): Prüfung 24–48 h nach Welle 1 bestanden (GOOGLE-TITEL-2112.md §7a). deckel je Lauf-Tag.
-# Ab 28.12. impressionen=ja nur, wenn die Grenzwerte weiter halten.
+# 29.12.2026: 7-Tage-Messung bestanden (§7b), Artikel mit Google-Einblendungen sind freigegeben.
 bis=2027-01-31
 deckel=3000
-impressionen=nein
+impressionen=ja

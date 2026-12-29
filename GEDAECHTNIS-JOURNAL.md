@@ -7,6 +7,17 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 29.12.2026 🔁 Ein Werkzeug räumt auf, das andere schreibt es wieder hin · 7-Tage-Messung der Google-Titel
+
+**Messung (Plan §7, Bericht `dropship/GOOGLE-TITEL-2112.md` §7b):** Merchant hält (Richtlinien-Fälle 15 wie am 23.12., «Title under review» 0, Stichprobe 6/6 ohne Shop-Zusatz, Versand 4.90/gratis ab 50). Unbezahlte Einblendungen KW 14.12. 574 → KW 21.12. 1'485 (4 Klicks), am 28.12. allein 720. Feiertage, nur Richtung.
+- **Rückfall 465, alle hausgemacht:** `texte_von_hand.py` hängte an jeden Suchtitel fest « | LuxeStyle CH», also trugen die Artikel der ChatGPT-Lieferungen 2–5 ihn wieder. Am 28.12. hatte ich dort nur die doppelte Marke behoben und nicht gefragt, ob sie überhaupt dorthin gehört. Jetzt gilt dieselbe Weiche wie im Import (`seo_titel_grenze.MARKE`), auch in `kissen_fuellung_wache.py`.
+- **Regel:** Wer einen Wert ausbaut (Zusatz, Floskel, Tag), sucht alle Schreiber dieses Feldes: `grep` nach dem alten Text in `automation/`, nicht nur im Importer. Der Wächter hatte recht, sein Text («Autopilot füllt») nannte aber den falschen Täter.
+- **Null-Fall:** Suchtitel = Produkttitel speichert Shopify als null; das Rücklesen vergleicht darum «Suchtitel oder Produkttitel».
+- **Tempo:** Der tägliche Lauf wartete auf den Shop-Autopiloten, der seit dem 21.12. gar keinen Zusatz mehr setzt. Sperre fällt weg, solange die Marke auf main steht; Tageszähler und letzter Nachlauf kommen aus dem Ledger (`stand.json` blieb seit dem 22.12. stehen, weil Neustarts den Lauf vor dem Schlussschreiben beenden).
+- **Offen:** FR/IT-Titel bei Google tragen noch «| LuxeStyle» (Übersetzungen von meta_title).
+- **Stand 09:32 UTC:** 465 von 465 live ohne Zusatz zurückgelesen, `impressionen=ja` gesetzt, der Tageslauf geht mit Neuem weiter (heute bis 3'000).
+- Mails: Agentur-Werbung (Zoho) und fünf Hinweise (Gmail: Auszahlung, Pinterest, DSers-Abo, #1073, Ahrefs abannews) abgelegt. HubSpot schliesst das unbenutzte Gratis-Konto «Aban» heute, falls niemand sich anmeldet; der Shop nutzt es nicht.
+
 ## 29.12.2026 🧶 «Daunenjacke» ohne Daunen, «Baumwollmantel» ohne Baumwolle · 📏 «Länge 40 cm» · 📦 neue Artikel täglich zu ChatGPT
 
 **Anlass:** Runde 08:25 UTC, 77 neue CJ-Artikel seit dem Export vom 28.12. Die Gratis-Text-KI schrieb «Kurzärmiger Wollmantel» über eine langärmlige Kunstfelljacke, «Acryl-Latzchen-Jacke» über eine Steppjacke, «Fellkragen» stand noch in drei Titeln (vor dem Pelz-Tor angelegt).
@@ -26032,3 +26043,6 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 - 2026-12-28 · 🧺 **`TITLE CONTAINS` kennt keine Wortgrenze (16 Kategorien mit fremder Ware); Warengruppe aus dem Titel in beide Richtungen; Textläufe fassen Linkadressen nie an.** Journal 28.12. 🧺
 
 - 2026-12-28 · 🛑 **Import stand 4 Tage (10–25 statt ~750 Produkte am Tag): Google-Bildprüfung ohne Guthaben, auch der Gratis-Schlüssel (gleiches Zahlungskonto) → Groq-Ersatz ~85 am Tag, Ampel «IMPORT-TAKT» (`import_takt_wache.py`); jede Notbremse braucht eine Zeile «heute X statt Y», jede Mutationsprobe eine unveränderte Kopie, die grün ist.** Journal 28.12. 🛑
+
+## 📚 Index-Archiv: Einzeile vom 28.12.2026 (👜 Markenkopien), aus CLAUDE.md verschoben 29.12.2026 (Platz für 🔁, Index > 70 KB; Verschiebe-Liste: + 👜 28.12.)
+- 2026-12-28 · 👜 **Markenkopien: Name, Logo, Monogramm oder Etikett AUF der Ware = raus, Ähnlichkeit ohne Zeichen = bleibt; 37 von 2'494 gedraftet, Import-Bildfrage kennt jetzt Luxusmuster.** Journal 28.12. 👜

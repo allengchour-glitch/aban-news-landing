@@ -462,6 +462,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-29 · 🔁 **Suchtitel tragen KEINEN Shop-Zusatz, egal welches Werkzeug schreibt (`seo_titel_grenze.MARKE`): 465 bereinigte Titel hatten ihn nach den ChatGPT-Lieferungen wieder.** Journal 29.12. 🔁
 - 2026-12-29 · 🧶 **«Daunenjacke»/«Baumwollmantel» aus 棉服 oder «down cotton» ist Kunstfaser-Watte (`lib/fuellung.mjs`); Wort-Verbote gelten auch für die AUSWAHL; neue Artikel gehen täglich als Paket an ChatGPT (`codex_neuware.py`).** Journal 29.12. 🧶
 - 2026-12-29 · 🛍️ **DSers-Artikel (AliExpress, Betreiber hat DSers abonniert): Bestellung nur von Hand in DSers; `dsers_pflege.py` stündlich, Handpflege nach `dropship/dsers/LIESMICH.md`. «Pelzkragen» = echter Pelz → `lib/pelz.mjs` schreibt «Kunstfell».** Journal 29.12. 🛍️
 - 2026-12-29 · 📦 **Ohne Auswahl zählt, was CJ schickt: Führt CJ nur EINE Ausführung, gehört ihr Bild nach vorn und ihre Farbe in den Text (25 von 66 zeigten eine Farbe, die niemand liefert); `geliefert.py` misst, `lib/eine_ausfuehrung.mjs` im Import.** Journal 29.12. 📦
@@ -471,7 +472,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-28 · 🐕 **Hier verboten: Würge-/Stachelhalsband, Katzen-Laser, UV-Nagelgel, Gaskocher, IPL-Haarentfernung (`verkaufsverbot_wache.py`), Geräte nur für 110 V (`netzspannung_wache.py`); CJs chinesischer Name (`productName`) verrät die Klasse; ohne Auswahl bestimmt das HAUPTBILD, was geliefert wird; `\b` kennt in JS keine Umlaute.** Journal 28.12. 🐕
 - 2026-12-28 · 🍽️ **Kunststoffgeschirr mit Bambus/Weizenstroh ist hier verboten (`fuellstoff_wache.py`), 2G/3G-Geräte funktionieren hier nicht (`mobilfunk_wache.py`); Figuren und fremde Tasten stecken im Namen der AUSFÜHRUNG; Titel immer gegen den englischen CJ-Namen lesen («Draw Box» = Lostrommel).** Journal 28.12. 🍽️
 - 2026-12-28 · 📏 **Auswahlwerte vom Artikel her denken («32 g» = 32 GB; Passform und Kapazität nie nummerieren): `einheiten_wache.py` täglich; meldet die Ampel «AUSWAHL-LAUF» übersprungene Artikel, übersetzt die Sitzung selbst (`dropship/auswahl-etiketten-2812/LIESMICH.md`).** Journal 28.12. 📏
-- 2026-12-28 · 👜 **Markenkopien: Name, Logo, Monogramm oder Etikett AUF der Ware = raus, Ähnlichkeit ohne Zeichen = bleibt; 37 von 2'494 gedraftet, Import-Bildfrage kennt jetzt Luxusmuster.** Journal 28.12. 👜
 
 - 2026-10-06 · ⛔ **Betreiber «1 nein 2 nein»: KEINE Creator-Anfragen, KEINE eigenen Gesichts-/Handyvideos — nicht erneut vorschlagen; Reichweite nur automatisch.** → Journal 06.10. 19:40
 
