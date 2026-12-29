@@ -240,7 +240,7 @@ export function freunde(kompass){
       return antworte({error:'Dein Pferd ist noch nicht zu sehen. Setze den Ritt im Stall fort.'})
      if(d.m.art==='dienst'&&d.v!==version)return antworte({error:'Die Stadt hat sich verändert. Prüfe die Schicht erneut.'})
      let r
-     try{r=spiel.helfen?.(d.m,p.nr,p.heim)}catch{}
+     try{r=spiel.helfen?.(d.m,p.nr,p.heim,Date.now()-p.gesehen<5000?p.ort:null)}catch{}
      if(!r||r.error)return antworte({error:r?.error||'Der Auftrag ist gerade nicht möglich.'})
      antworte(r,version+1);publish();return
     }
