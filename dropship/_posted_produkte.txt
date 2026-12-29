@@ -1870,3 +1870,6 @@ pid:16828927639943
 slug:aufbewahrungstasche-fur-handarbeitszubehor-2b81e7
 pid:16853763522951
 slug:kurzgewandte-daunenjacke-fur-winter
+slug:cjreel-cjly190925401az
+pid:16810407887239
+slug:bedrucktes-kleid-mit-v-ausschnitt-und-langen-a

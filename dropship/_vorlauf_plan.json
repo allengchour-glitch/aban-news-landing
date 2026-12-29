@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-29T15:31:11Z",
+ "pruefer_stand": "2026-12-29T17:40:12Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -3631,10 +3631,20 @@
   "reel_igfb-20270105T1715": {
    "basis_utc": "2027-01-05T17:15:00Z",
    "format": "reel_igfb",
+   "grund": "",
+   "handle": "bedrucktes-kleid-mit-v-ausschnitt-und-langen-a-273408",
+   "handles": [
+    "bedrucktes-kleid-mit-v-ausschnitt-und-langen-a",
+    "bedrucktes-kleid-mit-v-ausschnitt-und-langen-a-273408",
+    "pid:16810407887239"
+   ],
    "letzter_versuch": "2026-12-29T17:39:07Z",
-   "mc_ids": [],
+   "mc_ids": [
+    492547104,
+    492547113
+   ],
    "reserviert_um": "2026-12-29T17:39:07Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-05T17:15:00Z",
    "versuche": 1
   },
@@ -6373,6 +6383,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-29T17:39:07Z",
+ "stand": "2026-12-29T17:40:12Z",
  "version": 1
 }

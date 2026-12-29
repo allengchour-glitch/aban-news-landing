@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-29T16:44Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-29T17:40Z
 
-Aktive gescannt: 19 · ohne Kategorie: 19 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
+Aktive gescannt: 18 · ohne Kategorie: 18 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,6 +12,5 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- weihnachtspuzzle-als-adventskalender-mit-24-fa-945088 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
-- weihnachtssack-in-stiefelform-mit-tragegriff-20308e · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- keks-brosche-mit-3d-relief-661312 · Schmuck → Apparel & Accessories > Jewelry
 
