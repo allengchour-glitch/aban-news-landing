@@ -1,3 +1,4 @@
+import {adresse,anzeigen} from "./oeffentlich.mjs?v=25";
 import {stock,raum} from "./stockwerke.mjs?v=23";
 import {ebene,etage} from "./hotel.mjs?v=20";
 import {absprung,amLift} from "./flucht.mjs?v=20";
@@ -256,7 +257,7 @@ function empfang(von, m) {
     if (m.voll) {
       netzwerk.ende();
       netzwerk = null;
-      info("Dieser Raum ist voll.", 10000);
+      fenster("Gruppe voll",knopf("Zu den Gruppen",()=>location.replace("/spiele"),true));
       return;
     }
     if (m.spiel) {
@@ -395,19 +396,39 @@ function platz(haus = null) {
   ruhe();
 }
 let gruppenstatus, gruppenwahl, offen=false;
-function gruppe(raum) {
+let gelistet,abmelden;
+async function oeffentlich(){
+  $("oeffentlich").disabled=true;
+  const key=zufall();
+  try{gruppe(null,{key,code:await adresse(key)})}
+  finally{$("oeffentlich").disabled=false}
+}
+function gruppe(raum,angebot) {
   host = !raum;
-  code = raum || zufall();
+  code = raum || angebot?.code || zufall();
   id = host ? "host" : "wartet";
   s = neu();
   if (host) s.spieler.push(figur(id));
   betreten("gruppe");
   platz();
   if(host) auswahl();
-  else info("Öffne Treffpunkt …", 12000);
+  else {
+    info("Öffne Treffpunkt …",12000);
+    if(code.startsWith("offen-"))setTimeout(()=>{
+      if(!ichJetzt() && netzwerk){
+        netzwerk.ende();
+        netzwerk=null;
+        fenster("Gruppe nicht erreichbar",knopf("Zu den Gruppen",()=>location.replace("/spiele"),true));
+      }
+    },18000);
+  }
   netzwerk = netz(code, host, empfang, abgang, (m) => {
     if (m === "bereit") {
       offen=true;
+      if(angebot)abmelden=anzeigen(angebot.key,()=>s,ok=>{
+        gelistet=ok;
+        gruppenstatus?.();
+      });
       gruppenstatus?.();
     } else if (m === "da") {
       id = netzwerk.id;
@@ -510,8 +531,8 @@ function anziehen() {
   );
 }
 function auswahl(solo = false) {
-  const privat=!solo && host && modus==="gruppe" && s.phase==="platz";
-  if(privat && gruppenwahl){
+  const gruppenstart=!solo && host && modus==="gruppe" && s.phase==="platz";
+  if(gruppenstart && gruppenwahl){
     gruppenwahl();
     return;
   }
@@ -622,7 +643,7 @@ function auswahl(solo = false) {
       },
       true,
   );
-  if(privat){
+  if(gruppenstart){
     const {feld,kopie,senden}=einladung();
     feld.hidden=true;
     const infozeile=text("");
@@ -633,8 +654,10 @@ function auswahl(solo = false) {
     regeln.append(tipp);
     gruppenstatus=()=>{
       const da=s.spieler.filter(p=>p.dabei);
-      infozeile.textContent=offen?"Privat · "+da.length+" / 12 · Beitritt per Link":"Gruppe wird geöffnet …";
-      namen.textContent=da.map(p=>p.id===id?"Du":p.name).join(" · ");
+      const sichtbar=code.startsWith("offen-");
+      const ort=gelistet===true?"Auf /spiele sichtbar":gelistet===false?"Anzeige wird erneut versucht":"Wird auf /spiele angezeigt …";
+      infozeile.textContent=offen?da.length+" / 12 · "+(sichtbar?ort:"Privat · Beitritt per Link"):"Gruppe wird geöffnet …";
+      namen.textContent=da.map(p=>p.id===id?(sichtbar?"Du ("+p.name+")":"Du"):p.name).join(" · ");
       kopie.disabled=!offen;
       if(senden)senden.disabled=!offen;
       los.disabled=!offen||da.length<2;
@@ -785,7 +808,8 @@ function freunde() {
       : []),
   );
 }
-function heim() {
+async function heim() {
+  if(abmelden)await Promise.race([abmelden(),new Promise(r=>setTimeout(r,1500))]);
   if (duo) parent.postMessage("mini-back", location.origin);
   else if (modus === "solo") location.replace("/versteck");
   else location.assign("/spiele");
@@ -794,7 +818,8 @@ function menü() {
   fenster(
     "Versteck dich",
     ...(modus==="titel"?[
-      knopf("Gruppe erstellen",()=>gruppe(),true),
+      knopf("Öffentliche Gruppe erstellen",oeffentlich,true),
+      knopf("Private Gruppe erstellen",()=>gruppe()),
       knopf("Zu zweit über Arcade",()=>location.assign("/spiele?einladen=versteck"))
     ]:[]),
     ...(modus==="gruppe" && host && s.phase==="platz"?[knopf("Deine Gruppe",()=>auswahl(),true)]:[]),
@@ -992,6 +1017,7 @@ $("mehr").onclick = menü;
 $("heim").onclick = heim;
 $("solo").onclick = () => auswahl(true);
 $("kleid").onclick = anziehen;
+$("oeffentlich").onclick=oeffentlich;
 $("gruppe").onclick = () => gruppe();
 const pad = $("pad");
 let finger,kameraFinger=false;
@@ -1499,7 +1525,20 @@ document.addEventListener("visibilitychange", () => {
 addEventListener("pagehide", (e) => {
   if (!e.persisted) netzwerk?.ende();
 });
-if (!duo && /^#[a-f0-9]{32}$/.test(location.hash)) gruppe(location.hash.slice(1));
+if(!duo && /^#offen-[a-f0-9]{32}$/.test(location.hash)){
+  const ziel=location.hash.slice(1);
+  let direkt=false;
+  try{
+    direkt=sessionStorage.getItem("versteckBeitritt")===ziel.slice(6);
+    sessionStorage.removeItem("versteckBeitritt");
+  }catch{}
+  if(direkt)gruppe(ziel);
+  else{
+    betreten("titel");
+    fenster("Öffentliche Gruppe",text("Dein Spielname ist auf /spiele sichtbar."),
+      knopf("Beitreten",()=>gruppe(ziel),true),knopf("Zurück",()=>location.replace("/spiele")));
+  }
+}else if (!duo && /^#[a-f0-9]{32}$/.test(location.hash)) gruppe(location.hash.slice(1));
 else if (!duo) betreten("titel");
 else $("status").textContent = "Warte auf den Raum …";
 requestAnimationFrame(frame);

@@ -1,0 +1,89 @@
+const api="/api/versteck-gruppen";
+const post=(d,ende=false)=>fetch(api,{
+  method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d),
+  keepalive:ende,signal:ende?undefined:AbortSignal.timeout(10000)
+});
+export async function adresse(key){
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(key));
+  return "offen-"+Array.from(new Uint8Array(hash,0,16),x=>x.toString(16).padStart(2,"0")).join("");
+}
+
+// Nur der Gastgeber kennt den Schlüssel. Weder Chat noch Profil-IDs übertragen.
+export function anzeigen(key,zustand,status){
+  let letzter="",zeit=0,sendet=false,pausiert=false,abmeldung;
+  async function melden(){
+    if(sendet||pausiert)return;
+    const s=zustand();
+    const namen=s.spieler.filter(p=>p.dabei).map(p=>
+      p.name.replace(/[<>&\p{Cc}\p{Cf}]/gu,"").trim().slice(0,16)||"Gast");
+    const daten={phase:s.phase,namen},stand=JSON.stringify(daten);
+    if(stand===letzter && Date.now()-zeit<24000)return;
+    sendet=true;
+    try{
+      const res=await post({key,art:"melden",...daten});
+      letzter=stand;
+      status(res.ok);
+    }catch{letzter=stand;status(false)}
+    finally{zeit=Date.now();sendet=false}
+  }
+  const timer=setInterval(()=>{if(Date.now()-zeit>2000)melden()},2500);
+  function abmelden(){
+    pausiert=true;
+    return abmeldung??=post({key,art:"ende"},true).catch(()=>{});
+  }
+  addEventListener("pagehide",e=>{
+    if(!e.persisted)clearInterval(timer);
+    if(!abmeldung){
+      pausiert=true;
+      const daten=new Blob([JSON.stringify({key,art:"ende"})],{type:"application/json"});
+      if(!navigator.sendBeacon?.(api,daten))abmelden();
+    }
+  });
+  addEventListener("pageshow",e=>{
+    if(e.persisted){abmeldung=null;pausiert=false;zeit=0;melden()}
+  });
+  melden();
+  return abmelden;
+}
+
+export function gruppenliste(box){
+  let stand="",aktiv=false;
+  const el=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
+  async function laden(){
+    if(document.hidden||aktiv)return;
+    aktiv=true;
+    try{
+      const res=await post({art:"liste"});
+      if(!res.ok)throw Error();
+      const {gruppen}=await res.json();
+      const neu=JSON.stringify(gruppen);
+      if(stand===neu)return;
+      const karten=[];
+      for(const {namen,id,phase} of gruppen){
+        if(!/^[a-f0-9]{32}$/.test(id))continue;
+        const voll=namen.length>=12;
+        const karte=el("div",""),info=el("div","");
+        const hinweis={platz:"Wartet auf euch",verstecken:"Versteckzeit",jagd:"Jagd · erst zuschauen",ende:"Rundenende"}[phase];
+        info.append(el("b",namen.join(" · ")),el("small",namen.length+"/12 · "+hinweis));
+        const taste=el("button",voll?"Voll":"Beitreten");
+        taste.type="button";
+        taste.disabled=voll;
+        taste.onclick=()=>{
+          try{sessionStorage.setItem("versteckBeitritt",id)}catch{}
+          location.assign("/versteck#offen-"+id);
+        };
+        karte.append(info,taste);
+        karten.push(karte);
+      }
+      box.replaceChildren(el("strong","Versteck dich 3D · Öffentliche Gruppen"),
+        el("small","Beim Beitritt erscheint dein Spielname hier."),...karten);
+      box.hidden=!karten.length;
+      stand=neu;
+    }catch{box.hidden=true;stand=""}
+    finally{aktiv=false}
+  }
+  setInterval(laden,8000);
+  document.addEventListener("visibilitychange",laden);
+  addEventListener("pageshow",laden);
+  laden();
+}
