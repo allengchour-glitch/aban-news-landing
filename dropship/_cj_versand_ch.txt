@@ -4216,3 +4216,11 @@ gid://shopify/Product/15480161993089	ok	Smartwatch für Herren mit AMOLED-Displa
 gid://shopify/Product/15480178835841	ok	Smartwatch mit Körperanalyse & Bluetooth-Anruf
 gid://shopify/Product/15480479252865	ok	Smartwatch mit Gesundheits- und Anruffunktion
 gid://shopify/Product/15484227486081	ok	Smartwatch mit Sauerstoffmessung
+gid://shopify/Product/15493863899521	ok	Kabelloses Ladegerät mit Kühlfunktion
+gid://shopify/Product/15500509348225	ok	3-in-1 Qi Wireless Ladestation
+gid://shopify/Product/15509392195969	ok	Smartwatch mit Bluetooth-Anruf- und Sportfunktionen
+gid://shopify/Product/15512409702785	ok	Smartwatch mit 1.2-Zoll-Display und Anruffunktion
+gid://shopify/Product/15517321200001	ok	Home Touch Button Tragbarer Bluetooth-Lautsprecher
+gid://shopify/Product/15522194588033	ok	Outdoor Sport Smartwatch mit Bluetooth-Telefonie
+gid://shopify/Product/15523128902017	ok	Laptoprucksack mit Kamerafach und Seitentaschen
+gid://shopify/Product/15523129000321	ok	GPS Sport Smartwatch mit Bluetooth-Anruffunktion

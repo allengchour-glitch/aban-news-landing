@@ -1,4 +1,4 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-29T20:54:46Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-29T20:58:20Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1343 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
@@ -56,7 +56,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Plüschspielzeug mit Flattergeräusch `15453792174465` | [69926765461889](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4b69f4b4-890b-47aa-89a2-7f70b5e1dd60_trans.jpg) | 15 | Cats are born hunters Highly simulated appearance suitable | ENTFERNT |
 | Multifunktionale wasserdichte Steckdose für Wohn `15493873860993` | [70479330279809](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6dd5f853-90c4-4899-9887-bc425efbe683_trans.jpg) | 15 | Flexible fits sealing ring Protection level reaches Wind | ENTFERNT |
 | Samtmatter Lipliner `15453767074177` | [69926686130561](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c08c8d05-8ba3-41b6-a369-2e2983da3f17.jpg) | 15 | BARVENA Comfortable weightless formula that flake feather Glides | ENTFERNT |
-| RGB-Kopfhörerständer mit E-Sports-Rhythmusbeleuc `15433464217985` | [69712351527297](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3b9775a1-fe5c-4ca0-974f-79ccfb2d8ecd_trans.jpg) | 15 | USB powered Directly connect USB interface Power supply | ENTFERNT |
+| RGB-Ständer für Kopfhörer und bis zu vier Contro `15433464217985` | [69712351527297](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3b9775a1-fe5c-4ca0-974f-79ccfb2d8ecd_trans.jpg) | 15 | USB powered Directly connect USB interface Power supply | ENTFERNT |
 | Nagelfräser-Bit aus Wolframstahl `15502471266689` | [70562975351169](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/398099cc-fa5b-442d-8379-7dae455303e5_fine.jpg) | 15 | Conical ball head Titanium nitride coating Cross teeth | offen |
 | SouthMoon Mugwort Bein-Patches `15448822907265` | [69861107433857](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/19215726-4098-45ba-bc77-72141ebf1369.jpg) | 15 | Lower Body Treatment Patch RESHAPE FIRM BEAUTIFUL LEG | offen |
 | SouthMoon Mugwort Bein-Patches `15448822907265` | [69861107499393](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ef928716-2b0b-4e28-84ec-6ab4df493aa2.jpg) | 15 | Lower Body Treatment Patch RESHAPE FIRM BEAUTIFUL LEG | offen |
