@@ -212,6 +212,31 @@
   .foot nav a:hover{color:var(--ink);text-decoration:underline;}
 </style>
 <style>.skip{position:absolute;left:-9999px;top:0;z-index:100;background:#1c2530;color:#fff;padding:.7rem 1rem;border-radius:0 0 14px 0;font-weight:700;text-decoration:none}.skip:focus{left:0}</style>
+
+  <style>
+    /* === Design-Rollout 2026-12-29 (Upgrade-Reihe Schritt 1, Rest) — Design-System der Startseite === */
+    :root{--bg:#fffaf2;--ink:#1c2530;--inkbg:#131c26;--gold:#f0a93a;--amber:#e8890c;--line:#e9e2d2;--muted:#5c6773}
+    header.site{background:var(--inkbg);border-bottom:0;backdrop-filter:none}
+    .brand{color:#fff}
+    .brand span{color:var(--gold)}
+    header.site .btn{background:var(--amber);color:var(--inkbg);border-color:var(--amber)}
+    .hero{background:var(--inkbg);border-radius:24px;padding:clamp(1.8rem,4vw,2.6rem);margin:0 0 1.8rem}
+    .hero h1{color:#fff;font-size:clamp(2.4rem,5.2vw,3.9rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 .7rem}
+    .hero .lead{color:#a9bccd;margin:0}
+    h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}
+    .card{background:#fff;border-color:var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(28,37,48,.07)}
+    .manifest{border-left-color:var(--gold);border-radius:0 22px 22px 0}
+    .cta{background:var(--inkbg);border:0;border-top:4px solid var(--gold);border-radius:24px;padding:clamp(1.8rem,4vw,2.6rem)}
+    .cta h2{color:#fff;margin-top:0}
+    .cta p{color:#a9bccd}
+    .cta .btn{background:var(--amber);color:var(--inkbg);border-color:var(--amber)}
+    .cta .btn.ghost{background:transparent;color:var(--gold);border-color:rgba(240,169,58,.5)}
+    .cta .fineprint{color:#a9bccd}
+    footer{background:var(--inkbg);border-top:4px solid var(--gold);margin-top:3rem}
+    .foot{color:#a9bccd}
+    .foot nav a{color:#a9bccd}
+    .foot nav a:hover{color:var(--gold)}
+  </style>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -226,20 +251,22 @@
 <main id="main">
   <p class="lang"><a href="/ueber-aban.html" hreflang="de">DE</a></p>
 
-  <h1>Über Aban</h1>
-  <p class="lead">Hinter aban news steht keine Redaktion und keine Agentur. Es ist eine Person, die jeden Werktag morgens schreibt.</p>
+  <div class="hero">
+    <h1>Über Aban</h1>
+    <p class="lead">Hinter aban news steht keine Redaktion und keine Agentur. Es ist eine Person, die den Newsletter herausgibt. Neue Ausgaben recherchiert und schreibt eine KI, die Verantwortung trage ich.</p>
+  </div>
   <figure style="margin:1.4rem 0;display:flex;gap:1.1rem;align-items:center">
     <span style="flex:none;width:88px;height:88px;border-radius:50%;background:#d97706;color:#fff;display:grid;place-items:center;font-weight:800;font-size:2.4rem;box-shadow:0 0 0 5px #fde9c8" aria-hidden="true">A</span>
     <figcaption style="color:#6b7280;font-size:.95rem;line-height:1.5"><strong style="color:#1f2937">Aban (Allen Chour)</strong> · Belp, Schweiz<br><em>Echtes Foto folgt — bis dahin dieser Platzhalter.</em></figcaption>
   </figure>
 
   <h2>Wer ist Aban?</h2>
-  <p>Ich heiße Allen Chour, die meisten nennen mich Aban. Ich sitze in Belp in der Schweiz und schreibe diesen Newsletter selbst – Mail für Mail, Tag für Tag.</p>
-  <p>Ich bin kein Orakel und verkaufe dir keine Abkürzung. Ich lese viel über KI, sortiere das Wichtige vom Lärm und schreibe auf, was für deinen Arbeitsalltag wirklich zählt. Wenn ich etwas nicht weiß, sage ich das. Wenn ich mich irre, korrigiere ich es.</p>
+  <p>Ich heisse Allen Chour, die meisten nennen mich Aban. Ich sitze in Belp in der Schweiz und gebe diesen Newsletter heraus. Er wird gerade neu aufgesetzt: Ab dem Neustart erscheint er wieder werktags, recherchiert und geschrieben von einer KI.</p>
+  <p>Ich bin kein Orakel und verkaufe dir keine Abkürzung. Die KI soll das Wichtige vom Lärm trennen und aufschreiben, was für deinen Arbeitsalltag zählt. Dabei sind Fehler möglich, darum verlinkt jede Meldung ihre Quelle und du kannst alles selbst prüfen. Ist etwas falsch, korrigiere ich es.</p>
 
   <h2>Warum aban news existiert</h2>
   <p>Über KI wird viel geredet und wenig nüchtern. Schlagzeilen versprechen jeden zweiten Tag die Revolution, und am Ende bleibst du mit mehr Fragen zurück als vorher. Genau dort setzt aban news an.</p>
-  <p>Das Versprechen ist simpel: Mo–Fr, fünf Minuten. Du bekommst, was sich geändert hat und was es für dich bedeutet – in klarer Sprache, ohne Buzzwords und ohne den Druck, sofort irgendein Tool kaufen zu müssen.</p>
+  <p>Das Versprechen ist simpel: ab dem Neustart Mo–Fr, fünf Minuten. Du bekommst, was sich geändert hat und was es für dich bedeutet – in klarer Sprache, ohne Buzzwords und ohne den Druck, sofort irgendein Tool kaufen zu müssen.</p>
 
   <div class="card">
     <h2>Was du erwarten kannst – und was nicht</h2>
@@ -267,11 +294,11 @@
 
   <h2>Woran ich mich halte</h2>
   <p><strong>Kein Tracking.</strong> Die Website lädt nichts von Dritten, das dich verfolgt. Was du liest, bleibt deine Sache.</p>
-  <p><strong>Kein Hype.</strong> Ich schreibe nüchtern, auch wenn eine reißerische Überschrift mehr Klicks brächte. Vertrauen ist mir wichtiger als Aufmerksamkeit.</p>
-  <p><strong>Du-Form, auf Augenhöhe.</strong> Ich schreibe so, wie ich es einem Kollegen erklären würde – direkt, freundlich, ohne Belehrung.</p>
+  <p><strong>Kein Hype.</strong> aban news bleibt nüchtern, auch wenn eine reisserische Überschrift mehr Klicks brächte. Vertrauen ist mir wichtiger als Aufmerksamkeit.</p>
+  <p><strong>Du-Form, auf Augenhöhe.</strong> Die Texte sollen klingen, wie ich es einem Kollegen erklären würde – direkt, freundlich, ohne Belehrung.</p>
 
   <div class="manifest">
-    <p><strong>Kurz gesagt:</strong> KI ist ein Werkzeug, kein Wunder. Mein Job ist es, dir die paar Dinge zu zeigen, die deine Arbeit heute leichter machen – und den Rest, der dich nur ablenkt, wegzulassen. Ich schreibe lieber eine Mail zu wenig als eine zu viel. Und ich behandle deine Aufmerksamkeit so, wie ich möchte, dass man mit meiner umgeht.</p>
+    <p><strong>Kurz gesagt:</strong> KI ist ein Werkzeug, kein Wunder. Mein Job ist es, dir die paar Dinge zu zeigen, die deine Arbeit heute leichter machen – und den Rest, der dich nur ablenkt, wegzulassen. Lieber eine Mail zu wenig als eine zu viel. Und ich behandle deine Aufmerksamkeit so, wie ich möchte, dass man mit meiner umgeht.</p>
   </div>
 
   <div class="cta">
@@ -281,8 +308,13 @@
       <a class="btn" href="https://abannews.beehiiv.com/subscribe">Newsletter abonnieren</a>
       <a class="btn ghost" href="/buch.html">Mehr zum Buch</a>
     </div>
-    <p class="fineprint">Mo–Fr · 5 Minuten · kein Tracking</p>
+    <p class="fineprint">Neustart in Vorbereitung · dann Mo–Fr · 5 Minuten · kein Tracking</p>
   </div>
+<aside data-aban-newsletter-cta aria-label="Newsletter abonnieren" style="max-width:760px;margin:2rem auto;padding:1.2rem 1.4rem;border:1px solid #ece3d4;border-radius:14px;background:#fffbf5;text-align:center">
+  <h2 style="margin:0 0 .4rem;font-size:1.1rem;color:#1f2937">Der aban news KI-Newsletter</h2>
+  <p style="margin:0 0 .9rem;color:#374151;font-size:.95rem;line-height:1.6">Neustart in Vorbereitung: werktags in rund 5 Minuten 3 KI-Updates mit klarem Urteil, 1 vorgestelltes Tool und 1 Prompt zum Kopieren. Mit KI erstellt, jede Meldung mit Quelle.<br><span style="font-size:.82rem;color:#6b7280">Gratis · 1-Klick-Abmeldung · kein Tracking-Pixel.</span></p>
+  <a href="https://abannews.beehiiv.com/subscribe" style="display:inline-block;background:#b45309;color:#fff;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:8px;font-size:.95rem">Gratis abonnieren →</a>
+</aside>
 </main>
 
 <footer>
