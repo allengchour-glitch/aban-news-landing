@@ -2588,6 +2588,24 @@
    "termin_utc": "2027-01-05T13:40:00Z",
    "versuche": 1
   },
+  "pin-20270105T1610": {
+   "basis_utc": "2027-01-05T16:10:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "kurzgewandte-daunenjacke-fur-winter",
+    "pid:16853763522951"
+   ],
+   "letzter_versuch": "2026-12-29T16:12:51Z",
+   "mc_ids": [
+    492385834
+   ],
+   "reserviert_um": "2026-12-29T16:12:51Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-05T16:10:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -6345,6 +6363,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-29T15:46:15Z",
+ "stand": "2026-12-29T16:13:30Z",
  "version": 1
 }

@@ -1868,3 +1868,5 @@ pid:16818535006599
 slug:schulterfreies-kleid-aus-polyester
 pid:16828927639943
 slug:aufbewahrungstasche-fur-handarbeitszubehor-2b81e7
+pid:16853763522951
+slug:kurzgewandte-daunenjacke-fur-winter

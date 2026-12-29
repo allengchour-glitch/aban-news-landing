@@ -90,6 +90,15 @@ Kein Bash-Lauf muss neu starten: `cj_runner_template.sh` (Grind 2–5), `cj_queu
 
 **Zwischenstand 23.12. 08:13 UTC (scharf schon seit 22.12. 07:23 UTC, einen Tag früher als geplant):** 22.12.: 810 Sonden, 0 Haken-Fehler, Bestellungen 0-mal gebremst, Stufe A fertig 09:18 UTC (erstmals seit 17.12.). Der Topf war beim Scharfschalten leer (Rest 121) und bis ~09:35 niedrig, danach stetig auf ~13'800; Rampe 23–24 UTC tiefster Rest 1'019. Import-Kern 2'737 (83 %, Ziel ≥ 2'630), Selbsttest grün. 23.12. 08:12: Rest 37'946, aber Stufe A noch 348 offen — der Container stand ~06:47–08:11 still.
 
+**Nachmessung 29.12. 16:15 UTC (`--tage 8`): Die Reserve bleibt, wie sie ist.**
+
+- 23.–26.12. zählen nicht: Der Container lief nur stundenweise (80–202 Sonden am Tag statt ≥ 300).
+- **Bestellungen:** kein einziges Mal wegen CJ-Punkten gewartet, an keinem Tag.
+- **Stufe A:** 27.12. und 28.12. fertig (28.12. um 09:19 UTC), 29.12. läuft.
+- **28.12.:** Topf ab 05:03 UTC am Boden (450 von 992 Lesungen), eine Pause «Eimer leer». Ursache waren die Sammelprüfungen dieses Tages (11'562 Pflicht- und 5'812 Bestell-Aufrufe, sonst rund 2'500 und 750), nicht die Regel.
+- **29.12.:** 42'000 Punkte Rest um 16:13 UTC, 0 Minuten gewartet, Lagerabgleich nutzt sie.
+- **Import-Kern 604 Aufrufe statt ≥ 2'630:** Das liegt an der Bildprüfung (Google-Schlüssel ohne Guthaben, Ampel «IMPORT-TAKT»), nicht an der Reserve. Die Frage «Reserve zu gross?» in der Ampel ist bis zum neuen Schlüssel ein Fehlalarm.
+
 ## 8. Rückbau
 
 - Sofort und ohne Code: `python3 automation/cj_punkte_reserve.py --schatten-schalten` (bzw. `"aus": true` in `data/cj_punkte_regel.json`) — wartende Prozesse sind binnen 30 s frei.

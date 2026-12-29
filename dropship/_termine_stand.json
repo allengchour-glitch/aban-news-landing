@@ -1,4 +1,8 @@
 {
+ "cj-reserve-nachmessung": {
+  "beleg": "29.12. 16:15 UTC gemessen (--tage 8): Bestellungen nie gebremst, Stufe A am 27./28.12. fertig, Topf am 28.12. nur wegen der Sammelprüfungen leer; Import langsam wegen der Bildprüfung, nicht wegen der Reserve. Bleibt. Bericht dropship/CJ-LAGER-RESERVE-2112.md §7",
+  "erledigt": "2026-12-29T16:14Z"
+ },
  "fortura-lx1059-antwort": {
   "beleg": "Lieferschein 813861 bei Fortura gelesen (Datei vom 10.12., DPD 06085107387890), Sendung am 29.12. 15:37 UTC in Shopify eingetragen; Antwort nicht mehr nötig",
   "erledigt": "2026-12-29T15:39Z"

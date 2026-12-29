@@ -1,26 +1,24 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-28T18:36Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-29T16:15Z
 
-Gescannt: 66573 aktive Produkte in 267 Seiten (vollständig), 739 s. Meldungen nur für Shopping Ads (ignoriert): 19873.
+Gescannt: 66563 aktive Produkte in 267 Seiten (vollständig), 636 s. Meldungen nur für Shopping Ads (ignoriert): 13461.
 
-Rückmeldungs-Abdeckung (21.10.2026): 46675 von 66573 aktiven Produkten (70.1 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 9261 / 13659, jüngste Rückmeldung 2026-12-28T18:16:21Z.
+Rückmeldungs-Abdeckung (21.10.2026): 53088 von 66563 aktiven Produkten (79.8 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 7133 / 10475, jüngste Rückmeldung 2026-12-29T16:11:18Z.
 
-## Free-Listings-Blocker: 24
+## Free-Listings-Blocker: 19
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
 | Promotional overlay on image | 11 | 0 | – |
-| Tobacco products & related equipment | 6 | 0 | – |
+| Tobacco products & related equipment | 3 | 0 | – |
 | Sale of live animals | 3 | 0 | – |
-| Restricted adult content | 2 | 0 | 2 |
-| Inappropriate title | 1 | 0 | 1 |
-| Item pending processing | 1 | 0 | – |
+| Inappropriate title | 2 | 0 | 2 |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 692
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 9
 
-- Title under review: 681
-- Image under review: 11
+- Title under review: 5
+- Image under review: 4
 
-Verweildauer (dropship/_google_pruefung_seit.json): 2 länger als 14 Tage, ältestes seit 2026-11-23.
+Verweildauer (dropship/_google_pruefung_seit.json): 0 länger als 14 Tage, ältestes seit 2026-12-18.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
 
 Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in [Free_listings,Shopping_ads]»). Seit 14.10.: bei «Inappropriate image» vermutlich der Meldekontext Demand-Gen-Werbung (eigener Topf unten); für andere Klassen weiter UNBELEGT — Wahrheit = Status je Ziel im Merchant Center.
@@ -35,25 +33,20 @@ Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 298
+- Inappropriate image: 192
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 68
-- Personalized advertising: legal restrictions: 10
-- Personalized advertising: Sexual interests: 2
-- Personalized advertising: Identity and belief: 2
+- Personalized advertising: personal hardships: 42
+- Personalized advertising: legal restrictions: 8
+- Personalized advertising: Identity and belief: 1
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 35
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 37
 - [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 5
-- [Facebook & Instagram] Füge Details zur Verfügbarkeit des Artikels hinzu: 1
-- [Facebook & Instagram] Gib den Zustand des Artikels an: 1
-- [Facebook & Instagram] Füge einen Produktnamen hinzu: 1
-- [Facebook & Instagram] Gib einen gültigen Preis an: 1
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
@@ -63,97 +56,43 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - wiederaufladbare-led-gesichtsmaske-309696
 - jagd-und-spielversteck-fur-katzen-628500
 - winter-hai-slippers-flauschige-hausschuhe-478720
-- hunde-gummiball-robustes-kauspielzeug-fur-welp-674048
-- winter-warme-haussocken-mit-anti-rutsch-sohle-927808
-- 2-in-1-damenrasierer-fur-korper-bikinizone-623600
 - magnetisches-led-ladekabel-fur-usb-c-iphone-8480b5
+- leder-uhrbox-722688
+- ladegerat-fur-elektrowerkzeug-akku-608300
 - kabellose-5-in-1-ladestation-mit-wecker-606900
+- automatischer-futterspender-5l-622900
 - hange-organizer-fur-kleiderschrank-608800
-- kompakter-bluetooth-subwoofer-mit-mikrofon-ad9885
+- silikon-yoga-rad-fur-ruckendehnung-505920
 
-### Restricted adult content (2)
-
-- color-block-jumpsuit-mit-langen-armeln-602600
-- bikini-bluse-aus-polyester-321408
-
-### Tobacco products & related equipment (6)
+### Tobacco products & related equipment (3)
 
 - kabelloser-anionen-glattkamm-617000
-- negative-ionen-glatt-und-lockenstab-2in1-856320
 - kabelloser-glattkamm-fur-unterwegs-677120
-- intelligente-tragbare-kaffeetasse-081792
-- japanische-keramik-ornamente-rauch-wolken-353728
-- elektrisches-gesichtsmassagegerat-mit-usb-lade-994176
+- auto-ladestation-mit-drahtloser-ladeunterstutz-941120
 
 ### Sale of live animals (3)
 
 - quietschende-schnuffelspielzeuge-fur-kleine-hu-116161
-- fuchs-pelz-katzenanzug-621600
-- hunde-zugseil-aus-baumwolle-handgeflochten-26223f
+- hundeleine-fur-hande-frei-608100
+- simulation-katzenrucksack-puppe-221248
 
-### Inappropriate title (1)
+### Inappropriate title (2)
 
 - cap-serbien-fga66369
+- multifunktionaler-eierkocher-a80578
 
-### Item pending processing (1)
+### wartet: Image under review (4) — die ältesten zuerst
 
-- airbrush-system-fur-gesichtspflege-mit-zwei-be-080768
+- herren-sport-quarzuhr-wasserdicht-779072 (seit 2026-12-18)
+- vakuum-kompressionsrucksack-mit-grossem-fassun-628500 (seit 2026-12-18)
+- multifunktionale-hunde-leine-330432 (seit 2026-12-29)
+- weisse-baumwollbluse-mit-tunnelzug-und-revers-626200 (seit 2026-12-29)
 
-### wartet: Title under review (681) — die ältesten zuerst
+### wartet: Title under review (5) — die ältesten zuerst
 
-- japanische-porzellan-schale-fur-nudeln-reis-418688 (seit 2026-12-10)
-- 10-make-up-pinsel-in-pastellfarben-1f3d7c (seit 2026-12-18)
-- 1080p-hd-fahrzeugrekorder-mit-4-kameras-hd-nac-523970 (seit 2026-12-18)
-- 12er-set-matter-flussig-eyeliner-schnelltrockn-472896 (seit 2026-12-18)
-- 14-farben-palette-erde-olive-augenstift-606700 (seit 2026-12-18)
-- 24-teiliges-edelstahl-besteckset-617700 (seit 2026-12-18)
-- 25w-all-in-one-faltbares-magnetisches-ladegera-615300 (seit 2026-12-18)
-- 3-in-1-wireless-charger-fur-handy-kopfhorer-uh-462592 (seit 2026-12-18)
-- 48v-soundkarte-fur-live-streaming-611000 (seit 2026-12-18)
-- 5-panel-cap-sprint-nylon-schwarz (seit 2026-12-18)
-- 5er-pack-quietsch-pluschtiere-fur-hunde-513089 (seit 2026-12-18)
-- 5m-roll-leine-fur-hunde-bis-40kg-10f3f4 (seit 2026-12-18)
-- 65-w-gan-schnellladegerat-usb-c-618500 (seit 2026-12-18)
-- 7-in-1-kabelloses-schnellladegerat-626300 (seit 2026-12-18)
-- 8-in-1-stylingkamm-anti-warp-lockenwickler-967936 (seit 2026-12-18)
-- 8-teiliges-bento-box-set-mit-thermotasche-628400 (seit 2026-12-18)
-- 8-teiliges-make-up-pinselset-mit-aufbewahrungs-622300 (seit 2026-12-18)
-- 80w-uv-led-nagellampe-fur-gel-nagel-e624fb (seit 2026-12-18)
-- 9-teiliges-messbecher-set-edelstahl-rosegold-d73e53 (seit 2026-12-18)
-- a-linien-blumenkleid-in-weiss-639700 (seit 2026-12-18)
-- abnehmbares-und-waschbares-ruckenkissen-607200 (seit 2026-12-18)
-- abstrakte-linien-wandbild-mit-holzrahmen-604700 (seit 2026-12-18)
-- abstrakter-baumwoll-kissenbezug-furs-sofa-080000 (seit 2026-12-18)
-- acryl-schlusselanhanger-mit-anhanger-619200 (seit 2026-12-18)
-- adventure-rucksack-fur-outdoor-sport-557504 (seit 2026-12-18)
-- afrikanischer-baumwoll-wax-stoff-mit-geometrie-958272 (seit 2026-12-18)
-- ai-smart-bluetooth-kopfhorer-d55pro-624800 (seit 2026-12-18)
-- air-cushion-mit-pilzkopf-puder-feuchtigkeit-co-9b119b (seit 2026-12-18)
-- akku-schlagschrauber-20v-haushalt-f912d4 (seit 2026-12-18)
-- alkoholmeter-set-fur-selbstgebranntes-002496 (seit 2026-12-18)
-- alphabet-babysuit-617300 (seit 2026-12-18)
-- aluminium-klapptisch-fur-outdoor-und-picknick-607500 (seit 2026-12-18)
-- aluminiumlegierung-powerbank-gehause-629800 (seit 2026-12-18)
-- analoguhr-mit-edelstahlarmband-e0f2d3 (seit 2026-12-18)
-- anti-kipp-napf-fur-gesunde-haltung-82c4a9 (seit 2026-12-18)
-- antihaft-backform-fur-donuts-und-gugelhupf-a7177d (seit 2026-12-18)
-- antihaft-pfanne-fur-den-hausgebrauch-628200 (seit 2026-12-18)
-- armband-fur-watch-ultra8-49mm-924288 (seit 2026-12-18)
-- armband-mit-shoushan-stein-anhanger-606400 (seit 2026-12-18)
-- armbanduhr-mit-grossem-zifferblatt-8ceafa (seit 2026-12-18)
-- …
-
-### wartet: Image under review (11) — die ältesten zuerst
-
-- 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
-- business-quarzuhr-fur-herren-mit-lederarmband-399936 (seit 2026-12-18)
-- cat-s-eye-press-on-nagel-kurz-435648 (seit 2026-12-18)
-- garderobenhaken-aus-walnussholz-764864 (seit 2026-12-18)
-- lidschatten-palette-42-farben-erdtone-d9db25 (seit 2026-12-18)
-- motorrad-rucksack-mit-grosser-kapazitat-612700 (seit 2026-12-18)
-- velours-vorhange-mit-haken-379265 (seit 2026-12-18)
-- teeset-aus-keramik-mit-golddekor-912640 (seit 2026-12-21)
-- v-ausschnitt-bluse-mit-spitze-606000 (seit 2026-12-27)
-- kuhlendes-hundegeschirr-687936 (seit 2026-12-28)
-- rucksack-mit-laptopfach-und-usb-anschluss-213888 (seit 2026-12-28)
+- drachen-und-phoenix-brokatstoff-118016 (seit 2026-12-18)
+- geblumtes-spaghetti-trager-kleid-mit-schnurung-628600 (seit 2026-12-18)
+- leichter-concealer-poren-primer-766016 (seit 2026-12-18)
+- picknicktasche-mit-grossem-fassungsvermogen-638800 (seit 2026-12-18)
+- pneumatischer-90-winkelschleifer-741184 (seit 2026-12-18)
 
