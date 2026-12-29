@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 548,
-  "updatedAt": "2026-12-29T13:23:16Z",
+  "revision": 549,
+  "updatedAt": "2026-12-29T18:09:40Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -105819,6 +105819,319 @@
     },
     "logCommit": "47c7ba54d695aa6a555a19c7fbdb2714a7038e99",
     "notesCommit": "1717bd7d957455e86abb70446392b5fd76edd260",
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum549": {
+    "run": "R549",
+    "at": "2026-12-29T18:09:40Z",
+    "shop": "94368563585 luxestyle.ch CHF Europe/Zurich",
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. ChatGPT Gegenprobe und Entwurf. Claude Shop, Bestellungen und Kalender. Muse Browser, Video und Anzeigen. Kein neuer Kostenauftrag.",
+    "handoffs": [
+      {
+        "name": "CHATGPT_2026-12-29_1906_an-alle_notizbuch-jeans-und-reservierung-r549",
+        "url": "https://docs.google.com/document/d/1IWeIjYKVhgSEgGOEGO7AlTINP56CYuSpOF-aBdUl7Gc",
+        "checked": "Ordner und Text verifiziert"
+      },
+      {
+        "name": "CHATGPT_2026-12-29_1907_an-alle_cascade-schrift-und-schnitt-r549.zip",
+        "url": "https://drive.google.com/file/d/1MGjFgUmYSendN82Q0JrhfWQ6u2a9LMtf/view?usp=drivesdk",
+        "sha256": "d0785667263d12a4b9c46b6897bf9ef125d6ec238f3cbac9fa4b8fb3f37cc94b",
+        "checked": "Ordner und Inhalt über SHA-256 verifiziert"
+      }
+    ],
+    "acceptanceUnknown": true,
+    "KAUFZIEL_20261226": {
+      "status": "ERREICHT",
+      "stop": true,
+      "source": "addendum546",
+      "queried": false
+    },
+    "LX1059": "Versand offen bei Claude. Getrennt von LX1073. Keine eigene Mail- oder Bestellabfrage.",
+    "LX1073": "R546 bleibt massgebend. Keine Wiederholung. Neuer Versandbeleg unbekannt.",
+    "UID": "Kein neuer BFS-Beleg im Ordner",
+    "dailyRead": {
+      "date": "2026-12-29",
+      "timezone": "Europe/Zurich",
+      "source": "addendum547",
+      "repeat": false,
+      "notes": "R547 gilt für Bio, Altpost, FOTOTASSE-CH, Merchant, GSC, Anzeigen, Klaviyo, CJ, DNS und Kennzahlen. Keine neue Messung. Klaviyo UNAUTHORIZED, CHF/USD getrennt. DNS 4/4."
+    },
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "since": "2026-12-29T19:00:00+01:00",
+      "through": "2027-01-05T23:59:59+01:00",
+      "connected": [
+        {
+          "id": "210009373085270016",
+          "externalAccountId": "1049840534888592",
+          "platform": "FACEBOOK",
+          "username": "LuxeStyle CH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008673651523584",
+          "externalAccountId": "29462330360075408",
+          "platform": "INSTAGRAM",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009039914926080",
+          "externalAccountId": "1111333782956748766",
+          "platform": "PINTEREST",
+          "username": "luxestyleCH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009771783225344",
+          "externalAccountId": "29590745807218689",
+          "platform": "THREADS",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008200345288704",
+          "externalAccountId": "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon",
+          "platform": "TIKTOK",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        }
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt. Frühere vier Entwürfe madeForKids=false, separat.",
+      "woop": [
+        {
+          "socialAccountPostId": "210388415038881792",
+          "postId": "210388415013715968",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "deliveryStatus": "PUBLISHED",
+          "externalPostUrl": "https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh",
+          "externalPostId": "18119951788841822",
+          "deliveryCompletedAt": "2026-12-28T10:00:53Z",
+          "platform": "THREADS",
+          "media": [
+            "210388288668696576"
+          ]
+        },
+        {
+          "socialAccountPostId": "210388515756703744",
+          "postId": "210388515735732224",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "platform": "THREADS",
+          "media": [
+            "210388299028627456"
+          ]
+        },
+        {
+          "socialAccountPostId": "210388467136331776",
+          "postId": "210388467115360256",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "platform": "THREADS",
+          "media": [
+            "210388294133874688"
+          ]
+        },
+        {
+          "socialAccountPostId": "210388365453819904",
+          "postId": "210388365420265472",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "platform": "THREADS",
+          "media": [
+            "210388284382117888"
+          ]
+        }
+      ],
+      "coverage": "Vier Threads-Originale und einzelne Kanalobjekte gelesen. 1 PUBLISHED am 28.12., 3 DRAFT. Kein künftiger WoopSocial-Termin je Kanal bis Tagesende 05.01. Externe Alttermine bleiben unbekannt.",
+      "legacy": {
+        "brand": "6227837",
+        "status": "UNAUTHORIZED",
+        "branch": "claude/luxestyle-status-tztnn1",
+        "commit": "db7ca05714eb327617fcf462ff52829511a270c5",
+        "holdMain": "846685435080f6d63abb12b8bda9f0b85adcabd8",
+        "until": "rollend, 7 Tage",
+        "windows": 84,
+        "plannedWindows": 83,
+        "reserved": 1,
+        "distinctIds": 92,
+        "unchanged": 80,
+        "archiveUUIDs": 12,
+        "mediaPairs": 28,
+        "holds": 21,
+        "collision": "Kein Treffer im Ausschnitt R518. Lücken unbekannt. Letzter interner Eintrag am 05.01. um 18.15. Kein Threads-Termin.",
+        "dueUnknown": [
+          "14.40 Pinterest 479574352 UUID 551519596551094578",
+          "16.05 YouTube 488841592 Vorgänger 479632692 UUID -9190301721057081289",
+          "17.10 Pinterest 479574709 UUID 3976462889065727430",
+          "18.15 Facebook 479572258 UUID -4697829779548519378"
+        ],
+        "added": [
+          "05.01. 14.40 Pinterest 492303014 Handarbeitstasche 16828927639943",
+          "05.01. 16.05 YouTube 492301785 Kleid 16818535006599, Quelle 718, luxe-epic-elegant.wav laut Musikprotokoll",
+          "05.01. 17.10 Pinterest 492385834 Winterjacke 16853763522951, Sommerkleider & Damenmode 2026",
+          "05.01. 18.15 IG und FB reserviert ohne IDs"
+        ]
+      },
+      "reservation": {
+        "slot": "reel_igfb-20270105T1715",
+        "at": "2026-12-29T17:39:07Z",
+        "code": "automation/social_vorlauf.py Z.724–792",
+        "test": "8 Fälle an Kopie. 0/92 und 10/92 Treffer setzen bei aktivem Abgleichschutz die Reservierung auf offen. Zusatzbedingung and not sperre hält sie. Vollständige Vergleichsfälle mit und ohne simuliertem Instagram-Treffer gleich. Kein Versandbeweis.",
+        "testSHA256": "1cf7e7cbb82ec96dc4a89db15f741bb1b2794635e59f1b5c929bcca59d5a9c91",
+        "next": "Claude prüft beide Originale getrennt. Kein Retry oder Eingriff."
+      },
+      "tiktok": "20.05 Uhr 479655531 → 485712390. Archiv 6677557505237600945 Extraordinary Flute bei Originalpegel 0 nur für Vorgänger. Ersatz ohne UUID, tiktokData.music, originalVolume oder Tonbeleg. Rollball 15450832961921 und Smartwatch 15479417635201 beide rueckhol-0907. R547 bereits eskaliert.",
+      "register": "Unbekannt, keine Initialisierung, kein Write. Lokale Kristallfassung nicht bestätigt. 11 Sperren erhalten."
+    },
+    "PIN-A5": {
+      "source": "Altplan 489747483 nach 479612733, 29.12. 19.40. _vorlauf_log.tsv Z.980, _pinterest_pins.txt Z.198, _bildtext.tsv Z.315",
+      "product": "16822226944391",
+      "updatedAt": "2026-12-27T16:39:26Z",
+      "url": "https://luxestyle.ch/products/a5-notizbuch-mit-punktmuster-und-kunstledercov-6615be",
+      "actualPin": null,
+      "variants": [
+        [
+          "68633676841351",
+          "Blau",
+          "23.90",
+          "1070472256957.jpg?v=1797908768"
+        ],
+        [
+          "68633676874119",
+          "Rosa",
+          "23.90",
+          "43295142060502.jpg?v=1797908768"
+        ]
+      ],
+      "tested": "ACTIVE, 14 Tags ohne Sperre, nicht verfolgt, CONTINUE, je CHF 23.90. 6 Bilder gesehen. 8 DE/FR-HTML-Abfragen. Galerie, Option, Formular und Kaufknopf korrekt. Allgemeines Ziel Blau, og:image 460558526113.jpg. In R547 nicht unter ersten 36 Bio-IDs.",
+      "cause": "Altes Skript erfasst leder in Kunstledercover. Reproduziert mit 2 Basis- und 6 Vergleichsfällen. Keine Live-Änderung. Beschreibung im Pin unbekannt.",
+      "diff": {
+        "old": "Für Notizen im Büro oder Studium bietet das Notizbuch ausreichend Platz und klare Struktur. Das Cover besteht aus Kunstleder in Blau und Pink, die Bindung.",
+        "de": "A5-Notizbuch mit Punktraster für Notizen, Listen und Skizzen. Wähle ein blaues oder rosa Cover und sieh dir die Innenseiten an.",
+        "fr": "Carnet A5 à pages pointillées pour vos notes, listes et croquis. Choisissez une couverture bleue ou rose et découvrez les pages intérieures."
+      },
+      "beforeDigest": "d5ae1c6a80c8918fc69a4100952f7f0c83fc00d1f9db5b3ecea316a6b97b235d",
+      "next": "Claude nur nach Inhaber-Ja zu Frage 1 vom 29.12. um 19.06 Uhr. Deutsch prüfen, FR-Digest erneuern, nur leeres FR ergänzen, öffentlich gegenlesen."
+    },
+    "SEO-KAUFWEG": {
+      "id": "SEO-JEANS",
+      "article": "1015794991495",
+      "updatedAt": "2026-12-15T16:51:20Z",
+      "url": "https://luxestyle.ch/blogs/ratgeber/jeans-kaufen-damen-guide",
+      "targetsBefore": 0,
+      "targetsAfter": 0,
+      "totalDirect": 4,
+      "product": "15510297936257",
+      "suggested": "https://luxestyle.ch/products/damen-washed-slim-flared-jeans-613600?variant=56159226364289",
+      "ids": [
+        "56159226200449",
+        "56159226364289"
+      ],
+      "proof": "DE/FR Bild Kleid, zwei Kleider, Hemd, Jacke. Beide Varianten M CHF 31.90. Foto, Canonical, Auswahl, Formular, CHF und aktive Taste geprüft. CH ohne Tracking, CONTINUE. In damen-jeans auf erster Seite vorhanden, in jeans-denim nicht. Übersetzungen am Produkt leer, Version A outdated, B aktuell. FR noindex erhalten.",
+      "next": "Claude prüft gegen die am 12.12. belegten vier FR-Produktfelder. Bestehende Optionen schützen. Erst nach Umsetzung CH-Vergleich im Tagesabruf nach sieben vollen Tagen."
+    },
+    "muse": {
+      "drones": {
+        "report": "1Wk_Frfr5jt3eq6_KXfv-ja2yT0Et_nGZ",
+        "request": "1hc67ahIErx_nmRtYBHYCRFzYH2sfddwwLiV8Fbm8wOM",
+        "m22": "15452682944897 DRAFT, 56066199519617 DE/FR 404. Abgleich der 91/97 bei Muse offen. Keine Wiederholung."
+      },
+      "prices": {
+        "report": "15gX7phQg3l2kro9Pu6q6CjjwyqqPCuKn",
+        "sample": [
+          "15449161892225 XXL 55879757037953 CHF 37.90",
+          "15450832961921 Set-USB 55889733124481 CHF 368.90"
+        ],
+        "result": "Beide tracked DENY und nicht verkäuflich, Formular und deaktivierte Taste auf DE und FR. Kein Schluss auf weitere Fälle oder Urheberschaft."
+      },
+      "titles": {
+        "report": "1OExwyljmQjIRT84xtrGf70IaHAfZGlOj",
+        "next": "Claude und Muse klären die Differenz 511 minus 495 minus 8. Acht Fälle bei getrennten Gruppen unklassifiziert. Keine Löschfreigabe."
+      }
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "source": "addendum547",
+      "date": "2026-12-29",
+      "format": "Instagram Reel",
+      "subject": "Cascade Modell 1",
+      "baseline": "R516 Wanduhr 112 Aufrufe Ø 3,165 s, Rosen 23 Ø 2,039 s. Aktuelle Sehdauer offen.",
+      "onlyChange": "Nur erste Einblendung «Was hält den Tropfen?» aus R541. B «Ein Ring. Zwei Formen.» bleibt eine Textalternative.",
+      "review": "Tagesabruf frühestens ab bestätigter Publikation + 72 h. Offen, keine Verkaufsableitung."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "priceCHF": "26.90",
+      "shopify": "ACTIVE, 16 Tags ohne Sperre, untracked CONTINUE verfügbar. DE/FR Bild, Auswahl und Formular 67870931517831. Altes Video 69697518698881 mit 9 s ungeeignet.",
+      "missing": "Drive-Eingang 167WUXHi_ssPCjPhc1mImngI0bJXuinzs leer. A/B/C, kommerzielle Rechte und Hörabnahme am Film fehlen. Keine MP4 freigabefähig. Muse Originale, Claude Prüfung, Inhaber Abnahme.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur.",
+      "board": "1111333714239531707 Schmuck & Accessoires",
+      "links": [
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=instagram&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=tiktok&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=youtube&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de",
+        "https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modell_1_de"
+      ],
+      "next": "Muse benötigt A/B/C und Rechte. Claude am Film zuerst Bild 6–83 bis y636, dann Übergang 119/120, Produkt, Ton und Plattform-Ausschnitte prüfen. Inhaberabnahme offen. Keine MP4.",
+      "referenceSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "fr": {
+        "srt": "1\n00:00:00,200 --> 00:00:02,800\nQu’est-ce qui retient\nla goutte ?\n\n2\n00:00:04,600 --> 00:00:07,400\nLes deux créoles\n\n3\n00:00:11,000 --> 00:00:13,200\nDe profil\n\n4\n00:00:15,000 --> 00:00:18,000\nCascade · Modèle 1\nVoir le modèle\n",
+        "test": "ffprobe deckungsgleich R498 · Frames 6–84, 138–222, 330–396, 450–540, Ende exklusiv. Maximal 632 px DejaVu Sans Bold 54, 12,7 Zeichen/s. 6 eindeutige UTM-Ziele strukturell geprüft. Kein Film.",
+        "links": [
+          [
+            "instagram",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=instagram&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "tiktok",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=tiktok&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "youtube",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=youtube&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "facebook",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "threads",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ],
+          [
+            "pinterest",
+            "https://luxestyle.ch/fr/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_cascade_creolen_20261122&utm_content=modele_1_fr"
+          ]
+        ],
+        "assSHA256": "9c2e93230dec5232d12b6e8f59d1172a5c5df2c7b85f11868d43b86114916fa4",
+        "check": "R549 libass 540 Positionen je Sprache. 318 mit Schrift, 222 frei. Erster FR-Text 112 px gegenüber 93 px im DE-Feld. Neu gesetzt. Mittige 1:1 und 4:5, mindestens 17 px Feldrand."
+      },
+      "referenceCheck": "Identische Shopify-Medien und Versionen zu R548. Referenzhash aus R548 übernommen. Eingang leer."
+    },
+    "logCommit": "ad4e9ab7aa77324e1b8e0fc8fa85b1ce2a5bdfc5",
+    "notesCommit": "ef58620ba522ec671feeebfb516a9b36cbb5d7e6",
     "shopChanges": false,
     "adsChanges": false,
     "socialChanges": false,
