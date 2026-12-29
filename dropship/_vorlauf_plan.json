@@ -3572,6 +3572,26 @@
    "termin_utc": "2027-01-04T17:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20270105T1115": {
+   "basis_utc": "2027-01-05T11:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "multifunktionaler-kuchenhahn-mit-3-in-1-auslau-226816",
+   "handles": [
+    "multifunktionaler-kuchenhahn-mit-3-in-1-auslau",
+    "multifunktionaler-kuchenhahn-mit-3-in-1-auslau-226816",
+    "pid:15449428623745"
+   ],
+   "letzter_versuch": "2026-12-29T12:15:15Z",
+   "mc_ids": [
+    491965061,
+    491965097
+   ],
+   "reserviert_um": "2026-12-29T12:15:15Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-05T11:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -5292,6 +5312,25 @@
    "termin_utc": "2027-01-05T07:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270105T1205": {
+   "basis_utc": "2027-01-05T12:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "wasserschuhe-mit-gummisohle-142016",
+   "handles": [
+    "pid:16810679763335",
+    "wasserschuhe-mit-gummisohle",
+    "wasserschuhe-mit-gummisohle-142016"
+   ],
+   "letzter_versuch": "2026-12-29T12:14:50Z",
+   "mc_ids": [
+    491964371
+   ],
+   "reserviert_um": "2026-12-29T12:14:50Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-05T12:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -6269,6 +6308,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-29T10:38:53Z",
+ "stand": "2026-12-29T12:15:41Z",
  "version": 1
 }

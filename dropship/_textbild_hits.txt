@@ -23542,3 +23542,33 @@ gid://shopify/Product/16775714406791	13->1	Kerzenwärmer in Figurenform mit gene
 gid://shopify/Product/16775748288903	17->0	Spiralschneider für Gemüse mit Kurbel und Behälter
 gid://shopify/Product/16775748485511	12->2	Tasche für Campinggeschirr mit Tragegriffen, 24 bis 42 Liter
 gid://shopify/Product/16775803568519	55->0	UV-Shirt mit Kapuze für Herren
+gid://shopify/Product/16775885357447	100->1	Keramik-Trinkbrunnen für Katzen, automatisch
+gid://shopify/Product/16776101200263	35->0	Weihnachtsbaumdecke · 120 cm · weinrot
+gid://shopify/Product/16776574927239	18->0	Geschenkbox mit Rosen aus Seife und Grusskarte
+gid://shopify/Product/16776623260039	70->0	Wanderrucksack mit Frontschnürung und Brustgurt
+gid://shopify/Product/16776757019015	25->1	Brosche für Damen mit geflügelter Figur
+gid://shopify/Product/16776895529351	39->1	Faltbare, wasserfeste Wickelunterlage aus Baumwolle
+gid://shopify/Product/16776905064839	48->0	Leder Portemonnaie mit Blumenprägung
+gid://shopify/Product/16776993440135	35->1	Kissenbezug aus Kunstfell
+gid://shopify/Product/16777999253895	52->0	Acryl-Clutch mit Auge-Motiv, kastenförmig
+gid://shopify/Product/16778001482119	17->1	Türtrainer mit Widerstandsbändern oder Curl-Stange
+gid://shopify/Product/16778182656391	51->0	Smartwatch mit Bluetooth-Anrufen und Schrittzähler, 4 Farben
+gid://shopify/Product/16778354688391	146->1	Isolierte Alu-Folie-Thermotasche 55 cm
+gid://shopify/Product/16778380509575	19->0	Futterautomat für Hunde und Katzen mit Doppelnapf, 6 l
+gid://shopify/Product/16778395943303	49->0	Futterpuzzle gegen Schlingen für Hund und Katze
+gid://shopify/Product/16778472194439	18->1	Fitnessuhr mit eckigem Farbdisplay und Silikonband
+gid://shopify/Product/16782581891463	9->0	Luxus-Holz-Uhr Handgefertigter Chronograph
+gid://shopify/Product/16782584742279	37->1	Herrenuhr mit mehreren Zeitanzeigen und Gliederband
+gid://shopify/Product/16784707355015	66->0	Multifunktionales kabelloses Lade-Mauspad mit Handyhalter
+gid://shopify/Product/16786586337671	10->1	Hundeleine Handhaltung aus Polyester
+gid://shopify/Product/16786597577095	18->2	Elektrische Nagelfräse mit Drehregler und Handstück
+gid://shopify/Product/16786597609863	98->0	Faltbare Aufbewahrungsbox für Bürobedarf
+gid://shopify/Product/16786597872007	41->0	Lederschmuckdose für Ringe, Ketten & Armbänder
+gid://shopify/Product/16786634932615	17->1	Kleiner Lederrucksack aus Rindsleder mit Klappenfach
+gid://shopify/Product/16788889829767	19->0	Werkzeugtasche aus Oxford-Stoff mit Schultergurt
+gid://shopify/Product/16789059862919	13->0	Speisehaube mit vier stapelbaren Ebenen
+gid://shopify/Product/16789659419015	17->0	Rucksack und Tasche für Zauberwürfel
+gid://shopify/Product/16789663613319	36->0	Eierkocher-Becher mit Motivdeckel, 6 Stück
+gid://shopify/Product/16790646718855	29->0	Herren-Brusttasche mit Hartschale und Organizer
+gid://shopify/Product/16790698819975	91->0	Japanische Keramik-Suppen- und Nudelschüssel
+gid://shopify/Product/16790732374407	121->0	Häkelhemd für Herren, kurzarm mit Lochmuster

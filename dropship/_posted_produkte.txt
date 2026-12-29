@@ -1857,3 +1857,9 @@ slug:luftiger-strick-cardigan-mit-glockenarmeln
 name:kurzesrückenfreieskleidmitschleife
 pid:16817638932871
 slug:ruckenfreies-abendkleid-in-weiss
+name:wasserschuhemitgummisohle
+pid:16810679763335
+slug:wasserschuhe-mit-gummisohle
+name:wasserhahnaufsatz3in1
+pid:15449428623745
+slug:multifunktionaler-kuchenhahn-mit-3-in-1-auslau
