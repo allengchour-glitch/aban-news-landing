@@ -1,7 +1,7 @@
-import {lernweg} from "./einstieg.mjs?v=17";
+import {lernweg} from "./einstieg.mjs?v=18";
 import {lauf} from "./etagen.mjs?v=14";
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=17";
-import { plaetze, etagenzug } from "./tarnung.mjs?v=17";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=18";
+import { plaetze, etagenzug } from "./tarnung.mjs?v=18";
 import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=13";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
@@ -22,8 +22,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=17";
-import { grafik } from "./bild.mjs?v=17";
+} from "./runde.mjs?v=18";
+import { grafik } from "./bild.mjs?v=18";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),

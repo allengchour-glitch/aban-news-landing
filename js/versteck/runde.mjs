@@ -1,3 +1,4 @@
+import {platzplan,einrichten} from "./plaetze.mjs?v=18";
 import {gleich,lauf,stufe,treppenhaus,geländer,eintritt,hoehe} from "./etagen.mjs?v=14";
 import { lage,architektur } from "./viertel.mjs?v=13";
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
@@ -118,7 +119,9 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     ["2,2",-20],["2,3",-20],["3,4",-24],
     ["-2,2",-25],["-2,3",-26],["-3,4",-23],
   ]) : null;
-  const empfang=(x,z)=>lobby && Math.abs(x)<4 && Math.abs(z)<5;
+  const mitte=!platz && !lobby ? platzplan(n) : null;
+  const empfang=(x,z)=>!platz && (lobby ? Math.abs(x)<4 && Math.abs(z)<5 :
+    Math.abs(x)<=4 && Math.abs(z)<=5);
   const bau=!platz && n!==hafen && architektur(n,a);
   // Vor und hinter den Durchgängen Platz zum Einlenken lassen.
   const durchgang=new Set();
@@ -130,6 +133,14 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     for (let z = -innen; z <= innen; z++) {
       if(!platz && treppenhaus(x,z)){
         if(geländer(x,z))add(x,z,-19);
+        continue;
+      }
+      if(mitte && empfang(x,z)){
+        const ort=mitte.get(x+","+z);
+        if(ort){
+          add(x,z,ort.typ);
+          teile.at(-1).winkel=ort.winkel;
+        }
         continue;
       }
       if (n===hafen) {
@@ -179,7 +190,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   // Startpunkte bleiben erhalten, nur die bewegliche Einrichtung wechselt.
   if(planNr){
     seed=1+((planNr>>>0)%2147483646);
-    const mobil=teile.filter(t=>t.typ>0);
+    const mobil=teile.filter(t=>t.typ>0 && !empfang(t.x,t.z));
     for(let i=mobil.length-1;i>0;i--){
       const j=Math.floor(zufall()*(i+1));
       [mobil[i].typ,mobil[j].typ]=[mobil[j].typ,mobil[i].typ];
@@ -201,7 +212,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     while(besucht.size+block.size<(2*a+1)**2){
       let wahl=-1,best=0;
       teile.forEach(({x,z,typ},i)=>{
-        if(typ===-1||typ===-19)return;
+        if(typ===-1||typ===-19||empfang(x,z))return;
         const k=key(x,z);
         if(!schritte.some(d=>besucht.has(k+d)))return;
         const wert=(schritte.some(d=>!block.has(k+d)&&!besucht.has(k+d))?4:0)+(typ===-17||typ===-18?1:2);
@@ -287,7 +298,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   for(let i=teile.length-1;i>=0;i--){
     const t=teile[i],{x,z,typ}=t;
     if(Math.max(Math.abs(x),Math.abs(z))===a || typ===-19)continue;
-    if(wegzone(x,z)||breiter.has(key(x,z))){
+    if(wegzone(x,z)||(breiter.has(key(x,z)) && !mitte?.has(x+","+z))){
       block.delete(key(x,z));
       teile.splice(i,1);
       entfernt.add(typ);
@@ -341,6 +352,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
       o.typ=-31;
     }
   }
+  if(mitte)einrichten(n,teile);
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
   const waende=new Set(teile.filter(t=>t.typ<0 && t.typ>-20).map(t=>key(t.x,t.z)));
