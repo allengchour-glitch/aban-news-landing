@@ -14,7 +14,7 @@
   var msgs = en ? [
     { t: "🔎 Are you recommended by AI? <b>Check free</b> →", h: "/ki-erwaehnungs-check.html" },
     { t: "✍️ Free AI Toolkit — texts &amp; a roadmap in minutes →", h: "/en/ki-werkzeug.html" },
-    { t: "📬 Daily 5-min AI briefing — <b>subscribe free</b> →", h: SUB }
+    { t: "📬 5-min AI briefing, relaunching soon — <b>subscribe free</b> →", h: SUB }
   ] : [
     { t: "🔎 Wirst du von KI empfohlen? <b>Gratis prüfen</b> →", h: "/ki-erwaehnungs-check.html" },
     { t: "✍️ Gratis KI-Werkzeug — Texte &amp; Fahrplan in Minuten →", h: "/ki-werkzeug.html" },
