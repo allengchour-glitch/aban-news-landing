@@ -22553,3 +22553,23 @@ gid://shopify/Product/15454915297665	staubsauger	Stielstaubsauger mit abnehmbare
 gid://shopify/Product/15454915887489	buerste	Beheizte Rundbürste mit Display, mit oder ohne Infrarot
 gid://shopify/Product/15454915985793	buerste	Kabellose Glättbürste mit Temperaturwahl
 gid://shopify/Product/15454916116865	flasche	Thermosflasche mit Tragebügel und 580 ml Volumen
+gid://shopify/Product/15455081136513	kleid	Minikleid für Damen mit Zierband an der Taille
+gid://shopify/Product/15455225119105	kleid	Damenkleid mit Stickerei und Dreiviertelärmeln
+gid://shopify/Product/15455374246273	ventilator	Handventilator mit LED-Licht und Powerbank-Funktion
+gid://shopify/Product/15455431852417	rock	Langer Damenrock mit transparenten Lagen und Volant
+gid://shopify/Product/15455487000961	buerste	Gesichtsreinigungsbürste mit ovalem Noppenfeld
+gid://shopify/Product/15455487132033	buerste	Gesichtsreinigungsbürste mit fünf Stufen
+gid://shopify/Product/15496498839937	tasche	Satteltasche mit LED-Blinker und Fernbedienung
+gid://shopify/Product/15496509522305	becher	Dampfbecher zur Scheinwerferaufbereitung
+gid://shopify/Product/15496512668033	bluse	Damenbluse mit Flügelärmeln und Lochstickerei
+gid://shopify/Product/15496513159553	bluse	Hemdbluse für Damen mit Brusttasche und langen Ärmeln
+gid://shopify/Product/15496530788737	rucksack	Katzenrucksack mit rundem Sichtfenster
+gid://shopify/Product/15496580006273	shirt	Longshirt mit Goldfisch-Stickerei für Damen
+gid://shopify/Product/15496581808513	hemd	Kurzarm-Strickhemd für Herren mit Blumenquadraten
+gid://shopify/Product/15496582005121	hemd	Kurzarm-Strickhemd für Herren mit Häkelblumen
+gid://shopify/Product/15497378988417	rucksack	Kamerarucksack mit unterteiltem Objektivfach
+gid://shopify/Product/15497422143873	kissen	Bodenkissen rund mit Boho-Muster, 50 cm
+gid://shopify/Product/15497422897537	shirt	Langarm-Poloshirt für Herren mit Kontraststreifen
+gid://shopify/Product/15497433579905	hemd	Gestreiftes Langarmhemd für Herren mit Schriftzug
+gid://shopify/Product/15497438232961	rucksack	Kamerarucksack für Drohne und Laptop mit Stativhalter
+gid://shopify/Product/15497442984321	armband	Damenarmband mit Steinen im Blattmuster, 19 cm
