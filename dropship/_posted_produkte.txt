@@ -1873,3 +1873,5 @@ slug:kurzgewandte-daunenjacke-fur-winter
 slug:cjreel-cjly190925401az
 pid:16810407887239
 slug:bedrucktes-kleid-mit-v-ausschnitt-und-langen-a
+pid:16822626353543
+slug:damen-armbanduhr-mit-stahlband-und-quarzwerk
