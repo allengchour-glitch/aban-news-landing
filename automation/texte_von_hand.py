@@ -24,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
+from seo_titel_grenze import MARKE as SHOP_MARKE                                          # noqa: E402  () = ohne Shop-Zusatz (Autopilot auf main ist repariert)
 SICHER = os.path.join(os.path.dirname(HIER), "dropship", "texte-von-hand", "sicherung.jsonl")
 ENDEN = ('<div class="ls-produktdetails"', "<!-- ls-fakten-v1 -->", '<div class="ls-fakten"', '<div style="background:#f7faf7', "<h3>Versand &amp; Lieferung</h3>", "<h3>Versand & Lieferung</h3>")
 ENDEN_CH = ("<h4>Details</h4>", "<h4>Warum bei LuxeStyle kaufen?</h4>")   # Artikel ab Schweizer Lager haben keinen Faktenblock; ohne diese Marke würden Details, Versandkasten und Warnhinweise mit ersetzt (28.12.2026)
@@ -107,9 +108,12 @@ def pruefe(z):
     return f
 
 
-def marke(t):
-    """Suchtitel mit genau EINER Marke am Ende (28.12.2026: 37 Artikel trugen «| LuxeStyle CH | LuxeStyle CH», weil die Eingabezeile sie schon enthielt)."""
-    return re.sub(r"(?:\s*[|–-]\s*LuxeStyle(?:\s*CH)?)+\s*$", "", t).strip() + " | LuxeStyle CH"
+def marke(t, ohne=None):
+    """Suchtitel OHNE Shop-Zusatz: Google nimmt ihn als Produkttitel, und das Theme hängt « – LuxeStyle» selbst an (GOOGLE-TITEL-2112.md).
+    29.12.2026: Hier stand der Zusatz fest im Code, darum trugen 465 schon bereinigte Artikel ihn nach den ChatGPT-Lieferungen wieder.
+    Dieselbe Weiche wie die Importer (seo_titel_grenze.MARKE): ohne reparierten Autopiloten auf main genau EINE Marke am Ende."""
+    kern = re.sub(r"(?:\s*[|–-]\s*LuxeStyle(?:\s*CH)?)+\s*$", "", t).strip()
+    return kern if (not SHOP_MARKE if ohne is None else ohne) else kern + " | LuxeStyle CH"
 
 
 def lauf(zeilen, gql, scharf, melde=print):
@@ -125,7 +129,8 @@ def lauf(zeilen, gql, scharf, melde=print):
         soll = {"title": z.get("titel") or p["title"], "descriptionHtml": text,
                 "seo": {"title": marke(z["seo_titel"]) if z.get("seo_titel") else p["seo"]["title"], "description": z.get("seo_text") or p["seo"]["description"]}}
         norm = (lambda h: OHNE(H.unescape(h or ""))) if z.get("nur_tags") else (lambda h: re.sub(r"\s+", "", H.unescape(re.sub(r"<[^>]+>", "", h or ""))))   # nur_tags: der Text bleibt gleich, nur das HTML ändert sich
-        gleich = lambda q: q["title"] == soll["title"] and norm(q["descriptionHtml"]) == norm(text) and q["seo"]["title"] == soll["seo"]["title"] and q["seo"]["description"] == soll["seo"]["description"]
+        such = lambda q: q["seo"]["title"] or q["title"]                                       # Suchtitel = Produkttitel speichert Shopify als null
+        gleich = lambda q: q["title"] == soll["title"] and norm(q["descriptionHtml"]) == norm(text) and such(q) == such(soll) and q["seo"]["description"] == soll["seo"]["description"]
         if gleich(p):
             n["gleich"] += 1; continue
         melde(f"  {'→' if scharf else '·'} {z['id']} {p['title'][:60]} ⇒ {soll['title']}")
@@ -167,8 +172,10 @@ def selbsttest():
         nonlocal n
         n += 1
         if not x: F.append(name)
-    ok("Marke einmal", [marke("Ring"), marke("Ring | LuxeStyle CH"), marke("Ring | LuxeStyle"), marke("Ring | LuxeStyle CH | LuxeStyle CH")] == ["Ring | LuxeStyle CH"] * 4)
-    ok("Marke im Titel bleibt", marke("LuxeStyle Tasche") == "LuxeStyle Tasche | LuxeStyle CH")
+    vier = ("Ring", "Ring | LuxeStyle CH", "Ring – LuxeStyle", "Ring | LuxeStyle CH | LuxeStyle CH")
+    ok("ohne Shop-Zusatz", [marke(t, True) for t in vier] == ["Ring"] * 4)
+    ok("alte Form: Marke einmal", [marke(t, False) for t in vier] == ["Ring | LuxeStyle CH"] * 4)
+    ok("Marke im Titel bleibt", marke("LuxeStyle Tasche", True) == "LuxeStyle Tasche" and marke("LuxeStyle Tasche", False) == "LuxeStyle Tasche | LuxeStyle CH")
     z = {"id": "1", "kopf": "Neu.", "punkte": ["a"], "wissen": [["SIM", "nötig"]]}
     fakten, kasten, versand = '<div class="ls-produktdetails"><p>F</p></div>', '<div style="background:#f7faf7;">S</div>', "<h3>Versand &amp; Lieferung</h3><p>V</p>"
     for name, ende in (("Fakten", fakten + kasten), ("Kasten", kasten), ("Versand", versand), ("Schweizer Lager", "<h4>Details</h4><ul><li>M</li></ul><h4>Warum bei LuxeStyle kaufen?</h4>"), ("Schweizer Lager ohne Details", "<h4>Warum bei LuxeStyle kaufen?</h4><p>⚠️</p>"),
@@ -230,7 +237,9 @@ def selbsttest():
 
     def gql(q, v):
         if "productUpdate" in q:
-            schrieb.append(v); S[v["p"]["id"].split("/")[-1]].update({k: w for k, w in v["p"].items() if k != "id"}); return {"productUpdate": {"userErrors": []}}
+            schrieb.append(v); a = S[v["p"]["id"].split("/")[-1]]; a.update({k: w for k, w in v["p"].items() if k != "id"})
+            if a["seo"]["title"] == a["title"]: a["seo"] = {**a["seo"], "title": None}      # wie Shopify: Suchtitel = Produkttitel wird null
+            return {"productUpdate": {"userErrors": []}}
         return {"product": json.loads(json.dumps(S.get(v["i"].split("/")[-1])))}
     global SICHER
     alt, SICHER = SICHER, os.devnull
@@ -238,7 +247,8 @@ def selbsttest():
     still = lambda *a: None
     ok("Probelauf schreibt nicht", lauf(Z, gql, False, still)["offen"] == 1 and not schrieb)
     r = lauf(Z, gql, True, still)
-    ok("schreibt, überspringt gesperrte und fehlende", r["geschrieben"] == 1 and r["von Hand"] == 2 and len(schrieb) == 1 and S["1"]["seo"] == {"title": "Neu | LuxeStyle CH", "description": "B"})
+    ok("schreibt, überspringt gesperrte und fehlende", r["geschrieben"] == 1 and r["von Hand"] == 2 and len(schrieb) == 1 and S["1"]["seo"] == {"title": None if marke("Neu") == "Neu" else marke("Neu"), "description": "B"})
+    ok("Suchtitel null = Produkttitel: zweiter Lauf schreibt nichts", lauf(Z[:1], gql, True, still)["gleich"] == 1 and len(schrieb) == 1)
     ok("zweiter Lauf tut nichts", lauf(Z, gql, True, still)["gleich"] == 1 and len(schrieb) == 1)
     S["1"]["title"] = "Alt"
     ok("Rücklesen meldet Abweichung", lauf(Z[:1], lambda q, v: {"productUpdate": {"userErrors": []}} if "productUpdate" in q else gql(q, v), True, still)["Fehler"] == 1)

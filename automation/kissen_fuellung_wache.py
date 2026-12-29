@@ -20,6 +20,7 @@ import sys
 import time
 
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
+from seo_titel_grenze import seo_titel                                                      # noqa: E402  ohne Shop-Zusatz, sobald der Autopilot auf main repariert ist
 SICHER = os.path.join(os.path.dirname(HIER), "dropship", "_kissen_fuellung_vorher.jsonl")
 GRENZE = 300
 SATZ = "Geliefert wird der Bezug ohne Innenkissen."
@@ -194,7 +195,7 @@ def main():
             p = gql(FRAGE, {"i": [p["id"]]})["nodes"][0]; u = urteil(p) if p and p["status"] == "ACTIVE" else ""
         if not u: continue
         n[u] += 1; i = p["id"].split("/")[-1]; t = NEU.get(i) or titel(p["title"])
-        soll = {"title": t, "descriptionHtml": text(p["descriptionHtml"]), "seo": {"title": f"{t} | LuxeStyle CH" if t != p["title"] and len(t) <= 55 else p["seo"]["title"], "description": seo(p["seo"], p["title"], t)}}
+        soll = {"title": t, "descriptionHtml": text(p["descriptionHtml"]), "seo": {"title": seo_titel(t) if t != p["title"] and len(t) <= 55 else p["seo"]["title"], "description": seo(p["seo"], p["title"], t)}}
         print(f"  {u:8} {i} {max(gewichte(p))} g | {p['title']} ⇒ {t}")
         if "--lang" in sys.argv: print("     vorher:", eigen(p["descriptionHtml"])[:420], "\n     nachher:", eigen(soll["descriptionHtml"])[:420], "\n     Suche:", soll["seo"]["description"])
         if not scharf: continue

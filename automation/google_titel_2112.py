@@ -63,7 +63,7 @@ import time
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 REPO = os.path.dirname(HIER)
-from seo_titel_grenze import kuerzen, GRENZE  # noqa: E402  dieselbe Wortgrenzen-Kürzung wie seo_titel.mjs (70)
+from seo_titel_grenze import kuerzen, GRENZE, ohne_marke_frei  # noqa: E402  dieselbe Wortgrenzen-Kürzung wie seo_titel.mjs (70)
 
 ORDNER = os.path.join(REPO, "dropship", "google-titel-2112")
 LEDGER = os.path.join(ORDNER, "ledger.tsv")
@@ -205,6 +205,8 @@ def bewerte_autopilot(runs, jetzt):
 
 def autopilot_heute(jetzt):
     heute = jetzt.strftime("%Y-%m-%d")
+    if ohne_marke_frei():   # 29.12.2026: der Autopilot auf main setzt seit dem 21.12. keinen Zusatz mehr → die Sperre kostete nur Zeit (Rest 15'254)
+        return True, "nicht nötig, der Autopilot auf main setzt keinen Zusatz mehr"
     try:
         p = subprocess.run(["gh", "api", f"repos/{REPO_GH}/actions/workflows/shop-autopilot.yml/runs?created=>={heute}&per_page=20",
                             "--jq", "[.workflow_runs[] | {status, conclusion, created_at}]"], capture_output=True, text=True, timeout=90)
@@ -322,6 +324,23 @@ def lies_sicherung(ordner=None):
                 continue
             out.setdefault(int(d["pid"]), d)
     return out
+
+
+def heute_im_ledger(heute, pfad=None):
+    """Zahl der heute geschriebenen Zeilen («ok»). stand.json wird erst am Laufende geschrieben, ein Container-Neustart löschte den Zähler."""
+    try:
+        return sum(1 for z in open(pfad or LEDGER, encoding="utf-8") if z.startswith(heute) and z.rstrip("\n").split("\t")[5:6] == ["ok"])
+    except OSError:
+        return 0
+
+
+def letzter_nachlauf(stand, pfad=None):
+    """Jüngerer Zeitpunkt aus stand.json und Ledger (bis 29.12.2026 stand hier der 22.12., obwohl täglich geschrieben wurde)."""
+    try:
+        l = max((z[:20] for z in open(pfad or LEDGER, encoding="utf-8") if z[:2] == "20"), default="")
+    except OSError:
+        l = ""
+    return max((stand.get("letzter_lauf") or {}).get("zeit") or "", l) or None
 
 
 def lies_stand():
@@ -666,6 +685,7 @@ def lauf(scharf, probe=0):
     stand = lies_stand()
     if stand.get("datum") != heute:
         stand.update({"datum": heute, "geschrieben": 0})
+    stand["geschrieben"] = max(stand.get("geschrieben", 0), heute_im_ledger(heute))   # ein abgebrochener Lauf schreibt stand.json nicht mehr
     deckel = (frei or {}).get("deckel", 0)
     if os.environ.get("DECKEL", "").isdigit():
         deckel = min(deckel, int(os.environ["DECKEL"])) if scharf else int(os.environ["DECKEL"])
@@ -841,7 +861,7 @@ def pruefen(nur_zahlen=False, frisch=False):
             f"gesperrt {a.get('gesperrt', 0)}, Impressionen {a.get('impressionen', 0)}, POD {a.get('pod', 0)}) · Rückfall {len(rueck)} · "
             f"bearbeitet {z['geschrieben_gesamt']} · Varianten Code/EN {var_bef} von {var_off} Angeboten · Export {z['export']}")
     warn = []
-    letzter = ((stand.get("letzter_lauf") or {}).get("zeit") or "")
+    letzter = letzter_nachlauf(stand)
     for grund in warnungen(len(rueck), letzter, jetzt, bool(stand.get("durch")), len(offen_alt)):
         warn.append(grund + (f" (z. B. {rueck[0]['pid']} {rueck[0]['seo']!r})" if grund.startswith("Rückfall") else ""))
     if warn:
@@ -876,6 +896,7 @@ def messen():
 
 # ── Selbsttest + Mutationsprobe ─────────────────────────────────────────────────────────────────────────────
 def selbsttest():
+    import tempfile
     f = []
     n = [0]
 
@@ -966,6 +987,15 @@ def selbsttest():
          [x["pid"] for x in reihenfolge(kk, {5}, True)][0], 5)
     soll("Reihenfolge erster Tag: reproduzierbar", reihenfolge(kk, set(), True), reihenfolge(list(reversed(kk)), set(), True))
     # Autopilot-Sperre
+    with tempfile.TemporaryDirectory() as td:
+        lp = os.path.join(td, "ledger.tsv")
+        open(lp, "w", encoding="utf-8").write("zeit\tpid\talt\tneu\tregel\tstand\tnotiz\n2026-12-28T20:13:22Z\t1\ta\tb\tZusatz weg\tok\t\n"
+                                              "2026-12-29T09:00:00Z\t2\ta\tb\tZusatz weg\tok\t\n2026-12-29T09:00:01Z\t3\ta\tb\tRückweg\tzurueck\t\n")
+        soll("Ledger zählt nur heute geschriebene", heute_im_ledger("2026-12-29", lp), 1)
+        soll("Ledger fehlt → 0", heute_im_ledger("2026-12-29", lp + "x"), 0)
+        soll("letzter Nachlauf aus dem Ledger", letzter_nachlauf({"letzter_lauf": {"zeit": "2026-12-22T15:26:43Z"}}, lp), "2026-12-29T09:00:01Z")
+        soll("letzter Nachlauf aus dem Stand", letzter_nachlauf({"letzter_lauf": {"zeit": "2026-12-30T01:00:00Z"}}, lp), "2026-12-30T01:00:00Z")
+        soll("nie gelaufen", letzter_nachlauf({}, lp + "x"), None)
     j = dt.datetime(2026, 12, 21, 16, 0)
     soll("Autopilot: kein Lauf", bewerte_autopilot([], j)[0], False)
     soll("Autopilot: läuft", bewerte_autopilot([{"status": "in_progress"}], j)[0], False)
@@ -975,7 +1005,6 @@ def selbsttest():
     soll("Autopilot: fertig, aber 22:00", bewerte_autopilot([{"status": "completed", "created_at": "2026-12-21T12:50:00Z"}],
                                                             dt.datetime(2026, 12, 21, 22, 0))[0], False)
     # Freigabe
-    import tempfile
     with tempfile.TemporaryDirectory() as td:
         fp = os.path.join(td, "frei.txt")
         soll("Freigabe fehlt", lies_freigabe(fp, heute), None)
@@ -1046,6 +1075,8 @@ def selbsttest():
 
 
 MUTATIONEN = [
+    ("Tageszähler zählt alle Tage", "if z.startswith(heute) and", "if"),
+    ("Tageszähler zählt den Rückweg mit", '.split("\\t")[5:6] == ["ok"])', '.split("\\t")[5:6])'),
     ("Ende-Anker weg", r'LuxeStyle(?:\s+(?:CH|Schweiz))?\s*$")', r'LuxeStyle(?:\s+(?:CH|Schweiz))?\s*")'),
     ("Trenner weg", r'SUF = re.compile(r"(?:\s*\|\s*|\s+[–—-]\s*)LuxeStyle', r'SUF = re.compile(r"(?:\s*\|\s*|\s*)LuxeStyle'),
     ("halbe Marke ohne 70er-Grenze", "if neu == kern and i == 0 and len(kern) == GRENZE:", "if neu == kern and i == 0:"),
