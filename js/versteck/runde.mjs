@@ -245,7 +245,7 @@ export function start(s, n, max, weiter = false) {
     });
   }
 }
-export function aktion(s, p, a, feld, wurfwinkel) {
+export function aktion(s, p, a, feld, wurfwinkel, maske, auswahl) {
   if (!p || !p.dabei || p.aus || !Object.hasOwn(dauer, a) || p.cd[a] > 0) return;
   const jagt = s.sucher === p.id;
   if (a === "quak") {
@@ -264,7 +264,10 @@ export function aktion(s, p, a, feld, wurfwinkel) {
     return;
   if (a === "wechsel") {
     const d = welten[s.welt][5];
-    p.form = d[(d.indexOf(p.form) + 1) % 4];
+    if (maske!==undefined) {
+      if (!Number.isInteger(maske) || !auswahl?.has(maske) || maske===p.form) return;
+      p.form=maske;
+    } else p.form = d[(d.indexOf(p.form) + 1) % 4];
   }
   if (s.chaos && a === "pfiff") {
     s.schalen = s.schalen.filter(b => b.von !== p.id);
