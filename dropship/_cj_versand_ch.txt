@@ -4196,3 +4196,4 @@ gid://shopify/Product/15449429410177	ok	Bluetooth-Lautsprecher mit kabelloser La
 gid://shopify/Product/15504149578113	ok	Runde Smartwatch mit Edelstahlgehäuse und Krone
 gid://shopify/Product/15516154626433	ok	Smartwatch mit eckigem Display und Aluminiumgehäuse
 gid://shopify/Product/16732316402055	nicht-versendbar	LED-Spiegelleuchte mit schwenkbarem Arm
+gid://shopify/Product/16801400881543	ok	Indoor-Kräutergarten mit LED-Pflanzenlampe
