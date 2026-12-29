@@ -4084,3 +4084,4 @@ gid://shopify/Product/15495191265665	ok	Akku-Glätteisen mit drei Temperaturstuf
 gid://shopify/Product/16609740095879	ok	Turbo-Handgebläse mit Akku und 3 Stufen, USB-C
 gid://shopify/Product/16800691028359	ok	Nachtlicht Wal oder Robbe mit Farbwechsel und Akku
 gid://shopify/Product/15504114418049	ok	Elektrische Luftpumpe fürs Auto, mit Kabel oder Akku
+gid://shopify/Product/16603302199687	ok	Elektrische Grillbürste mit Akku und Walzenkopf

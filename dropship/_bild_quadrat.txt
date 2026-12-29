@@ -411,3 +411,7 @@
 16816960471431	499x500 -> 500x500	Eingabestift für Grafiktablett CTL-471
 16817770627463	609x441 -> 609x609	Digitale Küchenwaage bis 5 kg
 16822562259335	tag-veraltet 660x600	Bremskolbenrücksteller mit Ratsche
+16603764031879	tag-veraltet 664x600	Kurzarm-Radanzug
+16610148843911	tag-veraltet 600x889	Sportliche Umhängetasche mit USB-Ladeanschluss
+16640392888711	tag-veraltet 605x600	USB-Rucksack mit integrierter USB-Anschlüsse
+16816566337927	tag-veraltet 605x600	Chenille-Kissenbezug im nordischen Stil
