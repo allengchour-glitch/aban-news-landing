@@ -4241,3 +4241,6 @@ gid://shopify/Product/15479484154241	ok	GTS8 Smartwatch mit Bluetooth
 gid://shopify/Product/15479488250241	ok	Retro-Bluetooth-Lautsprecher mit Liedtext-Anzeige
 gid://shopify/Product/15480461918593	ok	Sport Smartwatch mit Bluetooth-Anruffunktion
 gid://shopify/Product/15494498550145	ok	Nylon Kameratasche für DSLR
+gid://shopify/Product/15497378988417	ok	Kamerarucksack mit unterteiltem Objektivfach
+gid://shopify/Product/15497472115073	ok	Solar-Ladegerät für Handy & Tablet
+gid://shopify/Product/15504105931137	ok	Smartwatch für Outdoor & Sport mit Bluetooth-Anruf
