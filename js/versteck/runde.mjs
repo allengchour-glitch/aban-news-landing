@@ -1,3 +1,4 @@
+import { lage,architektur } from "./viertel.mjs?v=9";
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
 export const hafen = 12;
 export const welten = [
@@ -84,7 +85,7 @@ const hoefe = [
   [[".....",".F.SS","...SS",".D...",".D.B."],["..B..","S..FF","S....","..DD.","E...."]],
   [[".....",".N.HH","...HH",".B..W",".E.V."],[".W...","..HH.","E.HH.","....T","..PN."]],
 ];
-export function karte(n, a = randfeld) {
+export function karte(n, a = randfeld, platz=false) {
   const innen = a - 1;
   const teile = [],
     block = new Set(),
@@ -104,6 +105,7 @@ export function karte(n, a = randfeld) {
     }
   }
   const arten = welten[n][5];
+  const bau=!platz && n!==hafen && architektur(n,a);
   for (let x = -innen; x <= innen; x++)
     for (let z = -innen; z <= innen; z++) {
       if (n===hafen) {
@@ -118,6 +120,12 @@ export function karte(n, a = randfeld) {
         const plan=hoefe[hof][variante];
         const k=plan[v%6][u%6];
         if (k!==".") add(x,z,ladung[k]);
+        continue;
+      }
+      if (!platz) {
+        const id=x+","+z;
+        const typ=bau.wand.get(id) || (!bau.tuer.has(id) && lage(n,x,z,innen,arten));
+        if(typ) add(x,z,typ);
         continue;
       }
       if (!(x % 3) || !(z % 3)) continue;
@@ -138,6 +146,33 @@ export function karte(n, a = randfeld) {
       if ((n === 3 && Math.abs(x) % 3 === 1) || (n === 2 && z === -4) || r < 0.34) add(x, z, -1);
       else add(x, z, arten[Math.floor(zufall() * 4)]);
     }
+  // Fluchtwege offen halten. Bei einer abgeschnittenen Nische zuerst
+  // ein Möbelstück, nur bei Bedarf ein Wandstück zum Durchgang machen.
+  if(bau){
+
+    const schritte=[1,-1,2*a+1,-2*a-1];
+    const besucht=new Set([0]);
+    function fuellen(k){
+      const stapel=[k];besucht.add(k);
+      for(const i of stapel)for(const d of schritte)if(!block.has(i+d)&&!besucht.has(i+d)){
+        besucht.add(i+d);stapel.push(i+d);
+      }
+    }
+    fuellen(0);
+    while(besucht.size+block.size<(2*a+1)**2){
+      let wahl=-1,best=0;
+      teile.forEach(({x,z,typ},i)=>{
+        if(typ===-1)return;
+        const k=key(x,z);
+        if(!schritte.some(d=>besucht.has(k+d)))return;
+        const wert=(schritte.some(d=>!block.has(k+d)&&!besucht.has(k+d))?4:0)+(typ===-17||typ===-18?1:2);
+        if(wert>best){wahl=i;best=wert}
+      });
+      if(wahl<0)break;
+      const [{x,z}]=teile.splice(wahl,1),k=key(x,z);
+      block.delete(k);fuellen(k);
+    }
+  }
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
   function frei(x, z) {
