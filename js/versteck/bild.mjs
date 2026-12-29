@@ -2,7 +2,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
 import { pflaster } from "./landschaft.mjs?v=8";
 import { effekte as baueEffekte } from "./effekte.mjs?v=5";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=8";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=9";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -307,6 +307,72 @@ function ding(n, c, hut) {
       ball(g,rot,0,.27,0,.25,.25,.25);
       break;
     }
+    case 100: // Markierungsboje
+      rund(g,0x25405c,0,.1,0,.73,.2,.73);
+      ball(g,rot,0,.36,0,.78,.58,.78);
+      rund(g,weiss,0,.41,0,.79,.13,.79);
+      rund(g,rot,0,.73,0,.19,.28,.19);
+      ring(g,gold,0,.93,0,.26,.28,.25);
+      break;
+    case 101: // Kühlbox mit Verschlüssen
+      box(g,0x327dd1,0,.28,0,.85,.56,.63);
+      box(g,weiss,0,.61,0,.89,.14,.69);
+      box(g,0x7de7f2,0,.7,0,.67,.04,.46);
+      for(const i of paar)box(g,0x162f50,i*.26,.51,.33,.105,.18,.064);
+      break;
+    case 102: // Geflochtener Hummerkorb
+      for(let i=0;i<4;i++)rund(g,i%2?0xc58542:0xedb958,0,.08+i*.16,0,.84,.14,.84);
+      for(let i=0;i<8;i++)box(g,holz,.4*Math.sin(i*pi/4),.34,.4*Math.cos(i*pi/4),.06,.65,.06);
+      rund(g,0x4c2d27,0,.64,0,.41,.03,.41);
+      ring(g,0xf7ce7b,0,.67,0,.51,.51,.5,0,pi/2);
+      break;
+    case 103:
+      rund(g,dunkel,0,.09,0,.74,.18,.74);
+      for(const i of paar)box(g,gold,i*.33,.37,0,.085,.56,.12);
+      rund(g,0x294657,0,.68,0,.66,.48,.66,0,pi/2);
+      rund(g,0xffe389,0,.68,.25,.53,.06,.53,0,pi/2);
+      ball(g,weiss,0,.68,.28,.36,.36,.09);
+      break;
+    case 104:
+      ball(g,0x65cad1,0,.32,0,.63,.61,.61);
+      ring(g,0x197c94,-.28,.36,0,.36,.37,.32);
+      rund(g,0x65cad1,.32,.43,0,.14,.39,.14,-.67);
+      rund(g,0x197c94,0,.61,0,.43,.07,.43);
+      ball(g,gold,0,.69,0,.15,.13,.15);
+      break;
+    case 105:
+      rund(g,0xbc573a,0,.2,0,.54,.4,.54);
+      rund(g,0xf69c56,0,.4,0,.64,.1,.64);
+      ball(g,0x288a53,0,.79,0,.32,.92,.33);
+      for(const i of paar){
+        ball(g,0x53bb68,i*.22,.76+i*.07,0,.19,.45,.21,-i*.6);
+        ball(g,0xff688c,i*.31,.95+i*.07,0,.15,.12,.16);
+      }
+      break;
+    case 106:
+      box(g,0xf85934,0,.29,0,.82,.56,.43);
+      box(g,dunkel,0,.63,0,.48,.13,.1);
+      rund(g,dunkel,-.15,.29,.22,.39,.05,.39,0,pi/2);
+      rund(g,0x637684,-.15,.29,.25,.22,.04,.22,0,pi/2);
+      box(g,0xffdf86,.2,.4,.22,.25,.095,.05);
+      for(const i of paar)ball(g,weiss,.2+i*.076,.2,.25,.11,.11,.08);
+      rund(g,0xd3deeb,.28,.8,-.11,.028,.55,.028,-.26);
+      break;
+    case 107:
+      ball(g,0x19625f,0,.24,0,.89,.53,.58);
+      for(const i of paar){
+        ring(g,holz,0,.48,i*.11,.42,.32,.23);
+        box(g,0xe6ac55,i*.21,.25,0,.066,.44,.55);
+      }
+      box(g,weiss,.15,.36,.27,.19,.14,.04,.24);
+      break;
+    case 108: // Kleine Truhe mit Smaragd
+      box(g,0x602c32,0,.14,0,.52,.28,.39);
+      box(g,0xd88132,0,.32,0,.54,.12,.4);
+      for(const i of paar)box(g,gold,i*.17,.19,0,.055,.4,.42);
+      box(g,gold,0,.22,.21,.11,.13,.04);
+      box(g,0x43ffcf,0,.43,0,.13,.13,.13,pi/4);
+      break;
     case 19:
       ball(g, weiss, 0, 0.332, 0, 0.42, 0.67, 0.42);
       ball(g, 0xd93c50, 0, 0.692, 0, 0.96, 0.53, 0.96);
@@ -928,7 +994,7 @@ export function grafik(canvas) {
       }
     muenzen.instanceMatrix.needsUpdate = true;
     for (const e of sichtbar) {
-      if (!["serie", "gefangen", "treffer", "wechsel", "reingelegt", "gold", "mut", "tunnel", "kopie", "tanz"].includes(e.a))
+      if (!["schatz", "serie", "gefangen", "treffer", "wechsel", "reingelegt", "gold", "mut", "tunnel", "kopie", "tanz"].includes(e.a))
         continue;
       const u = 1 - Math.min(1, e.t);
       for (let i = 0; i < (ruhig.matches ? 0 : 19) && konfetti.count < 256; i++) {
@@ -1058,15 +1124,19 @@ export function grafik(canvas) {
     const aktiv = new Set();
     const requisiten = s.phase === "jagd" || s.phase === "verstecken" ? [...(s.schalen || [])] : [];
     if (s.torte) requisiten.push(s.torte);
+    if(s.phase==="jagd") s.schaetze?.forEach((m,i)=>{
+      if(!m.weg) requisiten.push({...m,id:"schatz"+i,form:108,dabei:true});
+    });
     for (const p of [...s.spieler, ...(s.kopien || []), ...requisiten]) {
-      if (!p.dabei || p.aus || (wartet && p !== ich) || (p.schutz && p !== ich && !ich.scan)) continue;
+      const erfasst=ich.scan && p!==ich && (!s.scanRadius || Math.hypot(ich.x-p.x,ich.z-p.z)<=s.scanRadius);
+      if (!p.dabei || p.aus || (wartet && p !== ich) || (p.schutz && p !== ich && !erfasst)) continue;
       aktiv.add(p.id);
       let o = figuren.get(p.id);
       const form=p.ente ? 20 : p.form;
       const code = [k, form, p.farbe, p.hut].join();
       if (o?.name !== code) {
         if (o) sz.remove(o);
-        const vorlage = form>=23 && zeichnen.masken.get(form);
+        const vorlage = form>=23 && (form<100||form>108) && zeichnen.masken.get(form);
         o = vorlage ? gruppe() : ding(form, farben[p.farbe], p.hut);
         if (vorlage) o.add(vorlage.modell.clone());
         o.name = code;
@@ -1106,7 +1176,7 @@ export function grafik(canvas) {
       o.rotation.y = p.schreck ? t * 14 : p.tanz ? t * 7 : p.form ? 0 : p.w;
       if (nah && p===ich && !form && !p.schreck && !p.tanz) o.rotation.y=blick+pi;
       o.rotation.z = laeuft ? 0.085 * Math.sin(t * 12) : menue ? 0.067 * Math.sin(t * 3) : 0;
-      o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : 0.94);
+      o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : form && form<109 ? 1 : .94);
       if (form === 20) {
         const trab=Math.sin(t*17), flattern=Math.cos(t*23);
         o.rotation.y=p.schreck ? t*10 : p.w;
@@ -1134,11 +1204,11 @@ export function grafik(canvas) {
         o.position.y=.34+Math.sin(t*15)*.14;
       }
       if (p === ich) halo.position.set(o.position.x, 0.048, o.position.z);
-      if (form!==21 && form!==22 && !menue && (s.phase === "platz" || p.tanz || (ich.scan && p !== ich))) {
+      if (form!==108 && form!==21 && form!==22 && !menue && (s.phase === "platz" || p.tanz || erfasst)) {
         const v = ziel.set(p.x, 1.62, p.z).project(cam);
         const x = ((v.x + 1) * innerWidth) / 2,
           y = ((1 - v.y) * innerHeight) / 2;
-        if (ich.scan && p !== ich)
+        if (erfasst)
           info(
             p,
             Math.min(innerWidth - 25, Math.max(25, x)),
