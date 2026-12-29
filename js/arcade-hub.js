@@ -248,17 +248,29 @@
     try{sessionStorage.setItem("arcadeGruppenstart",spiel)}catch{}
     location.assign("/versteck#gruppe="+spiel);
   }
-  function gruppenwahl(){
+  function gruppenwahl(wahl=""){
     const feld=el("select","feld");
-    feld.setAttribute("aria-label","Gruppenspiel");
-    for(const [key,s] of Object.entries(O.SPIELE)){
+    feld.id="suchspiel";
+    feld.setAttribute("aria-label","Spiel auswählen");
+    feld.add(new Option("Spiel gemeinsam wählen",""));
+    for(const [key,s] of Object.entries(O.SPIELE).sort((a,b)=>a[1].n.localeCompare(b[1].n,"de"))){
       if(key!=="minis")feld.add(new Option(s.n,key));
     }
-    blatt(el("h2","","Gruppe erstellen"),feld,
-      el("p","","Bis zu 12 Personen. Spielnamen sind öffentlich. Ihr könnt das Spiel in der Gruppe wechseln."),
-      knopf("Öffentliche Gruppe erstellen",()=>gruppenstart(feld.value),"knopf gelb gross"),
-      knopf("Lobby für zwei öffnen",()=>schalten("")));
+    feld.value=wahl;
+    const los=knopf("Jetzt suchen",()=>schalten(feld.value),"knopf gelb gross");
+    los.id="jetztSuchen";
+    blatt(el("h2","","Öffentlich zu zweit"),feld,
+      el("p","","Dein Spielname ist sichtbar. Wer dasselbe sucht, spielt direkt mit dir."),los);
   }
+  // Pro Paar startet nur ein Gerät die Verbindung, auch bei gleichzeitigem Tippen.
+  function abgleichen(){
+    if (platz===null || schreibt || wechselt || document.hidden || !O.sichtbar || O.gestoert) return;
+    const paare=(O.leute||[]).filter(q=>q.auto && q.lobby==="frei" && q.spiel===platz)
+      .sort((a,b)=>a.id.localeCompare(b.id,"en"));
+    const i=paare.findIndex(q=>q.self);
+    if(i>=1 && i%2===1) direkt(paare[i-1],$("posten"));
+  }
+  addEventListener("arcade-leute",abgleichen);
   $("posten").onclick = () => platz===null?gruppenwahl():schalten(null);
   function hinweis(text) { $("meldung").textContent = text; }
   async function schalten(spiel) {
@@ -267,19 +279,20 @@
     $("posten").disabled = true;
     if (fenster.open) zu();
     $("online").scrollIntoView({block:"nearest"});
-    hinweis(spiel === null ? "Lobby wird geschlossen …" : "Öffne öffentliche Lobby …");
+    hinweis(spiel === null ? "Suche wird beendet …" : "Suche läuft an …");
     try {
       if (!O.sichtbar && !await online_an()) throw Error();
       await O.oeffentlich(spiel);
       platz = spiel;
-      hinweis(platz === null ? "" : (O.SPIELE[platz]?.n || "Öffentliche Lobby") + " · Ein Platz frei. Der erste Gast tritt direkt bei.");
+      hinweis(platz === null ? "" : (O.SPIELE[platz]?.n || "Spiel gemeinsam wählen") + " · Suche läuft. Lass diese Seite offen.");
       male();
     } catch {
-      hinweis("Die Lobby konnte nicht geändert werden. Bitte erneut versuchen.");
+      hinweis("Suche konnte nicht geändert werden. Bitte erneut versuchen.");
     } finally {
       schreibt = false;
       $("posten").disabled = false;
       eingang();
+      abgleichen();
     }
   }
   async function eingang() {
@@ -303,7 +316,7 @@
   async function direkt(q, taste) {
     if (wechselt || schreibt) return;
     const jetzt = O.leute?.find(a=>a.id===q.id && !a.self);
-    if (!jetzt || jetzt.lobby !== q.lobby || jetzt.lobby === "voll") {
+    if (!jetzt || jetzt.lobby !== q.lobby || jetzt.spiel !== q.spiel || jetzt.lobby === "voll") {
       hinweis("Dieser Platz hat sich geändert. Bitte erneut wählen.");
       O.auffrischen();
       return;
@@ -361,10 +374,10 @@
     const treffer = liste.filter(q => passt([q.name,O.SPIELE[q.spiel]?.n,O.SPIELE[q.suche?.spiel]?.n].join(" "),$("personen").value));
     const andere = treffer.filter(q => !q.self);
     if (!O.sichtbar && platz !== null) { platz = null; hinweis(""); }
-    $("posten").textContent = platz === null ? "＋ Lobby erstellen" : "Lobby schließen";
+    $("posten").textContent = platz === null ? "Mitspieler suchen" : "Suche stoppen";
     $("posten").setAttribute("aria-pressed",String(platz !== null));
-    $("personen").hidden = liste.length < 6 && !$("personen").value;
-    $("zurLobby").hidden = platz === null;
+    $("personen").hidden = !liste.some(q=>!q.self) && !$("personen").value;
+
     fenster.aktualisiereSuche?.();
     for (const {k} of karten) {
       const online = k.querySelector("[data-online]");
@@ -382,7 +395,7 @@
     $("leer").textContent = O.gestoert ? "Die Liste lädt gerade nicht. Ich versuche es weiter."
       : !O.leute ? "Ich schaue nach, wer da ist …"
       : $("personen").value && !andere.length ? "Keine weiteren Treffer."
-      : "";
+      : !andere.length && platz===null ? "Gerade ist niemand sonst da. Starte eine öffentliche Suche." : "";
     const wartet = anmeldungLaeuft?.profil === p && !O.sichtbar;
     $("geh").hidden = O.sichtbar || wartet;
     $("sichtbarInfo").hidden = !O.sichtbar && !wartet;
@@ -636,7 +649,8 @@
       teile.push(knopf(spiel === "flug" ? "Zum Orbitalduell wechseln" : "Zum Koop wechseln", () => zusammen(spiel === "flug" ? "orbital" : "flug")));
     }
     if (s.mini || spiel === "minis") teile.push(miniWahl(spiel, zusammen));
-    teile.push(knopf("Öffentliche Gruppe erstellen",()=>gruppenstart(spiel),"knopf gelb gross"));
+    teile.push(knopf(platz===spiel?"Suche stoppen":"Öffentlich suchen",()=>schalten(platz===spiel?null:spiel),"knopf gelb gross"));
+    if(platz!==spiel) teile.push(el("p","","Dein Spielname wird sichtbar. Ihr startet automatisch zu zweit."));
     const angebote = el("div","stapel");
     passende(spiel,angebote,fehler);
     teile.push(angebote);
@@ -670,7 +684,7 @@
       else teile.push(el("h3", "", "Gerade ist niemand sonst online"));
     }
     const st = el("div", "stapel");
-    st.append(knopf("Lobby für zwei öffnen", () => schalten(spiel)));
+    st.append(knopf("Gruppe erstellen", () => gruppenstart(spiel)));
     st.append(knopf("Link schicken", () => linkSchicken(spiel, fehler), andere.length && O.sichtbar ? "knopf" : "knopf gelb gross"));
     if (s.stadt) {
       st.append(knopf("Eigene Stadt öffnen", () => location.href = s.p));
@@ -772,7 +786,11 @@
     else male();
   }
   const wunsch = new URLSearchParams(location.search).get("einladen");
-  if (["minigolf","versteck","kritzelblitz"].includes(wunsch)) {
+  const suche = new URLSearchParams(location.search).get("suche");
+  if (Object.keys(O.SPIELE).includes(suche) && suche!=="minis") {
+    if (an.open) an.addEventListener("close",()=>gruppenwahl(suche),{once:true});
+    else gruppenwahl(suche);
+  } else if (["minigolf","versteck","kritzelblitz"].includes(wunsch)) {
     const oeffne = () => zusammen(wunsch);
     if (an.open) an.addEventListener("close", oeffne, {once:true});
     else oeffne();

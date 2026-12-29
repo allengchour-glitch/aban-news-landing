@@ -19,7 +19,7 @@ h1,h2{font:normal 30px/1.12 Titan,sans-serif;margin:12px 0}
 h1{position:relative;font-size:min(13.7vw,65px);transform:rotate(-4deg);margin:-.6em 0 20px;letter-spacing:-.04em;-webkit-text-stroke:7px #171039;paint-order:stroke fill;text-shadow:0 6px #171039}
 h1 span,#zeit{color:#ffda58}
 #start p{color:#f0eaff;margin:24px 0;font-size:clamp(16px,4.7vw,21px)}
-#start button,#online,#weiter{width:100%;min-height:58px;margin:13px 0;font-size:21px}
+#start button,#start a,#weiter{width:100%;min-height:50px;margin:6px 0;font-size:20px}
 .gold{background:#ffda58;color:#281b3c;box-shadow:inset 0 -5px #ffa843,0 4px #100d2c}
 small{display:block;color:#cec6ff;margin-top:22px}
 .spur{border-radius:8px;overflow:hidden;background:#110f2a;margin:10px 0}

@@ -184,7 +184,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
    <div id="publicBox"><small>Dein Platz ist öffentlich, solange du hier online bist. Eine Person kann direkt beitreten. Dein Mikro bleibt aus.</small></div>
    <details id="alerts"><summary>Handy-Benachrichtigungen</summary><p>Bei einer Einladung oder einer Zusage. Auf dem Sperrbildschirm erscheinen keine Namen oder Chattexte. Für die Zustellung speichern wir die Push-Adresse bis zu 30 Tage. Offline gehen beendet die Benachrichtigungen.</p><button id="notifyMe">Mitteilungen aktivieren</button><p id="pushHelp" role="status"></p></details>
   </div>
-  <div class="row"><input id="who" type="search" placeholder="Mitspieler suchen" aria-label="Mitspieler suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
+  <div class="row"><input id="who" type="search" placeholder="Spieler oder Spiel suchen" aria-label="Spieler oder Spiel suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
   <div id="players"></div>
   <div id="tools"><button id="editLobby">Figur ändern</button><button id="withCode">Privat mit Code</button></div>
  </div>
@@ -217,7 +217,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <div id="stimme" hidden><span id="sprachStatus" role="status"></span><div class="row">
 <button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
-<script src="/js/arcade-presence.js?v=19"></script>
+<script src="/js/arcade-presence.js?v=20"></script>
 <script src="/js/arcade.js?v=2812"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
@@ -645,10 +645,10 @@ function showPeople(){
  if(online.gestoert){field.textContent='Die Liste ist gerade nicht erreichbar.';return}
  if(!online.leute){field.textContent='Suche Mitspieler …';return}
  for(const p of [...online.leute].sort((a,b)=>Number(isOpen(b))-Number(isOpen(a)))){
-  if(p.self||!p.name.toLowerCase().includes(filter))continue;
+  if(p.self||!(p.name+" "+(online.SPIELE[p.spiel]?.n||"")).toLowerCase().includes(filter))continue;
   const row=personRow(p);
   const full=p.lobby==='voll';
-  row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:full?'Besetzt':isOpen(p)?'Platz frei':'In der Arcade'}));
+  row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:full?'Besetzt':isOpen(p)?(online.SPIELE[p.spiel]?.n||'Platz frei'):'In der Arcade'}));
   if(!full)row.append(action(isOpen(p)?'Beitreten':'Anfragen',()=>{
    if(!online.sichtbar){feedback('Geh zuerst mit deinem Spitznamen online.');$('alias').focus();return}
    return online.anfragen(p,isOpen(p));
