@@ -1,5 +1,7 @@
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=10";
-import { plaetze, tarnzug, suchzug } from "./tarnung.mjs?v=10";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=11";
+import { plaetze, tarnzug, suchzug } from "./tarnung.mjs?v=11";
+import {reise,kostuem} from "./viertel.mjs?v=10";
+import {farbweg} from "./kulisse.mjs?v=10";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=5";
 import { wechsel } from "./wechsel.mjs";
@@ -18,8 +20,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=10";
-import { grafik } from "./bild.mjs?v=10";
+} from "./runde.mjs?v=11";
+import { grafik } from "./bild.mjs?v=11";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -332,9 +334,9 @@ function abgang(k) {
     }
   }, 60000);
 }
-function ort(n) {
+function ort(n, platz=false) {
   s.welt = n;
-  feld = karte(n, s.phase === "platz" && s.haus ? 11 : s.radius || 11,s.phase==="platz"?0:s.planNr);
+  feld = karte(n, s.radius || 11, platz,platz?0:s.planNr);
   alt = "";
 }
 function platz(haus = null) {
@@ -349,7 +351,7 @@ function platz(haus = null) {
   s.einsatz = 0;
   s.haus = haus;
   s.effekte = [];
-  ort(haus ? 0 : 6);
+  ort(haus ? 0 : 6,true);
   s.spieler.forEach((p, i) =>
     Object.assign(p, {
       x: (i % 5) - 2,
@@ -478,7 +480,7 @@ function anziehen() {
 function auswahl(solo = false) {
   const welt = liste(
     welten.map((w) => w[0] + " · " + w[6]),
-    solo || s.phase === "platz" ? hafen : s.welt,
+    solo || s.phase === "platz" ? (look.welt ?? 4) : s.welt,
     "Schauplatz",
   );
   const art = liste(["Eine Runde", "Turnier · 3 Runden", "Liga · 5 Runden"], 0, "Spiellänge");
@@ -492,6 +494,15 @@ function auswahl(solo = false) {
     nummer = document.createElement("span");
   panorama.className = "ortskarte";
   panorama.append(nummer, titel, welt);
+  for(const d of [-1,1]){
+    const taste=knopf(d<0?"‹":"›",()=>{
+      welt.selectedIndex=(welt.selectedIndex+d+welten.length)%welten.length;
+      vorschau();
+    });
+    taste.setAttribute("aria-label",d<0?"Vorherige Karte":"Nächste Karte");
+    taste.style.right=d<0?"54px":"7px";
+    panorama.append(taste);
+  }
   const regeln = document.createElement("details"),
     kopf = document.createElement("summary");
   kopf.textContent = "Rundenzahl und Spielmodus";
@@ -502,7 +513,8 @@ function auswahl(solo = false) {
     titel.textContent = welten[i][0];
     nummer.textContent = "WELT " + String(i + 1).padStart(2, "0") + " / " + welten.length + " ▾";
     panorama.classList.toggle("hafen",i === hafen);
-    panorama.style.backgroundPosition = i===hafen ? "center" : "center,center " + (100 * i) / 11 + "%";
+    panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+".webp?v=10)");
+    nummer.textContent += i===hafen ? " · Außen" : [1,4,10].includes(i) ? " · Innen" : " · Innen & außen";
 
     const sek = [140, 110, 85][grad.selectedIndex] + radius.selectedIndex * 12;
     tipp.textContent =
@@ -552,6 +564,7 @@ function auswahl(solo = false) {
         }
         s.chaos = wahl.selectedIndex === 0;
         s.level = look.grad = grad.selectedIndex;
+        look.welt = welt.selectedIndex;
         look.groesse = radius.selectedIndex;
         s.radius = 11 + 3 * look.groesse;
         speichern(key, look);
@@ -566,7 +579,7 @@ function runde(n, max, weiter) {
   ruhe();
   start(s, n, max, weiter, modus==="solo",1+Math.floor(Math.random()*1e9));
   ort(n);
-  ziele=modus==="solo" ? plaetze(feld) : null;
+  ziele=modus==="solo" ? plaetze({...feld,teile:feld.teile.map(o=>o.typ<=-20?{...o,typ:kostuem(o)}:o)}) : null;
   aktionZeit=0;
   fase = "";
   musik.currentTime = 0;
@@ -744,9 +757,9 @@ function perspektive() {
   if (key===rundenKey) return;
   rundenKey=key;
   blick=0;
-  neigung=s.welt===hafen ? .49 : .52;
+  neigung=s.welt===hafen ? .49 : .41;
   const wahl = lesen(s.welt===hafen ? "insel3d.kai" : "insel3d.sicht");
-  sicht = [0,1,2,3].includes(wahl) ? wahl : s.welt===hafen ? 3 : 0;
+  sicht = [0,1,2,3].includes(wahl) ? wahl : s.phase==="platz" ? 0 : 3;
   kameraText();
 }
 function darfKopieren() {
@@ -906,12 +919,12 @@ let fase = "",
 const kompass = $("kompass"), pinsel = kompass.getContext("2d");
 let plan, breite;
 function lageplan(p) {
-  kompass.hidden = !p || p.aus || s.welt!==hafen || !["verstecken","jagd"].includes(s.phase);
+  kompass.hidden = !p || p.aus || !["verstecken","jagd"].includes(s.phase);
   if (kompass.hidden) return;
   const r=s.radius || 11;
-  const schluessel=r+"/"+s.planNr;
-  if (breite!==schluessel) {
-    breite=schluessel;
+  const kartenschluessel=[s.welt,r,s.planNr].join("/");
+  if (breite!==kartenschluessel) {
+    breite=kartenschluessel;
     plan=document.createElement("canvas");
     plan.width=plan.height=(2*r+1)*8;
     const g=plan.getContext("2d");
@@ -921,12 +934,12 @@ function lageplan(p) {
       g.save();
       g.translate(8*r+4,8*r+4);
       g.rotate(-Math.PI*i/2);
-      g.fillStyle=bezirke[i][2]+"77";
+      g.fillStyle=(s.welt===hafen ? bezirke[i][2] : farbweg(s.welt,i))+"88";
       g.fillRect(-9,-8*r,18,8*(r-2));
       g.restore();
     }
-    for (const {x,z,typ} of karte(hafen,r,s.planNr).teile) {
-      g.fillStyle=typ===-1 ? "#6396a8" : typ===-4 || typ===-5 ? "#dbf6ef" : "#8ca9ae";
+    for (const {x,z,typ} of karte(s.welt,r,false,s.planNr).teile) {
+      g.fillStyle=typ===-1 ? "#6396a8" : [-4,-5,-17,-18].includes(typ) ? "#dbf6ef" : "#8ca9ae";
       g.fillRect((r+x)*8,(r+z)*8,8,8);
     }
     for(const {x,z} of garten) {
@@ -1021,7 +1034,9 @@ function hud() {
     const extra = p.aus ? "" : s.pfiffIn>0 && s.pfiffIn<=4 ? "Pfiff in "+Math.ceil(s.pfiffIn)+" s" : p.spur ? "Spuren " + Math.ceil(p.spur) + " s"
       : p.scan ? "Wärmebild " + Math.ceil(p.scan) + " s"
       : gefahr ? "♥ Sucher nah" : p.fenster ? p.kette + "/3 · " + Math.ceil(p.fenster) + " s" : "";
-    const ort = s.welt===hafen && !extra && !p.aus ? " · "+ (Math.hypot(p.x,p.z)<2.2 ? "Mitte" : bezirke[bezirk(p.x,p.z)][1]) : "";
+    const sektor=bezirk(p.x,p.z);
+    const ort = !extra && !p.aus ? " · "+ (Math.hypot(p.x,p.z)<2.2 ? "Mitte" :
+      s.welt===hafen ? bezirke[sektor][1] : reise[s.welt].orte[sektor]) : "";
     const wert = "★ " + p.punkte + "   ·   " + offen + " übrig" + (extra ? "   ·   " + extra : ort);
     if ($("stand").textContent !== wert) $("stand").textContent = wert;
   }

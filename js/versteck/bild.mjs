@@ -1,8 +1,11 @@
-import { bezirke, schild, kueste } from "./werft.mjs?v=8";
+import {reise,architektur,kostuem} from "./viertel.mjs?v=10";
+import {requisit} from "./requisiten.mjs?v=10";
+import {kulisse,panorama,nacht} from "./kulisse.mjs?v=10";
+import { bezirk, bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
-import { pflaster } from "./landschaft.mjs?v=8";
+import { pflaster } from "./landschaft.mjs?v=10";
 import { effekte as baueEffekte } from "./effekte.mjs?v=5";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=10";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=11";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -453,11 +456,11 @@ function freistellen(welt,cam,p,dt,aktiv,ruhig){
     if(block.f===1 && (!aktiv || a*a+b*b>49)) continue;
     const tiefe=(a*x+b*z)/dist;
     const seite=Math.abs(a*z-b*x)/dist;
-    const trifft=aktiv && tiefe>.35 && tiefe<dist+.7 && seite<.94 &&
+    const trifft=aktiv && tiefe>.35 && tiefe<dist+.7 && seite<(block.h>2? .89+tiefe*.66:.94) &&
       block.h>.36+Math.max(0,tiefe-.62)*steigung;
     const ziel=trifft ? Math.min(1,(.18+Math.max(0,tiefe-.68)*steigung)/block.h) : 1;
     if(block.f===ziel) continue;
-    block.f+=(ziel-block.f)*(ruhig.matches ? 1 : 1-Math.exp(-dt*(ziel<block.f?32:10)));
+    block.f+=(ziel-block.f)*(ruhig.matches || (block.h>2 && ziel<block.f) ? 1 : 1-Math.exp(-dt*(ziel<block.f?32:10)));
     if(Math.abs(block.f-ziel)<.003) block.f=ziel;
     for(const {obj,i,original} of block.teile){
       const m=obj.instanceMatrix;
@@ -466,9 +469,132 @@ function freistellen(welt,cam,p,dt,aktiv,ruhig){
     }
   }
 }
+function ausbau(g,n,a,plan) {
+  const {dach,tuer}=architektur(n,a);
+  const [putz,sockel,leiste,licht]=[
+    [0xffefce,0x188885,0xbb7244,0xffdd91],[0xe8c9f4,0x652781,0xc05196,0xffb3e2],
+    [0xa7ced8,0x164164,0x416279,0xffbe34],[0xffdeb0,0x27543e,0x77462f,0xed5842],
+    [0x78294e,0x301931,0xa87a45,0xffdc89],[0x65cbdb,0x1f4879,0xde474b,0xffdf59],
+    [0xbf9469,0x664831,0x48352d,0xffac45],[0xa6def6,0x21527c,0x5387aa,0xe1ffff],
+    [0x546275,0x24253c,0x36344b,0x4bffed],[0x995432,0x4a2d29,0x562829,0xffc250],
+    [0xffbbcf,0x843160,0xfc6295,0xfff5c4],[0x594874,0x252642,0x352c51,0x56ece7]
+  ][n];
+  const drinnen=(x,z)=>dach.some(([l,t,r,b])=>x>=l&&x<=r&&z>=t&&z<=b);
+  // Die Decken verschwinden beim Wechsel in die Vogelperspektive.
+  for(const [x,z,X,Z] of dach){
+    const ab=g.children.length;
+    box(g,sockel,(x+X)/2,4.72,(z+Z)/2,X-x+1,.12,Z-z+1);
+    for(let i=x+1;i<X;i+=3){
+      box(g,leiste,i,4.59,(z+Z)/2,.22,.14,Z-z);
+      for(let j=z+2;j<Z;j+=4)box(g,licht,i,4.49,j,.17,.07,1.55);
+    }
+    for(let i=ab;i<g.children.length;i++)g.children[i].userData.ufer=4;
+  }
+  // Türsturz mit beleuchteter Schwelle. Erst nach der Wegprüfung setzen.
+  const waende=new Set(plan.filter(t=>t.typ===-17||t.typ===-18).map(t=>t.x+","+t.z));
+  for(const id of tuer){
+    const [x,z]=id.split(",").map(Number);
+    if(!drinnen(x,z))continue;
+    const quer=waende.has((x-1)+","+z)&&waende.has((x+1)+","+z);
+    if(!quer&&!(waende.has(x+","+(z-1))&&waende.has(x+","+(z+1))))continue;
+    const ab=g.children.length, ort={x,z};
+    box(g,putz,x,3.66,z,quer?1:.92,2.02,quer?.92:1);
+    box(g,sockel,x,2.68,z,quer?1.34:1.06,.25,quer?1.06:1.34);
+    for(const d of [-1,1]){
+      const u=x+(quer?d*.49:0),v=z+(quer?0:d*.49);
+      box(g,leiste,u,1.29,v,quer?.11:1.05,2.58,quer?1.05:.11);
+      box(g,licht,u,2.27,v,quer?.12:1.07,.32,quer?1.07:.12);
+    }
+    if(quer?Math.abs(x)<=2:Math.abs(z)<=2){
+      const i=bezirk(x,z);
+      for(const d of [-1,1])schild(g,reise[n].orte[i],reise[n].farben[4],
+        x+(quer?0:d*.55),3.11,z+(quer?d*.55:0),1.89,.69,quer?d>0?0:pi:d*pi/2);
+    }
+    for(let i=ab;i<g.children.length;i++)g.children[i].userData.ort=ort;
+  }
+  return function wand(x,z,typ){
+    const innen=drinnen(x,z);
+    if(typ===-1&&!innen)return false;
+    const quer=typ===-17||typ===-1&&Math.abs(z)===a;
+    const h=innen?4.67:n===7||n===11?2.8:2.14;
+    const i=quer?x:z;
+    function platte(c,y,w,d,t=1){
+      box(g,c,x,y,z,quer?w:t,d,quer?t:w);
+    }
+    platte(putz,h/2,1,h,.92);
+    platte(sockel,.47,1,.94);
+    platte(leiste,.95,1,.09,1.018);
+    platte(leiste,h-.13,1,.26);
+    if(!innen && (n===11||n===7)){
+      kegel(g,n===7?0xd9fbff:0x9175bf,x,h,z,.97,1+Math.abs(i%3)*.6,.97);
+    } else if(n===3||n===5){
+      for(let j=-2;j<=2;j++){
+        box(g,j%2?0xfff1c6:licht,x+(quer?j*.2:0),2.36,z+(quer?0:j*.2),quer?.20:1.6,.25,quer?1.6:.20);
+      }
+      platte(sockel,1.55,.94,.98,.96);
+      platte(leiste,1,.98,.09,1.24);
+      for(let j=0;j<4;j++)platte(putz,1.26+j*.17,.84,.06,.98);
+    } else if(n===11){
+      platte(leiste,1.95,.58,2.02,.96);
+      for(const d of [-1,1]){
+        const u=x+(quer?0:d*.5),v=z+(quer?d*.5:0);
+        kegel(g,licht,u,2.18,v,.41,.82,.41);
+        kegel(g,0x387e9a,u,1.55,v,.41,.46,.41,0,pi);
+        if(i%2===0)box(g,0xe59b54,u,3.4,v,quer?1.01:.13,.14,quer?.13:1.01);
+      }
+    } else if(n===9||n===6){
+      for(let j=1;j<h-.28;j+=.35)platte(leiste,j,.99,.027,.96);
+      if(i%2===0)platte(sockel,h/2,.17,h,1.04);
+      if(n===6 && innen){
+        platte(0x642732,2.43,.70,2.48,.97);
+        platte(0xffc95e,1.33,.71,.13,.99);
+        platte(0xffc95e,2.48,.18,1.09,.99);
+        platte(0xffc95e,2.71,.56,.16,1);
+      }
+      if(n===9&&i%2){
+        for(const d of [-1,1])for(const [c,r] of [[leiste,.74],[0x26879e,.55]]){
+          const k=r===.74?.5:.55;
+          const o=rund(g,c,x+(quer?0:d*k),1.54,z+(quer?d*k:0),r,.11,r);
+          if(quer)o.rotation.x=pi/2;else o.rotation.z=pi/2;
+        }
+      }
+    } else if(n===10){
+      platte(i%2?0xfef2da:leiste,2.6,.97,3.24,.94);
+      platte(licht,1.21,1,.20,1.01);
+    } else if(n===8||n===2||n===7){
+      platte(sockel,1.67,.89,1.07,.97);
+      platte(i%3?0x447893:0x203754,1.68,.78,.89,.99);
+      platte(licht,1.25,.78,.06,1);
+      if(innen)platte(licht,3.81,.91,.08,.99);
+    } else if(n===0){
+      platte(0xfffcdb,2.21,.98,2.36,.98);
+      platte(0x4eb6bf,2.21,.84,2.17,1);
+      platte(0xfffcdb,2.21,.85,.08,1.02);
+      platte(0xfffcdb,2.21,.08,2.2,1.02);
+      platte(leiste,1.07,.98,.11,1.19);
+    } else if(i%3===0){
+      platte(leiste,h/2,.23,h,1.03);
+      platte(licht,1.67,.16,.51,1.13);
+    } else if(innen){
+      platte(leiste,2.13,.84,1.73,.96);
+      platte(sockel,2.13,.74,1.61,.98);
+      platte(i%2?0x4b7993:0xc27067,2.13,.62,1.44,1);
+      for(const d of [-1,1]){
+        const u=x+(quer?0:d*.5),v=z+(quer?d*.5:0);
+        ball(g,licht,u,2.39,v,.33,.33,.33);
+        if(n===4){
+          for(let j=0;j<3;j++)box(g,leiste,u,1.63+j*.13,v,quer?.52-j*.13:.06,.069,quer?.06:.52-j*.13);
+        } else box(g,0xeee0ff,u,1.89,v,.33,.33,.33,pi/4,pi/4);
+      }
+    }
+    return true;
+  };
+}
 function insel(n, platz, haus, menue, radius, plan) {
   const a = menue ? 8 : radius;
-  const belag = pflaster(n, a);
+  const frei= !platz && !menue && !haus;
+  const belag = pflaster(n, a, frei);
+  const werkzeug={box,rund,kegel,ball,ring};
   const {merken, abschliessen} = garderobe();
   const g = gruppe(),
     [, , rand, grund, akzent] = welten[n],
@@ -491,10 +617,13 @@ function insel(n, platz, haus, menue, radius, plan) {
       const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
       belag.feld(x, z, c.getHex());
     }
-  if(menue) plan=karte(n,a).teile;
+  if(menue) plan=karte(n,a,true).teile;
+  const wand=frei&&n!==hafen&&ausbau(g,n,a,plan);
   for (const { x, z, typ } of plan) {
     const ab = g.children.length;
-    if (typ > 0) {
+    const mauer=wand && [-17,-18,-1].includes(typ) && wand(x,z,typ);
+    if(mauer) merken(g,ab,"Wand", "Wand"+typ);
+    else if (typ > 0) {
       const o = ding(
         haus
           ? [
@@ -506,6 +635,14 @@ function insel(n, platz, haus, menue, radius, plan) {
       );
       o.position.set(x, 0, z);
       g.add(o);
+    } else if(typ<=-20) {
+      const id=-20-typ;
+      const nummer=kostuem({x,z,typ}),stil=(nummer-200)%3;
+      const o=requisit(n,id,stil,werkzeug);
+      o.position.set(x,0,z);
+      g.add(o);
+      const name=reise[n].dinge[id];
+      merken(g,ab,name,nummer,nummer);
     } else if(typ===-14){
       // Fischkiste auf Eis mit Metallbeschlägen.
       box(g,0x125972,x,.21,z,.88,.42,.78);
@@ -631,7 +768,7 @@ function insel(n, platz, haus, menue, radius, plan) {
       kegel(g, 0xb94826, x, 1.36, z, 1.57, 0.91, 1.57).rotation.y = 0.785;
       box(g, holz, x, 0.34, z + 0.49, 0.34, 0.68, 0.046);
     } else {
-      let h = n===hafen ? .38 : z === -a ? 1.66 : z === a ? 0.37 : 0.69;
+      let h = frei ? .38 : z === -a ? 1.66 : z === a ? 0.37 : 0.69;
       box(g, rand, x, h / 2, z, 1, h, 1);
       box(g, weiss, x, h, z, 1, 0.094, 1);
       if (Math.abs(x)<a && Math.abs(z)<a) {
@@ -644,7 +781,7 @@ function insel(n, platz, haus, menue, radius, plan) {
           box(g, akzent, x, h+.11, z, .36, .035, .36).rotation.y = pi/4;
         }
       }
-      if (n!==hafen && z === -a && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
+      if (!frei && n!==hafen && z === -a && x % 3) box(g, n === 4 ? gold : 0x66c3de, x, 1, z + 0.51, 0.775, 0.866, 0.06);
       if (n === 3 && Math.abs(x) < a && Math.abs(z) < a)
         for (let j = -1; j <= 1; j++)
           for (const k of [-1, 1])
@@ -654,13 +791,14 @@ function insel(n, platz, haus, menue, radius, plan) {
     for(let i=ab;i<g.children.length;i++) g.children[i].traverse(o=>{
       if(o.isMesh) o.userData.ort=ort;
     });
+    if(mauer) continue;
     if (typ>0) merken(g,ab,dinge[typ],typ,typ);
     else if (typ===-1) {
       const innen=Math.max(Math.abs(x),Math.abs(z))<a;
       const name=innen ? [0,6,11].includes(n) ? "Hecke" : n===3 ? "Marktstand" : "Mauer"
-        : n===hafen ? "Kaimauer" : z===-a ? x%3 ? "Fenster" : "Fassade" : z===a ? "Brüstung" : "Randstein";
+        : frei ? n===hafen ? "Kaimauer" : "Brüstung" : z===-a ? x%3 ? "Fenster" : "Fassade" : z===a ? "Brüstung" : "Randstein";
       merken(g,ab,name);
-    } else if (typ!==-4 && typ!==-5) {
+    } else if (typ>-20 && typ!==-4 && typ!==-5) {
       merken(g,ab,({2:"Pool",3:"Hütte",6:"Stapler",7:"Kabelrolle",8:"Rettungsring",9:"Reifen",10:"Werkstatt",11:"Paletten",12:"Tank",13:"Frachtbox",14:"Fischkiste",15:"Lotsenfeuer",16:"Strandhafer"})[-typ]);
     }
   }
@@ -766,6 +904,8 @@ function insel(n, platz, haus, menue, radius, plan) {
       }
       kai.traverse(o => { if (o.isMesh) o.userData.ufer=i; });
     }
+  } else if (frei) {
+    kulisse(g,n,a,merken,werkzeug);
   } else for (let i = -5; i <= 5; i++) {
     const ab=g.children.length;
     const x = i * 2.82,
@@ -824,11 +964,11 @@ function insel(n, platz, haus, menue, radius, plan) {
       ball(flug, 0x1f4066, 0, 0.61, 1.6, 0.555, 0.42, 0.84);
       box(flug, 0xe54634, 0, 0.98, -1.7, 0.152, 1.13, 0.52);
       for (const i of [-1, 1]) rund(flug, 0x233446, i * 1.264, 0.282, 0.148, 0.46, 0.86, 0.461, 0, pi / 2);
+      flug.traverse(o=>{if(o.isMesh)o.userData.ufer=0});
       g.add(flug);
       merken(g,g.children.length-1,"Flugzeug","Flugzeug"+x);
     }
-    box(g, 0x414763, 0, 0.016, 0, 2 * a - 1, 0.017, 1.51);
-    for (let i = 1 - a; i < a; i++) box(g, weiss, i, 0.03, 0, 0.54, 0.015, 0.09);
+
   }
   if (n === 5) {
     for (let i = 0; i < 21; i++) {
@@ -863,6 +1003,7 @@ function insel(n, platz, haus, menue, radius, plan) {
       );
     }
     merken(g,ab,"Riesenrad");
+    for(let i=ab;i<g.children.length;i++)g.children[i].userData.ufer=0;
   }
   for (const { x, z } of garten) {
     if (Math.abs(z) >= a) continue;
@@ -1013,7 +1154,7 @@ export function grafik(canvas) {
     }
     konfetti.instanceMatrix.needsUpdate = true;
   }
-  let sperren, hoehe = 0, meer, vorlauf=0;
+  let sperren, hoehe = 0, meer, himmel, vorlauf=0;
   const strahl = new T.Raycaster();
   function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43) {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
@@ -1055,12 +1196,15 @@ export function grafik(canvas) {
         }
       }
       key = k;
-      sperren=karte(n,radius,planNr);
+      const spiel=!menue && s.phase!=="platz" && !s.haus;
+      sperren=karte(n,radius,!spiel,planNr);
+      himmel?.entfernen();
+      himmel=spiel && n!==hafen ? panorama(sz,n) : null;
       hoehe=neigung;
       vorlauf=0;
       if (n===hafen && !meer) meer=kueste(sz);
       sonne.position.set(n===hafen ? 17 : -16,32,n===hafen ? -24 : 13);
-      sonne.color.set(n===hafen ? 0xffd6a8 : 0xffedcf);
+      sonne.color.set(n===hafen ? 0xffd6a8 : nacht(n) ? 0xa7c8ff : 0xffedcf);
       welt = insel(n, s.phase === "platz", s.haus, menue, radius,sperren.teile);
       sz.add(welt);
       zeichnen.masken = welt.userData.masken;
@@ -1071,7 +1215,7 @@ export function grafik(canvas) {
       extras[2].position.y=.12;
       extras.forEach((modell,i)=>zeichnen.masken.set(1000+i,{modell,name:["Münze","Banane","Torte","Ente"][i]}));
       sz.background = new T.Color(welten[n][1]);
-      sz.fog = new T.Fog(welten[n][1], 15, 30);
+      sz.fog = new T.Fog(himmel ? reise[n].farben[2] : welten[n][1], 15, 30);
       sonne.intensity = n===hafen ? .69 : n === 4 ? 0.36 : 0.48;
       focus.set(ich.x, 0, ich.z);
     }
@@ -1114,12 +1258,13 @@ export function grafik(canvas) {
       sz.fog.far = d * 1.85;
     }
     freistellen(welt,cam,folgt,dt,!menue,ruhig);
+    himmel?.folgen(cam);
     meer?.(n===hafen,cam,ruhig.matches ? 0 : t);
     cam.updateMatrixWorld();
     ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     // Die Kulisse der Kameraseite darf den Blick über die Kaimauer nicht versperren.
     const rand=radius-.55;
-    const verdeckt=[cam.position.z < -rand,cam.position.x < -rand,cam.position.z > rand,cam.position.x > rand];
+    const verdeckt=[cam.position.z < -rand,cam.position.x < -rand,cam.position.z > rand,cam.position.x > rand,!nah||cam.position.y>4.34];
     for (const o of welt.children)
       o.visible = !verdeckt[o.userData.ufer] && ausschnitt.intersectsBox(o.userData.grenzen);
     const aktiv = new Set();

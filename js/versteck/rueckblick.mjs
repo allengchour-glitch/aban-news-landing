@@ -1,6 +1,8 @@
 // Lokale Momentaufnahmen, nur im Ergebnis zugänglich. Keine Chat- oder Profildaten.
+import { reise } from "./viertel.mjs?v=10";
+import { farbweg } from "./kulisse.mjs?v=10";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
-import { karte, dinge, hafen, garten } from "./runde.mjs?v=10";
+import { karte, dinge, hafen, garten } from "./runde.mjs?v=11";
 let bilder=[], runde;
 export function aufzeichnen(s){
   const key=[s.nr,s.planNr,s.welt].join("/");
@@ -34,19 +36,20 @@ export function rueckblick(s,masken){
     const g=grund.getContext("2d"),c=karteBild.getContext("2d");
     const pos=x=>w/2+x*mass;
     g.fillStyle="#0a2637";g.fillRect(0,0,w,w);
-    if(s.welt===hafen){
+    const zonen=s.welt===hafen ? bezirke : reise[s.welt].orte.map((name,i)=>[i,name,farbweg(s.welt,i)]);
+    {
       for(let i=0;i<4;i++){
         g.save();g.translate(w/2,w/2);g.rotate(-i*Math.PI/2);
-        g.fillStyle=bezirke[i][2]+"1d";
+        g.fillStyle=zonen[i][2]+"1d";
         g.beginPath();g.moveTo(0,0);g.lineTo(w/2,-w/2);g.lineTo(-w/2,-w/2);g.fill();
-        g.fillStyle=bezirke[i][2];g.font="bold 20px system-ui";g.textAlign="center";
-        g.fillText(bezirke[i][1],0,-w/2+mass+22);g.restore();
+        g.fillStyle=zonen[i][2];g.font="bold 20px system-ui";g.textAlign="center";
+        g.fillText(zonen[i][1],0,-w/2+mass+20,155);g.restore();
       }
     }
     for(const tor of garten){
       g.strokeStyle="#7ae9ec";g.lineWidth=3;g.beginPath();g.arc(pos(tor.x),pos(tor.z),mass*.32,0,Math.PI*2);g.stroke();
     }
-    for(const o of karte(s.welt,r,s.planNr).teile){
+    for(const o of karte(s.welt,r,false,s.planNr).teile){
       g.fillStyle=o.typ<0?"#386077":"#25465c";
       g.fillRect(pos(o.x)-mass*.45,pos(o.z)-mass*.45,mass*.9,mass*.9);
     }
@@ -77,7 +80,7 @@ export function rueckblick(s,masken){
         c.fill();c.lineWidth=p.id===id?4:2;c.strokeStyle=p.id===id?"white":"#071823";c.stroke();
       }
       const art=alt?.aus?"Gefangen":id===s.sucher?"Sucher":masken.get(alt?.form)?.name||dinge[alt?.form]||"–";
-      const ort=s.welt===hafen && alt ? " · "+(Math.hypot(alt.x,alt.z)<2.2?"Mitte":bezirke[bezirk(alt.x,alt.z)][1]):"";
+      const ort=alt ? " · "+(Math.hypot(alt.x,alt.z)<2.2?"Mitte":zonen[bezirk(alt.x,alt.z)][1]):"";
       zeit.textContent=Math.round(bild.zeit)+" s · "+art+ort;
     }
     karteBild.onclick=e=>{

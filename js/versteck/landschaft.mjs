@@ -1,6 +1,7 @@
+import { wege } from "./kulisse.mjs?v=10";
 import { beton } from "./werft.mjs?v=8";
 // Eine Textur pro Insel. Alle Muster entstehen einmal beim Kartenwechsel.
-export function pflaster(n, radius) {
+export function pflaster(n, radius, spiel) {
   const breite = 2 * radius + 1;
   const leinwand = document.createElement("canvas");
   leinwand.width = leinwand.height = breite > 24 ? 2048 : 1024;
@@ -81,6 +82,7 @@ export function pflaster(n, radius) {
   }
   function bauen(teile) {
     if (n===12) beton(g,radius,teile);
+    else if (spiel) wege(g,n,radius,teile);
     const textur = new THREE.CanvasTexture(leinwand);
     textur.anisotropy=4;
     const flaeche = new THREE.Mesh(new THREE.PlaneGeometry(breite,breite),

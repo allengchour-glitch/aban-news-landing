@@ -357,14 +357,19 @@ footer {
   align-items: start;
   gap: 6px;
   background-image:
-    linear-gradient(90deg, #0a2237 0%, #0a2237db 33%, transparent 64%), url(/assets/arcade/versteck-orte.webp);
+    linear-gradient(90deg, #0a2237 0%, #0a2237db 33%, transparent 64%), var(--ort);
   background-size:
     100% 100%,
-    100% 1200%;
+    cover;
+  background-position:center;
   border-radius: 17px;
   aspect-ratio: 640/180;
   padding-left: 12px;
   box-shadow: inset 0 0 0 1px #ffffff2b;
+}
+.ortskarte button {
+  position:absolute; bottom:7px; width:42px; height:44px; min-height:0; padding:0;
+  color:white; background:#081c32db; border:1px solid #ffffff77; font-size:28px; line-height:1;
 }
 .ortskarte select {
   position: absolute;
