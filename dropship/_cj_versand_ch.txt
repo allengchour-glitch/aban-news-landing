@@ -4085,3 +4085,5 @@ gid://shopify/Product/16609740095879	ok	Turbo-Handgebläse mit Akku und 3 Stufen
 gid://shopify/Product/16800691028359	ok	Nachtlicht Wal oder Robbe mit Farbwechsel und Akku
 gid://shopify/Product/15504114418049	ok	Elektrische Luftpumpe fürs Auto, mit Kabel oder Akku
 gid://shopify/Product/16603302199687	ok	Elektrische Grillbürste mit Akku und Walzenkopf
+gid://shopify/Product/16615782220167	ok	Akku-Tischlampe mit Rüschenschirm und Perlenketten
+gid://shopify/Product/16740780835207	ok	Akku-Tischlampe mit quadratischem Fuss
