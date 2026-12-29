@@ -1,7 +1,7 @@
 import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt} from './physik.mjs?v=5';
 import {szene,farben} from './bild.mjs?v=5';
 import {geraeusch} from './klang.mjs?v=3';
-import {platz as golfplatz} from './platz.mjs?v=11';
+import {platz as golfplatz} from './platz.mjs?v=12';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -52,8 +52,7 @@ if(!stadt&&bild.kamera){
   if(!an){hintergrund.classList.remove('da');hintergrund.remove()}
  };
  // Die zweite 3D-Simulation auf kleinen Geräten erst auf Wunsch laden.
- const knapp=navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4;
- if(!knapp&&!bild.software&&!navigator.connection?.saveData)setTimeout(()=>{if(!schalter.hasAttribute('aria-pressed'))skyline(true)},1200);
+ if(!bild.klein&&!bild.software&&!navigator.connection?.saveData)setTimeout(()=>{if(!schalter.hasAttribute('aria-pressed'))skyline(true)},1200);
  else skyline(false);
  let fortsetzen=false;
  umgebung=insel=>{
@@ -101,7 +100,7 @@ let aktiv=false,raum,platz=-1,folge=0,wartet=false,verbunden=true,standzeit=0,le
 const bahn=()=>bahnen[stand.nr],dran=()=>stand.balls[stand.wer],ende=()=>stand.balls.every(p=>p.aus);
 const meins=()=>aktiv&&!ende()&&!ball&&!wartet&&verbunden&&(!raum||platz===stand.wer)&&!dran().aus;
 const summe=i=>punkte.reduce((n,row)=>n+row[i],0);
-const tipps=['Nach unten ziehen und loslassen.','Gerade in den Ring mit mindestens 50 % Kraft.','Über den Graben und durchs Burgtor.','Spiele die Hangneigung mit ein.','Über die äussere Bande um das Wasser.','Spiele schräg an der Sperre vorbei.','Plane zwei Bandenschläge ein.','Bergauf braucht der Ball mehr Schwung.','Erst durch den Ring, dann durchs Tor.','Nach unten ziehen und loslassen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
+const tipps=['Mittig zielen, nach unten ziehen und loslassen.','Gerade in den Ring mit mindestens 50 % Kraft.','Über den Graben und durchs Burgtor.','Spiele die Hangneigung mit ein.','Über die äussere Bande um das Wasser.','Spiele schräg an der Sperre vorbei.','Plane zwei Bandenschläge ein.','Bergauf braucht der Ball mehr Schwung.','Erst durch den Ring, dann durchs Tor.','Nach unten ziehen und loslassen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
 function text(t){const e=document.createElement('p');e.textContent=t;return e}
 function knopf(t,fn,gold=false){
  const b=document.createElement('button');b.textContent=t;if(gold)b.className='gold';
