@@ -27453,3 +27453,5 @@ gid://shopify/Product/16788370194823	Farbe	gid://shopify/ProductOptionValue/6015
 gid://shopify/Product/16788370194823	Farbe	gid://shopify/ProductOptionValue/60158505648519	Mint	Mintgrün	2026-12-28T20:21Z
 gid://shopify/Product/16812588007815	Farbe	gid://shopify/ProductOptionValue/60380601778567	Set2 · Schwarz	Set 2 · Schwarz	2026-12-28T20:28Z
 gid://shopify/Product/16827072872839	Farbe	gid://shopify/ProductOptionValue/60379029078407	Olive Grün 500ml	Oliv-Grün 500 ml	2026-12-28T20:30Z
+gid://shopify/Product/16800288670087	Menge	gid://shopify/ProductOptionValue/60387646570887	1PCS	1 Stück	2026-12-29T21:01Z
+gid://shopify/Product/16800288670087	Menge	gid://shopify/ProductOptionValue/60387646603655	2PCS	2 Stück	2026-12-29T21:01Z

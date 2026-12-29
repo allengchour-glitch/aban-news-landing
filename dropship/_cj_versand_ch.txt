@@ -4224,3 +4224,16 @@ gid://shopify/Product/15517321200001	ok	Home Touch Button Tragbarer Bluetooth-La
 gid://shopify/Product/15522194588033	ok	Outdoor Sport Smartwatch mit Bluetooth-Telefonie
 gid://shopify/Product/15523128902017	ok	Laptoprucksack mit Kamerafach und Seitentaschen
 gid://shopify/Product/15523129000321	ok	GPS Sport Smartwatch mit Bluetooth-Anruffunktion
+gid://shopify/Product/15523223404929	ok	Kinder-Smartwatch mit zwei Kameras, 4G und GPS
+gid://shopify/Product/16603337523591	ok	Mini Tragbarer LED-Projektor
+gid://shopify/Product/16614563807623	ok	Rollleine für Hunde mit LED-Licht
+gid://shopify/Product/16778478354823	ok	Smartwatch mit Herzfrequenz, 1,3″ Display, 55 g
+gid://shopify/Product/16788388184455	ok	Projektor mit USB, 320 x 240 Pixel, 20 W
+gid://shopify/Product/16790731161991	ok	Smartwatch mit Touchscreen und Schrittzähler
+gid://shopify/Product/16805108187527	ok	LED-Projektor in Dinosaurierform für Kinder
+gid://shopify/Product/16815823683975	ok	LED-Schreibtischlampe mit Touch-Schalter
+gid://shopify/Product/16818547556743	ok	LED-Projektorlampe mit 13 Dias
+gid://shopify/Product/16827450753415	ok	Nachtlicht mit Bluetooth-Lautsprecher & Diffusor
+gid://shopify/Product/15443502137729	ok	Smartwatch «Vital» · Fitness & Anrufe
+gid://shopify/Product/15452708307329	ok	Haartrockner mit getrennter Luft- und Wärmeregelung
+gid://shopify/Product/15454469390721	ok	Smartwatch mit Bluetooth und Temperaturmessung
