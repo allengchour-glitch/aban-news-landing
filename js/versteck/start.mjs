@@ -1,3 +1,4 @@
+import { bezirke, bezirk } from "./werft.mjs?v=7";
 import { tonstudio } from "./klang.mjs?v=5";
 import { wechsel } from "./wechsel.mjs";
 import {
@@ -15,8 +16,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=6";
-import { grafik } from "./bild.mjs?v=6";
+} from "./runde.mjs?v=7";
+import { grafik } from "./bild.mjs?v=7";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -737,7 +738,7 @@ function perspektive() {
   if (key===rundenKey) return;
   rundenKey=key;
   blick=0;
-  neigung=.52;
+  neigung=s.welt===hafen ? .39 : .52;
   const wahl = lesen(s.welt===hafen ? "insel3d.kai" : "insel3d.sicht");
   sicht = [0,1,2,3].includes(wahl) ? wahl : s.welt===hafen ? 3 : 0;
   kameraText();
@@ -951,6 +952,14 @@ function lageplan(p) {
     const g=plan.getContext("2d");
     g.fillStyle="#214558";
     g.fillRect(0,0,plan.width,plan.height);
+    for (let i=0;i<4;i++) {
+      g.save();
+      g.translate(8*r+4,8*r+4);
+      g.rotate(-Math.PI*i/2);
+      g.fillStyle=bezirke[i][2]+"77";
+      g.fillRect(-9,-8*r,18,8*(r-2));
+      g.restore();
+    }
     for (const {x,z,typ} of karte(hafen,r).teile) {
       g.fillStyle=typ===-1 ? "#6396a8" : typ===-4 || typ===-5 ? "#dbf6ef" : "#8ca9ae";
       g.fillRect((r+x)*8,(r+z)*8,8,8);
@@ -1047,7 +1056,8 @@ function hud() {
     const extra = p.aus ? "" : p.spur ? "Spuren " + Math.ceil(p.spur) + " s"
       : p.scan ? "Wärmebild " + Math.ceil(p.scan) + " s"
       : gefahr ? "♥ Sucher nah" : p.fenster ? p.kette + "/3 · " + Math.ceil(p.fenster) + " s" : "";
-    const wert = "★ " + p.punkte + "   ·   " + offen + " übrig" + (extra ? "   ·   " + extra : "");
+    const ort = s.welt===hafen && !extra && !p.aus ? " · "+ (Math.hypot(p.x,p.z)<2.2 ? "Mitte" : bezirke[bezirk(p.x,p.z)][1]) : "";
+    const wert = "★ " + p.punkte + "   ·   " + offen + " übrig" + (extra ? "   ·   " + extra : ort);
     if ($("stand").textContent !== wert) $("stand").textContent = wert;
   }
   for (const e of s.effekte)
