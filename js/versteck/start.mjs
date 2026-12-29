@@ -315,6 +315,7 @@ function empfang(von, m) {
     }
     einstellen(p, m.an);
     p.dabei = true;
+    gruppenstatus?.();
     return;
   }
   if (!p || !p.dabei) return;
@@ -345,6 +346,7 @@ function abgang(k) {
     alt = "";
   }
   p.dabei = false;
+  gruppenstatus?.();
   p.mikro = false;
   steuer.delete(k);
   info(p.name + " hat die Verbindung verloren");
@@ -392,6 +394,7 @@ function platz(haus = null) {
   );
   ruhe();
 }
+let gruppenstatus, gruppenwahl, offen=false;
 function gruppe(raum) {
   host = !raum;
   code = raum || zufall();
@@ -400,19 +403,22 @@ function gruppe(raum) {
   if (host) s.spieler.push(figur(id));
   betreten("gruppe");
   platz();
-  info("Öffne Treffpunkt …", 12000);
+  if(host) auswahl();
+  else info("Öffne Treffpunkt …", 12000);
   netzwerk = netz(code, host, empfang, abgang, (m) => {
     if (m === "bereit") {
-      info("Dein Treffpunkt ist offen");
-      teilen();
+      offen=true;
+      gruppenstatus?.();
     } else if (m === "da") {
       id = netzwerk.id;
       melden();
       info("Verbunden");
+    } else if(host && !offen){
+      fenster("Verbindung fehlt",text(m),knopf("Zum Start",()=>location.replace("/versteck"),true));
     } else info(m, 7000);
   });
 }
-function teilen() {
+function einladung() {
   const link = location.origin + "/versteck#" + code;
   const feld = document.createElement("input");
   feld.readOnly = true;
@@ -424,24 +430,28 @@ function teilen() {
       await navigator.clipboard.writeText(link);
       kopie.textContent = "Kopiert ✓";
     } catch {
+      feld.hidden=false;
       feld.select();
       kopie.textContent = "Link markieren und kopieren";
     }
   });
+  const senden=navigator.share ? knopf("Einladen",async()=>{
+    try {
+      await navigator.share({title:"Versteck dich 3D",url:link});
+    } catch(e){
+      if(e.name!=="AbortError")feld.hidden=false;
+    }
+  },true) : null;
+  return {feld,kopie,senden};
+}
+function teilen() {
+  const {feld,kopie,senden}=einladung();
   fenster(
     "Freunde einladen",
     text("Bis zu 12 Personen. Wer den Link hat, kann beitreten. Lass als Gastgeber den Raum geöffnet."),
     feld,
     kopie,
-    ...(navigator.share
-      ? [
-          knopf(
-            "Link teilen",
-            () => navigator.share({ title: "Versteck dich 3D", url: link }).catch(() => {}),
-            true,
-          ),
-        ]
-      : []),
+    ...(senden?[senden]:[]),
     knopf("Zum Stadtplatz", () => dialog.close()),
   );
 }
@@ -500,13 +510,18 @@ function anziehen() {
   );
 }
 function auswahl(solo = false) {
+  const privat=!solo && host && modus==="gruppe" && s.phase==="platz";
+  if(privat && gruppenwahl){
+    gruppenwahl();
+    return;
+  }
   const welt = liste(
     welten.map((w) => w[0] + " · " + w[6]),
     solo || s.phase === "platz" ? (look.welt ?? 4) : s.welt,
     "Schauplatz",
   );
   const art = liste(["Eine Runde", "Turnier · 3 Runden", "Liga · 5 Runden"], 0, "Spiellänge");
-  const grad = liste(["Locker", "Knifflig", "Profi"], look.grad ?? 0, "Schwierigkeit");
+  const grad = liste(["Einfach", "Knifflig", "Profi"], look.grad ?? 0, "Schwierigkeit");
   const radius = liste(["Groß · 23 × 23", "XL · 29 × 29", "Riesig · 35 × 35"], look.groesse ?? 0, "Größe");
   const wahl = liste(["Party · Enten, Torten & Bananen", "Klassisch"], look.party===false || (look.party==null && !grad.selectedIndex) ? 1 : 0, "Regeln");
   const zahl = liste(["2 Gegner", "4 Gegner", "7 Gegner", "11 Gegner"], grad.selectedIndex?1:0, "Computergegner");
@@ -570,15 +585,7 @@ function auswahl(solo = false) {
   }
   for (const f of [grad, radius, wahl, welt,rolle]) f.onchange = vorschau;
   vorschau();
-  fenster(
-    "Neue Runde",
-    panorama,
-    reihe(grad, radius),
-    ...(solo ? [reihe(rolle, zahl)] : []),
-    regeln,
-    tipp,
-    knopf(
-      "Los geht’s",
+  const los=knopf("Los geht’s",
       () => {
         if (solo) {
           s = neu();
@@ -614,10 +621,38 @@ function auswahl(solo = false) {
         runde(welt.selectedIndex, [1, 3, 5][art.selectedIndex], false);
       },
       true,
-    ),
   );
+  if(privat){
+    const {feld,kopie,senden}=einladung();
+    feld.hidden=true;
+    const infozeile=text("");
+    infozeile.setAttribute("aria-live","polite");
+    const namen=text("");
+    namen.className="gruppennamen";
+    const einladen=senden?reihe(senden,kopie):kopie;
+    regeln.append(tipp);
+    gruppenstatus=()=>{
+      const da=s.spieler.filter(p=>p.dabei);
+      infozeile.textContent=offen?"Privat · "+da.length+" / 12 · Beitritt per Link":"Gruppe wird geöffnet …";
+      namen.textContent=da.map(p=>p.id===id?"Du":p.name).join(" · ");
+      kopie.disabled=!offen;
+      if(senden)senden.disabled=!offen;
+      los.disabled=!offen||da.length<2;
+      los.textContent=los.disabled?"Warte auf Mitspieler …":"Runde starten";
+    };
+    gruppenwahl=()=>{
+      gruppenstatus();
+      fenster("Deine Gruppe",infozeile,einladen,feld,namen,panorama,reihe(grad,radius),regeln,los);
+      dialog.scrollTop=0;
+    };
+    gruppenwahl();
+  }else{
+    fenster("Neue Runde",panorama,reihe(grad,radius),
+      ...(solo?[reihe(rolle,zahl)]:[]),regeln,tipp,los);
+  }
 }
 function runde(n, max, weiter) {
+  gruppenwahl=gruppenstatus=null;
   dialog.close();
   ruhe();
   start(s, n, max, weiter, modus==="solo",1+Math.floor(Math.random()*1e9));
@@ -758,6 +793,11 @@ function heim() {
 function menü() {
   fenster(
     "Versteck dich",
+    ...(modus==="titel"?[
+      knopf("Gruppe erstellen",()=>gruppe(),true),
+      knopf("Zu zweit über Arcade",()=>location.assign("/spiele?einladen=versteck"))
+    ]:[]),
+    ...(modus==="gruppe" && host && s.phase==="platz"?[knopf("Deine Gruppe",()=>auswahl(),true)]:[]),
     text(welten[s.welt][0] + " · " + welten[s.welt][6]),
     text(
       "Sammle 3 Münzen mit höchstens 5 Sekunden Abstand für 2 Extrapunkte. Auch ein Tanz nahe am Sucher bringt Punkte.",
@@ -952,14 +992,7 @@ $("mehr").onclick = menü;
 $("heim").onclick = heim;
 $("solo").onclick = () => auswahl(true);
 $("kleid").onclick = anziehen;
-$("gruppe").onclick = () =>
-  fenster(
-    "Zusammen spielen",
-    knopf("Gruppe erstellen", () => gruppe(), true),
-    text("2 bis 12 Personen über einen privaten Link. Im Raum könnt ihr schreiben und sprechen."),
-    knopf("Über Arcade einladen", () => location.assign("/spiele?einladen=versteck")),
-    text("Zu zweit mit Profil und schnellem Spielwechsel."),
-  );
+$("gruppe").onclick = () => gruppe();
 const pad = $("pad");
 let finger,kameraFinger=false;
 // Änderungen sofort übertragen, die regelmäßigen Pakete sichern den Zustand ab.
@@ -1323,7 +1356,7 @@ function hud() {
     if (s.phase === "ende") liste.push(knopf("Ergebnis", ende, true));
     else if (platzModus) {
       if ((host || duo) && da.length > 1) liste.push(knopf("Minispiele", minispiele));
-      if (host) liste.push(knopf("Runde starten", () => auswahl(), true));
+      if (host) liste.push(knopf(modus==="gruppe"?"Deine Gruppe":"Runde starten", () => auswahl(), true));
       else if (!s.haus) liste.push(knopf("Gruppe", freunde));
       if (modus === "gruppe") liste.push(knopf("Einladen", teilen));
       liste.push(knopf("Chat", schreibenFenster));
