@@ -50,3 +50,19 @@ Jedes Gerät rechnet das eigene Kart, der Gastgeber dazu die Computerfahrer. Ob 
 - Oberflächen: Poly Haven, CC0 (`asphalt_02`, `aerial_grass_rock`, `rock_face_03`), 512 px, `assets/prisma-rallye/echt/`.
 - Prüfen: `bild-test.cjs gebiete1|gebiete2|knopf|film|comic` (Browser, einzeln oder nebeneinander; `STUFE=1` für die Handy-Stufe).
 - Gemessen (Gebiet 1, Startfeld): Comic 1,63 Mio. Dreiecke, Echt auf Stufe 2 2,8 Mio. Wird das Bild langsam, schaltet das Spiel von selbst eine Stufe zurück.
+
+### Runde 2 (29.12.2026)
+
+Abgleich mit einer Liste von zwölf Grafik-Begriffen (Rauschen, Normalen, Gras, Rauheit, Fugen, weiche Schatten, Durchscheinen, Spiegelung, Lichtnetze, Strahlen im Dunst, Leuchten, Filmkurve). Neu dazu:
+
+| Was | Wo | Stufe |
+|---|---|---|
+| Wiese aus einzelnen Halmen, wiegt im Wind, läuft mit der Kamera mit | `W.boden`, Gebiete 1 und 4 | 2: 110 000 Halme, 1: 16 000 |
+| Dunkle Fugen und Berührungsstellen aus dem Tiefenbild | `fuge` in `W.glanz` | 2 |
+| Strahlen der Sonne, verdeckt von Palmen und Häusern | `strahl` in `W.glanz`, Stärke `W.strahlen`, Gebiete 1, 4, 5 | 2 |
+| Flaches Ufer mit Lichtnetz und Schaumkante | `UFER` in `W.wasser`, Gebiet 1 | 1 und 2 |
+| Blätter leuchten gegen die Sonne | `LICHT2` | alle |
+
+Das Höhenbild des Geländes (`W.boden`) ist die gemeinsame Quelle für Wiese und Ufer; es braucht WebGL 2.
+Falle: Das Fugenbild ist halb so gross wie das Tiefenbild. Ohne Einrasten auf ganze Bildpunkte entstehen Streifen auf der Fahrbahn.
+Ungemessen: Bildrate auf echten Geräten.

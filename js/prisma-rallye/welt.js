@@ -41,7 +41,7 @@
     opt = opt || {}; var St = strecke, nr = St.welt, F = P[nr], U = W.U, g = new T.Group(), A = { F: F, g: g, tick: null, dinge: {} }, klein = !!opt.klein, L = St.lang, N = St.n, ds = St.ds, offen = !!St.def.offen, hol = eigene(T, W, D), saat = 11, leben = [], i, j; scene.add(g);
     for (i = 0; i < St.def.nr.length; i++) saat = M.imul(saat, 31) + St.def.nr.charCodeAt(i) | 0; saat = saat >>> 0 || 5; function R() { saat = (M.imul(saat, 1664525) + 1013904223) >>> 0; return saat / 4294967296; } function r(a, b) { return a + R() * (b - a); }
     function wahl(l) { var s = 0, i; for (i = 0; i < l.length; i++) s += l[i][2]; s *= R(); for (i = 0; i < l.length; i++) { s -= l[i][2]; if (s <= 0) return l[i]; } return l[0]; }
-    ["sonne", "oben", "unten", "nebel", "rand"].forEach(function (n) { U[n].value.set(F[n]); }); U.richtung.value.fromArray(F.richtung).normalize(); U.nebelz.value.fromArray(F.dunst); U.wind.value = 1;
+    ["sonne", "oben", "unten", "nebel", "rand"].forEach(function (n) { U[n].value.set(F[n]); }); U.richtung.value.fromArray(F.richtung).normalize(); U.nebelz.value.fromArray(F.dunst); U.wind.value = 1; W.strahlen = { 1: 0.24, 4: 0.16, 5: 0.2 }[nr] || 0;
     function h2(a, b) { var n = S(a * 127.1 + b * 311.7) * 43758.5453; return n - M.floor(n); } function rausch(x, y) { var i = M.floor(x), j = M.floor(y), f = x - i, k = y - j; f = f * f * (3 - 2 * f); k = k * k * (3 - 2 * k); return (h2(i, j) * (1 - f) + h2(i + 1, j) * f) * (1 - k) + (h2(i, j + 1) * (1 - f) + h2(i + 1, j + 1) * f) * k; }
     var stoff = W.stoff({ rand: 0.35 }), kontur = W.kontur(0.034, F.kontur), leuchtstoff = W.stoff({ rand: 0.5 });
     function dazu(geo, m, o) { var x = new T.Mesh(geo, m); if (o !== undefined) x.renderOrder = o; g.add(x); return x; }
@@ -119,6 +119,7 @@
         fragmentShader: W.KOPF.replace("varying vec3 vF,vN,vP;varying float vL;", "varying vec3 vN,vP;varying float vA;uniform vec3 b1,b2,b3;") + W.LICHT + W.RAUSCH + "void main(){float l=0.;vec3 n=normalize(vN),c;" + MU + (nr === 2 ? "" : "float ha=smoothstep(.80,.62,n.y+fb(vP.xz*.3)*.12-.05);vec3 fe=b3*(.75+.5*fb(vec2(vP.x+vP.z,vP.y*2.6)*.35));c=mix(c,fe,ha);l*=1.-ha;") + "c*=mix(.74,1.,smoothstep(-1.,5.,vA));c=licht(c,n,l,.12);gl_FragColor=vec4(dunst(c,l),1.);}" }); if (W.gelaende) W.gelaende(gm, nr); dazu(geo, gm, -3);
       if (F.wasser !== null) { var w = new T.Mesh(new T.PlaneGeometry(2600, 2600), W.wasser(nr)); w.rotation.x = -PI / 2; w.position.set(A.mitte[0], F.wasser, A.mitte[1]); w.renderOrder = -4; g.add(w); A.wasser = F.wasser; }
       else { w = new T.Mesh(new T.PlaneGeometry(3000, 3000), W.wasser(2)); w.rotation.x = -PI / 2; w.position.set(A.mitte[0], -1.2, A.mitte[1]); w.renderOrder = -4; g.add(w); }
+      if (W.boden) W.boden(A, g, { nr: nr, n: n, m: m, HO: HO, AD: AD, X0: X0, Z0: Z0, FEIN: FEIN, geo: geo, wasser: w.material, hoehe: F.wasser, farbe: [new T.Color(F.boden[0]), new T.Color(F.boden[1])] });
     })();
 
     /* ---------- Dinge am Weg, in Abschnitten zusammengelegt ---------- */
