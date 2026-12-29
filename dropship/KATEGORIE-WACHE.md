@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-29T10:22Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-29T12:16Z
 
-Aktive gescannt: 18 · ohne Kategorie: 18 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
+Aktive gescannt: 21 · ohne Kategorie: 21 · heute gesetzt: 4 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,5 +12,8 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- plateau-sandalette-mit-klettverschluss-774592 · Damenschuhe → Apparel & Accessories > Shoes
+- neonlicht-mit-einhorn-motiv-und-tischsockel-878e04 · Beleuchtung → Home & Garden > Lighting
+- steppjacke-mit-kapuze-und-seitentaschen-608300 · Damenmode → Apparel & Accessories > Clothing
+- steppjacke-mit-kapuze-und-reissverschluss-627100 · Damenmode → Apparel & Accessories > Clothing
+- steppjacke-mit-gurtel-und-kragen-620400 · Damenmode → Apparel & Accessories > Clothing
 

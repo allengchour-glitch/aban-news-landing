@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-29 09:54 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-29 12:18 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-26` · gemessen 16 · **8 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 3, teilweise: 4, keine: 1; Preisspanne > 2×: 0) · 1 CJ-Variante: 8 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-26` · gemessen 15 · **7 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 4, teilweise: 3, keine: 0; Preisspanne > 2×: 0) · 1 CJ-Variante: 8 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -12,5 +12,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Aromatherapieöl für Auto – 100–200 ml (`aromatherapieol-fur-auto-100-200-ml-672100`) | 11 | 11 | 3.11–3.11 | 21.90 | LULU Store Fragrance, Big Orange Benefit, Longjing Spring Tea, Manlonggui Rain |
 | Langer Schal mit Blumenmuster und Fransen (`langer-schal-mit-blumenmuster-und-fransen-613300`) | 6 | 6 | 4.19–4.19 | 17.90 | Same Style Pink-180x65cm, Khaki-180x65cm, Chestnut Gray-180x65cm, Black-180x65cm |
 | Plastik-Thermostat für Fussbodenheizung, wandmontiert (`plastik-thermostat-fur-fussbodenheizung-wandmo-530816`) | 3 | 3 | 20.6–20.6 | 31.90 | ZWT10016A, ZWT1003A Plumbing, fireplace |
-| Seidenschal mit geometrischem Muster (`seidenschal-mit-geometrischem-muster-4e6e0d`) | 3 | 1 | 23.86–23.86 | 36.90 | Pink-110x110cm, White-110x110cm, Turmeric-110x110cm |
-| Maniküre-Set 12-Teile aus Edelstahl · 12 Stück (`manikure-set-12-teile-aus-edelstahl-12-stuck-0bb150`) | 2 | 0 | 3.71–3.71 | 16.90 | Rose gold, Gold |
+| Neonlicht mit Einhorn-Motiv und Tischsockel (`neonlicht-mit-einhorn-motiv-und-tischsockel-878e04`) | 3 | 3 | 20.44–23.0 | 46.90 | As shown-EU, As shown-US, As shown-UK |

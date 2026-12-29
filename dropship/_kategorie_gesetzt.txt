@@ -68745,3 +68745,7 @@ plastik-thermostat-fur-fussbodenheizung-wandmo-530816	el	Elektronik	2026-12-29T0
 manikure-set-12-teile-aus-edelstahl-12-stuck-0bb150	hb-3-2-7	Nageldesign	2026-12-29T09:16Z
 seidenschal-mit-geometrischem-muster-4e6e0d	aa-2	Accessoires	2026-12-29T09:16Z
 plateau-sandalette-mit-klettverschluss-774592	aa-8	Damenschuhe	2026-12-29T10:22Z
+neonlicht-mit-einhorn-motiv-und-tischsockel-878e04	hg-13	Beleuchtung	2026-12-29T12:16Z
+steppjacke-mit-kapuze-und-seitentaschen-608300	aa-1	Damenmode	2026-12-29T12:16Z
+steppjacke-mit-kapuze-und-reissverschluss-627100	aa-1	Damenmode	2026-12-29T12:16Z
+steppjacke-mit-gurtel-und-kragen-620400	aa-1	Damenmode	2026-12-29T12:16Z

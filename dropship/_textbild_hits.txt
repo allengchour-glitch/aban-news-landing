@@ -23572,3 +23572,44 @@ gid://shopify/Product/16789663613319	36->0	Eierkocher-Becher mit Motivdeckel, 6 
 gid://shopify/Product/16790646718855	29->0	Herren-Brusttasche mit Hartschale und Organizer
 gid://shopify/Product/16790698819975	91->0	Japanische Keramik-Suppen- und Nudelschüssel
 gid://shopify/Product/16790732374407	121->0	Häkelhemd für Herren, kurzarm mit Lochmuster
+gid://shopify/Product/16793415090567	32->0	Vakuumpumpe und Beutel für Lebensmittel
+gid://shopify/Product/16793688342919	65->0	Strickschal in Rot, Schwarz oder Weinrot
+gid://shopify/Product/16797001482631	39->0	Mehrreihiges Armband mit bunten Steinperlen
+gid://shopify/Product/16797649699207	32->0	Geometrischer Kissenbezug aus Samt-Polyester
+gid://shopify/Product/16798275436935	43->0	Stift-Temperatur- und Feuchtefühler für Ofen und Öl
+gid://shopify/Product/16798285234567	23->0	Damenuhr-Geschenkset mit 2 Armreifen und Halskette
+gid://shopify/Product/16798287626631	94->0	Jungen-Dreiteiler mit Print
+gid://shopify/Product/16798548001159	9->0	Cord-Poloshirt mit langen Ärmeln für Herren
+gid://shopify/Product/16798922932615	185->1	Pommes-Schneider aus Edelstahl mit fünf Einsätzen
+gid://shopify/Product/16799580979591	59->0	Langes Herrengewand mit Stehkragen und Stickerei, olivgrün
+gid://shopify/Product/16799583306119	140->1	Teigtaschenform aus Metall, rund
+gid://shopify/Product/16799585272199	61->1	Smartwatch mit rundem 1.3-Zoll-Display und TPU-Armband
+gid://shopify/Product/16799702811015	9->0	Mini-Beamer für Zuhause
+gid://shopify/Product/16799704842631	8->0	Damen-T-Shirt aus Baumwolle, locker geschnitten
+gid://shopify/Product/16799737676167	76->3	Christbaum-Glocken-Lichterkette zum Aufhängen
+gid://shopify/Product/16799807177095	33->0	Brosche in Glühwürmchenform mit feinen Flügeln
+gid://shopify/Product/16800034652551	77->0	Smartwatch mit Metallgehäuse, Puls- und Schlafmessung
+gid://shopify/Product/16800046645639	16->0	Zylindervase mit transparentem Aufsatz und Sockel
+gid://shopify/Product/16800052052359	27->0	Faltbarer Gehstock mit LED und vier Standfüssen
+gid://shopify/Product/16800243351943	38->0	Glänzender Kissenbezug in Satin-Optik, 48 × 74 cm
+gid://shopify/Product/16800718684551	39->0	Baby-Overall mit Hose und Schleife
+gid://shopify/Product/16800905036167	63->3	Gaming-Headset mit Lichtleisten und Mikrofonarm
+gid://shopify/Product/16800912900487	23->0	Fleischthermometer mit Bluetooth und App-Anzeige
+gid://shopify/Product/16800964182407	36->0	Cordhemd-Jacke für Herren mit Brusttaschen
+gid://shopify/Product/16800964739463	10->2	Selbstnivellierendes Laser-Nivelliergerät
+gid://shopify/Product/16801094173063	95->0	Nageldesign-Set mit Nagellampe, Pinseln und Feilen
+gid://shopify/Product/16801098629511	13->0	Reisetasche mit Rucksackträgern, 100 Liter
+gid://shopify/Product/16801122222471	58->3	Arduino Lernkit mit RFID und Schrittmotor
+gid://shopify/Product/16801131364743	10->1	Kombi-Stiftehalter für den Schreibtisch
+gid://shopify/Product/16801131856263	15->0	WLAN-Dongle für 3G/4G, 150 Mbit/s
+gid://shopify/Product/16801132413319	44->0	Aluminium-Gehäuse für Raspberry Pi 3, mit Kühlrippen
+gid://shopify/Product/16801239662983	51->0	LED-Pflanzenlampe Rot Blau 20–26 W · 1,8 m Kabel
+gid://shopify/Product/16801438302599	20->1	Lauflernschuhe mit Pailletten und Seitenreissverschluss
+gid://shopify/Product/16802876031367	49->0	Make-up-Geschenkset mit Bärenmotiven und Halskette
+gid://shopify/Product/16803311550855	26->0	Sofa-Kissen für Stuhlrücken aus Baumwolle
+gid://shopify/Product/16803314303367	28->0	Baumwollkissen mit gedrehtem Blumenmuster
+gid://shopify/Product/16803738845575	10->2	Vitamin C Creme & Feuchtigkeit
+gid://shopify/Product/16803743170951	11->0	Epilierer für Damen mit wechselbaren Aufsätzen
+gid://shopify/Product/16803980181895	9->0	Mikrodermabrasion-Gerät mit 9 Diamantaufsätzen
+gid://shopify/Product/16803983294855	38->0	Grosse Umhängetasche aus weichem Kunstleder
+gid://shopify/Product/16804597203335	9->0	Umhängetasche in Halbmondform aus PU-Kunstleder
