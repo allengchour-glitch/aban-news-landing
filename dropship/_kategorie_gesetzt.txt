@@ -68712,3 +68712,7 @@ buchstaben-print-gurtel-mit-bicyclischem-schna-f91c26	aa-2	Accessoires	2026-12-2
 zweilagiger-rindsledergurtel-schwarz-braun-gel-308928	aa-2	Accessoires	2026-12-29T01:44Z
 nylon-taille-trainer-fur-sportliche-aktivitate-750848	aa-2	Accessoires	2026-12-29T01:44Z
 ultraleichter-bauchstutzer-fur-sport-780736	aa-2	Accessoires	2026-12-29T01:44Z
+langer-damenmantel-mit-pelzkragen-und-kapuze-607100	aa-1	Damenmode	2026-12-29T04:19Z
+langer-damenmantel-mit-pelzkragen-und-gurtel-616900	aa-1	Damenmode	2026-12-29T04:19Z
+langer-damenmantel-mit-leopardenfutter-679400	aa-1	Damenmode	2026-12-29T04:19Z
+langer-damenmantel-mit-umschlagkragen-632800	aa-1	Damenmode	2026-12-29T04:19Z

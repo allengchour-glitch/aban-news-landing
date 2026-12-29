@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-29T01:44Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-29T04:19Z
 
-Aktive gescannt: 60 · ohne Kategorie: 60 · heute gesetzt: 43 (SCHARF, CAP 1500) · danach offen: 17 · Fehler: 0
+Aktive gescannt: 30 · ohne Kategorie: 30 · heute gesetzt: 4 (SCHARF, CAP 1500) · danach offen: 26 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -8,13 +8,13 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
 - Büro & Home Office: 14
+- -: 9
 - Trend-Produkt: 3
 
 ## Beispiele (heute gesetzt)
 
-- langer-damen-schal-mit-vogelmotiv-und-fransen-608000 · Accessoires → Apparel & Accessories > Clothing Accessories
-- schal-mit-kameliemotiv-und-fransen-617400 · Accessoires → Apparel & Accessories > Clothing Accessories
-- stola-mit-fransen-und-ethnischem-muster-852032 · Accessoires → Apparel & Accessories > Clothing Accessories
-- kapuze-mit-fransen-und-karomuster-780416 · Accessoires → Apparel & Accessories > Clothing Accessories
-- geblumter-schal-mit-fransen-292096 · Accessoires → Apparel & Accessories > Clothing Accessories
+- langer-damenmantel-mit-pelzkragen-und-kapuze-607100 · Damenmode → Apparel & Accessories > Clothing
+- langer-damenmantel-mit-pelzkragen-und-gurtel-616900 · Damenmode → Apparel & Accessories > Clothing
+- langer-damenmantel-mit-leopardenfutter-679400 · Damenmode → Apparel & Accessories > Clothing
+- langer-damenmantel-mit-umschlagkragen-632800 · Damenmode → Apparel & Accessories > Clothing
 
