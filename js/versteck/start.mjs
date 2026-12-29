@@ -28,7 +28,7 @@ import {
   punkte,
 } from "./runde.mjs?v=23";
 import { grafik } from "./bild.mjs?v=23";
-import { netz, zufall } from "./netz.mjs";
+import { netz, zufall } from "./netz.mjs?v=27";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
   ui = $("inhalt");
@@ -71,6 +71,7 @@ let s = neu(),
   netzwerk,
   kanal,
   mikro = false,
+  stumm = false,
   ton = look.ton !== false,
   stand = 0,
   toastZeit,
@@ -164,7 +165,7 @@ function betreten(m) {
   ruhe();
 }
 function daten() {
-  return { name: look.name, farbe: look.farbe, hut: look.hut, haus: look.haus, mikro };
+  return { name: look.name, farbe: look.farbe, hut: look.hut, haus: look.haus, mikro, stumm };
 }
 function sende(m) {
   if (kanal) {
@@ -185,6 +186,7 @@ function einstellen(p, q) {
   p.hut = [0, 1, 2].includes(q.hut) ? q.hut : 0;
   p.haus = [0, 1, 2].includes(q.haus) ? q.haus : 0;
   p.mikro = q.mikro === true;
+  p.stumm = q.stumm === true;
 }
 dialog.addEventListener("close", () => {
   if (!dialog.open) ui.replaceChildren();
@@ -439,7 +441,7 @@ function gruppe(raum,angebot) {
     } else if(host && !offen){
       fenster("Verbindung fehlt",text(m),knopf("Zum Start",()=>location.replace("/versteck"),true));
     } else info(m, 7000);
-  });
+  }, sprachleiste());
 }
 function einladung() {
   const link = location.origin + "/versteck#" + code;
@@ -677,7 +679,10 @@ function auswahl(solo = false) {
       const sichtbar=code.startsWith("offen-");
       const ort=gelistet===true?"Auf /spiele sichtbar":gelistet===false?"Anzeige wird erneut versucht":"Wird auf /spiele angezeigt …";
       infozeile.textContent=offen?da.length+" / 12 · "+(sichtbar?ort:"Privat · Beitritt per Link"):"Gruppe wird geöffnet …";
-      namen.textContent=da.map(p=>p.id===id?(sichtbar?"Du ("+p.name+")":"Du"):p.name).join(" · ");
+      namen.textContent = da.map(p => {
+        const name = p.id === id ? (sichtbar ? "Du (" + p.name + ")" : "Du") : p.name;
+        return name + (p.mikro ? (p.stumm ? " 🎧" : " 🎙") : "");
+      }).join(" · ");
       kopie.disabled=!offen;
       if(senden)senden.disabled=!offen;
       const paarspiel=spiel.value!=="versteck";
@@ -761,13 +766,73 @@ function ende() {
     knopf("Spielauswahl", heim),
   );
 }
-function mikroStatus() {
-  $("mehr").textContent = mikro ? "🎙" : "•••";
-  $("mehr").title = mikro ? "Mikrofon aktiv · Menü" : "Menü";
-  $("mehr").style.background = mikro ? "#b33641" : "";
-  if (host) ichJetzt().mikro = mikro;
-  else melden();
-  musizieren();
+function sprachleiste() {
+  // Im offenen Dialog liegt die Leiste im Menü. Beim Spielen bleibt sie
+  // neben dem Spielrahmen, auch wenn dessen Elternseite den Body ausblendet.
+  const box = document.createElement("div");
+  box.id = "gruppenstimme";
+  const hinweis = text("");
+  hinweis.setAttribute("role", "status");
+  const ende = knopf("Auflegen", () => netzwerk.stop());
+  const tonAn = knopf("Ton starten", () => netzwerk.hoeren());
+  const taste = knopf("", async () => {
+    taste.disabled = true;
+    fehler = "";
+    try {
+      await netzwerk.mikro();
+    } catch {
+      fehler = "Kein Zugriff. Mikrofon im Browser erlauben.";
+    } finally {
+      taste.disabled = false;
+      malen();
+    }
+  });
+  taste.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/><path class="strich" d="M3 3l18 18"/></svg><span></span>';
+  box.append(taste, ende, tonAn, hinweis);
+  let fehler = "", verbunden = 0;
+  function malen() {
+    box.classList.toggle("live", mikro && !stumm);
+    const label = !mikro ? "Sprachchat starten" : stumm ? "Mikro an" : "Stummschalten";
+    taste.title = label;
+    taste.setAttribute("aria-label", label);
+    taste.lastChild.textContent = dialog.open ? label : !mikro ? "Mikro" : stumm ? "Stumm" : "An";
+    ende.hidden = !mikro;
+    ende.textContent = dialog.open ? "Auflegen" : "×";
+    ende.setAttribute("aria-label", "Sprachchat beenden");
+    hinweis.textContent = fehler || (mikro
+      ? (verbunden ? (verbunden + 1) + " im Sprachchat" : "Noch niemand verbunden") +
+        (stumm ? " · Mikro aus" : " · Mikro an")
+      : "Die ganze Gruppe hört dich, auch beim Spielwechsel.");
+    hinweis.hidden = !dialog.open && !fehler;
+  }
+  function platzieren() {
+    if (dialog.open) ui.before(box);
+    else document.documentElement.append(box);
+    malen();
+  }
+  const wechsel = new MutationObserver(platzieren);
+  wechsel.observe(dialog, { attributes: true, attributeFilter: ["open"] });
+  tonAn.hidden = true;
+  platzieren();
+  return (status) => {
+    if (status.aus) {
+      wechsel.disconnect();
+      box.remove();
+      return;
+    }
+    verbunden = status.verbunden;
+    tonAn.hidden = !status.blockiert;
+    if (mikro !== status.aktiv || stumm !== status.stumm) {
+      mikro = status.aktiv;
+      stumm = status.stumm;
+      if (host) {
+        Object.assign(ichJetzt(), { mikro, stumm });
+        gruppenstatus?.();
+      } else melden();
+      musizieren();
+    }
+    malen();
+  };
 }
 function schreibenFenster() {
   const verlauf = document.createElement("div");
@@ -792,22 +857,6 @@ function schreibenFenster() {
     verlauf,
     el,
     knopf("Senden", los, true),
-    ...(netzwerk
-      ? [
-          knopf(mikro ? "Mikro ausschalten" : "Sprachchat starten", async (e) => {
-            const taste = e.currentTarget;
-            taste.disabled = true;
-            try {
-              mikro = await netzwerk.mikro();
-              mikroStatus();
-              if (dialog.open && taste.isConnected) schreibenFenster();
-            } catch {
-              taste.disabled = false;
-              ui.append(text("Kein Mikrofonzugriff. Du kannst weiter schreiben."));
-            }
-          }),
-        ]
-      : []),
   );
   verlauf.scrollTop = verlauf.scrollHeight;
 }
@@ -817,7 +866,7 @@ function freunde() {
     ...s.spieler
       .filter((p) => p.dabei)
       .map((p) =>
-        knopf((look.freunde.includes(p.name) ? "★ " : "☆ ") + p.name + (p.mikro ? " · Mikro an" : ""), () => {
+        knopf((look.freunde.includes(p.name) ? "★ " : "☆ ") + p.name + (p.mikro ? (p.stumm ? " · hört zu" : " · Mikro an") : ""), () => {
           look.freunde = look.freunde.includes(p.name)
             ? look.freunde.filter((n) => n !== p.name)
             : [...look.freunde, p.name];
@@ -1537,12 +1586,7 @@ document.addEventListener("visibilitychange", () => {
   musizieren();
   ruhe();
   if (document.hidden) lenkungSenden(true);
-  if (document.hidden && mikro) {
-    netzwerk.mikro();
-    mikro = false;
-    mikroStatus();
-    if ($("verlauf") && dialog.open) schreibenFenster();
-  }
+  if (document.hidden) netzwerk?.stop();
   if (!host) {
     sende({ v: [0, 0] });
     if (!document.hidden) melden();

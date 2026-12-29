@@ -1,6 +1,6 @@
-// Private Gruppen. Der Link enthält nur die zufällige Raumadresse.
+// Gruppenverbindung für alle Spiele.
 export const zufall = () => crypto.randomUUID().replaceAll("-", "");
-export function netz(code, host, empfang, abgang, meldung) {
+export function netz(code, host, empfang, abgang, meldung, status) {
   const adresse = "aban-hide-" + code;
   const peer = new Peer(host ? adresse : undefined, { debug: 0 });
   const gaeste = new Map(),
@@ -10,7 +10,7 @@ export function netz(code, host, empfang, abgang, meldung) {
     seit = Date.now(),
     versuch = 0,
     stream,
-    stumm = true,
+    anfrage = 0,
     aus = false,
     stimmen = [],
     bereit = false;
@@ -54,7 +54,10 @@ export function netz(code, host, empfang, abgang, meldung) {
     });
     c.on("error", () => c.close());
     c.on("close", () => {
-      if (c === leitung && !aus) meldung("Verbinde erneut …");
+      if (c === leitung && !aus) {
+        sprechen([]);
+        meldung("Verbinde erneut …");
+      }
     });
   }
   peer.on("open", () => {
@@ -89,41 +92,59 @@ export function netz(code, host, empfang, abgang, meldung) {
     for (const c of host ? gaeste.values() : [leitung])
       if (c?.open && c.dataChannel?.bufferedAmount < 65536) c.send(m);
   }
+  const gesperrt = new Set(), erneut = new Map();
+  function berichten() {
+    status({ aktiv: !!stream, stumm: !!stream && !stream.getAudioTracks()[0].enabled,
+      verbunden: ton.size, blockiert: gesperrt.size > 0, aus });
+  }
+  async function abspielen(a) {
+    try {
+      await a.play();
+      gesperrt.delete(a);
+    } catch {
+      if (a.srcObject) gesperrt.add(a);
+    }
+    berichten();
+  }
+  function trennen(c) {
+    if (anrufe.get(c.peer) !== c) return;
+    anrufe.delete(c.peer);
+    const a = ton.get(c.peer);
+    if (a) {
+      ton.delete(c.peer);
+      gesperrt.delete(a);
+      a.pause();
+      a.srcObject = null;
+    }
+    c.close();
+    berichten();
+  }
   function anruf(c) {
     if (!c) return;
     anrufe.set(c.peer, c);
-    const frist = setTimeout(() => {
-      if (anrufe.get(c.peer) === c && !ton.has(c.peer)) {
-        ende();
-        c.close();
-      }
-    }, 12000);
+    const frist = setTimeout(() => trennen(c), 12000);
     c.on("stream", (s) => {
-      if (ton.has(c.peer)) return;
+      if (anrufe.get(c.peer) !== c || ton.has(c.peer)) return;
+      clearTimeout(frist);
       const a = new Audio();
+      a.setAttribute("playsinline", "");
       a.srcObject = s;
       ton.set(c.peer, a);
-      a.play().catch(() => meldung("Ton im Sprachmenü erneut aktivieren"));
+      s.addEventListener("inactive", () => trennen(c), { once: true });
+      abspielen(a);
     });
-    const ende = () => {
+    const weg = () => {
       clearTimeout(frist);
-      if (anrufe.get(c.peer) !== c) return;
-      anrufe.delete(c.peer);
-      const a = ton.get(c.peer);
-      if (a) {
-        a.pause();
-        a.srcObject = null;
-        ton.delete(c.peer);
-      }
+      trennen(c);
     };
-    c.on("close", ende);
-    c.on("error", ende);
+    c.on("close", weg);
+    c.on("error", weg);
   }
   peer.on("call", async (c) => {
-    // Die Signalisierung kann vor der Freigabe des anderen Spielers eintreffen.
-    for (let i = 0; i < 20 && !stumm && !stimmen.includes(c.peer); i++)
+    // Die Signalisierung kann vor der Gruppenliste eintreffen.
+    for (let i = 0; i < 20 && stream && !stimmen.includes(c.peer); i++)
       await new Promise((resolve) => setTimeout(resolve, 100));
-    if (aus || stumm || !stimmen.includes(c.peer) || anrufe.has(c.peer)) {
+    if (aus || !stream || !stimmen.includes(c.peer) || anrufe.has(c.peer)) {
       c.close();
       return;
     }
@@ -131,37 +152,41 @@ export function netz(code, host, empfang, abgang, meldung) {
     c.answer(stream);
   });
   function sprechen(liste) {
-    stimmen = liste;
-    for (const [id, c] of anrufe)
-      if (!liste.includes(id) || stumm) {
-        c.close();
-        anrufe.delete(id);
-        const a = ton.get(id);
-        if (a) {
-          a.pause();
-          a.srcObject = null;
-          ton.delete(id);
-        }
+    stimmen = stream && (host || leitung?.open) ? liste : [];
+    for (const [id, c] of anrufe) if (!stimmen.includes(id)) trennen(c);
+    for (const id of erneut.keys()) if (!stimmen.includes(id)) erneut.delete(id);
+    for (const id of stimmen) {
+      if (id > peer.id && !anrufe.has(id) && !(erneut.get(id) > Date.now())) {
+        erneut.set(id, Date.now() + 3000);
+        anruf(peer.call(id, stream));
       }
-    if (!stumm) for (const id of liste) if (id > peer.id && !anrufe.has(id)) anruf(peer.call(id, stream));
+    }
   }
   function stop() {
-    stumm = true;
+    anfrage++;
     stream?.getTracks().forEach((t) => t.stop());
+    stream = null;
     sprechen([]);
+    berichten();
   }
   async function mikro() {
-    if (!stumm) {
-      stop();
-      return false;
+    if (stream) {
+      const spur = stream.getAudioTracks()[0];
+      spur.enabled = !spur.enabled;
+      berichten();
+      return;
     }
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true }, video: false });
-    if (aus || document.hidden) {
-      stop();
-      return false;
+    const nr = ++anfrage;
+    const neu = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
+    });
+    if (aus || document.hidden || nr !== anfrage) {
+      neu.getTracks().forEach(t => t.stop());
+      return;
     }
-    stumm = false;
-    return true;
+    stream = neu;
+    neu.getAudioTracks()[0].onended = () => { if (stream === neu) stop(); };
+    berichten();
   }
   function ende() {
     aus = true;
@@ -176,6 +201,8 @@ export function netz(code, host, empfang, abgang, meldung) {
     senden,
     sprechen,
     mikro,
+    stop,
+    hoeren: () => gesperrt.forEach(abspielen),
     ende,
     get id() {
       return peer.id;
