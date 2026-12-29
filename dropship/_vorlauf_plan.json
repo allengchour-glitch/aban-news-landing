@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-29T12:16:25Z",
+ "pruefer_stand": "2026-12-29T15:31:11Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2568,6 +2568,24 @@
    "reserviert_um": "2026-12-22T01:09:12Z",
    "status": "geplant",
    "termin_utc": "2027-01-04T20:50:00Z",
+   "versuche": 1
+  },
+  "pin-20270105T1340": {
+   "basis_utc": "2027-01-05T13:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "aufbewahrungstasche-fur-handarbeitszubehor-2b81e7",
+    "pid:16828927639943"
+   ],
+   "letzter_versuch": "2026-12-29T15:29:49Z",
+   "mc_ids": [
+    492303014
+   ],
+   "reserviert_um": "2026-12-29T15:29:49Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-05T13:40:00Z",
    "versuche": 1
   },
   "reel_igfb-20261019T1015": {
@@ -6306,8 +6324,27 @@
    "status": "geplant",
    "termin_utc": "2027-01-05T09:05:00Z",
    "versuche": 1
+  },
+  "youtube-20270105T1505": {
+   "basis_utc": "2027-01-05T15:05:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "schulterfreies-kleid-aus-polyester-621700",
+   "handles": [
+    "pid:16818535006599",
+    "schulterfreies-kleid-aus-polyester",
+    "schulterfreies-kleid-aus-polyester-621700"
+   ],
+   "letzter_versuch": "2026-12-29T15:29:30Z",
+   "mc_ids": [
+    492301785
+   ],
+   "reserviert_um": "2026-12-29T15:29:30Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-05T15:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-29T12:48:32Z",
+ "stand": "2026-12-29T15:31:11Z",
  "version": 1
 }
