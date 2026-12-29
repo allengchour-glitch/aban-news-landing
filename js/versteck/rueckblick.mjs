@@ -1,9 +1,9 @@
-import {ebene,etage,zimmer,bereiche} from "./hotel.mjs?v=19";
+import {ebene,etage,zimmer,bereiche} from "./hotel.mjs?v=20";
 // Lokale Momentaufnahmen, nur im Ergebnis zugänglich. Keine Chat- oder Profildaten.
 import { reise } from "./viertel.mjs?v=10";
 import { farbweg } from "./kulisse.mjs?v=10";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
-import { karte, dinge, hafen, garten } from "./runde.mjs?v=19";
+import { karte, dinge, hafen, garten } from "./runde.mjs?v=20";
 let bilder=[], runde;
 export function aufzeichnen(s){
   const key=[s.nr,s.planNr,s.welt].join("/");

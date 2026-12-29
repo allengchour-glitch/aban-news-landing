@@ -1,16 +1,17 @@
-import {ebene} from "./hotel.mjs?v=19";
-import {inventar,hotelwand,hoteldekor} from "./hotelbau.mjs?v=19";
-import {modell as ausstellungsstueck,auslagen} from "./schaufenster.mjs?v=19";
+import {einzelstueck} from "./werkstatt.mjs?v=20";
+import {ebene} from "./hotel.mjs?v=20";
+import {inventar,hotelwand,hoteldekor} from "./hotelbau.mjs?v=20";
+import {modell as ausstellungsstueck,auslagen} from "./schaufenster.mjs?v=20";
 import {lauf,stufe as treppenstand,hoehe as geschosshoehe,gleich} from "./etagen.mjs?v=14";
 import {fundstueck} from "./fundstuecke.mjs?v=13";
 import {reise,architektur,kostuem} from "./viertel.mjs?v=13";
-import {requisit} from "./requisiten.mjs?v=10";
+import {requisit} from "./requisiten.mjs?v=20";
 import {kulisse,panorama,nacht} from "./kulisse.mjs?v=13";
 import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
-import { pflaster } from "./landschaft.mjs?v=19";
+import { pflaster } from "./landschaft.mjs?v=20";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=19";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=20";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -674,7 +675,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
     }
   if(menue) plan=karte(n,a,true).teile;
   const wand=hotel?hotelwand(g,a,og,werkzeug):frei&&n!==hafen&&ausbau(g,n,a,plan);
-  for (const { x, z, typ, w=0 } of plan) {
+  for (const { x, z, typ, winkel, w=0 } of plan) {
     const ab = g.children.length;
     if(typ===-19)continue;
     const mauer=wand && [-17,-18,-1].includes(typ) && wand(x,z,typ);
@@ -691,7 +692,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
       );
       o.position.set(x, 0, z);
       g.add(o);
-    } else if(typ<=-32){
+    } else if(hotel && typ<=-32){
       const {modell,name}=inventar(typ,werkzeug);
       modell.position.set(x,0,z);
       modell.rotation.y=w*pi/2;
@@ -699,8 +700,9 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
       const nummer=kostuem({x,z,typ});
       merken(g,ab,name,nummer,nummer);
     } else if(typ<=-26) {
-      const {modell,name}=typ===-31?ausstellungsstueck(n,werkzeug):fundstueck(n,-26-typ,werkzeug);
+      const {modell,name}=typ<=-32?einzelstueck(n,typ,werkzeug):typ===-31?ausstellungsstueck(n,werkzeug):fundstueck(n,-26-typ,werkzeug);
       modell.position.set(x,0,z);
+      if(winkel)modell.rotation.y=winkel*pi/180;
       g.add(modell);
       const nummer=kostuem({x,z,typ});
       merken(g,ab,name,nummer,nummer);
@@ -709,7 +711,8 @@ function insel(n, platz, haus, menue, radius, plan, og=0) {
       const nummer=kostuem({x,z,typ}),stil=(nummer-200)%3;
       const o=requisit(n,id,stil,werkzeug);
       // Sitzmöbel zur Gruppe drehen, die Front eines Schranks zum Gang.
-      if(hotel && w)o.rotation.y=w*pi/2;
+      if(winkel!==undefined)o.rotation.y=winkel*pi/180;
+      else if(hotel && w)o.rotation.y=w*pi/2;
       else if(n===4 && Math.abs(x)<4 && Math.abs(z)<5){
         if(id===5)o.rotation.y=z<0?1.18:.72;
         if(id===0)o.rotation.y=-pi/2;

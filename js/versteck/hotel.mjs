@@ -137,18 +137,23 @@ export function hotelplan(r,og,nr){
     const anWand=schritte.some(d=>belegt.has(k(x,z)+d));
     ort.push({x,z,wert:los()+(anWand?0:.48)});
   }
+  const gruppen=[
+    [[-32,-25,-22,104],[-33,-34,-26,104],[-20,7,-21,-24,107,-31],[-35,-36,-27,-23,-25,106]],
+    [[-41,-42,-32,-25],[-37,-38,7,-31,3,1,-23,-24,107],[-39,-40],[-37,-38,104,-25,107,7]],
+    [[-46,-47],[-43,7,107],[-48,106,-24,-20],[-44,-45]]
+  ][og];
+  const bekannt=new Set(teile.map(t=>t.typ));
+  const eng=j=>!belegt.has(j)&&schritte.filter(d=>!belegt.has(j+d)).length<=2;
   let i=0;
   for(const {x,z} of ort.sort((a,b)=>a.wert-b.wert)){
     if(i>=Math.round(r*r*.26))break;
     const vorher=teile.length;
-    let typ=katalog[i%katalog.length];
-    if(i>=katalog.length){
-      if(!og)typ=x< -4?[-33,-34,104][i%3]:x>4?[-35,-36,-25][i%3]:z<0?-32:7;
-      if(og===1)typ=z< -5?(i%2?-42:-41):z>4&&Math.abs(x)<4?-40:i%2?-38:-37;
-      if(og===2)typ=x< -4?-43:x>4?-44:z<0?-47:-48;
-    }
+    if(schritte.some(d=>eng(k(x,z)+d)))continue;
+    const raum=zimmer({x,z,og});
+    const gruppe=gruppen[bereiche[og].indexOf(raum)]||katalog;
+    const typ=gruppe.find(t=>!bekannt.has(t))??gruppe[Math.floor(los()*gruppe.length)];
     M(x,z,typ,Math.abs(x)>Math.abs(z)?-Math.sign(x):z>0?2:0);
-    if(teile.length>vorher)i++;
+    if(teile.length>vorher){bekannt.add(typ);i++;}
   }
   plaene[og]={r,nr,teile:teile.map(t=>({...t}))};
   return teile;

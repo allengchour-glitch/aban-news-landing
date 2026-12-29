@@ -1,7 +1,7 @@
-import {ebene} from "./hotel.mjs?v=19";
+import {ebene} from "./hotel.mjs?v=20";
 import {lauf} from "./etagen.mjs?v=14";
 // Wege über freie Zellmitten. Für jede Flucht nur eine lokale Breitensuche.
-import { abstand, aktion, weg } from "./runde.mjs?v=19";
+import { abstand, aktion, weg } from "./runde.mjs?v=20";
 const schritte=[[1,0],[0,1],[-1,0],[0,-1]];
 const key=(x,z)=>x+z*100;
 export function plaetze(feld){

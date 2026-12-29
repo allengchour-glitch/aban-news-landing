@@ -1,3 +1,4 @@
+import {intarsien} from "./intarsien.mjs?v=19";
 import {lauf} from "./etagen.mjs?v=14";
 import { wege } from "./kulisse.mjs?v=13";
 import { beton } from "./werft.mjs?v=8";
@@ -118,6 +119,7 @@ export function pflaster(n, radius, spiel,og=0) {
       const schritt=leinwand.width/breite;
       g.save();
       g.setTransform(schritt,0,0,schritt,leinwand.width/2,leinwand.height/2);
+      if(n!==4)intarsien(g,n);
       if(n===4){
         // Messingbordüre, eingewebte Rauten und Läufer vor den Zimmertüren.
         function teppich(x,z,w,h,farbe){

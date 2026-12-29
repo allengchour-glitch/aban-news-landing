@@ -1,4 +1,4 @@
-import {bereiche} from "./hotel.mjs?v=19";
+import {bereiche} from "./hotel.mjs?v=20";
 import {schild} from "./werft.mjs?v=8";
 const gold=0xf6b955,holz=0x783e34,dunkel=0x201c32,elfenbein=0xffefcf,rot=0xbe324b,
   jade=0x16837c,chrom=0xbad9dd,glas=0x32749a,licht=0xffdf83,pi=Math.PI;

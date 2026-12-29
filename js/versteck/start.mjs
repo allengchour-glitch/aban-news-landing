@@ -1,13 +1,13 @@
-import {ebene,etage,zimmer} from "./hotel.mjs?v=19";
-import {absprung,amLift} from "./flucht.mjs?v=19";
-import {lernweg} from "./einstieg.mjs?v=19";
+import {ebene,etage,zimmer} from "./hotel.mjs?v=20";
+import {absprung,amLift} from "./flucht.mjs?v=20";
+import {lernweg} from "./einstieg.mjs?v=20";
 import {lauf} from "./etagen.mjs?v=14";
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=19";
-import { plaetze, etagenzug } from "./tarnung.mjs?v=19";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=20";
+import { plaetze, etagenzug } from "./tarnung.mjs?v=20";
 import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=13";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
-import { tonstudio } from "./klang.mjs?v=19";
+import { tonstudio } from "./klang.mjs?v=20";
 import { wechsel } from "./wechsel.mjs";
 import {
   neu,
@@ -24,8 +24,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=19";
-import { grafik } from "./bild.mjs?v=19";
+} from "./runde.mjs?v=20";
+import { grafik } from "./bild.mjs?v=20";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -535,7 +535,7 @@ function auswahl(solo = false) {
     titel.textContent = welten[i][0];
     nummer.textContent = "WELT " + String(i + 1).padStart(2, "0") + " / " + welten.length + " ▾";
     panorama.classList.toggle("hafen",i === hafen);
-    panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+".webp?v=10)");
+    panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+".webp?v="+(i===4?20:10)+")");
     nummer.textContent += i===4 ? " · 3 Etagen" : i===hafen ? " · Außen" : [1,10].includes(i) ? " · Innen" : " · Innen & außen";
 
     if(solo && !grad.selectedIndex){

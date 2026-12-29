@@ -28,7 +28,14 @@ export function freunde(kompass){
  let raum=gast?einladung:'',offline=!gast&&lese('menschheit.offline')==='1'
  let stadt,spiel,boot,start,peer,wieder,versuch=0,offen=false,server=0,geplant,letzte=0,version=0
  let empfangen=0,rechte=false,host,kanal,anzeige,weg=false
- let sitz=0,folge=0,anfrage
+ // Ein wechselnder Sitz ist kein Eigentumsnachweis. Der private Wert
+ // bleibt bei diesem Gast und der Spielleitung, im Spielstand steht nur sein Hash.
+ let sitz=0,folge=0,anfrage,heimId,hof
+ if(gast){
+  const key='menschheit.hof.'+einladung.slice(0,32)
+  hof=lese(key)
+  if(!gueltig(hof)){hof=neu();merke(key,hof)}
+ }
  function erledigt(result){
   const a=anfrage
   if(!a)return
@@ -186,7 +193,7 @@ export function freunde(kompass){
    }
   },4500)
   c.on('open',()=>{
-   if(gast)sende(c,{t:'hello',token:raum.slice(32),name:name(true)})
+   if(gast)sende(c,{t:'hello',token:raum.slice(32),name:name(true),hof})
   })
   c.on('error',abbrechen)
   c.on('data',d=>{
@@ -196,13 +203,21 @@ export function freunde(kompass){
     if(d.t!=='hello'||typeof d.name!=='string'||(!gast&&(liste.size>=MAX||d.token!==raum.slice(32)))){c.close();return}
     clearTimeout(frist);begruesst=true
     if(gast){
-     sitz=d.nr;orte?.anmelden(d.nr)
+     heimId=null;sitz=d.nr;orte?.anmelden(d.nr)
      host=d.name.slice(0,24)||'Gastgeber';rechte=false;kanal=c;empfangen=0;versuch=0;clearTimeout(wieder)
     }else{
      const belegt=new Set(Array.from(liste.values(),p=>p.nr))
      const id=[1,2,3,4].find(n=>!belegt.has(n))
      liste.set(c,{name:d.name.trim().slice(0,24)||'Gast',nr:id,darf:false,i:0})
      sende(c,{t:'hello',name:name(false),nr:id})
+     if(gueltig(d.hof)&&crypto.subtle){
+      crypto.subtle.digest('SHA-256',new TextEncoder().encode(d.hof)).then(bytes=>{
+       const p=liste.get(c)
+       if(!p)return
+       p.heim=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
+       sende(c,{t:'hof',id:p.heim})
+      }).catch(()=>{})
+     }
      publish()
     }
     aktualisiere();return
@@ -223,7 +238,7 @@ export function freunde(kompass){
      ab=Date.now();p.letzteArbeit=d.id
      if(d.m.art==='dienst'&&d.v!==version)return antworte({error:'Die Stadt hat sich verändert. Prüfe die Schicht erneut.'})
      let r
-     try{r=spiel.helfen?.(d.m,p.nr)}catch{}
+     try{r=spiel.helfen?.(d.m,p.nr,p.heim)}catch{}
      if(!r||r.error)return antworte({error:r?.error||'Der Auftrag ist gerade nicht möglich.'})
      antworte(r,version+1);publish();return
     }
@@ -239,6 +254,7 @@ export function freunde(kompass){
     return
    }
    if(kanal!==c)return
+   if(d.t==='hof'&&gueltig(d.id)){heimId=d.id;spiel?.update();return}
    if(d.t==='orte'){orte?.empfang(d.alle);return}
    if(d.t==='quittung'&&anfrage&&anfrage.id===d.id&&d.result&&Number.isSafeInteger(d.v)){
     if(d.v<=empfangen)erledigt(d.result)
@@ -327,6 +343,7 @@ export function freunde(kompass){
  return {
   gast,get boot(){return boot},get offline(){return offline},raumFuer,wechsel,publish,freunde:menue,
   offlineSpielen(){if(gast)return;offline=!offline;merke('menschheit.offline',offline?'1':'0');if(offline)trennen();else verbinde();aktualisiere()},
+  get heimplatz(){return heimId},
   get platz(){return gast?sitz:0},
   gastRaum:gast?{
    mithelfen,

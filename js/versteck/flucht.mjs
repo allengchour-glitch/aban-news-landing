@@ -1,15 +1,15 @@
-import {ebene} from "./hotel.mjs?v=19";
+import {ebene} from "./hotel.mjs?v=20";
 import {lauf} from "./etagen.mjs?v=14";
 
 // Ein Sprung über ein Möbelstück braucht einen freien Korridor auf
 // beiden Seiten. Auch diagonal angrenzende Wände dürfen nicht streifen.
-const niedrig=new Set([1,4,5,6,7,8,9,10,11,12,13,17,-11]);
+const niedrig=new Set([1,4,5,6,7,8,9,10,11,12,13,17,-11,101,104,106,107]);
 export function absprung(f,p){
   if(!f || lauf(p.x,p.z))return;
   const u=Math.sin(p.w),v=Math.cos(p.w);
   const dx=Math.abs(u)>.7072?Math.sign(u):0,dz=dx?0:Math.sign(v);
   const x=Math.round(p.x+dx),z=Math.round(p.z+dz);
-  if(!f.teile.some(t=>t.x===x && t.z===z && niedrig.has(t.typ)))return;
+  if(!f.teile.some(t=>t.x===x && t.z===z && (niedrig.has(t.typ)||f.welt===4 && [-32,-39,-47].includes(t.typ)||f.welt===11 && [-20,-23,-31].includes(t.typ))))return;
   const X=x+dx,Z=z+dz;
   if(!f.frei(X,Z)||lauf(X,Z))return;
   for(let i=1;i<=24;i++){

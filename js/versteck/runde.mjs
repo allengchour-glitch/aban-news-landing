@@ -1,5 +1,6 @@
-import {hotelplan,ebene} from "./hotel.mjs?v=19";
-import {sprungStart,fliegen,durchgaenge,amLift} from "./flucht.mjs?v=19";
+import {platzplan,einrichten} from "./plaetze.mjs?v=20";
+import {hotelplan,ebene} from "./hotel.mjs?v=20";
+import {sprungStart,fliegen,durchgaenge,amLift} from "./flucht.mjs?v=20";
 import {gleich,lauf,stufe,treppenhaus,geländer,eintritt,hoehe} from "./etagen.mjs?v=14";
 import { lage,architektur } from "./viertel.mjs?v=13";
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
@@ -95,7 +96,7 @@ const hoefe = [
 ];
 // Möbel aus Sackgassen an Stellplätze mit seitlichem Zugang versetzen.
 // Ein zusammenhängender Ring um den neuen Platz erhält alle Laufwege.
-function einrichten(teile,a){
+function wegeOeffnen(teile,a){
   const k=(x,z)=>x+64*z;
   const belegt=new Map(teile.map(t=>[k(t.x,t.z),t]));
   for(const d of [-1,1])for(const x of [6,7])for(let z=2;z<=5;z++)
@@ -106,11 +107,11 @@ function einrichten(teile,a){
   const ziele=[];
   for(let x=2-a;x<a-1;x++)for(let z=2-a;z<a-1;z++){
     const i=k(x,z);
-    if(Math.abs(x)<2||Math.abs(z)<2||belegt.has(i)||!(x%3)||!(z%3)||treppenhaus(x,z))continue;
+    if((Math.abs(x)<=4&&Math.abs(z)<=5)||Math.abs(x)<2||Math.abs(z)<2||belegt.has(i)||!(x%3)||!(z%3)||treppenhaus(x,z))continue;
     if(seiten.some(d=>wand(belegt.get(i+d))))ziele.push({x,z,i});
   }
   for(const t of teile){
-    if(t.typ===-31||t.typ<0&&t.typ>-20)continue;
+    if(t.winkel!==undefined||t.typ===-31||t.typ<0&&t.typ>-20)continue;
     const i=k(t.x,t.z);
     if(!seiten.some(d=>!belegt.has(i+d)&&wege(i+d)===1)||wege(i)<2)continue;
     let ziel,wert=Infinity;
@@ -131,6 +132,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   if(n===4 && !platz){
     const stock=[0,1,2].map(og=>{
       const f=kollision(hotelplan(a,og,planNr),a);
+      f.welt=n;
       f.lift={x:0,z:-5,og};
       f.tore=[{x:0,z:-5,quer:true,breite:3},
         ...durchgaenge(f,a).filter(q=>Math.hypot(q.x,q.z+5)>3)];
@@ -157,6 +159,8 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     }
   }
   const arten = welten[n][5];
+  const mitte=platz?null:platzplan(n);
+  const empfang=(x,z)=>!platz && Math.abs(x)<=4 && Math.abs(z)<=5;
   const bau=!platz && n!==hafen && architektur(n,a);
   // Vor und hinter den Durchgängen Platz zum Einlenken lassen.
   const durchgang=new Set();
@@ -168,6 +172,14 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     for (let z = -innen; z <= innen; z++) {
       if(!platz && treppenhaus(x,z)){
         if(geländer(x,z))add(x,z,-19);
+        continue;
+      }
+      if(mitte && empfang(x,z)){
+        const ort=mitte.get(x+","+z);
+        if(ort){
+          add(x,z,ort.typ);
+          teile.at(-1).winkel=ort.winkel;
+        }
         continue;
       }
       if (n===hafen) {
@@ -213,7 +225,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   // Startpunkte bleiben erhalten, nur die bewegliche Einrichtung wechselt.
   if(planNr){
     seed=1+((planNr>>>0)%2147483646);
-    const mobil=teile.filter(t=>t.typ>0);
+    const mobil=teile.filter(t=>t.typ>0 && !empfang(t.x,t.z));
     for(let i=mobil.length-1;i>0;i--){
       const j=Math.floor(zufall()*(i+1));
       [mobil[i].typ,mobil[j].typ]=[mobil[j].typ,mobil[i].typ];
@@ -235,7 +247,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     while(besucht.size+block.size<(2*a+1)**2){
       let wahl=-1,best=0;
       teile.forEach(({x,z,typ},i)=>{
-        if(typ===-1||typ===-19)return;
+        if(typ===-1||typ===-19||empfang(x,z))return;
         const k=key(x,z);
         if(!schritte.some(d=>besucht.has(k+d)))return;
         const wert=(schritte.some(d=>!block.has(k+d)&&!besucht.has(k+d))?4:0)+(typ===-17||typ===-18?1:2);
@@ -255,7 +267,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   const ring=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
   const plaetze=[];
   for(let x=-innen+1;x<innen;x++) for(let z=-innen+1;z<innen;z++){
-    if((!platz && treppenhaus(x,z))||durchgang.has(key(x,z))) continue;
+    if((!platz && treppenhaus(x,z))||empfang(x,z)||durchgang.has(key(x,z))) continue;
     if(n===hafen && Math.min(Math.abs(x),Math.abs(z))===1 && Math.max(Math.abs(x),Math.abs(z))<=5) continue;
     if(!x || !z || x*x+z*z<13 || block.has(key(x,z)) || (!(x%3)&&!(z%3))) continue;
     if(n===hafen ? !(x%6)||!(z%6)||Math.abs(x)===Math.abs(z) : !(x%3)||!(z%3)) continue;
@@ -321,7 +333,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   for(let i=teile.length-1;i>=0;i--){
     const t=teile[i],{x,z,typ}=t;
     if(Math.max(Math.abs(x),Math.abs(z))===a || typ===-19)continue;
-    if(wegzone(x,z)||breiter.has(key(x,z))){
+    if(wegzone(x,z)||(breiter.has(key(x,z)) && !mitte?.has(x+","+z))){
       block.delete(key(x,z));
       teile.splice(i,1);
       entfernt.add(typ);
@@ -334,7 +346,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   }
   for(const typ of entfernt){
     if(behalten.has(typ)||[-1,-17,-18].includes(typ))continue;
-    const ersatz=teile.filter(t=>(t.typ>0 || t.typ<=-20) && behalten.get(t.typ)>1)
+    const ersatz=teile.filter(t=>(t.typ>0 || t.typ<=-20) && behalten.get(t.typ)>1 && !empfang(t.x,t.z))
       .sort((a,b)=>behalten.get(b.typ)-behalten.get(a.typ))[0];
     if(!ersatz)continue;
     behalten.set(ersatz.typ,behalten.get(ersatz.typ)-1);
@@ -349,7 +361,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     let budget=Math.round(a*.72);
     for(let i=teile.length-1;i>=0 && budget;i--){
       const {x,z,typ}=teile[i];
-      if((typ<0 && typ>-20) || behalten.get(typ)<3)continue;
+      if((typ<0 && typ>-20) || behalten.get(typ)<3 || empfang(x,z))continue;
       const k=key(x,z);
       const verbindet=[1,2*a+1].some(d=>!block.has(k-d)&&!block.has(k+d) &&
         (ausgaenge(k-d)===1||ausgaenge(k+d)===1));
@@ -365,7 +377,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   if(!platz){
     for(const d of [-1,1]){
       const kandidaten=teile.filter(t=>(t.typ>0||t.typ<=-20) && behalten.get(t.typ)>1 &&
-        !treppenhaus(t.x,t.z) &&
+        !empfang(t.x,t.z) && !treppenhaus(t.x,t.z) &&
         [1,-1,2*a+1,-2*a-1].some(i=>!block.has(key(t.x,t.z)+i)));
       const preis=t=>Math.hypot(t.x-d*(a-4),t.z+a-2);
       const o=kandidaten.sort((a,b)=>preis(a)-preis(b))[0];
@@ -375,10 +387,10 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     }
   }
   if(!platz){
-    einrichten(teile,a);
+    wegeOeffnen(teile,a);
     // Doppelte Kleinteile zu passenden Gruppen zusammenstellen. Die
     // festen Plätze und seltenen Masken bleiben dabei erhalten.
-    const paare=teile.filter(t=>t.typ>0);
+    const paare=teile.filter(t=>t.typ>0 && !empfang(t.x,t.z));
     const frei=new Set(paare);
     for(const o of paare){
       if(!frei.delete(o))continue;
@@ -390,11 +402,14 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
       frei.delete(nachbar);
     }
   }
+  if(mitte)einrichten(n,teile);
   const unten=kollision(teile,a);
   if(platz)return unten;
   const drehen=p=>({...p,x:-p.x,z:-p.z});
   const oben=kollision(teile.map(drehen),a);
+  unten.welt=oben.welt=n;
   unten.tore=durchgaenge(unten,a);
+  if(!unten.tore.length)unten.tore.push({x:0,z:3-a,breite:3,quer:true});
   const lift=unten.tore[0];
   if(lift){
     unten.lift={x:lift.x,z:lift.z,og:0};
