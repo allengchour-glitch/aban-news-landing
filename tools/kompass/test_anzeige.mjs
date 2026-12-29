@@ -30,10 +30,10 @@ function laden(html, plan, werte = {}) {
 }
 
 const html = readFileSync(0, 'utf8');
-function ergebnis(schulden) {
+function ergebnis(schulden, bedarf = 3000) {
   const plan = {
     ein: [{ betrag: 4000, takt: 'monat' }],
-    aus: [{ betrag: 3000, takt: 'monat', gruppe: 'bedarf' }],
+    aus: [{ betrag: bedarf, takt: 'monat', gruppe: 'bedarf' }],
     miete: {}, schulden, start: '2027-01', reserve: 0
   };
   return laden(html, plan)['p-out'].innerHTML;
@@ -45,6 +45,9 @@ assert.doesNotMatch(mix, /Kurz/);
 const kurz = ergebnis([{ name: 'Rechnung', betrag: 900, zins: 0, rate: 900 }]);
 assert.match(kurz, /Ab Februar 2027.*CHF 1[’']?000/);
 assert.match(kurz, /Alles im Lot.*Oktober 2027/);
+const sprung = ergebnis([{ name: 'Rechnung', betrag: 3000, zins: 0, rate: 3000 }], 1000);
+assert.match(sprung, /Alles im Lot.*Februar 2027/);
+assert.match(sprung, /class="ach"><span>Januar 2027<\/span><span>Februar 2027<\/span>/);
 
 const seite = readFileSync(new URL('../../finanz-kompass-schweiz.html', import.meta.url), 'utf8');
 const v = laden(seite, null, { lohn: 4000, fix: 3900, sparen: 0, schuld: 900, zins: 0, rate: 900 });

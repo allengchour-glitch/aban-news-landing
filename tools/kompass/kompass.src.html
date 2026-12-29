@@ -266,7 +266,8 @@ function rechnen(){
   if(r.zuLang)h+='<p class="urteil warn">Mit '+chf(r.frei)+' pro Monat dauert der Plan länger als 50 Jahre. Das ist kein Plan: Budget prüfen, mit dem Gläubiger eine tiefere Rate oder einen tieferen Zins verhandeln oder die kostenlose Schuldenberatung (schulden.ch) kontaktieren.</p>';
   // Zeitleiste mit Legende (keine abgeschnittenen Beschriftungen)
   var zeit=r.schritte.filter(function(s){return s.von!=null&&s.bis!=null&&s.bis>=s.von});
-  if(zeit.length&&!r.zuLang){var ende=zeit[zeit.length-1].bis;
+  // Die letzte Rate kann mitten in der längeren Sparphase liegen.
+  if(zeit.length&&!r.zuLang){var ende=r.ziel;
     h+='<div class="zeit" aria-hidden="true"><div class="spur">'+zeit.map(function(s){var l=(s.von-1)/ende*100,w=(s.bis-s.von+1)/ende*100;return '<i style="left:'+l+'%;width:'+w+'%;background:'+FARBE[s.art]+'"></i>'}).join("")+'</div>'
      +'<div class="ach"><span>'+K.monatName(startD,0)+'</span><span>'+K.monatName(startD,ende-1)+'</span></div>'
      +'<div class="leg">'+zeit.map(function(s){return '<span style="--c:'+FARBE[s.art]+'">'+esc(s.titel.split(" (")[0])+'</span>'}).join("")+'</div></div>';}
