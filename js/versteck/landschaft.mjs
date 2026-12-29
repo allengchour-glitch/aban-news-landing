@@ -1,3 +1,4 @@
+import { beton } from "./werft.mjs?v=7";
 // Eine Textur pro Insel. Alle Muster entstehen einmal beim Kartenwechsel.
 export function pflaster(n, radius) {
   const breite = 2 * radius + 1;
@@ -21,6 +22,7 @@ export function pflaster(n, radius) {
     g.stroke();
   }
   function feld(x, z, farbe) {
+    if (n===12) return;
     g.setTransform(k, 0, 0, k, (x + radius) * 48 * k, (z + radius) * 48 * k);
     const wiese = (n === 0 || n === 6 || n === 11) && x % 3 && z % 3;
     const steg = n === 9 || (n === 5 && (Math.abs(x) >= 3 || Math.abs(z) >= 3));
@@ -32,18 +34,7 @@ export function pflaster(n, radius) {
     licht.addColorStop(1,"#48124319");
     g.fillStyle = licht;
     g.fillRect(0,0,48,48);
-    if (n===12) {
-      linie("#27334877",1.2,0,48,0,0,48,0);
-      if (!(x%3)) {
-        for (const u of [2,46]) linie("#ffce52",2,u,0,u,48);
-        linie("#fff5d080",2,24,10,24,30);
-      } else if (!(z%3)) {
-        for (const v of [2,46]) linie("#ffce52",2,0,v,48,v);
-        linie("#fff5d080",2,10,24,30,24);
-      } else {
-        for (let j=0;j<6;j++) linie("#32485652",1,0,j*8,48,j*8);
-      }
-    } else if (wiese) {
+    if (wiese) {
       for (let i = 0; i < 5; i++) {
         const u = 6 + zufall()*36, v = 6 + zufall()*36;
         linie(i%2 ? "#19444340" : "#f2ff9990", 1.8, u-3,v-2,u,v,u+2,v-4);
@@ -88,8 +79,10 @@ export function pflaster(n, radius) {
       }
     }
   }
-  function bauen() {
+  function bauen(teile) {
+    if (n===12) beton(g,radius,teile);
     const textur = new THREE.CanvasTexture(leinwand);
+    textur.anisotropy=4;
     const flaeche = new THREE.Mesh(new THREE.PlaneGeometry(breite,breite),
       new THREE.MeshLambertMaterial({map:textur}));
     flaeche.rotation.x = -Math.PI/2;

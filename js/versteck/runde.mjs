@@ -75,6 +75,15 @@ export const punkte = [
   [3, 0],
   [0, 3],
 ];
+const ladung = {C:-4,L:-5,G:-6,R:-7,B:-8,T:-9,H:-10,P:-11,S:-12,D:-13,F:13,K:10,A:7,V:8};
+const hoefe = [
+  ["..V..",".L.KF",".L...",".L.HH","...B."],
+  ["...RC",".F..C","..KT.","..P..","V.CCC"],
+  ["..GT.","..CCK","F....",".D.SS",".D..."],
+  ["...K.","..PR.",".A..L","CC..L","..B.."],
+  ["F..VG",".HH..","...LT","K..L.",".R..."],
+  [".K.L.","CC.LF",".....",".SS.P","B..TA"],
+];
 export function karte(n, a = randfeld) {
   const innen = a - 1;
   const teile = [],
@@ -97,23 +106,19 @@ export function karte(n, a = randfeld) {
   const arten = welten[n][5];
   for (let x = -innen; x <= innen; x++)
     for (let z = -innen; z <= innen; z++) {
-      if (!(x % 3) || !(z % 3)) continue;
-      if (n === hafen) {
-        // Versetzte Containerreihen, offene Ladebuchten und freie Querwege.
-        // Offener Umschlagplatz, freie Kurven an jeder zweiten Kreuzung.
-        if (Math.max(Math.abs(x),Math.abs(z))<=2) continue;
-        if (Math.abs(x)%6===1 && Math.abs(z)%6===1) continue;
-        const i = Math.floor(x/3), j = Math.floor(z/3);
-        const reihe = (i+j)%2 === 0;
-        const links = x-i*3 === 1, oben = z-j*3 === 1;
-        if ((reihe ? oben : links) && (i-j)%3 !== 0) add(x,z,reihe ? -4 : -5);
-        else {
-          const wahl=zufall();
-          if (wahl<.13) add(x,z,-6-Math.floor(zufall()*4));
-          else if (wahl<.53) add(x,z,arten[Math.floor(zufall()*4)]);
-        }
+      if (n===hafen) {
+        // Vier Ladehöfe um die freien Hauptachsen. Ein Feld zwischen den Höfen
+        // bleibt als Fluchtweg offen. Münzen, Schächte und Starts bleiben frei.
+        if (Math.max(Math.abs(x),Math.abs(z))===innen || !x || !z || !(x%6) || !(z%6) || (!(x%3) && !(z%3))) continue;
+        const u=Math.abs(x)-1, v=Math.abs(z)-1;
+        const i=Math.floor(u/6), j=Math.floor(v/6);
+        const hof=(x<0 ? z<0 ? 0 : 1 : z<0 ? 2 : 3);
+        const plan=hoefe[(hof+i+3*j)%hoefe.length];
+        const k=plan[v%6][u%6];
+        if (k!==".") add(x,z,ladung[k]);
         continue;
       }
+      if (!(x % 3) || !(z % 3)) continue;
       if (n === 0 && x < -3 && z < -3) {
         add(x, z, -2);
         continue;

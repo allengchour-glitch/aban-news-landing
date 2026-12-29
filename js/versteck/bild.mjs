@@ -1,7 +1,8 @@
+import { bezirke, schild, kueste } from "./werft.mjs?v=7";
 import { garderobe, vorschau } from "./masken.mjs?v=6";
-import { pflaster } from "./landschaft.mjs?v=5";
+import { pflaster } from "./landschaft.mjs?v=7";
 import { effekte as baueEffekte } from "./effekte.mjs?v=5";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=6";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=7";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -193,7 +194,13 @@ function ding(n, c, hut) {
       break;
     case 10:
       box(g, holz, 0, 0.36, 0, 0.778, 0.72, 0.754);
-      for (const i of paar) box(g, 0xffbd62, 0, 0.359, 0.39, 0.91, 0.099, 0.065, i * 0.744);
+      for (const i of paar) {
+        box(g, 0xffbd62, 0, 0.359, 0.39, 0.91, 0.099, 0.065, i * 0.744);
+        for (const j of paar) {
+          box(g,0xd68a49,i*.357,.37,j*.34,.09,.76,.09);
+          box(g,dunkel,i*.359,.67,j*.344,.1,.08,.098);
+        }
+      }
       for (let i = 0; i < 3; i++) box(g, 0xe59741, 0, 0.74, i * 0.26 - 0.26, 0.78, 0.06, 0.225);
       break;
     case 11:
@@ -221,6 +228,13 @@ function ding(n, c, hut) {
     case 13:
       rund(g, holz, 0, 0.381, 0, 0.695, 0.77, 0.695);
       for (const i of paar) rund(g, dunkel, 0, 0.384 + i * 0.268, 0, 0.72, 0.104, 0.72);
+      rund(g,0x5c3729,0,.771,0,.64,.019,.64);
+      rund(g,0xbc774b,0,.783,0,.565,.019,.565);
+      rund(g,0x493432,.17,.8,0,.11,.035,.11);
+      for(let j=0;j<10;j++) {
+        const a=j*pi/5;
+        box(g,0x78412e,.345*Math.sin(a),.38,.345*Math.cos(a),.018,.74,.018);
+      }
       break;
     case 15:
       ball(g, weiss, 0, 0.33, 0, 0.75, 0.715, 0.75);
@@ -326,7 +340,7 @@ function bündeln(src) {
     if (!o.isMesh) return;
     // In der Nahansicht nur die sichtbaren Inselviertel zeichnen.
     const pos = o.matrixWorld.elements;
-    const key = [o.geometry.id, Math.floor((pos[12] + 12) / 6), Math.floor((pos[14] + 12) / 6)].join(":");
+    const key = [o.geometry.id, o.userData.ufer, Math.floor((pos[12] + 12) / 6), Math.floor((pos[14] + 12) / 6)].join(":");
     if (!sammlung.has(key)) sammlung.set(key, []);
     sammlung.get(key).push(o);
   });
@@ -335,10 +349,15 @@ function bündeln(src) {
     if (!geo.boundingBox) geo.computeBoundingBox();
     const obj = new T.InstancedMesh(geo, geo === boden ? weich : lack(), teile.length);
     if (geo.attributes.color) obj.material.vertexColors = true;
+    if (geo!==boden && teile[0].material.map) {
+      obj.material.dispose();
+      obj.material=teile[0].material.clone();
+    }
     obj.castShadow = obj.receiveShadow = geo !== boden;
     const grenzen = new T.Box3(),
       teilBox = new T.Box3();
     obj.userData.grenzen = grenzen;
+    obj.userData.ufer = teile[0].userData.ufer;
     if (geo!==boden) obj.userData.masken = teile.map(o => o.userData.maske);
     teile.forEach((o, i) => {
       grenzen.union(teilBox.copy(geo.boundingBox).applyMatrix4(o.matrixWorld));
@@ -375,7 +394,8 @@ function insel(n, platz, haus, menue, radius) {
       const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
       belag.feld(x, z, c.getHex());
     }
-  for (const { x, z, typ } of karte(n, a).teile) {
+  const plan=karte(n,a).teile;
+  for (const { x, z, typ } of plan) {
     const ab = g.children.length;
     if (typ > 0) {
       const o = ding(
@@ -389,6 +409,37 @@ function insel(n, platz, haus, menue, radius) {
       );
       o.position.set(x, 0, z);
       g.add(o);
+    } else if (typ===-10) {
+      // Wellblech der Werkstatt mit beleuchtetem Fenster, Fallrohr und Vordach.
+      box(g,0x32566a,x,1.16,z,1,2.32,1);
+      box(g,0x1c374b,x,2.35,z,1.02,.13,1.15);
+      for(const d of [-1,1]) {
+        box(g,0x152c3d,x,1.53,z+d*.506,.9,.73,.03);
+        for(const f of [-1,0,1]) box(g,0xffce80,x+f*.285,1.53,z+d*.526,.237,.57,.015);
+        box(g,gold,x,2,z+d*.53,1,.09,.17);
+        box(g,0x8da6b4,x+d*.48,1.12,z,.08,2.22,.14);
+      }
+    } else if (typ===-11) {
+      for(let i=0;i<3;i++) {
+        const y=i*.26;
+        for(const j of [-1,0,1]) box(g,holz,x+j*.36,y+.1,z,.15,.19,.88);
+        for(let j=-2;j<=2;j++) box(g,0xc99354,x,y+.21,z+j*.19,.93,.07,.16);
+      }
+      for(const j of [-1,1]) box(g,0x29594c,x+j*.28,.39,z,.047,.81,.97);
+    } else if (typ===-12) {
+      rund(g,0xc3d2d0,x,1,z,.94,1.95,.94);
+      for(const y of [.15,1.46,1.9]) rund(g,0x35526b,x,y,z,.99,.09,.99);
+      rund(g,rot,x,1.29,z,.965,.17,.965);
+      rund(g,0x3f5860,x,2.05,z,.23,.18,.23);
+      schild(g,"07","#ffad41",x,.82,z+.48,.48,.24);
+    } else if (typ===-13) {
+      box(g,0x9d4536,x,.72,z,.94,1.44,1);
+      for(const d of [-1,1]) {
+        box(g,0x3c262d,x+d*.43,.73,z,.08,1.5,1.02);
+        box(g,0xb96042,x,.73,z+d*.48,.89,1.45,.06);
+        for(let j=-1;j<=1;j++) box(g,0x57353a,x+j*.3,.72,z+d*.51,.036,1.43,.04);
+      }
+      box(g,0xffb843,x,1.43,z,1,.09,1);
     } else if (typ === -6) {
       // Stapler mit Schutzdach, Hubmast und zwei Gabeln.
       box(g,gold,x,.34,z-.09,.82,.53,.72);
@@ -415,7 +466,7 @@ function insel(n, platz, haus, menue, radius) {
       for (let j=0;j<3;j++) ring(g,j===1 ? 0x394758 : 0x1f283a,x,.15+j*.24,z,.91,.91,1,0,pi/2);
       box(g,gold,x,.42,z,.12,.84,.93);
     } else if (typ === -4 || typ === -5) {
-      const index = Math.abs(Math.floor(x/3)+Math.floor(z/3)*2)%4;
+      const index = Math.abs(Math.floor(Math.abs(x)/6)+Math.floor(Math.abs(z)/6)*2+(x<0?1:0)+(z<0?2:0))%4;
       const farbe = [0xe85638,0x138997,0x3752a6,0xf8a328][index];
       const k = gruppe();
       k.position.set(x,0,z);
@@ -428,6 +479,14 @@ function insel(n, platz, haus, menue, radius) {
         box(k,weiss,seite*.49,.68,.22,.035,1.15,.04);
       }
       box(k,farbe,0,1.36,0,1,.07,1);
+      for (const seite of [-1,1]) {
+        schild(k,["A9","B2","C4","D6"][index],bezirke[index][2],0,.79,seite*.515,.67,.335,seite>0 ? 0 : pi);
+        for(const j of [-1,1]) {
+          box(k,0x36475b,seite*.499,.69,j*.31,.041,1.29,.038);
+          box(k,0xbcc6c9,seite*.519,.64,j*.31,.038,.045,.16);
+          box(k,dunkel,j*.43,1.34,seite*.465,.13,.1,.11);
+        }
+      }
       g.add(k);
       const name = "Container " + ["Rot","Türkis","Blau","Gelb"][index];
       merken(g,ab,name,name+typ);
@@ -466,16 +525,44 @@ function insel(n, platz, haus, menue, radius) {
         : n===hafen ? "Kaimauer" : z===-a ? x%3 ? "Fenster" : "Fassade" : z===a ? "Brüstung" : "Randstein";
       merken(g,ab,name);
     } else if (typ!==-4 && typ!==-5) {
-      merken(g,ab,({2:"Pool",3:"Hütte",6:"Stapler",7:"Kabelrolle",8:"Rettungsring",9:"Reifen"})[-typ]);
+      merken(g,ab,({2:"Pool",3:"Hütte",6:"Stapler",7:"Kabelrolle",8:"Rettungsring",9:"Reifen",10:"Werkstatt",11:"Paletten",12:"Tank",13:"Frachtbox"})[-typ]);
     }
   }
   if (n===hafen) {
-    box(g,0x239bb0,0,-1.27,0,65,1,65);
+
     for (let i=0;i<4;i++) {
       const kai=gruppe();
       kai.rotation.y=pi*i/2;
       g.add(kai);
       const z=-a-3;
+      // Die farbigen Tore stimmen mit den vier Fahrspuren und dem Lageplan überein.
+      const marke=kai.children.length;
+      const [nr,name,farbe]=bezirke[i];
+      for(const d of [-1,1]) {
+        box(kai,0x263e52,d*2.35,1.91,-a,.21,3.85,.21);
+        box(kai,gold,d*2.35,.84,-a,.24,.83,.24);
+        box(kai,0xffe8ab,d*2.35,4,-a,.35,.26,.35);
+      }
+      box(kai,0x244157,0,3.32,-a,4.9,1.16,.26);
+      schild(kai,nr+"  "+name,farbe,0,3.32,-a+.14,4.7,1.04);
+      merken(kai,marke,"Tor "+nr);
+      const mast=kai.children.length;
+      const mx=a-1.3;
+      rund(kai,0x445468,mx,2.72,-a,.14,5.44,.14);
+      box(kai,0x1c2e40,mx,5.23,-a,1.43,.87,.21);
+      for(const u of [-1,0,1]) for(const v of [-1,1])
+        box(kai,0xffedbf,mx+u*.43,5.23+v*.2,-a+.12,.33,.29,.07);
+      for(let j=0;j<6;j++) box(kai,j%2?gold:dunkel,mx,.54+j*.2,-a,.23,.19,.23);
+      merken(kai,mast,"Flutlicht");
+      const leine=kai.children.length;
+      const draht=t=>3.75+1.33*t-.76*Math.sin(Math.PI*t);
+      for(let j=0;j<12;j++) {
+        const dx=(mx-2.35)/12, dy=draht((j+1)/12)-draht(j/12);
+        const x=2.35+dx*(j+.5), y=draht(j/12)+dy*.5;
+        box(kai,dunkel,x,y,-a,Math.hypot(dx,dy)+.02,.04,.04,Math.atan2(dy,dx));
+        if (j%2) kegel(kai,j%4===1?rot:weiss,x,y-.2,-a,.34,.43,.08,pi);
+      }
+      merken(kai,leine,"Wimpelkette");
       const anfang=kai.children.length;
       if (i===0) {
         // Portalkran mit Laufkatze, Seilen und schwebender Ladung.
@@ -485,6 +572,12 @@ function insel(n, platz, haus, menue, radius) {
           box(kai,dunkel,x,1,z,.55,.65,.64);
         }
         box(kai,gold,-2,7.3,z,11,.54,.64);
+        box(kai,gold,-2,8.31,z,11,.14,.52);
+        for(let j=0;j<20;j++) box(kai,0xff922f,-7.17+j*.55,7.93,z,.086,1.03,.12,j%2 ? .54 : -.54);
+        for (const x of [-5,1]) {
+          for (let j=1;j<14;j++) box(kai,dunkel,x,j*.49,z+.31,.64,.054,.07);
+          box(kai,0xff5342,x,8.56,z,.19,.28,.19);
+        }
         box(kai,0x184259,1,6.44,z,1.39,1.2,1.35);
         box(kai,0x87eaff,1,6.62,z+.68,1.22,.58,.07);
         for (const x of [-2.8,-1.2]) box(kai,dunkel,x,5.65,z,.045,3,.045);
@@ -498,6 +591,8 @@ function insel(n, platz, haus, menue, radius) {
         box(kai,weiss,5,3.12,z,2.7,3.6,2.6);
         box(kai,0x165069,5,4.4,z,2.9,.59,2.77);
         box(kai,rot,5,5.68,z,.88,1.6,.9);
+        for(let j=0;j<9;j++) rund(kai,0x9acede,4.16+j*.21,4.4,z+1.4,.12,.05,.12,0,pi/2);
+        schild(kai,"ABAN",farbe,-2,.91,z+1.62,2.6,.72);
       } else if (i===2) {
         for (const x of [-4,0,4]) {
           rund(kai,weiss,x,2.25,z,3.6,6,3.6);
@@ -524,8 +619,8 @@ function insel(n, platz, haus, menue, radius) {
         box(kai,holz,x,2.48,z-4,.09,4,.09);
         kegel(kai,d>0 ? weiss : gold,x+.41,2.63,z-4,2,3.5,.26,.24);
         merken(kai,kai.children.length-4,"Segelboot","Boot"+d);
-        for(let j=-1;j<=1;j++) ball(kai,0xfff4df,x+j*2,7.8+d-j*j*.41,z-5,4,1.78,2);
-        merken(kai,kai.children.length-3,"Wolke");
+        for(let j=-2;j<=2;j++) ball(kai,0xffedd9,x+j*1.41,8.4+d-j*j*.22,z-5,3.26,2-j*j*.28,1.55);
+        merken(kai,kai.children.length-5,"Wolke");
       }
       for (let j=-a;j<=a;j+=3) {
         box(kai,dunkel,j,.59,-a,.28,.56,.28);
@@ -533,6 +628,7 @@ function insel(n, platz, haus, menue, radius) {
         merken(kai,kai.children.length-2,"Poller");
         box(kai,0x74e6eb,j,-.75,z-2+Math.sin(j)*1.8,1.8,.03,.14);
       }
+      kai.traverse(o => { if (o.isMesh) o.userData.ufer=i; });
     }
   } else for (let i = -5; i <= 5; i++) {
     const ab=g.children.length;
@@ -667,7 +763,7 @@ function insel(n, platz, haus, menue, radius) {
   const inselGruppe = bündeln(g);
   // Die originalen Weltmatrizen stehen nach dem Bündeln fest.
   inselGruppe.userData.masken = abschliessen();
-  inselGruppe.add(belag.bauen());
+  inselGruppe.add(belag.bauen(plan));
   return inselGruppe;
 }
 export function grafik(canvas) {
@@ -781,7 +877,7 @@ export function grafik(canvas) {
     }
     konfetti.instanceMatrix.needsUpdate = true;
   }
-  let sperren, hoehe = 0;
+  let sperren, hoehe = 0, meer;
   const strahl = new T.Raycaster();
   function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43) {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
@@ -822,7 +918,11 @@ export function grafik(canvas) {
         }
       }
       key = k;
-      sperren = new Set(karte(n,radius).teile.map(o => o.x+o.z*100));
+      sperren = new Map(karte(n,radius).teile.map(o => [o.x+o.z*100,
+        o.typ===-10 ? 2.48 : o.typ===-12 ? 2.2 : o.typ===-1 && n===hafen ? .5 : 1.58]));
+      if (n===hafen && !meer) meer=kueste(sz);
+      sonne.position.set(n===hafen ? 17 : -16,32,n===hafen ? -24 : 13);
+      sonne.color.set(n===hafen ? 0xffd6a8 : 0xffedcf);
       welt = insel(n, s.phase === "platz", s.haus, menue, radius);
       sz.add(welt);
       zeichnen.masken = welt.userData.masken;
@@ -834,7 +934,7 @@ export function grafik(canvas) {
       extras.forEach((modell,i)=>zeichnen.masken.set(1000+i,{modell,name:["Münze","Banane","Torte","Ente"][i]}));
       sz.background = new T.Color(welten[n][1]);
       sz.fog = new T.Fog(welten[n][1], 15, 30);
-      sonne.intensity = n === 4 ? 0.36 : 0.48;
+      sonne.intensity = n===hafen ? .69 : n === 4 ? 0.36 : 0.48;
       focus.set(ich.x, 0, ich.z);
     }
     const folgt = ich.aus ? sucher || ich : ich;
@@ -853,17 +953,15 @@ export function grafik(canvas) {
       let zielwinkel=neigung;
       for (let d=.35;d<5.7;d+=.17) {
         const a=focus.x+x*d, b=focus.z+z*d;
-        if (sperren.has(Math.round(a)+100*Math.round(b))) {
-          zielwinkel=Math.max(neigung,Math.atan2(.85,d));
-          break;
-        }
+        const h=sperren.get(Math.round(a)+100*Math.round(b));
+        if (h) zielwinkel=Math.max(zielwinkel,Math.atan2(h-.73,d));
       }
       const tempo = zielwinkel>hoehe ? 17 : 6;
       hoehe += (zielwinkel-hoehe)*(ruhig.matches || !hoehe ? 1 : 1-Math.exp(-dt*tempo));
       const abstand=cam.aspect<1 ? 5.65 : 5.55;
       const l=abstand*Math.cos(hoehe);
       cam.position.set(focus.x+x*l, .85+Math.sin(hoehe)*abstand, focus.z+z*l);
-      cam.lookAt(focus.x,1.12,focus.z);
+      cam.lookAt(focus.x,n===hafen ? 1.35 : 1.12,focus.z);
       sz.fog.near=13;
       sz.fog.far=36;
     } else if (menue) {
@@ -883,9 +981,14 @@ export function grafik(canvas) {
       sz.fog.near = d * 1.16;
       sz.fog.far = d * 1.85;
     }
+    meer?.(n===hafen,cam,ruhig.matches ? 0 : t);
     cam.updateMatrixWorld();
     ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
-    for (const o of welt.children) o.visible = ausschnitt.intersectsBox(o.userData.grenzen);
+    // Die Kulisse der Kameraseite darf den Blick über die Kaimauer nicht versperren.
+    const rand=radius-.55;
+    const verdeckt=[cam.position.z < -rand,cam.position.x < -rand,cam.position.z > rand,cam.position.x > rand];
+    for (const o of welt.children)
+      o.visible = !verdeckt[o.userData.ufer] && ausschnitt.intersectsBox(o.userData.grenzen);
     const aktiv = new Set();
     const requisiten = s.phase === "jagd" || s.phase === "verstecken" ? [...(s.schalen || [])] : [];
     if (s.torte) requisiten.push(s.torte);
