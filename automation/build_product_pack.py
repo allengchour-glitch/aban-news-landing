@@ -22,6 +22,8 @@ import shutil
 import sys
 import tempfile
 import zipfile
+from io import BytesIO
+from xml.etree import ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -160,13 +162,55 @@ PFLICHTDATEIEN_DE["finanz-kompass"] = (
 )
 
 
-def schuldenplan_html(quellen: Path) -> str:
-    """Die Offline-App für Einzelkauf und Finanz-Kompass aus derselben Vorlage bauen."""
-    vorlage = (quellen / "schulden-plan.src.html").read_text(encoding="utf-8")
-    engine = (quellen / "engine.js").read_text(encoding="utf-8")
-    if vorlage.count("/*ENGINE*/") != 1 or not engine.strip():
-        raise ValueError("Schulden-Plan ohne eindeutige Vorlage oder Rechenprogramm")
-    return vorlage.replace("/*ENGINE*/", engine)
+# Die Rechenprogramme der Offline-Apps stecken auch in den Gratis-Rechnern.
+PLAN_QUELLEN = {
+    "budget-plan": ("budget/budget-plan.src.html", ("budget",)),
+    "schulden-plan": ("schulden/schulden-plan.src.html", ("schulden",)),
+    "finanz-kompass": ("kompass/kompass.src.html", ("budget", "schulden", "mietzins", "kompass")),
+}
+
+
+def plan_bauen(tools: Path, slug: str) -> tuple[str, str]:
+    """Offline-App und zugehörigen Rechenblock aus denselben Quellen erstellen."""
+    datei, module = PLAN_QUELLEN[slug]
+    vorlage = (tools / datei).read_text(encoding="utf-8")
+    teile = [(tools / name / "engine.js").read_text(encoding="utf-8") for name in module]
+    marke = "/*ENGINE*/" if len(teile) == 1 else "/*ENGINES*/"
+    if vorlage.count(marke) != 1 or not all(teil.strip() for teil in teile):
+        raise ValueError(f"{slug} ohne eindeutige Vorlage oder Rechenprogramm")
+    engine = "\n".join(teile)
+    return vorlage.replace(marke, engine), engine
+
+
+def budget_tabelle(datei: Path) -> None:
+    """Nur die temporäre XLSX-Lieferkopie im Kompass an den Budget-Plan anpassen."""
+    pfad = "xl/worksheets/sheet1.xml"
+    ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    # B47 zieht schon alle Ausgaben inklusive Sparplan ab. Auch Zeilen
+    # ohne Kategorie bleiben damit in den Ausgaben berücksichtigt.
+    sparplan = 'SUMIF(D13:D42,"Sparen",F13:F42)'
+    felder = {
+        "B51": ("f", f"{sparplan}+MAX(B47,0)", f"MAX(0,{sparplan}+B47)"),
+        "A51": ("is/t", "Sparen (inkl. Überschuss)", "Maximaler Sparbetrag"),
+        "A55": ("is/t", "Monate bis zum Ziel", "Monate bei voller Sparrate"),
+    }
+    neu = BytesIO()
+    with zipfile.ZipFile(datei) as quelle, zipfile.ZipFile(neu, "w") as ziel:
+        if quelle.namelist().count(pfad) != 1:
+            raise ValueError("Budget-Tabelle fehlt oder ist doppelt")
+        for eintrag in quelle.infolist():
+            daten = quelle.read(eintrag)
+            if eintrag.filename == pfad:
+                blatt = ET.fromstring(daten)
+                for adresse, (element, alt, aktuell) in felder.items():
+                    treffer = blatt.findall(f".//c[@r='{adresse}']/{element}", {"": ns})
+                    if len(treffer) != 1 or treffer[0].text not in (alt, aktuell):
+                        raise ValueError(f"Budget-Tabelle prüfen, unerwartetes Feld {adresse}")
+                    treffer[0].text = aktuell
+                ET.register_namespace("", ns)
+                daten = ET.tostring(blatt, encoding="utf-8")
+            ziel.writestr(eintrag, daten)
+    datei.write_bytes(neu.getvalue())
 
 
 def textpaket_abgleichen(pack: Path, slug: str) -> None:
@@ -297,13 +341,19 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool,
                 shutil.copy(REPO / quelle, pack / zieldatei)
         if lang == "de":
             textpaket_abgleichen(pack, slug)
-            if slug in ("schulden-plan", "finanz-kompass"):
-                # Erst nach dem Kopieren des Manifests und nur im temporären Paket.
-                ordner = pack if slug == "schulden-plan" else pack / "3 Schulden"
-                app = ordner / "schulden-plan.html"
-                if not app.is_file() or not app.read_bytes().strip():
-                    raise ValueError("Schulden-Plan fehlt in der Produktquelle")
-                app.write_text(schuldenplan_html(REPO / "tools" / "schulden"), encoding="utf-8")
+            # Erst nach dem Kopieren des Manifests und nur im temporären Paket.
+            if slug in PLAN_QUELLEN:
+                apps = {slug: pack}
+                if slug == "finanz-kompass":
+                    apps.update({"budget-plan": pack / "1 Budget", "schulden-plan": pack / "3 Schulden"})
+                for produkt, ordner in apps.items():
+                    app = ordner / f"{produkt}.html"
+                    if not app.is_file() or not app.read_bytes().strip():
+                        raise ValueError(f"{produkt} fehlt in der Produktquelle")
+                    html, _ = plan_bauen(REPO / "tools", produkt)
+                    app.write_text(html, encoding="utf-8")
+                if slug == "finanz-kompass":
+                    budget_tabelle(pack / "1 Budget" / "Budget-Plan-Schweiz.xlsx")
         if not (pack / "LIESMICH.txt").exists():
             (pack / "LIESMICH.txt").write_text(
                 f"{label_from_slug(slug)} — aban news\n\n"

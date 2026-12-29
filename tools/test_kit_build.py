@@ -205,8 +205,13 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                             produktbau.build_single(slug)
                         self.unveraendert(pack, archiv, vorher)
                         continue
+                    erwartet = b'ERFUNDENES PRODUKT'
+                    if slug == 'budget-plan':
+                        self.demo_budgetplan()
+                        erwartet = b'<script>BUDGET</script>'
                     with zipfile.ZipFile(produktbau.build_single(slug)) as z:
-                        self.assertEqual(z.read(datei), b'ERFUNDENES PRODUKT')
+                        self.assertEqual(z.read(datei), erwartet)
+                    self.assertEqual((quelle / datei).read_bytes(), b'ERFUNDENES PRODUKT')
 
     def test_textpakete_zaehlen_nur_nutztexte_und_erhalten_den_letzten_stand(self):
         for slug, datei, umfang, letzte, doppelt in (
@@ -237,6 +242,25 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                     [produkt] = [p for p in daten if p['slug'] == slug]
                     self.assertTrue(produkt['desc'].startswith(umfang + ' '), name)
 
+    def demo_budgetplan(self):
+        quellen = self.root / 'tools/budget'
+        quellen.mkdir(parents=True)
+        (quellen / 'engine.js').write_text('BUDGET')
+        (quellen / 'budget-plan.src.html').write_text('<script>/*ENGINE*/</script>')
+
+    def test_budget_app_und_oeffentliche_rechner(self):
+        tools = ROOT / 'tools'
+        for slug, seite in [('budget-plan', 'budget-rechner-schweiz.html'),
+                            ('finanz-kompass', 'finanz-kompass-schweiz.html')]:
+            html, engine = produktbau.plan_bauen(tools, slug)
+            self.assertIn(engine, html)
+            self.assertIn('/*ENGINE-START*/\n' + engine + '\n/*ENGINE-END*/', (ROOT / seite).read_text())
+            if slug == 'budget-plan':
+                subprocess.run(['node', tools / 'budget/test_anzeige.mjs'], input=html,
+                               text=True, check=True, timeout=15)
+        subprocess.run(['node', tools / 'budget/test_engine.js'], check=True, timeout=15)
+        subprocess.run(['node', tools / 'kompass/test_engine.js'], check=True, timeout=15)
+
     def demo_schuldenplan(self):
         quellen = self.root / 'tools/schulden'
         quellen.mkdir(parents=True)
@@ -245,7 +269,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
         return quellen
 
     def test_monatsplan_export_nach_dem_leeren(self):
-        html = produktbau.schuldenplan_html(ROOT / 'tools/schulden')
+        html, _ = produktbau.plan_bauen(ROOT / 'tools', 'schulden-plan')
         subprocess.run(['node', ROOT / 'tools/schulden/test_export.mjs'],
                        input=html, text=True, check=True, timeout=15)
 
@@ -275,6 +299,12 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
 
     def test_finanz_kompass_braucht_auch_die_zugesagten_teilpakete(self):
         self.demo_schuldenplan()
+        self.demo_budgetplan()
+        for name in ('mietzins', 'kompass'):
+            ordner = self.root / 'tools' / name
+            ordner.mkdir()
+            (ordner / 'engine.js').write_text(name.upper())
+        (ordner / 'kompass.src.html').write_text('<script>/*ENGINES*/</script>')
         slug = 'finanz-kompass'
         self.katalog('de', [{'slug': slug, 'standalone': True}])
         self.katalog('en', [])
@@ -302,13 +332,38 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
             manifest.write_text(json.dumps({'dateien': dateien}))
             self.assertEqual(bau.main(), 1)
             self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
-            dateien[excel] = 'demo'
+            dateien[excel] = 'demo.xlsx'
             manifest.write_text(json.dumps({'dateien': dateien}))
+            # Abweichende Arbeitsmappe oder leere Budget-Engine stoppen vor dem Austausch.
+            blatt = 'xl/worksheets/sheet1.xml'
+            vorlage = self.root / 'demo.xlsx'
+            sparplan = 'SUMIF(D13:D42,"Sparen",F13:F42)'
+            for formel in ('FEHLER', sparplan + '+MAX(B47,0)'):
+                with zipfile.ZipFile(vorlage, 'w') as x:
+                    x.writestr(blatt, '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                               '<sheetData><row r="51"><c r="A51"><is><t>Sparen (inkl. Überschuss)</t></is></c>'
+                               f'<c r="B51"><f>{formel}</f></c></row><row r="55">'
+                               '<c r="A55"><is><t>Monate bis zum Ziel</t></is></c></row></sheetData></worksheet>')
+                    x.writestr('behalten.txt', b'UNVERAENDERT')
+                if formel == 'FEHLER':
+                    self.assertEqual(bau.main(), 1)
+                    self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            vorher = vorlage.read_bytes()
+            engine = self.root / 'tools/budget/engine.js'
+            engine.write_text('')
+            self.assertEqual(bau.main(), 1)
+            self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            engine.write_text('BUDGET')
             self.assertEqual(bau.main(), 0)
             neu, = kits.iterdir()
             with zipfile.ZipFile(neu) as z:
-                self.assertEqual(z.read(excel), b'TEST')
+                with zipfile.ZipFile(io.BytesIO(z.read(excel))) as x:
+                    self.assertIn(f'<f>MAX(0,{sparplan}+B47)</f>', x.read(blatt).decode())
+                    self.assertEqual(x.read('behalten.txt'), b'UNVERAENDERT')
+                self.assertEqual(z.read('1 Budget/budget-plan.html'), b'<script>BUDGET</script>')
                 self.assertEqual(z.read('3 Schulden/schulden-plan.html'), b'<script>DEMO</script>')
+                self.assertEqual(z.read('finanz-kompass.html'), b'<script>BUDGET\nDEMO\nMIETZINS\nKOMPASS</script>')
+            self.assertEqual(vorlage.read_bytes(), vorher)
 
     def test_einzelprodukt_wird_nicht_zur_branche_oder_zum_bundle(self):
         slug = 'budget-plan'
