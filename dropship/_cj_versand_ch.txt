@@ -4180,3 +4180,4 @@ gid://shopify/Product/16733173875079	ok	LED-Tischlampe in Pilzform mit bauchigem
 gid://shopify/Product/16733412098439	ok	LED-Aussenwandleuchte in Mondform
 gid://shopify/Product/15503122956673	ok	Sprachübersetzer mit Kamera und Touchscreen
 gid://shopify/Product/15500999623041	ok	UV/LED-Nagellampe mit zwei Lichtvarianten
+gid://shopify/Product/16603400208775	ok	LED-Spiegelleuchte in Stabform, 59 oder 69 cm
