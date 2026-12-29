@@ -169,6 +169,7 @@ export function siedlung(werkzeug){
    if(j%3===0)teil(laub,pal[9+j%3],x,.182,z,.057,.052,.061);
   }
  }
+ const wiese=new Map([...objekte].map(([geo,teile])=>[geo,teile.length])),bauten=[];
  // Feuerhain mit Tuchdach, Vorratskisten und einer kleinen Feuerstelle.
  for(const d of [-1,1]){
   const x=-2.1+d*.81;
@@ -197,19 +198,28 @@ export function siedlung(werkzeug){
   const inst=new T.InstancedMesh(geo,stoff,teile.length);
   teile.forEach(([matrix,farbe],i)=>{inst.setMatrixAt(i,matrix);inst.setColorAt(i,farbe)});
   inst.castShadow=true;inst.receiveShadow=true;g.add(inst);
+  bauten.push([inst,wiese.get(geo)||0,teile.length]);
  }
  for(let j=0;j<4;j++){
   const mensch=bewohner(werkzeug,g,j);
   for(const teil of [mensch.kopf,mensch.rumpf,...mensch.schritte,...mensch.haende])zusammenfassen(teil);
   mensch.wurzel.scale.setScalar(.73);leute.push(mensch);
  }
- return function leben(t){
+ let thema;
+ return function leben(t,platz){
+  const n=platz.cup?platz.nr:-1;
+  if(n!==thema){
+   thema=n;feuer.visible=n<1;
+   for(const [inst,frei,gesamt] of bauten)inst.count=n<1?gesamt:frei;
+   flur.material.color.set(n===1?'#b5eeff':n===2?'#7168be':'#ffffff');
+   stoff.color.set(n===1?'#a6ddff':n===2?'#8e80bd':'#ffffff');
+  }
   const u=t*.001;
   feuer.scale.y=1+.15*Math.sin(14*u)+.08*Math.cos(31*u);
   leute.forEach(({wurzel,kopf,schritte,haende},i)=>{
    const d=i%2?1:-1,f=u*.28+i*2.3;
-   const geht=i<2,weg=geht?4.4*Math.sin(f):i===2?-7.62:-7.91;
-   wurzel.position.set(geht?d*4.07:i===2?-.72:3.06,.001,weg);
+   const geht=i<2,weg=geht?(n===0?2.97+1.09*Math.sin(f):4.4*Math.sin(f)):i===2?-7.62:-7.91;
+   wurzel.position.set(geht?d*(n>0?4.48:4.07):i===2?-.72:n>0?.81:3.06,.001,weg);
    wurzel.rotation.y=geht?-1.57*Math.tanh(7*Math.cos(f)):i===2?-.78:-2.05;
    kopf.rotation.y=Math.sin(f)*.32;
    const schritt=geht?.51*Math.cos(7*u+i)*Math.cos(f):0;

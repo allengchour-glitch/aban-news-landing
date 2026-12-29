@@ -3,7 +3,7 @@ export const r=.175, schritt=1/180, limit=8;
 const rund=[[-7,-1.9,1.9],[-6,-3,3],[-4,-3.1,3.1],[-1,-2,2],[1,-2,2],[4,-3.1,3.1],[6,-3,3],[7,-1.9,1.9]];
 const weit=[[-7,-2.35,2.35],[-6,-3.4,3.4],[6,-3.4,3.4],[7,-2.35,2.35]];
 // Hindernisse: Bande, Pilz, Sand, Wasser, Sprungschanze, Beschleuniger, Tunnel
-export const bahnen=[
+const alle=[
  ['Windmühle',2,[0,5.35],[0,-5.1],rund,[['b',-2,-.55,-.66,-.55],['b',.66,-.55,2,-.55],['muehle',0,-.55,1.3]]],
  ['Himmelsring',3,[-.55,5.4],[.55,-5.35],weit,[['loop',-.55,.8,.76],['b',-3.4,1,-1.26,1],['b',.16,1,3.4,1]]],
  ['Burggraben',3,[0,5.55],[0,-5.3],rund,[['rampe',0,2.45,1.3,.72],['wasser',0,.35,3.5,1.16],['burg',0,-2.35,1.6],['b',-2.45,-2.35,-.76,-2.35],['b',.76,-2.35,2.45,-2.35]]],
@@ -21,12 +21,16 @@ export const bahnen=[
  ['Felsentunnel',3,[1.3,5.6],[-1.8,-5.4],weit,[['tor',-1.9,1.6,.6],['tor',2,-2,.6],['b',-3.4,0,3.4,0],['sand',-1.5,-2.1,1,.82],['pilz',.65,3,.47]]],
  ['Gegenwind',4,[-2,5.3],[1.8,-5],weit,[['b',-3.4,2,.4,2],['b',3.4,-2,-.4,-2],['wasser',0,0,1.4,1.12],['schub',-2.18,-2,.8,.9],['pilz',2.35,-.25,.4]]],
  ['Adlerflug',3,[1.65,5.4],[-1.7,-5.2],weit,[['rampe',1.45,1.9,1.42,.82],['wasser',0,0,4.6,.87],['b',-3.4,2,-.25,2],['b',.35,-1.45,3.4,-3.9],['pilz',-2.4,-2,.4]]],
- ['Gipfelfinale',4,[0,5.6],[0,-5.4],weit,[['pilz',0,3.3,.55],['b',-3.4,1.05,3.4,1.05],['tor',-2.2,2.65,.62],['tor',2.43,-.12,.62],['b',1,-1.6,3.4,-1.6],['wasser',0,-2.5,1,1.07],['pilz',-2,-3.1,.52],['sand',1.9,-4.55,1,.7]]]
+ ['Gipfelfinale',4,[0,5.6],[0,-5.4],weit,[['pilz',0,3.3,.55],['b',-3.4,1.05,3.4,1.05],['tor',-2.2,2.65,.62],['tor',2.43,-.12,.62],['b',1,-1.6,3.4,-1.6],['wasser',0,-2.5,1,1.07],['pilz',-2,-3.1,.52],['sand',1.9,-4.55,1,.7]]],
+ ['Seeviadukt',3,[-1.32,5.45],[1.33,-5.37],weit,[['rampe',-.78,2.26,.96,.71],['wasser',0,.16,3.32,1.23],['sand',-1.95,-3.16,1.02,1.22],['b',1.65,2.96,2.73,1.26],['pilz',.8,-2.5,.36]]],
+ ['Kristallpass',3,[1.68,5.31],[-1.52,-5.27],[[-7,-2.5,2.4],[-5,-3.4,3.4],[-2,-3.4,3.4],[0,-2.58,2.65],[3,-3.4,3.4],[6,-3.4,3.4],[7,-2.3,2.3]],[['eis',-.8,.45,1.62,2.39],['b',.48,-1.18,2.88,-2.53],['pilz',.36,1.71,.45],['pilz',-1.4,-2.8,.38],['sand',1.38,-4.63,1.26,.81]]],
+ ['Sternwarte',4,[0,5.38],[0,-5.5],weit,[['tor',-2.07,2.54,.63],['tor',1.84,-3.16,.63],['b',-3.4,.51,.84,.51],['pilz',1.96,.4,.39],['b',-.6,-1.45,-.6,-4.25],['sand',-1.9,-3.27,.93,1.52]]]
 ].map(([name,par,start,ziel,profil,teile],nr)=>{
  const ecken=profil.map(([z,x])=>[x,z]).concat(profil.map(([z,,x])=>[x,z]).reverse());
  const rand=ecken.map((p,i)=>[...p,...ecken[(i+1)%ecken.length]]);
  return {name,par,start,ziel,profil,teile,nr,ecken,rand,berg:teile.find(o=>o[0]==='berg'),tor:teile.filter(o=>o[0]==='tor')};
 });
+export const bahnen=alle.slice(0,18),gipfel=alle.slice(18).map((b,nr)=>({...b,nr,cup:true}));
 export function hoehe(b,x,z){
  if(!b.berg)return 0;
  const [,a,c,r,h]=b.berg;
@@ -88,7 +92,7 @@ export function tick(b,k){
   k.vy=k.vy<-1.3?-k.vy*.24:0;k.y=0;
  }
  for(const w of b.rand)wand(k,...w,r+.1);
- let brems=2.18;
+ let brems=2.18;k.belag='gras';
  for(const o of b.teile){
   const [art,x,z,a,c]=o;
   if(art==='loop'){
@@ -101,7 +105,8 @@ export function tick(b,k){
   if(art==='pilz'){if(k.y<.65)kontakt(k,x,z,a+r,1.23,.02);continue}
   if(((k.x-x)/a)**2+((k.z-z)/(c||a))**2>=1){k.gesperrt.delete(o);continue}
   if(k.y>.045)continue;
-  if(art==='sand'){brems=6.9;continue}
+  if(art==='eis'){k.belag='eis';brems=.48;continue}
+  if(art==='sand'){k.belag='sand';brems=6.9;continue}
   if(art==='wasser'){
    [k.x,k.z]=k.start;k.wasser=k.fertig=true;k.ton='wasser';k.y=0;return;
   }

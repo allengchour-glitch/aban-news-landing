@@ -1,4 +1,4 @@
-import {spielen} from './spiel.mjs?v=8';
+import {spielen} from './spiel.mjs?v=9';
 const q=new URLSearchParams(location.search);
 if(parent!==window&&q.has('panorama')){
  import('./stadt.mjs').then(m=>m.stadt()).catch(()=>parent.postMessage('stadt-fehler',location.origin));

@@ -1,7 +1,7 @@
-import {bahnen,limit,schlag,tick,schritt} from './physik.mjs?v=2';
-import {szene,farben} from './bild.mjs?v=2';
-import {geraeusch} from './klang.mjs?v=2';
-import {platz as golfplatz} from './platz.mjs?v=6';
+import {bahnen as tour,gipfel,lauf,limit,schlag,tick,schritt} from './physik.mjs?v=3';
+import {szene,farben} from './bild.mjs?v=3';
+import {geraeusch} from './klang.mjs?v=3';
+import {platz as golfplatz} from './platz.mjs?v=7';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -74,11 +74,12 @@ addEventListener('pointerdown',freigeben,{passive:true});
 function tonbild(){$('ton').textContent=ton?'♫':'×';$('ton').setAttribute('aria-pressed',String(ton))}
 $('ton').onclick=()=>{ton=!ton;tonbild();merke('alpengolf.ton',ton?'an':'aus');freigeben();klang('klick')};
 tonbild();
+let bahnen=tour;
 const neu=(nr,n)=>({nr,wer:nr%n,balls:Array.from({length:n},()=>({pos:bahnen[nr].start,zahl:0,aus:false}))});
 let stand=neu(0,1),namen=[name],punkte=[],aim=[0,55,0],pfad=[],ball=null,spur=[],funken=[];
 let aktiv=false,raum,platz=-1,folge=0,wartet=false,verbunden=true,standzeit=0,letztes=0,sendezeit=0;
 const bahn=()=>bahnen[stand.nr],dran=()=>stand.balls[stand.wer],ende=()=>stand.balls.every(p=>p.aus);
-const meins=()=>aktiv&&!ende()&&!ball&&!wartet&&verbunden&&(!raum||platz===stand.wer);
+const meins=()=>aktiv&&!ende()&&!ball&&!wartet&&verbunden&&(!raum||platz===stand.wer)&&!dran().aus;
 const summe=i=>punkte.reduce((n,row)=>n+row[i],0);
 const tipps=['Ball hochziehen und loslassen.','Gerade in den Ring mit mindestens 50 % Kraft.','Über den Graben und durchs Burgtor.','Spiele die Hangneigung mit ein.','Über die äussere Bande um das Wasser.','Spiele schräg an der Sperre vorbei.','Plane zwei Bandenschläge ein.','Bergauf braucht der Ball mehr Schwung.','Erst durch den Ring, dann durchs Tor.','Ball hochziehen und loslassen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
 function text(t){const e=document.createElement('p');e.textContent=t;return e}
@@ -92,6 +93,7 @@ function zeige(t,...inhalt){
 }
 function zurueck(){
  if(team){parent.postMessage('mini-back',location.origin);return}
+ bahnen=tour;
  $('sicht').hidden=true;klangbild?.roll(0);
  aktiv=false;stand=neu(0,1);ball=null;aim=[0,55,0];spur=[];funken=[];folge++;
  $('spiel').className='start';$('runde').hidden=$('bahn').hidden=true;$('start').hidden=$('logos').hidden=false;
@@ -103,11 +105,14 @@ function hilfe(){
  text('Stadt zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
  text('Zieh den weißen Ball unten nach oben, um mit fester Richtung zu schlagen. Zurückziehen bricht ab. Loslassen schlägt. Die Pfeile drehen um ein halbes Grad. Drall biegt den Lauf nach links oder rechts. Am Computer gehen auch die Pfeiltasten und die Leertaste.'),
  text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach acht Schlägen endet die Bahn für dich.'),
- text('Spielt reihum. Eure Bälle können sich nicht blockieren. Nach 18 Bahnen gewinnt die kleinste Summe.'),
+ text(parallel()?'Im Gipfelcup spielt ihr gleichzeitig. Nach drei Bahnen gewinnt die kleinste Summe.':'Spielt reihum. Eure Bälle können sich nicht blockieren. Am Ende gewinnt die kleinste Summe.'),
  knopf('Verstanden',()=>{},true));
 }
 $('hilfe').onclick=()=>$('optionen').showModal();
 $('regeln').onclick=()=>{$('optionen').close();hilfe()};
+$('kurz').onclick=()=>zeige('Gipfelcup',text('Drei Bahnen, die wenigsten Schläge gewinnen. Online startet der Gastgeber den Cup vor dem ersten Schlag. Beide spielen gleichzeitig.'),
+ knopf('Allein starten',()=>start([name],gipfel),true),knopf('Online einladen',()=>$('online').click()),
+ ...[2,3,4].map(n=>knopf(n+' am Gerät',()=>start(Array.from({length:n},(_,i)=>i?'Spieler '+(i+1):name),gipfel))),knopf('Zurück',()=>{}));
 $('solo').onclick=()=>start([name]);
 $('online').onclick=()=>eingebettet?window.open('/spiele?einladen=minigolf','_blank','noopener'):location.assign('/spiele.html?einladen=minigolf');
 $('lokal').onclick=()=>zeige('Am selben Gerät',text('Gebt das Gerät nach jedem Schlag weiter. Auf jeder Bahn beginnt jemand anderes.'),
@@ -149,7 +154,7 @@ function bahnpreis(){
   if(j<anzahl)stern.className='verdient';
   sterne.append(stern);
  }
- const key=best+'.bahn.'+b.nr,alt=Number(lies(key))||Infinity;
+ const key=best+(bahnen===gipfel?'.cup.':'.bahn.')+b.nr,alt=Number(lies(key))||Infinity;
  if(p.loch&&p.zahl<alt)merke(key,String(p.zahl));
  const rekord=p.loch&&p.zahl<alt&&Number.isFinite(alt);
  const ziel=anzahl===3?(p.zahl===1?'Hole-in-one!':'Unter Par!'):anzahl===2?'Unter Par für 3 Sterne':anzahl===1?'Par für 2 Sterne':'Einlochen für 1 Stern';
@@ -165,11 +170,12 @@ function ergebnis(){
   titel=namen.length===1?'Tour geschafft':sieger.length===1?sieger[0]+' gewinnt!':'Gleichstand!';
   const diff=min-bahnen.reduce((n,b)=>n+b.par,0);
   teil.push(text(min+' Schläge · '+(diff?Math.abs(diff)+(diff<0?' unter':' über')+' Par':'Genau Par')));
-  if(total[raum?platz:0]<Number(lies(best)||Infinity))merke(best,String(total[raum?platz:0]));
+  const rekord=bahnen===gipfel?best+'.cup':best;
+  if(total[raum?platz:0]<Number(lies(rekord)||Infinity))merke(rekord,String(total[raum?platz:0]));
  }
  if(!raum||platz===0)teil.push(knopf(fertig?'Noch eine Tour':'Weiter · '+bahnen[stand.nr+1].name,()=>{
   if(!ende())return;
-  if(fertig){if(raum)parent.postMessage('nochmal',location.origin);else start(namen)}
+  if(fertig){if(raum)parent.postMessage('nochmal',location.origin);else start(namen,bahnen)}
   else{naechste(stand.nr+1);sync()}
  },true));
  else teil.push(text('Der Gastgeber startet die nächste Runde.'));
@@ -180,14 +186,16 @@ function ergebnis(){
  zeige(titel,...teil,wertung(),knopf(team?'Zur Spielauswahl':'Zum Start',zurueck));
 }
 fenster.oncancel=e=>{if(aktiv&&ende())e.preventDefault()};
-function start(liste){
+function start(liste,kurs=tour){
+ bahnen=kurs;
  namen=liste;punkte=[];aktiv=true;folge++;fenster.close();
  $('sicht').hidden=!bild.kamera;
  $('spiel').className='aktiv';$('runde').hidden=$('bahn').hidden=false;$('start').hidden=$('logos').hidden=true;
  naechste(0);
 }
 function naechste(nr){
- stand=neu(nr,namen.length);folge++;ball=null;wartet=false;spur=[];funken=[];fenster.close();$('info').hidden=true;aufzug=0;
+ protokoll=[[],[]];gegner=null;abgespielt=0;
+ stand=neu(nr,namen.length);if(parallel())stand.wer=platz;folge++;ball=null;wartet=false;spur=[];funken=[];fenster.close();$('info').hidden=true;aufzug=0;
  bauen();richten();hud();
 }
 function bauen(){bild.bauen(bahn());linie()}
@@ -207,7 +215,7 @@ function linie(){
 }
 function hud(){
  const b=bahn();
- $('bahn').firstElementChild.textContent='BAHN '+(b.nr+1)+'/18  ·  PAR '+b.par;
+ $('bahn').firstElementChild.textContent=(b.cup?'CUP ':'BAHN ')+(b.nr+1)+'/'+bahnen.length+' · PAR '+b.par;
  $('bahn').lastElementChild.textContent=b.name;
  $('punkte').replaceChildren(...namen.map((n,i)=>{
   const e=document.createElement('span'),f=document.createElement('i');f.textContent='●';f.style.color=farben[i];
@@ -217,10 +225,12 @@ function hud(){
  }));
  const spieler=stand.wer;
  const gesamt=zwischenstand(spieler);
- $('karte').textContent='Σ '+gesamt+' · Wertung';
+ $('karte').textContent=parallel()?gesamt+' : '+zwischenstand(1-platz)+' · Punkte':'Σ '+gesamt+' · Wertung';
  $('karte').setAttribute('aria-label','Wertung öffnen, '+namen[spieler]+' gesamt '+gesamt);
- $('zug').textContent=!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
- $('tipp').textContent=!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':tipps[b.nr];
+ const wahl=raum&&platz===0&&!b.cup&&!stand.nr&&!ball&&!dran().zahl;
+ $('duocup').hidden=!wahl;$('duocup').disabled=!verbunden;$('tipp').hidden=!!wahl;
+ $('zug').textContent=parallel()&&dran().aus&&verbunden&&!ende()?(dran().loch?'Im Ziel':'Limit erreicht'):!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
+ $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
  $('steuerung').disabled=!meins();tasten=false;linie();
 }
 function effekt(x,z,art){
@@ -238,13 +248,14 @@ function rollen(a){
 }
 function endeSchlag(){
  const p=dran(),k=ball;
- p.pos=[k.x,k.z];p.loch=!!k.loch;p.aus=p.loch||p.zahl>=limit;
+ abschliessen(p,k);
  const notiz=k.loch?(p.zahl===1?'Hole-in-one!':k.flug?'Flugtreffer!':k.banden?'Über Bande!':'Eingelocht!'):p.aus?'Schlaglimit':k.wasser?'Ins Wasser!':'';
- ball=null;spur=[];folge++;wartet=platz===1;
+ ball=null;spur=[];if(!parallel())folge++;wartet=platz===1&&!parallel();
  if(notiz){
   $('info').hidden=false;$('info').textContent=notiz;
-  const alt=folge;setTimeout(()=>{if(alt===folge)$('info').hidden=true},1270);
+  const alt=stand,zahl=p.zahl;setTimeout(()=>{if(alt===stand&&zahl===p.zahl)$('info').hidden=true},1270);
  }
+ if(parallel()){if(!p.aus)richten();hud();cupSenden();cupEnde();return}
  if(!ende()){
   do{stand.wer=(stand.wer+1)%namen.length}while(dran().aus);
   richten();
@@ -257,14 +268,18 @@ function endeSchlag(){
 function bildzeit(t){
  requestAnimationFrame(bildzeit);
  if(document.hidden)return;
+ if(parallel()){
+  if(verbunden&&t-letzterAbgleich>2200){cupSenden();letzterAbgleich=t}
+  mitspielen(t);
+ }
  // Bei mehreren Touch-Ereignissen pro Bild nur das letzte Ziel simulieren.
- if(!ball&&!funken.length){
+ if(!ball&&!gegner&&!funken.length){
   if(fenster.open||$('optionen').open)return;
   if(!vorschauNeu&&t-letztes<(spar?160:aufzug?14:32))return;
  }
  letztes=t;
  if(ball){
-  if(t>=standzeit&&!treffer){treffer=true;klang('schlag');effekt(ball.x,ball.z,'schlag')}
+  if(t>=standzeit&&!treffer){treffer=true;if(!raum||stand.wer===platz)puls(5+Math.round(aim[1]*.09));klang('schlag');effekt(ball.x,ball.z,'schlag')}
   while(!ball.fertig&&ball.t+schritt<=(t-standzeit)/1000){
    const x=ball.x,z=ball.z;
    tick(bahn(),ball);
@@ -274,9 +289,9 @@ function bildzeit(t){
   if(ball.fertig)endeSchlag();
  }
  funken=funken.filter(p=>t-p.t<800);
- klangbild?.roll(!document.hidden&&ton&&ball&&treffer&&ball.y<.03?Math.hypot(ball.vx,ball.vz):0);
+ klangbild?.roll(!document.hidden&&ton&&ball&&treffer&&ball.y<.03?Math.hypot(ball.vx,ball.vz):0,ball?.belag);
  if(vorschauNeu){
-  pfad=ball||ende()?[]:bild.vorschau(dran().pos,aim);
+  pfad=ball||dran().aus||ende()?[]:bild.vorschau(dran().pos,aim);
   vorschauNeu=false;
  }
  const punkt=bild.male(spar?0:t,stand,ball,pfad,funken,spur,aim,aufzug,(t-standzeit)/1000);
@@ -290,6 +305,9 @@ function bildzeit(t){
   ring.style.top=Math.max(54,Math.min(innerHeight-65,y))+'px';
  }
 }
+function puls(ms){
+ if(!spar&&navigator.userActivation?.hasBeenActive)try{navigator.vibrate?.(ms)}catch{}
+}
 let finger=null;
 function zielen(e){
  if(!finger||finger.id!==e.pointerId||!meins())return;
@@ -301,8 +319,14 @@ function zielen(e){
  const ziel=fest?finger.alt[0]:Math.atan2(dx,dz)+(bild.ego?finger.alt[0]:0);
  // Längerer Weg für kurze Putts bei festgehaltener Richtung.
  const anteil=Math.min(1,(d-11)/(max-11));
- aim=[Math.atan2(Math.sin(ziel),Math.cos(ziel)),Math.max(1,Math.round(100*(fest?anteil**1.35:anteil))),aim[2]];
+ // Die eingeschlagene Richtung lässt sich mit kleinen seitlichen Bewegungen fein korrigieren.
+ const delta=Math.atan2(Math.sin(ziel-aim[0]),Math.cos(ziel-aim[0]));
+ const winkel=fest||!finger.aktiv||d<=60?ziel:Math.abs(delta)<.002?aim[0]:aim[0]+delta*.75;
+ aim=[Math.atan2(Math.sin(winkel),Math.cos(winkel)),Math.max(1,Math.round(100*(fest?anteil**1.35:anteil))),aim[2]];
  if(!finger.aktiv){klang('zug');finger.aktiv=true}
+ const raster=Math.floor(aim[1]/25);
+ if(!spar&&raster>0&&raster!==finger.raster&&e.pointerType==='touch')puls(raster===4?10:4);
+ finger.raster=raster;
  anpassen();
 }
 function abbrechen(){
@@ -345,7 +369,7 @@ document.addEventListener('resume',wach);
 document.addEventListener('visibilitychange',()=>document.hidden?unterbrechen():wach());
 function anpassen(sofort=false){
  if(!meins())return;
- linie();if(raum&&(sofort||performance.now()-sendezeit>110)){sendezeit=performance.now();raum.sendFast({art:'ziel',folge,a:aim,zug:aufzug})}
+ linie();if(raum&&!parallel()&&(sofort||performance.now()-sendezeit>110)){sendezeit=performance.now();raum.sendFast({art:'ziel',folge,a:aim,zug:aufzug})}
 }
 function fein(dir){if(meins()){aim[0]+=dir*Math.PI/360;anpassen(true)}}
 $('links').onclick=()=>fein(-1);$('rechts').onclick=()=>fein(1);
@@ -353,6 +377,7 @@ $('spin').onclick=()=>{if(meins()){aim[2]=aim[2]===1?-1:aim[2]+1;anpassen(true);
 function abschlag(){
  if(!meins())return;
  finger=null;
+ if(parallel()){protokoll[platz].push(aim.slice());rollen(aim);cupSenden();return}
  if(raum&&platz===1){wartet=true;hud();raum.send({art:'wunsch',folge,a:aim});return}
  starten(aim);
 }
@@ -368,8 +393,74 @@ addEventListener('keydown',e=>{
  else if(e.key==='ArrowLeft'||e.key==='ArrowRight')fein(e.key==='ArrowLeft'?-1:1);
  else{tasten=true;aim[1]=Math.max(1,Math.min(100,aim[1]+(e.key==='ArrowUp'?1:-1)));anpassen(true)}
 });
+// Jeder spielt seinen eigenen Ball. Die kurze Schlagliste erlaubt nach
+// Unterbrechungen eine deterministische Wiederholung ohne Positionsdaten.
+let protokoll=[[],[]],gegner=null,abgespielt=0,letzterAbgleich=0;
+function parallel(){return !!raum&&bahnen===gipfel}
+function cupStart(){
+ if(!raum||!verbunden||platz!==0||ball||stand.nr||dran().zahl||parallel())return;
+ unterbrechen();start(namen,gipfel);sync();
+}
+$('duocup').onclick=cupStart;
+function cupSenden(){
+ if(!parallel())return;
+ const paket={art:'cup',nr:stand.nr,zuege:protokoll[platz]};
+ if(platz===0){
+  paket.bisher=punkte.slice(0,stand.nr);
+  paket.gast=protokoll[1];
+ }
+ raum.send(paket);
+}
+function gueltig(liste){return Array.isArray(liste)&&liste.length<=limit&&liste.every(passt)}
+function cupEmpfang(m){
+ if(!gipfel[m.nr]||!Number.isInteger(m.nr)||!gueltig(m.zuege))return;
+ if(platz===1){
+  if(!gueltig(m.gast)||!Array.isArray(m.bisher)||m.bisher.length!==m.nr||
+    !m.bisher.every(row=>Array.isArray(row)&&row.length===2&&row.every(v=>Number.isInteger(v)&&v>=1&&v<=limit)))return;
+  if(!parallel()||m.nr>stand.nr){
+   unterbrechen();bahnen=gipfel;punkte=m.bisher;naechste(m.nr);
+  }
+  // Nach einem Neustart des Gastfensters eigene bereits gespielte Schläge nachholen.
+  if(m.nr===stand.nr&&m.gast.length>protokoll[1].length&&!ball){
+   for(const a of m.gast.slice(protokoll[1].length)){
+    if(dran().aus)break;
+    protokoll[1].push(a);
+    const k=lauf(bahn(),dran().pos,...a);
+    dran().zahl++;abschliessen(dran(),k);
+   }
+   richten();hud();cupEnde();
+  }
+ }
+ if(!parallel()||m.nr!==stand.nr)return;
+ const fremd=1-platz;
+ if(m.zuege.length>protokoll[fremd].length)protokoll[fremd]=m.zuege;
+}
+function abschliessen(p,k){
+ p.pos=[k.x,k.z];p.loch=!!k.loch;p.aus=p.loch||p.zahl>=limit;
+}
+function cupEnde(){
+ if(!ende()||punkte[stand.nr])return;
+ punkte[stand.nr]=stand.balls.map(p=>p.zahl);
+ const alt=stand;setTimeout(()=>{if(aktiv&&alt===stand)ergebnis()},900);
+}
+function mitspielen(t){
+ const j=1-platz,p=stand.balls[j],liste=protokoll[j];
+ if(!gegner&&abgespielt<liste.length&&!p.aus){
+  gegner=schlag(bahn(),p.pos,...liste[abgespielt++]);
+  gegner.startzeit=t;p.zahl++;hud();
+ }
+ if(!gegner)return;
+ const k=gegner;
+ while(!k.fertig&&(abgespielt<liste.length||k.t+schritt<=(t-k.startzeit)/1000))tick(bahn(),k);
+ p.pos=[k.x,k.z];p.h=k.y;
+ if(k.fertig){
+  gegner=null;p.h=0;abschliessen(p,k);hud();cupEnde();
+ }
+}
+
 // Der Gastgeber entscheidet die Reihenfolge. Nach dem Schuss gleicht der Gast seinen Stand ab.
 function sync(){
+ if(parallel()){cupSenden();return}
  if(raum&&platz===0&&!ball)raum.send({art:'stand',folge,stand,punkte,namen,aim});
 }
 function passt(a){return Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)&&Math.abs(a[0])<100&&Number.isInteger(a[1])&&a[1]>0&&a[1]<=100&&[-1,0,1].includes(a[2])}
@@ -390,13 +481,15 @@ window.KoopStart=s=>{
  s.onMessage(m=>{
   if(!m||!aktiv)return;
   if(m.art==='holen'&&platz===0){sync();return}
+  if(m.art==='cup'){cupEmpfang(m);return}
+  if(parallel())return;
   if(m.art==='stand'&&platz===1){uebernehmen(m);return}
   if(ende()||ball||m.folge!==folge||!passt(m.a))return;
   if(m.art==='ziel'&&stand.wer!==platz){aim=m.a;aufzug=m.zug===1?1:0;linie()}
   if(m.art==='wunsch'&&platz===0&&stand.wer===1)starten(m.a);
   if(m.art==='los'&&platz===1)rollen(m.a);
  });
- function auffrischen(){if(platz===0)sync();else s.send({art:'holen'})}
+ function auffrischen(){if(parallel())cupSenden();else if(platz===0)sync();else s.send({art:'holen'})}
  // Auch bei verlorener Bestätigung den autoritativen Stand nachfordern.
  setInterval(()=>{if(verbunden&&wartet)auffrischen()},3500);
  s.onStatus(st=>{if(st!=='connected')unterbrechen();verbunden=st==='connected';hud();if(verbunden)auffrischen()});
