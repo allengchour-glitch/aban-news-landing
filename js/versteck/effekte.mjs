@@ -38,17 +38,18 @@ export function effekte(sz) {
     if (!jagd || runde !== s.nr) { weg.length = 0; zuletzt.clear(); runde = s.nr; }
     if (jagd && ich.id === s.sucher) {
       for (const p of [...s.spieler, ...s.kopien]) {
-        if (p === ich || p.aus || !p.dabei || p.schutz) { zuletzt.delete(p.id); continue; }
+        if (p.og!==ich.og || p === ich || p.aus || !p.dabei || p.schutz) { zuletzt.delete(p.id); continue; }
         const alt = zuletzt.get(p.id);
         const d = alt ? Math.hypot(p.x-alt.x,p.z-alt.z) : Infinity;
         if (d < 0.52) continue;
         zuletzt.set(p.id,{x:p.x,z:p.z});
         if (d > 2) continue;
         const seite = ++schritt % 2 ? 0.09 : -0.09;
-        weg.push({x:p.x+Math.cos(p.w)*seite,z:p.z-Math.sin(p.w)*seite,w:p.w,t});
+        weg.push({og:p.og,x:p.x+Math.cos(p.w)*seite,z:p.z-Math.sin(p.w)*seite,w:p.w,t});
       }
       while (weg.length && (t-weg[0].t > 3.5 || weg.length > 192)) weg.shift();
       if (ich.spur) for (const f of weg) {
+        if(f.og!==ich.og)continue;
         const k = Math.min(1,(3.5-t+f.t)*1.3,ich.spur*3);
         setze(spuren,f.x,0.065,f.z,0.085*k,0.036,0.154*k,0,f.w,0,t-f.t<1 ? 0xff355a : 0xff9d26);
       }
@@ -81,6 +82,7 @@ export function effekte(sz) {
           folgt.z-Math.cos(w)*d-Math.sin(w)*r,0.034,0.027,(1-d)*0.45,0,w,0,i%3?0xffea77:0xffffff);
       }
       if (s.phase !== "ende") for (const e of s.effekte) {
+        if((e.og||0)!==(folgt.og||0))continue;
         if (["sahne","platsch","rutsch","reingelegt"].includes(e.a)) {
           const u=Math.min(1,e.t);
           for(let i=0;i<27;i++) {

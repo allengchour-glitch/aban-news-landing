@@ -2,7 +2,7 @@
 import { reise } from "./viertel.mjs?v=10";
 import { farbweg } from "./kulisse.mjs?v=10";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
-import { karte, dinge, hafen, garten } from "./runde.mjs?v=12";
+import { karte, dinge, hafen, garten } from "./runde.mjs?v=13";
 let bilder=[], runde;
 export function aufzeichnen(s){
   const key=[s.nr,s.planNr,s.welt].join("/");
@@ -17,7 +17,7 @@ export function aufzeichnen(s){
   // Bei vorzeitigem Rundenschluss setzt die Simulation die Restzeit auf null.
   bilder.push({zeit:s.phase==="ende" && zuletzt ? zuletzt.zeit+.1 : zeit,
     ende:s.phase==="ende",punkte:s.spieler.filter(p=>p.dabei).map(p=>({
-      id:p.id,x:p.x,z:p.z,form:p.form,aus:p.aus
+      id:p.id,og:p.og,x:p.x,z:p.z,form:p.form,aus:p.aus
     }))});
 }
 export function rueckblick(s,masken){
@@ -37,22 +37,30 @@ export function rueckblick(s,masken){
     const pos=x=>w/2+x*mass;
     g.fillStyle="#0a2637";g.fillRect(0,0,w,w);
     const zonen=s.welt===hafen ? bezirke : reise[s.welt].orte.map((name,i)=>[i,name,farbweg(s.welt,i)]);
-    {
+    const etagen=karte(s.welt,r,false,s.planNr);
+    const untergrund=og=>{
+      g.fillStyle="#0a2637";g.fillRect(0,0,w,w);
       for(let i=0;i<4;i++){
         g.save();g.translate(w/2,w/2);g.rotate(-i*Math.PI/2);
-        g.fillStyle=zonen[i][2]+"1d";
+        const zone=zonen[(i+2*og)%4];
+        g.fillStyle=zone[2]+"1d";
         g.beginPath();g.moveTo(0,0);g.lineTo(w/2,-w/2);g.lineTo(-w/2,-w/2);g.fill();
-        g.fillStyle=zonen[i][2];g.font="bold 20px system-ui";g.textAlign="center";
-        g.fillText(zonen[i][1],0,-w/2+mass+20,155);g.restore();
+        g.fillStyle=zone[2];g.font="bold 20px system-ui";g.textAlign="center";
+        g.fillText(zone[1],0,-w/2+mass+20,155);g.restore();
       }
-    }
-    for(const tor of garten){
-      g.strokeStyle="#7ae9ec";g.lineWidth=3;g.beginPath();g.arc(pos(tor.x),pos(tor.z),mass*.32,0,Math.PI*2);g.stroke();
-    }
-    for(const o of karte(s.welt,r,false,s.planNr).teile){
-      g.fillStyle=o.typ<0?"#386077":"#25465c";
-      g.fillRect(pos(o.x)-mass*.45,pos(o.z)-mass*.45,mass*.9,mass*.9);
-    }
+      if(!og)for(const tor of garten){
+        g.strokeStyle="#7ae9ec";g.lineWidth=3;g.beginPath();g.arc(pos(tor.x),pos(tor.z),mass*.32,0,Math.PI*2);g.stroke();
+      }
+      for(const o of (og?etagen.oben:etagen).teile){
+        g.fillStyle=o.typ<0?"#386077":"#25465c";
+        g.fillRect(pos(o.x)-mass*.45,pos(o.z)-mass*.45,mass*.9,mass*.9);
+      }
+      for(const d of [-1,1]){
+        g.fillStyle=og?"#51fff0":"#ffca41";
+        for(let j=0;j<6;j++)g.fillRect(pos(6.5*d)-mass,pos(3.5*d)+(j-2.5)*mass*.62,mass*2,mass*.35);
+      }
+    };
+    let sichtbar;
     const zeit=document.createElement("output"),wahl=document.createElement("select"),regler=document.createElement("input");
     wahl.setAttribute("aria-label","Weg einer Figur anzeigen");
     regler.type="range";regler.min=0;regler.max=frames.length-1;regler.value=regler.max;
@@ -60,34 +68,39 @@ export function rueckblick(s,masken){
     const leute=s.spieler.filter(p=>p.dabei).sort((a,b)=>Number(b.id===s.sucher)-Number(a.id===s.sucher));
     for(const p of leute)wahl.add(new Option(p.name+(p.id===s.sucher?" · Suche":""),p.id));
     function zeichnen(){
-      c.drawImage(grund,0,0);
+
       const index=Number(regler.value),bild=frames[index],id=wahl.value;
+      const og=bild.punkte.find(p=>p.id===id)?.og||0;
+      if(sichtbar!==og){untergrund(og);sichtbar=og;}
+      c.drawImage(grund,0,0);
+
       c.lineWidth=5;c.lineJoin="round";c.lineCap="round";
       c.strokeStyle=id===s.sucher?"#ffc351":"#4ce9db";
       c.beginPath();
       let alt;
       for(let i=0;i<=index;i++){
         const p=frames[i].punkte.find(q=>q.id===id);
-        if(!p)continue;
+        if(!p||p.og!==og){alt=null;continue;}
         if(!alt || Math.hypot(alt.x-p.x,alt.z-p.z)>4)c.moveTo(pos(p.x),pos(p.z));
         else c.lineTo(pos(p.x),pos(p.z));
         alt=p;
       }
       c.stroke();
       for(const p of bild.punkte){
+        if(p.og!==og)continue;
         c.beginPath();c.arc(pos(p.x),pos(p.z),p.id===id?12:8,0,2*Math.PI);
         c.fillStyle=p.aus?"#ff7567":p.id===s.sucher?"#ffc351":"#4ce9db";
         c.fill();c.lineWidth=p.id===id?4:2;c.strokeStyle=p.id===id?"white":"#071823";c.stroke();
       }
       const art=alt?.aus?"Gefangen":id===s.sucher?"Sucher":masken.get(alt?.form)?.name||dinge[alt?.form]||"–";
-      const ort=alt ? " · "+(Math.hypot(alt.x,alt.z)<2.2?"Mitte":zonen[bezirk(alt.x,alt.z)][1]):"";
-      zeit.textContent=Math.round(bild.zeit)+" s · "+art+ort;
+      const ort=alt ? " · "+(Math.hypot(alt.x,alt.z)<2.2?"Mitte":zonen[og?bezirk(-alt.x,-alt.z):bezirk(alt.x,alt.z)][1]):"";
+      zeit.textContent=Math.round(bild.zeit)+" s · "+(og?"OG":"EG")+" · "+art+ort;
     }
     karteBild.onclick=e=>{
       const rect=karteBild.getBoundingClientRect();
       const x=(e.clientX-rect.left)*w/rect.width,z=(e.clientY-rect.top)*w/rect.height;
       const dist=p=>Math.hypot(pos(p.x)-x,pos(p.z)-z);
-      const p=frames[Number(regler.value)].punkte.reduce((a,b)=>!a||dist(b)<dist(a)?b:a,null);
+      const p=frames[Number(regler.value)].punkte.filter(p=>p.og===sichtbar).reduce((a,b)=>!a||dist(b)<dist(a)?b:a,null);
       if(p && dist(p)<44){wahl.value=p.id;zeichnen();}
     };
     karteBild.setAttribute("aria-label","Rundenkarte. Tippe auf einen Punkt, um den Weg der Figur zu sehen.");

@@ -1,11 +1,12 @@
+import {lauf,stufe as treppenstand,hoehe as geschosshoehe,gleich} from "./etagen.mjs?v=13";
 import {reise,architektur,kostuem} from "./viertel.mjs?v=10";
 import {requisit} from "./requisiten.mjs?v=10";
 import {kulisse,panorama,nacht} from "./kulisse.mjs?v=10";
 import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
-import { pflaster } from "./landschaft.mjs?v=10";
-import { effekte as baueEffekte } from "./effekte.mjs?v=5";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=12";
+import { pflaster } from "./landschaft.mjs?v=13";
+import { effekte as baueEffekte } from "./effekte.mjs?v=13";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=13";
 const T = THREE,
   pi = Math.PI,
   gruppe = () => new T.Group(),
@@ -577,6 +578,56 @@ function ausbau(g,n,a,plan) {
     return true;
   };
 }
+// Beide Treppenläufe teilen sich die Geometrie der Karte. Das OG zeigt
+// den gleichen Lauf durch eine Öffnung im Boden von oben.
+function treppenBauen(g,n){
+  const metall=0x203853, messing=0xf4ae48;
+  for(const og of [0,1])for(const d of [-1,1]){
+    const teil=gruppe();
+    teil.position.x=d*6.5;
+    if(d<0)teil.rotation.y=pi;
+    g.add(teil);
+    const licht=og?0x57f4ed:0xffd657;
+    const basis=-geschosshoehe*og;
+    const stahl=[2,7,8,12].includes(n);
+    const holz=stahl?0x476680:0x925038;
+    for(let j=0;j<16;j++){
+      const z=1.625+j*.25,y=basis+(j+1)*.2;
+      box(teil,holz,0,y-.115,z,2.02,.23,.252);
+      box(teil,j%4?messing:licht,0,y-.024,z-.117,2.01,.048,.032);
+      box(teil,n===4?0x9e2341:stahl?0x195471:0x27506b,0,y+.008,z,1.4,.015,.23);
+      for(const k of [-1,1]){
+        box(teil,messing,k*.69,y+.019,z,.036,.012,.23);
+        if(j%3===0)box(teil,metall,k*1.05,y+.42,z,.071,.87,.071);
+        if(j%4===1)box(teil,licht,k*.17,y+.026,z,.39,.015,.065).rotation.y=k*.47;
+      }
+    }
+    for(const k of [-1,1]){
+      box(teil,metall,k*1.5,basis+1.55,3.5,.96,3.19,4);
+      box(teil,licht,k*1.5,basis+3.18,3.5,.98,.07,4.01);
+      box(teil,messing,k*1.05,basis+2.54,3.5,.1,.1,5.13,0,-Math.atan(.8));
+      const z=og?5.65:1.35;
+      box(teil,metall,k*1.43,.89,z,.28,1.78,.28);
+      box(teil,licht,k*1.43,1.66,z,.31,.17,.31);
+      ball(teil,messing,k*1.43,1.9,z,.27,.27,.27);
+    }
+    if(og){
+      box(teil,metall,0,-1.66,1.5,2.08,3.32,.08);
+      box(teil,licht,0,.39,1.5,2.12,.09,.09);
+      for(const k of [-1,0,1])box(teil,metall,k,.2,1.5,.07,.45,.08);
+    }else{
+      box(teil,metall,0,1.6,5.5,2,3.2,.08);
+      schild(teil,"1. OG", "#ffa940",0,3.63,5.35,2.1,.77,pi);
+    }
+    schild(teil,og?"EG ↓":"OG ↑",og?"#41ffea":"#ffce48",1.47,1.16,og?5.83:1.17,1.11,.57,og?0:pi);
+    teil.traverse(o=>{
+      if(!o.isMesh)return;
+      o.userData.ufer=5+og;
+      if(!og && (Math.abs(o.position.x)>1.25 || o.position.z>5.3))
+        o.userData.ort={x:d*(6.5+o.position.x),z:d*o.position.z};
+    });
+  }
+}
 function insel(n, platz, haus, menue, radius, plan) {
   const a = menue ? 8 : radius;
   const frei= !platz && !menue && !haus;
@@ -587,7 +638,8 @@ function insel(n, platz, haus, menue, radius, plan) {
     [, , rand, grund, akzent] = welten[n],
     stil = haus?.stil ?? 0;
   const teppich = [0x148779, 0xca4c75, 0x498de1][stil];
-  box(g, rand, 0, -0.69, 0, 2 * a + 1.2, 1.272, 2 * a + 1.2);
+  if(frei)treppenBauen(g,n);
+  else box(g, rand, 0, -0.69, 0, 2 * a + 1.2, 1.272, 2 * a + 1.2);
   for (let x = -a; x <= a; x++)
     for (let z = -a; z <= a; z++) {
       let farbe = grund;
@@ -608,6 +660,7 @@ function insel(n, platz, haus, menue, radius, plan) {
   const wand=frei&&n!==hafen&&ausbau(g,n,a,plan);
   for (const { x, z, typ } of plan) {
     const ab = g.children.length;
+    if(typ===-19)continue;
     const mauer=wand && [-17,-18,-1].includes(typ) && wand(x,z,typ);
     if(mauer) merken(g,ab,"Wand", "Wand"+typ);
     else if (typ > 0) {
@@ -997,6 +1050,8 @@ function insel(n, platz, haus, menue, radius, plan) {
     rund(g, dunkel, x, 0.013, z, 0.99, 0.024, 0.99);
     ring(g, 0x55fafa, x, 0.048, z, 1, 1, 0.24, 0, pi / 2);
     merken(g,g.children.length-2,"Schacht");
+    g.children.at(-1).userData.ufer=5;
+    g.children.at(-2).userData.ufer=5;
   }
   if (platz) {
     if (!haus)
@@ -1027,7 +1082,8 @@ function insel(n, platz, haus, menue, radius, plan) {
   const inselGruppe = bündeln(g);
   // Die originalen Weltmatrizen stehen nach dem Bündeln fest.
   inselGruppe.userData.masken = abschliessen();
-  inselGruppe.add(belag.bauen(plan));
+  inselGruppe.userData.belag=belag.bauen(plan);
+  inselGruppe.add(inselGruppe.userData.belag);
   return inselGruppe;
 }
 export function grafik(canvas) {
@@ -1113,7 +1169,7 @@ export function grafik(canvas) {
     konfetti.count = 0;
     if (s.phase === "jagd")
       for (const m of s.geld || []) {
-        if (m.weg || Math.abs(m.x - ich.x) > 14 || Math.abs(m.z - ich.z) > 12) continue;
+        if ((m.og||0)!==(ich.og||0) || m.weg || Math.abs(m.x - ich.x) > 14 || Math.abs(m.z - ich.z) > 12) continue;
         tmp.position.set(m.x, 0.45 + 0.096 * Math.sin(4 * t + m.z), m.z);
         tmp.scale.set(0.41, 0.116, 0.41);
         tmp.rotation.set(pi / 2 + 0.43, 0, t * 2 + m.x);
@@ -1207,6 +1263,12 @@ export function grafik(canvas) {
       focus.set(ich.x, 0, ich.z);
     }
     const folgt = ich.aus ? sucher || ich : ich;
+    const og=folgt.og||0,richtung=og?-1:1;
+    const aufgang=lauf(folgt.x,folgt.z);
+    const hub=aufgang && sperren.oben ? geschosshoehe*(treppenstand(folgt)-og) : 0;
+    welt.rotation.y=og?pi:0;
+    const boden=welt.userData.belag;
+    boden.material.color.set(og?0x9eeaff:0xffffff);
     ziel.set(folgt.x, 0, folgt.z);
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
     else focus.lerp(ziel, 1 - Math.exp(-dt * 13));
@@ -1219,11 +1281,16 @@ export function grafik(canvas) {
     if (nah) {
       const x=Math.sin(blick), z=Math.cos(blick);
       // Die Hand bestimmt die Neigung. Im Sprint öffnet sich der Bildausschnitt.
-      hoehe+=(neigung-hoehe)*(ruhig.matches ? 1 : 1-Math.exp(-dt*16));
+      // Beim Abstieg muss der Blick steiler sein als der Treppenlauf.
+      const d=Math.sign(folgt.x),tiefe=d*folgt.z;
+      const nahe=sperren.oben && Math.abs(Math.abs(folgt.x)-6.5)<2.7 && tiefe>-.5 && tiefe<7.5;
+      const winkel=nahe ? Math.max(neigung,.4+.56*Math.max(0,d*z),aufgang ? .82 : 0) : neigung;
+      hoehe+=(winkel-hoehe)*(ruhig.matches || (nahe && hoehe<winkel && dt===0) ? 1 : 1-Math.exp(-dt*16));
       vorlauf+=((folgt.boost && !ruhig.matches ? .54 : 0)-vorlauf)*(1-Math.exp(-dt*5));
       const abstand=(cam.aspect<1 ? 6.65 : 6.1)+vorlauf;
-      const l=abstand*Math.cos(hoehe);
-      cam.position.set(focus.x+x*l, .85+Math.sin(hoehe)*abstand, focus.z+z*l);
+      const neig=nahe?Math.max(hoehe,winkel):hoehe;
+      const l=abstand*Math.cos(neig);
+      cam.position.set(focus.x+x*l, .85+Math.sin(neig)*abstand, focus.z+z*l);
       cam.lookAt(focus.x-x*.65,1.16,focus.z-z*.65);
       sz.fog.near=13;
       sz.fog.far=36;
@@ -1244,14 +1311,18 @@ export function grafik(canvas) {
       sz.fog.near = d * 1.16;
       sz.fog.far = d * 1.85;
     }
-    freistellen(welt,cam,folgt,dt,!menue,ruhig);
+    cam.position.y+=hub;
+    const lokal=o=>({x:o.x*richtung,y:o.y-hub,z:o.z*richtung});
+    freistellen(welt,{position:lokal(cam.position)},lokal(folgt),dt,!menue,ruhig);
     himmel?.folgen(cam);
     meer?.(n===hafen,cam,ruhig.matches ? 0 : t);
     cam.updateMatrixWorld();
-    ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    welt.updateMatrix();
+    ausschnitt.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).multiply(welt.matrix));
     // Die Kulisse der Kameraseite darf den Blick über die Kaimauer nicht versperren.
     const rand=radius-.55;
-    const verdeckt=[cam.position.z < -rand,cam.position.x < -rand,cam.position.z > rand,cam.position.x > rand];
+    const pos=lokal(cam.position);
+    const verdeckt=[pos.z < -rand,pos.x < -rand,pos.z > rand,pos.x > rand,false,!!og,!og];
     for (const o of welt.children)
       o.visible = !verdeckt[o.userData.ufer] && ausschnitt.intersectsBox(o.userData.grenzen);
     const aktiv = new Set();
@@ -1261,6 +1332,7 @@ export function grafik(canvas) {
       if(!m.weg) requisiten.push({...m,id:"schatz"+i,form:108,dabei:true});
     });
     for (const p of [...s.spieler, ...(s.kopien || []), ...requisiten]) {
+      if(!gleich(p,folgt))continue;
       const erfasst=ich.scan && p!==ich && (!s.scanRadius || Math.hypot(ich.x-p.x,ich.z-p.z)<=s.scanRadius);
       if (!p.dabei || p.aus || (wartet && p !== ich) || (p.schutz && p !== ich && !erfasst)) continue;
       aktiv.add(p.id);
@@ -1281,7 +1353,7 @@ export function grafik(canvas) {
       if (Math.abs(o.position.x - p.x) + Math.abs(o.position.z - p.z) > 3) o.position.set(p.x, 0, p.z);
       const nachlauf=1-Math.exp(-dt*28);
       const nx=o.position.x+(p.x-o.position.x)*nachlauf,nz=o.position.z+(p.z-o.position.z)*nachlauf;
-      if(sperren.frei(nx,nz)){o.position.x=nx;o.position.z=nz;}
+      if((og?sperren.oben:sperren).frei(nx,nz)){o.position.x=nx;o.position.z=nz;}
       else {o.position.x=p.x;o.position.z=p.z;}
       o.position.y = p.tanz
         ? 0.29 * Math.abs(Math.sin(t * 8))
@@ -1336,9 +1408,11 @@ export function grafik(canvas) {
         o.rotation.z=.82*Math.sin(t*12);
         o.position.y=.34+Math.sin(t*15)*.14;
       }
-      if (p === ich) halo.position.set(o.position.x, 0.048, o.position.z);
+      const h=sperren.oben && lauf(p.x,p.z) ? geschosshoehe*(treppenstand(p)-og)+.11 : 0;
+      o.position.y+=h;
+      if (p === ich) halo.position.set(o.position.x, h+.058, o.position.z);
       if (form!==108 && form!==21 && form!==22 && !menue && (s.phase === "platz" || p.tanz || erfasst)) {
-        const v = ziel.set(p.x, 1.62, p.z).project(cam);
+        const v = ziel.set(p.x, h+1.62, p.z).project(cam);
         const x = ((v.x + 1) * innerWidth) / 2,
           y = ((1 - v.y) * innerHeight) / 2;
         if (erfasst)
@@ -1357,7 +1431,7 @@ export function grafik(canvas) {
     zeiger.visible = halo.visible && s.phase !== "platz" && !ich.tanz;
     if (zeiger.visible) {
       zeiger.position.copy(halo.position);
-      zeiger.position.y = nah ? 1.66 : 1.95;
+      zeiger.position.y += nah ? 1.66 : 1.95;
       const groesse = cam.position.distanceTo(zeiger.position) * (nah ? 1.25 : .728) / innerHeight;
       if (!nah) zeiger.position.z -= groesse * 8;
       zeiger.scale.setScalar(groesse * 22);
@@ -1369,7 +1443,7 @@ export function grafik(canvas) {
         figuren.delete(id);
       }
     // Tarnung, Gold und Kopien verraten dem Sucher nicht versehentlich den Standort.
-    const sichtbar = s.effekte.filter(e => e.id === ich.id || (!wartet &&
+    const sichtbar = s.effekte.filter(e=>gleich(e,folgt)).filter(e => e.id === ich.id || (!wartet &&
       ["treffer","fang","pfiff","scan","reingelegt","mut","tanz","gefangen","sahne","platsch","rutsch"].includes(e.a)));
     for (const e of sichtbar) {
       if (!["treffer", "fang", "pfiff", "scan", "tunnel"].includes(e.a)) continue;
