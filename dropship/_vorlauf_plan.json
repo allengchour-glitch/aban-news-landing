@@ -5273,6 +5273,25 @@
    "termin_utc": "2027-01-04T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270105T0705": {
+   "basis_utc": "2027-01-05T07:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "luftiger-strick-cardigan-mit-glockenarmeln-876098",
+   "handles": [
+    "luftiger-strick-cardigan-mit-glockenarmeln",
+    "luftiger-strick-cardigan-mit-glockenarmeln-876098",
+    "pid:15449059328385"
+   ],
+   "letzter_versuch": "2026-12-29T08:14:27Z",
+   "mc_ids": [
+    491622952
+   ],
+   "reserviert_um": "2026-12-29T08:14:27Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-05T07:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -6231,6 +6250,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-29T06:48:11Z",
+ "stand": "2026-12-29T08:14:53Z",
  "version": 1
 }
