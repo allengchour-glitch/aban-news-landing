@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-29 08:30 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-29 09:53 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 81 · **13 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 12, teilweise: 1, keine: 0; Preisspanne > 2×: 1) · 1 CJ-Variante: 68 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 79 · **11 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 10, teilweise: 1, keine: 0; Preisspanne > 2×: 1) · 1 CJ-Variante: 68 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -16,6 +16,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sitzlücken-Organizer (`sitzlucken-organizer-9e8e33`) | 12 | 12 | 5.12–10.12 | 27.90 | Black-2-Main driving copilot, Beige-1-Main driving, Black-1-Copilot, Grey-1-Copilot |
 | Aromatherapieöl für Auto – 100–200 ml (`aromatherapieol-fur-auto-100-200-ml-672100`) | 11 | 11 | 3.11–3.11 | 21.90 | LULU Store Fragrance, Big Orange Benefit, Longjing Spring Tea, Manlonggui Rain |
 | Herzform-Sitzkissen mit Kissen · 68 x 54 cm (`herzform-sitzkissen-mit-kissen-68-x-54-cm-629500`) | 4 | 4 | 11.39–12.67 | 29.90 | Autumn Gardenia Heart Pleat-Pillow 40cm × 35cm, Autumn Gardenia Heart Pleat-Chair Cushion 68cm × 54cm, Xidian Xinlan-Pillow 40cm × 35cm, Xidian Xinlan-Chair Cushion 68cm × 54cm |
-| Haarglätter Bürste (`haarglatter-burste-679424`) | 3 | 3 | 14.32–15.87 | 40.90 | Grey-US, Grey-UK, Grey-EU |
-| Mini Beamer für Smartphone-Projektion (`mini-beamer-fur-smartphone-projektion-872128`) | 3 | 3 | 99.55–99.55 | 184.90 | Integrated lifting projector-US, Integrated lifting projector-UK, Integrated lifting projector-EU |
 | Kaltluft-Haarglätter (`kaltluft-haarglatter-276096`) | 3 | 3 | 10.78–13.1 | 34.90 | European Standard, US, UK |

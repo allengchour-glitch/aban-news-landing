@@ -317,15 +317,15 @@ while true; do
     fi
   fi
   # GOOGLE-TITEL (21.12.2026, Betreiber «mach mehr verkäufe»; dropship/GOOGLE-TITEL-2112.md): Shop-Zusatz «| LuxeStyle (CH)» aus den
-  # SEO-Titeln der Google-Produkte (= Google-Titel). Stündlicher Versuch, nur mit Freigabe dropship/google-titel-2112/frei.txt (Datei
-  # weg = Stopp). Das Werkzeug schreibt erst nach dem heutigen Shop-Autopilot-Lauf (Actions, gh) und vor 22:00 UTC, höchstens den
+  # SEO-Titeln der Google-Produkte (= Google-Titel). Neuer Versuch 10 min nach der letzten Zeile (29.12.: vorher 55, ein Neustart kostete eine Stunde), nur mit Freigabe dropship/google-titel-2112/frei.txt (Datei
+  # weg = Stopp). Auf den Shop-Autopiloten wartet das Werkzeug nur noch, wenn die Marke LX-SEO-OHNE-MARKE-2112 auf main fehlt; höchstens den
   # Tagesdeckel; Exit 10 = wartet → nächste Stunde, Exit 11 = Freigabe abgelaufen, Exit 12 = anderer Schreiblauf hält die Sperre IM
   # Werkzeug (21.12.: Handlauf + Aufseher-Lauf schrieben parallel, 1'497 statt 1'000), Exit 0 = für heute fertig (Tagesmarke).
   GT=/tmp/google_titel_2112.log
   if [ -f "$REPO/automation/google_titel_2112.py" ] && [ -f "$REPO/dropship/google-titel-2112/frei.txt" ] \
      && [ ! -f "/tmp/google_titel_2112_fertig_$(date -u +%F)" ]; then
     ALTER=$(( $(date +%s) - $(stat -c %Y "$GT" 2>/dev/null || echo 0) ))
-    if [ "$ALTER" -gt 3300 ] && ( cd "$REPO" && timeout 60 python3 automation/google_titel_2112.py --selbsttest > /dev/null 2>&1 ); then
+    if [ "$ALTER" -gt 600 ] && ( cd "$REPO" && timeout 60 python3 automation/google_titel_2112.py --selbsttest > /dev/null 2>&1 ); then
       touch "$GT"
       ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_google_titel_2112.lock; flock -n 9 || exit 0; \
           SCHARF=1 timeout 3000 python3 automation/google_titel_2112.py; rc=\$?; echo \"\$(date -u +%FT%TZ) Exit \$rc\"; \
