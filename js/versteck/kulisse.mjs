@@ -234,7 +234,7 @@ export function panorama(szene,n) {
   kugel.renderOrder=-5;
   szene.add(kugel);
   return {
-    folgen(cam){kugel.position.copy(cam.position)},
+    folgen(cam,sichtbar=true){kugel.visible=sichtbar;kugel.position.copy(cam.position)},
     entfernen(){szene.remove(kugel);kugel.geometry.dispose();kugel.material.dispose();map.dispose()},
   };
 }

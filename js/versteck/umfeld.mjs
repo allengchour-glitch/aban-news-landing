@@ -351,7 +351,7 @@ export function umfeld(szene,n,r,plan){
   gruppe.add(luft);szene.add(gruppe);
   return {
     zeichnen(verdeckt,winkel,t,hoehe,og){
-      gruppe.visible=!(n===4 && og===2);
+      gruppe.visible=og===0||n===4&&og===1;
       gruppe.rotation.y=winkel;
       fliegen(t,verdeckt);
       for(let i=0;i<4;i++){

@@ -1,13 +1,14 @@
 // Die Nummern entstehen beim identischen Kartenaufbau auf beiden Handys.
 // 0–19 sind die bisherigen Formen, 20–22 gehören zu den Party-Effekten.
 const T = THREE;
-export function garderobe() {
+export function garderobe(automatisch=new Map()) {
   const auswahl = new Map(), varianten = new Map();
   function merken(gruppe, ab, name, variante = name, nummer) {
     if (gruppe.children.length === ab) return;
     const teile = gruppe.children.slice(ab);
     if (!varianten.has(variante)) {
-      const id = nummer ?? 23 + varianten.size;
+      if(nummer===undefined && !automatisch.has(variante))automatisch.set(variante,23+automatisch.size);
+      const id=nummer??automatisch.get(variante);
       varianten.set(variante, id);
       auswahl.set(id, { name, teile });
     }

@@ -1,8 +1,8 @@
-import {platzplan,einrichten} from "./plaetze.mjs?v=20";
+import {grundriss,liftort} from "./stockwerke.mjs?v=23";
 import {hotelplan,ebene} from "./hotel.mjs?v=20";
 import {sprungStart,fliegen,durchgaenge,amLift} from "./flucht.mjs?v=20";
-import {gleich,lauf,stufe,treppenhaus,geländer,eintritt,hoehe} from "./etagen.mjs?v=14";
-import { lage,architektur } from "./viertel.mjs?v=13";
+import {gleich,lauf,stufe,eintritt,hoehe} from "./etagen.mjs?v=14";
+
 // Der Gastgeber berechnet Bewegungen, Sichtlinien, Treffer und Punkte.
 export const hafen = 12;
 export const welten = [
@@ -94,48 +94,15 @@ const hoefe = [
   [[".....",".F.SS","...SS",".D...",".D.B."],["..B..","S..FF","S....","..DD.","E...."]],
   [[".....",".N.HH","...HH",".B..W",".E.V."],[".W...","..HH.","E.HH.","....T","..PN."]],
 ];
-// Möbel aus Sackgassen an Stellplätze mit seitlichem Zugang versetzen.
-// Ein zusammenhängender Ring um den neuen Platz erhält alle Laufwege.
-function wegeOeffnen(teile,a){
-  const k=(x,z)=>x+64*z;
-  const belegt=new Map(teile.map(t=>[k(t.x,t.z),t]));
-  for(const d of [-1,1])for(const x of [6,7])for(let z=2;z<=5;z++)
-    belegt.set(k(d*x,d*z),{typ:-19});
-  const seiten=[1,64,-1,-64],ring=[1,65,64,63,-1,-65,-64,-63];
-  const wege=i=>seiten.filter(d=>!belegt.has(i+d)).length;
-  const wand=t=>t&&t.typ<0&&t.typ>=-18;
-  const ziele=[];
-  for(let x=2-a;x<a-1;x++)for(let z=2-a;z<a-1;z++){
-    const i=k(x,z);
-    if((Math.abs(x)<=4&&Math.abs(z)<=5)||Math.abs(x)<2||Math.abs(z)<2||belegt.has(i)||!(x%3)||!(z%3)||treppenhaus(x,z))continue;
-    if(seiten.some(d=>wand(belegt.get(i+d))))ziele.push({x,z,i});
-  }
-  for(const t of teile){
-    if(t.winkel!==undefined||t.typ===-31||t.typ<0&&t.typ>-20)continue;
-    const i=k(t.x,t.z);
-    if(!seiten.some(d=>!belegt.has(i+d)&&wege(i+d)===1)||wege(i)<2)continue;
-    let ziel,wert=Infinity;
-    for(const o of ziele){
-      const j=o.i;
-      if(belegt.has(j)||wege(j)<2||seiten.some(d=>!belegt.has(j+d)&&wege(j+d)<3))continue;
-      const b=ring.map(d=>belegt.has(j+d));
-      if(b.filter((v,m)=>v&&!b[(m+1)%8]).length!==1)continue;
-      const preis=Math.hypot(t.x-o.x,t.z-o.z)-(ring.some(d=>belegt.get(j+d)?.typ===t.typ)?4:0);
-      if(preis<wert){ziel=o;wert=preis}
-    }
-    if(!ziel)continue;
-    belegt.delete(i);belegt.set(ziel.i,t);
-    t.x=ziel.x;t.z=ziel.z;
-  }
-}
 export function karte(n, a = randfeld, platz=false, planNr=0) {
-  if(n===4 && !platz){
+  if(!platz){
     const stock=[0,1,2].map(og=>{
-      const f=kollision(hotelplan(a,og,planNr),a);
+      const f=kollision(n===4?hotelplan(a,og,planNr):grundriss(n,a,og,planNr,welten[n][5]),a);
       f.welt=n;
-      f.lift={x:0,z:-5,og};
-      f.tore=[{x:0,z:-5,quer:true,breite:3},
-        ...durchgaenge(f,a).filter(q=>Math.hypot(q.x,q.z+5)>3)];
+      const {x,z,quer}=liftort(n);
+      f.lift={x,z,og};
+      f.tore=[{x,z,quer,breite:3},
+        ...durchgaenge(f,a).filter(q=>Math.hypot(q.x-x,q.z-z)>3)];
       return f;
     });
     return verbinden(stock);
@@ -159,29 +126,8 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     }
   }
   const arten = welten[n][5];
-  const mitte=platz?null:platzplan(n);
-  const empfang=(x,z)=>!platz && Math.abs(x)<=4 && Math.abs(z)<=5;
-  const bau=!platz && n!==hafen && architektur(n,a);
-  // Vor und hinter den Durchgängen Platz zum Einlenken lassen.
-  const durchgang=new Set();
-  if(bau) for(const id of bau.tuer){
-    const [x,z]=id.split(",").map(Number);
-    for(const [i,j] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]) durchgang.add(key(x+i,z+j));
-  }
   for (let x = -innen; x <= innen; x++)
     for (let z = -innen; z <= innen; z++) {
-      if(!platz && treppenhaus(x,z)){
-        if(geländer(x,z))add(x,z,-19);
-        continue;
-      }
-      if(mitte && empfang(x,z)){
-        const ort=mitte.get(x+","+z);
-        if(ort){
-          add(x,z,ort.typ);
-          teile.at(-1).winkel=ort.winkel;
-        }
-        continue;
-      }
       if (n===hafen) {
         // Vier Ladehöfe um die freien Hauptachsen. Ein Feld zwischen den Höfen
         // bleibt als Fluchtweg offen. Münzen, Schächte und Starts bleiben frei.
@@ -194,13 +140,6 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
         const plan=hoefe[hof][variante];
         const k=plan[v%6][u%6];
         if (k!==".") add(x,z,ladung[k]);
-        continue;
-      }
-      if (!platz) {
-        const id=x+","+z;
-        if(!x || !z) continue;
-        const typ=bau.wand.get(id) || (!durchgang.has(key(x,z)) && lage(n,x,z,innen,arten));
-        if(typ) add(x,z,typ);
         continue;
       }
       if (!(x % 3) || !(z % 3)) continue;
@@ -225,37 +164,10 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   // Startpunkte bleiben erhalten, nur die bewegliche Einrichtung wechselt.
   if(planNr){
     seed=1+((planNr>>>0)%2147483646);
-    const mobil=teile.filter(t=>t.typ>0 && !empfang(t.x,t.z));
+    const mobil=teile.filter(t=>t.typ>0);
     for(let i=mobil.length-1;i>0;i--){
       const j=Math.floor(zufall()*(i+1));
       [mobil[i].typ,mobil[j].typ]=[mobil[j].typ,mobil[i].typ];
-    }
-  }
-  // Fluchtwege offen halten. Bei einer abgeschnittenen Nische zuerst
-  // ein Möbelstück, nur bei Bedarf ein Wandstück zum Durchgang machen.
-  if(bau){
-
-    const schritte=[1,-1,2*a+1,-2*a-1];
-    const besucht=new Set([0]);
-    function fuellen(k){
-      const stapel=[k];besucht.add(k);
-      for(const i of stapel)for(const d of schritte)if(!block.has(i+d)&&!besucht.has(i+d)){
-        besucht.add(i+d);stapel.push(i+d);
-      }
-    }
-    fuellen(0);
-    while(besucht.size+block.size<(2*a+1)**2){
-      let wahl=-1,best=0;
-      teile.forEach(({x,z,typ},i)=>{
-        if(typ===-1||typ===-19||empfang(x,z))return;
-        const k=key(x,z);
-        if(!schritte.some(d=>besucht.has(k+d)))return;
-        const wert=(schritte.some(d=>!block.has(k+d)&&!besucht.has(k+d))?4:0)+(typ===-17||typ===-18?1:2);
-        if(wert>best){wahl=i;best=wert}
-      });
-      if(wahl<0)break;
-      const [{x,z}]=teile.splice(wahl,1),k=key(x,z);
-      block.delete(k);fuellen(k);
     }
   }
   // Nischen am Rand der Wege. Ein freier Ring oder ein zusammenhängender
@@ -267,7 +179,7 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
   const ring=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
   const plaetze=[];
   for(let x=-innen+1;x<innen;x++) for(let z=-innen+1;z<innen;z++){
-    if((!platz && treppenhaus(x,z))||empfang(x,z)||durchgang.has(key(x,z))) continue;
+
     if(n===hafen && Math.min(Math.abs(x),Math.abs(z))===1 && Math.max(Math.abs(x),Math.abs(z))<=5) continue;
     if(!x || !z || x*x+z*z<13 || block.has(key(x,z)) || (!(x%3)&&!(z%3))) continue;
     if(n===hafen ? !(x%6)||!(z%6)||Math.abs(x)===Math.abs(z) : !(x%3)||!(z%3)) continue;
@@ -290,132 +202,28 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     nischen.push(teile.at(-1));
     gesetzt++;
   }
-  // Bestehende Stellplätze nutzen. Jede neue Tarnung hat zwei Vorbilder.
-  if(!platz){
-    // Passende Nachbarn, etwa Truhen am Check-in und Pilze am Holzstoß.
-    const partner=[
-      [-24,-22,-20],[-22,-20,-25],[-20,-23,-24],[-21,-20,-24],
-      [-25,-21,-23],[-23,-25,-21],[-22,-21,-24],[-21,-24,-20],
-      [-25,-21,-20],[-21,-22,-25],[-20,-22,-24],[-23,-25,-24],[-8,-11,-10]
-    ][n];
-    for(let i=0;i<6 && nischen.length;i++){
-      const ziele=teile.filter(t=>t.typ===partner[i%3]);
-      const wert=t=>Math.min(50,...ziele.map(o=>(t.x-o.x)**2+(t.z-o.z)**2))+
-        .045*(t.x*t.x+t.z*t.z)+(i>=3 && t.x>0 ? 5 : 0);
-      let beste=0,dist=Infinity;
-      nischen.forEach((t,j)=>{const d=wert(t);if(d<dist){beste=j;dist=d}});
-      nischen.splice(beste,1)[0].typ=-26-i%3;
-    }
-  }
-  // Die Hauptwege sind durchgehend drei Felder breit. An den vier
-  // Startplätzen und Treppenabsätzen bleibt Platz zum Wenden.
-  function wegzone(x,z){
-    const u=Math.abs(x),v=Math.abs(z);
-    if(Math.min(u,v)<=1)return true;
-    if(platz)return u<=3 && v<=7;
-    return (Math.abs(u-6)<=1 && Math.abs(v-6)<=1) ||
-      (u>=5 && u<=8 && v===6) || (u===6 && v>=6) ||
-      ((v===6 || v===7) && u<=6);
-  }
-  // Ausweichspur neben schmalen Türen. Die Wand neben dem Durchgang
-  // öffnet sich zur längeren Seite. Treppengeländer bleiben unverändert.
-  const breiter=new Set();
-  if(bau)for(const id of bau.tuer){
-    const [x,z]=id.split(",").map(Number);
-    for(const [dx,dz,typ] of [[1,0,-17],[0,1,-18]]){
-      if(bau.wand.get((x+dx)+","+(z+dz))!==typ ||
-         bau.wand.get((x-dx)+","+(z-dz))!==typ)continue;
-      const d=bau.wand.get((x+2*dx)+","+(z+2*dz))===typ?1:-1;
-      breiter.add(key(x+d*dx,z+d*dz));
-    }
-  }
+  // Den Stadtplatz und das Menü weiterhin auf dem bisherigen Plan aufbauen.
+  const wegzone=(x,z)=>Math.min(Math.abs(x),Math.abs(z))<=1 || Math.abs(x)<=3 && Math.abs(z)<=7;
   const behalten=new Map(),entfernt=new Set();
   for(let i=teile.length-1;i>=0;i--){
     const t=teile[i],{x,z,typ}=t;
     if(Math.max(Math.abs(x),Math.abs(z))===a || typ===-19)continue;
-    if(wegzone(x,z)||(breiter.has(key(x,z)) && !mitte?.has(x+","+z))){
+    if(wegzone(x,z)){
       block.delete(key(x,z));
       teile.splice(i,1);
       entfernt.add(typ);
     }else behalten.set(typ,(behalten.get(typ)||0)+1);
   }
-  // Seltene Tarnungen erhalten einen Ersatzplatz außerhalb der Laufwege.
-  if(!platz){
-    for(const typ of [...arten,...deko,-26,-27,-28]) entfernt.add(typ);
-    if(n!==hafen)for(let i=20;i<=25;i++)entfernt.add(-i);
-  }
   for(const typ of entfernt){
     if(behalten.has(typ)||[-1,-17,-18].includes(typ))continue;
-    const ersatz=teile.filter(t=>(t.typ>0 || t.typ<=-20) && behalten.get(t.typ)>1 && !empfang(t.x,t.z))
+    const ersatz=teile.filter(t=>(t.typ>0 || t.typ<=-20) && behalten.get(t.typ)>1)
       .sort((a,b)=>behalten.get(b.typ)-behalten.get(a.typ))[0];
     if(!ersatz)continue;
     behalten.set(ersatz.typ,behalten.get(ersatz.typ)-1);
     ersatz.typ=typ;
     behalten.set(typ,1);
   }
-  // Wo zwei Gassen nur ein doppeltes Möbelstück trennt, eine
-  // Fluchtroute öffnen. Kleine Verstecke neben der Route behalten.
-  if(!platz){
-    const nachbarn=[1,-1,2*a+1,-2*a-1];
-    const ausgaenge=k=>nachbarn.filter(d=>!block.has(k+d)).length;
-    let budget=Math.round(a*.72);
-    for(let i=teile.length-1;i>=0 && budget;i--){
-      const {x,z,typ}=teile[i];
-      if((typ<0 && typ>-20) || behalten.get(typ)<3 || empfang(x,z))continue;
-      const k=key(x,z);
-      const verbindet=[1,2*a+1].some(d=>!block.has(k-d)&&!block.has(k+d) &&
-        (ausgaenge(k-d)===1||ausgaenge(k+d)===1));
-      if(!verbindet)continue;
-      block.delete(k);
-      teile.splice(i,1);
-      behalten.set(typ,behalten.get(typ)-1);
-      budget--;
-    }
-  }
-  // Zwei Ausstellungsstücke mit Platz zum Dazustellen. Die Wege
-  // bleiben unverändert, auch bei unterschiedlichen Rundennummern.
-  if(!platz){
-    for(const d of [-1,1]){
-      const kandidaten=teile.filter(t=>(t.typ>0||t.typ<=-20) && behalten.get(t.typ)>1 &&
-        !empfang(t.x,t.z) && !treppenhaus(t.x,t.z) &&
-        [1,-1,2*a+1,-2*a-1].some(i=>!block.has(key(t.x,t.z)+i)));
-      const preis=t=>Math.hypot(t.x-d*(a-4),t.z+a-2);
-      const o=kandidaten.sort((a,b)=>preis(a)-preis(b))[0];
-      if(!o)break;
-      behalten.set(o.typ,behalten.get(o.typ)-1);
-      o.typ=-31;
-    }
-  }
-  if(!platz){
-    wegeOeffnen(teile,a);
-    // Doppelte Kleinteile zu passenden Gruppen zusammenstellen. Die
-    // festen Plätze und seltenen Masken bleiben dabei erhalten.
-    const paare=teile.filter(t=>t.typ>0 && !empfang(t.x,t.z));
-    const frei=new Set(paare);
-    for(const o of paare){
-      if(!frei.delete(o))continue;
-      const nachbar=paare.find(t=>frei.has(t) && Math.abs(t.x-o.x)+Math.abs(t.z-o.z)===1);
-      if(!nachbar)continue;
-      const gleich=paare.find(t=>frei.has(t)&&t.typ===o.typ);
-      if(!gleich)continue;
-      [nachbar.typ,gleich.typ]=[gleich.typ,nachbar.typ];
-      frei.delete(nachbar);
-    }
-  }
-  if(mitte)einrichten(n,teile);
-  const unten=kollision(teile,a);
-  if(platz)return unten;
-  const drehen=p=>({...p,x:-p.x,z:-p.z});
-  const oben=kollision(teile.map(drehen),a);
-  unten.welt=oben.welt=n;
-  unten.tore=durchgaenge(unten,a);
-  if(!unten.tore.length)unten.tore.push({x:0,z:3-a,breite:3,quer:true});
-  const lift=unten.tore[0];
-  if(lift){
-    unten.lift={x:lift.x,z:lift.z,og:0};
-    oben.lift={x:-lift.x,z:-lift.z,og:1};
-  }
-  return verbinden([unten,oben]);
+  return kollision(teile,a);
 }
 function kollision(teile,a){
   const innen=a-1,key=(x,z)=>x+(a*2+1)*z;
@@ -533,25 +341,9 @@ export function start(s, n, max, weiter = false, solo = false, planNr = 0) {
   s.scanRadius=solo ? [0,8,5][s.level] : 0;
   // Drei kleine Schätze an wechselnden, freien Stellen hinter den Requisiten.
   const feld=karte(n,s.radius,false,planNr);
-  if(feld.keller){
-    s.geld=s.geld.filter(m=>feld.route.frei(m.x,m.z)&&ebene(feld,m).route.frei(m.x,m.z));
-    for(const m of s.geld)if(m.og && feld.keller.route.frei(m.x,m.z) && m.z>0)m.og=2;
-  }
-  const orte=feld.keller?[]:feld.teile.filter(o=>o.typ>0 || o.typ<=-20);
-  for(let i=orte.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [orte[i],orte[j]]=[orte[j],orte[i]];
-  }
-  s.schaetze=[];
-  for(const o of orte){
-    const x=o.x+Math.sign(o.x),z=o.z;
-    if(lauf(x,z)|| !feld.frei(x,z) || Math.hypot(x,z)<5 || !z || !x || (!(x%3)&&!(z%3)) ||
-       s.schaetze.some(m=>Math.hypot(m.x-x,m.z-z)<s.radius*.65)) continue;
-    const og=Number(s.schaetze.length===1);
-    s.schaetze.push(og?{x:-x,z:-z,og}:{x,z,og});
-    if(s.schaetze.length===3) break;
-  }
-  if(feld.keller){
+  s.geld=s.geld.filter(m=>feld.route.frei(m.x,m.z)&&ebene(feld,m).route.frei(m.x,m.z));
+  for(const m of s.geld)if(m.og && feld.keller.route.frei(m.x,m.z) && m.z>0)m.og=2;
+  {
     // Je eine Truhe pro Stockwerk, mit Abstand vom Eingang des Lifts.
     const etagen=[feld,feld.oben,feld.keller];
     s.schaetze=etagen.map((f,og)=>{
@@ -560,7 +352,7 @@ export function start(s, n, max, weiter = false, solo = false, planNr = 0) {
         if(t.typ>-20 && t.typ<0)continue;
         for(const d of [-1,1]){
           const x=t.x+d,z=t.z;
-          if(Math.hypot(x,z)<5||Math.hypot(x,z+5)<4||!x||!z||(!(x%3)&&!(z%3)))continue;
+          if(Math.hypot(x,z)<5||Math.hypot(x-f.lift.x,z-f.lift.z)<4||!x||!z||(!(x%3)&&!(z%3)))continue;
           if(f.route.frei(x,z)&&feld.oben.route.frei(x,z))stellen.push({x,z,og});
         }
       }

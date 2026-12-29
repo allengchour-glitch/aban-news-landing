@@ -1,11 +1,12 @@
-import {ebene,etage,zimmer} from "./hotel.mjs?v=20";
+import {stock,raum} from "./stockwerke.mjs?v=23";
+import {ebene,etage} from "./hotel.mjs?v=20";
 import {absprung,amLift} from "./flucht.mjs?v=20";
-import {lernweg} from "./einstieg.mjs?v=20";
+import {lernweg} from "./einstieg.mjs?v=23";
 import {lauf} from "./etagen.mjs?v=14";
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=20";
-import { plaetze, etagenzug } from "./tarnung.mjs?v=20";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=23";
+import { plaetze, etagenzug } from "./tarnung.mjs?v=23";
 import {reise,kostuem} from "./viertel.mjs?v=13";
-import {farbweg} from "./kulisse.mjs?v=13";
+import {farbweg} from "./kulisse.mjs?v=23";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=20";
 import { wechsel } from "./wechsel.mjs";
@@ -24,8 +25,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=20";
-import { grafik } from "./bild.mjs?v=22";
+} from "./runde.mjs?v=23";
+import { grafik } from "./bild.mjs?v=23";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -530,26 +531,40 @@ function auswahl(solo = false) {
   regeln.append(kopf, wahl, art);
 
   const rolle = liste(["Ich suche", "Ich verstecke mich"], 0, "Rolle");
+  let ansicht=0;
+  const etage=knopf("",()=>{
+    ansicht=(ansicht+1)%3;
+    zeigeEtage(welt.selectedIndex);
+  });
+  etage.className="etagenbild";
+  panorama.append(etage);
+  function zeigeEtage(i){
+    const zusatz=ansicht?"-"+ansicht:"";
+    panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+zusatz+".webp?v="+(i===4?20:23)+")");
+    etage.hidden=i===4;
+    etage.textContent=["EG","OG","UG"][ansicht]+" · "+stock(i,ansicht).name+" ›";
+    etage.setAttribute("aria-label","Etagenvorschau wechseln, aktuell "+etage.textContent.slice(0,-2));
+  }
   function vorschau() {
     const i = welt.selectedIndex;
     titel.textContent = welten[i][0];
     nummer.textContent = "WELT " + String(i + 1).padStart(2, "0") + " / " + welten.length + " ▾";
-    panorama.classList.toggle("hafen",i === hafen);
-    panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+".webp?v="+(i===4?20:10)+")");
-    nummer.textContent += i===4 ? " · 3 Etagen" : i===hafen ? " · Außen" : [1,10].includes(i) ? " · Innen" : " · Innen & außen";
-
+    ansicht=0;
+    zeigeEtage(i);
+    nummer.textContent+=" · 3 Etagen";
+    const tour=[1,0,2].map(og=>stock(i,og).name).join(" · ");
     if(solo && !grad.selectedIndex){
       tipp.textContent=rolle.selectedIndex
         ? "Du startest schon getarnt. Stell dich neben ähnliche Dinge und bleib stehen."
         : "Nach 8 Sekunden geht’s los. Folge der türkisen Spur und tippe auf Fangen, sobald die Taste leuchtet.";
-      if(i===4)tipp.textContent+=" Der goldene Lift führt zu den Suiten und in den Keller.";
+      tipp.textContent+=" "+tour+".";
       return;
     }
     const sek = [140, 110, 85][grad.selectedIndex] + radius.selectedIndex * 12;
     tipp.textContent =
       (solo ? vorlauf(11+3*radius.selectedIndex) : 15)+" s verstecken · " +
       sek +
-      (i===4?" s suchen. Der goldene Lift verbindet drei Etagen. Pro Etage gibt es eine Truhe mit 3 Sternen. ":" s suchen. Zwei Treppen verbinden EG und OG. Finde drei Truhen für je 3 Sterne. ") +
+      " s suchen. "+tour+". Eine Truhe pro Etage bringt je 3 Sterne. " +
       (grad.selectedIndex === 2 ? "Fehlgriff bremst, Wärmebild nur kurz. " : "") +
       (wahl.selectedIndex ? "" : "Party · Enten, Torten & Bananen! " + ereignisse[welt.selectedIndex]);
   }
@@ -751,7 +766,7 @@ function menü() {
       "Unten links ziehen zum Laufen, rechts wischen zum Umsehen. Ziehe zwei Finger im oberen Bildbereich auseinander oder zusammen, um die Entfernung zu ändern. Tippe auf die Minikarte, um die Kamera auszurichten. Am Computer läufst du mit WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Lauf die gelben Treppen hoch. Im OG sind die Abgänge türkis markiert. Die runden Schächte im EG verbinden beide Seiten.",
     ),
     ...(s.chaos || modus === "titel" ? [text("Party: Pfeifen legt eine Bananenschale. Verfehlst du beim Fangen dein Ziel, fliegt alle 4 Sekunden eine Torte in Blickrichtung. Sie macht aus einem Versteck kurz eine Ente!")] : []),
-    text("Lauf auf eine Kiste oder einen Koffer zu und tippe kurz davor auf Springen (F). Türen öffnen von allein. Die goldene Tür ist der Lift. Im Hotel erreichst du dort auch den Keller. Unter Objekte kannst du deine Tarnung drehen (R). Wer dem Sucher mit einem Sprung entwischt, sammelt 2 Sterne."),
+    text("Lauf auf eine Kiste oder einen Koffer zu und tippe kurz davor auf Springen (F). Türen öffnen von allein. Die goldene Tür ist der Lift. Im EG kannst du auch ins Untergeschoss fahren. Unter Objekte kannst du deine Tarnung drehen (R). Wer dem Sucher mit einem Sprung entwischt, sammelt 2 Sterne."),
     text("Mit „Spuren“ siehst du 5 Sekunden lang frische Fußabdrücke, auch die von Kopien. Als Versteckter kannst du einmal mit deiner laufenden Kopie tauschen. Beides geht auch mit E."),
     ...(modus === "gruppe" || modus === "duo"
       ? [reihe(knopf("Chat", schreibenFenster), knopf("Gruppe", freunde))]
@@ -1083,7 +1098,7 @@ function lageplan(p) {
     for (let i=0;i<4;i++) {
       g.save();
       g.translate(8*r+4,8*r+4);
-      g.rotate(-Math.PI*i/2+(p.og&&s.welt!==4?Math.PI:0));
+      g.rotate(-Math.PI*i/2);
       g.fillStyle=(s.welt===hafen ? bezirke[i][2] : farbweg(s.welt,i))+"88";
       g.fillRect(-9,-8*r,18,8*(r-2));
       g.restore();
@@ -1162,7 +1177,7 @@ function hud() {
     if(lotse.textContent!==t)lotse.textContent=t;
   }
   if(hilfe){
-    const t=p.og===2?"Am Lift zurück ins EG":hilfe.fangen?"Jetzt fangen!":hilfe.wechsel?(p.og?"Zur Treppe ins EG":"Zur Treppe ins OG"):"Folge der Spur";
+    const t=hilfe.fangen?"Jetzt fangen!":hilfe.wechsel?(p.og?"Zur Treppe ins EG":"Zur Treppe ins OG"):hilfe.lift?(p.og===2?"Lift ↑ EG":"Lift ↓ UG"):"Folge der Spur";
     if(lotse.textContent!==t)lotse.textContent=t;
   }
   lageplan(p);
@@ -1227,9 +1242,7 @@ function hud() {
     const extra = p.aus ? "" : s.pfiffIn>0 && s.pfiffIn<=4 ? "Pfiff in "+Math.ceil(s.pfiffIn)+" s" : p.spur ? "Spuren " + Math.ceil(p.spur) + " s"
       : p.scan ? "Wärmebild " + Math.ceil(p.scan) + " s"
       : gefahr ? "♥ Sucher nah" : p.fenster ? p.kette + "/3 · " + Math.ceil(p.fenster) + " s" : "";
-    const sektor=p.og?bezirk(-p.x,-p.z):bezirk(p.x,p.z);
-    const ort = !extra && !p.aus ? " · "+ (s.welt===4?zimmer(p):Math.hypot(p.x,p.z)<2.2 ? "Mitte" :
-      s.welt===hafen ? bezirke[sektor][1] : reise[s.welt].orte[sektor]) : "";
+    const ort=!extra&&!p.aus?" · "+raum(s.welt,p):"";
     const wert = (lauf(p.x,p.z)?"Treppe · ":etage[p.og]+" · ")+"★ " + p.punkte + "   ·   " + offen + " übrig" + (extra ? "   ·   " + extra : ort);
     if ($("stand").textContent !== wert) $("stand").textContent = wert;
   }
@@ -1262,7 +1275,7 @@ function hud() {
         if (e.a === "wechsel") bonus(bild.masken.get(p.form)?.name || "Getarnt", "wechsel");
         if (e.a === "quak") bonus(sucht && p.enten === 3 ? "Entenkönig! +1 ★" : "QUAAK!", "ente");
         if (e.a === "pfiff" && s.chaos) info("Banane liegt! Jetzt schnell weg.",1350);
-        if(e.a==="lift"||e.a==="keller")info("Lift · "+["Erdgeschoss","Obergeschoss","Keller"][e.og],1200);
+        if(e.a==="lift"||e.a==="keller")info(etage[e.og]+" · "+stock(s.welt,e.og).name,1650);
         if(e.a==="flucht")bonus("Entwischt! +2 ★","serie");
         if (e.a === "schatz") bonus("Schatz gefunden! +3 ★", "serie");
         if (e.a === "gold") bonus("+" + e.wert + " ★", e.a);
@@ -1337,7 +1350,7 @@ function hud() {
       add("sprung","Springen");
       if(lift){
         add("lift",["Lift ↑ OG","Lift ↓ EG","Lift ↑ EG"][p.og],true);
-        if(!p.og && feld.keller)add("keller","↓ Keller");
+        if(!p.og && feld.keller)add("keller","Lift ↓ UG");
       }
       if (tor) add("tunnel", "Schacht");
     }
@@ -1350,6 +1363,8 @@ function hud() {
     if(b.dataset.a==="sprung")b.classList.toggle("bereit",!p.cd.sprung && !!absprung(ebene(feld,p),p));
     if(b.dataset.a==="fang")b.classList.toggle("bereit",!!hilfe?.fangen && !p.cd.fang);
     const cd = Math.ceil((["keller","lift"].includes(b.dataset.a)?p.cd.keller||p.cd.lift:p.cd[b.dataset.a]) || 0);
+    if(b.dataset.a==="keller"||b.dataset.a==="lift")
+      b.classList.toggle("bereit",!!hilfe?.lift && !cd && b.dataset.a===(p.og?"lift":"keller"));
     b.disabled = cd > 0 || p.schreck > 0 || (!!p.ente && ["wechsel","tausch","geist"].includes(b.dataset.a));
     if (b.dataset.a === "fang" && s.chaos) b.dataset.t = p.cd.torte ? "Fangen" : "Fangen 🍰";
     const t = b.dataset.t + (cd ? " " + cd : b.dataset.a === "tausch" && kopie ? " " + Math.ceil(kopie.t) : "");

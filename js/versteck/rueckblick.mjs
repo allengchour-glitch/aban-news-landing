@@ -1,9 +1,10 @@
-import {ebene,etage,zimmer,bereiche} from "./hotel.mjs?v=20";
+import {stock,raum} from "./stockwerke.mjs?v=23";
+import {ebene,etage} from "./hotel.mjs?v=20";
 // Lokale Momentaufnahmen, nur im Ergebnis zugänglich. Keine Chat- oder Profildaten.
 import { reise } from "./viertel.mjs?v=10";
-import { farbweg } from "./kulisse.mjs?v=10";
+import { farbweg } from "./kulisse.mjs?v=23";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
-import { karte, dinge, hafen, garten } from "./runde.mjs?v=20";
+import { karte, dinge, hafen, garten } from "./runde.mjs?v=23";
 let bilder=[], runde;
 export function aufzeichnen(s){
   const key=[s.nr,s.planNr,s.welt].join("/");
@@ -43,7 +44,7 @@ export function rueckblick(s,masken){
       g.fillStyle="#0a2637";g.fillRect(0,0,w,w);
       for(let i=0;i<4;i++){
         g.save();g.translate(w/2,w/2);g.rotate(-i*Math.PI/2);
-        const zone=s.welt===4?[i,bereiche[og][i],zonen[i][2]]:zonen[(i+2*og)%4];
+        const zone=[i,stock(s.welt,og).orte[i],zonen[i][2]];
         g.fillStyle=zone[2]+"1d";
         g.beginPath();g.moveTo(0,0);g.lineTo(w/2,-w/2);g.lineTo(-w/2,-w/2);g.fill();
         g.fillStyle=zone[2];g.font="bold 20px system-ui";g.textAlign="center";
@@ -94,7 +95,7 @@ export function rueckblick(s,masken){
         c.fill();c.lineWidth=p.id===id?4:2;c.strokeStyle=p.id===id?"white":"#071823";c.stroke();
       }
       const art=alt?.aus?"Gefangen":id===s.sucher?"Sucher":masken.get(alt?.form)?.name||dinge[alt?.form]||"–";
-      const ort=alt ? " · "+(s.welt===4?zimmer(alt):Math.hypot(alt.x,alt.z)<2.2?"Mitte":zonen[og?bezirk(-alt.x,-alt.z):bezirk(alt.x,alt.z)][1]):"";
+      const ort=alt?" · "+raum(s.welt,alt):"";
       zeit.textContent=Math.round(bild.zeit)+" s · "+etage[og]+" · "+art+ort;
     }
     karteBild.onclick=e=>{
