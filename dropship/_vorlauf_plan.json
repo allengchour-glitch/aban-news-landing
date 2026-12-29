@@ -700,6 +700,16 @@
    "termin_utc": "2027-01-04T20:15:00Z",
    "versuche": 1
   },
+  "karussell-20270105T2015": {
+   "basis_utc": "2027-01-05T20:15:00Z",
+   "format": "karussell",
+   "letzter_versuch": "2026-12-29T20:16:14Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-29T20:16:14Z",
+   "status": "reserviert",
+   "termin_utc": "2027-01-05T20:15:00Z",
+   "versuche": 1
+  },
   "pin-20261019T1240": {
    "basis_utc": "2026-10-19T12:40:00Z",
    "format": "pin",
@@ -5405,6 +5415,25 @@
    "termin_utc": "2027-01-05T12:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270105T1905": {
+   "basis_utc": "2027-01-05T19:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "armelloses-kleid-mit-schnurung-und-hoher-taill-623800",
+   "handles": [
+    "armelloses-kleid-mit-schnurung-und-hoher-taill",
+    "armelloses-kleid-mit-schnurung-und-hoher-taill-623800",
+    "pid:16809501524359"
+   ],
+   "letzter_versuch": "2026-12-29T20:15:56Z",
+   "mc_ids": [
+    492819600
+   ],
+   "reserviert_um": "2026-12-29T20:15:56Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-05T19:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -6401,6 +6430,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-29T18:43:31Z",
+ "stand": "2026-12-29T20:16:14Z",
  "version": 1
 }
