@@ -1055,3 +1055,4 @@
 2026-12-29T09:04:24.741Z	luxe-epic-spielerisch.wav	4.37	allgemein	cjreel-CJYD187611401AZ	stimme:nein	anteil		ab:B
 2026-12-29T09:07:09.545Z	mixkit-majestic-475.mp3	14	kueche	cjreel-CJJJCFCF01196-Pink	stimme:nein	anteil		ab:A
 2026-12-29T12:36:47.523Z	luxe-adventure-uplift.wav	33.28	allgemein	cjreel-CJNSSYCS00008-black	stimme:nein	anteil		ab:A
+2026-12-29T12:40:10.435Z	luxe-epic-warm.wav	49.67	kueche	cjreel-CJCF147582801AZ	stimme:nein	anteil		ab:A
