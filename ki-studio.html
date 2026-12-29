@@ -410,6 +410,20 @@
 </footer>
 
 <script src="/js/pay-config.js"></script>
+<script>
+  // Pro-Kauf-Buttons auf die echten Produkt-Checkouts aus pay-config.js verdrahten
+  // (Muster wie Premium auf der Startseite; Fallback bei leerer URL: ehrlich «Start in Kürze»)
+  (function(){
+    var PAY=(window.ABAN_PAY||{});
+    function wire(id,url){
+      var b=document.getElementById(id); if(!b) return;
+      if(url){ b.href=url; b.target='_blank'; b.rel='noopener'; }
+      else { b.removeAttribute('href'); b.textContent='Start in Kürze'; b.setAttribute('aria-disabled','true'); }
+    }
+    wire('proBuyMonthly2',PAY.PRO_MONTHLY_URL);
+    wire('proBuyYearly',PAY.PRO_YEARLY_URL);
+  })();
+</script>
 <script defer src="/js/ki-studio.js"></script>
 <script defer src="/js/announce.js"></script>
 <script defer src="/js/aff-track.js"></script>
