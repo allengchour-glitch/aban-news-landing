@@ -97,7 +97,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=10cc191adb1a',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=980efc790ea3',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -246,7 +246,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  }catch{}
  window.abSpiel=Object.assign(Object.create(duo),{
   startton,
-  haupt,alt,filme:()=>import('../v21/filme.js?v=4e94e5d28dc8'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=d7540df3e7b4':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=b6abfffabbf5'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=0f777564dfa7':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
@@ -272,7 +272,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=10cc191adb1a',import.meta.url)
+ script.src=new URL('./welt.js?v=980efc790ea3',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
