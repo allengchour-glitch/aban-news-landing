@@ -1,3 +1,4 @@
+import {modell as ausstellungsstueck,auslagen} from "./schaufenster.mjs?v=17";
 import {lauf,stufe as treppenstand,hoehe as geschosshoehe,gleich} from "./etagen.mjs?v=14";
 import {fundstueck} from "./fundstuecke.mjs?v=13";
 import {reise,architektur,kostuem} from "./viertel.mjs?v=13";
@@ -7,7 +8,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
 import { pflaster } from "./landschaft.mjs?v=14";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=15";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=17";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -646,7 +647,7 @@ function insel(n, platz, haus, menue, radius, plan) {
     [, , rand, grund, akzent] = welten[n],
     stil = haus?.stil ?? 0;
   const teppich = [0x148779, 0xca4c75, 0x498de1][stil];
-  if(frei)treppenBauen(g,n);
+  if(frei){treppenBauen(g,n);auslagen(g,n,a,werkzeug,schild);}
   else box(g, rand, 0, -0.69, 0, 2 * a + 1.2, 1.272, 2 * a + 1.2);
   for (let x = -a; x <= a; x++)
     for (let z = -a; z <= a; z++) {
@@ -684,7 +685,7 @@ function insel(n, platz, haus, menue, radius, plan) {
       o.position.set(x, 0, z);
       g.add(o);
     } else if(typ<=-26) {
-      const {modell,name}=fundstueck(n,-26-typ,werkzeug);
+      const {modell,name}=typ===-31?ausstellungsstueck(n,werkzeug):fundstueck(n,-26-typ,werkzeug);
       modell.position.set(x,0,z);
       g.add(modell);
       const nummer=kostuem({x,z,typ});
@@ -1184,6 +1185,28 @@ export function grafik(canvas) {
     konfetti.setColorAt(i, new T.Color([0xffc431, 0xff6265, 0x4cfbdc, 0xffffff, 0xfd8fcd][i % 5]));
   muenzen.frustumCulled = konfetti.frustumCulled = false;
   sz.add(muenzen, konfetti);
+  const hilfe=new T.InstancedMesh(new T.CylinderGeometry(.10,.12,.028,8),
+    new T.MeshBasicMaterial({color:0x59ffe0}),36);
+  hilfe.frustumCulled=false;
+  hilfe.count=0;
+  sz.add(hilfe);
+  function zeichneSpur(p,weg){
+    hilfe.count=0;
+    if(!weg?.length)return;
+    let x=p.x,z=p.z;
+    for(const q of weg){
+      const dx=q.x-x,dz=q.z-z;
+      const anzahl=Math.ceil(Math.hypot(dx,dz)*2);
+      for(let i=1;i<=anzahl && hilfe.count<36;i++){
+        const a=x+dx*i/anzahl,b=z+dz*i/anzahl;
+        if(Math.hypot(p.x-a,p.z-b)<.65)continue;
+        const h=lauf(a,b)?geschosshoehe*(treppenstand({x:a,z:b})-p.og)+.19:.07;
+        hilfe.setMatrixAt(hilfe.count++,tmp.matrix.makeTranslation(a,h,b));
+      }
+      x=q.x;z=q.z;
+    }
+    hilfe.instanceMatrix.needsUpdate=true;
+  }
   const tmp = new T.Object3D(), extras = baueEffekte(sz);
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)");
   function partikel(s, t, ich, sichtbar) {
@@ -1221,7 +1244,7 @@ export function grafik(canvas) {
   }
   let sperren, hoehe = 0, meer, himmel, vorlauf=0;
   const strahl = new T.Raycaster();
-  function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43) {
+  function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43,abstand3D=1,leitweg) {
     const dt = Math.min(.1, Math.max(.001, t - letzte));
     langsam = dt > .032 ? langsam + 1 : Math.max(0, langsam - 1);
     schnell = dt < .021 ? schnell + 1 : 0;
@@ -1310,7 +1333,7 @@ export function grafik(canvas) {
       const winkel=neigung+naehe*Math.max(0,.4+.56*Math.max(0,d*z)-neigung,.82-neigung);
       hoehe+=(winkel-hoehe)*(ruhig.matches || dt===0 ? 1 : 1-Math.exp(-dt*16));
       vorlauf+=((folgt.boost && !ruhig.matches ? .54 : 0)-vorlauf)*(1-Math.exp(-dt*5));
-      const abstand=(cam.aspect<1 ? 7.45 : 6.55)+vorlauf;
+      const abstand=(cam.aspect<1 ? 7.45 : 6.55)*abstand3D+vorlauf;
       const neig=Math.max(hoehe,winkel);
       const l=abstand*Math.cos(neig);
       cam.position.set(focus.x+x*l, .85+Math.sin(neig)*abstand, focus.z+z*l);
@@ -1489,6 +1512,7 @@ export function grafik(canvas) {
       }
     partikel(s, t, folgt, sichtbar);
     extras(s, ich, folgt, t, menue);
+    zeichneSpur(ich,leitweg);
     r.render(sz, cam);
   }
   zeichnen.vorschau = () => vorschau(r,zeichnen.masken);

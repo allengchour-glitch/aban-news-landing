@@ -1,6 +1,7 @@
+import {lernweg} from "./einstieg.mjs?v=17";
 import {lauf} from "./etagen.mjs?v=14";
-import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=15";
-import { plaetze, etagenzug } from "./tarnung.mjs?v=15";
+import { aufzeichnen, rueckblick } from "./rueckblick.mjs?v=17";
+import { plaetze, etagenzug } from "./tarnung.mjs?v=17";
 import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=13";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
@@ -21,8 +22,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=15";
-import { grafik } from "./bild.mjs?v=15";
+} from "./runde.mjs?v=17";
+import { grafik } from "./bild.mjs?v=17";
 import { netz, zufall } from "./netz.mjs";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -116,7 +117,8 @@ function fenster(t, ...teile) {
 function ruhe() {
   finger=null;
   kameraFinger=false;
-  drehen=null;
+  drehen=zweiter=ursprung=null;
+  $("pad").style.transform="";
   joystick = [0, 0];
   tasten.clear();
   $("pad").firstChild.style.transform = "";
@@ -488,10 +490,10 @@ function auswahl(solo = false) {
     "Schauplatz",
   );
   const art = liste(["Eine Runde", "Turnier · 3 Runden", "Liga · 5 Runden"], 0, "Spiellänge");
-  const grad = liste(["Locker", "Knifflig", "Profi"], look.grad ?? 1, "Schwierigkeit");
-  const radius = liste(["Groß · 23 × 23", "XL · 29 × 29", "Riesig · 35 × 35"], look.groesse ?? 1, "Größe");
-  const wahl = liste(["Party · Enten, Torten & Bananen", "Klassisch"], 0, "Regeln");
-  const zahl = liste(["2 Gegner", "4 Gegner", "7 Gegner", "11 Gegner"], 1, "Computergegner");
+  const grad = liste(["Locker", "Knifflig", "Profi"], look.grad ?? 0, "Schwierigkeit");
+  const radius = liste(["Groß · 23 × 23", "XL · 29 × 29", "Riesig · 35 × 35"], look.groesse ?? 0, "Größe");
+  const wahl = liste(["Party · Enten, Torten & Bananen", "Klassisch"], look.party===false || (look.party==null && !grad.selectedIndex) ? 1 : 0, "Regeln");
+  const zahl = liste(["2 Gegner", "4 Gegner", "7 Gegner", "11 Gegner"], grad.selectedIndex?1:0, "Computergegner");
   const tipp = text("");
   const panorama = document.createElement("div"),
     titel = document.createElement("strong"),
@@ -512,6 +514,7 @@ function auswahl(solo = false) {
   kopf.textContent = "Rundenzahl und Spielmodus";
   regeln.append(kopf, wahl, art);
 
+  const rolle = liste(["Ich suche", "Ich verstecke mich"], 0, "Rolle");
   function vorschau() {
     const i = welt.selectedIndex;
     titel.textContent = welten[i][0];
@@ -520,6 +523,12 @@ function auswahl(solo = false) {
     panorama.style.setProperty("--ort","url(/js/versteck/orte/ort"+i+".webp?v=10)");
     nummer.textContent += i===hafen ? " · Außen" : [1,4,10].includes(i) ? " · Innen" : " · Innen & außen";
 
+    if(solo && !grad.selectedIndex){
+      tipp.textContent=rolle.selectedIndex
+        ? "Du startest schon getarnt. Stell dich neben ähnliche Dinge und bleib stehen."
+        : "Nach 8 Sekunden geht’s los. Folge der türkisen Spur und tippe auf Fangen, sobald die Taste leuchtet.";
+      return;
+    }
     const sek = [140, 110, 85][grad.selectedIndex] + radius.selectedIndex * 12;
     tipp.textContent =
       (solo ? vorlauf(11+3*radius.selectedIndex) : 15)+" s verstecken · " +
@@ -528,9 +537,8 @@ function auswahl(solo = false) {
       (grad.selectedIndex === 2 ? "Fehlgriff bremst, Wärmebild nur kurz. " : "") +
       (wahl.selectedIndex ? "" : "Party · Enten, Torten & Bananen! " + ereignisse[welt.selectedIndex]);
   }
-  for (const f of [grad, radius, wahl, welt]) f.onchange = vorschau;
+  for (const f of [grad, radius, wahl, welt,rolle]) f.onchange = vorschau;
   vorschau();
-  const rolle = liste(["Ich suche", "Ich verstecke mich"], 0, "Rolle");
   fenster(
     "Neue Runde",
     panorama,
@@ -566,7 +574,7 @@ function auswahl(solo = false) {
           );
           return;
         }
-        s.chaos = wahl.selectedIndex === 0;
+        s.chaos = look.party = wahl.selectedIndex === 0;
         s.level = look.grad = grad.selectedIndex;
         look.welt = welt.selectedIndex;
         look.groesse = radius.selectedIndex;
@@ -582,12 +590,14 @@ function runde(n, max, weiter) {
   dialog.close();
   ruhe();
   start(s, n, max, weiter, modus==="solo",1+Math.floor(Math.random()*1e9));
+  if(modus==="solo" && s.level===0 && s.sucher===id)s.zeit=s.vorlauf=8;
   ort(n);
   ziele=modus==="solo" ? [feld,feld.oben].map(f=>plaetze({
     frei:f.route.frei,teile:f.teile.map(o=>o.typ<=-20?{...o,typ:kostuem(o)}:o)
   })) : null;
   aktionZeit=0;
   fase = "";
+  hilfe=null;
   musik.currentTime = 0;
   musizieren();
   stand = 0;
@@ -722,7 +732,7 @@ function menü() {
       "Sammle 3 Münzen mit höchstens 5 Sekunden Abstand für 2 Extrapunkte. Auch ein Tanz nahe am Sucher bringt Punkte.",
     ),
     text(
-      "Links laufen, rechts wischen zum Umsehen. Tippe auf die Minikarte, um die Kamera auszurichten. Am Computer läufst du mit WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Lauf die gelben Treppen hoch. Im OG sind die Abgänge türkis markiert. Die runden Schächte im EG verbinden beide Seiten.",
+      "Unten links ziehen zum Laufen, rechts wischen zum Umsehen. Ziehe zwei Finger im oberen Bildbereich auseinander oder zusammen, um die Entfernung zu ändern. Tippe auf die Minikarte, um die Kamera auszurichten. Am Computer läufst du mit WASD. Der Sucher muss dicht an ein Versteck heran und „Fangen“ drücken. Lauf die gelben Treppen hoch. Im OG sind die Abgänge türkis markiert. Die runden Schächte im EG verbinden beide Seiten.",
     ),
     ...(s.chaos || modus === "titel" ? [text("Party: Pfeifen legt eine Bananenschale. Verfehlst du beim Fangen dein Ziel, fliegt alle 4 Sekunden eine Torte in Blickrichtung. Sie macht aus einem Versteck kurz eine Ente!")] : []),
     text("Mit „Spuren“ siehst du 5 Sekunden lang frische Fußabdrücke, auch die von Kopien. Als Versteckter kannst du einmal mit deiner laufenden Kopie tauschen. Beides geht auch mit E."),
@@ -758,7 +768,13 @@ const ansichten = ["Normal", "Weit", "Nah", "3D"];
 const gespeichert = lesen("insel3d.sicht");
 let sicht = [0,1,2,3].includes(gespeichert) ? gespeichert : 0;
 let blick=0, neigung=.68, drehen, rundenKey, zielBlick=0, zielNeigung=.68;
+let zweiter,ursprung,abstand3D=1,zielAbstand=1;
+function zoomen(faktor){
+  if(sicht!==3){sicht=3;blick=zielBlick=0;kameraText();}
+  zielAbstand=Math.max(.74,Math.min(1.46,zielAbstand*faktor));
+}
 function ausrichten(){
+  zielAbstand=1;
   const p=ichJetzt();
   // Vom Rand entlang des freien Quergangs ins Spielfeld schauen.
   zielBlick=!p || s.phase==="platz" ? 0 : Math.abs(p.x)>=3
@@ -773,7 +789,8 @@ function kameraBewegen(dt){
     zielBlick-=joystick[0]*Math.min(.06,dt)*2.45;
     zielNeigung=Math.max(.38,Math.min(1.12,zielNeigung-joystick[1]*Math.min(.06,dt)));
   }
-  const k=1-Math.exp(-dt*32);
+  const k=1-Math.exp(-Math.max(0,dt)*32);
+  abstand3D+=(zielAbstand-abstand3D)*k;
   blick+=(zielBlick-blick)*k;
   neigung+=(zielNeigung-neigung)*k;
 }
@@ -817,12 +834,35 @@ function objekte() {
   fenster("Objekt wählen",text("Oder tippe im Spiel direkt auf einen Gegenstand."),liste);
 }
 addEventListener("pointerdown", e=>{
-  if (dialog.open || modus==="titel" || drehen || mix.aktiv ||
+  if (dialog.open || modus==="titel" || mix.aktiv ||
       e.target.closest("button,footer,header,dialog,#kompass") || e.button!==0) return;
+  if(e.pointerType==="touch" && finger==null && e.clientX<innerWidth*.43 &&
+      e.clientY>innerHeight*.49 && pad.style.visibility!=="hidden"){
+    const b=pad.getBoundingClientRect();
+    ursprung={x:e.clientX,y:e.clientY,gezogen:false};
+    pad.style.transform="translate("+(e.clientX-b.left-b.width/2)+"px,"+(e.clientY-b.top-b.height/2)+"px)";
+    startLenken(e);
+    return;
+  }
+  if(zweiter)return;
   e.target.setPointerCapture(e.pointerId);
+  if(drehen){
+    drehen.gezogen=true;
+    zweiter={id:e.pointerId,x:e.clientX,y:e.clientY};
+    return;
+  }
   drehen={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,gezogen:false};
 });
 addEventListener("pointermove", e=>{
+  if(zweiter && drehen){
+    const punkt=e.pointerId===zweiter.id?zweiter:e.pointerId===drehen.id?drehen:null;
+    if(!punkt)return;
+    const distanz=()=>Math.max(28,Math.hypot(zweiter.x-drehen.x,zweiter.y-drehen.y));
+    const alt=distanz();
+    punkt.x=e.clientX;punkt.y=e.clientY;
+    zoomen(alt/distanz());
+    return;
+  }
   if (drehen?.id!==e.pointerId) return;
   if(!drehen.gezogen && Math.hypot(e.clientX-drehen.startX,e.clientY-drehen.startY)>7){
     drehen.gezogen=true;
@@ -840,11 +880,21 @@ addEventListener("pointermove", e=>{
   drehen.y=e.clientY;
 
 });
+$("welt").addEventListener("wheel",e=>{
+  if(dialog.open||modus==="titel"||mix.aktiv||e.ctrlKey)return;
+  e.preventDefault();
+  zoomen(Math.exp(e.deltaY*.0012));
+},{passive:false});
 function loslassen(e) {
+  if(zweiter?.id===e.pointerId){zweiter=null;return;}
+  if(drehen?.id===e.pointerId && zweiter){drehen={...zweiter,gezogen:true};zweiter=null;return;}
   if (drehen?.id!==e.pointerId) return;
   const tipp=!drehen.gezogen && Math.hypot(e.clientX-drehen.startX,e.clientY-drehen.startY)<=8;
   drehen=null;
   if (e.type!=="pointerup" || !tipp || dialog.open || !darfKopieren()) return;
+  objektTipp(e);
+}
+function objektTipp(e){
   const form=bild.treffer(e.clientX,e.clientY);
   if (form!==undefined) verwandeln(form);
   else info("Tippe auf ein Objekt oder öffne „Objekte“",1100);
@@ -891,16 +941,21 @@ function lenkungSenden(stopp=false){
 function lenken(e) {
   if (e.pointerId !== finger) return;
   const b = pad.getBoundingClientRect(),
-    x = e.clientX - b.left - b.width / 2,
-    z = e.clientY - b.top - b.height / 2,
+    x = e.clientX - (ursprung?.x ?? b.left+b.width/2),
+    z = e.clientY - (ursprung?.y ?? b.top+b.height/2),
     l = Math.hypot(x,z),
     tempo = Math.min(1, Math.max(0,(l/b.width-.035)/.23));
+  if(ursprung&&!ursprung.gezogen){
+    if(l<7)return;
+    ursprung.gezogen=true;
+  }
   joystick = l ? [tempo*x/l,tempo*z/l] : [0,0];
   lenkungSenden(!tempo);
   pad.firstChild.style.transform =
     "translate(" + joystick[0] * b.width * 0.27 + "px," + joystick[1] * b.width * 0.27 + "px)";
 }
-pad.onpointerdown = (e) => {
+pad.onpointerdown=startLenken;
+function startLenken(e){
   if (finger!=null || e.button!==0) return;
   kameraFinger=s.sucher===id && s.phase==="verstecken";
   if(kameraFinger && sicht!==3){sicht=3;blick=zielBlick=0;kameraText();}
@@ -908,15 +963,21 @@ pad.onpointerdown = (e) => {
   pad.setPointerCapture(finger);
   lenken(e);
 };
-pad.onpointermove = lenken;
-pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = (e) => {
+addEventListener("pointermove",lenken);
+for(const art of ["pointerup","pointercancel","lostpointercapture"])addEventListener(art,endeLenken);
+function endeLenken(e){
+  if(e.type==="lostpointercapture" && e.target!==pad)return;
   if (e.pointerId === finger) {
+    const tipp=ursprung && !ursprung.gezogen && e.type==="pointerup";
+    ursprung=null;
+    pad.style.transform="";
     finger = null;
     kameraFinger=false;
     joystick = [0,0];
     pad.firstChild.style.transform = "";
     steuer.set(id,richtung());
     lenkungSenden(true);
+    if(tipp && darfKopieren())objektTipp(e);
   }
 };
 addEventListener("keydown", (e) => {
@@ -1023,12 +1084,18 @@ function lageplan(p) {
       g.fill();
     }
   }
-  // Ausschließlich Gelände und die eigene Position zeichnen.
+  // Im Solotraining zusätzlich den Weg zum nächsten Ziel zeigen.
   pinsel.save();
   pinsel.clearRect(0,0,200,200);
   pinsel.translate(100,100);
   pinsel.rotate(sicht===3 ? blick : 0);
   pinsel.drawImage(plan,-plan.width/2-p.x*8,-plan.height/2-p.z*8);
+  if(hilfe?.weg.length){
+    pinsel.beginPath();
+    pinsel.moveTo(0,0);
+    for(const q of hilfe.weg)pinsel.lineTo((q.x-p.x)*8,(q.z-p.z)*8);
+    pinsel.strokeStyle="#58ffe0";pinsel.lineWidth=6;pinsel.stroke();
+  }
   if (sicht===3) pinsel.rotate(-blick);
   else pinsel.rotate(Math.PI-p.w);
   pinsel.beginPath();
@@ -1049,10 +1116,24 @@ function lageplan(p) {
   pinsel.font="bold 30px system-ui";pinsel.textAlign="center";
   pinsel.fillText(p.og?"OG":"EG",100,185);
 }
+let hilfe;
 function hud() {
   const p = ichJetzt(),
     sucht = s.sucher === id,
     platzModus = s.phase === "platz";
+  const ueben=modus==="solo" && s.level===0 && p && !p.aus;
+  hilfe=ueben && sucht && s.phase==="jagd" ? lernweg(s,feld,p) : null;
+  const lotse=$("lotse");
+  const tarnhilfe=ueben && !sucht && s.phase==="verstecken";
+  lotse.hidden=!hilfe && !tarnhilfe;
+  if(tarnhilfe){
+    const t=Math.hypot(p.vx,p.vz)>.12?"Stehen bleiben zum Tarnen":"Wechseln? Objekt antippen";
+    if(lotse.textContent!==t)lotse.textContent=t;
+  }
+  if(hilfe){
+    const t=hilfe.fangen?"Jetzt fangen!":hilfe.wechsel?(p.og?"Zur Treppe ins EG":"Zur Treppe ins OG"):"Folge der Spur";
+    if(lotse.textContent!==t)lotse.textContent=t;
+  }
   lageplan(p);
   if (modus === "titel") {
     $("status").textContent = "";
@@ -1080,9 +1161,11 @@ function hud() {
           (sucht ? s.chaos ? "Tippe 3 Enten für +1 Punkt!" : "Präge dir die Gegenstände ein." : s.chaos ? "Pfeifen legt eine Bananenfalle!" : "Finde ein Versteck und bleib stehen."),
         4200,
       );
-    if (s.phase === "verstecken" && !sucht) info("Links laufen · Rechts umsehen · Objekt zum Tarnen antippen",3900);
+    if(ueben && s.phase==="verstecken" && !sucht) info("Du bist schon getarnt. Such dir ein passendes Versteck.",4400);
+    else if (s.phase === "verstecken" && !sucht) info("Links laufen · Rechts umsehen · Objekt zum Tarnen antippen",3900);
     else if (s.phase === "verstecken") info("Jetzt umsehen · Laufen nach dem Countdown",3500);
-    if (s.phase === "jagd" && !p.aus)
+    if(ueben && sucht && s.phase==="jagd")info("Folge der türkisen Spur am Boden",2300);
+    else if (s.phase === "jagd" && !p.aus)
       info(sucht ? s.chaos ? "Fangen wirft bei Fehlschuss eine Torte!" : "Folge den Spuren und tippe aus der Nähe auf Fangen!" : "Der Sucher ist unterwegs! Achte auf den Herzschlag.");
   }
   const jagd = s.phase === "jagd";
@@ -1179,7 +1262,8 @@ function hud() {
         " s";
   if ($("status").textContent !== label) $("status").textContent = label;
   const kopie = kopieDa();
-  const sign = [s.phase, p.aus, sucht, tor, host, da.length, !!s.haus, !!kopie].join();
+  const einfach=ueben && !s.chaos;
+  const sign = [einfach,s.phase, p.aus, sucht, tor, host, da.length, !!s.haus, !!kopie].join();
   if (sign !== alt) {
     alt = sign;
     const liste = [];
@@ -1201,16 +1285,20 @@ function hud() {
     } else if (!p.aus && !wartet) {
       if (sucht) {
         add("fang", "Fangen", true);
-        add("scan", "Wärmebild");
-        add("spur", "Spuren");
+        if(!einfach){
+          add("scan", "Wärmebild");
+          add("spur", "Spuren");
+        }
         add("sprint", "Sprint");
       } else {
         add("wechsel", "Objekte", true);
-        if (kopie) add("tausch","Tauschen",true);
-        else add("kopie", "Kopie");
-        add("pfiff",s.chaos ? "🍌 Pfeifen" : "Pfeifen");
-        add("geist", "Tarnen");
-        add("tanz", "Tanz");
+        if(!einfach){
+          if (kopie) add("tausch","Tauschen",true);
+          else add("kopie", "Kopie");
+          add("pfiff",s.chaos ? "🍌 Pfeifen" : "Pfeifen");
+          add("tanz", "Tanz");
+        }
+        add("geist", einfach?"Unsichtbar":"Tarnen");
       }
       if (tor) add("tunnel", "Schacht");
     }
@@ -1220,6 +1308,7 @@ function hud() {
     pad.setAttribute("aria-label",wartet?"Kamera drehen":"Laufen");
   }
   for (const b of $("aktionen").querySelectorAll("[data-a]")) {
+    if(b.dataset.a==="fang")b.classList.toggle("bereit",!!hilfe?.fangen && !p.cd.fang);
     const cd = Math.ceil(p.cd[b.dataset.a] || 0);
     b.disabled = cd > 0 || p.schreck > 0 || (!!p.ente && ["wechsel","tausch","geist"].includes(b.dataset.a));
     if (b.dataset.a === "fang" && s.chaos) b.dataset.t = p.cd.torte ? "Fangen" : "Fangen 🍰";
@@ -1273,7 +1362,7 @@ function frame(t) {
     }
   }
   for (const el of namen.values()) el.hidden = true;
-  bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht, blick, neigung);
+  bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht, blick, neigung,abstand3D,modus==="solo" && s.phase==="jagd" && s.level===0 && s.sucher===id ? hilfe?.weg : null);
   if (t - pause > 80) {
     aufzeichnen(s);
     hud();

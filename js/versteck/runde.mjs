@@ -306,6 +306,40 @@ export function karte(n, a = randfeld, platz=false, planNr=0) {
     if(!ersatz)continue;
     behalten.set(ersatz.typ,behalten.get(ersatz.typ)-1);
     ersatz.typ=typ;
+    behalten.set(typ,1);
+  }
+  // Wo zwei Gassen nur ein doppeltes Möbelstück trennt, eine
+  // Fluchtroute öffnen. Kleine Verstecke neben der Route behalten.
+  if(!platz){
+    const nachbarn=[1,-1,2*a+1,-2*a-1];
+    const ausgaenge=k=>nachbarn.filter(d=>!block.has(k+d)).length;
+    let budget=Math.round(a*.72);
+    for(let i=teile.length-1;i>=0 && budget;i--){
+      const {x,z,typ}=teile[i];
+      if((typ<0 && typ>-20) || behalten.get(typ)<3 || empfang(x,z))continue;
+      const k=key(x,z);
+      const verbindet=[1,2*a+1].some(d=>!block.has(k-d)&&!block.has(k+d) &&
+        (ausgaenge(k-d)===1||ausgaenge(k+d)===1));
+      if(!verbindet)continue;
+      block.delete(k);
+      teile.splice(i,1);
+      behalten.set(typ,behalten.get(typ)-1);
+      budget--;
+    }
+  }
+  // Zwei Ausstellungsstücke mit Platz zum Dazustellen. Die Wege
+  // bleiben unverändert, auch bei unterschiedlichen Rundennummern.
+  if(!platz){
+    for(const d of [-1,1]){
+      const kandidaten=teile.filter(t=>(t.typ>0||t.typ<=-20) && behalten.get(t.typ)>1 &&
+        !empfang(t.x,t.z) && !treppenhaus(t.x,t.z) &&
+        [1,-1,2*a+1,-2*a-1].some(i=>!block.has(key(t.x,t.z)+i)));
+      const preis=t=>Math.hypot(t.x-d*(a-4),t.z+a-2);
+      const o=kandidaten.sort((a,b)=>preis(a)-preis(b))[0];
+      if(!o)break;
+      behalten.set(o.typ,behalten.get(o.typ)-1);
+      o.typ=-31;
+    }
   }
   // Kreis gegen die nächste Kante jeder benachbarten Zelle. Die Hand
   // hat beim Laufen noch Platz, auch in einer ein Feld breiten Gasse.
@@ -600,20 +634,25 @@ function bewegen(feld,p,dx,dz,hilfe=false) {
   for(let i=0;i<schritte;i++){
     if(basis.oben&&lauf(p.x,p.z))p.og=Number(Math.abs(p.z)>=3.5);
     if(feld.frei(p.x+dx,p.z+dz)){ p.x+=dx; p.z+=dz; continue; }
-    // Bei fast geradem Anlauf in eine schmale Gasse zur offenen Spur führen.
-    if(hilfe){
-      const x=Math.round(p.x), z=Math.round(p.z);
-      const schritt=Math.max(Math.abs(dx),Math.abs(dz));
-      const mitte=d=>Math.sign(d)*Math.min(Math.abs(d),schritt*1.22);
-      if(Math.abs(dx)>2*Math.abs(dz) && Math.abs(p.z-z)<.5 &&
-          feld.frei(p.x+dx,z) && feld.frei(p.x,p.z+mitte(z-p.z))){
-        p.z+=mitte(z-p.z);
-        continue;
-      }
-      if(Math.abs(dz)>2*Math.abs(dx) && Math.abs(p.x-x)<.5 &&
-          feld.frei(x,p.z+dz) && feld.frei(p.x+mitte(x-p.x),p.z)){
-        p.x+=mitte(x-p.x);
-        continue;
+    // Streift der Daumen eine Ecke, zur freien Seite gleiten. Nur
+    // seitlich ausweichen, wenn auch der Weg hinter der Kante frei ist.
+    if(hilfe && !lauf(p.x,p.z)){
+      const quer=Math.abs(dx)>Math.abs(dz);
+      const vor=quer?dx:dz,seit=quer?dz:dx;
+      const u=quer?p.x:p.z,v=quer?p.z:p.x;
+      const rand=v-Math.round(v);
+      const frei=(a,b)=>quer?feld.frei(a,b):feld.frei(b,a);
+      const vorbei=b=>frei(u+vor,b)&&frei(u+Math.sign(vor)*.67,b);
+      const spur=Math.abs(rand)>.31 && !vorbei(Math.round(v))
+        ? Math.round(v)+Math.sign(rand) : Math.round(v);
+      const d=spur-v;
+      if(Math.abs(seit)<.6*Math.abs(vor) && d!==0 && (d*seit>=0 || Math.abs(seit)<.22*Math.abs(vor))){
+        const schritt=Math.sign(d)*Math.min(Math.abs(d),Math.hypot(dx,dz));
+        if(vorbei(spur)&&frei(u,v+schritt)){
+          if(quer)p.z+=schritt;
+          else p.x+=schritt;
+          continue;
+        }
       }
     }
     if(feld.frei(p.x+dx,p.z)) p.x+=dx;
