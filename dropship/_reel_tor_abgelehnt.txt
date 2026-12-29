@@ -448,3 +448,4 @@ CJLY210576142PK	2026-12-29	JURY 6.67: Das erste Bild zeigt nur einen engen Stoff
 CJLY263214101AZ	2026-12-29	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 CJLY180786001AZ	2026-12-29	JURY 6.83: Das erste Bild zeigt das Kleid zerknittert und flach liegend, dadurch erkennt man den Schnitt erst spät und es wirkt ehe
 CJLY239323501AZ	2026-12-29	schnitt 4: PRUEFUNG: Schnittversatz [0, -3, 0, 0, 0, 0] (Soll -1..1)
+CJJJJTJT16949-Black1-1PCS	2026-12-29	JURY 4.67: Im ersten Bild ist der Türschliesser winzig und kaum sofort erkennbar; der Daumen wird dadurch schwach gestoppt. Zudem w

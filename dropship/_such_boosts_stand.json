@@ -1,5 +1,26 @@
 {
- "gid://shopify/Product/15427281125761": {
+ "gid://shopify/Product/15429976031617": {
+  "begriffe": [
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
+  ],
+  "handle": "partner-ring-chain-titanstahl-18k-vergoldet-unisex"
+ },
+ "gid://shopify/Product/15446273917313": {
+  "begriffe": [
+   "pool",
+   "pools",
+   "aufstellpool",
+   "swimmingpool",
+   "poolzubehör",
+   "pool zubehör"
+  ],
+  "handle": "rechteckiger-pool-fur-outdoor-wildnis-608700"
+ },
+ "gid://shopify/Product/15447616618881": {
   "begriffe": [
    "wichteln",
    "wichtelgeschenk",
@@ -7,7 +28,26 @@
    "mitbringsel",
    "kleines geschenk"
   ],
-  "handle": "tasse-murmeli"
+  "handle": "schulter-und-umhangetasche-028226"
+ },
+ "gid://shopify/Product/15447966679425": {
+  "begriffe": [
+   "wichteln",
+   "wichtelgeschenk",
+   "wichtelgeschenke",
+   "mitbringsel",
+   "kleines geschenk"
+  ],
+  "handle": "kariertes-familien-pyjama-set-mit-hirschgeweih-616100"
+ },
+ "gid://shopify/Product/15448948736385": {
+  "begriffe": [
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
+  ],
+  "handle": "beissfester-katzenminze-geburtstagskuchen-fur-200896"
  },
  "gid://shopify/Product/15449116901761": {
   "begriffe": [
@@ -39,16 +79,6 @@
   ],
   "handle": "spray-trinkflasche-fur-sport-freizeit-972288"
  },
- "gid://shopify/Product/15450836861313": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "3-in-1-wireless-ladestation-fur-apple-android-710200"
- },
  "gid://shopify/Product/15450848493953": {
   "begriffe": [
    "tshirt männer",
@@ -60,7 +90,7 @@
   ],
   "handle": "kurzarm-freizeit-shirt-fur-herren-623100"
  },
- "gid://shopify/Product/15450849902977": {
+ "gid://shopify/Product/15451933344129": {
   "begriffe": [
    "wichteln",
    "wichtelgeschenk",
@@ -68,7 +98,7 @@
    "mitbringsel",
    "kleines geschenk"
   ],
-  "handle": "handgelenk-trinkflasche-fur-sport-outdoor-746880"
+  "handle": "makeup-pinsel-dreiecks-puderquasten-set-647400"
  },
  "gid://shopify/Product/15454123917697": {
   "begriffe": [
@@ -91,15 +121,13 @@
   ],
   "handle": "bluetooth-lautsprecher-mit-2-mikrofonen-fur-ou-627200"
  },
- "gid://shopify/Product/15458467479937": {
+ "gid://shopify/Product/15455374246273": {
   "begriffe": [
-   "wichteln",
-   "wichtelgeschenk",
-   "wichtelgeschenke",
-   "mitbringsel",
-   "kleines geschenk"
+   "powerbank",
+   "power bank",
+   "powerbanks"
   ],
-  "handle": "schokoladen-ohrring-haarstecker-609700"
+  "handle": "portabler-outdoor-facher-605900"
  },
  "gid://shopify/Product/15469957448065": {
   "begriffe": [
@@ -113,90 +141,6 @@
   ],
   "handle": "kostum-arabischer-scheich-fgss8904"
  },
- "gid://shopify/Product/15469977207169": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "kostum-irischer-kobold-fgsspc2323"
- },
- "gid://shopify/Product/15469977403777": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "kostum-weihnachtsbaum-fgsspc2365"
- },
- "gid://shopify/Product/15469977633153": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "kostum-hexe-schwarz-weiss-fgssor9436"
- },
- "gid://shopify/Product/15469978354049": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "kostum-lowe-fgsspc1617"
- },
- "gid://shopify/Product/15469979992449": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "kostum-sonic-shadow-movie-fgsspc2484"
- },
- "gid://shopify/Product/15469980090753": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "kostum-sonic-movie-fur-kinder-fgsspc2484b"
- },
- "gid://shopify/Product/15469987135873": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "polizeimutze-fga98427"
- },
  "gid://shopify/Product/15472217260417": {
   "begriffe": [
    "wichteln",
@@ -206,28 +150,6 @@
    "kleines geschenk"
   ],
   "handle": "titan-ohrringe-630200"
- },
- "gid://shopify/Product/15480485052801": {
-  "begriffe": [
-   "wichteln",
-   "wichtelgeschenk",
-   "wichtelgeschenke",
-   "mitbringsel",
-   "kleines geschenk"
-  ],
-  "handle": "usb-stick-flaschenoffner-aus-metall-534784"
- },
- "gid://shopify/Product/15481396134273": {
-  "begriffe": [
-   "powerbank",
-   "power bank",
-   "powerbanks",
-   "handwärmer",
-   "handwaermer",
-   "usb handwärmer",
-   "taschenwärmer"
-  ],
-  "handle": "pinguin-mini-handwarmer-powerbank-637000"
  },
  "gid://shopify/Product/15481712378241": {
   "begriffe": [
@@ -311,16 +233,6 @@
   ],
   "handle": "wasserdichte-velo-lichter-mit-powerbank-ccdd43"
  },
- "gid://shopify/Product/15495127073153": {
-  "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
-  ],
-  "handle": "kuscheldecke-hasenfell-imitat-tie-dye-697984"
- },
  "gid://shopify/Product/15495137362305": {
   "begriffe": [
    "powerbank",
@@ -357,6 +269,15 @@
   ],
   "handle": "slim-powerbank-10000-mah-5aeb79"
  },
+ "gid://shopify/Product/15498839032193": {
+  "begriffe": [
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
+  ],
+  "handle": "american-retro-black-aromatherapy-candle-624800"
+ },
  "gid://shopify/Product/15500457247105": {
   "begriffe": [
    "geschenk für frau",
@@ -387,16 +308,6 @@
    "pool zubehör"
   ],
   "handle": "saubere-pool-verbindung-900672"
- },
- "gid://shopify/Product/15502192443777": {
-  "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
-  ],
-  "handle": "quadratische-damenuhr-mit-strasssteinen-333440"
  },
  "gid://shopify/Product/15503908929921": {
   "begriffe": [
@@ -451,6 +362,16 @@
   ],
   "handle": "multifunktionaler-chronograph-sport-quarzuhr-026688"
  },
+ "gid://shopify/Product/15511944626561": {
+  "begriffe": [
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
+  ],
+  "handle": "husky-nap-pillow-kuscheldecke-840512"
+ },
  "gid://shopify/Product/15512281612673": {
   "begriffe": [
    "handwärmer",
@@ -459,6 +380,16 @@
    "taschenwärmer"
   ],
   "handle": "winter-handwarmer-kissen-mit-cartoon-motiv-c420ff"
+ },
+ "gid://shopify/Product/15521992966529": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "zozen-4d-floating-shaver-7d1828"
  },
  "gid://shopify/Product/15522697216385": {
   "begriffe": [
@@ -489,15 +420,15 @@
   ],
   "handle": "kubanische-gliederkette-mit-strass-45-cm-629400"
  },
- "gid://shopify/Product/15525502157185": {
+ "gid://shopify/Product/16603356397959": {
   "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
   ],
-  "handle": "quarzuhr-fur-damen-mit-farbverlauf-a9cdbd"
+  "handle": "sonnenaufgangs-wecker-mit-bluetooth-so-611800"
  },
  "gid://shopify/Product/16604915368327": {
   "begriffe": [
@@ -518,16 +449,26 @@
   ],
   "handle": "led-kerzen-weihnachtsdeko-618300"
  },
- "gid://shopify/Product/16608884916615": {
+ "gid://shopify/Product/16609707622791": {
   "begriffe": [
-   "tshirt männer",
-   "t-shirt männer",
-   "t-shirt herren",
-   "tshirt herren",
-   "herren t-shirt",
-   "männer t-shirt"
+   "wichteln",
+   "wichtelgeschenk",
+   "wichtelgeschenke",
+   "mitbringsel",
+   "kleines geschenk"
   ],
-  "handle": "karo-shortshirt-mit-farbkontrast-fur-herren-608600"
+  "handle": "weihnachtsdeer-kerzenhalter-aus-eisen-1b5d86"
+ },
+ "gid://shopify/Product/16612772544903": {
+  "begriffe": [
+   "pool",
+   "pools",
+   "aufstellpool",
+   "swimmingpool",
+   "poolzubehör",
+   "pool zubehör"
+  ],
+  "handle": "aufblasbare-luftmatratze-fur-draussen-600800"
  },
  "gid://shopify/Product/16613782323591": {
   "begriffe": [
@@ -558,15 +499,15 @@
   ],
   "handle": "schlafzimmer-nachtlicht-mit-verstellbarer-wach-637900"
  },
- "gid://shopify/Product/16647277052295": {
+ "gid://shopify/Product/16641490420103": {
   "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
   ],
-  "handle": "grosser-rindsleder-rucksack-fur-herren-909760"
+  "handle": "mannlicher-canvas-backpack-d5a0d7"
  },
  "gid://shopify/Product/16732099379591": {
   "begriffe": [
@@ -595,26 +536,14 @@
   ],
   "handle": "kabelloser-staubsauger-mit-uv-sterilisation-ar-609500"
  },
- "gid://shopify/Product/16744892563847": {
+ "gid://shopify/Product/16742220136839": {
   "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
   ],
-  "handle": "duftlampe-mit-dimmbarer-kerzenlicht-base-827584"
- },
- "gid://shopify/Product/16746387112327": {
-  "begriffe": [
-   "tshirt männer",
-   "t-shirt männer",
-   "t-shirt herren",
-   "tshirt herren",
-   "herren t-shirt",
-   "männer t-shirt"
-  ],
-  "handle": "lassiges-3d-print-shirt-fur-herren-605400"
+  "handle": "led-wasserkandelausleuchtung-mit-glitzerwechse-788032"
  },
  "gid://shopify/Product/16767342281095": {
   "begriffe": [
@@ -636,6 +565,15 @@
   ],
   "handle": "lassiges-sportshirt-mit-rundhalsausschnitt-fur-602800"
  },
+ "gid://shopify/Product/16769389953415": {
+  "begriffe": [
+   "handwärmer",
+   "handwaermer",
+   "usb handwärmer",
+   "taschenwärmer"
+  ],
+  "handle": "usb-handwarmer-mit-akku-und-temperaturstufen-608100"
+ },
  "gid://shopify/Product/16769577714055": {
   "begriffe": [
    "handwärmer",
@@ -645,7 +583,16 @@
   ],
   "handle": "kuschelkissen-mit-handwarmer-funktion-9836bb"
  },
- "gid://shopify/Product/16813605486983": {
+ "gid://shopify/Product/16774007095687": {
+  "begriffe": [
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
+  ],
+  "handle": "kerzenhalter-porzellan-mit-figurenmuster-911488"
+ },
+ "gid://shopify/Product/16776992686471": {
   "begriffe": [
    "geschenk für mann",
    "geschenk für ihn",
@@ -653,7 +600,7 @@
    "geschenk für freund",
    "geschenk für papa"
   ],
-  "handle": "mehrere-kartenfacher-geldborse-aus-echtem-lede-463296"
+  "handle": "handtasche-retro-blumen-tote-284032"
  },
  "gid://shopify/Product/16816774611335": {
   "begriffe": [
@@ -685,13 +632,98 @@
   ],
   "handle": "herren-sportshirt-mit-maske-und-kapuze-616600"
  },
- "gid://shopify/Product/16844341313927": {
+ "gid://shopify/Product/16825865044359": {
   "begriffe": [
-   "kerze",
-   "kerzen",
-   "duftkerze",
-   "duftkerzen"
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
   ],
-  "handle": "duftkerzen-set-im-quantum-conjecture-design-642700"
+  "handle": "grosser-schal-mit-stadtmotiv-fur-damen-810560"
+ },
+ "gid://shopify/Product/16851964232071": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "rennfahrerkostuem-fuer-kinder-overall-schwarz-rot-mit-guer-chsbo823"
+ },
+ "gid://shopify/Product/16851964461447": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "einhornkostuem-aus-pluesch-overall-hellblau-groesse-m-chck1105m"
+ },
+ "gid://shopify/Product/16851965280647": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "marsupilami-kostuem-fuer-herren-overall-aus-pluesch-chsck4763m"
+ },
+ "gid://shopify/Product/16851965346183": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "marsupilami-kostuem-fuer-damen-overall-aus-pluesch-chsck4764f"
+ },
+ "gid://shopify/Product/16851965542791": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "hippiekostuem-fuer-maedchen-regenbogenkleid-groesse-1-2-ja-cheu706756"
+ },
+ "gid://shopify/Product/16851966394759": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "baronin-kostuem-fuer-damen-kleid-mit-dalmatinermuster-chsor11231"
+ },
+ "gid://shopify/Product/16851966820743": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "meerjungfrauenkostuem-fuer-kinder-kleid-mit-schwanzflosse-chsor518"
  }
 }

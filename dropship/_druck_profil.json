@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T20:09Z",
+ "stand": "2026-12-29T08:29Z",
  "profil": "gid://shopify/DeliveryProfile/152645108103",
  "stufe": 2,
  "stufe_roh": {
@@ -80,7 +80,7 @@
   "shirt-znueni",
   "shirt-zum-selbstgestalten"
  ],
- "kosten_alter_tage": 2.9,
+ "kosten_alter_tage": 0.1,
  "soll_varianten": 245,
  "teilweise": [],
  "raus_geplant": 0,
@@ -255,9 +255,5 @@
  "gegen_regel": [],
  "soll_fehlt": [],
  "matrix_abweichend": 0,
- "naechste_stufe_ab": null,
- "letzter_fehler": {
-  "zeit": "2026-12-29T04:59Z",
-  "text": "RuntimeError: dauerhaft gedrosselt"
- }
+ "naechste_stufe_ab": null
 }
