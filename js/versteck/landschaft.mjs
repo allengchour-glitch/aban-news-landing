@@ -1,4 +1,4 @@
-import {intarsien} from "./intarsien.mjs?v=18";
+import {intarsien} from "./intarsien.mjs?v=19";
 import {lauf} from "./etagen.mjs?v=14";
 import { wege } from "./kulisse.mjs?v=13";
 import { beton } from "./werft.mjs?v=8";

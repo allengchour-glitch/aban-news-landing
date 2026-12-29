@@ -1,15 +1,15 @@
-import {einzelstueck} from "./werkstatt.mjs?v=18";
-import {modell as ausstellungsstueck,auslagen} from "./schaufenster.mjs?v=17";
+import {einzelstueck} from "./werkstatt.mjs?v=19";
+import {modell as ausstellungsstueck,auslagen} from "./schaufenster.mjs?v=18";
 import {lauf,stufe as treppenstand,hoehe as geschosshoehe,gleich} from "./etagen.mjs?v=14";
 import {fundstueck} from "./fundstuecke.mjs?v=13";
 import {reise,architektur,kostuem} from "./viertel.mjs?v=13";
-import {requisit} from "./requisiten.mjs?v=18";
+import {requisit} from "./requisiten.mjs?v=19";
 import {kulisse,panorama,nacht} from "./kulisse.mjs?v=13";
 import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
-import { pflaster } from "./landschaft.mjs?v=14";
+import { pflaster } from "./landschaft.mjs?v=19";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=18";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=19";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -1112,7 +1112,92 @@ function insel(n, platz, haus, menue, radius, plan) {
   inselGruppe.add(inselGruppe.userData.belag);
   return inselGruppe;
 }
-export function grafik(canvas) {
+function schiebetueren(sz,feld,n,klang){
+  const rahmen=gruppe();
+
+  const tore=feld.tore;
+  for(const q of tore){
+    const g=gruppe(),w=q.breite;
+    rahmen.add(g);
+    g.position.set(q.x,0,q.z);
+    g.rotation.y=q.quer?0:pi/2;
+    const lift=q===tore[0];
+    const farbe=lift?0xbb7029:welten[n][2],kante=lift?gold:welten[n][4];
+    if(lift){
+      box(g,dunkel,0,2.31,0,.85,.44,.19);
+      q.pfeile=[];
+      for(const d of [-1,1]){
+        box(g,gold,d*w/2,1,0,.09,2,.31);
+        q.pfeile.push(box(g,0xffe388,d*.088,2.31,0,.29,.08,.23));
+      }
+      box(g,0xffc73e,0,.038,0,w,.018,1.16);
+    }
+    box(g,dunkel,0,1.97,0,w+.16,.17,.26);
+    box(g,kante,0,2.08,0,w+.21,.07,.28);
+    box(g,dunkel,0,.028,0,w,.045,.27);
+    q.licht=box(g,0x8df9db,0,1.97,0,.41,.055,.28);
+    q.fluegel=[];
+    for(const d of [-1,1]){
+      const blatt=gruppe();
+      g.add(blatt);
+      q.fluegel.push(blatt);
+      const u=-d*w/4;
+      box(blatt,farbe,u,.97,0,w/2,1.86,.094);
+      box(blatt,dunkel,u,1.32,0,w*.37,.66,.112);
+      box(blatt,0x70b7bf,u,1.32,0,w*.32,.57,.127);
+      box(blatt,0xd3f7ee,u,1.49,0,w*.27,.055,.136);
+      box(blatt,kante,u,.29,0,w*.48,.13,.135);
+      box(blatt,gold,-d*(w*.5-.06),.86,0,.055,.3,.16);
+      blatt.position.x=d*w/2;
+    }
+    q.auf=0;
+  }
+  // Alle beweglichen Paneele in einem Zeichenaufruf zusammenfassen.
+  const teile=[];
+  rahmen.traverse(o=>{if(o.isMesh)teile.push(o)});
+  const material=lack();
+  const mesh=new T.InstancedMesh(formen[0],material,teile.length);
+  mesh.frustumCulled=false;
+  mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  if(teile.length)mesh.setColorAt(0,teile[0].material.color);
+  sz.add(mesh);
+  let etage;
+  function bewegen(s,p,og,dt,wartet){
+    let neu=etage!==og;
+    etage=og;
+    const d=og?-1:1;
+    rahmen.rotation.y=og?pi:0;
+    for(const q of tore){
+      const x=q.x*d,z=q.z*d;
+      if(q.pfeile)for(const o of q.pfeile)o.rotation.z=-Math.sign(o.position.x)*d*.7;
+      const nah=o=>Math.abs(o.x-x)<(q.quer?q.breite/2+.5:1.85)&&
+        Math.abs(o.z-z)<(q.quer?1.85:q.breite/2+.5);
+      const offen=nah(p)||(!wartet && s.spieler.some(o=>o.dabei&&!o.aus&&!o.schutz&&o.og===og&&nah(o)));
+      if(offen && !q.auf && !wartet && Math.hypot(p.x-x,p.z-z)<4)klang?.("tuer",{x,z});
+      const vorher=q.auf;
+      q.auf=Math.min(1,Math.max(0,q.auf+dt*(offen?6:-2)));
+      if(vorher!==q.auf)neu=true;
+      q.licht.scale.x=.41+q.auf*.44;
+      for(const blatt of q.fluegel){
+        blatt.visible=q.auf<1;
+        blatt.scale.x=1-q.auf;
+      }
+    }
+    if(!neu)return;
+    rahmen.updateMatrixWorld(true);
+    mesh.count=0;
+    for(const o of teile){
+      if(!o.parent.visible)continue;
+      mesh.setMatrixAt(mesh.count,o.matrixWorld);
+      mesh.setColorAt(mesh.count++,o.material.color);
+    }
+    mesh.instanceMatrix.needsUpdate=true;
+    if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+  }
+  return {bewegen,entfernen(){sz.remove(mesh);mesh.dispose();material.dispose();}};
+}
+export function grafik(canvas,klang) {
+  let tueren;
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),
     sz = new T.Scene(),
     cam = new T.PerspectiveCamera(40, 1, 0.22, 70);
@@ -1289,6 +1374,8 @@ export function grafik(canvas) {
       key = k;
       const spiel=!menue && s.phase!=="platz" && !s.haus;
       sperren=karte(n,radius,!spiel,planNr);
+      tueren?.entfernen();
+      tueren=spiel?schiebetueren(sz,sperren,n,klang):null;
       himmel?.entfernen();
       himmel=spiel && n!==hafen ? panorama(sz,n) : null;
       hoehe=neigung;
@@ -1315,6 +1402,7 @@ export function grafik(canvas) {
     const aufgang=lauf(folgt.x,folgt.z);
     const hub=aufgang && sperren.oben ? geschosshoehe*(treppenstand(folgt)-og) : 0;
     welt.rotation.y=og?pi:0;
+    tueren?.bewegen(s,folgt,og,dt,wartet);
     const boden=welt.userData.belag;
     boden.material.color.set(og?0x9eeaff:0xffffff);
     ziel.set(folgt.x, 0, folgt.z);
@@ -1427,7 +1515,7 @@ export function grafik(canvas) {
           }
         }
       }
-      o.rotation.y = p.schreck ? t * 14 : p.tanz ? t * 7 : p.form ? 0 : p.w;
+      o.rotation.y = p.schreck ? t * 14 : p.tanz ? t * 7 : p.form ? (p.drehung||0)*pi/2 : p.w;
       if (nah && p===ich && !form && !p.schreck && !p.tanz) o.rotation.y=blick+pi;
       o.rotation.z = laeuft ? 0.085 * Math.sin(t * 12) : menue ? 0.067 * Math.sin(t * 3) : 0;
       o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : form && form<109 ? 1 : .94);
@@ -1443,6 +1531,11 @@ export function grafik(canvas) {
           if (teil.name==="fuss") teil.position.z=.09+i*trab*.17;
           if (teil.name==="schnabel") teil.position.y=.8+.046*flattern;
         }
+      }
+      if(p.flug){
+        const a=p.flug.t;
+        o.position.y=4*a*(1-a)*(p.flug.ziel?1.37:.82);
+        o.rotation.z+=.18*Math.sin(a*2*pi);
       }
       if (form===1000) {
         o.children[0].rotation.z=t*2+p.x;
