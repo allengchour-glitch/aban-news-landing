@@ -1,5 +1,27 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Budget-Plan und Notreserve
+
+GEMESSEN am 29.12.2026 mit lokalen Testdaten. Bei CHF 3000 Einnahmen,
+CHF 3500 Muss-Ausgaben und CHF 500 Sparwunsch meldete der Budget-Plan
+eine Sparquote von 17 % und 21 Monate bis zur Notreserve. Jetzt zeigt er
+0 % und keine Laufzeit. Der eingegebene Sparwunsch bleibt im Plan und im
+CSV. Die Laufzeit gilt, wenn der ganze verfügbare Betrag in die Reserve geht.
+
+QUELLE für Einzelkauf und Finanz-Kompass ist `tools/budget/engine.js`.
+`automation/build_product_pack.py` baut die Apps aus den Vorlagen und
+korrigiert die Excel-Formel nur in der Lieferkopie des Finanz-Kompasses.
+GEMESSEN beim Vergleich der 52 ZIP-Inhalte änderten sich nur diese beiden
+Pakete. Im Browser bestanden 45 von 45 Proben. LibreOffice rechnete mit
+der alten Datei 3 von 12 Fällen richtig, mit der neuen alle 12.
+
+Bei Bauabbruch die Vorlage und in der Budget-Tabelle insbesondere B51
+prüfen. Das bisherige ZIP bleibt erhalten. Nach der Korrektur
+`python3 -B -m unittest discover -s tools -p 'test_kit_build.py'`
+und den bestehenden Paketbau erneut ausführen. Keine Lieferdateien einchecken.
+Früher gespeicherte Offline-Kopien bleiben unverändert. Kein Kauf, keine
+Messung der finanziellen Wirkung.
+
 ## ZIP beim Herunterladen prüfen
 
 GEMESSEN am 28.12.2026 im lokalen Chromium mit Testdaten nach erfolgreicher
