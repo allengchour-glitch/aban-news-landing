@@ -4155,3 +4155,8 @@ gid://shopify/Product/15510320841089	ok	Flüssig-Make-up in der Flasche mit 30 m
 gid://shopify/Product/15525142593921	ok	Flüssiger Concealer mit Applikator in vier Nuancen
 gid://shopify/Product/16815733244295	ok	Flüssiglippenstifte mit mattem Finish, 24 Stück
 gid://shopify/Product/16825823101319	ok	Flüssiger Lippenstift im Set, matt, je 1 ml · 16 Stück
+gid://shopify/Product/16742802653575	ok	Nachtlicht mit Bewegungsmelder und Magnethalterung
+gid://shopify/Product/15485736288641	ok	Bluetooth-Tracker mit Magnet für Velo, Auto und Schlüssel (ohne GPS)
+gid://shopify/Product/16638858920327	ok	Handykühler mit Lüfter, magnetisch oder mit Klemme
+gid://shopify/Product/15447583064449	ok	Magnetarmband aus Kupfer, offener Reif mit Flechtmuster
+gid://shopify/Product/15517622337921	ok	Magnetisches Lederarmband für Apple Watch, gerippt
