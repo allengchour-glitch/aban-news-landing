@@ -4204,3 +4204,4 @@ gid://shopify/Product/15460584718721	ok	LED-Pendelleuchte in Ringform aus Edelst
 gid://shopify/Product/16639645122951	ok	Kamerarucksack mit Laptopfach für 15.6 Zoll
 gid://shopify/Product/15480461296001	ok	Outdoor-Smartwatch mit 1.43-Zoll-AMOLED-Display
 gid://shopify/Product/15509354840449	ok	Kinder-Smartwatch mit 4G, Videoanruf und GPS, rundes Display
+gid://shopify/Product/15519828640129	ok	Runde Smartwatch mit Milanaise-Armband, 1.3 Zoll

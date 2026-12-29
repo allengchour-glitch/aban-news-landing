@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **45'635**
-- Optionen mit englischen Werten (Kandidaten): 568
+- Produkte gesehen: **46'223**
+- Optionen mit englischen Werten (Kandidaten): 574
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 930
+- Werte mit unbekanntem Wort (unverändert): 952
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 13
 - übersprungen «kollision-nach-uebersetzung»: 2
@@ -53,5 +53,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`elegant` 55, `avocado` 34, `carbon` 32, `one` 30, `high` 30, `french` 24, `basic` 22, `lotus` 20, `2er` 17, `×` 16, `watch` 16, `tea` 15, `four` 15, `speed` 15, `hard` 15, `disk` 15, `moonlight` 14, `obsidian` 13, `sunflower` 13, `ink` 13, `water` 12, `skin` 11, `star` 11, `3er` 11, `kaki` 10, `⟨satzbau:adjektiv-vor-nomen⟩` 10, `perforated` 10, `rock` 10, `end` 10, `oxford` 10, `rope` 9, `cloud` 9, `starlight` 9, `degrees` 8, `two` 8, `stone` 8, `you` 8, `4er` 7, `optik` 7, `⟨satzbau:praeposition⟩` 7, `fog` 7, `ice` 7, `cherry` 7, `blossom` 7, `wardrobe` 7, `happy` 7, `twilight` 7, `support` 7, `halsband` 7, `schwamm` 7, `elevator` 7, `color` 6, `hot` 6, `deep` 6, `night` 6, `washed` 6, `universal` 6, `⟨satzbau:nomen-vor-farbe⟩` 6, `1er` 6, `root` 6
+`elegant` 55, `avocado` 35, `carbon` 32, `one` 30, `high` 30, `french` 24, `basic` 23, `lotus` 20, `2er` 17, `×` 16, `watch` 16, `tea` 15, `four` 15, `speed` 15, `hard` 15, `disk` 15, `moonlight` 14, `star` 14, `obsidian` 13, `sunflower` 13, `ink` 13, `water` 12, `skin` 11, `3er` 11, `kaki` 10, `⟨satzbau:adjektiv-vor-nomen⟩` 10, `perforated` 10, `rock` 10, `end` 10, `oxford` 10, `rope` 9, `cloud` 9, `starlight` 9, `degrees` 8, `two` 8, `stone` 8, `you` 8, `4er` 7, `optik` 7, `⟨satzbau:praeposition⟩` 7, `fog` 7, `ice` 7, `cherry` 7, `blossom` 7, `wardrobe` 7, `happy` 7, `twilight` 7, `support` 7, `halsband` 7, `schwamm` 7, `elevator` 7, `bottom` 6, `color` 6, `hot` 6, `deep` 6, `night` 6, `washed` 6, `universal` 6, `⟨satzbau:nomen-vor-farbe⟩` 6, `1er` 6
 
