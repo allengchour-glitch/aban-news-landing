@@ -180,6 +180,22 @@ def pflege(gql, datei, scharf):
     return 1 if schlecht else 0
 
 
+CJ_ORT = "gid://shopify/Location/109530415489"      # Lagerort «cjdropshipping» = Versanddienst der App «CJdropshipping: Much Faster»
+CJ_FRAGE = '{location(id:"%s"){inventoryLevels(first:60,reverse:true){nodes{item{variant{product{id title status createdAt tags}}}}}}}' % CJ_ORT
+
+
+def cj_app_ware(antwort, heute):
+    """29.12.2026: Artikel, die über die CJ-App in den Shop kamen, sind an deren Lagerort gebucht; eine Bestellung ginge an die App UND an unsere Automatik.
+    → [(ID, Titel, Status)] für alles im Verkauf und für junge Entwürfe ohne Etikett. Ablauf: Journal 29.12. 🧵"""
+    P = {}
+    for n in (((antwort or {}).get("location") or {}).get("inventoryLevels") or {}).get("nodes") or []:
+        p = (((n.get("item") or {}).get("variant")) or {}).get("product")
+        jung = p and (datetime.date.fromisoformat(heute) - datetime.date.fromisoformat(p["createdAt"][:10])).days <= 30
+        if p and (p["status"] == "ACTIVE" or p["status"] == "DRAFT" and jung and not p["tags"]):
+            P[p["id"]] = (p["id"].split("/")[-1], p["title"], p["status"])
+    return list(P.values())
+
+
 def lauf(scharf):
     from kaufwille_zeile import gql
     from preis_verlustschutz import boden
@@ -215,9 +231,15 @@ def lauf(scharf):
     zeile = "DSERS: %d Artikel aus DSers (%d im Verkauf), Bestellung nur von Hand in DSers" % (len(P), sum(p["status"] == "ACTIVE" for p in P))
     if of:
         zeile += " · ⚠️ %d ungepflegt: %s → dropship/dsers/LIESMICH.md" % (len(of), ", ".join("%s (%s)" % (i, "/".join(x)) for i, x in of[:6]))
+    try:
+        app = cj_app_ware(gql(CJ_FRAGE), datetime.datetime.now(datetime.timezone.utc).strftime("%F"))
+    except Exception as e:                                      # die DSers-Pflege selbst hängt nicht an dieser Zusatzfrage
+        app = []; print("  CJ-App-Lagerort nicht lesbar:", str(e)[:120])
+    if app:
+        zeile += " · ⚠️ CJ-APP: %d Artikel am Lagerort der App: %s → aufbereiten und lösen (Journal 29.12. 🧵)" % (len(app), ", ".join("%s «%s»" % (i, t[:40]) for i, t, _ in app[:5]))
     print(zeile + " | neu %d, geändert %d, Fehler %d%s" % (len(neu), geaendert, schlecht, "" if scharf else " (Probelauf)"))
     if scharf:
-        open(STAND, "w", encoding="utf-8").write(zeile + "\n" if P and (of or neu) else "")
+        open(STAND, "w", encoding="utf-8").write(zeile + "\n" if P and (of or neu) or app else "")
     return 1 if schlecht else 0
 
 
@@ -230,6 +252,9 @@ def selbsttest():
     B, S = (lambda e: round(e * 1.25, 2)), (lambda e: round(e + 8, 2))
     pl = lambda *V, **k: plan(a(*V, **k), B, S)
     F = [
+        ("CJ-App: im Verkauf zählt, junger Entwurf zählt, alter und etikettierter nicht", [x[0] for x in cj_app_ware({"location": {"inventoryLevels": {"nodes": [{"item": {"variant": {"product": {"id": "g/%d" % n, "title": "T", "status": st, "createdAt": c, "tags": tg}}}}
+            for n, st, c, tg in ((1, "ACTIVE", "2026-07-08T00:00:00Z", ["x"]), (2, "DRAFT", "2026-12-29T18:22:54Z", []), (3, "DRAFT", "2026-07-04T00:00:00Z", []), (4, "DRAFT", "2026-12-29T00:00:00Z", ["klinge-nicht-live"]), (2, "DRAFT", "2026-12-29T18:22:54Z", []))]}}}, "2026-12-29")] == ["1", "2"]),
+        ("CJ-App: leere Antwort", cj_app_ware({"location": None}, "2026-12-29") == [] and cj_app_ware({"location": {"inventoryLevels": {"nodes": [{"item": {"variant": None}}]}}}, "2026-12-29") == []),
         ("sauberer Artikel: nichts zu tun", pl(v()) == {"varianten": [], "felder": [], "status": None}),
         ("CONTINUE → DENY", pl(v(pol="CONTINUE"))["varianten"] == [{"inventoryPolicy": "DENY", "id": "v14:193"}]),
         ("ohne Lagerführung → an", pl(v(tr=False))["varianten"][0]["inventoryItem"] == {"tracked": True}),

@@ -1,4 +1,4 @@
-import { fuellungStand, stoffBaumwolle, nenntDaunen, fuellungRichtig, fuellungTor } from './fuellung.mjs';
+import { fuellungStand, stoffBaumwolle, nenntDaunen, fuellungRichtig, fuellungTor, kunstfaserStellen, kunstfaserWort, istPpWatte } from './fuellung.mjs';
 let gut = 0, alle = 0; const ok = (n, b) => { alle++; if (b) gut++; else console.log('  FALSCH', n); }; const r = (t, b) => fuellungRichtig(t, { baumwolle: b });
 ok('白鸭绒 → daune', fuellungStand('轻奢短款90白鸭绒羽绒服女2023冬季') === 'daune');
 ok('White Duck Down → daune, auch neben «padded»', fuellungStand('Padded coat Filler: White Duck Down') === 'daune');
@@ -30,4 +30,14 @@ ok('Reinigungsmittel für Daunenjacken: Tor greift ohne Watte-Quelle nicht', fue
 ok('Tor: echte Daune bleibt', fuellungTor({ titel: 'Kurze Daunenjacke', html: '<p>Daunen</p>', quelle: '白鸭绒羽绒服' }) === null);
 { const t = fuellungTor({ titel: 'Steppjacke mit Fleecefutter', html: '<p>Der Füllstoff besteht aus Daunen und Baumwolle.</p>', quelle: 'Cotton-padded coat 棉服 Main fabric composition: Polyester' }); ok('Tor: Text berichtigt, Titel bleibt', t?.titel === 'Steppjacke mit Fleecefutter' && t.html === '<p>Der Füllstoff besteht aus Watte.</p>'); }
 ok('Tor: Kissen bleibt für die Hand', fuellungTor({ titel: 'Kissen', html: 'Daunenbaumwolle', quelle: 'down cotton pillow' }) === null);
+const k = kunstfaserWort;
+ok('PP-Baumwolle: Genus bleibt', k('Füllung aus weicher PP-Baumwolle.') === 'Füllung aus weicher Kunstfaserwatte.' && k('mit PP‑Baumwolle gefüllt') === 'mit Kunstfaserwatte gefüllt' && k('100 % PP Baumwolle') === '100 % Kunstfaserwatte');
+ok('PP-Baumwolle: Zusammensetzungen', k('mit PP-Baumwollfüllung') === 'mit Kunstfaserfüllung' && k('PP-Baumwoll-Füllung, PP-Baumwolle-Füllung und PP-Baumwollefüllung') === 'Kunstfaserfüllung, Kunstfaserfüllung und Kunstfaserfüllung' && k('mit passendem PP-Baumwollkern') === 'mit passendem Kunstfaserkern' && k('PP Cotton Füllung') === 'Kunstfaserfüllung');
+ok('PP-Baumwolle: Rand', k('PP-Baumwoll- oder Daunenfüllung') === 'Kunstfaser- oder Daunenfüllung' && k('aus PP-Baumwollfasern') === 'aus Kunstfasern' && k('besteht aus PP‑Baumwollfaser.') === 'besteht aus Kunstfaser.' && k('PP-Baumwoll-Kissenfüllung') === 'Kunstfaserfüllung' && k('PP-Baumwollplüschfüllung') === 'Kunstfaserfüllung');
+ok('PP-Baumwolle: 7D 3D und Export fallen weg', k('aus 7D 3D PP-Baumwolle') === 'aus Kunstfaserwatte' && k('mit 3D-PP-Baumwolle') === 'mit Kunstfaserwatte' && k('120‑g‑PP‑Baumwollfutterung') === '120‑g‑Kunstfaserfütterung');
+ok('PP-Baumwolle: das nächste Wort bleibt stehen', k('PP-Baumwolle, weich') === 'Kunstfaserwatte, weich' && k('PP Cotton gefüllt') === 'Kunstfaserwatte gefüllt' && k('PP-Baumwolle und Plüsch') === 'Kunstfaserwatte und Plüsch');
+ok('Nachbarwort nur neben PP-Baumwolle', k('Baumwollfüllung aus PP-Baumwolle') === 'Kunstfaserfüllung aus Kunstfaserwatte' && k('weiche Baumwollfüllung') === 'weiche Baumwollfüllung' && k('weiche Baumwollfüllung', { pp: true }) === 'weiche Kunstfaserfüllung' && k('mit weicher Baumwolle gefüllt', { pp: true }) === 'mit weicher Kunstfaserwatte gefüllt');
+ok('echte Baumwolle bleibt', k('Bezug aus Baumwolle, Füllung aus PP-Baumwolle') === 'Bezug aus Baumwolle, Füllung aus Kunstfaserwatte' && k('Bezug aus Baumwolle', { pp: true }) === 'Bezug aus Baumwolle' && k('App Baumwolle') === 'App Baumwolle' && k('Polyester-Baumwolle') === 'Polyester-Baumwolle');
+ok('Stellen mit Position', JSON.stringify(kunstfaserStellen('a PP Cotton, b PP-Baumwolle')) === '[[2,"PP Cotton","Kunstfaserwatte"],[15,"PP-Baumwolle","Kunstfaserwatte"]]' && k('') === '' && k(null) === null);
+ok('Lieferant nennt PP cotton', istPpWatte('Filling: PP Cotton') && istPpWatte('填充物PP棉') && !istPpWatte('100% cotton') && !istPpWatte(null));
 console.log(gut, 'von', alle, gut === alle ? 'FUELLUNG-OK' : 'FEHLER'); process.exit(gut === alle ? 0 : 1);

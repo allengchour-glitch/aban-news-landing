@@ -54,3 +54,31 @@ export function fuellungTor({ titel, html, quelle }) {
   const baumwolle = stoffBaumwolle(quelle), t = fuellungRichtig(titel, { baumwolle }), h = fuellungRichtig(html, { baumwolle });
   return t === titel && h === html ? null : { titel: t, html: h, stand };
 }
+
+// 29.12.2026: «PP-Baumwolle» (PP棉, «PP cotton») ist die Handelsbezeichnung für Polypropylen-/Polyesterwatte. 402 Artikel (Kissen, Plüschtiere, Hundebetten) schrieben es wörtlich ab und klangen nach Baumwolle.
+// Genus bleibt: «aus weicher PP-Baumwolle» → «aus weicher Kunstfaserwatte», «PP-Baumwollkern» → «Kunstfaserkern». EINE Regel für Import (kunstfaserWort) und Bestand (watte_wort_wache.py ruft kunstfaserStellen).
+const LUECKE = '[\\s\\u00a0\\u202f\\u2010-\\u2013-]';
+const TEILWORT = 'kissenfüllung(?:en)?|füllung(?:en)?|füllmaterial|füllkissen|kissen(?:kern|inlett|einlage)?|innenkissen|kern|inlett|einlage|vlies|material|futter|fütterung|polsterung|watte|fasern?';
+const PPB = new RegExp(`(?<![\\p{L}\\d])(?:(?:\\d{1,2}D|Export)${LUECKE}+)*PP${LUECKE}*(?:(baumwoll)(\\p{Ll}*)|cotton)(?:${LUECKE}+(${TEILWORT})(?![\\p{L}]))?(-(?=\\s))?`, 'giu');
+const NACHBAR = [[/(?<![\p{L}-])Baumwoll-?(füllung(?:en)?)(?!\p{L})/giu, (m, a) => 'Kunstfaser' + a.toLowerCase()],
+  [/(?<=(?:gefüllt|Füllung)\s(?:mit|aus)\s(?:\p{Ll}+er\s)?)Baumwolle(?![\p{L}-])/giu, () => 'Kunstfaserwatte'], [/(?<=\bmit\s(?:\p{Ll}+er\s)?)Baumwolle(?=\sgefüllt)/giu, () => 'Kunstfaserwatte']];
+function ppErsatz(m, stamm, ende, zusatz, strich) {
+  let w = String(ende || '').toLowerCase().replace(/^en?(?=$|f|k|v|m|i|w|p)/, '') || String(zusatz || '').toLowerCase();
+  w = w.replace(/^(?:kissen|plüsch)(?=füllung)/, '').replace(/^futterung/, 'fütterung').replace(/^faser(n?)$/, '$1');
+  if (w) return 'Kunstfaser' + w + (strich || '');
+  return strich ? 'Kunstfaser-' : /fasern?$/i.test(`${ende || ''}${zusatz || ''}`) ? 'Kunstfaser' : 'Kunstfaserwatte';
+}
+/** [[Stelle, alt, neu], …] in Textreihenfolge. pp=true: der Lieferant nennt die Füllung «PP cotton», dann ist auch «Baumwollfüllung» Kunstfaser. */
+export function kunstfaserStellen(text, { pp = false } = {}) {
+  const t = String(text || ''), aus = [];
+  for (const m of t.matchAll(PPB)) aus.push([m.index, m[0], ppErsatz(...m)]);
+  if (pp || aus.length) for (const [re, f] of NACHBAR) for (const m of t.matchAll(re)) if (!aus.some(([i, a]) => m.index < i + a.length && i < m.index + m[0].length)) aus.push([m.index, m[0], f(...m)]);
+  return aus.sort((a, b) => a[0] - b[0]);
+}
+export function kunstfaserWort(text, opt = {}) {
+  let t = String(text ?? ''); if (!text) return text;
+  for (const [i, a, b] of kunstfaserStellen(t, opt).reverse()) t = t.slice(0, i) + b + t.slice(i + a.length);
+  return t;
+}
+/** true, wenn der Lieferant die Füllung «PP cotton» nennt */
+export const istPpWatte = quelle => /\bPP[\s-]*cotton\b|PP\s*棉/i.test(String(quelle || ''));

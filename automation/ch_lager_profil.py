@@ -512,7 +512,7 @@ def test():
             k_gross = (vid, p)
         if k_klein and k_gross:
             break
-    cj = gql("""{products(first:40,query:"sku:CJ* AND status:active AND published_status:published"){nodes{
+    cj = gql("""{products(first:40,query:"sku:CJ* AND status:active AND published_status:published"){nodes{  # zgh:sku-suche-absichtlich (nur Lese-Stichprobe für die Kassenprobe)
         variants(first:1){nodes{id price deliveryProfile{id} availableForSale}}}}}""")["products"]["nodes"]
     cj = [(n["variants"]["nodes"][0]["id"], float(n["variants"]["nodes"][0]["price"])) for n in cj
           if n["variants"]["nodes"] and (n["variants"]["nodes"][0]["deliveryProfile"] or {}).get("id") == GENERAL

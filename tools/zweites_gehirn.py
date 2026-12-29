@@ -512,6 +512,28 @@ def daten_befunde(dateien):
     return raus
 
 
+# --- sku-suche-blind (29.12.2026) ---------------------------------------------------------------------------------------------
+# Shopify zerlegt Artikelnummern an Bindestrichen: `sku:bb-*` findet auch «CJ-02574863-E51E-4CBC-BB5C-…». bigbuy_abschied.py hat so seit dem 15.09. 205 CJ-Artikel stillgelegt.
+# Wer mit einem Nummern-Anfang sucht UND etwas verändert, muss die Nummer selbst prüfen (startswith / Muster mit ^). Absicht: «zgh:sku-suche-absichtlich» in die Zeile.
+SKU_WILD = re.compile(r"sku:'?\"?([A-Za-z]{2,})[-_]?\*")
+SKU_TUT = re.compile(r"\b(?:productUpdate|productSet|tagsAdd|tagsRemove|productDelete|productVariantsBulkUpdate|publishableUnpublish|inventorySetQuantities)\b")
+
+
+def r_sku_suche_blind(dateien):
+    treffer = []
+    for p, t in dateien.items():
+        if not str(p).endswith((".py", ".mjs", ".js")) or not SKU_TUT.search(t):
+            continue
+        for i, zeile in enumerate(t.split("\n"), 1):
+            if zeile.lstrip().startswith(("#", "//", "*")) or "zgh:sku-suche-absichtlich" in zeile:
+                continue
+            for m in SKU_WILD.finditer(zeile):
+                v = re.escape(m.group(1))
+                if not re.search(rf"(?:startswith|startsWith)\(\s*\(?\s*['\"]{v}|\^\(?(?:\?:)?{v}", t, re.I):
+                    treffer.append((p, i, f"sucht «{m.group(0)}» und verändert Artikel, ohne die Nummer selbst zu prüfen"))
+    return treffer
+
+
 REGELN = [
     ("stille-null", r_stille_null, "17.09.2026"),
     ("grund-verschluckt", r_grund_verschluckt, "17.09.2026"),
@@ -527,6 +549,7 @@ REGELN = [
     ("fortura-total", r_fortura_total, "20.10.2026"),
     ("eigene-cj-sku-regel", r_eigene_cj_sku_regel, "05.12.2026"),
     ("oeffentliche-iban", r_oeffentliche_iban, "07.12.2026"),
+    ("sku-suche-blind", r_sku_suche_blind, "29.12.2026"),
 ]
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -561,6 +584,8 @@ KOEDER = {
     # Der ECHTE Fall aus fortura_bestand_sync.mjs / fortura_import*.mjs (bis 20.10.):
     "fortura-total": ("automation/koeder_ft.mjs", "const COL = { stock: ['Lagerbestand Total'] };\nconst i = header.indexOf('Lagerbestand Total');\n"),
     # Der ECHTE Fall aus cj_specs_backfill.mjs (bis 05.12.): eigene Regex, Optionsanhang unbekannt.
+    # Der ECHTE Fall (bigbuy_abschied.py bis 29.12.2026): Auswahl per Suche, Stilllegung ohne Blick auf die Nummer
+    "sku-suche-blind": ("automation/koeder_sku_suche.py", 'AUSWAHL = "status:active AND (tag:bigbuy OR sku:bb-*)"\nfor p in gql(Q, {"q": AUSWAHL}):\n    gql("mutation{productUpdate(input:{status:DRAFT}){userErrors{message}}}")\n'),
     "eigene-cj-sku-regel": ("automation/koeder_sku.mjs", "const mVar = s.match(/^(?:CJ-)?(CJ[A-Z]{2}[0-9A-Z]{6,})$/i);\nawait cj(`product/variant/query?productSku=${mVar[1]}`);\n"),
     # Der ECHTE Fall (STAND-ARCHIV.md Z.839 auf main, 27.10.–07.12.): Inhaber, Institut und eine GÜLTIGE IBAN in einer Zeile (Wert hier gebaut, nicht der echte).
     "oeffentliche-iban": ("dropship/koeder_bank.md", "Konto: " + iban_bauen("CH", "00230230123456789")[:4] + " " + iban_bauen("CH", "00230230123456789")[4:8] + " " + iban_bauen("CH", "00230230123456789")[8:] + " (Inhaber …)\n"),
@@ -594,6 +619,7 @@ ECHT = {
     "fortura-total": ("automation/koeder_ft.mjs", "const COL = { stock: ['Lagerbestand Fortura'] };   // NIE 'Lagerbestand Total' (Bazar)\n"
                       "console.error(`kein Rückfall auf 'Lagerbestand Total'.`);\n"),
     # Echt: dieselbe Regex, aber die gemeinsame Quelle ist eingebunden (heutige Fassung von cj_specs_backfill.mjs).
+    "sku-suche-blind": ("automation/koeder_sku_suche.py", 'AUSWAHL = "status:active AND sku:bb-*"\nNUMMER = re.compile(r"^(?:bb[-_]|csv-v)", re.I)\nfor p in gql(Q, {"q": AUSWAHL}):\n    if NUMMER.match(p["sku"]): gql("mutation{productUpdate(input:{status:DRAFT}){userErrors{message}}}")\n'),
     "eigene-cj-sku-regel": ("automation/koeder_sku.mjs", "// Optionsanhang kennt nur cj_sku.abfrage\nconst q = spawnSync('python3', ['-c', 'import cj_sku; cj_sku.abfrage(1)']);\n"
                             "const mVar = s.match(/^(?:CJ-)?(CJ[A-Z]{2}[0-9A-Z]{6,})$/i);\nawait cj(`product/variant/query?productSku=${mVar[1]}`);\n"),
     # Echt: das Wort IBAN ohne Wert, eine Zahl mit falscher Prüfsumme und eine öffentliche Beispiel-IBAN (Normenseite) dürfen nicht melden.

@@ -71,7 +71,7 @@ import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 24.11.2026: Einzel-Ak
 import { keyNorm, kanarienGruen as punktKanarien, dreiGroesse, dreiKanarienGruen } from './lib/punktgroesse.mjs';
 import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
 import { pelzTor } from './lib/pelz.mjs';   // 29.12.2026: «Pelzkragen» aus Polyester heisst Kunstpelz, echter Pelz kommt nicht in den Shop
-import { fuellungTor } from './lib/fuellung.mjs';   // 29.12.2026: 棉服/«down cotton» ist Kunstfaser-Watte, weder Daune noch Baumwolle
+import { fuellungTor, kunstfaserWort, istPpWatte } from './lib/fuellung.mjs';   // 29.12.2026: 棉服/«down cotton» ist Kunstfaser-Watte, weder Daune noch Baumwolle
 import { laengeHeil } from './lib/laengenspanne.mjs';   // 29.12.2026: «Short (40cm<length≤50cm)» verlor beim Entfernen der Tags die obere Grenze → «Länge 40 cm»
 import { wertDeListe } from './lib/wert_de_bruecke.mjs';   // 17.12.2026 Reste: «Black Sleeve» → «Schwarz Ärmel» schon beim Import   // 17.12.2026: «Yellow-36.» → Farbe + Grösse 36 (data/punktgroesse_regel.json)
 const PUNKT_OK=punktKanarien(); if(!PUNKT_OK)console.error('punktgroesse: Kanarien rot — variantKey bleibt roh');
@@ -388,6 +388,8 @@ for(const p of cand){
    if(pz){ console.log('  🧥 pelz →', pz.stand, pz.titel.slice(0,60)); title=pz.titel; g={...g, html:pz.html}; } }
  { const fz=fuellungTor({titel:title, html:g.html||'', quelle:[p.productNameEn,d?.productNameEn,d?.productName,d?.description,d?.materialNameEn].flat().filter(Boolean).join(' ')});
    if(fz){ console.log('  🧶 füllung → Watte statt Daune/Baumwolle:', fz.titel.slice(0,60)); title=fz.titel; g={...g, html:fz.html}; } }
+ { const pp=istPpWatte([p.productNameEn,d?.productNameEn,d?.productName,d?.description,d?.materialNameEn].flat().filter(Boolean).join(' '));   // 29.12.2026: «PP cotton» ist Kunstfaserwatte, keine Baumwolle
+   title=kunstfaserWort(title,{pp}); g={...g, html:kunstfaserWort(g.html||'',{pp})}; }
  // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
  { const tw=technikWache(title, g.html||'');
    if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

@@ -11,7 +11,7 @@ Produkte mit BigBuy-SKU (bb-*/BB-*) oder Tag bigbuy — mit Tag, nie löschen.
 
 DRY=1 zeigt nur. Ledger: dropship/_bigbuy_abschied.txt
 """
-import json, os, time, urllib.request
+import json, os, re, sys, time, urllib.request
 
 STICHTAG = "2026-09-15"
 
@@ -26,9 +26,32 @@ STICHTAG = "2026-09-15"
 # Datei verspricht, gehört in die Abfrage — sonst arbeitet ein Wächter jahrelang an einem Ausschnitt
 # und meldet «FERTIG» für den ganzen Bestand.
 AUSWAHL = "status:active AND (tag:bigbuy OR tag:bb-real OR sku:bb-*)"
+# ⚠️ 29.12.2026: Shopify zerlegt Artikelnummern an den Bindestrichen. `sku:bb-*` fand darum auch «CJ-02574863-E51E-4CBC-BB5C-…» und dieser Lauf hat seit dem Stichtag
+# 205 CJ-Artikel stillgelegt (jeder ~60. Import), nur weil in ihrer Nummer zufällig ein Block mit «BB» anfing. Die Suche liefert Kandidaten, entschieden wird an der Nummer selbst.
+NUMMER = re.compile(r"^(?:bb[-_]|csv-v)", re.I)
 DRY = os.environ.get("DRY") == "1"
 LEDGER = "dropship/_bigbuy_abschied.txt"
-TOK = open("/tmp/cj_shop_token.txt").read().strip()
+
+
+def ist_bigbuy(p):
+    """BigBuy-Ware trägt eine bb-/CSV-V-Nummer; der Tag allein zählt nur, wenn keine CJ-Nummer dagegen spricht."""
+    nummern = [(v.get("sku") or "").strip() for v in p["variants"]["nodes"]]
+    if any(NUMMER.match(s) for s in nummern):
+        return True
+    return bool({"bigbuy", "bb-real"} & set(p["tags"])) and not any(s.upper().startswith("CJ") for s in nummern)
+
+
+def selbsttest():
+    P = lambda sku, *tags: {"variants": {"nodes": [{"sku": s} for s in (sku if isinstance(sku, list) else [sku])]}, "tags": list(tags)}
+    F = [("bb-S-Nummer", P("bb-S1905123"), True), ("BB-V gross geschrieben", P("BB-V0100"), True), ("CSV-V", P("CSV-V123"), True), ("nur Tag, ohne Nummer", P("", "bigbuy"), True), ("Tag bb-real", P(None, "bb-real"), True),
+         ("CJ-UUID mit BB-Block", P("CJ-02574863-E51E-4CBC-BB5C-E131640BB150", "cj-real"), False), ("CJ-UUID, letzter Block BB", P("CJ-0C1D-BBE347F1"), False), ("CJ mit altem BigBuy-Tag", P("CJ-1", "bigbuy"), False),
+         ("Fortura", P("fortura-8421"), False), ("Printful", P("5599797_4012"), False), ("zweite Ausführung BigBuy", P(["", "bb-9"]), True)]
+    schlecht = [n for n, p, soll in F if ist_bigbuy(p) != soll]
+    print(f"Selbsttest BigBuy-Abschied: {len(F) - len(schlecht)} von {len(F)}" + (" · FALSCH: " + ", ".join(schlecht) if schlecht else " bestanden"))
+    return 1 if schlecht else 0
+
+
+TOK = "" if "--selbsttest" in sys.argv else open("/tmp/cj_shop_token.txt").read().strip()
 
 
 def gql(q, v=None):
@@ -60,15 +83,18 @@ def main():
     if os.path.exists(LEDGER):
         fertig = {l.split("\t")[0] for l in open(LEDGER)}
     f = open(LEDGER, "a")
-    cur, n, gesehen = None, 0, 0
+    cur, n, gesehen, fremd = None, 0, 0, 0
     while True:
         d = gql('query($c:String,$q:String){products(first:100,after:$c,query:$q){'
-                'pageInfo{hasNextPage endCursor} nodes{id title}}}', {"c": cur, "q": AUSWAHL})
+                'pageInfo{hasNextPage endCursor} nodes{id title tags variants(first:20){nodes{sku}}}}}', {"c": cur, "q": AUSWAHL})
         pg = (d.get("data") or {}).get("products")
         if not pg:
             print("PAUSE (Shopify antwortet nicht — nächster Lauf macht weiter)")
             return
         for p in pg["nodes"]:
+            if not ist_bigbuy(p):
+                fremd += 1
+                continue
             gesehen += 1
             if p["id"] in fertig:
                 continue
@@ -88,8 +114,8 @@ def main():
         if not pg["pageInfo"]["hasNextPage"]:
             break
         cur = pg["pageInfo"]["endCursor"]
-    print(f"FERTIG: {gesehen} BigBuy-Produkte geprüft, {n} gedraftet (Paket ausgelaufen).")
+    print(f"FERTIG: {gesehen} BigBuy-Produkte geprüft, {n} gedraftet (Paket ausgelaufen); {fremd} Suchtreffer waren andere Ware und bleiben im Verkauf.")
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(selbsttest() if "--selbsttest" in sys.argv else main())

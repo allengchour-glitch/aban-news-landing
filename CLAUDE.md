@@ -462,10 +462,10 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-29 · 🧵 **`sku:bb-*` findet auch «CJ-…-BB5C-…» (205 CJ-Artikel stillgelegt): Nummer selbst prüfen. «PP-Baumwolle» = Kunstfaserwatte. Ware aus der CJ-App erst vom Lagerort «cjdropshipping» lösen.** Journal 29.12. 🧵
 - 2026-12-29 · 📏 **Grössen im Text folgen der Auswahl: 690 Texte nannten andere, meist fehlten die grossen (`groessen_text_wache.py` täglich). Artikel vom Typ «Dienstleistung» gehören dem Betreiber, kein Wächter nimmt sie heraus.** Journal 29.12. 📏
 - 2026-12-29 · 🧾 **Vor jeder Nachfrage beim Lieferanten die eigene Quelle lesen: Der Lieferschein zu #1059 lag 19 Tage bei Fortura (`fortura_xml.py --liste`), weil «bestellt» als erledigt galt; kein Zustand ist unbefristet «in Ordnung».** Journal 29.12. 🧾
 - 2026-12-29 · 📮 **Sendungsnummer bei der Post selbst nachsehen, bevor es heisst «nicht angekommen» (#1033 war seit 7 Wochen zugestellt); nach einem Rücklauf verschickt CJ mit NEUER Nummer, `paket_waechter.py` trägt sie im Shop ein; eine leere Antwort löscht keinen Stand.** Journal 29.12. 📮
-- 2026-12-29 · 🔁 **Suchtitel tragen KEINEN Shop-Zusatz, egal welches Werkzeug schreibt (`seo_titel_grenze.MARKE`): 465 bereinigte Titel hatten ihn nach den ChatGPT-Lieferungen wieder.** Journal 29.12. 🔁
 - 2026-12-29 · 🧶 **«Daunenjacke»/«Baumwollmantel» aus 棉服 oder «down cotton» ist Kunstfaser-Watte (`lib/fuellung.mjs`); Wort-Verbote gelten auch für die AUSWAHL; neue Artikel gehen täglich als Paket an ChatGPT (`codex_neuware.py`).** Journal 29.12. 🧶
 - 2026-12-29 · 🛍️ **DSers-Artikel (AliExpress, Betreiber hat DSers abonniert): Bestellung nur von Hand in DSers; `dsers_pflege.py` stündlich, Handpflege nach `dropship/dsers/LIESMICH.md`. «Pelzkragen» = echter Pelz → `lib/pelz.mjs` schreibt «Kunstfell».** Journal 29.12. 🛍️
 - 2026-12-29 · 📦 **Ohne Auswahl zählt, was CJ schickt: Führt CJ nur EINE Ausführung, gehört ihr Bild nach vorn und ihre Farbe in den Text (25 von 66 zeigten eine Farbe, die niemand liefert); `geliefert.py` misst, `lib/eine_ausfuehrung.mjs` im Import.** Journal 29.12. 📦

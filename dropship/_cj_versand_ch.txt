@@ -4237,3 +4237,5 @@ gid://shopify/Product/16827450753415	ok	Nachtlicht mit Bluetooth-Lautsprecher & 
 gid://shopify/Product/15443502137729	ok	Smartwatch «Vital» · Fitness & Anrufe
 gid://shopify/Product/15452708307329	ok	Haartrockner mit getrennter Luft- und Wärmeregelung
 gid://shopify/Product/15454469390721	ok	Smartwatch mit Bluetooth und Temperaturmessung
+gid://shopify/Product/15479484154241	ok	GTS8 Smartwatch mit Bluetooth
+gid://shopify/Product/15479488250241	ok	Retro-Bluetooth-Lautsprecher mit Liedtext-Anzeige

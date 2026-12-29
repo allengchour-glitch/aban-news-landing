@@ -230,6 +230,8 @@ PRUEFUNGEN = [
     ("AUSWAHL-NAMEN-TEST", ["python3", "automation/auswahl_namen_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("AUSWAHL-TRENNEN-TEST", ["python3", "automation/auswahl_trennen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("KISSEN-FUELLUNG-TEST", ["python3", "automation/kissen_fuellung_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("WATTE-WORT-TEST", ["python3", "automation/watte_wort_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("BIGBUY-ABSCHIED-TEST", ["python3", "automation/bigbuy_abschied.py", "--selbsttest"], "exit", "--selbsttest"),
     ("HANDENTSCHEIDE-TEST", ["python3", "automation/handentscheide.py", "--selbsttest"], "exit", "--selbsttest"),
     ("STROM-HINWEIS-TEST", ["python3", "automation/strom_hinweis.py", "--selbsttest"], "exit", "--selbsttest"),
     ("SPEICHER-WACHE-TEST", ["python3", "automation/speicher_wache.py", "--selbsttest"], "exit", "--selbsttest"),

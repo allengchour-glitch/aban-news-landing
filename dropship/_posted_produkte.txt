@@ -1879,3 +1879,5 @@ slug:cjreel-cjly244535201az
 pid:16809501524359
 slug:armelloses-kleid-mit-schnurung-und-hoher-taill
 slug:gps-haustier-tracker-fur-katzen-und-hunde
+pid:16820384334215
+slug:automatischer-futterautomat-fur-hunde-und-katz

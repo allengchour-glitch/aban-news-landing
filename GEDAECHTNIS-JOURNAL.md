@@ -7,6 +7,17 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 29.12.2026 🧵 `sku:bb-*` legte 205 CJ-Artikel still · «PP-Baumwolle» heisst Kunstfaserwatte · Ware aus der CJ-App liegt am falschen Lagerort
+
+Anlass: Verbesserungsrunde 20:25 UTC, Folgeaufgabe 55. Beim Nachsehen, warum Entwürfe liegen bleiben, fiel ein Etikett auf: «bigbuy-paket-ausgelaufen» an Ware mit der Nummer «CJ-…».
+- **Suche zerlegt Nummern:** Shopify trennt Artikelnummern an Bindestrichen. `sku:bb-*` findet darum auch «CJ-02574863-E51E-4CBC-BB5C-…». `bigbuy_abschied.py` läuft täglich und hat seit dem 15.09. so **205 CJ-Artikel** aus dem Verkauf genommen (369 Etiketten, 164 davon echte BigBuy-Ware), im Dezember 55, rund jeden 60. Import. Jetzt entscheidet die Nummer selbst (`ist_bigbuy`, 11 Prüfungen, täglich als BIGBUY-ABSCHIED-TEST); die Suche liefert nur Kandidaten.
+- **Nicht zurückgeholt:** 198 der 205 haben keine Bilder mehr (der Speicherputz löscht Bilder von Entwürfen), die übrigen sieben sind ohne Auswahl importiert, saisonal vorbei oder zeigen Pokémon. Der Import holt gute Ware mit den heutigen Toren neu; zurückholen lohnt den Aufwand nicht.
+- **Neue Regel im zweiten Gehirn:** `sku-suche-blind`: wer mit `sku:<Anfang>*` sucht und Artikel verändert, muss die Nummer mit `startswith` oder `^` prüfen. Ein Treffer im ganzen Bestand, eine reine Lese-Stichprobe (markiert).
+- **«PP-Baumwolle» (PP棉, «PP cotton») ist Watte aus Kunstfaser.** 402 Artikel (Kissen, Plüschtiere, Hundebetten, Halskrausen) nannten sie Baumwolle: 613 Textstellen, 78 Suchtexte, 2 Titel, 5 Auswahlfelder. Alle geschrieben und live nachgemessen: 0 übrig. Dazu 43 Artikel mit «Baumwollfüllung» ohne Beleg für echte Baumwolle → «Wattefüllung» (stimmt in beiden Fällen). «Perlbaumwolle» einzeln gelesen: Schaumstoff bei Taschen, Kunstfaser bei Kissen, Piqué bei Poloshirts (珠地).
+- **EINE Regel für alles:** `lib/fuellung.mjs` (`kunstfaserStellen`, 39 Prüfungen). Alle drei Importwege rufen sie auf, `watte_wort_wache.py` (16 Prüfungen, täglich im Aufseher) nimmt dieselbe für Neuware, `texte_von_hand.py` lehnt das Wort ab, der ChatGPT-Auftrag kennt es. Bericht `dropship/_watte_wort.tsv`, Rückweg `texte_von_hand.py --zurueck ID`.
+- **Nebenbei beim Hinsehen gefunden und berichtigt:** «Ski-Overall» war eine Latzhose, «Plüschbär» ein Faultier, «Picknick-Teppich» eine Decke, die zur Tasche wird (Muster zufällig, stand nirgends), «Dreidimensionales PP Baumwoll-Kissen für Hotels» ein Innenkissen 50 × 50 cm. Die «Lunchtasche mit Augen» trug das Gesicht von Barbamama (Lieferant: 巴巴爸爸) → Entwurf. Der Duschkopf hatte 52 Ausführungen «Set 1» bis «Set 58», die nicht sagten, was geliefert wird → raus, 37 benannte bleiben.
+- **Ware aus der CJ-App** (App «CJdropshipping: Much Faster», «created a new product») kommt als englischer Entwurf ohne Kategorie und ist am Lagerort «cjdropshipping» gebucht, einem fremden Versanddienst: Eine Bestellung ginge an die App UND an unsere Automatik. Vor dem Verkauf lösen: `inventoryActivate` am «Shop location», dann `inventoryDeactivate` am CJ-Lagerort. Drei alte aktive Artikel (Hängematte, Gemüsereibe, Wellenlampe) hingen dort ebenfalls und sind gelöst; die Leselampe 16855721116039 ist aufbereitet und im Verkauf (24.90 nach Hauspreis, vid-Zuordnung geprüft). `dsers_pflege.py` (stündlich) meldet neue Ware an diesem Lagerort im Keepalive («CJ-APP: …», 27 Prüfungen).
+
 ## 29.12.2026 📏 690 Texte nannten andere Grössen als die Auswahl, meist fehlten die grossen
 
 Anlass: Verbesserungsrunde 16:25 UTC, zehn neue Importe gelesen. In einem Mantel mit sieben Grössen stand «Er ist in der Grösse M erhältlich», in einer Jacke «Down‑Cotton», in einer anderen ein Körpergewicht als Jackengewicht («90 kg (S)»).
@@ -26095,3 +26106,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🔓 Sperren aufheben), aus CLAUDE.md verschoben 29.12.2026 (Platz für 📏, Index > 70 KB; Verschiebe-Liste: 28.12. 🔓)
 
 - 2026-12-28 · 🔓 **Jede Sperre braucht das Skript, das sie aufhebt (3'584 Ausführungen monatelang «ausverkauft»); «schon so» nur nach Lesen des Zielzustands; nach neuen CH-Lager-Ausführungen immer `ch_lager_profil.py --scharf`.** Journal 28.12. 🖼️
+
+## 📚 Index-Archiv: Einzeile vom 29.12.2026 (🔁 Suchtitel ohne Zusatz), aus CLAUDE.md verschoben 29.12.2026 (Platz für 🧵, Index > 70 KB; Verschiebe-Liste: 29.12. 🔁)
+
+- 2026-12-29 · 🔁 **Suchtitel tragen KEINEN Shop-Zusatz, egal welches Werkzeug schreibt (`seo_titel_grenze.MARKE`): 465 bereinigte Titel hatten ihn nach den ChatGPT-Lieferungen wieder.** Journal 29.12. 🔁

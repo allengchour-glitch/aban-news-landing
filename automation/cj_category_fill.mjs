@@ -59,7 +59,7 @@ import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brenns
 import { produktdetails } from './cj_specs.mjs';
 import { ausfuehrungZuerst, gelieferteFarbe, mitFarbe, geliefertZeile } from './lib/eine_ausfuehrung.mjs';   // 29.12.2026: nur EINE CJ-Ausführung → ihr Bild vorn, ihre Farbe im Faktenblock
 import { pelzTor } from './lib/pelz.mjs';   // 29.12.2026: «Pelzkragen» aus Polyester heisst Kunstpelz, echter Pelz kommt nicht in den Shop
-import { fuellungTor } from './lib/fuellung.mjs';   // 29.12.2026: 棉服/«down cotton» ist Kunstfaser-Watte, weder Daune noch Baumwolle
+import { fuellungTor, kunstfaserWort, istPpWatte } from './lib/fuellung.mjs';   // 29.12.2026: 棉服/«down cotton» ist Kunstfaser-Watte, weder Daune noch Baumwolle
 import { laengeHeil } from './lib/laengenspanne.mjs';   // 29.12.2026: «Short (40cm<length≤50cm)» verlor beim Entfernen der Tags die obere Grenze → «Länge 40 cm»
 import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
@@ -917,6 +917,8 @@ for(const [cat,label] of grp.cats){
      if(pz){ console.log('  🧥 pelz →', pz.stand, pz.titel.slice(0,60)); title=pz.titel; g={...g, html:pz.html}; } }
    { const fz=fuellungTor({titel:title, html:g.html||'', quelle:[d.productNameEn,p.productNameEn,d.productName,d.description,d.materialNameEn].flat().filter(Boolean).join(' ')});
      if(fz){ console.log('  🧶 füllung → Watte statt Daune/Baumwolle:', fz.titel.slice(0,60)); title=fz.titel; g={...g, html:fz.html}; } }
+   { const pp=istPpWatte([d.productNameEn,p.productNameEn,d.productName,d.description,d.materialNameEn].flat().filter(Boolean).join(' '));   // 29.12.2026: «PP cotton» ist Kunstfaserwatte, keine Baumwolle
+     title=kunstfaserWort(title,{pp}); g={...g, html:kunstfaserWort(g.html||'',{pp})}; }
    { const tw=technikWache(title, g.html||'');
      if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
      if(tw.grund) console.log('  technik-korrigiert', tw.grund);

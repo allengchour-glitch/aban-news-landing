@@ -105,6 +105,7 @@ def pruefe(z):
     if "ß" in t: f.append("ß")
     if re.search(r"\s[–—]\s", t): f.append("Gedankenstrich")
     if re.search(r"\b(?:hochwertig|perfekt|ideal|sorgt für|unverzichtbar|zuverlässig)", t, re.I): f.append("Floskel")
+    if re.search(r"\bPP[\s\u00a0\u202f\u2010-\u2013-]*(?:baumwoll|cotton)", t, re.I): f.append("«PP-Baumwolle» ist Kunstfaserwatte")
     return f
 
 
