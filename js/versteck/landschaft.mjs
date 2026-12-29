@@ -1,4 +1,4 @@
-import {tageslicht} from "./umfeld.mjs?v=21";
+import {tageslicht} from "./umfeld.mjs?v=22";
 import {intarsien} from "./intarsien.mjs?v=19";
 import {lauf} from "./etagen.mjs?v=14";
 import { wege } from "./kulisse.mjs?v=13";
@@ -182,6 +182,7 @@ export function pflaster(n, radius, spiel,og=0) {
     }
     const flaeche = new THREE.Mesh(geo,
       new THREE.MeshLambertMaterial({map:textur}));
+    if(spiel && og!==2)wanderlicht(flaeche,n);
     flaeche.rotation.x = -Math.PI/2;
     flaeche.position.y = -.005;
     flaeche.receiveShadow = true;
@@ -243,4 +244,39 @@ function waldboden(g,n,r){
     }
   }
   g.restore();
+}
+
+// Die Wellen werden auf dem bestehenden Bodengitter berechnet. Keine zweite
+// Bodenfläche, keine zusätzlichen Texturen und kein Flimmern an den Treppen.
+function wanderlicht(flaeche,n){
+  const uhr=flaeche.userData.zeit={value:0};
+  const wasser=[0,5,7,9,12].includes(n),wald=[1,3,6,11].includes(n);
+  const licht=wasser?[.065,.24,.27]:wald?[.29,.19,.065]:
+    n===4?[.35,.135,.026]:n===8?[.044,.18,.35]:[.18,.11,.15];
+  const material=flaeche.material;
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.uZeit=uhr;
+    shader.uniforms.uFarbe={value:new THREE.Vector3(...licht)};
+    shader.uniforms.uWelle={value: new THREE.Vector3(...(wasser?[1.58,2.14,.83]:wald?[1.25,.89,.36]:[.69,1.21,.51]))};
+    shader.vertexShader=`
+      uniform float uZeit;
+      uniform vec3 uWelle;
+      varying float vSonne;
+    `+shader.vertexShader.replace("#include <begin_vertex>",`
+      #include <begin_vertex>
+      vec2 p=position.xy*uWelle.xy;
+      float t=uZeit*uWelle.z;
+      float a=sin(p.x+.76*p.y+t+.58*sin(p.y-t));
+      float b=cos(p.y-.49*p.x-t*.67+.93*sin(p.x+t*.4));
+      vSonne=smoothstep(-1.25,1.85,a+b);
+    `);
+    shader.fragmentShader=`
+      varying float vSonne;
+      uniform vec3 uFarbe;
+    `+shader.fragmentShader.replace("#include <map_fragment>",`
+      #include <map_fragment>
+      diffuseColor.rgb*=vec3(.91)+uFarbe*vSonne;
+      diffuseColor.rgb+=.084*uFarbe*vSonne*vSonne;
+    `);
+  };
 }

@@ -1,4 +1,4 @@
-import {umfeld} from "./umfeld.mjs?v=21";
+import {umfeld} from "./umfeld.mjs?v=22";
 import {einzelstueck} from "./werkstatt.mjs?v=20";
 import {ebene} from "./hotel.mjs?v=20";
 import {inventar,hotelwand,hoteldekor} from "./hotelbau.mjs?v=20";
@@ -10,7 +10,7 @@ import {requisit} from "./requisiten.mjs?v=20";
 import {kulisse,panorama,nacht} from "./kulisse.mjs?v=13";
 import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=8";
-import { pflaster } from "./landschaft.mjs?v=21";
+import { pflaster } from "./landschaft.mjs?v=22";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
 import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=20";
 const mobil = matchMedia("(pointer: coarse)").matches;
@@ -1441,6 +1441,7 @@ export function grafik(canvas,klang) {
     welt.rotation.y=richtung<0?pi:0;
     tueren?.bewegen(s,folgt,og,dt,wartet);
     const boden=welt.userData.belag;
+    if(boden.userData.zeit)boden.userData.zeit.value=ruhig.matches?0:t;
     boden.material.color.set(richtung<0?0x9eeaff:0xffffff);
     ziel.set(folgt.x, 0, folgt.z);
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
