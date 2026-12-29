@@ -16,6 +16,7 @@
 - **Tempo:** Der tägliche Lauf wartete auf den Shop-Autopiloten, der seit dem 21.12. gar keinen Zusatz mehr setzt. Sperre fällt weg, solange die Marke auf main steht; Tageszähler und letzter Nachlauf kommen aus dem Ledger (`stand.json` blieb seit dem 22.12. stehen, weil Neustarts den Lauf vor dem Schlussschreiben beenden).
 - **Offen:** FR/IT-Titel bei Google tragen noch «| LuxeStyle» (Übersetzungen von meta_title).
 - **Stand 09:32 UTC:** 465 von 465 live ohne Zusatz zurückgelesen, `impressionen=ja` gesetzt, der Tageslauf geht mit Neuem weiter (heute bis 3'000).
+- **Wiedervorlagen 29.12.:** Musikvergleich TikTok noch ohne Ergebnis (eigene Musik n=18 Ø 2.02 s, Trendton n=13 Ø 2.32 s; nötig je 30, neuer Termin 10.01.). Warenkorb-Mail XEGbTB seit 15.12.: 0 Empfänger, 0 Rückläufer. Das ist KEIN Defekt: In Shopify gab es seither nur drei abgebrochene Kassen, alle Testroboter, die der Filter ausschliesst; die Vorlage trägt seit dem 27.12. «5–20 Werktage». BAZL: nur die Autoantwort vom 19.12., neuer Termin 05.01.
 - Mails: Agentur-Werbung (Zoho) und fünf Hinweise (Gmail: Auszahlung, Pinterest, DSers-Abo, #1073, Ahrefs abannews) abgelegt. HubSpot schliesst das unbenutzte Gratis-Konto «Aban» heute, falls niemand sich anmeldet; der Shop nutzt es nicht.
 
 ## 29.12.2026 🧶 «Daunenjacke» ohne Daunen, «Baumwollmantel» ohne Baumwolle · 📏 «Länge 40 cm» · 📦 neue Artikel täglich zu ChatGPT
