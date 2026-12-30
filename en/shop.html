@@ -62,6 +62,7 @@
     </ul>
   </div>
 
+  <p hidden id="shop-hinweis" tabindex="-1" style="flex:none;margin:.6rem 0;padding:.6rem;border-left:3px solid #92400e;background:#fffbeb">The offers have changed. Please check the product and price, then select again.</p>
   <div class="grid" id="shop"></div>
 
   <section style="margin:2.4rem 0 0">
@@ -138,13 +139,45 @@
     function knopfSichtbar(karte){
       return sichtbarImFenster(karte&&karte.querySelector('.btn'));
     }
+    // Touch-Geräte bestimmen das Klickziel teils erst beim Loslassen.
+    // Nach dem Neuzeichnen kann dort schon ein anderes Angebot liegen.
+    var gedrueckt;
+    var hinweis=document.getElementById('shop-hinweis');
+    function gleicheWahl(wahl,link){
+      return link && wahl.href===link.getAttribute('href') && wahl.text===link.textContent;
+    }
+    document.addEventListener(window.PointerEvent?'pointerdown':'touchstart',function(e){
+      var link=e.target.closest('a[href]'), karte=e.target.closest('.card');
+      gedrueckt={stand:gezeigt,imShop:el.contains(e.target),id:karte&&karte.id,
+                 href:link&&link.getAttribute('href'),text:link&&link.textContent};
+    },{capture:true,passive:true});
+    document.addEventListener(window.PointerEvent?'pointercancel':'touchcancel',function(){
+      gedrueckt=null;
+    },true);
+    document.addEventListener('click',function(e){
+      var start=gedrueckt;
+      gedrueckt=null;
+      if(!hinweis.hidden&&el.contains(e.target)&&e.target.closest('a[href]'))hinweis.hidden=true;
+      if(!start||start.stand===gezeigt||(!e.detail&&!e.pointerType))return;
+      var link=e.target.closest('a[href]'), karte=e.target.closest('.card');
+      if(!start.imShop&&!el.contains(e.target))return;
+      if(!link&&!start.href)return;
+      if(start.id===(karte&&karte.id)&&gleicheWahl(start,link))return;
+      e.preventDefault();
+      // Direkt vor dem Angebot kann man es mit Tab oder per Antippen neu wählen.
+      var produkt=(start.id&&document.getElementById(start.id))||karte;
+      var knopf=produkt&&produkt.querySelector('.btn');
+      (knopf||el).before(hinweis);
+      hinweis.hidden=false;
+      hinweis.focus();
+    },true);
     function render(items){
       var stand=JSON.stringify(items);
       if(stand===gezeigt)return;
       gezeigt=stand;
       var aktiv=el.contains(document.activeElement)&&document.activeElement.tagName==='A'?document.activeElement:null;
       var karte=aktiv&&aktiv.closest('.card');
-      var fokus=karte?{id:karte.id,href:aktiv.getAttribute('href'),sichtbar:sichtbarImFenster(aktiv)}:null;
+      var fokus=karte?{id:karte.id,href:aktiv.getAttribute('href'),text:aktiv.textContent,sichtbar:sichtbarImFenster(aktiv)}:null;
       var anker=location.hash.slice(1);
       var sichtbar=anker&&knopfSichtbar(document.getElementById(anker));
       if(!items||!items.length){el.innerHTML='<p>Kits are in preparation. <a href="https://abannews.beehiiv.com/subscribe" style="color:#b45309">Subscribe</a> to hear first.</p>';return;}
@@ -163,11 +196,11 @@
         if(!fokus&&(!hashGesprungen||(sichtbar&&!knopfSichtbar(t))))t.scrollIntoView({block:'center'});
         hashGesprungen=true;
       }
-      // Bei einem neuen Kaufziel die sichtbare Karte halten. Der neue Link
+      // Bei neuem Preis oder Kaufziel die sichtbare Karte halten. Der Link
       // muss bewusst ausgewählt werden und darf keinen Tastendruck erben.
       if(fokus){
         var neu=document.getElementById(fokus.id);
-        var ziel=neu&&Array.from(neu.querySelectorAll('a[href]')).find(function(a){return a.getAttribute('href')===fokus.href;});
+        var ziel=neu&&Array.from(neu.querySelectorAll('a[href]')).find(function(a){return gleicheWahl(fokus,a);});
         if(ziel){
           ziel.focus({preventScroll:true});
           if(fokus.sichtbar&&!sichtbarImFenster(ziel))ziel.scrollIntoView({block:'center'});

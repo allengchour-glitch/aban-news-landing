@@ -96,6 +96,14 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Kaufwahl bei einem Katalogwechsel
+
+GEMESSEN am 30.12.2026 mit simulierten Katalogänderungen. Auf beiden
+Shopseiten löste das Loslassen nach einer Umsortierung im korrigierten
+Test keinen fremden Kaufweg mehr aus. Die Eingabetaste übernahm keinen
+geänderten Preis. Keine Änderung an Angeboten oder Zahlungslinks.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kaufwahl-bei-einem-katalogwechsel).
+
 ## Codex · Kit-Download und Hochzeitsbudget
 
 GEMESSEN am 30.12.2026 im Test mit simulierten Zahlungen. Nach einem

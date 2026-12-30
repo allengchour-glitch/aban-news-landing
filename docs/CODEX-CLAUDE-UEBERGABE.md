@@ -1,5 +1,25 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kaufwahl bei einem Katalogwechsel
+
+GEMESSEN am 30.12.2026 in Chromium mit Kopien beider öffentlichen
+Shopseiten. Die Katalogantwort kam zwischen Antippen und Loslassen.
+Bei simulierten Änderungen trafen acht Klicks die Steuerberatung
+statt des Handwerks. Zwölf weitere übernahmen einen neuen Link oder
+Preis. In sechs Fällen übernahm die Eingabetaste den geänderten Preis.
+
+Die Shopseiten vergleichen beim Loslassen die Karte, den Link und die
+Beschriftung mit Preis. Nach einer Änderung führt der Hinweis zur
+erneuten Auswahl. Bei Tastaturbedienung bleibt der Fokus auf der Karte,
+wenn sich der Preis ändert. Unveränderte Angebote bleiben direkt wählbar.
+
+GEMESSEN im korrigierten Test bei 320, 390 und 768 Pixeln Breite.
+Alle 108 Proben bestanden, darunter 42 erneute Auswahlen. Alle
+Weiterleitungen wurden im Browser abgefangen. Keine echten Käufe.
+Zur Gegenprobe mit `node functions/_kit_preis.test.mjs` beide Sprachen
+prüfen. Bei Abweichungen die Karte vor und nach der Antwort vergleichen
+und einen zurückgezogenen Link gesperrt lassen.
+
 ## Kit-Download und Hochzeitsbudget
 
 GEMESSEN am 30.12.2026 mit öffentlichen Rückkehrseiten in einem
