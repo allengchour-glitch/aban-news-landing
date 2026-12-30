@@ -1,25 +1,17 @@
-# Titelprobe-Fein — Stand 2026-12-28 21:22 UTC
+# Titelprobe-Fein — Stand 2026-12-29 21:49 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 38 · gesetzt 38 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 5 · gesetzt 5 · fehler 0.
 
-- 15 → Shirts & Tops
-- 10 → Pants
-- 2 → Necklaces
-- 2 → Coats & Jackets
-- 1 → Charms & Pendants
-- 1 → Swimwear
-- 1 → Vests
-- 1 → Pajamas
-- 1 → Watches
-- 1 → Jewelry Sets
+- 1 → Pants
 - 1 → Rings
-- 1 → Bracelets
-- 1 → Outfit Sets
+- 1 → Necklaces
+- 1 → Shirts & Tops
+- 1 → Watches
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (0)
 
 
-## Ohne Treffer — bleibt grob (117)
+## Ohne Treffer — bleibt grob (119)
 
 - Grosser Schal mit Muster und Fransen  [G: Coats & Jackets]
 - Sonnenhut mit Gesichtsmaske und breiter Krempe  [G: Swimwear]
@@ -35,6 +27,7 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 38 · ges
 - Capri-Schwimmanzug mit Farbverlauf  [G: Swimwear]
 - Langes Trägerkleid mit gerafftem Oberteil  [G: Jumpsuits & Rompers]
 - Catsuit aus Netzstoff mit Farbverlauf für Damen  [G: Jumpsuits & Rompers]
+- Damenpullunder mit V-Ausschnitt und Winkelstreifen  [G: Vests]
 - Herren-Funktionsveste mit Taschen  [G: Vests]
 - Trägerbody mit eckigem Ausschnitt  [G: Jumpsuits & Rompers]
 - Midikleid mit Blumenprint und V-Ausschnitt  [G: Skirts]
@@ -45,7 +38,7 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 38 · ges
 - Vintage-Blumenstecker  [G: Earrings]
 - Neckholder-Maxikleid mit Blumendruck  [G: Skirts]
 - Kleid mit V-Ausschnitt, vorne kürzer  [G: Skirts]
-- Vintageschmuck-Kollier  [G: Necklaces]
+- Kollier mit runden Schmucksteinen und Metallgliedern  [G: Necklaces]
 - Blumenprint-Midi mit Volantsärmeln und A-Silhouette  [G: Dresses]
 - Petticoat aus Tüll  [G: Dresses]
 - Blaues Denim für Herren  [G: Pants]
@@ -58,6 +51,7 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 38 · ges
 - Leichte Golf-Bekleidung für Herren  [G: Activewear]
 - One-Shoulder-Jeanskleid mit Gürtel  [G: Skirts]
 - Sommerkleid mit Blumenmuster und Gürtel  [G: Skirts]
+- Strickpullunder für Herren mit feinem Strukturmuster  [G: Vests]
 - Herzbox mit Rose für Schmuck, in Schloss-Form  [G: Necklaces]
 - Minikleid im Western-Stil mit Fransen  [G: Skirts]
 - Paillettenbody mit Fransen, einärmelig  [G: Jumpsuits & Rompers]
@@ -66,7 +60,7 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 38 · ges
 - Wickelkleid mit Punkten und Volant  [G: Skirts]
 - Ärmelloses Maxikleid mit Gürtel  [G: Skirts]
 - Langes Spitzenkleid mit kurzen Ärmeln, Weiss  [G: Skirts]
-- Midikleid im Patchwork-Look, kurzärmlig  [G: Skirts]
+- Midikleid für Damen mit gestreiften Keileinsätzen  [G: Skirts]
 - Kurzes Strickkleid mit Volantärmeln  [G: Skirts]
 - Etuikleid mit V-Ausschnitt und Volant  [G: Skirts]
 - Kurzes Kleid mit V-Ausschnitt, gerade geschnitten  [G: Pants]
@@ -126,7 +120,7 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 38 · ges
 - Schmetterlingsbrosche aus Kupfer  [G: Bracelets]
 - Titaniumstahl-Band für Herren  [G: Bracelets]
 - Trägerloses Minikleid in Lederoptik  [G: Skirts]
-- Langes schulterfreies Kleid mit Flechtausschnitt  [G: Skirts]
+- Maxikleid für Damen mit Bändern über den Schultern  [G: Skirts]
 - Überwurf mit Schalkragen in Kaschmir-Optik  [G: Coats & Jackets]
 - Häkel-Strandkleid mit V-Ausschnitt  [G: Coats & Jackets]
 - Sportlicher Einfarbiger Jogging-Strampler  [G: Jumpsuits & Rompers]
