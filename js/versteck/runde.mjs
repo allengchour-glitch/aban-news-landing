@@ -1,3 +1,4 @@
+import {grundplan} from "./wohnung.mjs?v=790fda56c764";
 import {grundriss,liftort} from "./stockwerke.mjs?v=23";
 import {hotelplan,ebene} from "./hotel.mjs?v=20";
 import {sprungStart,fliegen,durchgaenge,amLift} from "./flucht.mjs?v=20";
@@ -96,6 +97,7 @@ const hoefe = [
 ];
 import {stadtplan} from "./stadt.mjs?v=d9579b48693a";
 export function karte(n, a = randfeld, platz=false, planNr=0) {
+  if(platz&&n===0&&planNr<0)return kollision(grundplan(a,-planNr-1),a);
   if(platz&&n===6&&a===randfeld)return kollision(stadtplan(a),a);
   if(!platz){
     const stock=[0,1,2].map(og=>{

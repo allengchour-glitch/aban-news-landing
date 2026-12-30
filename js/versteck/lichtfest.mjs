@@ -149,9 +149,9 @@ export function kulisse(T,sz,sonne,saum,himmel){
   const pinsel=himmelsbild.getContext("2d"),panorama=new T.CanvasTexture(himmelsbild);
   const regen=satz(box,leuchten,200),rad=satz(box,leuchten,170),wolken=satz(kugel,material,80);
   let farbstufe=-1;
-  function wetter(n,zeit,nass){
+  function wetter(n,zeit,nass,schnee){
     const quer=innerWidth>innerHeight;
-    const stufe=Math.round(n*32)+Number(nass)*40+Number(quer)*80;
+    const stufe=Math.round(n*32)+Number(nass)*40+Number(quer)*80+Number(schnee)*160;
     if(farbstufe!==stufe){
       farbstufe=stufe;
       const c=pinsel,verlauf=c.createLinearGradient(0,0,0,440);
@@ -168,12 +168,19 @@ export function kulisse(T,sz,sonne,saum,himmel){
       c.shadowColor="#ffe08d";c.shadowBlur=48;
       c.beginPath();c.ellipse(585,94+Math.sin(n*Math.PI)*24,quer?17:45,quer?35:23,0,0,7);c.fill();
       c.shadowBlur=0;
+      if(schnee){c.fillStyle="#cff0ff55";c.fillRect(0,0,768,768)}
       if(nass){c.fillStyle="#35476c80";c.fillRect(0,0,768,768)}
       panorama.needsUpdate=true;
     }
     sz.background=panorama;
     regen.count=rad.count=wolken.count=0;
-    if(nass)for(let i=0;i<200;i++)
+    if(schnee)for(let i=0;i<200;i++){
+      const x=i*3.717%22-11+Math.sin(zeit*.81+i)*.46;
+      const y=9-(zeit*(.74+i%7*.09)+i*1.13)%9;
+      const d=.05+.018*(i%4);
+      teil(regen,0xf2faff,x,y,i*4.547%22-11,d,d,d,zeit+i);
+    }
+    else if(nass)for(let i=0;i<200;i++)
       teil(regen,0x95c4f4,i*3.717%22-11,9-(zeit*6+i*1.13)%9,i*4.547%22-11,.013,.22,.013,-.12);
     for(let i=0;i<8;i++){
       const x=(i*13.9+zeit*.32)%46-23,y=7.5+i%3*1.45;
@@ -223,7 +230,7 @@ export function kulisse(T,sz,sonne,saum,himmel){
     if(t-letztes<1/(ruhig?8:30))return;
     letztes=t;eck.count=rund.count=0;
     const zeit=ruhig?3:t;
-    wetter(nacht,zeit,s.regen&&!ruhig);
+    wetter(nacht,zeit,!!s.regen&&!ruhig,!!s.schnee&&!ruhig);
     hafen(zeit);
     // Die Hochbahn bleibt oberhalb der Fußgängerzone.
     for(const z of [-9.8,-9.14])teil(eck,0x375978,0,3.99,z,26,.12,.14);
