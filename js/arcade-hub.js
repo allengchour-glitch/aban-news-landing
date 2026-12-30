@@ -461,7 +461,7 @@
     }
     if (!O.sichtbar) st.append(knopf("Online gehen",async () => { if (await online_an()) $("ich").click(); },"knopf gelb"));
     st.append(aktionen,titel,liste,leer,knopf(platz === null ? "Öffentliche Lobby erstellen" : "Lobby schließen", () => $("posten").click()),mehr);
-    extras.append(knopf("Spielraum & Benachrichtigungen", () => { zu(); $("zurLobby").click(); }));
+    aktionen.append(knopf("Handy-Mitteilungen", () => { zu(); $("zurLobby").click(); }));
     if (window.AbanTeam) extras.append(knopf("Privaten Einladungslink teilen", () => { zu(); window.AbanTeam.einladen(); }));
     extras.append(knopf("Name und Figur ändern", () => { zu(); anmeldung(p); }),
       knopf("Profil wechseln", async () => { zu(); await O.abmelden(); D.aktiv = ""; sichern(); anmeldung(); }));

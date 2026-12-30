@@ -165,6 +165,7 @@
       if (!duell) { lobby = gemeldet = undefined; wunsch = ""; }
       const s = sichtbar();
       leg(SICHTBAR, null);
+      leg("arcadePushBis", null);
       aktualisierePost([], "");
       melde();
       if (s) await ruf("leave", { token: s.token }).catch(() => {});

@@ -149,7 +149,13 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 #tools{display:flex;gap:6px;flex-wrap:wrap}
 #tools button{white-space:nowrap}
 #alerts{color:var(--muted);line-height:1.35;font-size:14px}
-#alerts button{margin-top:8px}
+#alerts button{margin-top:8px;width:100%;min-height:46px}
+#alerts[open]{background:#232a3d;padding:14px;border-radius:16px}
+#alerts summary{cursor:pointer;color:white;font-weight:750;padding:7px 0}
+#alerts p{margin:7px 0}
+#notifyMe[aria-pressed="false"]{background:var(--lime);color:#14200a}
+#pushHelp:not(:empty){color:white}
+#alerts,#goOnline{scroll-margin-top:100px}
 #stimme{font:600 14px system-ui;background:#161a28f5;box-shadow:0 4px 20px #0007;position:fixed;z-index:2147483646;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid var(--line);padding:7px 9px;border-radius:18px;text-align:center;max-width:96vw;width:max-content}
 #stimme .row{gap:5px;justify-content:center}
 #stimme button{font:600 13px system-ui;height:38px;padding:0 10px;border-radius:12px}
@@ -188,7 +194,13 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
   <div id="directory" hidden>
    <div class="row"><span id="myName"></span><button id="offline">Offline gehen</button></div>
    <div id="publicBox"><small>Eine Person kann beitreten. Mikro aus.</small></div>
-   <details id="alerts"><summary>Handy-Benachrichtigungen</summary><p>Bei einer Einladung oder einer Zusage. Auf dem Sperrbildschirm erscheinen keine Namen oder Chattexte. Für die Zustellung speichern wir die Push-Adresse bis zu 30 Tage. Offline gehen beendet die Benachrichtigungen.</p><button id="notifyMe">Mitteilungen aktivieren</button><p id="pushHelp" role="status"></p></details>
+   <details id="alerts"><summary>Handy-Mitteilungen</summary>
+    <p>Bei Einladungen und Zusagen. Namen und Chattexte bleiben privat.</p>
+    <button id="notifyMe" type="button">Mitteilungen aktivieren</button>
+    <button id="pushTest" type="button" hidden>Anzeige auf diesem Handy testen</button>
+    <p id="pushHelp" role="status"></p>
+    <small>Die Push-Adresse bleibt bis zu 30 Tage gespeichert. „Offline gehen“ beendet die Mitteilungen.</small>
+   </details>
   </div>
   <div class="row"><input id="who" type="search" placeholder="Spieler oder Spiel suchen" aria-label="Spieler oder Spiel suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
   <div id="players"></div>
@@ -223,7 +235,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <div id="stimme" hidden><span id="sprachStatus" role="status"></span><div class="row">
 <button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
-<script src="/js/arcade-presence.js?v=20"></script>
+<script src="/js/arcade-presence.js?v=76b7091c3ee7"></script>
 <script src="/js/arcade.js?v=3c36dd127e80"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
@@ -712,7 +724,7 @@ $('goOnline').onsubmit=async e=>{
   const data=read('abanProfile');
   const active=data?.liste?.find(p=>p.id===data.aktiv);
   await online.anmelden(name,avatar());
-  AbanArcade.setName(name);paintAvatar();showPeople();
+  AbanArcade.setName(name);paintAvatar();showPeople();zeigeMitteilungen();
  }catch{feedback('Online-Anmeldung fehlgeschlagen. Prüfe die Verbindung und den Browserspeicher.')}
  finally{btn.disabled=false}
 };
@@ -770,6 +782,7 @@ function pushLabel(){
  const enabled=read(pushState)>Date.now()&&window.Notification?.permission==='granted';
  notify.textContent=enabled?'Mitteilungen deaktivieren':'Mitteilungen aktivieren';
  notify.setAttribute('aria-pressed',String(enabled));
+ $('pushTest').hidden=!enabled;
 }
 async function disablePush(){
  if(!read(pushState))return;
@@ -783,7 +796,7 @@ async function disablePush(){
 }
 notify.onclick=async()=>{
  const info=$('pushHelp');
- if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
+ if((/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
   info.textContent='In Safari auf „Teilen“ und „Zum Home-Bildschirm“ tippen. Dann die App vom Home-Bildschirm öffnen und hier Mitteilungen aktivieren (ab iOS 16.4).';
   return;
  }
@@ -806,13 +819,34 @@ notify.onclick=async()=>{
   if(old&&String(new Uint8Array(old.options.applicationServerKey))!==String(bytes))await old.unsubscribe();
   const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
   try{await online.push('pushOn',sub.endpoint)}
-  catch(e){await sub.unsubscribe();throw e}
+  catch(e){if(!old||old.endpoint!==sub.endpoint)await sub.unsubscribe();throw e}
   save(pushState,Date.now()+29*86400000);
   info.textContent='Aktiv. Anfragen gelten drei Minuten. Wenn du länger als 15 Minuten weg bist, verschwindest du aus der Online-Liste.';
  }catch{info.textContent='Änderung fehlgeschlagen. Bitte prüfe die Freigabe und versuche es erneut.'}
  finally{pushLabel();notify.disabled=false}
 };
+function zeigeMitteilungen(){
+ if(session||location.hash!=='#mitteilungen')return;
+ if($('contacts').hidden)listOpen(true);
+ const an=online.sichtbar;
+ $('alerts').open=true;
+ if(!an)feedback('Für Mitteilungen zuerst mit einem Spitznamen online gehen.');
+ requestAnimationFrame(()=>$(an?'alerts':'goOnline').scrollIntoView({block:'center'}));
+}
+$('pushTest').onclick=async()=>{
+ const info=$('pushHelp');
+ try{
+  const reg=await navigator.serviceWorker.getRegistration('/');
+  if(!await reg?.pushManager.getSubscription()){
+   save(pushState,0);pushLabel();info.textContent='Bitte Mitteilungen neu aktivieren.';return;
+  }
+  await reg.showNotification('Aban Arcade',{body:'Test · So erscheinen deine Einladungen.',icon:'/icons/arcade-app-192.png',tag:'aban-test',data:{arcade:true}});
+  info.textContent='Test auf diesem Gerät ausgelöst. Prüfe deine Mitteilungen.';
+ }catch{info.textContent='Prüfe die Mitteilungen in den Handy-Einstellungen.'}
+};
 pushLabel();
+zeigeMitteilungen();
+addEventListener('hashchange',zeigeMitteilungen);
 navigator.serviceWorker?.addEventListener('message',e=>{
  if(e.data?.arcade==='zurueck'){
   online.auffrischen();
