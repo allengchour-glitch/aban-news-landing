@@ -90,7 +90,13 @@ select,form input{min-height:46px;width:100%}
 #direct{background:#171b27;border:1px solid var(--line);margin-bottom:18px;padding:14px 18px;border-radius:20px}
 #direct .row{justify-content:space-between;gap:8px}
 #direct strong{display:flex;gap:8px;align-items:center;font-size:18px}
-#direct strong svg{color:var(--lime)}
+#direct strong svg{color:var(--lime);flex:none}
+#direct .lobbyTitel{display:grid;gap:3px;line-height:1.18}
+#lobbyZahl{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:#c2cbda}
+#lobbyZahl.aktiv{color:#73eed2}
+#lobbyZahl.aktiv::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#toggleList{flex:none}
+@media(max-width:355px){#direct strong svg{display:none}#direct strong{font-size:15px}}
 #toggleList,#players button,#inbox button:first-child{background:var(--lime);color:#14200a}
 #contacts,#directory,#players,#inbox:not(:empty){display:grid;gap:12px;margin-top:12px}
 #contacts small,#players,#feedback{color:var(--muted)}
@@ -235,7 +241,7 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <div id="searchBox" hidden><input id="query" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"></div>
 <section id="direct" aria-label="Öffentliche Lobby">
  <div class="row"><button id="duoZurueck" hidden></button><button id="duoLoeschen" hidden>Vergessen</button></div>
- <div class="row"><strong><i data-icon="people"></i> Öffentliche Lobby</strong><button id="toggleList" aria-expanded="false" aria-controls="contacts">Lobby öffnen</button></div>
+ <div class="row"><strong><i data-icon="people"></i> <span class="lobbyTitel">Öffentliche Lobby<small id="lobbyZahl" role="status">Lädt …</small></span></strong><button id="toggleList" aria-expanded="false" aria-controls="contacts">Lobby öffnen</button></div>
  <div id="gruppenListe" hidden></div>
  <div id="inbox" aria-live="polite"></div>
  <div id="contacts" hidden>
@@ -770,6 +776,12 @@ function action(title,fn){
  return button;
 }
 function showPeople(){
+ const zahl=$('lobbyZahl');
+ const anzahl=online.gestoert||!online.leute?null:
+  online.leute.filter(p=>!p.self&&!p.inaktiv).length+Number(online.sichtbar);
+ const text=online.gestoert?'Liste offline':anzahl===null?'Lädt …':anzahl+' online';
+ if(zahl.textContent!==text)zahl.textContent=text;
+ zahl.classList.toggle('aktiv',anzahl>0);
  if(session||$('contacts').hidden)return;
  $('goOnline').hidden=online.sichtbar;
  $('directory').hidden=!online.sichtbar;
@@ -875,6 +887,7 @@ $('update').onclick=()=>online.auffrischen();
 $('who').oninput=showPeople;
 addEventListener('arcade-post',postfach);
 addEventListener('arcade-leute',showPeople);
+showPeople();
 online.betreten=data=>{
  if(data?.offen&&data.gast&&!accepting)return false;
  if(session||!online.sichtbar||!data||!/^[0-9a-f]{20}$/.test(data.raum)||!Number.isFinite(data.bis)||data.bis<=Date.now())return false;
