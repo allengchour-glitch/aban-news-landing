@@ -23,7 +23,7 @@ function schritt(s){phase=s;console.log(s)}
   await ctx.route('**/api/arcade-online*',r=>r.abort());
   await ctx.route('**/api/umleitung',async r=>{
     await new Promise(resolve=>setTimeout(resolve,1200));
-    const res=await r.fetch();console.log('App TURN HTTP',res.status());await r.fulfill({response:res});
+    await r.continue();
   });
   await ctx.addInitScript(({raum,gast})=>{
     if(window!==top)return;
@@ -53,6 +53,7 @@ function schritt(s){phase=s;console.log(s)}
     };
   },{raum,gast});
   const p=await ctx.newPage();
+  p.on("response",r=>{if(r.url().endsWith("/api/umleitung"))console.log("App TURN HTTP",r.status())});
   p.setDefaultTimeout(60000);
   p.on('console',m=>{if(/^(TURN-Adresse erhalten|ICE-Code \d+)$/.test(m.text()))console.log(m.text())});
   p.on('pageerror',e=>console.log('Seitenfehler',e.name));
