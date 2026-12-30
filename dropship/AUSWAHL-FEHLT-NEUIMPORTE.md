@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-30 19:00 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-30 20:16 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-27` · gemessen 16 · **2 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 2, teilweise: 0, keine: 0; Preisspanne > 2×: 0) · 1 CJ-Variante: 14 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-27` · gemessen 17 · **3 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 3, teilweise: 0, keine: 0; Preisspanne > 2×: 0) · 1 CJ-Variante: 14 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -8,3 +8,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 |---|---|---|---|---|---|
 | Aromatherapieöl für Auto – 100–200 ml (`aromatherapieol-fur-auto-100-200-ml-672100`) | 11 | 11 | 3.11–3.11 | 21.90 | LULU Store Fragrance, Big Orange Benefit, Longjing Spring Tea, Manlonggui Rain |
 | Neonlicht mit Einhorn-Motiv und Tischsockel (`neonlicht-mit-einhorn-motiv-und-tischsockel-878e04`) | 3 | 3 | 20.44–23.0 | 46.90 | As shown-EU, As shown-US, As shown-UK |
+| Kauspielball für Hunde mit Plüscheinsätzen (`kauspielball-fur-hunde-mit-pluscheinsatzen-652300`) | 3 | 3 | 4.19–4.19 | 16.90 | Rock Yellow, Oli Powder, Bondi Blue |

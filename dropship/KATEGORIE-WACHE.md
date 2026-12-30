@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-30T18:39Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-30T20:13Z
 
-Aktive gescannt: 11 · ohne Kategorie: 11 · heute gesetzt: 0 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 12 · ohne Kategorie: 12 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -9,4 +9,8 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 - Büro & Home Office: 9
 - Trend-Produkt: 2
+
+## Beispiele (heute gesetzt)
+
+- herren-sneaker-mit-gummisohle-und-schnurung-465024 · Herrenschuhe → Apparel & Accessories > Shoes
 
