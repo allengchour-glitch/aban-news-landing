@@ -917,3 +917,5 @@ CJGY102545401AZ	2026-12-29	cj	538	ready	schwach<720
 CJLY172790801AZ	2026-12-29	vorrat	766	anderes-produkt	
 CJLY241042201AZ	2026-12-30	vorrat	540	schnitt-3	schwach<720
 CJJK216675524XC	2026-12-30	vorrat	720	ready	
+CJBHNSNS05916-35-Black	2026-12-30	vorrat	540	schnitt-3	schwach<720
+CJLY194278601AZ	2026-12-30	vorrat	540	ready	schwach<720

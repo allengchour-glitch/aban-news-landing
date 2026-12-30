@@ -474,3 +474,4 @@ CJMY187079002BY	2026-12-29	FREMDMARKE: NASA, National Aeronautics and Space Admi
 CJLY169632301AZ	2026-12-29	schnitt 3: UNGEEIGNET: nur 3.3 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJLY172790801AZ	2026-12-29	FILM ZEIGT ANDERES PRODUKT: Figurbetonte Mini-Kleider: ein hellrosa/weißes ärmelloses Kleid mit Bustier und Schnürung 
 CJLY241042201AZ	2026-12-30	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJBHNSNS05916-35-Black	2026-12-30	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 3 lateinische Woerter (sell, ship, source); halbtransparentes Wasserzeichen bei [264, 240, 370, 94] (Dropshipping.com, sourceand, ship); Fremdtext: halbtransparentes Wasserzeichen bei [264, 240
