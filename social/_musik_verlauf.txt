@@ -1067,3 +1067,4 @@
 2026-12-29T21:06:29.125Z	luxe-epic-spielerisch.wav	31.04	haustier	cjreel-CJGY102545401AZ	stimme:nein	anteil		ab:B
 2026-12-30T04:32:00.030Z	luxe-epic-trailer.wav	44.5	mode	cjreel-CJJK216675524XC	stimme:nein	anteil		ab:A
 2026-12-30T04:36:34.077Z	mixkit-new-york-427.mp3	58.25	mode	cjreel-CJLY194278601AZ	stimme:nein	anteil		ab:A
+2026-12-30T08:45:38.248Z	luxe-epic-glamour.wav	47.54	mode	cjreel-CJLY225141401AZ	stimme:nein	anteil		ab:A
