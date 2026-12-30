@@ -1,9 +1,11 @@
-import {platznetz} from "./platznetz.mjs?v=b82a7e768285";
+import {platznetz} from "./platznetz.mjs?v=db8b1ec98822";
 import {neu,person,karte,tick} from "./runde.mjs?v=836dcc651bbb";
 import {amOrt,stationen,ausflug,bewegen} from "./strand.mjs?v=d18b5f5ddb66";
 
 const $=id=>document.getElementById(id);
 const O=window.AbanOnline,box=$("stadt"),canvas=$("stadtbild"),taste=$("reden");
+const app=document.documentElement.classList.contains("arcadeApp");
+let stadtOffen=location.hash==="#stadt";
 const andere=new Map(),namen=new Map(),tasten=new Set();
 const s={...neu(),welt:6,radius:11},feld=karte(6,11,true);
 let ich,netz,bild,imBlick=true,vorher=0,anmeldung="",generation=0,pausiert=false;
@@ -116,15 +118,45 @@ function freieStelle(x,z){
   }
   return {x:0,z:0};
 }
+// Die Peer-Wache greift erst nach dem ersten erfolgreichen Kontakt.
+let erneut,versuche=0;
+function verbinden(nr){
+  const aktuell=()=>generation===nr&&netz===verbindung;
+  const verbindung=platznetz(O,stand,empfang,weg,audio,t=>{
+    if(!aktuell())return;
+    if(!t){clearTimeout(erneut);erneut=null;versuche=0;taste.disabled=false}
+    hinweis(t);
+  },()=>{
+    if(!aktuell()||erneut)return;
+    hinweis("Stadt offline · Neuer Versuch folgt …");
+    taste.disabled=true;
+    erneut=setTimeout(wiederholen,Math.min(30000,2000*2**versuche++));
+  });
+  netz=verbindung;
+  function wiederholen(){
+    if(!aktuell())return;
+    erneut=null;
+    if(document.hidden||!navigator.onLine){
+      erneut=setTimeout(wiederholen,5000);
+      return;
+    }
+    if(ton.aktiv){hinweis("Stadt offline · Zum Verbinden auflegen");erneut=setTimeout(wiederholen,5000);return}
+    verbindung.ende();
+    verbinden(nr);
+    taste.disabled=false;
+    hinweis("Verbinde mit dem Platz …");
+  }
+}
 async function starten(){
   $("stadtLink").hidden=!O?.sichtbar;
-  if(!O?.sichtbar||pausiert||document.body.inert){beenden();return}
+  if((app&&!stadtOffen)||!O?.sichtbar||pausiert||document.body.inert){beenden();return}
   const profil=O.spielname+"."+O.spielbild;
   if(profil===anmeldung){netz?.abgleich();return}
   beenden();
   anmeldung=profil;
   const nr=++generation;
   box.hidden=false;
+  if(app)gross(true);
   ich=person("aban-city-"+O.stadt,O.spielname);
   stil(ich,look(),O.spielbild);
   ich.x=(parseInt(O.stadt.slice(0,4),16)%3-1)*1.14;
@@ -135,20 +167,22 @@ async function starten(){
   try{
     const {grafik}=await vorbereiten();
     if(nr!==generation)return;
-    netz=platznetz(O,stand,empfang,weg,audio,hinweis);
+    verbinden(nr);
     taste.disabled=false;
-    if(location.hash==="#stadt")gross(true);
+    if(!app&&location.hash==="#stadt")gross(true);
     bild??=grafik(canvas,null,true);
     vorher=performance.now();
     requestAnimationFrame(t=>frame(t,nr));
     aktualisieren();
   }catch{
+    if(!netz)technik=null;
     hinweis(netz?"3D ist hier nicht verfügbar. Der Sprachchat bleibt nutzbar.":"Stadt nicht erreichbar. Bitte neu laden.");
   }
 }
 function beenden(){
   if(!anmeldung)return;
   generation++;anmeldung="";
+  clearTimeout(erneut);erneut=null;versuche=0;
   netz?.ende();netz=null;ton={};
   taste.disabled=true;
   andere.clear();namen.clear();$("schilder").replaceChildren();
@@ -294,6 +328,12 @@ $("hoeren").onclick=()=>netz?.stimme.hoeren();
 $("dabei").onclick=()=>{listenstand="";$("treffListe").showModal();aktualisieren();ruhe()};
 $("schliessen").onclick=()=>$("treffListe").close();
 function gross(an){
+  if(app&&!an&&anmeldung){
+    stadtOffen=false;
+    beenden();
+    $("appStadt").focus({preventScroll:true});
+    return;
+  }
   box.classList.toggle("weite",an);
   $("gross").setAttribute("aria-expanded",String(an));
   $("gross").textContent=an?"Verkleinern":"⛶ Größer";
@@ -301,13 +341,17 @@ function gross(an){
   ruhe();
 }
 $("gross").onclick=()=>gross(!box.classList.contains("weite"));
-$("zurListe").onclick=()=>{gross(false);$("finden").scrollIntoView({block:"center"})};
+$("zurListe").onclick=()=>{gross(false);if(!app)$("finden").scrollIntoView({block:"center"})};
 $("stadtLink").onclick=e=>{
   e.preventDefault();
+  if(app){
+    if(!O?.sichtbar){$("ich").click();return}
+    stadtOffen=true;starten();return;
+  }
   if(box.hidden){$("online").scrollIntoView();$("geh").focus();return}
   gross(true);
 };
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("treffListe").open)gross(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]"))gross(false)});
 new IntersectionObserver(([e])=>{
   imBlick=e.isIntersecting;
   if(!imBlick)ruhe();
