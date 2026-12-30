@@ -23980,3 +23980,8 @@ gid://shopify/Product/16861528916359	15->0	Handtasche in Lackoptik mit geflochte
 gid://shopify/Product/16861921018247	63->0	Herren-Sneaker in Wildlederoptik mit heller Sohle
 gid://shopify/Product/16862076207495	9->0	Langer Steppmantel mit abnehmbarer Kapuze
 gid://shopify/Product/15493085102465	30->2	Einstellwerkzeug für Motorsteuerzeiten, 22-teilig
+gid://shopify/Product/15493705630081	62->0	Make-up-Pinselset mit facettierten Griffen und Etui
+gid://shopify/Product/15493705695617	106->0	Make-up-Pinselset mit magnetischen Holzgriffen
+gid://shopify/Product/15493705826689	25->1	Reise-Pinselset für Make-up mit sechs Pinseln
+gid://shopify/Product/15493810291073	12->2	Standmixer für Smoothies mit einem oder zwei Bechern
+gid://shopify/Product/15493830377857	31->0	Make-up-Pinselset mit 13 spitz zulaufenden Griffen
