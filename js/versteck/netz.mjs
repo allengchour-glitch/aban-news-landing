@@ -4,7 +4,8 @@ export const zufall = () => crypto.randomUUID().replaceAll("-", "");
 export function netz(code, host, empfang, abgang, meldung, status) {
   const gesperrte=new Set();
   const adresse = "aban-hide-" + code;
-  const peer = new Peer(host ? adresse : undefined, { debug: 0 });
+  const optionen={debug:0};
+  const peer = new Peer(host ? adresse : undefined, globalThis.AbanNet?.options(optionen)||optionen);
   const gaeste = new Map();
   const stimme=sprache(peer,status,()=>host||leitung?.open);
   let geschlossen=false,leitung,
@@ -63,6 +64,7 @@ export function netz(code, host, empfang, abgang, meldung, status) {
   peer.on("open", () => {
     bereit = true;
     if (host) meldung("bereit");
+    else if(globalThis.AbanNet)Promise.race([globalThis.AbanNet.umleitung(),new Promise(r=>setTimeout(r,1800))]).then(verbinden);
     else verbinden();
   });
   peer.on("connection", (c) => c.on("open", () => annehmen(c)));

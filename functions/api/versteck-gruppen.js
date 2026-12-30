@@ -58,7 +58,7 @@ export async function onRequest({request,env}){
       for(const g of [...fern,...Object.values(nah)]){
         if(g.bis>jetzt && !(alle.get(g.id)?.bis>g.bis))alle.set(g.id,g);
       }
-      const gruppen=[...alle.values()].filter(gueltig).map(({id,namen,phase,spiel,gruppenname,logo})=>({id,namen,phase,spiel,gruppenname,logo}));
+      const gruppen=[...alle.values()].filter(gueltig).map(({id,namen,phase,spiel,gruppenname,logo,live})=>({id,namen,phase,spiel,gruppenname,logo,live}));
       return antwort({gruppen});
     }
     const id=await adresse(d.key);
@@ -72,8 +72,8 @@ export async function onRequest({request,env}){
       for(const k in nah)if(nah[k].bis<=jetzt)delete nah[k];
       const alt=nah[id],ende=d.art==="ende";
       if(ende && alt && !alt.namen.length)return;
-      const g={id,gruppenname:d.gruppenname,logo:d.logo,spiel:d.spiel,bis:jetzt+frist,namen:ende?[]:d.namen,phase:ende?"":d.phase};
-      const vergleich=JSON.stringify([g.namen,g.phase,g.spiel,g.gruppenname,g.logo]);
+      const g={id,live:d.live===true||undefined,gruppenname:d.gruppenname,logo:d.logo,spiel:d.spiel,bis:jetzt+frist,namen:ende?[]:d.namen,phase:ende?"":d.phase};
+      const vergleich=JSON.stringify([g.namen,g.phase,g.spiel,g.gruppenname,g.logo,g.live]);
       const neu=!alt || ende || jetzt-alt.fern>=100000 ||
         (jetzt-alt.fern>=4000 && vergleich!==alt.stand);
       let gespeichert=false;
