@@ -23937,3 +23937,7 @@ gid://shopify/Product/15493248221569	59->0	Einwegteller aus Bagasse mit drei Fä
 gid://shopify/Product/15493829230977	24->0	Schminkpinsel für Puder und Konturen im Set
 gid://shopify/Product/15493858722177	111->0	Make-up-Pinselset mit durchsichtigen Acrylgriffen
 gid://shopify/Product/15493870125441	39->0	Uhrenarmband mit Gehäuse für Apple Watch Ultra 49 mm
+gid://shopify/Product/15495087849857	110->0	Rucksack mit breiter Klappe und Kontraststreifen
+gid://shopify/Product/15495106855297	89->0	Fangspiel für Katzen aus Holz mit fünf Hebeln
+gid://shopify/Product/15495108788609	49->1	Schulrucksack mit Schachbrettmuster und Klappe
+gid://shopify/Product/15495190348161	16->0	Glättbürste mit ovalem Kopf und Leuchtanzeige
