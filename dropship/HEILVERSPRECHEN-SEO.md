@@ -1,6 +1,6 @@
-# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-29 16:21 UTC
+# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-30 12:38 UTC
 
-Geprüft: 66563 aktive Produkte · SEO bereinigt: 1 · Fehler: 0
+Geprüft: 66481 aktive Produkte · SEO bereinigt: 0 · Fehler: 0
 
 ## Offen (Produkttitel selbst noch mit Muster → Hauptwache/Ersatztabelle)
 
