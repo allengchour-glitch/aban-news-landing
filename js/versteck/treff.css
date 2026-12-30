@@ -42,3 +42,5 @@ body:has(#stadt.weite){overflow:hidden}
 #stadt #mehrspieler,#stadt #wahlLos,#stadt #schilder button[aria-pressed=true]{background:#73f3d4;color:#092636}
 #stadt #wahlLos:disabled{opacity:.55}
 #blatt .stadtMehr{margin:10px 0}
+#blatt .gruppenart{display:block;color:#8df2d9;font-size:12px;margin-top:4px}
+#blatt .gruppensuche{width:100%;padding:11px 14px;border-radius:14px;background:#111a30;color:white;border:1px solid #7080a7;font:600 16px system-ui;margin:8px 0}

@@ -62,9 +62,10 @@
     SPIELE[key] = { n, p: "/minispiele/" + key + ".html", t: 1, max: 2, mini: true };
   // Der Raum ist eine Einladung, kein zusätzlicher Eintrag im Spielekatalog.
   Object.defineProperty(SPIELE, "spielraum", {value:{n:"Gemeinsamer Spielraum",p:"/spiele-duell",max:2}});
-  for(const id of ["versteck","wacht","rallye","jump","rift","lebenspfad","traumhaus"]){
+  for(const id of Object.keys(SPIELE)){
+    if(id==="minis")continue;
     Object.defineProperty(SPIELE,"gruppe"+id,{value:{
-      n:SPIELE[id].n+" · Gruppe",p:"/versteck",gruppe:true,max:id==="versteck"?12:4
+      n:SPIELE[id].n+" · Gruppe",p:"/versteck",gruppe:true,max:12
     }});
   }
   const lies = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
