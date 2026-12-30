@@ -1,0 +1,5 @@
+KuesteNeon, Portal Fassung 2 und Leitplanken-Anfang (Cloud, 28.12.2026). Einheit cm. Portal ersetzt das Paket von 0010 (9,5 m) ganz.
+PORTAL: Öffnung 2200 x 700 cm für 20 m Fahrbahn OHNE Randstein. Mauer, Rahmen, Fels, Gras: alle an denselben Punkt (Strassenmitte, Fahrbahnhöhe). Vorderseite in Unreal +Y.
+RÖHRE: SM_KN_Tunnelroehre_10m beginnt 55 cm hinter dem Portalpunkt, Stücke zu 10 m. Gehwegkante innen bei +-1014 cm. LAMPE: Höhe 705 cm, seitlich 0 und +-600 cm, alle 5 m.
+LEITPLANKE_ANFANG: an den ersten Pfosten der Reihe (gleicher Punkt wie das erste Stück). Reihe also: Anfang, Stücke zu 800 cm, Ende.
+FARBEN: Eckpunktfarben auf «Replace». UV in Metern.
