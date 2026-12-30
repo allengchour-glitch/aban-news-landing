@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 551,
-  "updatedAt": "2026-12-30T11:07:20Z",
+  "revision": 552,
+  "updatedAt": "2026-12-30T13:11:46Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -106605,6 +106605,345 @@
       "deliveryStatus": "NOT_STARTED",
       "block": "rueckhol-0907"
     },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum552": {
+    "run": "R552",
+    "at": "2026-12-30T13:11:46Z",
+    "shop": "94368563585 luxestyle.ch CHF Europe/Zurich",
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. Vertretung R551 bis 03.01.2027 um 21 Uhr Zürich. ChatGPT prüft, Muse Browser, Film und Anzeigenentwürfe. Einmalige Rückgabe im letzten regulären Lauf davor.",
+    "handoffs": [
+      {
+        "file": "CHATGPT_2026-12-30_1409_an-inhaber_smart-egg-fuenf-textfelder-de-fr-r552.md",
+        "id": "1FKDr9rdmi9zFVEXrbmPLitJX1gm6ot4o",
+        "sha256": "d31649d31f69042dd10d07acd74673a3d0d87032693c1620f2802776706743a8",
+        "verified": true
+      },
+      {
+        "file": "CHATGPT_2026-12-30_1410_an-muse_smart-egg-variantenwechsel-de-fr-r552.md",
+        "id": "1VEpZEBjGMxzejtci11taQkxl2auTiSyq",
+        "sha256": "4b4edad1c5b8238f17fd64edaba6caebf5957985c1d1661e6ed4b3c57eb0cac3",
+        "verified": true
+      },
+      {
+        "file": "CHATGPT_2026-12-30_1410_an-muse_cascade-tonvergleich-und-schnitt-de-fr-r552.zip",
+        "id": "1IwoGDI644FF4B35gq9U2GiCTerAMI8Z3",
+        "sha256": "748423db335e7d683e3cd9a34e8f57d61a0c6115c3dc756a10c02a91864e6830",
+        "verified": true
+      }
+    ],
+    "acceptanceUnknown": true,
+    "postbox": "361 direkte Einträge vor Ablage. Keine neue einschlägige Entscheidung. Muse-Dossier fehlt. Smart Egg Frage 1 und Browservergleich Runde 1 offen. Keine neue Claude-Aufgabe.",
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "Shopify shop.id bestätigt. Nach Zeit sortiert, first 4, keine weiteren Filter, nodes leer, hasNextPage false. Kein Treffer bis einschliesslich 30.12. 14.00.17 Uhr Zürich. Kein Schluss für spätere Zeiten.",
+      "queried": true,
+      "filter": "created_at:>'2026-12-29T22:29:49Z' created_at:<='2026-12-30T13:00:17Z'",
+      "checkedThrough": "2026-12-30T13:00:17Z",
+      "nextCreatedAtStrictlyAfter": "2026-12-30T13:00:17Z",
+      "next": "Nur verbleibendes Intervall im nächsten regulären Shoplauf prüfen."
+    },
+    "KAUFZIEL_20261226": {
+      "status": "ERREICHT",
+      "stop": true,
+      "source": "addendum546",
+      "queried": false
+    },
+    "LX1059": {
+      "status": "OFFEN für Transportnachweis",
+      "shopify": "FULFILLED, SUCCESS, fortura-59774, eine Packung à 10, DPD mit Sendungsnummer. Kein Transportbeginn oder Zustellzeitpunkt, Ereignisse leer ohne Folgeseite.",
+      "createdAtFulfillment": "2026-12-29T15:37:53Z",
+      "source": "Shopify #1059, Fortura 1a255947a9ef29e8 und gezielte Lieferantenprüfung. Kein neuer Übergabebeleg. Keine Kundenmail.",
+      "next": "Auf Versandereignis prüfen. Kein Kontakt oder Statuswechsel."
+    },
+    "UID": "1a223f0a80181312 und BFS. Keine neue UID-Antwort.",
+    "dailyRead": {
+      "use": "addendum550.dailyRead vom 30.12.2026 inklusive §19, §27–29, Bio-Seite 1 und Altbeitrag. Keine wiederholten Tagesberichte.",
+      "Klaviyo": "Beide Verbindungen UNAUTHORIZED vor Metriksuche. Placed Order, Flows, Capture und Sync unbekannt. Keine USD/CHF-Summe.",
+      "CJ_EU": "R550 Skript geprüft. Zugang unbekannt, keine neue Anfrage."
+    },
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "connected": [
+        {
+          "id": "210009373085270016",
+          "projectId": "210007068004843520",
+          "externalAccountId": "1049840534888592",
+          "platform": "FACEBOOK",
+          "username": "LuxeStyle CH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008673651523584",
+          "projectId": "210007068004843520",
+          "externalAccountId": "29462330360075408",
+          "platform": "INSTAGRAM",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009039914926080",
+          "projectId": "210007068004843520",
+          "externalAccountId": "1111333782956748766",
+          "platform": "PINTEREST",
+          "username": "luxestyleCH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009771783225344",
+          "projectId": "210007068004843520",
+          "externalAccountId": "29590745807218689",
+          "platform": "THREADS",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008200345288704",
+          "projectId": "210007068004843520",
+          "externalAccountId": "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon",
+          "platform": "TIKTOK",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        }
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt. madeForKids=false für vier Altentwürfe separat.",
+      "windows": [
+        {
+          "from": "2026-12-30T13:00:00Z",
+          "endExclusive": "2027-01-02T23:00:00Z",
+          "byChannel": {
+            "FACEBOOK": [],
+            "INSTAGRAM": [],
+            "PINTEREST": [],
+            "THREADS": [],
+            "TIKTOK": []
+          }
+        },
+        {
+          "from": "2027-01-02T23:00:00Z",
+          "endExclusive": "2027-01-06T23:00:00Z",
+          "byChannel": {
+            "FACEBOOK": [],
+            "INSTAGRAM": [],
+            "PINTEREST": [],
+            "THREADS": [],
+            "TIKTOK": []
+          }
+        }
+      ],
+      "woop": [
+        {
+          "postId": "210388415013715968",
+          "socialAccountPostId": "210388415038881792",
+          "socialAccountId": "210009771783225344",
+          "platform": "THREADS",
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "deliveryStatus": "PUBLISHED",
+          "externalPostId": "18119951788841822",
+          "externalPostUrl": "https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh",
+          "deliveryCompletedAt": "2026-12-28T10:00:53Z",
+          "media": [
+            1
+          ],
+          "master": false
+        },
+        {
+          "postId": "210388515735732224",
+          "socialAccountPostId": "210388515756703744",
+          "socialAccountId": "210009771783225344",
+          "platform": "THREADS",
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-30T10:00:00Z"
+          },
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            1
+          ],
+          "master": false
+        },
+        {
+          "postId": "210388467115360256",
+          "socialAccountPostId": "210388467136331776",
+          "socialAccountId": "210009771783225344",
+          "platform": "THREADS",
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-29T10:00:00Z"
+          },
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            1
+          ],
+          "master": false
+        },
+        {
+          "postId": "210388365420265472",
+          "socialAccountPostId": "210388365453819904",
+          "socialAccountId": "210009771783225344",
+          "platform": "THREADS",
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-27T10:00:00Z"
+          },
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            1
+          ],
+          "master": false
+        }
+      ],
+      "status": "Eine Seite, vier Threads-Originale. 1 PUBLISHED vom 28.12. und 3 DRAFT, NOT_STARTED trotz globaler Zeit. Keine aktiven Termine auf allen 5 Kanälen 30.12. 14 Uhr bis 06.01. Tagesende. Keine identische Kanalbeitrags-ID. Frühere Veröffentlichungen ausserhalb WoopSocial unbekannt.",
+      "legacy": "Metricool 6227837 UNAUTHORIZED, Neuanmeldung erforderlich. Interner Plan rollend 7 Tage. 84 Fenster, 94 IDs, bis 06.01. 13.05 Uhr. Tagesfenster 8/12/12/12/12/12/12/4. 22 Haltelisteneinträge ohne direkte Übereinstimmung bei diesen IDs oder den 10 Archiv-UUIDs. Extern offen. Keine neue Planung.",
+      "planSHA": "c8b228e9bd79349fac8e5afbbd2e1ec64f6f005e",
+      "holdMain": "caef8e7ef294621a772284e800d4bb79061ebbaf",
+      "dueInternal": "30.12. bis 14 Uhr 488841412, 488842755, 488842613, 488842627, 488870471 jeweils extern unbekannt.",
+      "nextArchive": "14.40 Pinterest 479577050 UUID 4512843752945960577. dropship/_pinterest_pins.txt Z.155 Notizbuch mit Astronauten-Kugelschreiber Rohbild, Board Geschenkideen Schweiz 1111333714239114020 bestätigt. 16.05 YouTube 479762721 UUID 8972482904429184078. Keine heutige Zustellung daraus ableiten.",
+      "tikTokHistoricalOnly": [
+        [
+          "2026-12-30T19:05:00Z",
+          "486555306",
+          "Presentation",
+          "56",
+          "0"
+        ],
+        [
+          "2026-12-31T07:05:00Z",
+          "488871027",
+          "Menina super dimais",
+          "60",
+          "0"
+        ],
+        [
+          "2027-01-03T19:05:00Z",
+          "479566796",
+          "Neon Nights",
+          "98",
+          "0"
+        ],
+        [
+          "2027-01-05T07:05:00Z",
+          "491622952",
+          "Christmas",
+          "39",
+          "0"
+        ],
+        [
+          "2027-01-06T07:05:00Z",
+          "493666568",
+          "Summer Vlog",
+          "86",
+          "0"
+        ]
+      ],
+      "risk": "486555306 am 30.12. 20.05 Zürich. social/_tt_trend_verlauf.txt Z.41 Presentation 7023375770634422273, 56/0. UUID unbekannt. 479656155 mit 541779613338124465 anderes Produkt. Datei 5d01cdea957c4cae83768bfcd85036e5d44256a02ffebf8956e2ca29aa7f07b9 11 s 25 fps AAC mit Signal. Keine Musikfreigabe. Bei wieder möglichem Zugriff nur Original und Kanalstatus vergleichen, kein Ersatz.",
+      "register": "Unbekannt, keine Initialisierung. Kristallfassung lokal nicht vorhanden. Sperren unverändert. Keine Wiederholung."
+    },
+    "SEO-KAUFWEG": {
+      "id": "15450835648897",
+      "handle": "smart-egg-lernspiel-formen-farben-345536",
+      "guideId": "1001924985217",
+      "guide": "/blogs/ratgeber/kinderspielzeug-nach-alter-das-passende-spielzeug-fur-jede-phase",
+      "from": "DE und FR je ein Link zum Standard ohne Variante. Artikel und Produkt ohne FR-Übersetzung. Mitglied der Bio-Kollektion 756379189639, aktuelle Position und Profilziel ungeprüft.",
+      "variants": [
+        [
+          "55889769857409",
+          "Grün",
+          "21.90"
+        ],
+        [
+          "55889769922945",
+          "Muster 2",
+          "20.90"
+        ],
+        [
+          "55889769988481",
+          "Muster 4",
+          "20.90"
+        ],
+        [
+          "55889770054017",
+          "Auto",
+          "20.90"
+        ]
+      ],
+      "verified": "8/8 DE und FR. Auswahl, Formular, Preis, aktiver Knopf passen, kein Warenkorbtest. ACTIVE, 12 Tags, untracked CONTINUE, verfügbar. rueckhol-0907 blockiert. CJ-CJYZ122681901AZ Grün CHF 21.90, Film gelbe Box ab CHF 20.90. Keine Preisänderung.",
+      "images": "14 Fotos. Keine der 10 Varianten hat ein eigenes Bild. 69887048024449 stets zuerst. 69887048057217 zeigt 12, 69887048221057 zeigt 26 Eier. Keine pauschale Baby-Sicherheitszusage belegt.",
+      "owner": "Frage 1 im Entwurf von 14.09 Uhr. DE Beschreibung vor Versand und Suchtext, FR Titel, Beschreibung und Suchtext. Kein Ja. SHA vor Umsetzung erneuern, FR nach DE erneut abgleichen, danach beide öffentlichen Seiten lesen.",
+      "before": [
+        {
+          "key": "title",
+          "digest": "01d563b02fe20ea1d621b389d0e1bc0cc1d68c1eb2e98807c83b403b73d7580f"
+        },
+        {
+          "key": "body_html",
+          "digest": "de40e2731f58c98db8b847187dd71f50e5677433ff3a882d6af479be5f76ef79"
+        },
+        {
+          "key": "meta_description",
+          "digest": "0c778ed5c5ff936d92927e059cc7d2208dc6ab592a08fd0bdb1018aff67707a9"
+        }
+      ],
+      "newFields": {
+        "frBody": "<p>Quelles moitiés vont ensemble ? Ouvrez les œufs et mélangez les moitiés. Comparez les couleurs et les formes à l’intérieur. Retrouvez les paires et emboîtez les deux moitiés de chaque œuf.</p>\n<h3>Expédition et livraison</h3><p>Consultez les rubriques « Expédition et livraison » et « Retour et échange » sur cette page.</p>\n<p><a href=\"/fr/blogs/ratgeber/kinderspielzeug-nach-alter-das-passende-spielzeug-fur-jede-phase\">Guide des jouets par âge (en allemand)</a></p>",
+        "titleFR": "Smart Egg – Jeu d’association des formes et des couleurs",
+        "metaDE": "Smart Egg ist ein Zuordnungsspiel mit bunten Eierhälften. Vergleiche Farben und Formen und setze die passenden Hälften zusammen.",
+        "metaFR": "Smart Egg est un jeu d’association. Comparez les couleurs et les formes à l’intérieur des œufs, puis assemblez les moitiés qui vont ensemble.",
+        "deBodyPrefixOnly": "<p>Welche Hälften gehören zusammen? Öffne die Spieleier und mische die Hälften. Vergleiche die Farben und Formen auf der Innenseite. Finde die passenden Paare und stecke sie wieder zusammen.</p>\n",
+        "keepDe": "Ab der Überschrift Versand & Lieferung unverändert belassen."
+      },
+      "mobile": "Muse Runde 1. Von Grün zu Muster 2 und zurück, Hauptbild und Formular lesen."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-30",
+      "format": "Instagram Reel",
+      "subject": "Cascade Modell 1",
+      "baseline": "R516 Wanduhr 112 Aufrufe Ø 3,165 s und Rosen 23 Ø 2,039 s. Aktuelle Sehdauer offen.",
+      "onlyChange": "Erste Einblendung «Was hält den Tropfen?»",
+      "review": "Erster Tagesabruf ab bestätigter Publikation + 72 h. Keine Verkaufsableitung.",
+      "reference": "addendum550.SOCIAL_WACHSTUM_1212. Keine neue Kennzahlenabfrage oder Testauslieferung."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "referenceSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "priceCHF": "26.90",
+      "status": "ACTIVE, 16 Tags, keine Sperre, untracked CONTINUE. Auswahl, Foto und Formular DE/FR bestätigt. 4 Bilder und historisches Video 69697518698881 vom 02.11. unverändert. Privater Eingang leer.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur.",
+      "board": "WoopSocial Pinterest Schmuck & Accessoires 1111333714239531707 bestätigt.",
+      "cut": "R550 unverändert. R552 WAV beginnt bei Bild 0, B ab Quellsekunde 3. Ton an Schnittbildern 120/300/450 und Anfang/Ende. 12/12 simulierte Abweichungen erkannt. 12 eindeutige UTM-Links mit DE/FR-Basis und Referenzbild verglichen. PDF mit 2 Einstiegen und 6 DE/FR-Textpaaren. Keine MP4.",
+      "next": "Muse Originale A/B/C 11/8/7 s mit Bearbeitungs- und Werberechten. ChatGPT prüft in Vertretung Bild, Ton, Plattform-Ausschnitte am fertigen Film. Danach Inhaber. Profilziele und YouTube-Zielgruppe offen."
+    },
+    "logCommit": "17a1df5747ad99696516039917bf822313941ce0",
+    "notesCommit": "507fd380a7be1625d3a50d7fa61f0308700f4bad",
     "shopChanges": false,
     "adsChanges": false,
     "socialChanges": false,
