@@ -255,6 +255,7 @@ fi
 
 if [[ -n ${arcade_filter:-} ]]; then
   python3 -B tools/arcade_archiv.py || exit 1
+  grep -Fq "Aban Arcade ist offline" _site/spiele.html || exit 1
 fi
 
 echo "Dateien im Deploy: $(find _site -type f | wc -l)"

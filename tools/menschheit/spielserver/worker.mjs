@@ -1,6 +1,9 @@
 import {Spiel,hash,gueltig,lesen,oeffne,limit} from './server.mjs'
 import {Runde} from './raum.mjs'
 
+// Der Archivmodus lässt die gespeicherten Städte unangetastet.
+const archiviert=true
+const offline=()=>antwort(410,'Aban Arcade ist offline')
 const erlaubte=['https://abannews.com','https://www.abannews.com']
 const antwort=(status,msg,origin='')=>Response.json({ok:status===200,msg},{status,headers:{
  'Cache-Control':'no-store','Access-Control-Allow-Origin':origin,'Vary':'Origin',
@@ -8,6 +11,7 @@ const antwort=(status,msg,origin='')=>Response.json({ok:status===200,msg},{statu
 }})
 export default {
  async fetch(req,env){
+  if(archiviert)return offline()
   const pfad=new URL(req.url).pathname
   const o=req.headers.get('origin')
   if(pfad==='/status'&&req.method==='GET')return antwort(200,'Menschheit 1',erlaubte.includes(o)?o:'')
@@ -60,6 +64,7 @@ export class Insel{
   this.runde=new Runde(this.spiel,()=>ctx.getWebSockets().filter(c=>c.readyState===1))
  }
  async fetch(req){
+  if(archiviert)return offline()
   const o=req.headers.get('Origin'),s=this.spiel
   const id=new URL(req.url).pathname.slice(1)
   if(req.method==='POST'){
@@ -91,6 +96,7 @@ export class Insel{
   })
  }
  async alarm(){
+  if(archiviert)return
   return this.ctx.blockConcurrencyWhile(async()=>{
    const s=this.spiel
    if(!await s.laden())return
@@ -104,6 +110,7 @@ export class Insel{
   })
  }
  async webSocketMessage(c,text){
+  if(archiviert)return c.close(4003,'Archiviert')
   if(typeof text!=='string'||text.length>4096)return c.close(4002,'Paket zu groß')
   let d
   try{d=JSON.parse(text)}catch{return c.close(4002,'Ungültige Nachricht')}
@@ -125,6 +132,7 @@ export class Insel{
   })
  }
  async webSocketClose(c){
+  if(archiviert)return
   try{c.close(1000,'Ende')}catch{}
   await this.ctx.blockConcurrencyWhile(async()=>{
    if(await this.spiel.laden())this.runde.ende(c,Date.now())
