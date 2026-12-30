@@ -1900,3 +1900,5 @@ slug:leder-notizbuch-mit-gummiverschluss-und-stifth
 name:engesminikleidinlackoptik
 pid:16800009978247
 slug:enges-minikleid-in-lackoptik
+pid:16827472511367
+slug:gewichthebergurtel-mit-klettverschluss-fur-kra
