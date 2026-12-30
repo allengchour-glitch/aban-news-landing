@@ -6198,3 +6198,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | [Schnittmarken, Prüfblatt und Storyboard](https://drive.google.com/file/d/12UeCTbtziFKbNTDreVNXeIjCljoqfkue/view) mit Referenzbild, Suno A R498 und R549 verglichen. Vier Marken, 540 Bildpositionen und zwölf DE/FR-Links geprüft. Beide Drive-Dateien zurückgelesen. | Originale A/B/C, Rechte und Abnahme offen. Keine Master-MP4. Kein Shop-, Social-, Anzeigen- oder Workflow-Eingriff. Keine neuen Kosten. |
 
 [LUXESTYLE_R550_20261230_MORGEN]
+
+### 12.07 Uhr Zürich · R551 · Chat-Auftrag zur befristeten Vertretung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Vertretung | Das Chat-Ja zur Vertretung mit Version 3, R550 und 357 Drive-Dateien abgeglichen. [Übergabe an Claude und Muse](https://drive.google.com/file/d/1UxeHUmskdWLOMBtUKPweRy3-lgueg5TS/view) einmal abgelegt und bytegleich zurückgelesen. Die Rollenzuweisung in den zwei vorhandenen Aufgaben befristet ergänzt und beide Aufträge samt Zeiten zurückgelesen. | ChatGPT koordiniert bis 03.01.2027 um 21 Uhr Zürich, dann wieder Claude. Muse bleibt bei Browser und Video. Kein neuer Lauf. Empfang und Dossier offen. |
+| KAUFZIEL_20261229 | Vorhandene Belege und Startgrenze geprüft. | Offen. Nächste Prüfung nur im bestehenden Shoplauf ab 14 Uhr. Keine zusätzliche Bestell-, Kundenmail- oder Tagesabfrage. |
+| Fotodrucker und F01 | Shopify 94368563585, vier Varianten, acht DE/FR-Direktaufrufe, zehn Galeriebilder und Zahlungsbeschriftungen verglichen. | CHF 20.90 für Papier, Grundmodell CHF 31.90. Preis, Auswahl und Formular-ID 8/8 korrekt. Dasselbe Druckerfoto zuerst. Hinweis am Bild als Entwurf. Mobile Darstellung offen. |
+| VORLAUF | WoopSocial 210007068004843520 und fünf verbundene Konten bestätigt. Threads 210388515756703744 nach dem Zeitfeld einzeln gelesen. | DRAFT und NOT_STARTED, rueckhol-0907. YouTube fehlt. Keine Publikation oder Shopänderung, keine neuen Kosten. |
+
+[LUXESTYLE_R551_20261230_VERTRETUNG]
