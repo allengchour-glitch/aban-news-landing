@@ -174,6 +174,19 @@ export function freunde(kompass){
   if(!feld.open)feld.showModal()
   zeigeFortschritt()
  }
+ // Der Rundgang erstellt sein Menü jedes Mal neu und fokussiert es beim Öffnen.
+ document.addEventListener('focusin',e=>{
+  if(!spiel||!e.target.matches?.('#muehlbach .egoMenue'))return
+  const blatt=e.target,leiste=blatt.querySelector('.mKacheln')
+  if(!leiste||leiste.querySelector('[data-fuss=freunde]'))return
+  const b=el('button','',()=>{blatt.querySelector('[data-fuss=menueZu]').click();menue()})
+  b.dataset.fuss='freunde'
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),pfad=document.createElementNS(ns,'path')
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('ico')
+  pfad.setAttribute('d','M8 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M1 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-18a4 4 0 0 1 0 8m2 3a6 6 0 0 1 5 6v1')
+  pfad.setAttribute('fill','none');pfad.setAttribute('stroke','currentColor');pfad.setAttribute('stroke-width','2')
+  svg.append(pfad);b.append(svg,el('span','Freunde'));leiste.append(b)
+ })
  function sende(c,d){
   if(!c?.open)return false
   try{c.send(d);return true}catch{return false}
