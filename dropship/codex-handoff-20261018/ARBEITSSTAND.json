@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 550,
-  "updatedAt": "2026-12-30T07:20:45Z",
+  "revision": 551,
+  "updatedAt": "2026-12-30T11:07:20Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -106529,6 +106529,82 @@
     },
     "logCommit": "5533365561449823c5e5f85377a903795c88a518",
     "notesCommit": "66a8f6c3359865419f722c24966418f28314b2bd",
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum551": {
+    "run": "R551",
+    "at": "2026-12-30T11:07:20Z",
+    "kind": "Inhaberauftrag im Chat, kein zusätzlicher Shoplauf",
+    "handoff": {
+      "file": "CHATGPT_2026-12-30_1205_an-alle_vertretung-bis-0301-und-fotodrucker.md",
+      "id": "1UxeHUmskdWLOMBtUKPweRy3-lgueg5TS",
+      "verified": true,
+      "acknowledgement": "offen"
+    },
+    "temporaryCoverage": {
+      "confirmed": "Inhaber im Chat «ja mach» zur befristeten Vertretung. Version 3 und Einzelfreigaben bleiben bestehen.",
+      "role": "ChatGPT übernimmt die Koordination und offenen LuxeStyle-Prüfungen von Claude. Muse für Browser, Videos und Anzeigenentwürfe.",
+      "documentedAt": "2026-12-30T11:07:20Z",
+      "untilExclusive": "2027-01-03T21:00:00+01:00",
+      "timezone": "Europe/Zurich",
+      "thenCoordinator": "claude",
+      "return": "Im letzten regulären Shoplauf vor Ablauf einmal den geprüften Stand und offene Zeiträume an Claude übergeben.",
+      "promptsVerified": true,
+      "schedulesChanged": false
+    },
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "Keine neuen anonymen Belege im Postfach. Zeitraum unbekannt. Im bestehenden Shoplauf nach Belegabgleich nur offene Zeiträume prüfen.",
+      "queried": false
+    },
+    "KAUFZIEL_20261226": {
+      "status": "ERREICHT",
+      "stop": true,
+      "source": "addendum546",
+      "queried": false
+    },
+    "LX1059": "Separat. Kein zusätzlicher Abruf. Keine Kundenmails.",
+    "dailyRead": {
+      "date": "2026-12-30",
+      "source": "addendum550.dailyRead",
+      "noRepeat": "Bestehende Tagesgrenzen beibehalten."
+    },
+    "productCheck": {
+      "shop": "94368563585",
+      "product": "15449432162689",
+      "printer": "55881799729537",
+      "paper": [
+        "55881799565697",
+        "55881799598465",
+        "55881799664001"
+      ],
+      "priceCHF": [
+        "31.90",
+        "20.90"
+      ],
+      "formsMatched": "8/8 DE und FR",
+      "image": "69872100180353 bei allen zuerst. 69872100376961 nicht eindeutig einer Papieroption zugeordnet.",
+      "F01": "8 benannte SVG je Produktseite. Sichtbarkeit und Ansage offen."
+    },
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "status": "Fünf Konten wie R550 verbunden. YouTube fehlt.",
+      "postId": "210388515735732224",
+      "socialAccountPostId": "210388515756703744",
+      "platform": "THREADS",
+      "schedule": "DRAFT",
+      "deliveryStatus": "NOT_STARTED",
+      "block": "rueckhol-0907"
+    },
     "shopChanges": false,
     "adsChanges": false,
     "socialChanges": false,
