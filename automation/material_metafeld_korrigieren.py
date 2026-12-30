@@ -70,11 +70,11 @@ import json, os, re, subprocess, sys, time, html
 
 SHOP  = 'https://au3j0y-hq.myshopify.com/admin/api/2026-01/graphql.json'
 TOKF  = '/tmp/cj_shop_token.txt'
-EXPORT= '/tmp/export.jsonl'
-LEDGER= 'dropship/_material_korrigiert.txt'
+EXPORT= os.environ.get('MAT_EXPORT', '/tmp/export.jsonl')
+LEDGER= 'dropship/_material_bauteil.txt' if sys.argv[1:2] == ['bauteil'] else 'dropship/_material_korrigiert.txt'
 DRY   = os.environ.get('DRY', '1') != '0'
 NS, KEY = 'mm-google-shopping', 'material'
-GRUPPEN = set((sys.argv[1] if len(sys.argv) > 1 else 'leder,muell,edelmetall,stainless').split(','))
+GRUPPEN = set((sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 'leder,muell,edelmetall,stainless,bauteil').split(','))
 
 # ---------------------------------------------------------------- Materialmuster
 # Wortgrenzen sind hier nicht Kosmetik: ohne sie steckt «eiche» in «weichem»,
@@ -279,6 +279,47 @@ def edelmetall_pruefen(wert, text):
     if basis:           return basis          # keine Plattierung behauptet, nur unedle Basis
     return suffix                             # Plattierung belegt, Basis unbekannt
 
+# ------------------------------------------------------------------ Bauteil statt Artikel (30.12.2026)
+# 790 Uhren meldeten Google «Glas» (CJ nennt zuerst «Mirror material: mineral glass») und Hunderte Schuhe «Gummi»
+# («Sole material: rubber»). Das ist das Material eines Teils, nicht des Artikels. Entschieden wird an den
+# Beschriftungen der eigenen Beschreibung: Gehäuse, Obermaterial, Armband, Material. Kein Beleg → Feld leer.
+RX_TYP_UHR   = re.compile(r'^uhren$', re.I)
+RX_KEINE_ARMBANDUHR = re.compile(r'wanduhr|standuhr|tischuhr|sanduhr|pendeluhr|kuckuck|wecker|nachttischuhr|glasuhr', re.I)
+RX_TYP_SCHUH = re.compile(r'schuh|stiefel|sandale|sneaker', re.I)
+RX_GUMMISCHUH = re.compile(r'gummi(?!sohle|zug|band|absatz)|regen|clog|bade|wasser(?!dicht|fest|abweis)|aqua|flip|zehen(?:trenner|steg)|[üu]berschuh|schuh[üu]berz|'
+                           r'\beva\b|jelly|gelee|dusch|slides?\b|latsche|schlappe|(?:einlege|ersatz|schuh|rutsch|innen)-?sohle|spike|steigeisen|schn[üu]rsenkel', re.I)
+RX_BESCHRIFTUNG = {n: re.compile(r'(?<![\wäöüß-])' + n + r'\s*:\s*(.{2,70}?)(?=\s+[A-ZÄÖÜ][\wäöüß/ -]{1,28}:|$)')
+                   for n in ('Gehäusematerial', 'Armbandmaterial(?:ien)?', 'Obermaterial', 'Material(?:ien|zusammensetzung)?')}
+# Aus dem Titel nur, was unverfänglich ist: kein «Leder» (Anspruch gehört belegt), kein Futter, kein Schmuck.
+AUS_SCHUHTITEL = {'PU-Leder', 'Kunstleder', 'Mikrofaserleder', 'Netzstoff', 'Canvas', 'Satin', 'Denim', 'Leinen', 'Nylon', 'Filz', 'Oxford-Gewebe'}
+LEDERNAMEN = {'Leder', 'Echtleder', 'PU-Leder', 'Kunstleder', 'Mikrofaserleder', 'Wildleder', 'Lammfell'}
+
+def beschriftet(text, *namen):
+    """Materialien aus den genannten Beschriftungen, in dieser Reihenfolge."""
+    aus = []
+    for n in namen:
+        for m in RX_BESCHRIFTUNG[n].finditer(text):
+            aus += [x for x in canon(m.group(1)) if x not in aus]
+    return aus
+
+def bauteil_pruefen(wert, descHtml, titel='', typ=''):
+    """None = nicht betroffen · '' = Feld leeren · sonst das Material des Artikels."""
+    text = RX_BAUSTEIN.sub(' ', plaintext(descHtml))
+    if RX_TYP_UHR.search(typ or '') and wert == 'Glas' and not RX_KEINE_ARMBANDUHR.search(titel or ''):
+        h = beschriftet(text, 'Gehäusematerial', 'Armbandmaterial(?:ien)?', 'Material(?:ien|zusammensetzung)?') + canon(titel)
+        h = [x for x in h if x != 'Glas' and x not in LEDERNAMEN and x not in ('Gold', 'Silber', 'Platin', 'Kristall', 'Perle', 'Zirkonia')]
+        return h[0] if h else ''
+    if RX_TYP_SCHUH.search(typ or '') and wert in ('Gummi', 'Kunststoff') and not RX_GUMMISCHUH.search(titel or ''):
+        h = beschriftet(text, 'Obermaterial', 'Material(?:ien|zusammensetzung)?')
+        if wert in h[:1]: return None                       # die eigene Beschreibung sagt es selbst
+        h = [x for x in h if x not in ('Gummi', 'Kunststoff', 'ABS-Kunststoff')]
+        if not h and not re.search(r'optik|look', titel or '', re.I): h = [x for x in canon(titel) if x in AUS_SCHUHTITEL]
+        neu = h[0] if h else ''
+        if neu in ('Leder',) and leder_pruefen(text + ' ' + (titel or '')): neu = leder_pruefen(text + ' ' + (titel or ''))
+        if neu in STARKE_ANSPRUECHE and not RX_TIERBELEG.search(text): neu = ''
+        return neu
+    return None
+
 # ------------------------------------------------------------------ Entscheidung
 # Tier-Materialien sind Preis- und Rechtsargumente. Ein solcher Wert darf NIE allein aus
 # dem Lieferanten-Rohwert übernommen werden: «sheepskin Velvet Size» steht an einem
@@ -289,12 +330,16 @@ RX_TIERBELEG = re.compile(r'\becht(?:es\s)?leder\w*|\brinds?leder\w*|\blammleder
                           r'\bgenuine\s?leather\b|\bcowhide\b|\bvollleder\w*|\bnappa\w*|\blammfell\w*|'
                           r'\bwildleder\w*|\bveloursleder\w*', re.I)
 
-def entscheide(wert, descHtml, titel=''):
+def entscheide(wert, descHtml, titel='', typ=''):
     """(neuer Wert | '' zum Löschen | None = nicht anfassen, Grund)"""
     w = (wert or '').strip()
     # Der Titel ist genauso kundenverbindlich wie der Fliesstext: «PU Faux Leder Hoodie»
     # trägt den Beleg nur dort.
     text = plaintext(descHtml) + ' ' + (titel or '')
+
+    if 'bauteil' in GRUPPEN:
+        neu = bauteil_pruefen(w, descHtml, titel, typ)
+        if neu is not None: return (neu, 'bauteil')
 
     if 'leder' in GRUPPEN and w.lower() in ('leather', 'leder'):
         neu = leder_pruefen(text)
@@ -346,7 +391,7 @@ def gql(query, variables=None):
         time.sleep(3 + 2 * versuch)
     return None
 
-Q_LESEN = 'query($ids:[ID!]!){ nodes(ids:$ids){ ... on Product { id title status ' \
+Q_LESEN = 'query($ids:[ID!]!){ nodes(ids:$ids){ ... on Product { id title status productType ' \
           'descriptionHtml metafield(namespace:"%s",key:"%s"){ id value } } } }' % (NS, KEY)
 M_SETZEN = 'mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors{ field message } } }'
 M_LOESCHEN = 'mutation($m:[MetafieldIdentifierInput!]!){ metafieldsDelete(metafields:$m){ userErrors{ message } } }'
@@ -356,14 +401,15 @@ def kandidaten():
     ids = []
     for zeile in open(EXPORT):
         d = json.loads(zeile)
-        if d['status'] != 'ACTIVE': continue
-        mf = {x['key']: x['value'] for x in d['mf']['nodes']}
-        w = (mf.get(KEY) or '').strip()
+        if d.get('status', 'ACTIVE') != 'ACTIVE' or 'id' not in d: continue
+        mf = {x['key']: x['value'] for x in (d.get('mf') or {}).get('nodes', [])}
+        w = (mf.get(KEY) or (d.get('metafield') or {}).get('value') or '').strip()
         if not w: continue
         wl = w.lower()
         if ('leder' in GRUPPEN and wl in ('leather', 'leder')) \
            or ('edelmetall' in GRUPPEN and wl in ('gold', 'silver', 'silber')) \
            or ('stainless' in GRUPPEN and wl == 'stainless') \
+           or ('bauteil' in GRUPPEN and bauteil_pruefen(w, d.get('descriptionHtml'), d.get('title'), d.get('productType') or '') is not None) \
            or ('muell' in GRUPPEN and muellklasse(w)[0]):
             ids.append(d['id'])
     return ids
@@ -392,7 +438,7 @@ def main():
             alt = (p['metafield'] or {}).get('value')
             if alt is None:
                 stat['metafeld-weg'] += 1; continue
-            neu, grund = entscheide(alt, p['descriptionHtml'], p['title'])
+            neu, grund = entscheide(alt, p['descriptionHtml'], p['title'], p.get('productType') or '')
             if neu is None or neu == alt.strip():
                 stat['unberuehrt:' + grund] += 1; continue
             stat[('LOESCHEN:' if neu == '' else 'SETZEN:') + grund] += 1
@@ -432,5 +478,34 @@ def main():
     print('\n--- Bilanz ---')
     for k, v in sorted(stat.items(), key=lambda x: -x[1]): print(f'{v:6d}  {k}')
 
+def selbsttest():
+    f = 0
+    def ok(n, a, b):
+        nonlocal f
+        if a != b: f += 1; print(f'✗ {n}: {a!r} statt {b!r}')
+    B = bauteil_pruefen
+    ok('Uhr Gehäuse', B('Glas', '<p>Gehäusematerial: Metall-Legierung Uhrglas: Mineralglas</p>', 'Quarzuhr', 'Uhren'), 'Legierung')
+    ok('Uhr Material+Glas', B('Glas', '<p>Material: Metall, Glas Uhrglas: Mineralglas</p>', 'Quarzuhr', 'Uhren'), 'Metall')
+    ok('Uhr Titel', B('Glas', '<p>Schöne Uhr.</p>', 'Herrenuhr mit Edelstahlband', 'Uhren'), 'Edelstahl')
+    ok('Uhr ohne Beleg', B('Glas', '<p>Schöne Uhr.</p>', 'Herrenuhr mit Kalender', 'Uhren'), '')
+    ok('Uhr nur Lederband', B('Glas', '<p>Armbandmaterial: Leder</p>', 'Quarzuhr', 'Uhren'), '')
+    ok('Wanduhr bleibt', B('Glas', '<p>Material: Glas</p>', 'Wanduhr aus Glas', 'Uhren'), None)
+    ok('Uhr mit richtigem Wert', B('Edelstahl', '<p>Uhrglas: Mineralglas</p>', 'Quarzuhr', 'Uhren'), None)
+    ok('Vase bleibt', B('Glas', '<p>Material: Glas</p>', 'Vase', 'Wohnen & Deko'), None)
+    ok('Schuh Obermaterial', B('Gummi', '<p>Obermaterial: PU-Leder Sohlenmaterial: Gummi</p>', 'Sneaker für Herren', 'Herrenschuhe'), 'PU-Leder')
+    ok('Schuh Titel', B('Gummi', '<p>Sohle: Gummi</p>', 'Baby-Schuhe aus Canvas', 'Kinderschuhe'), 'Canvas')
+    ok('Schuh ohne Beleg', B('Gummi', '<p>Sohle: Gummi</p>', 'Sneaker für Herren', 'Herrenschuhe'), '')
+    ok('Schuh sagt selbst Gummi', B('Gummi', '<p>Material: Gummi</p>', 'Sandalen', 'Damenschuhe'), None)
+    ok('Gummistiefel bleibt', B('Gummi', '<p>Sohle: Gummi</p>', 'Gummistiefel für Kinder', 'Kinderschuhe'), None)
+    ok('Gummisohle im Titel zählt nicht', B('Gummi', '<p>Sohle: Gummi</p>', 'Loafer mit Gummisohle', 'Herrenschuhe'), '')
+    ok('Echtleder ohne Beleg', B('Gummi', '<p>Obermaterial: Lammfell-Optik</p>', 'Stiefel', 'Damenschuhe') in ('', 'Lammfell'), True)
+    ok('Wildleder-Optik im Titel', B('Gummi', '<p>Sohle: Gummi</p>', 'Stiefel in Wildleder-Optik', 'Damenschuhe'), '')
+    ok('Leder im Titel ohne Beleg', B('Gummi', '<p>Sohle: Gummi</p>', 'Herrenschuhe aus Leder', 'Herrenschuhe'), '')
+    ok('Strass im Titel', B('Gummi', '<p>Sohle: Gummi</p>', 'Sandalen mit Strass', 'Damenschuhe'), '')
+    ok('Einlegesohle bleibt', B('Gummi', '<p>x</p>', 'Einlegesohlen aus Gel', 'Schuhe'), None)
+    ok('entscheide', entscheide('Glas', '<p>Gehäusematerial: Edelstahl</p>', 'Quarzuhr', 'Uhren'), ('Edelstahl', 'bauteil'))
+    ok('Leder-Regel bleibt', entscheide('Leather', '<p>aus PU-Leder</p>', 'Tasche', 'Taschen'), ('PU-Leder', 'leder'))
+    print('SELBSTTEST ' + ('OK' if not f else f'{f} FEHLER')); sys.exit(1 if f else 0)
+
 if __name__ == '__main__':
-    main()
+    selbsttest() if '--selbsttest' in sys.argv else main()

@@ -31,7 +31,7 @@ import { schonBeansprucht } from './cj_claim.mjs';
 import {googleKategorie, werkzeugKorb, WERKZEUG_TYPEN} from './google_kategorie.mjs';
 import {typAusKategorie} from './produkttyp_aus_kategorie.mjs';   // 05.10.: Typ statt Sammeltyp
 import {seoTitel} from './seo_titel.mjs';   // 05.10.: SEO-Titel ≤ 70 ohne stille Kappung
-import {materialKanonisch} from './material_kanonisch.mjs';
+import {materialAusMerkmalen} from './material_kanonisch.mjs';
 import { produktSaeubern } from './marken_filter.mjs';
 import { markeAlsWare } from './marke_als_ware.mjs';   // 10.10.2026: Fremdmarke als Ware («Harrods Keramik-Tasse», «iPhone 12» = Smartwatch)
 import { medizinZweck } from './medizin_zweck.mjs';
@@ -1192,10 +1192,9 @@ for(const [cat,label] of grp.cats){
      // für vergoldetes Kupfer. materialKanonisch() prüft spezifisch vor allgemein, kennt
      // Plattierung und liefert deutsche Namen.
      // Ein falscher Wert ist im Feed schlechter als ein leerer.
-     const mm=(feats||'').match(/\b(?:material|made of|fabric|composition)\b[:\s]+([a-zA-ZäöüÄÖÜ0-9%,\s\/-]{3,40})/i);
-     if(mm){const mat=materialKanonisch(mm[1]);
-       if(mat) mf.push({namespace:'mm-google-shopping',key:'material',
-                        value:mat, type:'single_line_text_field'});}
+    // 30.12.2026: nicht die ERSTE Stelle «material:» — bei Uhren war das «Mirror material: mineral glass» (790 × «Glas»).
+    {const mat=materialAusMerkmalen(feats);
+      if(mat) mf.push({namespace:'mm-google-shopping',key:'material',value:mat,type:'single_line_text_field'});}
      input.metafields=mf; }
    // 💾 KAPAZITÄTS-WACHE (16.08.2026): CJ listet Datenträger mit erfundener Kapazität —
    // «256 TB SSD» für CHF 15.90, elf Stück standen ACTIVE im Google-Kanal. Es gibt keine

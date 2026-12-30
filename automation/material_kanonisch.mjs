@@ -126,4 +126,23 @@ export function materialKanonisch(text) {
   return bestesMat;
 }
 
+/**
+ * Material des ARTIKELS aus dem CJ-Merkmalblock (30.12.2026). Vorher zählte die erste Stelle «material: …»: bei Uhren
+ * stand dort «Mirror material: mineral glass» (790 Uhren meldeten Google «Glas»), bei Schuhen «Sole material: rubber».
+ * Reihenfolge: Hauptteil (upper/case/shell …) vor der blossen Beschriftung; ein Bauteil (Glas, Sohle, Futter, Schnalle …) nie.
+ */
+const HAUPTTEIL = /^(?:upper|case|shell|body|main|outer|surface|fabric|strap|band|watch\s?band|watch\s?strap|vamp|product)$/i;
+const BAUTEIL = /^(?:mirror|glass|dial|lens|crystal|sole|outsole|insole|midsole|bottom|lining|inner|inside|filler|filling|fill|padding|buckle|clasp|button|zipper|handle|heel|toe|packaging|package|packing|box|accessor(?:y|ies)|hardware|closure|hat|collar)$/i;
+export function materialAusMerkmalen(feats) {
+  const t = String(feats || ''), haupt = [], blank = [];
+  const rx = /(?:\b([a-z]+(?:\s[a-z]+)?)[\s-]+)?\b(material|made of|fabric|composition)\b[:\s]+([a-zA-ZäöüÄÖÜ0-9%,\s\/-]{3,40})/gi;
+  for (let m; (m = rx.exec(t)); rx.lastIndex = m.index + m[0].length - m[3].length) {
+    const vor = (m[1] || '').trim(), letztes = vor.split(/\s+/).pop() || '';
+    if (BAUTEIL.test(letztes)) continue;
+    (HAUPTTEIL.test(vor) || HAUPTTEIL.test(letztes) ? haupt : blank).push(m[3]);
+  }
+  for (const x of [...haupt, ...blank]) { const mat = materialKanonisch(x); if (mat) return mat; }
+  return null;
+}
+
 export default materialKanonisch;

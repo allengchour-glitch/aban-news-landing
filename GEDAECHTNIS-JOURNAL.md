@@ -7,6 +7,16 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 ⌚ 790 Uhren meldeten Google «Glas»: Material eines Bauteils ist nicht das Material des Artikels
+
+Google-Daten-Runde 10:21 UTC in Kurzform (Sparmodus): Konto ohne Probleme, Gratis-Einblendungen im Merchant Center 28./29.12. zusammen 1'212 (die Woche davor 320), 1 Klick. Rund 800 davon entfallen auf EINE Automatikuhr für CHF 26.90 (16789755593095), 0 Klicks.
+
+- **Diese Uhr neu geschrieben:** Titel «Automatikuhr für Herren mit offener Unruh, 41 mm» statt «Business-Armbanduhr – mechanisch, wasserdicht 30 m». Falsch waren Tourbillon, Wochen- und Monatsanzeige (im Bild sind es 24 Stunden und Sekunden), «15,3 mm dünn» und «wasserdicht»; Farbe «Schwarz» war die silberne Uhr mit schwarzem Zifferblatt. Google-Feld unisex/Glas → male/Metall.
+- **Klasse:** Der Import (`cj_category_fill.mjs`) nahm die ERSTE Stelle «material: …» aus den Lieferantendaten. Bei Uhren steht dort zuerst «Mirror material: mineral glass», bei Schuhen «Sole material: rubber». Folge: 790 Uhren mit Material «Glas», rund 400 Schuhe mit «Gummi» oder «Kunststoff», obwohl das nur Uhrglas oder Sohle ist. Wer bei Google nach Edelstahl filtert, sah diese Uhren nicht.
+- **An der Quelle:** `materialAusMerkmalen()` in `automation/material_kanonisch.mjs` (Hauptteil vor blosser Beschriftung, Bauteil nie; Test 15/15).
+- **Bestand:** `material_metafeld_korrigieren.py bauteil` (1'292 Artikel; Ledger `dropship/_material_bauteil.txt` mit altem Wert): Gehäuse/Obermaterial aus der eigenen Beschreibung, ohne Beleg wird das Feld geleert. «Leder» und Edelmetall nie aus dem Titel. Beide Tests laufen täglich (`MATERIAL-IMPORT-TEST`, `MATERIAL-GOOGLE-TEST`).
+- **Regel:** Bei Beschriftungen immer fragen, WOZU sie gehört: «Mirror/Sole/Lining/Filling/Buckle material» beschreibt ein Teil.
+
 ## 30.12.2026 🧾 Kasse nachgemessen: Handy 4 von 5, Rückhol-Mail ohne Empfänger (kein Defekt)
 
 Termin vom 16.12. (`dropship/KASSE-ABBRUCH-1612.md` §9): 17.–29.12. erreichten 9 Menschen aus CH/LI die Kasse, 5 kauften (Handy 4 von 5, Desktop 1 von 4; Basis 30 % und 62,5 %). Zu wenige für ein Urteil, neuer Termin `kasse-abbruch-januar`. Klaviyo XEGbTB: 0 Empfänger, weil alle drei abgebrochenen Kassen Testroboter waren. **Falle:** Wer 14 Tage später misst, liest zuerst die eigene Zeile von gestern (29.12. stand «KEIN Defekt» schon hier). LUCID-Nummer: Eldris hat alles, noch keine Nummer, nächster Blick 06.01.
