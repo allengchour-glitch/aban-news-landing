@@ -687,7 +687,7 @@ function treppenBauen(g,n){
     });
   }
 }
-import {bauen} from "./stadt.mjs?v=d9579b48693a";
+import {bauen} from "./stadt.mjs?v=f9b10c4c9d5f";
 function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   const a = menue ? 8 : radius;
   const stadt=platz&&!menue&&!haus&&n===6;
@@ -1281,7 +1281,7 @@ function schiebetueren(sz,feld,n,klang){
   }
   return {bewegen,entfernen(){sz.remove(mesh);mesh.dispose();material.dispose();}};
 }
-import {kulisse as stadtleben} from "./lichtfest.mjs?v=d90ff01bf12e";
+import {kulisse as stadtleben} from "./lichtfest.mjs?v=3dc642ed8413";
 export function grafik(canvas,klang) {
   let tueren;
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),

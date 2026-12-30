@@ -1,4 +1,4 @@
-import {mischer} from "./mischer.mjs?v=1";
+import {mischer} from "./mischer.mjs?v=8c12318a7bbf";
 // Gruppenverbindung für alle Spiele.
 export const zufall = () => crypto.randomUUID().replaceAll("-", "");
 export function netz(code, host, empfang, abgang, meldung, status) {

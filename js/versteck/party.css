@@ -100,3 +100,8 @@ html>#gruppenstimme>button:last-of-type{max-width:98px;overflow-wrap:anywhere}
 body:has(#ferien:not([hidden])) #toast{top:calc(env(safe-area-inset-top,0px) + 218px);pointer-events:none}
 #gruppenstimme #stimmmenue{display:none}
 #gruppenstimme #stimmmenue[open]{display:block}
+@media(orientation:landscape) and (max-height:540px){
+  #ferien{inset:auto calc(env(safe-area-inset-right,0px) + 62px) 27% auto;transform:none;min-width:122px;max-width:29vw;font-size:15px}
+  body:has(#ferien:not([hidden])) #toast{top:70px;left:23%;width:28%;font-size:13px}
+  html:has(#stadtweg:not([hidden]))>#gruppenstimme{top:calc(58px + env(safe-area-inset-top))}
+}

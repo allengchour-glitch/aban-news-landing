@@ -255,7 +255,7 @@
     taste.disabled=true;
     taste.textContent="Suche läuft …";
     try{
-      const {raeume,passend,beitreten}=await import("/js/versteck/oeffentlich.mjs?v=27");
+      const {raeume,passend,beitreten}=await import("/js/versteck/oeffentlich.mjs?v=0345ee6dc3ce");
       const offen=passend(await raeume(),spiel);
       if(offen)return beitreten(offen.id);
       sessionStorage.setItem("arcadeGruppenstart",spiel);
@@ -405,7 +405,7 @@
       O.ruhe=!O.ruhe;treff();
     },"knopf"));
     const push=el("a","knopf blau","Einladungen aufs Handy");
-    push.href="/spiele-duell#anfragen";zeilen.push(push);
+    push.href=$("zurLobby").href;zeilen.push(el("p","","Ruhe pausiert Hinweise auf der Spieleseite. Handy-Mitteilungen stellst du separat ein."),push);
     for(const q of O.stumme())zeilen.push(knopf(q.name+" wieder zulassen",()=>{O.laut(q.id);treff()},"leise"));
     blatt(...zeilen);
   }

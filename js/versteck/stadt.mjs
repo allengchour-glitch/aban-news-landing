@@ -1,4 +1,4 @@
-import {ferien} from "./strand.mjs?v=1";
+import {ferien} from "./strand.mjs?v=d18b5f5ddb66";
 // Gebäude und Kollisionen nutzen denselben Standort und denselben Grundriss.
 export const orte=[
   [-4,-5,"Golf",0x47bb87,["minigolf","park","wildnis"]],
@@ -32,9 +32,18 @@ export function bauen(g,{box,rund,ball,kegel,ring},schild){
       box(g,blau,x-v*1.43,.88,z+j*.86,.08,1.17,.68);
       box(g,licht,x-v*1.48,1.04,z+j*.86,.03,.63,.52);
     }
-    for(let j=-3;j<=3;j++)box(g,j%2?creme:c,x+.4*j,1.44,z+1.55,.405,.13,.56,0,.21);
+    if(name==="Golf"||name==="Viertel"){
+      for(let j=-3;j<=3;j++)box(g,j%2?creme:c,x+.4*j,1.44,z+1.55,.405,.13,.56,0,.21);
+    }else if(name==="Racing"){
+      for(let i=0;i<2;i++)for(let j=-5;j<=5;j++)
+        box(g,(i+j)%2?blau:creme,x+j*.25,1.31+i*.14,z+1.55,.25,.14,.21);
+    }else{
+      box(g,blau,x,1.45,z+1.55,2.94,.22,.44);
+      box(g,name==="Arcade"?0xff488f:licht,x,1.46,z+1.79,2.91,.052,.05);
+      for(let i=-4;i<=4;i++)ball(g,creme,x+i*.31,1.37,z+1.79,.072,.072,.074);
+    }
     // Die vorderen Schilder ragen über den Gehweg, damit sie im Hochformat lesbar bleiben.
-    const sx=x-v*(z>0?.68:.23),sz=z+1.51;
+    const sx=x-v*(z>0 ? .89 : .23),sz=z+1.51;
     const sy=z>0?2.65:1.92;
     box(g,blau,sx,sy,sz-.07,2.57,1.04,.1);
     schild(g,name,"#"+c.toString(16),sx,sy,sz,2.55,1.02);
@@ -57,6 +66,10 @@ export function bauen(g,{box,rund,ball,kegel,ring},schild){
       for(const i of [-1,1])box(g,creme,x-.64,2.31,z+.35,i===1?.6:.17,i===1?.17:.6,.1);
       for(const i of [-1,1])ball(g,i===1?licht:0xffda54,x+.62+i*.2,2.29+i*.13,z+.35,.26,.26,.19);
     }else if(name==="Arena"){
+      rund(g,0x35bb81,x,2.09,z,1.97,.12,1.97);
+      ball(g,0xffbe2a,x,2.75,z,.82,.86,.82);
+      for(const i of [-1,1])ring(g,0xffcc56,x+i*.38,2.78,z,.52,.61,.46);
+      rund(g,0xffce5c,x,2.36,z,.19,.47,.19);
       for(let i=0;i<3;i++)ring(g,i===1?c:creme,x,1.74+i*.25,z,2.5+i*.2,2.5+i*.2,.51,0,Math.PI/2);
       for(const i of [-1,1]){
         rund(g,blau,x+i,2.32,z-1,.08,1.65,.08);
@@ -69,7 +82,16 @@ export function bauen(g,{box,rund,ball,kegel,ring},schild){
       }
     }else{
       for(let i=0;i<6;i++)for(let j=0;j<2;j++)box(g,(i+j)%2?blau:creme,x+(i-2.5)*.48,1.67,z+j*.48-.22,.48,.09,.48);
-      for(const i of [-1,1])ring(g,blau,x+i*.59,2.32,z,1.3,1.3,.88);
+      // Ein kleiner Rennwagen auf dem Karodach.
+      box(g,0xff473e,x,2.12,z,2.24,.4,.99);
+      box(g,blau,x+.12,2.48,z,1.14,.41,.89);
+      box(g,0x97ebff,x+.1,2.49,z+.46,.93,.29,.04);
+      box(g,0xff473e,x+.12,2.69,z,1.29,.12,.98);
+      box(g,creme,x+1.05,2.48,z,.33,.09,1.14);
+      for(const i of [-1,1])for(const j of [-1,1]){
+        rund(g,blau,x+i*.71,2.02,z+j*.51,.62,.25,.62,0,Math.PI/2);
+        rund(g,creme,x+i*.71,2.02,z+j*.65,.32,.035,.32,0,Math.PI/2);
+      }
     }
   }
   for(const x of [-8,8])for(let z=-9;z<=9;z+=3){

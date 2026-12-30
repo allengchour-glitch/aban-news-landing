@@ -1,4 +1,4 @@
-import {orte} from "./stadt.mjs?v=d9579b48693a";
+import {orte} from "./stadt.mjs?v=f9b10c4c9d5f";
 
 // Die Spielleitung wählt die Strecke. Alle Geräte erhalten nur den aktuellen Stand.
 export const ziele=orte.map(([x,z,name])=>[Math.sign(x)*1.72,z,name]).concat([[0,-8,"Stadttor"]]);
@@ -150,7 +150,8 @@ export function kulisse(T,sz,sonne,saum,himmel){
   const regen=satz(box,leuchten,200),rad=satz(box,leuchten,170),wolken=satz(kugel,material,80);
   let farbstufe=-1;
   function wetter(n,zeit,nass){
-    const stufe=Math.round(n*32)+Number(nass)*40;
+    const quer=innerWidth>innerHeight;
+    const stufe=Math.round(n*32)+Number(nass)*40+Number(quer)*80;
     if(farbstufe!==stufe){
       farbstufe=stufe;
       const c=pinsel,verlauf=c.createLinearGradient(0,0,0,440);
@@ -165,7 +166,7 @@ export function kulisse(T,sz,sonne,saum,himmel){
       }
       c.fillStyle=n>.73?"#fcfaff":"#fff4b2";
       c.shadowColor="#ffe08d";c.shadowBlur=48;
-      c.beginPath();c.ellipse(585,94+Math.sin(n*Math.PI)*24,45,23,0,0,7);c.fill();
+      c.beginPath();c.ellipse(585,94+Math.sin(n*Math.PI)*24,quer?17:45,quer?35:23,0,0,7);c.fill();
       c.shadowBlur=0;
       if(nass){c.fillStyle="#35476c80";c.fillRect(0,0,768,768)}
       panorama.needsUpdate=true;

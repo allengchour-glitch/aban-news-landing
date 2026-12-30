@@ -1,4 +1,4 @@
-import {adresse,anzeigen,raeume} from "./oeffentlich.mjs?v=27";
+import {adresse,anzeigen,raeume} from "./oeffentlich.mjs?v=0345ee6dc3ce";
 import {stock,raum} from "./stockwerke.mjs?v=23";
 import {ebene,etage} from "./hotel.mjs?v=20";
 import {absprung,amLift} from "./flucht.mjs?v=20";
@@ -27,8 +27,8 @@ import {
   garten,
   punkte,
 } from "./runde.mjs?v=836dcc651bbb";
-import { grafik,anprobe } from "./bild.mjs?v=36c335a1c75f";
-import { netz, zufall } from "./netz.mjs?v=7b86f371e5f7";
+import { grafik,anprobe } from "./bild.mjs?v=4cc6c1a38bd7";
+import { netz, zufall } from "./netz.mjs?v=dcf30c121fd2";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
   ui = $("inhalt");
@@ -227,10 +227,10 @@ function schreiben(p, t) {
   if(!blockiert.has(p.id))zeile(m);
   sende({ zeile: m,autor:p.id });
 }
-import {party} from "./party.mjs?v=8bc194042a3b";
+import {party} from "./party.mjs?v=12d6496105fc";
 const fest=party({stand:()=>s,ich:()=>id,host:()=>host,netz:()=>netzwerk,start:spielStarten,stop:zurAuswahl,
   zeigen:auswahl,verbinden:einladung,dialog,knopf,text,reihe,fenster});
-import {orte} from "./stadt.mjs?v=d9579b48693a";
+import {orte} from "./stadt.mjs?v=f9b10c4c9d5f";
 const stadtweg=knopf("Stadtplan",()=>stadtmenue(null));
 stadtweg.id="stadtweg";stadtweg.hidden=true;
 document.body.append(stadtweg);
@@ -297,7 +297,7 @@ function entdecke(){
   if(p)p.stern=besuche.size===orte.length;
   if(!host)melden();
 }
-import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=d90ff01bf12e";
+import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=3dc642ed8413";
 const wechsellicht=["Automatisch","Tag","Nacht"];
 let ergebnisBis=0,vorschlag,stempel="",uhr=performance.now();
 const anfrage=knopf("",()=>{
@@ -307,7 +307,7 @@ const anfrage=knopf("",()=>{
   spielStarten(w.k,s.spieler.filter(p=>p.dabei));
 },true);
 anfrage.id="stadtanfrage";anfrage.hidden=true;document.body.append(anfrage);
-import {stationen,amOrt,ausflug,bewegen as ferientakt} from "./strand.mjs?v=1";
+import {stationen,amOrt,ausflug,bewegen as ferientakt} from "./strand.mjs?v=d18b5f5ddb66";
 function ferienaktion(m){
   if(host)ausflug(s,ichJetzt(),m);
   else sende({reise:m});
@@ -524,7 +524,7 @@ function spielStarten(key,da){
   s.mix={key,id:Date.now(),tische,paar:tische?ids:ids.slice(0,ids.length-ids.length%2)};
   mix.anzeigen(s.mix);
 }
-import {tribuene} from "./tribuene.mjs?v=1";
+import {tribuene} from "./tribuene.mjs?v=29e12dcec268";
 const live=tribuene(()=>s,()=>netzwerk,()=>host,()=>id);
 let gastKarte,gastWartet;
 function empfang(von, m) {
@@ -1183,7 +1183,7 @@ function sprachleiste() {
       stand=neu;
       liste.replaceChildren(...leute.map(p=>{
         const zeile=document.createElement("label");
-        zeile.append(text((p.id===id?"Du":p.name)+(p.stumm?" · stumm":p.mikro?"":" · offline")));
+        zeile.append(text((p.id===id?"Du":p.name)+(p.stumm?" · stumm":p.mikro?"":" · ohne Mikro")));
         if(p.id!==id){
           const k=stimmId(p),regler=document.createElement("input");
           regler.type="range";regler.max=100;regler.value=mix.wert(k)*100;
@@ -1303,6 +1303,7 @@ function freunde() {
 }
 function verwaltung(){
   const feld=document.createElement("input");
+  feld.setAttribute("aria-label","Gruppenname");
   feld.maxLength=22;
   feld.placeholder="Gruppenname";
   feld.value=s.gruppenname||"";
@@ -1351,7 +1352,7 @@ async function folgen(m){
   }
 }
 async function heim() {
-  if(host&&netzwerk)await uebergabe();
+  if(host&&netzwerk)await uebergabe().catch(()=>{});
   if(abmelden)await Promise.race([abmelden(),new Promise(r=>setTimeout(r,1500))]);
   if (duo) parent.postMessage("mini-back", location.origin);
   else if (modus === "solo") location.replace("/versteck");
