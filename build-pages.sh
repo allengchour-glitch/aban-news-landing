@@ -253,7 +253,9 @@ if [ -f _site/gitarrenstudio.html ]; then
   python3 -B tools/gitarre_offline.py _site
 fi
 
-python3 -B tools/arcade_archiv.py || exit 1
+if [[ -n ${arcade_filter:-} ]]; then
+  python3 -B tools/arcade_archiv.py || exit 1
+fi
 
 echo "Dateien im Deploy: $(find _site -type f | wc -l)"
 echo "Dateien > 24 MiB (müssen 0 sein):"
