@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29T05:03Z",
+ "stand": "2026-12-30T10:43Z",
  "scharf": true,
  "hinweise": [],
  "metafeld_aktuell": true,
@@ -7,10 +7,10 @@
  "block_im_theme": true,
  "befunde": [],
  "zubehoer": {
-  "gesetzt": 12,
+  "gesetzt": 0,
   "entfernt": 0,
   "soll": 363,
-  "ist_vorher": 351
+  "ist_vorher": 363
  },
  "fanartikel_front": {
   "gefunden": 0,

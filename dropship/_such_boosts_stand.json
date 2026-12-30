@@ -1,14 +1,4 @@
 {
- "gid://shopify/Product/15429976031617": {
-  "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
-  ],
-  "handle": "partner-ring-chain-titanstahl-18k-vergoldet-unisex"
- },
  "gid://shopify/Product/15446273917313": {
   "begriffe": [
    "pool",
@@ -19,16 +9,6 @@
    "pool zubehör"
   ],
   "handle": "rechteckiger-pool-fur-outdoor-wildnis-608700"
- },
- "gid://shopify/Product/15447616618881": {
-  "begriffe": [
-   "wichteln",
-   "wichtelgeschenk",
-   "wichtelgeschenke",
-   "mitbringsel",
-   "kleines geschenk"
-  ],
-  "handle": "schulter-und-umhangetasche-028226"
  },
  "gid://shopify/Product/15447966679425": {
   "begriffe": [
@@ -79,6 +59,16 @@
   ],
   "handle": "spray-trinkflasche-fur-sport-freizeit-972288"
  },
+ "gid://shopify/Product/15450836861313": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "3-in-1-wireless-ladestation-fur-apple-android-710200"
+ },
  "gid://shopify/Product/15450848493953": {
   "begriffe": [
    "tshirt männer",
@@ -128,6 +118,16 @@
    "powerbanks"
   ],
   "handle": "portabler-outdoor-facher-605900"
+ },
+ "gid://shopify/Product/15458467479937": {
+  "begriffe": [
+   "wichteln",
+   "wichtelgeschenk",
+   "wichtelgeschenke",
+   "mitbringsel",
+   "kleines geschenk"
+  ],
+  "handle": "schokoladen-ohrring-haarstecker-609700"
  },
  "gid://shopify/Product/15469957448065": {
   "begriffe": [
@@ -180,14 +180,6 @@
    "pool zubehör"
   ],
   "handle": "aufblasbare-wasserliege-fur-pool-und-see-629800"
- },
- "gid://shopify/Product/15490912682369": {
-  "begriffe": [
-   "powerbank",
-   "power bank",
-   "powerbanks"
-  ],
-  "handle": "hd-luftbild-drohne-mit-powerbank-ventilator-a3a902"
  },
  "gid://shopify/Product/15491624370561": {
   "begriffe": [
@@ -278,6 +270,16 @@
   ],
   "handle": "american-retro-black-aromatherapy-candle-624800"
  },
+ "gid://shopify/Product/15500256870785": {
+  "begriffe": [
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
+  ],
+  "handle": "kurzlocken-stick-958400"
+ },
  "gid://shopify/Product/15500457247105": {
   "begriffe": [
    "geschenk für frau",
@@ -287,6 +289,14 @@
    "geschenk für mama"
   ],
   "handle": "dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600"
+ },
+ "gid://shopify/Product/15500904759681": {
+  "begriffe": [
+   "powerbank",
+   "power bank",
+   "powerbanks"
+  ],
+  "handle": "diy-qi-wireless-powerbank-kit-905920"
  },
  "gid://shopify/Product/15501007454593": {
   "begriffe": [
@@ -352,16 +362,6 @@
   ],
   "handle": "drahtloses-pool-und-spa-thermometer-330624"
  },
- "gid://shopify/Product/15510858858881": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "multifunktionaler-chronograph-sport-quarzuhr-026688"
- },
  "gid://shopify/Product/15511944626561": {
   "begriffe": [
    "geschenk für frau",
@@ -380,6 +380,16 @@
    "taschenwärmer"
   ],
   "handle": "winter-handwarmer-kissen-mit-cartoon-motiv-c420ff"
+ },
+ "gid://shopify/Product/15518782488961": {
+  "begriffe": [
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
+  ],
+  "handle": "taktische-camouflage-crossbody-handtasche-930944"
  },
  "gid://shopify/Product/15521992966529": {
   "begriffe": [
@@ -419,16 +429,6 @@
    "geschenk für mama"
   ],
   "handle": "kubanische-gliederkette-mit-strass-45-cm-629400"
- },
- "gid://shopify/Product/16603356397959": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "sonnenaufgangs-wecker-mit-bluetooth-so-611800"
  },
  "gid://shopify/Product/16604915368327": {
   "begriffe": [
@@ -499,15 +499,15 @@
   ],
   "handle": "schlafzimmer-nachtlicht-mit-verstellbarer-wach-637900"
  },
- "gid://shopify/Product/16641490420103": {
+ "gid://shopify/Product/16647277052295": {
   "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
   ],
-  "handle": "mannlicher-canvas-backpack-d5a0d7"
+  "handle": "grosser-rindsleder-rucksack-fur-herren-909760"
  },
  "gid://shopify/Product/16732099379591": {
   "begriffe": [
