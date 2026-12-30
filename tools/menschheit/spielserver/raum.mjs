@@ -68,6 +68,9 @@ export class Runde{
    const h=s.w.cities[ort.city].heime?.find(q=>q.id===s.m.leute[p.nr].heim)
    if(ort.pferd!=null&&(h?.nr!==ort.hof||h?.pferd!==ort.pferd)){delete ort.pferd;delete ort.hof;delete ort.galopp}
    if(ort.boot&&(h?.nr!==ort.hof||h?.boot?.stufe!==ort.boot)){delete ort.boot;delete ort.hof}
+   if(ort.auto!=null&&(h?.nr!==ort.hof||(ort.auto===0?![1,2].includes(h?.schein):h?.auto!==ort.auto))){
+    delete ort.auto;delete ort.hof
+   }
    const f=liesFigur(d.figur)
    if(f){p.name=f.name;p.stil=f.stil}
    p.ort=ort;p.gesehen=jetzt;this.orte(jetzt)

@@ -35,6 +35,11 @@ export function pruefeOrt(o){
   if(city===0&&(art==='figur'||art==='ego')&&ort.pferd==null&&!ort.boot&&ort.raum==null&&
      Number.isInteger(o.park)&&o.park>=0&&o.park<fahrten.length&&x>=208&&x<=354&&z>=2816&&z<=2849&&y>=5&&y<=42)
    ort.park=o.park
+  if(city===0&&(art==='figur'||art==='ego')&&ort.pferd==null&&!ort.boot&&ort.raum==null&&ort.park==null&&
+     Number.isInteger(o.auto)&&o.auto>=0&&o.auto<=3&&Number.isInteger(o.hof)&&o.hof>=0&&o.hof<36&&
+     x>=200&&x<=1000&&z>=2150&&z<=2805&&y>=5&&y<9&&ort.a!=null){
+   ort.auto=o.auto;ort.hof=o.hof
+  }
   // Nur Bilddaten. Ein Handgriff gibt keinerlei Bau- oder Sammelauftrag.
   const h=o.hand
   if((art==='ego'||art==='figur')&&ort.pferd==null&&!ort.boot&&h&&
@@ -129,7 +134,7 @@ export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mi
    const {b,pfeil,wer,info}=el
    const o=p.ort,stadt=o&&g.stadtname(o.city)
    const q=stadt&&o.x!=null?g.peilung(o):null
-   const was=stadt?o.park!=null?fahrten[o.park]:o.hand?.bau?'Baut':o.hand?taetigkeiten[o.hand.art]:o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
+   const was=stadt?o.auto!=null?o.auto?'Fährt Auto':'Fahrschule':o.raum===9600?'Sonnenarkaden':o.raum===9601?'Gartenpassage':o.park!=null?fahrten[o.park]:o.hand?.bau?'Baut':o.hand?taetigkeiten[o.hand.art]:o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
    const text=q?was+' · '+meter(q.meter):stadt?o.x==null?was:stadt:was
    const a=anordnung(q,innerWidth,innerHeight,belegt,bord||innerHeight)
    const ziel=!!stadt&&o.x!=null
@@ -209,6 +214,12 @@ export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mi
    const nun=Date.now()
    if(nun-p.gesehen<90)return
    const ort=pruefeOrt(d)
+   if(ort?.auto!=null){
+    const h=spiel()?.state().world.cities[ort.city]?.heime?.find(h=>h.id===p.heim)
+    if(h?.nr!==ort.hof||(ort.auto===0?![1,2].includes(h?.schein):h?.auto!==ort.auto)){
+     delete ort.auto;delete ort.hof
+    }
+   }
    if(ort?.boot){
     const h=spiel()?.state().world.cities[ort.city]?.heime?.find(h=>h.id===p.heim)
     if(h?.nr!==ort.hof||h?.boot?.stufe!==ort.boot){delete ort.boot;delete ort.hof}
