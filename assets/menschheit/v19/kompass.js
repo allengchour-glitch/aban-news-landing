@@ -3,6 +3,7 @@ import {teamruf} from './teamruf.js?v=5141cbba8246'
 // Ortsdaten bleiben im privaten WebRTC-Raum. Der Gastgeber vergibt Nummern
 // und Namen. Empfänger können keine Position für einen anderen Gast setzen.
 const arten={karte:'Blick',figur:'Stadt',ego:'Ego',innen:'Im Haus',geschichte:'Kampagne',pause:'Pausiert'}
+const fahrten=['Küstenblitz','Wellenflug','Leuchtturm']
 const taetigkeiten={holz:'Sammelt Holz',stein:'Bricht Stein',erz:'Schürft Erz',fasern:'Sammelt Fasern',korb:'Sammelt',pflege:'Pflegt',gruss:'Grüßt',suppe:'Kocht',lesen:'Liest',werk:'Arbeitet'}
 const runde=x=>Math.round(10*x)/10
 const grenze=(x,a,b)=>Math.max(a,Math.min(b,x))
@@ -29,6 +30,11 @@ export function pruefeOrt(o){
    ort.boot=o.boot;ort.hof=o.hof
   }
   if((art==='figur'||art==='ego')&&ort.pferd==null&&!ort.boot&&Number.isInteger(o.raum)&&o.raum>=1&&o.raum<=10255)ort.raum=o.raum
+  // Der Platz im Wagen folgt der bestätigten Spielernummer. Nur der
+  // Fahrgeschäftstyp wird zusätzlich zur normalen Position übertragen.
+  if(city===0&&(art==='figur'||art==='ego')&&ort.pferd==null&&!ort.boot&&ort.raum==null&&
+     Number.isInteger(o.park)&&o.park>=0&&o.park<fahrten.length&&x>=208&&x<=354&&z>=2816&&z<=2849&&y>=5&&y<=42)
+   ort.park=o.park
   // Nur Bilddaten. Ein Handgriff gibt keinerlei Bau- oder Sammelauftrag.
   const h=o.hand
   if((art==='ego'||art==='figur')&&ort.pferd==null&&!ort.boot&&h&&
@@ -123,7 +129,7 @@ export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mi
    const {b,pfeil,wer,info}=el
    const o=p.ort,stadt=o&&g.stadtname(o.city)
    const q=stadt&&o.x!=null?g.peilung(o):null
-   const was=stadt?o.hand?.bau?'Baut':o.hand?taetigkeiten[o.hand.art]:o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
+   const was=stadt?o.park!=null?fahrten[o.park]:o.hand?.bau?'Baut':o.hand?taetigkeiten[o.hand.art]:o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
    const text=q?was+' · '+meter(q.meter):stadt?o.x==null?was:stadt:was
    const a=anordnung(q,innerWidth,innerHeight,belegt,bord||innerHeight)
    const ziel=!!stadt&&o.x!=null
@@ -144,6 +150,7 @@ export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mi
       const person=gruppe.find(o=>o.nr===p.nr)
       if(!person)return
       document.getElementById('mwRaum')?.close()
+      if(person.ort?.park!=null&&spiel()?.mitfahren)return spiel().mitfahren(person.nr)
       spiel()?.laufen?.('folge',{nr:person.nr,spur:person.spur})
      })
      mit.dataset.folgen=p.nr
@@ -151,7 +158,12 @@ export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mi
     }
     const mit=zeile.nextElementSibling
     mit.hidden=!g.laufen||!ziel||o.raum!=null||!!o.boot||!['ego','figur'].includes(o.art)||g.ort().city!==o.city
-    if(!mit.hidden)mit.setAttribute('aria-label',titel(p)+' folgen')
+    if(!mit.hidden){
+     const fahrt=o.park!=null&&g.mitfahren
+     const label=fahrt?'Mitfahren':'Folgen'
+     if(mit.textContent!==label)mit.textContent=label
+     mit.setAttribute('aria-label',fahrt?'Mit '+titel(p)+' mitfahren':titel(p)+' folgen')
+    }
     const beschriftung=titel(p)+' · '+(stadt||'')+' · '+text+(ziel?'\u00a0→':'')
     if(zeile.textContent!==beschriftung)zeile.textContent=beschriftung
     zeile.disabled=!ziel
