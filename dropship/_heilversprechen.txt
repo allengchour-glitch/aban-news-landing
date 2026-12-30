@@ -255775,3 +255775,4 @@ gid://shopify/Product/15523989619073	b17bb4ea69fa	2026-12-30	sauber
 gid://shopify/Product/15524001972609	1d75c961ccef	2026-12-30	sauber
 gid://shopify/Product/15524002627969	9e2dd69dd60c	2026-12-30	sauber
 gid://shopify/Product/15524021633409	d330608369a8	2026-12-30	sauber
+gid://shopify/Product/15490702606721	a9959ca37b9e	2026-12-30	sauber+offen
