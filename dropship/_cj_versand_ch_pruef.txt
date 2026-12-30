@@ -25907,3 +25907,12 @@ atmungsaktive-stahlgitter-maske-c1a597	AD2EFFDD-3F6A-4FEC-8E80-ED087865ADE5	16	8
 elektronischer-esel-pluschtier-mit-fernbedienu-9195cf	025E7EA5-4BA5-4782-9913-0555B5EE9736	7	7.66	ok	landeseite
 kinder-booties-mit-strass-und-weicher-sohle-615400	2512190408471615700	16	10.09	ok	landeseite
 silikon-staubmaske-mit-anti-beschlag-brille-e7048c	42A25103-F78F-4EE9-B456-F085B43BD38D	0	-	KEINE CH-Option → DRAFT	landeseite
+kinder-spielzeug-handy-mit-touch-musik-bb3812	588234A8-4E56-4D52-A357-C2693806D0F8	7	5.88	ok	landeseite
+madchen-lederstiefel-mit-samtfutter-639500	2512160320061639700	16	7.28	ok	landeseite
+shadow-warrior-headgear-3babaa	36C61B43-FA8B-4CEB-9790-B2CBC5E6F49B	16	6.17	ok	landeseite
+niedrige-kinderschuhe-mit-klettverschluss-639100	2512090850281639400	7	12.30	ok	landeseite
+baby-musik-keyboard-roboter-676f8d	9C6619E7-8EAB-4CFE-9D8E-AB26E12A8153	7	14.61	ok	landeseite
+4-lagige-atmungsaktive-staubfiltermaske-c8aaf8	CDB084D9-7A95-4A6A-9A83-96F3B2670AC4	1	5.29	ok	landeseite
+sprechendes-pluschtier-shiba-inu-pomeranian-b24a04	1D4AD62A-6C2B-41DD-A69B-7DAD3B55F68A	16	6.96	ok	landeseite
+warme-pinguin-fleece-hausschuhe-fur-kinder-619600	2512040857161619800	16	11.16	ok	landeseite
+3d-schutzmaske-schwarz-477046	406ACFEB-FE30-407C-8EF6-FE4713C4E7FC	1	5.72	ok	landeseite
