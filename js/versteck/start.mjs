@@ -27,7 +27,7 @@ import {
   garten,
   punkte,
 } from "./runde.mjs?v=03b7c23998d2";
-import { grafik } from "./bild.mjs?v=7ada4e1e1182";
+import { grafik } from "./bild.mjs?v=d8a8c1657fae";
 import { netz, zufall } from "./netz.mjs?v=7b86f371e5f7";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -81,7 +81,7 @@ let s = neu(),
   letzterChat = 0;
 const spieler = (k) => s.spieler.find((p) => p.id === k),
   ichJetzt = () => spieler(id);
-const figur = (k) => Object.assign(person(k, look.name, look.farbe, look.hut),{titel:look.titel,stern:look.orte?.length===6});
+const figur = (k) => Object.assign(person(k, look.name, look.farbe, look.hut),{titel:look.titel,stern:look.orte?.length===6,laterne:!!look.laterne&&!look.laterneAus});
 s.spieler.push(figur(id));
 function info(t, ms = 3200) {
   $("toast").textContent = t;
@@ -165,7 +165,7 @@ function betreten(m) {
   ruhe();
 }
 function daten() {
-  return { name: look.name, farbe: look.farbe, hut: look.hut, haus: look.haus, titel:look.titel,stern:besuche.size===orte.length,mikro, stumm };
+  return { name: look.name, farbe: look.farbe, hut: look.hut, haus: look.haus, titel:look.titel,stern:besuche.size===orte.length,laterne:!!look.laterne&&!look.laterneAus,mikro, stumm };
 }
 function sende(m) {
   if (kanal) {
@@ -188,6 +188,7 @@ function einstellen(p, q) {
   p.mikro = q.mikro === true;
   p.titel=typeof q.titel==="string"?q.titel.slice(0,18):"";
   p.stern=q.stern===true;
+  p.laterne=q.laterne===true;
   p.stumm = q.stumm === true;
 }
 dialog.addEventListener("close", () => {
@@ -233,7 +234,7 @@ function pokale(){
     knopf("Stadtplan",()=>stadtmenue(null)));
 }
 function entdecke(){
-  if(stadtweg.hidden||dialog.open)return;
+  if(stadtweg.hidden||dialog.open||s.lauf?.nr<7)return;
   const o=nah();
   if(!o||besuche.has(o[2]))return;
   besuche.add(o[2]);look.orte=[...besuche];speichern(key,look);
@@ -242,14 +243,93 @@ function entdecke(){
   if(p)p.stern=besuche.size===orte.length;
   if(!host)melden();
 }
+import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=d812716ef6dc";
+const wechsellicht=["Automatisch","Tag","Nacht"];
+let ergebnisBis=0,vorschlag,stempel="",uhr=performance.now();
+const anfrage=knopf("",()=>{
+  const w=vorschlag;
+  vorschlag=null;anfrage.hidden=true;
+  if(!w||!host||s.mix||s.fest||s.phase!=="platz"||!spieler(w.von)?.dabei)return;
+  spielStarten(w.k,s.spieler.filter(p=>p.dabei));
+},true);
+anfrage.id="stadtanfrage";anfrage.hidden=true;document.body.append(anfrage);
+function stadttakt(){
+  const jetzt=performance.now(),dt=jetzt-uhr;uhr=jetzt;
+  if(modus!=="gruppe"||s.phase!=="platz"||s.haus||s.mix||s.fest){
+    anfrage.hidden=true;vorschlag=null;
+    return;
+  }
+  if(host){
+    s.stadtzeit=((s.stadtzeit??65)+Math.min(500,dt)/1000)%240;
+    if(!document.hidden)sammeln(s.lauf,s.spieler,dt);
+    if(vorschlag&&(jetzt>vorschlag.bis||!spieler(vorschlag.von)?.dabei))vorschlag=null;
+    anfrage.hidden=!vorschlag;
+  }
+}
+const dauer=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
+function laufAnzeige(){
+  const q=s.lauf,p=ichJetzt();
+  if(!p||!q||!Array.isArray(q.weg))return "";
+  const marke=q.id+"-"+q.nr;
+  const ziel=staffelziele[q.weg[q.nr]];
+  const fertig=!ziel;
+  if(stempel!==marke){
+    stempel=marke;if(fertig)ergebnisBis=performance.now()+6500;
+    if(q.nr)klang(fertig?"sieg":"gold");
+    if(fertig&&q.beitrag.includes(id)){
+      const art=q.beitrag.length>1?"teamzeit":"solozeit";
+      const rekord=!look[art]||q.zeit<look[art];
+      if(rekord)look[art]=q.zeit;
+      look.laterne=true;speichern(key,look);
+      if(host)p.laterne=!look.laterneAus;else melden();
+      info((rekord?"Bestzeit · ":"Ziel · ")+dauer(q.zeit)+" · Laterne verdient",4200);
+    }
+  }
+  if(fertig)return performance.now()>ergebnisBis?"":"★ Ziel · "+dauer(q.zeit);
+  const [x,z,name]=ziel;
+  const winkel=Math.atan2(z-p.z,x-p.x)+(sicht===3?blick:0);
+  const pfeil=["→","↘","↓","↙","←","↖","↑","↗"][(Math.round(winkel*4/Math.PI)+8)%8];
+  if(q.zuletzt===id&&s.spieler.filter(p=>p.dabei).length>1)return "Team dran · "+name+" "+pfeil;
+  return "★ "+q.nr+"/7 · "+name+" "+pfeil;
+}
+function staffelmenue(){
+  const aktiv=s.lauf?.nr<7;
+  const teile=[text("Lauft zu den goldenen Sternen. Wechselt euch beim Einsammeln ab. Allein kannst du die ganze Strecke üben.")];
+  if(s.lauf)teile.push(text(s.lauf.nr+"/7 Sterne · "+dauer(s.lauf.zeit)));
+  if(look.teamzeit)teile.push(text("Teamrekord · "+dauer(look.teamzeit)));
+  if(look.solozeit)teile.push(text("Solorekord · "+dauer(look.solozeit)));
+  if(host){
+    teile.push(aktiv?knopf("Staffel beenden",()=>{delete s.lauf;dialog.close()}):
+      knopf(s.lauf?"Noch eine Runde":"Staffel starten",()=>{
+        s.lauf=staffel();dialog.close();
+      },true));
+  }else if(!aktiv)teile.push(text("Die Spielleitung startet die Staffel."));
+  teile.push(knopf("Stadtplan",()=>stadtmenue(null)),knopf("Zurück zum Platz",()=>dialog.close()));
+  fenster("Sternenstaffel",...teile);
+}
+function markt(){
+  const l=knopf("Licht · "+(s.licht||wechsellicht[0]),()=>{
+    s.licht=wechsellicht[(wechsellicht.indexOf(s.licht||wechsellicht[0])+1)%3];
+    l.textContent="Licht · "+s.licht;
+  });
+  const teile=[reihe(knopf("Garderobe",anziehen),knopf("Pokale",pokale))];
+  if(host)teile.push(l,knopf("Meine Wohnung besuchen",()=>platz({name:look.name,stil:look.haus||0})));
+  if(look.laterne)teile.push(knopf(look.laterneAus?"Laterne anlegen":"Laterne ablegen",()=>{
+    look.laterneAus=!look.laterneAus;speichern(key,look);
+    if(host)einstellen(ichJetzt(),daten());else melden();dialog.close();
+  }));
+  else teile.push(text("Laufe die Sternenstaffel für eine Begleitlaterne."));
+  fenster("Am Markt",...teile,knopf("Zurück zum Platz",()=>dialog.close()));
+}
 function nah(){
   const p=ichJetzt();
   return p&&orte.find(([x,z])=>Math.hypot(p.x-x,p.z-z)<2.7);
 }
-function stadtmenue(ort=nah()){
+function stadtmenue(ort=s.lauf?.nr<7?null:nah()){
   if(!ort){
     fenster("Arcade City",text("Lauft zusammen durch die Stadt oder wählt ein Ziel."),
-      knopf("Deine Pokale",pokale),
+      reihe(knopf("Sternenstaffel",staffelmenue,true),knopf("Markt",markt)),
+      ...(host?[knopf("Party starten",()=>fest.neu(5))]:[]),
       text("Entdecke alle Orte zu Fuß · "+besuche.size+"/6"),
       ...orte.map(o=>knopf((besuche.has(o[2])?"✓ ":"")+o[2]+" · "+(o[0]<0?"West":"Ost"),()=>stadtmenue(o))),
       knopf("Einladen",teilen),knopf("Zurück zum Platz",()=>dialog.close()));
@@ -272,9 +352,10 @@ function stadtmenue(ort=nah()){
     knopf("Alle Orte",()=>stadtmenue(null)),...liste,knopf("Zurück zum Platz",()=>dialog.close()));
 }
 setInterval(()=>{
+  stadttakt();
   stadtweg.hidden=modus!=="gruppe"||!!s.fest||!!s.mix||!!s.haus||s.phase!=="platz"||!ichJetzt();
   if(!stadtweg.hidden){
-    const name=nah()?.[2]||"Stadtplan";
+    const name=laufAnzeige()||nah()?.[2]||"Stadtplan";
     if(stadtweg.textContent!==name)stadtweg.textContent=name;
     entdecke();
   }
@@ -410,9 +491,10 @@ function empfang(von, m) {
   if(m.party)return fest.lesen(von,m.party);
   if(!s.mix&&!s.fest&&s.phase==="platz"&&typeof m.wunsch==="string"&&window.KoopRaum.titel(m.wunsch)&&Date.now()-(letzte.get(von)||0)>2000){
     letzte.set(von,Date.now());
-    info(p.name+" schlägt "+window.KoopRaum.titel(m.wunsch)+" vor",5000);
-    const auswahl=document.querySelector('select[aria-label="Gruppenspiel"]');
-    if(auswahl&&!dialog.open)auswahl.value=m.wunsch;
+    if(m.wunsch==="versteck"||!window.KoopRaum.spiele.some(g=>g.key===m.wunsch))return;
+    vorschlag={von,k:m.wunsch,bis:performance.now()+18000};
+    anfrage.textContent=p.name+" · "+window.KoopRaum.titel(m.wunsch)+" starten";
+    if(dialog.open)info(p.name+" schlägt "+window.KoopRaum.titel(m.wunsch)+" vor");
     return;
   }
   if (s.mix && s.mix.paar.includes(von)) {
@@ -455,6 +537,7 @@ function ort(n, platz=false) {
 function platz(haus = null) {
   dialog.close();
   s.phase = "platz";
+  delete s.lauf;
   s.gruppenspiel="versteck";
   s.sucher = null;
   s.radius = 11;

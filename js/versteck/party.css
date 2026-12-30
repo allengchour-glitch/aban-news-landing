@@ -23,3 +23,8 @@ body:has(:is(#stadtweg,#partywahl):not([hidden])) #toast{top:calc(132px + env(sa
 #inhalt button[data-wahl] small{transform:none;color:inherit;letter-spacing:normal}
 #inhalt .partyplatz span{display:flex}
 #inhalt .partyplatz{overflow-wrap:anywhere}
+#stadtanfrage{position:fixed;z-index:24;top:calc(132px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:15px;width:max-content;max-width:90vw;overflow-wrap:anywhere}
+body:has(#stadtanfrage:not([hidden])) #toast{visibility:hidden}
+html:has(#stadtweg:not([hidden]))>#gruppenstimme{top:calc(72px + env(safe-area-inset-top))}
+#stadtweg{background:linear-gradient(#204961,#10283b);border:1px solid #91d8e8;color:#ffe095;min-height:44px;padding:8px 16px}
+@media(max-width:380px){#stadtweg{max-width:68vw;font-size:13px;padding:8px}}
