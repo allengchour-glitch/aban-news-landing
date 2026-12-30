@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app.js"></script><style>#appWeg,#installBtn,a[href="/arcade-app"],a[href="/arcade-app.html"]{display:none!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gemeinsamer Spielraum – aban Arcade | AbanNews</title>
+<meta name="description" content="Kostenlos zusammen spielen bei AbanNews. Starte Prisma Rallye, Traumhaus oder Rift Rush, entdecke Minispiele oder lade Freunde in einen privaten Raum ein.">
+<link rel="canonical" href="https://abannews.com/spiele">
+<meta property="og:image" content="https://abannews.com/assets/spiele/kueste.webp">
+<meta name="theme-color" content="#0b0d14">
+<meta name="robots" content="noindex">
+<meta name="aban-nav" content="off">
+<link rel="icon" href="/icons/arcade-app-192.png">
+
+<style>
+@font-face{font-family:Bar;src:url(/assets/rift-rush/v1/barlow500.ttf)}
+@font-face{font-family:Bar;src:url(/assets/rift-rush/v1/barlow700.ttf);font-weight:700}
+@font-face{font-family:Bar;src:url(/assets/rift-rush/v1/barlow800.ttf);font-weight:800}
+@font-face{font-family:Race;src:url(/assets/rift-rush/v1/racing.ttf)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--lime:#cbff57;--line:#ffffff19;--muted:#afb4c6}
+body{margin:0;background:#0b0d14;color:#fafbff;font:16px Bar,system-ui,sans-serif}
+main,header,footer{width:min(1240px,92%);margin:auto}
+a,button,input,select{font:inherit;color:inherit;text-decoration:none}
+button,a,select{cursor:pointer}
+button,input,select,.pill{background:#1b1e29;border:1px solid var(--line);padding:0 17px;height:44px;border-radius:14px}
+button,a,.row,header,footer,nav,.pill{display:flex;align-items:center;gap:9px}
+button,a,.pill{justify-content:center;font-weight:700;transition:.18s}
+button:hover,a:hover{filter:brightness(1.15)}
+button:hover{border-color:#ffffff55}
+:focus-visible{outline:3px solid #89caff;outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+header{height:84px;gap:14px}
+.logo{font:28px Race;letter-spacing:-1px;margin-right:auto;gap:0}
+.logo svg{width:39px;height:39px;color:var(--lime);margin-right:10px}
+.logo span{color:var(--lime);margin-left:5px}
+.round,.heart,.close{padding:0;width:44px;border-radius:50%;flex:none}
+#profile{background:#c6b8ff;color:#211733;font-weight:800}
+#friends{background:#242934}
+#friends svg,.active{color:var(--lime)}
+#searchBox{display:flex;margin-bottom:20px}
+input{min-width:0;flex:1;width:100%}
+.hero{isolation:isolate;position:relative;border-radius:28px;overflow:hidden;min-height:350px;aspect-ratio:3.12;padding:4%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#101321;box-shadow:inset 0 0 0 1px var(--line)}
+#scene,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:after{content:"";background:linear-gradient(90deg,#080b15eb,rgba(8,11,21,.6) 29%,transparent 67%),linear-gradient(0deg,#070b1677,transparent 45%);z-index:-1}
+.kicker{display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:var(--lime);font-size:13px}
+h1{font:clamp(52px,6.2vw,94px)/1 Race;margin:14px 0;text-transform:uppercase;letter-spacing:-.04em;text-shadow:0 3px 16px #05091977}
+#meta{font-weight:700;color:#f1f1fc;gap:12px}
+#launch{margin-top:30px}
+.primary{background:var(--lime);color:#10170a;border:0;height:50px;font-size:17px;padding:0 24px;border-radius:15px;font-weight:800}
+.primary:hover{transform:translateY(-2px)}
+#slides{position:absolute;bottom:24px;right:28px;gap:10px}
+#slides button,.heart{background:#090d19a6;backdrop-filter:blur(10px)}
+#dots{display:flex;gap:6px;margin-right:9px}
+#dots i{height:7px;width:7px;background:#ffffff77;border-radius:6px}
+#dots .now{width:24px;background:var(--lime)}
+nav{overflow:auto;scrollbar-width:none;padding:26px 0 4px}
+nav button{white-space:nowrap;border-radius:30px;color:#c6c9d6;background:#161923}
+nav button[aria-pressed=true]{background:white;color:#11141e}
+h2{font-size:29px;letter-spacing:-.8px;font-weight:800;margin:28px 0 19px}
+#count{font-size:16px;color:var(--muted);letter-spacing:0;margin-left:5px}
+#random{margin-left:auto;background:none;border:0;color:var(--lime);padding-right:4px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}
+article{position:relative;min-width:0}
+.card{display:block}
+.art{overflow:hidden;aspect-ratio:1.72;border-radius:19px;background:linear-gradient(135deg,var(--color,#5736ac),#1b2245);display:grid;place-items:center;font-size:62px;box-shadow:inset 0 0 0 1px var(--line)}
+.art img{height:100%;width:100%;min-height:0;object-fit:cover;transition:transform .35s}
+.card:hover img{transform:scale(1.06)}
+.card strong{display:block;font-size:21px;margin:12px 2px 5px;line-height:1.08;letter-spacing:-.4px}
+small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:400;margin-left:2px}
+small svg{width:16px;height:16px}
+.heart{position:absolute;top:10px;right:10px;height:36px;width:36px}
+.heart.active svg{fill:currentColor}
+#resume{color:var(--lime);justify-content:start;margin:18px 0 0}
+footer{margin-top:48px;padding:24px 0 52px;border-top:1px solid var(--line);flex-wrap:wrap;gap:20px;color:var(--muted);font-size:14px}
+footer a:first-child{margin-right:auto}
+dialog{background:#161a26;border:1px solid #ffffff20;border-radius:25px;width:min(440px,95vw);padding:24px;color:white}
+dialog::backdrop{background:#03050bc9;backdrop-filter:blur(7px)}
+dialog h2{margin:5px 0 20px}
+dialog p{color:#c8ccda;line-height:1.4}
+.close{float:right;width:36px;height:36px}
+form,.stack{display:grid;gap:12px}
+select,form input{min-height:46px;width:100%}
+#code{text-transform:uppercase;letter-spacing:3px}
+.offenSpielen{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:10px;border-radius:14px;background:#233345;color:#79f5ec;font-weight:800;font-size:14px}
+#gruppenListe>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
+#gruppenListe small{display:block;overflow-wrap:anywhere}
+#gruppenListe{margin-top:12px}
+#direct{background:#171b27;border:1px solid var(--line);margin-bottom:18px;padding:14px 18px;border-radius:20px}
+#direct .row{justify-content:space-between;gap:8px}
+#direct strong{display:flex;gap:8px;align-items:center;font-size:18px}
+#direct strong svg{color:var(--lime);flex:none}
+#direct .lobbyTitel{display:grid;gap:3px;line-height:1.18}
+#lobbyZahl{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:#c2cbda}
+#lobbyZahl.aktiv{color:#73eed2}
+#lobbyZahl.aktiv::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#toggleList{flex:none}
+@media(max-width:355px){#direct strong svg{display:none}#direct strong{font-size:15px}}
+#toggleList,#players button,#inbox button:first-child{background:var(--lime);color:#14200a}
+#contacts,#directory,#players,#inbox:not(:empty){display:grid;gap:12px;margin-top:12px}
+#contacts small,#players,#feedback{color:var(--muted)}
+#feedback:not(:empty){padding-top:10px}
+#players,#freundesListe{max-height:240px;overflow:auto}
+#freundesListe .row,#players .row{flex-wrap:wrap;padding:5px 0}
+#freundesListe button,#players button{min-height:44px;font-size:14px;padding:0 12px}
+#freundesListe .row button:first-of-type{background:var(--lime);color:#14200a}
+#freundesListe .row b{min-width:64px}
+#freundesListe small{display:block}
+#freundKopf{scroll-margin-top:90px;margin:5px 0 0;font-size:18px}
+#direct b,#myName{flex:1;overflow-wrap:anywhere;color:white}
+#direct .gesicht{flex:none;width:38px;height:38px;border-radius:50%;background:#35405e url(/assets/neon-jump/gesichter.webp) 0 0/600% 400%}
+#withCode,#offline{background:none;color:var(--muted)}
+#withCode{border:0}
+#inbox button{padding:0 10px;font-size:14px}
+#inbox:not(:empty){border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:380px){#direct{padding:12px}#direct strong{font-size:16px}#direct button{padding:0 9px}}
+#room{background:#181e2c;border-radius:24px;padding:20px;border:1px solid var(--line);margin-top:6px}
+#room .row{justify-content:space-between}
+#status{margin:14px 0;line-height:1.45}
+#pick{width:100%}
+#endRoom{color:#ffb7bd;background:none;border:none;padding:0 5px}
+#invite{font-size:18px}
+@media(max-width:380px){#room{padding:12px}#invite{font-size:15px;padding:0 8px}}
+#log{max-height:86px;overflow:auto;overflow-wrap:anywhere;color:#c9cde0;margin:10px 0}
+#invite{color:var(--lime);letter-spacing:2px}
+@media(max-width:960px){#grid{grid-template-columns:repeat(3,1fr)}.hero{min-height:320px}}
+@media(max-width:700px){
+header{height:70px;gap:8px}.logo{font-size:21px}.logo svg{width:29px;margin-right:5px}
+header button,#slides button{height:38px;padding:0 10px;font-size:14px}.round{width:38px}
+#grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+.hero{aspect-ratio:auto;min-height:340px;padding:22px;justify-content:flex-end;border-radius:22px}
+#scene{object-position:72% center}
+.hero:after{background:linear-gradient(0deg,#060914fa,#060914bd 28%,transparent 70%)}
+h1{font-size:clamp(34px,10vw,56px);margin:7px 0}
+.kicker{font-size:11px}#meta{font-size:14px}
+#slides{bottom:24px;right:18px;gap:6px}#dots{padding:6px;background:#080c1577;border-radius:20px;position:absolute;right:-4px;bottom:270px}
+#launch{margin-top:18px;height:44px;padding:0 15px;font-size:16px}
+nav{padding-top:18px}nav button{height:39px;font-size:14px;padding:0 13px}
+.art{border-radius:14px;aspect-ratio:1.43;font-size:43px}
+.card strong{font-size:17px;margin-top:9px}small{font-size:12px;gap:4px}
+.heart{top:6px;right:6px;width:32px;height:32px}
+.heart svg{width:17px}
+h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
+}
+@media(max-width:385px){#friends span{display:none}#friends{width:38px;border-radius:50%}#count{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gesicht{display:inline-block;background:#35405e url(/assets/neon-jump/gesichter.webp) 0 0/600% 400%;border-radius:50%;width:38px;height:38px;flex:none}
+#profile .gesicht{width:100%;height:100%}
+#portrait{text-align:center}#portrait .gesicht{width:140px;height:140px;border:4px solid var(--lime)}
+#animals,#outfits{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+#outfits{grid-template-columns:repeat(6,1fr);margin-bottom:23px}
+#animals button,#outfits button{padding:3px;aspect-ratio:1;height:auto}
+#animals button[aria-pressed=true],#outfits button[aria-pressed=true]{border:2px solid var(--lime);background:#35412b}
+#animals i,#outfits i{width:100%;height:100%}
+#publicBox{display:grid;gap:8px;padding:12px;background:#242b40;border-radius:16px}
+
+#room .duoFaces{justify-content:center;margin-top:8px}
+.duoFaces i{width:56px;height:56px}
+#editWaiting,#editLobby,#withCode{font-size:14px;padding:0 12px;flex:1}
+#tools{display:flex;gap:6px;flex-wrap:wrap}
+#tools button{white-space:nowrap}
+#alerts{color:var(--muted);line-height:1.35;font-size:14px}
+#alerts button{margin-top:8px;width:100%;min-height:46px}
+#alerts[open]{background:#232a3d;padding:14px;border-radius:16px}
+#alerts summary{cursor:pointer;color:white;font-weight:750;padding:7px 0}
+#alerts p{margin:7px 0}
+#notifyMe[aria-pressed="false"]{background:var(--lime);color:#14200a}
+#pushHelp:not(:empty){color:white}
+#alerts,#goOnline{scroll-margin-top:100px}
+#stimme{font:600 14px system-ui;background:#161a28f5;box-shadow:0 4px 20px #0007;position:fixed;z-index:2147483646;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid var(--line);padding:7px 9px;border-radius:18px;text-align:center;max-width:96vw;width:max-content}
+#stimme .row{gap:5px;justify-content:center}
+#stimme button{font:600 13px system-ui;height:38px;padding:0 10px;border-radius:12px}
+#stimme #mikro{background:var(--lime);color:#151a24}
+#stimme.an #mikro{background:#ff8c8c}
+#sprachStatus{display:block;margin-bottom:5px;overflow-wrap:anywhere}
+#stimme.an #sprachStatus:before{content:"";display:inline-block;border-radius:100%;width:8px;height:8px;margin-right:6px;background:var(--lime)}
+#stimme.imSpiel{bottom:auto;top:env(safe-area-inset-top,0px);left:5px;transform:none}
+#stimme.klein #sprachStatus,#stimme.klein button:not(#fold){display:none}
+#stimme.klein{padding:0;border:none}
+#stimme.klein.an #fold{background:#9cf06e;color:#142306}
+@media(max-width:390px){#stimme button{padding:0 6px;font-size:12px}#tools button{font-size:13px}#stimme .row{flex-wrap:wrap}}
+#roomChat{color:#80f6e0;background:#153a42;gap:6px;min-height:44px}
+#chatAnzahl:not(:empty){background:#ffdb65;color:#161932;border-radius:16px;padding:2px 6px}
+#room .duoFaces{flex-wrap:wrap}
+@media(max-width:520px){
+  #friends span{display:none}
+  #friends{width:38px;border-radius:50%}
+  header{gap:6px}
+}
+@media(max-width:380px){header .logo svg{display:none}header .logo{font-size:18px}}
+@media(max-width:340px){header .logo span{display:none}}
+#raumMenue{padding:0 10px}
+#room>.row:first-child{flex-wrap:wrap}
+#duoZurueck,#duoMerken{background:#173c40;color:#95ffed;min-height:44px}
+#duoZurueck{flex:1;overflow-wrap:anywhere}
+#duoLoeschen{padding:0 10px}
+#duoInfo{display:block;color:#cbd2e3;margin:7px 0 12px;line-height:1.4}
+#duoMerken[hidden]+#duoInfo:empty{display:none}
+#duoPokal{background:#242d43;margin:10px 0;border-radius:15px;padding:0 12px 2px;color:#ffdf8d}
+#duoPokal summary{line-height:44px;font-weight:750;cursor:pointer}
+#duoPokal p{color:#d4e2fa;margin:0 0 10px;font-size:14px}
+#duoPokal button{margin:0 0 10px;background:#baff75;color:#172118}
+#duoChat{padding:16px;font:500 16px/1.4 system-ui}
+#duoChat button{font:700 14px system-ui}
+#duoEmoji{margin:8px 0}#duoEmoji button{min-width:44px;padding:0 10px}
+#notizFeld{margin:6px 0}
+#duoChat audio{width:100%;display:block;height:40px}
+#notizListe{max-height:16dvh;overflow:auto;color:#9df7d7;font-size:13px}
+#notizListe>div{margin-top:8px}
+#duoChat #notizFeld button{min-height:42px;padding-inline:10px;font-size:14px;flex:1}
+#duoChat #notizStart{color:#8ff2dd}
+#notizAbbruch:not([hidden])~#notizSenden{background:#cbff57;color:#121719}
+#duoLog{max-height:32dvh}
+#duoChat h2{margin:0;font-size:20px}
+#duoChat .row{justify-content:space-between}
+#duoLog{max-height:48dvh;overflow:auto;overflow-wrap:anywhere;min-height:65px}
+#duoLog p{padding:9px 12px;background:#252d46;border-radius:14px;white-space:pre-wrap}
+#duoLog strong{display:block;color:#94f7e0;font-size:13px;margin-bottom:3px}
+#duoLog:empty:before{content:"Nur ihr beide könnt mitlesen.";display:block;margin:16px 0}
+#stimme .row{flex-wrap:wrap}
+#stimme:not(.imSpiel) #duoText,#stimme:not(.imSpiel) #duoWechsel{display:none}
+#stimme.imSpiel.klein #duoText{display:flex;color:#93ffea}
+#stimme.imSpiel{z-index:2147483647;top:calc(33% + 53px);left:auto;right:env(safe-area-inset-right,0px)}
+#stimme.imSpiel.klein .row{flex-direction:column;gap:3px}
+#stimme.imSpiel.klein button{border-radius:14px 0 0 14px;min-width:44px;min-height:42px}
+#stimme.imSpiel .row{flex-wrap:wrap}
+@media(max-height:480px){#stimme.imSpiel:not(.klein){top:18%}}
+body:has(#room:not([hidden])) main{padding-bottom:100px}
+</style>
+<script defer src="/js/spielmenue.js?v=22f83f23136d"></script>
+</head>
+<body data-menue="eigen">
+<header>
+<a class="logo" href="/spiele" aria-label="Zurück zur Spieleübersicht"><i data-icon="pad"></i>aban<span>arcade</span></a>
+<button class="round" id="search" aria-label="Suche"><i data-icon="search"></i></button>
+<button id="friends" aria-label="Spielraum"><i data-icon="people"></i><span>Spielraum</span></button>
+<button class="round" id="profile" aria-label="Mein Profil"></button>
+</header>
+<main>
+<div id="searchBox" hidden><input id="query" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"></div>
+<section id="direct" aria-label="Öffentliche Lobby">
+ <div class="row"><button id="duoZurueck" hidden></button><button id="duoLoeschen" hidden>Vergessen</button></div>
+ <div class="row"><strong><i data-icon="people"></i> <span class="lobbyTitel">Öffentliche Lobby<small id="lobbyZahl" role="status">Lädt …</small></span></strong><button id="toggleList" aria-expanded="false" aria-controls="contacts">Lobby öffnen</button></div>
+ <div id="gruppenListe" hidden></div>
+ <div id="inbox" aria-live="polite"></div>
+ <div id="contacts" hidden>
+  <form id="goOnline">
+   <label for="alias">Dein Spitzname</label>
+   <input id="alias" required maxlength="14" autocomplete="nickname" placeholder="Spitzname">
+   <small>Öffentlich und ohne Code. Nutze einen Spitznamen.</small>
+   <button class="primary">Online gehen</button>
+  </form>
+  <div id="directory" hidden>
+   <div class="row"><span id="myName"></span><button id="offline">Offline gehen</button></div>
+   <h2 id="freundKopf">Freunde</h2>
+   <div id="freundesListe"></div>
+   <div id="publicBox"><small>Eine Person kann beitreten. Mikro aus.</small></div>
+   <details id="alerts"><summary>Handy-Mitteilungen</summary>
+    <p>Bei Einladungen, Zusagen und Anfragen. Namen und Chattexte bleiben privat.</p>
+    <button id="notifyMe" type="button">Mitteilungen aktivieren</button>
+    <button id="pushTest" type="button" hidden>Anzeige auf diesem Handy testen</button>
+    <p id="pushHelp" role="status"></p>
+    <small>Die Bereitschaft prüft dein Postfach im Hintergrund. „Offline gehen“ beendet sie.</small>
+   </details>
+  </div>
+  <div class="row"><input id="who" type="search" placeholder="Spieler oder Spiel suchen" aria-label="Spieler oder Spiel suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
+  <div id="players"></div>
+  <div id="tools"><button id="editLobby">Figur ändern</button><button id="withCode">Privat mit Code</button></div>
+ </div>
+ <div id="feedback" role="status"></div>
+</section>
+<section id="room" hidden aria-label="Gemeinsamer Spielraum">
+<div class="row"><button id="raumMenue" hidden aria-label="Spielmenü öffnen">☰</button><button id="invite" title="Code kopieren"></button><button id="endRoom">Raum verlassen</button></div>
+<div class="row duoFaces"><span id="myAvatar"></span><span id="otherAvatar"></span><button id="editWaiting">Figur ändern</button><button id="roomChat" aria-haspopup="dialog">Chat<b id="chatAnzahl"></b></button></div>
+<p id="status" role="status"></p>
+<button id="pick" class="primary" hidden>Spiel auswählen</button>
+<button id="duoMerken" hidden>Raum speichern</button><small id="duoInfo"></small>
+<details id="duoPokal" hidden><summary>Tagesziel</summary><p></p><button>Minispiel auslosen</button></details>
+<button id="privatAuf" hidden>Privater Chat</button>
+<small id="duoStand" role="status"></small><div id="log" role="log"></div>
+<form id="chat" class="row" hidden><input id="message" aria-label="Nachricht" maxlength="160" placeholder="Nur im Raum …" required autocomplete="off"><button>Senden</button></form>
+</section>
+<section class="hero" aria-label="Empfehlungen">
+<img id="scene" src="/assets/spiele/kueste.webp" alt="" fetchpriority="high">
+<div class="kicker"><i data-icon="bolt"></i>Im Spotlight</div>
+<h1 id="title">Prisma Rallye</h1>
+<div id="meta" class="row"></div>
+<a id="launch" class="primary pill" href="/prisma-rallye.html"><i data-icon="play"></i>Jetzt spielen</a>
+<div id="slides" class="row"><div id="dots"></div><button class="round" id="prev" aria-label="Vorheriges Spiel">❮</button><button class="round" id="next" aria-label="Nächstes Spiel">❯</button></div>
+</section>
+<a id="resume" hidden></a>
+<button id="quickRoom" style="margin-top:18px;width:100%;color:#cbff57"><i data-icon="people"></i>Zur öffentlichen Lobby</button>
+<nav id="filters" aria-label="Spiele filtern"></nav>
+<div class="row"><h2><span id="heading">Alle Spiele</span> <span id="count"></span></h2><button id="random"><i data-icon="shuffle"></i>Zufallsspiel</button></div>
+<section id="grid" aria-label="Spiele"></section>
+<p id="empty" hidden></p>
+</main>
+<footer><a href="/spiele">← Alle AbanNews-Spiele</a><button id="installBtn" hidden>App installieren</button><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
+<div id="stimme" hidden><span id="sprachStatus" role="status"></span><div class="row">
+<button id="duoText">Chat</button><button id="duoWechsel">Spiel wechseln</button><button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
+<dialog id="duoChat" aria-label="Privater Raumchat"><div class="row"><h2>Nur ihr zwei</h2><button id="duoZu" aria-label="Chat schließen">✕</button></div>
+<div id="duoLog" role="log"></div>
+<div id="notizListe"></div>
+<div id="duoEmoji" class="row"><button>👍</button><button>😂</button><button>🔥</button><button>🎉</button></div>
+<div id="notizFeld"><audio id="notizProbe" controls hidden></audio><div class="row">
+<button id="notizStart">Sprachnachricht</button><button id="notizAbbruch" hidden>Verwerfen</button><button id="notizSenden" hidden>Ton senden</button></div>
+<small id="notizStatus" role="status"></small></div>
+<small id="duoHinweis" role="status"></small><form id="duoForm" class="row"><input id="duoInput" maxlength="160" autocomplete="off" aria-label="Private Nachricht" placeholder="Nachricht …" required><button id="duoSenden">Senden</button></form></dialog>
+<dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
+<script src="/js/arcade-presence.js?v=5f3e0857e579"></script>
+<script defer src="/js/arcade-chat.js?v=1fa7cb75e437"></script>
+<script src="/js/arcade.js?v=3c36dd127e80"></script>
+<script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
+<script src="/js/vendor/peerjs.min.js"></script>
+<script src="/js/arcade-net.js?v=3"></script>
+<script src="/js/duo-pokal.js?v=4699d1f5f569"></script>
+<script src="/js/duo-audio.js?v=b3d4d1d56510"></script>
+<script src="/js/freundesraum.js?v=b08d27fa958a"></script>
+<script src="/js/arcade-stimme.js?v=8e9bd916293a"></script>
+<script src="/js/mp.js?v=0ede58b316d2"></script>
+<script src="/js/koop-wechsel.js?v=8b0a683e0e86"></script>
+<script type="module">
+import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=99fc16a6c057";
+gruppenliste(document.getElementById("gruppenListe"));
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+pad:'M8 5h8q4 0 5 6l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-6 5-6M6 10h4M8 8v4M15 11h.2M18 9h.2',
+user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a8 6 0 0 1 16 0v1Z',people:'M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4q6 3 0 6M17 13q5 1 5 7',
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+heart:'M12 21 3.5 12C-2 5 7 0 12 6c5-6 14-1 8.5 6Z',
+shuffle:'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-4m4-6q2-2 4-2h3m-3-3 3 3-3 3',
+bolt:'M13 2 4 14h7l-1 8 10-13h-8Z',play:'M6 4v16l14-8Z',
+globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path '+(['play','bolt'].includes(k)?'fill="currentColor" ':'')+'d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
+// Katalog für Updates. Neue Reihe mit Titel, Pfad, Bild, Genre, Spielerzahl und Modi ergänzen.
+// Bildnummern verweisen auf assets/spiele/cover-N.webp. Der Pfad ist zugleich der Favoritenschlüssel.
+const games=[
+ ['Kritzelblitz','kritzelblitz','kritzelblitz/cover.svg','Party','1–2','solo online'],
+ ['Rift Rush','rift-rush','rift-rush/v1/hero0.webp','Kampf','1–4','solo online vier'],
+ ['Tempel der Zwei','tempel-kampagne','tempel-zwei/cover-v1.webp','Koop','1–2','solo online'],
+ ['Traumhaus','traumhaus','traumhaus/stadt-v1.webp','Aufbau','1–4','solo online vier'],
+ ['Aether Run','neon-flug','neon-flug/aether-cover-v1.webp','Flug','1–2','solo online'],
+ ['Versteck dich 3D','versteck','arcade/versteck.webp','Party','1–12','solo online vier'],
+ ['Alpengolf','minigolf','minigolf/titel.webp','Sport','1–4','solo online lokal'],
+ ['Menschheit','menschheit','menschheit/v1/feuerhain.webp','Aufbau','1–2','solo online'],
+ ['Nexus-Wacht','nexus-wacht','nexus-wacht/titel.webp','Strategie','1–4','solo online vier'],
+ ['Neon Jump','neon-jump-kampagne','neon-jump/titel.webp','Parcours','1–4','solo online vier'],
+ ['Tempel · Klassiker','neon-zusammen','tempel-zwei/cover-v1.webp','Koop','2','online'],
+ ['Mix Arena','minispiele/',7,'Minispielauswahl','2','lokal online'],
+ ['Prisma Rallye','prisma-rallye','spiele/kueste.webp','Rennen','1–4','solo online vier'],
+ ['Lebenspfad','lebenspfad',0,'Brettspiel','1–4','solo online vier'],
+ ['Neon Wildnis','neon-wildnis',1,'Abenteuer','1–2','solo online'],
+ ['Neon Racer','neon-racer',2,'Rennen','2','online'],
+ ['Neon Jump · Klassiker','neon-jump',3,'Parcours','2','online'],
+ ['Lichterpremiere','neon-park',4,'Freizeitpark','1–2','solo online'],
+ ['Neon Survivor','neon-survivor',5,'Strategie','1–2','solo online'],
+ ['Katakomben des Koloss','neon-dungeon',6,'Abenteuer','1–2','solo online'],
+ ['Wort des Tages','wort-des-tages',null,'Rätsel','1–2','solo online','🔤'],
+ ['Wortbrücke','wortbruecke',null,'Rätsel','1–2','solo online','🌉'],
+ ...(window.MixCatalog||[]).map(g=>[g.n,'minispiele/'+g.s,null,'Minispiel','2','lokal mini online',g.e])
+].map(([name,path,pic,genre,num,tags,emoji])=>({
+ name,path,genre,num,tags:tags.split(' '),emoji,
+ href:'/'+path+(/\/$|\.html/.test(path)?'':'.html'),
+ img:pic===null?null:'/assets/'+(typeof pic==='number'?'spiele/cover-'+pic+'.webp':pic)
+}));
+const filters={alle:['Alle Spiele','grid'],online:['Online','globe'],vier:['4 Spieler','people'],lokal:['Ein Gerät','pad'],mini:['Minispiele','bolt'],solo:['Solo','pad'],fav:['Favoriten','heart']};
+function read(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+function save(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
+const favorites=new Set([read('arcadeFav')].flat().filter(x=>typeof x==='string'));
+const lastHref=read('aban_last_game')?.href;
+const last=games.find(g=>g.href===lastHref);
+function bind(link,g){
+ link.href=g.href;
+ link.onclick=e=>{if(gemeinsam(g))e.preventDefault()};
+}
+if(last){
+ $('resume').hidden=false;
+ $('resume').textContent='Weiterspielen → '+last.name;
+ bind($('resume'),last);
+}
+const featured=['prisma-rallye','tempel-kampagne','rift-rush','traumhaus'].map(path=>games.find(g=>g.path===path)).filter(Boolean);
+let slide=0;
+function show(step){
+ slide=(slide+step+featured.length)%featured.length;
+ const g=featured[slide];
+ $('title').textContent=g.name;
+ $('scene').src=g.img;
+ $('meta').innerHTML=icon('people')+g.num+' Spieler · '+g.genre+' · Online';
+ $('dots').innerHTML=featured.map((_,i)=>'<i class="'+(slide===i?'now':'')+'"></i>').join('');
+ bind($('launch'),g);
+}
+$('next').onclick=()=>show(1);
+$('prev').onclick=()=>show(-1);
+let start;
+$('scene').parentNode.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
+$('scene').parentNode.addEventListener('touchend',e=>{
+ const d=start-e.changedTouches[0].clientX;if(Math.abs(d)>65)show(Math.sign(d));
+});
+show(0);
+let session=null,ticker,wechsel;
+let visible=[];
+function current(){
+ const p=new URLSearchParams(location.search);
+ return p.get('spieler')==='4'?'vier':Object.hasOwn(filters,p.get('filter'))?p.get('filter'):'alle';
+}
+function render(){
+ const key=current(),q=$('query').value.trim().toLowerCase();
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',b.value===key);
+ $('heading').textContent=q?'Suchergebnisse':filters[key][0];
+ visible=games.filter(g=>(key==='alle'||(key==='fav'?favorites.has(g.href):g.tags.includes(key)))&&(g.name+' '+g.genre).toLowerCase().includes(q));
+ $('grid').replaceChildren();
+ $('count').textContent=visible.length;
+ $('empty').hidden=!!visible.length;
+ $('empty').textContent=key==='fav'&&!q?'Tippe auf das Herz eines Spiels, um es hier zu speichern.':'Kein Treffer. Ändere den Suchbegriff oder den Filter.';
+ $('random').disabled=!visible.length;
+ document.querySelector('.hero').hidden=!!session||key!=='alle'||!$('searchBox').hidden;
+ visible.forEach((g,i)=>{
+  const card=document.createElement('article'),fav=favorites.has(g.href);
+  card.innerHTML='<a class="card"><div class="art"></div><strong></strong><small>'+icon('people')+g.num+' Spieler · '+g.genre+'</small></a><button class="heart '+(fav?'active':'')+'" aria-pressed="'+fav+'">'+icon('heart')+'</button>';
+  bind(card.firstChild,g);
+  const art=card.querySelector('.art');
+  if(g.img){
+   const img=new Image();img.alt='';img.loading=i<4?'eager':'lazy';img.src=g.img;
+   if(g.path==='prisma-rallye')img.style.objectPosition='75%';
+   art.append(img);
+  }else{
+   art.textContent=g.emoji;
+   art.style.setProperty('--color','hsl('+games.indexOf(g)*47+' 60% 41%)');
+  }
+  card.querySelector('strong').textContent=g.name;
+  const b=card.lastChild;
+  b.setAttribute('aria-label',g.name+' als Favorit');
+  b.onclick=()=>{
+   if(favorites.has(g.href))favorites.delete(g.href);else favorites.add(g.href);
+   save('arcadeFav',[...favorites]);
+   if(key==='fav')render();
+   else b.setAttribute('aria-pressed',b.classList.toggle('active'));
+  };
+  if(!session){
+   const spiel=KoopRaum.schluessel(g.href);
+   const offen=document.createElement("a");
+   offen.className="offenSpielen";
+   offen.textContent="Öffentlich";
+   offen.setAttribute("aria-label",g.name+" öffentlich spielen");
+   offen.href=spiel?"/spiele?suche="+encodeURIComponent(spiel):"/spiele?suche=minis";
+   card.append(offen);
+  }
+  $('grid').append(card);
+ });
+}
+for(const [key,[label,k]] of Object.entries(filters)){
+ const btn=document.createElement('button');btn.innerHTML=icon(k)+label;btn.value=key;
+ btn.onclick=()=>{
+  const url=new URL(location.href);
+  url.searchParams.delete('spieler');url.searchParams.delete('filter');
+  if(key==='vier')url.searchParams.set('spieler','4');
+  else if(key!=='alle')url.searchParams.set('filter',key);
+  history.pushState(null,'',url);render();
+ };
+ $('filters').append(btn);
+}
+window.addEventListener('popstate',render);
+$('search').onclick=()=>{
+ const box=$('searchBox');box.hidden=!box.hidden;
+ if(box.hidden)$('query').value='';else $('query').focus();
+ render();
+};
+$('query').oninput=render;
+$('random').onclick=()=>{
+ const g=visible[Math.floor(Math.random()*visible.length)];
+ if(!gemeinsam(g))location.assign(g.href);
+};
+render();
+function openBox(html){
+ $('content').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+}
+document.querySelector('.close').onclick=()=>$('modal').close();
+const nickname=()=>AbanArcade.profile().name||'';
+function profile(){$('profile').innerHTML=icon('user');if(nickname())$('profile').textContent=nickname().slice(0,2).toUpperCase()}
+profile();
+$('profile').onclick=()=>{
+ openBox('<h2>Mein Profil</h2><button id="look" style="margin-bottom:16px">Figur ändern</button><form id="rename"><label for="nick">Spitzname auf diesem Gerät</label><input id="nick" maxlength="20"><button class="primary">Speichern</button></form><h3>Deine Erfolge</h3><div id="scores"></div>');
+ $('look').onclick=editor;
+ $('nick').value=nickname();
+ $('rename').onsubmit=e=>{e.preventDefault();AbanArcade.setName($('nick').value);paintAvatar();$('modal').close()};
+ const records=[["coast4-solo-3", null, "🏁 Inselmarathon · # s"], ["rift.stats", "combo", "⚡ Rift Rush · # Treffer"], ["lp_save1", "round", "🎲 Lebenspfad · Runde #"], ["nw_save1", "level", "🌲 Wildnis · Level #"], ["ns_best", null, "⚔️ Arena · #s"], ["nj_best", null, "🏃 Parcours · #s"], ["nr_best", null, "🏎️ Rennstrecke · # m"], ["aether-pilot", "xp", "✈️ Aether Run · # XP"], ["tempel2_best", null, "✧ Tempel · # P"], ["prisma_racer_v1", "bestScore", "◆ Prisma · #"], ["aban_wdt_stats", "streak", "🔤 Wort · 🔥 #"]];
+ for(const [k,f,label] of records){
+  const val=AbanArcade.readBest(k,f);
+  if(val){const p=document.createElement('p');p.textContent=label.replace('#',val);$('scores').append(p)}
+ }
+ if(read('th_save1')?.walls)$('scores').append('Traumhaus · Stadt gespeichert');
+ if(!$('scores').textContent)$('scores').textContent='Hier erscheinen deine ersten Rekorde.';
+};
+// Eine Verbindung für den ganzen Spieleabend. Der Chat bleibt beim Wechsel erhalten.
+
+function gemeinsam(g){
+ save('aban_last_game',{name:g.name,href:g.href});
+ if(!session)return false;
+ if(session.status!=='connected'){
+  $('room').scrollIntoView({block:'center'});
+  return true;
+ }
+ if(g.path==='minispiele/')KoopRaum.auswahl(true);
+ else{
+  const key=KoopRaum.schluessel(g.href);
+  if(key)KoopRaum.vorschlag(key);
+  else $('status').textContent='Dieses Spiel ist im Raum noch nicht verfügbar.';
+ }
+ return true;
+}
+let retryTimer, retryNow,duo;
+function stopRetry(){
+ clearTimeout(retryTimer);
+ retryNow=null;
+}
+function wakeRoom(){
+ if(!document.hidden&&navigator.onLine!==false)retryNow?.();
+}
+window.addEventListener('online',wakeRoom);
+document.addEventListener('visibilitychange',wakeRoom);
+function leave(verlassen=true){
+ if(verlassen)Freundesraum.aktiv(false);
+ duo?.stop();duo=null;
+ stopRetry();
+ voiceClose?.();voiceClose=null;
+ $('otherAvatar').replaceChildren();
+ const previous=session;
+ session=null;
+ clearTimeout(deadline);
+ request=null;
+ $('direct').hidden=false;
+ clearInterval(ticker);
+ wechsel?.dispose();
+ wechsel=null;
+ previous?.close();
+ $('room').hidden=true;
+ $('quickRoom').hidden=false;
+ $('log').replaceChildren();
+ $('message').value='';
+ $('friends').querySelector('span').textContent='Spielraum';
+ if(verlassen&&!document.hidden)online.platz('frei');
+ if(verlassen){postfach();showPeople()}
+ render();
+}
+$('endRoom').onclick=leave;
+window.addEventListener('pagehide',e=>{if(session&&!e.persisted){if(duo?.platz()&&session.status==='connected')session.send({type:'duo1',pause:false,neu:true});leave(false)}});
+window.addEventListener('pageshow',e=>{if(e.persisted){online.platz(session?'voll':'frei');wakeRoom()}});
+$('quickRoom').onclick=$('friends').onclick=()=>{
+ if(session)return $('room').scrollIntoView({block:'center'});
+ listOpen(true);
+ $('direct').scrollIntoView({block:'start'});
+};
+$('withCode').onclick=()=>{
+ openBox(`<h2>Mit Code spielen</h2><p>Erstellt einen Raum und gebt den Code einmal auf dem zweiten Handy ein. Danach könnt ihr beide Spiele auswählen und wechseln.</p>
+ <button class="primary" style="width:100%" id="host">Raum erstellen</button>
+ <h3>Du hast einen Code?</h3><form class="row" id="join"><input required id="code" aria-label="Raumcode" placeholder="ABCD" pattern="[a-zA-Z]{4}" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Beitreten</button></form>
+ <p>Teile den Code nur mit Freunden. Dein Spitzname ist im Raum sichtbar. Die Verbindung läuft über PeerJS und WebRTC.</p>`);
+ $('host').onclick=()=>connect();
+ $('join').onsubmit=e=>{e.preventDefault();connect($('code').value.toUpperCase())};
+};
+function fest(d,attempt=0){
+ if(!d||session||Freundesraum.lesen()?.raum!==d.raum)return;
+ request={...d,fest:true,bis:Infinity};
+ connect(null,request,attempt);
+}
+$('duoZurueck').onclick=()=>fest(Freundesraum.lesen());
+function connect(code,direct,attempt=0){
+ online.platz('voll');
+ const basis=direct?'abanpaar-'+direct.raum:'abanabend2';
+ const s=session=direct
+   ? (direct.gast?MP.join(basis,'DUEL'):MP._hostFixed(basis,'DUEL'))
+   : (code?MP.join(basis,code):MP.host(basis));
+ voiceClose=window.raumStimme(s);
+ $('direct').hidden=true;
+ const self=(direct&&online.spielname)||nickname()||(code?'Gast':'Gastgeber');
+ let other=direct?.name||'Mitspieler',peerTab='';
+ const tabId=crypto.randomUUID();
+ duo=Freundesraum.binden(s,direct,()=>other,wieder);
+ function wieder(){
+  const platz=duo?.platz();
+  if(session!==s||!platz)return;
+  retryNow=()=>{
+   if(session!==s)return;
+   wechsel?.zurLobby?.();leave(false);fest(platz,attempt+1);
+  };
+  clearTimeout(retryTimer);
+  retryTimer=setTimeout(wakeRoom,Math.min(15000,1500*2**Math.min(attempt,4)));
+ }
+ $('modal').close();
+ $('room').hidden=false;
+ $('quickRoom').hidden=true;
+ $('friends').querySelector('span').textContent='Mein Raum';
+ render();
+ $('room').scrollIntoView({block:'start'});
+ function refresh(){if(session===s)$('invite').textContent='Code '+s.code}
+ if(!direct){refresh();ticker=setInterval(refresh,2000)}
+ $('invite').onclick=async()=>{
+  try{await navigator.clipboard.writeText(s.code);if(session===s)$('invite').textContent='Kopiert ✓'}
+  catch{if(session===s)$('invite').textContent=s.code}
+ };
+ function draw(){
+  if(session!==s)return;
+  const ready=s.status==='connected';
+  $('chat').hidden=$('pick').hidden=!ready;
+  $('invite').hidden=!!direct||s.status==='closed';
+  if(direct?.fest&&!ready){$('status').textContent='Freundesraum · Warte auf '+other+' …';return}
+  $('status').textContent=ready?'Mit '+other+' verbunden. Wählt ein Spiel. Zum Wechseln im Spiel auf ⇄ tippen.':
+   ({lost:'Verbindung unterbrochen. Wir versuchen es erneut …',closed:'Raum geschlossen. Bitte verlasst den Raum und verbindet euch neu.',waiting:direct?.offen?'Warte auf den öffentlichen Raum …':direct?'Anfrage an '+other+' gesendet. Warte auf Annahme …':'Teile den Code mit dem zweiten Handy.'})[s.status]||'Verbinde …';
+ }
+ $('pick').onclick=()=>KoopRaum.auswahl();
+ $('chat').onsubmit=e=>{
+  e.preventDefault();const text=$('message').value.trim();
+  if(!text||s.status!=='connected')return;
+  if(duo.schreiben)duo.schreiben(text);
+  else {s.send({type:'chat',text});duo.zeile('Du',text,true)}
+  $('message').value='';
+ };
+ s.onMessage(m=>{
+  if(session!==s||!m)return;
+  if(['hello','bild'].includes(m.type)&&Number.isInteger(m.bild)&&m.bild>=0&&m.bild<24)$('otherAvatar').replaceChildren(online.gesicht(m.bild));
+  if(m.type==='hello'&&typeof m.name==='string'){
+   if(peerTab&&m.tabId&&peerTab!==m.tabId)wechsel?.zurLobby?.();
+   peerTab=m.tabId;
+   other=m.name.slice(0,20);KoopRaum.partner=other;draw();
+  }
+  if(m.type==='chat'&&typeof m.text==='string')duo.zeile(other,m.text.slice(0,160),false,m.id);
+ });
+ s.onStatus(status=>{
+  if(session!==s)return;
+  if(status==='closed'&&duo.platz())wieder();
+  if(status==='lost'&&duo.platz()&&!direct?.fest)wieder();
+  if(status==='connected'){attempt=0;stopRetry();clearTimeout(deadline);s.send({type:'hello',tabId,name:self,bild:avatar()})}
+  draw();
+ });
+ KoopRaum.partner='';
+ wechsel=KoopAnbinden(s);
+ if(direct?.wunsch && KoopRaum.titel(direct.wunsch))KoopRaum.vorschlag(direct.wunsch);
+ s.ready.catch(()=>{
+  if(session!==s)return;
+  if(direct?.fest){wieder();return}
+  if(!direct){$('status').textContent='Verbindung fehlgeschlagen. Prüfe den Code und versuche es erneut.';return}
+  if(s._voll||!window.Peer){
+   leave();
+   feedback(s._voll?'Der Platz ist schon besetzt.':'Verbindungsdienst fehlt. Bitte lade die Seite neu.');
+   return;
+  }
+  // Nur den Transport ersetzen. Die Einladung, Rolle und ursprüngliche Frist bleiben bestehen.
+  $('status').textContent=s._netz?'Kein direkter Kontakt. Wir verbinden euch erneut …':'Verbindung unterbrochen. Wir versuchen es automatisch erneut …';
+  retryNow=()=>{
+   if(session!==s||request!==direct||Date.now()>=direct.bis)return;
+   stopRetry();
+   voiceClose?.();duo?.stop();
+   wechsel?.dispose();
+   s.close();
+   connect(null,direct,attempt+1);
+  };
+  retryTimer=setTimeout(wakeRoom,Math.min(12000,2000*2**attempt));
+ });
+ draw();
+}
+// Die Spielanfrage nutzt denselben Posteingang wie die Arcade-Startseite.
+const online=window.AbanOnline;
+let request=null,working=false,deadline;
+let accepting=false, voiceClose=null;
+const isOpen=p=>p.lobby==='frei'||(!p.lobby&&p.suche?.spiel==='offen'&&p.suche.bis>Date.now());
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){online.platz(session?'voll':'frei');postfach()}
+});
+async function takeSeat(b){
+ if(session||accepting){
+  if(b.raum!==request?.raum&&b.id!==accepting)await online.antworte(b.id,'nein');
+  return;
+ }
+ if(working||document.hidden||!online.sichtbar||!/^[0-9a-f]{20}$/.test(b.raum))return;
+ accepting=b.id;
+ try{
+  const ok=await online.antworte(b.id,'ja');
+  if(!ok)feedback('Beitritt fehlgeschlagen. Bitte erneut versuchen.');
+ }finally{accepting=false}
+}
+
+// Vier Figuren mit je sechs Outfits aus dem gemeinsamen Arcade-Profil.
+const animals=['Fuchs','Katze','Bär','Hase'];
+function avatar(){
+ const data=read('abanProfile');
+ const active=data?.liste?.find(p=>p.id===data.aktiv);
+ const n=read('arcadeVisibleV1')?.bild??active?.bild??read('duoBild')??0;
+ return Number.isInteger(n)&&n>=0&&n<24?n:0;
+}
+function paintAvatar(){
+ $('profile').replaceChildren(online.gesicht(avatar()));
+ $('myAvatar').replaceChildren(online.gesicht(avatar()));
+ $('profile').setAttribute('aria-label','Profil und Charakter ändern');
+}
+function editor(){
+ let selection=avatar();
+ openBox(`<h2>Deine Figur</h2><div id="portrait"></div><div id="animals"></div><div id="outfits"></div>
+ <div class="row"><button id="shuffleLook">Zufall</button><button class="primary" id="saveLook">Übernehmen</button></div><p id="lookInfo" role="status">Für die Lobby und den Spielraum. Deine Spielfiguren in einzelnen Spielen bleiben erhalten.</p>`);
+ function paint(){
+  $('portrait').replaceChildren(online.gesicht(selection));
+  for(const [id,anzahl] of [['animals',4],['outfits',6]]){
+   const field=$(id);field.replaceChildren();
+   for(let i=0;i<anzahl;i++){
+    const b=document.createElement('button');
+    const n=id==='animals'?i*6+selection%6:selection-selection%6+i;
+    b.setAttribute('aria-label',id==='animals'?animals[i]:'Outfit '+(i+1));
+    b.setAttribute('aria-pressed',selection===n);
+    b.append(online.gesicht(n));
+    b.onclick=()=>{selection=n;paint()};
+    field.append(b);
+   }
+  }
+ }
+ $('shuffleLook').onclick=()=>{selection=(selection+1+Math.floor(Math.random()*23))%24;paint()};
+ $('saveLook').onclick=async()=>{
+  $('saveLook').disabled=true;
+  try{
+   if(online.sichtbar)await online.anmelden(online.spielname,selection);
+   const data=read('abanProfile'),active=data?.liste?.find(p=>p.id===data.aktiv);
+   if(active){active.bild=selection;save('abanProfile',data)}
+   save('duoBild',selection);
+   paintAvatar();
+   if(session?.status==='connected')session.send({type:'bild',bild:selection});
+   $('modal').close();
+  }catch{$('lookInfo').textContent='Speichern fehlgeschlagen. Versuche es erneut.'}
+  finally{$('saveLook').disabled=false}
+ };
+ paint();
+}
+$('editLobby').onclick=$('editWaiting').onclick=editor;
+paintAvatar();
+
+// Auch im privaten Coderaum erst nach ausdrücklichem Tippen öffentlich anmelden.
+online.platzAnmelden=async()=>{
+ try{
+  if(!await online.anmelden(nickname()||'Gast',avatar()))return false;
+  paintAvatar();showPeople();
+  return true;
+ }catch{return false}
+};
+function feedback(text){$('feedback').textContent=text}
+function listOpen(show){
+ $('contacts').hidden=!show;
+ $('toggleList').setAttribute('aria-expanded',show);
+ $('toggleList').textContent=show?'Einklappen':'Lobby öffnen';
+ if(show){
+  $('alias').value=nickname();
+  online.auffrischen();
+  showPeople();
+ }
+}
+function personRow(p){
+ const row=document.createElement('div'),name=document.createElement('b');
+ row.className='row';
+ name.textContent=p.name;
+ row.append(online.gesicht(p.bild),name);
+ return row;
+}
+function action(title,fn){
+ const button=document.createElement('button');
+ button.textContent=title;button.disabled=working;
+ button.onclick=async()=>{
+  if(working)return;
+  working=true;button.disabled=true;feedback('');
+  try{await fn()}
+  catch(e){feedback(e.status===429?'Bitte warte kurz und versuche es erneut.':'Nicht gesendet. Prüft, ob ihr beide online seid.')}
+  finally{working=false;showPeople();postfach()}
+ };
+ return button;
+}
+function showPeople(){
+ const zahl=$('lobbyZahl');
+ const anzahl=online.gestoert||!online.leute?null:
+  online.leute.filter(p=>!p.self&&!p.inaktiv).length+Number(online.sichtbar);
+ const text=online.gestoert?'Liste offline':anzahl===null?'Lädt …':anzahl+' online';
+ if(zahl.textContent!==text)zahl.textContent=text;
+ zahl.classList.toggle('aktiv',anzahl>0);
+ if(session||$('contacts').hidden)return;
+ $('goOnline').hidden=online.sichtbar;
+ $('directory').hidden=!online.sichtbar;
+ $('myName').textContent='Online als '+online.spielname;
+ const field=$('players'),filter=$('who').value.toLowerCase().trim();
+ const freunde=$('freundesListe');freunde.replaceChildren();
+ if(online.freunde.some(p=>$('feedback').textContent.startsWith('Anfrage gesendet. '+p.name+' kann')))feedback('');
+ if(online.sichtbar){
+  for(const p of online.freunde){
+   const da=online.leute?.find(q=>q.id===p.id);
+   const row=personRow(da||p);
+   const status=da?.inaktiv?'Zuletzt aktiv':da?.lobby==='voll'?'Besetzt':da?'Online':'Offline';
+   row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:status}));
+   if(da?.lobby!=='voll')row.append(action('Einladen',()=>online.anfragen(p,false,true)));
+   const weg=action('×',async()=>{if(confirm('Freundschaft mit '+p.name+' beenden?'))await online.freund(p,'entfernen')});
+   weg.setAttribute('aria-label',p.name+' entfernen');row.append(weg);
+   freunde.append(row);
+  }
+  if(!freunde.childElementCount)freunde.append(Object.assign(document.createElement('small'),{textContent:'Wähle unten „+ Freund“. Nach Bestätigung könnt ihr euch 30 Tage lang auch offline einladen.'}));
+ }
+ field.replaceChildren();
+ if(online.gestoert){field.textContent='Die Liste ist gerade nicht erreichbar.';return}
+ if(!online.leute){field.textContent='Suche Mitspieler …';return}
+ for(const p of [...online.leute].sort((a,b)=>Number(isOpen(b))-Number(isOpen(a)))){
+  if(p.self||!(p.name+" "+(online.SPIELE[p.spiel]?.n||"")).toLowerCase().includes(filter))continue;
+  const row=personRow(p);
+  const full=p.lobby==='voll';
+  row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:p.inaktiv?'Zuletzt aktiv':full?'Besetzt':isOpen(p)?(online.SPIELE[p.spiel]?.n||'Platz frei'):'In der Arcade'}));
+  if(!full)row.append(action(isOpen(p)?'Beitreten':'Anfragen',()=>{
+   if(!online.sichtbar){feedback('Geh zuerst mit deinem Spitznamen online.');$('alias').focus();return}
+   return online.anfragen(p,isOpen(p));
+  }));
+  if(online.sichtbar&&!online.freunde.some(f=>f.id===p.id)){
+   row.append(action('+ Freund',async()=>{
+    await online.freund(p,'fragen');
+    feedback('Anfrage gesendet. '+p.name+' kann sie hier drei Minuten lang bestätigen.');
+   }));
+  }
+  field.append(row);
+ }
+ if(!field.children.length)field.textContent=filter?'Niemand mit diesem Namen online.':'Noch niemand da. Auf dem zweiten Handy ebenfalls online gehen.';
+}
+function postfach(){
+ const area=$('inbox');area.replaceChildren();
+ for(const b of online.post()){
+  if(b.art==='freund'&&!session){
+   const row=personRow(b);
+   row.querySelector('b').textContent=b.name+' als Freund?';
+   const text=document.createElement('small');
+   text.textContent='Ihr könnt euch 30 Tage auch offline einladen.';
+   const buttons=document.createElement('div');buttons.className='row';
+   buttons.append(action('Bestätigen',()=>online.freund({id:b.von},'bestaetigen',b.id)),action('Ablehnen',()=>online.antworte(b.id,'weg')));
+   area.append(row,text,buttons);continue;
+  }
+  if(!['offen','spielraum'].includes(b.spiel))continue;
+  if(b.spiel==='offen'&&b.art==='einladung'){
+   takeSeat(b);continue;
+  }
+  if(session){
+   if(request&&!request.gast&&b.von===request.id&&b.raum===request.raum&&session.status!=='connected'){
+    if(b.art==='nein'){leave();feedback(b.spiel==='offen'?'Der Platz ist schon besetzt.':b.name+' hat abgelehnt.');return}
+    if(b.art==='gleich')$('status').textContent=b.name+' kommt gleich.';
+   }
+   continue;
+  }
+  if(b.art!=='einladung'||!/^[0-9a-f]{20}$/.test(b.raum))continue;
+  const row=personRow(b);
+  row.querySelector('b').textContent=b.name+' möchte mit dir spielen';
+  const buttons=document.createElement('div');buttons.className='row';
+  for(const [title,kind] of [['Annehmen','ja'],['Ablehnen','nein']]){
+   buttons.append(action(title,async()=>{
+    if(!await online.antworte(b.id,kind))throw Error();
+   }));
+  }
+  buttons.append(action('Stumm',()=>online.stumm({id:b.von,name:b.name})));
+  area.append(row,buttons);
+ }
+}
+$('goOnline').onsubmit=async e=>{
+ e.preventDefault();
+ const name=$('alias').value.trim();
+ if(!name||/[<>&"'`\p{Cc}\p{Cf}]/u.test(name))return feedback('Bitte wähle einen anderen Spitznamen.');
+ const btn=e.target.querySelector('button');btn.disabled=true;feedback('');
+ try{
+  const data=read('abanProfile');
+  const active=data?.liste?.find(p=>p.id===data.aktiv);
+  await online.anmelden(name,avatar());
+  AbanArcade.setName(name);paintAvatar();showPeople();zeigeMitteilungen();
+ }catch{feedback('Online-Anmeldung fehlgeschlagen. Prüfe die Verbindung und den Browserspeicher.')}
+ finally{btn.disabled=false}
+};
+$('offline').onclick=async()=>{
+ const data=read('abanProfile');
+ const active=data?.liste?.find(p=>p.id===data.aktiv);
+ if(active){active.online=false;save('abanProfile',data)}
+
+ await disablePush().catch(()=>{});
+ await online.abmelden();
+ feedback('Du bist offline.');showPeople();
+};
+$('toggleList').onclick=()=>listOpen($('contacts').hidden);
+$('update').onclick=()=>online.auffrischen();
+$('who').oninput=showPeople;
+addEventListener('arcade-post',postfach);
+addEventListener('arcade-leute',showPeople);
+showPeople();
+online.betreten=data=>{
+ if(data?.offen&&data.gast&&!accepting)return false;
+ if(session||!online.sichtbar||!data||!/^[0-9a-f]{20}$/.test(data.raum)||!Number.isFinite(data.bis)||data.bis<=Date.now())return false;
+ request=data;
+ connect(null,data);
+ deadline=setTimeout(()=>{
+  if(request!==data||session?.status==='connected')return;
+  const netz=session?._netz||session?._netzFehler;
+  leave();
+  feedback(netz?'Eure Geräte finden keinen Verbindungsweg. Versucht es über WLAN oder ein anderes Netz.':'Die Anfrage ist abgelaufen.');
+ },Math.max(0,data.bis-Date.now()));
+ return true;
+};
+try{
+ const start=JSON.parse(sessionStorage.getItem('arcadeDirekt'));
+ sessionStorage.removeItem('arcadeDirekt');
+ if(start){
+  accepting=!!(start.offen&&start.gast);
+  try{if(!online.betreten(start))feedback('Diese Einladung ist nicht mehr gültig.')}
+  finally{accepting=false}
+ }
+}catch{feedback('Für direkte Anfragen braucht die Arcade Browserspeicher.')}
+if(!session&&(location.hash==='#duo'||(location.hash!=='#anfragen'&&Freundesraum.zurueck())))fest(Freundesraum.lesen());
+if(location.hash==='#duo')history.replaceState(null,'',location.pathname+location.search);
+if(!session){online.platz('frei');listOpen(true)}
+postfach();
+$('fold').onclick=()=>{
+ const small=$('stimme').classList.toggle('klein');
+ $('fold').textContent=small?'Ton':'−';
+};
+window.addEventListener('koopstand',()=>{
+ const active=!!KoopRaum.spiel;
+ $('stimme').classList.toggle('imSpiel',active);
+ $('stimme').classList.toggle('klein',active);
+ $('fold').textContent=active?'Ton':'−';
+});
+document.getElementById("notifyMe").onclick=()=>location.href="abanmeldungen://wahl";
+async function disablePush(){location.href="abanmeldungen://aus"}
+function zeigeMitteilungen(){
+ if(session||!['#mitteilungen','#freunde'].includes(location.hash))return;
+ if(location.hash==='#freunde'){
+  if($('contacts').hidden)listOpen(true);
+  requestAnimationFrame(()=>$(online.sichtbar?'freundKopf':'goOnline').scrollIntoView({block:'center'}));
+  return;
+ }
+ if($('contacts').hidden)listOpen(true);
+ const an=online.sichtbar;
+ $('alerts').open=true;
+ if(!an)feedback('Für Mitteilungen zuerst mit einem Spitznamen online gehen.');
+ requestAnimationFrame(()=>$(an?'alerts':'goOnline').scrollIntoView({block:'center'}));
+}
+zeigeMitteilungen();addEventListener('hashchange',zeigeMitteilungen);
+let beitritt=null;
+async function pushBeitritt(){
+ if(!beitritt||session)return;
+ const {id,bis}=beitritt;
+ if(Date.now()>=bis){beitritt=null;feedback('Einladung abgelaufen.');return}
+ const brief=online.post().find(b=>b.id===id&&b.freund&&b.art==='einladung'&&b.spiel==='spielraum');
+ if(!brief||!online.freunde.some(p=>p.id===brief.von))return;
+ beitritt=null;
+ if(!await online.antworte(id,'ja'))feedback('Bitte prüfe deine Einladung.');
+}
+async function pushTipp(){
+ if(!('caches' in window)||session)return;
+ try{
+  const cache=await caches.open('spiel-tipp-v1');
+  const r=await cache.match('/arcade-klick');
+  if(!r||!await cache.delete('/arcade-klick'))return;
+  const t=await r.json();
+  if(t.bis<=Date.now()||!online.sichtbar)return;
+  beitritt=t;
+  online.auffrischen();pushBeitritt();
+ }catch{feedback('Öffne die Einladung in deiner Lobby.')}
+}
+addEventListener('arcade-leute',pushBeitritt);
+addEventListener('arcade-post',pushBeitritt);
+window.appAnfrage=(id,bis)=>{beitritt={id,bis};online.auffrischen();pushBeitritt()};
+navigator.serviceWorker?.addEventListener('message',e=>{
+ if(e.data?.arcade==='zurueck'){
+  if(e.data.tipp)pushTipp();
+  online.auffrischen();
+  if(!session)listOpen(true);
+  if(!KoopRaum.spiel)$(session?'room':'direct').scrollIntoView();
+ }
+});
+
+// ===== PWA: Service-Worker + Installieren =====
+(function(){
+  if(false){
+    window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});});
+  }
+  var deferred=null,btn=document.getElementById("installBtn");
+  function isStandalone(){return true;}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;if(btn&&!isStandalone())btn.hidden=false;});
+  window.addEventListener("appinstalled",function(){if(btn)btn.hidden=true;deferred=null;});
+  if(btn){
+    btn.addEventListener("click",function(){
+      if(deferred){deferred.prompt();deferred.userChoice.finally(function(){deferred=null;btn.hidden=true;});return;}
+      // iOS/Safari kennt beforeinstallprompt nicht → Anleitung zeigen
+      var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+      alert(ios
+        ? "So installierst du aban Arcade:\n\n1) Tippe unten auf das Teilen-Symbol ⬆️\n2) „Zum Home-Bildschirm“ wählen\n3) Fertig — dann startet die Arcade als App!"
+        : "Tippe im Browser-Menü (⋮) auf „App installieren“ bzw. „Zum Startbildschirm hinzufügen“ — dann hast du aban Arcade als App-Icon.");
+    });
+    // Auf iOS/Standalone-fähigen Browsern den Button auch ohne beforeinstallprompt anbieten (ausser bereits installiert)
+    if(!isStandalone()&&/iphone|ipad|ipod/i.test(navigator.userAgent))btn.hidden=false;
+  }
+})();
+</script>
+</body>
+</html>

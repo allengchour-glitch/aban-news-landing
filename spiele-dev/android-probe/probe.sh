@@ -7,9 +7,10 @@ mkdir -p apk/classes apk/res/drawable-nodpi apk/assets/www
 cp icons/arcade-app-192.png apk/res/drawable-nodpi/icon.png
 cp -r js css icons assets minispiele *.html apk/assets/www/
 sed -i 's|<head>|<head><script src="/app.js"></script>|' apk/assets/www/*.html
+cp "$p/lobby.html" apk/assets/www/spiele-duell.html
 echo "window.TEST='$SITZUNG';window.GAST=$([ "$ROLLE" = Gast ] && echo true || echo false);" >apk/assets/www/app.js
 cat "$p/app.js" "$p/probe.js" >>apk/assets/www/app.js
-javac -source 8 -target 8 -cp "$jar" -d apk/classes "$p/Spiele.java"
+javac -source 8 -target 8 -cp "$jar" -d apk/classes "$p"/*.java
 d8 --min-api 26 --lib "$jar" --output apk apk/classes/com/abannews/spiele/*.class
 aapt2 compile --dir apk/res -o apk/res.zip
 aapt2 link -o apk/probe.apk -I "$jar" --manifest "$p/AndroidManifest.xml" apk/res.zip
@@ -31,7 +32,10 @@ for i in {1..155};do
   if [[ "$ROLLE" == Gast && "$pause" == 0 ]] && grep -q 'PROBE Wechsel' <<<"$out";then
     pause=1
     adb shell input keyevent 3
-    sleep 35
+    sleep 8
+    adb shell dumpsys notification --noredact | grep -q "Spieleinladung" || { echo "Meldung fehlt";exit 1; }
+    echo MeldungOK
+    sleep 27
     adb shell am start -n "$pkg/.Spiele" -a android.intent.action.MAIN
   fi
   sleep 2

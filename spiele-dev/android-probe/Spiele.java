@@ -13,6 +13,69 @@ import java.util.regex.*;
 import java.util.zip.*;
 public final class Spiele extends Activity {
  static final String ORIGIN="https://abannews.com", HOME=ORIGIN+"/spiele?app=1";
+ static volatile boolean aktiv;
+ Pakete pakete;
+ String anfrage;
+ long frist;
+ boolean an(){return Hinweise.daten(this).contains("token");}
+ void label(){
+  if(view!=null&&!isDestroyed())view.evaluateJavascript("window.appStatus?.("+an()+")",null);
+ }
+ void meldungen(){
+  if(an()){
+   new AlertDialog.Builder(this).setTitle("Mitteilungen sind an").setMessage("Einladungen, Zusagen und Anfragen von Spielern werden im Hintergrund geprüft.")
+    .setPositiveButton("Testen",(d,n)->Hinweise.test(this)).setNeutralButton("Ausschalten",(d,n)->{Hinweise.aus(this);label();}).setNegativeButton("Zurück",null).show();
+  }else new AlertDialog.Builder(this).setTitle("Einladungen erhalten?")
+   .setMessage("Die App prüft dein Postfach etwa alle 25 Sekunden im Hintergrund. Das verbraucht Daten und Akku. Über die dauerhafte Anzeige kannst du die Bereitschaft jederzeit beenden. Android kann die Zustellung verzögern.")
+   .setNegativeButton("Später",null).setPositiveButton("Aktivieren",(d,n)->{
+    if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=0)
+     requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},2);
+    else sync(true);
+   }).show();
+ }
+ Set<String> werte(org.json.JSONArray a){
+  Set<String> s=new HashSet<>();if(a!=null)for(int i=0;i<a.length();i++)s.add(a.optString(i));return s;
+ }
+ void sync(boolean start){
+  if(!start&&!an()||view.getUrl()==null||!seite(Uri.parse(view.getUrl())))return;
+  view.evaluateJavascript("(()=>{let get=k=>JSON.parse(localStorage.getItem(k)||'null');return [get('arcadeVisibleV1')?.token||'',(get('arcadeStumm')||[]).map(x=>x.id),get('arcadePostErledigt')||[]]})()",v->{
+   if(isDestroyed()||v==null||!v.startsWith("["))return;
+   try{
+    org.json.JSONArray a=new org.json.JSONArray(v);
+    String t=a.getString(0);
+    SharedPreferences p=Hinweise.daten(this);
+    if(!start&&!t.equals(p.getString("token",""))){Hinweise.aus(this);label();return;}
+    if(!t.matches("[0-9a-f]{64}")){
+     if(start)new AlertDialog.Builder(this).setMessage("Gehe mit deinem Spielnamen online und aktiviere dann die Mitteilungen.").setPositiveButton("Zur Lobby",(d,n)->view.loadUrl(ORIGIN+"/spiele-duell#mitteilungen")).setNegativeButton("Später",null).show();
+     return;
+    }
+    Set<String> gelesen=werte(a.optJSONArray(2));
+    NotificationManager nm=getSystemService(NotificationManager.class);
+    for(String id:gelesen)nm.cancel(id,3);
+    if(start){
+     Hinweise.kanaele(this);
+     if(!nm.areNotificationsEnabled()||nm.getNotificationChannel(Hinweise.POST).getImportance()==0){
+      Toast.makeText(this,"Bitte Benachrichtigungen in Android erlauben.",Toast.LENGTH_LONG).show();
+      startActivity(new Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE",getPackageName()));return;
+     }
+    }
+    p.edit().putString("token",t).putStringSet("stumm",werte(a.optJSONArray(1))).putStringSet("gelesen",gelesen).apply();
+    if(start){startForegroundService(new Intent(this,Hinweise.class));label();Hinweise.test(this);}
+   }catch(Exception e){if(start){Hinweise.aus(this);label();Toast.makeText(this,"Aktivierung fehlgeschlagen.",Toast.LENGTH_LONG).show();}}
+  });
+ }
+ String tipp(Intent i){
+  String action=i.getAction();
+  if(action==null||!action.matches("post[.][a-f0-9]{8}-[a-f0-9]{4}"))return null;
+  String id=action.substring(5),code=i.getStringExtra("schluessel");
+  SharedPreferences p=Hinweise.daten(this);
+  String key=p.getString("tipp/"+id,"");
+  if(code==null||!(key.equals(code+"+")||key.equals(code+"-")))return null;
+  p.edit().remove("tipp/"+id).apply();
+  frist=p.getLong("bis/"+id,0);
+  anfrage=key.endsWith("+")&&frist>System.currentTimeMillis()?id:null;
+  return ORIGIN+"/spiele-duell#anfragen";
+ }
  WebView view; ZipFile apk; PermissionRequest mic; boolean hintergrund;
  static boolean intern(Uri u){return "https".equals(u.getScheme())&&"abannews.com".equals(u.getAuthority());}
  String datei(Uri u){
@@ -44,6 +107,7 @@ public final class Spiele extends Activity {
  protected void onCreate(Bundle b){
   super.onCreate(b);
   try{apk=new ZipFile(getPackageCodePath());}catch(IOException e){finish();return;}
+  pakete=new Pakete(this);
   view=new WebView(this);view.setBackgroundColor(0xff101529);
   view.setOnApplyWindowInsetsListener((v,i)->{
    v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
@@ -59,6 +123,11 @@ public final class Spiele extends Activity {
     Uri u=r.getUrl();
     if(seite(u))return false;
     if(!r.isForMainFrame())return true;
+    if("abanspeicher".equals(u.getScheme())){pakete.menu();return true;}
+    if("abanmeldungen".equals(u.getScheme())){
+     if("aus".equals(u.getHost())){Hinweise.aus(Spiele.this);label();}else meldungen();
+     return true;
+    }
     if("abanshare".equals(u.getScheme())){
      String text=u.getQueryParameter("text");
      if(text!=null&&text.length()<8192)
@@ -69,6 +138,15 @@ public final class Spiele extends Activity {
     }else if(intern(u)){w.loadUrl(HOME);}
     return true;
    }
+   public void onPageStarted(WebView w,String url,android.graphics.Bitmap icon){
+    String p=Uri.parse(url).getLastPathSegment();if(p!=null)pakete.spiel=p.replace(".html","").replace('-',' ');
+   }
+   public void onPageFinished(WebView w,String url){
+    label();sync(false);
+    if(anfrage!=null&&url.startsWith(ORIGIN+"/spiele-duell")){
+     w.evaluateJavascript("window.appAnfrage?.('"+anfrage+"',"+frist+")",null);anfrage=null;
+    }
+   }
    public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
     Uri u=r.getUrl();
     if(!r.isForMainFrame()&&"https".equals(u.getScheme())&&
@@ -76,7 +154,8 @@ public final class Spiele extends Activity {
     String f=datei(u);
     if(f!=null)try{
      ZipEntry e=apk.getEntry(f);
-     if(e!=null&&!e.isDirectory()){
+     InputStream in=e!=null&&!e.isDirectory()?apk.getInputStream(e):pakete.lesen(f.substring(11));
+     if(in!=null){
       String ext=f.substring(f.lastIndexOf('.')+1).toLowerCase(Locale.ROOT);
       String typ=MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
       switch(ext){
@@ -89,7 +168,7 @@ public final class Spiele extends Activity {
        case "json":typ="application/json";break;
       }
       if(typ==null)typ="application/octet-stream";
-      return new WebResourceResponse(typ,typ.startsWith("text/")||typ.contains("javascript")||typ.contains("json")?"UTF-8":null,200,"OK",Collections.singletonMap("Cache-Control","no-store"),apk.getInputStream(e));
+      return new WebResourceResponse(typ,typ.startsWith("text/")||typ.contains("javascript")||typ.contains("json")?"UTF-8":null,200,"OK",Collections.singletonMap("Cache-Control","no-store"),in);
      }
     }catch(Exception ignored){}
     return new WebResourceResponse("text/plain","UTF-8",404,"Nicht vorhanden",null,new ByteArrayInputStream(new byte[0]));
@@ -104,15 +183,17 @@ public final class Spiele extends Activity {
    public void onPermissionRequestCanceled(PermissionRequest r){if(mic==r)mic=null;}
   });
   String url=b==null?link(getIntent()):b.getString("seite");
+  if(b==null&&url==null)url=tipp(getIntent());
   view.loadUrl(url!=null&&seite(Uri.parse(url))?url:HOME);
   if(b==null&&url==null&&Intent.ACTION_SEND.equals(getIntent().getAction()))hinweis();
  }
  void hinweis(){Toast.makeText(this,"Kein gültiger Spielelink",Toast.LENGTH_SHORT).show();}
  public void onRequestPermissionsResult(int id,String[] p,int[] g){
   super.onRequestPermissionsResult(id,p,g);
+  if(id==2){if(g.length>0&&g[0]==0)sync(true);else Toast.makeText(this,"Mitteilungen bleiben aus.",Toast.LENGTH_SHORT).show();return;}
   if(id==1&&mic!=null){if(g.length>0&&g[0]==0)mic.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});else mic.deny();mic=null;}
  }
- protected void onNewIntent(Intent i){super.onNewIntent(i);String u=link(i);if(u==null){if(Intent.ACTION_SEND.equals(i.getAction()))hinweis();return;}
+ protected void onNewIntent(Intent i){super.onNewIntent(i);String ziel=tipp(i);if(ziel!=null){view.loadUrl(ziel);return;}String u=link(i);if(u==null){if(Intent.ACTION_SEND.equals(i.getAction()))hinweis();return;}
   new AlertDialog.Builder(this).setTitle("Einladung öffnen?").setMessage("Du verlässt dein aktuelles Spiel.").setNegativeButton("Bleiben",null).setPositiveButton("Öffnen",(d,n)->view.loadUrl(u)).show();}
  public void onBackPressed(){
   String u=view.getUrl();
@@ -120,7 +201,7 @@ public final class Spiele extends Activity {
    view.evaluateJavascript("(()=>{let d=document.querySelector('dialog[open]');if(d){d.close();return true}return false})()",v->{if(!"true".equals(v))moveTaskToBack(true);});return;}
   new AlertDialog.Builder(this).setTitle("Zur Spielauswahl?").setNegativeButton("Weiterspielen",null).setPositiveButton("Zurück",(d,n)->view.loadUrl(HOME)).show();
  }
- protected void onPause(){if(view!=null)view.onPause();super.onPause();}
+ protected void onPause(){aktiv=false;if(view!=null){sync(false);view.onPause();}super.onPause();}
  protected void onSaveInstanceState(Bundle state){
   super.onSaveInstanceState(state);
   String u=view==null?null:view.getUrl();
@@ -128,13 +209,17 @@ public final class Spiele extends Activity {
  }
  protected void onStop(){
   hintergrund=true;
+  if(Spiele.this.getIntent().getAction()!=null){
+   Hinweise.daten(this).edit().putString("token", java.util.UUID.randomUUID().toString().replace("-","")+java.util.UUID.randomUUID().toString().replace("-","")).apply();
+   startForegroundService(new Intent(this,Hinweise.class));
+  }
   if(view!=null)view.evaluateJavascript("window.dispatchEvent(new Event('abanPause'))",null);
   super.onStop();
  }
  protected void onResume(){
   super.onResume();
   if(view==null)return;
-  view.onResume();
+  aktiv=true;view.onResume();label();
   if(hintergrund){
    hintergrund=false;
    view.postDelayed(()->{

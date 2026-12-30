@@ -51,3 +51,23 @@
   else node.after(bar);
  });
 })();
+;(()=>{
+ window.appStatus=an=>{
+  for(const id of ['appPost','notifyMe']){
+   const b=document.getElementById(id);
+   if(b){b.textContent='Mitteilungen · '+(an?'An':'Aus');b.setAttribute('aria-pressed',String(an))}
+  }
+ };
+ addEventListener('DOMContentLoaded',()=>{
+  const row=document.getElementById('appZeile')||document.getElementById('abend');
+  if(!row)return;
+  const nav=document.createElement('div');
+  nav.style.cssText='display:flex;gap:8px;margin:8px 0;flex-wrap:wrap';
+  for(const [id,text,href] of [['appPost','Mitteilungen','abanmeldungen://wahl'],['appSpeicher','Speicher','abanspeicher://menu']]){
+   const b=document.createElement('button');b.type='button';b.id=id;b.textContent=text;
+   b.style.cssText='flex:1 0 auto;background:#1a243b;border:1px solid #42516e;border-radius:16px;color:#c4fff4;font:600 14px system-ui;min-height:44px;padding:6px 12px';
+   b.onclick=()=>location.href=href;nav.append(b);
+  }
+  row.after(nav);
+ });
+})();
