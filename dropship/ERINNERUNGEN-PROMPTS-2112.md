@@ -106,3 +106,6 @@ CJ-Punkte-Reserve nachmessen (scharf seit 22.12. 07:23 UTC): cj_punkte_reserve.p
 
 ### trig_01Pd7M8Bxifu38S6Hfu4FAST · 2026-12-30T09:47:00Z · #1070 Printful-Versand prüfen
 #1070 (Printful 198589016): Status und Sendung per API lesen; versandt → Sendungsnummer und Versandmeldung in Shopify? (sync_variant_id nach Bildtausch leer). failed/onhold/canceled oder Nummer fehlt: dem Betreiber melden; sonst nur Journal. Keine Kundendaten ins Repo.
+
+### trig_0199twPzeDixTEpL3EynpYXj · 2027-01-06T09:18:00Z · LUCID-Nummer von Eldris prüfen (2)
+EPR-EYBG7U9Y liegt seit 23.12.2026 vollständig beim Compliance-Team von Eldris, am 30.12. noch keine Nummer. Zoho info@ und Gmail nach eldris/LUCID/verpackungsregister seit 30.12. Nummer da: «LUCID-Nummer: DE…» in dropship/DE-TEST-1712.md, tools/tore.py dropship/tore/de-start.md, Betreiber 1 Zeile. Rückfrage: Betreiber sofort, keine Passwort-Links. Nichts da: Nachfrage an compliance@eldris.ai als fertigen Entwurf (nicht senden), 1 Zeile.

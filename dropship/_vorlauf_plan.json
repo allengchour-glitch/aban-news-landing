@@ -6472,8 +6472,18 @@
    "status": "geplant",
    "termin_utc": "2027-01-05T15:05:00Z",
    "versuche": 1
+  },
+  "youtube-20270106T0905": {
+   "basis_utc": "2027-01-06T09:05:00Z",
+   "format": "youtube",
+   "letzter_versuch": "2026-12-30T09:19:07Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-30T09:19:07Z",
+   "status": "reserviert",
+   "termin_utc": "2027-01-06T09:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-30T08:41:09Z",
+ "stand": "2026-12-30T09:19:07Z",
  "version": 1
 }
