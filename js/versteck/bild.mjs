@@ -1231,6 +1231,7 @@ function schiebetueren(sz,feld,n,klang){
   }
   return {bewegen,entfernen(){sz.remove(mesh);mesh.dispose();material.dispose();}};
 }
+import {kulisse as stadtleben} from "./lichtfest.mjs?v=d812716ef6dc";
 export function grafik(canvas,klang) {
   let tueren;
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),
@@ -1248,7 +1249,9 @@ export function grafik(canvas,klang) {
   sonne.shadow.bias = -.00035;
   const saum = new T.DirectionalLight(0xc2eaff, .26);
   saum.position.set(3, 2, -5);
-  sz.add(sonne, saum, new T.HemisphereLight(0xfff6ff, 0xbd9cdc, .62));
+  const licht=new T.HemisphereLight(0xfff6ff,0xbd9cdc,.62);
+  let leben;
+  sz.add(sonne,saum,licht);
   let welt,
     key,
     zoom = 2,
@@ -1407,6 +1410,8 @@ export function grafik(canvas,klang) {
           if (o.material !== weich) o.material.dispose();
         }
       }
+      leben?.entfernen();
+      leben=!menue&&s.phase==="platz"&&!s.haus&&n===6?stadtleben(T,sz,sonne,saum,licht):null;
       key = k;
       const spiel=!menue && s.phase!=="platz" && !s.haus;
       sperren=karte(n,radius,!spiel,planNr);
@@ -1437,6 +1442,7 @@ export function grafik(canvas,klang) {
       sonne.intensity = n===hafen ? .69 : n === 4 ? 0.36 : 0.48;
       focus.set(ich.x, 0, ich.z);
     }
+    leben?.zeichnen(s,t,ruhig.matches);
     const folgt = ich.aus ? sucher || ich : ich;
     const og=folgt.og||0;
     const index=sperren.keller?og:0;

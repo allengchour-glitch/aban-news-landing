@@ -1,0 +1,159 @@
+import {orte} from "./stadt.mjs?v=324cc7d46746";
+
+// Die Spielleitung wählt die Strecke. Alle Geräte erhalten nur den aktuellen Stand.
+export const ziele=orte.map(([x,z,name])=>[Math.sign(x)*1.72,z,name]).concat([[0,-8,"Stadttor"]]);
+export function starten(zufall=Math.random){
+  const weg=[0,1,2,3,4,5];
+  for(let i=5;i>0;i--){
+    const j=Math.floor(zufall()*(i+1));
+    [weg[i],weg[j]]=[weg[j],weg[i]];
+  }
+  if(weg[0]===2||weg[0]===3)weg.reverse();
+  if(weg[0]===2||weg[0]===3)[weg[0],weg[1]]=[weg[1],weg[0]];
+  return {weg:[...weg,6],nr:0,zeit:0,zuletzt:"",beitrag:[],id:Date.now()};
+}
+export function sammeln(q,spieler,dt){
+  if(!q||q.nr>=q.weg.length)return;
+  q.zeit+=Math.min(1000,Math.max(0,dt));
+  const da=spieler.filter(p=>p.dabei);
+  const [x,z]=ziele[q.weg[q.nr]];
+  const p=da.find(p=>(da.length===1||p.id!==q.zuletzt)&&Math.hypot(p.x-x,p.z-z)<.96);
+  if(!p)return;
+  q.nr++;
+  q.zuletzt=p.id;
+  if(!q.beitrag.includes(p.id))q.beitrag.push(p.id);
+}
+export function licht(zeit,modus){
+  if(modus==="Tag")return 0;
+  if(modus==="Nacht")return 1;
+  const t=(zeit%240)/240;
+  return Math.min(1,Math.max(0,(Math.abs(t-.5)-.15)*5));
+}
+
+// Wenige Zeichenaufrufe auch auf dem Handy. Die Laternen brauchen keine einzelnen Lichtquellen.
+export function kulisse(T,sz,sonne,saum,himmel){
+  const g=new T.Group(),obj=new T.Object3D(),farbe=new T.Color();
+  sz.add(g);
+  const material=new T.MeshStandardMaterial({roughness:.72});
+  const leuchten=new T.MeshBasicMaterial();
+  const box=new T.BoxGeometry(),kugel=new T.SphereGeometry(.5,10,7);
+  const teile=[];
+  function satz(geo,mat,n){
+    const m=new T.InstancedMesh(geo,mat,n);
+    m.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n*3),3);m.frustumCulled=false;m.count=0;g.add(m);teile.push(m);return m;
+  }
+  const eck=satz(box,material,160),rund=satz(kugel,material,100),lampe=satz(kugel,leuchten,90),fenster=satz(box,leuchten,170);
+  function teil(m,c,x,y,z,w,h,d,rz=0,ry=0,rx=0){
+    obj.position.set(x,y,z);obj.scale.set(w,h,d);obj.rotation.set(rx,ry,rz);
+    obj.updateMatrix();m.setMatrixAt(m.count,obj.matrix);m.setColorAt(m.count++,farbe.set(c));
+  }
+  function fertig(m){
+    m.instanceMatrix.needsUpdate=true;
+    if(m.instanceColor)m.instanceColor.needsUpdate=true;
+  }
+  const cv=document.createElement("canvas");cv.width=cv.height=64;
+  const ctx=cv.getContext("2d"),grad=ctx.createRadialGradient(32,32,0,32,32,32);
+  grad.addColorStop(0,"#ffffff");grad.addColorStop(.36,"#ffffff60");grad.addColorStop(1,"#ffffff00");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,64,64);
+  const map=new T.CanvasTexture(cv);
+  const schein=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+  const ebene=new T.PlaneGeometry(),kegel=satz(ebene,schein,48);
+  for(const x of [-2,2])for(const z of [-8,-2,2,8]){
+    teil(lampe,0xffefb0,x,2.29,z,.47,.56,.47);
+    teil(kegel,0xffcc77,x,2.3,z+.13,1.8,1.8,1,0,0,-.65);
+    teil(kegel,0xffb45b,x,.039,z,3.5,3.5,1,0,0,-Math.PI/2);
+  }
+  for(const z of [-8.7,-4])for(let i=-6;i<=6;i++){
+    const c=[0xffdf79,0xff7784,0x64fff3][(i+6)%3];
+    teil(lampe,c,i*.53,2.45+.021*i*i,z,.165,.2,.165);
+    teil(kegel,c,i*.53,2.45+.021*i*i,z,.68,.68,1,0,0,-.68);
+  }
+  for(const [x,z,,c] of orte){
+    for(let i=-1;i<=1;i++){
+      teil(fenster,i===0?0xffe19e:0xffb976,x+i*.87,1.03,z+1.49,.58,.59,.022);
+      teil(fenster,0xffcf89,x-Math.sign(x)*1.506,1.04,z+i*.86,.018,.58,.49);
+    }
+    teil(fenster,c,x,1.63,z+1.52,2.92,.07,.06);
+    teil(kegel,c,x-Math.sign(x)*1.83,.05,z,2.4,2.4,1,0,0,-Math.PI/2);
+  }
+  for(let i=-5;i<=5;i++)for(let j=1;j<2+((i+6)*7%5);j++)for(let k=-1;k<=1;k++)
+    teil(fenster,(i+j+k)%3?0xffd38a:0x63e2ff,i*2.55+k*.65,j,-11.53,.45,.23,.04);
+  for(const m of [lampe,kegel,fenster])fertig(m);
+  const gold=new T.MeshBasicMaterial({color:0xffd34a});
+  const stern=new T.Shape();
+  for(let i=0;i<10;i++){
+    const a=i*Math.PI/5,r=i%2?.23:.48;
+    stern[i?"lineTo":"moveTo"](Math.sin(a)*r,Math.cos(a)*r);
+  }
+  stern.closePath();
+  const form=new T.ExtrudeGeometry(stern,{depth:.1,bevelThickness:.035,bevelSize:.025,bevelSegments:1});
+  const funke=new T.Mesh(form,gold),ringGeo=new T.TorusGeometry(.7,.05,6,32);
+  const ring=new T.Mesh(ringGeo,gold);ring.rotation.x=-Math.PI/2;g.add(funke,ring);
+  const dunkel=new T.Color(0x242855),abend=new T.Color(0xff976f),tag=new T.Color(0x8edfff);
+  const kalt=new T.Color(0x958cff),warm=new T.Color(0xffcf92);
+  let letztes=-1;
+  function zeichne(s,t,ruhig){
+    const nacht=licht(s.stadtzeit??65,s.licht);
+    sonne.intensity=.56-.34*nacht;
+    sonne.color.copy(warm).lerp(kalt,nacht);
+    saum.intensity=.24+.12*nacht;
+    himmel.intensity=.68-.32*nacht;
+    himmel.color.set(0xfff6ff).lerp(kalt,nacht*.72);
+    sz.background.copy(tag).lerp(abend,Math.min(1,nacht*2)).lerp(dunkel,Math.max(0,nacht*2-1));
+    sz.fog.color.copy(sz.background);
+    schein.opacity=.12+.76*nacht;
+    leuchten.color.setScalar(.5+nacht*.5);
+    fenster.visible=nacht>.37;
+    const q=s.lauf,ziel=ziele[q?.weg?.[q.nr]];
+    ring.visible=funke.visible=!!ziel;
+    if(ziel){
+      const [x,z]=ziel;
+      funke.position.set(x,1.26+(ruhig?0:.14*Math.sin(4*t)),z);
+      funke.rotation.set(-.55,ruhig?0:Math.sin(2*t)*.65,0);
+      ring.position.set(x,.1,z);
+      ring.scale.setScalar(ruhig?1:1+.12*Math.sin(5*t));
+    }
+    if(t-letztes<1/(ruhig?8:30))return;
+    letztes=t;eck.count=rund.count=0;
+    const zeit=ruhig?3:t;
+    // Die Hochbahn bleibt oberhalb der Fußgängerzone.
+    for(const z of [-9.8,-9.14])teil(eck,0x375978,0,3.99,z,26,.12,.14);
+    for(const x of [-9,-4,4,9])teil(eck,0x426a83,x,2,-9.48,.31,4,.46);
+    const pos=(zeit*2.8%36)-18;
+    for(let i=0;i<2;i++){
+      const x=pos-3*i;
+      teil(eck,0xff6154,x,4.54,-9.48,2.88,.95,1.03);
+      teil(eck,0xffe6cd,x,4.98,-9.48,2.93,.18,1.06);
+      teil(eck,0x182e57,x,4.61,-8.951,2.86,.48,.04);
+      for(let j=-1;j<=1;j++)teil(eck,0x97edf4,x+j*.86,4.63,-8.92,.7,.32,.04);
+      for(const j of [-1,1])teil(rund,0x24233c,x+j*.95,4.11,-9.48,.38,.38,.98);
+    }
+    // Spaziergänger bleiben auf den äußeren Wegen.
+    for(let i=0;i<6;i++){
+      const u=(zeit*.95+6*i)%36,z=9-Math.abs(18-u),x=(i%2?-1:1)*6.45;
+      const d=u<18?1:-1,a=Math.sin(u*6),c=orte[i][3];
+      teil(eck,c,x,.61,z,.41,.48,.36);
+      teil(rund,0xffbe89,x,.99,z,.51,.51,.51);
+      teil(rund,0x533547,x,1.15,z,.56,.32,.55);
+      for(const j of [-1,1]){
+        teil(eck,0x2e364e,x+j*.105,.23,z+j*a*.09,.15,.41,.15,0,0,j*a*.44);
+        teil(eck,c,x+j*.26,.63,z-j*a*.1,.11,.37,.14,0,0,-j*a*.55);
+        teil(rund,0x283449,x+j*.1,.98,z+d*.223,.05,.07,.05);
+      }
+    }
+    for(const p of s.spieler)if(p.dabei&&p.laterne){
+      const x=p.x+.58,y=1.36+.08*Math.sin(3*zeit),z=p.z+.14;
+      teil(rund,0xffc545,x,y,z,.34,.42,.34);
+      teil(eck,0x833531,x,y+.2,z,.2,.07,.2);
+      teil(eck,0xd94c35,x,y-.26,z,.04,.2,.04);
+    }
+    for(const m of [eck,rund])fertig(m);
+  }
+  function entfernen(){
+    sz.remove(g);
+    for(const m of teile)m.dispose();
+    for(const r of [material,leuchten,box,kugel,map,schein,ebene,gold,form,ringGeo])r.dispose();
+    saum.intensity=.26;himmel.intensity=.62;himmel.color.set(0xfff6ff);
+  }
+  return {zeichnen:zeichne,entfernen};
+}
