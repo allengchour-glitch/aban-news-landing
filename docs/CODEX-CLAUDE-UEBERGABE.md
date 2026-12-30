@@ -1,5 +1,30 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kit-Download und Hochzeitsbudget
+
+GEMESSEN am 30.12.2026 mit öffentlichen Rückkehrseiten in einem
+isolierten Chromium-Test. Ein simulierter Fehler beim Anlegen des
+Abbruchsignals sperrte die erneute Prüfung vor dem ersten Dateiabruf.
+Im korrigierten Testbau blieb die Taste bedienbar. Nach erneuter
+Zahlungsprüfung gelang der Download in beiden Sprachen. Alle 52 lokalen
+ZIPs kamen bytegleich an. Keine echte Zahlung, kein Abruf privater Links.
+
+GEMESSEN mit Testwerten in der öffentlichen Vorschau, im Einzelpaket
+und im Finanz-Kompass. Bei 20 Gästen, 10’000 Budget, 15’000 Pauschalen
+und 100 pro Gast wurden 70 Gäste weniger empfohlen. Jetzt zeigt der Plan
+die verbleibende Lücke von 5’000 ohne Gäste. Bei 1’000 Pauschalen,
+1’949.05 Budget und 49.95 pro Gast passen genau 19 Personen.
+Gegenprobe bei 320, 390 und 1440 Pixeln, einschliesslich Neuladen
+und CSV in der Offline-App. Die beiden ZIPs enthalten dieselbe frisch
+gebaute App. Excel und bereits heruntergeladene Dateien bleiben unverändert.
+
+Bei einer Störung zuerst die ZIP-Prüfung mit
+`node functions/_kit_download.test.mjs` nachstellen. Für die App die
+Vorlage und die Rechenfunktion unter `tools/hochzeit/` prüfen.
+`python3 -B -m unittest discover -s tools -p test_kit_build.py` vergleicht
+auch den Rechenblock der Vorschau. Erst nach grüner Gegenprobe neu bauen.
+Die Lieferkopien bleiben ausserhalb des Repositorys.
+
 ## PDF-Zuordnung vor der Lieferung
 
 GEMESSEN am 30.12.2026 im isolierten Paketbau. Vertauschte Budget- und

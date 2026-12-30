@@ -77,9 +77,9 @@ footer a{color:var(--muted)}
   <section class="panel" id="tool">
     <div class="grid">
       <div><label for="gaeste">Gäste</label><input id="gaeste" type="number" min="0" step="1" value="80"></div>
-      <div><label for="budget">Budget total</label><input id="budget" type="number" min="0" step="500" value="35000"></div>
-      <div><label for="progast">Kosten pro Gast</label><input id="progast" type="number" min="0" step="5" value="200"></div>
-      <div><label for="fix">Pauschalen zusammen</label><input id="fix" type="number" min="0" step="500" value="18000"></div>
+      <div><label for="budget">Budget total</label><input id="budget" type="number" min="0" step="0.01" value="35000"></div>
+      <div><label for="progast">Kosten pro Gast</label><input id="progast" type="number" min="0" step="0.01" value="200"></div>
+      <div><label for="fix">Pauschalen zusammen</label><input id="fix" type="number" min="0" step="0.01" value="18000"></div>
       <div><label for="datum">Hochzeitsdatum</label><input id="datum" type="date"></div>
       <div><label for="gespart">Schon gespart</label><input id="gespart" type="number" min="0" step="500" value="6000"></div>
     </div>
@@ -127,7 +127,8 @@ footer a{color:var(--muted)}
   function minusMonate(datum, m) { var d = new Date(datum); d.setDate(1); d.setMonth(d.getMonth() - (+m || 0)); return d; } // 1. des Monats
   function monate(von, bis) { var a = new Date(von), b = new Date(bis); return (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()); }
 
-  function kosten(p, gaeste) { return (+p.betrag || 0) * (p.proGast ? (+gaeste || 0) : 1); }
+  function rappen(betrag) { return Math.round((+betrag || 0) * 100); }
+  function kosten(p, gaeste) { return rappen(p.betrag) * (p.proGast ? (+gaeste || 0) : 1) / 100; }
 
   function auswerten(e) {
     var g = +e.gaeste || 0, budget = +e.budget || 0;
@@ -136,15 +137,22 @@ footer a{color:var(--muted)}
       return { name: p.name, kosten: k, anzahlung: anz, rest: k - anz, bezahlt: bez, offen: k - bez,
         anzahlungMonate: +p.anzahlungMonate || 0, proGast: !!p.proGast, betrag: +p.betrag || 0 };
     });
-    var total = posten.reduce(function (a, p) { return a + p.kosten; }, 0);
-    var proGastSumme = posten.reduce(function (a, p) { return a + (p.proGast ? p.betrag : 0); }, 0);
-    var fix = total - proGastSumme * g;
-    var bezahlt = posten.reduce(function (a, p) { return a + p.bezahlt; }, 0);
+    // In Rappen rechnen, damit ein genau gedeckter Platz nicht durch Rundung entfällt.
+    var fix = 0, jeGast = 0;
+    posten.forEach(function (p) {
+      if (p.proGast) jeGast += rappen(p.betrag);
+      else fix += rappen(p.betrag);
+    });
+    var frei = rappen(budget) - fix;
+    var maxGaeste = frei >= 0 && jeGast > 0 ? Math.floor(frei / jeGast) : null;
+    var total = fix + jeGast * g;
+    var bezahlt = posten.reduce(function (a, p) { return a + rappen(p.bezahlt); }, 0);
     var r = {
-      total: total, proGast: g > 0 ? total / g : 0, rest: budget - total, fix: fix,
-      proZusatzgast: proGastSumme,
-      maxGaeste: proGastSumme > 0 ? Math.max(0, Math.floor((budget - fix) / proGastSumme)) : null,
-      bezahlt: bezahlt, offen: total - bezahlt,
+      total: total / 100, proGast: g > 0 ? total / 100 / g : 0, rest: (frei - jeGast * g) / 100,
+      fix: fix / 100, fixFehlbetrag: Math.max(0, -frei) / 100,
+      proZusatzgast: jeGast / 100, maxGaeste: maxGaeste,
+      gaesteWeniger: maxGaeste === null ? 0 : Math.max(0, g - maxGaeste),
+      bezahlt: bezahlt / 100, offen: (total - bezahlt) / 100,
       posten: posten.slice().sort(function (a, b) { return b.kosten - a.kosten; })
     };
     // Zahlungsplan: Anzahlung am 1. des Monats X Monate vorher (frühestens heute), Rest am Hochzeitstag.
@@ -184,7 +192,7 @@ footer a{color:var(--muted)}
 <script>
 (function(){
   var E=window.HochzeitEngine,$=function(id){return document.getElementById(id)};
-  function geld(x){return isFinite(x)?Math.round(x).toLocaleString("de-CH"):"–"}
+  function geld(x){return isFinite(x)?x.toLocaleString("de-CH",{maximumFractionDigits:2}):"–"}
   var d=new Date();d.setMonth(d.getMonth()+12);d.setDate(15);$("datum").value=d.toISOString().slice(0,10);
   function heute(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
   function render(){
@@ -195,7 +203,8 @@ footer a{color:var(--muted)}
       +'<div class="kachel"><b>'+(r.rest>=0?"Übrig im Budget":"Über dem Budget")+'</b><div class="z" style="color:var(--'+(r.rest>=0?"gut":"rot")+')">'+geld(Math.abs(r.rest))+'</div>Budget '+geld(v("budget"))+'</div>'
       +'<div class="kachel"><b>Gäste im Budget</b><div class="z">'+(r.maxGaeste===null?"–":r.maxGaeste)+'</div>jeder Gast kostet '+geld(r.proZusatzgast)+'</div></div>';
     if(r.zahlungen&&r.monateBis>0&&r.offen>0)h+='<p class="urteil">Bis zum Hochzeitstag bleiben <b>'+r.monateBis+' Monate</b>. Damit am Ende alles bezahlt ist, müsst ihr rund <b>'+geld(Math.max(0,Math.ceil((r.offen-v("gespart"))/r.monateBis)))+' pro Monat</b> sparen. Anzahlungen, die früher fällig sind, erhöhen die Rate.</p>';
-    if(r.rest<0&&r.proZusatzgast>0)h+='<p class="urteil warn">'+Math.ceil(-r.rest/r.proZusatzgast)+' Gäste weniger bringen euch ins Budget.</p>';
+    if(r.fixFehlbetrag>0)h+='<p class="urteil warn">Die Pauschalen allein übersteigen euer Budget um <b>'+geld(r.fixFehlbetrag)+'</b>. Auch ohne Gäste bleibt dieser Betrag offen.</p>';
+    else if(r.gaesteWeniger>0)h+='<p class="urteil warn">'+(r.gaesteWeniger===1?'Ein Gast weniger reicht':r.gaesteWeniger+' Gäste weniger reichen')+' für euer Budget.</p>';
     $("out").innerHTML=h;
   }
   ["gaeste","budget","progast","fix","datum","gespart"].forEach(function(id){$(id).addEventListener("input",render)});

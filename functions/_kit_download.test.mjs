@@ -200,7 +200,8 @@ function page(replies,search='?session_id=cs_test_demo',statuses=[],browser={}){
  const button={textContent:html.match(/<button[^>]*id="erneut"[^>]*>(.*?)<\/button>/)[1],
   hidden:true,disabled:!!browser.gesperrt,addEventListener(type,fn){this.click=fn;}};
  let calls=0;const timers=new Map();let timerId=0;
- const context={document:{activeElement:null,getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,AbortController,
+ const context={document:{activeElement:null,getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,
+  AbortController:browser.controller||AbortController,
   Response,Blob,DecompressionStream:browser.entpacker||entpacker,URL:{
    createObjectURL(datei){blob=datei;return 'blob:demo';},
    revokeObjectURL(url){freigegeben.push(url);}
@@ -551,6 +552,22 @@ for(const fehler of [
  assert.deepEqual(Buffer.from(await p.gespeichert[0].blob.arrayBuffer()),demoZip);
  p.link.click();assert.equal(p.gespeichert.length,2);assert.equal(p.abrufe.length,2);
  p.expire();assert.deepEqual(p.freigegeben,['blob:demo']);assert.equal(p.link.href,passend.url);checks++;
+}
+{
+ // Erst beim Start des ZIP-Abrufs scheitert der Browser, vor Timer und Netz.
+ let blockiert=false;
+ class Controller extends AbortController {
+  constructor(){if(blockiert)throw new TypeError('Start blockiert');super();}
+ }
+ const p=page([passend,passend],rueckkehr,[],{controller:Controller,zip:()=>dateiAntwort()});
+ await settle();blockiert=true;await p.link.click();
+ assert.equal(p.link,null);assert.match(p.box.textContent,kaufWarnung);
+ assert.equal(p.button.disabled,false);assert.equal(p.button.hidden,false);
+ assert.equal(p.timers.size,0);assert.equal(p.calls(),1);
+ assert.equal(p.abrufe.length,0);assert.equal(p.gespeichert.length,0);
+ blockiert=false;p.button.click();await settle();await p.link.click();
+ assert.equal(p.calls(),2);assert.equal(p.abrufe.length,1);assert.equal(p.gespeichert.length,1);
+ assert.deepEqual(Buffer.from(await p.gespeichert[0].blob.arrayBuffer()),demoZip);checks++;
 }
 for(const phase of ['antwort','inhalt'])for(const fehlt of [undefined,'AbortController']){
  let ende;

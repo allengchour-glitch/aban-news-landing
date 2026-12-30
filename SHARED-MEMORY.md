@@ -96,6 +96,14 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Kit-Download und Hochzeitsbudget
+
+GEMESSEN am 30.12.2026 im Test mit simulierten Zahlungen. Nach einem
+Startfehler beim ZIP-Abruf liess sich die Freigabe auf Deutsch und
+Englisch erneut prüfen. Die Vorschau und beide Pakete mit Hochzeitsplan
+zeigen, wenn bereits die Pauschalen das Budget übersteigen.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-und-hochzeitsbudget).
+
 ## Codex · PDF-Zuordnung vor der Lieferung
 
 GEMESSEN am 30.12.2026 im privaten Testbau. Vertauschte Anleitungen im

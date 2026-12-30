@@ -107,9 +107,9 @@ function kitDownload(link, erneut, ladetext, dateifehler) {
     erneut.disabled = true;
     link.setAttribute('aria-disabled', 'true');
     link.textContent = ladetext;
-    const controller = typeof AbortController === 'function' ? new AbortController() : null;
     let timer;
     try {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
       const frist = new Promise((_, reject) => {
         timer = setTimeout(() => {
           reject(new Error('Zeitgrenze'));

@@ -170,6 +170,7 @@ PFLICHTDATEIEN_DE["finanz-kompass"] = (
 
 # Die Rechenprogramme der Offline-Apps stecken auch in den Gratis-Rechnern.
 PLAN_QUELLEN = {
+    "hochzeits-budget": ("hochzeit/hochzeits-budget.src.html", ("hochzeit",)),
     "budget-plan": ("budget/budget-plan.src.html", ("budget",)),
     "schulden-plan": ("schulden/schulden-plan.src.html", ("schulden",)),
     "finanz-kompass": ("kompass/kompass.src.html", ("budget", "schulden", "mietzins", "kompass")),
@@ -386,7 +387,11 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool,
             if slug in PLAN_QUELLEN:
                 apps = {slug: pack}
                 if slug == "finanz-kompass":
-                    apps.update({"budget-plan": pack / "1 Budget", "schulden-plan": pack / "3 Schulden"})
+                    apps.update({
+                        "budget-plan": pack / "1 Budget",
+                        "schulden-plan": pack / "3 Schulden",
+                        "hochzeits-budget": pack / "4 Bonus Hochzeit",
+                    })
                 for produkt, ordner in apps.items():
                     app = ordner / f"{produkt}.html"
                     if not app.is_file() or not app.read_bytes().strip():

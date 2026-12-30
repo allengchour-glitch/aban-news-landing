@@ -58,7 +58,7 @@ td input{min-width:70px}
 <h2>1 · Eckdaten</h2>
 <div class="zwei">
 <div><label for="gaeste">Gäste</label><input id="gaeste" type="number" min="0" step="1"></div>
-<div><label for="budget">Budget total</label><input id="budget" type="number" min="0" step="500"></div>
+<div><label for="budget">Budget total</label><input id="budget" type="number" min="0" step="0.01"></div>
 <div><label for="datum">Hochzeitsdatum</label><input id="datum" type="date"></div>
 <div><label for="gespart">Heute schon gespart</label><input id="gespart" type="number" min="0" step="500"></div>
 <div><label for="sparen">Ihr spart pro Monat</label><input id="sparen" type="number" min="0" step="100"></div>
@@ -104,18 +104,18 @@ td input{min-width:70px}
   try{var g=JSON.parse(localStorage.getItem(K)||"null");if(g&&g.posten)st=g}catch(e){}
   function speichern(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  function geld(x){return isFinite(x)?Math.round(x).toLocaleString("de-CH"):"–"}
+  function geld(x){return isFinite(x)?x.toLocaleString("de-CH",{maximumFractionDigits:2}):"–"}
   var MON=["Jan.","Feb.","März","April","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."];
   function datum(iso){var p=iso.split("-");return +p[2]+". "+MON[+p[1]-1]+" "+p[0]}
   function zeilen(){
     var g=+st.gaeste||0;
     $("posten").innerHTML=st.posten.map(function(p,i){var a='data-i="'+i+'"';
       return '<tr><td data-l="Posten"><input '+a+' data-k="name" value="'+esc(p.name)+'" aria-label="Posten"></td>'
-        +'<td data-l="Betrag"><input '+a+' data-k="betrag" type="number" min="0" step="10" value="'+p.betrag+'" aria-label="Betrag"></td>'
+        +'<td data-l="Betrag"><input '+a+' data-k="betrag" type="number" min="0" step="0.01" value="'+p.betrag+'" aria-label="Betrag"></td>'
         +'<td data-l="pro Gast"><input type="checkbox" '+a+' data-k="proGast"'+(p.proGast?" checked":"")+' aria-label="pro Gast"></td>'
         +'<td data-l="Anzahlung %"><input '+a+' data-k="anzahlung" type="number" min="0" max="100" step="10" value="'+Math.round((+p.anzahlung||0)*100)+'" aria-label="Anzahlung in Prozent"></td>'
         +'<td data-l="Monate vorher"><input '+a+' data-k="anzahlungMonate" type="number" min="0" max="36" step="1" value="'+(+p.anzahlungMonate||0)+'" aria-label="Monate vor der Hochzeit"></td>'
-        +'<td data-l="schon bezahlt"><input '+a+' data-k="bezahlt" type="number" min="0" step="50" value="'+(+p.bezahlt||0)+'" aria-label="schon bezahlt"></td>'
+        +'<td data-l="schon bezahlt"><input '+a+' data-k="bezahlt" type="number" min="0" step="0.01" value="'+(+p.bezahlt||0)+'" aria-label="schon bezahlt"></td>'
         +'<td data-l="Kosten" class="kosten" data-kosten="'+i+'">'+geld(E.kosten(p,g))+'</td>'
         +'<td><button class="x" data-weg="'+i+'" aria-label="entfernen">✕</button></td></tr>'}).join("");
   }
@@ -125,8 +125,9 @@ td input{min-width:70px}
     var h="<h2>3 · Übersicht</h2>";
     h+='<div class="kacheln"><div class="kachel"><b>Kosten total</b><div class="zahl">'+geld(r.total)+'</div>'+geld(r.proGast)+' pro Gast</div>'
       +'<div class="kachel"><b>'+(r.rest>=0?"Im Budget, übrig":"Über dem Budget")+'</b><div class="zahl '+(r.rest>=0?"gut":"rot")+'">'+geld(Math.abs(r.rest))+'</div>Budget '+geld(+st.budget)+'</div>'
-      +'<div class="kachel"><b>Jeder Gast mehr</b><div class="zahl">'+geld(r.proZusatzgast)+'</div>'+(r.maxGaeste!==null?'höchstens '+r.maxGaeste+' Gäste im Budget':'keine Posten pro Gast')+'</div></div>';
-    if(r.rest<0&&r.proZusatzgast>0)h+='<p class="warn"><b>'+geld(-r.rest)+' über dem Budget.</b> Der stärkste Hebel ist die Gästeliste: '+Math.ceil(-r.rest/r.proZusatzgast)+' Gäste weniger bringen euch ins Budget. Oder die grössten Posten unten neu verhandeln.</p>';
+      +'<div class="kachel"><b>Jeder Gast mehr</b><div class="zahl">'+geld(r.proZusatzgast)+'</div>'+(r.fixFehlbetrag>0?'Pauschalen über Budget':r.maxGaeste===1?'höchstens 1 Gast im Budget':r.maxGaeste!==null?'höchstens '+r.maxGaeste+' Gäste im Budget':'keine Kosten pro Gast')+'</div></div>';
+    if(r.fixFehlbetrag>0)h+='<p class="warn">Die Pauschalen allein übersteigen euer Budget um <b>'+geld(r.fixFehlbetrag)+'</b>. Auch ohne Gäste bleibt dieser Betrag offen.</p>';
+    else if(r.gaesteWeniger>0)h+='<p class="warn">'+(r.gaesteWeniger===1?'Ein Gast weniger reicht':r.gaesteWeniger+' Gäste weniger reichen')+' für euer Budget.</p>';
     if(r.zahlungen){
       var mb=r.monateBis;
       h+='<h2 style="margin-top:18px">4 · Sparplan</h2>';
