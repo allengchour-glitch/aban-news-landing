@@ -1,13 +1,13 @@
-# Heilversprechen in Produkttexten — Stand 2026-12-29T12:42:30Z
+# Heilversprechen in Produkttexten — Stand 2026-12-30T10:22:51Z
 
-Geprüft: 30476 (Filter: `status:active updated_at:>2026-12-28T16:34:21Z`) · entschärft: 0 · offen: 8 · Schreibfehler: 0
+Geprüft: 19257 (Filter: `status:active updated_at:>2026-12-29T12:42:30Z`) · entschärft: 0 · offen: 7 · Schreibfehler: 0
 
 Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz in `ERSATZ` eintragen, nächster Lauf schreibt.
 
-- **TPE Gel-Kissen für Nackenpflege & Tiefschlaf** (`tpe-gel-kissen-fur-nackenpflege-tiefschlaf-627500`)
-  - …itterstruktur für druckfreien Halt Fördert Tiefschlaf und schützt die Halswirbelsäule Kühlendes Material für angenehmen Schlaf Minimalistisch…
 - **Volumenwimpern für die Wimpernverlängerung, 0.03 mm** (`super-matte-wimpern-610400`)
   - …Feine, matte Einzelwimpern für die Volumentechnik. Beim Abnehmen vom Streifen öffnen sie sich zum Fächer. Du wählst Biegung…
+- **Leichter Schutzring für Hunde und Katzen** (`leichter-schutzring-fur-hunde-und-katzen-587712`)
+  - …Ruhe und Spielzeit ungestört zu geniessen und verhindert so Depressionen und psychische Probleme. 🛡️ Sorglos shoppen: ✅ Gep…
 - **Nackendehner mit Massagenoppen aus Schaumstoff** (`nackenkissen-mit-massagefunktion-627200`)
   - …uten, nicht als Kissen für die Nacht. Vorsicht: Hast du Beschwerden an Nacken oder Halswirbelsäule, frag vorher deine Ärztin oder deinen Arzt. Produktde…
 - **Abnehm-Tagebuch für Frauen, A5 mit 104 Seiten** (`notizbuch-fur-gewichtsverfolgung-639400`)
@@ -18,5 +18,3 @@ Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz 
   - …Mit diesem Lehrmodell kannst du rheumatische Veränderungen an der Hand von aussen und im Schnitt b…
 - **Kettenarmband aus Edelstahl, 3 mm, 58,6 g** (`kettenarmband-aus-edelstahl-3-mm-58-6-g-25f1c2`)
   - …t liegt bei 58,6 g. Die Oberfläche ist hochglanzpoliert. Im Armband sind Magnete, Germanium, Infrarot-Elemente und negative Ionen eingearbeitet. Die Lieferung erfolgt in einem OPP-Beutel mi…
-- **Massagepistole mit 4 Aufsätzen** (`massagepistole-mit-4-aufsatzen-e7b240`)
-  - …pulsierenden Vibrationen. Die 60-Hz-Hochfrequenzstimulation fördert die Durchblutung, verkürzt die Regenerationszeit und lockert Verspannungen.…
