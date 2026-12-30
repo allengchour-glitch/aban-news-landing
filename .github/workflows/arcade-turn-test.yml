@@ -1,0 +1,35 @@
+name: Freundesraum über zwei Netze
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/turn-zwei-netze]
+permissions:
+  contents: read
+jobs:
+  raum:
+    runs-on: ubuntu-latest
+    outputs:
+      sitzung: ${{ steps.privat.outputs.sitzung }}
+    steps:
+      - id: privat
+        run: echo "sitzung=$(openssl rand -hex 16)" >> "$GITHUB_OUTPUT"
+  test:
+    needs: raum
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        rolle: [Gastgeber, Gast]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: spiele-dev/koop-team/turn-live.cjs
+          sparse-checkout-cone-mode: false
+      - run: npm install --ignore-scripts --no-save --no-audit --prefix "$RUNNER_TEMP/turn" playwright-core@1.56.1
+      - name: Spielen und Sprachchat
+        env:
+          SITZUNG: ${{ needs.raum.outputs.sitzung }}
+          ROLLE: ${{ matrix.rolle }}
+        run: NODE_PATH="$RUNNER_TEMP/turn/node_modules" node spiele-dev/koop-team/turn-live.cjs
