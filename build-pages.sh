@@ -113,17 +113,13 @@ kit_filter=()
 if [[ -z ${DOWNLOAD_SALT:-} ]]; then
   kit_filter=(--exclude='./downloads/kits')
 fi
-arcade_filter=
-if [[ -e spiele.html || -d minispiele ]]; then
-  arcade_filter=$(python3 -B tools/arcade_archiv.py --ausnahmen) || exit 1
-fi
 tar -cf - \
-  --exclude-from=<(printf '%s\n' "$arcade_filter") \
   "${kit_filter[@]}" \
   --exclude='./.git' \
   --exclude='./.github' \
   --exclude='./_site' \
   --exclude='./node_modules' \
+  --exclude='./spiele-dev' \
   --exclude='./game' \
   --exclude='./video-prototypes' \
   --exclude='./reels' \
@@ -253,10 +249,9 @@ if [ -f _site/gitarrenstudio.html ]; then
   python3 -B tools/gitarre_offline.py _site
 fi
 
-if [[ -n ${arcade_filter:-} ]]; then
-  python3 -B tools/arcade_archiv.py || exit 1
+if [[ -f spiele.html ]]; then
   python3 -B tools/spielpakete.py _site/app-daten/v1 || exit 1
-  grep -Fq "Aban Arcade ist offline" _site/spiele.html || exit 1
+  grep -Fq '/js/arcade-net.js' _site/spiele.html || exit 1
 fi
 
 echo "Dateien im Deploy: $(find _site -type f | wc -l)"
