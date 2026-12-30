@@ -351,7 +351,7 @@ $("stadtLink").onclick=e=>{
   if(box.hidden){$("online").scrollIntoView();$("geh").focus();return}
   gross(true);
 };
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("treffListe").open)gross(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]"))gross(false)});
 new IntersectionObserver(([e])=>{
   imBlick=e.isIntersecting;
   if(!imBlick)ruhe();
