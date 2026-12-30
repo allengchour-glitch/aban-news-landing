@@ -787,3 +787,5 @@ gid://shopify/Product/16832238322055	geometrischer-puzzle-kapuzenmantel-004736	G
 gid://shopify/Product/16842240131463	wolle-karomuster-schal-60x190-cm-f06078	Wolle Karomuster-Schal 60x190 cm
 gid://shopify/Product/16844341346695	roman-sandalen-mit-runden-zehenhalter-dunkelbr-516864	Roman-Sandalen mit runden Zehenhalter, dunkelbraun
 gid://shopify/Product/16849240588679	kettensandalen-mit-flachem-absatz-479680	Kettensandalen mit flachem Absatz
+gid://shopify/Product/16861596746119	winter-ski-jacke-mit-kapuze-langarmig-warmeiso-601400	Skianzug für Damen mit Kapuze und Gürtel
+gid://shopify/Product/16861598450055	geflochtene-schultertasche-mittelgross-c51c89	Kleine Korbtasche mit Klappe und Schulterriemen
