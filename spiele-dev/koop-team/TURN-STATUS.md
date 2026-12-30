@@ -17,11 +17,22 @@
 - Dieser Commit löst bewusst ein frisches Deployment aus, damit die neuen
   Secrets greifen (ein Rollback übernimmt geänderte Secrets NICHT).
 
-## Tests (werden hier eingetragen, sobald gelaufen)
-- [ ] `/api/umleitung` liefert `X-Arcade-Turn: ok` mit TURN-Servern
-- [ ] Echter TURN-Allocate-Handshake über UDP 3478 (Relay-Adresse erhalten)
-- [ ] Echter TURN-Allocate-Handshake über TLS 443 (Relay-Adresse erhalten)
+## Messung am 30.12.2026
+- [x] `/api/umleitung` liefert `X-Arcade-Turn: ok` mit TURN-Servern
+- [x] Echter TURN-Allocate-Handshake über UDP 3478 (Relay-Adresse erhalten)
+- [x] Echter TURN-Allocate-Handshake über TLS 443 (Relay-Adresse erhalten)
 - [ ] Zwei echte Spieler, getrennte Netze (WLAN + Mobilnetz), Freundesraum/Sprachchat
+
+[Live-Test mit zwei getrennten Cloud-Rechnern](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52796840749)
+mit verschiedenen öffentlichen Netzpräfixen. Gastgeber nur UDP 3478, Gast nur TLS 443.
+Ausgewählte Verbindungen auf beiden Seiten ausschließlich über Cloudflare TURN.
+Chat und synthetisches Mikrofonsignal in beiden Richtungen vor und nach dem Wechsel
+von Neon Racer zu Neon Jump mit 35 Sekunden simulierter App-Pause bestätigt.
+Ein Test mit echten Handys und WhatsApp steht aus.
+
+Wiederholen über GitHub Actions → „Freundesraum über zwei Netze“. Beide Browser
+öffnen einen privaten Testraum. Die Antwort des TURN-Dienstes wird im Test
+um 1,2 Sekunden verzögert, um einen zu frühen Verbindungsstart zu erkennen.
 
 ## Für Codex und Muse
 - An der Spiellogik wurde nichts geändert; Profile, Chats und Spielstände unberührt.

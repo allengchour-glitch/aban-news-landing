@@ -416,7 +416,7 @@
     S.close = function () { byUs = true; clearTimeout(tmo); clearTimeout(rt); if (wd) clearInterval(wd); S._setStatus("closed"); try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {} };
     // Beim Direktlink startet der Gast oft vor der Antwort mit den TURN-Zugängen.
     // Kurze Obergrenze, damit ein langsamer Dienst den Raum nicht blockiert.
-    if (gameId === "tempelk1" && window.AbanNet && window.AbanNet.umleitung) {
+    if ((paar || gameId === "abanabend2" || gameId === "tempelk1") && window.AbanNet && window.AbanNet.umleitung) {
       var fristStart = setTimeout(beginnen, 1800);
       function beginnen() {
         if (!fristStart) return;

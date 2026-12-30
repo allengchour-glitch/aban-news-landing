@@ -1,8 +1,6 @@
 name: Freundesraum über zwei Netze
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/turn-zwei-netze]
 permissions:
   contents: read
 jobs:

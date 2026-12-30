@@ -36,7 +36,7 @@ function schritt(s){phase=s;console.log(s)}
         this.addEventListener('icecandidateerror',e=>console.info('ICE-Code '+e.errorCode));
       }
       createDataChannel(...args){
-        if(!this.mitTurn)console.info('ICE-Code 0');
+        if(!this.mitTurn&&args[0]!=='_PEERJSTEST')window.zuFrueh=true;
         return super.createDataChannel(...args);
       }
     };
@@ -52,7 +52,10 @@ function schritt(s){phase=s;console.log(s)}
   assert(ip);
   const netz=createHmac('sha256',raum).update(ip.includes(':')?ip.split(':').slice(0,3).join(':'):ip.split('.').slice(0,3).join('.')).digest('hex').slice(0,20);
   schritt('Raum öffnen');
+  const start=Date.now();
   await p.waitForSelector('#pick:visible',{timeout:110000});
+  console.log('Raum bereit nach',Date.now()-start,'ms');
+  assert(!await p.evaluate(()=>window.zuFrueh),'Datenkanal ohne TURN gestartet');
   const lobby=async t=>{await p.fill('#message',t);await p.tap('#chat button')};
   const warten=t=>p.locator('#log').getByText(t).first().waitFor();
   await lobby((gast?'B-':'A-')+netz);
