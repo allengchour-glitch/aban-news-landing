@@ -4653,3 +4653,4 @@
 {"v": 3, "original": ["Cameo Rot"], "name": "Farbe", "werte": ["Kameenrot"], "ok": true, "grund": null, "titel": "Leinenhemd mit Knopfleiste", "modell": "gpt-5.5", "pruefer": "qwen/qwen3.8-27b"}
 {"v": 3, "original": ["Earl-Grey-Creme"], "name": "Farbe", "werte": ["Cremegrau"], "ok": true, "grund": null, "titel": "Schulbedarf-Box für die Mittelstufe", "modell": "gpt-5.5", "pruefer": "qwen/qwen3.8-27b"}
 {"v": 3, "original": ["Schwarz Mid Length"], "name": "Variante", "werte": ["Schwarz · Mittellang"], "ok": true, "grund": null, "titel": "Schwarzes Fischgrät-Kleid mit langen Ärmeln", "modell": "gpt-5.5", "pruefer": "qwen/qwen3.8-27b"}
+{"v": 3, "original": ["High-End-Version des Ladegeräts"], "name": "Ausführung", "werte": ["Premiumversion des Ladegeräts"], "ok": false, "grund": "englisches Restwort 'des' in 'Premiumversion des Ladegeräts'", "titel": "Bluetooth-Lautsprecher mit Lichteffekten", "modell": "gpt-5.5", "pruefer": "qwen/qwen3.8-27b"}
