@@ -25788,3 +25788,7 @@ trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
 abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
 bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+asymmetrisches-plisseekleid-mit-langarm-und-st-617400	2607160707271618100	16	13.95	ok	landeseite
+velo-rucklicht-mit-warnfunktion-cde86f	275EE8F9-7B47-477F-AA04-1C2B34ACF1EC	7	8.56	ok	landeseite
+5d-diamond-painting-kranz-mit-speziellen-diama-155776	1431479760692842496	16	10.55	ok	landeseite
+led-fahrradlicht-fur-die-nacht-8b2bba	F149D0D9-B0BE-479E-B740-178A50403DFF	7	7.15	ok	landeseite
