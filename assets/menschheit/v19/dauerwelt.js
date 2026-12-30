@@ -22,9 +22,9 @@ const fehler=e=>({
  429:'Kurze Speicherpause. Versuche es später noch einmal.'
 })[e.status]||'Die Dauerwelt ist gerade nicht erreichbar. Der lokale Spielstand bleibt erhalten.'
 
-export function dauerwelt({gast,raum,hof,neu,spiel,offline,live,oeffne,update}){
+export function dauerwelt({unterstuetzt,gast,raum,hof,neu,spiel,offline,live,oeffne,update}){
  const id=new URLSearchParams(location.hash.slice(1)).get('welt')
- const eingeladen=gast&&gueltig(id)
+ const eingeladen=unterstuetzt&&gast&&gueltig(id)
  let aktiv=false,zeit=0,weiter=false,post=0,letzter=0,meldung='',wartet=false,beleg='',laden=false
  const online=()=>!offline()&&navigator.onLine&&!document.hidden
  const abzeichen=async()=>hex('dienst:'+await hex('Schicht/'+hof))
@@ -40,7 +40,7 @@ export function dauerwelt({gast,raum,hof,neu,spiel,offline,live,oeffne,update}){
   if(online()&&raum()===r&&konto(r)?.id===a.id&&d.dienste?.length)spiel()?.gildenpost(d.runde,d.dienste)
  }
  async function sichern(aktion){
-  if(gast||wartet||!spiel())return
+  if(!unterstuetzt||gast||wartet||!spiel()?.freigabebereit)return
   if(!online()){meldung='Warte auf die Internetverbindung.';update();return}
   const r=raum(),g=spiel(),slot=g.id()
   let a=konto(r)
@@ -117,7 +117,7 @@ export function dauerwelt({gast,raum,hof,neu,spiel,offline,live,oeffne,update}){
   finally{laden=false;update()}
  }
  function takt(){
-  if(!online())return
+  if(!unterstuetzt||!online())return
   if(gast){
    if(aktiv&&weiter&&spiel()&&!live()){
     const jetzt=Date.now()
@@ -136,7 +136,7 @@ export function dauerwelt({gast,raum,hof,neu,spiel,offline,live,oeffne,update}){
   if(Date.now()-Math.max(letzter,a.seit)>=900000)sichern('auto')
   else if(Date.now()-post>=120000)eingang(r,a).catch(()=>{})
  }
- setInterval(takt,10000)
+ if(unterstuetzt)setInterval(takt,10000)
  async function dienst(runde){
   if(!aktiv||live()||!online()||beleg===runde)return {error:'Prüfe die Verbindung und den Auftrag.'}
   try{

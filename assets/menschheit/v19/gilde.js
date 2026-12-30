@@ -11,6 +11,9 @@ export function gemeinschaft({feld,el,gast,spiel,recht,schritt,dauer,ton,live}){
   return inhalt
  }
  function zeichne(){
+  // Auch die vorige Stadt verwendet das Freunde-Menü. Erst der neue
+  // Spielkern liefert Gilden und kann Dauerbesuche nachrechnen.
+  if(spiel()&&!spiel().gilde)return
   for(const d of feld.querySelectorAll('.mwBund'))d.remove()
   const a=dauer.info()
   if(!gast||dauer.eingeladen){

@@ -1,4 +1,4 @@
-import {freunde} from '../v18/duo.js?v=dff6a79b4539'
+import {freunde} from '../v18/duo.js?v=375951136618'
 import {kompass} from './kompass.js?v=9d9840dbd499'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'

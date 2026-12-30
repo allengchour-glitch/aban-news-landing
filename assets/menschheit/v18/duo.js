@@ -1,5 +1,5 @@
-import {dauerwelt} from '../v19/dauerwelt.js?v=30793f614c29'
-import {gemeinschaft} from '../v19/gilde.js?v=e34dada5dda2'
+import {dauerwelt} from '../v19/dauerwelt.js?v=3c88d674e32e'
+import {gemeinschaft} from '../v19/gilde.js?v=b781f3692da1'
 import {stimmenraum} from '../v19/stimmenraum.js?v=6a46d960e56f'
 
 // Privater PeerJS-Raum je Spielstand. Der Vermittler kennt nur die erste
@@ -78,7 +78,7 @@ export function freunde(kompass){
  const live=()=>!!kanal?.open
  const ton=stimmenraum({gast,liste,kanal:()=>kanal,peer:()=>peer,sitz:()=>gast?sitz:0,name:rufname,
   bereit:()=>gast?bereit():!!liste.size,sende,neu,el,update:()=>bund.aktuell()})
- const dauer=dauerwelt({gast,raum:()=>raum,hof,neu,spiel:()=>spiel,offline:()=>offline,live,oeffne,update:()=>bund.aktuell()})
+ const dauer=dauerwelt({unterstuetzt:!!kompass,gast,raum:()=>raum,hof,neu,spiel:()=>spiel,offline:()=>offline,live,oeffne,update:()=>bund.aktuell()})
  const bund=gemeinschaft({feld,el,gast,spiel:()=>spiel,recht:()=>!gast||bereit()&&rechte,ton,dauer,live:bereit,
   async schritt(m){
    if(!gast){
