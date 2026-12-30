@@ -1,4 +1,4 @@
-import {adresse,anzeigen,raeume} from "./oeffentlich.mjs?v=0345ee6dc3ce";
+import {adresse,anzeigen,raeume} from "./oeffentlich.mjs?v=99fc16a6c057";
 import {stock,raum} from "./stockwerke.mjs?v=23";
 import {ebene,etage} from "./hotel.mjs?v=20";
 import {absprung,amLift} from "./flucht.mjs?v=20";
@@ -28,7 +28,7 @@ import {
   punkte,
 } from "./runde.mjs?v=66abb993b8ec";
 import { grafik,anprobe } from "./bild.mjs?v=033c1ae1c53a";
-import { netz, zufall } from "./netz.mjs?v=916f9efd790f";
+import { netz, zufall } from "./netz.mjs?v=ff2ef70f7e56";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
   ui = $("inhalt");
@@ -227,9 +227,9 @@ function schreiben(p, t) {
   if(!blockiert.has(p.id))zeile(m);
   sende({ zeile: m,autor:p.id });
 }
-import {party} from "./party.mjs?v=12d6496105fc";
+import {party} from "./party.mjs?v=4e7aca72140a";
 const fest=party({stand:()=>s,ich:()=>id,host:()=>host,netz:()=>netzwerk,start:spielStarten,stop:zurAuswahl,
-  zeigen:auswahl,verbinden:einladung,dialog,knopf,text,reihe,fenster});
+  zeigen:auswahl,verbinden:einladung,merker,dialog,knopf,text,reihe,fenster});
 import {orte} from "./stadt.mjs?v=f9b10c4c9d5f";
 const stadtweg=knopf("Stadtplan",()=>stadtmenue(null));
 stadtweg.id="stadtweg";stadtweg.hidden=true;
@@ -480,7 +480,7 @@ function stadtmenue(ort){
       if(!keys.size)treffer.append(text("Kein Treffer. Probiere Golf oder Arcade."));
       else treffer.append(text(host?"Spiel wählen und gemeinsam starten":"Spiel antippen, um es vorzuschlagen"),...[...keys].map(spielknopf));
     };
-    fenster("Arcade City",suche,treffer,aktionen,strand,hinweis,plan,unten,knopf("Zurück zum Platz",()=>dialog.close()));
+    fenster("Arcade City",suche,treffer,aktionen,strand,hinweis,plan,unten,...merker(),knopf("Zurück zum Platz",()=>dialog.close()));
     return;
   }
   const liste=spielorte(ort).map(spielknopf);
@@ -551,7 +551,7 @@ function spielStarten(key,da){
   s.mix={key,id:Date.now(),tische,paar:tische?ids:ids.slice(0,ids.length-ids.length%2)};
   mix.anzeigen(s.mix);
 }
-import {tribuene} from "./tribuene.mjs?v=29e12dcec268";
+import {tribuene} from "./tribuene.mjs?v=1c1a1765ef5d";
 const live=tribuene(()=>s,()=>netzwerk,()=>host,()=>id);
 let gastKarte,gastWartet;
 function empfang(von, m) {
@@ -600,7 +600,7 @@ function empfang(von, m) {
       const vorherAktiv=mix.aktiv;
       mix.anzeigen(s.mix);
       if(mix.aktiv && !vorherAktiv)dialog.close();
-      if(!s.fest && s.mix && !mix.aktiv && !vorherAktiv && !s.mix.paar.includes(id) && gastWartet!==s.mix.id){
+      if(s.mix && !mix.aktiv && !vorherAktiv && !s.mix.paar.includes(id) && gastWartet!==s.mix.id){
         gastWartet=s.mix.id;
         fenster(window.KoopRaum.titel(s.mix.key),live.platz(),text("Du bist in der Gruppe. Die Runde läuft schon. Du spielst ab der nächsten Runde mit."),
           knopf("Andere Spiele",()=>location.replace("/spiele")));
@@ -760,6 +760,20 @@ async function oeffentlich(){
   try{gruppe(null,{key,code:await adresse(key)})}
   finally{$("oeffentlich").disabled=false}
 }
+function merker(){
+  const g=window.ArcadeGruppen;
+  if(!g||!code||code.startsWith("offen-")||s.geschlossen||!netzwerk)return [];
+  const schon=()=>g.liste().some(x=>x.code===code);
+  const titel=()=>schon()?"Gruppe vergessen":"Gruppe merken";
+  const b=knopf(titel(),()=>{
+    if(schon()){
+      if(!confirm("Gruppe nur auf diesem Gerät vergessen?"))return;
+      if(!g.vergessen(code))return info("Speicher nicht verfügbar.");
+    }else if(!g.merken(code,host,s.gruppenname||((s.spieler.find(p=>p.id==="host")?.name||"Arcade")+" · Gruppe"),s.logo))return info("Speicher nicht verfügbar.");
+    b.textContent=titel();info(schon()?"Unter Freunde gespeichert":"Auf diesem Gerät entfernt");
+  });
+  return [b];
+}
 function gruppe(raum,angebot) {
   host = !raum;
   code = raum || angebot?.code || zufall();
@@ -771,8 +785,13 @@ function gruppe(raum,angebot) {
   betreten("gruppe");
   platz();
   s.gruppenspiel=startspiel;
+  if(schnell&&angebot?.key)s.tribuene=true;
   if(!schnell)document.title="Arcade City · Aban Arcade";
   if(schnell)document.title=window.KoopRaum.titel(startspiel)+" · Öffentliche Gruppe";
+  if(angebot?.kreis){
+    s.gruppenname=angebot.kreis.name;
+    s.logo=angebot.kreis.logo;
+  }
   if(host) auswahl();
   else {
     info("Öffne Treffpunkt …",12000);
@@ -787,6 +806,7 @@ function gruppe(raum,angebot) {
   netzwerk = netz(code, host, empfang, abgang, (m) => {
     if (m === "bereit") {
       offen=true;
+      if(angebot?.neu&&!window.ArcadeGruppen?.merken(code,true,s.gruppenname,s.logo))info("Gruppe nur für diese Sitzung");
       if(schnell){
         const timer=setInterval(()=>{if(schnell)zusammenlegen();else clearInterval(timer)},8000);
       }
@@ -1348,8 +1368,9 @@ function verwaltung(){
   const teile=[feld,bild,knopf("Speichern",()=>{
     s.gruppenname=feld.value.replace(/[<>&\p{Cc}\p{Cf}]/gu,"").trim().slice(0,22);
     s.logo=bild.selectedIndex;
+    if(window.ArcadeGruppen?.liste().some(g=>g.code===code))window.ArcadeGruppen.merken(code,true,s.gruppenname,s.logo);
     auswahl();
-  },true),knopf("Mitglieder und Freunde",freunde)];
+  },true),...merker(),knopf("Mitglieder und Freunde",freunde)];
   teile.push(knopf("Zuschauen · "+(s.tribuene?"An":"Aus"),()=>{
     s.tribuene=!s.tribuene;verwaltung();
   }),text("Wartende sehen das Spielfeld bei Pong, Vier gewinnt, Stapel, Elfmeter, Schlange und Autorennen."));
@@ -2134,7 +2155,20 @@ addEventListener("pagehide", (e) => {
   if (!e.persisted) netzwerk?.ende();
 });
 const gruppenwunsch=new URLSearchParams(location.hash.slice(1)).get("gruppe");
-if(!duo&&location.hash==="#stadtStart"){
+if(!duo&&location.hash==="#meine-gruppe"){
+  const g=window.ArcadeGruppen?.ziel();
+  history.replaceState(null,"",location.pathname);
+  if(!g)location.replace("/spiele");
+  else if(g.host)gruppe(null,{code:g.code,kreis:g});
+  else gruppe(g.code);
+}else if(!duo&&location.hash==="#kreis"){
+  history.replaceState(null,"",location.pathname);
+  gruppe(null,{neu:true,kreis:{name:look.name+" · Gruppe",logo:0}});
+}else if(!duo&&location.hash==="#pokal"){
+  history.replaceState(null,"",location.pathname);
+  gruppe();
+  fest.neu(3,true,false,true);
+}else if(!duo&&location.hash==="#stadtStart"){
   try{
     const a=JSON.parse(sessionStorage.getItem("stadtStart"));
     sessionStorage.removeItem("stadtStart");

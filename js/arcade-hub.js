@@ -256,7 +256,7 @@
     taste.disabled=true;
     taste.textContent="Suche läuft …";
     try{
-      const {raeume,passend,beitreten}=await import("/js/versteck/oeffentlich.mjs?v=0345ee6dc3ce");
+      const {raeume,passend,beitreten}=await import("/js/versteck/oeffentlich.mjs?v=99fc16a6c057");
       const offen=passend(await raeume(),spiel);
       if(offen)return beitreten(offen.id);
       sessionStorage.setItem("arcadeGruppenstart",spiel);
@@ -270,6 +270,52 @@
         knopf("Zu zweit suchen",()=>schalten(spiel)));
     }
   }
+  $("sofort").onclick=async e=>{
+    if(wechselt||schreibt)return;
+    const b=e.currentTarget;
+    b.disabled=true;b.textContent="Suche …";
+    try{
+      const {raeume,beitreten}=await import("/js/versteck/oeffentlich.mjs?v=99fc16a6c057");
+      const rang={wartet:0,platz:1,ende:2,verstecken:3};
+      const gruppen=(await raeume()).filter(g=>g.namen.length<12&&O.SPIELE[g.spiel]&&g.spiel!=="minis")
+        .sort((a,b)=>(rang[a.phase]??4)-(rang[b.phase]??4)||b.namen.length-a.namen.length);
+      const frei=!O.gestoert&&O.leute?.find(p=>!p.self&&!p.inaktiv&&p.lobby==="frei");
+      if(frei&&(!gruppen.length||!(gruppen[0].phase in rang)))return await direkt(frei,b);
+      if(gruppen.length)return beitreten(gruppen[0].id);
+      // Gleicher Tagesfavorit, damit gleichzeitig Suchende zusammenfinden.
+      const pool=["pong","kritzelblitz","minigolf","vier-gewinnt","racer","versteck"].filter(k=>O.SPIELE[k]);
+      await gruppenstart(pool[Math.floor(Date.now()/86400000)%pool.length],b);
+    }catch{hinweis("Suche gerade nicht erreichbar. Bitte erneut versuchen.")}
+    finally{b.disabled=false;b.textContent="⚡ Sofort spielen";delete b.dataset.vorher}
+  };
+  function kreise(){
+    const gruppen=window.ArcadeGruppen,inhalt=el("div","stapel"),fehler=el("p","fehler");
+    const link=(name,hash,stil="blau")=>{
+      const a=el("a","knopf "+stil,name);a.href="/versteck#"+hash;return a;
+    };
+    for(const g of gruppen.liste()){
+      const zeile=el("div","aktionen");
+      const weg=knopf("×",()=>{
+        if(!confirm("Gruppe auf diesem Gerät vergessen?"))return;
+        if(gruppen.vergessen(g.code))kreise();else fehler.textContent="Speicher nicht verfügbar.";
+      });
+      weg.setAttribute("aria-label",g.name+" vergessen");
+      zeile.append(knopf(g.name+" · "+(g.host?"Öffnen":"Beitreten"),()=>{
+        if(!gruppen.oeffnen(g))fehler.textContent="Gruppe nicht mehr gespeichert.";
+      },"knopf gelb"),weg);
+      inhalt.append(zeile);
+    }
+    inhalt.append(link("Private Gruppe erstellen","kreis","gelb"),link("Party mit Abstimmung","party"),link("🏆 Turnier · 3 Runden","pokal"));
+    try{
+      const pokale=JSON.parse(localStorage.getItem("arcadePokale1."+(ich()?.id||"gast")))||[];
+      if(pokale.length){
+        inhalt.append(el("h3","","Letzte Turniere"));
+        for(const q of pokale.slice(0,3))inhalt.append(el("p","",new Date(q.um).toLocaleDateString("de-DE")+" · Platz "+q.platz+" · "+q.punkte+" Punkte"));
+      }
+    }catch{}
+    blatt(el("h2","","Freundesgruppen"),inhalt,fehler,el("p","","2–12 Personen · Auf diesem Gerät gespeichert. Die Spielleitung öffnet die Gruppe zuerst."));
+  }
+  $("kreise").onclick=kreise;
   function gruppenwahl(wahl=""){
     const feld=el("select","feld");
     feld.id="suchspiel";
@@ -395,7 +441,7 @@
     try{profil=JSON.parse(localStorage.getItem(key))||{}}catch{}
     const namen=profil.freunde||[],zuletzt=profil.zuletzt||[];
     const online=(O.leute||[]).filter(p=>!p.self);
-    const zeilen=[el("h2","","Freunde")];
+    const zeilen=[el("h2","","Freunde"),knopf("Freundesgruppen",kreise,"knopf gelb")];
     const verwalten=el("a","knopf blau","Freunde hinzufügen und verwalten");
     verwalten.href="/spiele-duell#freunde";
     const duo=window.Freundesraum?.lesen();
@@ -508,7 +554,7 @@
     const treffer = liste.filter(q => passt([q.name,O.SPIELE[q.spiel]?.n,O.SPIELE[q.suche?.spiel]?.n].join(" "),$("personen").value));
     const andere = treffer.filter(q => !q.self);
     if (!O.sichtbar && platz !== null) { platz = null; hinweis(""); }
-    $("posten").textContent = platz === null ? "Mitspieler suchen" : "Suche stoppen";
+    $("posten").textContent = platz === null ? "Spiel wählen" : "Suche stoppen";
     $("posten").setAttribute("aria-pressed",String(platz !== null));
     $("personen").hidden = !liste.some(q=>!q.self) && !$("personen").value;
 
@@ -524,12 +570,13 @@
       online.textContent = frei ? "Beitreten" : n ? "Online · " + n + (n === 1 ? " sucht" : " suchen") :
         "Öffentlich";
     }
-    $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" : (liste.filter(q => !q.self && !q.inaktiv).length + Number(O.sichtbar)) + " online";
-    if(gruppenOnline.length){
-      const n=gruppenOnline.reduce((sum,g)=>sum+g.namen.length,0);
-      $("zahl").textContent=n+" in Gruppen";
-    }
-    $("oeffentlichInfo").hidden=!!gruppenOnline.length;
+    const onlineZahl=liste.filter(q=>!q.self&&!q.inaktiv).length+Number(O.sichtbar);
+    const imRaum=gruppenOnline.reduce((n,g)=>n+g.namen.length,0);
+    // Die Raumliste kennt keine Profil-IDs. Beide Gruppen können sich überschneiden.
+    $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" :
+      imRaum&&!onlineZahl ? imRaum+(gruppenOnline.length===1?" im Raum":" in Räumen") : onlineZahl+" online";
+    const offen=gruppenOnline.filter(g=>g.namen.length<12).length;
+    $("oeffentlichInfo").textContent=(offen?offen+(offen===1?" offener Raum":" offene Räume")+" · ":"")+"Öffentlich mit deinem Spielnamen";
     $("leute").hidden = !andere.length;
     spielerListe($("leute"),andere);
     fenster.profilListe?.();
@@ -538,7 +585,7 @@
       : $("personen").value && !andere.length ? "Keine weiteren Treffer."
       : !andere.length && !gruppenOnline.length && platz===null ? "Noch niemand da." : "";
     const wartet = anmeldungLaeuft?.profil === p && !O.sichtbar;
-    $("geh").hidden = O.sichtbar || wartet || !!gruppenOnline.length;
+    $("geh").hidden = O.sichtbar || wartet;
     $("sichtbarInfo").hidden = !O.sichtbar && !wartet;
     $("sichtbarText").textContent = wartet ? "Verbindung zur Lobby …" :
       O.sichtbar ? "Öffentlich sichtbar als " + O.spielname + "." : "";

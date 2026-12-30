@@ -1,5 +1,6 @@
 // Nur die frei sichtbare Spielfläche am ersten Tisch. Keine Bildschirmfreigabe.
 const felder=["pong","vier-gewinnt","stapel-turm","elfmeter","schlange-duell","auto-rennen"];
+export const sichtbar=s=>!!(s.tribuene&&s.mix&&felder.includes(s.mix.key));
 export function tribuene(stand,netz,istHost,ich){
   const vorschau=document.createElement("canvas");
   const bild=new Image();
@@ -22,7 +23,7 @@ export function tribuene(stand,netz,istHost,ich){
   }
   setInterval(()=>{
     const s=stand(),m=s.mix;
-    if(!m||!istHost()||!s.tribuene||!felder.includes(m.key)||document.hidden)return;
+    if(!m||!istHost()||!sichtbar(s)||document.hidden)return;
     const gaeste=s.spieler.filter(p=>p.dabei&&!m.paar.includes(p.id));
     if(!gaeste.length)return;
     const frame=document.querySelector("html>iframe:not([inert])");

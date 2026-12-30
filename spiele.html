@@ -33,10 +33,11 @@
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
 <script defer src="/js/arcade-presence.js?v=2ec77c99f5cc"></script>
 <script defer src="/js/arcade-team.js?v=11"></script>
-<script defer src="/js/arcade-hub.js?v=31346f8d41f7"></script>
+<script defer src="/js/arcade-gruppen.js?v=0e5ada5eab33"></script>
+<script defer src="/js/arcade-hub.js?v=cd7ccb1f8569"></script>
 <script defer src="/js/arcade-chat.js?v=1fa7cb75e437"></script>
 <script type="module">
-import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=0345ee6dc3ce";
+import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=99fc16a6c057";
 gruppenliste(document.getElementById("versteckGruppen"));
 </script>
 <style>
@@ -56,7 +57,10 @@ gruppenliste(document.getElementById("versteckGruppen"));
 #online h2{margin:0;font-size:22px}
 #online #treff{padding:0;font:inherit;background:none}
 #treff:after{display:none}
-#online #posten{min-height:44px;background:var(--gelb);color:#17132e;font-size:16px;font-weight:800;padding:8px 13px}
+#abend{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
+#abend>*{display:flex;align-items:center;justify-content:center;flex:1;padding:8px;white-space:nowrap;min-height:46px;border-radius:14px;background:#303d61;color:white;font-size:15px;font-weight:800}
+#abend #sofort{background:var(--gelb);color:#201729;flex:2}
+#online #posten{min-height:44px;background:transparent;color:var(--blau);font-size:16px;font-weight:800;padding:8px 13px}
 #online #posten[aria-pressed=true]{background:#313e5d;color:white}
 #sichtbarInfo,#leer,#meldung,#zurLobby{font-size:14px;line-height:1.4;color:var(--matt);margin-top:6px}
 #sichtbarInfo{gap:2px 8px}
@@ -109,11 +113,12 @@ if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || 
 <nav id="appNav" aria-label="Arcade">
   <button id="appSpiele" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 6l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-6 5-6Z M6 11h4m-2-2v4m7-1h.3m2-2h.3"/></svg>Spiele</button>
   <button id="appStadt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M3 20V8l6 2V4l7-2v10l5-2v10M6 13v2m6-8v1m0 3v1m0 3v1m6-2v2"/></svg>Stadt</button>
-  <a href="/versteck#party"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l4-13 9 9z M14 10l3-3m-6 0 1-5m5 11 5-2M5 15l4 4M20 3v2m-1-1h2"/></svg>Party</a>
   <button id="appChat" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-6 4v-4a4 4 0 0 1-3-4V7a4 4 0 0 1 4-4Z M7 9h10M7 13h6"/></svg>Chat<b id="chatAnzahl"></b></button>
   <button id="appFreunde" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20q0-6 7-6t7 6M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg>Freunde</button>
+  <button id="appProfil" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
 </nav>
 <script>
+document.getElementById("appProfil").onclick=()=>document.getElementById("ich").click();
 document.getElementById("appSpiele").onclick=()=>window.scrollTo(0,0);
 document.getElementById("appFreunde").onclick=()=>document.getElementById("freunde").click();
 document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLink").click();
@@ -158,9 +163,10 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
   <section id="online" aria-labelledby="onlineTitel">
     <div class="lobbyKopf">
       <h2 id="onlineTitel"><span id="treff"><i></i><span id="zahl" role="status">Online</span></span></h2>
-      <button id="posten" type="button">Mitspieler suchen</button>
+      <button id="posten" type="button">Spiel wählen</button>
     </div>
-    <small id="oeffentlichInfo">Öffentlich spielen · Dein Spielname ist in der Gruppe sichtbar.</small>
+    <div id="abend"><button id="sofort">⚡ Sofort spielen</button><button id="kreise">Gruppe</button><a href="/versteck#pokal">🏆 Turnier</a></div>
+    <small id="oeffentlichInfo">Öffentlich mit deinem Spielnamen</small>
     <button type="button" id="freunde" style="color:var(--blau);background:transparent;border:0;min-height:42px;font:inherit">★ Freunde</button>
     <div id="versteckGruppen" hidden></div>
     <div id="sichtbarInfo" hidden>

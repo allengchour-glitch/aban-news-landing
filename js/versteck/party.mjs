@@ -28,7 +28,7 @@ export function wertung(f,ids,von,sieg){
   }
   return true;
 }
-export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,knopf,text,reihe,fenster}){
+export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,merker=()=>[],dialog,knopf,text,reihe,fenster}){
   const katalog=window.MixCatalog||[],pool=katalog.map(m=>m.s);
   const da=()=>stand().spieler.filter(p=>p.dabei);
   const titel=k=>katalog.find(m=>m.s===k)?.n||k;
@@ -36,9 +36,9 @@ export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,kn
   const posten=m=>host()?lesen(ich(),m):netz()?.senden({party:m});
   const leiste=knopf("Party",()=>tafel());
   leiste.id="partywahl";leiste.hidden=true;document.body.append(leiste);
-  function neu(max,bonus=false,chaos=false){
+  function neu(max,bonus=false,chaos=false,pokal=false){
     if(!host()||stand().mix)return;
-    stand().fest={max,bonus,chaos,spiel:[],rang:[],phase:"platz",stimmen:[],fertig:[],wahl:[],nr:Date.now()};
+    stand().fest={max,bonus,chaos,pokal,spiel:[],rang:[],phase:"platz",stimmen:[],fertig:[],wahl:[],nr:Date.now()};
     auto='';aktuell();tafel();
   }
   function stimmen(){
@@ -104,6 +104,18 @@ export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,kn
     }else{
       if(final){
         const sieger=text("🏆 "+liste.filter(p=>p.punkte===liste[0].punkte).map(p=>p.name).join(" & "));
+        if(f.pokal&&liste.some(p=>p.id===ich())){
+          try{
+            const profil=JSON.parse(localStorage.getItem("abanProfile"))?.aktiv||"gast";
+            const key="arcadePokale1."+profil;
+            const alt=JSON.parse(localStorage.getItem(key))||[];
+            const meins=liste.find(p=>p.id===ich());
+            if(!alt.some(a=>a.id===f.nr)){
+              const erfolg={id:f.nr,um:Date.now(),punkte:meins.punkte,platz:1+liste.filter(p=>p.punkte>meins.punkte).length,max:f.max};
+              localStorage.setItem(key,JSON.stringify([erfolg,...alt].slice(0,20)));
+            }
+          }catch{}
+        }
         sieger.className="podium";teile.push(sieger);
         const regen=document.createElement("div");
         regen.className="konfetti";regen.setAttribute("aria-hidden","true");
@@ -117,14 +129,15 @@ export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,kn
       if(host()){
         const {feld,kopie,senden}=verbinden();
         feld.hidden=true;
-        const b=knopf(final?"Revanche":"Abstimmen",()=>final?neu(f.max,f.bonus,f.chaos):stimmen(),true);
+        const b=knopf(final?"Revanche":"Abstimmen",()=>final?neu(f.max,f.bonus,f.chaos,f.pokal):stimmen(),true);
         b.disabled=da().length<2;
         teile.push(b,feld,senden?reihe(kopie,senden):kopie);
         if(!final)teile.push(knopf("Überraschungsregeln · "+(f.chaos?"An":"Aus"),()=>{f.chaos=!f.chaos;tafel()}));
         if(!final)teile.push(knopf("Goldfinale · "+(f.bonus?"An":"Aus"),()=>{f.bonus=!f.bonus;tafel()}));
-        if(!final)teile.push(reihe(...[3,5,10].map(n=>knopf(n+" Runden",()=>neu(n,f.bonus,f.chaos),f.max===n))));
+        if(!final)teile.push(reihe(...[3,5,10].map(n=>knopf(n+" Runden",()=>neu(n,f.bonus,f.chaos,f.pokal),f.max===n))));
       }else teile.push(text("Die Spielleitung startet die nächste Abstimmung."));
     }
+    if(!wahl)teile.push(...merker());
     const reaktionen=["👏","😂","🔥","❤️"];
     teile.push(reihe(...reaktionen.map((e,i)=>knopf(e,()=>posten({nr:f.nr,emote:i+1})))));
     teile.push(text("Sieg +3 · Remis +1 · "+da().length+" online"));
@@ -138,7 +151,7 @@ export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,kn
     }
     teile.push(knopf("Stadt erkunden",()=>dialog.close()));
     if(host())teile.push(knopf("Freies Spiel",()=>{delete s.fest;dialog.close();zeigen()}));
-    fenster(final?"Siegerehrung":wahl?"Runde "+(f.spiel.length+1)+" von "+f.max:"Party · "+f.max+" Runden",...teile);
+    fenster(final?"Siegerehrung":wahl?"Runde "+(f.spiel.length+1)+" von "+f.max:(f.pokal?"🏆 Turnier · ":"Party · ")+f.max+" Runden",...teile);
     auto=f.nr;zuletzt=signatur(f);
   }
   const signatur=f=>JSON.stringify([f.nr,f.bonus,f.chaos,f.stimmen,f.rang,da().map(p=>p.id)]);
