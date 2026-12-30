@@ -113,7 +113,10 @@ kit_filter=()
 if [[ -z ${DOWNLOAD_SALT:-} ]]; then
   kit_filter=(--exclude='./downloads/kits')
 fi
-arcade_filter=$(python3 -B tools/arcade_archiv.py --ausnahmen) || exit 1
+arcade_filter=
+if [[ -e spiele.html || -d minispiele ]]; then
+  arcade_filter=$(python3 -B tools/arcade_archiv.py --ausnahmen) || exit 1
+fi
 tar -cf - \
   --exclude-from=<(printf '%s\n' "$arcade_filter") \
   "${kit_filter[@]}" \
