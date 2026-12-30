@@ -1,10 +1,10 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-30T00:37:52Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-30T00:41:06Z
 
-Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1347 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
+Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1357 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
 - Medien geprüft: **5094** in 1342 Produkten
 - Treffer (≥ 4 Wörter): **195** in 165 Produkten
-- nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 1
+- nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
 
 ## Treffer
@@ -177,7 +177,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Dickes Korallen-Fleece Badetuch `15453792436609` | [69926765724033](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/42b48f14-7470-4f15-ad28-5a75b765be12_fine.jpg) | 5 | Comfortable and soft Enlarged Thickened | offen |
 | Kinder-Badetuch mit Cartoon-Druck `15453792895361` | [69926766248321](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ecef8483-3251-4e8d-935e-73a510cf11a6_fine.jpg) | 5 | caring for newborn skin acterial | offen |
 | TPE-Falt-Yogamatte, verstärkt und rutschfest `15453762978177` | [77431087202695](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/528b170d-092d-47b3-8099-2b6a5ccd8826_trans_a9a4f97f-6a9d-494a-b348-ee9500bc4469.jpg) | 5 | Foldable yoga mat available complete | offen |
-| Kratzposten für Katzen `15453785391489` | [77431172235655](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6c328a8e-4893-48df-8d5d-6eda77f79ee1_fine.jpg) | 5 | Coconut Tree Two Coconut Fruits | offen |
+| Kratzbaum für Katzen mit Palmwedeln und Spielbal `15453785391489` | [77431172235655](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6c328a8e-4893-48df-8d5d-6eda77f79ee1_fine.jpg) | 5 | Coconut Tree Two Coconut Fruits | offen |
 | Mehrzweck-Hundeleine mit Frosch Schnalle `15453790142849` | [77431200383367](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/35e1164a-a08f-4ce2-b4b4-78d80f17b055_fine_4140b468-fef4-4c83-8760-70c72a0696a8.jpg) | 5 | Lake Blue Small frog clasp | offen |
 | Magnetisches Schranklicht mit Bewegungssensor `16603589149063` | [77436047032711](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/197284af-6838-4d94-bde9-54e466ab19da_fine.jpg) | 5 | Magnetic Human Body Sensor Light | offen |
 | Griffverdickungen für Besteck und Stifte, 6 oder `16816961323399` | [78711036051847](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b3274936-9ee1-4338-9a29-f5ec40af86ef_fine.jpg) | 5 | WORKS WITH MOST EVERY OBJECTS | offen |
