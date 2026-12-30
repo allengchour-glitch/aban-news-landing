@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 549,
-  "updatedAt": "2026-12-29T18:09:40Z",
+  "revision": 550,
+  "updatedAt": "2026-12-30T07:20:45Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -106132,6 +106132,403 @@
     },
     "logCommit": "ad4e9ab7aa77324e1b8e0fc8fa85b1ce2a5bdfc5",
     "notesCommit": "ef58620ba522ec671feeebfb516a9b36cbb5d7e6",
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum550": {
+    "run": "R550",
+    "at": "2026-12-30T07:20:45Z",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "name": "LuxeStyle",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": "POSTFACH Version 3 vom 26.12. 18.03.36Z. 348 direkte Dateien vor eigener Ablage. Stundenprüfung und 08/14/19 Uhr aktiv, unverändert.",
+    "handoffs": [
+      {
+        "file": "CHATGPT_2026-12-30_0816_an-alle_busy-board-vier-fr-felder-und-altbeitraege-r550.md",
+        "id": "11m6CszU1YrTyvdXhBAK9UMfze2bE_LiX",
+        "sha256": "be9842ab05abdde31806a8539f8df96926762d377b43b96f559f65504f0219d2",
+        "verified": true
+      },
+      {
+        "file": "CHATGPT_2026-12-30_0819_an-alle_cascade-schnittmarken-fr-de-r550.zip",
+        "id": "12UeCTbtziFKbNTDreVNXeIjCljoqfkue",
+        "sha256": "22d32c360129ff2b4917a1ba7de8362065ccc396f1ecb03bdfd7b83471e43f5e",
+        "verified": true
+      }
+    ],
+    "acceptanceUnknown": true,
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "Kein anonymer Trefferbeleg im Postfach. Lücken unbekannt. Keine eigene Bestellabfrage. Nicht erneut zustellen. Muse mobile Gegenprobe, ChatGPT anonyme Belege."
+    },
+    "KAUFZIEL_20261226": {
+      "status": "ERREICHT",
+      "stop": true,
+      "source": "addendum546",
+      "queried": false
+    },
+    "LX1059": "Keine neue Versandbestätigung im Ordner. Getrennt bei Claude, keine eigene Mailabfrage.",
+    "UID": "Kein neuer BFS-Beleg im Ordner. Claude.",
+    "dailyRead": {
+      "date": "2026-12-30",
+      "attempted": [
+        "WoopSocial 23.–29.12. UTC",
+        "Merchant 16.–29.12.",
+        "GSC CH",
+        "Google und Meta 23.–29.12.",
+        "TikTok Ads",
+        "Klaviyo",
+        "DNS",
+        "SEO-30",
+        "FOTOTASSE-CH",
+        "Bio Seite 1",
+        "IG 488925923"
+      ],
+      "noRepeat": "Heute keine weiteren Kennzahlen oder umfangreichen Verkaufsabfragen ohne neuen Befund.",
+      "CJ_EU": "Skript cj_eu_ch_probe.py geprüft, lokaler Zugang fehlt. Bei Claude höchstens eine Variante, keine zweite Anfrage. Lager, Fracht, Route und Marge unbekannt."
+    },
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "from": "2026-12-30T08:00:00+01:00",
+      "through": "2027-01-06T23:59:59+01:00",
+      "connected": [
+        {
+          "id": "210009373085270016",
+          "externalAccountId": "1049840534888592",
+          "projectId": "210007068004843520",
+          "platform": "FACEBOOK",
+          "username": "LuxeStyle CH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008673651523584",
+          "externalAccountId": "29462330360075408",
+          "projectId": "210007068004843520",
+          "platform": "INSTAGRAM",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009039914926080",
+          "externalAccountId": "1111333782956748766",
+          "projectId": "210007068004843520",
+          "platform": "PINTEREST",
+          "username": "luxestyleCH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009771783225344",
+          "externalAccountId": "29590745807218689",
+          "projectId": "210007068004843520",
+          "platform": "THREADS",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008200345288704",
+          "externalAccountId": "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon",
+          "projectId": "210007068004843520",
+          "platform": "TIKTOK",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        }
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt. madeForKids=false für vier Altentwürfe separat.",
+      "woop": [
+        {
+          "postId": "210388415013715968",
+          "socialAccountPostId": "210388415038881792",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "deliveryStatus": "PUBLISHED",
+          "platform": "THREADS",
+          "externalPostId": "18119951788841822",
+          "externalPostUrl": "https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh",
+          "deliveryCompletedAt": "2026-12-28T10:00:53Z",
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          }
+        },
+        {
+          "postId": "210388515735732224",
+          "socialAccountPostId": "210388515756703744",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "platform": "THREADS",
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-30T10:00:00Z"
+          }
+        },
+        {
+          "postId": "210388467115360256",
+          "socialAccountPostId": "210388467136331776",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "platform": "THREADS",
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-29T10:00:00Z"
+          }
+        },
+        {
+          "postId": "210388365420265472",
+          "socialAccountPostId": "210388365453819904",
+          "socialAccountId": "210009771783225344",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "deliveryStatus": "NOT_STARTED",
+          "platform": "THREADS",
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-27T10:00:00Z"
+          }
+        }
+      ],
+      "status": "Alle Tage offen für alle fünf bestätigten Kanäle. 1 frühere Zustellung und 3 Threads-Kanalentwürfe, keine aktuellen Termine. Keine doppelte Projekt-ID je Post. Kein Nachweis einer freien Lücke im Altbestand.",
+      "legacy": "Metricool 6227837 verlangt Anmeldung. 84 interne Slots 30.12.–05.01., 94 IDs, 29 Abweichungen zum letzten TSV-Eintrag. 06.01. unbelegt, rollend. 05.01. 18.15 nun 492547104 und 492547113, Produkt 16810407887239 intern geklärt. Alle externen Termine unbestätigt.",
+      "risks": [
+        "08.05 TT 479559847 UUID -1504128290336913792 → 488841412. Keine Übertragung der UUID oder Pegel. Flammen-Diffuser 15452603154817, 55898203914625 DE/FR CHF 21.90, rueckhol-0907. CDN SHA-256 5f4703b96f603c58e044795391795c0a0b99b9c4d80fff381f79ea46aaebf8d3, Ton, luxe-epic-elegant.wav laut Verlauf.",
+        "12.15 IG/FB 486555540/486555543 → 488842613/488842627. Bild weicht ab, rueckhol-0907. SHA-256 78b6a330ff9e37eb8e044b4c3e5d494ee3628db84ef334abec2be6777f114c1c, Ton, luxe-epic-hybrid.wav laut Verlauf.",
+        "13.05 TT 488870471 mit 15450830733697 Grau/S 55889705402753 CHF 20.90, dunkles Schlussbild. SHA-256 2e079119373425e2f7ef9a03f26cf27ba62af3186ed9985f1adfcb0909f81a14, Ton, luxe-adventure-uplift.wav laut Verlauf. Historisch What's Your Vibe 48/0, neue UUID unbekannt. Alte 479560370 / 2496159111868925889 anderes Motiv.",
+        "20.05 TT 486555306, Smart Egg 15450835648897. Historisch Presentation 56/0 gemäss social/_tt_trend_verlauf.txt Z.41, keine aktuelle UUID. Beide TikToks rueckhol-0907."
+      ],
+      "register": "Unbekannt, keine Initialisierung. Kristallfassung lokal nicht vorhanden. Sperren unverändert. Keine Wiederholung."
+    },
+    "bio": {
+      "collection": "756379189639",
+      "result": "36 DE/FR-IDs und Pfade gleich. 33 gleiche Titel. Vorhandene Übersetzungen geschützt.",
+      "instagram": "Archiv 485865554 → 488840231 → 488925923, https://www.instagram.com/reel/Dhh8puvBfjD/ . FB 485865558 → 488840245 → 488925938. Sichtbarkeit und Profilverweis unbekannt. CDN abc4b5c6fab40ab45ea5a18ebc82868c4248b053f7160923b64cb168a3cc0023. Ab CHF 18.90 passt zur schlichten Tasche, Medienname bezeichnet Regenbogen-Tasche CHF 20.90. rueckhol-0907.",
+      "busyBoard": {
+        "product": "15450837451137",
+        "variants": [
+          "55889797841281",
+          "55889797808513",
+          "55889798529409",
+          "55889798463873"
+        ],
+        "changes": [
+          [
+            "gid://shopify/ProductOptionValue/60381135569287",
+            "Rosa, mehrere Seiten",
+            "Rose, plusieurs pages"
+          ],
+          [
+            "gid://shopify/ProductOption/19842689237383",
+            "Set",
+            "Version"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/60381133078919",
+            "Ohne Drehspielzeug",
+            "Sans jouet à faire tourner"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/60381133111687",
+            "Mit Drehspielzeug",
+            "Avec jouet à faire tourner"
+          ]
+        ],
+        "result": "8 Direktaufrufe mit Foto, CHF-Preis, Auswahl und Formular bestätigt. Offline 17 ohne, 12 mit Drehspielzeug, 29 eindeutig, 17 Motivübersetzungen und Modèle erhalten. Frühere TSV enthält diese vier IDs nicht.",
+        "next": "Neue Feldstruktur. Entscheidung zu Frage 1 im ersten Beleg. Claude prüft nur vier FR-Namen und aktuelle Digests, Muse wechselt bei gleichem Preis, ChatGPT kontrolliert unabhängige Rücklesung."
+      },
+      "bottle": "15450849902977. Vorlage 1/35. Hell im Schlussbild 69887417057665, Orange 55889912037761 sowie True qualities 55889912070529 zeigen dasselbe Foto 69887416893825. Beide CHF 15.90 DE/FR. Claude braucht Lieferantennachweis für 802BY."
+    },
+    "F03": {
+      "source": "MUSE_2026-12-29_2109_fehlerjagd-ergebnis.md",
+      "id": "1daCEerpRuYgd9GiNEpvouWziyp2wcd6T",
+      "product": "15493920227713",
+      "variant": "56080815784321",
+      "status": "DE/FR je CHF 18.90. Spielhund auf 5 Bildern, Lampenbezug und deutsche FR-Seite bestätigt, Masse auf Bild 5 an der Verpackung. DE/FR-Entwurf zur Gegenprüfung bei Claude. Keine Freigabe."
+    },
+    "SEO-KAUFWEG": "SEO-30 1002368401793. Zwei Produkte und eine Armbandkollektion. Shopify summary und FR summary_html sowie öffentlich DE/FR Meta, OG, Twitter und JSON-LD nennen weiter Ladegerät. R541 bei Claude. Keine Wiederholung.",
+    "MERCHANT-CH": {
+      "shop": "5797470070",
+      "url": "https://luxestyle.ch/products/business-armbanduhr-mechanisch-wasserdicht-30-666240",
+      "product": "16789755593095",
+      "result": "Kostenloses Angebot DE 68513061208455 Gold-Weiss für CH genehmigt. Shopify, Preis CHF 26.90, Bild und Formular DE/FR stimmen. Bicolor 68513061241223 separat DE/FR geprüft.",
+      "organisch": "16.–29.12. nur 27.–29.12. drei Uhr-IDs mit 0 Klicks und 1757 Impressionen, CTR 0 %. 68513061241223 625, 68513061273991 585, 68513061306759 547. Kein Länderfilter, CH und Vorwoche unbekannt. GSC keine Property ausgewählt. Offene Fragen R516/R547 nicht wiederholen."
+    },
+    "FOTOTASSE-CH": "15427282633089. 325 ml 55792263233921 Printful 1320 CHF 22.90, 444 ml 55792263266689 Printful 4830 CHF 25.90. Prüfdateien verifiziert. Prüfer ABWEICHUNG Editorversion t/37 plus CDN. Offline 4/4 DE/FR mit CDN und 4/4 mit beiden in Seitenreihenfolge, ein aktiver Editor 6.4.0-tasse.1-lx1, Falschauswahl gesperrt. Kein Kauf oder echter Upload. Fracht, Druck, Steuern, CHF-Kaufmessung und CHF-21-Grenze unbestätigt. Kein Start.",
+    "ADS-KAUFWEG": {
+      "google": "7198263241 vom 23.–29.12. CHF 20.77, 3730 Impressionen, 57 Klicks. Alle fünf Kampagnen pausiert. Bessere Produkte 1712 bis 04.01. CHF 5/Tag. Pyjama-Test 24403263741 CHF 58 Gesamtbudget beendet. Ziel 7840141331 ENABLED WEBPAGE PURCHASE primär, am 29.12. keine Ergebniszeile. Kaufmessung unbekannt.",
+      "meta": "act_1009159934884793 23.–29.12. CHF 39.03, 3884 Impressionen, 43 Linkklicks und 8 Zielseitenaufrufe. Drei Kampagnen pausiert. Kein ausgewiesener Kauf. Keine Zuordnung.",
+      "tiktok": "7691398659300179974 nicht verbunden."
+    },
+    "Klaviyo": "Beide Verbindungen UNAUTHORIZED vor Metriksuche. Placed Order, Flows, Capture und Sync unbekannt. Keine USD/CHF-Summe.",
+    "DNS": "Vier erwartete öffentliche Klaviyo-Einträge bestätigt. Keine Änderung.",
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-30",
+      "window": "23.–29.12. UTC. Nur gemeldete Tage, keine Auffüllung.",
+      "metrics": {
+        "FACEBOOK": {
+          "followers": {
+            "latest": 70,
+            "change": 0,
+            "daysDec": "23,24,25,26,27,28"
+          },
+          "views": {
+            "total": 3901,
+            "daysDec": "23,24,25"
+          },
+          "engagements": {
+            "total": 48,
+            "daysDec": "23,24,25"
+          }
+        },
+        "INSTAGRAM": {
+          "followers": {
+            "latest": 172,
+            "change": 2,
+            "daysDec": "26,28"
+          },
+          "views": {
+            "total": 6766,
+            "daysDec": "23,24,25,26"
+          },
+          "engagements": {
+            "total": 30,
+            "daysDec": "23,24,25,26"
+          },
+          "likes": {
+            "total": 18,
+            "daysDec": "23,24,25,26"
+          },
+          "comments": {
+            "total": 0,
+            "daysDec": "23,24,25,26"
+          },
+          "shares": {
+            "total": 4,
+            "daysDec": "23,24,25,26"
+          },
+          "saves": {
+            "total": 7,
+            "daysDec": "23,24,25,26"
+          }
+        },
+        "PINTEREST": {
+          "followers": {
+            "latest": 4,
+            "change": 0,
+            "daysDec": "26,28"
+          },
+          "impressions": {
+            "total": 673,
+            "daysDec": "23,24"
+          },
+          "views": {
+            "total": 8,
+            "daysDec": "23,24"
+          },
+          "engagements": {
+            "total": 14,
+            "daysDec": "23,24"
+          },
+          "saves": {
+            "total": 0,
+            "daysDec": "23,24"
+          },
+          "clicks": {
+            "total": 14,
+            "daysDec": "23,24"
+          }
+        },
+        "THREADS": {
+          "followers": {
+            "latest": 4,
+            "change": -1,
+            "daysDec": "25,26,27,28,29"
+          },
+          "likes": {
+            "total": 1,
+            "daysDec": "23,24,25,26,27"
+          },
+          "comments": {
+            "total": 0,
+            "daysDec": "23,24,25,26,27"
+          },
+          "shares": {
+            "total": 0,
+            "daysDec": "23,24,25,26,27"
+          },
+          "clicks": {
+            "total": 0,
+            "daysDec": "23,24,25,26,27"
+          }
+        },
+        "TIKTOK": {
+          "followers": {
+            "latest": 568,
+            "change": 0,
+            "daysDec": "23,24"
+          },
+          "views": {
+            "total": 1296,
+            "daysDec": "23,24"
+          },
+          "likes": {
+            "total": 1,
+            "daysDec": "23,24"
+          },
+          "comments": {
+            "total": 0,
+            "daysDec": "23,24"
+          },
+          "shares": {
+            "total": 0,
+            "daysDec": "23,24"
+          }
+        }
+      },
+      "post": "Threads Wecker, 10 Views, je 0 Likes, Kommentare und Teilungen, Impressionen unbekannt. Pinterest 14 Klicks/673 Impressionen = 20,80 Klicks und 0 Speicherungen je 1000 nur am 23./24.12. auf Kontoebene. Kein belastbarer Motivvergleich.",
+      "format": "Instagram Reel",
+      "subject": "Cascade Modell 1",
+      "baseline": "R516 Wanduhr 112 Aufrufe Ø 3,165 s und Rosen 23 Ø 2,039 s. Aktuelle Sehdauer offen.",
+      "onlyChange": "Erste Einblendung «Was hält den Tropfen?»",
+      "review": "Erster Tagesabruf ab bestätigter Publikation + 72 h. Keine Verkaufsableitung."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "referenceSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "priceCHF": "26.90",
+      "status": "ACTIVE, 16 Tags, keine Sperre, untracked CONTINUE. Auswahl, Foto und Formular DE/FR bestätigt. 4 Bilder und historisches Video 69697518698881 vom 02.11. unverändert. Privater Eingang leer.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur.",
+      "board": "1111333714239531707 Schmuck & Accessoires",
+      "cut": "R550 FCPXML dbad72677befc0238dd046f136795dfeda19ca1b725cd900d0232b136c96b684. Vier Markierungen mit DE/FR, darunter nur 8 Metadatenänderungen. Zeitachse unverändert, 540 Bilder und 864000 Samples je Kanal. 12 interne UTM-Ziele in Briefing und TSV gegengeprüft. Import, Profilziel und YouTube-Zielgruppe offen.",
+      "next": "Muse Originale A/B/C 11/8/7 s und Rechte. Claude Film-, Ton- und Ausschnittprüfung. Dann Inhaber. Keine MP4."
+    },
+    "logCommit": "5533365561449823c5e5f85377a903795c88a518",
+    "notesCommit": "66a8f6c3359865419f722c24966418f28314b2bd",
     "shopChanges": false,
     "adsChanges": false,
     "socialChanges": false,
