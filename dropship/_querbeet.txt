@@ -428,3 +428,5 @@ gid://shopify/Product/16802880422279	2026-12-28	Smartwatches & Wearables
 gid://shopify/Product/16820393673095	2026-12-28	Haustierwelt
 gid://shopify/Product/16825954763143	2026-12-28	Kinder & Baby
 gid://shopify/Product/16827405042055	2026-12-28	Sport, Fitness & Outdoor
+gid://shopify/Product/15448826577281	2026-12-30	Parfum & Düfte
+gid://shopify/Product/16826259865991	2026-12-30	Haustierwelt

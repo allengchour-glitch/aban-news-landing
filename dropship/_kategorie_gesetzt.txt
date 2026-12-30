@@ -68762,3 +68762,6 @@ flauschige-autositzauflage-im-dreier-set-609400	vp-1	Auto-Zubehör	2026-12-29T20
 kurze-steppjacke-mit-kragen-und-reissverschlus-621900	aa-1	Damenmode	2026-12-29T20:17Z
 brosche-mit-blattform-und-zirkonia-cd6fd9	aa-6	Schmuck	2026-12-29T20:17Z
 spaghettikleid-mit-pailletten-und-stickerei-627700	aa-1	Damenmode	2026-12-29T21:06Z
+damen-daunenjacke-mit-kapuze-und-taschen-603600	aa-1	Damenmode	2026-12-30T00:16Z
+kurzer-damenparka-mit-kunstpelzkragen-615800	aa-1	Damenmode	2026-12-30T00:16Z
+gepolsterter-mantel-mit-grossem-kragen-und-gur-623400	aa-1	Damenmode	2026-12-30T00:16Z
