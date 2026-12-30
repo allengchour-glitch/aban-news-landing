@@ -2235,5 +2235,127 @@
     "Khaki": "Cognac"
    }
   ]
+ },
+ "16862516183431": {
+  "auswahl": [
+   [
+    "Armband",
+    "Zifferblatt"
+   ],
+   {
+    "Full gold noodles": [
+     "Gold",
+     "Gold"
+    ],
+    "Full gold black face": [
+     "Gold",
+     "Schwarz"
+    ],
+    "All golden white noodles": [
+     "Gold",
+     "Weiss"
+    ],
+    "Between gold and gold noodles": [
+     "Silber-Gold",
+     "Gold"
+    ],
+    "Between gold and black": [
+     "Silber-Gold",
+     "Schwarz"
+    ],
+    "Between gold and platinum": [
+     "Silber-Gold",
+     "Weiss"
+    ],
+    "Brown leather golden noodles": [
+     "Braun, Lederoptik",
+     "Gold"
+    ],
+    "Brown skin and black surface": [
+     "Braun, Lederoptik",
+     "Schwarz"
+    ],
+    "Brown skin white noodles": [
+     "Braun, Lederoptik",
+     "Weiss"
+    ]
+   }
+  ],
+  "grund": "Drachenuhr: drei Bänder, drei Zifferblätter, Namen nach den CJ-Bildern (30.12.2026)"
+ },
+ "16862675763591": {
+  "auswahl": [
+   "Farbe",
+   {
+    "Golden": "Gold",
+    "Brown": "Roségold-Braun",
+    "Black": "Schwarz",
+    "Blue": "Silber-Blau",
+    "Silver": "Silber-Schwarz"
+   }
+  ],
+  "grund": "Farben nach den CJ-Bildern (30.12.2026)"
+ },
+ "16853758476679": {
+  "auswahl": [
+   "Farbe",
+   {
+    "Same Style Pink-180x65cm": "Rosa",
+    "Khaki-180x65cm": "Apricot-Petrol",
+    "Chestnut Gray-180x65cm": "Taupe-Orange",
+    "Black-180x65cm": "Marineblau-Ocker",
+    "Gray-180x65cm": "Grau-Pink",
+    "Light Blue-180x65cm": "Petrol-Orange"
+   }
+  ],
+  "grund": "Schmetterlingsschal, Namen nach den CJ-Bildern (30.12.2026)"
+ },
+ "16853757198727": {
+  "auswahl": [
+   "Motiv",
+   {
+    "1 Style-150X80cm": "Weisse Schmetterlinge auf Grau",
+    "2 Style-150X80cm": "Weisse Federn auf Grau",
+    "3 Style-150X80cm": "Katze Schwarz-Grau",
+    "4 Style-150X80cm": "Goldene Welle auf Schwarz",
+    "5 Style-150X80cm": "Katze mit Mütze auf Rot",
+    "6 Style-150X80cm": "Fuchs im Herbstlaub",
+    "7 Style-150X80cm": "Pusteblumen auf Dunkelgrau",
+    "8 Style-150X80cm": "Pusteblume auf Violett",
+    "9 Style-150X80cm": "Hirsch in Gold auf Schwarz",
+    "10 Style-150X80cm": "Feder mit Vögeln auf Weiss",
+    "11 Style-150X80cm": "Wolf auf Weiss",
+    "12 Style-150X80cm": "Pferd in Gold auf Schwarz",
+    "13 Style-150X80cm": "Einfarbig Bordeaux",
+    "14 Style-150X80cm": "Engelsflügel auf Schwarz",
+    "15 Style-150X80cm": "Pusteblumen Schwarz-Weiss",
+    "16 Style-150X80cm": "Katzen im Mond",
+    "17 Style-150X80cm": "Hund mit Geschenk auf Rot",
+    "18 Style-150X80cm": "Anker auf Schwarz",
+    "19 Style-150X80cm": "Katze mit Schmetterling",
+    "20 Style-150X80cm": "Goldene Schmetterlinge",
+    "21 Style-150X80cm": "Schneeeule auf Grau",
+    "22 Style-150X80cm": "Pusteblumen auf Rosa",
+    "23 Style-150X80cm": "Spruch «Everything is Fine»",
+    "24 Style-150X80cm": "Blaue Feder auf Hellgrau",
+    "25 Style-150X80cm": "Igel mit Pusteblume",
+    "26 Style-150X80cm": "Zwei Eulen auf Beige",
+    "27 Style-150X80cm": "Wichtel im Schnee",
+    "28 Style-150X80cm": "Katze als Umriss",
+    "29 Style-150X80cm": "Weisse Feder auf Rosa",
+    "30 Style-150X80cm": "Katze mit Pfotenspuren",
+    "31 Style-150X80cm": "Bunte Katze auf Schwarz",
+    "32 Style-150X80cm": "Tier als Umriss auf Schwarz",
+    "33 Style-150X80cm": "Bunte Pusteblume auf Schwarz",
+    "34 Style-150X80cm": "Zwei Pusteblumen auf Anthrazit",
+    "35 Style-150X80cm": "Fliegende Samen auf Grau",
+    "36 Style-150X80cm": "Schmetterlinge in Pink",
+    "37 Style-150X80cm": "Schmetterlinge Schwarz-Weiss",
+    "38 Style-150X80cm": "Heulender Wolf",
+    "39 Style-150X80cm": "Pfauenfeder auf Dunkelgrau",
+    "40 Style-150X80cm": "Kleine Pusteblumen auf Schwarz"
+   }
+  ],
+  "grund": "Klammerschal: 40 Drucke, die Zeile 3h5YZFA ist keine Ausführung (30.12.2026)"
  }
 }

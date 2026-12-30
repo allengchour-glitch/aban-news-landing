@@ -4289,3 +4289,6 @@ gid://shopify/Product/15447561765249	ok	Multifunktionales 3-in-1 Wireless Ladege
 gid://shopify/Product/15448877203841	ok	Smartwatch mit Herzfrequenzmessung · Damen, Armband-Design
 gid://shopify/Product/15449129615745	ok	S80 HD Outdoor-Sportkamera mit Bildstabilisator
 gid://shopify/Product/15454193746305	ok	Haartrockner mit mehreren Funktionen
+gid://shopify/Product/15493852791169	ok	Warmluftbürste 5-in-1 mit Föhn- und Lockenaufsatz
+gid://shopify/Product/15499244339585	ok	Handy-Ladestation mit ausklappbaren Flügeln, 15 W
+gid://shopify/Product/15500279021953	ok	Universal-Ladestation

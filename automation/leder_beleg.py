@@ -55,6 +55,21 @@ def lies(datei):
         if "title" in p and p.get("status", "ACTIVE") == "ACTIVE": yield p
 
 
+JE = 10   # so viele Antworten, dann ins Ledger
+
+
+def urteilen(f, zeilen):
+    """[(gid, CJ-Text oder None)] → Urteil je Zeile ins offene Ledger, sofort auf die Platte. → True bei Fehler."""
+    if not zeilen: return False
+    ein = "\n".join(json.dumps({"id": a, "text": t}, ensure_ascii=False) for a, t in zeilen if t)
+    r = subprocess.run([NODE, os.path.join(HIER, "lib/leder.mjs"), "--klassen"], input=ein, capture_output=True, text=True, timeout=60)
+    if r.returncode: print(r.stderr[:300]); return True
+    U = {json.loads(x)["id"]: json.loads(x) for x in r.stdout.splitlines()}; jetzt = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
+    for a, t in zeilen:
+        u = U.get(a); f.write(f"{a.split('/')[-1]}\t{(u['art'] or 'nichts') if u else 'ohne-antwort'}\t{u['wort'] if u else ''}\t{jetzt}\n")
+    f.flush(); return False
+
+
 def sammeln(datei, hoechstens=None):
     from kaufwille_zeile import gql
     from cj_stecker_pruefen import cj, cj_url
@@ -65,22 +80,23 @@ def sammeln(datei, hoechstens=None):
         for i in range(0, len(offen), 50):
             ns = gql("query($i:[ID!]!){nodes(ids:$i){... on Product{id variants(first:1){nodes{sku}}}}}", {"i": offen[i:i + 50]})["nodes"]; zeilen = []
             for n in ns:
+                if len(zeilen) >= JE:                    # 30.12.2026: erst nach 50 Abfragen geschrieben = rund 10 Minuten; jeder Container-Neustart davor verwarf alles (78 Abfragen umsonst)
+                    if urteilen(f, zeilen): return 2
+                    zeilen = []
                 sku = ((n or {}).get("variants") or {}).get("nodes") or [{}]; sku = sku[0].get("sku") or ""
-                if not n or not re.match(r"(?i)cj", sku): 
+                if not n or not re.match(r"(?i)cj", sku):
                     if n: zeilen.append((n["id"], None))
                     continue
-                d = (cj(cj_url(sku)) or {}).get("data") or {}; time.sleep(1.8)
-                if not d: fehl += 1
-                else: fehl = 0
-                if fehl >= 25: print("ABBRUCH: 25 Antworten in Folge leer (Punkte aufgebraucht?)"); return 3
-                zeilen.append((n["id"], " ".join(str(x) for x in (d.get("productNameEn"), d.get("productName"), text(d.get("description"))) if x) if d else None))
-            ein = "\n".join(json.dumps({"id": a, "text": t}, ensure_ascii=False) for a, t in zeilen if t)
-            r = subprocess.run([NODE, os.path.join(HIER, "lib/leder.mjs"), "--klassen"], input=ein, capture_output=True, text=True, timeout=60)
-            if r.returncode: print(r.stderr[:300]); return 2
-            U = {json.loads(x)["id"]: json.loads(x) for x in r.stdout.splitlines()}; jetzt = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
-            for a, t in zeilen:
-                u = U.get(a); f.write(f"{a.split('/')[-1]}\t{(u['art'] or 'nichts') if u else 'ohne-antwort'}\t{u['wort'] if u else ''}\t{jetzt}\n")
-            f.flush(); print(f"{min(i + 50, len(offen))}/{len(offen)}", flush=True)
+                try: d = (cj(cj_url(sku)) or {}).get("data") or {}
+                except SystemExit: urteilen(f, zeilen); raise          # Tagesbudget leer: das Gelesene behalten
+                time.sleep(1.8)
+                if not d:                                               # keine Antwort ist kein Urteil: nichts merken, morgen wieder fragen
+                    fehl += 1
+                    if fehl >= 25: urteilen(f, zeilen); print("ABBRUCH: 25 Antworten in Folge leer (Punkte aufgebraucht?)"); return 3
+                    continue
+                fehl = 0; zeilen.append((n["id"], " ".join(str(x) for x in (d.get("productNameEn"), d.get("productName"), text(d.get("description"))) if x)))
+            if urteilen(f, zeilen): return 2
+            print(f"{min(i + 50, len(offen))}/{len(offen)}", flush=True)
     return 0
 
 

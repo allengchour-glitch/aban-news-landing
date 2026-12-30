@@ -7,6 +7,18 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 🧣 ChatGPT liefert wieder (Paket 78) · Babytragen ohne das Wort «Baby» schlüpften durch · fünf Neuimporte
+
+Verbesserungsrunde 16:25 UTC (Sparmodus). Bestellungen: nur #1072 offen, wartet bei CJ auf den Versand. Mails: nichts zu tun.
+
+- **Lieferung 6 = Paket 78 (59 Artikel)** seit 14:29 UTC in PR #3685. Abgenommen: 38 Texte geschrieben, 10 Zeilen ausgelassen (am 29.12. schon von Hand geschrieben, dort war die Handfassung genauer: «Werkzeugtasche für Friseure» statt «Umhängetasche»), 3 sind Entwürfe, 6 bleiben, 2 gemeldet.
+- **Vor dem Schreiben eigene Handtexte abziehen:** Ein Paket wird Tage vor der Lieferung gebaut. Was inzwischen von Hand geschrieben ist, steht in `dropship/texte-von-hand/*.jsonl`; überschneidende Zeilen vor `--schreiben` aus `2812-codexK.jsonl` und den Massnahmen nehmen.
+- **Entscheide:** Seidentuch mit Alice-Motiv (16851033555335) bleibt: Romanfigur ist gemeinfrei, eigene Zeichnung des Herstellers, laut CJ echte Seide. «Schal mit Blumenmuster» zeigte Schmetterlinge. Poncho mit 31 Farben: «DP3 07 Jeansblau» heisst jetzt «Uni Jeansblau», jede Farbe nach dem Bild. Stranddecke: Motive nach dem Bild statt «1Stil». Schmetterlingsflügel gehören zu Fasnacht (Tags `kostueme`, `kostuem-accessoire`). Zwei gemeldete Schals ohne Auswahl haben jetzt eine: 40 Motive und 6 Farben, nach den Bildern benannt.
+- **Klasse:** Zwei Babytragen standen noch im Verkauf, weil die Regel das Wort «Baby» neben «Tragetuch» verlangte («Tragetuch mit Ringverschluss») und «Tragetasche» als Windeltasche galt («Baby-Tragetasche mit Sitz»). `data/baby_sicherheit_regel.json` sperrt jetzt jedes Tragetuch ausser für Tiere, Importe und Bestand (Test 85/85, beide Artikel nahm der Tageswächter selbst heraus).
+- **Fünf neue Artikel seit 12:20 UTC gelesen und berichtigt** (`texte-von-hand/3012-neu5.jsonl`): «Lederschmuckdose» = Schreibtisch-Ablage aus Rindsleder (Kategorie stand auf Schmuck), «Hartes Etui» = Tasche für die Spielkonsole Nex Playground (Farbe «grau» stand im Text, geliefert wird Türkis), Drachenuhr und Digitaluhr haben jetzt ihre Auswahl (9 und 5 Ausführungen). Dazu «Kleine Lederschuhe» = Mädchen-Riemchenschuhe aus Kunstleder (offen aus dem Leder-Lauf).
+
+- **Leder-Lauf stand seit 13:04 UTC still, obwohl er fünfmal startete:** Er schrieb das Ledger erst nach 50 Abfragen (rund 10 Minuten bei geteiltem CJ-Takt), der Container startete vorher neu, 78 Abfragen waren umsonst. Jetzt schreibt er alle 10 Antworten und rettet beim Abbruch, was gelesen ist; eine ausbleibende Antwort gilt nicht mehr als Urteil. **Regel: Der Schreibblock eines Dauerläufers muss kürzer sein als die Zeit zwischen zwei Neustarts, hier wenige Minuten.** «START» im Log ohne «FERTIG» und ein Ledger ohne neue Zeile sind das Zeichen dafür.
+
 ## 30.12.2026 🧠 Das Gedächtnis als ein Text für ChatGPT
 
 Betreiber 30.12. ~14:05 UTC: «deine ganze memory für chat gpt teilen, gib text».

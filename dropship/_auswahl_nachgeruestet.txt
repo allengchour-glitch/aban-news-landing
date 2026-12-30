@@ -6855,3 +6855,6 @@
 16862223008135	Modell:4:4	2026-12-30	dunne-armbanduhr-mit-pu-armband-610400
 16862675763591	Farbe:5:5	2026-12-30	sportuhr-mit-metallband-und-chronograph-903168
 16862516183431	Armband:3+Zifferblatt:3:9	2026-12-30	herrenarmbanduhr-mit-drachenmotiv-und-datumsan-023232
+16862729732487	Farbe:5:5+ki	2026-12-30	herren-armbanduhr-mit-edelstahlband-790464
+16853757198727	Motiv:40:40	2026-12-30	warmer-schal-mit-klammerverschluss-und-motiv-585856
+16853758476679	Farbe:6:6	2026-12-30	langer-schal-mit-blumenmuster-und-fransen-613300
