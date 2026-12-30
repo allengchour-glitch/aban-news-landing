@@ -15,6 +15,8 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in verschiedenen Ausführungen…»
 - `15495091290497` · Wasserdichte Oxford Picknickdecke
   - «…in verschiedenen Grössen…»
+- `15496371241345` · Schneidebretter aus Bambus im 3er-Set mit Saftrille
+  - «…in drei Grössen…»
 - `15497447342465` · Extra grosse, waschbare Haustierunterlage
   - «…Erhältlich in zwei dezenten Farben…»
 - `15500906168705` · Grosser 120L Outdoor-Rucksack, wasserdicht
@@ -23,8 +25,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Verfügbar in zwei Grössen…»
 - `15503286403457` · Baumwollstoff mit Corgi-Print im Nordic-Stil
   - «…erhältlich in verschiedenen Grössen…»
-- `15508479213953` · Schlichter Herren-Rucksack aus Nylon
-  - «…Verfügbar in drei Grössen…»
 - `15509392982401` · Tutu Samt-Bettwäsche, 4-teilig
   - «…Erhältlich in verschiedenen Farbkombinationen…»
 - `15509748187521` · Messlöffel-Set in Kirschform
@@ -43,9 +43,13 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in zwei praktischen Varianten…»
 - `16766343676295` · Gesichtspflege-Set mit Vitamin C · 5-teilig
   - «…Grössen: 100 ml, 100 ml, 30 ml, 50 ml und …»
+- `16769382449543` · Solitärring mit rundem, klarem Stein
+  - «…Farben: goldfarben, roségoldfarben oder silberfarben Ringgrössen: 6, 7…»
 - `16778008691079` · Kissenhülle aus Baumwoll-Canvas
   - «…Grössen: 45 × 45 cm und 30 × 50 cm Modernes,…»
 - `16801296318855` · Terrarium für Reptilien aus Acryl
   - «…in zwei Grössen…»
 - `16817757061511` · Gepunkteter Sofaüberzug aus Samt, rutschfest
   - «…Farben: unregelmässige Punkte in Schwarz, Grau, Braun,…»
+- `16853758476679` · Langer Schal mit Blumenmuster und Fransen
+  - «…Farben: Rosa, Khaki, Kastanienbraun, Schwarz, Grau und …»

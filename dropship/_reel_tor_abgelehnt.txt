@@ -477,3 +477,4 @@ CJLY241042201AZ	2026-12-30	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (<
 CJBHNSNS05916-35-Black	2026-12-30	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 3 lateinische Woerter (sell, ship, source); halbtransparentes Wasserzeichen bei [264, 240, 370, 94] (Dropshipping.com, sourceand, ship); Fremdtext: halbtransparentes Wasserzeichen bei [264, 240
 CJNS199403801AZ	2026-12-30	schnitt 3: UNGEEIGNET: nur 5.9 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJYD217464201AZ	2026-12-30	JURY 6.17: Das erste Bild zeigt zwar die Jacke gross, aber viel zu nah und unklar; die Fabrik-/Mannequin-Szenen wirken billig und w
+CJNS184285501AZ	2026-12-30	FREMDMARKE: T MIX

@@ -1,15 +1,10 @@
 # Rankende Seiten, die es nicht mehr zu kaufen gibt
 
-> **Stand: 29.12.2026 04:42 UTC.** An einem Katalog, an dem taeglich Waechter arbeiten, altert
+> **Stand: 30.12.2026 08:52 UTC.** An einem Katalog, an dem taeglich Waechter arbeiten, altert
 > diese Liste in Stunden. Vor jeder Reparatur den Status am OBJEKT nachmessen.
 
 Automatisch erzeugt von `automation/tote_rankings.py`. Google schickt Besucher
 auf diese Adressen; für sie ist die Seite ein 404.
-
-## /products/mini-gps-tracker-mit-echtzeit-ortung-254336  — **301 → totes Ziel**
-Mini GPS Tracker mit Echtzeit-Ortung  ·  **~3860 Suchen/Monat** betroffen
-- «gps tracker» — Position 61, 3600/Monat
-- «mini gps tracker» — Position 56, 260/Monat
 
 ## /products/bluetooth-tastatur-927234  — **DRAFT**
 K68 Kabellose Mechanische 60% Gaming-Tastatur, Grau-Rot  ·  **~390 Suchen/Monat** betroffen
@@ -26,6 +21,10 @@ Hallux Valgus Korrektor Schiene  ·  **~320 Suchen/Monat** betroffen
 ## /products/gesichtsmassagegerat-060097  — **DRAFT**
 Gesichtsmassagegerät  ·  **~210 Suchen/Monat** betroffen
 - «gesichtsmassagegerät» — Position 26, 210/Monat
+
+## /products/kamera-drohne-fur-kinder-641088  — **DRAFT**
+Quadrocopter mit 1080p-Kamera, 34 cm  ·  **~170 Suchen/Monat** betroffen
+- «drohne kinder» — Position 35, 170/Monat
 
 ## /products/automatik-huhnerfutterer-rattenfest-4-port-gro-531522  — **DRAFT**
 Automatischer Hühner-Futterautomat · rattensicher, 4 Öffnungen  ·  **~170 Suchen/Monat** betroffen
