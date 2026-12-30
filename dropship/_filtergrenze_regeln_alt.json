@@ -253,5 +253,25 @@
     "condition": "sort-konsolen-zubehoer-ladestationen"
    }
   ]
+ },
+ "schuhe@2026-12-30T04:20": {
+  "appliedDisjunctively": false,
+  "rules": [
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "schuhe"
+   },
+   {
+    "column": "TYPE",
+    "relation": "NOT_EQUALS",
+    "condition": "Kinderschuhe"
+   },
+   {
+    "column": "TYPE",
+    "relation": "NOT_EQUALS",
+    "condition": "Sportschuhe"
+   }
+  ]
  }
 }

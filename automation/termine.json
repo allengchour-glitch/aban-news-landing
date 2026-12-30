@@ -384,6 +384,15 @@
    "art": "betreiber",
    "hinweis": "Verlängert sich sonst am 01.01.2028 (EUR 235 im Jahr). Die Sitzung legt DE-Bestellungen und den Kündigungsentwurf vor.",
    "quelle": "dropship/ERINNERUNGEN-PROMPTS-2112.md «trig_012upan5FPWvypv9q3B2QBHD»"
+  },
+  {
+   "id": "schuhe-saison",
+   "titel": "Schuh-Sammelseite auf Sommer umstellen (Sandalen zurück, Stiefel heraus)",
+   "ab": "2027-03-01T08:00Z",
+   "bis": "2027-03-12T20:00Z",
+   "art": "sitzung",
+   "hinweis": "Die Kollektion «schuhe» darf nie über 5'000 aktive Artikel kommen, sonst blendet Shopify alle Filter aus. Seit 30.12.2026 fehlen dort die Sandalen (Regel Titel enthält nicht «sandal»). Im März in automation/filtergrenze_reparieren.py PLAN[\"schuhe\"] die Bedingung «sandal» durch Stiefel, Winterschuhe, Arbeits- und Wanderschuhe ersetzen (Bestand vorher zählen, Ziel höchstens 4'000), dann NUR=schuhe SCHARF=1. Im Oktober zurück auf Winter.",
+   "quelle": "Journal 30.12.2026 👟"
   }
  ]
 }

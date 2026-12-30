@@ -7,6 +7,14 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 👟 Schuh-Seite über 5'000 Artikel: alle Filter weg, Sandalen im Winter ausgelagert
+
+Keepalive 04:12 UTC meldete `FILTERGRENZE: schuhe 5053`. Über 5'000 aktiven Artikeln blendet Shopify ALLE Filter einer Kollektion aus, auch die Grösse.
+- Seit dem Schnitt vom 01.12. (4'266) kamen rund 27 Artikel am Tag dazu. Hausschuhe, Arbeits- und Wanderschuhe herauszunehmen hätte nur 174 gebracht.
+- **Saisonregel statt Notschnitt:** neue vierte Bedingung «Titel enthält nicht sandal» (`filtergrenze_reparieren.py`, PLAN `schuhe`). 5'029 → 3'271 aktiv, rund 1'700 Platz. Alle 1'758 Sandalen tragen Damen oder Herren und stehen weiter unter Damen-/Herrenschuhe, 1'725 davon in einer eigenen Sandalen-Seite. Der Seitentext verlinkt beide Sandalen-Seiten.
+- Nachgemessen auf der öffentlichen Seite: Filter für Grösse, Farbe, Kategorie, Warengruppe und Verfügbarkeit sind wieder da.
+- **Wechsel Anfang März** als Termin `schuhe-saison` (Sandalen zurück, Stiefel und Winterschuhe heraus). Rückweg: `SCHARF=1 python3 automation/filtergrenze_reparieren.py --zurueck schuhe`.
+
 ## 30.12.2026 🧢 «Average Size» fehlte in der Grössenliste: «Schwarz-Einheitsgrösse» stand als Farbe im Laden
 
 Anlass: Verbesserungsrunde 00:25 UTC, Blick auf die vier Neuimporte seit 20:14 UTC. Eine Daunenjacke bot als Farbe «Schwarz-Einheitsgrösse», «Weiss-Einheitsgrösse» … an.

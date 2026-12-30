@@ -102,6 +102,9 @@ PLAN = {
     "schmuck-uhren": ("entfernen", ("TYPE", "Uhren")),
     "wohnen-dekoration": ("und", [("TAG", "EQUALS", "wohnen"), ("TAG", "NOT_EQUALS", "Aufbewahrung")]),
     HUB: ("und", HUB_REGELN),
+    # 30.12.2026: 5'053 aktive (+27/Tag seit dem Schnitt vom 01.12.) → alle Filter weg. Im Winter fehlen auf der Sammelseite die Sandalen (Titel «…sandal…», 1'758); sie stehen weiter in
+    # damen-schuhe / herren-schuhe und in den Sandalen-Kindern des Menüs. Wechsel Anfang März (termine.json «schuhe-saison»): Sandalen zurück, dafür Stiefel, Winter-, Arbeits- und Wanderschuhe heraus.
+    "schuhe": ("und", [("TAG", "EQUALS", "schuhe"), ("TYPE", "NOT_EQUALS", "Kinderschuhe"), ("TYPE", "NOT_EQUALS", "Sportschuhe"), ("TITLE", "NOT_CONTAINS", "sandal")]),
 }
 # 01.12.2026 (Gesamtputz, von Hand mit denselben Hilfsfunktionen — `sichern`/`schreiben`/`gleich`): «schuhe» stand mit 4'901 aktiven Produkten über der Warnschwelle
 # (4'795 am 23.10., +10/Tag). Regelsatz UND[Tag schuhe, Typ ≠ Kinderschuhe] bekam die dritte Regel «Typ ≠ Sportschuhe» → 4'266 aktiv. Die 635 Sportschuhe-Produkte
@@ -447,7 +450,7 @@ def sichern(handle, satz):
         alt = {}
     except (OSError, ValueError) as e:
         raise RuntimeError("Sicherungsdatei unlesbar, nicht überschrieben: %s" % e) from e
-    alt[f"{handle}@{dt.datetime.utcnow():%Y-%m-%dT%H:%M}"] = satz
+    alt[f"{handle}@{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%M}"] = satz
     tmp = SICHERUNG + ".tmp"
     json.dump(alt, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     os.replace(tmp, SICHERUNG)
