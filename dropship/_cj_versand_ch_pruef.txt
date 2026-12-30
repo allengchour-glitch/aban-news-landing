@@ -25755,3 +25755,6 @@ m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not 
 abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
 bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
 elegantes-tragerloses-minikleid-629700	2607160958471620600	16	10.17	ok	landeseite
+multifunktionaler-kinderwagen-organizer-608500	2604150239041609000	16	10.22	ok	landeseite
+lenkradbezug-plusch-leopard-913ee5	27FC1151-8590-491B-A1B9-79C79419FBBD	16	11.50	ok	landeseite
+velo-stirnlampe-mit-600-lumen-3d5708	741B9994-92D1-459C-AC09-30C76D7FA712	7	8.38	ok	landeseite
