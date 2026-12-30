@@ -397,9 +397,10 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 </style>
 <script defer src="/js/arcade-presence.js?v=11"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
-<script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
+<script src="/js/arcade-licht.js?v=2319f1becd23"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -19863,7 +19864,7 @@ function missionAktion(){
   if(m.step.holdSeconds&&!MISSION.hold){var p=spielerPos();MISSION.hold={id:m.active.id,step:m.active.step,t:0,x:p.x,z:p.z};simGeste(sims[meinSi()],'winken');hint('Reparatur läuft. Bleib kurz beim Technikpunkt.');return;}
   if(m.step.holdSeconds&&MISSION.hold.t<m.step.holdSeconds)return;
   var r=TraumMission.advance(m.state,{anchor:m.step.anchor,mode:fahren?'car':'foot',missionCar:driveCar===MISSION.car,heldSeconds:MISSION.hold?MISSION.hold.t:0});if(!r.ok)return;
-  stats.stadtMissionen=r.state;MISSION.hold=null;beep(800,.1,'triangle',.05);
+  stats.stadtMissionen=r.state;globalThis.Sternpass?.punkt();MISSION.hold=null;beep(800,.1,'triangle',.05);
   if(r.completed){MISSION.ring.visible=false;document.getElementById('missionHud').style.display='none';gpsWeg();var reward=r.reward?verdiene(r.reward,false):0;saveGame();simGeste(sims[meinSi()],'freude');
     rundeZeigen({symbol:m.def.symbol,titel:m.def.name+' geschafft!',wert:reward?'+'+reward+' $':'Erneut geschafft',text:r.firstCompletion?'Auftrag abgeschlossen · Fortschritt im Spielstand.':'Die Erstbelohnung hast du bereits erhalten. Wiederholungen bleiben kostenlos.',sterne:r.timely===false?2:3,nochmal:function(){missionMenue();}});
   }else{saveGame();missionGPS();hint(m.def.stages[r.state.active.step].title);}

@@ -124,6 +124,11 @@
 </style>
 <link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
+<style data-finale>
+.cell.win{box-shadow:inset 0 0 0 3px #fff7aa,0 0 16px #ffe07388}
+@media(prefers-reduced-motion:no-preference){#board .win{animation:dreier .52s ease-out both;animation-delay:var(--reihe,0ms)}@keyframes dreier{40%{scale:1.08;filter:brightness(1.25)}}}
+</style>
 </head>
 <body>
   <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -254,7 +259,7 @@
     cardX.classList.remove('active');
     cardO.classList.remove('active');
     if(winner){
-      if(line){line.forEach(function(i){cells[i].classList.add('win');});}
+      if(line){line.forEach(function(i,j){cells[i].style.animationDelay=(j*95)+'ms';cells[i].classList.add('win');});}
       if(winner==='X'){scoreX++;scoreXEl.textContent=scoreX;}
       else{scoreO++;scoreOEl.textContent=scoreO;}
       statusEl.innerHTML='<span class="'+(winner==='X'?'turnx':'turno')+'">'+symbol(winner)+' Spieler '+(winner==='X'?'1':'2')+' gewinnt!</span>';

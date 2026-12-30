@@ -1619,7 +1619,12 @@ function hudFlag(id, key, value) {
   const el = $(id);
   if (el[key] !== value) el[key] = value;
 }
+let letzteKette = 0;
 function hud(dt) {
+  if (state && state.combo !== letzteKette) {
+    letzteKette = state.combo;
+    if (letzteKette > 0) globalThis.Sternpass?.punkt(letzteKette);
+  }
   const over = state.overdrive > 0;
   document.body.classList.toggle("overdrive", over);
   if (!state.duel)

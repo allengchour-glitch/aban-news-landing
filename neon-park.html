@@ -74,9 +74,10 @@
 <script src="/js/arcade.js?v=2812"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
-<script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
+<script src="/js/arcade-licht.js?v=2319f1becd23"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
 
@@ -625,6 +626,7 @@ function hint(t,ms){var h=document.getElementById("hint");h.textContent=t;h.styl
   clearTimeout(h._t);h._t=setTimeout(function(){h.style.opacity=0;},ms||3200);}
 function hud(){
   var done=premiere.rides.filter(function(r){return r.status==="passed";}).length;
+  if(done!==hud.sterne){hud.sterne=done;if(done)globalThis.Sternpass?.punkt(done);}
   document.getElementById("pTick").textContent="★ "+done+"/4 Premierenfahrten";
   RIDES.forEach(function(r,i){
     var q=premiere.rides[i];r.el.className="ride"+(q.status==="passed"?" on":q.status==="running"?" ready":"");

@@ -97,7 +97,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=c6683debabda',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=55d5547476cf',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -232,6 +232,12 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  }
  if(modus&&modus!=='nacht')document.documentElement.setAttribute('data-'+modus,'')
  const gesichert=rueckmeldung(konto)
+ let letzterTag=welten.find(r=>r.id===key)?.world?.day??0
+ function inseltag(tag){
+  if(!Number.isSafeInteger(tag)||tag<=letzterTag)return
+  globalThis.Sternpass?.punkt(tag-letzterTag)
+  letzterTag=tag
+ }
  const alt=welten.find(r=>r.id===key&&r.world.feuerhain)
  if(alt)key=id()
  const haupt=stadtmenue({duo,slot:key,zurueck,fehler,bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}})
@@ -257,7 +263,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
    oeffnen()
   },
   neueId:id,freispiel(key){tab('besuch',key);location.reload()},
-  id:key,modus,titel,bank:bank(),laden:!modus&&!alt,zurueck,gesichert,fehler,
+  id:key,modus,titel,bank:bank(),laden:!modus&&!alt,zurueck,gesichert,inseltag,fehler,
   inselstart:modus==='rundgang'?async()=>{
    if(!Number.isInteger(zeit)||!zeiten[zeit])throw Error('Unbekannte Epoche.')
    const antwort=await fetch(new URL('../v9/zeit-'+zeit+'.json',import.meta.url))
@@ -276,7 +282,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=c6683debabda',import.meta.url)
+ script.src=new URL('./welt.js?v=55d5547476cf',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }

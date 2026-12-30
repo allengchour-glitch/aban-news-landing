@@ -100,6 +100,11 @@
 </style>
 <link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
+<style data-finale>
+.half .bar:before{background:linear-gradient(90deg,#087653 30%,#ffdc62 30% 70%,#087653 70%)}
+.bar i{box-shadow:0 0 6px #fff,0 2px 5px #07132b8c}
+</style>
 </head>
 <body>
 <div id="app">
@@ -190,6 +195,7 @@ var GameLogic = (function(){
     ['Top','Bottom'].forEach(function(side,i){
       $('cnt'+side).textContent=players[i].score;
       $('bar'+side).style.left=(50+cue.offset*46)+'%';
+      $('bar'+side).style.backgroundColor=Math.abs(cue.offset)<=55/375?'#a32b66':'#342061';
       $('cue'+side).textContent=elapsed<625?'Bereit …':'Schlag '+cue.beat+' / '+GameLogic.beats;
       $('feedback'+side).textContent=players[i].feedback;
     });

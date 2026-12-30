@@ -568,6 +568,7 @@ function settleMatch(me,cleared){
       damage:f.damage,kos:f.kos,combo:f.best})
   }
   award(stats,game.roster[me],false);
+  globalThis.Sternpass?.punkt(game.roster[me].best);
   saveData('stats',stats);
   for(const f of game.roster){
     if(f.device<0||!f.profileId||game.options.online&&f.i!==me)continue;

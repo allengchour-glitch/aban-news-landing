@@ -102,6 +102,7 @@
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 <link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
   <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -269,15 +270,18 @@ const COLS = 7, ROWS = 6;
     const player = current;
     // animate
     const targetY = r*cell + cell/2;
-    anim = { x: c*cell + cell/2, y: cell/2, player, targetY, vy: 4 };
+    anim = { x: c*cell + cell/2, y: cell/2, player, targetY, vy: 4, last: performance.now(), sprung:false };
     animate(c, r, player);
   }
 
   function animate(c, r, player){
     if(!anim) return;
-    anim.vy += 1.4; // gravity
-    anim.y += anim.vy;
-    if(anim.y >= anim.targetY){
+    const jetzt=performance.now(),dt=Math.min(3,Math.max(0,(jetzt-anim.last)*.06));
+    anim.last=jetzt;
+    anim.y+=anim.vy*dt+.7*dt*dt;anim.vy+=1.4*dt;
+    if(anim.y>=anim.targetY && !anim.sprung && r>0){
+      anim.sprung=true;anim.y=anim.targetY;anim.vy=-Math.min(6,anim.vy*.21);
+    }else if(anim.y>=anim.targetY){
       anim = null;
       grid[r][c] = player;
       draw();

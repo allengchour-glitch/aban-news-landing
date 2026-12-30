@@ -75,6 +75,15 @@
     wechsel.hidden=!taste || taste.hidden || !offen();
     wechsel.textContent=taste?.getAttribute("aria-label") || "Spiel wechseln";
     ui.querySelector("p").hidden=!(offen() || duell || document.body.hasAttribute("data-online-gruppe"));
+    if(window.Sternpass){
+      let ziel=ui.querySelector("#tagesziel");
+      if(!ziel){
+        ziel=document.createElement("small");
+        ziel.id="tagesziel";ziel.style.cssText="color:#ffdc87;font-size:14px";
+        box.querySelector("nav").prepend(ziel);
+      }
+      ziel.textContent=window.Sternpass.text();
+    }
     box.showModal();
   }
   rand.onclick=zeige;

@@ -103,6 +103,12 @@ box-shadow:inset -.05em -.06em .09em #ffe2ed7d,0 .04em .08em #3a06263d}
 </style>
 <link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
+<style data-finale>
+.balloon{transform-origin:50% 55%;transition:filter .12s}
+.balloon.heiss{filter:drop-shadow(0 0 6px #ffd25a) drop-shadow(0 0 2px #f34138)}
+@media(prefers-reduced-motion:no-preference){.balloon.heiss:not(.pop){animation:druck .38s ease-in-out infinite alternate}@keyframes druck{to{rotate:4deg;scale:1.04 .97}}}
+</style>
 </head>
 <body>
 <div id="app">
@@ -203,7 +209,7 @@ box-shadow:inset -.05em -.06em .09em #ffe2ed7d,0 .04em .08em #3a06263d}
     var sc=0.5+s.fill*1.4;
     el.bal[p].style.transform="scale("+sc.toFixed(3)+")";
     // Farbe wechseln je voller
-    el.bal[p].textContent = s.fill>0.85 ? "🎈" : "🎈";
+    el.bal[p].classList.toggle("heiss",s.fill>=.85&&s.status!=="burst");
   }
 
   function pump(p){

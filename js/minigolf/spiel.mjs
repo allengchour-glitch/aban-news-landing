@@ -131,7 +131,10 @@ $('hilfe').onclick=()=>$('optionen').showModal();
 $('regeln').onclick=()=>{$('optionen').close();hilfe()};
 const reisen=[...welten,tropen];
 const reiseziel=k=>k===tropen?'Tropen':k[0].titel;
+// Die Trainingsbahn hat eine eigene Wertung. Ein einzelnes Loch darf nie die Tourbestzeit ersetzen.
+let training=null;
 function rekordKey(k){
+ if(k===training)return best+'.training.'+training[0].welt+'.'+training[0].name;
  return k===tour?best:k===gipfel?best+'.cup':k===tropen?best+'.insel':best+'.welt.'+k[0].welt;
 }
 function ziel(k){
@@ -192,6 +195,7 @@ $('karte').onclick=()=>zeige('Deine Runde',wertung(),knopf('Weiterspielen',()=>{
 function bahnpreis(){
  const b=bahn(),ich=raum?platz:0,p=stand.balls[ich];
  const anzahl=p.loch?1+Number(p.zahl<=b.par)+Number(p.zahl<b.par):0;
+ if(anzahl)globalThis.Sternpass?.punkt(anzahl);
  const panel=document.createElement('div');
  panel.className='bahnpreis';
  if(namen.length>1){
@@ -226,6 +230,13 @@ function ergebnis(){
   teil.push(text(min+' Schläge · '+(diff?Math.abs(diff)+(diff<0?' unter':' über')+' Par':'Genau Par')));
   const rekord=rekordKey(bahnen);
   if(total[raum?platz:0]<Number(lies(rekord)||Infinity))merke(rekord,String(total[raum?platz:0]));
+ }
+ if(fertig&&!raum&&!team&&namen.length===1&&bahnen.length>1){
+  const schwer=bahnen.reduce((j,b,i)=>punkte[i][0]-b.par>punkte[j][0]-bahnen[j].par?i:j,0);
+  const ueben=bahnen[schwer], wert=punkte[schwer][0];
+  if(wert>ueben.par)teil.push(knopf("Trainieren · "+ueben.name+" (+"+(wert-ueben.par)+")",()=>{
+    training=[ueben];start(namen,training);
+  }));
  }
  if(fertig&&parallel()&&platz===0)teil.push(knopf('Andere Welt',weltwahl,true));
  if(!raum||platz===0)teil.push(knopf(fertig?'Noch eine Tour':'Weiter · '+bahnen[stand.nr+1].name,()=>{
