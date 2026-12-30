@@ -1,3 +1,13 @@
+# R554 · 30.12.2026 · 20.57 Uhr Zürich · «fix alles»
+
+[Prüfliste mit IDs](https://drive.google.com/file/d/1CrHTcx9x1zjffYWZl8HUYzJYYNgsf57F/view) · [Entscheidungsvorlage](https://drive.google.com/file/d/1IHcf27U0t6Qbhc8ABqu6rNMBPXN3PloC/view) · [Entwurfs-PR 3685](https://github.com/allengchour-glitch/aban-news-landing/pull/3685) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+**KATALOG_66486_20261230.** 47 Fälle und 138 Varianten nachgeprüft. 44 Entwürfe korrigiert. Fünf Commits nur in aus_80, aus_39 und aus_40. Alle 205 Zeilen bestanden die Paketprüfung. 199 Titel ohne Treffer bei anderen Artikeln der bestehenden Liste. 117 Entwürfe, 83 Klärungen und fünf zurückgestellte Artikel. Sieben erneut geprüfte Social-Sperren bleiben bestehen. Die Zuordnung je ID steht in addendum554.KATALOG_66486_20261230.ids als Ergänzung zu R553. Änderungen am Ausgangsobjekt 39/20, 39/69 und 80/16 schützen. Nächster Abschnitt gemäss aktueller LIESMICH ab 81, sonst 41. Kein neuer Vollabruf.
+
+**Shop.** Keine Live-Änderung. Nur die Blätter «Texte» und «Bilder» sind zur Entscheidung vorgelegt. 13 Felder betreffen Smart Egg, Rattankorb, Busy Board und einen Satz zur Taschenlampe. 33 Alt-Texte für sechs Produkte sind von 81 weiteren internen Entwürfen getrennt. 64 öffentliche HTML-Direktaufrufe stimmten bei Preis, Bildzuordnung, Knopf und Formular-ID. Kein Test am Gerät. Löwenrucksack bei Muse, Lieferfarbe je SKU unklar. Keine doppelte Zustellung. Nach konkretem Ja aktuelle Quelldaten und Bildbezüge prüfen, abweichende Objekte auslassen, Rücklesung in Shopify und öffentlich.
+
+**KAUFZIEL_20261229 offen gemäss R553.** Keine Bestellabfrage oder neue Routine. Nächster regulärer Shoplauf nur nach 2026-12-30T18:08:37Z. Vertretung bis 03.01.2027 um 21 Uhr Zürich. Rückgabe nur einmal im letzten regulären Shoplauf vorher.
+
 # R553 · 30.12.2026 · 19.28 Uhr Zürich · Katalog, Variantenfotos und Rattankorb
 
 [ID-Liste und Bilder](https://drive.google.com/file/d/1fI98zJhQtNA0S5MKl790G_Kx2YC_AjPQ/view) · [FR-Vorlage und Rückzug](https://drive.google.com/file/d/1JWzBlnGujXDisVoLyJlFh_b110j6PBkK/view) · [Löwenrucksack an Muse](https://drive.google.com/file/d/1XIr8lAtGGyWMIijaEPVQK7jZbeANHl1i/view) · [Cascade an Muse](https://drive.google.com/file/d/1t6LSBZj0ScEH_kVgxu-8rZujOMzjOMWZ/view) · [Tagesprotokoll](TAGESPROTOKOLL.md)
