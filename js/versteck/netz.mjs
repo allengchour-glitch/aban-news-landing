@@ -1,12 +1,14 @@
+import {mischer} from "./mischer.mjs?v=1";
 // Gruppenverbindung für alle Spiele.
 export const zufall = () => crypto.randomUUID().replaceAll("-", "");
 export function netz(code, host, empfang, abgang, meldung, status) {
+  const mix=mischer(), gesperrte=new Set();
   const adresse = "aban-hide-" + code;
   const peer = new Peer(host ? adresse : undefined, { debug: 0 });
   const gaeste = new Map(),
     anrufe = new Map(),
     ton = new Map();
-  let leitung,
+  let geschlossen=false,leitung,
     seit = Date.now(),
     versuch = 0,
     stream,
@@ -15,11 +17,11 @@ export function netz(code, host, empfang, abgang, meldung, status) {
     stimmen = [],
     bereit = false;
   function annehmen(c) {
-    if (!host || c.peer === "host" || gaeste.has(c.peer)) {
+    if (!host || gesperrte.has(c.peer) || c.peer === "host" || gaeste.has(c.peer)) {
       c.close();
       return;
     }
-    if (gaeste.size >= 11) {
+    if (geschlossen || gaeste.size >= 11) {
       c.send({ voll: true });
       setTimeout(() => c.close(), 350);
       return;
@@ -123,6 +125,7 @@ export function netz(code, host, empfang, abgang, meldung, status) {
     anrufe.delete(c.peer);
     const a = ton.get(c.peer);
     if (a) {
+      mix.weg(c.peer);
       ton.delete(c.peer);
       gesperrt.delete(a);
       a.pause();
@@ -142,6 +145,7 @@ export function netz(code, host, empfang, abgang, meldung, status) {
       a.setAttribute("playsinline", "");
       a.srcObject = s;
       ton.set(c.peer, a);
+      mix.dazu(c.peer,s,a);
       s.addEventListener("inactive", () => trennen(c), { once: true });
       abspielen(a);
     });
@@ -177,6 +181,7 @@ export function netz(code, host, empfang, abgang, meldung, status) {
   function stop() {
     anfrage++;
     stream?.getTracks().forEach((t) => t.stop());
+    mix.weg(peer.id);
     stream = null;
     sprechen([]);
     berichten();
@@ -188,6 +193,7 @@ export function netz(code, host, empfang, abgang, meldung, status) {
       berichten();
       return;
     }
+    mix.an();
     const nr = ++anfrage;
     const neu = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
@@ -197,6 +203,7 @@ export function netz(code, host, empfang, abgang, meldung, status) {
       return;
     }
     stream = neu;
+    mix.dazu(peer.id,neu);
     neu.getAudioTracks()[0].onended = () => { if (stream === neu) stop(); };
     berichten();
   }
@@ -206,6 +213,7 @@ export function netz(code, host, empfang, abgang, meldung, status) {
     clearInterval(timer);
     removeEventListener("online", prüfen);
     document.removeEventListener("visibilitychange", sichtbar);
+    mix.ende();
     peer.destroy();
   }
   return {
@@ -214,7 +222,16 @@ export function netz(code, host, empfang, abgang, meldung, status) {
     sprechen,
     mikro,
     stop,
-    hoeren: () => gesperrt.forEach(abspielen),
+    mix,
+    sperren(){geschlossen=true},
+    entfernen(id){
+      const c=gaeste.get(id);
+      if(!c)return;
+      gesperrte.add(id);
+      c.send({entfernt:true});
+      setTimeout(()=>c.close(),250);
+    },
+    hoeren: () => {mix.an();gesperrt.forEach(abspielen)},
     ende,
     get id() {
       return peer.id;

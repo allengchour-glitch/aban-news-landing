@@ -1,3 +1,4 @@
+import {ferien} from "./strand.mjs?v=1";
 // Gebäude und Kollisionen nutzen denselben Standort und denselben Grundriss.
 export const orte=[
   [-4,-5,"Golf",0x47bb87,["minigolf","park","wildnis"]],
@@ -33,9 +34,10 @@ export function bauen(g,{box,rund,ball,kegel,ring},schild){
     }
     for(let j=-3;j<=3;j++)box(g,j%2?creme:c,x+.4*j,1.44,z+1.55,.405,.13,.56,0,.21);
     // Die vorderen Schilder ragen über den Gehweg, damit sie im Hochformat lesbar bleiben.
-    const sx=x-v*(z>0?1.08:.23),sz=z+(z>0?1.74:1.31);
-    box(g,blau,sx,1.92,sz-.07,2.57,1.04,.1);
-    schild(g,name,"#"+c.toString(16),sx,1.92,sz,2.55,1.02);
+    const sx=x-v*(z>0?.68:.23),sz=z+1.51;
+    const sy=z>0?2.65:1.92;
+    box(g,blau,sx,sy,sz-.07,2.57,1.04,.1);
+    schild(g,name,"#"+c.toString(16),sx,sy,sz,2.55,1.02);
     for(let i=0;i<4;i++)box(g,creme,x-v*(1.68+.28*i),.028,z,.14,.025,1.24);
     if(name==="Golf"){
       rund(g,0x68cf67,x,1.68,z,2.6,.16,2.6);
@@ -63,16 +65,15 @@ export function bauen(g,{box,rund,ball,kegel,ring},schild){
     }else if(name==="Viertel"){
       box(g,creme,x,2.03,z,2.6,1,2.55);
       for(const i of [-1,1]){
-        box(g,0xb04436,x+i*.69,2.85,z,1.94,.16,3,-i*.66);
         box(g,blau,x+i*.67,2.12,z+1.29,.6,.64,.05);
       }
-      box(g,0xb36750,x+.64,3.25,z-.5,.31,.85,.31);
     }else{
       for(let i=0;i<6;i++)for(let j=0;j<2;j++)box(g,(i+j)%2?blau:creme,x+(i-2.5)*.48,1.67,z+j*.48-.22,.48,.09,.48);
       for(const i of [-1,1])ring(g,blau,x+i*.59,2.32,z,1.3,1.3,.88);
     }
   }
   for(const x of [-8,8])for(let z=-9;z<=9;z+=3){
+    if(x<0&&z>=-3)continue;
     rund(g,0x994932,x,.56,z,.31,1.1,.31);
     for(let i=0;i<3;i++)kegel(g,[0x247457,0x329769,0x8dcf6b][i],x,1.22+i*.55,z,1.5-i*.22,1.45,1.5-i*.22);
   }
@@ -103,10 +104,11 @@ export function bauen(g,{box,rund,ball,kegel,ring},schild){
   for(const i of [-1,1])for(const z of [-5,0,5]){
     box(g,0xfff0c6,i*.31,.025,z-1.66,.76,.02,.115,0,0).rotation.y=i*.56;
   }
+  ferien(g,{box,rund,ball,kegel,ring},schild);
   schild(g,"ARCADE CITY","#ffe874",0,2.92,-10.3,5.6,1.52);
   for(const x of [-2.42,2.42])rund(g,blau,x,1.52,-10.48,.16,3.06,.16);
   for(let i=-5;i<=5;i++){
-    const h=2+((i+6)*7%5);
+    const h=1.8+((i+6)*7%5)*.61;
     box(g,0x426a83,i*2.55,h/2,-12.9,2.42,h,2.6);
     for(let j=1;j<h;j++)box(g,j%3?0xffd58c:licht,i*2.55,j,-11.58,1.9,.25,.06);
   }

@@ -368,6 +368,62 @@
     kopf.append(O.gesicht(q.bild),text);
     return kopf;
   }
+  // Spielnamen sind lokal gemerkte Favoriten, keine verifizierten Konten.
+  function treff(){
+    const key="insel3d."+(ich()?.id||"gast");
+    let profil={};
+    try{profil=JSON.parse(localStorage.getItem(key))||{}}catch{}
+    const namen=profil.freunde||[],zuletzt=profil.zuletzt||[];
+    const online=(O.leute||[]).filter(p=>!p.self);
+    const zeilen=[el("h2","","Freunde"),el("p","","Gemerkte Spielnamen auf diesem Gerät. Namen können mehrfach vorkommen.")];
+    const speichern=()=>{
+      try{localStorage.setItem(key,JSON.stringify(profil))}catch{}
+      treff();
+    };
+    for(const n of new Set([...namen,...zuletzt,...online.map(q=>q.name)])){
+      const q=online.find(q=>q.name===n),raum=gruppenOnline.find(g=>g.namen.includes(n));
+      const reihe=el("div","aktionen");
+      const stern=knopf(namen.includes(n)?"★":"☆",()=>{
+        profil.freunde=namen.includes(n)?namen.filter(m=>m!==n):[n,...namen].slice(0,60);
+        speichern();
+      },"knopf");
+      stern.setAttribute("aria-label",n+" merken");
+      const b=knopf(n+" · "+(q?"Online":raum?"In Gruppe":zuletzt.includes(n)?"Zuletzt gespielt":"Offline"),()=>{
+        if(q)person(q);
+        else if(raum){
+          try{sessionStorage.setItem("versteckBeitritt",raum.id)}catch{}
+          location.assign("/versteck#offen-"+raum.id);
+        }
+      },"knopf");
+      b.disabled=!q&&!raum;
+      reihe.append(stern,b);zeilen.push(reihe);
+    }
+    if(zeilen.length===2)zeilen.push(el("p","","Sobald jemand online ist, kannst du hier einen Stern vergeben."));
+    zeilen.push(knopf("Online-Hinweise · "+(profil.hinweise?"An":"Aus"),()=>{
+      profil.hinweise=!profil.hinweise;speichern();
+    },"knopf"),knopf("Bitte nicht stören · "+(O.ruhe?"An":"Aus"),()=>{
+      O.ruhe=!O.ruhe;treff();
+    },"knopf"));
+    const push=el("a","knopf blau","Einladungen aufs Handy");
+    push.href="/spiele-duell#anfragen";zeilen.push(push);
+    for(const q of O.stumme())zeilen.push(knopf(q.name+" wieder zulassen",()=>{O.laut(q.id);treff()},"leise"));
+    blatt(...zeilen);
+  }
+  let vorherige,letztesProfil;
+  function hinweise(p,liste){
+    let profil;
+    try{profil=JSON.parse(localStorage.getItem("insel3d."+p.id))}catch{}
+    const da=new Set([...liste.filter(q=>!q.self).map(q=>q.name),...gruppenOnline.flatMap(g=>g.namen)]);
+    const namen=profil?.freunde||[];
+    const an=namen.filter(n=>da.has(n)&&n!==p.name);
+    $("freunde").textContent="★ Freunde"+(an.length?" · "+an.length+" online":"");
+    if(letztesProfil===p.id&&vorherige&&profil?.hinweise&&!O.ruhe){
+      const neu=an.filter(n=>!vorherige.has(n));
+      if(neu.length)O.zettel({titel:neu.join(", ")+" online",text:"Auf der Spieleseite",knoepfe:[["Freunde",treff,1]]});
+    }
+    if(!O.gestoert&&O.leute){vorherige=da;letztesProfil=p.id}
+  }
+  $("freunde").onclick=treff;
   function spielerListe(ul, leute) {
     const sortiert = [...leute].sort((a,b) => Number(b.lobby==="frei")-Number(a.lobby==="frei") || Number(a.lobby==="voll")-Number(b.lobby==="voll") || a.name.localeCompare(b.name,"de")).slice(0,80);
     const stand = JSON.stringify(sortiert.map(q => [q.id,q.name,q.bild,q.lobby,status(q)]));
@@ -393,6 +449,7 @@
     w.append(el("b", "", p.name), stand);
     b.replaceChildren(O.gesicht(p.bild), w);
     const liste = (O.leute || []).filter(q => !q.self || O.sichtbar);
+    hinweise(p,liste);
     const treffer = liste.filter(q => passt([q.name,O.SPIELE[q.spiel]?.n,O.SPIELE[q.suche?.spiel]?.n].join(" "),$("personen").value));
     const andere = treffer.filter(q => !q.self);
     if (!O.sichtbar && platz !== null) { platz = null; hinweis(""); }

@@ -113,6 +113,8 @@
       listeUm = 0;
       takt();
     },
+    get ruhe(){return !!lies("arcadeRuhe")},
+    set ruhe(wert){leg("arcadeRuhe",wert)},
     SPIELE, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
     get spielbild() { return sichtbar()?.bild ?? 0; },
@@ -341,6 +343,7 @@
   });
   function empfang(b) {
     const alt = lies(GELESEN) || [];
+    if(A.ruhe)return;
     if (b?.art?.startsWith("chat")) {
       if (!A.stumme().some(q => q.id === b.von)) window.ArcadeChat?.empfang(b);
       return;

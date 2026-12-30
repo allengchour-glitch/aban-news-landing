@@ -80,3 +80,23 @@ body[data-gruppenraum] #inhalt .stadtziele{display:grid;grid-template-columns:mi
   body:has(#stadtweg:not([hidden])) #aktionen{max-width:57vw;gap:7px}
   body:has(#stadtweg:not([hidden])) #aktionen button:not(.gold){padding-inline:8px}
 }
+#gruppenstimme .spricht,#namen span.spricht {box-shadow:0 0 0 3px #5cfcd0,0 0 18px #44ffd9}
+html>#gruppenstimme>button:last-of-type{max-width:98px;overflow-wrap:anywhere}
+#stimmmenue{margin:auto;color:#fff;background:#102939;font:600 16px Baloo,system-ui}
+#stimmmenue label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-radius:14px;padding:8px;margin-bottom:10px;background:#163649}
+#stimmmenue label p{grid-column:1/-1}
+#stimmmenue input{width:100%;accent-color:#6af4c8}
+.konfetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.konfetti i{position:absolute;top:-16px;width:7px;height:13px}
+@media(prefers-reduced-motion:no-preference){.konfetti i{animation:rieseln 2.7s ease-in both}}
+@keyframes rieseln{to{transform:translate(24px,105dvh) rotate(890deg)}}
+.spiegel{width:100%;height:148px;object-fit:contain;background:radial-gradient(ellipse at 48% 65%,#4c8bad,#16324a 75%);border-radius:20px;pointer-events:none}
+.lookwahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lookwahl label{font-size:14px;color:#b5e6f0}
+.lookwahl select{width:100%;padding:6px;font-size:16px;color:#102939}
+#ferien{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 125px);min-width:146px;z-index:19}
+#ferien span{position:relative;display:block;height:10px;border-radius:9px;margin:5px;background:linear-gradient(90deg,#86481f 40%,#1dab86 40% 60%,#86481f 60%)}
+#ferien b{position:absolute;top:-3px;height:16px;width:5px;background:white;border-radius:4px}
+body:has(#ferien:not([hidden])) #toast{top:calc(env(safe-area-inset-top,0px) + 218px);pointer-events:none}
+#gruppenstimme #stimmmenue{display:none}
+#gruppenstimme #stimmmenue[open]{display:block}

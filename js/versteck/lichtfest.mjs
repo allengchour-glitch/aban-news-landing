@@ -35,7 +35,7 @@ export function kulisse(T,sz,sonne,saum,himmel){
   const g=new T.Group(),obj=new T.Object3D(),farbe=new T.Color();
   sz.add(g);
   const material=new T.MeshStandardMaterial({roughness:.72});
-  const leuchten=new T.MeshBasicMaterial();
+  const leuchten=new T.MeshBasicMaterial({fog:false});
   const box=new T.BoxGeometry(),kugel=new T.SphereGeometry(.5,10,7);
   const teile=[];
   function satz(geo,mat,n){
@@ -129,7 +129,7 @@ export function kulisse(T,sz,sonne,saum,himmel){
     teil(fenster,c,x,1.63,z+1.52,2.92,.07,.06);
     teil(kegel,c,x-Math.sign(x)*1.83,.05,z,2.4,2.4,1,0,0,-Math.PI/2);
   }
-  for(let i=-5;i<=5;i++)for(let j=1;j<2+((i+6)*7%5);j++)for(let k=-1;k<=1;k++)
+  for(let i=-5;i<=5;i++)for(let j=1;j<1.8+((i+6)*7%5)*.61;j++)for(let k=-1;k<=1;k++)
     teil(fenster,(i+j+k)%3?0xffd38a:0x63e2ff,i*2.55+k*.65,j,-11.53,.45,.23,.04);
   for(const m of [lampe,kegel,fenster])fertig(m);
   const gold=new T.MeshBasicMaterial({color:0xffd34a});
@@ -144,18 +144,71 @@ export function kulisse(T,sz,sonne,saum,himmel){
   const ring=new T.Mesh(ringGeo,gold);ring.rotation.x=-Math.PI/2;g.add(funke,ring);
   const dunkel=new T.Color(0x242855),abend=new T.Color(0xff976f),tag=new T.Color(0x8edfff);
   const kalt=new T.Color(0x958cff),warm=new T.Color(0xffcf92);
+  const himmelsbild=document.createElement("canvas");
+  himmelsbild.width=768;himmelsbild.height=768;
+  const pinsel=himmelsbild.getContext("2d"),panorama=new T.CanvasTexture(himmelsbild);
+  const regen=satz(box,leuchten,200),rad=satz(box,leuchten,170),wolken=satz(kugel,material,80);
+  let farbstufe=-1;
+  function wetter(n,zeit,nass){
+    const stufe=Math.round(n*32)+Number(nass)*40;
+    if(farbstufe!==stufe){
+      farbstufe=stufe;
+      const c=pinsel,verlauf=c.createLinearGradient(0,0,0,440);
+      const mischen=(a,b,d)=>"#"+new T.Color(a).lerp(new T.Color(b),Math.min(1,n*2)).lerp(new T.Color(d),Math.max(0,n*2-1)).getHexString();
+      verlauf.addColorStop(0,mischen(0x399bee,0x706ade,0x0c143a));
+      verlauf.addColorStop(.35,mischen(0x8edfff,0xff976f,0x242855));
+      verlauf.addColorStop(1,mischen(0x8edfff,0xff976f,0x242855));
+      c.fillStyle=verlauf;c.fillRect(0,0,768,768);
+      if(n>.53)for(let i=0;i<134;i++){
+        c.fillStyle="rgba(255,250,204,"+(n-.52)*2+")";
+        c.beginPath();c.arc(i*323%768,i*i*119%401,1+i%3*.7,0,7);c.fill();
+      }
+      c.fillStyle=n>.73?"#fcfaff":"#fff4b2";
+      c.shadowColor="#ffe08d";c.shadowBlur=48;
+      c.beginPath();c.ellipse(585,94+Math.sin(n*Math.PI)*24,45,23,0,0,7);c.fill();
+      c.shadowBlur=0;
+      if(nass){c.fillStyle="#35476c80";c.fillRect(0,0,768,768)}
+      panorama.needsUpdate=true;
+    }
+    sz.background=panorama;
+    regen.count=rad.count=wolken.count=0;
+    if(nass)for(let i=0;i<200;i++)
+      teil(regen,0x95c4f4,i*3.717%22-11,9-(zeit*6+i*1.13)%9,i*4.547%22-11,.013,.22,.013,-.12);
+    for(let i=0;i<8;i++){
+      const x=(i*13.9+zeit*.32)%46-23,y=7.5+i%3*1.45;
+      for(let j=-2;j<=2;j++)teil(wolken,0xfff2e2,x+j*1.14,y-.28*Math.abs(j),-17,2.87,1.58-Math.abs(j)*.37,1.92);
+    }
+    // Riesenrad hinter der Hochbahn. Alle Gondeln hängen senkrecht.
+    const x=-4.6,y=7,z=-14;
+    for(const i of [-1,1])teil(rad,0x263b66,x+i*1.3,3.6,z,.31,7.56,.26,i*.36);
+    for(let i=0;i<48;i++){
+      const a=zeit*.13+i*Math.PI/24,u=Math.cos(a),v=Math.sin(a);
+      teil(rad,i%2?0xffc150:0xff7c86,x+3.34*u,y+3.34*v,z,.49,.1,.11,a+Math.PI/2);
+      if(i%4)continue;
+      teil(rad,0xffdf99,x+1.67*u,y+1.67*v,z,3.34,.056,.08,a);
+      teil(rad,0x283966,x+3.34*u,y+3.34*v-.28,z+.22,.64,.63,.58);
+      teil(rad,[0xef4f79,0x39c9ce,0xffad2d][i%3],x+3.34*u,y+3.34*v-.48,z+.29,.74,.32,.61);
+      teil(rad,0xffeda1,x+3.34*u,y+3.34*v-.15,z+.54,.46,.24,.035);
+    }
+    teil(rad,0xffecae,x,y,z+.21,.64,.64,.4,zeit*.26);
+    for(let i=0;i<4;i++){
+      const x=(zeit*1.45+i*1.1)%32-16,y=6+Math.cos(i*2.7)+Math.sin(zeit+i)*.33;
+      for(const d of [-1,1])teil(rad,0xfff6da,x+d*.22,y,-12+i*.67,.52,.061,.12,d*Math.sin(zeit*5+i)*.6);
+    }
+    for(const m of [rad,wolken,regen])fertig(m);
+  }
   let letztes=-1;
   function zeichne(s,t,ruhig){
     const nacht=licht(s.stadtzeit??65,s.licht);
-    sonne.intensity=.56-.34*nacht;
+    sonne.intensity=.47-.23*nacht;
     sonne.color.copy(warm).lerp(kalt,nacht);
     saum.intensity=.24+.12*nacht;
-    himmel.intensity=.68-.32*nacht;
+    himmel.intensity=.60-.16*nacht;
     himmel.color.set(0xfff6ff).lerp(kalt,nacht*.72);
-    sz.background.copy(tag).lerp(abend,Math.min(1,nacht*2)).lerp(dunkel,Math.max(0,nacht*2-1));
-    sz.fog.color.copy(sz.background);
+    farbe.copy(tag).lerp(abend,Math.min(1,nacht*2)).lerp(dunkel,Math.max(0,nacht*2-1));
+    sz.fog.color.copy(farbe);
     schein.opacity=.12+.76*nacht;
-    leuchten.color.setScalar(.5+nacht*.5);
+    leuchten.color.setScalar(.89+nacht*.11);
     fenster.visible=nacht>.37;
     const q=s.lauf,ziel=ziele[q?.weg?.[q.nr]];
     ring.visible=funke.visible=!!ziel;
@@ -169,6 +222,7 @@ export function kulisse(T,sz,sonne,saum,himmel){
     if(t-letztes<1/(ruhig?8:30))return;
     letztes=t;eck.count=rund.count=0;
     const zeit=ruhig?3:t;
+    wetter(nacht,zeit,s.regen&&!ruhig);
     hafen(zeit);
     // Die Hochbahn bleibt oberhalb der Fußgängerzone.
     for(const z of [-9.8,-9.14])teil(eck,0x375978,0,3.99,z,26,.12,.14);
@@ -195,6 +249,13 @@ export function kulisse(T,sz,sonne,saum,himmel){
         teil(rund,0x283449,x+j*.1,.98,z+d*.223,.05,.07,.05);
       }
     }
+    for(const p of s.spieler)if(p.dabei&&p.pose?.i===1){
+      const u=Math.min(1,1.6-p.pose.rest),v=Math.max(0,.6-p.pose.rest);
+      const x=p.x+(4-p.x+p.pose.fehler)*u,z=p.z+(7.46-p.z)*u+v;
+      const y=1.4+.6*u+4.8*u*(1-u)-4.9*v*v;
+      teil(rund,0xff8128,x,y,z,.42,.42,.42);
+      teil(rund,0x552e20,x,y,z,.435,.039,.435,zeit*5);
+    }
     for(const p of s.spieler)if(p.dabei&&p.laterne){
       const x=p.x+.58,y=1.36+.08*Math.sin(3*zeit),z=p.z+.14;
       teil(rund,0xffc545,x,y,z,.34,.42,.34);
@@ -205,6 +266,7 @@ export function kulisse(T,sz,sonne,saum,himmel){
   }
   function entfernen(){
     sz.remove(g);
+    sz.background=new T.Color(0x8edfff);panorama.dispose();
     for(const m of teile)m.dispose();
     for(const r of [material,leuchten,box,kugel,map,schein,ebene,gold,form,ringGeo])r.dispose();
     saum.intensity=.26;himmel.intensity=.62;himmel.color.set(0xfff6ff);
