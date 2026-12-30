@@ -26,8 +26,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=836dcc651bbb";
-import { grafik,anprobe } from "./bild.mjs?v=8ebc63ac7a37";
+} from "./runde.mjs?v=66abb993b8ec";
+import { grafik,anprobe } from "./bild.mjs?v=033c1ae1c53a";
 import { netz, zufall } from "./netz.mjs?v=916f9efd790f";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -297,7 +297,7 @@ function entdecke(){
   if(p)p.stern=besuche.size===orte.length;
   if(!host)melden();
 }
-import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=3dc642ed8413";
+import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=5c4202607626";
 const wechsellicht=["Automatisch","Tag","Nacht"];
 let ergebnisBis=0,vorschlag,stempel="",uhr=performance.now();
 const anfrage=knopf("",()=>{
@@ -317,7 +317,10 @@ function strandplan(){
     ferienaktion({ziel:i});dialog.close();
   }));
   if(host)teile.push(knopf(s.regen?"Regen ausschalten":"Sommerregen",()=>{
-    s.regen=!s.regen;dialog.close();
+    s.regen=!s.regen;s.schnee=false;dialog.close();
+  }));
+  if(host)teile.push(knopf(s.schnee?"Schnee ausschalten":"Schneefall",()=>{
+    s.schnee=!s.schnee;s.regen=false;dialog.close();
   }));
   fenster("Am Wasser",text("Wähle einen Ort. Auf dem Platz erscheint dann die passende Aktion."),...teile,knopf("Profil & Belohnungen",passkarte),
     knopf("Zum Stadtplan",()=>stadtmenue(null)));
@@ -395,13 +398,26 @@ function staffelmenue(){
   teile.push(knopf("Stadtplan",()=>stadtmenue(null)),knopf("Zurück zum Platz",()=>dialog.close()));
   fenster("Sternenstaffel",...teile);
 }
+function besuchen(){
+  platz({name:look.name,stil:look.haus||0,plan:look.plan||0,deko:look.deko||0});
+}
+function einrichtung(){
+  const farbe=liste(["Sonnenloft","Rosensuite","Meeresblick"],look.haus||0,"Wohnstil");
+  const seite=liste(["Lounge links","Lounge rechts"],look.plan||0,"Grundriss");
+  const deko=liste(["Blumen","Plattenspieler","Bücher"],look.deko||0,"Tischdeko");
+  fenster("Wohnung einrichten",text("Wohnstil"),farbe,text("Grundriss"),seite,text("Tischdeko"),deko,
+    knopf("Speichern & gemeinsam besuchen",()=>{
+      Object.assign(look,{haus:farbe.selectedIndex,plan:seite.selectedIndex,deko:deko.selectedIndex});
+      speichern(key,look);besuchen();
+    },true),knopf("Zurück",markt));
+}
 function markt(){
   const l=knopf("Licht · "+(s.licht||wechsellicht[0]),()=>{
     s.licht=wechsellicht[(wechsellicht.indexOf(s.licht||wechsellicht[0])+1)%3];
     l.textContent="Licht · "+s.licht;
   });
   const teile=[knopf("Meine Profilkarte",passkarte,true),reihe(knopf("Garderobe",anziehen),knopf("Pokale",pokale))];
-  if(host)teile.push(l,knopf("Meine Wohnung besuchen",()=>platz({name:look.name,stil:look.haus||0})));
+  if(host)teile.push(l,knopf("Wohnung einrichten",einrichtung),knopf("Meine Wohnung besuchen",besuchen));
   if(look.laterne)teile.push(knopf(look.laterneAus?"Laterne anlegen":"Laterne ablegen",()=>{
     look.laterneAus=!look.laterneAus;speichern(key,look);
     if(host)einstellen(ichJetzt(),daten());else melden();dialog.close();
@@ -677,7 +693,7 @@ function abgang(k) {
 function ort(n, platz=false) {
   gastKarte=null;
   s.welt = n;
-  feld = karte(n, s.radius || 11, platz,platz?0:s.planNr);
+  feld = karte(n, s.radius || 11, platz,platz&&s.haus?(s.haus.plan===1?-2:-1):platz?0:s.planNr);
   alt = "";
 }
 function platz(haus = null) {

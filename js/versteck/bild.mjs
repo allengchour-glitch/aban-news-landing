@@ -1,3 +1,4 @@
+import {einrichten,parkett} from "./wohnung.mjs?v=790fda56c764";
 import {sammelstueck} from "./sammlung.mjs?v=23";
 import {innenwand,horizont} from "./atmosphaere.mjs?v=23";
 import {stock as stockdaten} from "./stockwerke.mjs?v=23";
@@ -15,7 +16,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=23";
 import { pflaster } from "./landschaft.mjs?v=23";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=836dcc651bbb";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=66abb993b8ec";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -721,6 +722,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
       if (n === 10 && (x + z) % 2) farbe = 0xffafa9;
       if (n === 11 && !(x % 3)) farbe = 0x977791;
       if(stadt)farbe=Math.abs(x)<=1?0xbda48c:Math.abs(x)===2?0xf3d397:Math.abs(z)%5===0?0xd3b9a2:0x61af71;
+      if(haus)farbe=[0xe8be91,0xedd2bf,0xaaccd3][stil]||grund;
       const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
       belag.feld(x, z, c.getHex());
     }
@@ -1060,7 +1062,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
     if (n === 0 || n === 6 || n === 4) kegel(g, holz, x, h + 0.41, z, 3.56, 1.33, 3.55);
     merken(g,ab,"Haus","Haus"+i);
   }
-  if (n === 0) {
+  if (n === 0 && !haus) {
     for (const x of [-6, -3])
       for (const z of [-6, -3]) {
         rund(g, 0xf2ae50, x, 0.008, z, 1.84, 0.012, 1.84);
@@ -1171,12 +1173,13 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
         kegel(g, gold, x, 0.342, 0, 0.49, 0.49, 0.49);
       }
     if (haus) {
+      einrichten(g,werkzeug,haus);
       for (let i = -2; i <= 2; i++) box(g, teppich, i, 0.019, 0, 0.998, 0.03, 3);
       ring(g, gold, 0, 0.04, 0, 2.1, 2.1, 0.068, 0, pi / 2);
     }
   }
   // Kleine Details zwischen den großen Requisiten.
-  for (let i = 0; i < (hotel||og||stadt?0:125); i++) {
+  for (let i = 0; i < (hotel||og||stadt||haus?0:125); i++) {
     const x = (Math.sin(i * 85.17) * 0.48 + Math.cos(i * 3.21) * 0.5) * (a - 1),
       z = Math.sin(i * 11.63) * (a - 1);
     const ab=g.children.length;
@@ -1194,6 +1197,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   // Die originalen Weltmatrizen stehen nach dem Bündeln fest.
   inselGruppe.userData.masken = abschliessen();
   inselGruppe.userData.belag=belag.bauen(plan);
+  if(haus)parkett(inselGruppe.userData.belag.material.map,haus,a);
   inselGruppe.add(inselGruppe.userData.belag);
   return inselGruppe;
 }
@@ -1281,7 +1285,7 @@ function schiebetueren(sz,feld,n,klang){
   }
   return {bewegen,entfernen(){sz.remove(mesh);mesh.dispose();material.dispose();}};
 }
-import {kulisse as stadtleben} from "./lichtfest.mjs?v=3dc642ed8413";
+import {kulisse as stadtleben} from "./lichtfest.mjs?v=5c4202607626";
 export function grafik(canvas,klang, eingebettet=false) {
   let innerWidth,innerHeight;
   let tueren;
@@ -1450,8 +1454,8 @@ export function grafik(canvas,klang, eingebettet=false) {
       wartet = ich === sucher && s.phase === "verstecken";
     const radius = s.phase === "platz" ? randfeld : s.radius || randfeld,
       n = s.haus ? 0 : s.welt,
-      planNr=s.phase==="platz" ? 0 : s.planNr || 0,
-      k = planNr + "/" + radius + "-" + n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
+      planNr=s.haus ? (s.haus.plan===1?-2:-1) : s.phase==="platz" ? 0 : s.planNr || 0,
+      k = planNr + "/" + radius + "-" + n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei")+"-"+(s.haus?.deko||0);
     if (k !== key) {
       if(welt)sz.remove(welt);
       for(const alt of stockwerke){
