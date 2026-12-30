@@ -80,7 +80,7 @@ export function anordnung(q,w,h,belegt,bord=h){
  return {...ort,innen:!!da,gedreht:da?Math.atan2(q.x-ort.x,ort.y-q.y):a}
 }
 
-export function kompass({gast,liste,spiel,kanal,sende,name,menue,mitbauen}){
+export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mitbauen}){
  const schild=new Map(),raum=document.createElement('div')
  raum.id='mwOrte';raum.setAttribute('role','group');raum.setAttribute('aria-label','Mitspieler auf der Karte')
  let ich=0,uhr,letztes='',zeit=0,empfangen=0,gruppe=[],tafel
@@ -171,7 +171,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name,menue,mitbauen}){
   // ein Lebenszeichen alle drei Sekunden. Keine zusätzlichen Serverzugriffe.
   let d
   if(gast){
-   if(!ich||!kanal()?.open)return
+   if(!server&&!ich||!kanal()?.open)return
    if(nun-empfangen>10000)for(const p of gruppe)p.ort=null
    d={t:'ort',ort,figur:g.figur?.()}
   }else{
@@ -214,11 +214,11 @@ export function kompass({gast,liste,spiel,kanal,sende,name,menue,mitbauen}){
    }
   },
   empfang(alle){
-   if(!ich||Date.now()-empfangen<65)return
+   if(!server&&!ich||Date.now()-empfangen<65)return
    const neu=auswahl(alle,ich)
-   if(!neu.some(p=>p.nr===0))return
+   if(!server&&!neu.some(p=>p.nr===0))return
    gruppe=neu;empfangen=Date.now()
-   return neu.find(p=>p.nr===0).name
+   return neu.find(p=>p.nr===0)?.name
   },
   abgleich(){
    if(gast?!kanal()?.open:!liste.size)return ende()

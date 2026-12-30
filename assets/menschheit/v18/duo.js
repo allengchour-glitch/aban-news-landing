@@ -1,5 +1,5 @@
 import {dauerwelt} from '../v19/dauerwelt.js?v=3c88d674e32e'
-import {gemeinschaft} from '../v19/gilde.js?v=b781f3692da1'
+import {gemeinschaft} from '../v19/gilde.js?v=7b6042dd1617'
 import {stimmenraum} from '../v19/stimmenraum.js?v=6a46d960e56f'
 
 // Privater PeerJS-Raum je Spielstand. Der Vermittler kennt nur die erste
@@ -25,7 +25,7 @@ function name(gast){
 }
 const MAX=4,block=3500,grenze=16000000
 const moeglich=['origin','village','rundgang','nacht','saga']
-export function freunde(kompass){
+export function freunde(kompass,serverkarte){
  const einladung=new URLSearchParams(location.hash.slice(1)).get('raum')
  const gast=gueltig(einladung)
  const figurKey=gast?'menschheit.figur.'+einladung.slice(0,32):null
@@ -193,6 +193,7 @@ export function freunde(kompass){
     feld.append(row)
    }
   }
+  if(!gast&&!offline&&spiel&&serverkarte)feld.append(serverkarte(spiel))
   if(!offline)bund.zeichne()
   if(spiel?.zusammen&&(!gast||bereit()))feld.append(el('button','Gemeinsam spielen',()=>{feld.close();spiel.zusammen()}))
   if(gast){
@@ -204,19 +205,7 @@ export function freunde(kompass){
   feld.scrollTop=ab
   zeigeFortschritt()
  }
- // Der Rundgang erstellt sein Menü jedes Mal neu und fokussiert es beim Öffnen.
- document.addEventListener('focusin',e=>{
-  if(!spiel||!e.target.matches?.('#muehlbach .egoMenue'))return
-  const blatt=e.target,leiste=blatt.querySelector('.mKacheln')
-  if(!leiste||leiste.querySelector('[data-fuss=freunde]'))return
-  const b=el('button','',()=>{blatt.querySelector('[data-fuss=menueZu]').click();menue()})
-  b.dataset.fuss='freunde'
-  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),pfad=document.createElementNS(ns,'path')
-  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('ico')
-  pfad.setAttribute('d','M8 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M1 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-18a4 4 0 0 1 0 8m2 3a6 6 0 0 1 5 6v1')
-  pfad.setAttribute('fill','none');pfad.setAttribute('stroke','currentColor');pfad.setAttribute('stroke-width','2')
-  svg.append(pfad);b.append(svg,el('span','Freunde'));leiste.append(b)
- })
+ rundgangFreunde(menue,()=>spiel)
  function sende(c,d){
   if(!c?.open)return false
   try{c.send(d);return true}catch{return false}
@@ -507,4 +496,20 @@ export function freunde(kompass){
    aktualisiere()
   }
  }
+}
+
+export function rundgangFreunde(menue,da){
+ // Der Rundgang erstellt sein Menü jedes Mal neu und fokussiert es beim Öffnen.
+ document.addEventListener('focusin',e=>{
+  if(!da()||!e.target.matches?.('#muehlbach .egoMenue'))return
+  const blatt=e.target,leiste=blatt.querySelector('.mKacheln')
+  if(!leiste||leiste.querySelector('[data-fuss=freunde]'))return
+  const b=el('button','',()=>{blatt.querySelector('[data-fuss=menueZu]').click();menue()})
+  b.dataset.fuss='freunde'
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),pfad=document.createElementNS(ns,'path')
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('ico')
+  pfad.setAttribute('d','M8 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M1 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-18a4 4 0 0 1 0 8m2 3a6 6 0 0 1 5 6v1')
+  pfad.setAttribute('fill','none');pfad.setAttribute('stroke','currentColor');pfad.setAttribute('stroke-width','2')
+  svg.append(pfad);b.append(svg,el('span','Freunde'));leiste.append(b)
+ })
 }
