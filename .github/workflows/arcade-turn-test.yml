@@ -69,17 +69,24 @@ jobs:
       - name: Android 15 vorbereiten
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm
           sdkmanager --install 'system-images;android-35;google_apis;x86_64' 'platforms;android-35' 'build-tools;35.0.0' emulator >/dev/null
           echo no | avdmanager create avd -n probe -k 'system-images;android-35;google_apis;x86_64'
+          ini=$(find "$HOME" -name probe.ini -print -quit)
+          test -n "$ini"
+          export ANDROID_AVD_HOME=$(dirname "$ini")
+          "$ANDROID_HOME/emulator/emulator" -list-avds
           "$ANDROID_HOME/emulator/emulator" -avd probe -no-snapshot -no-window -no-boot-anim -noaudio -gpu swiftshader_indirect -cores 2 -memory 3072 >/tmp/emu.log 2>&1 &
           echo $! > /tmp/epid
-          timeout 120 adb wait-for-device || (tail /tmp/emu.log; exit 1)
+          timeout 65 adb wait-for-device || (tail /tmp/emu.log; exit 1)
           for i in {1..100}; do
             if adb shell getprop sys.boot_completed | grep -q 1; then break; fi
             sleep 2
           done
           adb shell input keyevent 82
+          adb shell getprop ro.build.version.release
           adb shell wm size 720x1440
           adb shell wm density 300
       - name: Private Testversion installieren

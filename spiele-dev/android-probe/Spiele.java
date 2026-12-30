@@ -13,7 +13,7 @@ import java.util.regex.*;
 import java.util.zip.*;
 public final class Spiele extends Activity {
  static final String ORIGIN="https://abannews.com", HOME=ORIGIN+"/spiele?app=1";
- WebView view; ZipFile apk; PermissionRequest mic;
+ WebView view; ZipFile apk; PermissionRequest mic; boolean hintergrund;
  static boolean intern(Uri u){return "https".equals(u.getScheme())&&"abannews.com".equals(u.getAuthority());}
  String datei(Uri u){
   if(!intern(u))return null;
@@ -31,11 +31,15 @@ public final class Spiele extends Activity {
  }
  String link(Intent i){
   if(!Intent.ACTION_SEND.equals(i.getAction()))return null;
-  String t=i.getStringExtra(Intent.EXTRA_TEXT);
+  CharSequence in=i.getCharSequenceExtra(Intent.EXTRA_TEXT);
+  String t=in==null?null:in.toString();
   if(t==null||t.length()>8192)return null;
   Matcher m=Pattern.compile("https://abannews[.]com/[^\\s<>]+").matcher(t);
-  if(!m.find()||!seite(Uri.parse(m.group())))return null;
-  return m.group();
+  while(m.find()){
+   String u=m.group().replaceFirst("[.,;!…)]+$","");
+   if(seite(Uri.parse(u)))return u;
+  }
+  return null;
  }
  protected void onCreate(Bundle b){
   super.onCreate(b);
@@ -99,8 +103,9 @@ public final class Spiele extends Activity {
    }
    public void onPermissionRequestCanceled(PermissionRequest r){if(mic==r)mic=null;}
   });
-  String url=link(getIntent());view.loadUrl(url==null?HOME:url);
-  if(url==null&&Intent.ACTION_SEND.equals(getIntent().getAction()))hinweis();
+  String url=b==null?link(getIntent()):b.getString("seite");
+  view.loadUrl(url!=null&&seite(Uri.parse(url))?url:HOME);
+  if(b==null&&url==null&&Intent.ACTION_SEND.equals(getIntent().getAction()))hinweis();
  }
  void hinweis(){Toast.makeText(this,"Kein gültiger Spielelink",Toast.LENGTH_SHORT).show();}
  public void onRequestPermissionsResult(int id,String[] p,int[] g){
@@ -116,6 +121,22 @@ public final class Spiele extends Activity {
   new AlertDialog.Builder(this).setTitle("Zur Spielauswahl?").setNegativeButton("Weiterspielen",null).setPositiveButton("Zurück",(d,n)->view.loadUrl(HOME)).show();
  }
  protected void onPause(){if(view!=null)view.onPause();super.onPause();}
- protected void onResume(){super.onResume();if(view!=null)view.onResume();}
+ protected void onSaveInstanceState(Bundle state){
+  super.onSaveInstanceState(state);
+  String u=view==null?null:view.getUrl();
+  if(u!=null&&seite(Uri.parse(u)))state.putString("seite",u);
+ }
+ protected void onStop(){hintergrund=true;super.onStop();}
+ protected void onResume(){
+  super.onResume();
+  if(view==null)return;
+  view.onResume();
+  if(hintergrund){
+   hintergrund=false;
+   view.postDelayed(()->{
+    if(!isDestroyed()&&!hintergrund)view.evaluateJavascript("window.dispatchEvent(new Event('abanRueckkehr'))",null);
+   },450);
+  }
+ }
  protected void onDestroy(){if(view!=null)view.destroy();try{if(apk!=null)apk.close();}catch(Exception ignored){}super.onDestroy();}
 }

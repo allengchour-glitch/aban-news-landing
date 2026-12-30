@@ -1,5 +1,6 @@
 set -eu
-export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
+export PATH="$ANDROID_HOME/build-tools/35.0.0:$ANDROID_HOME/platform-tools:$PATH"
+SITZUNG=$(printf "%s" "Android-$SITZUNG" | sha256sum | cut -c1-32)
 jar="$ANDROID_HOME/platforms/android-35/android.jar"
 p=spiele-dev/android-probe
 mkdir -p apk/classes apk/res/drawable-nodpi apk/assets/www
