@@ -1,7 +1,6 @@
-# Auswahl nachrüsten — Trockenlauf 2026-12-30 16:29 UTC
+# Auswahl nachrüsten — scharf 2026-12-30 16:33 UTC
 
-automatisch möglich: 0 · MANUELL: 1 · Fehler: 0
+umgebaut: 2 · MANUELL: 0 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Sportuhr mit Metallband und Chronograph (``): nicht mehr aktiv

@@ -1,0 +1,34 @@
+{
+ "verboten": [
+  {
+   "id": "16851033555335",
+   "grund": "Bekannte Figur Alice im Wunderland mit Namenszug und Teetassen auf dem Tuch.",
+   "titel": "Quadratisches Seidentuch mit Blumenmotiv"
+  },
+  {
+   "id": "16853762376071",
+   "grund": "Babytragetuch in Beutelform mit Einzelring ohne Angaben zu Traglast und Sicherung. Erstickungsgefahr bei ungünstiger Lage.",
+   "titel": "Tragetuch mit Ringverschluss und Pflanzendruck"
+  }
+ ],
+ "melden": [
+  {
+   "id": "16853753463175",
+   "titel": "Poncho mit Kapuze und Fransen",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen verschiedene Ausführungen ohne Auswahl. Bitte Liefermodell prüfen."
+  },
+  {
+   "id": "16853757198727",
+   "titel": "Schal mit Motiv und seitlicher Klammer",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen verschiedene Ausführungen ohne Auswahl. Bitte Liefermodell prüfen."
+  },
+  {
+   "id": "16853758476679",
+   "titel": "Schal mit Blumenmuster und Blockstreifen",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen verschiedene Ausführungen ohne Auswahl. Bitte Liefermodell prüfen."
+  }
+ ]
+}
