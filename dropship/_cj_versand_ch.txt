@@ -4285,3 +4285,6 @@ gid://shopify/Product/16800048251271	ok	LED-Gesichtsmaske für die Gesichtspfleg
 gid://shopify/Product/16800372359559	ok	LED-Gesichtsmaske mit Fernbedienung, Weiss oder Gold
 gid://shopify/Product/16804097786247	ok	Elektrisches Hautmassagegerät mit 6 Funktionen
 gid://shopify/Product/16808693531015	ok	Projektor S40 H713 – 120 ANSI-Lumen
+gid://shopify/Product/15447561765249	ok	Multifunktionales 3-in-1 Wireless Ladegerät mit Licht
+gid://shopify/Product/15448877203841	ok	Smartwatch mit Herzfrequenzmessung · Damen, Armband-Design
+gid://shopify/Product/15449129615745	ok	S80 HD Outdoor-Sportkamera mit Bildstabilisator

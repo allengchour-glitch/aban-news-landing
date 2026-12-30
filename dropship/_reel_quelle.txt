@@ -929,3 +929,4 @@ CJBHNSNS03334-Gray-34	2026-12-30	vorrat	540	schnitt-3	schwach<720
 CJLY205448107GT	2026-12-30	vorrat	686	schnitt-3	schwach<720
 CJNS175723101AZ	2026-12-30	vorrat	960	schnitt-3	
 CJLY150630701AZ	2026-12-30	vorrat	960	schnitt-3	
+CJLY181494525YB	2026-12-30	vorrat	540	ready	schwach<720
