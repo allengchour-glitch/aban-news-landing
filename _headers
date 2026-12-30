@@ -166,7 +166,7 @@
   ! Permissions-Policy
   Permissions-Policy: camera=(), microphone=(self), geolocation=(), interest-cohort=()
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://peerjs.92k.de wss://peerjs.92k.de; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://menschheit-inseln.allengchour.workers.dev wss://menschheit-inseln.allengchour.workers.dev https://0.peerjs.com wss://0.peerjs.com https://peerjs.92k.de wss://peerjs.92k.de; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'none'; object-src 'none'
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
 
@@ -174,7 +174,7 @@
   ! Permissions-Policy
   Permissions-Policy: camera=(), microphone=(self), geolocation=(), interest-cohort=()
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://peerjs.92k.de wss://peerjs.92k.de; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://menschheit-inseln.allengchour.workers.dev wss://menschheit-inseln.allengchour.workers.dev https://0.peerjs.com wss://0.peerjs.com https://peerjs.92k.de wss://peerjs.92k.de; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'none'; object-src 'none'
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
 

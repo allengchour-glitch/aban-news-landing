@@ -1,5 +1,6 @@
-import {freunde} from '../v18/duo.js?v=375951136618'
-import {kompass} from './kompass.js?v=9d9840dbd499'
+import {servergast,serverkarte,serverliste} from './serverstadt.js?v=c99a4f696657'
+import {freunde} from '../v18/duo.js?v=17e7248ec6e3'
+import {kompass} from './kompass.js?v=e1d50ee32488'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
@@ -97,7 +98,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=47c1687b2230',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=74dfbbd65c9c',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -135,6 +136,7 @@ function staende(){
   (aktiv?'':'<button class="klein" aria-label="Lokale Welt löschen" data-weg="'+i+'">'+icon('weg')+'</button>')+'</div></div>'
  }).join('')+'</div>':'<p>Hier erscheinen deine Welten, sobald du spielst.</p>')+
  '<button id="noch" class="aktion">Neue Welt</button>'+(k?'<button class="textknopf" id="abruf">Online-Stand neu laden</button>':'<button class="textknopf" id="abruf">Mit Spielercode anmelden</button>'))
+ serverliste(feld)
  $('noch').onclick=neueWelt
  $('abruf').onclick=()=>k?mache(()=>eintritt(konto.code)):login()
  for(const b of feld.querySelectorAll('[data-lade]'))b.onclick=()=>spielen(welten[b.dataset.lade].id)
@@ -209,7 +211,7 @@ $('ton').onclick=async()=>{
  if(!lied.src)lied.src=new URL('../v1/keim.mp3',import.meta.url)
  try{await lied.play();if(!gestartet)$('ton').innerHTML=icon('ton')+'Musik aus'}catch{if(!gestartet)info('Die Musik konnte nicht starten.')}
 }
-const duo=freunde(kompass)
+const duo=servergast(kompass)||freunde(kompass,serverkarte)
 function spielen(key,modus='',titel='',bach=false,zeit=5){
  if(gestartet)return
  gestartet=true
@@ -282,7 +284,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=47c1687b2230',import.meta.url)
+ script.src=new URL('./welt.js?v=74dfbbd65c9c',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
@@ -297,7 +299,7 @@ $('weiter').onclick=()=>{
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 async function start(){
  if(duo.gast){
-  info('Dein Besuch beginnt, sobald die Stadt geöffnet ist.')
+  info(duo.server?'Verbindung zur Serverstadt …':'Dein Besuch beginnt, sobald die Stadt geöffnet ist.')
   return duo.besuch(()=>spielen(id(),duo.boot.mode))
  }
  // Nur der einladende Tab hat diesen Schlüssel. Nie eine vorhandene Welt freigeben.

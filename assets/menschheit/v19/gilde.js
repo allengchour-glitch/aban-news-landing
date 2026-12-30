@@ -1,5 +1,5 @@
 // Untermenüs bleiben bei Positions- und Verbindungswechseln aufgeklappt.
-export function gemeinschaft({feld,el,gast,spiel,recht,schritt,dauer,ton,live}){
+export function gemeinschaft({feld,el,gast,server=false,spiel,recht,schritt,dauer,ton,live}){
  const offen=new Set()
  let entwurf='',antwort='',wartet=false
  function abschnitt(art,titel,status){
@@ -14,9 +14,9 @@ export function gemeinschaft({feld,el,gast,spiel,recht,schritt,dauer,ton,live}){
   // Auch die vorige Stadt verwendet das Freunde-Menü. Erst der neue
   // Spielkern liefert Gilden und kann Dauerbesuche nachrechnen.
   if(spiel()&&!spiel().gilde)return
-  for(const d of feld.querySelectorAll('.mwBund'))d.remove()
+  for(const d of feld.querySelectorAll('.mwBund:not(.mwServer)'))d.remove()
   const a=dauer.info()
-  if(!gast||dauer.eingeladen){
+  if(!server&&(!gast||dauer.eingeladen)){
    const d=abschnitt('welt','Dauerwelt',gast?live()?'Live':dauer.fern?'Besuch':'Öffnen':a.url?'Aktiv':'Aus')
    if(gast){
     if(dauer.fern)d.append(el('b',a.weiter?'Die Stadt holt einen Tag je Stunde nach.':'Die Spielleitung hat die Uhr angehalten.'))
@@ -98,9 +98,9 @@ export function gemeinschaft({feld,el,gast,spiel,recht,schritt,dauer,ton,live}){
  }
  function aktuell(){
   if(!feld.open)return
-  const ab=feld.scrollTop,ende=feld.querySelector('.mwBund')?.previousElementSibling
+  const ab=feld.scrollTop,ende=feld.querySelector('.mwBund:not(.mwServer)')?.previousElementSibling
   zeichne()
-  if(ende?.isConnected)ende.after(...feld.querySelectorAll('.mwBund'))
+  if(ende?.isConnected)ende.after(...feld.querySelectorAll('.mwBund:not(.mwServer)'))
   feld.scrollTop=ab
  }
  return {zeichne,aktuell,wechsel(){entwurf=antwort='';offen.clear()}}
