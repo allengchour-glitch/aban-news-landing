@@ -51,13 +51,66 @@ export function kulisse(T,sz,sonne,saum,himmel){
     m.instanceMatrix.needsUpdate=true;
     if(m.instanceColor)m.instanceColor.needsUpdate=true;
   }
+  // Drei Uferseiten außerhalb der begehbaren Fläche, in einem statischen Modell.
+  const kai=satz(box,material,640);
+  teil(kai,0x147698,0,-1.27,0,96,.6,96);
+  for(const seite of [-1,0,1]){
+    const steg=(c,x,y,z,w,h,d)=>seite
+      ?teil(kai,c,z*seite,y,x,d,h,w):teil(kai,c,x,y,z,w,h,d);
+    steg(0x249eb4,0,-.99,13.55,23.2,.11,4);
+    steg(0x42bfc2,0,-.93,12.22,23.2,.05,1.28);
+    steg(0x513f42,0,-.42,12,23.18,.24,.96);
+    for(let i=-22;i<=22;i++){
+      steg(i%3?0xd89960:0xe8b571,i*.51,-.21,12.01,.486,.18,1.01);
+      if(i%4)continue;
+      steg(0x564147,i*.51,-.42,12.47,.18,1.68,.18);
+      steg(0xffcf89,i*.51,.43,12.47,.22,.08,.22);
+    }
+    steg(0x895744,0,.23,12.47,20.45,.09,.09);
+    for(const x of [-7.8,0,7.8]){
+      for(let i=0;i<9;i++)steg(i%2?0xc68a59:0xe4a56b,x,-.21,12.66+.26*i,1.42,.17,.24);
+      for(const d of [-.61,.61])steg(0x573b34,x+d,-.53,14.71,.16,1.41,.16);
+    }
+    for(let i=0;i<48;i++){
+      const z=12.8+(i*3.47)%10;
+      steg(i%4?0x72cbd7:0xd4fff7,(i*7.15)%28-14,z<15.55?-.91:-.95,z,.2+(i%5)*.15,.018,.059);
+    }
+  }
+  fertig(kai);
+  const boote=satz(box,material,90);
+  function hafen(zeit){
+    boote.count=0;
+    for(let i=0;i<5;i++){
+      const x=[-9.95,-5,-2.1,3.15,9.95][i]+.18*Math.sin(.53*zeit+i),z=i%2?15.95:13.87;
+      const y=-.62+.08*Math.sin(zeit*1.9+i*3);
+      const farbe=[0xff7551,0x53dfaa,0xffbc42,0x7fc2fc,0xef6780][i];
+      teil(boote,farbe,x,y,z,2.26,.48,1.02);
+      teil(boote,0xfff7d7,x,y+.23,z,2.32,.14,1.07);
+      teil(boote,0x263e5a,x,y+.31,z,1.91,.05,.86);
+      teil(boote,0xffeac5,x-.17,y+.56,z,1.08,.54,.79);
+      teil(boote,0x214669,x-.17,y+.6,z,1.12,.28,.82);
+      teil(boote,farbe,x-.17,y+.88,z,1.22,.16,.89);
+      teil(boote,0x4c3c3b,x-.36,y+1.26,z,.05,.72,.05);
+      teil(boote,0xffcf59,x-.12,y+1.5,z,.46,.23,.04);
+    }
+    for(let i=0;i<34;i++){
+      const u=zeit*.86+i*1.47;
+      teil(boote,0xb6f4ef,(i*7.25)%26-13+.24*Math.sin(u),-.887,13+i%3+.15*Math.cos(u),.43+.3*Math.cos(u),.01,.046);
+    }
+    fertig(boote);
+  }
   const cv=document.createElement("canvas");cv.width=cv.height=64;
   const ctx=cv.getContext("2d"),grad=ctx.createRadialGradient(32,32,0,32,32,32);
   grad.addColorStop(0,"#ffffff");grad.addColorStop(.36,"#ffffff60");grad.addColorStop(1,"#ffffff00");
   ctx.fillStyle=grad;ctx.fillRect(0,0,64,64);
   const map=new T.CanvasTexture(cv);
   const schein=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
-  const ebene=new T.PlaneGeometry(),kegel=satz(ebene,schein,48);
+  const ebene=new T.PlaneGeometry(),kegel=satz(ebene,schein,60);
+  for(const seite of [-1,0,1])for(const ort of [-7.8,0,7.8]){
+    const x=seite?14.71*seite:ort+.61,z=seite?ort+.61:14.71;
+    teil(lampe,0xffdb81,x,.25,z,.18,.23,.18);
+    teil(kegel,0xffb34f,x,.29,z,1.45,1.45,1,0,0,-.74);
+  }
   for(const x of [-2,2])for(const z of [-8,-2,2,8]){
     teil(lampe,0xffefb0,x,2.29,z,.47,.56,.47);
     teil(kegel,0xffcc77,x,2.3,z+.13,1.8,1.8,1,0,0,-.65);
@@ -116,6 +169,7 @@ export function kulisse(T,sz,sonne,saum,himmel){
     if(t-letztes<1/(ruhig?8:30))return;
     letztes=t;eck.count=rund.count=0;
     const zeit=ruhig?3:t;
+    hafen(zeit);
     // Die Hochbahn bleibt oberhalb der Fußgängerzone.
     for(const z of [-9.8,-9.14])teil(eck,0x375978,0,3.99,z,26,.12,.14);
     for(const x of [-9,-4,4,9])teil(eck,0x426a83,x,2,-9.48,.31,4,.46);

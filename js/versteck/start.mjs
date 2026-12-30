@@ -27,7 +27,7 @@ import {
   garten,
   punkte,
 } from "./runde.mjs?v=836dcc651bbb";
-import { grafik } from "./bild.mjs?v=96b97252511b";
+import { grafik } from "./bild.mjs?v=36c335a1c75f";
 import { netz, zufall } from "./netz.mjs?v=7b86f371e5f7";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -246,7 +246,7 @@ function entdecke(){
   if(p)p.stern=besuche.size===orte.length;
   if(!host)melden();
 }
-import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=e78d77ca8463";
+import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=d90ff01bf12e";
 const wechsellicht=["Automatisch","Tag","Nacht"];
 let ergebnisBis=0,vorschlag,stempel="",uhr=performance.now();
 const anfrage=knopf("",()=>{
