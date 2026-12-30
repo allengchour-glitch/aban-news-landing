@@ -34,7 +34,7 @@ export function freunde(kompass){
  const status=()=>offline||!navigator.onLine?'Offline':(gast?bereit():offen)?'Verbunden':gast&&host?'Stadt wird geladen …':'Verbinde …'
  // Ein wechselnder Sitz ist kein Eigentumsnachweis. Der private Wert
  // bleibt bei diesem Gast und der Spielleitung, im Spielstand steht nur sein Hash.
- let sitz=0,folge=0,anfrage,heimId,hof
+ let sitz=0,folge=0,vergabe=0,anfrage,heimId,hof
  if(gast){
   const key='menschheit.hof.'+einladung.slice(0,32)
   hof=lese(key)
@@ -266,7 +266,7 @@ export function freunde(kompass){
     }else{
      const belegt=new Set(Array.from(liste.values(),p=>p.nr))
      const id=[1,2,3,4].find(n=>!belegt.has(n))
-     liste.set(c,{name:d.name.trim().slice(0,24)||'Gast',nr:id,darf:false,i:0})
+     liste.set(c,{name:d.name.trim().slice(0,24)||'Gast',nr:id,spur:++vergabe,darf:false,i:0})
      sende(c,{t:'hello',name:rufname(),nr:id,team:!!orte})
      orte?.begruesse(c)
      if(gueltig(d.hof)&&crypto.subtle){

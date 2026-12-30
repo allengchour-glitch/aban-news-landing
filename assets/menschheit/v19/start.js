@@ -1,5 +1,5 @@
-import {freunde} from '../v18/duo.js?v=52f94b78b071'
-import {kompass} from './kompass.js?v=f03f513c69d7'
+import {freunde} from '../v18/duo.js?v=30c6bbdf6e13'
+import {kompass} from './kompass.js?v=9d9840dbd499'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
@@ -97,7 +97,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=55d5547476cf',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=087cc6deaf8d',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -282,7 +282,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=55d5547476cf',import.meta.url)
+ script.src=new URL('./welt.js?v=087cc6deaf8d',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
