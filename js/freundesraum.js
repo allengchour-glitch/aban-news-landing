@@ -54,7 +54,7 @@ window.Freundesraum=(()=>{
       senden({pause:document.hidden});
     }
     function sichtbar(){
-      zuletzt=Date.now();puls();
+      zuletzt=Date.now();puls();if(!document.hidden)zeichnen();
     }
     document.addEventListener("visibilitychange",sichtbar);
     const takt=setInterval(()=>{
@@ -84,28 +84,53 @@ window.Freundesraum=(()=>{
         localStorage.setItem(profil,JSON.stringify({...platz,verlauf:zeilen}));
       }catch{info.textContent="Verlauf nur für diese Runde."}
     }
+    // Nur tatsächlich angezeigte Nachrichten bestätigen, auch nach einem App-Wechsel.
+    const sichtbarGelesen=new IntersectionObserver(einträge=>{
+      if(weg||document.hidden||s.status!=="connected")return;
+      for(const e of einträge){
+        const id=e.target.dataset.brief;
+        if(!e.isIntersecting||!e.target.isConnected||!id)continue;
+        if(chat.open!==chat.contains(e.target)||(!chat.open&&document.querySelector("dialog[open]")))continue;
+        const z=zeilen.find(q=>q.id===id&&!q.eigen);
+        if(z&&!z.bestaetigt){z.bestaetigt=true;senden({gesehen:id})}
+      }
+    });
     function zeichnen(){
+      sichtbarGelesen.disconnect();
       log.replaceChildren();
       const lobby=el("log");lobby.replaceChildren();
       for(const z of zeilen){
         const line=document.createElement("div");
         line.textContent=new Date(z.um).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" · "+z.name+" · "+z.text;
+        if(z.eigen&&z.bestaetigt)line.append(" ✓✓");
         lobby.append(line);
         const p=document.createElement("p"),b=document.createElement("strong");
         b.textContent=z.name+" · "+new Date(z.um).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+        if(z.eigen&&z.bestaetigt)b.append(" · Gesehen");
         p.append(b,document.createTextNode(z.text));log.append(p);
+        if(z.id&&!z.eigen&&!z.bestaetigt){
+          for(const n of [p,line]){n.dataset.brief=z.id;sichtbarGelesen.observe(n)}
+        }
       }
       lobby.scrollTop=lobby.scrollHeight;log.scrollTop=log.scrollHeight;
+      el("privatAuf").textContent=neu?"Privater Chat · "+neu:"Privater Chat";
       el("duoText").textContent=neu?"Chat · "+neu:"Chat";
     }
-    function zeile(von,text,eigen){
+    function schreiben(text){
+      if(s.status!=="connected")return;
+      const id=crypto.randomUUID();
+      s.send({type:"chat",text,id});zeile("Du",text,true,id);
+    }
+    function zeile(von,text,eigen,id){
+      if(typeof id!=="string"||!/^[a-f0-9-]{36}$/.test(id))id=undefined;
       tipptBis=0;anzeige();
-      zeilen.push({name:von,text,um:Date.now()});
+      zeilen.push({name:von,text,um:Date.now(),id,eigen});
       if(zeilen.length>40)zeilen.shift();
       if(!eigen&&!chat.open&&window.KoopRaum.spiel)neu++;
       zeichnen();sichern();
     }
     function malen(){
+      el("privatAuf").hidden=s.status!=="connected";
       taste.hidden=!!platz||s.status!=="connected";
       taste.textContent=bereit?"Anfrage zurückziehen":partner?"Raum ebenfalls speichern":"Raum speichern";
       info.textContent=platz?"Gespeichert · 40 Nachrichten auf diesem Gerät":bereit?"Warte auf Zustimmung …":
@@ -131,6 +156,10 @@ window.Freundesraum=(()=>{
     s.onMessage(m=>{
       if(weg||m?.type!=="duo1")return;
       signal(m);
+      if(typeof m.gesehen==="string"){
+        const z=zeilen.find(q=>q.eigen&&q.id===m.gesehen);
+        if(z&&!z.bestaetigt){z.bestaetigt=true;zeichnen();sichern()}
+      }
       if(platz&&m.neu===true)wieder();
       if(platz||typeof m.bereit!=="boolean")return;
       partner=m.bereit;
@@ -143,26 +172,33 @@ window.Freundesraum=(()=>{
       if(st!=="connected"){bereit=partner=false;angebot=""}
       malen();
     });
-    el("duoText").onclick=()=>{
-      neu=0;chat.showModal();zeichnen();el("duoInput").focus();
+    const pokalAus=window.duoPokal(s,()=>platz,liste=>{
+      if(platz){platz.pokal=liste;sichern()}
+    },name);
+    const tonAus=window.duoAudio(s,()=>{
+      if(!chat.open)neu++;
+      zeichnen();
+    });
+    el("privatAuf").onclick=el("duoText").onclick=()=>{
+      neu=0;chat.showModal();zeichnen();
     };
     el("duoZu").onclick=()=>chat.close();
     for(const b of el("duoEmoji").children)b.onclick=()=>{
       if(s.status!=="connected")return;
       const text=b.textContent;
-      s.send({type:"chat",text});zeile("Du",text,true);
+      schreiben(text);
     };
     el("duoForm").onsubmit=e=>{
       e.preventDefault();
       const text=el("duoInput").value.trim();
       if(!text||s.status!=="connected")return;
-      s.send({type:"chat",text});zeile("Du",text,true);el("duoInput").value="";
+      schreiben(text);el("duoInput").value="";
     };
     el("duoWechsel").onclick=()=>window.KoopRaum.auswahl();
     if(platz)aktiv(true);
     malen();zeichnen();
-    return {zeile,platz:()=>platz,stop(){
-      clearInterval(takt);clearTimeout(warten);
+    return {zeile,schreiben,platz:()=>platz,stop(){
+      sichtbarGelesen.disconnect();pokalAus();tonAus();clearInterval(takt);clearTimeout(warten);
       document.removeEventListener("visibilitychange",sichtbar);
       tipptBis=wegBis=0;anzeige();
       weg=true;chat.close();log.replaceChildren();el("duoInput").value="";

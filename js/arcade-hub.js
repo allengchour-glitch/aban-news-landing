@@ -360,6 +360,7 @@
 
   /* ---------- Kopf und Liste ---------- */
   function status(q) {
+    if(q.inaktiv)return "Zuletzt aktiv";
     if (q.lobby) return q.lobby === "frei" ? O.SPIELE[q.spiel]?.n || "Platz frei" : "Besetzt";
     return aktuell(q) ? "Sucht · " + O.SPIELE[q.suche.spiel].n : O.SPIELE[q.spiel]?.n || "Online";
   }
@@ -402,7 +403,8 @@
       stern.setAttribute("aria-pressed",String(aktiv));
       stern.setAttribute("aria-label",f.name+" als Favorit");
       reihe.append(stern,taste);zeilen.push(reihe);
-      if(da&&O.SPIELE[da.spiel]?.n)zeilen.push(el("small","","Spielt gerade · "+O.SPIELE[da.spiel].n));
+      if(da?.inaktiv)zeilen.push(el("small","","Zuletzt aktiv"));
+      else if(da&&O.SPIELE[da.spiel]?.n)zeilen.push(el("small","","Spielt gerade · "+O.SPIELE[da.spiel].n));
     }
     zeilen.push(verwalten,el("h3","","Gemerkte Spielnamen"),el("small","","Nur auf diesem Gerät. Namen können mehrfach vorkommen."));
     const anfang=zeilen.length;
@@ -499,7 +501,7 @@
       online.textContent = frei ? "Beitreten" : n ? "Online · " + n + (n === 1 ? " sucht" : " suchen") :
         "Öffentlich";
     }
-    $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" : (liste.filter(q => !q.self).length + Number(O.sichtbar)) + " online";
+    $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" : (liste.filter(q => !q.self && !q.inaktiv).length + Number(O.sichtbar)) + " online";
     if(gruppenOnline.length){
       const n=gruppenOnline.reduce((sum,g)=>sum+g.namen.length,0);
       $("zahl").textContent=n+" in Gruppen";
