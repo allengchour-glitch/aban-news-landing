@@ -53,6 +53,16 @@ pause_kuehlt() {
 # Shopify-Aussetzer um 02:17 legte sechs Läufe bis morgen still (Neuheiten-Rotation der Startseite, Google-Kanal-
 # Säuberung, Querbeet, leere Kollektionen, Versandprofil, Versandschwelle). Wahr, wenn das Log mit einem Fehler
 # endet, der letzte Versuch ≥ 60 min her ist und heute höchstens 3 Nachholversuche liefen.
+# absturz_vor_fertig LOG — 30.12.2026: endet der letzte Lauf mit einem Python-Absturz DIREKT vor der FERTIG-Zeile?
+# GEMESSEN 30.12. 10:39: der Kassen-Sentinel starb an «dauerhaft gedrosselt» (Python-Absturz = Exit 1), das Protokoll schrieb trotzdem
+# «FERTIG kassen-sentinel (Exit 1)», weil Exit 1 dort «Befund» heisst. Folge: 12 h ohne Kassenprüfung, kein Nachholen. Dasselbe gilt für
+# jeden Block der Form «python3 x.py; echo FERTIG» (13 Tageswächter). Ein abgefangener Traceback mitten im Lauf zählt nicht.
+# Test: automation/aufseher_nachholen_test.sh
+absturz_vor_fertig() {
+  letzter_lauf "$1" | awk 'NF{v3=v2; v2=v1; v1=$0; if($0 ~ /^Traceback \(most recent call last\)/) t=1}
+    /FERTIG/{ if(t && (v2 ~ E || v3 ~ E)) x=1; else x=0; t=0 } BEGIN{E="^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception|Timeout|Expired|Interrupt)(:|$)"} END{exit x?0:1}'
+}
+
 absturz_nachholen() {
   local log="$1" a z n
   [ -f "$log" ] || return 1
@@ -68,7 +78,8 @@ absturz_nachholen() {
     # «PAUSE (Kollektionen nicht ladbar)»: 13 h «erledigter Tag», obwohl die Eingabe längst da war). Nur die letzte Zeile — ein FERTIG danach hebt sie auf.
     # Prüfung 19.10. (aufseher F1): ein FERTIG NACH dem Fehler heisst «nachgeholt und sauber beendet» — sonst blieb der alte Traceback in den letzten 3 Zeilen stehen und löste bis zu 2 überflüssige Läufe/Tag aus
     tail -n 3 "$log" | awk '/FERTIG/{f=0; next} /Traceback|Error|Exception/{f=1} END{exit f?0:1}' \
-      || tail -n 1 "$log" | grep -qE "^([0-9:]{8} |[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]{8,12}Z )?PAUSE" || return 1
+      || tail -n 1 "$log" | grep -qE "^([0-9:]{8} |[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]{8,12}Z )?PAUSE" \
+      || absturz_vor_fertig "$log" || return 1
   fi
   z="/tmp/_nachgeholt_$(basename "$log" .log)_$(date -u +%Y%m%d)"
   n=$(cat "$z" 2>/dev/null); case "$n" in (''|*[!0-9]*) n=0 ;; esac

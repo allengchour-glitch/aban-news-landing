@@ -64,6 +64,8 @@ PRUEFUNGEN = [
     # 17.12.2026 Verkaufsklasse K1 (dropship/VERKAUFSKLASSE-1712.md): Kollektionskopf am Handy schlank (Marke LX-KOLLKOPF-HANDY-1712 in sections/lx-collection-welten.liquid) —
     # ⚠️, wenn die Section überschrieben wurde; dazu die hermetischen Tests von Patch und Messgerät (Preis-im-ersten-Bildschirm-Urteil mit Ködern).
     ("KOLLKOPF-HANDY", ["python3", "automation/kollkopf_handy_1712.py", "--pruefen"], "exit", "--pruefen"),
+    # 30.12.2026: abgestürzte Wächter mit FERTIG-Zeile werden nachgeholt (Kassen-Sentinel, 12 h ohne Prüfung)
+    ("AUFSEHER-NACHHOLEN-TEST", ["bash", "automation/aufseher_nachholen_test.sh"], "exit", "_test.sh"),
     ("KOLLKOPF-HANDY-TEST", ["python3", "automation/kollkopf_handy_1712.py", "--selbsttest"], "exit", "--selbsttest"),
     ("KOLL-ERSTER-BILDSCHIRM-TEST", [NODE, "automation/kollektion_erster_bildschirm.mjs", "--selbsttest"], "exit", "--selbsttest"),
     # 17.12.2026 Verkaufsklasse K2: besuchte Produktseiten (30 T, Menschen), die nicht aktiv sind und keine Weiterleitung haben (= 404) — nur lesen.

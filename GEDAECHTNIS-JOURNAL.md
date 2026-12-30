@@ -7,6 +7,17 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 ⏱️ Ein abgestürzter Wächter galt als erledigt
+
+Runde 20:25 UTC (sparsam). Bestellungen: nur #1072 offen, bezahlt, wartet auf Versand. Mails: nichts zu tun. Erinnerungen und Social-Plan (bis 06.01.) in Ordnung.
+- **Gemessen:** Der Kassen-Sentinel (prüft alle 12 h, ob jede Warensorte an der Kasse einen Versandtarif hat) starb um 10:39 UTC an «dauerhaft gedrosselt». Ein Python-Absturz endet mit Exit 1, und Exit 1 heisst bei ihm «Befund». Im Protokoll stand darum «FERTIG», und niemand holte die Prüfung nach. Dasselbe konnte 13 weiteren Tageswächtern der Form «python3 x.py; echo FERTIG» passieren.
+- **Behoben an einer Stelle:** `absturz_vor_fertig` in `fixer_keepalive.sh`, genutzt von `absturz_nachholen` (127 Aufrufe). Steht direkt vor dem FERTIG ein Python-Absturz, wird der Lauf nachgeholt (höchstens dreimal am Tag). Ein abgefangener Fehler mitten im Lauf zählt nicht. Test `automation/aufseher_nachholen_test.sh` 9/9, die alte Fassung fällt in drei Fällen durch; läuft täglich in `taegliche_pruefungen.py`.
+- **Nachgeholt:** 6 Schichten, 22 Ausführungen, Schweiz und Liechtenstein, 0 Befunde.
+- **Lederprüfung fertig:** 501 Artikel bei CJ nachgesehen, 161 Texte berichtigt; bei acht Titeln stand «Leder» oder «Wildleder», CJ nennt Kunstleder (`dropship/texte-von-hand/3012-leder.jsonl`, `massnahmen/3012-leder.jsonl`).
+- **Kleine Reste:** 258 Schweizer Sticker haben jetzt die Google-Kategorie «Decorative Stickers» statt nur «Arts & Entertainment», Kissenrolle 15449600491905 mit Sicherheitshinweis, Kollektionsbilder für `schweiz-t-shirts` und `tassen-kaffeebecher-motive`, zwei eigene Probedateien gelöscht.
+- **UptimeRobot (vom Betreiber heute angelegt):** Der Monitor auf `abannews.com/api/umleitung` meldet «down», weil die Spieleseite archiviert ist (HTTP 410, gewollt). Dem Betreiber einmal gesagt.
+- **ChatGPT:** Pakete 39, 40 und 80 liegen in PR #3685 und werden dort noch nachgebessert (letzte Änderung 19:53 UTC). Abnahme, sobald rund zehn Pakete da sind.
+
 ## 30.12.2026 🖨️ Eigene Druckware: graue Quadrate, halb so grosse Sticker, Zoll statt Zentimeter
 
 Beim Abnehmen der ChatGPT-Lieferung 7 (Pakete 33–38 und 79) fiel auf, dass 83 Taschen, Kissen, Mauspads und Magnete nur das Motiv zeigen. Beim Nachsehen kamen fünf echte Mängel heraus, alle mit Printfuls Bildgenerator oder Datenblatt GEMESSEN:
