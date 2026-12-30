@@ -570,7 +570,11 @@
       online.textContent = frei ? "Beitreten" : n ? "Online · " + n + (n === 1 ? " sucht" : " suchen") :
         "Öffentlich";
     }
-    $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" : (liste.filter(q => !q.self && !q.inaktiv).length + Number(O.sichtbar)) + " online";
+    const onlineZahl=liste.filter(q=>!q.self&&!q.inaktiv).length+Number(O.sichtbar);
+    const imRaum=gruppenOnline.reduce((n,g)=>n+g.namen.length,0);
+    // Die Raumliste kennt keine Profil-IDs. Beide Gruppen können sich überschneiden.
+    $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" :
+      imRaum&&!onlineZahl ? imRaum+(gruppenOnline.length===1?" im Raum":" in Räumen") : onlineZahl+" online";
     const offen=gruppenOnline.filter(g=>g.namen.length<12).length;
     $("oeffentlichInfo").textContent=(offen?offen+(offen===1?" offener Raum":" offene Räume")+" · ":"")+"Öffentlich mit deinem Spielnamen";
     $("leute").hidden = !andere.length;
@@ -581,7 +585,7 @@
       : $("personen").value && !andere.length ? "Keine weiteren Treffer."
       : !andere.length && !gruppenOnline.length && platz===null ? "Noch niemand da." : "";
     const wartet = anmeldungLaeuft?.profil === p && !O.sichtbar;
-    $("geh").hidden = O.sichtbar || wartet || !!gruppenOnline.length;
+    $("geh").hidden = O.sichtbar || wartet;
     $("sichtbarInfo").hidden = !O.sichtbar && !wartet;
     $("sichtbarText").textContent = wartet ? "Verbindung zur Lobby …" :
       O.sichtbar ? "Öffentlich sichtbar als " + O.spielname + "." : "";
