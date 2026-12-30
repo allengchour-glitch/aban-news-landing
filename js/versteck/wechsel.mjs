@@ -1,4 +1,4 @@
-import {gruppenrunde} from "./gruppenrunde.mjs?v=1";
+import {gruppenrunde} from "./gruppenrunde.mjs?v=fe415895b68a";
 // Der Gruppenkanal bleibt offen. Pro Paar bekommt der vorhandene
 // Arcade-Spielwechsel nur die Nachrichten der beiden zugehörigen Plätze.
 export function wechsel(istHost, ich, netz, stop, fehler) {

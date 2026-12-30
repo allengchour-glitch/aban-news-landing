@@ -1,5 +1,5 @@
 // Eine Runde pro Gruppe. Der Gruppenhost ordnet jede Aktion ihrem Sitz zu.
-import {arena} from "./arena.mjs?v=1";
+import {arena} from "./arena.mjs?v=8e8a7e5e56eb";
 const wettkampf={wort:"wort-des-tages",bruecke:"wortbruecke",sprung:"neon-jump",racer:"neon-racer"};
 function element(el,tag,text){
   const n=document.createElement(tag);

@@ -10,7 +10,7 @@ import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=23";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=20";
-import { wechsel } from "./wechsel.mjs?v=26";
+import { wechsel } from "./wechsel.mjs?v=e91ae4279096";
 import {
   neu,
   vorlauf,
