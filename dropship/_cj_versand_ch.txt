@@ -4280,3 +4280,8 @@ gid://shopify/Product/15525502288257	ok	Smartwatch mit rundem Display und Metall
 gid://shopify/Product/16639278481799	ok	Fahrradrucksack mit LED-Warnlicht
 gid://shopify/Product/16744054423943	ok	LED-Neonschild mit zwei anstossenden Bierkrügen
 gid://shopify/Product/16769318191495	ok	SD30 Mini-Beamer für Kinder · 20–80 Zoll
+gid://shopify/Product/16769666908551	ok	Smartwatch DK10 mit Bluetooth, Musik & Herzfrequenz
+gid://shopify/Product/16800048251271	ok	LED-Gesichtsmaske für die Gesichtspflege
+gid://shopify/Product/16800372359559	ok	LED-Gesichtsmaske mit Fernbedienung, Weiss oder Gold
+gid://shopify/Product/16804097786247	ok	Elektrisches Hautmassagegerät mit 6 Funktionen
+gid://shopify/Product/16808693531015	ok	Projektor S40 H713 – 120 ANSI-Lumen

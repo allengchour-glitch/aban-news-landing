@@ -616,3 +616,4 @@
 2026-12-29T20:49:09Z	up36min	DAUERZUSTAND	min68	med147	max270	von2000	TIEF	7Skripte	auswahl_nachruesten,bild_werbetext_rueckholer,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_video_reel_engine,kassen_sentinel,website_hygiene_runner	aufseher
 2026-12-30T09:57:31Z	up4min	NEUSTART-STOSS	min12	med122	max187	von2000	TIEF	7Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_video_reel_engine,kassen_sentinel,such_boost,website_hygiene_runner	aufseher
 2026-12-30T10:30:20Z	up8min	NEUSTART-STOSS	min55	med81	max82	von2000	TIEF	8Skripte	ch_lager_profil,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_sku_import,cj_video_reel_engine,kassen_sentinel,such_boost,website_hygiene_runner	aufseher
+2026-12-30T10:49:37Z	up28min	anlaufend	min1845	med1970	max1997	von2000	frei	4Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
