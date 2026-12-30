@@ -118,6 +118,10 @@ export function teamruf({gast,liste,spiel,kanal,sende,menue,mitbauen,ich,gruppe,
     document.getElementById('mwRaum')?.close()
     spiel()?.zeigeOrt?.(ort)
    }))
+   if(spiel()?.laufen&&!ort.raum&&spiel().ort()?.city===ort.city)aktionen.append(knopf('Hingehen',()=>{
+    document.getElementById('mwRaum')?.close()
+    spiel()?.laufen('punkt',{...ort,name:arten[ruf.art][0]})
+   }))
    if(!gast||von===ich())aktionen.append(knopf('Beenden',()=>aktion('ende')))
   }
   feld.append(aktionen)

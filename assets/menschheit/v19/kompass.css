@@ -53,3 +53,7 @@ body.clean #mwOrte,body:has(#panel:not([hidden]))>#mwOrte,#muehlbach:has(.egoMen
 }
 /* Die Rundgangansicht versteckt alle übrigen Fenster der Stadt. */
 body:has(>#muehlbach.mbStadt)>#mwRaum[open]{visibility:visible!important}
+#mwRaum .mwOrtsliste>div{display:flex;align-items:stretch;gap:6px}
+#mwRaum .mwOrtsliste button[data-ort]{flex:1;min-width:0}
+#mwRaum .mwOrtsliste button[data-folgen]{background:#126557;color:#fffdf3}
+#mwRaum .mwOrtsliste button[hidden]{display:none}
