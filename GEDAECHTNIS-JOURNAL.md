@@ -7,6 +7,15 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 👜 «Material: Leder» braucht einen Beleg: CJs Feld «Leather» ist ein Sammelwort
+
+Verbesserungsrunde 12:25 UTC (Sparmodus: Bestellungen, Mails, Fertigstellen). #1072 wartet auf den Versand bei CJ; Mails: nur die Fortura-Anmeldung von uns selbst.
+
+- **Elf neue Artikel seit 08:20 gelesen und berichtigt** (`texte-von-hand/3012-neu4.jsonl`, `massnahmen/3012-neu4.jsonl`, `handentscheide/neu4-3012.jsonl`): unter anderem «Bauchige Stiletto-Sandalen» = Pumps mit Blockabsatz, «Geldclip» = langes Portemonnaie (fünf Farben nachgerüstet), ein Nackenkissen mit Schmerz-Versprechen im Bild (drei Bilder weg), «Lake Water Grün Color» = Seegrün.
+- **Klasse:** In den Produktdetails stand «Material: Leder», nur weil CJ das Feld `materialNameEn` = «Leather» führt. Dasselbe Feld steht auch bei PU-Ware (Nackenkissen: «Material: PU leather»). 717 Artikel trugen «Leder» ohne Tier- oder Lederart im eigenen Text, 114 davon nannten daneben Kunstleder. «Leder» ist ein geschützter Begriff.
+- **An der Quelle:** `automation/lib/leder.mjs` (echt · kunst · genannt · nichts), eingebaut in `cj_specs.mjs` und damit in alle drei Importe. Das Sammelfeld allein ergibt keine Material-Zeile mehr. Tests täglich: `LEDER-TEST`, `LEDER-BELEG-TEST`.
+- **Bestand:** `automation/leder_beleg.py --sammeln` fragt CJ je Artikel (Ledger `dropship/_leder_beleg.tsv`, nur das Urteil), `--bauen` erzeugt die Zeilen für `texte_von_hand.py`.
+
 ## 30.12.2026 ⌚ 790 Uhren meldeten Google «Glas»: Material eines Bauteils ist nicht das Material des Artikels
 
 Google-Daten-Runde 10:21 UTC in Kurzform (Sparmodus): Konto ohne Probleme, Gratis-Einblendungen im Merchant Center 28./29.12. zusammen 1'212 (die Woche davor 320), 1 Klick. Rund 800 davon entfallen auf EINE Automatikuhr für CHF 26.90 (16789755593095), 0 Klicks.

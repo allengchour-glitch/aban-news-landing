@@ -2223,5 +2223,17 @@
    }
   ],
   "grund": "Ladekabel mit Pferd: drei Farben, drei Anschlüsse; CJ hat je Farbe nur ein Bild"
+ },
+ "16861713432967": {
+  "auswahl": [
+   "Farbe",
+   {
+    "Wine Red": "Weinrot",
+    "Purple": "Magenta",
+    "Green": "Grün",
+    "Black": "Schwarz",
+    "Khaki": "Cognac"
+   }
+  ]
  }
 }

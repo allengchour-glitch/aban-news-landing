@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-30 09:57 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-30 12:33 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 82 · **15 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 12, teilweise: 3, keine: 0; Preisspanne > 2×: 1) · 1 CJ-Variante: 67 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 81 · **14 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 11, teilweise: 3, keine: 0; Preisspanne > 2×: 1) · 1 CJ-Variante: 67 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -18,6 +18,5 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sitzlücken-Organizer (`sitzlucken-organizer-9e8e33`) | 12 | 12 | 5.12–10.12 | 27.90 | Black-2-Main driving copilot, Beige-1-Main driving, Black-1-Copilot, Grey-1-Copilot |
 | Aromatherapieöl für Auto – 100–200 ml (`aromatherapieol-fur-auto-100-200-ml-672100`) | 11 | 11 | 3.11–3.11 | 21.90 | LULU Store Fragrance, Big Orange Benefit, Longjing Spring Tea, Manlonggui Rain |
 | Langer Schal mit Blumenmuster und Fransen (`langer-schal-mit-blumenmuster-und-fransen-613300`) | 6 | 6 | 4.19–4.19 | 17.90 | Same Style Pink-180x65cm, Khaki-180x65cm, Chestnut Gray-180x65cm, Black-180x65cm |
-| Vintage Geldclip-Portemonnaie aus Leder (`vintage-geldclip-portemonnaie-aus-leder-961664`) | 5 | 5 | 11.0–11.0 | 19.90 | Wine Red, Purple, Green, Black |
 | Herzform-Sitzkissen mit Kissen · 68 x 54 cm (`herzform-sitzkissen-mit-kissen-68-x-54-cm-629500`) | 4 | 4 | 11.39–12.67 | 29.90 | Autumn Gardenia Heart Pleat-Pillow 40cm × 35cm, Autumn Gardenia Heart Pleat-Chair Cushion 68cm × 54cm, Xidian Xinlan-Pillow 40cm × 35cm, Xidian Xinlan-Chair Cushion 68cm × 54cm |
 | Kaltluft-Haarglätter (`kaltluft-haarglatter-276096`) | 3 | 3 | 10.78–13.1 | 34.90 | European Standard, US, UK |

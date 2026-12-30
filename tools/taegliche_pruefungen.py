@@ -260,6 +260,8 @@ PRUEFUNGEN = [
     # (automation/lib/datenblatt_tor.mjs) für Importer und Wache. Zeile: Tor-Treffer 48 h; ⚠️ = Neuimport am Tor vorbei oder «unklar». Liest nur, setzt nichts auf Entwurf.
     ("DATENBLATT-TOR", ["python3", "automation/datenblatt_wache.py", "--wache"], "wache", "--wache"),
     ("MATERIAL-IMPORT-TEST", [NODE, "automation/material_kanonisch_test.mjs"], "exit", "_test.mjs"),
+    ("LEDER-TEST", [NODE, "automation/lib/leder_test.mjs"], "exit", "_test.mjs"),
+    ("LEDER-BELEG-TEST", ["python3", "automation/leder_beleg.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MATERIAL-GOOGLE-TEST", ["python3", "automation/material_metafeld_korrigieren.py", "--selbsttest"], "exit", "--selbsttest"),
     ("DATENBLATT-WACHE-TEST", ["python3", "automation/datenblatt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("DATENBLATT-WACHE-MUTATION", ["python3", "automation/datenblatt_wache.py", "--mutation"], "exit", "--mutation"),

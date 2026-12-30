@@ -14,6 +14,7 @@
 // <li><strong>K:</strong> V</li>. Herkunft der Muster: cj_variant_backfill.mjs (buildDetails), das
 // jetzt ebenfalls von hier liest.
 
+import {lederListe} from './lib/leder.mjs';
 export const MAT_DE = { plastic:'Kunststoff', metal:'Metall', glass:'Glas', 'stainless steel':'Edelstahl',
   cotton:'Baumwolle', polyester:'Polyester', 'polyester fiber':'Polyester', wood:'Holz', ceramic:'Keramik',
   silicone:'Silikon', 'silica gel':'Silikon', leather:'Leder', 'pu leather':'PU-Leder', pu:'PU-Leder',
@@ -613,9 +614,9 @@ export function specZeilen(d, titel, shopVarianten){
   const rows=[];
   const ersatz=steinErsatz(d?.productNameEn, titel, d?.description);
   let mats=[...new Set(liste(d?.materialNameEn).map(m=>ersatz && String(m).toLowerCase().trim()==='stone' ? ersatz : deMat(m)).filter(Boolean))];
-  // «Leather» bei CJ ist fast immer PU: steht «PU» im Namen oder Text, heisst die Zeile PU-Leder (keine Echtleder-Behauptung).
+  // «Leather» ist bei CJ ein Sammelwort und belegt allein nichts (30.12.2026, lib/leder.mjs): Tierart oder «leather» im Text → Leder, PU → PU-Leder, sonst keine Angabe.
   const txt=String(d?.productNameEn||'')+' '+String(d?.description||'');
-  if(mats.includes('Leder') && /\bPU\b|\bfaux\b|synthetic leather|vegan leather/i.test(txt)) mats=[...new Set(mats.map(m=>m==='Leder'?'PU-Leder':m))];
+  mats=lederListe(mats, txt+' '+[d?.productName].flat().filter(Boolean).join(' '));
   if(mats.length && !materialWiderspruch(titel, mats)) rows.push(['Material', mats.join(', ')]);
   const specs=extractSpecs(d?.description);
   const gw=gewichtText(d?.productWeight, alleCjVarianten(d?.variants, shopVarianten));

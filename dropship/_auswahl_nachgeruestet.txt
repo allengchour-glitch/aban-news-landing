@@ -6850,3 +6850,4 @@
 16861528916359	Farbe:7:7	2026-12-30	patentreifen-handtasche-aus-leder-e9c070
 16860258402695	Farbe:2:2	2026-12-30	faltbares-magnet-ladepad-mit-drei-zonen-631100
 16860247327111	Farbe:6:6	2026-12-30	leder-geldborse-mit-reissverschluss-und-rfid-s-549696
+16861713432967	Farbe:5:5	2026-12-30	vintage-geldclip-portemonnaie-aus-leder-961664
