@@ -4292,3 +4292,6 @@ gid://shopify/Product/15454193746305	ok	Haartrockner mit mehreren Funktionen
 gid://shopify/Product/15493852791169	ok	Warmluftbürste 5-in-1 mit Föhn- und Lockenaufsatz
 gid://shopify/Product/15499244339585	ok	Handy-Ladestation mit ausklappbaren Flügeln, 15 W
 gid://shopify/Product/15500279021953	ok	Universal-Ladestation
+gid://shopify/Product/15504083779969	ok	Porenreiniger mit Kamera
+gid://shopify/Product/15506533876097	ok	Aroma Diffuser mit Bluetooth-Lautsprecher & Uhr
+gid://shopify/Product/15508424458625	ok	Outdoor Sport Smartwatch mit Touch-Display
