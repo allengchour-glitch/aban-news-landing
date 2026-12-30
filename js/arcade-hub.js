@@ -243,24 +243,46 @@
   let platz = null, schreibt = false, wechselt = false;
   const aktuell = q => q?.suche?.bis > Date.now() && O.SPIELE[q.suche.spiel];
   $("personen").oninput = male;
-  function gruppenstart(spiel){
-    if(spiel==="minis")spiel=minis[0][0];
-    try{sessionStorage.setItem("arcadeGruppenstart",spiel)}catch{}
-    location.assign("/versteck#gruppe="+spiel);
+  let gruppenOnline=[];
+  addEventListener("arcade-gruppen",e=>{gruppenOnline=e.detail;male()});
+  async function gruppenstart(spiel,taste){
+    if(wechselt||schreibt)return;
+    if(!spiel)return gruppenwahl();
+    if(spiel==="minis")return gruppenwahl(minis[0][0]);
+    wechselt=true;
+    const vorher=taste.textContent;
+    taste.dataset.vorher=vorher;
+    taste.disabled=true;
+    taste.textContent="Suche läuft …";
+    try{
+      const {raeume,passend,beitreten}=await import("/js/versteck/oeffentlich.mjs?v=27");
+      const offen=passend(await raeume(),spiel);
+      if(offen)return beitreten(offen.id);
+      sessionStorage.setItem("arcadeGruppenstart",spiel);
+      location.assign("/versteck#gruppe="+spiel);
+    }catch{
+      wechselt=false;
+      taste.disabled=false;
+      taste.textContent=vorher;
+      blatt(el("h2","","Suche unterbrochen"),el("p","","Die öffentlichen Räume sind gerade nicht erreichbar."),
+        knopf("Erneut suchen",e=>gruppenstart(spiel,e.currentTarget),"knopf gelb gross"),
+        knopf("Zu zweit suchen",()=>schalten(spiel)));
+    }
   }
   function gruppenwahl(wahl=""){
     const feld=el("select","feld");
     feld.id="suchspiel";
     feld.setAttribute("aria-label","Spiel auswählen");
-    feld.add(new Option("Spiel gemeinsam wählen",""));
+
     for(const [key,s] of Object.entries(O.SPIELE).sort((a,b)=>a[1].n.localeCompare(b[1].n,"de"))){
       if(key!=="minis")feld.add(new Option(s.n,key));
     }
-    feld.value=wahl;
-    const los=knopf("Jetzt suchen",()=>schalten(feld.value),"knopf gelb gross");
+    const offen=gruppenOnline.find(g=>g.namen.length<12 && Object.keys(O.SPIELE).includes(g.spiel) && g.spiel!=="minis");
+    feld.value=wahl || offen?.spiel || "kritzelblitz";
+    const los=knopf("Jetzt suchen",e=>gruppenstart(feld.value,e.currentTarget),"knopf gelb gross");
     los.id="jetztSuchen";
-    blatt(el("h2","","Öffentlich zu zweit"),feld,
-      el("p","","Dein Spielname ist sichtbar. Wer dasselbe sucht, spielt direkt mit dir."),los);
+    blatt(el("h2","","Öffentlich spielen"),feld,
+      el("p","","Dein Spielname ist sichtbar. Wähle ein Spiel, um direkt beizutreten oder einen offenen Raum zu starten."),los);
   }
   // Pro Paar startet nur ein Gerät die Verbindung, auch bei gleichzeitigem Tippen.
   function abgleichen(){
@@ -311,7 +333,7 @@
   addEventListener("arcade-post",eingang);
   document.addEventListener("visibilitychange",eingang);
   addEventListener("pageshow",e=>{
-    if(e.persisted){ wechselt=false; $("leute").stand=null; hinweis(""); male(); eingang(); }
+    if(e.persisted){ for(const b of document.querySelectorAll("[data-vorher]")){b.textContent=b.dataset.vorher;b.disabled=false;delete b.dataset.vorher} wechselt=false; $("leute").stand=null; hinweis(""); male(); eingang(); }
   });
   async function direkt(q, taste) {
     if (wechselt || schreibt) return;
@@ -384,20 +406,27 @@
       if (!online) continue;
       const n = liste.filter(q => !q.self && q.lobby !== "voll" && (q.lobby === "frei"
         ? q.spiel && passtZu(k.dataset.spiel,q.spiel) : aktuell(q) && passtZu(k.dataset.spiel,q.suche.spiel))).length;
-      const label = modus[k.dataset.spiel];
-      online.textContent = n ? "Online · " + n + (n === 1 ? " sucht" : " suchen") :
-        label.includes("·") ? "Online" : label + " online";
+
+      const ziel=k.dataset.spiel==="flug" && document.documentElement.dataset.gruppe==="duell"?"orbital":k.dataset.spiel;
+      const frei=gruppenOnline.some(g=>g.namen.length<12 && (g.spiel===ziel || ziel==="minis" && O.SPIELE[g.spiel]?.mini));
+      online.textContent = frei ? "Beitreten" : n ? "Online · " + n + (n === 1 ? " sucht" : " suchen") :
+        "Öffentlich";
     }
     $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" : (liste.filter(q => !q.self).length + Number(O.sichtbar)) + " online";
+    if(gruppenOnline.length){
+      const n=gruppenOnline.reduce((sum,g)=>sum+g.namen.length,0);
+      $("zahl").textContent=n+" in Gruppen";
+    }
+    $("oeffentlichInfo").hidden=!!gruppenOnline.length;
     $("leute").hidden = !andere.length;
     spielerListe($("leute"),andere);
     fenster.profilListe?.();
     $("leer").textContent = O.gestoert ? "Die Liste lädt gerade nicht. Ich versuche es weiter."
       : !O.leute ? "Ich schaue nach, wer da ist …"
       : $("personen").value && !andere.length ? "Keine weiteren Treffer."
-      : !andere.length && platz===null ? "Gerade ist niemand sonst da. Starte eine öffentliche Suche." : "";
+      : !andere.length && !gruppenOnline.length && platz===null ? "Gerade ist niemand sonst da. Starte eine öffentliche Suche." : "";
     const wartet = anmeldungLaeuft?.profil === p && !O.sichtbar;
-    $("geh").hidden = O.sichtbar || wartet;
+    $("geh").hidden = O.sichtbar || wartet || !!gruppenOnline.length;
     $("sichtbarInfo").hidden = !O.sichtbar && !wartet;
     $("sichtbarText").textContent = wartet ? "Verbindung zur Lobby …" :
       O.sichtbar ? "Öffentlich sichtbar als " + O.spielname + "." : "";
@@ -649,8 +678,8 @@
       teile.push(knopf(spiel === "flug" ? "Zum Orbitalduell wechseln" : "Zum Koop wechseln", () => zusammen(spiel === "flug" ? "orbital" : "flug")));
     }
     if (s.mini || spiel === "minis") teile.push(miniWahl(spiel, zusammen));
-    teile.push(knopf(platz===spiel?"Suche stoppen":"Öffentlich suchen",()=>schalten(platz===spiel?null:spiel),"knopf gelb gross"));
-    if(platz!==spiel) teile.push(el("p","","Dein Spielname wird sichtbar. Ihr startet automatisch zu zweit."));
+    teile.push(knopf(platz===spiel?"Suche stoppen":"Öffentlich spielen",e=>platz===spiel?schalten(null):gruppenstart(spiel,e.currentTarget),"knopf gelb gross"));
+    if(platz!==spiel) teile.push(el("p","","Dein Spielname ist sichtbar. Weitere Spieler können jederzeit in die Gruppe kommen."));
     const angebote = el("div","stapel");
     passende(spiel,angebote,fehler);
     teile.push(angebote);
@@ -684,24 +713,11 @@
       else teile.push(el("h3", "", "Gerade ist niemand sonst online"));
     }
     const st = el("div", "stapel");
-    st.append(knopf("Gruppe erstellen", () => gruppenstart(spiel)));
+    if(platz!==spiel) st.append(knopf("Nur zu zweit suchen", () => schalten(spiel)));
     st.append(knopf("Link schicken", () => linkSchicken(spiel, fehler), andere.length && O.sichtbar ? "knopf" : "knopf gelb gross"));
     if (s.stadt) {
       st.append(knopf("Eigene Stadt öffnen", () => location.href = s.p));
       teile.push(st,el("p","","Eine bestehende Stadt teilst du im Spiel unter Freunde per Link oder QR-Code."));
-    } else if (!s.t) {
-      st.append(knopf("Raum öffnen", () => geheZu(spiel, O.raum(spiel))));
-      const f = el("form", "codezeile"), i = el("input", "feld"), b = el("button", "knopf", "Beitreten");
-      i.maxLength = s.c; i.placeholder = "Code"; i.setAttribute("aria-label", "Code mit " + s.c + " Zeichen"); i.autocomplete = "off"; i.autocapitalize = "characters"; i.spellcheck = false;
-      b.type = "submit";
-      f.append(i, b);
-      f.onsubmit = (e) => {
-        e.preventDefault();
-        const c = i.value.trim().toUpperCase();
-        if (!new RegExp("^[A-Z]{" + s.c + "}$").test(c)) { fehler.textContent = "Der Code hat " + s.c + " Buchstaben."; fehler.scrollIntoView({ block: "nearest" }); return; }
-        geheZu(spiel, c, true);
-      };
-      teile.push(st, el("h3", "", "Du hast einen Code?"), f);
     } else teile.push(st);
     blatt(...teile);
     fenster.aktualisiereSuche = () => {
@@ -709,9 +725,23 @@
     };
     O.auffrischen();
   }
+  for (const b of document.querySelectorAll("[data-online]")) {
+    const id=b.closest("[data-spiel]").dataset.spiel;
+    const mehr=knopf("•••",()=>zusammen(id==="flug" && document.documentElement.dataset.gruppe==="duell"?"orbital":id),"knopf mehrOnline");
+    mehr.setAttribute("aria-label",O.SPIELE[id].n+" · Freunde einladen und weitere Optionen");
+    b.after(mehr);
+  }
   for (const b of document.querySelectorAll("[data-online]")) b.onclick = () => {
     const id = b.closest("[data-spiel]").dataset.spiel;
-    zusammen(id === "flug" && document.documentElement.dataset.gruppe === "duell" ? "orbital" : id);
+    const spiel=id === "flug" && document.documentElement.dataset.gruppe === "duell" ? "orbital" : id;
+    if(id==="minis"){
+      const spiel=gruppenOnline.find(g=>g.namen.length<12 && O.SPIELE[g.spiel]?.mini)?.spiel;
+      return spiel?gruppenstart(spiel,b):gruppenwahl(minis[0][0]);
+    }
+    if(mitTeam(spiel))return zusammen(spiel);
+    const frei=O.leute?.find(q=>!q.self && q.lobby==="frei" && q.spiel===spiel);
+    if(frei && !gruppenOnline.some(g=>g.spiel===spiel && g.namen.length<12))return direkt(frei,b);
+    gruppenstart(spiel,b);
   };
 
   /* ---------- Weiterspielen ---------- */
@@ -787,9 +817,9 @@
   }
   const wunsch = new URLSearchParams(location.search).get("einladen");
   const suche = new URLSearchParams(location.search).get("suche");
-  if (Object.keys(O.SPIELE).includes(suche) && suche!=="minis") {
-    if (an.open) an.addEventListener("close",()=>gruppenwahl(suche),{once:true});
-    else gruppenwahl(suche);
+  if (Object.keys(O.SPIELE).includes(suche)) {
+    if (an.open) an.addEventListener("close",()=>gruppenwahl(suche==="minis"?minis[0][0]:suche),{once:true});
+    else gruppenwahl(suche==="minis"?minis[0][0]:suche);
   } else if (["minigolf","versteck","kritzelblitz"].includes(wunsch)) {
     const oeffne = () => zusammen(wunsch);
     if (an.open) an.addEventListener("close", oeffne, {once:true});

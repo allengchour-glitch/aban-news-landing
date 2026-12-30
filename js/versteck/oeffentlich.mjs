@@ -49,6 +49,20 @@ export function anzeigen(key,zustand,status){
   return abmelden;
 }
 
+export async function raeume(){
+  const res=await post({art:"liste"});
+  if(!res.ok)throw Error("Gruppenliste nicht erreichbar");
+  return (await res.json()).gruppen.filter(g=>/^[a-f0-9]{32}$/.test(g.id));
+}
+export function passend(liste,spiel){
+  const rang=g=>g.phase==="wartet"?0:g.phase==="platz"?1:g.phase==="paar"?3:2;
+  return liste.filter(g=>g.spiel===spiel && g.namen.length<12)
+    .sort((a,b)=>rang(a)-rang(b) || a.id.localeCompare(b.id,"en"))[0];
+}
+export function beitreten(id){
+  try{sessionStorage.setItem("versteckBeitritt",id)}catch{}
+  location.assign("/versteck#offen-"+id);
+}
 export function gruppenliste(box){
   let stand="",aktiv=false;
   const el=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
@@ -56,9 +70,7 @@ export function gruppenliste(box){
     if(document.hidden||aktiv)return;
     aktiv=true;
     try{
-      const res=await post({art:"liste"});
-      if(!res.ok)throw Error();
-      const {gruppen}=await res.json();
+      const gruppen=await raeume();
       const neu=JSON.stringify(gruppen);
       if(stand===neu)return;
       const karten=[];
@@ -67,15 +79,12 @@ export function gruppenliste(box){
         const voll=namen.length>=12;
         const karte=el("div",""),info=el("div","");
         const titel=window.AbanOnline?.SPIELE[spiel]?.n||"Versteck dich 3D";
-        const hinweis={wartet:"Partner gesucht",paar:"Runde läuft",platz:"Wartet auf euch",verstecken:"Versteckzeit",jagd:"Jagd · erst zuschauen",ende:"Rundenende"}[phase];
+        const hinweis={wartet:"Partner gesucht",paar:"Runde läuft · nächstes Paar bilden",platz:"Wartet auf euch",verstecken:"Versteckzeit",jagd:"Jagd · erst zuschauen",ende:"Rundenende"}[phase];
         info.append(el("b",titel),el("small",namen.join(" · ")),el("small",namen.length+"/12 · "+hinweis));
         const taste=el("button",voll?"Voll":"Beitreten");
         taste.type="button";
         taste.disabled=voll;
-        taste.onclick=()=>{
-          try{sessionStorage.setItem("versteckBeitritt",id)}catch{}
-          location.assign("/versteck#offen-"+id);
-        };
+        taste.onclick=()=>beitreten(id);
         karte.append(info,taste);
         karten.push(karte);
       }
@@ -83,7 +92,8 @@ export function gruppenliste(box){
         el("small","Beim Beitritt erscheint dein Spielname hier."),...karten);
       box.hidden=!karten.length;
       stand=neu;
-    }catch{box.hidden=true;stand=""}
+      window.dispatchEvent(new CustomEvent("arcade-gruppen",{detail:gruppen}));
+    }catch{box.hidden=true;stand="";window.dispatchEvent(new CustomEvent("arcade-gruppen",{detail:[]}))}
     finally{aktiv=false}
   }
   setInterval(laden,8000);

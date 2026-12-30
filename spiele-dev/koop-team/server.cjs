@@ -41,9 +41,11 @@ const KV = {
   delete: async (k) => void speicher.delete(k),
   list: async ({ prefix }) => ({ list_complete: true, keys: [...speicher].filter(([k, e]) => k.startsWith(prefix) && e.bis > Date.now()).map(([name, e]) => ({ name, metadata: e.metadata })) }),
 };
-let funktion;
+const funktionen = new Map();
 async function online(req, res) {
-  funktion ||= import("data:text/javascript;base64," + fs.readFileSync(path.join(ROOT, "functions/api/arcade-online.js")).toString("base64"));
+  const datei = req.url.split("?")[0] === "/api/versteck-gruppen" ? "versteck-gruppen" : "arcade-online";
+  if(!funktionen.has(datei)) funktionen.set(datei,import("data:text/javascript;base64," + fs.readFileSync(path.join(ROOT, "functions/api/"+datei+".js")).toString("base64")));
+  const funktion = funktionen.get(datei);
   const teile = [];
   for await (const t of req) teile.push(t);
   const a = await (await funktion).onRequest({
@@ -62,7 +64,7 @@ function starten(port = 0) {
       if (!vermittler[m[1]].an) return res.writeHead(503).end();
       return res.writeHead(200, { "Content-Type": "text/plain" }).end(crypto.randomUUID());
     }
-    if (u.pathname === "/api/arcade-online") return void online(req, res);
+    if (u.pathname === "/api/arcade-online" || u.pathname === "/api/versteck-gruppen") return void online(req, res);
     // Wie Cloudflare Pages: Adressen mit .html leiten mit 308 auf die ohne .html um.
     if (u.pathname.endsWith(".html"))
       return res.writeHead(308, { Location: u.pathname.replace(/(?:(\/)index)?\.html$/, "$1") + u.search }).end();
