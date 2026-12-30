@@ -28,3 +28,55 @@ body:has(#stadtanfrage:not([hidden])) #toast{visibility:hidden}
 html:has(#stadtweg:not([hidden]))>#gruppenstimme{top:calc(72px + env(safe-area-inset-top))}
 #stadtweg{background:linear-gradient(#204961,#10283b);border:1px solid #91d8e8;color:#ffe095;min-height:44px;padding:8px 16px}
 @media(max-width:380px){#stadtweg{max-width:68vw;font-size:13px;padding:8px}}
+
+/* Die Überschrift bleibt beim Blättern im Stadtplan erreichbar. */
+body[data-gruppenraum] dialog[open]{
+  display:grid;grid-template-columns:minmax(0,1fr) 46px;grid-template-rows:auto minmax(0,1fr);
+  gap:10px 6px;width:min(96vw,460px);padding:clamp(10px,3.6vw,18px);
+  max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:hidden;line-height:1.35;
+}
+body[data-gruppenraum] dialog form{grid-area:1/2}
+body[data-gruppenraum] dialog h2{
+  grid-area:1/1;align-self:center;overflow-wrap:anywhere;padding:0 4px;margin:0;
+  font:800 clamp(21px,6vw,26px)/1.18 system-ui;
+}
+body[data-gruppenraum] #inhalt{
+  grid-column:1/-1;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;
+  overflow:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y;
+  padding:2px 4px 12px;gap:10px;scroll-padding:8px;
+}
+body[data-gruppenraum] #inhalt p{font:500 16px/1.42 system-ui;color:#f0f8ff;margin:2px 0}
+body[data-gruppenraum] #inhalt button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.28}
+body[data-gruppenraum] #inhalt .reihe{flex-wrap:wrap}
+body[data-gruppenraum] #inhalt .reihe>button{flex:1 1 114px;padding-inline:8px}
+body[data-gruppenraum] #inhalt .stadtziele button.gold{flex:1.6 1 165px;font:800 17px/1.3 system-ui;padding:12px 5px;margin:0}
+.stadtplan,.stadttreffer{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.stadttreffer:empty{display:none}
+.stadtplan{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stadtplan button{border-left:5px solid var(--ort);padding:11px 5px;background:#1e4256;font-size:17px}
+.stadtplan .hier{outline:2px solid #ffe196;background:#285968}
+#inhalt input[type=search]{font:500 16px system-ui;min-width:0}
+#inhalt input[type=search]::placeholder{color:#435768}
+body #stadtweg{max-width:calc(100vw - 128px);white-space:normal;font-size:16px;line-height:1.2;padding:6px 10px;overflow-wrap:anywhere}
+body:has(#stadtweg:not([hidden])) #status{font-size:16px;margin:auto}
+body:has(#stadtweg:not([hidden])) #toast{font:650 16px/1.35 system-ui;max-width:90vw;background:#0a2136;overflow-wrap:anywhere;z-index:6}
+body:has(#stadtweg:not([hidden])) #namen span{font-size:14px;background:#0a2136f5;max-width:92px}
+body #stadtanfrage{font:750 16px/1.3 system-ui;padding:10px 14px}
+@media(max-width:370px){
+  body:has(#stadtweg:not([hidden])) header{inset-inline:6px}
+  body:has(#stadtweg:not([hidden])) #sicht{width:auto;min-width:46px;padding-inline:6px}
+  body:has(#stadtweg:not([hidden])) #status{padding:6px;font-size:15px}
+  body #stadtweg{font-size:15px;padding-inline:5px}
+  .stadtplan button{font-size:16px}
+}
+body[data-gruppenraum] dialog[open]{max-width:calc(100vw - 16px)}
+body[data-gruppenraum] #inhalt #gruppenstimme{padding:12px 0 0;border-top:1px solid #426274}
+body[data-gruppenraum] #inhalt #gruppenstimme p{font-size:15px}
+body[data-gruppenraum] #inhalt .stadtziele{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+@media(max-width:350px){
+  body[data-gruppenraum] #inhalt .stadtziele button.gold{font-size:16px}
+  body:has(#stadtweg:not([hidden])) footer{inset-inline:10px}
+  body:has(#stadtweg:not([hidden])) #aktionen{max-width:57vw;gap:7px}
+  body:has(#stadtweg:not([hidden])) #aktionen button:not(.gold){padding-inline:8px}
+}

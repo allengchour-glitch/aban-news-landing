@@ -15,7 +15,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=23";
 import { pflaster } from "./landschaft.mjs?v=23";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=03b7c23998d2";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=c82dde1cff5e";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -644,7 +644,7 @@ function treppenBauen(g,n){
     });
   }
 }
-import {bauen} from "./stadt.mjs?v=324cc7d46746";
+import {bauen} from "./stadt.mjs?v=85237e8ea19f";
 function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   const a = menue ? 8 : radius;
   const stadt=platz&&!menue&&!haus&&n===6;
@@ -1231,7 +1231,7 @@ function schiebetueren(sz,feld,n,klang){
   }
   return {bewegen,entfernen(){sz.remove(mesh);mesh.dispose();material.dispose();}};
 }
-import {kulisse as stadtleben} from "./lichtfest.mjs?v=d812716ef6dc";
+import {kulisse as stadtleben} from "./lichtfest.mjs?v=44189c9f04f0";
 export function grafik(canvas,klang) {
   let tueren;
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),
@@ -1492,7 +1492,7 @@ export function grafik(canvas,klang) {
       const winkel=neigung+naehe*Math.max(0,.4+.56*Math.max(0,d*z)-neigung,.82-neigung);
       hoehe+=(winkel-hoehe)*(ruhig.matches || dt===0 ? 1 : 1-Math.exp(-dt*16));
       vorlauf+=((folgt.boost && !ruhig.matches ? .54 : 0)-vorlauf)*(1-Math.exp(-dt*5));
-      const abstand=(s.phase==="platz"&&!s.haus ? (Math.max(8,Math.min(17.2,7.6/cam.aspect))) : cam.aspect<1 ? 7.45 : 6.55)*abstand3D+vorlauf;
+      const abstand=(s.phase==="platz"&&!s.haus ? (Math.max(8,Math.min(19.5,8.75/cam.aspect))) : cam.aspect<1 ? 7.45 : 6.55)*abstand3D+vorlauf;
       const neig=Math.max(hoehe,winkel);
       const l=abstand*Math.cos(neig);
       cam.position.set(focus.x+x*l, .85+Math.sin(neig)*abstand, focus.z+z*l);
@@ -1508,7 +1508,7 @@ export function grafik(canvas,klang) {
       // Mindestbreite im Hochformat, Mindesttiefe im Querformat.
       const faktor = [1, 1.33, .76][sicht];
       stufe += (faktor - stufe) * (ruhig.matches ? 1 : 1 - Math.exp(-dt * 10));
-      const d = Math.max(9.4, 7.6 / Math.max(.4, cam.aspect)) * stufe / (2 * Math.tan(pi/9));
+      const d = Math.max(9.4, (leben ? 10.7 : 7.6) / Math.max(.4, cam.aspect)) * stufe / (2 * Math.tan(pi/9));
       const winkel = (30 - (stufe - 1) * 22) * pi / 180;
       const z = focus.z + (cam.aspect < 1 ? .038 : .018) * d;
       cam.position.set(focus.x, d * Math.cos(winkel), z + d * Math.sin(winkel));

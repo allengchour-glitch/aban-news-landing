@@ -59,7 +59,7 @@
   }
   function platzieren(){
     const raum=duell && document.querySelector("#room:not([hidden])");
-    rand.hidden=(auswahl || duell) && !offen() && !raum;
+    rand.hidden=((auswahl || duell) && !offen() && !raum) || (seite==="/versteck" && !!document.querySelector("dialog[open]"));
     if(rand.hidden)box.close();
     // Native Dialoge machen außerhalb liegende Bedienelemente inaktiv.
     const ziel=Array.from(document.querySelectorAll("dialog[open]")).at(-1) ||

@@ -26,8 +26,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=03b7c23998d2";
-import { grafik } from "./bild.mjs?v=d8a8c1657fae";
+} from "./runde.mjs?v=c82dde1cff5e";
+import { grafik } from "./bild.mjs?v=309f0e31cc7a";
 import { netz, zufall } from "./netz.mjs?v=7b86f371e5f7";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -86,7 +86,7 @@ s.spieler.push(figur(id));
 function info(t, ms = 3200) {
   $("toast").textContent = t;
   clearTimeout(toastZeit);
-  toastZeit = setTimeout(() => ($("toast").textContent = ""), ms);
+  toastZeit = setTimeout(() => ($("toast").textContent = ""), Math.max(ms, Math.min(8500, t.length*95)));
 }
 function knopf(t, f, g = false) {
   const b = document.createElement("button");
@@ -115,7 +115,10 @@ function liste(werte, i, name) {
 }
 function fenster(t, ...teile) {
   dialog.querySelector("h2").textContent = t;
+  const stimme=ui.querySelector("#gruppenstimme");
   ui.replaceChildren(...teile);
+  if(stimme)ui.append(stimme);
+  ui.scrollTop=dialog.scrollTop=0;
   if (!dialog.open) dialog.showModal();
   ruhe();
 }
@@ -211,8 +214,8 @@ function schreiben(p, t) {
 import {party} from "./party.mjs?v=8bc194042a3b";
 const fest=party({stand:()=>s,ich:()=>id,host:()=>host,netz:()=>netzwerk,start:spielStarten,stop:zurAuswahl,
   zeigen:auswahl,verbinden:einladung,dialog,knopf,text,reihe,fenster});
-import {orte} from "./stadt.mjs?v=324cc7d46746";
-const stadtweg=knopf("Stadtplan",()=>stadtmenue());
+import {orte} from "./stadt.mjs?v=85237e8ea19f";
+const stadtweg=knopf("Stadtplan",()=>stadtmenue(null));
 stadtweg.id="stadtweg";stadtweg.hidden=true;
 document.body.append(stadtweg);
 const besuche=new Set((Array.isArray(look.orte)?look.orte:[]).filter(n=>orte.some(o=>o[2]===n)));
@@ -243,7 +246,7 @@ function entdecke(){
   if(p)p.stern=besuche.size===orte.length;
   if(!host)melden();
 }
-import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=d812716ef6dc";
+import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=44189c9f04f0";
 const wechsellicht=["Automatisch","Tag","Nacht"];
 let ergebnisBis=0,vorschlag,stempel="",uhr=performance.now();
 const anfrage=knopf("",()=>{
@@ -325,21 +328,15 @@ function nah(){
   const p=ichJetzt();
   return p&&orte.find(([x,z])=>Math.hypot(p.x-x,p.z-z)<2.7);
 }
-function stadtmenue(ort=s.lauf?.nr<7?null:nah()){
-  if(!ort){
-    fenster("Arcade City",text("Lauft zusammen durch die Stadt oder wählt ein Ziel."),
-      reihe(knopf("Sternenstaffel",staffelmenue,true),knopf("Markt",markt)),
-      ...(host?[knopf("Party starten",()=>fest.neu(5))]:[]),
-      text("Entdecke alle Orte zu Fuß · "+besuche.size+"/6"),
-      ...orte.map(o=>knopf((besuche.has(o[2])?"✓ ":"")+o[2]+" · "+(o[0]<0?"West":"Ost"),()=>stadtmenue(o))),
-      knopf("Einladen",teilen),knopf("Zurück zum Platz",()=>dialog.close()));
-    return;
-  }
+function spielorte(ort){
   const keys=ort[4].slice();
   if(ort[2]==="Arcade")keys.push(...window.MixCatalog.map(m=>m.s));
   if(ort[2]==="Arena")keys.push("wacht");
   if(ort[2]==="Airport")keys.push("jump");
-  const liste=keys.filter(k=>window.KoopRaum.titel(k)).map(k=>knopf(window.KoopRaum.titel(k),()=>{
+  return [...new Set(keys)].filter(k=>window.KoopRaum.titel(k));
+}
+function spielknopf(k){
+  return knopf(window.KoopRaum.titel(k),()=>{
     if(!host){
       sende({wunsch:k});dialog.close();info("Spiel vorgeschlagen");return;
     }
@@ -347,7 +344,43 @@ function stadtmenue(ort=s.lauf?.nr<7?null:nah()){
     if(da.length<2)return teilen();
     schnell=false;s.gruppenspiel=k;
     spielStarten(k,da);
-  }));
+  });
+}
+function stadtmenue(ort){
+  if(!ort){
+    const suche=document.createElement("input");
+    suche.type="search";suche.placeholder="Spiel oder Viertel suchen";
+    suche.setAttribute("aria-label",suche.placeholder);
+    const plan=document.createElement("div"),treffer=document.createElement("div");
+    plan.className="stadtplan";treffer.className="stadttreffer";
+    const hier=nah();
+    for(const o of orte){
+      const ziel=knopf((besuche.has(o[2])?"✓ ":"")+o[2]+" · "+(o[0]<0?"West":"Ost"),()=>stadtmenue(o));
+      ziel.style.setProperty("--ort","#"+o[3].toString(16));
+      if(hier===o)ziel.className="hier";
+      plan.append(ziel);
+    }
+    const normal=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ß]/g,"");
+    const hinweis=text("Zu Fuß entdeckt · "+besuche.size+"/6");
+    const aktionen=reihe(knopf("Sternenstaffel",staffelmenue,true),knopf("Markt",markt));
+    aktionen.classList.add("stadtziele");
+    const unten=reihe(...(host?[knopf("Party starten",()=>fest.neu(5))]:[]),knopf("Einladen",teilen));
+    suche.oninput=()=>{
+      const wort=normal(suche.value);
+      for(const el of [plan,hinweis,aktionen,unten])el.hidden=!!wort;
+      treffer.replaceChildren();ui.scrollTop=0;
+      if(!wort)return;
+      const keys=new Set();
+      for(const o of orte)for(const k of spielorte(o)){
+        if([o[2],k,window.KoopRaum.titel(k)].some(t=>normal(t).includes(wort)))keys.add(k);
+      }
+      if(!keys.size)treffer.append(text("Kein Treffer. Probiere Golf oder Arcade."));
+      else treffer.append(text(host?"Spiel wählen und gemeinsam starten":"Spiel antippen, um es vorzuschlagen"),...[...keys].map(spielknopf));
+    };
+    fenster("Arcade City",suche,treffer,aktionen,hinweis,plan,unten,knopf("Zurück zum Platz",()=>dialog.close()));
+    return;
+  }
+  const liste=spielorte(ort).map(spielknopf);
   fenster(ort[2],text(host?"Spiel für eure Gruppe starten":"Der Gruppe ein Spiel vorschlagen"),
     knopf("Alle Orte",()=>stadtmenue(null)),...liste,knopf("Zurück zum Platz",()=>dialog.close()));
 }
@@ -355,7 +388,7 @@ setInterval(()=>{
   stadttakt();
   stadtweg.hidden=modus!=="gruppe"||!!s.fest||!!s.mix||!!s.haus||s.phase!=="platz"||!ichJetzt();
   if(!stadtweg.hidden){
-    const name=laufAnzeige()||nah()?.[2]||"Stadtplan";
+    const name=laufAnzeige()||(nah()?"Plan · "+nah()[2]:"Stadtplan");
     if(stadtweg.textContent!==name)stadtweg.textContent=name;
     entdecke();
   }
@@ -1011,7 +1044,7 @@ function sprachleiste() {
     hinweis.hidden = !dialog.open && !fehler;
   }
   function platzieren() {
-    if (dialog.open) ui.before(box);
+    if (dialog.open) ui.append(box);
     else document.documentElement.append(box);
     malen();
   }
@@ -1711,13 +1744,27 @@ function hud() {
     if (b.textContent !== t) b.textContent = t;
   }
 }
-const namen = new Map();
+const namen = new Map(),schilder=[];
 function nameZeigen(p, x, y, entfernung) {
   let el = namen.get(p.id);
   if (!el) {
     el = document.createElement("span");
     namen.set(p.id, el);
     $("namen").append(el);
+  }
+  if(!stadtweg.hidden&&!p.tanz){
+    if(p.id===id)return;
+    x=Math.max(49,Math.min(innerWidth-49,x));
+    const hoch=(p.titel?2:1)+(p.name.length>10?1:0)+(p.titel?.length>10?1:0);
+    const h=12+18*hoch;
+    for(let i=0;i<schilder.length;i++){
+      const o=schilder[i];
+      if(Math.abs(o.x-x)<96&&y>o.oben&&y-h<o.unten){
+        y=o.oben-3;i=-1;
+      }
+    }
+    if(y-h<120||y>innerHeight-70)return;
+    schilder.push({x,oben:y-h,unten:y});
   }
   el.hidden = false;
   el.style.left = x + "px";
@@ -1756,6 +1803,7 @@ function frame(t) {
       tick(s,feld,steuer,schritt);
     }
   }
+  schilder.length=0;
   for (const el of namen.values()) el.hidden = true;
   bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht, blick, neigung,abstand3D,modus==="solo" && s.phase==="jagd" && s.level===0 && s.sucher===id ? hilfe?.weg : null);
   if (t - pause > 80) {
