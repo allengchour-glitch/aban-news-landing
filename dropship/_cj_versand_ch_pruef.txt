@@ -25889,3 +25889,9 @@ concealer-highlighter-foundation-stick-639100	2606090301401630000	3	5.30	ok	land
 basketballschuhe-fur-sommer-und-herbst-638200	2601270652411638600	16	17.07	ok	landeseite
 konstante-temperatur-korper-schabemassagegerat-621300	2606080731061621900	7	8.38	ok	landeseite
 kinder-sportschuhe-mit-drehverschluss-625801	2601270642581626200	16	11.61	ok	landeseite
+leuchtende-kinder-sneaker-mit-usb-ladefunktion-163136	1423563624177340416	7	12.44	ok	landeseite
+2-4g-rc-offroad-drift-rennauto-allrad-611700	2510150949161611900	7	16.83	ok	landeseite
+14-in-1-solar-roboter-bausatz-390016	1373903419785482240	7	12.75	ok	landeseite
+warme-gefutterte-winter-sneakers-fur-kinder-614100	2601090123471614400	16	11.54	ok	landeseite
+bequeme-slip-on-kinderschuhe-mit-klettverschlu-623200	2601060230061623500	16	9.34	ok	landeseite
+augenmassagegerat-mit-ems-621700	2605310324521622400	3	10.27	ok	landeseite
