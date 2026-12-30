@@ -282,8 +282,26 @@
     feld.value=wahl || offen?.spiel || "kritzelblitz";
     const los=knopf("Jetzt suchen",e=>gruppenstart(feld.value,e.currentTarget),"knopf gelb gross");
     los.id="jetztSuchen";
-    blatt(el("h2","","Öffentlich spielen"),feld,
-      el("p","","Dein Spielname ist sichtbar. Wähle ein Spiel, um direkt beizutreten oder einen offenen Raum zu starten."),los);
+    const info=el("p","suchStand"),liste=el("ul","spielerreihe"),gruppe=el("div","suchGruppe");
+    liste.id="direktOnline";
+    liste.setAttribute("aria-label","Mitspieler online");
+    info.setAttribute("role","status");
+    function aktualisieren(){
+      if(!fenster.open||!liste.isConnected)return;
+      const leute=O.gestoert?[]:(O.leute||[]).filter(q=>!q.self&&!q.inaktiv);
+      const text=O.gestoert?"Liste nicht erreichbar":!O.leute?"Lade Mitspieler …":
+        leute.length?leute.length+" Mitspieler online":"Keine weiteren Spieler online";
+      if(info.textContent!==text)info.textContent=text;
+      spielerListe(liste,leute,feld.value);
+      const raum=gruppenOnline.find(g=>g.spiel===feld.value&&g.namen.length<12);
+      gruppe.textContent=raum?"Offene Gruppe · "+raum.namen.join(", "):"";
+      if(!los.disabled)los.textContent=raum?"Gruppe beitreten":"Jetzt suchen";
+    }
+    blatt(el("h2","","Öffentlich spielen"),feld,info,liste,gruppe,los,
+      el("p","suchHinweis","Beim Spielen ist dein Spielname sichtbar."));
+    fenster.aktualisiereSuche=feld.onchange=aktualisieren;
+    aktualisieren();
+    O.auffrischen();
   }
   // Pro Paar startet nur ein Gerät die Verbindung, auch bei gleichzeitigem Tippen.
   function abgleichen(){
@@ -456,16 +474,21 @@
     if(!O.gestoert&&O.leute){vorherige=da;letztesProfil=p.id}
   }
   $("freunde").onclick=treff;
-  function spielerListe(ul, leute) {
-    const sortiert = [...leute].sort((a,b) => Number(b.lobby==="frei")-Number(a.lobby==="frei") || Number(a.lobby==="voll")-Number(b.lobby==="voll") || a.name.localeCompare(b.name,"de")).slice(0,80);
+  function spielerListe(ul, leute, spiel="") {
+    const passt=q=>Number(!!spiel&&q.lobby!=="voll"&&(q.spiel===spiel||aktuell(q)&&q.suche.spiel===spiel));
+    const sortiert = [...leute].sort((a,b) => passt(b)-passt(a) || Number(b.lobby==="frei")-Number(a.lobby==="frei") || Number(a.lobby==="voll")-Number(b.lobby==="voll") || a.name.localeCompare(b.name,"de")).slice(0,80);
     const stand = JSON.stringify(sortiert.map(q => [q.id,q.name,q.bild,q.lobby,status(q)]));
     if (ul.stand === stand) return;
     ul.stand = stand;
     ul.classList.add("spielerreihe");
     ul.replaceChildren(...sortiert.map(q => {
-      const haupt = ul === $("leute");
+      const haupt = ul === $("leute") || ul.id==="direktOnline";
       const li = el("li",q.lobby === "frei" ? "frei" : "");
-      const k = knopf("", () => haupt && q.lobby !== "voll" ? direkt(q,k) : person(q), "");
+      const k = knopf("", () => {
+        if(!haupt||q.lobby==="voll")return person(q);
+        if(ul.id==="direktOnline")zu();
+        return direkt(q,k);
+      }, "");
       const text = el("span");
       text.append(el("b","",q.name),el("small","",status(q)));
       k.append(O.gesicht(q.bild),text,el("strong","",!haupt || q.lobby === "voll" ? "Profil" : q.lobby === "frei" ? "Beitreten" : "Anfragen"));
