@@ -1,0 +1,30 @@
+name: Cloudflare TURN für abannews
+on:
+  workflow_dispatch:
+    inputs:
+      aktivieren:
+        description: Fehlende TURN-Zugänge für die Hauptseite einrichten
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: cf-mainsite-deploy
+  cancel-in-progress: false
+jobs:
+  turn:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/cf_turn.py
+          sparse-checkout-cone-mode: false
+      - name: Umleitung prüfen und auf Wunsch einrichten
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          LIVE: ${{ inputs.aktivieren && '1' || '0' }}
+        run: python3 tools/cf_turn.py
