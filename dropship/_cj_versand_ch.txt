@@ -4279,3 +4279,4 @@ gid://shopify/Product/15524887626113	ok	Bluetooth Smartwatch mit Gesundheitsfunk
 gid://shopify/Product/15525502288257	ok	Smartwatch mit rundem Display und Metallgehäuse
 gid://shopify/Product/16639278481799	ok	Fahrradrucksack mit LED-Warnlicht
 gid://shopify/Product/16744054423943	ok	LED-Neonschild mit zwei anstossenden Bierkrügen
+gid://shopify/Product/16769318191495	ok	SD30 Mini-Beamer für Kinder · 20–80 Zoll
