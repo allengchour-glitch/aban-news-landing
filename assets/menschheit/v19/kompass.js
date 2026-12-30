@@ -25,10 +25,11 @@ export function pruefeOrt(o){
   if((art==='ego'||art==='figur')&&ort.pferd==null&&Number.isInteger(o.boot)&&o.boot>=1&&o.boot<=3&&Number.isInteger(o.hof)&&o.hof>=0&&o.hof<36){
    ort.boot=o.boot;ort.hof=o.hof
   }
+  if((art==='figur'||art==='ego')&&ort.pferd==null&&!ort.boot&&Number.isInteger(o.raum)&&o.raum>=1&&o.raum<=10255)ort.raum=o.raum
   // Nur Bilddaten. Ein Handgriff gibt keinerlei Bau- oder Sammelauftrag.
   const h=o.hand
   if((art==='ego'||art==='figur')&&ort.pferd==null&&!ort.boot&&h&&
-     ['holz','stein','erz','fasern','korb','pflege','gruss','suppe','lesen'].includes(h.art)&&Number.isInteger(h.t)&&h.t>=0&&h.t<=100&&
+     ['holz','stein','erz','fasern','korb','pflege','gruss','suppe','lesen','werk'].includes(h.art)&&Number.isInteger(h.t)&&h.t>=0&&h.t<=100&&
      typeof h.bau==='boolean'&&typeof h.ablegen==='boolean'&&(!h.ablegen||h.bau)){
    ort.hand={art:h.art,t:h.t,bau:h.bau,ablegen:h.ablegen}
   }
@@ -116,7 +117,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    const {b,pfeil,wer,info}=el
    const o=p.ort,stadt=o&&g.stadtname(o.city)
    const q=stadt&&o.x!=null?g.peilung(o):null
-   const was=stadt?o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
+   const was=stadt?o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
    const text=q?was+' · '+meter(q.meter):stadt?o.x==null?was:stadt:was
    const a=anordnung(q,innerWidth,innerHeight,belegt,bord||innerHeight)
    const ziel=!!stadt&&o.x!=null

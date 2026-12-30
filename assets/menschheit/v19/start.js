@@ -1,5 +1,5 @@
 import {freunde} from '../v18/duo.js?v=57767b55401c'
-import {kompass} from './kompass.js?v=88515d66ae02'
+import {kompass} from './kompass.js?v=4fd73cf46eb7'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
@@ -97,7 +97,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=9dc1609e4c4c',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=55d5547476cf',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -256,7 +256,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
    clearTimeout(hilfe);knopf.hidden=true
    if(!aktiv)hilfe=setTimeout(()=>{knopf.hidden=false},12000)
   },
-  haupt,alt,filme:()=>import('../v21/filme.js?v=4ce4c10e119b'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=853bf28a5f22':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=4ce4c10e119b'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=a1100e7d5165':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
@@ -282,7 +282,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=9dc1609e4c4c',import.meta.url)
+ script.src=new URL('./welt.js?v=55d5547476cf',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
