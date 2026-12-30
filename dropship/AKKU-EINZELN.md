@@ -1,4 +1,4 @@
-# Einzel-Akku-Wache (UN3480) — Stand 29.12.2026 04:55 UTC
+# Einzel-Akku-Wache (UN3480) — Stand 30.12.2026 10:30 UTC
 
 - bestätigte Einzel-Akkus aktiv: **0**
 - aktiv MIT Sperr-Tag `akku-einzeln-kein-ch-versand` (Ping-Pong): **0**
