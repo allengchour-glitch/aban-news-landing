@@ -22,6 +22,10 @@
   ziel("neon-wildnis","Neon Wildnis","Bäume fällen",[2,7,18],"afe775","M12 2l7 9h-3l6 7H2l6-7H5z M12 18v4");
   ziel("neon-dungeon","Neon Dungeon","Kristalle bergen",[1,5,12],"c398ff","M12 22L3 18 2 8l6 4 4-10 4 10 6-4-1 10z M8 12l4 10 4-10");
   ziel("neon-zusammen","Tempel Klassiker","Gemeinsam Edelsteine finden",[1,4,8],"69e7ff","M9 16L2 9l7-7 7 7z M15 22l-7-7 7-7 7 7z");
+  ziel("neon-survivor","Neon Survivor","Gegner besiegen",[12,60,180],"ff6559","M12 2l9 4v6l-9 10-9-10V6z M7 11h10M12 6v10");
+  ziel("neon-racer","Neon Racer","Resonanzen in einem Lauf",[3,9,16],"fc83a2","M3 20l3-12h12l3 12M6 15h3m6 0h3M12 3v3","best");
+  ziel("neon-jump","Jump Klassiker","Ziel · ohne Sturz · alle Münzen",[1,2,3],"71def8","M3 20h6v-5h6v-5h6M4 11l7-7H6m5 0v5","best");
+  ziel("neon-jump-kampagne","Neon Jump","Kampagnenlevel abschließen",[1,3,7],"ffcf73","M6 22V3l13 4-13 5M3 22h9");
   // Im lokalen Duell zählt die gemeinsame Leistung beider Seiten.
   function mini(id,name,einheit,stufen,farbe,zeichen,felder,modus){
     ziel("minispiele/"+id,name,einheit,stufen,farbe,zeichen,modus,felder);
@@ -61,7 +65,64 @@
   function schluessel(z){
     return "abanSterne.1."+String(lesen("abanProfile")?.aktiv||"gast")+"."+z.id;
   }
+  const titel={
+    "kritzelblitz":"Pinselblitz",
+    "versteck":"Schattenläufer",
+    "minigolf":"Birdie-Profi",
+    "nexus-wacht":"Schildwache",
+    "menschheit":"Zeitreisender",
+    "prisma-rallye":"Prismapilot",
+    "tempel-kampagne":"Splitterhüter",
+    "rift-rush":"Kombokönig",
+    "lebenspfad":"Chronist",
+    "neon-flug":"Sternenjäger",
+    "traumhaus":"Baumeister",
+    "wort-des-tages":"Wortorakel",
+    "wortbruecke":"Brückenbauer",
+    "neon-park":"Premierenstar",
+    "neon-wildnis":"Waldläufer",
+    "neon-dungeon":"Kristallsucher",
+    "neon-zusammen":"Tempelfreund",
+    "neon-survivor":"Schwarmbrecher",
+    "neon-racer":"Asphaltlegende",
+    "neon-jump":"Münzsammler",
+    "neon-jump-kampagne":"Gipfelstürmer",
+    "minispiele/auto-rennen":"Schaltprofi",
+    "minispiele/ballon-pump":"Luftakrobat",
+    "minispiele/drei-gewinnt":"Dreier-Ass",
+    "minispiele/elfmeter":"Elferheld",
+    "minispiele/farb-klick":"Farbmagier",
+    "minispiele/hoch-tief":"Glückspilz",
+    "minispiele/mathe-duell":"Rechengenie",
+    "minispiele/maulwurf":"Maulwurfschreck",
+    "minispiele/memory":"Merkmeister",
+    "minispiele/pong":"Ballzauberer",
+    "minispiele/punkte-jagd":"Zieljäger",
+    "minispiele/quiz-buzzer":"Quiz-Champion",
+    "minispiele/reaktions-duell":"Blitzstarter",
+    "minispiele/schere-stein-papier":"Scherenprofi",
+    "minispiele/schlange-duell":"Schlangenkönig",
+    "minispiele/simon":"Klanggedächtnis",
+    "minispiele/stapel-turm":"Hochstapler",
+    "minispiele/tap-duell":"Taktgeber",
+    "minispiele/tauziehen":"Seilheld",
+    "minispiele/vier-gewinnt":"Reihenkünstler",
+  };
   const ersatz=new Map();
+  function karriere(z){
+    const k=schluessel(z), w=ersatz.get(k)||lesen(k);
+    return Number.isSafeInteger(w?.gesamt)&&w.gesamt>=0?w.gesamt:0;
+  }
+  function sammlung(){
+    let xp=0;
+    const trophaeen=[];
+    for(const z of liste){
+      const n=karriere(z);
+      xp+=n;
+      if(n>=3)trophaeen.push(titel[z.id]);
+    }
+    return {xp,level:Math.min(100,1+Math.floor(xp/5)),trophaeen};
+  }
   function stand(z){
     const k=schluessel(z), w=ersatz.get(k)||lesen(k);
     return w?.tag===tag()&&Number.isSafeInteger(w.n)&&w.n>=0?w.n:0;
@@ -109,7 +170,7 @@
     if(!spiel||!Number.isSafeInteger(wert)||wert<=0)return;
     const alt=stand(spiel), n=Math.min(spiel.stufen[2],spiel.modus==="best"?Math.max(alt,wert):alt+wert);
     if(n<=alt)return;
-    const k=schluessel(spiel), daten={tag:tag(),n};
+    const k=schluessel(spiel), daten={tag:tag(),n,gesamt:karriere(spiel)+rang(spiel,n)-rang(spiel,alt)};
     try {localStorage.setItem(k,JSON.stringify(daten));ersatz.delete(k);}catch{ersatz.set(k,daten);}
     const r=rang(spiel,n);
     if(r>rang(spiel,alt)){
@@ -119,7 +180,7 @@
   }
   if(spiel){
     window.Sternpass={
-      punkt:punkte,
+      punkt:punkte,sammlung,
       impuls:()=>ruhig.matches||!spur?0:Math.max(0,1-(performance.now()-spur)/1250),
       text:()=>sterne(rang(spiel,stand(spiel)))+"  "+beschreibung(spiel,stand(spiel))
     };
@@ -164,7 +225,7 @@
   const dialog=ui.querySelector("dialog"), pass=ui.querySelector("#pass");
   function zeichne(){
     const heute=new Date(), index=Date.UTC(heute.getFullYear(),heute.getMonth(),heute.getDate())/86400000;
-    const route=[liste[index%17],liste[17+index%20],liste[(index+8)%17]];
+    const route=[liste[index%21],liste[21+index%20],liste[(index+10)%21]];
     const wert=z=>rang(z,stand(z));
     const zahl=route.reduce((a,z)=>a+wert(z),0);
     pass.querySelector("progress").value=zahl;
@@ -172,11 +233,12 @@
     if(!dialog.open)return;
     function karte(z){
       const n=stand(z);
-      return '<a href="/'+z.id+'">'+abzeichen(z,wert(z))+'<span><b>'+z.name+'</b><small>'+beschreibung(z,n)+'</small></span><strong>'+sterne(wert(z))+'</strong></a>';
+      return '<a href="/'+z.id+'">'+abzeichen(z,wert(z))+'<span><b>'+z.name+'</b><small>'+beschreibung(z,n)+'<br>'+ (karriere(z)>=3?'🏆 '+titel[z.id]:titel[z.id]+' · '+karriere(z)+'/3 ★')+'</small></span><strong>'+sterne(wert(z))+'</strong></a>';
     }
     const bereich=ui.querySelector("section");
     const offen=Array.from(bereich.querySelectorAll("details"),d=>d.open);
-    bereich.innerHTML='<p>Drei Spiele pro Tag. Sammle je drei Sterne bis Mitternacht. Dein Fortschritt bleibt in diesem Browser. Bei Minispielen zählen beide Seiten.</p><h3>Tagesrunde · '+zahl+'/9</h3><div id="route">'+route.map(karte).join("")+'</div><h3>Alle Tagesziele · '+liste.reduce((a,z)=>a+wert(z),0)+'/111</h3>'+
+    const {level,xp,trophaeen}=sammlung();
+    bereich.innerHTML='<h3>Level '+level+' · '+xp+' ★ · '+trophaeen.length+' Pokale</h3><p>Alle 5 Sterne steigst du bis Level 100 auf. Sammle 3 Sterne pro Spiel für einen dauerhaften Titel. Auch über mehrere Tage.</p><p>Drei Spiele pro Tag. Sammle je drei Sterne bis Mitternacht. Dein Fortschritt bleibt in diesem Browser. Bei Minispielen zählen beide Seiten.</p><h3>Tagesrunde · '+zahl+'/9</h3><div id="route">'+route.map(karte).join("")+'</div><h3>Alle Tagesziele · '+liste.reduce((a,z)=>a+wert(z),0)+'/'+(liste.length*3)+'</h3>'+
       ["Große Spiele","Minispiele"].map((titel,i)=>'<details '+(offen[i]?"open":"")+'><summary>'+titel+'</summary>'+liste.filter(z=>!!z.felder===!!i).map(karte).join("")+'</details>').join("");
   }
   pass.onclick=()=>{dialog.showModal();zeichne();};

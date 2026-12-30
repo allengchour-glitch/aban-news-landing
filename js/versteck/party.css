@@ -1,0 +1,21 @@
+#partywege{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin:12px 0}
+#partywege a{background:linear-gradient(120deg,#243450,#172140);border:1px solid #486287;border-radius:17px;padding:15px 4px;color:#a2fff3;text-align:center;text-decoration:none;font:800 16px system-ui}
+#partywege a:first-child{background:linear-gradient(115deg,#e4ff78,#a9f542);color:#101a29;border-color:transparent}
+#partywahl,#stadtweg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:50%;transform:translateX(-50%);z-index:20;font-size:14px;white-space:nowrap;max-width:92vw}
+#stadtweg{background:#183650ed;color:#ffdf85}
+#partywahl:not([hidden])+#stadtweg{top:calc(env(safe-area-inset-top,0px) + 124px)}
+#inhalt .partyplatz{background:#17354c;padding:7px 14px;border-radius:14px;margin:0;color:white}
+#inhalt .podium{color:#ffdc79;font-size:25px;text-align:center;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.podium{animation:podest .7s both}@keyframes podest{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}}}
+body:has(:is(#stadtweg,#partywahl):not([hidden])) #toast{top:calc(132px + env(safe-area-inset-top,0px))}
+#partywege svg{width:23px;height:23px;margin-right:6px;flex-shrink:0}
+#partywege a{display:flex;align-items:center;justify-content:center}
+#online:has(#sichtbarInfo:not([hidden])) #oeffentlichInfo{display:none}
+#online #sichtbarInfo{font-size:13px;gap:3px}
+#online #leer{margin-top:3px;font-size:13px}
+#online #verbergen{min-height:32px}
+#inhalt button[data-wahl] small{display:block;font:500 14px/1.27 system-ui;margin-top:4px;white-space:normal}
+#inhalt .partyplatz{display:flex;align-items:center;gap:10px}
+.partyplatz svg{width:34px;height:34px;flex:none}
+#namen span{white-space:pre-line;text-align:center;max-width:132px;overflow-wrap:anywhere;font-size:13px}
+@media (max-width:390px){#namen span{max-width:88px;font-size:12px;padding:4px}}

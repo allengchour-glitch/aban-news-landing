@@ -77,7 +77,9 @@ canvas{display:block}
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
 <script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script defer src="/js/spielmenue.js?v=4dcd2de8bc86"></script>
+<script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
 <body>
 <div id="wrap"></div>
@@ -668,7 +670,7 @@ function finish(win){
   window.duellStand?.({zahl:railState.count,wert:win?100000000-Math.round(elapsed*100):-1,ende:true});document.getElementById("retryBtn").classList.add("hide");document.getElementById("railHud").classList.add("hide");setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;won=win;musSync();shake=win?0.4:0.6;touchEl.style.display="none";var _wp=document.getElementById("waitP");if(_wp)_wp.classList.add("hide");
   if(win){for(var gi=0;gi<FXC.goal.length;gi++)spawnRing(goalX,goalY+1,FXC.goal[gi],0.7,4+gi*1.1);} // Ziel: bunter Feier-Puls
   var secs=Math.floor(elapsed);
-  if(win){var stars=(coins>=coinMeshes.length?"⭐⭐⭐":(deaths===0?"⭐⭐":"⭐"));
+  if(win){globalThis.Sternpass?.punkt(coins>=coinMeshes.length?3:deaths===0?2:1);var stars=(coins>=coinMeshes.length?"⭐⭐⭐":(deaths===0?"⭐⭐":"⭐"));
     try{var old=localStorage.getItem("nj_star"+curLvl)||"";if(stars.length>old.length)localStorage.setItem("nj_star"+curLvl,stars);}catch(e){}
     if(curLvl===0){var b=bestT(),rec=(b===0||secs<b);if(rec)setBestT(secs);}}
   document.getElementById("overTag").textContent=win?("Level "+(curLvl+1)+" geschafft!"):"Game Over";

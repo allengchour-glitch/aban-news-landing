@@ -1,0 +1,147 @@
+// Nur die Spielleitung wertet aus. Eine Nachricht gilt nur für ihren Tisch und ihre Runde.
+export function auswahl(pool,gespielt){
+  const frei=pool.filter(k=>!gespielt.includes(k));
+  for(let i=frei.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [frei[i],frei[j]]=[frei[j],frei[i]];
+  }
+  return frei.slice(0,3);
+}
+export function wertung(f,ids,von,sieg){
+  const i=ids.indexOf(von);
+  if(i<0||i%2||!ids[i+1]||![0,1,2].includes(sieg)||f.fertig.includes(von))return false;
+  f.fertig.push(von);
+  for(let j=0;j<2;j++){
+    const p=f.rang.find(p=>p.id===ids[i+j]);
+    if(!p)continue;
+    const gewonnen=j+1===sieg;
+    p.punkte+=sieg===0?1:gewonnen?3:0;
+    if(gewonnen&&p.pech)p.comeback++;
+    p.pech=!!sieg&&!gewonnen;
+    p.serie=gewonnen?p.serie+1:0;
+    p.rekord=Math.max(p.rekord,p.serie);
+  }
+  return true;
+}
+export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,knopf,text,reihe,fenster}){
+  const katalog=window.MixCatalog||[],pool=katalog.map(m=>m.s);
+  const da=()=>stand().spieler.filter(p=>p.dabei);
+  const titel=k=>katalog.find(m=>m.s===k)?.n||k;
+  let zeit=0, zuletzt='',auto='',wahlEnde=0;
+  const posten=m=>host()?lesen(ich(),m):netz()?.senden({party:m});
+  const leiste=knopf("Party",()=>tafel());
+  leiste.id="partywahl";leiste.hidden=true;document.body.append(leiste);
+  function neu(max){
+    if(!host()||stand().mix)return;
+    stand().fest={max,spiel:[],rang:[],phase:"platz",stimmen:[],fertig:[],wahl:[],nr:Date.now()};
+    auto='';aktuell();tafel();
+  }
+  function stimmen(){
+    const f=stand().fest;
+    f.phase="wahl";f.nr++;f.wahl=auswahl(pool,f.spiel);f.stimmen=[];f.rest=15;
+    wahlEnde=Date.now()+15000;
+    aktuell();
+  }
+  function zaehle(f,k){return f.stimmen.filter(v=>v.k===k&&da().some(p=>p.id===v.id)).length}
+  function los(){
+    const s=stand(),f=s.fest;
+    if(f.phase!=="wahl"||da().length<2)return;
+    const k=[...f.wahl].sort((a,b)=>zaehle(f,b)-zaehle(f,a))[0];
+    const leute=da();
+    // Der Host hält den ersten Tisch. Weitere Gäste wechseln ihre Plätze.
+    leute.push(...leute.splice(1,f.spiel.length%(leute.length-1)));
+    f.phase="spiel";f.spiel.push(k);f.fertig=[];zeit=0;
+    start(k,leute);
+  }
+  function lesen(von,m){
+    const s=stand(),f=s.fest;
+    if(!host()||!f||!m||m.nr!==f.nr||!da().some(p=>p.id===von))return;
+    if(f.phase==="wahl"&&f.wahl.includes(m.k)){
+      f.stimmen=f.stimmen.filter(v=>v.id!==von);f.stimmen.push({id:von,k:m.k});
+      if(f.stimmen.length===da().length)wahlEnde=Math.min(wahlEnde,Date.now()+2300);
+    }else if(f.phase==="spiel"&&s.mix&&m.runde===s.mix.id&&wertung(f,s.mix.paar,von,m.sieg)){
+      if(f.fertig.length>=s.mix.paar.filter(Boolean).length/2)zeit=Date.now()+2300;
+    }
+  }
+  function ende(){
+    const f=stand().fest;
+    if(!host()||!f||f.phase!=="spiel")return;
+    if(!f.fertig.length)f.spiel.pop();
+    if(f.spiel.length>=f.max){f.phase="ende";f.nr++}
+    else if(da().length<2){f.phase="platz";f.nr++}
+    else stimmen();
+    aktuell();
+  }
+  function tafel(){
+    const s=stand(),f=s.fest;
+    if(!f||s.mix)return;
+    const teile=[],final=f.phase==="ende",wahl=f.phase==="wahl";
+    const liste=[...f.rang].sort((a,b)=>b.punkte-a.punkte);
+    if(wahl){
+      const clock=text("");clock.id="partyzeit";teile.push(clock);
+      for(const k of f.wahl){
+        const mini=katalog.find(m=>m.s===k);
+        if(!mini)continue;
+        const b=knopf(mini.e+" "+mini.n+" · "+zaehle(f,k),()=>posten({nr:f.nr,k}),f.stimmen.some(v=>v.id===ich()&&v.k===k));
+        b.dataset.wahl=k;const ziel=document.createElement("small");
+        ziel.textContent=mini.d;b.append(ziel);teile.push(b);
+      }
+      if(host())teile.push(knopf("Jetzt starten",los));
+    }else{
+      if(final){
+        const sieger=text("🏆 "+liste.filter(p=>p.punkte===liste[0].punkte).map(p=>p.name).join(" & "));
+        sieger.className="podium";teile.push(sieger);
+      }
+      if(host()){
+        const {feld,kopie,senden}=verbinden();
+        feld.hidden=true;
+        const b=knopf(final?"Revanche":"Abstimmen",()=>final?neu(f.max):stimmen(),true);
+        b.disabled=da().length<2;
+        teile.push(b,feld,senden?reihe(kopie,senden):kopie);
+        if(!final)teile.push(reihe(...[5,10].map(n=>knopf(n+" Runden",()=>neu(n),f.max===n))));
+      }else teile.push(text("Die Spielleitung startet die nächste Abstimmung."));
+    }
+    teile.push(text("Sieg +3 · Remis +1 · "+da().length+" online"));
+    for(const p of liste){
+      const preis=final?(p.rekord>=2?" 🔥 Serie ×"+p.rekord:p.comeback?" ⚡ Comeback":""):"";
+      const zeile=text((p.id===ich()?"Du":p.name)+" · "+p.punkte+" P."+preis);
+      const farbe=["#44dcd0","#ff907d","#b599ff","#ffbd4e","#a8d868","#ff69ac"][p.farbe]||"#44dcd0";
+      const figur=document.createElement("span");
+      figur.innerHTML='<svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="'+farbe+'"/><rect x="5" y="11" width="30" height="19" rx="9" fill="#132337"/><path d="M11 22q3-9 6 0m6 0q3-9 6 0" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>';
+      zeile.prepend(figur);zeile.className="partyplatz";teile.push(zeile);
+    }
+    teile.push(knopf("Stadt erkunden",()=>dialog.close()));
+    if(host())teile.push(knopf("Freies Spiel",()=>{delete s.fest;dialog.close();zeigen()}));
+    fenster(final?"Siegerehrung":wahl?"Runde "+(f.spiel.length+1)+" von "+f.max:"Party · "+f.max+" Runden",...teile);
+    auto=f.nr;zuletzt=signatur(f);
+  }
+  const signatur=f=>JSON.stringify([f.nr,f.stimmen,f.rang,da().map(p=>p.id)]);
+  function aktuell(){
+    const s=stand(),f=s?.fest;
+    leiste.hidden=!f||!!s.mix;
+    if(!f)return;
+    if(host()){
+      for(const p of da())if(!f.rang.some(q=>q.id===p.id))f.rang.push({id:p.id,name:p.name,farbe:p.farbe,punkte:0,serie:0,rekord:0,comeback:0});
+      if(f.phase==="wahl"){
+        f.rest=Math.max(0,Math.ceil((wahlEnde-Date.now())/1000));
+        if(!f.rest&&da().length>1)return los();
+      }
+      if(f.phase==="spiel"&&zeit&&Date.now()>=zeit){zeit=0;stop();return}
+    }
+    if(s.mix){
+      if(host()&&f.fertig.length&&!zeit&&s.mix.paar.every((v,i)=>!v||i%2||f.fertig.includes(v)))zeit=Date.now()+2300;
+      return;
+    }
+    if(auto!==f.nr||dialog.open&&signatur(f)!==zuletzt)tafel();
+    const uhr=document.getElementById("partyzeit");
+    if(uhr)uhr.textContent=da().length<2?"Warte auf Mitspieler …":"Wählt euer Spiel · "+f.rest+" s";
+    leiste.textContent=f.phase==="wahl"?"Wählen · "+f.rest+" s":"Party · "+f.spiel.length+"/"+f.max;
+  }
+  addEventListener("partyresultat",e=>{
+    const {fest:f,mix:m}=stand();
+    if(f&&m&&e.detail.key===m.key&&m.paar.indexOf(ich())%2===0)
+      posten({nr:f.nr,runde:m.id,sieg:e.detail.sieg});
+  });
+  setInterval(aktuell,250);
+  return {neu,lesen,ende,tafel};
+}

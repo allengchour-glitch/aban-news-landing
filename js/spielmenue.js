@@ -41,7 +41,7 @@
   let verschoben=false;
   function freieKante(){
     if(verschoben || rand.hidden || box.open)return;
-    if(seite==='/kritzelblitz' || window.KoopRaum?.spiel==='kritzelblitz'){
+    if(document.querySelector(".edition[data-game]:not(.hide),body[data-blatt=titel]") || seite==="/kritzelblitz" || window.KoopRaum?.spiel==='kritzelblitz'){
       rand.style.setProperty("--position","max(10px,env(safe-area-inset-top))");
       return;
     }

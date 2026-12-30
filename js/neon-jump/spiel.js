@@ -182,6 +182,7 @@
       var def = R.def, s = R.s, p = profil(), bits = 0, e, r = null, i; st.kern.forEach(function (n) { bits |= 1 << n; }); G.lage = "ergebnis"; I.stelle("menue"); A.zeige(false);
       e = { da: !st.zu, zeit: st.geh, sturz: st.tode, funken: L.m.length ? Math.round(100 * st.n / L.m.length) : 100, takt: L.tanz ? Math.min(100, Math.round(100 * R.takt / (L.tanz.length * R.zahl))) : 0, rest: L.frist ? L.frist - st.geh : 0, kern: bits, punkte: st.p, fluss: R.flussMax, weg: R.pfadOk && !R.netz && !L.tanz ? K.packe(R.pfad) : "" }; if (e.weg.length >= 4000) e.weg = "";
       if (R.modus === "kampagne") {
+        globalThis.Sternpass?.punkt();
         var a = s.lv[def.id]; e.kern |= a ? a.g : 0; if (s !== p && p) { var pw = p.weit, ph = p.halt; r = PF.werte(p, def, e); p.weit = pw; p.halt = ph; } var rs = PF.werte(s, def, e); if (!r) r = rs; else { r.neu = rs.neu; r.b = rs.b; r.alt = rs.alt; r.best = rs.best; r.erst = rs.erst; } if (st.tode === 0) { zaehle("heil"); if (def.boss) zaehle("bossheil"); } if (L.tanz && e.takt === 100) zaehle("taktvoll"); if (R.zahl === 4) zaehle("vier"); if (p) PF.hoechst(p, "fluss", R.flussMax);
       } else if (R.modus === "tag") { r = PF.tag(p, R.w.datum || PF.datum(), st.geh); p.funken += st.p; r.lohn += st.p; }
       else if (R.modus === "bau") { zaehle("bau"); p.funken += Math.min(60, st.p); r = { lohn: Math.min(60, st.p) }; var b = p.bau[R.w.bau]; if (b && (!b.z || st.geh < b.z)) { r.best = !!b.z; b.z = Math.round(st.geh * 100) / 100; } } else r = { lohn: 0 };

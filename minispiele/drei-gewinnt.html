@@ -93,7 +93,7 @@
     cursor:pointer;box-shadow:0 6px 16px rgba(232,87,74,.35),inset 0 1px 0 rgba(255,255,255,.35);min-height:46px;
   }
   .btn:active{transform:scale(.95)}
-  .btn.blue{background:#4c8ce2;box-shadow:0 6px 16px rgba(58,125,216,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn.blue{background:#225192;box-shadow:0 6px 16px rgba(58,125,216,.35),inset 0 1px 0 rgba(255,255,255,.35)}
   /* End overlay */
   .overlay{
     position:fixed;inset:0;z-index:20;
@@ -123,8 +123,8 @@
 #board .cell.o{filter:drop-shadow(0 0 6px #448aff63)}
 </style>
 <link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
-<script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
-<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/sternpass.js?v=7db5241467c0"></script>
 <style data-finale>
 .cell.win{box-shadow:inset 0 0 0 3px #fff7aa,0 0 16px #ffe07388}
 @media(prefers-reduced-motion:no-preference){#board .win{animation:dreier .52s ease-out both;animation-delay:var(--reihe,0ms)}@keyframes dreier{40%{scale:1.08;filter:brightness(1.25)}}}
@@ -214,6 +214,7 @@
     if(over || grid[idx]!=='') return;
     grid[idx]=current; window.MiniSound?.cue("drop");
     var c=cells[idx];
+    c.setAttribute('aria-label','Feld '+(idx+1)+', '+current);
     c.textContent=symbol(current);
     c.classList.add(current==='X'?'x':'o','pop');
     var win=checkWin(current);

@@ -26,8 +26,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=23";
-import { grafik } from "./bild.mjs?v=23";
+} from "./runde.mjs?v=03b7c23998d2";
+import { grafik } from "./bild.mjs?v=7ada4e1e1182";
 import { netz, zufall } from "./netz.mjs?v=27";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -81,7 +81,7 @@ let s = neu(),
   letzterChat = 0;
 const spieler = (k) => s.spieler.find((p) => p.id === k),
   ichJetzt = () => spieler(id);
-const figur = (k) => person(k, look.name, look.farbe, look.hut);
+const figur = (k) => Object.assign(person(k, look.name, look.farbe, look.hut),{titel:look.titel,stern:look.orte?.length===6});
 s.spieler.push(figur(id));
 function info(t, ms = 3200) {
   $("toast").textContent = t;
@@ -165,7 +165,7 @@ function betreten(m) {
   ruhe();
 }
 function daten() {
-  return { name: look.name, farbe: look.farbe, hut: look.hut, haus: look.haus, mikro, stumm };
+  return { name: look.name, farbe: look.farbe, hut: look.hut, haus: look.haus, titel:look.titel,stern:besuche.size===orte.length,mikro, stumm };
 }
 function sende(m) {
   if (kanal) {
@@ -186,6 +186,8 @@ function einstellen(p, q) {
   p.hut = [0, 1, 2].includes(q.hut) ? q.hut : 0;
   p.haus = [0, 1, 2].includes(q.haus) ? q.haus : 0;
   p.mikro = q.mikro === true;
+  p.titel=typeof q.titel==="string"?q.titel.slice(0,18):"";
+  p.stern=q.stern===true;
   p.stumm = q.stumm === true;
 }
 dialog.addEventListener("close", () => {
@@ -205,12 +207,85 @@ function schreiben(p, t) {
   zeile(m);
   sende({ zeile: m });
 }
+import {party} from "./party.mjs?v=8bc194042a3b";
+const fest=party({stand:()=>s,ich:()=>id,host:()=>host,netz:()=>netzwerk,start:spielStarten,stop:zurAuswahl,
+  zeigen:auswahl,verbinden:einladung,dialog,knopf,text,reihe,fenster});
+import {orte} from "./stadt.mjs?v=324cc7d46746";
+const stadtweg=knopf("Stadtplan",()=>stadtmenue());
+stadtweg.id="stadtweg";stadtweg.hidden=true;
+document.body.append(stadtweg);
+const besuche=new Set((Array.isArray(look.orte)?look.orte:[]).filter(n=>orte.some(o=>o[2]===n)));
+function pokale(){
+  const pass=window.Sternpass?.sammlung();
+  if(!pass)return;
+  const preise=pass.trophaeen.map(t=>knopf("★ "+t,()=>{
+    look.titel=t;speichern(key,look);aktualisieren();
+  },look.titel===t));
+  function aktualisieren(){
+    const p=ichJetzt();
+    if(p)p.titel=look.titel;
+    if(!host)melden();
+    dialog.close();
+  }
+  fenster("Deine Pokale",text("Level "+pass.level+" · "+pass.xp+" Sterne"),
+    text(preise.length?"Wähle deinen Titel für die Stadt.":"Verdiene drei Sterne im selben Spiel für deinen ersten Titel."),
+    ...preise,knopf("Ohne Titel",()=>{look.titel="";speichern(key,look);aktualisieren()}),
+    knopf("Stadtplan",()=>stadtmenue(null)));
+}
+function entdecke(){
+  if(stadtweg.hidden||dialog.open)return;
+  const o=nah();
+  if(!o||besuche.has(o[2]))return;
+  besuche.add(o[2]);look.orte=[...besuche];speichern(key,look);
+  info(besuche.size===orte.length?"Alle Orte gefunden · Stadtstern verdient":o[2]+" entdeckt · "+besuche.size+"/"+orte.length,2200);
+  const p=ichJetzt();
+  if(p)p.stern=besuche.size===orte.length;
+  if(!host)melden();
+}
+function nah(){
+  const p=ichJetzt();
+  return p&&orte.find(([x,z])=>Math.hypot(p.x-x,p.z-z)<2.7);
+}
+function stadtmenue(ort=nah()){
+  if(!ort){
+    fenster("Arcade City",text("Lauft zusammen durch die Stadt oder wählt ein Ziel."),
+      knopf("Deine Pokale",pokale),
+      text("Entdecke alle Orte zu Fuß · "+besuche.size+"/6"),
+      ...orte.map(o=>knopf((besuche.has(o[2])?"✓ ":"")+o[2]+" · "+(o[0]<0?"West":"Ost"),()=>stadtmenue(o))),
+      knopf("Einladen",teilen),knopf("Zurück zum Platz",()=>dialog.close()));
+    return;
+  }
+  const keys=ort[4].slice();
+  if(ort[2]==="Arcade")keys.push(...window.MixCatalog.map(m=>m.s));
+  if(ort[2]==="Arena")keys.push("wacht");
+  if(ort[2]==="Airport")keys.push("jump");
+  const liste=keys.filter(k=>window.KoopRaum.titel(k)).map(k=>knopf(window.KoopRaum.titel(k),()=>{
+    if(!host){
+      sende({wunsch:k});dialog.close();info("Spiel vorgeschlagen");return;
+    }
+    const da=s.spieler.filter(p=>p.dabei);
+    if(da.length<2)return teilen();
+    schnell=false;s.gruppenspiel=k;
+    spielStarten(k,da);
+  }));
+  fenster(ort[2],text(host?"Spiel für eure Gruppe starten":"Der Gruppe ein Spiel vorschlagen"),
+    knopf("Alle Orte",()=>stadtmenue(null)),...liste,knopf("Zurück zum Platz",()=>dialog.close()));
+}
+setInterval(()=>{
+  stadtweg.hidden=modus!=="gruppe"||!!s.fest||!!s.mix||!!s.haus||s.phase!=="platz"||!ichJetzt();
+  if(!stadtweg.hidden){
+    const name=nah()?.[2]||"Stadtplan";
+    if(stadtweg.textContent!==name)stadtweg.textContent=name;
+    entdecke();
+  }
+},300);
 function zurAuswahl(){
   s.mix=null;
   mix.anzeigen(null);
   ruhe();
   alt="";
-  if(host && modus==="gruppe")auswahl();
+  if(host && s.fest)fest.ende();
+  else if(host && modus==="gruppe")auswahl();
 }
 const mix=wechsel(()=>host,()=>id,()=>netzwerk,zurAuswahl,m=>info(m,4500));
 function paarVerlassen(von){
@@ -278,6 +353,7 @@ function empfang(von, m) {
       }
     }else gastKarte=null;
     const vorher = s.phase;
+    if(s.fest&&!m.stand.fest&&dialog.open)dialog.close();
     s = m.stand;
     if (!ichJetzt()) {
       melden();
@@ -288,9 +364,9 @@ function empfang(von, m) {
       const vorherAktiv=mix.aktiv;
       mix.anzeigen(s.mix);
       if(mix.aktiv && !vorherAktiv)dialog.close();
-      if(s.mix && !mix.aktiv && !vorherAktiv && !s.mix.paar.includes(id) && gastWartet!==s.mix.id){
+      if(!s.fest && s.mix && !mix.aktiv && !vorherAktiv && !s.mix.paar.includes(id) && gastWartet!==s.mix.id){
         gastWartet=s.mix.id;
-        fenster(window.KoopRaum.titel(s.mix.key),text("Du bist in der Gruppe. Die Runde läuft schon. Mit der nächsten Person startest du automatisch."),
+        fenster(window.KoopRaum.titel(s.mix.key),text("Du bist in der Gruppe. Die Runde läuft schon. Du spielst ab der nächsten Runde mit."),
           knopf("Andere Spiele",()=>location.replace("/spiele")));
       }
     }
@@ -315,8 +391,8 @@ function empfang(von, m) {
       if (s.phase === "verstecken") p.form = welten[s.welt][5][s.spieler.length % 4];
       const index = s.spieler.length;
       if (s.phase === "platz") {
-        p.x = (index % 5) - 2;
-        p.z = 3 * Math.floor(index / 5);
+        p.x = [0,-1.6,1.6,-.84,.84][index % 5];
+        p.z = [0,5,-5][Math.floor(index / 5)]+(index%5>=3?1.45:0);
       } else [p.x, p.z] = punkte[index];
       s.spieler.push(p);
       info(String(m.an.name).slice(0, 16) + " ist da");
@@ -326,11 +402,19 @@ function empfang(von, m) {
     einstellen(p, m.an);
     p.gemeldet=true;
     p.dabei = true;
-    if(neuDabei)nachruecken(von);
+    if(neuDabei && !s.fest)nachruecken(von);
     gruppenstatus?.();
     return;
   }
   if (!p || !p.dabei) return;
+  if(m.party)return fest.lesen(von,m.party);
+  if(!s.mix&&!s.fest&&s.phase==="platz"&&typeof m.wunsch==="string"&&window.KoopRaum.titel(m.wunsch)&&Date.now()-(letzte.get(von)||0)>2000){
+    letzte.set(von,Date.now());
+    info(p.name+" schlägt "+window.KoopRaum.titel(m.wunsch)+" vor",5000);
+    const auswahl=document.querySelector('select[aria-label="Gruppenspiel"]');
+    if(auswahl&&!dialog.open)auswahl.value=m.wunsch;
+    return;
+  }
   if (s.mix && s.mix.paar.includes(von)) {
     if (m.ende === s.mix.id) {
       paarVerlassen(von);
@@ -384,8 +468,8 @@ function platz(haus = null) {
   ort(haus ? 0 : 6,true);
   s.spieler.forEach((p, i) =>
     Object.assign(p, {
-      og:0,x: (i % 5) - 2,
-      z: 3 * Math.floor(i / 5),
+      og:0,x: [0,-1.6,1.6,-.84,.84][i % 5],
+      z: [0,5,-5][Math.floor(i / 5)]+(i%5>=3?1.45:0),
       aus: false,
       form: 0,
       schutz: 0,
@@ -440,6 +524,7 @@ function gruppe(raum,angebot) {
   betreten("gruppe");
   platz();
   s.gruppenspiel=startspiel;
+  if(!schnell)document.title="Arcade City · Aban Arcade";
   if(schnell)document.title=window.KoopRaum.titel(startspiel)+" · Öffentliche Gruppe";
   if(host) auswahl();
   else {
@@ -491,7 +576,7 @@ function einladung() {
   });
   const senden=navigator.share ? knopf("Einladen",async()=>{
     try {
-      await navigator.share({title:"Versteck dich 3D",url:link});
+      await navigator.share({title:s.fest?"Aban Party":"Arcade City",url:link});
     } catch(e){
       if(e.name!=="AbortError")feld.hidden=false;
     }
@@ -730,7 +815,9 @@ function auswahl(solo = false) {
       if(schnell)fenster(window.KoopRaum.titel(startspiel),infozeile,namen,
         text("Öffentliche Gruppe · Die Runde startet automatisch, sobald ihr zu zweit seid."),
         los,knopf("Suche stoppen",()=>{schnell=false;abmelden?.();location.replace("/spiele")}));
-      else fenster("Deine Gruppe",infozeile,einladen,feld,namen,spiel,panorama,einstellungen,regeln,paare,los);
+      else if(s.fest)fest.tafel();
+      else fenster("Deine Gruppe",infozeile,einladen,feld,namen,spiel,panorama,einstellungen,regeln,paare,los,
+        knopf("Party starten",()=>fest.neu(5)),knopf("Stadt erkunden",()=>dialog.close()));
       dialog.scrollTop=0;
     };
     gruppenwahl();
@@ -1552,7 +1639,7 @@ function nameZeigen(p, x, y, entfernung) {
   el.hidden = false;
   el.style.left = x + "px";
   el.style.top = y + "px";
-  const t = entfernung ? "🔥 " + entfernung : p.tanz ? "♫" : s.phase === "platz" ? p.name : "🔥";
+  const t = entfernung ? "🔥 " + entfernung : p.tanz ? "♫" : s.phase === "platz" ? (p.stern?"★ ":"")+p.name+(p.titel?"\n"+p.titel:"") : "🔥";
   if (el.textContent !== t) el.textContent = t;
 }
 function läuft() {
@@ -1632,7 +1719,13 @@ addEventListener("pagehide", (e) => {
   if (!e.persisted) netzwerk?.ende();
 });
 const gruppenwunsch=new URLSearchParams(location.hash.slice(1)).get("gruppe");
-if(!duo && gruppenwunsch && window.KoopRaum?.titel(gruppenwunsch)){
+if(!duo && ["#party","#stadt"].includes(location.hash)){
+  const partyStart=location.hash==="#party";
+  history.replaceState(null,"",location.pathname);
+  gruppe();
+  if(partyStart)fest.neu(5);
+  else dialog.close();
+}else if(!duo && gruppenwunsch && window.KoopRaum?.titel(gruppenwunsch)){
   startspiel=gruppenwunsch;
   history.replaceState(null,"",location.pathname);
   betreten("titel");

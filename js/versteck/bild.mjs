@@ -15,7 +15,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=23";
 import { pflaster } from "./landschaft.mjs?v=23";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=23";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=03b7c23998d2";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -644,8 +644,10 @@ function treppenBauen(g,n){
     });
   }
 }
+import {bauen} from "./stadt.mjs?v=324cc7d46746";
 function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   const a = menue ? 8 : radius;
+  const stadt=platz&&!menue&&!haus&&n===6;
   const frei= !platz && !menue && !haus;
   const hotel=frei && n===4;
   const belag = pflaster(n, a, frei,og);
@@ -675,6 +677,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
       if (n === 9 && !(z % 3)) farbe = 0xd99e5e;
       if (n === 10 && (x + z) % 2) farbe = 0xffafa9;
       if (n === 11 && !(x % 3)) farbe = 0x977791;
+      if(stadt)farbe=Math.abs(x)<=1?0xbda48c:Math.abs(x)===2?0xf3d397:Math.abs(z)%5===0?0xd3b9a2:0x61af71;
       const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
       belag.feld(x, z, c.getHex());
     }
@@ -1038,7 +1041,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   if (n === 6) {
     for (const x of [-1, 1])
       for (const z of [-1, 1]) {
-        if (platz) {
+        if (platz&&!stadt) {
           rund(g, 0xe6cab1, x * 3, 0.11, z * 3, 1.22, 0.22, 1.22);
           rund(g, 0x6bdbfc, x * 3, 0.23, z * 3, 0.99, 0.04, 0.99);
           ball(g, 0x8ff9ff, x * 3, 0.41, z * 3, 0.244, 0.64, 0.244);
@@ -1110,7 +1113,8 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
     g.children.at(-2).userData.ufer=5;
   }
   }
-  if (platz) {
+  if(stadt)bauen(g,werkzeug,schild);
+  else if (platz) {
     if (!haus)
       for (const x of [-1, 1]) {
         rund(g, akzent, x, 0.065, 0, 0.8, 0.13, 0.8);
@@ -1122,7 +1126,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
     }
   }
   // Kleine Details zwischen den großen Requisiten.
-  for (let i = 0; i < (hotel||og?0:125); i++) {
+  for (let i = 0; i < (hotel||og||stadt?0:125); i++) {
     const x = (Math.sin(i * 85.17) * 0.48 + Math.cos(i * 3.21) * 0.5) * (a - 1),
       z = Math.sin(i * 11.63) * (a - 1);
     const ab=g.children.length;
@@ -1482,12 +1486,12 @@ export function grafik(canvas,klang) {
       const winkel=neigung+naehe*Math.max(0,.4+.56*Math.max(0,d*z)-neigung,.82-neigung);
       hoehe+=(winkel-hoehe)*(ruhig.matches || dt===0 ? 1 : 1-Math.exp(-dt*16));
       vorlauf+=((folgt.boost && !ruhig.matches ? .54 : 0)-vorlauf)*(1-Math.exp(-dt*5));
-      const abstand=(cam.aspect<1 ? 7.45 : 6.55)*abstand3D+vorlauf;
+      const abstand=(s.phase==="platz"&&!s.haus ? (Math.max(8,Math.min(17.2,7.6/cam.aspect))) : cam.aspect<1 ? 7.45 : 6.55)*abstand3D+vorlauf;
       const neig=Math.max(hoehe,winkel);
       const l=abstand*Math.cos(neig);
       cam.position.set(focus.x+x*l, .85+Math.sin(neig)*abstand, focus.z+z*l);
       cam.lookAt(focus.x-x*1.15,1.05,focus.z-z*1.15);
-      sz.fog.near=13;
+      sz.fog.near=s.phase==="platz"?20:13;
       sz.fog.far=36;
     } else if (menue) {
       sz.fog.near = 9;

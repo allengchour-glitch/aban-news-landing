@@ -7,6 +7,7 @@ const root = path.join(__dirname,'../..');
 const src = fs.readFileSync(path.join(root,'js/sternpass.js'),'utf8');
 const hash = require('node:crypto').createHash('sha256').update(src).digest('hex').slice(0,12);
 const spiele = [
+  'neon-survivor','neon-racer','neon-jump','neon-jump-kampagne',
   'kritzelblitz',
   'versteck',
   'minigolf',
@@ -74,10 +75,16 @@ for(const id of spiele)test(id,()=>{
   assert.equal(pass.impuls(),0);
   store.set('abanProfile','{"aktiv":"zwei"}');
   assert.equal(pass.text(),start);
+  assert.equal(pass.sammlung().xp,0);
   store.delete('abanProfile');
+  assert.equal(pass.sammlung().xp,3);
+  assert.equal(pass.sammlung().trophaeen.length,1);
   const [key,value]=store.entries().next().value;
   store.set(key,JSON.stringify({...JSON.parse(value),tag:'2000-1-1'}));
   assert.equal(pass.text(),start);
+  assert.equal(pass.sammlung().xp,3);
+  pass.punkt(99999);
+  assert.equal(pass.sammlung().level,2);
 });
 test('Ohne Browser-Speicher bleibt das Ziel spielbar',()=>{
   const pass=laden('neon-wildnis',null);
