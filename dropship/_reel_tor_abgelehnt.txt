@@ -485,3 +485,5 @@ CJLY205448107GT	2026-12-30	schnitt 3: UNGEEIGNET: nur 2.3 s sauberes Material (<
 CJNS175723101AZ	2026-12-30	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 CJLY150630701AZ	2026-12-30	schnitt 3: UNGEEIGNET: nur 2.1 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJLY174953001AZ	2026-12-30	schnitt 3: UNGEEIGNET: nur 1.3 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJNS147527001AZ	2026-12-30	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 1.6 < 2.5) — Hook-Regel <= 1,3 s verletzt
+CJLY194701901AZ	2026-12-30	JURY 6.5: Das Kleid im Video ist silber und stark paillettenbesetzt, während Produktbild/Endcard ein weisses Kleid zeigen – das wi
