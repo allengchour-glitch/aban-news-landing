@@ -71,12 +71,12 @@
   #pauseResume{min-height:48px;padding:12px 24px;border:0;border-radius:14px;background:#7de3ff;color:#102638;font:900 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/neon-park.css?v=60b6a961230e">
-<script src="/js/arcade.js?v=19eb76045d83"></script>
+<script src="/js/arcade.js?v=3c36dd127e80"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
 <script src="/js/arcade-licht.js?v=2319f1becd23"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=b069c0c8f003">
-<script defer src="/js/spielmenue.js?v=fe7d9171ce86"></script>
+<script defer src="/js/spielmenue.js?v=2d28e353fc88"></script>
 <script defer src="/js/sternpass.js?v=7db5241467c0"></script>
 <link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
@@ -492,7 +492,27 @@ GAST_MODELLE.forEach(function(datei,mi){
     fertig++;fortschritt();
   },undefined,function(){fertig++;fortschritt();});
 });
+// Bei gleicher Gästezahl bekommen längere Wege mehr Platz zwischen den Figuren.
+function verteileGaeste(){
+  ROUTEN.forEach(function(weg,r){
+    var gruppe=GAESTE.filter(function(gast){return gast.r===r;});
+    var laengen=weg.map(function(a,i){
+      var b=weg[(i+1)%weg.length];return Math.hypot(a[0]-b[0],a[1]-b[1]);
+    });
+    var umfang=laengen.reduce(function(a,b){return a+b;},0);
+    gruppe.forEach(function(q,i){
+      var rest=umfang*(i+.5)/gruppe.length,j=0;
+      while(j<laengen.length-1 && rest>=laengen[j])rest-=laengen[j++];
+      q.seg=j;q.f=rest/laengen[j];
+      q.v=.95+.12*r;
+      if(r===4)q.spur=(i%3-1)*.68;
+    });
+  });
+}
+var verteilt=0;
 function bewegeGaeste(dt,t){
+  if(!verteilt && GAESTE.length){verteileGaeste();verteilt=GAESTE.length;}
+  if(verteilt<ANZ_GAESTE && GAESTE.length===ANZ_GAESTE){verteileGaeste();verteilt=GAESTE.length;}
   for(var i=0;i<GAESTE.length;i++){
     var q=GAESTE[i];
     if(q.steht){                                       /* Zuschauer: nur leichtes Wippen */
@@ -938,6 +958,11 @@ if(wechselBeendet)return;
     camera.position.set(ich.x,AUG,ich.z);
     camera.rotation.set(0,0,0);
     camera.rotateY(ich.yaw);camera.rotateX(ich.pitch);
+  }
+  // Kein Kopf direkt vor der Kamera, auch bei der Fahrt auf der Achterbahn.
+  for(var gast of GAESTE){
+    var abstand=gast.g.position.distanceToSquared(camera.position);
+    gast.g.visible=abstand>(gast.g.visible?6.9:8.4);
   }
   if(ONLINE&&partner.da){pFig.visible=true;pFig.position.set(partner.x,0,partner.z);pFig.rotation.y=partner.yaw;}
   if(ONLINE){sendT-=dt;if(sendT<=0){sendT=0.07;

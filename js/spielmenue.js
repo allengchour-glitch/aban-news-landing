@@ -167,7 +167,7 @@
   }
   const sichtwechsel=new MutationObserver(nachWechsel);
   for(const el of document.querySelectorAll("#start,#ov,#menu,#menue,#hud,#lobby,#spiel,#titel,#rotHint,#eingang")){
-    sichtwechsel.observe(el,{attributes:true,attributeFilter:["hidden","class","inert"]});
+    sichtwechsel.observe(el,{attributes:true,attributeFilter:el.id==="ov"?["hidden","class","inert","style"]:["hidden","class","inert"]});
   }
   if(seite==="/lebenspfad")document.addEventListener("click",nachWechsel,true);
   addEventListener("resize",nachWechsel);

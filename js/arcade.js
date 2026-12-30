@@ -200,6 +200,12 @@
         }
       }
     }
+    if(back && window.parent!==window){
+      // Der Rahmen stellt die Navigation bereit.
+      document.querySelectorAll("#aban-recht,body>footer,.card>div:has(>a[href*='impressum'])").forEach(function(el){
+        el.style.setProperty("display","none","important");
+      });
+    }
     // Rift Rush hat oben schon «Alle Spiele»: die Leiste lag dort auf den Kämpfer-Reitern.
     if (window.parent !== window || document.getElementById("pName") || document.body.dataset.menue === "eigen") return;
     var heading = document.querySelector("#start h1,#ov h1,main h1,header h1");
