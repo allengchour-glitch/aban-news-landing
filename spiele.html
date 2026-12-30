@@ -33,10 +33,10 @@
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
 <script defer src="/js/arcade-presence.js?v=20"></script>
 <script defer src="/js/arcade-team.js?v=11"></script>
-<script defer src="/js/arcade-hub.js?v=28"></script>
+<script defer src="/js/arcade-hub.js?v=29"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
 <script type="module">
-import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=26";
+import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=27";
 gruppenliste(document.getElementById("versteckGruppen"));
 </script>
 <style>
@@ -50,6 +50,9 @@ gruppenliste(document.getElementById("versteckGruppen"));
 #online{margin:4px 0 14px;padding:14px 16px;border-radius:22px;border:1px solid var(--linie);background:linear-gradient(125deg,#222e50,#181f3a 65%);box-shadow:0 8px 24px #070b1c38}
 .lobbyKopf,#sichtbarInfo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #online [hidden],#online p:empty,#team[data-stand=allein]:not(:has(input)){display:none!important}
+.spiel .tun:has(.mehrOnline){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 44px;gap:6px}
+.spiel .tun .knopf{padding-inline:4px;min-width:0;font-size:clamp(13px,3.7vw,16px)}
+.spiel .tun .mehrOnline{background:#292e48;color:white;font-size:15px}
 #online h2{margin:0;font-size:22px}
 #online #treff{padding:0;font:inherit;background:none}
 #treff:after{display:none}
@@ -79,6 +82,7 @@ gruppenliste(document.getElementById("versteckGruppen"));
       <h2 id="onlineTitel"><span id="treff"><i></i><span id="zahl" role="status">Online</span></span></h2>
       <button id="posten" type="button">Mitspieler suchen</button>
     </div>
+    <small id="oeffentlichInfo">Öffentlich spielen · Dein Spielname ist in der Gruppe sichtbar.</small>
     <div id="versteckGruppen" hidden></div>
     <div id="sichtbarInfo" hidden>
       <span id="sichtbarText" role="status"></span>

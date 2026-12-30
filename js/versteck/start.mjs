@@ -1,4 +1,4 @@
-import {adresse,anzeigen} from "./oeffentlich.mjs?v=26";
+import {adresse,anzeigen,raeume} from "./oeffentlich.mjs?v=27";
 import {stock,raum} from "./stockwerke.mjs?v=23";
 import {ebene,etage} from "./hotel.mjs?v=20";
 import {absprung,amLift} from "./flucht.mjs?v=20";
@@ -284,12 +284,14 @@ function empfang(von, m) {
       return;
     }
     if(netzwerk){
+      if(!s.mix && gastWartet){gastWartet=null;dialog.close()}
       const vorherAktiv=mix.aktiv;
       mix.anzeigen(s.mix);
       if(mix.aktiv && !vorherAktiv)dialog.close();
       if(s.mix && !mix.aktiv && !vorherAktiv && !s.mix.paar.includes(id) && gastWartet!==s.mix.id){
         gastWartet=s.mix.id;
-        info("Du bleibst in der Gruppe. Warte auf einen Spielpartner.",7000);
+        fenster(window.KoopRaum.titel(s.mix.key),text("Du bist in der Gruppe. Die Runde läuft schon. Mit der nächsten Person startest du automatisch."),
+          knopf("Andere Spiele",()=>location.replace("/spiele")));
       }
     }
     if (vorher !== s.phase) {
@@ -399,7 +401,28 @@ function platz(haus = null) {
   ruhe();
 }
 let gruppenstatus, gruppenwahl, offen=false;
-let gelistet,abmelden,startspiel="versteck";
+let gelistet,abmelden,startspiel="versteck",schnell=false;
+function alleinImRaum(){
+  return schnell && host && !s.mix && s.phase==="platz" && s.spieler.filter(p=>p.dabei).length===1;
+}
+// Bei gleichzeitigem Start unabhängig von der Reihenfolge nur zum kleineren Raum wechseln.
+async function zusammenlegen(){
+  if(!alleinImRaum() || !gelistet)return;
+  try{
+    const liste=await raeume();
+    if(!alleinImRaum())return;
+    const ziel=liste.filter(g=>g.spiel===s.gruppenspiel && g.phase==="platz" &&
+      g.namen.length===1 && g.id<code.slice(6)).sort((a,b)=>a.id.localeCompare(b.id,"en"))[0];
+    if(!ziel)return;
+    schnell=false;
+    abmelden?.();
+    netzwerk?.ende();
+    gruppenwahl=gruppenstatus=null;
+    offen=false;
+    gruppe("offen-"+ziel.id);
+  }catch{}
+}
+
 async function oeffentlich(){
   $("oeffentlich").disabled=true;
   const key=zufall();
@@ -409,12 +432,14 @@ async function oeffentlich(){
 function gruppe(raum,angebot) {
   host = !raum;
   code = raum || angebot?.code || zufall();
+  if(code.startsWith("offen-") && ich?.name) look.name=ich.name.slice(0,16);
   id = host ? "host" : "wartet";
   s = neu();
   if (host) s.spieler.push(figur(id));
   betreten("gruppe");
   platz();
   s.gruppenspiel=startspiel;
+  if(schnell)document.title=window.KoopRaum.titel(startspiel)+" · Öffentliche Gruppe";
   if(host) auswahl();
   else {
     info("Öffne Treffpunkt …",12000);
@@ -429,6 +454,9 @@ function gruppe(raum,angebot) {
   netzwerk = netz(code, host, empfang, abgang, (m) => {
     if (m === "bereit") {
       offen=true;
+      if(schnell){
+        const timer=setInterval(()=>{if(schnell)zusammenlegen();else clearInterval(timer)},8000);
+      }
       if(angebot)abmelden=anzeigen(angebot.key,()=>s,ok=>{
         gelistet=ok;
         gruppenstatus?.();
@@ -663,6 +691,7 @@ function auswahl(solo = false) {
     const einstellungen=reihe(grad,radius);
     const paare=text("");
     spiel.onchange=()=>{
+      schnell=false;
       s.gruppenspiel=spiel.value;
       gruppenstatus();
     };
@@ -670,6 +699,7 @@ function auswahl(solo = false) {
     los.onclick=()=>{
       const da=s.spieler.filter(p=>p.dabei);
       if(da.length<2)return;
+      schnell=false;
       if(spiel.value==="versteck")verstecken();
       else spielStarten(spiel.value,da);
     };
@@ -692,10 +722,14 @@ function auswahl(solo = false) {
         "Ihr spielt in Zweierteams."+(da.length%2?" "+da.at(-1).name+" wartet auf einen Partner.":"");
       los.disabled=!offen||da.length<2;
       los.textContent=los.disabled?"Warte auf Mitspieler …":"Runde starten";
+      if(schnell && !los.disabled)los.onclick();
     };
     gruppenwahl=()=>{
       gruppenstatus();
-      fenster("Deine Gruppe",infozeile,einladen,feld,namen,spiel,panorama,einstellungen,regeln,paare,los);
+      if(schnell)fenster(window.KoopRaum.titel(startspiel),infozeile,namen,
+        text("Öffentliche Gruppe · Die Runde startet automatisch, sobald ihr zu zweit seid."),
+        los,knopf("Suche stoppen",()=>{schnell=false;abmelden?.();location.replace("/spiele")}));
+      else fenster("Deine Gruppe",infozeile,einladen,feld,namen,spiel,panorama,einstellungen,regeln,paare,los);
       dialog.scrollTop=0;
     };
     gruppenwahl();
@@ -802,7 +836,7 @@ function sprachleiste() {
     hinweis.textContent = fehler || (mikro
       ? (verbunden ? (verbunden + 1) + " im Sprachchat" : "Noch niemand verbunden") +
         (stumm ? " · Mikro aus" : " · Mikro an")
-      : "Die ganze Gruppe hört dich, auch beim Spielwechsel.");
+      : "Mikro aus. Wenn du es einschaltest, hört dich die ganze Gruppe.");
     hinweis.hidden = !dialog.open && !fehler;
   }
   function platzieren() {
@@ -1603,6 +1637,7 @@ if(!duo && gruppenwunsch && window.KoopRaum?.titel(gruppenwunsch)){
   try{
     if(sessionStorage.getItem("arcadeGruppenstart")===gruppenwunsch){
       sessionStorage.removeItem("arcadeGruppenstart");
+      schnell=true;
       oeffentlich();
     }
   }catch{}

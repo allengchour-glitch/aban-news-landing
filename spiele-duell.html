@@ -83,6 +83,10 @@ dialog p{color:#c8ccda;line-height:1.4}
 form,.stack{display:grid;gap:12px}
 select,form input{min-height:46px;width:100%}
 #code{text-transform:uppercase;letter-spacing:3px}
+.offenSpielen{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:10px;border-radius:14px;background:#233345;color:#79f5ec;font-weight:800;font-size:14px}
+#gruppenListe>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
+#gruppenListe small{display:block;overflow-wrap:anywhere}
+#gruppenListe{margin-top:12px}
 #direct{background:#171b27;border:1px solid var(--line);margin-bottom:18px;padding:14px 18px;border-radius:20px}
 #direct .row{justify-content:space-between;gap:8px}
 #direct strong{display:flex;gap:8px;align-items:center;font-size:18px}
@@ -171,6 +175,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <div id="searchBox" hidden><input id="query" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"></div>
 <section id="direct" aria-label="Öffentliche Lobby">
  <div class="row"><strong><i data-icon="people"></i> Öffentliche Lobby</strong><button id="toggleList" aria-expanded="false" aria-controls="contacts">Lobby öffnen</button></div>
+ <div id="gruppenListe" hidden></div>
  <div id="inbox" aria-live="polite"></div>
  <div id="contacts" hidden>
   <form id="goOnline">
@@ -224,7 +229,11 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <script src="/js/arcade-net.js?v=3"></script>
 <script src="/js/arcade-stimme.js?v=1"></script>
 <script src="/js/mp.js?v=duo10"></script>
-<script src="/js/koop-wechsel.js?v=12"></script>
+<script src="/js/koop-wechsel.js?v=26"></script>
+<script type="module">
+import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=27";
+gruppenliste(document.getElementById("gruppenListe"));
+</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -262,8 +271,8 @@ const games=[
  ['Lichterpremiere','neon-park',4,'Freizeitpark','1–2','solo online'],
  ['Neon Survivor','neon-survivor',5,'Strategie','1–2','solo online'],
  ['Katakomben des Koloss','neon-dungeon',6,'Abenteuer','1–2','solo online'],
- ['Wort des Tages','wort-des-tages',null,'Rätsel','1','solo','🔤'],
- ['Wortbrücke','wortbruecke',null,'Rätsel','1','solo','🌉'],
+ ['Wort des Tages','wort-des-tages',null,'Rätsel','1–2','solo online','🔤'],
+ ['Wortbrücke','wortbruecke',null,'Rätsel','1–2','solo online','🌉'],
  ...(window.MixCatalog||[]).map(g=>[g.n,'minispiele/'+g.s,null,'Minispiel','2','lokal mini online',g.e])
 ].map(([name,path,pic,genre,num,tags,emoji])=>({
  name,path,genre,num,tags:tags.split(' '),emoji,
@@ -343,6 +352,15 @@ function render(){
    if(key==='fav')render();
    else b.setAttribute('aria-pressed',b.classList.toggle('active'));
   };
+  if(!session){
+   const spiel=KoopRaum.schluessel(g.href);
+   const offen=document.createElement("a");
+   offen.className="offenSpielen";
+   offen.textContent="Öffentlich";
+   offen.setAttribute("aria-label",g.name+" öffentlich spielen");
+   offen.href=spiel?"/spiele?suche="+encodeURIComponent(spiel):"/spiele?suche=minis";
+   card.append(offen);
+  }
   $('grid').append(card);
  });
 }
