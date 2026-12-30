@@ -107,7 +107,7 @@
     // Bei gleichzeitiger Schnellsuche denselben öffentlichen Raum beanspruchen,
     // auch wenn die Geräte zuletzt unterschiedliche Vermittler genutzt haben.
     // Auch bei Einladungen gemeinsam starten. Bei Ausfall bleibt der Ersatzserver verfügbar.
-    var paar = S.code === "DUEL" && /^abanpaar-[0-9a-f]{20}$/.test(gameId);
+    var paar = S.code === "DUEL" && /^abanpaar-(?:[0-9a-f]{20}|[0-9a-f]{32})$/.test(gameId);
     var publikum = isHost && noRegen && (S.code === "OFEN" || /^PUB[A-F]$/.test(S.code));
     S._broker = pinned ? broker : (paar || publikum) ? 0 : startBroker();
     if (!window.Peer) { S._setStatus("closed"); S._rej(new Error("PeerJS nicht geladen (js/vendor/peerjs.min.js)")); return; }
