@@ -69,7 +69,7 @@ function pruefen(profil) {
   return profil;
 }
 
-async function anfrage(daten) {
+export async function anfrage(daten) {
   const body = JSON.stringify(daten);
   for (let versuch = 0; ; versuch++) {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
@@ -109,19 +109,13 @@ export async function zugang(code) {
   const digest = zweck => crypto.subtle.digest("SHA-256", utf8.encode("Menschheit/v1/" + zweck + "/" + roh.toUpperCase()));
   const kennung = hex(await digest("lokal")), key = hex(await digest("zugriff"));
   const aes = await crypto.subtle.importKey("raw", await digest("profil"), "AES-GCM", false, ["encrypt", "decrypt"]);
-  const verfahren = (iv, v) => ({name:"AES-GCM", iv, additionalData:utf8.encode("Menschheit/v1/" + v)});
+  const {packen, oeffnen} = pakete(aes, "Menschheit/v1/");
 
   async function schreiben(profil, version) {
     const neu = version === undefined, v = neu ? 1 : version + 1;
     if (!versionOk(v)) throw fehler(400);
-    const klar = new Blob([JSON.stringify(pruefen(profil))]);
-    if (klar.size > klarMax) throw fehler(413);
-    const gzip = await umwandeln(klar, new CompressionStream("gzip"), paketMax - 28);
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const paket = new Uint8Array(12 + gzip.byteLength + 16);
-    paket.set(iv);
-    paket.set(new Uint8Array(await crypto.subtle.encrypt(verfahren(iv, v), aes, gzip)), 12);
-    const result = await anfrage({key, action:neu ? "create" : "save", data:kodieren(paket), version});
+    const data = await packen(pruefen(profil), v);
+    const result = await anfrage({key, action:neu ? "create" : "save", data, version});
     if (result.version !== v) throw fehler(409);
     return result.version;
   }
@@ -132,10 +126,7 @@ export async function zugang(code) {
       const {data, version} = await anfrage({key, action:"read"});
       if (typeof data !== "string" || data.length > paketMax * 4 / 3) throw fehler(503);
       try {
-        const paket = dekodieren(data);
-        const gzip = await crypto.subtle.decrypt(verfahren(paket.subarray(0, 12), version), aes, paket.subarray(12));
-        const klar = await umwandeln(new Blob([gzip]), new DecompressionStream("gzip"), klarMax);
-        const profil = pruefen(JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(klar)));
+        const profil = pruefen(await oeffnen(data, version));
         return {profil, version};
       } catch (e) {
         if (e.status === 413) throw e;
@@ -152,4 +143,29 @@ export async function zugang(code) {
       await anfrage({key, action:"delete", version});
     }
   };
+}
+
+
+// Gleiche Größenprüfung für die Dauerwelt, eigener Schlüssel und Kontext.
+export function pakete(aes, kontext) {
+  const verfahren = (iv, v) => ({name:"AES-GCM", iv, additionalData:utf8.encode(kontext + v)});
+
+  async function packen(profil, v) {
+    const klar = new Blob([JSON.stringify(profil)]);
+    if (klar.size > klarMax) throw fehler(413);
+    const gzip = await umwandeln(klar, new CompressionStream("gzip"), paketMax - 28);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const paket = new Uint8Array(12 + gzip.byteLength + 16);
+    paket.set(iv);
+    paket.set(new Uint8Array(await crypto.subtle.encrypt(verfahren(iv, v), aes, gzip)), 12);
+    return kodieren(paket);
+  }
+  async function oeffnen(data, version) {
+    if (typeof data !== "string" || data.length > paketMax * 4 / 3) throw fehler(503);
+    const paket = dekodieren(data);
+    const gzip = await crypto.subtle.decrypt(verfahren(paket.subarray(0, 12), version), aes, paket.subarray(12));
+    const klar = await umwandeln(new Blob([gzip]), new DecompressionStream("gzip"), klarMax);
+    return JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(klar));
+  }
+  return {packen, oeffnen};
 }

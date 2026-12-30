@@ -57,3 +57,18 @@ body:has(>#muehlbach.mbStadt)>#mwRaum[open]{visibility:visible!important}
 #mwRaum .mwOrtsliste button[data-ort]{flex:1;min-width:0}
 #mwRaum .mwOrtsliste button[data-folgen]{background:#126557;color:#fffdf3}
 #mwRaum .mwOrtsliste button[hidden]{display:none}
+
+#mwRaum .mwBund{margin:10px 0;border:1px solid #c9dbcd;background:#eef5e9;border-radius:16px;overflow-wrap:anywhere}
+#mwRaum .mwBund summary{padding:13px 15px;cursor:pointer;font:850 18px Fraunces,Georgia,serif}
+#mwRaum .mwBund small{float:right;background:#ffefc5;color:#704617;padding:3px 8px;border-radius:12px;font:850 13px Nunito,system-ui,sans-serif}
+#mwRaum .mwBund div{padding:0 14px 14px;display:grid;gap:9px;font-size:14px}
+#mwRaum .mwBund input{box-sizing:border-box;background:#fffef8;border:1px solid #638b75;color:#153f34;padding:10px;border-radius:10px;font:inherit;font-size:16px}
+#mwRaum .mwBund button{min-height:44px;line-height:1.3;white-space:normal}
+#mwRaum .mwBund button+button,#mwRaum .mwBund [data-gilde=entlassen],#mwRaum .mwBund [data-gilde=austreten]{background:#fffdf6;color:#105647;border:1px solid #98bcac}
+#mwRaum .mwBund h3{font:850 21px Fraunces,Georgia,serif}
+#mwRaum .mwBund progress{margin:0}
+#mwRaum .mwBund output:empty{display:none}
+#mwRaum .mwBund :focus-visible,#mwMikro:focus-visible{outline:3px solid #a24d13;outline-offset:1px}
+#mwMikro{position:fixed;z-index:30;right:max(12px,env(safe-area-inset-right));top:calc(39% - 22px);background:#174c43;color:#fffbed;border:2px solid #fff5ca;border-radius:24px;box-shadow:0 2px 10px #062f2955;min-height:44px;padding:7px 10px;font:850 14px Nunito,system-ui,sans-serif;cursor:pointer}
+#mwMikro[aria-pressed=true]{background:#96381e}
+#mwMikro:before{content:"";display:inline-block;width:8px;height:8px;background:#ffe4a1;border-radius:50%;margin-right:5px}
