@@ -51,7 +51,9 @@ def veroeffentlichen():
     datenschutz = ziel / 'datenschutz.html'
     if datenschutz.exists():
         text = datenschutz.read_text()
-        datenschutz.write_text(re.sub(r'<a href="/spiele(?:\.html)?">Spieleseite</a>', 'Spieleseite (archiviert)', text))
+        def ohne_spielelink(m):
+            return m[2] + ' (archiviert)' if archiviert(m[1]) else m[0]
+        datenschutz.write_text(re.sub(r'<a\b[^>]*?href="([^"]+)"[^>]*>(.*?)</a>', ohne_spielelink, text, flags=re.S))
     for p in (ziel / 'data').glob('site-index*.json'):
         eintraege = json.loads(p.read_text())
         p.write_text(json.dumps([e for e in eintraege if not archiviert(e['u'])], ensure_ascii=False, separators=(',', ':')))
