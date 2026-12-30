@@ -4,12 +4,13 @@
    Offline-Fallback auf die zuletzt gecachte Seite bzw. den App-Hub. */
 var VERSION = "aban-arcade-v3";
 var SHELL = [
+  "/spiele",
   "/spiele.html",
   "/js/arcade.js",
   "/js/vendor/three.min.js",
   "/js/vendor/GLTFLoader.js",
-  "/icons/arcade-192.png",
-  "/icons/arcade-512.png",
+  "/icons/arcade-app-192.png",
+  "/icons/arcade-app-512.png",
   "/manifest.webmanifest"
 ];
 
@@ -69,6 +70,7 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== self.location.origin) return; // fremde Hosts unangetastet
   if (istKitKaufOderLieferung(url)) return;
   if (url.pathname.startsWith("/gitarrenstudio")) return; // eigener Offline-Speicher
+  if (url.pathname.startsWith("/api/") || url.pathname === "/manifest.webmanifest") return;
   if (url.pathname === "/api/spielserver") return; // Netzwerkdiagnose braucht aktuelle Daten
   if (url.pathname === "/api/umleitung") return; // kurzlebige Zugänge nie zwischenspeichern
   // Grosse Binaerdateien NICHT anfassen: clone/put von MB-GLBs brach auf manchen Geraeten
