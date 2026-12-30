@@ -44,23 +44,31 @@ window.Freundesraum=(()=>{
     let zeilen=Array.isArray(platz?.verlauf)?platz.verlauf.slice(-40):[],neu=0;
     const senden=m=>s.send({type:"duo1",...m});
     // Ein Handy kann den Tab beenden, während der alte Datenkanal noch offen aussieht.
-    let zuletzt=Date.now(),tipptBis=0,wegBis=0,letzteTaste=0;
+    let zuletzt=Date.now(),taktUm=zuletzt,probeAb=0,tipptBis=0,wegBis=0,letzteTaste=0;
     const anzeige=()=>{
       const text=Date.now()<wegBis?name()+" ist kurz weg":Date.now()<tipptBis?name()+" schreibt …":"";
       el("duoStand").textContent=el("duoHinweis").textContent=text;
     };
-    function puls(){
+    function puls(frage=false){
       if(weg||s.status!=="connected")return;
-      senden({pause:document.hidden});
+      senden({pause:document.hidden,frage});
     }
     function sichtbar(){
-      zuletzt=Date.now();puls();if(!document.hidden)zeichnen();
+      zuletzt=taktUm=Date.now();probeAb=0;puls(!document.hidden);if(!document.hidden)zeichnen();
     }
     document.addEventListener("visibilitychange",sichtbar);
     const takt=setInterval(()=>{
       if(document.hidden||s.status!=="connected")return;
-      if(platz&&Date.now()-zuletzt>24000&&Date.now()>wegBis){
-        zuletzt=Date.now();wieder();
+      const jetzt=Date.now();
+      // Auf dem Handy können Timer vor dem Aufwach-Ereignis nachlaufen.
+      // Erst eine Antwort anfordern, bevor wir den laufenden Raum verlassen.
+      if(jetzt-taktUm>8000){zuletzt=jetzt;probeAb=0}
+      taktUm=jetzt;
+      if(platz&&jetzt-zuletzt>24000&&jetzt>wegBis){
+        if(!probeAb)probeAb=jetzt;
+        if(jetzt-probeAb>=16000){
+          zuletzt=jetzt;probeAb=0;wieder();
+        }else puls(true);
       }else puls();
     },4000);
     const tippen=()=>{
@@ -71,7 +79,8 @@ window.Freundesraum=(()=>{
     el("duoInput").oninput=el("message").oninput=tippen;
     let warten;
     function signal(m){
-      zuletzt=Date.now();
+      zuletzt=Date.now();probeAb=0;
+      if(m.frage===true)puls();
       if(m.pause!==undefined)wegBis=m.pause?Date.now()+120000:0;
       if(m.tippt)tipptBis=Date.now()+3600;
       clearTimeout(warten);
@@ -154,7 +163,8 @@ window.Freundesraum=(()=>{
       malen();speichern();
     };
     s.onMessage(m=>{
-      if(weg||m?.type!=="duo1")return;
+      if(weg)return;
+      if(m?.type!=="duo1"){zuletzt=Date.now();probeAb=0;return}
       signal(m);
       if(typeof m.gesehen==="string"){
         const z=zeilen.find(q=>q.eigen&&q.id===m.gesehen);
