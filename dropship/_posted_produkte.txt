@@ -1905,3 +1905,5 @@ slug:gewichthebergurtel-mit-klettverschluss-fur-kra
 name:kleidmitvausschnittundschnürung
 pid:16798641324423
 slug:kleid-mit-v-ausschnitt-und-schnurung
+pid:16862224286087
+slug:lederschmuckdose-mit-gesteppter-kante

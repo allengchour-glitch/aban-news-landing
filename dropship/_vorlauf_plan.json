@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-30T16:28:57Z",
+ "pruefer_stand": "2026-12-30T18:41:36Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2698,10 +2698,18 @@
   "pin-20270106T1840": {
    "basis_utc": "2027-01-06T18:40:00Z",
    "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "lederschmuckdose-mit-gesteppter-kante",
+    "pid:16862224286087"
+   ],
    "letzter_versuch": "2026-12-30T18:40:04Z",
-   "mc_ids": [],
+   "mc_ids": [
+    494710193
+   ],
    "reserviert_um": "2026-12-30T18:40:04Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-06T18:40:00Z",
    "versuche": 1
   },
@@ -6617,6 +6625,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T18:40:04Z",
+ "stand": "2026-12-30T18:41:36Z",
  "version": 1
 }
