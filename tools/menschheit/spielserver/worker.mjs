@@ -1,8 +1,7 @@
 import {Spiel,hash,gueltig,lesen,oeffne,limit} from './server.mjs'
 import {Runde} from './raum.mjs'
 
-// Der Archivmodus lässt die gespeicherten Städte unangetastet.
-const archiviert=true
+// Eigener Namensraum für die App. Bestehende Web-Städte bleiben pausiert.
 const offline=()=>antwort(410,'Aban Arcade ist offline')
 const erlaubte=['https://abannews.com','https://www.abannews.com']
 const antwort=(status,msg,origin='')=>Response.json({ok:status===200,msg},{status,headers:{
@@ -11,9 +10,13 @@ const antwort=(status,msg,origin='')=>Response.json({ok:status===200,msg},{statu
 }})
 export default {
  async fetch(req,env){
-  if(archiviert)return offline()
-  const pfad=new URL(req.url).pathname
+  const url=new URL(req.url)
+  if(!url.pathname.startsWith('/app-v1/'))return offline()
+  const pfad=url.pathname.slice(7)
+  url.pathname=pfad
   const o=req.headers.get('origin')
+  if(req.method!=='OPTIONS' && req.headers.get('Upgrade')?.toLowerCase()!=='websocket' &&
+    !/ AbanSpiele\/1$/.test(req.headers.get('User-Agent')||''))return offline()
   if(pfad==='/status'&&req.method==='GET')return antwort(200,'Menschheit 1',erlaubte.includes(o)?o:'')
   if(!erlaubte.includes(o))return antwort(403,'Herkunft')
   if(req.method==='OPTIONS')return antwort(200,'',o)
@@ -24,8 +27,8 @@ export default {
   if(anlegen&&(req.headers.get('Content-Type')!=='application/octet-stream'||Number(req.headers.get('Content-Length'))>limit))return antwort(413,'Größe',o)
   const k=req.headers.get('CF-Connecting-IP')||'lokal'
   if(!(await (anlegen?env.NEUE:env.LOGIN).limit({key:k})).success)return antwort(429,'Warte eine Minute.',o)
-  const obj=env.STAEDTE.get(env.STAEDTE.idFromName(id))
-  try{return await obj.fetch(req)}catch{return antwort(503,'Server nicht erreichbar',o)}
+  const obj=env.STAEDTE.get(env.STAEDTE.idFromName('app-v1/'+id))
+  try{return await obj.fetch(new Request(url,req))}catch{return antwort(503,'Server nicht erreichbar',o)}
  }
 }
 
@@ -44,7 +47,7 @@ export function lager(storage){
   },
   async schreiben({m,paket},termin){
    const n=Math.ceil(paket.byteLength/block)
-   const daten={kopf:{m,n}}
+   const daten={kopf:{m,n,app:1}}
    for(let i=0;i<n;i++)daten['p'+i]=paket.slice(i*block,(i+1)*block)
    await storage.transaction(async tx=>{
     const alt=await tx.get('kopf')
@@ -64,7 +67,6 @@ export class Insel{
   this.runde=new Runde(this.spiel,()=>ctx.getWebSockets().filter(c=>c.readyState===1))
  }
  async fetch(req){
-  if(archiviert)return offline()
   const o=req.headers.get('Origin'),s=this.spiel
   const id=new URL(req.url).pathname.slice(1)
   if(req.method==='POST'){
@@ -95,8 +97,12 @@ export class Insel{
    return new Response(null,{status:101,webSocket:client,headers:{'Sec-WebSocket-Protocol':'stadt1'}})
   })
  }
+ async aktiv(){
+  if(this.app===undefined)this.app=(await this.ctx.storage.get('kopf'))?.app===1
+  return this.app
+ }
  async alarm(){
-  if(archiviert)return
+  if(!(await this.aktiv()))return
   return this.ctx.blockConcurrencyWhile(async()=>{
    const s=this.spiel
    if(!await s.laden())return
@@ -110,7 +116,7 @@ export class Insel{
   })
  }
  async webSocketMessage(c,text){
-  if(archiviert)return c.close(4003,'Archiviert')
+  if(!(await this.aktiv()))return c.close(4003,'Archiviert')
   if(typeof text!=='string'||text.length>4096)return c.close(4002,'Paket zu groß')
   let d
   try{d=JSON.parse(text)}catch{return c.close(4002,'Ungültige Nachricht')}
@@ -132,7 +138,7 @@ export class Insel{
   })
  }
  async webSocketClose(c){
-  if(archiviert)return
+  if(!(await this.aktiv()))return
   try{c.close(1000,'Ende')}catch{}
   await this.ctx.blockConcurrencyWhile(async()=>{
    if(await this.spiel.laden())this.runde.ende(c,Date.now())
