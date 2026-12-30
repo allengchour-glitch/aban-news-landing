@@ -30,7 +30,7 @@
     } catch { return { liste: [], aktiv: "" }; }
   }
   let D = lies();
-  const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); return true; } catch { return false; } };
+  const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); window.Freundesraum?.karte(); return true; } catch { return false; } };
   const ich = () => D.liste.find((p) => p.id === D.aktiv);
 
   const el = (tag, klasse, text) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (text) e.textContent = text; return e; };
@@ -379,7 +379,13 @@
     const zeilen=[el("h2","","Freunde")];
     const verwalten=el("a","knopf blau","Freunde hinzufügen und verwalten");
     verwalten.href="/spiele-duell#freunde";
-    if(O.sichtbar)for(const f of O.freunde||[]){
+    const duo=window.Freundesraum?.lesen();
+    if(duo){
+      const link=el("a","knopf gelb","Freundesraum · "+duo.name);
+      link.href="/spiele-duell#duo";zeilen.push(link);
+    }
+    const favoriten=Array.isArray(profil.favoriten)?profil.favoriten:[];
+    if(O.sichtbar)for(const f of [...(O.freunde||[])].sort((a,b)=>Number(favoriten.includes(b.id))-Number(favoriten.includes(a.id)))){
       const da=online.find(p=>p.id===f.id);
       const taste=knopf(f.name+" · "+(da?.lobby==="voll"?"Besetzt":da?"Einladen":"Offline einladen"),async()=>{
         taste.disabled=true;
@@ -387,7 +393,16 @@
         catch{taste.disabled=false;taste.textContent=f.name+" · Erneut versuchen"}
       },"knopf gelb");
       taste.disabled=da?.lobby==="voll";
-      zeilen.push(taste);
+      const reihe=el("div","aktionen");
+      const aktiv=favoriten.includes(f.id);
+      const stern=knopf(aktiv?"★":"☆",()=>{
+        profil.favoriten=aktiv?favoriten.filter(id=>id!==f.id):[f.id,...favoriten].slice(0,60);
+        speichern();
+      },"knopf");
+      stern.setAttribute("aria-pressed",String(aktiv));
+      stern.setAttribute("aria-label",f.name+" als Favorit");
+      reihe.append(stern,taste);zeilen.push(reihe);
+      if(da&&O.SPIELE[da.spiel]?.n)zeilen.push(el("small","","Spielt gerade · "+O.SPIELE[da.spiel].n));
     }
     zeilen.push(verwalten,el("h3","","Gemerkte Spielnamen"),el("small","","Nur auf diesem Gerät. Namen können mehrfach vorkommen."));
     const anfang=zeilen.length;
@@ -561,7 +576,7 @@
     }
     if (D.liste.length > 1) extras.append(knopf("Profil löschen", (e) => {
       if (e.target.textContent !== "Wirklich löschen?") { e.target.textContent = "Wirklich löschen?"; return; }
-      zu(); O.abmelden(); localStorage.removeItem("arcadeFreundProfil:"+p.id); D.liste = D.liste.filter((q) => q.id !== p.id); D.aktiv = ""; sichern(); anmeldung();
+      zu(); O.abmelden(); localStorage.removeItem("arcadeFreundProfil:"+p.id); localStorage.removeItem("duoPlatz1."+p.id); D.liste = D.liste.filter((q) => q.id !== p.id); D.aktiv = ""; sichern(); anmeldung();
     }, "leise"));
     aktualisieren();
     blatt(kopf,st);
