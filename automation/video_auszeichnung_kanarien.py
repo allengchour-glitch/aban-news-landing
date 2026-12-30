@@ -41,6 +41,8 @@ def pruefe(text):
     for k in ("name", "description", "thumbnailUrl", "uploadDate", "contentUrl"):
         if f'"{k}":' not in text:
             f.append(f"Pflichtfeld {k} fehlt")
+    if "date: '%Y-%m-%dT%H:%M:%S%:z'" not in text:
+        f.append("uploadDate ohne Uhrzeit und Zeitzone (Search Console 30.12.2026: «Ungültiger Datum/Uhrzeit-Wert»)")
     skript = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
     if skript:
         for ausdruck in re.findall(r"\{\{(.*?)\}\}", skript.group(1), re.S):
@@ -157,6 +159,7 @@ def selbsttest():
     ok = lambda b, t: b or fehler.append(t)
     ok(pruefe(text) == [], f"echter Block ist sauber ({pruefe(text)})")
     mutanten = {
+        "Datum ohne Zeitzone": ("%Y-%m-%dT%H:%M:%S%:z", "%Y-%m-%d"),
         "Tag statt Medium": ("where: 'media_type', 'video'", "where: 'media_type', 'video' %}{% if closest.product.tags contains 'video-hit'"),
         "name ohne json": ("{{ closest.product.title | prepend: 'Produktvideo: ' | json }}", "{{ closest.product.title | prepend: 'Produktvideo: ' }}"),
         "thumbnailUrl fehlt": ('"thumbnailUrl": [{{ luxe_vthumb | json }}],', ""),

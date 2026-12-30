@@ -68,11 +68,17 @@ function ppErsatz(m, stamm, ende, zusatz, strich) {
   if (w) return 'Kunstfaser' + w + (strich || '');
   return strich ? 'Kunstfaser-' : /fasern?$/i.test(`${ende || ''}${zusatz || ''}`) ? 'Kunstfaser' : 'Kunstfaserwatte';
 }
+// 30.12.2026: «牛筋底» / «beef tendon sole» ist eine Sohle aus Gummi (TPR), keine Sehne. 94 Schuhtexte versprachen eine «Sohle aus Rindersehnen». Gilt nur, wo der Text von Schuhen spricht (Kaustangen für Hunde sind echte Sehnen).
+const SCHUH = /sohle|schuh|sandal|stiefel|pantolette|pumps|slipper|loafer|ballerina|sneaker/i, RIND = `(?:Rinder|Kuh|Ochsen|Beef)${LUECKE}*`;
+const SEHNE = [[new RegExp(`(?<!\\p{L})(?:${RIND})?(?:Sehnen?|Tendons?)${LUECKE}*Sohle(n?)(?!\\p{L})`, 'giu'), (m, n) => 'Gummisohle' + n],
+  [/(?<=\p{Ll}{3})er\s(?:Rinder|Kuh|Ochsen)sehne(?!\p{L})/gu, () => 'em Gummi'],
+  [new RegExp(`(?<!\\p{L})(?:${RIND}(?:Sehnen?|Tendons?)(?:${LUECKE}*(?:material|imitat|optik|gummi))?|Sehnen-?material)(?!\\p{L})`, 'giu'), () => 'Gummi']];
 /** [[Stelle, alt, neu], …] in Textreihenfolge. pp=true: der Lieferant nennt die Füllung «PP cotton», dann ist auch «Baumwollfüllung» Kunstfaser. */
 export function kunstfaserStellen(text, { pp = false } = {}) {
   const t = String(text || ''), aus = [];
   for (const m of t.matchAll(PPB)) aus.push([m.index, m[0], ppErsatz(...m)]);
   if (pp || aus.length) for (const [re, f] of NACHBAR) for (const m of t.matchAll(re)) if (!aus.some(([i, a]) => m.index < i + a.length && i < m.index + m[0].length)) aus.push([m.index, m[0], f(...m)]);
+  if (SCHUH.test(t)) for (const [re, f] of SEHNE) for (const m of t.matchAll(re)) if (!aus.some(([i, a]) => m.index < i + a.length && i < m.index + m[0].length)) aus.push([m.index, m[0], f(...m)]);
   return aus.sort((a, b) => a[0] - b[0]);
 }
 export function kunstfaserWort(text, opt = {}) {

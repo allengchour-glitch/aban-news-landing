@@ -2176,5 +2176,52 @@
     "Green": "Olivgrün"
    }
   ]
+ },
+ "16861529899399": {
+  "auswahl": [
+   [
+    "Farbe",
+    "Anschluss"
+   ],
+   {
+    "Pink-TYPEC TO USB": [
+     "Rosa",
+     "USB-A auf USB-C"
+    ],
+    "Pink-TYPEC TO TYPEC": [
+     "Rosa",
+     "USB-C auf USB-C"
+    ],
+    "Pink-LIGHTING TO USB": [
+     "Rosa",
+     "USB-A auf Lightning"
+    ],
+    "Light Purple-TYPEC TO USB": [
+     "Helllila",
+     "USB-A auf USB-C"
+    ],
+    "Light Purple-TYPEC TO TYPEC": [
+     "Helllila",
+     "USB-C auf USB-C"
+    ],
+    "Light Purple-LIGHTING TO USB": [
+     "Helllila",
+     "USB-A auf Lightning"
+    ],
+    "Purple-TYPEC TO USB": [
+     "Lila",
+     "USB-A auf USB-C"
+    ],
+    "Purple-TYPEC TO TYPEC": [
+     "Lila",
+     "USB-C auf USB-C"
+    ],
+    "Purple-LIGHTING TO USB": [
+     "Lila",
+     "USB-A auf Lightning"
+    ]
+   }
+  ],
+  "grund": "Ladekabel mit Pferd: drei Farben, drei Anschlüsse; CJ hat je Farbe nur ein Bild"
  }
 }

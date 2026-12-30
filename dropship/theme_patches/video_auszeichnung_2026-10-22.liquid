@@ -35,7 +35,7 @@
         "name": {{ closest.product.title | prepend: 'Produktvideo: ' | json }},
         "description": {{ luxe_vdesc | json }},
         "thumbnailUrl": [{{ luxe_vthumb | json }}],
-        "uploadDate": {{ closest.product.published_at | default: closest.product.created_at | date: '%Y-%m-%d' | json }},
+        "uploadDate": {{ closest.product.published_at | default: closest.product.created_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
         "contentUrl": {{ luxe_vurl | json }}
       }
     </script>

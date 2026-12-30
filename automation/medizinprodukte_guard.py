@@ -51,7 +51,7 @@ GERAET = re.compile(r'H[öo]rger[äa]t|H[öo]rverst[äa]rker|H[öo]rtest|Fetusst
                     r'Gipsschuh\w*|Fussheber\w*|'   # 22.12.2026: «Plaster Shoe Ankle-foot Orthosis», «Foot Drop Orthosis»
                     r'Atemtrainer|Atmungstrainer|Lungentrainer|Spirometer|Lungenfunktion\w*|Notfallmaske|Vernebler|Inhalator|Ventilator[- ]Nasen|CPAP|'
                     r'(?:Stirn|Fieber|Ohr)thermometer|Thermometer.{0,20}kontaktlos|'
-                    r'kontaktlos.{0,20}Thermometer|Milchpumpe|Entlastungsschuh|'
+                    r'kontaktlos.{0,20}Thermometer|(?:Milch|Still|Brust)pumpe|Entlastungsschuh|'
                     r'Vorfuss\w*schuh|Zahnsteinentferner|Zahnstein\w*Entferner|'
                     r'Lichtwellen[- ]?Therapie|Lasertherapie\w*|Blutbestrahlung|'
                     # 26.11.2026 (Shop-Audit): «Doppler zur Fetalbeat-Messung» und «Atmungsübungsgerät» hiessen anders als die Liste
@@ -208,7 +208,7 @@ def selbsttest():
     import types
     quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
     ECHT = ["Handgefertigter Doppler zur Fetalbeat-Messung", "Atmungsübungsgerät", "Hörgerät für Senioren", "Hörverstärker mit Akku", "Fetusstethoskop", "Ventilator Nasenpolster-Set", "Infrarot Stirnthermometer", "Ultraschall-Vernebler für Kinder",
-            "Atemtrainer für Lungen", "Elektrische Milchpumpe", "Gipsschuh mit Klettriemen", "Fussheberorthese mit Airbag"]
+            "Atemtrainer für Lungen", "Elektrische Milchpumpe", "Elektrische Stillpumpe – 180 ml Silikon", "Gipsschuh mit Klettriemen", "Fussheberorthese mit Airbag"]
     KEIN = ["Herzschlag-Kissen für Hund & Katze", "Reinigungsset für digitale Hörgeräte", "Aroma-Diffusor Ultraschall-Vernebler", "Scheinwerfer-Vernebler-Becher", "Luftbefeuchter mit Vernebler",
             "Tisch-Ventilator mit Vernebler und Wasserspray", "Mini-Kühler mit Vernebler für den Sommer", "Vernebler-Lüfter für Terrasse", "Silberoxid-Knopfzellen 10er Pack",
             "Smartwatch mit Pulsmesser"]

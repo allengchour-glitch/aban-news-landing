@@ -24,6 +24,7 @@ MARKEN = [
     ("snippets/pagination-controls.liquid", "pagination__list", "Seitenleisten-Baustein des Themes ist vorhanden"),
     ("snippets/product-grid.liquid", "LUX-SEITENNAV", "Pagination-Pilot: Seitenlinks unter dem Raster der 12 Pilot-Kollektionen (21.10.2026, dropship/PAGINATION-PILOT-2026-10-21.md)"),
     ("sections/product-information.liquid", "LUX-VIDEO-JSONLD", "VideoObject-Block auf Produktseiten mit Video-Medium, 547 Seiten (22.10.2026, dropship/VIDEO-AUSZEICHNUNG-2026-10-22.md; Rückweg video_auszeichnung_einbauen.py --zurueck)"),
+    ("sections/product-information.liquid", "date: '%Y-%m-%dT%H:%M:%S%:z' | json", "uploadDate der Produktvideos mit Uhrzeit und Zeitzone (30.12.2026, Mail der Search Console; Sicherung theme_backup/product-information.liquid.vor-uploaddate-3012)"),
     ("sections/product-information.liquid", '"@type": "VideoObject"', "VideoObject-Ausgabe selbst (nicht nur der Kommentar)"),
     ("sections/product-information.liquid", "replace_first: '\"@type\":\"Product\",'", "Bewertungs-Logik (aggregateRating) des Product-JSON-LD vom 22.09.2026 — der Video-Einbau darf sie nicht berühren"),
     ("layout/theme.liquid", "LX-WARENKORB-WARTET-0312", "Rückkehr-Hinweis «Dein Warenkorb wartet» (03.12.2026, automation/warenkorb_wartet_0312.py; Rückweg: Block von der Marke bis endunless löschen oder --zurueck)"),

@@ -7,6 +7,15 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 👡 «Sohle aus Rindersehnen» ist Gummi · Video-Datum für Google · 15 Neuimporte von Hand
+
+Verbesserungsrunde 08:25 UTC, 16 Neuimporte seit 04:25 UTC gelesen und angesehen.
+- **Rindersehne = Gummi:** 牛筋底 / «beef tendon sole» ist der Handelsname einer Sohle aus Gummi (TPR). Die Text-KI übersetzte wörtlich; 94 Schuhe versprachen eine «Sohle aus Rindersehnen». 93 berichtigt (`watte_wort_wache.py`, 154 Stellen, 3 Suchtexte, 2 Titel, Rest 0), 3 von Hand (15501899628929 «Leder» war Mikrofaser, 16604588474759, 15453956669825). Die Regel steht in `lib/fuellung.mjs` (`kunstfaserStellen`) und gilt damit im Import und täglich im Bestand; sie greift nur, wo der Text von Schuhen spricht (Kaustangen für Hunde sind echte Sehnen).
+- **Search Console, Mail 30.12. 06:38 UTC «Ungültiger Datum/Uhrzeit-Wert für uploadDate, Zeitzone fehlt»:** unser Video-Block auf den Produktseiten gab nur das Datum aus. Jetzt mit Uhrzeit und Zeitzone (`%Y-%m-%dT%H:%M:%S%:z`), auf drei öffentlichen Seiten nachgelesen. Sicherung `theme_backup/product-information.liquid.vor-uploaddate-3012`, Marke in `theme_marken_wache.py`, Prüfung samt Mutant in `video_auszeichnung_kanarien.py`. Google war das nicht kritisch; einen Klick in der Search Console braucht es nicht.
+- **Milchpumpe:** CJ liess das Wort «Pump» im englischen Namen weg («Wearable Electric Breast»), der Chinesische sagt es (吸奶器). 16861599596935 im Entwurf (`medizinprodukt-nicht-live`), Regel `milchpumpe` in `data/datenblatt_regel.json` (322 Mutationen grün), `medizinprodukte_guard.py` kennt jetzt auch Still- und Brustpumpe.
+- **Auswahl sofort nachgerüstet** (sonst erst am Abend): sieben Artikel hatten bei CJ 2 bis 9 Ausführungen und im Shop eine. Das Pferdchen-Kabel brauchte die Handliste (`auswahl_hand.json`), weil CJ je Farbe nur ein Bild hat.
+- **Von Hand geschrieben, in späteren ChatGPT-Paketen überspringen** (`texte-von-hand/3012-neu3.jsonl`): 16859236270471, 16860247327111, 16860258402695, 16860270068103, 16861523804551, 16861528916359, 16861529899399, 16861537239431, 16861543072135, 16861544153479, 16861575872903, 16861581312391, 16861587800455, 16861596746119, 16861598450055, 15501899628929, 16604588474759. Die «Winter-Ski-Jacke» war ein Skianzug, die «weisse Winterjacke» ist grau, die «Leinwandtasche» ein Ledershopper.
+
 ## 30.12.2026 🔕 Index-Runde ausgelassen (Sparmodus)
 
 04:40 UTC: kein Workflow, keine neue Liste. Die Liste vom 28.12. steht noch unangetippt auf der Seite (letzter Haken 23.12.); eine zweite Liste daneben brächte nichts. Nächste Runde, wenn die alte abgehakt oder das Kontingent zurückgesetzt ist.

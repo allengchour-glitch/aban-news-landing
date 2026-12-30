@@ -4,6 +4,7 @@
 BEFUND: 402 Artikel (Kissen, Plüschtiere, Hundebetten, Halskrausen) nannten ihre Füllung «PP-Baumwolle» oder «PP Cotton». Das ist die Handelsbezeichnung für Polypropylen-
 oder Polyesterwatte (PP棉); wer es liest, erwartet Baumwolle. Die Text-KI hat den Lieferantennamen wörtlich übersetzt.
 REGEL: steht an EINER Stelle, automation/lib/fuellung.mjs (kunstfaserStellen). Der Import wendet sie auf jeden neuen Text an, dieser Lauf auf den Bestand; texte_von_hand.py lehnt das Wort ab.
+DAZU SEIT 30.12.2026: «Sohle aus Rindersehnen» (牛筋底, «beef tendon sole») ist eine Gummisohle; gleiche Regel, gleicher Lauf (94 Schuhe).
 NUR MELDEN: «Perlbaumwolle», «Pearl/Space Cotton» — je nach Ware Schaumstoff (Tasche), Kunstfaser (Kissen) oder Piqué (Poloshirt), das entscheidet ein Mensch.
     python3 automation/watte_wort_wache.py --selbsttest
     python3 automation/watte_wort_wache.py [--neu TAGE]                 # Probelauf über neue Artikel (Vorgabe 3 Tage)
@@ -20,8 +21,8 @@ import time
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
 BERICHT = os.path.join(os.path.dirname(HIER), "dropship", "_watte_wort.tsv")
 NODE = "/opt/node22/bin/node"
-HAND = re.compile(r"(?<![A-Za-zÄÖÜäöü])(?:(?:Perl|Kristall)baumwoll\w*|(?:Pearl|Space)[\s\u00a0\u202f\u2010-\u2013-]*Cotton)", re.I)
-VIELLEICHT = re.compile(r"PP[\s\u00a0\u202f\u2010-\u2013-]*(?:baumwoll|cotton)", re.I)
+HAND = re.compile(r"(?<![A-Za-zÄÖÜäöü])(?:(?:Perl|Kristall)baumwoll\w*|(?:Pearl|Space)[\s\u00a0\u202f\u2010-\u2013-]*Cotton|Rindersehnenleder)", re.I)
+VIELLEICHT = re.compile(r"PP[\s\u00a0\u202f\u2010-\u2013-]*(?:baumwoll|cotton)|(?:rinder|kuh|ochsen)[\s-]?sehne|beef[\s-]tendon|sehnen-?(?:sohle|material)", re.I)   # 30.12.2026: «Sohle aus Rindersehnen» = Gummisohle
 JS = """import {kunstfaserStellen as s} from '%s/lib/fuellung.mjs'; let r=''; for await (const x of process.stdin) r+=x;
 const {texte,pp}=JSON.parse(r); process.stdout.write(JSON.stringify(texte.map((t,i)=>s(t,{pp:pp[i]}))));""" % HIER
 
@@ -139,6 +140,7 @@ def selbsttest():
     ok("Titel", Z(P(8, titel="PP Baumwoll-Kissen für Hotels"))["titel"], "Kunstfaserkissen für Hotels")
     ok("Suchtitel ohne Shop-Zusatz", Z(P(9, st="Kissen PP-Baumwolle | LuxeStyle CH"))["seo_titel"], "Kissen Kunstfaserwatte")
     ok("echte Baumwolle", Z(P(10, "<p>Bezug aus Baumwolle, weiche Baumwollfüllung.</p>")), None)
+    ok("Gummisohle", Z(P(11, "<p>Sohle aus Rindersehnen.</p>", titel="Sandalen"))["ersetzen"], [["Rindersehnen", "Gummi"]])
     ok("zum Lesen", bool(HAND.search("aus Perlbaumwolle")) and bool(HAND.search("Space‑Cotton")) and not HAND.search("Baumwolle"), True)
     ok("Handtexte lehnen das Wort ab", ["PP-Baumwolle" in x for x in __import__("texte_von_hand").pruefe({"seo_text": "Kissen mit PP Cotton"})], [True])
     print(f"Selbsttest: {n[0]} von {n[0]} bestanden")
@@ -153,8 +155,8 @@ def main():
     n = len(P); lesen = [p for p in P if HAND.search(" ".join(alles(p)))]; Z = zeilen(P)
     if ex and scharf and Z:
         Z = zeilen(list(live([z["id"] for z, _ in Z])))
-    print(f"{n} Artikel gelesen, {len(Z)} mit «PP-Baumwolle» ({sum(len(z.get('ersetzen') or []) for z, _ in Z)} Textstellen, {sum('seo_text' in z for z, _ in Z)} Suchtexte, {sum('titel' in z for z, _ in Z)} Titel)"
-          + (f" · ⚠️ {len(lesen)} mit «Perlbaumwolle»/«Space Cotton» von Hand: {', '.join(str(p['id']).split('/')[-1] for p in lesen[:8])}" if lesen else ""))
+    print(f"{n} Artikel gelesen, {len(Z)} mit «PP-Baumwolle» oder «Rindersehne» ({sum(len(z.get('ersetzen') or []) for z, _ in Z)} Textstellen, {sum('seo_text' in z for z, _ in Z)} Suchtexte, {sum('titel' in z for z, _ in Z)} Titel)"
+          + (f" · ⚠️ {len(lesen)} mit «Perlbaumwolle»/«Space Cotton»/«Rindersehnenleder» von Hand: {', '.join(str(p['id']).split('/')[-1] for p in lesen[:8])}" if lesen else ""))
     for z, p in Z[::max(1, len(Z) // max(1, zeigen))][:zeigen]:
         print(" ", z["id"], p["title"][:44], "|", " ; ".join(f"«{a}» → «{b}»" for a, b in z.get("ersetzen") or [])[:300], "| SEO: " + z["seo_text"] if "seo_text" in z else "", "| TITEL: " + z["titel"] if "titel" in z else "")
     if arg("--aus", ""):

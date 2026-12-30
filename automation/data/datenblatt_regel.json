@@ -518,6 +518,21 @@
    ]
   },
   {
+   "n": "milchpumpe",
+   "grund": "Elektrische Milchpumpe: Medizinprodukt (MepV)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bbreast ?pumps?\\b",
+     "吸奶器|吸乳器",
+     "(?:milch|still|brust)pumpe"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:bags?|backpack|cooler|bra|brush)\\b|tasche|rucksack|still-?bh"
+   ]
+  },
+  {
    "n": "hoergeraet",
    "grund": "Hörgerät oder Hörverstärker: Medizinprodukt (MepV)",
    "wo": "name",
@@ -2919,6 +2934,48 @@
    "",
    "ipl-haarentfernung",
    "gebaut: chinesischer Name"
+  ],
+  [
+   "Newly Upgraded Wearable Electric Breast , Invisible Breast-Collecting Silent Breast | [\"新升级穿戴式电动吸奶器\"]",
+   "style: electric material: silicone",
+   "milchpumpe",
+   "echt 16861599596935 (30.12.): CJ liess das Wort Pump im englischen Namen weg"
+  ],
+  [
+   "Invisible Silent Milk Collector | [\"隐形集乳静音吸乳器\"]",
+   "",
+   "milchpumpe",
+   "echt 16861599596935, zweiter chinesischer Name"
+  ],
+  [
+   "Portable Electric Breast Pump",
+   "",
+   "milchpumpe",
+   "gebaut (30.12.)"
+  ],
+  [
+   "Elektrische Stillpumpe – 180 ml Silikon",
+   "",
+   "milchpumpe",
+   "echt 16861599596935, deutscher Titel"
+  ],
+  [
+   "Breast Pump Backpack With Cooler",
+   "",
+   null,
+   "gebaut (30.12.): Rucksack, keine Pumpe"
+  ],
+  [
+   "Kühltasche für Babyflaschen und Milchpumpe",
+   "",
+   null,
+   "echt 15477043102081: Tasche"
+  ],
+  [
+   "Milk Storage Bottle Adapter Set",
+   "compatible with most electric breast pumps",
+   null,
+   "gebaut (30.12.): die Pumpe steht nur in der Beschreibung"
   ]
  ]
 }
