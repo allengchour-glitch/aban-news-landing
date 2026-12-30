@@ -1,13 +1,13 @@
 {
- "stand": "2026-12-29T04:32Z",
+ "stand": "2026-12-30T08:39Z",
  "zeilen": [
   {
    "datei": "templates/cart.json",
    "tier": "Asien",
    "zeichen": "mit",
-   "seite": "12.01.–26.01.",
+   "seite": "13.01.–27.01.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": true
   },
@@ -15,9 +15,9 @@
    "datei": "templates/cart.json",
    "tier": "Asien",
    "zeichen": "ohne",
-   "seite": "12.01.–26.01.",
+   "seite": "13.01.–27.01.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": true
   },
@@ -25,9 +25,9 @@
    "datei": "templates/cart.json",
    "tier": "CH-Lager",
    "zeichen": "mit",
-   "seite": "05.01.–26.01.",
+   "seite": "06.01.–27.01.",
    "rechnung": "Werktage 4–19 + Bearbeitung 1",
-   "kasse": "05.01.–26.01.",
+   "kasse": "06.01.–27.01.",
    "profil": "CH-Lager",
    "gleich": true
   },
@@ -35,9 +35,9 @@
    "datei": "templates/cart.json",
    "tier": "CH-Lager",
    "zeichen": "ohne",
-   "seite": "05.01.–26.01.",
+   "seite": "06.01.–27.01.",
    "rechnung": "Werktage 4–19 + Bearbeitung 1",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": false
   },
@@ -45,9 +45,9 @@
    "datei": "templates/cart.json",
    "tier": "Druck",
    "zeichen": "mit",
-   "seite": "07.01.–18.01.",
+   "seite": "08.01.–19.01.",
    "rechnung": "Werktage 6–13 + Bearbeitung 1",
-   "kasse": "07.01.–18.01.",
+   "kasse": "08.01.–19.01.",
    "profil": "Druck auf Bestellung",
    "gleich": true
   },
@@ -55,9 +55,9 @@
    "datei": "templates/cart.json",
    "tier": "Druck",
    "zeichen": "ohne",
-   "seite": "12.01.–26.01.",
+   "seite": "13.01.–27.01.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": true
   },
@@ -65,9 +65,9 @@
    "datei": "templates/cart.json",
    "tier": "EU-Lager",
    "zeichen": "mit",
-   "seite": "01.01.–08.01.",
+   "seite": "04.01.–11.01.",
    "rechnung": "Kalendertage 3–10",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": false,
    "ruht": true
@@ -76,9 +76,9 @@
    "datei": "templates/cart.json",
    "tier": "EU-Lager",
    "zeichen": "ohne",
-   "seite": "01.01.–08.01.",
+   "seite": "04.01.–11.01.",
    "rechnung": "Kalendertage 3–10",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": false,
    "ruht": true
@@ -87,9 +87,9 @@
    "datei": "templates/product.json",
    "tier": "Asien",
    "zeichen": "mit",
-   "seite": "12.01.–26.01.",
+   "seite": "13.01.–27.01.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": true
   },
@@ -97,9 +97,9 @@
    "datei": "templates/product.json",
    "tier": "Asien",
    "zeichen": "ohne",
-   "seite": "12.01.–26.01.",
+   "seite": "13.01.–27.01.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": true
   },
@@ -107,9 +107,9 @@
    "datei": "templates/product.json",
    "tier": "CH-Lager",
    "zeichen": "mit",
-   "seite": "05.01.–26.01.",
+   "seite": "06.01.–27.01.",
    "rechnung": "Werktage 4–19 + Bearbeitung 1",
-   "kasse": "05.01.–26.01.",
+   "kasse": "06.01.–27.01.",
    "profil": "CH-Lager",
    "gleich": true
   },
@@ -117,9 +117,9 @@
    "datei": "templates/product.json",
    "tier": "CH-Lager",
    "zeichen": "ohne",
-   "seite": "05.01.–26.01.",
+   "seite": "06.01.–27.01.",
    "rechnung": "Werktage 4–19 + Bearbeitung 1",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": false
   },
@@ -127,9 +127,9 @@
    "datei": "templates/product.json",
    "tier": "Druck",
    "zeichen": "mit",
-   "seite": "07.01.–18.01.",
+   "seite": "08.01.–19.01.",
    "rechnung": "Werktage 6–13 + Bearbeitung 1",
-   "kasse": "07.01.–18.01.",
+   "kasse": "08.01.–19.01.",
    "profil": "Druck auf Bestellung",
    "gleich": true
   },
@@ -137,15 +137,15 @@
    "datei": "templates/product.json",
    "tier": "Druck",
    "zeichen": "ohne",
-   "seite": "12.01.–26.01.",
+   "seite": "13.01.–27.01.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "12.01.–26.01.",
+   "kasse": "13.01.–27.01.",
    "profil": "General profile",
    "gleich": true
   }
  ],
  "befunde": [
-  "CH-Lager ohne Zeichen: Korb 05.01.–26.01. · Kasse 12.01.–26.01.",
-  "CH-Lager ohne Zeichen: Seite 05.01.–26.01. · Kasse 12.01.–26.01."
+  "CH-Lager ohne Zeichen: Korb 06.01.–27.01. · Kasse 13.01.–27.01.",
+  "CH-Lager ohne Zeichen: Seite 06.01.–27.01. · Kasse 13.01.–27.01."
  ]
 }
