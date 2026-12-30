@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-30T06:44:37Z",
+ "pruefer_stand": "2026-12-30T09:20:13Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2608,20 +2608,18 @@
   "pin-20270105T1610": {
    "basis_utc": "2027-01-05T16:10:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (kurzgewandte-daunenjacke-fur-winter-605500): Text 20.90 ≠ live 24.90–24.90",
    "handle": "",
    "handles": [
     "kurzgewandte-daunenjacke-fur-winter",
     "pid:16853763522951"
    ],
    "letzter_versuch": "2026-12-29T16:12:51Z",
-   "mc_ids": [
-    492385834
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-29T16:12:51Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-05T16:10:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20270105T1840": {
    "basis_utc": "2027-01-05T18:40:00Z",
@@ -6493,6 +6491,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T09:19:26Z",
+ "stand": "2026-12-30T09:20:13Z",
  "version": 1
 }
