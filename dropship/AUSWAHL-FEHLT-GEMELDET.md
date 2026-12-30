@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-30 12:33 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-30 14:12 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 81 · **14 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 11, teilweise: 3, keine: 0; Preisspanne > 2×: 1) · 1 CJ-Variante: 67 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 80 · **13 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 11, teilweise: 2, keine: 0; Preisspanne > 2×: 1) · 1 CJ-Variante: 67 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -13,7 +13,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kunstleder für Taschen und Tischsets, 1.8 mm stark (`pvc-leder-fur-taschen-und-dekoration-282240`) | 44 | 44 | 3.46–3.46 | 31.90 | B288-Color1, B288-Color2, B288-Color3, B288-Color4 |
 | Warmer Schal mit Klammerverschluss und Motiv (`warmer-schal-mit-klammerverschluss-und-motiv-585856`) | 41 | 19 | 2.78–2.99 | 16.90 | 1 Style-150X80cm, 2 Style-150X80cm, 3 Style-150X80cm, 4 Style-150X80cm |
 | Atmungsaktiver Keramik-Blumentopf aus Lila Ton (`atmungsaktiver-keramik-blumentopf-aus-lila-ton-607900`) | 38 | 19 | 3.09–7.99 | 32.90 | Yellow Oversized-Medium Purple Sand, Gao Lan Medium-Medium Purple Sand, Gao Lan Large-Medium Purple Sand, Galant Large-Medium Purple Sand |
-| Kapuze mit Fransen und Karomuster (`kapuze-mit-fransen-und-karomuster-780416`) | 31 | 11 | 4.01–4.01 | 16.90 | DP 01 Blue Red-135cm, DP 02 Turmeric-135cm, DP 03 Purple-135cm, DP 04 Blue-135cm |
 | LED Neonlicht mit Pilz-Muster (`led-neonlicht-mit-pilz-muster-609300`) | 14 | 14 | 9.12–12.44 | 30.90 | Z9 33x31cm-Adjustable Brightness, Z9 33x31cm-Unadjustable Brightness, Z0 33x31cm-Adjustable Brightness, Z0 33x31cm-Unadjustable Brightness |
 | Sitzlücken-Organizer (`sitzlucken-organizer-9e8e33`) | 12 | 12 | 5.12–10.12 | 27.90 | Black-2-Main driving copilot, Beige-1-Main driving, Black-1-Copilot, Grey-1-Copilot |
 | Aromatherapieöl für Auto – 100–200 ml (`aromatherapieol-fur-auto-100-200-ml-672100`) | 11 | 11 | 3.11–3.11 | 21.90 | LULU Store Fragrance, Big Orange Benefit, Longjing Spring Tea, Manlonggui Rain |

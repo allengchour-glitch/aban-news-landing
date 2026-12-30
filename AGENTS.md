@@ -1,5 +1,7 @@
 # AGENTS.md — Regeln für Codex in diesem Repo
 
+> **30.12.2026 — hier anfangen:** Zuerst `docs/CHATGPT-GEDAECHTNIS.txt` lesen (Kurzfassung des ganzen Gedächtnisses: Regeln, Stand, offene Punkte, Termine), danach den laufenden Auftrag `dropship/codex-auftrag-2812/LIESMICH.md`. Wo ältere Übergaben unten widersprechen, gilt das Blatt vom 30.12. Der aktuelle Stand liegt auf dem Zweig `claude/luxestyle-status-tztnn1`, nicht auf `main`.
+
 > **21.12.2026 abends — dritte Übergabe von Claude (Betreiber «speichere für codex»):** **Zuerst `docs/UEBERGABE-CODEX-2112.md` lesen.** Claude arbeitet weiter; Codex arbeitet parallel und fasst die Objekte aus §4 dort (laufende Claude-Spuren) nicht an, bis Claude sie im Journal als fertig meldet. Die Blätter vom 08.12. und 27.11. gelten weiter für Zugänge und Fallen; wo sie widersprechen, gilt das Blatt vom 21.12.
 
 > **27.11.2026 — Übergabe von Claude:** Der Betreiber hat Codex die Weiterarbeit am Shop übergeben. **Zuerst `docs/UEBERGABE-CODEX-2711.md` lesen** (Stand, Regeln, Termine, Fallen). Arbeitszweig der Claude-Sitzung: `claude/luxestyle-status-tztnn1` (Draft-PR #1608, nicht gemergt).

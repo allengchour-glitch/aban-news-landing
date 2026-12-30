@@ -7,6 +7,13 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 🧠 Das Gedächtnis als ein Text für ChatGPT
+
+Betreiber 30.12. ~14:05 UTC: «deine ganze memory für chat gpt teilen, gib text».
+- **`docs/CHATGPT-GEDAECHTNIS.txt`** (rund 11'000 Zeichen, in der Ich-Form des Betreibers, zum Einfügen in ChatGPT): Ziel, Arbeitsweise, Aufteilung, Fundorte, laufender Auftrag, Shop-Angaben, Lieferanten, verbotene Ware, Textregeln, Wörterfallen, Werbung und Social, was verkauft, Offenes, Termine, Fallen, was ohne Claude stillsteht. `AGENTS.md` verweist zuoberst darauf. Ohne Schlüssel, Kundendaten und Privates.
+- **Vorher live gemessen:** 66'483 aktive Artikel, 36'850 Entwürfe, 1'791 Kategorien; 53 bezahlte Bestellungen, davon 5 eigene, also 48 von 47 fremden Kunden; Tarife General 4.90/gratis ab 50, Liechtenstein 14.90, CH-Lager und Druck immer CHF 0; Richtlinien stimmen damit überein; 47 Pakete (33–79) mit 4'331 Artikeln offen.
+- **Nachziehen,** wenn sich Versand, Lieferzeit, Werbung oder der Auftrag an ChatGPT ändern: Der Text ist eine Kopie und veraltet sonst still.
+
 ## 30.12.2026 👜 «Material: Leder» braucht einen Beleg: CJs Feld «Leather» ist ein Sammelwort
 
 Verbesserungsrunde 12:25 UTC (Sparmodus: Bestellungen, Mails, Fertigstellen). #1072 wartet auf den Versand bei CJ; Mails: nur die Fortura-Anmeldung von uns selbst.

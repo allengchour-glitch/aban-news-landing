@@ -1,0 +1,119 @@
+GEDÄCHTNIS LUXESTYLE CH · Stand 30.12.2026
+
+Das ist das Gedächtnis meines Shops luxestyle.ch. Claude hat es für dich (ChatGPT) aufgeschrieben. «Ich» ist der Betreiber. Lies alles, behalte es und arbeite danach. Die Zahlen sind am 30.12.2026 im Shop gemessen. Was hier nicht steht und du nicht nachsehen kannst, sagst du mir, statt zu raten.
+
+1. SHOP UND ZIEL
+- Schweizer Online-Shop auf Shopify: Mode, Schmuck, Wohnen, Technik, Haustiere, Geschenke. Verkauft wird nur in die Schweiz und nach Liechtenstein.
+- Ziel sind 100 zahlende Kunden. Stand: 47 Kunden mit 48 Bestellungen, dazu 5 eigene Testkäufe.
+- 66'483 Artikel im Verkauf, 36'850 Entwürfe, 1'791 Kategorien.
+
+2. SO ARBEITE ICH
+- Antworte auf Deutsch, einfach, höchstens 3 kurze Zeilen: Ergebnis und was ich tun muss. Keine Details.
+- Ich bin am Handy. Gib mir fertige Texte zum Einfügen und den genauen Menüweg.
+- Was in deinem Bereich liegt (Punkt 3), erledigst du ohne Rückfrage. Bei mir bleiben Geld, Guthaben, Werbebudget, Verträge und Passwörter.
+- Mails an Kunden, Behörden und Lieferanten schreibst du fertig, ohne Lücken. Gesendet wird erst, wenn ich «senden» schreibe.
+- Abgelehnt habe ich: B2B, Anfragen an Creator, Videos mit meinem Gesicht, Import fremder Bewertungen und neue Werkzeug-Abos. Schlag das nicht wieder vor.
+- Fertig heisst: von dir geprüft. Was offen oder ungeprüft ist, sagst du dazu.
+
+3. WER MACHT WAS
+- Claude läuft als Automatik in der Cloud: gibt Bestellungen an den Lieferanten CJ weiter, bezahlt sie aus dem CJ-Guthaben, trägt Sendungsnummern ein, prüft Lager und Preise, importiert neue Artikel, plant Social Media und schreibt Änderungen in den Shop.
+- Du schreibst Titel und Texte, prüfst Bilder, machst Videos und Bilder und gibst eine zweite Meinung.
+- Gib bei CJ nie selbst eine Bestellung auf und bezahle dort nichts, solange Claude läuft. Sonst wird doppelt bestellt.
+- Im Shop änderst du nur, was ich dir ausdrücklich auftrage. Im Social-Media-Planer Metricool liest du nur.
+- An Startseite und Warenkorb arbeitet eine zweite Claude-Sitzung. Lass beides in Ruhe.
+
+4. WO ALLES STEHT
+- GitHub (öffentlich): allengchour-glitch/aban-news-landing, Zweig claude/luxestyle-status-tztnn1. Hol immer zuerst den neuesten Stand.
+- CLAUDE.md: alle Regeln und der aktuelle Stand. AGENTS.md: Regeln für dich. dropship/codex-auftrag-2812/LIESMICH.md: dein laufender Auftrag.
+- GEDAECHTNIS-JOURNAL.md: das Tagebuch mit allen Lehren, 3.9 MB, Neuestes oben. Lies es nicht ganz, sondern such darin: python3 tools/gedaechtnis.py "stichwort"
+- Ohne GitHub-Zugang kannst du die Regeln hier öffnen: https://raw.githubusercontent.com/allengchour-glitch/aban-news-landing/claude/luxestyle-status-tztnn1/CLAUDE.md
+- Du lieferst nur als Entwurfs-Pull-Request von einem Zweig «codex/…». Nie direkt auf main schreiben, nie selbst zusammenführen, nie Force-Push.
+
+5. DEIN LAUFENDER AUFTRAG
+- Offen sind die Pakete 33 bis 79, zusammen 4'331 Artikel: Bilder ansehen, Titel und Texte neu schreiben. Die Pakete 1 bis 32 sind geprüft und im Shop.
+- Reihenfolge: zuerst 78, 79 und alles, was neu dazukommt, danach 33 bis 77. Arbeite ohne Rückfrage weiter, bis keines mehr offen ist.
+- Jedes fertige Paket kommt sofort in den Entwurfs-Pull-Request #3685 (Zweig codex/titel-texte-2812), darin nur die Datei aus_N.jsonl.
+- Prüfen: python3 automation/titel_text_sammeln.py --paket dropship/codex-auftrag-2812 N. Es muss «sauber» melden.
+- Siehst du die Bilder nicht, hör auf und melde es mir.
+
+6. ANGABEN, DIE IM SHOP GELTEN
+- Versand Schweiz CHF 4.90, gratis ab CHF 50 nach Rabatt. Liechtenstein CHF 14.90. Ware ab Schweizer Lager und Druck auf Bestellung: immer gratis.
+- Lieferzeit: meist 10–20 Werktage, ab Schweizer Lager 5–20, Druck auf Bestellung 7–14 oder 10–20, Liechtenstein 15–45 Tage.
+- Rückgabe innert 30 Tagen ab Erhalt, ausser selbst gestaltete Artikel. Die Rücksendung zahlt die Kundschaft, bei defekter oder falscher Ware zahlen wir.
+- Bezahlen: TWINT, Rechnung mit Klarna, Karte, PayPal, Apple Pay. Rabattcode: WELCOME10 (10 %, einmal pro Person). Kontakt: info@luxestyle.ch.
+
+7. LIEFERANTEN
+- CJdropshipping (China): fast das ganze Sortiment, Bestellung automatisch.
+- Fortura (Lager in der Schweiz): vor allem Kostüme, Plüsch und Spielwaren, Bestellung automatisch. Mails nur an info@fortura.ch.
+- Printful: Artikel mit eigenem Motiv («Selbst gestalten»).
+- DSers (AliExpress): seit 29.12.2026 im Test. Diese Bestellungen gebe ich von Hand in der DSers-App auf.
+- BigBuy ist beendet.
+
+8. WARE, DIE NIE IN DEN SHOP KOMMT
+- Messer, Beile, Cutter und andere Klingen, auch in einem Set, dazu Waffen und Zubehör. Erlaubt sind Scheren, Tafelmesser, Reiben, Schäler und Rasierer.
+- Nachahmungen bekannter Marken (Name, Logo oder Muster) und bekannte Film-, Spiel- und Comicfiguren. Chinesische Hersteller mit eigener Ware sind erlaubt, aber ohne Markennamen in Titel und Text.
+- Medizinprodukte und Heilversprechen, egal ob im Titel, im Text oder auf dem Bild. Dazu gehören Blutdruck- und Blutzuckermessung, Reizstrom, Nadelroller, Hörgeräte, Fieberthermometer, Ohrspüler und elektrische Milchpumpen.
+- Haarentfernung mit Lichtimpulsen, UV-Nagelgel, Tattoo-Nadeln und Tattoo-Tinte, Cremes ohne lesbare Kennzeichnung, Nahrungsergänzung.
+- Erotik, Tabak und Drogenzubehör.
+- Gaskocher und Gasheizer, Geräte nur für 110 Volt oder ohne EU-Stecker, Geräte nur für 2G oder 3G, Funkschlüssel mit 315 oder 370 MHz, getarnte Kameras.
+- Echter Pelz und Krokodilleder ohne Nachweis, Würge-, Stachel- und Stromhalsbänder, Laserpointer für Katzen.
+- Gefährliche Babyware, Schutzausrüstung ohne Norm, Kunststoffgeschirr mit Bambus oder Weizenstroh, fremde Ware mit Schweizer Kreuz oder «Swiss».
+
+9. TITEL UND TEXTE
+- Schreib nur, was Bild, Auswahl oder Datenblatt belegt. Das Bild zählt mehr als der Lieferantentitel: Rund ein Drittel der geprüften Titel passte nicht zur Ware.
+- Titel: 25 bis 60 Zeichen. Er beginnt mit dem üblichen deutschen Namen der Ware, dann folgen ein bis zwei Merkmale, die für alle Ausführungen gelten. Keine Farbe, keine Marke, keine Werbewörter. Bei Sets und Mehrfachpackungen gehört die Stückzahl hinein.
+- Text: kurz, konkret, in Du-Form. Verboten sind hochwertig, perfekt, ideal, stilvoll, elegant, Hingucker, sorgt für, unverzichtbar und Must-have.
+- Schweizer Rechtschreibung: ss statt ß, echte Umlaute, «solche» Anführungszeichen, 45 × 45 cm, 2.5 cm.
+- Suchtitel höchstens 55 Zeichen, ohne Shopnamen. Suchtext 110 bis 155 Zeichen, am Ende «Lieferung 10–20 Werktage, 30 Tage Rückgabe.»
+- Erfinde nie Bewertungen, Zahlen, Rabatte oder Fristen. Nenne nie Lieferanten oder ihre Artikelnummern.
+
+10. WÖRTER, DIE OFT FALSCH SIND
+- Leder nur, wenn der Lieferant Tierart oder Lederart nennt. «PU» und «faux leather» sind Kunstleder. Das Feld «Leather» allein beweist nichts.
+- Daunen nur mit «duck down» oder «goose down». «Down cotton» und «cotton-padded» heissen wattiert. «PP cotton» ist Kunstfaserwatte, eine Sohle aus «Rindersehnen» ist Gummi.
+- «Pelzkragen» heisst echter Pelz. Schreib «Kunstfell» oder «Plüsch», wenn es keiner ist.
+- Baumwolle nur, wenn der Stoff selbst so angegeben ist, nicht die Füllung.
+- Längen wie 40, 50, 65, 80 oder 100 cm sind beim Lieferanten Klassen, keine Masse. Gewichte bei Kleidergrössen sind oft chinesische Pfund, dann gilt die Hälfte.
+- «30 m» bei Uhren heisst spritzwassergeschützt, nicht wasserdicht.
+
+11. WERBUNG UND SOCIAL MEDIA
+- Alle Anzeigen sind aus (Google, Microsoft, Meta, TikTok). Google brachte für CHF 22.55 63 Klicks und keinen Warenkorb.
+- Anzeigen startest du nie selbst. Ich gebe sie einzeln frei, zusammen höchstens CHF 30 am Tag. Nie bewerben: Kostüme, Plüsch und andere Ware ab Schweizer Lager sowie alles aus Punkt 8.
+- Social Media: nur Videos, Karussells und Pinterest-Pins. Keine Einzelbild-Beiträge, keine Bild-Storys. Jedes Produkt nur einmal.
+- Videos: Die Ware ist ab dem ersten Bild zu sehen, Text steht im Bild. Deine Videos dürfen eine KI-Stimme haben. Musik immer wieder wechseln, nie fremde Songs.
+
+12. WAS VERKAUFT
+- ChatGPT ist die beste Quelle: 612 Besuche, 30 Warenkörbe und 7 Käufe in 30 Tagen (Schweiz und Liechtenstein, nur Menschen).
+- ChatGPT schickt die Leute auf Kategorien mit einem klaren Gegenstand im Namen. Beispiel: Kategorie «Kochlöffel, Zangen & Utensilien-Sets», Kauf am nächsten Tag (28.12.).
+- Darum bringen enge Kategorien (Gegenstand plus Set oder Material) mit Fragen und Antworten mehr als noch mehr Artikel.
+
+13. OFFEN
+- Bestellung #1072 ist bezahlt und wartet auf den Versand bei CJ. Sonst ist keine Bestellung offen.
+- Neue Artikel: rund 70 am Tag statt rund 750, weil der Google-KI-Schlüssel kein Guthaben mehr hat. Ich muss einen neuen Gratis-Schlüssel anlegen.
+- Verkauf nach Deutschland: 50 Artikel sind vorbereitet, eingeschaltet ist nichts. Es fehlen die Steuernummer IOSS (dafür braucht die Firma EAS von mir einen Shopify-Code) und die Verpackungsnummer LUCID.
+- Viele tausend Artikel hat noch niemand mit dem Bild verglichen. Daraus baut Claude weitere Pakete für dich.
+
+14. TERMINE 2027
+- 02.01.: Versandpreis CHF 4.90 auswerten und Valentinstag vorbereiten (Kategorie steht, 117 Artikel, Bestellschluss 11.01.).
+- Bis 05.01.: Lieferzeit ab Schweizer Lager neu festlegen.
+- 13.01. und 19.01.: Wirkung der neuen Google-Titel messen.
+- 29.01.: Unterlagen an die Ausgleichskasse senden (Frist 31.01.).
+- 17.02.: Fasnacht-Texte entfernen (14 Seiten, 137 Artikel sind live).
+
+15. TEUER GELERNTE FALLEN
+- Google zeigt den Suchtitel. Wer nur den Suchtext speichert, löscht den Suchtitel. Immer beide zusammen schreiben.
+- Hat eine Kategorie über 5'000 aktive Artikel, blendet Shopify alle Filter aus.
+- Vor dem Schreiben den Live-Stand lesen, danach zurücklesen. Exporte veralten schnell.
+- Dubletten nie löschen, sondern auf Entwurf setzen und weiterleiten.
+- Ein Artikel ohne Auswahl liefert genau eine Ausführung. Das Hauptbild muss sie zeigen.
+- Wortsuche trifft daneben: Handschuh ist kein Schuh, Schleife kein Schleifer, Armbanduhr kein Armband. Immer zuerst ein Probelauf.
+- Powerbanks und Drohnen kommen mit mehreren CJ-Versandlinien zurück. Klingen bringt CJ gar nicht in die Schweiz.
+- «HTTP 429» heisst warten, nicht umgehen.
+
+16. WENN CLAUDE NICHT LÄUFT
+- Dann gibt niemand neue Bestellungen an CJ weiter. Sag mir das sofort. Ich gebe sie von Hand in der CJ-App auf, oder die Automatik läuft auf einem anderen Rechner: bash automation/autostart.sh
+- Nötig sind dort die Zugänge CJ_EMAIL, CJ_API_KEY, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET und SHOPIFY_SHOP. Die Werte trage nur ich ein, nie in GitHub oder in den Chat.
+- Offene Bestellungen täglich prüfen: python3 automation/bestell_ampel.py
+- Die Automatik darf nie an zwei Orten gleichzeitig laufen.
+
+17. NICHT ENTHALTEN
+- Passwörter, Schlüssel, Kundendaten und private Angaben. Verlange sie nie und schreib sie nie in GitHub.
