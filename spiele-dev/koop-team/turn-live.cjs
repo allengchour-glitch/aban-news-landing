@@ -10,6 +10,10 @@ function schritt(s){phase=s;console.log(s)}
   browser=await chromium.launch({channel:'chrome',args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required','--enable-unsafe-swiftshader']});
   const ctx=await browser.newContext({viewport:{width:gast?360:390,height:800},hasTouch:true,isMobile:true,locale:'de-CH',serviceWorkers:'block'});
   await ctx.route('**/api/arcade-online*',r=>r.abort());
+  await ctx.route('**/api/umleitung',async r=>{
+    await new Promise(resolve=>setTimeout(resolve,1200));
+    await r.continue();
+  });
   await ctx.addInitScript(({raum,gast})=>{
     if(window!==top)return;
     const name=gast?'Tom':'Mia';
@@ -26,9 +30,14 @@ function schritt(s){phase=s;console.log(s)}
           return urls.length?[{...s,urls}]:[];
         });
         super({...config,iceServers,iceTransportPolicy:'relay'});
+        this.mitTurn=iceServers.length>0;
         window.verbindungen.push(this);
         this.addEventListener('icecandidate',e=>{if(e.candidate?.type==='relay')console.info('TURN-Adresse erhalten')});
         this.addEventListener('icecandidateerror',e=>console.info('ICE-Code '+e.errorCode));
+      }
+      createDataChannel(...args){
+        if(!this.mitTurn)console.info('ICE-Code 0');
+        return super.createDataChannel(...args);
       }
     };
   },{raum,gast});
@@ -37,21 +46,19 @@ function schritt(s){phase=s;console.log(s)}
   p.on('console',m=>{if(/^(TURN-Adresse erhalten|ICE-Code \d+)$/.test(m.text()))console.log(m.text())});
   p.on('pageerror',e=>console.log('Seitenfehler',e.name));
   schritt(gast?'TLS 443':'UDP 3478');
-  await p.goto('https://abannews.com/spiele-duell',{waitUntil:'domcontentloaded'});
+  if(gast)await p.waitForTimeout(5500);
+  await p.goto('https://abannews.com/spiele-duell#duo',{waitUntil:'domcontentloaded'});
   const ip=await p.evaluate(async()=>/^ip=(.+)$/m.exec(await (await fetch('/cdn-cgi/trace')).text())?.[1]);
   assert(ip);
   const netz=createHmac('sha256',raum).update(ip.includes(':')?ip.split(':').slice(0,3).join(':'):ip.split('.').slice(0,3).join('.')).digest('hex').slice(0,20);
-  await p.evaluate(()=>AbanNet.umleitung());
-  assert(await p.evaluate(()=>MP.audioConfig().iceServers.some(s=>[].concat(s.urls).some(u=>u.includes('turn.cloudflare.com')))));
   schritt('Raum öffnen');
-  if(gast)await p.waitForTimeout(5500);
-  await p.tap('#duoZurueck');
   await p.waitForSelector('#pick:visible',{timeout:110000});
   const lobby=async t=>{await p.fill('#message',t);await p.tap('#chat button')};
   const warten=t=>p.locator('#log').getByText(t).first().waitFor();
   await lobby((gast?'B-':'A-')+netz);
   const peer=await p.locator('#log').getByText(gast?/A-[a-f0-9]{20}/:/B-[a-f0-9]{20}/).first().innerText();
-  console.log('Verschiedene Netzpräfixe:',!peer.includes(netz));
+  assert(!peer.includes(netz));
+  console.log('Verschiedene Netzpräfixe bestätigt');
   schritt('Chat empfangen, Mikrofon starten');
   await p.tap('#mikro');
   async function messen(){
