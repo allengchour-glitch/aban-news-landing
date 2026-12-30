@@ -7,6 +7,10 @@
   "beleg": "Lieferschein 813861 bei Fortura gelesen (Datei vom 10.12., DPD 06085107387890), Sendung am 29.12. 15:37 UTC in Shopify eingetragen; Antwort nicht mehr nötig",
   "erledigt": "2026-12-29T15:39Z"
  },
+ "kasse-abbruch": {
+  "beleg": "30.12.2026: Handy 4 von 5, Desktop 1 von 4 (17.–29.12.); CH-Lager-Ware 0 Kassen, 0 Käufe in dieser Zeit; Bericht dropship/KASSE-ABBRUCH-1612.md §9, Folgetermin kasse-abbruch-januar",
+  "erledigt": "2026-12-30T09:26Z"
+ },
  "lucid-nummer": {
   "gemessen": "2026-12-30T09:18Z"
  },
