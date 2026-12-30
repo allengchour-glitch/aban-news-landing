@@ -4253,3 +4253,15 @@ gid://shopify/Product/16603336737159	ok	Bluetooth Smartwatch MAX7 – 1,32" Disp
 gid://shopify/Product/16604867985799	ok	Smartwatch mit Bluetooth-Telefonie & NFC
 gid://shopify/Product/16855721116039	ok	LED-Schreibtischlampe mit Akku, dimmbar per Touch
 gid://shopify/Product/16654421361031	ok	Smartwatch mit Bluetooth-Anrufen und Herzfrequenz
+gid://shopify/Product/16733441786247	nicht-versendbar	LED-Wandleuchte mit indirektem Licht, 120 cm
+gid://shopify/Product/16743247511943	ok	Tischlampe mit Federschirm, warmes LED-Licht
+gid://shopify/Product/16744889319815	ok	Business-Rucksack mit USB- und Kopfhöreranschluss
+gid://shopify/Product/16744990245255	ok	Retro LED-Lampe mit USB-Ladefunktion
+gid://shopify/Product/16800372588935	ok	Smartwatch mit Lederarmband und 1.19-Zoll-Display
+gid://shopify/Product/15448878416257	ok	Smartwatch mit Fitness-Tracking & Bluetooth-Anrufen
+gid://shopify/Product/15451638104449	ok	Smarter Türspion mit HD-Kamera
+gid://shopify/Product/15452680847745	ok	LED-Rotor für schwebende 3D-Bildmotive
+gid://shopify/Product/15454133125505	nicht-versendbar	Rollschuhe mit Doppelhäufigkeit und LED-Licht
+gid://shopify/Product/15479402234241	ok	LED-Bildschirmleuchte mit Kameraschutz
+gid://shopify/Product/15480947212673	ok	Kabellose Bluetooth-Kopfhörer
+gid://shopify/Product/15481075466625	ok	Smartwatch mit Bluetooth-Telefonie & Temperaturmessung

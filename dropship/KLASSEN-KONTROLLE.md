@@ -1,11 +1,11 @@
-# Klassen-Kontrolle (VOLLSCAN, 66547 aktive Produkte)
+# Klassen-Kontrolle (VOLLSCAN, 66484 aktive Produkte)
 
 > Gemessen AM OBJEKT mit tag-toleranten Mustern, nicht ueber die Shopify-Suche.
 > Eine Klassenzahl gilt nur fuer die Form, mit der man gesucht hat — deshalb dieser Lauf.
 > Nach dem Lauf wird jede Arbeitsliste am OBJEKT nachgezaehlt: waehrend eines
 > Vollscans reparieren die Waechter weiter, die Zahl von vorhin ist nicht der Stand jetzt.
 
-## Sie-Anrede im Produkttext — 4
+## Sie-Anrede im Produkttext — 3
 
 Der ganze Shop duzt. Offene Klasse (03.09.), Massenlauf ist eine eigene Entscheidung.
 
@@ -14,7 +14,6 @@ Reparatur: `offen — chargenweise, Diffs lesen`
 Vollstaendige Liste: `dropship/_klassen/sie-anrede-im-produkttext.txt`
 
 - `15480281497985` Hochdruckreiniger-Schaumkanone aus Messing
-- `15497457566081` Mini-Drohne für Luft, Land und Wasser
 - `15503233745281` Manueller Eisrasierer für Zuhause
 - `15520411156865` Mini Heimprojektor für Kinder
 
@@ -28,7 +27,7 @@ Vollstaendige Liste: `dropship/_klassen/mess-versprechen-an-wearables.txt`
 
 - `15479417766273` KT80 Smartwatch mit HD-Display & Bluetooth-Anrufen
 
-## Auswahl-Versprechen bei EINER Variante — 73
+## Auswahl-Versprechen bei EINER Variante — 72
 
 Der Text beschreibt das CJ-Listing, nicht was wir verkaufen (Lehre 27.08.).
 
@@ -61,5 +60,5 @@ Vollstaendige Liste: `dropship/_klassen/auswahl-versprechen-bei-einer-variante.t
 - `15485735960961` Massivholz Barhocker im minimalistischen Stil
 - `15491417309569` Edelstahl-Halskette mit U-Form & Perle
 - `15493059576193` Nail Art Pinsel-Set für Haustiere (12 Stk.)
-- … und 48 weitere
+- … und 47 weitere
 
