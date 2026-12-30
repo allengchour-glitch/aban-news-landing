@@ -37,13 +37,7 @@ def ausnahmen():
 
 def veroeffentlichen():
     ziel = Path('_site')
-    hinweis = """<!doctype html><html lang="de"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Aban Arcade ist offline</title>
-<style>body{margin:0;background:#101726;color:#f8fafc;font:1.1rem/1.6 system-ui}
-main{margin:18vh auto;padding:1.5rem;max-width:32rem}h1{line-height:1.15}
-a{color:#78f5d9}</style><main><h1>Aban Arcade ist offline</h1>
-<p>Die Spiele und die Lobby sind archiviert.</p><a href="/">Zur Startseite von aban news</a></main></html>"""
+    hinweis = Path(__file__).with_name('arcade_offline.html.in').read_text()
     for name in sorted(seiten):
         datei = ziel / (name + '.html')
         datei.parent.mkdir(parents=True, exist_ok=True)
@@ -54,6 +48,10 @@ a{color:#78f5d9}</style><main><h1>Aban Arcade ist offline</h1>
             return '' if archiviert(m[1]) else m[0]
         html = re.sub(r'<a\b[^>]*?href="([^"]+)"[^>]*>.*?</a>', behalten, p.read_text(), flags=re.S)
         p.write_text(html.replace('Märkte, Spiele und das Gitarrenstudio', 'Märkte und das Gitarrenstudio'))
+    datenschutz = ziel / 'datenschutz.html'
+    if datenschutz.exists():
+        text = datenschutz.read_text()
+        datenschutz.write_text(re.sub(r'<a href="/spiele(?:\.html)?">Spieleseite</a>', 'Spieleseite (archiviert)', text))
     for p in (ziel / 'data').glob('site-index*.json'):
         eintraege = json.loads(p.read_text())
         p.write_text(json.dumps([e for e in eintraege if not archiviert(e['u'])], ensure_ascii=False, separators=(',', ':')))
