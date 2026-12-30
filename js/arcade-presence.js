@@ -123,11 +123,23 @@
       if (!sichtbar()) throw Error("nicht online");
       return ruf(action,{endpoint});
     },
-    async anfragen(person,offen=false) {
+    freunde:[],
+    async freund(person,aktion,brief){
+      const s=sichtbar();
+      if(!s)throw Error("nicht online");
+      if(aktion==="fragen")return A.sende(person.id,"freund");
+      const r=await ruf(aktion,{an:person.id,brief});
+      if(sichtbar()?.token!==s.token)throw Error("Profilwechsel");
+      A.freunde=r.freunde.filter(p=>!A.stumme().some(q=>q.id===p.id));
+      if(brief)abschliessen(brief);
+      melde();
+    },
+    async anfragen(person,offen=false,freund=false) {
       const s = sichtbar();
-      if (!s || !A.leute?.some(q=>q.id===person.id && !q.self)) throw Error("nicht online");
+      if (!s || !(freund ? A.freunde.some(q=>q.id===person.id) : A.leute?.some(q=>q.id===person.id && !q.self))) throw Error("nicht online");
       const raum = Array.from(crypto.getRandomValues(new Uint8Array(10)), n=>n.toString(16).padStart(2,"0")).join("");
-      await A.sende(person.id,"einladung",offen?"offen":"spielraum",raum);
+      if(freund)await ruf("post",{an:person.id,art:"einladung",freund:true,spiel:"spielraum",name:s.name,bild:s.bild,raum});
+      else await A.sende(person.id,"einladung",offen?"offen":"spielraum",raum);
       if (sichtbar()?.token !== s.token) throw Error("Profil gewechselt");
       return oeffneRaum({raum, offen, gast:false, name:person.name, id:person.id, bis:Date.now()+180000});
     },
@@ -149,7 +161,10 @@
     async anmelden(name, bild) {
       const stand = ++wechsel;
       const alt = sichtbar();
-      const token = alt?.token || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
+      const kennung=profil();
+      const gemerkt=kennung!=="gast"&&lies("arcadeFreundProfil:"+kennung);
+      const vorhanden=gemerkt?.bis>Date.now()&&/^[a-f0-9]{64}$/.test(gemerkt.token)?gemerkt.token:null;
+      const token = alt?.token || vorhanden || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
       const status = lobby;
       await ruf("join", { token, name, bild, spiel: wunsch || hier, lobby:status, auto:!duell && status==="frei" });
       if (stand !== wechsel) {
@@ -157,7 +172,7 @@
         return false;
       }
       gemeldet = status;
-      if (!leg(SICHTBAR, { token, name, bild, spiel: hier, time: Date.now() })) throw new Error("speicher");
+      if (!leg(SICHTBAR, { token, name, bild, spiel: hier, time: Date.now(), kennung })) throw new Error("speicher");
       listeUm = 0;
       takt();
       return true;
@@ -166,8 +181,13 @@
       ++wechsel;
       if (!duell) { lobby = gemeldet = undefined; wunsch = ""; }
       const s = sichtbar();
+      // Nur das zugehörige lokale Profil kann nach dem Abmelden seine Freunde wiedersehen.
+      if(s?.kennung && s.kennung!=="gast" && s.kennung===profil()){
+        leg("arcadeFreundProfil:"+s.kennung,{token:s.token,bis:Date.now()+30*86400000});
+      }
       leg(SICHTBAR, null);
       leg("arcadePushBis", null);
+      A.freunde=[];
       aktualisierePost([], "");
       melde();
       if (s) await ruf("leave", { token: s.token }).catch(() => {});
@@ -198,6 +218,8 @@
     stumm(person) {
       leg(STUMM, [...(lies(STUMM) || []).filter((p) => p.id !== person.id), { id: person.id, name: person.name }].slice(-50));
       aktualisierePost(post,empfaenger);
+      if(A.freunde.some(p=>p.id===person.id))A.freund(person,"entfernen").catch(()=>{});
+      A.freunde=A.freunde.filter(p=>p.id!==person.id);
       A.leute = A.leute?.filter((p) => p.id !== person.id);
       melde();
     },
@@ -245,8 +267,9 @@
       }
       if (hub && jetzt - listeUm > 9000) {
         const weg = new Set(A.stumme().map((p) => p.id));
-        const liste = (await ruf("list")).players;
+        const {players:liste,freunde=[]}=await ruf("list",s?{freunde:true}:{});
         if (!erneut && sichtbar()?.token === s?.token) {
+          A.freunde=freunde.filter(p=>!weg.has(p.id));
           A.leute = liste.filter((p) => !weg.has(p.id));
           listeUm = Date.now();
           melde();
@@ -357,7 +380,11 @@
       if (!await antworte(b.id,art)) zettel({bild:b.bild,titel:"Antwort nicht gesendet",text:"Prüfe die Anfrage im Postfach."});
     };
     const hinweis = {bild:b.bild, text:s?.n, stumm:von};
-    if (b.art === "einladung" && s) {
+    if(b.art==="freund"){
+      if(duell)return;
+      hinweis.titel=b.name+" möchte dich als Freund hinzufügen";
+      hinweis.knoepfe=[["Zur Anfrage",()=>location.assign("/spiele-duell#freunde"),1]];
+    } else if (b.art === "einladung" && s) {
       hinweis.titel = b.name + " lädt dich ein";
       hinweis.bleibt = Math.min(18000, 180000 - (Date.now() - b.zeit));
       hinweis.knoepfe = [[b.spiel === "spielraum" ? "Annehmen" : "Mitspielen",()=>antwort("ja"),1],["Gleich",()=>antwort("gleich")],["Nein",()=>antwort("nein")]];

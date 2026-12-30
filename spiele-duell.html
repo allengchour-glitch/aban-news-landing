@@ -95,7 +95,13 @@ select,form input{min-height:46px;width:100%}
 #contacts,#directory,#players,#inbox:not(:empty){display:grid;gap:12px;margin-top:12px}
 #contacts small,#players,#feedback{color:var(--muted)}
 #feedback:not(:empty){padding-top:10px}
-#players{max-height:240px;overflow:auto}
+#players,#freundesListe{max-height:240px;overflow:auto}
+#freundesListe .row,#players .row{flex-wrap:wrap;padding:5px 0}
+#freundesListe button,#players button{min-height:44px;font-size:14px;padding:0 12px}
+#freundesListe .row button:first-of-type{background:var(--lime);color:#14200a}
+#freundesListe .row b{min-width:64px}
+#freundesListe small{display:block}
+#freundKopf{scroll-margin-top:90px;margin:5px 0 0;font-size:18px}
 #direct b,#myName{flex:1;overflow-wrap:anywhere;color:white}
 #direct .gesicht{flex:none;width:38px;height:38px;border-radius:50%;background:#35405e url(/assets/neon-jump/gesichter.webp) 0 0/600% 400%}
 #withCode,#offline{background:none;color:var(--muted)}
@@ -193,13 +199,15 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
   </form>
   <div id="directory" hidden>
    <div class="row"><span id="myName"></span><button id="offline">Offline gehen</button></div>
+   <h2 id="freundKopf">Freunde</h2>
+   <div id="freundesListe"></div>
    <div id="publicBox"><small>Eine Person kann beitreten. Mikro aus.</small></div>
    <details id="alerts"><summary>Handy-Mitteilungen</summary>
     <p>Bei Einladungen und Zusagen. Namen und Chattexte bleiben privat.</p>
     <button id="notifyMe" type="button">Mitteilungen aktivieren</button>
     <button id="pushTest" type="button" hidden>Anzeige auf diesem Handy testen</button>
     <p id="pushHelp" role="status"></p>
-    <small>Die Push-Adresse bleibt bis zu 30 Tage gespeichert. „Offline gehen“ beendet die Mitteilungen.</small>
+    <small>Die Push-Adresse bleibt bis zu 30 Tage gespeichert. „Offline gehen“ beendet die Mitteilungen. App schließen lässt sie aktiv.</small>
    </details>
   </div>
   <div class="row"><input id="who" type="search" placeholder="Spieler oder Spiel suchen" aria-label="Spieler oder Spiel suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
@@ -235,7 +243,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <div id="stimme" hidden><span id="sprachStatus" role="status"></span><div class="row">
 <button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
-<script src="/js/arcade-presence.js?v=76b7091c3ee7"></script>
+<script src="/js/arcade-presence.js?v=5f3e0857e579"></script>
 <script src="/js/arcade.js?v=3c36dd127e80"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
@@ -672,6 +680,21 @@ function showPeople(){
  $('directory').hidden=!online.sichtbar;
  $('myName').textContent='Online als '+online.spielname;
  const field=$('players'),filter=$('who').value.toLowerCase().trim();
+ const freunde=$('freundesListe');freunde.replaceChildren();
+ if(online.freunde.some(p=>$('feedback').textContent.startsWith('Anfrage gesendet. '+p.name+' kann')))feedback('');
+ if(online.sichtbar){
+  for(const p of online.freunde){
+   const da=online.leute?.find(q=>q.id===p.id);
+   const row=personRow(da||p);
+   const status=da?.lobby==='voll'?'Besetzt':da?'Online':'Offline';
+   row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:status}));
+   if(da?.lobby!=='voll')row.append(action('Einladen',()=>online.anfragen(p,false,true)));
+   const weg=action('×',async()=>{if(confirm('Freundschaft mit '+p.name+' beenden?'))await online.freund(p,'entfernen')});
+   weg.setAttribute('aria-label',p.name+' entfernen');row.append(weg);
+   freunde.append(row);
+  }
+  if(!freunde.childElementCount)freunde.append(Object.assign(document.createElement('small'),{textContent:'Wähle unten „+ Freund“. Nach Bestätigung könnt ihr euch 30 Tage lang auch offline einladen.'}));
+ }
  field.replaceChildren();
  if(online.gestoert){field.textContent='Die Liste ist gerade nicht erreichbar.';return}
  if(!online.leute){field.textContent='Suche Mitspieler …';return}
@@ -684,6 +707,12 @@ function showPeople(){
    if(!online.sichtbar){feedback('Geh zuerst mit deinem Spitznamen online.');$('alias').focus();return}
    return online.anfragen(p,isOpen(p));
   }));
+  if(online.sichtbar&&!online.freunde.some(f=>f.id===p.id)){
+   row.append(action('+ Freund',async()=>{
+    await online.freund(p,'fragen');
+    feedback('Anfrage gesendet. '+p.name+' kann sie hier drei Minuten lang bestätigen.');
+   }));
+  }
   field.append(row);
  }
  if(!field.children.length)field.textContent=filter?'Niemand mit diesem Namen online.':'Noch niemand da. Auf dem zweiten Handy ebenfalls online gehen.';
@@ -691,6 +720,15 @@ function showPeople(){
 function postfach(){
  const area=$('inbox');area.replaceChildren();
  for(const b of online.post()){
+  if(b.art==='freund'&&!session){
+   const row=personRow(b);
+   row.querySelector('b').textContent=b.name+' als Freund?';
+   const text=document.createElement('small');
+   text.textContent='Ihr könnt euch 30 Tage auch offline einladen.';
+   const buttons=document.createElement('div');buttons.className='row';
+   buttons.append(action('Bestätigen',()=>online.freund({id:b.von},'bestaetigen',b.id)),action('Ablehnen',()=>online.antworte(b.id,'weg')));
+   area.append(row,text,buttons);continue;
+  }
   if(!['offen','spielraum'].includes(b.spiel))continue;
   if(b.spiel==='offen'&&b.art==='einladung'){
    takeSeat(b);continue;
@@ -821,12 +859,17 @@ notify.onclick=async()=>{
   try{await online.push('pushOn',sub.endpoint)}
   catch(e){if(!old||old.endpoint!==sub.endpoint)await sub.unsubscribe();throw e}
   save(pushState,Date.now()+29*86400000);
-  info.textContent='Aktiv. Anfragen gelten drei Minuten. Wenn du länger als 15 Minuten weg bist, verschwindest du aus der Online-Liste.';
+  info.textContent='Aktiv. Anfragen gelten drei Minuten. Freunde können dich auch bei geschlossener App einladen.';
  }catch{info.textContent='Änderung fehlgeschlagen. Bitte prüfe die Freigabe und versuche es erneut.'}
  finally{pushLabel();notify.disabled=false}
 };
 function zeigeMitteilungen(){
- if(session||location.hash!=='#mitteilungen')return;
+ if(session||!['#mitteilungen','#freunde'].includes(location.hash))return;
+ if(location.hash==='#freunde'){
+  if($('contacts').hidden)listOpen(true);
+  requestAnimationFrame(()=>$(online.sichtbar?'freundKopf':'goOnline').scrollIntoView({block:'center'}));
+  return;
+ }
  if($('contacts').hidden)listOpen(true);
  const an=online.sichtbar;
  $('alerts').open=true;
@@ -847,8 +890,36 @@ $('pushTest').onclick=async()=>{
 pushLabel();
 zeigeMitteilungen();
 addEventListener('hashchange',zeigeMitteilungen);
+// Ein URL-Aufruf allein ist nie eine Zustimmung. Nur ein echter Tipp im
+// Service Worker hinterlegt für kurze Zeit eine einmalige Beitrittsfreigabe.
+let beitritt=null;
+async function pushBeitritt(){
+ if(!beitritt||session)return;
+ const {id,bis}=beitritt;
+ if(Date.now()>=bis){beitritt=null;feedback('Einladung abgelaufen.');return}
+ const brief=online.post().find(b=>b.id===id&&b.freund&&b.art==='einladung'&&b.spiel==='spielraum');
+ if(!brief||!online.freunde.some(p=>p.id===brief.von))return;
+ beitritt=null;
+ if(!await online.antworte(id,'ja'))feedback('Bitte prüfe deine Einladung.');
+}
+async function pushTipp(){
+ if(!('caches' in window)||session)return;
+ try{
+  const cache=await caches.open('spiel-tipp-v1');
+  const r=await cache.match('/arcade-klick');
+  if(!r||!await cache.delete('/arcade-klick'))return;
+  const t=await r.json();
+  if(t.bis<=Date.now()||!online.sichtbar)return;
+  beitritt=t;
+  online.auffrischen();pushBeitritt();
+ }catch{feedback('Öffne die Einladung in deiner Lobby.')}
+}
+addEventListener('arcade-leute',pushBeitritt);
+addEventListener('arcade-post',pushBeitritt);
+if(location.hash==='#anfragen')pushTipp();
 navigator.serviceWorker?.addEventListener('message',e=>{
  if(e.data?.arcade==='zurueck'){
+  if(e.data.tipp)pushTipp();
   online.auffrischen();
   if(!session)listOpen(true);
   if(!KoopRaum.spiel)$(session?'room':'direct').scrollIntoView();

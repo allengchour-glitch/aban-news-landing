@@ -108,23 +108,49 @@ self.addEventListener("fetch", function (e) {
   );
 });
 
-// Leerer Web Push. Keine Namen, Spielinhalte oder Raumkennungen auf dem Sperrbildschirm.
+// Der Push enthält weder Namen noch Raumcodes. Die private Zuordnung trägt
+// nur die Briefnummer und wird beim Tippen im angemeldeten Profil geprüft.
+async function einladung(){
+  try {
+    const sub=await self.registration.pushManager.getSubscription();
+    if(!sub)return;
+    const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(sub.endpoint));
+    const token=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
+    const r=await fetch("/api/arcade-online",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"pushInfo",token}),signal:AbortSignal.timeout(5000),cache:"no-store"});
+    const info=await r.json();
+    if(r.ok&&info.id&&info.bis>Date.now())return info;
+  }catch{}
+}
 self.addEventListener("push", event => {
-  event.waitUntil(self.registration.showNotification("Aban Arcade", {
-    body:"Neue Einladung oder Zusage. Tippe für deinen Spielraum.",
-    icon:"/icons/arcade-app-192.png", tag:"aban-spielraum", renotify:true,
-    data:{arcade:true}
-  }));
+  event.waitUntil((async()=>{
+    const brief=await einladung();
+    await self.registration.showNotification("Aban Arcade", {
+      body:brief?"Ein Freund lädt dich ein. Tippe zum Beitreten.":"Neue Einladung oder Zusage. Tippe für deinen Spielraum.",
+      icon:"/icons/arcade-app-192.png",tag:"aban-spielraum",renotify:true,
+      data:{arcade:true,brief}
+    });
+  })());
 });
 self.addEventListener("notificationclick", event => {
   if (!event.notification.data?.arcade) return;
   event.notification.close();
   event.waitUntil((async()=>{
+    const brief=event.notification.data.brief;
+    let tipp=false;
+    try{
+      const cache=await caches.open("spiel-tipp-v1");
+      await cache.delete("/arcade-klick");
+      if(brief?.bis>Date.now()){
+        await cache.put("/arcade-klick",Response.json({id:brief.id,bis:Math.min(brief.bis,Date.now()+90000)}));
+        tipp=true;
+      }
+    }catch{}
     const windows=await self.clients.matchAll({type:"window",includeUncontrolled:true});
     const lobby=windows.find(c=>/^\/spiele-duell(?:\.html)?$/.test(new URL(c.url).pathname));
     if(lobby){
       await lobby.focus();
-      lobby.postMessage({arcade:"zurueck"});
+      lobby.postMessage({arcade:"zurueck",tipp});
       return;
     }
     await self.clients.openWindow("/spiele-duell#anfragen");

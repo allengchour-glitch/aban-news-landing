@@ -172,4 +172,31 @@ setzeLager(new Lager());
 const hundert=(await ruf({action:"platz"})).beitraege;
 gleich(hundert.length,100);
 gleich([hundert[0].text,hundert.at(-1).text],["1","100"]);
+// Freunde bleiben privat und erreichbar, auch wenn der Anwesenheitseintrag weg ist.
+{
+  zeit+=3600000;
+  kv.m.clear();setzeLager(new Lager());
+  const mia=await ruf({action:"join",token:A,name:"Mia"});
+  const tom=await ruf({action:"join",token:B,name:"Tom"});
+  const frage={action:"post",token:A,name:"Mia",an:tom.id,art:"freund"};
+  const einladen={...frage,art:"einladung",spiel:"spielraum",raum:"0123456789abcdefabcd",freund:true};
+  gleich((await ruf(einladen)).s,403);
+  gleich((await ruf(frage)).s,200);
+  const brief=(await ruf({action:"holen",token:B})).post[0].id;
+  const ja={action:"bestaetigen",token:B,an:mia.id,brief};
+  gleich((await ruf({...ja,token:C})).s,409);
+  gleich((await ruf(ja)).s,200);
+  zeit+=16*60000;setzeLager(new Lager());
+  await ruf({action:"join",token:A,name:"Mia"});
+  const liste=await ruf({action:"list",token:A,freunde:true});
+  gleich(liste.players.map(p=>p.id),[mia.id]);
+  gleich(liste.freunde.map(p=>p.id),[tom.id]);
+  gleich((await ruf({action:"list",freunde:true})).freunde,undefined);
+  gleich((await ruf(einladen)).s,200);
+  gleich((await ruf({action:"holen",token:B})).post[0].freund,true);
+  zeit+=181000;
+  gleich((await ruf({action:"holen",token:B})).post,[]);
+  gleich((await ruf({action:"entfernen",token:B,an:mia.id})).s,200);
+  gleich((await ruf(einladen)).s,403);
+}
 console.log("arcade-online: " + n + " Prüfungen grün");

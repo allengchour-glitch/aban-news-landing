@@ -114,6 +114,7 @@
     tafel.append(f);
   }
   async function rein(p, online, wo = tafel.querySelector(".fehler")) {
+    if(D.aktiv && D.aktiv!==p.id && O.sichtbar)await O.abmelden();
     D.aktiv = p.id;
     p.online = online;
     D.liste = D.liste.map((q) => (q.id === p.id ? p : q));
@@ -375,7 +376,21 @@
     try{profil=JSON.parse(localStorage.getItem(key))||{}}catch{}
     const namen=profil.freunde||[],zuletzt=profil.zuletzt||[];
     const online=(O.leute||[]).filter(p=>!p.self);
-    const zeilen=[el("h2","","Freunde"),el("p","","Gemerkte Spielnamen auf diesem Gerät. Namen können mehrfach vorkommen.")];
+    const zeilen=[el("h2","","Freunde")];
+    const verwalten=el("a","knopf blau","Freunde hinzufügen und verwalten");
+    verwalten.href="/spiele-duell#freunde";
+    if(O.sichtbar)for(const f of O.freunde||[]){
+      const da=online.find(p=>p.id===f.id);
+      const taste=knopf(f.name+" · "+(da?.lobby==="voll"?"Besetzt":da?"Einladen":"Offline einladen"),async()=>{
+        taste.disabled=true;
+        try{if(!await O.anfragen(f,false,true))throw Error()}
+        catch{taste.disabled=false;taste.textContent=f.name+" · Erneut versuchen"}
+      },"knopf gelb");
+      taste.disabled=da?.lobby==="voll";
+      zeilen.push(taste);
+    }
+    zeilen.push(verwalten,el("h3","","Gemerkte Spielnamen"),el("small","","Nur auf diesem Gerät. Namen können mehrfach vorkommen."));
+    const anfang=zeilen.length;
     const speichern=()=>{
       try{localStorage.setItem(key,JSON.stringify(profil))}catch{}
       treff();
@@ -398,7 +413,7 @@
       b.disabled=!q&&!raum;
       reihe.append(stern,b);zeilen.push(reihe);
     }
-    if(zeilen.length===2)zeilen.push(el("p","","Sobald jemand online ist, kannst du hier einen Stern vergeben."));
+    if(zeilen.length===anfang)zeilen.push(el("p","","Sobald jemand online ist, kannst du hier einen Stern vergeben."));
     zeilen.push(knopf("Online-Hinweise · "+(profil.hinweise?"An":"Aus"),()=>{
       profil.hinweise=!profil.hinweise;speichern();
     },"knopf"),knopf("Bitte nicht stören · "+(O.ruhe?"An":"Aus"),()=>{
@@ -518,6 +533,10 @@
     }
     if (!O.sichtbar) st.append(knopf("Online gehen",async () => { if (await online_an()) $("ich").click(); },"knopf gelb"));
     st.append(aktionen,titel,liste,leer,knopf(platz === null ? "Öffentliche Lobby erstellen" : "Lobby schließen", () => $("posten").click()),mehr);
+    aktionen.append(knopf("Freunde einladen",async()=>{
+      if(anmeldungLaeuft)await anmeldungLaeuft.auftrag;
+      location.assign("/spiele-duell#freunde");
+    }));
     aktionen.append(knopf("Handy-Mitteilungen", () => { zu(); $("zurLobby").click(); }));
     if (window.AbanTeam) extras.append(knopf("Privaten Einladungslink teilen", () => { zu(); window.AbanTeam.einladen(); }));
     extras.append(knopf("Name und Figur ändern", () => { zu(); anmeldung(p); }),
@@ -542,7 +561,7 @@
     }
     if (D.liste.length > 1) extras.append(knopf("Profil löschen", (e) => {
       if (e.target.textContent !== "Wirklich löschen?") { e.target.textContent = "Wirklich löschen?"; return; }
-      zu(); O.abmelden(); D.liste = D.liste.filter((q) => q.id !== p.id); D.aktiv = ""; sichern(); anmeldung();
+      zu(); O.abmelden(); localStorage.removeItem("arcadeFreundProfil:"+p.id); D.liste = D.liste.filter((q) => q.id !== p.id); D.aktiv = ""; sichern(); anmeldung();
     }, "leise"));
     aktualisieren();
     blatt(kopf,st);
