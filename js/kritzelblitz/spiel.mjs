@@ -43,13 +43,37 @@ const male=()=>!kanal||nr%2===platz;
 const frei=()=>online&&!weg&&!abwesend;
 const send=(art,daten={})=>{if(online)kanal.send({art,nr,...daten})};
 const text=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ü/g,'ue').replace(/ö/g,'oe').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
-const sekunden=()=>kanal?45:12;
+const regeln={
+ normal:{name:'Klassisch',bonus:0,info:'Zeichne ohne Buchstaben.'},
+ drei:{name:'Drei Striche',bonus:75,info:'Nur dreimal ansetzen. Jeder Strich zählt.'},
+ blind:{name:'Geistertinte',bonus:100,info:'Beim Abheben verschwindet der Strich nur für dich.'},
+ blitz:{name:'Blitz',bonus:150,info:'15 Sekunden. Keine Buchstabentipps.'}
+};
+let modus='normal',striche=0;
+const sekunden=()=>kanal?(modus==='blitz'?15:45):12-nr%6;
+function regel(){
+ const wahl=phase==='wahl' && male(),drei=modus==='drei',aktiv=phase==='spiel';
+ $('regel').hidden=!kanal;
+ $('modus').hidden=!wahl;
+ $('modus').value=modus;
+ $('regeltext').hidden=wahl;
+ $('regeltext').textContent=regeln[modus].name+(drei && aktiv?' · '+(3-striche)+' übrig':regeln[modus].bonus && phase!=='ende'?' · +'+regeln[modus].bonus+' P. möglich':'');
+ $('undo').disabled=$('leer').disabled=drei;
+ $('farben').lastElementChild.hidden=drei;
+ if(drei && farbe===6)waehle(0);
+ blatt.classList.toggle('blind',aktiv && male() && modus==='blind' && finger===null);
+}
+$('modus').onchange=()=>{
+ if(!male()||phase!=='wahl')return;
+ modus=$('modus').value;rest=sekunden()*1000;sicht();stand();
+};
 function zeigeZeit(){
  $('zeit').textContent=Math.ceil(rest/1000)+' s';
  $('balken').style.transform='scaleX('+rest/(sekunden()*1000)+')';
  $('balken').style.background=rest<5000?'#ff787c':'#56ebcf';
 }
 function sicht(){
+ regel();
  $('start').hidden=true;$('spiel').hidden=false;
  $('runde').textContent='Runde '+(nr%6+1)+'/6';$('stand').textContent=punkte+' P.';
  $('pause').hidden=!kanal||frei();
@@ -63,7 +87,7 @@ function sicht(){
  $('auftrag').classList.toggle('lang',maske.length>18&&!zeichne&&!ende);
  $('auftrag').textContent=ende?wort:wahl?(zeichne?'Was malst du?':'Gleich geht’s los …'):phase==='solo'?'Was wird das?':zeichne?wort:maske;
  $('meldung').textContent=ende?(plus?'Erkannt!  +'+plus+' Punkte':'Zeit vorbei oder daneben!')+(nr%6===5?'  ·  Gesamt '+punkte+' Punkte':''):
- wahl?zeichne?'Wähle ein Wort. Dann läuft die Uhr.':partner+' wählt einen Begriff.':phase==='solo'?'Tippe auf die richtige Lösung.':zeichne?(tipp?partner+' tippt „'+tipp+'“':'Nur zeichnen, keine Buchstaben!'):(tipp?'„'+tipp+'“ passt noch nicht.':partner+' zeichnet. Was ist es?');
+ wahl?zeichne?regeln[modus].info:partner+' wählt einen Begriff.':phase==='solo'?'Tippe auf die richtige Lösung.':zeichne?(tipp?partner+' tippt „'+tipp+'“':regeln[modus].info):(tipp?'„'+tipp+'“ passt noch nicht.':partner+' zeichnet. Was ist es?');
  if(ende&&nr%6===5){
   const best=rekord(kanal?'Team':'Solo',punkte);
   $('meldung').textContent=(kanal?'Team':'Solo')+' · '+punkte+' Punkte · Rekord '+best;
@@ -76,7 +100,11 @@ function strich(s,von=2){
  for(let j=von+2;j<s.length;j+=2)stift.lineTo(s[j],s[j+1]);
  stift.stroke();
 }
-function zeichnen(){stift.clearRect(0,0,900,675);for(const s of liste)strich(s)}
+function zeichnen(){
+ stift.clearRect(0,0,900,675);
+ if(modus==='blind'&&male()&&phase==='spiel')return;
+ for(const s of liste)strich(s);
+}
 function waehle(i){
  farbe=i;[...$('farben').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
 }
@@ -87,7 +115,7 @@ farben.forEach((f,i)=>{
 waehle(0);
 $('dicke').onclick=()=>{dick=dick===9?24:9;$('dicke').textContent=dick===9?'Dünn':'Dick'};
 function korrektur(alles){
- if(!male()||phase!=='spiel')return;
+ if(!male()||phase!=='spiel'||modus==='drei')return;
  finger=null;if(alles)liste=[];else liste.pop();
  anzahl=liste.reduce((n,s)=>n+s.length/2-1,0);zeichnen();neu=true;
 }
@@ -104,17 +132,27 @@ function punkt(e){
 }
 blatt.onpointerdown=e=>{
  if(!frei()||!male()||phase!=='spiel'||finger!==null||e.button!==0||anzahl>=1600)return;
- finger=e.pointerId;blatt.setPointerCapture(finger);liste.push([farbe,farbe===6?48:dick]);punkt(e);
+ if(modus==='drei' && striche>=3){$('meldung').textContent='Alle drei Striche verbraucht. Jetzt wird geraten!';return}
+ if(modus==='drei')striche++;
+ finger=e.pointerId;regel();blatt.setPointerCapture(finger);liste.push([farbe,farbe===6?48:dick]);punkt(e);
 };
 blatt.onpointermove=punkt;
-blatt.onpointerup=e=>{punkt(e);if(e.pointerId===finger)finger=null};
-blatt.onpointercancel=blatt.onlostpointercapture=e=>{if(e.pointerId===finger)finger=null};
+function abheben(e){
+ if(e.pointerId!==finger)return;
+ finger=null;
+ if(modus==='blind')stift.clearRect(0,0,900,675);
+ regel();
+}
+blatt.onpointerup=e=>{punkt(e);abheben(e)};
+blatt.onpointercancel=blatt.onlostpointercapture=abheben;
 function leeren(){
  finger=null;liste=[];anzahl=0;tipp='';plus=0;wort='';maske='';version=0;neu=false;
  $('raten').reset();$('wahl').replaceChildren();zeichnen();
 }
 function beginn(r){
- nr=r;leeren();if(nr%6===0){punkte=0;benutzt=[]}
+ nr=r;striche=0;
+ modus=kanal?['normal','normal','drei','drei','blind','blitz'][nr%6]:'normal';
+ leeren();if(nr%6===0){punkte=0;benutzt=[]}
  rest=sekunden()*1000;phase='wahl';
  if(!kanal)return solo();
  if(male()){
@@ -128,13 +166,13 @@ function beginn(r){
  sicht();
 }
 function hinweis(){
- const a=[...wort].map((c,i)=>c==='-'?'-':rest<20000&&i===0||rest<9000&&i===wort.length-1?c:'_').join(' ');
+ const a=[...wort].map((c,i)=>c==='-'?'-':modus!=='blitz'&&(rest<20000&&i===0||rest<9000&&i===wort.length-1)?c:'_').join(' ');
  if(maske!==a){maske=a;neu=true;if(!male())$('auftrag').textContent=a}
 }
 function ende(richtig){
  if(!['solo','spiel'].includes(phase))return;
- finger=null;phase='ende';plus=richtig?50+Math.ceil(rest/1000)*5:0;punkte+=plus;
- benutzt.push(wort);if(!kanal)vorlage(1);sicht();stand();klang(richtig?740:170);
+ finger=null;phase='ende';plus=richtig?50+Math.ceil(rest/1000*(kanal?45:12)/sekunden())*5+regeln[modus].bonus:0;punkte+=plus;
+ benutzt.push(wort);if(!kanal)vorlage(1);else zeichnen();sicht();stand();klang(richtig?740:170);
  if(richtig)setTimeout(()=>klang(940),105);
 }
 $('weiter').onclick=()=>{
@@ -172,7 +210,7 @@ $('solo').onclick=()=>{klang();beginn(0)};
 // Der Zeichner führt die Runde. Erst bei der Auflösung geht das Wort über den Kanal.
 function stand(){
  if(!online||!male()||nr<0)return;
- send('bild',{phase,punkte,plus,rest,maske,tipp,liste,version:++version,wort:phase==='ende'?wort:''});
+ send('bild',{modus,striche,phase,punkte,plus,rest,maske,tipp,liste,version:++version,wort:phase==='ende'?wort:''});
  letzterStand=performance.now();neu=false;
 }
 function empfang(m){
@@ -192,14 +230,18 @@ function empfang(m){
  for(const s of m.liste){
   if(!Array.isArray(s)||s.length<4||s.length%2||(summe+=s.length)>6400||!s.every(Number.isFinite)||!farben[s[0]]||![9,24,48].includes(s[1]))return;
  }
+ if(!Object.hasOwn(regeln,m.modus??'normal') || !Number.isInteger(m.striche??0) || m.striche<0 || m.striche>3)return;
  if(m.nr!==nr){nr=m.nr;leeren();if(nr%6===0)benutzt=[]}
+ modus=m.modus??'normal';striche=m.striche??0;
  const wechsel=phase!==m.phase;
  version=m.version;phase=m.phase;punkte=m.punkte;plus=m.plus;rest=m.rest;tipp=m.tipp;maske=m.maske;wort=m.wort;liste=m.liste;
  if(wechsel&&phase==='ende'){benutzt.push(wort);document.activeElement.blur();klang(plus?740:170)}
  zeichnen();sicht();
 }
 function melden(){
- weg=document.hidden;finger=null;letztes=performance.now();
+ weg=document.hidden;finger=null;
+ if(male() && modus==='blind' && phase==='spiel')stift.clearRect(0,0,900,675);
+ letztes=performance.now();
  if(kanal){send('da',{weg});if(!weg&&male())stand();sicht()}
 }
 window.KoopStart=s=>{
@@ -216,6 +258,7 @@ document.addEventListener('visibilitychange',melden);
 addEventListener('pageshow',melden);addEventListener('online',melden);
 addEventListener('pagehide',()=>{weg=true;send('da',{weg:true})});
 if(parent!==window&&new URLSearchParams(location.search).get('duo')==='1'){
+ regel();
  $('start').hidden=true;$('pause').hidden=false;
 }
 function takt(t){
@@ -224,7 +267,7 @@ function takt(t){
  if(weg||document.hidden||kanal&&!frei())return;
  if(phase==='solo'||phase==='spiel'){
   rest=Math.max(0,rest-dt);zeigeZeit();
-  if(phase==='solo')vorlage(Math.min(1,(12000-rest)/9500));
+  if(phase==='solo')vorlage(Math.min(1,(1-rest/(sekunden()*1000))/.8));
   else if(male())hinweis();
   if(!rest&&male())ende(false);
  }
