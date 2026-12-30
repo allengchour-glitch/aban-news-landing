@@ -28,7 +28,7 @@ export function pruefeOrt(o){
   // Nur Bilddaten. Ein Handgriff gibt keinerlei Bau- oder Sammelauftrag.
   const h=o.hand
   if((art==='ego'||art==='figur')&&ort.pferd==null&&!ort.boot&&h&&
-     ['holz','stein','erz','fasern','korb'].includes(h.art)&&Number.isInteger(h.t)&&h.t>=0&&h.t<=100&&
+     ['holz','stein','erz','fasern','korb','pflege','gruss','suppe','lesen'].includes(h.art)&&Number.isInteger(h.t)&&h.t>=0&&h.t<=100&&
      typeof h.bau==='boolean'&&typeof h.ablegen==='boolean'&&(!h.ablegen||h.bau)){
    ort.hand={art:h.art,t:h.t,bau:h.bau,ablegen:h.ablegen}
   }
