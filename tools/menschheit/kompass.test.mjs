@@ -50,3 +50,15 @@ test('Stadtfigur hat dieselbe Position und Kennung wie in der Ego-Perspektive',(
  assert.deepEqual(pruefeOrt({...p,art:'karte'}),{...ohne,art:'karte'})
  assert.deepEqual(auswahl([{nr:1,name:'Ada',ort:p}],0)[0].ort,pruefeOrt(p))
 })
+
+test('Nur Handhaltung und Fortschritt reisen mit, keine Aufträge, Mengen oder fremden Ziele',()=>{
+ const hand={art:'holz',t:42,bau:true,ablegen:false}
+ const quelle={...ort,hand:{...hand,ziel:17,was:'bauen',menge:9}}
+ const gast=auswahl([{nr:2,name:'Anne',ort:quelle}],0)[0]
+ assert.deepEqual(gast.ort.hand,hand)
+ assert.deepEqual(pruefeOrt(gast.ort).hand,hand)
+ for(const a of [{t:-1},{t:101},{t:1.2},{art:'sonstiges'},{bau:false,ablegen:true},{ablegen:1}])
+  assert.equal(pruefeOrt({...ort,hand:{...hand,...a}}).hand,undefined)
+ for(const a of [{art:'karte'},{art:'geschichte'},{pferd:0,hof:2},{boot:1,hof:1}])
+  assert.equal(pruefeOrt({...quelle,...a}).hand,undefined)
+})
