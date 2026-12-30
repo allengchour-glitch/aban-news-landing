@@ -23950,3 +23950,10 @@ gid://shopify/Product/15496530788737	23->1	Katzenrucksack mit rundem Sichtfenste
 gid://shopify/Product/15496580399489	91->2	Solar-Sportuhr mit Leuchtzeigern und Minutenskala
 gid://shopify/Product/15497378988417	49->0	Kamerarucksack mit unterteiltem Objektivfach
 gid://shopify/Product/15497464643969	44->0	Zuckerpeeling im Tiegel mit Schraubdeckel, 100 g
+gid://shopify/Product/15498544382337	56->0	Kissenbezug aus Samt mit Quasten oder Fransen
+gid://shopify/Product/15499987026305	12->0	Hundehalsband mit Leine aus geripptem Stoff
+gid://shopify/Product/15500192579969	40->1	Schmuckschrank aus Holz mit Spiegel und Schubladen
+gid://shopify/Product/15500461080961	14->1	EMS-Gesichtsmassagegerät mit vier Kontaktflächen
+gid://shopify/Product/15500507742593	65->1	Gewürzständer mit zwei Streuern und zwei Ausgiessern
+gid://shopify/Product/15500892242305	14->0	Lambdasonde mit digitaler Gemischanzeige, 52 mm
+gid://shopify/Product/15501053886849	11->1	Orchideentopf aus Ton mit geschwungenem Rand
