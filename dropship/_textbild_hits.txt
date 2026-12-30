@@ -24002,3 +24002,26 @@ gid://shopify/Product/15497361228161	12->0	Digitalwecker in Vogelform mit Nachtl
 gid://shopify/Product/15497432531329	19->0	Konischer Lockenstab mit Keramikbeschichtung
 gid://shopify/Product/15497458975105	21->0	Umhängetasche mit Aufnähern und Nieten am Überschlag
 gid://shopify/Product/15497470411137	19->0	Elektrischer Glättkamm mit feinen Zinken
+gid://shopify/Product/15498946347393	71->1	Make-up-Pinselset mit elf Kunstfaserpinseln
+gid://shopify/Product/15500156895617	78->0	Rückwärts laufende Wanduhr mit Quarzwerk
+gid://shopify/Product/15500507185537	23->0	Waffeleisen für zwei rechteckige Waffeln
+gid://shopify/Product/15500542411137	27->0	Kurzarmhemd mit Reverskragen und Zweigmotiven
+gid://shopify/Product/15500953944449	25->0	Gesichtsmasken in Tablettenform mit 32 Stück pro Packung
+gid://shopify/Product/15500954632577	22->0	Dampfgartopf aus Edelstahl mit zwei Einsätzen
+gid://shopify/Product/15500984025473	32->2	Hundegeschirr mit Rückengriff und Seitenschnallen
+gid://shopify/Product/15501007978881	146->0	Lockenstab mit sechs Aufsätzen und Drehkabel
+gid://shopify/Product/15502392426881	27->0	Elektrischer Nagelfräser mit Fusspedal und Aufsätzen
+gid://shopify/Product/15503133245825	68->2	Kameratasche aus Canvas mit versetzbaren Trennwänden
+gid://shopify/Product/15504142434689	19->0	Fitnessarmband mit Farbdisplay und Schrittzähler
+gid://shopify/Product/15505845748097	47->2	Digitale Tischuhr mit WLAN und Sekundenanzeige
+gid://shopify/Product/15506281759105	91->0	Zerkleinerer mit Glasschüssel und zwei Tasten
+gid://shopify/Product/15506447270273	11->0	Gesichtsdampfer mit Spiegel und Wassertank
+gid://shopify/Product/15508397916545	18->0	Räuchergefäss für Rückflusskegel und Räucherstäbchen
+gid://shopify/Product/15508409254273	37->0	Wandbild mit Kaffeezeichnung im Retrolook
+gid://shopify/Product/15508421443969	100->0	Make-up-Pinselset mit gesteppter Tasche, 15 Teile
+gid://shopify/Product/15508423377281	9->0	Räuchergefäss aus Keramik mit Piratenskelett
+gid://shopify/Product/15509132706177	18->0	Reiserucksack aus Canvas mit Frontgriff und Laptopfach
+gid://shopify/Product/15509365948801	11->0	Mini-Heizlüfter mit Timer und Flammeneffekt
+gid://shopify/Product/15509367947649	25->1	Abschliessbare Uhrenbox mit 12 Uhrenkissen
+gid://shopify/Product/15509795438977	70->0	Abtropfgitter für die Spüle zum Zusammenfalten
+gid://shopify/Product/15509903868289	37->2	Spiegeleipfanne mit vier runden Vertiefungen
