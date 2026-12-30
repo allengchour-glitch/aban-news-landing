@@ -704,6 +704,7 @@ function platz(haus = null) {
   ruhe();
 }
 let gruppenstatus, gruppenwahl, offen=false;
+let stadtStart=null;
 let gelistet,abmelden,startspiel="versteck",schnell=false;
 function alleinImRaum(){
   return schnell && host && !s.mix && s.phase==="platz" && s.spieler.filter(p=>p.dabei).length===1;
@@ -1022,6 +1023,7 @@ function auswahl(solo = false) {
       const da=s.spieler.filter(p=>p.dabei);
       if(da.length<2)return;
       schnell=false;
+      stadtStart=null;
       if(spiel.value==="versteck")verstecken();
       else spielStarten(spiel.value,da);
     };
@@ -1044,11 +1046,19 @@ function auswahl(solo = false) {
         "Ihr spielt in Zweierteams."+(da.length%2?" "+da.at(-1).name+" wartet auf einen Partner.":"");
       los.disabled=!offen||da.length<2;
       los.textContent=los.disabled?"Warte auf Mitspieler …":"Runde starten";
-      if(schnell && !los.disabled)los.onclick();
+      if(stadtStart){
+        infozeile.textContent=da.length+" von "+stadtStart.anzahl+" da · Start, sobald alle da sind";
+        los.textContent=los.disabled?"Warte auf Zusagen …":"Mit "+da.length+" starten";
+        if(!los.disabled && da.length>=stadtStart.anzahl)los.onclick();
+      }else if(schnell && !los.disabled)los.onclick();
     };
     gruppenwahl=()=>{
       gruppenstatus();
-      if(schnell)fenster(window.KoopRaum.titel(startspiel),infozeile,namen,
+      if(stadtStart)fenster(window.KoopRaum.titel(startspiel),infozeile,namen,
+        ...(stadtStart.fehlt.length?[text("Einladung fehlgeschlagen für "+stadtStart.fehlt.join(", "))]:[]),
+        los,knopf("Gruppe verwalten",()=>{stadtStart=null;gruppenwahl()}),
+        knopf("Verlassen",()=>location.replace("/spiele")));
+      else if(schnell)fenster(window.KoopRaum.titel(startspiel),infozeile,namen,
         text("Öffentliche Gruppe · Die Runde startet automatisch, sobald ihr zu zweit seid."),
         los,knopf("Suche stoppen",()=>{schnell=false;abmelden?.();location.replace("/spiele")}));
       else if(s.fest)fest.tafel();
@@ -2097,7 +2107,20 @@ addEventListener("pagehide", (e) => {
   if (!e.persisted) netzwerk?.ende();
 });
 const gruppenwunsch=new URLSearchParams(location.hash.slice(1)).get("gruppe");
-if(!duo&&location.search==="?uebernahme=1"&&sessionStorage.getItem("cityFolge")){
+if(!duo&&location.hash==="#stadtStart"){
+  try{
+    const a=JSON.parse(sessionStorage.getItem("stadtStart"));
+    sessionStorage.removeItem("stadtStart");
+    if(a && /^[a-f0-9]{32}$/.test(a.code) && Number.isInteger(a.anzahl) && a.anzahl>=2 &&
+      (a.spiel==="versteck"?a.anzahl<=12:window.KoopRaum.vierer(a.spiel)&&a.anzahl<=4) &&
+      Array.isArray(a.fehlt))stadtStart=a;
+  }catch{}
+  history.replaceState(null,"",location.pathname);
+  if(stadtStart){
+    startspiel=stadtStart.spiel;
+    gruppe(null,{code:stadtStart.code});
+  }else location.replace("/spiele");
+}else if(!duo&&location.search==="?uebernahme=1"&&sessionStorage.getItem("cityFolge")){
   const q=JSON.parse(sessionStorage.getItem("cityFolge"));
   sessionStorage.removeItem("cityFolge");
   history.replaceState(null,"",location.pathname);

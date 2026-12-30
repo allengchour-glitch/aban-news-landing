@@ -38,3 +38,7 @@ body:has(#stadt.weite){overflow:hidden}
   #stadt #winken:has(+ #reden.an),#stadt #winken:has(~ #aus:not([hidden])){display:none}
 }
 #stadtLink[hidden]{display:none!important}
+#stadt #gruppenleiste{display:flex;justify-content:center;gap:8px;padding:8px 6px 0}
+#stadt #mehrspieler,#stadt #wahlLos,#stadt #schilder button[aria-pressed=true]{background:#73f3d4;color:#092636}
+#stadt #wahlLos:disabled{opacity:.55}
+#blatt .stadtMehr{margin:10px 0}
