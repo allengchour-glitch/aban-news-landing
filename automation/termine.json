@@ -393,6 +393,15 @@
    "art": "sitzung",
    "hinweis": "Die Kollektion «schuhe» darf nie über 5'000 aktive Artikel kommen, sonst blendet Shopify alle Filter aus. Seit 30.12.2026 fehlen dort die Sandalen (Regel Titel enthält nicht «sandal»). Im März in automation/filtergrenze_reparieren.py PLAN[\"schuhe\"] die Bedingung «sandal» durch Stiefel, Winterschuhe, Arbeits- und Wanderschuhe ersetzen (Bestand vorher zählen, Ziel höchstens 4'000), dann NUR=schuhe SCHARF=1. Im Oktober zurück auf Winter.",
    "quelle": "Journal 30.12.2026 👟"
+  },
+  {
+   "id": "kasse-abbruch-januar",
+   "titel": "Kasse-Abbruch am Handy nachmessen (30 Tage ohne Bot-Welle)",
+   "ab": "2027-01-28T08:00Z",
+   "bis": "2027-02-03T20:00Z",
+   "art": "sitzung",
+   "hinweis": "ShopifyQL wie in dropship/KASSE-ABBRUCH-1612.md §1 und §9: 01.–30.01.2027, nur Menschen CH/LI, Kasse→Kauf je Gerät (Basis Handy 30 %, Desktop 62,5 %; 17.–29.12. Handy 4 von 5). Klaviyo-Bericht XEGbTB mit Metrik W7XTVD (Placed Order): Empfänger, Rückläufer, Klicks. Unter 20 Kassen kein Urteil. Ergebnis als §10 in den Bericht, dem Betreiber nur melden, wenn er etwas tun muss.",
+   "quelle": "Journal 30.12.2026 🧾 Kasse"
   }
  ]
 }

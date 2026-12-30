@@ -47,3 +47,15 @@ Produktseite, Warenkorb und Kasse nennen dasselbe Lieferfenster (4.–18. Jan) u
 - Trichter per ShopifyQL nachgerechnet: 1'369 → 77 → 45 → 16 (2 Sitzungen mehr seit der Messung), Handy 1'087 → 61 → 37 → 11, Desktop 271 → 16 → 8 → 5, Tablet 11 → 0. Quoten bestätigt (Desktop genau 62,5 %).
 - Live-Theme 214565814663: Diff Sicherung ↔ live = genau 6 Schlüssel je Sprache, sonst nichts; JSON gültig; `--pruefen` 0/0. Gerendert wird der Zweig `*_without_discounts*`, weil `show_add_discount_code` im Theme auf Standard `true` steht (settings_schema). Wird das Rabattfeld je ausgeschaltet, zeigt der Warenkorb wieder «Rabatte und Versand werden beim Checkout berechnet» (nicht geändert).
 - Öffentlich per WebFetch nicht prüfbar (leerer Warenkorb zeigt keine Summe); Wahrheit = Admin-API.
+
+## 9. Nachmessung 30.12.2026 (17.–29.12., 13 Tage, gleiche Abfrage)
+| Gerät | Kasse erreicht | Kauf | Quote | Basis |
+|---|---|---|---|---|
+| Handy | 5 | 4 | 80 % | 30 % |
+| Desktop | 4 | 1 | 25 % | 62,5 % |
+| zusammen | 9 | 5 | 56 % | 36 % |
+
+- Richtung stimmt am Handy, bei 9 Kassen ist das noch kein Beweis (95-%-Spanne für 4 von 5: 28–99 %).
+- Warenkörbe: 22 in 13 Tagen gegen 33 im gleichen Zeitraum der Basis. Die Besucherzahl der Tage ab 18.12. (17'300) taugt nicht als Nenner: 14'600 «direct» und 2'501 «social» stammen aus der Bot-Welle und dem TikTok-Test (0 Warenkörbe aus «social»). Aus der Suche kamen 165 Sitzungen, so viele wie vorher.
+- Rückhol-Mail XEGbTB: live, 0 Empfänger, 0 Rückläufer. Kein Defekt: Die drei abgebrochenen Kassen seit 17.12. waren Testroboter, die der Filter ausschliesst (geprüft 29.12.). Das Ziel «≥ 1 Klick» lässt sich so nicht beurteilen.
+- Nächste Messung: Termin `kasse-abbruch-januar` (28.01.–03.02.2027).

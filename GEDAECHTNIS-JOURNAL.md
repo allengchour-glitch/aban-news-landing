@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 🧾 Kasse nachgemessen: Handy 4 von 5, Rückhol-Mail ohne Empfänger (kein Defekt)
+
+Termin vom 16.12. (`dropship/KASSE-ABBRUCH-1612.md` §9): 17.–29.12. erreichten 9 Menschen aus CH/LI die Kasse, 5 kauften (Handy 4 von 5, Desktop 1 von 4; Basis 30 % und 62,5 %). Zu wenige für ein Urteil, neuer Termin `kasse-abbruch-januar`. Klaviyo XEGbTB: 0 Empfänger, weil alle drei abgebrochenen Kassen Testroboter waren. **Falle:** Wer 14 Tage später misst, liest zuerst die eigene Zeile von gestern (29.12. stand «KEIN Defekt» schon hier). LUCID-Nummer: Eldris hat alles, noch keine Nummer, nächster Blick 06.01.
+
 ## 30.12.2026 👡 «Sohle aus Rindersehnen» ist Gummi · Video-Datum für Google · 15 Neuimporte von Hand
 
 Verbesserungsrunde 08:25 UTC, 16 Neuimporte seit 04:25 UTC gelesen und angesehen.
