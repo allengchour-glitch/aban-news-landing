@@ -402,7 +402,7 @@ Ledger verhindern jede Wiederholung (plattformübergreifend). 29 ready in reels_
 - **Auto-Website (Startseite selbst-frisch):** Homepage-Freshness-Reihen (neu-eingetroffen, trends-gadgets,
   elektronik-technik, wohnen-dekoration, blitzversand-schweiz, eu-lager-schnell, parfuem-damen) auf
   **sortOrder=CREATED_DESC** → neue CJ-Importe erscheinen automatisch oben. Bestseller/Premium bleiben BEST_SELLING.
-- **Google-Scorecard CH = «Great»** (GEMESSEN Mail 29.09.: Versandkosten/Rückgabefrist/Rückgabekosten «Exceptional», HD-Bilder «Good», Bilder/Angebot «Incomplete», Lieferzeit fehlt ganz; Mail 30.09. = Scorecard DEUTSCHLAND «Good» — ÜBERHOLT 17.12.: GMC führt nur noch Feed-Label CHF_99383214465, DE ist kein Feed-Land; DE kommt erst mit aktivem Markt de-test); einzige Lücke «Images per offer» →
+- **Google-Scorecard CH = «Sehr gut»** (GEMESSEN Mail 29.12.: Versandkosten «Gut», Rückgabefrist und Rücksendekosten «Ausgezeichnet», HD-Bilder «OK», Bilder/Angebot «Unvollständig»; am 29.09. waren Versandkosten und HD-Bilder je eine Stufe besser; DE ist kein Feed-Land); einzige Lücke «Images per offer» →
   Fortura-Bild-Backfill arbeitet sie ab. Alt-kuratierte 1-Bild-Produkte (~500, keine Lieferanten-Quelle) = Rest.
 
 ## 💾 Der Container stellt beim Restart einen ALTEN Snapshot her (2026-08-25, 2×)
@@ -462,6 +462,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-30 · 🧢 **CJs «Average Size» = Einheitsgrösse: neue Schreibweisen nur in `cj_groessen.mjs` (gilt für alle Importer); «Schwarz-Einheitsgrösse» trennt `auswahl_trennen.py` täglich, auch bei einer einzigen Ausführung.** Journal 30.12. 🧢
 - 2026-12-29 · 🧵 **`sku:bb-*` findet auch «CJ-…-BB5C-…» (205 CJ-Artikel stillgelegt): Nummer selbst prüfen. «PP-Baumwolle» = Kunstfaserwatte. Ware aus der CJ-App erst vom Lagerort «cjdropshipping» lösen.** Journal 29.12. 🧵
 - 2026-12-29 · 📏 **Grössen im Text folgen der Auswahl: 690 Texte nannten andere, meist fehlten die grossen (`groessen_text_wache.py` täglich). Artikel vom Typ «Dienstleistung» gehören dem Betreiber, kein Wächter nimmt sie heraus.** Journal 29.12. 📏
 - 2026-12-29 · 🧾 **Vor jeder Nachfrage beim Lieferanten die eigene Quelle lesen: Der Lieferschein zu #1059 lag 19 Tage bei Fortura (`fortura_xml.py --liste`), weil «bestellt» als erledigt galt; kein Zustand ist unbefristet «in Ordnung».** Journal 29.12. 🧾

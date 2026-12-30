@@ -7,6 +7,17 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 🧢 «Average Size» fehlte in der Grössenliste: «Schwarz-Einheitsgrösse» stand als Farbe im Laden
+
+Anlass: Verbesserungsrunde 00:25 UTC, Blick auf die vier Neuimporte seit 20:14 UTC. Eine Daunenjacke bot als Farbe «Schwarz-Einheitsgrösse», «Weiss-Einheitsgrösse» … an.
+- **Ursache:** CJ schreibt 均码 (eine Grösse für alle) mal «One Size», mal «Free Size», mal «Average Size». Die Grössenliste kannte die dritte Form nicht, also blieb «Black-Average Size» als Ganzes im Farbfeld und wurde danach halb übersetzt. Zwei Importer hatten dafür eigene Listen.
+- **Fix an der Quelle:** `istEinheitsgroesse()` in `cj_groessen.mjs` (one/free/average/uniform/universal + size/code, «F»), beide Importer fragen dort; Probe mit 14 echten Schlüsseln, `lib/groessen_test.mjs` 8/8.
+- **Bestand:** `auswahl_trennen.py` verlangte mindestens vier Werte. Neu `plan_einheit()`: enden ALLE Werte auf «Einheitsgrösse», gibt es nichts zu raten, das gilt ab einer einzigen Ausführung (Selbsttest 98). 28 Artikel getrennt in Farbe und Grösse, drei Sonderfälle über `hand.json`; nachgemessen 0 übrig («Erwachsene Einheitsgrösse» und «Für Halter, Einheitsgrösse» sind echte Angaben).
+- **Was unter den Namen lag:** «Beethoven» war das Motiv einer Strumpfhose mit Klaviertasten, die als «Overknee-Socken» verkauft wurde; «FM F0023» ein getöntes Visier; «Xuan Grau» Dunkelgrau; «Latein Tanzrock mit Quasten» ein Fransenrock, dessen Grösse S für 130–150 cm Körpergrösse gedacht ist. Alle berichtigt (`3012-einheit.jsonl`).
+- **Vier Neuimporte von Hand** (`dropship/texte-von-hand/3012-neu.jsonl`, in späteren ChatGPT-Paketen überspringen): 16856374116743 Paillettenkleid (dazu Farben nach dem Bild: «Pink» war Rosa, «Rosarot» war Pink), 16858960855431 Daunenjacke («Umfang 40–75 cm» war das Körpergewicht 40–75 kg), 16858961674631 Parka, 16858963837319 Daunenmantel.
+- **Google-Händlerbericht Dezember (Mail 29.12. 23:28 UTC):** gesamt «Sehr gut»; Versandkosten «Gut» und HD-Bilder «OK», beide im September noch eine Stufe besser; Bilder je Angebot «Unvollständig». HD-Bilder → Folgeaufgabe 57.
+- **Offen:** `cj_trending_import.mjs` zerlegt «S-White» und «Beige-L-Vest» schwächer als `cj_category_fill.mjs`; ab vier Werten heilt `auswahl_trennen.py` das am nächsten Tag.
+
 ## 29.12.2026 🧵 `sku:bb-*` legte 205 CJ-Artikel still · «PP-Baumwolle» heisst Kunstfaserwatte · Ware aus der CJ-App liegt am falschen Lagerort
 
 Anlass: Verbesserungsrunde 20:25 UTC, Folgeaufgabe 55. Beim Nachsehen, warum Entwürfe liegen bleiben, fiel ein Etikett auf: «bigbuy-paket-ausgelaufen» an Ware mit der Nummer «CJ-…».

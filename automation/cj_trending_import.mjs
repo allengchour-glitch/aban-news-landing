@@ -61,7 +61,7 @@ import { chf, kosten, gewicht, versandGewicht, spanneZuWeit } from './cj_preis.m
 // im Farbwaehler). Neue Farben NUR dort nachtragen.
 import { FARBEN as DECOLOR, deColor } from './farben_de.mjs';
 import { titelMitMenge } from './stueckzahl.mjs';
-import { SIZESET, SORDER, groesseName } from './cj_groessen.mjs';
+import { SIZESET, SORDER, groesseName, istEinheitsgroesse } from './cj_groessen.mjs';
 import { dubletteFinden, slugMerken } from './cj_dublette.mjs';
 import { snippet } from './cj_snippet.mjs';   // Google-Suchergebnis-Text, EINE Quelle
 import { codesNummerieren, kanarienGruen as farbcodeKanarien } from './farbcode_modell.mjs';   // 09.10.2026: Codes im Farbfeld → «Modell N»
@@ -105,7 +105,7 @@ const ohneCode=c=>{const p=(c||'').trim().split(/\s+/); if(p.length<2)return (c|
 const codeMap=colors=>{const neu=colors.map(c=>deColor(ohneCode(c)));
   if(neu.some(x=>!x)||new Set(neu).size!==colors.length)return null;
   return neu.every((x,i)=>x===colors[i])?null:new Map(colors.map((c,i)=>[c,neu[i]]));};
-const isSize=s=>{const u=(s||'').trim().toUpperCase();return SIZESET.has(u)||/^\d{1,2}$/.test(u)||/^(EU|US|UK)?\s?\d{2}$/.test(u);};
+const isSize=s=>{const u=(s||'').trim().toUpperCase();return SIZESET.has(u)||istEinheitsgroesse(u)||/^\d{1,2}$/.test(u)||/^(EU|US|UK)?\s?\d{2}$/.test(u);};
 
 function parseVar(v){const k=PUNKT_OK?keyNorm(v.variantKey||''):(v.variantKey||'').trim();const i=k.lastIndexOf('-');let color=null,size=null;
  if(i>0){const a=k.slice(0,i).trim(),b=k.slice(i+1).trim();if(isSize(b)){color=a;size=groesseName(b.toUpperCase());}else if(DREI_OK&&dreiGroesse(b,PV_NAME)&&!/\d$/.test(a)){color=a;size=b;}else color=k;}

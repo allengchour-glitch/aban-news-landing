@@ -356,8 +356,26 @@ def plan_person(titel, name, werte):
     return {"sicher": not grund, "grund": "; ".join(grund), "felder": felder, "zu": neu}
 
 
+EINHEIT = re.compile(r"^(?P<r>.*[^\s,·/–-])[\s,·/–-]+einheitsgrösse$", re.I)
+EIGENSCHAFT = re.compile(r"\b(?:weite|grosse|kleine|lockere|eine|freie|normale|asiatische|übergrösse|x{0,4}[sl]|m)$", re.I)      # «Blau gemustert, weite Einheitsgrösse», «Schwarz-S Einheitsgrösse»: von Hand
+
+
+def plan_einheit(titel, name, werte):
+    """«Schwarz-Einheitsgrösse», «Weiss-Einheitsgrösse» (CJ «Black-Average Size») → Farbe | Grösse. Alle Werte enden gleich, zu raten gibt es nichts: gilt ab einem einzigen Wert (30.12.2026)."""
+    m = {w: EINHEIT.match(w.strip()) for w in werte}
+    if not werte or not all(m.values()) or name == "Grösse":
+        return None
+    r = {w: _gross(x["r"].strip()) for w, x in m.items()}; zu = {w: [v, "Einheitsgrösse"] for w, v in r.items()}
+    feld = "Farbe" if name in ("Ausführung", "Variante", "Modell", "Stil") and farbig(r.values()) else name
+    grund = "nicht eindeutig" if len({_gleich(v) for v in r.values()}) != len(werte) else "Zusatz vor der Einheitsgrösse" if any(EIGENSCHAFT.search(v) for v in r.values()) else ""
+    return {"sicher": not grund, "grund": grund, "felder": [(feld, list(r.values())), ("Grösse", ["Einheitsgrösse"])], "zu": zu}
+
+
 def plan(titel, name, werte):
     """→ {"felder": [(Name, [Werte in Reihenfolge])], "zu": {alter Wert: [Teil je Feld]}, "sicher": bool, "grund": str} | None (kein gemischtes Feld)."""
+    e = plan_einheit(titel, name, werte)
+    if e:
+        return e
     if len(werte) < 4:
         return None
     if sum(bool(PERSON.search(w)) for w in werte) >= 0.7 * len(werte):
@@ -522,6 +540,8 @@ def feld_waehlen(p, h=None):
     if h and h.get("feld"):
         return next((o for o in p["options"] if o["name"] == h["feld"]), None)
     mehr = [o for o in p["options"] if len({v["value"] for x in p["variants"] for v in x["selectedOptions"] if v["name"] == o["name"]}) > 1]
+    if not mehr:                                                                             # eine einzige Ausführung «Weiss-Einheitsgrösse»
+        mehr = [o for o in p["options"] if p["variants"] and all(EINHEIT.match(v["value"]) for x in p["variants"] for v in x["selectedOptions"] if v["name"] == o["name"])]
     return mehr[0] if len(mehr) == 1 else None
 
 
@@ -611,7 +631,7 @@ def kandidaten():
         if d.get("status", "ACTIVE") != "ACTIVE":
             continue
         O = [(o["name"], o.get("values") or [v["name"] for v in o.get("optionValues", [])]) for o in d.get("options") or []]
-        O = [o for o in O if len(o[1]) > 1]
+        O = [o for o in O if len(o[1]) > 1] or [o for o in O if o[1] and EINHEIT.match(o[1][0])]
         if len(O) == 1 and plan(d["title"], *O[0]) or O and d["id"].split("/")[-1] in h:
             yield d["id"]
 
@@ -667,6 +687,15 @@ def selbsttest():
     ok("Ausführung mit Farben heisst Farbe", f("Hoodie-Set", [f"{a}, {g}, {x}" for a in ("Schwarz", "Grau") for g in ("M", "L") for x in ("Hose", "Hoodie")], "Ausführung")[0], [("Farbe", ["Schwarz", "Grau"]), ("Grösse", ["M", "L"]), ("Ausführung", ["Hose", "Hoodie"])])
     ok("Neugeboren", f("Baby-Overall", ["Rot-0to3M", "Rot-Neugeboren", "Blau-0to3M", "Blau-Neugeboren"])[0][1], ("Grösse", ["Neugeboren", "0–3 Monate"]))
     ok("Innenlänge", f("Kinder-Sandalen", ["Rot, 28 Innenlänge 17.8 cm", "Rot, 29 Innenlänge 18.4 cm", "Blau, 28, Innenlänge 17.8 cm", "Blau, 29 Innenlänge 18.4 cm"])[0][1], ("Grösse", ["28 (innen 17.8 cm)", "29 (innen 18.4 cm)"]))
+    ok("Einheitsgrösse klebt an zwei Farben", f("Häkelmütze", ["Beige-Einheitsgrösse", "Schwarz-Einheitsgrösse"]), ([("Farbe", ["Beige", "Schwarz"]), ("Grösse", ["Einheitsgrösse"])], True))
+    ok("Einheitsgrösse an einer Farbe", f("Tanktop", ["Weiss, Einheitsgrösse"]), ([("Farbe", ["Weiss"]), ("Grösse", ["Einheitsgrösse"])], True))
+    ok("Ausführung mit Farbe heisst Farbe", f("Pullover", ["Grau, Einheitsgrösse"], "Ausführung")[0][0], ("Farbe", ["Grau"]))
+    ok("Modell bleibt Modell", f("Kimono", ["Modell 01, Einheitsgrösse", "Modell 07, Einheitsgrösse"], "Modell")[0][0], ("Modell", ["Modell 01", "Modell 07"]))
+    ok("weite Einheitsgrösse → Hand", f("Kleid", ["Blau gemustert, weite Einheitsgrösse"])[1], False)
+    ok("S Einheitsgrösse → Hand", f("Rock", ["Schwarz-S Einheitsgrösse", "Rot-Einheitsgrösse"])[1], False)
+    ok("nur teilweise Einheitsgrösse", plan("Mütze", "Farbe", ["Schwarz-Einheitsgrösse", "Rot"]), None)
+    ok("Einheitsgrösse allein", plan("Mütze", "Grösse", ["Einheitsgrösse"]), None)
+    ok("doppelte Farbe → Hand", f("Mütze", ["Rot-Einheitsgrösse", "Rot, Einheitsgrösse"])[1], False)
     ok("nur Farben", plan("Hülle", "Farbe", ["Rot", "Blau", "Schwarz-Weiss", "Grün"]), None)
     ok("Rest nicht erkannt → Hand", f("Schuh", ["Rot-38", "Rot-39", "Rot-40", "Blau-Gross-Sonder"])[1], False)
     ok("Mass im Farbteil → Hand", f("Vorhang", ["Rot 20 cm breit-1.5 m", "Rot 20 cm breit-2 m", "Blau-1.5 m", "Blau-2 m"])[1], False)

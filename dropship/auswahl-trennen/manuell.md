@@ -5,6 +5,7 @@
 - Hand   15447973757313 Schlichter Pyjama für die ganze Familie | 27 |  | ohne Grösse: ['Papa', 'Mama', 'Kinderkleidung', 'Strampler']
 - Hand   15499872207233 Runde Porzellanschale im japanischen Stil, ca. | 8 | Farbe: Hellblau, Schwarzbraun, Weiss, Pink, Hellgrün mit rosa Sprenkeln, Creme / Graugrün ‖ Grösse: 19.5 cm, 20 cm, 22 cm, 24.5 cm | Raster nur 33%
 - Hand   15500159615361 Make-up-Bürste | 7 | Ausführung: Diamant, Verlauf Grün, Roségold, Motiv 1, 3D-Muster, Hellgrün, Roségold Diamant ‖ Menge: 7 Stück, 12 Stück | Raster nur 50%
+- Hand   15500261982593 Kissenbezug in runder oder quadratischer Form | 4 | Ausführung: Moosgrün, Futon, Mit Quasten, Quadratisch ‖ Grösse: 45 × 45 cm, 50 × 50 cm | Raster nur 50%
 - Hand   15503286108545 3D Stickerei Starter-Set für Kreative | 10 |  | ohne erkannte Grösse: ['Tapferer Ritter']
 - Hand   15508405977473 Plüschkissen in Buchstabenform oder als LOVE-S | 5 |  | ohne erkannte Grösse: ['LOVE-Set, 4 Kissen']
 - Hand   15508415218049 Plüschkissen als Herz, Wolke oder Donut | 5 | Form: Herz, Rosa, Donut, Weiss, Wolke, Weiss, Wolke, Graubeige, Bogen, Graurosa ‖ Grösse: 38 × 60 cm, 40 × 40 cm, 48 cm, 50 cm | Raster nur 25%; gemischte Schreibweisen ['laenge', 'mass']
@@ -13,28 +14,32 @@
 - Hand   15510151922049 Pfanne in Steinoptik mit Antihaftbeschichtung, | 5 | Ausführung: Wok, Bratpfanne, Feuertopf ‖ Grösse: 20 cm, 24 cm, 26 cm, 28 cm | Raster nur 42%
 - Hand   15510319890817 Quarz-Armbanduhr, Leuchtend | 6 |  | ohne Grösse: ['Damen Goldarmband zwischen Gold', 'Herren Silberarmband, goldfarbenes Gehäuse', 'Damen Silberarmband, goldfarbenes Gehäuse', 'Herren, silberfarbenes Armband, silberfarbenes Gehäuse']
 - Hand   15512251466113 Dekokissen im Boho-Stil, gewebt, 21 Muster | 21 | Muster: Rauten schwarz-weiss, Zickzack bunt mit Flausch, Weiss, Pailletten-Tupfen, Orange Rauten, Fransen, Noppen mit Fransen, Creme, schwarze Pailletten, Weiss, Pailletten-Zickzack, Lange Fransen bunt, Streifen bunt mit Fransen, Beige-grau mit Fransen, Flauschstreifen und Noppen, Rauten schwarz-bunt, Schwarz mit Pailletten, Weiss mit Pailletten … (19) ‖ Grösse: 30 × 50 cm, 30 × 100 cm, 35 × 70 cm, 45 × 45 cm, 50 × 50 cm | Raster nur 22%
+- Hand   15517568991617 Rollleine für Hunde mit Bremstaste, 3 bis 8 m | 4 | Länge: Bis 15 kg, Bis 20 kg, Bis 50 kg ‖ Länge: 3 m, 5 m, 8 m | zwei Felder gleichen Namens
+- Hand   15518619042177 Weites Maxikleid mit Kreismuster und V-Ausschn | 1 | Farbe: Blau gemustert, weite ‖ Grösse: Einheitsgrösse | Zusatz vor der Einheitsgrösse
 - Hand   15521232028033 Keramik-Servierplatte «New Bohemian» | 9 | Farbe: Orange Perser, Blau Perser, Grün Perser, Barock, Isdir, Milo Sonnenschein, Jadfeder ‖ Grösse: 20.5 cm, 25.5 cm | Raster nur 64%
 - Hand   15523863527809 Nagelknipser aus Metall in zwei Längen | 8 |  | mehrere Grössenarten {('Grösse', 'laenge'): 6, ('Menge', 'menge'): 2}
-- Hand   15448925471105 Kissenbezug mit Wassertropfen-Stickerei | 4 |  | ohne erkannte Grösse: ['Tropfen Blau, 45 × 45 cm Füllung nicht enthalten']
-- Hand   15448947851649 Quietschbär für Hunde aus Oxford-Stoff | 5 |  | mehrere Grössenarten {('Menge', 'menge'): 4, ('Grösse', 'laenge'): 1}
+- Hand   16610074329479 Weinkaraffe, Glas oder Schale mit Fuss in Marm | 4 | Ausführung: Weinkaraffe, Whiskyglas, Kleine Schale, Grosse Schale ‖ Inhalt: 170 ml, 300 ml, 600 ml, 1250 ml | Raster nur 25%
+- Hand   16612741906823 Faszienstab oder Faszienrolle, 33 oder 45 cm | 4 | Ausführung: Rolle Rosa, Rolle Türkis, Stab Rosa mit Kugeln, Stab Rosa mit Rillen ‖ Grösse: 33 cm, 45 cm | Raster nur 50%
 - Hand   15449431114113 Fellbürste für Hunde und Katzen gegen Knoten | 4 | Farbe: Grau, Pink, Grün ‖ Menge: 1 Stück, 2 Stück | Raster nur 67%
 - Hand   15449431835009 Domino-Zug, der die Steine selbst aufstellt, a | 5 |  | ohne erkannte Grösse: ['100 Steine und Magazin, ohne Lokomotive']
 - Hand   15449498354049 Lässige Jacke im koreanischen Stil | 12 | Farbe: Beige, L, Beige, S, Klassisch Schwarz, L, Klassisch Schwarz, S, Hellgrau, L, Hellgrau, S, Marineblau, L, Marineblau, S, Rauchrosa, L, Rauchrosa, S, Weiss / Grau, L, Weiss / Grau, S ‖ Grösse: M, XL ‖ Futter: Dünn | Raster nur 50%
-- Hand   16610074329479 Weinkaraffe, Glas oder Schale mit Fuss in Marm | 4 | Ausführung: Weinkaraffe, Whiskyglas, Kleine Schale, Grosse Schale ‖ Inhalt: 170 ml, 300 ml, 600 ml, 1250 ml | Raster nur 25%
-- Hand   16612741906823 Faszienstab oder Faszienrolle, 33 oder 45 cm | 4 | Ausführung: Rolle Rosa, Rolle Türkis, Stab Rosa mit Kugeln, Stab Rosa mit Rillen ‖ Grösse: 33 cm, 45 cm | Raster nur 50%
+- Hand   15450260144513 Boots-Lenkrad im Sportdesign, 32 oder 35 cm | 8 | Farbe: Blau, Silber-Weiss, Silber, Gelb, Holzoptik, Schwarz, Weiss ‖ Grösse: 32 cm, 35 cm | Raster nur 57%
 - Hand   16617685221767 Keramiktasse 420 ml – Schmetterling | 6 | Ausführung: Modell 1, Modell 2, Modell 3, Modell 4, Modell 5, Modell 6 ‖ Inhalt: 240 ml, 350 ml, 420 ml | Raster nur 33%
 - Hand   16617713369479 Keramik-Teller in unregelmässiger Form | 4 | Farbe: Mattweiss, Mattschwarz, Mattgold ‖ Grösse: 20.5 cm, 23 cm | Raster nur 67%
 - Hand   16642979037575 Outdoor-Wanderrucksack 60 L, wasserdicht | 7 | Farbe: Beige, Schwarz, Grasgrün, Hellblau, Pfauenblau Kleine Grösse ‖ Inhalt: 35 l, 60 l, 80 l | Raster nur 47%
 - Hand   16740785947015 Yoga-Matte Aufbewahrungstasche | 10 | Ausführung: Armeegrau · 600D Oxford-Gewebe, Schwarz · 600D Oxford-Gewebe, Schwarz · Nylon, Melliertes Grau · Baumwoll-Leinen-Verbundstoff, Blau · Baumwoll-Leinen-Verbundstoff, Gelb / Grün · Hochwertiges Oxford-Gewebe, Grau / Grün · Oxford-Gewebe ‖ Grösse: 72 × 16 cm, 72 × 17 cm, 83 × 20 cm, 120 × 18 × 18 cm | Raster nur 36%
+- Hand   16741607833991 Nachtlicht mit Galaxiemotiv auf einem Holzstän | 6 | Ausführung: Touch, 16 Farben, 16 Farben ‖ Grösse: 8 cm, 10 cm, 12 cm, 15 cm, 18 cm, 20 cm | Raster nur 50%; Mass im Farbteil
 - Hand   16743524467079 Erhöhtes Hundesofa mit Holzbeinen für kleine H | 8 |  | ohne erkannte Grösse: ['Sessel mit Holzrahmen, Beige']
 - Hand   16765578248583 Vorhang mit gepunktetem Einsatz oder passender | 23 |  | mehrere Grössenarten {('Menge', 'menge'): 2, ('Grösse', 'mass'): 21}
 - Hand   16766358454663 Kosmetikspiegel mit LED und Vergrösserung | 4 |  | ohne erkannte Grösse: ['10-fach']
 - Hand   16769468989831 Küchenregal für Gewürze mit 3 oder 4 Etagen, s | 4 | Modell: 3 Etagen, 3 Etagen, mit Brettchenhalter, 3 Etagen, mit Brettchen- und Deckelhalter, 4 Etagen, mit Brettchen- und Deckelhalter ‖ Grösse: 42 cm, 46.5 cm, 52 cm | Raster nur 33%
 - Hand   16775748485511 Tasche für Campinggeschirr mit Tragegriffen, 2 | 7 | Farbe: Schwarz, Grün, Gelb, Olivgrün, Khaki ‖ Inhalt: 24 l, 30 l, 42 l | Raster nur 47%
 - Hand   16799738659207 Futterautomat für Katzen und Hunde, 3 oder 6 L | 11 |  | ohne erkannte Grösse: ['Schwarz, Tasten', 'Schwarz, App', 'Schwarz, mit Kamera']
+- Hand   16805108187527 LED-Projektor in Dinosaurierform für Kinder | 5 | Projektion: Standbild, Animation ‖ Menge: 1 Stück, 2 Stück, 3 Stück, 4 Stück | Raster nur 62%
 - Hand   16808672592263 Bohrer mit Dreikantschaft für Fliesen, Glas un | 7 |  | mehrere Grössenarten {('Grösse', 'laenge'): 6, ('Menge', 'menge'): 1}
 - Hand   16810785997191 Präzisionsschraubendreher-Set für Handyreparat | 4 | Ausführung: In ‖ Grösse: 16, 20 ‖ Variante: 1 im Beutel, 1 in Box | Schuhgrösse bei einer Ware ohne Schuhgrösse
-- Hand   15450260144513 Boots-Lenkrad im Sportdesign, 32 oder 35 cm | 8 | Farbe: Blau, Silber-Weiss, Silber, Gelb, Holzoptik, Schwarz, Weiss ‖ Grösse: 32 cm, 35 cm | Raster nur 57%
+- Hand   16814830944647 Standboxsack zum Aufblasen mit befüllbarem Fus | 6 | Farbe: Rot, Schwarz 4, Schwarz 3, Schwarz, Schwarz 2, Grau ‖ Grösse: 1.5 m, 1.6 m | Raster nur 50%
+- Hand   16854276637063 Umhängetasche für Herren mit Überschlag und Re | 14 |  | ohne erkannte Grösse: ['Quer · Blaues Tarnmuster', 'Quer · Schwarzes Tarnmuster']
 - Hand   15450834633089 EMS-Massagegerät für die Kinnpartie | 4 |  | ohne erkannte Grösse: ['Gerät grau, in Box']
 - Hand   15450835190145 Gleitende Pizza-Schaufel aus Holz | 7 |  | ohne erkannte Grösse: ['Holz, 3-teilig', 'Holz, 42 × 26 und 55 × 35']
 - Hand   15450835485057 Knöchelbandage mit Klettverschluss, einzeln od | 73 |  | ohne erkannte Grösse: ['Set mit Socken, ohne Grössenangabe', 'Set S, links und rechts', 'Set M, links und rechts', 'Set L, links und rechts']
@@ -45,7 +50,6 @@
 - Hand   15453533962625 Glas-Frischhaltebox mit Dichtverschluss | 8 | Ausführung: Rund, Rund, 2 Fächer, Rund, ohne Fächer, Rund, 3 Fächer, Schüssel ‖ Inhalt: 370 ml, 635 ml, 700 ml, 930 ml, 1000 ml, 1400 ml | Raster nur 27%
 - Hand   15453776019841 Zip-Lock Aufbewahrungsbeutel für Kleidung & De | 4 | Ausführung: 23×34 cm, 30×38 cm, 35×43 cm, 40×58 cm ‖ Grösse: XS, S, M, L | Raster nur 25%; Mass im Farbteil; Farbteil ist selbst eine Grösse
 - Hand   15454108713345 Spannbettlaken aus Baumwollsatin, einfarbig | 15 | Farbe: Graugrün, Dunkelbraun, Mokkabraun, Pastellgrün, Graulila, Altrosa, Dunkelgrau, Hellchampagner, Weiss, Puderrosa, Hellblau, Flieder, Taupe, Mintgrün … (15) ‖ Grösse: 90 × 200 cm, 180 × 200 cm, 200 × 220 cm | Raster nur 33%
-- Hand   15458987934081 Kamera-Drohne mit GPS, 4K, 6K oder 8K | 5 | Ausführung: F10 · 4K · 2 Kameras · Dual-GPS, F10 · 6K · 2 Kameras · Dual-GPS, F10 · 4K · 1 Kamera · GPS, F8 · 6K · Gimbal · Dual-GPS · bürstenlos, F8 · 8K · Gimbal · Dual-GPS · bürstenlos ‖ Grösse: 2000 m, 3000 m, 5000 m | Raster nur 33%
 - Hand   15460584653185 Akku-Schraubenzieher-Set mit Bits, USB-Ladung | 4 |  | ohne erkannte Grösse: ['2622, rot']
 - Hand   15469976027521 Body Clown | 4 | Ausführung: XXS, S, L, XXL ‖ Grösse: XS, M, XL, XXXL | Raster nur 25%; Farbteil ist selbst eine Grösse
 - Hand   15471974908289 Augenbrauen-Schere mit Kamm aus Edelstahl | 9 |  | ohne erkannte Grösse: ['Silber glänzend, schmale Griffe']
@@ -55,3 +59,5 @@
 - Hand   15493848170881 Trinkbecher mit Henkel und Trinkhalm, 960 oder | 4 | Farbe: Gelb und Blau, Grün, Cremeweiss, Blau ‖ Inhalt: 960 ml, 1180 ml | Raster nur 50%
 - Hand   15493862818177 Elastische Sofa- und Sesselhusse mit Pflanzenm | 4 | Ausführung: 90–140 cm, 145–185 cm, 190–230 cm, 230–300 cm ‖ Grösse: 1-Sitzer, 2-Sitzer, 3-Sitzer, 4-Sitzer | Raster nur 25%; Mass im Farbteil
 - Hand   15495105413505 Atmungsaktive Lauflernschuhe für Kleinkinder | 13 | Farbe: Weiss Zebra, Weiss Cow, Gelb Tiger, Gelb Deer ‖ Grösse: Innenlänge 14 cm, Innenlänge 15 cm, Innenlänge 16 cm, Innenlänge 17 cm, Innenlänge 18 cm, Innenlänge 19 cm | Raster nur 54%
+- Hand   15448925471105 Kissenbezug mit Wassertropfen-Stickerei | 4 |  | ohne erkannte Grösse: ['Tropfen Blau, 45 × 45 cm Füllung nicht enthalten']
+- Hand   15448947851649 Quietschbär für Hunde aus Oxford-Stoff | 5 |  | mehrere Grössenarten {('Menge', 'menge'): 4, ('Grösse', 'laenge'): 1}

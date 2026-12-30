@@ -21,8 +21,13 @@ export const SORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL',
 
 // 29.12.2026: «Camel-XXXXL» kannte die Liste nicht → «Camel-XXXXL» stand im Farbfeld, daneben die Platzhaltergrösse «L» (18 Ausführungen in 2 Artikeln einer Nacht).
 export const SIZESET = new Set([...SORDER, 'XXXL', 'XXXXL', 'XXXXXL', 'XXXXXXL', 'XXXS',
-  'ONE SIZE', 'ONESIZE', 'FREE SIZE', 'FREESIZE', 'F']);
+  'F']);
+
+// 30.12.2026: CJ schreibt 均码 (eine Grösse für alle) auf mehrere Arten. «Average Size» fehlte → «Black-Average Size» blieb als Ganzes im Farbfeld
+// («Schwarz-Einheitsgrösse», 32 Artikel). Eine Liste für alle Importer, nicht je Importer eine eigene.
+const EINHEIT = /^(?:one|free|average|uniform|universal) ?(?:size|code)$|^F$/i;
+export const istEinheitsgroesse = u => EINHEIT.test(String(u || '').trim());
 
 const LANG = { XXXXL: '4XL', XXXXXL: '5XL', XXXXXXL: '6XL' };
-/** Schreibweise für die Kundin: «XXXXL» → «4XL», alles andere bleibt. */
-export const groesseName = u => LANG[String(u || '').trim().toUpperCase()] || u;
+/** Schreibweise für die Kundin: «XXXXL» → «4XL», «Average Size» → «Einheitsgrösse», alles andere bleibt. */
+export const groesseName = u => istEinheitsgroesse(u) ? 'Einheitsgrösse' : LANG[String(u || '').trim().toUpperCase()] || u;

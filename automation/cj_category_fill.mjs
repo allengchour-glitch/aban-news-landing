@@ -108,7 +108,7 @@ import { chf, kosten, gewicht, versandGewicht, spanneZuWeit } from './cj_preis.m
 // im Farbwaehler). Neue Farben NUR dort nachtragen.
 import { FARBEN as DECOLOR, deColor } from './farben_de.mjs';
 import { titelMitMenge } from './stueckzahl.mjs';
-import { SIZESET, SORDER, groesseName } from './cj_groessen.mjs';
+import { SIZESET, SORDER, groesseName, istEinheitsgroesse } from './cj_groessen.mjs';
 import { slugStamm, laufSlugs } from './cj_dublette.mjs';
 import { snippet } from './cj_snippet.mjs';   // Google-Suchergebnis-Text, EINE Quelle
 import { pidNotieren } from './lib/cj_pid.mjs';   // 27.12.2026: Artikelnummer → CJ-pid beim Anlegen notieren (sonst 10 Punkte je Nachschlag)
@@ -143,12 +143,11 @@ const codeMap=colors=>{const neu=colors.map(c=>deColor(ohneCode(c)));
 const LETTERSIZE=/^(?:[0-9]X{1,5}[SL]|X{1,5}[SL]|S|M|L)$/i;
 // Körper-/Schuhgrösse in cm («90cm», «73CM») ist bei CJ-Kinderware der Normalfall.
 const CMSIZE=/^(\d{2,3})\s*cm$/i;
-const isSize=s=>{const u=(s||'').trim().toUpperCase();return SIZESET.has(u)||CMSIZE.test(u)||/^\d{1,2}$/.test(u)||/^(EU|US|UK)?\s?\d{2}$/.test(u);;};
+const isSize=s=>{const u=(s||'').trim().toUpperCase();return SIZESET.has(u)||istEinheitsgroesse(u)||CMSIZE.test(u)||/^\d{1,2}$/.test(u)||/^(EU|US|UK)?\s?\d{2}$/.test(u);;};
 // «FREE SIZE»/«ONE SIZE» ist die Lieferantenformulierung. Im Schweizer Handel heisst das
 // «Einheitsgrösse»; «Free Size» liest sich auf Deutsch sogar wie «Grösse gratis» (14.08.2026).
-const EINHEITSGROESSE=new Set(['ONE SIZE','ONESIZE','FREE SIZE','FREESIZE','F']);
 const deSize=s=>{const t=(s||'').trim(),u=t.toUpperCase();const cm=t.match(CMSIZE);
- return EINHEITSGROESSE.has(u)?'Einheitsgrösse':(cm?(+cm[1])+' cm':groesseName(u));};
+ return cm?(+cm[1])+' cm':groesseName(u);};
 // CJ übersetzt das chinesische 码 (= Grösse) wörtlich mit «yards»: «Gold-17 Yards» ist die
 // Schuhgrösse 17, «Gray-160 Yards» die Körpergrösse 160 cm. Die Ziffern MÜSSEN unmittelbar vor
 // dem Wort stehen — sonst greift das Muster in «Vineyard» und «lanyard» (14.08.2026).
