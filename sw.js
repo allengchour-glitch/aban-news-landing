@@ -111,8 +111,8 @@ self.addEventListener("fetch", function (e) {
 // Leerer Web Push. Keine Namen, Spielinhalte oder Raumkennungen auf dem Sperrbildschirm.
 self.addEventListener("push", event => {
   event.waitUntil(self.registration.showNotification("Aban Arcade", {
-    body:"Dein Spielraum wartet. Tippe hier, um zur Lobby zu gehen.",
-    icon:"/icons/arcade-192.png", tag:"aban-spielraum", renotify:true,
+    body:"Neue Einladung oder Zusage. Tippe für deinen Spielraum.",
+    icon:"/icons/arcade-app-192.png", tag:"aban-spielraum", renotify:true,
     data:{arcade:true}
   }));
 });
