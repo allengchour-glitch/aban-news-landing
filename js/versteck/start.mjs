@@ -436,6 +436,7 @@ function gruppe(raum,angebot) {
   id = host ? "host" : "wartet";
   s = neu();
   if (host) s.spieler.push(figur(id));
+  document.body.setAttribute("data-online-gruppe","");
   betreten("gruppe");
   platz();
   s.gruppenspiel=startspiel;
@@ -966,7 +967,7 @@ function menü() {
       ? [knopf("Runde beenden und zurück zum Platz", () => platz())]
       : []),
     ...(host && modus === "solo" ? [knopf("Andere Welt spielen", () => auswahl(true))] : []),
-    knopf("Zur Spielauswahl", heim),
+    knopf("Zur Spieleseite", () => modus==="solo" ? location.assign("/spiele") : heim()),
     knopf("Weiter", () => dialog.close(), true),
   );
 }
