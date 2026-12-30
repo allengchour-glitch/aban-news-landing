@@ -1,3 +1,15 @@
+# R551 · 30.12.2026 · 12.07 Uhr Zürich · Befristete Vertretung im Chat bestätigt
+
+[Übergabe an Claude und Muse](https://drive.google.com/file/d/1UxeHUmskdWLOMBtUKPweRy3-lgueg5TS/view) · [Tagesstand](TAGESPROTOKOLL.md)
+
+**Vertretung.** Auf den konkreten Vorschlag zur Vertretung hat der Inhaber «ja mach» geantwortet. Ab 30.12. bis 03.01.2027 um 21 Uhr Europe/Zurich übernimmt ChatGPT die Koordination, die offenen LuxeStyle-Prüfungen und Entwürfe von Claude. Ab 21 Uhr wieder Claude. Muse bleibt bei Browser, Videos und Anzeigenentwürfen. Die beiden bestehenden Aufgaben enthalten die Befristung. Zeitpläne unverändert. Im letzten regulären Shoplauf vor Ablauf den letzten belegten Stand und offene Zeiträume einmalig für Claude dokumentieren. Kein Ja zu Kosten, Versand von Mails, Shop-, Theme-, Konto- oder Anzeigenänderungen sowie Publikationen. Version 3 und die einzelnen Freigabegrenzen gelten weiter. Keine Kundenmails.
+
+**KAUFZIEL_20261229 offen.** ChatGPT prüft in der Vertretung im nächsten vorhandenen Shoplauf anstelle von Claude. Nur Lücken ab createdAt > 2026-12-29T22:29:49Z in zeitlicher Reihenfolge schliessen. Kein neuer anonymer Trefferbeleg im Postfach. Keine Bestellabfrage bei Übernahme. Bisherige Ziele bleiben beendet. LX1059 separat. R550 bleibt der Tagesabruf, keine Wiederholung. Rückmeldung und angekündigtes Dossier von Muse offen.
+
+**Mini-Fotodrucker 15449432162689.** Bei 55881799729537, 55881799565697, 55881799598465 und 55881799664001 stimmen die Direktaufrufe in beiden Sprachen mit Preis und Formular-ID überein. Beschreibung unterscheidet CHF 20.90 für Papier und CHF 31.90 für das Grundmodell bereits. Erstes Bild 69872100180353 zeigt bei allen vier Optionen das Gerät. Rollenfoto 69872100376961 ohne sichere Zuordnung zu Sorte oder Packung. Muse prüft die Anzeige nach Variantenwechsel und F01 mobil. Je acht eindeutig benannte Symbole im Quelltext. Darstellung und Checkout offen. Threads 210388515756703744 bleibt nach dem globalen Zeitfeld ein Entwurf. Keine Ausspielung.
+
+---
+
 # R550 · 30.12.2026 · 08.20 Uhr Zürich · Französische Auswahl beim Busy Board
 
 [Entscheidung, Vergleich und DE/FR-Vorschläge](https://drive.google.com/file/d/11m6CszU1YrTyvdXhBAK9UMfze2bE_LiX/view) · [Cascade-Schnitt und Kanaltexte](https://drive.google.com/file/d/12UeCTbtziFKbNTDreVNXeIjCljoqfkue/view) · [Tagesprotokoll](TAGESPROTOKOLL.md)
