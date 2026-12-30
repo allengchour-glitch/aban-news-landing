@@ -33,7 +33,7 @@
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
 <script defer src="/js/arcade-presence.js?v=2ec77c99f5cc"></script>
 <script defer src="/js/arcade-team.js?v=11"></script>
-<script defer src="/js/arcade-hub.js?v=4b4af8e7d652"></script>
+<script defer src="/js/arcade-hub.js?v=31346f8d41f7"></script>
 <script defer src="/js/arcade-chat.js?v=1fa7cb75e437"></script>
 <script type="module">
 import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=0345ee6dc3ce";
@@ -63,6 +63,16 @@ gruppenliste(document.getElementById("versteckGruppen"));
 #verbergen,#zurLobby{color:var(--blau);font-weight:700;padding:6px 0}
 #meldung{color:var(--gelb)}
 #zurLobby{display:inline-block}
+#blatt #suchspiel{margin:16px 0}
+#blatt .suchStand{font-weight:700;color:var(--blau);margin:0 0 8px}
+#blatt #direktOnline{max-height:min(32dvh,230px)}
+#blatt #direktOnline strong{flex:none}
+#blatt #direktOnline li.frei button{border-color:#54dfbe80}
+#blatt #direktOnline li.frei strong{background:var(--blau);color:#0c242a}
+#blatt .suchGruppe{overflow-wrap:anywhere;font-size:15px}
+#blatt .suchGruppe:not(:empty){margin-top:12px}
+#blatt #jetztSuchen{margin-top:14px;width:100%}
+#blatt .suchHinweis{font-size:14px;margin:10px 0 0}
 #leute.spielerreihe li.frei button{border-color:#54dfbe80;background:#183743}
 #leute.spielerreihe li.frei strong{color:#0c242a;background:var(--blau)}
 #leute.spielerreihe strong{flex:none}
