@@ -1753,6 +1753,22 @@ export function grafik(canvas,klang, eingebettet=false) {
     zeichneSpur(ich,leitweg);
     r.render(sz, cam);
   }
+  // Die echte Pose berücksichtigen, auch beim Springen und auf dem Aussichtspunkt.
+  zeichnen.figurBei=(x,y)=>{
+    const rect=canvas.getBoundingClientRect();
+    let beste=Infinity,id=null;
+    for(const [k,o] of figuren){
+      if(!o.visible)continue;
+      const v=o.localToWorld(new T.Vector3(0,.72,0)).project(cam);
+      if(Math.abs(v.z)>1)continue;
+      const dx=x-rect.left-(v.x+1)*rect.width/2;
+      const dy=y-rect.top-(1-v.y)*rect.height/2;
+      const radius=Math.max(20,rect.height*cam.projectionMatrix.elements[5]*.27/cam.position.distanceTo(o.position));
+      const abstand=Math.hypot(dx,dy*.82);
+      if(abstand<radius&&abstand<beste){beste=abstand;id=k}
+    }
+    return id;
+  };
   zeichnen.bodenpunkt=(x,y)=>{
     const rect=canvas.getBoundingClientRect();
     strahl.setFromCamera({x:2*(x-rect.left)/rect.width-1,y:1-2*(y-rect.top)/rect.height},cam);

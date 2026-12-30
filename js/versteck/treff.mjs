@@ -19,7 +19,7 @@ function vorbereiten(){
   return technik??=Promise.all([
     window.Peer||laden("/js/vendor/peerjs.min.js"),
     window.THREE||laden("/js/vendor/three.min.js"),
-  ]).then(()=>import("./bild.mjs?v=37a6c5ddf66d"));
+  ]).then(()=>import("./bild.mjs?v=8ebc63ac7a37"));
 }
 function look(){
   try{
@@ -81,7 +81,7 @@ function aktualisieren(){
   const aktiv=[...andere.values()].filter(p=>p.mikro).length;
   const t=fehler||(!netz?"Verbinde mit dem Platz …":ton.blockiert?"Tippe auf Ton starten, um die anderen zu hören.":
     ton.aktiv?"Öffentlich · "+(ton.stumm?"Mikro aus":"Mikro an")+" · "+(ton.verbunden?ton.verbunden+" verbunden":aktiv?"Verbinde Stimmen …":"Nur du im Chat"):
-    !gelernt?"Zum Laufen auf den Boden tippen":aktiv?aktiv+" im Sprachchat":"Tippe oben links, um alle zu sehen");
+    andere.size?"Figur antippen zum Spielen"+(aktiv?" · "+aktiv+" im Chat":""):!gelernt?"Zum Laufen auf den Boden tippen":"Tippe oben links, um alle zu sehen");
   const info=ton.aktiv||fehler||!netz?t:t+" · Mikro aus";
   if($("hilfePlatz").textContent!==info)$("hilfePlatz").textContent=info;
   if(!$("treffListe").open)return;
@@ -190,20 +190,28 @@ function beenden(){
   gross(false);box.hidden=true;
   ruhe();
 }
-const positionen=[];
+const positionen=[],sichtbar=new Set();
 function schild(p,x,y){
   let el=namen.get(p.id);
   if(!el){
-    el=document.createElement("span");el.className=p===ich?"du":"";
+    el=document.createElement(p===ich?"span":"button");el.className=p===ich?"du":"";
+    if(p!==ich){
+      el.type="button";
+      el.setAttribute("aria-haspopup","dialog");
+      el.onclick=()=>einladen(p.id);
+    }
     namen.set(p.id,el);$("schilder").append(el);
   }
   const text=(p.tanz?"👋 ":"")+(p===ich?"Du":p.name)+(p.mikro&&!p.stumm?" 🎙":"");
-  if(el.textContent!==text)el.textContent=text;
+  if(el.textContent!==text){
+    el.textContent=text;
+    if(p!==ich)el.setAttribute("aria-label","Mit "+p.name+" spielen");
+  }
   el.classList.toggle("aktiv",!!(p.mikro&&!p.stumm&&netz.stimme.mix.redet(p.id)));
   x=Math.max(44,Math.min(canvas.clientWidth-44,x));
   for(const q of positionen)if(Math.abs(q.x-x)<87&&Math.abs(q.y-y)<26)y=q.y-27;
   if(y<70||y>canvas.clientHeight-40)return;
-  positionen.push({x,y});
+  positionen.push({x,y});sichtbar.add(el);
   el.style.left=x+"px";el.style.top=y+"px";el.hidden=false;
 }
 function frame(t,nr){
@@ -232,8 +240,9 @@ function frame(t,nr){
   const label=i<0?"👋 Winken":ich.pose?ich.pose.rest>0?"In Aktion":i===4?"Runter":"Aufstehen":stationen[i][3];
   if($("winken").textContent!==label)$("winken").textContent=label;
   positionen.length=0;
-  for(const e of namen.values())e.hidden=true;
+  sichtbar.clear();
   bild(s,ich.id,t/1000,false,schild,0,0,.43,1,route);
+  for(const el of namen.values())if(!sichtbar.has(el))el.hidden=true;
 }
 // Kürzeste Verbindung über freie Felder. Ein Tipp aufs Gebäude führt zum Rand.
 function pfad(ziel){
@@ -270,7 +279,14 @@ function pfad(ziel){
   return kurz;
 }
 let route=[];
+function einladen(id){
+  if(!andere.has(id))return;
+  ruhe();
+  canvas.dispatchEvent(new CustomEvent("stadt-spielen",{detail:id}));
+}
 canvas.onclick=e=>{
+  const id=bild?.figurBei(e.clientX,e.clientY);
+  if(id)return einladen(id);
   const ziel=bild?.bodenpunkt(e.clientX,e.clientY);
   if(!ziel||!ich)return;
   route=pfad(ziel);
