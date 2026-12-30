@@ -4295,3 +4295,8 @@ gid://shopify/Product/15500279021953	ok	Universal-Ladestation
 gid://shopify/Product/15504083779969	ok	Porenreiniger mit Kamera
 gid://shopify/Product/15506533876097	ok	Aroma Diffuser mit Bluetooth-Lautsprecher & Uhr
 gid://shopify/Product/15508424458625	ok	Outdoor Sport Smartwatch mit Touch-Display
+gid://shopify/Product/15509354447233	ok	AK38 Smartwatch für Damen
+gid://shopify/Product/15509377286529	ok	Smartwatch mit Musiksteuerung & Schrittzähler
+gid://shopify/Product/15509403009409	ok	LED-Gesichtspflegegerät
+gid://shopify/Product/15510323626369	ok	Smartwatch mit 1.78-Zoll-Display und Anruffunktion
+gid://shopify/Product/15512319918465	ok	Smartwatch für Frauen mit Bluetooth & Herzfrequenz
