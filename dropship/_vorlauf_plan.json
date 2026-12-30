@@ -2614,12 +2614,12 @@
     "kurzgewandte-daunenjacke-fur-winter",
     "pid:16853763522951"
    ],
-   "letzter_versuch": "2026-12-29T16:12:51Z",
+   "letzter_versuch": "2026-12-30T09:43:00Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-29T16:12:51Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-30T09:43:00Z",
+   "status": "reserviert",
    "termin_utc": "2027-01-05T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270105T1840": {
    "basis_utc": "2027-01-05T18:40:00Z",
@@ -6491,6 +6491,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T09:20:13Z",
+ "stand": "2026-12-30T09:43:00Z",
  "version": 1
 }
