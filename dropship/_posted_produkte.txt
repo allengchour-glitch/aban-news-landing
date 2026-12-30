@@ -1881,3 +1881,6 @@ slug:armelloses-kleid-mit-schnurung-und-hoher-taill
 slug:gps-haustier-tracker-fur-katzen-und-hunde
 pid:16820384334215
 slug:automatischer-futterautomat-fur-hunde-und-katz
+name:langesteppjackemitkapuze
+pid:16809259467143
+slug:lange-steppjacke-mit-kapuze

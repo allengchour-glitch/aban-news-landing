@@ -5459,6 +5459,25 @@
    "termin_utc": "2027-01-05T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270106T0705": {
+   "basis_utc": "2027-01-06T07:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "lange-steppjacke-mit-kapuze-620600",
+   "handles": [
+    "lange-steppjacke-mit-kapuze",
+    "lange-steppjacke-mit-kapuze-620600",
+    "pid:16809259467143"
+   ],
+   "letzter_versuch": "2026-12-30T08:13:40Z",
+   "mc_ids": [
+    493666568
+   ],
+   "reserviert_um": "2026-12-30T08:13:40Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-06T07:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -6455,6 +6474,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T06:44:37Z",
+ "stand": "2026-12-30T08:14:07Z",
  "version": 1
 }
