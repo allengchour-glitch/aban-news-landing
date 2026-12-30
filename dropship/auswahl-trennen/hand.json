@@ -41118,5 +41118,73 @@
   "namen": {
    "Grösse": "Länge"
   }
+ },
+ "15518619042177": {
+  "felder": [
+   "Farbe",
+   "Grösse"
+  ],
+  "zu": {
+   "Blau gemustert, weite Einheitsgrösse": [
+    "Blau-Beige",
+    "Einheitsgrösse"
+   ]
+  }
+ },
+ "15493705466241": {
+  "felder": [
+   "Farbe",
+   "Grösse"
+  ],
+  "zu": {
+   "Schwarz-Einheitsgrösse": [
+    "Schwarz",
+    "Einheitsgrösse (Taille bis 73 cm)"
+   ],
+   "Schwarz-Übergrösse": [
+    "Schwarz",
+    "Übergrösse (Taille ab 77 cm)"
+   ],
+   "Schwarz-S Einheitsgrösse": [
+    "Schwarz",
+    "S (Körpergrösse 130–150 cm)"
+   ],
+   "Leuchtendes Rot-Einheitsgrösse": [
+    "Rot",
+    "Einheitsgrösse (Taille bis 73 cm)"
+   ],
+   "Leuchtendes Rot-Übergrösse": [
+    "Rot",
+    "Übergrösse (Taille ab 77 cm)"
+   ],
+   "Leuchtendes Rot-S Einheitsgrösse": [
+    "Rot",
+    "S (Körpergrösse 130–150 cm)"
+   ]
+  }
+ },
+ "16606017454471": {
+  "felder": [
+   "Farbe",
+   "Menge"
+  ],
+  "zu": {
+   "Einheitsgrösse": [
+    "Schwarz",
+    "1 Stück"
+   ],
+   "Grün, Einheitsgrösse": [
+    "Grün",
+    "1 Stück"
+   ],
+   "Grün Einheitsgrösse · 2 Stück": [
+    "Grün",
+    "2 Stück"
+   ],
+   "Einheitsgrösse · 2 Stück": [
+    "Schwarz",
+    "2 Stück"
+   ]
+  }
  }
 }
