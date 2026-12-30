@@ -64,3 +64,81 @@ html:is([data-szene=nexus-wacht],[data-szene=prisma-rallye]) #menue .r-neu .figu
  #menue .r-neu .b-kopf{gap:10px}
  #menue .r-neu .teilung button{padding-inline:3px}
 }
+
+/* Platz für die Bedienung, auch wenn die Browserleisten eingeblendet sind. */
+html[data-szene] :is(#start,#ov).edition{padding-bottom:calc(44px + env(safe-area-inset-bottom));scroll-padding-block:16px 48px}
+html[data-szene] :is(#start,#ov).edition>p{line-height:1.42;text-wrap:balance;margin:6px auto 12px}
+html[data-szene] :is(#start,#ov).edition>summary,
+html[data-szene] :is(#start,#ov).edition>details>summary{cursor:pointer;padding:12px 6px;line-height:1.35;min-height:44px}
+html[data-szene] :is(#start,#ov).edition :is(#startBtn,#soloBtn,#bCoop,#bSolo){
+  min-height:50px;outline:1px solid #ffffff80;outline-offset:-4px;touch-action:manipulation}
+html[data-szene] :is(#start,#ov).edition>h1{color:var(--text)}
+html[data-szene=neon-dungeon] #trialBrief{font-size:15px;line-height:1.4;background:#33223d;border-color:#e8b47e77}
+html[data-szene=neon-jump] .launchButtons button{min-height:48px}
+html[data-szene=neon-jump] #lvlSel button{min-height:46px;white-space:normal}
+html[data-szene=neon-jump] .railIntro{color:#fff3df;background:#321e42;border-radius:14px}
+html[data-szene=neon-racer] #raceModes button{min-height:46px;padding-inline:10px}
+html[data-szene=neon-survivor] #start #nameInput{font-size:16px!important}
+html[data-szene=lebenspfad] #start .figuren{width:min(440px,100%);border:1px solid #3c604c44;border-radius:14px;background:#fffbf1}
+html[data-szene=lebenspfad] #start .figuren summary{color:#195342;font-weight:750}
+html[data-szene=neon-flug] #menu .hero-description{font-size:clamp(21px,5vw,31px);line-height:1.18}
+html[data-szene=neon-flug] #menu .hero-detail{font-size:16px;color:white;margin-block:6px}
+html[data-szene=neon-flug] #menu .hero-actions button{min-height:48px}
+html[data-szene=wortbruecke] .bridge{border:2px solid #ffecbd;box-shadow:0 5px 0 #24444426}
+html[data-szene=wortbruecke] .bridge .word{font-size:clamp(13px,3.6vw,20px);padding-inline:4px;overflow-wrap:anywhere}
+html[data-szene=wort-des-tages] #kb .key{min-height:44px;touch-action:manipulation;font-weight:800}
+html[data-szene=wort-des-tages] #kb .key:focus-visible{outline:2px solid #145548}
+html[data-szene=rift-rush] #tiles button[aria-pressed=true]{outline:2px solid #ffde63;outline-offset:-3px}
+html[data-szene=rift-rush] #players button{min-height:36px}
+html[data-szene=neon-zusammen] .entry-copy #entryDescription{font-size:16px;line-height:1.36}
+html[data-szene=menschheit] #eingang nav button{touch-action:manipulation;min-height:48px}
+html[data-szene=tempel-kampagne] #menue #start button{min-height:52px;line-height:1.18}
+html[data-szene] #menue .stapel button{overflow-wrap:anywhere;min-width:0;touch-action:manipulation}
+html[data-szene] #menue .stapel button:active{filter:brightness(.9)}
+@media(max-width:600px){
+ html[data-szene] :is(#start,#ov).edition::before{height:clamp(115px,22svh,216px)}
+ html[data-szene=neon-wildnis] #ov.edition::before{height:16svh}
+ html[data-szene] :is(#start,#ov).edition>:is(.tag,.kicker,.sub){display:none}
+ html[data-szene=lebenspfad] #start.edition::before{height:17svh}
+ html[data-szene=neon-survivor] #start.edition>h1{letter-spacing:-.04em}
+}
+html[data-szene=neon-jump] #start p a{color:#83f5fa;font-weight:750;text-underline-offset:3px}
+html[data-szene=lebenspfad] #start .figuren{order:6}
+html[data-szene=neon-flug] #menu .eyebrow{padding-left:32px}
+html[data-szene=neon-flug] .flugHilfe summary{cursor:pointer;color:#aaf6ea;padding:14px 0;font-size:16px}
+html[data-szene=neon-flug] .flugHilfe{border-block:1px solid #aaf6ea40;margin:16px 0}
+html[data-szene=neon-flug] #launchBtn{min-height:50px}
+html[data-szene=neon-flug] #briefing .brief-panel{background:linear-gradient(145deg,#162e40ed,#071724fa);border-color:#93ffe24d;border-radius:14px}
+html[data-szene=neon-flug] #chapterName{color:#fff2d8;text-shadow:0 1px 18px #ffb4573d}
+html[data-szene=neon-survivor] #hudPanel{border-radius:14px;background:linear-gradient(100deg,#0a182bea,#11152bdd);border:1px solid #9abbdc61}
+html[data-szene=neon-survivor] #reactorPanel .bar{box-shadow:0 0 9px #50e8ff38}
+html[data-szene=neon-survivor] #hpFill{background:linear-gradient(90deg,#f45677,#ffc485)}
+html[data-szene=neon-racer] #chargeBtn:not(:disabled){background:#fbda78;color:#222039;box-shadow:0 0 22px #ffd95e66}
+html[data-szene=neon-racer] #polarityBtn[data-pol="1"]{box-shadow:inset 0 -4px #fa57aeb0,0 2px 18px #ff50a63b}
+html[data-szene=neon-racer] #polarityBtn[data-pol="0"]{box-shadow:inset 0 -4px #4cf9e9ae,0 2px 18px #46eac83b}
+html[data-szene=neon-racer] #prismaHud{border-left:3px solid #83eee9;background:linear-gradient(104deg,#0c1e30ee,#121730cc)}
+html[data-szene=neon-park] #bAct{font-weight:800;background:linear-gradient(155deg,#ffe593,#ffab5c);color:#271e3b;box-shadow:inset 0 0 0 3px #fff4,0 4px 0 #82442c}
+html[data-szene=neon-wildnis] #stick,html[data-szene=neon-dungeon] #stick{box-shadow:inset 0 0 0 1px #fffc,0 2px 10px #00132540}
+html[data-szene=neon-wildnis] #hud .btn:active,html[data-szene=neon-dungeon] #hud .btn:active{filter:brightness(1.45)}
+html[data-szene=traumhaus] #start .tag{padding-left:46px}
+html[data-szene=neon-jump-kampagne] :is(.b-titel,.r-titel){--randlicht:#ffbff9}
+html[data-szene=prisma-rallye] :is(.b-titel,.r-titel){--randlicht:#91f7ff}
+html[data-szene=nexus-wacht] :is(.b-titel,.r-titel){--randlicht:#ffe291}
+html[data-szene] #menue :is(.b-titel,.r-titel) .gross{outline:2px solid #fff9;outline-offset:-7px;filter:drop-shadow(0 4px 9px color-mix(in srgb,var(--randlicht) 34%,transparent))}
+html[data-szene] #menue :is(.b-titel,.r-titel) .drittel .knopf{font-size:clamp(13px,3.6vw,16px);overflow-wrap:anywhere}
+html[data-szene] #menue :is(.b-titel,.r-titel) .drittel .knopf span{white-space:normal;text-overflow:clip;line-height:1.2}
+html[data-szene] #menue :is(.b-titel,.r-titel) .knopf:focus-visible{outline:3px solid white}
+@media(max-width:360px){html[data-szene] #menue :is(.b-titel,.r-titel) .drittel{gap:6px}}
+/* Die Namenswahl bleibt unter den Figuren, auch auf kurzen Bildschirmen. */
+@media(max-width:600px) and (orientation:portrait){
+ html[data-szene=neon-jump-kampagne] #menue .b-neu .figuren{position:relative;inset:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;margin:auto 0 12px}
+ html[data-szene=neon-jump-kampagne] #menue .b-neu .figur{position:relative;transform:none!important;min-width:0;min-height:46px;width:100%;margin:0;padding:4px 1px;font-size:clamp(14px,4vw,17px)}
+ html[data-szene=neon-jump-kampagne] #menue .b-neu .figur::before{left:0;right:0;height:14svh}
+ html[data-szene=neon-jump-kampagne] #menue .b-neu .neuform{padding:9px 12px 14px;gap:7px}
+ html[data-szene=neon-jump-kampagne] #menue .b-neu .neuform .gross{min-height:48px;padding:8px 14px;font-size:22px}
+ html[data-szene=neon-jump-kampagne] #menue .b-neu .neuform input{min-height:42px;font-size:17px;padding:8px}
+ html[data-szene=neon-jump-kampagne] #menue .b-neu .neuform label span{position:absolute;clip-path:inset(50%)}
+ html[data-szene=neon-jump-kampagne] #menue .b-neu .neuform .wesen{font-size:15px;margin:0}
+}
+html[data-szene=lebenspfad] #tutOv>div{overflow:auto;max-height:88dvh;touch-action:pan-y}
+html[data-szene=lebenspfad] #tutOv #tutSkip{color:#43594b!important;font-size:15px!important;min-height:44px}

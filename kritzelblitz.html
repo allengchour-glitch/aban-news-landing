@@ -11,8 +11,15 @@
 <link rel="canonical" href="https://abannews.com/kritzelblitz">
 <link rel="stylesheet" href="/assets/kritzelblitz/spiel.css?v=3">
 <script type="module" src="/js/kritzelblitz/spiel.mjs?v=3308392a22fa"></script>
-<script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
+<script defer src="/js/spielmenue.js?v=2d28e353fc88"></script>
 <script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<style>
+#start p{margin:15px auto 18px;text-align:center}
+#start img{background:#352b65;box-shadow:0 6px #110f30,0 13px 38px #8967ff42}
+#start .gold{background:linear-gradient(165deg,#fff390,#ffc340)}
+#start a:active,#start button:active{filter:brightness(.9)}
+#spiel #raten button{min-height:44px}
+</style>
 </head>
 <body>
 <main>
@@ -20,11 +27,11 @@
 <section id="start">
 <img src="/assets/kritzelblitz/cover.svg" alt="Ein fröhlicher Bleistift zeichnet eine Katze" width="720" height="400">
 <h1>Kritzel<span>blitz</span></h1>
-<p>Schafft ihr es mit nur drei Strichen?<br>Oder sogar mit unsichtbarer Tinte?</p>
+<p>Wer erkennt die Zeichnung zuerst?</p>
 <a id="public" class="gold" href="/spiele.html?suche=kritzelblitz">Öffentlich spielen</a>
 <a id="online" href="/spiele.html?einladen=kritzelblitz">Freunde einladen</a>
 <button id="solo">Solo raten</button>
-<small>6 Runden · Online zu zweit oder allein</small><small id="rekord"></small>
+<small>6 Runden · 45 Sekunden</small><small id="rekord"></small>
 </section>
 <section id="spiel" hidden>
 <div class="zeile"><b id="runde"></b><strong id="zeit"></strong><b id="stand"></b></div>

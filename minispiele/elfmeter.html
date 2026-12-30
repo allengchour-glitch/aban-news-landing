@@ -100,10 +100,10 @@
   }
   .again:active { transform: translateY(3px); box-shadow: 0 2px 0 #d9821e; }
 </style>
-<script src="/js/arcade.js?v=2813"></script>
+<script src="/js/arcade.js?v=3c36dd127e80"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
+<link rel="stylesheet" href="/css/spielbilder.css?v=a5c534492505">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
 <script defer src="/js/sternpass.js?v=7db5241467c0"></script>
 </head>
@@ -214,7 +214,7 @@
 
     if(phase==='aim'){
       tb.innerHTML = 'Runde '+round+' · '+sName+' schiesst';
-      hint.textContent = 'Schütze: Wähle deine Ecke! (Torwart nicht spicken 🙈)';
+      hint.textContent = 'Schütze wählt verdeckt eine Ecke.';
     } else if(phase==='keeper'){
       tb.innerHTML = 'Runde '+round+' · '+kName+' hält';
       hint.textContent = 'Torwart: In welche Ecke springst du?';

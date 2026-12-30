@@ -163,7 +163,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 #stimme.klein.an #fold{background:#9cf06e;color:#142306}
 @media(max-width:390px){#stimme button{padding:0 6px;font-size:12px}#tools button{font-size:13px}#stimme .row{flex-wrap:wrap}}
 </style>
-<script defer src="/js/spielmenue.js?v=2"></script>
+<script defer src="/js/spielmenue.js?v=2d28e353fc88"></script>
 </head>
 <body data-menue="eigen">
 <header>
@@ -182,12 +182,12 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
   <form id="goOnline">
    <label for="alias">Dein Spitzname</label>
    <input id="alias" required maxlength="14" autocomplete="nickname" placeholder="Spitzname">
-   <small>Dein Spitzname ist öffentlich. Wer online ist, kann ohne Code zu dir kommen. Nutze keinen echten Namen.</small>
+   <small>Öffentlich und ohne Code. Nutze einen Spitznamen.</small>
    <button class="primary">Online gehen</button>
   </form>
   <div id="directory" hidden>
    <div class="row"><span id="myName"></span><button id="offline">Offline gehen</button></div>
-   <div id="publicBox"><small>Dein Platz ist öffentlich, solange du hier online bist. Eine Person kann direkt beitreten. Dein Mikro bleibt aus.</small></div>
+   <div id="publicBox"><small>Eine Person kann beitreten. Mikro aus.</small></div>
    <details id="alerts"><summary>Handy-Benachrichtigungen</summary><p>Bei einer Einladung oder einer Zusage. Auf dem Sperrbildschirm erscheinen keine Namen oder Chattexte. Für die Zustellung speichern wir die Push-Adresse bis zu 30 Tage. Offline gehen beendet die Benachrichtigungen.</p><button id="notifyMe">Mitteilungen aktivieren</button><p id="pushHelp" role="status"></p></details>
   </div>
   <div class="row"><input id="who" type="search" placeholder="Spieler oder Spiel suchen" aria-label="Spieler oder Spiel suchen"><button id="update" aria-label="Liste aktualisieren">↻</button></div>
@@ -224,7 +224,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
 <script src="/js/arcade-presence.js?v=20"></script>
-<script src="/js/arcade.js?v=2812"></script>
+<script src="/js/arcade.js?v=3c36dd127e80"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=3"></script>

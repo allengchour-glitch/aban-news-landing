@@ -422,9 +422,9 @@
     spielerListe($("leute"),andere);
     fenster.profilListe?.();
     $("leer").textContent = O.gestoert ? "Die Liste lädt gerade nicht. Ich versuche es weiter."
-      : !O.leute ? "Ich schaue nach, wer da ist …"
+      : !O.leute ? "Lade Spieler …"
       : $("personen").value && !andere.length ? "Keine weiteren Treffer."
-      : !andere.length && !gruppenOnline.length && platz===null ? "Gerade ist niemand sonst da. Starte eine öffentliche Suche." : "";
+      : !andere.length && !gruppenOnline.length && platz===null ? "Noch niemand da." : "";
     const wartet = anmeldungLaeuft?.profil === p && !O.sichtbar;
     $("geh").hidden = O.sichtbar || wartet || !!gruppenOnline.length;
     $("sichtbarInfo").hidden = !O.sichtbar && !wartet;
