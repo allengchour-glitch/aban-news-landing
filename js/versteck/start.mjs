@@ -27,8 +27,8 @@ import {
   garten,
   punkte,
 } from "./runde.mjs?v=836dcc651bbb";
-import { grafik,anprobe } from "./bild.mjs?v=4cc6c1a38bd7";
-import { netz, zufall } from "./netz.mjs?v=dcf30c121fd2";
+import { grafik,anprobe } from "./bild.mjs?v=37a6c5ddf66d";
+import { netz, zufall } from "./netz.mjs?v=916f9efd790f";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
   ui = $("inhalt");
@@ -451,7 +451,7 @@ function stadtmenue(ort){
     aktionen.classList.add("stadtziele");
     const strand=knopf("Strand, Café & Sport",strandplan);
     strand.disabled=s.lauf?.nr<7;
-    const unten=reihe(...(host?[knopf("Party starten",()=>fest.neu(5))]:[]),knopf("Einladen",teilen));
+    const unten=reihe(...(host?[knopf("Party starten",()=>fest.neu(5))]:[]),...(s.geschlossen?[]:[knopf("Einladen",teilen)]));
     suche.oninput=()=>{
       const wort=normal(suche.value);
       for(const el of [plan,hinweis,aktionen,strand,unten])el.hidden=!!wort;
@@ -1358,7 +1358,33 @@ async function heim() {
   else if (modus === "solo") location.replace("/versteck");
   else location.assign("/spiele");
 }
+function klangwahl(){
+  return reihe(
+      knopf(ton ? "Effekte an" : "Effekte aus", (e) => {
+        look.ton = ton = !ton;
+        speichern(key, look);
+        studio.laut(ton && !document.hidden ? (spricht ? 0.23 : mikro || duo ? 0.60 : 1) : 0, sicht===3 ? blick : 0);
+        e.currentTarget.textContent = ton ? "Effekte an" : "Effekte aus";
+        if (ton) klang("gold");
+      }),
+      knopf(look.musik ? "Musik an" : "Musik aus", (e) => {
+        look.musik = !look.musik;
+        speichern(key, look);
+        musizieren();
+        e.currentTarget.textContent = look.musik ? "Musik an" : "Musik aus";
+      }),
+    );
+}
 function menü() {
+  if(modus==="gruppe"&&s.phase==="platz"&&!s.mix){
+    return fenster("Auf dem Stadtplatz",
+      text("Ziehe den Kreis unten links zum Laufen. Über den Stadtplan erreichst du die Spiele und den Strand."),
+      reihe(knopf("Chat",schreibenFenster),knopf("Mitglieder",freunde)),
+      reihe(knopf("Mein Look",anziehen),knopf("Tanzen",()=>{dialog.close();eingabe("tanz")})),
+      ...(!s.geschlossen?[knopf("Einladen",teilen)]:[]),
+      klangwahl(),
+      knopf("Zur Spieleseite",heim),knopf("Weiter",()=>dialog.close(),true));
+  }
   fenster(
     "Versteck dich",
     ...(modus==="titel"?[
@@ -1383,21 +1409,7 @@ function menü() {
       : []),
     ...(modus === "gruppe" ? [knopf("Link teilen", teilen)] : []),
     ...(modus !== "solo" ? [knopf("Mein Look", anziehen)] : []),
-    reihe(
-      knopf(ton ? "Effekte an" : "Effekte aus", (e) => {
-        look.ton = ton = !ton;
-        speichern(key, look);
-        studio.laut(ton && !document.hidden ? (spricht ? 0.23 : mikro || duo ? 0.60 : 1) : 0, sicht===3 ? blick : 0);
-        e.currentTarget.textContent = ton ? "Effekte an" : "Effekte aus";
-        if (ton) klang("gold");
-      }),
-      knopf(look.musik ? "Musik an" : "Musik aus", (e) => {
-        look.musik = !look.musik;
-        speichern(key, look);
-        musizieren();
-        e.currentTarget.textContent = look.musik ? "Musik an" : "Musik aus";
-      }),
-    ),
+    klangwahl(),
     ...(host && s.phase !== "platz" && modus !== "solo"
       ? [knopf("Runde beenden und zurück zum Platz", () => platz())]
       : []),
@@ -1930,9 +1942,8 @@ function hud() {
       if (duo && da.length > 1) liste.push(knopf("Minispiele",()=>parent.KoopRaum.auswahl(true)));
       if (host) liste.push(knopf(modus==="gruppe"?"Deine Gruppe":"Runde starten", () => auswahl(), true));
       else if (!s.haus) liste.push(knopf("Gruppe", freunde));
-      if (modus === "gruppe"&&!s.geschlossen) liste.push(knopf("Einladen", teilen));
-      liste.push(knopf("Chat", schreibenFenster));
-      add("tanz", "Tanz");
+      liste.push(knopf("Chat",schreibenFenster));
+      if(modus!=="gruppe")add("tanz","Tanz");
       if (host && s.haus) liste.push(knopf("Stadtplatz", () => platz()));
     } else if (!p.aus && !wartet) {
       if (sucht) {
@@ -1985,7 +1996,6 @@ function nameZeigen(p, x, y, entfernung) {
     $("namen").append(el);
   }
   if(!stadtweg.hidden&&!p.tanz){
-    if(p.id===id)return;
     x=Math.max(49,Math.min(innerWidth-49,x));
     const hoch=(p.titel?2:1)+(p.name.length>10?1:0)+(p.titel?.length>10?1:0);
     const h=12+18*hoch;
@@ -2002,7 +2012,7 @@ function nameZeigen(p, x, y, entfernung) {
   el.hidden = false;
   el.style.left = x + "px";
   el.style.top = y + "px";
-  const t = entfernung ? "🔥 " + entfernung : p.tanz ? "♫" : s.phase === "platz" ? (p.stern?"★ ":"")+p.name+(p.titel?"\n"+p.titel:"") : "🔥";
+  const t = !stadtweg.hidden&&p.id===id&&!p.tanz ? "Du" : entfernung ? "🔥 " + entfernung : p.tanz ? "♫" : s.phase === "platz" ? (p.stern?"★ ":"")+p.name+(p.titel?"\n"+p.titel:"") : "🔥";
   if (el.textContent !== t) el.textContent = t;
 }
 function läuft() {

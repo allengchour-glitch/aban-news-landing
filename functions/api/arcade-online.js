@@ -207,6 +207,7 @@ export async function onRequest({ request, env, waitUntil }) {
       ...(ich && data.freunde===true?{freunde:await freunde(ich).catch(()=>[])}:{}),
       players: (await anwesende(kv, lager)).map(p => ({
         id: p.id, name: p.name, bild: bildOk(p.bild), spiel: p.spiel || "", self: p.id === ich,
+        stadt: p.stadt || undefined,
         lobby: p.lobby || undefined, auto: p.auto || undefined, suche: p.suche?.bis > Date.now() ? p.suche : null,
       })),
     });
@@ -251,7 +252,7 @@ export async function onRequest({ request, env, waitUntil }) {
       return reply({beitrag:await platzSenden(kv,lager,person,ich,data.text.trim())});
     }
     async function gesuch(alt, suche) {
-      const person = {name:alt.name, bild:alt.bild, spiel:alt.spiel, seen:Date.now(), suche};
+      const person = {name:alt.name, bild:alt.bild, stadt:alt.stadt, spiel:alt.spiel, seen:Date.now(), suche};
       // KV erlaubt nur einen Schreibzugriff pro Schlüssel und Sekunde.
       const pause = 1100 - (Date.now() - (alt.kv || alt.seen));
       if (pause > 0) await new Promise(r => setTimeout(r, Math.min(1100,pause)));
@@ -267,14 +268,16 @@ export async function onRequest({ request, env, waitUntil }) {
         return reply({ok:true, suche});
       }
       const person = { name: name.trim(), bild: bildOk(bild), spiel: spiel || "", seen: Date.now() };
-      if (data.lobby === "aus" && !alt?.lobby) return reply({ok:true,id:ich});
+      // Die kurzlebige WebRTC-Adresse gehört nur zum aktuellen Besuch auf /spiele.
+      if (typeof data.stadt==="string" && /^[a-f0-9]{32}$/.test(data.stadt)) person.stadt=data.stadt;
+      if (data.lobby === "aus" && !alt?.lobby && alt?.stadt===person.stadt) return reply({ok:true,id:ich});
       // Die Zweierlobby gilt für die ganze Anwesenheit, unabhängig von zeitlich begrenzten Spielgesuchen.
       if (data.lobby === "frei" || data.lobby === "voll") person.lobby = data.lobby;
       else if (data.lobby !== "aus" && alt?.lobby && alt.seen > Date.now() - KV_FRIST*1000) person.lobby = alt.lobby;
       if (data.lobby === "frei" && data.auto === true) person.auto = true;
       if (alt?.suche?.bis > Date.now() && !(data.lobby && alt.suche.spiel === "offen")) person.suche = alt.suche;
       let stand = alt?.name === person.name && alt.bild === person.bild ? alt.kv : 0;
-      if (alt?.lobby !== person.lobby || alt?.auto !== person.auto || (person.lobby === "frei" && alt?.spiel !== person.spiel)) {
+      if ((person.stadt && alt?.stadt!==person.stadt) || alt?.lobby !== person.lobby || alt?.auto !== person.auto || (person.lobby === "frei" && alt?.spiel !== person.spiel)) {
         await warteAufSchreibfenster(alt?.kv || alt?.seen);
         stand = 0;
       }
