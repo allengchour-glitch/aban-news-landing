@@ -1,3 +1,7 @@
+import {dauerwelt} from '../v19/dauerwelt.js?v=30793f614c29'
+import {gemeinschaft} from '../v19/gilde.js?v=e34dada5dda2'
+import {stimmenraum} from '../v19/stimmenraum.js?v=6a46d960e56f'
+
 // Privater PeerJS-Raum je Spielstand. Der Vermittler kennt nur die erste
 // Hälfte der Einladung. Der zweite Teil wird im Datenkanal geprüft.
 const gueltig=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
@@ -31,7 +35,7 @@ export function freunde(kompass){
  let stadt,spiel,boot,start,peer,wieder,versuch=0,offen=false,server=0,geplant,letzte=0,version=0
  let empfangen=0,rechte=false,host,kanal,weg=false,naechster=0,zaehler,ladeprozent=null,team=false
  const bereit=()=>!!kanal?.open&&empfangen>0
- const status=()=>offline||!navigator.onLine?'Offline':(gast?bereit():offen)?'Verbunden':gast&&host?'Stadt wird geladen …':'Verbinde …'
+ const status=()=>offline||!navigator.onLine?'Offline':(gast?bereit():offen)?'Verbunden':dauer.fern?'Dauerwelt':gast&&host?'Stadt wird geladen …':'Verbinde …'
  // Ein wechselnder Sitz ist kein Eigentumsnachweis. Der private Wert
  // bleibt bei diesem Gast und der Spielleitung, im Spielstand steht nur sein Hash.
  let sitz=0,folge=0,vergabe=0,anfrage,heimId,hof
@@ -63,6 +67,29 @@ export function freunde(kompass){
  feld.oncancel=e=>{if(gast&&!spiel)e.preventDefault()}
  feld.id='mwRaum';feld.setAttribute('aria-label','Freunde')
  feld.addEventListener('keydown',e=>e.stopPropagation())
+ function oeffne(daten,id){
+  if(id)heimId=id
+  if(spiel)spiel.load(daten)
+  else{
+   boot=daten
+   if(start){const neu=start;start=null;feld.close();neu()}
+  }
+ }
+ const live=()=>!!kanal?.open
+ const ton=stimmenraum({gast,liste,kanal:()=>kanal,peer:()=>peer,sitz:()=>gast?sitz:0,name:rufname,
+  bereit:()=>gast?bereit():!!liste.size,sende,neu,el,update:()=>bund.aktuell()})
+ const dauer=dauerwelt({gast,raum:()=>raum,hof,neu,spiel:()=>spiel,offline:()=>offline,live,oeffne,update:()=>bund.aktuell()})
+ const bund=gemeinschaft({feld,el,gast,spiel:()=>spiel,recht:()=>!gast||bereit()&&rechte,ton,dauer,live:bereit,
+  async schritt(m){
+   if(!gast){
+    const r=spiel.gildenschritt(m,0,null,rufname())
+    if(!r.error&&['entlassen','gruenden'].includes(m.was))dauer.sichern('gilde')
+    return r
+   }
+   if(dauer.fern&&m.was==='dienst')return dauer.dienst(m.runde)
+   if(m.was==='beitreten')m.marke=await dauer.abzeichen()
+   return mithelfen(m)
+  }})
  const link=()=>location.origin+'/menschheit#raum='+raum
  function raumFuer(id,alt){
   if(gast)return
@@ -77,7 +104,7 @@ export function freunde(kompass){
   stadt=id
   const token=raumFuer(id)
   if(raum===token)return
-  trennen();raum=token;verbinde()
+  trennen();raum=token;bund.wechsel();dauer.wechsel();verbinde()
  }
  function aktualisiere(){
   orte?.abgleich()
@@ -93,6 +120,7 @@ export function freunde(kompass){
   feld.querySelector('header small').textContent='Stadt wird geladen · '+ladeprozent+' %'
  }
  function menue(){
+  const ab=feld.open?feld.scrollTop:0
   const zu=el('button','×',()=>feld.close())
   zu.setAttribute('aria-label','Schließen')
   const kopf=el('header'),titel=el('div')
@@ -116,7 +144,7 @@ export function freunde(kompass){
     fortschritt.setAttribute('aria-label','Spielstand empfangen')
     feld.append(fortschritt)
    }else{
-    feld.append(el('p',navigator.onLine?'Der Gastgeber muss die Stadt geöffnet haben. Wir verbinden dich automatisch.':'Sobald du wieder Internet hast, verbinden wir dich automatisch.'))
+    feld.append(el('p',navigator.onLine?dauer.eingeladen?(dauer.fern?'Du besuchst die Dauerwelt. Wir verbinden dich wieder, sobald die Spielleitung zurückkehrt.':'Du kannst die Dauerwelt auch ohne die Spielleitung besuchen.'):'Der Gastgeber muss die Stadt geöffnet haben. Wir verbinden dich automatisch.':'Sobald du wieder Internet hast, verbinden wir dich automatisch.'))
     if(navigator.onLine){
      const knopf=el('button','Jetzt verbinden',()=>{trennen();verbinde()})
      const sekunden=()=>{
@@ -165,6 +193,7 @@ export function freunde(kompass){
     feld.append(row)
    }
   }
+  if(!offline)bund.zeichne()
   if(spiel?.zusammen&&(!gast||bereit()))feld.append(el('button','Gemeinsam spielen',()=>{feld.close();spiel.zusammen()}))
   if(gast){
    const ende=el('button','Besuch beenden',()=>location.assign('/menschheit'))
@@ -172,6 +201,7 @@ export function freunde(kompass){
   }
   if(!feld.isConnected)document.body.append(feld)
   if(!feld.open)feld.showModal()
+  feld.scrollTop=ab
   zeigeFortschritt()
  }
  // Der Rundgang erstellt sein Menü jedes Mal neu und fokussiert es beim Öffnen.
@@ -229,7 +259,7 @@ export function freunde(kompass){
    if(!verbindungen.delete(c))return
    const p=liste.get(c)
    clearTimeout(p?.timer);liste.delete(c)
-   if(p)orte?.abmelden(p.nr)
+   if(p){orte?.abmelden(p.nr);ton.entfernt(p)}
    if(gast){
     if(!begruesst)server=1-server
     getrennt();erneut()
@@ -284,6 +314,7 @@ export function freunde(kompass){
    if(!gast){
     const p=liste.get(c)
     if(!p||stadt!==spiel.id())return
+    if(d.t==='stimme'){ton.meldung(p,d);return}
     if(d.t==='ort'){
      const vorher=p.name
      orte?.gastort(p,d.ort,d.figur)
@@ -313,8 +344,12 @@ export function freunde(kompass){
       return antworte({error:'Dein Pferd ist noch nicht zu sehen. Setze den Ritt im Stall fort.'})
      if(d.m.art==='dienst'&&d.v!==version)return antworte({error:'Die Stadt hat sich verändert. Prüfe die Schicht erneut.'})
      let r
-     try{r=spiel.helfen?.(d.m,p.nr,p.heim,Date.now()-p.gesehen<5000?p.ort:null)}catch{}
+     try{r=d.m.art==='gilde'?spiel.gildenschritt(d.m,p.nr,p.heim,p.name):spiel.helfen?.(d.m,p.nr,p.heim,Date.now()-p.gesehen<5000?p.ort:null)}catch{}
      if(!r||r.error)return antworte({error:r?.error||'Der Auftrag ist gerade nicht möglich.'})
+     if(d.m.art==='gilde'){
+      bund.aktuell()
+      if(['beitreten','austreten'].includes(d.m.was))dauer.sichern('gilde')
+     }
      antworte(r,version+1);publish();return
     }
     if(d.t==='act'&&p.darf&&Date.now()-ab>150&&JSON.stringify(d.a||{}).length<=4096){
@@ -329,7 +364,8 @@ export function freunde(kompass){
     return
    }
    if(kanal!==c)return
-   if(d.t==='hof'&&gueltig(d.id)){heimId=d.id;spiel?.update();return}
+   if(d.t==='stimmen'){ton.besetzung(d.alle);return}
+   if(d.t==='hof'&&gueltig(d.id)){heimId=d.id;spiel?.update();bund.aktuell();return}
    if(d.t==='treffpunkt'&&team){orte?.nachricht(d);return}
    if(d.t==='orte'){
     const neu=orte?.empfang(d.alle)
@@ -363,11 +399,10 @@ export function freunde(kompass){
    try{
     const daten=JSON.parse(text);text=''
     if(!moeglich.includes(daten.mode)||!daten.world?.cities?.length)throw Error()
-    if(spiel)spiel.load(daten)
-    else{
-     boot=daten
-     if(start){const neu=start;start=null;feld.close();neu()}
-    }
+    const alt=feld.open&&JSON.stringify(spiel?.state()?.world?.gilde)
+    oeffne(daten)
+    dauer.verbunden()
+    if(feld.open&&alt!==JSON.stringify(daten.world.gilde))bund.aktuell()
     const erster=!empfangen
     empfangen=nr
     if(erster){
@@ -381,11 +416,13 @@ export function freunde(kompass){
  }
  function getrennt(){
   const warDa=empfangen>0
+  ton.ende()
   kanal=null;host=null;rechte=false;team=false;empfangen=0;ladeprozent=null
   erledigt({error:'Verbindung getrennt.'})
   if(gast&&spiel&&warDa){
    spiel.update()
-   spiel.note?.('Verbindung unterbrochen. Wir versuchen es weiter.')
+   if(dauer.eingeladen)dauer.getrennt()
+   spiel.note?.(dauer.fern?'Die Dauerwelt läuft weiter. Wir verbinden dich automatisch.':'Verbindung unterbrochen. Wir versuchen es weiter.')
   }
  }
  function trennen(){
@@ -421,6 +458,7 @@ export function freunde(kompass){
     else versuch=0
     aktualisiere()
    })
+   p.on('call',ruf=>peer===p?ton.anruf(ruf):ruf.close())
    p.on('connection',c=>{
     if(peer!==p||gast||verbindungen.size>=MAX+2)c.close()
     else empfang(c)
@@ -447,6 +485,8 @@ export function freunde(kompass){
  addEventListener('pagehide',()=>{weg=true;trennen()})
  document.addEventListener('visibilitychange',wach)
  return {
+  dauerSichern:()=>dauer.sichern('speichern'),
+  dauerhaft:id=>!gast&&!offline&&dauer.dauerhaft(raumFuer(id)),
   gast,get boot(){return boot},get offline(){return offline},raumFuer,wechsel,publish,freunde:menue,
   offlineSpielen(){if(gast)return;offline=!offline;merke('menschheit.offline',offline?'1':'0');if(offline)trennen();else verbinde();aktualisiere()},
   get gastfigur(){try{return gast&&JSON.parse(lese(figurKey))}catch{return null}},
@@ -459,11 +499,11 @@ export function freunde(kompass){
    get editable(){return bereit()&&rechte},
    send(a){return this.editable&&sende(kanal,{t:'act',a,v:empfangen})}
   }:null,
-  besuch(fn){start=fn;menue();verbinde()},
+  besuch(fn){start=fn;menue();verbinde();if(dauer.eingeladen)setTimeout(()=>{if(!spiel&&!boot)dauer.besuchen()},4500)},
   verbinden(g,id){
    spiel=g
    if(!gast)wechsel(id)
-   else{if(boot&&boot.world!==g.state().world)g.load(boot);boot=null;sende(kanal,{t:'refresh'})}
+   else{if(boot&&boot.world!==g.state().world)g.load(boot);boot=null;dauer.takt();sende(kanal,{t:'refresh'})}
    aktualisiere()
   }
  }
