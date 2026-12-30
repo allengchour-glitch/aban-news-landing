@@ -2608,16 +2608,18 @@
   "pin-20270105T1610": {
    "basis_utc": "2027-01-05T16:10:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (kurzgewandte-daunenjacke-fur-winter-605500): Text 20.90 ≠ live 24.90–24.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "kurzgewandte-daunenjacke-fur-winter",
-    "pid:16853763522951"
+    "hoodie-mit-geometrischem-muster",
+    "pid:15524474093953"
    ],
    "letzter_versuch": "2026-12-30T09:43:00Z",
-   "mc_ids": [],
+   "mc_ids": [
+    493779774
+   ],
    "reserviert_um": "2026-12-30T09:43:00Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-05T16:10:00Z",
    "versuche": 1
   },
@@ -6491,6 +6493,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T09:43:00Z",
+ "stand": "2026-12-30T09:44:08Z",
  "version": 1
 }
