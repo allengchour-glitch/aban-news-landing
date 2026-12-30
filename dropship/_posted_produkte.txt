@@ -1895,3 +1895,5 @@ slug:langarmshirt-mit-v-ausschnitt-und-knopfleiste
 slug:cjreel-cjly182277701az
 pid:16800009814407
 slug:halsknoten-kleid-mit-offenem-rucken-slim-fit
+pid:16859221852551
+slug:leder-notizbuch-mit-gummiverschluss-und-stifth

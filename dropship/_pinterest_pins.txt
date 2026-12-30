@@ -202,3 +202,4 @@
 2026-12-29T18:43:24.170Z	damen-armbanduhr-mit-stahlband-und-quarzwerk-796224	Schmuck & Accessoires	metricool:492661116	damen-uhren	bild=roh
 2026-12-29T21:04:33.545Z	automatischer-futterautomat-fur-hunde-und-katz-612100	Geschenkideen Schweiz	metricool:492910543	haustier-gadgets	bild=roh
 2026-12-30T09:44:02.195Z	hoodie-mit-geometrischem-muster-633500	Sommerkleider & Damenmode 2026	metricool:493779774	streetwear-grafik	bild=roh
+2026-12-30T14:06:15.115Z	leder-notizbuch-mit-gummiverschluss-und-stifth-585024	Leder & Accessoires	metricool:494188515	kalender-planer	bild=roh

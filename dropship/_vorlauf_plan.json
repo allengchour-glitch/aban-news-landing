@@ -2659,6 +2659,24 @@
    "termin_utc": "2027-01-05T20:50:00Z",
    "versuche": 1
   },
+  "pin-20270106T1340": {
+   "basis_utc": "2027-01-06T13:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "leder-notizbuch-mit-gummiverschluss-und-stifth",
+    "pid:16859221852551"
+   ],
+   "letzter_versuch": "2026-12-30T14:05:39Z",
+   "mc_ids": [
+    494188515
+   ],
+   "reserviert_um": "2026-12-30T14:05:39Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-06T13:40:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -6532,6 +6550,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T12:56:29Z",
+ "stand": "2026-12-30T14:06:22Z",
  "version": 1
 }

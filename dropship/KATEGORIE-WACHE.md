@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-30T12:18Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-30T14:07Z
 
-Aktive gescannt: 13 · ohne Kategorie: 13 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
+Aktive gescannt: 14 · ohne Kategorie: 14 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,5 +12,6 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- langer-gesteppter-wintermantel-mit-kapuze-604300 · Damenmode → Apparel & Accessories > Clothing
+- dunne-armbanduhr-mit-pu-armband-610400 · Uhren → Apparel & Accessories > Jewelry > Watches
+- lederschmuckdose-mit-gesteppter-kante-610500 · Aufbewahrung & Organizer → Apparel & Accessories > Jewelry
 

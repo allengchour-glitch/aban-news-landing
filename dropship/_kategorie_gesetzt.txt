@@ -68795,3 +68795,5 @@ herren-sneaker-mit-mesh-und-dickem-profil-519872	aa-8	Herrenschuhe	2026-12-30T09
 langarmliger-strickpullover-mit-streifen-624100	aa-1	Damenmode	2026-12-30T10:24Z
 herren-sneaker-mit-perforation-und-gummisohle-635840	aa-8	Herrenschuhe	2026-12-30T10:24Z
 langer-gesteppter-wintermantel-mit-kapuze-604300	aa-1	Damenmode	2026-12-30T12:18Z
+dunne-armbanduhr-mit-pu-armband-610400	aa-6-11	Uhren	2026-12-30T14:07Z
+lederschmuckdose-mit-gesteppter-kante-610500	aa-6	Aufbewahrung & Organizer	2026-12-30T14:07Z
