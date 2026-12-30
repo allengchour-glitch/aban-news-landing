@@ -10,9 +10,21 @@ function pruefe(wert, text) {
   if (!wert) { fehler++; console.error('FEHLER: ' + text); }
 }
 
+function bedienung() {
+  const aktiv = new Map();
+  return {
+    addEventListener(typ, fn) { aktiv.set(typ, fn); },
+    removeEventListener(typ, fn) { if (aktiv.get(typ) === fn) aktiv.delete(typ); },
+    druecken(typ, daten = {}) { aktiv.get(typ)?.({ currentTarget: this, ...daten }); },
+    matches(s) { return s === ':active' && !!this.aktiv; },
+    abgemeldet() { return aktiv.size === 0; },
+  };
+}
+
 function kasten(slug = 'demo', mitKnopf = true) {
   let href = 'https://example.invalid/alter-checkout';
   const knopf = {
+    ...bedienung(),
     target: '_blank', rel: 'noopener',
     textContent: 'Alter Titel — CHF 19',
     getAttribute(name) { return name === 'href' ? href : this[name] ?? null; },
@@ -36,13 +48,14 @@ function kasten(slug = 'demo', mitKnopf = true) {
   };
 }
 
-async function lauf(liste, { kaesten = [kasten()], ok = true, netzfehler = false, jsonfehler = false, ersatz } = {}) {
+async function lauf(liste, { kaesten = [kasten()], ok = true, netzfehler = false, jsonfehler = false, ersatz, fokus, vorAntwort } = {}) {
   const aufrufe = [];
   vm.runInNewContext(quelle, {
     URL, window: { ABAN_SHOP: ersatz },
-    document: { querySelectorAll: () => kaesten },
+    document: { querySelectorAll: () => kaesten, activeElement: fokus },
     fetch: async (url, optionen) => {
       aufrufe.push({ url, optionen });
+      vorAntwort?.();
       if (netzfehler) throw new Error('Nur synthetischer Netzfehler');
       return { ok, json: async () => {
         if (jsonfehler) throw new Error('Nur synthetischer JSON-Fehler');
@@ -221,6 +234,7 @@ function seite(name) {
 }
 function rechnerLink(slug, titel) {
   return {
+    ...bedienung(),
     href: '/shop.html#kit-' + slug, textContent: titel + ' im Shop ansehen',
     getAttribute(key) { return key === 'data-rechner-kauf' ? titel : this[key] ?? null; },
   };
@@ -248,7 +262,7 @@ async function karten(liste, ok, ersatz = [beispiel]) {
   const grid = { contains: () => false };
   vm.runInNewContext(shopQuelle, {
     window: { ABAN_SHOP: ersatz }, location: { hash: '' },
-    document: { getElementById: id => id === 'shop' ? grid : null },
+    document: { ...bedienung(), getElementById: id => id === 'shop' ? grid : null },
     fetch: async () => ({ ok, json: async () => liste }),
   });
   await weiter();
@@ -307,7 +321,7 @@ async function enKarten(ersatz, frisch, fehler, positionen) {
   const grid = { contains: el => el === karte, set innerHTML(text) { staende.push(text); } };
   vm.runInNewContext(englisch, {
     window: { ABAN_SHOP_EN: ersatz, innerHeight: 800 }, location: { hash: positionen ? '#kit-en-demo' : '' },
-    document: { getElementById: id => id === 'shop' ? grid :
+    document: { ...bedienung(), getElementById: id => id === 'shop' ? grid :
       id === 'kit-en-demo' && staende.at(-1)?.includes('id="kit-en-demo"') ? karte : null },
     fetch: async (url, optionen) => {
       aufrufe.push([url, optionen.cache]);
@@ -330,6 +344,38 @@ const kaufziele = html => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m =>
 const zwei = { ...beispiel, slug: 'zwei', buy: 'https://buy.stripe.com/Zwei' };
 const drei = { ...beispiel, slug: 'drei', buy: 'https://buy.stripe.com/Drei' };
 const bestand = [beispiel, zwei, drei];
+// Der Katalog kommt zwischen Drücken und Loslassen oder vor der Eingabetaste.
+for (const typ of ['pointerdown', 'mousedown', 'touchstart', 'Fokus', 'Schon gedrückt']) {
+  for (const rechner of [true, false]) {
+    const k = rechner ? rechnerLink('demo', 'Demo') : kasten();
+    const link = rechner ? k : k.knopf;
+    link.href = '/shop.html#kit-demo';
+    link.textContent = 'Demo im Shop ansehen';
+    delete link.target;
+    delete link.rel;
+    const anderer = rechnerLink('zwei', 'Zwei');
+    const fall = (rechner ? 'Rechner ' : 'Ratgeber ') + typ;
+    link.aktiv = typ === 'Schon gedrückt';
+    const { aufrufe } = await lauf(bestand, {
+      kaesten: [k, anderer], ersatz: bestand, fokus: typ === 'Fokus' ? link : null,
+      vorAntwort: () => link.druecken(typ),
+    });
+    pruefe(link.getAttribute('href') === '/shop.html#kit-demo' && !link.target && !link.rel &&
+      link.textContent === 'Demo im Shop ansehen', fall + ': gewählte Shopkarte und Beschriftung behalten');
+    pruefe(anderer.href === zwei.buy && aufrufe.length === 1, fall + ': nur diesen Link schützen');
+    pruefe(link.abgemeldet() && anderer.abgemeldet(), fall + ': Beobachtung nach Abgleich beendet');
+  }
+}
+{
+  const k = kasten();
+  k.knopf.href = beispiel.buy;
+  await lauf([bestaetigt], { kaesten: [k], fokus: k.knopf, vorAntwort: () => k.knopf.druecken('pointerdown') });
+  pruefe(k.knopf.getAttribute('href') === '/shop.html#kit-demo' && !k.knopf.target,
+    'Ein zurückgezogener Checkout bleibt auch während der Bedienung gesperrt');
+  const a = rechnerLink('demo', 'Demo');
+  await lauf(bestand, { kaesten: [a], ersatz: bestand, netzfehler: true });
+  pruefe(a.abgemeldet() && a.href === '/shop.html#kit-demo', 'Nach Netzfehler bleibt die Karte ohne Beobachtung');
+}
 for (const [fall, zeilen] of [
   ['Tausch', [{ ...beispiel, buy: zwei.buy }, { ...zwei, buy: beispiel.buy }]],
   ['Doppeltes Ziel', [beispiel, { ...zwei, buy: beispiel.buy }]],
@@ -444,7 +490,7 @@ for (const [name, code, variable, produkte] of [
     let aufrufe = 0;
     const ctx = vm.createContext({
       window: {}, location: { hash: '' },
-      document: { getElementById: id => id === 'shop' ? grid : null },
+      document: { ...bedienung(), getElementById: id => id === 'shop' ? grid : null },
       fetch: () => { aufrufe++; return new Promise(() => {}); },
     });
     vm.runInContext(katalog[1], ctx);
@@ -455,12 +501,60 @@ for (const [name, code, variable, produkte] of [
       name + ' zeigt alle Kaufziele bei hängendem Abruf');
   }
 
+  pruefe(html.includes('hidden id="shop-hinweis" tabindex="-1"'), name + ' Hinweis beim Wechsel fokussierbar');
+  // Bei Touch kann der Browser den Klick erst nach dem Austausch der Karten zuordnen.
+  for (const art of ['pointerdown', 'touchstart']) {
+    const [a, b] = produkte;
+    const neu = { ...a, buy: 'https://buy.stripe.com/Neu42' };
+    for (const [fall, start, ende, sperren] of [
+      ['gleiche Auswahl', a, a, false],
+      ['anderes Produkt', a, b, true],
+      ['neuer Preis', a, { ...a, price: 'CHF 17' }, true],
+      ['anderer Link', a, neu, true],
+      ['vorher kein Link', null, b, true],
+      ['ausserhalb gelandet', a, null, true],
+    ]) {
+      const knopf = { before: el => { el.vorKnopf = true; } };
+      const karte = { id: 'kit-' + a.slug, querySelector: () => knopf };
+      const hinweis = { hidden: true, focus() { this.fokussiert = true; } };
+      function ziel(p, aussen) {
+        const el = {
+          textContent: p?.price, getAttribute: () => p?.buy,
+          closest: s => s === '.card' ? (aussen ? null : { id: 'kit-' + (p || a).slug }) :
+            (p || aussen ? el : null),
+        };
+        return el;
+      }
+      const vorher = ziel(start, false), nachher = ziel(ende, !ende);
+      const grid = { contains: x => x === vorher || x === karte || (x === nachher && !!ende) };
+      const doc = {
+        ...bedienung(),
+        getElementById: id => id === 'shop' ? grid : id === 'shop-hinweis' ? hinweis : karte,
+      };
+      vm.runInNewContext(code, {
+        window: { [variable]: produkte, PointerEvent: art === 'pointerdown' }, document: doc,
+        location: { hash: '' }, fetch: async () => ({ ok: true, json: async () => [b, ende?.slug === a.slug ? ende : a] }),
+      });
+      doc.druecken(art, { target: vorher });
+      await weiter();
+      let blockiert = 0;
+      const klick = { target: nachher, detail: 1, preventDefault() { blockiert++; } };
+      doc.druecken('click', klick);
+      pruefe(blockiert === Number(sperren) && (!sperren || (!hinweis.hidden && hinweis.fokussiert && hinweis.vorKnopf)),
+        name + ' ' + art + ' bei Katalogwechsel: ' + fall);
+      doc.druecken(art, { target: nachher });
+      doc.druecken('click', klick);
+      pruefe(blockiert === Number(sperren) && (!ende || hinweis.hidden), name + ' erneute Auswahl möglich: ' + fall);
+    }
+  }
+
   // Gleicher Link bleibt fokussiert. Ein Ersatzziel muss bewusst gewählt werden.
   const produkt = produkte[0], id = 'kit-' + produkt.slug;
   for (const [fall, buy, vorher, nachher, erwartet, spruenge] of [
     ['gleicher Link verschoben', produkt.buy, 100, 920, 'Link', 1],
     ['gleicher Link im Bild', produkt.buy, 100, 420, 'Link', 0],
     ['gleicher Link ausserhalb', produkt.buy, -200, 980, 'Link', 0],
+    ['neuer Preis', produkt.buy, 100, 420, 'Karte', 0],
     ['neues Ziel', 'https://buy.stripe.com/Neu42', 100, 920, 'Karte', 1],
     ['zurückgezogen', '', 100, 920, 'Karte', 1],
     ['weiterhin im Bild', '', 100, 200, 'Karte', 0],
@@ -470,11 +564,12 @@ for (const [name, code, variable, produkte] of [
     let renders = 0, bewegung = 0;
     const fokus = [];
     const alt = {
-      tagName: 'A', getAttribute: () => produkt.buy, closest: () => ({ id }),
+      tagName: 'A', textContent: produkt.price, getAttribute: () => produkt.buy, closest: () => ({ id }),
       getBoundingClientRect: () => ({ top: vorher, bottom: vorher + 40, height: 40 }),
     };
+    const preis = fall === 'neuer Preis' ? 'CHF 13' : produkt.price;
     const knopf = {
-      textContent: buy ? 'Demo-Kauf' : 'Demo-Pause', getAttribute: () => buy,
+      textContent: buy ? preis : 'Demo-Pause', getAttribute: () => buy,
       getBoundingClientRect: () => ({ top: nachher, bottom: nachher + 40, height: 40 }),
       focus: opts => { fokus.push(opts.preventScroll && 'Link'); },
       scrollIntoView: () => { bewegung++; },
@@ -486,11 +581,11 @@ for (const [name, code, variable, produkte] of [
       focus: opts => { fokus.push(opts.preventScroll && 'Karte'); },
     };
     const grid = { contains: a => renders === 1 ? a === alt : a === karte, set innerHTML(_) { renders++; } };
-    const frisch = buy === null ? [produkte[1]] : [produkte[1], { ...produkt, buy }];
+    const frisch = buy === null ? [produkte[1]] : [produkte[1], { ...produkt, buy, price: preis }];
     vm.runInNewContext(code, {
       window: { [variable]: produkte, innerHeight: 568 }, location: { hash: '' },
       document: {
-        activeElement: alt,
+        ...bedienung(), activeElement: alt,
         getElementById: key => key === 'shop' ? grid : key === id && buy !== null ? karte : null,
       },
       fetch: async () => ({ ok: true, json: async () => frisch }),

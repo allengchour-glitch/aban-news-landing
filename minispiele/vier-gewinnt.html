@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="vier-gewinnt" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -97,9 +97,13 @@
   }
   @keyframes cfall { to { transform: translateY(112vh) rotate(720deg); } }
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 </head>
 <body>
   <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -113,7 +117,7 @@
     <div class="score"><span class="dot gelb"></span><span id="scoreY">0</span></div>
   </div>
   <canvas id="board"></canvas>
-  <div class="hint">Tippt oben auf eine Spalte, um euren Stein fallen zu lassen. Wer zuerst 4 in einer Reihe hat, gewinnt!</div>
+  <div class="hint">Spalte antippen. Vier in einer Reihe gewinnen.</div>
 
   <div class="overlay" id="overlay">
     <div class="card">
@@ -124,7 +128,7 @@
   </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
-<script src="/js/minispiele-mix/duo.js?v=2"></script>
+<script src="/js/minispiele-mix/duo.js?v=939d4d2dcea8"></script>
 <script>
 (function(){
 
@@ -182,6 +186,10 @@ const COLS = 7, ROWS = 6;
   function draw(){
     if(!grid || !cell) return;
     ctx.clearRect(0,0,W,H);
+    const lack=ctx.createLinearGradient(0,0,W,H);
+    lack.addColorStop(0,"#467fe1");lack.addColorStop(.47,"#1c4fa4");
+    lack.addColorStop(.5,"#265dbc");lack.addColorStop(1,"#102d6c");
+    ctx.fillStyle=lack;ctx.fillRect(0,0,W,H);
     // holes + pieces
     for(let r=0;r<ROWS;r++){
       for(let c=0;c<COLS;c++){
@@ -191,8 +199,8 @@ const COLS = 7, ROWS = 6;
         const v = grid[r][c];
         if(v === 0){
           const hg = ctx.createRadialGradient(cx, cy - rad*0.4, rad*0.2, cx, cy, rad);
-          hg.addColorStop(0, '#d2ebff');
-          hg.addColorStop(1, '#eaf7ff');
+          hg.addColorStop(0, '#a8cbeb');
+          hg.addColorStop(.84, '#edf8ff');hg.addColorStop(1, '#739ad0');
           ctx.fillStyle = hg;
           ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2); ctx.fill();
           ctx.lineWidth = 1.5;
@@ -202,6 +210,14 @@ const COLS = 7, ROWS = 6;
           drawPiece(cx, cy, rad, v, isWinCell(r,c));
         }
       }
+    }
+    if(winCells.length>=4){
+      // Die Gewinnreihe bleibt auch ohne Farberkennung klar.
+      const reihe=winCells.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+      ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();
+      for(const [r,c] of reihe)ctx.lineTo((c+.5)*cell,(r+.5)*cell);
+      ctx.lineWidth=cell*.18;ctx.strokeStyle="#402152aa";ctx.stroke();
+      ctx.lineWidth=cell*.09;ctx.strokeStyle="#fffbc7";ctx.stroke();ctx.restore();
     }
     // falling animation piece
     if(anim){
@@ -263,15 +279,18 @@ const COLS = 7, ROWS = 6;
     const player = current;
     // animate
     const targetY = r*cell + cell/2;
-    anim = { x: c*cell + cell/2, y: cell/2, player, targetY, vy: 4 };
+    anim = { x: c*cell + cell/2, y: cell/2, player, targetY, vy: 4, last: performance.now(), sprung:false };
     animate(c, r, player);
   }
 
   function animate(c, r, player){
     if(!anim) return;
-    anim.vy += 1.4; // gravity
-    anim.y += anim.vy;
-    if(anim.y >= anim.targetY){
+    const jetzt=performance.now(),dt=Math.min(3,Math.max(0,(jetzt-anim.last)*.06));
+    anim.last=jetzt;
+    anim.y+=anim.vy*dt+.7*dt*dt;anim.vy+=1.4*dt;
+    if(anim.y>=anim.targetY && !anim.sprung && r>0){
+      anim.sprung=true;anim.y=anim.targetY;anim.vy=-Math.min(6,anim.vy*.21);
+    }else if(anim.y>=anim.targetY){
       anim = null;
       grid[r][c] = player;
       draw();

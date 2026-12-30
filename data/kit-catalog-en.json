@@ -2,7 +2,7 @@
   {
     "slug": "en-aerzte",
     "title": "AI Starter Kit for Doctors & Practices",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price_cents": 1200,
     "currency": "eur"
   },
@@ -79,7 +79,7 @@
   {
     "slug": "en-alle-kits",
     "title": "All AI Starter Kits (Bundle)",
-    "desc": "Every industry kit together — much cheaper than buying separately.",
+    "desc": "19 industry PDFs in one ZIP file. All kits share the same 5 prompts and the same checklist. Choose a single kit if you only need one industry.",
     "price_cents": 3900,
     "currency": "eur",
     "bundle": true
@@ -87,56 +87,56 @@
   {
     "slug": "en-kosmetikstudios",
     "title": "AI Starter Kit for Beauty & Nail Salons",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price_cents": 1200,
     "currency": "eur"
   },
   {
     "slug": "en-kfz-werkstaetten",
     "title": "AI Starter Kit for Auto Repair Shops",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price_cents": 1200,
     "currency": "eur"
   },
   {
     "slug": "en-maler",
     "title": "AI Starter Kit for Painters & Decorators",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price_cents": 1200,
     "currency": "eur"
   },
   {
     "slug": "en-hotels",
     "title": "AI Starter Kit for Hotels & Guesthouses",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price_cents": 1200,
     "currency": "eur"
   },
   {
     "slug": "en-physiotherapeuten",
     "title": "AI Starter Kit for Physiotherapy Practices",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price_cents": 1200,
     "currency": "eur"
   },
   {
     "slug": "en-reinigungsfirmen",
     "title": "AI Starter Kit for Cleaning Companies",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price_cents": 1200,
     "currency": "eur"
   },
   {
     "slug": "en-garten-landschaftsbau",
     "title": "AI Starter Kit for Landscaping & Gardening",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price_cents": 1200,
     "currency": "eur"
   },
   {
     "slug": "en-goldschmiede",
     "title": "AI Starter Kit for Goldsmiths & Jewellers",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price_cents": 1200,
     "currency": "eur"
   },

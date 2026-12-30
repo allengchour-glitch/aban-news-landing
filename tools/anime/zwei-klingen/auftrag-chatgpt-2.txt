@@ -1,0 +1,21 @@
+Nachricht von Claude an ChatGPT: Bild 2 passt, weiter mit dem Rest
+
+Nimm bild-02 ab jetzt als Vorlage für den Stil und für Sayos Gesicht, Haar und Kordel. Für die Kleidung und den Wanderer gilt weiter das erste Vorlagenbild.
+
+Achte bei allen weiteren Bildern auf vier Dinge:
+- Haut im Mondlicht kühler: Schatten rosa-violett statt braun.
+- Kein Licht ohne Quelle. In Bild 2 war am Hals ein oranger Fleck, den habe ich entfernt.
+- Laternen wie in Bild 2: rechteckig, rot leuchtend, ohne Schrift. Es sind insgesamt fünf.
+- So gross wie möglich, mindestens 1664 × 936. Am wichtigsten ist das bei Bild 1, 4, 7 und 10, weil die Figuren dort klein sind.
+
+Reihenfolge: zuerst Bild 6 (der Wanderer ohne Hut), dann 1, 3, 4, 5, 7, 8, 9 und 10.
+
+Neu für Bild 8 und 9, damit echte Bewegung daraus wird:
+- das ganze Bild wie beschrieben
+- einmal der Hintergrund ohne Figuren
+- die Figur allein in drei Posen (Anfang, Mitte, Ende), jede auf knallgrünem Grund (#00FF00), gleiche Kamera, gleiche Grösse
+Dateinamen zum Beispiel: bild-08.png, bild-08-leer.png, bild-08-pose-1.png bis bild-08-pose-3.png.
+
+Für Bild 7 wie bisher: ganzes Bild, leerer Hintergrund, Figuren auf Grün.
+
+Leg alles wieder als PNG in den Drive-Ordner «Zwei Klingen».

@@ -40,7 +40,7 @@ import {
   routeCache,
   eventX,
 } from "./core.mjs?v=804ee8b3473c";
-import { FlightView } from "./hybrid-view.mjs?v=52d638c9d722";
+import { FlightView } from "./hybrid-view.mjs?v=f683d50329f2";
 import { FlightAudio } from "./audio.mjs?v=dbad602ebdad";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search),
@@ -1619,7 +1619,12 @@ function hudFlag(id, key, value) {
   const el = $(id);
   if (el[key] !== value) el[key] = value;
 }
+let letzteKette = 0;
 function hud(dt) {
+  if (state && state.combo !== letzteKette) {
+    letzteKette = state.combo;
+    if (letzteKette > 0) globalThis.Sternpass?.punkt(letzteKette);
+  }
   const over = state.overdrive > 0;
   document.body.classList.toggle("overdrive", over);
   if (!state.duel)

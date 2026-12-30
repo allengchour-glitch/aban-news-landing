@@ -21,12 +21,14 @@
     var rest = ein - aus;
     var reserveZiel = 3 * fix;
     var reserve = +plan.reserve || 0;
-    var sparMonat = gruppen.sparen + Math.max(rest, 0);
+    // Der Rest enthält den Sparwunsch bereits. Für die Reserve zählt nur,
+    // was nach Muss und Kann tatsächlich übrig bleibt.
+    var sparMonat = Math.max(0, ein - (gruppen.bedarf + gruppen.wunsch));
     var monateBisReserve = reserve >= reserveZiel ? 0 : (sparMonat > 0 ? Math.ceil((reserveZiel - reserve) / sparMonat) : null);
     var q = function (x) { return ein > 0 ? x / ein : 0; };
     return {
-      einnahmen: ein, ausgaben: aus, rest: rest, gruppen: gruppen,
-      anteile: { bedarf: q(gruppen.bedarf), wunsch: q(gruppen.wunsch), sparen: q(gruppen.sparen + Math.max(rest, 0)) },
+      einnahmen: ein, ausgaben: aus, rest: rest, gruppen: gruppen, sparMonat: sparMonat,
+      anteile: { bedarf: q(gruppen.bedarf), wunsch: q(gruppen.wunsch), sparen: q(sparMonat) },
       rueckstellung: rueck, wohnquote: q(wohnen), reserveZiel: reserveZiel, monateBisReserve: monateBisReserve,
       posten: posten.sort(function (a, b) { return b.monat - a.monat; })
     };

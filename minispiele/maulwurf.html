@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="maulwurf" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -45,8 +45,8 @@
     display:flex;justify-content:space-between;align-items:center;
     padding:8px 14px;font-weight:800;font-size:18px;flex:0 0 auto;
   }
-  .p1 .hdr{color:#e8574a}
-  .p2 .hdr{color:#3a7dd8}
+  .p1 .hdr{color:#a0222f}
+  .p2 .hdr{color:#17478c}
   .score{font-size:26px;font-weight:900;min-width:44px;text-align:center}
   .grid{
     flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);
@@ -116,7 +116,7 @@
   .res.p2c{color:#3a7dd8}
   .hidden{display:none!important}
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 <style data-spielfeld>
@@ -127,6 +127,13 @@
 <link rel="preload" href="/assets/minispiele/figuren/hamster.png" as="image">
 <link rel="preload" href="/assets/minispiele/figuren/biber.png" as="image">
 <link rel="preload" href="/assets/minispiele/figuren/maus.png" as="image">
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<style data-finale>
+@media(prefers-reduced-motion:no-preference){.bonk{box-shadow:inset 0 0 16px #ffb148,0 0 10px #ffcf46}.bonk .pop{filter:drop-shadow(0 2px 2px #46250d)}}
+</style>
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -148,7 +155,7 @@
   <div class="card">
     <div class="big">🔨</div>
     <h1>Maulwurf klopfen</h1>
-    <p>Zwei Spieler, ein Handy!<br>Jeder hat seine eigene Hälfte.<br>Klopfe in <b>20 Sekunden</b> so viele Maulwürfe wie möglich. Wer mehr trifft, gewinnt!</p>
+    <p>Tippe die Maulwürfe auf deiner Seite. Wer schafft mehr in 20 Sekunden?</p>
     <button class="btn" id="startBtn">Los geht's!</button>
   </div>
 </div>
@@ -166,7 +173,7 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
-<script src="/js/minispiele-mix/duo.js?v=2"></script>
+<script src="/js/minispiele-mix/duo.js?v=939d4d2dcea8"></script>
 <script>
 (function(){
   "use strict";

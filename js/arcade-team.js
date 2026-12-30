@@ -13,9 +13,25 @@
     "/js/vendor/peerjs.min.js",
     "/js/mp.js?v=duo5",
     "/js/minispiele-mix/catalog.js?v=10ac4388224f",
-    "/js/koop-wechsel.js?v=5",
+    "/js/koop-wechsel.js?v=12",
   ];
   const SPIELE = [
+    [/^\/rift-rush(\.html)?$/, "rift"],
+    [/^\/prisma-rallye(\.html)?$/, "rallye"],
+    [/^\/nexus-wacht(\.html)?$/, "wacht"],
+    [/^\/menschheit(\.html)?$/, "menschheit"],
+    [/^\/neon-jump-kampagne(\.html)?$/, "jump"],
+    [/^\/neon-zusammen(\.html)?$/, "zusammen"],
+    [/^\/neon-dungeon(\.html)?$/, "dungeon"],
+    [/^\/neon-wildnis(\.html)?$/, "wildnis"],
+    [/^\/neon-park(\.html)?$/, "park"],
+    [/^\/neon-jump(\.html)?$/, "sprung"],
+    [/^\/neon-racer(\.html)?$/, "racer"],
+    [/^\/wortbruecke(\.html)?$/, "bruecke"],
+    [/^\/wort-des-tages(\.html)?$/, "wort"],
+    [/^\/versteck(\.html)?$/, "versteck"],
+    [/^\/kritzelblitz(\.html)?$/, "kritzelblitz"],
+    [/^\/minigolf(\.html)?$/, "minigolf"],
     [/^\/lebenspfad(\.html)?$/, "lebenspfad"],
     [/^\/traumhaus(\.html)?$/, "traumhaus"],
     [/^\/tempel-kampagne(\.html)?$/, "tempel"],
@@ -521,16 +537,23 @@
   }
 
   /* ---------- Anlässe ---------- */
+  // Während einer Partie repariert mp.js den Kanal. Eine zweite Suche würde
+  // die Sitzung schließen und das aktive Spiel samt Spielstand entfernen.
+  function inPartie() {
+    return sitzung && sitzung.status !== "closed" && window.KoopRaum?.spiel;
+  }
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && team && !da && Date.now() - letzter > 1500) start();
+    if (!document.hidden && team && !da && !inPartie() && Date.now() - letzter > 1500) start();
   });
   addEventListener("online", () => {
     wand = 0; // neues Netz, neuer Versuch
-    if (team && !da) start();
+    if (team && !da && !inPartie()) start();
   });
-  addEventListener("pagehide", trennen);
+  addEventListener("pagehide", (e) => {
+    if (!e.persisted || !inPartie()) trennen();
+  });
   addEventListener("pageshow", (e) => {
-    if (e.persisted && team) start();
+    if (e.persisted && team && !inPartie()) start();
   });
   addEventListener("hashchange", adresse);
   addEventListener("storage", (e) => {

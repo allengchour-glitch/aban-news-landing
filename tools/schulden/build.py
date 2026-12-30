@@ -5,15 +5,17 @@
                                          # und aktualisiert den Engine-Block in schulden-oder-investieren.html
 """
 from pathlib import Path
+import sys
 
-HIER = Path(__file__).resolve().parent
-ROOT = HIER.parents[1]
-engine = (HIER / "engine.js").read_text(encoding="utf-8")
+TOOLS = Path(__file__).resolve().parent.parent
+ROOT = TOOLS.parent
+sys.path.insert(0, str(ROOT / "automation"))
+from build_product_pack import plan_bauen
 
-src = (HIER / "schulden-plan.src.html").read_text(encoding="utf-8")
+html, engine = plan_bauen(TOOLS, "schulden-plan")
 ziel = ROOT / "content" / "packs" / "de" / "schulden-plan" / "schulden-plan.html"
 ziel.parent.mkdir(parents=True, exist_ok=True)
-ziel.write_text(src.replace("/*ENGINE*/", engine), encoding="utf-8")
+ziel.write_text(html, encoding="utf-8")
 print(f"→ {ziel.relative_to(ROOT)}")
 
 seite = ROOT / "schulden-oder-investieren.html"

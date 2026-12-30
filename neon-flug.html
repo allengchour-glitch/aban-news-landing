@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-flug" lang="de">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -26,8 +26,12 @@
       #andereWege summary{cursor:pointer;padding:11px 0;font-size:14px;color:#c9d6e2}
     </style>
     <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
-    <script src="/js/arcade.js?v=2612"></script>
-<script defer src="/js/arcade-chat.js?v=1"></script>
+    <script src="/js/arcade.js?v=831e85268f37"></script>
+<script defer src="/js/arcade-chat.js?v=4"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 </head>
   <body>
     <div id="scene" aria-hidden="true"></div>
@@ -65,12 +69,8 @@
           <span class="little-line"></span> NEON-FLUG / ONLINE-KOOP
         </p>
         <h1>AETHER<br /><span>RUN.</span></h1>
-        <p class="hero-description">
-          Durchbrecht die Blockade.<br />Trefft den Reaktor.
-        </p>
-        <p class="hero-detail">
-          Zwei Gleiter gegen eine ganze Flotte. Durchquert das Kreuzfeuer und fliegt gemeinsam in den Reaktorschacht.
-        </p>
+        <p class="hero-description">Zerstört den Reaktor.</p>
+        <p class="hero-detail">Zieh zum Lenken.</p>
         <div id="levelPicker" class="campaign-select" hidden>
           <label for="startChapter">EURE FLUGROUTE</label
           ><select id="startChapter">
@@ -89,7 +89,7 @@
             <option value="shoot">Neon-Schießen · 60 Sekunden</option>
           </select>
           <span
-            >Solo mit Autopilot oder zu zweit online. Flug-XP gibt es im Koop.</span
+            >Flug-XP im Koop</span
           >
         </label>
         <div class="hero-actions">
@@ -219,8 +219,7 @@
           Zurück zum Hangar
         </button>
         <p class="small muted">
-          Der Link verbindet euch direkt. Kein Konto nötig.<br />Du spielst auf
-          deinem Gerät, dein Partner auf seinem.
+          Jeder fliegt am eigenen Gerät.
         </p>
       </div>
     </section>
@@ -229,6 +228,8 @@
         <p class="eyebrow" id="chapterLabel">KAPITEL 01 / 03</p>
         <h2 id="chapterName">Lichtschlucht.</h2>
         <p id="chapterSubtitle" class="muted"></p>
+        <details class="flugHilfe">
+          <summary>Steuerung &amp; Flugtipps</summary>
         <div class="brief-grid">
           <div>
             <span class="instruction-number">01</span>
@@ -262,6 +263,7 @@
           Overdrive. Sammelt Ringe, um Medaillen zu verdienen. Das Ziel erreicht
           ihr durch gemeinsames Überleben.
         </p>
+        </details>
         <button type="button" id="launchBtn" class="primary">
           Ich bin bereit →
         </button>
@@ -510,7 +512,7 @@
     <script src="/js/arcade-net.js?v=2"></script>
 <script src="/js/mp.js?v=duo6"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=5"></script>
-    <script type="module" src="/js/neon-flug/flight.mjs?v=f41b8a2409b0"></script>
+<script src="/js/koop-wechsel.js?v=8"></script>
+    <script type="module" src="/js/neon-flug/flight.mjs?v=796f78c20e78"></script>
   </body>
 </html>

@@ -111,7 +111,7 @@ Neue Fehlerart, gefunden über die Artikelseiten der ChatGPT-Besucher: Beim Katz
 
 Preise gegen Einkauf geprüft: keine einzige kaufbare Ausführung unter dem Einkaufspreis.
 
-Warenkorb: falscher Betrag bis zum Gratisversand gefunden, Korrektur fertig, noch nicht im echten Design (`dropship/warenkorb-2712/README.md`).
+Warenkorb: falscher Betrag bis zum Gratisversand gefunden, seit 27.12., 22:02 UTC live behoben (`dropship/warenkorb-2712/README.md`).
 
 ## Nachmittag 27.12., Teil 4: englische Reste, Kissen, Wächter gegen «nur ein Teil»
 

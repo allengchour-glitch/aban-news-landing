@@ -66,13 +66,35 @@ class NotfallLieferung(unittest.TestCase):
             self.assertFalse((root / "downloads/kits").exists())
 
             leseprobe.unlink()
+            # Der Name allein darf weder die Probe noch ein beschädigtes
+            # oder bereits ausgefülltes Formular als Vollversion freigeben.
+            ziel = root / "downloads/kits"
+            volltext = pdf.read_bytes()
+            falsch_belegt = []
+            for alt, neu in ((b"/AS /Off", b"/AS /Yes"), (b"/V /Off", b"/V /Yes"),
+                             (b"/DV ()", b"/DV(X)"), (b"/V ()", b"/V(X)")):
+                # Gleiche Länge hält die PDF-Querverweise intakt.
+                self.assertEqual(len(alt), len(neu))
+                self.assertTrue(alt in volltext, "Testfeld fehlt im Formular")
+                falsch_belegt.append(volltext.replace(alt, neu, 1))
+            for falsch in ((ausgabe / leseprobe.name).read_bytes(), volltext[:1000], *falsch_belegt):
+                (paket / pdf.name).write_bytes(falsch)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    bauen("automation/build_kit_zips.py")
+                self.assertFalse(ziel.exists())
             shutil.copyfile(pdf, paket / pdf.name)
             bauen("automation/build_kit_zips.py")
-            ziel = root / "downloads/kits"
             datei, = ziel.iterdir()
             with zipfile.ZipFile(datei) as archiv:
                 self.assertCountEqual(archiv.namelist(), [pdf.name, "LIESMICH.txt"])
                 self.assertTrue(archiv.read(pdf.name) == pdf.read_bytes(), "Vollversion weicht ab")
+            vorher = datei.read_bytes()
+            shutil.copyfile(ausgabe / leseprobe.name, paket / pdf.name)
+            with self.assertRaises(subprocess.CalledProcessError):
+                bauen("automation/build_kit_zips.py")
+            self.assertTrue(datei.read_bytes() == vorher, "Letztes geprüftes Paket wurde ersetzt")
+            shutil.copyfile(pdf, paket / pdf.name)
+            bauen("automation/build_kit_zips.py")
             # Die echte Download-Funktion muss genau dieses Paket finden.
             node = shutil.which("node")
             self.assertIsNotNone(node, "Node fehlt für die Prüfung der Freigabe")

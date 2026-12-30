@@ -2,9 +2,28 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { createInflateRaw, inflateRawSync } from 'node:zlib';
+import { Duplex } from 'node:stream';
 import vm from 'node:vm';
 const source=readFileSync(new URL('./api/kit-download.js',import.meta.url),'utf8');
 const api=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const downloadScript=readFileSync(new URL('../js/kit-download.js',import.meta.url),'utf8');
+// Mit Python zipfile gebaut. Ein Eintrag demo.txt mit dem Inhalt demo.
+const demoZip=Buffer.from('UEsDBBQAAAAAAAAAIQCg30LWBAAAAAQAAAAIAAAAZGVtby50eHRkZW1vUEsBAhQDFAAAAAAAAAAhAKDfQtYEAAAABAAAAAgAAAAAAAAAAAAAAIABAAAAAGRlbW8udHh0UEsFBgAAAAABAAEANgAAACoAAAAAAA==','base64');
+// Python zipfile mit hilfe.txt (gespeichert) und demo.txt (Deflate).
+const gemischt=Buffer.from('UEsDBBQAAAAAAAAAIQDQQO6zBQAAAAUAAAAJAAAAaGlsZmUudHh0TGVzZW5QSwMEFAAAAAgAAAAhABQNjr8QAAAApQAAAAgAAABkZW1vLnR4dAtIzE4tyczLSMwpCRi0TABQSwECFAMUAAAAAAAAACEA0EDuswUAAAAFAAAACQAAAAAAAAAAAAAAgAEAAAAAaGlsZmUudHh0UEsBAhQDFAAAAAgAAAAhABQNjr8QAAAApQAAAAgAAAAAAAAAAAAAAIABLAAAAGRlbW8udHh0UEsFBgAAAAACAAIAbQAAAGIAAAAAAA==','base64');
+// Node 20 aus der CI unterstützt deflate-raw erst über zlib.
+let entpacker=DecompressionStream;
+try{new entpacker('deflate-raw');}catch{
+ entpacker=class {
+  constructor(format){
+   assert.equal(format,'deflate-raw');
+   return Duplex.toWeb(createInflateRaw());
+  }
+ };
+}
+const dateiAntwort=(inhalt=demoZip,typ='application/zip',status=200)=>
+ new Response(inhalt,{status,headers:{'Content-Type':typ}});
 let checks=0;
 const env={STRIPE_API_KEY:'demo-key',DOWNLOAD_SALT:'demo-salt',ASSETS:{}};
 const paid={id:'cs_test_demo',payment_status:'paid',metadata:{slug:'demo-kit'}};
@@ -144,34 +163,70 @@ const kaufWarnung=lang==='de'?/nicht nochmals kaufen/:/do not buy again/i;
 const bestellkennung=lang==='de'?/Bestellkennung/:/order reference/i;
 const downloadWort=lang==='de'?/Kit herunterladen/:/Download kit/;
 const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+assert.ok(html.includes('<script src="/js/kit-download.js"></script>'));
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 function page(replies,search='?session_id=cs_test_demo',statuses=[],browser={}){
+ const abrufe=[],gespeichert=[],freigegeben=[];
+ let link,blob;
  const box={
+  contains(element){return !!link&&element===link;},
+  querySelector(selector){
+   assert.equal(selector,'a[download]');
+   link={
+    download:this.innerHTML.match(/download="([^"]+)"/)[1],
+    href:this.innerHTML.match(/href="([^"]+)"/)[1],
+    getAttribute(name){return this[name];},
+    setAttribute(name,value){this[name]=value;},
+    removeAttribute(name){delete this[name];},
+    addEventListener(name,fn){this[name+'Handler']=fn;},
+    click(){
+     let gestoppt=false;
+     const ende=this.clickHandler?.({preventDefault(){gestoppt=true;}});
+     if(!gestoppt)gespeichert.push({name:this.download,url:this.href,blob});
+     return ende;
+    }
+   };
+   return link;
+  },
   focus(){
    assert.equal(button.hidden,false);
-   assert.equal(button.disabled,false);
+   if(!this.contains(context.document.activeElement))assert.equal(button.disabled,false);
    assert.equal(this.tabIndex,-1);
    context.document.activeElement=this;
   },
-  set textContent(t){this.innerHTML='';this.text=t;},get textContent(){return this.text;}
+  set textContent(t){link=null;this.innerHTML='';this.text=t;},get textContent(){return this.text;}
  };
  box.textContent=html.match(/<div [^>]*id="box"[^>]*>(.*?)<\/div>/s)[1].replace(/<[^>]+>/g,'');
  const button={textContent:html.match(/<button[^>]*id="erneut"[^>]*>(.*?)<\/button>/)[1],
   hidden:true,disabled:!!browser.gesperrt,addEventListener(type,fn){this.click=fn;}};
  let calls=0;const timers=new Map();let timerId=0;
- const context={document:{activeElement:null,getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,AbortController,
-  setTimeout:(fn,ms)=>{assert.equal(ms,15000);timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),
+ const context={document:{activeElement:null,getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,
+  AbortController:browser.controller||AbortController,
+  Response,Blob,DecompressionStream:browser.entpacker||entpacker,URL:{
+   createObjectURL(datei){blob=datei;return 'blob:demo';},
+   revokeObjectURL(url){freigegeben.push(url);}
+  },
+  setTimeout:(fn,ms)=>{
+   assert.equal(ms,link?60000:15000);
+   const id=++timerId;
+   timers.set(id,()=>{timers.delete(id);fn();});return id;
+  },clearTimeout:id=>timers.delete(id),
   fetch(url,opts){
    assert.equal(opts.cache,'no-store');assert.equal(opts.referrerPolicy,'no-referrer');
    assert.equal('signal' in opts,browser.fehlt!=='AbortController');
+   if(url.startsWith('/downloads/')){
+    abrufe.push({url,opts});
+    return browser.zip();
+   }
    const status=statuses[calls]??200;const data=replies[calls++];if(data instanceof Error)return Promise.reject(data);
    if(typeof data==='function')return Promise.resolve(data(url));
    return Promise.resolve({status,ok:status>=200&&status<300,json:async()=>data});
   }
  };
+ if(!browser.ohneSkript)vm.runInNewContext(downloadScript,context);
  if(browser.fehlt)context[browser.fehlt]=undefined;
  vm.runInNewContext((browser.ohneFinally?'Promise.prototype.finally=undefined;':'')+script,context);
- return {box,button,document:context.document,calls:()=>calls,expire:()=>{for(const fn of [...timers.values()])fn();},timers};
+ return {box,button,abrufe,gespeichert,freigegeben,get link(){return link;},document:context.document,calls:()=>calls,expire:()=>{for(const fn of [...timers.values()])fn();},timers};
 }
 {
  const p=page([{error:'Zahlung noch nicht bestätigt.'},{ok:true,url:'/downloads/kits/'+ 'a'.repeat(24)+'.zip'}]);
@@ -403,6 +458,145 @@ for(const [status,code] of [[422,undefined],[422,'file_unavailable'],[402,'produ
  }
  assert.equal(p.calls(),4);assert.equal(links.length,3);assert.equal(new Set(links).size,1);
  assert.equal(p.timers.size,0);checks++;
+}
+// Der Dateikopf war noch in Ordnung. Der Klick selbst muss Störungen erkennen.
+// Auch der zweite Eintrag bleibt nach der Änderung entpackbar und gleich lang.
+const gekippt=Buffer.from(gemischt);
+gekippt[82]^=32;
+const inhalt=zip=>inflateRawSync(zip.subarray(82,98));
+assert.equal(inhalt(gekippt).length,inhalt(gemischt).length);
+assert.notDeepEqual(inhalt(gekippt),inhalt(gemischt));
+// Beide Grössenangaben ändern, damit der Lesetest den Fehler finden muss.
+function mitGroesse(n){
+ const kopie=Buffer.from(gemischt);
+ kopie.writeUInt32LE(n,44+22);
+ kopie.writeUInt32LE(n,98+55+24);
+ return kopie;
+}
+const unlesbar=Buffer.from(gemischt);
+unlesbar[82]=0xff;
+for(const schlecht of [
+ gekippt,unlesbar,mitGroesse(164),mitGroesse(166),
+ // Nutzdaten, Kopf, CRC, Name, Verzeichniseinträge und Eintragszahl.
+ ...[39,44,58,74,98+42,98+55+16,98+55+42,gemischt.length-12].map(stelle=>{
+  const kopie=Buffer.from(gemischt);kopie[stelle]^=1;return kopie;
+ })
+]){
+ let erster=true;
+ const p=page([passend,passend],rueckkehr,[],{zip:()=>dateiAntwort(erster?schlecht:gemischt)});
+ await settle();await p.link.click();
+ assert.equal(p.gespeichert.length,0);assert.equal(p.link,null);
+ assert.equal(p.button.disabled,false);assert.equal(p.button.hidden,false);
+ assert.equal(p.abrufe.length,1);assert.equal(p.calls(),1);assert.equal(p.timers.size,0);
+ assert.match(p.box.textContent,kaufWarnung);
+ erster=false;p.button.click();await settle();await p.link.click();
+ assert.equal(p.abrufe.length,2);assert.equal(p.calls(),2);
+ assert.equal(p.gespeichert.length,1);
+ assert.deepEqual(Buffer.from(await p.gespeichert[0].blob.arrayBuffer()),gemischt);
+ checks++;
+}
+for(const browser of [{fehlt:'DecompressionStream'},{entpacker:class {constructor(){throw new TypeError();}}}]){
+ // Auch ohne Deflate-Unterstützung gelten Struktur und Gesamtgrenze.
+ const p=page([passend,passend],rueckkehr,[],{...browser,zip:()=>dateiAntwort(
+   p.abrufe.length===1?mitGroesse(64*1024*1024):gemischt)});
+ await settle();await p.link.click();assert.equal(p.gespeichert.length,0);
+ p.button.click();await settle();await p.link.click();assert.equal(p.gespeichert.length,1);checks++;
+}
+// Die Frist endet auch bei blockiertem Entpacker. Keine verspätete Speicherung.
+{
+ let gestartet,weiter;
+ const liest=new Promise(resolve=>{gestartet=resolve;});
+ const halt=new Promise(resolve=>{weiter=resolve;});
+ class Stockend {
+  constructor(){
+   return new TransformStream({transform(){gestartet();return halt;}});
+  }
+ }
+ const p=page([passend,passend],rueckkehr,[],{entpacker:Stockend,zip:()=>dateiAntwort(
+   p.abrufe.length===1?gemischt:demoZip)});
+ await settle();const klick=p.link.click();await liest;
+ assert.equal(p.button.disabled,true);p.expire();await klick;
+ assert.equal(p.gespeichert.length,0);assert.equal(p.link,null);assert.equal(p.button.disabled,false);
+ p.button.click();await settle();await p.link.click();weiter();await settle();
+ assert.equal(p.gespeichert.length,1);assert.equal(p.abrufe.length,2);assert.equal(p.calls(),2);checks++;
+}
+for(const fehler of [
+ ()=>dateiAntwort(demoZip,'text/html'),
+ ()=>dateiAntwort(Buffer.alloc(demoZip.length,65)),
+ ()=>dateiAntwort(demoZip.subarray(0,-1)),
+ ()=>{const defekt=Buffer.from(demoZip);defekt[0]=0;return dateiAntwort(defekt);},
+ ()=>{const defekt=Buffer.from(demoZip);defekt[defekt.readUInt32LE(defekt.length-6)]=0;return dateiAntwort(defekt);},
+ ()=>dateiAntwort(demoZip,'application/zip',404),
+ ()=>dateiAntwort(demoZip,'application/zip',206),
+ ()=>{throw new Error('offline');}
+]){
+ let erster=true;
+ const p=page([passend,passend],rueckkehr,[],{zip:()=>erster?fehler():dateiAntwort()});
+ await settle();
+ assert.equal(p.abrufe.length,0);
+ p.document.activeElement=p.link;
+ p.link.click();await settle();
+ assert.equal(p.document.activeElement,p.box);
+ assert.equal(p.link,null);assert.equal(p.gespeichert.length,0);
+ assert.match(p.box.textContent,kaufWarnung);assert.match(p.box.textContent,/Zahlung bestätigt|Payment confirmed/);
+ assert.equal(p.abrufe.length,1);assert.equal(p.calls(),1);assert.equal(p.timers.size,0);
+ assert.equal(p.button.disabled,false);assert.equal(p.button.hidden,false);
+ erster=false;p.button.click();await settle();
+ p.link.click();p.link.click();p.button.click();await settle();
+ assert.equal(p.calls(),2);assert.equal(p.abrufe.length,2);
+ const {url,opts}=p.abrufe[1];
+ assert.equal(url,passend.url);assert.equal(opts.redirect,'error');
+ assert.equal(opts.mode,'same-origin');assert.equal(opts.credentials,'omit');
+ assert.equal(p.gespeichert.length,1);assert.equal(p.gespeichert[0].url,'blob:demo');
+ assert.equal(p.gespeichert[0].name,'aban-'+erwartet+'.zip');
+ assert.deepEqual(Buffer.from(await p.gespeichert[0].blob.arrayBuffer()),demoZip);
+ p.link.click();assert.equal(p.gespeichert.length,2);assert.equal(p.abrufe.length,2);
+ p.expire();assert.deepEqual(p.freigegeben,['blob:demo']);assert.equal(p.link.href,passend.url);checks++;
+}
+{
+ // Erst beim Start des ZIP-Abrufs scheitert der Browser, vor Timer und Netz.
+ let blockiert=false;
+ class Controller extends AbortController {
+  constructor(){if(blockiert)throw new TypeError('Start blockiert');super();}
+ }
+ const p=page([passend,passend],rueckkehr,[],{controller:Controller,zip:()=>dateiAntwort()});
+ await settle();blockiert=true;await p.link.click();
+ assert.equal(p.link,null);assert.match(p.box.textContent,kaufWarnung);
+ assert.equal(p.button.disabled,false);assert.equal(p.button.hidden,false);
+ assert.equal(p.timers.size,0);assert.equal(p.calls(),1);
+ assert.equal(p.abrufe.length,0);assert.equal(p.gespeichert.length,0);
+ blockiert=false;p.button.click();await settle();await p.link.click();
+ assert.equal(p.calls(),2);assert.equal(p.abrufe.length,1);assert.equal(p.gespeichert.length,1);
+ assert.deepEqual(Buffer.from(await p.gespeichert[0].blob.arrayBuffer()),demoZip);checks++;
+}
+for(const phase of ['antwort','inhalt'])for(const fehlt of [undefined,'AbortController']){
+ let ende;
+ const warten=new Promise(resolve=>{ende=resolve;});
+ const p=page([passend,passend],rueckkehr,[],{fehlt,zip:()=>{
+  if(phase==='antwort')return warten;
+  const r=dateiAntwort();r.arrayBuffer=()=>warten;return r;
+ }});
+ await settle();p.link.click();await settle();
+ assert.equal(p.button.disabled,true);assert.equal(p.timers.size,1);
+ const support={};p.document.activeElement=support;
+ p.expire();await settle();assert.equal(p.link,null);assert.equal(p.button.disabled,false);
+ if(!fehlt)assert.equal(p.abrufe[0].opts.signal.aborted,true);
+ assert.equal(p.document.activeElement,support);
+ p.button.click();await settle();
+ const neu=p.link;
+ ende(phase==='antwort'?dateiAntwort():await dateiAntwort().arrayBuffer());await settle();
+ assert.ok(neu);assert.equal(p.link,neu);assert.equal(p.gespeichert.length,0);
+ assert.equal(p.abrufe.length,1);assert.equal(p.timers.size,0);checks++;
+}
+for(const typ of ['application/octet-stream','Application/X-Zip-Compressed; foo=bar']){
+ const p=page([passend],rueckkehr,[],{zip:()=>dateiAntwort(demoZip,typ)});
+ await settle();p.link.click();await settle();
+ assert.equal(p.gespeichert.length,1);assert.equal(p.gespeichert[0].blob.type,'application/zip');checks++;
+}
+for(const browser of [{ohneSkript:true},{fehlt:'Blob'}]){
+ const p=page([passend],rueckkehr,[],browser);await settle();
+ pruefeDateiname(p,passend.url,'aban-'+erwartet+'.zip');
+ assert.equal(p.abrufe.length,0);
 }
 // Widersprüchliche Transport-/Inhaltsantworten geben keinen Link frei.
 for(const status of [402,429,500]){

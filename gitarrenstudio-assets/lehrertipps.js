@@ -86,13 +86,26 @@ window.TippsUI=(()=>{
   function neu(){if(jetzt?.tipps)zeichnen()}
   return Object.freeze({zeigen,neu,nachVersuch,hoeren,spielen,paket,id,kurse:KURSE});
 })();
-/* Schalter «Fortgeschritten»: blendet die Einstiegs-Stufe und Grundlagen-Tipps aus (gespeichert). */
+/* Beide Zugänge teilen sich die Einstellung des aktiven Lernprofils. */
 (()=>{
-  const K=window.Schueler?.key('aban.fortgeschritten.v1')||'aban.fortgeschritten.v1';
-  const b=document.getElementById('fortgeschritten');
-  let an=false;try{an=localStorage.getItem(K)==='1'}catch(_){}
-  const setzen=v=>{an=v;document.body.classList.toggle('fortgeschritten',v);if(b){b.setAttribute('aria-pressed',String(v));b.textContent=v?'Fortgeschritten: Grundlagen einblenden':'Fortgeschritten: Grundlagen ausblenden'}
-    try{localStorage.setItem(K,v?'1':'0')}catch(_){}window.TippsUI?.neu()};
-  setzen(an);
-  if(b)b.onclick=()=>{setzen(!an);document.getElementById('mehr')?.removeAttribute('open')};
+  const key=window.Schueler?.key('aban.fortgeschritten.v1')||'aban.fortgeschritten.v1';
+  const menue=document.getElementById('fortgeschritten');
+  const schalter=document.getElementById('kursNiveau');
+  function anzeigen(an){
+    document.body.classList.toggle('fortgeschritten',an);
+    schalter.checked=an;
+    menue.setAttribute('aria-pressed',String(an));
+    menue.textContent=an?'Fortgeschritten · Ein':'Fortgeschritten · Aus';
+    document.getElementById('niveauInfo').textContent=an?'Weniger Grundlagentipps':'Alle Grundlagentipps';
+  }
+  let aktiv=false;
+  try{aktiv=localStorage.getItem(key)==='1'}catch(_){}
+  anzeigen(aktiv);
+  schalter.addEventListener('change',()=>{
+    anzeigen(schalter.checked);
+    try{localStorage.setItem(key,schalter.checked?'1':'0')}
+    catch(_){document.getElementById('niveauInfo').textContent+=' · Nur für diese Sitzung'}
+    window.TippsUI?.neu();
+  });
+  menue.onclick=()=>schalter.click();
 })();

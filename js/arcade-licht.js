@@ -13,6 +13,9 @@
     staub: "M42 32a10 10 0 1 1-20 0a10 10 0 1 1 20 0",
   };
   const welten = {
+    menschheit: ["staub", 0xffac4e, 0xffeca4, 32, 0.13, 0.31, 0.48, 0.39],
+    "neon-realm": ["rune", 0xb572ff, 0x74f7ef, 48, 0.57, 0.69, 0.3, 0.73],
+    "neon-racer": ["funke", 0x58e2ff, 0xff568d, 39, 0.47, 1.7, -0.92, 0.72],
     lebenspfad: ["bluete", 0xff7773, 0xffe5b2, 40, 0.54, -0.87, 0.66, 0.86],
     "neon-park": ["band", 0xff367e, 0x33e7ff, 26, 0.25, -1.8, 1.45, 0.93],
     "neon-wildnis": ["blatt", 0xe5c045, 0x80cc46, 23, 0.32, -0.69, 0.53, 0.87],
@@ -44,12 +47,215 @@
     "nexus-wacht": ["wabe", 0x62e6ff, 0xc192ff, 56, 0.84, 1.21, 0, 0.53],
     "prisma-rallye": ["band", 0xffce35, 0xf580f1, 31, 0.4, -2.12, 1.46, 0.87],
   };
+  // Farbtemperaturen, Motiv und Sichtweite der beleuchteten Luft pro Schauplatz.
+  const lichtplan = {
+    "neon-realm": ["polar", "#9357f3", "#63ede5", 17, 0.46, 1],
+    lebenspfad: ["morgen", "#ffbf63", "#ffe7b6", 11, 0.52, -1],
+    traumhaus: ["fenster", "#ffb381", "#ffe9b4", 5, 0.46, 1],
+    menschheit: ["rauch", "#ff9856", "#ffda96", 7, 0.46, -1],
+    "neon-park": ["show", "#ff5185", "#70eaff", 15, 0.66, 1],
+    "neon-wildnis": ["wald", "#98db91", "#ffec95", 10, 0.59, -1],
+    "neon-dungeon": ["krypta", "#ff8a37", "#9484ff", 8, 0.69, 1],
+    "neon-survivor": ["reaktor", "#ff6627", "#32f4f0", 14, 0.56, -1],
+    "neon-racer": ["tunnel", "#ff5e98", "#45eeff", 18, 0.67, 1],
+    "neon-jump": ["polar", "#ee65e5", "#5aeaff", 9, 0.73, -1],
+    "neon-zusammen": ["elemente", "#ff8f45", "#38cfff", 6, 0.57, -1],
+    "neon-jump-kampagne": ["konzert", "#ff7eab", "#ffed87", 10, 0.49, 1],
+    "tempel-kampagne": ["ruine", "#ffc477", "#57dfb0", 6, 0.62, -1],
+    "nexus-wacht": ["schild", "#54eaff", "#a27cff", 9, 0.58, 1],
+    "prisma-rallye": ["prisma", "#fc88d2", "#ffdf78", 10, 0.59, -1],
+  };
+  // Licht einmal in eine Textur backen. Tiefentest hält nahe Figuren und Hindernisse frei.
+  function luft(T, scene, name) {
+    const [typ, warm, kalt, tiefe, kraft, seite] = lichtplan[name];
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 256;
+    const c = canvas.getContext("2d");
+    let seed = typ.charCodeAt(0) * 31 + typ.length;
+    const rnd = () =>
+      (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+    c.globalCompositeOperation = "lighter";
+    function schein(x, y, w, h, col, alpha) {
+      c.save();
+      c.translate(x, y);
+      c.scale(w, h);
+      c.globalAlpha = alpha;
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, col);
+      g.addColorStop(0.32, col + "78");
+      g.addColorStop(1, col + "00");
+      c.fillStyle = g;
+      c.fillRect(-1, -1, 2, 2);
+      c.restore();
+    }
+    function strahl(x, y, z, end, b, col, alpha) {
+      const g = c.createLinearGradient(x, y, z, end);
+      g.addColorStop(0, col);
+      g.addColorStop(1, col + "00");
+      c.save();
+      c.globalAlpha = alpha;
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(x - b * 0.19, y);
+      c.lineTo(x + b * 0.19, y);
+      c.lineTo(z + b, end);
+      c.lineTo(z - b, end);
+      c.fill();
+      c.restore();
+    }
+    const x = 256 + seite * 157;
+    if (["morgen", "wald", "fenster", "ruine", "krypta"].includes(typ)) {
+      schein(x, 6, 181, 153, kalt, 0.52);
+      const n = typ === "fenster" ? 4 : typ === "wald" ? 46 : 19;
+      for (let i = 0; i < n; i++) {
+        const a = typ === "fenster" ? i * 31 - 50 : (rnd() - 0.5) * 148;
+        strahl(
+          x + a,
+          -5,
+          x + a * 1.8 - seite * 98,
+          139 + 90 * rnd(),
+          typ === "fenster" ? 22 : 2 + rnd() * 10,
+          kalt,
+          typ === "fenster" ? 0.23 : 0.04 + rnd() * 0.16,
+        );
+      }
+      if (typ === "krypta" || typ === "ruine")
+        schein(75, 140, 128, 78, warm, 0.42);
+      if (typ === "morgen") schein(263, 85, 302, 33, warm, 0.22);
+    } else if (typ === "polar" || typ === "rauch") {
+      for (let i = 0; i < 512; i += 2) {
+        const y =
+          typ === "polar"
+            ? 57 + 24 * Math.sin(i * 0.022) + 9 * Math.cos(i * 0.054)
+            : 109 + 13 * Math.sin(i * 0.013);
+        schein(
+          i,
+          y,
+          typ === "polar" ? 5 : 31,
+          12 + rnd() * 64,
+          i < 247 ? warm : kalt,
+          typ === "polar" ? 0.12 : 0.017,
+        );
+      }
+    } else if (typ === "show" || typ === "konzert" || typ === "prisma") {
+      for (let j = 0; j < 2; j++) {
+        const a = j ? 434 : 78,
+          col = j ? warm : kalt;
+        const top = typ === "konzert" ? 0 : 113;
+        schein(a, top, 116, 86, col, 0.53);
+        for (let i = -2; i <= 2; i++)
+          strahl(a, top, a + i * 74, top ? -8 : 176, 18, col, 0.19);
+        if (typ === "prisma")
+          for (let i = 0; i < 4; i++)
+            schein(
+              a,
+              82 + i * 2,
+              106,
+              2,
+              ["#f35b9e", "#fbc337", "#74d2ff", "#b699ff"][i],
+              0.38,
+            );
+      }
+    } else {
+      for (let j = 0; j < 2; j++) {
+        const a = j ? 450 : 62,
+          col = j ? kalt : warm;
+        schein(a, 98, 150, 128, col, 0.38);
+        if (typ === "tunnel" || typ === "reaktor")
+          for (let i = 0; i < 14; i++) {
+            const y = 50 + rnd() * 111;
+            strahl(a, y, 256, 119, 1 + rnd() * 4, col, 0.23);
+            schein(a, y, 42, 2, col, 0.38);
+          }
+        if (typ === "schild")
+          for (let i = 0; i < 8; i++) schein(a, 25 + 19 * i, 35, 8, col, 0.22);
+        if (typ === "elemente")
+          for (let i = 0; i < 42; i++)
+            schein(a + 60 * rnd() - 30, 34 + 154 * rnd(), 2, 8, col, 0.28);
+      }
+    }
+    // Zweite, schwächere Streuung um die Lichtkerne direkt in die Textur backen.
+    // Die Mitte bleibt klar, die Ränder bekommen Farbtiefe ohne zusätzlichen Renderpass.
+    const weich = document.createElement("canvas");
+    weich.width=64; weich.height=32;
+    weich.getContext("2d").drawImage(canvas,0,0,64,32);
+    c.save();
+    c.globalCompositeOperation="lighter";
+    c.globalAlpha=0.26;
+    c.drawImage(weich,-5,-3,522,262);
+    c.restore();
+    const tex = new T.CanvasTexture(canvas);
+    tex.premultiplyAlpha = true;
+    const mat = new T.ShaderMaterial({
+      uniforms: {
+        bild: { value: tex },
+        kraft: { value: kraft },
+        distanz: { value: tiefe },
+        versatz: { value: 0 },
+      },
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+      vertexShader: `uniform float distanz,versatz; varying vec2 st;
+       void main(){st=vec2(.06+.88*uv.x+versatz,uv.y);
+       vec4 z=projectionMatrix*vec4(0.,0.,-distanz,1.);
+       gl_Position=vec4(position.xy,z.z/z.w,1.);}`,
+      fragmentShader: `uniform sampler2D bild; uniform float kraft; varying vec2 st;
+       void main(){gl_FragColor=vec4(texture2D(bild,st).rgb*kraft,1.);}`,
+    });
+    const licht = new T.Mesh(new T.PlaneGeometry(2, 2), mat);
+    licht.name = "Lichtstrahlen " + typ;
+    licht.frustumCulled = false;
+    licht.renderOrder = -30;
+    licht.raycast = () => {};
+    let staerke = 1, last = 0,
+      slow = 0;
+    licht.onBeforeRender = (renderer, s, camera) => {
+      const now = performance.now(),
+        dt = now - last;
+      if (dt > 4 && dt < 2500 && !document.hidden)
+        slow = slow * 0.955 + (dt > 33 ? 0.045 : 0);
+      last = now;
+      mat.uniforms.versatz.value = 0.052 * camera.matrixWorld.elements[8];
+      // Unter Last nur das normale Partikelfeld weiterzeichnen.
+      // Sanft wechseln, auch wenn die Bildrate um den Grenzwert pendelt.
+      const ziel = slow > 0.64 ? 0 : slow < 0.45 ? 1 : staerke;
+      staerke += (ziel-staerke)*(1-Math.exp(-Math.min(100,dt)*0.009));
+      mat.uniforms.kraft.value=kraft*staerke;
+      licht.geometry.setDrawRange(0, staerke < 0.01 ? 0 : 6);
+    };
+    mat.addEventListener("dispose", () => tex.dispose());
+    scene.add(licht);
+  }
+  // Nur die Auflösung der 3D-Szene ändern. Eingaben und Spielzeit bleiben unabhängig.
+  window.AbanBildtakt = (renderer, puffer) => {
+    if (!matchMedia("(pointer:coarse)").matches || !window.AbanSchaerfe)
+      return () => {};
+    const max = renderer.getPixelRatio();
+    let vorher = 0;
+    const takt = AbanSchaerfe(
+      (wert) => {
+        renderer.setPixelRatio(wert);
+        puffer(wert);
+      },
+      { start: Math.min(max, 1.2), hoechstens: max },
+    );
+    return (now) => {
+      const dt = now - vorher;
+      if (!document.hidden && vorher && dt < 1000)
+        takt(Math.min(0.19, dt / 1000));
+      vorher = now;
+    };
+  };
   window.AbanLicht = (T, scene, name) => {
     if (
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       navigator.connection?.saveData
     )
       return;
+    if (!welten[name]) return;
+    if (lichtplan[name]) luft(T, scene, name);
     const [motiv, a, b, r, size, v, wind, alpha] = welten[name];
     const solid = ["blatt", "bluete", "band"].includes(motiv);
     const sprite = document.createElement("canvas");
@@ -64,7 +270,37 @@
     }
     g.fillStyle = "#fff";
     g.fill(new Path2D(motive[motiv]), "evenodd");
-    const n = matchMedia("(pointer:coarse)").matches ? 128 : 256;
+    // Geäder im Gegenlicht, ein heller Saum und eine Schattenkante für Blätter.
+    if (solid) {
+      g.globalCompositeOperation = "source-atop";
+      const licht = g.createLinearGradient(6, 5, 46, 56);
+      licht.addColorStop(0, "#fff");
+      licht.addColorStop(0.54, "#fff0");
+      licht.addColorStop(1, "#42263cab");
+      g.fillStyle = licht;
+      g.fillRect(0, 0, 64, 64);
+      if (motiv === "blatt") {
+        g.strokeStyle = "#7345228c";
+        g.lineWidth = 2;
+        g.stroke(
+          new Path2D(
+            "M14 50L49 17M24 40L24 23M34 31L36 14M24 40L42 38M35 30L49 29",
+          ),
+        );
+      }
+    }
+    // Bewegungsmuster im vorhandenen Shader, ohne zusätzliche Zeichenaufrufe.
+    const bewegung = {
+      "neon-park":[3.2,.55,.8], "neon-wildnis":[2.1,.42,1.1],
+      "neon-dungeon":[.8,1.6,1.5], "neon-survivor":[1.2,2.5,2.4],
+      "neon-zusammen":[2.6,.9,-1.3], "neon-realm":[3,.3,1.4],
+      "neon-racer":[.3,.2,0], "prisma-rallye":[.7,.6,.3],
+      "neon-jump":[1.4,1.8,1], "neon-jump-kampagne":[.7,2.1,-.6],
+      "tempel-kampagne":[2.2,.6,.5], "nexus-wacht":[1.8,1.4,1.8],
+      menschheit:[1.3,.5,.25], lebenspfad:[2.9,.4,-.7], traumhaus:[.8,.3,.5],
+    };
+    const mobil = matchMedia("(pointer:coarse)").matches;
+    const n = mobil ? 128 : 256;
     const pos = new Float32Array(n * 3);
     for (let i = 0; i < pos.length; i++)
       pos[i] = (i * 0.754877666 + Math.sin(i * 37) * 0.43 + 1) % 1;
@@ -74,55 +310,104 @@
     const mat = new T.ShaderMaterial({
       uniforms: {
         zeit: { value: 0 },
+        bahn: { value: new T.Vector3(...(bewegung[name] || [1.9,.48,1])) },
         radius: { value: r },
         tempo: { value: new T.Vector2(wind, v) },
         groesse: { value: size },
         hell: { value: alpha },
+        puls: { value: 0 },
         tinte: { value: new T.Color(a) },
         gold: { value: new T.Color(b) },
         bild: { value: map },
         pixel: { value: 1 },
+        papier: { value: solid ? 1 : 0 },
+        stroemung: { value: ["neon-racer","prisma-rallye"].includes(name) ? 1 : 0 },
+        aufwind: { value: ["neon-survivor","neon-dungeon","menschheit"].includes(name) ? 1 : 0 },
       },
       transparent: true,
       depthWrite: false,
       blending: solid ? T.NormalBlending : T.AdditiveBlending,
       vertexShader: `
-   uniform float zeit,radius,groesse,hell,pixel;
+   uniform float zeit,radius,groesse,hell,pixel,papier,stroemung,aufwind,puls;
    uniform vec2 tempo;
-   uniform vec3 tinte,gold;
+   uniform vec3 tinte,gold,bahn;
    varying vec4 farbe;
    varying vec2 dreh;
+   varying vec2 form;
    void main(){
     float phase=position.z*37.+zeit*(.68+position.x);
     vec3 p=position*radius;
     p.xy+=tempo*zeit*(.6+.7*position.z);
-    p.x+=sin(phase)*groesse*1.9;
+    // Unterschiedliche Windgeschwindigkeit und Wirbel je nach Höhe.
+    float welle=sin(position.y*11.+zeit*.73+position.z*8.);
+    p.x+=(sin(phase)*bahn.x+welle*.8)*groesse;
+    p.z+=cos(phase*.7)*groesse*1.55*bahn.z;
+    p.y+=sin(phase*1.7)*groesse*bahn.y;
+    // Fahrtwind, ungleichmäßiger Auftrieb über Feuer und Böen in den Blättern.
+    p.z+=stroemung*zeit*radius*(.29+.18*position.y);
+    p.x+=groesse*(papier*1.7+aufwind*.95)*sin(.85*zeit+p.y*.31);
+    p.y+=aufwind*groesse*sin(phase*2.+p.z);
     vec3 delta=mod(p-cameraPosition,radius)-radius*.5;
     vec4 eye=viewMatrix*vec4(cameraPosition+delta,1.);
     float dist=length(delta)/radius;
     float fade=smoothstep(.06,.17,dist)*(1.-smoothstep(.35,.5,dist));
     farbe=vec4(mix(tinte,gold,position.y),hell*fade*(.78+.22*cos(phase)));
-    float angle=sin(phase)*.68;
+    float staub=step(.65,position.x);
+    float kippen=.5+.5*cos(phase*2.3);
+    form=vec2(staub,mix(1.,1.05+1.95*kippen,papier));
+    float angle=phase*.61+sin(phase)*.75;
+    if(stroemung>.5 && length(eye.xy)>.001) angle=atan(eye.y,eye.x)-1.5708;
+    form.y+=stroemung*1.5;
+    // Warme Funken glühen kurz auf und kühlen mit der Höhe ab.
+    farbe.rgb*=1.+aufwind*.38*max(0.,sin(phase*3.));
+    farbe.a*=1.-.36*smoothstep(.22,.5,dist);
+    farbe.a*=mix(mix(.64,1.,kippen),.73,staub);
     dreh=vec2(cos(angle),sin(angle));
+    // Ein kurzer Lichtimpuls wandert vom Zentrum über die vorhandenen Partikel.
+    float woge=puls*max(0.,1.-abs(dist*3.-1.5*(1.-puls))*3.);
+    farbe.rgb=mix(farbe.rgb,gold+vec3(.48),woge);
+    farbe.a=min(1.,farbe.a*(1.+1.8*woge));
+    eye.xy*=1.+.12*woge;
     gl_Position=projectionMatrix*eye;
-    gl_PointSize=clamp(pixel*groesse*projectionMatrix[1][1]/max(.1,-eye.z),1.,36.);
+    gl_PointSize=clamp(mix(1.22,.63,staub)*pixel*groesse*projectionMatrix[1][1]/max(.1,-eye.z),1.,36.);
    }`,
       fragmentShader: `
    uniform sampler2D bild;
    varying vec4 farbe;
    varying vec2 dreh;
+   varying vec2 form;
    void main(){
     vec2 uv=mat2(dreh.x,dreh.y,-dreh.y,dreh.x)*(gl_PointCoord-.5)+.5;
-    gl_FragColor=farbe*texture2D(bild,uv);
+    vec2 q=gl_PointCoord-.5;
+    float r2=dot(q,q);
+    float glow=max(0.,1.-r2*4.);
+    if(form.x>.5){
+      gl_FragColor=vec4(mix(farbe.rgb,vec3(1.),.42),farbe.a*glow*glow);
+    }else{
+      uv.x=(uv.x-.5)*form.y+.5;
+      vec4 motivFarbe=texture2D(bild,clamp(uv,0.,1.));
+      float licht=glow*glow*.21;
+      gl_FragColor=vec4(farbe.rgb*mix(vec3(1.),motivFarbe.rgb,motivFarbe.a),farbe.a*max(licht,motivFarbe.a));
+    }
    }`,
     });
     mat.addEventListener("dispose", () => map.dispose());
     const partikel = new T.Points(geo, mat);
     partikel.name = "Licht · " + motiv;
     partikel.frustumCulled = false;
-    let vorher = 0;
+    let vorher = 0, last = 0, budget = n;
     partikel.onBeforeRender = (renderer) => {
       const jetzt = performance.now();
+      const dt=jetzt-vorher;
+      if(mobil && dt>5 && dt<500 && !document.hidden){
+        last=last*.96+(dt > 36 ? .04 : 0);
+        const ziel=last>.6?48:last<.22?n:budget;
+        if(budget!==ziel){
+          budget+=Math.sign(ziel-budget);
+          geo.setDrawRange(0,budget);
+        }
+      }
+      mat.uniforms.puls.value = window.Sternpass?.impuls() || 0;
       mat.uniforms.zeit.value += Math.min(0.05, (jetzt - vorher) * 0.001);
       vorher = jetzt;
       mat.uniforms.pixel.value =

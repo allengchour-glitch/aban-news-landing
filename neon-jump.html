@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-jump" lang="de">
 <head>
 <meta charset="utf-8">
 <script>/* 🧹 SW-Kick: Eine alte Service-Worker-Version zerbricht auf manchen Geraeten die Modell-Downloads
@@ -50,7 +50,9 @@ canvas{display:block}
 #touch{position:fixed;inset:0;z-index:5;display:none}
 #touch .z{position:absolute;bottom:0;top:0;width:33%;}
 #touch .z::after{content:attr(data-g);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:2rem;font-weight:800;color:#ffb0d8;opacity:.28;pointer-events:none;text-shadow:0 2px 10px #000}
-#touch .z:active::after{opacity:.6}
+#touch .z::after{display:grid;place-items:center;bottom:calc(20px + env(safe-area-inset-bottom));width:min(26vw,92px);height:56px;border-radius:22px;opacity:.86;color:#fff;background:#251539bf;box-shadow:inset 0 0 0 2px #fdb5ff8c,0 4px 0 #110c24aa}
+#touch[data-lauf=L] #tzL::after,#touch[data-lauf=R] #tzR::after,#touch #tzJ:active::after{opacity:1;color:#211339;background:#88fff4;box-shadow:0 0 19px #65fffa77}
+#touch #tzJ::after{font-size:clamp(12px,3.5vw,16px)!important;letter-spacing:.4px}
 #tzJ::after{font-size:1.05rem!important;letter-spacing:2px;white-space:nowrap}
 .hide{display:none!important}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 45%,transparent 52%,rgba(2,2,12,.42) 100%)}
@@ -72,9 +74,15 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/parcours.css?v=219747684be2">
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
-<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
+<script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
 <body>
 <div id="wrap"></div>
@@ -91,13 +99,13 @@ canvas{display:block}
 <div id="start" class="overlay edition" data-game="neon-jump" style="--scene:url('/assets/arcade/neon-jump.svg')">
   <div class="tag">aban news · Synthwave-Platformer</div>
   <h1>Neon Jump</h1>
-  <p class="railIntro"><b>3 Lichtschienen → 3 Impulse → Zielportal.</b><br>Spring auf und gleite bis zum Ende. Sprung löst dich von der Schiene. Nach einem Sturz bleiben Impulse gesichert.</p>
-  <p>Solo oder <b>zu zweit</b>: Checkpoints teilen, Tore mit Schaltern öffnen, gemeinsam ins Portal. <b>↺ / R:</b> zurück zum Checkpoint.</p>
-  <p style="font-size:.85rem;color:#a890b8"><b style="color:#ff7ad9">P1:</b> A/D + W · <b style="color:#5ef2ff">P2:</b> ←/→ + ↑ · 2× springen möglich · Handy: Solo mit Tipp-Zonen</p>
-  <p><a href="/neon-jump-kampagne.html" target="_top" style="color:#5ef2ff;font-weight:700">Neu: Die Kampagne mit 42 Leveln, sechs Endgegnern und bis zu vier Spielern</a></p>
+  <p class="railIntro">Gleite über drei Lichtschienen zum Portal.</p>
   <div id="lvlSel" style="margin:6px 0;display:flex;gap:8px;justify-content:center"></div>
   <div class="launchButtons"><button class="btn" id="startBtn">🤝 Koop starten ▶</button>
   <button class="btn ghost" id="soloBtn">🏃 Solo starten</button></div>
+  <details><summary>Steuerung &amp; Teamtricks</summary><p>Drei Münzen in Folge aktivieren den <b>Team-Magneten</b>. Öffnet die Tore und springt gemeinsam ins Portal. ↺ / R bringt euch zurück.</p>
+  <p style="font-size:.85rem;color:#a890b8"><b style="color:#ff7ad9">P1:</b> A/D + W · <b style="color:#5ef2ff">P2:</b> ←/→ + ↑ · 2× springen möglich · Handy: Solo mit Tipp-Zonen</p></details>
+  <p><a href="/neon-jump-kampagne.html">Zur Kampagne · 42 Level</a></p>
   <div id="charPick">
     <div class="cpLbl">Dein Charakter · optional</div>
     <div id="charPrev"></div>
@@ -258,7 +266,7 @@ var rtOpt={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter};
 // Szene-RenderTarget in ECHTER Geräte-Auflösung (DW×DH) statt CSS-Pixeln → kein Hochskalier-Matsch/Pixel.
 // WebGL2-Multisample (4×) für Kanten-AA im RT, sonst normaler RT-Fallback.
 var rtScene;
-if(renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget){rtScene=new THREE.WebGLMultisampleRenderTarget(DW,DH,rtOpt);if(rtScene.samples!==undefined)rtScene.samples=IS_MOBILE?2:4;}
+if(!matchMedia("(pointer:coarse)").matches&&renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget){rtScene=new THREE.WebGLMultisampleRenderTarget(DW,DH,rtOpt);if(rtScene.samples!==undefined)rtScene.samples=IS_MOBILE?2:4;}
 else rtScene=new THREE.WebGLRenderTarget(DW,DH,rtOpt);
 var bw=Math.max(1,DW>>2),bh=Math.max(1,DH>>2); // Bloom-Blur in Viertel-Auflösung (weich + günstig)
 var rtA=new THREE.WebGLRenderTarget(bw,bh,rtOpt),rtB=new THREE.WebGLRenderTarget(bw,bh,rtOpt);
@@ -592,7 +600,9 @@ var PL=[freshP(3,2.2),freshP(5,2.2)];
 var coins=0,deaths=0,running=false,paused=false,won=false,elapsed=0,last=performance.now();
 var inp=[{L:false,R:false,J:false},{L:false,R:false,J:false}];
 var shake=0;
+var goldRun=0,goldUntil=0,magnetUntil=0;
 function resetRun(){
+  goldRun=goldUntil=magnetUntil=0;
   buildLevel(curLvl);
   PL=coopMode?[freshP(3,2.2),freshP(5,2.2)]:[freshP(4,2.2)];
   runnerMeshes[1].visible=coopMode;band.visible=coopMode;pGlow2.visible=coopMode;
@@ -603,14 +613,14 @@ function resetRun(){
   inp=[{L:false,R:false,J:false},{L:false,R:false,J:false}];}
 function respawn(pi,manual){ /* J1: zerbröselte Crumble-Plattformen wiederherstellen — sonst harter Softlock in linearen Passagen */
   for(var _ci=0;_ci<PLAT.length;_ci++){var _cp=PLAT[_ci];if(_cp.crumble&&(_cp.gone||_cp.cT>0)){_cp.gone=false;_cp.cT=0;if(_cp.m){_cp.m.visible=true;_cp.m.rotation.z=0;}}}
-  var p=PL[pi];p.x=p.ckX;p.y=p.ckY;p.vx=0;p.vy=0;p.atGoal=false;p.onGround=false;p.coyote=0;p.jumps=0;p.jbuf=0;Rails.resetPlayer(p);portalCharge=0;if(!manual)deaths++;shake=manual?0.12:0.55;beep(manual?330:140,.2,"sawtooth",.06);
+  goldRun=0;var p=PL[pi];p.x=p.ckX;p.y=p.ckY;p.vx=0;p.vy=0;p.atGoal=false;p.onGround=false;p.coyote=0;p.jumps=0;p.jbuf=0;Rails.resetPlayer(p);portalCharge=0;if(!manual)deaths++;shake=manual?0.12:0.55;beep(manual?330:140,.2,"sawtooth",.06);
   railNotice="Zurück am Checkpoint · "+railState.count+" Impulse bleiben gesichert.";railNoticeT=2.5;}
 function retryCheckpoint(){if(!running||paused)return;clearInput();PL.forEach(function(p,i){respawn(i,true);});}
 document.getElementById("retryBtn").onclick=retryCheckpoint;
 function doJump(p){if(p.coyote>0||p.jumps<2){p.vy=JUMPV*(p.jumps===0?1:0.92);p.coyote=0;p.jumps++;p.sq=0.6;beep(560+p.jumps*90,.08,"square",.05);
   if(p.jumps>=2)burst(p.x,p.y-0.1,[FXC.dj2a,FXC.dj2b],3.4);   // Doppelsprung: Cyan + Magenta
   else spawnRing(p.x,p.y-0.6,FXC.dj1,0.34,2.0);}}             // 1. Sprung: dezenter Violett-Puls
-function clearInput(){inp.forEach(function(i){i.L=i.R=i.J=false;});}
+function clearInput(){laufFinger=null;if(touchEl)delete touchEl.dataset.lauf;inp.forEach(function(i){i.L=i.R=i.J=false;});}
 function setPaused(value){if(!running)return;paused=value;clearInput();last=performance.now();
   document.getElementById("pauseLayer").classList.toggle("hide",!paused);
   document.getElementById("pauseBtn").textContent=paused?"▶":"⏸";musSync();}
@@ -631,13 +641,37 @@ addEventListener("keyup",function(e){var k=e.key.toLowerCase();
   if(k==="a")inp[0].L=false;if(k==="d")inp[0].R=false;
   if(k==="arrowleft")inp[coopMode?1:0].L=false;if(k==="arrowright")inp[coopMode?1:0].R=false;});
 var touchEl=document.getElementById("touch");
-document.getElementById("tzL").addEventListener("touchstart",function(e){if(paused)return;inp[0].L=true;e.preventDefault();},{passive:false});
-document.getElementById("tzL").addEventListener("touchend",function(){inp[0].L=false;});
-document.getElementById("tzL").addEventListener("touchcancel",function(){inp[0].L=false;});
-document.getElementById("tzR").addEventListener("touchstart",function(e){if(paused)return;inp[0].R=true;e.preventDefault();},{passive:false});
-document.getElementById("tzR").addEventListener("touchend",function(){inp[0].R=false;});
-document.getElementById("tzR").addEventListener("touchcancel",function(){inp[0].R=false;});
-document.getElementById("tzJ").addEventListener("touchstart",function(e){if(paused)return;if(!running)startGame(false);else inp[0].J=true;e.preventDefault();},{passive:false});
+// Der Laufdaumen kann die Seite wechseln. Ein zweiter Finger springt unabhängig.
+var laufFinger=null;
+function laufRichtung(x){
+  var mitte=touchEl.clientWidth*.33;
+  if(Math.abs(x-mitte)<4 && (inp[0].L||inp[0].R))return;
+  inp[0].L=x<mitte;inp[0].R=!inp[0].L;
+  touchEl.dataset.lauf=inp[0].L?"L":"R";
+}
+touchEl.addEventListener("touchstart",function(e){
+  if(paused)return;
+  e.preventDefault();
+  for(var t of e.changedTouches){
+    if(t.target.id==="tzJ"){
+      if(!running)startGame(false);else inp[0].J=true;
+    }else if(laufFinger===null){
+      laufFinger=t.identifier;laufRichtung(t.clientX);
+    }
+  }
+},{passive:false});
+touchEl.addEventListener("touchmove",function(e){
+  if(paused)return;
+  for(var t of e.changedTouches)if(t.identifier===laufFinger)laufRichtung(t.clientX);
+  e.preventDefault();
+},{passive:false});
+function laufEnde(e){
+  for(var t of e.changedTouches)if(t.identifier===laufFinger){
+    laufFinger=null;inp[0].L=inp[0].R=false;delete touchEl.dataset.lauf;
+  }
+}
+touchEl.addEventListener("touchend",laufEnde);
+touchEl.addEventListener("touchcancel",laufEnde);
 // ---- Level-Auswahl ----
 function renderLvlSel(){var el=document.getElementById("lvlSel");if(!el)return;el.innerHTML="";
   LEVELS.forEach(function(L,i){var b=document.createElement("button");
@@ -652,10 +686,19 @@ function startGame(coop){
   if(IS_MOBILE)touchEl.style.display="block";
   musSync();}
 function showBest(){var b=bestT();document.getElementById("best2").textContent=b>0?("🏆 Beste Zeit L1: "+b+"s"):"";}
-function finish(win){document.getElementById("retryBtn").classList.add("hide");document.getElementById("railHud").classList.add("hide");setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;won=win;musSync();shake=win?0.4:0.6;touchEl.style.display="none";var _wp=document.getElementById("waitP");if(_wp)_wp.classList.add("hide");
+window.duellStopp=function(){setPaused(true);};
+window.duellStart=function(){
+  document.getElementById("over").style.setProperty("display","none","important");
+  curLvl=0;
+  startGame(false);
+  setInterval(function(){if(running)window.duellStand({zahl:railState.count,wert:0});},500);
+};
+function finish(win){
+  if(!win)globalThis.Sternpass?.abbruch?.();
+  window.duellStand?.({zahl:railState.count,wert:win?100000000-Math.round(elapsed*100):-1,ende:true});document.getElementById("retryBtn").classList.add("hide");document.getElementById("railHud").classList.add("hide");setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;won=win;musSync();shake=win?0.4:0.6;touchEl.style.display="none";var _wp=document.getElementById("waitP");if(_wp)_wp.classList.add("hide");
   if(win){for(var gi=0;gi<FXC.goal.length;gi++)spawnRing(goalX,goalY+1,FXC.goal[gi],0.7,4+gi*1.1);} // Ziel: bunter Feier-Puls
   var secs=Math.floor(elapsed);
-  if(win){var stars=(coins>=coinMeshes.length?"⭐⭐⭐":(deaths===0?"⭐⭐":"⭐"));
+  if(win){globalThis.Sternpass?.punkt(coins>=coinMeshes.length?3:deaths===0?2:1);var stars=(coins>=coinMeshes.length?"⭐⭐⭐":(deaths===0?"⭐⭐":"⭐"));
     try{var old=localStorage.getItem("nj_star"+curLvl)||"";if(stars.length>old.length)localStorage.setItem("nj_star"+curLvl,stars);}catch(e){}
     if(curLvl===0){var b=bestT(),rec=(b===0||secs<b);if(rec)setBestT(secs);}}
   document.getElementById("overTag").textContent=win?("Level "+(curLvl+1)+" geschafft!"):"Game Over";
@@ -677,7 +720,12 @@ if(IS_MOBILE){ // 📱 klare Beschriftung: auf dem Handy gibt es (noch) nur Solo
 document.getElementById("shareBtn").onclick=function(){var txt="Neon Jump ⚡ Lichtschienen · Level "+(curLvl+1)+" in "+Math.floor(elapsed)+"s · "+railState.count+"/3 Impulse · "+coins+" Münzen\nSpring auf die Lichtschienen, sichere 3 Impulse und öffne das Zielportal — solo oder zu zweit.\nGratis spielen: https://abannews.com/neon-jump.html";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
 function overlaps(ax,ay,bx,by,bw2,bh2){return Math.abs(ax-bx)<HW+bw2 && Math.abs(ay-by)<HH+bh2;}
 // ---- Hauptschleife ----
+function kinopuffer(){DW=Math.max(1,Math.round(W*PR));DH=Math.max(1,Math.round(H*PR));rtScene.setSize(DW,DH);bw=Math.max(1,DW>>2);bh=Math.max(1,DH>>2);rtA.setSize(bw,bh);rtB.setSize(bw,bh);}
+var bildTakt;
 function loop(now){
+  if(!bildTakt)bildTakt=window.AbanBildtakt?.(renderer,function(wert){PR=wert;kinopuffer();})||function(){};
+  bildTakt(now);
+
   gridMesh.material.uniforms.uT.value=now*0.0005;
   requestAnimationFrame(loop);
   var dt=Math.max(0,Math.min(0.033,(now-last)/1000)); last=now;
@@ -702,8 +750,8 @@ function loop(now){
       P.vy-=GRAV*dt;
       P.coyote=P.onGround?0.1:Math.max(0,P.coyote-dt);
       if(IN.J){P.jbuf=0.12;IN.J=false;}
-      P.jbuf=Math.max(0,P.jbuf-dt);
       if(P.jbuf>0&&(P.coyote>0||P.jumps<2)){doJump(P);P.jbuf=0;}
+      else P.jbuf=Math.max(0,P.jbuf-dt);
       // X
       P.x+=P.vx*dt;
       for(i=0;i<PLAT.length;i++){var pl2=PLAT[i];if(pl2.gone)continue;if(overlaps(P.x,P.y,pl2.x,pl2.y,pl2.w/2,pl2.h/2)){if(P.x<pl2.x)P.x=pl2.x-pl2.w/2-HW;else P.x=pl2.x+pl2.w/2+HW;P.vx=0;}}
@@ -712,7 +760,7 @@ function loop(now){
       P.y+=P.vy*dt;P.onGround=false;
       for(i=0;i<PLAT.length;i++){var p3=PLAT[i];if(p3.gone)continue;
         if(overlaps(P.x,P.y,p3.x,p3.y,p3.w/2,p3.h/2)){
-          if(P.vy<=0){if(P.vy<-11){P.sq=0.55;shake=Math.max(shake,0.18);}
+          if(P.vy<=0){if(P.vy<-11){spawnRing(P.x,p3.y+p3.h/2,piU?FXC.dj2a:FXC.dj2b,.26,1.9);P.sq=0.55;shake=Math.max(shake,0.18);}
             P.y=p3.y+p3.h/2+HH;P.vy=0;P.onGround=true;P.jumps=0;
             if(p3.mv){P.x+=p3.dx||0;P.y+=p3.dy||0;}
             if(p3.spring){P.vy=JUMPV*1.55;P.onGround=false;P.sq=0.45;beep(740,.12,"square",.06);
@@ -731,7 +779,18 @@ function loop(now){
         PL.forEach(function(q){if(q.ckX<ck.x){q.ckX=ck.x;q.ckY=ck.y+1;}});burst(ck.x,ck.y,[FXC.check,FXC.checkHi],3.6);beep(880,.1,"triangle",.05);beep(1108,.14,"triangle",.05);}}
       // Münzen
       for(i=0;i<coinMeshes.length;i++){var cm2=coinMeshes[i];if(cm2.userData.got)continue;var C=COINS[i];
-        if(Math.abs(P.x-C.x)<0.9&&Math.abs(P.y-C.y)<1.1){cm2.userData.got=true;cm2.visible=false;coins++;spawnRing(C.x,C.y,FXC.coin,0.4,2.6);beep(1046,.08,"triangle",.05);}}
+        var magnet=elapsed<magnetUntil;
+        if((Math.abs(P.x-C.x)<.9&&Math.abs(P.y-C.y)<1.1)||(magnet&&Math.hypot(P.x-C.x,P.y-C.y)<3.35)){
+          cm2.userData.got=true;cm2.visible=false;coins++;
+          if(!magnet){
+            goldRun=elapsed<=goldUntil?goldRun+1:1;goldUntil=elapsed+3;
+            if(goldRun===3){
+              magnetUntil=elapsed+5;goldRun=0;
+              PL.forEach(function(q){burst(q.x,q.y,[FXC.coin,FXC.checkHi],4.4);});
+            }
+          }
+          spawnRing(C.x,C.y,FXC.coin,0.4,2.6);beep(magnet?1568:1046+goldRun*128,.08,"triangle",.05);
+        }}
       // Ziel
       P.atGoal=(Rails.ready(railState)&&Math.abs(P.x-goalX)<2.2&&P.y>goalY-3&&P.y<goalY+4);
       P.sq=Math.min(1,P.sq+dt*4);
@@ -815,7 +874,8 @@ function loop(now){
   var cx2=PL[1]?(PL[0].x+PL[1].x)/2:PL[0].x;
   var cy2=PL[1]?Math.max(1,(PL[0].y+PL[1].y)/2):Math.max(1,PL[0].y);
   var dist=PL[1]?Math.hypot(PL[0].x-PL[1].x,PL[0].y-PL[1].y):0;
-  camera.position.x+=((cx2+3)-camera.position.x)*(1-Math.pow(0.88,dt*60));
+  var lead=PL[1]?0:Math.max(-3,Math.min(3,PL[0].vx*.32));
+  camera.position.x+=((cx2+1.5+lead)-camera.position.x)*(1-Math.pow(0.88,dt*60));
   camera.position.y+=((cy2+3.4)-camera.position.y)*(1-Math.pow(0.92,dt*60));
   // Zoom: weiter raus als zuvor (Basis 17->20), auf Hochformat zusätzlich zurück (mehr Vorausschau)
   var aspect=W/H,tz0=20+(aspect<1?Math.min(8,(1-aspect)*14):0);
@@ -853,7 +913,7 @@ function loop(now){
   updHUD();
   renderBloom();
 }
-function updHUD(){document.getElementById("coins").textContent=coins;document.getElementById("deaths").textContent=deaths;document.getElementById("time").textContent=Math.floor(elapsed)+"s";
+function updHUD(){document.getElementById("coins").textContent=coins+(elapsed<magnetUntil?" 🧲 "+Math.ceil(magnetUntil-elapsed):elapsed<goldUntil&&goldRun?" · "+goldRun+"/3":"");document.getElementById("deaths").textContent=deaths;document.getElementById("time").textContent=Math.floor(elapsed)+"s";
   if(!railState)return;var ready=Rails.ready(railState),riding=PL.some(function(p){return p.railId>=0;});
   var progress=portalCharge>0?"Zielportal · Transfer "+(Math.floor(portalCharge*4)*25)+" %":"Lichtschienen · "+railState.count+" / 3 Impulse";
   var hint=railNoticeT>0?railNotice:(ready?(coopMode?"Portal offen → gemeinsam ins Ziel!":"Portal offen → ins Ziel!"):(riding?"Gleiten → Impuls am Ende · Sprung: abspringen":"Schiene "+(railState.count+1)+" → im Sprung einrasten · ↺ Checkpoint für neuen Anlauf"));
@@ -864,7 +924,7 @@ function updHUD(){document.getElementById("coins").textContent=coins;document.ge
 }
 buildLevel(curLvl);renderLvlSel();showBest();buildPicker();applyChar();requestAnimationFrame(loop);
 addEventListener("resize",function(){W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);
-  DW=Math.max(1,Math.round(W*PR));DH=Math.max(1,Math.round(H*PR));rtScene.setSize(DW,DH);bw=Math.max(1,DW>>2);bh=Math.max(1,DH>>2);rtA.setSize(bw,bh);rtB.setSize(bw,bh);});
+  kinopuffer();});
 
 /* ===================== 🌲 Stations-Modus (Wildnis-Fusion): läuft als Iframe-Station in neon-wildnis =====================
    Ausserhalb des Iframes (window.parent===window) ändert sich NICHTS am Verhalten. */

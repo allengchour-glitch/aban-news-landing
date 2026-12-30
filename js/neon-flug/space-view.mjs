@@ -54,6 +54,89 @@ function surface(size, paint) {
   m.wrapS = m.wrapT = T.RepeatWrapping;
   return m;
 }
+// Einmalig gebackene Staubbänder. Das zyklische Rauschfeld schließt am Meridian.
+function nebula(g, n) {
+  const rnd = random(5317);
+  const grid = Float32Array.from({ length: 65536 }, () => rnd() - 0.5);
+  function noise(x, y, period) {
+    const i = Math.floor(x),
+      j = Math.floor(y);
+    const mask = Math.min(period, 256) - 1;
+    const a = i & mask,
+      b = (i + 1) & mask;
+    const c = (j & 255) << 8,
+      d = ((j + 1) & 255) << 8;
+    let u = x - i,
+      v = y - j;
+    u *= u * (3 - 2 * u);
+    v *= v * (3 - 2 * v);
+    return (
+      (grid[c + a] * (1 - u) + grid[c + b] * u) * (1 - v) +
+      (grid[d + a] * (1 - u) + grid[d + b] * u) * v
+    );
+  }
+  const image = g.createImageData(n, n),
+    data = image.data;
+  for (let x = 0; x < n; x++) {
+    const u = x / n,
+      ridge = 0.46 + 0.125 * Math.sin(tau * u * 2 + 0.55);
+    for (let y = 0; y < n; y++) {
+      const v = y / n,
+        k = (y * n + x) * 4;
+      data[k] = 3;
+      data[k + 1] = 7;
+      data[k + 2] = 19;
+      data[k + 3] = 255;
+      if (Math.abs(v - ridge) > 0.28) continue;
+      const warp = noise(u * 16, v * 10, 16);
+      const r = Math.abs(v - ridge + 0.093 * warp);
+      let f = 0;
+      for (let p = 32; p <= 1024; p *= 2)
+        f += (noise(u * p + warp * 3, v * p * 0.6 + warp, p) * 32) / p;
+      const mist = Math.max(0, 1 - r * 4.7) ** 2;
+      const ridgeLight = Math.max(0, 1 - Math.abs(f + 0.09) * 6);
+      const cloud = mist * Math.max(0, 0.5 + f + ridgeLight * 0.36);
+      const heat = Math.max(0, Math.min(1, 0.5 + warp * 2 + f * 0.6));
+      data[k] += cloud * (18 + 183 * heat);
+      data[k + 1] += cloud * (84 + 24 * heat);
+      data[k + 2] += cloud * (179 - 107 * heat);
+    }
+  }
+  g.putImageData(image, 0, 0);
+  for (let j = 0; j < 3400; j++) {
+    const x = rnd() * n,
+      y = rnd() * n,
+      size = rnd() ** 8;
+    g.fillStyle = j % 3 ? "#bdeeff88" : "#ffe1acaa";
+    g.fillRect(x, y, 0.45 + size, 0.45 + size);
+    if (size > 0.96) {
+      g.fillStyle = "#bbddff44";
+      g.fillRect(x - 3, y, 7, 1);
+      g.fillRect(x, y - 2, 1, 5);
+    }
+  }
+}
+
+// Mehrere glühende Gasblasen bilden einen Feuerball mit dunklen Zwischenräumen.
+function fireball(g, n) {
+  const rnd = random(126);
+  g.globalCompositeOperation = "lighter";
+  for (let j = 0; j < 94; j++) {
+    const angle = rnd() * tau,
+      dist = Math.sqrt(rnd()) * 0.34 * n;
+    const x = n * 0.5 + dist * Math.sin(angle),
+      y = n * 0.5 + dist * Math.cos(angle);
+    const r = n * (0.04 + 0.13 * rnd());
+    const flame = g.createRadialGradient(x, y, 0, x, y, r);
+    flame.addColorStop(0, "#ffefa5ca");
+    flame.addColorStop(0.45, "#ff711794");
+    flame.addColorStop(0.8, "#ae250732");
+    flame.addColorStop(1, "#830d0000");
+    g.fillStyle = flame;
+    g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+}
+
 function sky(scene, tex) {
   const rnd = random(324);
   const stars = new T.BufferGeometry(),
@@ -80,30 +163,13 @@ function sky(scene, tex) {
       }),
     ),
   );
-  const gas = surface(1024, (g, n) => {
-    g.fillStyle = "#030718";
-    g.fillRect(0, 0, n, n);
-    for (let i = 0; i < 2200; i++) {
-      const x = rnd() * n,
-        y =
-          n *
-          (0.42 + 0.14 * Math.sin((x / n) * tau) + (rnd() + rnd() - 1) * 0.22);
-      const r = 4 + rnd() ** 3 * 85;
-      const grad = g.createRadialGradient(x, y, 0, x, y, r);
-      grad.addColorStop(
-        0,
-        i % 5 === 0 ? "#ffa26526" : i % 3 ? "#4646a622" : "#06021e44",
-      );
-      grad.addColorStop(1, "#00001100");
-      g.fillStyle = grad;
-      g.fillRect(x - r, y - r, 2 * r, 2 * r);
-    }
-  });
+  const gas = surface(1024, nebula);
   mesh(
     scene,
     new T.SphereGeometry(4200, 28, 16),
     new T.MeshBasicMaterial({
       map: gas,
+      toneMapped: false,
       side: T.BackSide,
       fog: false,
       depthWrite: false,
@@ -135,7 +201,11 @@ function sky(scene, tex) {
     scene,
     new T.SphereGeometry(1800, 56, 34),
     new T.ShaderMaterial({
-      uniforms: { clouds: { value: clouds }, drift: { value: 0 }, relief: { value: false } },
+      uniforms: {
+        clouds: { value: clouds },
+        drift: { value: 0 },
+        relief: { value: false },
+      },
       vertexShader:
         "varying vec2 st; varying vec3 N; varying vec3 eye;void main(){st=uv;N=normal;vec4 wp=modelMatrix*vec4(position,1.);eye=cameraPosition-wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}",
       fragmentShader: `uniform sampler2D clouds; uniform float drift; uniform bool relief;varying vec2 st;varying vec3 N;varying vec3 eye;
@@ -143,13 +213,21 @@ function sky(scene, tex) {
  float lit=clamp(dot(n,normalize(vec3(.65,.5,-.36)))*1.6,0.,1.);
  vec3 land=texture2D(clouds,st*vec2(6.,4.)).rgb*.74+texture2D(clouds,st*vec2(35.,18.)).rgb*.28;
  // Höhenversatz und versetzte Wolkenschatten am Tag-Nacht-Übergang.
+ vec3 night=vec3(0.);
  if(relief){
  vec2 wind=st*vec2(8.,5.)+vec2(drift,0.)+n.xy*.08;
  float cloud=smoothstep(.11,.36,texture2D(clouds,wind).b);
  float shadow=smoothstep(.11,.36,texture2D(clouds,wind+vec2(.006,.004)).b);
+ // Siedlungen auf der Nachtseite, unterhalb der Wolkendecke.
+ vec2 district=floor(st*vec2(2400.,1200.));
+ float lamp=fract(sin(dot(district,vec2(12.9898,78.233)))*43758.5453);
+ float city=smoothstep(.14,.31,land.b)*smoothstep(.84,1.,lamp);
+ float arc=abs(n.y+.032*sin(st.x*62.83+drift*8.));
+ night=(1.-lit)*(1.-cloud*.8)*(vec3(1.,.58,.24)*city+
+  vec3(.02,.36,.32)*(1.-smoothstep(.0,.06,abs(arc-.77)))*(.5+.5*sin(st.x*427.26)));
  land=mix(land*(1.-shadow*.38),mix(vec3(.97,.48,.28),vec3(.74,.90,1.),lit),cloud*.52);
  }
- vec3 c=mix(vec3(.016,.04,.09),land,lit*.86)+vec3(.08,.33,.65)*edge+vec3(.45,.42,.36)*pow(edge,4.);
+ vec3 c=night+mix(vec3(.016,.04,.09),land,lit*.86)+vec3(.08,.33,.65)*edge+vec3(.45,.42,.36)*pow(edge,4.);
  gl_FragColor=vec4(c,1.);}`,
     }),
     -180,
@@ -157,20 +235,38 @@ function sky(scene, tex) {
     -1420,
   );
   planet.renderOrder = 2;
-  const sun = glow(scene, tex, 0xff853c, 1160, 1030, 215, -2120);
+  const sun = glow(scene, tex, 0xff853c, 1160, 485, 485, -2120);
   sun.material.fog = false;
-  const halo = glow(scene, tex, 0xffc077, 300, 1030, 215, -2110);
+  const halo = glow(scene, tex, 0xffc077, 300, 485, 485, -2110);
   halo.scale.x = 2050;
   halo.scale.y = 47;
   halo.material.fog = false;
   mesh(
     scene,
     new T.SphereGeometry(46, 16, 10),
-    new T.MeshBasicMaterial({ color: 0xfff7d9, fog: false }),
-    1030,
-    215,
+    new T.MeshBasicMaterial({ color: 0xfff7d9, fog: false, toneMapped: false }),
+    485,
+    485,
     -2110,
   );
+  // Kleine Reflexionskarte für Cockpit, Tragflächen und Träger.
+  const env = document.createElement("canvas");
+  env.width = 256;
+  env.height = 128;
+  const ctx = env.getContext("2d");
+  ctx.drawImage(gas.image, 0, 0, 256, 128);
+  const horizon = ctx.createLinearGradient(0, 56, 0, 116);
+  horizon.addColorStop(0, "#66bfff00");
+  horizon.addColorStop(0.16, "#98dbff");
+  horizon.addColorStop(0.22, "#305178");
+  horizon.addColorStop(1, "#0a1022");
+  ctx.fillStyle = horizon;
+  ctx.fillRect(0, 56, 256, 72);
+  ctx.fillStyle = "#ffca8a";
+  ctx.fillRect(68, 48, 7, 9);
+  planet.userData.env = new T.CanvasTexture(env);
+  planet.userData.env.mapping = T.EquirectangularReflectionMapping;
+  planet.userData.env.encoding = T.sRGBEncoding;
   return planet;
 }
 // Kleine Segmente, Fenster und Leuchtringe auf eine gemeinsame Textur zeichnen.
@@ -230,12 +326,12 @@ function carrier(world, tex, full) {
   const faces = full ? [] : [nozzle(false), nozzle(true)];
   const skin = !full
       ? new T.MeshLambertMaterial({ map: panels })
-      : new T.MeshPhongMaterial({
+      : new T.MeshStandardMaterial({
           map: panels,
           bumpMap: panels,
           bumpScale: 0.22,
-          specular: 0x536784,
-          shininess: 18,
+          metalness: 0.62,
+          roughness: 0.42,
         }),
     iron = mat(0x101927),
     edge = mat(0x354052),
@@ -504,15 +600,40 @@ export class SpaceView {
       root.add(g);
       return g;
     });
+    // Leuchtring mit schmaler Innenkante, segmentiertem Lauflicht und Lichtsaum.
+    // Alle sechs Tore teilen sich Geometrie und Material.
+    const rimGeometry = new T.RingGeometry(4, 6, 96);
+    this.gateLight = new T.ShaderMaterial({
+      transparent: true,
+      side: T.DoubleSide,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+      uniforms: { phase: { value: 0 } },
+      vertexShader: `
+        varying vec2 local;
+        void main(){
+          local=position.xy;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+        }`,
+      fragmentShader: `
+        varying vec2 local;
+        uniform float phase;
+        void main(){
+          float d=length(local)-5.;
+          float a=atan(local.y,local.x);
+          float pulse=.7+.3*cos(3.*a-phase);
+          float band=1.-smoothstep(.07,.145,abs(d));
+          float rim=1.-smoothstep(.022,.072,abs(d+.23));
+          float notch=smoothstep(.08,.22,abs(sin(12.*a)));
+          float glow=pow(max(0.,1.-abs(d)),3.)*pulse;
+          vec3 color=vec3(.02,.64,.94)*glow*.78+
+            vec3(.36,1.,.93)*band*(.36+.64*notch)+
+            vec3(.74,1.,.94)*rim*pulse;
+          gl_FragColor=vec4(color,1.);
+        }`,
+    });
     this.gates = field(0).gates.map((p) =>
-      mesh(
-        root,
-        new T.TorusGeometry(5, 0.14, 6, 40),
-        hot(0x70ffe7),
-        p.x,
-        p.y,
-        p.z,
-      ),
+      mesh(root, rimGeometry, this.gateLight, p.x, p.y, p.z),
     );
     const bolt = new T.CylinderGeometry(0.094, 0.094, 6, 5);
     bolt.rotateX(Math.PI / 2);
@@ -526,6 +647,7 @@ export class SpaceView {
       (color) => new T.Color(color),
     );
     root.add(this.bolts);
+    this.fire = surface(256, fireball);
     this.bursts = objectPool(16, () => glow(root, tex, 0xff8e31, 6, 0, 0, 0));
     const spark = new T.BufferGeometry();
     this.sparks = new Float32Array(16 * 18 * 6);
@@ -578,25 +700,15 @@ export class SpaceView {
         }),
       ),
     );
-    this.trails = objectPool(4, (i) => {
+    this.trails = objectPool(4, () => {
       const g = new T.BufferGeometry(),
-        col = [];
-      for (let j = 0; j < 25; j++) {
-        const k = (1 - j / 24) ** 2;
-        for (let side = 0; side < 2; side++)
-          col.push(
-            k * (i < 2 ? 0.22 : 1),
-            k * (i < 2 ? 0.91 : 0.39),
-            k * (i < 2 ? 1 : 0.08),
-          );
-        if (j < 24) {
-          const a = 2 * j;
-          g.userData.faces ??= [];
-          g.userData.faces.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
-        }
+        faces = [];
+      for (let j = 0; j < 24; j++) {
+        const a = 2 * j;
+        faces.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
       }
-      g.setIndex(g.userData.faces);
-      g.setAttribute("color", new T.Float32BufferAttribute(col, 3));
+      g.setIndex(faces);
+      g.setAttribute("color", new T.BufferAttribute(new Float32Array(150), 3));
       g.setAttribute(
         "position",
         new T.BufferAttribute(new Float32Array(150), 3),
@@ -623,6 +735,16 @@ export class SpaceView {
       cam = this.camera,
       w = innerWidth,
       h = innerHeight;
+    // In Three r128 vor compile() vorfiltern, damit kein verschachtelter
+    // Renderdurchlauf den aktuellen Lichtzustand der Szene zurücksetzt.
+    if (this.full && !this.reflection) {
+      const generator = new T.PMREMGenerator(this.renderer);
+      const source = this.planet.userData.env;
+      this.reflection = generator.fromEquirectangular(source);
+      source.dispose();
+      generator.dispose();
+    }
+    this.scene.environment = this.full ? this.reflection.texture : null;
     this.planet.material.uniforms.relief.value = !this.low;
     if (!reduced && !this.low)
       this.planet.material.uniforms.drift.value += Math.min(dt, 0.05) * 0.002;
@@ -708,17 +830,29 @@ export class SpaceView {
       if (!h.length || s.t > h[0].t + 0.011) h.unshift({ pos, t: s.t, side });
       if (h.length > 25) h.pop();
       const attr = o.geometry.attributes.position;
+      const duration = ship.dash ? 0.5 : 0.33;
+      const color = o.geometry.attributes.color;
       let j = 0;
       for (const sample of h) {
         const age = s.t - sample.t;
-        if (age > (ship.dash ? 0.45 : 0.23)) break;
-        const w = (ship.dash ? 0.145 : 0.073) * (1 - j / 25);
+        if (age > duration) break;
+        const fade = Math.max(0, 1 - Math.max(age / duration, j / 24));
+        const w = (ship.dash ? 0.17 : 0.082) * fade;
+        const intensity = fade ** 3;
+        for (let k = 2 * j; k <= 2 * j + 1; k++)
+          color.setXYZ(
+            k,
+            intensity * (i < 2 ? 0.1 : 1),
+            intensity * (i < 2 ? 0.75 : 0.32),
+            intensity * (i < 2 ? 1 : 0.04),
+          );
         const a = sample.pos,
           u = sample.side;
         attr.setXYZ(2 * j, a.x - u.x * w, a.y - u.y * w, a.z - u.z * w);
         attr.setXYZ(2 * j + 1, a.x + u.x * w, a.y + u.y * w, a.z + u.z * w);
         j++;
       }
+      color.needsUpdate = true;
       attr.needsUpdate = true;
       o.geometry.setDrawRange(0, Math.max(0, j - 1) * 6);
       o.visible = !reduced && ship.hp > 0 && j > 1;
@@ -758,6 +892,7 @@ export class SpaceView {
         o.rotation.set(s.t * 0.41, s.t * 1.7, i);
       }
     });
+    this.gateLight.uniforms.phase.value = reduced ? 0 : clock * 3;
     this.gates.forEach(
       (o, i) => (o.visible = !s.duel && !s.collected.includes(i)),
     );
@@ -765,7 +900,8 @@ export class SpaceView {
     shots.count = Math.min(a.bolts.length, shots.instanceMatrix.count);
     shots.visible = shots.count > 0;
     for (let i = 0; i < shots.count; i++) {
-      const b = a.bolts[i], o = this.boltPose;
+      const b = a.bolts[i],
+        o = this.boltPose;
       o.position.copy(b);
       o.lookAt(this.boltAim.copy(b).add(b.v));
       o.scale.x = o.scale.y = b.pulse ? 4 : 1;
@@ -788,7 +924,12 @@ export class SpaceView {
       o.position.copy(f);
       o.scale.setScalar(r * (0.42 + u) * 1.7);
       o.material.opacity = Math.max(0, 1 - u) * (reduced ? 0.32 : 1);
-      o.material.color.setHex(f.kind === "gate" ? 0x36ffff : 0xff8225);
+      const fire = !this.low && (f.kind === "core" || f.kind === "kill");
+      o.material.map = fire ? this.fire : this.tex;
+      o.material.rotation = fire && !reduced ? u * 0.45 + i : 0;
+      o.material.color.setHex(
+        fire ? 0xffffff : f.kind === "gate" ? 0x36ffff : 0xff8225,
+      );
       if (u >= 1 || reduced) return;
       for (let j = 0; j < 18; j++) {
         const amp = r * Math.sqrt(u) * (0.54 + 0.4 * Math.sin(j * 45));
@@ -816,12 +957,13 @@ export class SpaceView {
       forward = v(p.f);
     const back = w < h ? 12 : 8.7;
     const pos = v(p).addScaledVector(forward, -back).addScaledVector(up, 2.55);
-    if (
-      !this.lastGoal ||
-      this.run !== s.runId ||
-      reduced ||
-      cam.position.distanceTo(pos) > 24
-    )
+    if (!reduced) {
+      // Leichte seitliche Kamerafahrt beim Einlenken, Blick bleibt auf dem Ziel.
+      pos.addScaledVector(right(p), -p.steer * (w < h ? 0.46 : 0.82));
+      pos.addScaledVector(up, 0.28 * Math.abs(p.steer));
+    }
+    const neueSicht = !this.lastGoal || this.run !== s.runId || reduced || cam.position.distanceTo(pos)>24;
+    if (neueSicht)
       cam.position.copy(pos);
     else followCamera(cam.position, this.lastGoal, pos, dt);
     this.lastGoal = pos;
@@ -830,12 +972,15 @@ export class SpaceView {
       cam.position.copy(p).addScaledVector(forward, -4).addScaledVector(up, 1);
     cam.up.copy(up);
     cam.aspect = w / h;
-    cam.fov =
+    const zielFov =
       (w < h ? 76 : 62) +
       (reduced ? 0 : Math.min(13, Math.max(0, p.speed - 32) * 0.24));
+    const nachlauf = neueSicht ? 1 : 1-Math.exp(-12*dt);
+    cam.fov += (zielFov-cam.fov)*nachlauf;
+    this.neigung = (this.neigung || 0)*(1-nachlauf) + (reduced ? 0 : -p.steer*.16)*nachlauf;
     cam.updateProjectionMatrix();
     cam.lookAt(v(p).addScaledVector(forward, 45));
-    cam.rotateZ(reduced ? 0 : -p.steer * 0.16);
+    cam.rotateZ(this.neigung);
     if (!reduced) {
       const impact = a.fx.find(
         (e) =>

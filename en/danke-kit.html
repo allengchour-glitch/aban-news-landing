@@ -32,18 +32,7 @@
   <h1>Your kit download</h1>
   <div class="box" id="box" role="status" aria-live="polite"><p>Open this page in an up-to-date browser with JavaScript enabled or contact support below. If you have already paid, please do not buy again.</p></div>
   <button class="btn" id="erneut" type="button" hidden>Check payment again</button>
-  <p class="muted">Support <a href="mailto:hallo@abannews.com" style="color:#92400e">hallo@abannews.com</a></p>
-  <details class="starthilfe">
-    <summary>New to ZIP files? Start here.</summary>
-    <ol>
-      <li><strong>Download:</strong> Once the payment check confirms your download is ready, select “Download kit” above. A ZIP file holds the files in your package.</li>
-      <li><strong>Find the file:</strong> Look in your browser's downloads or the “Downloads” folder. On a phone, try the “Files” or “My Files” app.</li>
-      <li><strong>Extract:</strong> Open the ZIP file and choose “Extract” or “Extract all”. On some devices, double-clicking or tapping is enough. Then open the resulting folder.</li>
-      <li><strong>Read the included instructions:</strong> Packages contain different formats and have different requirements. Start with your package's instructions before opening its other files.</li>
-    </ol>
-    <p class="muted">Download trouble? Check again above or contact support below. If you have already paid, do not buy again. Keep your download link and order reference private.</p>
-  </details>
-  <p class="muted"><a href="/en/" style="color:#6b7280">← home</a> · <a href="/en/shop.html" style="color:#6b7280">more kits</a></p>
+<script src="/js/kit-download.js"></script>
 <script>
   (function(){
     var box=document.getElementById('box');
@@ -65,6 +54,15 @@
     function passt(d){
       if(produkte.length)return d.slug===produkte[0];
       return d.slug===undefined||(typeof d.slug==='string'&&produktCode.test(d.slug));
+    }
+    function dateifehler(){
+      if(box.contains(document.activeElement)){
+        box.tabIndex=-1;
+        box.focus();
+      }
+      box.textContent='Payment confirmed. Your ZIP file is temporarily unavailable. Check the download again later or contact support. Please do not buy again.';
+      erneut.textContent='Check download again';
+      erneut.className='btn';
     }
     function pruefen(){
       if(erneut.disabled)return;
@@ -98,8 +96,7 @@
             box.textContent='Payment confirmed. We could not match a package to your order. Please do not buy again. Tell support the package name and purchase date. Keep this link private.';
             erneut.textContent='Check order again';
           } else if(status===503&&d&&d.code==='file_unavailable'){
-            box.textContent='Payment confirmed. Your ZIP file is temporarily unavailable. Check the download again later or contact support. Please do not buy again.';
-            erneut.textContent='Check download again';
+            dateifehler();
           } else if(httpOk&&d&&d.ok===true&&typeof d.url==='string'&&/^\/downloads\/kits\/[a-f0-9]{24}\.zip$/.test(d.url)){
             // passt() prüft die Produktkennung. Der Speichername ändert den geschützten Pfad nicht.
             erneut.textContent='Check download again';
@@ -108,6 +105,9 @@
             box.innerHTML='<p id="datei">Your kit is ready.<bdi>'+datei+'</bdi></p>'+
                           '<a class="btn" href="'+d.url+'" download="'+datei+'" aria-describedby="datei">📦 Download kit</a>'+
                           '<p class="muted">After saving, check your Downloads folder. Please keep the link private.</p>';
+            if(typeof kitDownload==='function'){
+              kitDownload(box.querySelector('a[download]'),erneut,'Loading ZIP …',dateifehler);
+            }
           } else {
             box.textContent='Could not unlock the download. If you just paid, wait a moment and check again. Please do not buy again.';
           }
@@ -121,6 +121,18 @@
     pruefen();
   })();
 </script>
+  <p class="muted">Support <a href="mailto:hallo@abannews.com" style="color:#92400e">hallo@abannews.com</a></p>
+  <details class="starthilfe">
+    <summary>New to ZIP files? Start here.</summary>
+    <ol>
+      <li><strong>Download:</strong> Once the payment check confirms your download is ready, select “Download kit” above. A ZIP file holds the files in your package.</li>
+      <li><strong>Find the file:</strong> Look in your browser's downloads or the “Downloads” folder. On a phone, try the “Files” or “My Files” app.</li>
+      <li><strong>Extract:</strong> Open the ZIP file and choose “Extract” or “Extract all”. On some devices, double-clicking or tapping is enough. Then open the resulting folder.</li>
+      <li><strong>Read the included instructions:</strong> Packages contain different formats and have different requirements. Start with your package's instructions before opening its other files.</li>
+    </ol>
+    <p class="muted">Download trouble? Check again above or contact support below. If you have already paid, do not buy again. Keep your download link and order reference private.</p>
+  </details>
+  <p class="muted"><a href="/en/" style="color:#6b7280">← home</a> · <a href="/en/shop.html" style="color:#6b7280">more kits</a></p>
 <script defer src="/js/announce.js"></script>
 </body>
 </html>

@@ -104,7 +104,12 @@
   function peerEngine(S, gameId, isHost, noRegen, broker) {
     // Nach der Raumwahl bleiben alle weiteren Plätze auf demselben Server.
     var pinned = broker === 0 || broker === 1;
-    S._broker = pinned ? broker : startBroker();
+    // Bei gleichzeitiger Schnellsuche denselben öffentlichen Raum beanspruchen,
+    // auch wenn die Geräte zuletzt unterschiedliche Vermittler genutzt haben.
+    // Auch bei Einladungen gemeinsam starten. Bei Ausfall bleibt der Ersatzserver verfügbar.
+    var paar = S.code === "DUEL" && /^abanpaar-(?:[0-9a-f]{20}|[0-9a-f]{32})$/.test(gameId);
+    var publikum = isHost && noRegen && (S.code === "OFEN" || /^PUB[A-F]$/.test(S.code));
+    S._broker = pinned ? broker : (paar || publikum) ? 0 : startBroker();
     if (!window.Peer) { S._setStatus("closed"); S._rej(new Error("PeerJS nicht geladen (js/vendor/peerjs.min.js)")); return; }
     var peer = null, main = null, fast = null, ever = false, byUs = false, dying = false /* absichtliches Zerstoeren — unterdrueckt den Reconnect-Handler */, tmo = null, tries = 0, brokerVersuche = 0;
     var lastRecv = 0, wd = null, reconns = 0, MAX_RECONN = 5;
@@ -292,7 +297,7 @@
     var netzNeu = false;
     function netzFehler() {
       if (!netzNeu) {
-        netzNeu = true;
+        netzNeu = true; S._andererWeg = true;
         if (weiterSuchen(false, true)) return;
       }
       S._netz = true;
@@ -409,7 +414,17 @@
     S.send = function (o) { try { if (main && main.open) main.send(o); else if (S.status !== "closed" && sendQ.length < 200) sendQ.push(o); } catch (e) {} }; /* 🩹 Schwarm4: puffern statt verwerfen — sonst gehen Boss-Treffer/GameOver im Reconnect-Fenster für immer verloren */
     S.sendFast = function (o) { try { if (fast && fast.open) fast.send(o); else if (main && main.open) main.send(o); } catch (e) {} };
     S.close = function () { byUs = true; clearTimeout(tmo); clearTimeout(rt); if (wd) clearInterval(wd); S._setStatus("closed"); try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {} };
-    boot();
+    // Beim Direktlink startet der Gast oft vor der Antwort mit den TURN-Zugängen.
+    // Kurze Obergrenze, damit ein langsamer Dienst den Raum nicht blockiert.
+    if ((paar || gameId === "abanabend2" || gameId === "tempelk1") && window.AbanNet && window.AbanNet.umleitung) {
+      var fristStart = setTimeout(beginnen, 1800);
+      function beginnen() {
+        if (!fristStart) return;
+        clearTimeout(fristStart); fristStart = null;
+        if (!byUs) boot();
+      }
+      window.AbanNet.umleitung().then(beginnen, beginnen);
+    } else boot();
   }
 
   // ===== Engine B: rohes WebRTC + BroadcastChannel-Signaling (nur Test) ====
@@ -547,6 +562,7 @@
 
   var MP = window.MP = {
     localMode: FORCE_LOCAL,
+    audioConfig: () => FORCE_LOCAL ? {iceServers:[]} : mpPeerCfg().config,
     makeCode: makeCode,
     host: function (gameId) {
       var S = mkSession("host", makeCode());
@@ -590,6 +606,30 @@
          erstellen" in den Timeout („Kein Vermittlungs-Server erreichbar",
          User-Screenshot). Ein Peer darf beliebig viele fremde IDs anwaehlen. */
       opt = opt || {};
+      // Die Geräte können unterschiedliche Vermittler gespeichert haben.
+      // Pro Vermittler genügt eine Anmeldung für alle öffentlichen Räume.
+      if (opt.broker == null && MP_BROKERS.length > 1) {
+        var treffer = [], fertigAnzahl = 0, beendet = false, teil = [];
+        function ende() {
+          if (beendet) return;
+          beendet = true;
+          teil.forEach(function (lauf) { lauf.abbrechen(); });
+          if (opt.fertig) opt.fertig(treffer);
+        }
+        MP_BROKERS.forEach(function (_, i) {
+          if (beendet) return;
+          teil.push(MP.suche(gameId, {
+            codes: opt.codes, frist: opt.frist, broker: i, raumId: opt.raumId,
+            fund: function (raum) {
+              if (beendet) return;
+              treffer.push(raum);
+              if (opt.fund) opt.fund(raum);
+            },
+            fertig: function () { if (++fertigAnzahl === MP_BROKERS.length) ende(); }
+          }));
+        });
+        return { abbrechen: ende };
+      }
       var codes = opt.codes || MP.PUBLIC, gefunden = [], tot = false;
       var frist = opt.frist || 7000, offen = codes.length;
       var peer = null, gesamtT = null;
@@ -601,7 +641,7 @@
       }
       if (!window.Peer || !codes.length) { setTimeout(fertig, 0); return { abbrechen: fertig }; }
       gesamtT = setTimeout(fertig, frist + 4000);
-      try { peer = new Peer(undefined, mpPeerCfg()); } catch (e) { fertig(); return { abbrechen: fertig }; }
+      try { peer = new Peer(undefined, mpPeerCfg(opt.broker)); } catch (e) { fertig(); return { abbrechen: fertig }; }
       peer.on("error", function (e) {
         /* peer-unavailable = dieser eine Raum ist leer — normal, NICHT der Peer kaputt */
         if (e && e.type === "peer-unavailable") return;
@@ -618,12 +658,12 @@
             if (--offen <= 0) fertig();
           }
           t = setTimeout(function () { schluss(null); }, frist);
-          try { c = peer.connect(pid(gameId, code), { reliable: true, label: "probe" }); } catch (e) { schluss(null); return; }
+          try { c = peer.connect(opt.raumId ? opt.raumId(code) : pid(gameId, code), { reliable: true, label: "probe" }); } catch (e) { schluss(null); return; }
           if (!c) { schluss(null); return; }
           c.on("open", function () { try { c.send(JSON.stringify({ t: "__lobby?" })); } catch (e) {} });
           c.on("data", function (d) {
             var m; try { m = JSON.parse(d); } catch (e) { return; }
-            if (m && m.t === "__lobby") schluss({ code: code, name: m.n || "?", spieler: m.p || 1, voll: !!m.voll });
+            if (m && m.t === "__lobby") schluss({ code: code, broker: opt.broker, name: String(m.n || "?").slice(0, 24), spieler: Math.max(1, Math.min(8, m.p | 0)), voll: !!m.voll });
           });
           c.on("close", function () { schluss(null); });
           c.on("error", function () { schluss(null); });
@@ -680,9 +720,9 @@
     // ⚡ 1-Tipp Schnell-Koop OHNE Code: erst versuchen einem Public-Raum beizutreten,
     // ist er leer -> selbst Host des Public-Raums werden. Kein Code-Austausch nötig.
     // Läuft eine Session-Kette (join → hostFixed → join …) und spiegelt sie in EINE Außen-Session.
-    quick: function (gameId, room) {
+    quick: function (gameId, room, broker) {
       // Public-Raum-Code: GENAU 4 Buchstaben aus dem erlaubten Alphabet (A–Z ohne I/O), keine Ziffern!
-      room = String(room || "PUBA").toUpperCase().replace(/[^A-HJ-NP-Z]/g, "").slice(0, 4);
+      room = String(room || "PUBA").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
       if (room.length !== 4) room = "PUBA";
       var outer = mkSession("quick", room);
       outer.code = room;
@@ -690,7 +730,7 @@
       function goNext() { /* abwechselnd: Host des Public-Raums werden ↔ erneut beitreten (kleiner Zufalls-Delay gegen Race) */
         phase++;
         var next = (phase % 2 === 1) ? function () { wire(MP._hostFixed(gameId, room)); }
-                                     : function () { wire(MP.join(gameId, room, undefined, 0)); };
+                                     : function () { wire(MP.join(gameId, room, broker, 0)); };
         retryT = setTimeout(function () { if (!closedByUs) next(); }, 250 + ((Math.random() * 500) | 0)); /* B2: stornierbar */
       }
       function settle() { /* B3: ready-Promise endgültig settlen (idempotent — _rej nach _res ist no-op) */
@@ -719,7 +759,7 @@
           }, 0);
         }
       }
-      wire(MP.join(gameId, room, undefined, 0)); // Phase 0: zuerst Beitreten versuchen
+      wire(MP.join(gameId, room, broker, 0)); // Phase 0: zuerst Beitreten versuchen
       outer.close = function () { closedByUs = true; if (retryT) clearTimeout(retryT); if (inner) inner.close(); settle(); outer._setStatus("closed"); };
       return outer;
     }

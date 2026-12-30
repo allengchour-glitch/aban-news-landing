@@ -1,0 +1,37 @@
+/* Die Anzeige sitzt direkt am vorhandenen Menüknopf. */
+html[data-stadtnetz] :is(#menuKey,[data-explore=menu],[data-fuss=menue]):after{content:"";position:absolute;right:0;bottom:0;border-radius:50%;background:#ffcc69;width:11px;height:11px;border:2px solid #fffbe8;box-shadow:0 1px 5px #09201f7d}
+html[data-stadtnetz=an] :is(#menuKey,[data-explore=menu],[data-fuss=menue]):after{background:#16ad68}
+html[data-stadtnetz=aus] :is(#menuKey,[data-explore=menu],[data-fuss=menue]):after{background:#818985}
+#mwGeschichte{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#112a29;color:#fff9e6;padding:0;margin:0;text-align:center}
+#mwGeschichte[open]{display:grid;place-content:center;justify-items:center;gap:20px}
+#mwGeschichte iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#mwGeschichte :is(button,strong){position:relative;z-index:1}
+#mwGeschichte button{background:#f8d07d;color:#193438;border-radius:22px;padding:12px 24px}
+@media(prefers-reduced-motion:no-preference){#mwGeschichte[open]{animation:mwFeuer .45s ease-out}@keyframes mwFeuer{from{clip-path:circle(0% at var(--x,50%) var(--y,85%))}to{clip-path:circle(150% at var(--x,50%) var(--y,85%))}}}
+#mwRaum{width:min(92vw,408px);max-height:88dvh;overflow:auto;padding:20px;box-sizing:border-box;background:#fffbed;color:#163f39;border:1px solid #eedca7;box-shadow:0 18px 78px #0a282c6b;border-radius:24px;text-align:left;font:650 15px/1.42 Nunito,system-ui,sans-serif}
+#mwRaum::backdrop{background:#102d33a3}
+#mwRaum header,#mwRaum .mwPerson{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#mwRaum h2,#mwRaum h3,#mwRaum p{margin:0}
+#mwRaum h2{font:850 29px Fraunces,Georgia,serif}
+#mwRaum small{font-weight:900;color:#166557}
+#mwRaum button{background:#126557;color:#fffdf3;padding:10px 14px;min-height:42px;border-radius:21px;font-size:14px;cursor:pointer;border:0;font-weight:850}
+#mwRaum header button{width:42px;padding:0;background:#e5eee4;color:#10483c;font-size:24px}
+#mwRaum .mwTeilen{display:grid;grid-template-columns:43% 1fr;align-items:center;gap:12px;padding:14px 0;border-block:1px solid #d8ddcb;margin:16px 0}
+#mwRaum .mwTeilen p{margin:5px 0 12px;font-size:14px}
+#mwRaum canvas{display:block;position:static;width:100%;height:auto;border-radius:10px;image-rendering:pixelated}
+#mwRaum output{display:block;color:#145c4c}
+#mwRaum input{width:100%;min-width:0}
+#mwRaum>p,#mwRaum .mwPerson{margin-top:10px;overflow-wrap:anywhere}
+#mwRaum .mwPerson button{flex-shrink:0;max-width:55%}
+#mwRaum>button{margin-top:18px}
+#formen #noch{position:sticky;bottom:0}
+
+#eingang #steinzeit span{display:flex;flex-direction:column;min-width:0}
+#eingang #steinzeit:not(.gold) small{color:#ffde99}
+#eingang nav{grid-template-columns:minmax(0,1fr)}
+#eingang main,#eingang nav,#eingang nav button{min-width:0;max-width:100%}
+@media(orientation:portrait) and (max-width:740px){
+ #eingang main{grid-template-columns:minmax(0,1fr)}
+ #eingang nav button{padding-inline:15px;gap:12px}
+}
+@media(orientation:landscape) and (max-height:490px){#eingang nav button small{display:none}}

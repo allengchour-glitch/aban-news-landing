@@ -8,7 +8,7 @@ const kaufweg = [
   '/shop', '/shop.html#kit-demo', '/en/shop/', '/en/shop.html',
   '/ki-sichtbarkeit-audit', '/notfall-ordner.html',
   '/data/shop-products.json', '/data/shop-products-en.json?stand=neu',
-  '/js/shop-config.js', '/js/shop-config-en.js', '/js/kit-preis.js', '/js/checkout-config.js',
+  '/js/shop-config.js', '/js/shop-config-en.js', '/js/kit-preis.js', '/js/kit-download.js', '/js/checkout-config.js',
 ];
 const lieferung = [
   '/danke-kit', '/en/danke-kit.html', '/danke-kit.html?session_id=cs_test_demo',

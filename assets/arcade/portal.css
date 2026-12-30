@@ -107,3 +107,66 @@ body{background:radial-gradient(ellipse 780px 540px at 12% 0,#382b64,transparent
  #anmeldung .arten{gap:5px}
  #anmeldung .farben{gap:3px}
 }
+
+/* Spielprofil und Anfragen */
+#anmeldung .spielname{display:flex;align-items:center;gap:8px}
+.spielname .wuerfel{flex:0 0 52px;min-height:52px;display:grid;place-content:center;background:#2d3a5b;color:#8ff9e5;border-radius:14px;border:1px solid #6beedd5c}
+.wuerfel:active svg{transform:rotate(35deg)}
+#anmeldung h1{font-size:clamp(21px,6.5vw,28px)}
+#blatt .meinprofil{background:radial-gradient(ellipse at 8% 20%,#33568a,#253559 48%,#163d44);padding:14px 52px 14px 14px}
+#blatt .meinprofil .gesicht{border:2px solid #a6dcd473}
+#blatt .person h2{overflow-wrap:anywhere}
+@media(max-width:480px){#blatt .person h2{font-size:22px}#blatt .person .gesicht{width:60px;height:60px;border-radius:17px}}
+#blatt .schalter{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;text-align:left;padding:8px 12px;border-radius:14px;background:#10172b;font-weight:650}
+.schalter b{min-width:52px;background:#364064;color:#fff;border-radius:24px;padding:4px;text-align:center}
+.schalter[aria-checked=true] b{background:#76e8d3;color:#0e2435}
+#blatt .kacheln button{background:#252f50;border:1px solid #ffffff26;box-shadow:none}
+#blatt .person+.knopf,#blatt .person+.knopf+.knopf{margin-top:10px;width:100%}
+@media(max-width:365px){#blatt{padding:16px 12px}#blatt .kacheln{grid-template-columns:1fr 1fr}#blatt .person .gesicht{width:52px;height:52px;border-radius:15px}}
+
+/* Dieselben Spielerzeilen im Profil und in der Lobby */
+#leute.spielerreihe,.spielerreihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:7px;list-style:none;padding:0;margin:0;max-height:228px;overflow:auto;scrollbar-width:thin}
+#leute.spielerreihe{margin-top:12px}
+#leute.spielerreihe button,.spielerreihe button{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--linie);border-radius:16px;background:#232e4c;text-align:left;padding:9px}
+#leute.spielerreihe button:hover,.spielerreihe button:hover{background:#304365}
+#leute.spielerreihe .gesicht,.spielerreihe .gesicht,.wahl .gesicht{width:44px;height:44px;flex:none;border-radius:13px}
+.spielerreihe span{flex:1;min-width:0}
+#leute.spielerreihe b,#leute.spielerreihe small,.spielerreihe b,.spielerreihe small{display:block;overflow-wrap:anywhere;white-space:normal;line-height:1.25}
+#leute.spielerreihe small,.spielerreihe small,#blatt .meinprofil p{color:#95eee0;font-size:14px}
+.spielerreihe strong{font-size:14px;color:var(--blau);padding:8px;border-radius:10px;background:#12383f}
+#blatt .aktionen{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#blatt .aktionen .knopf{padding:8px 4px;font-size:15px}
+#blatt .meinprofil+.stapel{gap:10px;margin-top:0}
+#blatt .meinprofil+.stapel h3{margin:7px 0 0}
+#blatt .optionen{border-top:1px solid var(--linie);margin-top:5px}
+#blatt .optionen summary{padding:14px 0;cursor:pointer;font-weight:700;color:var(--matt)}
+#blatt .optionen .stapel{margin:0;gap:9px}
+#blatt .direkt{width:100%}
+#blatt .spielwahl{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#blatt .spielwahl button{display:flex;align-items:center;text-align:left;min-height:55px;padding:5px;border-radius:13px}
+#blatt .spielwahl button:hover{background:#364a71}
+#blatt .spielwahl img{width:34%;aspect-ratio:1;border-radius:9px}
+#blatt .spielwahl span{padding:3px 5px;font-size:clamp(13px,3.6vw,16px);overflow-wrap:anywhere;hyphens:auto}
+#blatt .meinprofil+.fehler:empty,.spielerreihe:empty{display:none}
+
+@media(max-width:640px){
+  nav.auswahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-inline:0;padding-inline:0}
+  nav.auswahl a{padding:2px;justify-content:center;min-height:44px}
+}
+.aktionen:has([data-art]){display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.aktionen [data-art]{padding:6px;min-width:0;min-height:44px}
+.aktionen [data-art][aria-pressed="true"]{background:var(--blau);color:#101831}
+.spielwahl [hidden]{display:none!important}
+.spiel .text select{margin-top:10px;font-size:15px}
+
+/* Suche und Spielmodus teilen sich eine Zeile. */
+nav.auswahl[hidden]{display:none}
+.finder{float:none;width:100%}
+#spielart{font:inherit;font-size:16px;font-weight:700;color:var(--blau);background:#28334f;border:0;border-radius:11px;min-height:44px;padding:0 6px;cursor:pointer}
+@media(max-width:480px){
+ #lieblinge span{display:none}
+ #lieblinge{min-width:44px}
+}
+@media(max-width:355px){
+ .finder svg{display:none}
+}

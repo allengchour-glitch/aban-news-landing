@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="aban-nav" content="off" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#132e39" />
+    <link rel="icon" href="/assets/arcade/versteck.webp" />
+    <title>Versteck dich 3D · aban Arcade</title>
+    <meta
+      name="description"
+      content="Verwandle dich in eine Palme, einen Koffer oder einen Sessel. Spiele Verstecken in 13 3D-Welten mit bis zu zwölf Spielern."
+    />
+    <link rel="stylesheet" href="/js/versteck/stil.css?v=27" />
+    <script defer src="/js/vendor/three.min.js"></script>
+    <script defer src="/js/vendor/peerjs.min.js"></script>
+    <script defer src="/js/arcade-net.js?v=3"></script>
+    <script defer src="/js/arcade-gruppen.js?v=0e5ada5eab33"></script>
+    <script defer src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
+    <script defer src="/js/koop-wechsel.js?v=2416bc7c550d"></script>
+    <script type="module" src="/js/versteck/start.mjs?v=3a80df0eac64"></script>
+  <script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/js/versteck/gruppe.css?v=72ac2c877d63">
+<link rel="stylesheet" href="/js/versteck/party.css?v=884267e83d1f">
+</head>
+  <body data-menue="eigen" data-gruppenraum>
+    <canvas id="welt" aria-label="3D-Spielfeld"></canvas>
+    <canvas id="kompass" width="200" height="200" hidden aria-label="Etagenplan mit Treppen. Antippen zum Ausrichten der Kamera"></canvas>
+    <div id="licht"></div>
+    <div id="reiz" aria-hidden="true"></div>
+    <div id="uhr" hidden><i></i></div>
+    <div id="bonus" aria-hidden="true"></div>
+    <div id="stand" hidden></div>
+    <div id="lotse" hidden></div>
+    <div id="namen"></div>
+    <header>
+      <button id="heim" aria-label="Spielauswahl">‹ Arcade</button
+      ><strong id="status" aria-live="polite">Lade Insel …</strong
+      ><button id="sicht" hidden title="Kamera wechseln">Normal</button
+      ><button id="mehr" aria-label="Menü">•••</button>
+    </header>
+    <section id="titel" hidden>
+      <h1>Versteck<br /><em>dich!</em><small>3D</small></h1>
+      <div id="start">
+        <button id="oeffentlich" class="gold">Öffentlich spielen</button>
+        <button id="gruppe">Mit Freunden</button>
+        <div><button id="solo">Solo üben</button><button id="kleid">Mein Look</button></div>
+      </div>
+    </section>
+    <button id="quak" hidden aria-label="Ente fangen">
+      <svg viewBox="0 0 120 118" aria-hidden="true">
+        <g stroke="#48263c" stroke-width="4" stroke-linejoin="round">
+          <path fill="#ffbd21" d="M19 70Q26 52 60 54Q96 51 103 78L115 69Q115 107 60 108Q16 109 19 70Z"/>
+          <path fill="#ffdf39" d="M36 74Q1 46 6 83Q24 106 39 90"/>
+          <path fill="#ffdf39" d="M85 70Q120 41 111 79Q97 98 85 88"/>
+          <path fill="#ffdf39" d="M22 52Q22 18 60 18Q98 18 98 52Q98 83 60 83Q22 83 22 52Z"/>
+          <path fill="#ff798d" d="M43 22L34 5L51 11L58 2L67 11L82 5L76 23Z"/>
+          <ellipse fill="#fff" cx="45" cy="48" rx="10" ry="13"/>
+          <ellipse fill="#fff" cx="76" cy="48" rx="10" ry="13"/>
+          <path fill="#ff7929" d="M41 65Q60 51 79 65Q76 76 60 76Q43 76 41 65Z"/>
+        </g>
+        <g fill="#352039"><circle cx="48" cy="50" r="5"/><circle cx="73" cy="50" r="5"/></g>
+        <g fill="#ff8973"><ellipse cx="33" cy="62" rx="6" ry="4"/><ellipse cx="87" cy="62" rx="6" ry="4"/></g>
+      </svg>
+      <span></span>
+    </button>
+    <div id="toast" role="status"></div>
+    <footer id="spiel" hidden>
+      <div id="pad"><b></b></div>
+      <div id="aktionen"></div>
+    </footer>
+    <dialog>
+      <form method="dialog"><button aria-label="Schließen">×</button></form>
+      <h2></h2>
+      <div id="inhalt"></div>
+    </dialog>
+    <script>
+      setTimeout(() => {
+        const el = document.getElementById("status");
+        if (el.textContent === "Lade Insel …") el.textContent = "3D lädt nicht. Prüfe WebGL und lade neu.";
+      }, 14000);
+    </script>
+  </body>
+</html>

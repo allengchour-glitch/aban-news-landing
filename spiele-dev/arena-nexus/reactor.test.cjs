@@ -6,13 +6,13 @@ const {createGame,html,root}=require('./vm-harness.cjs');
 
 test('Asset-Verweise tragen SHA256-Anfang; Skript-Marker akzeptieren optionale Version',()=>{
   const refs=[...html.matchAll(/(?:href|src)="\/(css\/arena-nexus\.css|js\/arena-nexus\/[^"?]+\.js)\?v=([a-f0-9]{12})"/g)];
-  assert.equal(refs.length,3);
+  assert.equal(refs.length,4);
   for(const [,file,hash] of refs)assert.equal(hash,createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex').slice(0,12),file);
   // Der VM-Injektionsmarker liegt im Inline-Skript, unabhängig vom src-Querystring.
   for(const source of [html,html.replace(/\?v=[a-f0-9]{12}/g,'')]){
     const scripts=[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
     assert.equal(scripts.filter(m=>m[2].includes('function buildSnap()')).length,1);
-    assert.equal(scripts.filter(m=>/src="\/js\/arena-nexus\/[^"?]+\.js(?:\?v=[a-f0-9]{12})?"/.test(m[1])).length,2);
+    assert.equal(scripts.filter(m=>/src="\/js\/arena-nexus\/[^"?]+\.js(?:\?v=[a-f0-9]{12})?"/.test(m[1])).length,3);
     assert.ok(require('./network-render-fixture.cjs').injectNetworkRenderFixture(source).includes('window.__arenaNetRender='));
   }
 });
@@ -27,14 +27,14 @@ test('Netz-Render-Fixture unterdrückt nur Zeichnung, lässt Spielzeit laufen un
   assert.ok(g.evaluate('renderer.info.render.calls')>calls);assert.ok(g.evaluate('S.t')>time);
 });
 
-test('Versionierter Namensraum isoliert Host, Code-Einladung, offene Suche und festen Peer von alten Tabs',async()=>{
+test('Versionierter Namensraum isoliert Host, Code-Einladung, offene Suche über MP.quick von alten Tabs',async()=>{
   const g=createGame(),calls=[];
   function session(){return {code:'ABCD',ready:new Promise(()=>{}),onStatus(){},onMessage(){},close(){}};}
-  g.window.MP={localMode:true,host(game){calls.push(['host',game]);return session();},join(game,code){calls.push(['join',game,code]);return code==='OFEN'?{...session(),ready:Promise.reject(Error('frei'))}:session();},_hostFixed(game,code){calls.push(['fixed',game,code]);return session();}};
+  g.window.MP={localMode:true,host(game){calls.push(['host',game]);return session();},join(game,code){calls.push(['join',game,code]);return session();},quick(game,code){calls.push(['quick',game,code]);return session();}};
 
   g.elements.get('mpMakeBtn').onclick();g.elements.get('mpCodeIn').value='ABCD';g.elements.get('mpGoBtn').onclick();g.elements.get('mpOpenBtn').onclick();
   await new Promise(resolve=>setImmediate(resolve));
-  assert.deepEqual(calls,[['host','survivor-reactor1'],['join','survivor-reactor1','ABCD'],['join','survivor-reactor1','OFEN'],['fixed','survivor-reactor1','OFEN']]);
+  assert.deepEqual(calls,[['host','survivor-reactor1'],['join','survivor-reactor1','ABCD'],['quick','survivor-reactor1','OFEN']]);
 
   const matchmakers=[...html.matchAll(/MP\.(?:host|join|quick|search)\(([^,)]+)/g)];assert.equal(matchmakers.length,3);
   for(const match of matchmakers)assert.equal(match[1],'SURVIVOR_NET_GAME');
@@ -196,4 +196,45 @@ test('VM: Host sendet auch pausierte Bauzustände und terminalen Snapshot bei Re
   const position=guest.json('({x:P2.g.position.x,z:P2.g.position.z})');guest.evaluate('keys.d=true');guest.step(.2);assert.deepEqual(guest.json('({x:P2.g.position.x,z:P2.g.position.z})'),position);
   packets.length=0;host.evaluate('damageReactor(9999)');assert.equal(packets.length,1);assert.equal(packets[0].rx[2],'loss');guest.send(packets[0]);
   assert.equal(guest.evaluate('running'),false);assert.equal(guest.evaluate('S.reactor.reason'),'reactor');assert.equal(guest.evaluate('S.hostPaused'),false);
+});
+
+test('Vorhut, gemeinsames Schnellfeuer, Ablauf und Neustart',()=>{
+  const g=createGame();
+  g.start('host');
+  assert.equal(g.snapshot().en.length,5);
+  g.evaluate('enemies.filter(e=>e.active).forEach(killEnemy)');
+  assert.equal(g.snapshot().boost,4);
+  assert.equal(g.snapshot().chain,0);
+  g.evaluate('S.pickup=0;S.xpNeed=10000');
+  g.step(4.2);
+  assert.equal(g.snapshot().boost,0);
+  g.start('host');
+  assert.equal(g.snapshot().chain,0);
+  assert.equal(g.snapshot().boost,0);
+});
+
+test('Gast übernimmt nur begrenzte, gültige Leuchtspuren und Serien',()=>{
+  const g=createGame();
+  g.start('host');
+  g.evaluate('spawnBullet(1,2,0,20,1,1,0,0xffffff);S.chain=3');
+  const m=g.snapshot();
+  assert.deepEqual(m.shots,[[1,2,20,0]]);
+  g.evaluate('coopMode="client"');
+  g.send(m);
+  assert.equal(g.evaluate('S.chain'),3);
+  g.send({...m,seq:m.seq+1,shots:[[400,0,0,0],null,...Array(42).fill(m.shots[0])],boost:200,chain:99});
+  assert.equal(g.evaluate('S.shots.length'),22);
+  assert.equal(g.evaluate('S.boost+S.chain'),0);
+});
+
+test('Eine volle XP-Leiste unterbricht die Rettung nicht',()=>{
+  const g=createGame();
+  g.start('ai');
+  g.evaluate('S.hp=0;p1DownFn();S.xp=S.xpNeed+1');
+  g.step(.2);
+  assert.equal(g.evaluate('paused'),false);
+  g.step(4);
+  assert.equal(g.evaluate('p1Down'),0);
+  assert.equal(g.evaluate('S.lvl'),2);
+  assert.ok(g.evaluate('S.xp')>=1);
 });

@@ -22,6 +22,8 @@ import shutil
 import sys
 import tempfile
 import zipfile
+from io import BytesIO
+from xml.etree import ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -29,7 +31,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
 
-FALLBACK_PROMPTS = """# Erprobte KI-Prompts für {label}
+FALLBACK_PROMPTS = """# KI-Prompts für {label}
 
 > Kopieren, eckige Klammern ersetzen, Ergebnis IMMER selbst prüfen. KI liefert Entwürfe, keine Gewähr.
 
@@ -52,7 +54,7 @@ CHECKLIST = """# Umsetz-Checkliste — KI im Alltag
 - [ ] Was gut lief, als Vorlage speichern. Was nicht, weglassen.
 """
 
-FALLBACK_PROMPTS_EN = """# Proven AI prompts for {label}
+FALLBACK_PROMPTS_EN = """# AI prompts for {label}
 
 > Copy, replace the brackets, ALWAYS check the result. AI gives you drafts, no guarantees.
 
@@ -149,15 +151,73 @@ PFLICHTDATEIEN_DE.update({
     "prompt-bibliothek": ("prompts.md", "checkliste.md"),
     "notfall-ordner": ("notfall-ordner.pdf",),
 })
+# Das Manifest bestimmt, was kopiert wird. Die Sollquellen für die beiden
+# Anleitungen bleiben davon unabhängig, auch bei vertauschten Zuordnungen.
+KOMPASS_ANLEITUNGEN = {
+    "1 Budget/Budget-Plan-Anleitung.pdf": "content/etsy/budget-plan/dateien/Budget-Plan-Anleitung.pdf",
+    "3 Schulden/Schulden-Plan-Anleitung.pdf": "content/etsy/schulden-plan/dateien/Schulden-Plan-Anleitung.pdf",
+}
 PFLICHTDATEIEN_DE["finanz-kompass"] = (
     "finanz-kompass.html", "ANLEITUNG.md",
-    "1 Budget/Budget-Plan-Schweiz.xlsx", "1 Budget/Budget-Plan-Anleitung.pdf",
-    "3 Schulden/Schulden-Plan-Schweiz.xlsx", "3 Schulden/Schulden-Plan-Anleitung.pdf",
+    "1 Budget/Budget-Plan-Schweiz.xlsx", "3 Schulden/Schulden-Plan-Schweiz.xlsx",
+    *KOMPASS_ANLEITUNGEN,
     *(f"{ordner}/{datei}" for ordner, produkt in (
         ("1 Budget", "budget-plan"), ("2 Mietzins", "mietzins-paket"),
         ("3 Schulden", "schulden-plan"), ("4 Bonus Hochzeit", "hochzeits-budget"),
     ) for datei in PFLICHTDATEIEN_DE[produkt]),
 )
+
+
+# Die Rechenprogramme der Offline-Apps stecken auch in den Gratis-Rechnern.
+PLAN_QUELLEN = {
+    "hochzeits-budget": ("hochzeit/hochzeits-budget.src.html", ("hochzeit",)),
+    "budget-plan": ("budget/budget-plan.src.html", ("budget",)),
+    "schulden-plan": ("schulden/schulden-plan.src.html", ("schulden",)),
+    "finanz-kompass": ("kompass/kompass.src.html", ("budget", "schulden", "mietzins", "kompass")),
+}
+
+
+def plan_bauen(tools: Path, slug: str) -> tuple[str, str]:
+    """Offline-App und zugehörigen Rechenblock aus denselben Quellen erstellen."""
+    datei, module = PLAN_QUELLEN[slug]
+    vorlage = (tools / datei).read_text(encoding="utf-8")
+    teile = [(tools / name / "engine.js").read_text(encoding="utf-8") for name in module]
+    marke = "/*ENGINE*/" if len(teile) == 1 else "/*ENGINES*/"
+    if vorlage.count(marke) != 1 or not all(teil.strip() for teil in teile):
+        raise ValueError(f"{slug} ohne eindeutige Vorlage oder Rechenprogramm")
+    engine = "\n".join(teile)
+    return vorlage.replace(marke, engine), engine
+
+
+def budget_tabelle(datei: Path) -> None:
+    """Nur die temporäre XLSX-Lieferkopie im Kompass an den Budget-Plan anpassen."""
+    pfad = "xl/worksheets/sheet1.xml"
+    ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    # B47 zieht schon alle Ausgaben inklusive Sparplan ab. Auch Zeilen
+    # ohne Kategorie bleiben damit in den Ausgaben berücksichtigt.
+    sparplan = 'SUMIF(D13:D42,"Sparen",F13:F42)'
+    felder = {
+        "B51": ("f", f"{sparplan}+MAX(B47,0)", f"MAX(0,{sparplan}+B47)"),
+        "A51": ("is/t", "Sparen (inkl. Überschuss)", "Maximaler Sparbetrag"),
+        "A55": ("is/t", "Monate bis zum Ziel", "Monate bei voller Sparrate"),
+    }
+    neu = BytesIO()
+    with zipfile.ZipFile(datei) as quelle, zipfile.ZipFile(neu, "w") as ziel:
+        if quelle.namelist().count(pfad) != 1:
+            raise ValueError("Budget-Tabelle fehlt oder ist doppelt")
+        for eintrag in quelle.infolist():
+            daten = quelle.read(eintrag)
+            if eintrag.filename == pfad:
+                blatt = ET.fromstring(daten)
+                for adresse, (element, alt, aktuell) in felder.items():
+                    treffer = blatt.findall(f".//c[@r='{adresse}']/{element}", {"": ns})
+                    if len(treffer) != 1 or treffer[0].text not in (alt, aktuell):
+                        raise ValueError(f"Budget-Tabelle prüfen, unerwartetes Feld {adresse}")
+                    treffer[0].text = aktuell
+                ET.register_namespace("", ns)
+                daten = ET.tostring(blatt, encoding="utf-8")
+            ziel.writestr(eintrag, daten)
+    datei.write_bytes(neu.getvalue())
 
 
 def textpaket_abgleichen(pack: Path, slug: str) -> None:
@@ -191,18 +251,53 @@ def textpaket_abgleichen(pack: Path, slug: str) -> None:
     datei.write_bytes(neu.encode("utf-8"))
 
 
+def pruefe_notfallformular(daten: bytes) -> None:
+    """Nur für den deutschen Ordner die leere Vollversion aus der Lieferprobe prüfen."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        raise ValueError("Für die Prüfung des Notfall-Ordners fehlt pypdf") from None
+    try:
+        pdf = PdfReader(BytesIO(daten), strict=True)
+        felder = pdf.get_fields() or {}
+        # Bei Kontrollkästchen kann die sichtbare Markierung (/AS) vom
+        # Feldwert abweichen. Auch beim Zurücksetzen muss das Formular leer bleiben.
+        widgets = [ref.get_object() for seite in pdf.pages for ref in seite.get("/Annots", [])]
+        belegung = Counter((w.get("/FT"), w.get("/V"), w.get("/DV"), w.get("/AS")) for w in widgets)
+        passend = (
+            pdf.metadata.title == "Der Notfall-Ordner — Vorsorge-Dossier zum Ausfüllen"
+            and len(pdf.pages) == 15
+            and all(abs(float(s.mediabox.width) - 595) <= 1
+                    and abs(float(s.mediabox.height) - 842) <= 1
+                    and s.get_contents().get_data().strip() for s in pdf.pages)
+            and set(felder) == {f"f{i:03d}" for i in range(1, 234)}
+            and all(w.get("/Subtype") == "/Widget" for w in widgets)
+            and {w.get("/T") for w in widgets} == set(felder)
+            and belegung == {("/Tx", "", "", None): 216, ("/Btn", "/Off", None, "/Off"): 17}
+        )
+    except Exception:
+        raise ValueError("Notfall-Formular nicht lesbar") from None
+    if not passend:
+        raise ValueError("Leere Vollversion des Notfall-Ordners fehlt")
+
+
 def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...], spickzettel: Path | None = None) -> None:
     """Das fertige ZIP vor dem Austausch prüfen. Keine internen Pfade ausgeben."""
     with zipfile.ZipFile(archiv) as paket:
         dateien = Counter(e.filename for e in paket.infolist() if not e.is_dir())
         for name in pflichtdateien:
-            if dateien[name] != 1 or not paket.read(name).strip():
+            daten = paket.read(name) if dateien[name] == 1 else b""
+            if not daten.strip():
                 raise ValueError("Produktdatei fehlt, ist leer oder mehrfach enthalten")
+            if name.endswith(".pdf") and not (daten.startswith(b"%PDF-") and daten.rstrip().endswith(b"%%EOF")):
+                raise ValueError("Produkt-PDF ist unvollständig")
+            if name in KOMPASS_ANLEITUNGEN and daten != (REPO / KOMPASS_ANLEITUNGEN[name]).read_bytes():
+                raise ValueError("PDF-Anleitung im Finanz-Kompass falsch zugeordnet")
+            if name == "notfall-ordner.pdf":
+                pruefe_notfallformular(daten)
         if spickzettel is not None:
-            daten = paket.read(spickzettel.name)
-            if not (daten.startswith(b"%PDF-") and daten.rstrip().endswith(b"%%EOF")
-                    and daten == spickzettel.read_bytes()):
-                raise ValueError("Spickzettel unvollständig oder abweichend")
+            if paket.read(spickzettel.name) != spickzettel.read_bytes():
+                raise ValueError("Spickzettel abweichend")
         if not pflichtdateien and not any(
             Path(name).name.lower() not in {"liesmich.txt", "anleitung.md", "checkliste.md", "readme.md"}
             and paket.read(name).strip() for name in dateien
@@ -288,6 +383,23 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool,
                 shutil.copy(REPO / quelle, pack / zieldatei)
         if lang == "de":
             textpaket_abgleichen(pack, slug)
+            # Erst nach dem Kopieren des Manifests und nur im temporären Paket.
+            if slug in PLAN_QUELLEN:
+                apps = {slug: pack}
+                if slug == "finanz-kompass":
+                    apps.update({
+                        "budget-plan": pack / "1 Budget",
+                        "schulden-plan": pack / "3 Schulden",
+                        "hochzeits-budget": pack / "4 Bonus Hochzeit",
+                    })
+                for produkt, ordner in apps.items():
+                    app = ordner / f"{produkt}.html"
+                    if not app.is_file() or not app.read_bytes().strip():
+                        raise ValueError(f"{produkt} fehlt in der Produktquelle")
+                    html, _ = plan_bauen(REPO / "tools", produkt)
+                    app.write_text(html, encoding="utf-8")
+                if slug == "finanz-kompass":
+                    budget_tabelle(pack / "1 Budget" / "Budget-Plan-Schweiz.xlsx")
         if not (pack / "LIESMICH.txt").exists():
             (pack / "LIESMICH.txt").write_text(
                 f"{label_from_slug(slug)} — aban news\n\n"

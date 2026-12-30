@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-jump-kampagne" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,9 +18,14 @@
 <meta name="twitter:image" content="https://abannews.com/assets/neon-jump/titel.webp">
 <link rel="preload" href="/js/neon-jump/schrift/titan-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/js/neon-jump/stil.css?v=2">
-<script defer src="/js/arcade-presence.js?v=6"></script>
-<script defer src="/js/arcade-chat.js?v=1"></script>
-<script src="/js/arcade-licht.js?v=5cc5d406ceef"></script>
+<script defer src="/js/arcade-presence.js?v=11"></script>
+<script defer src="/js/arcade-chat.js?v=4"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
 <body>
 <div id="warte" role="status"><p>Neon Jump</p></div>
@@ -28,7 +33,7 @@
 <div id="flaeche"></div>
 <div id="karte" class="karte" hidden></div>
 <main id="menue" hidden></main>
-<footer id="recht"><style>#recht{position:fixed;left:0;right:0;bottom:max(3px,env(safe-area-inset-bottom));z-index:60;text-align:center;font:12px/1.4 system-ui,sans-serif;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000a}#recht a{color:inherit;pointer-events:auto;padding:4px 6px;text-decoration:none;opacity:.8}body:not([data-blatt="titel"]) #recht{display:none}</style><a href="/spiele.html">Alle Spiele</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
+<footer id="recht"><style>#recht{position:fixed;left:0;right:0;bottom:max(3px,env(safe-area-inset-bottom));z-index:60;text-align:center;font:12px/1.4 system-ui,sans-serif;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000a}#recht a{color:inherit;pointer-events:auto;padding:4px 6px;text-decoration:none;opacity:.8}body:not([data-blatt="titel"]) #recht{display:none}</style><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <noscript><p style="padding:24px">Neon Jump braucht JavaScript.</p></noscript>
 <script src="/js/vendor/three.min.js" defer></script>
 <script src="/js/neon-jump/kern.js?v=2" defer></script>
@@ -44,20 +49,20 @@
 <script src="/js/neon-jump/glanz.js?v=1" defer></script>
 <script src="/js/neon-jump/figur.js?v=3" defer></script>
 <script src="/js/neon-jump/chefs.js?v=1" defer></script>
-<script src="/js/neon-jump/buehne.js?v=0773cbff84ef" defer></script>
+<script src="/js/neon-jump/buehne.js?v=6fac4e99fd44" defer></script>
 <script src="/js/neon-jump/film.js?v=1" defer></script>
 <script src="/js/neon-jump/drehbuch.js?v=1" defer></script>
 <script src="/js/neon-jump/klangplan.js?v=1" defer></script>
 <script src="/js/neon-jump/klang.js?v=1" defer></script>
-<script src="/js/neon-jump/ton.js?v=1" defer></script>
+<script src="/js/neon-jump/ton.js?v=8403649721b6" defer></script>
 <script src="/js/neon-jump/laeufe.js?v=1" defer></script>
 <script src="/js/neon-jump/profil.js?v=2" defer></script>
 <script src="/js/neon-jump/eingabe.js?v=1" defer></script>
 <script src="/js/neon-jump/zeichen.js?v=1" defer></script>
 <script src="/js/neon-jump/anzeige.js?v=2" defer></script>
-<script src="/js/neon-jump/spiel.js?v=2" defer></script>
+<script src="/js/neon-jump/spiel.js?v=58b74d8b2041" defer></script>
 <script src="/js/neon-jump/karte.js?v=2" defer></script>
-<script src="/js/neon-jump/menue.js?v=3" defer></script>
+<script src="/js/neon-jump/menue.js?v=afaa00664490" defer></script>
 <script src="/js/neon-jump/menue2.js?v=1" defer></script>
 <script src="/js/vendor/peerjs.min.js" defer></script>
 <script src="/js/arcade-net.js?v=2" defer></script>

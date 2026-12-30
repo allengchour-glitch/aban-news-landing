@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="ballon-pump" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -75,7 +75,7 @@
   .bigbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9821e;}
   .hidden{display:none!important;}
   .roundinfo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:40;
-    background:#fffdf6;color:#3a7dd8;font-weight:900;font-size:15px;padding:7px 16px;border-radius:14px;
+    background:#fffdf6;color:#214987;font-weight:900;font-size:15px;padding:7px 16px;border-radius:14px;
     box-shadow:0 4px 14px rgba(40,90,150,.22);pointer-events:none;white-space:nowrap;}
   @media(max-height:640px){
     .arena{padding-top:60px;min-height:0}
@@ -90,7 +90,7 @@
     .arena{flex-direction:row}.half.top{border-bottom:0;border-right:5px dashed #fffdf6}
   }
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 <style data-spielfeld>
@@ -100,6 +100,15 @@
 background:radial-gradient(ellipse 10% 16% at 26% 23%,#fff 12%,#fff0 100%),radial-gradient(ellipse at 38% 30%,#fffa,transparent 38%),radial-gradient(ellipse at 49% 40%,var(--ball) 35%,var(--rand) 73%);
 box-shadow:inset -.05em -.06em .09em #ffe2ed7d,0 .04em .08em #3a06263d}
 .balloon:not(.pop)::after{content:"";position:absolute;top:98%;left:43%;border:solid transparent;border-width:0 .06em .09em;border-bottom-color:var(--rand)}
+</style>
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<style data-finale>
+.balloon{transform-origin:50% 55%;transition:filter .12s}
+.balloon.heiss{filter:drop-shadow(0 0 6px #ffd25a) drop-shadow(0 0 2px #f34138)}
+@media(prefers-reduced-motion:no-preference){.balloon.heiss:not(.pop){animation:druck .38s ease-in-out infinite alternate}@keyframes druck{to{rotate:4deg;scale:1.04 .97}}}
 </style>
 </head>
 <body>
@@ -164,7 +173,7 @@ box-shadow:inset -.05em -.06em .09em #ffe2ed7d,0 .04em .08em #3a06263d}
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
-<script src="/js/minispiele-mix/duo.js?v=2"></script>
+<script src="/js/minispiele-mix/duo.js?v=939d4d2dcea8"></script>
 <script>
 (function(){
   "use strict";
@@ -201,7 +210,7 @@ box-shadow:inset -.05em -.06em .09em #ffe2ed7d,0 .04em .08em #3a06263d}
     var sc=0.5+s.fill*1.4;
     el.bal[p].style.transform="scale("+sc.toFixed(3)+")";
     // Farbe wechseln je voller
-    el.bal[p].textContent = s.fill>0.85 ? "🎈" : "🎈";
+    el.bal[p].classList.toggle("heiss",s.fill>=.85&&s.status!=="burst");
   }
 
   function pump(p){

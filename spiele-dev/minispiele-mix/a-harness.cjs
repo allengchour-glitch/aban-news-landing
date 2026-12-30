@@ -115,7 +115,7 @@ function loadGame(name, {bridge = true} = {}) {
   sandbox.window = sandbox;
   const context = vm.createContext(sandbox);
   // Oberfläche und Audio werden separat im Browser geprüft.
-  const presentation = ['/js/arcade.js','/js/arcade-audio.js','/js/minispiele-mix/sound.js'];
+  const presentation = ['/js/arcade.js','/js/arcade-audio.js','/js/minispiele-mix/sound.js','/js/minispiele-mix/punktlicht.js','/js/sternpass.js'];
   let inlineSeen = false, loaders = 0;
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
     const src = match[1].match(/\bsrc=["']([^"']+)["']/)?.[1];

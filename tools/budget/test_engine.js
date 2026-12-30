@@ -22,3 +22,22 @@ ok(nah(r.anteile.bedarf + r.anteile.wunsch + r.anteile.sparen, 1), "50/30/20-Ant
 // 7. Defizit: kein Sparen möglich → Reserve nie erreichbar
 const d = E.auswerten({einnahmen:[{betrag:3000,takt:"monat"}], ausgaben:[{betrag:3500,takt:"monat",gruppe:"bedarf"}]});
 ok(d.rest < 0 && d.monateBisReserve === null, "Defizit erkannt, Reserve-Ziel nicht erreichbar");
+
+// Auch ein Sparwunsch über dem verfügbaren Betrag bleibt im Plan stehen.
+// Nur der finanzierbare Teil zählt für die Quote und die mögliche Reservendauer.
+for (const [bedarf, kann, reserve, frei, monate] of [
+  [3500, 0, 0, 0, null],
+  [2900, 100, 0, 0, null],
+  [2900, 0, 0, 100, 87],
+  [2400, 0, 0, 600, 12],
+  [2200, 400, 100, 400, 17],
+  [3500, 0, 10500, 0, 0],
+]) {
+  const s = E.auswerten({einnahmen: [{betrag: 3000}], reserve, ausgaben: [
+    {gruppe: 'bedarf', betrag: bedarf}, {gruppe: 'wunsch', betrag: kann * 3, takt: 'quartal'},
+    {gruppe: 'sparen', betrag: 6000, takt: 'jahr'}
+  ]});
+  ok(s.gruppen.sparen === 500 && s.rest === 3000 - bedarf - kann - 500 &&
+    s.sparMonat === frei && nah(s.anteile.sparen, frei / 3000) && s.monateBisReserve === monate,
+    `Muss ${bedarf}, Kann ${kann}, Reserve ${reserve} → höchstens ${frei} CHF pro Monat`);
+}

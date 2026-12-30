@@ -1,0 +1,107 @@
+#partywege{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin:12px 0}
+#partywege a{background:linear-gradient(120deg,#243450,#172140);border:1px solid #486287;border-radius:17px;padding:15px 4px;color:#a2fff3;text-align:center;text-decoration:none;font:800 16px system-ui}
+#partywege a:first-child{background:linear-gradient(115deg,#e4ff78,#a9f542);color:#101a29;border-color:transparent}
+#partywahl,#stadtweg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:50%;transform:translateX(-50%);z-index:20;font-size:14px;white-space:nowrap;max-width:92vw}
+#stadtweg{background:#183650ed;color:#ffdf85}
+#partywahl:not([hidden])+#stadtweg{top:calc(env(safe-area-inset-top,0px) + 124px)}
+#inhalt .partyplatz{background:#17354c;padding:7px 14px;border-radius:14px;margin:0;color:white}
+#inhalt .podium{color:#ffdc79;font-size:25px;text-align:center;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.podium{animation:podest .7s both}@keyframes podest{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}}}
+body:has(:is(#stadtweg,#partywahl):not([hidden])) #toast{top:calc(132px + env(safe-area-inset-top,0px))}
+#partywege svg{width:23px;height:23px;margin-right:6px;flex-shrink:0}
+#partywege a{display:flex;align-items:center;justify-content:center}
+#online:has(#sichtbarInfo:not([hidden])) #oeffentlichInfo{display:none}
+#online #sichtbarInfo{font-size:13px;gap:3px}
+#online #leer{margin-top:3px;font-size:13px}
+#online #verbergen{min-height:32px}
+#inhalt button[data-wahl] small{all:unset;display:block;font:500 14px/1.27 system-ui;margin-top:4px;white-space:normal}
+#inhalt .partyplatz{display:flex;align-items:center;gap:10px}
+.partyplatz svg{width:34px;height:34px;flex:none}
+#namen span{white-space:pre-line;text-align:center;max-width:132px;overflow-wrap:anywhere;font-size:13px}
+@media (max-width:390px){#namen span{max-width:88px;font-size:12px;padding:4px}}
+#inhalt button[data-wahl]{padding:9px 12px;text-align:left}
+#inhalt button[data-wahl] small{transform:none;color:inherit;letter-spacing:normal}
+#inhalt .partyplatz span{display:flex}
+#inhalt .partyplatz{overflow-wrap:anywhere}
+#stadtanfrage{position:fixed;z-index:24;top:calc(132px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:15px;width:max-content;max-width:90vw;overflow-wrap:anywhere}
+body:has(#stadtanfrage:not([hidden])) #toast{visibility:hidden}
+html:has(#stadtweg:not([hidden]))>#gruppenstimme{top:calc(72px + env(safe-area-inset-top))}
+#stadtweg{background:linear-gradient(#204961,#10283b);border:1px solid #91d8e8;color:#ffe095;min-height:44px;padding:8px 16px}
+@media(max-width:380px){#stadtweg{max-width:68vw;font-size:13px;padding:8px}}
+
+/* Die Überschrift bleibt beim Blättern im Stadtplan erreichbar. */
+body[data-gruppenraum] dialog[open]{
+  display:grid;grid-template-columns:minmax(0,1fr) 46px;grid-template-rows:auto minmax(0,1fr);
+  gap:10px 6px;width:min(96vw,460px);padding:clamp(10px,3.6vw,18px);
+  max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:hidden;line-height:1.35;
+}
+body[data-gruppenraum] dialog form{grid-area:1/2}
+body[data-gruppenraum] dialog h2{
+  grid-area:1/1;align-self:center;overflow-wrap:anywhere;padding:0 4px;margin:0;
+  font:800 clamp(21px,6vw,26px)/1.18 system-ui;
+}
+body[data-gruppenraum] #inhalt{
+  grid-column:1/-1;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;
+  overflow:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y;
+  padding:2px 4px 12px;gap:10px;scroll-padding:8px;
+}
+body[data-gruppenraum] #inhalt p{font:500 16px/1.42 system-ui;color:#f0f8ff;margin:2px 0}
+body[data-gruppenraum] #inhalt button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.28}
+body[data-gruppenraum] #inhalt .reihe{flex-wrap:wrap}
+body[data-gruppenraum] #inhalt .reihe>button{flex:1 1 114px;padding-inline:8px}
+body[data-gruppenraum] #inhalt .stadtziele button.gold{flex:1.6 1 165px;font:800 17px/1.3 system-ui;padding:12px 5px;margin:0}
+.stadtplan,.stadttreffer{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.stadttreffer:empty{display:none}
+.stadtplan{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stadtplan button{border-left:5px solid var(--ort);padding:11px 5px;background:#1e4256;font-size:17px}
+.stadtplan .hier{outline:2px solid #ffe196;background:#285968}
+#inhalt input[type=search]{font:500 16px system-ui;min-width:0}
+#inhalt input[type=search]::placeholder{color:#435768}
+body #stadtweg{max-width:calc(100vw - 128px);white-space:normal;font-size:16px;line-height:1.2;padding:6px 10px;overflow-wrap:anywhere}
+body:has(#stadtweg:not([hidden])) #status{font-size:16px;margin:auto}
+body:has(#stadtweg:not([hidden])) #toast{font:650 16px/1.35 system-ui;max-width:90vw;background:#0a2136;overflow-wrap:anywhere;z-index:6}
+body:has(#stadtweg:not([hidden])) #namen span{font-size:14px;background:#0a2136f5;max-width:92px}
+body #stadtanfrage{font:750 16px/1.3 system-ui;padding:10px 14px}
+@media(max-width:370px){
+  body:has(#stadtweg:not([hidden])) header{inset-inline:6px}
+  body:has(#stadtweg:not([hidden])) #sicht{width:auto;min-width:46px;padding-inline:6px}
+  body:has(#stadtweg:not([hidden])) #status{padding:6px;font-size:15px}
+  body #stadtweg{font-size:15px;padding-inline:5px}
+  .stadtplan button{font-size:16px}
+}
+body[data-gruppenraum] dialog[open]{max-width:calc(100vw - 16px)}
+body[data-gruppenraum] #inhalt #gruppenstimme{padding:12px 0 0;border-top:1px solid #426274}
+body[data-gruppenraum] #inhalt #gruppenstimme p{font-size:15px}
+body[data-gruppenraum] #inhalt .stadtziele{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+@media(max-width:350px){
+  body[data-gruppenraum] #inhalt .stadtziele button.gold{font-size:16px}
+  body:has(#stadtweg:not([hidden])) footer{inset-inline:10px}
+  body:has(#stadtweg:not([hidden])) #aktionen{max-width:57vw;gap:7px}
+  body:has(#stadtweg:not([hidden])) #aktionen button:not(.gold){padding-inline:8px}
+}
+#gruppenstimme .spricht,#namen span.spricht {box-shadow:0 0 0 3px #5cfcd0,0 0 18px #44ffd9}
+html>#gruppenstimme>button:last-of-type{max-width:98px;overflow-wrap:anywhere}
+#stimmmenue{margin:auto;color:#fff;background:#102939;font:600 16px Baloo,system-ui}
+#stimmmenue label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-radius:14px;padding:8px;margin-bottom:10px;background:#163649}
+#stimmmenue label p{grid-column:1/-1}
+#stimmmenue input{width:100%;accent-color:#6af4c8}
+.konfetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.konfetti i{position:absolute;top:-16px;width:7px;height:13px}
+@media(prefers-reduced-motion:no-preference){.konfetti i{animation:rieseln 2.7s ease-in both}}
+@keyframes rieseln{to{transform:translate(24px,105dvh) rotate(890deg)}}
+.spiegel{width:100%;height:148px;object-fit:contain;background:radial-gradient(ellipse at 48% 65%,#4c8bad,#16324a 75%);border-radius:20px;pointer-events:none}
+.lookwahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lookwahl label{font-size:14px;color:#b5e6f0}
+.lookwahl select{width:100%;padding:6px;font-size:16px;color:#102939}
+#ferien{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 125px);min-width:146px;z-index:19}
+#ferien span{position:relative;display:block;height:10px;border-radius:9px;margin:5px;background:linear-gradient(90deg,#86481f 40%,#1dab86 40% 60%,#86481f 60%)}
+#ferien b{position:absolute;top:-3px;height:16px;width:5px;background:white;border-radius:4px}
+body:has(#ferien:not([hidden])) #toast{top:calc(env(safe-area-inset-top,0px) + 218px);pointer-events:none}
+#gruppenstimme #stimmmenue{display:none}
+#gruppenstimme #stimmmenue[open]{display:block}
+@media(orientation:landscape) and (max-height:540px){
+  #ferien{inset:auto calc(env(safe-area-inset-right,0px) + 62px) 27% auto;transform:none;min-width:122px;max-width:29vw;font-size:15px}
+  body:has(#ferien:not([hidden])) #toast{top:70px;left:23%;width:28%;font-size:13px}
+  html:has(#stadtweg:not([hidden]))>#gruppenstimme{top:calc(58px + env(safe-area-inset-top))}
+}

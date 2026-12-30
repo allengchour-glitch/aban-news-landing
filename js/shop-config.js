@@ -5,7 +5,7 @@ window.ABAN_SHOP = [
   {
     "slug": "alle-kits",
     "title": "Alle KI-Starter-Kits (Bundle)",
-    "desc": "Alle Branchen-Kits zusammen — deutlich günstiger als einzeln. Spickzettel, Prompts \u0026 Checklisten für jede Branche.",
+    "desc": "19 Branchen-PDFs in einer ZIP-Datei. Alle Kits enthalten dieselben 5 Prompts und dieselbe Checkliste. Für eine Branche reicht das Einzelkit.",
     "price": "CHF 39",
     "buy": "https://buy.stripe.com/dRm7sN2XY6V68AvceV5wI0Q",
     "bundle": true
@@ -13,7 +13,7 @@ window.ABAN_SHOP = [
   {
     "slug": "aerzte",
     "title": "KI-Starter-Kit für Ärzte \u0026 Praxen",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price": "CHF 12",
     "buy": "https://buy.stripe.com/eVq5kF422bbm5oj4Mt5wI00"
   },
@@ -90,56 +90,56 @@ window.ABAN_SHOP = [
   {
     "slug": "kosmetikstudios",
     "title": "KI-Starter-Kit für Kosmetik- \u0026 Nagelstudios",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price": "CHF 12",
     "buy": "https://buy.stripe.com/5kQ28taqqcfq8Av5Qx5wI0e"
   },
   {
     "slug": "kfz-werkstaetten",
     "title": "KI-Starter-Kit für KFZ-Werkstätten",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price": "CHF 12",
     "buy": "https://buy.stripe.com/6oU6oJeGGa7iaIDgvb5wI0f"
   },
   {
     "slug": "maler",
     "title": "KI-Starter-Kit für Maler \u0026 Lackierer",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price": "CHF 12",
     "buy": "https://buy.stripe.com/00w28t1TU1AM8AvceV5wI0g"
   },
   {
     "slug": "hotels",
     "title": "KI-Starter-Kit für Hotels \u0026 Pensionen",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price": "CHF 12",
     "buy": "https://buy.stripe.com/7sYaEZ1TU4MYeYTen35wI0h"
   },
   {
     "slug": "physiotherapeuten",
     "title": "KI-Starter-Kit für Physiotherapie-Praxen",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price": "CHF 12",
     "buy": "https://buy.stripe.com/7sY9AVbuu4MYbMH2El5wI0i"
   },
   {
     "slug": "reinigungsfirmen",
     "title": "KI-Starter-Kit für Reinigungsfirmen",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price": "CHF 12",
     "buy": "https://buy.stripe.com/5kQ7sNfKK2EQ03Z7YF5wI0j"
   },
   {
     "slug": "garten-landschaftsbau",
     "title": "KI-Starter-Kit für Garten- \u0026 Landschaftsbau",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price": "CHF 12",
     "buy": "https://buy.stripe.com/4gMdRb8iidju5oj0wd5wI0k"
   },
   {
     "slug": "goldschmiede",
     "title": "KI-Starter-Kit für Goldschmiede \u0026 Juweliere",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price": "CHF 12",
     "buy": "https://buy.stripe.com/5kQeVf2XY4MY2c71Ah5wI0l"
   },

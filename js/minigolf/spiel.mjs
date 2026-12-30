@@ -1,0 +1,588 @@
+import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt} from './physik.mjs?v=5';
+import {szene,farben} from './bild.mjs?v=5';
+import {geraeusch} from './klang.mjs?v=3';
+import {platz as golfplatz} from './platz.mjs?v=12';
+export function spielen(){
+const $=id=>document.getElementById(id),fenster=$('fenster');
+const stadt=document.documentElement.classList.contains('inStadt');
+let bild,klangbild,tasten=false,aufzug=0,treffer=false;
+try{
+ bild=golfplatz($('feld'));
+ document.documentElement.classList.add('raum');
+}catch(e){console.warn(e.stack);bild=szene($('feld'))}
+function kameraMenue(offen){
+ $('sicht').hidden=!offen;
+ $('kamera').setAttribute('aria-expanded',String(offen));
+}
+if(bild.kamera){
+ $('kamera').onclick=()=>kameraMenue($('sicht').hidden);
+ document.addEventListener('pointerdown',e=>{
+  if(!$('sicht').hidden&&!e.target.closest('#kamera,#sicht'))kameraMenue(false);
+ },true);
+ const tasten=[...$('sicht').querySelectorAll('button')];
+ for(const taste of tasten)taste.onclick=()=>{
+  if(finger)abbrechen();
+  bild.kamera(taste.dataset.blick);kameraMenue(false);
+  tasten.forEach(b=>b.setAttribute('aria-pressed',String(b===taste)));
+  klang('klick');
+ };
+}
+const eingebettet=stadt||parent!==window&&new URLSearchParams(location.search).has('eingang');
+if(eingebettet){
+ const back=document.querySelector('header a');
+ back.setAttribute('aria-label','Zur Stadt');
+ back.onclick=e=>{e.preventDefault();parent.postMessage('golf-ende',location.origin)};
+}
+let umgebung=()=>{};
+if(!stadt&&bild.kamera){
+ const hintergrund=document.createElement('iframe');
+ hintergrund.title='Menschheit · Zukunftsstadt';hintergrund.id='kulisse';hintergrund.inert=true;
+ hintergrund.src='/minigolf?panorama=1';
+ addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==hintergrund.contentWindow)return;
+  if(e.data==='stadt-bereit'){hintergrund.classList.add('da');schalter.textContent='Stadtsimulation ausschalten'}
+  if(e.data==='stadt-fehler')skyline(false);
+ });
+ const schalter=$('stadtblick');
+ schalter.hidden=false;
+ const skyline=an=>{
+  schalter.setAttribute('aria-pressed',String(an));
+  schalter.textContent=an?'Stadt lädt …':'Stadtsimulation einschalten';
+  if(an&&!hintergrund.isConnected)document.body.prepend(hintergrund);
+  if(!an){hintergrund.classList.remove('da');hintergrund.remove()}
+ };
+ // Die zweite 3D-Simulation auf kleinen Geräten erst auf Wunsch laden.
+ if(!bild.klein&&!bild.software&&!navigator.connection?.saveData)setTimeout(()=>{if(!schalter.hasAttribute('aria-pressed'))skyline(true)},1200);
+ else skyline(false);
+ let fortsetzen=false;
+ umgebung=insel=>{
+  if(insel&&!schalter.hidden){
+   fortsetzen=hintergrund.isConnected;
+   skyline(false);schalter.hidden=true;
+  }else if(!insel&&schalter.hidden){
+   schalter.hidden=false;if(fortsetzen)skyline(true);
+  }
+ };
+ schalter.onclick=()=>skyline(!hintergrund.isConnected);
+}
+const team=parent!==window&&new URLSearchParams(location.search).get('duo')==='1';
+const spar=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lies=key=>{try{return localStorage.getItem(key)}catch{return null}};
+const merke=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
+let profil;
+try{const p=JSON.parse(lies('abanProfile'));profil=p.liste.find(q=>q.id===p.aktiv)}catch{}
+const name=profil?.name?.slice(0,14)||'Spieler 1',best='alpengolf.18.best.'+(profil?.id||'gast');
+let ton=lies('alpengolf.ton')!=='aus',audio;
+function klang(art){
+ if(!ton||!audio)return;
+ if(klangbild?.akzent(art,aim[1]/100))return;
+ const noten={schlag:[176,450],bande:[290],pilz:[587,880],loch:[523,659,784,1047],wasser:[380,196,120],land:[146],tor:[392,622,988],sprung:[330,660],klick:[650]};
+ (noten[art]||[]).forEach((hz,i)=>{
+  const zeit=audio.currentTime+i*(art==='schlag'?.016:.081),o=audio.createOscillator(),g=audio.createGain();
+  o.type=['schlag','bande','land'].includes(art)?'triangle':'sine';o.frequency.value=hz;
+  const dauer=['loch','tor'].includes(art)?.47:.135;
+  o.frequency.exponentialRampToValueAtTime(hz*(dauer>.3?1:.47),zeit+dauer);
+  g.gain.setValueAtTime(0,zeit);g.gain.linearRampToValueAtTime(.095,zeit+.004);g.gain.exponentialRampToValueAtTime(.0001,zeit+dauer);
+  o.connect(g);g.connect(audio.destination);o.start(zeit);o.stop(zeit+dauer);
+ });
+}
+function freigeben(){
+ try{if(ton){audio||=new AudioContext();klangbild||=geraeusch(audio);if(['suspended','interrupted'].includes(audio.state))audio.resume().catch(()=>{})}}catch{}
+}
+addEventListener('pointerdown',freigeben,{passive:true});
+function tonbild(){$('ton').textContent=ton?'♫':'×';$('ton').setAttribute('aria-pressed',String(ton))}
+$('ton').onclick=()=>{ton=!ton;tonbild();merke('alpengolf.ton',ton?'an':'aus');freigeben();klang('klick')};
+tonbild();
+let bahnen=tour;
+const neu=(nr,n)=>({nr,wer:nr%n,balls:Array.from({length:n},()=>({pos:bahnen[nr].start,zahl:0,aus:false}))});
+let stand=neu(0,1),namen=[name],punkte=[],aim=[0,55,0],pfad=[],ball=null,spur=[],funken=[];
+let aktiv=false,raum,platz=-1,folge=0,wartet=false,verbunden=true,standzeit=0,letztes=0,sendezeit=0;
+const bahn=()=>bahnen[stand.nr],dran=()=>stand.balls[stand.wer],ende=()=>stand.balls.every(p=>p.aus);
+const meins=()=>aktiv&&!ende()&&!ball&&!wartet&&verbunden&&(!raum||platz===stand.wer)&&!dran().aus;
+const summe=i=>punkte.reduce((n,row)=>n+row[i],0);
+const tipps=['Mittig zielen, nach unten ziehen und loslassen.','Gerade in den Ring mit mindestens 50 % Kraft.','Über den Graben und durchs Burgtor.','Spiele die Hangneigung mit ein.','Über die äussere Bande um das Wasser.','Spiele schräg an der Sperre vorbei.','Plane zwei Bandenschläge ein.','Bergauf braucht der Ball mehr Schwung.','Erst durch den Ring, dann durchs Tor.','Nach unten ziehen und loslassen.','Spiele über die Bande am Hindernis vorbei.','Die goldene Schanze braucht ordentlich Kraft.','Grüne Pfeile geben Schub. Sand bremst.','Rote Pilze schleudern den Ball zurück.','Violette Tunnel erhalten deine Richtung.','Ums Wasser spielen oder mit Drall anschneiden.','Springe schräg nach links über das Wasser.','Ziele zuerst auf den linken Tunnel.'];
+function text(t){const e=document.createElement('p');e.textContent=t;return e}
+function knopf(t,fn,gold=false){
+ const b=document.createElement('button');b.textContent=t;if(gold)b.className='gold';
+ b.onclick=()=>{fenster.close();fn()};return b;
+}
+function zeige(t,...inhalt){
+ $('titel2').textContent=t;$('inhalt').replaceChildren(...inhalt);
+ if(!fenster.open)fenster.showModal();
+}
+function zurueck(){
+ if(team){parent.postMessage('mini-back',location.origin);return}
+ bahnen=tour;
+ kameraMenue(false);$('kamera').hidden=true;klangbild?.roll(0);
+ aktiv=false;stand=neu(0,1);ball=null;aim=[0,55,0];spur=[];funken=[];folge++;
+ $('spiel').className='start';$('runde').hidden=$('bahn').hidden=true;$('start').hidden=$('logos').hidden=false;
+ if(lies(best))$('rekord').textContent='Dein Rekord · '+lies(best)+' Schläge';
+ bauen();
+}
+function hilfe(){
+ zeige('Der perfekte Schlag',text('Wische auf der Bahn nach links oder rechts. Hebe den Finger zum Festlegen der Richtung. Ziehe dann von der Bildschirmmitte nach unten. Loslassen schlägt, zurück zum Startpunkt bricht ab.'),
+ text('Die Übersicht zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
+ text('Die Farbe am Ball zeigt die Kraft. Drall krümmt den Lauf. Mit der Tastatur zielst und dosierst du mit den Pfeiltasten und schlägst mit der Leertaste.'),
+ text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach acht Schlägen endet die Bahn für dich.'),
+ text(parallel()?'Ihr spielt gleichzeitig. Am Ende gewinnt die kleinste Summe.':'Spielt reihum. Eure Bälle können sich nicht blockieren. Am Ende gewinnt die kleinste Summe.'),
+ knopf('Verstanden',()=>{},true));
+}
+$('hilfe').onclick=()=>$('optionen').showModal();
+$('regeln').onclick=()=>{$('optionen').close();hilfe()};
+const reisen=[...welten,tropen];
+const reiseziel=k=>k===tropen?'Tropen':k[0].titel;
+// Die Trainingsbahn hat eine eigene Wertung. Ein einzelnes Loch darf nie die Tourbestzeit ersetzen.
+let training=null;
+function rekordKey(k){
+ if(k===training)return best+'.training.'+training[0].welt+'.'+training[0].name;
+ return k===tour?best:k===gipfel?best+'.cup':k===tropen?best+'.insel':best+'.welt.'+k[0].welt;
+}
+function ziel(k){
+ const titel=reiseziel(k),rekord=lies(rekordKey(k));
+ zeige(titel,text((k[0].tipp||'Korallen, Wasserfälle und Piratenschiffe')+' · Par '+k.reduce((n,b)=>n+b.par,0)),
+  ...(rekord?[text('Bestleistung · '+rekord+' Schläge')]:[]),
+  knopf('Allein starten',()=>start([name],k),true),
+  knopf('Online einladen',()=>{
+   if(!eingebettet)try{sessionStorage.setItem('alpengolf.ziel',JSON.stringify([Date.now(),reisen.indexOf(k)]))}catch{}
+   $('online').click()
+  }),knopf('2–4 am Gerät',()=>zeige(titel,...[2,3,4].map(n=>knopf(n+' Spieler',()=>start(Array.from({length:n},(_,i)=>i?'Spieler '+(i+1):name),k))),knopf('Zurück',()=>ziel(k)))),
+  knopf('Andere Welt',weltwahl),knopf('Schließen',()=>{}));
+}
+function weltwahl(){
+ const liste=document.createElement('div');liste.className='weltwahl';
+ reisen.forEach((k,i)=>{
+  const taste=knopf(reiseziel(k),()=>{
+   if(!raum)return ziel(k);
+   if(!parallel())return cupStart(k);
+   if(platz===0&&ende()&&punkte.length===bahnen.length){
+    serie++;start(namen,k);sync();
+   }
+  });
+  taste.dataset.welt=i;
+  if(k===tropen)taste.id='insel';
+  const info=document.createElement('small');
+  info.textContent='9 Bahnen · Par '+k.reduce((n,b)=>n+b.par,0);
+  taste.append(info);liste.append(taste);
+ });
+ zeige('Welten',liste,knopf('Zurück',()=>{if(aktiv&&ende())ergebnis()}));
+}
+$('reise').onclick=weltwahl;
+$('kurz').onclick=()=>zeige('Gipfelcup',text('Drei Bahnen, die wenigsten Schläge gewinnen. Online startet der Gastgeber den Cup vor dem ersten Schlag. Beide spielen gleichzeitig.'),
+ knopf('Allein starten',()=>start([name],gipfel),true),knopf('Online einladen',()=>$('online').click()),
+ ...[2,3,4].map(n=>knopf(n+' am Gerät',()=>start(Array.from({length:n},(_,i)=>i?'Spieler '+(i+1):name),gipfel))),knopf('Zurück',()=>{}));
+$('solo').onclick=()=>start([name]);
+$('online').onclick=()=>eingebettet?window.open('/spiele?einladen=minigolf','_blank','noopener'):location.assign('/spiele.html?einladen=minigolf');
+$('lokal').onclick=()=>zeige('Am selben Gerät',text('Gebt das Gerät nach jedem Schlag weiter. Auf jeder Bahn beginnt jemand anderes.'),
+ ...[2,3,4].map(n=>knopf(n+' Spieler',()=>start(Array.from({length:n},(_,i)=>i?'Spieler '+(i+1):name)),n===2)),knopf('Zurück',()=>{}));
+function kurzname(n,i){
+ if(namen.length>2)return 'S'+(i+1);
+ return n.length>9?n.slice(0,8)+'…':n;
+}
+function zwischenstand(i){return summe(i)+(punkte[stand.nr]?0:stand.balls[i].zahl)}
+function wertung(){
+ const t=document.createElement('table');
+ function row(gruppe,reihe){
+  const tr=gruppe.insertRow();
+  for(const v of reihe){const td=document.createElement(gruppe===t.tHead?'th':'td');td.textContent=v;tr.append(td)}
+ }
+ row(t.createTHead(),['Bahn','Par',...namen.map(kurzname)]);
+ const tb=t.createTBody();
+ bahnen.slice(0,stand.nr+1).forEach((b,i)=>row(tb,[i+1,b.par,...(punkte[i]||(stand.nr===i?stand.balls.map(p=>p.zahl||'–'):namen.map(()=>'–')))]));
+ row(t.createTFoot(),['Σ',bahnen.slice(0,stand.nr+1).reduce((v,b)=>v+b.par,0),...namen.map((_,i)=>zwischenstand(i))]);
+ return t;
+}
+$('karte').onclick=()=>zeige('Deine Runde',wertung(),knopf('Weiterspielen',()=>{},true),knopf(team?'Zum Spieleraum':'Runde verlassen',()=>zeige('Runde verlassen?',text('Der Zwischenstand geht verloren.'),knopf('Weiterspielen',()=>{},true),knopf('Verlassen',zurueck))));
+function bahnpreis(){
+ const b=bahn(),ich=raum?platz:0,p=stand.balls[ich];
+ const anzahl=p.loch?1+Number(p.zahl<=b.par)+Number(p.zahl<b.par):0;
+ if(anzahl)globalThis.Sternpass?.punkt(anzahl);
+ const panel=document.createElement('div');
+ panel.className='bahnpreis';
+ if(namen.length>1){
+  const min=Math.min(...stand.balls.map(k=>k.loch?k.zahl:Infinity));
+  const sieger=namen.filter((_,i)=>stand.balls[i].loch&&stand.balls[i].zahl===min);
+  panel.append(text(!sieger.length?'Schlaglimit erreicht':sieger.length===1?sieger[0]+' gewinnt die Bahn':'Bahn unentschieden'));
+  if(!raum)return panel;
+ }
+ const sterne=document.createElement('div');
+ sterne.setAttribute('aria-label',anzahl+' von 3 Sternen');
+ for(let j=0;j<3;j++){
+  const stern=document.createElement('span');
+  stern.textContent=j<anzahl?'★':'☆';
+  if(j<anzahl)stern.className='verdient';
+  sterne.append(stern);
+ }
+ const key=rekordKey(bahnen)+(bahnen===tour?'.bahn.':'.')+b.nr,alt=Number(lies(key))||Infinity;
+ if(p.loch&&p.zahl<alt)merke(key,String(p.zahl));
+ const rekord=p.loch&&p.zahl<alt&&Number.isFinite(alt);
+ const ziel=anzahl===3?(p.zahl===1?'Hole-in-one!':'Unter Par!'):anzahl===2?'Unter Par für 3 Sterne':anzahl===1?'Par für 2 Sterne':'Einlochen für 1 Stern';
+ const wert=p.loch?Math.min(alt,p.zahl):alt;
+ panel.append(sterne,text(rekord?'Neuer Bahnrekord!':ziel),text(p.zahl+' '+(p.zahl===1?'Schlag':'Schläge')+' · Par '+b.par+(Number.isFinite(wert)?' · Bestwert '+wert:'')));
+ return panel;
+}
+function ergebnis(){
+ const fertig=punkte.length===bahnen.length;
+ let titel='Bahn '+(stand.nr+1)+' · '+bahn().name,teil=[bahnpreis()];
+ if(fertig){
+  const total=namen.map((_,i)=>summe(i)),min=Math.min(...total),sieger=namen.filter((_,i)=>total[i]===min);
+  titel=namen.length===1?'Tour geschafft':sieger.length===1?sieger[0]+' gewinnt!':'Gleichstand!';
+  const diff=min-bahnen.reduce((n,b)=>n+b.par,0);
+  teil.push(text(min+' Schläge · '+(diff?Math.abs(diff)+(diff<0?' unter':' über')+' Par':'Genau Par')));
+  const rekord=rekordKey(bahnen);
+  if(total[raum?platz:0]<Number(lies(rekord)||Infinity))merke(rekord,String(total[raum?platz:0]));
+ }
+ if(fertig&&!raum&&!team&&namen.length===1&&bahnen.length>1){
+  const schwer=bahnen.reduce((j,b,i)=>punkte[i][0]-b.par>punkte[j][0]-bahnen[j].par?i:j,0);
+  const ueben=bahnen[schwer], wert=punkte[schwer][0];
+  if(wert>ueben.par)teil.push(knopf("Trainieren · "+ueben.name+" (+"+(wert-ueben.par)+")",()=>{
+    training=[ueben];start(namen,training);
+  }));
+ }
+ if(fertig&&parallel()&&platz===0)teil.push(knopf('Andere Welt',weltwahl,true));
+ if(!raum||platz===0)teil.push(knopf(fertig?'Noch eine Tour':'Weiter · '+bahnen[stand.nr+1].name,()=>{
+  if(!ende())return;
+  if(fertig){if(parallel()){serie++;start(namen,bahnen);sync()}else if(raum)parent.postMessage('nochmal',location.origin);else start(namen,bahnen)}
+  else{naechste(stand.nr+1);sync()}
+ },true));
+ else teil.push(text('Der Gastgeber startet die nächste Runde.'));
+ if(namen.length===1)teil.push(knopf('Bahn neu spielen · Ergebnis ersetzen',()=>{
+  punkte.length=stand.nr;
+  naechste(stand.nr);
+ }));
+ zeige(titel,...teil,wertung(),knopf(team?'Zur Spielauswahl':'Zum Start',zurueck));
+}
+fenster.oncancel=e=>{if(aktiv&&ende())e.preventDefault()};
+function start(liste,kurs=tour){
+ bahnen=kurs;
+ namen=liste;punkte=[];aktiv=true;folge++;fenster.close();
+ kameraMenue(false);$('kamera').hidden=!bild.kamera;
+ $('spiel').className='aktiv';$('runde').hidden=$('bahn').hidden=false;$('start').hidden=$('logos').hidden=true;
+ naechste(0);
+}
+function naechste(nr){
+ protokoll=[[],[]];gegner=null;abgespielt=0;
+ stand=neu(nr,namen.length);if(parallel())stand.wer=platz;folge++;ball=null;wartet=false;spur=[];funken=[];fenster.close();$('info').hidden=true;aufzug=0;
+ bauen();richten();hud();
+}
+function bauen(){umgebung(!!bahn().tropen||!!bahn().titel);bild.bauen(bahn());linie()}
+function richten(){
+ const [x,z]=dran().pos,[a,c]=bahn().ziel;
+ aim=[Math.atan2(a-x,z-c),Math.max(9,Math.round(15*Math.sqrt(Math.hypot(a-x,c-z)))),0];linie();
+}
+let vorschauNeu=true;
+function linie(){
+ klangbild?.spannen(ton&&aufzug?aim[1]:0);
+ $('los').textContent=ball?'Ball unterwegs …':aufzug||tasten?aim[1]+' % · '+(aufzug?'Loslassen':'Leertaste'):meins()?(finger?.modus==='ziel'?'Zielen · Finger heben':'↔ Zielen · ↓ Aufziehen'):'Warten …';
+ $('zugbild').style.setProperty('--grad',aim[1]*2.7+'deg');
+ $('zugbild').lastElementChild.textContent=aim[1]+' %';
+ $('spin').textContent=['↶ Links','Drall','Rechts ↷'][aim[2]+1];
+ vorschauNeu=true;
+}
+function hud(){
+ const b=bahn();
+ $('bahn').firstElementChild.textContent=(b.titel?'BAHN ':b.tropen?'INSEL ':b.cup?'CUP ':'BAHN ')+(b.nr+1)+'/'+bahnen.length+' · PAR '+b.par;
+ $('bahn').lastElementChild.textContent=b.name;
+ $('punkte').replaceChildren(...namen.map((n,i)=>{
+  const e=document.createElement('span'),f=document.createElement('i');f.textContent='●';f.style.color=farben[i];
+  if(i===stand.wer)e.className='dran';
+  const p=stand.balls[i];e.title=n;
+  e.append(f,kurzname(n,i)+' · '+p.zahl+(p.loch?' ✓':p.aus?' –':''));return e;
+ }));
+ const spieler=stand.wer;
+ const gesamt=zwischenstand(spieler);
+ $('karte').textContent=parallel()?gesamt+' : '+zwischenstand(1-platz)+' · Punkte':'Σ '+gesamt+' · Wertung';
+ $('karte').setAttribute('aria-label','Wertung öffnen, '+namen[spieler]+' gesamt '+gesamt);
+ const wahl=raum&&platz===0&&!parallel()&&!stand.nr&&!ball&&!dran().zahl;
+ $('kurse').hidden=!wahl;$('duotropen').disabled=$('duocup').disabled=!verbunden;$('tipp').hidden=!!wahl;
+ $('zug').textContent=parallel()&&dran().aus&&verbunden&&!ende()?(dran().loch?'Im Ziel':'Limit erreicht'):!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
+ $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':b.titel?b.titel+' · '+(b.welt===4?'Leichte Schwerkraft':b.teile.some(o=>o[0]==='tor')?'Portal nutzen':b.teile.some(o=>o[0]==='rampe')?'Über die Rampe':b.teile.some(o=>o[0]==='loop')?'Looping':b.tipp.split(',')[0]):b.tropen?['Rechts außen um die Sperre.','Links vorbei, dann über die Bande.','Mit Schwung über die Lagune.','In Etappen durch die Kurven.','Der linke Tunnel kürzt ab.','Schwung für den Gipfel sparen.','Gerade durch den Looping.','Links springen, rechts vorbei.','Rechts liegt das erste Portal.'][b.nr]:b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
+ $('steuerung').disabled=!meins();tasten=false;linie();
+}
+function effekt(x,z,art){
+ const bunt=art==='loch',zahl=spar?0:bunt?40:art==='wasser'?24:art==='schlag'?6:9;
+ if(funken.length+zahl>42)funken.splice(0,funken.length+zahl-42);
+ for(let i=0;i<zahl;i++){
+  const a=Math.random()*6.283,d=Math.random()*(bunt?3:1.3);
+  funken.push({art,anfang:i===0,x,z,vx:Math.sin(a)*d,vz:Math.cos(a)*d,t:performance.now(),h:Math.random()*(bunt?15:5),
+   c:art==='schlag'?'#c2ed6d':art==='wasser'?'#a1ffff':bunt?['#ffe170','#fff','#ef5427','#9ef4ce'][i%4]:'#ffefb0'});
+ }
+}
+function rollen(a){
+ aim=a;ball=schlag(bahn(),dran().pos,...aim);dran().zahl++;wartet=false;pfad=[];spur=[];standzeit=performance.now()+145;aufzug=0;treffer=false;
+ $('info').hidden=true;klang('schwung');hud();
+}
+function endeSchlag(){
+ const p=dran(),k=ball;
+ abschliessen(p,k);
+ const notiz=k.loch?(p.zahl===1?'Hole-in-one!':k.flug?'Flugtreffer!':k.banden?'Über Bande!':'Eingelocht!'):p.aus?'Schlaglimit':k.wasser?(bahn().welt===3?'In die Lava!':bahn().welt===4?'Ins All!':'Ins Wasser!'):'';
+ ball=null;spur=[];if(!parallel())folge++;wartet=platz===1&&!parallel();
+ if(notiz){
+  $('info').hidden=false;$('info').textContent=notiz;
+  const alt=stand,zahl=p.zahl;setTimeout(()=>{if(alt===stand&&zahl===p.zahl)$('info').hidden=true},1270);
+ }
+ if(parallel()){if(!p.aus)richten();hud();cupSenden();cupEnde();return}
+ if(!ende()){
+  do{stand.wer=(stand.wer+1)%namen.length}while(dran().aus);
+  richten();
+ }else{
+  punkte[stand.nr]=stand.balls.map(p=>p.zahl);
+  const alt=folge;setTimeout(()=>{if(aktiv&&alt===folge&&ende())ergebnis()},1200);
+ }
+ hud();sync();
+}
+function bildzeit(t){
+ requestAnimationFrame(bildzeit);
+ if(document.hidden)return;
+ if(parallel()){
+  if(verbunden&&t-letzterAbgleich>2200){cupSenden();letzterAbgleich=t}
+  mitspielen(t);
+ }
+ // Bei mehreren Touch-Ereignissen pro Bild nur das letzte Ziel simulieren.
+ if(!ball&&!gegner&&!funken.length){
+  if(fenster.open||$('optionen').open)return;
+  if(!vorschauNeu&&t-letztes<(spar?160:aufzug?14:32))return;
+ }
+ letztes=t;
+ if(ball){
+  if(t>=standzeit&&!treffer){treffer=true;if(!raum||stand.wer===platz)puls(5+Math.round(aim[1]*.09));klang('schlag');effekt(ball.x,ball.z,'schlag')}
+  while(!ball.fertig&&ball.t+schritt<=(t-standzeit)/1000){
+   const x=ball.x,z=ball.z;
+   tick(bahn(),ball);
+   if(ball.ton){klang(ball.ton);effekt(x,z,ball.ton)}
+  }
+  if(!spar&&t>standzeit){spur.push([ball.x,ball.z,ball.y+.15]);if(spur.length>7)spur.shift()}
+  if(ball.fertig)endeSchlag();
+ }
+ funken=funken.filter(p=>t-p.t<800);
+ klangbild?.roll(!document.hidden&&ton&&ball&&treffer&&ball.y<.03?Math.hypot(ball.vx,ball.vz):0,ball?.belag);
+ if(vorschauNeu){
+  pfad=ball||dran().aus||ende()?[]:bild.vorschau(dran().pos,aim);
+  vorschauNeu=false;
+ }
+ const punkt=bild.male(spar?0:t,stand,ball,pfad,funken,spur,aim,aufzug,(t-standzeit)/1000);
+ const ring=$('zugbild');
+ ring.hidden=!aufzug||!!ball||!aktiv;
+ if(!ring.hidden){
+  const r=$('feld').getBoundingClientRect();
+  const x=punkt?r.left+r.width*(1+punkt.x)/2:r.left+r.width/2;
+  const y=punkt?r.top+r.height*(1-punkt.y)/2:r.top+r.height/2;
+  ring.style.left=Math.max(50,Math.min(r.right-50,x))+'px';
+  ring.style.top=Math.max(54,Math.min(innerHeight-65,y))+'px';
+ }
+}
+function puls(ms){
+ if(!spar&&navigator.userActivation?.hasBeenActive)try{navigator.vibrate?.(ms)}catch{}
+}
+let finger=null;
+// Seitwärts wischen stellt die Richtung ein, Abwärtsziehen hält sie fest.
+// Ein abgebrochener Zug übernimmt weder den Schlag noch eine Richtungsänderung.
+function zielen(e){
+ if(!finger||finger.id!==e.pointerId||!meins())return;
+ const f=finger,dx=e.clientX-f.x,dy=e.clientY-f.y;
+ if(!f.modus){
+  if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy))f.modus='ziel';
+  else if(dy>13)f.modus='kraft';
+  else return;
+ }
+ if(f.modus==='ziel'){
+  // Kleine Korrekturen bleiben präzise, eine lange Geste dreht bis über 180°.
+  const s=dx/f.breite,w=f.alt[0]+s*(1.22+4.5*Math.abs(s));
+  aim=[Math.atan2(Math.sin(w),Math.cos(w)),f.alt[1],f.alt[2]];
+  anpassen();return;
+ }
+ aufzug=dy>13?1:0;
+ if(!aufzug){aim=f.alt.slice();anpassen();return}
+ const zug=Math.min(1,(dy-13)/f.laenge);
+ aim=[f.alt[0],Math.max(1,Math.round(100*zug**1.28)),f.alt[2]];
+ if(!f.aktiv){klang('zug');f.aktiv=true}
+ const raster=Math.floor(aim[1]/25);
+ if(raster>0&&raster!==f.raster&&e.pointerType==='touch')puls(raster===4?10:4);
+ f.raster=raster;anpassen();
+}
+function abbrechen(){
+ if(finger&&meins())aim=finger.alt;
+ aufzug=0;finger=null;$('zugbild').hidden=true;anpassen(true);
+}
+const flaeche=$('feld');
+flaeche.onpointerdown=e=>{
+ if(!meins()||finger||e.button!==0)return;
+ tasten=false;flaeche.setPointerCapture(e.pointerId);
+ finger={x:e.clientX,y:e.clientY,id:e.pointerId,alt:aim.slice(),breite:Math.min(470,flaeche.clientWidth),
+  laenge:Math.max(48,Math.min(196,innerHeight*.25,innerHeight-e.clientY-30))};
+};
+flaeche.onpointermove=zielen;
+flaeche.onpointerup=e=>{
+ if(!finger||finger.id!==e.pointerId)return;
+ zielen(e);
+ if(finger.modus==='ziel'&&meins()){finger=null;anpassen(true);return}
+ if(!aufzug||!meins())return abbrechen();
+ finger=null;$('zugbild').hidden=true;aufzug=0;anpassen(true);abschlag();
+};
+flaeche.onpointercancel=flaeche.onlostpointercapture=e=>{if(finger?.id===e.pointerId)abbrechen()};
+flaeche.oncontextmenu=e=>e.preventDefault();
+function unterbrechen(){
+ klangbild?.roll(0);
+ if(finger)abbrechen();
+ aufzug=0;$('zugbild').hidden=true;
+}
+function wach(){
+ if(document.hidden)return;
+ if(ton&&audio)freigeben();
+ if(aktiv)linie();
+}
+addEventListener('blur',unterbrechen);
+addEventListener('pagehide',unterbrechen);
+addEventListener('pageshow',wach);
+addEventListener('offline',()=>{if(raum)unterbrechen()});
+document.addEventListener('freeze',unterbrechen);
+document.addEventListener('resume',wach);
+document.addEventListener('visibilitychange',()=>document.hidden?unterbrechen():wach());
+function anpassen(sofort=false){
+ if(!meins())return;
+ linie();if(raum&&!parallel()&&(sofort||performance.now()-sendezeit>110)){sendezeit=performance.now();raum.sendFast({art:'ziel',folge,a:aim,zug:aufzug})}
+}
+function fein(dir){if(meins()){aim[0]+=dir*Math.PI/360;anpassen(true)}}
+
+$('spin').onclick=()=>{if(meins()){aim[2]=aim[2]===1?-1:aim[2]+1;anpassen(true);klang('klick')}};
+function abschlag(){
+ if(!meins())return;
+ finger=null;
+ if(parallel()){protokoll[platz].push(aim.slice());rollen(aim);cupSenden();return}
+ if(raum&&platz===1){wartet=true;hud();raum.send({art:'wunsch',folge,a:aim});return}
+ starten(aim);
+}
+function starten(a){
+ raum?.send({art:'los',folge,a});rollen(a);
+}
+
+addEventListener('keydown',e=>{
+ if(finger||!meins()||fenster.open||$('optionen').open||e.target.matches('input,button,a'))return;
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))return;
+ e.preventDefault();freigeben();
+ if(e.key===' ')abschlag();
+ else if(e.key==='ArrowLeft'||e.key==='ArrowRight')fein(e.key==='ArrowLeft'?-1:1);
+ else{tasten=true;aim[1]=Math.max(1,Math.min(100,aim[1]+(e.key==='ArrowUp'?1:-1)));anpassen(true)}
+});
+// Jeder spielt seinen eigenen Ball. Die kurze Schlagliste erlaubt nach
+// Unterbrechungen eine deterministische Wiederholung ohne Positionsdaten.
+let serie=0,protokoll=[[],[]],gegner=null,abgespielt=0,letzterAbgleich=0;
+function parallel(){return !!raum&&bahnen!==tour}
+function cupStart(kurs){
+ if(!raum||!verbunden||platz!==0||ball||stand.nr||dran().zahl||parallel())return;
+ unterbrechen();start(namen,kurs);sync();
+}
+$('duocup').onclick=()=>cupStart(gipfel);
+$('duotropen').onclick=weltwahl;
+function cupSenden(){
+ if(!parallel())return;
+ const paket={art:'cup',serie,welt:bahn().welt,insel:bahnen===tropen,nr:stand.nr,zuege:protokoll[platz]};
+ if(platz===0){
+  paket.bisher=punkte.slice(0,stand.nr);
+  paket.gast=protokoll[1];
+ }
+ raum.send(paket);
+}
+function gueltig(liste){return Array.isArray(liste)&&liste.length<=limit&&liste.every(passt)}
+function cupEmpfang(m){
+ const kurs=m.welt==null?(m.insel?tropen:gipfel):Number.isInteger(m.welt)&&welten[m.welt];
+ const r=m.serie??0;
+ if(!kurs||!Number.isSafeInteger(r)||r<serie||(platz===0&&r!==serie))return;
+ if(r===serie&&parallel()&&kurs!==bahnen)return;
+ if(!kurs[m.nr]||!Number.isInteger(m.nr)||!gueltig(m.zuege))return;
+ if(platz===1){
+  if(!gueltig(m.gast)||!Array.isArray(m.bisher)||m.bisher.length!==m.nr||
+    !m.bisher.every(row=>Array.isArray(row)&&row.length===2&&row.every(v=>Number.isInteger(v)&&v>=1&&v<=limit)))return;
+  if(r>serie||!parallel()||m.nr>stand.nr){
+   serie=r;
+   unterbrechen();bahnen=kurs;punkte=m.bisher;naechste(m.nr);
+  }
+  // Nach einem Neustart des Gastfensters eigene bereits gespielte Schläge nachholen.
+  if(m.nr===stand.nr&&m.gast.length>protokoll[1].length&&!ball){
+   for(const a of m.gast.slice(protokoll[1].length)){
+    if(dran().aus)break;
+    protokoll[1].push(a);
+    const k=lauf(bahn(),dran().pos,...a);
+    dran().zahl++;abschliessen(dran(),k);
+   }
+   richten();hud();cupEnde();
+  }
+ }
+ if(!parallel()||m.nr!==stand.nr)return;
+ const fremd=1-platz;
+ if(m.zuege.length>protokoll[fremd].length)protokoll[fremd]=m.zuege;
+}
+function abschliessen(p,k){
+ p.pos=[k.x,k.z];p.loch=!!k.loch;p.aus=p.loch||p.zahl>=limit;
+}
+function cupEnde(){
+ if(!ende()||punkte[stand.nr])return;
+ punkte[stand.nr]=stand.balls.map(p=>p.zahl);
+ const alt=stand;setTimeout(()=>{if(aktiv&&alt===stand)ergebnis()},900);
+}
+function mitspielen(t){
+ const j=1-platz,p=stand.balls[j],liste=protokoll[j];
+ if(!gegner&&abgespielt<liste.length&&!p.aus){
+  gegner=schlag(bahn(),p.pos,...liste[abgespielt++]);
+  gegner.startzeit=t;p.zahl++;hud();
+ }
+ if(!gegner)return;
+ const k=gegner;
+ while(!k.fertig&&(abgespielt<liste.length||k.t+schritt<=(t-k.startzeit)/1000))tick(bahn(),k);
+ p.pos=[k.x,k.z];p.h=k.y;
+ if(k.fertig){
+  gegner=null;p.h=0;abschliessen(p,k);hud();cupEnde();
+ }
+}
+
+// Der Gastgeber entscheidet die Reihenfolge. Nach dem Schuss gleicht der Gast seinen Stand ab.
+function sync(){
+ if(parallel()){cupSenden();return}
+ if(raum&&platz===0&&!ball)raum.send({art:'stand',folge,stand,punkte,namen,aim});
+}
+function passt(a){return Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)&&Math.abs(a[0])<100&&Number.isInteger(a[1])&&a[1]>0&&a[1]<=100&&[-1,0,1].includes(a[2])}
+function uebernehmen(m){
+ if(m.folge<folge||!m.stand||!bahnen[m.stand.nr]||!Array.isArray(m.stand.balls)||m.stand.balls.length!==2||!passt(m.aim)||!Array.isArray(m.punkte)||!Array.isArray(m.namen))return;
+ const laden=!aktiv||stand.nr!==m.stand.nr,neu=m.folge!==folge||laden;
+ namen=m.namen;folge=m.folge;stand=m.stand;punkte=m.punkte;wartet=false;ball=null;spur=[];
+ if(laden){fenster.close();$('info').hidden=true;aufzug=0;bauen()}
+ if(neu||stand.wer!==platz)aim=m.aim;
+ linie();hud();
+ if(ende()&&neu)ergebnis();
+}
+window.KoopStart=s=>{
+ raum=s;platz=s.role==='host'?0:1;
+ const partner=parent.KoopRaum?.partner||'Gast';
+ start(platz?[partner,name]:[name,partner]);
+ anzeigen();
+ s.onMessage(m=>{
+  if(!m||!aktiv)return;
+  if(m.art==='holen'&&platz===0){sync();return}
+  if(m.art==='cup'){cupEmpfang(m);return}
+  if(parallel())return;
+  if(m.art==='stand'&&platz===1){uebernehmen(m);return}
+  if(ende()||ball||m.folge!==folge||!passt(m.a))return;
+  if(m.art==='ziel'&&stand.wer!==platz){aim=m.a;aufzug=m.zug===1?1:0;linie()}
+  if(m.art==='wunsch'&&platz===0&&stand.wer===1)starten(m.a);
+  if(m.art==='los'&&platz===1)rollen(m.a);
+ });
+ if(platz===0)try{
+  const [zeit,index]=JSON.parse(sessionStorage.getItem('alpengolf.ziel')||'[]');sessionStorage.removeItem('alpengolf.ziel');
+  if(zeit>0&&Date.now()-zeit<600000&&Number.isInteger(index)&&reisen[index])cupStart(reisen[index]);
+ }catch{}
+ function auffrischen(){if(parallel())cupSenden();else if(platz===0)sync();else s.send({art:'holen'})}
+ // Auch bei verlorener Bestätigung den autoritativen Stand nachfordern.
+ setInterval(()=>{if(verbunden&&wartet)auffrischen()},3500);
+ s.onStatus(st=>{if(st!=='connected')unterbrechen();verbunden=st==='connected';hud();if(verbunden)auffrischen()});
+ const abgleichen=()=>{if(aktiv&&verbunden&&!document.hidden)auffrischen()};
+ document.addEventListener('visibilitychange',abgleichen);
+ addEventListener('online',abgleichen);
+ addEventListener('pageshow',abgleichen);
+};
+// Im Online-Raum baut erst KoopStart die Bahn. Vorher weder zeichnen noch den Raum verlassen.
+function anzeigen(){
+ addEventListener('resize',bauen);
+ requestAnimationFrame(bildzeit);
+}
+if(!team){zurueck();anzeigen()}
+
+}
