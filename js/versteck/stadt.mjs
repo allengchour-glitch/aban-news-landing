@@ -32,7 +32,10 @@ export function bauen(g,{box,rund,ball,kegel,ring},schild){
       box(g,licht,x-v*1.48,1.04,z+j*.86,.03,.63,.52);
     }
     for(let j=-3;j<=3;j++)box(g,j%2?creme:c,x+.4*j,1.44,z+1.55,.405,.13,.56,0,.21);
-    schild(g,name,"#"+c.toString(16),x,1.95,z+1.31,2.55,.78);
+    // Die vorderen Schilder ragen über den Gehweg, damit sie im Hochformat lesbar bleiben.
+    const sx=x-v*(z>0?1.08:.23),sz=z+(z>0?1.74:1.31);
+    box(g,blau,sx,1.92,sz-.07,2.57,1.04,.1);
+    schild(g,name,"#"+c.toString(16),sx,1.92,sz,2.55,1.02);
     for(let i=0;i<4;i++)box(g,creme,x-v*(1.68+.28*i),.028,z,.14,.025,1.24);
     if(name==="Golf"){
       rund(g,0x68cf67,x,1.68,z,2.6,.16,2.6);

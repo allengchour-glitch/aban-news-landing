@@ -1,4 +1,4 @@
-import {orte} from "./stadt.mjs?v=324cc7d46746";
+import {orte} from "./stadt.mjs?v=d9579b48693a";
 
 // Die Spielleitung wählt die Strecke. Alle Geräte erhalten nur den aktuellen Stand.
 export const ziele=orte.map(([x,z,name])=>[Math.sign(x)*1.72,z,name]).concat([[0,-8,"Stadttor"]]);
