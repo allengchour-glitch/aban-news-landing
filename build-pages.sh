@@ -255,6 +255,7 @@ fi
 
 if [[ -n ${arcade_filter:-} ]]; then
   python3 -B tools/arcade_archiv.py || exit 1
+  python3 -B tools/spielpakete.py _site/app-daten/v1 || exit 1
   grep -Fq "Aban Arcade ist offline" _site/spiele.html || exit 1
 fi
 
