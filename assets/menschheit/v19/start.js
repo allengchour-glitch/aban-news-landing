@@ -1,6 +1,6 @@
 import {servergast,serverkarte,serverliste} from './serverstadt.js?v=c99a4f696657'
 import {freunde} from '../v18/duo.js?v=17e7248ec6e3'
-import {kompass} from './kompass.js?v=33a6a48bf177'
+import {kompass} from './kompass.js?v=cbe321c46209'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
@@ -98,7 +98,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=6ee8305a0e92',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=c9e2a2d4ea02',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -258,7 +258,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
    clearTimeout(hilfe);knopf.hidden=true
    if(!aktiv)hilfe=setTimeout(()=>{knopf.hidden=false},12000)
   },
-  haupt,alt,filme:()=>import('../v21/filme.js?v=1daecb1b3777'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=b903c23997ee':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=1daecb1b3777'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=ec5145ee7558':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
@@ -284,7 +284,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=6ee8305a0e92',import.meta.url)
+ script.src=new URL('./welt.js?v=c9e2a2d4ea02',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
