@@ -14,8 +14,12 @@ body:has(:is(#stadtweg,#partywahl):not([hidden])) #toast{top:calc(132px + env(sa
 #online #sichtbarInfo{font-size:13px;gap:3px}
 #online #leer{margin-top:3px;font-size:13px}
 #online #verbergen{min-height:32px}
-#inhalt button[data-wahl] small{display:block;font:500 14px/1.27 system-ui;margin-top:4px;white-space:normal}
+#inhalt button[data-wahl] small{all:unset;display:block;font:500 14px/1.27 system-ui;margin-top:4px;white-space:normal}
 #inhalt .partyplatz{display:flex;align-items:center;gap:10px}
 .partyplatz svg{width:34px;height:34px;flex:none}
 #namen span{white-space:pre-line;text-align:center;max-width:132px;overflow-wrap:anywhere;font-size:13px}
 @media (max-width:390px){#namen span{max-width:88px;font-size:12px;padding:4px}}
+#inhalt button[data-wahl]{padding:9px 12px;text-align:left}
+#inhalt button[data-wahl] small{transform:none;color:inherit;letter-spacing:normal}
+#inhalt .partyplatz span{display:flex}
+#inhalt .partyplatz{overflow-wrap:anywhere}
