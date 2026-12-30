@@ -489,3 +489,8 @@ CJNS147527001AZ	2026-12-30	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staer
 CJLY194701901AZ	2026-12-30	JURY 6.5: Das Kleid im Video ist silber und stark paillettenbesetzt, während Produktbild/Endcard ein weisses Kleid zeigen – das wi
 CJLY223029601AZ	2026-12-30	JURY 7: Das erste Bild zeigt nur einen engen Detailausschnitt mit Händen und rotem Stoff; das Kleid ist nicht sofort als Apéro-L
 CJLY252939024XC	2026-12-30	schnitt 3: UNGEEIGNET: nur 0.6 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJLY121762001AZ	2026-12-30	schnitt 3: UNGEEIGNET: nur 4.7 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJLY224391218RI	2026-12-30	schnitt 3: UNGEEIGNET: nur 3.5 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJNSSYLY00694-Black-S	2026-12-30	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: halbtransparentes Wasserzeichen bei [334, 494, 305, 92] (source, ship); kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+CJLY239695634HS	2026-12-30	schnitt 3: UNGEEIGNET: nur 0.7 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJLY209105801AZ	2026-12-30	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))

@@ -80,7 +80,7 @@ def neuer_text(alt, z):
 
 def fakten_aendern(text, F):
     """→ (Text, Grund). Zeilen im Block «Produktdetails» nach Stichwort ändern oder streichen; ist danach keine Zeile mehr da, fällt der ganze Block weg."""
-    m = re.search(r'<div class="ls-produktdetails"[^>]*>.*?</div>', text, re.S) or re.search(r'<div class="ls-fakten"[^>]*>.*?</div>', text, re.S)       # ls-fakten = ältere Tabelle «Technische Daten»
+    m = re.search(r'<div class="ls-produktdetails"[^>]*>.*?</div>', text, re.S) or re.search(r'<div class="ls-fakten"[^>]*>.*?</div>', text, re.S) or re.search(r'<div class="ls-feed-details"[^>]*>.*?</div>', text, re.S)       # ls-fakten = ältere Tabelle «Technische Daten»
     if not m: return text, ""                                                             # ohne Block gibt es nichts zu berichtigen, der Text darüber stimmt trotzdem
     b = m.group(0)
     for name, wert in F.items():
@@ -227,6 +227,8 @@ def selbsttest():
     ok("letzte Zeile weg = Block weg", fakten_aendern(fb, {"Gewicht": "", "Material": ""}) == (kasten, ""))
     ok("Fakt mit Sonderzeichen", fakten_aendern(fb, {"Material": "Holz & Metall"})[0].count("Holz &amp; Metall") == 1)
     tb = '<div class="ls-produktdetails"><table><tr>\n<th style="a">Farbe</th>\n<td style="b">Rot</td>\n</tr><tr><th>Akku</th><td>5 mAh</td></tr></table></div>'
+    fd = '<div class="ls-feed-details">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Grösse:</strong> S, M</li>\n<li>\n<strong>Material:</strong> Leder</li>\n</ul>\n</div>'       # 30.12.2026: dritte, ältere Form des Blocks
+    ok("ältester Block: Wert berichtigen", "<strong>Material:</strong> PU-Leder" in fakten_aendern(fd, {"Material": "PU-Leder"})[0]); ok("ältester Block: Zeile weg", "Material" not in fakten_aendern(fd, {"Material": ""})[0] and "Grösse" in fakten_aendern(fd, {"Material": ""})[0])
     ok("Fakt in Tabelle", fakten_aendern(tb, {"Farbe": "Blau", "Akku": ""})[0] == tb.replace("Rot", "Blau").replace("<tr><th>Akku</th><td>5 mAh</td></tr>", ""))
     ok("Fakt mit neuem Kopf", neuer_text("<p>Alt</p>" + fb, {"kopf": "Neu.", "fakten": {"Material": "Keramik"}}) == ("<p>Neu.</p>\n" + fb.replace("Glas", "Keramik"), ""))
     ok("Fakt zweiter Lauf", neuer_text("<p>Neu.</p>\n" + fb.replace("Glas", "Keramik"), {"kopf": "Neu.", "fakten": {"Material": "Keramik"}})[0] == "<p>Neu.</p>\n" + fb.replace("Glas", "Keramik"))
