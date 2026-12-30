@@ -4,6 +4,7 @@ Ziel: jeden Tag alle Werbekonten über die Konnektoren lesen, den Tagesstand ins
 
 HARTE GRENZEN (gelten in jedem Lauf)
 - Summe der Tagesbudgets aller EINGESCHALTETEN Kampagnen über alle Plattformen höchstens CHF 30 (Betreiber 22.12.2026: «ads egal was live gehen bis kein guthaben»; vorher 10). Genehmigt und eingeschaltet: Google 24637553211 (CHF 5/Tag, Sa/So/Mo ab 26.12., Ende 04.01.), ihr Microsoft-Spiegel 572639574 (CHF 5), TikTok 1885232872190977 (einmalig 27.12., höchstens das Guthaben CHF 19.53). Diese drei NICHT wegen des Deckels pausieren. Nichts Weiteres einschalten.
+  STAND SEIT 28.12.2026: alles steht (Google mit seinem Ja pausiert, Microsoft und Meta pausiert, TikTok-Test zu Ende). Nichts davon wieder einschalten. Kurzlauf genügt: Schritt 1 b–g lesen, alles aus und CHF 0 → Schritt 2 eintragen, eine Journal-Zeile.
 - Kein Guthaben nachladen, keine Zahlungsdaten, kein Werkzeug-Abo. Opus Growth nicht aufrufen (gesperrt). Higgsfield meta_ads_write nie.
 - HYPD: approve_change_draft NUR mit dem wörtlichen «ja» des Betreibers zu GENAU diesem gezeigten Entwurf (Pauschalfreigabe genügt nicht). Nie selbst freigeben.
 - Adspirer nur zum Schreiben (15 Gratis-Aufrufe je Monat, Neubeginn 04.01.2027). Frei sind nur get_usage_status, get_connections_status, search_tools, get_tool_schema.
@@ -31,6 +32,7 @@ HARTE GRENZEN (gelten in jedem Lauf)
       meta_get_adsets {fields [id,name,campaign_id,status,effective_status,daily_budget,lifetime_budget,end_time]}
       meta_insights {level "campaign", since GESTERN, until HEUTE, timeIncrement 1} (leere Liste mit emptyReason = nichts ausgeliefert = 0)
    e) TikTok, advertiser_id "7691398659300179974" (CHF, Europe/Zurich), TikTok_Ads direkt:
+      (Verlangt TikTok_Ads eine Anmeldung: Konnektor TikTok_for_Business nehmen — tool_execute {tool_name "campaign_get", params {…}} und report_integrated_get; gemessen 30.12. HYPD hat kein TikTok-Konto.)
       campaign_get {fields [campaign_id,campaign_name,operation_status,secondary_status,budget,budget_mode], page_size 100}
       adgroup_get {fields [adgroup_id,campaign_id,operation_status,secondary_status,budget,budget_mode,schedule_end_time,pixel_id], page_size 100}
       report_integrated_get {report_type "BASIC", data_level "AUCTION_CAMPAIGN", dimensions ["campaign_id","stat_time_day"], metrics ["spend","impressions","clicks","complete_payment","onsite_on_web_cart","campaign_name"], start_date GESTERN, end_date HEUTE, page_size 200, filtering [{"field_name":"campaign_status","filter_type":"IN","filter_value":"[\"STATUS_ALL\"]"}]}

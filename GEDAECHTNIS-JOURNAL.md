@@ -13,6 +13,8 @@ Termin vom 16.12. (`dropship/KASSE-ABBRUCH-1612.md` §9): 17.–29.12. erreichte
 
 #1070 (Printful, Handyhülle): am 24.12. verschickt mit Spring (LX139646637NL), Nummer steht seit 24.12. 09:36 UTC in Shopify, Bestellung «erfüllt»; noch keine Zustellmeldung.
 
+Werbe-Wache 30.12. 09:53 UTC: alle 16 Kampagnen aus, CHF 0 gestern und heute, keine Zahlungsbelege, keine Bestellung seit gestern. TikTok kam über den Konnektor TikTok_for_Business (TikTok_Ads verlangt eine Anmeldung); Ablauf `ads_tageswache_prompt.txt` um den Stand seit 28.12. ergänzt.
+
 ## 30.12.2026 👡 «Sohle aus Rindersehnen» ist Gummi · Video-Datum für Google · 15 Neuimporte von Hand
 
 Verbesserungsrunde 08:25 UTC, 16 Neuimporte seit 04:25 UTC gelesen und angesehen.
