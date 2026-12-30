@@ -14,8 +14,16 @@
 <link rel="preload" as="image" href="/assets/minigolf/simulation.webp">
 <script defer src="/js/vendor/three.min.js"></script>
 <script type="module" src="/js/minigolf/start.mjs?v=27fb669037d9"></script>
-<script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
+<script defer src="/js/spielmenue.js?v=fe7d9171ce86"></script>
 <script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<style>
+#auswahl .paar button{min-height:46px;touch-action:manipulation}
+#auswahl #online{box-shadow:inset 0 2px #fff8,0 4px #a86221,0 7px 12px #002e2845}
+#spiel #pult #karte{min-height:40px;font-size:15px}
+#spiel #pult #tipp{font-size:14px;line-height:1.28;color:#e4f8ee}
+@media(max-width:480px){#spiel #pult #los{font-size:14px;line-height:1.2}}
+@media(max-height:650px){#auswahl .paar button{min-height:40px}}
+</style>
 </head>
 <body>
 <main id="spiel" class="start" inert>

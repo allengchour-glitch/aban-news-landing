@@ -73,7 +73,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
   .bridge .mid{min-width:65px}.bridge .slots{letter-spacing:2px}.bridge .plus{font-size:1rem}
 }
 </style>
-<script src="/js/arcade.js?v=2812"></script>
+<script src="/js/arcade.js?v=19eb76045d83"></script>
 <link rel="stylesheet" href="/assets/arcade/paper.css?v=63ab378aa018">
 <style data-spielfeld>
 .bridge{position:relative;padding-bottom:20px}
@@ -81,15 +81,15 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
 .bridge .word{background-image:linear-gradient(112deg,#ffedcc36,transparent 70%);box-shadow:0 4px #c79957,0 7px 12px #562e141c}
 .bridge .mid{box-shadow:inset 0 3px 5px #9d49221f}
 </style>
-<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=b069c0c8f003">
+<script defer src="/js/spielmenue.js?v=fe7d9171ce86"></script>
 <script defer src="/js/sternpass.js?v=7db5241467c0"></script>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wortbrücke · tägliches Kompositum-Rätsel</span></header>
 <main>
   <h1>Wortbrücke</h1>
-  <p class="lead">Welches Wort passt hinter das linke und vor das rechte Wort? <span id="puzzlenr"></span></p>
+  <p class="lead">Welches Wort verbindet beide? <span id="puzzlenr"></span></p>
 
   <div class="bridge">
     <span class="word" id="left">—</span>
@@ -99,7 +99,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
     <span class="word" id="right">—</span>
   </div>
 
-  <p class="lead">Neues Rätsel um 00:00 UTC · Fortschritt bleibt auf diesem Gerät erhalten.</p>
+  <p class="lead">Täglich neu · 00:00 UTC</p>
   <div id="msg" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <div id="play">
@@ -107,7 +107,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
       <input id="guess" type="text" autocomplete="off" autocapitalize="characters" placeholder="Brücken-Wort…" aria-label="Brücken-Wort" spellcheck="false" enterkeyhint="go" maxlength="20">
       <button class="btn" id="go" type="submit">Raten</button>
     </form>
-    <button class="btn ghost" id="hint">💡 Hinweis (Buchstabe)</button>
+    <button class="btn ghost" id="hint">Buchstabe zeigen</button>
   </div>
 
   <div class="stats">

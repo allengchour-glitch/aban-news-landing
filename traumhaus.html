@@ -398,11 +398,21 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <script defer src="/js/arcade-presence.js?v=11"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
 <script src="/js/arcade-licht.js?v=2319f1becd23"></script>
-<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=b069c0c8f003">
+<script defer src="/js/spielmenue.js?v=fe7d9171ce86"></script>
 <script defer src="/js/sternpass.js?v=7db5241467c0"></script>
 <style>#aban-recht{white-space:nowrap;opacity:1!important;background:#17293cdb!important}#aban-recht a{display:inline-flex;min-height:28px;align-items:center;padding:0 5px}</style>
-</head>
+<style>
+#rotHint{background:radial-gradient(ellipse at top,#457760,#0c2826 85%)!important}
+#hochkant{border:1px solid #a5ceba;background:#153a34;color:#fff;border-radius:14px;padding:12px 22px;font:700 16px system-ui;min-height:48px;margin-top:12px}
+@media(orientation:portrait) and (max-width:900px){
+#start{overflow-y:auto;touch-action:pan-y}
+#start .start-play{min-width:0;width:100%;padding:18px}
+#start .start-house{max-height:16svh}
+#start h1{font-size:32px}
+#start .start-features{display:none}
+}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-2.5 2.5-6-6zM11.5 6.5l-8 8L6 17l8-8"/></symbol>
@@ -523,9 +533,10 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 </div>
 <div id="rotHint" style="position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;background:#241d15;color:#fff;text-align:center;padding:24px;font-size:1.1rem">
   <div style="font-size:3rem;animation:rotwig 1.5s infinite">📱↻</div>
-  <div style="margin-top:14px;font-weight:800">Dreh dein Handy quer!</div>
-  <div style="margin-top:6px;opacity:.8;font-size:.9rem">Im Querformat spielt sich Traumhaus am besten 🏡</div>
+  <div style="margin-top:14px;font-weight:800">Traumhaus</div>
+  <div style="margin-top:6px;opacity:.8;font-size:.9rem">Quer siehst du mehr vom Haus.</div>
   <button type="button" id="rotVoll" style="margin-top:18px;border:0;border-radius:14px;padding:12px 26px;font-weight:900;font-size:1rem;color:#241d15;background:#f3e9d6;cursor:pointer;min-height:48px">Vollbild &amp; quer</button>
+  <button type="button" id="hochkant">Hochformat nutzen</button>
 </div>
 <div id="hint"></div>
 <div id="gtaBanner"><div class="gb-band"><div class="gb-titel"></div><div class="gb-unter"></div></div></div>
@@ -661,9 +672,9 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <div class="overlay" id="start">
  <div class="start-shell">
   <section class="start-hero" aria-labelledby="startTitel">
-   <div class="tag">aban arcade · Lebenssimulation</div>
+   <div class="tag">Lebenssimulation</div>
    <h1 id="startTitel">Ein Platz für<br>deine <em>Träume.</em></h1>
-   <p>Baue dein Zuhause. Gestalte das Leben von Max &amp; Mia. Und entdecke die Stadt – in deinem Tempo.</p>
+   <p>Baue und gestalte dein Zuhause mit Max &amp; Mia.</p>
    <div class="start-house" aria-hidden="true">
     <svg viewBox="0 0 440 220" fill="none"><ellipse cx="224" cy="192" rx="186" ry="20" fill="#adc0a3"/><path d="M83 182L218 211L363 164L228 139Z" fill="#75936d"/><path d="M127 106L232 132V190L127 163Z" fill="#f8ead3"/><path d="M232 132L319 96V155L232 190Z" fill="#d1c2a8"/><path d="M110 111L178 40L247 123L232 139Z" fill="#2d5147"/><path d="M178 40L267 26L332 98L247 123Z" fill="#42695a"/><path d="M147 112L176 119V144L147 137Z" fill="#b1ccbf"/><path d="M160 115V140M147 124L176 131" stroke="#fff9eb" stroke-width="3"/><path d="M195 142L218 148V186L195 180Z" fill="#b77c4d"/><path d="M253 139L277 129V151L253 161ZM287 124L309 115V137L287 146Z" fill="#89aaa0"/><path d="M261 173L277 180L251 201L234 197Z" fill="#e9d7b6"/><path d="M85 164V119M349 165V106" stroke="#6b6847" stroke-width="6"/><circle cx="85" cy="104" r="25" fill="#5c8057"/><circle cx="349" cy="91" r="28" fill="#6f8e5b"/><circle cx="70" cy="116" r="18" fill="#70975f"/><circle cx="365" cy="104" r="20" fill="#567c51"/><path d="M284 49V22L296 20V62" fill="#c0a58b"/></svg>
    </div>
@@ -672,7 +683,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
   <section class="start-play" aria-label="Spiel starten">
    <div class="start-eyebrow">TRAUMHAUS</div>
    <h2>Mach es zu deinem.</h2>
-   <p class="start-sub">Dein nächstes Kapitel beginnt hier.</p>
+
    <button class="btn" id="soloBtn"><span id="soloLabel">Mein Spiel starten</span> <span aria-hidden="true">→</span></button>
    <button class="profil-wahl" id="profilBtn" type="button" aria-haspopup="dialog">👤 Profil: <b id="profilName">Spieler 1</b> <span>wechseln oder neu</span></button>
    <div id="ladeAnzeige" role="status" aria-live="polite">
@@ -19401,6 +19412,7 @@ function vollbild(an){
         .catch(function(){});}catch(e){}
   }else{var x=document.exitFullscreen||document.webkitExitFullscreen;if(x)try{var q=x.call(document);if(q&&q.catch)q.catch(function(){});}catch(e){}}}
 document.getElementById("vollBtn").onclick=function(){vollbild();};
+document.getElementById("hochkant").onclick=function(){document.getElementById("rotHint").style.setProperty("display","none","important");window.dispatchEvent(new Event("resize"));};
 document.getElementById("rotVoll").onclick=function(){vollbild(true);};
 ["fullscreenchange","webkitfullscreenchange"].forEach(function(ev){document.addEventListener(ev,function(){
   var u=document.querySelector("#vollBtn use");if(u)u.setAttribute("href",_vollAn()?"#i-vollaus":"#i-voll");});});

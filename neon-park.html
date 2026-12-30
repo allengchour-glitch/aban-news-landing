@@ -71,12 +71,12 @@
   #pauseResume{min-height:48px;padding:12px 24px;border:0;border-radius:14px;background:#7de3ff;color:#102638;font:900 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/neon-park.css?v=60b6a961230e">
-<script src="/js/arcade.js?v=2812"></script>
+<script src="/js/arcade.js?v=19eb76045d83"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
 <script src="/js/arcade-licht.js?v=2319f1becd23"></script>
-<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=4dcd2de8bc86"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=b069c0c8f003">
+<script defer src="/js/spielmenue.js?v=fe7d9171ce86"></script>
 <script defer src="/js/sternpass.js?v=7db5241467c0"></script>
 <link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
@@ -110,11 +110,11 @@
 <div id="showLight"></div>
 <div id="ov" class="edition" data-game="neon-park" style="--scene:url('/assets/arcade/neon-park.svg')">
   <h1>Neon-Park</h1>
-  <p>Der Park ist noch dunkel. Bringt alle vier Fahrgeschäfte zum Laufen und eröffnet die Lichtshow am Stern auf dem Hauptplatz.</p>
-  <button class="big" id="bCoop">Online zu zweit spielen</button>
+  <p>Starte vier Fahrgeschäfte für die Lichtshow.</p>
+  <button class="big" id="bCoop">Zu zweit online</button>
   <button class="big" id="bSolo">Allein starten</button>
   <details>
-    <summary>So steuerst du die Fahrten</summary>
+    <summary>Steuerung</summary>
     <p>Gehe mit WASD oder den Pfeiltasten zum Pult. Mit der Maus drehst du den Blick. Drücke E und regle mit Q und R. Auf dem Handy ziehst du zum Gehen und Schauen und tippst am Pult auf Start.</p>
     <p>Regle den Kettenflieger, lenke die Teetassen, dosiere den Schwung des Piratenschiffs und bremse die Achterbahn. Halte die Anzeige jeweils im grünen Bereich.</p>
   </details>
@@ -764,7 +764,8 @@ function regieHUD(){
   regiePanel.hidden=!visible;
   var b=document.getElementById("bAct");
   b.disabled=paused||!laeuft||gewonnen;
-  b.innerHTML=premiere.phase==="ready"?"★ Lichtshow<br>E":"Start<br>E";
+  var label=(premiere.phase==="ready"?"★ Lichtshow":"Start")+(matchMedia("(pointer:coarse)").matches?"":"<br>E");
+  if(b.innerHTML!==label)b.innerHTML=label;
   if(!visible)return;
   var r=premiere.rides[wahl],def=ParkPremiere.defs[wahl],running=r.status==="running",passed=r.status==="passed";
   document.getElementById("rideTitle").textContent=RIDES[wahl].name+" · "+(passed?"bestanden "+"★".repeat(r.stars):running?"Probefahrt "+(r.stage+1)+"/3":"Bereit zur Probefahrt");
@@ -862,7 +863,7 @@ function start(){
   if(laeuft)return;
   laeuft=true;t0=performance.now();hud();regieHUD();
   document.getElementById("pauseBtn").style.display="block";
-  hint("Folge dem Wegweiser zum Pult. E startet die Probefahrt, Q/R steuern sie. Kein Zeitlimit.",6000);
+  hint(matchMedia("(pointer:coarse)").matches?"Folge dem Pfeil. Tippe am Pult auf Start.":"Zum Pult gehen. E startet, Q und R steuern.",4300);
 }
 document.getElementById("bSolo").onclick=function(){
   if(warte){hint("⏳ Koop-Suche läuft …");return;}

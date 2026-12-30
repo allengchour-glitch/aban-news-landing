@@ -68,10 +68,10 @@
   .hint { font-size: 14px; color: #6d8ba1; }
   .hidden { display: none !important; }
 </style>
-<script src="/js/arcade.js?v=2813"></script>
+<script src="/js/arcade.js?v=19eb76045d83"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
+<link rel="stylesheet" href="/css/spielbilder.css?v=a5c534492505">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
 <script defer src="/js/sternpass.js?v=7db5241467c0"></script>
 </head>
@@ -91,10 +91,7 @@
     <div class="overlay" id="startScreen">
       <div class="card">
         <h1>🐍 Schlangen-Duell</h1>
-        <p><b>2 Spieler</b> auf einem Gerät!</p>
-        <p>🔵 Blau wischt auf der <b>oberen</b> Hälfte,<br>🩷 Pink auf der <b>unteren</b> Hälfte.</p>
-        <p>Sammelt 🍎 Äpfel und weicht Wänden & der anderen Schlange aus.</p>
-        <p class="hint">Wer zuerst crasht, verliert sofort.<br>Sonst gewinnt nach 60 s, wer mehr Äpfel hat.</p>
+        <p>Wische auf deiner Hälfte. Blau oben, Pink unten.</p><p>Fang Äpfel und vermeide Kollisionen. Zeitlimit 60 Sekunden.</p>
         <button class="btn" id="startBtn">Los geht's!</button>
       </div>
     </div>
@@ -382,7 +379,7 @@
     var rect = cv.getBoundingClientRect();
     return (clientY - rect.top) < rect.height/2 ? 'blue' : 'pink';
   }
-  var THRESH = 18;
+  var THRESH = 13;
 
   function onStart(id, x, y){
     touches[id] = {x0:x, y0:y, lx:x, ly:y, who: whoFor(y)};
@@ -406,7 +403,7 @@
     e.preventDefault();
   }, {passive:false});
   cv.addEventListener('touchend', function(e){
-    for(var i=0;i<e.changedTouches.length;i++){ onEnd(e.changedTouches[i].identifier); }
+    for(var i=0;i<e.changedTouches.length;i++){ var t=e.changedTouches[i]; onMove(t.identifier,t.clientX,t.clientY); onEnd(t.identifier); }
     e.preventDefault();
   }, {passive:false});
   cv.addEventListener('touchcancel', function(e){

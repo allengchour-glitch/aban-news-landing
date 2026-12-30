@@ -4,6 +4,13 @@
   if (window !== top || document.getElementById("abanSpielmenue")) return;
   const seite = location.pathname.replace(/\.html$/, "");
   const auswahl = seite === "/spiele", duell = seite === "/spiele-duell";
+  const auswahlspiel={
+    "neon-dungeon":"dungeon","neon-wildnis":"wildnis","neon-park":"park","neon-jump":"sprung",
+    "neon-jump-kampagne":"jump","neon-racer":"racer","prisma-rallye":"rallye","neon-flug":"flug",
+    "neon-survivor":"survivor","neon-zusammen":"zusammen","tempel-kampagne":"tempel","nexus-wacht":"wacht",
+    "rift-rush":"rift","wortbruecke":"bruecke","wort-des-tages":"wort","kritzelblitz":"kritzelblitz",
+    "minigolf":"minigolf","traumhaus":"traumhaus","menschheit":"menschheit","lebenspfad":"lebenspfad"
+  }[seite.slice(1)];
   const host = document.createElement("div");
   host.id = "abanSpielmenue";
   const ui = host.attachShadow({mode:"open"});
@@ -17,7 +24,10 @@
       #rand{position:fixed;inset:auto auto auto env(safe-area-inset-left,0px);top:var(--position,36%);z-index:2147483646;flex-direction:column;gap:1px;width:45px;min-height:46px;padding:4px 1px;background:#10192fee;border-radius:0 15px 15px 0;box-shadow:0 3px 12px #07152445;font-size:11px;touch-action:none;user-select:none}
       svg{width:20px;height:17px;color:#74f4df}
       dialog{position:fixed;inset:0;margin:auto;width:min(310px,90vw);max-height:88dvh;overflow:auto;color:white;background:#141b30;border:1px solid #ffffff36;box-shadow:0 15px 60px #0007;border-radius:24px;padding:20px}
-      dialog::backdrop{background:#060b1cb3}
+      dialog::backdrop{background:#060b1cb3;backdrop-filter:blur(6px)}
+      #suchen{background:#24364f;color:#bdfdf4;border-color:#477979}
+      button:active,a:active{transform:translateY(2px)}
+      button:focus-visible,a:focus-visible{outline:3px solid #ffcf65}
       nav{display:grid;gap:10px}
       h2{font-size:22px;margin:0 0 4px}
       p{margin:0;font-size:14px;color:#c9d2ea}
@@ -30,27 +40,60 @@
     <dialog aria-labelledby="titel"><nav>
       <h2 id="titel">Spielmenü</h2>
       <button type="button" id="weiter" autofocus>Weiterspielen</button>
+      <button type="button" id="suchen" hidden>Öffentlich spielen</button>
       <button type="button" id="wechsel" hidden>Spiel wechseln</button>
       <a href="/spiele" target="_top">Zur Spieleseite</a>
       <p hidden>Mit „Zur Spieleseite“ verlässt du die Online-Runde.</p>
     </nav></dialog>`;
   const rand=ui.querySelector("#rand"), box=ui.querySelector("dialog");
+  const suche=ui.querySelector("#suchen");
+  suche.onclick=()=>import("/js/arcade-suche.mjs?v=1").then(mod=>mod.suchen(auswahlspiel,suche))
+    .catch(()=>location.assign("/spiele?suche="+auswahlspiel));
   const wechsel=ui.querySelector("#wechsel");
   const rahmen=()=>document.getElementById("koopWechsel")?.shadowRoot?.getElementById("open");
   const offen=()=>!!window.KoopRaum?.spiel;
+  const recht=document.getElementById("aban-recht");
+  if(recht && recht.querySelector("a")){
+    const zeile=document.createElement("div");
+    zeile.style.cssText="display:flex;flex-wrap:wrap;gap:10px;justify-content:center";
+    for(const link of recht.querySelectorAll("a")){
+      const kopie=link.cloneNode(true);
+      kopie.style.cssText="min-height:34px;padding:3px;border:0;font-size:13px;color:#d6e4ff;background:none;text-decoration:underline";
+      zeile.append(kopie);
+    }
+    box.querySelector("nav").append(zeile);
+    recht.hidden=true;
+  }
   let verschoben=false;
   function freieKante(){
     if(verschoben || rand.hidden || box.open)return;
-    if(document.querySelector(".edition[data-game]:not(.hide),body[data-blatt=titel]") || seite==="/kritzelblitz" || window.KoopRaum?.spiel==='kritzelblitz'){
+    if(document.querySelector(".edition[data-game]:not(.hide),body[data-blatt=titel]")?.getClientRects().length || window.KoopRaum?.spiel==='kritzelblitz'){
       rand.style.setProperty("--position","max(10px,env(safe-area-inset-top))");
       return;
     }
+    if(seite==="/wortbruecke" || seite==="/wort-des-tages"){
+      rand.style.setProperty("--position","max(6px,env(safe-area-inset-top))");
+      return;
+    }
+    if(seite==="/neon-flug" && !document.querySelector("#hud:not([hidden])")){
+      rand.style.setProperty("--position","max(66px,calc(env(safe-area-inset-top) + 56px))");
+      return;
+    }
+    if((seite==="/traumhaus" && document.querySelector("#start")?.getClientRects().length) || document.getElementById("tutOv")?.getClientRects().length){
+      rand.style.setProperty("--position","max(8px,env(safe-area-inset-top))");
+      return;
+    }
+    if(seite==="/tempel-kampagne" && document.querySelector("#menue #start")?.getClientRects().length){
+      rand.style.setProperty("--position","max(7px,env(safe-area-inset-top))");
+      return;
+    }
     const x=rand.getBoundingClientRect().left+32;
-    for(const prozent of [36,26,46,18,57,66,76]){
+    const blocker=[...document.querySelectorAll("#hud>*,#railHud,#bahn,#titel h1,.wordmark,.zeile,#slots,#modusWahl button")].map(el=>el.getBoundingClientRect());
+    for(const prozent of [26,36,46,18,57,66,76,8]){
       const y=innerHeight*prozent/100;
-      if(y+52>innerHeight)continue;
+      if(y+52>innerHeight || blocker.some(r=>r.width && r.left<x+16 && r.right>x-32 && r.bottom>y && r.top<y+48))continue;
       const belegt=[3,23,43].some(d=>document.elementsFromPoint(x,y+d).some(el=>
-        el!==host && el.closest("button,a,input,select,textarea,[role=button],h1,h2,label")));
+        el!==host && el.closest("button,a,input,select,textarea,[role=button],h1,h2,label,p,summary,.bridge,.keyboard")));
       if(!belegt){
         rand.style.setProperty("--position",prozent+"%");
         break;
@@ -72,6 +115,7 @@
   }
   function zeige(){
     const taste=rahmen();
+    suche.hidden=!auswahlspiel || offen() || !!location.hash || document.body.hasAttribute("data-online-gruppe");
     wechsel.hidden=!taste || taste.hidden || !offen();
     wechsel.textContent=taste?.getAttribute("aria-label") || "Spiel wechseln";
     ui.querySelector("p").hidden=!(offen() || duell || document.body.hasAttribute("data-online-gruppe"));
@@ -83,6 +127,7 @@
         box.querySelector("nav").prepend(ziel);
       }
       ziel.textContent=window.Sternpass.text();
+      ziel.hidden=innerHeight<550;
     }
     box.showModal();
   }
@@ -115,7 +160,17 @@
   if(duell && raum)beobachter.observe(raum,{attributes:true,attributeFilter:["hidden"]});
   addEventListener("koopstand",platzieren);
   addEventListener("pageshow",platzieren);
-  addEventListener("resize",freieKante);
+  let pruefen=0;
+  function nachWechsel(){
+    clearTimeout(pruefen);
+    pruefen=setTimeout(freieKante,200);
+  }
+  const sichtwechsel=new MutationObserver(nachWechsel);
+  for(const el of document.querySelectorAll("#start,#ov,#menu,#menue,#hud,#lobby,#spiel,#titel,#rotHint,#eingang")){
+    sichtwechsel.observe(el,{attributes:true,attributeFilter:["hidden","class","inert"]});
+  }
+  if(seite==="/lebenspfad")document.addEventListener("click",nachWechsel,true);
+  addEventListener("resize",nachWechsel);
   document.addEventListener("fullscreenchange",platzieren);
   platzieren();
 })();

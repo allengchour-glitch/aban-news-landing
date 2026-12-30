@@ -135,3 +135,38 @@ html[data-bild=tauziehen] .pad.held .energy{box-shadow:0 0 0 3px #fff,0 0 12px #
  @keyframes sternfunken{from{transform:scale(.74) rotate(-30deg);opacity:0}to{transform:scale(1.22);opacity:1}}
  @keyframes leuchtsieg{50%{filter:brightness(1.18);scale:1.035}}
 }
+
+/* Spielfarbe und Symbol bleiben vom Start bis zum Menü erhalten. */
+html[data-bild] .arcadeBox{width:min(350px,94vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:linear-gradient(155deg,var(--glanz),#fff 42%)!important}
+html[data-bild] .arcadeBox .arcAktionen{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px!important}
+html[data-bild] .arcAktionen :is(button,a){white-space:normal!important;line-height:1.25!important;min-height:48px!important;max-width:none!important;padding:10px 5px!important;display:grid!important;place-items:center}
+html[data-bild] .arcAktionen :is(#arcClose,#arcZwei){grid-column:1/-1;font-size:16px!important}
+html[data-bild] #arcClose{order:-2;background:var(--tinte)!important}
+html[data-bild] #arcZwei{order:-1;background:#d9f8f2!important;color:#083d3d!important;border-color:#67af9f!important}
+.arcLinks{display:flex;gap:8px 14px;flex-wrap:wrap;justify-content:center;font:600 13px/1.4 system-ui;margin-top:16px}
+.arcLinks a{color:#355371;text-decoration:underline}
+html[data-bild] :is(#ovStart,#startScreen,#startOv,#startOverlay,#startO,#start)>.card{
+  background:linear-gradient(165deg,color-mix(in srgb,var(--glanz) 35%,white),white 45%,#f2f7ff);
+  border:2px solid white;box-shadow:0 5px 0 var(--tinte),0 18px 28px #1018304d;
+  padding:clamp(16px,5vw,30px);text-align:center;overflow-wrap:anywhere;touch-action:pan-y}
+html[data-bild] :is(#ovStart,#startScreen,#startOv,#startOverlay,#startO,#start)>.card button{
+  min-height:49px;min-width:70%;background:linear-gradient(#ffffff21,#0001),var(--tinte);
+  font:800 18px/1.2 system-ui;box-shadow:0 4px 0 #102041;color:#fff}
+html[data-bild] button:focus-visible{outline:3px solid #0f949b;outline-offset:3px}
+html[data-bild] button:not(:disabled):active{filter:brightness(.89)}
+html[data-bild] :is(.scard,.pcard,.scorebar .sc){border-bottom:3px solid var(--tinte)}
+html[data-bild=elfmeter] #hint{background:#113856;color:#fff;padding:7px 10px;border-radius:12px;font-weight:700;margin:6px 0}
+html[data-bild=elfmeter] .zbtn{min-height:54px;border-radius:14px}
+html[data-bild=drei-gewinnt] body>.sub{text-align:center;color:#153856}
+html[data-bild=memory] .face.front{background-image:repeating-linear-gradient(45deg,#ffffff0b 0 2px,transparent 2px 8px),radial-gradient(ellipse at top,#645295,#251941)}
+html[data-bild=schere-stein-papier] .choice{touch-action:manipulation;box-shadow:inset 0 3px 0 #fff8,0 5px 0 #512f5726}
+html[data-bild=quiz-buzzer] :is(#buz1,#buz2){min-height:62px;border-radius:20px;box-shadow:inset 0 4px #fff5,0 5px 0 #24154355}
+html[data-bild=hoch-tief] :is(#btnHigher,#btnLower){min-height:52px;touch-action:manipulation}
+html[data-bild=ballon-pump] :is(.half button,.controls button){min-height:48px;touch-action:none}
+html[data-bild=stapel-turm] #hint{background:#152b4de6;color:#fff;border-radius:10px;padding:6px}
+html[data-bild=simon] .sub,html[data-bild=vier-gewinnt] .hint{background:#fff9eeeb;color:var(--tinte);padding:5px 10px;border-radius:12px}
+html[data-bild=auto-rennen] #ovText{font-size:17px;line-height:1.5}
+@media(prefers-reduced-motion:no-preference){
+  html[data-bild] .arcadeBox[open]{animation:klapp .16s ease-out}
+  @keyframes klapp{from{opacity:0;translate:0 8px}}
+}
