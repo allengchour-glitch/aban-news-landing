@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-29 16:31 UTC
+# Google behalten — Stand 2026-12-30 13:03 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**201 Produkte sollen das Tag tragen** (Google-Besuch 201, Anlass 0) · neu 0 · weg 2 · nicht getaggt wegen Hausregel/Status 44 · Rückkehr offen (nicht auf Google, im Manifest): 12 · geschrieben
+**198 Produkte sollen das Tag tragen** (Google-Besuch 198, Anlass 0) · neu 1 · weg 4 · nicht getaggt wegen Hausregel/Status 45 · Rückkehr offen (nicht auf Google, im Manifest): 13 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
@@ -13,6 +13,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `damenuhr-bellevue-b39-35-mm-295895`: nicht aktiv
 - `dr-japanische-sakura-creme-178242`: nicht aktiv
 - `fajas-colombianas-postpartum-shapewear-889346`: nicht aktiv
+- `faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4`: nicht aktiv
 - `faltbares-36w-solarpanel-fur-outdoor-626600`: nicht aktiv
 - `fitness-smart-armband-mit-schrittzahler-und-le-623600`: Hausregel: Tag «auto-entwurf-0926»
 - `flower-knows-unicorn-relief-puder-blush-203584`: nicht aktiv
@@ -61,6 +62,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `einfache-rechteckige-armbanduhr-fur-herren-6ccbde`
 - `elektrischer-make-up-pinselreiniger-550912`
 - `gamepad-halter-617700`
+- `herren-kurzarm-hemd-aus-bambus-leinen-632700`
 - `kabelloser-mini-entsafter-fur-fruchte-gemuse-545600`
 - `led-wasserwellen-projektionsleuchte-677504`
 - `plusch-sofabezug-a3f08e`

@@ -494,3 +494,6 @@ CJLY224391218RI	2026-12-30	schnitt 3: UNGEEIGNET: nur 3.5 s sauberes Material (<
 CJNSSYLY00694-Black-S	2026-12-30	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: halbtransparentes Wasserzeichen bei [334, 494, 305, 92] (source, ship); kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 CJLY239695634HS	2026-12-30	schnitt 3: UNGEEIGNET: nur 0.7 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJLY209105801AZ	2026-12-30	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+CJLY199671301AZ	2026-12-30	FREMDMARKE: lustful
+CJLY198521501AZ	2026-12-30	DAUER 5.4 s
+CJMY256389039MN	2026-12-30	schnitt 3: UNGEEIGNET: nur 0.5 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)

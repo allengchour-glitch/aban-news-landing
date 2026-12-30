@@ -2491,3 +2491,4 @@ gid://shopify/Product/16614833455495	a	kids
 gid://shopify/Product/16654276985223	a	kids
 gid://shopify/Product/16767501730183	a	kids
 gid://shopify/Product/16805108187527	a	kids
+gid://shopify/Product/16805534335367	w	Kleinteile	Plüsch-Faultier zum Kuscheln, 26 oder 35 cm
