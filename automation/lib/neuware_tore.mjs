@@ -69,9 +69,20 @@ export function netzspannungTor(titel, text, varianten = []) {
   return '';
 }
 
+// Eigene Ergänzung (30.12.2026): Lernware, die nur mit chinesischen Büchern spricht oder chinesische Schriftzeichen lehrt (Lesestift «Little Oxford», Lerncomputer mit Pinyin-Karten; 3 Artikel waren im Verkauf).
+// Geprüft werden nur die NAMEN (Titel, CJ englisch, CJ chinesisch): «Anleitung chinesisch und englisch» im Text macht aus einem Baukasten keine Chinesisch-Lernware.
+const LESESTIFT = /\b(?:point[- ]?reading|reading (?:pen|machine))\b|点读[笔机]/i, CHINESISCH = /\b(?:pinyin|hanzi|chinese (?:characters?|literacy)|chinese[- ](?:and[- ])?english|english[- ](?:and[- ])?chinese|bilingual)\b|拼音|汉字|识字|双语|国学|唐诗/i;
+const LERNWARE = /\b(?:learning|education(?:al)?|reading|story|literacy|flash ?cards?|(?:sound|talking) book)\b|学习|早教|故事|有声/i, LERN_FREI = /multi-?langu|multilingual|\b(?:german|deutsch)\b|\b(?:lamp|light|glasses|pillow)\b|lampe|leuchte|多语言/i;
+/** → «lernware-chinesisch: Grund» oder ''. */
+export function lernwareTor({ titel = '', cjName = '', cjChinesisch = '' } = {}) {
+  const n = [titel, cjName, cjChinesisch].flat().map(x => String(x ?? '')).join(' | '); if (LERN_FREI.test(n)) return '';
+  const a = n.match(LESESTIFT), b = LERNWARE.test(n) && n.match(CHINESISCH);
+  return a || b ? `lernware-chinesisch: taugt nur für chinesische Bücher oder Schriftzeichen (${(a || b)[0]})` : '';
+}
+
 /** Darf die Ware gar nicht angelegt werden? → «kennung: Grund» oder ''. Fällt die Regel aus, wird NICHT angelegt (rechtlich heikel ist teurer als ein verlorener Import). */
-export function rechtTor({ titel = '', text = '', cjName = '', cjText = '', varianten = [] } = {}) {
-  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || layoutTor({ titel, cjName, varianten }) || figurTor(varianten) || (f => f && `fuellstoff: Kunststoff mit ${f} darf kein Lebensmittel berühren (BLV 2021/5)`)(fuellstoffTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `mobilfunk: ${f}, in der Schweiz nicht nutzbar`)(mobilfunkTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `netzspannung: ${f}, in der Schweiz sind es 230 V`)(netzspannungTor(titel, `${text} ${cjName} ${cjText}`, varianten)); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
+export function rechtTor({ titel = '', text = '', cjName = '', cjText = '', varianten = [], cjChinesisch = '' } = {}) {
+  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || layoutTor({ titel, cjName, varianten }) || figurTor(varianten) || lernwareTor({ titel, cjName, cjChinesisch }) || (f => f && `fuellstoff: Kunststoff mit ${f} darf kein Lebensmittel berühren (BLV 2021/5)`)(fuellstoffTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `mobilfunk: ${f}, in der Schweiz nicht nutzbar`)(mobilfunkTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `netzspannung: ${f}, in der Schweiz sind es 230 V`)(netzspannungTor(titel, `${text} ${cjName} ${cjText}`, varianten)); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
 }
 /** Was am Namen stört → [Text …], leer = gut. Wirft nie. */
 export function namensMaengel(titel) {

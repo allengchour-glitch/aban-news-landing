@@ -50,6 +50,11 @@ async function selbsttest(modul) {
   ok('eine neutrale Ausführung oder keine Angabe → frei', rechtTor({ titel: 'Kuscheldecke', varianten: ['Travel Snoopy', 'Camping'] }) === '' && figurTor([]) === '' && figurTor() === '' && figurTor([null]) === '' && rechtTor({ titel: 'Kuscheldecke' }) === '');
   ok('Regel fällt aus → Sperre statt Durchlass', /^regel-fehler/.test(rechtTor({ titel: { toString() { throw new Error('kaputt'); } } })));
   ok('englische Wörter genannt, jedes einmal', namensMaengel('Silk-Schal aus Silk').join() === 'englische Wörter: Silk' && namensMaengel('Sandalen mit Chunky Heel')[0]?.startsWith('englische Wörter: '));
+  { const L = m => rechtTor({ varianten: [], ...m }).startsWith('lernware-chinesisch');
+    ok('Lernware nur für Chinesisch gesperrt', [{ cjName: 'Little Oxford Chinese-English Bilingual Reading Pen Universal English Reading Machine For Young Children' }, { cjName: 'Universal Reading Pen English Learning Machine Translation Artifact' },
+      { cjName: 'Educational Bilingual Card Early Education Learning Machine' }, { titel: 'Holzkarten', cjName: 'Wooden Toy', cjChinesisch: '["幼儿识字卡片早教"]' }, { titel: 'Hörstift', cjName: 'Kids Pen', cjChinesisch: '儿童点读笔' }].every(L));
+    ok('andere Lese- und Lernware frei', [{ cjName: 'X2 International Multi-language English Reading Offline Talking Pen' }, { cjName: 'LED Book Reading Pen Light' }, { cjName: 'English Talking Flash Cards Early Education Machine' }, { cjName: 'Montessori Wooden Puzzle Educational Toy', cjChinesisch: '蒙氏早教玩具' },
+      { cjName: 'Women Chinese Characters Print Hoodie' }, { cjName: 'Reading Glasses' }, { titel: 'Lesekissen', cjName: 'Reading Pillow' }, { titel: 'Baukasten', cjName: 'Hand Crank Generator Educational Kit', cjText: 'manual Chinese and English' }].every(m => !L(m))); }
   ok('Wirkversprechen genannt', namensMaengel('Maske gegen Falten').includes('Wirkversprechen im Titel'));
   ok('Lehnwörter und deutsche Namen sind gut', ['Herren-Shirt mit Print', 'Smartwatch mit Pulsmesser', 'Minikleid mit Stehkragen', '', null, undefined].every(t => namensMaengel(t).length === 0));
   const t = textSauber('<p>Das Printed Lace-Patchwork V-Neck Long-Sleeve Dress ist ein elegantes Kleid.</p><ul><li>Fischmaul</li></ul>', { typ: 'Damenmode' });

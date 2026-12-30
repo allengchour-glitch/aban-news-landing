@@ -6842,3 +6842,4 @@
 16855594762631	Farbe:5:5	2026-12-29	weihnachtssack-in-stiefelform-mit-tragegriff-20308e
 16855559078279	Motiv:4:4	2026-12-29	weihnachtspuzzle-als-adventskalender-mit-24-fa-945088
 16855735501191	Farbe:10:10+ki	2026-12-29	flauschige-autositzauflage-im-dreier-set-609400
+16859221852551	Farbe:5+Ausführung:2:10+ki	2026-12-30	leder-notizbuch-mit-gummiverschluss-und-stifth-585024

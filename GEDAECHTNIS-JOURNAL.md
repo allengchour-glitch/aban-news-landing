@@ -7,6 +7,14 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 🐻 Lernstift, der nur Chinesisch spricht · Meta lehnt einen Schuh ab · fünf Neuimporte von Hand
+
+Verbesserungsrunde 04:25 UTC, sechs Neuimporte seit 00:20 UTC gelesen und angesehen.
+- **Lernware für chinesische Kinder:** ein Lesestift (CHF 53.90) spricht nur mit den mitgelieferten chinesischen Büchern. Im Bestand lagen zwei weitere: ein «Universal-Lernstift für Englisch» für chinesische Schulbücher und ein Lerncomputer mit Karten für Schriftzeichen. Alle drei im Entwurf (`falsche-ware-nicht-live`). Neues Importtor `lernwareTor()` in `lib/neuware_tore.mjs`: prüft nur die Namen, neu auch den chinesischen (`cjChinesisch` in allen drei Importern), denn «Anleitung chinesisch und englisch» im Text macht einen Baukasten nicht zu Chinesisch-Lernware. Selbsttest 38/38. Ehrlich beschriftete Übersetzer und Scanstifte bleiben.
+- **Meta-Mail 30.12. 01:05 UTC «33 Artikel abgelehnt»:** es ist EIN Artikel mit allen Ausführungen («Pantoletten mit mittlerem Absatz» 15523853369729), kein Verbotsfall erkennbar. Kein Einspruch nötig, über Meta wird nicht verkauft. Beim Nachsehen berichtigt: «A Weiss»/«A Rot» sind das Modell mit Strass, «Weiss»/«Rot» das mit Schleife.
+- **Von Hand geschrieben, in späteren ChatGPT-Paketen überspringen** (`3012-neu2.jsonl`): 16859220279687 Steppmantel (der «Kunstpelzkragen» war eine Kapuze mit Teddyfutter), 16859221787015 Pufferjacke («briqueträchtig»), 16859222770055 wattierte Jacke, 16859221852551 Reisenotizbuch (jetzt 5 Farben × 2 Formate statt einer festen Ausführung), 15523853369729.
+- 16859221885319 «Nasensauger» ist in Wahrheit ein Porenreiniger (吸黑头仪); liegt im Entwurf und bleibt dort.
+
 ## 30.12.2026 👟 Schuh-Seite über 5'000 Artikel: alle Filter weg, Sandalen im Winter ausgelagert
 
 Keepalive 04:12 UTC meldete `FILTERGRENZE: schuhe 5053`. Über 5'000 aktiven Artikeln blendet Shopify ALLE Filter einer Kollektion aus, auch die Grösse.
