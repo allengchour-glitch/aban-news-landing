@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-30T15:29Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-30T16:28Z
 
 Aktive gescannt: 14 · ohne Kategorie: 14 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
 
@@ -12,6 +12,6 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- herrenarmbanduhr-mit-drachenmotiv-und-datumsan-023232 · Uhren → Apparel & Accessories > Jewelry > Watches
-- hartes-etui-mit-tragegriff-und-polsterung-633800 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- sportuhr-mit-metallband-und-chronograph-903168 · Uhren → Apparel & Accessories > Jewelry > Watches
+- herren-armbanduhr-mit-edelstahlband-790464 · Uhren → Apparel & Accessories > Jewelry > Watches
 
