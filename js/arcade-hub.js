@@ -588,19 +588,25 @@
   const bildVon = (spiel) => spiel === "orbital" ? bildVon("flug") : O.SPIELE[spiel]?.mini ? bildVon("minis") : document.querySelector(`.spiel[data-spiel="${spiel}"] img`)?.getAttribute("src");
   const mitTeam = (spiel) => window.AbanTeam?.verbunden && (O.SPIELE[spiel]?.t || ["tempel", "flug", "survivor", "lebenspfad", "jump", "rallye", "wacht", "rift", "menschheit"].includes(spiel));
 
-  function person(q) {
+  $("stadtbild")?.addEventListener("stadt-spielen", e => {
+    const q = O.leute?.find(a => !a.self && a.stadt && "aban-city-"+a.stadt === e.detail);
+    if (q && O.sichtbar) person(q,true);
+  });
+  function person(q, ausStadt=false) {
     const kopf = profilkopf(q,status(q)), g = el("div","kacheln spielwahl"), fehler = el("p","fehler"), st = el("div","stapel");
     fehler.setAttribute("role","alert");
     const senden = spiel => {
       const jetzt = O.leute?.find(a => a.id === q.id && !a.self);
-      if (!jetzt) { fehler.textContent = q.name + " ist nicht mehr online."; return; }
+      if (!jetzt || (ausStadt && (!O.sichtbar || jetzt.stadt !== q.stadt || jetzt.lobby === "voll"))) {
+        fehler.textContent = q.name + " ist gerade nicht verfügbar."; return;
+      }
       einladen(spiel,[jetzt],fehler);
     };
     if (!O.sichtbar) {
       st.append(knopf("Online gehen und einladen", async () => { if (await online_an()) person(q); }, "knopf gelb gross"));
       return blatt(kopf, st);
     }
-    const gesucht = aktuell(q) && q.suche.spiel;
+    const gesucht = !ausStadt && aktuell(q) && q.suche.spiel;
     const gruppen = el("div", "aktionen");
     const filtern = art => {
       for (const b of g.children) b.hidden = !!art && !(b.dataset.titel === "flug" ? "Koop" : modus[b.dataset.titel]).includes(art);
@@ -611,15 +617,28 @@
       b.dataset.art = art;
       gruppen.append(b);
     }
-    for (const spiel of Object.keys(O.SPIELE)) {
+    const spiele=Object.keys(O.SPIELE);
+    if (ausStadt) {
+      let zuletzt;
+      try { zuletzt=JSON.parse(localStorage.getItem("aban_last_game"))?.href?.split(/[?#]/)[0]; } catch {}
+      const rang=id=>O.SPIELE[id].p===zuletzt ? 0 : id==="versteck" ? 1 : 2;
+      spiele.sort((a,b)=>rang(a)-rang(b));
+    }
+    for (const spiel of spiele) {
       if (spiel === gesucht || O.SPIELE[spiel].mini) continue;
       const b = knopf("", () => senden(spiel), ""), i = el("img");
       b.dataset.titel = spiel;
+      if (ausStadt) i.onerror=()=>i.remove();
       i.src = bildVon(spiel); i.alt = ""; i.loading = "lazy";
       b.append(i, el("span", "", spiel === "flug" ? "Aether Run · Koop" : spiel === "orbital" ? "Aether Run · Duell" : O.SPIELE[spiel].n + " · " + modus[spiel]));
       g.append(b);
     }
     filtern("");
+    if (ausStadt) {
+      const titel=el("h2","","Mit "+q.name+" spielen");
+      const tipp=el("p","","Spiel antippen und einladen");
+      return blatt(titel,tipp,fehler,g);
+    }
     const chat = knopf("Chat öffnen", () => { zu(); window.ArcadeChat.zeige(q); }, "knopf blau");
     const aktionen = el("div","aktionen");
     aktionen.append(chat,knopf("Winken", async (e) => {

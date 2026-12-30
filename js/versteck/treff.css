@@ -3,9 +3,11 @@
 #platz{position:relative;isolation:isolate;overflow:hidden;height:clamp(284px,41dvh,400px);background:linear-gradient(#6989be,#1c3453)}
 #stadtbild,#schilder{position:absolute;inset:0;width:100%;height:100%}
 #schilder{pointer-events:none;overflow:hidden}
-#schilder span{position:absolute;transform:translate(-50%,-100%);font:750 13px/1.2 system-ui;background:#101b32f5;color:#fff;border:1px solid #fff6;box-shadow:0 3px 6px #1517304a;padding:4px 8px;border-radius:12px;white-space:nowrap;text-overflow:ellipsis;max-width:120px;overflow:hidden}
+#schilder span,#stadt #schilder button{min-height:0;display:block;position:absolute;transform:translate(-50%,-100%);font:750 13px/1.2 system-ui;background:#101b32f5;color:#fff;border:1px solid #fff6;box-shadow:0 3px 6px #1517304a;padding:4px 8px;border-radius:12px;white-space:nowrap;text-overflow:ellipsis;max-width:120px;overflow:hidden}
+#stadt #schilder button{pointer-events:auto;cursor:pointer}
+#stadt #schilder button:hover,#stadt #schilder button:focus-visible{outline:2px solid #73f3d4}
 #schilder .du{background:#ffdf73;color:#18233d;border-color:#fff}
-#schilder .aktiv{box-shadow:0 0 0 3px #4df5c7,0 0 16px #56f9c7}
+#stadt #schilder button.aktiv,#schilder .aktiv{box-shadow:0 0 0 3px #4df5c7,0 0 16px #56f9c7}
 #stadt button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:white;font:750 14px/1.1 system-ui;cursor:pointer;background:#101932eb;border:1px solid #ffffff4a;border-radius:16px;box-shadow:0 3px 10px #121b3b33;padding:8px 13px;touch-action:manipulation}
 #stadt button:active{filter:brightness(1.25)}
 #stadt .platzkopf{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
@@ -24,7 +26,7 @@
 #treffListe p{font-size:15px;color:#c7d8ef;margin:10px 0}
 #anwesend>div{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid #ffffff26;padding:9px 0;overflow-wrap:anywhere}
 #stadt #schliessen{width:100%}
-#stadt.weite{position:fixed;inset:0;z-index:2147483600;border-radius:0;border:0;display:flex;flex-direction:column;margin:0;padding-bottom:env(safe-area-inset-bottom)}
+#stadt.weite{position:fixed;inset:0;z-index:2147482900;border-radius:0;border:0;display:flex;flex-direction:column;margin:0;padding-bottom:env(safe-area-inset-bottom)}
 #stadt.weite #platz{flex:1;min-height:0}
 body:has(#stadt.weite){overflow:hidden}
 #stadt #zurListe{position:absolute;left:50%;transform:translateX(-50%);top:calc(65px + env(safe-area-inset-top))}
