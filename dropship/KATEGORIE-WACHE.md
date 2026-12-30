@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-30T10:24Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-30T12:18Z
 
-Aktive gescannt: 14 · ohne Kategorie: 14 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
+Aktive gescannt: 13 · ohne Kategorie: 13 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,6 +12,5 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- langarmliger-strickpullover-mit-streifen-624100 · Damenmode → Apparel & Accessories > Clothing
-- herren-sneaker-mit-perforation-und-gummisohle-635840 · Herrenschuhe → Apparel & Accessories > Shoes
+- langer-gesteppter-wintermantel-mit-kapuze-604300 · Damenmode → Apparel & Accessories > Clothing
 
