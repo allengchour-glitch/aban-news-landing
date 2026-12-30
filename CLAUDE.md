@@ -462,6 +462,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-30 · 🖨️ **Eigene Druckware nur nach Printfuls Vorschau beurteilen (51 Motive hätten ein graues Quadrat gedruckt, alle Sticker waren halb so gross wie versprochen); `pod_fertigware.py`.** Journal 30.12. 🖨️
 - 2026-12-30 · 🧢 **CJs «Average Size» = Einheitsgrösse: neue Schreibweisen nur in `cj_groessen.mjs` (gilt für alle Importer); «Schwarz-Einheitsgrösse» trennt `auswahl_trennen.py` täglich, auch bei einer einzigen Ausführung.** Journal 30.12. 🧢
 - 2026-12-30 · 👜 **CJs Feld «Leather» belegt kein Leder (`lib/leder.mjs`), «Mirror/Sole material» ist ein Bauteil, nicht der Artikel (`material_kanonisch.mjs`); «PP-Baumwolle» = Kunstfaserwatte, «Rindersehnen» = Gummi (`lib/fuellung.mjs`). `sku:bb-*` findet auch «CJ-…-BB5C-…».** Journal 30.12. 👜 ⌚, 29.12. 🧵
 - 2026-12-29 · 📏 **Grössen im Text folgen der Auswahl: 690 Texte nannten andere, meist fehlten die grossen (`groessen_text_wache.py` täglich). Artikel vom Typ «Dienstleistung» gehören dem Betreiber, kein Wächter nimmt sie heraus.** Journal 29.12. 📏
@@ -470,7 +471,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-29 · 🧶 **«Daunenjacke»/«Baumwollmantel» aus 棉服 oder «down cotton» ist Kunstfaser-Watte (`lib/fuellung.mjs`); Wort-Verbote gelten auch für die AUSWAHL; neue Artikel gehen täglich als Paket an ChatGPT (`codex_neuware.py`).** Journal 29.12. 🧶
 - 2026-12-29 · 🛍️ **DSers-Artikel (AliExpress, Betreiber hat DSers abonniert): Bestellung nur von Hand in DSers; `dsers_pflege.py` stündlich, Handpflege nach `dropship/dsers/LIESMICH.md`. «Pelzkragen» = echter Pelz → `lib/pelz.mjs` schreibt «Kunstfell».** Journal 29.12. 🛍️
 - 2026-12-29 · 📦 **Ohne Auswahl zählt, was CJ schickt: Führt CJ nur EINE Ausführung, gehört ihr Bild nach vorn und ihre Farbe in den Text (25 von 66 zeigten eine Farbe, die niemand liefert); `geliefert.py` misst, `lib/eine_ausfuehrung.mjs` im Import.** Journal 29.12. 📦
-- 2026-12-28 · 🤝 **Grössen stehen jetzt aufsteigend (`groessen_ordnung.py` täglich); zwei gleich benannte Ausführungen = Name nach dem Bild; bearbeitete Mails: Etikett + gelesen, ungelesen nur, was ER tun muss.** Journal 28.12. 🤝
 - 2026-12-28 · 🖼️ **Ein Drittel der Titel passte nicht zum Bild: Leser am Bogen + zweiter Schreiber mit Artikelkarte, nie der Vorschlag aus einem Bild allein; Kategorien brauchen Warengruppe + Wörter; Produktdetails putzt `faktenblock_wache.py` täglich.** Journal 28.12. 🖼️
 - 2026-12-28 · 🐕 **Hier verboten: Würge-/Stachelhalsband, Katzen-Laser, UV-Nagelgel, Gaskocher, IPL-Haarentfernung (`verkaufsverbot_wache.py`), Geräte nur für 110 V (`netzspannung_wache.py`); CJs chinesischer Name (`productName`) verrät die Klasse; ohne Auswahl bestimmt das HAUPTBILD, was geliefert wird; `\b` kennt in JS keine Umlaute.** Journal 28.12. 🐕
 

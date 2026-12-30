@@ -14,6 +14,13 @@ export function babyTor(titel) {
   const t = String(titel ?? ''), x = BABY.find(([, , ja, nein]) => ja.test(t) && !nein.test(t));
   return x ? `baby-${x[0]}: ${x[1]}` : '';
 }
+let BABY_CJ = null;
+/** Lieferantenname (englisch, chinesisch) verrät Babyware, die der deutsche Titel verschweigt → «baby-cjname: Grund» oder ''. (30.12.2026) */
+export function babyCjTor(namen) {
+  BABY_CJ ||= (r => Object.fromEntries(['immer', 'ja', 'nein'].map(k => [k, new RegExp(r[k], 'i')])))(JSON.parse(fs.readFileSync(new URL('../data/baby_sicherheit_regel.json', import.meta.url), 'utf8')).cj_namen);
+  const t = [namen].flat(2).map(x => String(x ?? '')).join(' | '), x = t.match(BABY_CJ.immer) || (!BABY_CJ.nein.test(t) && t.match(BABY_CJ.ja));
+  return x ? `baby-cjname: Babyware ohne Prüfbericht laut Lieferantenname (${x[0].slice(0, 40)})` : '';
+}
 
 // Eigene Ergänzung (28.12.2026): Geschirr und Küchenware aus Kunststoff mit Bambus-, Weizen-, Reis- oder Maisfasern ist in der Schweiz nicht verkehrsfähig (BLV-Informationsschreiben 2021/5). Regel data/fuellstoff_regel.json = automation/fuellstoff_wache.py (Bestand).
 let FUELL = null;
@@ -82,7 +89,7 @@ export function lernwareTor({ titel = '', cjName = '', cjChinesisch = '' } = {})
 
 /** Darf die Ware gar nicht angelegt werden? → «kennung: Grund» oder ''. Fällt die Regel aus, wird NICHT angelegt (rechtlich heikel ist teurer als ein verlorener Import). */
 export function rechtTor({ titel = '', text = '', cjName = '', cjText = '', varianten = [], cjChinesisch = '' } = {}) {
-  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || layoutTor({ titel, cjName, varianten }) || figurTor(varianten) || lernwareTor({ titel, cjName, cjChinesisch }) || (f => f && `fuellstoff: Kunststoff mit ${f} darf kein Lebensmittel berühren (BLV 2021/5)`)(fuellstoffTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `mobilfunk: ${f}, in der Schweiz nicht nutzbar`)(mobilfunkTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `netzspannung: ${f}, in der Schweiz sind es 230 V`)(netzspannungTor(titel, `${text} ${cjName} ${cjText}`, varianten)); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
+  try { const t = rechtSperre({ title: titel, description: text }); return t.length ? `${t[0].kennung}: ${t[0].grund}` : babyTor(titel) || babyCjTor([cjName, cjChinesisch]) || layoutTor({ titel, cjName, varianten }) || figurTor(varianten) || lernwareTor({ titel, cjName, cjChinesisch }) || (f => f && `fuellstoff: Kunststoff mit ${f} darf kein Lebensmittel berühren (BLV 2021/5)`)(fuellstoffTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `mobilfunk: ${f}, in der Schweiz nicht nutzbar`)(mobilfunkTor(titel, `${text} ${cjName} ${cjText}`)) || (f => f && `netzspannung: ${f}, in der Schweiz sind es 230 V`)(netzspannungTor(titel, `${text} ${cjName} ${cjText}`, varianten)); } catch (e) { return 'regel-fehler: ' + String(e?.message || e).slice(0, 80); }
 }
 /** Was am Namen stört → [Text …], leer = gut. Wirft nie. */
 export function namensMaengel(titel) {

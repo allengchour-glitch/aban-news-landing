@@ -12,7 +12,7 @@ const DATEIEN = ['recht_sperre.mjs', 'recht_sperre_test.mjs', 'text_sauber.mjs',
 const vonMain = (f) => execFileSync('git', ['show', 'origin/main:automation/lib/' + f], { cwd: REPO, encoding: 'utf8', maxBuffer: 2e7, stdio: ['ignore', 'pipe', 'ignore'] });
 
 async function selbsttest(modul) {
-  const { rechtTor, namensMaengel, textSauber, babyTor, layoutTor, fuellstoffTor, figurTor, mobilfunkTor } = await import(modul), rot = []; let n = 0;
+  const { rechtTor, namensMaengel, textSauber, babyTor, babyCjTor, layoutTor, fuellstoffTor, figurTor, mobilfunkTor } = await import(modul), rot = []; let n = 0;
   const ok = (name, x) => { n++; if (!x) rot.push(name); };
   ok('verbotene Ware mit Kennung und Grund', /^laserpointer: /.test(rechtTor({ titel: 'Laserpointer mit USB-Ladefunktion' })) && /^helm: /.test(rechtTor({ titel: 'Velohelm für Erwachsene' })) && /^ipl: /.test(rechtTor({ titel: 'IPL-Haarentfernungsgerät für Damen' })));
   ok('eindeutiges Wort im Text zählt auch', /^radarwarner: /.test(rechtTor({ titel: 'Anzeige fürs Auto', text: '<p>Funktioniert als Radarwarner.</p>' })));
@@ -20,6 +20,8 @@ async function selbsttest(modul) {
   {
     const K = JSON.parse(fs.readFileSync(path.join(REPO, 'automation', 'data', 'baby_sicherheit_regel.json'), 'utf8')).kanarien;
     ok('Babyware ohne Prüfbericht gesperrt, mit Kennung', K.sperre.every(x => /^baby-[a-z]+: /.test(babyTor(x)) && rechtTor({ titel: x }) !== '') && /^baby-schnuller: /.test(rechtTor({ titel: 'Schnullerkette mit Holzperlen' })));
+    ok('Lieferantenname verrät Babyware', K.cj_sperre.every(x => /^baby-cjname: /.test(babyCjTor(x))) && /^baby-cjname: /.test(rechtTor({ titel: 'Geknotetes Kissen · 4 m', cjName: 'Baby crib bumper braided' })) && /^baby-cjname: /.test(rechtTor({ titel: 'Geflochtenes Kissen', cjChinesisch: '婴儿床围' })));
+    ok('harmlose Lieferantennamen bleiben frei', K.cj_frei.every(x => babyCjTor(x) === '') && babyCjTor() === '' && babyCjTor([null, undefined]) === '');
     ok('Babyzubehör, Tier- und Puppenware bleiben frei', K.frei.every(x => babyTor(x) === '') && rechtTor({ titel: 'Babyflaschenbürste 7-in-1' }) === '' && babyTor() === '' && babyTor(null) === '');
   }
   {

@@ -7,6 +7,25 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 🖨️ Eigene Druckware: graue Quadrate, halb so grosse Sticker, Zoll statt Zentimeter
+
+Beim Abnehmen der ChatGPT-Lieferung 7 (Pakete 33–38 und 79) fiel auf, dass 83 Taschen, Kissen, Mauspads und Magnete nur das Motiv zeigen. Beim Nachsehen kamen fünf echte Mängel heraus, alle mit Printfuls Bildgenerator oder Datenblatt GEMESSEN:
+
+1. **Grauer Schleier in der Druckdatei:** 51 von 258 Motivdateien trugen einen halbdurchsichtigen Hintergrund (13–45 % Deckung) oder eine Karte. Auf weisser Ware wäre ein graues Quadrat gedruckt worden. Die einzige Stickerbestellung (#1033, dreimal «Steinbock») ging so hinaus: Printfuls Vorschau zeigt ein graues Quadrat mit kleinem Steinbock.
+2. **Alle 257 Sticker wären nur etwa halb so gross geworden wie versprochen:** Die Dateien haben leere Ränder, Printful schneidet sie nicht weg. Unser Grössenbild rechnete mit dem zugeschnittenen Motiv.
+3. **Zwei Schreibfehler im Motiv:** «APÈRO TIME» (falscher Akzent), «Härzlech willkkomm» (doppeltes k). Beide Zeichnungen berichtigt (10 Artikel).
+4. **Falsche Angaben:** Mauspad «18 × 16 cm» sind Zoll, also 46 × 41 cm; Kissen «56 × 30» sind 51 × 30 cm; Stofftasche «Baumwoll-Canvas» ist Polyester mit Baumwollhenkeln; T-Shirts standen bei Google als «female».
+5. **Verlust bei Einzelbestellung** (Auftrag vom 24.09. «nie Verlust»; Druckware war bei den Preiswächtern ausgenommen): Mauspad −5.05, Sticker −3.21, Tasche −0.18. Neu: Mauspad 27.90, Tasche 26.90, Kissen 32.90, Magnete 10.90/11.90/14.90, Sticker 8.90/9.90/10.90; Einkaufspreise aus `_druck_profil_kosten.json` eingetragen. T-Shirts und Tassen trugen sich.
+
+- **Werkzeug `automation/pod_fertigware.py`** (Selbsttest 17/17): säubert das Motiv, baut die Druckdatei im genauen Seitenverhältnis der Druckfläche (damit Bild und Druck übereinstimmen, der Auftragsweg auf main schickt keine Lage mit), hängt sie ins Metafeld `custom.print_file` und stellt echte Produktbilder von Printful nach vorn. `--preise` hält Preise, Masse und Einkaufspreis, `--pruefen` sucht Dateien mit Hintergrund. Ledger `_pod_fertigware.tsv`, Ursprungsmotive `_pod_fertigware_motiv.tsv` (ein abgebrochener Lauf darf nie aus der fertigen Druckdatei weiterbauen, bei der Tasse stünde das Motiv sonst viermal), alte Preise `_pod_fertigware_preise.tsv`.
+- **Grenze:** Printfuls Bildgenerator nimmt 10 Aufträge je Minute, Lage (`position`) ist Pflicht.
+- **Texte und Titel aller 178 Artikel** neu nach dem Bild (`texte-von-hand/3012-druckware.jsonl`), Kategorien und Google-Felder gesetzt. Tassen sind jetzt auf beiden Seiten bedruckt.
+- **Regel: Bei eigener Druckware zählt Printfuls Vorschau, nicht unser Bild.** Vor dem Verkauf eines neuen Motivs einmal `create-task` mit genau der Druckdatei ansehen.
+- **Lehre zum Preis:** Was ein Wächter ausnimmt (hier POD), braucht einen eigenen Wächter, sonst schaut niemand hin.
+
+**Lieferung 7 (562 Artikel) ist geschrieben:** 497 Texte, 22 Entwürfe (6 Fälschungen, 4 Heilversprechen, 5 Kosmetik ohne Angaben, 2 Klingen, 2 Medizinprodukte …), Hauptbilder und Massnahmen dazu. `codex_lieferung.py` lässt von Hand geschriebene Artikel jetzt selbst aus. Paket 80 (Rückfragen) liegt bei, 48 von Hand erledigte Artikel sind aus den offenen Paketen genommen: offen 39–77 und 80, zusammen 3'679.
+**Baby-Regel erweitert:** Nestchen und Bettschlange, Wickeltasche mit Babybett; neu prüft der Importer auch den Lieferantennamen («Baby crib bumper» stand als «Geknotetes Kissen · 4 m» im Shop). An 1'283 echten Namen kein Fehlalarm.
+
 ## 30.12.2026 🧣 ChatGPT liefert wieder (Paket 78) · Babytragen ohne das Wort «Baby» schlüpften durch · fünf Neuimporte
 
 Verbesserungsrunde 16:25 UTC (Sparmodus). Bestellungen: nur #1072 offen, wartet bei CJ auf den Versand. Mails: nichts zu tun.
@@ -26196,3 +26215,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: Einzeile vom 29.12.2026 (🔁 Suchtitel ohne Zusatz), aus CLAUDE.md verschoben 29.12.2026 (Platz für 🧵, Index > 70 KB; Verschiebe-Liste: 29.12. 🔁)
 
 - 2026-12-29 · 🔁 **Suchtitel tragen KEINEN Shop-Zusatz, egal welches Werkzeug schreibt (`seo_titel_grenze.MARKE`): 465 bereinigte Titel hatten ihn nach den ChatGPT-Lieferungen wieder.** Journal 29.12. 🔁
+
+## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🤝 Grössen aufsteigend), aus CLAUDE.md verschoben 30.12.2026 (Platz für 🖨️, Index > 70 KB; Verschiebe-Liste: 28.12. 🤝)
+
+- 2026-12-28 · 🤝 **Grössen stehen jetzt aufsteigend (`groessen_ordnung.py` täglich); zwei gleich benannte Ausführungen = Name nach dem Bild; bearbeitete Mails: Etikett + gelesen, ungelesen nur, was ER tun muss.** Journal 28.12. 🤝
