@@ -12,20 +12,90 @@ function kitDownload(link, erneut, ladetext, dateifehler) {
   const beschriftung = link.textContent;
   let lokal;
 
-  // Unser Paketbau schreibt nichtleere ZIPs ohne Archivkommentar. Anfang,
-  // Verzeichnis und Ende prüfen, ohne auf dem Gerät Dateien zu entpacken.
-  function istPaket(daten) {
+  // ZIP speichert die CRC32 der unkomprimierten Bytes je Eintrag.
+  const tabelle = new Uint32Array(256);
+  for (let i = 0; i < tabelle.length; i++) {
+    let wert = i;
+    for (let bit = 0; bit < 8; bit++) wert = (wert >>> 1) ^ ((wert & 1) ? 0xedb88320 : 0);
+    tabelle[i] = wert;
+  }
+  async function inhaltPasst(block, methode, groesse, soll, frist) {
+    let crc = 0xffffffff;
+    let gelesen = 0;
+    function pruefe(bytes) {
+      gelesen += bytes.length;
+      if (gelesen > groesse) throw new Error('ZIP-Eintrag zu gross');
+      for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ tabelle[(crc ^ bytes[i]) & 255];
+    }
+    if (methode === 0) {
+      pruefe(block);
+    } else {
+      if (methode !== 8 || !block.length) return false;
+      // Ältere Browser prüfen weiterhin die Struktur. Fehler beim Lesen
+      // eines unterstützten Deflate-Stroms müssen den Download stoppen.
+      if (typeof DecompressionStream !== 'function' || typeof Blob.prototype.stream !== 'function') return true;
+      let deflate;
+      try {
+        deflate = new DecompressionStream('deflate-raw');
+      } catch (fehler) {
+        if (fehler.name === 'TypeError' || fehler.name === 'NotSupportedError') return true;
+        throw fehler;
+      }
+      const leser = new Blob([block]).stream().pipeThrough(deflate).getReader();
+      try {
+        for (;;) {
+          const teil = await Promise.race([leser.read(), frist]);
+          if (teil.done) break;
+          pruefe(teil.value);
+        }
+      } finally {
+        leser.cancel().catch(() => {});
+      }
+    }
+    return gelesen === groesse && (~crc >>> 0) === soll;
+  }
+
+  // Unser Paketbau schreibt Grösse und CRC direkt in die lokalen Köpfe.
+  // Das Verzeichnis folgt in derselben Reihenfolge, ohne Archivkommentar.
+  async function istPaket(daten, frist) {
     const ende = daten.byteLength - 22;
     if (ende < 30 + 46) return false;
     const sicht = new DataView(daten);
-    const start = sicht.getUint32(ende + 16, true);
-    const laenge = sicht.getUint32(ende + 12, true);
-    return sicht.getUint32(0) === 0x504b0304 &&
-      sicht.getUint32(ende) === 0x504b0506 &&
-      sicht.getUint16(ende + 20, true) === 0 &&
-      sicht.getUint16(ende + 10, true) > 0 &&
-      start >= 30 && laenge >= 46 && start + laenge === ende &&
-      sicht.getUint32(start) === 0x504b0102;
+    const u16 = pos => sicht.getUint16(pos, true);
+    const u32 = pos => sicht.getUint32(pos, true);
+    const start = u32(ende + 16);
+    const anzahl = u16(ende + 10);
+    if (u32(ende) !== 0x06054b50 || u16(ende + 20) || u32(ende + 4) ||
+        !anzahl || u16(ende + 8) !== anzahl || start + u32(ende + 12) !== ende) return false;
+
+    let lokalStart = 0;
+    let pos = start;
+    let gesamt = 0;
+    for (let i = 0; i < anzahl; i++) {
+      if (pos + 46 > ende || u32(pos) !== 0x02014b50 || u32(pos + 42) !== lokalStart ||
+          lokalStart + 30 > start || u32(lokalStart) !== 0x04034b50) return false;
+      const methode = u16(pos + 10);
+      const crc = u32(pos + 16);
+      const gepackt = u32(pos + 20);
+      const groesse = u32(pos + 24);
+      const namenslaenge = u16(pos + 28);
+      const inhalt = lokalStart + 30 + namenslaenge + u16(lokalStart + 28);
+      gesamt += groesse;
+      // Wie beim Paketbau nur das UTF-8-Flag zulassen und die Ausgabe begrenzen.
+      if (gesamt > 64 * 1024 * 1024 || inhalt + gepackt > start ||
+          (u16(pos + 8) & ~0x800) || u16(pos + 8) !== u16(lokalStart + 6) ||
+          methode !== u16(lokalStart + 8) || crc !== u32(lokalStart + 14) ||
+          gepackt !== u32(lokalStart + 18) || groesse !== u32(lokalStart + 22) ||
+          !namenslaenge || namenslaenge !== u16(lokalStart + 26) || pos + 46 + namenslaenge > ende) return false;
+      for (let n = 0; n < namenslaenge; n++) {
+        if (sicht.getUint8(lokalStart + 30 + n) !== sicht.getUint8(pos + 46 + n)) return false;
+      }
+      const block = new Uint8Array(daten, inhalt, gepackt);
+      if (!await inhaltPasst(block, methode, groesse, crc, frist)) return false;
+      lokalStart = inhalt + gepackt;
+      pos += 46 + namenslaenge + u16(pos + 30) + u16(pos + 32);
+    }
+    return pos === ende && lokalStart === start;
   }
 
   link.addEventListener('click', async function (event) {
@@ -58,7 +128,7 @@ function kitDownload(link, erneut, ladetext, dateifehler) {
         throw new Error('Kein ZIP-Abruf');
       }
       const daten = await Promise.race([antwort.arrayBuffer(), frist]);
-      if (!istPaket(daten)) throw new Error('Unvollständiges Paket');
+      if (!await istPaket(daten, frist)) throw new Error('Unvollständiges Paket');
       lokal = URL.createObjectURL(new Blob([daten], {type: 'application/zip'}));
       link.href = lokal;
       setTimeout(() => {
