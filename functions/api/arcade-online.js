@@ -210,7 +210,10 @@ export async function onRequest({ request, env, waitUntil }) {
       players: (await anwesende(kv, lager)).map(p => ({
         id: p.id, name: p.name, bild: bildOk(p.bild), spiel: p.spiel || "", self: p.id === ich,
         stadt: p.stadt || undefined,
-        lobby: p.lobby || undefined, auto: p.auto || undefined, suche: p.suche?.bis > Date.now() ? p.suche : null,
+        // Ein Lebenszeichen kommt etwa alle zwei Minuten. Keine präzisen Zeiten veröffentlichen.
+        inaktiv: p.seen < Date.now()-180000 || undefined,
+        lobby: p.lobby==="frei"&&p.seen<Date.now()-180000 ? undefined : p.lobby || undefined,
+        auto: p.auto || undefined, suche: p.suche?.bis > Date.now() ? p.suche : null,
       })),
     });
     if (action === "holen") return reply({ post: await kasten(kv, lager, ich) });

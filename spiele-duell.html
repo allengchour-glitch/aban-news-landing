@@ -191,8 +191,21 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 #duoLoeschen{padding:0 10px}
 #duoInfo{display:block;color:#cbd2e3;margin:7px 0 12px;line-height:1.4}
 #duoMerken[hidden]+#duoInfo:empty{display:none}
-#duoChat{padding:16px}
+#duoPokal{background:#242d43;margin:10px 0;border-radius:15px;padding:0 12px 2px;color:#ffdf8d}
+#duoPokal summary{line-height:44px;font-weight:750;cursor:pointer}
+#duoPokal p{color:#d4e2fa;margin:0 0 10px;font-size:14px}
+#duoPokal button{margin:0 0 10px;background:#baff75;color:#172118}
+#duoChat{padding:16px;font:500 16px/1.4 system-ui}
+#duoChat button{font:700 14px system-ui}
 #duoEmoji{margin:8px 0}#duoEmoji button{min-width:44px;padding:0 10px}
+#notizFeld{margin:6px 0}
+#duoChat audio{width:100%;display:block;height:40px}
+#notizListe{max-height:16dvh;overflow:auto;color:#9df7d7;font-size:13px}
+#notizListe>div{margin-top:8px}
+#duoChat #notizFeld button{min-height:42px;padding-inline:10px;font-size:14px;flex:1}
+#duoChat #notizStart{color:#8ff2dd}
+#notizAbbruch:not([hidden])~#notizSenden{background:#cbff57;color:#121719}
+#duoLog{max-height:32dvh}
 #duoChat h2{margin:0;font-size:20px}
 #duoChat .row{justify-content:space-between}
 #duoLog{max-height:48dvh;overflow:auto;overflow-wrap:anywhere;min-height:65px}
@@ -257,6 +270,8 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <p id="status" role="status"></p>
 <button id="pick" class="primary" hidden>Spiel auswählen</button>
 <button id="duoMerken" hidden>Raum speichern</button><small id="duoInfo"></small>
+<details id="duoPokal" hidden><summary>Tagesziel</summary><p></p><button>Minispiel auslosen</button></details>
+<button id="privatAuf" hidden>Privater Chat</button>
 <small id="duoStand" role="status"></small><div id="log" role="log"></div>
 <form id="chat" class="row" hidden><input id="message" aria-label="Nachricht" maxlength="160" placeholder="Nur im Raum …" required autocomplete="off"><button>Senden</button></form>
 </section>
@@ -280,7 +295,11 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <button id="duoText">Chat</button><button id="duoWechsel">Spiel wechseln</button><button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="duoChat" aria-label="Privater Raumchat"><div class="row"><h2>Nur ihr zwei</h2><button id="duoZu" aria-label="Chat schließen">✕</button></div>
 <div id="duoLog" role="log"></div>
+<div id="notizListe"></div>
 <div id="duoEmoji" class="row"><button>👍</button><button>😂</button><button>🔥</button><button>🎉</button></div>
+<div id="notizFeld"><audio id="notizProbe" controls hidden></audio><div class="row">
+<button id="notizStart">Sprachnachricht</button><button id="notizAbbruch" hidden>Verwerfen</button><button id="notizSenden" hidden>Ton senden</button></div>
+<small id="notizStatus" role="status"></small></div>
 <small id="duoHinweis" role="status"></small><form id="duoForm" class="row"><input id="duoInput" maxlength="160" autocomplete="off" aria-label="Private Nachricht" placeholder="Nachricht …" required><button id="duoSenden">Senden</button></form></dialog>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
 <script src="/js/arcade-presence.js?v=5f3e0857e579"></script>
@@ -289,10 +308,12 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=3"></script>
-<script src="/js/freundesraum.js?v=0101a4891bef"></script>
+<script src="/js/duo-pokal.js?v=4699d1f5f569"></script>
+<script src="/js/duo-audio.js?v=b3d4d1d56510"></script>
+<script src="/js/freundesraum.js?v=7a64e4965134"></script>
 <script src="/js/arcade-stimme.js?v=1"></script>
 <script src="/js/mp.js?v=duo10"></script>
-<script src="/js/koop-wechsel.js?v=336e43e2b696"></script>
+<script src="/js/koop-wechsel.js?v=8b0a683e0e86"></script>
 <script type="module">
 import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=27";
 gruppenliste(document.getElementById("gruppenListe"));
@@ -578,9 +599,6 @@ function connect(code,direct,attempt=0){
   try{await navigator.clipboard.writeText(s.code);if(session===s)$('invite').textContent='Kopiert ✓'}
   catch{if(session===s)$('invite').textContent=s.code}
  };
- function say(name,text,eigen=false){
-  duo.zeile(name,text,eigen);
- }
  function draw(){
   if(session!==s)return;
   const ready=s.status==='connected';
@@ -594,7 +612,7 @@ function connect(code,direct,attempt=0){
  $('chat').onsubmit=e=>{
   e.preventDefault();const text=$('message').value.trim();
   if(!text||s.status!=='connected')return;
-  s.send({type:'chat',text});say('Du',text,true);$('message').value='';
+  duo.schreiben(text);$('message').value='';
  };
  s.onMessage(m=>{
   if(session!==s||!m)return;
@@ -604,7 +622,7 @@ function connect(code,direct,attempt=0){
    peerTab=m.tabId;
    other=m.name.slice(0,20);KoopRaum.partner=other;draw();
   }
-  if(m.type==='chat'&&typeof m.text==='string')say(other,m.text.slice(0,160));
+  if(m.type==='chat'&&typeof m.text==='string')duo.zeile(other,m.text.slice(0,160),false,m.id);
  });
  s.onStatus(status=>{
   if(session!==s)return;
@@ -761,7 +779,7 @@ function showPeople(){
   for(const p of online.freunde){
    const da=online.leute?.find(q=>q.id===p.id);
    const row=personRow(da||p);
-   const status=da?.lobby==='voll'?'Besetzt':da?'Online':'Offline';
+   const status=da?.inaktiv?'Zuletzt aktiv':da?.lobby==='voll'?'Besetzt':da?'Online':'Offline';
    row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:status}));
    if(da?.lobby!=='voll')row.append(action('Einladen',()=>online.anfragen(p,false,true)));
    const weg=action('×',async()=>{if(confirm('Freundschaft mit '+p.name+' beenden?'))await online.freund(p,'entfernen')});
@@ -777,7 +795,7 @@ function showPeople(){
   if(p.self||!(p.name+" "+(online.SPIELE[p.spiel]?.n||"")).toLowerCase().includes(filter))continue;
   const row=personRow(p);
   const full=p.lobby==='voll';
-  row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:full?'Besetzt':isOpen(p)?(online.SPIELE[p.spiel]?.n||'Platz frei'):'In der Arcade'}));
+  row.querySelector('b').append(Object.assign(document.createElement('small'),{textContent:p.inaktiv?'Zuletzt aktiv':full?'Besetzt':isOpen(p)?(online.SPIELE[p.spiel]?.n||'Platz frei'):'In der Arcade'}));
   if(!full)row.append(action(isOpen(p)?'Beitreten':'Anfragen',()=>{
    if(!online.sichtbar){feedback('Geh zuerst mit deinem Spitznamen online.');$('alias').focus();return}
    return online.anfragen(p,isOpen(p));
