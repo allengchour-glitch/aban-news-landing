@@ -74,13 +74,14 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/parcours.css?v=219747684be2">
-<script src="/js/arcade.js?v=3c36dd127e80"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
-<script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
-<link rel="stylesheet" href="/assets/arcade/szene.css?v=b069c0c8f003">
-<script defer src="/js/spielmenue.js?v=2d28e353fc88"></script>
-<script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 <link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
 <body>
@@ -693,6 +694,7 @@ window.duellStart=function(){
   setInterval(function(){if(running)window.duellStand({zahl:railState.count,wert:0});},500);
 };
 function finish(win){
+  if(!win)globalThis.Sternpass?.abbruch?.();
   window.duellStand?.({zahl:railState.count,wert:win?100000000-Math.round(elapsed*100):-1,ende:true});document.getElementById("retryBtn").classList.add("hide");document.getElementById("railHud").classList.add("hide");setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;won=win;musSync();shake=win?0.4:0.6;touchEl.style.display="none";var _wp=document.getElementById("waitP");if(_wp)_wp.classList.add("hide");
   if(win){for(var gi=0;gi<FXC.goal.length;gi++)spawnRing(goalX,goalY+1,FXC.goal[gi],0.7,4+gi*1.1);} // Ziel: bunter Feier-Puls
   var secs=Math.floor(elapsed);

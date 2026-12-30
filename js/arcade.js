@@ -291,7 +291,13 @@
       document.documentElement.classList.add("mit-menue"); // Platz für den Knopf, siehe maulwurf.html
       back.textContent = "☰ Menü";
       back.setAttribute("aria-label","Spielmenü öffnen");
-      back.onclick = function () { box.showModal(); };
+      back.onclick = function () {
+        if(global.Sternpass?.karte && innerHeight>=550){
+          global.Sternpass.karte(title);
+          box.firstElementChild.style.setProperty("display","none","important");
+        }
+        box.showModal();
+      };
     }
     else heading.after(bar);
     if (heading && heading.closest("#menu")) bar.style.justifyContent = "flex-start";

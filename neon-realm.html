@@ -164,10 +164,13 @@ html,body{height:100%;overflow:hidden;background:#05060f;color:#eaf0ff;font-fami
   #tSkB{right:154px;bottom:86px}
 }
 </style>
-<script src="/js/arcade.js?v=3c36dd127e80"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
-<script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
-<link rel="stylesheet" href="/assets/arcade/szene.css?v=b069c0c8f003">
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 </head>
 <body>
 <div id="wrap"></div>
@@ -793,7 +796,7 @@ function renderSkills(){
   ab.appendChild(an);st.appendChild(ab);
 }
 function gainXp(v){var lv0=G.lvl;G.xp+=v;
-  while(G.xp>=G.xpNeed){G.xp-=G.xpNeed;G.lvl++;G.sp++;G.xpNeed=Math.round(G.xpNeed*1.35);
+  while(G.xp>=G.xpNeed){G.xp-=G.xpNeed;G.lvl++;G.sp++;window.Sternpass?.punkt();G.xpNeed=Math.round(G.xpNeed*1.35);
     G.maxhp+=8;G.hp=playerMaxHp();G.maxen+=3;G.en=playerMaxEn();G.atk+=1;} // Zuwachs + voller HP/EN-Refill als Belohnung (unverändert grosszügig)
   if(G.lvl>lv0)levelUpFx(lv0,G.lvl);
   updHUD();}

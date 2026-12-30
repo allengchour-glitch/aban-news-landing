@@ -128,6 +128,14 @@
       }
       ziel.textContent=window.Sternpass.text();
       ziel.hidden=innerHeight<550;
+      let motiv=ui.querySelector("#motiv");
+      if(!motiv){
+        motiv=document.createElement("div");
+        motiv.id="motiv";
+        box.querySelector("#titel").after(motiv);
+      }
+      motiv.hidden=innerHeight<550;
+      if(!motiv.hidden)window.Sternpass.karte?.(motiv);
     }
     box.showModal();
   }
