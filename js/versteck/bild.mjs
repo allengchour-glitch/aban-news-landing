@@ -1231,7 +1231,7 @@ function schiebetueren(sz,feld,n,klang){
   }
   return {bewegen,entfernen(){sz.remove(mesh);mesh.dispose();material.dispose();}};
 }
-import {kulisse as stadtleben} from "./lichtfest.mjs?v=e78d77ca8463";
+import {kulisse as stadtleben} from "./lichtfest.mjs?v=d90ff01bf12e";
 export function grafik(canvas,klang) {
   let tueren;
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),
@@ -1474,6 +1474,12 @@ export function grafik(canvas,klang) {
     const boden=welt.userData.belag;
     if(boden.userData.zeit)boden.userData.zeit.value=ruhig.matches?0:t;
     ziel.set(folgt.x, 0, folgt.z);
+    if(leben){
+      // Zum Rand hin die Kamera sanft nach innen führen.
+      const ruecken=(v,ab)=>Math.sign(v)*Math.max(0,Math.abs(v)-ab);
+      ziel.x-=ruecken(ziel.x,6)*.22;
+      ziel.z-=ruecken(ziel.z,5)*.31;
+    }
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
     else focus.lerp(ziel, 1 - Math.exp(-dt * 18));
     const nah = !menue && sicht===3;
