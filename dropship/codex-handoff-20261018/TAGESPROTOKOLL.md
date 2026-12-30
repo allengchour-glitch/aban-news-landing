@@ -6235,3 +6235,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | [Schnittkorrektur für Muse](https://drive.google.com/file/d/1t6LSBZj0ScEH_kVgxu-8rZujOMzjOMWZ/view) mit Textspuren, Bildreferenz und zwölf Produktlinks. Vergleich der vier Spuren mit und ohne Korrektur bei 30 fps wiederholt. Vier Drive-Dateien im Zielordner bytegleich bestätigt. | Bild 222 korrigiert. 2’160 von 2’160 Positionen im Test korrekt. Keine Master-MP4, Aufnahmen A/B/C, Rechte und Abnahme fehlen. Keine Shop-, Konto-, Anzeigen-, Social- oder Workflowänderung und keine neuen Kosten. Tagesabrufe aus R550 nicht wiederholt. |
 
 [LUXESTYLE_R553_20261230_ABEND]
+
+### 20.57 Uhr Zürich · R554 · Auftrag «fix alles»
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Katalog | 47 offene Fälle mit 138 Varianten abgeglichen. In [PR 3685](https://github.com/allengchour-glitch/aban-news-landing/pull/3685) 44 Entwürfe korrigiert, 17 Titel und 15 Suchbeschreibungen überarbeitet, zwölf Bildvorschläge geändert und 19 zurückgezogen. Fünf Commits einzeln zurückgelesen. | Pakete 80, 39 und 40 mit 205 Zeilen sauber. Elf weitere Fälle als Entwurf geklärt. 117 Entwürfe, 83 Klärungen, fünf zurückgestellt. Keine Sperre aufgehoben. |
+| Bilder und Kaufweg | [Prüfliste](https://drive.google.com/file/d/1CrHTcx9x1zjffYWZl8HUYzJYYNgsf57F/view) mit 33 Bildtexten für sechs Produkte, 13 Textfeldern für vier Produkte und getrennt 81 internen Bildtexten erstellt. Öffentliche Direktaufrufe für 64 Ziele mit mobiler Kennung, ohne Warenkorb. | Alle 33 alten Alt-Texte in Shopify und öffentlich bestätigt. Smart Egg mit unbelegter Sicherheitszusage. Lampe bietet nur Schwarz und Silber, Text nennt noch den Zigarettenanzünder. Löwenrucksack wartet auf Lieferfarbbeleg bei Muse. |
+| Freigabe | [Entscheidungsvorlage](https://drive.google.com/file/d/1IHcf27U0t6Qbhc8ABqu6rNMBPXN3PloC/view) und Tabelle mit Elternordner und Inhalt geprüft. Beide bytegleich. | Kein Live-Eingriff und keine Kosten. Keine neue Kaufabfrage. Nächster Abschnitt im regulären Shoplauf nach R553. |
+
+[LUXESTYLE_R554_20261230_MANUELL]
