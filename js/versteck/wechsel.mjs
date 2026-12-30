@@ -1,9 +1,11 @@
+import {gruppenrunde} from "./gruppenrunde.mjs?v=fe415895b68a";
 // Der Gruppenkanal bleibt offen. Pro Paar bekommt der vorhandene
 // Arcade-Spielwechsel nur die Nachrichten der beiden zugehörigen Plätze.
 export function wechsel(istHost, ich, netz, stop, fehler) {
-  let aktiv, stand, kanal, empfang, verlassen, mehr;
+  let feld, aktiv, stand, kanal, empfang, verlassen, mehr;
   function schliessen(){
     aktiv=null;
+    feld?.ende();feld=null;
     mehr?.stop();mehr=null;
     kanal?.dispose();
     kanal=empfang=stand=null;
@@ -17,12 +19,14 @@ export function wechsel(istHost, ich, netz, stop, fehler) {
   }
   function lesen(m){
     if(!aktiv||m.spiel!==aktiv)return;
-    if(mehr)mehr.lesen(m);
+    if(feld)feld.lesen(m.d);
+    else if(mehr)mehr.lesen(m);
     else empfang?.(m.d);
   }
   function weiter(von,m){
     const i=stand?.paar.indexOf(von)??-1;
     if(i<0 || m?.spiel!==aktiv)return;
+    if(feld)return feld.eingabe(i,m.d);
     if(stand.tische){
       const tisch=stand.tische.find(t=>t.ids.includes(von));
       if(!tisch)return;
@@ -50,6 +54,14 @@ export function wechsel(istHost, ich, netz, stop, fehler) {
     // Alte Zustände unterwegs dürfen eine beendete Runde nicht erneut öffnen.
     if(i<0)verlassen=null;
     if(w && verlassen===w.id)return;
+    if(i>=0 && w.alle && Number.isSafeInteger(w.id) && window.KoopRaum.titel(w.key) &&
+       Array.isArray(w.namen) && w.namen.length===w.paar.length && w.paar.length<=12){
+      if(aktiv===w.id){stand=w;feld?.abgleich(w);return}
+      schliessen();stand=w;aktiv=w.id;
+      feld=gruppenrunde(w,i,istHost(),d=>netz()?.senden({spiel:w.id,d}),
+        (d,nur)=>{for(const id of stand.paar)if(id&&id!=="host"&&(nur==null||stand.paar[nur]===id))netz()?.an(id,{spiel:w.id,d})},ende);
+      return;
+    }
     const tisch=Array.isArray(w?.tische)?w.tische.find(t=>Array.isArray(t?.ids)&&t.ids.includes(ich())):null;
     const muster=w?.key==="rift"?/^[A-HJ-NP-Z]{6}$/:/^[A-HJ-NP-Z]{4}$/;
     const bereit=i>=0 && Number.isSafeInteger(w.id) && window.KoopRaum?.titel(w.key) &&

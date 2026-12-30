@@ -652,13 +652,21 @@
       spiele.sort((a,b)=>rang(a)-rang(b));
     }
     for (const spiel of spiele) {
-      if (spiel === gesucht || O.SPIELE[spiel].mini) continue;
+      if (spiel === gesucht || (!gruppe && O.SPIELE[spiel].mini)) continue;
       if(gruppe && !(O.SPIELE["gruppe"+spiel]?.max>ausStadt.leute.length))continue;
       const b = knopf("", () => senden(spiel), ""), i = el("img");
       b.dataset.titel = spiel;
       if (ausStadt) i.onerror=()=>i.remove();
       i.src = bildVon(spiel); i.alt = ""; i.loading = "lazy";
       b.append(i, el("span", "", gruppe ? O.SPIELE[spiel].n : spiel === "flug" ? "Aether Run · Koop" : spiel === "orbital" ? "Aether Run · Duell" : O.SPIELE[spiel].n + " · " + modus[spiel]));
+      if(gruppe){
+        const mini=O.SPIELE[spiel].mini;
+        const vier=["traumhaus","jump","wacht","rallye","rift","lebenspfad"].includes(spiel);
+        const art=mini?"Zwei Teams":vier?(ausStadt.leute.length>3?"Mehrere Tische":"Gemeinsam"):
+          ["wort","bruecke","sprung","racer"].includes(spiel)?"Rangliste":spiel==="versteck"?"Gemeinsam":"Gruppenvariante";
+        b.lastChild.append(el("small","gruppenart",art));
+        if(mini)i.remove();
+      }
       g.append(b);
     }
     filtern("");
@@ -667,6 +675,15 @@
       const mehr=knopf(gruppe?"Auswahl ändern":"+ Weitere auswählen",()=>{zu();ausStadt.mehr()},"knopf blau stadtMehr");
       const namen=el("p","",gruppe?"Du · "+ausStadt.leute.map(p=>p.name).join(" · "):"");
       const tipp=el("p","","Spiel antippen und einladen");
+      if(gruppe){
+        const suche=el("input","gruppensuche");
+        suche.type="search";suche.placeholder="Spiel suchen";
+        suche.setAttribute("aria-label",suche.placeholder);
+        suche.oninput=()=>{
+          for(const b of g.children)b.hidden=!b.textContent.toLowerCase().includes(suche.value.trim().toLowerCase());
+        };
+        return blatt(titel,namen,mehr,tipp,suche,fehler,g);
+      }
       return blatt(titel,namen,mehr,tipp,fehler,g);
     }
     const chat = knopf("Chat öffnen", () => { zu(); window.ArcadeChat.zeige(q); }, "knopf blau");

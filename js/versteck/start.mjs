@@ -10,7 +10,7 @@ import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=23";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=20";
-import { wechsel } from "./wechsel.mjs?v=26";
+import { wechsel } from "./wechsel.mjs?v=e91ae4279096";
 import {
   neu,
   vorlauf,
@@ -493,6 +493,12 @@ const mix=wechsel(()=>host,()=>id,()=>netzwerk,zurAuswahl,m=>info(m,4500));
 function paarVerlassen(von){
   const i=s.mix?.paar.indexOf(von)??-1;
   if(i<0)return;
+  if(s.mix.alle){
+    // Bei einem Abgang bleiben die anderen in ihrer Runde.
+    s.mix.paar[i]=null;
+    if(s.mix.paar.filter(Boolean).length<2)return zurAuswahl();
+    return;
+  }
   if(s.mix.tische){
     const tisch=s.mix.tische.find(t=>t.ids.includes(von));
     if(tisch.ids[0]==="host" && (von==="host" || tisch.ids.filter(Boolean).length<=2))return zurAuswahl();
@@ -508,7 +514,7 @@ function paarVerlassen(von){
 }
 function nachruecken(von){
   const m=s.mix;
-  if(!m || m.paar.includes(von))return;
+  if(!m || m.alle || m.paar.includes(von))return;
   const frei=s.spieler.find(p=>p.dabei&&p.id!==von&&!m.paar.includes(p.id));
   if(frei){
     if(m.tische)m.tische.push({code:window.KoopRaum.tischcode(m.key),ids:[frei.id,von]});
@@ -520,6 +526,11 @@ function spielStarten(key,da){
   dialog.close();
   ruhe();
   const ids=da.map(p=>p.id);
+  if(ids.length>2 && !s.fest && !window.KoopRaum.vierer(key)){
+    s.mix={key,id:Date.now(),alle:true,paar:ids,namen:da.map(p=>p.name)};
+    mix.anzeigen(s.mix);
+    return;
+  }
   const tische=window.KoopRaum.tische(key,ids);
   s.mix={key,id:Date.now(),tische,paar:tische?ids:ids.slice(0,ids.length-ids.length%2)};
   mix.anzeigen(s.mix);
@@ -1043,7 +1054,7 @@ function auswahl(solo = false) {
       panorama.hidden=einstellungen.hidden=regeln.hidden=paarspiel;
       paare.hidden=!paarspiel;
       paare.textContent=window.KoopRaum.vierer(spiel.value)?"Bis zu vier pro Runde. Größere Gruppen spielen parallel.":da.length<3?"Ihr spielt zu zweit. Die Gruppe bleibt beim Wechsel offen.":
-        "Ihr spielt in Zweierteams."+(da.length%2?" "+da.at(-1).name+" wartet auf einen Partner.":"");
+        window.MixCatalog.some(m=>m.s===spiel.value)?"Zwei Teams · Ihr teilt euch die Steuerung eurer Seite.":"Alle spielen in einer Gruppenrunde.";
       los.disabled=!offen||da.length<2;
       los.textContent=los.disabled?"Warte auf Mitspieler …":"Runde starten";
       if(stadtStart){
@@ -2112,7 +2123,7 @@ if(!duo&&location.hash==="#stadtStart"){
     const a=JSON.parse(sessionStorage.getItem("stadtStart"));
     sessionStorage.removeItem("stadtStart");
     if(a && /^[a-f0-9]{32}$/.test(a.code) && Number.isInteger(a.anzahl) && a.anzahl>=2 &&
-      (a.spiel==="versteck"?a.anzahl<=12:window.KoopRaum.vierer(a.spiel)&&a.anzahl<=4) &&
+      (a.anzahl<=12 && window.KoopRaum.titel(a.spiel)) &&
       Array.isArray(a.fehlt))stadtStart=a;
   }catch{}
   history.replaceState(null,"",location.pathname);
