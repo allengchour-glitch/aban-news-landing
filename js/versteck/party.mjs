@@ -15,7 +15,12 @@ export function wertung(f,ids,von,sieg){
     const p=f.rang.find(p=>p.id===ids[i+j]);
     if(!p)continue;
     const gewonnen=j+1===sieg;
-    p.punkte+=sieg===0?1:gewonnen?3:0;
+    const zusatz=(f.extra===1&&sieg===0)||(f.extra===2&&gewonnen&&p.pech)||(f.extra===3&&gewonnen&&p.serie>0);
+    const plus=(sieg===0?1:gewonnen?3:0)+Number(zusatz);
+    const wert=plus*(f.bonus&&f.spiel.length===f.max?2:1);
+    p.punkte+=wert;
+    p.plus=wert;
+    p.siege=(p.siege||0)+Number(gewonnen);
     if(gewonnen&&p.pech)p.comeback++;
     p.pech=!!sieg&&!gewonnen;
     p.serie=gewonnen?p.serie+1:0;
@@ -31,14 +36,15 @@ export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,kn
   const posten=m=>host()?lesen(ich(),m):netz()?.senden({party:m});
   const leiste=knopf("Party",()=>tafel());
   leiste.id="partywahl";leiste.hidden=true;document.body.append(leiste);
-  function neu(max){
+  function neu(max,bonus=false,chaos=false){
     if(!host()||stand().mix)return;
-    stand().fest={max,spiel:[],rang:[],phase:"platz",stimmen:[],fertig:[],wahl:[],nr:Date.now()};
+    stand().fest={max,bonus,chaos,spiel:[],rang:[],phase:"platz",stimmen:[],fertig:[],wahl:[],nr:Date.now()};
     auto='';aktuell();tafel();
   }
   function stimmen(){
     const f=stand().fest;
     f.phase="wahl";f.nr++;f.wahl=auswahl(pool,f.spiel);f.stimmen=[];f.rest=15;
+    f.extra=f.chaos&&!(f.bonus&&f.spiel.length===f.max-1)?1+Math.floor(Math.random()*3):0;
     wahlEnde=Date.now()+15000;
     aktuell();
   }
@@ -50,12 +56,18 @@ export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,kn
     const leute=da();
     // Der Host hält den ersten Tisch. Weitere Gäste wechseln ihre Plätze.
     leute.push(...leute.splice(1,f.spiel.length%(leute.length-1)));
+    for(const p of f.rang)delete p.plus;
     f.phase="spiel";f.spiel.push(k);f.fertig=[];zeit=0;
     start(k,leute);
   }
   function lesen(von,m){
     const s=stand(),f=s.fest;
     if(!host()||!f||!m||m.nr!==f.nr||!da().some(p=>p.id===von))return;
+    if([1,2,3,4].includes(m.emote)&&!s.mix){
+      const p=f.rang.find(p=>p.id===von);
+      if(p&&Date.now()-(p.wann||0)>1800){p.wann=Date.now();p.emote=m.emote}
+      return;
+    }
     if(f.phase==="wahl"&&f.wahl.includes(m.k)){
       f.stimmen=f.stimmen.filter(v=>v.id!==von);f.stimmen.push({id:von,k:m.k});
       if(f.stimmen.length===da().length)wahlEnde=Math.min(wahlEnde,Date.now()+2300);
@@ -77,6 +89,8 @@ export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,kn
     if(!f||s.mix)return;
     const teile=[],final=f.phase==="ende",wahl=f.phase==="wahl";
     const liste=[...f.rang].sort((a,b)=>b.punkte-a.punkte);
+    if(f.extra&&wahl)teile.push(text(["","Remis bringt zwei Punkte","Comeback bringt einen Extrapunkt","Ein Extrapunkt für eine Siegesserie"][f.extra]));
+    if(f.bonus&&f.spiel.length===f.max-1)teile.push(text("Goldfinale · doppelte Punkte"));
     if(wahl){
       const clock=text("");clock.id="partyzeit";teile.push(clock);
       for(const k of f.wahl){
@@ -91,20 +105,32 @@ export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,kn
       if(final){
         const sieger=text("🏆 "+liste.filter(p=>p.punkte===liste[0].punkte).map(p=>p.name).join(" & "));
         sieger.className="podium";teile.push(sieger);
+        const regen=document.createElement("div");
+        regen.className="konfetti";regen.setAttribute("aria-hidden","true");
+        for(let i=0;i<36;i++){
+          const k=document.createElement("i");
+          k.style.cssText="left:"+i*2.8+"%;animation-delay:"+(i*13%23)/20+"s;background:hsl("+i*47+"deg 94% 68%)";
+          regen.append(k);
+        }
+        teile.push(regen);
       }
       if(host()){
         const {feld,kopie,senden}=verbinden();
         feld.hidden=true;
-        const b=knopf(final?"Revanche":"Abstimmen",()=>final?neu(f.max):stimmen(),true);
+        const b=knopf(final?"Revanche":"Abstimmen",()=>final?neu(f.max,f.bonus,f.chaos):stimmen(),true);
         b.disabled=da().length<2;
         teile.push(b,feld,senden?reihe(kopie,senden):kopie);
-        if(!final)teile.push(reihe(...[5,10].map(n=>knopf(n+" Runden",()=>neu(n),f.max===n))));
+        if(!final)teile.push(knopf("Überraschungsregeln · "+(f.chaos?"An":"Aus"),()=>{f.chaos=!f.chaos;tafel()}));
+        if(!final)teile.push(knopf("Goldfinale · "+(f.bonus?"An":"Aus"),()=>{f.bonus=!f.bonus;tafel()}));
+        if(!final)teile.push(reihe(...[3,5,10].map(n=>knopf(n+" Runden",()=>neu(n,f.bonus,f.chaos),f.max===n))));
       }else teile.push(text("Die Spielleitung startet die nächste Abstimmung."));
     }
+    const reaktionen=["👏","😂","🔥","❤️"];
+    teile.push(reihe(...reaktionen.map((e,i)=>knopf(e,()=>posten({nr:f.nr,emote:i+1})))));
     teile.push(text("Sieg +3 · Remis +1 · "+da().length+" online"));
     for(const p of liste){
-      const preis=final?(p.rekord>=2?" 🔥 Serie ×"+p.rekord:p.comeback?" ⚡ Comeback":""):"";
-      const zeile=text((p.id===ich()?"Du":p.name)+" · "+p.punkte+" P."+preis);
+      const preis=final?(p.rekord>=2?" 🔥 Serie ×"+p.rekord:p.comeback?" ⚡ Comeback":p.siege?" 🎯 Volltreffer":p.pech?" 🍀 Pechvogel":""):"";
+      const zeile=text((p.id===ich()?"Du":p.name)+" · "+p.punkte+" P."+(p.plus?" (+"+p.plus+")":"")+preis+(reaktionen[p.emote-1]||""));
       const farbe=["#44dcd0","#ff907d","#b599ff","#ffbd4e","#a8d868","#ff69ac"][p.farbe]||"#44dcd0";
       const figur=document.createElement("span");
       figur.innerHTML='<svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="'+farbe+'"/><rect x="5" y="11" width="30" height="19" rx="9" fill="#132337"/><path d="M11 22q3-9 6 0m6 0q3-9 6 0" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>';
@@ -115,7 +141,7 @@ export function party({stand,ich,host,netz,start,stop,zeigen,verbinden,dialog,kn
     fenster(final?"Siegerehrung":wahl?"Runde "+(f.spiel.length+1)+" von "+f.max:"Party · "+f.max+" Runden",...teile);
     auto=f.nr;zuletzt=signatur(f);
   }
-  const signatur=f=>JSON.stringify([f.nr,f.stimmen,f.rang,da().map(p=>p.id)]);
+  const signatur=f=>JSON.stringify([f.nr,f.bonus,f.chaos,f.stimmen,f.rang,da().map(p=>p.id)]);
   function aktuell(){
     const s=stand(),f=s?.fest;
     leiste.hidden=!f||!!s.mix;

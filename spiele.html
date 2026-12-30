@@ -31,12 +31,12 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=5">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=57276ca3c58b"></script>
+<script defer src="/js/arcade-presence.js?v=5f3e0857e579"></script>
 <script defer src="/js/arcade-team.js?v=11"></script>
-<script defer src="/js/arcade-hub.js?v=f6978723803d"></script>
+<script defer src="/js/arcade-hub.js?v=e042f81e56a7"></script>
 <script defer src="/js/arcade-chat.js?v=4"></script>
 <script type="module">
-import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=27";
+import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=0345ee6dc3ce";
 gruppenliste(document.getElementById("versteckGruppen"));
 </script>
 <style>
@@ -71,7 +71,7 @@ gruppenliste(document.getElementById("versteckGruppen"));
 </style>
 <script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
-<link rel="stylesheet" href="/js/versteck/party.css?v=192e79a25e41">
+<link rel="stylesheet" href="/js/versteck/party.css?v=884267e83d1f">
 <style>
 .spiel .text p:not(.wer){display:none}
 .spiel .text h2{line-height:1.18;margin-bottom:5px}
@@ -100,6 +100,7 @@ gruppenliste(document.getElementById("versteckGruppen"));
       <button id="posten" type="button">Mitspieler suchen</button>
     </div>
     <small id="oeffentlichInfo">Öffentlich spielen · Dein Spielname ist in der Gruppe sichtbar.</small>
+    <button type="button" id="freunde" style="color:var(--blau);background:transparent;border:0;min-height:42px;font:inherit">★ Freunde</button>
     <div id="versteckGruppen" hidden></div>
     <div id="sichtbarInfo" hidden>
       <span id="sichtbarText" role="status"></span>

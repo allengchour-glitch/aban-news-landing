@@ -113,6 +113,8 @@
       listeUm = 0;
       takt();
     },
+    get ruhe(){return !!lies("arcadeRuhe")},
+    set ruhe(wert){leg("arcadeRuhe",wert)},
     SPIELE, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
     get spielbild() { return sichtbar()?.bild ?? 0; },
@@ -265,7 +267,7 @@
       }
       if (hub && jetzt - listeUm > 9000) {
         const weg = new Set(A.stumme().map((p) => p.id));
-        const {players:liste,freunde=[]}=await ruf("list",duell?{freunde:true}:{});
+        const {players:liste,freunde=[]}=await ruf("list",s?{freunde:true}:{});
         if (!erneut && sichtbar()?.token === s?.token) {
           A.freunde=freunde.filter(p=>!weg.has(p.id));
           A.leute = liste.filter((p) => !weg.has(p.id));
@@ -364,6 +366,7 @@
   });
   function empfang(b) {
     const alt = lies(GELESEN) || [];
+    if(A.ruhe)return;
     if (b?.art?.startsWith("chat")) {
       if (!A.stumme().some(q => q.id === b.von)) window.ArcadeChat?.empfang(b);
       return;
