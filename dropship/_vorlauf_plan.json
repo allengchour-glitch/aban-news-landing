@@ -3704,10 +3704,20 @@
   "reel_igfb-20270106T1115": {
    "basis_utc": "2027-01-06T11:15:00Z",
    "format": "reel_igfb",
+   "grund": "",
+   "handle": "halsknoten-kleid-mit-offenem-rucken-slim-fit-064256",
+   "handles": [
+    "halsknoten-kleid-mit-offenem-rucken-slim-fit",
+    "halsknoten-kleid-mit-offenem-rucken-slim-fit-064256",
+    "pid:16800009814407"
+   ],
    "letzter_versuch": "2026-12-30T12:14:27Z",
-   "mc_ids": [],
+   "mc_ids": [
+    494000154,
+    494000159
+   ],
    "reserviert_um": "2026-12-30T12:14:27Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-06T11:15:00Z",
    "versuche": 1
   },
@@ -6522,6 +6532,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T12:14:27Z",
+ "stand": "2026-12-30T12:14:43Z",
  "version": 1
 }
