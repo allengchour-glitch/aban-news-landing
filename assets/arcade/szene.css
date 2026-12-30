@@ -142,3 +142,16 @@ html[data-szene] #menue :is(.b-titel,.r-titel) .knopf:focus-visible{outline:3px 
 }
 html[data-szene=lebenspfad] #tutOv>div{overflow:auto;max-height:88dvh;touch-action:pan-y}
 html[data-szene=lebenspfad] #tutOv #tutSkip{color:#43594b!important;font-size:15px!important;min-height:44px}
+
+/* Akzente an den Spielobjekten. */
+html[data-szene=wort-des-tages] #board .tile.ok{background-image:linear-gradient(135deg,#fff3,transparent 55%,#0e593440);box-shadow:inset 0 -3px 0 #11392840}
+html[data-szene=wortbruecke] #solved{border-top:4px solid #4fc9bb;background-image:radial-gradient(ellipse at top,#90efcd38,transparent 70%)}
+html[data-szene=neon-flug] #dashFill{background-image:repeating-linear-gradient(115deg,transparent 0 8px,#ddffff66 8px 10px)}
+html[data-szene=neon-survivor] #reactorFill{background-image:repeating-linear-gradient(100deg,transparent 0 12px,#05172844 12px 14px)}
+html[data-szene=neon-racer] #raceFill{background-image:linear-gradient(90deg,#70e7ff55,#fff8)}
+html[data-szene=neon-park] #targetBand{background-image:repeating-linear-gradient(125deg,#fff3 0 4px,transparent 4px 9px)}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes bogenbau{from{clip-path:inset(0 49%)}to{clip-path:inset(0)}}
+ html[data-szene=wortbruecke] #solved:not(.hide){animation:bogenbau .45s ease-out}
+ html[data-szene=neon-dungeon] #gems,html[data-szene=neon-wildnis] #invBar>*,html[data-szene=neon-jump] #coins{font-variant-numeric:tabular-nums}
+}

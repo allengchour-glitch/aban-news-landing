@@ -52,6 +52,8 @@
   mini("vier-gewinnt","Vier gewinnt","Viererreihen bilden",[1,2,5],"ffdc4f","M2 4h20v16H2z M6 8v.2M10 11v.2M14 14v.2M18 17v.2","scoreR scoreY");
 
   const seite=location.pathname.replace(/^\//,"").replace(/\.html$/,"");
+  // Das Archivspiel hat keine Route im Katalog.
+  if(seite==="neon-realm")ziel("neon-realm","Neon Realm","Stufen aufsteigen",[1,3,6],"bc99ff","M12 2L3 9L6 19L12 22L18 19L21 9ZM12 2V22L3 9H21L12 22");
   const spiel=ziele[seite], liste=Object.values(ziele);
   if(!spiel && seite!=="spiele") return;
   const ruhig=matchMedia("(prefers-reduced-motion: reduce)");
@@ -66,6 +68,7 @@
     return "abanSterne.1."+String(lesen("abanProfile")?.aktiv||"gast")+"."+z.id;
   }
   const titel={
+    "neon-realm":"Runenmeister",
     "kritzelblitz":"Pinselblitz",
     "versteck":"Schattenläufer",
     "minigolf":"Birdie-Profi",
@@ -168,6 +171,7 @@
   let spur=0;
   function punkte(wert=1){
     if(!spiel||!Number.isSafeInteger(wert)||wert<=0)return;
+    window.Meisterspur?.punkt(spiel,"meister."+schluessel(spiel),wert);
     const alt=stand(spiel), n=Math.min(spiel.stufen[2],spiel.modus==="best"?Math.max(alt,wert):alt+wert);
     if(n<=alt)return;
     const k=schluessel(spiel), daten={tag:tag(),n,gesamt:karriere(spiel)+rang(spiel,n)-rang(spiel,alt)};
@@ -181,6 +185,8 @@
   if(spiel){
     window.Sternpass={
       punkt:punkte,sammlung,
+      abbruch:()=>window.Meisterspur?.punkt(spiel,"meister."+schluessel(spiel),0),
+      karte:el=>window.Meisterspur?.karte(el,spiel,"meister."+schluessel(spiel)),
       impuls:()=>ruhig.matches||!spur?0:Math.max(0,1-(performance.now()-spur)/1250),
       text:()=>sterne(rang(spiel,stand(spiel)))+"  "+beschreibung(spiel,stand(spiel))
     };

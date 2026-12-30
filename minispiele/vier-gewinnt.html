@@ -97,12 +97,13 @@
   }
   @keyframes cfall { to { transform: translateY(112vh) rotate(720deg); } }
 </style>
-<script src="/js/arcade.js?v=3c36dd127e80"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=a5c534492505">
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
-<script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 </head>
 <body>
   <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -209,6 +210,14 @@ const COLS = 7, ROWS = 6;
           drawPiece(cx, cy, rad, v, isWinCell(r,c));
         }
       }
+    }
+    if(winCells.length>=4){
+      // Die Gewinnreihe bleibt auch ohne Farberkennung klar.
+      const reihe=winCells.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+      ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();
+      for(const [r,c] of reihe)ctx.lineTo((c+.5)*cell,(r+.5)*cell);
+      ctx.lineWidth=cell*.18;ctx.strokeStyle="#402152aa";ctx.stroke();
+      ctx.lineWidth=cell*.09;ctx.strokeStyle="#fffbc7";ctx.stroke();ctx.restore();
     }
     // falling animation piece
     if(anim){

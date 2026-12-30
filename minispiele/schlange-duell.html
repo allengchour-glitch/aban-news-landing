@@ -68,12 +68,13 @@
   .hint { font-size: 14px; color: #6d8ba1; }
   .hidden { display: none !important; }
 </style>
-<script src="/js/arcade.js?v=3c36dd127e80"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=a5c534492505">
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
-<script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 </head>
 <body>
 <div id="app">
@@ -288,6 +289,7 @@
     pink: {head:'#d84a90', body:'#ff87c2'}
   };
 
+  const glanzApfel=!matchMedia("(prefers-reduced-motion: reduce)").matches;
   function draw(){
     var w = board.clientWidth, h = board.clientHeight;
     ctx.clearRect(0,0,w,h);
@@ -317,6 +319,10 @@
       var flesh=ctx.createRadialGradient(-4,-5,1,0,1,11);
       flesh.addColorStop(0,"#ffe487");flesh.addColorStop(.42,"#ff5343");flesh.addColorStop(1,"#a71147");
       ctx.fillStyle=flesh;ctx.beginPath();ctx.arc(-3,0,7,0,7);ctx.arc(3,0,7,0,7);ctx.fill();
+      if(glanzApfel){
+        const t=Math.sin(performance.now()*.005+i);
+        ctx.fillStyle="#fff9d7";ctx.beginPath();ctx.ellipse(-5,-3,1.5,2+t,.6,0,7);ctx.fill();
+      }
       ctx.fillStyle="#beff73";ctx.beginPath();ctx.ellipse(3,-9,5,2.5,-.55,0,7);ctx.fill();ctx.restore();
     }
 
