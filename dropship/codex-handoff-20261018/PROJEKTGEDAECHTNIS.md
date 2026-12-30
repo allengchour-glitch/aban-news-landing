@@ -1,3 +1,17 @@
+# R550 · 30.12.2026 · 08.20 Uhr Zürich · Französische Auswahl beim Busy Board
+
+[Entscheidung, Vergleich und DE/FR-Vorschläge](https://drive.google.com/file/d/11m6CszU1YrTyvdXhBAK9UMfze2bE_LiX/view) · [Cascade-Schnitt und Kanaltexte](https://drive.google.com/file/d/12UeCTbtziFKbNTDreVNXeIjCljoqfkue/view) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+**KAUFZIEL_20261229 offen.** [Übergabe](https://drive.google.com/file/d/1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe/view) vorgefunden. Ab createdAt > 2026-12-29T22:29:49Z prüft Claude in zeitlicher Reihenfolge und meldet nur den ersten belegten gültigen Kauf anonym. Frühere Ziele abgeschlossen. Keine passende Antwort im Ordner. Keine Bestell- oder Mailabfrage durch ChatGPT. LX1059 und UID ohne neuen Beleg. Keine zweite Zustellung.
+
+**Bio und Kaufweg.** Die alte Tabelle für 15450837451137 enthielt kombinierte Namen. Inzwischen 18 Motive und zwei Set-Werte. Die französische Version zeigt bei allen 29 Varianten «Mit Drehspielzeug» oder «Ohne Drehspielzeug». Für 60381135569287 fehlt zusätzlich das rosa Motiv. Entwurf für vier neue IDs, 29 eindeutige Ergebnisse offline. Die 17 übersetzten Motive und «Modèle» erhalten. Claude prüft Entscheidung und aktuellen Originalstand. Muse vergleicht nach Umsetzung beim Wechsel 55889797808513 ↔ 55889798529409 Bild und Formular. Beide kosten CHF 20.90. Keine neue Frage zu früheren Übersetzungen. Handgelenk-Flasche und Muses F03 im selben Beleg.
+
+**VORLAUF.** Interne Reservierung am 05.01. 18.15 Uhr nun 492547104 und 492547113. Keine externe Bestätigung. Am 30.12. fehlen aktuelle UUIDs und Zustellnachweise für 488841412, 488842613, 488842627 und 488870471. Bei TikTok 20.05 Uhr 486555306 zusätzlich historisch «Presentation» 56, Originalpegel 0, aktuelles Produkt 15450835648897 mit rueckhol-0907. Claude prüft Originalstatus, kein erneuter Versand. WoopSocial-Drucker 210388515756703744 bleibt Kanalentwurf. Sämtliche Tage 30.12.–06.01. ohne belegte aktive WoopSocial-Planung. Alttermine schützen.
+
+**Tagesgrenze.** Werte und Grenzen in ARBEITSSTAND.json, addendum550. Heute keine erneuten Tagesreports ohne neuen Befund. Cascade nur eine Kennung. R550 ergänzt vier Schnittmarken um FR und Schriftunterkanten. Ton unverändert. Kein Film, keine Veröffentlichung.
+
+---
+
 # R549 · 29.12.2026 · 19.08 Uhr Zürich · Notizbuch, Jeans und offene Reservierung
 
 [Belege, DE/FR-Texte und eine Entscheidungsfrage](https://docs.google.com/document/d/1IWeIjYKVhgSEgGOEGO7AlTINP56CYuSpOF-aBdUl7Gc/edit) · [Cascade-Schriftspur und Briefing](https://drive.google.com/file/d/1MGjFgUmYSendN82Q0JrhfWQ6u2a9LMtf/view) · [Tagesprotokoll](TAGESPROTOKOLL.md)
