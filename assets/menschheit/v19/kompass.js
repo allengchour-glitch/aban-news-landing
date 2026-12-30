@@ -25,6 +25,13 @@ export function pruefeOrt(o){
   if((art==='ego'||art==='figur')&&ort.pferd==null&&Number.isInteger(o.boot)&&o.boot>=1&&o.boot<=3&&Number.isInteger(o.hof)&&o.hof>=0&&o.hof<36){
    ort.boot=o.boot;ort.hof=o.hof
   }
+  // Nur Bilddaten. Ein Handgriff gibt keinerlei Bau- oder Sammelauftrag.
+  const h=o.hand
+  if((art==='ego'||art==='figur')&&ort.pferd==null&&!ort.boot&&h&&
+     ['holz','stein','erz','fasern','korb'].includes(h.art)&&Number.isInteger(h.t)&&h.t>=0&&h.t<=100&&
+     typeof h.bau==='boolean'&&typeof h.ablegen==='boolean'&&(!h.ablegen||h.bau)){
+   ort.hand={art:h.art,t:h.t,bau:h.bau,ablegen:h.ablegen}
+  }
   if(Number.isSafeInteger(o.id)&&o.id>=0&&o.id<1e9){
    ort.id=o.id
    if(Number.isInteger(o.k)&&o.k>=0&&o.k<4)ort.k=o.k
