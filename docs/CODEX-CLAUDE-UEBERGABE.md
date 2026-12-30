@@ -1,5 +1,26 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Prüfsummen beim Kit-Download
+
+GEMESSEN am 30.12.2026 in Chromium mit Kopien der beiden öffentlichen
+Rückkehrseiten und simulierten Zahlungen. Ein gekipptes Bit im zweiten
+ZIP-Eintrag blieb trotz geänderten Inhalts unbemerkt. Länge und
+Verzeichnis waren intakt. Das betraf gespeicherte und komprimierte
+Einträge. Im lokalen Seitenbau stoppten alle vier Fehlerfälle vor dem
+Speichern. Nach manueller Prüfung derselben Bestellung gelang der
+Download jeweils einmal. Alle 52 lokal gebauten Kits kamen bytegleich an.
+
+Die bestehende Zeitgrenze gilt auch beim Lesen der Einträge. Browser
+ohne `deflate-raw` prüfen komprimierte Einträge weiterhin nur strukturell.
+SETZUNG zum Schutz des Geräts. Paketbau und Browser begrenzen die Summe
+der entpackten Einträge auf 64 MiB je Archiv. GEMESSEN im Testbau lag das
+grösste Paket entpackt unter 1 MiB.
+
+Bei einem Abbruch zuerst Paketgrösse, ZIP-Format und Prüfsummen prüfen.
+Mit `python3 -B -m unittest discover -s tools -p test_kit_build.py` und
+`node functions/_kit_download.test.mjs` gegenprüfen. Die Freigabe durch
+Stripe bleibt unverändert. Keine echte Bestellung im Test.
+
 ## Kit-Download bei stockender Verbindung
 
 GEMESSEN am 29.12.2026 mit den öffentlichen Rückkehrseiten in Chromium

@@ -932,6 +932,23 @@ class KitBauTest(unittest.TestCase):
         self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
         self.old_unchanged()
 
+    def test_browsergrenze_gilt_fuer_die_summe_der_eintraege(self):
+        p = self.archive("demo", "de")
+        with zipfile.ZipFile(p) as z:
+            gesamt = sum(i.file_size for i in z.infolist())
+        with patch.object(bau, 'MAX_ENTPACKT', gesamt - 1):
+            self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
+            self.old_unchanged()
+        with patch.object(bau, 'MAX_ENTPACKT', gesamt):
+            self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 0)
+
+    def test_archivkommentar_stoppt_den_bau_vor_der_uebernahme(self):
+        p = self.archive("demo", "de")
+        with zipfile.ZipFile(p, 'a') as z:
+            z.comment = b'Kein Kit-Format'
+        self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
+        self.old_unchanged()
+
     def test_uebernahmefehler_bricht_ab_ohne_alte_dateien_zu_loeschen(self):
         with patch.object(Path, "replace", side_effect=OSError("nur Test")):
             self.assertEqual(self.run_build()[0], 1)
