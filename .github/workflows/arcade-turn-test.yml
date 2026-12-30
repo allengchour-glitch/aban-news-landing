@@ -41,3 +41,48 @@ jobs:
           SITZUNG: ${{ needs.raum.outputs.sitzung }}
           ROLLE: ${{ matrix.rolle }}
         run: NODE_PATH="$RUNNER_TEMP/turn/node_modules" node spiele-dev/koop-team/turn-live.cjs
+  android:
+    needs: raum
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        rolle: [Gastgeber, Gast]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /spiele-dev/android-probe/
+            /js/
+            /css/
+            /icons/
+            /assets/arcade/
+            /assets/spiele/
+            /assets/neon-jump/
+            /assets/minispiele-mix/
+            /audio/arcade/
+            /*.html
+            /minispiele/
+          sparse-checkout-cone-mode: false
+      - name: Android 15 vorbereiten
+        run: |
+          sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm
+          sdkmanager --install 'system-images;android-35;google_apis;x86_64' 'platforms;android-35' 'build-tools;35.0.0' emulator >/dev/null
+          echo no | avdmanager create avd -n probe -k 'system-images;android-35;google_apis;x86_64'
+          "$ANDROID_HOME/emulator/emulator" -avd probe -no-snapshot -no-window -no-boot-anim -noaudio -gpu swiftshader_indirect -cores 2 -memory 3072 >/tmp/emu.log 2>&1 &
+          echo $! > /tmp/epid
+          timeout 120 adb wait-for-device || (tail /tmp/emu.log; exit 1)
+          for i in {1..100}; do
+            if adb shell getprop sys.boot_completed | grep -q 1; then break; fi
+            sleep 2
+          done
+          adb shell input keyevent 82
+          adb shell wm size 720x1440
+          adb shell wm density 300
+      - name: Private Testversion installieren
+        env:
+          SITZUNG: ${{ needs.raum.outputs.sitzung }}
+          ROLLE: ${{ matrix.rolle }}
+        run: bash spiele-dev/android-probe/probe.sh
