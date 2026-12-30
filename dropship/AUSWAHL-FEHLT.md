@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-30 16:35 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-30 17:44 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 69 · **13 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 11, teilweise: 2, keine: 0; Preisspanne > 2×: 2) · 1 CJ-Variante: 56 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 68 · **12 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 10, teilweise: 2, keine: 0; Preisspanne > 2×: 2) · 1 CJ-Variante: 56 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -12,7 +12,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Eleganter Valentinstag-Ring im Quadrat-Design (`eleganter-valentinstag-ring-im-quadrat-design-636800`) | 42 | 42 | 6.26–8.18 | 15.90 | Rose Gold 3 Stones-Size 5, Rose Gold 3 Stones-Size 6, Rose Gold 3 Stones-Size 7, Rose Gold 3 Stones-Size 8 |
 | Lustiges Hunde-Kopfkissen (`lustiges-hunde-kopfkissen-074432`) | 41 | 41 | 2.61–3.54 | 21.90 | A-33X38CM, A-Hand in pillow, B-33X38CM, B-38X48CM |
 | Kissenhülle aus Baumwoll-Canvas (`kissenhulle-aus-baumwoll-canvas-398b01`) | 6 | 6 | 6.0–23.99 | 69.90 | A Set, B Set, CR05 45x45, CR04 30X50 |
-| Langer Schal mit Blumenmuster und Fransen (`langer-schal-mit-blumenmuster-und-fransen-613300`) | 6 | 6 | 4.19–4.19 | 17.90 | Same Style Pink-180x65cm, Khaki-180x65cm, Chestnut Gray-180x65cm, Black-180x65cm |
 | 4L Trinkbrunnen für Haustiere (`4l-trinkbrunnen-fur-haustiere-634800`) | 5 | 4 | 15.38–18.92 | 38.90 | Water Droplet Shaped Window-US, Water Droplet Shaped Window-EU, Water Droplet Shaped Window-AU, Water Droplet Shaped Window-UK |
 | Digitaler Kalenderwecker mit Medikamenten-Erinnerung (`digitaler-kalenderwecker-mit-medikamenten-erin-609900`) | 4 | 4 | 15.28–15.28 | 26.90 | US-White, EU-White, JP-White, AU-White |
 | Kunstnägel zum Aufkleben, 10 Stück, bunte Motive (`abnehmbare-kunstnagel-fur-schwangere-801536`) | 4 | 4 | 2.69–2.69 | 15.90 | 2423Kindergarten XS, 2423Kindergarten S, 2423Kindergarten M, 2423Kindergarten L |

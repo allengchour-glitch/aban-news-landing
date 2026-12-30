@@ -1,2 +1,2 @@
-gid://shopify/Product/15516100788609	Smartwatch für Senioren mit GPS und 4G	16
 gid://shopify/Product/15508465025409	Multifunktionaler Vertikal-Spiralschneider	16
+gid://shopify/Product/15516100788609	Smartwatch für Senioren mit GPS und 4G	16

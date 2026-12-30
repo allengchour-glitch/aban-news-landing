@@ -58,6 +58,42 @@ def wahl_melden(melden, pfad=WAHL):
     return len({str(z['id']) for z in L})
 
 
+def handtexte(ordner=T):
+    """Artikel, deren Titel schon von Hand geschrieben ist (alles ausser den Lieferungen selbst). Ein Paket wird Tage vor der Lieferung gebaut und kennt sie nicht: ihre Zeilen fallen weg (30.12.2026)."""
+    s = set()
+    for f in glob.glob(ordner + '/*.jsonl'):
+        if os.path.basename(f).startswith('2812-codex'): continue
+        for z in open(f, encoding='utf-8'):
+            try: a = json.loads(z)
+            except ValueError: continue
+            if isinstance(a, dict) and a.get('titel') and a.get('id'): s.add(str(a['id']).split('/')[-1])
+    return s
+
+
+def druckware(text):
+    """Eigene Druckware hat Material und Pflege nur im alten Kopf, den der neue Text ersetzt → [[Stichwort, Satz]] zum Anhängen (30.12.2026)."""
+    m = re.search(r'📋 Details (.*?) 🧼 Pflege (.*?)(?: 📦| 💝|$)', text or '')
+    if not m or 'Druck auf Bestellung' not in text: return []
+    d = {k: v.strip(' ·') for k, v in re.findall(r'(Material|Bezug|Oberfläche|Unterseite|Henkel): (.*?)(?= (?:Material|Bezug|Oberfläche|Unterseite|Henkel|Füllung|Verschluss|Nutzung): |$)', m.group(1))}
+    aus = [['Material', ', '.join((v if k in ('Material', 'Bezug') else f'{k} {v}') for k, v in d.items() if k != 'Henkel' or '%' in v)]] if d else []
+    return [[k, v[:1].upper() + v[1:]] for k, v in aus + [['Pflege', m.group(2).strip()]] if v]
+
+
+def nachziehen(ziel, E, hand=None):
+    """Lieferung vor dem Schreiben: Handtexte abziehen (Text, Bilder, Massnahmen), Druckware um Material und Pflege ergänzen. → (weggefallen, ergänzt)"""
+    hand = handtexte() if hand is None else hand; weg = erg = 0
+    for f in (ziel, ziel + '.bilder.jsonl', ziel + '.massnahmen.jsonl'):
+        if not os.path.exists(f): continue
+        Z = [json.loads(z) for z in open(f, encoding='utf-8') if z.strip()]; G = [z for z in Z if str(z['id']) not in hand]
+        if f == ziel:
+            weg = len(Z) - len(G)
+            for z in G:
+                da = {a for a, _ in z.get('wissen') or []}; dazu = [x for x in druckware((E.get(str(z['id'])) or {}).get('text')) if x[0] not in da] if z.get('kopf') else []
+                if dazu: z['wissen'] = (z.get('wissen') or []) + dazu; erg += 1
+        with open(f, 'w', encoding='utf-8') as h: h.writelines(json.dumps(z, ensure_ascii=False) + '\n' for z in G)
+    return weg, erg
+
+
 def holen(ordner, bis):
     os.makedirs(ordner, exist_ok=True)
     if git('fetch', '-q', 'origin', f'+refs/heads/codex/titel-texte-2812:{REF}').returncode: sys.exit('Holen fehlgeschlagen')      # eigener Name: FETCH_HEAD überschreibt der Auto-Committer jede Minute
@@ -78,6 +114,7 @@ def holen(ordner, bis):
     for n in gut:
         for x, D in (('ein', E), ('aus', R)):
             for z in open(f'{tmp}/{x}_{n}.jsonl', encoding='utf-8'): a = json.loads(z); D[a['id']] = a
+    weg, erg = nachziehen(ziel, E); print(f'{weg} Zeilen weg, weil schon von Hand geschrieben · {erg} Druckartikel um Material und Pflege ergänzt')
     r = json.load(open(ziel + '.rest.json', encoding='utf-8')); print(f"\nVERBOTEN {len(r['verboten'])}")
     for z in r['verboten']: print(' ', z['id'], '|', E[z['id']]['titel'][:50], '|', str(R[z['id']]['verboten'])[:150], '|', ', '.join(f"{a}: {'/'.join(v[:4])}" for a, v in E[z['id']]['auswahl'].items())[:70])
     print('\nMELDUNGEN', dict(collections.Counter(z['art'] for z in r['melden'])), '· neu zum Nachrüsten der Auswahl vorgemerkt:', wahl_melden(r['melden']))
@@ -107,6 +144,12 @@ def selbsttest():
     import tempfile
     with tempfile.NamedTemporaryFile('w', suffix='.tsv', delete=False) as f: f.write('# Kopf\n6\tcodex2\t2026\n7\tcodex2\t2026\n')
     P.append(('Verzeichnis', abgenommen(f.name), {6: 'codex2', 7: 'codex2'})); os.unlink(f.name); M = [{'art': 'wahl-fehlt', 'id': '5', 'titel': 'A\tB'}, {'art': 'wahl-fehlt', 'id': 5, 'titel': 'A B'}, {'art': 'stecker', 'id': '6', 'titel': 'C'}]
+    D = '📦 Lieferzeit · Druck auf Bestellung · Tasche ✨ Highlights 👜 x 📋 Details Material: robustes Baumwoll-Canvas Henkel: lang, schultertauglich Nutzung: Einkauf 🧼 Pflege Bei 30 °C waschen, lufttrocknen. 📦 Lieferumfang'
+    P += [('Druckware', druckware(D), [['Material', 'Robustes Baumwoll-Canvas'], ['Pflege', 'Bei 30 °C waschen, lufttrocknen.']]), ('keine Druckware', druckware(D.replace('Druck auf Bestellung', '')), []), ('Henkel mit Stoff', druckware(D.replace('lang, schultertauglich', '100 % Baumwolle'))[0][1], 'Robustes Baumwoll-Canvas, Henkel 100 % Baumwolle')]
+    with tempfile.TemporaryDirectory() as o:
+        z = o + '/2812-codex9.jsonl'; open(o + '/3012-hand.jsonl', 'w', encoding='utf-8').write('{"id":"1","titel":"Von Hand"}\n{"id":"2","fakten":{"Material":"Holz"}}\n'); L = [{'id': '1', 'titel': 'A', 'kopf': 'a'}, {'id': '2', 'titel': 'B', 'kopf': 'b'}, {'id': '3', 'titel': 'C', 'kopf': 'c'}]
+        for y in (z, z + '.bilder.jsonl'): open(y, 'w', encoding='utf-8').writelines(json.dumps(x) + '\n' for x in L)
+        P += [('Handtexte', handtexte(o), {'1'}), ('Nachziehen', nachziehen(z, {'3': {'text': D}}, handtexte(o)), (1, 1)), ('Rest', [json.loads(x).get('wissen', [''])[-1] for x in open(z, encoding='utf-8')], ['', ['Pflege', 'Bei 30 °C waschen, lufttrocknen.']]), ('Bilder auch', len(open(z + '.bilder.jsonl').readlines()), 2)]
     P += [('Wahl neu', wahl_melden(M, f.name), 1), ('Wahl schon da', wahl_melden(M, f.name), 0), ('Wahl Zeile', open(f.name, encoding='utf-8').read(), '5\tA B\n')]; os.unlink(f.name); s = [p for p in P if p[1] != p[2]]
     print(*[f'✗ {p}' for p in s], sep='\n') if s else None; print(f'Selbsttest: {len(P) - len(s)}/{len(P)}'); sys.exit(bool(s))
 
