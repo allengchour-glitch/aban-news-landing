@@ -60,6 +60,7 @@ final class Pakete {
  void laden(File ziel,String hash)throws Exception{
   synchronized(warten){if(warten.getOrDefault(hash,0L)>System.currentTimeMillis())throw new IOException();}
   File temp=File.createTempFile("teil",".tmp",ordner);
+  app.ladevorgang(1);
   try{
    MessageDigest md=MessageDigest.getInstance("SHA-256");
    try(InputStream in=new DigestInputStream(netz(hash+".zip"),md);OutputStream out=new FileOutputStream(temp)){
@@ -69,7 +70,7 @@ final class Pakete {
   }catch(Exception e){
    synchronized(warten){warten.put(hash,System.currentTimeMillis()+12000);}
    throw e;
-  }finally{temp.delete();}
+  }finally{temp.delete();app.ladevorgang(-1);}
  }
  InputStream stream(File file,String path)throws IOException{
   ZipFile z=new ZipFile(file);

@@ -21,7 +21,8 @@ public final class Hinweise extends Service {
   nm.createNotificationChannel(new NotificationChannel(POST,"Freunde und Einladungen",NotificationManager.IMPORTANCE_HIGH));
  }
  static Notification.Builder basis(Context c,String kanal,String titel,String text){
-  return new Notification.Builder(c,kanal).setSmallIcon(c.getApplicationInfo().icon)
+  int icon=c.getResources().getIdentifier("einladung","drawable",c.getPackageName());
+  return new Notification.Builder(c,kanal).setColor(0xff18aa95).setSmallIcon(icon==0?c.getApplicationInfo().icon:icon)
    .setContentTitle(titel).setContentText(text).setVisibility(Notification.VISIBILITY_PRIVATE);
  }
  static void test(Context c){
@@ -50,11 +51,12 @@ public final class Hinweise extends Service {
    try{
     if(!Spiele.aktiv){
      JSONArray briefe=holen(token);
+     android.util.Log.i("PostTest","ServerOK");
      briefe.put(new JSONObject().put("id","12345678-abcd").put("zeit",System.currentTimeMillis()).put("art","einladung").put("spiel","spielraum").put("freund",true));
      if(!ende&&!Spiele.aktiv&&token.equals(p.getString("token","")))anzeigen(briefe);
     }
     zeit=25;
-   }catch(Exception e){zeit=Math.min(120,zeit*2);}
+   }catch(Exception e){android.util.Log.i("PostTest",e.getClass().getSimpleName());zeit=Math.min(120,zeit*2);}
    try{Thread.sleep(zeit*1000);}catch(InterruptedException e){return;}
   }
  }
@@ -92,8 +94,8 @@ public final class Hinweise extends Service {
    String titel="freund".equals(art)?"Freundschaftsanfrage":"chatfrage".equals(art)?"Neue Chatanfrage":"ja".equals(art)?"Einladung angenommen":"Spieleinladung";
    Intent i=new Intent(this,Spiele.class).setAction("post."+id).putExtra("schluessel",code);
    PendingIntent tap=PendingIntent.getActivity(this,0,i,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
-   p.edit().putLong("bis/"+id,bis).putString("tipp/"+id,code+(raum?"+":"-")).apply();
-   getSystemService(NotificationManager.class).notify(id,3,basis(this,POST,titel,raum?"Tippen und dem Freundesraum beitreten":"Tippen und in der Lobby ansehen")
+   p.edit().putLong("bis/"+id,bis).putString("tipp/"+id,code+(raum?"+":"chatfrage".equals(art)?"c":"freund".equals(art)?"f":"-")).apply();
+   getSystemService(NotificationManager.class).notify(id,3,basis(this,POST,titel,raum?"Tippen und dem Freundesraum beitreten":"chatfrage".equals(art)?"Tippen und im Chat ansehen":"Tippen und in der Lobby ansehen")
     .setContentIntent(tap).setAutoCancel(true).setTimeoutAfter(bis-jetzt).build());
   }
  }

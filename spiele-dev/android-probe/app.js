@@ -71,3 +71,14 @@
   row.after(nav);
  });
 })();
+;(()=>{
+ if(window!==parent)return;
+ let token;
+ const aktuell=()=>JSON.parse(localStorage.getItem('arcadeVisibleV1')||'null')?.token;
+ token=aktuell();
+ addEventListener('arcade-leute',()=>{
+  const neu=aktuell();
+  if(token&&token!==neu)location.href='abanmeldungen://aus';
+  token=neu;
+ });
+})();

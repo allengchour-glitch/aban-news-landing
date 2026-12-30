@@ -15,6 +15,22 @@ public final class Spiele extends Activity {
  static final String ORIGIN="https://abannews.com", HOME=ORIGIN+"/spiele?app=1";
  static volatile boolean aktiv;
  Pakete pakete;
+ int downloads;
+ android.widget.ProgressBar balken;
+ void ladevorgang(int delta){
+  runOnUiThread(()->{
+   if(isDestroyed()||balken==null)return;
+   downloads+=delta;
+   if(downloads<=0)balken.setVisibility(View.GONE);
+   else if(downloads==1)balken.postDelayed(()->{
+    if(downloads>0&&!isDestroyed()){
+     balken.setY(view.getPaddingTop());
+     balken.setVisibility(View.VISIBLE);
+    }
+   },350);
+  });
+ }
+ boolean chat;
  String anfrage;
  long frist;
  boolean an(){return Hinweise.daten(this).contains("token");}
@@ -38,7 +54,7 @@ public final class Spiele extends Activity {
  }
  void sync(boolean start){
   if(!start&&!an()||view.getUrl()==null||!seite(Uri.parse(view.getUrl())))return;
-  view.evaluateJavascript("(()=>{let get=k=>JSON.parse(localStorage.getItem(k)||'null');return [get('arcadeVisibleV1')?.token||'',(get('arcadeStumm')||[]).map(x=>x.id),get('arcadePostErledigt')||[]]})()",v->{
+  view.evaluateJavascript("(()=>{let get=k=>JSON.parse(localStorage.getItem(k)||'null');return [get('arcadeVisibleV1')?.token||'',(get('arcadeStumm')||[]).map(x=>x.id),[...(get('arcadePostErledigt')||[]),...(JSON.parse(sessionStorage.getItem('abanKurzchat1')||'null')?.gelesen||[])]]})()",v->{
    if(isDestroyed()||v==null||!v.startsWith("["))return;
    try{
     org.json.JSONArray a=new org.json.JSONArray(v);
@@ -70,11 +86,13 @@ public final class Spiele extends Activity {
   String id=action.substring(5),code=i.getStringExtra("schluessel");
   SharedPreferences p=Hinweise.daten(this);
   String key=p.getString("tipp/"+id,"");
-  if(code==null||!(key.equals(code+"+")||key.equals(code+"-")))return null;
+  if(code==null||key.length()!=code.length()+1||!key.startsWith(code))return null;
   p.edit().remove("tipp/"+id).apply();
   frist=p.getLong("bis/"+id,0);
   anfrage=key.endsWith("+")&&frist>System.currentTimeMillis()?id:null;
-  return ORIGIN+"/spiele-duell#anfragen";
+  chat=key.endsWith("c");
+  String query="?tipp="+System.currentTimeMillis();
+  return ORIGIN+(chat?"/spiele"+query+"&app=1":"/spiele-duell"+query+(key.endsWith("f")?"#freunde":"#anfragen"));
  }
  WebView view; ZipFile apk; PermissionRequest mic; boolean hintergrund;
  static boolean intern(Uri u){return "https".equals(u.getScheme())&&"abannews.com".equals(u.getAuthority());}
@@ -114,6 +132,10 @@ public final class Spiele extends Activity {
    return i.consumeSystemWindowInsets();
   });
   setContentView(view);
+  balken=new android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+  balken.setIndeterminate(true);balken.setVisibility(View.GONE);
+  balken.setContentDescription("Spieldaten werden geladen");
+  addContentView(balken,new android.widget.FrameLayout.LayoutParams(-1,(int)(getResources().getDisplayMetrics().density*6),Gravity.TOP));
   WebSettings s=view.getSettings();
   s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);
   s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setMediaPlaybackRequiresUserGesture(false);
@@ -143,6 +165,24 @@ public final class Spiele extends Activity {
    }
    public void onPageFinished(WebView w,String url){
     label();sync(false);
+    if(url.startsWith(ORIGIN+"/spiele-duell")&&!an()){
+     w.evaluateJavascript("localStorage.arcadeVisibleV1=JSON.stringify({name:'Test',token:Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')})",v->sync(true));
+     new Thread(()->{
+      for(int i=0;i<10;i++)try{
+       Thread.sleep(6000);
+       try(InputStream in=pakete.lesen("audio/arcade/papiermond.mp3")){
+        if(in!=null&&in.read()!=-1){
+         try(InputStream cache=pakete.lesen("audio/arcade/papiermond.mp3")){
+          if(cache.read()!=-1){android.util.Log.i("PostTest","PaketOK");break;}
+         }
+        }
+       }
+      }catch(Exception e){android.util.Log.i("PostTest",e.getClass().getSimpleName());}
+     }).start();
+    }
+    if(chat&&url.startsWith(ORIGIN+"/spiele?")){
+     w.evaluateJavascript("window.ArcadeChat?.zeige()",null);chat=false;
+    }
     if(anfrage!=null&&url.startsWith(ORIGIN+"/spiele-duell")){
      w.evaluateJavascript("window.appAnfrage?.('"+anfrage+"',"+frist+")",null);anfrage=null;
     }
@@ -209,10 +249,6 @@ public final class Spiele extends Activity {
  }
  protected void onStop(){
   hintergrund=true;
-  if(Spiele.this.getIntent().getAction()!=null){
-   Hinweise.daten(this).edit().putString("token", java.util.UUID.randomUUID().toString().replace("-","")+java.util.UUID.randomUUID().toString().replace("-","")).apply();
-   startForegroundService(new Intent(this,Hinweise.class));
-  }
   if(view!=null)view.evaluateJavascript("window.dispatchEvent(new Event('abanPause'))",null);
   super.onStop();
  }
