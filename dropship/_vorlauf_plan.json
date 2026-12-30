@@ -6552,14 +6552,23 @@
   "youtube-20270106T1505": {
    "basis_utc": "2027-01-06T15:05:00Z",
    "format": "youtube",
+   "grund": "",
+   "handle": "enges-minikleid-in-lackoptik-448832",
+   "handles": [
+    "enges-minikleid-in-lackoptik",
+    "enges-minikleid-in-lackoptik-448832",
+    "pid:16800009978247"
+   ],
    "letzter_versuch": "2026-12-30T15:27:14Z",
-   "mc_ids": [],
+   "mc_ids": [
+    494337846
+   ],
    "reserviert_um": "2026-12-30T15:27:14Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-06T15:05:00Z",
    "versuche": 1
   }
  },
- "stand": "2026-12-30T15:27:14Z",
+ "stand": "2026-12-30T15:27:33Z",
  "version": 1
 }

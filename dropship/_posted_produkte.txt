@@ -1897,3 +1897,6 @@ pid:16800009814407
 slug:halsknoten-kleid-mit-offenem-rucken-slim-fit
 pid:16859221852551
 slug:leder-notizbuch-mit-gummiverschluss-und-stifth
+name:engesminikleidinlackoptik
+pid:16800009978247
+slug:enges-minikleid-in-lackoptik
