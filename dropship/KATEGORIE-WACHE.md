@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-30T14:07Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-30T15:29Z
 
 Aktive gescannt: 14 · ohne Kategorie: 14 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
 
@@ -12,6 +12,6 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- dunne-armbanduhr-mit-pu-armband-610400 · Uhren → Apparel & Accessories > Jewelry > Watches
-- lederschmuckdose-mit-gesteppter-kante-610500 · Aufbewahrung & Organizer → Apparel & Accessories > Jewelry
+- herrenarmbanduhr-mit-drachenmotiv-und-datumsan-023232 · Uhren → Apparel & Accessories > Jewelry > Watches
+- hartes-etui-mit-tragegriff-und-polsterung-633800 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
 
