@@ -11,7 +11,7 @@ TUT je Artikel: Motiv säubern → Druckdatei im genauen Seitenverhältnis der D
   python3 automation/pod_fertigware.py --preise [--scharf]      Preise ohne Verlust, Masse in cm, Einkaufspreis
   SCHARF=1 python3 automation/pod_fertigware.py                 täglich im Aufseher (auch neue Artikel)
   python3 automation/pod_fertigware.py --pruefen                Motive mit Schleier unter den aktiven Artikeln (0 = gut)"""
-import concurrent.futures as cf, io, json, os, re, subprocess, sys, time
+import concurrent.futures as cf, json, os, re, subprocess, sys, threading, time
 import numpy as np
 from PIL import Image, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(H); sys.path[:0] = [H, os.path.join(REPO, 'dropship/selbst-gestalten-2312')]
@@ -94,12 +94,20 @@ def hochladen(dateien):
             if x and x.get('image'): aus[ids[x['id']]] = x['image']['url']
         if len(aus) == len(ids): break
     return aus
+TAKT = threading.Lock(); ZULETZT = [0.]
 def pf(p, d=None):
+    """Printful fragen. Bildaufträge: höchstens 10 je Minute, abgewiesene zählen mit. Darum einer nach dem andern im Takt, und nach einer Abweisung warten ALLE (gemessen 30.12.: neun Anklopfer hielten die Sperre selbst am Leben, 2 statt 9 je Minute)."""
     from pf import pf as f
-    for n in range(14):
-        r = f(p, d)
-        if not (isinstance(r, dict) and r.get('ERR') in (429, 500, 502, 503)): return r
-        time.sleep(int((re.search(r'after (\d+) sec', r.get('t', '')) or [0, 15])[1]) + 2 + n)
+    warte = lambda r, n: int((re.search(r'after (\d+) sec', r.get('t', '')) or [0, 15])[1]) + 2 + n
+    zuviel = lambda r: isinstance(r, dict) and r.get('ERR') in (429, 500, 502, 503)
+    for n in range(8):
+        if d is None: r = f(p)
+        else:
+            with TAKT:
+                time.sleep(max(0, ZULETZT[0] + 6.4 - time.time())); r = f(p, d); ZULETZT[0] = time.time()
+                if zuviel(r): time.sleep(warte(r, n))
+        if not zuviel(r): return r
+        if d is None: time.sleep(warte(r, n))
     return r
 def bilder(art, url):
     """Echte Produktbilder → [(Adresse, Alternativtext-Zusatz)] in der gewünschten Reihenfolge."""
