@@ -2,7 +2,8 @@
 (() => {
   "use strict";
   if (parent !== window || window.ArcadeChat) return;
-  const hub = !!document.getElementById("treff");
+  const lobby = document.getElementById("roomChat");
+  const hub = !!lobby || !!document.getElementById("treff");
   const root = document.createElement("div");
   root.id = "arcadeChat";
   const dom = root.attachShadow({mode:"open"});
@@ -78,7 +79,10 @@
     b.onclick = fn;
     return b;
   };
-  if (hub) document.getElementById("ich").before(root);
+  if (lobby) {
+    document.getElementById("profile").before(root);
+    $("#auf span").textContent="Chat";
+  } else if (hub) document.getElementById("ich").before(root);
   else { root.className = "spielchat"; document.body.append(root); }
   // Eingaben im Dialog dürfen nicht als Bewegungen im Spiel ankommen.
   for (const event of ["keydown","keyup","keypress","pointerdown","pointerup","touchstart","touchend","mousedown","mouseup","click","wheel"])
@@ -116,6 +120,8 @@
     const n = Object.values(daten.liste).filter(d=>d.neu).length;
     const offen = online()?.post?.().filter(b => b.art === "einladung").length || 0;
     $("#anz").textContent = (n + offen) || "";
+    const badge = document.getElementById("chatAnzahl");
+    if (badge) badge.textContent = $("#anz").textContent;
     if (wer) try {sessionStorage.setItem(key,JSON.stringify(daten,(k,v)=>k==="busy"?undefined:v));} catch {}
   }
   function kontakt(p) {
@@ -300,7 +306,7 @@
       };
     } else {
       const anmelden=taste("Zum Schreiben online gehen",async()=>{
-        if(!online().platzAnmelden){fenster.close();document.getElementById("ich")?.click();return}
+        if(!online().platzAnmelden){fenster.close();profil();return}
         anmelden.disabled=true;
         const ok=await online().platzAnmelden();
         if(ok)laden();
@@ -319,13 +325,23 @@
     name.append(el("small","Öffentlicher Verlauf · 7 Tage"));
     b.append(el("b","#","raute"),name,el("strong","›"));feld.append(b);
   }
+  function profil() {
+    document.getElementById(lobby ? "friends" : "ich")?.click();
+  }
   function liste() {
     aktiv = "";
     kopf("Postfach","Chat, Spielanfragen und Nachrichten");
     platzKnopf();
     if (!wer) {
       feld.append(el("p","Geh online, um anderen eine Chat-Anfrage zu schicken. Dein Spitzname und deine Figur werden dann sichtbar.","mitte"));
-      fuss.append(taste("Zum Profil",()=>{fenster.close();document.getElementById("ich").click();},"gelb"));
+      if (lobby) {
+        const an=taste("Online gehen",async()=>{
+          an.disabled=true;
+          if (await online().platzAnmelden()) zeige();
+          else {an.disabled=false;$("#info").textContent="Anmeldung fehlgeschlagen."}
+        },"gelb");
+        fuss.append(an);
+      } else fuss.append(taste("Zum Profil",()=>{fenster.close();profil();},"gelb"));
       return;
     }
     anfragen();
@@ -424,6 +440,8 @@
     if (p) feld.scrollTop=feld.scrollHeight;
   }
   $("#auf").onclick=()=>zeige();
+  const zugang = lobby || document.getElementById("appChat");
+  if (zugang) zugang.onclick=()=>zeige();
   $("#zur").onclick=liste;
   $("#zu").onclick=()=>fenster.close();
   fenster.onclose=()=>{aktiv="";};

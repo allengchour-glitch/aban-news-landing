@@ -174,6 +174,16 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 #stimme.klein{padding:0;border:none}
 #stimme.klein.an #fold{background:#9cf06e;color:#142306}
 @media(max-width:390px){#stimme button{padding:0 6px;font-size:12px}#tools button{font-size:13px}#stimme .row{flex-wrap:wrap}}
+#roomChat{color:#80f6e0;background:#153a42;gap:6px;min-height:44px}
+#chatAnzahl:not(:empty){background:#ffdb65;color:#161932;border-radius:16px;padding:2px 6px}
+#room .duoFaces{flex-wrap:wrap}
+@media(max-width:520px){
+  #friends span{display:none}
+  #friends{width:38px;border-radius:50%}
+  header{gap:6px}
+}
+@media(max-width:380px){header .logo svg{display:none}header .logo{font-size:18px}}
+@media(max-width:340px){header .logo span{display:none}}
 </style>
 <script defer src="/js/spielmenue.js?v=2d28e353fc88"></script>
 </head>
@@ -218,11 +228,11 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 </section>
 <section id="room" hidden aria-label="Gemeinsamer Spielraum">
 <div class="row"><button id="invite" title="Code kopieren"></button><button id="endRoom">Raum verlassen</button></div>
-<div class="row duoFaces"><span id="myAvatar"></span><span id="otherAvatar"></span><button id="editWaiting">Figur ändern</button></div>
+<div class="row duoFaces"><span id="myAvatar"></span><span id="otherAvatar"></span><button id="editWaiting">Figur ändern</button><button id="roomChat" aria-haspopup="dialog">Chat<b id="chatAnzahl"></b></button></div>
 <p id="status" role="status"></p>
 <button id="pick" class="primary" hidden>Spiel auswählen</button>
 <div id="log" role="log"></div>
-<form id="chat" class="row" hidden><input id="message" aria-label="Nachricht" maxlength="160" placeholder="Nachricht …" required autocomplete="off"><button>Senden</button></form>
+<form id="chat" class="row" hidden><input id="message" aria-label="Nachricht" maxlength="160" placeholder="Nur im Raum …" required autocomplete="off"><button>Senden</button></form>
 </section>
 <section class="hero" aria-label="Empfehlungen">
 <img id="scene" src="/assets/spiele/kueste.webp" alt="" fetchpriority="high">
@@ -244,6 +254,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 <button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
 <script src="/js/arcade-presence.js?v=5f3e0857e579"></script>
+<script defer src="/js/arcade-chat.js?v=1fa7cb75e437"></script>
 <script src="/js/arcade.js?v=3c36dd127e80"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
@@ -644,6 +655,14 @@ function editor(){
 $('editLobby').onclick=$('editWaiting').onclick=editor;
 paintAvatar();
 
+// Auch im privaten Coderaum erst nach ausdrücklichem Tippen öffentlich anmelden.
+online.platzAnmelden=async()=>{
+ try{
+  if(!await online.anmelden(nickname()||'Gast',avatar()))return false;
+  paintAvatar();showPeople();
+  return true;
+ }catch{return false}
+};
 function feedback(text){$('feedback').textContent=text}
 function listOpen(show){
  $('contacts').hidden=!show;
