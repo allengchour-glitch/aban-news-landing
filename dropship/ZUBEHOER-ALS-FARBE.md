@@ -17,6 +17,10 @@
 - `15449424953729` [Farbe] `Nur Ersatzfilter, 10 Stück`
 - `15449424953729` [Farbe] `Nur Ersatzfilter, 1 Stück`
 - `15449425445249` [Ausführung] `Ersatzfilter`
+- `15450831487361` [Ausführung] `Nur Ersatzfilter`
+- `15450831487361` [Ausführung] `5 Ersatzfilter`
+- `15450831487361` [Ausführung] `2 Ersatzfilter`
+- `15450831487361` [Ausführung] `10 Ersatzfilter`
 - `15450849345921` [Ausführung] `Nur Ersatzfilter (3 Lagen) – ohne Brunnen`
 - `15450850460033` [Ausführung] `Nur Kabel, 1 m, mit Datenübertragung`
 - `15454472667521` [Farbe] `ACF Ersatzfilterelement`
