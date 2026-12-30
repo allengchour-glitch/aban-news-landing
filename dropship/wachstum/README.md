@@ -19,7 +19,8 @@ nach vier Wochen an den echten Zahlen nachgestellt; jede Änderung einer Schwell
 - Google-Zahlen aus der Search Console (OpenSEO-Projekt LuxeStyle). Für abannews.com gibt es dort kein Projekt. Die Property
   `sc-domain:abannews.com` ist im selben OpenSEO-Konto sichtbar (28.12., `list_search_console_sites`); es fehlt nur ein eigenes, kostenloses
   Projekt, anlegen erst mit dem Ja des Besitzers. Das LuxeStyle-Projekt nie umstellen, andere Sitzungen messen damit. HYPD hat keine
-  Search-Console-Seite ausgewählt. Bis dahin steht «nicht gemessen» in der Bilanz und es wird nichts vermehrt.
+  Search-Console-Seite ausgewählt. Bis dahin steht «nicht gemessen» in der Bilanz und es wird nichts vermehrt. Alle Wege, geprüft am 30.12.:
+  `fabrik-abannews.md`.
 - Werbekosten führt die Shop-Sitzung: `git show origin/claude/luxestyle-status-tztnn1:dropship/_ads_tagesstand.tsv` (Zeilen mit # überspringen).
   Gegenprobe im Shop: Besuche mit `utm_medium` paid oder cpc gegen `product_sync` (Gratis-Einträge) und chatgpt.com.
 - Jede Zahl mit Messzeit. Kleine Zahlen sind Tendenz, kein Beweis.
@@ -43,7 +44,9 @@ Geplante Aufgaben (wecken die Sitzung, die sie angelegt hat; Kennungen in `aufga
   Regeln der Shop-Sitzung gelten (`SHARED-MEMORY.md`, `dropship/UEBERGABE-2712.md`): Kategorie-Texte nicht überschreiben,
   Artikel mit Tag `-nicht-live` nie aktivieren, Silber- und Goldregeln.
 - **2 Seitenfabrik abannews:** reiht nur Themen in die Liste des Vorlagen-Laufs ein (`vorlagen-artikel.yml`, höchstens 2 Artikel
-  pro Woche, Stopp `data/vorlagen-PAUSE`). Keine Stripe-Preise, keine neuen Produkte.
+  pro Woche, Stopp `data/vorlagen-PAUSE`). Keine Stripe-Preise, keine neuen Produkte. Seit 30.12.: vor dem Einreihen die Suchanfragen messen (HYPD,
+  Schweiz, Deutsch; unter 50 im Monat nicht einreihen, Startwert von Claude) und neue Themen vor das erste offene setzen, sonst kommen sie
+  erst nach Monaten dran. Protokoll: `fabrik-abannews.md`.
 - **3 ChatGPT-Sichtbarkeit:** Namen, Texte, Auswahl und Kategorie berichtigen wie am 26./27.12. (Sicherung, Rücklesen). Nichts Neues
   versprechen, was Datenblatt oder Foto nicht tragen.
 - **4 Video-Test:** misst Besuche und Warenkörbe mit `utm_source` youtube, tiktok, instagram, facebook, pinterest und die Kurzlinks;
@@ -76,6 +79,7 @@ Urteil dahinter steht. Mehrere Änderungen am selben Tag lassen sich nicht trenn
 | 27.12.2026, 23:05 UTC | 149 falsche Import-Preise in 43 Artikeln gesenkt (`dropship/preise-2712`) | Bestellungen dieser Artikel | offen, frühestens 26.01. |
 | 28.12.2026, 08:22 UTC | Google-Werbung «Bessere Produkte 1712» pausiert, Ja des Besitzers (`bilanz/2026-12-28.md`) | Käufe je Woche insgesamt und Werbekosten je Woche (erwartet: gleich viele Käufe, weniger Kosten) | offen, frühestens 26.01. |
 | 29.12.2026, 06:39 UTC | Drei Fabrikseiten: `damen-clutches`, `sternenhimmel-projektoren`, `katzen-haengematten` (`fabrik-luxestyle.tsv`) | Google-Klicks und Warenkörbe je Seite (Schweiz, Liechtenstein) | offen, frühestens 26.01.; Schliessen frühestens 27.02. |
+| 30.12.2026 | abannews: Übersicht der Mustertexte und Zinseszins-Rechner wieder erreichbar, eine alte Weiterleitung verdeckte beide (`fabrik-abannews.md`) | Google-Klicks auf `/vorlagen`, `/zinseszins-rechner` und die sieben Vorlagen | offen, messbar erst mit Search-Console-Zugang, frühestens 27.01. |
 
 ## Maschine 1: so entsteht eine Seite (erster Lauf 29.12.2026)
 Vorlagen mit Regel und Texten: `fabrik/2026-12-29.json`, alte Texte der berührten Seiten: `fabrik/2026-12-29-texte-vorher.json.gz`.

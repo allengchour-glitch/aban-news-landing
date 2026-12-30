@@ -18,6 +18,31 @@ SPERRE = [
     (re.compile(r"(?:CHF|Fr\.)\s?\d", re.I), "konkreter Preis"),
     (re.compile(r"ß"), "ß statt ss"),
 ]
+# Reihenfolge und Überschriften der Arten auf der Übersicht (vorlagen.html). Eine neue Art hier eintragen.
+ARTEN = (
+    ("offerte", "Offerten"),
+    ("nachfassen", "Nachfass-Mails"),
+    ("preis-einwand", "Antworten auf Preis-Einwände"),
+    ("schlechte-bewertung", "Antworten auf schlechte Bewertungen"),
+    ("gute-bewertung", "Dank für gute Bewertungen"),
+    ("terminabsage", "Termine absagen oder verschieben"),
+)
+
+
+def verdeckt(regeln, seiten):
+    """Regeln aus _redirects, die eine unserer Seiten unerreichbar machen (als «von -> nach»).
+    Cloudflare Pages kürzt /x.html auf /x und wendet _redirects auch dann an, wenn es die Datei gibt.
+    Gemessen 30.12.2026: «/vorlagen -> /vorlagen-set.html» verdeckte die Übersicht seit ihrem Start am 03.12."""
+    treffer = []
+    for zeile in regeln.splitlines():
+        teile = zeile.split()
+        # Andere Codes wendet Cloudflare nicht an («/* /404.html 404»: die Seiten antworten trotzdem mit 200).
+        if len(teile) < 2 or (len(teile) > 2 and teile[2] not in ("200", "301", "302", "303", "307", "308")):
+            continue
+        muster = re.sub(r"\\\*", ".*", re.sub(r":[A-Za-z]\w*", "[^/]+", re.escape(teile[0])))
+        if any(re.fullmatch(muster, adresse) for s in seiten for adresse in ("/" + s, "/" + s.removesuffix(".html"))):
+            treffer.append(f"{teile[0]} -> {teile[1]}")
+    return treffer
 
 
 def naechstes_thema(themen, vorhanden):
@@ -164,16 +189,24 @@ def seite(t, d, heute):
 
 
 def uebersicht(themen, vorhanden):
+    """Übersicht der vorhandenen Seiten, nach Art gruppiert. Sie nennt nur Arten, von denen es schon eine Seite gibt."""
     e = html.escape
-    eintraege = "".join(f'<li><a href="/vorlage-{e(t["slug"])}.html">{e(t["titel"])}</a></li>' for t in themen if f"vorlage-{t['slug']}.html" in vorhanden)
+    da = [t for t in themen if f"vorlage-{t['slug']}.html" in vorhanden]
+    gruppen = [(name, [t for t in da if t.get("art") == art]) for art, name in ARTEN]
+    gruppen.append(("Weitere Mustertexte", [t for t in da if t.get("art") not in dict(ARTEN)]))
+    gruppen = [(name, ts) for name, ts in gruppen if ts]
+    namen = [name for name, _ in gruppen]
+    arten = " und ".join([", ".join(namen[:-1]), namen[-1]] if len(namen) > 1 else namen)
+    listen = "\n    ".join(f"<h2>{e(name)}</h2>\n    <ul>" + "".join(
+        f'<li><a href="/vorlage-{e(t["slug"])}.html">{e(t["titel"])}</a></li>' for t in ts) + "</ul>" for name, ts in gruppen)
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
 <head>
   <meta charset="UTF-8">
   <meta name="aban-nav" content="off">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Vorlagen für Kleinfirmen: Offerten, Mails, Bewertungen | abannews</title>
-  <meta name="description" content="Kostenlose Mustertexte für Schweizer Kleinfirmen: Offerten, Nachfass-Mails, Antworten auf Bewertungen und Preis-Einwände.">
+  <title>Offerte-Vorlagen und Mustertexte für Kleinfirmen | abannews</title>
+  <meta name="description" content="Kostenlose Offerte-Vorlagen und Mustertexte für Schweizer Kleinfirmen: nach Branche, mit Checkliste und typischen Fehlern, zum Kopieren und Anpassen.">
   <meta name="theme-color" content="#07080d">
   <link rel="canonical" href="https://abannews.com/vorlagen.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -182,9 +215,14 @@ def uebersicht(themen, vorhanden):
 <body class="kh" data-seite="vorlagen">
   <header class="kh-top"><div class="kh-wrap"><a class="kh-logo" href="/ki-helfer.html"><b>K</b>KI-Helfer</a><nav class="kh-nav" aria-label="Seitennavigation"><a class="kh-btn klein" href="/ki-helfer.html?utm_source=vorlagen">Gratis testen</a></nav></div></header>
   <main class="kh-wrap kh-prose kh-seite">
-    <h1 class="kh-titel">Mustertexte für Kleinfirmen</h1>
-    <p class="kh-lead">Offerten, Nachfass-Mails, Antworten auf Bewertungen und Preis-Einwände: kostenlos zum Kopieren und Anpassen.</p>
-    <ul>{eintraege}</ul>
+    <h1 class="kh-titel">Offerte-Vorlagen und Mustertexte für Kleinfirmen</h1>
+    <p class="kh-lead">Kostenlos zum Kopieren und Anpassen, geschrieben für Schweizer Betriebe. Zurzeit hier: {e(arten)}.</p>
+    {listen}
+    <div class="kh-karte kh-abstand">
+      <h3>Lieber viele Vorlagen auf einmal?</h3>
+      <p>Das Klartext-Vorlagen-Set ist kostenpflichtig und enthält 26 Vorlagen für Kunden, Akquise, Termine und Rechnungen als PDF, auf Deutsch und Englisch.</p>
+      <p class="kh-abstand-klein"><a class="kh-btn sek" href="/vorlagen-set.html">Vorlagen-Set ansehen</a></p>
+    </div>
   </main>
   <footer class="kh-fuss"><div class="kh-wrap"><span>Vorlagen für Kleinfirmen · abannews.com</span><span><a href="/ki-helfer.html">KI-Helfer</a> · <a href="/impressum.html">Impressum</a></span></div></footer>
 </body>

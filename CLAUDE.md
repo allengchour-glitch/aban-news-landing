@@ -111,6 +111,11 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-30 früh (geplante Aufgabe «Seitenfabrik abannews», erster Lauf; Grundlage: Besitzer 27.12. «ja mach alles»; Zweig `claude/lucid-volta-1nrpqc`; Protokoll `dropship/wachstum/fabrik-abannews.md`):**
+- **Google-Klicks von abannews.com: nicht messbar**, darum nichts vermehrt. Es fehlt ein eigenes, kostenloses OpenSEO-Projekt (nur mit dem Ja des Besitzers).
+- **Behoben:** Zwei Seiten waren von aussen nie erreichbar, weil eine alte Regel in `_redirects` auf eine andere Seite führte: die Übersicht der Mustertexte (`/vorlagen`) und der Zinseszins-Rechner (rund 14 800 Suchanfragen im Monat in der Schweiz).
+- **GEMESSEN:** Die Branchen-Themen der Vorlagen sucht fast niemand (je höchstens 10-mal im Monat), «Offerte Vorlage» 480-mal. Vorschlag beim Besitzer: zuerst fünf gesuchte Vorlagen.
+- **Lehre:** Nie eine Regel in `_redirects` für eine Adresse, zu der es eine Seite gibt: Cloudflare nimmt die Regel, die Seite sieht niemand. Nach jeder neuen Seite die Adresse von aussen abrufen und auf die Endadresse achten, HTTP 200 allein genügt nicht.
 **📌 2026-12-29 früh (geplante Aufgabe «Seitenfabrik LuxeStyle», erster Lauf; Grundlage: Besitzer 27.12. «wen seite gut läuft mehr seite erstellen», «ja mach alles»; Zweig `claude/lucid-volta-1nrpqc`):**
 - **LIVE (GEMESSEN: zurückgelesen, am Desktop und Handy angesehen, von aussen HTTP 200):** drei neue Kategorien nach Vorbild gut laufender Seiten: `damen-clutches` (17 Artikel), `sternenhimmel-projektoren` (33), `katzen-haengematten` (9), mit Kaufberatung, Französisch und Verweisen aus vier Nachbar-Kategorien. Nicht im Menü. Protokoll `dropship/wachstum/fabrik-luxestyle.tsv`, Rezept und nächste Vorschläge `dropship/wachstum/README.md`.
 - **Fund:** Acht Sternenprojektoren arbeiten laut Foto mit Laser, im Text stand nichts: Sicherheitshinweis ergänzt, nicht mehr beworben, nicht auf der neuen Seite.

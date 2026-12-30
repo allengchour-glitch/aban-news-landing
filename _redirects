@@ -69,7 +69,8 @@
 /en/etf           /en/etf-fuer-einsteiger.html   301
 /en/sparplan      /en/sparplan-statt-trading.html 301
 /sparplan-rechner  /sparplan-statt-trading.html  301
-/zinseszins-rechner /sparplan-statt-trading.html 301
+# KEINE Regel für /zinseszins-rechner: Sie verdeckte den eigenen Rechner (zinseszins-rechner.html) seit dem
+# 20.06.2026 für Besucher und Google (gemessen 2026-12-30). Eine Regel gilt bei Cloudflare auch, wenn es die Seite gibt.
 /zinseszins       /sparplan-statt-trading.html   301
 /inflation        /inflation-einfach-erklaert.html 301
 /kaufkraft        /inflation-einfach-erklaert.html 301
@@ -165,7 +166,8 @@
 /gefunden-werden  /ki-sichtbarkeit-buch.html  301
 
 # Vorlagen-Set
-/vorlagen         /vorlagen-set.html  301
+# KEINE Regel für /vorlagen: Dort liegt die Übersicht der kostenlosen Mustertexte (vorlagen.html), die frühere Regel
+# auf das Set machte sie unerreichbar (gemessen 2026-12-30). Prüfung: automation/vorlagen_artikel_test.py
 /templates        /vorlagen-set.html  301
 
 # Automatisierungs-Tools
