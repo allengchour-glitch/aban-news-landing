@@ -1,6 +1,6 @@
-# EK-Lücke CJ — scharf 2026-12-29 04:36 UTC
+# EK-Lücke CJ — scharf 2026-12-30 08:48 UTC
 
-Kandidaten: 2 ganz ohne EK, 0 teils · nach Nachtrag mit EK: 0 · CJ ausgelistet (1602002) → DRAFT: **0** · kein Urteil: 2
+Kandidaten: 2 ganz ohne EK, 1 teils · nach Nachtrag mit EK: 0 · CJ ausgelistet (1602002) → DRAFT: **0** · kein Urteil: 2
 
 | ausgelistet | CJ-Referenz |
 |---|---|
