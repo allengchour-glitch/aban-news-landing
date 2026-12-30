@@ -746,6 +746,16 @@
       tabZeigen();
       dialog.close();
       o.frame.focus();
+      if(gruppenraum&&minis.has(game)&&host){
+        const mini=o.frame.contentWindow.MiniMix;
+        if(mini){
+          const fertig=mini.finish;
+          mini.finish=sieg=>{
+            if(active===o)dispatchEvent(new CustomEvent("partyresultat",{detail:{key:o.key,sieg}}));
+            return fertig.call(mini,sieg);
+          };
+        }
+      }
       o.session.update("connected");
       if (zentrale) dispatchEvent(new CustomEvent("koopstand"));
     }

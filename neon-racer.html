@@ -68,7 +68,9 @@ canvas{display:block}
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
 <script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script defer src="/js/spielmenue.js?v=4dcd2de8bc86"></script>
+<script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
 <body>
 <div id="wrap"></div>
@@ -90,14 +92,14 @@ canvas{display:block}
 <button type="button" id="chargeBtn" class="hide" disabled>Boost 0/3 · F</button>
 <div id="gateNotice" class="hide" role="status" aria-live="polite"></div>
 <div id="start" class="overlay edition" data-game="neon-racer" style="--scene:url('/assets/arcade/neon-racer.svg')">
-  <div class="tag">18 Resonanzen · 3 Sektoren · Dein perfekter Lauf</div>
+  <div class="tag">Neon Racer · 3 Sektoren</div>
   <h1>Prisma Rallye</h1>
-  <p>Pass deine Farbe ans Tor an. <b>8 Treffer</b> fürs Ziel, 16 für Gold. Weiche dreimal knapp ohne Kollision aus und hol dir Turbo und Schild zurück.</p>
+  <p>Ziehe zum Lenken. Wechsle vor dem Tor zur passenden Farbe. <b>8 Treffer</b> bringen dich ins Ziel.</p>
   <div id="raceModes" aria-label="Rennmodus"><button type="button" data-race="race" aria-pressed="true">Resonanz-Rallye</button><button type="button" data-race="endless" aria-pressed="false">Endlos üben</button></div>
   <div id="raceRecord"></div>
-  <p style="font-size:1rem;color:#9aa4cf">Lenken: ← → / A D / Maus / Finger · Bremse: ↓ / LEER<br>Pol wechseln: E oder Knopf · Energie-Boost: F oder Knopf</p>
-  <p><a href="/prisma-rallye.html" target="_top" style="color:#5ef2ff;font-weight:700">Neu: Die Kampagne mit 36 Läufen, sechs Endgegnern und bis zu vier Spielern</a></p>
   <button class="btn" id="startBtn">Solo starten ▶</button>
+  <p><a href="/prisma-rallye.html" target="_top" style="color:#85f3ff;font-weight:750">Kampagne · 36 Rennen für bis zu vier</a></p>
+  <details><summary>Steuerung &amp; Turbo</summary><p>Mit dem Finger ziehen oder mit A und D lenken. Leertaste bremst. Mit E die Farbe wechseln, mit F den Boost auslösen. Auf dem Handy die Knöpfe antippen. Weiche dreimal knapp aus, um Turbo und Schild aufzuladen.</p></details>
   <div id="best2" class="small"></div>
   <div class="small">Kein Download · <a href="/spiele.html">mehr Spiele</a></div>
   <div class="small" style="font-size:.78rem;opacity:.75;margin-top:8px">Musik: „Voltaic" — Kevin MacLeod (incompetech.com) · CC BY 4.0</div>
@@ -656,6 +658,7 @@ window.duellStart=function(){
 function gameOver(){if(!running)return;
   // Distanz vor Resonanzen, bei Gleichstand entscheidet die Zeit.
   window.duellStand?.({zahl:Math.floor(dist),wert:Math.floor(dist)*2000000+race.matched*100000+Math.max(0,99999-Math.round(race.time*100)),ende:true});var rr=PrismaRace.result(race,shield,coinScore,dist);setPaused(false);document.getElementById("pauseBtn").classList.add("hide");running=false;shake=1.4;var m=Math.floor(dist),b=bestM(),rec=m>b;if(rec)setBestM(m);
+  globalThis.Sternpass?.punkt(race.matched);
   raceProfile=PrismaRace.record(raceProfile,rr);try{localStorage.setItem("prisma_racer_v1",JSON.stringify(raceProfile));}catch(e){}
   document.getElementById("raceResultTag").textContent=rr&&rr.won?"Ziel erreicht · "+rr.medal:rr&&rr.mode==="race"&&m>=PrismaRace.length?"Qualifikation: mindestens 8 Resonanzen":"Nächster Versuch, neue Linie";
   document.getElementById("finalT").textContent=rr&&rr.won?"PRISMA · "+rr.medal:m+" m";

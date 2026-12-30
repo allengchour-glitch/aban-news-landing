@@ -70,7 +70,8 @@ gruppenliste(document.getElementById("versteckGruppen"));
 @media(max-width:420px){#online{padding:12px}#online h2{font-size:19px}#online #posten{font-size:14px;padding:8px 10px}#leute.spielerreihe button{gap:7px}#leute.spielerreihe .gesicht{width:38px;height:38px}}
 </style>
 <script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
-<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
+<script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<link rel="stylesheet" href="/js/versteck/party.css?v=ec1da0a87f1e">
 </head>
 <body data-menue="eigen">
 <div class="wrap">
@@ -104,6 +105,7 @@ gruppenliste(document.getElementById("versteckGruppen"));
 
   <div id="contBar" hidden><a id="contLink" class="knopf" href="/spiele.html"><span>Weiter mit <b id="contName"></b></span></a></div>
 
+  <nav id="partywege" aria-label="Mit Freunden"><a href="/versteck#party"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21l4-13 9 9z M14 10l3-3m-6 0 1-5m5 11 5-2M5 15l4 4M20 3v2m-1-1h2"/></svg>Party starten</a><a href="/versteck#stadt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21h20M3 20V8l6 2V4l7-2v10l5-2v10M6 13v2m6-8v1m0 3v1m0 3v1m6-2v2"/></svg>3D-Stadt</a></nav>
   <div id="sternenweg"></div>
   <div class="finder" role="search">
     <svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>

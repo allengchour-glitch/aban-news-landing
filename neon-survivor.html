@@ -127,7 +127,7 @@ a.btn{text-decoration:none}
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
 <script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script defer src="/js/spielmenue.js?v=4dcd2de8bc86"></script>
 <style>
 #start .btn:is(#startBtn,[data-zweit]){width:min(320px,88vw);min-height:48px}
 #start #startBtn{background:linear-gradient(115deg,#caffff,#41ecd9);color:#031c24}
@@ -138,6 +138,8 @@ a.btn{text-decoration:none}
 #charge{position:absolute;left:0;right:0;top:100%;font-size:12px!important;letter-spacing:1px}
 #charge.hot{color:#231400!important;background:#ffca63;box-shadow:0 0 20px #ff742980}
 </style>
+<script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
 <body>
 <div id="wrap"></div>
@@ -874,7 +876,7 @@ function killEnemy(en){en.active=false;en.m.visible=false;skinDetach(en);burst(e
   if(rnd()<dc)spawnLoot(en.m.position.x,en.m.position.z,en.finalBoss?3:(en.boss?2:0));
   var nsc=en.finalBoss?15:(en.boss?4:(en.raider?2:(rnd()<0.30?1:0)));
   for(var _sc=0;_sc<nsc;_sc++)dropScrap(en.m.position.x+(rnd()-.5)*2.4,en.m.position.z+(rnd()-.5)*2.4);
-  en.m.scale.set(1,1,1);en.m.position.y=-99;S.kills++;
+  en.m.scale.set(1,1,1);en.m.position.y=-99;S.kills++;globalThis.Sternpass?.punkt();
   if(!S.boost && ++S.chain>=5){
     S.boost=4;S.chain=0;
     spawnRing(player.position.x,player.position.z,0xffbb44,.6,9,.55);
@@ -1586,7 +1588,7 @@ function cb_down(){CB.hp=0;var c=CB_COLOSSI[CB.kind],kind=CB.kind,bx=cbBoss.posi
   for(var d=0;d<26;d++)dropOrb(bx+(rnd()-.5)*7,bz+(rnd()-.5)*7);
   for(d=0;d<3;d++)spawnLoot(bx+(rnd()-.5)*5,bz+(rnd()-.5)*5,3);
   for(d=0;d<16;d++)dropScrap(bx+(rnd()-.5)*6,bz+(rnd()-.5)*6);
-  saveCores(loadCores()+5);S.kills++;S.hp=Math.min(S.maxhp,S.hp+30);
+  saveCores(loadCores()+5);S.kills++;globalThis.Sternpass?.punkt();S.hp=Math.min(S.maxhp,S.hp+30);
   announce("🏆 KOLOSS BEZWUNGEN! +Loot +5 ⬢ Kerne");nsConfetti();
   S.waveT=0;S.spawnT=2.0;S.bossT=S.t+45;}
 // Waffen-Schaden aufs Boss-HP (via hitEnemy-Routing des cbProxy)
