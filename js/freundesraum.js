@@ -172,10 +172,15 @@ window.Freundesraum=(()=>{
       if(st!=="connected"){bereit=partner=false;angebot=""}
       malen();
     });
-    const pokalAus=window.duoPokal(s,()=>platz,liste=>{
+    // Die beiden Extras können bei einem Netzwechsel einzeln fehlen.
+    // Der private Raum muss auch dann vollständig verbunden bleiben.
+    const mitPokal=typeof window.duoPokal==="function"&&el("duoPokal");
+    const mitTon=typeof window.duoAudio==="function"&&el("notizStart");
+    if(!mitTon&&el("notizStart"))el("notizStart").hidden=true;
+    const pokalAus=mitPokal&&window.duoPokal(s,()=>platz,liste=>{
       if(platz){platz.pokal=liste;sichern()}
     },name);
-    const tonAus=window.duoAudio(s,()=>{
+    const tonAus=mitTon&&window.duoAudio(s,()=>{
       if(!chat.open)neu++;
       zeichnen();
     });
@@ -198,7 +203,7 @@ window.Freundesraum=(()=>{
     if(platz)aktiv(true);
     malen();zeichnen();
     return {zeile,schreiben,platz:()=>platz,stop(){
-      sichtbarGelesen.disconnect();pokalAus();tonAus();clearInterval(takt);clearTimeout(warten);
+      sichtbarGelesen.disconnect();if(pokalAus)pokalAus();if(tonAus)tonAus();clearInterval(takt);clearTimeout(warten);
       document.removeEventListener("visibilitychange",sichtbar);
       tipptBis=wegBis=0;anzeige();
       weg=true;chat.close();log.replaceChildren();el("duoInput").value="";
