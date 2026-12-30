@@ -102,7 +102,8 @@
   }
   function platzieren(){
     const raum=duell && document.querySelector("#room:not([hidden])");
-    rand.hidden=((auswahl || duell) && !offen() && !raum) || (seite==="/versteck" && !!document.querySelector("dialog[open]"));
+    rand.hidden=((auswahl || duell) && !offen() && !raum) || (seite==="/versteck" && !!document.querySelector("dialog[open]")) ||
+      (seite==="/menschheit" && !!document.querySelector("#questbuch[open],#baukasten[open],#kmBlatt[open]"));
     if(rand.hidden)box.close();
     // Native Dialoge machen außerhalb liegende Bedienelemente inaktiv.
     const ziel=Array.from(document.querySelectorAll("dialog[open]")).at(-1) ||
