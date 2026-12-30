@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **49'840**
-- Optionen mit englischen Werten (Kandidaten): 605
+- Produkte gesehen: **51'632**
+- Optionen mit englischen Werten (Kandidaten): 613
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 997
+- Werte mit unbekanntem Wort (unverändert): 1'007
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 17
 - übersprungen «kollision-nach-uebersetzung»: 2
@@ -54,5 +54,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`elegant` 60, `avocado` 35, `carbon` 32, `high` 32, `one` 30, `lotus` 27, `basic` 25, `french` 24, `watch` 17, `2er` 17, `water` 16, `×` 16, `tea` 15, `four` 15, `star` 15, `speed` 15, `hard` 15, `disk` 15, `obsidian` 14, `moonlight` 14, `ink` 14, `sunflower` 13, `end` 12, `3er` 12, `kaki` 11, `skin` 11, `rock` 11, `perforated` 10, `oxford` 10, `rope` 9, `cloud` 9, `starlight` 9, `touchpanels` 9, `degrees` 8, `you` 8, `two` 8, `stone` 8, `⟨satzbau:adjektiv-vor-nomen⟩` 8, `happy` 7, `twilight` 7, `4er` 7, `optik` 7, `⟨satzbau:praeposition⟩` 7, `fog` 7, `ice` 7, `cherry` 7, `blossom` 7, `wardrobe` 7, `1er` 7, `5er` 7, `support` 7, `halsband` 7, `schwamm` 7, `elevator` 7, `bottom` 6, `hot` 6, `deep` 6, `night` 6, `washed` 6, `universal` 6
+`elegant` 62, `avocado` 35, `carbon` 33, `high` 32, `one` 30, `lotus` 28, `basic` 25, `french` 24, `watch` 17, `2er` 17, `water` 16, `×` 16, `tea` 15, `four` 15, `star` 15, `speed` 15, `hard` 15, `disk` 15, `obsidian` 14, `moonlight` 14, `ink` 14, `sunflower` 13, `end` 12, `3er` 12, `kaki` 11, `skin` 11, `rock` 11, `perforated` 10, `oxford` 10, `rope` 9, `cloud` 9, `starlight` 9, `touchpanels` 9, `degrees` 8, `you` 8, `two` 8, `stone` 8, `⟨satzbau:adjektiv-vor-nomen⟩` 8, `happy` 7, `twilight` 7, `4er` 7, `optik` 7, `⟨satzbau:praeposition⟩` 7, `fog` 7, `night` 7, `ice` 7, `cherry` 7, `blossom` 7, `wardrobe` 7, `1er` 7, `5er` 7, `support` 7, `halsband` 7, `schwamm` 7, `elevator` 7, `bottom` 6, `hot` 6, `deep` 6, `washed` 6, `universal` 6
 
