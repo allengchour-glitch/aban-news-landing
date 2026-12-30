@@ -1,5 +1,30 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## PDF-Zuordnung vor der Lieferung
+
+GEMESSEN am 30.12.2026 im isolierten Paketbau. Vertauschte Budget- und
+Schuldenanleitungen gelangten unter den richtigen Dateinamen in den
+Finanz-Kompass. Der Bau vergleicht jetzt beide PDFs im ZIP mit den
+zugehörigen Originalen. Bei einer Abweichung bleibt das letzte geprüfte
+Paket erhalten. Die bekannten Klartextnamen der beiden Anleitungen,
+der Vollversion des Notfall-Ordners und der beiden ZIPs bleiben aus
+dem öffentlichen Downloadverzeichnis ausgeschlossen.
+
+Im privaten Test wurde eine umbenannte Leseprobe als Vollversion
+angenommen. Jetzt werden beim Notfall-Ordner auch die A4-Seiten,
+die leeren Formularfelder und der sichtbare Zustand der Kästchen geprüft.
+Die E-Mail-Anfrage bleibt bestehen. Für den Verkauf fehlen die eigene
+Katalogfreigabe, die geschützte Produktquelle und ein passender Checkout.
+Bei einer späteren Freigabe muss der Bau für dieses Formular `pypdf`
+bereitstellen. Der aktuelle Katalog baut ohne diese Bibliothek.
+
+Bei einem Fehler die Zuordnung in `INHALT.json` oder die leere
+Formularvorlage prüfen. Dann `python3 -B -m unittest discover -s tools -p test_kit_build.py`
+und `python3 -I -B tools/pruefe_notfall_lieferung.py` wiederholen.
+GEMESSEN im [lesenden Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52700645523)
+waren 32 deutsche und 20 englische Kaufziele bestätigt. Die Lieferprobe
+verwendete simulierte Zahlungen.
+
 ## Prüfsummen beim Kit-Download
 
 GEMESSEN am 30.12.2026 in Chromium mit Kopien der beiden öffentlichen

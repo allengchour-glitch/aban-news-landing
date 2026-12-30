@@ -96,6 +96,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · PDF-Zuordnung vor der Lieferung
+
+GEMESSEN am 30.12.2026 im privaten Testbau. Vertauschte Anleitungen im
+Finanz-Kompass und die als Vollversion umbenannte Leseprobe des
+Notfall-Ordners stoppen den Bau. Die E-Mail-Anfrage bleibt bestehen.
+[Gegenprobe und Voraussetzungen](docs/CODEX-CLAUDE-UEBERGABE.md#pdf-zuordnung-vor-der-lieferung).
+
 ## Codex · Prüfsummen beim Kit-Download
 
 GEMESSEN am 30.12.2026 in Chromium mit simulierter Zahlung. Beide
