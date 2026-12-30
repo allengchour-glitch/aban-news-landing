@@ -2,9 +2,7 @@
    Strategie: HTML/Navigation = network-first (Spiele bleiben aktuell, wir deployen oft),
    statische Assets (js/vendor, models, icons, audio) = stale-while-revalidate,
    Offline-Fallback auf die zuletzt gecachte Seite bzw. den App-Hub. */
-// Archivmodus. Bestehende Spielstände bleiben auf dem Gerät.
-var ARCHIV = true;
-var VERSION = "aban-arcade-v3";
+var VERSION = "aban-arcade-v4";
 var SHELL = [
   "/spiele",
   "/spiele.html",
@@ -18,7 +16,6 @@ var SHELL = [
 
 self.addEventListener("install", function (e) {
   self.skipWaiting();
-  if (ARCHIV) return;
   e.waitUntil(
     caches.open(VERSION).then(function (c) {
       // tolerant: einzelne fehlende Assets brechen die Installation nicht ab
@@ -46,7 +43,7 @@ async function spielespeicherBereinigen() {
   for (const name of await caches.keys()) {
     if (!name.startsWith("aban-arcade-")) continue;
     if (name !== VERSION) {
-      if (!ARCHIV) await caches.delete(name);
+      await caches.delete(name);
       continue;
     }
     // Spiele in der aktuellen Version bleiben offline verfügbar.
@@ -80,10 +77,6 @@ self.addEventListener("fetch", function (e) {
   // den Stream des Spiels ('Failed to fetch', User-Diagnose) und frisst Cache-Quota.
   if (url.pathname.indexOf("/models/") === 0 || url.pathname.indexOf("/audio/") === 0) return;
 
-  if (ARCHIV && isHTML(req)) {
-    e.respondWith(fetch(req));
-    return;
-  }
   if (isHTML(req)) {
     // network-first: immer die aktuelle Seite, offline aus dem Cache
     e.respondWith(
@@ -130,7 +123,6 @@ async function einladung(){
   }catch{}
 }
 self.addEventListener("push", event => {
-  if (ARCHIV) return;
   event.waitUntil((async()=>{
     const brief=await einladung();
     await self.registration.showNotification("Aban Arcade", {
@@ -143,7 +135,6 @@ self.addEventListener("push", event => {
 self.addEventListener("notificationclick", event => {
   if (!event.notification.data?.arcade) return;
   event.notification.close();
-  if (ARCHIV) return;
   event.waitUntil((async()=>{
     const brief=event.notification.data.brief;
     let tipp=false;
