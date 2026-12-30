@@ -137,7 +137,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name,menue,mitbauen}){
    if(tafel?.isConnected){
     let zeile=tafel.querySelector('[data-ort="'+p.nr+'"]')
     if(!zeile){zeile=knopf('',()=>springe(p.nr));zeile.dataset.ort=p.nr;tafel.append(zeile)}
-    const beschriftung=titel(p)+' · '+(stadt||'')+' · '+text+(ziel?' →':'')
+    const beschriftung=titel(p)+' · '+(stadt||'')+' · '+text+(ziel?'\u00a0→':'')
     if(zeile.textContent!==beschriftung)zeile.textContent=beschriftung
     zeile.disabled=!ziel
    }

@@ -29,7 +29,7 @@ export function freunde(kompass){
  const raeume=new Map(),liste=new Map(),verbindungen=new Map()
  let raum=gast?einladung:'',offline=!gast&&lese('menschheit.offline')==='1'
  let stadt,spiel,boot,start,peer,wieder,versuch=0,offen=false,server=0,geplant,letzte=0,version=0
- let empfangen=0,rechte=false,host,kanal,weg=false,naechster=0,zaehler,fortschritt,team=false
+ let empfangen=0,rechte=false,host,kanal,weg=false,naechster=0,zaehler,ladeprozent=null,team=false
  const bereit=()=>!!kanal?.open&&empfangen>0
  const status=()=>offline||!navigator.onLine?'Offline':(gast?bereit():offen)?'Verbunden':gast&&host?'Stadt wird geladen …':'Verbinde …'
  // Ein wechselnder Sitz ist kein Eigentumsnachweis. Der private Wert
@@ -86,6 +86,12 @@ export function freunde(kompass){
   for(const t of document.querySelectorAll('#menuKey,[data-explore=menu],[data-fuss=menue]'))t.title='Menü · '+zustand
   if(feld.open)menue()
  }
+ function zeigeFortschritt(){
+  const balken=feld.open&&feld.querySelector('progress')
+  if(!balken||ladeprozent==null)return
+  balken.max=100;balken.value=ladeprozent
+  feld.querySelector('header small').textContent='Stadt wird geladen · '+ladeprozent+' %'
+ }
  function menue(){
   const zu=el('button','×',()=>feld.close())
   zu.setAttribute('aria-label','Schließen')
@@ -106,7 +112,7 @@ export function freunde(kompass){
     }
    }else if(host){
     feld.append(el('p',host+' · Gastgeber'))
-    fortschritt=el('progress')
+    const fortschritt=el('progress')
     fortschritt.setAttribute('aria-label','Spielstand empfangen')
     feld.append(fortschritt)
    }else{
@@ -166,6 +172,7 @@ export function freunde(kompass){
   }
   if(!feld.isConnected)document.body.append(feld)
   if(!feld.open)feld.showModal()
+  zeigeFortschritt()
  }
  function sende(c,d){
   if(!c?.open)return false
@@ -332,13 +339,9 @@ export function freunde(kompass){
    if(nr!==d.v||text.length!==d.i||text.length+d.s.length>grenze)return c.close()
    text+=d.s
    if(!empfangen){
-    if(fortschritt&&Number.isSafeInteger(d.n)&&d.n>0&&d.n>=text.length&&d.n<=grenze){
+    if(Number.isSafeInteger(d.n)&&d.n>0&&d.n>=text.length&&d.n<=grenze){
      const prozent=Math.floor(100*text.length/d.n)
-     if(fortschritt.value!==prozent||!fortschritt.hasAttribute('value')){
-      fortschritt.max=100;fortschritt.value=prozent
-      const info=feld.querySelector('header small')
-      if(info)info.textContent='Stadt wird geladen · '+prozent+' %'
-     }
+     if(prozent!==ladeprozent){ladeprozent=prozent;zeigeFortschritt()}
     }
     clearTimeout(frist)
     if(!d.end)frist=setTimeout(abbrechen,22000)
@@ -355,7 +358,7 @@ export function freunde(kompass){
     const erster=!empfangen
     empfangen=nr
     if(erster){
-     aktualisiere()
+     ladeprozent=null;aktualisiere()
      if(spiel){spiel.update();spiel.note?.(rechte?'Wieder verbunden. Du darfst mitbauen.':'Wieder verbunden. Du schaust zu.')}
     }
     if(anfrage?.wartet?.v<=nr)erledigt(anfrage.wartet.result)
@@ -365,7 +368,7 @@ export function freunde(kompass){
  }
  function getrennt(){
   const warDa=empfangen>0
-  kanal=null;host=null;rechte=false;team=false;empfangen=0;fortschritt=null
+  kanal=null;host=null;rechte=false;team=false;empfangen=0;ladeprozent=null
   erledigt({error:'Verbindung getrennt.'})
   if(gast&&spiel&&warDa){
    spiel.update()
