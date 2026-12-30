@@ -92,7 +92,7 @@ canvas{display:block}
 <div id="start" class="overlay edition" data-game="neon-racer" style="--scene:url('/assets/arcade/neon-racer.svg')">
   <div class="tag">18 Resonanzen · 3 Sektoren · Dein perfekter Lauf</div>
   <h1>Prisma Rallye</h1>
-  <p>Wechsle zwischen <b>+ Cyan</b> und <b>− Pink</b>, bevor du durch ein Resonanztor fährst. Drei passende Tore laden deinen Extra-Boost. Sichere mindestens <b>8 Resonanzen</b> und fahre durch alle drei Sektoren bis ins Ziel – ab 16 gibt es Gold!</p>
+  <p>Pass deine Farbe ans Tor an. <b>8 Treffer</b> fürs Ziel, 16 für Gold. Weiche dreimal knapp ohne Kollision aus und hol dir Turbo und Schild zurück.</p>
   <div id="raceModes" aria-label="Rennmodus"><button type="button" data-race="race" aria-pressed="true">Resonanz-Rallye</button><button type="button" data-race="endless" aria-pressed="false">Endlos üben</button></div>
   <div id="raceRecord"></div>
   <p style="font-size:1rem;color:#9aa4cf">Lenken: ← → / A D / Maus / Finger · Bremse: ↓ / LEER<br>Pol wechseln: E oder Knopf · Energie-Boost: F oder Knopf</p>
@@ -545,6 +545,7 @@ function setBestM(v){try{localStorage.setItem("nr_best",String(v));}catch(e){}}
 // ---- State ----
 var dist=0,speed=0,shipX=0,steer=0,shield=100,running=false,paused=false,camX=0,bank=0,spawnD=0,last=performance.now();
 var keyL=false,keyR=false,brake=false,boostT=0,fov=72;
+var closePasses=0;
 var raceMode="race",race=PrismaRace.create(raceMode),raceProfile=PrismaRace.profile(null),noticeUntil=0,raceHudAt=0;
 try{raceProfile=PrismaRace.profile(JSON.parse(localStorage.getItem("prisma_racer_v1")||"null"));}catch(e){}
 function raceNotice(text){document.getElementById("gateNotice").textContent=text;document.getElementById("gateNotice").classList.remove("hide");noticeUntil=performance.now()+1800;}
@@ -591,7 +592,7 @@ function drawGates(){
  gateViews.forEach(function(v,i){var g=visible[i];v.root.visible=!!g;if(!g)return;v.root.position.set(centerX(g.d)+g.offset,2.6,-(g.d-dist));v.energy.color.setHex(polColors[g.polarity]);v.plus.visible=!g.polarity;});
 }
 
-function reset(){dist=0;speed=42;shipX=centerX(0);steer=0;shield=100;camX=shipX;bank=0;spawnD=raceMode==="race"?240:40;boostT=0;coinScore=0;coinSpawnD=60;
+function reset(){closePasses=0;dist=0;speed=42;shipX=centerX(0);steer=0;shield=100;camX=shipX;bank=0;spawnD=raceMode==="race"?240:40;boostT=0;coinScore=0;coinSpawnD=60;
   ship.position.set(shipX,0.12,0);
   for(var i=0;i<things.length;i++){things[i].active=false;things[i].bar.visible=false;things[i].pad.visible=false;}
   for(i=0;i<coins.length;i++){coins[i].active=false;coins[i].m.visible=false;}
@@ -730,20 +731,29 @@ function loop(now){
     rimLight.position.set(shipX-2.2,2.6,ship.position.z+0.5);
     // Off-Track?
     var offset=shipX-trackC;
-    if(Math.abs(offset)>HALF){ shield-=60*dt; speed-=30*dt; shipX=trackC+Math.sign(offset)*HALF; bank+=0.04; shake=Math.max(shake,0.3); if(Math.random()<0.3)beep(200,.05,"square",.05); if(Math.random()<0.5)emitSpark(shipX,0.3,ship.position.z+1,0xffa040); }
+    if(Math.abs(offset)>HALF){ closePasses=0;shield-=60*dt; speed-=30*dt; shipX=trackC+Math.sign(offset)*HALF; bank+=0.04; shake=Math.max(shake,0.3); if(Math.random()<0.3)beep(200,.05,"square",.05); if(Math.random()<0.5)emitSpark(shipX,0.3,ship.position.z+1,0xffa040); }
     // Drift-Funken bei scharfer Lenkung
     if(Math.abs(steer)>0.55&&speed>60&&Math.random()<0.7){emitSpark(shipX+(steer>0?1:-1)*0.9,0.3,ship.position.z+1.1,0xffd27a);}
     // Barrieren/Boost-Pads bewegen + Kollision
     for(i=0;i<things.length;i++){var t=things[i];if(!t.active)continue;var tz=-(t.d-dist);var tx=centerX(t.d)+t.off;
       if(t.boost){t.pad.position.set(tx,0.06,tz);t.pad.material.map.offset.y=(t.pad.material.map.offset.y-dt*2)%1;}
       else{t.bar.position.set(tx,0.75,tz);}
-      if(t.d<dist-4){t.active=false;t.bar.visible=false;t.pad.visible=false;continue;}
+      if(t.d<previousDist-4){t.active=false;t.bar.visible=false;t.pad.visible=false;continue;}
       if(Math.abs(tz)<Math.max(2.2,speed*dt*0.6+2.2)&&Math.abs(tx-shipX)<(t.boost?2.6:1.8)){
         if(t.boost){speed+=26;boostT=1.4;shake=Math.max(shake,0.2);sGlow.color.setHex(0x6aff9e);beep(880,.12,"square",.06);for(var e2=0;e2<6;e2++)emitSpark(shipX,0.4,ship.position.z,0x8bffe0);}
-        else{shield-=34;speed-=22;shake=Math.max(shake,0.7);sGlow.color.setHex(0xff4d6d);beep(140,.18,"sawtooth",.08);for(e2=0;e2<8;e2++)emitSpark(tx,0.6,tz,0xff5a5a);}
+        else{closePasses=0;shield-=34;speed-=22;shake=Math.max(shake,0.7);sGlow.color.setHex(0xff4d6d);beep(140,.18,"sawtooth",.08);for(e2=0;e2<8;e2++)emitSpark(tx,0.6,tz,0xff5a5a);}
         t.active=false;t.bar.visible=false;t.pad.visible=false;
       }
-      else if(!t.boost&&!t.nm&&Math.abs(tz)<3){var adx=Math.abs(tx-shipX);if(adx>=1.8&&adx<3.5){t.nm=true;coinScore++;speed+=4;shake=Math.max(shake,0.16);emitSpark(shipX,0.5,ship.position.z,0x5ef2ff);beep(1500,.06,"square",.05);var cel=document.getElementById("coins");if(cel)cel.textContent=coinScore;}} /* 🏎️ knapp ausgewichen → Belohnung (Score+Funke+Ping) */
+      else if(!t.boost&&!t.nm&&previousDist<t.d&&dist>=t.d){var adx=Math.abs(tx-shipX);if(adx>=1.8&&adx<3.5){t.nm=true;coinScore++;speed+=4;
+          if(++closePasses===3){
+            closePasses=0;
+            var restored=Math.min(100-shield,18);
+            shield+=restored;
+            boostT=Math.max(boostT,1.2);speed+=12;
+            raceNotice("Dreifach knapp · Turbo"+(restored>0?" · Schild +"+Math.round(restored):""));
+            for(var jx=0;jx<8;jx++)emitSpark(shipX,.5,ship.position.z,jx%2?0x5ef2ff:0xffde70);
+          }else if(now>noticeUntil)raceNotice("Knapp vorbei · "+closePasses+"/3");
+          shake=Math.max(shake,0.16);emitSpark(shipX,0.5,ship.position.z,0x5ef2ff);beep(1500,.06,"square",.05);var cel=document.getElementById("coins");if(cel)cel.textContent=coinScore;}} /* 🏎️ knapp ausgewichen → Belohnung (Score+Funke+Ping) */
     }
     // Münzen bewegen + einsammeln
     for(i=0;i<coins.length;i++){var co=coins[i];if(!co.active)continue;var cz=-(co.d-dist);var cxx=centerX(co.d)+co.off;
