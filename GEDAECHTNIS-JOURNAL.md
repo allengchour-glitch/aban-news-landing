@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 30.12.2026 🔕 Index-Runde ausgelassen (Sparmodus)
+
+04:40 UTC: kein Workflow, keine neue Liste. Die Liste vom 28.12. steht noch unangetippt auf der Seite (letzter Haken 23.12.); eine zweite Liste daneben brächte nichts. Nächste Runde, wenn die alte abgehakt oder das Kontingent zurückgesetzt ist.
+
 ## 30.12.2026 🐻 Lernstift, der nur Chinesisch spricht · Meta lehnt einen Schuh ab · fünf Neuimporte von Hand
 
 Verbesserungsrunde 04:25 UTC, sechs Neuimporte seit 00:20 UTC gelesen und angesehen.
