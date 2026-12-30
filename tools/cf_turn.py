@@ -48,6 +48,9 @@ def main():
     alt = vorhanden()
     if alt == felder:
         print('Beide Einträge bereits vorhanden. Keine Änderung.')
+        if os.environ.get('LIVE') != '1':
+            liste = api('GET', keys)
+            print('TURN lesbar. Schlüssel vorhanden:', bool(liste))
         return
     if alt:
         raise OhneUmleitung('Unvollständige Konfiguration. Keine Änderung.')
