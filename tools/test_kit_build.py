@@ -184,6 +184,8 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                 ('notfall-ordner', 'notfall-ordner.pdf')):
             with self.subTest(slug=slug):
                 self.katalog('de', [{'slug': slug, 'standalone': True}])
+                if slug == 'hochzeits-budget':
+                    self.demo_hochzeit()
                 quelle = self.root / 'content/packs/de' / slug
                 quelle.mkdir(parents=True)
                 for name in ('LIESMICH.txt', 'ANLEITUNG.md', 'checkliste.md', 'fremd.html',
@@ -211,6 +213,8 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                         erwartet = b'<script>BUDGET</script>'
                     with zipfile.ZipFile(produktbau.build_single(slug)) as z:
                         self.assertEqual(z.read(datei), erwartet)
+                        if slug == 'hochzeits-budget':
+                            self.assertEqual(z.read('hochzeits-budget.html'), b'<script>HOCHZEIT</script>')
                     self.assertEqual((quelle / datei).read_bytes(), b'ERFUNDENES PRODUKT')
 
     def test_textpakete_zaehlen_nur_nutztexte_und_erhalten_den_letzten_stand(self):
@@ -241,6 +245,21 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                     daten = json.loads((ROOT / 'data' / (name + '.json')).read_text())
                     [produkt] = [p for p in daten if p['slug'] == slug]
                     self.assertTrue(produkt['desc'].startswith(umfang + ' '), name)
+
+    def demo_hochzeit(self):
+        quellen = self.root / 'tools/hochzeit'
+        quellen.mkdir(parents=True)
+        (quellen / 'engine.js').write_text('HOCHZEIT')
+        (quellen / 'hochzeits-budget.src.html').write_text('<script>/*ENGINE*/</script>')
+
+    def test_gaesteliste_in_vorschau_und_hochzeitsplan(self):
+        tools = ROOT / 'tools'
+        html, engine = produktbau.plan_bauen(tools, 'hochzeits-budget')
+        seite = ROOT / 'hochzeit-budget-rechner.html'
+        self.assertIn('/*ENGINE-START*/\n' + engine + '\n/*ENGINE-END*/', seite.read_text())
+        subprocess.run(['node', tools / 'hochzeit/test_engine.js'], check=True, timeout=15)
+        subprocess.run(['node', tools / 'hochzeit/test_anzeige.mjs', seite],
+                       input=html, text=True, check=True, timeout=15)
 
     def demo_budgetplan(self):
         quellen = self.root / 'tools/budget'
@@ -300,6 +319,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
     def test_finanz_kompass_braucht_auch_die_zugesagten_teilpakete(self):
         self.demo_schuldenplan()
         self.demo_budgetplan()
+        self.demo_hochzeit()
         for name in ('mietzins', 'kompass'):
             ordner = self.root / 'tools' / name
             ordner.mkdir()
@@ -361,6 +381,11 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
             self.assertEqual(bau.main(), 1)
             self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
             engine.write_text('BUDGET')
+            hochzeit = self.root / 'tools/hochzeit/engine.js'
+            hochzeit.write_text('')
+            self.assertEqual(bau.main(), 1)
+            self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            hochzeit.write_text('HOCHZEIT')
             # Richtige Namen und eine gültige ZIP-Prüfsumme reichen nicht aus.
             for falsch in ({budget: dateien[schulden], schulden: dateien[budget]},
                            {schulden: dateien[budget]}, {budget: 'demo'}):
@@ -378,6 +403,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                     self.assertEqual(x.read('behalten.txt'), b'UNVERAENDERT')
                 self.assertEqual(z.read('1 Budget/budget-plan.html'), b'<script>BUDGET</script>')
                 self.assertEqual(z.read('3 Schulden/schulden-plan.html'), b'<script>DEMO</script>')
+                self.assertEqual(z.read('4 Bonus Hochzeit/hochzeits-budget.html'), b'<script>HOCHZEIT</script>')
                 self.assertEqual(z.read('finanz-kompass.html'), b'<script>BUDGET\nDEMO\nMIETZINS\nKOMPASS</script>')
             self.assertEqual(vorlage.read_bytes(), vorher)
 
