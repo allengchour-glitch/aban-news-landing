@@ -49,3 +49,11 @@ input{flex:1;min-width:0;background:#fffcf2;color:#171039;cursor:text}
 #rekord{color:#66f3d7;margin-top:10px}
 @media(max-width:345px){.team header strong{font-size:16px}}
 @media(max-height:540px){.team #spiel{padding-top:42px}}
+#regel{margin:0 auto 10px;color:#96f7e4;font-size:16px}
+#modus{border:1px solid #92f4df;border-radius:14px;background:#242046;color:#96f7e4;font:750 17px Baloo,system-ui;padding:7px 14px;max-width:100%;min-height:44px}
+#regeltext{display:inline-block;padding:3px 14px;border-radius:20px;background:#302957}
+canvas.blind{background:radial-gradient(#7b6bb540 1px,transparent 1.5px) center/18px 18px}
+#werkzeuge button:disabled{opacity:.42}
+@media(max-height:740px){.team #papier{width:min(100%,47svh)}.team #auftrag{margin:6px 0}.team #meldung{margin:10px 0 6px;font-size:16px}}
+.team header a,html:has(#abanSpielmenue) header a{visibility:hidden}
+@media(max-width:350px){.team header strong{font-size:14px}.team #ton{padding-inline:7px}}

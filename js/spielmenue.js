@@ -41,6 +41,10 @@
   let verschoben=false;
   function freieKante(){
     if(verschoben || rand.hidden || box.open)return;
+    if(seite==='/kritzelblitz' || window.KoopRaum?.spiel==='kritzelblitz'){
+      rand.style.setProperty("--position","max(10px,env(safe-area-inset-top))");
+      return;
+    }
     const x=rand.getBoundingClientRect().left+32;
     for(const prozent of [36,26,46,18,57,66,76]){
       const y=innerHeight*prozent/100;

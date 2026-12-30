@@ -9,9 +9,9 @@
 <meta name="description" content="Zeichne und rate gemeinsam mit Freunden oder errate im Solospiel, was Strich für Strich entsteht. Sechs Runden direkt im Browser.">
 <link rel="icon" href="/favicon.svg">
 <link rel="canonical" href="https://abannews.com/kritzelblitz">
-<link rel="stylesheet" href="/assets/kritzelblitz/spiel.css?v=2">
-<script type="module" src="/js/kritzelblitz/spiel.mjs?v=1"></script>
-<script defer src="/js/spielmenue.js?v=1"></script>
+<link rel="stylesheet" href="/assets/kritzelblitz/spiel.css?v=3">
+<script type="module" src="/js/kritzelblitz/spiel.mjs?v=2"></script>
+<script defer src="/js/spielmenue.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -19,7 +19,7 @@
 <section id="start">
 <img src="/assets/kritzelblitz/cover.svg" alt="Ein fröhlicher Bleistift zeichnet eine Katze" width="720" height="400">
 <h1>Kritzel<span>blitz</span></h1>
-<p>Ein Wort, ein Stift, 45 Sekunden.<br>Wie gut versteht ihr euch ohne Worte?</p>
+<p>Schafft ihr es mit nur drei Strichen?<br>Oder sogar mit unsichtbarer Tinte?</p>
 <a id="public" class="gold" href="/spiele.html?suche=kritzelblitz">Öffentlich spielen</a>
 <a id="online" href="/spiele.html?einladen=kritzelblitz">Freunde einladen</a>
 <button id="solo">Solo raten</button>
@@ -29,6 +29,15 @@
 <div class="zeile"><b id="runde"></b><strong id="zeit"></strong><b id="stand"></b></div>
 <div class="spur"><div id="balken"></div></div>
 <h2 id="auftrag"></h2>
+<div id="regel" hidden>
+<select id="modus" aria-label="Zeichenregel für diese Runde" hidden>
+<option value="normal">Klassisch · 45 s</option>
+<option value="drei">Drei Striche · +75 P.</option>
+<option value="blind">Geistertinte · +100 P.</option>
+<option value="blitz">Blitz · 15 s · +150 P.</option>
+</select>
+<strong id="regeltext" hidden></strong>
+</div>
 <div id="papier"><canvas width="900" height="675" aria-label="Zeichenfläche"></canvas><div id="wahl" hidden></div></div>
 <p id="meldung" role="status"></p>
 <div id="werkzeuge" hidden><div id="farben"></div><div class="zeile"><button id="dicke">Dünn</button><button id="undo">Zurück</button><button id="leer">Leeren</button></div></div>
