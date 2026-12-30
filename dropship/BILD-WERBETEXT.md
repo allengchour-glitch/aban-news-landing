@@ -1,9 +1,9 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-30T00:41:06Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-30T00:42:27Z
 
-Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1357 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
+Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1362 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5094** in 1342 Produkten
-- Treffer (≥ 4 Wörter): **195** in 165 Produkten
+- Medien geprüft: **5113** in 1348 Produkten
+- Treffer (≥ 4 Wörter): **196** in 166 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
 
@@ -206,6 +206,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Schleckmatte für Hunde und Katzen – Silikon `15453773693313` | [69926701138305](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4ae547c3-e798-484b-89b4-2c2757c39591.jpg) | 4 | Pet slow food bowl | offen |
 | Langer Griff für Türen `15453780738433` | [69926728663425](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/568ec57a-3bda-471d-a8a6-ec464862f0a6_trans.jpg) | 4 | Height Single Piece Width | offen |
 | USB-Ladegerät für AA/AAA-Batterien, 4 Slots `16732102394247` | [78207164973447](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/91300ae2-2622-4630-948a-01b5fc520cf0.jpg) | 4 | Suitable for Alkaline rechargeabie | offen |
+| Dekofigur: drei Elefanten auf einem Ast `16817747362183` | [78714465255815](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e5f90e74-e730-4342-864f-5831e7496363_trans.jpg) | 4 | Approximately length and Approximately | offen |
 
 Kontaktbogen der ersten 24 Treffer: `dropship/bild_werbetext_kontaktbogen.jpg`
 
