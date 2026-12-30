@@ -1,7 +1,7 @@
 import {sprache} from "./netz.mjs?v=916f9efd790f";
 
 // Jeder Gast ist für die eigene Figur zuständig. Niemand muss den Platz offen halten.
-export function platznetz(online,stand,empfang,weg,status,hinweis){
+export function platznetz(online,stand,empfang,weg,status,hinweis,fehlstart){
   const id="aban-city-"+online.stadt;
   const peer=new Peer(id,AbanNet.options({debug:0}));
   const stimme=sprache(peer,status);
@@ -80,9 +80,10 @@ export function platznetz(online,stand,empfang,weg,status,hinweis){
     }
     ton();
   }
-  peer.on("open",()=>{bereit=true;hinweis("");abgleich()});
+  const startfrist=setTimeout(()=>{if(!bereit&&!aus)fehlstart()},15000);
+  peer.on("open",()=>{clearTimeout(startfrist);bereit=true;hinweis("");abgleich()});
   peer.on("error",e=>{
-    if(!bereit)hinweis("Stadtverbindung fehlt. Seite erneut öffnen.");
+    if(!bereit&&!aus)fehlstart();
     if(e.type==="peer-unavailable"){
       for(const [k,v] of verbindungen)if(!v.c.open&&e.message?.includes(k)){
         fristen.set(k,Date.now()+24000);trennen(k);
@@ -100,7 +101,7 @@ export function platznetz(online,stand,empfang,weg,status,hinweis){
   abgleich();
   return {stimme,abgleich,ende(){
     aus=true;
-    clearInterval(kontrolle);clearInterval(takt);
+    clearTimeout(startfrist);clearInterval(kontrolle);clearInterval(takt);
     stimme.ende();endeWache();
     for(const [k,v] of verbindungen){senden(v.c,{ende:true});trennen(k)}
     peer.destroy();

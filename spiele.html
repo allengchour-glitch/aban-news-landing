@@ -87,9 +87,25 @@ gruppenliste(document.getElementById("versteckGruppen"));
 @media(max-width:380px){#appZeile{gap:4px}#appWeg svg{display:none}#appWeg{min-width:44px;justify-content:center}}
 </style>
 <link rel="stylesheet" href="/js/versteck/treff.css?v=54097ed01264">
-<script type="module" src="/js/versteck/treff.mjs?v=a9a630d728dc"></script>
+<script type="module" src="/js/versteck/treff.mjs?v=64aef73980e7"></script>
+<link rel="stylesheet" href="/assets/arcade/app.css?v=170f4c1c0777">
+<script>
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || new URLSearchParams(location.search).get("app")==="1")
+  document.documentElement.classList.add("arcadeApp");
+</script>
 </head>
 <body data-menue="eigen">
+<nav id="appNav" aria-label="Arcade">
+  <button id="appSpiele" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 6l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-6 5-6Z M6 11h4m-2-2v4m7-1h.3m2-2h.3"/></svg>Spiele</button>
+  <button id="appStadt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M3 20V8l6 2V4l7-2v10l5-2v10M6 13v2m6-8v1m0 3v1m0 3v1m6-2v2"/></svg>Stadt</button>
+  <a href="/versteck#party"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l4-13 9 9z M14 10l3-3m-6 0 1-5m5 11 5-2M5 15l4 4M20 3v2m-1-1h2"/></svg>Party</a>
+  <button id="appFreunde" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20q0-6 7-6t7 6M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg>Freunde</button>
+</nav>
+<script>
+document.getElementById("appSpiele").onclick=()=>window.scrollTo(0,0);
+document.getElementById("appFreunde").onclick=()=>document.getElementById("freunde").click();
+document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLink").click();
+</script>
 <div class="wrap">
   <header class="kopf">
     <h1><a class="marke" href="/spiele.html">aban <span>Arcade</span></a></h1>
