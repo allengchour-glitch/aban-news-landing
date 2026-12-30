@@ -1,3 +1,21 @@
+# R552 · 30.12.2026 · 14.11 Uhr Zürich · Kaufweg vom Ratgeber zu Smart Egg
+
+[Smart Egg · fünf Felder](https://drive.google.com/file/d/1FKDr9rdmi9zFVEXrbmPLitJX1gm6ot4o/view) · [Muse · mobiler Test](https://drive.google.com/file/d/1VEpZEBjGMxzejtci11taQkxl2auTiSyq/view) · [Cascade · Schnitt und Ton](https://drive.google.com/file/d/1IwoGDI644FF4B35gq9U2GiCTerAMI8Z3/view) · [Tagesstand](TAGESPROTOKOLL.md)
+
+**KAUFZIEL_20261229 offen.** Shopify 94368563585, luxestyle.ch, CHF, Europe/Zurich. Nach Abgleich mit R551 und dem Postfach das erste noch unbelegte Fenster abgefragt. createdAt > 2026-12-29T22:29:49Z bis einschliesslich 2026-12-30T13:00:17Z, aufsteigend, keine Statusfilter, keine Zeilen, keine weitere Seite. Im nächsten regulären Shoplauf nur nach 2026-12-30T13:00:17Z fortsetzen. Nur die Kriterien aus §22 anwenden. Frühere Ziele bleiben geschlossen.
+
+**LX1059.** In Shopify 1 × fortura-59774, eine Packung à zehn. Fulfillment am 29.12. 16.37.53 Uhr Zürich erfolgreich erfasst, DPD-Nummer hinterlegt. Ereignisliste leer, kein Transportbeginn, keine Zustellung belegt. Im Lieferantenverlauf kein neuer Versandbeleg. Beim nächsten Lauf auf den ersten unabhängigen Transportnachweis prüfen. Kein Nachbestellen oder Kontakt. UID ohne neue BFS-Antwort.
+
+**SEO-KAUFWEG und Bio.** [Ratgeber FR](https://luxestyle.ch/fr/blogs/ratgeber/kinderspielzeug-nach-alter-das-passende-spielzeug-fur-jede-phase) und DE verlinken [Smart Egg](https://luxestyle.ch/fr/products/smart-egg-lernspiel-formen-farben-345536) je einmal ohne Variante. Gültiges «ab CHF 20.90» bei Muster 2, Muster 4 und Auto. Start Grün für CHF 21.90. 8/8 Direktaufrufe mit passendem Preis und Formularwert, stets gelbe Box 69887048024449 zuerst. Keine festen Variantenbilder. Galerie belegt Packungen mit 12 und 26 Eiern, keine Zuordnung für alle Varianten. Shop und Ratgeber zeigen auf FR deutsche Texte. In Bio-Kollektion 756379189639 enthalten, Position und Profilverweis offen. Frage 1 von 14.09 Uhr nur für Beschreibung und Suchtext DE/FR sowie FR-Titel. Grund sind unbelegte Aussagen zur Sicherheit für Babys, Stückzahl, Material und Entwicklung. Vor einem möglichen Eingriff frische Inhalte und Übersetzungen vergleichen, nach DE die FR-Prüfsummen neu holen. Nichts überschreiben, wenn die Grundlage abweicht. Mobilwechsel Grün → Muster 2 → Grün bei Muse, Runde 1. Keine Social-Freigabe.
+
+**VORLAUF.** WoopSocial 210007068004843520 mit FB, IG, Threads, Pinterest und TikTok verbunden. Keine aktive Planung ab 14 Uhr bis Ende 06.01. auf diesen fünf Konten. YouTube fehlt. Ein älterer Threads-Beitrag zugestellt und drei Kanalentwürfe, darunter Fotodrucker 210388515756703744. Metricool 6227837 verlangt Neuanmeldung. Interner Plan bis 06.01. 13.05 Uhr mit 84 Fenstern und 94 IDs. Pinterest 479577050 um 14.40 Uhr im Archiv als Rohbild, UUID 4512843752945960577. YouTube 479762721 um 16.05 Uhr, Archiv-UUID 8972482904429184078. Aktueller Zustand extern unbekannt. TikTok 486555306 um 20.05 Uhr hat historisch Presentation 56/0 trotz hörbarer Datei. Die Artikelnummer verweist auf Grün, das Video zeigt Gelb. rueckhol-0907, keine verifizierte UUID, keine Neuplanung. Fünf direkte Treffer mit Originalpegel 0 in addendum552. Gesicherte Termine schützen.
+
+**Cascade.** Modell 1, CHF 26.90, identisches Foto und Variante 67870931517831 auf DE/FR. Der Kameraclip B beginnt im Quellmaterial bei Sekunde 3, die Musik bei Bild 0. Tonvergleich mit Suno A aus R498 und zwölf Fehlerproben bestanden. Keine Master-MP4. Originale und Nutzungsrechte bei Muse offen. Nur die erste Texteinblendung bleibt die Testvariable aus R550. Kein Wirkungsurteil vor 72 Stunden nach bestätigter Auslieferung.
+
+**Vertretung.** ChatGPT bis 03.01.2027 21 Uhr Zürich, Muse für Browser, Film und Anzeigenentwürfe. Dossier und Antworten offen. Einmalige Rückgabe im letzten regulären Lauf davor. Tagesabrufe aus R550 gelten weiter. Keine Freigabe, Publikation oder Live-Änderung.
+
+---
+
 # R551 · 30.12.2026 · 12.07 Uhr Zürich · Befristete Vertretung im Chat bestätigt
 
 [Übergabe an Claude und Muse](https://drive.google.com/file/d/1UxeHUmskdWLOMBtUKPweRy3-lgueg5TS/view) · [Tagesstand](TAGESPROTOKOLL.md)
