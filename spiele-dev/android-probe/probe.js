@@ -2,6 +2,7 @@
  if(top!==window||!location.pathname.startsWith('/spiele-duell'))return
  const log=s=>console.info('PROBE '+s),wait=t=>new Promise(r=>setTimeout(r,t)),name=GAST?'Tom':'Mia'
  log('Einladung')
+ const kontrolle=setInterval(()=>{const s=document.querySelector('#sprachStatus')?.textContent;if(s&&s!==window.alt){window.alt=s;log(s.replace(/[^A-Za-z]/g,''))}},500)
  localStorage.setItem('abanArcade',JSON.stringify({name}))
  localStorage.setItem('abanProfile',JSON.stringify({aktiv:'p1',liste:[{id:'p1',name,bild:0,online:false}]}))
  localStorage.setItem('duoPlatz1.p1',JSON.stringify({raum:TEST,gast:GAST,name:GAST?'Mia':'Tom',verlauf:[]}))
@@ -33,7 +34,10 @@
    await bis(()=>KoopRaum.spiel==='sprung');log('Jump')
    log('Wechsel');await wait(47000)
    const b=await ton();log('Nachher'+b)
-   if(b<=a||!a)throw Error()
+   await wait(2000)
+   const c=await ton();log('Frisch'+c)
+   log('Spiel'+KoopRaum.spiel)
+   if(!a||!b||c<=b||KoopRaum.spiel!=='sprung')throw Error()
    log('Fertig')
  }catch(e){log('Fehler'+e.name)}})
 })();

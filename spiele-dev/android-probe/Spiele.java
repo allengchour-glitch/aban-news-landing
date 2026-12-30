@@ -126,7 +126,11 @@ public final class Spiele extends Activity {
   String u=view==null?null:view.getUrl();
   if(u!=null&&seite(Uri.parse(u)))state.putString("seite",u);
  }
- protected void onStop(){hintergrund=true;super.onStop();}
+ protected void onStop(){
+  hintergrund=true;
+  if(view!=null)view.evaluateJavascript("window.dispatchEvent(new Event('abanPause'))",null);
+  super.onStop();
+ }
  protected void onResume(){
   super.onResume();
   if(view==null)return;

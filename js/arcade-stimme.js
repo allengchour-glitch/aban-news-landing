@@ -11,17 +11,33 @@ window.raumStimme = function (wire) {
   const host=wire.role==="host";
   let local,pc,id,partner=false,otherMuted=false,pending=false,blocked=false,closed=false;
   let versuche=0,stabil;
+  let fortsetzen=false,ruhe=false,zeit=0;
+  function pause(){
+    if(closed||!local||fortsetzen)return;
+    const aktiv=local.enabled;
+    stop();
+    ruhe=!aktiv;
+    fortsetzen=aktiv;
+    zeit=Date.now();
+    paint(ruhe?"Du bist stumm":"Sprachchat pausiert");
+  }
+  function weiter(){
+    if(closed||document.hidden||local||pending||!fortsetzen||wire.status!=="connected")return;
+    fortsetzen=false;
+    if(Date.now()-zeit<180000)mic.onclick();
+    else paint();
+  }
   let revision=0,queue=Promise.resolve(),retry,early=[];
   const send=data=>{ if(!closed && wire.status==="connected")wire.send({type:"stimme",...data}) };
   function paint(info){
     box.hidden=closed || wire.status!=="connected";
     const muted=local && !local.enabled;
-    mic.textContent=pending?"Warte …":!local?"Sprachchat starten":muted?"Mikro an":"Stummschalten";
+    mic.textContent=pending?"Warte …":!local?(ruhe?"Mikro an":"Sprachchat starten"):muted?"Mikro an":"Stummschalten";
     mic.disabled=pending;
     sound.hidden=end.hidden=!local;
     sound.textContent=blocked?"Ton starten":audio.muted?"Ton an":"Ton aus";
     box.classList.toggle("an",!!local && !muted);
-    hint.textContent=info || (!local?(partner?"Dein Gegenüber ist im Sprachchat.":"Mikrofon aus"):
+    hint.textContent=info || (!local?(ruhe?"Du bist stumm":partner?"Dein Gegenüber ist im Sprachchat.":"Mikrofon aus"):
       muted?"Du bist stumm":!partner?"Mikro an · Warte auf dein Gegenüber":
       blocked?"Zum Hören auf Ton starten tippen":pc?.connectionState==="connected"?
       (otherMuted?"Gegenüber stumm":"Sprachchat aktiv"):"Ton verbindet …");
@@ -63,7 +79,9 @@ window.raumStimme = function (wire) {
     }
   }
   function zurueck(){
-    if(closed||document.hidden||!local||wire.status!=="connected")return;
+    if(document.hidden){pause();return}
+    weiter();
+    if(closed||!local||wire.status!=="connected")return;
     if(pc?.connectionState==="failed"||pc?.connectionState==="disconnected")erneuern(pc);
     else if(audio.srcObject&&audio.paused)listen();
   }
@@ -146,10 +164,11 @@ window.raumStimme = function (wire) {
   wire.onMessage(m=>{if(m?.type==="stimme")run(()=>incoming(m))});
   wire.onStatus(status=>{
     if(closed)return;
-    if(status!=="connected"){partner=false;stop()}
-    else{paint();send({op:"frage"})}
+    if(status!=="connected"){partner=false;if(local)pause();else stop()}
+    else{paint();send({op:"frage"});weiter()}
   });
   mic.onclick=async()=>{
+    fortsetzen=ruhe=false;
     if(local){local.enabled=!local.enabled;ready();paint();return}
     if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)return paint("Dieser Browser unterstützt keinen Sprachchat.");
     const rev=++revision;
@@ -158,7 +177,7 @@ window.raumStimme = function (wire) {
       const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
       if(rev!==revision||closed||wire.status!=="connected"){stream.getTracks().forEach(t=>t.stop());return}
       local=stream.getAudioTracks()[0];
-      local.onended=()=>{if(rev===revision)stop("Mikrofon getrennt.")};
+      local.onended=()=>{if(rev===revision){if(document.hidden)pause();else stop("Mikrofon getrennt.")}};
       pending=false;
       ready();send({op:"frage"});paint();run(offer);
     }catch(e){
@@ -166,13 +185,17 @@ window.raumStimme = function (wire) {
     }
   };
   sound.onclick=()=>{audio.muted=blocked?false:!audio.muted;listen();paint()};
-  end.onclick=()=>stop();
+  end.onclick=()=>{fortsetzen=ruhe=false;stop()};
   document.documentElement.append(box);
   paint();
+  window.addEventListener("abanPause",pause);
+  window.addEventListener("abanRueckkehr",weiter);
   document.addEventListener("visibilitychange",zurueck);
   window.addEventListener("pageshow",zurueck);
   window.addEventListener("online",zurueck);
   return ()=>{
+    window.removeEventListener("abanPause",pause);
+    window.removeEventListener("abanRueckkehr",weiter);
     document.removeEventListener("visibilitychange",zurueck);
     window.removeEventListener("pageshow",zurueck);
     window.removeEventListener("online",zurueck);
