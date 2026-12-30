@@ -23957,3 +23957,10 @@ gid://shopify/Product/15500461080961	14->1	EMS-Gesichtsmassagegerät mit vier Ko
 gid://shopify/Product/15500507742593	65->1	Gewürzständer mit zwei Streuern und zwei Ausgiessern
 gid://shopify/Product/15500892242305	14->0	Lambdasonde mit digitaler Gemischanzeige, 52 mm
 gid://shopify/Product/15501053886849	11->1	Orchideentopf aus Ton mit geschwungenem Rand
+gid://shopify/Product/15518576607617	18->2	Sport-Smartwatch mit Schrittzähler und Silikonband
+gid://shopify/Product/15521252966785	104->0	Schminkpinsel mit schmalen Griffen im Zehnerset
+gid://shopify/Product/15524001841537	33->0	Massagerolle mit Noppen für Hände und Füsse
+gid://shopify/Product/16603764031879	21->3	Kurzarm-Radanzug
+gid://shopify/Product/16610148843911	57->0	Sportliche Umhängetasche mit USB-Ladeanschluss
+gid://shopify/Product/16614286786951	61->0	Feststellzangen mit Einstellschraube im 4er-Set
+gid://shopify/Product/16643316187527	77->0	Taktische Rolltasche für Erste Hilfe, ohne Inhalt
