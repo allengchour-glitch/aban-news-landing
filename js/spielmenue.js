@@ -67,6 +67,10 @@
   let verschoben=false;
   function freieKante(){
     if(verschoben || rand.hidden || box.open)return;
+    if(duell && ["racer","sprung"].includes(window.KoopRaum?.spiel)){
+      rand.style.setProperty("--position","44%");
+      return;
+    }
     if(document.querySelector(".edition[data-game]:not(.hide),body[data-blatt=titel]")?.getClientRects().length || window.KoopRaum?.spiel==='kritzelblitz'){
       rand.style.setProperty("--position","max(10px,env(safe-area-inset-top))");
       return;
@@ -104,7 +108,16 @@
     const raum=duell && document.querySelector("#room:not([hidden])");
     rand.hidden=((auswahl || duell) && !offen() && !raum) || (seite==="/versteck" && !!document.querySelector("dialog[open]")) ||
       (seite==="/menschheit" && !!document.querySelector("#questbuch[open],#baukasten[open],#kmBlatt[open]"));
-    if(rand.hidden)box.close();
+    if(duell && raum && !offen() && !window.KoopRaum?.spiel){
+      // In der Lobby hat der Ausgang einen eigenen Platz neben dem Raumcode.
+      const platz=document.getElementById("raumMenue");
+      if(platz){
+        platz.hidden=false;
+        platz.onclick=zeige;
+        rand.hidden=true;
+      }
+    }
+    if(rand.hidden&&!raum)box.close();
     // Native Dialoge machen außerhalb liegende Bedienelemente inaktiv.
     const ziel=Array.from(document.querySelectorAll("dialog[open]")).at(-1) ||
       document.fullscreenElement || document.documentElement;

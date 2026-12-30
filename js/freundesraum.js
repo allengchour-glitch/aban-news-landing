@@ -1,0 +1,172 @@
+// Ein gespeicherter Platz pro Arcade-Profil und Gerät. Der Schlüssel steht nie in einer URL.
+window.Freundesraum=(()=>{
+  const el=id=>document.getElementById(id);
+  const key=()=>{
+    try{return "duoPlatz1."+(JSON.parse(localStorage.getItem("abanProfile"))?.aktiv||"gast")}
+    catch{return "duoPlatz1.gast"}
+  };
+  const valid=id=>typeof id==="string"&&/^[a-f0-9]{32}$/.test(id);
+  function lesen(){
+    try{
+      const d=JSON.parse(localStorage.getItem(key()));
+      if(valid(d?.raum)&&typeof d.gast==="boolean"&&typeof d.name==="string")return d;
+    }catch{}
+  }
+  function aktiv(an){
+    try{
+      if(an)sessionStorage.setItem("duoAktiv",key());
+      else sessionStorage.removeItem("duoAktiv");
+    }catch{}
+  }
+  function zurueck(){
+    try{return sessionStorage.getItem("duoAktiv")===key()&&performance.getEntriesByType("navigation")[0]?.type==="reload"}
+    catch{return false}
+  }
+  function karte(){
+    const d=lesen(),link=el("duoZurueck");
+    if(!link)return;
+    link.hidden=!d;
+    if(d)link.textContent="Freundesraum · "+d.name;
+    if(el("duoLoeschen"))el("duoLoeschen").hidden=!d;
+  }
+  if(el("duoLoeschen"))el("duoLoeschen").onclick=()=>{
+    if(!confirm("Raum und privaten Verlauf auf diesem Gerät löschen?"))return;
+    try{localStorage.removeItem(key());aktiv(false);karte()}catch{}
+  };
+  karte();
+  addEventListener("pageshow",karte);
+  addEventListener("storage",karte);
+  if(el("duoChat"))document.documentElement.append(el("duoChat"));
+  function binden(s,d,name,wieder){
+    const profil=key(),gast=s.role!=="host";
+    let platz=d?.fest?d:null,bereit=false,partner=false,angebot="",weg=false;
+    const taste=el("duoMerken"),info=el("duoInfo"),chat=el("duoChat"),log=el("duoLog");
+    let zeilen=Array.isArray(platz?.verlauf)?platz.verlauf.slice(-40):[],neu=0;
+    const senden=m=>s.send({type:"duo1",...m});
+    // Ein Handy kann den Tab beenden, während der alte Datenkanal noch offen aussieht.
+    let zuletzt=Date.now(),tipptBis=0,wegBis=0,letzteTaste=0;
+    const anzeige=()=>{
+      const text=Date.now()<wegBis?name()+" ist kurz weg":Date.now()<tipptBis?name()+" schreibt …":"";
+      el("duoStand").textContent=el("duoHinweis").textContent=text;
+    };
+    function puls(){
+      if(weg||s.status!=="connected")return;
+      senden({pause:document.hidden});
+    }
+    function sichtbar(){
+      zuletzt=Date.now();puls();
+    }
+    document.addEventListener("visibilitychange",sichtbar);
+    const takt=setInterval(()=>{
+      if(document.hidden||s.status!=="connected")return;
+      if(platz&&Date.now()-zuletzt>24000&&Date.now()>wegBis){
+        zuletzt=Date.now();wieder();
+      }else puls();
+    },4000);
+    const tippen=()=>{
+      if(Date.now()-letzteTaste>1500&&s.status==="connected"){
+        letzteTaste=Date.now();senden({tippt:true});
+      }
+    };
+    el("duoInput").oninput=el("message").oninput=tippen;
+    let warten;
+    function signal(m){
+      zuletzt=Date.now();
+      if(m.pause!==undefined)wegBis=m.pause?Date.now()+120000:0;
+      if(m.tippt)tipptBis=Date.now()+3600;
+      clearTimeout(warten);
+      anzeige();warten=setTimeout(anzeige,3800);
+    }
+    function sichern(){
+      if(!platz||profil!==key())return;
+      try{
+        if(lesen()?.raum!==platz.raum)return;
+        localStorage.setItem(profil,JSON.stringify({...platz,verlauf:zeilen}));
+      }catch{info.textContent="Verlauf nur für diese Runde."}
+    }
+    function zeichnen(){
+      log.replaceChildren();
+      const lobby=el("log");lobby.replaceChildren();
+      for(const z of zeilen){
+        const line=document.createElement("div");
+        line.textContent=new Date(z.um).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" · "+z.name+" · "+z.text;
+        lobby.append(line);
+        const p=document.createElement("p"),b=document.createElement("strong");
+        b.textContent=z.name+" · "+new Date(z.um).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+        p.append(b,document.createTextNode(z.text));log.append(p);
+      }
+      lobby.scrollTop=lobby.scrollHeight;log.scrollTop=log.scrollHeight;
+      el("duoText").textContent=neu?"Chat · "+neu:"Chat";
+    }
+    function zeile(von,text,eigen){
+      tipptBis=0;anzeige();
+      zeilen.push({name:von,text,um:Date.now()});
+      if(zeilen.length>40)zeilen.shift();
+      if(!eigen&&!chat.open&&window.KoopRaum.spiel)neu++;
+      zeichnen();sichern();
+    }
+    function malen(){
+      taste.hidden=!!platz||s.status!=="connected";
+      taste.textContent=bereit?"Anfrage zurückziehen":partner?"Raum ebenfalls speichern":"Raum speichern";
+      info.textContent=platz?"Gespeichert · 40 Nachrichten auf diesem Gerät":bereit?"Warte auf Zustimmung …":
+        partner?name()+" möchte diesen Raum speichern.":s.status==="connected"?"Ihr beide bestätigt. Bis zu 40 Nachrichten bleiben auf diesem Gerät.":"";
+      el("duoSenden").disabled=s.status!=="connected";
+    }
+    function speichern(){
+      if(platz||!bereit||!partner||!valid(angebot)||profil!==key())return;
+      zuletzt=Date.now();
+      const daten={raum:angebot,gast,name:name(),verlauf:zeilen};
+      try{localStorage.setItem(profil,JSON.stringify(daten))}
+      catch{info.textContent="Raum konnte nicht gespeichert werden.";return}
+      platz=daten;aktiv(true);karte();malen();
+    }
+    taste.onclick=()=>{
+      if(platz||s.status!=="connected")return;
+      if(!bereit&&lesen()&&!confirm("Bisherigen Freundesraum und lokalen Verlauf ersetzen?"))return;
+      bereit=!bereit;
+      if(!gast&&bereit&&!angebot)angebot=crypto.randomUUID().replaceAll("-","");
+      senden({bereit,angebot:gast?"":angebot});
+      malen();speichern();
+    };
+    s.onMessage(m=>{
+      if(weg||m?.type!=="duo1")return;
+      signal(m);
+      if(platz&&m.neu===true)wieder();
+      if(platz||typeof m.bereit!=="boolean")return;
+      partner=m.bereit;
+      if(gast&&valid(m.angebot))angebot=m.angebot;
+      malen();speichern();
+    });
+    s.onStatus(st=>{
+      if(weg)return;
+      zuletzt=Date.now();
+      if(st!=="connected"){bereit=partner=false;angebot=""}
+      malen();
+    });
+    el("duoText").onclick=()=>{
+      neu=0;chat.showModal();zeichnen();el("duoInput").focus();
+    };
+    el("duoZu").onclick=()=>chat.close();
+    for(const b of el("duoEmoji").children)b.onclick=()=>{
+      if(s.status!=="connected")return;
+      const text=b.textContent;
+      s.send({type:"chat",text});zeile("Du",text,true);
+    };
+    el("duoForm").onsubmit=e=>{
+      e.preventDefault();
+      const text=el("duoInput").value.trim();
+      if(!text||s.status!=="connected")return;
+      s.send({type:"chat",text});zeile("Du",text,true);el("duoInput").value="";
+    };
+    el("duoWechsel").onclick=()=>window.KoopRaum.auswahl();
+    if(platz)aktiv(true);
+    malen();zeichnen();
+    return {zeile,platz:()=>platz,stop(){
+      clearInterval(takt);clearTimeout(warten);
+      document.removeEventListener("visibilitychange",sichtbar);
+      tipptBis=wegBis=0;anzeige();
+      weg=true;chat.close();log.replaceChildren();el("duoInput").value="";
+    }};
+  }
+  return {lesen,aktiv,zurueck,binden,karte};
+})();

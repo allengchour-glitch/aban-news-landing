@@ -982,6 +982,7 @@
     return {
       wire,
       dispose,
+      zurLobby:()=>{if(zentrale)heim()},
       vorschlag,
       auswahl,
       verbunden: () => compatible && !active && wire.status === "connected",
