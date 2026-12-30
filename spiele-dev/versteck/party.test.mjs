@@ -33,3 +33,34 @@ test("Die Hauptstraße und alle sechs Eingänge sind frei. Gebäude blockieren."
     for(let i=0;i<=2;i+=.1)assert.ok(frei(Math.sign(x)*i,z));
   }
 });
+
+test("Nach einem App-Wechsel wartet der Gast auf eine Antwort, tote Kanäle werden ersetzt",async t=>{
+  const {netz}=await import('../../js/versteck/netz.mjs');
+  const {EventEmitter}=await import('node:events');
+  let zeit=30000,pruefe,sichtbar,peer,aktiv,anfragen=0;
+  const original=new Map();
+  const set=(k,v)=>{original.set(k,globalThis[k]);globalThis[k]=v};
+  t.after(()=>{for(const [k,v] of original)if(v===undefined)delete globalThis[k];else globalThis[k]=v});
+  t.mock.method(Date,'now',()=>zeit);
+  set('setInterval',fn=>{pruefe=fn});
+  set('document',{hidden:false,addEventListener:(name,fn)=>sichtbar=fn});
+  set('addEventListener',()=>{});
+  set('Peer',class extends EventEmitter{
+    constructor(){super();peer=this;this.open=true}
+    connect(){
+      aktiv=Object.assign(new EventEmitter(),{open:true,send:()=>anfragen++,close(){this.open=false}});
+      return aktiv;
+    }
+  });
+  const n=netz("test",false,()=>{},()=>{},()=>{},()=>{});
+  peer.emit("open");aktiv.emit("open");
+  document.hidden=true;zeit+=90000;pruefe();
+  assert.equal(anfragen,0);
+  document.hidden=false;sichtbar();
+  assert.equal(anfragen,1);assert.ok(n.offen);
+  aktiv.emit("data",{pong:true});zeit+=8000;pruefe();
+  assert.equal(anfragen,1);assert.ok(n.offen);
+  const alt=aktiv;
+  zeit+=20000;pruefe();zeit+=8000;pruefe();
+  assert.equal(alt.open,false);assert.notEqual(aktiv,alt);
+});

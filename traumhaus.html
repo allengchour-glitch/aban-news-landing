@@ -53,7 +53,7 @@ canvas{display:block}
 .tag{font-size:.8rem;letter-spacing:3px;color:#5a7a9a;text-transform:uppercase;margin-bottom:6px}
 .btn{margin-top:12px;border:0;cursor:pointer;font-weight:800;font-size:1.1rem;padding:14px 34px;min-height:48px;border-radius:14px;color:#fff;background:var(--bern);box-shadow:0 10px 30px rgba(36,28,18,.28)}
 .profil-wahl{display:block;width:100%;margin-top:10px;padding:10px 14px;border:1px solid #d9dccd;border-radius:12px;background:#fff;color:#33413a;font:inherit;font-size:.92rem;text-align:left;cursor:pointer}
-.profil-wahl span{float:right;color:#7a857c;font-size:.82rem}.profil-wahl:hover,.profil-wahl:focus-visible{border-color:#2d5147;outline:none;box-shadow:0 0 0 3px rgba(45,81,71,.15)}
+.profil-wahl span{float:right;color:#49594f;font-size:.82rem}.profil-wahl:hover,.profil-wahl:focus-visible{border-color:#2d5147;outline:none;box-shadow:0 0 0 3px rgba(45,81,71,.15)}
 #profilDlg{position:fixed;inset:0;z-index:100000;background:rgba(24,32,28,.55);display:flex;align-items:center;justify-content:center;padding:16px}#profilDlg[hidden]{display:none}
 .profil-karte{background:#fbfaf4;color:#26322c;border-radius:18px;padding:22px;width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .profil-karte h2{margin:0 0 4px;font-size:1.3rem}.profil-hinweis{margin:0 0 14px;font-size:.86rem;color:#5d6a61}
@@ -401,6 +401,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
 <script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
 <script defer src="/js/sternpass.js?v=7db5241467c0"></script>
+<style>#aban-recht{white-space:nowrap;opacity:1!important;background:#17293cdb!important}#aban-recht a{display:inline-flex;min-height:28px;align-items:center;padding:0 5px}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -766,7 +767,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 var THREE=window.THREE,W=innerWidth,H=innerHeight;
 var stadtSicht=window.TraumSicht?TraumSicht.create(THREE):null;
 var IS_TOUCH=navigator.maxTouchPoints>0;
-var renderer=new THREE.WebGLRenderer({antialias:true});
+
 /* 📱 Handy: Pixelratio auf 1.5 deckeln. Auf einem 3x-Display rendert die Szene sonst
    9x so viele Pixel wie noetig — die teuerste Einzelbremse auf dem Telefon. */
 var _mobil=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<820;
@@ -779,6 +780,7 @@ var _sparHandy=_grafikProfil==="spar"||_grafikProfil==="spar2"||(_mobil&&_grafik
 /* Stufe 2 (Runde 107): nach einem Grafikabsturz („nach paar sekunde nur weiss") startet das Spiel leichter —
    gesetzt vom Knopf „Leichter neu starten" (localStorage th_spar) oder per ?spar2. */
 var _sparStufe=!_sparHandy?0:((_grafikProfil==="spar2"||(!_grafikProfil&&(function(){try{return localStorage.getItem("th_spar")==="2";}catch(e){return false;}})()))?2:1);
+var renderer=new THREE.WebGLRenderer({antialias:_sparStufe<2});
 var LOD_SPAR=_sparStufe>1?0.6:(_sparHandy?0.75:1);   /* Ausblend-Abstaende in lodTakt */
 var LAMP_SPAR=_sparStufe>1?1:2;   /* Punktlichter im Shader (jedes kostet JEDEN Bildpunkt jedes Standard-Materials) */
 var ZOOM_MAX=_sparStufe>1?60:(_sparHandy?80:135);   /* ⚠️ main bei Zoom 135 (probe-bildlast „Weit"): 9'821 Zeichenaufrufe je Bild */
@@ -3256,6 +3258,12 @@ function updRauch(dt){if((++_rauchFrame&1))return;var pp=rauchGeo.attributes.pos
   function _aufwaermen(){
     if(typeof renderer.initTexture!=="function")return;  /* initTexture gibt es seit r117 */
     var neu=_warmSammeln(),imSpiel=!!window._running;
+    // Auf kleinen Geräten nicht neun Stadtansichten vor dem Verbindungsaufbau zeichnen.
+    if(_sparStufe>1&&!imSpiel){
+      _warmSchlange=_warmSchlange.concat(neu.tex);
+      _warmTakt();
+      return;
+    }
     if(neu.mats>0&&!imSpiel){
       try{renderer.compile(scene,camera);}catch(e){}
       _warmZeichnen();}

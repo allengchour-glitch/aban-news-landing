@@ -28,7 +28,7 @@ import {
   punkte,
 } from "./runde.mjs?v=03b7c23998d2";
 import { grafik } from "./bild.mjs?v=7ada4e1e1182";
-import { netz, zufall } from "./netz.mjs?v=27";
+import { netz, zufall } from "./netz.mjs?v=7b86f371e5f7";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
   ui = $("inhalt");

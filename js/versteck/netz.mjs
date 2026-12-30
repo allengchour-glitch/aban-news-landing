@@ -26,7 +26,9 @@ export function netz(code, host, empfang, abgang, meldung, status) {
     }
     gaeste.set(c.peer, c);
     c.on("data", (m) => {
-      if (gaeste.get(c.peer) === c) empfang(c.peer, m);
+      if (gaeste.get(c.peer) !== c)return;
+      if(m?.ping===true){if(c.open)c.send({pong:true});return}
+      empfang(c.peer, m);
     });
     const weg = () => {
       if (gaeste.get(c.peer) === c) {
@@ -49,7 +51,7 @@ export function netz(code, host, empfang, abgang, meldung, status) {
     });
     c.on("data", (m) => {
       if (c !== leitung) return;
-      seit = Date.now();
+      seit = Date.now();probe=0;
       empfang("host", m);
     });
     c.on("error", () => c.close());
@@ -70,6 +72,9 @@ export function netz(code, host, empfang, abgang, meldung, status) {
     if (!bereit) meldung("Raum nicht erreichbar. Zurück und erneut öffnen.");
     else if (!host && !leitung?.open) meldung("Warte auf den Gastgeber …");
   });
+  // Bei einer langen Bildpause erst den Datenkanal prüfen. Gepufferte
+  // Zustände kommen häufig erst nach dem ersten Timer der sichtbaren Seite.
+  let probe=0;
   function prüfen() {
     if (aus) return;
     if (peer.disconnected && !peer.destroyed) {
@@ -77,12 +82,19 @@ export function netz(code, host, empfang, abgang, meldung, status) {
         peer.reconnect();
       } catch {}
     }
-    if (!host && leitung?.open && Date.now() - seit > 9000) leitung.close();
+    if(host||document.hidden)return;
+    if(leitung?.open&&Date.now()-seit>18000){
+      if(!probe){
+        probe=Date.now();
+        leitung.send({ping:true});
+      }else if(Date.now()-probe>6500)leitung.close();
+    }else probe=0;
     verbinden();
   }
+  function sichtbar(){probe=0;prüfen()}
   const timer = setInterval(prüfen, 2200);
   addEventListener("online", prüfen);
-  document.addEventListener("visibilitychange", prüfen);
+  document.addEventListener("visibilitychange", sichtbar);
   function an(id, m) {
     const c = gaeste.get(id);
     if (c?.open) c.send(m);
@@ -193,7 +205,7 @@ export function netz(code, host, empfang, abgang, meldung, status) {
     stop();
     clearInterval(timer);
     removeEventListener("online", prüfen);
-    document.removeEventListener("visibilitychange", prüfen);
+    document.removeEventListener("visibilitychange", sichtbar);
     peer.destroy();
   }
   return {
