@@ -1911,3 +1911,5 @@ name:schulterfreiesmaxikleidärmellos
 pid:16799741215111
 slug:schulterfreies-maxikleid-armellos
 slug:kabelloses-maus-und-tastatur-set-47eff1
+pid:16854271918471
+slug:kunstfellkragen-polsterjacke-aus-polyester

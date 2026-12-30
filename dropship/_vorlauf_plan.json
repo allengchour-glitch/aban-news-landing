@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-30T18:41:36Z",
+ "pruefer_stand": "2026-12-30T21:46:08Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2728,6 +2728,24 @@
    "reserviert_um": "2026-12-30T18:40:04Z",
    "status": "geplant",
    "termin_utc": "2027-01-06T18:40:00Z",
+   "versuche": 1
+  },
+  "pin-20270106T2050": {
+   "basis_utc": "2027-01-06T20:50:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "kunstfellkragen-polsterjacke-aus-polyester",
+    "pid:16854271918471"
+   ],
+   "letzter_versuch": "2026-12-30T21:44:36Z",
+   "mc_ids": [
+    495026202
+   ],
+   "reserviert_um": "2026-12-30T21:44:36Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-06T20:50:00Z",
    "versuche": 1
   },
   "reel_igfb-20261019T1015": {
@@ -6661,6 +6679,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T20:26:47Z",
+ "stand": "2026-12-30T21:46:08Z",
  "version": 1
 }
