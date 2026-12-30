@@ -8,14 +8,14 @@ const DA = "arcade:live:v2:", POST = "arcade:post:v1:";
    Darum steht das Lebenszeichen vor allem im Zwischenspeicher am Standort; KV bekommt es nur alle zehn Minuten. */
 const KV_TAKT = 600, KV_FRIST = 900;
 const POST_FRIST = 180; // so lange wartet eine Einladung
-const ARTEN = ["einladung", "gruss", "ja", "nein", "gleich", ...CHATART];
+const ARTEN = ["freund","einladung", "gruss", "ja", "nein", "gleich", ...CHATART];
 const SPIEL = /^[a-z]{2,16}$/;
 const RAUM = /^(?:[A-HJ-NP-Z]{4}|[A-HJ-NP-Z]{6}|[a-z0-9]{20})$/; // Raumcode oder Nummer eines Zweierteams
 // Eine zeitlich begrenzte Suche pro Online-Profil. Keine Raumcodes im öffentlichen Verzeichnis.
 const SPIELE = ["versteck","kritzelblitz","minigolf","menschheit","wacht","rallye","jump","tempel","rift","lebenspfad","flug","orbital","survivor","traumhaus","minis","wort","bruecke","racer","sprung","park","wildnis","dungeon","zusammen",
   "drei-gewinnt","vier-gewinnt","memory","schere-stein-papier","reaktions-duell","tap-duell","pong","tauziehen","mathe-duell","farb-klick","elfmeter","hoch-tief","simon","schlange-duell","ballon-pump","auto-rennen","maulwurf","quiz-buzzer","stapel-turm","punkte-jagd"];
 const STILE = ["locker","lernen","rekord"];
-const kosten = { pushKey: 12, pushOn: 12, pushOff: 3, platz: 1, schreiben: 18, suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
+const kosten = { pushInfo:3, entfernen:6, bestaetigen:8, pushKey: 12, pushOn: 12, pushOff: 3, platz: 1, schreiben: 18, suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };
 const clients = new Map();
 let minute = 0;
 
@@ -194,10 +194,17 @@ export async function onRequest({ request, env, waitUntil }) {
     if (cost > 150) return reply({}, 429);
     clients.set(id, cost);
 
+    // Nur die Briefnummer zum leeren Push. Die Adresse bleibt beim Push-Dienst.
+    if(action==="pushInfo"){
+      const hinweis=await kv.get("arcade:hinweis:"+token,"json");
+      return reply(hinweis?.bis>Date.now()?hinweis:{});
+    }
     const lager = ablage(origin);
     const lang = token && await digest(token), ich = lang && lang.slice(0, 16);
     if (action === "platz") return reply({beitraege:await platzLesen(kv,lager),ich:ich || ""});
+    const freunde=async wer=>(await kv.get(FREUNDE+wer,"json")||[]).filter(p=>p.bis>Date.now());
     if (action === "list") return reply({
+      ...(ich && data.freunde===true?{freunde:await freunde(ich).catch(()=>[])}:{}),
       players: (await anwesende(kv, lager)).map(p => ({
         id: p.id, name: p.name, bild: bildOk(p.bild), spiel: p.spiel || "", self: p.id === ich,
         lobby: p.lobby || undefined, auto: p.auto || undefined, suche: p.suche?.bis > Date.now() ? p.suche : null,
@@ -215,6 +222,26 @@ export async function onRequest({ request, env, waitUntil }) {
     if (action === "pushKey" || action === "pushOn" || action === "pushOff") {
       if (action !== "pushOff" && !(await profil())?.name) return reply({},409);
       return await pushEinstellung(kv, ich, action, data.endpoint);
+    }
+    if(action==="bestaetigen"||action==="entfernen"){
+      if(typeof an!=="string"||!/^[a-f0-9]{16}$/.test(an)||an===ich)return reply({},400);
+      const [meine,andere]=await Promise.all([freunde(ich),freunde(an)]);
+      const neu=meine.filter(p=>p.id!==an),gegen=andere.filter(p=>p.id!==ich);
+      if(action==="bestaetigen"){
+        const frage=(await kasten(kv,lager,ich)).find(b=>b.art==="freund"&&b.von===an&&b.id===data.brief);
+        const person=await profil();
+        if(!frage||!person?.name||neu.length>=40||gegen.length>=40)return reply({},409);
+        // Eine frühere Zustimmung darf nach dem Entfernen nicht erneut gelten.
+        const verbraucht=FREUNDE+"frage:"+ich+":"+frage.id;
+        if(await kv.get(verbraucht))return reply({},409);
+        await kv.put(verbraucht,"1",{expirationTtl:POST_FRIST});
+        const bis=Date.now()+PUSH_TTL*1000;
+        neu.push({id:an,name:frage.name,bild:frage.bild,bis});
+        gegen.push({id:ich,name:person.name,bild:bildOk(person.bild),bis});
+      }else if(neu.length===meine.length)return reply({},409);
+      await Promise.all([[ich,neu],[an,gegen]].map(([id,liste])=>
+        kv.put(FREUNDE+id,JSON.stringify(liste),{expirationTtl:PUSH_TTL})));
+      return reply({ok:true,freunde:neu});
     }
     if (action === "schreiben") {
       if (data.oeffentlich !== true || typeof data.text !== "string" || !data.text.trim() ||
@@ -261,6 +288,20 @@ export async function onRequest({ request, env, waitUntil }) {
     // Eine neue Nachricht derselben Art vom selben Absender ersetzt die alte.
     const brief = { id: crypto.randomUUID().slice(0, 13), von: ich, name: dialog ? "" : name.trim(), bild: bildOk(bild), art,
       spiel: spiel || "", raum: raum || "", zeit: Date.now() };
+    if(art==="freund"||data.freund===true){
+      const person=await profil();
+      if(!person?.name || !(person.seen>Date.now()-KV_FRIST*1000))return reply({},409);
+      brief.name=person.name;
+      brief.bild=bildOk(person.bild);
+      if(art==="freund"){
+        if(raum||spiel||!(await anwesende(kv,lager)).some(p=>p.id===an))return reply({},409);
+      }else{
+        if(art!=="einladung"||spiel!=="spielraum"||!/^[a-f0-9]{20}$/.test(raum))return reply({},400);
+        const [a,b]=await Promise.all([freunde(ich),freunde(an)]);
+        if(!a.some(p=>p.id===an)||!b.some(p=>p.id===ich))return reply({},403);
+        brief.freund=true;
+      }
+    }
     if (dialog) {
       const profilDaten = await profil();
       if (!profilDaten?.name) return reply({}, 409);
@@ -321,7 +362,7 @@ export async function onRequest({ request, env, waitUntil }) {
       waitUntil((async()=>{
         const sender=await profil();
         if (!sender?.name || sender.seen < Date.now()-KV_FRIST*1000) return;
-        await benachrichtige(kv,lager,an);
+        await benachrichtige(kv,lager,an,brief);
       })().catch(()=>{}));
     }
     return reply({ ok: true });
@@ -330,6 +371,7 @@ export async function onRequest({ request, env, waitUntil }) {
 
 // Pro Gerät ein VAPID-Schlüssel. Der private Teil bleibt im bestehenden KV.
 // Die Browser erhalten einen leeren Web Push (RFC 8030), der Service Worker zeigt einen festen Text.
+const FREUNDE="arcade:freunde:v1:";
 const PUSH="arcade:push:v1:", PUSH_TTL=30*86400;
 function url64(bytes) {
   return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_");
@@ -365,13 +407,16 @@ async function pushEinstellung(kv, ich, art, endpoint) {
   await kv.put(key,JSON.stringify(record),{expirationTtl:PUSH_TTL});
   return reply({ok:true});
 }
-async function benachrichtige(kv,lager,an) {
+async function benachrichtige(kv,lager,an,brief) {
   const sperre="push-pause-"+an;
   if(await lager.lies(sperre))return;
   const record=await kv.get(PUSH+an,"json");
   const u=pushZiel(record?.endpoint);
   if(!u)return;
   await lager.leg(sperre,true,25);
+  // Eine konkrete Einladung pro Benachrichtigung. Normale Zusagen leeren die Zuordnung.
+  const ziel="arcade:hinweis:"+await digest(u.href);
+  await kv.put(ziel,JSON.stringify(brief.freund?{id:brief.id,bis:brief.zeit+POST_FRIST*1000}:{}),{expirationTtl:POST_FRIST}).catch(()=>{});
   const enc=new TextEncoder();
   const json=value=>url64(enc.encode(JSON.stringify(value)));
   const unsigned=json({typ:"JWT",alg:"ES256"})+"."+json({aud:u.origin,exp:Math.floor(Date.now()/1000)+3600,sub:"https://abannews.com/impressum"});
