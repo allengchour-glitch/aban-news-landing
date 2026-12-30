@@ -4300,3 +4300,5 @@ gid://shopify/Product/15509377286529	ok	Smartwatch mit Musiksteuerung & Schrittz
 gid://shopify/Product/15509403009409	ok	LED-Gesichtspflegegerät
 gid://shopify/Product/15510323626369	ok	Smartwatch mit 1.78-Zoll-Display und Anruffunktion
 gid://shopify/Product/15512319918465	ok	Smartwatch für Frauen mit Bluetooth & Herzfrequenz
+gid://shopify/Product/15520410632577	ok	T20 Mini Beamer – Heimkino für unterwegs
+gid://shopify/Product/15523938140545	ok	Mini Projektor
