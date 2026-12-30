@@ -1461,3 +1461,53 @@
 15495121797505	eu-variante-belegt	2026-12-27	Schmales Glätteisen mit Temperaturstufen, blau-silber
 15496332870017	kein-stecker-merkmal	2026-12-27	Hunde-Suchspielzeug in Toasterform
 16853741699463	mehrere-varianten	2026-12-29	Hundespielzeug in Föhnform mit Kordel
+15447561273729	kein-stecker-merkmal	2026-12-30	USB-C-Adapter mit automatischem Ladestopp, bis 140 W
+15447867359617	mehrere-varianten	2026-12-30	Klappbare 3-in-1-Ladestation mit USB-C
+15448809374081	kein-stecker-merkmal	2026-12-30	Lipliner-Set mit 12 matten Farben
+15448843977089	eu-variante-belegt	2026-12-30	Mini-Waffeleisen für Waffelschalen, 10 cm
+15448930189697	mehrere-varianten	2026-12-30	Glättbürste kabellos mit ovalem Bürstenkopf
+15448932614529	kein-stecker-merkmal	2026-12-30	Glättbürste kabellos mit Sprühnebel und Ionen
+15449449136513	mehrere-varianten	2026-12-30	Automatischer Lockenstab mit durchsichtiger Führung
+15449464144257	mehrere-varianten	2026-12-30	Auto-Wasserkocher mit Deckel und Temperaturanzeige
+15450858455425	mehrere-varianten	2026-12-30	Sandwichmaker für runde Sandwiches, 2 Etagen
+15451913159041	kein-stecker-merkmal	2026-12-30	Glättbürste kabellos mit Keramikbeschichtung
+15452708307329	eu-variante-belegt	2026-12-30	Haartrockner mit getrennter Luft- und Wärmeregelung
+15452708569473	mehrere-varianten	2026-12-30	Akku-Glätteisen mit wählbarem Ladesockel
+15452708700545	mehrere-varianten	2026-12-30	Dampfglätteisen mit Display und 5 Temperaturstufen
+15453728178561	kein-stecker-merkmal	2026-12-30	Bluetooth-Audioadapter mit Sende- und Empfangsmodus
+15454106780033	mehrere-varianten	2026-12-30	Akku-Haarschneider mit Ladestation und Anzeige
+15454106845569	mehrere-varianten	2026-12-30	Glätteisen mit Display und schmalen Platten
+15454193353089	eu-variante-belegt	2026-12-30	Warmluftbürste mit breitem Bürstenkopf, 3 Stufen
+15454193582465	kein-stecker-merkmal	2026-12-30	Mini-Glätteisen kabellos für Pony und kurze Haare
+15454204232065	mehrere-varianten	2026-12-30	Automatischer Lockenstab mit Akku und Display
+15454204461441	eu-variante-belegt	2026-12-30	Glättbürste mit Temperaturanzeige und drei Tasten
+15454914937217	eu-variante-belegt	2026-12-30	Glätteisen mit breiten Platten und Leuchtstreifen
+15454915264897	eu-variante-belegt	2026-12-30	Lockenstab 3-in-1 mit Wechselaufsätzen und Handschuh
+15454915854721	mehrere-varianten	2026-12-30	Kabelloses Glätteisen mit abgerundetem Gehäuse
+15454915985793	mehrere-varianten	2026-12-30	Kabellose Glättbürste mit Temperaturwahl
+15497448128897	eu-variante-belegt	2026-12-30	Warmluftbürste mit vier Aufsätzen, 600 W
+15499447239041	mehrere-varianten	2026-12-30	Lockenstab mit Klemme und Temperaturanzeige
+15499594465665	mehrere-varianten	2026-12-30	Glätteisen mit breiten Platten, 130 bis 230 °C
+15500202049921	nur-eu-version	2026-12-30	Lockenstab mit schmaler Klemme für kleine Locken
+15500256477569	mehrere-varianten	2026-12-30	Lockenaufsatz für Haartrockner, 28 mm Durchmesser
+15500256870785	mehrere-varianten	2026-12-30	Lockenstab mit wechselbaren Aufsätzen
+15500437979521	mehrere-varianten	2026-12-30	Magnetischer Ladeständer für das iPhone
+15500438700417	kein-stecker-merkmal	2026-12-30	Kopfhörerständer mit Ladestation für Handy und Uhr
+15500487688577	mehrere-varianten	2026-12-30	Glättbürste mit fester Temperatur von 200 °C
+15500904137089	kein-stecker-merkmal	2026-12-30	Handy-Ladeschale für die Mercedes-Benz A-Klasse
+15500954501505	kein-stecker-merkmal	2026-12-30	Modellbau-Ladegerät mit zwei Kanälen für LiPo-Akkus
+15501022101889	eu-variante-belegt	2026-12-30	Lockenstab mit drei Aufsätzen und 3 Temperaturstufen
+15501023773057	eu-variante-belegt	2026-12-30	Automatischer Lockenstab mit Richtungswahltasten
+15501032980865	mehrere-varianten	2026-12-30	Kabelloses Mini-Glätteisen mit Rautenmuster
+15501033537921	mehrere-varianten	2026-12-30	Lockenstab kabellos und automatisch, mit Display
+15503090319745	mehrere-varianten	2026-12-30	Akku-Nagelfräse mit Ladestation und 6 Aufsätzen
+15506569953665	nur-eu-version	2026-12-30	Wasserkocher aus Edelstahl mit Temperaturwahl, 1.7 l
+15508448543105	eu-variante-belegt	2026-12-30	Epilierer mit Rasierkopf und Gesichtsbürste
+15508448674177	kein-stecker-merkmal	2026-12-30	Epilierer für Damen mit fünf Wechselaufsätzen
+15508465058177	kein-stecker-merkmal	2026-12-30	Alukoffer für Lötkolben TS100 und Lötspitzen
+15509364998529	kein-stecker-merkmal	2026-12-30	Ladeständer mit Bluetooth-Lautsprecher und Wecker
+15509365358977	mehrere-varianten	2026-12-30	Wasserkocher im Retro-Look, 1.2 Liter
+15510327361921	eu-variante-belegt	2026-12-30	Sandwichtoaster 3 in 1 mit Grill- und Waffelplatten
+15522058797441	mehrere-varianten	2026-12-30	Gesichtsreinigungsbürste mit rundem Kopf und Ladeschale
+15523180839297	mehrere-varianten	2026-12-30	Reisewasserkocher in Flaschenform, 600 ml
+15523994993025	kein-stecker-merkmal	2026-12-30	Sandwichtoaster für den Herd mit Antihaftbeschichtung

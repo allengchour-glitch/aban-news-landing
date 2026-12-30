@@ -1,6 +1,6 @@
-## Wache-Lauf 2026-12-29 04:46 UTC
+## Wache-Lauf 2026-12-30 09:49 UTC
 
-Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1826 · verdient: 1616 · klar falsch: 1 (TROCKEN) · unverdient, nicht eindeutig fremd (nur gemeldet): 209
+Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1824 · verdient: 1614 · klar falsch: 1 (TROCKEN) · unverdient, nicht eindeutig fremd (nur gemeldet): 209
 
 ### Klar falsch (erste 100)
 - Cyberpunk-Kostümhelm für Cosplay, verspiegeltes Visier (`tech-style-ganzgesichtsmaske-gold-wings-637300`)
