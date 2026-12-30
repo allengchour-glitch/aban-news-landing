@@ -25906,3 +25906,4 @@ freizeitschuhe-fur-kinder-fruhling-herbst-612500	2512290710301614200	16	11.89	ok
 atmungsaktive-stahlgitter-maske-c1a597	AD2EFFDD-3F6A-4FEC-8E80-ED087865ADE5	16	8.54	ok	landeseite
 elektronischer-esel-pluschtier-mit-fernbedienu-9195cf	025E7EA5-4BA5-4782-9913-0555B5EE9736	7	7.66	ok	landeseite
 kinder-booties-mit-strass-und-weicher-sohle-615400	2512190408471615700	16	10.09	ok	landeseite
+silikon-staubmaske-mit-anti-beschlag-brille-e7048c	42A25103-F78F-4EE9-B456-F085B43BD38D	0	-	KEINE CH-Option → DRAFT	landeseite

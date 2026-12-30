@@ -5594,10 +5594,19 @@
   "tiktok-20270106T1905": {
    "basis_utc": "2027-01-06T19:05:00Z",
    "format": "tiktok",
+   "grund": "",
+   "handle": "schulterfreies-maxikleid-armellos-611300",
+   "handles": [
+    "pid:16799741215111",
+    "schulterfreies-maxikleid-armellos",
+    "schulterfreies-maxikleid-armellos-611300"
+   ],
    "letzter_versuch": "2026-12-30T19:11:44Z",
-   "mc_ids": [],
+   "mc_ids": [
+    494765435
+   ],
    "reserviert_um": "2026-12-30T19:11:44Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-06T19:05:00Z",
    "versuche": 1
   },
@@ -6635,6 +6644,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T19:11:44Z",
+ "stand": "2026-12-30T19:12:04Z",
  "version": 1
 }
