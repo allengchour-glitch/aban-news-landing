@@ -218,7 +218,7 @@
       bar.appendChild(el);
       return el;
     }
-    item("‹ Spiele","arcHome","/spiele.html");
+    item(back ? "Zur Spieleseite" : "‹ Spiele","arcHome","/spiele");
     if (track) {
       var music = item("♫ An","arcMusic");
       music.title = "Hintergrundmusik";
@@ -238,7 +238,7 @@
       box.style.cssText = "background:linear-gradient(#badef4,#fdf9ef 54%);color:#182c48;border:2px solid white;border-radius:24px;padding:20px";
       item("Minispiele","arcMini","/minispiele/index.html");
       item("Zu zweit online","arcZwei","/spiele.html#zu=" + game).title = "Auf zwei Handys spielen";
-      item("Weiter","arcClose").onclick = function () { box.close(); };
+      item("Weiterspielen","arcClose").onclick = function () { box.close(); };
       var title = document.createElement("strong");
       title.textContent = document.title.split("|")[0];
       title.style.cssText="display:block;text-align:center;font:700 18px system-ui;margin:6px 0 14px";
@@ -269,6 +269,7 @@
       document.body.appendChild(back);
       document.documentElement.classList.add("mit-menue"); // Platz für den Knopf, siehe maulwurf.html
       back.textContent = "☰ Menü";
+      back.setAttribute("aria-label","Spielmenü öffnen");
       back.onclick = function () { box.showModal(); };
     }
     else heading.after(bar);
