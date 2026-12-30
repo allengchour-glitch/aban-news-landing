@@ -29,7 +29,9 @@ export function freunde(kompass){
  const raeume=new Map(),liste=new Map(),verbindungen=new Map()
  let raum=gast?einladung:'',offline=!gast&&lese('menschheit.offline')==='1'
  let stadt,spiel,boot,start,peer,wieder,versuch=0,offen=false,server=0,geplant,letzte=0,version=0
- let empfangen=0,rechte=false,host,kanal,anzeige,weg=false
+ let empfangen=0,rechte=false,host,kanal,weg=false,naechster=0,zaehler,ladeprozent=null,team=false
+ const bereit=()=>!!kanal?.open&&empfangen>0
+ const status=()=>offline||!navigator.onLine?'Offline':(gast?bereit():offen)?'Verbunden':gast&&host?'Stadt wird geladen …':'Verbinde …'
  // Ein wechselnder Sitz ist kein Eigentumsnachweis. Der private Wert
  // bleibt bei diesem Gast und der Spielleitung, im Spielstand steht nur sein Hash.
  let sitz=0,folge=0,anfrage,heimId,hof
@@ -44,7 +46,7 @@ export function freunde(kompass){
   clearTimeout(a.uhr);anfrage=null;a.antwort(result)
  }
  function mithelfen(m){
-  if(!kanal?.open||!rechte)return Promise.resolve({error:'Bitte um die Freigabe zum Mitbauen.'})
+  if(!bereit()||!rechte)return Promise.resolve({error:'Bitte um die Freigabe zum Mitbauen.'})
   if(anfrage)return Promise.resolve({error:'Die letzte Aktion wird noch bestätigt.'})
   return new Promise(antwort=>{
    const id=++folge
@@ -54,8 +56,10 @@ export function freunde(kompass){
  }
  // Den gleichen privaten Kanal nutzen. Positionsmeldungen haben weder
  // Schreibrechte auf die Stadt noch Einfluss auf die Spielstandsversion.
- const orte=kompass?.({gast,liste,spiel:()=>spiel,kanal:()=>kanal,sende,name:rufname})
+ const orte=kompass?.({gast,liste,spiel:()=>spiel,kanal:()=>kanal,sende,name:rufname,menue,
+  mitbauen:()=>!gast||bereit()&&rechte})
  const feld=el('dialog')
+ feld.onclose=()=>clearInterval(zaehler)
  feld.oncancel=e=>{if(gast&&!spiel)e.preventDefault()}
  feld.id='mwRaum';feld.setAttribute('aria-label','Freunde')
  feld.addEventListener('keydown',e=>e.stopPropagation())
@@ -77,28 +81,57 @@ export function freunde(kompass){
  }
  function aktualisiere(){
   orte?.abgleich()
-  const zustand=offline?'Offline':(gast?!!host:offen)?'Verbunden':'Verbinde …'
+  const zustand=status()
   document.documentElement.dataset.stadtnetz=offline?'aus':zustand==='Verbunden'?'an':'wartet'
   for(const t of document.querySelectorAll('#menuKey,[data-explore=menu],[data-fuss=menue]'))t.title='Menü · '+zustand
-  if(anzeige)anzeige.textContent=zustand
   if(feld.open)menue()
+ }
+ function zeigeFortschritt(){
+  const balken=feld.open&&feld.querySelector('progress')
+  if(!balken||ladeprozent==null)return
+  balken.max=100;balken.value=ladeprozent
+  feld.querySelector('header small').textContent='Stadt wird geladen · '+ladeprozent+' %'
  }
  function menue(){
   const zu=el('button','×',()=>feld.close())
   zu.setAttribute('aria-label','Schließen')
   const kopf=el('header'),titel=el('div')
-  anzeige=el('small',offline?'Offline':(gast?host:offen)?'Verbunden':'Verbinde …')
+  clearInterval(zaehler)
+  const anzeige=el('small',status())
+  anzeige.setAttribute('role','status')
   titel.append(anzeige,el('h2','Freunde'))
   kopf.append(titel,zu);feld.replaceChildren(kopf)
   if(gast){
-   feld.append(el('p',host?host+' · Gastgeber':'Die Stadt ist noch nicht geöffnet. Wir versuchen es weiter.'),
-    el('p',rechte?'Du darfst mitbauen. Der Gastgeber speichert die Stadt.':'Du schaust zu. Der Gastgeber kann dich mitbauen lassen.'),
-    el('button','Besuch beenden',()=>location.assign('/menschheit')))
    if(!spiel)zu.hidden=true
-   else if(host&&orte)feld.append(orte.liste(feld))
+   if(bereit()){
+    feld.append(el('p',host+' · Gastgeber'),
+     el('p',rechte?'Du darfst mitbauen. Der Gastgeber speichert die Stadt.':'Du schaust zu. Der Gastgeber kann dich mitbauen lassen.'))
+    if(spiel&&orte){
+     if(team)feld.append(orte.treffpunkt())
+     feld.append(orte.liste(feld))
+    }
+   }else if(host){
+    feld.append(el('p',host+' · Gastgeber'))
+    const fortschritt=el('progress')
+    fortschritt.setAttribute('aria-label','Spielstand empfangen')
+    feld.append(fortschritt)
+   }else{
+    feld.append(el('p',navigator.onLine?'Der Gastgeber muss die Stadt geöffnet haben. Wir verbinden dich automatisch.':'Sobald du wieder Internet hast, verbinden wir dich automatisch.'))
+    if(navigator.onLine){
+     const knopf=el('button','Jetzt verbinden',()=>{trennen();verbinde()})
+     const sekunden=()=>{
+      const rest=Math.ceil((naechster-Date.now())/1000)
+      anzeige.textContent=rest>0?'Neuer Versuch in '+rest+' s':status()
+      knopf.disabled=!wieder&&!!peer
+     }
+     sekunden();zaehler=setInterval(sekunden,500)
+     feld.append(knopf)
+    }
+   }
   }else if(offline){
    feld.append(el('p','Du spielst offline. In den Einstellungen kannst du deine Stadt wieder verbinden.'))
   }else{
+   if(liste.size&&orte)feld.append(orte.treffpunkt())
    const teile=el('section'),status=el('output')
    teile.className='mwTeilen'
    const qr=el('canvas')
@@ -125,16 +158,35 @@ export function freunde(kompass){
     row.append(el('b',p.name+' · '+p.nr),el('button',p.darf?'Recht entziehen':'Mitbauen erlauben',()=>{
      if(!liste.has(c))return
      p.darf=!p.darf
+     if(!p.darf)orte?.abmelden(p.nr)
      if(!sende(c,{t:'recht',darf:p.darf}))c.close()
      menue()
     }))
     feld.append(row)
    }
   }
-  if(spiel?.zusammen)feld.append(el('button','Gemeinsam spielen',()=>{feld.close();spiel.zusammen()}))
+  if(spiel?.zusammen&&(!gast||bereit()))feld.append(el('button','Gemeinsam spielen',()=>{feld.close();spiel.zusammen()}))
+  if(gast){
+   const ende=el('button','Besuch beenden',()=>location.assign('/menschheit'))
+   ende.className='mwAbreise';feld.append(ende)
+  }
   if(!feld.isConnected)document.body.append(feld)
   if(!feld.open)feld.showModal()
+  zeigeFortschritt()
  }
+ // Der Rundgang erstellt sein Menü jedes Mal neu und fokussiert es beim Öffnen.
+ document.addEventListener('focusin',e=>{
+  if(!spiel||!e.target.matches?.('#muehlbach .egoMenue'))return
+  const blatt=e.target,leiste=blatt.querySelector('.mKacheln')
+  if(!leiste||leiste.querySelector('[data-fuss=freunde]'))return
+  const b=el('button','',()=>{blatt.querySelector('[data-fuss=menueZu]').click();menue()})
+  b.dataset.fuss='freunde'
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),pfad=document.createElementNS(ns,'path')
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('ico')
+  pfad.setAttribute('d','M8 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M1 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-18a4 4 0 0 1 0 8m2 3a6 6 0 0 1 5 6v1')
+  pfad.setAttribute('fill','none');pfad.setAttribute('stroke','currentColor');pfad.setAttribute('stroke-width','2')
+  svg.append(pfad);b.append(svg,el('span','Freunde'));leiste.append(b)
+ })
  function sende(c,d){
   if(!c?.open)return false
   try{c.send(d);return true}catch{return false}
@@ -147,7 +199,7 @@ export function freunde(kompass){
   while(p.i<json.length&&n++<40&&(c.bufferSize||0)<30&&(c.dataChannel?.bufferedAmount||0)<350000){
    const i=p.i,s=json.slice(i,i+block)
    p.i+=s.length
-   if(!sende(c,{t:'state',v,i,s,end:p.i===json.length})){c.close();return}
+   if(!sende(c,{t:'state',v,i,s,n:json.length,end:p.i===json.length})){c.close();return}
   }
   if(p.i<json.length){p.timer=setTimeout(()=>schreibe(c,p),24);return}
   p.i=0;p.paket=p.danach;p.danach=null
@@ -175,10 +227,12 @@ export function freunde(kompass){
   function beenden(){
    clearInterval(ping);clearTimeout(frist)
    if(!verbindungen.delete(c))return
-   clearTimeout(liste.get(c)?.timer);liste.delete(c)
+   const p=liste.get(c)
+   clearTimeout(p?.timer);liste.delete(c)
+   if(p)orte?.abmelden(p.nr)
    if(gast){
     if(!begruesst)server=1-server
-    kanal=null;host=null;rechte=false;erledigt({error:'Verbindung getrennt.'});spiel?.update();erneut()
+    getrennt();erneut()
    }
    aktualisiere()
   }
@@ -187,7 +241,7 @@ export function freunde(kompass){
   let text='',nr=0,begruesst=false,frist=setTimeout(abbrechen,18000),zuletzt=Date.now(),ab=0
   const ping=setInterval(()=>{
    if(!c.open||!begruesst)return
-   if(Date.now()-zuletzt>60000&&!document.hidden){c.close();return}
+   if(Date.now()-zuletzt>30000&&!document.hidden){abbrechen();return}
    if(gast)sende(c,{t:'ping'})
    else{
     const {world,speed}=spiel.state()
@@ -205,13 +259,16 @@ export function freunde(kompass){
     if(d.t!=='hello'||typeof d.name!=='string'||(!gast&&(liste.size>=MAX||d.token!==raum.slice(32)))){c.close();return}
     clearTimeout(frist);begruesst=true
     if(gast){
-     heimId=null;sitz=d.nr;orte?.anmelden(d.nr)
+     if(!Number.isInteger(d.nr)||d.nr<1||d.nr>MAX)return abbrechen()
+     heimId=null;sitz=d.nr;orte?.anmelden(d.nr);team=d.team===true
+     frist=setTimeout(abbrechen,22000)
      host=d.name.slice(0,24)||'Gastgeber';rechte=false;kanal=c;empfangen=0;versuch=0;clearTimeout(wieder)
     }else{
      const belegt=new Set(Array.from(liste.values(),p=>p.nr))
      const id=[1,2,3,4].find(n=>!belegt.has(n))
      liste.set(c,{name:d.name.trim().slice(0,24)||'Gast',nr:id,darf:false,i:0})
-     sende(c,{t:'hello',name:rufname(),nr:id})
+     sende(c,{t:'hello',name:rufname(),nr:id,team:!!orte})
+     orte?.begruesse(c)
      if(gueltig(d.hof)&&crypto.subtle){
       crypto.subtle.digest('SHA-256',new TextEncoder().encode(d.hof)).then(bytes=>{
        const p=liste.get(c)
@@ -234,6 +291,12 @@ export function freunde(kompass){
       const zeile=feld.querySelector('[data-sitz="'+p.nr+'"] b')
       if(zeile)zeile.textContent=p.name+' · '+p.nr
      }
+     return
+    }
+    if(d.t==='ruf'){
+     const jetzt=Date.now()
+     if(!p.rufzeit||jetzt-p.rufzeit>=2000){p.rufzeit=jetzt;p.rufe=0}
+     if(++p.rufe<=5)orte?.anliegen(p,d)
      return
     }
     if(d.t==='refresh')publish()
@@ -267,11 +330,12 @@ export function freunde(kompass){
    }
    if(kanal!==c)return
    if(d.t==='hof'&&gueltig(d.id)){heimId=d.id;spiel?.update();return}
+   if(d.t==='treffpunkt'&&team){orte?.nachricht(d);return}
    if(d.t==='orte'){
     const neu=orte?.empfang(d.alle)
     if(neu&&host!==neu){
      host=neu
-     if(feld.open)feld.querySelector('p').textContent=host+' · Gastgeber'
+     if(feld.open&&feld.querySelector('p'))feld.querySelector('p').textContent=host+' · Gastgeber'
     }
     return
    }
@@ -281,12 +345,20 @@ export function freunde(kompass){
     return
    }
    if(d.t==='recht'){rechte=d.darf===true;aktualisiere();spiel?.update();return}
-   if(d.t==='clock'){spiel?.clock(d);return}
+   if(d.t==='clock'){if(bereit())spiel?.clock(d);return}
    if(d.t==='hinweis'){spiel?.note(String(d.s).slice(0,120));return}
    if(d.t!=='state'||typeof d.s!=='string'||d.s.length>block||!Number.isSafeInteger(d.v)||d.v<=empfangen)return
    if(d.i===0){text='';nr=d.v}
    if(nr!==d.v||text.length!==d.i||text.length+d.s.length>grenze)return c.close()
    text+=d.s
+   if(!empfangen){
+    if(Number.isSafeInteger(d.n)&&d.n>0&&d.n>=text.length&&d.n<=grenze){
+     const prozent=Math.floor(100*text.length/d.n)
+     if(prozent!==ladeprozent){ladeprozent=prozent;zeigeFortschritt()}
+    }
+    clearTimeout(frist)
+    if(!d.end)frist=setTimeout(abbrechen,22000)
+   }
    if(!d.end)return
    try{
     const daten=JSON.parse(text);text=''
@@ -296,16 +368,29 @@ export function freunde(kompass){
      boot=daten
      if(start){const neu=start;start=null;feld.close();neu()}
     }
+    const erster=!empfangen
     empfangen=nr
+    if(erster){
+     ladeprozent=null;aktualisiere()
+     if(spiel){spiel.update();spiel.note?.(rechte?'Wieder verbunden. Du darfst mitbauen.':'Wieder verbunden. Du schaust zu.')}
+    }
     if(anfrage?.wartet?.v<=nr)erledigt(anfrage.wartet.result)
    }catch{c.close()}
   })
   c.on('close',beenden)
  }
- function trennen(){
-  clearTimeout(wieder);wieder=null;clearTimeout(geplant);geplant=null
-  const alt=peer;peer=null;offen=false;host=null;kanal=null;rechte=false
+ function getrennt(){
+  const warDa=empfangen>0
+  kanal=null;host=null;rechte=false;team=false;empfangen=0;ladeprozent=null
   erledigt({error:'Verbindung getrennt.'})
+  if(gast&&spiel&&warDa){
+   spiel.update()
+   spiel.note?.('Verbindung unterbrochen. Wir versuchen es weiter.')
+  }
+ }
+ function trennen(){
+  clearTimeout(wieder);wieder=null;naechster=0;clearTimeout(geplant);geplant=null
+  const alt=peer;peer=null;offen=false;getrennt()
   orte?.ende()
   for(const p of liste.values())clearTimeout(p.timer)
   liste.clear()
@@ -316,7 +401,9 @@ export function freunde(kompass){
  }
  function erneut(){
   if(wieder||weg||offline||!raum)return
-  wieder=setTimeout(()=>{wieder=null;verbinde()},Math.min(20000,1600*2**Math.min(versuch++,4)))
+  const pause=Math.min(20000,1600*2**Math.min(versuch++,4))
+  naechster=Date.now()+pause
+  wieder=setTimeout(()=>{wieder=null;verbinde()},pause)
  }
  function verbinde(){
   if(offline||weg||!raum||!navigator.onLine||peer&&!peer.destroyed&&(!gast||kanal?.open))return
@@ -369,7 +456,7 @@ export function freunde(kompass){
   gastRaum:gast?{
    mithelfen,
    role:'guest',invited:false,publish(){},close:trennen,
-   get editable(){return !!kanal?.open&&rechte},
+   get editable(){return bereit()&&rechte},
    send(a){return this.editable&&sende(kanal,{t:'act',a,v:empfangen})}
   }:null,
   besuch(fn){start=fn;menue();verbinde()},

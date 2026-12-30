@@ -25,3 +25,31 @@
 body.clean #mwOrte,body:has(#panel:not([hidden]))>#mwOrte,#muehlbach:has(.egoMenue:not([hidden])) #mwOrte{display:none}
 @media(max-height:499px){#mwOrte button,#muehlbach #mwOrte button{width:98px}}
 @media(prefers-reduced-motion:no-preference){#mwOrte button,#muehlbach #mwOrte button{transition:transform .14s linear}}
+
+/* Der Ruf bleibt am Ort. Die Namensschilder wandern mit den Figuren. */
+#mwOrte button.mwZiel,#muehlbach #mwOrte button.mwZiel{--farbe:#ffe09b;background:#ffe09b;color:#243c33;border-color:#965e23}
+#mwOrte button.mwZiel small{color:#78421d}
+#mwOrte button.mwZiel:before{background:#854518}
+#mwOrte button.mwZiel i{background:#fff3d4}
+#mwRaum progress{display:block;width:100%;margin:12px 0;accent-color:#126557}
+#mwRaum button:disabled{opacity:.6;cursor:default}
+#mwRaum .mwRuf{margin:14px 0;padding:13px;background:#e3f1e8;border:1px solid #c1dbcc;border-radius:18px;overflow-wrap:anywhere}
+#mwRaum .mwRuf h3{display:flex;align-items:center;gap:7px;font:850 19px Fraunces,Georgia,serif}
+#mwRaum .mwRuf small{margin-left:auto;background:#fff8da;color:#854518;border-radius:10px;padding:3px 9px;font:850 14px Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#mwRaum .mwRuf p{font-size:14px;margin-top:5px}
+#mwRaum .mwRuf [role=status]{color:#126557;font-weight:800}
+#mwRaum .mwRuf div{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#mwRaum .mwRuf svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#mwRaum .mwRuf button{display:flex;justify-content:center;align-items:center;gap:5px;flex:1 1 auto;padding:9px 7px;border-radius:13px;min-height:44px}
+#mwRaum .mwRuf button:not(:first-child){background:#fffdf3;color:#105647;border:1px solid #c1dbcc}
+#mwRaum .mwRuf [data-ruf]{flex:1 1 0;flex-direction:column;font-size:13px;gap:2px}
+#mwRaum .mwRuf button:focus-visible{outline:3px solid #b35e13;outline-offset:2px}
+@media(max-width:360px){#mwRaum{padding:14px}#mwRaum .mwRuf{padding:10px}#mwRaum .mwRuf button{padding:8px 5px;font-size:13px}}
+#mwRaum>button.mwAbreise{background:transparent;color:#833f27;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:500px){
+ #mwRaum{padding-left:max(20px,calc(49px - 4vw + env(safe-area-inset-left,0px)))}
+ #mwRaum>button{width:100%}
+ #mwRaum>button+.mwAbreise{margin-top:4px}
+}
+/* Die Rundgangansicht versteckt alle übrigen Fenster der Stadt. */
+body:has(>#muehlbach.mbStadt)>#mwRaum[open]{visibility:visible!important}

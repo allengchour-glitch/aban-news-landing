@@ -1,5 +1,5 @@
-import {freunde} from '../v18/duo.js?v=57767b55401c'
-import {kompass} from './kompass.js?v=4fd73cf46eb7'
+import {freunde} from '../v18/duo.js?v=52f94b78b071'
+import {kompass} from './kompass.js?v=f03f513c69d7'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'

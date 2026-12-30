@@ -1,6 +1,9 @@
+import {teamruf} from './teamruf.js?v=202cd6c3c6de'
+
 // Ortsdaten bleiben im privaten WebRTC-Raum. Der Gastgeber vergibt Nummern
 // und Namen. Empfänger können keine Position für einen anderen Gast setzen.
 const arten={karte:'Blick',figur:'Stadt',ego:'Ego',innen:'Im Haus',geschichte:'Kampagne',pause:'Pausiert'}
+const taetigkeiten={holz:'Sammelt Holz',stein:'Bricht Stein',erz:'Schürft Erz',fasern:'Sammelt Fasern',korb:'Sammelt',pflege:'Pflegt',gruss:'Grüßt',suppe:'Kocht',lesen:'Liest',werk:'Arbeitet'}
 const runde=x=>Math.round(10*x)/10
 const grenze=(x,a,b)=>Math.max(a,Math.min(b,x))
 const gastNr=i=>Number.isInteger(i)&&i>=1&&i<=4
@@ -76,10 +79,11 @@ export function anordnung(q,w,h,belegt,bord=h){
  return {...ort,innen:!!da,gedreht:da?Math.atan2(q.x-ort.x,ort.y-q.y):a}
 }
 
-export function kompass({gast,liste,spiel,kanal,sende,name}){
+export function kompass({gast,liste,spiel,kanal,sende,name,menue,mitbauen}){
  const schild=new Map(),raum=document.createElement('div')
  raum.id='mwOrte';raum.setAttribute('role','group');raum.setAttribute('aria-label','Mitspieler auf der Karte')
  let ich=0,uhr,letztes='',zeit=0,empfangen=0,gruppe=[],tafel
+ const rufe=teamruf({gast,liste,spiel,kanal,sende,menue,mitbauen,ich:()=>ich,gruppe:()=>gruppe,pruefeOrt,knopf,meter})
  function springe(nr){
   const p=gruppe.find(p=>p.nr===nr)
   if(p?.ort?.x==null||gast&&Date.now()-empfangen>10000)return
@@ -92,6 +96,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
   if(tafel)tafel.replaceChildren()
  }
  function ende(){
+  rufe.ende()
   clearInterval(uhr);uhr=null;ich=zeit=empfangen=0;letztes=''
   entferne()
  }
@@ -117,7 +122,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    const {b,pfeil,wer,info}=el
    const o=p.ort,stadt=o&&g.stadtname(o.city)
    const q=stadt&&o.x!=null?g.peilung(o):null
-   const was=stadt?o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
+   const was=stadt?o.hand?.bau?'Baut':o.hand?taetigkeiten[o.hand.art]:o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
    const text=q?was+' · '+meter(q.meter):stadt?o.x==null?was:stadt:was
    const a=anordnung(q,innerWidth,innerHeight,belegt,bord||innerHeight)
    const ziel=!!stadt&&o.x!=null
@@ -132,11 +137,12 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    if(tafel?.isConnected){
     let zeile=tafel.querySelector('[data-ort="'+p.nr+'"]')
     if(!zeile){zeile=knopf('',()=>springe(p.nr));zeile.dataset.ort=p.nr;tafel.append(zeile)}
-    const beschriftung=titel(p)+' · '+(stadt||'')+' · '+text+(ziel?' →':'')
+    const beschriftung=titel(p)+' · '+(stadt||'')+' · '+text+(ziel?'\u00a0→':'')
     if(zeile.textContent!==beschriftung)zeile.textContent=beschriftung
     zeile.disabled=!ziel
    }
   }
+  rufe.marke(raum,belegt,bord||innerHeight,anordnung)
   for(const [nr,e] of schild)if(!jetzt.has(nr)){
    e.b.remove();schild.delete(nr)
    tafel?.querySelector('[data-ort="'+nr+'"]')?.remove()
@@ -170,6 +176,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
   male()
  }
  return {
+  ...rufe,
   anmelden(nr){ich=gastNr(nr)?nr:0},
   gastort(p,d,figur){
    const nun=Date.now()
