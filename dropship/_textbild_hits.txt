@@ -23941,3 +23941,12 @@ gid://shopify/Product/15495087849857	110->0	Rucksack mit breiter Klappe und Kont
 gid://shopify/Product/15495106855297	89->0	Fangspiel für Katzen aus Holz mit fünf Hebeln
 gid://shopify/Product/15495108788609	49->1	Schulrucksack mit Schachbrettmuster und Klappe
 gid://shopify/Product/15495190348161	16->0	Glättbürste mit ovalem Kopf und Leuchtanzeige
+gid://shopify/Product/15496331002241	18->1	Glätteisen mit Kammzinken und geriffelten Platten
+gid://shopify/Product/15496381104513	61->3	Damen-Quarzuhr mit achteckigem Gehäuse
+gid://shopify/Product/15496390115713	48->0	Make-up-Pinsel im 18er-Set mit drehbarem Behälter
+gid://shopify/Product/15496398537089	21->1	Haarschneider mit T-förmigem Kopf und vier Kämmen
+gid://shopify/Product/15496427569537	89->0	Fangspiel für Katzen mit fünf oder acht Öffnungen
+gid://shopify/Product/15496530788737	23->1	Katzenrucksack mit rundem Sichtfenster
+gid://shopify/Product/15496580399489	91->2	Solar-Sportuhr mit Leuchtzeigern und Minutenskala
+gid://shopify/Product/15497378988417	49->0	Kamerarucksack mit unterteiltem Objektivfach
+gid://shopify/Product/15497464643969	44->0	Zuckerpeeling im Tiegel mit Schraubdeckel, 100 g
