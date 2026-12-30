@@ -15,7 +15,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=23";
 import { pflaster } from "./landschaft.mjs?v=23";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=c82dde1cff5e";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=836dcc651bbb";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -644,7 +644,7 @@ function treppenBauen(g,n){
     });
   }
 }
-import {bauen} from "./stadt.mjs?v=85237e8ea19f";
+import {bauen} from "./stadt.mjs?v=d9579b48693a";
 function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   const a = menue ? 8 : radius;
   const stadt=platz&&!menue&&!haus&&n===6;
@@ -1231,7 +1231,7 @@ function schiebetueren(sz,feld,n,klang){
   }
   return {bewegen,entfernen(){sz.remove(mesh);mesh.dispose();material.dispose();}};
 }
-import {kulisse as stadtleben} from "./lichtfest.mjs?v=44189c9f04f0";
+import {kulisse as stadtleben} from "./lichtfest.mjs?v=e78d77ca8463";
 export function grafik(canvas,klang) {
   let tueren;
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),

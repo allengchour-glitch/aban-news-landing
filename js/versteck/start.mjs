@@ -26,8 +26,8 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=c82dde1cff5e";
-import { grafik } from "./bild.mjs?v=309f0e31cc7a";
+} from "./runde.mjs?v=836dcc651bbb";
+import { grafik } from "./bild.mjs?v=96b97252511b";
 import { netz, zufall } from "./netz.mjs?v=7b86f371e5f7";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
@@ -214,7 +214,7 @@ function schreiben(p, t) {
 import {party} from "./party.mjs?v=8bc194042a3b";
 const fest=party({stand:()=>s,ich:()=>id,host:()=>host,netz:()=>netzwerk,start:spielStarten,stop:zurAuswahl,
   zeigen:auswahl,verbinden:einladung,dialog,knopf,text,reihe,fenster});
-import {orte} from "./stadt.mjs?v=85237e8ea19f";
+import {orte} from "./stadt.mjs?v=d9579b48693a";
 const stadtweg=knopf("Stadtplan",()=>stadtmenue(null));
 stadtweg.id="stadtweg";stadtweg.hidden=true;
 document.body.append(stadtweg);
@@ -246,7 +246,7 @@ function entdecke(){
   if(p)p.stern=besuche.size===orte.length;
   if(!host)melden();
 }
-import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=44189c9f04f0";
+import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=e78d77ca8463";
 const wechsellicht=["Automatisch","Tag","Nacht"];
 let ergebnisBis=0,vorschlag,stempel="",uhr=performance.now();
 const anfrage=knopf("",()=>{

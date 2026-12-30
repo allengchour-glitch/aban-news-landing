@@ -94,7 +94,7 @@ const hoefe = [
   [[".....",".F.SS","...SS",".D...",".D.B."],["..B..","S..FF","S....","..DD.","E...."]],
   [[".....",".N.HH","...HH",".B..W",".E.V."],[".W...","..HH.","E.HH.","....T","..PN."]],
 ];
-import {stadtplan} from "./stadt.mjs?v=85237e8ea19f";
+import {stadtplan} from "./stadt.mjs?v=d9579b48693a";
 export function karte(n, a = randfeld, platz=false, planNr=0) {
   if(platz&&n===6&&a===randfeld)return kollision(stadtplan(a),a);
   if(!platz){
