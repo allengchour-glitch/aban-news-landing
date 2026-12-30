@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 552,
-  "updatedAt": "2026-12-30T13:11:46Z",
+  "revision": 553,
+  "updatedAt": "2026-12-30T18:28:21Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -106944,6 +106944,2107 @@
     },
     "logCommit": "17a1df5747ad99696516039917bf822313941ce0",
     "notesCommit": "507fd380a7be1625d3a50d7fa61f0308700f4bad",
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false
+  },
+  "addendum553": {
+    "run": "R553",
+    "at": "2026-12-30T18:28:21Z",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "name": "LuxeStyle",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. Vertretung R551 bis 03.01.2027 um 21 Uhr Zürich. ChatGPT prüft, Muse Browser, Film und Anzeigenentwürfe. Einmalige Rückgabe im letzten regulären Lauf davor.",
+    "postbox": {
+      "before": 376,
+      "filesVerified": [
+        {
+          "file": "Katalog553.xlsx",
+          "title": "CHATGPT_2026-12-30_1927_an-inhaber_katalog-205-artikel-und-kaufwege-r553.xlsx",
+          "id": "1fI98zJhQtNA0S5MKl790G_Kx2YC_AjPQ",
+          "url": "https://drive.google.com/file/d/1fI98zJhQtNA0S5MKl790G_Kx2YC_AjPQ/view",
+          "sha": "de6eed00dacbd29b2d009d898c53ee140523622b09d61325bb6492734a0e4166"
+        },
+        {
+          "file": "Korb553.md",
+          "title": "CHATGPT_2026-12-30_1921_an-inhaber_rattankorb-fr-und-katalog-nachtrag-r553.md",
+          "id": "1JWzBlnGujXDisVoLyJlFh_b110j6PBkK",
+          "url": "https://drive.google.com/file/d/1JWzBlnGujXDisVoLyJlFh_b110j6PBkK/view",
+          "sha": "22645aae934218bfa867a44a975926ea8aa398fe3cf67e105248e2cb7d5f6d78"
+        },
+        {
+          "file": "Loewe553.md",
+          "title": "CHATGPT_2026-12-30_1925_an-muse_loewenrucksack-farbwahl-r553.md",
+          "id": "1XIr8lAtGGyWMIijaEPVQK7jZbeANHl1i",
+          "url": "https://drive.google.com/file/d/1XIr8lAtGGyWMIijaEPVQK7jZbeANHl1i/view",
+          "sha": "22583e5aa9caa8e76c2fb8f398ddd02660dd06ad782b1dd5bf1d66c23ad14852"
+        },
+        {
+          "file": "Cascade553.zip",
+          "title": "CHATGPT_2026-12-30_1918_an-muse_cascade-bild-222-r553.zip",
+          "id": "1t6LSBZj0ScEH_kVgxu-8rZujOMzjOMWZ",
+          "url": "https://drive.google.com/file/d/1t6LSBZj0ScEH_kVgxu-8rZujOMzjOMWZ/view",
+          "sha": "aab604902e523f18fcc135e479e428bcc1b478ff05819f47639f2a0f4d2fbe30"
+        }
+      ],
+      "handovers": "Version 3 vom 26.12. 18:03:36Z. Vertretung 1UxeHUmskdWLOMBtUKPweRy3-lgueg5TS und beide Übergaben 1931 gelesen. Kein neuer Inhaberentscheid zu diesen Objekten. Keine parallele Übergabe an Claude. Eingang eines weiteren Muse-Dossiers offen.",
+      "receiptConfirmedByMuse": false
+    },
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "R552 bis 2026-12-30T13:00:17Z berücksichtigt. In Shopify first 4, CREATED_AT aufsteigend, keine Statusfilter. Nach 13:00:17Z bis 18:08:37Z einschliesslich keine Zeile und hasNextPage=false. Kein Treffer bis 19.08.37 Uhr Zürich. Später unbekannt.",
+      "queried": true,
+      "filter": "created_at:>'2026-12-30T13:00:17Z' created_at:<='2026-12-30T18:08:37Z'",
+      "checkedThrough": "2026-12-30T18:08:37Z",
+      "nextCreatedAtStrictlyAfter": "2026-12-30T18:08:37Z",
+      "next": "Nur nach 2026-12-30T18:08:37Z im nächsten regulären Shoplauf."
+    },
+    "KAUFZIEL_20261226": {
+      "status": "ERREICHT",
+      "stop": true,
+      "source": "addendum546",
+      "queried": false
+    },
+    "LX1059": {
+      "status": "OFFEN für Transportnachweis",
+      "shopify": "FULFILLED, SUCCESS, fortura-59774, eine Packung à 10, DPD mit Sendungsnummer. Kein Transportbeginn oder Zustellzeitpunkt, Ereignisse leer ohne Folgeseite.",
+      "createdAtFulfillment": "2026-12-29T15:37:53Z",
+      "source": "Shopify #1059, Fortura 1a255947a9ef29e8 und gezielte Lieferantenprüfung. Kein neuer Übergabebeleg. Keine Kundenmail.",
+      "next": "Auf Versandereignis prüfen. Kein Kontakt oder Statuswechsel."
+    },
+    "UID": "1a223f0a80181312 und BFS. Keine neue UID-Antwort.",
+    "dailyRead": {
+      "use": "addendum550.dailyRead vom 30.12.2026 inklusive §19, §27–29, Bio-Seite 1 und Altbeitrag. Keine wiederholten Tagesberichte.",
+      "Klaviyo": "Beide Verbindungen UNAUTHORIZED vor Metriksuche. Placed Order, Flows, Capture und Sync unbekannt. Keine USD/CHF-Summe.",
+      "CJ_EU": "R550 Skript geprüft. Zugang unbekannt, keine neue Anfrage."
+    },
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "connected": [
+        {
+          "id": "210009373085270016",
+          "projectId": "210007068004843520",
+          "externalAccountId": "1049840534888592",
+          "platform": "FACEBOOK",
+          "username": "LuxeStyle CH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008673651523584",
+          "projectId": "210007068004843520",
+          "externalAccountId": "29462330360075408",
+          "platform": "INSTAGRAM",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009039914926080",
+          "projectId": "210007068004843520",
+          "externalAccountId": "1111333782956748766",
+          "platform": "PINTEREST",
+          "username": "luxestyleCH",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210009771783225344",
+          "projectId": "210007068004843520",
+          "externalAccountId": "29590745807218689",
+          "platform": "THREADS",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        },
+        {
+          "id": "210008200345288704",
+          "projectId": "210007068004843520",
+          "externalAccountId": "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon",
+          "platform": "TIKTOK",
+          "username": "luxestyle.ch",
+          "status": "CONNECTED"
+        }
+      ],
+      "windows": [
+        {
+          "from": "2026-12-30T18:00:00Z",
+          "endExclusive": "2027-01-02T23:00:00Z",
+          "byChannel": {
+            "FACEBOOK": [],
+            "INSTAGRAM": [],
+            "PINTEREST": [],
+            "THREADS": [],
+            "TIKTOK": []
+          }
+        },
+        {
+          "from": "2027-01-02T23:00:00Z",
+          "endExclusive": "2027-01-06T23:00:00Z",
+          "byChannel": {
+            "FACEBOOK": [],
+            "INSTAGRAM": [],
+            "PINTEREST": [],
+            "THREADS": [],
+            "TIKTOK": []
+          }
+        }
+      ],
+      "woop": [
+        {
+          "platform": "THREADS",
+          "socialAccountId": "210009771783225344",
+          "socialAccountPostId": "210388415038881792",
+          "postId": "210388415013715968",
+          "deliveryStatus": "PUBLISHED",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "externalPostId": "18119951788841822",
+          "externalPostUrl": "https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh",
+          "deliveryCompletedAt": "2026-12-28T10:00:53Z",
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          }
+        },
+        {
+          "platform": "THREADS",
+          "socialAccountId": "210009771783225344",
+          "socialAccountPostId": "210388515756703744",
+          "postId": "210388515735732224",
+          "deliveryStatus": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-30T10:00:00Z"
+          }
+        },
+        {
+          "platform": "THREADS",
+          "socialAccountId": "210009771783225344",
+          "socialAccountPostId": "210388467136331776",
+          "postId": "210388467115360256",
+          "deliveryStatus": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-29T10:00:00Z"
+          }
+        },
+        {
+          "platform": "THREADS",
+          "socialAccountId": "210009771783225344",
+          "socialAccountPostId": "210388365453819904",
+          "postId": "210388365420265472",
+          "deliveryStatus": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "globalSchedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-27T10:00:00Z"
+          }
+        }
+      ],
+      "boards": [
+        {
+          "id": "1111333714239531707",
+          "name": "Schmuck & Accessoires"
+        },
+        {
+          "id": "1111333714239114033",
+          "name": "Wohnen & Deko"
+        }
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt in der Liste",
+      "status": "Vier Kanalbeiträge vollständig und einzeln gelesen. Ein alter Wecker geliefert, drei Entwürfe. Keine aktiven Termine in beiden Fenstern auf fünf Kanälen. Altbestand separat ungeklärt.",
+      "legacy": "Metricool 6227837 verlangt Neuanmeldung. 84 interne Zeitfenster mit 95 IDs, davon 33 umnummeriert, davon eine zweimal. 7 alte UUIDs, keine aktuelle Zustellung daraus ableitbar. 80 gemeinsame Fenster mit R552 unverändert. Plan bis 06.01.2027 18.15 Zürich. Keine erneute Einplanung.",
+      "planSHA": "e1b7b3aef055e7c73167701da7a48be209585963",
+      "holdMain": "caef8e7e, 22 Einträge. Alt-Abgleich nur teilweise möglich.",
+      "renumberSHA": "f5e2270f9bda5273ce9ecad91a255401b48f3570",
+      "archiveSHA": "51fb280316cf11a94648cafead341e254bbb7dfdfe9a3de98aa92201f25a6a62",
+      "dueInternal": [
+        "Pin 479577050 / 4512843752945960577",
+        "YT 479762721 / 8972482904429184078",
+        "Pin 489558382 ohne belegte aktuelle UUID",
+        "FB 479778554 / -910797388335789769. Bildreel und Licht auf Gold ausserhalb Cascade im Archiv. Nicht übernehmen."
+      ],
+      "nextArchive": [
+        "30.12. 19.40 ZH Pinterest 479577896, UUID 8993496673218347083, 16822087483783. Foto 78728692236679 mit mehreren Körben. Enthalten ist einer. Lieferumfang vor erneuter Nutzung richtigstellen.",
+        "30.12. 20.05 ZH TikTok 486555306, UUID unbekannt. Smart Egg 15450835648897 rueckhol-0907. Original hörbar, historisch Presentation 56/0 und falsche Musik. Keine Freigabe, nicht nachsenden. Nach Neuanmeldung Original prüfen."
+      ],
+      "tikTokHistoricalOnly": [
+        [
+          "2026-12-30T19:05:00Z",
+          "486555306",
+          "Presentation",
+          "56",
+          "0"
+        ],
+        [
+          "2026-12-31T07:05:00Z",
+          "488871027",
+          "Menina super dimais",
+          "60",
+          "0"
+        ],
+        [
+          "2027-01-03T19:05:00Z",
+          "479566796",
+          "Neon Nights",
+          "98",
+          "0"
+        ],
+        [
+          "2027-01-05T07:05:00Z",
+          "491622952",
+          "Christmas",
+          "39",
+          "0"
+        ],
+        [
+          "2027-01-06T07:05:00Z",
+          "493666568",
+          "Summer Vlog",
+          "86",
+          "0"
+        ]
+      ],
+      "register": "Unbekannt, keine Initialisierung. Kristallfassung lokal nicht vorhanden. Sperren unverändert. Keine Wiederholung."
+    },
+    "SEO-KAUFWEG": {
+      "id": "R553-RATTAN",
+      "source": "dropship/_pinterest_pins.txt Zeile 157, Rattankorb 16822087483783, Artikel 1001922003329, Shopify und öffentlicher DE/FR-Abruf mit mobiler Kennung",
+      "url": "https://luxestyle.ch/products/rattan-aufbewahrungskorb-nordischer-stil-605100",
+      "article": "https://luxestyle.ch/blogs/ratgeber/wohnen-gemutlich-einrichten-deko-tipps-fur-jeden-raum",
+      "beforeAfter": "DE und FR je vier unveränderte unterschiedliche Produktziele, davon keines für den Korb. Kein Eingriff im Ratgeber.",
+      "variants": [
+        [
+          "68633682968967",
+          "L: 40x40x40 cm",
+          "70.90",
+          "78728692466055",
+          true,
+          false,
+          "CONTINUE"
+        ],
+        [
+          "68633683001735",
+          "M: 34x34x35 cm",
+          "70.90",
+          "78728692498823",
+          true,
+          false,
+          "CONTINUE"
+        ],
+        [
+          "68633683034503",
+          "S: 28x28x32 cm",
+          "70.90",
+          "78728692531591",
+          true,
+          false,
+          "CONTINUE"
+        ]
+      ],
+      "readback": "Acht DE/FR-URLs für Start und L/M/S. CHF 70.90, Variantenfoto, Auswahl, Knopf, Formular und Canonical korrekt. Vorschau 78728692236679 zeigt mehrere Körbe. Lieferumfang ein Stück. FR Titel, Text und Meta in Deutsch, leere Übersetzungen.",
+      "digestBefore": [
+        [
+          "title",
+          "e8579a4f5110f20f5b102e7654cb8a4389c501f026d89f2d1d529c731ae992e5"
+        ],
+        [
+          "body_html",
+          "a458ff5d19df2b3d8ca007f04a5df57cb384ce35f066598aeabe1b566b8936fb"
+        ],
+        [
+          "meta_description",
+          "e4530f7de52f16f9b8ba6ef98c87832b8afaa3edef16f40b6ac9c2aae7eeef68"
+        ]
+      ],
+      "proposedFR": {
+        "title": "Panier de rangement tressé avec deux anses",
+        "body_html": "<p>Ce panier ouvert permet de ranger vos livres, vos magazines ou un plaid. Choisissez la taille qui convient à votre espace. Le panier est vendu à l’unité. Certaines photos montrent plusieurs tailles ensemble.</p>\n<h3>Caractéristiques</h3>\n<ul>\n<li>Deux anses latérales</li>\n<li>Bord supérieur tressé</li>\n<li>Trois tailles au choix</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Dimensions par taille</h4>\n<ul>\n<li>S (28 × 28 × 32 cm)</li>\n<li>M (34 × 34 × 35 cm)</li>\n<li>L (40 × 40 × 40 cm)</li>\n</ul>\n</div>",
+        "meta_description": "Panier de rangement tressé à deux anses pour les livres, les magazines ou un plaid. Trois tailles au choix, de S à L. Vendu à l’unité."
+      },
+      "approval": "Nur diese drei FR-Felder vorgelegt, Frage 1 in CHATGPT_2026-12-30_1921_an-inhaber_rattankorb-fr-und-katalog-nachtrag-r553.md. Ausstehend, vor einer Umsetzung Identität, Ausgangsdaten, leere Übersetzungen und Bilder erneut prüfen und öffentlich nachlesen.",
+      "siteChanges": false
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-30",
+      "format": "Instagram Reel",
+      "subject": "Cascade Modell 1",
+      "baseline": "R516 Wanduhr 112 Aufrufe Ø 3,165 s und Rosen 23 Ø 2,039 s. Aktuelle Sehdauer offen.",
+      "onlyChange": "Erste Einblendung «Was hält den Tropfen?»",
+      "review": "Erster Tagesabruf ab bestätigter Publikation + 72 h. Keine Verkaufsableitung.",
+      "reference": "addendum550.SOCIAL_WACHSTUM_1212. Keine neue Kennzahlenabfrage oder Testauslieferung.",
+      "last": "Keine Auslieferung des Masters. Unveränderte Vergleichsfrage, keine zweite Testvariable. Alle Metriken aus R550."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "referenceSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "priceCHF": "26.90",
+      "status": "ACTIVE, 16 aktuelle Tags ohne Sperre, CONTINUE, untracked. Vier Bilder und Altvideo 69697518698881 wie zuvor. Materialeingang leer. Kein Original oder Rechtebeleg hinzugekommen. Kein Masterexport.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur.",
+      "board": "1111333714239531707 Schmuck & Accessoires, WoopSocial für luxestyleCH bestätigt.",
+      "cut": "A «Was hält den Tropfen?» oder B «Folge dem Licht.» Lokaler Vergleich zeigt Bild 222 bei Zeitbasis 1/30 noch sichtbar. 1/1000 vor dem ASS-Filter und Rückkehr zu 1/30 korrigiert alle vier Textspuren. 2160/2160 Kontrollpunkte und 12 UTM-Ziele. Produktbild 77410490384775, Vorschau 69696931332481 auf Beschnitt prüfen.",
+      "next": "Muse braucht A ab 11 s, B ab 8 s, C ab 7 s, Rechte und Abnahme. Keine Freigabe oder Ausspielung. Schnittnachtrag 1t6LSBZj0ScEH_kVgxu-8rZujOMzjOMWZ"
+    },
+    "KATALOG_66486_20261230": {
+      "asOf": "2026-12-30",
+      "source": "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x",
+      "baselineCount": 66485,
+      "scope": "Nur aktueller Paketbestand, keine Vollabfrage. Ein Abgleich gegen den Bestand ist kein Nachweis vollständiger visueller Bearbeitung.",
+      "referenceDocs": [
+        "1GIBdDq1h_B2mesQX6PVD9I-MC-aXiYmC",
+        "1Ff9lFrsOpqOqQhyk9agwHzB-lZfs83_u",
+        "130Xq9dU65yHBx8PS3jh0cB0zvDLh8jLY",
+        "1XpoW9Q3hz4_I3WiErIEZmVbys2jLt2f1"
+      ],
+      "guideSHA": "d95b36a5f5e01dfc9ae9ab6ac9a8a0ec5b01e667",
+      "priorityNoteSHA": "d25db6d98f037651bcf1c884d7c6e239c4e0a948",
+      "validatorSHA": "6adc422d59d34bdd8f283f7c78c7124d4ef97661",
+      "numberedPR": [
+        3685,
+        "draft",
+        "350079e11628812a24e99af606507d51e62b8225"
+      ],
+      "modePR": [
+        3819,
+        "draft",
+        "f0af1134860e4def562e3afd08f524f7e51963ea"
+      ],
+      "proof": "https://drive.google.com/file/d/1fI98zJhQtNA0S5MKl790G_Kx2YC_AjPQ/view",
+      "columns": [
+        "Paket",
+        "IDs",
+        "zuvor nicht in Paketen",
+        "neue Textentwürfe",
+        "Text belassen",
+        "Bildwechsel vorgeschlagen",
+        "Alt-Texte",
+        "Klärfälle",
+        "zurückgestellt",
+        "aktuelle Kartenbilder",
+        "Varianten"
+      ],
+      "rows": [
+        [
+          "80",
+          6,
+          0,
+          5,
+          0,
+          3,
+          5,
+          5,
+          1,
+          25,
+          19
+        ],
+        [
+          "39",
+          99,
+          99,
+          97,
+          1,
+          98,
+          98,
+          45,
+          1,
+          405,
+          237
+        ],
+        [
+          "40",
+          100,
+          100,
+          97,
+          0,
+          92,
+          97,
+          44,
+          3,
+          410,
+          269
+        ]
+      ],
+      "commits": [
+        [
+          "80",
+          "710f43dda818964bfa4b41357119a9fface0043c",
+          "b9ec406726e0f274083ce81d2adee0a7f2cc4bae",
+          "52b0c8500b2978c53812f20e1ce918a98ba1ffd6",
+          "https://github.com/allengchour-glitch/aban-news-landing/blob/52b0c8500b2978c53812f20e1ce918a98ba1ffd6/dropship/codex-auftrag-2812/aus_80.jsonl"
+        ],
+        [
+          "39",
+          "10ed33b93855436b75ccaae07483c9b398f89540",
+          "15201f27c1225a5a4e947a7fbbb5bf4014ad97e3",
+          "549349feb3be291d1da23b7631659141e79913d7",
+          "https://github.com/allengchour-glitch/aban-news-landing/blob/549349feb3be291d1da23b7631659141e79913d7/dropship/codex-auftrag-2812/aus_39.jsonl"
+        ],
+        [
+          "40",
+          "2523533b9577538759b907c518c0996e90f1232e",
+          "512a8ceda56ffd39b05cb0c7b4bef63ca8d5e052",
+          "350079e11628812a24e99af606507d51e62b8225",
+          "https://github.com/allengchour-glitch/aban-news-landing/blob/350079e11628812a24e99af606507d51e62b8225/dropship/codex-auftrag-2812/aus_40.jsonl"
+        ]
+      ],
+      "previous": "80 enthielt zunächst 17 Nachprüfungen. a828e8bd423bc06c870c27ed629b976f8cf037c0 abgelöst durch 52b0c8500b2978c53812f20e1ce918a98ba1ffd6. 80/1–11 und 39/54 gemäss aktualisierten Eingaben entfernt. Printful schützen. Nr. 12–17 sind in 33/35/36/37 bereits als vorbehalten erfasst, nicht doppelt zählen.",
+      "review": "205 aktive IDs, 525 Varianten, 840 Kartenbilder gesichtet und gegen URL und Media-ID geprüft. 106 Entwürfe, 94 Klärfälle, fünf zurückgestellt. 199 neue IDs, sechs Nachprüfungen. Keine Freigabe und keine Ausführung.",
+      "idFields": [
+        "Paket",
+        "Nummer aus Quelle",
+        "updatedAt UTC",
+        "Status",
+        "Entwurfsbild-ID oder null"
+      ],
+      "ids": {
+        "15509905899905": [
+          80,
+          12,
+          "2026-12-30T00:31:01Z",
+          "Klärung",
+          "70628628693377"
+        ],
+        "16778002203015": [
+          80,
+          13,
+          "2026-12-29T00:42:38Z",
+          "Klärung",
+          "78441802006919"
+        ],
+        "16777577562503": [
+          80,
+          14,
+          "2026-12-29T00:43:02Z",
+          "Klärung",
+          "78439583613319"
+        ],
+        "16733438607751": [
+          80,
+          15,
+          "2026-12-27T07:39:41Z",
+          "Klärung",
+          "78178004074887"
+        ],
+        "15525509497217": [
+          80,
+          16,
+          "2026-12-30T17:48:10Z",
+          "Klärung",
+          "70814318068097"
+        ],
+        "16741854740871": [
+          80,
+          17,
+          "2026-12-28T21:30:35Z",
+          "Zurückgestellt",
+          null
+        ],
+        "16743518667143": [
+          39,
+          1,
+          "2026-12-29T00:36:50Z",
+          "Entwurf",
+          "78236198109575"
+        ],
+        "15508670349697": [
+          39,
+          2,
+          "2026-11-28T09:49:50Z",
+          "Klärung",
+          "70617932824961"
+        ],
+        "16743498514823": [
+          39,
+          3,
+          "2026-12-29T00:36:41Z",
+          "Klärung",
+          "78241152598407"
+        ],
+        "16651363156359": [
+          39,
+          4,
+          "2026-12-02T04:31:58Z",
+          "Entwurf",
+          "77776857432455"
+        ],
+        "16615208616327": [
+          39,
+          5,
+          "2026-12-28T12:32:23Z",
+          "Entwurf",
+          "77494774104455"
+        ],
+        "16817785504135": [
+          39,
+          6,
+          "2026-12-27T16:37:27Z",
+          "Entwurf",
+          "78714842251655"
+        ],
+        "16615819280775": [
+          39,
+          7,
+          "2026-12-28T12:33:16Z",
+          "Entwurf",
+          "77496826560903"
+        ],
+        "15504172319105": [
+          39,
+          8,
+          "2026-12-03T07:15:49Z",
+          "Entwurf",
+          "70586937377153"
+        ],
+        "15497430827393": [
+          39,
+          9,
+          "2026-12-27T03:13:13Z",
+          "Entwurf",
+          "70523165704577"
+        ],
+        "15501946257793": [
+          39,
+          10,
+          "2026-12-29T10:41:43Z",
+          "Klärung",
+          "70559516459393"
+        ],
+        "16817637622151": [
+          39,
+          11,
+          "2026-12-27T15:07:35Z",
+          "Klärung",
+          "78714102186375"
+        ],
+        "16647469465991": [
+          39,
+          12,
+          "2026-12-28T12:35:01Z",
+          "Klärung",
+          "77719004053895"
+        ],
+        "16648448475527": [
+          39,
+          13,
+          "2026-12-13T22:55:11Z",
+          "Entwurf",
+          "77721724354951"
+        ],
+        "16648135704967": [
+          39,
+          14,
+          "2026-12-13T22:54:54Z",
+          "Entwurf",
+          "77720601592199"
+        ],
+        "16651428430215": [
+          39,
+          15,
+          "2026-12-27T07:57:33Z",
+          "Klärung",
+          "77776939549063"
+        ],
+        "16614888243591": [
+          39,
+          16,
+          "2026-12-29T00:32:19Z",
+          "Entwurf",
+          "77503342182791"
+        ],
+        "15494224511361": [
+          39,
+          17,
+          "2026-12-29T00:57:22Z",
+          "Klärung",
+          "70487821975937"
+        ],
+        "16615206257031": [
+          39,
+          18,
+          "2026-12-28T12:32:23Z",
+          "Klärung",
+          "77494772760967"
+        ],
+        "15496360657281": [
+          39,
+          19,
+          "2026-12-13T21:09:26Z",
+          "Entwurf",
+          "70509222101377"
+        ],
+        "16652103156103": [
+          39,
+          20,
+          "2026-12-30T14:28:22Z",
+          "Klärung",
+          "77778039570823"
+        ],
+        "16647789412743": [
+          39,
+          21,
+          "2026-12-28T12:35:08Z",
+          "Entwurf",
+          "77719989223815"
+        ],
+        "15520406372737": [
+          39,
+          22,
+          "2026-12-30T04:22:28Z",
+          "Klärung",
+          "70719042683265"
+        ],
+        "16650195140999": [
+          39,
+          23,
+          "2026-12-27T13:32:35Z",
+          "Entwurf",
+          "77769118089607"
+        ],
+        "16798284841351": [
+          39,
+          24,
+          "2026-12-29T00:45:25Z",
+          "Klärung",
+          "78617438421383"
+        ],
+        "16644912349575": [
+          39,
+          25,
+          "2026-12-13T22:53:44Z",
+          "Klärung",
+          "77707480924551"
+        ],
+        "16614858260871": [
+          39,
+          26,
+          "2026-12-03T07:27:03Z",
+          "Klärung",
+          "77494341632391"
+        ],
+        "15508513292673": [
+          39,
+          27,
+          "2026-12-01T05:41:50Z",
+          "Entwurf",
+          "70616175214977"
+        ],
+        "15518628905345": [
+          39,
+          28,
+          "2026-12-01T22:20:13Z",
+          "Klärung",
+          "70699557650817"
+        ],
+        "16817727537543": [
+          39,
+          29,
+          "2026-12-28T20:33:09Z",
+          "Klärung",
+          "78714393854343"
+        ],
+        "16817757356423": [
+          39,
+          30,
+          "2026-12-28T08:47:51Z",
+          "Entwurf",
+          "78714583253383"
+        ],
+        "15491407774081": [
+          39,
+          31,
+          "2026-12-28T20:57:32Z",
+          "Klärung",
+          "70451580666241"
+        ],
+        "16769671102855": [
+          39,
+          32,
+          "2026-12-27T07:50:32Z",
+          "Entwurf",
+          "78407635501447"
+        ],
+        "15455796461953": [
+          39,
+          33,
+          "2026-12-28T03:27:12Z",
+          "Klärung",
+          "69954344059265"
+        ],
+        "16767464145287": [
+          39,
+          34,
+          "2026-12-27T07:50:27Z",
+          "Klärung",
+          "78391359668615"
+        ],
+        "15523085943169": [
+          39,
+          35,
+          "2026-12-27T03:03:47Z",
+          "Entwurf",
+          "70755333177729"
+        ],
+        "15509136540033": [
+          39,
+          36,
+          "2026-12-29T12:40:04Z",
+          "Entwurf",
+          "77918288773511"
+        ],
+        "16806368870791": [
+          39,
+          37,
+          "2026-12-29T00:47:42Z",
+          "Entwurf",
+          "78653812703623"
+        ],
+        "15493846827393": [
+          39,
+          38,
+          "2026-12-28T21:01:10Z",
+          "Klärung",
+          "70478849147265"
+        ],
+        "16775617315207": [
+          39,
+          39,
+          "2026-12-29T00:41:48Z",
+          "Entwurf",
+          "78428624683399"
+        ],
+        "16750872035719": [
+          39,
+          40,
+          "2026-12-29T00:37:12Z",
+          "Entwurf",
+          "78288219996551"
+        ],
+        "16767468765575": [
+          39,
+          41,
+          "2026-12-28T20:53:23Z",
+          "Klärung",
+          "78391454826887"
+        ],
+        "16647642743175": [
+          39,
+          42,
+          "2026-12-28T12:35:05Z",
+          "Entwurf",
+          "77719594762631"
+        ],
+        "16742015598983": [
+          39,
+          43,
+          "2026-12-27T07:51:28Z",
+          "Entwurf",
+          "78228278542727"
+        ],
+        "16615819936135": [
+          39,
+          44,
+          "2026-12-28T12:33:21Z",
+          "Klärung",
+          "77504869433735"
+        ],
+        "15508672217473": [
+          39,
+          45,
+          "2026-12-29T12:39:36Z",
+          "Klärung",
+          "70617942851969"
+        ],
+        "16648835989895": [
+          39,
+          46,
+          "2026-12-03T08:55:02Z",
+          "Entwurf",
+          "77724780495239"
+        ],
+        "16744990310791": [
+          39,
+          47,
+          "2026-12-27T07:51:33Z",
+          "Klärung",
+          "78263104405895"
+        ],
+        "15523841999233": [
+          39,
+          48,
+          "2026-12-30T04:31:11Z",
+          "Entwurf",
+          "70767359197569"
+        ],
+        "16614885196167": [
+          39,
+          49,
+          "2026-12-03T11:37:07Z",
+          "Klärung",
+          "77503351554439"
+        ],
+        "16614814843271": [
+          39,
+          50,
+          "2026-12-21T16:32:53Z",
+          "Klärung",
+          "78014948573575"
+        ],
+        "16639648661895": [
+          39,
+          51,
+          "2026-12-28T12:34:37Z",
+          "Klärung",
+          "77918238114183"
+        ],
+        "15453895000449": [
+          39,
+          52,
+          "2026-12-29T00:27:20Z",
+          "Klärung",
+          "69928726823297"
+        ],
+        "16743484162439": [
+          39,
+          53,
+          "2026-12-28T13:34:38Z",
+          "Entwurf",
+          "78235889041799"
+        ],
+        "15522210021761": [
+          39,
+          55,
+          "2026-12-30T04:26:37Z",
+          "Klärung",
+          "70746465141121"
+        ],
+        "15524879466881": [
+          39,
+          56,
+          "2026-12-30T10:46:31Z",
+          "Entwurf",
+          "70800739893633"
+        ],
+        "15525231362433": [
+          39,
+          57,
+          "2026-12-30T10:46:42Z",
+          "Entwurf",
+          "78873091244423"
+        ],
+        "16612451025287": [
+          39,
+          58,
+          "2026-12-30T10:47:06Z",
+          "Entwurf",
+          "77480752906631"
+        ],
+        "15454413980033": [
+          39,
+          59,
+          "2026-12-27T22:05:39Z",
+          "Klärung",
+          "77862448005511"
+        ],
+        "15454602658177": [
+          39,
+          60,
+          "2026-12-27T16:46:31Z",
+          "Klärung",
+          "69937105338753"
+        ],
+        "16808321286535": [
+          39,
+          61,
+          "2026-12-30T10:47:43Z",
+          "Entwurf",
+          "78664145437063"
+        ],
+        "15522296267137": [
+          39,
+          62,
+          "2026-12-30T10:46:06Z",
+          "Entwurf",
+          "70747503853953"
+        ],
+        "16801398522247": [
+          39,
+          63,
+          "2026-12-30T10:47:42Z",
+          "Entwurf",
+          "78625997455751"
+        ],
+        "15503078588801": [
+          39,
+          64,
+          "2026-12-30T10:43:26Z",
+          "Klärung",
+          "70566905610625"
+        ],
+        "16612447551879": [
+          39,
+          65,
+          "2026-12-30T10:47:08Z",
+          "Entwurf",
+          "77843129729415"
+        ],
+        "16778296525191": [
+          39,
+          66,
+          "2026-12-19T12:43:24Z",
+          "Entwurf",
+          "78444228084103"
+        ],
+        "15502558495105": [
+          39,
+          67,
+          "2026-12-30T10:43:16Z",
+          "Entwurf",
+          "70563625271681"
+        ],
+        "15525205541249": [
+          39,
+          68,
+          "2026-12-30T10:46:31Z",
+          "Klärung",
+          "77829998215559"
+        ],
+        "16615682015623": [
+          39,
+          69,
+          "2026-12-29T00:33:06Z",
+          "Klärung",
+          "77502964007303"
+        ],
+        "15524881105281": [
+          39,
+          70,
+          "2026-12-30T10:46:31Z",
+          "Entwurf",
+          "77829912330631"
+        ],
+        "15500682002817": [
+          39,
+          71,
+          "2026-12-29T10:24:57Z",
+          "Klärung",
+          "77862421823879"
+        ],
+        "15524701864321": [
+          39,
+          72,
+          "2026-12-30T10:46:27Z",
+          "Klärung",
+          "70797491863937"
+        ],
+        "16779020894599": [
+          39,
+          73,
+          "2026-12-28T19:02:10Z",
+          "Klärung",
+          "78447576547719"
+        ],
+        "15510340698497": [
+          39,
+          74,
+          "2026-12-21T07:10:18Z",
+          "Klärung",
+          "70634748313985"
+        ],
+        "15502557544833": [
+          39,
+          75,
+          "2026-12-30T10:43:16Z",
+          "Klärung",
+          "70563604824449"
+        ],
+        "15510340764033": [
+          39,
+          76,
+          "2026-12-30T10:45:16Z",
+          "Entwurf",
+          "70634749460865"
+        ],
+        "15506198102401": [
+          39,
+          77,
+          "2026-12-30T10:44:03Z",
+          "Entwurf",
+          "70601442230657"
+        ],
+        "15506242240897": [
+          39,
+          78,
+          "2026-12-30T10:44:11Z",
+          "Entwurf",
+          "70602699768193"
+        ],
+        "15523921527169": [
+          39,
+          79,
+          "2026-12-30T04:32:27Z",
+          "Klärung",
+          "77843169444231"
+        ],
+        "16767356338567": [
+          39,
+          80,
+          "2026-12-17T08:42:52Z",
+          "Entwurf",
+          "78390603940231"
+        ],
+        "15524881990017": [
+          39,
+          81,
+          "2026-12-30T08:17:45Z",
+          "Entwurf",
+          "70800759226753"
+        ],
+        "15504119529857": [
+          39,
+          82,
+          "2026-12-29T12:19:18Z",
+          "Klärung",
+          "70585984385409"
+        ],
+        "16767357452679": [
+          39,
+          83,
+          "2026-12-30T10:47:32Z",
+          "Entwurf",
+          "78390610297223"
+        ],
+        "16800407388551": [
+          39,
+          84,
+          "2026-12-30T10:47:41Z",
+          "Klärung",
+          "78619863548295"
+        ],
+        "16607239111047": [
+          39,
+          85,
+          "2026-12-30T10:47:02Z",
+          "Entwurf",
+          "77843132252551"
+        ],
+        "15510396797313": [
+          39,
+          86,
+          "2026-12-30T10:45:22Z",
+          "Entwurf",
+          "70634963304833"
+        ],
+        "15497708798337": [
+          39,
+          87,
+          "2026-12-29T04:46:06Z",
+          "Entwurf",
+          "70527113855361"
+        ],
+        "15523182576001": [
+          39,
+          88,
+          "2026-12-30T04:29:28Z",
+          "Entwurf",
+          "70758751928705"
+        ],
+        "15458756493697": [
+          39,
+          89,
+          "2026-11-26T06:56:23Z",
+          "Klärung",
+          "69971263717761"
+        ],
+        "15510319038849": [
+          39,
+          90,
+          "2026-12-30T10:44:58Z",
+          "Klärung",
+          "70633076490625"
+        ],
+        "15525244633473": [
+          39,
+          91,
+          "2026-12-30T10:46:42Z",
+          "Entwurf",
+          "77843141296519"
+        ],
+        "15525232116097": [
+          39,
+          92,
+          "2026-12-21T16:36:59Z",
+          "Entwurf",
+          "77843117867399"
+        ],
+        "15504139354497": [
+          39,
+          93,
+          "2026-12-16T23:09:04Z",
+          "Entwurf",
+          "70586120569217"
+        ],
+        "15500676202881": [
+          39,
+          94,
+          "2026-12-30T10:41:48Z",
+          "Entwurf",
+          "70544450224513"
+        ],
+        "15521819787649": [
+          39,
+          95,
+          "2026-12-30T04:24:35Z",
+          "Entwurf",
+          "70738869125505"
+        ],
+        "15479469998465": [
+          39,
+          96,
+          "2026-12-10T21:15:42Z",
+          "Zurückgestellt",
+          null
+        ],
+        "15525483184513": [
+          39,
+          97,
+          "2026-12-30T10:46:51Z",
+          "Klärung",
+          "70813991174529"
+        ],
+        "16607257854343": [
+          39,
+          98,
+          "2026-12-27T03:05:00Z",
+          "Entwurf",
+          "77452381946247"
+        ],
+        "16781721371015": [
+          39,
+          99,
+          "2026-12-27T02:55:09Z",
+          "Entwurf",
+          "78470698041735"
+        ],
+        "15499053007233": [
+          39,
+          100,
+          "2026-12-30T10:41:02Z",
+          "Klärung",
+          "70532605673857"
+        ],
+        "16808314438023": [
+          40,
+          1,
+          "2026-12-19T23:30:16Z",
+          "Entwurf",
+          "78664129872263"
+        ],
+        "15458699870593": [
+          40,
+          2,
+          "2026-12-03T08:35:21Z",
+          "Klärung",
+          "69970671042945"
+        ],
+        "15455661293953": [
+          40,
+          3,
+          "2026-12-14T14:11:57Z",
+          "Klärung",
+          "69952311132545"
+        ],
+        "16656714072455": [
+          40,
+          4,
+          "2026-12-29T00:36:02Z",
+          "Entwurf",
+          "77801992356231"
+        ],
+        "15481682100609": [
+          40,
+          5,
+          "2026-12-28T20:54:19Z",
+          "Klärung",
+          "70358468297089"
+        ],
+        "15510858793345": [
+          40,
+          6,
+          "2026-12-30T00:35:26Z",
+          "Klärung",
+          "70638165754241"
+        ],
+        "15525491081601": [
+          40,
+          7,
+          "2026-12-30T10:37:49Z",
+          "Entwurf",
+          "77843142705543"
+        ],
+        "16615682474375": [
+          40,
+          8,
+          "2026-12-30T10:47:24Z",
+          "Entwurf",
+          "77495751836039"
+        ],
+        "15503132262785": [
+          40,
+          9,
+          "2026-12-29T12:16:01Z",
+          "Entwurf",
+          "70571052827009"
+        ],
+        "15496427504001": [
+          40,
+          10,
+          "2026-12-30T10:48:02Z",
+          "Klärung",
+          "70511075950977"
+        ],
+        "16779495932295": [
+          40,
+          11,
+          "2026-12-30T10:47:37Z",
+          "Klärung",
+          "78451176407431"
+        ],
+        "15506200592769": [
+          40,
+          12,
+          "2026-12-30T10:44:18Z",
+          "Entwurf",
+          "70601539420545"
+        ],
+        "15504073359745": [
+          40,
+          13,
+          "2026-12-29T12:18:20Z",
+          "Entwurf",
+          "70584000905601"
+        ],
+        "15506242109825": [
+          40,
+          14,
+          "2026-12-30T10:44:16Z",
+          "Entwurf",
+          "70602698031489"
+        ],
+        "15525490524545": [
+          40,
+          15,
+          "2026-12-30T10:46:51Z",
+          "Entwurf",
+          "70814071685505"
+        ],
+        "15508412236161": [
+          40,
+          16,
+          "2026-12-30T10:44:26Z",
+          "Klärung",
+          "70614563389825"
+        ],
+        "15495134314881": [
+          40,
+          17,
+          "2026-12-29T09:42:21Z",
+          "Klärung",
+          "77862384763271"
+        ],
+        "15509390754177": [
+          40,
+          18,
+          "2026-12-28T19:00:50Z",
+          "Klärung",
+          "70626801877377"
+        ],
+        "15504119267713": [
+          40,
+          19,
+          "2026-12-29T12:19:17Z",
+          "Klärung",
+          "70585981993345"
+        ],
+        "16776240726407": [
+          40,
+          20,
+          "2026-12-27T09:03:46Z",
+          "Entwurf",
+          "78431913968007"
+        ],
+        "15523116581249": [
+          40,
+          21,
+          "2026-12-28T20:58:59Z",
+          "Entwurf",
+          "70756770742657"
+        ],
+        "15525476696449": [
+          40,
+          22,
+          "2026-12-21T16:19:41Z",
+          "Entwurf",
+          "77830231589255"
+        ],
+        "15525205901697": [
+          40,
+          23,
+          "2026-12-30T10:46:42Z",
+          "Entwurf",
+          "77829987729799"
+        ],
+        "15512293867905": [
+          40,
+          24,
+          "2026-12-30T00:38:55Z",
+          "Entwurf",
+          "70649327812993"
+        ],
+        "15508424524161": [
+          40,
+          25,
+          "2026-12-28T04:04:06Z",
+          "Entwurf",
+          "70614973645185"
+        ],
+        "15453996908929": [
+          40,
+          26,
+          "2026-12-17T04:02:41Z",
+          "Zurückgestellt",
+          null
+        ],
+        "15453997236609": [
+          40,
+          27,
+          "2026-12-28T20:48:41Z",
+          "Klärung",
+          "69929675653505"
+        ],
+        "15448878711169": [
+          40,
+          28,
+          "2026-12-21T23:08:39Z",
+          "Klärung",
+          "69861825544577"
+        ],
+        "15504289923457": [
+          40,
+          29,
+          "2026-12-29T12:20:31Z",
+          "Entwurf",
+          "70587929854337"
+        ],
+        "15523128803713": [
+          40,
+          30,
+          "2026-12-10T21:09:26Z",
+          "Entwurf",
+          "70757020959105"
+        ],
+        "15518578082177": [
+          40,
+          31,
+          "2026-12-30T04:19:03Z",
+          "Entwurf",
+          "70697988292993"
+        ],
+        "16639259509127": [
+          40,
+          32,
+          "2026-12-30T10:47:31Z",
+          "Klärung",
+          "77672082604423"
+        ],
+        "16776240103815": [
+          40,
+          33,
+          "2026-12-30T10:47:34Z",
+          "Entwurf",
+          "78431907152263"
+        ],
+        "15479415374209": [
+          40,
+          34,
+          "2026-12-04T20:33:42Z",
+          "Klärung",
+          "70342618087809"
+        ],
+        "16778408001927": [
+          40,
+          35,
+          "2026-12-29T00:43:57Z",
+          "Entwurf",
+          "78445025362311"
+        ],
+        "15480459755905": [
+          40,
+          36,
+          "2026-12-28T20:53:18Z",
+          "Klärung",
+          "77862454362503"
+        ],
+        "15524887331201": [
+          40,
+          37,
+          "2026-12-30T09:21:24Z",
+          "Entwurf",
+          "77843154403719"
+        ],
+        "15523206594945": [
+          40,
+          38,
+          "2026-12-30T12:52:19Z",
+          "Entwurf",
+          "70759089111425"
+        ],
+        "15448878645633": [
+          40,
+          39,
+          "2026-12-21T23:08:38Z",
+          "Klärung",
+          "69861825380737"
+        ],
+        "15523086107009": [
+          40,
+          40,
+          "2026-12-30T04:28:39Z",
+          "Entwurf",
+          "77843174064519"
+        ],
+        "16778183803271": [
+          40,
+          41,
+          "2026-12-27T09:03:51Z",
+          "Klärung",
+          "78443417928071"
+        ],
+        "15480339661185": [
+          40,
+          42,
+          "2026-12-28T20:53:02Z",
+          "Klärung",
+          "70348672106881"
+        ],
+        "16639260492167": [
+          40,
+          43,
+          "2026-11-26T06:18:06Z",
+          "Entwurf",
+          "77672117371271"
+        ],
+        "15523086270849": [
+          40,
+          44,
+          "2026-12-30T04:28:41Z",
+          "Entwurf",
+          "70755350512001"
+        ],
+        "15523222946177": [
+          40,
+          45,
+          "2026-12-30T04:30:12Z",
+          "Entwurf",
+          "70759517454721"
+        ],
+        "16788349419911": [
+          40,
+          46,
+          "2026-12-27T09:04:03Z",
+          "Entwurf",
+          "78528388301191"
+        ],
+        "16789763883399": [
+          40,
+          47,
+          "2026-12-27T09:04:04Z",
+          "Klärung",
+          "78541947994503"
+        ],
+        "15524230234497": [
+          40,
+          48,
+          "2026-12-04T20:32:57Z",
+          "Entwurf",
+          "70775031595393"
+        ],
+        "16603336049031": [
+          40,
+          49,
+          "2026-12-27T16:32:48Z",
+          "Entwurf",
+          "77434817544583"
+        ],
+        "15493871010177": [
+          40,
+          50,
+          "2026-12-30T10:47:56Z",
+          "Klärung",
+          "70479305605505"
+        ],
+        "15518596268417": [
+          40,
+          51,
+          "2026-12-30T04:19:11Z",
+          "Entwurf",
+          "77843205259655"
+        ],
+        "16820520944007": [
+          40,
+          52,
+          "2026-12-27T16:38:48Z",
+          "Klärung",
+          "78723130130823"
+        ],
+        "15518595613057": [
+          40,
+          53,
+          "2026-12-30T04:19:08Z",
+          "Entwurf",
+          "70699290493313"
+        ],
+        "15479415538049": [
+          40,
+          54,
+          "2026-12-28T20:51:56Z",
+          "Klärung",
+          "70342619103617"
+        ],
+        "15481072779649": [
+          40,
+          55,
+          "2026-12-28T20:53:51Z",
+          "Klärung",
+          "70353752621441"
+        ],
+        "16778179969415": [
+          40,
+          56,
+          "2026-12-29T00:42:52Z",
+          "Entwurf",
+          "78443371561351"
+        ],
+        "15525142790529": [
+          40,
+          57,
+          "2026-12-30T09:47:10Z",
+          "Entwurf",
+          "77843124388231"
+        ],
+        "16767408800135": [
+          40,
+          58,
+          "2026-12-27T09:03:44Z",
+          "Entwurf",
+          "78390913565063"
+        ],
+        "16778485268871": [
+          40,
+          59,
+          "2026-12-29T00:43:28Z",
+          "Entwurf",
+          "78445384139143"
+        ],
+        "15448879202689": [
+          40,
+          60,
+          "2026-12-27T21:23:47Z",
+          "Zurückgestellt",
+          null
+        ],
+        "15524701897089": [
+          40,
+          61,
+          "2026-12-30T04:35:49Z",
+          "Klärung",
+          "77843129565575"
+        ],
+        "16778344235399": [
+          40,
+          62,
+          "2026-12-29T00:43:23Z",
+          "Entwurf",
+          "78445314736519"
+        ],
+        "15508415807873": [
+          40,
+          63,
+          "2026-12-30T10:44:46Z",
+          "Entwurf",
+          "70614751347073"
+        ],
+        "15524359537025": [
+          40,
+          64,
+          "2026-12-30T12:56:17Z",
+          "Klärung",
+          "77843149357447"
+        ],
+        "15496580497793": [
+          40,
+          65,
+          "2026-12-18T17:46:24Z",
+          "Entwurf",
+          "70512374186369"
+        ],
+        "15480461918593": [
+          40,
+          66,
+          "2026-12-27T16:52:52Z",
+          "Klärung",
+          "70349803815297"
+        ],
+        "15510348595585": [
+          40,
+          67,
+          "2026-12-30T10:45:18Z",
+          "Entwurf",
+          "70634857136513"
+        ],
+        "15503077933441": [
+          40,
+          68,
+          "2026-12-30T10:43:27Z",
+          "Klärung",
+          "70566765461889"
+        ],
+        "15525476925825": [
+          40,
+          69,
+          "2026-12-30T10:32:26Z",
+          "Entwurf",
+          "70813953196417"
+        ],
+        "15524889264513": [
+          40,
+          70,
+          "2026-12-30T09:23:03Z",
+          "Entwurf",
+          "77843154502023"
+        ],
+        "16752142745991": [
+          40,
+          71,
+          "2026-12-30T10:47:32Z",
+          "Klärung",
+          "78296602706311"
+        ],
+        "15448878317953": [
+          40,
+          72,
+          "2026-12-27T20:24:29Z",
+          "Klärung",
+          "77265254121863"
+        ],
+        "15500929401217": [
+          40,
+          73,
+          "2026-12-29T00:57:27Z",
+          "Entwurf",
+          "77829931696519"
+        ],
+        "15516198175105": [
+          40,
+          74,
+          "2026-12-30T00:41:13Z",
+          "Klärung",
+          "70676543242625"
+        ],
+        "16790732308871": [
+          40,
+          75,
+          "2026-12-27T09:04:06Z",
+          "Entwurf",
+          "78550511255943"
+        ],
+        "15512347410817": [
+          40,
+          76,
+          "2026-12-30T00:39:28Z",
+          "Entwurf",
+          "70649426903425"
+        ],
+        "15516196897153": [
+          40,
+          77,
+          "2026-12-29T00:27:43Z",
+          "Zurückgestellt",
+          null
+        ],
+        "15509377974657": [
+          40,
+          78,
+          "2026-12-30T00:15:32Z",
+          "Klärung",
+          "70626512044417"
+        ],
+        "15496602845569": [
+          40,
+          79,
+          "2026-12-18T17:47:23Z",
+          "Entwurf",
+          "70512649372033"
+        ],
+        "15522292597121": [
+          40,
+          80,
+          "2026-12-17T04:12:37Z",
+          "Entwurf",
+          "70747487994241"
+        ],
+        "15524004004225": [
+          40,
+          81,
+          "2026-12-30T10:46:26Z",
+          "Klärung",
+          "70772863795585"
+        ],
+        "15451924365697": [
+          40,
+          82,
+          "2026-12-28T12:07:56Z",
+          "Klärung",
+          "69898337059201"
+        ],
+        "15499053891969": [
+          40,
+          83,
+          "2026-12-30T10:40:59Z",
+          "Klärung",
+          "70532613013889"
+        ],
+        "15503237579137": [
+          40,
+          84,
+          "2026-12-29T12:16:46Z",
+          "Entwurf",
+          "77949725835655"
+        ],
+        "15500957122945": [
+          40,
+          85,
+          "2026-12-05T18:36:19Z",
+          "Entwurf",
+          "70551148134785"
+        ],
+        "15509377876353": [
+          40,
+          86,
+          "2026-12-30T00:15:30Z",
+          "Klärung",
+          "77938871239047"
+        ],
+        "15493874352513": [
+          40,
+          87,
+          "2026-12-27T16:57:11Z",
+          "Klärung",
+          "70479334277505"
+        ],
+        "16768089981319": [
+          40,
+          88,
+          "2026-12-27T07:39:16Z",
+          "Klärung",
+          "78396916957575"
+        ],
+        "16654365065607": [
+          40,
+          89,
+          "2026-12-27T21:03:15Z",
+          "Entwurf",
+          "77787494809991"
+        ],
+        "15477424456065": [
+          40,
+          90,
+          "2026-12-28T09:28:54Z",
+          "Klärung",
+          "70320236495233"
+        ],
+        "15503955755393": [
+          40,
+          91,
+          "2026-12-04T20:27:06Z",
+          "Klärung",
+          "70582796157313"
+        ],
+        "16606108549511": [
+          40,
+          92,
+          "2026-12-01T23:44:13Z",
+          "Klärung",
+          "77447096697223"
+        ],
+        "15516217639297": [
+          40,
+          93,
+          "2026-12-04T13:32:27Z",
+          "Klärung",
+          "70676734280065"
+        ],
+        "16606126375303": [
+          40,
+          94,
+          "2026-12-03T23:47:01Z",
+          "Entwurf",
+          "77447179600263"
+        ],
+        "16609706213767": [
+          40,
+          95,
+          "2026-12-29T00:31:02Z",
+          "Klärung",
+          "77468004417927"
+        ],
+        "15493277647233": [
+          40,
+          96,
+          "2026-11-26T05:42:06Z",
+          "Klärung",
+          "70472006009217"
+        ],
+        "15497492758913": [
+          40,
+          97,
+          "2026-12-27T22:37:21Z",
+          "Entwurf",
+          "70525118054785"
+        ],
+        "15497456484737": [
+          40,
+          98,
+          "2026-12-29T09:57:40Z",
+          "Entwurf",
+          "70523438465409"
+        ],
+        "16617699312007": [
+          40,
+          99,
+          "2026-12-21T16:32:54Z",
+          "Klärung",
+          "77666717041031"
+        ],
+        "15509384462721": [
+          40,
+          100,
+          "2026-11-29T06:48:15Z",
+          "Entwurf",
+          "70626723234177"
+        ]
+      },
+      "risks": [
+        "80/17 Set C 68825438617991 mit Nadelroller auf 78873124700551. Nicht freigeben.",
+        "39/18 Silber und Gold zeigen das jeweils andere Foto, in allen vier DE/FR-Abrufen bei CHF 55.90 bestätigt. 67673139937671 / CJNS154836302BY zeigt 77494773055879, 67673139970439 / CJNS154836303CX zeigt 77494772924807. Quelltabellen ohne Farbbeleg. Muse Runde 1 in 1XIr8lAtGGyWMIijaEPVQK7jZbeANHl1i. Bis SKU und VID nachgewiesen sind nichts umhängen.",
+        "39/20 neue Farbauswahl sichern. 40/10 fremdes Band, 40/71 Umfang Set ungeklärt. Sperrvorschläge und Tags unangetastet."
+      ],
+      "previousSix": {
+        "status": "Frage 1 der Datei 1XpoW9Q3hz4_I3WiErIEZmVbys2jLt2f1 mittels 1JWzBlnGujXDisVoLyJlFh_b110j6PBkK zurückgezogen. Vier Texte und Meta-Beschreibungen bereits öffentlich. SEO-Titel aus Titel, kein expliziter SEO-Override. Keine eigene Live-Arbeit. 18 Alt-Texte und allgemeine Foto-Reihenfolge nicht umgesetzt. Schwarze Sandale erscheint schon durch Variante.",
+        "checks": [
+          {
+            "id": "16856076845447",
+            "lang": "de",
+            "title": "Steppjacke für Damen mit hohem Stehkragen",
+            "title_admin": true,
+            "canon": true,
+            "photo": "78892666061191",
+            "buy": true,
+            "price": [
+              "27.90"
+            ],
+            "form": [
+              "68840191525255"
+            ],
+            "selection": [
+              "Schwarz",
+              "M"
+            ],
+            "n": 5,
+            "changed": true,
+            "oldtitle": "Kurze Steppjacke mit Kragen und Reissverschluss",
+            "title_proposed": true,
+            "intro": true,
+            "bullets": true,
+            "seo_title": "Steppjacke für Damen mit hohem Stehkragen – LuxeStyle",
+            "seo_meta": true,
+            "alt_target": 1,
+            "alt_admin": 0,
+            "alt_public": 0
+          },
+          {
+            "id": "16854451290503",
+            "lang": "de",
+            "title": "Plateau-Sandalen mit breiten Riemen und Schnallen",
+            "title_admin": true,
+            "canon": true,
+            "photo": "78885482004871",
+            "buy": true,
+            "price": [
+              "32.90"
+            ],
+            "form": [
+              "68834823963015"
+            ],
+            "selection": [
+              "Schwarz",
+              "35"
+            ],
+            "n": 11,
+            "changed": true,
+            "oldtitle": "Plateau-Sandalette mit Klettverschluss",
+            "title_proposed": true,
+            "intro": true,
+            "bullets": true,
+            "seo_title": "Plateau-Sandalen mit breiten Riemen und Schnallen – LuxeStyle",
+            "seo_meta": true,
+            "alt_target": 5,
+            "alt_admin": 0,
+            "alt_public": 0
+          },
+          {
+            "id": "16855721083271",
+            "lang": "de",
+            "title": "Brosche als Blumenstrauss mit gebundenen Stielen",
+            "title_admin": true,
+            "canon": true,
+            "photo": "78890514284935",
+            "buy": true,
+            "price": [
+              "18.90"
+            ],
+            "form": [
+              "68839528268167"
+            ],
+            "selection": [],
+            "n": 22,
+            "changed": true,
+            "oldtitle": "Brosche Blumenstrauss mit grünen Blättern",
+            "title_proposed": true,
+            "intro": true,
+            "bullets": true,
+            "seo_title": "Brosche als Blumenstrauss mit gebundenen Stielen – LuxeStyle",
+            "seo_meta": true,
+            "alt_target": 1,
+            "alt_admin": 0,
+            "alt_public": 0
+          },
+          {
+            "id": "16856082219399",
+            "lang": "de",
+            "title": "Blumenbrosche mit Zierkugel in Perlenoptik",
+            "title_admin": true,
+            "canon": true,
+            "photo": "78892698206599",
+            "buy": true,
+            "price": [
+              "16.90"
+            ],
+            "form": [
+              "68840203977095"
+            ],
+            "selection": [],
+            "n": 23,
+            "changed": true,
+            "oldtitle": "Brosche mit Blattform und Zirkonia",
+            "title_proposed": true,
+            "intro": true,
+            "bullets": true,
+            "seo_title": "Blumenbrosche mit Zierkugel in Perlenoptik – LuxeStyle",
+            "seo_meta": true,
+            "alt_target": 1,
+            "alt_admin": 0,
+            "alt_public": 0
+          },
+          {
+            "id": "16861596746119",
+            "lang": "de",
+            "title": "Skianzug für Damen mit Kapuze und Gürtel",
+            "title_admin": true,
+            "canon": true,
+            "photo": "78936258019719",
+            "buy": true,
+            "price": [
+              "80.90"
+            ],
+            "form": [
+              "68852289143175"
+            ],
+            "selection": [
+              "Weiss",
+              "S"
+            ],
+            "n": 10,
+            "changed": false,
+            "oldtitle": "Skianzug für Damen mit Kapuze und Gürtel",
+            "title_proposed": false,
+            "intro": false,
+            "bullets": null,
+            "seo_title": "Skianzug für Damen mit Kapuze und Gürtel – LuxeStyle",
+            "seo_meta": false,
+            "alt_target": 8,
+            "alt_admin": 0,
+            "alt_public": 0
+          },
+          {
+            "id": "16861712974215",
+            "lang": "de",
+            "title": "Geflochtene Ledersandalen mit geschlossener Zehe",
+            "title_admin": true,
+            "canon": true,
+            "photo": "78937089966471",
+            "buy": true,
+            "price": [
+              "68.90"
+            ],
+            "form": [
+              "68852413170055"
+            ],
+            "selection": [
+              "Schwarz",
+              "35"
+            ],
+            "n": 16,
+            "changed": false,
+            "oldtitle": "Geflochtene Ledersandalen mit geschlossener Zehe",
+            "title_proposed": false,
+            "intro": false,
+            "bullets": null,
+            "seo_title": "Geflochtene Ledersandalen mit geschlossener Zehe – LuxeStyle",
+            "seo_meta": false,
+            "alt_target": 2,
+            "alt_admin": 0,
+            "alt_public": 0
+          }
+        ]
+      },
+      "next": "Im nächsten regulären Lauf neue Pakete ab 81 zuerst, dann ein_41.jsonl (100, 5f9cab2115d8ae09629bd123f40eb5ef71f839ba, keine Ausgabe auf dem PR-Branch bei Prüfung). Kein pauschales Freigabe-Ja."
+    },
+    "logCommit": "32e2d685f58307d6c646552a9e9b1c5927811465",
+    "notesCommit": "bdb602a809978718e77ca8710d6a2f13fb99ff60",
     "shopChanges": false,
     "adsChanges": false,
     "socialChanges": false,
