@@ -192,6 +192,14 @@
         case "wand": d.stoss(-4); E.wand(x, y, e.d); break;
         case "dash": E.dash(x, y, e.d, f); d.geister = 0.17; d.stoss(-2); break;
         case "segel": d.stoss(-3); E.stuecke("funkel", x, y + 1.2, ["#ffffff", f], 4, { v: 4, g: 0, l: 0.4, s: 0.5, add: 1 }); break;
+        case "trick":
+          var gold = e.n >= 3 ? "#ffcb39" : "#49f6ff";
+          E.ring(x, y + 0.2, gold, 3.7, 0.38, { dick: 0.26 });
+          if (!ruhig) {
+            E.stuecke("funkel", x, y + 0.15, [gold, "#ffffff", f], 12, { v: 8, w: PI / 2, br: 2.8, g: 14, s: 0.62, l: 0.52, add: 1 });
+            if (e.n >= 3) E.konfetti(x, y, 10);
+          }
+          break;
         case "land": var k = klemm(-e.v / 27, 0, 1); d.stoss(3 + 6 * k); E.land(x, y, k); break;
         case "feder": d.stoss(-7); E.feder(x, y, P.neon); o = liste.p[e.o]; if (o && o.stoss) o.stoss(); break;
         case "wackelt": o = liste.p[e.o]; if (o) o.zustand = 1; E.stuecke("splitter", x, y - 0.4, ["#c5805e", "#ffd0a0"], 5, { v: 4, w: -PI / 2, br: 2, l: 0.6, s: 0.2, weit: 2 }); break;

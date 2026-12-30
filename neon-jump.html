@@ -95,7 +95,7 @@ canvas{display:block}
   <div class="tag">aban news · Synthwave-Platformer</div>
   <h1>Neon Jump</h1>
   <p class="railIntro"><b>3 Lichtschienen → 3 Impulse → Zielportal.</b><br>Spring auf und gleite bis zum Ende. Sprung löst dich von der Schiene. Nach einem Sturz bleiben Impulse gesichert.</p>
-  <p>Solo oder <b>zu zweit</b>: Checkpoints teilen, Tore mit Schaltern öffnen, gemeinsam ins Portal. <b>↺ / R:</b> zurück zum Checkpoint.</p>
+  <p>Drei Münzen in Folge aktivieren den <b>Team-Magneten</b>. Öffnet die Tore und springt gemeinsam ins Portal. ↺ / R bringt euch zurück.</p>
   <p style="font-size:.85rem;color:#a890b8"><b style="color:#ff7ad9">P1:</b> A/D + W · <b style="color:#5ef2ff">P2:</b> ←/→ + ↑ · 2× springen möglich · Handy: Solo mit Tipp-Zonen</p>
   <p><a href="/neon-jump-kampagne.html" target="_top" style="color:#5ef2ff;font-weight:700">Neu: Die Kampagne mit 42 Leveln, sechs Endgegnern und bis zu vier Spielern</a></p>
   <div id="lvlSel" style="margin:6px 0;display:flex;gap:8px;justify-content:center"></div>
@@ -595,7 +595,9 @@ var PL=[freshP(3,2.2),freshP(5,2.2)];
 var coins=0,deaths=0,running=false,paused=false,won=false,elapsed=0,last=performance.now();
 var inp=[{L:false,R:false,J:false},{L:false,R:false,J:false}];
 var shake=0;
+var goldRun=0,goldUntil=0,magnetUntil=0;
 function resetRun(){
+  goldRun=goldUntil=magnetUntil=0;
   buildLevel(curLvl);
   PL=coopMode?[freshP(3,2.2),freshP(5,2.2)]:[freshP(4,2.2)];
   runnerMeshes[1].visible=coopMode;band.visible=coopMode;pGlow2.visible=coopMode;
@@ -606,7 +608,7 @@ function resetRun(){
   inp=[{L:false,R:false,J:false},{L:false,R:false,J:false}];}
 function respawn(pi,manual){ /* J1: zerbröselte Crumble-Plattformen wiederherstellen — sonst harter Softlock in linearen Passagen */
   for(var _ci=0;_ci<PLAT.length;_ci++){var _cp=PLAT[_ci];if(_cp.crumble&&(_cp.gone||_cp.cT>0)){_cp.gone=false;_cp.cT=0;if(_cp.m){_cp.m.visible=true;_cp.m.rotation.z=0;}}}
-  var p=PL[pi];p.x=p.ckX;p.y=p.ckY;p.vx=0;p.vy=0;p.atGoal=false;p.onGround=false;p.coyote=0;p.jumps=0;p.jbuf=0;Rails.resetPlayer(p);portalCharge=0;if(!manual)deaths++;shake=manual?0.12:0.55;beep(manual?330:140,.2,"sawtooth",.06);
+  goldRun=0;var p=PL[pi];p.x=p.ckX;p.y=p.ckY;p.vx=0;p.vy=0;p.atGoal=false;p.onGround=false;p.coyote=0;p.jumps=0;p.jbuf=0;Rails.resetPlayer(p);portalCharge=0;if(!manual)deaths++;shake=manual?0.12:0.55;beep(manual?330:140,.2,"sawtooth",.06);
   railNotice="Zurück am Checkpoint · "+railState.count+" Impulse bleiben gesichert.";railNoticeT=2.5;}
 function retryCheckpoint(){if(!running||paused)return;clearInput();PL.forEach(function(p,i){respawn(i,true);});}
 document.getElementById("retryBtn").onclick=retryCheckpoint;
@@ -718,8 +720,8 @@ function loop(now){
       P.vy-=GRAV*dt;
       P.coyote=P.onGround?0.1:Math.max(0,P.coyote-dt);
       if(IN.J){P.jbuf=0.12;IN.J=false;}
-      P.jbuf=Math.max(0,P.jbuf-dt);
       if(P.jbuf>0&&(P.coyote>0||P.jumps<2)){doJump(P);P.jbuf=0;}
+      else P.jbuf=Math.max(0,P.jbuf-dt);
       // X
       P.x+=P.vx*dt;
       for(i=0;i<PLAT.length;i++){var pl2=PLAT[i];if(pl2.gone)continue;if(overlaps(P.x,P.y,pl2.x,pl2.y,pl2.w/2,pl2.h/2)){if(P.x<pl2.x)P.x=pl2.x-pl2.w/2-HW;else P.x=pl2.x+pl2.w/2+HW;P.vx=0;}}
@@ -728,7 +730,7 @@ function loop(now){
       P.y+=P.vy*dt;P.onGround=false;
       for(i=0;i<PLAT.length;i++){var p3=PLAT[i];if(p3.gone)continue;
         if(overlaps(P.x,P.y,p3.x,p3.y,p3.w/2,p3.h/2)){
-          if(P.vy<=0){if(P.vy<-11){P.sq=0.55;shake=Math.max(shake,0.18);}
+          if(P.vy<=0){if(P.vy<-11){spawnRing(P.x,p3.y+p3.h/2,piU?FXC.dj2a:FXC.dj2b,.26,1.9);P.sq=0.55;shake=Math.max(shake,0.18);}
             P.y=p3.y+p3.h/2+HH;P.vy=0;P.onGround=true;P.jumps=0;
             if(p3.mv){P.x+=p3.dx||0;P.y+=p3.dy||0;}
             if(p3.spring){P.vy=JUMPV*1.55;P.onGround=false;P.sq=0.45;beep(740,.12,"square",.06);
@@ -747,7 +749,18 @@ function loop(now){
         PL.forEach(function(q){if(q.ckX<ck.x){q.ckX=ck.x;q.ckY=ck.y+1;}});burst(ck.x,ck.y,[FXC.check,FXC.checkHi],3.6);beep(880,.1,"triangle",.05);beep(1108,.14,"triangle",.05);}}
       // Münzen
       for(i=0;i<coinMeshes.length;i++){var cm2=coinMeshes[i];if(cm2.userData.got)continue;var C=COINS[i];
-        if(Math.abs(P.x-C.x)<0.9&&Math.abs(P.y-C.y)<1.1){cm2.userData.got=true;cm2.visible=false;coins++;spawnRing(C.x,C.y,FXC.coin,0.4,2.6);beep(1046,.08,"triangle",.05);}}
+        var magnet=elapsed<magnetUntil;
+        if((Math.abs(P.x-C.x)<.9&&Math.abs(P.y-C.y)<1.1)||(magnet&&Math.hypot(P.x-C.x,P.y-C.y)<3.35)){
+          cm2.userData.got=true;cm2.visible=false;coins++;
+          if(!magnet){
+            goldRun=elapsed<=goldUntil?goldRun+1:1;goldUntil=elapsed+3;
+            if(goldRun===3){
+              magnetUntil=elapsed+5;goldRun=0;
+              PL.forEach(function(q){burst(q.x,q.y,[FXC.coin,FXC.checkHi],4.4);});
+            }
+          }
+          spawnRing(C.x,C.y,FXC.coin,0.4,2.6);beep(magnet?1568:1046+goldRun*128,.08,"triangle",.05);
+        }}
       // Ziel
       P.atGoal=(Rails.ready(railState)&&Math.abs(P.x-goalX)<2.2&&P.y>goalY-3&&P.y<goalY+4);
       P.sq=Math.min(1,P.sq+dt*4);
@@ -831,7 +844,8 @@ function loop(now){
   var cx2=PL[1]?(PL[0].x+PL[1].x)/2:PL[0].x;
   var cy2=PL[1]?Math.max(1,(PL[0].y+PL[1].y)/2):Math.max(1,PL[0].y);
   var dist=PL[1]?Math.hypot(PL[0].x-PL[1].x,PL[0].y-PL[1].y):0;
-  camera.position.x+=((cx2+3)-camera.position.x)*(1-Math.pow(0.88,dt*60));
+  var lead=PL[1]?0:Math.max(-3,Math.min(3,PL[0].vx*.32));
+  camera.position.x+=((cx2+1.5+lead)-camera.position.x)*(1-Math.pow(0.88,dt*60));
   camera.position.y+=((cy2+3.4)-camera.position.y)*(1-Math.pow(0.92,dt*60));
   // Zoom: weiter raus als zuvor (Basis 17->20), auf Hochformat zusätzlich zurück (mehr Vorausschau)
   var aspect=W/H,tz0=20+(aspect<1?Math.min(8,(1-aspect)*14):0);
@@ -869,7 +883,7 @@ function loop(now){
   updHUD();
   renderBloom();
 }
-function updHUD(){document.getElementById("coins").textContent=coins;document.getElementById("deaths").textContent=deaths;document.getElementById("time").textContent=Math.floor(elapsed)+"s";
+function updHUD(){document.getElementById("coins").textContent=coins+(elapsed<magnetUntil?" 🧲 "+Math.ceil(magnetUntil-elapsed):elapsed<goldUntil&&goldRun?" · "+goldRun+"/3":"");document.getElementById("deaths").textContent=deaths;document.getElementById("time").textContent=Math.floor(elapsed)+"s";
   if(!railState)return;var ready=Rails.ready(railState),riding=PL.some(function(p){return p.railId>=0;});
   var progress=portalCharge>0?"Zielportal · Transfer "+(Math.floor(portalCharge*4)*25)+" %":"Lichtschienen · "+railState.count+" / 3 Impulse";
   var hint=railNoticeT>0?railNotice:(ready?(coopMode?"Portal offen → gemeinsam ins Ziel!":"Portal offen → ins Ziel!"):(riding?"Gleiten → Impuls am Ende · Sprung: abspringen":"Schiene "+(railState.count+1)+" → im Sprung einrasten · ↺ Checkpoint für neuen Anlauf"));
