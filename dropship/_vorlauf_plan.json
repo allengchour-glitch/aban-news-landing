@@ -6476,14 +6476,23 @@
   "youtube-20270106T0905": {
    "basis_utc": "2027-01-06T09:05:00Z",
    "format": "youtube",
+   "grund": "",
+   "handle": "kleid-set-mit-bedrucktem-top-und-rock-2-stuck-402752",
+   "handles": [
+    "kleid-set-mit-bedrucktem-top-und-rock-2-stuck",
+    "kleid-set-mit-bedrucktem-top-und-rock-2-stuck-402752",
+    "pid:16799840010631"
+   ],
    "letzter_versuch": "2026-12-30T09:19:07Z",
-   "mc_ids": [],
+   "mc_ids": [
+    493747694
+   ],
    "reserviert_um": "2026-12-30T09:19:07Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-06T09:05:00Z",
    "versuche": 1
   }
  },
- "stand": "2026-12-30T09:19:07Z",
+ "stand": "2026-12-30T09:19:26Z",
  "version": 1
 }
