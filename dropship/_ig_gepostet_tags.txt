@@ -241,3 +241,5 @@
 2026-12-29T16:26Z	gid://shopify/Product/15422403051905	-	ig-gepostet,ig-seit-2026-11-28	plateau-pumps-wild-leoparden-print-knochelriemen
 2026-12-29T16:26Z	gid://shopify/Product/15422787453313	-	ig-gepostet,ig-seit-2026-11-28	mary-jane-ballerina-dolce-lack-mit-riemchen
 2026-12-29T16:26Z	gid://shopify/Product/15500927074689	-	ig-gepostet,ig-seit-2026-11-28	herren-kunstfellmantel-mit-leopardenmuster-614000
+2026-12-30T12:49Z	gid://shopify/Product/15506289688961	+	ig-seit-2026-12-29	gps-haustier-tracker-fur-katzen-und-hunde-180928
+2026-12-30T12:50Z	gid://shopify/Product/15414271836545	-	ig-gepostet,ig-seit-2026-11-29	statement-ohrringe-retro-geometrisch-oversized
