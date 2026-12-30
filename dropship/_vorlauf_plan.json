@@ -3701,6 +3701,16 @@
    "termin_utc": "2027-01-05T17:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20270106T1115": {
+   "basis_utc": "2027-01-06T11:15:00Z",
+   "format": "reel_igfb",
+   "letzter_versuch": "2026-12-30T12:14:27Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-30T12:14:27Z",
+   "status": "reserviert",
+   "termin_utc": "2027-01-06T11:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -5478,6 +5488,25 @@
    "termin_utc": "2027-01-06T07:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270106T1205": {
+   "basis_utc": "2027-01-06T12:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "langarmshirt-mit-v-ausschnitt-und-knopfleiste-412608",
+   "handles": [
+    "langarmshirt-mit-v-ausschnitt-und-knopfleiste",
+    "langarmshirt-mit-v-ausschnitt-und-knopfleiste-412608",
+    "pid:16799840371079"
+   ],
+   "letzter_versuch": "2026-12-30T12:14:10Z",
+   "mc_ids": [
+    493999720
+   ],
+   "reserviert_um": "2026-12-30T12:14:10Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-06T12:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -6493,6 +6522,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T10:54:11Z",
+ "stand": "2026-12-30T12:14:27Z",
  "version": 1
 }
