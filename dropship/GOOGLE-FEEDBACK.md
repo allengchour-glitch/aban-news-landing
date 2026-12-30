@@ -1,22 +1,23 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-29T16:15Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-30T12:44Z
 
-Gescannt: 66563 aktive Produkte in 267 Seiten (vollständig), 636 s. Meldungen nur für Shopping Ads (ignoriert): 13461.
+Gescannt: 66483 aktive Produkte in 266 Seiten (vollständig), 1340 s. Meldungen nur für Shopping Ads (ignoriert): 19666.
 
-Rückmeldungs-Abdeckung (21.10.2026): 53088 von 66563 aktiven Produkten (79.8 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 7133 / 10475, jüngste Rückmeldung 2026-12-29T16:11:18Z.
+Rückmeldungs-Abdeckung (21.10.2026): 46780 von 66483 aktiven Produkten (70.4 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 10305 / 16607, jüngste Rückmeldung 2026-12-30T12:20:20Z.
 
-## Free-Listings-Blocker: 19
+## Free-Listings-Blocker: 35
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 11 | 0 | – |
-| Tobacco products & related equipment | 3 | 0 | – |
-| Sale of live animals | 3 | 0 | – |
+| Promotional overlay on image | 17 | 0 | – |
+| Tobacco products & related equipment | 7 | 0 | – |
+| Sale of live animals | 5 | 0 | – |
+| Adult-oriented content | 3 | 0 | 3 |
 | Inappropriate title | 2 | 0 | 2 |
+| Unable to show image | 1 | 0 | – |
 
 ## Wartet bei Google (Prüfung, kein Fehler bei uns): 9
 
-- Title under review: 5
-- Image under review: 4
+- Image under review: 9
 
 Verweildauer (dropship/_google_pruefung_seit.json): 0 länger als 14 Tage, ältestes seit 2026-12-18.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -33,29 +34,33 @@ Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 192
+- Inappropriate image: 306
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 42
-- Personalized advertising: legal restrictions: 8
+- Personalized advertising: personal hardships: 59
+- Personalized advertising: legal restrictions: 11
 - Personalized advertising: Identity and belief: 1
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 37
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 36
 - [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 5
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (11)
+### Promotional overlay on image (17)
 
 - intelligente-usb-heizhandschuhe-fur-den-winter-636200
 - wiederaufladbare-led-gesichtsmaske-309696
 - jagd-und-spielversteck-fur-katzen-628500
 - winter-hai-slippers-flauschige-hausschuhe-478720
+- beheizbare-wimpernzange-mit-temperaturkontroll-659840
+- hunde-gummiball-robustes-kauspielzeug-fur-welp-674048
+- winter-warme-haussocken-mit-anti-rutsch-sohle-927808
+- 2-in-1-damenrasierer-fur-korper-bikinizone-623600
 - magnetisches-led-ladekabel-fur-usb-c-iphone-8480b5
 - leder-uhrbox-722688
 - ladegerat-fur-elektrowerkzeug-akku-608300
@@ -63,36 +68,51 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - automatischer-futterspender-5l-622900
 - hange-organizer-fur-kleiderschrank-608800
 - silikon-yoga-rad-fur-ruckendehnung-505920
+- kompakter-bluetooth-subwoofer-mit-mikrofon-ad9885
+- fitness-hantel-zum-befullen-762880
 
-### Tobacco products & related equipment (3)
+### Tobacco products & related equipment (7)
 
 - kabelloser-anionen-glattkamm-617000
+- negative-ionen-glatt-und-lockenstab-2in1-856320
+- lotus-raucherofen-mit-bergamot-duft-565696
 - kabelloser-glattkamm-fur-unterwegs-677120
 - auto-ladestation-mit-drahtloser-ladeunterstutz-941120
+- japanische-keramik-ornamente-rauch-wolken-353728
+- elektrisches-gesichtsmassagegerat-mit-usb-lade-994176
 
-### Sale of live animals (3)
+### Sale of live animals (5)
 
 - quietschende-schnuffelspielzeuge-fur-kleine-hu-116161
 - hundeleine-fur-hande-frei-608100
 - simulation-katzenrucksack-puppe-221248
+- hunde-zugseil-aus-baumwolle-handgeflochten-26223f
+- haustierweste-im-tang-stil-in-schwarz-611700
 
 ### Inappropriate title (2)
 
 - cap-serbien-fga66369
 - multifunktionaler-eierkocher-a80578
 
-### wartet: Image under review (4) — die ältesten zuerst
+### Adult-oriented content (3)
 
-- herren-sport-quarzuhr-wasserdicht-779072 (seit 2026-12-18)
-- vakuum-kompressionsrucksack-mit-grossem-fassun-628500 (seit 2026-12-18)
-- multifunktionale-hunde-leine-330432 (seit 2026-12-29)
-- weisse-baumwollbluse-mit-tunnelzug-und-revers-626200 (seit 2026-12-29)
+- automatischer-ballwerfer-mit-sound-fur-hunde-625000
+- sheng-rice-mitesser-entferner-44bfb6
+- mini-massage-faszienpistole-5-geschwindigkeits-626100
 
-### wartet: Title under review (5) — die ältesten zuerst
+### Unable to show image (1)
 
-- drachen-und-phoenix-brokatstoff-118016 (seit 2026-12-18)
-- geblumtes-spaghetti-trager-kleid-mit-schnurung-628600 (seit 2026-12-18)
-- leichter-concealer-poren-primer-766016 (seit 2026-12-18)
-- picknicktasche-mit-grossem-fassungsvermogen-638800 (seit 2026-12-18)
+- leder-notizbuch-mit-gummiverschluss-und-stifth-585024
+
+### wartet: Image under review (9) — die ältesten zuerst
+
 - pneumatischer-90-winkelschleifer-741184 (seit 2026-12-18)
+- 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-12-30)
+- digitale-haustierwaage-fur-welpen-und-katzchen-787008 (seit 2026-12-30)
+- grosse-doppelwandige-thermo-liefertasche-69l-832832 (seit 2026-12-30)
+- retro-magnetarmband-aus-rotem-bronze-628600 (seit 2026-12-30)
+- rucksack-mit-laptopfach-und-usb-anschluss-213888 (seit 2026-12-30)
+- teeset-aus-keramik-mit-golddekor-912640 (seit 2026-12-30)
+- v-ausschnitt-bluse-mit-spitze-606000 (seit 2026-12-30)
+- velours-vorhange-mit-haken-379265 (seit 2026-12-30)
 
