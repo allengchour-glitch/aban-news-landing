@@ -6209,3 +6209,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | VORLAUF | WoopSocial 210007068004843520 und fünf verbundene Konten bestätigt. Threads 210388515756703744 nach dem Zeitfeld einzeln gelesen. | DRAFT und NOT_STARTED, rueckhol-0907. YouTube fehlt. Keine Publikation oder Shopänderung, keine neuen Kosten. |
 
 [LUXESTYLE_R551_20261230_VERTRETUNG]
+
+### 14.11 Uhr Zürich · R552 · Nachmittagslauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261229 | In Vertretung von Claude die Übergaben und das Postfach geprüft. Shopify 94368563585, luxestyle.ch, CHF und Europe/Zurich bestätigt. Chronologisch nach 29.12. 23.29.49 Uhr bis einschliesslich 30.12. 14.00.17 Uhr Zürich gelesen. | Keine Bestellung im Fenster, keine Folgeseite. Ziel offen. Nächster Lauf nur nach 13:00:17 UTC am 30.12. Keine Wiederholung der Tagesberichte aus R550. |
+| LX1059 und UID | Separater Abgleich von Shopify, Fortura und den beiden benannten Lieferanten- und Behördenverläufen. | Shopify seit 29.12. 16.37 Uhr FULFILLED, 1 × fortura-59774, DPD-Nummer vorhanden. Kein Transportereignis oder Zustellnachweis. Kein neuer BFS-Beleg. Keine Kundenmail oder Kontaktaufnahme. |
+| SEO-KAUFWEG und Smart Egg | 14 Bilder, Altfilm 486555306, Ratgeber 1001924985217, acht DE/FR-Produktaufrufe und Bio-Zugehörigkeit verglichen. [Fünf Textfelder zur Freigabe](https://drive.google.com/file/d/1FKDr9rdmi9zFVEXrbmPLitJX1gm6ot4o/view) und [Wechsel an Muse](https://drive.google.com/file/d/1VEpZEBjGMxzejtci11taQkxl2auTiSyq/view) übergeben. | Preis und Formular 8/8 richtig. Ab CHF 20.90, Start Grün CHF 21.90, gleiches erstes Bild. FR zeigt deutschen Text. Galerie mit 12 und 26 Eiern. Keine pauschale Baby-Sicherheitszusage belegt. Entwurf, keine Änderung. |
+| VORLAUF | Projekt 210007068004843520, fünf Konten, vier Kanalbeiträge, zwei Zeitfenster, Altplan und Sperren geprüft. | Bis 06.01. einschliesslich kein bestätigter WoopSocial-Termin. YouTube fehlt. 84 interne Fenster mit 94 IDs. Metricool verlangt Neuanmeldung. Fünf historische TikTok-Einstellungen mit Originalpegel 0. Keine Nachsendung. |
+| Cascade | [Prüfpaket für Muse](https://drive.google.com/file/d/1IwoGDI644FF4B35gq9U2GiCTerAMI8Z3/view) mit Bild, 18-s-Schnitt, sechs Textpaaren und Tonvergleich ergänzt. Alle drei Drive-Dateien samt Ordner und Inhalt zurückgelesen. | 12 eindeutige UTM-Ziele und 12 simulierte Tonfehler geprüft. Originale A/B/C, Rechte, fertiger Film und Abnahme offen. Keine Publikation, Shop-, Konto-, Anzeigen- oder Workflowänderung. Keine neuen Kosten. |
+
+[LUXESTYLE_R552_20261230_NACHMITTAG]
