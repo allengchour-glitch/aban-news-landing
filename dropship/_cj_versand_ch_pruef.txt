@@ -25831,3 +25831,6 @@ handgemachte-abnehmbare-nagel-patches-626200	2508310804041626400	0	-	KEINE CH-Op
 2-in-1-magnetisches-uhren-ladegerat-400064	1680030417405091840	16	4.57	ok	landeseite
 damen-sandalen-mit-klettverschluss-und-plateau-631700	2605010626191632200	16	11.00	ok	landeseite
 multifunktionaler-make-up-spiegel-mit-tischlam-309120	1679317973565190144	3	41.91	ok	landeseite
+handgemachte-blumenmuster-kunstnagel-624200	2508310759411624400	0	-	KEINE CH-Option → DRAFT	landeseite
+umhangetasche-im-industrial-style-340416	1716787898168643584	16	9.78	ok	landeseite
+smart-bluetooth-speaker-mit-ambience-light-cha-744256	1677184835774853120	7	13.67	ok	landeseite
