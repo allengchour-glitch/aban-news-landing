@@ -73547,3 +73547,5 @@ gid://shopify/Product/16862729732487	schon-sauber	0
 gid://shopify/Product/16862675763591	schon-sauber	0
 gid://shopify/Product/16862517428615	schon-sauber	0
 gid://shopify/Product/16862516183431	schon-sauber	0
+gid://shopify/Product/16862903894407	schon-sauber	0
+gid://shopify/Product/16862850449799	schon-sauber	0

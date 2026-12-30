@@ -1,0 +1,1424 @@
+{
+ "verboten": [
+  {
+   "id": "16798128636295",
+   "grund": "Gepolsterte Bettumrandung im Babybett mit Erstickungsrisiko.",
+   "titel": "Geknotetes Kissen · 4 m · nordisches Flechtdesign"
+  },
+  {
+   "id": "15521221345665",
+   "grund": "Als Traktionshilfe für die Halswirbelsäule mit Schmerzlinderungsversprechen angeboten.",
+   "titel": "Nackenkissen zur Traktion"
+  },
+  {
+   "id": "15509905899905",
+   "grund": "Als Medizinkissen zur Unterstützung der Halswirbelsäule angeboten. Medizinische Zweckbestimmung vor Freigabe klären.",
+   "titel": "Ganzkopfkissen für Nackenstütze und Schlafhilfe"
+  },
+  {
+   "id": "16778002203015",
+   "grund": "Als Traktionshilfe für Nacken und Rücken angeboten. Medizinische Zweckbestimmung vor Freigabe klären.",
+   "titel": "Nackenstützkissen mit Traktionsfunktion, 40 x 60 cm"
+  },
+  {
+   "id": "15478821126529",
+   "grund": "Traktormotiv mit dem John-Deere-Logo auf dem Kühlergrill.",
+   "titel": "Diamond Painting: Landwirtschaftlicher Traktor"
+  },
+  {
+   "id": "16741854740871",
+   "grund": "EMS- und RF-Gerät mit Heilversprechen zur Entfernung von Akne auf der beiliegenden Anleitung.",
+   "titel": "EMS-RF-Gesichtspflegegerät"
+  },
+  {
+   "id": "15503164572033",
+   "grund": "Elektrisches Nackenstimulationsgerät zur Behandlung von Schmerzpunkten mit Niederfrequenzimpulsen und Akupunkturmodus.",
+   "titel": "Elektrisches Nackenmassagegerät"
+  },
+  {
+   "id": "15497433842049",
+   "grund": "Nintendo-Logo auf dem Kabel eines als Fremdfabrikat bezeichneten Netzteils, Originalität unbelegt. Abgebildet ist ein US-Stecker.",
+   "titel": "Firecow Schnelllade-Dockingstation"
+  },
+  {
+   "id": "15520411255169",
+   "grund": "Mikronadelpflaster mit medizinischen Versprechen zu geschädigten Venen auf der Packung.",
+   "titel": "Beinpflege-Pflaster, 4 Stück"
+  },
+  {
+   "id": "15496528593281",
+   "grund": "Serum ohne lesbare Inhaltsangaben. Alle Fotos tragen unbelegte Wirkversprechen, die Menge von 100 ml passt nicht zu 80 g Gesamtgewicht.",
+   "titel": "Centella Asiatica Porenverfeinerndes Serum"
+  },
+  {
+   "id": "15521415496065",
+   "grund": "Zwölfteiliges Pflegeset mit Creme und Pipettenflaschen ohne lesbare Kennzeichnung der einzelnen Produkte.",
+   "titel": "Feuchtigkeitsset mit Aminosäuren, 12-teilig"
+  },
+  {
+   "id": "15510321561985",
+   "grund": "Gelenkcreme mit medizinischem Linderungsversprechen auf dem Tiegel, kombiniert mit Kniegerät und Pflastern.",
+   "titel": "Kräuter-Feuchtigkeitspflege für Gelenke"
+  },
+  {
+   "id": "15521322926465",
+   "grund": "Aknebehandlung mit Wirkversprechen auf der Verpackung. Enthält Säureprodukte mit unklarer Deklaration.",
+   "titel": "Pflegeset für unreine Haut"
+  },
+  {
+   "id": "16793703645575",
+   "grund": "Ultraschall- und Lichtgerät zur Aknebehandlung mit medizinischen Wirkversprechen und widersprüchlichen Wellenlängen.",
+   "titel": "Ultraschall-Massagegerät mit LED-Licht"
+  },
+  {
+   "id": "15427283321217",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Kissen «Bernhardiner»"
+  },
+  {
+   "id": "15427283517825",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Kissen «Bünzli»"
+  },
+  {
+   "id": "15427284009345",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Kissen «Eidgenoss»"
+  },
+  {
+   "id": "15427284828545",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Kissen «Grüezi mitenand»"
+  },
+  {
+   "id": "16777577562503",
+   "grund": "Mixerbecher-Set enthält ein mehrflügeliges Mixermesser. Kein Freigabenachweis für den Messereinsatz im Set.",
+   "titel": "Blender Zubehörset – 2L Mixerbecher, Klinge, Rührstab"
+  },
+  {
+   "id": "15509339767169",
+   "grund": "Das Backset enthält eine Tortensäge mit Schneidedraht.",
+   "titel": "Kuchen-Drehteller & Backformen-Set (406 Teile)"
+  },
+  {
+   "id": "16812881510791",
+   "grund": "Stift mit ausklappbarer Messerklinge auf Bild 2 und 4.",
+   "titel": "Multifunktions-Stift mit Schere und Taschenlampe"
+  },
+  {
+   "id": "15508421673345",
+   "grund": "Set enthält laut Aufdruck ein Wachstumsserum für Brauen und Wimpern ohne lesbare Inhaltsstoffkennzeichnung.",
+   "titel": "Augenbrauen Styling & Pflege Set"
+  },
+  {
+   "id": "15520410435969",
+   "grund": "Verdacht auf Markennachahmung durch «SEPORA» auf der Foundation. Produktidentität und Sonnenschutzangabe vor Freigabe klären.",
+   "titel": "Matter Flüssig-Concealer"
+  },
+  {
+   "id": "15427283747201",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Mauspad «Bünzli»"
+  },
+  {
+   "id": "15427285025153",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Mauspad «Grüezi mitenand»"
+  },
+  {
+   "id": "16733438607751",
+   "grund": "Fremde Marke «Apple Find My» direkt auf dem Schlüsselhalter, Berechtigung zur Kennzeichnung ungeklärt.",
+   "titel": "Schlüsselanhänger mit integriertem Locator"
+  },
+  {
+   "id": "15525509497217",
+   "grund": "Rauchzubehör in zwei Varianten mit eingebautem Zigarettenanzünder.",
+   "titel": "Schlüsselanhänger-Taschenlampe mit Magnet"
+  },
+  {
+   "id": "15497449013633",
+   "grund": "TRX Rip Trainer mit markentypischer Verpackung und Trainingsunterlagen, Originalware nicht belegt.",
+   "titel": "Stretch Trainingsstab mit Expander"
+  },
+  {
+   "id": "15427283059073",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Tasche «Bernhardiner»"
+  },
+  {
+   "id": "15427283288449",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Tasche «Bünzli»"
+  },
+  {
+   "id": "15427283779969",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Tasche «Eidgenoss»"
+  },
+  {
+   "id": "15427284500865",
+   "grund": "falsche Schweizer Herkunft",
+   "titel": "Tasche «Grüezi mitenand»"
+  },
+  {
+   "id": "15427284795777",
+   "grund": "Als bekannte Figur «Heidi» angebotene Illustration auf der Tasche.",
+   "titel": "Tasche «Heidi»"
+  },
+  {
+   "id": "16861599596935",
+   "grund": "Elektrische Milchpumpe, als Medizinprodukt bereits im Entwurf",
+   "titel": "Elektrische Stillpumpe – 180 ml Silikon"
+  }
+ ],
+ "melden": [
+  {
+   "id": "15497378201985",
+   "titel": "Ladegerät für Ni-Cd- und Ni-MH-Werkzeugakkus",
+   "art": "stecker",
+   "was": "Die Bilder zeigen einen US-Flachstecker, die Produktdetails nennen eine EU-Version. Stecker vor Freigabe klären."
+  },
+  {
+   "id": "15520384647553",
+   "titel": "Metalldetektor mit Suchspule und Armstütze",
+   "art": "lieferumfang",
+   "was": "Die Abbildung zum Set zeigt zwei Geräte. Anzahl und Zubehör für das Set abgleichen."
+  },
+  {
+   "id": "15520142655873",
+   "titel": "Monitorhalterung mit schwenkbarem Doppelarm",
+   "art": "lieferumfang",
+   "was": "Vor Freigabe klären, welche Aufnahme am zweiten Arm mitgeliefert wird."
+  },
+  {
+   "id": "15493085102465",
+   "titel": "Einstellwerkzeug für Motorsteuerzeiten, 22-teilig",
+   "art": "lieferumfang",
+   "was": "Passende Motoren und Motorcodes fehlen. Zuordnung vor der Freigabe klären."
+  },
+  {
+   "id": "15517533045121",
+   "titel": "Profilfräser für Türrahmen im 3er-Set",
+   "art": "lieferumfang",
+   "was": "Bild 2 nennt 8 mm, die übrigen 12.7 mm. Schaftdurchmesser vor Freigabe bestätigen."
+  },
+  {
+   "id": "16606108844423",
+   "titel": "Ohrpolster für Kopfhörer mit Befestigungsring",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen ein Paar, der Text nennt ein Stück. Menge, Modell und Passform vor Freigabe klären."
+  },
+  {
+   "id": "15508423180673",
+   "titel": "Stift-Multimeter mit LCD und Drehschalter",
+   "art": "lieferumfang",
+   "was": "Bild 5 ist dem A3002 zugeordnet, trägt aber die Aufschrift A3004. Modell und Zubehör vor Freigabe bestätigen."
+  },
+  {
+   "id": "16768092635527",
+   "titel": "Werkzeugwand mit Lochraster für die Werkstatt",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen Halter und Sortierboxen. Vor Freigabe den Lieferumfang von Typ A und B zuordnen."
+  },
+  {
+   "id": "15460584620417",
+   "titel": "Wandbild mit bunten Vögeln auf einem Ast",
+   "art": "lieferumfang",
+   "was": "Für das gerahmte Bild mit zwölf Vögeln liegt nur eine als KI-Bild gekennzeichnete Ansicht vor. Originalfoto vor Freigabe abgleichen."
+  },
+  {
+   "id": "16803311157639",
+   "titel": "Nackenkissen mit Heizfunktion und Handbedienung",
+   "art": "stecker",
+   "was": "Die Stromversorgung des Heizkissens ist unklar. Anschluss und Netzspannung vor Freigabe bestätigen."
+  },
+  {
+   "id": "15524885922177",
+   "titel": "Vorhang mit aufgestickten Federn",
+   "art": "lieferumfang",
+   "was": "Breite und Höhe sowie die Anzahl der Vorhangbahnen vor Freigabe klären."
+  },
+  {
+   "id": "16638915510663",
+   "titel": "Duschvorhang mit altägyptischen Figuren",
+   "art": "anderes",
+   "was": "Alle Grössen sind in unplausiblen Zentimeterwerten erfasst. Vor Freigabe Masse und Einheit je Variante klären, besonders 9.0 × 1.8 cm."
+  },
+  {
+   "id": "15524779721089",
+   "titel": "Vorhangraffhalter aus Metall mit zwei Zierperlen",
+   "art": "anderes",
+   "was": "Bei der Grösse 35–48 fehlt die Einheit. Längenangabe und Messart vor Freigabe klären."
+  },
+  {
+   "id": "15496269627777",
+   "titel": "Sofaüberwurf mit Rautensteppung für Ecksofas",
+   "art": "wahl-fehlt",
+   "was": "Die Fotos zeigen Grau und Braun. Vor Freigabe Farbe und Blickrichtung für links und rechts je Variante klären."
+  },
+  {
+   "id": "15448928518529",
+   "titel": "Kissenhülle mit geometrischem Relief, 45 × 45 cm",
+   "art": "lieferumfang",
+   "was": "Die alte Beschreibung nennt eine optionale Füllung, die Auswahl enthält nur Muster. Lieferumfang bestätigen."
+  },
+  {
+   "id": "15502250869121",
+   "titel": "Kissenbezug aus Baumwolle mit getufteten Motiven",
+   "art": "lieferumfang",
+   "was": "Die Fotos zeigen quadratische und rechteckige Bezüge. Format und Masse für A bis D vor Freigabe zuordnen."
+  },
+  {
+   "id": "16812182471047",
+   "titel": "Seitenliegekissen mit halbmondförmigen Polstern",
+   "art": "lieferumfang",
+   "was": "Bilder 2 bis 4 zeigen ein zusätzliches kleines Kissen. Umfang und Latexanteil vor Freigabe klären."
+  },
+  {
+   "id": "15524885823873",
+   "titel": "Vorhang mit gestickten Blätterranken",
+   "art": "lieferumfang",
+   "was": "Masse und Anzahl der Bahnen fehlen. Aufhängungen «Vier Krallen» und «Stanze» anhand der oberen Kante abgleichen."
+  },
+  {
+   "id": "15525492752769",
+   "titel": "Keilkissen aus Memoryschaum mit Nackenpolster",
+   "art": "lieferumfang",
+   "was": "Die Farbkombination «M Grau mit anderen Farben» ist auf den Bildern nicht eindeutig zu erkennen."
+  },
+  {
+   "id": "15493836767617",
+   "titel": "Reisekissen mit Decke und gepolstertem Tragegriff",
+   "art": "lieferumfang",
+   "was": "Die Auswahl nennt nur das Aussenkissen. Vor Freigabe bestätigen, dass die abgebildete Decke und Füllung zum Angebot gehören."
+  },
+  {
+   "id": "15498594517377",
+   "titel": "Kissenbezug aus Kurzplüsch mit umlaufenden Quasten",
+   "art": "lieferumfang",
+   "was": "Die Zuordnung von Modell A und B zu Schmetterling und Vögeln sowie die Masse fehlen."
+  },
+  {
+   "id": "15501054738817",
+   "titel": "Kissenbezug mit abstrakten Farbflächen",
+   "art": "lieferumfang",
+   "was": "Trotz Hinweis auf eine optionale Füllung gibt es nur eine Farbauswahl. Inhalt und Masse vor Freigabe abgleichen."
+  },
+  {
+   "id": "15496323760513",
+   "titel": "Kissenbezug mit gesticktem Pferd, 45 × 45 cm",
+   "art": "anderes",
+   "was": "Das Pferd mit karierter Decke und Schriftzug erinnert an ein Markenmuster. Vor Freigabe die Nutzungsrechte klären."
+  },
+  {
+   "id": "15510321267073",
+   "titel": "Kissenhülle mit gesticktem Pfau und Federapplikation",
+   "art": "lieferumfang",
+   "was": "Das Motiv «Lendenkissen» nennt keine Farbe. Format und Farbzuordnung vor Freigabe bestätigen."
+  },
+  {
+   "id": "15459598500225",
+   "titel": "Teppich in Katzenform mit gezeichneter Silhouette",
+   "art": "lieferumfang",
+   "was": "Nur drei der sechs Grössen sind mit konkreten Katzenmotiven abgebildet. Motiv je Grösse vor Freigabe abgleichen."
+  },
+  {
+   "id": "16803314303367",
+   "titel": "Kopfkissen mit gerafftem Baumwollbezug und Biesen",
+   "art": "lieferumfang",
+   "was": "Die gelieferte Ausführung nennt 45 × 75 cm, der alte Text 48 × 74 cm. Passende Bezugsgrösse abgleichen."
+  },
+  {
+   "id": "15508452475265",
+   "titel": "Kopfkissen mit Baumwollbezug in drei Höhen, 48 × 74 cm",
+   "art": "lieferumfang",
+   "was": "Alle Fotos zeigen weisse Kissen. Vor Freigabe klären, auf welchen Teil sich «Klassisch Schwarz» bezieht."
+  },
+  {
+   "id": "15508452180353",
+   "titel": "Kopfkissen für Erwachsene mit gerafftem Bezug",
+   "art": "anderes",
+   "was": "Die Angabe zu Gänsedaunen ist wegen widersprüchlicher Gewichts- und Materialangaben vor Verwendung zu belegen."
+  },
+  {
+   "id": "15510325068161",
+   "titel": "Latexkissen für Damen mit genoppter Liegefläche",
+   "art": "lieferumfang",
+   "was": "Masse und Zuordnung des Innenbezugs zu den Modellen 1 bis 3 fehlen."
+  },
+  {
+   "id": "15523940663681",
+   "titel": "Nackenkissen aus Memoryschaum mit Seitenflügeln",
+   "art": "lieferumfang",
+   "was": "Für die beiden 69-cm-Varianten zeigt das Bild Höhenpaare. Die Auswahl nennt je eine Höhe. Masse vor Freigabe zuordnen."
+  },
+  {
+   "id": "15454048092545",
+   "titel": "Obstschale aus Keramik in Bananenform",
+   "art": "lieferumfang",
+   "was": "Die Fotos zeigen Schalen mit 27 und 15 cm Durchmesser. «Gelb» und «Bananenschale» vor Freigabe den Massen zuordnen."
+  },
+  {
+   "id": "16767389794695",
+   "titel": "Sofakissen in Keksform mit 35 cm Durchmesser",
+   "art": "lieferumfang",
+   "was": "Bei Set 1, 2 und 3 fehlen die Stückzahl und die jeweils enthaltenen Farben."
+  },
+  {
+   "id": "15509392982401",
+   "titel": "Bettwäsche aus Korallensamt mit Hasenohren, 4 Teile",
+   "art": "wahl-fehlt",
+   "was": "Vier Farbkombinationen sind abgebildet und mehrere Grössen beschrieben, aber keine ist wählbar."
+  },
+  {
+   "id": "15509392982401",
+   "titel": "Bettwäsche aus Korallensamt mit Hasenohren, 4 Teile",
+   "art": "lieferumfang",
+   "was": "Bitte Grösse und Art des mitgelieferten Bettlakens sowie Anzahl der Kissenbezüge klären."
+  },
+  {
+   "id": "16809474818439",
+   "titel": "Dekokissen mit samtigem Bezug in vier Formen",
+   "art": "lieferumfang",
+   "was": "Die Auswahl nennt ein Set, ohne die Anzahl und Formen der enthaltenen Kissen anzugeben."
+  },
+  {
+   "id": "16797939630471",
+   "titel": "Stuhlkissen mit herzförmigem Rückenkissen",
+   "art": "wahl-fehlt",
+   "was": "Die Bilder zeigen Kissen in Senfgelb und Dunkelrot, eine Farbauswahl fehlt."
+  },
+  {
+   "id": "15506299322753",
+   "titel": "Kissenbezug aus Strick mit Kuchen- oder Pizzamotiv",
+   "art": "lieferumfang",
+   "was": "Bitte die Motive Kuchen und Pizza den Formaten 45 × 45 cm und 30 × 50 cm eindeutig zuordnen."
+  },
+  {
+   "id": "15449120833921",
+   "titel": "Vorhang und Querbehang mit samtiger Oberfläche",
+   "art": "lieferumfang",
+   "was": "Bitte Anzahl der Vorhangbahnen und Farbe klären, da alle Fotos dunkelgrauen Stoff zeigen und die Auswahl Beige-Rot nennt."
+  },
+  {
+   "id": "15520400212353",
+   "titel": "Kopfkissen mit umlaufender Randnaht",
+   "art": "lieferumfang",
+   "was": "Bitte die Varianten «Steissbeinkissen» und «Buchweizenkissen» den Bildern zuordnen und die Füllungen klären."
+  },
+  {
+   "id": "15473433969025",
+   "titel": "Schonbezug fürs Bett aus gestricktem Stoff",
+   "art": "lieferumfang",
+   "was": "Vor Verwendung Matratzenbezug (Bilder 1 bis 3) oder Duvetbezug (Bild 4 und Text) klären und die Bilder mit Milbenschutzversprechen ersetzen."
+  },
+  {
+   "id": "16603297907079",
+   "titel": "Weihnachtsbaum mit Solarbeleuchtung für den Garten",
+   "art": "lieferumfang",
+   "was": "Bitte pro Variante klären, ob der Baum 82 cm ohne Stern (Bild 2) oder 120 cm (Text) misst und ob ein Stern dazugehört."
+  },
+  {
+   "id": "16767173198215",
+   "titel": "Weihnachtsdeko in Tierform mit Beleuchtung",
+   "art": "lieferumfang",
+   "was": "Bitte die Beleuchtung je Motiv belegen, da sie auf keinem Foto erkennbar ist."
+  },
+  {
+   "id": "16849238524295",
+   "titel": "Duftöl fürs Auto in einer Schraubflasche",
+   "art": "lieferumfang",
+   "was": "Vor Verwendung Duft und Füllmenge klären. Mehrere Düfte sind abgebildet, aber keiner ist wählbar."
+  },
+  {
+   "id": "15496508670337",
+   "titel": "Reinigungsset mit Bohrmaschinenbürsten, 20 Teile",
+   "art": "lieferumfang",
+   "was": "Die beiden Felder mit «20 Stück» und «20 Stück 1» lassen sich den Sets auf Bild 2 und 3 nicht sicher zuordnen."
+  },
+  {
+   "id": "16765768991111",
+   "titel": "Babystrampler in Hemdoptik mit gestreifter Fliege",
+   "art": "lieferumfang",
+   "was": "Bilder 2 und 4 zeigen zusätzlich ein kariertes Jackett. Klären, ob es mitgeliefert wird."
+  },
+  {
+   "id": "15508409254273",
+   "titel": "Wandbild mit Kaffeezeichnung im Retrolook",
+   "art": "lieferumfang",
+   "was": "Zuordnung der Motive Kaffeemühle und Filter zu Weiss und Khaki sowie Lieferumfang des Rahmens klären."
+  },
+  {
+   "id": "15454218781057",
+   "titel": "Elektrische Glättbürste mit drei Heizstufen",
+   "art": "wahl-fehlt",
+   "was": "Bild 3 zeigt vier Farben, die gelieferte Farbe ist nicht wählbar."
+  },
+  {
+   "id": "15501007978881",
+   "titel": "Lockenstab mit sechs Aufsätzen und Drehkabel",
+   "art": "doppelt",
+   "was": "Gleiche Aufsätze und gleicher Griff wie bei Nr. 30, bitte Sets abgleichen."
+  },
+  {
+   "id": "15503122137473",
+   "titel": "Gesichtspflegegerät mit Ultraschall und LED-Ring",
+   "art": "anderes",
+   "was": "Zweck und Sicherheit der Elektroden und Handschuhe auf Bild 1 vor einer Freigabe klären."
+  },
+  {
+   "id": "15448934613377",
+   "titel": "Lockenband für Wellen ohne Hitze",
+   "art": "lieferumfang",
+   "was": "Die zwei im alten Text genannten Satin-Haargummis sind auf dem Produktbild nicht ersichtlich."
+  },
+  {
+   "id": "15522129445249",
+   "titel": "Gesichtsmassagegerät mit LED und Saugfunktion",
+   "art": "anderes",
+   "was": "Die EMS-Funktion ist am Gerät beschriftet, Sicherheitshinweise und Verwendungszweck vorab klären."
+  },
+  {
+   "id": "15452708798849",
+   "titel": "Heizbare Rundbürste mit integriertem Glätteisen",
+   "art": "stecker",
+   "was": "Im Text sind US- und EU-Ausführung genannt, die gelieferte Steckerversion ist unklar."
+  },
+  {
+   "id": "15449123291521",
+   "titel": "Tischluftreiniger mit USB-C und zwei Stufen",
+   "art": "anderes",
+   "was": "Vor Einsatz eine Gesamtansicht ohne Wirkversprechen beschaffen, Bild 3 zeigt nur das Bedienfeld."
+  },
+  {
+   "id": "16770145583495",
+   "titel": "Salzlampe mit Kristallen und USB-Anschluss",
+   "art": "lieferumfang",
+   "was": "Zuordnung der runden und eckigen Form zu Weiss, Schwarz, Weiss 2 und Schwarz 2 klären."
+  },
+  {
+   "id": "16770147090823",
+   "titel": "LED-Wandlampe in Vogelform mit rundem Wandhalter",
+   "art": "lieferumfang",
+   "was": "Zuordnung von Typ A und B zur Anzahl Vögel nicht ersichtlich."
+  },
+  {
+   "id": "15480564154753",
+   "titel": "Karaoke-Lautsprecher mit zwei Funkmikrofonen",
+   "art": "funk",
+   "was": "Frequenzbereich der beiden UHF-Mikrofone für die Schweiz klären."
+  },
+  {
+   "id": "15479807672705",
+   "titel": "USB-Ladegerät mit vier Anschlüssen und 100 W",
+   "art": "stecker",
+   "was": "Auf den Bildern sind flache Steckkontakte zu sehen, Ausführung und Eignung für Schweizer Steckdosen klären."
+  },
+  {
+   "id": "15481765462401",
+   "titel": "Funkmikrofon-Set mit zwei Handmikrofonen",
+   "art": "funk",
+   "was": "Auf Bild 5 ist 765.40 zu lesen, Frequenzband und Zulässigkeit in der Schweiz vorab klären."
+  },
+  {
+   "id": "16822548398471",
+   "titel": "HDMI-Umschalter für mehrere Signalquellen",
+   "art": "lieferumfang",
+   "was": "Als Grau ist Bild 3 hinterlegt, es zeigt fünf statt drei Eingänge. Zahl der Anschlüsse, Bildfrequenz und Fernbedienung klären."
+  },
+  {
+   "id": "15481681117569",
+   "titel": "Mini-Beamer mit höhenverstellbarem Standfuss",
+   "art": "lieferumfang",
+   "was": "Bild 2 nennt die Inlandsversion ohne Leinwand, im Text gibt es zwei Ausführungen. Lieferumfang und Länderversion klären."
+  },
+  {
+   "id": "16809625289095",
+   "titel": "2.1-Lautsprecherset mit Subwoofer für den PC",
+   "art": "lieferumfang",
+   "was": "Der Unterschied zwischen Modell A und Modell B ist auf den Bildern nicht ersichtlich."
+  },
+  {
+   "id": "15450840007041",
+   "titel": "Flaschenwärmer mit Akku und Temperaturanzeige",
+   "art": "lieferumfang",
+   "was": "Unterschied zwischen Set und Set 1 einschliesslich Flaschen und Bürsten klären."
+  },
+  {
+   "id": "15447561535873",
+   "titel": "Netzteil mit gewinkeltem Hohlstecker",
+   "art": "lieferumfang",
+   "was": "Bild 2 zeigt ein Netzteil mit Hohlstecker statt 12 V mit Autobuchse. Ausgangsdaten vor Verkauf klären."
+  },
+  {
+   "id": "15447561535873",
+   "titel": "Netzteil mit gewinkeltem Hohlstecker",
+   "art": "stecker",
+   "was": "Der gelieferte Netzstecker ist bei vier abgebildeten Ländervarianten nicht zugeordnet."
+  },
+  {
+   "id": "15495137460609",
+   "titel": "Wischroboter mit rundem Bodenwischer",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen einen Bodenwischer, eine Saugfunktion ist nicht ersichtlich. Funktionsumfang klären."
+  },
+  {
+   "id": "15496371437953",
+   "titel": "Audio-Babyphone mit Gegensprechfunktion",
+   "art": "lieferumfang",
+   "was": "Auf allen Fotos sind nur Audiogeräte zu sehen. Den im alten Text genannten Bildschirm und die Kamera vorab abklären."
+  },
+  {
+   "id": "15448881955201",
+   "titel": "Ersatzfernbedienung für Batteriebetrieb",
+   "art": "lieferumfang",
+   "was": "Alle Fotos zeigen nur die Rückseite. Aufdruck SL1001 und Zuordnung A001RC 3 abgleichen, Frontbild und passende Geräte fehlen."
+  },
+  {
+   "id": "15509365948801",
+   "titel": "Mini-Heizlüfter mit Timer und Flammeneffekt",
+   "art": "stecker",
+   "was": "Der runde Stecker auf Bild 1 ist kein flacher Eurostecker. Schweizer Steckdosenkompatibilität klären."
+  },
+  {
+   "id": "15448891261313",
+   "titel": "Tastenkappen oder Tischmatte mit Musikmotiven",
+   "art": "lieferumfang",
+   "was": "Für die ersten drei Ausführungen fehlen die eindeutige Zuordnung von Box und Tastenkappen sowie das kompatible Layout."
+  },
+  {
+   "id": "15503281881473",
+   "titel": "Tragbares Radio für UKW, Mittel- und Kurzwelle",
+   "art": "stecker",
+   "was": "Der Netzstecker auf Bild 3 ist nur von der Seite zu sehen. Ausführung für Schweizer Steckdosen klären."
+  },
+  {
+   "id": "15524865212801",
+   "titel": "Katzengeschirr mit Klettverschluss und Leine",
+   "art": "anderes",
+   "was": "Eine Gewichtsgrenze für alle vier Grössen ist nicht nachvollziehbar. Brust- und Halsumfang je Grösse fehlen."
+  },
+  {
+   "id": "15474791678337",
+   "titel": "Elektrisches Katzenspielzeug mit zwei Spielebenen",
+   "art": "lieferumfang",
+   "was": "Ein Holzstab ist nur auf den Bildern 3 und 4 zu sehen. Klären, ob er mitgeliefert wird."
+  },
+  {
+   "id": "16610959196551",
+   "titel": "Katzenspielset mit Federangel und Katzenhöhle",
+   "art": "lieferumfang",
+   "was": "Die drei Kombinationen sind nicht eindeutig den Setnummern zugeordnet."
+  },
+  {
+   "id": "16610959196551",
+   "titel": "Katzenspielset mit Federangel und Katzenhöhle",
+   "art": "anderes",
+   "was": "Bild 4 zeigt einen roten Lichtstrahl. Laserfunktion und Zulässigkeit vor Verkauf klären."
+  },
+  {
+   "id": "15504141418881",
+   "titel": "Hundehalsband mit Rautenmuster und Steckverschluss",
+   "art": "anderes",
+   "was": "Auf Bild 2 ist Korra’s Collars eingenäht, Hersteller und Herkunft des gelieferten Halsbands klären."
+  },
+  {
+   "id": "15523952263553",
+   "titel": "Hundegeschirr mit gemusterter Weste und Klettband",
+   "art": "lieferumfang",
+   "was": "Die Fotos zeigen nur das Geschirr, der alte Text nennt auch eine einzelne Leine. Lieferumfang und Grössentabelle klären."
+  },
+  {
+   "id": "15500984025473",
+   "titel": "Hundegeschirr mit Rückengriff und Seitenschnallen",
+   "art": "lieferumfang",
+   "was": "Keine einzeln abgebildete Leine. Prüfen, ob die im Text erwähnte Leine mitgeliefert wird."
+  },
+  {
+   "id": "15525493571969",
+   "titel": "Zuggeschirr für Hunde mit gekreuzten Gurten",
+   "art": "lieferumfang",
+   "was": "Geliefert laut Auswahl 110 cm, Bild 4 nennt 1.6 m. Gesamtlänge, Halsumfang und Ausführung klären."
+  },
+  {
+   "id": "15523987390849",
+   "titel": "Schräger Katzennapf mit Gestell und Katzenohren",
+   "art": "lieferumfang",
+   "was": "Der Unterschied zwischen den beiden Ausführungen in Weiss, Rosa und Blau bleibt offen."
+  },
+  {
+   "id": "15450829259137",
+   "titel": "Katzenbürste mit rundem Kopf und Reinigungstaste",
+   "art": "lieferumfang",
+   "was": "Die Bilder 1 und 2 zeigen Hundemäntel neben der Bürste. Inhalt der Sets und Farbzuordnung der Mehrfachpackungen klären."
+  },
+  {
+   "id": "15509389640065",
+   "titel": "Hundeleine mit Handschlaufe und Metallkarabiner",
+   "art": "anderes",
+   "was": "Die Länge und die Bandbreite je Grösse fehlen."
+  },
+  {
+   "id": "15497444622721",
+   "titel": "Leitfähige Tuchmasken für das Gesicht im Fünferpack",
+   "art": "lieferumfang",
+   "was": "Schachtel mit Platzhalter «LOGO» und separatem Gerät abgebildet. Originaletikett, Lieferumfang und sichere Verwendung klären."
+  },
+  {
+   "id": "16805762072967",
+   "titel": "EMS-Gesichtsmassagegerät mit Fernbedienung",
+   "art": "gesundheit",
+   "was": "Eignung für die Anwendung von Stromimpulsen am Gesicht und vollständige Sicherheitshinweise vorab klären."
+  },
+  {
+   "id": "16655500411271",
+   "titel": "Gesichtscreme im Tiegel mit 60 ml Inhalt",
+   "art": "lieferumfang",
+   "was": "Bild 1 enthält zusätzlich Wild-Yam-Creme, «×3» und Masken. Einzelmengen und Packungsinhalt aller drei Artikel vorab abgleichen."
+  },
+  {
+   "id": "16805760434567",
+   "titel": "Tuchmasken für das Gesicht in zwei Sorten",
+   "art": "lieferumfang",
+   "was": "Die abgebildeten Schachteln belegen keine 30 Masken pro Sorte. Stückzahl und Füllmenge je Beutel abklären."
+  },
+  {
+   "id": "15495236288897",
+   "titel": "Gesichtssprüher mit Airbrush-Pistole und Akku",
+   "art": "lieferumfang",
+   "was": "Bild 2 belegt den Becher mit 20 ml. Zusätzlichen 7-ml-Becher und englische Ausführung abgleichen."
+  },
+  {
+   "id": "16800442777991",
+   "titel": "Haarpomade für Herren im 90-ml-Tiegel",
+   "art": "anderes",
+   "was": "Bekannte Marke House 99 by David Beckham auf dem Tiegel. Originalität und Vertriebsrechte vor einer Übernahme prüfen."
+  },
+  {
+   "id": "15454046192001",
+   "titel": "Hautpflegecreme im 1000-ml-Tiegel",
+   "art": "anderes",
+   "was": "Auf dem Gebinde sind nur «Suyan cream» und 1000 ml zu lesen. Deklaration vor Umsetzung klären."
+  },
+  {
+   "id": "15510922690945",
+   "titel": "Gesichtsmasken mit Kollagen und Maskenpinsel",
+   "art": "lieferumfang",
+   "was": "Die Angabe «3pcs» auf Bild 1 lässt die Anzahl der Tuchmasken offen. Zusammenstellung der Ausführung A klären."
+  },
+  {
+   "id": "15496393621889",
+   "titel": "Gesichtsserum mit Kupferpeptid und Pipette",
+   "art": "lieferumfang",
+   "was": "Bild 1 und 1408 g deuten auf ein Set hin. Gerät, LED-Maske, Gel und Serum samt Stückzahlen und Sicherheitshinweisen klären."
+  },
+  {
+   "id": "16752079339911",
+   "titel": "Gesichtspflegeset mit sieben oder neun Teilen",
+   "art": "anderes",
+   "was": "Aufdruck «Marine Pansy» belegt keine Aloe vera. Beschriftung und Deklaration beider Sets vorab prüfen."
+  },
+  {
+   "id": "15509396029825",
+   "titel": "Farbstift für das Gesicht in fünf Ausführungen",
+   "art": "gesundheit",
+   "was": "Auf allen Produktfotos stehen unbelegte Sicherheitsversprechen für Kinder und Wassersport. Vor Verwendung UV-Schutz, Farbtöne und neutrale Fotos klären."
+  },
+  {
+   "id": "16805759910279",
+   "titel": "Gesichtsserum mit Schneckensekretfiltrat und Pipette",
+   "art": "anderes",
+   "was": "Markenware auf der Packung. Originalität und Deklaration der Kosmetik vor Übernahme bestätigen."
+  },
+  {
+   "id": "15500459671937",
+   "titel": "Peel-off-Gesichtsmaske mit Pinsel zum Auftragen",
+   "art": "lieferumfang",
+   "was": "Bild 1 zeigt auch ein Serum mit 30 ml und Retinolmasken. Enthaltene Produkte samt Mengen und Sicherheitshinweisen klären."
+  },
+  {
+   "id": "15485541515649",
+   "titel": "Hagebuttenöl für das Gesicht mit Dosierpipette",
+   "art": "lieferumfang",
+   "was": "Geliefertes Bild 2 zeigt zusätzlich Bauchpflaster mit «6pcs», die Packung nennt fünf. Inhalt, Sicherheit und Menge des Sets bei 819 g klären."
+  },
+  {
+   "id": "15475226247553",
+   "titel": "Kuscheldecke für Ostern, Halloween oder Weihnachten",
+   "art": "anderes",
+   "was": "Es fehlen ein Foto der fertigen Decke und die eindeutige Zuordnung von zehn Motiven zu den vier Druckmustern."
+  },
+  {
+   "id": "15449166053761",
+   "titel": "Langarmshirt für Herren mit Farbverlauf und Bändern",
+   "art": "lieferumfang",
+   "was": "Die Kette liegt auf den Bildern am Kragen. Vor Umsetzung klären, ob sie nur Dekoration ist."
+  },
+  {
+   "id": "15464284553601",
+   "titel": "Gefütterte Kinderschuhe mit breitem Klettverschluss",
+   "art": "anderes",
+   "was": "Fotos zeigen nur niedrige Schuhe. Hohe Ausführungen und das gegenüber «Stoff» und «Baumwollschuhe» abweichende Obermaterial prüfen."
+  },
+  {
+   "id": "15525488001409",
+   "titel": "Hohe Kindersneaker mit Klettverschluss und Schnürung",
+   "art": "lieferumfang",
+   "was": "«Einzeln» und «Baumwolle» sind nicht eindeutig. Paarzahl und Unterschied beim Futter beider Ausführungen abklären."
+  },
+  {
+   "id": "16800053723527",
+   "titel": "Kindersandalen mit gekreuzten Riemen und Lochmuster",
+   "art": "anderes",
+   "was": "Bild 4 zeigt eine Schnalle. Vor Bestellung klären, ob der im Text genannte Klettverschluss dahinter liegt."
+  },
+  {
+   "id": "15427282600321",
+   "titel": "Dekokissen zum 1. August mit Bergen und Feuerwerk",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427282731393",
+   "titel": "Dekokissen «Alpaufzug» mit Kuh und Blumenkranz",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427282502017",
+   "titel": "Dekokissen mit gezeichnetem Alphorn",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427282829697",
+   "titel": "Dekokissen «Apéro Time» mit Weinglas",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427283124609",
+   "titel": "Dekokissen mit Basel-Schriftzug und Basilisk",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427283222913",
+   "titel": "Dekokissen mit Berner Sennenhund als Porträt",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427283452289",
+   "titel": "Dekokissen «Braunvieh» mit Kuhglocke",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427282895233",
+   "titel": "Dekokissen «Bähnli» mit Seilbahngondel und Bergen",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427283026305",
+   "titel": "Dekokissen «Bärn» mit Bärenmotiv im Schriftzug",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427283616129",
+   "titel": "Dekokissen mit Cervelat über dem Lagerfeuer",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427283714433",
+   "titel": "Dekokissen mit Chalet vor Berggipfeln",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427283812737",
+   "titel": "Dekokissen mit Mundartschriftzug «Chuchichäschtli»",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427283911041",
+   "titel": "Dekokissen mit einzelner Edelweissblüte",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427284107649",
+   "titel": "Dekokissen mit Enzian als Blumenmotiv",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427284205953",
+   "titel": "Dekokissen mit Zürich-Motiv «Es git nu eis Züri»",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427284304257",
+   "titel": "Dekokissen mit Fasnachtsmaske und Narrenkappe",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427284402561",
+   "titel": "Dekokissen «Feierabig» mit geschwungenem Schriftzug",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427284533633",
+   "titel": "Dekokissen mit Fonduegabeln und Caquelon",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427284631937",
+   "titel": "Dekokissen mit Mundartschriftzug «Gäll»",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427284730241",
+   "titel": "Dekokissen mit Mundartausruf «Göpfertami!»",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15427284959617",
+   "titel": "Dekokissen mit dem kurzen Schriftzug «Hä?»",
+   "art": "anderes",
+   "was": "Printful-SKU, Masse und Motiv am bedruckten Original je Grösse abgleichen. Foto des fertigen Kissens fehlt."
+  },
+  {
+   "id": "15509903868289",
+   "titel": "Spiegeleipfanne mit vier runden Vertiefungen",
+   "art": "anderes",
+   "was": "Ausführung A ist keinem Kochfeld zugeordnet. Gas- und Induktionsmodell haben unterschiedliche Griffe."
+  },
+  {
+   "id": "16776583774599",
+   "titel": "Dekofigur aus Metalldraht auf einem Steinsockel",
+   "art": "anderes",
+   "was": "Acht Modellnummern, aber nur drei Einzelansichten. Masse, Farbe und Zuordnung je Modell und Grösse prüfen."
+  },
+  {
+   "id": "15522216706433",
+   "titel": "Suppentopf aus Edelstahl mit Glasdeckel und Griffen",
+   "art": "lieferumfang",
+   "was": "Die Spannweite von 2.1 bis 3 Litern ist bei einer einzigen Ausführung unklar. Füllmenge und Topfmasse abgleichen."
+  },
+  {
+   "id": "15495121338753",
+   "titel": "Hotpot mit zwei Kammern und getrennten Reglern",
+   "art": "lieferumfang",
+   "was": "Für die 7-Liter-Variante und die Unterschiede zwischen den Modellen gleicher Grösse fehlen eindeutige Fotos."
+  },
+  {
+   "id": "16745092645255",
+   "titel": "Gemüseschneider mit wechselbaren Einsätzen",
+   "art": "lieferumfang",
+   "was": "Fotos zeigen zwei unterschiedliche Geräte mit sechs oder acht Einsätzen. Ausführung Grün und enthaltenes Zubehör je Variante klären."
+  },
+  {
+   "id": "16769659666823",
+   "titel": "Gemüsehacker mit Seilzug und drei Klingen",
+   "art": "lieferumfang",
+   "was": "Ausführung mit drei Klingen. Die zusätzlichen Einsätze aus Bild 4 sind keinem gesicherten Lieferumfang zugeordnet."
+  },
+  {
+   "id": "15500954632577",
+   "titel": "Dampfgartopf aus Edelstahl mit zwei Einsätzen",
+   "art": "lieferumfang",
+   "was": "Die Variante nennt 28 cm, das Foto zeigt 28 cm Höhe und 27.6 cm Durchmesser. Anzahl der Töpfe vor Freigabe bestätigen."
+  },
+  {
+   "id": "16612770087303",
+   "titel": "Eiscrusher mit Handkurbel und Auffangbehälter",
+   "art": "lieferumfang",
+   "was": "Die Ausführung heisst Weiss. Das zugeordnete Foto zeigt ein silbergraues Gerät. Farbe bestätigen."
+  },
+  {
+   "id": "15511871029633",
+   "titel": "Küchenzerkleinerer mit Handkurbel, 2.5 l",
+   "art": "doppelt",
+   "was": "Gehäuse und Kurbel ähneln Nr. 19. Vor einer Zusammenlegung Grösse, Klingen und Zubehör vergleichen."
+  },
+  {
+   "id": "15503947465089",
+   "titel": "Abfalleimer für die Wandmontage, 4 l",
+   "art": "lieferumfang",
+   "was": "Das Foto zeigt einen abnehmbaren Deckel, die Beschreibung nennt keinen Deckel. Umfang bestätigen."
+  },
+  {
+   "id": "15500367495553",
+   "titel": "Grillbesteck-Set aus Stahl mit Wendern und Zange",
+   "art": "lieferumfang",
+   "was": "Die Zahl der auf Bild 3 sichtbaren Spiesse passt nicht zur Differenz von vier Teilen. Set-Inhalt bestätigen."
+  },
+  {
+   "id": "15500507185537",
+   "titel": "Waffeleisen für zwei rechteckige Waffeln",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen ein Waffeleisen, die alte Beschreibung ein Grillgerät. Vor Freigabe Modell und Platten abgleichen."
+  },
+  {
+   "id": "15525493703041",
+   "titel": "Wasserhahnaufsatz mit breitem Wasserstrahl",
+   "art": "lieferumfang",
+   "was": "Das passende Anschlussgewinde ist nicht eindeutig angegeben. Anschluss und benötigte Adapter klären."
+  },
+  {
+   "id": "15525201871233",
+   "titel": "Abdeckstift fürs Gesicht in sechs Farbtönen",
+   "art": "lieferumfang",
+   "was": "Die Bilder belegen nur die Farbtöne 02 bis 04. Farbzuordnung der sechs Modellnummern abgleichen."
+  },
+  {
+   "id": "15525144691073",
+   "titel": "Lidschattenpalette mit zwölf Farben in zwei Reihen",
+   "art": "lieferumfang",
+   "was": "Modellbuchstaben und Farbkombinationen vor Freigabe zuordnen. Nur drei offene Paletten sind abgebildet."
+  },
+  {
+   "id": "15493705695617",
+   "titel": "Make-up-Pinselset mit magnetischen Holzgriffen",
+   "art": "lieferumfang",
+   "was": "Den magnetischen Halter, das Etui und die Pinselzahl den vier Modellen zuordnen."
+  },
+  {
+   "id": "15495083884929",
+   "titel": "Make-up-Pinsel mit Holzgriff und Metallfassung",
+   "art": "lieferumfang",
+   "was": "Die alte Beschreibung nennt einen Pinsel, Bild 4 zeigt ein Set mit Etui. Anzahl und Zubehör vor Freigabe klären."
+  },
+  {
+   "id": "15508297941377",
+   "titel": "Aufbewahrungsbox für Make-up-Pinsel mit UV und Ozon",
+   "art": "anderes",
+   "was": "Elektrisches Gerät mit UV-Licht und Ozon. Vor Freigabe sichere Abschaltung und Betriebsanleitung belegen."
+  },
+  {
+   "id": "15493934154113",
+   "titel": "Make-up-Pinsel mit Kunstfaserborsten und Holzgriff",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen elf Pinsel, der Text nennt einen einzelnen. Anzahl vor Freigabe bestätigen."
+  },
+  {
+   "id": "15427283091841",
+   "titel": "Mauspad «Bähnli» mit Gondelmotiv, 46 × 41 cm",
+   "art": "anderes",
+   "was": "Nur die Motivvorlage ist sichtbar. Druckposition und Produktfoto für die Grösse 18 × 16 Zoll abgleichen."
+  },
+  {
+   "id": "15427284369793",
+   "titel": "Mauspad mit Enzian als Blumenmotiv",
+   "art": "anderes",
+   "was": "Nur das Motiv ist zu sehen. Vor Freigabe Grösse und Einheit am Original sowie Druck auf dem Mauspad bestätigen."
+  },
+  {
+   "id": "15427284468097",
+   "titel": "Mauspad «Es git nu eis Züri» mit Stadtsilhouette",
+   "art": "anderes",
+   "was": "Nur das Motiv ist zu sehen. Vor Freigabe Grösse und Einheit am Original sowie Druck auf dem Mauspad bestätigen."
+  },
+  {
+   "id": "15427284566401",
+   "titel": "Mauspad mit Fasnachtsmaske und Konfetti",
+   "art": "anderes",
+   "was": "Nur das Motiv ist zu sehen. Vor Freigabe Grösse und Einheit am Original sowie Druck auf dem Mauspad bestätigen."
+  },
+  {
+   "id": "15427284664705",
+   "titel": "Mauspad «Feierabig» mit Schriftzug",
+   "art": "anderes",
+   "was": "Nur das Motiv ist zu sehen. Vor Freigabe Grösse und Einheit am Original sowie Druck auf dem Mauspad bestätigen."
+  },
+  {
+   "id": "15427284861313",
+   "titel": "Mauspad «Gäll» mit Mundartmotiv",
+   "art": "anderes",
+   "was": "Nur das Motiv ist zu sehen. Vor Freigabe Grösse und Einheit am Original sowie Druck auf dem Mauspad bestätigen."
+  },
+  {
+   "id": "15427284926849",
+   "titel": "Mauspad «Göpfertami!» mit Graffiti-Schrift",
+   "art": "anderes",
+   "was": "Nur das Motiv ist zu sehen. Vor Freigabe Grösse und Einheit am Original sowie Druck auf dem Mauspad bestätigen."
+  },
+  {
+   "id": "15427285090689",
+   "titel": "Mauspad «Hä?» mit Fragezeichen",
+   "art": "anderes",
+   "was": "Nur das Motiv ist zu sehen. Vor Freigabe Grösse und Einheit am Original sowie Druck auf dem Mauspad bestätigen."
+  },
+  {
+   "id": "16606856053127",
+   "titel": "Kalimba aus Acryl mit 17 Klangzungen",
+   "art": "lieferumfang",
+   "was": "Modellcodes den Korpusformen zuordnen und klären, welche Modelle mit dem Zubehör auf Bild 1 geliefert werden."
+  },
+  {
+   "id": "15449004736897",
+   "titel": "Zungentrommel aus Metall mit 13 Tönen, 12 Zoll",
+   "art": "wahl-fehlt",
+   "was": "Gelb, Rot und Bronze abgebildet, die gelieferte Farbe ist nicht ersichtlich."
+  },
+  {
+   "id": "15448902926721",
+   "titel": "Damenohrringe mit runden Metallelementen",
+   "art": "anderes",
+   "was": "Die vier Fotos reichen nicht aus, um die 14 Modellnummern den verschiedenen Ohrringen zuzuordnen."
+  },
+  {
+   "id": "16612711367047",
+   "titel": "Armtrainer mit zwei Griffen und Zählanzeige",
+   "art": "lieferumfang",
+   "was": "Vor Freigabe klären, bei welchen Typen von A bis F der Armtrainer enthalten ist und welches Zubehör jeweils dazugehört."
+  },
+  {
+   "id": "15510300000641",
+   "titel": "Fitnessmatte mit Rillen, 61 × 28 cm",
+   "art": "lieferumfang",
+   "was": "Alle vier Bilder und 220 g Gewicht sprechen für eine einzelne Matte. Das im Alttext genannte Bauchrad vor Freigabe ausschliessen."
+  },
+  {
+   "id": "16815741010311",
+   "titel": "Campingschlafsack mit Kapuze und Quersteppung",
+   "art": "anderes",
+   "was": "Auswahl «Farbton 1» vor Freigabe der richtigen Stofffarbe und dem passenden Produktfoto zuordnen."
+  },
+  {
+   "id": "16809617785223",
+   "titel": "Widerstandsbänder mit Griffen und Karabinern, 11 Teile",
+   "art": "lieferumfang",
+   "was": "Unterschied zwischen den drei 11-teiligen Varianten und die Bedeutung von ZWEI und DREI klären."
+  },
+  {
+   "id": "15495025459585",
+   "titel": "Skihelm für Erwachsene mit Ohrpolstern",
+   "art": "anderes",
+   "was": "Für die Grössen M bis XL fehlen die zugehörigen Kopfumfänge. Grössentabelle und Sicherheitsnachweis vor Freigabe prüfen."
+  },
+  {
+   "id": "15496440906113",
+   "titel": "Velo-Frontlicht mit USB-Ladung und Lenkerhalterung",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen eine Lenkerhalterung. Die im bisherigen Text genannte Helmhalterung ist nicht belegt."
+  },
+  {
+   "id": "15427280765313",
+   "titel": "Unisex-T-Shirt «Härzlech willkomm» aus Baumwolle",
+   "art": "anderes",
+   "was": "Bild 1 zeigt «willkkomm» mit doppeltem k. Entwurf erst nach Korrektur von Druckdatei und Produktbild sowie Versandabgleich verwenden."
+  },
+  {
+   "id": "15427281027457",
+   "titel": "Unisex-T-Shirt «Merci vilmal» mit Rundhalsausschnitt",
+   "art": "anderes",
+   "was": "Vor Freigabe Druckdatei und Versandtext abgleichen. Die Produktkarte nennt 7 bis 14 Werktage, die Entwurfsvorlage 10 bis 20."
+  },
+  {
+   "id": "15427282469249",
+   "titel": "Stofftasche zum 1. August mit Feuerwerk",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427282534785",
+   "titel": "Stofftasche «Alpaufzug» mit Kuh und Blumenkranz",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427282436481",
+   "titel": "Stofftasche mit Alphorn als Linienzeichnung",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427282567553",
+   "titel": "Stofftasche mit Apéro-Motiv und Weinglas",
+   "art": "anderes",
+   "was": "Druckvorlage zeigt «APÈRO» statt «APÉRO», identisch mit Paket 36 Nr. 74. Vor Verwendung Akzent berichtigen und rückprüfen. Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427282928001",
+   "titel": "Stofftasche mit Basel-Schriftzug und Basilisk",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427282960769",
+   "titel": "Stofftasche mit Berner Sennenhund als Porträt",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427283190145",
+   "titel": "Stofftasche «Braunvieh» mit Kuh und Glocke",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427282665857",
+   "titel": "Stofftasche «Bähnli» mit Seilbahn in den Bergen",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427282764161",
+   "titel": "Stofftasche «Bärn» mit Bär im Schriftzug",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427283386753",
+   "titel": "Stofftasche mit Cervelat am Stecken",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427283485057",
+   "titel": "Stofftasche mit Chalet und Bergpanorama",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427283583361",
+   "titel": "Stofftasche mit Mundartwort «Chuchichäschtli»",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427283681665",
+   "titel": "Stofftasche mit gezeichneter Edelweissblüte",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427283878273",
+   "titel": "Stofftasche mit Enzian als Blumenmotiv",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427283976577",
+   "titel": "Stofftasche mit Zürich-Motiv «Es git nu eis Züri»",
+   "art": "anderes",
+   "was": "Printful-SKU, Format und Allover-Druck am Original abgleichen. Foto der fertigen Tasche fehlt."
+  },
+  {
+   "id": "15427284042113",
+   "titel": "Stofftasche mit Fasnachtsmaske und Narrenkappe",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427284140417",
+   "titel": "Stofftasche «Feierabig» in Schreibschrift",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427284238721",
+   "titel": "Stofftasche mit Caquelon und Fonduegabeln",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427284337025",
+   "titel": "Stofftasche mit dem Mundartwort «Gäll»",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427284435329",
+   "titel": "Stofftasche mit Mundartausruf «Göpfertami!»",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427284599169",
+   "titel": "Stofftasche mit dem Schriftzug «Hä?»",
+   "art": "anderes",
+   "was": "Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427284697473",
+   "titel": "Stofftasche mit zweizeiligem Willkommensgruss",
+   "art": "anderes",
+   "was": "Auf dem Druck steht «willkkomm» statt «willkomm». Vor Verwendung korrigiertes Motiv abgleichen. Printful-SKU, Material und Motiv am Original prüfen. Die bedruckte Tasche fehlt als Foto."
+  },
+  {
+   "id": "15427284992385",
+   "titel": "Stofftasche mit Matterhorn und langen Henkeln",
+   "art": "anderes",
+   "was": "Kleines Kreuz über dem Gipfel auf Bild 2 vor Verwendung auf Herkunftskennzeichnung prüfen. Printful-SKU, Abmessungen und Druck auf dem fertigen Produkt abgleichen."
+  },
+  {
+   "id": "16788312457607",
+   "titel": "Angeltasche für den Eimer mit zwei Rutenhaltern",
+   "art": "lieferumfang",
+   "was": "Eimer und Angelzubehör sind nur abgebildet. Mitgelieferte Teile und passenden Eimerdurchmesser zur Angabe 32.6 × 22.1 × 7.3 cm klären."
+  },
+  {
+   "id": "15508671955329",
+   "titel": "Schulterrucksack mit Gurtbändern und Steckschliesse",
+   "art": "anderes",
+   "was": "Auf allen Gesamtansichten steht «SALE». Neutrale Fotos für jede Farbe vor einer Veröffentlichung beschaffen."
+  },
+  {
+   "id": "15520345588097",
+   "titel": "Brusttasche für Herren mit breitem Überschlag",
+   "art": "lieferumfang",
+   "was": "Das im Text erwähnte Schloss ist auf den Bildern nicht erkennbar. Ausstattung prüfen."
+  },
+  {
+   "id": "15520347226497",
+   "titel": "Laptoprucksack aus Kunstleder mit seitlichem Griff",
+   "art": "anderes",
+   "was": "Die Auswahl nennt Khaki und Braun, die Fotos zwei Brauntöne. Farbzuordnung und maximale Gerätemasse prüfen."
+  },
+  {
+   "id": "15494496649601",
+   "titel": "Reiserucksack mit Schuhfach und USB-Anschluss",
+   "art": "anderes",
+   "was": "Die Bilder nennen 80 Liter und der Text 56 bis 75 Liter, die Aussenmasse ergeben höchstens 38.5 Liter. Klärung und neutrale Fotos nötig."
+  },
+  {
+   "id": "16648835727751",
+   "titel": "Laptoprucksack für Herren mit 17-Zoll-Fach",
+   "art": "lieferumfang",
+   "was": "Bestellangabe Schwarz, Bild 3 zeigt eine graue melierte Front mit schwarzen Partien. Farbzuordnung vor Umsetzung bestätigen."
+  },
+  {
+   "id": "16744889319815",
+   "titel": "Rucksack mit USB- und Kopfhöreranschluss",
+   "art": "lieferumfang",
+   "was": "Zuordnung der 16 Zoll zum Laptopfach und Lieferumfang der abgebildeten Elektronik bestätigen."
+  },
+  {
+   "id": "15524853973377",
+   "titel": "Drohnenrucksack mit Hartschale und Brustgurt",
+   "art": "lieferumfang",
+   "was": "Modellkompatibilität und Lieferumfang des Formeinsatzes auf Bild 2 klären."
+  },
+  {
+   "id": "15453526720897",
+   "titel": "Schultertasche für Damen mit Rautensteppung und Kette",
+   "art": "anderes",
+   "was": "Der abgebildete Verschluss sieht wie ein Drehverschluss aus. Magnetverschluss und Form des gelieferten Modells prüfen."
+  },
+  {
+   "id": "16818466685319",
+   "titel": "Shopper für Damen mit Schnallen an den Henkeln",
+   "art": "lieferumfang",
+   "was": "Die Aufnahmen zeigen zwei Farbkombinationen. A, B, C und D sind nicht eindeutig den Modellen zugeordnet."
+  },
+  {
+   "id": "15524889067905",
+   "titel": "Henkeltasche aus Kunstleder mit Schulterriemen",
+   "art": "lieferumfang",
+   "was": "Foto zur gelieferten Variante zeigt andere Griffansätze als Bilder 2 und 4. Ersatzfoto und Hochformat vor Umsetzung bestätigen."
+  },
+  {
+   "id": "15508621296001",
+   "titel": "Sportrucksack mit Rollverschluss im Hochformat",
+   "art": "lieferumfang",
+   "was": "Bild 2 zeigt ein anderes Modell als Bilder 3 und 4. «Schwarz 419» und «Grau Tuba» je Foto und Grösse zuordnen."
+  },
+  {
+   "id": "15524021961089",
+   "titel": "Laptoprucksack mit USB-Kabel für 13 bis 16 Zoll",
+   "art": "lieferumfang",
+   "was": "Die zugeordnete Abbildung und Bilder 2 und 3 zeigen «YOUR DESIGN HERE». Originalfoto, Druckmotiv und tatsächliche Ausführung vor Übernahme klären."
+  },
+  {
+   "id": "15493577572737",
+   "titel": "Herrenrucksack mit Seitentaschen und zwei Schnallen",
+   "art": "anderes",
+   "was": "Die Bilder nennen 17.3 Zoll, das Fach ist nicht vermasst. Innenmasse vor einer Laptop-Empfehlung klären."
+  },
+  {
+   "id": "15493869633921",
+   "titel": "Umhängetasche für Herren mit schmaler Verschlusslasche",
+   "art": "fremdes-bild",
+   "was": "Beide Gesamtansichten zeigen eine fremde Spirituosenmarke im Hintergrund. Für die braune Ausführung fehlt eine neutrale Gesamtansicht."
+  },
+  {
+   "id": "16614838600071",
+   "titel": "Umhängetasche für Herren mit zwei Steckschnallen",
+   "art": "anderes",
+   "was": "Alle Bilder werben mit «Free logo printing». Neutrale Abbildung und Ausführung ohne Druck prüfen. Polyester auf Bild 2 widerspricht Polyamid im Text."
+  },
+  {
+   "id": "15449584861569",
+   "titel": "Kartenetui für Herren mit Kartenauswurf und Geldfach",
+   "art": "lieferumfang",
+   "was": "Abgebildeter Ortungschip, Kompatibilität und Lieferumfang offen. Die als Hellbraun bezeichnete Ausführung wirkt dunkelbraun."
+  },
+  {
+   "id": "16778008396167",
+   "titel": "Kleine Henkeltasche mit Metallbeschlägen in Handform",
+   "art": "lieferumfang",
+   "was": "Nur ein Schulterriemen abgebildet. Zweiten Riemen und das im Text genannte Metallschloss abklären."
+  },
+  {
+   "id": "16640741048711",
+   "titel": "Lederrucksack mit Laptopfach und doppelter Klappe",
+   "art": "anderes",
+   "was": "Masse des Laptopfachs fehlen. Vor Grössenempfehlung am grauen Modell abgleichen."
+  },
+  {
+   "id": "16806282920327",
+   "titel": "Umhängetasche aus Rindsleder im Querformat",
+   "art": "lieferumfang",
+   "was": "Die drei Gesamtansichten zeigen unterschiedliche Brauntöne. Zuordnung zu den zwei wählbaren Farben prüfen."
+  },
+  {
+   "id": "15510812197249",
+   "titel": "Rollkoffer mit Frontöffnung und USB-Anschluss",
+   "art": "lieferumfang",
+   "was": "Prüfen, ob die Masse Rollen und Griffe einschliessen und ob die separat dargestellte Powerbank zum Lieferumfang gehört."
+  },
+  {
+   "id": "15496361574785",
+   "titel": "Laptoprucksack für Herren mit Karomuster",
+   "art": "anderes",
+   "was": "Die vier Karomuster vor Übernahme auf Markenrechte und Zuordnung zu den Modellen abgleichen."
+  },
+  {
+   "id": "15497430729089",
+   "titel": "Trinkrucksack für Velo und Motorrad mit Seitentaschen",
+   "art": "lieferumfang",
+   "was": "Eine Trinkblase ist nur auf dem Detailfoto zu sehen. Vor Übernahme Zubehör und genaue Modellaufdrucke der zwei Varianten prüfen."
+  },
+  {
+   "id": "15504174023041",
+   "titel": "Motorradrucksack mit 23 Litern und Luftventil",
+   "art": "lieferumfang",
+   "was": "Aufnahmen zeigen ein Helmnetz und die Montage am Motorrad. Tatsächlich enthaltene Gurte, Befestigungsmaterial und Netz abklären."
+  },
+  {
+   "id": "16813604766087",
+   "titel": "Ringbuch für Notizen mit dreistelligem Zahlenschloss",
+   "art": "lieferumfang",
+   "was": "Die Karte nennt A5, das Bild 140 × 210 mm. Blattformat, Ringabstände und mitgelieferten Stift vorab abgleichen."
+  },
+  {
+   "id": "16861529899399",
+   "titel": "Ladekabel mit beweglichem Pony – 1 m bis 2 m",
+   "art": "anderes",
+   "was": "Ein Bild nennt nur USB-A auf USB-C, die Auswahl enthält auch USB-C auf USB-C und USB-A auf Lightning. Bitte die Stecker je Ausführung abgleichen."
+  }
+ ]
+}

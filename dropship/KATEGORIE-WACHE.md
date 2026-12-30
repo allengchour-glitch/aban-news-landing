@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-30T16:28Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-30T17:42Z
 
 Aktive gescannt: 14 · ohne Kategorie: 14 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
 
@@ -12,6 +12,6 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- sportuhr-mit-metallband-und-chronograph-903168 · Uhren → Apparel & Accessories > Jewelry > Watches
-- herren-armbanduhr-mit-edelstahlband-790464 · Uhren → Apparel & Accessories > Jewelry > Watches
+- glanzender-kissenbezug-aus-tencel-satin-612000 · Wohnen & Deko → Home & Garden > Decor
+- maxikleid-aus-spitze-mit-knopfleiste-b9d25b · Damenmode → Apparel & Accessories > Clothing
 
