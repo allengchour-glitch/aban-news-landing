@@ -62,6 +62,11 @@
     SPIELE[key] = { n, p: "/minispiele/" + key + ".html", t: 1, max: 2, mini: true };
   // Der Raum ist eine Einladung, kein zusätzlicher Eintrag im Spielekatalog.
   Object.defineProperty(SPIELE, "spielraum", {value:{n:"Gemeinsamer Spielraum",p:"/spiele-duell",max:2}});
+  for(const id of ["versteck","wacht","rallye","jump","rift","lebenspfad","traumhaus"]){
+    Object.defineProperty(SPIELE,"gruppe"+id,{value:{
+      n:SPIELE[id].n+" · Gruppe",p:"/versteck",gruppe:true,max:id==="versteck"?12:4
+    }});
+  }
   const lies = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const leg = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
   const sichtbar = () => { const s = lies(SICHTBAR); return s && /^[0-9a-f]{64}$/.test(s.token) && s.name ? s : null; };
@@ -157,6 +162,7 @@
       : Array.from(crypto.getRandomValues(new Uint32Array(SPIELE[spiel].c)), (n) => BUCHSTABEN[n % BUCHSTABEN.length]).join(""),
     adresse(spiel, raum, gast, von) {
       const s = SPIELE[spiel];
+      if (s.gruppe) return "/versteck#"+raum;
       if (s.stadt) return s.p + (gast ? "#raum=" + raum : "#neue-stadt");
       if (s.t) return "/spiele.html#mit=" + raum + (von ? "&von=" + encodeURIComponent(von) : "") + "&zu=" + spiel;
       if (!gast) return s.p + "?gastgeber=" + raum;
@@ -391,7 +397,7 @@
       hinweis.knoepfe=[["Zur Anfrage",()=>location.assign("/spiele-duell#freunde"),1]];
     } else if (b.art === "einladung" && s) {
       hinweis.titel = b.name + " lädt dich ein";
-      hinweis.bleibt = Math.min(18000, 180000 - (Date.now() - b.zeit));
+      hinweis.bleibt = Math.min(s.gruppe ? 60000 : 18000, 180000 - (Date.now() - b.zeit));
       hinweis.knoepfe = [[b.spiel === "spielraum" ? "Annehmen" : "Mitspielen",()=>antwort("ja"),1],["Gleich",()=>antwort("gleich")],["Nein",()=>antwort("nein")]];
     } else if (b.art === "gruss") {
       hinweis.titel = b.name + " winkt dir";

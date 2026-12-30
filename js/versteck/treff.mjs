@@ -59,7 +59,7 @@ function empfang(k,q,d){
   return true;
 }
 function weg(k){
-  andere.delete(k);
+  andere.delete(k);ausgewaehlt.delete(k);
   namen.get(k)?.remove();namen.delete(k);
   aktualisieren();
 }
@@ -74,6 +74,12 @@ function audio(z){
 }
 let listenstand="";
 function aktualisieren(){
+  $("gruppenleiste").hidden=!sammeln&&andere.size<2;
+  $("mehrspieler").hidden=sammeln;
+  $("wahlEnde").hidden=$("wahlLos").hidden=!sammeln;
+  $("wahlLos").disabled=!ausgewaehlt.size;
+  const los="Spiel wählen · "+(ausgewaehlt.size+1)+"/12";
+  if($("wahlLos").textContent!==los)$("wahlLos").textContent=los;
   const n=andere.size+1;
   const anzahl="Arcade City · "+n+" hier";
   if($("dabei").textContent!==anzahl)$("dabei").textContent=anzahl;
@@ -82,11 +88,11 @@ function aktualisieren(){
   const t=fehler||(!netz?"Verbinde mit dem Platz …":ton.blockiert?"Tippe auf Ton starten, um die anderen zu hören.":
     ton.aktiv?"Öffentlich · "+(ton.stumm?"Mikro aus":"Mikro an")+" · "+(ton.verbunden?ton.verbunden+" verbunden":aktiv?"Verbinde Stimmen …":"Nur du im Chat"):
     andere.size?"Figur antippen zum Spielen"+(aktiv?" · "+aktiv+" im Chat":""):!gelernt?"Zum Laufen auf den Boden tippen":"Tippe oben links, um alle zu sehen");
-  const info=ton.aktiv||fehler||!netz?t:t+" · Mikro aus";
+  const info=sammeln&&!fehler?(ausgewaehlt.size===11?"Gruppe voll":"Figuren antippen zum Auswählen oder Entfernen")+(ton.aktiv&&!ton.stumm?" · Mikro an":""):ton.aktiv||fehler||!netz?t:t+" · Mikro aus";
   if($("hilfePlatz").textContent!==info)$("hilfePlatz").textContent=info;
   if(!$("treffListe").open)return;
   const leute=[ich,...andere.values()].filter(Boolean);
-  const neu=JSON.stringify(leute.map(p=>[p.id,p.name,p.mikro,p.stumm]));
+  const neu=JSON.stringify(leute.map(p=>[p.id,p.name,p.mikro,p.stumm,sammeln,ausgewaehlt.has(p.id)]));
   if(listenstand===neu)return;
   listenstand=neu;
   $("anwesend").replaceChildren(...leute.map(p=>{
@@ -99,6 +105,11 @@ function aktualisieren(){
         const ziel=freieStelle(p.x,p.z);
         route=[];Object.assign(ich,ziel,{pose:null});$("treffListe").close();
       };
+      if(sammeln){
+        b.textContent=ausgewaehlt.has(p.id)?"✓ Entfernen":"Auswählen";
+        b.disabled=ausgewaehlt.size>=11&&!ausgewaehlt.has(p.id);
+        b.onclick=()=>einladen(p.id);
+      }
       zeile.append(b);
       if(p.mikro){
         const ton=document.createElement("button"),mix=netz.stimme.mix;
@@ -185,6 +196,7 @@ function beenden(){
   clearTimeout(erneut);erneut=null;versuche=0;
   netz?.ende();netz=null;ton={};
   taste.disabled=true;
+  sammeln=false;ausgewaehlt.clear();
   andere.clear();namen.clear();$("schilder").replaceChildren();
   $("treffListe").close();
   gross(false);box.hidden=true;
@@ -202,7 +214,17 @@ function schild(p,x,y){
     }
     namen.set(p.id,el);$("schilder").append(el);
   }
-  const text=(p.tanz?"👋 ":"")+(p===ich?"Du":p.name)+(p.mikro&&!p.stumm?" 🎙":"");
+  const markiert=ausgewaehlt.has(p.id);
+  if(p!==ich){
+    if(sammeln){
+      el.removeAttribute("aria-haspopup");
+      el.setAttribute("aria-pressed",String(markiert));
+    }else{
+      el.setAttribute("aria-haspopup","dialog");
+      el.removeAttribute("aria-pressed");
+    }
+  }
+  const text=(markiert?"✓ ":"")+(p.tanz?"👋 ":"")+(p===ich?"Du":p.name)+(p.mikro&&!p.stumm?" 🎙":"");
   if(el.textContent!==text){
     el.textContent=text;
     if(p!==ich)el.setAttribute("aria-label","Mit "+p.name+" spielen");
@@ -279,10 +301,28 @@ function pfad(ziel){
   return kurz;
 }
 let route=[];
+const ausgewaehlt=new Set();
+let sammeln=false;
+function auswahl(ids){
+  ruhe();
+  sammeln=!!ids;
+  ausgewaehlt.clear();
+  for(const id of ids||[])if(andere.has(id))ausgewaehlt.add(id);
+  aktualisieren();
+}
+function spiele(ids){
+  const detail={ids,mehr:()=>auswahl(ids),da:id=>andere.has(id)};
+  canvas.dispatchEvent(new CustomEvent("stadt-spielen",{detail}));
+}
+$("mehrspieler").onclick=()=>auswahl([]);
+$("wahlEnde").onclick=()=>auswahl(null);
+$("wahlLos").onclick=()=>spiele([...ausgewaehlt]);
 function einladen(id){
   if(!andere.has(id))return;
   ruhe();
-  canvas.dispatchEvent(new CustomEvent("stadt-spielen",{detail:id}));
+  if(!sammeln)return spiele([id]);
+  if(!ausgewaehlt.delete(id)&&ausgewaehlt.size<11)ausgewaehlt.add(id);
+  aktualisieren();
 }
 canvas.onclick=e=>{
   const id=bild?.figurBei(e.clientX,e.clientY);

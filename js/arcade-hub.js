@@ -589,18 +589,45 @@
   const mitTeam = (spiel) => window.AbanTeam?.verbunden && (O.SPIELE[spiel]?.t || ["tempel", "flug", "survivor", "lebenspfad", "jump", "rallye", "wacht", "rift", "menschheit"].includes(spiel));
 
   $("stadtbild")?.addEventListener("stadt-spielen", e => {
-    const q = O.leute?.find(a => !a.self && a.stadt && "aban-city-"+a.stadt === e.detail);
-    if (q && O.sichtbar) person(q,true);
+    const leute=e.detail.ids.map(id=>O.leute?.find(a=>!a.self && a.stadt && "aban-city-"+a.stadt===id));
+    if(O.sichtbar && leute.length && leute.every(Boolean))person(leute[0],{...e.detail,leute});
   });
+  async function gruppeEinladen(spiel,leute,fehler){
+    const art="gruppe"+spiel;
+    if(unterwegs||!O.SPIELE[art]?.gruppe||leute.length>=O.SPIELE[art].max)return;
+    unterwegs=true;
+    const code=crypto.randomUUID().replaceAll("-","");
+    try{
+      const start={code,spiel,anzahl:leute.length+1};
+      sessionStorage.setItem("stadtStart",JSON.stringify(start));
+      fehler.textContent="Einladungen werden gesendet …";
+      const resultate=await Promise.allSettled(leute.map(p=>O.sende(p.id,"einladung",art,code)));
+      const fehlt=leute.filter((_,i)=>resultate[i].status==="rejected");
+      if(fehlt.length===leute.length)throw Error();
+      start.anzahl-=fehlt.length;
+      start.fehlt=fehlt.map(p=>p.name);
+      sessionStorage.setItem("stadtStart",JSON.stringify(start));
+      merken(O.SPIELE[spiel].p,O.SPIELE[spiel].n);
+      location.assign("/versteck#stadtStart");
+    }catch{
+      fehler.textContent="Einladung fehlgeschlagen. Bitte erneut versuchen.";
+    }finally{unterwegs=false}
+  }
   function person(q, ausStadt=false) {
+    const gruppe=ausStadt && ausStadt.leute.length>1;
     const kopf = profilkopf(q,status(q)), g = el("div","kacheln spielwahl"), fehler = el("p","fehler"), st = el("div","stapel");
     fehler.setAttribute("role","alert");
     const senden = spiel => {
-      const jetzt = O.leute?.find(a => a.id === q.id && !a.self);
-      if (!jetzt || (ausStadt && (!O.sichtbar || jetzt.stadt !== q.stadt || jetzt.lobby === "voll"))) {
-        fehler.textContent = q.name + " ist gerade nicht verfügbar."; return;
+      const liste=[];
+      for(const p of ausStadt.leute||[q]){
+        const jetzt=O.leute?.find(a=>a.id===p.id&&!a.self);
+        if(!jetzt || (ausStadt && (!O.sichtbar || !ausStadt.da("aban-city-"+p.stadt) || jetzt.stadt!==p.stadt || jetzt.lobby==="voll"))){
+          fehler.textContent=p.name+" ist gerade nicht verfügbar.";return;
+        }
+        liste.push(jetzt);
       }
-      einladen(spiel,[jetzt],fehler);
+      if(gruppe)return gruppeEinladen(spiel,liste,fehler);
+      einladen(spiel,liste,fehler);
     };
     if (!O.sichtbar) {
       st.append(knopf("Online gehen und einladen", async () => { if (await online_an()) person(q); }, "knopf gelb gross"));
@@ -626,18 +653,21 @@
     }
     for (const spiel of spiele) {
       if (spiel === gesucht || O.SPIELE[spiel].mini) continue;
+      if(gruppe && !(O.SPIELE["gruppe"+spiel]?.max>ausStadt.leute.length))continue;
       const b = knopf("", () => senden(spiel), ""), i = el("img");
       b.dataset.titel = spiel;
       if (ausStadt) i.onerror=()=>i.remove();
       i.src = bildVon(spiel); i.alt = ""; i.loading = "lazy";
-      b.append(i, el("span", "", spiel === "flug" ? "Aether Run · Koop" : spiel === "orbital" ? "Aether Run · Duell" : O.SPIELE[spiel].n + " · " + modus[spiel]));
+      b.append(i, el("span", "", gruppe ? O.SPIELE[spiel].n : spiel === "flug" ? "Aether Run · Koop" : spiel === "orbital" ? "Aether Run · Duell" : O.SPIELE[spiel].n + " · " + modus[spiel]));
       g.append(b);
     }
     filtern("");
     if (ausStadt) {
-      const titel=el("h2","","Mit "+q.name+" spielen");
+      const titel=el("h2","",gruppe?"Ihr seid "+(ausStadt.leute.length+1):"Mit "+q.name+" spielen");
+      const mehr=knopf(gruppe?"Auswahl ändern":"+ Weitere auswählen",()=>{zu();ausStadt.mehr()},"knopf blau stadtMehr");
+      const namen=el("p","",gruppe?"Du · "+ausStadt.leute.map(p=>p.name).join(" · "):"");
       const tipp=el("p","","Spiel antippen und einladen");
-      return blatt(titel,tipp,fehler,g);
+      return blatt(titel,namen,mehr,tipp,fehler,g);
     }
     const chat = knopf("Chat öffnen", () => { zu(); window.ArcadeChat.zeige(q); }, "knopf blau");
     const aktionen = el("div","aktionen");
