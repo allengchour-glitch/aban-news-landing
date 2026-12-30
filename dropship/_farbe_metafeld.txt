@@ -767,3 +767,7 @@ gid://shopify/Product/15448908202369	Mehrfarbig
 gid://shopify/Product/16854272082311	Schwarz
 gid://shopify/Product/16854275785095	Schwarz
 gid://shopify/Product/16855721083271	Grün
+gid://shopify/Product/15427280142721	Blau
+gid://shopify/Product/15427281453441	Rot
+gid://shopify/Product/15427282207105	Rot
+gid://shopify/Product/15427283878273	Blau

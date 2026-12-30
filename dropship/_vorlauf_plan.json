@@ -720,10 +720,17 @@
   "karussell-20270106T2015": {
    "basis_utc": "2027-01-06T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "kabelloses-maus-und-tastatur-set-47eff1"
+   ],
    "letzter_versuch": "2026-12-30T20:25:52Z",
-   "mc_ids": [],
+   "mc_ids": [
+    494892411
+   ],
    "reserviert_um": "2026-12-30T20:25:52Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-06T20:15:00Z",
    "versuche": 1
   },
@@ -6654,6 +6661,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-30T20:25:52Z",
+ "stand": "2026-12-30T20:26:47Z",
  "version": 1
 }
