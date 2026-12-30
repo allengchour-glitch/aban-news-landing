@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-30 17:39 UTC, Stand 2026-12-30 18:06 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-30 17:39 UTC, Stand 2026-12-30 18:09 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **40'833**
-- Optionen mit englischen Werten (Kandidaten): 519
+- Produkte gesehen: **49'840**
+- Optionen mit englischen Werten (Kandidaten): 605
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 859
+- Werte mit unbekanntem Wort (unverändert): 997
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 13
+- übersprungen «kleidungsstueck-im-wert»: 17
 - übersprungen «kollision-nach-uebersetzung»: 2
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -21,6 +21,8 @@
 
 - `15448011178369` [Motiv] **T-Shirt mit Print für Damen, 12 Motive** · 21 Sitzungen/30 T — pullover: Schriftzug «Delicious» | Schriftzug «Hoodie» | Schriftzug «Paradise» | Schriftzug «Motors» | Schriftzug «Potro» | Schriftzug «Vintage League» | Hase mit Schrift | California mit Palmen
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren, Shorts | Damen-Shirt | Damen, Rock | Grün Cheongsam Anzug
+- `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
+- `16615656194439` [Farbe] **Petticoat aus Tüll** — jacke, oberteil, rock: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -52,5 +54,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`elegant` 52, `carbon` 31, `avocado` 30, `high` 29, `one` 26, `french` 24, `basic` 22, `×` 16, `lotus` 15, `watch` 15, `four` 15, `2er` 15, `speed` 15, `hard` 15, `disk` 15, `tea` 14, `moonlight` 13, `ink` 13, `water` 12, `sunflower` 12, `obsidian` 11, `kaki` 10, `perforated` 10, `rock` 10, `end` 10, `3er` 10, `oxford` 10, `rope` 9, `star` 9, `cloud` 9, `degrees` 8, `you` 8, `two` 8, `stone` 8, `⟨satzbau:adjektiv-vor-nomen⟩` 8, `starlight` 8, `happy` 7, `twilight` 7, `optik` 7, `ice` 7, `cherry` 7, `blossom` 7, `wardrobe` 7, `support` 7, `halsband` 7, `schwamm` 7, `elevator` 7, `4er` 6, `hot` 6, `fog` 6, `night` 6, `skin` 6, `washed` 6, `universal` 6, `⟨satzbau:nomen-vor-farbe⟩` 6, `hand` 6, `nur` 6, `heart` 5, `bottom` 5, `core` 5
+`elegant` 60, `avocado` 35, `carbon` 32, `high` 32, `one` 30, `lotus` 27, `basic` 25, `french` 24, `watch` 17, `2er` 17, `water` 16, `×` 16, `tea` 15, `four` 15, `star` 15, `speed` 15, `hard` 15, `disk` 15, `obsidian` 14, `moonlight` 14, `ink` 14, `sunflower` 13, `end` 12, `3er` 12, `kaki` 11, `skin` 11, `rock` 11, `perforated` 10, `oxford` 10, `rope` 9, `cloud` 9, `starlight` 9, `touchpanels` 9, `degrees` 8, `you` 8, `two` 8, `stone` 8, `⟨satzbau:adjektiv-vor-nomen⟩` 8, `happy` 7, `twilight` 7, `4er` 7, `optik` 7, `⟨satzbau:praeposition⟩` 7, `fog` 7, `ice` 7, `cherry` 7, `blossom` 7, `wardrobe` 7, `1er` 7, `5er` 7, `support` 7, `halsband` 7, `schwamm` 7, `elevator` 7, `bottom` 6, `hot` 6, `deep` 6, `night` 6, `washed` 6, `universal` 6
 
