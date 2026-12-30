@@ -1,19 +1,19 @@
 {
- "stand": "2026-12-23T02:13Z",
+ "stand": "2026-12-30T10:48Z",
  "tage": 120,
- "mit_nachfrage": 249,
- "weg": 36,
- "ersatz": 4,
- "ohne_ersatz": 32,
- "ohne_ersatz_korb": 1,
- "behebbar": 10,
+ "mit_nachfrage": 242,
+ "weg": 54,
+ "ersatz": 5,
+ "ohne_ersatz": 49,
+ "ohne_ersatz_korb": 3,
+ "behebbar": 20,
  "zeilen": [
   {
    "handle": "rizinusol-wickel-set-mit-bio-ol-323457",
    "titel": "Rizinusöl-Wickel-Set mit Bio-Öl",
    "status": "DRAFT",
    "google_kanal": false,
-   "sitz": 18,
+   "sitz": 16,
    "korb": 2,
    "kauf": 0,
    "quelle": [
@@ -23,6 +23,38 @@
    "behebbar": false,
    "ersatz": "rizinusol-wickel-wiederverwendbar-bauch-nacken",
    "ersatz_art": "Weiterleitung"
+  },
+  {
+   "handle": "faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4",
+   "titel": "Faltbarer Quadrocopter mit Kamera · 720p, 4K oder 4K-Dual",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 4,
+   "korb": 1,
+   "kauf": 1,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kinder-telefonuhr-mit-vielen-sprachen-186112",
+   "titel": "Kinder-Telefonuhr mit vielen Sprachen",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 1,
+   "kauf": 1,
+   "quelle": [
+    "Gratis-Eintrag"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
   },
   {
    "handle": "led-wasserwellen-projektionsleuchte-677504",
@@ -57,6 +89,39 @@
    "ersatz_art": ""
   },
   {
+   "handle": "plusch-berner-sennenhund-70-cm-fga41665",
+   "titel": "Plüsch Berner Sennenhund, liegend, 70 cm",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 9,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Gratis-Eintrag"
+   ],
+   "grund": "beim Lieferanten ausverkauft",
+   "behebbar": false,
+   "ersatz": "liegender-plusch-berner-sennenhund-fga88255",
+   "ersatz_art": "Zwilling (Ähnlichkeit 1.0)"
+  },
+  {
+   "handle": "flower-knows-unicorn-relief-puder-blush-203584",
+   "titel": "Gepresstes Puder-Rouge mit Einhorn-Relief, Dose mit Spiegel",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 8,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche",
+    "Gratis-Eintrag"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
    "handle": "22-teiliges-leder-nahset-fur-lederarbeiten-105857",
    "titel": "22-teiliges Leder Nähset für Lederarbeiten",
    "status": "DRAFT",
@@ -73,9 +138,9 @@
    "ersatz_art": ""
   },
   {
-   "handle": "morgenstern-71-cm-fgabo73235",
-   "titel": "Morgenstern 71 cm",
-   "status": "DRAFT",
+   "handle": "bunte-tierpfoten-cosplay-handschuhe-611600",
+   "titel": "Tierpfoten-Handschuhe aus Plüsch für Cosplay und Fasnacht, 1 Paar",
+   "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 2,
    "korb": 0,
@@ -89,9 +154,9 @@
    "ersatz_art": ""
   },
   {
-   "handle": "bunte-tierpfoten-cosplay-handschuhe-611600",
-   "titel": "Bunte Tierpfoten-Cosplay-Handschuhe",
-   "status": "ACTIVE",
+   "handle": "gel-nagellack-stifte-set-624900",
+   "titel": "Gel-Nagellackstifte, 6er-Set",
+   "status": "DRAFT",
    "google_kanal": false,
    "sitz": 2,
    "korb": 0,
@@ -99,8 +164,8 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
    "ersatz": null,
    "ersatz_art": ""
   },
@@ -116,22 +181,6 @@
     "Google-Suche"
    ],
    "grund": "bewusst nicht bei Google (Kostüm)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "einfache-rechteckige-armbanduhr-fur-herren-6ccbde",
-   "titel": "Einfache rechteckige Armbanduhr für Herren",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Gratis-Eintrag"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
@@ -153,6 +202,70 @@
    "ersatz_art": ""
   },
   {
+   "handle": "smartwatch-outdoor-sport-laufen-502336",
+   "titel": "Smartwatch Outdoor Sport Laufen",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Gratis-Eintrag"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "einfache-rechteckige-armbanduhr-fur-herren-6ccbde",
+   "titel": "Schlanke rechteckige Armbanduhr, Schwarz",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Gratis-Eintrag"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "gaming-controller-mit-rgb-beleuchtung-604800",
+   "titel": "Gaming-Controller mit RGB-Beleuchtung",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Gratis-Eintrag"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "smart-armband-mit-vibrationsalarm-607200",
+   "titel": "Smart-Armband mit Vibrationsalarm",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Gratis-Eintrag"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
    "handle": "elektrischer-make-up-pinselreiniger-550912",
    "titel": "Elektrischer Make-up Pinselreiniger",
    "status": "ACTIVE",
@@ -165,40 +278,8 @@
    ],
    "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
-   "ersatz": "elektrischer-make-up-pinselreiniger-mit-schnel-0922c5",
+   "ersatz": "silikonreiniger-fur-make-up-bursten-ec93df",
    "ersatz_art": "Zwilling (Ähnlichkeit 0.75)"
-  },
-  {
-   "handle": "faltbares-36w-solarpanel-fur-outdoor-626600",
-   "titel": "Faltbares 36W Solarpanel für Outdoor",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": "faltbares-20w-solarpanel-098ae1",
-   "ersatz_art": "Zwilling (Ähnlichkeit 0.67)"
-  },
-  {
-   "handle": "xxl-hoodie-decke-mit-taschen-fur-sie-ihn-059264",
-   "titel": "XXL Hoodie-Decke mit Taschen für Sie & Ihn",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
   },
   {
    "handle": "rotes-schaumstoff-flugzeug-mit-elektromotor-860418",
@@ -213,220 +294,12 @@
    ],
    "grund": "Grund unbekannt (kein Grund-Tag)",
    "behebbar": true,
-   "ersatz": "blaues-schaumstoff-flugzeug-mit-elektromotor-239681",
-   "ersatz_art": "Zwilling (Ähnlichkeit 0.6)"
-  },
-  {
-   "handle": "plusch-sofabezug-a3f08e",
-   "titel": "Plüsch-Sofabezug",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "fajas-colombianas-postpartum-shapewear-889346",
-   "titel": "Fajas Colombianas Postpartum Shapewear",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
   },
   {
    "handle": "pgm-golfschlager-holz-fur-damen-und-herren-604000",
    "titel": "PGM Golfschläger (Holz) für Damen und Herren",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "ozon-desinfektionsgerat-fur-den-haushalt-4b3520",
-   "titel": "Ozon-Desinfektionsgerät für den Haushalt",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "rechtlich ausgeschlossen (Heilaussage)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "personalisierbare-kopfhorer-a8ab40",
-   "titel": "Personalisierbare Kopfhörer",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "seiden-satin-haarhaube-fur-die-nacht-205378",
-   "titel": "Seiden-Satin-Haarhaube für die Nacht",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "kabelloser-mini-entsafter-fur-fruchte-gemuse-545600",
-   "titel": "Kabelloser Mini-Entsafter für Früchte & Gemüse",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "kostum-hosenanzug-fgss3865",
-   "titel": "Kostüm Hosenanzug «Good Vibes» · 5 Designs",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "bewusst nicht bei Google (Kostüm)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "kostum-plusch-wildschwein-fgssck46401k",
-   "titel": "Kostüm Plüsch Wildschwein",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "bewusst nicht bei Google (Kostüm)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "pilzsammel-taschen-set-421313",
-   "titel": "Pilzsammel-Taschen-Set",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "gamepad-halter-617700",
-   "titel": "Wandhalterung für Gamecontroller & Headset",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "automatischer-lockenstab-mit-infrarot-technolo-092096",
-   "titel": "Automatischer Lockenstab mit Infrarot-Technologie",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "kinder-elektro-gabelstapler-fga41606",
-   "titel": "Kinder Elektro Gabelstapler",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "beim Lieferanten ausverkauft",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "waschmaschinen-untergestell-mit-rollen-2-stk-306370",
-   "titel": "Waschmaschinen-Untergestell mit Rollen (2 Stk.)",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -457,8 +330,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "personalisiertes-hundespielzeug-613700",
-   "titel": "Personalisiertes Hundespielzeug",
+   "handle": "pilzsammel-taschen-set-421313",
+   "titel": "Pilzsammel-Taschen-Set",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -473,8 +346,24 @@
    "ersatz_art": ""
   },
   {
-   "handle": "hemd-chesslete-fgsshb2898",
-   "titel": "Hemd Chesslete",
+   "handle": "seiden-satin-haarhaube-fur-die-nacht-205378",
+   "titel": "Seiden-Satin-Haarhaube für die Nacht",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "weihnachtsbaum-unterlage-schneeflocke-612600",
+   "titel": "Weihnachtsbaum-Unterlage Schneeflocke",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -483,8 +372,120 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "bewusst nicht bei Google (Kostüm)",
+   "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "nagelverlangerungs-gel-set-198336",
+   "titel": "Nagelverlängerungs-Gel-Set",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "ozon-desinfektionsgerat-fur-den-haushalt-4b3520",
+   "titel": "Ozon-Desinfektionsgerät für den Haushalt",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "rechtlich ausgeschlossen (Heilaussage)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "damenuhr-bellevue-b39-35-mm-295895",
+   "titel": "Damenuhr Bellevue B39 (Ø 35 mm)",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Lieferant beendet (BigBuy)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "gamepad-halter-617700",
+   "titel": "Wandhalterung für Gamecontroller & Headset",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "laser-spielzeug-397265",
+   "titel": "Laser-Spielzeug",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "spitzenbluse-mit-knopfen-631700",
+   "titel": "Spitzenbluse mit Knöpfen",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "personalisierbare-kopfhorer-a8ab40",
+   "titel": "Personalisierbare Kopfhörer",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
    "ersatz": null,
    "ersatz_art": ""
   },
@@ -537,8 +538,120 @@
    "ersatz_art": ""
   },
   {
-   "handle": "kostum-konig-fgss4231k",
-   "titel": "Kostüm König · Kindergrösse",
+   "handle": "kostum-plusch-wildschwein-fgssck46401k",
+   "titel": "Plüsch-Kostüm Wildschwein",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "bewusst nicht bei Google (Kostüm)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "lederjacke-im-korean-style-fur-herren-636600",
+   "titel": "",
+   "status": "WEG",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Handle existiert nicht mehr",
+   "behebbar": true,
+   "ersatz": "kunstlederjacke-fur-herren-mit-kurzem-stehkragen-636600",
+   "ersatz_art": "Weiterleitung"
+  },
+  {
+   "handle": "kabelloser-mini-entsafter-fur-fruchte-gemuse-545600",
+   "titel": "Kabelloser Mini-Entsafter für Früchte & Gemüse",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "retro-arcade-handheld-konsole-x9-615000",
+   "titel": "X9 Handheld-Spielkonsole mit MP4-Player",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "fajas-colombianas-postpartum-shapewear-889346",
+   "titel": "Fajas Colombianas Postpartum Shapewear",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "automatischer-lockenstab-mit-infrarot-technolo-092096",
+   "titel": "Automatischer Lockenstab mit Infrarot-Technologie",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "xxl-hoodie-decke-mit-taschen-fur-sie-ihn-059264",
+   "titel": "XXL Hoodie-Decke mit Taschen für Sie & Ihn",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "hemd-chesslete-fgsshb2898",
+   "titel": "Hemd Chesslete",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -569,8 +682,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "damenuhr-bellevue-b39-35-mm-295895",
-   "titel": "Damenuhr Bellevue B39 (Ø 35 mm)",
+   "handle": "holzverbrennungs-ofen-zelt-608100",
+   "titel": "Holzofen für Zelte aus Edelstahl, mit Kaminrohren",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -579,8 +692,184 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "Lieferant beendet (BigBuy)",
+   "grund": "beim Lieferanten ausverkauft",
    "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "tragbares-baby-beauty-und-pflegeset-38ab77",
+   "titel": "Tragbares Baby Beauty- und Pflegeset",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kinder-elektro-gabelstapler-fga41606",
+   "titel": "Kinder Elektro Gabelstapler",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "beim Lieferanten ausverkauft",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "plusch-sofabezug-a3f08e",
+   "titel": "Plüsch-Sofabezug",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "faltbares-36w-solarpanel-fur-outdoor-626600",
+   "titel": "Faltbares 36W Solarpanel für Outdoor",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": "faltbares-20w-solarpanel-098ae1",
+   "ersatz_art": "Zwilling (Ähnlichkeit 0.67)"
+  },
+  {
+   "handle": "personalisiertes-hundespielzeug-613700",
+   "titel": "Personalisiertes Hundespielzeug",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kostum-konig-fgss4231k",
+   "titel": "Kostüm König · Kindergrösse",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "bewusst nicht bei Google (Kostüm)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "g11-pro-dual-system-tv-retro-konsole-611500",
+   "titel": "Spielkonsole G11 PRO für den TV",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kostum-hosenanzug-fgss3865",
+   "titel": "Kostüm Hosenanzug «Good Vibes» · 5 Designs",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "bewusst nicht bei Google (Kostüm)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "morgenstern-71-cm-fgabo73235",
+   "titel": "Morgenstern 71 cm",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "bewusst nicht bei Google (Kostüm)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "carbonfaser-einlegesohlen-fur-sportschuhe-609200",
+   "titel": "Carbonfaser-Einlegesohlen für Sportschuhe",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "blutstillendes-pulver-fur-hunde-und-katzenkral-613600",
+   "titel": "Blutstillendes Pulver für Hunde- und Katzenkrallen",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
    "ersatz": null,
    "ersatz_art": ""
   }

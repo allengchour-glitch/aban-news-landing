@@ -4277,3 +4277,4 @@ gid://shopify/Product/15523937124737	ok	ET580 Smartwatch mit Bluetooth-Anruffunk
 gid://shopify/Product/15524887167361	ok	4G Kinder Smartwatch mit GPS und Videoanruf
 gid://shopify/Product/15524887626113	ok	Bluetooth Smartwatch mit Gesundheitsfunktionen
 gid://shopify/Product/15525502288257	ok	Smartwatch mit rundem Display und Metallgehäuse
+gid://shopify/Product/16639278481799	ok	Fahrradrucksack mit LED-Warnlicht
