@@ -82,7 +82,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
 #kb .key:active{transform:translateY(2px);box-shadow:none}
 </style>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wort des Tages · tägliches Worträtsel</span></header>
@@ -202,7 +203,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
         setTimeout(function(){t.classList.remove("pop");},120);
       },d);})(i);}
   }
-  function win(){done=true;save();bumpStats(true,guesses.length);var wr=row;
+  function win(){globalThis.Sternpass?.punkt(guesses.length<=3?3:guesses.length===4?2:1);done=true;save();bumpStats(true,guesses.length);var wr=row;
     if(!reducedMotion)setTimeout(function(){for(var i=0;i<5;i++){(function(i){setTimeout(function(){var t=tiles[wr][i];if(t){t.classList.remove("dance");void t.offsetWidth;t.classList.add("dance");}},i*80);})(i);}},760);
     setTimeout(function(){msg(["Genial!","Stark!","Sehr gut!","Gut!","Geschafft!","Puh, knapp!"][guesses.length-1]||"Geschafft!");finish(true);},900);}
   function lose(){done=true;save();bumpStats(false,0);setTimeout(function(){msg("Lösung: "+TARGET);finish(false);},900);}

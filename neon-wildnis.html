@@ -197,9 +197,10 @@ canvas{display:block;touch-action:none}
 <link rel="stylesheet" href="/css/wildnis.css?v=510431116396">
 <script src="/js/arcade.js?v=2812"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
-<script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
+<script src="/js/arcade-licht.js?v=2319f1becd23"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
 <div id="hud" class="hide">
@@ -4009,15 +4010,30 @@ var _md=(1+Math.floor(level/3)+weaponAtk());
   var col=r.type==="tree"?0x8a5a2a:(r.type==="crystal"?0x7de3ff:(r.type==="bush"?0xff5c8a:0xaab));
   burst(r.x,r.baseY+1.2,r.z,col,8);shake=Math.min(shake+0.06,0.22); // satter: mehr Splitter + spürbarer Schlag-Bump je Hieb
   if(r.hp<=0){
-    if(r.type==="tree"){inv.wood+=3;totalWood+=3;gainXP(1);toast("🪵 +3 Holz");floatText(r.x,r.baseY+2.4,r.z,"+3 🪵","#e6b98a");r.falling=0.01;shake=Math.min(shake+0.22,0.5);sfx(90,0.16,"sawtooth",0.05,55);if(navigator.vibrate)navigator.vibrate(45);} /* 🪵 Baum-Fall: Holz-Thud + Haptik */
+    if(r.type==="tree"){inv.wood+=3;totalWood+=3;globalThis.Sternpass?.punkt();gainXP(1);toast("🪵 +3 Holz");floatText(r.x,r.baseY+2.4,r.z,"+3 🪵","#e6b98a");r.falling=0.01;shake=Math.min(shake+0.22,0.5);sfx(90,0.16,"sawtooth",0.05,55);if(navigator.vibrate)navigator.vibrate(45);} /* 🪵 Baum-Fall: Holz-Thud + Haptik */
     else if(r.type==="rock"){sfx(300,0.07,"square",0.04);inv.stone+=2;gainXP(1);toast("🪨 +2 Stein");floatText(r.x,r.baseY+1.4,r.z,"+2 🪨","#cdd6ea");r.dead=true;r.mesh.visible=false;r.regrow=90;burst(r.x,r.baseY+0.6,r.z,0xaab,6);}
     else if(r.type==="crystal"){sfx(1050,0.1,"triangle",0.045);inv.crystal+=1;inv.stone+=1;gainXP(3);toast("💎 +1 Kristall");floatText(r.x,r.baseY+1.6,r.z,"+1 💎","#7de3ff");r.dead=true;r.mesh.visible=false;r.regrow=140;burst(r.x,r.baseY+0.7,r.z,0x7de3ff,8);}
     else if(r.type==="bush"){sfx(640,0.06);inv.berry+=1;gainXP(1);toast("🍓 +1 Beere");floatText(r.x,r.baseY+1.0,r.z,"+1 🍓","#ff8ab0");r.dead=true;if(r.berry)r.berry.visible=false;r.regrow=45;}
-    invUpd();
+    sammelSerie(r);invUpd();
   }
 }
 function faceTo(x,z){var a=Math.atan2(x-player.position.x,z-player.position.z);player.rotation.y=a;}
+var sammelArten=new Set(),sammelRest=0;
+function sammelSerie(r){
+  if(!sammelRest)sammelArten.clear();
+  if(sammelArten.has(r.type))return;
+  sammelArten.add(r.type);
+  if(sammelArten.size===1)sammelRest=35;
+  if(sammelArten.size===2)toast("Sammelserie 2/3 · Noch eine andere Rohstoffart!");
+  if(sammelArten.size===3){
+    sammelRest=0;sammelArten.clear();gainXP(4);
+    burst(r.x,r.baseY+1.4,r.z,0xffdf67,10);
+    floatText(r.x,r.baseY+3,r.z,"+4 XP","#ffdf67");
+    toast("Drei Rohstoffarten in 35 s · +4 XP");
+  }
+}
 function updResources(dt){
+  sammelRest=Math.max(0,sammelRest-dt);
   for(var i=0;i<resources.length;i++){var r=resources[i];
     if(r.hitAnim){r.hitAnim-=dt;r.mesh.rotation.z=Math.sin(r.hitAnim*40)*0.05;if(r.hitAnim<=0)r.mesh.rotation.z=0;}
     if(r.falling){r.falling+=dt;var f=Math.min(r.falling/0.8,1);r.mesh.rotation.z=f*1.5;r.mesh.position.y=r.baseY-f*0.5;
@@ -5172,6 +5188,7 @@ function netQuickGo(rooms,idx,gen,broker){ /* ⚡ Verbindungsaufbau für EINEN P
   if(j)j.onclick=function(){if(running){coopStatusMsg("Koop bitte VOR dem Start — erst »Neue Welt starten«.");return;}var c=(document.getElementById("coopCode").value||"").toUpperCase().replace(/[^A-Z]/g,"");if(c.length!==4){coopStatusMsg("Code = 4 Buchstaben");return;}netStart("join",c);};
 })();
 function startGame(fresh){
+  sammelRest=0;sammelArten.clear();
   var sv=(NET.on||fresh)?null:loadSave();
   nwSharedWorld=!!(NET.on||NET.s||_netSearch||(sv&&sv.worldFull)); // Koop: immer frische, geteilte Welt
   window._fellPend=(sv&&sv.fell&&sv.fell.length)?sv.fell:null; /* G10: VOR loadNature parken (dessen Callback kann vor dem if(sv)-Block feuern) */

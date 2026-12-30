@@ -122,7 +122,7 @@
   var KURZ = { gong: 1 };
   function ereignisse(l) {
     l.forEach(function (e) {
-      if (e.k === "undo") return; B.ereignis(e); S.spiel(e.k === "duo" ? "lever" : e.k === "duos" ? "gongs" : e.k, e.k === "shard" ? { n: st.got.length } : e, seite(e));
+      if (e.k === "undo") return; if (e.k === "shard") globalThis.Sternpass?.punkt(); B.ereignis(e); S.spiel(e.k === "duo" ? "lever" : e.k === "duos" ? "gongs" : e.k, e.k === "shard" ? { n: st.got.length } : e, seite(e));
       if (e.k === "wurf" || e.k === "five" || e.k === "dampf") { zaehl(e.k); erfolge(); }
       if (e.k === "hit") { if (!P.zahl.hit) melde(e.why === "eye" ? "Der Blick hat dich erwischt. Eine Schattenplatte lenkt ihn ab." : "Geister sind kalt. Warte, bis die Lücke gross genug ist.", 4); zaehl("hit"); sage(e.i, ["Autsch!", "Kalt!", "Das zählt nicht.", "Nochmal!"][Math.random() * 4 | 0], 1.4); }
       if (e.k === "timeout" && !st.on[e.ch]) melde("Die Zeit ist um.", 1.6);

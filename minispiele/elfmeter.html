@@ -105,6 +105,7 @@
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 <link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -391,7 +392,7 @@
     /* Ball-Schatten */
     ctx.fillStyle = 'rgba(20,60,30,0.22)';
     ctx.beginPath();
-    ctx.ellipse(x, y + r*1.25, r*0.95, r*0.34, 0, 0, 7);
+    ctx.ellipse(x,y+r*1.25+(ball.lift||0)*H*.115,r*(.95-.25*(ball.lift||0)),r*.34,0,0,7);
     ctx.fill();
     /* Kugel mit Schattierung */
     const g = ctx.createRadialGradient(x - r*0.38, y - r*0.42, r*0.12, x, y, r*1.05);
@@ -407,6 +408,7 @@
     ctx.save();
     ctx.beginPath(); ctx.arc(x, y, r*0.96, 0, 7); ctx.clip();
     ctx.fillStyle = '#2e3d4a';
+    ctx.translate(x,y);ctx.rotate(ball.spin||0);ctx.translate(-x,-y);
     pentagonPath(x, y - r*0.05, r*0.34, -Math.PI/2); ctx.fill();
     for(let i=0;i<5;i++){
       const a = -Math.PI/2 + i * Math.PI*2/5 + Math.PI/5;
@@ -500,13 +502,14 @@
     // Wenn gehalten, prallt Ball leicht ab (Endpunkt beim Keeper)
     const endUX = targetUX;
 
-    let t = 0;
-    const dur = 46; // frames
+    let t = 0, last=performance.now();
+    const dur = 46;
 
     function step(){
-      t++;
+      const now=performance.now();
+      t+=Math.min(50,Math.max(0,now-last))*.06;last=now;
       const p = Math.min(t/dur, 1);
-      const ease = p<0.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
+      const ease = p*(1.36-.36*p);
 
       // Keeper springt (leicht früher & schneller)
       const kp = Math.min(t/ (dur*0.72), 1);
@@ -514,8 +517,11 @@
       keeper.ux = 0.5 + (keeperTargetUX - 0.5)*ke;
 
       // Ball fliegt
-      ball.ux = startUX + (endUX - startUX)*ease;
-      ball.uy = startUY + (endUY - startUY)*ease;
+      const bogen=4*ease*(1-ease);
+      ball.ux = startUX + (endUX - startUX)*(ease+.16*bogen);
+      ball.uy = startUY + (endUY - startUY)*ease-.115*bogen;
+      ball.lift=bogen;
+      ball.spin=(endUX-.44)*ease*22;
       ball.ur = 0.030 - 0.0115*ease; // wird kleiner (weiter weg)
 
       render();

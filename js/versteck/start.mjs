@@ -1418,6 +1418,7 @@ function hud() {
   for (const e of s.effekte)
     if (e.uid > klangId) {
       klangId = e.uid;
+      if (e.id===id && (e.a==="gold" || e.a==="serie")) globalThis.Sternpass?.punkt();
       if (e.a==="signal" || e.id === id || ["treffer","reingelegt","pfiff","rutsch","sahne","platsch"].includes(e.a)
           || (jagd && e.a === "quak" && abstand(p,e)<7)) klang(e.a==="schatz"?"gold":e.a,e);
       if (e.a==="signal" && sucht) {

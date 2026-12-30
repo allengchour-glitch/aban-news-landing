@@ -37,7 +37,7 @@ function klang(hz=590){
 }
 $('ton').onclick=()=>{ton=!ton;$('ton').setAttribute('aria-pressed',ton);$('ton').textContent=ton?'Ton an':'Ton aus';klang()};
 let kanal,platz=0,online=false,weg=false,abwesend=false,letztes=0,letzterTakt=0;
-let nr=-1,phase='',punkte=0,plus=0,wort='',rest=0,maske='',tipp='',liste=[],auswahl=[],benutzt=[];
+let serie=0,nr=-1,phase='',punkte=0,plus=0,wort='',rest=0,maske='',tipp='',liste=[],auswahl=[],benutzt=[];
 let finger=null,farbe=0,dick=9,anzahl=0,neu=false,version=0,letzterStand=0;
 const male=()=>!kanal||nr%2===platz;
 const frei=()=>online&&!weg&&!abwesend;
@@ -86,7 +86,7 @@ function sicht(){
  $('weiter').textContent=nr%6===5?'Noch eine Partie':'Weiter';
  $('auftrag').classList.toggle('lang',maske.length>18&&!zeichne&&!ende);
  $('auftrag').textContent=ende?wort:wahl?(zeichne?'Was malst du?':'Gleich geht’s los …'):phase==='solo'?'Was wird das?':zeichne?wort:maske;
- $('meldung').textContent=ende?(plus?'Erkannt!  +'+plus+' Punkte':'Zeit vorbei oder daneben!')+(nr%6===5?'  ·  Gesamt '+punkte+' Punkte':''):
+ $('meldung').textContent=ende?(plus?(serie>1?serie+' in Folge!':'Erkannt!')+'  +'+plus+' Punkte':'Zeit vorbei oder daneben!')+(nr%6===5?'  ·  Gesamt '+punkte+' Punkte':''):
  wahl?zeichne?regeln[modus].info:partner+' wählt einen Begriff.':phase==='solo'?'Tippe auf die richtige Lösung.':zeichne?(tipp?partner+' tippt „'+tipp+'“':regeln[modus].info):(tipp?'„'+tipp+'“ passt noch nicht.':partner+' zeichnet. Was ist es?');
  if(ende&&nr%6===5){
   const best=rekord(kanal?'Team':'Solo',punkte);
@@ -152,7 +152,7 @@ function leeren(){
 function beginn(r){
  nr=r;striche=0;
  modus=kanal?['normal','normal','drei','drei','blind','blitz'][nr%6]:'normal';
- leeren();if(nr%6===0){punkte=0;benutzt=[]}
+ leeren();if(nr%6===0){punkte=0;serie=0;benutzt=[]}
  rest=sekunden()*1000;phase='wahl';
  if(!kanal)return solo();
  if(male()){
@@ -171,7 +171,8 @@ function hinweis(){
 }
 function ende(richtig){
  if(!['solo','spiel'].includes(phase))return;
- finger=null;phase='ende';plus=richtig?50+Math.ceil(rest/1000*(kanal?45:12)/sekunden())*5+regeln[modus].bonus:0;punkte+=plus;
+ serie=richtig?serie+1:0;
+ finger=null;phase='ende';plus=richtig?Math.min(serie-1,4)*10+50+Math.ceil(rest/1000*(kanal?45:12)/sekunden())*5+regeln[modus].bonus:0;punkte+=plus;if(richtig)globalThis.Sternpass?.punkt();
  benutzt.push(wort);if(!kanal)vorlage(1);else zeichnen();sicht();stand();klang(richtig?740:170);
  if(richtig)setTimeout(()=>klang(940),105);
 }
@@ -235,7 +236,7 @@ function empfang(m){
  modus=m.modus??'normal';striche=m.striche??0;
  const wechsel=phase!==m.phase;
  version=m.version;phase=m.phase;punkte=m.punkte;plus=m.plus;rest=m.rest;tipp=m.tipp;maske=m.maske;wort=m.wort;liste=m.liste;
- if(wechsel&&phase==='ende'){benutzt.push(wort);document.activeElement.blur();klang(plus?740:170)}
+ if(wechsel&&phase==='ende'){serie=plus?(nr%6?serie+1:1):0;if(plus>0)globalThis.Sternpass?.punkt();benutzt.push(wort);document.activeElement.blur();klang(plus?740:170)}
  zeichnen();sicht();
 }
 function melden(){

@@ -73,6 +73,7 @@
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 <link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
 <div id="app">
@@ -314,10 +315,12 @@
     // apples
     if(apples) for(var i=0;i<apples.length;i++){
       var a=apples[i];
-      ctx.fillStyle = '#000'; /* volle Deckkraft fuer Farb-Emoji */
-      ctx.font = Math.floor(cell*0.95)+'px "Segoe UI Emoji","Noto Color Emoji",serif';
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText('🍎', px(a.x)+cell/2, py(a.y)+cell/2+1);
+      ctx.save();ctx.translate(px(a.x)+cell/2,py(a.y)+cell*.57);ctx.scale(cell/24,cell/24);
+      ctx.fillStyle="#07162299";ctx.beginPath();ctx.ellipse(0,7,10,3,0,0,7);ctx.fill();
+      var flesh=ctx.createRadialGradient(-4,-5,1,0,1,11);
+      flesh.addColorStop(0,"#ffe487");flesh.addColorStop(.42,"#ff5343");flesh.addColorStop(1,"#a71147");
+      ctx.fillStyle=flesh;ctx.beginPath();ctx.arc(-3,0,7,0,7);ctx.arc(3,0,7,0,7);ctx.fill();
+      ctx.fillStyle="#beff73";ctx.beginPath();ctx.ellipse(3,-9,5,2.5,-.55,0,7);ctx.fill();ctx.restore();
     }
 
     // snakes

@@ -303,6 +303,7 @@
         tempo: { value: new T.Vector2(wind, v) },
         groesse: { value: size },
         hell: { value: alpha },
+        puls: { value: 0 },
         tinte: { value: new T.Color(a) },
         gold: { value: new T.Color(b) },
         bild: { value: map },
@@ -315,7 +316,7 @@
       depthWrite: false,
       blending: solid ? T.NormalBlending : T.AdditiveBlending,
       vertexShader: `
-   uniform float zeit,radius,groesse,hell,pixel,papier,stroemung,aufwind;
+   uniform float zeit,radius,groesse,hell,pixel,papier,stroemung,aufwind,puls;
    uniform vec2 tempo;
    uniform vec3 tinte,gold;
    varying vec4 farbe;
@@ -350,6 +351,11 @@
     farbe.a*=1.-.36*smoothstep(.22,.5,dist);
     farbe.a*=mix(mix(.64,1.,kippen),.73,staub);
     dreh=vec2(cos(angle),sin(angle));
+    // Ein kurzer Lichtimpuls wandert vom Zentrum über die vorhandenen Partikel.
+    float woge=puls*max(0.,1.-abs(dist*3.-1.5*(1.-puls))*3.);
+    farbe.rgb=mix(farbe.rgb,gold+vec3(.48),woge);
+    farbe.a=min(1.,farbe.a*(1.+1.8*woge));
+    eye.xy*=1.+.12*woge;
     gl_Position=projectionMatrix*eye;
     gl_PointSize=clamp(mix(1.22,.63,staub)*pixel*groesse*projectionMatrix[1][1]/max(.1,-eye.z),1.,36.);
    }`,
@@ -380,6 +386,7 @@
     let vorher = 0;
     partikel.onBeforeRender = (renderer) => {
       const jetzt = performance.now();
+      mat.uniforms.puls.value = window.Sternpass?.impuls() || 0;
       mat.uniforms.zeit.value += Math.min(0.05, (jetzt - vorher) * 0.001);
       vorher = jetzt;
       mat.uniforms.pixel.value =

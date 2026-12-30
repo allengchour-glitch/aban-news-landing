@@ -182,9 +182,10 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 <script src="/js/arcade.js?v=2812"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script defer src="/js/arcade-chat.js?v=4"></script>
-<script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
+<script src="/js/arcade-licht.js?v=2319f1becd23"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script defer src="/js/spielmenue.js?v=5c06007435c3"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
 <div id="lpvig"></div>
@@ -1396,7 +1397,7 @@ function snap(pi,ic,cap){ // pi=Spieler-Index · ic=Emoji-Motiv · cap=Bildunter
   var ci=chapterOf(p.tile),stg=ageStage(ci);
   p.album.push({ic:ic,cap:cap,ch:ci,age:AGE_NAME[stg],rot:POL_ROTS[p.album.length%POL_ROTS.length]});
   if(p.album.length>40)p.album.shift(); // Deckel gegen Save-Bloat
-  if(pi===G.turn){albumBadge();snapPling();
+  if(pi===G.turn){globalThis.Sternpass?.punkt();albumBadge();snapPling();
     var fl=document.getElementById("snapFlash");
     if(fl&&OPT.motion){fl.style.transition="none";fl.style.opacity="0.55";
       requestAnimationFrame(function(){fl.style.transition="opacity .55s ease-out";fl.style.opacity="0";});}}

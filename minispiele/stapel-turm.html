@@ -61,6 +61,7 @@
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 <link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
   <div class="top">
@@ -188,6 +189,7 @@
       if(curX+curW>right){ falling.push({x:right,w:(curX+curW)-right,y:curY,vy:0,vx:2,c:pl,rot:0}); }
       t.push({x:left,w:overlap,c:pl});
     }
+    if(t.length>1&&overlap>=prevW*.96)hint.textContent="Punktlandung!";
     flash=1; window.MiniSound?.cue("drop");
     moving=false;
     afterPlace(pl,false);
@@ -335,8 +337,18 @@
     }
 
     if(flash>0){
-      ctx.fillStyle="rgba(255,255,255,"+(flash*0.4)+")";
-      ctx.fillRect(0,0,W,H);
+      // Staub und Licht an der Fuge, ohne weißen Vollbildblitz.
+      var last=towers[current][towers[current].length-1];
+      if(last){
+        var y0=towerTopY(current)+blockH;
+        ctx.save();ctx.globalAlpha=flash;ctx.fillStyle="#fffaad";
+        ctx.fillRect(last.x,y0-2,last.w,3);
+        for(var k=0;k<12;k++){
+          var u=1-flash,side=k%2?1:-1;
+          ctx.fillRect(last.x+(k%2?last.w:0)+side*u*(12+k*2),y0-(24+k*3)*u+42*u*u,3,3);
+        }
+        ctx.restore();
+      }
     }
   }
   function drawCloud(cx,cy,s){

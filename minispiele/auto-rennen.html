@@ -93,6 +93,7 @@
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 <link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<script defer src="/js/sternpass.js?v=0c78090c4d1c"></script>
 </head>
 <body>
 <div id="app">
@@ -133,7 +134,7 @@ var GameLogic = (function(){
   var CAPS=[0,0.035,0.055,0.082,0.115,0.15];
   function car(){return {p:0,speed:0,gear:1,rpm:0,cooldown:0,gas:false,feedback:'Gas halten'};}
   function step(c,dt){
-    c.cooldown=Math.max(0,c.cooldown-dt);
+    c.cooldown=Math.max(0,c.cooldown-dt);c.flame=Math.max(0,(c.flame||0)-dt);
     if(c.gas) c.speed=Math.min(CAPS[c.gear],c.speed+(0.018+c.gear*0.003)*dt);
     else c.speed=Math.max(0,c.speed-0.035*dt);
     c.rpm=c.speed/CAPS[c.gear];
@@ -146,7 +147,7 @@ var GameLogic = (function(){
     if(c.rpm<0.72){c.speed*=0.55; c.feedback='Zu früh! Kraft verloren';}
     else {
       var good=c.rpm<=0.9;
-      c.gear++; c.speed*=good?0.99:0.72;
+      c.flame=good?.45:0; c.gear++; c.speed*=good?0.99:0.72;
       c.feedback=good?'Sauber geschaltet!':'Zu spät! Drehzahl verloren';
     }
     c.rpm=c.speed/CAPS[c.gear]; return true;
@@ -402,6 +403,10 @@ var GameLogic = (function(){
     // Zweisitzer mit Lackkante, Scheibe und hinterleuchteten Felgen.
     ctx.scale(size/60,size/60);
     var red=car===cars.red;
+    if(car.flame>0){
+      ctx.fillStyle=red?"#ff9625":"#3feaff";ctx.beginPath();ctx.moveTo(-22,3);ctx.lineTo(-26-car.flame*110,9);ctx.lineTo(-22,14);ctx.fill();
+      ctx.fillStyle="#fff8cc";ctx.fillRect(-24-car.flame*48,7,car.flame*48,3);
+    }
     if(running && car.p>0){
       ctx.fillStyle=red?"#ffbe5e88":"#a6faff88";
       for(var i=0;i<3;i++)ctx.fillRect(-56+i*4,-7+i*7,27-i*4,2);
