@@ -23,7 +23,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: spiele-dev/koop-team/turn-live.cjs
+          sparse-checkout: |
+            /spiele-dev/android-probe/
+            /spiele-dev/koop-team/turn-live.cjs
+            /js/
+            /css/
+            /icons/
+            /assets/arcade/
+            /assets/neon-jump/
+            /assets/minispiele-mix/
+            /*.html
+            /minispiele/
           sparse-checkout-cone-mode: false
       - run: npm install --ignore-scripts --no-save --no-audit --prefix "$RUNNER_TEMP/turn" playwright-core@1.56.1
       - name: Spielen und Sprachchat

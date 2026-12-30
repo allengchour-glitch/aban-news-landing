@@ -8,11 +8,22 @@ function schritt(s){phase=s;console.log(s)}
 (async()=>{
   assert.match(raum,/^[a-f0-9]{32}$/);
   browser=await chromium.launch({channel:'chrome',args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required','--enable-unsafe-swiftshader']});
-  const ctx=await browser.newContext({viewport:{width:gast?360:390,height:800},hasTouch:true,isMobile:true,locale:'de-CH',serviceWorkers:'block'});
+  const ctx=await browser.newContext({userAgent:'Mozilla/5.0 (Linux; Android 14) Chrome/140 Mobile AbanSpiele/1',viewport:{width:gast?360:390,height:800},hasTouch:true,isMobile:true,locale:'de-CH',serviceWorkers:'block'});
+  const fs=require('node:fs');
+  await ctx.route('https://abannews.com/**',async r=>{
+    const url=new URL(r.request().url());
+    if(/^\/(api|cdn-cgi)\//.test(url.pathname))return r.continue();
+    let path=decodeURIComponent(url.pathname).slice(1);
+    if(!path.split('/').pop().includes('.'))path+='.html';
+    if(path==='app.js')path='spiele-dev/android-probe/app.js';
+    if(!/^[a-zA-Z0-9_.\/-]+$/.test(path)||path.includes('..')||!fs.existsSync(path))return r.fulfill({status:404,body:''});
+    if(path.endsWith('.html'))return r.fulfill({body:fs.readFileSync(path,'utf8').replace('<head>','<head><script src="/app.js"></script>'),contentType:'text/html'});
+    return r.fulfill({path,...(/\.m?js$/.test(path)?{contentType:'application/javascript'}:{})});
+  });
   await ctx.route('**/api/arcade-online*',r=>r.abort());
   await ctx.route('**/api/umleitung',async r=>{
     await new Promise(resolve=>setTimeout(resolve,1200));
-    await r.continue();
+    const res=await r.fetch();console.log('App TURN HTTP',res.status());await r.fulfill({response:res});
   });
   await ctx.addInitScript(({raum,gast})=>{
     if(window!==top)return;
