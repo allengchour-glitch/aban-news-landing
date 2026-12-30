@@ -199,8 +199,8 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                             produktbau.build_single(slug)
                         self.unveraendert(pack, archiv, vorher)
                     (quelle / datei).write_bytes(b'ERFUNDENES PRODUKT')
-                    if slug in ('vorlagen-set', 'prompt-bibliothek'):
-                        # Vollständige Testausgaben und Wiederanlauf im nächsten Test.
+                    if slug in ('vorlagen-set', 'prompt-bibliothek', 'notfall-ordner'):
+                        # Echte Formularfelder prüft die separate private Lieferprobe.
                         with self.assertRaises(ValueError):
                             produktbau.build_single(slug)
                         self.unveraendert(pack, archiv, vorher)
@@ -326,6 +326,13 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
             # Ein lesbares Manifest ohne eine zugesagte Excel-Vorlage reicht ebenfalls nicht.
             (self.root / 'demo').write_bytes(b'TEST')
             dateien = {name: 'demo' for name in produktbau.PFLICHTDATEIEN_DE[slug] if '/' in name}
+            budget = '1 Budget/Budget-Plan-Anleitung.pdf'
+            schulden = '3 Schulden/Schulden-Plan-Anleitung.pdf'
+            for ziel, produkt in ((budget, 'budget-plan'), (schulden, 'schulden-plan')):
+                pfad = Path('content/etsy') / produkt / 'dateien' / Path(ziel).name
+                (self.root / pfad).parent.mkdir(parents=True)
+                (self.root / pfad).write_bytes(b'%PDF-1.4\nTEST ' + produkt.encode() + b'\n%%EOF\n')
+                dateien[ziel] = str(pfad)
             excel = '1 Budget/Budget-Plan-Schweiz.xlsx'
             del dateien[excel]
             manifest = quelle / 'INHALT.json'
@@ -354,9 +361,18 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
             self.assertEqual(bau.main(), 1)
             self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
             engine.write_text('BUDGET')
+            # Richtige Namen und eine gültige ZIP-Prüfsumme reichen nicht aus.
+            for falsch in ({budget: dateien[schulden], schulden: dateien[budget]},
+                           {schulden: dateien[budget]}, {budget: 'demo'}):
+                manifest.write_text(json.dumps({'dateien': {**dateien, **falsch}}))
+                self.assertEqual(bau.main(), 1)
+                self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            manifest.write_text(json.dumps({'dateien': dateien}))
             self.assertEqual(bau.main(), 0)
             neu, = kits.iterdir()
             with zipfile.ZipFile(neu) as z:
+                for ziel in (budget, schulden):
+                    self.assertEqual(z.read(ziel), (self.root / dateien[ziel]).read_bytes())
                 with zipfile.ZipFile(io.BytesIO(z.read(excel))) as x:
                     self.assertIn(f'<f>MAX(0,{sparplan}+B47)</f>', x.read(blatt).decode())
                     self.assertEqual(x.read('behalten.txt'), b'UNVERAENDERT')
@@ -962,7 +978,9 @@ class DeploySperreTest(unittest.TestCase):
         privat = ('generate_sichtbarkeit_buch.py', '__pycache__/generate_sichtbarkeit_buch.cpython-311.pyc',
                   'downloads/ki-sichtbarkeit-buch.pdf', 'downloads/ki-sichtbarkeit-buch-en.pdf',
                   'downloads/ki-sichtbarkeit-buch.epub', 'downloads/ki-sichtbarkeit-buch-en.epub',
-                  'downloads/ki-sichtbarkeit-buch.zip')
+                  'downloads/ki-sichtbarkeit-buch.zip', 'downloads/notfall-ordner.pdf',
+                  'downloads/notfall-ordner.zip', 'downloads/finanz-kompass.zip',
+                  'downloads/Budget-Plan-Anleitung.pdf', 'downloads/Schulden-Plan-Anleitung.pdf')
         frei = ('downloads/ki-sichtbarkeit-buch-sample.pdf', 'downloads/ki-sichtbarkeit-buch-en-sample.pdf',
                 'ki-sichtbarkeit-buch.html', 'ki-sichtbarkeit-paket.html')
         with tempfile.TemporaryDirectory() as tmp:
