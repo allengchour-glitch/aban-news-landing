@@ -1,6 +1,6 @@
-# Kategorie-Regeln, die fremde Ware hereinziehen (30.12.2026 18:23 UTC)
+# Kategorie-Regeln, die fremde Ware hereinziehen (30.12.2026 18:28 UTC)
 
-1724 Regel-Kategorien geprüft, 45 Auffälligkeiten, davon 16 neu.
+1725 Regel-Kategorien geprüft, 45 Auffälligkeiten, davon 16 neu.
 
 - **Wellness & Selfcare** (wellness-selfcare): Regel «massage», MITTEN, 155 Artikel, z. B. Augenmassagegerät mit Wärme & Musik – Blueto, Gesichtsmassagegerät mit LED-Lichtring und S, Augenmassagegerät mit Wärmekompresse, 3-in-1 Hals- & Gesichtsmassagegerät mit Vibr
 - **Pool** (pool): Regel «wasserschuh», AUSREISSER, 16 Artikel, z. B. Barfuss- und Wasserschuhe zum Schnüren, Multifunktions-Wasserschuhe für Herren, Multifunktions-Wasserschuhe, Schnelltrocknende Wasserschuhe

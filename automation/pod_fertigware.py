@@ -9,6 +9,7 @@ TUT je Artikel: Motiv säubern → Druckdatei im genauen Seitenverhältnis der D
   python3 automation/pod_fertigware.py --selbsttest
   python3 automation/pod_fertigware.py ARBEITSORDNER [--art 4011,1320] [--nur ID,ID] [--scharf]   (ohne --scharf: nur Druckdateien bauen; wiederaufnehmbar, Ledger dropship/_pod_fertigware.tsv)
   python3 automation/pod_fertigware.py --preise [--scharf]      Preise ohne Verlust, Masse in cm, Einkaufspreis
+  SCHARF=1 python3 automation/pod_fertigware.py                 täglich im Aufseher (auch neue Artikel)
   python3 automation/pod_fertigware.py --pruefen                Motive mit Schleier unter den aktiven Artikeln (0 = gut)"""
 import concurrent.futures as cf, io, json, os, re, subprocess, sys, time
 import numpy as np
@@ -95,10 +96,10 @@ def hochladen(dateien):
     return aus
 def pf(p, d=None):
     from pf import pf as f
-    for n in range(6):
+    for n in range(14):
         r = f(p, d)
         if not (isinstance(r, dict) and r.get('ERR') in (429, 500, 502, 503)): return r
-        time.sleep(int((re.search(r'after (\d+) sec', r.get('t', '')) or [0, 15])[1]) + 2)
+        time.sleep(int((re.search(r'after (\d+) sec', r.get('t', '')) or [0, 15])[1]) + 2 + n)
     return r
 def bilder(art, url):
     """Echte Produktbilder → [(Adresse, Alternativtext-Zusatz)] in der gewünschten Reihenfolge."""
@@ -151,28 +152,35 @@ def artikel(arten, nur):
         if not d['pageInfo']['hasNextPage']: return aus
 def lauf(ordner, arten, nur, scharf):
     os.makedirs(ordner, exist_ok=True); da = fertig(); M = motive(); A = [x for x in artikel(arten, nur) if x[0].split('/')[-1] not in da]; print(f'POD-FERTIGWARE: {len(A)} offen, {len(da)} erledigt', flush=True); ok = 0
-    for s in range(0, len(A), 12):
+    def bereit(s):
+        """Druckdateien der Gruppe bauen und hochladen (läuft voraus, während Printful die vorige Gruppe rechnet)."""
         teil = dict(A[s:s + 12]); P = [p for p in gql(FRAGE, {'i': list(teil)})['nodes'] if p and p['status'] == 'ACTIVE' and p['mf']]; D = []
         for p in P:
             nr = p['id'].split('/')[-1]; f = os.path.join(ordner, nr)
             if nr not in M:
                 if '/files/druck-' in p['mf']['value']: print('  halt   ', nr, 'Druckdatei schon gebaut, Motiv unbekannt'); continue
                 M[nr] = p['mf']['value']; open(MOTIVE, 'a', encoding='utf-8').write(f'{nr}\t{M[nr]}\n')
-            m = holen(M[nr], f + '_m.png'); druckbild(m, teil[p['id']]).save(f + '.png', optimize=True); D.append(p); p['schleier'] = schleier(m)[1] >= 8
+            try: m = holen(M[nr], f + '_m.png')
+            except Exception as e: print(f'  fehler  {nr} {str(e)[:120]}', flush=True); continue
+            druckbild(m, teil[p['id']]).save(f + '.png', optimize=True); D.append(p); p['schleier'] = schleier(m)[1] >= 8
             if teil[p['id']] == '10163' and p['schleier']:                       # Grössenbild zeigte das ganze Quadrat: neu rechnen
                 import sticker_groessenvorschau as G; zuschneiden(saeubern(m)).save(f + '_z.png'); G.bauen(f + '_z.png', f + '_g.png')
+        if not scharf or not D: return teil, D, {}
+        return teil, D, hochladen([(os.path.join(ordner, p['id'].split('/')[-1] + '.png'), f"druck-{ART[teil[p['id']]]['name'].lower()}-{p['id'].split('/')[-1]}.png") for p in D]
+                                  + [(os.path.join(ordner, p['id'].split('/')[-1] + '_g.png'), f"groesse-{p['id'].split('/')[-1]}.png") for p in D if p['schleier'] and teil[p['id']] == '10163'])
+    pool, L = cf.ThreadPoolExecutor(9), []                                       # Printful nimmt 10 Bildaufträge je Minute: ohne Pause zwischen den Gruppen
+    for s in range(0, len(A), 12):
+        teil, D, U = bereit(s)
         if not scharf or not D: print('  gebaut', len(D), flush=True); continue
-        U = hochladen([(os.path.join(ordner, p['id'].split('/')[-1] + '.png'), f"druck-{ART[teil[p['id']]]['name'].lower()}-{p['id'].split('/')[-1]}.png") for p in D]
-                      + [(os.path.join(ordner, p['id'].split('/')[-1] + '_g.png'), f"groesse-{p['id'].split('/')[-1]}.png") for p in D if p['schleier'] and teil[p['id']] == '10163'])
-        def eins(p):
+        def eins(p, teil=teil, U=U):
             nr = p['id'].split('/')[-1]; art = teil[p['id']]; u = U.get(f"druck-{ART[art]['name'].lower()}-{nr}.png")
             if not u: return f'  fehlt   {nr} Druckdatei nicht hochgeladen'
             try: neu, weg = eintragen(p, art, u, bilder(art, u) + ([(U[f'groesse-{nr}.png'], 'echte Stickergrössen im Vergleich mit einer Kreditkarte')] if f'groesse-{nr}.png' in U else []))
             except Exception as e: return f'  fehler  {nr} {str(e)[:160]}'
             with open(LEDGER, 'a', encoding='utf-8') as l: l.write('\t'.join([nr, art, p['title'], M[nr], u, ','.join(neu), ','.join(weg), (p['media']['nodes'] or [{'preview': {'image': {'url': ''}}}])[0]['preview']['image']['url'], time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())]) + '\n')
             return f"  ok      {nr} {p['title'][:50]} · {len(neu)} Bilder"
-        with cf.ThreadPoolExecutor(6) as ex:
-            for z in ex.map(eins, D): print(z, flush=True); ok += z.startswith('  ok')
+        L += [pool.submit(eins, p) for p in D]
+        while len(L) > (14 if s + 12 < len(A) else 0): z = L.pop(0).result(); print(z, flush=True); ok += z.startswith('  ok')
     print(f'POD-FERTIGWARE: {ok} geschrieben'); return 0
 
 
@@ -237,6 +245,16 @@ def pruefen():
         except Exception: return x[1] + ' (nicht ladbar)'
     with cf.ThreadPoolExecutor(8) as ex: R = [x for x in ex.map(eins, U.items()) if x]
     print(f'POD-DRUCKDATEIEN: {len(R)} von {len(U)} mit Hintergrund', R[:10]); return 1 if R else 0
+def taeglich():
+    """Aufseher (SCHARF=1 ohne Angaben): Preise halten, neue oder liegengebliebene Artikel nachziehen; «FERTIG» erst, wenn keiner mehr offen ist."""
+    r = preise(True); lauf('/tmp/pod_fertigware', set(ART), set(), True); da = fertig(); offen = [i for i, _ in artikel(set(ART), set()) if i.split('/')[-1] not in da]
+    print(f'POD-FERTIGWARE offen: {len(offen)}'); r or len(offen) > 5 or print('FERTIG'); return 0
 if __name__ == '__main__':
-    a = sys.argv[1:]; w = lambda k: set(a[a.index(k) + 1].split(',')) if k in a else set(); sch = '--scharf' in a
+    a = sys.argv[1:]
+    if '--scharf' in a or (not a and os.environ.get('SCHARF') == '1'):          # nie zwei Läufe zugleich (Bilder lägen sonst doppelt am Artikel)
+        import fcntl; schloss = open('/tmp/lock_pod_fertigware' + ('_preise' if '--preise' in a else '') + '.lock', 'w')
+        try: fcntl.flock(schloss, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError: print('POD-FERTIGWARE läuft schon'); sys.exit(0)
+    if not a and os.environ.get('SCHARF') == '1': sys.exit(taeglich())
+    w = lambda k: set(a[a.index(k) + 1].split(',')) if k in a else set(); sch = '--scharf' in a
     sys.exit(selbsttest() if '--selbsttest' in a else preise(sch) if '--preise' in a else pruefen() if '--pruefen' in a else lauf(a[0], w('--art') or set(ART), w('--nur'), sch) if a else print(__doc__))
