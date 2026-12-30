@@ -10,6 +10,7 @@ window.raumStimme = function (wire) {
   audio.setAttribute("playsinline","");
   const host=wire.role==="host";
   let local,pc,id,partner=false,otherMuted=false,pending=false,blocked=false,closed=false;
+  let versuche=0,stabil;
   let revision=0,queue=Promise.resolve(),retry,early=[];
   const send=data=>{ if(!closed && wire.status==="connected")wire.send({type:"stimme",...data}) };
   function paint(info){
@@ -26,14 +27,14 @@ window.raumStimme = function (wire) {
       (otherMuted?"Gegenüber stumm":"Sprachchat aktiv"):"Ton verbindet …");
   }
   function reset(){
-    clearTimeout(retry);
+    clearTimeout(retry);clearTimeout(stabil);
     const old=pc; pc=null; id=null; early=[];
     old?.close();
     audio.srcObject=null;
     blocked=false;
   }
   function stop(note){
-    ++revision;
+    ++revision;versuche=0;
     pending=false;
     local?.stop();local=null;
     reset();
@@ -47,13 +48,32 @@ window.raumStimme = function (wire) {
     try{await audio.play();blocked=false}catch{blocked=true}
     paint();
   }
+  // Nur den Audiokanal erneuern. Das Mikro bleibt in seinem bisherigen
+  // Zustand und ausschließlich der Host sendet ein neues Angebot.
+  function erneuern(conn){
+    if(closed||!conn||conn!==pc||!local||!partner||wire.status!=="connected")return;
+    if(++versuche>2)return stop("Ton getrennt. Bitte neu starten.");
+    const alt=id;
+    reset();
+    paint("Ton verbindet erneut …");
+    if(host)run(offer);
+    else{
+      send({op:"erneuern",id:alt});
+      retry=setTimeout(()=>{if(!pc)stop("Ton getrennt. Bitte neu starten.")},30000);
+    }
+  }
+  function zurueck(){
+    if(closed||document.hidden||!local||wire.status!=="connected")return;
+    if(pc?.connectionState==="failed"||pc?.connectionState==="disconnected")erneuern(pc);
+    else if(audio.srcObject&&audio.paused)listen();
+  }
   function link(round){
     const before=early.filter(x=>x.id===round);
     reset();
     early=before;
     id=round;
     const conn=pc=new RTCPeerConnection(MP.audioConfig());
-    retry=setTimeout(()=>{if(pc===conn && conn.connectionState!=="connected")stop("Keine Tonverbindung. Versucht es im selben WLAN.")},30000);
+    retry=setTimeout(()=>{if(pc===conn && conn.connectionState!=="connected")erneuern(conn)},30000);
     conn.addTrack(local,new MediaStream([local]));
     conn.ontrack=e=>{
       if(pc!==conn)return;
@@ -66,11 +86,14 @@ window.raumStimme = function (wire) {
     conn.onconnectionstatechange=()=>{
       if(conn!==pc)return;
       paint();
-      if(conn.connectionState==="connected")clearTimeout(retry);
-      if(conn.connectionState==="failed")stop("Ton getrennt. Sprachchat erneut starten.");
+      if(conn.connectionState==="connected"){
+        clearTimeout(retry);clearTimeout(stabil);
+        stabil=setTimeout(()=>{if(pc===conn&&conn.connectionState==="connected")versuche=0},15000);
+      }
+      if(conn.connectionState==="failed")erneuern(conn);
       else if(conn.connectionState==="disconnected"){
         clearTimeout(retry);
-        retry=setTimeout(()=>{if(pc===conn&&conn.connectionState==="disconnected")stop("Ton getrennt. Bitte neu starten.")},10000);
+        retry=setTimeout(()=>{if(pc===conn&&conn.connectionState==="disconnected")erneuern(conn)},10000);
       }
     };
     return conn;
@@ -92,6 +115,10 @@ window.raumStimme = function (wire) {
       return offer();
     }
     if(!local||!partner||typeof m.id!=="string"||m.id.length>50)return;
+    if(m.op==="erneuern"){
+      if(host&&m.id===id)erneuern(pc);
+      return;
+    }
     if(m.op==="ice"){
       if(!m.c||typeof m.c.candidate!=="string")return;
       if(m.id===id && pc?.remoteDescription)await pc.addIceCandidate(m.c).catch(()=>{});
@@ -142,5 +169,12 @@ window.raumStimme = function (wire) {
   end.onclick=()=>stop();
   document.documentElement.append(box);
   paint();
-  return ()=>{stop();closed=true;box.hidden=true;mic.onclick=sound.onclick=end.onclick=null};
+  document.addEventListener("visibilitychange",zurueck);
+  window.addEventListener("pageshow",zurueck);
+  window.addEventListener("online",zurueck);
+  return ()=>{
+    document.removeEventListener("visibilitychange",zurueck);
+    window.removeEventListener("pageshow",zurueck);
+    window.removeEventListener("online",zurueck);
+    stop();closed=true;box.hidden=true;mic.onclick=sound.onclick=end.onclick=null};
 };
