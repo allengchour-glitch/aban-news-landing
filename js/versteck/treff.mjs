@@ -160,14 +160,14 @@ function verbinden(nr){
 }
 async function starten(){
   $("stadtLink").hidden=!O?.sichtbar;
-  if((app&&!stadtOffen)||!O?.sichtbar||pausiert||document.body.inert){beenden();return}
+  if(!stadtOffen||!O?.sichtbar||pausiert||document.body.inert){beenden();return}
   const profil=O.spielname+"."+O.spielbild;
   if(profil===anmeldung){netz?.abgleich();return}
   beenden();
   anmeldung=profil;
   const nr=++generation;
   box.hidden=false;
-  if(app)gross(true);
+  gross(true);
   ich=person("aban-city-"+O.stadt,O.spielname);
   stil(ich,look(),O.spielbild);
   ich.x=(parseInt(O.stadt.slice(0,4),16)%3-1)*1.14;
@@ -180,7 +180,6 @@ async function starten(){
     if(nr!==generation)return;
     verbinden(nr);
     taste.disabled=false;
-    if(!app&&location.hash==="#stadt")gross(true);
     bild??=grafik(canvas,null,true);
     vorher=performance.now();
     requestAnimationFrame(t=>frame(t,nr));
@@ -368,28 +367,26 @@ $("hoeren").onclick=()=>netz?.stimme.hoeren();
 $("dabei").onclick=()=>{listenstand="";$("treffListe").showModal();aktualisieren();ruhe()};
 $("schliessen").onclick=()=>$("treffListe").close();
 function gross(an){
-  if(app&&!an&&anmeldung){
+  if(!an&&anmeldung){
     stadtOffen=false;
     beenden();
-    $("appStadt").focus({preventScroll:true});
+    if(location.hash==="#stadt")history.replaceState(history.state,"",location.pathname+location.search);
+    $(app?"appStadt":"stadtLink").focus({preventScroll:true});
     return;
   }
   box.classList.toggle("weite",an);
   $("gross").setAttribute("aria-expanded",String(an));
-  $("gross").textContent=an?"Verkleinern":"⛶ Größer";
+  $("gross").textContent=an?"Schließen":"⛶ Größer";
   $("zurListe").hidden=!an;
   ruhe();
 }
 $("gross").onclick=()=>gross(!box.classList.contains("weite"));
-$("zurListe").onclick=()=>{gross(false);if(!app)$("finden").scrollIntoView({block:"center"})};
+$("zurListe").onclick=()=>gross(false);
 $("stadtLink").onclick=e=>{
   e.preventDefault();
-  if(app){
-    if(!O?.sichtbar){$("ich").click();return}
-    stadtOffen=true;starten();return;
-  }
-  if(box.hidden){$("online").scrollIntoView();$("geh").focus();return}
-  gross(true);
+  if(!O?.sichtbar){$("ich").click();return}
+  stadtOffen=true;
+  starten();
 };
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]"))gross(false)});
 new IntersectionObserver(([e])=>{
