@@ -98,7 +98,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=1670d9017b35',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=226dae0d66bc',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -200,7 +200,7 @@ function profil(){
  },true)
 }
 function hilfe(){
- zeige('Spielhilfe','<section><h3>Deine Stadt</h3><p>Bei „In der Steinzeit starten“ erstellst du deine Figur. Unter „Quests → Figur“ kannst du sie später ändern. „Weiterspielen“ öffnet deine letzte Stadt. Unter „Spielstände“ kannst du weitere Städte anlegen, eine andere Epoche erkunden oder eine Welt exportieren.</p></section><section><h3>Stadt, Ego und Kampagne</h3><p>Wechsle unten die Ansicht. Die Kampagne öffnet sich auch am Geschichtenfeuer. Wenn du zurückkommst, erinnern Bildersteine an deine Erfolge. In der Ego-Sicht führt dich die Karte zu aktuellen Baustellen. Tippe auf die Aktion oder drücke F, um mitzubauen.</p></section><section><h3>Freunde</h3><p>Deine Stadt ist beim Öffnen privat erreichbar. Tippe im Stadtmenü auf „Freunde“ und teile den Link oder den QR-Code. Gäste schauen zuerst zu. Du erlaubst das Mitbauen einzeln und kannst es jederzeit beenden. Die Stadt wird bei dir gespeichert und ruht, wenn du gehst. Unter Einstellungen kannst du offline spielen.</p></section><button id="verstanden" class="aktion">Verstanden</button>')
+ zeige('Spielhilfe','<section><h3>Deine Stadt</h3><p>Bei „In der Steinzeit starten“ erstellst du deine Figur. Unter „Quests → Figur“ kannst du sie später ändern. „Weiterspielen“ öffnet deine letzte Stadt. Unter „Spielstände“ kannst du weitere Städte anlegen, eine andere Epoche erkunden oder eine Welt exportieren.</p></section><section><h3>Stadt, Ego und Kampagne</h3><p>„Kampagne“ zeigt deine nächste Aufgabe am Feuer in derselben Stadt. Tippe auf die grüne Aktion, um zum Ziel zu laufen und mitzuhelfen. „Filmfassung“ öffnet auf Wunsch die langen Szenen mit deinen Bewohnern. Jedes Bild bringt nur einmal eine Belohnung. In der Ego-Sicht führt dich die Karte zu aktuellen Baustellen. Tippe auf die Aktion oder drücke F, um mitzubauen.</p></section><section><h3>Freunde</h3><p>Deine Stadt ist beim Öffnen privat erreichbar. Tippe im Stadtmenü auf „Freunde“ und teile den Link oder den QR-Code. Gäste schauen zuerst zu. Du erlaubst das Mitbauen einzeln und kannst es jederzeit beenden. Die Stadt wird bei dir gespeichert und ruht, wenn du gehst. Unter Einstellungen kannst du offline spielen.</p></section><button id="verstanden" class="aktion">Verstanden</button>')
  $('verstanden').onclick=()=>dialog.close()
 }
 
@@ -258,7 +258,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
    clearTimeout(hilfe);knopf.hidden=true
    if(!aktiv)hilfe=setTimeout(()=>{knopf.hidden=false},12000)
   },
-  haupt,alt,filme:()=>import('../v21/filme.js?v=4ce4c10e119b'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=7a76a4f4ab05':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=4ce4c10e119b'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=cdb1a3d7ca1c':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
@@ -284,7 +284,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=1670d9017b35',import.meta.url)
+ script.src=new URL('./welt.js?v=226dae0d66bc',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
