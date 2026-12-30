@@ -1282,14 +1282,15 @@ function schiebetueren(sz,feld,n,klang){
   return {bewegen,entfernen(){sz.remove(mesh);mesh.dispose();material.dispose();}};
 }
 import {kulisse as stadtleben} from "./lichtfest.mjs?v=3dc642ed8413";
-export function grafik(canvas,klang) {
+export function grafik(canvas,klang, eingebettet=false) {
+  let innerWidth,innerHeight;
   let tueren;
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),
     sz = new T.Scene(),
     cam = new T.PerspectiveCamera(40, 1, 0.22, 70);
   const sonne = new T.DirectionalLight(0xffedcf, 0.56);
   sonne.position.set(-16, 32, 13);
-  r.shadowMap.enabled = !mobil;
+  r.shadowMap.enabled = !mobil&&!eingebettet;
   r.shadowMap.type = T.PCFSoftShadowMap;
   sonne.castShadow = !mobil;
   sonne.shadow.mapSize.set(1024,1024);
@@ -1310,12 +1311,14 @@ export function grafik(canvas,klang) {
     letzte = 0,
     langsam = 0;
   function format() {
+    innerWidth=Math.max(1,eingebettet?canvas.clientWidth:window.innerWidth);
+    innerHeight=Math.max(1,eingebettet?canvas.clientHeight:window.innerHeight);
     cam.aspect = innerWidth / innerHeight;
     cam.updateProjectionMatrix();
     r.setPixelRatio(Math.min(zoom, devicePixelRatio, Math.sqrt(2800000 / (innerWidth * innerHeight))));
     r.setSize(innerWidth, innerHeight, false);
   }
-  addEventListener("resize", format);
+  if(!eingebettet)addEventListener("resize",format);
   format();
   const ausschnitt = new T.Frustum(),
     matrix = new T.Matrix4();
@@ -1376,7 +1379,7 @@ export function grafik(canvas,klang) {
       for(let i=1;i<=anzahl && hilfe.count<36;i++){
         const a=x+dx*i/anzahl,b=z+dz*i/anzahl;
         if(Math.hypot(p.x-a,p.z-b)<.65)continue;
-        const h=lauf(a,b)?geschosshoehe*(treppenstand({x:a,z:b})-p.og)+.19:.07;
+        const h=!eingebettet&&lauf(a,b)?geschosshoehe*(treppenstand({x:a,z:b})-p.og)+.19:.07;
         hilfe.setMatrixAt(hilfe.count++,tmp.matrix.makeTranslation(a,h,b));
       }
       x=q.x;z=q.z;
@@ -1422,6 +1425,7 @@ export function grafik(canvas,klang) {
   let umgebung, sperren, hoehe = 0, meer, himmel, vorlauf=0;
   const strahl = new T.Raycaster();
   function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43,abstand3D=1,leitweg) {
+    if(eingebettet&&(innerWidth!==canvas.clientWidth||innerHeight!==canvas.clientHeight))format();
     const dt = Math.min(.1, Math.max(.001, t - letzte));
     langsam = dt > .032 ? langsam + 1 : Math.max(0, langsam - 1);
     schnell = dt < .021 ? schnell + 1 : 0;
@@ -1564,7 +1568,7 @@ export function grafik(canvas,klang) {
       // Mindestbreite im Hochformat, Mindesttiefe im Querformat.
       const faktor = [1, 1.33, .76][sicht];
       stufe += (faktor - stufe) * (ruhig.matches ? 1 : 1 - Math.exp(-dt * 10));
-      const d = Math.max(9.4, (leben ? 10.7 : 7.6) / Math.max(.4, cam.aspect)) * stufe / (2 * Math.tan(pi/9));
+      const d = Math.max(eingebettet?11.5:9.4, (leben ? (eingebettet?9.6:10.7) : 7.6) / Math.max(.4, cam.aspect)) * stufe / (2 * Math.tan(pi/9));
       const winkel = (30 - (stufe - 1) * 22) * pi / 180;
       const z = focus.z + (cam.aspect < 1 ? .038 : .018) * d;
       cam.position.set(focus.x, d * Math.cos(winkel), z + d * Math.sin(winkel));
@@ -1749,6 +1753,11 @@ export function grafik(canvas,klang) {
     zeichneSpur(ich,leitweg);
     r.render(sz, cam);
   }
+  zeichnen.bodenpunkt=(x,y)=>{
+    const rect=canvas.getBoundingClientRect();
+    strahl.setFromCamera({x:2*(x-rect.left)/rect.width-1,y:1-2*(y-rect.top)/rect.height},cam);
+    return strahl.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3());
+  };
   zeichnen.vorschau = () => vorschau(r,zeichnen.masken);
   zeichnen.treffer = (x,z) => {
     const rect=canvas.getBoundingClientRect();

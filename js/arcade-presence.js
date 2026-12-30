@@ -68,6 +68,8 @@
   const ort = location.pathname.replace(/(index)?\.html$/, "").replace(/\/$/, "");
   const duell = ort === "/spiele-duell";
   const hub = ort === "/spiele" || duell;
+  const stadt = ort==="/spiele" ? crypto.randomUUID().replaceAll("-","") : undefined;
+  let amPlatz=false;
   if (hub) Object.defineProperty(SPIELE,"offen",{value:{n:"Öffentlicher Raum",p:"/spiele-duell",max:2}});
   function oeffneRaum(daten) {
     if (duell && typeof A.betreten === "function") return A.betreten(daten);
@@ -86,10 +88,12 @@
       const r = await fetch("/api/arcade-online", {
         method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: ab.signal,
         keepalive: mehr?.lobby === "aus" || action === "post" && mehr?.art === "ja",
-        body: JSON.stringify({ action, token: s?.token, ...mehr }),
+        body: JSON.stringify({ action, token: s?.token, stadt:action==="join"?stadt:undefined, ...mehr }),
       });
       if (!r.ok) throw Object.assign(new Error("offline"), { status: r.status });
-      return await r.json();
+      const daten=await r.json();
+      if(action==="join"&&stadt)amPlatz=true;
+      return daten;
     } finally { clearTimeout(uhr); }
   }
 
@@ -115,7 +119,7 @@
     },
     get ruhe(){return !!lies("arcadeRuhe")},
     set ruhe(wert){leg("arcadeRuhe",wert)},
-    SPIELE, leute: null, gestoert: false, hier,
+    SPIELE, stadt, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
     get spielbild() { return sichtbar()?.bild ?? 0; },
     get spielname() { return sichtbar()?.name || ""; },
@@ -185,6 +189,7 @@
       if(s?.kennung && s.kennung!=="gast" && s.kennung===profil()){
         leg("arcadeFreundProfil:"+s.kennung,{token:s.token,bis:Date.now()+30*86400000});
       }
+      amPlatz=false;
       leg(SICHTBAR, null);
       leg("arcadePushBis", null);
       A.freunde=[];
@@ -250,7 +255,7 @@
     const jetzt = Date.now();
     try {
       // Lebenszeichen alle zwei Minuten und beim Wechsel in ein anderes Spiel.
-      if (s && (Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier || gemeldet !== lobby)) {
+      if (s && ((stadt&&!amPlatz) || Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier || gemeldet !== lobby)) {
         const status = lobby;
         await ruf("join", { name: s.name, bild: s.bild, spiel: wunsch || hier, lobby:status, auto:!duell && status==="frei" });
         gemeldet = status;
