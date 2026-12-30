@@ -1077,3 +1077,4 @@
 2026-12-30T18:09:59.488Z	luxe-adventure-uplift.wav	45.8	haustier	cjreel-CJMY112775201AZ	stimme:nein	anteil		ab:B
 2026-12-30T18:14:03.090Z	luxe-epic-warm.wav	37.9	haustier	cjreel-CJGD184014001AZ	stimme:nein	anteil		ab:A
 2026-12-30T18:18:09.230Z	mixkit-violin-uplift-675.mp3	36.5	haustier	cjreel-CJGD117239401AZ	stimme:nein	anteil		ab:A
+2026-12-30T18:21:04.501Z	luxe-epic-trailer.wav	17.5	mode	cjreel-CJLY197727601AZ	stimme:nein	anteil		ab:A
