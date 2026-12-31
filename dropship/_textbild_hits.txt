@@ -24025,3 +24025,9 @@ gid://shopify/Product/15509365948801	11->0	Mini-Heizlüfter mit Timer und Flamme
 gid://shopify/Product/15509367947649	25->1	Abschliessbare Uhrenbox mit 12 Uhrenkissen
 gid://shopify/Product/15509795438977	70->0	Abtropfgitter für die Spüle zum Zusammenfalten
 gid://shopify/Product/15509903868289	37->2	Spiegeleipfanne mit vier runden Vertiefungen
+gid://shopify/Product/15509906522497	40->3	Küchenarmatur mit ausziehbarer Brause und zwei Strahlarten
+gid://shopify/Product/15509967208833	76->1	Schreibtischorganizer aus Metall mit Schublade
+gid://shopify/Product/15510117548417	54->0	Eyeliner-Set mit 16 flüssigen Farben
+gid://shopify/Product/15510763438465	20->0	Make-up-Pinselset mit Rolletui, 24 Werkzeuge
+gid://shopify/Product/15510785458561	75->0	Make-up-Pinselset mit zwölf Nylonpinseln
+gid://shopify/Product/15510812197249	25->1	Rollkoffer mit Frontöffnung und USB-Anschluss
