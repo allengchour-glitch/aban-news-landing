@@ -5777,6 +5777,25 @@
    "termin_utc": "2027-01-07T12:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270107T1905": {
+   "basis_utc": "2027-01-07T19:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "v-ausschnitt-ruschenarmel-kleid-mit-blumenprin-230784",
+   "handles": [
+    "pid:16799572427143",
+    "v-ausschnitt-ruschenarmel-kleid-mit-blumenprin",
+    "v-ausschnitt-ruschenarmel-kleid-mit-blumenprin-230784"
+   ],
+   "letzter_versuch": "2026-12-31T20:13:58Z",
+   "mc_ids": [
+    496783435
+   ],
+   "reserviert_um": "2026-12-31T20:13:58Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-07T19:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -6849,6 +6868,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-31T18:45:09Z",
+ "stand": "2026-12-31T20:14:21Z",
  "version": 1
 }
