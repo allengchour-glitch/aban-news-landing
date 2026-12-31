@@ -1,10 +1,10 @@
-import {landschaft} from './landschaft.mjs?v=43f1b3eaea47';
-import {panorama} from "./panorama.mjs?v=31d6eb9aac25";
+import {landschaft} from './landschaft.mjs?v=d45671fba2e8';
+import {panorama} from "./panorama.mjs?v=bfe91881bba0";
 import {inselwelt} from "./tropen.mjs?v=1";
 import {golfer,golfbaelle} from './golfer.mjs?v=1';
 import {siedlung} from './siedlung.mjs?v=6';
-import {hoehe,schlag,tick} from './physik.mjs?v=ec0e1fc940ab';
-import {farben} from './bild.mjs?v=d6e7814e6850';
+import {hoehe,schlag,tick} from './physik.mjs?v=6b12e1a3126b';
+import {farben} from './bild.mjs?v=8e7285596d22';
 const pi=Math.PI;
 export function platz(feld){
  const T=window.THREE;
@@ -48,7 +48,7 @@ export function platz(feld){
  const kiesel=new T.IcosahedronGeometry(1,0),pfosten=new T.CylinderGeometry(1,1,1,8);
  const kulisse={...werkzeug,zyl:(p,c,x,y,z,r,h)=>mesh(p,pfosten,c,x,y,z,r,h,r),oval:(p,c,...a)=>mesh(p,kiesel,c,...a)};
  const leben=siedlung(werkzeug),insel=inselwelt(kulisse,welt),reise=panorama(kulisse,welt);
- const ansichten=['stadt','person','ego'];
+ const ansichten=['stadt','person','ego','karte'];
  let sicht='stadt';
  const marke=mesh(welt,new T.RingGeometry(.29,.326,48),schirm,0,.023,0);
  marke.rotation.x=-pi/2;
@@ -102,7 +102,7 @@ export function platz(feld){
     const v=j/n,l=l0+(l1-l0)*v,r=r0+(r1-r0)*v,z=z0+(z1-z0)*v;
     for(let h=0;h<=reihe;h++){
      const x=l+(r-l)*h/reihe,k=pos.length/3;
-     pos.push(x,hoehe(b,x,z),z);uv.push(.5+x/8,.5-z/16);
+     pos.push(x,hoehe(b,x,z),z);uv.push(.5+x/8,.5-z/(b.xxl?40:16));
      if(h&&j)index.push(k-reihe-2,k-1,k,k,k-reihe-1,k-reihe-2);
     }
    }
@@ -198,6 +198,11 @@ export function platz(feld){
  function bauen(bahn){
   if(b===bahn){groesse();return}
   b=bahn;folgen=true;schattenAb=0;
+  // Das Schattenfeld muss auch Abschlag und Grün der langen Bahnen erreichen.
+  const radius=b.xxl?21:9;
+  licht.position.set(5,9,-2).multiplyScalar(b.xxl?2:1);
+  Object.assign(licht.shadow.camera,{left:-radius,right:radius,bottom:-radius,top:radius,far:b.xxl?46:26});
+  licht.shadow.camera.updateProjectionMatrix();
   fahnenzahl.fillStyle='#ca173a';fahnenzahl.fillRect(0,0,128,80);
   fahnenzahl.fillStyle='#ffe5a5';fahnenzahl.fillRect(0,0,128,5);fahnenzahl.fillRect(0,75,128,5);
   fahnenzahl.fillRect(0,0,7,80);
@@ -331,8 +336,11 @@ export function platz(feld){
    }
   }
   schnitt.value=0;
-  if(modus==='stadt'){
-   const abstand=Math.max(b.titel?20.5:b.tropen?19.3:18.5,9.42/breite),mitte=b.titel?.92:b.tropen?.44:1.15;
+  if(modus==='karte'&&b.xxl){
+   cam.position.set(0,Math.max(54,10/breite),4.5);
+   cam.lookAt(0,0,2.4);
+  }else if(modus==='stadt'||modus==='karte'){
+   const abstand=Math.max(b.titel?20.5:b.tropen?19.3:18.5,9.42/breite),mitte=b.xxl?Math.max(-11,Math.min(11,cz-2.1)):b.titel?.92:b.tropen?.44:1.15;
    cam.position.set(0,abstand*.785,abstand*.621+mitte);
    cam.lookAt(0,0,mitte);
   }else if(ego){

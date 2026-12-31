@@ -30,7 +30,7 @@ export function landschaft(T,schnitt){
  }
  const muster=g.createPattern(korn,'repeat');
  function bauen(b,brett,eigen,aufbau){
-  const [thema,daten]=b.welt===5?bergplan(b):kurse.get(b.name);
+  const [thema,daten]=b.welt>=5?bergplan(b):kurse.get(b.name);
   const palette=farben[thema].map(f=>new T.Color('#'+f));
   const plan=new DataView(Uint8Array.from(atob(daten),c=>c.charCodeAt(0)).buffer);
   // Beide Türme liegen am Pufferende und blenden zusammen mit dem Querbalken aus.
@@ -77,15 +77,15 @@ export function landschaft(T,schnitt){
  }
  function malen(b,thema){
   seed=19+thema*179+b.nr*71;
-  g.setTransform(64,0,0,64,256,512);
+  g.setTransform(64,0,0,b.xxl?25.6:64,256,512);
   const hell=g.createRadialGradient(-1,-2,1,0,0,9);
   hell.addColorStop(0,rasen[thema][1]);hell.addColorStop(1,rasen[thema][0]);
-  g.fillStyle=hell;g.fillRect(-4,-8,8,16);
+  g.fillStyle=hell;g.fillRect(-4,-20,8,40);
   g.save();
   g.rotate([.52,-.52,0,.82][b.nr%4]);
-  for(let i=-10;i<10;i+=2){
-   g.fillStyle='#e1ffb817';g.fillRect(i,-12,1,24);
-   g.fillStyle='#0228360d';g.fillRect(-12,i,24,1);
+  for(let i=-22;i<22;i+=2){
+   g.fillStyle='#e1ffb817';g.fillRect(i,-22,1,44);
+   g.fillStyle='#0228360d';g.fillRect(-22,i,44,1);
   }
   g.restore();
   const linie=(f,w)=>{g.strokeStyle=f;g.lineWidth=w;g.stroke()};
@@ -127,6 +127,12 @@ export function landschaft(T,schnitt){
    }
    g.restore();
   }
+  if(b.xxl){
+   g.fillStyle='#ffffff77';
+   for(const z of [-6,6])for(const d of [-1,1]){
+    g.beginPath();g.moveTo(0,z-.32);g.lineTo(d*.7,z+.13);g.lineTo(d*.7,z+.32);g.lineTo(0,z-.13);g.fill();
+   }
+  }
   const [x,z]=b.ziel;
   g.beginPath();g.arc(x,z,.665,0,tau);g.fillStyle='#08263422';g.fill();linie('#fff9cd99',.021);
   g.resetTransform();g.fillStyle=muster;g.fillRect(0,0,512,1024);
@@ -158,5 +164,5 @@ function bergplan(b){
   if(art==='pilz')teil(formen.Puffer,x,z,0,w,1,w);
   if(art==='rampe')teil(formen.Rampe,x,z,0,w,1,d);
  }
- return [3,btoa(String.fromCharCode(...teile))];
+ return [b.xxl?[4,3,5][b.welt-6]:3,btoa(String.fromCharCode(...teile))];
 }

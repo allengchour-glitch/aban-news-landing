@@ -21,7 +21,9 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
  welt.add(staub);staub.visible=false;
  let modus;
  function bauen(brett,b,licht){
-  modus=b.welt;
+  modus=b.thema??b.welt;
+  grund.scale.y=b.xxl?1.8:1;
+  const versatz=b.xxl?11:0;
   grund.visible=staub.visible=modus!=null;
   if(!grund.visible)return;
   const n=b.nr,[himmel,basis,glanz,sonne,gras,rand]=farbenReise[modus];
@@ -95,14 +97,14 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
    }
   }
   for(const d of [-1,1]){
-   for(let j=0;j<5;j++){
-    const x=d*(4.01+los()*1.14),z=-6.4+j*2.84+los()*.72,h=.89+los()*1.51;
+   for(let j=0;j<(b.xxl?11:5);j++){
+    const x=d*(4.01+los()*1.14),z=b.xxl?-16+j*3.15+los()*.72:-6.4+j*2.84+los()*.72,h=.89+los()*1.51;
     if(modus===0||modus===5){
-     if(j<4)tanne(x,z,h);
+     if(b.xxl||j<4)tanne(x,z,h);
      O(weiss,x,-.24,z,.86,.32,.83);
     }else if(modus===1){
      O('#6a9e48',x,-.27,z,1,.32,1);
-     if((n+j)%3===0&&j<4)kirschbaum(x,z,h);
+     if((n+j)%3===0&&(b.xxl||j<4))kirschbaum(x,z,h);
      else{
       Z(stein,x,.33,z,.14,.82);B(gold,x,.93,z,.38,.39,.38);
       B(nacht,x,1.18,z,.68,.12,.68);B(stein,x,1.29,z,.39,.12,.39);
@@ -124,11 +126,11 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
      }
     }
    }
-   const x=d*(2.45+.39*Math.sin(n)),z=-8.48;
+   const x=d*(2.45+.39*Math.sin(n)),z=-8.48-versatz;
    if(modus===0||modus===5){
     for(let k=0;k<5;k++){
      const a=d*(.8+k*1.5),h=1.6+los()*3.45;
-     O('#7f99b5',a,.1,-13,1.84,h,1.87);O(weiss,a,h*.85,-13,1.14,h*.34,1.26);
+     O('#7f99b5',a,.1,-13-versatz,1.84,h,1.87);O(weiss,a,h*.85,-13-versatz,1.14,h*.34,1.26);
     }
     if(d===1||tag===0){
      B(holz,x,.47,z,2.4,1.54,1.71);
@@ -144,7 +146,7 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
     Z(rot,d*1.07,1.2,z,.13,2.95);
     Z(nacht,d*1.07,.11,z,.19,.84);
    }else if(modus===2){
-    for(let j=0;j<6;j++)turm(d*(.64+j*1.21),-9-los()*2,1+los()*3.84);
+    for(let j=0;j<6;j++)turm(d*(.64+j*1.21),-9-versatz-los()*2,1+los()*3.84);
    }else if(modus===3)vulkan(x,z,1.8+los()*1.66);
    else if(d<0)planet(x,z,1.41+.23*tag);
    else{
@@ -154,8 +156,8 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
    }
   }
   if(modus===1){
-   B(rot,0,1.94,-8.48,3.25,.17,.26);B(rot,0,2.58,-8.48,3.94,.24,.39);B(nacht,0,2.76,-8.48,4.17,.16,.54);
-   B(gold,0,2.27,-8.24,.34,.61,.08);
+   B(rot,0,1.94,-8.48-versatz,3.25,.17,.26);B(rot,0,2.58,-8.48-versatz,3.94,.24,.39);B(nacht,0,2.76,-8.48-versatz,4.17,.16,.54);
+   B(gold,0,2.27,-8.24-versatz,.34,.61,.08);
   }
   return gras;
  }
