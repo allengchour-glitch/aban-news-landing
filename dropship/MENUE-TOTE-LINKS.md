@@ -283,7 +283,6 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/nagelverlaengerung-gel` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/nagellampen-fraeser` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/nagelpflege-werkzeuge` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
-- `/en/collections/parfum-duefte` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/koerperpflege-bad` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/fusspflege` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/mundpflege` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
