@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-30T21:46Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-31T00:18Z
 
-Aktive gescannt: 13 · ohne Kategorie: 13 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 14 · ohne Kategorie: 14 · heute gesetzt: 3 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,6 +12,7 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kauspielball-fur-hunde-mit-pluscheinsatzen-652300 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- fleecejacke-mit-kragen-und-reissverschluss-612200 · Damenmode → Apparel & Accessories > Clothing
+- kurzer-damen-kunstpelzmantel-mit-schnallen-626700 · Damenmode → Apparel & Accessories > Clothing
+- daunenjacke-mit-grossem-kunstpelzkragen-und-ka-626000 · Damenmode → Apparel & Accessories > Clothing
+- kurze-steppjacke-mit-stehkragen-609700 · Damenmode → Apparel & Accessories > Clothing
 

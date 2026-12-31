@@ -430,3 +430,5 @@ gid://shopify/Product/16825954763143	2026-12-28	Kinder & Baby
 gid://shopify/Product/16827405042055	2026-12-28	Sport, Fitness & Outdoor
 gid://shopify/Product/15448826577281	2026-12-30	Parfum & Düfte
 gid://shopify/Product/16826259865991	2026-12-30	Haustierwelt
+gid://shopify/Product/16863767986567	2026-12-31	Damen-Mode
+gid://shopify/Product/16610379137415	2026-12-31	Handy-Zubehör
