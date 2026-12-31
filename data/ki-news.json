@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30T11:49:10Z",
+ "stand": "2026-12-31T12:14:04Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,20 +18,60 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Brainstorming beim CCC: Wie können wir die KI-Zukunft mitgestalten?",
-   "u": "https://www.heise.de/news/Brainstorming-beim-CCC-Wie-koennen-wir-die-KI-Zukunft-mitgestalten-11573377.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "Bahn-Chefin Evelyn Palla will Durchsage-Chaos mit KI eindämmen",
+   "u": "https://www.heise.de/news/Bahn-Chefin-Evelyn-Palla-will-Durchsage-Chaos-mit-KI-eindaemmen-11574005.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-30T11:34:00Z",
-   "s": "Wie können wir die Zukunft mit KI aktiv mitgestalten? Ein CCC-Workshop sammelt Ideen von Public AI bis zu Öffentlichkeitskampagnen.",
+   "d": "2026-12-31T11:50:00Z",
+   "s": "Auf Bahnreisende prasseln bei Gleiswechseln und Störungen oft zahlreiche Ansagen ein. Die Bahn-Chefin will das nun mit Hilfe von Künstlicher Intelligenz ändern.",
    "sprache": "de"
   },
   {
-   "t": "OpenAI: Wie eigenständig haben KI-Agenten ihre Hochzeit wirklich geplant?",
-   "u": "https://www.golem.de/news/openai-wie-eigenstaendig-habe-ki-agenten-ihre-hochzeit-wirklich-geplant-2612-216830.html",
+   "t": "57 Sekunden: KI hat 15 Jahre alten Weltrekord in Super Mario Bros. geknackt",
+   "u": "https://www.golem.de/news/57-sekunden-ki-hat-15-jahre-alten-weltrekord-in-super-mario-bros-geknackt-2612-216856.html",
    "q": "Golem",
-   "d": "2026-12-30T10:41:02Z",
-   "s": "OpenAI hat einen Bericht zu seinen KI-Agenten mit Hochzeitsplänen veröffentlicht. Ein Journalist sieht Menschen als Treiber der Fehlfunktionen. (OpenAI, KI)",
+   "d": "2026-12-31T11:47:02Z",
+   "s": "Der TAS-Speedrun in Super Mario Bros. von 4:54:032 Minuten wurde nicht nur unterboten, sondern fiel auf 57 Sekunden. (Claude, KI)",
    "sprache": "de"
+  },
+  {
+   "t": "Künstliche Intelligenz: Für Metas KI-Chef sind Menschen \"behindert\" und \"dumm\"",
+   "u": "https://www.golem.de/news/kuenstliche-intelligenz-fuer-metas-ki-chef-sind-menschen-behindert-und-dumm-2612-216854.html",
+   "q": "Golem",
+   "d": "2026-12-31T11:14:01Z",
+   "s": "Alexandr Wang erregte wegen düsterer Prognosen zu KI Aufmerksamkeit. Nun entschuldigt sich Metas KI-Chef ein bisschen. (KI, Mark Zuckerberg)",
+   "sprache": "de"
+  },
+  {
+   "t": "Tag 4 des 40C3: KI-Überwachung, KI-Rechenzentren und Sicherheitsalbträume",
+   "u": "https://www.heise.de/news/Tag-4-des-40C3-KI-Ueberwachung-KI-Rechenzentren-und-Sicherheitsalbtraeume-11573575.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-31T10:07:00Z",
+   "s": "Am letzten Congress-Tag ging es um KI-Kamera-Überwachung in Hamburg, Schweizer Proteste gegen KI-Rechenzentren, Sicherheitsalbträume und Zahlen zum Congress.",
+   "sprache": "de"
+  },
+  {
+   "t": "Ziele für 2027 planen: Wie ein KI-Interview aus Vorsätzen einen Tagesplan macht",
+   "u": "https://t3n.de/news/ziele-fuer-2027-planen-wie-ein-ki-interview-aus-vorsaetzen-einen-tagesplan-macht-1779358/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-31T09:00:11Z",
+   "s": "Gute Vorsätze verlieren oft schon nach wenigen Wochen an Schwung. Renate von renate.gpt setzt auf einen Prompt, der deine Ziele für 2027 per KI-Interview schärft und in kleine Tagesaufgaben übersetzt.…",
+   "sprache": "de"
+  },
+  {
+   "t": "KI glänzt bei Mathe- und Physiklösungen: Warum der wahre Prüfstein eigentlich die Biologie ist",
+   "u": "https://t3n.de/news/ki-glaenzt-bei-mathe-und-physikloesungen-warum-der-wahre-pruefstein-eigentlich-die-biologie-ist-1779707/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-31T07:30:10Z",
+   "s": "Google Deepmind hat mit Alphagenome ein KI-Werkzeug für Medizin und Genforschung entwickelt. Die Software zeigt die Möglichkeiten, aber auch die Grenzen von KI weiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "How to get the AI pop-ups in your Google Docs to go away",
+   "u": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-30T15:27:00Z",
+   "s": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+   "sprache": "en"
   },
   {
    "t": "Job titles of the future: Neural implant trainer",
@@ -42,30 +82,6 @@
    "sprache": "en"
   },
   {
-   "t": "Menschen sind „Vollidioten“: Was bei Meta hinter den Kulissen über KI gesagt wird",
-   "u": "https://t3n.de/news/menschen-vollidioten-meta-ki-sagt-1780203/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-30T09:45:29Z",
-   "s": "Offiziell betont Meta, Menschen mit KI nicht entmachten, sondern empowern. Doch hinter verschlossenen Türen sagt Metas KI-Chef Alexandr Wang etwas anderes. Er bezeichnet Menschen als „Vollidioten“. Wa…",
-   "sprache": "de"
-  },
-  {
-   "t": "Film-KI-Engineer Matthias Weiner: \"Nichts ist schlimmer, als gar nicht erst anzufangen\"",
-   "u": "https://www.golem.de/news/film-ki-engineer-matthias-weiner-nichts-ist-schlimmer-als-gar-nicht-erst-anzufangen-2612-216800.html",
-   "q": "Golem",
-   "d": "2026-12-30T09:30:01Z",
-   "s": "Die Filmbranche hat den KI-Schock früher erlebt als viele andere Branchen. Was können Unternehmen daraus lernen? (Chefs von Devs, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "Angriff auf Google: Code zweier KI-Modelle entwendet",
-   "u": "https://www.heise.de/news/Angriff-auf-Google-Code-zweier-KI-Modelle-entwendet-11573337.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-30T07:19:00Z",
-   "s": "Über Weihnachten erbeutete ein Angreifer Code zweier KI-Modelle der jüngsten Gemini-Generation. Ob auch Modellgewichte gestohlen wurden, lässt Google offen.",
-   "sprache": "de"
-  },
-  {
    "t": "Betriebsräte: Wie Angestellte KI-Bullshit am Arbeitsplatz stoppen können",
    "u": "https://netzpolitik.org/2026/betriebsraete-wie-angestellte-ki-bullshit-am-arbeitsplatz-stoppen-koennen/",
    "q": "netzpolitik.org",
@@ -74,27 +90,11 @@
    "sprache": "de"
   },
   {
-   "t": "Alternative zu Microsoft? Das können die neuen Office-Funktionen von Claude wirklich",
-   "u": "https://t3n.de/news/claude-office-1773849/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-30T06:00:00Z",
-   "s": "Claude übernimmt zunehmend auch klassische Office-Funktionen. Warum sich Anthropics Ansatz grundsätzlich von Microsofts Copilot unterscheidet – und warum das KIweiterlesen auf t3n.de",
-   "sprache": "de"
-  },
-  {
    "t": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
    "u": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
    "q": "TechCrunch AI",
    "d": "2026-12-30T00:02:26Z",
    "s": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
-   "sprache": "en"
-  },
-  {
-   "t": "We dug, we pestered, we published: our favorite scoops of 2026",
-   "u": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-29T23:23:56Z",
-   "s": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
    "sprache": "en"
   }
  ]
