@@ -22,6 +22,7 @@ import shutil
 import sys
 import tempfile
 import zipfile
+from copy import deepcopy
 from io import BytesIO
 from xml.etree import ElementTree as ET
 from collections import Counter
@@ -191,8 +192,6 @@ def plan_bauen(tools: Path, slug: str) -> tuple[str, str]:
 
 def budget_tabelle(datei: Path) -> None:
     """Nur die temporäre XLSX-Lieferkopie im Kompass an den Budget-Plan anpassen."""
-    pfad = "xl/worksheets/sheet1.xml"
-    ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
     # B47 zieht schon alle Ausgaben inklusive Sparplan ab. Auch Zeilen
     # ohne Kategorie bleiben damit in den Ausgaben berücksichtigt.
     sparplan = 'SUMIF(D13:D42,"Sparen",F13:F42)'
@@ -201,21 +200,89 @@ def budget_tabelle(datei: Path) -> None:
         "A51": ("is/t", "Sparen (inkl. Überschuss)", "Maximaler Sparbetrag"),
         "A55": ("is/t", "Monate bis zum Ziel", "Monate bei voller Sparrate"),
     }
+    tabellenkopie(datei, {"xl/worksheets/sheet1.xml": felder})
+
+
+def hochzeit_tabelle(datei: Path) -> None:
+    """Anzahlung und Rate wie in der Offline-App auf ganze Rappen festlegen."""
+    # Der Zahlungsplan umfasst den laufenden und 35 weitere Monate.
+    budget = {"A2": ("is/t", "Gelbe Felder ausfüllen, alles andere rechnet sich selbst.",
+                     "Gelbe Felder ausfüllen. Ab 36 Monaten bis zur Hochzeit bitte die Offline-App für den Sparplan nutzen.")}
+    for adresse, formel in (("O11", "MAX('Zahlungsplan'!G5:G40)"), ("O12", "MIN('Zahlungsplan'!F5:F40)")):
+        budget[adresse] = ("f", formel, f'IF(O10>35,"Siehe App",{formel})')
+    plan = {"A2": ("is/t", "Rot = mit eurer Sparrate fehlt bis zu diesem Monat Geld. "
+                   "Anzahlungen am 1. des Monats, Rest im Hochzeitsmonat.",
+                   "Rot zeigt eine Lücke. Anzahlungen am Monatsersten, Rest im Hochzeitsmonat. "
+                   "Ab 36 Monaten bitte die Offline-App nutzen.")}
+    for i in range(12, 52):
+        anteil = f"MIN(1,MAX(0,N(E{i})))"
+        budget[f"H{i}"] = ("f", f"D{i}*{anteil}",
+                            f"ROUND(ROUND(D{i}*100,0)*ROUND({anteil}*10000,0)/10000,0)/100")
+        for spalte, alt in (("J", f"D{i}-MIN(D{i},N(I{i}))"),
+                             ("K", f"J{i}-L{i}"),
+                             ("L", f"MAX(0,H{i}-MIN(D{i},N(I{i})))")):
+            budget[f"{spalte}{i}"] = ("f", alt, f"ROUND({alt},2)")
+    for i in range(5, 41):
+        m = i - 5
+        aktiv = f"A{i}<=DATE(YEAR('Budget'!$B$6),MONTH('Budget'!$B$6),1)"
+        plan[f"F{i}"] = ("f", f'IF({aktiv},E{i}-C{i},"")', f'IF({aktiv},ROUND(E{i}-C{i},2),"")')
+        if m:
+            fehlt = f"C{i}-'Budget'!$B$7"
+            plan[f"G{i}"] = ("f", f'IF({aktiv},IF({m}>0,MAX(0,({fehlt})/{m}),0),"")',
+                              f'IF({aktiv},ROUNDUP(MAX(0,ROUND(({fehlt})*100,0))/{m},0)/100,"")')
+    tabellenkopie(datei, {"xl/worksheets/sheet1.xml": budget, "xl/worksheets/sheet2.xml": plan},
+                   hochzeit=True)
+
+
+def hochzeit_formate(blatt, stile):
+    """Rappen und Prozentbruchteile anzeigen. Gäste bleiben ganze Personen."""
+    geld = stile.find(".//{*}numFmt[@numFmtId='164']")
+    formate = stile.find("{*}cellXfs")
+    ganz, dezimal = "#,##0;[Red]-#,##0", "#,##0.00;[Red]-#,##0.00"
+    if geld is None or geld.get("formatCode") not in (ganz, dezimal) or formate is None:
+        raise ValueError("Zahlenformat im Hochzeitsbudget prüfen")
+    geld.set("formatCode", dezimal)
+    for adresse in ("B4", "O8"):
+        zellen = blatt.findall(f".//{{*}}c[@r='{adresse}']")
+        if len(zellen) != 1 or not zellen[0].get("s", "").isdecimal() or int(zellen[0].get("s")) >= len(formate):
+            raise ValueError(f"Gästefeld {adresse} im Hochzeitsbudget prüfen")
+        zelle = zellen[0]
+        stil = deepcopy(formate[int(zelle.get("s"))])
+        if stil.get("numFmtId") == "3":
+            continue
+        if stil.get("numFmtId") != "164":
+            raise ValueError("Gästeformat im Hochzeitsbudget prüfen")
+        stil.set("numFmtId", "3")
+        zelle.set("s", str(len(formate)))
+        formate.append(stil)
+    formate.set("count", str(len(formate)))
+    for stil in formate.findall("{*}xf[@numFmtId='9']"):
+        stil.set("numFmtId", "10")
+
+
+def tabellenkopie(datei: Path, felder: dict, *, hochzeit=False) -> None:
+    """Nur bekannte Felder in der temporären XLSX-Lieferkopie ändern."""
+    ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
     neu = BytesIO()
     with zipfile.ZipFile(datei) as quelle, zipfile.ZipFile(neu, "w") as ziel:
-        if quelle.namelist().count(pfad) != 1:
-            raise ValueError("Budget-Tabelle fehlt oder ist doppelt")
+        pfade = set(felder)
+        if hochzeit:
+            pfade.add("xl/styles.xml")
+        if any(quelle.namelist().count(pfad) != 1 for pfad in pfade):
+            raise ValueError("Tabellenblatt oder Format fehlt oder ist doppelt")
+        xml = {pfad: ET.fromstring(quelle.read(pfad)) for pfad in pfade}
+        for pfad, zellen in felder.items():
+            for adresse, (element, alt, aktuell) in zellen.items():
+                treffer = xml[pfad].findall(f".//c[@r='{adresse}']/{element}", {"": ns})
+                if len(treffer) != 1 or treffer[0].text not in (alt, aktuell):
+                    raise ValueError(f"Tabellenvorlage prüfen, unerwartetes Feld {adresse}")
+                treffer[0].text = aktuell
+        if hochzeit:
+            hochzeit_formate(xml["xl/worksheets/sheet1.xml"], xml["xl/styles.xml"])
+        ET.register_namespace("", ns)
         for eintrag in quelle.infolist():
-            daten = quelle.read(eintrag)
-            if eintrag.filename == pfad:
-                blatt = ET.fromstring(daten)
-                for adresse, (element, alt, aktuell) in felder.items():
-                    treffer = blatt.findall(f".//c[@r='{adresse}']/{element}", {"": ns})
-                    if len(treffer) != 1 or treffer[0].text not in (alt, aktuell):
-                        raise ValueError(f"Budget-Tabelle prüfen, unerwartetes Feld {adresse}")
-                    treffer[0].text = aktuell
-                ET.register_namespace("", ns)
-                daten = ET.tostring(blatt, encoding="utf-8")
+            daten = (ET.tostring(xml[eintrag.filename], encoding="utf-8")
+                     if eintrag.filename in xml else quelle.read(eintrag))
             ziel.writestr(eintrag, daten)
     datei.write_bytes(neu.getvalue())
 
@@ -398,6 +465,11 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool,
                         raise ValueError(f"{produkt} fehlt in der Produktquelle")
                     html, _ = plan_bauen(REPO / "tools", produkt)
                     app.write_text(html, encoding="utf-8")
+                    if produkt == "hochzeits-budget":
+                        tabelle = ordner / "Hochzeits-Budget.xlsx"
+                        if not zipfile.is_zipfile(tabelle):
+                            raise ValueError("Hochzeitsbudget ohne Excel-Vorlage")
+                        hochzeit_tabelle(tabelle)
                 if slug == "finanz-kompass":
                     budget_tabelle(pack / "1 Budget" / "Budget-Plan-Schweiz.xlsx")
         if not (pack / "LIESMICH.txt").exists():

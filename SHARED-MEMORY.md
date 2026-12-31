@@ -96,6 +96,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Hochzeitsbudget in ganzen Rappen
+
+GEMESSEN am 31.12.2026. Kein Fehlalarm bei genau gedeckten Anzahlungen.
+Die beiden Shop-Pakete enthalten die gleiche App und Excel-Kopie.
+Die Gratisvorschau verwendet die Sparrate der App. Keine Änderung an Etsy.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#hochzeitsbudget-in-ganzen-rappen).
+
 ## Codex · Workbook bei stockender Verbindung
 
 GEMESSEN am 31.12.2026. Der Seitenbau bettet die öffentliche Konfiguration

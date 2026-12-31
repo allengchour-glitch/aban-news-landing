@@ -1,5 +1,36 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Hochzeitsbudget in ganzen Rappen
+
+GEMESSEN am 31.12.2026 mit Testwerten. Die Offline-App warnte bei
+CHF 500 Guthaben und drei sofort fälligen Anzahlungen von CHF 230.02,
+100.18 und 169.80. Jetzt reicht das Guthaben. Bei CHF 499.99 zeigt
+die App den fehlenden Rappen an. Bei CHF 1’000.01 und 50 % Anzahlung
+stehen in App, CSV und Excel CHF 500.01 Anzahlung und CHF 500 Rest.
+Die Monatsrate wird auf den nächsten ausreichenden Rappen aufgerundet.
+
+Die Vorschau verwendet die Sparrate der App. Kalendertage bleiben
+auch westlich von UTC gleich. Der CSV-Knopf bleibt beim Verlassen
+des letzten Felds erhalten. Der Paketbau passt nur die Excel-Kopie im
+Einzelpaket und im Finanz-Kompass an. Alte Downloads bleiben unverändert.
+
+Der Excel-Zahlungsplan endet nach dem aktuellen und 35 weiteren Monaten.
+Bei einer Hochzeit in 36 Monaten zeigten CHF 3’600 offene Kosten eine
+Sparrate von null. Für diesen Zeitraum verweist Excel jetzt auf die
+Offline-App. Diese berechnet im Test CHF 100 pro Monat.
+
+GEMESSEN in Chromium bei 320, 390 und 1440 Pixeln für Zürich und
+New York. Alle 414 Prüfungen bestanden. In neun LibreOffice-Fällen
+wichen zuvor 33 von 81 Zellwerten ab, danach keiner. QUELLE für
+Paket, Einmalpreis und Rückkehrseite ist der
+[lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52913475878).
+Kein echter Kauf. Die finanzielle Wirkung ist offen.
+
+Bei einem Baufehler die genannte Zelladresse mit der Vorlage abgleichen.
+Die letzte gültige Lieferung erhalten. Nach der Korrektur mit
+`python3 -B -m unittest discover -s tools -p test_kit_build.py`
+beide Zeitzonen und den Paketbau gegenprüfen. Keine Lieferkopien einchecken.
+
 ## Workbook bei stockender Verbindung
 
 GEMESSEN am 31.12.2026 in Chromium mit einer lokalen Kopie von
@@ -20,10 +51,7 @@ QUELLE für Kaufziel, Paket, Einmalpreis und Rückkehrseite ist der
 [lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52867370998).
 Kein echter Kauf. Die finanzielle Wirkung ist offen.
 
-Offen im Hochzeitsbudget. Bei drei sofort fälligen Anzahlungen von
-230.02, 100.18 und 169.80 und einem Guthaben von 500 meldet
-`tools/hochzeit/engine.js` im lokalen Rechenbeispiel eine unendliche
-Sparrate. Als Nächstes die Fälligkeiten in ganzen Rappen prüfen.
+Der [Rundungsfehler im Hochzeitsbudget](#hochzeitsbudget-in-ganzen-rappen) ist behoben.
 
 ## Kaufwahl bei einem Katalogwechsel
 

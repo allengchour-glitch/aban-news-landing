@@ -60,8 +60,8 @@ td input{min-width:70px}
 <div><label for="gaeste">Gäste</label><input id="gaeste" type="number" min="0" step="1"></div>
 <div><label for="budget">Budget total</label><input id="budget" type="number" min="0" step="0.01"></div>
 <div><label for="datum">Hochzeitsdatum</label><input id="datum" type="date"></div>
-<div><label for="gespart">Heute schon gespart</label><input id="gespart" type="number" min="0" step="500"></div>
-<div><label for="sparen">Ihr spart pro Monat</label><input id="sparen" type="number" min="0" step="100"></div>
+<div><label for="gespart">Heute schon gespart</label><input id="gespart" type="number" min="0" step="0.01"></div>
+<div><label for="sparen">Ihr spart pro Monat</label><input id="sparen" type="number" min="0" step="0.01"></div>
 </div>
 </section>
 
@@ -72,7 +72,11 @@ td input{min-width:70px}
 <p class="hint">„pro Gast“ angekreuzt: Betrag gilt pro Person (Essen, Getränke, Torte, Gastgeschenke). Anzahlung: wie viel Prozent die Anbieter vorher verlangen und wie viele Monate vor der Hochzeit. Steht im Angebot.</p>
 </section>
 
-<section class="box" id="ergebnis"></section>
+<section class="box">
+<div id="ergebnis"></div>
+<!-- Die Knöpfe behalten beim Verlassen eines Eingabefeldes den ersten Klick. -->
+<div class="leiste noprint"><button id="csv">Als CSV (Excel)</button><button onclick="window.print()">Drucken / als PDF</button></div>
+</section>
 
 <p class="klein">Planungshilfe. Die Beispielbeträge sind Platzhalter, keine Durchschnittspreise: Trag die Preise aus euren Offerten ein. © aban news · abannews.com</p>
 </div>
@@ -84,9 +88,8 @@ td input{min-width:70px}
   "use strict";
   var E=window.HochzeitEngine,K="aban-hochzeit-v1";
   var $=function(id){return document.getElementById(id)};
-  function inMonaten(n){var d=new Date();d.setMonth(d.getMonth()+n);d.setDate(15);return d.toISOString().slice(0,10)}
   function heute(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-  var BEISPIEL={gaeste:80,budget:35000,datum:inMonaten(11),gespart:6000,sparen:1500,posten:[
+  var BEISPIEL={gaeste:80,budget:35000,datum:E.beispielDatum(11),gespart:6000,sparen:1500,posten:[
     {name:"Location / Saalmiete",betrag:3000,proGast:false,anzahlung:0.5,anzahlungMonate:12,bezahlt:0},
     {name:"Essen",betrag:120,proGast:true,anzahlung:0.3,anzahlungMonate:3,bezahlt:0},
     {name:"Getränke",betrag:45,proGast:true,anzahlung:0,anzahlungMonate:0,bezahlt:0},
@@ -113,7 +116,7 @@ td input{min-width:70px}
       return '<tr><td data-l="Posten"><input '+a+' data-k="name" value="'+esc(p.name)+'" aria-label="Posten"></td>'
         +'<td data-l="Betrag"><input '+a+' data-k="betrag" type="number" min="0" step="0.01" value="'+p.betrag+'" aria-label="Betrag"></td>'
         +'<td data-l="pro Gast"><input type="checkbox" '+a+' data-k="proGast"'+(p.proGast?" checked":"")+' aria-label="pro Gast"></td>'
-        +'<td data-l="Anzahlung %"><input '+a+' data-k="anzahlung" type="number" min="0" max="100" step="10" value="'+Math.round((+p.anzahlung||0)*100)+'" aria-label="Anzahlung in Prozent"></td>'
+        +'<td data-l="Anzahlung %"><input '+a+' data-k="anzahlung" type="number" min="0" max="100" step="0.01" value="'+E.anzahlungProzent(p)+'" aria-label="Anzahlung in Prozent"></td>'
         +'<td data-l="Monate vorher"><input '+a+' data-k="anzahlungMonate" type="number" min="0" max="36" step="1" value="'+(+p.anzahlungMonate||0)+'" aria-label="Monate vor der Hochzeit"></td>'
         +'<td data-l="schon bezahlt"><input '+a+' data-k="bezahlt" type="number" min="0" step="0.01" value="'+(+p.bezahlt||0)+'" aria-label="schon bezahlt"></td>'
         +'<td data-l="Kosten" class="kosten" data-kosten="'+i+'">'+geld(E.kosten(p,g))+'</td>'
@@ -132,19 +135,18 @@ td input{min-width:70px}
       var mb=r.monateBis;
       h+='<h2 style="margin-top:18px">4 · Sparplan</h2>';
       if(r.offen<=0)h+='<p class="urteil">Alles ist bezahlt.</p>';
-      else if(!isFinite(r.sparrateNoetig))h+='<p class="warn"><b>Es sind Zahlungen sofort fällig, die das Ersparte übersteigen.</b> Verhandelt die Anzahlungen oder verschiebt sie.</p>';
-      else h+='<p class="urteil">Damit jede Anzahlung und die Schlusszahlungen gedeckt sind, braucht ihr ab jetzt <b>'+geld(Math.ceil(r.sparrateNoetig))+' pro Monat</b>'+(mb?' ('+mb+' Monate bis zur Hochzeit)':'')+'. '
+      else if(!isFinite(r.sparrateNoetig))h+='<p class="warn"><b>Es sind Zahlungen sofort fällig, die das Ersparte übersteigen.</b> Euch fehlen '+geld(r.luecke.fehlt)+'. Verhandelt die Anzahlungen oder verschiebt sie.</p>';
+      else h+='<p class="urteil">Damit jede Anzahlung und die Schlusszahlungen gedeckt sind, braucht ihr ab jetzt <b>'+geld(r.sparrateNoetig)+' pro Monat</b>'+(mb?' ('+mb+' Monate bis zur Hochzeit)':'')+'. '
         +(r.luecke?'<span class="rot">Mit '+geld(+st.sparen)+' pro Monat fehlen am '+datum(r.luecke.datum)+' '+geld(r.luecke.fehlt)+'.</span>':'<span class="gut">Mit '+geld(+st.sparen)+' pro Monat reicht es.</span>')+'</p>';
       h+='<h2 style="margin-top:18px">5 · Zahlungsplan</h2><div class="scroll"><table class="plan"><thead><tr><th>Fällig</th><th>Posten</th><th>Art</th><th>Betrag</th><th>Summe bis dann</th></tr></thead><tbody>';
-      var kum=0;r.zahlungen.forEach(function(z){kum+=z.betrag;h+='<tr><td>'+datum(z.datum)+'</td><td>'+esc(z.name)+'</td><td>'+z.art+'</td><td>'+geld(z.betrag)+'</td><td>'+geld(kum)+'</td></tr>'});
+      r.zahlungen.forEach(function(z){h+='<tr><td>'+datum(z.datum)+'</td><td>'+esc(z.name)+'</td><td>'+z.art+'</td><td>'+geld(z.betrag)+'</td><td>'+geld(z.summe)+'</td></tr>'});
       h+='</tbody></table></div><p class="klein">Anzahlungen am 1. des Monats, Rest am Hochzeitstag. Liegt ein Anzahlungstermin schon zurück, steht er auf heute. Manche Anbieter wollen den Rest erst nach dem Fest: dann habt ihr etwas mehr Luft.</p>';
     } else h+='<p class="klein">Hochzeitsdatum eintragen, dann entstehen Zahlungsplan und Sparrate.</p>';
-    h+='<h2 style="margin-top:18px">6 · Die grössten Posten</h2><table><tbody>'+r.posten.slice(0,6).map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+geld(p.kosten)+'</td><td>'+(r.total?Math.round(p.kosten/r.total*100):0)+' %</td></tr>'}).join("")+'</tbody></table>'
-      +'<div class="leiste noprint"><button id="csv">Als CSV (Excel)</button><button onclick="window.print()">Drucken / als PDF</button></div>';
+    h+='<h2 style="margin-top:18px">6 · Die grössten Posten</h2><table><tbody>'+r.posten.slice(0,6).map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+geld(p.kosten)+'</td><td>'+(r.total?Math.round(p.kosten/r.total*100):0)+' %</td></tr>'}).join("")+'</tbody></table>';
     $("ergebnis").innerHTML=h;
     $("csv").onclick=function(){
       var z=[["Posten","Betrag","pro Gast","Kosten","Anzahlung %","Monate vorher","schon bezahlt"]];
-      st.posten.forEach(function(p){z.push([p.name,p.betrag,p.proGast?"ja":"nein",E.kosten(p,+st.gaeste||0),Math.round((+p.anzahlung||0)*100),p.anzahlungMonate,p.bezahlt||0])});
+      st.posten.forEach(function(p){z.push([p.name,p.betrag,p.proGast?"ja":"nein",E.kosten(p,+st.gaeste||0),E.anzahlungProzent(p),p.anzahlungMonate,p.bezahlt||0])});
       if(r.zahlungen){z.push([]);z.push(["Fällig","Posten","Art","Betrag"]);r.zahlungen.forEach(function(x){z.push([x.datum,x.name,x.art,x.betrag.toFixed(2)])})}
       var csv="\ufeff"+z.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n");
       var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="hochzeits-budget.csv";a.click();

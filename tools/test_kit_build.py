@@ -1,4 +1,4 @@
-"""Geschützten Paketbau nur mit erfundenen ZIPs prüfen; kein Netz oder Stripe."""
+"""Geschützten Paketbau mit lokalen Vorlagen und Testwerten prüfen. Kein Netz oder Stripe."""
 from contextlib import redirect_stdout
 import importlib.util
 import io
@@ -14,6 +14,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 import sys
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("kit_bau_test", ROOT / "automation/build_kit_zips.py")
@@ -208,14 +209,23 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                         self.unveraendert(pack, archiv, vorher)
                         continue
                     erwartet = b'ERFUNDENES PRODUKT'
+                    if slug == 'hochzeits-budget':
+                        with self.assertRaises(ValueError):
+                            produktbau.build_single(slug)
+                        self.unveraendert(pack, archiv, vorher)
+                        original = ROOT / 'content/packs/de/hochzeits-budget' / datei
+                        shutil.copyfile(original, quelle / datei)
                     if slug == 'budget-plan':
                         self.demo_budgetplan()
                         erwartet = b'<script>BUDGET</script>'
                     with zipfile.ZipFile(produktbau.build_single(slug)) as z:
-                        self.assertEqual(z.read(datei), erwartet)
                         if slug == 'hochzeits-budget':
                             self.assertEqual(z.read('hochzeits-budget.html'), b'<script>HOCHZEIT</script>')
-                    self.assertEqual((quelle / datei).read_bytes(), b'ERFUNDENES PRODUKT')
+                            self.pruefe_hochzeitstabelle(z.read(datei))
+                            self.assertEqual((quelle / datei).read_bytes(), original.read_bytes())
+                        else:
+                            self.assertEqual(z.read(datei), erwartet)
+                            self.assertEqual((quelle / datei).read_bytes(), b'ERFUNDENES PRODUKT')
 
     def test_textpakete_zaehlen_nur_nutztexte_und_erhalten_den_letzten_stand(self):
         for slug, datei, umfang, letzte, doppelt in (
@@ -246,6 +256,46 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                     [produkt] = [p for p in daten if p['slug'] == slug]
                     self.assertTrue(produkt['desc'].startswith(umfang + ' '), name)
 
+    def pruefe_hochzeitstabelle(self, daten):
+        with zipfile.ZipFile(io.BytesIO(daten)) as x:
+            budget = ET.fromstring(x.read('xl/worksheets/sheet1.xml'))
+            plan = ET.fromstring(x.read('xl/worksheets/sheet2.xml'))
+            stile = ET.fromstring(x.read('xl/styles.xml'))
+            for adresse in ('O11', 'O12'):
+                formel = budget.findtext(f".//{{*}}c[@r='{adresse}']/{{*}}f")
+                self.assertTrue(formel.startswith('IF(O10>35,"Siehe App",'))
+            for zeile in (12, 51):
+                formel = budget.findtext(f".//{{*}}c[@r='H{zeile}']/{{*}}f")
+                self.assertIn('ROUND(', formel)
+            for zeile in (6, 40):
+                self.assertIn('ROUNDUP(', plan.findtext(f".//{{*}}c[@r='G{zeile}']/{{*}}f"))
+            formate = stile.find('{*}cellXfs')
+            geld = stile.find(".//{*}numFmt[@numFmtId='164']")
+            self.assertIn('#,##0.00', geld.get('formatCode'))
+            for adresse, fmt in [('B4', '3'), ('O8', '3'), ('E12', '10'), ('O11', '164')]:
+                zelle = budget.find(f".//{{*}}c[@r='{adresse}']")
+                self.assertEqual(formate[int(zelle.get('s'))].get('numFmtId'), fmt)
+
+    def test_hochzeitstabelle_erneut_bauen_und_unbekannte_formeln_sperren(self):
+        original = ROOT / 'content/packs/de/hochzeits-budget/Hochzeits-Budget.xlsx'
+        datei = self.root / 'hochzeit.xlsx'
+        shutil.copyfile(original, datei)
+        produktbau.hochzeit_tabelle(datei)
+        vorher = datei.read_bytes()
+        produktbau.hochzeit_tabelle(datei)
+        self.assertEqual(datei.read_bytes(), vorher)
+
+        with zipfile.ZipFile(original) as quelle, zipfile.ZipFile(datei, 'w') as ziel:
+            for eintrag in quelle.infolist():
+                daten = quelle.read(eintrag)
+                if eintrag.filename == 'xl/worksheets/sheet1.xml':
+                    daten = daten.replace(b'D51*MIN(1,MAX(0,N(E51)))', b'0')
+                ziel.writestr(eintrag, daten)
+        vorher = datei.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'H51'):
+            produktbau.hochzeit_tabelle(datei)
+        self.assertEqual(datei.read_bytes(), vorher)
+
     def demo_hochzeit(self):
         quellen = self.root / 'tools/hochzeit'
         quellen.mkdir(parents=True)
@@ -257,9 +307,12 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
         html, engine = produktbau.plan_bauen(tools, 'hochzeits-budget')
         seite = ROOT / 'hochzeit-budget-rechner.html'
         self.assertIn('/*ENGINE-START*/\n' + engine + '\n/*ENGINE-END*/', seite.read_text())
-        subprocess.run(['node', tools / 'hochzeit/test_engine.js'], check=True, timeout=15)
-        subprocess.run(['node', tools / 'hochzeit/test_anzeige.mjs', seite],
-                       input=html, text=True, check=True, timeout=15)
+        for zone in ('Europe/Zurich', 'America/New_York'):
+            with self.subTest(zeitzone=zone):
+                env = dict(os.environ, TZ=zone)
+                subprocess.run(['node', tools / 'hochzeit/test_engine.js'], env=env, check=True, timeout=15)
+                subprocess.run(['node', tools / 'hochzeit/test_anzeige.mjs', seite],
+                               input=html, text=True, env=env, check=True, timeout=15)
 
     def demo_budgetplan(self):
         quellen = self.root / 'tools/budget'
@@ -359,6 +412,10 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
             manifest.write_text(json.dumps({'dateien': dateien}))
             self.assertEqual(bau.main(), 1)
             self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            hochzeit_excel = '4 Bonus Hochzeit/Hochzeits-Budget.xlsx'
+            dateien[hochzeit_excel] = 'hochzeit.xlsx'
+            shutil.copyfile(ROOT / 'content/packs/de/hochzeits-budget/Hochzeits-Budget.xlsx',
+                            self.root / 'hochzeit.xlsx')
             dateien[excel] = 'demo.xlsx'
             manifest.write_text(json.dumps({'dateien': dateien}))
             # Abweichende Arbeitsmappe oder leere Budget-Engine stoppen vor dem Austausch.
@@ -403,6 +460,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                     self.assertEqual(x.read('behalten.txt'), b'UNVERAENDERT')
                 self.assertEqual(z.read('1 Budget/budget-plan.html'), b'<script>BUDGET</script>')
                 self.assertEqual(z.read('3 Schulden/schulden-plan.html'), b'<script>DEMO</script>')
+                self.pruefe_hochzeitstabelle(z.read(hochzeit_excel))
                 self.assertEqual(z.read('4 Bonus Hochzeit/hochzeits-budget.html'), b'<script>HOCHZEIT</script>')
                 self.assertEqual(z.read('finanz-kompass.html'), b'<script>BUDGET\nDEMO\nMIETZINS\nKOMPASS</script>')
             self.assertEqual(vorlage.read_bytes(), vorher)
