@@ -519,3 +519,6 @@ CJCL293895901AZ	2026-12-31	JURY 5.67: Das erste Bild zeigt den Vorhang zwar gros
 CJLY198431901AZ	2026-12-31	JURY 6: Das erste Bild zeigt nur eine unvorteilhafte Nahaufnahme von Hand/Haut und schwarzem Stoff – das Kleid ist nicht sofort 
 CJCL293947901AZ	2026-12-31	JURY 5.33: Das Produkt passt zwar zur Caption, wirkt im ersten Bild aber sehr nah und wenig hochwertig, eher wie ein unscharfer Han
 CJLY192633329CX	2026-12-31	schnitt 3: UNGEEIGNET: nur 4.6 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+CJLY175903401AZ	2026-12-31	JURY 5.83: Das Video zeigt zuerst ein weisses, gesmoktes Kleid/Detail, während Produktkarte und Caption ein beiges langes Trägerkle
+CJLY183755801AZ	2026-12-31	schnitt 3: UNGEEIGNET: keine Einstellung lang genug fuer den Hook
+CJLY213205301AZ	2026-12-31	JURY 6.83: Das erste Bild zeigt nur einen extrem nahen Torso-Ausschnitt auf einer Schaufensterpuppe, dadurch erkennt man weder Maxi
