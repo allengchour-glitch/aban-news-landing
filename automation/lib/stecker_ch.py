@@ -20,7 +20,7 @@ _EDGE_L, _EDGE_R = r"(?<![A-Za-zÄÖÜäöü0-9])", r"(?![A-Za-zÄÖÜäöü])"
 _FEST = []
 for code, pat in REGEL["laender"].items():
     _FEST.append((code, re.compile(rf"{_EDGE_L}(?:{pat})[\s_-]*(?:{W})", re.I)))
-_GEKLEBT = re.compile(r"(US|UK|AU|EU|CN)(?=\s?(?:plug|Plug|PLUG|plus(?![a-z])))")        # «BlackUSplug», «USplus» (CJ-Tippfehler)
+_GEKLEBT = re.compile(r"(US|UK|AU|EU|CN|(?<![A-Za-z])U[sk](?=\d))(?=\s?(?:plug|Plug|PLUG|plus(?![a-z])|\d\s?[Pp][Cc][Ss]?(?![A-Za-z])))")        # «BlackUSplug», «USplus» (CJ-Tippfehler)
 _WORT_CODE = re.compile(r"(?:[Ss][Tt][Ee][Cc][Kk][Ee][Rr]|[Pp][Ll][Uu][Gg])[\s_-]*(US|UK|AU|EU|CN|JP|KR)(?![A-Za-z])")
 _VOLT_CODE = re.compile(r"(?<![A-Za-z])(US|UK|AU|EU|CN|JP|Us|Cn|USA(?= ))[\s_-]*\d{3}\s*V(?![a-z])|(?<![0-9])\d{3}\s*V[\s_-]*(US|UK|AU|EU|CN|JP)(?![A-Za-z])")
 _KURZ = re.compile(rf"(?<![A-Za-z0-9])({REGEL['kurzcodes_gross']})(?![A-Za-z0-9])")
@@ -169,6 +169,7 @@ KANARIEN = [
     ("Glätteisen für nasses Haar", [["EU-Stecker"], ["US-Stecker"], ["UK-Stecker"], ["AU-Stecker"]], ["EU", "US", "UK", "AU"]),
     ("3-in-1 Warmluftbürste", [["European regulations"], ["U.S. regulations"], ["UK regulations"]], ["EU", "US", "UK"]),
     ("Wireless Ladestation", [["Weiss EU-Stecker"], ["BlackUSplug"], ["USplus"], ["Schwarz"]], ["EU", "US", "US", None]),
+    ("Lichtwecker mit Sonnenaufgang", [["D20", "UK3PC"], ["D20", "EU2PC"], ["WiFi-Version", "Us3pc"], ["Weiss", "EU"]], ["UK", "EU", "US", "EU"]),   # 31.12.2026
     ("TYME Glätteisen", [["Britische Regulierung"], ["Europäische Regulierungen"], ["US-Regulierungen"]], ["UK", "EU", "US"]),
     ("Glätteisen 2-in-1", [["Chinese national"], ["EU"]], ["CN", "EU"]),
     ("Armmassagegurt mit Wärmefunktion", [["Schwarz Europäischer Standard"], ["Schwarz Australische Regularien"]], ["EU", "AU"]),

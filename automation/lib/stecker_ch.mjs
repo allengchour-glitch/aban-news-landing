@@ -19,7 +19,7 @@ function bauen(r) {
   };
 }
 let R = bauen(REGEL);
-const GEKLEBT = /(US|UK|AU|EU|CN)(?=\s?(?:plug|Plug|PLUG|plus(?![a-z])))/g;
+const GEKLEBT = /(US|UK|AU|EU|CN|(?<![A-Za-z])U[sk](?=\d))(?=\s?(?:plug|Plug|PLUG|plus(?![a-z])|\d\s?[Pp][Cc][Ss]?(?![A-Za-z])))/g;   // 31.12.2026: auch «US2PC», «EU3PC» (Stecker + Stückzahl)
 const WORT_CODE = /(?:[Ss][Tt][Ee][Cc][Kk][Ee][Rr]|[Pp][Ll][Uu][Gg])[\s_-]*(US|UK|AU|EU|CN|JP|KR)(?![A-Za-z])/g;
 const VOLT_CODE = /(?<![A-Za-z])(US|UK|AU|EU|CN|JP|Us|Cn|USA(?= ))[\s_-]*\d{3}\s*V(?![a-z])|(?<![0-9])\d{3}\s*V[\s_-]*(US|UK|AU|EU|CN|JP)(?![A-Za-z])/g;
 const GEKLEBT_GB = /(?<=\dGB)(US|UK|AU|EU)(?![A-Za-z])/g;

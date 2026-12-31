@@ -7,6 +7,17 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 31.12.2026 🍚 «Reis» als Farbe, «Mitesser-Set» als Schmuck: wörtlich übersetzte Lieferantennamen
+
+Fund beim Durchsehen der neu geladenen Bilder: Ein Uhrenband hiess «Schwarz, Mitesser-Maserung», eine Kissenfarbe «Eleganter Reis». Danach die ganze Klasse gemessen (Auswahl, Titel, Texte aller 66'000 Artikel) und jede Fundstelle im Satz gelesen.
+- **Farbnamen:** Rice (米色) = Beige, Flesh/Meat = Nude, Bean Paste und Lotus Root = Altrosa, Black head = schwarzes Kopfteil, Tablet (Brille) = Glas, Jin = 0,5 kg. 76 Artikel mit rund 350 Werten am Bild umbenannt (`massnahmen/3112-reis.jsonl`, `3112-lotus.jsonl`).
+- **Modewörter:** Lotus leaf edge (荷叶边) = Rüschen, Lantern sleeve = Ballonärmel, Doll collar = Bubikragen, Gold velvet (金丝绒) = Samt, Fish tail = Meerjungfrau-Schnitt oder Glockensaum, One-word buckle = Riemenschnalle, 7-/9-/5-point = Dreiviertel, 7/8, Knielänge. Rund 240 Artikel, Regel an EINER Stelle: `lib/fuellung.mjs` (modewortStellen, 98 Testfälle); der Import wendet sie an, `watte_wort_wache.py` läuft täglich darüber. Echte Lotusblätter (Schale, Kissen) und Fischschwänze (Pinsel, Kette) bleiben.
+- **An der Quelle:** `farblexikon.py` kennt die Farben, `auswahl_werte.pruefe_ki` lehnt «wörtlich übersetzt» ab (SINNFEHLER, 86 Testfälle), die Wortliste steht auch in der Anleitung für ChatGPT.
+- **Steckerkürzel:** «Weiss-EU» heisst jetzt «Weiss, EU-Stecker», «Schwarz-USB» nur noch «Schwarz», wenn es nichts zu unterscheiden gibt (244 Geräte, `massnahmen/3112-stecker.jsonl`).
+- **Fremde Stecker:** Lichtwecker 16800690274695 bot «US2PC», «UK3PC», «AU3PC» an (Stecker + Stückzahl in einem Wort, die Regel kannte das nicht), Kamera 15497590768001 US/UK/AU neben EU, Lampe 16740935729543 nur China-Stecker → nur noch EU, Lampe auf Entwurf. `lib/stecker_ch.py` und `.mjs` lesen das Kürzel jetzt (62 + 68 Testfälle). Beim Lichtwecker kostete das Einzelstück mit WLAN so viel wie zwei (130.90) → 97.90, Einzelstück steht vorn.
+- **Beim Hinsehen gefunden:** «Baby-Strampler-Set, 2-teilig» wurde als EINZELTEIL geliefert, «Hundeleine aus Garn» war ein Tüllkleid, «Blumen-Strampler» ein Karo-Set aus Top und Pumphose → 28 Titel und Texte neu. Raus: Halsband mit Louis-Vuitton-Schachmuster 15465283780993, Babyset mit Fieberthermometer 16767470010759.
+- **Lehre:** Ein unsinniges Wort in der Auswahl ist der billigste Zeiger auf einen falschen Artikel. Erst nach dem Unsinnswort suchen, dann das Bild ansehen, dann die Regel an der Quelle.
+
 ## 31.12.2026 🎨 «Rosa» gewählt, gelber Schirm gesehen: 302 Artikel zeigten für verschiedene Farben dasselbe Bild
 
 - **GEMESSEN (Bulk-Export, 66'446 aktive):** 1'467 Artikel teilen ein Bild auf mehrere Werte der Auswahl, bei 255 davon (mit Unterteilung nach allen Farbfeldern 302) sind es verschiedene FARBEN: «Rosa», «Gelb» und «Grün» zeigten den gelben Schirm, «Schwarz» eine weinrote Leggings. Ursache: Ein früherer Lauf setzte die nächstähnliche Farbe ein, wenn das richtige Bild in der Galerie fehlte. Der Lieferant hat für jede Farbe ein eigenes Bild.

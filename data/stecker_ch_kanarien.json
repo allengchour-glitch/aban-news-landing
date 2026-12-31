@@ -1075,5 +1075,6 @@
    "EU",
    "ANDERE"
   ]
- }
+ },
+ {"titel": "Lichtwecker mit Sonnenaufgang", "werte": [["D20", "UK3PC"], ["D20", "EU2PC"], ["WiFi-Version", "Us3pc"], ["Weiss", "EU"]], "soll": ["UK", "EU", "US", "EU"]}
 ]
