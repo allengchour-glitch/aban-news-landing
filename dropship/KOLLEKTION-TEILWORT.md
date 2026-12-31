@@ -1,4 +1,4 @@
-# Kategorie-Regeln, die fremde Ware hereinziehen (31.12.2026 05:00 UTC)
+# Kategorie-Regeln, die fremde Ware hereinziehen (31.12.2026 05:06 UTC)
 
 1725 Regel-Kategorien geprüft, 45 Auffälligkeiten, davon 16 neu.
 
