@@ -30,3 +30,12 @@ p{font-size:14px;color:#d2dfea;line-height:1.45;margin:12px auto;max-width:345px
 #arcadeChat.spielchat{top:calc(6px + env(safe-area-inset-top));right:max(9px,calc(50% - 274px))}
 body:not(.duo) header{padding-right:52px}
 @media(max-width:365px){#stand{font-size:20px;letter-spacing:1px}#zeit{font-size:13px}header{gap:3px}.reihe>*{font-size:13px}#sprint{padding:0 7px}}
+#start nav{display:flex;gap:4px;border-radius:17px;padding:4px;background:#0b1929f5;box-shadow:0 4px 22px #030b16a6}
+#start nav a{flex:1;padding:2px 0;font-size:clamp(11px,3.45vw,15px);background:none;border:0;color:#c8dfed}
+#start nav a[aria-current]{background:#51ecce;color:#0a2834}
+#lokal{width:100%}
+[data-spiel=schnippkick] main{grid-template-rows:56px minmax(0,1fr) 78px}
+[data-spiel=schnippkick] footer{flex-wrap:wrap;align-content:center;gap:7px;font-size:14px}
+#ansage{color:#52f4d7}
+#kraft{width:100%;height:10px;order:3;accent-color:#ffce70}
+@media(max-height:490px){[data-spiel=schnippkick] footer{width:20%;font-size:12px}}

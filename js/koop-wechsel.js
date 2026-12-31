@@ -13,6 +13,7 @@
     bruecke: ["Wortbrücke", null, null, null, "B"],
     wort: ["Wort des Tages", null, null, null, "W"],
     versteck: ["Versteck dich 3D", null, null, null, "🌴"],
+    schnippkick: ["Schnippkick", null, null, null, "🎯"],
     tischkicker: ["Tischkicker", null, null, null, "⚽"],
     kaefigkick: ["Käfigkick", null, null, null, "🥅"],
     cityempire: ["City Empire", null, null, null, "🏙️"],
@@ -82,7 +83,7 @@
   }
   function path(key) {
     if (Object.hasOwn(eigene,key)) return eigene[key][0];
-    if (key === "tischkicker" || key === "kaefigkick") return "/" + key;
+    if (key === "schnippkick" || key === "tischkicker" || key === "kaefigkick") return "/" + key;
     if (key === "cityempire") return "/city-empire";
     if (key === "orbital") return "/neon-flug";
     if (Object.hasOwn(duelle, key)) return duelle[key];
@@ -466,7 +467,7 @@
             const w = f.contentWindow,
               d = w.document;
             if (
-              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "versteck" && o.key !== "minigolf" && o.key !== "tischkicker" && o.key !== "kaefigkick" && o.key !== "cityempire" && o.key !== "kritzelblitz" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
+              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "versteck" && o.key !== "minigolf" && o.key !== "schnippkick" && o.key !== "tischkicker" && o.key !== "kaefigkick" && o.key !== "cityempire" && o.key !== "kritzelblitz" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
               w.location.pathname.replace(/\.html$/, "") !== path(o.key)
             )
               throw Error();
@@ -521,7 +522,7 @@
               // Das Spiel baut seine eigene Verbindung auf. Der Rahmen steuert nur den Wechsel.
             } else if (Object.hasOwn(duelle, o.key)) {
               duell(o, w, s);
-            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "versteck" || o.key === "minigolf" || o.key === "tischkicker" || o.key === "kaefigkick" || o.key === "cityempire" || o.key === "kritzelblitz") {
+            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "versteck" || o.key === "minigolf" || o.key === "schnippkick" || o.key === "tischkicker" || o.key === "kaefigkick" || o.key === "cityempire" || o.key === "kritzelblitz") {
               if (initial === "spiele-duell" && w.MiniSound?.bus) {
                 w.MiniSound.bus.music = 0;
                 w.MiniSound.bus.mix();
@@ -745,7 +746,7 @@
       o.frame.inert = false;
       o.frame.style.opacity = "1";
       o.frame.style.pointerEvents = "auto";
-      document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital" || game === "versteck" || game === "minigolf" || game === "tischkicker" || game === "kaefigkick") ? " · Duell" : " · Koop");
+      document.title = (games[game]?.[0] || "der Spielauswahl") + ((Object.hasOwn(duelle, game) || minis.has(game) || game === "orbital" || game === "versteck" || game === "minigolf" || game === "schnippkick" || game === "tischkicker" || game === "kaefigkick") ? " · Duell" : " · Koop");
       root.classList.toggle("mini", minis.has(game));
       root.classList.toggle("stift", game==="kritzelblitz");
       tabZeigen();
