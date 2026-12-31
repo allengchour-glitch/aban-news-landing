@@ -4997,3 +4997,11 @@ gid://shopify/Product/15449079677313	kein-video-beim-lieferanten
 gid://shopify/Product/15449079742849	ok	Magnetischer Türvorhang mit 3D-Muster
 gid://shopify/Product/15449079775617	ok	Magnetischer Fliegenvorhang – Weiss gestreift
 gid://shopify/Product/15449095438721	kein-video-beim-lieferanten
+gid://shopify/Product/15449095471489	kein-video-beim-lieferanten
+gid://shopify/Product/15449095537025	kein-video-beim-lieferanten
+gid://shopify/Product/15449095569793	kein-video-beim-lieferanten
+gid://shopify/Product/15449095602561	kein-video-beim-lieferanten
+gid://shopify/Product/15449095635329	kein-video-beim-lieferanten
+gid://shopify/Product/15449095668097	kein-video-beim-lieferanten
+gid://shopify/Product/15449095700865	kein-video-beim-lieferanten
+gid://shopify/Product/15449095733633	kein-video-beim-lieferanten

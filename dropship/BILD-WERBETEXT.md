@@ -1,9 +1,9 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-31T00:49:42Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-31T00:51:57Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1434 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5136** in 1355 Produkten
-- Treffer (≥ 4 Wörter): **197** in 167 Produkten
+- Medien geprüft: **5220** in 1380 Produkten
+- Treffer (≥ 4 Wörter): **204** in 174 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
 
@@ -49,8 +49,11 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Grosse Schreibtischunterlage für Maus und Tastat `15433463103873` | [69712349921665](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bb422eff-d04a-4d90-bb2a-f6dcad20c47f_trans.jpg) | 18 | Precision edge and ALL EFFORTS ARE JUST FOR | ENTFERNT |
 | Baby Anti-Schreck Kissen `15453778870657` | [69926718275969](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9da8281b-246a-470d-89db-9caafda33504.jpg) | 18 | Smart Bionic Patting Sleep Fall Asleep with Gentle | offen |
 | Wandspiegel für Ankleidezimmer `16603764654471` | [77436859253127](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/34e4f079-9676-4a69-b5df-f19d90a6d1b3_trans.jpg) | 18 | Float glass for clear imaging lens delivers clear | offen |
+| Winddichte Sturmhaube mit langem Schulterteil `15448817172865` | [69861093278081](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/525b89da-b7b6-4d22-8add-3977b29633fe_trans.jpg) | 18 | Breathable butterfly net for nose draping New technology | offen |
+| Schulterwärmer mit USB-Heizung und 3 Wärmestufen `15448872452481` | [69861735760257](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/731a80ac-7642-4390-98ce-12953dba3df1.jpg) | 18 | One Button Control Temperatures Easy Long Press the | offen |
 | Kamera-Drohne mit Hindernis-Vermeidung `15453744562561` | [69926295339393](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/20c126ef-1fd7-47ba-87da-dfe5ce978467.jpg) | 17 | Upgrade brushless motor for more Brushless power stable | offen |
 | Lesekissen mit Armlehne und Getränkehalter `15453793976705` | [69926768411009](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3576b19c-7aef-4e9a-8f0c-1ec78a026d2b.jpg) | 17 | Shoulder Pressure Elhow Pressuree Leg Pressure After Use | ENTFERNT |
+| Lichtmaske für Gesicht und Hals mit sieben Farbe `15500484673921` | [70543254323585](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bda74f06-6cb6-49c5-bbaf-674a4c6f03a8_trans.jpg) | 17 | Comprehensive care from face neck Upgraded skin beautifying | offen |
 | Mini UAV-Flugzeug `15453743907201` | [69926293995905](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7cbd0b1a-7a56-4fc8-b874-60c3d63e3060_fine.jpg) | 16 | Lighting fear night flights Multiple LED lights are | offen |
 | Netzteil mit Trafo für Game Konsole `15500438602113` | [70542981464449](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dc58d45a-b0d9-4b36-816f-75de1f08f70b.jpg) | 16 | Multi safery features has multiple protection for Overcharge | ENTFERNT |
 | Plüschspielzeug mit Flattergeräusch `15453792174465` | [69926765461889](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4b69f4b4-890b-47aa-89a2-7f70b5e1dd60_trans.jpg) | 15 | Cats are born hunters Highly simulated appearance suitable | ENTFERNT |
@@ -78,10 +81,12 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Memory Foam Kissen für Sitzkomfort `15524778934657` | [70799437791617](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/93274f63-3058-4378-bb61-625cdfc725d4.jpg) | 12 | FACE YOUR DAY ACE YOUR DAY Premium Memory | offen |
 | Mini Saugroboter für dein Zuhause `15522243150209` | [70747137343873](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1720385250183483392.jpg) | 12 | Cleaning for the home Born for new era | offen |
 | Leichte, atmungsaktive Arbeitsschuhe für Herren `15453776216449` | [69926706905473](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/de7b84b5-9136-414a-8cce-3e126da679c4_trans.jpg) | 12 | Light tide and comfortable Fashion with you shoe | offen |
+| Herren-Clutch mit Fingerabdruckschloss `15449586434433` | [69875648758145](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fb9f3a6e-eb48-4d1c-b71b-a2eb0a371a38_trans.jpg) | 12 | Large can store valuable items hardware With side | offen |
 | Smart-Armbanduhr mit Herzfrequenz- und Blutsauer `15453778411905` | [69926716244353](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7a7c63c5-36db-464a-a086-26ad34f0f8c8_trans.jpg) | 11 | GPS Outdoor sports smart watch Smart Watch Fearless | offen |
 | Velohelm mit Frontlicht, Rücklicht und Fernbedie `15453769466241` | [69926689702273](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fdfc0dfa-7ab7-41f0-b10e-03b749c90bea.jpg) | 11 | Breathable DESIGN and ventilated and comfortable summer The | ENTFERNT |
 | Wärmeweste mit Leinsamenfüllung `15453777691009` | [69926714081665](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3fef8624-ed85-4cbd-9977-ea72f57a8e7c.jpg) | 11 | Comfortable Warm Compress Friendly Fit COMFORTABLE AND WARM | ENTFERNT |
 | Langlebiges Kauspielzeug für Hunde `15453790994817` | [69926763856257](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4fc8fac9-cd38-47ae-9337-2f4561d43a66_trans.jpg) | 11 | Simulation snake pattern waist twisting and stantly activates | offen |
+| Hautpflegeset mit Rindertalg für Gesicht und Kör `15501878067585` | [70559051907457](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dab6ab73-cb7d-45cc-bfea-aebd3558f6e5.jpg) | 11 | Helps fade spots and brightens skin Relieves discomfort | offen |
 | Grillabdeckung aus Oxford-Gewebe `15448959910273` | [69862680527233](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/09436e7d-1a60-47bf-8225-e236c3f372d9.jpg) | 10 | Suitable for most machines with width Please ensure | offen |
 | Hindernisvermeidende Drohne für Luftaufnahmen `15453743481217` | [69926292881793](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6c946bda-8782-4759-9d82-90a6b13f1808.jpg) | 10 | Intelligent perception obstacle avoidance Four way detection and | ENTFERNT |
 | Futterautomat mit Kamera für Katzen und Hunde `15453764714881` | [69926639731073](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/30ca7178-06d7-4015-809a-de4d4490f015_fine.jpg) | 10 | Fully Automatic Feeding Remote Mobile Control Full Machine | ENTFERNT |
@@ -156,6 +161,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Abstraktes Bild in Schwarz-Weiss `15453730242945` | [69926176129409](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9fd0a88c-80d6-4be7-a0ce-e489d547c124.jpg) | 6 | Allis Andy Warhol Moderna Stockholm Sweden | offen |
 | Kabelloser Fernbedienungs-Lichtschalter mit Aufl `15500960334209` | [70551213048193](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/077ddc62-b373-4967-8369-66c3dcbb8272_trans.jpg) | 6 | REMOTE CONTROL Infrared remote control receiver | offen |
 | Kau-Spielsachen für Hunde `15453772349825` | [69926698877313](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7ac60f8a-d29e-4171-8051-ee092493a114_trans.jpg) | 6 | Sound Toy Soft and gentle teeth | offen |
+| EMS-Gesichtsmassagegerät mit vier Kontaktflächen `15500461080961` | [70543129346433](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/591520fa-0570-44ef-9214-f105084e3a7a_trans.jpg) | 6 | Stimulate the regeneration dermal collagen the | offen |
 | Stiller Aroma Diffusor für Zuhause & Büro `15453774086529` | [69926701629825](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6d4977fb-27ff-4537-928a-345fe4d01923.jpg) | 5 | FOR YOU PROVIDE COMFORT FRAGRANCE | ENTFERNT |
 | Arm-Trainer für Zuhause `15453762584961` | [69926633308545](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/31de1ba0-7de4-4960-8285-f97d43eb8315_trans.jpg) | 5 | Strengthen your body Build muscles | offen |
 | Intelligenter Wasserspender für Katzen `15453765009793` | [69926640255361](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7886b754-4fb5-4cd4-867d-0c466afc290a_trans.jpg) | 5 | set satisfies all Container Extrajlarge | offen |
@@ -182,6 +188,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Mehrzweck-Hundeleine mit Frosch Schnalle `15453790142849` | [77431200383367](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/35e1164a-a08f-4ce2-b4b4-78d80f17b055_fine_4140b468-fef4-4c83-8760-70c72a0696a8.jpg) | 5 | Lake Blue Small frog clasp | offen |
 | Magnetisches Schranklicht mit Bewegungssensor `16603589149063` | [77436047032711](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/197284af-6838-4d94-bde9-54e466ab19da_fine.jpg) | 5 | Magnetic Human Body Sensor Light | offen |
 | Griffverdickungen für Besteck und Stifte, 6 oder `16816961323399` | [78711036051847](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b3274936-9ee1-4338-9a29-f5ec40af86ef_fine.jpg) | 5 | WORKS WITH MOST EVERY OBJECTS | offen |
+| Kopfhaut-Massagebürste mit Rotlicht und Vibratio `15500487098753` | [70543278637441](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1722090673378824192.jpg) | 5 | detachable Medicine storage warehouse design | offen |
 | Intelligente Drohne mit Dual-Kamera `15453743579521` | [69926293143937](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5cc44047-9a24-4841-86e2-5b3cbe033c66_trans.jpg) | 4 | Pro Max camera drone | offen |
 | Sparkling Augen-Schatten `15453767827841` | [69926687244673](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/46acf1d0-7f47-4253-9504-5389146d893f.jpg) | 4 | Rose Gold Eye Shadow | offen |
 | Robuste Arbeitsschuhe aus Rindsleder für Herren `15453775266177` | [69926703202689](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1b7186a8-0b50-4337-b8a7-1890840a6613_trans.jpg) | 4 | Suede leather breathable protection | offen |
