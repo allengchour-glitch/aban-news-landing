@@ -1,30 +1,43 @@
 {
- "stand": "2026-12-30T12:44Z",
- "gescannt": 66483,
+ "stand": "2026-12-31T10:25Z",
+ "gescannt": 66385,
  "seiten": 266,
  "vollstaendig": true,
- "blocker": 35,
+ "blocker": 48,
  "klassen": {
-  "Promotional overlay on image": 17,
-  "Tobacco products & related equipment": 7,
-  "Sale of live animals": 5,
+  "Promotional overlay on image": 29,
+  "Tobacco products & related equipment": 6,
+  "Sale of live animals": 4,
   "Adult-oriented content": 3,
   "Inappropriate title": 2,
-  "Unable to show image": 1
+  "Illegal drugs": 1,
+  "Restricted adult content": 1,
+  "Image too small": 1,
+  "Image not processed": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 19666,
+ "anzeigen_meldungen": 18753,
  "handles": {
   "Promotional overlay on image": [
    "intelligente-usb-heizhandschuhe-fur-den-winter-636200",
    "wiederaufladbare-led-gesichtsmaske-309696",
    "jagd-und-spielversteck-fur-katzen-628500",
+   "360-ai-gesichtsverfolgung-gimbal-fur-vlogs-und-405248",
+   "katzen-und-hundeburste-mit-massagefunktion-546624",
+   "selbstreinigende-katzenburste-aus-stahl-200576",
+   "kuhlende-liegematte-fur-haustiere-5ce301",
+   "tragbare-trinkflasche-fur-hunde-760832",
+   "glowing-gaming-maus-933376",
    "winter-hai-slippers-flauschige-hausschuhe-478720",
+   "smart-led-schranklicht-mit-uhr-und-sensor-254144",
    "beheizbare-wimpernzange-mit-temperaturkontroll-659840",
    "hunde-gummiball-robustes-kauspielzeug-fur-welp-674048",
+   "tragbarer-kabelloser-flaschenwarmer-mit-usb-079104",
+   "atmungsaktives-anti-zug-hundegeschirr-427648",
    "winter-warme-haussocken-mit-anti-rutsch-sohle-927808",
    "2-in-1-damenrasierer-fur-korper-bikinizone-623600",
    "magnetisches-led-ladekabel-fur-usb-c-iphone-8480b5",
+   "3d-teddy-lampe-a92a5f",
    "leder-uhrbox-722688",
    "ladegerat-fur-elektrowerkzeug-akku-608300",
    "kabellose-5-in-1-ladestation-mit-wecker-606900",
@@ -32,23 +45,26 @@
    "hange-organizer-fur-kleiderschrank-608800",
    "silikon-yoga-rad-fur-ruckendehnung-505920",
    "kompakter-bluetooth-subwoofer-mit-mikrofon-ad9885",
-   "fitness-hantel-zum-befullen-762880"
+   "fitness-hantel-zum-befullen-762880",
+   "faltbarer-taschenrechner-mit-schreibfeld-187264",
+   "4-in-1-elektrische-rasier-und-epilator-maschin-2b36de"
   ],
   "Tobacco products & related equipment": [
    "kabelloser-anionen-glattkamm-617000",
-   "negative-ionen-glatt-und-lockenstab-2in1-856320",
    "lotus-raucherofen-mit-bergamot-duft-565696",
    "kabelloser-glattkamm-fur-unterwegs-677120",
    "auto-ladestation-mit-drahtloser-ladeunterstutz-941120",
    "japanische-keramik-ornamente-rauch-wolken-353728",
-   "elektrisches-gesichtsmassagegerat-mit-usb-lade-994176"
+   "gesichtsmaschinen-herstellgerat-fur-diy-masken-092e0f"
   ],
   "Sale of live animals": [
    "quietschende-schnuffelspielzeuge-fur-kleine-hu-116161",
    "hundeleine-fur-hande-frei-608100",
    "simulation-katzenrucksack-puppe-221248",
-   "hunde-zugseil-aus-baumwolle-handgeflochten-26223f",
-   "haustierweste-im-tang-stil-in-schwarz-611700"
+   "hunde-zugseil-aus-baumwolle-handgeflochten-26223f"
+  ],
+  "Illegal drugs": [
+   "interaktive-kobra-schlange-fur-katzen-587904"
   ],
   "Inappropriate title": [
    "cap-serbien-fga66369",
@@ -59,25 +75,37 @@
    "sheng-rice-mitesser-entferner-44bfb6",
    "mini-massage-faszienpistole-5-geschwindigkeits-626100"
   ],
-  "Unable to show image": [
-   "leder-notizbuch-mit-gummiverschluss-und-stifth-585024"
+  "Restricted adult content": [
+   "beauty-kissen-aus-memory-schaum-604800"
+  ],
+  "Image too small": [
+   "warmer-schal-mit-klammerverschluss-und-motiv-585856"
+  ],
+  "Image not processed": [
+   "damen-daunenjacke-mit-kapuze-und-taschen-603600"
   ]
  },
  "andere_apps": {
-  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 36,
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 5
+  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 37,
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 5,
+  "[Facebook & Instagram] Füge Details zur Verfügbarkeit des Artikels hinzu": 2,
+  "[Facebook & Instagram] Gib den Zustand des Artikels an": 2,
+  "[Facebook & Instagram] Füge einen Produktnamen hinzu": 2,
+  "[Facebook & Instagram] Gib einen gültigen Preis an": 2
  },
  "nur_ausland": {
   "Alcoholic beverages [LI]": 3
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 59,
+  "Personalized advertising: personal hardships": 55,
   "Personalized advertising: legal restrictions": 11,
+  "Personalized advertising: Sexual interests": 1,
   "Personalized advertising: Identity and belief": 1
  },
  "ziel_leer": {
   "Inappropriate title": 2,
-  "Adult-oriented content": 3
+  "Adult-oriented content": 3,
+  "Restricted adult content": 1
  },
  "lieferlaender": [
   "CH",
@@ -116,24 +144,20 @@
    "warmegurtel-mit-rotlichtfunktion-620300",
    "bequemes-dreieckskissen-fur-ihr-bett-329344",
    "naturlatex-kissen-fur-seiten-und-schwangerscha-239296",
-   "krauter-feuchtigkeitspflege-fur-gelenke-605300",
    "smartwatch-mit-sauerstoffmessung-670464",
    "smartwatch-mit-kabellosem-laden-122752",
    "schwangerschafts-stutzkissen-fur-seitenlage-601984",
    "creme-fur-chloasma-und-sommersprossen-624400",
    "schwangerschafts-stutzkissen-fur-die-seite-3fe34c",
    "schwangerschaftskissen-fur-seitenlage-613100",
-   "ohrlochkissen-aus-memory-schaum-636100",
    "ohrlochstech-set-mit-ohrsteckern-489600",
    "umstands-kleid-mit-ruschensaum-634400",
    "u-formiges-seitenschlaf-wickelkissen-616000",
    "seitenschlaferkissen-fur-schwangerschaft-610800",
    "schwangerschaftskissen-fur-bauchstutze-619000",
-   "smartwatch-mit-herzfrequenz-messung-612900",
    "nachtlicht-mit-white-noise-schlafmaschine-602800",
    "u-form-schwangerschaftsschlafkissen-e880a0",
    "stillkissen-u-form-56x65-cm-964288",
-   "schwangerschafts-kissen-fur-die-taille-809884",
    "seitenschlaferkissen-mit-baumwollfullung-30x57-656000",
    "stillkissen-und-armauflage-aus-baumwolle-917401",
    "stillkissen-mit-gurtel-und-stutzkissen-749376",
@@ -158,28 +182,32 @@
    "wein-glas-aromatherapiekerze-419392",
    "rotierendes-rotweinglas-aus-glas-357760"
   ],
+  "Personalized advertising: Sexual interests": [
+   "beauty-kissen-aus-memory-schaum-604800"
+  ],
   "Personalized advertising: Identity and belief": [
    "concealer-kissen-607000"
   ]
  },
  "wartet": {
-  "Image under review": 9
+  "Image under review": 10
  },
  "handles_wartet": {
   "Image under review": [
+   "oversize-sonnenbrille-riviera-getont-uv400",
    "3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264",
    "velours-vorhange-mit-haken-379265",
    "pneumatischer-90-winkelschleifer-741184",
    "digitale-haustierwaage-fur-welpen-und-katzchen-787008",
+   "antike-wasserdichte-herren-quarzuhr-f5d6e0",
    "grosse-doppelwandige-thermo-liefertasche-69l-832832",
    "rucksack-mit-laptopfach-und-usb-anschluss-213888",
-   "v-ausschnitt-bluse-mit-spitze-606000",
    "retro-magnetarmband-aus-rotem-bronze-628600",
    "teeset-aus-keramik-mit-golddekor-912640"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 306
+  "Inappropriate image": 304
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -187,14 +215,13 @@
    "sunset-projection-lamp-16-colors-adjustable",
    "pod-sticker-ch-es-git-nu-eis-zueri",
    "pod-sticker-flame-graffiti",
-   "pod-sticker-ice-hockey",
+   "pod-sticker-planet-mars",
    "pod-sticker-pumpkin-jack",
    "pod-sticker-tattoo-skull-rose",
    "pod-sticker-text-machdeinding",
-   "shirt-chuchichaeschtli",
-   "shirt-es-git-nu-eis-zueri",
-   "tasse-es-git-nu-eis-zueri",
+   "kissen-braunvieh",
    "kissen-es-git-nu-eis-zueri",
+   "mousepad-es-git-nu-eis-zueri",
    "retro-flammen-tischlampe-led",
    "edelstahl-coffee-to-go-becher",
    "gaming-headset-637900",
@@ -203,7 +230,6 @@
    "rc-fernsteuerung-fur-modellautos-boote-600600",
    "punk-motorrad-seiten-taschen-602000",
    "vielseitiger-dreiecksschal-mit-bindebandern-616400",
-   "ice-silk-gesichtsmaske-mit-uv-schutz-622000",
    "uv-schutz-gesichtsmaske-mit-ohrenschlaufen-606900",
    "unisex-wind-und-staubschutz-gesichtsmaske-401536",
    "punk-gurtel-fur-damen-silber-628900",
@@ -235,11 +261,13 @@
    "silikon-photon-maske-led-620400",
    "verdunkelungsvorhange-mit-osen-2-stuck-340353",
    "ultraschall-luftbefeuchter-mit-aromatherapie-327744",
-   "antigravitations-nebel-feuchter-580ml-354048",
    "verstellbare-hundeleine-604600",
    "stahlflasche-sport-damen-500-ml-631500",
    "vulkan-flammen-aroma-diffusor-luftbefeuchter-860288",
+   "tragbare-trinkflasche-fur-hunde-760832",
+   "flammen-vulkan-luftbefeuchter-mit-aroma-diffus-915456",
    "herzliches-liebespaar-statue-kunstharz-deko-797440",
+   "interaktive-kobra-schlange-fur-katzen-587904",
    "seifenblasen-maschinenpistole-583168",
    "rotlicht-vibrations-massagekamm-fur-vitales-ha-425536",
    "arm-strength-trainer-627900",
@@ -264,7 +292,6 @@
    "elegantes-satin-tragerkleid-im-bodycon-stil-623600",
    "thermohose-mit-knieschutz-618600",
    "kerzenhalter-aus-schmiedeeisen-im-retro-stil-603400",
-   "kuscheldecke-mit-halloween-print-611200",
    "noctilucent-3d-digital-print-street-motorrad-t-619800",
    "mahjong-spielset-aus-acryl-611400",
    "solar-laterne-aus-schmiedeeisen-637600",
@@ -293,10 +320,12 @@
    "straffendes-korperol-set-mit-massagegerat-608300",
    "straffendes-anti-falten-korperol-mit-jojoba-ko-639900",
    "korperformungsgerat-zur-fettverbrennung-637100",
+   "asakusa-aroma-diffuser-holzmaserung-f3cfca",
    "taktische-2l-trinkrucksack-weste-917440",
    "satteltasche-fur-mountainbikes-mit-schnellvers-606200",
    "katzenfitnesskugel-685184",
    "stilvolle-frauen-tasche-248512",
+   "aromatherapie-box-e59a5e",
    "polka-dot-strap-rock-610100",
    "floral-asymmetrie-robe-600000",
    "aroma-diffuser-mit-flammen-simulation-611000",
@@ -306,10 +335,9 @@
    "camping-kochset-fur-1-2-personen-138752",
    "grosser-wasserdichter-wanderrucksack-116864",
    "3-in-1-wireless-charger-fur-handy-kopfhorer-uh-462592",
-   "luftbefeuchter-mit-holzmaserung-fur-atherische-73b7f3",
+   "luminous-handkurbel-fotoalbum-maschine-603300",
    "wein-flaschenbeutel-aus-leder-mit-gurtelschnal-614500",
    "luftbefeuchter-in-holzoptik-7b8624",
-   "fashion-cool-3d-rucksack-290880",
    "3-in-1-kabelloses-ladegerat-5f4ec3",
    "q9-smartwatch-mit-herzfrequenz-und-fitness-tra-426304",
    "grosser-luftbefeuchter-mit-timer-5a9774",
@@ -339,7 +367,6 @@
    "taktischer-multifunktions-rucksack-20-35l-602000",
    "massagegurtel-fur-bauchmuskel-und-korpertraini-825472",
    "multifunktionaler-wanderrucksack-627700",
-   "mesh-tragerkleid-mit-integriertem-bh-630500",
    "edelstahl-eis-sieb-fur-cocktails-630600",
    "magnetisches-kabelloses-ladegerat-fur-handy-613400",
    "automatische-teleskop-hundeleine-3m-eafb13",
@@ -369,7 +396,6 @@
    "auto-motor-start-und-innenreinigungspistole-635200",
    "sonnenaufgangs-wecker-mit-bluetooth-so-611800",
    "ghost-magic-book-nachtlicht-623900",
-   "jack-o-lantern-licht-mit-projektion-609700",
    "holzstruktur-luftbefeuchter-300-ml-271cba",
    "pvc-hundeskelett-modell-639400",
    "damen-rucksack-mit-tiermuster-730240",
@@ -382,18 +408,20 @@
    "vibrations-trimmer-fur-bauchmuskeln-478208",
    "camouflage-jackett-82c515",
    "kissenbezug-in-weiss-fur-das-schlafzimmer-609800",
-   "schwarze-ski-board-tasche-mit-doppelschulter-629400",
    "dreiteiliges-kurven-template-set-fur-architekt-702720",
    "glas-kleber-mit-360-mm-gesamtlange-014144",
-   "kompakte-taschenkettensage-mit-parachutennetz-131200",
    "silicone-finger-u-disk-usb-speicherstick-d99b87",
    "kantenpressen-zur-reparatur-von-karosseriefalt-695232",
+   "werkzeuggurteltasche-aus-robustem-oxford-b811f2",
    "shark-design-taschentuchhalter-501907",
    "digitaler-leckage-detektor-d333d3",
    "schleuderkraft-wasserpistole-626c9a",
    "sandstrahlpistole-anti-rost-7d06a2",
    "alkoholfuehrter-kochtopf-aus-kohlenstoffstahl-600100",
+   "stahlarmband-fur-armbanduhr-4-mm-dick-209540",
    "messenger-tasche-aus-canvas-45x16x32-cm-325824",
+   "korrekturbelt-fur-wirbelsaulenhaltung-594432",
+   "fitness-haken-aus-edelstahl-958208",
    "faltbares-bauchtrainer-rad-984192",
    "wandlampe-mit-marmormotiv-fur-bettgestell-639500",
    "transluzente-nachttischpendelleuchte-mit-marmo-608400",
@@ -403,7 +431,6 @@
    "rucksack-mit-totenkopf-motiv-578ccd",
    "3-dimensionaler-totenkopf-rucksack-4d700a",
    "dreiteiliges-panda-rucksack-set-899a71",
-   "rucksack-mit-lowen-gesicht-804480",
    "taktischer-rucksack-45-l-oxford-schwarz-4e004c",
    "40-liter-taktik-rucksack-in-tarnmuster-d021b8",
    "trocken-nass-trennrucksack-fur-outdoor-trainin-617200",
@@ -419,7 +446,7 @@
    "luminoser-skelet-rucksack-20-35-l-906752",
    "zundkerze-fur-gasherde-601200",
    "herren-umhangetasche-camouflage-603400",
-   "spitzen-und-samtkleid-mit-ruckenoffnung-607300",
+   "bauchschlanker-gurtel-609000",
    "rustikale-minimalistische-nachttischlampe-aus-623000",
    "magnetisches-mondlicht-orb-nachtlicht-639900",
    "wandlampe-outdoor-edelstahl-ip65-26-cm-614800",
@@ -440,19 +467,20 @@
    "himalaya-salzlampe-usb-dimmbare-nachtlicht-636a78",
    "solarlicht-sensorleuchte-fur-aussenbereich-503872",
    "rotierendes-wasserwellen-projektionsnachtlicht-413440",
+   "vertikale-pen-maus-4-tasten-1600-dpi-2-4-ghz-36b3fc",
    "wassergetriebene-rotationsreinigungsburste-3c3f9f",
    "taktische-outdoor-weste-aus-800d-oxford-8410bb",
    "led-beauty-maske-7-farb-lichtgerat-657472",
    "faltbarer-camping-holzofen-aus-edelstahl-27840b",
    "schlossoffnungswerkzeug-mit-feder-be1dc1",
    "ruckfluss-raucherofel-schnecke-sandelholz-613504",
+   "spray-reparaturwerkzeug-25-mpa-druckpumpe-3b736e",
    "5-l-led-eisbehalter-in-7-farben-8ba4d3",
    "wanderrucksack-35-l-wasserdicht-oxford-615100",
    "rucklicht-fur-e-bike-und-elektrofahrzeug-601200",
    "muskelstimulator-fur-bauch-arme-beine-e5d1ad",
    "camping-decke-zum-tragen-280-x-370-mm-800-g-2ed136",
    "solarbetriebene-ananas-lichterkette-fur-garten-2bb78b",
-   "elegantes-nachtgewand-in-hellgrau-821440",
    "herzvase-aus-kunstharz-14-10-19-5-cm-251776",
    "hochdruck-schaumtank-spritzpistole-mit-verstel-601900",
    "double-spray-luftbefeuchter-093440",
@@ -463,10 +491,8 @@
    "grosser-suppentopf-mit-holzdeckel-618600",
    "brusttasche-aus-rindsleder-fur-herren-30-cm-hoch-674368",
    "schwarzer-lederrock-mit-spitzenstickerei-530624",
-   "korrekturgurtel-aus-neopren-schwarz-875200",
    "automatischer-angelhaken-setzer-119c4d",
    "luftbefeuchter-mit-usb-anschluss-und-2-dusen-52146a",
-   "herren-langarmshirt-aus-durchscheinendem-mesh-629000",
    "elektrisches-gesichtsreinigungsgerat-mit-ultra-395712",
    "kameru-muster-outdoor-expansion-tasche-106176",
    "kondensatorfreies-springseil-mit-zahler-2ef452",
@@ -481,26 +507,26 @@
    "elektrischer-bauchmuskeltrainer-mit-app-steuer-7beb79",
    "bauchmuskeltrainer-aus-abs-600400",
    "taktischer-camouflage-rucksack-25-l-wasserdich-617800",
-   "schwarzes-wickelkleid-mit-hohem-kragen-428992",
    "muskelstimulationsgurt-mit-display-und-steuere-6b8458",
    "gesichtsmassagegerat-mit-vibrationsfunktion-e96366",
    "gesichtssauna-mit-wassertank-und-dampfduse-886ddd",
    "haltungstrainer-mit-vibrationsalarm-a0c135",
    "elektrischer-mini-kochtopf-mit-deckel-077056",
    "tragbarer-luftbefeuchter-mit-usb-anschluss-826560",
-   "nagelfraser-mit-staubabsaugung-und-leuchte-44be47"
+   "nagelfraser-mit-staubabsaugung-und-leuchte-44be47",
+   "spaghettikleid-mit-pailletten-und-stickerei-627700"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 66483,
-  "leer": 46780,
-  "leer_prozent": 70.4,
-  "frisch_24h": 10305,
-  "frisch_72h": 16607,
-  "juengste": "2026-12-30T12:20:20Z"
+  "gescannt": 66385,
+  "leer": 47593,
+  "leer_prozent": 71.7,
+  "frisch_24h": 4664,
+  "frisch_72h": 15514,
+  "juengste": "2026-12-31T10:19:18Z"
  },
- "dauer_s": 1340,
- "wartet_summe": 9,
+ "dauer_s": 406,
+ "wartet_summe": 10,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 0,
  "wartet_aeltestes": "2026-12-18"
