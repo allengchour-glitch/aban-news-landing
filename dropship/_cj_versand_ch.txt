@@ -4302,3 +4302,12 @@ gid://shopify/Product/15510323626369	ok	Smartwatch mit 1.78-Zoll-Display und Anr
 gid://shopify/Product/15512319918465	ok	Smartwatch für Frauen mit Bluetooth & Herzfrequenz
 gid://shopify/Product/15520410632577	ok	T20 Mini Beamer – Heimkino für unterwegs
 gid://shopify/Product/15523938140545	ok	Mini Projektor
+gid://shopify/Product/15480279957889	ok	Campingdusche mit Akkupumpe und Handbrause
+gid://shopify/Product/15449481412993	ok	Folienrasierer mit Trimmer und Akkustandsanzeige
+gid://shopify/Product/15450840007041	ok	Flaschenwärmer mit Akku und Temperaturanzeige
+gid://shopify/Product/15495236288897	ok	Gesichtssprüher mit Airbrush-Pistole und Akku
+gid://shopify/Product/15449177325953	ok	Rotierende Gesichtsreinigungsbürste mit Akku
+gid://shopify/Product/15448881955201	nicht-versendbar	Ersatzfernbedienung für Batteriebetrieb
+gid://shopify/Product/15510117548417	ok	Eyeliner-Set mit 16 flüssigen Farben
+gid://shopify/Product/16863767986567	ok	Daunenjacke mit grossem Kunstpelzkragen und Kapuze
+gid://shopify/Product/15480564154753	ok	Karaoke-Lautsprecher mit zwei Funkmikrofonen

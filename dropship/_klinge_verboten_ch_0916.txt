@@ -724,3 +724,5 @@ mehrzweck-reparaturset-aus-edelstahl-538560	DRAFT	Handklinge — kein CH-Versand
 bierkrug-stein-tankard-mit-doppelkopf-596800	DRAFT	Handklinge — kein CH-Versand (Hausregel, Klasse #1017) · im Verkauf durch Import (aktiv angelegt) autopilot2 2026-12-20T20:03:27Z
 piraten-schadelring-edelstahl-622800	DRAFT	Handklinge — kein CH-Versand (Hausregel, Klasse #1017) · im Verkauf durch Shopify Claude Connector App 2026-09-07T15:03:11Z
 rennsport-tachometer-mit-sieben-farben-099136	DRAFT	Handklinge — kein CH-Versand (Hausregel, Klasse #1017) · im Verkauf durch Shopify Claude Connector App 2026-09-07T17:47:53Z
+isolierter-schraubenzieher-satz-7-teilig-f1f8b4	DRAFT	Handklinge — kein CH-Versand (Hausregel, Klasse #1017) · im Verkauf durch Import (aktiv angelegt) autopilot2 2026-08-26T04:36:38Z
+gemuseschneider-mit-kurbelantrieb-6e54e0	DRAFT	Handklinge — kein CH-Versand (Hausregel, Klasse #1017) · im Verkauf durch Import (aktiv angelegt) autopilot2 2026-12-08T03:22:30Z
