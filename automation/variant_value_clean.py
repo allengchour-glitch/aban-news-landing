@@ -1580,7 +1580,7 @@ SELBSTTEST_FAELLE = [
     ([], "Blue-Inner length 12cm", "Blau-Innenlänge 12 cm"),
     ([], "Claret", "Bordeaux"),                                  # Wörterbuch aus auswahl_werte/farblexikon
     ([], "Wathet Blue", "Hellblau"),
-    ([], "Black Rice-39 Elevator Style", None),                 # «Rice» unbekannt → unverändert
+    ([], "Black Rice-39 Elevator Style", "Schwarz-Beige-39 · Erhöhung"),   # «Rice» = 米色 = Beige (31.12.2026)
     ([], "Brown Single Lining", None),                          # bleibt: nie «Braun einzeln Futter»
     ([], "Black-21 Inner Length 135cm", None),                  # 13.5 cm ohne Komma → nicht eindeutschen
 ]

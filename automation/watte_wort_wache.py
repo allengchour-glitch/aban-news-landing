@@ -5,6 +5,7 @@ BEFUND: 402 Artikel (Kissen, Plüschtiere, Hundebetten, Halskrausen) nannten ihr
 oder Polyesterwatte (PP棉); wer es liest, erwartet Baumwolle. Die Text-KI hat den Lieferantennamen wörtlich übersetzt.
 REGEL: steht an EINER Stelle, automation/lib/fuellung.mjs (kunstfaserStellen). Der Import wendet sie auf jeden neuen Text an, dieser Lauf auf den Bestand; texte_von_hand.py lehnt das Wort ab.
 DAZU SEIT 30.12.2026: «Sohle aus Rindersehnen» (牛筋底, «beef tendon sole») ist eine Gummisohle; gleiche Regel, gleicher Lauf (94 Schuhe).
+DAZU SEIT 31.12.2026: wörtlich übersetzte Modewörter («Lotusblatt-Saum» = Rüschen, «Laternenärmel» = Ballonärmel, «Gold-Samt» = Samt, «Lotuswurzelrosa» = Altrosa, «Ein-Wort-Schnalle» = Riemenschnalle …).
 NUR MELDEN: «Perlbaumwolle», «Pearl/Space Cotton» — je nach Ware Schaumstoff (Tasche), Kunstfaser (Kissen) oder Piqué (Poloshirt), das entscheidet ein Mensch.
     python3 automation/watte_wort_wache.py --selbsttest
     python3 automation/watte_wort_wache.py [--neu TAGE]                 # Probelauf über neue Artikel (Vorgabe 3 Tage)
@@ -22,7 +23,9 @@ HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
 BERICHT = os.path.join(os.path.dirname(HIER), "dropship", "_watte_wort.tsv")
 NODE = "/opt/node22/bin/node"
 HAND = re.compile(r"(?<![A-Za-zÄÖÜäöü])(?:(?:Perl|Kristall)baumwoll\w*|(?:Pearl|Space)[\s\u00a0\u202f\u2010-\u2013-]*Cotton|Rindersehnenleder)", re.I)
-VIELLEICHT = re.compile(r"PP[\s\u00a0\u202f\u2010-\u2013-]*(?:baumwoll|cotton)|(?:rinder|kuh|ochsen)[\s-]?sehne|beef[\s-]tendon|sehnen-?(?:sohle|material)", re.I)   # 30.12.2026: «Sohle aus Rindersehnen» = Gummisohle
+VIELLEICHT = re.compile(r"PP[\s\u00a0\u202f\u2010-\u2013-]*(?:baumwoll|cotton)|(?:rinder|kuh|ochsen)[\s-]?sehne|beef[\s-]tendon|sehnen-?(?:sohle|material)"
+                        r"|lotus(?!rosa|blüt)|laternen[\u2010-\u2013-]?ärmel|puppen[\u2010-\u2013-]?kragen|gold[\u2010-\u2013-]?(?:samt|velours)|fischschwanz|(?:ein|1)[\u2010-\u2013 -]wort[\u2010-\u2013 -]"
+                        r"|(?:sieben|neun|fünf|[579])[\u2010-\u2013 -]?punkte?[\u2010-\u2013 -]?(?:ärmel|hose|länge|lang|stil)|neuntel|fleisch(?:rosa|farb)", re.I)   # 30.12.2026: «Sohle aus Rindersehnen» = Gummisohle
 JS = """import {kunstfaserStellen as s} from '%s/lib/fuellung.mjs'; let r=''; for await (const x of process.stdin) r+=x;
 const {texte,pp}=JSON.parse(r); process.stdout.write(JSON.stringify(texte.map((t,i)=>s(t,{pp:pp[i]}))));""" % HIER
 

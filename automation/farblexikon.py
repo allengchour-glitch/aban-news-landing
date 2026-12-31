@@ -49,6 +49,13 @@ EN2DE = {
  "coffee color":"Kaffeebraun","black gray":"Schwarz/Grau","black grey":"Schwarz/Grau",
  "jean blue":"Jeansblau","sea blue":"Meeresblau","fruit green":"Hellgrün",
  "lemon yellow":"Zitronengelb","ginger":"Ingwer","rust":"Rost","haze blue":"Rauchblau",
+ # 31.12.2026: wörtlich übersetzte chinesische Farbnamen. 24 Artikel boten «Reis» an, 12 «Fleischrosa»:
+ # 米色 «Rice» = Beige, 肉色 «Flesh/Meat» = Hautton, 豆沙 «Bean Paste» und 藕粉 «Lotus Root» = Altrosa, 香芋 «Taro» = helles Lila.
+ "rice":"Beige","rice white":"Cremeweiss","rice color":"Beige","warm rice":"Beige","elegant rice":"Beige",
+ "bean paste":"Altrosa","red bean paste":"Altrosa","bean paste pink":"Altrosa","sweetened bean paste":"Altrosa",
+ "lotus root":"Altrosa","lotus root pink":"Altrosa","lotus root starch":"Altrosa",
+ "flesh pink":"Nude-Rosa","meat pink":"Nude-Rosa","skin pink":"Nude-Rosa","flesh color":"Hautfarben","skin color":"Hautfarben","meat color":"Hautfarben",
+ "taro purple":"Helllila","rusty red":"Rostrot","rust red":"Rostrot",
 }
 
 # Eigenständige deutsche Farbwörter, die auf kein Grundfarbwort enden.

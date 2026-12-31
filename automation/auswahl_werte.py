@@ -690,6 +690,16 @@ def normalisiere_ki(name, werte):
     return name, werte
 
 
+# Wörtlich übersetzte Farb- und Bauteilnamen (31.12.2026: «Reis» statt Beige bei 24 Artikeln, «Mitesser-Set» statt schwarzer Totenkopf).
+# (englisches Muster, deutsches Unsinnswort, was es heisst); Kochsachen und Pflegegeräte behalten ihr Wort.
+SINNFEHLER = [(re.compile(o, re.I), re.compile(w, re.I), g) for o, w, g in (
+    (r"\brice\b(?!\s*(?:cook|spoon|bowl|ball|paddle|pot|cake|dumpling|mou?ld|bucket|box|washer|dispenser|shop|restaurant))", r"(?<![a-zäöü])reis(?![a-zäöü])", "«Rice» ist die Farbe Beige"),
+    (r"\b(?:flesh|meat)\b(?!\s*(?:grinder|fork|tenderi|hammer|claw|knife|ball|shop|slicer))", r"fleisch", "«Flesh» ist ein Hautton"),
+    (r"\bblack\s?heads?\b(?!\s*(?:remov|vacuum|suction|clean|extract|needle|tool|instrument|mask))", r"mitesser", "«Black head» ist ein schwarzes Kopfteil"),
+    (r"\btablets?\b", r"tabletten", "«Tablet» ist ein Glas, eine Platte oder ein Gerät"),
+    (r"\b(?:jin|catt(?:y|ies))\b", r"(?<![a-zäöü])jin(?![a-zäöü])", "1 Jin = 0,5 kg, umrechnen"))]
+
+
 def pruefe_ki(original, name, werte):
     """Harte Prüfung einer KI-Übersetzung → None (gut) oder Grund."""
     if name not in KI_NAMEN:
@@ -710,6 +720,9 @@ def pruefe_ki(original, name, werte):
             return f"Mass-«×» verändert: {o!r} → {w!r}"
         if _bereich(o) and not _bereich(w):
             return f"Bereich ging verloren: {o!r} → {w!r}"
+        for muster, unsinn, sinn in SINNFEHLER:
+            if muster.search(o) and unsinn.search(w):
+                return f"wörtlich übersetzt: {w!r}, {sinn}"
         if EN_REST.search(w):
             return f"englisches Restwort: {w!r}"
         # wörtlich übernommene Originalwörter sind unübersetzt — ausser Kürzel (USB, LED), Codes und gleich geschriebene
@@ -1153,7 +1166,17 @@ def selbsttest():
                  ((["Carrot", "Parrot"], "Motiv", ["Carrot", "Papagei"]), "englisch"),            # endet auf «rot» ≠ deutsch
                  ((["Roland Purple", "Navy Blue"], "Farbe", ["Roland-Lila", "Marineblau"]), "englisch"),   # 罗兰 = Violett
                  ((["Star Xuan", "Star Light"], "Motiv", ["Stern Xuan", "Sternenlicht"]), "englisch"),
-                 ((["Red Body", "Green Body"], "Ausführung", ["Body · Rot", "Body · Grün"]), "englisch")]
+                 ((["Red Body", "Green Body"], "Ausführung", ["Body · Rot", "Body · Grün"]), "englisch"),
+                 # 31.12.2026: wörtlich übersetzte Farb- und Bauteilnamen (standen so im Shop) …
+                 ((["Grey Rice", "Black"], "Farbe", ["Grau Reis", "Schwarz"]), "wörtlich"),
+                 ((["Deep Flesh", "White"], "Farbe", ["Tiefes Fleisch", "Weiss"]), "wörtlich"),
+                 ((["Black Head Set A", "Gold Head Set A"], "Farbe", ["Schwarz Mitesser-Set A", "Gold Kopfset A"]), "wörtlich"),
+                 ((["Green Yellow Tablets", "Blue"], "Farbe", ["Grün-Gelb Tabletten", "Blau"]), "wörtlich"),
+                 ((["S 1-4 Jin", "M 4-8 Jin"], "Grösse", ["S, 1–4 Jin", "M, 4–8 Jin"]), "wörtlich"),
+                 # … Kochsachen und Pflegegeräte behalten ihr Wort
+                 ((["Rice Bowl", "Plate"], "Ausführung", ["Reis-Schale", "Teller"]), None),
+                 ((["Meat Grinder", "Slicer"], "Ausführung", ["Fleischwolf", "Hobel"]), None),
+                 ((["Blackhead Remover White", "Blackhead Remover Black"], "Ausführung", ["Mitesser-Entferner Weiss", "Mitesser-Entferner Schwarz"]), None)]
     for (orig, name, werte), soll in ki_faelle:
         g = pruefe_ki(orig, *normalisiere_ki(name, werte))
         if (soll is None) != (g is None) or (soll and soll.lower() not in (g or "").lower()):

@@ -73,12 +73,51 @@ const SCHUH = /sohle|schuh|sandal|stiefel|pantolette|pumps|slipper|loafer|baller
 const SEHNE = [[new RegExp(`(?<!\\p{L})(?:${RIND})?(?:Sehnen?|Tendons?)${LUECKE}*Sohle(n?)(?!\\p{L})`, 'giu'), (m, n) => 'Gummisohle' + n],
   [/(?<=\p{Ll}{3})er\s(?:Rinder|Kuh|Ochsen)sehne(?!\p{L})/gu, () => 'em Gummi'],
   [new RegExp(`(?<!\\p{L})(?:${RIND}(?:Sehnen?|Tendons?)(?:${LUECKE}*(?:material|imitat|optik|gummi))?|Sehnen-?material)(?!\\p{L})`, 'giu'), () => 'Gummi']];
+// 31.12.2026: wörtlich übersetzte Modewörter aus den Lieferantennamen (rund 250 Artikel, jede Fundstelle gelesen). 荷叶边 «lotus leaf edge» = Rüschen, 灯笼袖 «lantern sleeve» = Ballonärmel,
+// 娃娃领 «doll collar» = Bubikragen, 金丝绒 «gold velvet» = Samt (nicht goldfarben), 鱼尾 «fish tail» = Meerjungfrau-Schnitt, 一字扣 «one-word buckle» = Riemen mit Schnalle, 一字批 = Schlitz-Schraubendreher,
+// 七分袖 / 九分裤 / 五分裤 = Dreiviertelärmel / 7/8-Hose / Knielänge, 藕粉 «lotus root» = Altrosa, 肉粉 = Nude-Rosa. Echte Lotusblätter (Schale, Kissen) und echte Fischschwänze (Pinsel, Kette) bleiben.
+const S = '[\\u2010-\\u2013-]?', LB = `(?<!\\p{L})Lotus(?:blatt|blätter)?${S}`, klein = x => String(x || '').toLowerCase();
+const MODE = [
+  [new RegExp(`(?<!\\p{L})Lotus(?:blatt|blätter)${S}(?=Rüschen)`, 'gu'), () => ''],
+  [new RegExp(`${LB}(saum|kragen|volant|besatz|ärmeln?)(?!\\p{Ll})`, 'giu'), (m, w) => 'Rüschen' + klein(w)],
+  [new RegExp(`(?<!\\p{L})Laternen${S}(ärmeln?)(?!\\p{L})`, 'giu'), (m, w) => 'Ballon' + klein(w)],
+  [new RegExp(`(?<!\\p{L})Puppen${S}(kragen)(?!\\p{L})`, 'giu'), (m, w) => 'Bubi' + klein(w)],
+  [new RegExp(`(?<!\\p{L})Gold${S}(?:Samt|Velours)(?!\\p{Ll})`, 'giu'), () => 'Samt'],
+  [new RegExp(`(?<!\\p{L})Fischschwanz${S}(strickkleid|kleid|rock)(e[sn]?|s)?(?!\\p{L})`, 'giu'), (m, w, e) => 'Meerjungfrau-' + w[0].toUpperCase() + klein(w.slice(1)) + (e || '')],
+  [new RegExp(`(?<!\\p{L})Fischschwanz${S}(?:saum|umfang)(?!\\p{L})`, 'giu'), () => 'Glockensaum'],
+  [/(?<!\p{L})(?:Ein|1)[\u2010-\u2013 -]Wort[\u2010-\u2013 -](?:Schnallen)?verschluss(es)?(?!\p{L})/giu, (m, e) => 'Schnallenverschluss' + (e || '')],
+  [/(?<!\p{L})(?:Ein|1)[\u2010-\u2013 -]Wort[\u2010-\u2013 -]Schnallenriemen(?!\p{L})/giu, () => 'Schnallenriemen'],
+  [/(?<!\p{L})(?:Ein|1)[\u2010-\u2013 -]Wort[\u2010-\u2013 -]Schnalle(?!\p{L})/giu, () => 'Riemenschnalle'],
+  [/(?<!\p{L})(?:Ein|1)[\u2010-\u2013 -]Wort[\u2010-\u2013 -]Riemen(?!\p{L})/giu, () => 'Querriemen'],
+  [/(?<!\p{L})(?:Ein|1)[\u2010-\u2013 -]Wort[\u2010-\u2013 -]Buckle(?!\p{L})/giu, () => 'Riemen mit Schnalle'],
+  [/(?<!\p{L})(?:Ein|1)[\u2010-\u2013 -]Wort-(?=,| und (?:Kreuz|Y|Torx))/giu, () => 'Schlitz-'],
+  [/(?<!\p{L})(?:Sieben|7)[\u2010-\u2013 -]?Punkte?[\u2010-\u2013 -]?ärmel(n)?(?!\p{L})/giu, (m, e) => 'Dreiviertelärmel' + (e || '')],
+  [/(?<!\p{L})(?:Neun|9)[\u2010-\u2013 -]?Punkte?[\u2010-\u2013 -]?(hosen?|ärmellänge|ärmeln?|länge)(?!\p{L})/giu, (m, w) => '7/8-' + w[0].toUpperCase() + klein(w.slice(1))],
+  [/(?<!\p{L})Neuntel[\u2010-\u2013-]?(hosen?|ärmeln?|länge)(?!\p{L})/giu, (m, w) => '7/8-' + w[0].toUpperCase() + klein(w.slice(1))],
+  [/(?<!\p{L})im (?:Fünf|5)[\u2010-\u2013 -]?Punkt[\u2010-\u2013 -]?Stil(?!\p{L})/giu, () => 'in Knielänge'],
+  [/(?<!\p{L})(?:Fünf|5)[\u2010-\u2013 -]?Punkt[\u2010-\u2013 -]?lang(?!\p{L})/giu, () => 'knielang'],
+  [/(?<!\p{L})(?:Fünf|5)[\u2010-\u2013 -]?Punkt[\u2010-\u2013 -]?(?:hosen)?länge(?!\p{L})/giu, () => 'Knielänge'],
+  [/(?<!\p{L})(?:Fünf|5)[\u2010-\u2013 -]?Punkt[\u2010-\u2013 -]?hose(?!\p{L})/giu, () => 'Hose in Knielänge'],
+  [/(?<!\p{L})(?:Fünf|5)[\u2010-\u2013 -]?Punkt[\u2010-\u2013 -]?ärmeln(?!\p{L})/giu, () => 'halblangen Ärmeln'],
+  [new RegExp(`(?<!\\p{L})(?<!(?:für|von|mit|aus)\\s)(?:Duftendes\\s)?Lotuswurzel${S}beige(?!\\p{L})`, 'giu'), () => 'Rosabeige'],
+  [new RegExp(`(?<!\\p{L})(?<!(?:für|von|aus)\\s)(?:Duftendes\\s)?Lotuswurzel(?:${S}(?:rosa|pulver|puder|stärke|congee|farben?|farbton))?(?![\\p{L}\\u2010-\\u2013-])`, 'giu'), () => 'Altrosa'],
+  [/(?<!\p{L})Fleischrosa(?!\p{L})/giu, () => 'Nude-Rosa'],
+  [/(?<!\p{L})Fleischfarben?(?!\p{L})/gu, () => 'Nude']];
+// Nur wo der Text von Kleid oder Rock spricht: «Fischschwanz-Silhouette», «im Fischschwanz-Stil»
+const FISCH = [[new RegExp(`(?<!\\p{L})Fischschwanz${S}(silhouette|stil|schnitt|form)(?!\\p{L})`, 'giu'), (m, w) => 'Meerjungfrau-' + w[0].toUpperCase() + klein(w.slice(1))]];
+function modewortStellen(t) {
+  const aus = [], frei = m => !aus.some(([i, a]) => m.index < i + a.length && i < m.index + m[0].length);
+  if (!/lotus|laternen|puppen|gold|fischschwanz|wort|punkt|neuntel|fleisch/i.test(t)) return aus;
+  for (const [re, f] of /(?<!be)(?:kleid(?!ung)|rock(?!en))/i.test(t) ? [...MODE, ...FISCH] : MODE) for (const m of t.matchAll(re)) if (frei(m)) aus.push([m.index, m[0], f(...m)]);
+  return aus;
+}
 /** [[Stelle, alt, neu], …] in Textreihenfolge. pp=true: der Lieferant nennt die Füllung «PP cotton», dann ist auch «Baumwollfüllung» Kunstfaser. */
 export function kunstfaserStellen(text, { pp = false } = {}) {
   const t = String(text || ''), aus = [];
   for (const m of t.matchAll(PPB)) aus.push([m.index, m[0], ppErsatz(...m)]);
   if (pp || aus.length) for (const [re, f] of NACHBAR) for (const m of t.matchAll(re)) if (!aus.some(([i, a]) => m.index < i + a.length && i < m.index + m[0].length)) aus.push([m.index, m[0], f(...m)]);
   if (SCHUH.test(t)) for (const [re, f] of SEHNE) for (const m of t.matchAll(re)) if (!aus.some(([i, a]) => m.index < i + a.length && i < m.index + m[0].length)) aus.push([m.index, m[0], f(...m)]);
+  for (const s of modewortStellen(t)) if (!aus.some(([i, a]) => s[0] < i + a.length && i < s[0] + s[1].length)) aus.push(s);
   return aus.sort((a, b) => a[0] - b[0]);
 }
 export function kunstfaserWort(text, opt = {}) {
