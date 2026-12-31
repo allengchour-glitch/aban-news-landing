@@ -1146,7 +1146,7 @@ def _test_kern(ok, T, regel, regel_schreiben):
             "cj_category_fill.mjs": "import", "cj_sku_import.mjs": "import", "cj_specs_backfill.mjs": "import",
             "cj_video_backfill.mjs": "import", "cj_video_reel_engine.mjs": "import", "cj_versand_ch_sichtbar.py": "import",
             "cj_versand_ch_guard.py": "import", "auswahl_fehlt_messen.py": "import", "auswahl_nachruesten.py": "import",
-            "cj_variantenbild.mjs": "import", "schulstart_import.mjs": "import", "cj_kosten_backfill.mjs": "import",
+            "cj_variantenbild.mjs": "import", "variantenbild_galerie.py": "import", "schulstart_import.mjs": "import", "cj_kosten_backfill.mjs": "import",
             "akku_hol.py": "pflicht", "-c": "pflicht", "-": "pflicht", "?": "pflicht"}
     falsch = [(n, klasse(n, echt, {}), k) for n, k in soll.items() if klasse(n, echt, {}) != k]
     ok(not falsch, f"echte Klassen: {len(soll)} Namen aus dem Takt-Protokoll richtig eingeordnet {falsch[:3]}")

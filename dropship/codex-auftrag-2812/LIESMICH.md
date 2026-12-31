@@ -39,7 +39,7 @@ REGELN
 
 Pakete 1 bis 5 sind geprüft (Stichprobe 36 von 36 richtig) und im Shop. **Jetzt: alle Pakete `ein_N.jsonl`, zu denen es noch kein `aus_N.jsonl` gibt, der Reihe nach, ohne Rückfrage.**
 
-0. **Reihenfolge (Stand 31.12.2026): zuerst Paket 107 und alle späteren (neue Ware, sie steht zuoberst im Shop), dann 81 bis 84 (Namen statt Nummern bei Geräten, Werkzeug und Haushalt), dann 41 bis 77, zuletzt 85 bis 106.**
+0. **Reihenfolge (Stand 31.12.2026): zuerst Paket 107 und alle späteren (falsche Farben in der Galerie und neue Ware), dann 81 bis 84 (Namen statt Nummern bei Geräten, Werkzeug und Haushalt), dann 41 bis 77, zuletzt 85 bis 106.**
 1. Hole vor dem Start und nach je zehn Paketen den neuesten Stand von `claude/luxestyle-status-tztnn1`. Dort kommen neue Pakete dazu.
 2. Liefere jedes fertige Paket sofort als eigenen Commit in die bestehende Entwurfs-PR (`codex/titel-texte-2812`). Nichts zusammenführen, nichts veröffentlichen.
 3. Prüfe jedes Paket mit dem Befehl oben, bis «sauber» dasteht.
@@ -71,6 +71,12 @@ Neu ist das Feld `bild_weg` (oben beschrieben). Unter `melden` nur, was eine Kun
 **Auch verboten (neu seit 31.12.2026):** Nagelgeräte und Nägel mit Treibladung (Pulver), elektrische Ohrspül- und Ohrsauggeräte, Geschenksets mit Parfum, Sets mit Serum oder Creme ohne lesbare Inhaltsangaben, Ware mit verpixelter Stelle am Produkt (dort war ein Markenlogo). **Erlaubt:** Uhren, bei denen die Kamera offen genannt ist.
 
 **`bild_weg` bei einem Bild, das zu einer Ausführung gehört:** geht auch, nenne im Grund die Bildnummer, die dieselbe Ausführung sauber zeigt («fremdes Logo, sauber auf Bild 6»). Gibt es keines, schreib «kein Ersatz».
+
+**Pakete mit «farbe:» im Feld `befund` (107 bis 109, neu seit 31.12.2026):** Diese Artikel haben keine Farb- oder Motivwahl, nur Grössen. Bild 1 zeigt genau die Ausführung, die verschickt wird. `bilder` enthält hier die ganze Galerie (bis zehn Bilder).
+- Zeigt ein anderes Bild dieselbe Ware in einer ANDEREN Farbe oder mit einem anderen Motiv, nimm es mit `bild_weg` heraus, Grund «andere Farbe, nicht lieferbar». Bild 1 bleibt immer.
+- Zeigt ein Detailbild (Stoff, Naht, Rückseite, Masstabelle) eine andere Farbe, lass es stehen, wenn es sonst kein solches Detail gibt.
+- Nennt der Titel oder Text eine Farbe oder ein Motiv, das nicht zu Bild 1 passt («in Lavendel», auf dem Bild Grün), schreib Titel und Text neu. Sonst `lassen`.
+- Bei «Malen nach Zahlen» und ähnlichen Sets gehören Bilder von Leinwand, Farben und Pinsel dazu.
 
 **Pakete mit «bild:» im Feld `befund`:** Titel und Text stimmen meist. Dann genügt `{"id":"…","lassen":true,"hauptbild":3}`, also nur das bessere Hauptbild. Zeigt kein anderes Bild die Ware klarer: `{"id":"…","lassen":true}`.
 

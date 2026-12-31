@@ -1,33 +1,29 @@
-# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-28 21:38 UTC
+# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-31 01:59 UTC
 
-Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 67262 aktive · Produkte geändert: 554 · Alt-Texte: 4811 · Fehler: 0 · offen für den nächsten Lauf: 8181
+Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 66470 aktive · Produkte geändert: 347 · Alt-Texte: 2462 · Fehler: 0 · offen für den nächsten Lauf: 13438
 
-## anderer titel (546 Produkte)
+## anderer titel (343 Produkte)
 
-- «Sporttaschen mit Affen-Motiv für Brust und Schuhe – Bild 6 | LuxeStyle» → «Sporttasche mit Affenmotiv in zwei Ausführungen – Bild 6 | LuxeStyle»
-- «Wellen-Lockenstab mit drei Heizrollen – Bild 4 | LuxeStyle» → «Welleneisen mit drei parallelen Heizstäben – Bild 4 | LuxeStyle»
-- «Gesichtssprüher mit Hochdruck, Schwarz oder Weiss – Bild 4 | LuxeStyle» → «Airbrush für die Gesichtspflege mit Mini-Kompressor – Bild 4 | LuxeStyle»
-- «Sandalen mit Blockabsatz, champagnerfarben – Bild 1 | LuxeStyle» → «Slingback-Ballerinas mit kleinem Blockabsatz – Bild 1 | LuxeStyle»
-- «Rundes, atmungsaktives Sitzkissen aus Memory-Schaum – Bild 1 | LuxeStyle» → «Ring-Sitzkissen aus Memory-Schaum, 45 × 41 cm – Bild 1 | LuxeStyle»
-- «Midikleid im Patchwork-Look, kurzärmlig – Bild 5 | LuxeStyle» → «Midikleid für Damen mit gestreiften Keileinsätzen – Bild 5 | LuxeStyle»
-- «Rundes Sitzkissen in Blütenform – Bild 2 | LuxeStyle» → «Zierkissen in Blütenform, als Schleife oder eckig – Bild 2 | LuxeStyle»
-- «Teller-Set aus Keramik – Bild 2 | LuxeStyle» → «Geschirr-Set aus Keramik mit Tellern und Schalen – Bild 2 | LuxeStyle»
-- «Gesichtscreme mit Retinol – Bild 2 | LuxeStyle» → «Gesichtspflege-Set mit Retinol, 6-teilig – Bild 2 | LuxeStyle»
-- «Nacken- und Schultermassagegerät mit Wärme – Bild 3 | LuxeStyle» → «Rotlicht-Auflage für Nacken und Schultern mit Wärme – Bild 3 | LuxeStyle»
-- «Langes Sommerkleid mit weitem Rock – Bild 1 | LuxeStyle» → «Weites Midikleid mit Zickzackmuster und Knopfleiste – Bild 1 | LuxeStyle»
-- «Gestreiftes Poloshirt – Bild 1 | LuxeStyle» → «Langarmhemd für Herren mit grafischem Linienmuster – Bild 1 | LuxeStyle»
+- «Vitamin C Suit 5-teiliges Reinigungsset | LuxeStyle» → «Vitamin-C-Pflegeset, 5-teilig | LuxeStyle»
+- «DODO DEER Holz-Kalenderuhr | LuxeStyle» → «Holzarmbanduhr mit Datumsfenster und Gliederband | LuxeStyle»
+- «Aluminium Sporen für Reitsport | LuxeStyle» → «Steigbügel aus Aluminium mit breiter Trittfläche, Paar | LuxeStyle»
+- «Velvet Mist Multi-Zweck Creme Lippenlack – Bild 2 | LuxeStyle» → «Samtmatter Lippenstift, cremig – Bild 2 | LuxeStyle»
+- «Tauchcomputer Smartwatch für Herren | LuxeStyle» → «Smartwatch für Herren mit rundem Touchscreen, 46 mm | LuxeStyle»
+- «Clover Blossom Wimpernverlängerung – Bild 1 | LuxeStyle» → «Wimpernverlängerungen in Fächerform – Bild 1 | LuxeStyle»
+- «Damen Armband mit Zirkonia, rund | LuxeStyle» → «Tennisarmband mit runden Zirkonia, 18 cm | LuxeStyle»
+- «Erdbeer Hautverjüngungscreme – Bild 1 | LuxeStyle» → «Peeling-Creme mit Glykol- und Milchsäure – Bild 1 | LuxeStyle»
+- «Ovale Damenring mit Diamant-Setting | LuxeStyle» → «Ovaler Damenring mit funkelndem Stein | LuxeStyle»
+- «Gesichtsreinigungs- und Lifting-Gerät | LuxeStyle» → «Gesichtsreinigungs- und Massagegerät für zu Hause | LuxeStyle»
+- «Halsstraffungsgerät mit Mikrostrom & Photonen – Bild 5 | LuxeStyle» → «Halsmassagegerät mit Mikrostrom und LED-Licht – Bild 5 | LuxeStyle»
+- «Creative Speed Ford Fiesta WRC Modellauto | LuxeStyle» → «Klemmbaustein-Modell Rallye-Auto in Weiss und Blau | LuxeStyle»
 
-## titel+zusatz (7 Produkte)
+## titel+zusatz (3 Produkte)
 
-- «Faltbarer Basketballkorb mit Saugnapf/Haken – Bild 1 | LuxeStyle» → «Faltbarer Basketballkorb mit Saugnapf – Bild 1 | LuxeStyle»
-- «Küchenarmatur ausziehbar, Schwarz – Bild 3 | LuxeStyle» → «Küchenarmatur ausziehbar – Bild 3 | LuxeStyle»
-- «Leder Freizeit-Sneaker Schwarz | LuxeStyle» → «Leder Freizeit-Sneaker | LuxeStyle»
-- «Herren Langarmshirt V-Ausschnitt Weiss | LuxeStyle» → «Herren Langarmshirt V-Ausschnitt | LuxeStyle»
-- «Mechanische Holzuhr mit grauem Armband | LuxeStyle» → «Mechanische Holzuhr | LuxeStyle»
-- «Selbstklebende Wandpolsterung Soft Wrap | LuxeStyle» → «Selbstklebende Wandpolsterung | LuxeStyle»
-- «Halsband für Hunde, Samt, Himmelblau | LuxeStyle» → «Halsband für Hunde, Samt | LuxeStyle»
+- «Pferdezaumzeug aus PU-Leder, schwarz | LuxeStyle» → «Pferdezaumzeug aus PU-Leder | LuxeStyle»
+- «Retro 8-Bit Mini-Konsole mit 620 Spielen – Bild 3 | LuxeStyle» → «Retro 8-Bit Mini-Konsole – Bild 3 | LuxeStyle»
+- «Geometrische Halskette im Sweet-Cool-Stil | LuxeStyle» → «Geometrische Halskette | LuxeStyle»
 
 ## titel gekürzt (1 Produkte)
 
-- «Grosse Bausteine | LuxeStyle» → «Grosse Bausteine mit elektrischer Drehscheibe | LuxeStyle»
+- «Rettungsschere mit feiner Zahnung – Bild 5 | LuxeStyle» → «Rettungsschere mit feiner Zahnung und Tasche – Bild 5 | LuxeStyle»
 
