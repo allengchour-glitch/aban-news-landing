@@ -49,6 +49,7 @@ export const welten=reise.map(([titel,tipp,daten],welt)=>daten.map(([name,par,x,
 export const bahnen=alle.slice(0,18),gipfel=alle.slice(18,21).map((b,nr)=>({...b,nr,cup:true}));
 export const tropen=alle.slice(21).map((b,nr)=>({...b,nr,tropen:true}));
 export function hoehe(b,x,z){
+ if(b.werk)return .58*(1-Math.sin(Math.min(1,Math.max(-1,z/2.2))*Math.PI/2));
  if(!b.berg)return 0;
  const [,a,c,r,h]=b.berg;
  const q=Math.max(0,1-((x-a)**2+(z-c)**2)/(r*r));
@@ -95,6 +96,12 @@ export function tick(b,k){
  k.ton='';k.t+=dt;
  if(k.t>15){k.fertig=true;return}
  if(k.loop){looping(k,dt);return}
+ if(b.werk){
+  if(!k.y&&Math.abs(k.z)<2.2)k.vz+=2.66*Math.cos(k.z*Math.PI/4.4)*dt;
+  const winkel=bruecke(k.t);
+  const breite=Math.min(2.32*Math.cos(winkel),.32/Math.max(.001,Math.tan(winkel)));
+  if(k.y<.3)wand(k,-1.16,1,-1.16+breite,1,r+.09);
+ }
  if(b.berg&&k.y===0){
   const [,a,c,r,h]=b.berg,dx=k.x-a,dz=k.z-c;
   const grad=4*h*Math.max(0,1-(dx*dx+dz*dz)/(r*r))/(r*r);
@@ -179,3 +186,14 @@ export function ballkontakt(a,b){
  a.vx-=impuls*nx;a.vz-=impuls*nz;b.vx+=impuls*nx;b.vz+=impuls*nz;
  return impuls>.18;
 }
+
+// Die Übungsbahn hat zwei Terrassen und eine schwenkende Brücke.
+// Phasen laufen je Schlag in Simulationszeit, auch bei einer Wiederholung.
+export const uebung={
+ ...grundriss(['Mühlwerk',5,[0,5.5],[0,-5.44],weit,[
+  ['pilz',-1.76,3.35,.53],['pilz',1.76,3.35,.53],
+  ['b',-3.4,1,-1.19,1],['b',1.19,1,3.4,1],
+  ['berg',0,0,1,0],['sand',-2.18,-3.25,.91,.7],['eis',2,-3.36,.83,.86]
+ ]],0),werk:true,titel:'Training',tipp:'Die Brücke öffnet beim Schlag',welt:5,thema:5
+};
+export const bruecke=t=>Math.sin(Math.min(1,t/1.35)*Math.PI)**2*1.49;

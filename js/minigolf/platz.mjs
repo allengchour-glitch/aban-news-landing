@@ -1,10 +1,11 @@
-import {landschaft} from './landschaft.mjs?v=d45671fba2e8';
-import {panorama} from "./panorama.mjs?v=bfe91881bba0";
+import {parkSzene} from './park.mjs?v=48d497e19123';
+import {landschaft} from './landschaft.mjs?v=a4f8193ccac9';
+import {panorama,motive} from "./panorama.mjs?v=974417734666";
 import {inselwelt} from "./tropen.mjs?v=1";
-import {golfer,golfbaelle} from './golfer.mjs?v=1';
+import {golfer,golfbaelle} from './golfer.mjs?v=d526162a20a2';
 import {siedlung} from './siedlung.mjs?v=6';
-import {hoehe,schlag,tick} from './physik.mjs?v=6b12e1a3126b';
-import {farben} from './bild.mjs?v=8e7285596d22';
+import {hoehe,bruecke,schlag,tick} from './physik.mjs?v=9fabcab20f1f';
+import {farben} from './bild.mjs?v=97aafbee3945';
 const pi=Math.PI;
 export function platz(feld){
  const T=window.THREE;
@@ -48,6 +49,9 @@ export function platz(feld){
  const kiesel=new T.IcosahedronGeometry(1,0),pfosten=new T.CylinderGeometry(1,1,1,8);
  const kulisse={...werkzeug,zyl:(p,c,x,y,z,r,h)=>mesh(p,pfosten,c,x,y,z,r,h,r),oval:(p,c,...a)=>mesh(p,kiesel,c,...a)};
  const leben=siedlung(werkzeug),insel=inselwelt(kulisse,welt),reise=panorama(kulisse,welt);
+ const extras=motive(kulisse,welt);
+ const mitspieler=[],outfits=[0,1,2,3];
+ let einflug=0,zoom=0;
  const ansichten=['stadt','person','ego','karte'];
  let sicht='stadt';
  const marke=mesh(welt,new T.RingGeometry(.29,.326,48),schirm,0,.023,0);
@@ -126,7 +130,7 @@ export function platz(feld){
     if(freieSicht>0. && -mitte.z<freieSicht && instanceMatrix[3].y>.38)gl_Position=vec4(2.,2.,2.,1.);
    #endif`);
  };
- function buendeln(){
+ function buendeln(brett){
   brett.updateMatrixWorld(true);
   const alle=new Map();
   brett.traverse(m=>{
@@ -216,6 +220,10 @@ export function platz(feld){
   insel.bauen(brett,b);reise.bauen(brett,b,licht);
   szene.bauen(b,brett,eigen,aufbau);
   if(b.cup)gipfelwelt(b.nr);
+  // Je nach Loch wandert die Sonne von der Morgen- auf die Abendseite.
+  if(b.nr%3===2)licht.color.lerp(new T.Color('#ffac79'),.34);
+  licht.position.x*=b.nr%3===1?-1:1;
+  extras.bauen(b,brett);einflug=performance.now();zoom=0;
   boden(b);
   const [x,z]=b.ziel;fahne.position.set(x,hoehe(b,x,z)+.013,z);
   zyl(brett,weiss,x,fahne.position.y,z,.369,.028);
@@ -271,7 +279,7 @@ export function platz(feld){
    }
    m.material=torFarben.get(alt);
   });
-  buendeln();
+  buendeln(brett);
   groesse();
  }
  let faktor=software?.875:1,w=0,h=0,schattenAb=0,langsamSeit=0,schnellSeit=0;
@@ -322,7 +330,10 @@ export function platz(feld){
   const distanz=Math.hypot(vx-b.ziel[0],vz-b.ziel[1]);
   const zielZoom=t&&ball&&modus==='person'?Math.max(0,1-distanz/3.6):0;
   naehe+=(zielZoom-naehe)*(1-Math.exp(-6*dt));
-  const fov=ego?73:53;
+  if(ball||zug||!t)einflug=-1000;
+  const anflug=!start&&modus==='stadt'?Math.max(0,1-(jetzt-einflug)/1100)**2:0;
+  zoom+=((t&&zug?1:0)-zoom)*(1-Math.exp(-10*dt));
+  const fov=ego?73:53-zoom*3;
   if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
   // Im Durchgang bleiben nur die kollidierenden Banden stehen.
   if(torTiefe!==null){
@@ -341,7 +352,7 @@ export function platz(feld){
    cam.lookAt(0,0,2.4);
   }else if(modus==='stadt'||modus==='karte'){
    const abstand=Math.max(b.titel?20.5:b.tropen?19.3:18.5,9.42/breite),mitte=b.xxl?Math.max(-11,Math.min(11,cz-2.1)):b.titel?.92:b.tropen?.44:1.15;
-   cam.position.set(0,abstand*.785,abstand*.621+mitte);
+   cam.position.set(anflug*3,abstand*(.785+.19*anflug),abstand*.621+mitte-anflug*(b.xxl?8:2));
    cam.lookAt(0,0,mitte);
   }else if(ego){
    schnitt.value=1.06;
@@ -358,6 +369,17 @@ export function platz(feld){
    cam.rotation.set((b.tropen||b.titel?-.449:-.507)-.109*f-.102*naehe,-winkel,0,'YXZ');
    if(!start)schnitt.value=Math.hypot(h,dist)-1.27;
   }
+  const jubel=effekte.find(e=>e.anfang&&e.art==='loch');
+  const pech=effekte.find(e=>e.anfang&&e.art==='wasser');
+  if(t&&jubel&&!ball&&stand.balls.every(q=>q.aus)&&modus!=='karte'){
+   const a=Math.min(1,(jetzt-jubel.t)/610),u=a*a*(3-2*a);
+   const [x,z]=b.ziel;
+   cam.position.lerp(hang.set(x+3.4*Math.sin(a),hoehe(b,x,z)+3.6,z+4*Math.cos(a)),u);
+   const ziel=cam.quaternion.clone();
+   cam.lookAt(x,hoehe(b,x,z)+.3,z);
+   cam.quaternion.slerp(ziel,1-u);
+  }
+  extras.zeit(t,b,bruecke(ball?.t||0),faktor<.8);
   leben(t,b);insel.zeit(t);reise.zeit(t);
   kopf.visible=!ego;
   for(const bein of spieler.schritte)bein.visible=!ego;
@@ -371,7 +393,7 @@ export function platz(feld){
   saum.needsUpdate=true;
   figur.visible=!p.aus&&(modus==="stadt"||!ball||zeit<.63);
   figur.position.set(x,hoehe(b,x,z),z);figur.rotation.y=-aim[0];
-  spieler.wechsel(i);
+  spieler.wechsel(outfits[i]);
   const kraft=aim[1]/100;
   const swing=ball?(zeit<0?Math.min(1,-zeit/.135):-Math.sin(Math.min(1,zeit/.55)*pi)):zug;
   arm.rotation.x=-swing*(.26+kraft*.81);
@@ -379,15 +401,29 @@ export function platz(feld){
   kopf.rotation.x=start?-.45:0;
   kopf.rotation.z=(start?.12:-.22)+Math.sin(t*.003)*.024;
   kopf.rotation.y=(start?-1.21:-.23)+.08*Math.sin(t*.002);
-  if(!ball&&effekte.some(k=>k.art==='loch'))ruhe=jetzt;
-  if(!ball&&jetzt-ruhe<600)figur.position.y+=.17*Math.sin((jetzt-ruhe)*pi/600);
+  if(jubel&&t){ruhe=jubel.t;arm.rotation.x=-1.3;kopf.rotation.x=-.37;figur.visible=true}
+  if(pech&&t){kopf.rotation.x=.51;koerper.rotation.z=.1*Math.sin(t*.02)}else koerper.rotation.z=0;
+  for(let j=0;j<Math.max(stand.balls.length,mitspieler.length);j++){
+   if(!mitspieler[j]&&stand.balls.length>1){
+    const gast=golfer(werkzeug,welt);mitspieler[j]=gast;
+   }
+   const gast=mitspieler[j];if(!gast)continue;
+   gast.wechsel(outfits[j]);gast.wurzel.visible=!!stand.balls[j]&&j!==i&&modus!=='ego';
+   if(!gast.wurzel.visible)continue;
+   const seite=j%2?1:-1;
+   gast.wurzel.position.set(seite*3.98,.04,Math.max(b.xxl?-16:-5,Math.min(b.xxl?16:5,cz+Math.floor(j/2)*1.46)));
+   gast.wurzel.rotation.y=-seite*1.56;
+   gast.kopf.rotation.x=.13*Math.cos(t*.002+j);
+   gast.arm.rotation.x=jubel&&t?-1.37+.35*Math.sin(t*.023):0;
+  }
+  if(t&&!ball&&ruhe>0&&jetzt-ruhe<600)figur.position.y+=.17*Math.sin((jetzt-ruhe)*pi/600);
   for(let j=0;j<4;j++){
    const k=kugeln[j],s=stand.balls[j];k.visible=!!s&&!s.aus;
    if(!k.visible)continue;
    const [a,c]=s.pos;
    if(j!==i&&Math.hypot(a-vx,c-vz)<.39)k.visible=false;
-   const dx=vx-k.position.x,dz=vz-k.position.z,weg=Math.hypot(dx,dz);
-   if(j===i&&ball&&weg>0&&weg<1)k.rotateOnWorldAxis(achse.set(dz,0,-dx).normalize(),weg/.175);
+   const dx=(j===i?vx:a)-k.position.x,dz=(j===i?vz:c)-k.position.z,weg=Math.hypot(dx,dz);
+   if(ball&&weg>0&&weg<1)k.rotateOnWorldAxis(achse.set(dz,0,-dx).normalize(),weg/.175);
    if(j===i)k.position.set(vx,hoehe(b,vx,vz)+.175+(ball?.y||0),vz);
    else k.position.set(a,hoehe(b,a,c)+.175+(s.h||0),c);
   }
@@ -445,5 +481,11 @@ export function platz(feld){
   renderer.render(welt,cam);
   return punkt.copy(kugeln[i].position).project(cam);
  }
- return {software,klein,bauen,vorschau,male,get ego(){return sicht==="ego"},kamera(wahl){if(ansichten.includes(wahl))sicht=wahl}};
+ return {trikot:(i,j)=>{outfits[i]=j},park:titel=>{groesse();schnitt.value=0;
+  const park=parkSzene(kulisse,renderer,buendeln,titel);
+  let vorher=0;
+  return {ziel:park.ziel,male(t,orte,ich){
+   const dt=(t-vorher)*.001;vorher=t;
+   budget(dt,orte.some(p=>p.lauf));schnitt.value=0;park.male(t,orte,ich);
+  }}},software,klein,bauen,vorschau,male,get ego(){return sicht==="ego"},kamera(wahl){if(ansichten.includes(wahl))sicht=wahl}};
 }

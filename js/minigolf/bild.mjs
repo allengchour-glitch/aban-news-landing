@@ -1,6 +1,6 @@
-import {farbenReise} from "./panorama.mjs?v=bfe91881bba0";
+import {farbenReise} from "./panorama.mjs?v=974417734666";
 // Feststehende Kamera. Gelände, Holz, Schatten und Vegetation nur beim Bahnwechsel zeichnen.
-import {schlag,tick} from './physik.mjs?v=6b12e1a3126b';
+import {schlag,tick,bruecke} from './physik.mjs?v=9fabcab20f1f';
 export const farben=['#fffdf4','#ff8440','#58d4ff','#f79af2'];
 export function szene(feld){
  const boden=feld.querySelector('canvas'),film=feld.querySelectorAll('canvas')[1];
@@ -208,6 +208,10 @@ export function szene(feld){
  }
  function male(t,stand,ball,pfad,effekte,spuren){
   ctx.clearRect(0,0,w,h);fahne(t);
+  if(b.werk){
+   const winkel=bruecke(ball?.t||0);
+   linie([ort(-1.16,1),ort(-1.16+2.32*Math.cos(winkel),1,2.32*Math.sin(winkel))],'#924821',s*.23);
+  }
   for(const [i,p] of stand.balls.entries())if(!p.aus&&i!==stand.wer){
    ctx.globalAlpha=.7;kugel(...p.pos,p.h||0,farben[i]);ctx.globalAlpha=1;
   }
