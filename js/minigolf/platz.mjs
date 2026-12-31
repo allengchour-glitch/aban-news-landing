@@ -481,7 +481,7 @@ export function platz(feld){
   renderer.render(welt,cam);
   return punkt.copy(kugeln[i].position).project(cam);
  }
- return {trikot:(i,j)=>{outfits[i]=j},park:titel=>{groesse();schnitt.value=0;
+ return {groesse,trikot:(i,j)=>{outfits[i]=j},park:titel=>{groesse();schnitt.value=0;
   const park=parkSzene(kulisse,renderer,buendeln,titel);
   let vorher=0;
   return {ziel:park.ziel,male(t,orte,ich){

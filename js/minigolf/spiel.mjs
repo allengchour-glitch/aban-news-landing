@@ -1,7 +1,7 @@
 import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt,ballkontakt,uebung} from './physik.mjs?v=9fabcab20f1f';
 import {szene,farben} from './bild.mjs?v=97aafbee3945';
 import {geraeusch} from './klang.mjs?v=3';
-import {platz as golfplatz} from './platz.mjs?v=c4cb8e17cf28';
+import {platz as golfplatz} from './platz.mjs?v=0ebdb5783280';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -141,11 +141,12 @@ const reiseziel=k=>k===tropen?'Tropen':k[0].titel;
 // Die Bahnnummer im Park bleibt unabhängig vom Fortschritt einer Tour.
 const bezirke=[tour,gipfel,...reisen],titelPark=['Stadttour','Gipfelcup',...reisen.map(reiseziel)];
 const atlas=[...bezirke.flat(),uebung],einzel=atlas.map(b=>[b]);
-let imPark=false,anlage,parkZeit=0,letztePost=0,letzteFahrt=0,postNeu=true,vorschlag=-1;
+let imPark=false,anlage,parkZeit=0,letztePost=0,parkNeu=true,sendNr=0,empfangNr=-1,wunsch=-1,postNeu=true,vorschlag=-1;
 const ort=i=>({x:i%2?.85:-.85,z:15+i*.5,tx:i%2?.85:-.85,tz:15+i*.5,winkel:0,cart:false});
 const orte=[0,1,2,3].map(i=>({...ort(i),look:i}));
 function outfit(i,j){
  if(!Number.isInteger(j)||j<0||j>3)return;
+ if(orte[i].look!==j)parkNeu=true;
  orte[i].look=j;bild.trikot?.(i,j);
 }
 function anziehen(){
@@ -160,9 +161,11 @@ $('garderobe').onclick=()=>zeige('Deine Figur',...['Jade','Mandarine','Azur','Be
  return b;
 }),knopf('Zurück',()=>{}));
 const ich=()=>orte[Math.max(0,platz)];
-function ortSenden(){
+function ortSenden(sicher=false){
+ if(!imPark||!raum||!verbunden)return;
  const {x,z,cart,winkel}=ich();
- raum?.sendFast({art:'weg',serie,x,z,cart,winkel});
+ const m={art:'weg',serie,nr:++sendNr,x,z,cart,winkel};
+ if(sicher)raum.send(m);else raum.sendFast(m);
 }
 function parkOeffnen(){
  if(ball||platz===1)return;
@@ -171,7 +174,7 @@ function parkOeffnen(){
 function parkAnzeigen(){
  unterbrechen();fenster.close();$('optionen').close();kameraMenue(false);
  if(!aktiv)namen=[name];
- aktiv=imPark=true;wartet=false;ball=null;vorschlag=-1;postNeu=true;
+ aktiv=imPark=true;wartet=false;ball=null;vorschlag=wunsch=empfangNr=-1;parkNeu=postNeu=true;
  $('spiel').className='park';$('park').hidden=false;
  for(const id of ['start','runde','logos','bahn','kamera','hilfe'])$(id).hidden=true;
  $('parkEinladen').hidden=!!raum;
@@ -182,7 +185,10 @@ function parkAnzeigen(){
  umgebung(true);
  if(bild.park)anlage??=bild.park(titelPark);
  parkZeit=performance.now();parkText();
+ bild.groesse?.();
+ $('cart').hidden=!anlage;
  if(!anlage)atlasWahl();
+ if(platz===1)ortSenden(true);
 }
 function parkSchliessen(){
  imPark=false;$('park').hidden=$('parkTitel').hidden=true;$('hilfe').hidden=false;
@@ -196,8 +202,9 @@ $('parkMenue').onclick=()=>{
 function parkStart(i){
  if(!einzel[i])return;
  if(platz===1){
-  raum.send({art:'wunschBahn',serie,i});
-  $('parkInfo').textContent='Vorschlag gesendet · '+atlas[i].name;return;
+  wunsch=i;
+  if(verbunden)raum.send({art:'wunschBahn',serie,i});
+  parkText();return;
  }
  serie++;start(namen,einzel[i]);sync();
 }
@@ -225,8 +232,10 @@ function bezirk(){
 }
 function parkText(){
  const id=bezirk(),titel=id===12?'Training':id===13?'Clubhaus':titelPark[id];
- $('station').textContent=vorschlag>=0?'Start · '+atlas[vorschlag].name:titel;
- $('parkInfo').textContent=!verbunden?'Verbinde erneut …':vorschlag>=0?'Dein Gast schlägt vor':!anlage?'Wähle eine Bahn':Math.abs(ich().z)<1?'Geheimweg · Zum Wasserfall tippen':platz===1?'Tippen zum Laufen · Bahn vorschlagen':'Zum Laufen auf den Weg tippen';
+ const ziel=vorschlag>=0?'Start · '+atlas[vorschlag].name:titel;
+ const info=!verbunden?'Verbinde erneut …':wunsch>=0?'Vorgeschlagen · '+atlas[wunsch].name:vorschlag>=0?'Dein Gast schlägt vor':!anlage?'Wähle eine Bahn':Math.abs(ich().z)<1?'Geheimweg · Zum Wasserfall tippen':platz===1?'Tippen zum Laufen · Bahn vorschlagen':'Zum Laufen auf den Weg tippen';
+ if($('station').textContent!==ziel)$('station').textContent=ziel;
+ if($('parkInfo').textContent!==info)$('parkInfo').textContent=info;
 }
 $('station').onclick=()=>{
  if(vorschlag>=0){parkStart(vorschlag);return}
@@ -236,7 +245,7 @@ $('station').onclick=()=>{
  bahnWahl(id);
 };
 $('katalog').onclick=()=>{vorschlag=-1;parkText();atlasWahl()};
-$('cart').onclick=()=>{ich().cart=!ich().cart;postNeu=true;$('cart').setAttribute('aria-pressed',ich().cart)};
+$('cart').onclick=()=>{ich().cart=!ich().cart;parkNeu=true;ortSenden(true);$('cart').setAttribute('aria-pressed',ich().cart)};
 $('parkStart').onclick=$('zumPark').onclick=parkOeffnen;
 $('parkEinladen').onclick=()=>{
  if(!eingebettet)try{sessionStorage.setItem('alpengolf.ziel',JSON.stringify([Date.now(),-1]))}catch{}
@@ -251,7 +260,7 @@ function parkZiel(e){
  if(Math.abs(p.x)>2.55&&Math.abs(p.z)<=17.8){
   if(Math.abs(p.z)<.91&&Math.abs(a.z)<1.5){
    a.tx=-Math.sign(p.x)*2;a.tz=p.x>0?-15:15;
-   a.x=a.tx;a.z=a.tz;postNeu=true;klang('tor');parkText();return;
+   a.x=a.tx;a.z=a.tz;parkNeu=postNeu=true;klang('tor');parkText();return;
   }
   const id=2*Math.min(5,Math.max(0,Math.round((15-p.z)/6)))+Number(p.x>0);
   a.tx=Math.sign(p.x)*1.78;a.tz=15-6*Math.floor(id/2);
@@ -263,10 +272,12 @@ function parkZiel(e){
 }
 function parkBild(t){
  const a=ich(),dt=Math.min(.12,(t-parkZeit)/1000);
- if(dt<.015||!anlage)return;
+ if(dt<=0)return;
  parkZeit=t;
  for(const p of orte){
   const x=p.tx-p.x,z=p.tz-p.z,dist=Math.hypot(x,z);
+  if(p.lauf||dist>.015)parkNeu=true;
+  if(p===a&&p.lauf&&dist<=.015)ortSenden(true);
   p.lauf=dist>.015;
   if(!p.lauf)continue;
   const weg=Math.min(1,dt*(p===a?p.cart?10:4.5:17)/dist);
@@ -276,8 +287,8 @@ function parkBild(t){
  if(raum&&verbunden&&((postNeu&&t-letztePost>80)||t-letztePost>1600)){
   letztePost=t;postNeu=false;ortSenden();
  }
- if(!a.lauf&&!orte.some(p=>p.lauf)&&t-letzteFahrt<70)return;
- letzteFahrt=t;anlage.male(spar?0:t,orte.slice(0,namen.length),Math.max(0,platz));
+ if(!parkNeu||!anlage)return;
+ parkNeu=false;anlage.male(spar?0:t,orte.slice(0,namen.length),Math.max(0,platz));
 }
 
 // Die Trainingsbahn hat eine eigene Wertung. Ein einzelnes Loch darf nie die Tourbestzeit ersetzen.
@@ -611,6 +622,7 @@ function abbrechen(){
  aufzug=0;finger=null;$('zugbild').hidden=true;anpassen(true);
 }
 const flaeche=$('feld');
+flaeche.addEventListener('webglcontextrestored',()=>{parkNeu=true},true);
 flaeche.onpointerdown=e=>{
  if(imPark){parkZiel(e);return}
  if(!meins()||finger||e.button!==0)return;
@@ -632,6 +644,10 @@ flaeche.onpointerup=e=>{
 flaeche.onpointercancel=flaeche.onlostpointercapture=e=>{if(finger?.id===e.pointerId)abbrechen()};
 flaeche.oncontextmenu=e=>e.preventDefault();
 function unterbrechen(){
+ if(imPark){
+  const a=ich();a.tx=a.x;a.tz=a.z;
+  if(a.lauf)ortSenden(true);
+ }
  klangbild?.roll(0);
  if(finger)abbrechen();
  aufzug=0;$('zugbild').hidden=true;
@@ -639,7 +655,8 @@ function unterbrechen(){
 function wach(){
  if(document.hidden)return;
  if(ton&&audio)freigeben();
- if(aktiv)linie();
+ if(imPark){parkNeu=true;parkZeit=performance.now();bild.groesse?.()}
+ else if(aktiv)linie();
 }
 addEventListener('blur',unterbrechen);
 addEventListener('pagehide',unterbrechen);
@@ -748,7 +765,7 @@ function mitspielen(t){
 // Der Gastgeber entscheidet die Reihenfolge. Nach dem Schuss gleicht der Gast seinen Stand ab.
 function sync(){
  if(imPark){
-  if(raum&&platz===0)raum.send({art:'park',namen,serie,folge});
+  if(raum&&platz===0){raum.send({art:'park',namen,serie,folge});ortSenden(true)}
   return;
  }
  if(parallel()){cupSenden();return}
@@ -761,7 +778,7 @@ function uebernehmen(m){
  if(!Number.isSafeInteger(r)||r<serie||(r===serie&&(parallel()||m.folge<folge))||!m.stand||!kurs[m.stand.nr]||!Array.isArray(m.stand.balls)||m.stand.balls.length!==2||!passt(m.aim)||!Array.isArray(m.punkte)||!Array.isArray(m.namen))return;
  if(imPark){
   if(r<=serie)return;
-  parkSchliessen();$('spiel').className='aktiv';$('runde').hidden=$('bahn').hidden=false;$('kamera').hidden=!bild.kamera;
+  unterbrechen();kameraMenue(false);parkSchliessen();$('spiel').className='aktiv';$('runde').hidden=$('bahn').hidden=false;$('kamera').hidden=!bild.kamera;
  }
  const laden=r!==serie||kurs!==bahnen||!aktiv||stand.nr!==m.stand.nr,neu=m.folge!==folge||laden;
  serie=r;bahnen=kurs;namen=m.namen;folge=m.folge;stand=m.stand;punkte=m.punkte;wartet=false;ball=null;spur=[];
@@ -784,6 +801,12 @@ window.KoopStart=s=>{
    serie=m.serie;folge=m.folge;namen=m.namen;parkAnzeigen();return;
   }
   if(imPark&&m.art==='weg'&&m.serie===serie&&[m.x,m.z,m.winkel].every(Number.isFinite)&&Math.abs(m.x)<=2.2&&Math.abs(m.z)<=19){
+   if(Number.isSafeInteger(m.nr)){
+    if(m.nr<=empfangNr)return;
+    empfangNr=m.nr;
+   }
+   const gast=orte[1-platz];
+   if(gast.cart!==!!m.cart||gast.winkel!==m.winkel)parkNeu=true;
    Object.assign(orte[1-platz],{tx:m.x,tz:m.z,cart:!!m.cart,winkel:m.winkel});return;
   }
   if(imPark&&platz===0&&m.art==='wunschBahn'&&m.serie===serie&&Number.isInteger(m.i)&&einzel[m.i]){
@@ -804,18 +827,39 @@ window.KoopStart=s=>{
    if(index===-1)parkOeffnen();else if(reisen[index])cupStart(reisen[index]);
   }
  }catch{}
- function auffrischen(){anziehen();if(parallel())cupSenden();else if(platz===0)sync();else s.send({art:'holen'})}
+ function auffrischen(){
+  anziehen();
+  if(parallel())cupSenden();
+  else if(platz===0)sync();
+  else{
+   s.send({art:'holen'});
+   if(imPark){
+    ortSenden(true);
+    if(wunsch>=0)s.send({art:'wunschBahn',serie,i:wunsch});
+   }
+  }
+ }
  // Auch bei verlorener Bestätigung den autoritativen Stand nachfordern.
  setInterval(()=>{if(verbunden&&wartet)auffrischen()},3500);
  s.onStatus(st=>{if(st!=='connected')unterbrechen();verbunden=st==='connected';if(imPark)parkText();else hud();if(verbunden)auffrischen()});
  const abgleichen=()=>{if(aktiv&&verbunden&&!document.hidden)auffrischen()};
+ // Android meldet den App-Wechsel am äußeren WebView-Fenster.
+ const events=new AbortController(),optionen={signal:events.signal};
+ const rahmen=window.parent;
+ function zurueckImSpiel(){wach();abgleichen()}
+ try{
+  rahmen.addEventListener('abanPause',unterbrechen,optionen);
+  rahmen.addEventListener('abanRueckkehr',zurueckImSpiel,optionen);
+ }catch{}
+ addEventListener('pagehide',e=>{if(!e.persisted)events.abort()});
+ document.addEventListener('resume',abgleichen);
  document.addEventListener('visibilitychange',abgleichen);
  addEventListener('online',abgleichen);
  addEventListener('pageshow',abgleichen);
 };
 // Im Online-Raum baut erst KoopStart die Bahn. Vorher weder zeichnen noch den Raum verlassen.
 function anzeigen(){
- addEventListener('resize',bauen);
+ addEventListener('resize',()=>{if(imPark){bild.groesse?.();parkNeu=true}else bauen()});
  requestAnimationFrame(bildzeit);
 }
 if(!team){zurueck();anzeigen()}
