@@ -55,6 +55,8 @@ EN2DE = {
  "golden camel":"Goldbraun","gold camel":"Goldbraun","purple cashmere":"Taupe","raw velvet beige":"Naturbeige","raw velvet rice":"Naturweiss",
  "raw velvet camel":"Taupe","raw velvet color":"Naturbeige","new year red":"Rot","obsidian black":"Schwarz","klein blue":"Königsblau",
  "cameo red":"Dunkelrot","misty blue":"Nebelblau","diamond black":"Schwarz, Rautenmuster","xingx":"Sterne",
+ "natural black surface":"Silber, schwarzes Zifferblatt","natural white surface":"Silber, weisses Zifferblatt","natural blue surface":"Silber, blaues Zifferblatt","natural white noodles":"Silber, weisses Zifferblatt",
+ "natural black steel belt":"Silber/Schwarz, Stahlband","crack":"Crackle-Optik","shrimp powder":"Lachsrosa","dried shrimp powder":"Lachsrosa","volcanic grey":"Dunkelgrau","volcanic gray":"Dunkelgrau","shark grey":"Dunkelgrau",
  "rice":"Beige","rice white":"Cremeweiss","rice color":"Beige","warm rice":"Beige","elegant rice":"Beige",
  "bean paste":"Altrosa","red bean paste":"Altrosa","bean paste pink":"Altrosa","sweetened bean paste":"Altrosa",
  "lotus root":"Altrosa","lotus root pink":"Altrosa","lotus root starch":"Altrosa",

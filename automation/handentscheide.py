@@ -6,6 +6,7 @@ Eine Zeile JSON je Fall in dropship/handentscheide/faelle.jsonl:
   {"id", "grund", "weg": ["Wert der Ausführung" | "Wert / Wert", ..]}      nur diese Ausführungen entfernen (eine Kombination mit « / »), samt ihren Bildern, die keine andere Ausführung braucht
   {"id", "grund", "bilder_weg": ["Bild-Nummer", ..], "erstes": "Bild-Nummer"}   einzelne Bilder aus der Galerie (fremde Marke, verbotenes Gerät), «erstes» = wird Hauptbild; nie alle, nie das Bild einer Ausführung
   {"id", "grund", "variante_bild": {"Schwarz": "Bild-Nummer", ..}}         Ausführung bekommt ein anderes Bild aus der Galerie (vertauscht oder das alte muss weg); zusammen mit bilder_weg möglich (seit 31.12.2026)
+  {"id", "grund", "bilder_weg": [..], "auch_verknuepft": true}             auch Bilder einer Ausführung löschen; sie zeigt danach das Hauptbild (lieber kein eigenes Bild als ein falsches, z. B. 19-mal dasselbe Foto mit aufgedrucktem Farbnamen)
 Schranken: nie bei offener Bestellung auf der Ausführung, nie alle Ausführungen, alle Seiten der Ausführungsliste gelesen, Sicherung vor dem Löschen, Rücklesen danach. Zweiter Lauf = «schon so».
     python3 automation/handentscheide.py --selbsttest
     python3 automation/handentscheide.py [ID ..]             # Probelauf
@@ -61,7 +62,7 @@ def plan(p, z, offen=()):
             return "schon", "keines der Bilder mehr da"
         if len(x) == len(M):
             return "halt", "alle Bilder betroffen"
-        if set(x) & {m["id"] for v in V if v["id"] not in um for m in v["media"]["nodes"]}:
+        if not z.get("auch_verknuepft") and set(x) & {m["id"] for v in V if v["id"] not in um for m in v["media"]["nodes"]}:
             return "halt", "Bild gehört zu einer Ausführung → zuerst die Ausführung klären"
         return "bilder", {"bilder": x, "urls": [m.get("image", {}).get("url") for m in p["media"]["nodes"] if m["id"] in x], "erstes": erstes, "rest": len(M) - len(x), "um": um}
     if not werte:
@@ -137,6 +138,9 @@ def selbsttest():
     w, e = plan(PM, {"variante_bild": {"Rot": "m9"}, "bilder_weg": ["m1"]})
     ok("Bild gewechselt, altes darf weg", w == "bilder" and e["um"] == {"a": (["m1"], "m9")} and e["bilder"] == ["m1"] and e["rest"] == 3)
     ok("ohne Wechsel bleibt das Bild der Ausführung", plan(PM, {"bilder_weg": ["m1"]})[0] == "halt")
+    w, e = plan(PM, {"bilder_weg": ["m1"], "auch_verknuepft": True})
+    ok("mit Schalter geht das Bild einer Ausführung weg", w == "bilder" and e["bilder"] == ["m1"] and e["um"] == {} and e["rest"] == 3)
+    ok("auch mit Schalter nie alle Bilder", plan(PM, {"bilder_weg": ["m1", "m2", "m3", "m9"], "auch_verknuepft": True})[0] == "halt")
     ok("neues Bild soll selbst weg", plan(PM, {"variante_bild": {"Rot": "m9"}, "bilder_weg": ["m9"]})[0] == "halt")
     ok("unbekannte Ausführung hält an", plan(PM, {"variante_bild": {"Lila": "m9"}})[0] == "halt")
     ok("Wechsel schon gemacht", plan(PM, {"variante_bild": {"Rot": "m1"}})[0] == "schon")
