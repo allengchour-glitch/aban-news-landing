@@ -150,7 +150,7 @@ PFLICHTDATEIEN_DE.update({
     "strategie-pruefstand": ("pruefstand.py", "meine_regel.py", "daytrading_test.py", "ANLEITUNG.md"),
     "vorlagen-set": ("vorlagen.md", "checkliste.md"),
     "prompt-bibliothek": ("prompts.md", "checkliste.md"),
-    "notfall-ordner": ("notfall-ordner.pdf",),
+    "notfall-ordner": ("notfall-ordner.pdf", "LIESMICH.txt"),
 })
 # Das Manifest bestimmt, was kopiert wird. Die Sollquellen für die beiden
 # Anleitungen bleiben davon unabhängig, auch bei vertauschten Zuordnungen.
@@ -352,6 +352,9 @@ def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...], spickzette
     """Das fertige ZIP vor dem Austausch prüfen. Keine internen Pfade ausgeben."""
     with zipfile.ZipFile(archiv) as paket:
         dateien = Counter(e.filename for e in paket.infolist() if not e.is_dir())
+        # Keine zusätzlichen, möglicherweise ausgefüllten Kopien mitliefern.
+        if "notfall-ordner.pdf" in pflichtdateien and dateien != Counter(pflichtdateien):
+            raise ValueError("Notfall-Ordner braucht genau die leere Vollversion und die Anleitung")
         for name in pflichtdateien:
             daten = paket.read(name) if dateien[name] == 1 else b""
             if not daten.strip():

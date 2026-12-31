@@ -1,5 +1,32 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Notfall-Ordner auf Deutsch und Englisch
+
+GEMESSEN am 31.12.2026. Auf der abgerufenen englischen Seite führte
+«Buy now» ohne JavaScript zu `#`. Mit JavaScript öffnete sich eine
+Mailanfrage. Eine lokale Kopie akzeptierte auch einen fremden Testlink.
+Jetzt sind die Anfrage und der Text für Webmail ohne Skripte erreichbar.
+Die Seite verspricht keinen Sofortdownload mehr.
+
+GEMESSEN lokal. In Chromium bestanden 12 Fälle mit 320, 390 und
+1440 Pixeln Breite. `node tools/pruefe_notfall_kaufziel.mjs` prüft beide
+Sprachen. `python3 -I -B tools/pruefe_notfall_lieferung.py` prüft mit
+ReportLab und pypdf die leeren Formulare ausserhalb des Projekts.
+Die englische Vollversion hat 15 Seiten und 243 Felder, die öffentliche
+Probe 4 Seiten und 23 Felder. Der Seitenbau schliesst beide Vollversionen
+unter ihren PDF- und ZIP-Namen aus. Eine zusätzliche ausgefüllte Testkopie
+stoppte den deutschen Paketbau. Das letzte geprüfte Paket blieb erhalten.
+Nach Entfernen der Kopie gelang die Freigabe mit simulierter Zahlung.
+
+QUELLE für die getrennten Kaufwege sind `js/checkout-config.js` und
+`produkt-imperium/generate_emergency_binder.py`. Beide Ziele sind leer.
+Für Englisch zuerst die geschützte englische Datei und den Einmalpreis
+von 19 EUR bei Lemon Squeezy prüfen. Erst dann die eigene Kennung in
+`data-checkout-id` und den passenden Link in `NOTFALL_EN_BUY_URL`
+eintragen. Bei Abweichung beide leeren und die Gegenproben wiederholen.
+Deutsch braucht weiterhin die private Vollversion, die Katalogfreigabe
+und einen eigenen Stripe-Link. Kein Kauf oder Versand, Wirkung ungemessen.
+
 ## Geänderte Angebote im Ratgeber erneut wählen
 
 GEMESSEN am 31.12.2026. Alle 390 Kaufknöpfe in den Ratgeberdateien

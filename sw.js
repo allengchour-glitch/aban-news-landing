@@ -31,7 +31,7 @@ self.addEventListener("install", function (e) {
 function istKitKaufOderLieferung(url) {
   return url.searchParams.has("session_id") ||
     /^\/(?:en\/)?shop(?:\.html)?\/?$/.test(url.pathname) ||
-    /^\/(?:ki-sichtbarkeit-audit|notfall-ordner)(?:\.html)?\/?$/.test(url.pathname) ||
+    /^\/(?:ki-sichtbarkeit-audit|notfall-ordner|emergency-binder)(?:\.html)?\/?$/.test(url.pathname) ||
     /^\/data\/shop-products(?:-en)?\.json$/.test(url.pathname) ||
     /^\/js\/(?:shop-config(?:-en)?|kit-preis|kit-download|checkout-config)\.js$/.test(url.pathname) ||
     /^\/(?:en\/)?danke-kit(?:\.html)?\/?$/.test(url.pathname) ||

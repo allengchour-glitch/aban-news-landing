@@ -137,6 +137,8 @@ tar -cf - \
   --exclude='./downloads/ki-sichtbarkeit-buch-en.pdf' \
   --exclude='./downloads/notfall-ordner.pdf' \
   --exclude='./downloads/notfall-ordner.zip' \
+  --exclude='./downloads/emergency-binder.pdf' \
+  --exclude='./downloads/emergency-binder.zip' \
   --exclude='./downloads/finanz-kompass.zip' \
   --exclude='./downloads/Budget-Plan-Anleitung.pdf' \
   --exclude='./downloads/Schulden-Plan-Anleitung.pdf' \
@@ -185,7 +187,7 @@ if [ -e _site/content ]; then echo "FEHLER: content/ ist im Deploy (bezahlte Pro
 # Der Generator und lokal erzeugte Vollversionen bleiben ausserhalb der Website.
 # Die freigegebenen Leseproben liegen getrennt unter downloads/.
 for privat in _site/produkt-imperium _site/generate_sichtbarkeit_buch.* \
-              _site/downloads/notfall-ordner.{pdf,zip} _site/downloads/finanz-kompass.zip \
+              _site/downloads/{notfall-ordner,emergency-binder}.{pdf,zip} _site/downloads/finanz-kompass.zip \
               _site/downloads/{Budget,Schulden}-Plan-Anleitung.pdf \
               _site/__pycache__/generate_sichtbarkeit_buch.* \
               _site/downloads/ki-sichtbarkeit-buch.pdf _site/downloads/ki-sichtbarkeit-buch-en.pdf \
