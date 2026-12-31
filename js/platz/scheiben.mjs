@@ -93,3 +93,35 @@ export function gegner(s,profi){
  }
  return wahl
 }
+
+// Kurzer Blick voraus mit denselben Kollisionen wie im laufenden Spiel.
+export function vorschau(s,id,x,y){
+ const kopie={...s,stand:[...s.stand],feld:s.feld.map(p=>({...p}))}
+ if(!schuss(kopie,id,x,y))return []
+ const pfad=[]
+ let ziel=kopie.feld[id],weg=0,banden=0,gesamt=0
+ for(let i=0;i<105&&kopie.rollt;i++){
+  const {x,y,u,v}=ziel
+  tick(kopie)
+  const abstand=Math.hypot(ziel.x-x,ziel.y-y)
+  weg+=abstand;gesamt+=abstand
+  const ball=kopie.feld[0]
+  if(ziel!==ball&&(ball.u||ball.v)){
+   pfad.push([ziel.x,ziel.y,'kontakt'])
+   ziel=ball;weg=0;gesamt=0;banden=0
+   continue
+  }
+  const wand=(u*ziel.u<0&&Math.abs(ziel.x)>158-ziel.r)||(v*ziel.v<0&&Math.abs(ziel.y)>248-ziel.r)
+  if(wand){
+   pfad.push([ziel.x,ziel.y,'bande'])
+   if(++banden===2)break
+   weg=0
+  }else if(weg>=10){
+   pfad.push([ziel.x,ziel.y,ziel===ball?'ball':'chip'])
+   weg=0
+  }
+  if(gesamt>(ziel===ball?108:205))break
+  if(ziel!==ball&&kopie.feld.some(p=>p!==ziel&&(p.u||p.v)))break
+ }
+ return pfad
+}
