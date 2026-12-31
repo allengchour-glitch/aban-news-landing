@@ -5,6 +5,7 @@ Eine Zeile JSON je Artikel: {"id", "titel"?, "kopf"?, "punkte"?: [..], "wissen"?
  · fakten ändert Zeilen unter «Produktdetails» nach ihrem Stichwort: neuer Wert oder "" = Zeile weg (28.12.2026: «Material: Glas» stand unter einem Keramikteller).
  · Der Text wird immer frisch gelesen (nie aus einem Export). Ersetzt wird nur der Textkopf: alles vor dem Faktenblock, dem Sorglos-Kasten oder «Versand & Lieferung». Der Lieferzeit-Balken bleibt.
  · Steht im alten Kopf eine Tabelle oder ein Bild, bricht der Artikel ab («von Hand»); mit "tabelle_weg": true gewollt. Eine erkannte Grössentabelle (lx-groesse, ls-masstabelle, Überschrift «Grössentabelle») bleibt unter dem neuen Text stehen.
+ · "zusatz": "Satz" hängt einen Satz ans Ende des Textkopfs, der übrige Text bleibt.
  · Ein Wert unter "fakten", dessen Zeile fehlt, wird ergänzt; ohne Block «Produktdetails» wird er ausgelassen.
  · Vorher Sicherung nach dropship/texte-von-hand/sicherung.jsonl, danach Rücklesen. Zweiter Lauf = «schon so».
     python3 automation/texte_von_hand.py --selbsttest
@@ -66,6 +67,10 @@ def neuer_text(alt, z):
         if not z.get("tabelle_weg") and (re.search(r"<(?:table|img|iframe|video)\b", rest, re.I) or masse and "<div" in rest):
             return alt, "Tabelle oder Bild im alten Kopf"
         neu = alt[:a] + (MARKE if MARKE in alt[a:k] else "") + baue(z, fest(alt[a:k], z)) + "\n" + (masse + "\n" if masse else "") + alt[k:]
+    if z.get("zusatz") and z["zusatz"] not in H.unescape(neu):                            # ein Satz am Ende des Textkopfs, der alte Text bleibt (31.12.2026: «Abgebildet ist Schwarz …»)
+        b = BALKEN.match(neu); a = b.end() if b else 0
+        k = min([neu.index(e, a) for e in ENDEN if e in neu[a:]] or [neu.index(e, a) for e in ENDEN_CH if e in neu[a:]] or [len(neu)])
+        neu = neu[:k].rstrip() + f'\n<p>{H.escape(z["zusatz"], quote=False)}</p>\n' + neu[k:]
     for x, y in z.get("ersetzen") or []:
         if x not in neu and (re.search(r"\w{3}", y) and y in neu if y else bool(z.get("kopf")) and OHNE(baue(z, fest(alt, z))) in OHNE(alt)):   # schon ersetzt (ein kurzer Ersatz wie «.» beweist nichts); eine Streichung gilt nur als erledigt, wenn auch der neue Kopf schon steht
             continue
@@ -101,7 +106,7 @@ def pruefe(z):
     if len(z.get("titel") or "") > 70: f.append(f"Titel {len(z['titel'])}")
     if len(z.get("seo_titel") or "") > 55: f.append(f"Suchtitel {len(z['seo_titel'])}")
     if len(z.get("seo_text") or "") > 160: f.append(f"Suchtext {len(z['seo_text'])}")
-    t = " ".join([z.get("titel") or "", baue(z) if z.get("kopf") else "", z.get("seo_titel") or "", z.get("seo_text") or "", *map(str, (z.get("fakten") or {}).values())])
+    t = " ".join([z.get("titel") or "", z.get("zusatz") or "", baue(z) if z.get("kopf") else "", z.get("seo_titel") or "", z.get("seo_text") or "", *map(str, (z.get("fakten") or {}).values())])
     if "ß" in t: f.append("ß")
     if re.search(r"\s[–—]\s", t): f.append("Gedankenstrich")
     if re.search(r"\b(?:hochwertig|perfekt|ideal|sorgt für|unverzichtbar|zuverlässig)", t, re.I): f.append("Floskel")
@@ -177,6 +182,8 @@ def selbsttest():
     ok("ohne Shop-Zusatz", [marke(t, True) for t in vier] == ["Ring"] * 4)
     ok("alte Form: Marke einmal", [marke(t, False) for t in vier] == ["Ring | LuxeStyle CH"] * 4)
     ok("Marke im Titel bleibt", marke("LuxeStyle Tasche", True) == "LuxeStyle Tasche" and marke("LuxeStyle Tasche", False) == "LuxeStyle Tasche | LuxeStyle CH")
+    ZA = '<p class="ls-liefer">L</p><p>Alt & gut.</p><ul><li>a</li></ul><div class="ls-produktdetails"><ul><li><strong>Material:</strong> x</li></ul></div>'; zn = neuer_text(ZA, {"zusatz": "Abgebildet ist Rot & Blau."})[0]
+    ok("Zusatz steht vor dem Faktenblock, der alte Text bleibt", zn.index("Alt & gut.") < zn.index("Abgebildet ist Rot &amp; Blau.") < zn.index("ls-produktdetails") and neuer_text(zn, {"zusatz": "Abgebildet ist Rot & Blau."})[0] == zn)
     z = {"id": "1", "kopf": "Neu.", "punkte": ["a"], "wissen": [["SIM", "nötig"]]}
     fakten, kasten, versand = '<div class="ls-produktdetails"><p>F</p></div>', '<div style="background:#f7faf7;">S</div>', "<h3>Versand &amp; Lieferung</h3><p>V</p>"
     for name, ende in (("Fakten", fakten + kasten), ("Kasten", kasten), ("Versand", versand), ("Schweizer Lager", "<h4>Details</h4><ul><li>M</li></ul><h4>Warum bei LuxeStyle kaufen?</h4>"), ("Schweizer Lager ohne Details", "<h4>Warum bei LuxeStyle kaufen?</h4><p>⚠️</p>"),

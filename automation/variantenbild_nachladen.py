@@ -8,6 +8,7 @@ Den Bildserver des Lieferanten erreicht dieser Container nicht, Shopify schon: D
 ANGEFASST wird eine Ausführung nur, wenn sie (a) kein Bild hat, (b) das Bild einer ANDEREN Ausführung zeigt (Dateiname beim Lieferanten) oder (c) nachweislich eine andere Farbe zeigt oder ihr Bild mit einem anderen Wert
 teilt, obwohl der Lieferant für beide verschiedene Bilder führt und die gemessene Farbe ihren Namen nicht bestätigt. Von Hand gewählte Bilder (handentscheide «variante_bild») bleiben.
 ABGELEHNT wird ein neues Bild, wenn wir es schon einmal entfernt haben (Dateiname in einem Entfern-Ledger), wenn es Werbetext oder eine fremde Marke trägt oder wenn die Farbe nicht zum Namen passt; es wird dann wieder gelöscht.
+Liegt dieselbe Aufnahme schon in der Galerie, wird sie verknüpft statt ein zweites Mal geladen; steht sie dort für einen anderen Wert (der Lieferant druckt nur «White» darauf), bleibt die Ausführung ohne eigenes Bild.
 Bleibt eine Farbe ohne eigenes Bild und zeigt sie das einer anderen, wird es abgehängt: lieber kein Bild als ein falsches. Zeigt schon der LIEFERANT unter dem Namen eine andere Farbe, ist oft unsere Übersetzung falsch
 («Sweetened Bean Paste» = Salbeigrün, nicht Altrosa): Das meldet farbname_bild_wache.py, hier bleibt es unverändert.
 
@@ -16,7 +17,7 @@ Bleibt eine Farbe ohne eigenes Bild und zeigt sie das einer anderen, wird es abg
 Ledger dropship/_variantenbild_nachladen.tsv: ID, neu geladen, umgehängt, abgelehnt, abgehängt, Urteil, Gründe, neue Medien (Nummern), Datum. «fehler» wird wiederholt."""
 import collections, concurrent.futures as cf, glob, json, os, re, sys, threading, time, urllib.request
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, W + '/automation')
-import farbname_bild_wache as fb, variantenbild_galerie as vg
+import farbname_bild_wache as fb, gleichfoto_wache as gw, variantenbild_galerie as vg
 LEDGER = W + '/dropship/_variantenbild_nachladen.tsv'; G = 'gid://shopify/'; WORTE = 14; HOECHSTENS = 40
 MARKE = re.compile(r'(?i)\b(chanel|dior|gucci|prada|balenciaga|celine|c[eé]line|louis ?vuitton|herm[eè]s|versace|fendi|burberry|givenchy|rolex|cartier|omega|nike|adidas|puma|reebok|new ?balance|converse|supreme|disney|marvel|pok[eé]mon|hello ?kitty|tik ?tok|playboy|lego|barbie|starbucks|coca[- ]?cola|tiffany|swarovski|pandora|michael ?kors|tommy|lacoste|ralph ?lauren|calvin ?klein|mercedes|bmw|audi|porsche|ferrari|tesla)\b')
 
@@ -107,7 +108,14 @@ def anlegen(gql, pid, L, warte=time.sleep):
     return {s: R.get(s) for s in L}
 
 
-def eins(pid, gql, cj_holen, pruefen, messen, sperre, scharf, warte=time.sleep):
+def gleiches(neu, bilder, holen=gw.holen):
+    """Bildnummer in der Galerie, die dieselbe Aufnahme zeigt wie das neue Bild (höchstens ein anderer Schriftzug) | None."""
+    k = holen(neu, 96); nah = [(i, u) for i, u in bilder if u != neu and gw.nah(k, holen(u, 96))] if k else []
+    if not nah: return None
+    g = holen(neu, 400); return next((i for i, u in nah if gw.nur_text(g, holen(u, 400))), None)
+
+
+def eins(pid, gql, cj_holen, pruefen, messen, sperre, scharf, warte=time.sleep, gleich=None):
     """→ (geladen, umgehängt, abgelehnt, abgehängt, Urteil, Gründe, neue Medien)"""
     N = (0, 0, 0, 0); Q = 'query($i:ID!,$c:String){product(id:$i){id title status variants(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{id sku selectedOptions{name value} media(first:1){nodes{id}}}} media(first:250){nodes{id ... on MediaImage{image{url}}}}}}'
     def lesen():
@@ -133,6 +141,13 @@ def eins(pid, gql, cj_holen, pruefen, messen, sperre, scharf, warte=time.sleep):
         if not x: gruende['nicht ladbar'] += 1; continue
         g = pruefen(x[1]) or ('Farbe passt nicht' if farbe_ok(lade[s]['wert'], messen(x[1])) is False else None)
         if g: gruende[g] += 1; weg.append(x[0]); continue
+        z = gleich(x[1], M + [(i, url[i]) for i in neu.values()]) if gleich and not g else None
+        if z:                                                                       # dieselbe Aufnahme liegt schon in der Galerie
+            weg.append(x[0]); ist_ = {v['id']: v['bild'] for v in V}
+            if {v['wert'] for v in V if um.get(v['id'], ist_[v['id']]) == z} - {lade[s]['wert']}: gruende['dasselbe Foto wie ein anderer Wert'] += 1
+            else: gruende['schon in der Galerie'] += 1; um.update({v: z for v in lade[s]['varianten']})
+            continue
+        url[x[0]] = x[1]
         neu[s] = x[0]; um.update({v: x[0] for v in lade[s]['varianten']})
     if weg: gql('mutation($p:ID!,$m:[ID!]!){productDeleteMedia(productId:$p,mediaIds:$m){deletedMediaIds mediaUserErrors{message}}}', {'p': p['id'], 'm': weg})
     ist = {v['id']: v['bild'] for v in V}; ab = {v: m for v, m in falsch.items() if v not in um}; r = []; U = list(um.items()); D = [(v, ist[v]) for v, _ in U if ist[v]] + list(ab.items())
@@ -189,7 +204,7 @@ def main():
         except Exception: return 'nicht lesbar'
         return 'fremde Marke' if MARKE.search(' '.join(w)) else 'Werbetext' if len(w) >= WORTE else None
     def tun(i):
-        try: r = eins(i, gql, holen, pruefen, messen, sperre, scharf)
+        try: r = eins(i, gql, holen, pruefen, messen, sperre, scharf, gleich=gleiches)
         except Exception as e: r = (0, 0, 0, 0, 'fehler', str(e)[:80], [])
         with L:
             n[r[4]] += 1; T.update({'geladen': r[0], 'umgehängt': r[1], 'abgelehnt': r[2], 'abgehängt': r[3]})
@@ -238,6 +253,9 @@ def selbsttest():
     l = Laden(); r = lauf(l, sp={U('b')}); ok('schon entferntes Bild kommt nicht zurück', r[:4] == (1, 1, 1, 1) and l.b['v2'] is None and 'schon einmal entfernt' in r[5])
     l = Laden(); r = lauf(l, me=lambda u: gelb if 'bild1' in u else rot if 'bild4' in u else gruen); ok('falsche Farbe beim Lieferanten wird abgelehnt', r[2] == 1 and l.b['v2'] is None and l.b['v3'] == 'n2')
     l = Laden(); r = lauf(l, sch=False); ok('Probelauf ändert nichts', r[4] == 'probe' and r[:2] == (2, 0) and l.b['v2'] == 'm1' and l.k == 0)
+    dop = lambda l, z: eins('1', l, lambda s: cj, lambda u: None, misst, set(), True, lambda s: None, lambda u, b: z if U('b') in u and z in dict(b) else None)
+    l = Laden(); r = dop(l, 'm1'); ok('dasselbe Foto steht schon für einen anderen Wert: kein Bild statt eines falschen', r[:4] == (1, 1, 1, 1) and l.b['v2'] is None and l.weg == ['n1'] and 'anderer Wert' in r[5])
+    l = Laden(); l.m['m7'] = 'https://cdn/files/frei.jpg'; r = dop(l, 'm7'); ok('dasselbe Foto liegt frei in der Galerie: verknüpfen statt doppelt laden', l.b['v2'] == 'm7' and l.weg == ['n1'] and r[:2] == (1, 2) and 'schon in der Galerie' in r[5])
     ok('CJ nicht erreicht = Fehler', eins('1', Laden(), lambda s: None, None, misst, set(), True)[4] == 'fehler')
     p = lambda i, *o: json.dumps({'id': f'{G}Product/{i}', 'title': 'T', 'options': [{'name': x} for x in o]}); w = lambda i, e, t: json.dumps({'id': f'{G}ProductVariant/{i}', 'title': t, '__parentId': f'{G}Product/{e}'}); m = lambda b, e: json.dumps({'id': b, '__parentId': f'{G}ProductVariant/{e}'})
     X = [p(1, 'Farbe', 'Grösse'), w(1, 1, 'Rot / S'), m('a', 1), w(2, 1, 'Rot / M'), m('a', 2), w(3, 1, 'Blau / S'), m('b', 3), p(2, 'Farbe'), w(4, 2, 'Rot'), m('c', 4), w(5, 2, 'Blau'), m('c', 5), w(6, 2, 'Weiss'), m('d', 6), p(3, 'Modell'), w(7, 3, 'Modell 1'), m('e', 7), w(8, 3, 'Modell 2'), m('e', 8), w(9, 3, 'Modell 3'), m('f', 9)]

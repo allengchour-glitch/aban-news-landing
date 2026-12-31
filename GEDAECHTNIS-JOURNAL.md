@@ -7,6 +7,17 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 31.12.2026 🖨️ «Weiss» zeigte das schwarze Shirt: Der Lieferant druckt nur den Farbnamen auf dasselbe Foto
+
+- **Klasse (05:00 UTC gefunden, beim Durchsehen von 724 neu geladenen Farbbildern):** Ein Kunstleder (15503148286337) zeigte für 19 Farben 19-mal dasselbe Foto, nur mit «White», «Coral», «black» darauf. Dateinamen und Farbmessung merken das nicht, jede Ausführung hat ihre eigene Datei.
+- **Neu: `automation/gleichfoto_wache.py`** (Selbsttest 21/21, Ledger `dropship/_gleichfoto.tsv`): Bildpaare eines Artikels bei 96 Pixeln vergleichen, die fast gleichen bei 400 Pixeln: Unterscheiden sich nur dünne Schriftstriche, ist es dieselbe Aufnahme. **Der entscheidende Griff:** Schrift erkennt man daran, dass an den abweichenden Punkten in beiden Bildern dieselben Farben vorkommen (Schriftfarbe und Hintergrund, nur vertauscht); farbige Zeiger, Nähte und Steine sitzen an derselben Stelle und haben in jedem Bild eine andere Farbe. Ohne diesen Schritt waren 24 von 25 Gegenbeispielen Fehlalarme, damit 9.
+- **Handeln:** `--aufraeumen` nimmt nur sichere Fälle (das Foto zeigt nachweislich Schwarz und nachweislich nicht Weiss), der Rest bekommt «ansehen» im Ledger. Läuft täglich für Neuware im Block BILD-JE des Aufsehers. `variantenbild_nachladen.py` fragt dasselbe jetzt schon beim Laden (`gleiches`): Liegt die Aufnahme frei in der Galerie, wird sie verknüpft statt doppelt geladen; steht sie für einen anderen Wert, bleibt die Ausführung ohne eigenes Bild.
+- **Ehrlicher Satz statt falschem Bild:** «Abgebildet ist Schwarz. Von Weiss und Grau hat der Hersteller keine Fotos.» Dafür neues Feld `zusatz` in `texte_von_hand.py` (hängt einen Satz ans Ende des Textkopfs) und Schalter `auch_verknuepft` in `handentscheide.py` (Bild einer Ausführung darf weg, sie zeigt dann das Hauptbild).
+- ⛔ **Fotos nicht umfärben:** Aus dem rosa Kleid ein gelbes und ein blaues zu rechnen wurde als Täuschung der Kundin abgelehnt. Farbbilder nur vom Lieferanten; fehlt eines, sagt es der Text.
+- **«Natural black surface» auf Uhren ist Silber mit schwarzem Zifferblatt,** nicht «Naturholz» (5 Uhren), «Crack» ist Crackle-Optik, nicht «Riss» (4). «noodles/surface» = Zifferblatt, «Strip» = Band. Regel in `auswahl_werte.SINNFEHLER` und `farblexikon.EN2DE`.
+- **Einkaufspreise erklären Namen:** Set 1 = Typ A + Setzstift (3.43 + 2.46 = 5.89), «3PCS» Hausschuhe = drei Paar (3 × 4.41). Vor einer Frage an CJ zuerst rechnen.
+- Nebenbei: Feld «Title: Default Title» war bei 10 Einheitsgrösse-Artikeln sichtbar (jetzt «Grösse: Einheitsgrösse»); ein «Bettbezug-Paar» war ein Paar Kissenbezüge; Rucksack mit fremdem Markenmuster auf Entwurf; Velo-Rücklicht nur noch in Rot.
+
 ## 31.12.2026 🐑 «Grüner Samt» war Beige, «Lila Kaschmir» Taupe: Stoffwörter, die nur eine Farbe meinen
 
 Anlass: Beim Abnehmen einer Mode-Lieferung stand in der Auswahl «Hot Drill1» bis «5». Am Bild gemessen, ganzer Bestand:

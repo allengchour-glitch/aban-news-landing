@@ -3204,6 +3204,7 @@ fi
   # die schon in der Galerie liegen (Beleg: Dateiname beim Lieferanten je SKU); titelbild_ausfuehrung.py stellt das Bild der gelieferten Ware nach vorn.
   # Davor: variantenbild_nachladen.py holt Bilder, die in der Galerie fehlen («Rosa» zeigte den gelben Schirm: 302 Artikel mit verschiedenen Farben auf einem Bild),
   # farbname_bild_wache.py misst bei Neuware, ob die Farbe im Bild zum Namen passt (vertauschte Lieferantenbilder), und schreibt Verdachtsfälle auf eine Liste.
+  # gleichfoto_wache.py nimmt bei Neuware Bilder weg, auf denen nur der Farbname aufgedruckt ist («Weiss» zeigte das schwarze Shirt, 31.12.2026).
   # Alle führen ein Ledger. Nach «FERTIG BILD-JE» 20 Stunden Ruhe, nach einem Abbruch (Container-Neustart) schon nach einer Stunde weiter.
   BJ=/tmp/bild_je_ausfuehrung.log; BJA=$(( $(date +%s) - $(stat -c %Y "$BJ" 2>/dev/null || echo 0) ))
   if [ -f "$REPO/automation/variantenbild_galerie.py" ] && { [ "$BJA" -gt 72000 ] || { [ "$BJA" -gt 3300 ] && ! tail -n 2 "$BJ" 2>/dev/null | grep -q "^FERTIG BILD-JE"; }; } \
@@ -3212,6 +3213,7 @@ fi
     ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_bild_je.lock; flock -n 9 || exit 0; exec >> \"$BJ\" 2>&1; echo \"START \$(date -u +%FT%TZ)\"; E=/tmp/bild_je_ausfuehrung.jsonl; \
         if [ ! -s \$E ] || [ \$(( \$(date +%s) - \$(stat -c %Y \$E) )) -gt 43200 ]; then timeout 1800 python3 automation/variantenbild_galerie.py --nur-export \$E.teil && mv \$E.teil \$E || exit 0; fi; \
         SCHARF=1 WORKER=4 timeout 5400 python3 automation/variantenbild_nachladen.py --export \$E --cap 800; timeout 1500 python3 automation/farbname_bild_wache.py --neu 3; \
+        [ -s /tmp/farbname_bild_neu.jsonl ] && timeout 900 python3 automation/gleichfoto_wache.py --export /tmp/farbname_bild_neu.jsonl && SCHARF=1 timeout 900 python3 automation/gleichfoto_wache.py --aufraeumen; \
         SCHARF=1 WORKER=4 timeout 9000 python3 automation/variantenbild_galerie.py --export \$E --cap 1500 && SCHARF=1 timeout 5400 python3 automation/titelbild_ausfuehrung.py --export \$E && echo \"FERTIG BILD-JE \$(date -u +%FT%TZ)\"" 9>&- & )
     if tail -n 8 "$BJ" 2>/dev/null | grep -q "Traceback\|Error"; then echo "$(date -u +%H:%M) ⚠️ bild_je_ausfuehrung: letzter Lauf mit Fehler ($BJ)"; else echo "$(date -u +%H:%M) bild_je_ausfuehrung gestartet"; fi
   fi

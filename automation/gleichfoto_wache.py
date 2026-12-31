@@ -8,7 +8,8 @@ Neue Bilder prüft variantenbild_nachladen.py schon beim Laden (nur_text gegen d
 
   python3 automation/gleichfoto_wache.py --selbsttest
   python3 automation/gleichfoto_wache.py --export DATEI [--alle]       DATEI aus farbname_bild_wache.py --nur-export; ohne --alle nur Artikel, die noch nicht im Ledger stehen
-Ledger dropship/_gleichfoto.tsv: ID, Urteil (gleich | sauber), Feld, Werte und Bildnummern der Gruppe, Datum."""
+  SCHARF=1 python3 automation/gleichfoto_wache.py --aufraeumen          nur sichere Fälle (das Foto zeigt nachweislich Schwarz, nicht Weiss): beschriftete Bilder weg, Satz «Abgebildet ist Schwarz …» in den Text; ohne SCHARF Probelauf
+Ledger dropship/_gleichfoto.tsv: ID, Urteil (gleich | sauber | bereinigt | ansehen; es gilt die letzte Zeile), Feld, Werte und Bildnummern der Gruppe, Datum."""
 import collections, concurrent.futures as cf, io, itertools, json, os, re, sys, threading, time, urllib.request
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); LEDGER = W + '/dropship/_gleichfoto.tsv'
 FELD = re.compile(r'(?i)farb|color|ausf|modell|variante|design|muster|stil|style|typ|motiv')
@@ -95,6 +96,64 @@ def gruppen(L, klein, gross):
     return [g for g in R.values() if len(g) > 1]
 
 
+FARBWORT = re.compile(r'(?i)\b(?:white|black|gr[ae]y|blue|red|green|pink|yellow|purple|brown|silver|gold(?:en)?|orange|beige|khaki|apricot|violet|navy|coffee|rose)\b')
+
+
+def entscheid(titel, gruppe, F, B, anteile, worte, gleich):
+    """gruppe = Werte mit demselben Foto, F = {Wert: Bildnummer} heute, B = {Bildnummer: URL} der ganzen Galerie.
+    → {'bilder_weg', 'ja', 'nein'} | None. Sicher ist der Fall nur, wenn das Foto nachweislich die Farbe eines Werts der Gruppe zeigt und die eines anderen nachweislich nicht."""
+    from variantenbild_nachladen import farbe_ok
+    G_ = [w for w in gruppe if F.get(w) in B]
+    if len(G_) < 2: return None
+    s = anteile(B[F[G_[0]]]); u = {w: farbe_ok(w, s) for w in G_}; ja, nein = [w for w in G_ if u[w] is True], [w for w in G_ if u[w] is False]
+    if not ja or not nein: return None
+    weg = {F[w] for w in nein} - {m for w, m in F.items() if w not in nein}
+    for m, url in B.items():                                                        # Kopien derselben Aufnahme mit Farbnamen, die in der Galerie liegen, ohne zu einer Ausführung zu gehören
+        if m not in F.values() and FARBWORT.search(' '.join(worte(url))) and gleich(url, B[F[ja[0]]]): weg.add(m)
+    return {'bilder_weg': sorted(weg), 'ja': ja, 'nein': nein} if weg and len(weg) < len(B) else None
+
+
+def satz(ja, nein, alle):
+    """«Abgebildet ist Schwarz. Von Weiss und Grau hat der Hersteller keine Fotos.»"""
+    r = [w for w in alle if w not in ja]; n = nein if len(r) > len(nein) else r
+    return f"Abgebildet ist {ja[0]}. Von " + ('den anderen Farben' if len(n) > 4 or len(n) == len(r) and len(n) > 2 else ' und '.join([', '.join(n[:-1]), n[-1]] if len(n) > 1 else n)) + ' hat der Hersteller keine Fotos.'
+
+
+def aufraeumen(scharf):
+    import subprocess, bildtext_pruefen as bt, farbname_bild_wache as fb
+    from kaufwille_zeile import gql
+    Z = collections.OrderedDict((z[0], z) for z in (l.rstrip('\n').split('\t') for l in open(LEDGER, encoding='utf-8'))); E, T, n, kaputt = [], [], collections.Counter(), set()
+    def worte(u):
+        try: return [x if isinstance(x, str) else x[0] for x in bt.woerter(urllib.request.urlopen(urllib.request.Request(u + ('&' if '?' in u else '?') + 'width=700', headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read())]
+        except Exception: return []
+    def eins(z):
+        try:
+            p, F, B = fb.galerie(gql, z[0], z[2])
+            if not p or p['status'] != 'ACTIVE': return z, None, 'nicht aktiv', F
+            for g in z[3].split(' ## '):
+                e = entscheid(p['title'], [x.rsplit('=', 1)[0] for x in g.split(' | ')], F, B, lambda u: fb.anteile(fb.bild(u.split('?')[0])), worte, lambda a, b: nah(holen(a, 96), holen(b, 96)) and nur_text(holen(a, 400), holen(b, 400)))
+                if e: return z, e, 'sicher', F
+            return z, None, 'ansehen', F
+        except Exception as x: return z, None, 'fehler ' + str(x)[:60], {}
+    with cf.ThreadPoolExecutor(6) as ex:
+        for z, e, u, F in ex.map(eins, [z for z in Z.values() if z[1] == 'gleich']):
+            n[u.split()[0]] += 1
+            if u.startswith('fehler'): kaputt.add(z[0])
+            if not e: continue
+            E.append({'id': z[0], 'grund': f"{', '.join(e['nein'])[:70]}: dasselbe Foto wie {e['ja'][0]}, nur mit aufgedrucktem Farbnamen", 'bilder_weg': [m.split('/')[-1] for m in e['bilder_weg']], 'auch_verknuepft': True}); T.append({'id': z[0], 'zusatz': satz(e['ja'], e['nein'], list(F))})
+            print(' ', z[0], 'zeigt', e['ja'][0], '· weg', len(e['bilder_weg']), '·', T[-1]['zusatz'], flush=True)
+    print('GLEICHES FOTO aufräumen:', dict(n), '' if scharf else '(Probelauf)')
+    if scharf:                                                                      # einmal beurteilt genügt: Die übrigen warten auf den Blick am Bogen und werden nicht täglich neu gemessen
+        sicher = {x['id'] for x in E}; tag_ = time.strftime('%Y-%m-%d', time.gmtime())
+        with open(LEDGER, 'a', encoding='utf-8') as f: f.writelines('\t'.join([z[0], 'ansehen', z[2], z[3], tag_]) + '\n' for z in Z.values() if z[1] == 'gleich' and z[0] not in sicher and z[0] not in kaputt)
+    if not E: return
+    tag = time.strftime('%Y%m%d', time.gmtime()); a, b = (f'{W}/dropship/{d}/gleichfoto-{tag}.jsonl' for d in ('handentscheide', 'texte-von-hand')) if scharf else ('/tmp/gleichfoto_bilder.jsonl', '/tmp/gleichfoto_texte.jsonl')
+    for q, L in ((a, E), (b, T)): open(q, 'a' if scharf else 'w', encoding='utf-8').writelines(json.dumps(x, ensure_ascii=False) + '\n' for x in L)
+    if scharf:
+        subprocess.run([sys.executable, W + '/automation/handentscheide.py'], env={**os.environ, 'FAELLE': a, 'SCHARF': '1'}, cwd=W); subprocess.run([sys.executable, W + '/automation/texte_von_hand.py', b], env={**os.environ, 'SCHARF': '1'}, cwd=W)
+        with open(LEDGER, 'a', encoding='utf-8') as f: f.writelines('\t'.join([x['id'], 'bereinigt', '', '', time.strftime('%Y-%m-%d', time.gmtime())]) + '\n' for x in E)
+
+
 def main():
     A = sys.argv[1:]; datei = A[A.index('--export') + 1]; da = set()
     if os.path.exists(LEDGER) and '--alle' not in A: da = {z.split('\t')[0] for z in open(LEDGER, encoding='utf-8')}
@@ -127,8 +186,15 @@ def selbsttest():
     g = gruppen([('Schwarz', '1', 'a'), ('Weiss', '2', 'b'), ('Rot', '3', 'c'), ('Grau', '4', 'd')], h, h); ok('Gruppe', len(g) == 1 and [w for w, _, _ in g[0]] == ['Schwarz', 'Weiss', 'Grau']); ok('keine Gruppe', gruppen([('Schwarz', '1', 'a'), ('Rot', '3', 'c')], h, h) == [])
     Z = [json.dumps(x) for x in ({'id': 'gid://shopify/Product/9', 'title': 'T', 'options': [{'name': 'Farbe'}, {'name': 'Grösse'}]}, {'id': 'gid://shopify/ProductVariant/1', 'title': 'Rot / S', '__parentId': 'gid://shopify/Product/9'}, {'id': 'gid://shopify/MediaImage/5', 'image': {'url': 'u5'}, '__parentId': 'gid://shopify/ProductVariant/1'},
         {'id': 'gid://shopify/ProductVariant/2', 'title': 'Rot / M', '__parentId': 'gid://shopify/Product/9'}, {'id': 'gid://shopify/MediaImage/5', 'image': {'url': 'u5'}, '__parentId': 'gid://shopify/ProductVariant/2'}, {'id': 'gid://shopify/ProductVariant/3', 'title': 'Blau / S', '__parentId': 'gid://shopify/Product/9'}, {'id': 'gid://shopify/MediaImage/6', 'image': {'url': 'u6'}, '__parentId': 'gid://shopify/ProductVariant/3'})]
+    sw = {'schwarz': .8, 'weiss': .02, 'rot': 0, 'blau': .01, 'gruen': 0, 'gelb': 0, 'pink': 0, 'lila': 0, 'orange': 0, 'braun': 0, 'grau': .1}; Fx, Bx = {'Schwarz': 'm1', 'Weiss': 'm2', 'Rot': 'm3'}, {'m1': 'a', 'm2': 'b', 'm3': 'c', 'm4': 'd', 'm5': 'e'}; wo = lambda u: ['Grey'] if u == 'd' else []
+    e = entscheid('T', ['Schwarz', 'Weiss'], Fx, Bx, lambda u: sw, wo, lambda a, b: True); ok('Entscheid: Weiss weg, beschriftete Kopie weg, saubere Kopie bleibt', e == {'bilder_weg': ['m2', 'm4'], 'ja': ['Schwarz'], 'nein': ['Weiss']})
+    ok('ohne bestätigte Farbe kein Entscheid', entscheid('T', ['Modell 1', 'Weiss'], Fx | {'Modell 1': 'm1'}, Bx, lambda u: sw, wo, lambda a, b: True) is None); ok('geteiltes Bild bleibt', entscheid('T', ['Schwarz', 'Weiss'], {**Fx, 'Modell 9': 'm2'}, {'m1': 'a', 'm2': 'b'}, lambda u: sw, wo, lambda a, b: True) is None)
+    ok('Satz', satz(['Schwarz'], ['Weiss'], ['Schwarz', 'Weiss', 'Rot']) == 'Abgebildet ist Schwarz. Von Weiss hat der Hersteller keine Fotos.' and satz(['Schwarz'], ['Weiss', 'Grau'], ['Schwarz', 'Weiss', 'Grau', 'Rot']) == 'Abgebildet ist Schwarz. Von Weiss und Grau hat der Hersteller keine Fotos.' and satz(['Grün'], ['Weiss'], ['Grün', 'Weiss', 'Rot', 'Blau']) == 'Abgebildet ist Grün. Von Weiss hat der Hersteller keine Fotos.')
     ok('Export lesen', lesen(Z) == {'9': ('T', 'Farbe', [('Rot', '5', 'u5'), ('Blau', '6', 'u6')])}); ok('Mengen zählen nicht', bool(MASS.search('2 Stück') and MASS.search('30 cm') and MASS.search('Set A')) and not MASS.search('Hellgrün') and not MASS.search('Schwarz'))
     print(f'GLEICHES FOTO Selbsttest: {"OK" if not F else "FEHLER " + "; ".join(F)} ({zahl[0] - len(F)}/{zahl[0]})'); return not F
 
 
-if __name__ == '__main__': sys.exit(0 if (selbsttest() if '--selbsttest' in sys.argv else main() or True) else 1)
+if __name__ == '__main__':
+    sys.path.insert(0, W + '/automation')
+    if '--selbsttest' in sys.argv: sys.exit(0 if selbsttest() else 1)
+    aufraeumen(os.environ.get('SCHARF') == '1') if '--aufraeumen' in sys.argv else main()
