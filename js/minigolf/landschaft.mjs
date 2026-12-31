@@ -1,3 +1,4 @@
+import {hoehe} from './physik.mjs?v=9fabcab20f1f';
 import {farben,formen,plaene} from './landschaft-daten.mjs?v=1';
 const modelle=Object.values(formen),kurse=new Map(plaene.map(([name,...rest])=>[name,rest]));
 const tau=2*Math.PI;
@@ -54,7 +55,7 @@ export function landschaft(T,schnitt){
      const l=3*f[j+v],u=p[l]*w,t=p[l+2]*d;
      if(hoch){anker[k]=x;anker[k+1]=1;anker[k+2]=z}
      punkte[k]=x+c*u+s*t;lack[k++]=Math.round(farbe.r*255);
-     punkte[k]=p[l+1]*h;lack[k++]=Math.round(farbe.g*255);
+     punkte[k]=p[l+1]*h+(b.werk?hoehe(b,0,z-s*u+c*t):0);lack[k++]=Math.round(farbe.g*255);
      punkte[k]=z-s*u+c*t;lack[k++]=Math.round(farbe.b*255);
     }
    }
@@ -89,6 +90,16 @@ export function landschaft(T,schnitt){
   }
   g.restore();
   const linie=(f,w)=>{g.strokeStyle=f;g.lineWidth=w;g.stroke()};
+  // Kurze Grashalme und das Streiflicht sind Teil der statischen Textur.
+  g.lineWidth=.012;
+  for(let j=0;j<3500;j++){
+   const x=los()*7-3.5,z=(los()-.5)*(b.xxl?36:14);
+   g.strokeStyle=j%3?'#052a3026':'#e4ff993d';
+   g.beginPath();g.moveTo(x,z);g.lineTo(x+.023,z-.054);g.stroke();
+  }
+  const strahl=g.createLinearGradient(-4,-2,4,2);
+  for(const [i,c] of [[0,'#ffdb8c00'],[.32,'#fff8b82b'],[.36,'#fff8b80a'],[.44,'#ffedaf20'],[.71,'#ffdb8c00']])strahl.addColorStop(i,c);
+  g.fillStyle=strahl;g.fillRect(-4,-20,8,40);
   g.lineJoin='round';g.lineCap='round';
   g.beginPath();
   b.ecken.forEach(([x,z])=>g.lineTo(x,z));g.closePath();

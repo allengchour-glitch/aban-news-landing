@@ -202,3 +202,27 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 .weltwahl [data-welt="8"]{order:-1;--himmel:#93e8ff;--land:#214576}
 .weltwahl [data-welt="9"]{order:-1;--himmel:#7558f6;--land:#2a1850}
 #sicht:has(#gesamt:not([hidden])) button{font-size:13px;padding-inline:6px;white-space:nowrap}
+#parkStart{width:100%;background:#0b3d39;color:#ffe29a;border-color:#ffd48288;min-height:40px}
+#parkTitel{margin-right:auto;background:#093c38ed;border-radius:24px;padding:11px 16px}
+.raum .park #feld{inset:0}
+#park{padding:10px 12px;text-align:center}
+#park .zeile button{padding:6px;flex:auto;font-size:15px}
+#cart[aria-pressed=true]{color:#093c38;background:#93ffe1}
+#station{width:100%;margin:9px auto 5px}
+#parkInfo{font-size:14px;color:#ccf2db}
+.parkliste{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#inhalt .parkliste button{margin:0;padding:10px 5px;font-size:15px;overflow-wrap:anywhere}
+.parkliste small{display:block;color:#ffe194;margin-top:4px}
+#pult #kurse button{flex:1;width:auto}
+@media(orientation:landscape) and (max-height:640px){#park{width:40%;left:auto} .raum .park #feld{right:41%}}
+
+#spiel:not(.park) #garderobe{display:none}
+.park header{gap:5px}
+.park #parkTitel{font-size:15px;padding:9px}
+@media(orientation:landscape) and (max-height:640px){.park header{width:auto;left:8px;right:auto}.park #park{max-height:76dvh;overflow:auto}}
+#feuerwerk{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#feuerwerk i{position:absolute;width:5px;height:5px;border-radius:50%;opacity:0;animation:funke .8s ease-out;box-shadow:0 -46px #ffcf44,21px -37px #fff,40px -22px #74ffc3,46px 0 #ff7658,40px 22px #fff,21px 37px #ffcf44,0 46px #fff,-21px 37px #74ffc3,-40px 22px #ffcf44,-46px 0 #fff,-40px -22px #ff8666,-21px -37px #fff}
+@keyframes funke{0%{opacity:0;transform:scale(.05)}12%{opacity:1}100%{opacity:0;transform:translateY(24px) scale(1.65)}}
+#park .zeile:has(#parkEinladen:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#park .zeile:has(#parkEinladen:not([hidden])) button{min-height:38px}
+#parkEinladen{color:#123933;background:#95f3d2}

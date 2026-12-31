@@ -57,9 +57,15 @@ export function golfbaelle({T,mesh},welt,farben){
    }
   }
  }
- const bumpMap=new T.CanvasTexture(c),kugel=new T.SphereGeometry(.175,32,22);
+ const relief=document.createElement('canvas');relief.width=512;relief.height=256;relief.getContext('2d').drawImage(c,0,0);
+ const bumpMap=new T.CanvasTexture(relief),kugel=new T.SphereGeometry(.175,32,22);
  bumpMap.wrapS=T.RepeatWrapping;
+ p.fillStyle='#fff';p.fillRect(0,0,512,256);
+ p.fillStyle='#445979';p.fillRect(0,119,512,5);p.fillRect(0,132,512,5);
+ for(let j=0;j<6;j++){p.beginPath();p.arc(j*85,98,7,0,Math.PI*2);p.fill()}
+ const muster=new T.CanvasTexture(c);
+
  return farben.map(color=>mesh(welt,kugel,new T.MeshPhongMaterial({
-  color,bumpMap,bumpScale:.0025,shininess:48,specular:0x333333
+  color,map:muster,bumpMap,bumpScale:.003,shininess:69,specular:0x767676
  }),0,0,0));
 }

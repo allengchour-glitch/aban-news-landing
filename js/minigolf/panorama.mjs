@@ -166,3 +166,102 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
   staub.rotation.y=t*.000039;staub.position.y=.39*Math.sin(t*.001);
  }};
 }
+// Eine gemeinsame Gruppe für die beweglichen Kulissen. Das Gelände selbst
+// bleibt instanziert, auch wenn die Kabine oder der Fisch vorbeizieht.
+export function motive({T,gruppe,box,oval,zyl,stange},welt){
+ const root=gruppe(welt),weiss='#fff5cc',gold='#ffb72b',dunkel='#173548';
+ const regen=new T.BufferGeometry(),punkte=new Float32Array(96*3);
+ regen.setAttribute('position',new T.BufferAttribute(punkte,3));
+ const flocken=new T.Points(regen,new T.PointsMaterial({color:0xffffff,size:.07,transparent:true,opacity:.76,depthWrite:false}));
+ flocken.frustumCulled=false;welt.add(flocken);
+ let tag,kulisse,fisch,welle,nebel,tor,rad,teich,fall,brise;
+ function bauen(b,fest){
+  root.clear();tag=b.thema;teich=b.teile.find(o=>o[0]==='wasser');
+  kulisse=gruppe(root);fisch=welle=nebel=tor=rad=fall=brise=null;
+  const tief=b.xxl?-20:-9;
+  const meer=tag===1||b.tropen;
+  flocken.material.color.set(tag===1?'#ff96c0':tag===3?'#ff8a27':tag===2?'#97edff':'#fff6ca');
+  flocken.material.size=tag===1?.108:tag===2?.042:.064;
+  if(tag===0||tag===5||b.cup){
+   stange(fest,-5,3.7,tief,5,4.9,tief,.035,dunkel);
+   for(const d of [-1,1])zyl(fest,dunkel,5*d,1.92,tief,.105,4.9);
+   box(kulisse,'#be3036',0,-.89,0,1.24,.94,.88);
+   box(kulisse,'#91d4ef',0,-.78,.45,1.07,.46,.045);
+   box(kulisse,weiss,0,-.36,0,1.39,.13,1.07);
+   zyl(kulisse,dunkel,0,-.19,0,.037,.41);
+   kulisse.position.z=tief;
+   if(!b.werk){
+    fall=gruppe(root,-4.45,0,-2);
+    box(fall,'#488399',0,.6,0,1.55,2,1.44);
+    for(let i=0;i<4;i++)box(fall,i%2?'#76daec':'#caf7ff',-.47+.28*i,.66,.77,.27,1.88,.15);
+    for(let i=0;i<4;i++)oval(fall,weiss,-.48+.29*i,-.01,1.02,.38,.16,.41);
+   }
+  }else if(tag===2){
+   box(kulisse,'#372274',0,0,0,1.64,.4,.68);box(kulisse,'#5bfafa',0,.26,0,.97,.23,.56);
+   box(kulisse,'#ff5dab',-.95,0,0,.48,.16,.48);
+   kulisse.position.set(0,2.71,tief);
+  }else if(b.tropen){
+   oval(kulisse,'#ff4221',0,0,0,.18,.24,.44);
+   oval(kulisse,gold,0,.16,-.37,.14,.096,.17);
+   for(const d of [-1,1])oval(kulisse,'#27ade7',.31*d,.06,0,.45,.06,.21);
+   brise=gruppe(root,4.54,0,1.8);
+   zyl(brise,'#7e4e36',0,.84,0,.13,2.39);
+   for(let j=0;j<6;j++)oval(brise,'#46b65a',.6*Math.cos(j*1.047),1.97,.6*Math.sin(j*1.047),.91,.14,.29).rotation.y=-j*1.047;
+  }
+  if(teich||meer||tag===3){
+   const [,x,z,r,d]=teich||['',-4.4,0,.73,1.19];
+   welle=gruppe(root,x,teich?.032:-.16,z);
+   for(let j=0;j<5;j++)oval(welle,tag===3?'#ffd356':'#c8ffff',Math.cos(j*2)*r*.5,0,Math.sin(j*2)*d*.61,r*.14,.009,.019);
+   if(meer){
+    fisch=gruppe(root);
+    oval(fisch,'#ff7b24',0,0,0,.22,.048,.089);oval(fisch,weiss,.055,0,0,.055,.051,.094);
+    oval(fisch,'#f5501c',-.23,0,0,.085,.028,.13);
+   }
+  }
+  if(tag===3){
+   nebel=gruppe(root,2.7,.7,tief);
+   for(let i=0;i<6;i++)oval(nebel,i%2?'#f58542':'#a66760',0,0,0,.26,.27,.28);
+  }
+  if(b.werk){
+   tor=gruppe(root,0,.23,1);
+   for(let j=0;j<12;j++)box(tor,j%2?'#bf7341':'#f1ac61',-1.1+j*.2,.045,0,.19,.12,.15);
+   rad=gruppe(root,1.36,.72,1);
+   zyl(rad,gold,0,0,0,.57,.14).rotation.x=Math.PI/2;
+   for(let j=0;j<10;j++)box(rad,dunkel,.58*Math.cos(j*.628),.58*Math.sin(j*.628),0,.22,.13,.16).rotation.z=j*.628;
+   zyl(rad,dunkel,0,0,0,.2,.19).rotation.x=Math.PI/2;
+  }
+ }
+ function zeit(t,b,phase,wenig){
+  const s=t*.001;
+  if(tor){tor.rotation.z=phase;tor.position.x=-1.16+1.16*Math.cos(phase);tor.position.y=.23+1.16*Math.sin(phase);rad.rotation.z=-phase*2}
+  if(tag===0||tag===5||b.cup){kulisse.position.x=Math.sin(s*.43)*4.34;kulisse.position.y=4.3+.12*kulisse.position.x}
+  if(tag===2)kulisse.position.x=(s*2.64)%17-8.5;
+  if(b.tropen){
+   kulisse.position.set(Math.sin(s*.62)*5,2.84+.36*Math.sin(3*s),-7+1.2*Math.cos(s*.6));
+   kulisse.rotation.y=s*.62-1.57;kulisse.rotation.z=.24*Math.cos(s*3.4);brise.rotation.z=.08*Math.sin(s*1.25);
+  }
+  if(nebel)nebel.children.forEach((o,i)=>{
+   const v=(s*.73+i*.51)%3;
+   o.position.set(.38*Math.cos(s+i),v*1.44,Math.sin(s+i)*.36);
+   o.scale.setScalar(Math.sin(v*1.047)*.33);
+  });
+  if(fall)for(let j=1;j<5;j++)fall.children[j].scale.y=1.93+.12*Math.sin(s*8+j);
+  if(welle)welle.scale.z=.93+.19*Math.sin(s*2.13);
+  if(fisch){
+   const q=.68*s;
+   fisch.position.set(welle.position.x+.53*(teich?.[3]||1)*Math.sin(q),welle.position.y+.006,welle.position.z+.36*(teich?.[4]||1)*Math.cos(q));
+   fisch.rotation.y=q;
+  }
+  flocken.visible=!!t&&!wenig&&(tag!=null||b.nr%3===1);
+  if(!flocken.visible)return;
+  const feuer=tag===3;
+  for(let i=0;i<96;i++){
+   const y=(i*3.171+s*(feuer?1.24:tag===2?4:.58))%5;
+   punkte[i*3]=(i*3.712)%13-6.5+.28*Math.sin(s+i);
+   punkte[i*3+1]=feuer?y:5-y;
+   punkte[i*3+2]=((i*7.39)%17-8.5)*(b.xxl?2:1);
+  }
+  regen.attributes.position.needsUpdate=true;
+ }
+ return {bauen,zeit};
+}
