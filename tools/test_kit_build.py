@@ -1063,10 +1063,12 @@ class DeploySperreTest(unittest.TestCase):
                   'downloads/ki-sichtbarkeit-buch.pdf', 'downloads/ki-sichtbarkeit-buch-en.pdf',
                   'downloads/ki-sichtbarkeit-buch.epub', 'downloads/ki-sichtbarkeit-buch-en.epub',
                   'downloads/ki-sichtbarkeit-buch.zip', 'downloads/notfall-ordner.pdf',
-                  'downloads/notfall-ordner.zip', 'downloads/finanz-kompass.zip',
+                  'downloads/notfall-ordner.zip', 'downloads/emergency-binder.pdf',
+                  'downloads/emergency-binder.zip', 'downloads/finanz-kompass.zip',
                   'downloads/Budget-Plan-Anleitung.pdf', 'downloads/Schulden-Plan-Anleitung.pdf')
         frei = ('downloads/ki-sichtbarkeit-buch-sample.pdf', 'downloads/ki-sichtbarkeit-buch-en-sample.pdf',
-                'ki-sichtbarkeit-buch.html', 'ki-sichtbarkeit-paket.html')
+                'ki-sichtbarkeit-buch.html', 'ki-sichtbarkeit-paket.html',
+                'emergency-binder.html', 'downloads/emergency-binder-preview.pdf')
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             site = root / '_site'

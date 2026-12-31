@@ -20,6 +20,28 @@ SLUG = "notfall-ordner"
 
 
 class NotfallLieferung(unittest.TestCase):
+    def test_englische_ausgabe_und_oeffentliche_probe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            self.assertFalse(root.is_relative_to(ROOT), "Temporären Ordner ausserhalb des Projekts wählen")
+            for datei in ("generate_notfallordner.py", "generate_emergency_binder.py"):
+                shutil.copyfile(ROOT / "produkt-imperium" / datei, root / datei)
+            subprocess.run([sys.executable, "-I", "-B", "-c",
+                            "import sys; sys.path.insert(0, '.'); from generate_emergency_binder import bauen; bauen(probe=False)"],
+                           cwd=root, env={"PATH": os.defpath}, check=True, capture_output=True, timeout=30)
+            pdf = PdfReader(root / "ausgabe/emergency-binder.pdf", strict=True)
+            self.assertEqual(len(pdf.pages), 15)
+            self.assertEqual(len(pdf.get_fields() or {}), 243)
+            probe = PdfReader(ROOT / "downloads/emergency-binder-preview.pdf", strict=True)
+            self.assertEqual(len(probe.pages), 4)
+            self.assertEqual(len(probe.get_fields() or {}), 23)
+            for formular in (pdf, probe):
+                for seite in formular.pages:
+                    for ref in seite.get("/Annots", []):
+                        feld = ref.get_object()
+                        for name in ("/V", "/DV", "/AS"):
+                            self.assertTrue(feld.get(name) in (None, "", "/Off"), "Formular ist ausgefüllt")
+
     def test_vollversion_im_einzelpaket(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
@@ -89,6 +111,13 @@ class NotfallLieferung(unittest.TestCase):
                 self.assertCountEqual(archiv.namelist(), [pdf.name, "LIESMICH.txt"])
                 self.assertTrue(archiv.read(pdf.name) == pdf.read_bytes(), "Vollversion weicht ab")
             vorher = datei.read_bytes()
+            # Eine ausgefüllte Kopie neben dem leeren Original darf nicht mitreisen.
+            kopie = paket / "notfall-ordner-kopie.pdf"
+            kopie.write_bytes(falsch_belegt[-1])
+            with self.assertRaises(subprocess.CalledProcessError):
+                bauen("automation/build_kit_zips.py")
+            self.assertTrue(datei.read_bytes() == vorher, "Letztes geprüftes Paket wurde ersetzt")
+            kopie.unlink()
             shutil.copyfile(ausgabe / leseprobe.name, paket / pdf.name)
             with self.assertRaises(subprocess.CalledProcessError):
                 bauen("automation/build_kit_zips.py")

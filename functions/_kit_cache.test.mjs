@@ -7,7 +7,7 @@ const origin = 'https://demo.invalid';
 const workbook = ['/ki-sichtbarkeit-audit', '/ki-sichtbarkeit-audit/', '/ki-sichtbarkeit-audit.html'];
 const kaufweg = [
   '/shop', '/shop.html#kit-demo', '/en/shop/', '/en/shop.html',
-  ...workbook, '/notfall-ordner.html',
+  ...workbook, '/notfall-ordner.html', '/emergency-binder', '/emergency-binder/', '/emergency-binder.html',
   '/data/shop-products.json', '/data/shop-products-en.json?stand=neu',
   '/js/shop-config.js', '/js/shop-config-en.js', '/js/kit-preis.js', '/js/kit-download.js', '/js/checkout-config.js',
 ];
