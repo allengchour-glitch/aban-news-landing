@@ -163,7 +163,7 @@ function punkt(e,ende=false){
  const s=liste.at(-1);
  const x=Math.round(900*Math.min(1,Math.max(0,(e.clientX-rect.left)/rect.width)));
  const y=Math.round(675*Math.min(1,Math.max(0,(e.clientY-rect.top)/rect.height)));
- if(s.length>2&&!ende&&Math.hypot(x-s.at(-2),y-s.at(-1))<2)return;
+ if(s.length>2&&(!ende||s.length===4)&&Math.hypot(x-s.at(-2),y-s.at(-1))<2)return;
  if(anzahl>=MAX){$('meldung').textContent='Blatt voll. Nimm eine Linie zurück.';return}
  const von=s.length;
  s.push(x,y);anzahl++;
