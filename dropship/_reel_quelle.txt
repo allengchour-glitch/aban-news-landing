@@ -963,3 +963,4 @@ CJWJYEYE01162-white-102x76cm	2026-12-31	vorrat	544	ready	schwach<720
 CJLY184774955CX	2026-12-31	vorrat	540	meisterwerk-4	schwach<720
 CJNS132525301AZ	2026-12-31	vorrat	960	schnitt-3	
 CJWJYEYE01260-KhakiA	2026-12-31	vorrat	546	ready	schwach<720
+CJLY189909223WD	2026-12-31	vorrat	540	ready	schwach<720
