@@ -1,9 +1,11 @@
-import {neu,tick,schuss,gegner,hz} from './scheiben.mjs?v=fc26958d8fe6'
+import {neu,tick,schuss,gegner,hz,vorschau} from './scheiben.mjs?v=42581acd3384'
 const $=id=>document.getElementById(id),feld=$('feld'),c=feld.getContext('2d')
 const duo=parent!==window&&new URLSearchParams(location.search).has('duo')
 const ruhig=matchMedia('(prefers-reduced-motion: reduce)')
+try{localStorage.setItem('abanFussball',JSON.stringify(document.body.dataset.spiel))}catch{}
 let s=neu(),ich=0,modus='',netz,online=false,aktiv=false,profi=false,zug=null,ton=true,audio
 let nr=0,seq=0,empfang=0,rest=0,vor=0,send=0,fern=0,weg=false,warte=0,spur=[],hit=0,knall=0,tor=-1,jubel=0,kiZeit=0
+let markiert=0
 const d=Math.min(2,devicePixelRatio),farben=['#48ffe5','#ff7957']
 feld.width=360*d;feld.height=550*d;c.scale(d,d);c.translate(180,275)
 function linie(x,y,u,v,f,w=1){
@@ -55,7 +57,7 @@ function figur(p,i,t){
   return
  }
  const team=p.team^ich,col=farben[team],dunkel=team?'#a32931':'#006573'
- const selected=zug?.id===i
+ const selected=(zug?.id||markiert)===i
  if(selected||(!s.rollt&&!s.pause&&s.zug===p.team&&darf()))ring(x,y,selected?23:21+(ruhig.matches?0:Math.sin(t*.005)),selected?'#ffe99d':col+'aa',1.6)
  punkt(x+1,y+4,19,'#01131fb0')
  punkt(x,y+1,18.6,'#071425')
@@ -81,14 +83,26 @@ function bild(t){
  if(q){
   const p=s.feld[q.id],a=p.x*f,l=p.y*f
   const r=Math.hypot(q.dx,q.dy),kraft=Math.min(1,r/100)
-  if(r>5){
-   const u=q.dx/r,v=q.dy/r,end=30+75*kraft
+  if(r>=7){
+   const u=q.dx/r,v=q.dy/r
    const col=kraft>.86?'#ff995a':'#ffe184'
-   linie(a+u*18,l+v*18,a+u*kraft*90,l+v*kraft*90,col+'88',6)
-   ring(a+u*kraft*90,l+v*kraft*90,9,col,2)
-   for(let j=25;j<end;j+=10)punkt(a-u*j,l-v*j,2.8,'#fff9dd')
-   const X=a-u*end,Y=l-v*end
-   for(const sign of [-1,1])linie(X,Y,X+u*11+v*8*sign,Y+v*11-u*8*sign,col,4)
+   const griff=Math.min(kraft*90,u?(Math.sign(u)*161-a)/u:Infinity,v?(Math.sign(v)*251-l)/v:Infinity)
+   if(griff>24){
+    linie(a+u*18,l+v*18,a+u*griff,l+v*griff,col+'88',6)
+    ring(a+u*griff,l+v*griff,8,col,2)
+   }
+   if(!q.pfad&&hilfe)q.pfad=vorschau(s,q.id,-f*u*kraft,-f*v*kraft)
+   if(hilfe)for(const [px,py,art] of q.pfad){
+    const x=px*f,y=py*f
+    if(art==='kontakt')ring(x,y,17,'#ffe27ca8',1.5)
+    else if(art==='bande')ring(x,y,5,'#ffda76',2)
+    else if(Math.hypot(x-a,y-l)>22&&Math.hypot(x-b.x*f,y-b.y*f)>12){
+     punkt(x+1,y+1,3,'#051836aa')
+     punkt(x,y,2.6,art==='ball'?'#ffdf74':'#fff')
+    }
+   }
+   const X=a-u*34,Y=l-v*34
+   for(const sign of [-1,1])linie(X,Y,X+u*8+v*6*sign,Y+v*8-u*6*sign,col,3)
    c.beginPath();c.arc(a,l,23,-1.57,6.283*kraft-1.57);c.strokeStyle=col;c.lineWidth=3;c.stroke()
   }
  }
@@ -101,6 +115,17 @@ function bild(t){
  }
  c.restore()
 }
+let hilfe=true
+try{hilfe=localStorage.getItem('schnippZiel')!=='aus'}catch{}
+function zeigeHilfe(){
+ $('hilfe').setAttribute('aria-pressed',String(hilfe))
+ $('hilfe').textContent=hilfe?'Zielhilfe an':'Zielhilfe aus'
+}
+$('hilfe').onclick=()=>{
+ hilfe=!hilfe;zeigeHilfe()
+ try{localStorage.setItem('schnippZiel',hilfe?'an':'aus')}catch{}
+}
+zeigeHilfe()
 function klang(hz,lang=.095){
  if(!audio||!ton||document.hidden)return
  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime
@@ -128,25 +153,34 @@ feld.onpointerdown=e=>{
   const l=Math.hypot((e.clientX-r.left)*360/r.width-180-p.x*f,(e.clientY-r.top)*550/r.height-275-p.y*f)
   if(l<best){id=i;best=l}
  })
+ const angetippt=id
+ id=id||markiert
  if(!id)return
  feld.setPointerCapture(e.pointerId)
- zug={id,n:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,scale:360/r.width}
+ zug={id,angetippt,n:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,scale:360/r.width}
 }
 feld.onpointermove=e=>{
  if(zug?.n!==e.pointerId)return
+ zug.pfad=null
  zug.dx=(e.clientX-zug.x)*zug.scale;zug.dy=(e.clientY-zug.y)*zug.scale
+ if(Math.hypot(zug.dx,zug.dy)>=7)zug.gezogen=true
 }
 feld.onpointerup=e=>{
  if(zug?.n!==e.pointerId)return
  feld.onpointermove(e)
- const {id,dx,dy}=zug;zug=null
- if(!darf()||Math.hypot(dx,dy)<7)return
+ const {id,dx,dy,angetippt,gezogen}=zug;zug=null
+ if(!darf())return
+ if(Math.hypot(dx,dy)<7){
+  markiert=!gezogen&&angetippt&&markiert!==id?id:0
+  return
+ }
+ markiert=0
  const k=(ich?1:-1)/Math.max(100,Math.hypot(dx,dy))
  los([id,dx*k,dy*k])
 }
 feld.onlostpointercapture=feld.onpointercancel=e=>{if(e.pointerId===zug?.n)zug=null}
 function start(m){
- aktiv=true;modus=m;nr++;s=neu((nr-1)%2);zug=null;kiZeit=0;warte=0;rest=0
+ aktiv=true;modus=m;nr++;s=neu((nr-1)%2);zug=null;markiert=0;kiZeit=0;warte=0;rest=0
  $('start').hidden=true;$('ende').hidden=true;$('unten').hidden=false
  $('noch').textContent='Revanche';sync()
 }
@@ -161,7 +195,7 @@ $('menue').onclick=e=>{
  if(!duo&&aktiv){e.preventDefault();aktiv=false;zug=null;$('stand').textContent='0  –  0';$('zeit').textContent='Zug 1';$('status').textContent='';s=neu();nr=0;$('start').hidden=false;$('ende').hidden=$('unten').hidden=true}
 }
 function wach(){
- zug=null;vor=0
+ zug=null;markiert=0;vor=0
  if(online){netz.send({art:'da',weg:document.hidden});sync()}
 }
 document.addEventListener('visibilitychange',wach)
@@ -201,13 +235,14 @@ function frame(t){
   send=t+((s.rollt||s.pause)&&!ich?80:430)
  }
  if(pause)zug=null
+ if(!darf())markiert=0
  if(hit!==s.hit){hit=s.hit;if(t-knall>48){klang(670);knall=t}}
  if(tor!==s.tor){tor=s.tor;if(tor>=0){jubel=t;klang(1040,.48)}}
  const text=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v}
  text('stand',s.stand[ich]+'  –  '+s.stand[1-ich]);text('zeit','Zug '+(s.runde+Number(!s.rollt&&!s.ende)))
  text('status',pause?'Warte auf Partner …':s.tor>=0&&!s.ende?'Tor!':'')
  const kraft=zug?Math.min(100,Math.round(Math.hypot(zug.dx,zug.dy))):0
- text('ansage',zug?'Kraft '+kraft+' %':s.rollt?'Ball im Spiel':modus==='lokal'?(s.zug?'Orange':'Türkis')+' zieht':s.zug===ich?'Dein Zug':modus==='solo'?'KI zieht':'Gegner zieht')
+ text('ansage',zug?'Kraft '+kraft+' %':markiert?'Auf freier Fläche ziehen':s.rollt?'Ball im Spiel':modus==='lokal'?(s.zug?'Orange':'Türkis')+' zieht':s.zug===ich?'Dein Zug':modus==='solo'?'KI zieht':'Gegner zieht')
  $('kraft').value=kraft
  if(s.ende&&$('ende').hidden){
   text('resultat',modus==='lokal'?(s.tor?'Orange':'Türkis')+' gewinnt':s.tor===ich?'Gewonnen!':'Verloren')

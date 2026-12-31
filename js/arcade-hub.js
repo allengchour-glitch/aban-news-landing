@@ -193,6 +193,7 @@
   const fussKarte=document.querySelector('.fusswahl')?.closest('.spiel');
   function fussball(key){
     const k=fussKarte;
+    try{localStorage.setItem('abanFussball',JSON.stringify(key))}catch{}
     k.dataset.spiel=key;
     for(const b of k.querySelectorAll('[data-fuss]'))b.setAttribute('aria-pressed',String(b.dataset.fuss===key));
     k.querySelector('.text p:not(.wer)').textContent=fussText[key];
@@ -1062,6 +1063,9 @@
     if (p.online && !O.sichtbar) online_an();
     else male();
   }
+  let variante;
+  try{variante=JSON.parse(localStorage.getItem('abanFussball'))}catch{}
+  if(fussKarte&&Object.hasOwn(fussText,variante))fussball(variante);
   const wunsch = new URLSearchParams(location.search).get("einladen");
   const suche = new URLSearchParams(location.search).get("suche");
   if (Object.keys(O.SPIELE).includes(suche)) {

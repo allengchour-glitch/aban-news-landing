@@ -3,6 +3,7 @@ import {platz} from './bild.mjs?v=ca32e414d06c'
 const $=id=>document.getElementById(id)
 const tisch=document.body.dataset.spiel==='tischkicker',canvas=$('feld'),malen=platz(canvas,tisch)
 const duo=parent!==window&&new URLSearchParams(location.search).has('duo')
+try{localStorage.setItem('abanFussball',JSON.stringify(document.body.dataset.spiel))}catch{}
 let s=start(tisch),a=[eingabe(),eingabe()],ich=0,netz,bereit=false,aktiv=false,stark=false,ton=true,audio,wahl=-1,vor=0,rest=0,next=0,letzteKI=0,treffer=0,paket=0,em=0,fern=0,nummer=0,zuletzt=0,fernPause=false
 function tonAn(){
  if(ton){audio??=new AudioContext();if(audio.state==='suspended')audio.resume()}

@@ -478,6 +478,7 @@ function render(){
    for(const [k,n] of Object.entries({"tischkicker": "Tischkicker", "kaefigkick": "Käfigkick", "schnippkick": "Schnippkick"}))pick.add(new Option(n,k));
    pick.onchange=()=>{
     const path=pick.value;
+    save('abanFussball',path);
     bind(card.firstChild,{...g,path,href:'/'+path+'.html'});
     info.textContent=kurz[path];
     art.querySelector('img').src='/assets/platz/'+path+'.webp';
@@ -485,6 +486,8 @@ function render(){
     if(offen)offen.href='/spiele?suche='+path;
    };
    card.firstChild.after(pick);
+   const variante=read('abanFussball');
+   if([...pick.options].some(o=>o.value===variante)){pick.value=variante;pick.onchange()}
    if(q){
     const hit=[...pick.options].find(o=>o.value.startsWith(q)||o.text.toLowerCase().startsWith(q));
     if(hit){pick.value=hit.value;pick.onchange()}
