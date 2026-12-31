@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-31T15:43:59Z",
+ "pruefer_stand": "2026-12-31T18:45:09Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2782,6 +2782,24 @@
    "reserviert_um": "2026-12-31T16:13:59Z",
    "status": "geplant",
    "termin_utc": "2027-01-07T16:10:00Z",
+   "versuche": 1
+  },
+  "pin-20270107T1840": {
+   "basis_utc": "2027-01-07T18:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "klappbares-liegestutzbrett-mit-zwei-handgriffe-52a5d0",
+    "pid:16825928647047"
+   ],
+   "letzter_versuch": "2026-12-31T18:43:17Z",
+   "mc_ids": [
+    496659366
+   ],
+   "reserviert_um": "2026-12-31T18:43:17Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-07T18:40:00Z",
    "versuche": 1
   },
   "reel_igfb-20261019T1015": {
@@ -6831,6 +6849,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-31T17:40:34Z",
+ "stand": "2026-12-31T18:45:09Z",
  "version": 1
 }
