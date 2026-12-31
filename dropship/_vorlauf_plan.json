@@ -737,10 +737,17 @@
   "karussell-20270107T2015": {
    "basis_utc": "2027-01-07T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "kurze-steppjacke-mit-gerafftem-rundhals"
+   ],
    "letzter_versuch": "2026-12-31T20:26:17Z",
-   "mc_ids": [],
+   "mc_ids": [
+    496798428
+   ],
    "reserviert_um": "2026-12-31T20:26:17Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-07T20:15:00Z",
    "versuche": 1
   },
@@ -6878,6 +6885,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-31T20:26:17Z",
+ "stand": "2026-12-31T20:26:49Z",
  "version": 1
 }

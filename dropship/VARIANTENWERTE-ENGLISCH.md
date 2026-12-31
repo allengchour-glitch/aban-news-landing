@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2026-12-31 20:16 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2026-12-31 20:28 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **4'829**
-- Optionen mit englischen Werten (Kandidaten): 67
+- Produkte gesehen: **5'429**
+- Optionen mit englischen Werten (Kandidaten): 71
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 104
+- Werte mit unbekanntem Wort (unverändert): 110
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 6
 
@@ -51,5 +51,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`degrees` 8, `rope` 8, `stone` 6, `washed` 6, `core` 4, `machine` 4, `kaki` 3, `handle` 3, `one` 3, `fog` 3, `c1color` 3, `c2color` 3, `c3color` 3, `c4color` 3, `c5color` 3, `ice` 3, `pearl` 3, `sweet` 2, `stierkopf` 2, `lotus` 2, `european` 2, `dudu` 2, `waist` 2, `extended` 2, `pinseltasche` 2, `smoke` 2, `making` 2, `use` 2, `copperplated` 2, `elegant` 2, `deep` 2, `mokka` 2, `c6color` 2, `melting` 2, `skin` 2, `cocoa` 2, `imitation` 2, `spruch` 1, `heart` 1, `schulterdruck` 1, `reiter` 1, `mountain` 1, `bottom` 1, `highway` 1, `lock` 1, `melanin` 1, `surface` 1, `blume` 1, `size` 1, `code` 1, `peacock` 1, `chamomile` 1, `half` 1, `smoky` 1, `watch` 1, `4er` 1, `obsidian` 1, `cool` 1, `hot` 1, `64gbp3` 1
+`degrees` 8, `rope` 8, `stone` 6, `washed` 6, `core` 4, `machine` 4, `kaki` 3, `handle` 3, `one` 3, `elegant` 3, `fog` 3, `c1color` 3, `c2color` 3, `c3color` 3, `c4color` 3, `c5color` 3, `ice` 3, `pearl` 3, `sweet` 2, `stierkopf` 2, `lotus` 2, `european` 2, `dudu` 2, `waist` 2, `extended` 2, `pinseltasche` 2, `smoke` 2, `making` 2, `use` 2, `carbon` 2, `copperplated` 2, `deep` 2, `mokka` 2, `c6color` 2, `melting` 2, `skin` 2, `cocoa` 2, `imitation` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `spruch` 1, `heart` 1, `schulterdruck` 1, `reiter` 1, `mountain` 1, `bottom` 1, `highway` 1, `lock` 1, `melanin` 1, `surface` 1, `blume` 1, `size` 1, `code` 1, `peacock` 1, `chamomile` 1, `half` 1, `smoky` 1, `watch` 1, `4er` 1, `obsidian` 1, `cool` 1
 
