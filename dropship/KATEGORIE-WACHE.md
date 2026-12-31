@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-31T08:15Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-31T09:47Z
 
 Aktive gescannt: 10 · ohne Kategorie: 10 · heute gesetzt: 0 (SCHARF, CAP 1500) · danach offen: 10 · Fehler: 0
 

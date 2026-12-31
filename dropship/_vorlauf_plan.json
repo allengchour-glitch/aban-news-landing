@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-31T06:46:02Z",
+ "pruefer_stand": "2026-12-31T09:44:12Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -6696,8 +6696,27 @@
    "status": "geplant",
    "termin_utc": "2027-01-06T15:05:00Z",
    "versuche": 1
+  },
+  "youtube-20270107T0905": {
+   "basis_utc": "2027-01-07T09:05:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "v-ausschnitt-lange-armel-tailliert-langes-klei-830976",
+   "handles": [
+    "pid:16800406110599",
+    "v-ausschnitt-lange-armel-tailliert-langes-klei",
+    "v-ausschnitt-lange-armel-tailliert-langes-klei-830976"
+   ],
+   "letzter_versuch": "2026-12-31T09:43:06Z",
+   "mc_ids": [
+    495825725
+   ],
+   "reserviert_um": "2026-12-31T09:43:06Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-07T09:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-31T08:26:17Z",
+ "stand": "2026-12-31T09:44:12Z",
  "version": 1
 }

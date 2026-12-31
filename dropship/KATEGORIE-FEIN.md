@@ -1,24 +1,25 @@
-# Feinkategorie (automatisch, 2026-12-31 08:13 UTC)
+# Feinkategorie (automatisch, 2026-12-31 09:43 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 41973 |
-| shopify-feiner | 20066 |
-| anderer-zweig | 2376 |
+| gleich | 41911 |
+| shopify-feiner | 20062 |
+| anderer-zweig | 2381 |
 | kein-google | 1203 |
-| rueckfall-grob | 794 |
+| rueckfall-grob | 789 |
 | titelprobe-nein | 13 |
-| ohne-kategorie | 12 |
+| ohne-kategorie | 10 |
 | kreuz | 7 |
 | schon-im-ledger | 7 |
 | keine-zuordnung | 2 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| verfeinern | 1 |
+| **geschrieben** | 1 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 1 → Clothing > Dresses
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
@@ -27,7 +28,7 @@ Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 - 2 × Necklaces
 - 1 × Activewear
 - 1 × Pants
-  - «Damen- und Kind-Freizeitanzug mit Print» → Activewear
+  - «Pyjama in Rosa mit Blättermuster und Plüschbund, Mama und Ki» → Activewear
   - «Blaues Denim für Herren» → Pants
   - «Kristall-Handschmeichler» → Bracelets
   - «Mesh Maxi Cape mit Fledermausärmeln» → Dresses
