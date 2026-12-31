@@ -8,7 +8,7 @@
     "neon-dungeon":"dungeon","neon-wildnis":"wildnis","neon-park":"park","neon-jump":"sprung",
     "neon-jump-kampagne":"jump","neon-racer":"racer","prisma-rallye":"rallye","neon-flug":"flug",
     "neon-survivor":"survivor","neon-zusammen":"zusammen","tempel-kampagne":"tempel","nexus-wacht":"wacht",
-    "rift-rush":"rift","wortbruecke":"bruecke","wort-des-tages":"wort","kritzelblitz":"kritzelblitz","city-empire":"cityempire",
+    "rift-rush":"rift","wortbruecke":"bruecke","wort-des-tages":"wort","kritzelblitz":"kritzelblitz","tischkicker":"tischkicker","kaefigkick":"kaefigkick","city-empire":"cityempire",
     "minigolf":"minigolf","traumhaus":"traumhaus","menschheit":"menschheit","lebenspfad":"lebenspfad"
   }[seite.slice(1)];
   const host = document.createElement("div");

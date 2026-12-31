@@ -31,10 +31,10 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=5">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=7bd14b0e644f"></script>
-<script defer src="/js/arcade-team.js?v=ab627856ce9a"></script>
+<script defer src="/js/arcade-presence.js?v=ecb174c46518"></script>
+<script defer src="/js/arcade-team.js?v=274d29f6141c"></script>
 <script defer src="/js/arcade-gruppen.js?v=0e5ada5eab33"></script>
-<script defer src="/js/arcade-hub.js?v=78be81eb2bc3"></script>
+<script defer src="/js/arcade-hub.js?v=67d50ad5d1f4"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 <script type="module">
 import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=99fc16a6c057";
@@ -83,7 +83,7 @@ gruppenliste(document.getElementById("versteckGruppen"));
 #leute.spielerreihe button:disabled{opacity:.65}
 @media(max-width:420px){#online{padding:12px}#online h2{font-size:19px}#online #posten{font-size:14px;padding:8px 10px}#leute.spielerreihe button{gap:7px}#leute.spielerreihe .gesicht{width:38px;height:38px}}
 </style>
-<script defer src="/js/spielmenue.js?v=d97c7b6bfb06"></script>
+<script defer src="/js/spielmenue.js?v=aa8f46f310af"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 <link rel="stylesheet" href="/js/versteck/party.css?v=884267e83d1f">
 <style>
@@ -206,6 +206,30 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
   </nav>
   <div id="treffer" hidden><span role="status"></span><button id="reset">Alles anzeigen</button></div>
   <main class="library">
+    <article class="spiel breit" data-spiel="tischkicker" data-allein>
+      <a class="bild" href="/tischkicker.html" tabindex="-1" aria-hidden="true"><img src="/assets/platz/tischkicker.webp" alt="" width="720" height="400" fetchpriority="high"></a>
+      <div class="text">
+        <h2>Tischkicker</h2>
+        <p class="wer">Sport · 1–2 Spieler</p>
+        <p>Vier Stangen, schnelle Paraden und gezielte Schüsse.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/tischkicker.html" data-game-name="Tischkicker">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel breit" data-spiel="kaefigkick" data-allein>
+      <a class="bild" href="/kaefigkick.html" tabindex="-1" aria-hidden="true"><img src="/assets/platz/kaefigkick.webp" alt="" width="720" height="400" fetchpriority="high"></a>
+      <div class="text">
+        <h2>Käfigkick</h2>
+        <p class="wer">Sport · 1–2 Spieler</p>
+        <p>Straßenfußball im Flutlicht mit Sprint und Bandenpässen.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/kaefigkick.html" data-game-name="Käfigkick">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
     <article class="spiel breit" data-spiel="cityempire" data-allein>
       <a class="bild" href="/city-empire.html" tabindex="-1" aria-hidden="true"><img src="/assets/city-empire/cover.webp" alt="" width="720" height="400" fetchpriority="high"></a>
       <div class="text">

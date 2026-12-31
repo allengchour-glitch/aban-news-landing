@@ -1,0 +1,32 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;background:radial-gradient(ellipse at 50% 28%,#123945,#070f1b 74%);color:#f8f4e3;font:700 16px system-ui;overscroll-behavior:none}
+body[data-spiel=kaefigkick]{background:radial-gradient(ellipse at top,#422359,#0c0c20 73%)}
+main{height:100vh;height:100dvh;max-width:570px;margin:auto;display:grid;grid-template-rows:56px minmax(0,1fr) 98px;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);position:relative}
+header,footer,.reihe{display:flex;align-items:center;gap:8px;justify-content:space-between}
+button,a,#pad{font:inherit;cursor:pointer;text-decoration:none;color:inherit;border:1px solid #c2fafa32;background:#172b3d;min-height:44px;border-radius:16px;display:grid;place-items:center;padding:0 12px;touch-action:none}
+button:active,a:active{transform:scale(.96)}
+header a,header button{font-size:24px;min-width:44px}
+#stand{font:900 26px system-ui;letter-spacing:3px;white-space:pre;color:#fff}
+#zeit{color:#fbd38e;font-variant-numeric:tabular-nums}
+#feld{height:auto;width:auto;max-height:100%;max-width:100%;aspect-ratio:36/55;place-self:center;touch-action:none;border-radius:19px;box-shadow:0 14px 38px #0007}
+#start,#ende{position:absolute;bottom:0;left:0;right:0;padding:45px 18px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#081422fa 18%,#081422);text-align:center;max-height:calc(100% - 55px);overflow:auto}
+h1,h2{font:italic 1000 clamp(32px,10vw,56px)/1 system-ui;letter-spacing:-2px;margin:10px 0;text-transform:uppercase;text-shadow:1px 3px #00565e}
+small{color:#55eddc;text-transform:uppercase;font-size:11px;letter-spacing:2px}
+p{font-size:14px;color:#d2dfea;line-height:1.45;margin:12px auto;max-width:345px}
+.gold{color:#122332;background:linear-gradient(#ffe795,#ffbd46);border-color:#fce5a2;box-shadow:0 4px #ab6024;font-weight:900}
+.reihe>*{flex:1;padding:0 4px;font-size:14px}
+.reihe{margin:10px 0}
+#online{background:#53e4cf;color:#0a2330}
+#status{position:absolute;top:41%;left:50%;transform:translate(-50%,-50%);background:#06112eea;padding:9px 16px;border-radius:20px;white-space:nowrap;color:#ffdc81;pointer-events:none}
+#status:empty,[hidden]{display:none!important}
+#pad{flex:1;min-width:70px;overflow:hidden;background:#091725;position:relative}
+#pad,footer button{height:68px;border-radius:26px}
+#pad:before{position:absolute;content:'◀　　　　　 ▶';color:#72ffdf55}
+#knopf{background:radial-gradient(circle at 40% 30%,#bcfff9,#16bcac);color:#094050;display:grid;place-items:center;width:47px;height:47px;border-radius:100%;font-size:22px}
+#schuss{width:30%;font-weight:900}
+#ende button{width:100%}
+@media(max-height:490px){main{grid-template-rows:48px 1fr;max-width:none}footer{position:absolute;bottom:12px;left:10px;right:10px}#pad{max-width:19%}#schuss{width:18%}#sprint{position:absolute;right:0;bottom:80px}#start{max-width:365px;left:auto}#feld{width:min(100vw,calc((100dvh - 52px)*.654))}}
+/* Den oberen Rand für den Chat freihalten, damit der Ball sichtbar bleibt. */
+#arcadeChat.spielchat{top:calc(6px + env(safe-area-inset-top));right:max(9px,calc(50% - 274px))}
+body:not(.duo) header{padding-right:52px}
+@media(max-width:365px){#stand{font-size:20px;letter-spacing:1px}#zeit{font-size:13px}header{gap:3px}.reihe>*{font-size:13px}#sprint{padding:0 7px}}

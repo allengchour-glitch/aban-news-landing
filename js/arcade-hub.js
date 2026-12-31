@@ -164,7 +164,7 @@
   const normal = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const passt = (text, eingabe) => normal(eingabe).split(" ").every(w => normal(text).includes(w));
   const genre = {
-    cityempire:"stadt city empire immobilien handel brettspiel würfel", kritzelblitz:"malen kritzel zeichnen raten party", versteck:"verstecken prop hunt party 3d versteck dich", minigolf:"minigolf golf sport physik",
+    tischkicker:"fussball fußball kicker tischfussball sport", kaefigkick:"fussball fußball straße sport käfig bolzplatz", cityempire:"stadt city empire immobilien handel brettspiel würfel", kritzelblitz:"malen kritzel zeichnen raten party", versteck:"verstecken prop hunt party 3d versteck dich", minigolf:"minigolf golf sport physik",
     rallye:"kart racing auto rennen coast rush", jump:"jump and run platformer hüpfen",
     wacht:"tower defense strategie", tempel:"puzzle rätsel plattform", rift:"kampf fighting",
     lebenspfad:"brettspiel würfel", minis:"minispiele duell", flug:"neon flug fliegen shooter",
@@ -172,7 +172,7 @@
     menschheit:"aufbau stadtbau strategie simulation geschichte steinzeit mittelalter gegenwart"
   };
   const modus = {
-    cityempire:"Duell", kritzelblitz:"Koop", versteck:"Duell", minigolf:"Duell",
+    tischkicker:"Duell", kaefigkick:"Duell", cityempire:"Duell", kritzelblitz:"Koop", versteck:"Duell", minigolf:"Duell",
     menschheit:"Koop", wacht:"Koop", rallye:"Koop · Duell", jump:"Koop",
     tempel:"Koop", rift:"Duell", lebenspfad:"Koop · Duell", flug:"Koop · Duell", orbital:"Duell",
     survivor:"Koop", traumhaus:"Koop", minis:"Duell", wort:"Duell", bruecke:"Duell",
@@ -1049,7 +1049,7 @@
   if (Object.keys(O.SPIELE).includes(suche)) {
     if (an.open) an.addEventListener("close",()=>gruppenwahl(suche==="minis"?minis[0][0]:suche),{once:true});
     else gruppenwahl(suche==="minis"?minis[0][0]:suche);
-  } else if (["minigolf","versteck","kritzelblitz","cityempire"].includes(wunsch)) {
+  } else if (["minigolf","versteck","kritzelblitz","tischkicker","kaefigkick","cityempire"].includes(wunsch)) {
     const oeffne = () => zusammen(wunsch);
     if (an.open) an.addEventListener("close", oeffne, {once:true});
     else oeffne();
