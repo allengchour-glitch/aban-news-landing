@@ -506,3 +506,5 @@ CJNS147527001AZ	2026-12-30	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staer
 CJLY196668314NM	2026-12-30	DAUER 5.8 s
 CJYE110142101AZ	2026-12-31	FREMDMARKE: TATTOO TALES
 CJLY179045816PK	2026-12-31	JURY 6.67: Das erste Bild zeigt zwar gross roten Stoff, aber das Kleid ist durch enge Kadrierung, Hanger/Plastik und Textbalken nic
+CJLY184774955CX	2026-12-31	HOOK 1.17 < 3.0
+CJNS132525301AZ	2026-12-31	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))

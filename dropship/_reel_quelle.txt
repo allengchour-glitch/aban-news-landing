@@ -960,3 +960,5 @@ CJYE110142101AZ	2026-12-31	vorrat	960	fremdmarke
 CJLY179045816PK	2026-12-31	vorrat	960	jury	
 CJYD224394918RI	2026-12-31	vorrat	540	ready	schwach<720
 CJWJYEYE01162-white-102x76cm	2026-12-31	vorrat	544	ready	schwach<720
+CJLY184774955CX	2026-12-31	vorrat	540	meisterwerk-4	schwach<720
+CJNS132525301AZ	2026-12-31	vorrat	960	schnitt-3	

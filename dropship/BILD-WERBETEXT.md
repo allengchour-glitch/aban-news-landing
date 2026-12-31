@@ -1,9 +1,9 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-31T00:48:55Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-31T00:49:42Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1434 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5114** in 1348 Produkten
-- Treffer (≥ 4 Wörter): **196** in 166 Produkten
+- Medien geprüft: **5136** in 1355 Produkten
+- Treffer (≥ 4 Wörter): **197** in 167 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
 
@@ -68,6 +68,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Kratzball Katzenbett `15453786702209` | [69926756123009](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/02496609-f1fa-42a2-9066-4a77e2ad840f_trans.jpg) | 14 | Rotating climbing frame cat nest ROTATING BALL SOLID | ENTFERNT |
 | Handgemachte Erdbeer-Sweetheart Nägel `15503947792769` | [70582060777857](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f23c1d9b-83d0-415b-81ea-ead6875180a1.jpg) | 14 | PROFESSIONAL NAIL PROFESSIONAL NAIL mate ith thin the | offen |
 | 3-Wege-Frequenzweiche für Lautsprecher, zum Selb `15453788242305` | [69926758842753](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/30b1eb88-f052-4ee5-8831-3357661b1a25_trans.jpg) | 14 | crossover for and low frequencies Square dance speaker | offen |
+| Unterbrust-Korsett für Damen aus Netz mit Schnür `15447900258689` | [69852510617985](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c1626bf6-b95c-4707-a49c-ff24147da3de_trans.jpg) | 14 | defined waist enhances shaping sexy Focus applying pressure | offen |
 | Öle für Duftdiffuser `15453771661697` | [69926697304449](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/68ea0afb-6a45-4d84-8ebc-123850f919a2.jpg) | 13 | LAVENDER ESSENTIAL ESSENTIAL OIL THERAPEUTIC GRADE Essential oils | ENTFERNT |
 | In-Ear Gaming Headset mit Geräuschunterdrückung `15433463398785` | [69712350380417](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6bddeded-3685-4902-9816-b786891ec9e2_trans.jpg) | 13 | Gaming Bluetooth delay Dual Mode Cool Fantasy Breathing | ENTFERNT |
 | Kabellose Auto-Ladehalterung fürs Handy mit Klem `15500984058241` | [70551408705921](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3049674334524.jpg) | 13 | Pad Wireless Charging Board Adjustable Clamp Angle Adjust | ENTFERNT |
