@@ -523,3 +523,4 @@ CJLY175903401AZ	2026-12-31	JURY 5.83: Das Video zeigt zuerst ein weisses, gesmok
 CJLY183755801AZ	2026-12-31	schnitt 3: UNGEEIGNET: keine Einstellung lang genug fuer den Hook
 CJLY213205301AZ	2026-12-31	JURY 6.83: Das erste Bild zeigt nur einen extrem nahen Torso-Ausschnitt auf einer Schaufensterpuppe, dadurch erkennt man weder Maxi
 CJLY238454201AZ	2026-12-31	schnitt 3: UNGEEIGNET: keine Einstellung lang genug fuer den Hook
+CJLY207337001AZ	2026-12-31	schnitt 3: UNGEEIGNET: nur 1.1 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
