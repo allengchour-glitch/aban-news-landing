@@ -24052,3 +24052,10 @@ gid://shopify/Product/15518578082177	20->0	Smartwatch mit gewölbtem 1.91-Zoll-D
 gid://shopify/Product/15518595613057	50->1	Smartwatch mit 1.57-Zoll-IPS-Display und Bluetooth 5.2
 gid://shopify/Product/15518597710209	16->3	Geblümtes V-Neck Minikleid im französischen Stil
 gid://shopify/Product/15518628905345	22->1	Tagesrucksack mit Kordelzug und Schnallenriemen
+gid://shopify/Product/15519829492097	23->0	Sternenlicht-Projektor mit Musikfunktion
+gid://shopify/Product/15519838404993	40->2	Bluse mit Schösschen und Knebelknöpfen
+gid://shopify/Product/15520347226497	43->0	Laptoprucksack aus Kunstleder mit seitlichem Griff
+gid://shopify/Product/15520384647553	31->0	Metalldetektor mit Suchspule und Armstütze
+gid://shopify/Product/15520406372737	22->0	Sporttasche mit Tarnmuster und Schultergurt
+gid://shopify/Product/15520406765953	38->0	Press-on Nägel, lang und oval, handgemacht
+gid://shopify/Product/15520411222401	19->3	Mini LED Beamer für Handy & Heimkino
