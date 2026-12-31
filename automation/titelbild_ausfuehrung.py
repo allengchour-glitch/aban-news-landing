@@ -8,7 +8,9 @@ Das Bild an der Ausführung stammt von CJ und zeigt, was verschickt wird.
 
 ABLAUF: Export (Ausführungen mit Bild) → Artikel mit genau EINEM gemeinsamen Ausführungsbild, das nicht vorn steht → Farbvergleich der Bildmitte
 (Lab-Histogramm, 1 = gleich) → unter GRENZE und ohne Werbetext/Massangabe (bildtext_pruefen) → dieses Bild an Stelle 1. Es wird nur umsortiert, nichts gelöscht.
-Ledger dropship/_titelbild_ausfuehrung.tsv: ID, altes Titelbild, Ausführungsbild, Ähnlichkeit, Urteil (gleich | text | getauscht | fehler), Datum. Dasselbe Bildpaar wird nie zweimal geprüft.
+Ledger dropship/_titelbild_ausfuehrung.tsv: ID, altes Titelbild, Ausführungsbild, Ähnlichkeit, Urteil (gleich | text | bewusst | getauscht | fehler), Datum. Dasselbe Bildpaar wird nie zweimal geprüft.
+
+Titelbilder, die von Hand oder von ChatGPT nach dem Ansehen gewählt wurden (Dateien in texte-von-hand und handentscheide), bleiben vorn: Urteil «bewusst» (31.12.: 13 von 26 Stichproben zeigten dieselbe Ware schöner).
 
   python3 automation/titelbild_ausfuehrung.py --selbsttest
   python3 automation/titelbild_ausfuehrung.py [--export DATEI] [--cap N]             Probelauf
@@ -62,6 +64,20 @@ def stand(p=LEDGER):
     return {(t[0], t[1], t[2]): t[4] for t in (z.rstrip('\n').split('\t') for z in open(p, encoding='utf-8')) if len(t) == 6 and t[4] != 'fehler'}
 
 
+def bewusst(ordner=(W + '/dropship/texte-von-hand', W + '/dropship/handentscheide')):
+    """{(ID, Medien-Nummer)}, die jemand nach dem Ansehen als Titelbild gewählt hat."""
+    B = set()
+    for o in ordner:
+        for f in os.listdir(o) if os.path.isdir(o) else []:
+            if not f.endswith('.jsonl'): continue
+            for l in open(o + '/' + f, encoding='utf-8'):
+                try: z = json.loads(l)
+                except ValueError: continue
+                e = z.get('erstes') or z.get('hauptbild') if isinstance(z, dict) else None
+                if e: B.add((str(z.get('id')).split('/')[-1], str(e).split('/')[-1]))
+    return B
+
+
 def nach_vorn(gql, pid, mid, warte=time.sleep):
     """Bild an Stelle 1 und zurücklesen → True/False."""
     r = gql('mutation($p:ID!,$v:[MoveInput!]!){productReorderMedia(id:$p,moves:$v){mediaUserErrors{message}}}', {'p': G + 'Product/' + pid, 'v': [{'id': mid, 'newPosition': '0'}]})['productReorderMedia']['mediaUserErrors']
@@ -82,11 +98,13 @@ def export(gql, ziel, abfrage=None):
     raise SystemExit('Export nicht fertig: ' + n['status'])
 
 
-def lauf(K, gql, urls, holen, textfrei, scharf, schreib, tausch=nach_vorn):
+def lauf(K, gql, urls, holen, textfrei, scharf, schreib, tausch=nach_vorn, wahl=frozenset()):
     """K = {ID: (titel, titelbild, ausführungsbild)} → Zählung."""
     n = {}
     def eins(i):
-        t, h, b = K[i]; A, B = (holen(urls[x]) if x in urls else None for x in (h, b))
+        t, h, b = K[i]
+        if (i, h.split('/')[-1]) in wahl: return i, 1, 'bewusst'
+        A, B = (holen(urls[x]) if x in urls else None for x in (h, b))
         if A is None or B is None: return i, 0, 'fehler'
         s = aehnlich(A, B)
         if s >= GRENZE: return i, s, 'gleich'
@@ -127,7 +145,7 @@ def main():
         w, m = von_url_hauptbild(u + ('&' if '?' in u else '?') + 'width=900'); return None if w < 0 else (w < 4 and not m)
     def schreib(z):
         with open(LEDGER, 'a', encoding='utf-8') as f: f.write('\t'.join(z) + '\n')
-    n = lauf(K, gql, U, bild, textfrei, scharf, schreib)
+    n = lauf(K, gql, U, bild, textfrei, scharf, schreib, wahl=bewusst())
     print(f'TITELBILD-AUSFÜHRUNG: {ges} Artikel mit einem gemeinsamen Ausführungsbild, {len(K)} neu geprüft: ' + (' · '.join(f'{v} {k}' for k, v in sorted(n.items())) or 'nichts'))
     return 0
 
@@ -151,6 +169,9 @@ def selbsttest():
     T.clear(); L.clear(); n = lauf({'1': K['1']}, None, U, B.get, lambda u: False, True, L.append, lambda g, i, b: T.append(i) or True); ok('Bild mit Werbetext kommt nicht nach vorn', n == {'text': 1} and not T)
     n = lauf({'1': K['1']}, None, U, B.get, lambda u: None, True, L.append, lambda g, i, b: T.append(i) or True); ok('Text nicht lesbar = kein Tausch', n == {'fehler': 1} and not T)
     L.clear(); n = lauf({'1': K['1']}, None, U, B.get, lambda u: True, False, L.append, lambda g, i, b: T.append(i) or True); ok('Probelauf schreibt nichts', n == {'tausch': 1} and not T and not L)
+    T.clear(); ok('bewusst gewähltes Titelbild bleibt', lauf({'1': K['1']}, None, U, B.get, lambda u: True, True, L.append, lambda g, i, b: T.append(i) or True, {('1', 's')}) == {'bewusst': 1} and not T)
+    with tempfile.TemporaryDirectory() as o:
+        open(o + '/a.jsonl', 'w').write('{"id":"5","erstes":"77"}\nkaputt\n{"id":"6","hauptbild":"gid://shopify/MediaImage/88"}\n{"id":"7"}\n'); ok('bewusste Wahl aus den Dateien', bewusst((o, o + '/fehlt')) == {('5', '77'), ('6', '88')})
     ok('Tausch nicht angekommen = Fehler', lauf({'1': K['1']}, None, U, B.get, lambda u: True, True, L.append, lambda g, i, b: False) == {'fehler': 1})
     with tempfile.NamedTemporaryFile('w', suffix='.tsv', delete=False) as f: f.write('1\th\tb\t0.1\tgetauscht\t2026-12-31\n2\th\tb\t0\tfehler\t2026-12-31\n')
     ok('Fehler werden wieder geprüft', stand(f.name) == {('1', 'h', 'b'): 'getauscht'}); os.remove(f.name)
@@ -160,7 +181,7 @@ def selbsttest():
         return {'product': {'media': {'nodes': [{'id': Z['erst']}]}}}
     ok('Umsortieren mit Rücklesen', nach_vorn(g2, '1', 'b', lambda s: None) and Z['erst'] == 'b')
     ok('Rücklesen zeigt anderes Bild = nicht geschafft', not nach_vorn(lambda q, x: {'productReorderMedia': {'mediaUserErrors': []}} if 'Reorder' in q else {'product': {'media': {'nodes': [{'id': 'h'}]}}}, '1', 'b', lambda s: None))
-    print('TITELBILD-AUSFÜHRUNG Selbsttest:', 'OK (15)' if not F else 'FEHLER ' + ' | '.join(F)); return 1 if F else 0
+    print('TITELBILD-AUSFÜHRUNG Selbsttest:', 'OK (17)' if not F else 'FEHLER ' + ' | '.join(F)); return 1 if F else 0
 
 
 if __name__ == '__main__': sys.exit(selbsttest() if '--selbsttest' in sys.argv else main())

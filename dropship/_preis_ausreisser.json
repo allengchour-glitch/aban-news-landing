@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-29T04:31:17Z",
- "aktiv": 66556,
+ "stand": "2026-12-31T02:03:33Z",
+ "aktiv": 66446,
  "ausreisser": 29,
  "neu_24h": 0,
  "auswahl_offen": 0,
@@ -42,15 +42,14 @@
   "fahrradnabe-fur-mountainbike-vorder-oder-hinte-430080"
  ],
  "variantenverhaeltnis": {
-  "produkte": 1120,
-  "varianten": 5050,
+  "produkte": 1114,
+  "varianten": 5036,
   "max": 13.1,
   "handles": [
    "trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400",
    "manuelle-kartoffelschneidemaschine-611700",
    "sofa-bezug-mit-textur-muster-600500",
    "laufwasser-rucksack-mit-reflektoren-dd36a3",
-   "call-system-tischlampe-mit-usb-ladefunktion-612000",
    "business-rucksack-fur-reisen-freizeit-759872",
    "automatischer-trinkbrunnen-fur-katze-2-8-l-2c31fc",
    "stahl-nagelfeile-zum-entfernen-von-nagelschmut-788e41",
@@ -124,7 +123,6 @@
    "stahlkabel-schlangeneinholer-mit-telescopische-c20faa",
    "keramik-geschirr-set-handbemalt-605400",
    "baseball-cap-classic-rot-baumwolle",
-   "mikro-schaufelgriff-fur-goldschmiedearbeiten-106112",
    "uhrenarmband-werkzeug-zum-wechseln-e90040",
    "silicone-roschen-form-fur-fondant-und-kuchen-cd170f",
    "silberner-schraubentool-zum-entfernen-von-armb-ff7110",
@@ -145,7 +143,9 @@
    "antriebsschiene-verzogerungsdrahtzufuhr-doppel-550400",
    "kettenschneider-fur-bmx-und-shimano-fahrradket-df35e6",
    "weisses-drawstring-tasche-fur-gemuse-aee5f4",
-   "peeling-fussmaske-fur-zarte-fusse-244f6a"
+   "peeling-fussmaske-fur-zarte-fusse-244f6a",
+   "halskette-rosee-kristall-tropfen-silber",
+   "edelstahl-napf-fur-hunde-und-katzen-mit-antiru-885888"
   ]
  }
 }

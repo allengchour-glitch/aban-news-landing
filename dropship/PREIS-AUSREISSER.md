@@ -1,6 +1,6 @@
-# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-29T04:31:17Z
+# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-31T02:03:33Z
 
-Aktiv gemessen: **66556** · Treffer nach Regel: **29** (davon neu in 24 h: 0, Tag auswahl-offen: 0).
+Aktiv gemessen: **66446** · Treffer nach Regel: **29** (davon neu in 24 h: 0, Tag auswahl-offen: 0).
 
 Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 30 Produkten); ohne Median ab CHF 250. Ursache und Herleitung im Kopf von `automation/preis_ausreisser_wache.py`. **Messwerte, kein Urteil** — echt teure Nischenware steht hier mit.
 
@@ -16,7 +16,7 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 285.90 | 286–300 | 231.59 | 12.5 | Haustierbedarf | nein | [Hundesofa in Übergrösse für Mensch und Tier](https://luxestyle.ch/products/hundesofa-queen-bed-fur-mensch-und-tier-602900) |
 | 333.90 | 334–511 | 374.78 | 12.4 | Elektronik | nein | [Portabler Mini-Desktop-Computer](https://luxestyle.ch/products/portabler-mini-desktop-computer-742720) |
 | 251.90 | 252–252 | 187.44 | 11.5 | Werkzeug & Heimwerken | nein | [Schweiss- und Schneidwerkzeug-Set für 100 mm](https://luxestyle.ch/products/schweiss-und-schneidwerkzeug-set-fur-100-mm-607800) |
-| 249.90 | 250–250 | 202.34 | 11.4 | Werkzeug & Heimwerken | nein | [Elektrische Oberfräse mit Fasen- und Trimmfunktion](https://luxestyle.ch/products/elektrische-oberfrase-mit-fasen-und-trimmfunkt-604700) |
+| 249.90 | 250–250 | 202.34 | 11.4 | Werkzeug & Heimwerken | nein | [Fräslift mit Einlegeplatte für 69-mm-Kantenfräsen](https://luxestyle.ch/products/elektrische-oberfrase-mit-fasen-und-trimmfunkt-604700) |
 | 248.90 | 249–249 | 201.89 | 11.4 | Werkzeug & Heimwerken | nein | [Kamerastativ mit Querstange für Aufnahmen von oben](https://luxestyle.ch/products/stativ-querstange-fur-kamera-handy-087616) |
 | 246.90 | 247–247 | 199.9 | 11.3 | Werkzeug & Heimwerken | nein | [Druckluft-Umreifungsgerät A19](https://luxestyle.ch/products/pneumatisches-handpackgerat-a19-602800) |
 | 231.90 | 232–232 | 172.59 | 10.6 | Werkzeug & Heimwerken | nein | [Vollautomatische elektrische Bindemaschine](https://luxestyle.ch/products/vollautomatische-elektrische-bindemaschine-600400) |
@@ -26,7 +26,7 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 240.90 | 241–241 | 178.6 | 9.7 | Schuhe | nein | [Garderobenständer mit Sitzbank und Schuhablage](https://luxestyle.ch/products/schuhregal-aus-metall-fur-den-eingangsbereich-611400) |
 | 207.90 | 208–208 | 146.33 | 9.5 | Werkzeug & Heimwerken | nein | [Digitaler Messschieber für Perlen & Edelsteine](https://luxestyle.ch/products/digitaler-messschieber-fur-perlen-edelsteine-627800) |
 | 221.90 | 222–230 | 171.01 | 9.3 | Auto-Zubehör | nein | [2 kW Standheizung für Auto, LKW und Wohnmobil](https://luxestyle.ch/products/2-kw-standheizung-fur-auto-lkw-und-wohnmobil-606600) |
-| 200.90 | 201–201 | 162.52 | 9.2 | Werkzeug & Heimwerken | nein | [Spezialwerkzeug-Set für Motor-Timing (22-teilig)](https://luxestyle.ch/products/spezialwerkzeug-set-fur-motor-timing-22-teilig-621800) |
+| 200.90 | 201–201 | 162.52 | 9.2 | Werkzeug & Heimwerken | nein | [Einstellwerkzeug für Motorsteuerzeiten, 22-teilig](https://luxestyle.ch/products/spezialwerkzeug-set-fur-motor-timing-22-teilig-621800) |
 | 240.90 | 241–241 | 195.1 | 9.0 | Elektronik | nein | [Kompakter Smart-Beamer](https://luxestyle.ch/products/ultra-hd-smart-projector-615600) |
 | 259.90 | 260–296 | 218.5 | 8.7 | Beleuchtung | nein | [Kinderzimmer Deckenleuchte mit LED-Rücklicht](https://luxestyle.ch/products/kinderzimmer-deckenleuchte-mit-led-rucklicht-619776) |
 | 189.90 | 190–204 | 106.31 | 8.3 | Haustierbedarf | nein | [Isoliertes Katzenhaus für draussen, wetterfest](https://luxestyle.ch/products/faltbarer-katzenkafig-mit-isolierung-604900) |
@@ -38,7 +38,7 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 
 ## Varianten über 3× Einkaufspreis
 
-**1120** aktive Produkte mit mindestens einer Variante, deren Preis über dem 3-fachen des eigenen EK UND über dem Sollpreis der Formel liegt (zusammen 5050 Varianten; Sollpreis + CHF 3 Toleranz, weil das Gewicht im Export fehlt). Heilung: `SCHARF=1 python3 automation/preisfehler_varianten.py` (nur senken, Sicherung, Rücklesen). **Messwerte, kein Urteil** — Sperrgut und Zubehör-Varianten nimmt das Heilwerkzeug bewusst aus.
+**1114** aktive Produkte mit mindestens einer Variante, deren Preis über dem 3-fachen des eigenen EK UND über dem Sollpreis der Formel liegt (zusammen 5036 Varianten; Sollpreis + CHF 3 Toleranz, weil das Gewicht im Export fehlt). Heilung: `SCHARF=1 python3 automation/preisfehler_varianten.py` (nur senken, Sicherung, Rücklesen). **Messwerte, kein Urteil** — Sperrgut und Zubehör-Varianten nimmt das Heilwerkzeug bewusst aus.
 
 | höchstes Verhältnis | Varianten über 3× / alle | Preis | EK | Titel |
 |---|---|---|---|---|
@@ -46,7 +46,6 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 13.1× | 2 / 5 | 129.90 | 9.88 | [Manuelle Kartoffelschneidemaschine](https://luxestyle.ch/products/manuelle-kartoffelschneidemaschine-611700) |
 | 10.7× | 4 / 16 | 84.90 | 7.93 | [Sofa-Bezug mit Textur-Muster](https://luxestyle.ch/products/sofa-bezug-mit-textur-muster-600500) |
 | 8.5× | 7 / 19 | 68.90 | 8.14 | [Laufwasser-Rucksack mit Reflektoren](https://luxestyle.ch/products/laufwasser-rucksack-mit-reflektoren-dd36a3) |
-| 8.3× | 4 / 5 | 102.90 | 12.33 | [Kellnerrufsystem mit Tischlampe und Zubehör zur Wahl](https://luxestyle.ch/products/call-system-tischlampe-mit-usb-ladefunktion-612000) |
 | 7.9× | 1 / 9 | 51.90 | 6.55 | [Business-Rucksack für Reisen & Freizeit](https://luxestyle.ch/products/business-rucksack-fur-reisen-freizeit-759872) |
 | 5.9× | 1 / 10 | 41.90 | 7.07 | [Automatischer Trinkbrunnen für Katze 2,8 L](https://luxestyle.ch/products/automatischer-trinkbrunnen-fur-katze-2-8-l-2c31fc) |
 | 5.8× | 6 / 7 | 31.90 | 5.54 | [Stahl-Nagelfeile zum Entfernen von Nagelschmutz](https://luxestyle.ch/products/stahl-nagelfeile-zum-entfernen-von-nagelschmut-788e41) |
@@ -82,3 +81,4 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 4.3× | 11 / 11 | 23.90 | 5.61 | [Emery Jade Sägeblatt mit Loch](https://luxestyle.ch/products/emery-jade-sageblatt-mit-loch-a96d00) |
 | 4.3× | 10 / 10 | 23.90 | 5.50 | [M42 Bi-Metall Lochöffner](https://luxestyle.ch/products/m42-bi-metall-lochoffner-925312) |
 | 4.3× | 6 / 6 | 23.90 | 5.50 | [Diamond Painting Stift aus Kunststoff](https://luxestyle.ch/products/diamantmalerei-punktbohrer-aus-kunststoff-054016) |
+| 4.3× | 3 / 3 | 26.90 | 6.26 | [Bucket Hat «Banana» · Schwarz, Print](https://luxestyle.ch/products/bucket-hat-banana-schwarz-print) |
