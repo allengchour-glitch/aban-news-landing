@@ -1,8 +1,8 @@
-# Preisfehler-Varianten — Gesamtbestand (2026-12-29 04:38 UTC)
+# Preisfehler-Varianten — Gesamtbestand (2026-12-31 02:10 UTC)
 
 Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Preis > 3× EK UND > 2× Sollpreis (Formel cj_preis.mjs, nie unter EK + 8); nur senken. Kandidaten aus dem Bulk-Export, entschieden live.
 
-**53 Kandidaten · 53 live gelesen · 6 Produkte / 23 Varianten zu senken — davon ≥ 5× EK: 1 Produkte / 2 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
+**46 Kandidaten · 46 live gelesen · 0 Produkte / 0 Varianten zu senken — davon ≥ 5× EK: 0 Produkte / 0 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
 
 ## Fehlklassen aus der Sichtung (13.12.2026, im Code als Ausnahmen festgehalten)
 
@@ -17,8 +17,8 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 
 ## Ausgenommen (nach Grund, Anzahl Produkte)
 
-- Grauzone: 28 — baby-strick-set-mit-hose-und-haarband-3-stuck-620400, babysitz-toilettenstuhl-3e78df, bratpfanne-aus-316-edelstahl-unbeschichtet-611900, brustpresse-expander-fur-krafttraining-829248, business-rucksack-fur-reisen-freizeit-759872, call-system-tischlampe-mit-usb-ladefunktion-612000, drohne-mit-gps-follow-me-funktion-010560, elektrische-bausteine-steckpuzzle-fur-kinder-527232, ems-bauch-und-muskel-trainer-b08b29, faltbare-babybadewanne-mit-temperaturanzeige-458112, fitness-rally-dein-vielseitiges-trainingsgerat-1e7123, gerat-fur-mikrodermabrasion-2-in-1-623900 …
-- Teile-/Zubehör-Verdacht (Gewicht und EK weit unter der Hauptvariante): 12 — automatischer-trinkbrunnen-fur-katze-2-8-l-2c31fc, babysitz-toilettenstuhl-3e78df, business-rucksack-fur-reisen-freizeit-759872, drohne-mit-gps-follow-me-funktion-010560, ems-bauch-und-muskel-trainer-b08b29, fitness-rally-dein-vielseitiges-trainingsgerat-1e7123, intelligenter-rollball-fur-katzen-776896, keramik-geschirr-set-handbemalt-605400, korkenzieher-aus-zinklegierung-rose-gold-98ecdf, manuelle-kartoffelschneidemaschine-611700, tragbarer-fotodrucker-639744, trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400
+- Grauzone: 21 — baby-strick-set-mit-hose-und-haarband-3-stuck-620400, babysitz-toilettenstuhl-3e78df, bratpfanne-aus-316-edelstahl-unbeschichtet-611900, brustpresse-expander-fur-krafttraining-829248, business-rucksack-fur-reisen-freizeit-759872, ems-bauch-und-muskel-trainer-b08b29, faltbare-babybadewanne-mit-temperaturanzeige-458112, fitness-rally-dein-vielseitiges-trainingsgerat-1e7123, gestreifte-kaffeekanne-mit-filter-612100, gewindebohrersatz-e9182d, intelligenter-rollball-fur-katzen-776896, keramik-geschirr-set-handbemalt-605400 …
+- Teile-/Zubehör-Verdacht (Gewicht und EK weit unter der Hauptvariante): 11 — automatischer-trinkbrunnen-fur-katze-2-8-l-2c31fc, babysitz-toilettenstuhl-3e78df, business-rucksack-fur-reisen-freizeit-759872, ems-bauch-und-muskel-trainer-b08b29, fitness-rally-dein-vielseitiges-trainingsgerat-1e7123, intelligenter-rollball-fur-katzen-776896, keramik-geschirr-set-handbemalt-605400, korkenzieher-aus-zinklegierung-rose-gold-98ecdf, manuelle-kartoffelschneidemaschine-611700, tragbarer-fotodrucker-639744, trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400
 - Zubehör/Ersatzteil im Optionswert (EK unter 50 % der Hauptvariante): 9 — automatischer-schuhuberzugsspender-065033, chivo-kw10pro-smartwatch-fur-damen-ea75ea, ems-bauch-und-muskel-trainer-b08b29, faltbare-babybadewanne-mit-temperaturanzeige-458112, gestreifte-kaffeekanne-mit-filter-612100, reinigungsdusche-mit-aminosaure-filter-600300, sauberkeitspinsel-977856, smart-wasserautomat-fur-hund-katze-8-l-605500, trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400
 - Mengenleiter: 9 — baby-strick-set-mit-hose-und-haarband-3-stuck-620400, bratpfanne-aus-316-edelstahl-unbeschichtet-611900, brustpresse-expander-fur-krafttraining-829248, gewindebohrersatz-e9182d, keramik-pfanne-mit-antihaft-beschichtung-624200, keramische-doppelschussel-fur-katze-kleinen-h-388096, nylon-hundeleine-schwarz-orange-grun-blau-rosa-ae90fb, riesiger-teddybar-pluschtier-mit-leder-optik-3e7eb6, titanstahl-schadelarmband-fur-herren-605000
 - Handsichtung: 7 — elegante-stiletto-high-heels-mit-spitzer-zehe-637000, laufwasser-rucksack-mit-reflektoren-dd36a3, mikrojet-reispapier-fur-kunstreproduktionen-168000, samtkissenbezug-mit-spitze-632500, sofa-bezug-mit-textur-muster-600500, stickschal-195-cm-627600, tragbare-sponge-matratze-fur-kinder-und-studen-623616
@@ -31,29 +31,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 
 | Handle | Titel | Variante | alt | neu | EK | × EK |
 |---|---|---|---|---|---|---|
-| call-system-tischlampe-mit-usb-ladefunktion-612000 | Kellnerrufsystem mit Tischlampe und Zubehör zur Wa | CJYD284265805EV | 102.90 | 20.90 | 12.33 | 8.35 |
-| call-system-tischlampe-mit-usb-ladefunktion-612000 | Kellnerrufsystem mit Tischlampe und Zubehör zur Wa | CJYD284265804DW | 102.90 | 24.90 | 16.08 | 6.4 |
-| call-system-tischlampe-mit-usb-ladefunktion-612000 | Kellnerrufsystem mit Tischlampe und Zubehör zur Wa | CJYD284265802BY | 102.90 | 30.90 | 22.46 | 4.58 |
-| call-system-tischlampe-mit-usb-ladefunktion-612000 | Kellnerrufsystem mit Tischlampe und Zubehör zur Wa | CJYD284265803CX | 102.90 | 36.90 | 28.02 | 3.67 |
-| schlafkissen-mit-3d-mulden-785472 | Schlafkissen mit 3D-Mulden für Kopf und Arme | CJZT112508102BY | 24.90 | 16.90 | 8.89 | 2.8 |
-| schlafkissen-mit-3d-mulden-785472 | Schlafkissen mit 3D-Mulden für Kopf und Arme | CJZT112508104DW | 24.90 | 16.90 | 8.89 | 2.8 |
-| schlafkissen-mit-3d-mulden-785472 | Schlafkissen mit 3D-Mulden für Kopf und Arme | CJZT112508106FU | 24.90 | 16.90 | 8.89 | 2.8 |
-| schlafkissen-mit-3d-mulden-785472 | Schlafkissen mit 3D-Mulden für Kopf und Arme | CJZT112508108HS | 24.90 | 16.90 | 8.89 | 2.8 |
-| kugelzelt-bausatz-fur-kinder-762112 | Kugelzelt-Bausatz für Kinder | CJJM137588622VE | 71.90 | 34.90 | 26.32 | 2.73 |
-| elektrische-bausteine-steckpuzzle-fur-kinder-527232 | Elektrische Bausteine – Steckpuzzle für Kinder | CJJM125493801AZ | 35.90 | 22.90 | 14.27 | 2.52 |
-| elektrische-bausteine-steckpuzzle-fur-kinder-527232 | Elektrische Bausteine – Steckpuzzle für Kinder | CJJM125493803CX | 35.90 | 22.90 | 14.27 | 2.52 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | JJJJFZT00275-Light green | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | CJJJJFZT00275-Light blue | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | JJJJFZT00275-Silver grey | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | CJJJJFZT00275-Navy | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | CJJJJFZT00275-Black | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | CJJJJFZT00275-Malachite | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | CJJJJFZT00275-Champagne | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | JJJJFZT00275-Dark coffee | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | JJJFZT00275-Light purple | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | CJJJJFZT00275-Light pink | 48.90 | 30.90 | 22.83 | 2.14 |
-| kissenbezug-aus-seide-d4ad98 | Kissenbezug aus Seide | CJJJJFZT00275-Off White | 48.90 | 31.90 | 23.15 | 2.11 |
-| gerat-fur-mikrodermabrasion-2-in-1-623900 | Gerät für Mikrodermabrasion, 2 in 1 | CJPF262854302BY | 41.90 | 30.90 | 22.45 | 1.87 |
 
 <!-- HANDABSCHNITTE: alles ab hier überlebt den Trockenlauf -->
 ## Vorher/Nachher Folgeaufgabe 20 (16.12.2026, Handlauf nach der Tageskette)

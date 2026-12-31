@@ -1,30 +1,30 @@
 {
- "zeit": 1798519067.4849079,
+ "zeit": 1798682994.195798,
  "ampel": "✓",
  "gruende": [],
  "besucht": {
-  "n": 1780,
+  "n": 2030,
   "nie": 0,
-  "median_t": 1.4,
-  "p90_t": 1.4,
-  "ueber": 0,
+  "median_t": 1.2,
+  "p90_t": 1.7,
+  "ueber": 15,
   "ueber_t": 7
  },
  "bestellt": {
-  "n": 39,
+  "n": 37,
   "nie": 0,
-  "median_t": 1.4,
-  "p90_t": 1.4,
-  "ueber": 1,
+  "median_t": 1.2,
+  "p90_t": 2.0,
+  "ueber": 0,
   "ueber_t": 3
  },
  "alle": {
-  "n": 64402,
-  "nie": 5159,
-  "median_t": 7.9,
-  "p90_t": 11.3,
-  "ueber": 1372,
+  "n": 64295,
+  "nie": 5122,
+  "median_t": 8.1,
+  "p90_t": 11.6,
+  "ueber": 1347,
   "ueber_t": 30
  },
- "pruefungen_7t": 28450
+ "pruefungen_7t": 27586
 }
