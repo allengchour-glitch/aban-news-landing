@@ -218,6 +218,7 @@
   }
   function submit(a) {
     if (paused || remoteAway) return;
+    if (wire.team) return wire.send({t:"key",a});
     if (player === 1) {
       if (queue.length < 64) queue.push([1, ...a]);
     } else wire.send({ t: "key", a });
@@ -304,6 +305,7 @@
   window.KoopStart = (s, id) => {
     wire = s;
     player = s.role === "host" ? 1 : 2;
+    if(s.team)window.DuoClock.seite=n=>{player=n;down.clear();for(const el of targets()){delete el.dataset.partner;if(!window.DuoClock.turn && owner(el) && owner(el)!==player)el.dataset.partner="true"}};
     if (!window.DuoClock.turn)
       for (const el of targets()) {
         const p = owner(el);
@@ -320,7 +322,7 @@
       const wartet = paused || remoteAway;
       role.textContent = wartet
         ? "Pause · Warte auf Partner"
-        : "Du bist Spieler " + player;
+        : s.team ? "Dein Team · Spieler " + player : "Du bist Spieler " + player;
       role.style.opacity = 1;
       clearTimeout(ruhe);
       if (!wartet) ruhe = setTimeout(() => (role.style.opacity = 0), 5000);
@@ -357,7 +359,7 @@
         "position:fixed;bottom:8%;left:5%;width:90%;background:#0b1931eb;color:white;font:600 14px/1.35 system-ui;border-radius:15px;padding:12px;pointer-events:none;z-index:2147483644;box-sizing:border-box";
       document.body.append(tip);
       setTimeout(() => tip.remove(), 2600);
-      if (player === 1)
+      if (player === 1 && !s.team)
         timer = setInterval(() => {
           if (paused || remoteAway || last - received >= 12) return;
           const a = queue.splice(0);
@@ -387,7 +389,7 @@
         label();
         return;
       }
-      if (player === 1) {
+      if (player === 1 && !s.team) {
         if (
           m?.t === "key" &&
           Array.isArray(m.a) &&
@@ -415,7 +417,7 @@
         last = m.n;
         for (const a of m.a) if (Array.isArray(a)) apply(a);
         tick();
-        s.send({ t: "ack", n: last });
+        if(!s.team)s.send({ t: "ack", n: last });
       }
     });
   };

@@ -1,4 +1,4 @@
-import {adresse,anzeigen,raeume} from "./oeffentlich.mjs?v=27";
+import {adresse,anzeigen,raeume} from "./oeffentlich.mjs?v=99fc16a6c057";
 import {stock,raum} from "./stockwerke.mjs?v=23";
 import {ebene,etage} from "./hotel.mjs?v=20";
 import {absprung,amLift} from "./flucht.mjs?v=20";
@@ -10,7 +10,7 @@ import {reise,kostuem} from "./viertel.mjs?v=13";
 import {farbweg} from "./kulisse.mjs?v=23";
 import { bezirke, bezirk } from "./werft.mjs?v=8";
 import { tonstudio } from "./klang.mjs?v=20";
-import { wechsel } from "./wechsel.mjs?v=26";
+import { wechsel } from "./wechsel.mjs?v=e91ae4279096";
 import {
   neu,
   vorlauf,
@@ -26,9 +26,9 @@ import {
   abstand,
   garten,
   punkte,
-} from "./runde.mjs?v=23";
-import { grafik } from "./bild.mjs?v=23";
-import { netz, zufall } from "./netz.mjs?v=27";
+} from "./runde.mjs?v=66abb993b8ec";
+import { grafik,anprobe } from "./bild.mjs?v=033c1ae1c53a";
+import { netz, zufall } from "./netz.mjs?v=ff2ef70f7e56";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),
   ui = $("inhalt");
@@ -55,6 +55,11 @@ const key = "insel3d." + (ich?.id || "gast"),
     freunde: [],
     haus: 0,
   };
+look.name ||= ich?.name||"Fuchs";
+look.freunde ||= [];
+look.farbe ??= 0;
+look.hut ??= 0;
+look.haus ??= 0;
 const bild = grafik($("welt"),klang),
   steuer = new Map(),
   letzte = new Map(),
@@ -81,12 +86,12 @@ let s = neu(),
   letzterChat = 0;
 const spieler = (k) => s.spieler.find((p) => p.id === k),
   ichJetzt = () => spieler(id);
-const figur = (k) => person(k, look.name, look.farbe, look.hut);
+const figur = (k) => Object.assign(person(k, look.name, look.farbe, look.hut),{stil:look.stil,titel:look.titel,stern:look.orte?.length===6,laterne:!!look.laterne&&!look.laterneAus});
 s.spieler.push(figur(id));
 function info(t, ms = 3200) {
   $("toast").textContent = t;
   clearTimeout(toastZeit);
-  toastZeit = setTimeout(() => ($("toast").textContent = ""), ms);
+  toastZeit = setTimeout(() => ($("toast").textContent = ""), Math.max(ms, Math.min(8500, t.length*95)));
 }
 function knopf(t, f, g = false) {
   const b = document.createElement("button");
@@ -115,7 +120,10 @@ function liste(werte, i, name) {
 }
 function fenster(t, ...teile) {
   dialog.querySelector("h2").textContent = t;
+  const stimme=ui.querySelector("#gruppenstimme");
   ui.replaceChildren(...teile);
+  if(stimme)ui.append(stimme);
+  ui.scrollTop=dialog.scrollTop=0;
   if (!dialog.open) dialog.showModal();
   ruhe();
 }
@@ -165,7 +173,7 @@ function betreten(m) {
   ruhe();
 }
 function daten() {
-  return { name: look.name, farbe: look.farbe, hut: look.hut, haus: look.haus, mikro, stumm };
+  return { stil:look.stil,name: look.name, farbe: look.farbe, hut: look.hut, haus: look.haus, titel:look.titel,stern:besuche.size===orte.length,laterne:!!look.laterne&&!look.laterneAus,mikro, stumm };
 }
 function sende(m) {
   if (kanal) {
@@ -183,9 +191,14 @@ function melden() {
 function einstellen(p, q) {
   p.name = String(q.name || "Gast").slice(0, 16);
   p.farbe = Number.isInteger(q.farbe) && q.farbe >= 0 && q.farbe < 6 ? q.farbe : 0;
-  p.hut = [0, 1, 2].includes(q.hut) ? q.hut : 0;
+  const wert=(k,max)=>Number.isInteger(q.stil?.[k])&&q.stil[k]>=0&&q.stil[k]<=max?q.stil[k]:0;
+  p.stil={haut:wert("haut",3),brille:wert("brille",2),schuh:wert("schuh",3),tier:wert("tier",3)};
+  p.hut = [0, 1, 2, 3, 4].includes(q.hut) ? q.hut : 0;
   p.haus = [0, 1, 2].includes(q.haus) ? q.haus : 0;
   p.mikro = q.mikro === true;
+  p.titel=typeof q.titel==="string"?q.titel.slice(0,18):"";
+  p.stern=q.stern===true;
+  p.laterne=q.laterne===true;
   p.stumm = q.stumm === true;
 }
 dialog.addEventListener("close", () => {
@@ -200,22 +213,308 @@ function zeile(m) {
     el.scrollTop = el.scrollHeight;
   } else if (!dialog.open) info(m);
 }
+const zuletzt=new Set(),blockiert=new Set();
+function merken(){
+  if(modus!=="gruppe")return;
+  const neu=s.spieler.filter(p=>p.id!==id&&p.dabei&&!zuletzt.has(p.name)).map(p=>p.name);
+  if(!neu.length)return;
+  neu.forEach(n=>zuletzt.add(n));
+  look.zuletzt=[...new Set([...neu,...look.zuletzt||[]])].slice(0,12);
+  speichern(key,look);
+}
 function schreiben(p, t) {
   const m = p.name + " · " + t.slice(0, 96);
-  zeile(m);
-  sende({ zeile: m });
+  if(!blockiert.has(p.id))zeile(m);
+  sende({ zeile: m,autor:p.id });
 }
+import {party} from "./party.mjs?v=4e7aca72140a";
+const fest=party({stand:()=>s,ich:()=>id,host:()=>host,netz:()=>netzwerk,start:spielStarten,stop:zurAuswahl,
+  zeigen:auswahl,verbinden:einladung,merker,dialog,knopf,text,reihe,fenster});
+import {orte} from "./stadt.mjs?v=f9b10c4c9d5f";
+const stadtweg=knopf("Stadtplan",()=>stadtmenue(null));
+stadtweg.id="stadtweg";stadtweg.hidden=true;
+document.body.append(stadtweg);
+const besuche=new Set((Array.isArray(look.orte)?look.orte:[]).filter(n=>orte.some(o=>o[2]===n)));
+function fortschritt(){
+  const p=ichJetzt(),f=s.fest;
+  if(!p||modus!=="gruppe")return;
+  let neu=false;
+  if(f?.phase==="ende"&&f.nr!==look.letzteParty){
+    const wert=f.rang.find(q=>q.id===id);
+    if(wert){
+      look.letzteParty=f.nr;
+      look.partys=(look.partys||0)+1;
+      look.partybest=Math.max(look.partybest||0,wert.punkte);
+      if(wert.punkte>0&&f.rang.every(q=>q.punkte<=wert.punkte))look.siege=(look.siege||0)+1;
+      neu=true;
+    }
+  }
+  if(p.best>(look.korb||0)){look.korb=p.best;neu=true}
+  const i=p.pose?.i;
+  if(s.phase==="platz"&&stationen[i]&&!(look.ferien||[]).includes(i)){
+    (look.ferien??=[]).push(i);neu=true;
+    if(look.ferien.length===stationen.length){
+      look.eiskatze=true;
+      info("Eiskatze freigeschaltet! Im Markt kannst du sie mitnehmen.",5000);
+    }
+  }
+  if(neu)speichern(key,look);
+}
+function passkarte(){
+  const pass=window.Sternpass?.sammlung();
+  fenster(look.name,anprobe(look.farbe,look.hut,look.stil||{}),
+    text("Level "+(pass?.level||1)+" · "+(pass?.xp||0)+" Sterne · "+besuche.size+" von 6 Spielorten"),
+    text((look.partys||0)+" Partys · "+(look.siege||0)+" Siege · "+(look.partybest||0)+" Punkte als Bestwert"),
+    text("Beste Korbserie · "+(look.korb||0)),
+    text(look.eiskatze?"★ Eiskatze verdient":"Für die Eiskatze probiere alle fünf Aktionen am Wasser aus."),
+    ...stationen.map(([x,z,name],i)=>text((look.ferien?.includes(i)?"✓ ":"○ ")+name)),
+    reihe(knopf("Garderobe",anziehen),knopf("Pokale",pokale)),knopf("Zum Stadtplan",()=>stadtmenue(null)));
+}
+function pokale(){
+  const pass=window.Sternpass?.sammlung();
+  if(!pass)return;
+  const preise=pass.trophaeen.map(t=>knopf("★ "+t,()=>{
+    look.titel=t;speichern(key,look);aktualisieren();
+  },look.titel===t));
+  function aktualisieren(){
+    const p=ichJetzt();
+    if(p)p.titel=look.titel;
+    if(!host)melden();
+    dialog.close();
+  }
+  fenster("Deine Pokale",text("Level "+pass.level+" · "+pass.xp+" Sterne"),
+    text(preise.length?"Wähle deinen Titel für die Stadt.":"Verdiene drei Sterne im selben Spiel für deinen ersten Titel."),
+    ...preise,knopf("Ohne Titel",()=>{look.titel="";speichern(key,look);aktualisieren()}),
+    knopf("Stadtplan",()=>stadtmenue(null)));
+}
+function entdecke(){
+  if(stadtweg.hidden||dialog.open||s.lauf?.nr<7)return;
+  const o=nah();
+  if(!o||besuche.has(o[2]))return;
+  besuche.add(o[2]);look.orte=[...besuche];speichern(key,look);
+  info(besuche.size===orte.length?"Alle Orte gefunden · Stadtstern verdient":o[2]+" entdeckt · "+besuche.size+"/"+orte.length,2200);
+  const p=ichJetzt();
+  if(p)p.stern=besuche.size===orte.length;
+  if(!host)melden();
+}
+import {starten as staffel,sammeln,ziele as staffelziele} from "./lichtfest.mjs?v=5c4202607626";
+const wechsellicht=["Automatisch","Tag","Nacht"];
+let ergebnisBis=0,vorschlag,stempel="",uhr=performance.now();
+const anfrage=knopf("",()=>{
+  const w=vorschlag;
+  vorschlag=null;anfrage.hidden=true;
+  if(!w||!host||s.mix||s.fest||s.phase!=="platz"||!spieler(w.von)?.dabei)return;
+  spielStarten(w.k,s.spieler.filter(p=>p.dabei));
+},true);
+anfrage.id="stadtanfrage";anfrage.hidden=true;document.body.append(anfrage);
+import {stationen,amOrt,ausflug,bewegen as ferientakt} from "./strand.mjs?v=d18b5f5ddb66";
+function ferienaktion(m){
+  if(host)ausflug(s,ichJetzt(),m);
+  else sende({reise:m});
+}
+function strandplan(){
+  const teile=stationen.map(([x,z,name,aktion],i)=>knopf(name+" · "+aktion,()=>{
+    ferienaktion({ziel:i});dialog.close();
+  }));
+  if(host)teile.push(knopf(s.regen?"Regen ausschalten":"Sommerregen",()=>{
+    s.regen=!s.regen;s.schnee=false;dialog.close();
+  }));
+  if(host)teile.push(knopf(s.schnee?"Schnee ausschalten":"Schneefall",()=>{
+    s.schnee=!s.schnee;s.regen=false;dialog.close();
+  }));
+  fenster("Am Wasser",text("Wähle einen Ort. Auf dem Platz erscheint dann die passende Aktion."),...teile,knopf("Profil & Belohnungen",passkarte),
+    knopf("Zum Stadtplan",()=>stadtmenue(null)));
+}
+const kraft=()=>Math.sin(performance.now()*.003);
+const spass=knopf("",()=>ferienaktion({wurf:kraft()}),true);
+spass.id="ferien";spass.hidden=true;document.body.append(spass);
+const balken=document.createElement("span"),punkt=document.createElement("b");
+balken.append(punkt);
+function angebot(){
+  const p=ichJetzt(),i=amOrt(p);
+  spass.hidden=stadtweg.hidden||i<0||s.lauf?.nr<7;
+  if(spass.hidden)return;
+  const t=p.pose?.rest>0?i===1?(p.pose.treffer?"Treffer ×"+p.korb:"Knapp daneben"):"Juhu!":
+    p.pose?i===4?"Nach unten":"Aufstehen":stationen[i][3];
+  const stand=i+t;
+  if(spass.dataset.stand!==stand){
+    spass.dataset.stand=stand;
+    spass.replaceChildren(t);
+    if(i===1&&!p.pose)spass.append(balken);
+  }
+  if(i===1&&!p.pose)punkt.style.left=50+kraft()*47+"%";
+}
+function stadttakt(){
+  const jetzt=performance.now(),dt=jetzt-uhr;uhr=jetzt;
+  if(modus!=="gruppe"||s.phase!=="platz"||s.haus||s.mix||s.fest){
+    anfrage.hidden=true;vorschlag=null;
+    return;
+  }
+  if(host){
+    s.stadtzeit=((s.stadtzeit??65)+Math.min(500,dt)/1000)%240;
+    if(!document.hidden)sammeln(s.lauf,s.spieler,dt);
+    if(vorschlag&&(jetzt>vorschlag.bis||!spieler(vorschlag.von)?.dabei))vorschlag=null;
+    anfrage.hidden=!vorschlag;
+  }
+}
+const dauer=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
+function laufAnzeige(){
+  const q=s.lauf,p=ichJetzt();
+  if(!p||!q||!Array.isArray(q.weg))return "";
+  const marke=q.id+"-"+q.nr;
+  const ziel=staffelziele[q.weg[q.nr]];
+  const fertig=!ziel;
+  if(stempel!==marke){
+    stempel=marke;if(fertig)ergebnisBis=performance.now()+6500;
+    if(q.nr)klang(fertig?"sieg":"gold");
+    if(fertig&&q.beitrag.includes(id)){
+      const art=q.beitrag.length>1?"teamzeit":"solozeit";
+      const rekord=!look[art]||q.zeit<look[art];
+      if(rekord)look[art]=q.zeit;
+      look.laterne=true;speichern(key,look);
+      if(host)p.laterne=!look.laterneAus;else melden();
+      info((rekord?"Bestzeit · ":"Ziel · ")+dauer(q.zeit)+" · Laterne verdient",4200);
+    }
+  }
+  if(fertig)return performance.now()>ergebnisBis?"":"★ Ziel · "+dauer(q.zeit);
+  const [x,z,name]=ziel;
+  const winkel=Math.atan2(z-p.z,x-p.x)+(sicht===3?blick:0);
+  const pfeil=["→","↘","↓","↙","←","↖","↑","↗"][(Math.round(winkel*4/Math.PI)+8)%8];
+  if(q.zuletzt===id&&s.spieler.filter(p=>p.dabei).length>1)return "Team dran · "+name+" "+pfeil;
+  return "★ "+q.nr+"/7 · "+name+" "+pfeil;
+}
+function staffelmenue(){
+  const aktiv=s.lauf?.nr<7;
+  const teile=[text("Lauft zu den goldenen Sternen. Wechselt euch beim Einsammeln ab. Allein kannst du die ganze Strecke üben.")];
+  if(s.lauf)teile.push(text(s.lauf.nr+"/7 Sterne · "+dauer(s.lauf.zeit)));
+  if(look.teamzeit)teile.push(text("Teamrekord · "+dauer(look.teamzeit)));
+  if(look.solozeit)teile.push(text("Solorekord · "+dauer(look.solozeit)));
+  if(host){
+    teile.push(aktiv?knopf("Staffel beenden",()=>{delete s.lauf;dialog.close()}):
+      knopf(s.lauf?"Noch eine Runde":"Staffel starten",()=>{
+        s.lauf=staffel();dialog.close();
+      },true));
+  }else if(!aktiv)teile.push(text("Die Spielleitung startet die Staffel."));
+  teile.push(knopf("Stadtplan",()=>stadtmenue(null)),knopf("Zurück zum Platz",()=>dialog.close()));
+  fenster("Sternenstaffel",...teile);
+}
+function besuchen(){
+  platz({name:look.name,stil:look.haus||0,plan:look.plan||0,deko:look.deko||0});
+}
+function einrichtung(){
+  const farbe=liste(["Sonnenloft","Rosensuite","Meeresblick"],look.haus||0,"Wohnstil");
+  const seite=liste(["Lounge links","Lounge rechts"],look.plan||0,"Grundriss");
+  const deko=liste(["Blumen","Plattenspieler","Bücher"],look.deko||0,"Tischdeko");
+  fenster("Wohnung einrichten",text("Wohnstil"),farbe,text("Grundriss"),seite,text("Tischdeko"),deko,
+    knopf("Speichern & gemeinsam besuchen",()=>{
+      Object.assign(look,{haus:farbe.selectedIndex,plan:seite.selectedIndex,deko:deko.selectedIndex});
+      speichern(key,look);besuchen();
+    },true),knopf("Zurück",markt));
+}
+function markt(){
+  const l=knopf("Licht · "+(s.licht||wechsellicht[0]),()=>{
+    s.licht=wechsellicht[(wechsellicht.indexOf(s.licht||wechsellicht[0])+1)%3];
+    l.textContent="Licht · "+s.licht;
+  });
+  const teile=[knopf("Meine Profilkarte",passkarte,true),reihe(knopf("Garderobe",anziehen),knopf("Pokale",pokale))];
+  if(host)teile.push(l,knopf("Wohnung einrichten",einrichtung),knopf("Meine Wohnung besuchen",besuchen));
+  if(look.laterne)teile.push(knopf(look.laterneAus?"Laterne anlegen":"Laterne ablegen",()=>{
+    look.laterneAus=!look.laterneAus;speichern(key,look);
+    if(host)einstellen(ichJetzt(),daten());else melden();dialog.close();
+  }));
+  else teile.push(text("Laufe die Sternenstaffel für eine Begleitlaterne."));
+  fenster("Am Markt",...teile,knopf("Zurück zum Platz",()=>dialog.close()));
+}
+function nah(){
+  const p=ichJetzt();
+  return p&&orte.find(([x,z])=>Math.hypot(p.x-x,p.z-z)<2.7);
+}
+function spielorte(ort){
+  const keys=ort[4].slice();
+  if(ort[2]==="Arcade")keys.push(...window.MixCatalog.map(m=>m.s));
+  if(ort[2]==="Arena")keys.push("wacht");
+  if(ort[2]==="Airport")keys.push("jump");
+  return [...new Set(keys)].filter(k=>window.KoopRaum.titel(k));
+}
+function spielknopf(k){
+  return knopf(window.KoopRaum.titel(k),()=>{
+    if(!host){
+      sende({wunsch:k});dialog.close();info("Spiel vorgeschlagen");return;
+    }
+    const da=s.spieler.filter(p=>p.dabei);
+    if(da.length<2)return teilen();
+    schnell=false;s.gruppenspiel=k;
+    spielStarten(k,da);
+  });
+}
+function stadtmenue(ort){
+  if(!ort){
+    const suche=document.createElement("input");
+    suche.type="search";suche.placeholder="Spiel oder Viertel suchen";
+    suche.setAttribute("aria-label",suche.placeholder);
+    const plan=document.createElement("div"),treffer=document.createElement("div");
+    plan.className="stadtplan";treffer.className="stadttreffer";
+    const hier=nah();
+    for(const o of orte){
+      const ziel=knopf((besuche.has(o[2])?"✓ ":"")+o[2]+" · "+(o[0]<0?"West":"Ost"),()=>stadtmenue(o));
+      ziel.style.setProperty("--ort","#"+o[3].toString(16));
+      if(hier===o)ziel.className="hier";
+      plan.append(ziel);
+    }
+    const normal=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ß]/g,"");
+    const hinweis=text("Zu Fuß entdeckt · "+besuche.size+"/6");
+    const aktionen=reihe(knopf("Sternenstaffel",staffelmenue,true),knopf("Markt",markt));
+    aktionen.classList.add("stadtziele");
+    const strand=knopf("Strand, Café & Sport",strandplan);
+    strand.disabled=s.lauf?.nr<7;
+    const unten=reihe(...(host?[knopf("Party starten",()=>fest.neu(5))]:[]),...(s.geschlossen?[]:[knopf("Einladen",teilen)]));
+    suche.oninput=()=>{
+      const wort=normal(suche.value);
+      for(const el of [plan,hinweis,aktionen,strand,unten])el.hidden=!!wort;
+      treffer.replaceChildren();ui.scrollTop=0;
+      if(!wort)return;
+      const keys=new Set();
+      for(const o of orte)for(const k of spielorte(o)){
+        if([o[2],k,window.KoopRaum.titel(k)].some(t=>normal(t).includes(wort)))keys.add(k);
+      }
+      if(!keys.size)treffer.append(text("Kein Treffer. Probiere Golf oder Arcade."));
+      else treffer.append(text(host?"Spiel wählen und gemeinsam starten":"Spiel antippen, um es vorzuschlagen"),...[...keys].map(spielknopf));
+    };
+    fenster("Arcade City",suche,treffer,aktionen,strand,hinweis,plan,unten,...merker(),knopf("Zurück zum Platz",()=>dialog.close()));
+    return;
+  }
+  const liste=spielorte(ort).map(spielknopf);
+  fenster(ort[2],text(host?"Spiel für eure Gruppe starten":"Der Gruppe ein Spiel vorschlagen"),
+    knopf("Alle Orte",()=>stadtmenue(null)),...liste,knopf("Zurück zum Platz",()=>dialog.close()));
+}
+setInterval(()=>{
+  stadttakt();
+  fortschritt();
+  stadtweg.hidden=modus!=="gruppe"||!!s.fest||!!s.mix||!!s.haus||s.phase!=="platz"||!ichJetzt();
+  if(!stadtweg.hidden){
+    const name=laufAnzeige()||(nah()?"Plan · "+nah()[2]:"Stadtplan");
+    if(stadtweg.textContent!==name)stadtweg.textContent=name;
+    entdecke();
+  }
+},300);
 function zurAuswahl(){
   s.mix=null;
   mix.anzeigen(null);
   ruhe();
   alt="";
-  if(host && modus==="gruppe")auswahl();
+  if(host && s.fest)fest.ende();
+  else if(host && modus==="gruppe")auswahl();
 }
 const mix=wechsel(()=>host,()=>id,()=>netzwerk,zurAuswahl,m=>info(m,4500));
 function paarVerlassen(von){
   const i=s.mix?.paar.indexOf(von)??-1;
   if(i<0)return;
+  if(s.mix.alle){
+    // Bei einem Abgang bleiben die anderen in ihrer Runde.
+    s.mix.paar[i]=null;
+    if(s.mix.paar.filter(Boolean).length<2)return zurAuswahl();
+    return;
+  }
   if(s.mix.tische){
     const tisch=s.mix.tische.find(t=>t.ids.includes(von));
     if(tisch.ids[0]==="host" && (von==="host" || tisch.ids.filter(Boolean).length<=2))return zurAuswahl();
@@ -231,7 +530,7 @@ function paarVerlassen(von){
 }
 function nachruecken(von){
   const m=s.mix;
-  if(!m || m.paar.includes(von))return;
+  if(!m || m.alle || m.paar.includes(von))return;
   const frei=s.spieler.find(p=>p.dabei&&p.id!==von&&!m.paar.includes(p.id));
   if(frei){
     if(m.tische)m.tische.push({code:window.KoopRaum.tischcode(m.key),ids:[frei.id,von]});
@@ -239,17 +538,28 @@ function nachruecken(von){
   }
 }
 function spielStarten(key,da){
+  for(const p of da)p.pose=null;
   dialog.close();
   ruhe();
   const ids=da.map(p=>p.id);
+  if(ids.length>2 && !s.fest && !window.KoopRaum.vierer(key)){
+    s.mix={key,id:Date.now(),alle:true,paar:ids,namen:da.map(p=>p.name)};
+    mix.anzeigen(s.mix);
+    return;
+  }
   const tische=window.KoopRaum.tische(key,ids);
   s.mix={key,id:Date.now(),tische,paar:tische?ids:ids.slice(0,ids.length-ids.length%2)};
   mix.anzeigen(s.mix);
 }
+import {tribuene} from "./tribuene.mjs?v=1c1a1765ef5d";
+const live=tribuene(()=>s,()=>netzwerk,()=>host,()=>id);
 let gastKarte,gastWartet;
 function empfang(von, m) {
   if (!m || typeof m !== "object") return;
   if (!host) {
+    if(m.live){live.sehen(m);return}
+    if(m.folge&&netzwerk){folgen(m);return}
+    if (m.entfernt) {netzwerk.ende();location.replace("/spiele");return}
     if (m.voll) {
       netzwerk.ende();
       netzwerk = null;
@@ -261,6 +571,7 @@ function empfang(von, m) {
       return;
     }
     if (m.zeile) {
+      if(blockiert.has(m.autor))return;
       zeile(String(m.zeile).slice(0, 120));
       return;
     }
@@ -278,6 +589,7 @@ function empfang(von, m) {
       }
     }else gastKarte=null;
     const vorher = s.phase;
+    if(s.fest&&!m.stand.fest&&dialog.open)dialog.close();
     s = m.stand;
     if (!ichJetzt()) {
       melden();
@@ -290,7 +602,7 @@ function empfang(von, m) {
       if(mix.aktiv && !vorherAktiv)dialog.close();
       if(s.mix && !mix.aktiv && !vorherAktiv && !s.mix.paar.includes(id) && gastWartet!==s.mix.id){
         gastWartet=s.mix.id;
-        fenster(window.KoopRaum.titel(s.mix.key),text("Du bist in der Gruppe. Die Runde läuft schon. Mit der nächsten Person startest du automatisch."),
+        fenster(window.KoopRaum.titel(s.mix.key),live.platz(),text("Du bist in der Gruppe. Die Runde läuft schon. Du spielst ab der nächsten Runde mit."),
           knopf("Andere Spiele",()=>location.replace("/spiele")));
       }
     }
@@ -315,8 +627,8 @@ function empfang(von, m) {
       if (s.phase === "verstecken") p.form = welten[s.welt][5][s.spieler.length % 4];
       const index = s.spieler.length;
       if (s.phase === "platz") {
-        p.x = (index % 5) - 2;
-        p.z = 3 * Math.floor(index / 5);
+        p.x = [0,-1.6,1.6,-.84,.84][index % 5];
+        p.z = [0,5,-5][Math.floor(index / 5)]+(index%5>=3?1.45:0);
       } else [p.x, p.z] = punkte[index];
       s.spieler.push(p);
       info(String(m.an.name).slice(0, 16) + " ist da");
@@ -326,11 +638,27 @@ function empfang(von, m) {
     einstellen(p, m.an);
     p.gemeldet=true;
     p.dabei = true;
-    if(neuDabei)nachruecken(von);
+    if(neuDabei && !s.fest)nachruecken(von);
     gruppenstatus?.();
     return;
   }
   if (!p || !p.dabei) return;
+  if(typeof m.meldung==="string"&&spieler(m.meldung)?.dabei&&Date.now()-(letzte.get(von)||0)>10000){
+    letzte.set(von,Date.now());
+    const nachricht=p.name+" meldet "+spieler(m.meldung).name;
+    info(nachricht,6000);zeile(nachricht);
+    return;
+  }
+  if(m.reise){ausflug(s,p,m.reise);return}
+  if(m.party)return fest.lesen(von,m.party);
+  if(!s.mix&&!s.fest&&s.phase==="platz"&&typeof m.wunsch==="string"&&window.KoopRaum.titel(m.wunsch)&&Date.now()-(letzte.get(von)||0)>2000){
+    letzte.set(von,Date.now());
+    if(m.wunsch==="versteck"||!window.KoopRaum.spiele.some(g=>g.key===m.wunsch))return;
+    vorschlag={von,k:m.wunsch,bis:performance.now()+18000};
+    anfrage.textContent=p.name+" · "+window.KoopRaum.titel(m.wunsch)+" starten";
+    if(dialog.open)info(p.name+" schlägt "+window.KoopRaum.titel(m.wunsch)+" vor");
+    return;
+  }
   if (s.mix && s.mix.paar.includes(von)) {
     if (m.ende === s.mix.id) {
       paarVerlassen(von);
@@ -365,12 +693,14 @@ function abgang(k) {
 function ort(n, platz=false) {
   gastKarte=null;
   s.welt = n;
-  feld = karte(n, s.radius || 11, platz,platz?0:s.planNr);
+  feld = karte(n, s.radius || 11, platz,platz&&s.haus?(s.haus.plan===1?-2:-1):platz?0:s.planNr);
   alt = "";
 }
 function platz(haus = null) {
   dialog.close();
   s.phase = "platz";
+  for(const p of s.spieler)p.pose=null;
+  delete s.lauf;
   s.gruppenspiel="versteck";
   s.sucher = null;
   s.radius = 11;
@@ -384,8 +714,8 @@ function platz(haus = null) {
   ort(haus ? 0 : 6,true);
   s.spieler.forEach((p, i) =>
     Object.assign(p, {
-      og:0,x: (i % 5) - 2,
-      z: 3 * Math.floor(i / 5),
+      og:0,x: [0,-1.6,1.6,-.84,.84][i % 5],
+      z: [0,5,-5][Math.floor(i / 5)]+(i%5>=3?1.45:0),
       aus: false,
       form: 0,
       schutz: 0,
@@ -401,6 +731,7 @@ function platz(haus = null) {
   ruhe();
 }
 let gruppenstatus, gruppenwahl, offen=false;
+let stadtStart=null;
 let gelistet,abmelden,startspiel="versteck",schnell=false;
 function alleinImRaum(){
   return schnell && host && !s.mix && s.phase==="platz" && s.spieler.filter(p=>p.dabei).length===1;
@@ -429,6 +760,20 @@ async function oeffentlich(){
   try{gruppe(null,{key,code:await adresse(key)})}
   finally{$("oeffentlich").disabled=false}
 }
+function merker(){
+  const g=window.ArcadeGruppen;
+  if(!g||!code||code.startsWith("offen-")||s.geschlossen||!netzwerk)return [];
+  const schon=()=>g.liste().some(x=>x.code===code);
+  const titel=()=>schon()?"Gruppe vergessen":"Gruppe merken";
+  const b=knopf(titel(),()=>{
+    if(schon()){
+      if(!confirm("Gruppe nur auf diesem Gerät vergessen?"))return;
+      if(!g.vergessen(code))return info("Speicher nicht verfügbar.");
+    }else if(!g.merken(code,host,s.gruppenname||((s.spieler.find(p=>p.id==="host")?.name||"Arcade")+" · Gruppe"),s.logo))return info("Speicher nicht verfügbar.");
+    b.textContent=titel();info(schon()?"Unter Freunde gespeichert":"Auf diesem Gerät entfernt");
+  });
+  return [b];
+}
 function gruppe(raum,angebot) {
   host = !raum;
   code = raum || angebot?.code || zufall();
@@ -440,7 +785,13 @@ function gruppe(raum,angebot) {
   betreten("gruppe");
   platz();
   s.gruppenspiel=startspiel;
+  if(schnell&&angebot?.key)s.tribuene=true;
+  if(!schnell)document.title="Arcade City · Aban Arcade";
   if(schnell)document.title=window.KoopRaum.titel(startspiel)+" · Öffentliche Gruppe";
+  if(angebot?.kreis){
+    s.gruppenname=angebot.kreis.name;
+    s.logo=angebot.kreis.logo;
+  }
   if(host) auswahl();
   else {
     info("Öffne Treffpunkt …",12000);
@@ -455,10 +806,11 @@ function gruppe(raum,angebot) {
   netzwerk = netz(code, host, empfang, abgang, (m) => {
     if (m === "bereit") {
       offen=true;
+      if(angebot?.neu&&!window.ArcadeGruppen?.merken(code,true,s.gruppenname,s.logo))info("Gruppe nur für diese Sitzung");
       if(schnell){
         const timer=setInterval(()=>{if(schnell)zusammenlegen();else clearInterval(timer)},8000);
       }
-      if(angebot)abmelden=anzeigen(angebot.key,()=>s,ok=>{
+      if(angebot?.key)abmelden=anzeigen(angebot.key,()=>s,ok=>{
         gelistet=ok;
         gruppenstatus?.();
       });
@@ -491,7 +843,7 @@ function einladung() {
   });
   const senden=navigator.share ? knopf("Einladen",async()=>{
     try {
-      await navigator.share({title:"Versteck dich 3D",url:link});
+      await navigator.share({title:s.fest?"Aban Party":"Arcade City",url:link});
     } catch(e){
       if(e.name!=="AbortError")feld.hidden=false;
     }
@@ -536,20 +888,37 @@ function anziehen() {
   name.maxLength = 16;
   name.setAttribute("aria-label", "Spielname");
   const farbe = liste(["Türkis", "Koralle", "Flieder", "Honig", "Limette", "Himbeere"], look.farbe, "Kleidung"),
-    hut = liste(["Schirmmütze", "Hasenohren", "Krone"], look.hut, "Kopfschmuck");
+    hut = liste(["Schirmmütze", "Hasenohren", "Krone","Katzenohren","Locken"], look.hut, "Kopfschmuck");
   const haus = liste(["Sonnenloft", "Rosensuite", "Meeresblick"], look.haus, "Wohnung");
+  const stil={haut:0,brille:0,schuh:0,tier:0,...look.stil};
+  const optionen={
+    haut:["Visier","Karamell","Kakao","Pfirsich"],
+    brille:["Ohne Brille","Goldbrille","Sonnenbrille"],
+    schuh:["Nachtblau","Rot","Gold","Weiss"],
+    tier:["Kein Tier","Fuchs","Hase","Eiskatze"]
+  };
+  const zeichnen=()=>anprobe(farbe.selectedIndex,hut.selectedIndex,stil);
+  const etikett=(titel,el)=>{
+    const l=document.createElement("label");l.append(titel,el);return l;
+  };
+  farbe.onchange=hut.onchange=zeichnen;
+  const raster=document.createElement("div");raster.className="lookwahl";
+  raster.append(etikett("Anzug",farbe),etikett("Frisur & Hut",hut));
+  Object.keys(optionen).forEach((k,i)=>{
+    const titel=["Gesicht","Brille","Schuhe","Begleiter"][i],el=liste(optionen[k],stil[k],titel);
+    if(k==="tier"&&!look.eiskatze){
+      el.options[3].text="🔒 Eiskatze";el.options[3].disabled=true;
+    }
+    el.onchange=()=>{stil[k]=el.selectedIndex;zeichnen()};
+    raster.append(etikett(titel,el));
+  });
   fenster(
-    "Mein Look",
-    name,
-    farbe,
-    hut,
-    text("Meine Wohnung"),
-    haus,
+    "Mein Look",zeichnen(),name,raster,etikett("Wohnung",haus),
     knopf(
       "Speichern",
       () => {
         Object.assign(look, {
-          name: name.value.trim() || look.name,
+          stil,name: name.value.trim() || look.name,
           farbe: farbe.selectedIndex,
           hut: hut.selectedIndex,
           haus: haus.selectedIndex,
@@ -701,15 +1070,16 @@ function auswahl(solo = false) {
       const da=s.spieler.filter(p=>p.dabei);
       if(da.length<2)return;
       schnell=false;
+      stadtStart=null;
       if(spiel.value==="versteck")verstecken();
       else spielStarten(spiel.value,da);
     };
     regeln.append(tipp);
     gruppenstatus=()=>{
       const da=s.spieler.filter(p=>p.dabei);
-      const sichtbar=code.startsWith("offen-");
+      const sichtbar=code.startsWith("offen-")&&!s.geschlossen;
       const ort=gelistet===true?"Auf /spiele sichtbar":gelistet===false?"Anzeige wird erneut versucht":"Wird auf /spiele angezeigt …";
-      infozeile.textContent=offen?da.length+" / 12 · "+(sichtbar?ort:"Privat · Beitritt per Link"):"Gruppe wird geöffnet …";
+      infozeile.textContent=offen?da.length+" / 12 · "+(sichtbar?ort:s.geschlossen?"Geschlossen":"Privat · Beitritt per Link"):"Gruppe wird geöffnet …";
       namen.textContent = da.map(p => {
         const name = p.id === id ? (sichtbar ? "Du (" + p.name + ")" : "Du") : p.name;
         return name + (p.mikro ? (p.stumm ? " 🎧" : " 🎙") : "");
@@ -720,17 +1090,27 @@ function auswahl(solo = false) {
       panorama.hidden=einstellungen.hidden=regeln.hidden=paarspiel;
       paare.hidden=!paarspiel;
       paare.textContent=window.KoopRaum.vierer(spiel.value)?"Bis zu vier pro Runde. Größere Gruppen spielen parallel.":da.length<3?"Ihr spielt zu zweit. Die Gruppe bleibt beim Wechsel offen.":
-        "Ihr spielt in Zweierteams."+(da.length%2?" "+da.at(-1).name+" wartet auf einen Partner.":"");
+        window.MixCatalog.some(m=>m.s===spiel.value)?"Zwei Teams · Ihr teilt euch die Steuerung eurer Seite.":"Alle spielen in einer Gruppenrunde.";
       los.disabled=!offen||da.length<2;
       los.textContent=los.disabled?"Warte auf Mitspieler …":"Runde starten";
-      if(schnell && !los.disabled)los.onclick();
+      if(stadtStart){
+        infozeile.textContent=da.length+" von "+stadtStart.anzahl+" da · Start, sobald alle da sind";
+        los.textContent=los.disabled?"Warte auf Zusagen …":"Mit "+da.length+" starten";
+        if(!los.disabled && da.length>=stadtStart.anzahl)los.onclick();
+      }else if(schnell && !los.disabled)los.onclick();
     };
     gruppenwahl=()=>{
       gruppenstatus();
-      if(schnell)fenster(window.KoopRaum.titel(startspiel),infozeile,namen,
+      if(stadtStart)fenster(window.KoopRaum.titel(startspiel),infozeile,namen,
+        ...(stadtStart.fehlt.length?[text("Einladung fehlgeschlagen für "+stadtStart.fehlt.join(", "))]:[]),
+        los,knopf("Gruppe verwalten",()=>{stadtStart=null;gruppenwahl()}),
+        knopf("Verlassen",()=>location.replace("/spiele")));
+      else if(schnell)fenster(window.KoopRaum.titel(startspiel),infozeile,namen,
         text("Öffentliche Gruppe · Die Runde startet automatisch, sobald ihr zu zweit seid."),
         los,knopf("Suche stoppen",()=>{schnell=false;abmelden?.();location.replace("/spiele")}));
-      else fenster("Deine Gruppe",infozeile,einladen,feld,namen,spiel,panorama,einstellungen,regeln,paare,los);
+      else if(s.fest)fest.tafel();
+      else fenster(s.gruppenname||"Deine Gruppe",infozeile,...(s.geschlossen?[]:[einladen,feld]),namen,spiel,panorama,einstellungen,regeln,paare,los,
+        reihe(knopf("Party starten",()=>fest.neu(5)),knopf("Stadt erkunden",()=>dialog.close())),knopf("Gruppe verwalten",verwaltung));
       dialog.scrollTop=0;
     };
     gruppenwahl();
@@ -801,6 +1181,8 @@ function ende() {
     knopf("Spielauswahl", heim),
   );
 }
+let spricht=false;
+const stimmId=p=>p.id==="host"?s.stimme:p.id;
 function sprachleiste() {
   // Im offenen Dialog liegt die Leiste im Menü. Beim Spielen bleibt sie
   // neben dem Spielrahmen, auch wenn dessen Elternseite den Body ausblendet.
@@ -823,7 +1205,55 @@ function sprachleiste() {
     }
   });
   taste.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/><path class="strich" d="M3 3l18 18"/></svg><span></span>';
-  box.append(taste, ende, tonAn, hinweis);
+  const pegel=knopf("Stimmen",()=>stimmen.showModal());
+  const stimmen=document.createElement("dialog");
+  stimmen.id="stimmmenue";
+  const titel=document.createElement("h2");
+  titel.textContent="Sprachchat";
+  const liste=document.createElement("div");
+  stimmen.append(titel,liste,knopf("Fertig",()=>stimmen.close(),true));
+  box.append(taste, ende, tonAn, hinweis,pegel,stimmen);
+  let stand="";
+  const original=new WeakMap();
+  const timer=setInterval(()=>{
+    const mix=netzwerk?.mix;
+    if(!mix)return;
+    const leute=s.spieler.filter(p=>p.dabei);
+    const aktiv=leute.filter(p=>p.mikro&&!p.stumm&&mix.redet(stimmId(p)));
+    spricht=aktiv.length>0;
+    const doc=document.querySelector("html>iframe:not([inert])")?.contentDocument;
+    for(const ton of doc?.querySelectorAll("audio,video")||[]){
+      if(spricht&&!original.has(ton)){
+        original.set(ton,ton.volume);
+        ton.volume*=.32;
+      }else if(!spricht&&original.has(ton)){
+        ton.volume=original.get(ton);
+        original.delete(ton);
+      }
+    }
+    pegel.classList.toggle("spricht",spricht);
+    const wort=aktiv[0]?.name||"Stimmen";
+    if(pegel.textContent!==wort)pegel.textContent=wort;
+    if(!stimmen.open)return;
+    const neu=JSON.stringify(leute.map(p=>[p.id,p.name,p.mikro,p.stumm]));
+    if(stand!==neu){
+      stand=neu;
+      liste.replaceChildren(...leute.map(p=>{
+        const zeile=document.createElement("label");
+        zeile.append(text((p.id===id?"Du":p.name)+(p.stumm?" · stumm":p.mikro?"":" · ohne Mikro")));
+        if(p.id!==id){
+          const k=stimmId(p),regler=document.createElement("input");
+          regler.type="range";regler.max=100;regler.value=mix.wert(k)*100;
+          regler.oninput=()=>{mix.laut(k,+regler.value/100);mute.textContent=+regler.value?"Stumm":"Ton an"};
+          const mute=knopf("Stumm",()=>{regler.value=+regler.value?0:100;regler.oninput()});
+          zeile.append(regler,mute);
+          regler.oninput();
+        }
+        return zeile;
+      }));
+    }
+    [...liste.children].forEach((el,i)=>el.classList.toggle("spricht",aktiv.includes(leute[i])));
+  },140);
   let fehler = "", verbunden = 0;
   function malen() {
     box.classList.toggle("live", mikro && !stumm);
@@ -831,7 +1261,7 @@ function sprachleiste() {
     taste.title = label;
     taste.setAttribute("aria-label", label);
     taste.lastChild.textContent = dialog.open ? label : !mikro ? "Mikro" : stumm ? "Stumm" : "An";
-    ende.hidden = !mikro;
+    pegel.hidden=ende.hidden = !mikro;
     ende.textContent = dialog.open ? "Auflegen" : "×";
     ende.setAttribute("aria-label", "Sprachchat beenden");
     hinweis.textContent = fehler || (mikro
@@ -841,7 +1271,7 @@ function sprachleiste() {
     hinweis.hidden = !dialog.open && !fehler;
   }
   function platzieren() {
-    if (dialog.open) ui.before(box);
+    if (dialog.open) ui.append(box);
     else document.documentElement.append(box);
     malen();
   }
@@ -851,6 +1281,7 @@ function sprachleiste() {
   platzieren();
   return (status) => {
     if (status.aus) {
+      clearInterval(timer);
       wechsel.disconnect();
       box.remove();
       return;
@@ -909,6 +1340,16 @@ function freunde() {
           freunde();
         }),
       ),
+    ...(host&&netzwerk?s.spieler.filter(p=>p.dabei&&p.id!==id).map(p=>knopf(p.name+" entfernen",()=>{
+      if(confirm(p.name+" aus der Gruppe entfernen?")){netzwerk.entfernen(p.id);dialog.close()}
+    })):[]),
+    ...s.spieler.filter(p=>p.dabei&&p.id!==id).map(p=>reihe(
+      knopf(p.name+(blockiert.has(p.id)?" zulassen":" blockieren"),()=>{
+        if(blockiert.has(p.id))blockiert.delete(p.id);else blockiert.add(p.id);
+        freunde();
+      }),...(!host&&p.id!=="host"?[knopf("Melden",e=>{
+        sende({meldung:p.id});e.currentTarget.disabled=true;e.currentTarget.textContent="An Leitung gesendet";
+      })]:[]))),
     text("Auf diesem Gerät gemerkte Namen · " + (look.freunde.join(", ") || "Keine")),
     ...(host && s.phase === "platz"
       ? s.spieler
@@ -917,13 +1358,91 @@ function freunde() {
       : []),
   );
 }
+function verwaltung(){
+  const feld=document.createElement("input");
+  feld.setAttribute("aria-label","Gruppenname");
+  feld.maxLength=22;
+  feld.placeholder="Gruppenname";
+  feld.value=s.gruppenname||"";
+  const bild=liste(["🏝️ Insel","🚀 Rakete","🦊 Fuchs","🏆 Pokal","🌙 Mond","🌊 Welle"],s.logo||0,"Gruppenbild");
+  const teile=[feld,bild,knopf("Speichern",()=>{
+    s.gruppenname=feld.value.replace(/[<>&\p{Cc}\p{Cf}]/gu,"").trim().slice(0,22);
+    s.logo=bild.selectedIndex;
+    if(window.ArcadeGruppen?.liste().some(g=>g.code===code))window.ArcadeGruppen.merken(code,true,s.gruppenname,s.logo);
+    auswahl();
+  },true),...merker(),knopf("Mitglieder und Freunde",freunde)];
+  teile.push(knopf("Zuschauen · "+(s.tribuene?"An":"Aus"),()=>{
+    s.tribuene=!s.tribuene;verwaltung();
+  }),text("Wartende sehen das Spielfeld bei Pong, Vier gewinnt, Stapel, Elfmeter, Schlange und Autorennen."));
+  if(!s.geschlossen)teile.push(knopf("Gruppe schliessen",async()=>{
+    s.geschlossen=true;
+    netzwerk.sperren();
+    const ab=abmelden;abmelden=null;
+    gruppenstatus?.();
+    auswahl();
+    await ab?.();
+  }),text("Nur die jetzige Gruppe bleibt. Auch Links funktionieren dann nicht mehr."));
+  else teile.push(text("Diese Gruppe ist für neue Gäste geschlossen."));
+  teile.push(knopf("Zurück",()=>auswahl()));
+  fenster("Gruppe verwalten",...teile);
+}
+// Bei geordnetem Abschied übernimmt der älteste Gast einen neuen Raum.
+// Nur dieser Gast erhält den Schlüssel zur öffentlichen Anzeige.
+async function uebergabe(){
+  const da=s.spieler.filter(p=>p.dabei&&p.id!==id);
+  if(!da.length)return;
+  const key=zufall(),offen=!!abmelden&&!s.geschlossen;
+  const ziel=offen?await adresse(key):key;
+  da.forEach((p,i)=>netzwerk.an(p.id,{folge:ziel,leitung:i===0?key:null}));
+  await new Promise(r=>setTimeout(r,350));
+}
+async function folgen(m){
+  if(!/^(offen-)?[a-f0-9]{32}$/.test(m.folge)||!ichJetzt()?.dabei)return;
+  const frei=m.folge.startsWith("offen-");
+  if(frei!==code.startsWith("offen-")&&!s.geschlossen)return;
+  if(m.leitung){
+    if(!/^[a-f0-9]{32}$/.test(m.leitung)||(frei?await adresse(m.leitung):m.leitung)!==m.folge)return;
+    sessionStorage.setItem("cityFolge",JSON.stringify({key:m.leitung,frei,name:s.gruppenname,logo:s.logo}));
+    location.replace("/versteck?uebernahme=1");
+  }else{
+    if(frei)sessionStorage.setItem("versteckBeitritt",m.folge.slice(6));
+    setTimeout(()=>location.replace("/versteck?wechsel=1#"+m.folge),1400);
+  }
+}
 async function heim() {
+  if(host&&netzwerk)await uebergabe().catch(()=>{});
   if(abmelden)await Promise.race([abmelden(),new Promise(r=>setTimeout(r,1500))]);
   if (duo) parent.postMessage("mini-back", location.origin);
   else if (modus === "solo") location.replace("/versteck");
   else location.assign("/spiele");
 }
+function klangwahl(){
+  return reihe(
+      knopf(ton ? "Effekte an" : "Effekte aus", (e) => {
+        look.ton = ton = !ton;
+        speichern(key, look);
+        studio.laut(ton && !document.hidden ? (spricht ? 0.23 : mikro || duo ? 0.60 : 1) : 0, sicht===3 ? blick : 0);
+        e.currentTarget.textContent = ton ? "Effekte an" : "Effekte aus";
+        if (ton) klang("gold");
+      }),
+      knopf(look.musik ? "Musik an" : "Musik aus", (e) => {
+        look.musik = !look.musik;
+        speichern(key, look);
+        musizieren();
+        e.currentTarget.textContent = look.musik ? "Musik an" : "Musik aus";
+      }),
+    );
+}
 function menü() {
+  if(modus==="gruppe"&&s.phase==="platz"&&!s.mix){
+    return fenster("Auf dem Stadtplatz",
+      text("Ziehe den Kreis unten links zum Laufen. Über den Stadtplan erreichst du die Spiele und den Strand."),
+      reihe(knopf("Chat",schreibenFenster),knopf("Mitglieder",freunde)),
+      reihe(knopf("Mein Look",anziehen),knopf("Tanzen",()=>{dialog.close();eingabe("tanz")})),
+      ...(!s.geschlossen?[knopf("Einladen",teilen)]:[]),
+      klangwahl(),
+      knopf("Zur Spieleseite",heim),knopf("Weiter",()=>dialog.close(),true));
+  }
   fenster(
     "Versteck dich",
     ...(modus==="titel"?[
@@ -948,21 +1467,7 @@ function menü() {
       : []),
     ...(modus === "gruppe" ? [knopf("Link teilen", teilen)] : []),
     ...(modus !== "solo" ? [knopf("Mein Look", anziehen)] : []),
-    reihe(
-      knopf(ton ? "Effekte an" : "Effekte aus", (e) => {
-        look.ton = ton = !ton;
-        speichern(key, look);
-        studio.laut(ton && !document.hidden ? (mikro || duo ? 0.46 : 1) : 0, sicht===3 ? blick : 0);
-        e.currentTarget.textContent = ton ? "Effekte an" : "Effekte aus";
-        if (ton) klang("gold");
-      }),
-      knopf(look.musik ? "Musik an" : "Musik aus", (e) => {
-        look.musik = !look.musik;
-        speichern(key, look);
-        musizieren();
-        e.currentTarget.textContent = look.musik ? "Musik an" : "Musik aus";
-      }),
-    ),
+    klangwahl(),
     ...(host && s.phase !== "platz" && modus !== "solo"
       ? [knopf("Runde beenden und zurück zum Platz", () => platz())]
       : []),
@@ -1388,7 +1893,7 @@ function hud() {
   const distanz = jagd && !sucht && !p.aus && spieler(s.sucher) ? abstand(p,spieler(s.sucher)) : Infinity;
   const gefahr = Math.max(0,1-distanz/5);
   const aktiv = jagd || s.phase === "verstecken";
-  studio.laut(ton && !document.hidden ? (mikro || duo ? 0.46 : 1) : 0, sicht===3 ? blick : 0);
+  studio.laut(ton && !document.hidden ? (spricht ? 0.23 : mikro || duo ? 0.60 : 1) : 0, sicht===3 ? blick : 0);
   if (aktiv && ton) studio.umgebung(s,p,gefahr,feld);
   $("reiz").className = !jagd || p.aus ? "" : p.scan ? "suche" : p.schutz ? "schutz" : p.boost ? "tempo" : gefahr ? "nah" : "";
   $("reiz").style.setProperty("--alarm",gefahr.toFixed(2));
@@ -1418,6 +1923,7 @@ function hud() {
   for (const e of s.effekte)
     if (e.uid > klangId) {
       klangId = e.uid;
+      if (e.id===id && (e.a==="gold" || e.a==="serie")) globalThis.Sternpass?.punkt();
       if (e.a==="signal" || e.id === id || ["treffer","reingelegt","pfiff","rutsch","sahne","platsch"].includes(e.a)
           || (jagd && e.a === "quak" && abstand(p,e)<7)) klang(e.a==="schatz"?"gold":e.a,e);
       if (e.a==="signal" && sucht) {
@@ -1479,7 +1985,7 @@ function hud() {
   const kopie = kopieDa();
   const einfach=ueben && !s.chaos;
   const lift=aktiv && amLift(ebene(feld,p),p);
-  const sign = [einfach,lift,lift&&p.og,s.phase, p.aus, sucht, tor, host, da.length, !!s.haus, !!kopie].join();
+  const sign = [einfach,lift,lift&&p.og,s.phase, p.aus, sucht, tor, host, da.length, !!s.haus,s.geschlossen, !!kopie].join();
   if (sign !== alt) {
     alt = sign;
     const liste = [];
@@ -1494,9 +2000,8 @@ function hud() {
       if (duo && da.length > 1) liste.push(knopf("Minispiele",()=>parent.KoopRaum.auswahl(true)));
       if (host) liste.push(knopf(modus==="gruppe"?"Deine Gruppe":"Runde starten", () => auswahl(), true));
       else if (!s.haus) liste.push(knopf("Gruppe", freunde));
-      if (modus === "gruppe") liste.push(knopf("Einladen", teilen));
-      liste.push(knopf("Chat", schreibenFenster));
-      add("tanz", "Tanz");
+      liste.push(knopf("Chat",schreibenFenster));
+      if(modus!=="gruppe")add("tanz","Tanz");
       if (host && s.haus) liste.push(knopf("Stadtplatz", () => platz()));
     } else if (!p.aus && !wartet) {
       if (sucht) {
@@ -1540,7 +2045,7 @@ function hud() {
     if (b.textContent !== t) b.textContent = t;
   }
 }
-const namen = new Map();
+const namen = new Map(),schilder=[];
 function nameZeigen(p, x, y, entfernung) {
   let el = namen.get(p.id);
   if (!el) {
@@ -1548,10 +2053,24 @@ function nameZeigen(p, x, y, entfernung) {
     namen.set(p.id, el);
     $("namen").append(el);
   }
+  if(!stadtweg.hidden&&!p.tanz){
+    x=Math.max(49,Math.min(innerWidth-49,x));
+    const hoch=(p.titel?2:1)+(p.name.length>10?1:0)+(p.titel?.length>10?1:0);
+    const h=12+18*hoch;
+    for(let i=0;i<schilder.length;i++){
+      const o=schilder[i];
+      if(Math.abs(o.x-x)<96&&y>o.oben&&y-h<o.unten){
+        y=o.oben-3;i=-1;
+      }
+    }
+    if(y-h<120||y>innerHeight-70)return;
+    schilder.push({x,oben:y-h,unten:y});
+  }
+  el.classList.toggle("spricht",!!(p.mikro&&!p.stumm&&netzwerk?.mix.redet(stimmId(p))));
   el.hidden = false;
   el.style.left = x + "px";
   el.style.top = y + "px";
-  const t = entfernung ? "🔥 " + entfernung : p.tanz ? "♫" : s.phase === "platz" ? p.name : "🔥";
+  const t = !stadtweg.hidden&&p.id===id&&!p.tanz ? "Du" : entfernung ? "🔥 " + entfernung : p.tanz ? "♫" : s.phase === "platz" ? (p.stern?"★ ":"")+p.name+(p.titel?"\n"+p.titel:"") : "🔥";
   if (el.textContent !== t) el.textContent = t;
 }
 function läuft() {
@@ -1567,6 +2086,7 @@ function frame(t) {
   const dt = Math.min(0.5, (t - vorher) / 1000);
   vorher = t;
   if (mix.aktiv) {
+    spass.hidden=true;
     studio.laut(0);
     if (!musik.paused) musik.pause();
     requestAnimationFrame(frame);
@@ -1583,8 +2103,11 @@ function frame(t) {
         aktionZeit+=.1;
       }
       tick(s,feld,steuer,schritt);
+      if(modus==="gruppe")ferientakt(s,schritt);
     }
   }
+  angebot();
+  schilder.length=0;
   for (const el of namen.values()) el.hidden = true;
   bild(s, id, t / 1000, modus === "titel", nameZeigen, sicht, blick, neigung,abstand3D,modus==="solo" && s.phase==="jagd" && s.level===0 && s.sucher===id ? hilfe?.weg : null);
   if (t - pause > 80) {
@@ -1607,10 +2130,11 @@ setInterval(() => {
   } else if (!ichJetzt()) {
     if (kanal?.status === "connected" || netzwerk?.offen) melden();
   } else sende({ v: richtung() });
+  merken();
   if (netzwerk && mikro)
     netzwerk.sprechen(
       s.spieler
-        .filter((p) => p.mikro && p.dabei && p.id !== id)
+        .filter((p) => p.mikro && p.dabei && p.id !== id && !blockiert.has(p.id))
         .map((p) => (p.id === "host" ? s.stimme : p.id))
         .filter(Boolean),
     );
@@ -1631,7 +2155,47 @@ addEventListener("pagehide", (e) => {
   if (!e.persisted) netzwerk?.ende();
 });
 const gruppenwunsch=new URLSearchParams(location.hash.slice(1)).get("gruppe");
-if(!duo && gruppenwunsch && window.KoopRaum?.titel(gruppenwunsch)){
+if(!duo&&location.hash==="#meine-gruppe"){
+  const g=window.ArcadeGruppen?.ziel();
+  history.replaceState(null,"",location.pathname);
+  if(!g)location.replace("/spiele");
+  else if(g.host)gruppe(null,{code:g.code,kreis:g});
+  else gruppe(g.code);
+}else if(!duo&&location.hash==="#kreis"){
+  history.replaceState(null,"",location.pathname);
+  gruppe(null,{neu:true,kreis:{name:look.name+" · Gruppe",logo:0}});
+}else if(!duo&&location.hash==="#pokal"){
+  history.replaceState(null,"",location.pathname);
+  gruppe();
+  fest.neu(3,true,false,true);
+}else if(!duo&&location.hash==="#stadtStart"){
+  try{
+    const a=JSON.parse(sessionStorage.getItem("stadtStart"));
+    sessionStorage.removeItem("stadtStart");
+    if(a && /^[a-f0-9]{32}$/.test(a.code) && Number.isInteger(a.anzahl) && a.anzahl>=2 &&
+      (a.anzahl<=12 && window.KoopRaum.titel(a.spiel)) &&
+      Array.isArray(a.fehlt))stadtStart=a;
+  }catch{}
+  history.replaceState(null,"",location.pathname);
+  if(stadtStart){
+    startspiel=stadtStart.spiel;
+    gruppe(null,{code:stadtStart.code});
+  }else location.replace("/spiele");
+}else if(!duo&&location.search==="?uebernahme=1"&&sessionStorage.getItem("cityFolge")){
+  const q=JSON.parse(sessionStorage.getItem("cityFolge"));
+  sessionStorage.removeItem("cityFolge");
+  history.replaceState(null,"",location.pathname);
+  const ziel=q.frei?await adresse(q.key):q.key;
+  gruppe(null,q.frei?{key:q.key,code:ziel}:{code:ziel});
+  s.gruppenname=q.name;s.logo=q.logo;
+  auswahl();
+}else if(!duo && ["#party","#stadt"].includes(location.hash)){
+  const partyStart=location.hash==="#party";
+  history.replaceState(null,"",location.pathname);
+  gruppe();
+  if(partyStart)fest.neu(5);
+  else dialog.close();
+}else if(!duo && gruppenwunsch && window.KoopRaum?.titel(gruppenwunsch)){
   startspiel=gruppenwunsch;
   history.replaceState(null,"",location.pathname);
   betreten("titel");

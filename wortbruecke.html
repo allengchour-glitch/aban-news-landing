@@ -73,7 +73,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
   .bridge .mid{min-width:65px}.bridge .slots{letter-spacing:2px}.bridge .plus{font-size:1rem}
 }
 </style>
-<script src="/js/arcade.js?v=2812"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <link rel="stylesheet" href="/assets/arcade/paper.css?v=63ab378aa018">
 <style data-spielfeld>
 .bridge{position:relative;padding-bottom:20px}
@@ -81,14 +81,18 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
 .bridge .word{background-image:linear-gradient(112deg,#ffedcc36,transparent 70%);box-shadow:0 4px #c79957,0 7px 12px #562e141c}
 .bridge .mid{box-shadow:inset 0 3px 5px #9d49221f}
 </style>
-<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=88e9da84bffe"></script>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wortbrücke · tägliches Kompositum-Rätsel</span></header>
 <main>
   <h1>Wortbrücke</h1>
-  <p class="lead">Welches Wort passt hinter das linke und vor das rechte Wort? <span id="puzzlenr"></span></p>
+  <p class="lead">Welches Wort verbindet beide? <span id="puzzlenr"></span></p>
 
   <div class="bridge">
     <span class="word" id="left">—</span>
@@ -98,7 +102,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
     <span class="word" id="right">—</span>
   </div>
 
-  <p class="lead">Neues Rätsel um 00:00 UTC · Fortschritt bleibt auf diesem Gerät erhalten.</p>
+  <p class="lead">Täglich neu · 00:00 UTC</p>
   <div id="msg" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <div id="play">
@@ -106,7 +110,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
       <input id="guess" type="text" autocomplete="off" autocapitalize="characters" placeholder="Brücken-Wort…" aria-label="Brücken-Wort" spellcheck="false" enterkeyhint="go" maxlength="20">
       <button class="btn" id="go" type="submit">Raten</button>
     </form>
-    <button class="btn ghost" id="hint">💡 Hinweis (Buchstabe)</button>
+    <button class="btn ghost" id="hint">Buchstabe zeigen</button>
   </div>
 
   <div class="stats">
@@ -203,7 +207,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
     });
   }
   function win(){
-    if(st.day!==dayNo)verbindung(true);
+    if(st.day!==dayNo){globalThis.Sternpass?.punkt(hints?1:tries===1?3:2);verbindung(true);}
     done=true;
     document.getElementById("play").classList.add("hide");
     document.getElementById("slots").textContent=ANS;

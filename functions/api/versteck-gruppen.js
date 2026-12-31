@@ -10,6 +10,8 @@ async function adresse(schluessel){
 }
 const phasen=["platz","verstecken","jagd","ende","paar","wartet"];
 function gueltig(d){
+  if(d.gruppenname!==undefined && (typeof d.gruppenname!=="string"||d.gruppenname.length>22||/[<>&\p{Cc}\p{Cf}]/u.test(d.gruppenname)))return false;
+  if(d.logo!==undefined && (!Number.isInteger(d.logo)||d.logo<0||d.logo>5))return false;
   return (d.spiel===undefined || typeof d.spiel==="string" && /^[a-z-]{2,32}$/.test(d.spiel)) && phasen.includes(d.phase) && Array.isArray(d.namen) && d.namen.length>0 &&
     d.namen.length<=12 && d.namen.every(n=>typeof n==="string" && n.trim() &&
       n.length<=16 && !/[<>&\p{Cc}\p{Cf}]/u.test(n));
@@ -56,7 +58,7 @@ export async function onRequest({request,env}){
       for(const g of [...fern,...Object.values(nah)]){
         if(g.bis>jetzt && !(alle.get(g.id)?.bis>g.bis))alle.set(g.id,g);
       }
-      const gruppen=[...alle.values()].filter(gueltig).map(({id,namen,phase,spiel})=>({id,namen,phase,spiel}));
+      const gruppen=[...alle.values()].filter(gueltig).map(({id,namen,phase,spiel,gruppenname,logo,live})=>({id,namen,phase,spiel,gruppenname,logo,live}));
       return antwort({gruppen});
     }
     const id=await adresse(d.key);
@@ -70,8 +72,8 @@ export async function onRequest({request,env}){
       for(const k in nah)if(nah[k].bis<=jetzt)delete nah[k];
       const alt=nah[id],ende=d.art==="ende";
       if(ende && alt && !alt.namen.length)return;
-      const g={id,spiel:d.spiel,bis:jetzt+frist,namen:ende?[]:d.namen,phase:ende?"":d.phase};
-      const vergleich=JSON.stringify([g.namen,g.phase,g.spiel]);
+      const g={id,live:d.live===true||undefined,gruppenname:d.gruppenname,logo:d.logo,spiel:d.spiel,bis:jetzt+frist,namen:ende?[]:d.namen,phase:ende?"":d.phase};
+      const vergleich=JSON.stringify([g.namen,g.phase,g.spiel,g.gruppenname,g.logo,g.live]);
       const neu=!alt || ende || jetzt-alt.fern>=100000 ||
         (jetzt-alt.fern>=4000 && vergleich!==alt.stand);
       let gespeichert=false;

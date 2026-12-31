@@ -27,6 +27,37 @@
   if (!spiel || !Element.prototype.animate) return;
   const [, ,motiv,farbe] = spiel;
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+  // In der Mitte liegt die Spielfläche, bei Vier gewinnt sogar die letzte Spalte.
+  const css=document.createElement("style");
+  css.textContent=`
+    #arcadeChat.spielchat{top:calc(6px + env(safe-area-inset-top,0px))!important;right:8px!important}
+    body>footer{background:#fffdf6ed;color:#183453;border-radius:16px;opacity:1!important;padding:8px!important}
+    body>footer a{color:#183453!important;display:inline-flex;min-height:30px;align-items:center}
+    button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #143e66}
+    @media(prefers-reduced-motion:no-preference){
+      :is(#ovStart,#startScreen,#startOv,#startOverlay,#startO,#start)>.card{animation:auftritt .38s cubic-bezier(.22,.82,.34,1.16)}
+      @keyframes auftritt{from{opacity:0;transform:translateY(12px) scale(.96)}}
+    }`;
+  document.head.append(css);
+  const serien={
+    'auto-rennen':'Turbo','ballon-pump':'Druckprofi','drei-gewinnt':'Taktik',elfmeter:'Torriecher',
+    'farb-klick':'Farbrausch','hoch-tief':'Glücksgriff','mathe-duell':'Rechenlauf',maulwurf:'Volltreffer',
+    memory:'Paarserie',pong:'Ballserie','punkte-jagd':'Zielserie','quiz-buzzer':'Wissenslauf',
+    'reaktions-duell':'Blitzstart','schere-stein-papier':'Lesekunst','schlange-duell':'Futterserie',
+    simon:'Klangfolge','stapel-turm':'Hochbau','tap-duell':'Im Takt',tauziehen:'Zugkraft','vier-gewinnt':'Vierer-Serie'
+  };
+  let letzter="",serie=0;
+  function bonus(el,id){
+    serie=letzter===id?serie+1:1;letzter=id;
+    if(serie!==3&&serie!==5&&serie%10!==0)return;
+    const r=el.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    const label=document.createElement('div');
+    label.textContent=serien[key]+" ×"+serie;
+    label.style.cssText="position:fixed;pointer-events:none;z-index:200000;white-space:nowrap;color:#fff;background:#102943;border-radius:30px;border:2px solid "+farbe+";padding:4px 10px;font:800 13px system-ui;left:"+Math.max(8,Math.min(innerWidth-162,r.x-65))+"px;top:"+Math.max(6,r.top>48?r.top-35:r.bottom+4)+"px";
+    document.body.append(label);
+    label.animate([{opacity:0,transform:"scale(.8)"},{opacity:1,offset:.12,transform:"none"},{opacity:1,offset:.78},{opacity:0}],{duration:1000}).finished.then(()=>label.remove(),()=>label.remove());
+  }
   const formen = {stern:'✦',blitz:'ϟ',plus:'+',kreuz:'×',blase:'○',ball:'●',block:'▪',karte:'▰',papier:'▱',erde:'•',spur:'╱'};
   function funkeln(el) {
     const r = el.getBoundingClientRect();
@@ -60,11 +91,12 @@
     let alt=zahl(),ab=0;
     new MutationObserver(()=>{
       const n=zahl(),mehr=n>alt;
+      if(n<alt){serie=0;letzter=""}
       alt=n;
       if(!mehr||document.hidden||performance.now()<ab)return;
       ab=performance.now()+420;
       el.animate([{textShadow:'0 0 8px '+farbe},{}],{duration:300});
-      if(!ruhig.matches)funkeln(el);
+      if(!ruhig.matches){funkeln(el);bonus(el,id)}
     }).observe(el,{subtree:true,childList:true,characterData:true});
   }
 })();

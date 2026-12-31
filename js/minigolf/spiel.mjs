@@ -1,7 +1,7 @@
-import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt} from './physik.mjs?v=5';
-import {szene,farben} from './bild.mjs?v=5';
+import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt,ballkontakt} from './physik.mjs?v=6b12e1a3126b';
+import {szene,farben} from './bild.mjs?v=8e7285596d22';
 import {geraeusch} from './klang.mjs?v=3';
-import {platz as golfplatz} from './platz.mjs?v=12';
+import {platz as golfplatz} from './platz.mjs?v=a78ce84440ab';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -120,18 +120,23 @@ function zurueck(){
  bauen();
 }
 function hilfe(){
- zeige('Der perfekte Schlag',text('Wische auf der Bahn nach links oder rechts. Hebe den Finger zum Festlegen der Richtung. Ziehe dann von der Bildschirmmitte nach unten. Loslassen schlägt, zurück zum Startpunkt bricht ab.'),
- text('Die Übersicht zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
+ zeige('Steuerung',text('↔ Wische seitwärts zum Zielen. Hebe den Finger, wenn die Linie stimmt.'),
+ text('↓ Ziehe den Ball oder die Bahn nach unten. Je weiter du ziehst, desto stärker der Schlag. Loslassen schlägt. Zurück zum Startpunkt bricht ab.'),
+ text(bahn().xxl?'Unter Kamera zeigt „Ganze Bahn“ den Weg zum Loch. „Ball“ folgt deinem Schlag.':'Die Übersicht zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
  text('Die Farbe am Ball zeigt die Kraft. Drall krümmt den Lauf. Mit der Tastatur zielst und dosierst du mit den Pfeiltasten und schlägst mit der Leertaste.'),
- text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach acht Schlägen endet die Bahn für dich.'),
- text(parallel()?'Ihr spielt gleichzeitig. Am Ende gewinnt die kleinste Summe.':'Spielt reihum. Eure Bälle können sich nicht blockieren. Am Ende gewinnt die kleinste Summe.'),
+ text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach '+(bahn().xxl?'18':'acht')+' Schlägen endet die Bahn für dich.'),
+ text(parallel()?'Ihr spielt gleichzeitig ohne Ballkontakt. Am Ende gewinnt die kleinste Summe.':'Spielt reihum. Ab dem ersten eigenen Schlag kann dein Ball angestoßen und sogar eingelocht werden. Am Ende gewinnt die kleinste Summe.'),
  knopf('Verstanden',()=>{},true));
 }
+$('los').onclick=()=>{if(!ball&&!finger){hilfe();$('los').blur()}};
 $('hilfe').onclick=()=>$('optionen').showModal();
 $('regeln').onclick=()=>{$('optionen').close();hilfe()};
-const reisen=[...welten,tropen];
+const meister=welten[5],riesen=welten.slice(6),reisen=[...welten.slice(0,5),tropen,meister,...riesen];
 const reiseziel=k=>k===tropen?'Tropen':k[0].titel;
+// Die Trainingsbahn hat eine eigene Wertung. Ein einzelnes Loch darf nie die Tourbestzeit ersetzen.
+let training=null;
 function rekordKey(k){
+ if(k===training)return best+'.training.'+training[0].welt+'.'+training[0].name;
  return k===tour?best:k===gipfel?best+'.cup':k===tropen?best+'.insel':best+'.welt.'+k[0].welt;
 }
 function ziel(k){
@@ -158,7 +163,7 @@ function weltwahl(){
   taste.dataset.welt=i;
   if(k===tropen)taste.id='insel';
   const info=document.createElement('small');
-  info.textContent='9 Bahnen · Par '+k.reduce((n,b)=>n+b.par,0);
+  info.textContent=(k===meister?'Experte · ':k[0].xxl?'XXL · ':'')+'9 Bahnen · Par '+k.reduce((n,b)=>n+b.par,0);
   taste.append(info);liste.append(taste);
  });
  zeige('Welten',liste,knopf('Zurück',()=>{if(aktiv&&ende())ergebnis()}));
@@ -192,6 +197,7 @@ $('karte').onclick=()=>zeige('Deine Runde',wertung(),knopf('Weiterspielen',()=>{
 function bahnpreis(){
  const b=bahn(),ich=raum?platz:0,p=stand.balls[ich];
  const anzahl=p.loch?1+Number(p.zahl<=b.par)+Number(p.zahl<b.par):0;
+ if(anzahl)globalThis.Sternpass?.punkt(anzahl);
  const panel=document.createElement('div');
  panel.className='bahnpreis';
  if(namen.length>1){
@@ -227,6 +233,20 @@ function ergebnis(){
   const rekord=rekordKey(bahnen);
   if(total[raum?platz:0]<Number(lies(rekord)||Infinity))merke(rekord,String(total[raum?platz:0]));
  }
+ if(fertig&&!raum&&!team&&namen.length===1&&bahnen.length>1){
+  const schwer=bahnen.reduce((j,b,i)=>punkte[i][0]-b.par>punkte[j][0]-bahnen[j].par?i:j,0);
+  const ueben=bahnen[schwer], wert=punkte[schwer][0];
+  if(wert>ueben.par)teil.push(knopf("Trainieren · "+ueben.name+" (+"+(wert-ueben.par)+")",()=>{
+    training=[ueben];start(namen,training);
+  }));
+ }
+ if(fertig&&(!raum||platz===0)&&bahnen!==training){
+  const weiter=riesen[(riesen.indexOf(bahnen)+1)%riesen.length];
+  teil.push(knopf('Weiter XXL · '+reiseziel(weiter),()=>{
+   if(raum)serie++;
+   start(namen,weiter);sync();
+  },true));
+ }
  if(fertig&&parallel()&&platz===0)teil.push(knopf('Andere Welt',weltwahl,true));
  if(!raum||platz===0)teil.push(knopf(fertig?'Noch eine Tour':'Weiter · '+bahnen[stand.nr+1].name,()=>{
   if(!ende())return;
@@ -253,7 +273,12 @@ function naechste(nr){
  stand=neu(nr,namen.length);if(parallel())stand.wer=platz;folge++;ball=null;wartet=false;spur=[];funken=[];fenster.close();$('info').hidden=true;aufzug=0;
  bauen();richten();hud();
 }
-function bauen(){umgebung(!!bahn().tropen||!!bahn().titel);bild.bauen(bahn());linie()}
+function bauen(){
+ const gross=bahn().xxl;
+ $('gesamt').hidden=!gross;
+ $('folge').textContent=gross?'Ball':'Übersicht';
+ if(!gross&&$('gesamt').getAttribute('aria-pressed')==='true')$('folge').click();
+ umgebung(!!bahn().tropen||!!bahn().titel);bild.bauen(bahn());linie()}
 function richten(){
  const [x,z]=dran().pos,[a,c]=bahn().ziel;
  aim=[Math.atan2(a-x,z-c),Math.max(9,Math.round(15*Math.sqrt(Math.hypot(a-x,c-z)))),0];linie();
@@ -261,7 +286,7 @@ function richten(){
 let vorschauNeu=true;
 function linie(){
  klangbild?.spannen(ton&&aufzug?aim[1]:0);
- $('los').textContent=ball?'Ball unterwegs …':aufzug||tasten?aim[1]+' % · '+(aufzug?'Loslassen':'Leertaste'):meins()?(finger?.modus==='ziel'?'Zielen · Finger heben':'↔ Zielen · ↓ Aufziehen'):'Warten …';
+ $('los').textContent=ball?'Ball unterwegs …':aufzug||tasten?aim[1]+' % · '+(aufzug?'Loslassen':'Leertaste'):meins()?(finger?.modus==='ziel'?'Zielen · Finger heben':'↔ Zielen · ↓ Ziehen  ⓘ'):'Warten …';
  $('zugbild').style.setProperty('--grad',aim[1]*2.7+'deg');
  $('zugbild').lastElementChild.textContent=aim[1]+' %';
  $('spin').textContent=['↶ Links','Drall','Rechts ↷'][aim[2]+1];
@@ -281,10 +306,10 @@ function hud(){
  const gesamt=zwischenstand(spieler);
  $('karte').textContent=parallel()?gesamt+' : '+zwischenstand(1-platz)+' · Punkte':'Σ '+gesamt+' · Wertung';
  $('karte').setAttribute('aria-label','Wertung öffnen, '+namen[spieler]+' gesamt '+gesamt);
- const wahl=raum&&platz===0&&!parallel()&&!stand.nr&&!ball&&!dran().zahl;
+ const wahl=raum&&platz===0&&bahnen===tour&&!stand.nr&&!ball&&!dran().zahl;
  $('kurse').hidden=!wahl;$('duotropen').disabled=$('duocup').disabled=!verbunden;$('tipp').hidden=!!wahl;
  $('zug').textContent=parallel()&&dran().aus&&verbunden&&!ende()?(dran().loch?'Im Ziel':'Limit erreicht'):!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
- $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':b.titel?b.titel+' · '+(b.welt===4?'Leichte Schwerkraft':b.teile.some(o=>o[0]==='tor')?'Portal nutzen':b.teile.some(o=>o[0]==='rampe')?'Über die Rampe':b.teile.some(o=>o[0]==='loop')?'Looping':b.tipp.split(',')[0]):b.tropen?['Rechts außen um die Sperre.','Links vorbei, dann über die Bande.','Mit Schwung über die Lagune.','In Etappen durch die Kurven.','Der linke Tunnel kürzt ab.','Schwung für den Gipfel sparen.','Gerade durch den Looping.','Links springen, rechts vorbei.','Rechts liegt das erste Portal.'][b.nr]:b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
+ $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':b.xxl?b.titel+' · '+Math.round(Math.hypot(b.ziel[0]-dran().pos[0],b.ziel[1]-dran().pos[1]))+' m zum Loch':b.titel?b.titel+' · '+(b.welt===4?'Leichte Schwerkraft':b.teile.some(o=>o[0]==='tor')?'Portal nutzen':b.teile.some(o=>o[0]==='rampe')?'Über die Rampe':b.teile.some(o=>o[0]==='loop')?'Looping':b.tipp.split(',')[0]):b.tropen?['Rechts außen um die Sperre.','Links vorbei, dann über die Bande.','Mit Schwung über die Lagune.','In Etappen durch die Kurven.','Der linke Tunnel kürzt ab.','Schwung für den Gipfel sparen.','Gerade durch den Looping.','Links springen, rechts vorbei.','Rechts liegt das erste Portal.'][b.nr]:b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
  $('steuerung').disabled=!meins();tasten=false;linie();
 }
 function effekt(x,z,art){
@@ -296,13 +321,23 @@ function effekt(x,z,art){
    c:art==='schlag'?'#c2ed6d':art==='wasser'?'#a1ffff':bunt?['#ffe170','#fff','#ef5427','#9ef4ce'][i%4]:'#ffefb0'});
  }
 }
+let gruppe,simZeit;
 function rollen(a){
  aim=a;ball=schlag(bahn(),dran().pos,...aim);dran().zahl++;wartet=false;pfad=[];spur=[];standzeit=performance.now()+145;aufzug=0;treffer=false;
+ simZeit=0;
+ gruppe=stand.balls.map((p,i)=>{
+  if(i===stand.wer)return ball;
+  if(parallel()||p.aus||!p.zahl)return null;
+  return {...schlag(bahn(),p.pos,0,0),fertig:true};
+ });
  $('info').hidden=true;klang('schwung');hud();
 }
 function endeSchlag(){
  const p=dran(),k=ball;
- abschliessen(p,k);
+ gruppe.forEach((k,i)=>{
+  if(!k)return;
+  const ziel=stand.balls[i];ziel.h=0;abschliessen(ziel,k);
+ });
  const notiz=k.loch?(p.zahl===1?'Hole-in-one!':k.flug?'Flugtreffer!':k.banden?'Über Bande!':'Eingelocht!'):p.aus?'Schlaglimit':k.wasser?(bahn().welt===3?'In die Lava!':bahn().welt===4?'Ins All!':'Ins Wasser!'):'';
  ball=null;spur=[];if(!parallel())folge++;wartet=platz===1&&!parallel();
  if(notiz){
@@ -334,21 +369,36 @@ function bildzeit(t){
  letztes=t;
  if(ball){
   if(t>=standzeit&&!treffer){treffer=true;if(!raum||stand.wer===platz)puls(5+Math.round(aim[1]*.09));klang('schlag');effekt(ball.x,ball.z,'schlag')}
-  while(!ball.fertig&&ball.t+schritt<=(t-standzeit)/1000){
-   const x=ball.x,z=ball.z;
-   tick(bahn(),ball);
-   if(ball.ton){klang(ball.ton);effekt(x,z,ball.ton)}
+  let rollt=true;
+  while(rollt&&simZeit+schritt<=(t-standzeit)/1000){
+   simZeit+=schritt;
+   for(const k of gruppe)if(k&&!k.fertig){
+    tick(bahn(),k);
+    if(k.ton){klang(k.ton);effekt(k.x,k.z,k.ton)}
+   }
+   for(let i=0;i<gruppe.length;i++){
+    const k=gruppe[i];if(!k)continue;
+    for(let j=i+1;j<gruppe.length;j++)if(gruppe[j]&&ballkontakt(k,gruppe[j])){
+     klang('bande');effekt(k.x,k.z,'bande');puls(9);
+    }
+    if(k!==ball){
+     const p=stand.balls[i];p.pos=[k.x,k.z];p.h=k.y;
+     if(k.loch)p.aus=p.loch=true;
+    }
+   }
+   rollt=simZeit<24&&gruppe.some(k=>k&&!k.fertig);
   }
   if(!spar&&t>standzeit){spur.push([ball.x,ball.z,ball.y+.15]);if(spur.length>7)spur.shift()}
-  if(ball.fertig)endeSchlag();
+  if(!rollt)endeSchlag();
  }
  funken=funken.filter(p=>t-p.t<800);
  klangbild?.roll(!document.hidden&&ton&&ball&&treffer&&ball.y<.03?Math.hypot(ball.vx,ball.vz):0,ball?.belag);
  if(vorschauNeu){
-  pfad=ball||dran().aus||ende()?[]:bild.vorschau(dran().pos,aim);
+  pfad=ball||dran().aus||ende()?[]:bild.vorschau(dran().pos,aim,parallel()?[]:stand.balls.filter(p=>p!==dran()&&p.zahl&&!p.aus).map(p=>p.pos));
   vorschauNeu=false;
  }
  const punkt=bild.male(spar?0:t,stand,ball,pfad,funken,spur,aim,aufzug,(t-standzeit)/1000);
+ ballpunkt=punkt;
  const ring=$('zugbild');
  ring.hidden=!aufzug||!!ball||!aktiv;
  if(!ring.hidden){
@@ -362,7 +412,7 @@ function bildzeit(t){
 function puls(ms){
  if(!spar&&navigator.userActivation?.hasBeenActive)try{navigator.vibrate?.(ms)}catch{}
 }
-let finger=null;
+let finger=null,ballpunkt;
 // Seitwärts wischen stellt die Richtung ein, Abwärtsziehen hält sie fest.
 // Ein abgebrochener Zug übernimmt weder den Schlag noch eine Richtungsänderung.
 function zielen(e){
@@ -395,6 +445,9 @@ function abbrechen(){
 const flaeche=$('feld');
 flaeche.onpointerdown=e=>{
  if(!meins()||finger||e.button!==0)return;
+ const rect=flaeche.getBoundingClientRect();
+ const direkt=ballpunkt&&Math.hypot(e.clientX-rect.left-rect.width*(1+ballpunkt.x)/2,e.clientY-rect.top-rect.height*(1-ballpunkt.y)/2)<30;
+ if(direkt){puls(7);klang('klick');$('los').textContent='↓ Ziehen · Loslassen'}
  tasten=false;flaeche.setPointerCapture(e.pointerId);
  finger={x:e.clientX,y:e.clientY,id:e.pointerId,alt:aim.slice(),breite:Math.min(470,flaeche.clientWidth),
   laenge:Math.max(48,Math.min(196,innerHeight*.25,innerHeight-e.clientY-30))};
@@ -455,7 +508,7 @@ addEventListener('keydown',e=>{
 // Jeder spielt seinen eigenen Ball. Die kurze Schlagliste erlaubt nach
 // Unterbrechungen eine deterministische Wiederholung ohne Positionsdaten.
 let serie=0,protokoll=[[],[]],gegner=null,abgespielt=0,letzterAbgleich=0;
-function parallel(){return !!raum&&bahnen!==tour}
+function parallel(){return !!raum&&bahnen!==tour&&bahnen!==meister&&!bahn().xxl}
 function cupStart(kurs){
  if(!raum||!verbunden||platz!==0||ball||stand.nr||dran().zahl||parallel())return;
  unterbrechen();start(namen,kurs);sync();
@@ -475,7 +528,7 @@ function gueltig(liste){return Array.isArray(liste)&&liste.length<=limit&&liste.
 function cupEmpfang(m){
  const kurs=m.welt==null?(m.insel?tropen:gipfel):Number.isInteger(m.welt)&&welten[m.welt];
  const r=m.serie??0;
- if(!kurs||!Number.isSafeInteger(r)||r<serie||(platz===0&&r!==serie))return;
+ if(kurs===meister||kurs?.[0]?.xxl||!kurs||!Number.isSafeInteger(r)||r<serie||(platz===0&&r!==serie))return;
  if(r===serie&&parallel()&&kurs!==bahnen)return;
  if(!kurs[m.nr]||!Number.isInteger(m.nr)||!gueltig(m.zuege))return;
  if(platz===1){
@@ -501,7 +554,7 @@ function cupEmpfang(m){
  if(m.zuege.length>protokoll[fremd].length)protokoll[fremd]=m.zuege;
 }
 function abschliessen(p,k){
- p.pos=[k.x,k.z];p.loch=!!k.loch;p.aus=p.loch||p.zahl>=limit;
+ p.pos=[k.x,k.z];p.loch=!!k.loch;p.aus=p.loch||p.zahl>=(bahn().xxl?18:limit);
 }
 function cupEnde(){
  if(!ende()||punkte[stand.nr])return;
@@ -526,13 +579,15 @@ function mitspielen(t){
 // Der Gastgeber entscheidet die Reihenfolge. Nach dem Schuss gleicht der Gast seinen Stand ab.
 function sync(){
  if(parallel()){cupSenden();return}
- if(raum&&platz===0&&!ball)raum.send({art:'stand',folge,stand,punkte,namen,aim});
+ if(raum&&platz===0&&!ball)raum.send({art:'stand',serie,xxl:riesen.indexOf(bahnen),meister:bahnen===meister,folge,stand,punkte,namen,aim});
 }
 function passt(a){return Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)&&Math.abs(a[0])<100&&Number.isInteger(a[1])&&a[1]>0&&a[1]<=100&&[-1,0,1].includes(a[2])}
 function uebernehmen(m){
- if(m.folge<folge||!m.stand||!bahnen[m.stand.nr]||!Array.isArray(m.stand.balls)||m.stand.balls.length!==2||!passt(m.aim)||!Array.isArray(m.punkte)||!Array.isArray(m.namen))return;
- const laden=!aktiv||stand.nr!==m.stand.nr,neu=m.folge!==folge||laden;
- namen=m.namen;folge=m.folge;stand=m.stand;punkte=m.punkte;wartet=false;ball=null;spur=[];
+ const kurs=Number.isInteger(m.xxl)&&riesen[m.xxl]|| (m.meister===true?meister:tour);
+ const r=m.serie??0;
+ if(!Number.isSafeInteger(r)||r<serie||(r===serie&&(parallel()||m.folge<folge))||!m.stand||!kurs[m.stand.nr]||!Array.isArray(m.stand.balls)||m.stand.balls.length!==2||!passt(m.aim)||!Array.isArray(m.punkte)||!Array.isArray(m.namen))return;
+ const laden=kurs!==bahnen||!aktiv||stand.nr!==m.stand.nr,neu=m.folge!==folge||laden;
+ serie=r;bahnen=kurs;namen=m.namen;folge=m.folge;stand=m.stand;punkte=m.punkte;wartet=false;ball=null;spur=[];
  if(laden){fenster.close();$('info').hidden=true;aufzug=0;bauen()}
  if(neu||stand.wer!==platz)aim=m.aim;
  linie();hud();
@@ -547,8 +602,8 @@ window.KoopStart=s=>{
   if(!m||!aktiv)return;
   if(m.art==='holen'&&platz===0){sync();return}
   if(m.art==='cup'){cupEmpfang(m);return}
-  if(parallel())return;
   if(m.art==='stand'&&platz===1){uebernehmen(m);return}
+  if(parallel())return;
   if(ende()||ball||m.folge!==folge||!passt(m.a))return;
   if(m.art==='ziel'&&stand.wer!==platz){aim=m.a;aufzug=m.zug===1?1:0;linie()}
   if(m.art==='wunsch'&&platz===0&&stand.wer===1)starten(m.a);

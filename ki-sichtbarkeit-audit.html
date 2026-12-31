@@ -232,14 +232,18 @@ async function pruefen(){
   bestellung.hidden=true;
   erneut.setAttribute("aria-disabled","true");
   meldung.textContent="Kauflink für das Workbook wird geprüft …";
-  var timer,l,stoerung=false;
+  var timer,l,abruf,stoerung=false;
+  // Ohne Abbruchsignal begrenzt die Frist weiterhin das Warten auf den Katalog.
+  try{if(typeof AbortController==="function")abruf=new AbortController();}catch(e){abruf=null;}
   try{
-    var abruf=new AbortController();
     // Das Zeitlimit umfasst den Antworttext. Verspätete Daten dürfen den Knopf nicht ändern.
     var frist=new Promise(function(_,ablehnen){
-      timer=setTimeout(function(){abruf.abort();ablehnen(new Error("Zeitlimit"));},8000);
+      timer=setTimeout(function(){
+        ablehnen(new Error("Zeitlimit"));
+        if(abruf)abruf.abort();
+      },8000);
     });
-    l=await Promise.race([katalog(abruf.signal),frist]);
+    l=await Promise.race([katalog(abruf?abruf.signal:undefined),frist]);
   }catch(e){stoerung=true;}
   finally{
     clearTimeout(timer);

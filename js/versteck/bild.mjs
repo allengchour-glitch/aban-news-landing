@@ -1,3 +1,4 @@
+import {einrichten,parkett} from "./wohnung.mjs?v=790fda56c764";
 import {sammelstueck} from "./sammlung.mjs?v=23";
 import {innenwand,horizont} from "./atmosphaere.mjs?v=23";
 import {stock as stockdaten} from "./stockwerke.mjs?v=23";
@@ -15,7 +16,7 @@ import { bezirke, schild, kueste } from "./werft.mjs?v=8";
 import { garderobe, vorschau } from "./masken.mjs?v=23";
 import { pflaster } from "./landschaft.mjs?v=23";
 import { effekte as baueEffekte } from "./effekte.mjs?v=14";
-import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=23";
+import { dinge, hafen, farben, welten, garten, karte, randfeld } from "./runde.mjs?v=66abb993b8ec";
 const mobil = matchMedia("(pointer: coarse)").matches;
 const T = THREE,
   pi = Math.PI,
@@ -102,14 +103,31 @@ function schatt(g, r = 1.35) {
   o.scale.set(r, r * 0.87, 1);
   g.add(o);
 }
-function ding(n, c, hut) {
+let spiegel;
+export function anprobe(farbe,hut,a){
+  if(!spiegel){
+    spiegel=new T.WebGLRenderer({antialias:true,alpha:true});
+    spiegel.setSize(480,256,false);
+    spiegel.domElement.className="spiegel";
+    spiegel.domElement.setAttribute("aria-label","Vorschau deiner Figur");
+  }
+  const raum=new T.Scene(),cam=new T.OrthographicCamera(-1.83,1.83,1,-1,.1,20);
+  cam.position.set(1.25,1.72,5);
+  cam.lookAt(.09,.8,0);
+  const licht=new T.DirectionalLight(0xffe8c4,.9);
+  licht.position.set(2,5,4);
+  raum.add(licht,new T.HemisphereLight(0xfff4f4,0x7a88ab,1.06),ding(0,farben[farbe],hut,a));
+  spiegel.render(raum,cam);
+  return spiegel.domElement;
+}
+function ding(n, c, hut,a={}) {
   const g = gruppe();
   schatt(g);
   const paar = [-1, 1];
   switch (n) {
     case 0: {
       for (const i of paar) {
-        ball(g, dunkel, i * 0.134, 0.106, 0.047, 0.235, 0.21, 0.316).name = "schuh";
+        ball(g, [dunkel,rot,gold,weiss][a.schuh||0], i * 0.134, 0.106, 0.047, 0.235, 0.21, 0.316).name = "schuh";
         ball(g, weiss, i * 0.134, 0.065, 0.071, 0.244, 0.087, 0.303).name = "sohle";
         ball(g, c, i * 0.26, 0.37, 0, 0.18, 0.34, 0.2, i * 0.35).name = "arm";
         ball(g, weiss, i * 0.312, 0.23, 0.045, 0.157, 0.165, 0.19).name = "hand";
@@ -118,14 +136,40 @@ function ding(n, c, hut) {
       ball(g, weiss, 0, 0.38, 0.185, 0.28, 0.31, 0.12);
       ring(g, 0xff873d, 0, 0.55, 0, 0.56, 0.66, 0.32, 0, pi / 2);
       ball(g, gold, 0, 0.41, 0.25, 0.12, 0.12, 0.06);
-      ball(g, 0xffce97, 0, 0.86, 0, 0.78, 0.69, 0.72);
-      ball(g, dunkel, 0, 0.864, 0.15, 0.74, 0.52, 0.49);
+      ball(g, [0xffce97,0xc47a53,0x784637,0xffe1cb][a.haut||0], 0, 0.86, 0, 0.78, 0.69, 0.72);
+      ball(g, a.haut?[0,0xc47a53,0x784637,0xffe1cb][a.haut]:dunkel, 0, 0.864, 0.15, 0.74, 0.52, 0.49);
       for (const i of paar) {
-        ball(g, weiss, i * 0.136, 0.894, 0.376, 0.089, 0.158, 0.061);
+        ball(g, a.haut?dunkel:weiss, i * 0.136, 0.894, 0.376, 0.089, 0.158, 0.061);
         ball(g, 0xff8180, i * 0.231, 0.81, 0.329, 0.096, 0.05, 0.028);
       }
       ball(g, c, 0, 1.094, -0.055, 0.84, 0.4, 0.8);
-      if (hut === 1) {
+      if(hut===3||hut===4){
+        for(const i of paar){
+          if(hut===3){
+            kegel(g,c,i*.27,1.31,-.07,.34,.47,.34,-i*.34);
+            kegel(g,0xffb0b4,i*.27,1.31,.027,.19,.26,.19,-i*.34);
+          }else{
+            for(let j=0;j<4;j++)ball(g,0x49293b,i*(.36-j*.09),1.07+.056*j,.2,.25,.26,.26);
+            ball(g,0x49293b,i*.34,1.27,-.11,.38,.38,.38);
+          }
+        }
+      }
+      if(a.brille===1)for(const i of paar)ring(g,gold,i*.145,.895,.408,.28,.28,.17);
+      if(a.brille===2)box(g,0x152641,0,.91,.411,.62,.165,.08);
+      if(a.tier){
+        const tier=gruppe(),fell=[0,0xf57733,0xfff6dc,0x8feee3][a.tier];
+        ball(tier,fell,0,.16,0,.39,.34,.39);
+        ball(tier,fell,0,.37,.07,.51,.44,.45);
+        for(const i of paar){
+          kegel(tier,fell,i*.16,.56,0,.18,a.tier===2?.44:.23,.16,-i*.21);
+          ball(tier,dunkel,i*.1,.395,.277,.046,.079,.034);
+          ball(tier,weiss,i*.049,.32,.268,.13,.1,.054);
+        }
+        ball(tier,dunkel,0,.35,.3,.055,.04,.035);
+        ball(tier,fell,.18,.2,-.21,.15,.34,.21,-.64);
+        tier.position.set(.62,0,.21);tier.name="tier";g.add(tier);
+      }
+      else if (hut === 1) {
         for (const i of paar) ball(g, c, i * 0.169, 1.369, -0.068, 0.187, 0.59, 0.185, -i * 0.22);
       } else if (hut === 2) {
         rund(g, gold, 0, 1.25, 0, 0.48, 0.2, 0.48);
@@ -644,8 +688,10 @@ function treppenBauen(g,n){
     });
   }
 }
+import {bauen} from "./stadt.mjs?v=f9b10c4c9d5f";
 function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   const a = menue ? 8 : radius;
+  const stadt=platz&&!menue&&!haus&&n===6;
   const frei= !platz && !menue && !haus;
   const hotel=frei && n===4;
   const belag = pflaster(n, a, frei,og);
@@ -675,6 +721,8 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
       if (n === 9 && !(z % 3)) farbe = 0xd99e5e;
       if (n === 10 && (x + z) % 2) farbe = 0xffafa9;
       if (n === 11 && !(x % 3)) farbe = 0x977791;
+      if(stadt)farbe=Math.abs(x)<=1?0xbda48c:Math.abs(x)===2?0xf3d397:Math.abs(z)%5===0?0xd3b9a2:0x61af71;
+      if(haus)farbe=[0xe8be91,0xedd2bf,0xaaccd3][stil]||grund;
       const c = new T.Color(farbe).multiplyScalar(0.93 + 0.07 * ((x * z + x + z) & 1));
       belag.feld(x, z, c.getHex());
     }
@@ -1014,7 +1062,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
     if (n === 0 || n === 6 || n === 4) kegel(g, holz, x, h + 0.41, z, 3.56, 1.33, 3.55);
     merken(g,ab,"Haus","Haus"+i);
   }
-  if (n === 0) {
+  if (n === 0 && !haus) {
     for (const x of [-6, -3])
       for (const z of [-6, -3]) {
         rund(g, 0xf2ae50, x, 0.008, z, 1.84, 0.012, 1.84);
@@ -1038,7 +1086,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   if (n === 6) {
     for (const x of [-1, 1])
       for (const z of [-1, 1]) {
-        if (platz) {
+        if (platz&&!stadt) {
           rund(g, 0xe6cab1, x * 3, 0.11, z * 3, 1.22, 0.22, 1.22);
           rund(g, 0x6bdbfc, x * 3, 0.23, z * 3, 0.99, 0.04, 0.99);
           ball(g, 0x8ff9ff, x * 3, 0.41, z * 3, 0.244, 0.64, 0.244);
@@ -1110,19 +1158,28 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
     g.children.at(-2).userData.ufer=5;
   }
   }
-  if (platz) {
+  if(stadt){
+    const ab=g.children.length;
+    bauen(g,werkzeug,schild);
+    for(const teil of g.children.slice(ab)){
+      const {x,z,y}=teil.position;
+      if(y>.27)teil.userData.ort={x,z};
+    }
+  }
+  else if (platz) {
     if (!haus)
       for (const x of [-1, 1]) {
         rund(g, akzent, x, 0.065, 0, 0.8, 0.13, 0.8);
         kegel(g, gold, x, 0.342, 0, 0.49, 0.49, 0.49);
       }
     if (haus) {
+      einrichten(g,werkzeug,haus);
       for (let i = -2; i <= 2; i++) box(g, teppich, i, 0.019, 0, 0.998, 0.03, 3);
       ring(g, gold, 0, 0.04, 0, 2.1, 2.1, 0.068, 0, pi / 2);
     }
   }
   // Kleine Details zwischen den großen Requisiten.
-  for (let i = 0; i < (hotel||og?0:125); i++) {
+  for (let i = 0; i < (hotel||og||stadt||haus?0:125); i++) {
     const x = (Math.sin(i * 85.17) * 0.48 + Math.cos(i * 3.21) * 0.5) * (a - 1),
       z = Math.sin(i * 11.63) * (a - 1);
     const ab=g.children.length;
@@ -1140,6 +1197,7 @@ function insel(n, platz, haus, menue, radius, plan, og=0,nummern) {
   // Die originalen Weltmatrizen stehen nach dem Bündeln fest.
   inselGruppe.userData.masken = abschliessen();
   inselGruppe.userData.belag=belag.bauen(plan);
+  if(haus)parkett(inselGruppe.userData.belag.material.map,haus,a);
   inselGruppe.add(inselGruppe.userData.belag);
   return inselGruppe;
 }
@@ -1227,14 +1285,16 @@ function schiebetueren(sz,feld,n,klang){
   }
   return {bewegen,entfernen(){sz.remove(mesh);mesh.dispose();material.dispose();}};
 }
-export function grafik(canvas,klang) {
+import {kulisse as stadtleben} from "./lichtfest.mjs?v=5c4202607626";
+export function grafik(canvas,klang, eingebettet=false) {
+  let innerWidth,innerHeight;
   let tueren;
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }),
     sz = new T.Scene(),
     cam = new T.PerspectiveCamera(40, 1, 0.22, 70);
   const sonne = new T.DirectionalLight(0xffedcf, 0.56);
   sonne.position.set(-16, 32, 13);
-  r.shadowMap.enabled = !mobil;
+  r.shadowMap.enabled = !mobil&&!eingebettet;
   r.shadowMap.type = T.PCFSoftShadowMap;
   sonne.castShadow = !mobil;
   sonne.shadow.mapSize.set(1024,1024);
@@ -1244,7 +1304,9 @@ export function grafik(canvas,klang) {
   sonne.shadow.bias = -.00035;
   const saum = new T.DirectionalLight(0xc2eaff, .26);
   saum.position.set(3, 2, -5);
-  sz.add(sonne, saum, new T.HemisphereLight(0xfff6ff, 0xbd9cdc, .62));
+  const licht=new T.HemisphereLight(0xfff6ff,0xbd9cdc,.62);
+  let leben;
+  sz.add(sonne,saum,licht);
   let welt,
     key,
     zoom = 2,
@@ -1253,12 +1315,14 @@ export function grafik(canvas,klang) {
     letzte = 0,
     langsam = 0;
   function format() {
+    innerWidth=Math.max(1,eingebettet?canvas.clientWidth:window.innerWidth);
+    innerHeight=Math.max(1,eingebettet?canvas.clientHeight:window.innerHeight);
     cam.aspect = innerWidth / innerHeight;
     cam.updateProjectionMatrix();
     r.setPixelRatio(Math.min(zoom, devicePixelRatio, Math.sqrt(2800000 / (innerWidth * innerHeight))));
     r.setSize(innerWidth, innerHeight, false);
   }
-  addEventListener("resize", format);
+  if(!eingebettet)addEventListener("resize",format);
   format();
   const ausschnitt = new T.Frustum(),
     matrix = new T.Matrix4();
@@ -1319,7 +1383,7 @@ export function grafik(canvas,klang) {
       for(let i=1;i<=anzahl && hilfe.count<36;i++){
         const a=x+dx*i/anzahl,b=z+dz*i/anzahl;
         if(Math.hypot(p.x-a,p.z-b)<.65)continue;
-        const h=lauf(a,b)?geschosshoehe*(treppenstand({x:a,z:b})-p.og)+.19:.07;
+        const h=!eingebettet&&lauf(a,b)?geschosshoehe*(treppenstand({x:a,z:b})-p.og)+.19:.07;
         hilfe.setMatrixAt(hilfe.count++,tmp.matrix.makeTranslation(a,h,b));
       }
       x=q.x;z=q.z;
@@ -1365,6 +1429,7 @@ export function grafik(canvas,klang) {
   let umgebung, sperren, hoehe = 0, meer, himmel, vorlauf=0;
   const strahl = new T.Raycaster();
   function zeichnen(s, id, t, menue, info, sicht = 0, blick = 0, neigung = .43,abstand3D=1,leitweg) {
+    if(eingebettet&&(innerWidth!==canvas.clientWidth||innerHeight!==canvas.clientHeight))format();
     const dt = Math.min(.1, Math.max(.001, t - letzte));
     langsam = dt > .032 ? langsam + 1 : Math.max(0, langsam - 1);
     schnell = dt < .021 ? schnell + 1 : 0;
@@ -1389,8 +1454,8 @@ export function grafik(canvas,klang) {
       wartet = ich === sucher && s.phase === "verstecken";
     const radius = s.phase === "platz" ? randfeld : s.radius || randfeld,
       n = s.haus ? 0 : s.welt,
-      planNr=s.phase==="platz" ? 0 : s.planNr || 0,
-      k = planNr + "/" + radius + "-" + n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei");
+      planNr=s.haus ? (s.haus.plan===1?-2:-1) : s.phase==="platz" ? 0 : s.planNr || 0,
+      k = planNr + "/" + radius + "-" + n + "-" + menue + "-" + s.phase.startsWith("platz") + "-" + (s.haus?.stil ?? "frei")+"-"+(s.haus?.deko||0);
     if (k !== key) {
       if(welt)sz.remove(welt);
       for(const alt of stockwerke){
@@ -1403,6 +1468,8 @@ export function grafik(canvas,klang) {
           if (o.material !== weich) o.material.dispose();
         }
       }
+      leben?.entfernen();
+      leben=!menue&&s.phase==="platz"&&!s.haus&&n===6?stadtleben(T,sz,sonne,saum,licht):null;
       key = k;
       const spiel=!menue && s.phase!=="platz" && !s.haus;
       sperren=karte(n,radius,!spiel,planNr);
@@ -1433,6 +1500,7 @@ export function grafik(canvas,klang) {
       sonne.intensity = n===hafen ? .69 : n === 4 ? 0.36 : 0.48;
       focus.set(ich.x, 0, ich.z);
     }
+    leben?.zeichnen(s,t,ruhig.matches);
     const folgt = ich.aus ? sucher || ich : ich;
     const og=folgt.og||0;
     const index=sperren.keller?og:0;
@@ -1448,7 +1516,7 @@ export function grafik(canvas,klang) {
         sonne.color.set(og===2?f.akzent:og===1?0xffeddb:nacht(n)?0xc3c4ff:0xffdfac);
         sonne.intensity=og===2?.6:og===1?.7:.55;
         sz.fog.color.set(og?f.wand:!himmel?welten[n][1]:reise[n].farben[2]);
-        sz.background.set(og===2?0x142235:welten[n][1]);
+        if(!leben)sz.background.set(og===2?0x142235:welten[n][1]);
         focus.set(folgt.x,0,folgt.z);
       }else if(sperren.keller){
         sonne.color.set([0xffd0a7,0xb8e6ff,0xa8d6dd][og]);
@@ -1464,6 +1532,12 @@ export function grafik(canvas,klang) {
     const boden=welt.userData.belag;
     if(boden.userData.zeit)boden.userData.zeit.value=ruhig.matches?0:t;
     ziel.set(folgt.x, 0, folgt.z);
+    if(leben){
+      // Zum Rand hin die Kamera sanft nach innen führen.
+      const ruecken=(v,ab)=>Math.sign(v)*Math.max(0,Math.abs(v)-ab);
+      ziel.x-=ruecken(ziel.x,6)*.22;
+      ziel.z-=ruecken(ziel.z,5)*.31;
+    }
     if (focus.distanceToSquared(ziel) > 9) focus.copy(ziel);
     else focus.lerp(ziel, 1 - Math.exp(-dt * 18));
     const nah = !menue && sicht===3;
@@ -1482,12 +1556,12 @@ export function grafik(canvas,klang) {
       const winkel=neigung+naehe*Math.max(0,.4+.56*Math.max(0,d*z)-neigung,.82-neigung);
       hoehe+=(winkel-hoehe)*(ruhig.matches || dt===0 ? 1 : 1-Math.exp(-dt*16));
       vorlauf+=((folgt.boost && !ruhig.matches ? .54 : 0)-vorlauf)*(1-Math.exp(-dt*5));
-      const abstand=(cam.aspect<1 ? 7.45 : 6.55)*abstand3D+vorlauf;
+      const abstand=(s.phase==="platz"&&!s.haus ? (Math.max(8,Math.min(19.5,8.75/cam.aspect))) : cam.aspect<1 ? 7.45 : 6.55)*abstand3D+vorlauf;
       const neig=Math.max(hoehe,winkel);
       const l=abstand*Math.cos(neig);
       cam.position.set(focus.x+x*l, .85+Math.sin(neig)*abstand, focus.z+z*l);
       cam.lookAt(focus.x-x*1.15,1.05,focus.z-z*1.15);
-      sz.fog.near=13;
+      sz.fog.near=s.phase==="platz"?20:13;
       sz.fog.far=36;
     } else if (menue) {
       sz.fog.near = 9;
@@ -1498,7 +1572,7 @@ export function grafik(canvas,klang) {
       // Mindestbreite im Hochformat, Mindesttiefe im Querformat.
       const faktor = [1, 1.33, .76][sicht];
       stufe += (faktor - stufe) * (ruhig.matches ? 1 : 1 - Math.exp(-dt * 10));
-      const d = Math.max(9.4, 7.6 / Math.max(.4, cam.aspect)) * stufe / (2 * Math.tan(pi/9));
+      const d = Math.max(eingebettet?11.5:9.4, (leben ? (eingebettet?9.6:10.7) : 7.6) / Math.max(.4, cam.aspect)) * stufe / (2 * Math.tan(pi/9));
       const winkel = (30 - (stufe - 1) * 22) * pi / 180;
       const z = focus.z + (cam.aspect < 1 ? .038 : .018) * d;
       cam.position.set(focus.x, d * Math.cos(winkel), z + d * Math.sin(winkel));
@@ -1534,11 +1608,12 @@ export function grafik(canvas,klang) {
       aktiv.add(p.id);
       let o = figuren.get(p.id);
       const form=p.ente ? 20 : p.form;
-      const code = [k, form, p.farbe, p.hut].join();
+      const stil={...p.stil,tier:s.phase==="platz"?p.stil?.tier:0};
+      const code = [k, form, p.farbe, p.hut,stil.haut,stil.brille,stil.tier,stil.schuh].join();
       if (o?.name !== code) {
         if (o) sz.remove(o);
         const vorlage = form>=23 && (form<100||form>108) && zeichnen.masken.get(form);
-        o = vorlage ? gruppe() : ding(form, farben[p.farbe], p.hut);
+        o = vorlage ? gruppe() : ding(form, farben[p.farbe], p.hut,stil);
         if (vorlage) o.add(vorlage.modell.clone());
         o.name = code;
         figuren.set(p.id, o);
@@ -1562,6 +1637,7 @@ export function grafik(canvas,klang) {
         const beat = Math.sin(t * (p.tanz ? 16 : 11)),
           lauf = laeuft || p.tanz ? beat : 0;
         for (const glied of o.children) {
+          if(glied.name==="tier")glied.position.y=.06*Math.abs(Math.sin(t*(laeuft?11:3)));
           const seite = Math.sign(glied.position.x);
           if (glied.name === "schuh" || glied.name === "sohle")
             glied.position.z = (glied.name === "schuh" ? 0.047 : 0.071) + seite * lauf * 0.146;
@@ -1578,6 +1654,17 @@ export function grafik(canvas,klang) {
       if (nah && p===ich && !form && !p.schreck && !p.tanz) o.rotation.y=blick+pi;
       o.rotation.z = laeuft ? 0.085 * Math.sin(t * 12) : menue ? 0.067 * Math.sin(t * 3) : 0;
       o.scale.setScalar(menue ? 1.13 : p.schutz ? 0.68 : form && form<109 ? 1 : .94);
+      if(leben&&p.pose){
+        const {i,rest}=p.pose;
+        if(i===4)o.position.set(-3.47,3.1,5.4);
+        if(i===0)o.position.set(-5.24,.34,8.3);
+        if(i===3){o.rotation.x=-1.32;o.position.set(-9.1,.36,5.06)}
+        if(i===2)o.position.y=.18+1.9*4*((rest/.8)%1)*(1-(rest/.8)%1);
+        if(i===1)o.position.y=.42*Math.sin(Math.min(1,(1.6-rest)/.52)*pi);
+        if(i===0||i===4)for(const glied of o.children){
+          if(glied.name==="schuh"||glied.name==="sohle")glied.position.z+=.25;
+        }
+      }
       if (form === 20) {
         const trab=Math.sin(t*17), flattern=Math.cos(t*23);
         o.rotation.y=p.schreck ? t*10 : p.w;
@@ -1670,6 +1757,27 @@ export function grafik(canvas,klang) {
     zeichneSpur(ich,leitweg);
     r.render(sz, cam);
   }
+  // Die echte Pose berücksichtigen, auch beim Springen und auf dem Aussichtspunkt.
+  zeichnen.figurBei=(x,y)=>{
+    const rect=canvas.getBoundingClientRect();
+    let beste=Infinity,id=null;
+    for(const [k,o] of figuren){
+      if(!o.visible)continue;
+      const v=o.localToWorld(new T.Vector3(0,.72,0)).project(cam);
+      if(Math.abs(v.z)>1)continue;
+      const dx=x-rect.left-(v.x+1)*rect.width/2;
+      const dy=y-rect.top-(1-v.y)*rect.height/2;
+      const radius=Math.max(20,rect.height*cam.projectionMatrix.elements[5]*.27/cam.position.distanceTo(o.position));
+      const abstand=Math.hypot(dx,dy*.82);
+      if(abstand<radius&&abstand<beste){beste=abstand;id=k}
+    }
+    return id;
+  };
+  zeichnen.bodenpunkt=(x,y)=>{
+    const rect=canvas.getBoundingClientRect();
+    strahl.setFromCamera({x:2*(x-rect.left)/rect.width-1,y:1-2*(y-rect.top)/rect.height},cam);
+    return strahl.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3());
+  };
   zeichnen.vorschau = () => vorschau(r,zeichnen.masken);
   zeichnen.treffer = (x,z) => {
     const rect=canvas.getBoundingClientRect();

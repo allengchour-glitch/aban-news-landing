@@ -289,7 +289,18 @@
         );
       }
     }
-    const n = matchMedia("(pointer:coarse)").matches ? 128 : 256;
+    // Bewegungsmuster im vorhandenen Shader, ohne zusätzliche Zeichenaufrufe.
+    const bewegung = {
+      "neon-park":[3.2,.55,.8], "neon-wildnis":[2.1,.42,1.1],
+      "neon-dungeon":[.8,1.6,1.5], "neon-survivor":[1.2,2.5,2.4],
+      "neon-zusammen":[2.6,.9,-1.3], "neon-realm":[3,.3,1.4],
+      "neon-racer":[.3,.2,0], "prisma-rallye":[.7,.6,.3],
+      "neon-jump":[1.4,1.8,1], "neon-jump-kampagne":[.7,2.1,-.6],
+      "tempel-kampagne":[2.2,.6,.5], "nexus-wacht":[1.8,1.4,1.8],
+      menschheit:[1.3,.5,.25], lebenspfad:[2.9,.4,-.7], traumhaus:[.8,.3,.5],
+    };
+    const mobil = matchMedia("(pointer:coarse)").matches;
+    const n = mobil ? 128 : 256;
     const pos = new Float32Array(n * 3);
     for (let i = 0; i < pos.length; i++)
       pos[i] = (i * 0.754877666 + Math.sin(i * 37) * 0.43 + 1) % 1;
@@ -299,10 +310,12 @@
     const mat = new T.ShaderMaterial({
       uniforms: {
         zeit: { value: 0 },
+        bahn: { value: new T.Vector3(...(bewegung[name] || [1.9,.48,1])) },
         radius: { value: r },
         tempo: { value: new T.Vector2(wind, v) },
         groesse: { value: size },
         hell: { value: alpha },
+        puls: { value: 0 },
         tinte: { value: new T.Color(a) },
         gold: { value: new T.Color(b) },
         bild: { value: map },
@@ -315,9 +328,9 @@
       depthWrite: false,
       blending: solid ? T.NormalBlending : T.AdditiveBlending,
       vertexShader: `
-   uniform float zeit,radius,groesse,hell,pixel,papier,stroemung,aufwind;
+   uniform float zeit,radius,groesse,hell,pixel,papier,stroemung,aufwind,puls;
    uniform vec2 tempo;
-   uniform vec3 tinte,gold;
+   uniform vec3 tinte,gold,bahn;
    varying vec4 farbe;
    varying vec2 dreh;
    varying vec2 form;
@@ -327,9 +340,9 @@
     p.xy+=tempo*zeit*(.6+.7*position.z);
     // Unterschiedliche Windgeschwindigkeit und Wirbel je nach Höhe.
     float welle=sin(position.y*11.+zeit*.73+position.z*8.);
-    p.x+=(sin(phase)*1.9+welle*.8)*groesse;
-    p.z+=cos(phase*.7)*groesse*1.55;
-    p.y+=sin(phase*1.7)*groesse*.48;
+    p.x+=(sin(phase)*bahn.x+welle*.8)*groesse;
+    p.z+=cos(phase*.7)*groesse*1.55*bahn.z;
+    p.y+=sin(phase*1.7)*groesse*bahn.y;
     // Fahrtwind, ungleichmäßiger Auftrieb über Feuer und Böen in den Blättern.
     p.z+=stroemung*zeit*radius*(.29+.18*position.y);
     p.x+=groesse*(papier*1.7+aufwind*.95)*sin(.85*zeit+p.y*.31);
@@ -350,6 +363,11 @@
     farbe.a*=1.-.36*smoothstep(.22,.5,dist);
     farbe.a*=mix(mix(.64,1.,kippen),.73,staub);
     dreh=vec2(cos(angle),sin(angle));
+    // Ein kurzer Lichtimpuls wandert vom Zentrum über die vorhandenen Partikel.
+    float woge=puls*max(0.,1.-abs(dist*3.-1.5*(1.-puls))*3.);
+    farbe.rgb=mix(farbe.rgb,gold+vec3(.48),woge);
+    farbe.a=min(1.,farbe.a*(1.+1.8*woge));
+    eye.xy*=1.+.12*woge;
     gl_Position=projectionMatrix*eye;
     gl_PointSize=clamp(mix(1.22,.63,staub)*pixel*groesse*projectionMatrix[1][1]/max(.1,-eye.z),1.,36.);
    }`,
@@ -377,9 +395,19 @@
     const partikel = new T.Points(geo, mat);
     partikel.name = "Licht · " + motiv;
     partikel.frustumCulled = false;
-    let vorher = 0;
+    let vorher = 0, last = 0, budget = n;
     partikel.onBeforeRender = (renderer) => {
       const jetzt = performance.now();
+      const dt=jetzt-vorher;
+      if(mobil && dt>5 && dt<500 && !document.hidden){
+        last=last*.96+(dt > 36 ? .04 : 0);
+        const ziel=last>.6?48:last<.22?n:budget;
+        if(budget!==ziel){
+          budget+=Math.sign(ziel-budget);
+          geo.setDrawRange(0,budget);
+        }
+      }
+      mat.uniforms.puls.value = window.Sternpass?.impuls() || 0;
       mat.uniforms.zeit.value += Math.min(0.05, (jetzt - vorher) * 0.001);
       vorher = jetzt;
       mat.uniforms.pixel.value =

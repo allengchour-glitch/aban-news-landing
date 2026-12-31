@@ -1,5 +1,100 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Workbook bei stockender Verbindung
+
+GEMESSEN am 31.12.2026 in Chromium mit einer lokalen Kopie von
+`/ki-sichtbarkeit-audit`. Wenn die Konfiguration beim Laden hing,
+startete die Katalogprüfung auch nach acht Sekunden nicht. Ohne
+AbortController scheiterte jeder Versuch trotz erreichbarem Katalog.
+
+Der Seitenbau bettet die geprüfte öffentliche Konfiguration vor
+dem ersten Zugriff ein. Die Frist gilt auch ohne Abbruchsignal.
+Zwölf lokale Proben bei 320 und 1440 Pixeln bestanden. Bei Zeitüberschreitung
+kann man die Prüfung erneut starten. Eine widersprüchliche Zuordnung
+sperrt den Kauf. Bei Änderungen am Seitenbau mit
+`node functions/_audit_checkout.test.mjs _site/ki-sichtbarkeit-audit.html`
+und `python3 -B -m unittest discover -s tools -p test_shop_selfcheck.py`
+gegenprüfen.
+
+QUELLE für Kaufziel, Paket, Einmalpreis und Rückkehrseite ist der
+[lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52867370998).
+Kein echter Kauf. Die finanzielle Wirkung ist offen.
+
+Offen im Hochzeitsbudget. Bei drei sofort fälligen Anzahlungen von
+230.02, 100.18 und 169.80 und einem Guthaben von 500 meldet
+`tools/hochzeit/engine.js` im lokalen Rechenbeispiel eine unendliche
+Sparrate. Als Nächstes die Fälligkeiten in ganzen Rappen prüfen.
+
+## Kaufwahl bei einem Katalogwechsel
+
+GEMESSEN am 30.12.2026 in Chromium mit Kopien beider öffentlichen
+Shopseiten. Die Katalogantwort kam zwischen Antippen und Loslassen.
+Bei simulierten Änderungen trafen acht Klicks die Steuerberatung
+statt des Handwerks. Zwölf weitere übernahmen einen neuen Link oder
+Preis. In sechs Fällen übernahm die Eingabetaste den geänderten Preis.
+
+Die Shopseiten vergleichen beim Loslassen die Karte, den Link und die
+Beschriftung mit Preis. Nach einer Änderung führt der Hinweis zur
+erneuten Auswahl. Bei Tastaturbedienung bleibt der Fokus auf der Karte,
+wenn sich der Preis ändert. Unveränderte Angebote bleiben direkt wählbar.
+
+GEMESSEN im korrigierten Test bei 320, 390 und 768 Pixeln Breite.
+Alle 108 Proben bestanden, darunter 42 erneute Auswahlen. Alle
+Weiterleitungen wurden im Browser abgefangen. Keine echten Käufe.
+Zur Gegenprobe mit `node functions/_kit_preis.test.mjs` beide Sprachen
+prüfen. Bei Abweichungen die Karte vor und nach der Antwort vergleichen
+und einen zurückgezogenen Link gesperrt lassen.
+
+## Kit-Download und Hochzeitsbudget
+
+GEMESSEN am 30.12.2026 mit öffentlichen Rückkehrseiten in einem
+isolierten Chromium-Test. Ein simulierter Fehler beim Anlegen des
+Abbruchsignals sperrte die erneute Prüfung vor dem ersten Dateiabruf.
+Im korrigierten Testbau blieb die Taste bedienbar. Nach erneuter
+Zahlungsprüfung gelang der Download in beiden Sprachen. Alle 52 lokalen
+ZIPs kamen bytegleich an. Keine echte Zahlung, kein Abruf privater Links.
+
+GEMESSEN mit Testwerten in der öffentlichen Vorschau, im Einzelpaket
+und im Finanz-Kompass. Bei 20 Gästen, 10’000 Budget, 15’000 Pauschalen
+und 100 pro Gast wurden 70 Gäste weniger empfohlen. Jetzt zeigt der Plan
+die verbleibende Lücke von 5’000 ohne Gäste. Bei 1’000 Pauschalen,
+1’949.05 Budget und 49.95 pro Gast passen genau 19 Personen.
+Gegenprobe bei 320, 390 und 1440 Pixeln, einschliesslich Neuladen
+und CSV in der Offline-App. Die beiden ZIPs enthalten dieselbe frisch
+gebaute App. Excel und bereits heruntergeladene Dateien bleiben unverändert.
+
+Bei einer Störung zuerst die ZIP-Prüfung mit
+`node functions/_kit_download.test.mjs` nachstellen. Für die App die
+Vorlage und die Rechenfunktion unter `tools/hochzeit/` prüfen.
+`python3 -B -m unittest discover -s tools -p test_kit_build.py` vergleicht
+auch den Rechenblock der Vorschau. Erst nach grüner Gegenprobe neu bauen.
+Die Lieferkopien bleiben ausserhalb des Repositorys.
+
+## PDF-Zuordnung vor der Lieferung
+
+GEMESSEN am 30.12.2026 im isolierten Paketbau. Vertauschte Budget- und
+Schuldenanleitungen gelangten unter den richtigen Dateinamen in den
+Finanz-Kompass. Der Bau vergleicht jetzt beide PDFs im ZIP mit den
+zugehörigen Originalen. Bei einer Abweichung bleibt das letzte geprüfte
+Paket erhalten. Die bekannten Klartextnamen der beiden Anleitungen,
+der Vollversion des Notfall-Ordners und der beiden ZIPs bleiben aus
+dem öffentlichen Downloadverzeichnis ausgeschlossen.
+
+Im privaten Test wurde eine umbenannte Leseprobe als Vollversion
+angenommen. Jetzt werden beim Notfall-Ordner auch die A4-Seiten,
+die leeren Formularfelder und der sichtbare Zustand der Kästchen geprüft.
+Die E-Mail-Anfrage bleibt bestehen. Für den Verkauf fehlen die eigene
+Katalogfreigabe, die geschützte Produktquelle und ein passender Checkout.
+Bei einer späteren Freigabe muss der Bau für dieses Formular `pypdf`
+bereitstellen. Der aktuelle Katalog baut ohne diese Bibliothek.
+
+Bei einem Fehler die Zuordnung in `INHALT.json` oder die leere
+Formularvorlage prüfen. Dann `python3 -B -m unittest discover -s tools -p test_kit_build.py`
+und `python3 -I -B tools/pruefe_notfall_lieferung.py` wiederholen.
+GEMESSEN im [lesenden Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52700645523)
+waren 32 deutsche und 20 englische Kaufziele bestätigt. Die Lieferprobe
+verwendete simulierte Zahlungen.
+
 ## Prüfsummen beim Kit-Download
 
 GEMESSEN am 30.12.2026 in Chromium mit Kopien der beiden öffentlichen

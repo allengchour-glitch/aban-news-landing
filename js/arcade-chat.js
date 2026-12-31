@@ -2,7 +2,8 @@
 (() => {
   "use strict";
   if (parent !== window || window.ArcadeChat) return;
-  const hub = !!document.getElementById("treff");
+  const lobby = document.getElementById("roomChat");
+  const hub = !!lobby || !!document.getElementById("treff");
   const root = document.createElement("div");
   root.id = "arcadeChat";
   const dom = root.attachShadow({mode:"open"});
@@ -14,8 +15,8 @@
     #auf{position:relative;display:flex;gap:7px;align-items:center;padding:0 12px;background:#34205f;border:2px solid #69549e;box-shadow:0 3px 0 #100725}
     #auf svg{width:23px;height:23px;color:#89f5ef}#anz{position:absolute;right:-6px;top:-6px;background:#ffdb65;color:#30172d;border-radius:20px;font-size:13px;min-width:22px;padding:2px 6px}
     :host([hidden]),#anz:empty,[hidden]{display:none!important}
-    :host(.spielchat){position:fixed;right:max(8px,env(safe-area-inset-right));top:38%;z-index:2147482900}
-    :host(.spielchat) #auf{padding:8px;opacity:.83} :host(.spielchat) #auf span{display:none}
+    :host(.spielchat){position:fixed;right:max(8px,env(safe-area-inset-right));top:38%;z-index:2147483645}
+    :host(.spielchat) #auf{padding:8px;width:44px;height:44px;justify-content:center;opacity:.94;touch-action:none;box-shadow:0 2px 10px #0006;user-select:none} :host(.spielchat) #auf span{display:none}
     dialog{padding:0;border-radius:24px;background:#20153b;color:#fffaff;border:1px solid #6b56a2;margin:auto;box-shadow:0 24px 100px #070312b0;width:min(425px,96vw);height:min(610px,92dvh);overflow:hidden}
     dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#070418a8}
     header,footer,.reihe,form{display:flex;align-items:center;gap:9px}
@@ -59,6 +60,12 @@
     .datum{font-size:12px;font-weight:700;text-align:center;margin:15px auto;color:#c7d6ea}
     .stummschalten{padding:0;background:transparent;min-width:32px;min-height:30px;font-size:18px}
     @media(max-width:560px){#auf span{display:none}#auf{padding:0 9px}}
+    :host(.eingebettet){top:17%;right:6px}
+    :host(.spielchat) #anz{right:-3px;top:-5px}
+    :host(.spielchat) #auf{border-color:#68e8dc88}
+    dialog[open]{max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px);overscroll-behavior:contain}
+    footer form{min-width:0}main{min-height:0}input{font-size:16px}
+    .reihe span{min-width:0}header button{flex-shrink:0}
     @media(max-height:450px){header,footer{padding:5px 9px}dialog{height:98dvh}main{padding:5px 12px}}
   `);
   dom.adoptedStyleSheets = [css];
@@ -78,8 +85,59 @@
     b.onclick = fn;
     return b;
   };
-  if (hub) document.getElementById("ich").before(root);
+  if (lobby) {
+    document.getElementById("profile").before(root);
+    $("#auf span").textContent="Chat";
+  } else if (hub) document.getElementById("ich").before(root);
   else { root.className = "spielchat"; document.body.append(root); }
+  // Beim Spielwechsel ist der Seiteninhalt hinter dem Spielrahmen inaktiv.
+  const platzhalter=document.createComment("Chat");
+  root.before(platzhalter);
+  function position(){
+    const spiel=document.body.inert && document.body.style.display==="none";
+    const voll=document.fullscreenElement;
+    const ziel=voll && !voll.matches("canvas,video,iframe") ? voll : spiel ? document.documentElement : platzhalter.parentNode;
+    if(!ziel||ziel===root.parentNode)return;
+    const offen=fenster.open;
+    if(offen)fenster.close();
+    if(spiel||ziel===voll)ziel.append(root);
+    else platzhalter.after(root);
+    root.classList.toggle("spielchat",!!spiel||!!voll||!hub);
+    root.classList.toggle("eingebettet",spiel);
+    if(offen)fenster.showModal();
+  }
+  new MutationObserver(position).observe(document.body,{attributes:true,attributeFilter:["inert","style"]});
+  document.addEventListener("fullscreenchange",position);
+  position();
+  const knopf=$("#auf");
+  let griff=null,gezogen=false;
+  knopf.addEventListener("pointerdown",e=>{
+    if(!root.classList.contains("spielchat")||!e.isPrimary)return;
+    gezogen=false;griff={id:e.pointerId,y:e.clientY,top:knopf.getBoundingClientRect().top};
+    knopf.setPointerCapture(e.pointerId);
+  });
+  knopf.addEventListener("pointermove",e=>{
+    if(griff?.id!==e.pointerId)return;
+    const dy=e.clientY-griff.y;
+    if(!gezogen&&Math.abs(dy)<7)return;
+    gezogen=true;
+    root.style.setProperty("top",Math.max(6,Math.min(innerHeight-52,griff.top+dy))/innerHeight*100+"vh","important");
+  });
+  knopf.addEventListener("lostpointercapture",()=>{griff=null});
+  knopf.addEventListener("click",e=>{
+    if(gezogen&&e.detail){e.stopImmediatePropagation();e.preventDefault()}
+    gezogen=false;
+  });
+  function tastatur(){
+    if(!fenster.open||!window.visualViewport)return;
+    const v=visualViewport;
+    fenster.style.height=Math.min(610,Math.max(130,v.height-16))+"px";
+    fenster.style.top=(v.offsetTop+(v.height-fenster.offsetHeight)/2)+"px";
+    fenster.style.marginBlock="0";
+    fenster.style.bottom="auto";
+  }
+  window.visualViewport?.addEventListener("resize",tastatur);
+  window.visualViewport?.addEventListener("scroll",tastatur);
   // Eingaben im Dialog dürfen nicht als Bewegungen im Spiel ankommen.
   for (const event of ["keydown","keyup","keypress","pointerdown","pointerup","touchstart","touchend","mousedown","mouseup","click","wheel"])
     dom.addEventListener(event,e=>e.stopPropagation());
@@ -89,7 +147,7 @@
     let id = "";
     try { id = JSON.parse(localStorage.arcadeVisibleV1 || "null")?.token?.slice(0,16) || ""; } catch {}
     if (id !== wer || !daten) {
-      const imPlatz = fenster.open && aktiv === raum && hub;
+      const imPlatz = fenster.open && aktiv === raum;
       wer = id;
       if (!imPlatz) fenster.close();
       personen=[];
@@ -104,7 +162,7 @@
       } catch {}
       if (imPlatz) platz();
     }
-    root.hidden = !hub && !wer;
+    root.hidden = false;
     if (online()) for (const p of online().stumme()) delete daten.liste[p.id];
     for (const [id,d] of Object.entries(daten.liste)) {
       if (d.bis && d.bis <= Date.now()) { delete daten.liste[id]; continue; }
@@ -116,6 +174,8 @@
     const n = Object.values(daten.liste).filter(d=>d.neu).length;
     const offen = online()?.post?.().filter(b => b.art === "einladung").length || 0;
     $("#anz").textContent = (n + offen) || "";
+    const badge = document.getElementById("chatAnzahl");
+    if (badge) badge.textContent = $("#anz").textContent;
     if (wer) try {sessionStorage.setItem(key,JSON.stringify(daten,(k,v)=>k==="busy"?undefined:v));} catch {}
   }
   function kontakt(p) {
@@ -299,8 +359,9 @@
         } finally {input.readOnly=send.disabled=false;if(form.isConnected)input.focus()}
       };
     } else {
+      if(!hub){spielAnmeldung();platzLaden();return}
       const anmelden=taste("Zum Schreiben online gehen",async()=>{
-        if(!online().platzAnmelden){fenster.close();document.getElementById("ich")?.click();return}
+        if(!online().platzAnmelden){fenster.close();profil();return}
         anmelden.disabled=true;
         const ok=await online().platzAnmelden();
         if(ok)laden();
@@ -319,16 +380,60 @@
     name.append(el("small","Öffentlicher Verlauf · 7 Tage"));
     b.append(el("b","#","raute"),name,el("strong","›"));feld.append(b);
   }
+  function spielAnmeldung(){
+    const name=el("input","");
+    name.type="text";name.maxLength=20;name.placeholder="Spielname";name.setAttribute("aria-label","Spielname");
+    let bild=0;
+    try{
+      const p=JSON.parse(localStorage.abanProfile||"null");
+      const ich=p?.liste.find(q=>q.id===p.aktiv);
+      name.value=ich?.name||JSON.parse(localStorage.abanArcade||"null")?.name||"";
+      bild=ich?.bild||0;
+    }catch{}
+    const form=el("form",""),an=el("button","Online gehen","gelb");
+    form.append(name,an);
+    fuss.append(el("small","Dein Spielname und deine Figur werden öffentlich sichtbar."),form);
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      if(!name.value.trim()||an.disabled){name.focus();return}
+      an.disabled=true;
+      try{
+        if(!await online().anmelden(name.value.trim(),bild))throw Error();
+        laden();
+        if(fenster.open&&aktiv!==raum)zeige();
+      }catch{
+        $("#info").textContent="Anmeldung fehlgeschlagen. Prüfe deinen Namen und die Verbindung.";
+      }finally{an.disabled=false}
+    };
+  }
+  function profil() {
+    document.getElementById(lobby ? "friends" : "ich")?.click();
+  }
   function liste() {
     aktiv = "";
     kopf("Postfach","Chat, Spielanfragen und Nachrichten");
+    const duo=document.getElementById("duoText");
+    if(lobby && duo?.onclick && document.body.inert){
+      feld.append(taste("Privater Raumchat",()=>{fenster.close();duo.click()},"kontakt"));
+    }
     platzKnopf();
     if (!wer) {
       feld.append(el("p","Geh online, um anderen eine Chat-Anfrage zu schicken. Dein Spitzname und deine Figur werden dann sichtbar.","mitte"));
-      fuss.append(taste("Zum Profil",()=>{fenster.close();document.getElementById("ich").click();},"gelb"));
+      if(!hub){spielAnmeldung();return}
+      if (lobby) {
+        const an=taste("Online gehen",async()=>{
+          an.disabled=true;
+          if (await online().platzAnmelden()) zeige();
+          else {an.disabled=false;$("#info").textContent="Anmeldung fehlgeschlagen."}
+        },"gelb");
+        fuss.append(an);
+      } else fuss.append(taste("Zum Profil",()=>{fenster.close();profil();},"gelb"));
       return;
     }
     anfragen();
+    if(!hub)fuss.append(taste("Offline gehen",async()=>{
+      await online().abmelden();laden();zeige();
+    },"dezent"));
     feld.append(el("h3","Private Chats"));
     const alle = new Map();
     for (const q of Object.values(daten.liste).filter(d=>d.status)) alle.set(q.id,q);
@@ -345,6 +450,7 @@
   async function aktualisieren() {
     if (!wer || !online()) return;
     if (hub) return online().auffrischen();
+    if(online().hier==="menschheit")online().auffrischen();
     try {
       personen = await online().kontakte();
       if (fenster.open && !aktiv) liste();
@@ -418,15 +524,17 @@
     if (!online()) return;
     if (p && wer) dialog(kontakt(p)); else { liste(); aktualisieren(); }
     if (!fenster.open) {
-      fenster.showModal();
+      fenster.showModal();tastatur();
       if (wer) online().auffrischen();
     }
     if (p) feld.scrollTop=feld.scrollHeight;
   }
   $("#auf").onclick=()=>zeige();
+  const zugang = lobby || document.getElementById("appChat");
+  if (zugang) zugang.onclick=()=>zeige();
   $("#zur").onclick=liste;
   $("#zu").onclick=()=>fenster.close();
-  fenster.onclose=()=>{aktiv="";};
+  fenster.onclose=()=>{if(!fenster.open)aktiv="";};
   window.ArcadeChat={zeige,empfang,offen:()=>fenster.open};
   addEventListener("arcade-post",()=>{laden();if(fenster.open && !aktiv)liste();});
   addEventListener("arcade-leute",()=>{laden();if(fenster.open && !aktiv)liste();});

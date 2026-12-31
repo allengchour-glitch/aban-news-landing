@@ -1,4 +1,4 @@
-import {reise} from './reise.mjs?v=1';
+import {reise} from './reise.mjs?v=5b3b2425a5f5';
 // Meter, Sekunden. Die Stirnseiten der Banden zählen als runde Kappen.
 export const r=.175, schritt=1/180, limit=8;
 const rund=[[-7,-1.9,1.9],[-6,-3,3],[-4,-3.1,3.1],[-1,-2,2],[1,-2,2],[4,-3.1,3.1],[6,-3,3],[7,-1.9,1.9]];
@@ -41,9 +41,11 @@ function grundriss([name,par,start,ziel,profil,teile],nr){
  const rand=ecken.map((p,i)=>[...p,...ecken[(i+1)%ecken.length]]);
  return {name,par,start,ziel,profil,teile,nr,ecken,rand,berg:teile.find(o=>o[0]==='berg'),tor:teile.filter(o=>o[0]==='tor')};
 }
-export const welten=reise.map(([titel,tipp,daten],welt)=>daten.map(([name,par,x,z,profil,...teile],nr)=>({
- ...grundriss([name,par,[x,5.33],[z,-5.33],profil,teile],nr),titel,tipp,welt
-})));
+export const welten=reise.map(([titel,tipp,daten],welt)=>daten.map(([name,par,x,z,profil,...teile],nr)=>{
+ const xxl=welt>=6,dist=xxl?16.4:5.33;
+ return {...grundriss([name,par,[x,dist],[z,-dist],profil,teile],nr),titel,tipp,welt,xxl,
+  thema:xxl?[1,0,2][welt-6]:welt};
+}));
 export const bahnen=alle.slice(0,18),gipfel=alle.slice(18,21).map((b,nr)=>({...b,nr,cup:true}));
 export const tropen=alle.slice(21).map((b,nr)=>({...b,nr,tropen:true}));
 export function hoehe(b,x,z){
@@ -161,4 +163,19 @@ export function lauf(b,pos,winkel,kraft,drall=0){
  const k=schlag(b,pos,winkel,kraft,drall);
  while(!k.fertig)tick(b,k);
  return k;
+}
+
+// Gleiche Masse, elastischer Normalstoß mit geringem Energieverlust.
+// Der tangentiale Anteil bleibt bei einem Streifschuss erhalten.
+export function ballkontakt(a,b){
+ if(a.fertig&&b.fertig||a.loop||b.loop||a.wasser||b.wasser||a.loch||b.loch)return false;
+ const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
+ if(d>=2*r||Math.abs(a.y-b.y)>.08)return false;
+ const nx=d?dx/d:1,nz=d?dz/d:0,korr=r-d/2;
+ a.x-=nx*korr;a.z-=nz*korr;b.x+=nx*korr;b.z+=nz*korr;
+ const impuls=.94*((a.vx-b.vx)*nx+(a.vz-b.vz)*nz);
+ if(impuls<=0)return false;
+ for(const k of [a,b])if(k.fertig){k.t=0;k.fertig=false}
+ a.vx-=impuls*nx;a.vz-=impuls*nz;b.vx+=impuls*nx;b.vz+=impuls*nz;
+ return impuls>.18;
 }

@@ -67,11 +67,15 @@
   .btn:active { transform: translateY(3px); box-shadow: 0 3px 8px rgba(255,140,42,.4); }
   .winP1 { color: #ffb0a6; } .winP2 { color: #a5cbf7; }
 </style>
-<script src="/js/arcade.js?v=2813"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
-<script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=88e9da84bffe"></script>
 </head>
 <body>
 <div id="app">
@@ -87,13 +91,13 @@
     <canvas id="cv"></canvas>
     <div class="overlay" id="ov">
       <h2>🏓 Pong für 2</h2>
-      <p><b>Blau</b> spielt oben, <b>Rot</b> spielt unten. Zieh mit dem Finger (oder der Maus) auf deiner Hälfte, um den Schläger zu bewegen. Wer den Ball durchlässt, schenkt dem anderen einen Punkt.</p>
+      <p>Zieh den Schläger auf deiner Hälfte. Blau oben, Rot unten. Fünf Punkte gewinnen.</p>
       <button class="btn" id="startBtn">Los geht's!</button>
     </div>
   </div>
 </div>
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
-<script src="/js/minispiele-mix/duo.js?v=2"></script>
+<script src="/js/minispiele-mix/duo.js?v=939d4d2dcea8"></script>
 <script>
 (function(){
   "use strict";
@@ -136,14 +140,16 @@
 
   function padY(p){ return p === 1 ? H - 34 : 34; } /* 1 unten, 2 oben */
 
+  var rally=0, bestRally=0;
   function resetGame(){
+    bestRally=0;
     score[1] = 0; score[2] = 0; updateScore();
     pad[1] = W/2; pad[2] = W/2;
     serveTo = Math.random() < 0.5 ? 1 : 2;
     startServe();
   }
   function startServe(){
-    state = "serve"; serveTimer = 60;
+    rally=0; state = "serve"; serveTimer = 60;
     ball.x = W/2; ball.y = H/2; ball.vx = 0; ball.vy = 0;
     trail.length = 0;
     highlightTurn();
@@ -187,7 +193,7 @@
     var nm = winner === 1 ? "🔴 Rot" : "🔵 Blau";
     var cls = winner === 1 ? "winP1" : "winP2";
     ov.innerHTML = '<h2 class="'+cls+'">🎉 '+nm+' gewinnt!</h2>' +
-      '<p>Endstand '+score[1]+' : '+score[2]+' — gut gespielt!</p>' +
+      '<p>Endstand '+score[1]+' : '+score[2]+' · Längster Ballwechsel '+bestRally+'</p>' +
       '<button class="btn" id="againBtn">🔁 Nochmal</button>';
     ov.classList.remove("hidden");
     document.getElementById("againBtn").addEventListener("click", function(){
@@ -213,32 +219,29 @@
       ball.x = W/2; ball.y = H/2;
       if (serveTimer <= 0) launch();
     } else if (state === "play"){
-      ball.x += ball.vx*dt; ball.y += ball.vy*dt;
-      trail.push({ x: ball.x, y: ball.y });
-      if (trail.length > 14) trail.shift();
-      /* side walls */
-      if (ball.x < ballR){ ball.x = ballR; ball.vx = Math.abs(ball.vx); }
-      if (ball.x > W - ballR){ ball.x = W - ballR; ball.vx = -Math.abs(ball.vx); }
-      /* paddle collisions — bottom paddle (player 1) */
-      var y1 = padY(1);
-      if (ball.vy > 0 && ball.y + ballR >= y1 - paddleH/2 && ball.y - ballR <= y1 + paddleH/2){
-        if (Math.abs(ball.x - pad[1]) <= paddleW/2 + ballR){
-          bounce(1, y1 - paddleH/2 - ballR);
-        }
-      }
-      var y2 = padY(2);
-      if (ball.vy < 0 && ball.y - ballR <= y2 + paddleH/2 && ball.y + ballR >= y2 - paddleH/2){
-        if (Math.abs(ball.x - pad[2]) <= paddleW/2 + ballR){
-          bounce(2, y2 + paddleH/2 + ballR);
-        }
-      }
-      /* scoring */
+      // Kollisionszeit exakt auf der Vorderkante bestimmen, auch bei schnellen Bällen.
+      var side=ball.vy>0?1:2;
+      var edge=padY(side)+(side===1?-1:1)*(paddleH/2+ballR);
+      var when=ball.vy?(edge-ball.y)/ball.vy:Infinity;
+      if(when>=0&&when<=dt){
+        moveBall(when);
+        if(Math.abs(ball.x-pad[side])<=paddleW/2+ballR)bounce(side,edge);
+        moveBall(dt-when);
+      }else moveBall(dt);
+      trail.push({x:ball.x,y:ball.y});
+      if(trail.length>14)trail.shift();
       if (ball.y < -ballR*2){ point(1); }          /* passed top -> P1 scores */
       else if (ball.y > H + ballR*2){ point(2); }  /* passed bottom -> P2 scores */
     }
   }
 
-  function bounce(p, snapY){ window.MiniSound?.cue("bounce");
+  function moveBall(dt){
+    ball.x+=ball.vx*dt; ball.y+=ball.vy*dt;
+    if(ball.x<ballR){ball.x=2*ballR-ball.x;ball.vx=Math.abs(ball.vx);}
+    if(ball.x>W-ballR){ball.x=2*(W-ballR)-ball.x;ball.vx=-Math.abs(ball.vx);}
+  }
+  function bounce(p, snapY){
+    bestRally=Math.max(++rally,bestRally); window.MiniSound?.cue("bounce");
     ball.y = snapY;
     ball.vy = -ball.vy;
     /* add angle based on where it hit the paddle */
@@ -246,7 +249,7 @@
     var speed = Math.hypot(ball.vx, ball.vy) * 1.035;
     speed = Math.min(speed, H * 0.028);
     var maxAng = 1.05;
-    var ang = off * maxAng;
+    var ang = clamp(off,-1,1) * maxAng;
     var dir = p === 1 ? -1 : 1; /* 1 (bottom) sends up */
     ball.vx = Math.sin(ang) * speed;
     ball.vy = dir * Math.abs(Math.cos(ang)) * speed;
@@ -307,6 +310,10 @@
     var glow=ctx.createRadialGradient(ball.x,ball.y,0,ball.x,ball.y,ballR*7);
     glow.addColorStop(0,"#ffb74566");glow.addColorStop(1,"#ffb74500");
     ctx.fillStyle=glow;ctx.fillRect(ball.x-ballR*7,ball.y-ballR*7,ballR*14,ballR*14);
+    if(rally>=3){
+      ctx.save();ctx.translate(W/2,H/2);ctx.fillStyle="#fff7";
+      ctx.font="900 23px system-ui";ctx.textAlign="center";ctx.fillText("×"+rally,0,-12);ctx.restore();
+    }
     if(trail.length>1){
       ctx.save();ctx.beginPath();ctx.moveTo(trail[0].x,trail[0].y);
       for(var j=1;j<trail.length;j++)ctx.lineTo(trail[j].x,trail[j].y);

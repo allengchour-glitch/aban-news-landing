@@ -6,15 +6,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#083d37">
 <title>Alpengolf · Minigolf zu zweit online oder mit Freunden | aban Arcade</title>
-<meta name="description" content="75 Minigolfbahnen von den Alpen bis ins All. Meistere Schanzen, Tunnel und Bandenschläge. Allein, zu viert am Bildschirm oder im Online-Duell.">
+<meta name="description" content="111 Minigolfbahnen von den Alpen bis ins All. Meistere Schanzen, Tunnel und Bandenschläge. Allein, zu viert am Bildschirm oder im Online-Duell.">
 <meta property="og:image" content="https://abannews.com/assets/minigolf/dorfplatz.webp">
 <link rel="canonical" href="https://abannews.com/minigolf">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/minigolf/stil.css?v=8.1">
+<link rel="stylesheet" href="/assets/minigolf/stil.css?v=4a363bbac944">
 <link rel="preload" as="image" href="/assets/minigolf/simulation.webp">
 <script defer src="/js/vendor/three.min.js"></script>
-<script type="module" src="/js/minigolf/start.mjs?v=15"></script>
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script type="module" src="/js/minigolf/start.mjs?v=56963a5b5c47"></script>
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<style>
+#auswahl .paar button{min-height:46px;touch-action:manipulation}
+#auswahl #online{box-shadow:inset 0 2px #fff8,0 4px #a86221,0 7px 12px #002e2845}
+#spiel #pult #karte{min-height:40px;font-size:15px}
+#spiel #pult #tipp{font-size:14px;line-height:1.28;color:#e4f8ee}
+@media(max-width:480px){#spiel #pult #los{font-size:14px;line-height:1.2}}
+@media(max-height:650px){#auswahl .paar button{min-height:40px}}
+</style>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=88e9da84bffe"></script>
 </head>
 <body>
 <main id="spiel" class="start" inert>
@@ -37,17 +49,18 @@
   <form method="dialog"><button class="gold">Zurück</button></form>
  </dialog>
  <div id="sicht" role="group" aria-label="Kamera" hidden>
-  <button type="button" data-blick="stadt" aria-pressed="true">Übersicht</button>
+  <button type="button" id="folge" data-blick="stadt" aria-pressed="true">Übersicht</button>
+  <button type="button" id="gesamt" data-blick="karte" aria-pressed="false" hidden>Ganze Bahn</button>
   <button type="button" data-blick="person" aria-pressed="false">Person</button>
   <button type="button" data-blick="ego" aria-pressed="false">Ego</button>
  </div>
  <div id="zugbild" hidden aria-hidden="true"><i></i><span></span></div>
  <div id="start">
-  <div id="titel"><span>✦ &nbsp; 75 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
+  <div id="titel"><span>✦ &nbsp; 111 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
   <div id="auswahl" class="glas">
    <button type="button" id="online" class="gold">Online-Duell <span>↗</span></button>
    <div class="paar"><button type="button" id="solo">Allein spielen</button><button type="button" id="lokal">2–4 am Gerät</button></div>
-   <div class="paar"><button type="button" id="reise">Welten · 6</button><button type="button" id="kurz">Gipfelcup · 3</button></div>
+   <div class="paar"><button type="button" id="reise">Welten · 10</button><button type="button" id="kurz">Gipfelcup · 3</button></div>
    <p id="rekord">Stadttour &nbsp; · &nbsp; Par 56</p>
   </div>
  </div>
@@ -56,10 +69,10 @@
   <div id="info" role="status" hidden></div>
   <div id="pult" class="glas">
    <div class="zeile"><strong id="zug"></strong><button type="button" id="karte" aria-haspopup="dialog">Wertung</button></div>
-   <div id="kurse" hidden><button id="duotropen">Welten · 6</button><button id="duocup">Gipfelcup · 3</button></div>
+   <div id="kurse" hidden><button id="duotropen">Welten · 10</button><button id="duocup">Gipfelcup · 3</button></div>
    <div id="tipp"></div>
    <fieldset id="steuerung"><legend>Schlag einstellen</legend>
-    <output id="los">↔ Zielen · ↓ Aufziehen</output><button type="button" id="spin">Drall</button>
+    <button type="button" id="los" aria-label="Steuerung anzeigen" aria-haspopup="dialog">↔ Zielen · ↓ Ziehen ⓘ</button><button type="button" id="spin">Drall</button>
    </fieldset>
   </div>
  </section>

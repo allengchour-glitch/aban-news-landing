@@ -62,12 +62,20 @@
     SPIELE[key] = { n, p: "/minispiele/" + key + ".html", t: 1, max: 2, mini: true };
   // Der Raum ist eine Einladung, kein zusätzlicher Eintrag im Spielekatalog.
   Object.defineProperty(SPIELE, "spielraum", {value:{n:"Gemeinsamer Spielraum",p:"/spiele-duell",max:2}});
+  for(const id of Object.keys(SPIELE)){
+    if(id==="minis")continue;
+    Object.defineProperty(SPIELE,"gruppe"+id,{value:{
+      n:SPIELE[id].n+" · Gruppe",p:"/versteck",gruppe:true,max:12
+    }});
+  }
   const lies = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const leg = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
   const sichtbar = () => { const s = lies(SICHTBAR); return s && /^[0-9a-f]{64}$/.test(s.token) && s.name ? s : null; };
   const ort = location.pathname.replace(/(index)?\.html$/, "").replace(/\/$/, "");
   const duell = ort === "/spiele-duell";
   const hub = ort === "/spiele" || duell;
+  const stadt = ort==="/spiele" ? crypto.randomUUID().replaceAll("-","") : undefined;
+  let amPlatz=false;
   if (hub) Object.defineProperty(SPIELE,"offen",{value:{n:"Öffentlicher Raum",p:"/spiele-duell",max:2}});
   function oeffneRaum(daten) {
     if (duell && typeof A.betreten === "function") return A.betreten(daten);
@@ -86,10 +94,12 @@
       const r = await fetch("/api/arcade-online", {
         method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: ab.signal,
         keepalive: mehr?.lobby === "aus" || action === "post" && mehr?.art === "ja",
-        body: JSON.stringify({ action, token: s?.token, ...mehr }),
+        body: JSON.stringify({ action, token: s?.token, stadt:action==="join"?stadt:undefined, ...mehr }),
       });
       if (!r.ok) throw Object.assign(new Error("offline"), { status: r.status });
-      return await r.json();
+      const daten=await r.json();
+      if(action==="join"&&stadt)amPlatz=true;
+      return daten;
     } finally { clearTimeout(uhr); }
   }
 
@@ -113,7 +123,9 @@
       listeUm = 0;
       takt();
     },
-    SPIELE, leute: null, gestoert: false, hier,
+    get ruhe(){return !!lies("arcadeRuhe")},
+    set ruhe(wert){leg("arcadeRuhe",wert)},
+    SPIELE, stadt, leute: null, gestoert: false, hier,
     get sichtbar() { return !!sichtbar(); },
     get spielbild() { return sichtbar()?.bild ?? 0; },
     get spielname() { return sichtbar()?.name || ""; },
@@ -121,11 +133,23 @@
       if (!sichtbar()) throw Error("nicht online");
       return ruf(action,{endpoint});
     },
-    async anfragen(person,offen=false) {
+    freunde:[],
+    async freund(person,aktion,brief){
+      const s=sichtbar();
+      if(!s)throw Error("nicht online");
+      if(aktion==="fragen")return A.sende(person.id,"freund");
+      const r=await ruf(aktion,{an:person.id,brief});
+      if(sichtbar()?.token!==s.token)throw Error("Profilwechsel");
+      A.freunde=r.freunde.filter(p=>!A.stumme().some(q=>q.id===p.id));
+      if(brief)abschliessen(brief);
+      melde();
+    },
+    async anfragen(person,offen=false,freund=false) {
       const s = sichtbar();
-      if (!s || !A.leute?.some(q=>q.id===person.id && !q.self)) throw Error("nicht online");
+      if (!s || !(freund ? A.freunde.some(q=>q.id===person.id) : A.leute?.some(q=>q.id===person.id && !q.self))) throw Error("nicht online");
       const raum = Array.from(crypto.getRandomValues(new Uint8Array(10)), n=>n.toString(16).padStart(2,"0")).join("");
-      await A.sende(person.id,"einladung",offen?"offen":"spielraum",raum);
+      if(freund)await ruf("post",{an:person.id,art:"einladung",freund:true,spiel:"spielraum",name:s.name,bild:s.bild,raum});
+      else await A.sende(person.id,"einladung",offen?"offen":"spielraum",raum);
       if (sichtbar()?.token !== s.token) throw Error("Profil gewechselt");
       return oeffneRaum({raum, offen, gast:false, name:person.name, id:person.id, bis:Date.now()+180000});
     },
@@ -139,6 +163,7 @@
       : Array.from(crypto.getRandomValues(new Uint32Array(SPIELE[spiel].c)), (n) => BUCHSTABEN[n % BUCHSTABEN.length]).join(""),
     adresse(spiel, raum, gast, von) {
       const s = SPIELE[spiel];
+      if (s.gruppe) return "/versteck#"+raum;
       if (s.stadt) return s.p + (gast ? "#raum=" + raum : "#neue-stadt");
       if (s.t) return "/spiele.html#mit=" + raum + (von ? "&von=" + encodeURIComponent(von) : "") + "&zu=" + spiel;
       if (!gast) return s.p + "?gastgeber=" + raum;
@@ -147,15 +172,18 @@
     async anmelden(name, bild) {
       const stand = ++wechsel;
       const alt = sichtbar();
-      const token = alt?.token || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
+      const kennung=profil();
+      const gemerkt=kennung!=="gast"&&lies("arcadeFreundProfil:"+kennung);
+      const vorhanden=gemerkt?.bis>Date.now()&&/^[a-f0-9]{64}$/.test(gemerkt.token)?gemerkt.token:null;
+      const token = alt?.token || vorhanden || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
       const status = lobby;
-      await ruf("join", { token, name, bild, spiel: wunsch || hier, lobby:status, auto:!duell && status==="frei" });
+      await ruf("join", { token, name, bild, spiel: hier==="menschheit" ? "" : wunsch || hier, lobby:status, auto:!duell && status==="frei" });
       if (stand !== wechsel) {
         if (sichtbar()?.token !== token) await ruf("leave",{token}).catch(()=>{});
         return false;
       }
       gemeldet = status;
-      if (!leg(SICHTBAR, { token, name, bild, spiel: hier, time: Date.now() })) throw new Error("speicher");
+      if (!leg(SICHTBAR, { token, name, bild, spiel: hier, time: Date.now(), kennung })) throw new Error("speicher");
       listeUm = 0;
       takt();
       return true;
@@ -164,7 +192,14 @@
       ++wechsel;
       if (!duell) { lobby = gemeldet = undefined; wunsch = ""; }
       const s = sichtbar();
+      // Nur das zugehörige lokale Profil kann nach dem Abmelden seine Freunde wiedersehen.
+      if(s?.kennung && s.kennung!=="gast" && s.kennung===profil()){
+        leg("arcadeFreundProfil:"+s.kennung,{token:s.token,bis:Date.now()+30*86400000});
+      }
+      amPlatz=false;
       leg(SICHTBAR, null);
+      leg("arcadePushBis", null);
+      A.freunde=[];
       aktualisierePost([], "");
       melde();
       if (s) await ruf("leave", { token: s.token }).catch(() => {});
@@ -195,6 +230,8 @@
     stumm(person) {
       leg(STUMM, [...(lies(STUMM) || []).filter((p) => p.id !== person.id), { id: person.id, name: person.name }].slice(-50));
       aktualisierePost(post,empfaenger);
+      if(A.freunde.some(p=>p.id===person.id))A.freund(person,"entfernen").catch(()=>{});
+      A.freunde=A.freunde.filter(p=>p.id!==person.id);
       A.leute = A.leute?.filter((p) => p.id !== person.id);
       melde();
     },
@@ -212,9 +249,8 @@
   const melde = () => dispatchEvent(new Event("arcade-leute"));
 
   async function takt() {
-    // Menschheit ist eine private Link-Einladung. Auch ein sichtbares Arcade-Profil
-    // veröffentlicht hier weder die Stadt noch ein zusätzliches KV-Lebenszeichen.
-    if (hier === "menschheit") return;
+    // In Menschheit nur bei geöffnetem Chat abrufen. Die private Insel bleibt unsichtbar.
+    if (hier === "menschheit" && !window.ArcadeChat?.offen()) return;
     clearTimeout(uhr);
     if (document.hidden) return;
     if (dran) { erneut = true; return; }
@@ -225,9 +261,9 @@
     const jetzt = Date.now();
     try {
       // Lebenszeichen alle zwei Minuten und beim Wechsel in ein anderes Spiel.
-      if (s && (Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier || gemeldet !== lobby)) {
+      if (s && ((stadt&&!amPlatz) || Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier || gemeldet !== lobby)) {
         const status = lobby;
-        await ruf("join", { name: s.name, bild: s.bild, spiel: wunsch || hier, lobby:status, auto:!duell && status==="frei" });
+        await ruf("join", { name: s.name, bild: s.bild, spiel: hier==="menschheit" ? "" : wunsch || hier, lobby:status, auto:!duell && status==="frei" });
         gemeldet = status;
         const neu = sichtbar();
         if (neu?.token === s.token) leg(SICHTBAR, { ...neu, spiel: hier, time: jetzt });
@@ -242,8 +278,9 @@
       }
       if (hub && jetzt - listeUm > 9000) {
         const weg = new Set(A.stumme().map((p) => p.id));
-        const liste = (await ruf("list")).players;
+        const {players:liste,freunde=[]}=await ruf("list",s?{freunde:true}:{});
         if (!erneut && sichtbar()?.token === s?.token) {
+          A.freunde=freunde.filter(p=>!weg.has(p.id));
           A.leute = liste.filter((p) => !weg.has(p.id));
           listeUm = Date.now();
           melde();
@@ -340,6 +377,7 @@
   });
   function empfang(b) {
     const alt = lies(GELESEN) || [];
+    if(A.ruhe)return;
     if (b?.art?.startsWith("chat")) {
       if (!A.stumme().some(q => q.id === b.von)) window.ArcadeChat?.empfang(b);
       return;
@@ -353,9 +391,13 @@
       if (!await antworte(b.id,art)) zettel({bild:b.bild,titel:"Antwort nicht gesendet",text:"Prüfe die Anfrage im Postfach."});
     };
     const hinweis = {bild:b.bild, text:s?.n, stumm:von};
-    if (b.art === "einladung" && s) {
+    if(b.art==="freund"){
+      if(duell)return;
+      hinweis.titel=b.name+" möchte dich als Freund hinzufügen";
+      hinweis.knoepfe=[["Zur Anfrage",()=>location.assign("/spiele-duell#freunde"),1]];
+    } else if (b.art === "einladung" && s) {
       hinweis.titel = b.name + " lädt dich ein";
-      hinweis.bleibt = Math.min(18000, 180000 - (Date.now() - b.zeit));
+      hinweis.bleibt = Math.min(s.gruppe ? 60000 : 18000, 180000 - (Date.now() - b.zeit));
       hinweis.knoepfe = [[b.spiel === "spielraum" ? "Annehmen" : "Mitspielen",()=>antwort("ja"),1],["Gleich",()=>antwort("gleich")],["Nein",()=>antwort("nein")]];
     } else if (b.art === "gruss") {
       hinweis.titel = b.name + " winkt dir";

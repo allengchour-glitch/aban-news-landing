@@ -57,3 +57,51 @@ canvas.blind{background:radial-gradient(#7b6bb540 1px,transparent 1.5px) center/
 @media(max-height:740px){.team #papier{width:min(100%,47svh)}.team #auftrag{margin:6px 0}.team #meldung{margin:10px 0 6px;font-size:16px}}
 .team header a,html:has(#abanSpielmenue) header a{visibility:hidden}
 @media(max-width:350px){.team header strong{font-size:14px}.team #ton{padding-inline:7px}}
+
+/* Zeichenbrett und Werkzeuge im Daumenbereich */
+.team main{padding-inline:max(9px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-right))}
+.team header{margin-bottom:8px}
+#spiel>.zeile{padding-inline:6px;font-variant-numeric:tabular-nums}
+#zeit{padding:4px 12px;background:#251d50;border-radius:24px;min-width:76px}
+#zeit.knapp{color:#fff;background:#ab304e}
+#werkzeuge{max-width:440px;margin:auto;border-radius:23px;background:#191636ba;border:1px solid #c8c6ff35;padding:9px 8px 12px}
+#farben{margin:0 auto 12px;gap:4px}
+#farben button{width:auto;flex:1;min-width:0;max-width:50px;border:2px solid #ffffff59}
+#farben button[aria-pressed=true]{border-color:white;outline:3px solid #68ffde;outline-offset:1px}
+#farben button:first-child[aria-pressed=true]::after{content:'✓';font-size:21px}
+#undo,#redo{font:normal 27px/1 system-ui;padding:0;flex:.8}
+#werkzeuge .zeile button{font-size:16px;min-height:44px}
+#werkzeuge .zeile :is(#undo,#redo){font-size:27px}
+#werkzeuge #leer{color:#ffced6;background:#402747}
+#papier{background:#fffcf2 radial-gradient(#b7afd055 1px,transparent 1.2px) center/19px 19px}
+canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#meldung{margin:12px 0 9px;font-size:16px}
+#raten input{font-size:18px}
+@media(max-height:680px){
+ .team #papier{width:min(100%,max(208px,calc((100dvh - 315px)*1.333)))}
+ .team .spur{margin:5px 0}
+ .team #auftrag{font-size:21px}
+ .team #meldung{font-size:15px}
+ .team main{padding-top:max(5px,env(safe-area-inset-top))}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .team #spiel:has(#werkzeuge:not([hidden])){display:grid;grid-template-columns:1fr 190px;gap:4px 10px}
+ .team #spiel:has(#werkzeuge:not([hidden]))>*{grid-column:2}
+ .team #spiel:has(#werkzeuge:not([hidden])) #papier{grid-area:1/1/8/2;width:min(100%,100dvh)}
+ .team #werkzeuge{width:100%}
+ .team #farben,.team #werkzeuge .zeile{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+ .team #farben button{width:100%}
+ .team #werkzeuge .zeile button{font-size:12px;padding:0}
+}
+#farben #mehrfarben{background:conic-gradient(#ff616a,#ffd51e,#95cd26,#02c5bc,#1a84ed,#8944cf,#fc3898,#ff616a);font:900 24px/1 system-ui;color:white;text-shadow:0 1px 4px #201738}
+#farben #mehrfarben.extra{background:var(--auswahl);outline:3px solid #68ffde;outline-offset:1px}
+#palette{background:#241b51;color:#fffaf2;border:2px solid #7261ac;border-radius:24px;padding:0;width:min(360px,94vw);max-height:92dvh;overscroll-behavior:contain}
+#palette::backdrop{background:#100b2ba8}
+#palette section{padding:10px 14px 18px}
+#palette .zeile{margin-bottom:10px;font-size:22px}
+#palette #schliessen{flex:none;width:42px;min-height:42px;font-size:24px}
+#toene{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#toene button{min-height:0;aspect-ratio:1;width:100%;border-radius:50%;padding:0;border:2px solid #ffffff52}
+#toene button[aria-pressed=true]{outline:3px solid #68ffde;outline-offset:1px}
+#toene button[aria-pressed=true]::after{content:'✓';color:white;text-shadow:0 1px 3px #171039,0 0 3px #171039}
+@media(max-height:450px) and (min-width:500px){#palette{width:470px}#toene{grid-template-columns:repeat(10,1fr)}}

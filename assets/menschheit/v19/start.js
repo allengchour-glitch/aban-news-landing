@@ -1,5 +1,6 @@
-import {freunde} from '../v18/duo.js?v=57767b55401c'
-import {kompass} from './kompass.js?v=ea9f21f29e67'
+import {servergast,serverkarte,serverliste} from './serverstadt.js?v=c99a4f696657'
+import {freunde} from '../v18/duo.js?v=17e7248ec6e3'
+import {kompass} from './kompass.js?v=cbe321c46209'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
@@ -97,7 +98,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=b9c192975ca8',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=d38d57139b06',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -135,6 +136,7 @@ function staende(){
   (aktiv?'':'<button class="klein" aria-label="Lokale Welt löschen" data-weg="'+i+'">'+icon('weg')+'</button>')+'</div></div>'
  }).join('')+'</div>':'<p>Hier erscheinen deine Welten, sobald du spielst.</p>')+
  '<button id="noch" class="aktion">Neue Welt</button>'+(k?'<button class="textknopf" id="abruf">Online-Stand neu laden</button>':'<button class="textknopf" id="abruf">Mit Spielercode anmelden</button>'))
+ serverliste(feld)
  $('noch').onclick=neueWelt
  $('abruf').onclick=()=>k?mache(()=>eintritt(konto.code)):login()
  for(const b of feld.querySelectorAll('[data-lade]'))b.onclick=()=>spielen(welten[b.dataset.lade].id)
@@ -198,7 +200,7 @@ function profil(){
  },true)
 }
 function hilfe(){
- zeige('Spielhilfe','<section><h3>Deine Stadt</h3><p>Bei „In der Steinzeit starten“ erstellst du deine Figur. Unter „Quests → Figur“ kannst du sie später ändern. „Weiterspielen“ öffnet deine letzte Stadt. Unter „Spielstände“ kannst du weitere Städte anlegen, eine andere Epoche erkunden oder eine Welt exportieren.</p></section><section><h3>Stadt, Ego und Kampagne</h3><p>Wechsle unten die Ansicht. Die Kampagne öffnet sich auch am Geschichtenfeuer. Wenn du zurückkommst, erinnern Bildersteine an deine Erfolge. In der Ego-Sicht führt dich die Karte zu aktuellen Baustellen. Tippe auf die Aktion oder drücke F, um mitzubauen.</p></section><section><h3>Freunde</h3><p>Deine Stadt ist beim Öffnen privat erreichbar. Tippe im Stadtmenü auf „Freunde“ und teile den Link oder den QR-Code. Gäste schauen zuerst zu. Du erlaubst das Mitbauen einzeln und kannst es jederzeit beenden. Die Stadt wird bei dir gespeichert und ruht, wenn du gehst. Unter Einstellungen kannst du offline spielen.</p></section><button id="verstanden" class="aktion">Verstanden</button>')
+ zeige('Spielhilfe','<section><h3>Deine Stadt</h3><p>Bei „In der Steinzeit starten“ erstellst du deine Figur. Unter „Quests → Figur“ kannst du sie später ändern. „Weiterspielen“ öffnet deine letzte Stadt. Unter „Spielstände“ kannst du weitere Städte anlegen, eine andere Epoche erkunden oder eine Welt exportieren.</p></section><section><h3>Stadt, Ego und Kampagne</h3><p>„Kampagne“ setzt die Geschichte direkt in deiner Stadt fort. Deine Bewohner spielen in den Szenen mit. Über „Quests“ findest du die nächste Mission und kannst abgeschlossene Szenen wiederholen. Jedes Bild bringt nur einmal eine Belohnung. In der Ego-Sicht führt dich die Karte zu aktuellen Baustellen. Tippe auf die Aktion oder drücke F, um mitzubauen.</p></section><section><h3>Freunde</h3><p>Deine Stadt ist beim Öffnen privat erreichbar. Tippe im Stadtmenü auf „Freunde“ und teile den Link oder den QR-Code. Gäste schauen zuerst zu. Du erlaubst das Mitbauen einzeln und kannst es jederzeit beenden. Die Stadt wird bei dir gespeichert und ruht, wenn du gehst. Unter Einstellungen kannst du offline spielen.</p></section><button id="verstanden" class="aktion">Verstanden</button>')
  $('verstanden').onclick=()=>dialog.close()
 }
 
@@ -209,7 +211,7 @@ $('ton').onclick=async()=>{
  if(!lied.src)lied.src=new URL('../v1/keim.mp3',import.meta.url)
  try{await lied.play();if(!gestartet)$('ton').innerHTML=icon('ton')+'Musik aus'}catch{if(!gestartet)info('Die Musik konnte nicht starten.')}
 }
-const duo=freunde(kompass)
+const duo=servergast(kompass)||freunde(kompass,serverkarte)
 function spielen(key,modus='',titel='',bach=false,zeit=5){
  if(gestartet)return
  gestartet=true
@@ -232,6 +234,12 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
  }
  if(modus&&modus!=='nacht')document.documentElement.setAttribute('data-'+modus,'')
  const gesichert=rueckmeldung(konto)
+ let letzterTag=welten.find(r=>r.id===key)?.world?.day??0
+ function inseltag(tag){
+  if(!Number.isSafeInteger(tag)||tag<=letzterTag)return
+  globalThis.Sternpass?.punkt(tag-letzterTag)
+  letzterTag=tag
+ }
  const alt=welten.find(r=>r.id===key&&r.world.feuerhain)
  if(alt)key=id()
  const haupt=stadtmenue({duo,slot:key,zurueck,fehler,bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}})
@@ -250,14 +258,14 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
    clearTimeout(hilfe);knopf.hidden=true
    if(!aktiv)hilfe=setTimeout(()=>{knopf.hidden=false},12000)
   },
-  haupt,alt,filme:()=>import('../v21/filme.js?v=a4caf183d0cc'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=f6b4615d5f46':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=1daecb1b3777'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=ec5145ee7558':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
    oeffnen()
   },
   neueId:id,freispiel(key){tab('besuch',key);location.reload()},
-  id:key,modus,titel,bank:bank(),laden:!modus&&!alt,zurueck,gesichert,fehler,
+  id:key,modus,titel,bank:bank(),laden:!modus&&!alt,zurueck,gesichert,inseltag,fehler,
   inselstart:modus==='rundgang'?async()=>{
    if(!Number.isInteger(zeit)||!zeiten[zeit])throw Error('Unbekannte Epoche.')
    const antwort=await fetch(new URL('../v9/zeit-'+zeit+'.json',import.meta.url))
@@ -276,7 +284,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=b9c192975ca8',import.meta.url)
+ script.src=new URL('./welt.js?v=d38d57139b06',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
@@ -291,7 +299,7 @@ $('weiter').onclick=()=>{
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 async function start(){
  if(duo.gast){
-  info('Dein Besuch beginnt, sobald die Stadt geöffnet ist.')
+  info(duo.server?'Verbindung zur Serverstadt …':'Dein Besuch beginnt, sobald die Stadt geöffnet ist.')
   return duo.besuch(()=>spielen(id(),duo.boot.mode))
  }
  // Nur der einladende Tab hat diesen Schlüssel. Nie eine vorhandene Welt freigeben.

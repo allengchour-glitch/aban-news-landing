@@ -1,3 +1,4 @@
+import {sichtbar} from "./tribuene.mjs?v=1c1a1765ef5d";
 const api="/api/versteck-gruppen";
 const post=(d,ende=false)=>fetch(api,{
   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d),
@@ -18,7 +19,7 @@ export function anzeigen(key,zustand,status){
       p.name.replace(/[<>&\p{Cc}\p{Cf}]/gu,"").trim().slice(0,16)||"Gast");
     const wartet=s.mix && s.spieler.some(p=>p.dabei&&!s.mix.paar.includes(p.id));
     const phase=s.mix?(wartet?"wartet":"paar"):s.phase;
-    const daten={phase,spiel:s.mix?.key||s.gruppenspiel||"versteck",namen};
+    const daten={phase,live:sichtbar(s),gruppenname:s.gruppenname,logo:s.logo,spiel:s.mix?.key||s.gruppenspiel||"versteck",namen};
     const stand=JSON.stringify(daten);
     if(stand===letzter && Date.now()-zeit<24000)return;
     sendet=true;
@@ -74,14 +75,14 @@ export function gruppenliste(box){
       const neu=JSON.stringify(gruppen);
       if(stand===neu)return;
       const karten=[];
-      for(const {namen,id,phase,spiel} of gruppen){
+      for(const {namen,id,phase,spiel,gruppenname,logo,live} of gruppen){
         if(!/^[a-f0-9]{32}$/.test(id))continue;
         const voll=namen.length>=12;
         const karte=el("div",""),info=el("div","");
         const titel=window.AbanOnline?.SPIELE[spiel]?.n||"Versteck dich 3D";
         const hinweis={wartet:"Partner gesucht",paar:"Runde läuft · nächstes Paar bilden",platz:"Wartet auf euch",verstecken:"Versteckzeit",jagd:"Jagd · erst zuschauen",ende:"Rundenende"}[phase];
-        info.append(el("b",titel),el("small",namen.join(" · ")),el("small",namen.length+"/12 · "+hinweis));
-        const taste=el("button",voll?"Voll":"Beitreten");
+        info.append(el("b",gruppenname?["🏝️","🚀","🦊","🏆","🌙","🌊"][logo]+" "+gruppenname+" · "+titel:titel),el("small",namen.join(" · ")),el("small",namen.length+"/12 · "+(live&&phase==="paar"?"Live · nächste Runde mitspielen":hinweis)));
+        const taste=el("button",voll?"Voll":phase==="jagd"||live&&phase==="paar"?"Zuschauen":"Beitreten");
         taste.type="button";
         taste.disabled=voll;
         taste.onclick=()=>beitreten(id);

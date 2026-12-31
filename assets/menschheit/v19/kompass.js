@@ -1,6 +1,10 @@
+import {teamruf} from './teamruf.js?v=5141cbba8246'
+
 // Ortsdaten bleiben im privaten WebRTC-Raum. Der Gastgeber vergibt Nummern
 // und Namen. Empfänger können keine Position für einen anderen Gast setzen.
 const arten={karte:'Blick',figur:'Stadt',ego:'Ego',innen:'Im Haus',geschichte:'Kampagne',pause:'Pausiert'}
+const fahrten=['Küstenblitz','Wellenflug','Leuchtturm']
+const taetigkeiten={holz:'Sammelt Holz',stein:'Bricht Stein',erz:'Schürft Erz',fasern:'Sammelt Fasern',korb:'Sammelt',pflege:'Pflegt',gruss:'Grüßt',suppe:'Kocht',lesen:'Liest',werk:'Arbeitet'}
 const runde=x=>Math.round(10*x)/10
 const grenze=(x,a,b)=>Math.max(a,Math.min(b,x))
 const gastNr=i=>Number.isInteger(i)&&i>=1&&i<=4
@@ -25,10 +29,21 @@ export function pruefeOrt(o){
   if((art==='ego'||art==='figur')&&ort.pferd==null&&Number.isInteger(o.boot)&&o.boot>=1&&o.boot<=3&&Number.isInteger(o.hof)&&o.hof>=0&&o.hof<36){
    ort.boot=o.boot;ort.hof=o.hof
   }
+  if((art==='figur'||art==='ego')&&ort.pferd==null&&!ort.boot&&Number.isInteger(o.raum)&&o.raum>=1&&o.raum<=10255)ort.raum=o.raum
+  // Der Platz im Wagen folgt der bestätigten Spielernummer. Nur der
+  // Fahrgeschäftstyp wird zusätzlich zur normalen Position übertragen.
+  if(city===0&&(art==='figur'||art==='ego')&&ort.pferd==null&&!ort.boot&&ort.raum==null&&
+     Number.isInteger(o.park)&&o.park>=0&&o.park<fahrten.length&&x>=208&&x<=354&&z>=2816&&z<=2849&&y>=5&&y<=42)
+   ort.park=o.park
+  if(city===0&&(art==='figur'||art==='ego')&&ort.pferd==null&&!ort.boot&&ort.raum==null&&ort.park==null&&
+     Number.isInteger(o.auto)&&o.auto>=0&&o.auto<=3&&Number.isInteger(o.hof)&&o.hof>=0&&o.hof<36&&
+     x>=200&&x<=1000&&z>=2150&&z<=2805&&y>=5&&y<9&&ort.a!=null){
+   ort.auto=o.auto;ort.hof=o.hof
+  }
   // Nur Bilddaten. Ein Handgriff gibt keinerlei Bau- oder Sammelauftrag.
   const h=o.hand
   if((art==='ego'||art==='figur')&&ort.pferd==null&&!ort.boot&&h&&
-     ['holz','stein','erz','fasern','korb'].includes(h.art)&&Number.isInteger(h.t)&&h.t>=0&&h.t<=100&&
+     ['holz','stein','erz','fasern','korb','pflege','gruss','suppe','lesen','werk'].includes(h.art)&&Number.isInteger(h.t)&&h.t>=0&&h.t<=100&&
      typeof h.bau==='boolean'&&typeof h.ablegen==='boolean'&&(!h.ablegen||h.bau)){
    ort.hand={art:h.art,t:h.t,bau:h.bau,ablegen:h.ablegen}
   }
@@ -46,7 +61,8 @@ export function auswahl(alle,ich){
   if(!p||p.nr===ich||gesehen.has(p.nr)||!(p.nr===0||gastNr(p.nr))||typeof p.name!=='string')continue
   gesehen.add(p.nr)
   const stil=typeof p.stil==='string'&&/^[0-9]{12}$/.test(p.stil)?{stil:p.stil}:{}
-  liste.push({...stil,nr:p.nr,name:p.name.trim().slice(0,24)||(p.nr?'Gast':'Gastgeber'),ort:pruefeOrt(p.ort)})
+  const spur=Number.isSafeInteger(p.spur)&&p.spur>0?{spur:p.spur}:{}
+  liste.push({...stil,...spur,nr:p.nr,name:p.name.trim().slice(0,24)||(p.nr?'Gast':'Gastgeber'),ort:pruefeOrt(p.ort)})
  }
  return liste
 }
@@ -75,10 +91,11 @@ export function anordnung(q,w,h,belegt,bord=h){
  return {...ort,innen:!!da,gedreht:da?Math.atan2(q.x-ort.x,ort.y-q.y):a}
 }
 
-export function kompass({gast,liste,spiel,kanal,sende,name}){
+export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mitbauen}){
  const schild=new Map(),raum=document.createElement('div')
  raum.id='mwOrte';raum.setAttribute('role','group');raum.setAttribute('aria-label','Mitspieler auf der Karte')
  let ich=0,uhr,letztes='',zeit=0,empfangen=0,gruppe=[],tafel
+ const rufe=teamruf({gast,liste,spiel,kanal,sende,menue,mitbauen,ich:()=>ich,gruppe:()=>gruppe,pruefeOrt,knopf,meter})
  function springe(nr){
   const p=gruppe.find(p=>p.nr===nr)
   if(p?.ort?.x==null||gast&&Date.now()-empfangen>10000)return
@@ -91,6 +108,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
   if(tafel)tafel.replaceChildren()
  }
  function ende(){
+  rufe.ende()
   clearInterval(uhr);uhr=null;ich=zeit=empfangen=0;letztes=''
   entferne()
  }
@@ -116,7 +134,7 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    const {b,pfeil,wer,info}=el
    const o=p.ort,stadt=o&&g.stadtname(o.city)
    const q=stadt&&o.x!=null?g.peilung(o):null
-   const was=stadt?o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
+   const was=stadt?o.auto!=null?o.auto?'Fährt Auto':'Fahrschule':o.raum===9600?'Sonnenarkaden':o.raum===9601?'Gartenpassage':o.park!=null?fahrten[o.park]:o.hand?.bau?'Baut':o.hand?taetigkeiten[o.hand.art]:o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
    const text=q?was+' · '+meter(q.meter):stadt?o.x==null?was:stadt:was
    const a=anordnung(q,innerWidth,innerHeight,belegt,bord||innerHeight)
    const ziel=!!stadt&&o.x!=null
@@ -130,15 +148,36 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    pfeil.style.transform='rotate('+a.gedreht+'rad)'
    if(tafel?.isConnected){
     let zeile=tafel.querySelector('[data-ort="'+p.nr+'"]')
-    if(!zeile){zeile=knopf('',()=>springe(p.nr));zeile.dataset.ort=p.nr;tafel.append(zeile)}
-    const beschriftung=titel(p)+' · '+(stadt||'')+' · '+text+(ziel?' →':'')
+    if(!zeile){
+     const reihe=document.createElement('div')
+     zeile=knopf('',()=>springe(p.nr));zeile.dataset.ort=p.nr
+     const mit=knopf('Folgen',()=>{
+      const person=gruppe.find(o=>o.nr===p.nr)
+      if(!person)return
+      document.getElementById('mwRaum')?.close()
+      if(person.ort?.park!=null&&spiel()?.mitfahren)return spiel().mitfahren(person.nr)
+      spiel()?.laufen?.('folge',{nr:person.nr,spur:person.spur})
+     })
+     mit.dataset.folgen=p.nr
+     reihe.append(zeile,mit);tafel.append(reihe)
+    }
+    const mit=zeile.nextElementSibling
+    mit.hidden=!g.laufen||!ziel||o.raum!=null||!!o.boot||!['ego','figur'].includes(o.art)||g.ort().city!==o.city
+    if(!mit.hidden){
+     const fahrt=o.park!=null&&g.mitfahren
+     const label=fahrt?'Mitfahren':'Folgen'
+     if(mit.textContent!==label)mit.textContent=label
+     mit.setAttribute('aria-label',fahrt?'Mit '+titel(p)+' mitfahren':titel(p)+' folgen')
+    }
+    const beschriftung=titel(p)+' · '+(stadt||'')+' · '+text+(ziel?'\u00a0→':'')
     if(zeile.textContent!==beschriftung)zeile.textContent=beschriftung
     zeile.disabled=!ziel
    }
   }
+  rufe.marke(raum,belegt,bord||innerHeight,anordnung)
   for(const [nr,e] of schild)if(!jetzt.has(nr)){
    e.b.remove();schild.delete(nr)
-   tafel?.querySelector('[data-ort="'+nr+'"]')?.remove()
+   tafel?.querySelector('[data-ort="'+nr+'"]')?.parentElement?.remove()
   }
  }
  function takt(){
@@ -149,12 +188,12 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
   // ein Lebenszeichen alle drei Sekunden. Keine zusätzlichen Serverzugriffe.
   let d
   if(gast){
-   if(!ich||!kanal()?.open)return
+   if(!server&&!ich||!kanal()?.open)return
    if(nun-empfangen>10000)for(const p of gruppe)p.ort=null
    d={t:'ort',ort,figur:g.figur?.()}
   }else{
    const alle=[{nr:0,name:name(),ort,stil:g.figur?.()?.stil}]
-   for(const p of liste.values())alle.push({nr:p.nr,name:p.name,stil:p.stil,ort:nun-p.gesehen<10000?p.ort:null})
+   for(const p of liste.values())alle.push({nr:p.nr,spur:p.spur,name:p.name,stil:p.stil,ort:nun-p.gesehen<10000?p.ort:null})
    gruppe=auswahl(alle,0)
    d={t:'orte',alle}
   }
@@ -169,11 +208,18 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
   male()
  }
  return {
+  ...rufe,
   anmelden(nr){ich=gastNr(nr)?nr:0},
   gastort(p,d,figur){
    const nun=Date.now()
    if(nun-p.gesehen<90)return
    const ort=pruefeOrt(d)
+   if(ort?.auto!=null){
+    const h=spiel()?.state().world.cities[ort.city]?.heime?.find(h=>h.id===p.heim)
+    if(h?.nr!==ort.hof||(ort.auto===0?![1,2].includes(h?.schein):h?.auto!==ort.auto)){
+     delete ort.auto;delete ort.hof
+    }
+   }
    if(ort?.boot){
     const h=spiel()?.state().world.cities[ort.city]?.heime?.find(h=>h.id===p.heim)
     if(h?.nr!==ort.hof||h?.boot?.stufe!==ort.boot){delete ort.boot;delete ort.hof}
@@ -191,11 +237,11 @@ export function kompass({gast,liste,spiel,kanal,sende,name}){
    }
   },
   empfang(alle){
-   if(!ich||Date.now()-empfangen<65)return
+   if(!server&&!ich||Date.now()-empfangen<65)return
    const neu=auswahl(alle,ich)
-   if(!neu.some(p=>p.nr===0))return
+   if(!server&&!neu.some(p=>p.nr===0))return
    gruppe=neu;empfangen=Date.now()
-   return neu.find(p=>p.nr===0).name
+   return neu.find(p=>p.nr===0)?.name
   },
   abgleich(){
    if(gast?!kanal()?.open:!liste.size)return ende()

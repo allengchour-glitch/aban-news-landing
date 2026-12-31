@@ -5,7 +5,8 @@
   function minusMonate(datum, m) { var d = new Date(datum); d.setDate(1); d.setMonth(d.getMonth() - (+m || 0)); return d; } // 1. des Monats
   function monate(von, bis) { var a = new Date(von), b = new Date(bis); return (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()); }
 
-  function kosten(p, gaeste) { return (+p.betrag || 0) * (p.proGast ? (+gaeste || 0) : 1); }
+  function rappen(betrag) { return Math.round((+betrag || 0) * 100); }
+  function kosten(p, gaeste) { return rappen(p.betrag) * (p.proGast ? (+gaeste || 0) : 1) / 100; }
 
   function auswerten(e) {
     var g = +e.gaeste || 0, budget = +e.budget || 0;
@@ -14,15 +15,22 @@
       return { name: p.name, kosten: k, anzahlung: anz, rest: k - anz, bezahlt: bez, offen: k - bez,
         anzahlungMonate: +p.anzahlungMonate || 0, proGast: !!p.proGast, betrag: +p.betrag || 0 };
     });
-    var total = posten.reduce(function (a, p) { return a + p.kosten; }, 0);
-    var proGastSumme = posten.reduce(function (a, p) { return a + (p.proGast ? p.betrag : 0); }, 0);
-    var fix = total - proGastSumme * g;
-    var bezahlt = posten.reduce(function (a, p) { return a + p.bezahlt; }, 0);
+    // In Rappen rechnen, damit ein genau gedeckter Platz nicht durch Rundung entfällt.
+    var fix = 0, jeGast = 0;
+    posten.forEach(function (p) {
+      if (p.proGast) jeGast += rappen(p.betrag);
+      else fix += rappen(p.betrag);
+    });
+    var frei = rappen(budget) - fix;
+    var maxGaeste = frei >= 0 && jeGast > 0 ? Math.floor(frei / jeGast) : null;
+    var total = fix + jeGast * g;
+    var bezahlt = posten.reduce(function (a, p) { return a + rappen(p.bezahlt); }, 0);
     var r = {
-      total: total, proGast: g > 0 ? total / g : 0, rest: budget - total, fix: fix,
-      proZusatzgast: proGastSumme,
-      maxGaeste: proGastSumme > 0 ? Math.max(0, Math.floor((budget - fix) / proGastSumme)) : null,
-      bezahlt: bezahlt, offen: total - bezahlt,
+      total: total / 100, proGast: g > 0 ? total / 100 / g : 0, rest: (frei - jeGast * g) / 100,
+      fix: fix / 100, fixFehlbetrag: Math.max(0, -frei) / 100,
+      proZusatzgast: jeGast / 100, maxGaeste: maxGaeste,
+      gaesteWeniger: maxGaeste === null ? 0 : Math.max(0, g - maxGaeste),
+      bezahlt: bezahlt / 100, offen: (total - bezahlt) / 100,
       posten: posten.slice().sort(function (a, b) { return b.kosten - a.kosten; })
     };
     // Zahlungsplan: Anzahlung am 1. des Monats X Monate vorher (frühestens heute), Rest am Hochzeitstag.

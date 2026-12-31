@@ -97,6 +97,36 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Workbook bei stockender Verbindung
+
+GEMESSEN am 31.12.2026. Der Seitenbau bettet die öffentliche Konfiguration
+des Audit-Workbooks ein. Die Katalogprüfung lässt sich auch ohne
+AbortController wiederholen. Zwölf lokale Browserproben bestanden.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#workbook-bei-stockender-verbindung).
+
+## Codex · Kaufwahl bei einem Katalogwechsel
+
+GEMESSEN am 30.12.2026 mit simulierten Katalogänderungen. Auf beiden
+Shopseiten löste das Loslassen nach einer Umsortierung im korrigierten
+Test keinen fremden Kaufweg mehr aus. Die Eingabetaste übernahm keinen
+geänderten Preis. Keine Änderung an Angeboten oder Zahlungslinks.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kaufwahl-bei-einem-katalogwechsel).
+
+## Codex · Kit-Download und Hochzeitsbudget
+
+GEMESSEN am 30.12.2026 im Test mit simulierten Zahlungen. Nach einem
+Startfehler beim ZIP-Abruf liess sich die Freigabe auf Deutsch und
+Englisch erneut prüfen. Die Vorschau und beide Pakete mit Hochzeitsplan
+zeigen, wenn bereits die Pauschalen das Budget übersteigen.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-und-hochzeitsbudget).
+
+## Codex · PDF-Zuordnung vor der Lieferung
+
+GEMESSEN am 30.12.2026 im privaten Testbau. Vertauschte Anleitungen im
+Finanz-Kompass und die als Vollversion umbenannte Leseprobe des
+Notfall-Ordners stoppen den Bau. Die E-Mail-Anfrage bleibt bestehen.
+[Gegenprobe und Voraussetzungen](docs/CODEX-CLAUDE-UEBERGABE.md#pdf-zuordnung-vor-der-lieferung).
+
 ## Codex · Prüfsummen beim Kit-Download
 
 GEMESSEN am 30.12.2026 in Chromium mit simulierter Zahlung. Beide

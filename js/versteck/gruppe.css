@@ -1,0 +1,23 @@
+#gruppenrunde{position:fixed;inset:0;z-index:2147483600;background:#0b142b;color:#fff;display:flex;flex-direction:column;font:650 15px/1.35 system-ui;padding-top:env(safe-area-inset-top)}
+#gruppenrunde header,#gruppenrunde aside div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px}
+#gruppenrunde header{position:relative;inset:auto;flex:none;background:#1a2846;text-align:center;min-height:52px}
+#gruppenrunde strong{font-size:14px}
+#gruppenrunde button{min-height:42px;min-width:44px;padding:7px 12px;border-radius:14px;border:1px solid #ffffff33;background:#2c4065;color:white;font:700 14px system-ui;box-shadow:none;touch-action:manipulation}
+#gruppenrunde button:active{filter:brightness(1.25)}
+#gruppenrunde header button:last-child,#gruppenrunde .gold{background:#73f3d4;color:#10223b}
+#gruppenrunde main{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#gruppenrunde iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
+#gruppenrunde iframe.klein{inset:50% auto auto 50%;width:390px;height:720px;transform-origin:center}
+#gruppenrunde output,#gruppenrunde aside{position:absolute;z-index:3;background:#172744;border:1px solid #6680ac;border-radius:20px;box-shadow:0 12px 45px #02072199;padding:18px}
+#gruppenrunde aside{top:calc(60px + env(safe-area-inset-top));right:10px;max-height:75dvh;overflow:auto;min-width:min(290px,90vw)}
+#gruppenrunde aside div{border-top:1px solid #ffffff22}
+#gruppenrunde .eigen{color:#73f3d4}
+#gruppenrunde aside button{width:100%;margin-top:10px}
+#gruppenrunde [hidden]{display:none!important}
+#gruppenrunde canvas{position:relative;inset:auto;pointer-events:auto;touch-action:none;width:auto;height:auto;max-width:100%;max-height:100%;display:block;border-radius:18px}
+#gruppenrunde .platz{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#gruppenrunde .werte{display:flex;gap:5px;max-width:100%;overflow-x:auto;touch-action:pan-x;padding:6px}
+#gruppenrunde .werte span{white-space:nowrap;border-radius:12px;background:#202e4d;border-bottom:3px solid var(--farbe);padding:6px 10px;font-size:13px}
+#gruppenrunde .ziel{padding:7px;text-align:center;color:#d7e6ff;font-size:14px;max-width:550px}
+#gruppenrunde .wahl{display:flex;flex-wrap:wrap;gap:6px;padding:6px 6px max(10px,env(safe-area-inset-bottom));justify-content:center}
+#gruppenrunde .wahl button{padding:8px;font-size:13px}

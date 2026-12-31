@@ -746,6 +746,21 @@
       tabZeigen();
       dialog.close();
       o.frame.focus();
+      if((gruppenraum||initial==="spiele-duell")&&minis.has(game)&&host){
+        const mini=o.frame.contentWindow.MiniMix;
+        if(mini){
+          const fertig=mini.finish;
+          mini.finish=sieg=>{
+            if(active===o){
+              if(gruppenraum)dispatchEvent(new CustomEvent("partyresultat",{detail:{key:o.key,sieg}}));
+              else if([0,1,2].includes(sieg))dispatchEvent(new CustomEvent("duoErgebnis",{
+                detail:{spiel:o.key,sieg:sieg&&o.incoming?3-sieg:sieg}
+              }));
+            }
+            return fertig.call(mini,sieg);
+          };
+        }
+      }
       o.session.update("connected");
       if (zentrale) dispatchEvent(new CustomEvent("koopstand"));
     }
@@ -972,6 +987,7 @@
     return {
       wire,
       dispose,
+      zurLobby:()=>{if(zentrale)heim()},
       vorschlag,
       auswahl,
       verbunden: () => compatible && !active && wire.status === "connected",

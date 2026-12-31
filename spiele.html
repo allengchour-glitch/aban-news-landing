@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="aban Arcade">
-<link rel="apple-touch-icon" href="/icons/apple-touch-180.png">
+<link rel="apple-touch-icon" href="/icons/arcade-app-180.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"aban Arcade","url":"https://abannews.com/spiele.html","inLanguage":"de","about":"Kostenlose Browser-Spiele","publisher":{"@type":"Organization","name":"aban news"}}
 </script>
@@ -31,12 +31,13 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=5">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=20"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
 <script defer src="/js/arcade-team.js?v=11"></script>
-<script defer src="/js/arcade-hub.js?v=29"></script>
-<script defer src="/js/arcade-chat.js?v=4"></script>
+<script defer src="/js/arcade-gruppen.js?v=0e5ada5eab33"></script>
+<script defer src="/js/arcade-hub.js?v=cd7ccb1f8569"></script>
+<script defer src="/js/arcade-chat.js?v=88e9da84bffe"></script>
 <script type="module">
-import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=27";
+import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=99fc16a6c057";
 gruppenliste(document.getElementById("versteckGruppen"));
 </script>
 <style>
@@ -56,34 +57,117 @@ gruppenliste(document.getElementById("versteckGruppen"));
 #online h2{margin:0;font-size:22px}
 #online #treff{padding:0;font:inherit;background:none}
 #treff:after{display:none}
-#online #posten{min-height:44px;background:var(--gelb);color:#17132e;font-size:16px;font-weight:800;padding:8px 13px}
+#abend{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
+#abend>*{display:flex;align-items:center;justify-content:center;flex:1;padding:8px;white-space:nowrap;min-height:46px;border-radius:14px;background:#303d61;color:white;font-size:15px;font-weight:800}
+#abend #sofort{background:var(--gelb);color:#201729;flex:2}
+#online #posten{min-height:44px;background:transparent;color:var(--blau);font-size:16px;font-weight:800;padding:8px 13px}
 #online #posten[aria-pressed=true]{background:#313e5d;color:white}
 #sichtbarInfo,#leer,#meldung,#zurLobby{font-size:14px;line-height:1.4;color:var(--matt);margin-top:6px}
 #sichtbarInfo{gap:2px 8px}
 #verbergen,#zurLobby{color:var(--blau);font-weight:700;padding:6px 0}
 #meldung{color:var(--gelb)}
 #zurLobby{display:inline-block}
+#blatt #suchspiel{margin:16px 0}
+#blatt .suchStand{font-weight:700;color:var(--blau);margin:0 0 8px}
+#blatt #direktOnline{max-height:min(32dvh,230px)}
+#blatt #direktOnline strong{flex:none}
+#blatt #direktOnline li.frei button{border-color:#54dfbe80}
+#blatt #direktOnline li.frei strong{background:var(--blau);color:#0c242a}
+#blatt .suchGruppe{overflow-wrap:anywhere;font-size:15px}
+#blatt .suchGruppe:not(:empty){margin-top:12px}
+#blatt #jetztSuchen{margin-top:14px;width:100%}
+#blatt .suchHinweis{font-size:14px;margin:10px 0 0}
 #leute.spielerreihe li.frei button{border-color:#54dfbe80;background:#183743}
 #leute.spielerreihe li.frei strong{color:#0c242a;background:var(--blau)}
 #leute.spielerreihe strong{flex:none}
 #leute.spielerreihe button:disabled{opacity:.65}
 @media(max-width:420px){#online{padding:12px}#online h2{font-size:19px}#online #posten{font-size:14px;padding:8px 10px}#leute.spielerreihe button{gap:7px}#leute.spielerreihe .gesicht{width:38px;height:38px}}
 </style>
-<script defer src="/js/spielmenue.js?v=2"></script>
+<script defer src="/js/spielmenue.js?v=22f83f23136d"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/js/versteck/party.css?v=884267e83d1f">
+<style>
+.spiel .text p:not(.wer){display:none}
+.spiel .text h2{line-height:1.18;margin-bottom:5px}
+.spiel .text .wer{font-weight:650;line-height:1.36;font-size:15px}
+.spiel .bild img{transition:transform .34s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.spiel:hover .bild img{transform:scale(1.045)}}
+.spiel .tun .knopf{min-height:46px;line-height:1.25;white-space:normal}
+.spiel .tun .knopf:active{filter:brightness(.87)}
+@media(max-width:480px){.spiel .text{padding-block:11px 5px}.spiel .tun{padding-block:8px 14px}}
+#appZeile{display:flex;align-items:center;gap:12px}#sternenweg{min-width:0;flex:1}
+#appWeg{display:flex;align-items:center;gap:4px;min-height:44px;color:#85f5df;text-decoration:none;font-weight:750;font-size:14px}
+@media(display-mode:standalone){#appWeg{display:none}}
+@media(max-width:380px){#appZeile{gap:4px}#appWeg svg{display:none}#appWeg{min-width:44px;justify-content:center}}
+</style>
+<link rel="stylesheet" href="/js/versteck/treff.css?v=3b319085c96c">
+<script type="module" src="/js/versteck/treff.mjs?v=a695365777e9"></script>
+<link rel="stylesheet" href="/assets/arcade/app.css?v=9e38d6d58c71">
+<script>
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || new URLSearchParams(location.search).get("app")==="1")
+  document.documentElement.classList.add("arcadeApp");
+</script>
+<style>#duoZurueck[hidden]{display:none}#duoZurueck{display:flex;margin:10px 0;overflow-wrap:anywhere}</style>
 </head>
 <body data-menue="eigen">
+<nav id="appNav" aria-label="Arcade">
+  <button id="appSpiele" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 6l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-6 5-6Z M6 11h4m-2-2v4m7-1h.3m2-2h.3"/></svg>Spiele</button>
+  <button id="appStadt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M3 20V8l6 2V4l7-2v10l5-2v10M6 13v2m6-8v1m0 3v1m0 3v1m6-2v2"/></svg>Stadt</button>
+  <button id="appChat" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-6 4v-4a4 4 0 0 1-3-4V7a4 4 0 0 1 4-4Z M7 9h10M7 13h6"/></svg>Chat<b id="chatAnzahl"></b></button>
+  <button id="appFreunde" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20q0-6 7-6t7 6M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg>Freunde</button>
+  <button id="appProfil" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
+</nav>
+<script>
+document.getElementById("appProfil").onclick=()=>document.getElementById("ich").click();
+document.getElementById("appSpiele").onclick=()=>window.scrollTo(0,0);
+document.getElementById("appFreunde").onclick=()=>document.getElementById("freunde").click();
+document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLink").click();
+</script>
 <div class="wrap">
   <header class="kopf">
     <h1><a class="marke" href="/spiele.html">aban <span>Arcade</span></a></h1>
     <button type="button" id="ich" aria-label="Mein Profil"></button>
   </header>
 
+  <section id="stadt" hidden aria-label="Öffentliche 3D-Lobby">
+    <div id="platz">
+      <canvas id="stadtbild" tabindex="0" aria-label="Stadtplatz. Auf den Boden tippen oder mit den Pfeiltasten laufen."></canvas>
+      <div id="schilder"></div>
+      <div class="platzkopf">
+        <button id="dabei" aria-haspopup="dialog">Arcade City</button>
+        <button id="gross" aria-expanded="false">⛶ Größer</button>
+      </div>
+      <button id="laufen" aria-label="Zum Laufen ziehen"><i></i></button>
+      <div class="platzaktionen">
+        <button id="winken">👋 Winken</button>
+        <button id="reden" aria-describedby="stadtInfo" disabled>Mitreden</button>
+        <button id="aus" hidden>Auflegen</button>
+      </div>
+      <button id="hoeren" hidden>Ton starten</button>
+      <button id="zurListe" hidden>Spiele wählen</button>
+    </div>
+    <span id="stadtInfo" hidden>Öffentlicher Sprachchat für alle auf dem Platz. Schaltet dein Mikrofon ein.</span>
+    <div id="gruppenleiste" hidden>
+      <button id="mehrspieler">+ Gruppe</button>
+      <button id="wahlEnde" hidden>Abbrechen</button>
+      <button id="wahlLos" hidden>Spiel wählen</button>
+    </div>
+    <div id="hilfePlatz" role="status">Lade Stadtplatz …</div>
+    <dialog id="treffListe">
+      <h2>Auf dem Platz</h2>
+      <p>Alle mit aktivem Sprachchat können dich hören. Du kannst einzelne Stimmen stummschalten.</p>
+      <div id="anwesend"></div>
+      <button id="schliessen">Zurück</button>
+    </dialog>
+  </section>
   <section id="online" aria-labelledby="onlineTitel">
     <div class="lobbyKopf">
       <h2 id="onlineTitel"><span id="treff"><i></i><span id="zahl" role="status">Online</span></span></h2>
-      <button id="posten" type="button">Mitspieler suchen</button>
+      <button id="posten" type="button">Spiel wählen</button>
     </div>
-    <small id="oeffentlichInfo">Öffentlich spielen · Dein Spielname ist in der Gruppe sichtbar.</small>
+    <div id="abend"><button id="sofort">⚡ Sofort spielen</button><button id="kreise">Gruppe</button><a href="/versteck#pokal">🏆 Turnier</a></div>
+    <small id="oeffentlichInfo">Öffentlich mit deinem Spielnamen</small>
+    <button type="button" id="freunde" style="color:var(--blau);background:transparent;border:0;min-height:42px;font:inherit">★ Freunde</button>
     <div id="versteckGruppen" hidden></div>
     <div id="sichtbarInfo" hidden>
       <span id="sichtbarText" role="status"></span>
@@ -94,15 +178,19 @@ gruppenliste(document.getElementById("versteckGruppen"));
     <ul id="leute" hidden></ul>
     <p id="leer"></p>
     <button type="button" id="geh" class="knopf blau" hidden>Online gehen</button>
-    <a id="zurLobby" href="/spiele-duell#anfragen" hidden>Figur &amp; Benachrichtigungen →</a>
+    <a id="zurLobby" href="/spiele-duell#mitteilungen" hidden>Figur &amp; Benachrichtigungen →</a>
   </section>
   <div id="team" class="team" data-stand="allein">
     <div class="team-text"><p>Link teilen und gemeinsam das Spiel wechseln.</p></div>
     <div class="team-knoepfe"><button type="button" class="haupt">Zu zweit spielen</button></div>
   </div>
 
+  <a id="duoZurueck" href="/spiele-duell#duo" class="knopf blau" hidden></a>
+  <script defer src="/js/freundesraum.js?v=b08d27fa958a"></script>
   <div id="contBar" hidden><a id="contLink" class="knopf" href="/spiele.html"><span>Weiter mit <b id="contName"></b></span></a></div>
 
+  <nav id="partywege" aria-label="Mit Freunden"><a href="/versteck#party"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21l4-13 9 9z M14 10l3-3m-6 0 1-5m5 11 5-2M5 15l4 4M20 3v2m-1-1h2"/></svg>Party starten</a><a href="#stadt" id="stadtLink"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21h20M3 20V8l6 2V4l7-2v10l5-2v10M6 13v2m6-8v1m0 3v1m0 3v1m6-2v2"/></svg>Stadt öffnen</a></nav>
+  <div id="appZeile"><div id="sternenweg"></div><a href="/arcade-app" id="appWeg" aria-label="Arcade-App installieren" title="Arcade-App installieren"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>App</a></div>
   <div class="finder" role="search">
     <svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
     <input id="finden" type="search" autocomplete="off" placeholder="Suchen" aria-label="Spiel oder Genre suchen">
@@ -123,7 +211,7 @@ gruppenliste(document.getElementById("versteckGruppen"));
       <div class="text">
         <h2>Kritzelblitz</h2>
         <p class="wer">Online-Koop · Solo raten</p>
-        <p>Ein Wort, ein Stift, 45 Sekunden. Zeichnet und ratet abwechselnd für euren Teamrekord.</p>
+        <p>Ein Wort, ein Stift, 60 Sekunden. Zeichnet und ratet abwechselnd für euren Teamrekord.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/kritzelblitz.html" data-game-name="Kritzelblitz">Spielen</a>
@@ -411,7 +499,7 @@ gruppenliste(document.getElementById("versteckGruppen"));
 <dialog id="anmeldung" aria-label="Anmelden"><div><span class="marke" aria-hidden="true">aban <span>Arcade</span></span><div class="tafel"></div></div></dialog>
 <dialog id="blatt" aria-label="Zusammen spielen"></dialog>
 
-<script src="/js/arcade.js?v=2812"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script>
 // App installieren
 (function(){

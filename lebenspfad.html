@@ -179,12 +179,15 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
 <link rel="stylesheet" href="/css/lebenspfad.css?v=1676a2875fb1">
-<script src="/js/arcade.js?v=2812"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
-<script defer src="/js/arcade-chat.js?v=4"></script>
-<script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
-<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=88e9da84bffe"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 </head>
 <body>
 <div id="lpvig"></div>
@@ -260,22 +263,22 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 <div id="start" class="overlay edition" data-game="lebenspfad" style="--scene:url('/assets/arcade/lebenspfad.svg')">
   <div class="kicker">Ein Brettspiel für 1–4 Spieler</div>
   <h1>Lebenspfad</h1>
-  <p>Würfle dich durch acht Kapitel vom Kind bis ins hohe Alter. Aus deinen Entscheidungen entsteht am Ende deine Biografie.</p>
+  <p>Acht Kapitel. Wie wird dein Leben?</p>
   <div id="startStats" style="margin:2px 0 10px"></div>
-  <div style="font-size:.85rem;color:#9fb2ff">Wie viele spielen mit (ein Gerät, reihum)?</div>
+  <div style="font-size:.85rem;color:#9fb2ff">Spieler am Gerät</div>
   <label id="botRow" style="display:none;align-items:center;gap:8px;background:#fffdf6;border:2px solid #cbb8e8;border-radius:14px;padding:8px 14px;font-size:.82rem;color:#3a4252;cursor:pointer;font-weight:700;margin:6px auto 0;width:max-content">
-    <input type="checkbox" id="botChk" checked style="width:18px;height:18px;accent-color:#8a5acf"> 🤖 Gegen Robo spielen (empfohlen)</label>
+    <input type="checkbox" id="botChk" checked style="width:18px;height:18px;accent-color:#8a5acf"> Gegen Robo</label>
   <label id="botProfiRow" style="display:none;align-items:center;gap:8px;background:#fffdf6;border:2px solid #e8c87a;border-radius:14px;padding:8px 14px;font-size:.82rem;color:#3a4252;cursor:pointer;font-weight:700;margin:6px auto 0;width:max-content">
-    <input type="checkbox" id="botProfiChk" style="width:18px;height:18px;accent-color:#e8a33a"> 🧠 Robo spielt schlau — die Profi-Herausforderung</label>
+    <input type="checkbox" id="botProfiChk" style="width:18px;height:18px;accent-color:#e8a33a"> Robo · Profi</label>
   <div class="pselect" id="pselect"></div>
   <div id="nameRow" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0"></div>
-  <div id="charRow" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px"></div>
-  <button class="btn" id="startBtn">Leben beginnen ▶</button>
-  <button class="btn ghost" id="tutBtn" style="font-size:.88rem">❓ So geht's — Regeln für Anfänger</button>
+<details class="figuren"><summary>Figur &amp; Name</summary>  <div id="charRow" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px"></div></details>
+  <button class="btn" id="startBtn">Leben beginnen</button>
+  <button class="btn ghost" id="tutBtn" style="font-size:.88rem">Spielregeln</button>
   <label style="display:inline-flex;align-items:center;gap:8px;background:#fffdf6;border:2px solid #e0cba0;border-radius:14px;padding:8px 14px;font-size:.82rem;color:#3a4252;cursor:pointer;font-weight:700;margin-top:6px">
     <input type="checkbox" id="adultChk" checked style="width:18px;height:18px;accent-color:#e84a3a;display:none"> <span style="color:#8a6a3a;font-weight:700">🎭 Echtes-Leben-Modus (immer an): frecher Humor & echte Risiken — auch der Tod kann mitspielen.</span></label>
   <label style="display:inline-flex;align-items:center;gap:8px;background:#fffdf6;border:2px solid #a8d0e8;border-radius:14px;padding:8px 14px;font-size:.82rem;color:#3a4252;cursor:pointer;font-weight:700;margin-left:6px">
-    <input type="checkbox" id="kurzChk" style="width:18px;height:18px;accent-color:#2f8cff"> ⚡ Schnelles Leben — 4 Kapitel, ~10 Min</label>
+    <input type="checkbox" id="kurzChk" style="width:18px;height:18px;accent-color:#2f8cff"> Kurzspiel · 4 Kapitel</label>
   <div id="netBox" style="margin-top:14px;padding:12px;border:2px dashed rgba(90,140,200,.45);border-radius:14px;max-width:480px">
     <div style="font-weight:800;color:#2a6ab0">🌐 Online-Koop (2–4 Spieler, je ein Gerät)</div>
     <div id="netSetup" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center">
@@ -1396,7 +1399,7 @@ function snap(pi,ic,cap){ // pi=Spieler-Index · ic=Emoji-Motiv · cap=Bildunter
   var ci=chapterOf(p.tile),stg=ageStage(ci);
   p.album.push({ic:ic,cap:cap,ch:ci,age:AGE_NAME[stg],rot:POL_ROTS[p.album.length%POL_ROTS.length]});
   if(p.album.length>40)p.album.shift(); // Deckel gegen Save-Bloat
-  if(pi===G.turn){albumBadge();snapPling();
+  if(pi===G.turn){globalThis.Sternpass?.punkt();albumBadge();snapPling();
     var fl=document.getElementById("snapFlash");
     if(fl&&OPT.motion){fl.style.transition="none";fl.style.opacity="0.55";
       requestAnimationFrame(function(){fl.style.transition="opacity .55s ease-out";fl.style.opacity="0";});}}

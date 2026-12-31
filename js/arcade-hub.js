@@ -30,7 +30,7 @@
     } catch { return { liste: [], aktiv: "" }; }
   }
   let D = lies();
-  const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); return true; } catch { return false; } };
+  const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); window.Freundesraum?.karte(); return true; } catch { return false; } };
   const ich = () => D.liste.find((p) => p.id === D.aktiv);
 
   const el = (tag, klasse, text) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (text) e.textContent = text; return e; };
@@ -114,6 +114,7 @@
     tafel.append(f);
   }
   async function rein(p, online, wo = tafel.querySelector(".fehler")) {
+    if(D.aktiv && D.aktiv!==p.id && O.sichtbar)await O.abmelden();
     D.aktiv = p.id;
     p.online = online;
     D.liste = D.liste.map((q) => (q.id === p.id ? p : q));
@@ -255,7 +256,7 @@
     taste.disabled=true;
     taste.textContent="Suche läuft …";
     try{
-      const {raeume,passend,beitreten}=await import("/js/versteck/oeffentlich.mjs?v=27");
+      const {raeume,passend,beitreten}=await import("/js/versteck/oeffentlich.mjs?v=99fc16a6c057");
       const offen=passend(await raeume(),spiel);
       if(offen)return beitreten(offen.id);
       sessionStorage.setItem("arcadeGruppenstart",spiel);
@@ -269,6 +270,52 @@
         knopf("Zu zweit suchen",()=>schalten(spiel)));
     }
   }
+  $("sofort").onclick=async e=>{
+    if(wechselt||schreibt)return;
+    const b=e.currentTarget;
+    b.disabled=true;b.textContent="Suche …";
+    try{
+      const {raeume,beitreten}=await import("/js/versteck/oeffentlich.mjs?v=99fc16a6c057");
+      const rang={wartet:0,platz:1,ende:2,verstecken:3};
+      const gruppen=(await raeume()).filter(g=>g.namen.length<12&&O.SPIELE[g.spiel]&&g.spiel!=="minis")
+        .sort((a,b)=>(rang[a.phase]??4)-(rang[b.phase]??4)||b.namen.length-a.namen.length);
+      const frei=!O.gestoert&&O.leute?.find(p=>!p.self&&!p.inaktiv&&p.lobby==="frei");
+      if(frei&&(!gruppen.length||!(gruppen[0].phase in rang)))return await direkt(frei,b);
+      if(gruppen.length)return beitreten(gruppen[0].id);
+      // Gleicher Tagesfavorit, damit gleichzeitig Suchende zusammenfinden.
+      const pool=["pong","kritzelblitz","minigolf","vier-gewinnt","racer","versteck"].filter(k=>O.SPIELE[k]);
+      await gruppenstart(pool[Math.floor(Date.now()/86400000)%pool.length],b);
+    }catch{hinweis("Suche gerade nicht erreichbar. Bitte erneut versuchen.")}
+    finally{b.disabled=false;b.textContent="⚡ Sofort spielen";delete b.dataset.vorher}
+  };
+  function kreise(){
+    const gruppen=window.ArcadeGruppen,inhalt=el("div","stapel"),fehler=el("p","fehler");
+    const link=(name,hash,stil="blau")=>{
+      const a=el("a","knopf "+stil,name);a.href="/versteck#"+hash;return a;
+    };
+    for(const g of gruppen.liste()){
+      const zeile=el("div","aktionen");
+      const weg=knopf("×",()=>{
+        if(!confirm("Gruppe auf diesem Gerät vergessen?"))return;
+        if(gruppen.vergessen(g.code))kreise();else fehler.textContent="Speicher nicht verfügbar.";
+      });
+      weg.setAttribute("aria-label",g.name+" vergessen");
+      zeile.append(knopf(g.name+" · "+(g.host?"Öffnen":"Beitreten"),()=>{
+        if(!gruppen.oeffnen(g))fehler.textContent="Gruppe nicht mehr gespeichert.";
+      },"knopf gelb"),weg);
+      inhalt.append(zeile);
+    }
+    inhalt.append(link("Private Gruppe erstellen","kreis","gelb"),link("Party mit Abstimmung","party"),link("🏆 Turnier · 3 Runden","pokal"));
+    try{
+      const pokale=JSON.parse(localStorage.getItem("arcadePokale1."+(ich()?.id||"gast")))||[];
+      if(pokale.length){
+        inhalt.append(el("h3","","Letzte Turniere"));
+        for(const q of pokale.slice(0,3))inhalt.append(el("p","",new Date(q.um).toLocaleDateString("de-DE")+" · Platz "+q.platz+" · "+q.punkte+" Punkte"));
+      }
+    }catch{}
+    blatt(el("h2","","Freundesgruppen"),inhalt,fehler,el("p","","2–12 Personen · Auf diesem Gerät gespeichert. Die Spielleitung öffnet die Gruppe zuerst."));
+  }
+  $("kreise").onclick=kreise;
   function gruppenwahl(wahl=""){
     const feld=el("select","feld");
     feld.id="suchspiel";
@@ -281,8 +328,26 @@
     feld.value=wahl || offen?.spiel || "kritzelblitz";
     const los=knopf("Jetzt suchen",e=>gruppenstart(feld.value,e.currentTarget),"knopf gelb gross");
     los.id="jetztSuchen";
-    blatt(el("h2","","Öffentlich spielen"),feld,
-      el("p","","Dein Spielname ist sichtbar. Wähle ein Spiel, um direkt beizutreten oder einen offenen Raum zu starten."),los);
+    const info=el("p","suchStand"),liste=el("ul","spielerreihe"),gruppe=el("div","suchGruppe");
+    liste.id="direktOnline";
+    liste.setAttribute("aria-label","Mitspieler online");
+    info.setAttribute("role","status");
+    function aktualisieren(){
+      if(!fenster.open||!liste.isConnected)return;
+      const leute=O.gestoert?[]:(O.leute||[]).filter(q=>!q.self&&!q.inaktiv);
+      const text=O.gestoert?"Liste nicht erreichbar":!O.leute?"Lade Mitspieler …":
+        leute.length?leute.length+" Mitspieler online":"Keine weiteren Spieler online";
+      if(info.textContent!==text)info.textContent=text;
+      spielerListe(liste,leute,feld.value);
+      const raum=gruppenOnline.find(g=>g.spiel===feld.value&&g.namen.length<12);
+      gruppe.textContent=raum?"Offene Gruppe · "+raum.namen.join(", "):"";
+      if(!los.disabled)los.textContent=raum?"Gruppe beitreten":"Jetzt suchen";
+    }
+    blatt(el("h2","","Öffentlich spielen"),feld,info,liste,gruppe,los,
+      el("p","suchHinweis","Beim Spielen ist dein Spielname sichtbar."));
+    fenster.aktualisiereSuche=feld.onchange=aktualisieren;
+    aktualisieren();
+    O.auffrischen();
   }
   // Pro Paar startet nur ein Gerät die Verbindung, auch bei gleichzeitigem Tippen.
   function abgleichen(){
@@ -359,6 +424,7 @@
 
   /* ---------- Kopf und Liste ---------- */
   function status(q) {
+    if(q.inaktiv)return "Zuletzt aktiv";
     if (q.lobby) return q.lobby === "frei" ? O.SPIELE[q.spiel]?.n || "Platz frei" : "Besetzt";
     return aktuell(q) ? "Sucht · " + O.SPIELE[q.suche.spiel].n : O.SPIELE[q.spiel]?.n || "Online";
   }
@@ -368,16 +434,107 @@
     kopf.append(O.gesicht(q.bild),text);
     return kopf;
   }
-  function spielerListe(ul, leute) {
-    const sortiert = [...leute].sort((a,b) => Number(b.lobby==="frei")-Number(a.lobby==="frei") || Number(a.lobby==="voll")-Number(b.lobby==="voll") || a.name.localeCompare(b.name,"de")).slice(0,80);
+  // Spielnamen sind lokal gemerkte Favoriten, keine verifizierten Konten.
+  function treff(){
+    const key="insel3d."+(ich()?.id||"gast");
+    let profil={};
+    try{profil=JSON.parse(localStorage.getItem(key))||{}}catch{}
+    const namen=profil.freunde||[],zuletzt=profil.zuletzt||[];
+    const online=(O.leute||[]).filter(p=>!p.self);
+    const zeilen=[el("h2","","Freunde"),knopf("Freundesgruppen",kreise,"knopf gelb")];
+    const verwalten=el("a","knopf blau","Freunde hinzufügen und verwalten");
+    verwalten.href="/spiele-duell#freunde";
+    const duo=window.Freundesraum?.lesen();
+    if(duo){
+      const link=el("a","knopf gelb","Freundesraum · "+duo.name);
+      link.href="/spiele-duell#duo";zeilen.push(link);
+    }
+    const favoriten=Array.isArray(profil.favoriten)?profil.favoriten:[];
+    if(O.sichtbar)for(const f of [...(O.freunde||[])].sort((a,b)=>Number(favoriten.includes(b.id))-Number(favoriten.includes(a.id)))){
+      const da=online.find(p=>p.id===f.id);
+      const taste=knopf(f.name+" · "+(da?.lobby==="voll"?"Besetzt":da?"Einladen":"Offline einladen"),async()=>{
+        taste.disabled=true;
+        try{if(!await O.anfragen(f,false,true))throw Error()}
+        catch{taste.disabled=false;taste.textContent=f.name+" · Erneut versuchen"}
+      },"knopf gelb");
+      taste.disabled=da?.lobby==="voll";
+      const reihe=el("div","aktionen");
+      const aktiv=favoriten.includes(f.id);
+      const stern=knopf(aktiv?"★":"☆",()=>{
+        profil.favoriten=aktiv?favoriten.filter(id=>id!==f.id):[f.id,...favoriten].slice(0,60);
+        speichern();
+      },"knopf");
+      stern.setAttribute("aria-pressed",String(aktiv));
+      stern.setAttribute("aria-label",f.name+" als Favorit");
+      reihe.append(stern,taste);zeilen.push(reihe);
+      if(da?.inaktiv)zeilen.push(el("small","","Zuletzt aktiv"));
+      else if(da&&O.SPIELE[da.spiel]?.n)zeilen.push(el("small","","Spielt gerade · "+O.SPIELE[da.spiel].n));
+    }
+    zeilen.push(verwalten,el("h3","","Gemerkte Spielnamen"),el("small","","Nur auf diesem Gerät. Namen können mehrfach vorkommen."));
+    const anfang=zeilen.length;
+    const speichern=()=>{
+      try{localStorage.setItem(key,JSON.stringify(profil))}catch{}
+      treff();
+    };
+    for(const n of new Set([...namen,...zuletzt,...online.map(q=>q.name)])){
+      const q=online.find(q=>q.name===n),raum=gruppenOnline.find(g=>g.namen.includes(n));
+      const reihe=el("div","aktionen");
+      const stern=knopf(namen.includes(n)?"★":"☆",()=>{
+        profil.freunde=namen.includes(n)?namen.filter(m=>m!==n):[n,...namen].slice(0,60);
+        speichern();
+      },"knopf");
+      stern.setAttribute("aria-label",n+" merken");
+      const b=knopf(n+" · "+(q?"Online":raum?"In Gruppe":zuletzt.includes(n)?"Zuletzt gespielt":"Offline"),()=>{
+        if(q)person(q);
+        else if(raum){
+          try{sessionStorage.setItem("versteckBeitritt",raum.id)}catch{}
+          location.assign("/versteck#offen-"+raum.id);
+        }
+      },"knopf");
+      b.disabled=!q&&!raum;
+      reihe.append(stern,b);zeilen.push(reihe);
+    }
+    if(zeilen.length===anfang)zeilen.push(el("p","","Sobald jemand online ist, kannst du hier einen Stern vergeben."));
+    zeilen.push(knopf("Online-Hinweise · "+(profil.hinweise?"An":"Aus"),()=>{
+      profil.hinweise=!profil.hinweise;speichern();
+    },"knopf"),knopf("Bitte nicht stören · "+(O.ruhe?"An":"Aus"),()=>{
+      O.ruhe=!O.ruhe;treff();
+    },"knopf"));
+    const push=el("a","knopf blau","Einladungen aufs Handy");
+    push.href=$("zurLobby").href;zeilen.push(el("p","","Ruhe pausiert Hinweise auf der Spieleseite. Handy-Mitteilungen stellst du separat ein."),push);
+    for(const q of O.stumme())zeilen.push(knopf(q.name+" wieder zulassen",()=>{O.laut(q.id);treff()},"leise"));
+    blatt(...zeilen);
+  }
+  let vorherige,letztesProfil;
+  function hinweise(p,liste){
+    let profil;
+    try{profil=JSON.parse(localStorage.getItem("insel3d."+p.id))}catch{}
+    const da=new Set([...liste.filter(q=>!q.self).map(q=>q.name),...gruppenOnline.flatMap(g=>g.namen)]);
+    const namen=profil?.freunde||[];
+    const an=namen.filter(n=>da.has(n)&&n!==p.name);
+    $("freunde").textContent="★ Freunde"+(an.length?" · "+an.length+" online":"");
+    if(letztesProfil===p.id&&vorherige&&profil?.hinweise&&!O.ruhe){
+      const neu=an.filter(n=>!vorherige.has(n));
+      if(neu.length)O.zettel({titel:neu.join(", ")+" online",text:"Auf der Spieleseite",knoepfe:[["Freunde",treff,1]]});
+    }
+    if(!O.gestoert&&O.leute){vorherige=da;letztesProfil=p.id}
+  }
+  $("freunde").onclick=treff;
+  function spielerListe(ul, leute, spiel="") {
+    const passt=q=>Number(!!spiel&&q.lobby!=="voll"&&(q.spiel===spiel||aktuell(q)&&q.suche.spiel===spiel));
+    const sortiert = [...leute].sort((a,b) => passt(b)-passt(a) || Number(b.lobby==="frei")-Number(a.lobby==="frei") || Number(a.lobby==="voll")-Number(b.lobby==="voll") || a.name.localeCompare(b.name,"de")).slice(0,80);
     const stand = JSON.stringify(sortiert.map(q => [q.id,q.name,q.bild,q.lobby,status(q)]));
     if (ul.stand === stand) return;
     ul.stand = stand;
     ul.classList.add("spielerreihe");
     ul.replaceChildren(...sortiert.map(q => {
-      const haupt = ul === $("leute");
+      const haupt = ul === $("leute") || ul.id==="direktOnline";
       const li = el("li",q.lobby === "frei" ? "frei" : "");
-      const k = knopf("", () => haupt && q.lobby !== "voll" ? direkt(q,k) : person(q), "");
+      const k = knopf("", () => {
+        if(!haupt||q.lobby==="voll")return person(q);
+        if(ul.id==="direktOnline")zu();
+        return direkt(q,k);
+      }, "");
       const text = el("span");
       text.append(el("b","",q.name),el("small","",status(q)));
       k.append(O.gesicht(q.bild),text,el("strong","",!haupt || q.lobby === "voll" ? "Profil" : q.lobby === "frei" ? "Beitreten" : "Anfragen"));
@@ -393,10 +550,11 @@
     w.append(el("b", "", p.name), stand);
     b.replaceChildren(O.gesicht(p.bild), w);
     const liste = (O.leute || []).filter(q => !q.self || O.sichtbar);
+    hinweise(p,liste);
     const treffer = liste.filter(q => passt([q.name,O.SPIELE[q.spiel]?.n,O.SPIELE[q.suche?.spiel]?.n].join(" "),$("personen").value));
     const andere = treffer.filter(q => !q.self);
     if (!O.sichtbar && platz !== null) { platz = null; hinweis(""); }
-    $("posten").textContent = platz === null ? "Mitspieler suchen" : "Suche stoppen";
+    $("posten").textContent = platz === null ? "Spiel wählen" : "Suche stoppen";
     $("posten").setAttribute("aria-pressed",String(platz !== null));
     $("personen").hidden = !liste.some(q=>!q.self) && !$("personen").value;
 
@@ -412,21 +570,22 @@
       online.textContent = frei ? "Beitreten" : n ? "Online · " + n + (n === 1 ? " sucht" : " suchen") :
         "Öffentlich";
     }
-    $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" : (liste.filter(q => !q.self).length + Number(O.sichtbar)) + " online";
-    if(gruppenOnline.length){
-      const n=gruppenOnline.reduce((sum,g)=>sum+g.namen.length,0);
-      $("zahl").textContent=n+" in Gruppen";
-    }
-    $("oeffentlichInfo").hidden=!!gruppenOnline.length;
+    const onlineZahl=liste.filter(q=>!q.self&&!q.inaktiv).length+Number(O.sichtbar);
+    const imRaum=gruppenOnline.reduce((n,g)=>n+g.namen.length,0);
+    // Die Raumliste kennt keine Profil-IDs. Beide Gruppen können sich überschneiden.
+    $("zahl").textContent = O.gestoert ? "Liste offline" : !O.leute ? "Lobby" :
+      imRaum&&!onlineZahl ? imRaum+(gruppenOnline.length===1?" im Raum":" in Räumen") : onlineZahl+" online";
+    const offen=gruppenOnline.filter(g=>g.namen.length<12).length;
+    $("oeffentlichInfo").textContent=(offen?offen+(offen===1?" offener Raum":" offene Räume")+" · ":"")+"Öffentlich mit deinem Spielnamen";
     $("leute").hidden = !andere.length;
     spielerListe($("leute"),andere);
     fenster.profilListe?.();
     $("leer").textContent = O.gestoert ? "Die Liste lädt gerade nicht. Ich versuche es weiter."
-      : !O.leute ? "Ich schaue nach, wer da ist …"
+      : !O.leute ? "Lade Spieler …"
       : $("personen").value && !andere.length ? "Keine weiteren Treffer."
-      : !andere.length && !gruppenOnline.length && platz===null ? "Gerade ist niemand sonst da. Starte eine öffentliche Suche." : "";
+      : !andere.length && !gruppenOnline.length && platz===null ? "Noch niemand da." : "";
     const wartet = anmeldungLaeuft?.profil === p && !O.sichtbar;
-    $("geh").hidden = O.sichtbar || wartet || !!gruppenOnline.length;
+    $("geh").hidden = O.sichtbar || wartet;
     $("sichtbarInfo").hidden = !O.sichtbar && !wartet;
     $("sichtbarText").textContent = wartet ? "Verbindung zur Lobby …" :
       O.sichtbar ? "Öffentlich sichtbar als " + O.spielname + "." : "";
@@ -461,7 +620,11 @@
     }
     if (!O.sichtbar) st.append(knopf("Online gehen",async () => { if (await online_an()) $("ich").click(); },"knopf gelb"));
     st.append(aktionen,titel,liste,leer,knopf(platz === null ? "Öffentliche Lobby erstellen" : "Lobby schließen", () => $("posten").click()),mehr);
-    extras.append(knopf("Spielraum & Benachrichtigungen", () => { zu(); $("zurLobby").click(); }));
+    aktionen.append(knopf("Freunde einladen",async()=>{
+      if(anmeldungLaeuft)await anmeldungLaeuft.auftrag;
+      location.assign("/spiele-duell#freunde");
+    }));
+    aktionen.append(knopf("Handy-Mitteilungen", () => { zu(); $("zurLobby").click(); }));
     if (window.AbanTeam) extras.append(knopf("Privaten Einladungslink teilen", () => { zu(); window.AbanTeam.einladen(); }));
     extras.append(knopf("Name und Figur ändern", () => { zu(); anmeldung(p); }),
       knopf("Profil wechseln", async () => { zu(); await O.abmelden(); D.aktiv = ""; sichern(); anmeldung(); }));
@@ -485,7 +648,7 @@
     }
     if (D.liste.length > 1) extras.append(knopf("Profil löschen", (e) => {
       if (e.target.textContent !== "Wirklich löschen?") { e.target.textContent = "Wirklich löschen?"; return; }
-      zu(); O.abmelden(); D.liste = D.liste.filter((q) => q.id !== p.id); D.aktiv = ""; sichern(); anmeldung();
+      zu(); O.abmelden(); localStorage.removeItem("arcadeFreundProfil:"+p.id); localStorage.removeItem("duoPlatz1."+p.id); D.liste = D.liste.filter((q) => q.id !== p.id); D.aktiv = ""; sichern(); anmeldung();
     }, "leise"));
     aktualisieren();
     blatt(kopf,st);
@@ -512,19 +675,52 @@
   const bildVon = (spiel) => spiel === "orbital" ? bildVon("flug") : O.SPIELE[spiel]?.mini ? bildVon("minis") : document.querySelector(`.spiel[data-spiel="${spiel}"] img`)?.getAttribute("src");
   const mitTeam = (spiel) => window.AbanTeam?.verbunden && (O.SPIELE[spiel]?.t || ["tempel", "flug", "survivor", "lebenspfad", "jump", "rallye", "wacht", "rift", "menschheit"].includes(spiel));
 
-  function person(q) {
+  $("stadtbild")?.addEventListener("stadt-spielen", e => {
+    const leute=e.detail.ids.map(id=>O.leute?.find(a=>!a.self && a.stadt && "aban-city-"+a.stadt===id));
+    if(O.sichtbar && leute.length && leute.every(Boolean))person(leute[0],{...e.detail,leute});
+  });
+  async function gruppeEinladen(spiel,leute,fehler){
+    const art="gruppe"+spiel;
+    if(unterwegs||!O.SPIELE[art]?.gruppe||leute.length>=O.SPIELE[art].max)return;
+    unterwegs=true;
+    const code=crypto.randomUUID().replaceAll("-","");
+    try{
+      const start={code,spiel,anzahl:leute.length+1};
+      sessionStorage.setItem("stadtStart",JSON.stringify(start));
+      fehler.textContent="Einladungen werden gesendet …";
+      const resultate=await Promise.allSettled(leute.map(p=>O.sende(p.id,"einladung",art,code)));
+      const fehlt=leute.filter((_,i)=>resultate[i].status==="rejected");
+      if(fehlt.length===leute.length)throw Error();
+      start.anzahl-=fehlt.length;
+      start.fehlt=fehlt.map(p=>p.name);
+      sessionStorage.setItem("stadtStart",JSON.stringify(start));
+      merken(O.SPIELE[spiel].p,O.SPIELE[spiel].n);
+      location.assign("/versteck#stadtStart");
+    }catch{
+      fehler.textContent="Einladung fehlgeschlagen. Bitte erneut versuchen.";
+    }finally{unterwegs=false}
+  }
+  function person(q, ausStadt=false) {
+    const gruppe=ausStadt && ausStadt.leute.length>1;
     const kopf = profilkopf(q,status(q)), g = el("div","kacheln spielwahl"), fehler = el("p","fehler"), st = el("div","stapel");
     fehler.setAttribute("role","alert");
     const senden = spiel => {
-      const jetzt = O.leute?.find(a => a.id === q.id && !a.self);
-      if (!jetzt) { fehler.textContent = q.name + " ist nicht mehr online."; return; }
-      einladen(spiel,[jetzt],fehler);
+      const liste=[];
+      for(const p of ausStadt.leute||[q]){
+        const jetzt=O.leute?.find(a=>a.id===p.id&&!a.self);
+        if(!jetzt || (ausStadt && (!O.sichtbar || !ausStadt.da("aban-city-"+p.stadt) || jetzt.stadt!==p.stadt || jetzt.lobby==="voll"))){
+          fehler.textContent=p.name+" ist gerade nicht verfügbar.";return;
+        }
+        liste.push(jetzt);
+      }
+      if(gruppe)return gruppeEinladen(spiel,liste,fehler);
+      einladen(spiel,liste,fehler);
     };
     if (!O.sichtbar) {
       st.append(knopf("Online gehen und einladen", async () => { if (await online_an()) person(q); }, "knopf gelb gross"));
       return blatt(kopf, st);
     }
-    const gesucht = aktuell(q) && q.suche.spiel;
+    const gesucht = !ausStadt && aktuell(q) && q.suche.spiel;
     const gruppen = el("div", "aktionen");
     const filtern = art => {
       for (const b of g.children) b.hidden = !!art && !(b.dataset.titel === "flug" ? "Koop" : modus[b.dataset.titel]).includes(art);
@@ -535,15 +731,48 @@
       b.dataset.art = art;
       gruppen.append(b);
     }
-    for (const spiel of Object.keys(O.SPIELE)) {
-      if (spiel === gesucht || O.SPIELE[spiel].mini) continue;
+    const spiele=Object.keys(O.SPIELE);
+    if (ausStadt) {
+      let zuletzt;
+      try { zuletzt=JSON.parse(localStorage.getItem("aban_last_game"))?.href?.split(/[?#]/)[0]; } catch {}
+      const rang=id=>O.SPIELE[id].p===zuletzt ? 0 : id==="versteck" ? 1 : 2;
+      spiele.sort((a,b)=>rang(a)-rang(b));
+    }
+    for (const spiel of spiele) {
+      if (spiel === gesucht || (!gruppe && O.SPIELE[spiel].mini)) continue;
+      if(gruppe && !(O.SPIELE["gruppe"+spiel]?.max>ausStadt.leute.length))continue;
       const b = knopf("", () => senden(spiel), ""), i = el("img");
       b.dataset.titel = spiel;
+      if (ausStadt) i.onerror=()=>i.remove();
       i.src = bildVon(spiel); i.alt = ""; i.loading = "lazy";
-      b.append(i, el("span", "", spiel === "flug" ? "Aether Run · Koop" : spiel === "orbital" ? "Aether Run · Duell" : O.SPIELE[spiel].n + " · " + modus[spiel]));
+      b.append(i, el("span", "", gruppe ? O.SPIELE[spiel].n : spiel === "flug" ? "Aether Run · Koop" : spiel === "orbital" ? "Aether Run · Duell" : O.SPIELE[spiel].n + " · " + modus[spiel]));
+      if(gruppe){
+        const mini=O.SPIELE[spiel].mini;
+        const vier=["traumhaus","jump","wacht","rallye","rift","lebenspfad"].includes(spiel);
+        const art=mini?"Zwei Teams":vier?(ausStadt.leute.length>3?"Mehrere Tische":"Gemeinsam"):
+          ["wort","bruecke","sprung","racer"].includes(spiel)?"Rangliste":spiel==="versteck"?"Gemeinsam":"Gruppenvariante";
+        b.lastChild.append(el("small","gruppenart",art));
+        if(mini)i.remove();
+      }
       g.append(b);
     }
     filtern("");
+    if (ausStadt) {
+      const titel=el("h2","",gruppe?"Ihr seid "+(ausStadt.leute.length+1):"Mit "+q.name+" spielen");
+      const mehr=knopf(gruppe?"Auswahl ändern":"+ Weitere auswählen",()=>{zu();ausStadt.mehr()},"knopf blau stadtMehr");
+      const namen=el("p","",gruppe?"Du · "+ausStadt.leute.map(p=>p.name).join(" · "):"");
+      const tipp=el("p","","Spiel antippen und einladen");
+      if(gruppe){
+        const suche=el("input","gruppensuche");
+        suche.type="search";suche.placeholder="Spiel suchen";
+        suche.setAttribute("aria-label",suche.placeholder);
+        suche.oninput=()=>{
+          for(const b of g.children)b.hidden=!b.textContent.toLowerCase().includes(suche.value.trim().toLowerCase());
+        };
+        return blatt(titel,namen,mehr,tipp,suche,fehler,g);
+      }
+      return blatt(titel,namen,mehr,tipp,fehler,g);
+    }
     const chat = knopf("Chat öffnen", () => { zu(); window.ArcadeChat.zeige(q); }, "knopf blau");
     const aktionen = el("div","aktionen");
     aktionen.append(chat,knopf("Winken", async (e) => {

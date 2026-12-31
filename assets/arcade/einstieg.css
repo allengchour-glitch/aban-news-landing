@@ -1,0 +1,13 @@
+body:has(:is(#start,#ov).edition:not(.hide):not([hidden]):not([style*="display: none"])) #arcadeChat.spielchat,
+body[data-blatt="titel"] #arcadeChat.spielchat{top:max(10px,env(safe-area-inset-top))!important}
+.edition details{width:min(420px,94%);margin:8px auto;color:#f7f9ff}
+.edition details summary{padding:12px 8px;min-height:44px;color:var(--accent);cursor:pointer;font:700 16px/1.4 system-ui}
+body .knopf.blau{background:#006686}
+body .fuss{margin-bottom:26px}
+body .fuss a,body #recht a{display:inline-flex;align-items:center;min-height:28px}
+#lobby #slots .slot .element{min-height:28px}
+@media(max-width:520px){
+  #ov.edition[data-game="neon-wildnis"] #charPrev{max-height:126px;width:auto}
+  #ov.edition[data-game="neon-wildnis"] #charLbl{margin-top:12px}
+  #start.edition[data-game="neon-racer"] #startBtn{margin-top:12px}
+}

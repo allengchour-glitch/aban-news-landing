@@ -31,6 +31,7 @@ haben denselben Fehler, die Weiterleitung führt dort aber auf eine passende Sei
 
 ### Stand der Fabrik
 - 7 Seiten seit 03.12., alle Art «Offerte». 53 Themen offen, höchstens 2 je Woche: Das letzte käme Anfang Juli 2027.
+  Nachtrag: Der Vorlagen-Lauf schrieb am 30.12. um 11:50 UTC die achte Seite (Sanitär). Beim Zusammenführen am 31.12. neu erzeugt: 8 Seiten, 52 offen.
 - `naechstes_thema` nimmt das erste Thema ohne Seite. **Neue Themen gehören darum vor das erste offene**, am Ende der Liste wirken sie ein halbes Jahr lang nicht.
 - Eine neue Art auch in `ARTEN` (`automation/vorlagen_artikel.py`) eintragen, sonst wird der Test rot.
 

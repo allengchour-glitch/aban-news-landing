@@ -71,12 +71,17 @@
   #pauseResume{min-height:48px;padding:12px 24px;border:0;border-radius:14px;background:#7de3ff;color:#102638;font:900 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/neon-park.css?v=60b6a961230e">
-<script src="/js/arcade.js?v=2812"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
-<script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
-<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=88e9da84bffe"></script>
 </head>
 <body>
 
@@ -108,11 +113,11 @@
 <div id="showLight"></div>
 <div id="ov" class="edition" data-game="neon-park" style="--scene:url('/assets/arcade/neon-park.svg')">
   <h1>Neon-Park</h1>
-  <p>Der Park ist noch dunkel. Bringt alle vier Fahrgeschäfte zum Laufen und eröffnet die Lichtshow am Stern auf dem Hauptplatz.</p>
-  <button class="big" id="bCoop">Online zu zweit spielen</button>
+  <p>Starte vier Fahrgeschäfte für die Lichtshow.</p>
+  <button class="big" id="bCoop">Zu zweit online</button>
   <button class="big" id="bSolo">Allein starten</button>
   <details>
-    <summary>So steuerst du die Fahrten</summary>
+    <summary>Steuerung</summary>
     <p>Gehe mit WASD oder den Pfeiltasten zum Pult. Mit der Maus drehst du den Blick. Drücke E und regle mit Q und R. Auf dem Handy ziehst du zum Gehen und Schauen und tippst am Pult auf Start.</p>
     <p>Regle den Kettenflieger, lenke die Teetassen, dosiere den Schwung des Piratenschiffs und bremse die Achterbahn. Halte die Anzeige jeweils im grünen Bereich.</p>
   </details>
@@ -490,7 +495,27 @@ GAST_MODELLE.forEach(function(datei,mi){
     fertig++;fortschritt();
   },undefined,function(){fertig++;fortschritt();});
 });
+// Bei gleicher Gästezahl bekommen längere Wege mehr Platz zwischen den Figuren.
+function verteileGaeste(){
+  ROUTEN.forEach(function(weg,r){
+    var gruppe=GAESTE.filter(function(gast){return gast.r===r;});
+    var laengen=weg.map(function(a,i){
+      var b=weg[(i+1)%weg.length];return Math.hypot(a[0]-b[0],a[1]-b[1]);
+    });
+    var umfang=laengen.reduce(function(a,b){return a+b;},0);
+    gruppe.forEach(function(q,i){
+      var rest=umfang*(i+.5)/gruppe.length,j=0;
+      while(j<laengen.length-1 && rest>=laengen[j])rest-=laengen[j++];
+      q.seg=j;q.f=rest/laengen[j];
+      q.v=.95+.12*r;
+      if(r===4)q.spur=(i%3-1)*.68;
+    });
+  });
+}
+var verteilt=0;
 function bewegeGaeste(dt,t){
+  if(!verteilt && GAESTE.length){verteileGaeste();verteilt=GAESTE.length;}
+  if(verteilt<ANZ_GAESTE && GAESTE.length===ANZ_GAESTE){verteileGaeste();verteilt=GAESTE.length;}
   for(var i=0;i<GAESTE.length;i++){
     var q=GAESTE[i];
     if(q.steht){                                       /* Zuschauer: nur leichtes Wippen */
@@ -625,6 +650,7 @@ function hint(t,ms){var h=document.getElementById("hint");h.textContent=t;h.styl
   clearTimeout(h._t);h._t=setTimeout(function(){h.style.opacity=0;},ms||3200);}
 function hud(){
   var done=premiere.rides.filter(function(r){return r.status==="passed";}).length;
+  if(done!==hud.sterne){hud.sterne=done;if(done)globalThis.Sternpass?.punkt(done);}
   document.getElementById("pTick").textContent="★ "+done+"/4 Premierenfahrten";
   RIDES.forEach(function(r,i){
     var q=premiere.rides[i];r.el.className="ride"+(q.status==="passed"?" on":q.status==="running"?" ready":"");
@@ -761,7 +787,8 @@ function regieHUD(){
   regiePanel.hidden=!visible;
   var b=document.getElementById("bAct");
   b.disabled=paused||!laeuft||gewonnen;
-  b.innerHTML=premiere.phase==="ready"?"★ Lichtshow<br>E":"Start<br>E";
+  var label=(premiere.phase==="ready"?"★ Lichtshow":"Start")+(matchMedia("(pointer:coarse)").matches?"":"<br>E");
+  if(b.innerHTML!==label)b.innerHTML=label;
   if(!visible)return;
   var r=premiere.rides[wahl],def=ParkPremiere.defs[wahl],running=r.status==="running",passed=r.status==="passed";
   document.getElementById("rideTitle").textContent=RIDES[wahl].name+" · "+(passed?"bestanden "+"★".repeat(r.stars):running?"Probefahrt "+(r.stage+1)+"/3":"Bereit zur Probefahrt");
@@ -859,7 +886,7 @@ function start(){
   if(laeuft)return;
   laeuft=true;t0=performance.now();hud();regieHUD();
   document.getElementById("pauseBtn").style.display="block";
-  hint("Folge dem Wegweiser zum Pult. E startet die Probefahrt, Q/R steuern sie. Kein Zeitlimit.",6000);
+  hint(matchMedia("(pointer:coarse)").matches?"Folge dem Pfeil. Tippe am Pult auf Start.":"Zum Pult gehen. E startet, Q und R steuern.",4300);
 }
 document.getElementById("bSolo").onclick=function(){
   if(warte){hint("⏳ Koop-Suche läuft …");return;}
@@ -934,6 +961,11 @@ if(wechselBeendet)return;
     camera.position.set(ich.x,AUG,ich.z);
     camera.rotation.set(0,0,0);
     camera.rotateY(ich.yaw);camera.rotateX(ich.pitch);
+  }
+  // Kein Kopf direkt vor der Kamera, auch bei der Fahrt auf der Achterbahn.
+  for(var gast of GAESTE){
+    var abstand=gast.g.position.distanceToSquared(camera.position);
+    gast.g.visible=abstand>(gast.g.visible?6.9:8.4);
   }
   if(ONLINE&&partner.da){pFig.visible=true;pFig.position.set(partner.x,0,partner.z);pFig.rotation.y=partner.yaw;}
   if(ONLINE){sendT-=dt;if(sendT<=0){sendT=0.07;

@@ -123,11 +123,12 @@ a.btn{text-decoration:none}
 <link rel="stylesheet" href="/css/arena-nexus.css?v=cca9e65dd2b0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
-<script defer src="/js/arcade-chat.js?v=4"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=88e9da84bffe"></script>
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
-<script src="/js/arcade-licht.js?v=6df4f1f86866"></script>
-<link rel="stylesheet" href="/assets/arcade/szene.css?v=23aac6108e18">
-<script defer src="/js/spielmenue.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
 <style>
 #start .btn:is(#startBtn,[data-zweit]){width:min(320px,88vw);min-height:48px}
 #start #startBtn{background:linear-gradient(115deg,#caffff,#41ecd9);color:#031c24}
@@ -138,6 +139,9 @@ a.btn{text-decoration:none}
 #charge{position:absolute;left:0;right:0;top:100%;font-size:12px!important;letter-spacing:1px}
 #charge.hot{color:#231400!important;background:#ffca63;box-shadow:0 0 20px #ff742980}
 </style>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
 <body>
 <div id="wrap"></div>
@@ -184,7 +188,7 @@ a.btn{text-decoration:none}
 <div id="start" class="overlay edition" data-game="neon-survivor" style="--scene:url('/assets/arcade/neon-survivor.svg')">
   <div class="tag">aban news · Reaktor-Verteidigung</div>
   <h1>Neon Survivor</h1>
-  <p class="mission">Schütze den Reaktor. Ziehen zum Laufen, deine Waffen feuern automatisch. <b>5 schnelle Abschüsse</b> starten das Schnellfeuer.</p>
+  <p class="mission">Zieh zum Laufen. Deine Waffen feuern selbst.</p>
   <div id="nameWrap" style="margin:6px 0 2px">
     <label for="nameInput" style="font-size:.8rem;color:#8890b8;display:block;margin-bottom:4px">👤 Dein Name</label>
     <input id="nameInput" maxlength="12" placeholder="Spieler" autocomplete="off" spellcheck="false"
@@ -193,11 +197,11 @@ a.btn{text-decoration:none}
   <button class="btn" id="startBtn">Einsatz starten</button>
   <label style="cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:#c7cbe6;font-weight:700;font-size:.9rem;margin-top:8px;min-height:32px"><input type="checkbox" id="aiChk" style="width:18px;height:18px;accent-color:#5ef2ff"> 🤖 mit KI-Partner</label>
   <button class="btn" data-zweit style="background:linear-gradient(135deg,#5ee0a0,#2fb8ff);color:#08131c" onclick="location.href='/spiele?suche=survivor'">Online mitspielen</button>
-  <p><a href="/nexus-wacht.html" target="_top" style="color:#5ef2ff;font-weight:700">Kampagne · 30 Einsätze für 1–4 Spieler</a></p>
+  <p><a href="/nexus-wacht.html" target="_top" style="color:#5ef2ff;font-weight:700">Kampagne · 30 Einsätze</a></p>
   <div id="mpState" style="margin-top:8px;color:#c7cbe6;font-size:.88rem;line-height:1.45"></div>
   <div id="best"></div>
   <div id="welcome" style="margin-top:6px;font-size:.9rem;color:#c7cbe6"></div>
-  <details class="mehr"><summary>Figur, Ausrüstung, Tages-Challenge</summary>
+  <details class="mehr"><summary>Ausrüstung &amp; Extras</summary>
     <button class="btn ghost" id="dailyBtn">🗓️ Tages-Challenge</button>
     <div id="chars" style="margin-top:12px"></div>
     <div id="shop" style="margin-top:14px"></div>
@@ -268,7 +272,7 @@ a.btn{text-decoration:none}
   <a class="btn ghost" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
 </div>
 
-<script src="/js/arcade.js?v=2812"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=2"></script>
 <script src="/js/mp.js?v=duo8"></script>
@@ -874,7 +878,7 @@ function killEnemy(en){en.active=false;en.m.visible=false;skinDetach(en);burst(e
   if(rnd()<dc)spawnLoot(en.m.position.x,en.m.position.z,en.finalBoss?3:(en.boss?2:0));
   var nsc=en.finalBoss?15:(en.boss?4:(en.raider?2:(rnd()<0.30?1:0)));
   for(var _sc=0;_sc<nsc;_sc++)dropScrap(en.m.position.x+(rnd()-.5)*2.4,en.m.position.z+(rnd()-.5)*2.4);
-  en.m.scale.set(1,1,1);en.m.position.y=-99;S.kills++;
+  en.m.scale.set(1,1,1);en.m.position.y=-99;S.kills++;globalThis.Sternpass?.punkt();
   if(!S.boost && ++S.chain>=5){
     S.boost=4;S.chain=0;
     spawnRing(player.position.x,player.position.z,0xffbb44,.6,9,.55);
@@ -1586,7 +1590,7 @@ function cb_down(){CB.hp=0;var c=CB_COLOSSI[CB.kind],kind=CB.kind,bx=cbBoss.posi
   for(var d=0;d<26;d++)dropOrb(bx+(rnd()-.5)*7,bz+(rnd()-.5)*7);
   for(d=0;d<3;d++)spawnLoot(bx+(rnd()-.5)*5,bz+(rnd()-.5)*5,3);
   for(d=0;d<16;d++)dropScrap(bx+(rnd()-.5)*6,bz+(rnd()-.5)*6);
-  saveCores(loadCores()+5);S.kills++;S.hp=Math.min(S.maxhp,S.hp+30);
+  saveCores(loadCores()+5);S.kills++;globalThis.Sternpass?.punkt();S.hp=Math.min(S.maxhp,S.hp+30);
   announce("🏆 KOLOSS BEZWUNGEN! +Loot +5 ⬢ Kerne");nsConfetti();
   S.waveT=0;S.spawnT=2.0;S.bossT=S.t+45;}
 // Waffen-Schaden aufs Boss-HP (via hitEnemy-Routing des cbProxy)

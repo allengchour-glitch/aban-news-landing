@@ -107,7 +107,7 @@
     // Bei gleichzeitiger Schnellsuche denselben öffentlichen Raum beanspruchen,
     // auch wenn die Geräte zuletzt unterschiedliche Vermittler genutzt haben.
     // Auch bei Einladungen gemeinsam starten. Bei Ausfall bleibt der Ersatzserver verfügbar.
-    var paar = S.code === "DUEL" && /^abanpaar-[0-9a-f]{20}$/.test(gameId);
+    var paar = S.code === "DUEL" && /^abanpaar-(?:[0-9a-f]{20}|[0-9a-f]{32})$/.test(gameId);
     var publikum = isHost && noRegen && (S.code === "OFEN" || /^PUB[A-F]$/.test(S.code));
     S._broker = pinned ? broker : (paar || publikum) ? 0 : startBroker();
     if (!window.Peer) { S._setStatus("closed"); S._rej(new Error("PeerJS nicht geladen (js/vendor/peerjs.min.js)")); return; }
@@ -416,7 +416,7 @@
     S.close = function () { byUs = true; clearTimeout(tmo); clearTimeout(rt); if (wd) clearInterval(wd); S._setStatus("closed"); try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {} };
     // Beim Direktlink startet der Gast oft vor der Antwort mit den TURN-Zugängen.
     // Kurze Obergrenze, damit ein langsamer Dienst den Raum nicht blockiert.
-    if (gameId === "tempelk1" && window.AbanNet && window.AbanNet.umleitung) {
+    if ((paar || gameId === "abanabend2" || gameId === "tempelk1") && window.AbanNet && window.AbanNet.umleitung) {
       var fristStart = setTimeout(beginnen, 1800);
       function beginnen() {
         if (!fristStart) return;

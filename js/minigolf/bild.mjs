@@ -1,12 +1,12 @@
-import {farbenReise} from "./panorama.mjs?v=1";
+import {farbenReise} from "./panorama.mjs?v=bfe91881bba0";
 // Feststehende Kamera. Gelände, Holz, Schatten und Vegetation nur beim Bahnwechsel zeichnen.
-import {schlag,tick} from './physik.mjs?v=5';
+import {schlag,tick} from './physik.mjs?v=6b12e1a3126b';
 export const farben=['#fffdf4','#ff8440','#58d4ff','#f79af2'];
 export function szene(feld){
  const boden=feld.querySelector('canvas'),film=feld.querySelectorAll('canvas')[1];
  let ctx,w,h,s,mitte,b,seed;
  const zuf=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
- const sk=z=>s/(1-z*.022);
+ const sk=z=>s/(1-z*(b.xxl?.006:.022));
  function ort(x,z,y=0){const f=sk(z);return [w/2+f*x,mitte+f*(.765*z-.655*y)]}
  function flaeche(p,c){
   ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill();
@@ -122,9 +122,9 @@ export function szene(feld){
    cv.width=w*pr;cv.height=h*pr;cv.getContext('2d').scale(pr,pr);
   }
   ctx=boden.getContext('2d');
-  s=Math.min(w/8.82,h/12.92);mitte=h*.5-s*.94;
+  s=Math.min(w/8.82,h/(b.xxl?32:12.92));mitte=h*.5-s*(b.xxl?1.4:.94);
   if(b.titel){
-   const [himmel,basis,glanz]=farbenReise[b.welt];
+   const [himmel,basis,glanz]=farbenReise[b.thema];
    ctx.fillStyle=verlauf(0,0,w,h,himmel,basis,glanz);ctx.fillRect(0,0,w,h);
    for(let i=0;i<680;i++)oval(zuf()*w,zuf()*h,1+zuf()*2,1.4,'#ffffff66');
   }
@@ -152,10 +152,11 @@ export function szene(feld){
   const p=umriss(0);
   flaeche(p,verlauf(0,0,w,h,'#9ad740','#45ae48','#7abe36','#b7dd49'));
   ctx.save();ctx.clip();
-  for(let i=-7;i<7;i+=2)flaeche([ort(-6,i),ort(6,i),ort(6,i+1),ort(-6,i+1)],'#ffff8d24');
+  const halb=b.xxl?18:7;
+  for(let i=-halb;i<halb;i+=2)flaeche([ort(-6,i),ort(6,i),ort(6,i+1),ort(-6,i+1)],'#ffff8d24');
   for(let i=0;i<16000;i++){
    ctx.fillStyle=i%2?'#163d1926':'#fcffb529';
-   ctx.fillRect(...ort(zuf()*7-3.5,zuf()*14-7),.026*s,.038*s);
+   ctx.fillRect(...ort(zuf()*7-3.5,zuf()*2*halb-halb),.026*s,.038*s);
   }
   for(let i=0;i<9;i++)linie([...p,p[0]],'#06412316',s*(1.12-i*.11));
   for(const o of b.teile)if(o[0]==='wasser'||o[0]==='sand'||o[0]==='eis')obstacle(o);
@@ -195,11 +196,11 @@ export function szene(feld){
   ctx.fillStyle='#fff9df';ctx.font='900 '+d*.41+'px sans-serif';ctx.textAlign='center';ctx.fillText(b.nr+1,u+d*.39,y+d*.45);
   oval(u,y-d*.035,d*.083,d*.083,'#fff2ab');
  }
- function vorschau(pos,aim){
+ function vorschau(pos,aim,andere){
   const k=schlag(b,pos,...aim),pfad=[];
   let vorige=ort(...pos),dist=0;
   while(!k.fertig&&dist<s*6){
-   tick(b,k);if(k.wasser||k.tunnel)break;
+   tick(b,k);if(k.wasser||k.tunnel||andere.some(([x,z])=>k.y<.08&&Math.hypot(x-k.x,z-k.z)<.35))break;
    const pt=ort(k.x,k.z,k.y+.16),d=Math.hypot(pt[0]-vorige[0],pt[1]-vorige[1]);
    if(d>s*.27){pfad.push(pt);dist+=d;vorige=pt}
   }
@@ -208,7 +209,7 @@ export function szene(feld){
  function male(t,stand,ball,pfad,effekte,spuren){
   ctx.clearRect(0,0,w,h);fahne(t);
   for(const [i,p] of stand.balls.entries())if(!p.aus&&i!==stand.wer){
-   ctx.globalAlpha=.7;kugel(...p.pos,0,farben[i]);ctx.globalAlpha=1;
+   ctx.globalAlpha=.7;kugel(...p.pos,p.h||0,farben[i]);ctx.globalAlpha=1;
   }
   for(let i=0;i<pfad.length;i++){
    const p=pfad[i],a=s*(.063+.017*Math.sin(t*.006-i*.6));
@@ -231,6 +232,8 @@ export function szene(feld){
    oval(...ort(p.x+p.vx*a,p.z+p.vz*a,.16+p.h*a*(1-a)),s*.054,s*.081,p.c);
   }
   ctx.globalAlpha=1;
+  const [x,y]=ort(...aktiv.pos,.175);
+  return {x:2*x/w-1,y:1-2*y/h};
  }
  return {bauen,male,vorschau,ort};
 }

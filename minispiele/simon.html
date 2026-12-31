@@ -81,7 +81,7 @@
   .hidden{display:none!important}
   .trophy{font-size:56px;margin-bottom:6px}
 </style>
-<script src="/js/arcade.js?v=2813"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 <style data-spielfeld>
@@ -89,14 +89,22 @@
 #board .pad::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 45% 8%,#fff6,transparent 47%);box-shadow:inset 0 -9px 11px #120d283f,inset 0 4px 2px #fffa}
 #board .pad.lit::after{box-shadow:inset 0 0 0 5px white,inset 0 0 24px white}
 </style>
-<link rel="stylesheet" href="/css/spielbilder.css?v=b1194735bcaa">
-<script defer src="/js/minispiele-mix/punktlicht.js?v=1"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<style data-finale>
+#board .pad.lit{box-shadow:inset 0 0 0 4px white,inset 0 0 22px #fff9,0 0 18px #fff6}
+#board .pad{font-weight:900;text-shadow:0 2px 4px #0008}
+</style>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=88e9da84bffe"></script>
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
 
 <h1>🟩 Farben merken</h1>
-<div class="sub">Merkt euch die Folge und tippt sie nach!</div>
+<div class="sub">Tippt die Farbfolge nach.</div>
 
 <div class="scores">
   <div class="pcard" id="card1">
@@ -112,10 +120,10 @@
 <div class="status" id="status">Bereit?</div>
 
 <div class="board" id="board">
-  <div class="pad" id="g" data-k="0">🟢</div>
-  <div class="pad" id="r" data-k="1">🔴</div>
-  <div class="pad" id="y" data-k="2">🟡</div>
-  <div class="pad" id="b" data-k="3">🔵</div>
+  <div class="pad" id="g" data-k="0">▲</div>
+  <div class="pad" id="r" data-k="1">◆</div>
+  <div class="pad" id="y" data-k="2">●</div>
+  <div class="pad" id="b" data-k="3">■</div>
 </div>
 
 <button class="bigbtn" id="startBtn">▶ Los geht's</button>
@@ -130,7 +138,7 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
-<script src="/js/minispiele-mix/duo.js?v=2"></script>
+<script src="/js/minispiele-mix/duo.js?v=939d4d2dcea8"></script>
 <script>
 (function(){
 
