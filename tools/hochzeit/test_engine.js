@@ -54,3 +54,43 @@ ok(gaesteliste(1949.05, 19, 1000, 49.95).rest === 0 &&
 const menue = { betrag: 49.95, proGast: true, bezahlt: 949.05 };
 ok(E.kosten(menue, 19) === 949.05 && E.auswerten({ gaeste: 19, posten: [menue] }).posten[0].offen === 0,
    "In der Zeile und im Export bleibt kein Bruchteil eines Rappens offen");
+
+// Zahlungen eines Tages müssen zusammen genau durch das Ersparte gedeckt sein.
+const faellig = { heute: "2026-12-31", datum: "2027-08-01", gespart: 500,
+  posten: [230.02, 100.18, 169.80].map(betrag => ({ betrag, anzahlung: 1, anzahlungMonate: 12 })) };
+const gedeckt = E.auswerten(faellig);
+ok(gedeckt.sparrateNoetig === 0 && gedeckt.luecke === null && gedeckt.zahlungen[2].summe === 500,
+   "Genau 500 sofort fällig und gespart, kein Fehlalarm");
+const fehlt = E.auswerten({ ...faellig, gespart: 499.99 });
+ok(fehlt.sparrateNoetig === Infinity && fehlt.luecke?.datum === faellig.heute && fehlt.luecke.fehlt === 0.01,
+   "Ein fehlender Rappen löst die Sofortwarnung aus");
+
+function teilzahlung(betrag, anzahlung, bezahlt = 0) {
+  return E.auswerten({ ...faellig, posten: [{ betrag, anzahlung, anzahlungMonate: 12, bezahlt }] });
+}
+const halb = teilzahlung(1000.01, 0.5);
+ok(halb.posten[0].anzahlung === 500.01 && halb.posten[0].rest === 500 &&
+   halb.zahlungen[0].betrag === 500.01 && halb.zahlungen[1].betrag === 500 &&
+   halb.zahlungen[1].summe === halb.offen && halb.luecke?.fehlt === 0.01,
+   "Nur die Anzahlung runden, der Rest ergänzt auf genau 1000.01");
+const teil = teilzahlung(1000.01, 0.5, 500);
+ok(teil.zahlungen[0].betrag === 0.01 && teil.zahlungen[1].betrag === 500 && teil.offen === 500.01,
+   "Bereits gezahltes Geld mindert zuerst die Anzahlung");
+const abgezahlt = teilzahlung(1000.01, 0.5, 500.02);
+ok(abgezahlt.zahlungen.length === 1 && abgezahlt.zahlungen[0].art === "Rest" &&
+   abgezahlt.zahlungen[0].betrag === 499.99, "Mehr als die Anzahlung bezahlt");
+const klein = teilzahlung(0.01, 0.5);
+ok(klein.zahlungen.length === 1 && klein.zahlungen[0].betrag === 0.01, "Ein Rappen wird nur einmal fällig");
+const prozent = teilzahlung(0.45, 0.7);
+ok(prozent.zahlungen[0].betrag === 0.32 && prozent.zahlungen[1].betrag === 0.13,
+   "70 Prozent von 45 Rappen kaufmännisch runden");
+const monate = { heute: "2026-11-15", datum: "2027-02-15", gespart: 10.08, posten: [{ betrag: 110.08 }] };
+const rate = E.auswerten({ ...monate, sparenMonat: 33.33 });
+ok(rate.sparrateNoetig === 33.34 && rate.luecke?.fehlt === 0.01 &&
+   E.auswerten({ ...monate, sparenMonat: rate.sparrateNoetig }).luecke === null,
+   "Kleinste ausreichende Sparrate in ganzen Rappen");
+
+const lang = E.auswerten({ heute: "2026-12-31", datum: "2029-12-15",
+  posten: [{ betrag: 3600 }], sparenMonat: 100 });
+ok(lang.monateBis === 36 && lang.sparrateNoetig === 100 && lang.luecke === null,
+   "Die Offline-App deckt auch den Hochzeitstag nach 36 Monaten ab");
