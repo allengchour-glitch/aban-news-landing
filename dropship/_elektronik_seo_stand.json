@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-29T21:09Z",
+ "zeit": "2026-12-31T01:17Z",
  "plan": 96,
  "ok": 93,
  "befunde": [
@@ -86,7 +86,7 @@
   {
    "handle": "pc-homeoffice",
    "woerter": 25,
-   "produkte": 308,
+   "produkte": 309,
    "pfad": "Elektronik > PC & Computer"
   },
   {
