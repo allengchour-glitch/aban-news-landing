@@ -225,10 +225,16 @@ function bahnWahl(i){
  }
  zeige(titelPark[i],liste,knopf('Alle Welten',atlasWahl),knopf('Zurück',()=>{}));
 }
+let letzteZufallsbahn=-1;
+function zufallsbahn(){
+ const auswahl=atlas.slice(0,-1).map((b,i)=>i).filter(i=>i!==letzteZufallsbahn&&i!==einzel.indexOf(bahnen));
+ const id=auswahl[Math.floor(Math.random()*auswahl.length)];
+ letzteZufallsbahn=id;parkStart(id);
+}
 function atlasWahl(){
  const liste=document.createElement('div');liste.className='parkliste';
  titelPark.forEach((titel,i)=>liste.append(knopf(titel,()=>bahnWahl(i))));
- zeige('111 Bahnen',liste,knopf('Training · Mühlwerk',()=>parkStart(111)),knopf('Zurück',()=>{}));
+ zeige('111 Bahnen',knopf('Zufallsbahn',zufallsbahn,true),liste,knopf('Training · Mühlwerk',()=>parkStart(111)),knopf('Zurück',()=>{}));
 }
 function bezirk(){
  const {x,z}=ich();
@@ -444,6 +450,7 @@ function ergebnis(){
  if(!raum||platz===0){
   const id=einzel.indexOf(bahnen);
   if(id>=0&&id<111)teil.push(knopf('Nächste · '+atlas[(id+1)%111].name,()=>parkStart((id+1)%111),true));
+  if(id>=0)teil.push(knopf('Zufallsbahn',zufallsbahn));
   teil.push(knopf('In den Golfpark',parkOeffnen));
  }
  if(fertig&&(!raum||platz===0)&&bahnen!==training&&!einzel.includes(bahnen)){
