@@ -1,0 +1,4 @@
+{"id": "16809543139719", "grund": "Farbname passt nicht zum Foto (kein grünes und kein olivgrünes Hemd vorhanden)", "umbenennen": [{"feld": "Farbe", "werte": {"Grün": "Marineblau", "Petrol": "Dunkelblau"}}]}
+{"id": "16809543139719", "grund": "Olivgrün zeigt petrol", "umbenennen": [{"feld": "Farbe", "werte": {"Olivgrün": "Petrol"}}]}
+{"id": "16655153136007", "grund": "Stil verständlich benannt", "umbenennen": [{"feld": "Stil", "werte": {"Griffstil": "Mit Metallbügel", "Zugkordelstil": "Mit Kordel"}}]}
+{"id": "16732271673735", "grund": "Formen verständlich benannt", "umbenennen": [{"feld": "Farbe", "feld_neu": "Form und Farbe", "werte": {"Schwarz": "Flach, Schwarz", "Weiss": "Flach, Weiss", "Gold": "Flach, Gold", "Mushroom Schwarz": "Pilz, Schwarz", "Mushroom Weiss": "Pilz, Weiss", "Mushroom Gold": "Pilz, Gold", "Bat Schwarzer Kopf": "Kuppel, Schwarz"}}]}
