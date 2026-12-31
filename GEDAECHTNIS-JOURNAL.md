@@ -7,6 +7,16 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 31.12.2026 🧪 Duftöle, Kleber, Harze und namenlose Parfüms aus dem Verkauf: Wer sie einführt, haftet für die Kennzeichnung
+
+- **Quelle:** Merkblatt «Einstufung von ätherischen Ölen», Version 3.0 vom 15.12.2025 (Swissmedic, BLV, BAG), Abschnitt 4: Öle für Raumduft fallen unter das Chemikalienrecht. Der Inverkehrbringer muss sie einstufen, mit Gefahrenhinweisen kennzeichnen, ein Sicherheitsdatenblatt haben und ins Produktregister melden. CJ liefert Fläschchen mit chinesischem oder englischem Etikett, ein Datenblatt gibt es nicht. BAG: verschluckt gelangen Duftöle in die Lunge, Notfall 145.
+- **62 Artikel auf Entwurf** (`dropship/handentscheide/3112-chemie.jsonl`, `3112-set.jsonl`): 25 Duftöle, 11 Kleber, Harze und Löser (Sekundenkleber, Epoxid- und UV-Harz, Lackstift, Fleckenmittel mit Natriumhydroxid), 7 UV-Gele, die «Nagelkleber» hiessen, 12 Düfte und Seren ohne Inhaltsstoffe (eines hiess «Ätherisches Öl» und war ein Kupferpeptid-Serum), 3 Kleber für Wimpernverlängerung («for professional use only»), 3 Nachahmungen (LOCTEFT, Flex Glue, Flakon und Name von YSL Mon Paris: 反转巴黎), ein Set für CHF 99 ohne Lieferant und ohne Inhaltsangabe. Eine einzige Bestellung, erstattet.
+- **Grenze:** Heraus geht, was typischerweise als gefährlich eingestuft ist. Es bleiben Kleber auf Wasserbasis (Tischtennis, Holzleim), Fett, Wachs, Putztabs, Nagellack und Geräte, denen ein Fläschchen beiliegt.
+- **Regel `chemie-ohne-etikett`** in `data/datenblatt_regel.json` (32 Kanarien, Mutationsprobe 364/364): Importsperre über den englischen und chinesischen Namen, `verkaufsverbot_wache.py` täglich über die deutschen Titel. «Aromatherapy essential oil humidifier» ist trotz «humidifier» ein Öl (加湿器专用 = für den Luftbefeuchter).
+- **Nach jeder Sperrklasse die Versprechen suchen, nicht nur die Links:** Ein Ratgeber warb mit «100 % originale Marken-Parfums, Chanel, Dior, Lancôme», einer mit Düften «Reverse Paris» und «Black Opium», sieben mit dem Set. 20 Ratgeber, 9 Kategorien, 3 Seiten und 6 französische Fassungen berichtigt; `parfum-duefte` und `beauty-duefte` geschlossen (301 auf Beauty & Pflege), Menü «Körper & Mund» statt «Körper, Mund & Düfte». Sicherung `dropship/ratgeber-sicherung-3112.jsonl`, `dropship/menu_backup_2026-12-31_vor_parfum.json`.
+- **Gleiches Foto, zweiter Teil:** Voller Lauf über 40'239 Artikel, 603 mit demselben Foto für mehrere Werte, 157 am Bogen angesehen, 37 berichtigt. Vier Bilder bestanden nur aus dem Wort («Light purple»). Bei vier Artikeln lag das richtige Foto unbenutzt in der Galerie. `gleichfoto_wache.entscheid` löscht nur noch, wenn der Farbname aufgedruckt ist und kein Gruppenfoto (ab vier bunten Farbklassen) vorliegt.
+- **Die Farbklasse deckt den falschen Titel auf:** «Ärmelloses Oberteil» war eine Langarm-Strickjacke (CJ schreibt «sleeveless»), «Spandentasche» ein Netz für Stadionsitze, «Mantel mit Kunstfellkragen» ein Kunstfellmantel. 8 Titel samt Kategorie neu.
+
 ## 31.12.2026 🖨️ «Weiss» zeigte das schwarze Shirt: Der Lieferant druckt nur den Farbnamen auf dasselbe Foto
 
 - **Klasse (05:00 UTC gefunden, beim Durchsehen von 724 neu geladenen Farbbildern):** Ein Kunstleder (15503148286337) zeigte für 19 Farben 19-mal dasselbe Foto, nur mit «White», «Coral», «black» darauf. Dateinamen und Farbmessung merken das nicht, jede Ausführung hat ihre eigene Datei.
@@ -26289,6 +26299,9 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🤝 Grössen aufsteigend), aus CLAUDE.md verschoben 30.12.2026 (Platz für 🖨️, Index > 70 KB; Verschiebe-Liste: 28.12. 🤝)
 
 - 2026-12-28 · 🤝 **Grössen stehen jetzt aufsteigend (`groessen_ordnung.py` täglich); zwei gleich benannte Ausführungen = Name nach dem Bild; bearbeitete Mails: Etikett + gelesen, ungelesen nur, was ER tun muss.** Journal 28.12. 🤝
+
+## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🖼️ Titel gegen Bild), aus CLAUDE.md verschoben 31.12.2026 (Platz für 🧪, Index > 70 KB; Verschiebe-Liste fortgeschrieben)
+- 2026-12-28 · 🖼️ **Ein Drittel der Titel passte nicht zum Bild: Leser am Bogen + zweiter Schreiber mit Artikelkarte, nie der Vorschlag aus einem Bild allein; Kategorien brauchen Warengruppe + Wörter; Produktdetails putzt `faktenblock_wache.py` täglich.** Journal 28.12. 🖼️
 
 ## 📚 Index-Archiv: Einzeile vom 28.12.2026 (🐕 verbotene Ware), aus CLAUDE.md verschoben 31.12.2026 (Platz für 🎯, Index > 70 KB; Verschiebe-Liste: 28.12. 🐕)
 

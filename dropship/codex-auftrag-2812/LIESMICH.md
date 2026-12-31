@@ -69,7 +69,7 @@ Neu ist das Feld `bild_weg` (oben beschrieben). Unter `melden` nur, was eine Kun
 - Nennt der `text` selbst die Nummern («Modell 3 ist wasserdicht»), schreib den Text neu statt `lassen`. Sonst reicht die Umbenennung; Titel und Text brauchst du hier nicht zu prüfen, ausser sie nennen klar eine andere Ware.
 - `verboten` und `bild_weg` gelten auch hier.
 
-**Auch verboten (neu seit 31.12.2026):** Nagelgeräte und Nägel mit Treibladung (Pulver), elektrische Ohrspül- und Ohrsauggeräte, Geschenksets mit Parfum, Sets mit Serum oder Creme ohne lesbare Inhaltsangaben, Ware mit verpixelter Stelle am Produkt (dort war ein Markenlogo). **Erlaubt:** Uhren, bei denen die Kamera offen genannt ist.
+**Auch verboten (neu seit 31.12.2026):** Nagelgeräte und Nägel mit Treibladung (Pulver), elektrische Ohrspül- und Ohrsauggeräte, Parfum und Geschenksets mit Parfum, ätherische Öle, Duft- und Aromaöle, Sekunden-, Zweikomponenten- und Reparaturkleber, Epoxid- und UV-Harz, Löser und Lackstifte, UV-Gele (auch wenn sie «Nagelkleber» heissen), Kleber für Wimpernverlängerung, Sets mit Serum oder Creme ohne lesbare Inhaltsangaben, Ware mit verpixelter Stelle am Produkt (dort war ein Markenlogo). **Erlaubt:** Uhren, bei denen die Kamera offen genannt ist.
 
 **`bild_weg` bei einem Bild, das zu einer Ausführung gehört:** geht auch, nenne im Grund die Bildnummer, die dieselbe Ausführung sauber zeigt («fremdes Logo, sauber auf Bild 6»). Gibt es keines, schreib «kein Ersatz».
 

@@ -105,7 +105,9 @@ def entscheid(titel, gruppe, F, B, anteile, worte, gleich):
     from variantenbild_nachladen import farbe_ok
     G_ = [w for w in gruppe if F.get(w) in B]
     if len(G_) < 2: return None
-    s = anteile(B[F[G_[0]]]); u = {w: farbe_ok(w, s) for w in G_}; ja = [w for w in G_ if u[w] is True]
+    s = anteile(B[F[G_[0]]])
+    if sum(s.get(k, 0) >= .01 for k in ('rot', 'pink', 'orange', 'braun', 'gruen', 'gelb', 'blau', 'lila')) >= 4: return None      # Gruppenfoto mit allen Farben (VR-Kamera 15480266948993): der Aufdruck zeigt nur, welche gemeint ist
+    u = {w: farbe_ok(w, s) for w in G_}; ja = [w for w in G_ if u[w] is True]
     nein = [w for w in G_ if u[w] is False and FARBWORT.search(' '.join(worte(B[F[w]])))] if ja else []      # nur mit aufgedrucktem Farbnamen: er beweist den Platzhalter, eine blasse Tönung (Nagelpolierer Rosa/Weiss, 15523136635265) misst sich sonst als «falsch»
     if not ja or not nein: return None
     weg = {F[w] for w in nein} - {m for w, m in F.items() if w not in nein}
@@ -189,6 +191,7 @@ def selbsttest():
         {'id': 'gid://shopify/ProductVariant/2', 'title': 'Rot / M', '__parentId': 'gid://shopify/Product/9'}, {'id': 'gid://shopify/MediaImage/5', 'image': {'url': 'u5'}, '__parentId': 'gid://shopify/ProductVariant/2'}, {'id': 'gid://shopify/ProductVariant/3', 'title': 'Blau / S', '__parentId': 'gid://shopify/Product/9'}, {'id': 'gid://shopify/MediaImage/6', 'image': {'url': 'u6'}, '__parentId': 'gid://shopify/ProductVariant/3'})]
     sw = {'schwarz': .8, 'weiss': .02, 'rot': 0, 'blau': .01, 'gruen': 0, 'gelb': 0, 'pink': 0, 'lila': 0, 'orange': 0, 'braun': 0, 'grau': .1}; Fx, Bx = {'Schwarz': 'm1', 'Weiss': 'm2', 'Rot': 'm3'}, {'m1': 'a', 'm2': 'b', 'm3': 'c', 'm4': 'd', 'm5': 'e'}; wo = lambda u: {'d': ['Grey'], 'b': ['White']}.get(u, [])
     e = entscheid('T', ['Schwarz', 'Weiss'], Fx, Bx, lambda u: sw, wo, lambda a, b: True); ok('Entscheid: Weiss weg, beschriftete Kopie weg, saubere Kopie bleibt', e == {'bilder_weg': ['m2', 'm4'], 'ja': ['Schwarz'], 'nein': ['Weiss']})
+    ok('Gruppenfoto kein Entscheid', entscheid('T', ['Schwarz', 'Weiss'], Fx, Bx, lambda u: {**sw, 'pink': .011, 'gelb': .034, 'blau': .057, 'lila': .015}, wo, lambda a, b: True) is None)
     ok('ohne aufgedruckten Farbnamen kein Entscheid', entscheid('T', ['Schwarz', 'Weiss'], Fx, Bx, lambda u: sw, lambda u: [], lambda a, b: True) is None)
     ok('ohne bestätigte Farbe kein Entscheid', entscheid('T', ['Modell 1', 'Weiss'], Fx | {'Modell 1': 'm1'}, Bx, lambda u: sw, wo, lambda a, b: True) is None); ok('geteiltes Bild bleibt', entscheid('T', ['Schwarz', 'Weiss'], {**Fx, 'Modell 9': 'm2'}, {'m1': 'a', 'm2': 'b'}, lambda u: sw, wo, lambda a, b: True) is None)
     ok('Satz', satz(['Schwarz'], ['Weiss'], ['Schwarz', 'Weiss', 'Rot']) == 'Abgebildet ist Schwarz. Von Weiss hat der Hersteller keine Fotos.' and satz(['Schwarz'], ['Weiss', 'Grau'], ['Schwarz', 'Weiss', 'Grau', 'Rot']) == 'Abgebildet ist Schwarz. Von Weiss und Grau hat der Hersteller keine Fotos.' and satz(['Grün'], ['Weiss'], ['Grün', 'Weiss', 'Rot', 'Blau']) == 'Abgebildet ist Grün. Von Weiss hat der Hersteller keine Fotos.')
