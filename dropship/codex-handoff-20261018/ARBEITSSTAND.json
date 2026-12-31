@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 555,
-  "updatedAt": "2026-12-31T07:27:25Z",
+  "revision": 556,
+  "updatedAt": "2026-12-31T13:28:11Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -113365,5 +113365,3976 @@
     "logCommit": "c2f74b600eabdd127b8b5497cfeb7113c94d5196",
     "notesCommit": "ff8c7857d8c83ccf3f0651d9f18751e547d00040",
     "at": "2026-12-31T07:27:25Z"
+  },
+  "addendum556": {
+    "run": "R556_20261231_14H",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "name": "LuxeStyle",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. Vertretung R551 bis 03.01.2027 um 21 Uhr Zürich. ChatGPT prüft, Muse Browser, Film und Anzeigenentwürfe. Einmalige Rückgabe im letzten regulären Lauf davor.",
+    "postbox": {
+      "before": 400,
+      "filesVerified": [
+        {
+          "id": "1uzxfW80j0tPty7TQSNjXKPBb7K6mZOKM",
+          "title": "CHATGPT_2026-12-31_1422_an-inhaber_katalog-108-bildtexte-und-klaerungen-r556.xlsx",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1uzxfW80j0tPty7TQSNjXKPBb7K6mZOKM",
+          "sha256": "d2fd6adfd340c56a9f01a42dc72e7c61751769d81e920f435fd32ca6d5af8327"
+        },
+        {
+          "id": "14DTPk6XcWn8-jB3MI6Z1XVVAmlMr237t",
+          "title": "CHATGPT_2026-12-31_1424_an-inhaber_druckshirt-material-fr-r556.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/14DTPk6XcWn8-jB3MI6Z1XVVAmlMr237t",
+          "sha256": "a4009cc48f4afb4ebbe0275d74fdede5e6f62ba140d72a65e12e55156f6b178b"
+        },
+        {
+          "id": "1OhOnbcCaJD7pu2okaLZckuphMlSSyST_",
+          "title": "CHATGPT_2026-12-31_1425_an-inhaber_cascade-vorschau-und-kanaltexte-r556.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1OhOnbcCaJD7pu2okaLZckuphMlSSyST_",
+          "sha256": "b2460584ee9e8834271b94942022110a17d7ac184a49e35d80310eccb6278d42"
+        }
+      ],
+      "checked": "Regeln Version 3, Vertretung, Katalogbelege, Muse und bisherige Übergaben geprüft. Trendhinweis 12757FOCh3sa-bmKMoBej-sxTx59XSRAJ ohne Filmoriginal. Keine neue Freigabe oder Anfrage an Claude.",
+      "muse": "Beleg für Dienstzustand auf Hetzner und browserseitige Prüfung des WoopSocial-Testendes über bestehende Aufträge aus R555 bzw. zuvor offen. Keine Doppelzustellung.",
+      "receiptConfirmedByMuse": false
+    },
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "R555 bis 31.12. 07:06:26Z geschützt. Anschliessend first 4 CREATED_AT aufsteigend bis 13:07:07Z inklusive ohne Statusfilter, keine Zeilen und hasNextPage=false. Danach unbekannt.",
+      "queried": true,
+      "filter": "created_at:>'2026-12-31T07:06:26Z' created_at:<='2026-12-31T13:07:07Z'",
+      "checkedThrough": "2026-12-31T13:07:07Z",
+      "nextCreatedAtStrictlyAfter": "2026-12-31T13:07:07Z",
+      "next": "Nur nach 2026-12-31T13:07:07Z im nächsten regulären Shoplauf fortsetzen."
+    },
+    "KAUFZIEL_20261226": "Seit R546 beendet, keine Wiederaufnahme.",
+    "LX1059": {
+      "status": "OFFEN für Transportnachweis",
+      "shopify": "FULFILLED, SUCCESS, fortura-59774, eine Packung à 10, DPD mit Sendungsnummer. Kein Transportbeginn oder Zustellzeitpunkt, Ereignisse leer ohne Folgeseite.",
+      "createdAtFulfillment": "2026-12-29T15:37:53Z",
+      "source": "Shopify #1059 und Fortura 1a255947a9ef29e8, letzter Beleg 24.12. Keine neue Transportbestätigung, keine Kundenmails.",
+      "next": "Auf Versandereignis prüfen. Kein Kontakt oder Statuswechsel."
+    },
+    "UID": "1a223f0a80181312 und BFS. Keine neue UID-Antwort.",
+    "KATALOG_66486_20261230": {
+      "asOf": "2026-12-31",
+      "scope": "Paket 108, farbe. ChatGPT in Vertretung. Technische und visuelle Prüfung. Kein Live-Auftrag.",
+      "source": "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x",
+      "sourceSHA256": "012e17ea7493d3f5dcfb094c8dc4af22430001531cfd4be9e6d8854a55c98da8",
+      "baselineCount": 66485,
+      "referenceDocs": [
+        "1CrHTcx9x1zjffYWZl8HUYzJYYNgsf57F",
+        "1fI98zJhQtNA0S5MKl790G_Kx2YC_AjPQ",
+        "1XpoW9Q3hz4_I3WiErIEZmVbys2jLt2f1",
+        "1GIBdDq1h_B2mesQX6PVD9I-MC-aXiYmC",
+        "130Xq9dU65yHBx8PS3jh0cB0zvDLh8jLY",
+        "1Ff9lFrsOpqOqQhyk9agwHzB-lZfs83_u",
+        "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x"
+      ],
+      "guideSHA": "0727de55d34466adbe1abaa019df3cad200df100",
+      "validatorSHA": "6adc422d59d34bdd8f283f7c78c7124d4ef97661",
+      "sourceSHA": "1c73b66861985db8bafb54b16495786fe7e4633c",
+      "sourceFile": "claude/luxestyle-status-tztnn1 / dropship/codex-auftrag-2812/ein_108.jsonl",
+      "numberedPR": {
+        "number": 3685,
+        "open": true,
+        "draft": true,
+        "head": "codex/titel-texte-2812",
+        "before": "b5e48182e6ac4e2edc9fe49219d784e31f45243a",
+        "commit": "ab3fe00de2a0b105e3f0dd3b49d9bb9a736f5066",
+        "file": "dropship/codex-auftrag-2812/aus_108.jsonl",
+        "blobSHA": "e2e0df76fca25f5e6498d2c358653a505d4a01fb",
+        "sha256": "c28bf1d56e3c61fcc9d56f8cae5cd4328c2efee372fd5c34a8f15ef71250809e",
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/commit/ab3fe00de2a0b105e3f0dd3b49d9bb9a736f5066",
+        "validator": "Paket 108: 100 von 100 Artikeln, sauber",
+        "readback": true
+      },
+      "modePR": {
+        "number": 3819,
+        "open": true,
+        "draft": true,
+        "head": "f0af1134860e4def562e3afd08f524f7e51963ea",
+        "overlap": 0
+      },
+      "proof": "https://drive.google.com/file/d/1uzxfW80j0tPty7TQSNjXKPBb7K6mZOKM",
+      "technical": {
+        "matchedBaseline": 100,
+        "uniqueActive": 100,
+        "variantCount": 562,
+        "linkedToCardImage1": 562,
+        "uniqueIDs": 100,
+        "overlapPriorPackages": [
+          [
+            10,
+            "aus_5.jsonl",
+            "15523199058305"
+          ],
+          [
+            49,
+            "aus_7.jsonl",
+            "15517568991617"
+          ],
+          [
+            57,
+            "aus_7.jsonl",
+            "15524889624961"
+          ],
+          [
+            84,
+            "aus_24.jsonl",
+            "15509366636929"
+          ],
+          [
+            88,
+            "aus_8.jsonl",
+            "16653198786951"
+          ]
+        ],
+        "firstGalleryMismatch": [
+          7,
+          11,
+          12,
+          21,
+          49,
+          57,
+          60,
+          62,
+          63,
+          85,
+          86,
+          91
+        ],
+        "changedTitle": [],
+        "baselinePhotoChangedSince3012": 88,
+        "channelStopCount": 8
+      },
+      "visual": {
+        "cards": 100,
+        "cardImages": 596,
+        "cardImagesSeen": 594,
+        "currentImagesSeen": 606,
+        "extra": [
+          [
+            5,
+            "70640711598465"
+          ],
+          [
+            5,
+            "70640711631233"
+          ],
+          [
+            59,
+            "77442599354759"
+          ],
+          [
+            59,
+            "77442599387527"
+          ],
+          [
+            59,
+            "77442599420295"
+          ],
+          [
+            59,
+            "77442599453063"
+          ],
+          [
+            59,
+            "77442599485831"
+          ],
+          [
+            59,
+            "77442599518599"
+          ],
+          [
+            59,
+            "77442599551367"
+          ],
+          [
+            59,
+            "77442599584135"
+          ],
+          [
+            59,
+            "77442599616903"
+          ],
+          [
+            59,
+            "77442599649671"
+          ]
+        ],
+        "unavailable": [
+          [
+            10,
+            "77414980977031"
+          ],
+          [
+            10,
+            "77414981042567"
+          ]
+        ],
+        "oldAltPreservedNr": 39,
+        "altDrafts": 98,
+        "internalNoteOnly": 74,
+        "proposedGalleryExclusions": 61,
+        "affected": 23,
+        "summary": "Nr. 10 hat noch drei aktuelle Fotos. Kartenbilder 4 und 5 HTTP 404 und nicht in aktueller Galerie. Keine Positionsvorschläge bei abweichender Zuordnung, kein verknüpftes Variantenfoto zum Ausblenden vorgeschlagen."
+      },
+      "review": {
+        "articleDrafts": 28,
+        "leave": 33,
+        "clarify": 38,
+        "withheld": 1,
+        "texts": 34,
+        "textsWithinClarifications": 13,
+        "live": false,
+        "ownerApproval": false,
+        "blocked": "Keine Bildentfernung oder Änderung. Ältere Texte und Übersetzungen schützen. Versand und Rückgabe in der SEO-Vorlage ungeprüft. Sperren erhalten. Offene ältere Freigaben bleiben separat."
+      },
+      "safety": {
+        "id": "15454894391681",
+        "url": "https://luxestyle.ch/products/beruhigungs-weste-fur-katzen-607200?variant=67842915205511",
+        "variant": "67842915205511",
+        "media": "69941713633665",
+        "status": "XS CHF 19.90 direkt DE/FR HTTP 200, richtiges Foto, Formular und Kaufknopf. Untracked CONTINUE. Fünf Grössen, keine Farbwahl. Foto Hund mit Stoffvogel, Behauptung medizinischer Wirkung für Katzen im deutschen Text auf beiden Sprachseiten unbelegt. Verkaufspause bis Klärung empfohlen. rueckhol-0907. Keine Änderung."
+      },
+      "idFields": [
+        "nr",
+        "productId",
+        "review",
+        "shopTitle",
+        "cardPhotoAndVariantMediaId",
+        "shopFirstMediaId",
+        "altDEInternal",
+        "reason",
+        "variantIds",
+        "galleryIdsShopOrder",
+        "excludeProposalsIds",
+        "reviewNote",
+        "channelStops",
+        "olderDraft",
+        "textDraft"
+      ],
+      "ids": [
+        [
+          1,
+          "15502181728641",
+          "Entwurf",
+          "Flache Sandalen im Römer-Stil mit Schnallen",
+          "70560967786881",
+          "70560967786881",
+          "Schwarze flache Römersandalen mit hohem Schaft und Nieten, von vorne getragen",
+          "Die Ansicht von vorne zeigt den Schaft und die offene Zehenpartie.",
+          [
+            "56115594789249",
+            "56115594822017",
+            "56115594854785",
+            "56115594887553",
+            "56115594920321",
+            "56115594953089"
+          ],
+          [
+            "70560967786881",
+            "70560966181249",
+            "70560966148481",
+            "70560965525889",
+            "70560966214017",
+            "70560966246785"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          2,
+          "15502251491713",
+          "Entwurf",
+          "Plateau Sandalen mit hohem Absatz",
+          "70561357037953",
+          "70561357037953",
+          "Schwarze Plateausandalen mit zwei seitlichen Schnallen und heller Naht an der Sohlenkante",
+          "Die seitliche Ansicht zeigt die Höhe der Sohle und die beiden Verschlüsse.",
+          [
+            "56115720159617",
+            "56115720192385",
+            "56115720225153",
+            "56115720257921",
+            "56115720290689",
+            "56115720323457",
+            "56115720356225",
+            "56115720388993",
+            "56115720421761"
+          ],
+          [
+            "70561357037953",
+            "70561356349825",
+            "70561356448129",
+            "70561356480897",
+            "70561356513665",
+            "70561356546433"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          3,
+          "15503939568001",
+          "Entwurf",
+          "Quadratische Stroh-Slipper mit Strass",
+          "70581030125953",
+          "70581030125953",
+          "Beigefarbene Pantoletten in Flechtoptik mit rechteckigem Strassrahmen",
+          "Die Aufnahme zeigt die beige Ausführung samt Verzierungen. Die Farbaufnahmen gehören zu anderen Ausführungen.",
+          [
+            "56129158709633",
+            "56129158742401",
+            "56129158775169",
+            "56129158807937",
+            "56129158840705",
+            "56129158873473",
+            "56129158906241",
+            "56129158939009",
+            "56129158971777"
+          ],
+          [
+            "70581030125953",
+            "70581030027649",
+            "70581029831041",
+            "70581029994881",
+            "70581030060417",
+            "70581030093185"
+          ],
+          [
+            "70581030027649",
+            "70581029831041",
+            "70581029994881",
+            "70581030093185"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          4,
+          "15503946842497",
+          "Entwurf",
+          "Transparente High Heel Sandalette",
+          "70581957951873",
+          "70581957951873",
+          "Pantoletten mit durchsichtigem Riemen, heller Sohle und unten ausgestelltem Absatz",
+          "Riemen und Absatzkontur heben sich gut vom Hintergrund ab.",
+          [
+            "56129181155713",
+            "56129181188481",
+            "56129181221249",
+            "56129181254017",
+            "56129181286785",
+            "56129181319553",
+            "56129181352321"
+          ],
+          [
+            "70581957951873",
+            "70581954904449",
+            "70581955985793",
+            "70581956018561",
+            "70581956051329",
+            "70581956084097",
+            "70581956116865"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          5,
+          "15510927835521",
+          "Klärung",
+          "Elegante Plateau-Sandalen mit Schleife",
+          "70640711893377",
+          "70640711893377",
+          "Schwarze Plateausandalen mit zwei Schleifen, Fersenriemen und grobem Sohlenprofil",
+          "Beide Schleifen und die Profilsohle sind gemeinsam zu sehen. Die zusätzlichen Fotos zeigen ebenfalls Schwarz.",
+          [
+            "56164349018497",
+            "56164349051265",
+            "56164349084033",
+            "56164349116801",
+            "56164349149569",
+            "56164349182337"
+          ],
+          [
+            "70640711893377",
+            "70640711303553",
+            "70640711336321",
+            "70640711369089",
+            "70640711401857",
+            "70640711434625",
+            "70640711467393",
+            "70640711500161",
+            "70640711532929",
+            "70640711565697",
+            "70640711598465",
+            "70640711631233"
+          ],
+          [],
+          "In der Grössentabelle auf Bild 3 fehlt die wählbare Grösse 34. Keine Fusslänge dafür ergänzen.",
+          [],
+          "",
+          true
+        ],
+        [
+          6,
+          "15521995096449",
+          "Belassen",
+          "Geflochtene Leder-Pantoletten mit Blockabsatz",
+          "70740163461505",
+          "70740163461505",
+          "Braune Pantoletten mit geflochtener geschlossener Vorderpartie und niedrigem Blockabsatz",
+          "Die breiten verflochtenen Streifen und der Absatz sind gut sichtbar. Das Material lässt sich aus dem Foto allein nicht bestimmen.",
+          [
+            "56202089300353",
+            "56202089333121",
+            "56202089365889",
+            "56202089398657",
+            "56202089431425",
+            "56202089464193"
+          ],
+          [
+            "70740163461505",
+            "70740162740609",
+            "70740162773377",
+            "70740162806145",
+            "70740162838913",
+            "70740162871681"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          7,
+          "15522038841729",
+          "Klärung",
+          "Riemchensandalen mit Strass und Stilettoabsatz",
+          "70740436550017",
+          "70740436418945",
+          "Goldfarbene Sandaletten mit Strass über den Zehen und spitz zulaufender Sohle",
+          "Das Variantenbild zeigt den Strass im Detail. Für die Gesamtansicht das aktuelle Shopfoto mit Schnürung erhalten.",
+          [
+            "56202203234689",
+            "56202203267457",
+            "56202203300225",
+            "56202203332993",
+            "56202203365761",
+            "56202203398529"
+          ],
+          [
+            "70740436418945",
+            "70740436550017",
+            "70740436287873",
+            "70740436353409",
+            "70740436386177",
+            "70740436451713"
+          ],
+          [],
+          "Variantenfoto 70740436550017 und erstes Shopfoto 70740436418945 unterscheiden sich. Reihenfolge vor einer Änderung prüfen.",
+          [],
+          "",
+          true
+        ],
+        [
+          8,
+          "15522097594753",
+          "Entwurf",
+          "Elegante Vintage Leder-Sandalen",
+          "70741350973825",
+          "70741350973825",
+          "Braune Sandalen mit zwei runden Schnallen, breitem Zehenriemen und Blockabsatz",
+          "Der Riemen an der Ferse zeigt, wie der Schuh hinten schliesst.",
+          [
+            "56203738579329",
+            "56203738612097",
+            "56203738644865",
+            "56203738677633",
+            "56203738710401",
+            "56203738743169",
+            "56203738775937",
+            "56203738808705"
+          ],
+          [
+            "70741350973825",
+            "70741350416769",
+            "70741350449537",
+            "70741350482305",
+            "70741350515073",
+            "70741350547841"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          9,
+          "15522117484929",
+          "Entwurf",
+          "Flache Damen-Sandalen mit Perlenreihen",
+          "70742948053377",
+          "70742948053377",
+          "Schwarze flache Sandalen mit zwei perlenbesetzten Riemen und schmalem Fersenband",
+          "Das freigestellte Paar zeigt die Perlenreihen ohne beschriftete Schachtel.",
+          [
+            "56203813814657",
+            "56203813847425",
+            "56203813880193",
+            "56203813912961",
+            "56203813945729",
+            "56203813978497"
+          ],
+          [
+            "70742948053377",
+            "70742944219521",
+            "70742945005953",
+            "70742945038721",
+            "70742945071489",
+            "70742945104257"
+          ],
+          [
+            "70742945071489",
+            "70742945104257"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          10,
+          "15523199058305",
+          "Klärung",
+          "Zehentrenner für Damen mit grosser Stoffschleife",
+          "70759070859649",
+          "70759070859649",
+          "Schwarze Zehentrenner mit grosser Schleife, glitzerndem Mittelband und Fersenriemen",
+          "Das Schleifenband ist deutlich erkennbar. Nur die drei im Shop vorhandenen Bilder beurteilt.",
+          [
+            "56210695553409",
+            "56210695586177",
+            "56210695618945",
+            "56210695651713",
+            "56210695684481"
+          ],
+          [
+            "70759070859649",
+            "77414981009799",
+            "70759069942145"
+          ],
+          [],
+          "Vorentwurf aus_5 schützen. Die Kartenbilder 4 und 5 sind nicht mehr abrufbar und fehlen auch in der aktuellen Galerie.",
+          [],
+          "aus_5.jsonl",
+          false
+        ],
+        [
+          11,
+          "16603332968839",
+          "Klärung",
+          "Sandalen mit Blockabsatz, Perlenband und Schleife",
+          "77434796507527",
+          "77434796343687",
+          "Weisse Sandalen mit gerüschtem Riemen, Perlenband am Knöchel, Schleife und Blockabsatz",
+          "Die helle Variante ist erkennbar. Die Galerie beginnt in einer anderen Reihenfolge.",
+          [
+            "67610266239367",
+            "67610266272135",
+            "67610266304903",
+            "67610266337671",
+            "67610266370439"
+          ],
+          [
+            "77434796343687",
+            "77434796507527",
+            "77434796376455",
+            "77434796409223",
+            "77434796441991",
+            "77434796474759"
+          ],
+          [],
+          "Variantenfoto 77434796507527 und erstes Shopfoto 77434796343687 unterscheiden sich. Reihenfolge vor einer Änderung prüfen. Gelbliche Ausführungen auf 77434796409223 und 77434796474759 mit der weissen Ausführung abgleichen. Keinen Bezug auf die erste Shopposition zusichern.",
+          [],
+          "",
+          false
+        ],
+        [
+          12,
+          "16603333165447",
+          "Klärung",
+          "Silberne flache Sandalen mit Glitzer",
+          "77434798047623",
+          "77434797916551",
+          "Silberfarbene flache Zehentrenner mit glitzernden Steinen auf dem T-Riemen",
+          "Das Variantenbild zeigt die Form des T-Riemens und die Steinreihen. Das Shopbild weicht in der Reihenfolge ab.",
+          [
+            "67610266861959",
+            "67610266894727",
+            "67610266927495",
+            "67610266960263",
+            "67610266993031",
+            "67610267025799"
+          ],
+          [
+            "77434797916551",
+            "77434798047623",
+            "77434797851015",
+            "77434797883783",
+            "77434797949319",
+            "77434797982087",
+            "77434798014855"
+          ],
+          [],
+          "Variantenfoto 77434798047623 und erstes Shopfoto 77434797916551 unterscheiden sich. Reihenfolge vor einer Änderung prüfen.",
+          [],
+          "",
+          true
+        ],
+        [
+          13,
+          "16615224246663",
+          "Klärung",
+          "Sandalen mit Farbverlauf und Strass",
+          "77494792946055",
+          "77494792946055",
+          "Spitze Slingpumps mit schimmerndem Farbverlauf und strahlenförmiger Strassbrosche",
+          "Die geschlossene Spitze und die Brosche sind klar erkennbar. Keine einzelne Farbe aus den Lichtreflexen ableiten.",
+          [
+            "67666045993351",
+            "67666046026119",
+            "67666046058887",
+            "67666046091655",
+            "67666046124423",
+            "67666046157191",
+            "67666046189959",
+            "67666046222727",
+            "67666046255495"
+          ],
+          [
+            "77494792946055",
+            "77494792061319",
+            "77494792323463",
+            "77494792356231",
+            "77494792388999",
+            "77494792421767"
+          ],
+          [],
+          "Vor einer Farbbezeichnung klären, ob die unterschiedlichen Farbtöne vom Lichteinfall stammen.",
+          [],
+          "",
+          true
+        ],
+        [
+          14,
+          "16756013465991",
+          "Entwurf",
+          "Flache Perlen-Sandalen für Damen",
+          "78317039092103",
+          "78317039092103",
+          "Goldfarbene Sandalen mit Zehenschlaufe und kleinen perlenförmigen Anhängern an schrägen Riemen",
+          "Die Aufnahme zeigt sowohl die Schlaufe als auch die hängenden Zierelemente.",
+          [
+            "68388515545479",
+            "68388515578247",
+            "68388515381639",
+            "68388515447175",
+            "68388515479943",
+            "68388515643783",
+            "68388515512711",
+            "68388515611015",
+            "68388515414407"
+          ],
+          [
+            "78317039092103",
+            "78317028344199",
+            "78317030441351",
+            "78317030474119",
+            "78317030506887",
+            "78317030539655"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          15,
+          "16815746580871",
+          "Entwurf",
+          "Bunte Sandalen mit hohem Absatz",
+          "78706518884743",
+          "78706518884743",
+          "Violette Sandaletten mit mehrfarbig spiegelndem Zehenriemen und Blockabsatz",
+          "Die Ansicht von oben zeigt beide spiegelnden Riemen und die violette Ferse.",
+          [
+            "68609605861767",
+            "68609605730695",
+            "68609605763463",
+            "68609605894535",
+            "68609605796231",
+            "68609605828999"
+          ],
+          [
+            "78706518884743",
+            "78706518819207",
+            "78706518720903",
+            "78706518786439",
+            "78706518851975",
+            "78706518917511"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          16,
+          "16822625993095",
+          "Entwurf",
+          "Pantoletten mit Absatz aus PVC",
+          "78732582519175",
+          "78732582519175",
+          "Hinten offene Pantoletten mit zwei durchsichtigen Riemen, beiger Sohle und klarem Absatz",
+          "Beide Riemen lassen sich einzeln erkennen. Die seitliche Ansicht zeigt die offene Ferse.",
+          [
+            "68634007863687",
+            "68634007896455",
+            "68634007929223",
+            "68634007961991",
+            "68634007994759",
+            "68634008027527",
+            "68634008060295",
+            "68634008093063",
+            "68634008125831",
+            "68634008158599",
+            "68634008191367"
+          ],
+          [
+            "78732582519175",
+            "78732582420871",
+            "78732582388103",
+            "78732582453639",
+            "78732582486407"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          17,
+          "16825952698759",
+          "Entwurf",
+          "Sandaletten mit Stilettoabsatz und Schmetterlingen",
+          "78752431866247",
+          "78752431866247",
+          "Schwarze Sandaletten mit glitzernden Schmetterlingen an einem spiralförmigen Knöchelriemen",
+          "Die Wickelform und die einzelnen Schmetterlinge sind auf demselben Foto sichtbar.",
+          [
+            "68652234015111",
+            "68652234047879",
+            "68652234080647",
+            "68652234113415",
+            "68652234146183",
+            "68652234178951",
+            "68652234211719"
+          ],
+          [
+            "78752431866247",
+            "78752431702407",
+            "78752431636871",
+            "78752431669639",
+            "78752431735175",
+            "78752431767943",
+            "78752431800711",
+            "78752431833479",
+            "78752431899015",
+            "78752431931783"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          18,
+          "16617704751495",
+          "Klärung",
+          "Klimaanlagen-Abdeckung für Aussengeräte",
+          "77507268772231",
+          "77507268772231",
+          "Schwarze Abdeckung aus Netzgewebe über dem Aussengerät einer Klimaanlage",
+          "Die Aufnahme am Gerät zeigt Form und Einsatzbereich. Die Tabelle ist als Grössenbeleg ungeeignet.",
+          [
+            "67676026864007",
+            "67676284780935",
+            "67676284813703",
+            "67676284846471"
+          ],
+          [
+            "77507268772231",
+            "77507267330439",
+            "77507268673927",
+            "77507268706695",
+            "77507268739463"
+          ],
+          [],
+          "Bild 3 nennt 62 × 62 × 78 cm, die Auswahl dagegen 61 × 61 × 76 cm. Masse vor einer Empfehlung abgleichen.",
+          [],
+          "",
+          false
+        ],
+        [
+          19,
+          "16776242069895",
+          "Klärung",
+          "Videoprojektor-Monitorkabel · 1–10 m",
+          "78431928451463",
+          "78431928451463",
+          "Schwarzes HDMI-Kabel mit geflochtener Hülle und zwei geraden Steckern mit goldfarbenen Enden",
+          "Beide Stecker sind mit HDMI beschriftet und zeigen die Anschlussform.",
+          [
+            "68480347603335",
+            "68480347668871",
+            "68480347505031",
+            "68480347636103",
+            "68480347570567",
+            "68480347701639",
+            "68480347537799"
+          ],
+          [
+            "78431928451463",
+            "78431927337351",
+            "78431928418695"
+          ],
+          [],
+          "Die Auswahl «Grösse» bezeichnet hier die Kabellänge. Das pauschale Gewicht für alle Längen prüfen.",
+          [],
+          "",
+          true
+        ],
+        [
+          20,
+          "16815851110791",
+          "Klärung",
+          "Kompaktes Diktiergerät mit Sprachaktivierung",
+          "78706780438919",
+          "78706780438919",
+          "Flaches schwarzes Diktiergerät mit glatter Vorderseite und abgerundeten Ecken",
+          "Das Bild zeigt das Gerät allein. Der Schalter ist auf Bild 4 sichtbar. Die Aufnahme mit dem fremden Kartenetui auslassen.",
+          [
+            "68614519619975",
+            "68614519652743",
+            "68614519685511",
+            "68614519718279",
+            "68614519751047"
+          ],
+          [
+            "78706780438919",
+            "78706780307847",
+            "78706780373383",
+            "78706780406151",
+            "78706780471687"
+          ],
+          [
+            "78706780373383"
+          ],
+          "Die Auswahl «Grösse» bezeichnet die Speicherkapazität. Laufzeit und Aufnahmeabstand sind nicht bestätigt.",
+          [],
+          "",
+          true
+        ],
+        [
+          21,
+          "16604955312519",
+          "Klärung",
+          "Badteppich mit Schleifenmuster",
+          "77442238644615",
+          "77442238579079",
+          "Weisser Badteppich in Schleifenform mit schwarzer Kontur und dem Schriftzug «Soft floor mat»",
+          "Das Variantenfoto 77442238644615 zeigt die ganze Schleife. Im Shop steht die Nahaufnahme 77442238579079 davor. Reihenfolge klären.",
+          [
+            "67879847100807",
+            "67879847133575"
+          ],
+          [
+            "77442238579079",
+            "77442238644615",
+            "77442238611847",
+            "77442238677383",
+            "77442238710151"
+          ],
+          [],
+          "Das Variantenfoto 77442238644615 folgt im Shop auf das Florbild 77442238579079. Reihenfolge nach Medien-ID klären.",
+          [],
+          "",
+          true
+        ],
+        [
+          22,
+          "16778347446663",
+          "Klärung",
+          "Fitness-Handschuhe mit Handgelenkbandage",
+          "78445400621447",
+          "78445400621447",
+          "Schwarze fingerlose Trainingshandschuhe mit breiten Handgelenkbändern, Handfläche und Handrücken nebeneinander",
+          "Die beiden Ansichten zeigen Polsterung und Band. Vor Freigabe klären, ob ein einzelner Handschuh oder ein Paar geliefert wird.",
+          [
+            "68480277840263",
+            "68480277873031",
+            "68480277905799"
+          ],
+          [
+            "78445400621447",
+            "78444741132679",
+            "78444741230983",
+            "78444741263751",
+            "78444741296519",
+            "78444741329287"
+          ],
+          [],
+          "Klären, ob ein Handschuh wie im Text oder ein Paar wie auf den Fotos geliefert wird.",
+          [],
+          "",
+          false
+        ],
+        [
+          23,
+          "15496982266241",
+          "Klärung",
+          "USB Leuchthalsband für Hunde",
+          "70516379124097",
+          "70516379124097",
+          "Drei schwarze Hundehalsbänder mit hellem Netzstreifen und Steckverschluss, übereinandergelegt",
+          "Die Aufnahme zeigt das Band ohne Beleuchtung. Die Stückzahl und die abgebildete App-Steuerung sind zu klären.",
+          [
+            "67879960576391",
+            "67879960609159",
+            "67879960641927",
+            "67879960674695"
+          ],
+          [
+            "70516379124097",
+            "70516378534273",
+            "70516379058561",
+            "70516379091329",
+            "70516379156865"
+          ],
+          [],
+          "Bild 1 zeigt drei Halsbänder, Bilder 2 und 5 eine App. Stückzahl und Steuerung vor einer Zusage klären.",
+          [],
+          "",
+          false
+        ],
+        [
+          24,
+          "15497426600321",
+          "Entwurf",
+          "Faltbarer Schnüffelball für Hunde",
+          "70523127300481",
+          "70523127300481",
+          "Runder Schnüffelball aus gefalteten Filzlagen in Rot, Orange, Blau, Grün und Violett",
+          "Die Falten für die Leckerli und die Farbkombination sind ohne Zubehör sichtbar.",
+          [
+            "67821459767687",
+            "67821459800455"
+          ],
+          [
+            "70523127300481",
+            "70523127169409",
+            "70523127202177",
+            "70523127234945",
+            "70523127267713"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          25,
+          "15500460491137",
+          "Klärung",
+          "Halskrause für Hunde und Katzen als Leckschutz",
+          "70543126069633",
+          "70543126069633",
+          "Hellbrauner Hund mit aufgerichteten Ohren und einer durchsichtigen Halskrause mit schwarzem Rand",
+          "Die Ansicht von vorne zeigt den Sitz des Trichters und den eingefassten Rand.",
+          [
+            "67879962902919",
+            "67879962935687",
+            "67879962968455",
+            "67879963001223",
+            "67879963033991"
+          ],
+          [
+            "70543126069633",
+            "70543126036865",
+            "70543126004097",
+            "70543126102401",
+            "70543126135169"
+          ],
+          [],
+          "Für die Grössen 3, 4, 7, 9 und 10 fehlt die Zuordnung zum Halsumfang in Zentimetern.",
+          [],
+          "",
+          false
+        ],
+        [
+          26,
+          "15500933497217",
+          "Entwurf",
+          "Kuschelband für Hunde",
+          "70550904209793",
+          "70550904209793",
+          "Hundehalsband mit bunten Punkten auf hellem Grund, pinker Innenseite und silberfarbener Schnalle",
+          "Das geschlossene Band zeigt Punktemuster und Innenfarbe gemeinsam.",
+          [
+            "56110786511233",
+            "67654051889543",
+            "67654051922311",
+            "67654051955079",
+            "67654051987847"
+          ],
+          [
+            "70550904209793",
+            "70550904177025",
+            "70550904242561",
+            "70550904275329",
+            "70550904308097"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          27,
+          "15500934054273",
+          "Klärung",
+          "Sonnenblumen-Halskrause für Haustiere",
+          "70550908141953",
+          "70550908141953",
+          "Gelbe Halskrause in Sonnenblumenform mit abgesteppten Ringen und spitzen Blütenblättern",
+          "Die Draufsicht zeigt die Blütenform und die mittige Halsöffnung vollständig.",
+          [
+            "56110789788033",
+            "67653253366151",
+            "67653253398919"
+          ],
+          [
+            "70550908141953",
+            "70550908043649",
+            "70550908076417",
+            "70550908109185",
+            "70550908174721"
+          ],
+          [],
+          "Die Aussage «ungestörte Heilung» im bisherigen Text ist nicht belegt.",
+          [],
+          "",
+          false
+        ],
+        [
+          28,
+          "15500934316417",
+          "Entwurf",
+          "Leckschutz- und Kratzschutz-Halskrause für Haustiere",
+          "77862566986119",
+          "77862566986119",
+          "Runde beige Halskrause mit dunkelbrauner Löwenmähne und zwei weissen Ohren",
+          "Die Mähne mit zwei Ohren unterscheidet die bestellbare Ausführung von der gelben Sonnenblume.",
+          [
+            "67815001194887",
+            "67815001162119",
+            "67815001129351",
+            "67815001227655"
+          ],
+          [
+            "77862566986119",
+            "70550910140801",
+            "70550910173569",
+            "70550910206337",
+            "70550910239105",
+            "70550910271873",
+            "70550910304641"
+          ],
+          [
+            "70550910140801",
+            "70550910239105"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          29,
+          "15500982845825",
+          "Klärung",
+          "Gestricktes Kirschblüten-Halsband für Haustiere",
+          "70551400546689",
+          "70551400546689",
+          "Offene rosa Schachtel mit drei Halsbändern, verziert mit gelber Blume, roten Kirschen und rosa Schleife",
+          "Die Schachtel zeigt drei Motive. Vor Freigabe klären, ob sie gemeinsam geliefert werden.",
+          [
+            "67814983991687",
+            "67814984024455"
+          ],
+          [
+            "70551400546689",
+            "70551400710529",
+            "70551400481153",
+            "70551400513921",
+            "70551400579457",
+            "70551400612225",
+            "70551400644993",
+            "70551400677761",
+            "70551400743297"
+          ],
+          [],
+          "Die Schachtel zeigt Blume, Kirschen und Schleife. Der Text nennt ein Kirschblüten-Halsband. Klären, ob alle drei oder welches einzelne Band geliefert wird.",
+          [],
+          "",
+          false
+        ],
+        [
+          30,
+          "15502375518593",
+          "Klärung",
+          "Halsband für Hunde, Pink-Violett",
+          "70562176074113",
+          "70562176074113",
+          "Altrosa Hundehalsband mit violetter Innenseite und silberfarbener Schnalle auf einem Holzbrett",
+          "Das Foto zeigt die Schnalle ohne Gravur. Das nahezu gleiche Motiv bei Nr. 44 erfordert einen Artikelabgleich.",
+          [
+            "67871021629831",
+            "67871021760903",
+            "67871021728135",
+            "67871021695367",
+            "67871021662599"
+          ],
+          [
+            "70562176074113",
+            "70562176139649",
+            "70562175746433",
+            "70562176041345",
+            "70562176106881"
+          ],
+          [
+            "70562176139649",
+            "70562175746433",
+            "70562176041345",
+            "70562176106881"
+          ],
+          "Nr. 44 (15509388558721) zeigt ein sehr ähnliches Halsband. Variante und mögliche Gravuroption vor Zuordnung abgleichen.",
+          [],
+          "",
+          false
+        ],
+        [
+          31,
+          "15503083438465",
+          "Belassen",
+          "Halskette für Hunde, Edelstahl, Gold",
+          "70568122909057",
+          "70568122909057",
+          "Goldfarbene Halskette für Hunde mit flachen, breiten Gliedern und quadratissem Verschluss auf dunklem Grund",
+          "Der dunkle Grund hebt die Kettenglieder und den quadratischen Verschluss hervor.",
+          [
+            "67871431000455",
+            "67871431098759",
+            "67871431131527",
+            "67871431033223",
+            "67871431065991"
+          ],
+          [
+            "70568122909057",
+            "70568122450305",
+            "70568122876289",
+            "70568122941825",
+            "70568122974593",
+            "70568123007361"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          32,
+          "15503084290433",
+          "Klärung",
+          "Haustierhalsband 19mm",
+          "70568180547969",
+          "70568180547969",
+          "Goldfarbenes Kettenhalsband mit breiten Gliedern und ovaler Öffnung am Verschluss",
+          "Die weisse Fläche lässt die gesamte Kette erkennen. Den abweichenden Verschluss in den Detailbildern vor Freigabe klären.",
+          [
+            "67879964180871",
+            "67879964148103",
+            "67879964115335",
+            "67879964213639"
+          ],
+          [
+            "70568180547969",
+            "70568179827073",
+            "70568180515201",
+            "70568180580737"
+          ],
+          [
+            "70568179827073"
+          ],
+          "Die Verschlüsse auf Bildern 3 und 4 weichen von der ovalen Front auf Bild 1 ab. Zuordnung vor Freigabe klären.",
+          [],
+          "",
+          false
+        ],
+        [
+          33,
+          "15503090581889",
+          "Belassen",
+          "Blau kariertes Hunde Halsband",
+          "70569280897409",
+          "70569280897409",
+          "Blau-weiss kariertes Hundehalsband mit blauer Innenseite und silberfarbener Steckschnalle",
+          "Kleine Karos und einfarbige Innenseite sind am geschlossenen Band gut zu unterscheiden.",
+          [
+            "67866293043591",
+            "67866293141895",
+            "67866293076359",
+            "67866293109127",
+            "67866293174663"
+          ],
+          [
+            "70569280897409",
+            "70569280242049",
+            "70569280930177",
+            "70569280962945",
+            "70569280995713"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          34,
+          "15503146844545",
+          "Belassen",
+          "MUTTCO Verstellbares Hundehalsband",
+          "70571135107457",
+          "70571135107457",
+          "Fliederfarbenes Hundehalsband mit violetter Innenseite und silberfarbener Schnalle auf einem Holzbrett",
+          "Die Vorderansicht zeigt die fliederfarbene Aussenseite und den Ring neben der Schnalle.",
+          [
+            "67866285539719",
+            "67866285572487",
+            "67866285638023",
+            "67866285605255",
+            "67866285670791"
+          ],
+          [
+            "70571135107457",
+            "70571135009153",
+            "70571135074689",
+            "70571135140225",
+            "70571135172993"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          35,
+          "15503288435073",
+          "Belassen",
+          "Bohemian Hundehalsband",
+          "77906269569415",
+          "77906269569415",
+          "Hundehalsband mit rotbraunen Rauten und Dreiecken auf hellem Stoff, innen ockerfarben",
+          "Die beiden Musterabschnitte neben der Schnalle sind auf dem hellen Grund erkennbar.",
+          [
+            "67866241040775",
+            "67866241008007",
+            "67866240975239",
+            "67866240942471",
+            "67866241073543"
+          ],
+          [
+            "77906269569415",
+            "70575249949057",
+            "70575249785217",
+            "70575249981825"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          36,
+          "15503291974017",
+          "Belassen",
+          "Hochwertiges Zug-Halsband mit Metallschnalle",
+          "70575322399105",
+          "70575322399105",
+          "Dunkelblaues Hundehalsband mit feinen hellen Karolinien und silberfarbener Steckschnalle",
+          "Die Frontansicht zeigt das feine Gittermuster und den Steckverschluss.",
+          [
+            "67866239697287",
+            "67866239795591",
+            "67866239730055",
+            "67866239762823",
+            "67866239664519"
+          ],
+          [
+            "70575322399105",
+            "70575322300801",
+            "70575322366337",
+            "70575322431873"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          37,
+          "15503292400001",
+          "Belassen",
+          "Hundehalsband rot-weiss kariert mit Metallschnalle",
+          "70575334883713",
+          "70575334883713",
+          "Rot-weiss kariertes Hundehalsband mit roter Innenseite und silberfarbener Schnalle auf Holz",
+          "Am geschlossenen Band sind das Vichykaro und das rote Gurtband gleichzeitig zu sehen.",
+          [
+            "67866267451783",
+            "67866267386247",
+            "67866267353479",
+            "67866267419015",
+            "67866267484551"
+          ],
+          [
+            "70575334883713",
+            "70575334424961",
+            "70575334818177",
+            "70575334850945"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          38,
+          "15504111960449",
+          "Belassen",
+          "Halsband- und Leinen-Set \"Triangular Dunes\"",
+          "70585864880513",
+          "70585864880513",
+          "Hundehalsband und aufgerollte Leine mit Muster in Koralle, Türkis und Weiss sowie roségoldfarbenen Beschlägen",
+          "Beide Teile des Sets liegen nebeneinander und zeigen das gleiche Muster.",
+          [
+            "67866241696135",
+            "67866241728903",
+            "67866241761671",
+            "67866241794439",
+            "67866241827207"
+          ],
+          [
+            "70585864880513",
+            "70585864782209",
+            "70585864814977",
+            "70585864847745",
+            "70585864913281"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          39,
+          "15506878333313",
+          "Belassen",
+          "Frosch-Halskrause für Haustiere",
+          "70605138329985",
+          "70605138329985",
+          "Katze mit grüner Frosch-Halskrause von oben",
+          "Der vorhandene Alt-Text beschreibt Motiv und Perspektive treffend. Beibehalten.",
+          [
+            "67866111148423",
+            "67866111181191",
+            "67866111213959",
+            "67866111246727"
+          ],
+          [
+            "70605138329985",
+            "70605138592129",
+            "70605138624897",
+            "70605138657665",
+            "70605138690433"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          40,
+          "15508464304513",
+          "Belassen",
+          "Sicherheits-Hundehalsband für Outdoor-Spaziergänge",
+          "70615406543233",
+          "70615406543233",
+          "Petrolblaues Hundehalsband mit weissen Kreisen, silberfarbener Schnalle und D-Ring",
+          "Das Kreismuster ist beidseits der Schnalle deutlich zu sehen.",
+          [
+            "67879963197831",
+            "67879963132295",
+            "67879963099527",
+            "67879963066759",
+            "67879963165063"
+          ],
+          [
+            "70615406543233",
+            "70615406281089",
+            "70615406510465",
+            "70615406576001",
+            "70615406608769"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          41,
+          "15449178145153",
+          "Klärung",
+          "Weicher Hunde-Halskragen nach Operation",
+          "69867706777985",
+          "69867706777985",
+          "Halskrause für Hunde in zwei Ansichten, grün aufgeklappt und als blauer Trichter mit Netzoberfläche",
+          "Die beiden Ansichten zeigen denselben Kragen geöffnet und geschlossen mit beiden Stoffseiten.",
+          [
+            "67866543292807",
+            "67866543325575",
+            "67866543358343",
+            "67866543391111"
+          ],
+          [
+            "69867706777985",
+            "69867706548609",
+            "69867706581377",
+            "69867706614145",
+            "69867706646913",
+            "69867706679681",
+            "69867706712449",
+            "69867706745217"
+          ],
+          [
+            "69867706679681"
+          ],
+          "Das Versprechen, Hautirritationen zu minimieren, ist nicht belegt.",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          42,
+          "15449178472833",
+          "Klärung",
+          "Weicher Halskragen für Katzen & Welpen",
+          "69867711594881",
+          "69867711594881",
+          "Dunkelblaue Halskrause in Blütenform mit weisser Einfassung, Planeten und Sternen",
+          "Der geöffnete Kragen zeigt das Weltraummuster und die gewellte Aussenkante vollständig.",
+          [
+            "55879871431041",
+            "67660076745095",
+            "67660076777863",
+            "67660076810631"
+          ],
+          [
+            "69867711594881",
+            "69867711463809",
+            "69867711398273",
+            "69867711431041",
+            "69867711496577",
+            "69867711529345",
+            "69867711562113",
+            "69867711627649"
+          ],
+          [
+            "69867711431041",
+            "69867711562113"
+          ],
+          "Die Grössentabelle in Bild 3 enthält nur S, M und L. Für XS fehlt der Halsumfang. Normales Fressen mit Halskragen lässt sich nicht für jedes Tier zusichern.",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          43,
+          "15509354054017",
+          "Belassen",
+          "Dunkelgrünes Halsband für mittelgrosse Hunde",
+          "70624857489793",
+          "70624857489793",
+          "Dunkelgrünes Hundehalsband mit silberfarbener Schnalle und Ring auf einem Holzbrett",
+          "Das einfarbige Band und die Schnalle heben sich vom hellen Hintergrund ab.",
+          [
+            "67879953662343",
+            "67879953760647",
+            "67879953727879",
+            "67879953695111",
+            "67879953629575"
+          ],
+          [
+            "70624857489793",
+            "70624857522561",
+            "70624857424257",
+            "70624857457025",
+            "70624857555329"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          44,
+          "15509388558721",
+          "Belassen",
+          "Halsband für Hunde und andere Haustiere",
+          "70626779988353",
+          "70626779988353",
+          "Rosafarbenes Halsband mit violettem Innenband und silberfarbenem Steckverschluss, Nahansicht auf Holz",
+          "Die Nahaufnahme zeigt die Oberfläche des Bandes. Vor Freigabe mit dem ähnlichen Foto von Nr. 30 abgleichen.",
+          [
+            "67879956971911",
+            "67879957070215",
+            "67879957004679",
+            "67879957037447",
+            "67879956939143"
+          ],
+          [
+            "70626779988353",
+            "70626780053889",
+            "70626779955585",
+            "70626780021121",
+            "70626780086657"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          45,
+          "15510322839937",
+          "Belassen",
+          "Blau karierte Hundeleine",
+          "70633114304897",
+          "70633114304897",
+          "Blau-weiss karierte Hundeleine mit Handschlaufe und silberfarbenem Karabiner, hängend auf hellem Grund",
+          "Schlaufe und Karabiner sind in einer Ansicht vollständig erkennbar.",
+          [
+            "67879957168519",
+            "67879957201287",
+            "67879957234055",
+            "67879957102983",
+            "67879957135751"
+          ],
+          [
+            "70633114304897",
+            "70633114337665",
+            "70633114108289",
+            "70633114272129",
+            "70633114370433"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          46,
+          "15510711894401",
+          "Klärung",
+          "Hundeleine mit Brustgeschirr, Nylon, div. Grössen",
+          "70636759122305",
+          "70636759122305",
+          "Hellgraue geraffte Hundeleine mit schwarzer gepolsterter Handschlaufe und Metallkarabiner",
+          "Die Aufnahme zeigt die Leine von der Schlaufe bis zum Haken. Ein mitgeliefertes Brustgeschirr ist ungeklärt.",
+          [
+            "67871315394951",
+            "67871315427719"
+          ],
+          [
+            "70636759122305",
+            "70636759089537",
+            "70636759155073",
+            "70636759187841",
+            "70636759220609"
+          ],
+          [],
+          "Bild 1 zeigt eine Leine mit Karabiner, Bilder 2 und 5 ein separates Geschirr am Hund. Enthaltenes Brustgeschirr vor Übernahme des Titels klären.",
+          [],
+          "",
+          false
+        ],
+        [
+          47,
+          "15515870658945",
+          "Klärung",
+          "Hundehalsband mit Leine, orange gemustert",
+          "70657683816833",
+          "70657683816833",
+          "Orange-weiss gemustertes Hundehalsband mit goldfarbenem Ring und Schnalle, seitlich auf weissem Grund",
+          "Das Variantenfoto zeigt das Rautenmuster am Halsband. Bild 3 ergänzt die Ansicht mit der zugehörigen Leine.",
+          [
+            "67790403666311",
+            "67790403600775",
+            "67790403568007",
+            "67790403535239",
+            "67790403633543"
+          ],
+          [
+            "70657683816833",
+            "70657683882369",
+            "70657683751297",
+            "70657683784065",
+            "70657683849601",
+            "70657683915137",
+            "70657683947905",
+            "70657683980673",
+            "70657684013441",
+            "70657684046209"
+          ],
+          [],
+          "Die Wahl «Länge» enthält Grössen von XS bis XL und keine Längenangaben.",
+          [],
+          "",
+          false
+        ],
+        [
+          48,
+          "15516056781185",
+          "Belassen",
+          "Boho Hundehalsband",
+          "70673781850497",
+          "70673781850497",
+          "Weisses Hundehalsband mit unregelmässigen türkisfarbenen Punkten, türkiser Innenseite und silberfarbener Schnalle",
+          "Die Vorderansicht zeigt die unterschiedlichen Punktgrössen und das durchgehend türkise Innenband.",
+          [
+            "67879949238663",
+            "67879949173127",
+            "67879949205895",
+            "67879949304199",
+            "67879949271431"
+          ],
+          [
+            "70673781850497",
+            "70673780081025",
+            "70673781784961",
+            "70673781817729"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          49,
+          "15517568991617",
+          "Klärung",
+          "Rollleine für Hunde mit Bremstaste, 3 bis 8 m",
+          "77939273105799",
+          "70685941956993",
+          "Schwarz-blaue Rollleine mit geschlossenem Griff und seitlich eingehängtem Karabiner",
+          "Das Variantenfoto 77939273105799 zeigt das ganze Gehäuse. Im Shop steht das weisse Griffdetail 70685941956993 davor. Reihenfolge klären.",
+          [
+            "67879960707463",
+            "67879960740231",
+            "67879960772999",
+            "67879960805767"
+          ],
+          [
+            "70685941956993",
+            "77939273105799",
+            "70685941924225",
+            "70685941989761",
+            "70685942022529",
+            "70685942055297",
+            "70685942088065",
+            "70685942120833",
+            "70685942153601",
+            "70685942186369"
+          ],
+          [],
+          "Im Shop steht Griffdetail 70685941956993 vor Variantenfoto 77939273105799. Andere Gehäusefarben nach Medien-ID klären (70685941924225, 70685942022529, 70685942055297, 70685942088065, 70685942186369). Detailbilder bewahren.",
+          [],
+          "aus_7.jsonl",
+          false
+        ],
+        [
+          50,
+          "15517622862209",
+          "Entwurf",
+          "Lederleine mit Halsband, reissfest",
+          "70687734104449",
+          "70687734104449",
+          "Schwarzes Nietenhalsband mit schwarz-roter geflochtener Leine, silberfarbenem Karabiner und Spiralfeder",
+          "Beide Teile sind in der bestellbaren Farbkombination mit ihrer Verbindung über die Feder erkennbar.",
+          [
+            "67879926268295",
+            "67879926235527",
+            "67879926301063"
+          ],
+          [
+            "70687734104449",
+            "70687733907841",
+            "70687733973377",
+            "70687734006145",
+            "70687734038913",
+            "70687734071681",
+            "70687734137217",
+            "70687734169985"
+          ],
+          [
+            "70687733907841",
+            "70687733973377",
+            "70687734006145"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          51,
+          "15519837225345",
+          "Belassen",
+          "Königliches Umhang-Set für Haustiere",
+          "70709923283329",
+          "70709923283329",
+          "Sitzender Hund mit rot-goldener Krone und rot-blauem Umhang mit schwarz geflecktem weissem Rand",
+          "Krone und Umhang sind zusammen am Hund sichtbar.",
+          [
+            "67871115149703",
+            "67871115182471",
+            "67871115215239",
+            "67871115248007"
+          ],
+          [
+            "70709923283329",
+            "70709923185025",
+            "70709923217793",
+            "70709923250561",
+            "70709923316097"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          52,
+          "15521232683393",
+          "Entwurf",
+          "Kühlendes Brustgeschirr für Hunde",
+          "70732981666177",
+          "70732981666177",
+          "Graues Hundegeschirr aus Netzstoff mit gelben Rändern und zwei silberfarbenen Ringen am Rücken",
+          "Die Seitenansicht zeigt Beinausschnitte und Leinenbefestigung.",
+          [
+            "67879941734791",
+            "67879941767559",
+            "67879941800327",
+            "67879941833095",
+            "67879941865863",
+            "67879941898631",
+            "67879941931399"
+          ],
+          [
+            "70732981666177",
+            "70732981338497",
+            "70732981567873",
+            "70732981600641",
+            "70732981633409",
+            "70732981698945"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          53,
+          "15522166112641",
+          "Klärung",
+          "Reissfestes Brustgeschirr für Haustiere",
+          "70745910542721",
+          "70745910542721",
+          "Schwarz-weiss gemustertes Hundegeschirr mit roten Akzenten, Rückengriff und Aufnäher «Service Dog»",
+          "Das Variantenfoto zeigt den genauen Schriftzug. Lieferumfang des Aufnähers klären.",
+          [
+            "67871305924999",
+            "67871305826695",
+            "67871305990535",
+            "67871305957767",
+            "67871305892231",
+            "67871305859463"
+          ],
+          [
+            "70745910542721",
+            "70745910411649",
+            "70745910444417",
+            "70745910477185",
+            "70745910509953"
+          ],
+          [
+            "70745910444417"
+          ],
+          "Bitte klären, ob der auf Bild 1 sichtbare Aufnäher «Service Dog» mitgeliefert wird.",
+          [],
+          "",
+          true
+        ],
+        [
+          54,
+          "15522193768833",
+          "Belassen",
+          "Hundeleine, grau",
+          "70746176815489",
+          "70746176815489",
+          "Graue Hundeleine mit gelber Innenseite, Handschlaufe und silberfarbenem Karabiner",
+          "Die hängende Leine zeigt beide Enden und den Farbkontrast.",
+          [
+            "67871264375175",
+            "67871264342407",
+            "67871264440711",
+            "67871264309639",
+            "67871264407943"
+          ],
+          [
+            "70746176815489",
+            "70746176749953",
+            "70746176717185",
+            "70746176782721"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          55,
+          "15522194063745",
+          "Belassen",
+          "Hundeleine in Jeansoptik mit weissen Nähten",
+          "70746179633537",
+          "70746179633537",
+          "Dunkelblaue Hundeleine in Jeansoptik mit hellen Nähten, Handschlaufe und Karabiner",
+          "Die ganze Leine ist mit heller Innenseite und Ring zu sehen.",
+          [
+            "67871114985863",
+            "67871114920327",
+            "67871114953095",
+            "67871114854791",
+            "67871114887559"
+          ],
+          [
+            "70746179633537",
+            "70746179568001",
+            "70746179502465",
+            "70746179600769"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          56,
+          "15523210527105",
+          "Belassen",
+          "Brustgeschirr «Kleiner Dinosaurier» mit Leine",
+          "70759104708993",
+          "70759104708993",
+          "Kleiner weisser Hund mit grünem Brustgeschirr, gelben Zacken auf dem Rücken und angehängter Leine",
+          "Die Rückenansicht zeigt das Dinosauriermotiv und den Anschluss der Leine.",
+          [
+            "67871265194375",
+            "67871265292679",
+            "67871265227143",
+            "67871265259911"
+          ],
+          [
+            "70759104708993",
+            "70759104512385",
+            "70759104741761",
+            "70759104774529",
+            "70759104807297",
+            "70759104840065",
+            "70759104872833",
+            "70759104905601"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          57,
+          "15524889624961",
+          "Klärung",
+          "Leuchtgeschirr für Hunde mit USB-Ladeanschluss",
+          "77919301763463",
+          "70800855630209",
+          "Neongrünes Hundegeschirr mit grauen Kanten, hellen Streifen und rundem weissem Element mit roter Mitte",
+          "Das Variantenfoto zeigt die Grundfarbe bei Tageslicht. Im Shop steht die Nachtaufnahme zuerst.",
+          [
+            "67871211880839",
+            "67871211913607",
+            "67871211946375",
+            "67871211979143"
+          ],
+          [
+            "70800855630209",
+            "77919301763463",
+            "70800855564673",
+            "70800855662977",
+            "70800855695745",
+            "70800855728513",
+            "70800855761281"
+          ],
+          [],
+          "Nr. 57 zeigt im Shop zuerst die Nachtaufnahme 70800855630209, das Variantenfoto 77919301763463 steht an zweiter Stelle.",
+          [],
+          "aus_7.jsonl",
+          false
+        ],
+        [
+          58,
+          "16604915007879",
+          "Klärung",
+          "Hundehalsband mit Leine für das Training",
+          "77442100691335",
+          "77442100691335",
+          "Bunt geblümtes Hundehalsband mit blauer Schleife neben der passenden aufgerollten Leine",
+          "Das Set ist zusammen abgebildet. Die Zugehörigkeit der Schleife bleibt zu klären.",
+          [
+            "67871115805063",
+            "67871115837831",
+            "67871115870599",
+            "67871115903367",
+            "67871115936135"
+          ],
+          [
+            "77442100691335",
+            "77442100560263",
+            "77442100593031",
+            "77442100625799",
+            "77442100658567"
+          ],
+          [],
+          "Ist die blaue Schleife von Bild 1 im Set enthalten, das auf Bild 5 ohne Schleife zu sehen ist?",
+          [],
+          "",
+          true
+        ],
+        [
+          59,
+          "16605077668231",
+          "Klärung",
+          "Rot-weiss gestreifter Pullover für kleine Hunde",
+          "77918611603847",
+          "77918611603847",
+          "Dackel im rot-weiss gestreiften Strickpullover mit hohem weissem Kragen und kurzen Ärmeln",
+          "Das Streifenmuster ist am Hund ohne verdeckende Weste erkennbar.",
+          [
+            "67871066489223",
+            "67871066521991",
+            "67871066554759",
+            "67871066587527",
+            "67871066620295",
+            "67871066653063",
+            "67871066685831",
+            "67871066718599",
+            "67871066751367"
+          ],
+          [
+            "77918611603847",
+            "77442598633863",
+            "77442599092615",
+            "77442599125383",
+            "77442599158151",
+            "77442599190919",
+            "77442599223687",
+            "77442599256455",
+            "77442599289223",
+            "77442599321991",
+            "77442599354759",
+            "77442599387527",
+            "77442599420295",
+            "77442599453063",
+            "77442599485831",
+            "77442599518599",
+            "77442599551367",
+            "77442599584135",
+            "77442599616903",
+            "77442599649671"
+          ],
+          [],
+          "Bitte die Grössen AS, SS, SG, SM und M L anhand der zugehörigen Rückenlängen und Brustumfänge zuordnen.",
+          [],
+          "",
+          true
+        ],
+        [
+          60,
+          "16607463768455",
+          "Klärung",
+          "Hundepullover aus Wolle, Jacquard",
+          "77453355942279",
+          "77453355909511",
+          "Grüne Hundestrickjacke mit gelben Dinosauriern, V-Ausschnitt und drei dunklen Knöpfen",
+          "Die flache Vorderansicht zeigt die Knopfleiste vollständig. Im Shop steht das Tragefoto zuerst.",
+          [
+            "67844213604743",
+            "67844213637511",
+            "67844213670279"
+          ],
+          [
+            "77453355909511",
+            "77453355942279",
+            "77453355778439",
+            "77453355843975",
+            "77453355876743"
+          ],
+          [],
+          "Bei Nr. 60 steht die Trageaufnahme 77453355909511 vor dem Variantenfoto 77453355942279 mit sichtbarer Knopfleiste.",
+          [],
+          "",
+          true
+        ],
+        [
+          61,
+          "16611814932871",
+          "Belassen",
+          "Pullover für Hund und Katze, Himmelblau",
+          "77473771192711",
+          "77473771192711",
+          "Hellblauer Strickpullover für Haustiere mit cremefarbenen Blüten, gelber Blütenmitte und kurzen Ärmeln",
+          "Die flache Ansicht zeigt Blüten und alle gerippten Abschlüsse.",
+          [
+            "67843998155143",
+            "67843998187911",
+            "67843998220679",
+            "67843998253447",
+            "67843998286215"
+          ],
+          [
+            "77473771192711",
+            "77473771159943",
+            "77473771028871",
+            "77473771127175",
+            "77473771225479"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          62,
+          "16611973562759",
+          "Klärung",
+          "Wollpullover für Hund – Regenbogen, Grösse S–XXL",
+          "77474729525639",
+          "77474729623943",
+          "Bunt gestreifter Hundepullover in flacher und gefalteter Ansicht mit rosa Kragen und gelbem Saum",
+          "Die Variantenaufnahme zeigt die Farbfolge. Die Shopreihenfolge und die Masse im Vergleich zu Nr. 63 prüfen.",
+          [
+            "67844028400007",
+            "67844028432775",
+            "67844028465543",
+            "67844028498311",
+            "67844028531079"
+          ],
+          [
+            "77474729623943",
+            "77474729525639",
+            "77474729558407",
+            "77474729591175",
+            "77474729656711",
+            "77474729689479"
+          ],
+          [],
+          "Nr. 62 zeigt im Shop zuerst 77474729623943 und das Variantenfoto 77474729525639 erst an zweiter Stelle. Nr. 62 und 63 sehen fast gleich aus, für S sind aber 44 bzw. 48 cm Brustumfang angegeben, daher die Grössentabellen getrennt prüfen.",
+          [],
+          "",
+          false
+        ],
+        [
+          63,
+          "16611990995335",
+          "Klärung",
+          "Strick-Hundepullover Regenbogen",
+          "77474824585607",
+          "77474824651143",
+          "Hundepullover mit breiten Streifen in Pink, Rosa, Blau, Mint und Gelb und kurzen Ärmeln",
+          "Das Variantenbild zeigt den ganzen Schnitt. Im Shop steht ein Strickdetail vorne. Grössen mit Nr. 62 abgleichen.",
+          [
+            "67843863511431",
+            "67843863380359",
+            "67843863478663",
+            "67843863445895",
+            "67843863413127"
+          ],
+          [
+            "77474824651143",
+            "77474824585607",
+            "77474824552839",
+            "77474824618375"
+          ],
+          [],
+          "Bei Nr. 63 steht der Strickausschnitt 77474824651143 vor der Gesamtansicht der Variante 77474824585607.",
+          [],
+          "",
+          false
+        ],
+        [
+          64,
+          "16614810354055",
+          "Belassen",
+          "Hundegeschirr mit Griff für mittlere und grosse Hunde",
+          "77501071491463",
+          "77501071491463",
+          "Heller Hund mit schwarzem Brustgeschirr, schmalen hellen Streifen und einem Ring vorne an der Brust",
+          "Die Vorderansicht am Hund zeigt den Verlauf des Brustteils.",
+          [
+            "67665401250183",
+            "67671557931399"
+          ],
+          [
+            "77501071491463",
+            "77494078505351",
+            "77494078538119",
+            "77494078570887",
+            "77494078603655",
+            "77494078636423"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          65,
+          "16615817707911",
+          "Belassen",
+          "Hundemantel mit Plüschkragen und Gürtel",
+          "77496805491079",
+          "77496805491079",
+          "Hellbrauner Hundemantel mit breitem weissem Plüschkragen und hellem Gürtel am Rücken",
+          "Die Rückenansicht zeigt Kragen, Gürtel und gerundeten Saum ohne Verdeckung.",
+          [
+            "67871075991943",
+            "67871076024711",
+            "67871076057479",
+            "67871076090247",
+            "67871076123015"
+          ],
+          [
+            "77496805491079",
+            "77496805523847",
+            "77496805425543",
+            "77496805458311",
+            "77496805556615",
+            "77496805589383"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          66,
+          "16762252558727",
+          "Entwurf",
+          "Wollpullover für Hunde – grün, S bis XXL",
+          "78365262610823",
+          "78365262610823",
+          "Hellgrüner Hundepullover mit kurzen Ärmeln und weissem Bärenmotiv mit blauer Umrandung",
+          "Das flach liegende Modell lässt das ganze Bärenmotiv erkennen.",
+          [
+            "68408291852679",
+            "68411224523143",
+            "68411224555911",
+            "68411224588679",
+            "68411224621447"
+          ],
+          [
+            "78365262610823",
+            "78365262020999",
+            "78365262512519",
+            "78365262545287",
+            "78365262578055",
+            "78365262643591"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          67,
+          "16762490159495",
+          "Entwurf",
+          "Strickpullover aus Polyester für Hunde & Katzen",
+          "78366022533511",
+          "78366022533511",
+          "Orangebrauner Strickpullover für Haustiere mit schwarzen Leopardenflecken und zwei gelben Schriftzügen",
+          "Die flache Ansicht belegt das Muster und beide Schriftzüge.",
+          [
+            "68410648723847",
+            "68411217183111",
+            "68411217215879",
+            "68411217248647",
+            "68411217281415"
+          ],
+          [
+            "78366022533511",
+            "78366019453319",
+            "78366022402439",
+            "78366022435207",
+            "78366022467975",
+            "78366022500743"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          68,
+          "16767734645127",
+          "Belassen",
+          "Weihnachts-Hundematte – rote Stoffmatte",
+          "78395146731911",
+          "78395146731911",
+          "Weisse Katze auf einer roten Liegeunterlage mit weissem Rentiermotiv und heller Einfassung",
+          "Die Katze liegt seitlich und lässt das Rentier in der Ecke sichtbar.",
+          [
+            "68429330776455",
+            "68429383172487",
+            "68429383205255",
+            "68429383238023"
+          ],
+          [
+            "78395146731911",
+            "78395146436999",
+            "78395146666375",
+            "78395146699143",
+            "78395146764679",
+            "78395146797447",
+            "78395146830215"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          69,
+          "15449484525953",
+          "Entwurf",
+          "Gepolsterte Hunde-Halsung",
+          "69873434886529",
+          "69873434886529",
+          "Schwarzes Hundegeschirr mit breitem Brustpolster, Griffschlaufe und zwei hellen Streifen an den Gurten",
+          "Die schräge Ansicht zeigt das schwarze Modell mit Griff und Brustteil.",
+          [
+            "67866701005191",
+            "67866700939655",
+            "67866700906887",
+            "67866700874119",
+            "67866700972423"
+          ],
+          [
+            "69873434886529",
+            "69873434689921",
+            "69873434755457",
+            "69873434788225",
+            "69873434820993",
+            "69873434853761"
+          ],
+          [
+            "69873434689921",
+            "69873434820993",
+            "69873434853761"
+          ],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          70,
+          "16800016073095",
+          "Belassen",
+          "Hundepullover mit Karotten-Motiv, Wolle",
+          "78617869123975",
+          "78617869123975",
+          "Blauer Hundepullover mit roten Karotten, grünen Blättern und kurzen Ärmeln",
+          "Die Gesamtansicht zeigt die Verteilung des Motivs und den runden Saum.",
+          [
+            "68536798839175",
+            "68538325860743",
+            "68538325893511",
+            "68538325926279",
+            "68538325959047"
+          ],
+          [
+            "78617869123975",
+            "78617869091207",
+            "78617868992903",
+            "78617869025671",
+            "78617869058439"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          71,
+          "16812892029319",
+          "Entwurf",
+          "Umhängetasche für Katzen aus Oxford-Gewebe",
+          "78694093390215",
+          "78694093390215",
+          "Schwarze Tragtasche für Haustiere mit langem Schultergurt und geraffter Öffnung",
+          "Nur dieses Bild zeigt die einfarbig schwarze Ausführung der Tasche.",
+          [
+            "68606577672583",
+            "68606577705351",
+            "68606577738119"
+          ],
+          [
+            "78694093390215",
+            "78694093193607",
+            "78694093291911",
+            "78694093324679",
+            "78694093357447"
+          ],
+          [
+            "78694093193607",
+            "78694093291911",
+            "78694093324679",
+            "78694093357447"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          72,
+          "16827053965703",
+          "Entwurf",
+          "Hundepullover mit Hühner-Kapuze aus Baumwolle",
+          "78757947081095",
+          "78757947081095",
+          "Hund im weissen Kapuzenpullover mit rotem Hahnenkamm, gelbem Schnabel und roten Schwanzfedern",
+          "Die Seitenansicht zeigt Kapuze und Schwanzfedern am selben Tier.",
+          [
+            "68713777693063",
+            "68713777725831",
+            "68713777758599"
+          ],
+          [
+            "78757947081095",
+            "78757946032519",
+            "78757947048327",
+            "78757947113863",
+            "78757947146631"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          73,
+          "16827077132679",
+          "Entwurf",
+          "Hundepullover mit Hasenohren und Schleife",
+          "78780671066503",
+          "78780671066503",
+          "Rosafarbener Hundepullover mit Hasengesicht, grauer Schleife, zwei weissen Bommeln und gestreiften Bündchen",
+          "Auf der flachen Ansicht lassen sich beide Bommel und die Schleife erkennen.",
+          [
+            "68715352719751",
+            "68715352588679",
+            "68715352686983",
+            "68715352523143",
+            "68715352654215",
+            "68715352621447",
+            "68715352555911"
+          ],
+          [
+            "78780671066503",
+            "78757981421959",
+            "78757981815175",
+            "78757981847943",
+            "78757981880711"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          74,
+          "15454894391681",
+          "Zurückgestellt",
+          "Beruhigungs-Weste für Katzen",
+          "69941713633665",
+          "69941713633665",
+          "Hund in einer violetten Weste neben einem karierten Stoffvogel mit orangefarbenem Schnabel",
+          "Keine Freigabe. Die abgebildete Tierart widerspricht dem Angebot als medizinische Katzenweste.",
+          [
+            "67842915205511",
+            "67842915238279",
+            "67842915271047",
+            "67842915303815",
+            "67842915336583"
+          ],
+          [
+            "69941713633665",
+            "69941713600897",
+            "69941713437057",
+            "69941713535361",
+            "69941713568129"
+          ],
+          [],
+          "Als medizinische Weste gegen Angstzustände bei Katzen angeboten. Auf den Fotos trägt ein Hund die Weste. Produktart und Tierart vor einer Freigabe klären.",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          75,
+          "15491393257857",
+          "Belassen",
+          "Hundehalsband aus Kunstleder in Hellblau, mit Schnalle",
+          "70450320966017",
+          "70450320966017",
+          "Hellblaues Hundehalsband mit silberfarbener Schnalle, Ring und Lochung",
+          "Die Frontansicht zeigt die Schliessung an einem einzelnen Halsband.",
+          [
+            "67841299775879",
+            "67841299808647",
+            "67841299841415"
+          ],
+          [
+            "70450320966017",
+            "70450320114049",
+            "70450320834945",
+            "70450320867713",
+            "70450320900481",
+            "70450320933249"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          76,
+          "15496130199937",
+          "Belassen",
+          "LED Leuchthalsband für Hunde, 7 Farben",
+          "77872379527559",
+          "77872379527559",
+          "Schwarzes Hundehalsband mit blau leuchtenden Pfotenabdrücken unter sechs kleinen Ansichten in weiteren Lichtfarben",
+          "Die Montage veranschaulicht die Leuchtfarben desselben Halsbandes.",
+          [
+            "67821643366791",
+            "67821643399559",
+            "67821643432327"
+          ],
+          [
+            "77872379527559",
+            "70505290793345",
+            "70505290826113",
+            "70505290858881",
+            "70505290891649",
+            "70505290924417",
+            "70505290957185"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          77,
+          "16822280290695",
+          "Klärung",
+          "Schulterstützkissen für Seitenschläfer – Grau",
+          "78730271719815",
+          "78730271719815",
+          "Dunkelgraues gebogenes Kissen mit seitlicher Aussparung und drei abgerundeten Enden",
+          "Die Gesamtansicht macht die Kontur ohne Wirkversprechen sichtbar.",
+          [
+            "68633652920711",
+            "68633652953479"
+          ],
+          [
+            "78730271719815",
+            "78730271457671",
+            "78730271687047",
+            "78730271752583",
+            "78730271785351",
+            "78730271818119"
+          ],
+          [
+            "78730271687047",
+            "78730271752583"
+          ],
+          "Die Auswahl «Grösse» nennt nur Verpackungsarten, die tatsächlichen Kissenmasse fehlen.",
+          [],
+          "",
+          true
+        ],
+        [
+          78,
+          "15500606800257",
+          "Entwurf",
+          "Herrenhemd mit Stehkragen, Langarm",
+          "70544012247425",
+          "70544012247425",
+          "Mann in einem hellblauen Langarmhemd mit Stehkragen und waagrechten Schlaufenverschlüssen",
+          "Die Vorderansicht zeigt die hellblaue Ausführung mit den Verschlüssen bis zum Saum.",
+          [
+            "56109166952833",
+            "56109166985601",
+            "56109167018369",
+            "56109167051137",
+            "56109167083905",
+            "56109167116673",
+            "56109167149441",
+            "56109167182209",
+            "56109167214977"
+          ],
+          [
+            "70544012247425",
+            "70544011854209",
+            "70544012018049",
+            "70544012050817",
+            "70544012083585",
+            "70544012116353"
+          ],
+          [
+            "70544011854209",
+            "70544012083585",
+            "70544012116353"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          79,
+          "15500957319553",
+          "Klärung",
+          "Leuchtendes Langarm-Shirt für Kinder",
+          "70551149904257",
+          "70551149904257",
+          "Dunkles Kinderlangarmshirt mit grün leuchtendem Feuerwehrauto und Leiter auf der Vorderseite",
+          "Die Aufnahme zeigt das Leuchtmotiv. Die Grundfarbe bei Tageslicht mit der Auswahl Schwarz abgleichen.",
+          [
+            "56110905753985",
+            "56110905786753",
+            "56110905819521",
+            "56110905852289",
+            "56110905885057",
+            "56110905917825"
+          ],
+          [
+            "70551149904257",
+            "70551149609345",
+            "70551149642113",
+            "70551149674881",
+            "70551149707649"
+          ],
+          [],
+          "Im Tageslicht wirkt der Stoff dunkelblau, in der Auswahl steht Schwarz. Bitte die Grundfarbe des Shirts vor Freigabe abgleichen.",
+          [],
+          "",
+          false
+        ],
+        [
+          80,
+          "15501097369985",
+          "Belassen",
+          "Kurze Herrenjacke im Workwear-Stil",
+          "70552344920449",
+          "70552344920449",
+          "Mann in einer kurzen blauen Jacke mit Kragen, dunklen Knöpfen und aufgesetzten Taschen über einem Streifenshirt",
+          "Kragen, Knopfleiste und Länge sind in der hellen Aufnahme deutlich. Weitere Fotos wirken je nach Licht dunkler.",
+          [
+            "56111837577601",
+            "56111837610369",
+            "56111837643137",
+            "56111837675905",
+            "56111837708673"
+          ],
+          [
+            "70552344920449",
+            "70552341741953",
+            "70552342233473",
+            "70552342266241",
+            "70552342299009"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          81,
+          "15503591768449",
+          "Belassen",
+          "Gestreiftes Langarmhemd mit Farbblock",
+          "70577834000769",
+          "70577834000769",
+          "Fein gestreiftes blau-weisses Herrenhemd mit weissem Kragen, weissen Manschetten und dunkler Krawatte",
+          "Die Aufnahme zeigt das Streifenmuster und den Kontrast an Kragen und Manschetten zusammen.",
+          [
+            "56126328897921",
+            "56126328734081",
+            "56126328766849",
+            "56126328799617",
+            "56126328832385",
+            "56126328865153"
+          ],
+          [
+            "70577834000769",
+            "70577833345409",
+            "70577833542017",
+            "70577833574785",
+            "70577833607553",
+            "70577833640321",
+            "70577833673089",
+            "70577833705857",
+            "70577833738625"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          82,
+          "15506174148993",
+          "Belassen",
+          "Herren Jacke mit Reissverschluss",
+          "70601056682369",
+          "70601056682369",
+          "Offene schwarze Herrenjacke mit Umlegekragen und Reissverschluss über einem weissen T-Shirt",
+          "Vor dem weissen Shirt ist der Verlauf des Reissverschlusses klar sichtbar.",
+          [
+            "56140494373249",
+            "56140494406017",
+            "56140494438785",
+            "56140494471553",
+            "56140494504321"
+          ],
+          [
+            "70601056682369",
+            "70601056321921",
+            "70601056289153",
+            "70601056354689",
+            "70601056387457",
+            "70601056420225"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          83,
+          "15508420133249",
+          "Belassen",
+          "Herren Seersucker Langarmhemd Schwarz",
+          "70614898966913",
+          "70614898966913",
+          "Schwarzes Langarmhemd mit Stehkragen, Knopfleiste und gewellter Stoffstruktur",
+          "Kragen und Stoffstruktur sind sichtbar. Die Werbeaussage im Bild vor einer Verwendung prüfen.",
+          [
+            "56150626107777",
+            "56150626140545",
+            "56150626173313",
+            "56150626206081",
+            "56150626238849"
+          ],
+          [
+            "70614898966913",
+            "70614898475393",
+            "70614898508161",
+            "70614898377089",
+            "70614898442625",
+            "70614898540929"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          84,
+          "15509366636929",
+          "Belassen",
+          "Langarmhemd für Herren mit offenem Kragen und Tasche",
+          "70625164099969",
+          "70625164099969",
+          "Weisses Langarmhemd mit offenem Kragen und aufgesetzter Brusttasche in Vorderansicht",
+          "Die freie Vorderansicht zeigt Brusttasche, Knopfleiste und Ärmellänge.",
+          [
+            "56156350415233",
+            "56156350448001",
+            "56156350480769",
+            "56156350513537"
+          ],
+          [
+            "70625164099969",
+            "70625163575681",
+            "70625163968897",
+            "70625164001665",
+            "70625164034433",
+            "70625164067201"
+          ],
+          [],
+          "",
+          [],
+          "aus_24.jsonl",
+          false
+        ],
+        [
+          85,
+          "15521323319681",
+          "Klärung",
+          "Elastisches Seidenhemd für Herren, Langarm",
+          "70733674021249",
+          "70733673464193",
+          "Gefaltetes petrolblaues Herrenhemd mit spitzem Kragen und geknöpfter Manschette",
+          "Das Variantenfoto zeigt nur das petrolblaue Hemd. Wegen abweichender Shopreihenfolge die Medien-ID prüfen.",
+          [
+            "56198151700865",
+            "56198151733633",
+            "56198151766401",
+            "56198151799169",
+            "56198151831937",
+            "56198151864705",
+            "56198151897473",
+            "56198151930241",
+            "56198151963009"
+          ],
+          [
+            "70733673464193",
+            "70733674021249",
+            "70733673529729",
+            "70733673562497",
+            "70733673595265",
+            "70733673628033"
+          ],
+          [],
+          "Shopgalerie und Karte sind anders sortiert, daher das petrolblaue Variantenbild 70733674021249 und die mehrfarbigen Übersichten vor jeder Änderung über die Medien-IDs abgleichen.",
+          [],
+          "",
+          true
+        ],
+        [
+          86,
+          "16615811121543",
+          "Klärung",
+          "Langarmshirt Polyester",
+          "77496753521031",
+          "77496753357191",
+          "Schwarzes Langarmshirt mit grünem Tarnmuster an den Ärmeln und kurzem Reissverschluss am Stehkragen",
+          "Die Ärmel unterscheiden die Ausführung vom dunkelblauen ersten Shopfoto. Zuordnung über die Medien-ID klären.",
+          [
+            "67668278411655",
+            "67668278444423",
+            "67668278477191",
+            "67668278509959",
+            "67668278542727"
+          ],
+          [
+            "77496753357191",
+            "77496753521031",
+            "77496753324423",
+            "77496753389959",
+            "77496753422727",
+            "77496753455495",
+            "77496753488263"
+          ],
+          [],
+          "Der Shop zeigt zuerst Dunkelblau, das Variantenbild 77496753521031 Schwarz mit Tarnmuster an den Ärmeln, deshalb die Farben nur über Medien-IDs zuordnen.",
+          [],
+          "",
+          false
+        ],
+        [
+          87,
+          "16615811219847",
+          "Klärung",
+          "Herren Golf Poloshirt",
+          "77496754143623",
+          "77496754143623",
+          "Drei Ansichten eines langärmligen Poloshirts in Dunkelblau, Dunkelgrau und Schwarz",
+          "Die Montage zeigt die drei Farbtöne. Wie viele Shirts zum Angebot gehören, ist noch zu klären.",
+          [
+            "67668278641031",
+            "67668278673799",
+            "67668278706567",
+            "67668278739335",
+            "67668278772103",
+            "67668278804871"
+          ],
+          [
+            "77496754143623",
+            "77496753947015",
+            "77496753979783",
+            "77496754012551",
+            "77496754045319",
+            "77496754078087",
+            "77496754110855"
+          ],
+          [
+            "77496753947015",
+            "77496753979783",
+            "77496754012551",
+            "77496754110855"
+          ],
+          "Die Fotos zeigen drei oder vier Poloshirts in wechselnden Farben, daher die Stückzahl und die Farbkombination pro Grösse vorab belegen.",
+          [],
+          "",
+          false
+        ],
+        [
+          88,
+          "16653198786951",
+          "Entwurf",
+          "Hemdjacke für Herren mit zwei Pattentaschen",
+          "77782752330119",
+          "77782752330119",
+          "Cremeweisse Hemdjacke mit zwei geknöpften Brusttaschen über einem schwarzen T-Shirt",
+          "Die offene Jacke hebt sich vom dunklen Shirt ab und zeigt beide Taschenklappen.",
+          [
+            "67743272305031",
+            "67743272337799",
+            "67743272370567",
+            "67743272403335"
+          ],
+          [
+            "77782752330119",
+            "77782752035207",
+            "77782752100743",
+            "77782752133511",
+            "77782752166279",
+            "77782752199047",
+            "77782752231815"
+          ],
+          [
+            "77782752035207",
+            "77782752100743",
+            "77782752199047"
+          ],
+          "",
+          [],
+          "aus_8.jsonl",
+          false
+        ],
+        [
+          89,
+          "16733434642823",
+          "Entwurf",
+          "Hemdjacke mit Brusttasche",
+          "78177964786055",
+          "78177964786055",
+          "Schwarze Hemdjacke mit Brusttasche und braunen Innenseiten an Kragen und umgeschlagenen Manschetten",
+          "Der braune Besatz hebt sich auf dieser Frontansicht der schwarzen Hemdjacke deutlich ab.",
+          [
+            "68305150280071",
+            "68305150312839",
+            "68305150345607",
+            "68305150378375",
+            "68305150411143",
+            "68305150443911",
+            "68305150476679",
+            "68305150509447"
+          ],
+          [
+            "78177964786055",
+            "78177964097927",
+            "78177964130695",
+            "78177964163463",
+            "78177964196231",
+            "78177964228999",
+            "78177964261767"
+          ],
+          [
+            "78177964097927",
+            "78177964130695",
+            "78177964163463",
+            "78177964196231",
+            "78177964228999"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          90,
+          "16799580979591",
+          "Belassen",
+          "Langes Herrengewand mit Stehkragen und Stickerei, olivgrün",
+          "78615472505223",
+          "78615472505223",
+          "Olivgrünes langes Herrengewand mit Stehkragen und geometrischer Stickerei an Brust und Ärmelenden",
+          "Der lange Schnitt und die bestickten Bereiche sind zusammen sichtbar.",
+          [
+            "68535574987143",
+            "68535575019911",
+            "68535575052679",
+            "68535575085447",
+            "68535575118215"
+          ],
+          [
+            "78615472505223",
+            "78615474372999",
+            "78615474340231",
+            "78615474405767",
+            "78615474438535"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          91,
+          "16813690356103",
+          "Klärung",
+          "Reflektierende Jacke für Herren mit Kapuze",
+          "78699023729031",
+          "78699023761799",
+          "Rückansicht einer Kapuzenjacke mit hellem, fein verzweigtem Muster vor schwarzem Hintergrund",
+          "Die Rückansicht zeigt das Muster bis zur Kapuze. Die Shopreihenfolge weicht ab und bleibt unverändert.",
+          [
+            "68603086733703",
+            "68603086766471",
+            "68603086799239",
+            "68603086832007",
+            "68603086864775"
+          ],
+          [
+            "78699023761799",
+            "78699023729031",
+            "78699023008135",
+            "78699023794567",
+            "78699023827335"
+          ],
+          [],
+          "Das Variantenbild 78699023729031 zeigt die Rückseite und steht im Shop an anderer Stelle, deshalb die Reihenfolge unverändert lassen.",
+          [],
+          "",
+          false
+        ],
+        [
+          92,
+          "16825772474759",
+          "Belassen",
+          "Kurzarmhemd für Herren in Häkeloptik mit Kragen",
+          "78751184650631",
+          "78751184650631",
+          "Weisses Kurzarmhemd mit senkrechten Lochmusterstreifen, Kragen und durchgehender Knopfleiste",
+          "Die Vorderansicht macht die Anordnung der Musterstreifen neben der Knopfleiste deutlich.",
+          [
+            "68649493463431",
+            "68649493496199",
+            "68649493528967",
+            "68649493561735",
+            "68649493594503"
+          ],
+          [
+            "78751184650631",
+            "78751184683399",
+            "78751184552327",
+            "78751184585095",
+            "78751184617863",
+            "78751184716167"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          93,
+          "16825838731655",
+          "Entwurf",
+          "T-Shirt mit Motorrad-Motiv für Herren",
+          "78751631311239",
+          "78751631311239",
+          "Dunkles verwaschenes T-Shirt mit Motorradfahrer in roter Jacke und der Startnummer 72",
+          "Das vollständige Frontmotiv ist auf dem dunklen Stoff gut zu erkennen.",
+          [
+            "68650467426695",
+            "68650467459463",
+            "68650467492231",
+            "68650467524999",
+            "68650467557767",
+            "68650467590535"
+          ],
+          [
+            "78751631311239",
+            "78751630623111",
+            "78751631344007",
+            "78751631376775",
+            "78751631409543"
+          ],
+          [
+            "78751630623111",
+            "78751631344007",
+            "78751631376775",
+            "78751631409543"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          94,
+          "15499724587393",
+          "Klärung",
+          "Freizeitschuhe in Wildleder-Optik",
+          "70536617689473",
+          "70536617689473",
+          "Brauner Schnürschuh in Wildlederoptik mit umlaufender Vorderblattnaht und dicker cremefarbener Sohle",
+          "Die schräge Ansicht zeigt Naht und Schnürung. Der im Text genannte Reissverschluss ist ungeklärt.",
+          [
+            "56105636168065",
+            "56105636200833",
+            "56105636233601",
+            "56105636266369",
+            "56105636299137",
+            "56105636331905"
+          ],
+          [
+            "70536617689473",
+            "70536613626241",
+            "70536613691777",
+            "70536613724545",
+            "70536613757313",
+            "70536613790081",
+            "70536613822849",
+            "70536613855617"
+          ],
+          [],
+          "Der Text nennt einen Reissverschluss, auf den Fotos sind Schnürsenkel zu sehen, daher die Verschlussart vor einer Übernahme abgleichen.",
+          [],
+          "",
+          false
+        ],
+        [
+          95,
+          "15500198936961",
+          "Belassen",
+          "Sportliche Freizeitschuhe für Herren",
+          "70541936066945",
+          "70541936066945",
+          "Weisse Herrensneaker mit Schnürung, überlappenden Einsätzen und flacher Sohle in zwei Ansichten",
+          "Die beiden Perspektiven zeigen die Schnürung und den seitlichen Verlauf der Einsätze.",
+          [
+            "56107040047489",
+            "56107040080257",
+            "56107040113025",
+            "56107040145793",
+            "56107040178561",
+            "56107040211329",
+            "56107040244097",
+            "56107040276865",
+            "56107040309633"
+          ],
+          [
+            "70541936066945",
+            "70541935575425",
+            "70541935608193",
+            "70541935640961",
+            "70541935673729",
+            "70541935706497",
+            "70541935739265"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          96,
+          "15502599455105",
+          "Entwurf",
+          "Barfuss- und Wasserschuhe zum Schnüren",
+          "70563866444161",
+          "70563866444161",
+          "Pinker Wasserschuh mit türkisfarbenen Streifen, Kordelstopper und Fersenschlaufe",
+          "Die Aufnahme zeigt die wählbare Farbe und den Verschluss. Die Paarzahl wird separat ausgewählt.",
+          [
+            "56118496166273",
+            "56118496199041",
+            "56118496231809",
+            "56118496264577",
+            "56118496297345",
+            "56118496330113",
+            "56118496362881",
+            "56118496395649",
+            "56118496428417",
+            "56118496461185",
+            "56118496493953",
+            "56118496526721",
+            "56118496559489",
+            "56118496592257",
+            "56118496625025",
+            "56118496657793",
+            "56118496690561",
+            "56118496723329",
+            "56118496756097",
+            "56118496788865",
+            "56118496821633",
+            "56118496854401",
+            "56118496887169",
+            "56118496919937"
+          ],
+          [
+            "70563866444161",
+            "70563865526657",
+            "70563865788801",
+            "70563865821569",
+            "70563865854337",
+            "70563865887105"
+          ],
+          [
+            "70563865526657",
+            "70563865788801",
+            "70563865821569",
+            "70563865887105"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          97,
+          "15504120414593",
+          "Klärung",
+          "Arbeitssandalen mit Stahlkappe für Herren",
+          "70585994412417",
+          "70585994412417",
+          "Schwarze Sandale mit geschlossener Spitze, seitlichen Ausschnitten und breitem Riemen über dem Spann",
+          "Der Riemen ist deutlich sichtbar. Materialangabe im Foto und Schutzversprechen vor Verwendung klären.",
+          [
+            "56130886041985",
+            "56130886074753",
+            "56130886107521",
+            "56130886140289",
+            "56130886173057",
+            "56130886205825",
+            "56130886238593",
+            "56130886271361",
+            "56130886304129",
+            "56130886336897",
+            "56130886369665",
+            "56130886402433"
+          ],
+          [
+            "70585994412417",
+            "70585993494913",
+            "70585993527681",
+            "70585993560449",
+            "70585993593217",
+            "70585993625985"
+          ],
+          [
+            "70585993494913",
+            "70585993593217"
+          ],
+          "Vor einer Freigabe Stahlkappe und Durchtrittschutz belegen und die Widersprüche zwischen Bild und Text zu Riemen statt Schnürung sowie Rindsleder statt PU klären.",
+          [],
+          "",
+          false
+        ],
+        [
+          98,
+          "15504138928513",
+          "Entwurf",
+          "Outdoor Sommer Freizeitschuh",
+          "70586115064193",
+          "70586115064193",
+          "Schwarzer Schnürsneaker mit Netzstruktur, Schlaufen an Zunge und Ferse sowie Rauten am Sohlenrand",
+          "Nur die schwarze Ausführung ist zu sehen. Die Seitenansicht zeigt das Sohlenmuster.",
+          [
+            "56131037069697",
+            "56131037102465",
+            "56131037135233",
+            "56131037168001",
+            "56131037200769",
+            "56131037233537",
+            "56131037266305",
+            "56131037299073",
+            "56131037331841"
+          ],
+          [
+            "70586115064193",
+            "70586114834817",
+            "70586114769281",
+            "70586114802049",
+            "70586114867585",
+            "70586114900353",
+            "70586114933121"
+          ],
+          [
+            "70586114834817",
+            "70586114769281",
+            "70586114802049",
+            "70586114867585"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          99,
+          "15505534878081",
+          "Entwurf",
+          "Atmungsaktive Fitnessschuhe zum Reinschlüpfen",
+          "70598059131265",
+          "70598059131265",
+          "Zwei schwarze Schlupfschuhe mit Querrippen am Spann und rotbraunen Sohlen neben einer grünen Rolle",
+          "Die Seitenansicht zeigt Schwarz und Braun zusammen an einem Schuh.",
+          [
+            "56138782540161",
+            "56138782572929",
+            "56138782605697",
+            "56138782638465",
+            "56138782671233",
+            "56138782704001",
+            "56138782736769",
+            "56138782769537",
+            "56138782802305",
+            "56138782835073",
+            "56138782867841",
+            "56138782900609"
+          ],
+          [
+            "70598059131265",
+            "70598057656705",
+            "70598057820545",
+            "70598057853313",
+            "70598057886081",
+            "70598057918849",
+            "70598057951617"
+          ],
+          [
+            "70598057886081"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          100,
+          "15509394063745",
+          "Klärung",
+          "Fussballschuhe «Training Special»",
+          "70626838479233",
+          "70626838479233",
+          "Weisse Fussballschuhe mit hohem Schaft, schwarzem Seitenstreifen und goldfarbener Stollensohle",
+          "Die Aufnahme zeigt Schaft und Stollen zugleich. Die Zeichen auf der Seite und an der Ferse vor einer Freigabe prüfen.",
+          [
+            "56156489941377",
+            "56156489974145",
+            "56156490006913",
+            "56156490039681",
+            "56156490072449",
+            "56156490105217",
+            "56156490137985",
+            "56156490170753",
+            "56156490203521",
+            "56156490236289",
+            "56156490269057"
+          ],
+          [
+            "70626838479233",
+            "70626837922177",
+            "70626837954945",
+            "70626837987713",
+            "70626838020481",
+            "70626838053249",
+            "70626838086017"
+          ],
+          [
+            "70626837922177"
+          ],
+          "Das seitliche Zeichen und das runde Emblem am Schuh erfordern eine Rechteprüfung, zudem ist die Eignung der Stollensohle für Hartplätze unbelegt.",
+          [],
+          "",
+          false
+        ]
+      ],
+      "next": "109 zuerst, dann neuere offene Pakete, 81–84, 41–77, 85–106 mit frischem PR-Abgleich und LIESMICH. Bei Ablauf der Vertretung einmalig mit offenen Punkten zurückgeben."
+    },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false,
+    "VORLAUF": {
+      "source": "WoopSocial Projekt 210007068004843520. Fünf CONNECTED, vier Kanalbeiträge aus der Gesamtliste einzeln nachgelesen. Globale historische Zeit bei drei Entwürfen kein wirksamer Termin.",
+      "projectId": "210007068004843520",
+      "connected": [
+        [
+          "FACEBOOK",
+          "210009373085270016",
+          "LuxeStyle CH",
+          "1049840534888592"
+        ],
+        [
+          "INSTAGRAM",
+          "210008673651523584",
+          "luxestyle.ch",
+          "29462330360075408"
+        ],
+        [
+          "PINTEREST",
+          "210009039914926080",
+          "luxestyleCH",
+          "1111333782956748766"
+        ],
+        [
+          "THREADS",
+          "210009771783225344",
+          "luxestyle.ch",
+          "29590745807218689"
+        ],
+        [
+          "TIKTOK",
+          "210008200345288704",
+          "luxestyle.ch",
+          "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon"
+        ]
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt. Keine Planung, Zielgruppe für Cascade offen.",
+      "posts": [
+        {
+          "postId": "210388415013715968",
+          "channelPostId": "210388415038881792",
+          "account": "210009771783225344",
+          "state": "PUBLISHED",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "done": "2026-12-28T10:00:53Z",
+          "externalId": "18119951788841822",
+          "media": "210388288668696576"
+        },
+        {
+          "postId": "210388515735732224",
+          "channelPostId": "210388515756703744",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388299028627456"
+        },
+        {
+          "postId": "210388467115360256",
+          "channelPostId": "210388467136331776",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388294133874688"
+        },
+        {
+          "postId": "210388365420265472",
+          "channelPostId": "210388365453819904",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388284382117888"
+        }
+      ],
+      "horizon": "31.12.2026 ab 14 Uhr bis 07.01.2027 Tagesende Zürich",
+      "uncoveredByWoop": "FB/IG/Pinterest/Threads/TikTok je 31.12. und 01.–07.01. Keine aktive Terminierung. Drei DRAFT sind keine Abdeckung. Ein älterer Threads-Wecker zugestellt. Keine Dublette im sichtbaren Woop-Kalender, keine Entwarnung für Altbestand.",
+      "internal": "dropship/_vorlauf_plan.json be142f9c58c739d2b277968404652757c673c6c8 31.12. 12:15:15Z. Rollend gemäss automation/data/vorlauf_regeln.json 7ea43db17a30a0fb9e18d6d288a5bc449b3d56dd. Tagesblock 31.12.–07.01. 88 interne Fenster mit 100 unterschiedlichen IDs, 23 TT, 15 YT, 15 IG/FB, 28 Pins, 7 Karussells. Ab 14 Uhr 84 Fenster, 95 IDs. Keine doppelte Format-Produkt-Kombination bei vorhandener PID. Karussell 479581717 ohne Handle, Altstatus unbekannt.",
+      "archive": "Metricool 6227837 UNAUTHORIZED. Keine aktuelle Zustellprüfung möglich. main dropship/METRICOOL-HALTEN.txt caef8e7ef294621a772284e800d4bb79061ebbaf. social/_planer_nummern.tsv f5e2270f9bda5273ce9ecad91a255401b48f3570. social/_tt_trend_verlauf.txt 7632c4203a654fd267f9935c2c3118b58496c9d2. Zuordnung laut Archiv. Keine externe Bestätigung der Zeit, UUID oder des aktuellen Tons.",
+      "risk": [
+        "31.12. 14.40 Pinterest 479579634 Archiv-UUID -6619491283278279251. Holzuhr 16798923882887 ACTIVE 68532708737415 CHF 34.90. Bildpfad im Archiv stimmt mit erstem Shopify-Medium 78612872561031 überein. Kein aktueller Board-, Rechte- oder Zustellbeleg.",
+        "31.12. 16.05 YouTube 488847270 nach 479569845, UUID offen. 15450853638529, Weiss S 55889950572929 CHF 21.90, 69887460114817. FR Titel auf Deutsch. Khaki/Grau im Film, Schlussbild rosa. 11.68 s AAC −16.7 dB SHA-256 33b89fe04d88cf6217582d58ece710a36307404f8626f2541b81d7d1ad473623. Historie luxe-epic-trailer.wav, rueckhol, YouTube nicht verbunden.",
+        "31.12. 20.05 TT 488848274. Vorgänger 479562698 UUID -937813995367021682 Moira 42/0. Papagei im Film, Adler im Schlussbild, 15450853212545, unterscheidbare Varianten 55889944772993 und 55889944740225, beide CHF 15.90. rueckhol-0907. 8 s, AAC −16.1 dB f717f5b030c287854287b4fb0e31b0dfd79a809531b6827ca8fa600f8b89823a. mixkit-violin-uplift-675.mp3 laut Protokoll.",
+        "Weitere Althinweise 03.01. 20.05 479566796 Neon Nights 98/0, 05.01. 08.05 491622952 Christmas 39/0, 06.01. 08.05 493666568 Summer Vlog 86/0, 06.01. 20.05 494765435 Strength Inspirational 100/0.",
+        "07.01.2027 08.05 TikTok 495720785, UUID offen. Historisch Salt Across Vinyl 7656107712111904774 mit 54/0. Archivmedium 78879769756039 SHA-256 193319c1bfdb5ee1693e013be43c1325ecb1b600314d36be1cefcf560f0e20f0 9.20 s, AAC −14.8 dB, Historie mixkit-new-york-427.mp3. Produkt 16799830245767 ACTIVE mit Tags ohne Sperrtreffer. Pfauenblau im Film, Dunkelblau im Schlussbild. Originalpost neu lesen, tatsächliche Zusatzmusik, Pegel und Rechte klären, gleiche Variante vom Film bis zur Zielseite. Keine eigene Freigabe oder Verschiebung."
+      ],
+      "action": "Kein Retry. Nur interne Planungshinweise, den Plattformstatus nach Zugriff am Original prüfen. Bestehende Termine schützen. Keine zusätzlichen Titel, kein stummer Originalton und keine ungeprüften Rechte.",
+      "extended": [
+        [
+          "2027-01-07T07:05:00Z",
+          "tiktok",
+          [
+            495720785
+          ],
+          "einschultriges-kleid-mit-schlitz-und-raglanarm-600800"
+        ],
+        [
+          "2027-01-07T09:05:00Z",
+          "youtube",
+          [
+            495825725
+          ],
+          "v-ausschnitt-lange-armel-tailliert-langes-klei-830976"
+        ],
+        [
+          "2027-01-07T11:15:00Z",
+          "reel_igfb",
+          [
+            496028479,
+            496028485
+          ],
+          "kleid-mit-knoten-detail-einfarbig-schmal-600400"
+        ],
+        [
+          "2027-01-07T12:05:00Z",
+          "tiktok",
+          [
+            496028191
+          ],
+          "schulter-print-set-mit-kopfschmuck-750144"
+        ]
+      ],
+      "dress": {
+        "handle": "einschultriges-kleid-mit-schlitz-und-raglanarm-600800",
+        "views": [
+          [
+            "Pfauenblau / S",
+            "68535990157703",
+            "78617097011591"
+          ],
+          [
+            "Dunkelblau / S",
+            "68535990550919",
+            "78617096946055"
+          ]
+        ],
+        "proof": "Shopify-Vergleich und beide Direktlinks DE/FR je HTTP 200, Foto-ID, CHF 24.90, aktive Schaltfläche und Formular-ID 4/4. Deutscher Titel auch auf FR. Keine dynamische Browserprüfung."
+      }
+    },
+    "dailyRead": {
+      "localDate": "2026-12-31",
+      "use": "Übernommen aus R555 vom selben Kalendertag. Keine erneute Tagesabfrage in R556. Unbekanntes nicht als Null werten.",
+      "range": "2026-12-24/2026-12-30",
+      "missingIsUnknown": true,
+      "woop": "schema_describe, social_accounts_get_analytics je Konto, social_account_posts_list_analytics. UTC, nur belegte Tage. FB 24.–27. 4710 Views 58 Interaktionen, 70 Follower stabil 24.–28. IG 24.–26. 5542 Views 26 Interaktionen, 14 Likes, 0 Kommentare, 4 Teilungen, 7 Speicherungen am 25. Follower 170 auf 172 am 26./28. Pinterest 24.–26. 631 Impressionen, 13 Klicks (20.60/1000), 13 Interaktionen, 0 Saves/1000, 13 Videoaufrufe. Follower 4 stabil am 26.,28.,30. TT 24.–26. 2546 Plays, 3 Likes, 0 Kommentare und Teilungen. Follower 568 stabil. Threads 24.–28. 1 Like, 0 Kommentare, Teilungen, Klicks. Follower 5 auf 4 vom 25. zum 30. Nur Threads-Wecker im Beitragsbericht, 10 Views, 0 Likes, Kommentare, Teilungen bis 30.12. 05:52:20Z. Keine Umsatzableitung.",
+      "Klaviyo": "Beide Kontoverbindungen UNAUTHORIZED vor Placed Order. Flow-Report, Capture, Abbruch, Warenkorb und Sync unbekannt. Kein USD-CHF-Abgleich.",
+      "CJ_EU": "dropship/eu-lager-3011/cj_eu_ch_probe.py gelesen. Weder CJ_ACCESS_TOKEN noch vorgesehene Sitzungsdatei verfügbar. Kein Probeauftrag. Route und Marge unbekannt.",
+      "DNS": "Vier genehmigte Klaviyo-Einträge per öffentlichem DNS 31.12. bestätigt. Kein Eingriff.",
+      "ADS-KAUFWEG": "Google 7198263241 CHF 20.77, 3726 Impressionen, 57 Klicks. 5 Kampagnen pausiert, 5 Anzeigen NOT_ELIGIBLE. 24637553211 bis 04.01. CHF 5 täglich, 203238801735/835056439333 nicht auslieferbar. 19 positive Artikel. Hundepullover shopify_ZZ_16605072458119_67871075467655 Beige L CHF 22.90 DE/FR 709 Einblendungen, 9 Klicks CHF 2.69, Kampagne pausiert. Beige M 67871075500423 CHF 28.90 zusätzlich item_limit_reached_ads_css DE/IT. Vier Variantenaufrufe mit passendem Bild 77918629134727, ID, Preis, Knopf, Sprache und Canonical. Kein Gerätetest. Suchbegriff «h&m pull pour chien» zwei Klicks CHF 0.88. Markenbezug vor möglichem Neustart prüfen. 24403263741 CHF 58 am 24.12. beendet. billing_setup APPROVED seit 10.10. ohne Zahlungsnachweis. Meta act_1009159934884793 CHF 39.03, 3884 Impressionen, 43 Linkklicks, 8 Zielseitenaufrufe. Drei Kampagnen, zwei Gruppen und acht Anzeigen effektiv pausiert. Kein ausgewiesener Kauf. TikTok 7691398659300179974 nur Windsor identifiziert. Limit 9/1, Leistung unbekannt.",
+      "MERCHANT-CH": "5797470070 Hypd 12/12 in kleiner FREE_LISTINGS CH-Stichprobe genehmigt. ORGANIC alle Länder 6/1723 CTR 0.35 %, 17.–23.12. 2/475 mit fehlendem 21.12. Weiss/S 55792263954817 Top-65 28.–30.12. 0/225. GSC https://luxestyle.ch/ CH 15.–21. gegen 22.–28.12. unbekannt. Keine Property in Hypd, Windsor Limit 9/1. Kein CH- oder URL-Wirkungsurteil.",
+      "FOTOTASSE-CH": "15427282633089 ACTIVE, 55792263233921 325 ml 9000001_1320 CHF 22.90 und 55792263266689 444 ml 9000001_4830 CHF 25.90 untracked CONTINUE verfügbar. Prüfsummen beider Prüfdateien, CDN 23fe4b12, Theme 204f5dd6. Mobil DE/FR 4/4 Preis, Bild 78769226219911 und Formular. Zwei defer-Skripte lösen Editorwarnung aus. Isoliert CDN 4/4 und beide in Reihenfolge 4/4 ein aktiver 6.4.0-tasse.1-lx1, falsche Auswahl blockiert. Kein Upload, kein Gerätetest. 7840141331 primär WEBPAGE PURCHASE mit USD-Ersatz, 30.12. keine Zeile. Kein entsprechender Test unter fünf Kampagnen. Kosten, Einwilligung, CHF-Messung und CHF 21 offen."
+    },
+    "SEO-KAUFWEG": {
+      "id": "R556-DRUCKSHIRT",
+      "source": "SEO-KAUFWEG.md und R555, Shopify 15427283157377, Theme 217034654087, templates/product.json, lux_spezifikationen.settings.custom_liquid. mm-google-shopping.material 214724386587015.",
+      "shirt": "1015785816455 Ratgeber DE/FR mit fünf direkten Zielen, zwei explizite Herrenlinks unverändert. Ersatz R555 separat. Keine Neuauswahl.",
+      "variant": {
+        "id": "gid://shopify/ProductVariant/55792263954817",
+        "sku": "9000001_4011",
+        "price": "27.90",
+        "title": "Weiss / S",
+        "inventoryPolicy": "CONTINUE",
+        "inventoryItem": {
+          "tracked": false
+        },
+        "availableForSale": true,
+        "media": {
+          "nodes": [
+            {
+              "id": "gid://shopify/MediaImage/77950653137287"
+            }
+          ]
+        }
+      },
+      "reference": "https://luxestyle.ch/fr/products/shirt-zum-selbstgestalten?variant=55792263954817",
+      "test": "DE/FR 200 Formular-ID, Rohling und zwei Einstiege #lspod-start passend. FR Beschreibung einmal «100 % coton», öffentlich zusätzlich «Baumwolle». Zeile 38 erkennt nur material, Zeile 56 ergänzt Shopping-Feld. Lokaler LiquidJS-Vergleich des echten Blocks mit öffentlicher Tabelle. Zwölf Prüfungen inkl. Gewicht. FR 8 auf 7, DE 7 auf 7. Abweichende Schreibweise bleibt unverändert.",
+      "diff": {
+        "insertAfter": 38,
+        "insert": "          {%- if product.id == 15427283157377 and request.locale.iso_code == 'fr' and kdc == 'matière' and val == '100 % coton' and g.material.value == 'Baumwolle' -%}{%- assign hat_material = true -%}{%- endif -%}",
+        "beforeSHA256": "83e9886e5ad0fb502ae16012849ecb414c65443f9751a0a0f7e624392a669e28",
+        "afterSHA256": "9017708f3032f92126d9cbdfbede61e9942ffcecc0d81c1785098aca7b6085f7",
+        "question": "https://drive.google.com/file/d/14DTPk6XcWn8-jB3MI6Z1XVVAmlMr237t",
+        "live": false,
+        "approval": false
+      },
+      "next": "Nur bei konkretem Ja, gleichem Stand und Vorschau. FR und DE danach getrennt prüfen. R555 nicht doppelt fragen."
+    },
+    "SOCIAL_WACHSTUM_1212": "31.12. IG Reel Cascade. R553 als einzige Änderung am Einstieg «Was hält den Tropfen?» offen. Keine zwei vergleichbaren Motive. R516 nur historisch Wanduhr 112 Views Ø 3.165 s und Rosen 23 Ø 2.039 s. Keine belastbare Sehdauer oder Funnel-Zuordnung. Nächste Kontrolle im Tagesabruf frühestens 72 Stunden nach belegter Publikation.",
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "referenceSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "priceCHF": "26.90",
+      "status": "ACTIVE Modell 1 CHF 26.90, verfügbar, untracked CONTINUE, 16 Tags ohne Sperre. Smartphone-HTML DE/FR Preis, Hauptfoto und Formular korrekt. Privater Materialeingang leer. Altvideo nicht verwenden.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur. PCM24 48 kHz Stereo, 864000 Samples pro Kanal. Keine neuen Credits.",
+      "board": "1111333714239531707 Schmuck & Accessoires, WoopSocial für luxestyleCH bestätigt.",
+      "cut": "R553 Textspuren nach SHA-Abgleich lokal bei Bildern 35, 176, 350 und 496 auf neutralem Grund mit Zeitbasis 1/1000 und 1/30 gemessen. Je 16/16 vollständig in 9:16, 4:5, 1:1. Mittig 1.91:1 y 677–1242 zeigt 0/16. Für breite Vorschau Bild 261 und eigenen Titel am echten Film prüfen. Kein Filmtest. 12 unterschiedliche DE/FR-Produktziele beibehalten.",
+      "next": "Muse A/B/C, Musik- und Bearbeitungsrechte und Hörabnahme am Film. Keine MP4. Bestehende FR-Alt-Texte schützen. R476 betraf nur Modell 2. Keine Publikationsfreigabe. Register nicht zurückgesetzt.",
+      "deAlts": {
+        "77410490384775": "Zwei goldfarbene Creolen «Cascade» mit Kugel und Tropfenanhänger, Modell 1",
+        "69696931332481": "Goldfarbene Creole «Cascade» mit Kugel und Tropfenanhänger am Ohr, Modell 1"
+      },
+      "draft": "https://drive.google.com/file/d/1OhOnbcCaJD7pu2okaLZckuphMlSSyST_",
+      "cropEvidence": {
+        "Cascade-DE.ass": [
+          [
+            [
+              196,
+              485,
+              782,
+              531
+            ],
+            [
+              116,
+              464,
+              864,
+              555
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              235,
+              491,
+              745,
+              536
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              313,
+              495,
+              665,
+              531
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              248,
+              503,
+              731,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ],
+        "Cascade-FR.ass": [
+          [
+            [
+              221,
+              503,
+              761,
+              613
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              276,
+              489,
+              707,
+              527
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              382,
+              495,
+              598,
+              540
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              240,
+              501,
+              739,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ],
+        "Alternative-DE.ass": [
+          [
+            [
+              277,
+              486,
+              703,
+              531
+            ],
+            [
+              116,
+              464,
+              864,
+              555
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              235,
+              491,
+              745,
+              536
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              313,
+              495,
+              665,
+              531
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              248,
+              503,
+              731,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ],
+        "Alternative-FR.ass": [
+          [
+            [
+              288,
+              486,
+              690,
+              522
+            ],
+            [
+              116,
+              464,
+              864,
+              555
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              276,
+              489,
+              707,
+              527
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              382,
+              495,
+              598,
+              540
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              240,
+              501,
+              739,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ]
+      }
+    },
+    "logCommit": "37c725a3ebd937c919826b63fe604b07c5007d05",
+    "notesCommit": "edefad39b36c64db8433c6e77f01ddafe175d619",
+    "at": "2026-12-31T13:28:11Z"
   }
 }
