@@ -83,6 +83,7 @@ def plan(p, z):
         if not feld:
             return None, f"Feld «{u['feld']}» fehlt"
         alt = opt[feld]; m = {a: b for a, b in w.items() if a in alt and a != b}
+        if w and all(b in alt for b in w.values()) and not any(a in alt for a in w if a not in w.values()): m = {}      # Kette (Weiss → Gelb, Grau → Weiss) ist schon umbenannt
         fremd = [a for a in w if a not in alt and w[a] not in alt]
         if fremd:
             return None, f"Wert «{fremd[0]}» gibt es nicht"
@@ -187,6 +188,7 @@ def selbsttest():
     ok("umbenennen", P({"umbenennen": [{"feld": "Farbe", "werte": {"Rot": "Weinrot"}}]})[0] == {"umbenennen": [("Farbe", "Farbe", {"Rot": "Weinrot"})]})
     ok("Feldname", P({"umbenennen": [{"feld": "Farbe", "feld_neu": "Ausführung"}]})[0] == {"umbenennen": [("Farbe", "Ausführung", {})]})
     ok("Feldname gibt es schon", P({"umbenennen": [{"feld": "Farbe", "feld_neu": "Grösse"}]})[0] is None)
+    ok("Kette schon umbenannt", (lambda q: plan({**q, "options": [{"id": "o", "name": "Farbe", "optionValues": [{"name": "Gelb"}, {"name": "Weiss"}]}], "variants": {"nodes": []}}, {"id": "1", "grund": "g", "umbenennen": [{"feld": "Farbe", "werte": {"Weiss": "Gelb", "Grau": "Weiss"}}]}))({"status": "ACTIVE", "tags": [], "productType": "", "media": {"nodes": []}, "g": {"nodes": []}, "id": "p", "title": "t"}) == ({}, ""))
     ok("zwei gleiche Werte", P({"umbenennen": [{"feld": "Farbe", "werte": {"Rot": "blau"}}]})[0] is None)
     ok("unbekannter Wert", P({"umbenennen": [{"feld": "Farbe", "werte": {"Grün": "Oliv"}}]})[0] is None)
     ok("schon umbenannt", P({"umbenennen": [{"feld": "Farbe", "werte": {"Purpur": "Rot"}}]}) == ({}, ""))
