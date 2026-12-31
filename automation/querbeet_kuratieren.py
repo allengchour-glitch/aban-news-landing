@@ -37,7 +37,7 @@ LEDGER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 # Eine Welt = ein Menuepunkt. Reihenfolge = Reihenfolge in der Reihe.
 WELTEN = ["damen-mode", "fur-ihn", "schuhe", "premium-schmuck", "uhren",
-          "beauty-pflege", "parfum-duefte", "wohnen-dekoration", "sub-kueche",
+          "beauty-pflege", "wohnen-dekoration", "sub-kueche",
           "elektronik-technik", "smartwatches-wearables", "kopfhoerer-audio",
           "gaming", "sub-haustier", "sub-baby-kids", "spielzeug",
           "fitness-training", "sub-taschen", "auto-kfz-zubehoer", "handy-zubehoer"]

@@ -47,8 +47,9 @@ ZIEL = {
     "casio": "uhren", "citizen": "uhren", "festina": "uhren", "lorus": "uhren", "lotus-uhren": "uhren", "morellato": "uhren",
     "olivia-burton": "uhren", "paul-hewitt": "uhren", "tom-hope": "uhren", "police": "uhren",
     # Düfte / Kosmetik
-    "herren-duefte": "parfum-duefte", "damen-duefte": "parfum-duefte", "parfuem-damen": "parfum-duefte", "lancome": "parfum-duefte", "elie-saab": "parfum-duefte", "dolce-gabbana": "parfum-duefte",
-    "kenzo": "parfum-duefte", "yves-saint-laurent": "parfum-duefte", "marke-chanel": "parfum-duefte",
+    "parfum-duefte": "beauty-pflege", "beauty-duefte": "beauty-pflege",  # geschlossen 31.12.2026: kein Parfum mehr im Sortiment (Regel chemie-ohne-etikett)
+    "herren-duefte": "beauty-pflege", "damen-duefte": "beauty-pflege", "parfuem-damen": "beauty-pflege", "lancome": "beauty-pflege", "elie-saab": "beauty-pflege", "dolce-gabbana": "beauty-pflege",
+    "kenzo": "beauty-pflege", "yves-saint-laurent": "beauty-pflege", "marke-chanel": "beauty-pflege",
     "marke-artdeco": "beauty-makeup", "weleda": "beauty-pflege", "self-care-wellness-1": "wellness-selfcare",
     # Mode-/Sportmarken
     "calvin-klein": "fur-ihn", "hugo-boss": "fur-ihn", "tommy-hilfiger": "fur-ihn", "pierre-cardin": "fur-ihn", "superdry": "fur-ihn", "reebok": "sneaker-sportschuhe", "marke-reebok": "sneaker-sportschuhe",
@@ -291,7 +292,7 @@ def selbsttest():
         pr("Menü: leere Antwort → Ausnahme (fail-closed)", True)
     m = menue_handles(Fake({"menus": {"nodes": [{"items": [{"url": "/collections/%F0%9F%92%8E-premium-ab-chf-80?x=1", "items": []}]}]}}))
     pr("Menü: Emoji-Handle dekodiert", m == {"💎-premium-ab-chf-80"})
-    pr("Tabelle: damen-duefte/parfuem-damen → parfum-duefte", ZIEL.get("damen-duefte") == "parfum-duefte" == ZIEL.get("parfuem-damen"))
+    pr("Tabelle: damen-duefte/parfuem-damen → beauty-pflege, nichts mehr auf parfum-duefte", ZIEL.get("damen-duefte") == "beauty-pflege" == ZIEL.get("parfuem-damen") and "parfum-duefte" not in ZIEL.values())
     print(f"koll_leer_heilen Selbsttest: {13 - len(fehler)}/13")
     for f in fehler:
         print("  FAIL", f)

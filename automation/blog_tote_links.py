@@ -117,8 +117,8 @@ def live_code(pfad):
 # Von Hand geprueft gegen den Anker-Text des Links und die Produktzahl.
 KOLL = {
  'beamer-projektoren':          'beamer-heimkino',        # "Beamer & Projektoren" -> Beamer & Heimkino (65)
- 'damen-duefte':                'parfum-duefte',          # kein publizierter Damen-Split; Oberkategorie (1282)
- 'herren-duefte':               'parfum-duefte',
+ 'damen-duefte':                'beauty-pflege',          # kein publizierter Damen-Split; Oberkategorie (1282)
+ 'herren-duefte':               'beauty-pflege',
  'elektriker-werkzeug':         'werkzeug-maschinen',     # Anker "Werkzeug & Heimwerker" (1466)
  'haustier-tech':               None,                     # wird publiziert (B)
  'socken-strumpfe':             None,                     # wird publiziert (B)

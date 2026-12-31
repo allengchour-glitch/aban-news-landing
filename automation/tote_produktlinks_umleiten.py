@@ -34,7 +34,7 @@ BUENDEL = int(os.environ.get("TOTE_BUENDEL", "40"))   # Handles je Anfrage (Abfr
 ZIELE = [
     (r"(^|-)(solar)(-|$)", "powerbanks-solar"),
     (r"(^|-)(power-?bank|mah)(-|$)|powerbank", "powerbanks"),
-    (r"(^|-)(eau-de-parfum|parfum|parfuem|duft|eau-de-toilette)(-|$)", "parfum-duefte"),
+    (r"(^|-)(eau-de-parfum|parfum|parfuem|duft|eau-de-toilette)(-|$)", "beauty-pflege"),
     (r"(^|-)(foundation|make-?up|lippenstift|concealer|puder)(-|$)", "make-up"),
     (r"(^|-)(messerhalter|messer|messerschaerfer)(-|$)", "messerschaerfer"),
     (r"(^|-)(hardcase|handyhuelle|handyh)(-|$)|hardcase", "handyhuellen"),
@@ -113,7 +113,7 @@ def selbsttest():
             print("FAIL", t)
     ok(ziel_fuer("30000-mah-powerbank-mit-lcd-display-9a8211") == "powerbanks", "powerbank")
     ok(ziel_fuer("wasserdichte-solar-powerbank-mit-wireless-char-623500") == "powerbanks-solar", "solar zuerst")
-    ok(ziel_fuer("eau-de-parfum-fur-damen-fruchtig-floral-315586") == "parfum-duefte", "parfum")
+    ok(ziel_fuer("eau-de-parfum-fur-damen-fruchtig-floral-315586") == "beauty-pflege", "parfum (Kategorie Parfum geschlossen 31.12.2026)")
     ok(ziel_fuer("farbwechselnde-foundation-30ml-845186") == "make-up", "foundation")
     ok(ziel_fuer("magnetischer-messerhalter-aus-massivholz-623300") == "messerschaerfer", "messerhalter")
     ok(ziel_fuer("hardcase-iphone") == "handyhuellen", "hardcase")

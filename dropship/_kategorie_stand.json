@@ -1,13 +1,13 @@
 {
- "stand": "2026-12-31T05:24Z",
- "gescannt": 12,
- "ohne_kategorie_vorher": 12,
+ "stand": "2026-12-31T06:21Z",
+ "gescannt": 11,
+ "ohne_kategorie_vorher": 11,
  "gesetzt": 1,
- "ohne_kategorie_nachher": 11,
+ "ohne_kategorie_nachher": 10,
  "fehler": 0,
  "unbekannte_typen": {
   "Büro & Home Office": 9,
-  "Trend-Produkt": 2
+  "Trend-Produkt": 1
  },
  "scharf": true
 }
