@@ -2715,18 +2715,20 @@
   "pin-20270106T1840": {
    "basis_utc": "2027-01-06T18:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Produkt lederschmuckdose-mit-gesteppter-kante-610500 nicht kaufbar/nicht veröffentlicht",
+   "grund": "",
    "handle": "",
    "handles": [
-    "lederschmuckdose-mit-gesteppter-kante",
-    "pid:16862224286087"
+    "pid:16656788914567",
+    "quarz-uhr-mit-volldiamanten-glanz-aus-edelstah"
    ],
-   "letzter_versuch": "2026-12-30T18:40:04Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-30T18:40:04Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-31T02:42:40Z",
+   "mc_ids": [
+    495415784
+   ],
+   "reserviert_um": "2026-12-31T02:42:40Z",
+   "status": "geplant",
    "termin_utc": "2027-01-06T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270106T2050": {
    "basis_utc": "2027-01-06T20:50:00Z",
@@ -6677,6 +6679,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-31T02:27:34Z",
+ "stand": "2026-12-31T02:43:18Z",
  "version": 1
 }

@@ -1913,3 +1913,5 @@ slug:schulterfreies-maxikleid-armellos
 slug:kabelloses-maus-und-tastatur-set-47eff1
 pid:16854271918471
 slug:kunstfellkragen-polsterjacke-aus-polyester
+pid:16656788914567
+slug:quarz-uhr-mit-volldiamanten-glanz-aus-edelstah
