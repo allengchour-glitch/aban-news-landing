@@ -13,7 +13,7 @@
     "/js/vendor/peerjs.min.js",
     "/js/mp.js?v=duo5",
     "/js/minispiele-mix/catalog.js?v=10ac4388224f",
-    "/js/koop-wechsel.js?v=12",
+    "/js/koop-wechsel.js?v=b514041d7bbd",
   ];
   const SPIELE = [
     [/^\/rift-rush(\.html)?$/, "rift"],
@@ -30,6 +30,7 @@
     [/^\/wortbruecke(\.html)?$/, "bruecke"],
     [/^\/wort-des-tages(\.html)?$/, "wort"],
     [/^\/versteck(\.html)?$/, "versteck"],
+    [/^\/city-empire(\.html)?$/, "cityempire"],
     [/^\/kritzelblitz(\.html)?$/, "kritzelblitz"],
     [/^\/minigolf(\.html)?$/, "minigolf"],
     [/^\/lebenspfad(\.html)?$/, "lebenspfad"],

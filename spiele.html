@@ -31,10 +31,10 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=5">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
-<script defer src="/js/arcade-team.js?v=11"></script>
+<script defer src="/js/arcade-presence.js?v=7bd14b0e644f"></script>
+<script defer src="/js/arcade-team.js?v=ab627856ce9a"></script>
 <script defer src="/js/arcade-gruppen.js?v=0e5ada5eab33"></script>
-<script defer src="/js/arcade-hub.js?v=cd7ccb1f8569"></script>
+<script defer src="/js/arcade-hub.js?v=78be81eb2bc3"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 <script type="module">
 import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=99fc16a6c057";
@@ -83,7 +83,7 @@ gruppenliste(document.getElementById("versteckGruppen"));
 #leute.spielerreihe button:disabled{opacity:.65}
 @media(max-width:420px){#online{padding:12px}#online h2{font-size:19px}#online #posten{font-size:14px;padding:8px 10px}#leute.spielerreihe button{gap:7px}#leute.spielerreihe .gesicht{width:38px;height:38px}}
 </style>
-<script defer src="/js/spielmenue.js?v=22f83f23136d"></script>
+<script defer src="/js/spielmenue.js?v=d97c7b6bfb06"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 <link rel="stylesheet" href="/js/versteck/party.css?v=884267e83d1f">
 <style>
@@ -206,6 +206,18 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
   </nav>
   <div id="treffer" hidden><span role="status"></span><button id="reset">Alles anzeigen</button></div>
   <main class="library">
+    <article class="spiel breit" data-spiel="cityempire" data-allein>
+      <a class="bild" href="/city-empire.html" tabindex="-1" aria-hidden="true"><img src="/assets/city-empire/cover.webp" alt="" width="720" height="400" fetchpriority="high"></a>
+      <div class="text">
+        <h2>City Empire</h2>
+        <p class="wer">Strategie · 1–6 Spieler</p>
+        <p>Ersteigere Grundstücke und baue deine Hafenstadt zur Metropole aus.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/city-empire.html" data-game-name="City Empire">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
     <article class="spiel breit" data-spiel="kritzelblitz" data-allein>
       <a class="bild" href="/kritzelblitz.html" tabindex="-1" aria-hidden="true"><img src="/assets/kritzelblitz/cover.svg" alt="" width="720" height="400" fetchpriority="high"></a>
       <div class="text">
