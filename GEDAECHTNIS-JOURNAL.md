@@ -7,6 +7,17 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 31.12.2026 🐑 «Grüner Samt» war Beige, «Lila Kaschmir» Taupe: Stoffwörter, die nur eine Farbe meinen
+
+Anlass: Beim Abnehmen einer Mode-Lieferung stand in der Auswahl «Hot Drill1» bis «5». Am Bild gemessen, ganzer Bestand:
+- **Strickware:** «Grün Samt/Grüner Samt» (青绒) ist auf allen 11 Bildern Beige, «Lila Kaschmir» (紫羊绒) auf allen 8 Taupe, «Rohsamt» ein Naturton. Wer Lila bestellt hätte, bekäme Graubraun, und der Name behauptete Kaschmir.
+- **«Leder Rosa», «Lederrot», «Hautrot»** (皮粉, 皮红) sind Altrosa, nichts daran ist Leder (rund 45 Artikel). «Hot Drill», «Bohrschnalle», «mit Bohrung» sind Strass, «plus cashmere» heisst gefüttert, «XINGX» ist ein Rohkürzel für Sterne (20 Artikel, 14 Texte).
+- **Umgesetzt:** 119 Artikel, 284 Werte, jeder am Bild benannt (`massnahmen/3112-stoffwoerter.jsonl`), dazu Texte. Zusammengelegt: Mintgrün stand zweimal (je halbe Grössen), 3XS steckte im Farbnamen, fünfmal dieselbe Strass-Jeans.
+- **Regel:** `lib/fuellung.mjs` (Text und Titel, Import und täglich), `farblexikon.py`, `auswahl_werte.SINNFEHLER` (lehnt solche KI-Übersetzungen ab), Wortliste für ChatGPT.
+- **Zusätzliche Lieferung von ChatGPT (PR #3819, 81 Modeartikel):** 40 waren schon live, 41 geschrieben. Korrigiert: Hemdkleid 15503486747009 hiess «mit Punkten», bestellbar sind nur fünf abstrakte Muster (gepunktete Bilder weg); zwei vorgeschlagene Titelbilder waren Stoffdetails (nicht übernommen), vier Titelbilder zeigten die Rückseite; Jeans 15472047718785 mit Louis-Vuitton-Tasche im Bild (Tasche entfernt, vier Bilder weg). «Grössenauswahl im Shop: …» als Merkmal weggelassen, weil es veraltet.
+- **Google-Schaufenster 30.12. rot (Lauf 72):** kein Datenfehler. Das Skript auf main liest `currentBulkOperation`, also den zuletzt gestarteten Export der App; um 12:12 UTC startete hier ein anderer. Die Bremse «unter 200 Bewertungen» hat den Lauf richtig angehalten. 1 von 73 Läufen, der nächste läuft von selbst. Nächste Änderung auf main: Export über die eigene ID abfragen (`node(id:)`), betrifft auch `auswahl_kandidaten`, `startseite_pools`, `silber-waechter`.
+- Mail TikTok: Schnittstelle «creative/image/edit» endet 31.03.2027, wir nutzen sie nicht.
+
 ## 31.12.2026 🍚 «Reis» als Farbe, «Mitesser-Set» als Schmuck: wörtlich übersetzte Lieferantennamen
 
 Fund beim Durchsehen der neu geladenen Bilder: Ein Uhrenband hiess «Schwarz, Mitesser-Maserung», eine Kissenfarbe «Eleganter Reis». Danach die ganze Klasse gemessen (Auswahl, Titel, Texte aller 66'000 Artikel) und jede Fundstelle im Satz gelesen.

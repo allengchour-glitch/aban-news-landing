@@ -697,6 +697,10 @@ SINNFEHLER = [(re.compile(o, re.I), re.compile(w, re.I), g) for o, w, g in (
     (r"\b(?:flesh|meat)\b(?!\s*(?:grinder|fork|tenderi|hammer|claw|knife|ball|shop|slicer))", r"fleisch", "«Flesh» ist ein Hautton"),
     (r"\bblack\s?heads?\b(?!\s*(?:remov|vacuum|suction|clean|extract|needle|tool|instrument|mask))", r"mitesser", "«Black head» ist ein schwarzes Kopfteil"),
     (r"\btablets?\b", r"tabletten", "«Tablet» ist ein Glas, eine Platte oder ein Gerät"),
+    (r"\bleather\s?(?:pink|powder|red)\b|\bskin\s?red\b", r"leder|haut", "«Leather pink/red» ist Altrosa, kein Leder"),
+    (r"\bpurple\s?cashmere\b|\braw\s?velvet\b", r"kaschmir|samt|velvet|lila", "«Purple cashmere» ist Taupe, «Raw velvet» ein Naturton"),
+    (r"\bxingx\b", r"xingx", "«XINGX» heisst Sterne"),
+    (r"\b(?:hot\s?)?dr?ill\b(?!\s*(?:bit|press|chuck|hole|adapter|sleeve|machine|holder|brush|set))|\bdrill\s?buckle\b", r"bohr", "«Drill» bei Kleidung und Schmuck ist Strass"),
     (r"\b(?:jin|catt(?:y|ies))\b", r"(?<![a-zäöü])jin(?![a-zäöü])", "1 Jin = 0,5 kg, umrechnen"))]
 
 

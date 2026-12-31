@@ -101,13 +101,19 @@ const MODE = [
   [/(?<!\p{L})(?:Fünf|5)[\u2010-\u2013 -]?Punkt[\u2010-\u2013 -]?ärmeln(?!\p{L})/giu, () => 'halblangen Ärmeln'],
   [new RegExp(`(?<!\\p{L})(?<!(?:für|von|mit|aus)\\s)(?:Duftendes\\s)?Lotuswurzel${S}beige(?!\\p{L})`, 'giu'), () => 'Rosabeige'],
   [new RegExp(`(?<!\\p{L})(?<!(?:für|von|aus)\\s)(?:Duftendes\\s)?Lotuswurzel(?:${S}(?:rosa|pulver|puder|stärke|congee|farben?|farbton))?(?![\\p{L}\\u2010-\\u2013-])`, 'giu'), () => 'Altrosa'],
+  // 31.12.2026: 皮粉/皮红 = Altrosa (nicht Leder), 紫羊绒 = Taupe (kein Kaschmir, kein Lila), «XINGX» = Rohkürzel des Lieferanten für Sterne
+  [/(?<!\p{L})(?<!(?:aus|in|mit|und|echtem|echtes|veganem|weichem)\s)Leder[ \u2010-\u2013-]?(?:rosa|pink|rot)(?!\p{L})/giu, () => 'Altrosa'],
+  [/(?<!\p{L})Hautrot(?!\p{L})/gu, () => 'Altrosa'],
+  [/(?<!\p{L})Lila[ -]Kaschmir(?!\p{L})/giu, () => 'Taupe'],
+  [/(?<!\p{L})Sternen (?:und )?[«(]?XINGX[»)]?/gu, () => 'Sternen'],
+  [/[«(]?(?<!\p{L})XINGX(?!\p{L})[»)]?/gu, () => 'Sterne'],
   [/(?<!\p{L})Fleischrosa(?!\p{L})/giu, () => 'Nude-Rosa'],
   [/(?<!\p{L})Fleischfarben?(?!\p{L})/gu, () => 'Nude']];
 // Nur wo der Text von Kleid oder Rock spricht: «Fischschwanz-Silhouette», «im Fischschwanz-Stil»
 const FISCH = [[new RegExp(`(?<!\\p{L})Fischschwanz${S}(silhouette|stil|schnitt|form)(?!\\p{L})`, 'giu'), (m, w) => 'Meerjungfrau-' + w[0].toUpperCase() + klein(w.slice(1))]];
 function modewortStellen(t) {
   const aus = [], frei = m => !aus.some(([i, a]) => m.index < i + a.length && i < m.index + m[0].length);
-  if (!/lotus|laternen|puppen|gold|fischschwanz|wort|punkt|neuntel|fleisch/i.test(t)) return aus;
+  if (!/lotus|laternen|puppen|gold|fischschwanz|wort|punkt|neuntel|fleisch|leder|hautrot|kaschmir|xingx/i.test(t)) return aus;
   for (const [re, f] of /(?<!be)(?:kleid(?!ung)|rock(?!en))/i.test(t) ? [...MODE, ...FISCH] : MODE) for (const m of t.matchAll(re)) if (frei(m)) aus.push([m.index, m[0], f(...m)]);
   return aus;
 }

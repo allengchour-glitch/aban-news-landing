@@ -25,7 +25,7 @@ NODE = "/opt/node22/bin/node"
 HAND = re.compile(r"(?<![A-Za-zÄÖÜäöü])(?:(?:Perl|Kristall)baumwoll\w*|(?:Pearl|Space)[\s\u00a0\u202f\u2010-\u2013-]*Cotton|Rindersehnenleder)", re.I)
 VIELLEICHT = re.compile(r"PP[\s\u00a0\u202f\u2010-\u2013-]*(?:baumwoll|cotton)|(?:rinder|kuh|ochsen)[\s-]?sehne|beef[\s-]tendon|sehnen-?(?:sohle|material)"
                         r"|lotus(?!rosa|blüt)|laternen[\u2010-\u2013-]?ärmel|puppen[\u2010-\u2013-]?kragen|gold[\u2010-\u2013-]?(?:samt|velours)|fischschwanz|(?:ein|1)[\u2010-\u2013 -]wort[\u2010-\u2013 -]"
-                        r"|(?:sieben|neun|fünf|[579])[\u2010-\u2013 -]?punkte?[\u2010-\u2013 -]?(?:ärmel|hose|länge|lang|stil)|neuntel|fleisch(?:rosa|farb)", re.I)   # 30.12.2026: «Sohle aus Rindersehnen» = Gummisohle
+                        r"|(?:sieben|neun|fünf|[579])[\u2010-\u2013 -]?punkte?[\u2010-\u2013 -]?(?:ärmel|hose|länge|lang|stil)|neuntel|fleisch(?:rosa|farb)|xingx|leder[\u2010-\u2013 -]?(?:rosa|pink|rot)(?![a-zäöü])|hautrot|lila[ -]kaschmir", re.I)   # 30.12.2026: «Sohle aus Rindersehnen» = Gummisohle
 JS = """import {kunstfaserStellen as s} from '%s/lib/fuellung.mjs'; let r=''; for await (const x of process.stdin) r+=x;
 const {texte,pp}=JSON.parse(r); process.stdout.write(JSON.stringify(texte.map((t,i)=>s(t,{pp:pp[i]}))));""" % HIER
 
