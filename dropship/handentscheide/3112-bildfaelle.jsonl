@@ -67,3 +67,5 @@
 {"id": "15504189686145", "grund": "Bild je Ausführung ohne unbelegte Angabe zur Hautverträglichkeit", "variante_bild": {"Variante 33": "78945227702663", "Variante 33S": "78945227735431", "Variante S7": "78945227768199", "Variante 97": "78945228423559", "Standard": "78945228751239"}, "bilder_weg": ["70587331707265", "70587331740033", "70587331608961", "70587331510657", "70587331772801"]}
 {"id": "15412978516353", "grund": "Ausführung mit grün verspiegeltem Glas zeigte eine andere Brille", "variante_bild": {"Variante 5": "69552292430209"}, "bilder_weg": ["69552292397441"]}
 {"id": "15502534443393", "grund": "Markenname HUDA auf der Palette", "entwurf": ["marken-faelschung-nicht-live"]}
+{"id":"15500908724609","grund":"IPL-Haarentfernung: Blitzlampe 550-1200 nm, Medizinprodukt nach MepV Anhang 1","entwurf":["medizinprodukt-nicht-live"]}
+{"id":"16775655326087","grund":"IPL-Haarentfernung: Xenon-Blitzlampe 470-1100 nm, Medizinprodukt nach MepV Anhang 1","entwurf":["medizinprodukt-nicht-live"]}

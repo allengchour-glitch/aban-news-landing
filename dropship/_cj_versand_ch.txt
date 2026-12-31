@@ -4311,3 +4311,5 @@ gid://shopify/Product/15448881955201	nicht-versendbar	Ersatzfernbedienung für B
 gid://shopify/Product/15510117548417	ok	Eyeliner-Set mit 16 flüssigen Farben
 gid://shopify/Product/16863767986567	ok	Daunenjacke mit grossem Kunstpelzkragen und Kapuze
 gid://shopify/Product/15480564154753	ok	Karaoke-Lautsprecher mit zwei Funkmikrofonen
+gid://shopify/Product/15523178611073	ok	Bluetooth-Lautsprecher mit Uhr und LED-Beleuchtung
+gid://shopify/Product/15503122137473	ok	Gesichtspflegegerät mit Ultraschall und LED-Ring

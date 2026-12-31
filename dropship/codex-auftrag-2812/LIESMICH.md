@@ -39,7 +39,7 @@ REGELN
 
 Pakete 1 bis 5 sind geprüft (Stichprobe 36 von 36 richtig) und im Shop. **Jetzt: alle Pakete `ein_N.jsonl`, zu denen es noch kein `aus_N.jsonl` gibt, der Reihe nach, ohne Rückfrage.**
 
-0. **Reihenfolge: zuerst Paket 78 und alle späteren, danach 33 bis 77.** Ab 78 kommt fast täglich ein Paket mit den Artikeln der letzten Tage dazu; sie stehen zuoberst im Shop.
+0. **Reihenfolge (Stand 31.12.2026): zuerst Paket 107 und alle späteren (neue Ware, sie steht zuoberst im Shop), dann 81 bis 84 (Namen statt Nummern bei Geräten, Werkzeug und Haushalt), dann 41 bis 77, zuletzt 85 bis 106.**
 1. Hole vor dem Start und nach je zehn Paketen den neuesten Stand von `claude/luxestyle-status-tztnn1`. Dort kommen neue Pakete dazu.
 2. Liefere jedes fertige Paket sofort als eigenen Commit in die bestehende Entwurfs-PR (`codex/titel-texte-2812`). Nichts zusammenführen, nichts veröffentlichen.
 3. Prüfe jedes Paket mit dem Befehl oben, bis «sauber» dasteht.
@@ -60,6 +60,17 @@ Neu ist das Feld `bild_weg` (oben beschrieben). Unter `melden` nur, was eine Kun
 - Nenne die gelieferte Farbe in einem der Punkte («Farbe: Gold»), nie im Titel. Fehlt sie im heutigen Text, schreibe den Text neu statt `lassen`.
 - Bilder, die nur andere Farben zeigen, mit `bild_weg` entfernen, Grund «andere Farbe, nicht lieferbar».
 - `wahl-fehlt` brauchst du hier nicht mehr zu melden. Passen Name und Bild nicht zusammen («Black», das Bild zeigt Weiss), melde `lieferumfang`.
+
+**Pakete 81 bis 106: Namen statt Nummern (neu seit 31.12.2026).** Die Ausführungen heissen hier nur «Modell 1, 2, 3», «Stil 1» oder «Set 1». Die Kundin weiss so nicht, was sie bestellt. `wert_bild` sagt dir, welches Bild zu welcher Nummer gehört: `{"Modell 1": 2, "Modell 2": 3}` heisst, Modell 1 ist auf `bilder[1]`, also Bild 2.
+- Sieh dir jedes dieser Bilder an und benenne die Nummer nach dem, was sie von den anderen unterscheidet: Farbe, Form, Motiv, Länge oder Grösse (steht oft gross auf dem Bild, «2M»), Automodell, Gewinde, Inhalt des Sets.
+- Antwort: `{"id":"…","lassen":true,"auswahl_neu":[{"feld":"Modell","feld_neu":"Länge","werte":{"Modell 1":"2 m","Modell 2":"3 m"}}]}`. `feld_neu` nur, wenn ein treffenderes Wort klar ist (Länge, Motiv, Farbe, Gewinde, Set, Automodell).
+- Höchstens 32 Zeichen je Name, jeder Name im Feld anders, nur was das Bild zeigt. Sehen zwei Nummern gleich aus oder ist nichts Eindeutiges zu erkennen, lass genau diese Nummern stehen (Wert weglassen).
+- Nennt der `text` selbst die Nummern («Modell 3 ist wasserdicht»), schreib den Text neu statt `lassen`. Sonst reicht die Umbenennung; Titel und Text brauchst du hier nicht zu prüfen, ausser sie nennen klar eine andere Ware.
+- `verboten` und `bild_weg` gelten auch hier.
+
+**Auch verboten (neu seit 31.12.2026):** Nagelgeräte und Nägel mit Treibladung (Pulver), elektrische Ohrspül- und Ohrsauggeräte, Geschenksets mit Parfum, Sets mit Serum oder Creme ohne lesbare Inhaltsangaben, Ware mit verpixelter Stelle am Produkt (dort war ein Markenlogo). **Erlaubt:** Uhren, bei denen die Kamera offen genannt ist.
+
+**`bild_weg` bei einem Bild, das zu einer Ausführung gehört:** geht auch, nenne im Grund die Bildnummer, die dieselbe Ausführung sauber zeigt («fremdes Logo, sauber auf Bild 6»). Gibt es keines, schreib «kein Ersatz».
 
 **Pakete mit «bild:» im Feld `befund`:** Titel und Text stimmen meist. Dann genügt `{"id":"…","lassen":true,"hauptbild":3}`, also nur das bessere Hauptbild. Zeigt kein anderes Bild die Ware klarer: `{"id":"…","lassen":true}`.
 

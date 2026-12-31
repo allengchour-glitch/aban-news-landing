@@ -1,22 +1,24 @@
 {
- "stand": "2026-12-29T08:40:52Z",
+ "stand": "2026-12-31T01:38:40Z",
  "scharf": true,
- "leer_gefunden": 0,
- "duenn": 6,
- "abgemeldet": 0,
+ "leer_gefunden": 1,
+ "duenn": 7,
+ "abgemeldet": 1,
  "leer_nach_lauf": 0,
  "wiederholt": [],
- "ohne_tabelle": [],
+ "ohne_tabelle": [
+  "drohnen-mini-faltbar"
+ ],
  "uebersprungen": [],
  "fehler": [],
  "veroeffentlicht_48h": {
   "apps": {
+   "autopilot2": 7,
    "Shopify Claude Connector App": 21,
-   "Shopify Web": 9,
-   "autopilot2": 91
+   "Shopify Web": 9
   },
-  "von": "2026-12-27T11:03:40Z",
-  "bis": "2026-12-29T06:38:35Z",
-  "gesamt": 121
+  "von": "2026-12-29T02:02:50Z",
+  "bis": "2026-12-30T18:23:36Z",
+  "gesamt": 37
  }
 }
