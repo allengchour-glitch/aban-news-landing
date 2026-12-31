@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 554,
-  "updatedAt": "2026-12-30T19:57:56Z",
+  "revision": 555,
+  "updatedAt": "2026-12-31T07:27:25Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -109865,5 +109865,3505 @@
     "workflowChanges": false,
     "logCommit": "2ce9226d94ebe58c2b5d0c40a13613a6777aa13f",
     "notesCommit": "a739ed41f2dbf24304a0f1aeb96b4b87b2b0988a"
+  },
+  "addendum555": {
+    "run": "R555_20261231_MORGEN",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. Vertretung R551 bis 03.01.2027 um 21 Uhr Zürich. ChatGPT prüft, Muse Browser, Film und Anzeigenentwürfe. Einmalige Rückgabe im letzten regulären Lauf davor.",
+    "postbox": {
+      "before": 396,
+      "filesVerified": [
+        {
+          "id": "1mxd71hdQFa00wD1pOPKmGdtiyp-Ni6wY",
+          "title": "CHATGPT_2026-12-31_0821_an-inhaber_katalog-107-bildtexte-und-klaerungen-r555.xlsx",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1mxd71hdQFa00wD1pOPKmGdtiyp-Ni6wY",
+          "sha256": "da959ad2891f72b365cb330b84b0922cd0b81b885a1aae35d4d3e547a664231d"
+        },
+        {
+          "id": "18QMiI7vNU6NfFZMg0_mCfWtUc-RDABeX",
+          "title": "CHATGPT_2026-12-31_0822_an-inhaber_handgelenk-trinkflasche-fr-titel-r555.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/18QMiI7vNU6NfFZMg0_mCfWtUc-RDABeX",
+          "sha256": "88ac9e4e7eb6f009c74b4caaf3df78443459504329811402a39d628472c257a7"
+        },
+        {
+          "id": "1gk6-nuDTb0yyzVJcQsFHlcVy3QdrLCdM",
+          "title": "CHATGPT_2026-12-31_0823_an-muse_cascade-bildausschnitt-und-woopsocial-testende-r555.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1gk6-nuDTb0yyzVJcQsFHlcVy3QdrLCdM",
+          "sha256": "a86d63f440822054fe8eaf0ab034dd979c3167f78dbc74561e23141f951ecc17"
+        }
+      ],
+      "checked": "Version 3 vom 26.12. 18:03:36Z. Vertretung 1UxeHUmskdWLOMBtUKPweRy3-lgueg5TS und beide Übergaben 1931 gelesen. ",
+      "muse": "1nZOcLTccrgrtCYEYxwTk6D42HGN8Afhr meldet WoopSocial-Testende am 01.01.2027, USD 29 monatlich möglich. Kein Nachweis im Planungstool. Muse nur zur lesenden Browserprüfung gebeten. Keine neue Berechtigung. Auftrag Hetzner 1y0m2vI0ieuVBUvXMh8Q_769uObbIrZw-ELhfkQoGo-g offen, keine Wiederholung. Löwenrucksack-Anfrage unverändert.",
+      "receiptConfirmedByMuse": false
+    },
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "R553 bis 30.12. 18:08:37Z geschützt. Danach bis 31.12. 07:06:26Z einschliesslich, first 4, CREATED_AT aufsteigend, kein Statusfilter. Keine Zeile und hasNextPage=false. Danach unbekannt.",
+      "queried": true,
+      "filter": "created_at:>'2026-12-30T18:08:37Z' created_at:<='2026-12-31T07:06:26Z'",
+      "checkedThrough": "2026-12-31T07:06:26Z",
+      "nextCreatedAtStrictlyAfter": "2026-12-31T07:06:26Z",
+      "next": "Nur nach 2026-12-31T07:06:26Z im nächsten regulären Lauf, keine parallele Abfrage."
+    },
+    "KAUFZIEL_20261226": "Seit R546 beendet, keine Wiederaufnahme.",
+    "LX1059": {
+      "status": "OFFEN für Transportnachweis",
+      "shopify": "FULFILLED, SUCCESS, fortura-59774, eine Packung à 10, DPD mit Sendungsnummer. Kein Transportbeginn oder Zustellzeitpunkt, Ereignisse leer ohne Folgeseite.",
+      "createdAtFulfillment": "2026-12-29T15:37:53Z",
+      "source": "Shopify #1059, Fortura 1a255947a9ef29e8 und gezielte Lieferantenprüfung. Kein neuer Übergabebeleg. Keine Kundenmail.",
+      "next": "Auf Versandereignis prüfen. Kein Kontakt oder Statuswechsel."
+    },
+    "UID": "1a223f0a80181312 und BFS. Keine neue UID-Antwort.",
+    "KATALOG_66486_20261230": {
+      "asOf": "2026-12-31",
+      "scope": "Paket 107, farbe. ChatGPT in Vertretung, Originale, Varianten und Galerien. Keine Änderung im Shop.",
+      "source": "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x",
+      "sourceSHA256": "012e17ea7493d3f5dcfb094c8dc4af22430001531cfd4be9e6d8854a55c98da8",
+      "baselineCount": 66485,
+      "referenceDocs": [
+        "1CrHTcx9x1zjffYWZl8HUYzJYYNgsf57F",
+        "1fI98zJhQtNA0S5MKl790G_Kx2YC_AjPQ",
+        "1XpoW9Q3hz4_I3WiErIEZmVbys2jLt2f1",
+        "1GIBdDq1h_B2mesQX6PVD9I-MC-aXiYmC",
+        "130Xq9dU65yHBx8PS3jh0cB0zvDLh8jLY",
+        "1Ff9lFrsOpqOqQhyk9agwHzB-lZfs83_u",
+        "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x"
+      ],
+      "guideSHA": "0727de55d34466adbe1abaa019df3cad200df100",
+      "validatorSHA": "6adc422d59d34bdd8f283f7c78c7124d4ef97661",
+      "sourceSHA": "54d5535d3756d24c0b85974effa89271e5c9eebd",
+      "sourceFile": "claude/luxestyle-status-tztnn1 / dropship/codex-auftrag-2812/ein_107.jsonl",
+      "numberedPR": {
+        "number": 3685,
+        "open": true,
+        "draft": true,
+        "head": "codex/titel-texte-2812",
+        "before": "a68f5f3591b0d3dfc25bbe433e81e92b7af6ba59",
+        "commit": "b5e48182e6ac4e2edc9fe49219d784e31f45243a",
+        "file": "dropship/codex-auftrag-2812/aus_107.jsonl",
+        "blobSHA": "d52f5e77da2a3442b6b09418cd000e35704609af",
+        "sha256": "388cb5d038114f065987eaf527cae038757ddc5753e32ed17c8fabf75feb8029",
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/commit/b5e48182e6ac4e2edc9fe49219d784e31f45243a",
+        "validator": "Paket 107: 100 von 100 Artikeln, sauber",
+        "readback": true
+      },
+      "modePR": {
+        "number": 3819,
+        "open": true,
+        "draft": true,
+        "head": "f0af1134860e4def562e3afd08f524f7e51963ea",
+        "overlap": 0
+      },
+      "proof": "https://drive.google.com/file/d/1mxd71hdQFa00wD1pOPKmGdtiyp-Ni6wY",
+      "technical": {
+        "matchedBaseline": 100,
+        "uniqueActive": 100,
+        "variantCount": 436,
+        "linkedToCardImage1": 436,
+        "uniqueIDs": 100,
+        "duplicateDraftTitlesAgainstExistingOtherProducts": 0,
+        "overlapPriorPackages": [
+          [
+            31,
+            "aus_17.jsonl",
+            "15523184738689"
+          ],
+          [
+            30,
+            "aus_17.jsonl",
+            "15508716126593"
+          ],
+          [
+            48,
+            "aus_20.jsonl",
+            "15506417549697"
+          ],
+          [
+            35,
+            "aus_3.jsonl",
+            "16817216749959"
+          ],
+          [
+            42,
+            "aus_3.jsonl",
+            "15504091185537"
+          ],
+          [
+            46,
+            "aus_4.jsonl",
+            "15506243617153"
+          ],
+          [
+            53,
+            "aus_4.jsonl",
+            "15508756300161"
+          ],
+          [
+            50,
+            "aus_4.jsonl",
+            "15508468859265"
+          ],
+          [
+            96,
+            "aus_78.jsonl",
+            "16854118990215"
+          ]
+        ],
+        "firstGalleryMismatch": [
+          4,
+          5,
+          31,
+          33,
+          59,
+          61,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68
+        ],
+        "changedTitle": [
+          36
+        ],
+        "priorTitle": "Fischschwanz-Strickkleid",
+        "protectedTitle": "Meerjungfrau-Strickkleid",
+        "baselinePhotoChangedSince3012": 89
+      },
+      "visual": {
+        "cards": 100,
+        "images": 628,
+        "extra85": [
+          "78428768633223",
+          "78428768665991"
+        ],
+        "oldMainDifferentFromCard": 100,
+        "oldAltPreservedNr": 69,
+        "altDrafts": 99,
+        "proposedGalleryExclusions": 46,
+        "affected": 17,
+        "summary": "Nur bestehende Fotos. 9.5, 55 mit Rückansicht sowie 80.2, 87.7, 88.2, 95.2 als besondere Ansichten erhalten. Nr. 9 insgesamt zurückgestellt. 17.1 und 21.1 bytegleich (SHA-256 0937373b60f7e5ecb48173df521acc89789febc5c0151a063cbf02c35a94f478), kein Beleg identischer Lieferung."
+      },
+      "review": {
+        "articleDrafts": 32,
+        "leave": 45,
+        "clarify": 21,
+        "withheld": 2,
+        "textsIncludingOneClarification": 22,
+        "live": false,
+        "ownerApproval": false,
+        "blocked": "Sicherheitsprüfung Nr. 9 und Originale Nr. 39. Bei Nr. 6 erst Farbe klären. Keine automatische Entfernung von Medien. Versand- und Rückgabeschluss der SEO-Vorlage vor Verwendung einzeln belegen. Kein neuer Umfang freigegeben. 13 Felder und 33 Bildtexte R554 separat."
+      },
+      "safety": {
+        "id": "16746580509063",
+        "url": "https://luxestyle.ch/products/kleiner-cartoon-hoodie-fur-babys-1-3-jahre-24951e?variant=68357954699655",
+        "status": "73 und 80 cm verfügbar, CHF 20.90. 73 cm DE/FR 200 Formular 68357954699655 und Bild 78260486111623. Zwei freie Kordeln am Hals, mögliches Sicherheitsrisiko. Inhaber über Empfehlung zur Verkaufspause informiert. Keine Shopänderung."
+      },
+      "idFields": [
+        "nr",
+        "productId",
+        "review",
+        "shopTitle",
+        "cardPhotoAndVariantMediaId",
+        "shopFirstMediaId",
+        "altDEInternal",
+        "reason",
+        "variantIds",
+        "galleryIdsShopOrder",
+        "excludeProposalsIds",
+        "reviewNote",
+        "channelStops",
+        "olderDraft",
+        "textDraft"
+      ],
+      "ids": [
+        [
+          1,
+          "16808813166983",
+          "Entwurf",
+          "Taillenformer-Gürtel mit 25 Stahlstäben",
+          "78666937663879",
+          "78666937663879",
+          "Schwarzer Taillengürtel mit Längsstäben und einem Reissverschluss an der Vorderseite",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68577196704135",
+            "68583065616775",
+            "68583065649543",
+            "68583065682311",
+            "68583065715079",
+            "68583065747847",
+            "68583065780615",
+            "68583065813383",
+            "68583065846151",
+            "68583065878919"
+          ],
+          [
+            "78666937663879",
+            "78666936811911",
+            "78666937696647",
+            "78666937729415",
+            "78666937762183"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          2,
+          "15504089284993",
+          "belassen",
+          "Vielseitiger Korb mit Herzmotiv",
+          "70584716362113",
+          "70584716362113",
+          "Heller Stoffkorb mit schwarzen Herzumrissen und zwei schwarzen Tragegriffen",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56130686452097",
+            "67755411898759"
+          ],
+          [
+            "70584716362113",
+            "70584716001665",
+            "70584716329345",
+            "70584716394881",
+            "70584716427649"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          3,
+          "15509446984065",
+          "belassen",
+          "Kissen-Aufbewahrungstasche aus Oxford-Stoff",
+          "70627240345985",
+          "70627240345985",
+          "Geschlossene schwarze Aufbewahrungstasche mit rechteckiger Form und Tragegurten",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67879869481351",
+            "67879869514119",
+            "67879869546887"
+          ],
+          [
+            "70627240345985",
+            "70627240313217",
+            "70627240378753",
+            "70627240411521",
+            "70627240444289"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          4,
+          "16603595342215",
+          "Klärung",
+          "Jungen-Badeanzug mit Sonnenschutz",
+          "77436077212039",
+          "77436076425607",
+          "Kurzärmliger Kinderbadeanzug mit braunen Längsstreifen und Reissverschluss",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "67610905117063",
+            "67610905149831",
+            "67610905182599",
+            "67610905215367",
+            "67610905248135"
+          ],
+          [
+            "77436076425607",
+            "77436077212039",
+            "77436076458375",
+            "77436076491143",
+            "77436076523911",
+            "77436076556679",
+            "77436076589447"
+          ],
+          [],
+          "Das Variantenfoto zeigt braune Streifen, die Galerie zuerst ein helles Sonnenmotiv. Foto und Aussage zum Sonnenschutz vor einer Freigabe abgleichen.",
+          [],
+          "",
+          false
+        ],
+        [
+          5,
+          "16603737883015",
+          "Klärung",
+          "Kinder-Set: lockeres Top und breite Hose",
+          "77436698493319",
+          "77436698329479",
+          "Gelbes Kinderoberteil mit kleinen Blüten und Rüschen zur passenden weiten Hose",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "67612411888007",
+            "67612411920775"
+          ],
+          [
+            "77436698329479",
+            "77436698493319",
+            "77436698395015",
+            "77436698362247",
+            "77436698427783",
+            "77436698460551"
+          ],
+          [],
+          "Die Galerie beginnt mit einer Nahaufnahme. Vor einer Zuordnung das Gesamtbild der gewählten Grösse mit der aktuellen Reihenfolge abgleichen.",
+          [],
+          "",
+          false
+        ],
+        [
+          6,
+          "16615808434567",
+          "Klärung",
+          "Kinder-Badeanzug mit langen Ärmeln",
+          "77496728289671",
+          "77496728289671",
+          "Pinke Schwimmkombination mit «Summer» auf dem Oberteil, gemusterten Ärmeln und schwarzer Hose",
+          "Nur als Bezug für die gewählte Variante. Offenen Punkt zuerst klären.",
+          [
+            "67668244464007",
+            "67668244496775",
+            "67668244529543",
+            "67668244562311",
+            "67668244595079"
+          ],
+          [
+            "77496728289671",
+            "77496728093063",
+            "77496728125831",
+            "77496728158599",
+            "77496728191367",
+            "77496728224135",
+            "77496728256903"
+          ],
+          [],
+          "Die Auswahl heisst Lila, das Oberteil wirkt auf allen Fotos pink. Farbton bestätigen.",
+          [],
+          "",
+          true
+        ],
+        [
+          7,
+          "16617711174023",
+          "belassen",
+          "Baumwoll-Strickjacke für Babys",
+          "77507337027975",
+          "77507337027975",
+          "Cremefarbene Babystrickjacke mit Lochmuster entlang der Knopfleiste",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67676097708423",
+            "67676097741191",
+            "67676097773959",
+            "67676097806727",
+            "67676097839495"
+          ],
+          [
+            "77507337027975",
+            "77507336700295",
+            "77507336733063",
+            "77507336765831",
+            "77507336798599",
+            "77507336831367",
+            "77507336864135"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          8,
+          "16732288287111",
+          "belassen",
+          "Baby-Set mit Traktor: blauer Pullover und lange graue Hose",
+          "78170941030791",
+          "78170941030791",
+          "Blaues Sweatshirt mit weissem Traktor und hellgraue Hose mit weisser Schleife",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68301162709383",
+            "68301162742151",
+            "68301162774919",
+            "68301162807687",
+            "68301162840455"
+          ],
+          [
+            "78170941030791",
+            "78170940572039",
+            "78170940375431",
+            "78170940506503",
+            "78170940604807"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          9,
+          "16746580509063",
+          "zurückgestellt",
+          "Kleiner Cartoon-Hoodie für Babys 1-3 Jahre",
+          "78260486111623",
+          "78260486111623",
+          "Mintgrüner Kapuzenpullover mit zwei abgerundeten Ohren und seitlichen Schlitzen",
+          "Zurückgestellt. Sicherheits- oder Bildprüfung vor jeder Nutzung.",
+          [
+            "68357954699655",
+            "68357954666887"
+          ],
+          [
+            "78260486111623",
+            "78260462879111",
+            "78260485718407",
+            "78260485751175",
+            "78260485783943",
+            "78260485816711",
+            "78260485849479",
+            "78260485882247",
+            "78260485915015",
+            "78260485947783"
+          ],
+          [],
+          "Babyhoodie in 73 und 80 cm mit frei hängenden Kordeln an der Kapuze. Strangulationsgefahr am Hals vor dem Verkauf klären.",
+          [],
+          "",
+          false
+        ],
+        [
+          10,
+          "16750780416391",
+          "belassen",
+          "Rüschiges Set für Mädchen – Body, Rock & Kopfschmuck",
+          "78286954299783",
+          "78286954299783",
+          "Bordeauxroter Langarmbody mit Schultervolants, geblümter Rock und passende Schleife",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68371348062599",
+            "68371348128135",
+            "68371348095367",
+            "68371348160903"
+          ],
+          [
+            "78286954299783",
+            "78286953251207",
+            "78286953382279",
+            "78286952432007",
+            "78286953185671",
+            "78286953218439",
+            "78286953283975",
+            "78286953316743",
+            "78286953349511"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          11,
+          "16751182512519",
+          "Entwurf",
+          "Dreiteiliges Baby-Set aus Baumwolle, schwarz",
+          "78290757812615",
+          "78290757812615",
+          "Dunkelbrauner Babybody mit «My 1st Thanksgiving», bedruckte Hose und Mütze",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68373481914759",
+            "68373481947527",
+            "68373481980295",
+            "68373482013063"
+          ],
+          [
+            "78290757812615",
+            "78290754994567",
+            "78290754142599",
+            "78290755027335",
+            "78290755060103"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          12,
+          "16752388571527",
+          "Entwurf",
+          "Baby-Jumpsuit mit Hut und Krawatte",
+          "78298765525383",
+          "78298765525383",
+          "Hellblauer Hemdbody mit Fliege, weisse Shorts mit Hosenträgern und dunkelblaue Schiebermütze",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68380434366855",
+            "68380434399623",
+            "68380434432391",
+            "68380434465159",
+            "68380434497927"
+          ],
+          [
+            "78298765525383",
+            "78298765394311",
+            "78298765263239",
+            "78298765296007",
+            "78298765328775",
+            "78298765361543"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          13,
+          "16752637247879",
+          "Entwurf",
+          "Kinder-Set: Kurzarm-Overall für 1-3 Jahre",
+          "78303515541895",
+          "78303515541895",
+          "Helles Kinder-T-Shirt und kurze Hose mit braunen Tiermotiven, daneben Mütze und Schuhe",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "68381525246343",
+            "68381525279111",
+            "68381525311879",
+            "68381525344647",
+            "68381525377415"
+          ],
+          [
+            "78303515541895",
+            "78303515443591",
+            "78303515378055",
+            "78303515410823",
+            "78303515476359",
+            "78303515509127"
+          ],
+          [
+            "78303515443591"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          14,
+          "16753698603399",
+          "Klärung",
+          "Sommer Babyboy T-Shirt Kurzarm Baumwolle",
+          "78309454512519",
+          "78309454512519",
+          "Gelber Kurzarmbody unter einer kurzen blauen Latzhose mit Ananasaufnäher",
+          "Nur als Bezug für die gewählte Variante. Offenen Punkt zuerst klären.",
+          [
+            "68383460360583",
+            "68383460393351",
+            "68383460426119",
+            "68383460458887",
+            "68383460491655",
+            "68383460524423"
+          ],
+          [
+            "78309454512519",
+            "78309454119303",
+            "78309454184839",
+            "78309454217607",
+            "78309454250375",
+            "78309454283143"
+          ],
+          [],
+          "Der Titel nennt ein T-Shirt, die Fotos zeigen einen Body, eine Latzhose und teils eine Mütze. Lieferumfang je Grösse mit Nr. 24 abgleichen.",
+          [],
+          "",
+          false
+        ],
+        [
+          15,
+          "16753702928775",
+          "Entwurf",
+          "Baby Strick-Body aus 100 % Baumwolle",
+          "78309522342279",
+          "78309522342279",
+          "Rosafarbener Langarmbody aus Strick mit drei blauen Blumen und Knöpfen im Schritt",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "68383498436999",
+            "68383498404231",
+            "68383498502535",
+            "68383498371463",
+            "68383498469767"
+          ],
+          [
+            "78309522342279",
+            "78309481775495",
+            "78309483217287",
+            "78309483250055",
+            "78309483282823",
+            "78309483315591"
+          ],
+          [
+            "78309481775495",
+            "78309483217287",
+            "78309483282823"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          16,
+          "16755111985543",
+          "belassen",
+          "Strandbaby Set Crop-Top & Dreieck-Shorts",
+          "78314381312391",
+          "78314381312391",
+          "Rosafarbenes Top mit «Beach Babe» und schwarze kurze Hose mit heller Rüsche",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68387360735623",
+            "68387360833927",
+            "68387360801159",
+            "68387360768391"
+          ],
+          [
+            "78314381312391",
+            "78314381181319",
+            "78314381083015",
+            "78314381115783",
+            "78314381148551",
+            "78314381214087"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          17,
+          "16755233522055",
+          "Klärung",
+          "Dreiteiliges Strampler-Set aus Baumwolle, schwarz",
+          "78314632610183",
+          "78314632610183",
+          "Weisser Kurzarmbody mit Kronenmotiv, schwarzes Höschen und Stirnband mit goldfarbenen Schleifen",
+          "Nur als Bezug für die gewählte Variante. Offenen Punkt zuerst klären.",
+          [
+            "68387494494599",
+            "68387494560135",
+            "68387494461831",
+            "68387494527367"
+          ],
+          [
+            "78314632610183",
+            "78314631823751",
+            "78314631954823",
+            "78314631987591",
+            "78314632020359",
+            "78314632053127",
+            "78314632085895",
+            "78314632118663",
+            "78314632151431"
+          ],
+          [],
+          "Identisches Hauptbild wie Nr. 21. Das dreiteilige Set und den Einzelbody anhand der jeweiligen Lieferbelege unterscheiden.",
+          [],
+          "",
+          false
+        ],
+        [
+          18,
+          "16755837829511",
+          "Entwurf",
+          "Einseitig gebündelte Jeansjacke mit Samtkragen",
+          "78316062769543",
+          "78316062769543",
+          "Blaue Kinderjeansjacke mit hellem Plüschkragen und zwei Brusttaschen",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68388311138695",
+            "68388311171463",
+            "68388311204231",
+            "68388311236999",
+            "68388311269767",
+            "68388311302535",
+            "68388311335303",
+            "68388311368071"
+          ],
+          [
+            "78316062769543",
+            "78316061786503",
+            "78316062048647",
+            "78316062081415",
+            "78316062114183",
+            "78316062146951"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          19,
+          "16755877020039",
+          "Entwurf",
+          "Baby-Winter-Set mit Kapuze und Hosen",
+          "78316240306567",
+          "78316240306567",
+          "Weisser Babybody mit «Big Sister», geblümten Ärmeln und Kapuze zur passenden Hose",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68388368056711",
+            "68388368089479",
+            "68388368155015",
+            "68388368122247"
+          ],
+          [
+            "78316240306567",
+            "78316239061383",
+            "78316239585671",
+            "78316239552903",
+            "78316239618439",
+            "78316239651207"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          20,
+          "16758937649543",
+          "Klärung",
+          "Jungen Strick-Jeansanzug mit Fliege",
+          "78342583746951",
+          "78342583746951",
+          "Beigefarbenes Oberteil in Hemdoptik mit dunkler Fliege und langer blauer Hose",
+          "Nur als Bezug für die gewählte Variante. Offenen Punkt zuerst klären.",
+          [
+            "68400128950663",
+            "68400128885127",
+            "68400128917895",
+            "68400128983431",
+            "68400129016199",
+            "68400129048967"
+          ],
+          [
+            "78342583746951",
+            "78342583026055",
+            "78342583583111",
+            "78342583615879",
+            "78342583648647",
+            "78342583681415",
+            "78342583714183",
+            "78342583779719"
+          ],
+          [],
+          "Auswahl und Text nennen Grau. Das Oberteil auf dem Variantenfoto wirkt beige, Bilder 5 und 8 zeigen einen anderen Ausschnitt. Lieferfarbe und Schnitt klären.",
+          [],
+          "",
+          false
+        ],
+        [
+          21,
+          "16759667425671",
+          "Klärung",
+          "Kurzarm-Body mit Kronen-Motiv für Babys",
+          "78347971789191",
+          "78347971789191",
+          "Babybody mit «Daddy’s Princess» und Krone neben schwarzem Höschen und Schleifenband",
+          "Nur als Bezug für die gewählte Variante. Offenen Punkt zuerst klären.",
+          [
+            "68401210294663",
+            "68401210392967",
+            "68401210360199",
+            "68401210327431"
+          ],
+          [
+            "78347971789191",
+            "78347970019719",
+            "78347971756423",
+            "78347971821959",
+            "78347971854727"
+          ],
+          [],
+          "Hauptbild identisch mit Nr. 17. Nur den Kurzarmbody beschreiben, falls die Lieferung ohne Höschen und Band bestätigt ist.",
+          [],
+          "",
+          false
+        ],
+        [
+          22,
+          "16763130872199",
+          "belassen",
+          "Baby-Strampler Herbst 60-100 cm, Lavendel",
+          "78368789889415",
+          "78368789889415",
+          "Lavendelfarbener Strickbody mit kleinen rosa Blüten und drei Knöpfen am unteren Rand",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68414339252615",
+            "68414339285383",
+            "68414339318151",
+            "68414339350919",
+            "68414339383687"
+          ],
+          [
+            "78368789889415",
+            "78368789660039",
+            "78368789725575",
+            "78368789758343",
+            "78368789791111",
+            "78368789823879",
+            "78368789856647"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          23,
+          "16763402944903",
+          "Entwurf",
+          "Baby Outfit Jungen – Top, Hose, Mütze",
+          "78370198520199",
+          "78370198520199",
+          "Rückansicht eines weissen Langarmbodys neben gestreifter Hose und passender Mütze",
+          "Rückansicht des Sets. Vorderansicht auf Bild 5, vor jeder Umstellung Lieferumfang bestätigen.",
+          [
+            "68414663524743",
+            "68414663491975",
+            "68414663557511",
+            "68414663459207"
+          ],
+          [
+            "78370198520199",
+            "78370198487431",
+            "78370198552967",
+            "78370198585735",
+            "78370198618503"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          24,
+          "16765841277319",
+          "Klärung",
+          "Baby Dreieck-Strampler",
+          "78382767473031",
+          "78382767473031",
+          "Gelber Babybody mit kurzer blauer Latzhose, daneben eine Schirmmütze mit Stickmotiv",
+          "Nur als Bezug für die gewählte Variante. Offenen Punkt zuerst klären.",
+          [
+            "68422167134599",
+            "68422167101831",
+            "68422167200135",
+            "68422167232903",
+            "68422167265671",
+            "68422167167367"
+          ],
+          [
+            "78382767473031",
+            "78382767374727",
+            "78382767440263",
+            "78382767505799",
+            "78382767538567"
+          ],
+          [],
+          "Der Titel nennt einen Strampler. Das Hauptbild zeigt neben dem Body eine Latzhose und eine Mütze. Lieferumfang gegenüber Nr. 14 prüfen.",
+          [],
+          "",
+          false
+        ],
+        [
+          25,
+          "16766919311751",
+          "belassen",
+          "Weihnachtlicher Langarm-Strampler für Kinder",
+          "78388442759559",
+          "78388442759559",
+          "Roter Langarmbody mit Rentier, Weihnachtsmann und «My 1st Christmas»",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68425342812551",
+            "68425342714247",
+            "68425342747015",
+            "68425342779783"
+          ],
+          [
+            "78388442759559",
+            "78388442857863",
+            "78388442530183",
+            "78388442792327",
+            "78388442825095"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          26,
+          "16809609658759",
+          "belassen",
+          "Langarm-Strampler aus Baumwolle für Babys",
+          "78672403169671",
+          "78672403169671",
+          "Dunkelblauer Babystrampler mit gelber Giraffe, von vorne und hinten",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68582927696263",
+            "68582927729031",
+            "68582927761799",
+            "68582927794567",
+            "68582927827335"
+          ],
+          [
+            "78672403169671",
+            "78672399270279",
+            "78672403202439",
+            "78672403235207",
+            "78672403267975"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          27,
+          "16811504468359",
+          "Entwurf",
+          "Kinder-Set mit Bärchen: Sweatshirt und Hose",
+          "78685916758407",
+          "78685916758407",
+          "Hellgraues Sweatshirt mit braunem Bärenkopf und schwarze Hose mit Bären an beiden Knien",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68596624294279",
+            "68596624327047",
+            "68596624359815",
+            "68596624392583",
+            "68596624425351"
+          ],
+          [
+            "78685916758407",
+            "78685916561799",
+            "78685916594567",
+            "78685916627335",
+            "78685916660103",
+            "78685916692871",
+            "78685916725639",
+            "78685916791175"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          28,
+          "15496581251457",
+          "belassen",
+          "DIY Malset \"Gänseblümchen\"",
+          "70512379625857",
+          "70512379625857",
+          "Weisse Blumen mit gelber Mitte auf einer Wiese als Vorlage zum Malen nach Zahlen",
+          "Das gewählte Blumenmotiv ist sichtbar. Leinwand und Malzubehör sind ergänzende Ansichten.",
+          [
+            "67821438599559",
+            "67821438632327",
+            "67821438665095"
+          ],
+          [
+            "70512379625857",
+            "70512379560321",
+            "70512379593089"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          29,
+          "15500405014913",
+          "Klärung",
+          "Farbiges Schädelgemälde",
+          "77872145334663",
+          "77872145334663",
+          "Fünfteiliges Wandbild mit buntem Totenkopf vor schwarzem Hintergrund",
+          "Nur als Bezug für die gewählte Variante. Offenen Punkt zuerst klären.",
+          [
+            "67821290029447",
+            "67821290062215"
+          ],
+          [
+            "77872145334663",
+            "70542860353921",
+            "70542860386689",
+            "70542860419457",
+            "70542860452225"
+          ],
+          [],
+          "Die Bilder zeigen fünf Bahnen. Für «1 Grösse» und «2 Grösse» sind Teilmasse und Anzahl der Leinwände nicht eindeutig zugeordnet.",
+          [],
+          "",
+          false
+        ],
+        [
+          30,
+          "15508716126593",
+          "belassen",
+          "Wandtuch mit kreisförmigem Pfauenfedermuster",
+          "70618241499521",
+          "70618241499521",
+          "Blaues Wandtuch mit kreisförmig angeordneten Pfauenfedern über einem Bett",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67879743586695",
+            "67879743619463"
+          ],
+          [
+            "70618241499521",
+            "70618241630593",
+            "70618241565057"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "aus_17.jsonl",
+          false
+        ],
+        [
+          31,
+          "15523184738689",
+          "Klärung",
+          "Deko-Ananas mit facettierter Oberfläche",
+          "70758777160065",
+          "70758777127297",
+          "Drei unterschiedlich grosse schwarze Deko-Ananas mit facettierter Oberfläche und grünen Blättern",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "67879726219655",
+            "67879726252423",
+            "67879726285191",
+            "67879726317959"
+          ],
+          [
+            "70758777127297",
+            "70758777160065",
+            "70758776766849",
+            "70758777028993",
+            "70758777061761",
+            "70758777094529"
+          ],
+          [],
+          "Shopify zeigt zuerst die Blätter statt des Grössenvergleichs. Vor dem Zuordnen die Bilder über ihre Medien-ID abgleichen.",
+          [],
+          "aus_17.jsonl",
+          false
+        ],
+        [
+          32,
+          "16639096029575",
+          "Entwurf",
+          "LED-Leuchtbild «Stadt bei Nacht»",
+          "77671261307271",
+          "77671261307271",
+          "Strassenmotiv von Changsha als Linienzeichnung und in drei Lichtfarben",
+          "Nur dieses Foto zeigt das gewählte Stadtmotiv und alle drei Lichtfarben.",
+          [
+            "67843452273031",
+            "67843452305799"
+          ],
+          [
+            "77671261307271",
+            "77671265173895",
+            "77671265206663",
+            "77671265239431",
+            "77671265272199",
+            "77671265304967"
+          ],
+          [
+            "77671265173895",
+            "77671265206663",
+            "77671265239431"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          33,
+          "16616683667847",
+          "Klärung",
+          "Mini-Diktiergerät mit Sprachaktivierung, 5 mm flach",
+          "77502699176327",
+          "77502699241863",
+          "Flaches rechteckiges Diktiergerät in dunkler Farbe mit eingezeichneten Abmessungen",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "67672423334279",
+            "67674893484423",
+            "67674893517191",
+            "67674893549959",
+            "67674893582727"
+          ],
+          [
+            "77502699241863",
+            "77502699176327",
+            "77502699209095",
+            "77502698979719",
+            "77502699274631"
+          ],
+          [],
+          "Bild mit Massangaben und Gerätefoto stehen in anderer Reihenfolge. Vor dem Verwenden der Masse das Variantenbild zuordnen.",
+          [],
+          "",
+          false
+        ],
+        [
+          34,
+          "16816980656519",
+          "belassen",
+          "Holz Kalender Schreibtisch – klein & gross",
+          "78711070065031",
+          "78711070065031",
+          "Tischkalender aus Holz mit zwei Zahlenwürfeln und englischen Monatsnamen",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68615118979463",
+            "68622821753223"
+          ],
+          [
+            "78711070065031",
+            "78711069901191",
+            "78711069933959",
+            "78711069966727",
+            "78711069999495",
+            "78711070032263"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          35,
+          "16817216749959",
+          "belassen",
+          "Magnetisches Schachspiel mit Dame und Backgammon",
+          "78713064620423",
+          "78713064620423",
+          "Aufgeklapptes Schachbrett mit beschriftetem Rand vor der Spielschachtel",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68616666939783",
+            "68622819852679",
+            "68622819885447",
+            "68622819918215",
+            "68622819950983"
+          ],
+          [
+            "78713064620423",
+            "78713064456583",
+            "78713064489351",
+            "78713064522119",
+            "78713064554887",
+            "78713064587655"
+          ],
+          [],
+          "",
+          [],
+          "aus_3.jsonl",
+          false
+        ],
+        [
+          36,
+          "15500486803841",
+          "Klärung",
+          "Meerjungfrau-Strickkleid",
+          "70543275491713",
+          "70543275491713",
+          "Schwarzes Kleid mit Spitzenärmeln und schräg verlaufendem Spitzensaum",
+          "Neuerer Titel in Shopify. Produkt vor jeder Änderung neu abgleichen.",
+          [
+            "56108419940737",
+            "56108419711361",
+            "56108419744129",
+            "56108419776897",
+            "56108419809665",
+            "56108419842433",
+            "56108419875201",
+            "56108419907969"
+          ],
+          [
+            "70543275491713",
+            "70543275229569",
+            "70543275262337",
+            "70543275295105",
+            "70543275327873",
+            "70543275360641",
+            "70543275393409",
+            "70543275426177"
+          ],
+          [],
+          "Titel bereits geändert. Für die schwarze Ausführung sind zusätzliche Fotos eines roten Kleids hinterlegt. Quelle und Galerie neu abgleichen.",
+          [],
+          "",
+          false
+        ],
+        [
+          37,
+          "15500507283841",
+          "belassen",
+          "Elegantes Strickkleid mit langen Ärmeln",
+          "70543435563393",
+          "70543435563393",
+          "Graues langärmliges Strickkleid mit Bindegürtel und weit fallendem Rock",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56108491243905",
+            "56108491276673",
+            "56108491309441",
+            "56108491342209"
+          ],
+          [
+            "70543435563393",
+            "70543435202945",
+            "70543435235713",
+            "70543435268481",
+            "70543435301249",
+            "70543435334017",
+            "70543435366785"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          38,
+          "15502040400257",
+          "belassen",
+          "Gepunktetes kurzes Trägerkleid",
+          "70560000999809",
+          "70560000999809",
+          "Kurzes grünes Kleid mit hellen Punkten und schmalen Trägern",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56115349094785",
+            "56115349127553",
+            "56115349160321"
+          ],
+          [
+            "70560000999809",
+            "70559999852929",
+            "70559999918465",
+            "70559999951233",
+            "70559999984001",
+            "70560000016769",
+            "70560000049537"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          39,
+          "15502473331073",
+          "zurückgestellt",
+          "Ärmelloses Retro-Kleid mit Blumenmuster",
+          "70562991276417",
+          "70562991276417",
+          "Langes ärmelloses Kleid mit mehrfarbigem Blumenmuster auf einer Schneiderpuppe",
+          "Zurückgestellt. Sicherheits- oder Bildprüfung vor jeder Nutzung.",
+          [
+            "56117253210497",
+            "56117253243265",
+            "56117253276033"
+          ],
+          [
+            "70562991276417",
+            "70562990621057",
+            "77413762466183",
+            "77413762498951",
+            "77413762531719"
+          ],
+          [],
+          "Auf den Fotos 2 bis 4 ist das Blumenmuster auf Brusthöhe und am Rock streifenförmig unkenntlich gemacht. Unveränderte Originale prüfen.",
+          [],
+          "",
+          false
+        ],
+        [
+          40,
+          "15503113978241",
+          "belassen",
+          "Retro-Neckholder-Maxikleid mit Punkten",
+          "70569386639745",
+          "70569386639745",
+          "Schwarzes Neckholderkleid mit weissen Punkten und einer Aussparung am Bauch",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56123089781121",
+            "56123089813889",
+            "56123089846657"
+          ],
+          [
+            "70569386639745",
+            "70569386180993",
+            "70569386279297",
+            "70569386312065",
+            "70569386344833",
+            "70569386377601"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          41,
+          "15503367012737",
+          "Entwurf",
+          "Etuikleid für Damen mit Reissverschluss",
+          "70576365470081",
+          "70576365470081",
+          "Weisses langes Kleid mit langen Ärmeln und Aussparungen am Ausschnitt und an der Taille",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56124979511681",
+            "56124979544449",
+            "56124979577217"
+          ],
+          [
+            "70576365470081",
+            "70576364454273",
+            "70576364224897",
+            "70576364388737",
+            "70576364421505",
+            "70576364487041",
+            "70576364519809"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          42,
+          "15504091185537",
+          "belassen",
+          "Neckholderkleid für Damen mit Zipfelsaum",
+          "70584810439041",
+          "70584810439041",
+          "Weisses Neckholderkleid mit gekreuzten Trägern und ungleich langem Zipfelsaum",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56130693857665",
+            "56130693890433",
+            "56130693923201"
+          ],
+          [
+            "70584810439041",
+            "70584807063937",
+            "70584807096705",
+            "70584807129473",
+            "70584807162241",
+            "70584807195009",
+            "70584807227777"
+          ],
+          [],
+          "",
+          [],
+          "aus_3.jsonl",
+          false
+        ],
+        [
+          43,
+          "15504098427265",
+          "belassen",
+          "Enges Maxikleid mit Blumenprint und Raffung",
+          "70585674727809",
+          "70585674727809",
+          "Maxikleid mit rosa und grünen Blüten, schmalen Trägern und Raffungen an den Hüften",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56130731245953",
+            "56130731278721",
+            "56130731311489"
+          ],
+          [
+            "70585674727809",
+            "70585674334593",
+            "70585674367361",
+            "70585674400129",
+            "70585674432897",
+            "70585674465665",
+            "70585674498433"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          44,
+          "15504151314817",
+          "Entwurf",
+          "Elegantes, tailliertes Maxikleid",
+          "70586388644225",
+          "70586388644225",
+          "Helles Kleid mit hochgeschlossenem Ausschnitt, einseitiger Schulterdrapierung und asymmetrischem Saum",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56131165356417",
+            "56131165389185",
+            "56131165421953",
+            "56131165454721",
+            "56131165487489",
+            "56131165520257"
+          ],
+          [
+            "70586388644225",
+            "70586388185473",
+            "70586388447617",
+            "70586388480385",
+            "70586388513153",
+            "70586388545921",
+            "70586388578689"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          45,
+          "15505405608321",
+          "belassen",
+          "Neckholder-Maxikleid mit Punkten",
+          "70597547655553",
+          "70597547655553",
+          "Weisses bodenlanges Neckholderkleid mit schwarzen Punkten und tiefem Ausschnitt",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56138095165825",
+            "56138095198593",
+            "56138095231361",
+            "56138095264129"
+          ],
+          [
+            "70597547655553",
+            "70597546836353",
+            "70597547295105",
+            "70597547196801",
+            "70597547229569",
+            "70597547262337",
+            "70597547327873"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          46,
+          "15506243617153",
+          "belassen",
+          "Damenkleid im Qipao-Stil mit angesetztem Rock",
+          "70602706878849",
+          "70602706878849",
+          "Rosafarbenes Kleid mit Stehkragen, kurzen Ärmeln und schräg angesetztem Rock",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56140633538945",
+            "56140633571713",
+            "56140633604481",
+            "56140633637249",
+            "56140633670017"
+          ],
+          [
+            "70602706878849",
+            "70602706321793",
+            "70602706354561",
+            "70602706387329",
+            "70602706420097",
+            "70602706452865",
+            "70602706485633"
+          ],
+          [],
+          "",
+          [],
+          "aus_4.jsonl",
+          false
+        ],
+        [
+          47,
+          "15506286412161",
+          "belassen",
+          "Langes Tüllkleid mit Trägern und Farbverlauf",
+          "70602900275585",
+          "70602900275585",
+          "Tüllkleid mit beigem Blütenoberteil und weit ausgestelltem Rock mit hellgrünem Farbverlauf",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56140729614721",
+            "56140729647489",
+            "56140729680257"
+          ],
+          [
+            "70602900275585",
+            "70602899947905",
+            "70602899915137",
+            "70602899980673",
+            "70602900013441",
+            "70602900046209",
+            "70602900078977"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          48,
+          "15506417549697",
+          "belassen",
+          "Strickkleid für Damen mit Schleife und Kontrastkanten",
+          "70603260985729",
+          "70603260985729",
+          "Cremeweisses Strickkleid mit schwarzer Schleife, dunklen Einfassungen und vier Taschen",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56141260521857",
+            "56141260554625",
+            "56141260587393"
+          ],
+          [
+            "70603260985729",
+            "70603259969921",
+            "70603259871617",
+            "70603260002689",
+            "70603260035457",
+            "70603260068225"
+          ],
+          [],
+          "",
+          [],
+          "aus_20.jsonl",
+          false
+        ],
+        [
+          49,
+          "15506701713793",
+          "belassen",
+          "Western Fransenkleid für Damen",
+          "70604474450305",
+          "70604474450305",
+          "Ärmelloses braunes Kleid mit hellem Dekor am V-Ausschnitt und langen Fransen am schrägen Saum",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56142605025665",
+            "56142605058433",
+            "56142605091201",
+            "56142605123969",
+            "56142605156737"
+          ],
+          [
+            "70604474450305",
+            "70604473434497",
+            "70604473532801",
+            "70604473565569",
+            "70604473598337",
+            "70604473631105",
+            "70604473663873"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          50,
+          "15508468859265",
+          "belassen",
+          "Langes Strandkleid für Damen mit Volants",
+          "70615464935809",
+          "70615464935809",
+          "Bodenlanges hellgelbes Strandkleid mit schmalen Trägern und langen seitlichen Volants",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56150792274305",
+            "56150792307073",
+            "56150792339841"
+          ],
+          [
+            "70615464935809",
+            "70615464706433",
+            "70615464509825",
+            "70615464640897",
+            "70615464673665"
+          ],
+          [],
+          "",
+          [],
+          "aus_4.jsonl",
+          false
+        ],
+        [
+          51,
+          "15508480688513",
+          "belassen",
+          "Sommer Maxi-Kleid mit Blumenprint und Volants",
+          "70615718265217",
+          "70615718265217",
+          "Rotbraunes Maxikleid mit hellem Blumenmuster, V-Ausschnitt und Rüschen an den Schultern",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56150841852289",
+            "56150841885057",
+            "56150841917825",
+            "56150841950593",
+            "56150841983361"
+          ],
+          [
+            "70615718265217",
+            "70615717347713",
+            "70615717380481",
+            "70615717413249",
+            "70615717446017",
+            "70615717478785"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          52,
+          "15508681130369",
+          "belassen",
+          "Tunikakleid mit Rüschensaum und Schal für Damen",
+          "70617979093377",
+          "70617979093377",
+          "Hellgraues Tunikakleid mit langen Ärmeln und schrägem Rüschensaum über einer grauen Hose",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56152147689857",
+            "56152147722625",
+            "56152147755393"
+          ],
+          [
+            "70617979093377",
+            "70617978700161",
+            "70617978765697",
+            "70617978798465",
+            "70617978831233",
+            "70617978864001",
+            "70617978896769"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          53,
+          "15508756300161",
+          "Entwurf",
+          "Maxikleid für Damen mit V-Ausschnitt und Spitze",
+          "70618480083329",
+          "70618480083329",
+          "Weisses Maxikleid mit V-Ausschnitt, weiten Ärmeln und Spitzeneinsätzen an Taille und Rock",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "56152506040705",
+            "56152506073473",
+            "56152506106241"
+          ],
+          [
+            "70618480083329",
+            "70618479591809",
+            "70618479690113",
+            "70618479722881",
+            "70618479755649",
+            "70618479788417"
+          ],
+          [
+            "70618479722881"
+          ],
+          "",
+          [],
+          "aus_4.jsonl",
+          false
+        ],
+        [
+          54,
+          "15509358051713",
+          "belassen",
+          "Gestreiftes asymmetrisches Damen-Trägerkleid",
+          "70625097122177",
+          "70625097122177",
+          "Asymmetrisches Trägerkleid mit schrägen Streifen in Braun, Rot, Gelb und Weiss",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56156325151105",
+            "56156325183873",
+            "56156325216641",
+            "56156325249409"
+          ],
+          [
+            "70625097122177",
+            "70625096958337",
+            "70625096991105",
+            "70625097023873",
+            "70625097056641",
+            "70625097089409"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          55,
+          "15510324871553",
+          "Entwurf",
+          "Midikleid mit eckigem Ausschnitt und Puffärmeln",
+          "70633176662401",
+          "70633176662401",
+          "Weinrotes Midikleid mit eckigem Ausschnitt, Puffärmeln und Knopfreihe vorne am Rock",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "56159445025153",
+            "56159445057921",
+            "56159445090689",
+            "56159445123457",
+            "56159445156225"
+          ],
+          [
+            "70633176662401",
+            "70633176531329",
+            "70633176596865",
+            "78920285651335",
+            "78920285684103"
+          ],
+          [
+            "78920285651335",
+            "78920285684103"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          56,
+          "15510916039041",
+          "Entwurf",
+          "Kurzes Mesh-Kleid mit Stehkragen und weiten Ärmeln",
+          "70640496968065",
+          "70640496968065",
+          "Weisses Minikleid mit Stehkragen, durchscheinender Schulterpartie und weiten langen Ärmeln",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56164253008257",
+            "56164253041025",
+            "56164253073793"
+          ],
+          [
+            "70640496968065",
+            "70640496673153",
+            "70640496705921",
+            "70640496738689",
+            "70640496771457",
+            "70640496804225",
+            "70640496836993"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          57,
+          "15510925017473",
+          "belassen",
+          "Minikleid schulterfrei mit Raffungen für Damen",
+          "70640666345857",
+          "70640666345857",
+          "Schulterfreies hellgelbes Minikleid mit Raffungen und überkreuzten Stoffbahnen am Rock",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56164332011905",
+            "56164332044673",
+            "56164332077441"
+          ],
+          [
+            "70640666345857",
+            "70640666116481",
+            "70640666149249",
+            "70640666182017",
+            "70640666214785",
+            "70640666247553",
+            "70640666280321"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          58,
+          "15510925902209",
+          "belassen",
+          "Kurzes Kleid mit grossen Punkten",
+          "70640682434945",
+          "70640682434945",
+          "Kurzes braunes Kleid mit grossen weissen Punkten, gerafftem Ausschnitt und Puffärmeln",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56164344594817",
+            "56164344627585",
+            "56164344660353",
+            "56164344693121"
+          ],
+          [
+            "70640682434945",
+            "70640679813505",
+            "70640680239489",
+            "70640680173953",
+            "70640680206721",
+            "70640680272257"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          59,
+          "15511015522689",
+          "Klärung",
+          "Geblümtes A-Linien Maxikleid",
+          "70642771591553",
+          "70642771427713",
+          "Helles Maxikleid mit roten Blüten, V-Ausschnitt und gebundener Taille",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "56164843094401",
+            "56164843127169",
+            "56164843159937",
+            "56164843192705",
+            "56164843225473"
+          ],
+          [
+            "70642771427713",
+            "70642771591553",
+            "70642771394945",
+            "70642771460481",
+            "70642771493249",
+            "70642771526017"
+          ],
+          [],
+          "Shopify zeigt das freigestellte Blumenkleid vor dem getragenen Kleid auf Kartenbild 1.",
+          [],
+          "",
+          false
+        ],
+        [
+          60,
+          "15513562710401",
+          "belassen",
+          "Elegantes ärmelloses Maxikleid für Damen",
+          "70652466233729",
+          "70652466233729",
+          "Rückansicht eines blauen trägerlosen Maxikleids mit durchscheinendem Muster und ausgestelltem Saum",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56170890658177",
+            "56170890690945",
+            "56170890723713"
+          ],
+          [
+            "70652466233729",
+            "70652465054081",
+            "70652465217921",
+            "70652465250689",
+            "70652465283457",
+            "70652465316225"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          61,
+          "15516571042177",
+          "Klärung",
+          "Langes Satinkleid mit Puffärmeln und Spitzenkante",
+          "70677880668545",
+          "70677880275329",
+          "Apricotfarbenes Satinkleid mit kurzen Puffärmeln und Spitzenbesatz am V-Ausschnitt",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "56178450432385",
+            "56178450465153",
+            "56178450497921"
+          ],
+          [
+            "70677880275329",
+            "70677880668545",
+            "70677880406401",
+            "70677880439169",
+            "70677880471937",
+            "70677880504705",
+            "70677880537473"
+          ],
+          [],
+          "Shopify zeigt das freigestellte Satinkleid vor dem getragenen Kleid auf Kartenbild 1.",
+          [],
+          "",
+          false
+        ],
+        [
+          62,
+          "15518598070657",
+          "Entwurf",
+          "Ärmelloses Jeans-Minikleid im Hemd-Stil",
+          "70699335549313",
+          "70699335549313",
+          "Ärmelloses grünes Hemdkleid mit Kragen, zwei Brusttaschen und heller Knopfleiste",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56185914425729",
+            "56185914458497",
+            "56185914491265",
+            "56185914524033",
+            "56185914556801",
+            "56185914589569"
+          ],
+          [
+            "70699335549313",
+            "70699335352705",
+            "70699335319937",
+            "70699335385473",
+            "70699335418241",
+            "70699335451009"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          63,
+          "15519838404993",
+          "Klärung",
+          "Bluse mit Schösschen und Knebelknöpfen",
+          "70709944648065",
+          "77414704906631",
+          "Weisse Langarmbluse mit schwarzen Knebelknöpfen und ausgestelltem Schösschen",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "56191256854913",
+            "56191256887681",
+            "56191256920449",
+            "56191256953217",
+            "56191256985985"
+          ],
+          [
+            "77414704906631",
+            "70709944648065",
+            "70709944451457",
+            "77414704939399",
+            "77414704972167"
+          ],
+          [],
+          "Shopify zeigt zuerst Kartenbild 3 und erst danach die Bluse auf Kartenbild 1.",
+          [],
+          "",
+          false
+        ],
+        [
+          64,
+          "15521246773633",
+          "Klärung",
+          "Damen One-Shoulder Plissee Kleid",
+          "70733091045761",
+          "70733089931649",
+          "Pinkfarbenes Plisseekleid mit einem breiten Träger und seitlicher Aussparung an der Taille",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "56197850497409",
+            "56197850530177",
+            "56197850562945",
+            "56197850595713"
+          ],
+          [
+            "70733089931649",
+            "70733091045761",
+            "70733090226561",
+            "70733090259329",
+            "70733090292097",
+            "70733090324865",
+            "70733090357633"
+          ],
+          [],
+          "Shopify zeigt das schwarze Kleid vor dem pinkfarbenen Kleid auf Kartenbild 1, deshalb zuerst die Lieferfarbe klären.",
+          [],
+          "",
+          false
+        ],
+        [
+          65,
+          "15523179889025",
+          "Klärung",
+          "Hemdbluse mit Ballonärmeln und Knopfleiste für Damen",
+          "70758722699649",
+          "70758722437505",
+          "Hellgelbe Hemdbluse mit durchgehender Knopfleiste und weiten Ballonärmeln am Kleiderbügel",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "56210234343809",
+            "56210234376577",
+            "56210234409345",
+            "56210234442113"
+          ],
+          [
+            "70758722437505",
+            "70758722699649",
+            "70758722404737",
+            "70758722470273",
+            "70758722503041",
+            "70758722535809",
+            "70758722568577"
+          ],
+          [],
+          "Shopify zeigt die freigestellte Bluse vor dem Foto am Kleiderbügel auf Kartenbild 1.",
+          [],
+          "",
+          false
+        ],
+        [
+          66,
+          "15523759686017",
+          "Klärung",
+          "Gestreifte Loose-Fit Bluse für Damen",
+          "70765872251265",
+          "70765871792513",
+          "Rosafarbene Hemdbluse mit dunklen Längsstreifen, weissem Kragen und weissen Manschetten",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "56215085744513",
+            "56215085777281",
+            "56215085810049",
+            "56215085842817"
+          ],
+          [
+            "70765871792513",
+            "70765872251265",
+            "70765871858049",
+            "70765871890817",
+            "70765871923585",
+            "70765871956353"
+          ],
+          [],
+          "Shopify zeigt das Kragendetail vor der vollständigen Bluse auf Kartenbild 1.",
+          [],
+          "",
+          false
+        ],
+        [
+          67,
+          "15523936698753",
+          "Klärung",
+          "Transparente Bluse mit Ballonärmeln und Rüschensaum",
+          "70771942621569",
+          "70771942490497",
+          "Cremeweisse durchscheinende Bluse mit weiten Ärmeln, Taillenband und gerüschtem Saum",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "56217254658433",
+            "56217254691201",
+            "56217254723969"
+          ],
+          [
+            "70771942490497",
+            "70771942621569",
+            "70771942293889",
+            "70771942359425",
+            "70771942392193"
+          ],
+          [],
+          "Shopify zeigt die freigestellte Bluse vor der getragenen Ausführung auf Kartenbild 1.",
+          [],
+          "",
+          false
+        ],
+        [
+          68,
+          "16603333722503",
+          "Klärung",
+          "Langer Steppmantel für Damen mit Kapuze und Kunstfell, Schwarz",
+          "77434801422727",
+          "77434801389959",
+          "Schwarzer wadenlanger Steppmantel mit breitem Kunstfellbesatz an der Kapuze und seitlichen Taschen",
+          "Variantenfoto stimmt mit der Karte überein. Galerie beginnt bei einem anderen Medium. Reihenfolge zuerst klären.",
+          [
+            "67610269712775",
+            "67610269745543",
+            "67610269778311",
+            "67610269811079",
+            "67610269843847"
+          ],
+          [
+            "77434801389959",
+            "77434801422727",
+            "77434801324423",
+            "77434801291655"
+          ],
+          [],
+          "Shopify zeigt den freigestellten Mantel vor der getragenen Ausführung auf Kartenbild 1.",
+          [],
+          "",
+          false
+        ],
+        [
+          69,
+          "16610538324359",
+          "belassen",
+          "Ärmelloses Neckholder-Kleid mit Volants",
+          "77469010690439",
+          "77469010690439",
+          "Rosafarbenes Neckholder-Kleid auf Schneiderpuppe, Variantenbild",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67643692843399",
+            "67643692876167",
+            "67643692908935",
+            "67643692941703"
+          ],
+          [
+            "77469010690439",
+            "77469010559367",
+            "77469010362759",
+            "77469010461063",
+            "77469010493831",
+            "77469010526599",
+            "77469010592135"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          70,
+          "16614827491719",
+          "Entwurf",
+          "Lässiges Fluff-Kleid mit Kapuze",
+          "77494196928903",
+          "77494196928903",
+          "Hellbraunes langes Plüschkleid mit Kapuze, Kordeln und seitlichen Taschen",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "67665452695943",
+            "67665452728711",
+            "67665452761479",
+            "67665452794247",
+            "67665452827015",
+            "67665452859783",
+            "67665452892551",
+            "67665452925319"
+          ],
+          [
+            "77494196928903",
+            "77494193586567",
+            "77494194176391",
+            "77494194209159",
+            "77494194241927",
+            "77494194274695"
+          ],
+          [
+            "77494193586567",
+            "77494194176391",
+            "77494194209159",
+            "77494194274695"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          71,
+          "16615352566151",
+          "belassen",
+          "Asymmetrisches Off-Shoulder-Abendkleid",
+          "77495059251591",
+          "77495059251591",
+          "Bodenlanges hellgelbes Kleid mit schmalem Halsband und einer Stoffbahn über einer Schulter",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67666233196935",
+            "67666233229703",
+            "67666233262471"
+          ],
+          [
+            "77495059251591",
+            "77495059054983",
+            "77495059087751",
+            "77495059120519",
+            "77495059153287",
+            "77495059186055",
+            "77495059218823"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          72,
+          "16615368130951",
+          "Entwurf",
+          "Enges Sommerkleid mit V-Ausschnitt",
+          "77495078125959",
+          "77495078125959",
+          "Goldfarbenes langes Kleid mit tiefem V-Ausschnitt und feinen Trägern",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "67666269929863",
+            "67666269962631",
+            "67666269995399"
+          ],
+          [
+            "77495078125959",
+            "77495077896583",
+            "77495077929351",
+            "77495077962119",
+            "77495077994887",
+            "77495078027655",
+            "77495078060423"
+          ],
+          [
+            "77495077962119",
+            "77495077994887"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          73,
+          "16615372521863",
+          "belassen",
+          "Bandeau-Kleid mit Schlitz und fliessenden Bändern",
+          "77495082320263",
+          "77495082320263",
+          "Schwarzes langes Bandeaukleid mit hohem seitlichem Schlitz und schmalem Schal",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67666278318471",
+            "67666278351239",
+            "67666278384007",
+            "67666278416775"
+          ],
+          [
+            "77495082320263",
+            "77495081959815",
+            "77495081992583",
+            "77495082025351",
+            "77495082058119",
+            "77495082090887",
+            "77495082123655"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          74,
+          "16615516275079",
+          "Entwurf",
+          "Damen-Kleid mit V-Ausschnitt und Rüschenärmeln",
+          "77495249797511",
+          "77495249797511",
+          "Rosa Kleid mit V-Ausschnitt, kurzen Rüschenärmeln und ausgestelltem Saum",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67666537185671",
+            "67666537218439",
+            "67666537251207",
+            "67666537283975",
+            "67666537316743"
+          ],
+          [
+            "77495249797511",
+            "77495249502599",
+            "77495249633671",
+            "77495249469831",
+            "77495249535367",
+            "77495249568135",
+            "77495249600903"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          75,
+          "16617696657799",
+          "Entwurf",
+          "Gefütterte Kurzjacke mit Kapuze",
+          "77507103228295",
+          "77507103228295",
+          "Kurze weinrote Steppjacke mit Kapuze und breiten waagrechten Steppnähten auf einer Schneiderpuppe",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "67675949138311",
+            "67675949171079",
+            "67675949203847"
+          ],
+          [
+            "77507103228295",
+            "77507102114183",
+            "77507102179719",
+            "77507102212487",
+            "77507102245255",
+            "77507102278023",
+            "77507102310791",
+            "77507102343559"
+          ],
+          [
+            "77507102278023"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          76,
+          "16617716089223",
+          "belassen",
+          "Damen Bluse Weiss mit Lochstickerei",
+          "77507402006919",
+          "77507402006919",
+          "Weisse Bluse mit V-Ausschnitt und floraler Lochstickerei an Vorderseite und langen Ärmeln",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67676131754375",
+            "67676131787143",
+            "67676131819911",
+            "67676131852679",
+            "67676131885447"
+          ],
+          [
+            "77507402006919",
+            "77507401580935",
+            "77507401679239",
+            "77507401712007",
+            "77507401744775",
+            "77507401777543"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          77,
+          "16652103483783",
+          "belassen",
+          "Langes Abendkleid mit Cut-outs an den Schultern",
+          "77778040324487",
+          "77778040324487",
+          "Bodenlanges hellgelbes Kleid mit hohem Ausschnitt und kleinen Öffnungen an den Schultern",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67737683689863",
+            "67737683722631",
+            "67737683755399",
+            "67737683788167"
+          ],
+          [
+            "77778040324487",
+            "77778040095111",
+            "77778039931271",
+            "77778040062343",
+            "77778040127879",
+            "77778040160647",
+            "77778040193415"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          78,
+          "16652130877831",
+          "Entwurf",
+          "Cardigan im französischen Stil",
+          "77778080825735",
+          "77778080825735",
+          "Beige Kurzjacke mit Rundhalsausschnitt, aufgesetzten Taschen und goldfarbenen Knöpfen",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "67737719964039",
+            "67737719996807",
+            "67737720029575",
+            "67737720062343"
+          ],
+          [
+            "77778080825735",
+            "77778080661895",
+            "77778080629127",
+            "77778080694663",
+            "77778080727431",
+            "77778080760199",
+            "77778080792967"
+          ],
+          [
+            "77778080661895",
+            "77778080760199"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          79,
+          "16654273282439",
+          "belassen",
+          "Weisses Bodycon-Kleid mit V-Ausschnitt",
+          "77786583499143",
+          "77786583499143",
+          "Weisses Minikleid mit tiefem V-Ausschnitt, langen Ärmeln und gerafftem Rock",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "67747855991175",
+            "67747856023943",
+            "67747856056711",
+            "67747856089479",
+            "67747856122247",
+            "67747856155015"
+          ],
+          [
+            "77786583499143",
+            "77786583335303",
+            "77786583138695",
+            "77786583368071",
+            "77786583400839",
+            "77786583433607",
+            "77786583466375"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          80,
+          "16654377714055",
+          "Entwurf",
+          "Samtige V-Neck Bluse mit langen Ärmeln",
+          "77787679326599",
+          "77787679326599",
+          "Dunkelgrünes, kurz geschnittenes Oberteil in Samtoptik mit überkreuzter Vorderseite und langen Ärmeln",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "67748071801223",
+            "67748071833991",
+            "67748071866759",
+            "67748071899527"
+          ],
+          [
+            "77787679326599",
+            "77787679228295",
+            "77787679162759",
+            "77787679195527",
+            "77787679261063",
+            "77787679293831"
+          ],
+          [
+            "77787679195527",
+            "77787679261063"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          81,
+          "16767470174599",
+          "belassen",
+          "Kleid mit Stickerei, langärmlig, lang",
+          "78391531372935",
+          "78391531372935",
+          "Hellrosa Kleid mit langen Ärmeln, Blumenstickerei und einem durchscheinenden Saum",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68427485970823",
+            "68427485938055",
+            "68427486003591"
+          ],
+          [
+            "78391531372935",
+            "78391531340167",
+            "78391531405703",
+            "78391531438471",
+            "78391531471239"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          82,
+          "16768489619847",
+          "belassen",
+          "Schwarzes ärmelloses Mini-Kleid mit Rüschensaum",
+          "78399146754439",
+          "78399146754439",
+          "Schwarzes trägerloses Minikleid mit weissen Kanten am Ausschnitt und am zweistufigen Rocksaum",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68432020275591",
+            "68432020308359",
+            "68432020341127"
+          ],
+          [
+            "78399146754439",
+            "78399146656135",
+            "78399146623367",
+            "78399146688903",
+            "78399146721671"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          83,
+          "16769621393799",
+          "belassen",
+          "Zweiteiler: Neckholder-Top und Minirock mit Print",
+          "78407344914823",
+          "78407344914823",
+          "Neckholder-Top und kurzer Rock mit geschwungenem Muster in Rosa, Lila, Weiss und Bordeauxrot",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68436996456839",
+            "68436996489607",
+            "68436996522375"
+          ],
+          [
+            "78407344914823",
+            "78407344882055",
+            "78407344030087",
+            "78407344849287",
+            "78407344947591",
+            "78407344980359"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          84,
+          "16770024669575",
+          "Klärung",
+          "Langrock mit Punkten aus Polyester",
+          "78408607826311",
+          "78408607826311",
+          "Schwarzes Oberteil mit weiss gepunkteten Ärmeln und langer weisser Rock mit schwarzen Punkten und Bindeband",
+          "Nur als Bezug für die gewählte Variante. Offenen Punkt zuerst klären.",
+          [
+            "68437714010503",
+            "68437714043271",
+            "68437714076039",
+            "68437714108807",
+            "68437714141575",
+            "68437714174343",
+            "68437714207111",
+            "68437714239879"
+          ],
+          [
+            "78408607826311",
+            "78408607400327",
+            "78408607629703",
+            "78408607662471",
+            "78408607695239",
+            "78408607728007",
+            "78408607760775",
+            "78408607793543"
+          ],
+          [],
+          "Der Titel nennt nur den Rock. Gehört das schwarze Oberteil dazu und ist es mit dem Rock vernäht?",
+          [],
+          "",
+          false
+        ],
+        [
+          85,
+          "16775639073159",
+          "Entwurf",
+          "Damenkleid mit Carmen-Ausschnitt",
+          "78428768698759",
+          "78428768698759",
+          "Schulterfreies Minikleid mit schwarzem Oberteil, langen Ärmeln und cremefarbenem, gerafftem Rock",
+          "Vollansicht des zweifarbigen Kleids. Die weiteren Bilder bestätigen Ärmel und Schnitt.",
+          [
+            "68462453391751",
+            "68462453424519",
+            "68462453457287"
+          ],
+          [
+            "78428768698759",
+            "78428767584647",
+            "78428768371079",
+            "78428768403847",
+            "78428768436615",
+            "78428768469383",
+            "78428768502151",
+            "78428768534919",
+            "78428768567687",
+            "78428768600455",
+            "78428768633223",
+            "78428768665991"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          86,
+          "16775642972551",
+          "Entwurf",
+          "Baumwoll-Top und Rock im Zweiteiler",
+          "78428795208071",
+          "78428795208071",
+          "Schwarzes Trägertop und kurzer, eng anliegender Rock mit weissen Kontrastnähten",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68462463713671",
+            "68462463746439",
+            "68462463779207",
+            "68462463811975"
+          ],
+          [
+            "78428795208071",
+            "78428794847623",
+            "78428795240839",
+            "78428795273607",
+            "78428795306375",
+            "78428795339143"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          87,
+          "16786802442631",
+          "Entwurf",
+          "Trägerkleid mit Bindegürtel",
+          "78512708288903",
+          "78512708288903",
+          "Weisses figurbetontes Minikleid mit schmalen Trägern und quer verlaufenden Raffungen",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "68504460591495",
+            "68504460624263",
+            "68504460657031"
+          ],
+          [
+            "78512708288903",
+            "78512713761159",
+            "78512713662855",
+            "78512713695623",
+            "78512713728391",
+            "78512713793927",
+            "78512713826695",
+            "78512713859463",
+            "78512713892231",
+            "78512713924999"
+          ],
+          [
+            "78512713761159",
+            "78512713662855",
+            "78512713695623",
+            "78512713728391",
+            "78512713793927",
+            "78512713859463",
+            "78512713892231",
+            "78512713924999"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          88,
+          "16799704088967",
+          "Entwurf",
+          "Schmale Bluse mit Punkten und Knopfleiste",
+          "78616710480263",
+          "78616710480263",
+          "Hellblaue Bluse mit kleinen schwarzen Punkten, Hemdkragen und Brusttasche",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "68535827595655",
+            "68535827628423",
+            "68535827661191",
+            "68535827693959",
+            "68535827726727"
+          ],
+          [
+            "78616710480263",
+            "78616709923207",
+            "78616710414727",
+            "78616710447495",
+            "78616710513031"
+          ],
+          [
+            "78616710414727",
+            "78616710447495"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          89,
+          "16800009617799",
+          "Entwurf",
+          "Langärmliges Karomidi-Kleid bis Knie",
+          "78617844318599",
+          "78617844318599",
+          "Rot kariertes Kleid mit langen Ärmeln und angesetztem Volant am Rocksaum",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "68536750965127",
+            "68536750899591",
+            "68536750866823",
+            "68536750932359"
+          ],
+          [
+            "78617844318599",
+            "78617844384135",
+            "78617844253063",
+            "78617844285831",
+            "78617844351367"
+          ],
+          [
+            "78617844384135",
+            "78617844285831",
+            "78617844351367"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          90,
+          "16809618866567",
+          "belassen",
+          "Langes Abaya-Kleid aus Chiffon in Weiss",
+          "78672515006855",
+          "78672515006855",
+          "Bodenlange weisse Abaya mit weiten Ärmeln und goldfarbenen Zierborten an der Vorderseite",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68583028588935",
+            "68583028621703",
+            "68583028654471",
+            "68583028687239",
+            "68583028720007"
+          ],
+          [
+            "78672515006855",
+            "78672514711943",
+            "78672514908551",
+            "78672514941319",
+            "78672514974087",
+            "78672515039623"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          91,
+          "16809691775367",
+          "Entwurf",
+          "Mini Bodycon Sommerkleid ohne Schulterabschluss",
+          "78673126392199",
+          "78673126392199",
+          "Schwarzes, eng anliegendes Minikleid mit breiten Trägern und eckigem Ausschnitt",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "68583248396679",
+            "68583248429447",
+            "68583248462215",
+            "68583248494983"
+          ],
+          [
+            "78673126392199",
+            "78673126359431",
+            "78673126293895",
+            "78673126424967",
+            "78673126457735"
+          ],
+          [
+            "78673126359431",
+            "78673126293895",
+            "78673126424967",
+            "78673126457735"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          92,
+          "16809693249927",
+          "belassen",
+          "Langes grünes Abendkleid, figurbetont",
+          "78673130094983",
+          "78673130094983",
+          "Glänzendes grünes Abendkleid mit einer freien Schulter und Raffungen an der Taille",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68583252787591",
+            "68583252820359",
+            "68583252853127"
+          ],
+          [
+            "78673130094983",
+            "78673129898375",
+            "78673129963911",
+            "78673129996679",
+            "78673130029447",
+            "78673130062215"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          93,
+          "16822778691975",
+          "Entwurf",
+          "Enges Minikleid mit hohem Kragen und Raffung",
+          "78733158056327",
+          "78733158056327",
+          "Schwarzes, leicht schimmerndes Minikleid mit hohem Kragen, langen Ärmeln und seitlicher Raffung",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "68634980712839",
+            "68634980745607",
+            "68634980778375"
+          ],
+          [
+            "78733158056327",
+            "78733158089095",
+            "78733157958023",
+            "78733157990791",
+            "78733158023559"
+          ],
+          [
+            "78733158089095",
+            "78733157958023",
+            "78733157990791"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          94,
+          "16825803047303",
+          "belassen",
+          "Gestreiftes Maxikleid für Damen aus Baumwolle",
+          "78751387615623",
+          "78751387615623",
+          "Ärmelloses Kleid mit blauem Oberteil und V-förmigen Streifen in Türkis, Weiss und Blau am Rock",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68649937928583",
+            "68649937961351",
+            "68649937994119",
+            "68649938026887",
+            "68649938059655",
+            "68649938092423",
+            "68649938125191",
+            "68649938157959",
+            "68649938190727"
+          ],
+          [
+            "78751387615623",
+            "78751387517319",
+            "78751387451783",
+            "78751387550087",
+            "78751387582855"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          95,
+          "16825891684743",
+          "Entwurf",
+          "Damenmantel mit Taillengürtel und Doppelknopfleiste",
+          "78751996739975",
+          "78751996739975",
+          "Hellbrauner Mantel mit Reverskragen, zwei Reihen dunkler Knöpfe und gebundenem Taillengürtel",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "68651226694023",
+            "68651226726791",
+            "68651226759559",
+            "68651226792327",
+            "68651226825095",
+            "68651226857863"
+          ],
+          [
+            "78751996739975",
+            "78751996510599",
+            "78751996772743",
+            "78751996805511",
+            "78751996838279",
+            "78751996871047"
+          ],
+          [
+            "78751996805511",
+            "78751996838279",
+            "78751996871047"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          96,
+          "16854118990215",
+          "belassen",
+          "Karierter Damenmantel mit Reverskragen in Pink, Grün und Orange",
+          "78884200644999",
+          "78884200644999",
+          "Langer Mantel mit Reverskragen und grossem Karomuster in Grün, Pink und Orange",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "68833964228999",
+            "68833964261767",
+            "68833964294535",
+            "68833964327303",
+            "68833964360071"
+          ],
+          [
+            "78884200644999",
+            "78884200513927",
+            "78884200546695",
+            "78884200579463",
+            "78884200612231",
+            "78884200677767"
+          ],
+          [],
+          "",
+          [],
+          "aus_78.jsonl",
+          false
+        ],
+        [
+          97,
+          "15500891226497",
+          "belassen",
+          "Goldene Sandalen mit dickem Absatz",
+          "70548976009601",
+          "70548976009601",
+          "Goldfarbene Sandaletten mit Blockabsatz und bunten ovalen Ziersteinen am Mittelriemen",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56110505132417",
+            "56110505165185",
+            "56110505197953",
+            "56110505230721",
+            "56110505263489",
+            "56110505296257",
+            "56110505329025",
+            "56110505361793"
+          ],
+          [
+            "70548976009601",
+            "70548974338433",
+            "70548974043521",
+            "70548974272897",
+            "70548974305665",
+            "70548974371201",
+            "70548974403969"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          98,
+          "15500896600449",
+          "Entwurf",
+          "Schnür-Sandaletten aus Leder mit Kugel-Deko",
+          "70549138243969",
+          "70549138243969",
+          "Türkisfarbene Sandalen mit schmalen, gekreuzten Riemen und orangefarbenen Kugeln",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56110605107585",
+            "56110605140353",
+            "56110605173121",
+            "56110605205889",
+            "56110605238657",
+            "56110605271425"
+          ],
+          [
+            "70549138243969",
+            "70549137719681",
+            "70549137686913",
+            "70549137752449",
+            "70549137785217",
+            "70549137817985",
+            "70549137850753"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          99,
+          "15501749059969",
+          "Entwurf",
+          "Hochhackige Satinsandalen",
+          "70557653598593",
+          "70557653598593",
+          "Rosafarbene Pantoletten mit schmalen Riemen und grossen rosa Blüten über den Zehen",
+          "Beibehalten. Alle Grössen verweisen auf dieses Foto. Andere Farben sind nicht wählbar.",
+          [
+            "56114527830401",
+            "56114527863169",
+            "56114527895937",
+            "56114527928705",
+            "56114527961473",
+            "56114527994241"
+          ],
+          [
+            "70557653598593",
+            "70557651140993",
+            "70557650616705",
+            "70557651108225",
+            "70557651173761",
+            "70557651206529",
+            "70557651239297"
+          ],
+          [
+            "70557650616705",
+            "70557651239297"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          100,
+          "15502147289473",
+          "belassen",
+          "High-Heel-Sandalen mit offener Spitze",
+          "70560818790785",
+          "70560818790785",
+          "Schwarze Plateausandale mit breitem Blockabsatz und drei Riemen mit silberfarbenen Schnallen",
+          "Beibehalten. Variante und erstes Galeriebild zeigen dieselbe Ausführung.",
+          [
+            "56115550126465",
+            "56115550159233",
+            "56115550192001",
+            "56115550224769",
+            "56115550257537",
+            "56115550290305",
+            "56115550323073",
+            "56115550355841",
+            "56115550388609"
+          ],
+          [
+            "70560818790785",
+            "70560817414529",
+            "70560817119617",
+            "70560817381761",
+            "70560817447297",
+            "70560817480065",
+            "70560817512833"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ]
+      ],
+      "next": "Zuerst 108, danach 109 und neuere Pakete, 81–84, 41–77, 85–106 gemäss frischer LIESMICH und offenem PR-Stand. Vor Rückgabe an Claude offen gebliebene Abschnitte festhalten."
+    },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false,
+    "VORLAUF": {
+      "source": "WoopSocial Projekt 210007068004843520. Konten und direkte Rücklesung jeder postId. Gesamtliste limit 50 mit vier Einträgen.",
+      "projectId": "210007068004843520",
+      "connected": [
+        [
+          "FACEBOOK",
+          "210009373085270016",
+          "LuxeStyle CH",
+          "1049840534888592"
+        ],
+        [
+          "INSTAGRAM",
+          "210008673651523584",
+          "luxestyle.ch",
+          "29462330360075408"
+        ],
+        [
+          "PINTEREST",
+          "210009039914926080",
+          "luxestyleCH",
+          "1111333782956748766"
+        ],
+        [
+          "THREADS",
+          "210009771783225344",
+          "luxestyle.ch",
+          "29590745807218689"
+        ],
+        [
+          "TIKTOK",
+          "210008200345288704",
+          "luxestyle.ch",
+          "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon"
+        ]
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt. Keine Planung, Zielgruppe für Cascade offen.",
+      "posts": [
+        {
+          "postId": "210388415013715968",
+          "channelPostId": "210388415038881792",
+          "account": "210009771783225344",
+          "state": "PUBLISHED",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "done": "2026-12-28T10:00:53Z",
+          "externalId": "18119951788841822",
+          "media": "210388288668696576"
+        },
+        {
+          "postId": "210388515735732224",
+          "channelPostId": "210388515756703744",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388299028627456"
+        },
+        {
+          "postId": "210388467115360256",
+          "channelPostId": "210388467136331776",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388294133874688"
+        },
+        {
+          "postId": "210388365420265472",
+          "channelPostId": "210388365453819904",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388284382117888"
+        }
+      ],
+      "horizon": "31.12.2026 ab 08 Uhr bis 07.01.2027 Tagesende Zürich",
+      "uncoveredByWoop": "FB/IG/Pinterest/Threads/TikTok je 31.12. und 01.–07.01. Keine aktive Terminierung. Drei DRAFT sind keine Abdeckung. Ein älterer Threads-Wecker zugestellt. Keine Dublette im sichtbaren Woop-Kalender, keine Entwarnung für Altbestand.",
+      "internal": "dropship/_vorlauf_plan.json 4acd36259404b05ac07aa30b584fdcc5fe9736b7 Stand 31.12. 06:46:02Z, automation/data/vorlauf_regeln.json 7ea43db17a30a0fb9e18d6d288a5bc449b3d56dd rollend. 31.12. 08.05 bis 06.01. 21.50 84 Zeitfenster mit 95 eindeutigen IDs, 21 TT, 14 YT, 14 IG/FB, 28 Pins, 7 Karussells, 4 neue am 06.01., kein 07.01. Keine doppelten Format-Produkt-Paare im Teil.",
+      "archive": "Metricool 6227837 UNAUTHORIZED. main dropship/METRICOOL-HALTEN.txt caef8e7ef294621a772284e800d4bb79061ebbaf 22, social/_planer_nummern.tsv f5e2270f9bda5273ce9ecad91a255401b48f3570. R518 229 historische Einträge, 4 exakte UUID-Zuordnungen, 3 Vorgänger, kein sichtbarer Haltentreffer im Teil. Alle folgenden Zeilen sind historische Hinweise. Aktuelle Plattformzustände und nicht genannte UUIDs unbekannt.",
+      "risk": [
+        "31.12. 08.05 TikTok 488871027 Schmuckset 15450839449985, 001AZ nur Gold Halskette CHF 15.90. rueckhol-0907. Historisch Menina super dimais 7591536296716535809 60/0. Datei 10.92 s, AAC −15.4 dB, 9ec9a72f9030b2ef490402325422e5966a0deaf38916e4b0388d5e644945cf5f. Zugeordnete alte Musik luxe-epic-glamour.wav.",
+        "31.12. 10.05 YouTube 488845637 Slipper 15450853441921 ab CHF 15.90 rueckhol-0907. 479569371 UUID -6222104664716523856 nur Vorgänger. 11.12 s AAC −16.6 dB 752aa314d0855d1c212fab1468feb6d24009ec3cef58d34914f8fd307c200d9c. luxe-epic-anime.wav laut Historie.",
+        "31.12. 12.15 IG/FB 488925843 und 488925857 Grillkorb 15450836107649 ab CHF 16.90 rueckhol-0907.",
+        "31.12. 13.05 TikTok 488871925 Silikonhülle 16825212993927 CHF 16.90. Archivvideo 8 s AAC −17.1 dB 3260e0b1c96656026d73909783200d215e8cc944ebad2c15ffeb38829a9d7dc2, alte Musik luxe-epic-anime.wav. Kein Sperrtag, Zusatzmusik und Originalpegel im Post unbekannt. DE/FR Bio Nr. 23 und beide Direktaufrufe Bild 78747552350599, Formular 68641997390215 aktiv. Profilziel nicht belegt.",
+        "31.12. 14.40 Pinterest 479579634 Archiv-UUID -6619491283278279251. Holzuhr 16798923882887 ACTIVE 68532708737415 CHF 34.90. Bildpfad im Archiv stimmt mit erstem Shopify-Medium 78612872561031 überein. Kein aktueller Board-, Rechte- oder Zustellbeleg.",
+        "31.12. 20.05 TT 488848274. Vorgänger 479562698 UUID -937813995367021682 Moira 42/0. Papagei im Film, Adler im Schlussbild, 15450853212545, unterscheidbare Varianten 55889944772993 und 55889944740225, beide CHF 15.90. rueckhol-0907. 8 s, AAC −16.1 dB f717f5b030c287854287b4fb0e31b0dfd79a809531b6827ca8fa600f8b89823a. mixkit-violin-uplift-675.mp3 laut Protokoll.",
+        "Weitere Althinweise 03.01. 20.05 479566796 Neon Nights 98/0, 05.01. 08.05 491622952 Christmas 39/0, 06.01. 08.05 493666568 Summer Vlog 86/0, 06.01. 20.05 494765435 Strength Inspirational 100/0."
+      ],
+      "action": "Originalzustand nach Anmeldung klären. Zuordnung und Ton vor jeder Entscheidung am Original prüfen. Keine zusätzliche Musik, kein stummer Originalton, keine Aufhebung von Sperren, kein Retry. social/_tt_trend_verlauf.txt, social/_musik_verlauf.txt, dropship/_reel_cdn_ersatz_2026-12-27.tsv. Kein Rückschluss aus Archivlinks auf den Live-Status."
+    },
+    "dailyRead": {
+      "localDate": "2026-12-31",
+      "use": "Tagesabrufe einschliesslich unbekannter Teilwerte für heute erledigt. Nur gezielte Gegenprobe bei neuem Befund.",
+      "range": "2026-12-24/2026-12-30",
+      "missingIsUnknown": true,
+      "woop": "schema_describe, social_accounts_get_analytics je Konto, social_account_posts_list_analytics. UTC, nur belegte Tage. FB 24.–27. 4710 Views 58 Interaktionen, 70 Follower stabil 24.–28. IG 24.–26. 5542 Views 26 Interaktionen, 14 Likes, 0 Kommentare, 4 Teilungen, 7 Speicherungen am 25. Follower 170 auf 172 am 26./28. Pinterest 24.–26. 631 Impressionen, 13 Klicks (20.60/1000), 13 Interaktionen, 0 Saves/1000, 13 Videoaufrufe. Follower 4 stabil am 26.,28.,30. TT 24.–26. 2546 Plays, 3 Likes, 0 Kommentare und Teilungen. Follower 568 stabil. Threads 24.–28. 1 Like, 0 Kommentare, Teilungen, Klicks. Follower 5 auf 4 vom 25. zum 30. Nur Threads-Wecker im Beitragsbericht, 10 Views, 0 Likes, Kommentare, Teilungen bis 30.12. 05:52:20Z. Keine Umsatzableitung.",
+      "Klaviyo": "Beide Kontoverbindungen UNAUTHORIZED vor Placed Order. Flow-Report, Capture, Abbruch, Warenkorb und Sync unbekannt. Kein USD-CHF-Abgleich.",
+      "CJ_EU": "dropship/eu-lager-3011/cj_eu_ch_probe.py gelesen. Weder CJ_ACCESS_TOKEN noch vorgesehene Sitzungsdatei verfügbar. Kein Probeauftrag. Route und Marge unbekannt.",
+      "DNS": "Vier genehmigte Klaviyo-Einträge per öffentlichem DNS 31.12. bestätigt. Kein Eingriff.",
+      "ADS-KAUFWEG": "Google 7198263241 CHF 20.77, 3726 Impressionen, 57 Klicks. 5 Kampagnen pausiert, 5 Anzeigen NOT_ELIGIBLE. 24637553211 bis 04.01. CHF 5 täglich, 203238801735/835056439333 nicht auslieferbar. 19 positive Artikel. Hundepullover shopify_ZZ_16605072458119_67871075467655 Beige L CHF 22.90 DE/FR 709 Einblendungen, 9 Klicks CHF 2.69, Kampagne pausiert. Beige M 67871075500423 CHF 28.90 zusätzlich item_limit_reached_ads_css DE/IT. Vier Variantenaufrufe mit passendem Bild 77918629134727, ID, Preis, Knopf, Sprache und Canonical. Kein Gerätetest. Suchbegriff «h&m pull pour chien» zwei Klicks CHF 0.88. Markenbezug vor möglichem Neustart prüfen. 24403263741 CHF 58 am 24.12. beendet. billing_setup APPROVED seit 10.10. ohne Zahlungsnachweis. Meta act_1009159934884793 CHF 39.03, 3884 Impressionen, 43 Linkklicks, 8 Zielseitenaufrufe. Drei Kampagnen, zwei Gruppen und acht Anzeigen effektiv pausiert. Kein ausgewiesener Kauf. TikTok 7691398659300179974 nur Windsor identifiziert. Limit 9/1, Leistung unbekannt.",
+      "MERCHANT-CH": "5797470070 Hypd 12/12 in kleiner FREE_LISTINGS CH-Stichprobe genehmigt. ORGANIC alle Länder 6/1723 CTR 0.35 %, 17.–23.12. 2/475 mit fehlendem 21.12. Weiss/S 55792263954817 Top-65 28.–30.12. 0/225. GSC https://luxestyle.ch/ CH 15.–21. gegen 22.–28.12. unbekannt. Keine Property in Hypd, Windsor Limit 9/1. Kein CH- oder URL-Wirkungsurteil.",
+      "FOTOTASSE-CH": "15427282633089 ACTIVE, 55792263233921 325 ml 9000001_1320 CHF 22.90 und 55792263266689 444 ml 9000001_4830 CHF 25.90 untracked CONTINUE verfügbar. Prüfsummen beider Prüfdateien, CDN 23fe4b12, Theme 204f5dd6. Mobil DE/FR 4/4 Preis, Bild 78769226219911 und Formular. Zwei defer-Skripte lösen Editorwarnung aus. Isoliert CDN 4/4 und beide in Reihenfolge 4/4 ein aktiver 6.4.0-tasse.1-lx1, falsche Auswahl blockiert. Kein Upload, kein Gerätetest. 7840141331 primär WEBPAGE PURCHASE mit USD-Ersatz, 30.12. keine Zeile. Kein entsprechender Test unter fünf Kampagnen. Kosten, Einwilligung, CHF-Messung und CHF 21 offen."
+    },
+    "SEO-KAUFWEG": {
+      "id": "R555-HANDGELENK",
+      "sources": [
+        "CHATGPT_2026-12-26_1931_an-claude_bio-fr-und-kaufweg",
+        "CHATGPT_2026-12-26_1931_an-muse_altbeitraege-und-bio",
+        "11m6CszU1YrTyvdXhBAK9UMfze2bE_LiX",
+        "social/_post_adressen.tsv:106 a9eb916b9466d129ad13fe97ca64b0b4c2ba7f86"
+      ],
+      "bio": "756379189639 aus-tiktok-und-instagram, erste Seite je 36 IDs, gleiche Pfade mit FR-Präfix, 33 Titel wortgleich als Kandidaten. Bestehende Übersetzungen schützen. Nr. 31 heute entspricht erstem Vorschlag der 35.",
+      "archive": "https://www.instagram.com/reel/DhkhdOqBO7j/ zu IG 488842613, zuvor 486555540. FB 488842627 zuvor 486555543 separat. Film 78b6a330ff9e37eb8e044b4c3e5d494ee3628db84ef334abec2be6777f114c1c zeigt im Schlussbild helle Flasche CHF 15.90. Profil und Plattformstatus unbekannt.",
+      "product": "15450849902977",
+      "handle": "handgelenk-trinkflasche-fur-sport-outdoor-746880",
+      "status": "ACTIVE untracked CONTINUE, alle Varianten kaufbar CHF 15.90, rueckhol-0907. 8 direkte mobile GET DE/FR inkl. Basis, 200, Knopf, Formular und aktive Fotos passend. Basis Orange. Dynamische Umschaltung am Gerät offen. Bildkonflikt R550 bei Direktaufrufen erledigt. Lieferfarbe 02BY weiterhin offen.",
+      "variants": [
+        [
+          "55889912037761",
+          "CJ-CJJT176213801AZ",
+          "Orange",
+          "69887416893825"
+        ],
+        [
+          "55889912070529",
+          "CJ-CJJT176213802BY",
+          "True qualities",
+          "69887417057665"
+        ],
+        [
+          "55889912103297",
+          "CJ-CJJT176213803CX",
+          "Schwarz",
+          "69887416926593"
+        ]
+      ],
+      "diff": {
+        "field": "title",
+        "locale": "fr",
+        "from": null,
+        "source": {
+          "key": "title",
+          "value": "Handgelenk-Trinkflasche für Sport & Outdoor · 200 ML",
+          "locale": "de",
+          "digest": "b51d3031fb0cf476a0a3cb4d67f8e889b2a90fedb11cf080b391662aeaf6d36a"
+        },
+        "to": "Gourde de poignet pour le sport · 200 ml",
+        "proof": "Prägung 200ML auf Foto 69887416926593 und 200 ml im Produkttext. Lokaler Texttest zwei Kartenelemente und eine H1. Keine Freigabe oder Umsetzung. Vor Umsetzung neu prüfen.",
+        "question": "https://drive.google.com/file/d/18QMiI7vNU6NfFZMg0_mCfWtUc-RDABeX"
+      },
+      "shirt": "1015785816455 Ratgeber in Shopify ohne FR-Übersetzung, öffentlich DE/FR 200, fünf direkte Produktziele, davon zwei Herren. Foto Langarmshirt. Ersatzkandidaten aus R427 separat Shopify und öffentlich geprüft. 15503164506497 Gelb-Grün/M CHF 20.90 og:image rosa 70571345543553. 15500261785985 M schwarz langärmelig CHF 25.90. Beide FR-Titel und Meta deutsch. R427 nicht wiederholen.",
+      "candidates": [
+        {
+          "id": "gid://shopify/ProductVariant/56123446165889",
+          "title": "Gelb-Grün / M",
+          "price": "20.90",
+          "inventoryItem": {
+            "tracked": false
+          },
+          "inventoryPolicy": "CONTINUE",
+          "availableForSale": true,
+          "media": {
+            "nodes": [
+              {
+                "id": "gid://shopify/MediaImage/70571351966081"
+              }
+            ]
+          },
+          "product": {
+            "id": "gid://shopify/Product/15503164506497",
+            "handle": "locker-sitzendes-ramie-t-shirt-mit-fledermausa-624300",
+            "status": "ACTIVE"
+          }
+        },
+        {
+          "id": "gid://shopify/ProductVariant/56107210211713",
+          "title": "M",
+          "price": "25.90",
+          "inventoryItem": {
+            "tracked": false
+          },
+          "inventoryPolicy": "CONTINUE",
+          "availableForSale": true,
+          "media": {
+            "nodes": [
+              {
+                "id": "gid://shopify/MediaImage/70542211285377"
+              }
+            ]
+          },
+          "product": {
+            "id": "gid://shopify/Product/15500261785985",
+            "handle": "schwarzes-vintage-puffarmel-t-shirt-607900",
+            "status": "ACTIVE"
+          }
+        }
+      ],
+      "printful": "15427283157377 / 55792263954817 Weiss S CHF 27.90 9000001_4011 untracked CONTINUE verfügbar. 77950653137287 Rohling. Formular und Designer korrekt, zwei #lspod-start. FR #lux-spezi nennt Matière 100 % coton und zusätzlich Baumwolle. Lokal Entfernen einzig der zweiten Tabellenzeile getestet, 8 auf 7, übrige sechs erhalten. Übersetzung body_html outdated, enthält nur 100 % coton. Quelle der zusätzlichen Zeile vor jedem Eingriff klären. Keine Theme-Freigabe."
+    },
+    "SOCIAL_WACHSTUM_1212": "31.12. IG Reel Cascade. R553 als einzige Änderung am Einstieg «Was hält den Tropfen?» offen. Keine zwei vergleichbaren Motive. R516 nur historisch Wanduhr 112 Views Ø 3.165 s und Rosen 23 Ø 2.039 s. Keine belastbare Sehdauer oder Funnel-Zuordnung. Nächste Kontrolle im Tagesabruf frühestens 72 Stunden nach belegter Publikation.",
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "referenceSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "priceCHF": "26.90",
+      "status": "ACTIVE Modell 1 CHF 26.90, verfügbar, untracked CONTINUE, 16 Tags ohne Sperre. Smartphone-HTML DE/FR Preis, Hauptfoto und Formular korrekt. Privater Materialeingang leer. Altvideo nicht verwenden.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur. PCM24 48 kHz Stereo, 864000 Samples pro Kanal. Keine neuen Credits.",
+      "board": "1111333714239531707 Schmuck & Accessoires, WoopSocial für luxestyleCH bestätigt.",
+      "cut": "540 Schnittpositionen geprüft. R553 Zeitbasis schützen. Textfreie Bilder 222–299. Bei Bild 261/8.70 s, Quelle A bei 5.70 s, 417600 Samples je Kanal, beide Creolen in x200–840 und y740–1180. Rechnerisch sieben von sieben mittigen Formaten. OG 69696931332481 SHA-256 dc1291fb4672497cc91f6169d630e6a9adc9083ba54f7f5fb5187184a41002e7 nur fünf, 9:16 verliert fast das ganze Motiv. Kein Filmtest.",
+      "next": "Muse A/B/C, Musik- und Bearbeitungsrechte und Hörabnahme am Film. Keine MP4. Bestehende FR-Alt-Texte schützen. R476 betraf nur Modell 2. Keine Publikationsfreigabe. Register nicht zurückgesetzt.",
+      "deAlts": {
+        "77410490384775": "Zwei goldfarbene Creolen «Cascade» mit Kugel und Tropfenanhänger, Modell 1",
+        "69696931332481": "Goldfarbene Creole «Cascade» mit Kugel und Tropfenanhänger am Ohr, Modell 1"
+      },
+      "draft": "https://drive.google.com/file/d/1gk6-nuDTb0yyzVJcQsFHlcVy3QdrLCdM"
+    },
+    "logCommit": "c2f74b600eabdd127b8b5497cfeb7113c94d5196",
+    "notesCommit": "ff8c7857d8c83ccf3f0651d9f18751e547d00040",
+    "at": "2026-12-31T07:27:25Z"
   }
 }
