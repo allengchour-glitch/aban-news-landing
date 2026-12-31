@@ -640,3 +640,4 @@
 2026-12-31T05:10:10Z	up44min	DAUERZUSTAND	min601	med838	max841	von2000	Etikette arbeitet (Boden)	5Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_verfuegbarkeit,kategorien_verzeichnis,website_hygiene_runner	aufseher
 2026-12-31T05:33:16Z	up67min	DAUERZUSTAND	min626	med626	max670	von2000	Etikette arbeitet (Boden)	5Skripte	ch_lager_profil,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_verfuegbarkeit,website_hygiene_runner	aufseher
 2026-12-31T05:52:21Z	up86min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	4Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_verfuegbarkeit,website_hygiene_runner	aufseher
+2026-12-31T06:14:07Z	up108min	DAUERZUSTAND	min1980	med1999	max1999	von2000	frei	5Skripte	cj_ausgelistet_sichtbar,cj_category_fill,cj_fulfill_runner,cj_verfuegbarkeit,website_hygiene_runner	aufseher

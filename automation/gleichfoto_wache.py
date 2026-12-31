@@ -101,11 +101,12 @@ FARBWORT = re.compile(r'(?i)\b(?:white|black|gr[ae]y|blue|red|green|pink|yellow|
 
 def entscheid(titel, gruppe, F, B, anteile, worte, gleich):
     """gruppe = Werte mit demselben Foto, F = {Wert: Bildnummer} heute, B = {Bildnummer: URL} der ganzen Galerie.
-    → {'bilder_weg', 'ja', 'nein'} | None. Sicher ist der Fall nur, wenn das Foto nachweislich die Farbe eines Werts der Gruppe zeigt und die eines anderen nachweislich nicht."""
+    → {'bilder_weg', 'ja', 'nein'} | None. Sicher ist der Fall nur, wenn das Foto nachweislich die Farbe eines Werts der Gruppe zeigt, die eines anderen nachweislich nicht und dessen Bild den Farbnamen aufgedruckt trägt."""
     from variantenbild_nachladen import farbe_ok
     G_ = [w for w in gruppe if F.get(w) in B]
     if len(G_) < 2: return None
-    s = anteile(B[F[G_[0]]]); u = {w: farbe_ok(w, s) for w in G_}; ja, nein = [w for w in G_ if u[w] is True], [w for w in G_ if u[w] is False]
+    s = anteile(B[F[G_[0]]]); u = {w: farbe_ok(w, s) for w in G_}; ja = [w for w in G_ if u[w] is True]
+    nein = [w for w in G_ if u[w] is False and FARBWORT.search(' '.join(worte(B[F[w]])))] if ja else []      # nur mit aufgedrucktem Farbnamen: er beweist den Platzhalter, eine blasse Tönung (Nagelpolierer Rosa/Weiss, 15523136635265) misst sich sonst als «falsch»
     if not ja or not nein: return None
     weg = {F[w] for w in nein} - {m for w, m in F.items() if w not in nein}
     for m, url in B.items():                                                        # Kopien derselben Aufnahme mit Farbnamen, die in der Galerie liegen, ohne zu einer Ausführung zu gehören
@@ -186,8 +187,9 @@ def selbsttest():
     g = gruppen([('Schwarz', '1', 'a'), ('Weiss', '2', 'b'), ('Rot', '3', 'c'), ('Grau', '4', 'd')], h, h); ok('Gruppe', len(g) == 1 and [w for w, _, _ in g[0]] == ['Schwarz', 'Weiss', 'Grau']); ok('keine Gruppe', gruppen([('Schwarz', '1', 'a'), ('Rot', '3', 'c')], h, h) == [])
     Z = [json.dumps(x) for x in ({'id': 'gid://shopify/Product/9', 'title': 'T', 'options': [{'name': 'Farbe'}, {'name': 'Grösse'}]}, {'id': 'gid://shopify/ProductVariant/1', 'title': 'Rot / S', '__parentId': 'gid://shopify/Product/9'}, {'id': 'gid://shopify/MediaImage/5', 'image': {'url': 'u5'}, '__parentId': 'gid://shopify/ProductVariant/1'},
         {'id': 'gid://shopify/ProductVariant/2', 'title': 'Rot / M', '__parentId': 'gid://shopify/Product/9'}, {'id': 'gid://shopify/MediaImage/5', 'image': {'url': 'u5'}, '__parentId': 'gid://shopify/ProductVariant/2'}, {'id': 'gid://shopify/ProductVariant/3', 'title': 'Blau / S', '__parentId': 'gid://shopify/Product/9'}, {'id': 'gid://shopify/MediaImage/6', 'image': {'url': 'u6'}, '__parentId': 'gid://shopify/ProductVariant/3'})]
-    sw = {'schwarz': .8, 'weiss': .02, 'rot': 0, 'blau': .01, 'gruen': 0, 'gelb': 0, 'pink': 0, 'lila': 0, 'orange': 0, 'braun': 0, 'grau': .1}; Fx, Bx = {'Schwarz': 'm1', 'Weiss': 'm2', 'Rot': 'm3'}, {'m1': 'a', 'm2': 'b', 'm3': 'c', 'm4': 'd', 'm5': 'e'}; wo = lambda u: ['Grey'] if u == 'd' else []
+    sw = {'schwarz': .8, 'weiss': .02, 'rot': 0, 'blau': .01, 'gruen': 0, 'gelb': 0, 'pink': 0, 'lila': 0, 'orange': 0, 'braun': 0, 'grau': .1}; Fx, Bx = {'Schwarz': 'm1', 'Weiss': 'm2', 'Rot': 'm3'}, {'m1': 'a', 'm2': 'b', 'm3': 'c', 'm4': 'd', 'm5': 'e'}; wo = lambda u: {'d': ['Grey'], 'b': ['White']}.get(u, [])
     e = entscheid('T', ['Schwarz', 'Weiss'], Fx, Bx, lambda u: sw, wo, lambda a, b: True); ok('Entscheid: Weiss weg, beschriftete Kopie weg, saubere Kopie bleibt', e == {'bilder_weg': ['m2', 'm4'], 'ja': ['Schwarz'], 'nein': ['Weiss']})
+    ok('ohne aufgedruckten Farbnamen kein Entscheid', entscheid('T', ['Schwarz', 'Weiss'], Fx, Bx, lambda u: sw, lambda u: [], lambda a, b: True) is None)
     ok('ohne bestätigte Farbe kein Entscheid', entscheid('T', ['Modell 1', 'Weiss'], Fx | {'Modell 1': 'm1'}, Bx, lambda u: sw, wo, lambda a, b: True) is None); ok('geteiltes Bild bleibt', entscheid('T', ['Schwarz', 'Weiss'], {**Fx, 'Modell 9': 'm2'}, {'m1': 'a', 'm2': 'b'}, lambda u: sw, wo, lambda a, b: True) is None)
     ok('Satz', satz(['Schwarz'], ['Weiss'], ['Schwarz', 'Weiss', 'Rot']) == 'Abgebildet ist Schwarz. Von Weiss hat der Hersteller keine Fotos.' and satz(['Schwarz'], ['Weiss', 'Grau'], ['Schwarz', 'Weiss', 'Grau', 'Rot']) == 'Abgebildet ist Schwarz. Von Weiss und Grau hat der Hersteller keine Fotos.' and satz(['Grün'], ['Weiss'], ['Grün', 'Weiss', 'Rot', 'Blau']) == 'Abgebildet ist Grün. Von Weiss hat der Hersteller keine Fotos.')
     ok('Export lesen', lesen(Z) == {'9': ('T', 'Farbe', [('Rot', '5', 'u5'), ('Blau', '6', 'u6')])}); ok('Mengen zählen nicht', bool(MASS.search('2 Stück') and MASS.search('30 cm') and MASS.search('Set A')) and not MASS.search('Hellgrün') and not MASS.search('Schwarz'))

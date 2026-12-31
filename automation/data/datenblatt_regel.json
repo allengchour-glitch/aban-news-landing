@@ -732,6 +732,54 @@
    "nicht_name": [
     "druckluft|pneumat|\\bair (?:nail|gun)|elektr|electric|akku|cordless|lithium|气动|电动|\\btoys?\\b|spielzeug"
    ]
+  },
+  {
+   "n": "chemie-ohne-etikett",
+   "grund": "Duftöl, ätherisches Öl, Sekunden-, Zweikomponenten- oder Reparaturkleber, Epoxid- oder UV-Harz, Löser oder Lackstift ohne Einstufung, deutsche Warnhinweise und Sicherheitsdatenblatt (Chemikalienrecht; Merkblatt Abgrenzung ätherische Öle, Swissmedic/BLV/BAG, 15.12.2025, Abschnitt 4)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:essential|fragrance|aroma(?:therapy)?|agarwood) oils?\\b",
+     "精油",
+     "(?<![a-zäöü])(?<!mit )(?:duft|aroma|aromatherapie|massage- und aroma|eukalyptus|lavendel|teebaum|pfefferminz|adlerholz|auto-duft)-?öle?(?:-?sets?)?(?![a-zäöü])|ätherische[srnm]? (?:[a-zäöü-]+)?öle?(?:-?sets?)?(?![a-zäöü])"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:diffusers?|humidifiers?|nebuli[sz]ers?|atomi[sz]ers?|burners?|warmers?|lamps?|lights?|bottles?|vials?|jars?|bags?|cases?|racks?|shelf|storage|organi[sz]ers?|holders?|carrying|empty|necklaces?|bracelets?|pendants?|keychains?|stones?|machines?|devices?|dispensers?|candles?|soaps?|shampoos?|conditioners?|creams?|lotions?|masks?|hair|beards?|nails?|lips?|scalp)\\b",
+    "香薰机|扩香|收纳|精油瓶|分装|项链|手链|挂件|香皂|手工皂|蜡烛|护发|头发|指甲|面膜|身体乳",
+    "(?<![a-zäöü-])(?<!für )(?<!für den )[a-zäöü-]*(?:diffus|befeuchter|vernebler|spender|zerstäuber|sprüher|lampe|leuchte|brenner|wärmer|flasche|fläschchen|flakon|etui|tasche|aufbewahrung|regal|halter|kette|armband|anhänger|stein|kerze|seife|shampoo|creme|lotion|maske|kissen|duschkopf|duschfilter)"
+   ]
+  },
+  {
+   "n": "chemie-ohne-etikett",
+   "grund": "Duftöl, ätherisches Öl, Sekunden-, Zweikomponenten- oder Reparaturkleber, Epoxid- oder UV-Harz, Löser oder Lackstift ohne Einstufung, deutsche Warnhinweise und Sicherheitsdatenblatt (Chemikalienrecht; Merkblatt Abgrenzung ätherische Öle, Swissmedic/BLV/BAG, 15.12.2025, Abschnitt 4)",
+   "wo": "name",
+   "alle": [
+    [
+     "湿器(?:精油)?专用|加湿器精油|水溶性[^|]{0,4}精油",
+     "\\bhumidifier (?:aromatherapy )?essential oils?\\b(?! (?:fragrance|diffuser))"
+    ]
+   ]
+  },
+  {
+   "n": "chemie-ohne-etikett",
+   "grund": "Duftöl, ätherisches Öl, Sekunden-, Zweikomponenten- oder Reparaturkleber, Epoxid- oder UV-Harz, Löser oder Lackstift ohne Einstufung, deutsche Warnhinweise und Sicherheitsdatenblatt (Chemikalienrecht; Merkblatt Abgrenzung ätherische Öle, Swissmedic/BLV/BAG, 15.12.2025, Abschnitt 4)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:super|instant|cyanoacrylate|two-component|epoxy|ab|cast(?:ing)?(?: iron)?|tire|welding|(?:quick|fast)[- ]dry(?:ing)?|uv resin|crystal drop|pvc repair(?: liquid)?(?: repair)?) (?:glue|adhesive)\\b",
+     "\\b(?:epoxy|uv) resin\\b|\\bresin epoxy\\b|\\bcrystal epoxy\\b",
+     "环氧树脂|快干胶|瞬间胶|强力胶|万能胶|铸工胶|补漆笔|除胶剂|轮胎胶水|修补胶水",
+     "(?:sekunden|zweikomponenten|epoxid|harz|universal|reparatur)-?kleber(?![a-zäöü])|(?<![a-zäöü])epoxidharz(?![a-zäöü-])|(?<![a-zäöü])uv-?harz(?![a-zäöü-])|klebstoff-?entferner|kleber-?entferner|(?<![a-zäöü])lackstift",
+     "\\b(?:adhesive|glue) remover\\b",
+     "\\btouch[- ]?up (?:pen|paint)\\b|\\bcar paint (?:repair )?pen\\b"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:earrings?|necklaces?|pendants?|bracelets?|bangles?|rings?|brooch(?:es)?|key ?chains?|key ?rings?|hair ?(?:clips?|pins?)|lamps?|lights?|tables?|trays?|statues?|sculptures?|ornaments?|figurines?|crafts?|decorations?|keycaps?|clocks?|cups?|coasters?|dice|stickers?|patch(?:es)?|magnets?|buttons?|beads?|guns?|tools?|machines?|scrapers?|blades?|spatulas?)\\b|\\b(?:silicone|resin) mou?lds?\\b|\\bmou?lds? (?:kit|set)\\b",
+    "模具|饰品|耳环|项链|戒指|手链|吊坠|钥匙扣|摆件|工艺品|贴纸|夜灯|台灯|胶枪|工具",
+    "werkzeug|form(?:en)?(?![a-zäöü])|polierpaste|farbe(?![a-zäöü])|aus (?:[a-zäöü]+ und )?(?:kunst|epoxid|uv-)?harz|ohrring|anhänger|skulptur|figur|lampe|nachtlicht|tablett|untersetzer|tisch(?![a-zäöü])|vase|rahmen|pistole|spachtel|schaber|nägel(?![a-zäöü])|wimpern"
+   ]
   }
  ],
  "kanarien": [
@@ -3224,6 +3272,198 @@
    "",
    "treibladung",
    "gebaut: nur «nail fixer» (31.12.)"
+  ],
+  [
+   "10 ml pure essential oil",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15501003817345: nur englischer Name (31.12.)"
+  ],
+  [
+   "单方精油",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15508397162881: nur chinesischer Name (31.12.)"
+  ],
+  [
+   "Eukalyptus-Öl 10 g",
+   "",
+   "chemie-ohne-etikett",
+   "echt 16805104910727: deutscher Titel (31.12.)"
+  ],
+  [
+   "Aromatherapie-Öl für Luftbefeuchter, 5 ml",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15504074342785: «für Luftbefeuchter» ist kein Gerät (31.12.)"
+  ],
+  [
+   "Ätherische Öle für Diffusor (14er-Set)",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15493706383745 (31.12.)"
+  ],
+  [
+   "Essential Oil Diffuser With Night Light",
+   "",
+   null,
+   "Gegenprobe: Gerät (31.12.)"
+  ],
+  [
+   "精油收纳包",
+   "",
+   null,
+   "Gegenprobe: Tasche für Fläschchen (31.12.)"
+  ],
+  [
+   "Luftbefeuchter mit ätherischem Öl",
+   "",
+   null,
+   "echt 15504074113409: Gerät mit Beigabe bleibt (31.12.)"
+  ],
+  [
+   "Aroma-Diffuser für ätherische Öle",
+   "",
+   null,
+   "Gegenprobe: Gerät (31.12.)"
+  ],
+  [
+   "Duschkopf mit Duftöl-Filter",
+   "",
+   null,
+   "Gegenprobe: Duschkopf (31.12.)"
+  ],
+  [
+   "Cotton Pads",
+   "soak with essential oil before use",
+   null,
+   "gebaut: Öl nur im Text (31.12.)"
+  ],
+  [
+   "Aromatherapy essential oil humidifier | 香薰精油 加湿器专用",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15450831815041: Öl für Luftbefeuchter, kein Gerät (31.12.)"
+  ],
+  [
+   "10 Ml Humidifier Aromatherapy Essential Oil",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15493852332417 (31.12.)"
+  ],
+  [
+   "Penguin Aromatherapy Humidifier Essential Oil Fragrance | lemoworld企鹅香薰加湿器 | 精油扩香卡通创意",
+   "",
+   null,
+   "echt 15453773431169: Gerät (31.12.)"
+  ],
+  [
+   "Water Tank",
+   "for humidifier essential oil",
+   null,
+   "gebaut: Öl nur im Text (31.12.)"
+  ],
+  [
+   "480s adhesive car rubber tire glue",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15493897781633 (31.12.)"
+  ],
+  [
+   "DIY Quick Dry Crystal Epoxy",
+   "",
+   "chemie-ohne-etikett",
+   "echt 16618135159175 (31.12.)"
+  ],
+  [
+   "多功能强力铸工胶",
+   "",
+   "chemie-ohne-etikett",
+   "echt 16822279799175 (31.12.)"
+  ],
+  [
+   "PVC-Reparaturkleber für Luftmatratzen und Boote",
+   "",
+   "chemie-ohne-etikett",
+   "echt 16618157572487 (31.12.)"
+  ],
+  [
+   "Lackstift für kleine Ausbesserungen",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15493062328705 (31.12.)"
+  ],
+  [
+   "JAKEHOE Multi-functional Adhesive Remover",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15449465717121 (31.12.)"
+  ],
+  [
+   "Car Paint Touch Up Pen",
+   "",
+   "chemie-ohne-etikett",
+   "echt 15493062328705: englischer Name (31.12.)"
+  ],
+  [
+   "Epoxy Resin Flower Earrings",
+   "",
+   null,
+   "Gegenprobe: Schmuck (31.12.)"
+  ],
+  [
+   "环氧树脂模具",
+   "",
+   null,
+   "Gegenprobe: Giessform (31.12.)"
+  ],
+  [
+   "Silikonform Buchstaben und Zahlen für Epoxidharz, mit Zubehör",
+   "",
+   null,
+   "echt …113217: Form, kein Harz (31.12.)"
+  ],
+  [
+   "Tablett aus Nussbaumholz und Epoxidharz, rechteckig",
+   "",
+   null,
+   "echt …397831: fertiges Tablett (31.12.)"
+  ],
+  [
+   "Nagellackstift für Haustiere – 12er-Set",
+   "",
+   null,
+   "echt …379585: Nagellack, kein Autolack (31.12.)"
+  ],
+  [
+   "Wasserlöslicher Tischtennis-Kleber, 50 ml",
+   "",
+   null,
+   "echt 16612066361735: Kleber auf Wasserbasis bleibt (31.12.)"
+  ],
+  [
+   "Desk Fan",
+   "wipe residue with adhesive remover",
+   null,
+   "gebaut: Löser nur im Text (31.12.)"
+  ],
+  [
+   "Essential Oil Storage Bag",
+   "",
+   null,
+   "Gegenprobe: Tasche (31.12.)"
+  ],
+  [
+   "Nagelpflegeserum mit Teebaumöl, 15 ml",
+   "",
+   null,
+   "echt 15501845201281: Öl als Zutat (31.12.)"
+  ],
+  [
+   "Aromatherapie-Öl-Set für Duftspender · 6 Stück",
+   "",
+   "chemie-ohne-etikett",
+   "echt 16603617657223 (31.12.)"
   ]
  ]
 }

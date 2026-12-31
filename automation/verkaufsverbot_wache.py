@@ -32,7 +32,7 @@ LEDGER = os.path.join(os.path.dirname(HIER), "dropship", "_verkaufsverbot.tsv")
 CAP, SCHARF = int(os.environ.get("CAP", "20")), os.environ.get("SCHARF") == "1"
 # Klasse → Tags beim Sperren. Der erste endet auf «-nicht-live» und schützt vor den Wiederbelebern (nicht_live.py).
 KLASSEN = {"nagelgel": ["uv-nagelgel-nicht-live"], "hund-zwanghalsband": ["tierschutz-nicht-live", "tierschutz-tschv76"], "tier-laser": ["laserpointer-nicht-live", "laserpointer-v-nissg"],
-           "wimpernserum": ["wimpernserum-nicht-live"], "skalpell": ["klinge-nicht-live"], "winkelschleifer-saege": ["sicherheit-nicht-live"], "gasgeraet": ["sicherheit-nicht-live"], "treibladung": ["sicherheit-nicht-live"], "ipl-haarentfernung": ["medizinprodukt-nicht-live"],
+           "wimpernserum": ["wimpernserum-nicht-live"], "skalpell": ["klinge-nicht-live"], "winkelschleifer-saege": ["sicherheit-nicht-live"], "gasgeraet": ["sicherheit-nicht-live"], "treibladung": ["sicherheit-nicht-live"], "chemie-ohne-etikett": ["chemie-ungeklaert-nicht-live"], "ipl-haarentfernung": ["medizinprodukt-nicht-live"],
            **{k: ["medizinprodukt-nicht-live"] for k in ("nadelgeraet", "inhalator", "hoergeraet", "ohr-endoskop", "ohr-reinigungsgeraet", "nagelpilz", "urinauffang", "spritze", "kontaktlinse")}}
 
 
@@ -62,7 +62,7 @@ def liste_lesen(pfad):
 
 def selbsttest():
     faelle = [("UV-Nagellack-Set mit 6 Farben", "nagelgel"), ("Polygel-Set: 3 Tuben und 48 Schablonen", "nagelgel"), ("Transparentes Verlängerungsgel für Nägel", "nagelgel"), ("P-Kette für Hunde aus Edelstahl", "hund-zwanghalsband"),
-              ("Infrarot Halsband mit Fernbedienung für Katzen", "tier-laser"), ("80W UV/LED Nagellampe für Gel-Nägel", ""), ("Press-on-Nägel mit Cat-Eye-Effekt", ""), ("Retrieverleine aus Nylon mit Zugstopp, 2,1 m", ""), ("Nagellack mit Glitzer", ""),
+              ("Infrarot Halsband mit Fernbedienung für Katzen", "tier-laser"), ("80W UV/LED Nagellampe für Gel-Nägel", ""), ("Press-on-Nägel mit Cat-Eye-Effekt", ""), ("Retrieverleine aus Nylon mit Zugstopp, 2,1 m", ""), ("Nagellack mit Glitzer", ""), ("Ätherische Öle Set – 14 Düfte", "chemie-ohne-etikett"), ("Glarifit Epoxidharz für DIY-Kreationen", "chemie-ohne-etikett"), ("Pinguin-Aromadiffusor mit Duftölen", ""), ("Nachtlicht aus Harz – warmes, weisses oder farbiges Licht", ""),
               ("Halsband für kleine Hunde", ""), ("Ohrreiniger mit Kamera für Android und PC", "ohr-endoskop"), ("Elektrisches Ohrspülgerät zur Ohrreinigung", "ohr-reinigungsgeraet"), ("Ohrenreiniger mit 8-teiligem Satz", ""), ("Nahtübungsset mit Silikonpad für Ausbildung", "skalpell"), ("Derma-Roller-Set mit 6 Aufsätzen", "nadelgeraet"), ("1ml Spritzen mit Kappen, 25er-Pack", "spritze"),
               ("Wiederaufladbarer Tonverstärker fürs Ohr", "hoergeraet"), ("Holzfrässcheibe für Winkelschleifer · 90 mm · 6 Zähne", "winkelschleifer-saege"), ("Reinigungsset für Hörgeräte", ""), ("Aroma Diffuser mit Ultraschall-Vernebler", ""), ("Hochdruck-Metall-Gartenspritze", ""), ("Wimpern- & Augenbrauenserum", "wimpernserum"), ("Wimpernzange mit Ersatzpolstern", ""), ("Mascara mit Bürste für lange Wimpern", ""), ("Katzenbrunnen mit Infrarotsensor", ""), ("Babytrage mit Gurt", ""), (None, "")]
     aus = klassen([t for t, _ in faelle])
