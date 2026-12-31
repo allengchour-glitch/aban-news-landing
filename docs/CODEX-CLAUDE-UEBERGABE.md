@@ -1,5 +1,30 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Workbook bei stockender Verbindung
+
+GEMESSEN am 31.12.2026 in Chromium mit einer lokalen Kopie von
+`/ki-sichtbarkeit-audit`. Wenn die Konfiguration beim Laden hing,
+startete die Katalogprüfung auch nach acht Sekunden nicht. Ohne
+AbortController scheiterte jeder Versuch trotz erreichbarem Katalog.
+
+Der Seitenbau bettet die geprüfte öffentliche Konfiguration vor
+dem ersten Zugriff ein. Die Frist gilt auch ohne Abbruchsignal.
+Zwölf lokale Proben bei 320 und 1440 Pixeln bestanden. Bei Zeitüberschreitung
+kann man die Prüfung erneut starten. Eine widersprüchliche Zuordnung
+sperrt den Kauf. Bei Änderungen am Seitenbau mit
+`node functions/_audit_checkout.test.mjs _site/ki-sichtbarkeit-audit.html`
+und `python3 -B -m unittest discover -s tools -p test_shop_selfcheck.py`
+gegenprüfen.
+
+QUELLE für Kaufziel, Paket, Einmalpreis und Rückkehrseite ist der
+[lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52867370998).
+Kein echter Kauf. Die finanzielle Wirkung ist offen.
+
+Offen im Hochzeitsbudget. Bei drei sofort fälligen Anzahlungen von
+230.02, 100.18 und 169.80 und einem Guthaben von 500 meldet
+`tools/hochzeit/engine.js` im lokalen Rechenbeispiel eine unendliche
+Sparrate. Als Nächstes die Fälligkeiten in ganzen Rappen prüfen.
+
 ## Kaufwahl bei einem Katalogwechsel
 
 GEMESSEN am 30.12.2026 in Chromium mit Kopien beider öffentlichen

@@ -237,7 +237,17 @@ def einstieg(root, p):
                     'mailto:hallo@abannews.com?subject=KI-Sichtbarkeit Komplett-Paket&body='))
     if ident in ('monitor', 'audit', 'notfall'):
         key = {'monitor':'MONITOR_ABO_URL', 'audit':'AUDIT_BUY_URL', 'notfall':'NOTFALL_BUY_URL'}[ident]
-        if not s.hat('script', src='/js/checkout-config.js') or 'ABAN_CHECKOUT.' + key not in s.code:
+        if 'ABAN_CHECKOUT.' + key not in s.code:
+            return False
+        extern = s.hat('script', src='/js/checkout-config.js')
+        if ident == 'audit' and s.hat('script', **{'data-checkout-config': ''}):
+            # Im Seitenbau ersetzt die geprüfte öffentliche Konfiguration den externen Abruf.
+            config = (root / 'js/checkout-config.js').read_text(encoding='utf-8')
+            block = f'<script data-checkout-config>\n{config}</script>'
+            if (extern or html.count('<script data-checkout-config>') != 1
+                    or block not in html or html.index(block) >= html.find('window.ABAN_CHECKOUT.' + key)):
+                return False
+        elif not extern:
             return False
         wert = eintrag(root, 'checkout-config.js', key)
         if ident == 'monitor':
