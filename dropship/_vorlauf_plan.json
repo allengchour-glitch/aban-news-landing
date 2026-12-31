@@ -2748,6 +2748,24 @@
    "termin_utc": "2027-01-06T20:50:00Z",
    "versuche": 1
   },
+  "pin-20270107T1340": {
+   "basis_utc": "2027-01-07T13:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "cardigan-mit-print-und-minimalistischer-jupe",
+    "pid:15516107276673"
+   ],
+   "letzter_versuch": "2026-12-31T15:30:26Z",
+   "mc_ids": [
+    496338680
+   ],
+   "reserviert_um": "2026-12-31T15:30:26Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-07T13:40:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -6754,8 +6772,27 @@
    "status": "geplant",
    "termin_utc": "2027-01-07T09:05:00Z",
    "versuche": 1
+  },
+  "youtube-20270107T1505": {
+   "basis_utc": "2027-01-07T15:05:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "rollkragenkleid-mit-langen-armeln-schmal-gesch-618100",
+   "handles": [
+    "pid:16798986043783",
+    "rollkragenkleid-mit-langen-armeln-schmal-gesch",
+    "rollkragenkleid-mit-langen-armeln-schmal-gesch-618100"
+   ],
+   "letzter_versuch": "2026-12-31T15:30:08Z",
+   "mc_ids": [
+    496337393
+   ],
+   "reserviert_um": "2026-12-31T15:30:08Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-07T15:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-31T12:43:01Z",
+ "stand": "2026-12-31T15:31:12Z",
  "version": 1
 }

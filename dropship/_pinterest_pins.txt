@@ -208,3 +208,4 @@
 2026-12-30T21:45:15.042Z	kunstfellkragen-polsterjacke-aus-polyester-643300	Sommerkleider & Damenmode 2026	metricool:495026202	winter-kaelte	bild=roh
 2026-12-31T02:43:11.895Z	quarz-uhr-mit-volldiamanten-glanz-aus-edelstah-604400	Schmuck & Accessoires	metricool:495415784	damen-uhren	bild=roh
 2026-12-31T12:26:41.466Z	automatischer-futterautomat-fur-katzen-617100	Geschenkideen Schweiz	metricool:496046618	haustier-gadgets	bild=roh
+2026-12-31T15:31:05.560Z	cardigan-mit-print-und-minimalistischer-jupe-624000	Sommerkleider & Damenmode 2026	metricool:496338680	streetwear-grafik	bild=roh

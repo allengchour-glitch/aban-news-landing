@@ -1929,3 +1929,8 @@ pid:16811457315207
 slug:kleid-mit-knoten-detail-einfarbig-schmal
 pid:16820175405447
 slug:automatischer-futterautomat-fur-katzen
+slug:cjreel-cjly261245422ve
+pid:16798986043783
+slug:rollkragenkleid-mit-langen-armeln-schmal-gesch
+pid:15516107276673
+slug:cardigan-mit-print-und-minimalistischer-jupe
