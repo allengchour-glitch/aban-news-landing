@@ -196,3 +196,5 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 .weltwahl [data-welt="4"]:after{clip-path:ellipse(74% 64% at 30% 90%)}
 [data-welt="5"]{--himmel:#10c4c6;--land:#006453}
 .weltwahl [data-welt="5"]:after{clip-path:ellipse(85% 69% at 81% 93%)}
+.weltwahl [data-welt="6"]{grid-column:1/-1;grid-row:1;--himmel:#ffb689;--land:#543256;padding:14px}
+#spiel #pult #los{cursor:pointer;color:#e4fff6;padding:5px 0;min-width:0}

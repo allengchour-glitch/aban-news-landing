@@ -30,7 +30,7 @@ export function landschaft(T,schnitt){
  }
  const muster=g.createPattern(korn,'repeat');
  function bauen(b,brett,eigen,aufbau){
-  const [thema,daten]=kurse.get(b.name);
+  const [thema,daten]=b.welt===5?bergplan(b):kurse.get(b.name);
   const palette=farben[thema].map(f=>new T.Color('#'+f));
   const plan=new DataView(Uint8Array.from(atob(daten),c=>c.charCodeAt(0)).buffer);
   // Beide Türme liegen am Pufferende und blenden zusammen mit dem Querbalken aus.
@@ -133,4 +133,30 @@ export function landschaft(T,schnitt){
   map.needsUpdate=true;
  }
  return {bauen,map};
+}
+
+// Neue Bahnen nutzen dieselben Modellbausteine direkt aus dem Kollisionsplan.
+function bergplan(b){
+ const teile=[];
+ function teil(modell,x,z,winkel,w,h,d){
+  teile.push(modelle.indexOf(modell));
+  for(const wert of [x,z,winkel,w,h,d]){
+   const mm=Math.round(wert*1000);
+   teile.push(mm&255,(mm>>8)&255);
+  }
+ }
+ function bande(x,z,x2,z2,innen){
+  const dx=x2-x,dz=z2-z,L=Math.hypot(dx,dz),n=Math.ceil(L);
+  for(let i=0;i<n;i++){
+   const t=(i+.5)/n;
+   teil(formen.Bande,x+dx*t,z+dz*t,Math.atan2(-dz,dx),L/n+.012,innen?2:1,1);
+  }
+ }
+ for(const rand of b.rand)bande(...rand,false);
+ for(const [art,x,z,w,d] of b.teile){
+  if(art==='b')bande(x,z,w,d,true);
+  if(art==='pilz')teil(formen.Puffer,x,z,0,w,1,w);
+  if(art==='rampe')teil(formen.Rampe,x,z,0,w,1,d);
+ }
+ return [3,btoa(String.fromCharCode(...teile))];
 }

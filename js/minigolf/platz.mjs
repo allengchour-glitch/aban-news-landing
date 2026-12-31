@@ -1,10 +1,10 @@
-import {landschaft} from './landschaft.mjs?v=2';
-import {panorama} from "./panorama.mjs?v=1";
+import {landschaft} from './landschaft.mjs?v=43f1b3eaea47';
+import {panorama} from "./panorama.mjs?v=31d6eb9aac25";
 import {inselwelt} from "./tropen.mjs?v=1";
 import {golfer,golfbaelle} from './golfer.mjs?v=1';
 import {siedlung} from './siedlung.mjs?v=6';
-import {hoehe,schlag,tick} from './physik.mjs?v=5';
-import {farben} from './bild.mjs?v=5';
+import {hoehe,schlag,tick} from './physik.mjs?v=ec0e1fc940ab';
+import {farben} from './bild.mjs?v=d6e7814e6850';
 const pi=Math.PI;
 export function platz(feld){
  const T=window.THREE;
@@ -287,11 +287,11 @@ export function platz(feld){
   if(langsamSeit>.42&&faktor>(dt>.045?.625:.75)){faktor-=.125;langsamSeit=0;groesse()}
   else if(schnellSeit>2.5&&faktor<1){faktor+=.125;schnellSeit=0;groesse()}
  }
- function vorschau(pos,aim){
+ function vorschau(pos,aim,andere){
   const k=schlag(b,pos,...aim),liste=[];
   let x=k.x,z=k.z,y=0;
   while(!k.fertig&&liste.length<27){
-   tick(b,k);if(k.wasser||k.tunnel)break;
+   tick(b,k);if(k.wasser||k.tunnel||andere.some(([x,z])=>k.y<.08&&Math.hypot(x-k.x,z-k.z)<.35))break;
    if(Math.hypot(k.x-x,k.z-z,k.y-y)>.245){x=k.x;z=k.z;y=k.y;liste.push([x,hoehe(b,x,z)+y+.12,z])}
   }
   return liste;
@@ -435,7 +435,7 @@ export function platz(feld){
    schattenAb=jetzt+(faktor<1?125:ball||zug?48:96);
   }
   renderer.render(welt,cam);
-  if(zug)return punkt.copy(kugeln[i].position).project(cam);
+  return punkt.copy(kugeln[i].position).project(cam);
  }
  return {software,klein,bauen,vorschau,male,get ego(){return sicht==="ego"},kamera(wahl){if(ansichten.includes(wahl))sicht=wahl}};
 }
