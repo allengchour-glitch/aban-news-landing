@@ -97,6 +97,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Kaufknöpfe in den Ratgebern
+
+GEMESSEN am 31.12.2026. Ändert der Katalog während der Auswahl den
+Preis oder Titel, führt der Knopf zur passenden Shopkarte. Unveränderte
+Angebote bleiben direkt kaufbar. Alle 54 Browserproben bestanden.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#geänderte-angebote-im-ratgeber-erneut-wählen).
+
 ## Codex · Hochzeitsbudget in ganzen Rappen
 
 GEMESSEN am 31.12.2026. Kein Fehlalarm bei genau gedeckten Anzahlungen.

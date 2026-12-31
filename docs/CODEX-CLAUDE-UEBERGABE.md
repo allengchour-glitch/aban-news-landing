@@ -1,5 +1,27 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Geänderte Angebote im Ratgeber erneut wählen
+
+GEMESSEN am 31.12.2026. Alle 390 Kaufknöpfe in den Ratgeberdateien
+stimmten bei Titel, Preis und Link mit dem öffentlichen Katalog überein.
+Auf einer lokalen Kopie von `/ki-fuer-handwerker` kam der Katalog nach
+dem Drücken oder Fokussieren des Kaufknopfs an. Bei simuliertem Preis-
+oder Titelwechsel und gleicher Adresse führten 18 Klicks direkt zu Stripe.
+Der Browser fing alle Klicks vor der Weiterleitung ab.
+
+Jetzt führt die Auswahl in diesen Fällen zur zugehörigen Shopkarte.
+Bei unverändertem Angebot bleibt der direkte Kauf erhalten. In Chromium
+bestanden 54 Proben mit Touch, Maus und Tastatur bei 320, 390 und
+1440 Pixeln Breite. Die Karte zeigte jeweils den passenden Kaufknopf.
+QUELLE für Einmalpreis, Paket und Rückkehrseite ist der
+[lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52962203647).
+Kein echter Kauf. Die finanzielle Wirkung ist offen.
+
+Bei einer Abweichung Titel, Preis und Link des gewählten Knopfs mit
+`data/shop-products.json` vergleichen. Nach der Korrektur mit
+`node functions/_kit_preis.test.mjs` und `python3 -B tools/test_kit_crosslink.py`
+prüfen. Ein zurückgezogener Link muss gesperrt bleiben.
+
 ## Hochzeitsbudget in ganzen Rappen
 
 GEMESSEN am 31.12.2026 mit Testwerten. Die Offline-App warnte bei

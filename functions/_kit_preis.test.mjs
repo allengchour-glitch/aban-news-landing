@@ -346,6 +346,36 @@ const drei = { ...beispiel, slug: 'drei', buy: 'https://buy.stripe.com/Drei' };
 const bestand = [beispiel, zwei, drei];
 // Der Katalog kommt zwischen Drücken und Loslassen oder vor der Eingabetaste.
 for (const typ of ['pointerdown', 'mousedown', 'touchstart', 'Fokus', 'Schon gedrückt']) {
+  // Direkter Stripe-Knopf im Ratgeber. Auch bei gleicher URL kann sich
+  // das beim Drücken sichtbare Angebot bis zum Loslassen ändern.
+  for (const [fall, aenderung] of [
+    ['Preis', { price: 'CHF 15' }], ['Titel', { title: 'Neu' }], ['gleich', {}],
+  ]) {
+    const k = kasten(), link = k.knopf;
+    link.href = beispiel.buy;
+    link.textContent = beispiel.title + ' — ' + beispiel.price;
+    link.aktiv = typ === 'Schon gedrückt';
+    const anderer = kasten();
+    anderer.knopf.href = beispiel.buy;
+    const neu = { ...beispiel, ...aenderung };
+    await lauf([neu], {
+      kaesten: [k, anderer], fokus: typ === 'Fokus' ? link : null,
+      vorAntwort: () => link.druecken(typ),
+    });
+    const name = 'Direktkauf ' + typ + ' · ' + fall;
+    const text = neu.title + ' — ' + neu.price;
+    if (fall === 'gleich') {
+      pruefe(link.href === beispiel.buy && link.target === '_blank' && link.textContent === text,
+        name + ': unverändertes Angebot bleibt direkt kaufbar');
+    } else {
+      pruefe(link.getAttribute('href') === '/shop.html#kit-demo' && !link.target && !link.rel &&
+        link.textContent === neu.title + ' im Shop ansehen' && k.attrs['aria-label'] === link.textContent,
+        name + ': geändertes Angebot auf der richtigen Karte erneut wählen');
+    }
+    pruefe(anderer.knopf.href === beispiel.buy && anderer.knopf.textContent === text,
+      name + ': nicht gewählter Knopf zeigt den aktuellen Stand');
+    pruefe(link.abgemeldet() && anderer.knopf.abgemeldet(), name + ': Beobachtung beendet');
+  }
   for (const rechner of [true, false]) {
     const k = rechner ? rechnerLink('demo', 'Demo') : kasten();
     const link = rechner ? k : k.knopf;
