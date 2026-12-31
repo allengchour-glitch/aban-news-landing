@@ -1915,3 +1915,6 @@ pid:16854271918471
 slug:kunstfellkragen-polsterjacke-aus-polyester
 pid:16656788914567
 slug:quarz-uhr-mit-volldiamanten-glanz-aus-edelstah
+slug:cjreel-cjly214883601az
+pid:16799830245767
+slug:einschultriges-kleid-mit-schlitz-und-raglanarm

@@ -5645,6 +5645,25 @@
    "termin_utc": "2027-01-06T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270107T0705": {
+   "basis_utc": "2027-01-07T07:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "einschultriges-kleid-mit-schlitz-und-raglanarm-600800",
+   "handles": [
+    "einschultriges-kleid-mit-schlitz-und-raglanarm",
+    "einschultriges-kleid-mit-schlitz-und-raglanarm-600800",
+    "pid:16799830245767"
+   ],
+   "letzter_versuch": "2026-12-31T08:13:53Z",
+   "mc_ids": [
+    495720785
+   ],
+   "reserviert_um": "2026-12-31T08:13:53Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-07T07:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -6679,6 +6698,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-31T06:46:02Z",
+ "stand": "2026-12-31T08:14:18Z",
  "version": 1
 }
