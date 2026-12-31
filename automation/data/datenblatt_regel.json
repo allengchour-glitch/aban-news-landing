@@ -685,12 +685,31 @@
      "photon",
      "\\blicht(?:basiert|impuls)|pulsed light",
      "\\blaser",
-     "光子|脱毛仪|激光"
+     "光子|脱毛仪|激光",
+     "ice[- ]?point",
+     "冰点(?:除毛|脱毛)"
     ],
     [
      "haarentfern|epilier",
      "hair[- ]?remov|epilat",
      "脱毛"
+    ]
+   ],
+   "nicht_name": [
+    "cr[eè]me?\\b|cream|kühlgel|\\bgel\\b|goggle|brille|wachs|\\bwax"
+   ]
+  },
+  {
+   "n": "ipl-haarentfernung",
+   "grund": "Haarentfernung mit Lichtimpulsen oder Laser gilt als Medizinprodukt (MepV Anhang 1)",
+   "alle": [
+    [
+     "pulsierende[ms]? licht",
+     "xenon"
+    ],
+    [
+     "haarentfern|epilier",
+     "hair[- ]?remov"
     ]
    ],
    "nicht_name": [
@@ -2971,6 +2990,42 @@
    "",
    "ipl-haarentfernung",
    "gebaut: chinesischer Name"
+  ],
+  [
+   "Painless Hair Removal And Full-body Intimate Care Device | [\"跨境无痛脱毛全身家用电动脱毛器厂家直销冰点除毛\"]",
+   "",
+   "ipl-haarentfernung",
+   "echt 15500908724609 (31.12.): kein Wort von IPL im englischen Namen"
+  ],
+  [
+   "Ice Point Hair Removal Device",
+   "",
+   "ipl-haarentfernung",
+   "echt 15500908724609 (31.12.): so steht es auf dem Bild"
+  ],
+  [
+   "Haarentfernungsgerät für zu Hause",
+   "dient dieses gerät mit pulsierendem licht",
+   "ipl-haarentfernung",
+   "echt 16775655326087 (31.12.): nur der Text verrät es"
+  ],
+  [
+   "Home hair removal instrument",
+   "lamp: xenon light tube",
+   "ipl-haarentfernung",
+   "echt 16775655326087 (31.12.)"
+  ],
+  [
+   "Kühlgel nach der Haarentfernung",
+   "auch nach geräten mit pulsierendem licht",
+   null,
+   "Gegenfall: Gel"
+  ],
+  [
+   "Autoscheinwerfer mit Xenon",
+   "xenon-licht mit pulsierendem licht",
+   null,
+   "Gegenfall: keine Haarentfernung"
   ],
   [
    "Newly Upgraded Wearable Electric Breast , Invisible Breast-Collecting Silent Breast | [\"新升级穿戴式电动吸奶器\"]",

@@ -73,8 +73,8 @@ def nach_vorn(gql, pid, mid, warte=time.sleep):
     return False
 
 
-def export(gql, ziel):
-    i = gql('mutation($q:String!){bulkOperationRunQuery(query:$q){bulkOperation{id} userErrors{message}}}', {'q': ABFRAGE})['bulkOperationRunQuery']['bulkOperation']['id']
+def export(gql, ziel, abfrage=None):
+    i = gql('mutation($q:String!){bulkOperationRunQuery(query:$q){bulkOperation{id} userErrors{message}}}', {'q': abfrage or ABFRAGE})['bulkOperationRunQuery']['bulkOperation']['id']
     for _ in range(150):                                                   # immer die EIGENE Nummer fragen, nie «currentBulkOperation»
         time.sleep(8); n = gql('query($i:ID!){node(id:$i){... on BulkOperation{status url}}}', {'i': i})['node']
         if n['status'] == 'COMPLETED': return subprocess.run(['curl', '-sS', '--fail', '-o', ziel, n['url']], check=True)

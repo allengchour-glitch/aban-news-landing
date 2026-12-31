@@ -30,8 +30,8 @@ Das ist das Gedächtnis meines Shops luxestyle.ch. Claude hat es für dich (Chat
 - Du lieferst nur als Entwurfs-Pull-Request von einem Zweig «codex/…». Nie direkt auf main schreiben, nie selbst zusammenführen, nie Force-Push.
 
 5. DEIN LAUFENDER AUFTRAG
-- Offen sind die Pakete 39 bis 77 und 80, zusammen 3'679 Artikel: Bilder ansehen, Titel und Texte neu schreiben. Die Pakete 1 bis 38, 78 und 79 sind geprüft und im Shop.
-- Reihenfolge: zuerst 80 (Rückfragen zu deinen Texten, der Hinweis steht bei jedem Artikel) und alles, was neu dazukommt, danach 39 bis 77. Arbeite ohne Rückfrage weiter, bis keines mehr offen ist.
+- Offen sind die Pakete 41 bis 77 (3'474 Artikel: Bilder ansehen, Titel und Texte neu schreiben) und 81 bis 106 (1'506 Artikel: Die Ausführungen heissen nur «Modell 1, 2, 3», benenne sie nach ihrem Bild; Regeln im Abschnitt «Pakete 81 bis 106» der LIESMICH.md). Die Pakete 1 bis 40 und 78 bis 80 sind geprüft und im Shop.
+- Reihenfolge: zuerst 107 und alles, was neu dazukommt, dann 81 bis 84, dann 41 bis 77, zuletzt 85 bis 106. Arbeite ohne Rückfrage weiter, bis keines mehr offen ist.
 - Jedes fertige Paket kommt sofort in den Entwurfs-Pull-Request #3685 (Zweig codex/titel-texte-2812), darin nur die Datei aus_N.jsonl.
 - Prüfen: python3 automation/titel_text_sammeln.py --paket dropship/codex-auftrag-2812 N. Es muss «sauber» melden.
 - Siehst du die Bilder nicht, hör auf und melde es mir.

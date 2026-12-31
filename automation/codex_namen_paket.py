@@ -12,6 +12,13 @@ W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert
 NUMMER = re.compile(r'^(?:Modell|Stil|Variante|Typ|Design|Ausführung|Muster|Motiv|Set)\s?0?\d{1,3}$')
 SPAETER = re.compile(r'(?i)ohr(ring|steck|häng|clip)|kette|armband|armreif|\bringe?\b|nägel|nagel|kissen|wimper|lippen|schal\b|kleid|bluse|shirt|hemd|hose|pullover|brosche|puzzle|baustein|sticker|poster|wandbild|vorhangstoff|socken|strumpf|kostüm|weihnacht|stoff\b|diamond|malen')
 
+VORNE = ('Elektronik', 'Werkzeug & Heimwerken', 'Auto-Zubehör', 'Gadget', 'Spass-Elektronik', 'Gaming-Zubehör', 'Beleuchtung', 'Büro & Home Office', 'Bürobedarf', 'Musikinstrumente', 'Küche & Bar', 'Haushalt & Wohnen', 'Aufbewahrung & Organizer', 'Haustierbedarf', 'Sport & Outdoor')
+
+
+def reihe(k):
+    """Geräte, Werkzeug und Haushalt zuerst: Dort bestellt man mit einer Nummer am ehesten das Falsche. Mode, Schmuck und Motive zuletzt."""
+    return bool(SPAETER.search(k['titel'])), VORNE.index(k['gruppe']) if k['gruppe'] in VORNE else 99, k['gruppe'] or '', k['titel']
+
 
 def kandidaten(zeilen):
     """→ {ID: {Wert: Bild}} für Artikel mit mindestens zwei Nummern-Werten, die fast alle ein eigenes Bild haben."""
@@ -56,7 +63,7 @@ def main():
                 if not p or p['status'] != 'ACTIVE' or any(t.endswith('-nicht-live') for t in p['tags']): continue
                 k = karte_namen(p, R[p['id'].split('/')[-1]], karte, {m['id'].split('/')[-1]: m['image']['url'] for m in p['media']['nodes'] if m.get('image')})
                 if k: K.append(k)
-    K.sort(key=lambda k: (bool(SPAETER.search(k['titel'])), k['gruppe'], k['titel'])); K = K[:cap]; n = 0
+    K.sort(key=reihe); K = K[:cap]; n = 0
     for a in range(0, len(K), je):
         with open(f'{O}/ein_{ab + n}.jsonl', 'x', encoding='utf-8') as f:
             for nr, k in enumerate(K[a:a + je]): f.write(json.dumps({'nr': nr + 1, **k}, ensure_ascii=False) + '\n')
@@ -74,7 +81,8 @@ def selbsttest():
     k = karte_namen(p, {'Modell 1': 'a', 'Modell 2': 'b'}, lambda p, b: ({'id': '9', 'titel': 'T', 'gruppe': '', 'bild_ids': []}, []), {'h': 'uh?v=1', 'a': 'ua', 'b': 'ub'})
     ok('Karte: Hauptbild zuerst, Nummern zeigen auf ihr Bild', k['bild_ids'] == ['h', 'a', 'b'] and k['wert_bild'] == {'Modell 1': 2, 'Modell 2': 3} and k['bilder'][0] == 'uh?width=500')
     ok('inzwischen umbenannt = keine Karte', karte_namen({**p, 'options': [{'name': 'Farbe', 'optionValues': [{'name': 'Rot', 'hasVariants': True}]}]}, {'Modell 1': 'a', 'Modell 2': 'b'}, lambda p, b: ({}, []), {'a': 'x', 'b': 'y'}) is None)
-    print('CODEX-NAMEN-PAKET Selbsttest:', 'OK (4)' if not F else 'FEHLER ' + ' | '.join(F)); return 1 if F else 0
+    r = [reihe({'titel': t, 'gruppe': g}) for t, g in (('Ladegerät', 'Elektronik'), ('Gürtel', 'Damenmode'), ('Damenkleid', 'Elektronik'))]; ok('Geräte vor Mode vor Motiven', r == sorted(r))
+    print('CODEX-NAMEN-PAKET Selbsttest:', 'OK (5)' if not F else 'FEHLER ' + ' | '.join(F)); return 1 if F else 0
 
 
 if __name__ == '__main__': sys.exit(selbsttest() if '--selbsttest' in sys.argv else main())

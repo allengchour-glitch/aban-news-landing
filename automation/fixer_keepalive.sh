@@ -1047,7 +1047,9 @@ while true; do
   # 06.10.2026: Fenster aus cj_vorrang_fenster.sh (Reset gemessen 00:00 UTC; um 16:00 war der Topf jeden Tag leer).
   source "$REPO/automation/cj_vorrang_fenster.sh"
   if cj_vorrang_zeit; then VORRANGZEIT=1; fi
-  for N in cj_bild_backfill cj_variantenbild cj_kosten_backfill schulstart_import alt_text_backfill frosch_maske_import; do
+  # 31.12.2026: cj_variantenbild nicht mehr dabei. Es las täglich 500 Seiten und fand nichts: Den Bildserver des Lieferanten erreicht der Container nicht, und beschriftete
+  # Bilder verwarf es für immer. Seine Aufgabe macht variantenbild_galerie.py (Block «BILD JE AUSFÜHRUNG»).
+  for N in cj_bild_backfill cj_kosten_backfill schulstart_import alt_text_backfill frosch_maske_import; do
     if [ "$VORRANGZEIT" = "1" ] && [ "$N" != "cj_kosten_backfill" ]; then
       # 01.10.2026 (Grow, «fülle bilder»): cj_bild_backfill darf ins Fenster — ausserhalb verbraucht der Grind das CJ-Tageslimit
       # bis zum Abend (gemessen: Eimer leer ab ~18:40, Lauf kam seit Stunden nicht über 14 Produkte). Nur cj_variantenbild wartet.
@@ -3196,6 +3198,19 @@ fi
         timeout 2400 python3 automation/geliefert.py --messen pakete 240 | tail -1; \
         timeout 600 python3 automation/geliefert.py --pakete | tail -1" 9>&- & )
     if tail -n 8 "$GL" 2>/dev/null | grep -q "Traceback\|Error"; then echo "$(date -u +%H:%M) ⚠️ geliefert: letzter Lauf mit Fehler ($GL)"; else echo "$(date -u +%H:%M) geliefert gestartet"; fi
+  fi
+  # 🎯 BILD JE AUSFÜHRUNG (31.12.2026): Gemessen zeigten rund 4'300 aktive Artikel bei der Farb- oder Modellwahl kein eigenes Bild, 914 trugen vorn ein Bild
+  # von Ware, die niemand schickt. EIN Export (kostet keine Abfragepunkte) für zwei Läufe: variantenbild_galerie.py verknüpft Ausführungen mit Bildern,
+  # die schon in der Galerie liegen (Beleg: Dateiname beim Lieferanten je SKU); titelbild_ausfuehrung.py stellt das Bild der gelieferten Ware nach vorn.
+  # Beide führen ein Ledger. Nach «FERTIG BILD-JE» 20 Stunden Ruhe, nach einem Abbruch (Container-Neustart) schon nach einer Stunde weiter.
+  BJ=/tmp/bild_je_ausfuehrung.log; BJA=$(( $(date +%s) - $(stat -c %Y "$BJ" 2>/dev/null || echo 0) ))
+  if [ -f "$REPO/automation/variantenbild_galerie.py" ] && { [ "$BJA" -gt 72000 ] || { [ "$BJA" -gt 3300 ] && ! tail -n 2 "$BJ" 2>/dev/null | grep -q "^FERTIG BILD-JE"; }; } \
+     && ! ps -eo args --no-headers | awk '$1 ~ /python3$/ && $2 ~ /variantenbild_galerie\.py$/ {n++} END {exit(n?0:1)}'; then
+    touch "$BJ"
+    ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_bild_je.lock; flock -n 9 || exit 0; exec >> \"$BJ\" 2>&1; echo \"START \$(date -u +%FT%TZ)\"; E=/tmp/bild_je_ausfuehrung.jsonl; \
+        if [ ! -s \$E ] || [ \$(( \$(date +%s) - \$(stat -c %Y \$E) )) -gt 43200 ]; then timeout 1800 python3 automation/variantenbild_galerie.py --nur-export \$E.teil && mv \$E.teil \$E || exit 0; fi; \
+        SCHARF=1 WORKER=4 timeout 9000 python3 automation/variantenbild_galerie.py --export \$E --cap 1500 && SCHARF=1 timeout 5400 python3 automation/titelbild_ausfuehrung.py --export \$E && echo \"FERTIG BILD-JE \$(date -u +%FT%TZ)\"" 9>&- & )
+    if tail -n 8 "$BJ" 2>/dev/null | grep -q "Traceback\|Error"; then echo "$(date -u +%H:%M) ⚠️ bild_je_ausfuehrung: letzter Lauf mit Fehler ($BJ)"; else echo "$(date -u +%H:%M) bild_je_ausfuehrung gestartet"; fi
   fi
   # 🎨 AUSWAHL NACHRÜSTEN (08.10.2026, Betreiber am «Adventskalender Geschenkbox»: «rot oder pink auswahl, checke das auch bei
   # anderen produkten»). Die Klassenliste oben (5'511 aktive mit EINER Variante, deren Text eine Wahl verspricht — seit heute
