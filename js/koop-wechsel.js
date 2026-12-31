@@ -13,6 +13,7 @@
     bruecke: ["Wortbrücke", null, null, null, "B"],
     wort: ["Wort des Tages", null, null, null, "W"],
     versteck: ["Versteck dich 3D", null, null, null, "🌴"],
+    cityempire: ["City Empire", null, null, null, "🏙️"],
     kritzelblitz: ["Kritzelblitz", null, null, null, "✏️"],
     minigolf: ["Alpengolf", null, null, null, "⛳"],
     lebenspfad: ["Lebenspfad", null, null, null, "🎲"],
@@ -79,6 +80,7 @@
   }
   function path(key) {
     if (Object.hasOwn(eigene,key)) return eigene[key][0];
+    if (key === "cityempire") return "/city-empire";
     if (key === "orbital") return "/neon-flug";
     if (Object.hasOwn(duelle, key)) return duelle[key];
     return minis.has(key)
@@ -461,7 +463,7 @@
             const w = f.contentWindow,
               d = w.document;
             if (
-              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "versteck" && o.key !== "minigolf" && o.key !== "kritzelblitz" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
+              (!Object.hasOwn(eigene,o.key) && !w.MP && o.key !== "versteck" && o.key !== "minigolf" && o.key !== "cityempire" && o.key !== "kritzelblitz" && !minis.has(o.key) && !Object.hasOwn(duelle, o.key)) ||
               w.location.pathname.replace(/\.html$/, "") !== path(o.key)
             )
               throw Error();
@@ -516,7 +518,7 @@
               // Das Spiel baut seine eigene Verbindung auf. Der Rahmen steuert nur den Wechsel.
             } else if (Object.hasOwn(duelle, o.key)) {
               duell(o, w, s);
-            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "versteck" || o.key === "minigolf" || o.key === "kritzelblitz") {
+            } else if (minis.has(o.key) || o.key === "lebenspfad" || o.key === "versteck" || o.key === "minigolf" || o.key === "cityempire" || o.key === "kritzelblitz") {
               if (initial === "spiele-duell" && w.MiniSound?.bus) {
                 w.MiniSound.bus.music = 0;
                 w.MiniSound.bus.mix();

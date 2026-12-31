@@ -26,6 +26,7 @@
     tempel: { n: "Tempel der Zwei", p: "/tempel-kampagne.html", max: 2, c: 4 },
     rift: { n: "Rift Rush", p: "/rift-rush.html", max: 4, c: 6 },
     versteck: { n: "Versteck dich 3D", p: "/versteck.html", max: 2, t: 1 },
+    cityempire: { n: "City Empire", p: "/city-empire.html", max: 2, t: 1 },
     kritzelblitz: { n: "Kritzelblitz", p: "/kritzelblitz.html", max: 2, t: 1 },
     minigolf: { n: "Alpengolf", p: "/minigolf.html", max: 2, t: 1 },
     lebenspfad: { n: "Lebenspfad", p: "/lebenspfad.html", max: 4, c: 4 },
