@@ -773,3 +773,4 @@ gid://shopify/Product/15427282207105	Rot
 gid://shopify/Product/15427283878273	Blau
 gid://shopify/Product/15412902855041	Weiss
 gid://shopify/Product/16640741048711	Grau
+gid://shopify/Product/16864498909575	Gold

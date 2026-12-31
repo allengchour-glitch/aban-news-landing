@@ -2766,6 +2766,24 @@
    "termin_utc": "2027-01-07T13:40:00Z",
    "versuche": 1
   },
+  "pin-20270107T1610": {
+   "basis_utc": "2027-01-07T16:10:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "notizbuch-aus-wasserbuffelleder-mit-fullfederh",
+    "pid:16817750933895"
+   ],
+   "letzter_versuch": "2026-12-31T16:13:59Z",
+   "mc_ids": [
+    496416184
+   ],
+   "reserviert_um": "2026-12-31T16:13:59Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-07T16:10:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -6793,6 +6811,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-31T15:43:59Z",
+ "stand": "2026-12-31T16:15:02Z",
  "version": 1
 }

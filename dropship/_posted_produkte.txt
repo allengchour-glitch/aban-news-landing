@@ -1934,3 +1934,5 @@ pid:16798986043783
 slug:rollkragenkleid-mit-langen-armeln-schmal-gesch
 pid:15516107276673
 slug:cardigan-mit-print-und-minimalistischer-jupe
+pid:16817750933895
+slug:notizbuch-aus-wasserbuffelleder-mit-fullfederh
