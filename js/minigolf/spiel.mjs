@@ -1,7 +1,7 @@
-import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt,ballkontakt} from './physik.mjs?v=ec0e1fc940ab';
-import {szene,farben} from './bild.mjs?v=d6e7814e6850';
+import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt,ballkontakt} from './physik.mjs?v=6b12e1a3126b';
+import {szene,farben} from './bild.mjs?v=8e7285596d22';
 import {geraeusch} from './klang.mjs?v=3';
-import {platz as golfplatz} from './platz.mjs?v=c65eaf55618b';
+import {platz as golfplatz} from './platz.mjs?v=a78ce84440ab';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -122,16 +122,16 @@ function zurueck(){
 function hilfe(){
  zeige('Steuerung',text('↔ Wische seitwärts zum Zielen. Hebe den Finger, wenn die Linie stimmt.'),
  text('↓ Ziehe den Ball oder die Bahn nach unten. Je weiter du ziehst, desto stärker der Schlag. Loslassen schlägt. Zurück zum Startpunkt bricht ab.'),
- text('Die Übersicht zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
+ text(bahn().xxl?'Unter Kamera zeigt „Ganze Bahn“ den Weg zum Loch. „Ball“ folgt deinem Schlag.':'Die Übersicht zeigt die ganze Bahn. Person folgt deiner Figur. In der Ego-Sicht ziehst du für einen geraden Schlag genau nach unten.'),
  text('Die Farbe am Ball zeigt die Kraft. Drall krümmt den Lauf. Mit der Tastatur zielst und dosierst du mit den Pfeiltasten und schlägst mit der Leertaste.'),
- text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach acht Schlägen endet die Bahn für dich.'),
+ text('Ein zu schneller Ball rollt übers Loch. Im Wasser zählt der Schlag und du kehrst zum Abschlagspunkt zurück. Nach '+(bahn().xxl?'18':'acht')+' Schlägen endet die Bahn für dich.'),
  text(parallel()?'Ihr spielt gleichzeitig ohne Ballkontakt. Am Ende gewinnt die kleinste Summe.':'Spielt reihum. Ab dem ersten eigenen Schlag kann dein Ball angestoßen und sogar eingelocht werden. Am Ende gewinnt die kleinste Summe.'),
  knopf('Verstanden',()=>{},true));
 }
 $('los').onclick=()=>{if(!ball&&!finger){hilfe();$('los').blur()}};
 $('hilfe').onclick=()=>$('optionen').showModal();
 $('regeln').onclick=()=>{$('optionen').close();hilfe()};
-const meister=welten[5],reisen=[...welten.slice(0,5),tropen,meister];
+const meister=welten[5],riesen=welten.slice(6),reisen=[...welten.slice(0,5),tropen,meister,...riesen];
 const reiseziel=k=>k===tropen?'Tropen':k[0].titel;
 // Die Trainingsbahn hat eine eigene Wertung. Ein einzelnes Loch darf nie die Tourbestzeit ersetzen.
 let training=null;
@@ -163,7 +163,7 @@ function weltwahl(){
   taste.dataset.welt=i;
   if(k===tropen)taste.id='insel';
   const info=document.createElement('small');
-  info.textContent=(k===meister?'Experte · ':'')+'9 Bahnen · Par '+k.reduce((n,b)=>n+b.par,0);
+  info.textContent=(k===meister?'Experte · ':k[0].xxl?'XXL · ':'')+'9 Bahnen · Par '+k.reduce((n,b)=>n+b.par,0);
   taste.append(info);liste.append(taste);
  });
  zeige('Welten',liste,knopf('Zurück',()=>{if(aktiv&&ende())ergebnis()}));
@@ -240,6 +240,13 @@ function ergebnis(){
     training=[ueben];start(namen,training);
   }));
  }
+ if(fertig&&(!raum||platz===0)&&bahnen!==training){
+  const weiter=riesen[(riesen.indexOf(bahnen)+1)%riesen.length];
+  teil.push(knopf('Weiter XXL · '+reiseziel(weiter),()=>{
+   if(raum)serie++;
+   start(namen,weiter);sync();
+  },true));
+ }
  if(fertig&&parallel()&&platz===0)teil.push(knopf('Andere Welt',weltwahl,true));
  if(!raum||platz===0)teil.push(knopf(fertig?'Noch eine Tour':'Weiter · '+bahnen[stand.nr+1].name,()=>{
   if(!ende())return;
@@ -266,7 +273,12 @@ function naechste(nr){
  stand=neu(nr,namen.length);if(parallel())stand.wer=platz;folge++;ball=null;wartet=false;spur=[];funken=[];fenster.close();$('info').hidden=true;aufzug=0;
  bauen();richten();hud();
 }
-function bauen(){umgebung(!!bahn().tropen||!!bahn().titel);bild.bauen(bahn());linie()}
+function bauen(){
+ const gross=bahn().xxl;
+ $('gesamt').hidden=!gross;
+ $('folge').textContent=gross?'Ball':'Übersicht';
+ if(!gross&&$('gesamt').getAttribute('aria-pressed')==='true')$('folge').click();
+ umgebung(!!bahn().tropen||!!bahn().titel);bild.bauen(bahn());linie()}
 function richten(){
  const [x,z]=dran().pos,[a,c]=bahn().ziel;
  aim=[Math.atan2(a-x,z-c),Math.max(9,Math.round(15*Math.sqrt(Math.hypot(a-x,c-z)))),0];linie();
@@ -297,7 +309,7 @@ function hud(){
  const wahl=raum&&platz===0&&bahnen===tour&&!stand.nr&&!ball&&!dran().zahl;
  $('kurse').hidden=!wahl;$('duotropen').disabled=$('duocup').disabled=!verbunden;$('tipp').hidden=!!wahl;
  $('zug').textContent=parallel()&&dran().aus&&verbunden&&!ende()?(dran().loch?'Im Ziel':'Limit erreicht'):!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
- $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':b.titel?b.titel+' · '+(b.welt===4?'Leichte Schwerkraft':b.teile.some(o=>o[0]==='tor')?'Portal nutzen':b.teile.some(o=>o[0]==='rampe')?'Über die Rampe':b.teile.some(o=>o[0]==='loop')?'Looping':b.tipp.split(',')[0]):b.tropen?['Rechts außen um die Sperre.','Links vorbei, dann über die Bande.','Mit Schwung über die Lagune.','In Etappen durch die Kurven.','Der linke Tunnel kürzt ab.','Schwung für den Gipfel sparen.','Gerade durch den Looping.','Links springen, rechts vorbei.','Rechts liegt das erste Portal.'][b.nr]:b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
+ $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':b.xxl?b.titel+' · '+Math.round(Math.hypot(b.ziel[0]-dran().pos[0],b.ziel[1]-dran().pos[1]))+' m zum Loch':b.titel?b.titel+' · '+(b.welt===4?'Leichte Schwerkraft':b.teile.some(o=>o[0]==='tor')?'Portal nutzen':b.teile.some(o=>o[0]==='rampe')?'Über die Rampe':b.teile.some(o=>o[0]==='loop')?'Looping':b.tipp.split(',')[0]):b.tropen?['Rechts außen um die Sperre.','Links vorbei, dann über die Bande.','Mit Schwung über die Lagune.','In Etappen durch die Kurven.','Der linke Tunnel kürzt ab.','Schwung für den Gipfel sparen.','Gerade durch den Looping.','Links springen, rechts vorbei.','Rechts liegt das erste Portal.'][b.nr]:b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
  $('steuerung').disabled=!meins();tasten=false;linie();
 }
 function effekt(x,z,art){
@@ -496,7 +508,7 @@ addEventListener('keydown',e=>{
 // Jeder spielt seinen eigenen Ball. Die kurze Schlagliste erlaubt nach
 // Unterbrechungen eine deterministische Wiederholung ohne Positionsdaten.
 let serie=0,protokoll=[[],[]],gegner=null,abgespielt=0,letzterAbgleich=0;
-function parallel(){return !!raum&&bahnen!==tour&&bahnen!==meister}
+function parallel(){return !!raum&&bahnen!==tour&&bahnen!==meister&&!bahn().xxl}
 function cupStart(kurs){
  if(!raum||!verbunden||platz!==0||ball||stand.nr||dran().zahl||parallel())return;
  unterbrechen();start(namen,kurs);sync();
@@ -516,7 +528,7 @@ function gueltig(liste){return Array.isArray(liste)&&liste.length<=limit&&liste.
 function cupEmpfang(m){
  const kurs=m.welt==null?(m.insel?tropen:gipfel):Number.isInteger(m.welt)&&welten[m.welt];
  const r=m.serie??0;
- if(kurs===meister||!kurs||!Number.isSafeInteger(r)||r<serie||(platz===0&&r!==serie))return;
+ if(kurs===meister||kurs?.[0]?.xxl||!kurs||!Number.isSafeInteger(r)||r<serie||(platz===0&&r!==serie))return;
  if(r===serie&&parallel()&&kurs!==bahnen)return;
  if(!kurs[m.nr]||!Number.isInteger(m.nr)||!gueltig(m.zuege))return;
  if(platz===1){
@@ -542,7 +554,7 @@ function cupEmpfang(m){
  if(m.zuege.length>protokoll[fremd].length)protokoll[fremd]=m.zuege;
 }
 function abschliessen(p,k){
- p.pos=[k.x,k.z];p.loch=!!k.loch;p.aus=p.loch||p.zahl>=limit;
+ p.pos=[k.x,k.z];p.loch=!!k.loch;p.aus=p.loch||p.zahl>=(bahn().xxl?18:limit);
 }
 function cupEnde(){
  if(!ende()||punkte[stand.nr])return;
@@ -567,11 +579,11 @@ function mitspielen(t){
 // Der Gastgeber entscheidet die Reihenfolge. Nach dem Schuss gleicht der Gast seinen Stand ab.
 function sync(){
  if(parallel()){cupSenden();return}
- if(raum&&platz===0&&!ball)raum.send({art:'stand',serie,meister:bahnen===meister,folge,stand,punkte,namen,aim});
+ if(raum&&platz===0&&!ball)raum.send({art:'stand',serie,xxl:riesen.indexOf(bahnen),meister:bahnen===meister,folge,stand,punkte,namen,aim});
 }
 function passt(a){return Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)&&Math.abs(a[0])<100&&Number.isInteger(a[1])&&a[1]>0&&a[1]<=100&&[-1,0,1].includes(a[2])}
 function uebernehmen(m){
- const kurs=m.meister===true?meister:tour;
+ const kurs=Number.isInteger(m.xxl)&&riesen[m.xxl]|| (m.meister===true?meister:tour);
  const r=m.serie??0;
  if(!Number.isSafeInteger(r)||r<serie||(r===serie&&(parallel()||m.folge<folge))||!m.stand||!kurs[m.stand.nr]||!Array.isArray(m.stand.balls)||m.stand.balls.length!==2||!passt(m.aim)||!Array.isArray(m.punkte)||!Array.isArray(m.namen))return;
  const laden=kurs!==bahnen||!aktiv||stand.nr!==m.stand.nr,neu=m.folge!==folge||laden;
