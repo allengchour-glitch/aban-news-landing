@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#1c1646">
 <title>Kritzelblitz · Zeichnen und raten | aban Arcade</title>
 <meta name="description" content="Zeichne und rate gemeinsam mit Freunden oder errate im Solospiel, was Strich für Strich entsteht. Sechs Runden direkt im Browser.">
 <link rel="icon" href="/favicon.svg">
 <link rel="canonical" href="https://abannews.com/kritzelblitz">
-<link rel="stylesheet" href="/assets/kritzelblitz/spiel.css?v=3">
-<script type="module" src="/js/kritzelblitz/spiel.mjs?v=3308392a22fa"></script>
+<link rel="stylesheet" href="/assets/kritzelblitz/spiel.css?v=d5d63cb6592b">
+<script type="module" src="/js/kritzelblitz/spiel.mjs?v=a7a4a02d12c3"></script>
 <script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
@@ -32,7 +32,7 @@
 <a id="public" class="gold" href="/spiele.html?suche=kritzelblitz">Öffentlich spielen</a>
 <a id="online" href="/spiele.html?einladen=kritzelblitz">Freunde einladen</a>
 <button id="solo">Solo raten</button>
-<small>6 Runden · 45 Sekunden</small><small id="rekord"></small>
+<small>6 Runden · 60 Sekunden pro Runde</small><small id="rekord"></small>
 </section>
 <section id="spiel" hidden>
 <div class="zeile"><b id="runde"></b><strong id="zeit"></strong><b id="stand"></b></div>
@@ -40,16 +40,15 @@
 <h2 id="auftrag"></h2>
 <div id="regel" hidden>
 <select id="modus" aria-label="Zeichenregel für diese Runde" hidden>
-<option value="normal">Klassisch · 45 s</option>
-<option value="drei">Drei Striche · +75 P.</option>
+<option value="normal">Klassisch · 60 s</option>
 <option value="blind">Geistertinte · +100 P.</option>
-<option value="blitz">Blitz · 15 s · +150 P.</option>
+<option value="blitz">Ohne Tipps · +150 P.</option>
 </select>
 <strong id="regeltext" hidden></strong>
 </div>
 <div id="papier"><canvas width="900" height="675" aria-label="Zeichenfläche"></canvas><div id="wahl" hidden></div></div>
 <p id="meldung" role="status"></p>
-<div id="werkzeuge" hidden><div id="farben"></div><div class="zeile"><button id="dicke">Dünn</button><button id="undo">Zurück</button><button id="leer">Leeren</button></div></div>
+<div id="werkzeuge" hidden><div id="farben"></div><div class="zeile"><button id="dicke">Dünn</button><button id="undo" aria-label="Rückgängig">↶</button><button id="redo" aria-label="Wiederholen">↷</button><button id="leer">Leeren</button></div></div>
 <form id="raten" hidden><input aria-label="Lösung" placeholder="Dein Tipp" maxlength="32" autocomplete="off" autocapitalize="off" enterkeyhint="send" required><button class="gold">Raten</button></form>
 <div id="antworten" hidden></div>
 <button class="gold" id="weiter" hidden>Weiter</button>

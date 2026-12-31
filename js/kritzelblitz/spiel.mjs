@@ -45,22 +45,26 @@ const send=(art,daten={})=>{if(online)kanal.send({art,nr,...daten})};
 const text=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ü/g,'ue').replace(/ö/g,'oe').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
 const regeln={
  normal:{name:'Klassisch',bonus:0,info:'Zeichne ohne Buchstaben.'},
- drei:{name:'Drei Striche',bonus:75,info:'Nur dreimal ansetzen. Jeder Strich zählt.'},
- blind:{name:'Geistertinte',bonus:100,info:'Beim Abheben verschwindet der Strich nur für dich.'},
- blitz:{name:'Blitz',bonus:150,info:'15 Sekunden. Keine Buchstabentipps.'}
+ blind:{name:'Geistertinte',bonus:100,info:'Deine Linien verschwinden nur für dich.'},
+ blitz:{name:'Ohne Tipps',bonus:150,info:'Keine Buchstabenhilfe.'}
 };
-let modus='normal',striche=0;
-const sekunden=()=>kanal?(modus==='blitz'?15:45):12-nr%6;
+let modus='normal',schnell=false,gesendet=0,laengeAlt=0;
+const sekunden=()=>60;
+const MAX=12000;
+let verlauf=[],zurueck=[];
+function werkzeug(){
+ $('undo').disabled=!verlauf.length;
+ $('leer').disabled=!liste.length;
+ $('redo').disabled=!zurueck.length;
+}
 function regel(){
- const wahl=phase==='wahl' && male(),drei=modus==='drei',aktiv=phase==='spiel';
- $('regel').hidden=!kanal;
+ const wahl=phase==='wahl' && male(),aktiv=phase==='spiel';
+ $('regel').hidden=!kanal||(!wahl&&modus==='normal')||phase==='ende';
  $('modus').hidden=!wahl;
  $('modus').value=modus;
  $('regeltext').hidden=wahl;
- $('regeltext').textContent=regeln[modus].name+(drei && aktiv?' · '+(3-striche)+' übrig':regeln[modus].bonus && phase!=='ende'?' · +'+regeln[modus].bonus+' P. möglich':'');
- $('undo').disabled=$('leer').disabled=drei;
- $('farben').lastElementChild.hidden=drei;
- if(drei && farbe===6)waehle(0);
+ $('regeltext').textContent=regeln[modus].name+(regeln[modus].bonus?' · +'+regeln[modus].bonus+' P.':'');
+ werkzeug();
  blatt.classList.toggle('blind',aktiv && male() && modus==='blind' && finger===null);
 }
 $('modus').onchange=()=>{
@@ -68,9 +72,13 @@ $('modus').onchange=()=>{
  modus=$('modus').value;rest=sekunden()*1000;sicht();stand();
 };
 function zeigeZeit(){
- $('zeit').textContent=Math.ceil(rest/1000)+' s';
+ const zeit=Math.ceil(rest/1000)+' s';
+ if($('zeit').textContent!==zeit){
+  $('zeit').textContent=zeit;
+  $('zeit').classList.toggle('knapp',rest<=10000);
+ }
  $('balken').style.transform='scaleX('+rest/(sekunden()*1000)+')';
- $('balken').style.background=rest<5000?'#ff787c':'#56ebcf';
+ $('balken').style.background=rest<=10000?'#ff787c':'#56ebcf';
 }
 function sicht(){
  regel();
@@ -94,11 +102,23 @@ function sicht(){
  }
  zeigeZeit();
 }
+// Je zwei Mittelpunkte über den gemessenen Fingerpunkt verbinden.
 function strich(s,von=2){
+ const radieren=s[0]===6;
+ stift.globalCompositeOperation=radieren?'destination-out':'source-over';
  stift.strokeStyle=farben[s[0]];stift.lineWidth=s[1];stift.lineJoin=stift.lineCap='round';
- stift.beginPath();stift.moveTo(s[von],s[von+1]);stift.lineTo(s[von]+.01,s[von+1]);
- for(let j=von+2;j<s.length;j+=2)stift.lineTo(s[j],s[j+1]);
+ stift.beginPath();
+ if(von===2){
+  stift.moveTo(s[2],s[3]);stift.lineTo(s[2]+.01,s[3]);
+  von=4;
+ }else if(von===4)stift.moveTo(s[2],s[3]);
+ else stift.moveTo((s[von-4]+s[von-2])/2,(s[von-3]+s[von-1])/2);
+ for(let j=von;j<s.length;j+=2){
+  const x=s[j-2],y=s[j-1];
+  stift.quadraticCurveTo(x,y,(x+s[j])/2,(y+s[j+1])/2);
+ }
  stift.stroke();
+ stift.globalCompositeOperation='source-over';
 }
 function zeichnen(){
  stift.clearRect(0,0,900,675);
@@ -110,48 +130,75 @@ function waehle(i){
 }
 farben.forEach((f,i)=>{
  const b=taste($('farben'),'',()=>waehle(i));b.style.background=f;
+ if(i===6)b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211c42" stroke-width="2" aria-hidden="true"><path d="M3 14 14 3l7 7-10 10H8zM8 9l7 7M9 20h13"/></svg>';
  b.setAttribute('aria-label',['Tinte','Rot','Orange','Grün','Blau','Violett','Radierer'][i]);
 });
 waehle(0);
 $('dicke').onclick=()=>{dick=dick===9?24:9;$('dicke').textContent=dick===9?'Dünn':'Dick'};
-function korrektur(alles){
- if(!male()||phase!=='spiel'||modus==='drei')return;
- finger=null;if(alles)liste=[];else liste.pop();
- anzahl=liste.reduce((n,s)=>n+s.length/2-1,0);zeichnen();neu=true;
+function korrektur(aktion){
+ if(!male()||phase!=='spiel'||finger!==null)return;
+ if(aktion==='leer'){
+  if(!liste.length)return;
+  verlauf.push({blatt:liste});
+  liste=[];zurueck=[];
+ }else if(aktion==='undo'){
+  const schritt=verlauf.pop();
+  if(!schritt)return;
+  if(schritt.blatt)liste=schritt.blatt;
+  else liste.pop();
+  zurueck.push(schritt);
+ }else{
+  const schritt=zurueck.pop();
+  if(!schritt)return;
+  if(schritt.blatt)liste=[];
+  else liste.push(schritt.linie);
+  verlauf.push(schritt);
+ }
+ anzahl=liste.reduce((n,s)=>n+s.length/2-1,0);
+ zeichnen();werkzeug();stand();
 }
-$('undo').onclick=()=>korrektur(false);$('leer').onclick=()=>korrektur(true);
-function punkt(e){
- if(e.pointerId!==finger)return;
- const r=blatt.getBoundingClientRect(),s=liste.at(-1);
- const x=Math.round(900*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)));
- const y=Math.round(675*Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));
- if(s.length>2&&Math.hypot(x-s.at(-2),y-s.at(-1))<4)return;
- if(anzahl>=1600)return;
- const von=Math.max(2,s.length-2);s.push(x,y);anzahl++;strich(s,von);neu=true;
- if(anzahl===1600)$('meldung').textContent='Blatt voll. Nimm einen Strich zurück.';
+for(const id of ['undo','redo','leer'])$(id).onclick=()=>korrektur(id);
+let rect;
+function punkt(e,ende=false){
+ const s=liste.at(-1);
+ const x=Math.round(900*Math.min(1,Math.max(0,(e.clientX-rect.left)/rect.width)));
+ const y=Math.round(675*Math.min(1,Math.max(0,(e.clientY-rect.top)/rect.height)));
+ if(s.length>2&&(!ende||s.length===4)&&Math.hypot(x-s.at(-2),y-s.at(-1))<2)return;
+ if(anzahl>=MAX){$('meldung').textContent='Blatt voll. Nimm eine Linie zurück.';return}
+ const von=s.length;
+ s.push(x,y);anzahl++;
+ // Den Endpunkt wiederholen, damit die Kurve bis zur Fingerspitze reicht.
+ if(ende&&anzahl<MAX){s.push(x,y);anzahl++}
+ strich(s,von);neu=true;
 }
 blatt.onpointerdown=e=>{
- if(!frei()||!male()||phase!=='spiel'||finger!==null||e.button!==0||anzahl>=1600)return;
- if(modus==='drei' && striche>=3){$('meldung').textContent='Alle drei Striche verbraucht. Jetzt wird geraten!';return}
- if(modus==='drei')striche++;
- finger=e.pointerId;regel();blatt.setPointerCapture(finger);liste.push([farbe,farbe===6?48:dick]);punkt(e);
+ if(!frei()||!male()||phase!=='spiel'||finger!==null||e.button!==0||anzahl>=MAX)return;
+ rect=blatt.getBoundingClientRect();
+ finger=e.pointerId;blatt.setPointerCapture(finger);
+ zurueck=[];liste.push([farbe,farbe===6?48:dick]);
+ verlauf.push({linie:liste.at(-1)});punkt(e);regel();
 };
-blatt.onpointermove=punkt;
+blatt.onpointermove=e=>{
+ if(e.pointerId!==finger)return;
+ const gruppe=e.getCoalescedEvents?.();
+ if(gruppe?.length)for(const p of gruppe)punkt(p);
+ else punkt(e);
+};
 function abheben(e){
  if(e.pointerId!==finger)return;
+ if(e.type==='pointerup')punkt(e,true);
  finger=null;
  if(modus==='blind')stift.clearRect(0,0,900,675);
  regel();
 }
-blatt.onpointerup=e=>{punkt(e);abheben(e)};
-blatt.onpointercancel=blatt.onlostpointercapture=abheben;
+blatt.onpointerup=blatt.onpointercancel=blatt.onlostpointercapture=abheben;
 function leeren(){
- finger=null;liste=[];anzahl=0;tipp='';plus=0;wort='';maske='';version=0;neu=false;
+ finger=null;liste=[];verlauf=[];zurueck=[];gesendet=laengeAlt=anzahl=0;tipp='';plus=0;wort='';maske='';version=0;neu=false;
  $('raten').reset();$('wahl').replaceChildren();zeichnen();
 }
 function beginn(r){
- nr=r;striche=0;
- modus=kanal?['normal','normal','drei','drei','blind','blitz'][nr%6]:'normal';
+ nr=r;
+ modus='normal';
  leeren();if(nr%6===0){punkte=0;serie=0;benutzt=[]}
  rest=sekunden()*1000;phase='wahl';
  if(!kanal)return solo();
@@ -166,7 +213,7 @@ function beginn(r){
  sicht();
 }
 function hinweis(){
- const a=[...wort].map((c,i)=>c==='-'?'-':modus!=='blitz'&&(rest<20000&&i===0||rest<9000&&i===wort.length-1)?c:'_').join(' ');
+ const a=[...wort].map((c,i)=>c==='-'?'-':modus!=='blitz'&&(rest<30000&&i===0||rest<12000&&i===wort.length-1)?c:'_').join(' ');
  if(maske!==a){maske=a;neu=true;if(!male())$('auftrag').textContent=a}
 }
 function ende(richtig){
@@ -209,31 +256,61 @@ function vorlage(f){
 $('solo').onclick=()=>{klang();beginn(0)};
 
 // Der Zeichner führt die Runde. Erst bei der Auflösung geht das Wort über den Kanal.
-function stand(){
+function stand(teil=false){
  if(!online||!male()||nr<0)return;
- send('bild',{modus,striche,phase,punkte,plus,rest,maske,tipp,liste,version:++version,wort:phase==='ende'?wort:''});
+ const daten={linien:true,modus,phase,punkte,plus,rest,maske,tipp,version:++version,wort:phase==='ende'?wort:''};
+ if(teil&&schnell&&phase==='spiel'){
+  const anhang=gesendet?liste[gesendet-1].slice(laengeAlt):[];
+  send('linie',{...daten,ab:gesendet,offset:laengeAlt,anhang,liste:liste.slice(gesendet)});
+ }else send('bild',{...daten,liste});
+ gesendet=liste.length;laengeAlt=liste.at(-1)?.length||0;
  letzterStand=performance.now();neu=false;
+}
+let letzteBitte=-Infinity;
+function nachladen(){
+ if(performance.now()-letzteBitte<350)return;
+ letzteBitte=performance.now();send('abgleich');
 }
 function empfang(m){
  if(!m||!Number.isSafeInteger(m.nr))return;
  if(m.art==='da'){
+  schnell=m.linien===true;
   abwesend=!!m.weg;sicht();if(!abwesend&&male())stand();return;
  }
+ if(m.art==='bereit'){schnell=true;return}
+ if(m.art==='abgleich'&&m.nr===nr&&male()){stand();return}
  if(m.art==='weiter'&&m.nr===nr&&phase==='ende'&&!male()){beginn(nr+1);return}
  if(m.art==='tipp'&&m.nr===nr&&phase==='spiel'&&male()&&typeof m.wert==='string'){
   tipp=m.wert.slice(0,32);if(text(tipp)===text(wort))ende(true);else{sicht();stand()}return;
  }
- if(m.art!=='bild'||m.nr%2===platz||m.nr<nr||m.nr>nr+1||!['wahl','spiel','ende'].includes(m.phase))return;
+ const teil=m.art==='linie';
+ if((!teil&&m.art!=='bild')||m.nr%2===platz||m.nr<nr||m.nr>nr+1||!['wahl','spiel','ende'].includes(m.phase))return;
  if(m.nr===nr&&m.version<=version)return;
  if(![m.version,m.rest,m.punkte,m.plus].every(Number.isFinite)||![m.tipp,m.maske,m.wort].every(s=>typeof s==='string'&&s.length<=64))return;
- if(!Array.isArray(m.liste)||m.liste.length>1600)return;
+ if(!Array.isArray(m.liste)||m.liste.length>MAX||!Object.hasOwn(regeln,m.modus??'normal')&&m.modus!=='drei')return;
  let summe=0;
- for(const s of m.liste){
-  if(!Array.isArray(s)||s.length<4||s.length%2||(summe+=s.length)>6400||!s.every(Number.isFinite)||!farben[s[0]]||![9,24,48].includes(s[1]))return;
+ if(teil){
+  if(m.nr!==nr||phase!=='spiel'||m.phase!=='spiel'||m.version!==version+1||m.ab!==liste.length||m.offset!==(liste.at(-1)?.length||0)){nachladen();return}
+  if(!Array.isArray(m.anhang)||m.anhang.length%2||(!m.ab&&m.anhang.length)||m.anhang.length>MAX*2||!m.anhang.every(Number.isFinite))return;
+  summe=anzahl+m.anhang.length/2;
  }
- if(!Object.hasOwn(regeln,m.modus??'normal') || !Number.isInteger(m.striche??0) || m.striche<0 || m.striche>3)return;
+ for(const s of m.liste){
+  if(!Array.isArray(s)||s.length<4||s.length%2||(summe+=s.length/2-1)>MAX||!s.every(Number.isFinite)||!farben[s[0]]||![9,24,48].includes(s[1]))return;
+ }
+ if(summe>MAX)return;
+ if(m.linien&&!schnell){schnell=true;send('bereit')}
  if(m.nr!==nr){nr=m.nr;leeren();if(nr%6===0)benutzt=[]}
- modus=m.modus??'normal';striche=m.striche??0;
+ modus=m.modus==='drei'?'normal':m.modus??'normal';
+ if(teil){
+  if(m.anhang.length){
+   const s=liste.at(-1);s.push(...m.anhang);strich(s,m.offset);
+  }
+  for(const s of m.liste){liste.push(s);strich(s)}
+  anzahl=summe;version=m.version;rest=m.rest;
+  if(maske!==m.maske){maske=m.maske;$('auftrag').textContent=maske}
+  return;
+ }
+ anzahl=summe;
  const wechsel=phase!==m.phase;
  version=m.version;phase=m.phase;punkte=m.punkte;plus=m.plus;rest=m.rest;tipp=m.tipp;maske=m.maske;wort=m.wort;liste=m.liste;
  if(wechsel&&phase==='ende'){serie=plus?(nr%6?serie+1:1):0;if(plus>0)globalThis.Sternpass?.punkt();benutzt.push(wort);document.activeElement.blur();klang(plus?740:170)}
@@ -243,7 +320,7 @@ function melden(){
  weg=document.hidden;finger=null;
  if(male() && modus==='blind' && phase==='spiel')stift.clearRect(0,0,900,675);
  letztes=performance.now();
- if(kanal){send('da',{weg});if(!weg&&male())stand();sicht()}
+ if(kanal){send('da',{weg,linien:true});if(!weg&&male())stand();sicht()}
 }
 window.KoopStart=s=>{
  document.body.classList.add('team');
@@ -268,10 +345,10 @@ function takt(t){
  if(weg||document.hidden||kanal&&!frei())return;
  if(phase==='solo'||phase==='spiel'){
   rest=Math.max(0,rest-dt);zeigeZeit();
-  if(phase==='solo')vorlage(Math.min(1,(1-rest/(sekunden()*1000))/.8));
+  if(phase==='solo')vorlage(Math.min(1,(60000-rest)/12000));
   else if(male())hinweis();
   if(!rest&&male())ende(false);
  }
- if(online&&male()&&t-letzterStand>(neu?90:phase==='spiel'?1800:7000))stand();
+ if(online&&male()&&t-letzterStand>(neu?(schnell?30:90):phase==='spiel'?1800:7000))stand(true);
 }
 requestAnimationFrame(takt);
