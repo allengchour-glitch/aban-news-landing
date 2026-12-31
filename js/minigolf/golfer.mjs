@@ -27,9 +27,10 @@ export function golfer({T,gruppe,mesh,oval,schatten},welt){
   ['#ffcc9e','#3976cf','#8b4826'],['#f1bb8a','#ae5290','#614133']
  ];
  let zuletzt=-1;
- function wechsel(i){
-  if(i===zuletzt)return;
-  zuletzt=i;
+ function wechsel(i,set=0){
+  if(i+4*set===zuletzt)return;
+  zuletzt=i+4*set;
+  farben[8].set(['#adcdd6','#ffc252','#89edee','#e6a4ff'][set]);
   const [haut,trikot,haar]=kleidung[i];
   farben[1].set(haut);farben[3].set(trikot);farben[5].set(haar);
   for(const {v,rgb} of netze){

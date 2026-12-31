@@ -226,3 +226,7 @@ main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304
 #park .zeile:has(#parkEinladen:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #park .zeile:has(#parkEinladen:not([hidden])) button{min-height:38px}
 #parkEinladen{color:#123933;background:#95f3d2}
+
+#filmStop{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--oben) + 85px);white-space:nowrap;background:#113931ed;color:white;z-index:8}
+.park #parkTitel{white-space:nowrap;min-width:0;font-size:14px}
+#park #station{overflow-wrap:anywhere;font-size:clamp(16px,4.7vw,21px)}
