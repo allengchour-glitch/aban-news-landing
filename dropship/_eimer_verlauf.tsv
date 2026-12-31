@@ -636,3 +636,4 @@
 2026-12-31T03:10:30Z	up165min	DAUERZUSTAND	min1334	med1584	max1861	von2000	frei	3Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-31T03:30:01Z	up184min	DAUERZUSTAND	min1935	med1999	max1999	von2000	frei	3Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-31T03:50:07Z	up204min	DAUERZUSTAND	min1881	med1940	max1999	von2000	frei	3Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,website_hygiene_runner	aufseher
+2026-12-31T04:48:15Z	up22min	anlaufend	min1067	med1402	max1613	von2000	frei	6Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_verfuegbarkeit,cj_video_reel_engine,website_hygiene_runner	aufseher
