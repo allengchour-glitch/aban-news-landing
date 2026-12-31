@@ -225,7 +225,7 @@ section[id]{scroll-margin-top:76px}
 .kh-baustein p{margin:2px 0 0;color:var(--kh-mute);white-space:pre-wrap;overflow-wrap:anywhere}
 .kh-titel{font:700 clamp(30px,5vw,46px)/1.1 var(--kh-display);letter-spacing:-.02em;margin:0 0 16px}
 .kh-abstand{margin-top:32px}
-.kh-abstand-klein{margin-top:14px}
+.kh-abstand-klein,.kh-karte p.kh-abstand-klein{margin-top:14px}
 
 /* Nachbearbeiten und Drucken */
 .kh-nachbearbeiten{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
