@@ -1,4 +1,4 @@
-# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-30 04:20 UTC
+# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-31 01:25 UTC
 
 Regel: `automation/material_widerspruch.py` (Leder automatisch, Rest gemeldet). Geändert: 0 · Fehler: 0 · nur gemeldet: 4
 

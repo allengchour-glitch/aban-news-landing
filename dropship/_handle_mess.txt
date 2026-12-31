@@ -744,3 +744,6 @@ gid://shopify/Product/16806282920327	ledertasche-mit-schultergurt-in-rechteckige
 gid://shopify/Product/16817785504135	reisetasche-aus-pu-leder-30-zoll-808000	reisetasche-aus-kunstleder-mit-schuhfach-30-zoll-808000	301
 gid://shopify/Product/16861528916359	patentreifen-handtasche-aus-leder-e9c070	handtasche-in-lackoptik-mit-geflochtenen-henkeln-e9c070	301
 gid://shopify/Product/16861575872903	leinwandtasche-aus-echtem-leder-6b2003	hoher-shopper-aus-rindsleder-mit-langen-henkeln-6b2003	301
+gid://shopify/Product/16861713432967	vintage-geldclip-portemonnaie-aus-leder-961664	langes-portemonnaie-aus-rindsleder-mit-druckknopfen-961664	301
+gid://shopify/Product/16861746266503	u-form-massagekissen-mit-pu-leder-memory-foam-630300	nackenkissen-mit-massage-u-form-3-stufen-und-timer-630300	301
+gid://shopify/Product/16862224286087	lederschmuckdose-mit-gesteppter-kante-610500	schreibtisch-ablage-aus-rindsleder-20-14-cm-610500	301
