@@ -66,11 +66,32 @@
     dialog[open]{max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px);overscroll-behavior:contain}
     footer form{min-width:0}main{min-height:0}input{font-size:16px}
     .reihe span{min-width:0}header button{flex-shrink:0}
+    #mehr{display:none}
+    :host(.spielchat) #mehr{display:block;font-size:19px}
+    dialog.kurz{width:min(330px,88vw);border-radius:17px;box-shadow:0 6px 24px #03091855}
+    dialog.kurz::backdrop{background:transparent;backdrop-filter:none}
+    .kurz header,.kurz footer{padding:4px 7px;gap:4px}
+    .kurz #titel{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .kurz #titel small,.kurz header .gesicht,.kurz .autor .gesicht,.kurz .platz small,.kurz h3,.kurz .dezent,.kurz .datum{display:none}
+    .kurz main{padding:5px 8px}
+    .kurz button{min-height:38px}
+    .kurz .kontakt{padding:5px 9px;margin-bottom:5px;font-size:15px}
+    .kurz .raute,.kurz .gesicht{width:29px;height:29px;line-height:29px;font-size:17px;border-radius:10px}
+    .kurz .blase{padding:5px 9px;margin:4px 0;font-size:15px;max-width:96%}
+    .kurz .autor{margin-bottom:1px;gap:4px}
+    .kurz .stummschalten{min-height:27px}
+    .kurz .mitte{margin:5px auto}
+    .kurz form{gap:5px}
+    .kurz input{padding:8px;min-height:40px}
+    .kurz footer{flex:none;max-height:48%;overflow:auto}
+    .kurz footer button{padding:0 10px;font-size:14px}
+    .kurz footer small,.kurz #info{font-size:12px;line-height:1.2}
+    .kurz #info{padding:4px 7px}
     @media(max-height:450px){header,footer{padding:5px 9px}dialog{height:98dvh}main{padding:5px 12px}}
   `);
   dom.adoptedStyleSheets = [css];
   dom.innerHTML = `<button id="auf" aria-label="Postfach und Chat öffnen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-6 4v-4a4 4 0 0 1-3-4V7a4 4 0 0 1 4-4Z"/><path d="M7 9h10M7 13h6"/></svg><span>Postfach</span><b id="anz" aria-live="polite"></b></button>
-    <dialog aria-labelledby="titel"><header><button id="zur" aria-label="Zur Chatliste">‹</button><div id="titel"></div><button id="zu" aria-label="Chat schliessen">×</button></header>
+    <dialog aria-labelledby="titel"><header><button id="zur" aria-label="Zur Chatliste">‹</button><div id="titel"></div><button id="mehr" aria-label="Chat vergrößern">⤢</button><button id="zu" aria-label="Chat schliessen">×</button></header>
     <main></main><div id="info" role="status"></div><footer></footer></dialog>`;
   const $ = s => dom.querySelector(s), fenster = $("dialog"), feld = $("main"), fuss = $("footer");
   const el = (tag, text, cls="") => {
@@ -104,7 +125,7 @@
     else platzhalter.after(root);
     root.classList.toggle("spielchat",!!spiel||!!voll||!hub);
     root.classList.toggle("eingebettet",spiel);
-    if(offen)fenster.showModal();
+    if(offen){fenster.showModal();tastatur()}
   }
   new MutationObserver(position).observe(document.body,{attributes:true,attributeFilter:["inert","style"]});
   document.addEventListener("fullscreenchange",position);
@@ -128,14 +149,52 @@
     if(gezogen&&e.detail){e.stopImmediatePropagation();e.preventDefault()}
     gezogen=false;
   });
-  function tastatur(){
-    if(!fenster.open||!window.visualViewport)return;
-    const v=visualViewport;
-    fenster.style.height=Math.min(610,Math.max(130,v.height-16))+"px";
-    fenster.style.top=(v.offsetTop+(v.height-fenster.offsetHeight)/2)+"px";
-    fenster.style.marginBlock="0";
-    fenster.style.bottom="auto";
+  // Im Spiel bleibt die untere Hälfte für den Blick auf die Steuerung frei.
+  // Das modale Fenster fängt den ersten Tipp außerhalb ab, damit kein Schlag ausgelöst wird.
+  const duo=document.getElementById("duoChat");
+  function anpassen(dialog,mehr,log){
+    if(!dialog.open)return;
+    const imSpiel=root.classList.contains("spielchat");
+    const kurz=imSpiel&&!dialog.classList.contains("gross");
+    const v=window.visualViewport,h=v?.height||innerHeight,w=v?.width||innerWidth;
+    const oben=v?.offsetTop||0;
+    const unten=log.scrollHeight-log.scrollTop-log.clientHeight<35;
+    dialog.classList.toggle("kurz",kurz);
+    mehr.hidden=!imSpiel;
+    mehr.textContent=kurz?"⤢":"⤡";
+    mehr.setAttribute("aria-label",kurz?"Chat vergrößern":"Chat verkleinern");
+    if(kurz){
+      const hoehe=Math.min(260,Math.max(192,h*.34),h-14);
+      Object.assign(dialog.style,{position:"fixed",height:hoehe+"px",margin:"0",left:"auto",
+        right:"max(7px,env(safe-area-inset-right))",bottom:"auto",
+        top:"max("+(oben+7)+"px,env(safe-area-inset-top))",
+        maxHeight:"calc("+h+"px - 14px - env(safe-area-inset-top))",maxWidth:Math.max(0,w-14)+"px"});
+    }else{
+      for(const key of ["position","margin","left","right","bottom","top","height","maxHeight","maxWidth"])dialog.style[key]="";
+      dialog.style.maxHeight=Math.max(0,h-16)+"px";
+      if(dialog===fenster)dialog.style.height=Math.min(610,h-16)+"px";
+      dialog.style.marginBlock="0";
+      dialog.style.bottom="auto";
+      dialog.style.top=(oben+Math.max(0,(h-dialog.offsetHeight)/2))+"px";
+    }
+    if(unten)log.scrollTop=log.scrollHeight;
   }
+  function einrichten(dialog,mehr,log){
+    const messen=()=>anpassen(dialog,mehr,log);
+    mehr.onclick=()=>{dialog.classList.toggle("gross");messen()};
+    dialog.addEventListener("close",()=>{if(!dialog.open)dialog.classList.remove("gross")});
+    dialog.addEventListener("click",e=>{
+      if(e.target!==dialog||!dialog.classList.contains("kurz"))return;
+      const r=dialog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+    });
+    new MutationObserver(messen).observe(dialog,{attributes:true,attributeFilter:["open"]});
+    return messen;
+  }
+  const allgemein=einrichten(fenster,$("#mehr"),feld);
+  const privat=duo&&document.getElementById("duoMehr")?einrichten(duo,document.getElementById("duoMehr"),document.getElementById("duoLog")):null;
+  function tastatur(){allgemein();privat?.()}
+  window.addEventListener("resize",tastatur);
   window.visualViewport?.addEventListener("resize",tastatur);
   window.visualViewport?.addEventListener("scroll",tastatur);
   // Eingaben im Dialog dürfen nicht als Bewegungen im Spiel ankommen.
@@ -296,7 +355,7 @@
     signatur=stamp;
     const log=el("div","","platzlog");
     log.setAttribute("role","log");
-    if(!sichtbar.length) log.append(el("p","Noch keine Beiträge. Schreib die erste Nachricht, auch wenn du gerade allein bist.","mitte"));
+    if(!sichtbar.length) log.append(el("p","Noch keine Nachrichten.","mitte"));
     let tag="";
     for(const m of sichtbar) {
       const datum=new Date(m.zeit), d=datum.toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"});
@@ -330,13 +389,16 @@
       zeichnePlatz(r.beitraege);
       if($("#info").textContent.startsWith("Verlauf"))$("#info").textContent="";
     } catch {
-      if(g===generation&&aktiv===raum)$("#info").textContent="Verlauf gerade nicht erreichbar. Neuer Versuch in Kürze.";
+      if(g===generation&&aktiv===raum){
+        feld.querySelector(".laedt")?.remove();
+        $("#info").textContent="Verlauf offline · Neuer Versuch folgt";
+      }
     } finally {if(g===generation)abruf=false}
   }
   function platz() {
     aktiv=raum;generation++;abruf=false;beitraege=[];eigeneId="";signatur="";
     kopf("Chat für alle","Öffentlich · 100 Beiträge · 7 Tage");
-    feld.append(el("p","Verlauf wird geladen …","mitte"));
+    feld.append(el("p","Verlauf wird geladen …","mitte laedt"));
     if(wer){
       const form=el("form",""),input=el("input",""),send=el("button","Senden","gelb");
       input.maxLength=96;input.placeholder="An alle schreiben …";input.autocomplete="off";
@@ -411,14 +473,14 @@
   }
   function liste() {
     aktiv = "";
-    kopf("Postfach","Chat, Spielanfragen und Nachrichten");
+    kopf(root.classList.contains("spielchat")?"Chat":"Postfach","Chat, Spielanfragen und Nachrichten");
     const duo=document.getElementById("duoText");
     if(lobby && duo?.onclick && document.body.inert){
       feld.append(taste("Privater Raumchat",()=>{fenster.close();duo.click()},"kontakt"));
     }
     platzKnopf();
     if (!wer) {
-      feld.append(el("p","Geh online, um anderen eine Chat-Anfrage zu schicken. Dein Spitzname und deine Figur werden dann sichtbar.","mitte"));
+      if(!root.classList.contains("spielchat"))feld.append(el("p","Geh online, um anderen eine Chat-Anfrage zu schicken. Dein Spitzname und deine Figur werden dann sichtbar.","mitte"));
       if(!hub){spielAnmeldung();return}
       if (lobby) {
         const an=taste("Online gehen",async()=>{
@@ -438,7 +500,7 @@
     const alle = new Map();
     for (const q of Object.values(daten.liste).filter(d=>d.status)) alle.set(q.id,q);
     for (const q of (online().leute || personen)) if (!q.self && !alle.has(q.id)) alle.set(q.id,q);
-    if (!alle.size) feld.append(el("p","Gerade ist niemand für einen privaten Chat online. Im Chat für alle kannst du trotzdem schreiben.","mitte"));
+    if (!alle.size) feld.append(el("p","Niemand für einen privaten Chat online.","mitte"));
     for (const q of [...alle.values()].sort((x,y)=>Number(!!y.neu)-Number(!!x.neu))) {
       const b = taste("",()=>dialog(kontakt(q)),"reihe kontakt"), n=el("span",q.name);
       n.append(el("small",status[q.status] || online().SPIELE[q.spiel]?.n || "Online"));

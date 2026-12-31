@@ -213,6 +213,18 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 #notizAbbruch:not([hidden])~#notizSenden{background:#cbff57;color:#121719}
 #duoLog{max-height:32dvh}
 #duoChat h2{margin:0;font-size:20px}
+#duoMehr{margin-left:auto}
+#duoChat.kurz[open]{display:flex;flex-direction:column;gap:4px;padding:6px 9px;width:min(330px,88vw);border-radius:17px;box-shadow:0 6px 24px #03091855;overflow:auto}
+#duoChat.kurz::backdrop{background:transparent;backdrop-filter:none}
+#duoChat.kurz h2{font-size:16px}
+#duoChat.kurz .row{flex:none;gap:5px;margin:0}
+#duoChat.kurz button{min-height:38px;min-width:38px;padding:0 9px}
+#duoChat.kurz #duoLog{flex:1;min-height:48px;max-height:none;overscroll-behavior:contain}
+#duoChat.kurz #duoLog p{margin:4px 0;padding:5px 9px;font-size:15px}
+#duoChat.kurz #duoInput{flex:1;width:0;min-width:0;min-height:40px;padding:7px;font-size:16px}
+#duoChat.kurz :is(#duoEmoji,#notizFeld,#notizListe){display:none}
+#duoChat.kurz #duoHinweis:empty{display:none}
+#duoChat.kurz #duoHinweis{font-size:12px}
 #duoChat .row{justify-content:space-between}
 #duoLog{max-height:48dvh;overflow:auto;overflow-wrap:anywhere;min-height:65px}
 #duoLog p{padding:9px 12px;background:#252d46;border-radius:14px;white-space:pre-wrap}
@@ -299,7 +311,7 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <footer><a href="/spiele">← Alle AbanNews-Spiele</a><button id="installBtn" hidden>App installieren</button><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <div id="stimme" hidden><span id="sprachStatus" role="status"></span><div class="row">
 <button id="duoText">Chat</button><button id="duoWechsel">Spiel wechseln</button><button id="mikro">Sprachchat starten</button><button id="hoeren" hidden>Ton aus</button><button id="auflegen" hidden>Beenden</button><button id="fold" aria-label="Sprachmenü umschalten">−</button></div></div>
-<dialog id="duoChat" aria-label="Privater Raumchat"><div class="row"><h2>Nur ihr zwei</h2><button id="duoZu" aria-label="Chat schließen">✕</button></div>
+<dialog id="duoChat" aria-label="Privater Raumchat"><div class="row"><h2>Nur ihr zwei</h2><button id="duoMehr" aria-label="Chat vergrößern" hidden>⤢</button><button id="duoZu" aria-label="Chat schließen">✕</button></div>
 <div id="duoLog" role="log"></div>
 <div id="notizListe"></div>
 <div id="duoEmoji" class="row"><button>👍</button><button>😂</button><button>🔥</button><button>🎉</button></div>
@@ -309,7 +321,7 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <small id="duoHinweis" role="status"></small><form id="duoForm" class="row"><input id="duoInput" maxlength="160" autocomplete="off" aria-label="Private Nachricht" placeholder="Nachricht …" required><button id="duoSenden">Senden</button></form></dialog>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
 <script src="/js/arcade-presence.js?v=f365e13f6322"></script>
-<script defer src="/js/arcade-chat.js?v=88e9da84bffe"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 <script src="/js/arcade.js?v=3c36dd127e80"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
