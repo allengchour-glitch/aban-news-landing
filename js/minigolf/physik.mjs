@@ -1,4 +1,4 @@
-import {reise} from './reise.mjs?v=1';
+import {reise} from './reise.mjs?v=16774d33490a';
 // Meter, Sekunden. Die Stirnseiten der Banden zählen als runde Kappen.
 export const r=.175, schritt=1/180, limit=8;
 const rund=[[-7,-1.9,1.9],[-6,-3,3],[-4,-3.1,3.1],[-1,-2,2],[1,-2,2],[4,-3.1,3.1],[6,-3,3],[7,-1.9,1.9]];
@@ -161,4 +161,19 @@ export function lauf(b,pos,winkel,kraft,drall=0){
  const k=schlag(b,pos,winkel,kraft,drall);
  while(!k.fertig)tick(b,k);
  return k;
+}
+
+// Gleiche Masse, elastischer Normalstoß mit geringem Energieverlust.
+// Der tangentiale Anteil bleibt bei einem Streifschuss erhalten.
+export function ballkontakt(a,b){
+ if(a.fertig&&b.fertig||a.loop||b.loop||a.wasser||b.wasser||a.loch||b.loch)return false;
+ const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
+ if(d>=2*r||Math.abs(a.y-b.y)>.08)return false;
+ const nx=d?dx/d:1,nz=d?dz/d:0,korr=r-d/2;
+ a.x-=nx*korr;a.z-=nz*korr;b.x+=nx*korr;b.z+=nz*korr;
+ const impuls=.94*((a.vx-b.vx)*nx+(a.vz-b.vz)*nz);
+ if(impuls<=0)return false;
+ for(const k of [a,b])if(k.fertig){k.t=0;k.fertig=false}
+ a.vx-=impuls*nx;a.vz-=impuls*nz;b.vx+=impuls*nx;b.vz+=impuls*nz;
+ return impuls>.18;
 }

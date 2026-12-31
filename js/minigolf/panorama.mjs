@@ -5,7 +5,8 @@ export const farbenReise=[
  ['#ffcfb3','#32726b','#629c80','#ffedd1','#e5f8ba','#a6653a'],
  ['#251b50','#151939','#4b3185','#c5b7ff','#a9bbff','#465887'],
  ['#ff9a68','#371c2e','#e94119','#ffbb7b','#ffac76','#5b3635'],
- ['#0b0929','#141033','#312b77','#b5baff','#9cd8ff','#55588a']
+ ['#0b0929','#141033','#312b77','#b5baff','#9cd8ff','#55588a'],
+ ['#ffb689','#342d4c','#bf6a77','#ffdfad','#d4f1d4','#514169']
 ];
 export function panorama({T,mesh,oval,box,zyl,stange},welt){
  const canvas=document.createElement('canvas');canvas.width=canvas.height=768;
@@ -26,7 +27,7 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
   const n=b.nr,[himmel,basis,glanz,sonne,gras,rand]=farbenReise[modus];
   const tag=n%3,stein='#535262',rot='#c93e30',gold='#ffba47',weiss='#fff8df',holz='#75422d',nacht='#201e38';
   welt.background=new T.Color(himmel);licht.color.set(sonne);
-  staub.material.color.set([weiss,'#ffb8da','#39fbff','#ffb03e','#e6deff'][modus]);
+  staub.material.color.set([weiss,'#ffb8da','#39fbff','#ffb03e','#e6deff','#ffdfa6'][modus]);
   let seed=97+31*n+modus*478;
   const los=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const B=(...a)=>box(brett,...a),O=(...a)=>oval(brett,...a),Z=(...a)=>zyl(brett,...a);
@@ -40,7 +41,7 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
     g.beginPath();g.moveTo(x,y);for(let i=0;i<6;i++)g.lineTo(x+los()*12,y+6*i);
     g.strokeStyle=j%3?glanz:gold;g.lineWidth=.7+los()*2.1;g.stroke();
    }else{
-    g.beginPath();g.ellipse(x,y,modus===4?los()*1.3:los()*12,modus===0?los()*7:los()*1.4,los()-.5,0,6.29);g.fill();
+    g.beginPath();g.ellipse(x,y,modus===4?los()*1.3:los()*12,modus===0||modus===5?los()*7:los()*1.4,los()-.5,0,6.29);g.fill();
    }
   }
   g.globalAlpha=1;map.needsUpdate=true;
@@ -96,7 +97,7 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
   for(const d of [-1,1]){
    for(let j=0;j<5;j++){
     const x=d*(4.01+los()*1.14),z=-6.4+j*2.84+los()*.72,h=.89+los()*1.51;
-    if(modus===0){
+    if(modus===0||modus===5){
      if(j<4)tanne(x,z,h);
      O(weiss,x,-.24,z,.86,.32,.83);
     }else if(modus===1){
@@ -124,7 +125,7 @@ export function panorama({T,mesh,oval,box,zyl,stange},welt){
     }
    }
    const x=d*(2.45+.39*Math.sin(n)),z=-8.48;
-   if(modus===0){
+   if(modus===0||modus===5){
     for(let k=0;k<5;k++){
      const a=d*(.8+k*1.5),h=1.6+los()*3.45;
      O('#7f99b5',a,.1,-13,1.84,h,1.87);O(weiss,a,h*.85,-13,1.14,h*.34,1.26);

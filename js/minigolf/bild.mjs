@@ -1,6 +1,6 @@
-import {farbenReise} from "./panorama.mjs?v=1";
+import {farbenReise} from "./panorama.mjs?v=31d6eb9aac25";
 // Feststehende Kamera. Gelände, Holz, Schatten und Vegetation nur beim Bahnwechsel zeichnen.
-import {schlag,tick} from './physik.mjs?v=5';
+import {schlag,tick} from './physik.mjs?v=ec0e1fc940ab';
 export const farben=['#fffdf4','#ff8440','#58d4ff','#f79af2'];
 export function szene(feld){
  const boden=feld.querySelector('canvas'),film=feld.querySelectorAll('canvas')[1];
@@ -195,11 +195,11 @@ export function szene(feld){
   ctx.fillStyle='#fff9df';ctx.font='900 '+d*.41+'px sans-serif';ctx.textAlign='center';ctx.fillText(b.nr+1,u+d*.39,y+d*.45);
   oval(u,y-d*.035,d*.083,d*.083,'#fff2ab');
  }
- function vorschau(pos,aim){
+ function vorschau(pos,aim,andere){
   const k=schlag(b,pos,...aim),pfad=[];
   let vorige=ort(...pos),dist=0;
   while(!k.fertig&&dist<s*6){
-   tick(b,k);if(k.wasser||k.tunnel)break;
+   tick(b,k);if(k.wasser||k.tunnel||andere.some(([x,z])=>k.y<.08&&Math.hypot(x-k.x,z-k.z)<.35))break;
    const pt=ort(k.x,k.z,k.y+.16),d=Math.hypot(pt[0]-vorige[0],pt[1]-vorige[1]);
    if(d>s*.27){pfad.push(pt);dist+=d;vorige=pt}
   }
@@ -208,7 +208,7 @@ export function szene(feld){
  function male(t,stand,ball,pfad,effekte,spuren){
   ctx.clearRect(0,0,w,h);fahne(t);
   for(const [i,p] of stand.balls.entries())if(!p.aus&&i!==stand.wer){
-   ctx.globalAlpha=.7;kugel(...p.pos,0,farben[i]);ctx.globalAlpha=1;
+   ctx.globalAlpha=.7;kugel(...p.pos,p.h||0,farben[i]);ctx.globalAlpha=1;
   }
   for(let i=0;i<pfad.length;i++){
    const p=pfad[i],a=s*(.063+.017*Math.sin(t*.006-i*.6));
@@ -231,6 +231,8 @@ export function szene(feld){
    oval(...ort(p.x+p.vx*a,p.z+p.vz*a,.16+p.h*a*(1-a)),s*.054,s*.081,p.c);
   }
   ctx.globalAlpha=1;
+  const [x,y]=ort(...aktiv.pos,.175);
+  return {x:2*x/w-1,y:1-2*y/h};
  }
  return {bauen,male,vorschau,ort};
 }
