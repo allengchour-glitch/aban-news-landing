@@ -1,3 +1,19 @@
+# R556 · 31.12.2026 · 14 Uhr Zürich
+
+[Prüftabelle](https://drive.google.com/file/d/1uzxfW80j0tPty7TQSNjXKPBb7K6mZOKM) · [Paket 108](https://github.com/allengchour-glitch/aban-news-landing/commit/ab3fe00de2a0b105e3f0dd3b49d9bb9a736f5066) · [FR-Entscheidung](https://drive.google.com/file/d/14DTPk6XcWn8-jB3MI6Z1XVVAmlMr237t) · [Cascade](https://drive.google.com/file/d/1OhOnbcCaJD7pu2okaLZckuphMlSSyST_) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+**KAUFZIEL_20261229 offen.** Der vorherige Abschnitt bis 07:06:26Z bleibt geschützt. Aufsteigend danach bis einschliesslich 13:07:07Z keine Zeile, keine Folgeseite. Nur nach 13:07:07Z fortsetzen. #1059 separat, keine neue Versandbestätigung. Keine Kundenmails. Keine neue UID-Antwort. Vertretung bis 03.01.2027 vor 21 Uhr Zürich. Eine Rückgabe erst im letzten regulären Lauf davor.
+
+**KATALOG_66486_20261230.** Entwurf #3685 enthält jetzt aus_108.jsonl, 100/100 sauber und inhaltlich zurückgelesen. 562 Varianten auf 100 Variantenfotos zurückgeführt. 594 abrufbare Kartenbilder und 12 Zusatzfotos geprüft. Nr. 10 fehlen zwei ältere Fotos auch bei Shopify. 12 abweichende erste Bilder, fünf frühere Entwürfe, acht Social-Sperren. 34 Textentwürfe, davon 13 mit Klärungsbedarf. 98 neue Bildtexte. Nr. 39 bestehenden Bildtext bewahren. 61 zusätzliche Fotos bei 23 Artikeln zur Prüfung markiert. Keine Entfernung. Den unbestätigten SEO-Schlusssatz nicht veröffentlichen. Nächster offener Abschnitt 109, dann neue Pakete, 81–84, 41–77 und 85–106 nach aktueller Anleitung und PR-Abgleich.
+
+**Nr. 74 zurückgestellt.** [Weste XS](https://luxestyle.ch/products/beruhigungs-weste-fur-katzen-607200?variant=67842915205511) im Shop DE/FR CHF 19.90 mit Bild 69941713633665 und Formular 67842915205511. Statt einer belegten Katzenanwendung zeigt das Foto einen Hund. Keine Grundlage für die medizinische Angstaussage, keine Farbwahl, Lieferumfang unklar. Dem Inhaber Verkaufspause bis zur Klärung empfohlen. Sperre rueckhol-0907 erhalten.
+
+**SEO-KAUFWEG.** Der FR-Text des Druckshirts enthält die Materialangabe einmal. Der Theme-Block lux_spezifikationen erkennt «Matière» nicht und ergänzt aus dem Shopping-Feld «Baumwolle». Einfügen einer produkt- und sprachgebundenen Bedingung nur vorgeschlagen. Zwölf lokale Tests bestanden. Vor Einsatz konkrete Entscheidung, Versionsabgleich, Vorschau und Gegenprobe erforderlich. Keine Doppelanfrage zu R555.
+
+**VORLAUF.** Fünf passende Konten. WoopSocial 31.12. bis 07.01. ohne wirksame Termine. YouTube fehlt. Drei Threads-Einträge sind trotz alter globaler Zeitangaben auf Kanalebene Entwürfe. Metricool 6227837 nicht autorisiert. Vier zusätzliche interne Fenster am 07.01. sind kein externer Beleg. Bei TikTok 495720785 für 07.01. um 08.05 Zürich zeigt die Historie «Salt Across Vinyl» und 54/0. Film Pfauenblau, Schlussbild Dunkelblau. Beide Varianten S für CHF 24.90 in den Direktaufrufen DE/FR mit passenden Fotos und Formularen. Erst Originalstatus, Zuordnung, Ton und Rechte prüfen. Keine Änderungen oder Ersatzposts.
+
+**Cascade.** Die gespeicherten Textspuren aus R553 ergeben bei 16 lokalen Proben 16 vollständig sichtbare Schriftbilder in jedem der Formate 9:16, 4:5 und 1:1, im mittigen Ausschnitt 1.91:1 keines. Bild 261 nach Eingang des echten Materials prüfen. Suno A aus R498 per Prüfsumme bestätigt. Keine Master-MP4. Muse hat die offenen Punkte. Keine doppelte Zustellung. Hetzner-Nachweis und WoopSocial-Abrechnung weiter offen. Tagesberichte R555 nicht wiederholt.
+
 # R555 · 31.12.2026 · Morgenlauf · 08 Uhr Zürich
 
 [Prüftabelle](https://drive.google.com/file/d/1mxd71hdQFa00wD1pOPKmGdtiyp-Ni6wY) · [Paket 107 im Entwurf](https://github.com/allengchour-glitch/aban-news-landing/commit/b5e48182e6ac4e2edc9fe49219d784e31f45243a) · [FR-Entscheidung](https://drive.google.com/file/d/18QMiI7vNU6NfFZMg0_mCfWtUc-RDABeX) · [Schnittnachtrag für Muse](https://drive.google.com/file/d/1gk6-nuDTb0yyzVJcQsFHlcVy3QdrLCdM) · [Tagesprotokoll](TAGESPROTOKOLL.md)
