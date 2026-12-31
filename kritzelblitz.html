@@ -9,8 +9,8 @@
 <meta name="description" content="Zeichne und rate gemeinsam mit Freunden oder errate im Solospiel, was Strich für Strich entsteht. Sechs Runden direkt im Browser.">
 <link rel="icon" href="/favicon.svg">
 <link rel="canonical" href="https://abannews.com/kritzelblitz">
-<link rel="stylesheet" href="/assets/kritzelblitz/spiel.css?v=d5d63cb6592b">
-<script type="module" src="/js/kritzelblitz/spiel.mjs?v=a7a4a02d12c3"></script>
+<link rel="stylesheet" href="/assets/kritzelblitz/spiel.css?v=8a2fea839fae">
+<script type="module" src="/js/kritzelblitz/spiel.mjs?v=1a519f7e2962"></script>
 <script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
@@ -56,4 +56,8 @@
 <button class="gold" id="weiter" hidden>Weiter</button>
 </section>
 <div id="pause" hidden role="status">Verbindung wird aufgebaut …</div>
-</main></body></html>
+</main>
+<dialog id="palette" aria-labelledby="farbtitel">
+<section><div class="zeile"><strong id="farbtitel">Farben</strong><button id="schliessen" aria-label="Schließen">×</button></div>
+<div id="toene"></div></section>
+</dialog></body></html>

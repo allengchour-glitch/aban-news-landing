@@ -1,6 +1,14 @@
 import {bilder,woerter} from './bilder.mjs?v=1';
 const $=id=>document.getElementById(id),blatt=document.querySelector('canvas'),stift=blatt.getContext('2d');
-const farben=['#21203e','#e53758','#ff962a','#159969','#1a84ed','#8944cf','#fffcf2'];
+// Die ersten sieben Nummern bleiben für frühere App-Versionen reserviert.
+const palette=[
+ ['Tinte','#21203e'],['Rot','#e53758'],['Orange','#ff962a'],['Grün','#159969'],['Blau','#1a84ed'],['Violett','#8944cf'],['Radierer','#fffcf2'],
+ ['Rosa','#ffacc7',1],['Pfirsich','#ffc594',2],['Vanille','#ffec99',2],['Mint','#93edbd',3],['Himmelblau','#94deff',4],['Flieder','#d4b0ff',5],
+ ['Pink','#fc3898',1],['Koralle','#ff634d',1],['Gelb','#ffd51e',2],['Limette','#95cd26',3],['Türkis','#02c5bc',3],['Magenta','#c123ab',5],
+ ['Weinrot','#922044',1],['Rost','#bd4f1a',2],['Ocker','#c18912',2],['Tannengrün','#075136',3],['Marineblau','#16377e',4],['Pflaume','#572471',5],
+ ['Weiß','#ffffff',0],['Silber','#bdc4d1',0],['Grau','#67728a',0],['Sand','#e5b37d',2],['Braun','#915130',0],['Schokolade','#512d21',0]
+];
+const farben=palette.map(f=>f[1]);
 const mischen=liste=>{
  const a=[...liste];
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -41,7 +49,7 @@ let serie=0,nr=-1,phase='',punkte=0,plus=0,wort='',rest=0,maske='',tipp='',liste
 let finger=null,farbe=0,dick=9,anzahl=0,neu=false,version=0,letzterStand=0;
 const male=()=>!kanal||nr%2===platz;
 const frei=()=>online&&!weg&&!abwesend;
-const send=(art,daten={})=>{if(online)kanal.send({art,nr,...daten})};
+const send=(art,daten={})=>{if(online)kanal.send({art,nr,palette:farben.length,...daten})};
 const text=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ü/g,'ue').replace(/ö/g,'oe').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
 const regeln={
  normal:{name:'Klassisch',bonus:0,info:'Zeichne ohne Buchstaben.'},
@@ -89,6 +97,7 @@ function sicht(){
  const ende=phase==='ende',wahl=phase==='wahl',zeichne=male()&&!!kanal;
  $('zeit').hidden=ende||wahl;$('wahl').hidden=!wahl||!zeichne;
  $('antworten').hidden=phase!=='solo';$('werkzeuge').hidden=!zeichne||phase!=='spiel';
+ if($('werkzeuge').hidden&&$('palette').open)$('palette').close();
  $('raten').hidden=zeichne||phase!=='spiel';
  $('weiter').hidden=!ende;
  $('weiter').textContent=nr%6===5?'Noch eine Partie':'Weiter';
@@ -125,14 +134,32 @@ function zeichnen(){
  if(modus==='blind'&&male()&&phase==='spiel')return;
  for(const s of liste)strich(s);
 }
+const farbwahl=$('palette');
 function waehle(i){
- farbe=i;[...$('farben').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ farbe=i;
+ for(const b of document.querySelectorAll('[data-farbe]'))b.setAttribute('aria-pressed',Number(b.dataset.farbe)===i);
+ mehr.setAttribute('aria-label','Mehr Farben · '+palette[i][0]);
+ mehr.style.setProperty('--auswahl',farben[i]);
+ mehr.classList.toggle('extra',i>6);
+ if(farbwahl.open)farbwahl.close();
 }
-farben.forEach((f,i)=>{
- const b=taste($('farben'),'',()=>waehle(i));b.style.background=f;
+function farbknopf(el,i){
+ const b=taste(el,'',()=>waehle(i));
+ b.dataset.farbe=i;b.style.background=farben[i];
+ b.title=palette[i][0];b.setAttribute('aria-label',b.title);
  if(i===6)b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211c42" stroke-width="2" aria-hidden="true"><path d="M3 14 14 3l7 7-10 10H8zM8 9l7 7M9 20h13"/></svg>';
- b.setAttribute('aria-label',['Tinte','Rot','Orange','Grün','Blau','Violett','Radierer'][i]);
+}
+for(let i=0;i<6;i++)farbknopf($('farben'),i);
+const mehr=taste($('farben'),'+',()=>{
+ if(finger!==null)return;
+ farbwahl.showModal();
+ (farbwahl.querySelector('[aria-pressed=true]')||$('toene').firstElementChild).focus();
 });
+mehr.id='mehrfarben';mehr.setAttribute('aria-haspopup','dialog');
+farbknopf($('farben'),6);
+for(const i of [7,8,9,10,11,12,13,14,15,16,17,18,1,2,21,3,4,5,19,20,28,22,23,24,25,26,27,30,29,0])farbknopf($('toene'),i);
+$('schliessen').onclick=()=>farbwahl.close();
+farbwahl.onclick=e=>{if(e.target===farbwahl)farbwahl.close()};
 waehle(0);
 $('dicke').onclick=()=>{dick=dick===9?24:9;$('dicke').textContent=dick===9?'Dünn':'Dick'};
 function korrektur(aktion){
@@ -261,8 +288,8 @@ function stand(teil=false){
  const daten={linien:true,modus,phase,punkte,plus,rest,maske,tipp,version:++version,wort:phase==='ende'?wort:''};
  if(teil&&schnell&&phase==='spiel'){
   const anhang=gesendet?liste[gesendet-1].slice(laengeAlt):[];
-  send('linie',{...daten,ab:gesendet,offset:laengeAlt,anhang,liste:liste.slice(gesendet)});
- }else send('bild',{...daten,liste});
+  send('linie',{...daten,ab:gesendet,offset:laengeAlt,anhang,liste:sendenListe(liste.slice(gesendet))});
+ }else send('bild',{...daten,liste:sendenListe(liste)});
  gesendet=liste.length;laengeAlt=liste.at(-1)?.length||0;
  letzterStand=performance.now();neu=false;
 }
@@ -271,8 +298,15 @@ function nachladen(){
  if(performance.now()-letzteBitte<350)return;
  letzteBitte=performance.now();send('abgleich');
 }
+let partnerFarben=7;
+function sendenListe(striche){
+ if(partnerFarben>=farben.length)return striche;
+ return striche.map(s=>s[0]<7?s:[palette[s[0]][2],...s.slice(1)]);
+}
 function empfang(m){
  if(!m||!Number.isSafeInteger(m.nr))return;
+ if(m.palette===farben.length)partnerFarben=farben.length;
+ else if(m.art==='da')partnerFarben=7;
  if(m.art==='da'){
   schnell=m.linien===true;
   abwesend=!!m.weg;sicht();if(!abwesend&&male())stand();return;
