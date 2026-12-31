@@ -1927,3 +1927,5 @@ slug:schulter-print-set-mit-kopfschmuck
 slug:cjreel-cjly227118001az
 pid:16811457315207
 slug:kleid-mit-knoten-detail-einfarbig-schmal
+pid:16820175405447
+slug:automatischer-futterautomat-fur-katzen

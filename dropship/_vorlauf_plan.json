@@ -2679,18 +2679,20 @@
   "pin-20270106T1340": {
    "basis_utc": "2027-01-06T13:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (leder-notizbuch-mit-gummiverschluss-und-stifth-585024): Text ab 29.90 ≠ live 31.90–36.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "leder-notizbuch-mit-gummiverschluss-und-stifth",
-    "pid:16859221852551"
+    "automatischer-futterautomat-fur-katzen",
+    "pid:16820175405447"
    ],
-   "letzter_versuch": "2026-12-30T14:05:39Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-30T14:05:39Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-31T12:26:05Z",
+   "mc_ids": [
+    496046618
+   ],
+   "reserviert_um": "2026-12-31T12:26:05Z",
+   "status": "geplant",
    "termin_utc": "2027-01-06T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270106T1610": {
    "basis_utc": "2027-01-06T16:10:00Z",
@@ -6754,6 +6756,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-31T12:15:15Z",
+ "stand": "2026-12-31T12:26:48Z",
  "version": 1
 }
