@@ -771,3 +771,5 @@ gid://shopify/Product/15427280142721	Blau
 gid://shopify/Product/15427281453441	Rot
 gid://shopify/Product/15427282207105	Rot
 gid://shopify/Product/15427283878273	Blau
+gid://shopify/Product/15412902855041	Weiss
+gid://shopify/Product/16640741048711	Grau
