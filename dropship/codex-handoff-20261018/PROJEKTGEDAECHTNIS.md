@@ -1,3 +1,15 @@
+# R555 · 31.12.2026 · Morgenlauf · 08 Uhr Zürich
+
+[Prüftabelle](https://drive.google.com/file/d/1mxd71hdQFa00wD1pOPKmGdtiyp-Ni6wY) · [Paket 107 im Entwurf](https://github.com/allengchour-glitch/aban-news-landing/commit/b5e48182e6ac4e2edc9fe49219d784e31f45243a) · [FR-Entscheidung](https://drive.google.com/file/d/18QMiI7vNU6NfFZMg0_mCfWtUc-RDABeX) · [Schnittnachtrag für Muse](https://drive.google.com/file/d/1gk6-nuDTb0yyzVJcQsFHlcVy3QdrLCdM) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+**KAUFZIEL_20261229 bleibt offen.** R553 bis 30.12. 18:08:37Z geschützt. Lückenlos bis 31.12. 07:06:26Z geprüft, keine neue Zeile. Ausschliesslich nach dieser Grenze fortsetzen. #1059 getrennt, kein neuer Transportbeleg. Keine Kundenmails. Vertretung bis 03.01.2027 um 21 Uhr Zürich. Rückgabe nur einmal im letzten regulären Lauf davor.
+
+**KATALOG_66486_20261230.** Aktuelle LIESMICH zieht 107–109 vor. Für 107 sind alle 100 IDs im bestehenden Index vorhanden. 436 aktuelle Varianten auf die Fotos der Karten zurückgeführt, 628 Kartenbilder und zwei weitere Fotos bei Nr. 85 gesichtet. 12 abweichende Galerieanfänge, ein bereits geänderter Titel und neun frühere Paketbezüge berücksichtigt. 100/100 sauber und im offenen Entwurf 3685 zurückgelesen. Nr. 9, Kordeln am Babyhoodie 16746580509063, sowie Nr. 39, verdeckte Bildstellen, zurückgestellt. Kein Live-Eingriff. Siehe addendum555.KATALOG_66486_20261230.ids. Nächster Abschnitt 108 nach Abgleich mit PR und aktuellem Auftrag. R554 bleibt getrennt.
+
+**Kaufweg.** Bio DE/FR 36 gleiche IDs und Linkpfade. Erstes Ziel der 35 Entwürfe, Handgelenk-Trinkflasche 15450849902977, jetzt drei eindeutige Variantenfotos. R550 bei Direktaufrufen erledigt. 200 ml im Originalbild und Text. Nur leeres FR-Titelfeld zur Entscheidung vorgelegt. Kein Ja übernommen, keine Änderung von «True qualities». Keine Zuordnung eines Kaufs oder Publikationsstatus aus dem Archiv.
+
+**Tagesabruf am 31.12. erledigt.** Siehe addendum555.dailyRead und VORLAUF. Keine Wiederholung ohne neue konkrete Abweichung. Fünf WoopSocial-Zielkonten, YouTube fehlt. 31.12.–07.01. keine sichtbare aktive Terminierung, 84 interne Zeitfenster bis 06.01. schützen. Metricool und Klaviyo benötigen erneute Anmeldung. Muse prüft das gemeldete WoopSocial-Testende. Keine Kontofreigabe. Cascade Modell 1 ohne Rohfilm und Rechte. Bild 261 statt automatischem Beschnitt zur späteren Sichtprüfung vorgemerkt. Kein Export.
+
 # R554 · 30.12.2026 · 20.57 Uhr Zürich · «fix alles»
 
 [Prüfliste mit IDs](https://drive.google.com/file/d/1CrHTcx9x1zjffYWZl8HUYzJYYNgsf57F/view) · [Entscheidungsvorlage](https://drive.google.com/file/d/1IHcf27U0t6Qbhc8ABqu6rNMBPXN3PloC/view) · [Entwurfs-PR 3685](https://github.com/allengchour-glitch/aban-news-landing/pull/3685) · [Tagesprotokoll](TAGESPROTOKOLL.md)
