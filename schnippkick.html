@@ -8,19 +8,21 @@
 <title>Schnippkick · Aban Arcade</title>
 <meta name="description" content="Zieh einen Chip zurück und lass ihn auf den Ball schnellen. Spiele gegen die KI oder online mit Freunden.">
 <link rel="canonical" href="https://abannews.com/schnippkick">
-<link rel="stylesheet" href="/assets/platz/platz.css?v=702999d8b8b7">
+<link rel="stylesheet" href="/assets/platz/platz.css?v=dfbf5bc0414b">
 <script defer src="/js/arcade-presence.js?v=6c1cb22aca3b"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
-<script type="module" src="/js/platz/schnipp.mjs?v=3e401990ef96"></script>
+<script defer src="/js/vendor/three.min.js"></script>
+<script type="module" src="/js/platz/schnipp.mjs?v=abdd96b37626"></script>
 </head><body data-spiel="schnippkick"><main>
-<header><a href="/spiele.html" id="menue" data-koop-menue aria-label="Zurück oder Spiel wechseln">‹</a><strong id="stand">0  –  0</strong><span id="zeit">Zug 1</span><button id="sound" aria-label="Ton">♫</button></header>
-<canvas id="feld" aria-label="Schnippkick"></canvas>
-<footer id="unten" hidden><strong id="ansage">Dein Zug</strong><progress id="kraft" max="100" value="0" aria-label="Schusskraft"></progress><button id="hilfe" aria-pressed="true">Zielhilfe an</button></footer>
-<div id="status" role="status"></div>
+<header><a href="/spiele.html" id="menue" data-koop-menue aria-label="Zurück oder Spiel wechseln">‹</a><strong id="stand">0  –  0</strong><button id="sicht" aria-label="3D umschalten">3D</button><button id="sound" aria-label="Ton">♫</button></header>
+<div id="platz"><canvas id="arena" aria-hidden="true" hidden></canvas>
+<canvas id="feld" aria-label="Schnippkick"></canvas></div>
+<footer id="unten" hidden><button id="wmonline" hidden>WM</button><button id="wmstand" hidden></button><strong id="ansage">Dein Zug</strong><progress id="kraft" max="100" value="0" aria-label="Schusskraft"></progress><button id="hilfe" aria-pressed="true">Zielhilfe an</button></footer>
+<span id="zeit" hidden>Zug 1</span><div id="status" role="status"></div>
 <section id="start"><nav aria-label="Fußball auswählen"><a href="/tischkicker.html">Tischkicker</a><a href="/kaefigkick.html">Käfigkick</a><a href="/schnippkick.html" aria-current="page">Schnippkick</a></nav>
 <h1>Schnippkick</h1><p>Chip zurückziehen und loslassen. Am Rand erst antippen, dann auf freier Fläche ziehen.</p>
 <small>Abwechselnd · bis 3 Tore</small>
 <div class="reihe"><button id="solo" class="gold">Allein spielen</button><button id="ki">KI · Locker</button></div>
-<div class="reihe"><a id="online" href="/spiele.html?einladen=schnippkick">Freunde einladen</a><a href="/spiele.html?suche=schnippkick">Gegner suchen</a></div><button id="lokal">Zu zweit an einem Gerät</button></section>
-<section id="ende" hidden><h2 id="resultat"></h2><button class="gold" id="noch">Revanche</button></section>
-</main></body></html>
+<div class="reihe"><a id="online" href="/spiele.html?einladen=schnippkick">Freunde einladen</a><a href="/spiele.html?suche=schnippkick">Gegner suchen</a></div><div class="reihe"><button id="wm">🏆 WM</button><button id="lokal">Am selben Gerät</button></div></section>
+<section id="ende" hidden><h2 id="resultat"></h2><div id="bericht"></div><button class="gold" id="noch">Revanche</button></section>
+<dialog id="tafel"><h2 id="thema"></h2><div id="details"></div></dialog></main></body></html>

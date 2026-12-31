@@ -164,7 +164,7 @@
   const normal = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const passt = (text, eingabe) => normal(eingabe).split(" ").every(w => normal(text).includes(w));
   const genre = {
-    schnippkick:"chips fußball schnippen aufziehen",tischkicker:"schnippkick käfigkick kaefigkick aufziehen fussball fußball kicker tischfussball sport", kaefigkick:"fussball fußball straße sport käfig bolzplatz", cityempire:"stadt city empire immobilien handel brettspiel würfel", kritzelblitz:"malen kritzel zeichnen raten party", versteck:"verstecken prop hunt party 3d versteck dich", minigolf:"minigolf golf sport physik",
+    schnippkick:"chips fußball schnippen aufziehen",tischkicker:"wm weltmeisterschaft schnippkick käfigkick kaefigkick aufziehen fussball fußball kicker tischfussball sport", kaefigkick:"fussball fußball straße sport käfig bolzplatz", cityempire:"stadt city empire immobilien handel brettspiel würfel", kritzelblitz:"malen kritzel zeichnen raten party", versteck:"verstecken prop hunt party 3d versteck dich", minigolf:"minigolf golf sport physik",
     rallye:"kart racing auto rennen coast rush", jump:"jump and run platformer hüpfen",
     wacht:"tower defense strategie", tempel:"puzzle rätsel plattform", rift:"kampf fighting",
     lebenspfad:"brettspiel würfel", minis:"minispiele duell", flug:"neon flug fliegen shooter",
@@ -189,7 +189,7 @@
     feld.onchange = () => waehlen(feld.value);
     return feld;
   }
-  const fussText = {"tischkicker": "Verschiebe die Stangen und wische zum Schuss nach oben.", "kaefigkick": "Sprinte zum Ball und schieß über die Bande ins Tor.", "schnippkick": "Zieh einen Chip zurück und lass ihn auf den Ball schnellen."};
+  const fussText = {"tischkicker": "Verschiebe die Stangen und wische zum Schuss nach oben.", "kaefigkick": "Sprinte zum Ball und schieß über die Bande ins Tor.", "schnippkick": "Zieh deine Chips auf und hol die WM allein oder zu zweit."};
   const fussKarte=document.querySelector('.fusswahl')?.closest('.spiel');
   function fussball(key){
     const k=fussKarte;
@@ -248,7 +248,7 @@
     $("lieblinge").setAttribute("aria-pressed",String(nurSterne));
     $("lieblinge").firstElementChild.textContent = sterne.length;
     if(frage&&fussKarte){
-      const k=Object.keys(fussText).find(k=>normal(O.SPIELE[k].n).startsWith(normal(frage))||k.startsWith(normal(frage)));
+      const k=["wm","weltmeisterschaft"].includes(normal(frage))?"schnippkick":Object.keys(fussText).find(k=>normal(O.SPIELE[k].n).startsWith(normal(frage))||k.startsWith(normal(frage)));
       if(k&&k!==fussKarte.dataset.spiel)fussball(k);
     }
     $("treffer").hidden = !nurSterne && !frage && !document.documentElement.dataset.gruppe;
