@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30T12:13Z",
+ "stand": "2026-12-31T08:25Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
@@ -61,13 +61,13 @@
    "profile": [
     "CH-Lager"
    ],
-   "anzahl": 1677
+   "anzahl": 1676
   },
   "cj": {
    "profile": [
     "General profile"
    ],
-   "anzahl": 64295
+   "anzahl": 64194
   }
  },
  "ch_lager_im_asien_profil": false,
@@ -84,7 +84,7 @@
   "je_quelle": {},
   "liste": [],
   "produkte": {
-   "gelesen": 1677,
+   "gelesen": 1676,
    "offen_vorher": 0,
    "geschrieben": 0,
    "unloesbar": 0,
