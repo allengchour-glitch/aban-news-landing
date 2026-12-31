@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 556,
-  "updatedAt": "2026-12-31T13:28:11Z",
+  "revision": 557,
+  "updatedAt": "2026-12-31T18:25:31Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -117336,5 +117336,3709 @@
     "logCommit": "37c725a3ebd937c919826b63fe604b07c5007d05",
     "notesCommit": "edefad39b36c64db8433c6e77f01ddafe175d619",
     "at": "2026-12-31T13:28:11Z"
+  },
+  "addendum557": {
+    "run": "R557_20261231_19H",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "name": "LuxeStyle",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. Vertretung R551 bis 03.01.2027 um 21 Uhr Zürich. ChatGPT prüft, Muse Browser, Film und Anzeigenentwürfe. Einmalige Rückgabe im letzten regulären Lauf davor.",
+    "postbox": {
+      "before": 404,
+      "filesVerified": [
+        {
+          "id": "1cPW7tT-SHmZgQSELAt9_TDqo-9D7Y7iZ",
+          "title": "CHATGPT_2026-12-31_1916_an-inhaber_katalog-109-bildtexte-und-klaerungen-r557.xlsx",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1cPW7tT-SHmZgQSELAt9_TDqo-9D7Y7iZ",
+          "sha256": "0964e09af6cb8c185e87529f52a6f1bd543c7f2dd2bce87ec06ecc727c5ac024"
+        },
+        {
+          "id": "10WuSV3a-PXdNx2SwtZNIX8GeC-1QNAWt",
+          "title": "CHATGPT_2026-12-31_1920_an-inhaber_f02-netzstecker-linkvorschau-r557.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/10WuSV3a-PXdNx2SwtZNIX8GeC-1QNAWt",
+          "sha256": "13daab356f9016bcea078e1ec723a834462ca188d442388dd0ed25e80948b1ce"
+        },
+        {
+          "id": "1Isw9zaZmd0AvIvrCCnGbDrtyUVzJw8fV",
+          "title": "CHATGPT_2026-12-31_1921_an-inhaber_cascade-kontrast-und-kanaltexte-r557.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1Isw9zaZmd0AvIvrCCnGbDrtyUVzJw8fV",
+          "sha256": "d2682e3508affcd98996f53a1a146e6984dafa7b58a137ddc4dea7eaaf6dfc6a"
+        }
+      ],
+      "checked": "Alle direkten Kinder und Folgeseiten, Regeln V3, Vertretung, Katalogstand, Muse sowie CHATGPT_2026-12-31_an-muse_shop-fix-pruefung.md (18id3dq7IwYyyZXHtCIss1UD2VGvmRQsf) berücksichtigt. Keine neue Freigabe, keine Doppelzustellung.",
+      "muse": "Beleg für Dienstzustand auf Hetzner und browserseitige Prüfung des WoopSocial-Testendes über bestehende Aufträge aus R555 bzw. zuvor offen. Keine Doppelzustellung.",
+      "receiptConfirmedByMuse": false
+    },
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "R556 bis 31.12. 13:07:07Z geschützt. Anschliessend first 4 CREATED_AT aufsteigend bis 18:07:44Z inklusive ohne Statusfilter, keine Zeilen und hasNextPage=false. Danach unbekannt.",
+      "queried": true,
+      "filter": "created_at:>'2026-12-31T13:07:07Z' created_at:<='2026-12-31T18:07:44Z'",
+      "checkedThrough": "2026-12-31T18:07:44Z",
+      "nextCreatedAtStrictlyAfter": "2026-12-31T18:07:44Z",
+      "next": "Erst nach 2026-12-31T18:07:44Z im nächsten regulären Shoplauf fortsetzen."
+    },
+    "KAUFZIEL_20261226": "Seit R546 beendet, keine Wiederaufnahme.",
+    "LX1059": {
+      "status": "OFFEN für Transportnachweis",
+      "shopify": "FULFILLED, SUCCESS, fortura-59774, eine Packung à 10, DPD mit Sendungsnummer. Kein Transportbeginn oder Zustellzeitpunkt, Ereignisse leer ohne Folgeseite.",
+      "createdAtFulfillment": "2026-12-29T15:37:53Z",
+      "source": "Shopify #1059 separat und Fortura 1a255947a9ef29e8. Lieferantenrechnung 31.12. 17.31 Uhr Zürich zum Vorgang, 59774, zehn Stück. Lieferschein und Lieferdatum 11.12. DPD B2C. Kein physischer Scan in Shopify. Zahlungsstatus nicht abgeleitet.",
+      "next": "Zahlungsstatus vor Frist 10.01.2027 durch Inhaber abgleichen. DPD-Transportbeleg offen, keine Zahlung, kein Kontakt oder Statuswechsel."
+    },
+    "UID": "1a223f0a80181312 und BFS. Keine neue UID-Antwort.",
+    "KATALOG_66486_20261230": {
+      "asOf": "2026-12-31",
+      "scope": "Paket 109, farbe. ChatGPT in Vertretung. Technische und visuelle Prüfung. Kein Live-Auftrag.",
+      "source": "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x",
+      "sourceSHA256": "012e17ea7493d3f5dcfb094c8dc4af22430001531cfd4be9e6d8854a55c98da8",
+      "baselineCount": 66485,
+      "referenceDocs": [
+        "1CrHTcx9x1zjffYWZl8HUYzJYYNgsf57F",
+        "1fI98zJhQtNA0S5MKl790G_Kx2YC_AjPQ",
+        "1XpoW9Q3hz4_I3WiErIEZmVbys2jLt2f1",
+        "1GIBdDq1h_B2mesQX6PVD9I-MC-aXiYmC",
+        "130Xq9dU65yHBx8PS3jh0cB0zvDLh8jLY",
+        "1Ff9lFrsOpqOqQhyk9agwHzB-lZfs83_u",
+        "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x"
+      ],
+      "guideSHA": "0727de55d34466adbe1abaa019df3cad200df100",
+      "validatorSHA": "6adc422d59d34bdd8f283f7c78c7124d4ef97661",
+      "sourceSHA": "bd33f62b73265527c9bff91b5700e5386e222c4c",
+      "sourceFile": "claude/luxestyle-status-tztnn1 / dropship/codex-auftrag-2812/ein_109.jsonl",
+      "numberedPR": {
+        "number": 3685,
+        "open": true,
+        "draft": true,
+        "head": "codex/titel-texte-2812",
+        "before": "ab3fe00de2a0b105e3f0dd3b49d9bb9a736f5066",
+        "commit": "8268921a1eeb6b5cfec061ebdfbbd1637251861d",
+        "file": "dropship/codex-auftrag-2812/aus_109.jsonl",
+        "blobSHA": "642dfc5e9989962f0607cd014f40ad0bc648fa9d",
+        "sha256": "3c4aea6b2e18d7993fff8fb402c27aa746daebf13ce56c0948962a7940a9bf38",
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/commit/8268921a1eeb6b5cfec061ebdfbbd1637251861d",
+        "validator": "Paket 109: 85 von 85 Artikeln, sauber",
+        "readback": true
+      },
+      "modePR": {
+        "number": 3819,
+        "open": true,
+        "draft": true,
+        "head": "f0af1134860e4def562e3afd08f524f7e51963ea",
+        "overlap": 0
+      },
+      "proof": {
+        "id": "1cPW7tT-SHmZgQSELAt9_TDqo-9D7Y7iZ",
+        "title": "CHATGPT_2026-12-31_1916_an-inhaber_katalog-109-bildtexte-und-klaerungen-r557.xlsx",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+        "url": "https://drive.google.com/file/d/1cPW7tT-SHmZgQSELAt9_TDqo-9D7Y7iZ",
+        "sha256": "0964e09af6cb8c185e87529f52a6f1bd543c7f2dd2bce87ec06ecc727c5ac024"
+      },
+      "technical": {
+        "matchedBaseline": 85,
+        "uniqueActive": 85,
+        "variantCount": 414,
+        "linkedToCardImage1": 414,
+        "uniqueIDs": 85,
+        "overlapPriorPackages": [
+          [
+            24,
+            "aus_10.jsonl",
+            "15523828859265"
+          ],
+          [
+            25,
+            "aus_10.jsonl",
+            "15523851338113"
+          ],
+          [
+            41,
+            "aus_28.jsonl",
+            "15509358084481"
+          ],
+          [
+            48,
+            "aus_28.jsonl",
+            "15449592365441"
+          ],
+          [
+            63,
+            "aus_28.jsonl",
+            "15501658063233"
+          ],
+          [
+            67,
+            "aus_12.jsonl",
+            "15495025131905"
+          ]
+        ],
+        "firstGalleryMismatch": [
+          4,
+          10,
+          11,
+          17,
+          24,
+          45,
+          46,
+          47,
+          61,
+          64,
+          66,
+          71,
+          80
+        ],
+        "changedTitle": [
+          44
+        ],
+        "baselinePhotoChangedSince3012": 73,
+        "channelStopCount": 21
+      },
+      "visual": {
+        "cards": 85,
+        "cardImages": 490,
+        "cardImagesSeen": 490,
+        "currentImagesSeen": 510,
+        "extra": [
+          [
+            23,
+            "70569287778689"
+          ],
+          [
+            23,
+            "70569287811457"
+          ],
+          [
+            23,
+            "70569287844225"
+          ],
+          [
+            23,
+            "70569287876993"
+          ],
+          [
+            23,
+            "70569287909761"
+          ],
+          [
+            23,
+            "70569287942529"
+          ],
+          [
+            23,
+            "70569287975297"
+          ],
+          [
+            23,
+            "70569288008065"
+          ],
+          [
+            23,
+            "70569288040833"
+          ],
+          [
+            23,
+            "70569288073601"
+          ],
+          [
+            52,
+            "78632887845255"
+          ],
+          [
+            52,
+            "78632887878023"
+          ],
+          [
+            52,
+            "78632887910791"
+          ],
+          [
+            52,
+            "78632887976327"
+          ],
+          [
+            52,
+            "78632888009095"
+          ],
+          [
+            52,
+            "78632888041863"
+          ],
+          [
+            52,
+            "78632888074631"
+          ],
+          [
+            52,
+            "78632888107399"
+          ],
+          [
+            52,
+            "78632888140167"
+          ],
+          [
+            52,
+            "78632888172935"
+          ]
+        ],
+        "unavailable": [],
+        "altDrafts": 84,
+        "internalNoteOnly": 64,
+        "proposedGalleryExclusions": 88,
+        "affected": 31,
+        "summary": "13 erste Fotos unterscheiden sich. Nr. 24 gleiche Ware an der Hand. 23 und 52 je zehn weitere Fotos. Keine vorgeschlagene Ausblendung betrifft ein verknüpftes oder erstes Shopfoto. Nur Medien-IDs werten."
+      },
+      "review": {
+        "articleDrafts": 42,
+        "leave": 10,
+        "clarify": 32,
+        "withheld": 1,
+        "texts": 63,
+        "textsWithinClarifications": 29,
+        "live": false,
+        "ownerApproval": false,
+        "blocked": "Keine Bildentfernung oder Änderung. Ältere Texte und Übersetzungen schützen. Versand und Rückgabe in der SEO-Vorlage ungeprüft. Sperren erhalten. Offene ältere Freigaben bleiben separat."
+      },
+      "safety": {
+        "id": "15510307406209",
+        "media": "70632538440065",
+        "status": "Nr. 64 Gurt, Stelle am Taillenband unkenntlich. Zurückgestellt. Nr. 23 und 26–29 Kleber offen. Nr. 52 unbelegte NFC-Funktionen. Nr. 74 aktuelle Bezeichnung EU-Stecker geschützt. Keine Änderung."
+      },
+      "idFields": [
+        "nr",
+        "productId",
+        "review",
+        "shopTitle",
+        "cardPhotoAndVariantMediaId",
+        "shopFirstMediaId",
+        "altDEInternal",
+        "reason",
+        "variantIds",
+        "galleryIdsShopOrder",
+        "excludeProposalsIds",
+        "reviewNote",
+        "channelStops",
+        "olderDraft",
+        "textDraft"
+      ],
+      "ids": [
+        [
+          1,
+          "15510339060097",
+          "Klärung",
+          "Winter-Arbeitsschuh mit Kevlar und Stahlkappe",
+          "70634717020545",
+          "70634717020545",
+          "Zwei braune Schnürschuhe mit dunklem Schaftrand und brauner Profilsohle",
+          "Beide Schuhe sind ganz zu sehen. Das Bild enthält keine Schutzaussage.",
+          [
+            "56159517213057",
+            "56159517245825",
+            "56159517278593",
+            "56159517311361",
+            "56159517344129",
+            "56159517376897",
+            "56159517409665",
+            "56159517442433",
+            "56159517475201",
+            "56159517507969"
+          ],
+          [
+            "70634717020545",
+            "70634716823937",
+            "70634716856705",
+            "70634716889473",
+            "70634716922241",
+            "70634716955009",
+            "70634716987777"
+          ],
+          [
+            "70634716823937",
+            "70634716856705",
+            "70634716955009"
+          ],
+          "Vor Bewerbung als Arbeitsschuh Stahlkappe und Schutzklasse belegen. Die Fotos machen widersprüchliche Angaben zum Leder.",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          2,
+          "16652018155911",
+          "Entwurf",
+          "Slipper-Loafer aus Mikrofaser, Schwarz Glänzend",
+          "77777898013063",
+          "77777898013063",
+          "Schwarze glänzende Loafer mit Querriegel und breiter Profilsohle am Fuss",
+          "Am Fuss sind Glanz und Sohlenhöhe sichtbar.",
+          [
+            "67737542918535",
+            "67737542951303",
+            "67737542984071",
+            "67737543016839",
+            "67737543049607",
+            "67737543082375",
+            "67737543115143",
+            "67737543147911",
+            "67737543180679"
+          ],
+          [
+            "77777898013063",
+            "77777897030023",
+            "77777897062791",
+            "77777897095559",
+            "77777897128327",
+            "77777897161095"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          3,
+          "16732203778439",
+          "Entwurf",
+          "Atmungsaktive Strick-Loafer für Herren",
+          "78170439909767",
+          "78170439909767",
+          "Schwarzer Schnürschuh in Strickoptik mit schwarzer, eingekerbter Sohle",
+          "Nur die zugeordnete Ausführung hat auch eine schwarze Sohle.",
+          [
+            "68300865962375",
+            "68300865995143",
+            "68300866027911",
+            "68300866060679",
+            "68300866093447",
+            "68300866126215",
+            "68300866158983",
+            "68300866191751",
+            "68300866224519",
+            "68300866257287"
+          ],
+          [
+            "78170439909767",
+            "78170435518855",
+            "78170433126791",
+            "78170435420551",
+            "78170435453319",
+            "78170435486087",
+            "78170435551623"
+          ],
+          [
+            "78170435518855",
+            "78170433126791",
+            "78170435420551",
+            "78170435453319",
+            "78170435486087"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          4,
+          "16769073283463",
+          "Klärung",
+          "Leiderschuhe Männer Business",
+          "78403648913799",
+          "78403647832455",
+          "Schwarze Herrenslipper mit goldfarbenen Zierelementen an Spitze und Rist",
+          "Die Draufsicht zeigt beide verzierten Schuhspitzen. Aktuell steht die Sohle vorn.",
+          [
+            "68435013763463",
+            "68435013796231",
+            "68435013828999",
+            "68435013861767",
+            "68435013894535",
+            "68435013927303",
+            "68435013960071",
+            "68435013992839",
+            "68435014025607",
+            "68435014058375"
+          ],
+          [
+            "78403647832455",
+            "78403648913799",
+            "78403648881031",
+            "78403648946567",
+            "78403648979335"
+          ],
+          [],
+          "Variantenfoto 78403648913799 und erstes Shopfoto 78403647832455 unterscheiden sich. Reihenfolge vor einer Änderung prüfen.",
+          [],
+          "",
+          true
+        ],
+        [
+          5,
+          "16826247709063",
+          "Entwurf",
+          "Herren-Wanderstiefel mit Schnürung & Reissverschluss",
+          "78754351579527",
+          "78754351579527",
+          "Beige Schnürstiefel mit hohem Schaft und grobem Profil",
+          "Das Paar ist vollständig zu sehen. Die schwarzen Stiefel sind keine wählbare Farbe.",
+          [
+            "68655643853191",
+            "68655643885959",
+            "68655643918727",
+            "68655643951495",
+            "68655643984263",
+            "68655644017031",
+            "68655644049799",
+            "68655644082567",
+            "68655644115335"
+          ],
+          [
+            "78754351579527",
+            "78754351481223",
+            "78754351448455",
+            "78754351513991",
+            "78754351546759",
+            "78754351612295"
+          ],
+          [
+            "78754351481223",
+            "78754351448455",
+            "78754351546759",
+            "78754351612295"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          6,
+          "15500484641153",
+          "Entwurf",
+          "Wollschuhe mit TPR-Sohle",
+          "70543254159745",
+          "70543254159745",
+          "Grüne Kinderhausschuhe mit grossen Augen und orangefarbenen Zacken in Folie",
+          "Das zugeordnete Foto zeigt das grüne Motiv. Ein unverpacktes Foto dieser Farbe fehlt.",
+          [
+            "56108404375937",
+            "56108404408705",
+            "56108404212097",
+            "56108404244865",
+            "56108404277633",
+            "56108404310401",
+            "56108404343169"
+          ],
+          [
+            "70543254159745",
+            "70543253930369",
+            "70543253963137",
+            "70543253995905",
+            "70543254028673",
+            "70543254061441",
+            "70543254094209",
+            "70543254126977"
+          ],
+          [
+            "70543253930369",
+            "70543254028673",
+            "70543254061441",
+            "70543254094209"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          7,
+          "15503127052673",
+          "Entwurf",
+          "Baby Kleinkinderschuhe – rutschfest & atmungsaktiv",
+          "70570981425537",
+          "70570981425537",
+          "Mintgrüne Kinderschuhe mit Ristriemen, orangefarbener Ziernaht und heller Sohle",
+          "Das Paar zeigt Riemen und Farbverlauf in der bestellbaren Ausführung.",
+          [
+            "56123210203521",
+            "56123210236289",
+            "56123210269057",
+            "56123210301825",
+            "56123210334593",
+            "56123210367361",
+            "56123210400129",
+            "56123210432897",
+            "56123210465665"
+          ],
+          [
+            "70570981425537",
+            "70570980508033",
+            "70570980540801",
+            "70570980573569",
+            "70570980606337",
+            "70570980639105"
+          ],
+          [
+            "70570980606337",
+            "70570980639105"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          8,
+          "15504081518977",
+          "Entwurf",
+          "Atmungsaktive Kinder-Halbschuhe",
+          "70584166941057",
+          "70584166941057",
+          "Grau melierter Kinderschuh mit türkisfarbenem Riemen, Flugzeugmotiv und orangefarbener Ferse",
+          "In der Seitenansicht sind Flugzeug und Fersenfarbe erkennbar.",
+          [
+            "56130644705665",
+            "56130644869505",
+            "56130644738433",
+            "56130644935041",
+            "56130644803969",
+            "56130644902273",
+            "56130644836737",
+            "56130644771201",
+            "56130644672897",
+            "56130644967809"
+          ],
+          [
+            "70584166941057",
+            "70584166613377",
+            "70584166646145",
+            "70584166678913",
+            "70584166711681",
+            "70584166744449"
+          ],
+          [
+            "70584166613377",
+            "70584166711681"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          9,
+          "15510322413953",
+          "Entwurf",
+          "Mädchen Sandalen mit seitlichem Reissverschluss",
+          "70633111093633",
+          "70633111093633",
+          "Schwarze Mädchensandalen mit geschlossener Spitze und Ausschnitten an den Seiten",
+          "Die schwarze Ausführung ist von der Seite und von vorn zu sehen.",
+          [
+            "56159434965377",
+            "56159434998145",
+            "56159435030913",
+            "56159435063681",
+            "56159435096449",
+            "56159435129217",
+            "56159435161985",
+            "56159435194753",
+            "56159435227521",
+            "56159435260289",
+            "56159435293057",
+            "56159435325825",
+            "56159435358593",
+            "56159435391361",
+            "56159435424129",
+            "56159435456897",
+            "56159435489665"
+          ],
+          [
+            "70633111093633",
+            "70633110995329",
+            "70633110897025",
+            "70633110929793",
+            "70633110962561",
+            "70633111028097",
+            "70633111060865"
+          ],
+          [
+            "70633110995329",
+            "70633110929793",
+            "70633110962561",
+            "70633111060865"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          10,
+          "15523129753985",
+          "Klärung",
+          "Mädchen Canvas Sandalen mit Klettverschluss",
+          "70757040980353",
+          "70757040652673",
+          "Rosafarbene Kindersandalen mit dunklem Vorderriemen und bunten Lichtpunkten an der Sohle",
+          "Nur das rosafarbene Paar entspricht dem Variantenbild. Vorne steht derzeit das weisse Paar.",
+          [
+            "56209715462529",
+            "56209715495297",
+            "56209715528065",
+            "56209715560833",
+            "56209715593601",
+            "56209715626369",
+            "56209715659137",
+            "56209715691905",
+            "56209715724673",
+            "56209715757441"
+          ],
+          [
+            "70757040652673",
+            "70757040980353",
+            "70757040521601",
+            "70757040587137",
+            "70757040619905",
+            "70757040685441"
+          ],
+          [
+            "70757040521601",
+            "70757040587137",
+            "70757040685441"
+          ],
+          "Variantenfoto 70757040980353 und erstes Shopfoto 70757040652673 unterscheiden sich. Reihenfolge vor einer Änderung prüfen. Shopfoto 70757040652673 zeigt Weiss, alle Grössen zeigen Rosa. Weiss erst nach gesicherter Neusortierung aus der Galerie nehmen.",
+          [],
+          "",
+          false
+        ],
+        [
+          11,
+          "15523904979329",
+          "Klärung",
+          "Kinder Sandalen mit Schleife und Glitzer",
+          "70770190188929",
+          "70770189828481",
+          "Schwarze Sandale mit mehreren Knöchelriemen und silberfarbenem Glitzerschmuck vorn",
+          "Ein einzelner Schuh zeigt Farbe und Besatz klarer als das derzeitige Gruppenbild.",
+          [
+            "56217061491073",
+            "56217061523841",
+            "56217061556609",
+            "56217061589377",
+            "56217061622145",
+            "56217061654913",
+            "56217061687681",
+            "56217061720449",
+            "56217061753217",
+            "56217061785985"
+          ],
+          [
+            "70770189828481",
+            "70770190188929",
+            "70770189762945",
+            "70770189795713",
+            "70770189861249",
+            "70770189894017",
+            "70770189926785"
+          ],
+          [
+            "70770189795713",
+            "70770189861249",
+            "70770189894017"
+          ],
+          "Variantenfoto 70770190188929 und erstes Shopfoto 70770189828481 unterscheiden sich. Reihenfolge vor einer Änderung prüfen. Das aktuelle Gruppenbild zeigt auch die nicht wählbare helle Ausführung.",
+          [],
+          "",
+          true
+        ],
+        [
+          12,
+          "15525485871489",
+          "Entwurf",
+          "Warme Kinder-Winterstiefel aus Paillettenstoff",
+          "70814017159553",
+          "70814017159553",
+          "Schwarze Glitzerstiefel für Kinder mit zwei langen Ohren und Schleife vorn",
+          "Das schwarze Paar zeigt beide Zierdetails deutlich.",
+          [
+            "56225554596225",
+            "56225554628993",
+            "56225554661761",
+            "56225554694529",
+            "56225554727297",
+            "56225554760065",
+            "56225554792833",
+            "56225554825601",
+            "56225554858369",
+            "56225554891137",
+            "56225554923905",
+            "56225554956673",
+            "56225554989441",
+            "56225555022209",
+            "56225555054977"
+          ],
+          [
+            "70814017159553",
+            "70814016995713",
+            "70814016962945",
+            "70814017028481",
+            "70814017061249",
+            "70814017094017",
+            "70814017126785"
+          ],
+          [
+            "70814016995713",
+            "70814017094017"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          13,
+          "16615708033415",
+          "Entwurf",
+          "Rutschfeste weiche Sandalen für den Sommer",
+          "77495811867015",
+          "77495811867015",
+          "Rosa Kinderclogs mit beweglichem Riemen und farbigen Planeten, Raketen und Sternen",
+          "Der Aufdruck ist auf beiden Schuhen zu erkennen.",
+          [
+            "67667618201991",
+            "67667618169223",
+            "67667618234759",
+            "67667618300295",
+            "67667618333063",
+            "67667618267527"
+          ],
+          [
+            "77495811867015",
+            "77495811539335",
+            "77495811572103",
+            "77495811604871",
+            "77495811637639",
+            "77495811670407"
+          ],
+          [
+            "77495811539335",
+            "77495811637639",
+            "77495811670407"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          14,
+          "16615808762247",
+          "Klärung",
+          "Krabbelschuhe mit weicher Sohle",
+          "77496732352903",
+          "77496732352903",
+          "Schwarze Krabbelschuhe mit je zwei Riemen, hellen Seitenstreifen und weisser Sohle",
+          "Die zwei Ansichten zeigen Riemen und Streifen.",
+          [
+            "67668248920455",
+            "67668248854919",
+            "67668248822151",
+            "67668248887687"
+          ],
+          [
+            "77496732352903",
+            "77496731730311",
+            "77496731795847",
+            "77496731828615",
+            "77496731861383"
+          ],
+          [],
+          "Grössen 120 bis 135 haben keine bestätigte Einheit. Vor der Auswahl eine passende Zuordnung der Innenlängen belegen.",
+          [],
+          "",
+          true
+        ],
+        [
+          15,
+          "15453792829825",
+          "Klärung",
+          "Perlen Schuhe für Kleinkinder",
+          "77836608602503",
+          "77836608602503",
+          "Silberfarbene Kleinkinderschuhe mit schmalem Riemen und eckigem Zierbesatz vorn",
+          "Silberfarbener Schuh mit eckigem Dekor statt des weissen Modells mit Blüte.",
+          [
+            "67797507670407",
+            "67797507703175",
+            "67797507735943",
+            "67797507768711",
+            "67797507801479",
+            "67797507834247"
+          ],
+          [
+            "77836608602503",
+            "69926766150017",
+            "77305947783559",
+            "77305947816327",
+            "77305947849095",
+            "77305947881863"
+          ],
+          [
+            "69926766150017",
+            "77305947783559",
+            "77305947816327",
+            "77305947849095",
+            "77305947881863"
+          ],
+          "Für die Kleinkinderschuhe Befestigung des kleinen Zierbesatzes klären. Die übrigen Fotos zeigen ein anderes Modell.",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          16,
+          "15446024388993",
+          "Belassen",
+          "Silikon-Eierpochierer in Schiffchenform",
+          "69838636384641",
+          "69838636384641",
+          "Blauer Eierpochierer in Schiffchenform mit gerillter Aussenseite und hohem Griff",
+          "Die Form ist ohne Verpackung oder Speisen zu erkennen.",
+          [
+            "67785172681095",
+            "67785172713863"
+          ],
+          [
+            "69838636384641",
+            "69838636253569",
+            "69838636188033",
+            "69838636286337",
+            "69838636319105",
+            "69838636351873"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          17,
+          "15515291681153",
+          "Klärung",
+          "Tulpentüllen-Set mit Spritzbeuteln & Cupcake-Förmchen · 100 Stück",
+          "70656884670849",
+          "70656884572545",
+          "Übersicht mit verschiedenen Spritztüllen, türkisfarbenem Spritzbeutel und bunten Backförmchen",
+          "Die Übersicht zeigt, weshalb ein einzelner Beutel als erstes Foto die Auswahl nicht erklärt.",
+          [
+            "67879884784007",
+            "67879884816775",
+            "67879884849543",
+            "67879884882311"
+          ],
+          [
+            "70656884572545",
+            "70656884670849",
+            "70656884638081",
+            "70656884507009",
+            "70656884539777",
+            "70656884605313"
+          ],
+          [],
+          "Variantenfoto 70656884670849 und erstes Shopfoto 70656884572545 unterscheiden sich. Reihenfolge vor einer Änderung prüfen. Bitte für S, M, L und M+L einzeln klären, welche Beutel, Tüllen und Förmchen enthalten sind. 100 Stück sind je Auswahl unbelegt.",
+          [],
+          "",
+          false
+        ],
+        [
+          18,
+          "16800083444103",
+          "Klärung",
+          "Holz-Gewürzmühle mit Keramikmahlwerk",
+          "78618158006663",
+          "78618158006663",
+          "Holzmühle mit schmaler Taille, kugeligem Kopf und goldfarbener Stellschraube",
+          "Das Einzelfoto zeigt die Form, ohne ein Paar anzudeuten.",
+          [
+            "68537067700615",
+            "68538212254087"
+          ],
+          [
+            "78618158006663",
+            "78618157842823",
+            "78618157908359",
+            "78618157941127",
+            "78618157973895"
+          ],
+          [],
+          "Die Auswahl nennt 12.5 und 20.5 cm, der bisherige Text 13 und 22 cm. Höhe je Ausführung vor einer Massangabe klären.",
+          [],
+          "",
+          true
+        ],
+        [
+          19,
+          "15493873729921",
+          "Klärung",
+          "Antihaft-Bratpfanne aus Edelstahl",
+          "77939156976007",
+          "77939156976007",
+          "Silberfarbene Bratpfanne mit flachem Rand und langem Metallgriff mit Öffnung",
+          "Die Ansicht schräg von oben zeigt Boden und Griff ohne Beschichtungsversprechen.",
+          [
+            "67879887864199",
+            "67879887962503",
+            "67879887896967",
+            "67879887929735"
+          ],
+          [
+            "77939156976007",
+            "70479329296769",
+            "70479329329537",
+            "70479329362305",
+            "70479329395073",
+            "70479329427841"
+          ],
+          [],
+          "Bild 3 nennt die Pfanne unbeschichtet, der bisherige Text verspricht eine Antihaftbeschichtung. Vor Verwendung der Angabe klären.",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          20,
+          "15495212859777",
+          "Entwurf",
+          "Besteckeinsatz aus Bambus für die Schublade, 7 Fächer",
+          "77958768099719",
+          "77958768099719",
+          "Heller Besteckeinsatz aus Bambus mit fünf längs und zwei quer angeordneten Fächern",
+          "Die Draufsicht zeigt alle sieben Fächer. Die abweichenden Modelle haben eine andere Einteilung.",
+          [
+            "68122752647559",
+            "68122752680327"
+          ],
+          [
+            "77958768099719",
+            "70501606130049",
+            "70501605998977",
+            "70501606031745",
+            "70501606064513",
+            "70501606097281"
+          ],
+          [
+            "70501606130049",
+            "70501605998977",
+            "70501606097281"
+          ],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          false
+        ],
+        [
+          21,
+          "15496303149441",
+          "Entwurf",
+          "Lippen-Set mit mattem Lipgloss und Lippenstift",
+          "70506796482945",
+          "70506796482945",
+          "Sechs flüssige Lippenfarben von hellem Rosa bis Dunkelrot mit goldfarbenen Kappen in einer dunkelblauen Schachtel.",
+          "In der offenen Schachtel sind alle sechs Farbtöne zu sehen. Die Glitzerfarben mit Sternen auf den Kappen in Bild 2 gehören zu einem anderen Set.",
+          [
+            "67821506396551",
+            "67821506429319",
+            "67821506363783"
+          ],
+          [
+            "70506796482945",
+            "70506796319105",
+            "70506796515713"
+          ],
+          [
+            "70506796319105"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          22,
+          "16822290841991",
+          "Entwurf",
+          "Bademantel in Waffel-Struktur, orange, sehr dick",
+          "78730437689735",
+          "78730437689735",
+          "Rostorangefarbener Bademantel mit Waffelstruktur, Schalkragen, Bindegürtel und zwei aufgesetzten Taschen an einem Bügel.",
+          "Am aufgehängten Mantel sind Schnitt und Rostorange zu sehen. Bild 4 bleibt als einzige Nahaufnahme der Waffelstruktur erhalten.",
+          [
+            "68632706908551",
+            "68632749310343",
+            "68632749343111"
+          ],
+          [
+            "78730437689735",
+            "78730437755271",
+            "78730437656967",
+            "78730437624199",
+            "78730437722503",
+            "78730437788039",
+            "78730437820807"
+          ],
+          [
+            "78730437755271",
+            "78730437656967",
+            "78730437722503",
+            "78730437788039",
+            "78730437820807"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          23,
+          "15503091007873",
+          "Klärung",
+          "Künstliche Nägel oval mit Hahnentritt und Brauntönen",
+          "70569287745921",
+          "70569287745921",
+          "Zehn kurze Kunstnägel in Braun und Creme mit schwarz-weissen Rauten, feinen Linien und goldfarben eingefassten Schmucksteinen.",
+          "Das Set zeigt Rauten und Steinbesatz. Bild 4 macht eine Sicherheitszusage für Schwangere, Bild 9 nennt einen 401-Schnellkleber. Die Zusammensetzung des auf dem Zusatzfoto gezeigten Nagelklebers bleibt offen.",
+          [
+            "67866298384775",
+            "67866298417543",
+            "67866298450311",
+            "67866298483079"
+          ],
+          [
+            "70569287745921",
+            "70569287483777",
+            "70569287451009",
+            "70569287516545",
+            "70569287549313",
+            "70569287582081",
+            "70569287614849",
+            "70569287647617",
+            "70569287680385",
+            "70569287713153",
+            "70569287778689",
+            "70569287811457",
+            "70569287844225",
+            "70569287876993",
+            "70569287909761",
+            "70569287942529",
+            "70569287975297",
+            "70569288008065",
+            "70569288040833",
+            "70569288073601"
+          ],
+          [
+            "70569287516545",
+            "70569287680385"
+          ],
+          "Bitte klären, ob der flüssige Nagelkleber auf dem Zusatzbild 70569287778689 mitgeliefert wird und ob es sich um den in Bild 9 genannten 401-Schnellkleber handelt.",
+          [],
+          "",
+          true
+        ],
+        [
+          24,
+          "15523828859265",
+          "Klärung",
+          "Press-on-Nägel mit Rosenrelief und Marmorierung",
+          "70767134474625",
+          "70767134409089",
+          "Zehn lange Kunstnägel in zwei Reihen, sechs mit hellblau-weisser Marmorierung und vier mit Rosenrelief und feinen Perlenrändern.",
+          "Das Kartenbild 1 (70767134474625) zeigt das ganze Set und ist mit allen Grössen verknüpft. Das aktuelle Hauptbild (70767134409089) zeigt dieselbe Ausführung an der Hand.",
+          [
+            "67880029684103",
+            "67880029716871",
+            "67880029749639",
+            "67880029782407"
+          ],
+          [
+            "70767134409089",
+            "70767134474625",
+            "70767134376321",
+            "70767134441857",
+            "70767134507393"
+          ],
+          [],
+          "",
+          [],
+          "aus_10.jsonl",
+          false
+        ],
+        [
+          25,
+          "15523851338113",
+          "Belassen",
+          "Press-on-Nägel in langer Mandelform mit Relief",
+          "70768026026369",
+          "70768026026369",
+          "Zehn lange mattschwarze Kunstnägel mit schmalen Spitzen, vier davon mit glänzenden schwarzen Bändern im Relief.",
+          "Auf dem hellen Untergrund erkennt man die matte Oberfläche und die vier Nägel mit gewundenem Relief. Die Tragebilder zeigen dieselbe Ausführung.",
+          [
+            "67880028209543",
+            "67880028242311",
+            "67880028275079",
+            "67880028307847"
+          ],
+          [
+            "70768026026369",
+            "70768025862529",
+            "70768025928065",
+            "70768025960833",
+            "70768025993601"
+          ],
+          [],
+          "",
+          [],
+          "aus_10.jsonl",
+          false
+        ],
+        [
+          26,
+          "16604929196423",
+          "Klärung",
+          "Handgemachte Kunstnägel zum Aufkleben mit Karomuster",
+          "77442164064647",
+          "77442164064647",
+          "Hand mit braun und cremeweiss karierten Kunstnägeln, weissen Wellenlinien und einem kleinen Tiergesicht auf dem Mittelfinger.",
+          "Die Trageansicht zeigt das Karomuster und das Tiergesicht zusammen. Die Art des zusätzlich genannten Nagelklebers bleibt offen.",
+          [
+            "67880023654791",
+            "67880023687559",
+            "67880023720327",
+            "67880023753095"
+          ],
+          [
+            "77442164064647",
+            "77442163999111",
+            "77442164097415",
+            "77442164130183",
+            "77442164162951"
+          ],
+          [],
+          "Bitte klären, ob neben den Klebepads ein Sekundenkleber oder ein UV-Gel zum Set gehört.",
+          [],
+          "",
+          true
+        ],
+        [
+          27,
+          "16809392931207",
+          "Klärung",
+          "Press-on-Nägel in Mandelform mit Nagelkleber",
+          "78670450622855",
+          "78670450622855",
+          "Zehn lange, spitz zulaufende Kunstnägel mit türkisblauem Glitzerverlauf, blauen Schmucksteinen und goldfarbenen Sternen.",
+          "Die beiden Reihen zeigen den Glitzerverlauf und die Sternmotive. Die erwähnte Klebertube ist auf keinem Bild beschriftet zu sehen.",
+          [
+            "68581060608391",
+            "68583054573959",
+            "68583054606727",
+            "68583054639495"
+          ],
+          [
+            "78670450622855",
+            "78670460813703",
+            "78670460846471",
+            "78670460879239",
+            "78670460912007"
+          ],
+          [],
+          "Bitte klären, ob die genannte Tube Nagelkleber Sekundenkleber oder UV-Gel enthält.",
+          [],
+          "",
+          true
+        ],
+        [
+          28,
+          "16820513112455",
+          "Klärung",
+          "Press-on-Nägel mit Zubehör",
+          "78723070460295",
+          "78723070460295",
+          "Zwei Reihen langer Kunstnägel in Rosa, Schwarz und Silber mit Farbverläufen, geschwungenen Linien und ovalen Verzierungen.",
+          "Der helle Teller hebt die dunklen Verläufe und die silberfarbenen Konturen hervor. Aus den Fotos geht die Art des Nagelklebers nicht hervor.",
+          [
+            "68625053614471",
+            "68628097565063",
+            "68628097597831",
+            "68628097630599"
+          ],
+          [
+            "78723070460295",
+            "78723070034311",
+            "78723070394759",
+            "78723070427527",
+            "78723070493063"
+          ],
+          [],
+          "Bitte klären, ob der zusätzlich zu den Klebepads genannte Nagelkleber ein Sekundenkleber oder UV-Gel ist.",
+          [],
+          "",
+          true
+        ],
+        [
+          29,
+          "16822526214535",
+          "Klärung",
+          "Press-on-Nägel mit Farbverlauf",
+          "78731957436807",
+          "78731957436807",
+          "Zehn zartrosa Kunstnägel mit schwarzen Schmetterlingsflügeln, silberfarbenen Akzenten, kleinen Perlen und schwarzen Spitzen.",
+          "Die Gesamtansicht zeigt die Verteilung der vier Flügelmotive auf die zehn Nägel. Bild 3 zeigt ein anderes Set mit blauen Steinen. Bild 4 erklärt das Aufkleben.",
+          [
+            "68720472523143",
+            "68720472555911",
+            "68720472588679",
+            "68720472621447"
+          ],
+          [
+            "78731957436807",
+            "78731954717063",
+            "78731957371271",
+            "78731957404039",
+            "78731957469575"
+          ],
+          [
+            "78731957371271"
+          ],
+          "Bitte klären, ob das aufgeführte Klebegel unter UV-Licht aushärtet oder der Nagelkleber Sekundenkleber ist.",
+          [],
+          "",
+          true
+        ],
+        [
+          30,
+          "16825775784327",
+          "Belassen",
+          "Künstliche Fingernägel mit Metallic-Linien und Glitzer",
+          "78781695066503",
+          "78781695066503",
+          "Zehn rosébeige Kunstnägel mit feinem Glitzer und geschwungenen silberfarbenen Linien in einer weissen Schachtel.",
+          "Die Schachtel zeigt alle zehn Nägel. An den Händen sind dieselben silberfarbenen Linien, Glitzerflächen und geraden Spitzen erkennbar.",
+          [
+            "68717478379911",
+            "68717478412679",
+            "68717478445447",
+            "68717478478215"
+          ],
+          [
+            "78781695066503",
+            "78751211979143",
+            "78751212011911",
+            "78751212044679",
+            "78751212077447",
+            "78751212110215",
+            "78751212142983",
+            "78751212175751",
+            "78751212208519"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          31,
+          "15479376740737",
+          "Entwurf",
+          "Handbemalte Press-on-Nägel mit Cat-Eye-Effekt",
+          "70340043702657",
+          "70340043702657",
+          "Hand mit sehr langen, spitzen Glitzernägeln in Pink und Gelbgrün, schwarzen Augenmotiven und einem gewundenen Relief am Daumen.",
+          "Die Trageansicht zeigt die Länge und die schlitzförmigen Pupillen der Katzenaugen. Das vollständige Set auf Bild 2 hat dieselben Farben.",
+          [
+            "67842263712135",
+            "67842263744903",
+            "67842263777671",
+            "67842263810439"
+          ],
+          [
+            "70340043702657",
+            "70340043669889",
+            "70340043735425",
+            "70340043768193",
+            "70340043800961"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          32,
+          "15479434150273",
+          "Entwurf",
+          "Handgemachte, wiederverwendbare Nägel, Kurz & Rund",
+          "70342826197377",
+          "70342826197377",
+          "Zehn kurze, abgerundete Kunstnägel in Bordeaux und Rosa mit Blüten, marmorierten Flächen und goldfarbenen Verzierungen.",
+          "Auf dem hellen Teller erkennt man beide Blüten und die Marmorierung. Die Tragebilder bestätigen die kurze, abgerundete Form.",
+          [
+            "67870970184071",
+            "67870970216839",
+            "67870970249607"
+          ],
+          [
+            "70342826197377",
+            "70342826131841",
+            "70342826164609",
+            "70342826230145",
+            "70342826262913"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          33,
+          "15480286380417",
+          "Entwurf",
+          "Press-on-Nägel mit Lilien-Design",
+          "70348404752769",
+          "70348404752769",
+          "Zehn Kunstnägel mit pinken Blüten auf schwarz-weissen Flecken, gelb-schwarz gestreiften Spitzen und rosa-blauen Farbverläufen.",
+          "Die beiden Reihen zeigen die drei Muster nebeneinander. Auf Bild 5 sind die erhabenen Blütenblätter und die geschwungenen Linien im Detail sichtbar.",
+          [
+            "67841990066567",
+            "67841990099335",
+            "67841990132103",
+            "67841990164871"
+          ],
+          [
+            "70348404752769",
+            "70348404818305",
+            "70348403900801",
+            "70348404720001",
+            "70348404785537"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          34,
+          "15493348131201",
+          "Entwurf",
+          "Press-on-Nägel mit Engelsflügeln und Cat-Eye-Effekt",
+          "70472309932417",
+          "70472309932417",
+          "Zehn spitze Kunstnägel in Glitzerblau und Silbergrau mit Schmucksteinen, weissen Flügeln und einem Schwan.",
+          "Die beiden Reihen zeigen den weissen Schwan und das Flügelpaar auf getrennten Nägeln. Die Tragebilder bestätigen die Farben und die langen Spitzen.",
+          [
+            "67822185939335",
+            "67822185972103",
+            "67822186004871",
+            "67822186037639"
+          ],
+          [
+            "70472309932417",
+            "70472309899649",
+            "70472309965185",
+            "70472309997953"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          35,
+          "16799704646023",
+          "Entwurf",
+          "Bluetooth-Lichterkette 10 m mit Fernbedienung",
+          "78617437536647",
+          "78617437536647",
+          "Aufgerollte LED-Lichterkette in mehreren Leuchtfarben mit USB-Stecker, Steuergerät und Smartphone mit Farbrad.",
+          "Das Foto zeigt die App und den USB-Anschluss. Die eingeblendeten 32.8 Fuss entsprechen nur der 10-m-Variante. Die weiteren Fotos zeigen einstellbare Lichtfarben.",
+          [
+            "68536446910855",
+            "68536446943623",
+            "68536446878087",
+            "68536446845319"
+          ],
+          [
+            "78617437536647",
+            "78616718246279",
+            "78616718279047",
+            "78616718311815",
+            "78616718344583"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          36,
+          "16809631613319",
+          "Entwurf",
+          "LED-Lichterkette mit Wunschflaschen",
+          "78672761225607",
+          "78672761225607",
+          "Warm leuchtende Lichterkette an einem Holzständer mit kleinen grünen Tannenbäumen in klaren, spitz zulaufenden Lämpchen.",
+          "Die leuchtenden Lämpchen zeigen jeweils einen kleinen Tannenbaum. Auf Bild 2 ist das zugehörige Batteriefach zu sehen.",
+          [
+            "68583108379015",
+            "68583225393543"
+          ],
+          [
+            "78672761225607",
+            "78672761192839",
+            "78672761258375",
+            "78672761291143",
+            "78672761323911"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          37,
+          "15502528741761",
+          "Entwurf",
+          "Tennisarmband mit Zirkonia in mehreren Farben",
+          "70563387769217",
+          "70563387769217",
+          "Goldfarbenes Tennisarmband mit einer einzelnen Reihe runder grüner Steine und zwei seitlichen Sicherheitsbügeln am Verschluss.",
+          "Die angebotene Ausführung kombiniert grüne Steine mit einer goldfarbenen Fassung. Bild 6 zeigt daneben ein zweites Armband mit silberfarbener Fassung.",
+          [
+            "67801445826951",
+            "67801445859719",
+            "67801445892487"
+          ],
+          [
+            "70563387769217",
+            "70563387507073",
+            "70563387638145",
+            "70563387670913",
+            "70563387703681",
+            "70563387736449"
+          ],
+          [
+            "70563387507073",
+            "70563387638145",
+            "70563387670913",
+            "70563387703681",
+            "70563387736449"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          38,
+          "15503027077505",
+          "Entwurf",
+          "Regenbogen Kristallarmband",
+          "70566353338753",
+          "70566353338753",
+          "Armband aus klaren runden Perlen mit feinen Strukturen im Inneren und kleinen regenbogenfarbenen Lichtreflexen.",
+          "Das weisse Umfeld lässt die durchsichtigen Perlen erkennen. In den Nahaufnahmen brechen sie das Licht je nach Untergrund in unterschiedlichen Farben.",
+          [
+            "67801408569735",
+            "67801408602503",
+            "67801408635271"
+          ],
+          [
+            "70566353338753",
+            "70566353273217",
+            "70566353305985",
+            "70566353371521",
+            "70566353404289"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          39,
+          "15503126004097",
+          "Entwurf",
+          "Armband mit natürlichen weissen Kristallen",
+          "70570918904193",
+          "70570918904193",
+          "Armband aus klaren Kugelperlen mit weissen Einschlüssen, einer grösseren honigbraunen Mittelperle und goldfarbenen Zwischenelementen.",
+          "Die Gesamtansicht zeigt die Mittelperle und die beiden verzierten Zwischenstücke. Bild 5 wirbt ausdrücklich mit Heilung.",
+          [
+            "67801408274823",
+            "67801408307591"
+          ],
+          [
+            "70570918904193",
+            "70570918773121",
+            "70570918805889",
+            "70570918838657",
+            "70570918871425"
+          ],
+          [
+            "70570918871425"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          40,
+          "15503282864513",
+          "Entwurf",
+          "Klassischer Sechs-Krappen-Ring für Damen",
+          "70575176188289",
+          "70575176188289",
+          "Schmaler silberfarbener Ring mit einem runden, klaren Stein, den sechs Krappen halten.",
+          "Die Frontalansicht zeigt alle sechs Krappen und die schmale Ringschiene. Die übrigen Aufnahmen zeigen dieselbe Fassung am Finger und aus weiteren Blickwinkeln.",
+          [
+            "67790782366087",
+            "67790782267783",
+            "67790782300551",
+            "67790782333319",
+            "67790782398855"
+          ],
+          [
+            "70575176188289",
+            "70575175991681",
+            "70575176221057",
+            "70575176253825",
+            "70575176286593"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          41,
+          "15509358084481",
+          "Belassen",
+          "Tennisarmband mit Kreuzmotiven und Zirkonia",
+          "70625097154945",
+          "70625097154945",
+          "Silberfarbenes Tennisarmband mit einer Reihe klarer Steine und schwarz abgesetzten Kreuzen auf blauem Grund",
+          "Die dunklen Kreuzlinien sind auf der Gesamtansicht und auf der Nahaufnahme gleich. Der Text beschreibt die Anordnung und beide Längen zutreffend.",
+          [
+            "67801604456839",
+            "67801604489607"
+          ],
+          [
+            "70625097154945",
+            "70625097220481",
+            "70625097187713",
+            "70625097253249",
+            "70625097286017"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "aus_28.jsonl",
+          false
+        ],
+        [
+          42,
+          "15509363556737",
+          "Entwurf",
+          "Armband mit Nazar-Auge aus runder Schlangenkette",
+          "70625117897089",
+          "70625117897089",
+          "Silberfarbenes Armband mit rundem blauem Schmuckstück und einem mandelförmigen Auge aus kleinen Steinen",
+          "Alle vier Längen zeigen das mandelförmige Auge auf blauem Grund. Bilder 2 und 3 zeigen stattdessen konzentrische Steinreihen mit schwarzer Mitte.",
+          [
+            "67801638273415",
+            "67801638306183",
+            "67801638338951",
+            "67801638371719"
+          ],
+          [
+            "70625117897089",
+            "70625117929857",
+            "70625117700481"
+          ],
+          [
+            "70625117929857",
+            "70625117700481"
+          ],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          43,
+          "15509386363265",
+          "Entwurf",
+          "Edles Tennis-Armband mit schwarzen Zirkonia",
+          "70626757181825",
+          "70626757181825",
+          "Schwarzes Tennisarmband mit einer Reihe runder schwarzer Steine und einem kleinen Karabinerverschluss",
+          "Die Frontalansicht zeigt die runden Steine in einzelnen Fassungen. Bild 5 belegt Zirkonia, Edelstahl und die Breite von 5 mm.",
+          [
+            "67801592955271",
+            "67801592988039"
+          ],
+          [
+            "70626757181825",
+            "70626757083521",
+            "70626757116289",
+            "70626757149057",
+            "70626757214593"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          44,
+          "16615223329159",
+          "Belassen",
+          "Ring-Set mit Zirkonia, silberfarben, 4 Ringe zum Stapeln",
+          "77494791373191",
+          "77494791373191",
+          "Vier silberfarbene Ringe an einem Finger, ein breiter Ring mit rechteckigen Steinen zwischen drei schmaleren Ringen",
+          "Bild 3 zeigt alle vier Ringe einzeln, Bild 1 zeigt sie zusammen am Finger. Der aktualisierte Titel beschreibt dieses Set bereits.",
+          [
+            "67790708965767",
+            "67790708998535",
+            "67790709031303",
+            "67790709064071",
+            "67790709096839"
+          ],
+          [
+            "77494791373191",
+            "77494790914439",
+            "77494791274887",
+            "77494791307655",
+            "77494791340423"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          45,
+          "16615311901063",
+          "Klärung",
+          "Ring mit Lapislazuli in Olivenform",
+          "77494967796103",
+          "77494967828871",
+          "Damenring mit dunkelblauem, ovalem Stein und silberfarbener Fassung am Finger einer Hand, die eine Trockenblume hält",
+          "Das Tragebild zeigt die Länge des Steins am Finger, die Seitenansicht den geriffelten Rand. Die Steinart lässt sich nicht sicher bestimmen. Das Hauptbild 77494967828871 steht in der Karte an zweiter Stelle, das Variantenbild 77494967796103 an erster.",
+          [
+            "67666164285831",
+            "67672757567879",
+            "67672757600647",
+            "67672757633415",
+            "67672757666183"
+          ],
+          [
+            "77494967828871",
+            "77494967796103",
+            "77494967697799",
+            "77494967763335",
+            "77494967861639"
+          ],
+          [],
+          "Das aktuelle Hauptbild 77494967828871 und das Variantenbild 77494967796103 stehen in der Artikelkarte in umgekehrter Reihenfolge.",
+          [],
+          "",
+          true
+        ],
+        [
+          46,
+          "16652081463687",
+          "Klärung",
+          "Minimalistischer Ring mit weissen Strasssteinen",
+          "77778005426567",
+          "77778005295495",
+          "Silberfarbener Ring mit grossem rechteckigem, klarem Stein und einer schmalen Reihe kleiner Steine an jeder Seite",
+          "Die Vorderansicht zeigt vier Krappen und die abgeschrägten Ecken. Am Finger ist die Grösse des Mittelsteins im Verhältnis zur Schiene erkennbar. Das Hauptbild 77778005295495 steht in der Karte an zweiter Stelle, das Variantenbild 77778005426567 an erster.",
+          [
+            "67790747206023",
+            "67790747238791",
+            "67790747271559",
+            "67790747304327",
+            "67790747337095"
+          ],
+          [
+            "77778005295495",
+            "77778005426567",
+            "77778005229959",
+            "77778005328263",
+            "77778005361031",
+            "77778005393799"
+          ],
+          [],
+          "Das aktuelle Hauptbild 77778005295495 und das Variantenbild 77778005426567 stehen in der Artikelkarte in umgekehrter Reihenfolge.",
+          [],
+          "",
+          true
+        ],
+        [
+          47,
+          "16652082643335",
+          "Klärung",
+          "Silberring mit ovalem Zirkonia",
+          "77778007490951",
+          "77778007392647",
+          "Silberfarbener Ring mit einem grossen ovalen Stein in vier Krappen auf blauem Grund",
+          "Die Frontalansicht zeigt die ovale Form, die Seitenansicht die erhöhte Fassung. Die Materialangabe Metall belegt keinen Silbergehalt. Das Hauptbild 77778007392647 steht in der Karte an zweiter Stelle, das Variantenbild 77778007490951 an erster.",
+          [
+            "67790711062919",
+            "67790711095687",
+            "67790711128455",
+            "67790711161223",
+            "67790711193991"
+          ],
+          [
+            "77778007392647",
+            "77778007490951",
+            "77778007425415",
+            "77778007458183",
+            "77778007523719",
+            "77778007556487"
+          ],
+          [],
+          "Das aktuelle Hauptbild 77778007392647 und das Variantenbild 77778007490951 stehen in der Artikelkarte in umgekehrter Reihenfolge.",
+          [],
+          "",
+          true
+        ],
+        [
+          48,
+          "15449592365441",
+          "Belassen",
+          "Fingerring in Apfelform mit kleinem Blatt",
+          "69875700662657",
+          "69875700662657",
+          "Durchscheinend roter Fingerring in Apfelform mit einem kleinen grünen Blatt am oberen Rand",
+          "Die runde Ringschiene bildet selbst den roten Apfel. Alle Aufnahmen zeigen dasselbe grüne Blatt und dieselbe Form.",
+          [
+            "67801373311367",
+            "67801373344135",
+            "67801373376903",
+            "67801373409671",
+            "67801373442439"
+          ],
+          [
+            "69875700662657",
+            "69875700564353",
+            "69875700629889",
+            "69875700695425",
+            "69875700728193",
+            "69875700760961",
+            "69875700793729"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "aus_28.jsonl",
+          false
+        ],
+        [
+          49,
+          "16792337547655",
+          "Entwurf",
+          "Goldene Hochzeitsringe aus Edelstahl",
+          "78565310857607",
+          "78565310857607",
+          "Zwei goldfarbene Ringe mit Reihen kleiner klarer Steine, einer davon mit einem grossen runden Stein in Krappenfassung",
+          "Bild 1 zeigt beide Ringe nebeneinander. Die Auswahl bietet nur eine Grösse für das Paar.",
+          [
+            "68530601230727",
+            "68530601263495",
+            "68530601296263",
+            "68530601329031"
+          ],
+          [
+            "78565310857607",
+            "78565310792071",
+            "78565310824839",
+            "78565310890375"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          50,
+          "16798300668295",
+          "Entwurf",
+          "Ring-Set, 10 mm breit, Grösse 4–17",
+          "78610163794311",
+          "78610163794311",
+          "Drei silberfarbene Ringe mit kleinen klaren Steinen, die einen quadratischen Rahmen um einen runden Mittelstein bilden",
+          "Bild 7 zeigt die drei Ringe getrennt, Bild 8 die Masse des zusammengesetzten Motivs. Die Auswahl umfasst die Grössen 6 bis 10.",
+          [
+            "68536457331079",
+            "68536457363847",
+            "68536457396615",
+            "68536457429383",
+            "68536457462151"
+          ],
+          [
+            "78610163794311",
+            "78610163401095",
+            "78610163728775",
+            "78610163761543",
+            "78610163827079",
+            "78610163859847",
+            "78610163892615",
+            "78610163925383",
+            "78610163958151"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          51,
+          "16800267239815",
+          "Entwurf",
+          "Edelstahl-Armkette Doppel-Schicht Gold",
+          "78619243348359",
+          "78619243348359",
+          "Breites goldfarbenes Armband mit ineinandergreifenden Gliedern und einem rechteckigen Klappverschluss",
+          "Die Glieder bilden ein Flechtmuster. Bild 8 zeigt den geöffneten Verschluss, die dunklere Umgebung lässt das Gold wärmer erscheinen.",
+          [
+            "68537297469831",
+            "68538191774087"
+          ],
+          [
+            "78619243348359",
+            "78619243053447",
+            "78619243151751",
+            "78619243184519",
+            "78619243217287",
+            "78619243250055",
+            "78619243282823",
+            "78619243315591",
+            "78619243381127",
+            "78619243413895"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          52,
+          "16802880422279",
+          "Klärung",
+          "Wasserdichter NFC-Smart-Ring aus Keramik",
+          "78632887943559",
+          "78632887943559",
+          "Glänzender grauer Ring mit gewölbter Aussenseite und zwei kleinen Dreiecken am Rand",
+          "Bild 6 ordnet den Grössen den Innenumfang zu. Bilder 3 und 10 versprechen Funktionen auf jedem Mobiltelefon. Bild 8 zeigt eine fremde Markentasche, einen Preis und Kontaktdaten. Bilder 11 bis 20 sind separat zu klären.",
+          [
+            "68558391804295",
+            "68558391837063",
+            "68558391869831",
+            "68558391902599",
+            "68558391935367"
+          ],
+          [
+            "78632887943559",
+            "78632887583111",
+            "78632887550343",
+            "78632887615879",
+            "78632887648647",
+            "78632887681415",
+            "78632887714183",
+            "78632887746951",
+            "78632887779719",
+            "78632887812487",
+            "78632887845255",
+            "78632887878023",
+            "78632887910791",
+            "78632887976327",
+            "78632888009095",
+            "78632888041863",
+            "78632888074631",
+            "78632888107399",
+            "78632888140167",
+            "78632888172935"
+          ],
+          [
+            "78632887550343",
+            "78632887746951",
+            "78632887812487"
+          ],
+          "Zusatzbilder 11 bis 20 zeigen unbelegte NFC-, Zugangs-, Notruf- oder Fahrzeugfunktionen und fremde Marken. Bis zur Klärung zurückhalten.",
+          [],
+          "",
+          true
+        ],
+        [
+          53,
+          "16822284190087",
+          "Entwurf",
+          "Edelstahl Vintage Totenkopf Ring",
+          "78730301538695",
+          "78730301538695",
+          "Silberfarbener Ring aus zwei Reihen stilisierter Knochen mit dunklen Konturen und länglichen Öffnungen",
+          "Alle Ansichten zeigen zwei umlaufende Knochenreihen. Ein Totenkopf ist auf keiner Aufnahme zu sehen.",
+          [
+            "68632681087367",
+            "68632754815367",
+            "68632754848135",
+            "68632754880903",
+            "68632754913671",
+            "68632754946439",
+            "68632754979207"
+          ],
+          [
+            "78730301538695",
+            "78730301047175",
+            "78730301473159",
+            "78730301505927",
+            "78730301571463",
+            "78730301604231"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          54,
+          "15481890111873",
+          "Entwurf",
+          "Elegante Perlenkette für Damen",
+          "77842835669383",
+          "77842835669383",
+          "Rosa schimmernde Perlenkette mit ovalem silberfarbenem Verschluss, kreisförmig in einer Schachtel ausgelegt",
+          "Bild 2 zeigt den geöffneten Verschluss. Das ovale Teil verbindet die Kettenenden und ist kein separater Anhänger.",
+          [
+            "67801319014791",
+            "67801319047559"
+          ],
+          [
+            "77842835669383",
+            "70362724761985",
+            "70362724893057",
+            "70362724925825",
+            "70362724958593",
+            "70362724991361",
+            "70362725024129",
+            "70362725056897"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          55,
+          "15487651447169",
+          "Entwurf",
+          "Eleganter Zirkonia-Ring mit Krappenfassung",
+          "70414225113473",
+          "70414225113473",
+          "Ring mit grossem, rechteckigem gelbem Stein in vier Krappen und kleinen klaren Steinen auf der geteilten Schiene",
+          "Bild 1 zeigt die Farbe des Mittelsteins und die geteilte Schiene, Bild 4 die Masse. Die Bezeichnungen Zirkon und Zirkonia im Alttext widersprechen sich.",
+          [
+            "67801284706695",
+            "67801284739463",
+            "67801284772231",
+            "67801284804999",
+            "67801284837767"
+          ],
+          [
+            "70414225113473",
+            "70414224327041",
+            "70414225146241",
+            "70414225179009",
+            "70414225211777"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          56,
+          "15491416719745",
+          "Entwurf",
+          "Titanstahl-Ring vergoldet, oval",
+          "70451692929409",
+          "70451692929409",
+          "Offener goldfarbener Ring mit einem rundlichen und einem länglichen Ende vor weissem Hintergrund",
+          "Die Produktaufnahmen 1, 4 und 5 zeigen den goldfarbenen Ring. Die beiden Tragebilder zeigen eine silberfarbene Ausführung.",
+          [
+            "67801302466951",
+            "67801302499719",
+            "67801302532487"
+          ],
+          [
+            "70451692929409",
+            "70451692863873",
+            "70451692896641",
+            "70451692962177",
+            "70451692994945"
+          ],
+          [
+            "70451692863873",
+            "70451692896641"
+          ],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          57,
+          "15493347017089",
+          "Entwurf",
+          "Geometrischer Kunstharz-Ring",
+          "70472307605889",
+          "70472307605889",
+          "Goldfarbener Ring mit bernsteinfarbener Einlage und achteckigem Zierrand auf weissem Stoff",
+          "Die durchscheinende Einlage wirkt je nach Untergrund heller oder dunkler. Die achteckige Fassung mit Rautenmuster ist in allen Ansichten gleich.",
+          [
+            "67801261179271",
+            "67801261212039",
+            "67801261244807",
+            "67801261277575"
+          ],
+          [
+            "70472307605889",
+            "70472307573121",
+            "70472307638657",
+            "70472307671425",
+            "70472307704193",
+            "70472307736961"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          58,
+          "15493499224449",
+          "Entwurf",
+          "Minimalistischer Edelstahlring",
+          "70473121988993",
+          "70473121988993",
+          "Silberfarbener Ring mit gewölbten, verflochtenen Strängen und dunkel abgesetzten Zwischenräumen",
+          "Alle Aufnahmen zeigen dieselbe Flechtstruktur. Die aktuelle Auswahl enthält sowohl den Innenumfang in Millimetern als auch die US-Grösse.",
+          [
+            "67790383317383",
+            "67790383284615",
+            "67790383350151",
+            "67790383382919",
+            "67790383415687",
+            "67790383448455"
+          ],
+          [
+            "70473121988993",
+            "70473120448897",
+            "70473121956225"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          59,
+          "15494856376705",
+          "Klärung",
+          "Breites Gliederarmband · Damen",
+          "70494484955521",
+          "70494484955521",
+          "Breites silberfarbenes Gliederarmband mit dunklen Ranken und einem Karabinerverschluss mit der Prägung «S925»",
+          "Die Vorderansicht zeigt das Rankenmuster auf jedem Glied. Die Prägung am Verschluss und die Materialangabe Kupfer im Text müssen abgeglichen werden.",
+          [
+            "67801252004231",
+            "67801252036999",
+            "67801252069767"
+          ],
+          [
+            "70494484955521",
+            "70494485217665",
+            "70494485250433",
+            "70494485283201",
+            "70494485315969"
+          ],
+          [],
+          "Bitte die Prägung «S925» am Verschluss mit der Materialangabe Kupfer im bisherigen Text abgleichen.",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          60,
+          "16617717825927",
+          "Klärung",
+          "Elektrisches Puzzle für Kinder",
+          "77507423306119",
+          "77507423306119",
+          "Rosa Domino-Lok mit türkisfarbenen Rädern, bunte Dominosteine, rotes Magazin, Figur, zwei Batterien und Schraubenzieher",
+          "Alle drei Mengen sind der rosa Lok zugeordnet. Bild 4 zeigt als einziges die Lok mit eingesetztem Magazin. Die durchsichtige Lok auf den Bildern 2, 3 und 5 ist nicht wählbar.",
+          [
+            "67676140339591",
+            "67676151513479",
+            "67676151546247"
+          ],
+          [
+            "77507423306119",
+            "77507423273351",
+            "77507423338887",
+            "77507423371655",
+            "77507423404423"
+          ],
+          [
+            "77507423273351",
+            "77507423338887",
+            "77507423404423"
+          ],
+          "Bitte klären, ob Batterien, Schraubenzieher und Spielfigur aus Bild 1 bei allen drei Sets enthalten sind.",
+          [],
+          "",
+          true
+        ],
+        [
+          61,
+          "16614838075783",
+          "Klärung",
+          "Holz-Weihnachtsbaum-Puzzle für Kinder",
+          "77494235791751",
+          "77494236709255",
+          "Buntes Holzpuzzle in Weihnachtsbaumform mit gelbem Stern, einzelnen Motivteilen und blauer Schachtel",
+          "Medien-ID 77494235791751 zeigt den zusammengesetzten Baum. Auf der aktuellen ersten Aufnahme 77494236709255 sieht man die Teile lose in der Schachtel.",
+          [
+            "67665473995143",
+            "67673195938183",
+            "67673195970951"
+          ],
+          [
+            "77494236709255",
+            "77494235791751",
+            "77494236643719",
+            "77494236676487",
+            "77494236742023"
+          ],
+          [],
+          "Vorn steht die Schachtel (77494236709255), alle Grössen zeigen den Baum (77494235791751). Bild 77494236643719 wirbt mit Effekten auf Konzentration und logisches Denken.",
+          [],
+          "",
+          true
+        ],
+        [
+          62,
+          "16800045171079",
+          "Entwurf",
+          "Grosse Bausteine für Kinder · 36 cm",
+          "78621087990151",
+          "78621087990151",
+          "Bunte Bauklötze mit Bögen, Säulen und dreieckigen Dächern zu einer Burg gestapelt",
+          "Die Burg zeigt die Formen und Farben aller drei Grössen. Die Bildfolge enthält auch Beispiele für den Aufbau.",
+          [
+            "68536962449799",
+            "68538347094407",
+            "68538347127175"
+          ],
+          [
+            "78621087990151",
+            "78617995018631",
+            "78617995084167",
+            "78617995116935"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          63,
+          "15501658063233",
+          "Belassen",
+          "Gewichthebergürtel mit breiter Rückenpartie",
+          "70556815425921",
+          "70556815425921",
+          "Olivgrüner Gewichthebergürtel mit breitem Rückenteil, schwarzem Schriftzug und eingefassten Kanten",
+          "Das geschlossene Modell zeigt die Form des Gürtels. Auf den weiteren Bildern ist derselbe Gürtel beim Krafttraining zu sehen.",
+          [
+            "67814933692807",
+            "67814933725575",
+            "67814933758343"
+          ],
+          [
+            "70556815425921",
+            "70556815655297",
+            "70556815688065",
+            "70556815720833",
+            "70556815753601",
+            "70556815786369"
+          ],
+          [],
+          "",
+          [],
+          "aus_28.jsonl",
+          false
+        ],
+        [
+          64,
+          "15510307406209",
+          "Zurückgestellt",
+          "Haltungs-Korrekturgurt mit S-Trägern",
+          "70632539259265",
+          "70632538440065",
+          "Schwarzer Rückengurt mit breitem Taillenband und verstellbaren Schulterträgern",
+          "Das aktuelle erste Bild 70632538440065 zeigt eine unkenntlich gemachte Stelle am Taillenband. Variantenbild 70632539259265 zeigt den Gurt allein.",
+          [
+            "67879970406791",
+            "67879970439559",
+            "67879970472327",
+            "67879970505095",
+            "67879970537863"
+          ],
+          [
+            "70632538440065",
+            "70632539259265",
+            "70632539292033",
+            "70632539324801",
+            "70632539357569"
+          ],
+          [],
+          "Auf Bild 70632538440065 ist eine rechteckige Stelle direkt am Taillenband unkenntlich gemacht.",
+          [],
+          "",
+          false
+        ],
+        [
+          65,
+          "15521534148993",
+          "Klärung",
+          "Reitleggings für Erwachsene und Kinder",
+          "70735815475585",
+          "70735815475585",
+          "Schwarze Reitgamaschen bis unter die Knie über einer dunklen Reithose und schwarzen Stiefeletten",
+          "Die Knöpfe und der Abschluss am Schuh sprechen für Reitchaps. Ob die Gamaschen oder die Hose angeboten werden, ist nicht eindeutig.",
+          [
+            "67801677103495",
+            "67801677136263",
+            "67801677169031",
+            "67801677201799",
+            "67801677234567"
+          ],
+          [
+            "70735815475585",
+            "70735815410049",
+            "70735815442817",
+            "70735815508353",
+            "70735815541121"
+          ],
+          [
+            "70735815508353"
+          ],
+          "Bitte klären, ob die als Paar angebotenen Lederteile die abgebildeten Reitchaps sind oder ob eine Reithose geliefert wird.",
+          [],
+          "",
+          true
+        ],
+        [
+          66,
+          "16603762884999",
+          "Klärung",
+          "Radbekleidung Herren-Anzug",
+          "77436822454663",
+          "77436822356359",
+          "Hellgrünes Kurzarm-Radtrikot mit weissen Sprenkeln, schwarzem Velofahrer und Stehkragen",
+          "Alle Grössen zeigen das ganze Trikot auf Bild 77436822454663. Vorn steht die Nahaufnahme des Reissverschlusses 77436822356359. Die Shorts sind separat abgebildet.",
+          [
+            "67797718008199",
+            "67797718040967",
+            "67797718073735",
+            "67797718106503",
+            "67797718139271",
+            "67797718172039",
+            "67797718204807",
+            "67797718237575"
+          ],
+          [
+            "77436822356359",
+            "77436822454663",
+            "77436822323591",
+            "77436822389127",
+            "77436822421895"
+          ],
+          [],
+          "Vorn steht der Reissverschluss (77436822356359), die Varianten zeigen das ganze Trikot (77436822454663). Bitte klären, ob die separat gezeigten Shorts zum Trikot gehören, da alle Grössen nur das Oberteil zeigen und der Text ein Set nennt.",
+          [],
+          "",
+          true
+        ],
+        [
+          67,
+          "15495025131905",
+          "Belassen",
+          "Taekwondo-Helm mit transparentem Gesichtsschutz",
+          "77480685142407",
+          "77480685142407",
+          "Blauer Taekwondo-Helm von vorne mit transparentem Gesichtsschutz und länglicher Augenöffnung",
+          "Das Frontbild zeigt den durchsichtigen Gesichtsschutz und passt zur blauen Ausführung aller vier Grössen.",
+          [
+            "67652227891591",
+            "67652227858823",
+            "67652227826055",
+            "56086176301441"
+          ],
+          [
+            "77480685142407",
+            "70495537103233",
+            "70495537070465",
+            "70495537136001",
+            "70495537168769",
+            "70495537201537"
+          ],
+          [],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "aus_12.jsonl",
+          false
+        ],
+        [
+          68,
+          "15495189365121",
+          "Entwurf",
+          "4-lagige, atmungsaktive Staubfiltermaske",
+          "77872445063559",
+          "77872445063559",
+          "Schwarze Staubmaske mit mittiger Naht, ovalen Ohrschlaufen und rundem Ventil",
+          "Beide Grössen sind schwarz. Die Aufnahmen der Lagen und des Ventils erklären den Aufbau. Das Tragebild zeigt graue Masken.",
+          [
+            "67821885194631",
+            "67821885227399"
+          ],
+          [
+            "77872445063559",
+            "70501407588737",
+            "70501408211329",
+            "70501408244097",
+            "70501408276865",
+            "70501408309633",
+            "70501408342401",
+            "70501408375169"
+          ],
+          [
+            "70501408276865"
+          ],
+          "",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          69,
+          "15502375616897",
+          "Entwurf",
+          "Herren Mesh Sportschuhe für Frühling & Herbst",
+          "70562177450369",
+          "70562177450369",
+          "Weiss-grauer Herren-Sneaker mit Mesh-Obermaterial, grauem Seitenstreifen und weisser Sohle",
+          "Alle Grössen zeigen den weiss-grauen Sneaker. Die schwarzen Schuhe mit schwarzer oder weisser Sohle sind nicht wählbar.",
+          [
+            "56116537721217",
+            "56116537753985",
+            "56116537786753",
+            "56116537819521",
+            "56116537852289",
+            "56116537885057",
+            "56116537917825",
+            "56116537950593",
+            "56116537983361",
+            "56116538016129",
+            "56116538048897",
+            "56116538081665",
+            "56116538114433",
+            "56116538147201"
+          ],
+          [
+            "70562177450369",
+            "70562176401793",
+            "70562176434561",
+            "70562176467329",
+            "70562176500097",
+            "70562176532865"
+          ],
+          [
+            "70562176401793",
+            "70562176467329",
+            "70562176500097"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          70,
+          "16615207338375",
+          "Entwurf",
+          "Kofferhülle mit 3D-Tiermotiv",
+          "77494773645703",
+          "77494773645703",
+          "Kofferhülle mit grossem schwarz-weissem Hundeporträt und rosa Zunge auf einem Rollkoffer",
+          "Nur der einzelne Hund mit heraushängender Zunge ist den drei Grössen zugeordnet. Die übrigen Aufnahmen zeigen andere Hunde.",
+          [
+            "67666022498695",
+            "67673139675527",
+            "67673139708295"
+          ],
+          [
+            "77494773645703",
+            "77494773547399",
+            "77494773678471",
+            "77494773711239",
+            "77494773744007",
+            "77494773776775"
+          ],
+          [
+            "77494773547399",
+            "77494773678471",
+            "77494773711239",
+            "77494773744007",
+            "77494773776775"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          71,
+          "16617715302791",
+          "Klärung",
+          "Uhrenarmband aus Naturstein – geflochten",
+          "77507392143751",
+          "77507392012679",
+          "Uhrenarmband mit weiss-grau marmorierten Steinen und beigem Schiebeknoten an einer Smartwatch",
+          "Bild 77507392143751 zeigt den verstellbaren Verschluss zusammen mit den Steinen. Auf dem aktuellen ersten Bild 77507392012679 steht das Zifferblatt im Vordergrund.",
+          [
+            "67676127789447",
+            "67676161606023"
+          ],
+          [
+            "77507392012679",
+            "77507392143751",
+            "77507392045447",
+            "77507392078215",
+            "77507392110983"
+          ],
+          [],
+          "Vorn steht die Ansicht mit Zifferblatt (77507392012679), beide Varianten zeigen den Verschluss (77507392143751).",
+          [],
+          "",
+          true
+        ],
+        [
+          72,
+          "15504187687297",
+          "Klärung",
+          "Spanngurt mit Ratsche und Doppelhaken",
+          "70587311489409",
+          "70587311489409",
+          "Blauer Spanngurt mit goldfarbener Ratsche, aufgewickeltem Gurtband und zwei Doppelhaken",
+          "Das Foto zeigt die Ausführung mit Doppelhaken. Laut Auswahl hat die ebenfalls mit diesem Bild verknüpfte Länge von 2 m keine Haken.",
+          [
+            "67866193494407",
+            "67866193527175",
+            "67866193559943"
+          ],
+          [
+            "70587311489409",
+            "70587311423873",
+            "70587311456641",
+            "70587311522177",
+            "70587311554945",
+            "70587311587713"
+          ],
+          [],
+          "Die 2-m-Variante ohne Haken zeigt ebenfalls Doppelhaken, zudem zeigen mehrere Bilder zwei Gurte statt eines einzelnen.",
+          [],
+          "",
+          true
+        ],
+        [
+          73,
+          "16654366048647",
+          "Klärung",
+          "Windsack Orange-Weiss zur Windanzeige, 80 oder 100 cm",
+          "77787513192839",
+          "77787513192839",
+          "Orangefarbener Windsack mit vier dunklen Querstreifen an einem Mast",
+          "Die Gesamtansicht zeigt den aufgehängten Windsack mit vier Querstreifen. Auf den übrigen Aufnahmen sind drei Streifen zu sehen.",
+          [
+            "67748023501191",
+            "67748226138503"
+          ],
+          [
+            "77787513192839",
+            "77787513160071",
+            "77787512963463",
+            "77787513225607",
+            "77787513258375"
+          ],
+          [],
+          "Die Fotos zeigen drei oder vier Streifen, die Längen 80 und 100 cm sind den Grössen M und L nicht eindeutig zugeordnet.",
+          [],
+          "",
+          true
+        ],
+        [
+          74,
+          "16656200106375",
+          "Klärung",
+          "Bandschleifmaschine zum Polieren",
+          "77797752537479",
+          "77797752537479",
+          "Tischbandschleifer mit seitlichem Motor, Metallauflage, schmalem Schleifband und rotem Schalter",
+          "Das Foto zeigt die Maschine ohne Zubehör. Wie die Varianten «EU-Stecker» und «10 cm» zu den beiden Bandbreiten auf dem Vergleichsbild passen, bleibt offen.",
+          [
+            "67880019657095",
+            "67880019689863"
+          ],
+          [
+            "77797752537479",
+            "77939319636359",
+            "77797752242567",
+            "77797752439175",
+            "77797752471943",
+            "77797752504711",
+            "77797752570247",
+            "77797752603015",
+            "77797752635783"
+          ],
+          [],
+          "Bitte Bandbreite und Netzteil für «EU-Stecker» und «10 cm» klären, da Bild 9 sowohl «10 cm» als auch «330 × 10 mm» angibt.",
+          [],
+          "",
+          true
+        ],
+        [
+          75,
+          "16810803233159",
+          "Klärung",
+          "C-Klemmzange aus Kohlenstoffstahl",
+          "78681178374535",
+          "78681178374535",
+          "Vier C-Gripzangen mit orangefarbenen Griffen in verschiedenen Grössen an einem Holzbrett",
+          "Das Bild zeigt die unterschiedlichen Spannweiten. Die Griffe erscheinen orange, die Artikelnummern nennen Gelb.",
+          [
+            "68594401804679",
+            "68594948899207",
+            "68594948931975",
+            "68594948964743",
+            "68594948997511"
+          ],
+          [
+            "78681178374535",
+            "78681178046855",
+            "78681178308999",
+            "78681178341767",
+            "78681178407303",
+            "78681178440071"
+          ],
+          [],
+          "Die Griffe sind auf den Bildern orange, die Artikelnummern nennen «Yellow» und Bild 6 führt 4 statt 14 Zoll auf.",
+          [],
+          "",
+          true
+        ],
+        [
+          76,
+          "16822228910471",
+          "Entwurf",
+          "Körperfett-Messzange mit Massband, Messbereich 0 bis 70 mm",
+          "78729641197959",
+          "78729641197959",
+          "Schwarze Hautfaltenzange mit gebogener Skala neben einem Körpermassband im schwarzen Gehäuse",
+          "Die Aufnahme zeigt beide Teile ohne Werbeaufdruck. Auf den Anwendungsbildern steht der Platzhalter «Your Logo Here».",
+          [
+            "68632768479623",
+            "68632304353671"
+          ],
+          [
+            "78729641197959",
+            "78729641492871",
+            "78729641427335",
+            "78729641460103",
+            "78729641525639"
+          ],
+          [
+            "78729641492871",
+            "78729641460103"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          77,
+          "16828679946631",
+          "Belassen",
+          "Digitaler Winkelmesser mit LCD-Anzeige",
+          "78761427665287",
+          "78761427665287",
+          "Aufgeklappter digitaler Winkelmesser mit zwei blau folierten Linealen und schwarzem LCD-Gehäuse",
+          "Die geöffnete Ansicht zeigt das Gelenk, beide Skalen und die Anzeige. Die blaue Folie ist auch auf den Detailfotos zu sehen.",
+          [
+            "68715337253255",
+            "68715337286023",
+            "68715337318791"
+          ],
+          [
+            "78761427665287",
+            "78761417474439",
+            "78761427599751",
+            "78761427632519",
+            "78761427698055",
+            "78761427730823"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          78,
+          "15496497168769",
+          "Entwurf",
+          "Picknickdecke",
+          "70511344288129",
+          "70511344288129",
+          "Cremefarbene Picknickdecke mit türkis-braunen Rauten, gemusterten Bordüren und kurzen Fransen",
+          "Die flache Ansicht zeigt das gesamte Muster und die Fransen. Dieses Muster ist auch auf den Aufnahmen im Camper zu erkennen.",
+          [
+            "67821488439687",
+            "67821488472455"
+          ],
+          [
+            "70511344288129",
+            "70511344189825",
+            "70511344222593",
+            "70511344255361",
+            "70511344320897"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          79,
+          "15503286665601",
+          "Entwurf",
+          "Samt-Kissenbezug",
+          "70575232385409",
+          "70575232385409",
+          "Goldbrauner Kissenbezug mit samtigem Glanz und schmaler umlaufender Paspel auf einem quadratischen Kissen",
+          "Alle vier Grössen zeigen denselben goldbraunen Bezug. Ein weiteres Bild zeigt auch das rechteckige Format. Grau, Türkis und Violett sind nicht wählbar.",
+          [
+            "56124385001857",
+            "67755653267847",
+            "67755653300615",
+            "67755653333383"
+          ],
+          [
+            "70575232385409",
+            "70575232254337",
+            "70575232188801",
+            "70575232221569",
+            "70575232287105",
+            "70575232319873",
+            "70575232352641"
+          ],
+          [
+            "70575232254337",
+            "70575232287105",
+            "70575232352641"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          80,
+          "15523183821185",
+          "Klärung",
+          "Kissenhülle aus Baumwollleinen",
+          "70758767264129",
+          "70758767231361",
+          "Mehrere quadratische Kissenhüllen mit aufgedruckten Porträtfotos und der Aufschrift «Custom photo» im Bild",
+          "Das Variantenbild 70758767264129 zeigt Fotobeispiele, das aktuelle erste Bild 70758767231361 eine unbedruckte Fläche. Die Auswahl enthält nur die Grösse.",
+          [
+            "67880043151751",
+            "67880043118983"
+          ],
+          [
+            "70758767231361",
+            "70758767264129",
+            "70758767133057",
+            "70758767296897"
+          ],
+          [],
+          "Das Variantenbild 70758767264129 wirbt für Fotodruck, das erste Bild 70758767231361 zeigt eine unbedruckte Fläche und es gibt keine Motivwahl. Die Tiermotive auf den Bildern 70758767133057 und 70758767296897 sind keiner Grösse zugeordnet.",
+          [],
+          "",
+          true
+        ],
+        [
+          81,
+          "15524971053441",
+          "Belassen",
+          "Kinderteppich mit Rakete und Planeten, waschbar",
+          "77938939855239",
+          "77938939855239",
+          "Dunkelblauer Kinderteppich mit einer kleinen Figur auf einer weiss-roten Rakete zwischen Sternen und Ringplaneten",
+          "Das Raketenmotiv stimmt mit der Zimmeransicht überein. Die Rückseite und die Übersicht der Teppichgrössen ergänzen das Motiv.",
+          [
+            "67879785431431",
+            "67879785365895",
+            "67879785398663"
+          ],
+          [
+            "77938939855239",
+            "70802492260737",
+            "70802492195201",
+            "70802492096897"
+          ],
+          [],
+          "",
+          [],
+          "",
+          false
+        ],
+        [
+          82,
+          "16613859197319",
+          "Entwurf",
+          "Endless Summer Wandteppich",
+          "77489861853575",
+          "77489861853575",
+          "Wandteppich mit weissem Schriftzug «Endless Summer» vor dunkelgrünen Tropenblättern und rosa Himmel",
+          "Die Nahansicht zeigt den vollständigen Schriftzug. Auf dem zweiten Foto ist dasselbe Motiv bei warmer Zimmerbeleuchtung zu sehen.",
+          [
+            "67671087972743",
+            "67671088005511",
+            "67660709921159"
+          ],
+          [
+            "77489861853575",
+            "77489861820807"
+          ],
+          [],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          83,
+          "16798261838215",
+          "Entwurf",
+          "Sofabezug aus Chenille, Blumenmuster",
+          "78609978622343",
+          "78609978622343",
+          "Schwarzer Sofaüberwurf mit grossen hellen Blättern, gewellter Streifenbordüre und kurzen Fransen",
+          "Die schwarze Ausführung ist auf der Gesamtansicht und dem passenden Detailbild zu sehen. Die übrigen Farben sind keiner Grösse zugeordnet.",
+          [
+            "68536449827207",
+            "68536449859975",
+            "68536449892743",
+            "68536449925511",
+            "68536449958279",
+            "68536449991047",
+            "68536450023815",
+            "68536450056583",
+            "68536450089351",
+            "68536450122119",
+            "68536450154887"
+          ],
+          [
+            "78609978622343",
+            "78609977803143",
+            "78609978655111",
+            "78609978687879",
+            "78609978720647",
+            "78609978753415"
+          ],
+          [
+            "78609977803143",
+            "78609978655111",
+            "78609978720647",
+            "78609978753415"
+          ],
+          "",
+          [],
+          "",
+          true
+        ],
+        [
+          84,
+          "15454248141185",
+          "Klärung",
+          "Weihnachtsvorhang mit Schneeflocken-Stickerei",
+          "77883439939975",
+          "77883439939975",
+          "Zwei weisse, durchscheinende Weihnachtsvorhänge mit gestickten Kerzen, Glocken und Schneeflocken",
+          "Die Gesamtansicht zeigt die beiden Musterstreifen und den geschwungenen Saum. Aus der Abbildung mit zwei Bahnen geht die Liefermenge nicht hervor.",
+          [
+            "67842816901511",
+            "67842816934279"
+          ],
+          [
+            "77883439939975",
+            "69933955711361",
+            "69933955744129",
+            "69933955776897",
+            "69933955809665",
+            "69933955842433",
+            "69933955875201"
+          ],
+          [],
+          "Die Bilder zeigen zwei Bahnen, bitte klären, ob pro Bestellung eine oder zwei Bahnen geliefert werden.",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ],
+        [
+          85,
+          "15493835653505",
+          "Klärung",
+          "Elastischer Jacquard-Sofakissenbezug",
+          "77872563552647",
+          "77872563552647",
+          "Ecksofa mit dunkelgrauen Blumenbezügen und einem umgedrehten Polster, an dem der Gummizug sichtbar ist",
+          "Das umgedrehte Kissen zeigt den elastischen Rand. Die grüne Nahaufnahme ist das einzige Stoffdetail, das mehrfarbige Sofa zeigt nicht wählbare Farben.",
+          [
+            "67822130921863",
+            "67822130954631",
+            "67822130987399",
+            "67822131020167",
+            "67822131052935",
+            "67822131085703",
+            "67822131118471",
+            "67822131151239"
+          ],
+          [
+            "77872563552647",
+            "70478562754945",
+            "70478563017089",
+            "70478563049857",
+            "70478563082625",
+            "70478563115393"
+          ],
+          [
+            "70478563049857"
+          ],
+          "Die Polstermasse und die Unterschiede zwischen den Standardausführungen und den Varianten «Pro» fehlen.",
+          [
+            "rueckhol-0907"
+          ],
+          "",
+          true
+        ]
+      ],
+      "next": "Ein_110 beim letzten Abruf 404. Nächster offener Abschnitt ein_81.jsonl (60 Zeilen) nach frischem Abgleich der PRs und neueren Prioritäten, dann 82–84, 41–77, 85–106. Einmalige Rückgabe im letzten regulären Lauf vor Ablauf der Vertretung."
+    },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false,
+    "dailyRead": {
+      "localDate": "2026-12-31",
+      "use": "Übernommen aus R555. Keine erneuten Tagesberichte in R557. Fehlende Werte bleiben unbekannt.",
+      "range": "2026-12-24/2026-12-30",
+      "missingIsUnknown": true,
+      "woop": "schema_describe, social_accounts_get_analytics je Konto, social_account_posts_list_analytics. UTC, nur belegte Tage. FB 24.–27. 4710 Views 58 Interaktionen, 70 Follower stabil 24.–28. IG 24.–26. 5542 Views 26 Interaktionen, 14 Likes, 0 Kommentare, 4 Teilungen, 7 Speicherungen am 25. Follower 170 auf 172 am 26./28. Pinterest 24.–26. 631 Impressionen, 13 Klicks (20.60/1000), 13 Interaktionen, 0 Saves/1000, 13 Videoaufrufe. Follower 4 stabil am 26.,28.,30. TT 24.–26. 2546 Plays, 3 Likes, 0 Kommentare und Teilungen. Follower 568 stabil. Threads 24.–28. 1 Like, 0 Kommentare, Teilungen, Klicks. Follower 5 auf 4 vom 25. zum 30. Nur Threads-Wecker im Beitragsbericht, 10 Views, 0 Likes, Kommentare, Teilungen bis 30.12. 05:52:20Z. Keine Umsatzableitung.",
+      "Klaviyo": "Beide Kontoverbindungen UNAUTHORIZED vor Placed Order. Flow-Report, Capture, Abbruch, Warenkorb und Sync unbekannt. Kein USD-CHF-Abgleich.",
+      "CJ_EU": "dropship/eu-lager-3011/cj_eu_ch_probe.py gelesen. Weder CJ_ACCESS_TOKEN noch vorgesehene Sitzungsdatei verfügbar. Kein Probeauftrag. Route und Marge unbekannt.",
+      "DNS": "Vier genehmigte Klaviyo-Einträge per öffentlichem DNS 31.12. bestätigt. Kein Eingriff.",
+      "ADS-KAUFWEG": "Google 7198263241 CHF 20.77, 3726 Impressionen, 57 Klicks. 5 Kampagnen pausiert, 5 Anzeigen NOT_ELIGIBLE. 24637553211 bis 04.01. CHF 5 täglich, 203238801735/835056439333 nicht auslieferbar. 19 positive Artikel. Hundepullover shopify_ZZ_16605072458119_67871075467655 Beige L CHF 22.90 DE/FR 709 Einblendungen, 9 Klicks CHF 2.69, Kampagne pausiert. Beige M 67871075500423 CHF 28.90 zusätzlich item_limit_reached_ads_css DE/IT. Vier Variantenaufrufe mit passendem Bild 77918629134727, ID, Preis, Knopf, Sprache und Canonical. Kein Gerätetest. Suchbegriff «h&m pull pour chien» zwei Klicks CHF 0.88. Markenbezug vor möglichem Neustart prüfen. 24403263741 CHF 58 am 24.12. beendet. billing_setup APPROVED seit 10.10. ohne Zahlungsnachweis. Meta act_1009159934884793 CHF 39.03, 3884 Impressionen, 43 Linkklicks, 8 Zielseitenaufrufe. Drei Kampagnen, zwei Gruppen und acht Anzeigen effektiv pausiert. Kein ausgewiesener Kauf. TikTok 7691398659300179974 nur Windsor identifiziert. Limit 9/1, Leistung unbekannt.",
+      "MERCHANT-CH": "5797470070 Hypd 12/12 in kleiner FREE_LISTINGS CH-Stichprobe genehmigt. ORGANIC alle Länder 6/1723 CTR 0.35 %, 17.–23.12. 2/475 mit fehlendem 21.12. Weiss/S 55792263954817 Top-65 28.–30.12. 0/225. GSC https://luxestyle.ch/ CH 15.–21. gegen 22.–28.12. unbekannt. Keine Property in Hypd, Windsor Limit 9/1. Kein CH- oder URL-Wirkungsurteil.",
+      "FOTOTASSE-CH": "15427282633089 ACTIVE, 55792263233921 325 ml 9000001_1320 CHF 22.90 und 55792263266689 444 ml 9000001_4830 CHF 25.90 untracked CONTINUE verfügbar. Prüfsummen beider Prüfdateien, CDN 23fe4b12, Theme 204f5dd6. Mobil DE/FR 4/4 Preis, Bild 78769226219911 und Formular. Zwei defer-Skripte lösen Editorwarnung aus. Isoliert CDN 4/4 und beide in Reihenfolge 4/4 ein aktiver 6.4.0-tasse.1-lx1, falsche Auswahl blockiert. Kein Upload, kein Gerätetest. 7840141331 primär WEBPAGE PURCHASE mit USD-Ersatz, 30.12. keine Zeile. Kein entsprechender Test unter fünf Kampagnen. Kosten, Einwilligung, CHF-Messung und CHF 21 offen."
+    },
+    "SOCIAL_WACHSTUM_1212": "31.12. IG Reel Cascade. R553 als einzige Änderung am Einstieg «Was hält den Tropfen?» offen. Keine zwei vergleichbaren Motive. R516 nur historisch Wanduhr 112 Views Ø 3.165 s und Rosen 23 Ø 2.039 s. Keine belastbare Sehdauer oder Funnel-Zuordnung. Nächste Kontrolle im Tagesabruf frühestens 72 Stunden nach belegter Publikation.",
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "referenceSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "priceCHF": "26.90",
+      "status": "ACTIVE Modell 1 CHF 26.90, verfügbar, untracked CONTINUE, 16 Tags ohne Sperre. Smartphone-HTML DE/FR Preis, Hauptfoto und Formular korrekt. Privater Materialeingang leer. Altvideo nicht verwenden.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur. PCM24 48 kHz Stereo, 864000 Samples pro Kanal. Keine neuen Credits.",
+      "board": "1111333714239531707 Schmuck & Accessoires, WoopSocial für luxestyleCH bestätigt.",
+      "cut": "R553 Textspuren nach SHA-Abgleich lokal bei Bildern 35, 176, 350 und 496 auf neutralem Grund mit Zeitbasis 1/1000 und 1/30 gemessen. Je 16/16 vollständig in 9:16, 4:5, 1:1. Mittig 1.91:1 y 677–1242 zeigt 0/16. Für breite Vorschau Bild 261 und eigenen Titel am echten Film prüfen. Kein Filmtest. 12 unterschiedliche DE/FR-Produktziele beibehalten. R557 48/48 Einzelproben auf Schwarz, Grau und Weiss. Kontrast Schriftkern #F8F2E8 zu Feld #423A31 je 10.024 zu 1. Einzelkanalabweichung höchstens 2/255. Neue DE/FR-Kanaltexte und zwölf eindeutige UTM-Ziele intern. Filmprüfung ausstehend.",
+      "next": "Muse A/B/C, Musik- und Bearbeitungsrechte und Hörabnahme am Film. Keine MP4. Bestehende FR-Alt-Texte schützen. R476 betraf nur Modell 2. Keine Publikationsfreigabe. Register nicht zurückgesetzt.",
+      "deAlts": {
+        "77410490384775": "Zwei goldfarbene Creolen «Cascade» mit Kugel und Tropfenanhänger, Modell 1",
+        "69696931332481": "Goldfarbene Creole «Cascade» mit Kugel und Tropfenanhänger am Ohr, Modell 1"
+      },
+      "draft": {
+        "id": "1Isw9zaZmd0AvIvrCCnGbDrtyUVzJw8fV",
+        "title": "CHATGPT_2026-12-31_1921_an-inhaber_cascade-kontrast-und-kanaltexte-r557.md",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+        "url": "https://drive.google.com/file/d/1Isw9zaZmd0AvIvrCCnGbDrtyUVzJw8fV",
+        "sha256": "d2682e3508affcd98996f53a1a146e6984dafa7b58a137ddc4dea7eaaf6dfc6a"
+      },
+      "cropEvidence": {
+        "Cascade-DE.ass": [
+          [
+            [
+              196,
+              485,
+              782,
+              531
+            ],
+            [
+              116,
+              464,
+              864,
+              555
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              235,
+              491,
+              745,
+              536
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              313,
+              495,
+              665,
+              531
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              248,
+              503,
+              731,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ],
+        "Cascade-FR.ass": [
+          [
+            [
+              221,
+              503,
+              761,
+              613
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              276,
+              489,
+              707,
+              527
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              382,
+              495,
+              598,
+              540
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              240,
+              501,
+              739,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ],
+        "Alternative-DE.ass": [
+          [
+            [
+              277,
+              486,
+              703,
+              531
+            ],
+            [
+              116,
+              464,
+              864,
+              555
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              235,
+              491,
+              745,
+              536
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              313,
+              495,
+              665,
+              531
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              248,
+              503,
+              731,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ],
+        "Alternative-FR.ass": [
+          [
+            [
+              288,
+              486,
+              690,
+              522
+            ],
+            [
+              116,
+              464,
+              864,
+              555
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              276,
+              489,
+              707,
+              527
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              382,
+              495,
+              598,
+              540
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              240,
+              501,
+              739,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ]
+      }
+    },
+    "VORLAUF": {
+      "source": "WoopSocial Projekt 210007068004843520. Fünf CONNECTED, vier Kanalbeiträge aus der Gesamtliste einzeln nachgelesen. Globale historische Zeit bei drei Entwürfen kein wirksamer Termin.",
+      "projectId": "210007068004843520",
+      "connected": [
+        [
+          "FACEBOOK",
+          "210009373085270016",
+          "LuxeStyle CH",
+          "1049840534888592"
+        ],
+        [
+          "INSTAGRAM",
+          "210008673651523584",
+          "luxestyle.ch",
+          "29462330360075408"
+        ],
+        [
+          "PINTEREST",
+          "210009039914926080",
+          "luxestyleCH",
+          "1111333782956748766"
+        ],
+        [
+          "THREADS",
+          "210009771783225344",
+          "luxestyle.ch",
+          "29590745807218689"
+        ],
+        [
+          "TIKTOK",
+          "210008200345288704",
+          "luxestyle.ch",
+          "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon"
+        ]
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt. Keine Planung, Zielgruppe für Cascade offen.",
+      "posts": [
+        {
+          "postId": "210388415013715968",
+          "channelPostId": "210388415038881792",
+          "account": "210009771783225344",
+          "state": "PUBLISHED",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "done": "2026-12-28T10:00:53Z",
+          "externalId": "18119951788841822",
+          "media": "210388288668696576"
+        },
+        {
+          "postId": "210388515735732224",
+          "channelPostId": "210388515756703744",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388299028627456"
+        },
+        {
+          "postId": "210388467115360256",
+          "channelPostId": "210388467136331776",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388294133874688"
+        },
+        {
+          "postId": "210388365420265472",
+          "channelPostId": "210388365453819904",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388284382117888"
+        }
+      ],
+      "horizon": "31.12.2026 ab 19 Uhr bis 07.01.2027 Tagesende Zürich",
+      "uncoveredByWoop": "FB/IG/Pinterest/Threads/TikTok je 31.12. und 01.–07.01. Keine aktive Terminierung. Drei DRAFT sind keine Abdeckung. Ein älterer Threads-Wecker zugestellt. Keine Dublette im sichtbaren Woop-Kalender, keine Entwarnung für Altbestand.",
+      "internal": "dropship/_vorlauf_plan.json 0acc4e1462a905c06bac54b185702cec76d05d9e 31.12. 15:43:59Z. Rollend gemäss automation/data/vorlauf_regeln.json 7ea43db17a30a0fb9e18d6d288a5bc449b3d56dd. 91 Zeitfenster und 103 verschiedene interne IDs. Davon 83 Fenster mit 93 IDs ab 19 Uhr. Keine doppelten IDs oder gleichen Termine je Format. Keine doppelte Format-Produkt-Kombination bei bekannter ID. Sechs Karussells nur mit Handle. Keine Freigabe aus fehlendem Haltetreffer.",
+      "archive": "Metricool 6227837 UNAUTHORIZED. Nur interne Belege. Die UUIDs sind historisch. Alte Zeitfenster und Sperren nicht verändern.",
+      "risk": [
+        "31.12. 19.40 Pinterest 479614654, Archiv-UUID -8841058758050690346. Damenuhr 15525502517633. Bild 70814301684097 silberfarben, zugleich mit allen 3 Farben verknüpft. Roségold 67801745097095 und Silber 67801745162631 DE/FR je CHF 82.90 mit korrekter Formular-ID, identischem Foto. Vor Wiederverwendung Ziel Silber prüfen. Für Roségold Bild 70814302634369 nach SKU-Beleg als Kandidat. Kein Rechte-, Board- oder Zustellbeleg.",
+        "31.12. 20.05 TT 488848274. Vorgänger 479562698 UUID -937813995367021682 Moira 42/0. Papagei im Film, Adler im Schlussbild, 15450853212545, unterscheidbare Varianten 55889944772993 und 55889944740225, beide CHF 15.90. rueckhol-0907. 8 s, AAC −16.1 dB f717f5b030c287854287b4fb0e31b0dfd79a809531b6827ca8fa600f8b89823a. mixkit-violin-uplift-675.mp3 laut Protokoll. DE/FR bestätigt. Erst passenden Film und gleiches Schlussmotiv, Freigabe und Ton des Originals prüfen. Keine Reaktivierung.",
+        "31.12. 21.15 Instagram 479581717, historische UUID 5923582874042845764. Leere Zuordnung im Plan über sieben Dateien im Stand 50c56a3a3550dccedf0e84a15969119f2dd74eea aufgelöst. Erste sechs Motive visuell in Shopify 15429976031617 wiedergefunden. Schwarz 55799804035457 DE/FR 200, CHF 24.90, 69680541499777, aktives Formular. Alttext im Karussell behauptet für alle Farben vergoldet. Keine Grundlage für Schwarz und Silber, Bio-Ziel und Rückgabehinweis unbestätigt. Vor weiterer Nutzung Aussage entfernen und Auswahl je Farbe abgleichen. Keine Neuausspielung.",
+        "01.01. 08.05 TikTok 488851731 nach 479563104. UUID, zusätzliche Musik und Originalpegel in Metricool unbekannt. Kein Trendbeleg zur SKU. Archivdatei 11.04 s, AAC −14.8 dB, 1ffd6ab8d04c9787fec3640cfb5f8707b086ee9e255c957409953426d5199102. mixkit-new-york-427.mp3 laut Protokoll. Orangefarbene Tasse im Film, nur Weiss und Schwarz zu je CHF 22.90 bei 15450849968513, beide DE/FR bestätigt. rueckhol-0907. Orange entfernen und Musikrechte, Pegel, ID am Original prüfen. Keine Freigabe.",
+        "Weitere Althinweise 03.01. 20.05 479566796 Neon Nights 98/0, 05.01. 08.05 491622952 Christmas 39/0, 06.01. 08.05 493666568 Summer Vlog 86/0, 06.01. 20.05 494765435 Strength Inspirational 100/0.",
+        "07.01.2027 08.05 TikTok 495720785, UUID offen. Historisch Salt Across Vinyl 7656107712111904774 mit 54/0. Archivmedium 78879769756039 SHA-256 193319c1bfdb5ee1693e013be43c1325ecb1b600314d36be1cefcf560f0e20f0 9.20 s, AAC −14.8 dB, Historie mixkit-new-york-427.mp3. Produkt 16799830245767 ACTIVE mit Tags ohne Sperrtreffer. Pfauenblau im Film, Dunkelblau im Schlussbild. Originalpost neu lesen, tatsächliche Zusatzmusik, Pegel und Rechte klären, gleiche Variante vom Film bis zur Zielseite. Keine eigene Freigabe oder Verschiebung."
+      ],
+      "action": "Kein Retry. Nur interne Planungshinweise, den Plattformstatus nach Zugriff am Original prüfen. Bestehende Termine schützen. Keine zusätzlichen Titel, kein stummer Originalton und keine ungeprüften Rechte.",
+      "extended": [
+        [
+          "2027-01-07T13:40:00Z",
+          "pin",
+          [
+            496338680
+          ],
+          [
+            "cardigan-mit-print-und-minimalistischer-jupe",
+            "pid:15516107276673"
+          ]
+        ],
+        [
+          "2027-01-07T15:05:00Z",
+          "youtube",
+          [
+            496337393
+          ],
+          [
+            "pid:16798986043783",
+            "rollkragenkleid-mit-langen-armeln-schmal-gesch",
+            "rollkragenkleid-mit-langen-armeln-schmal-gesch-618100"
+          ]
+        ],
+        [
+          "2027-01-07T16:10:00Z",
+          "pin",
+          [
+            496416184
+          ],
+          [
+            "notizbuch-aus-wasserbuffelleder-mit-fullfederh",
+            "pid:16817750933895"
+          ]
+        ]
+      ],
+      "stats": {
+        "tot": 91,
+        "unique": 103,
+        "dupIDs": [],
+        "after19": 83,
+        "newIDs": 93,
+        "format": {
+          "tiktok": 23,
+          "youtube": 16,
+          "reel_igfb": 15,
+          "pin": 30,
+          "karussell": 7
+        },
+        "duplicatePID": [],
+        "missing": 6,
+        "dupTime": [],
+        "held": [],
+        "heldUUID": []
+      },
+      "sources": {
+        "dropship/METRICOOL-HALTEN.txt": "caef8e7ef294621a772284e800d4bb79061ebbaf",
+        "social/_planer_nummern.tsv": "f5e2270f9bda5273ce9ecad91a255401b48f3570",
+        "social/_tt_trend_verlauf.txt": "7632c4203a654fd267f9935c2c3118b58496c9d2",
+        "social/_musik_verlauf.txt": "25aa626890a76c32844f06d5ebacfc055aa142fb",
+        "dropship/_reel_cdn_ersatz_2026-12-27.tsv": "882bbe9366901891858a6641e474eae774b66f50",
+        "social/_post_adressen.tsv": "a9eb916b9466d129ad13fe97ca64b0b4c2ba7f86",
+        "automation/lib/kanal_sperren.mjs": "3adab7369f90945769331910525c08b3778b4371"
+      },
+      "ring": {
+        "archive": [
+          [
+            1,
+            "8857433246344aa1ab36decc57a52c06e320452d",
+            210064
+          ],
+          [
+            2,
+            "00dbe508b768a6ce611f631659b63d3446b8d784",
+            188669
+          ],
+          [
+            3,
+            "f8f2bd6f6d4228809e34007c7922f759f2df853f",
+            217624
+          ],
+          [
+            4,
+            "d4aea9d3ef8703bd5267b32a6b6d5e399451b2a5",
+            217128
+          ],
+          [
+            5,
+            "16834a7b7227a599e6dfb7136849494d8c44a7e9",
+            196420
+          ],
+          [
+            6,
+            "509fe1ad81e9ec16d2fd4135ebefc48cf3821f3d",
+            192155
+          ],
+          [
+            7,
+            "026d8168158996cb08b11046a4370e73d51cd27f",
+            152826
+          ]
+        ],
+        "verifiedGitObjects": 7,
+        "mediaIDs": [
+          "69680541499777",
+          "69680541434241",
+          "69680541467009",
+          "69680541532545",
+          "69680541565313",
+          "69680541598081"
+        ],
+        "handle": "partner-ring-chain-titanstahl-18k-vergoldet-unisex"
+      },
+      "targets": [
+        [
+          "watch0",
+          "damenuhr-aus-wolframstahl-2fbd42",
+          "67801745097095",
+          "Roségold",
+          "82.90",
+          "70814301684097",
+          "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1442115382973.jpg?v=1788596068",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "watch1",
+          "damenuhr-aus-wolframstahl-2fbd42",
+          "67801745162631",
+          "Silber",
+          "82.90",
+          "70814301684097",
+          "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1442115382973.jpg?v=1788596068",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "bird0",
+          "interaktives-katzen-spielzeug-fliegender-vogel-526336",
+          "55889944772993",
+          "Papagei",
+          "15.90",
+          "69887454544257",
+          null,
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "bird1",
+          "interaktives-katzen-spielzeug-fliegender-vogel-526336",
+          "55889944740225",
+          "Hängender Adler",
+          "15.90",
+          "69887454445953",
+          null,
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "cup0",
+          "elektrische-selbstruhrende-tasse-mit-usb-ladun-575680",
+          "55889912594817",
+          "Weiss",
+          "22.90",
+          "69887418139009",
+          "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a357d891-7679-4a57-9146-182cc778b71e_trans_bd2cc265-3b57-46ed-a5b1-c981b4108cac.jpg?v=1783475422",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "cup1",
+          "elektrische-selbstruhrende-tasse-mit-usb-ladun-575680",
+          "55889912627585",
+          "Schwarz",
+          "22.90",
+          "69887418237313",
+          "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a52d3427-1c14-438d-b726-84dcc6d291e9.jpg?v=1783475422",
+          "CONTINUE",
+          false,
+          true
+        ]
+      ]
+    },
+    "SEO-KAUFWEG": {
+      "id": "R557-F02",
+      "source": "Shopify 15449407521153. Aktives Theme 217034654087, snippets/meta-tags.liquid. CHATGPT_2026-12-31_an-muse_shop-fix-pruefung.md. Keine Freigabe aus den 30 Zubehörteilen.",
+      "shirt": "1015785816455 DE/FR fünf Links, davon zwei Herren. R555 und R556 unverändert schützen.",
+      "url": "https://luxestyle.ch/products/intelligente-led-lampe-567488?variant=55881569206657",
+      "targets": [
+        [
+          "lamp0",
+          "intelligente-led-lampe-567488",
+          "55881569206657",
+          "Nur Netzstecker A (EU) – ohne Lampe",
+          "14.90",
+          "78946596258183",
+          "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c358a668-f15f-4bc9-ad07-db178b2239b2.jpg?v=1798692290",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "lamp1",
+          "intelligente-led-lampe-567488",
+          "55881569436033",
+          "Weiss A, USB",
+          "18.90",
+          "69871535161729",
+          "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ba4a7155-44d5-4b44-b8d0-5681c1ea5d42.jpg?v=1783288205",
+          "CONTINUE",
+          false,
+          true
+        ],
+        [
+          "lamp2",
+          "intelligente-led-lampe-567488",
+          "55881568813441",
+          "Weiss, EU-Stecker",
+          "34.90",
+          "78946596225415",
+          "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4655cf95-34e4-4f4d-b861-b1dc2878025a.jpg?v=1798692290",
+          "CONTINUE",
+          false,
+          true
+        ]
+      ],
+      "problem": "Nur Netzstecker A (EU) CHF 14.90, Medien-ID 78946596258183. Im HTML mit mobiler Kennung Formular und ausgewähltes Foto korrekt. og:image zeigt schwarze Lampe 69871535096193 für CHF 37.90. og:url ohne Varianten-ID. DE zusätzlich 15 W. FR-Metabeschreibung im Admin outdated, beide Sprachen im Shop geprüft. Weiss A USB CHF 18.90 und Weiss EU CHF 34.90 mit generischem Vorschaufoto. CJ-Kompatibilität und Ausgliederung separat offen.",
+      "diff": "--- a/snippets/meta-tags.liquid\n+++ b/snippets/meta-tags.liquid\n@@ -89,2 +89,19 @@\n   endif\n+  assign lx_share_image = page_image\n+  if request.page_type == 'product' and product.id == 15449407521153 and product.selected_variant.id == 55881569206657\n+    assign lx_v = product.selected_variant\n+    if lx_v.featured_media.id == 78946596258183 and lx_v.featured_media.preview_image != blank and canonical_url != blank\n+      if request.locale.iso_code == 'de' or request.locale.iso_code == 'fr'\n+        assign lx_share_image = lx_v.featured_media.preview_image\n+        assign og_url = canonical_url | append: '?variant=' | append: lx_v.id\n+        if request.locale.iso_code == 'fr'\n+          assign og_title = 'Adaptateur secteur A (UE) seul | LuxeStyle'\n+          assign og_description = 'Cette option comprend uniquement l’adaptateur secteur A (UE). La lampe LED est vendue séparément.'\n+        else\n+          assign og_title = 'Nur Netzstecker A (EU) ohne Lampe | LuxeStyle'\n+          assign og_description = 'Du wählst hier nur den Netzstecker A (EU). Die LED-Lampe ist separat erhältlich.'\n+        endif\n+      endif\n+    endif\n+  endif\n -%}\n@@ -122,6 +139,6 @@\n \n-{%- if page_image -%}\n+{%- if lx_share_image -%}\n   <meta\n     property=\"og:image\"\n-    content=\"https:{{ page_image | image_url }}\"\n+    content=\"https:{{ lx_share_image | image_url }}\"\n   >\n@@ -129,3 +146,3 @@\n     property=\"og:image:secure_url\"\n-    content=\"https:{{ page_image | image_url }}\"\n+    content=\"https:{{ lx_share_image | image_url }}\"\n   >\n@@ -133,3 +150,3 @@\n     property=\"og:image:width\"\n-    content=\"{{ page_image.width }}\"\n+    content=\"{{ lx_share_image.width }}\"\n   >\n@@ -137,3 +154,3 @@\n     property=\"og:image:height\"\n-    content=\"{{ page_image.height }}\"\n+    content=\"{{ lx_share_image.height }}\"\n   >\n",
+      "beforeSHA256": "05eacdad8390676d062ae1503194a633c1a8f6751d5b17f9f81fc3e5ff2c5834",
+      "afterSHA256": "c8fa1aeb318be3b3fdb57862a462d571aa55805b26c5f3af9268c6e7723293c5",
+      "test": "Lokal LiquidJS mit Shopify-Bildfilter und Ganzzahldivision nachgebildet. 8 DE/FR-Aufrufe je 14 Vorschauwerte, 112/112 Ausgangswerte bestätigt. Je 9 Änderungen auf den beiden Stecker-Seiten. 6 andere Aufrufe und 8 Gegenproben unverändert. Diff rückgeprüft. Kein Test in einer Social-App.",
+      "proposal": {
+        "id": "10WuSV3a-PXdNx2SwtZNIX8GeC-1QNAWt",
+        "title": "CHATGPT_2026-12-31_1920_an-inhaber_f02-netzstecker-linkvorschau-r557.md",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+        "url": "https://drive.google.com/file/d/10WuSV3a-PXdNx2SwtZNIX8GeC-1QNAWt",
+        "sha256": "13daab356f9016bcea078e1ec723a834462ca188d442388dd0ed25e80948b1ce"
+      },
+      "approval": false,
+      "live": false,
+      "next": "Nur nach Einzel-Ja Vorschau des Steckerlinks prüfen. Keine Veröffentlichung. Keine Änderung auf anderen Seiten oder an OG-Preisen, Suchtext, Formular, Varianten, URL im Shop."
+    },
+    "at": "2026-12-31T18:25:31Z",
+    "logCommit": "5373fb799eeb3af81c711f5524d9a1a278cfe922",
+    "notesCommit": "9b70718ff155bafcb1e324d272eef13e1786bece"
   }
 }
