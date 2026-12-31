@@ -1,5 +1,5 @@
-import {start,eingabe,ki,schritt,clamp,reihen,weg} from './ball.mjs?v=147fe07b2cda'
-import {platz} from './bild.mjs?v=76e797436c2c'
+import {start,eingabe,ki,schritt,clamp,reihen,weg} from './ball.mjs?v=b8d0e1fcc7a1'
+import {platz} from './bild.mjs?v=ca32e414d06c'
 const $=id=>document.getElementById(id)
 const tisch=document.body.dataset.spiel==='tischkicker',canvas=$('feld'),malen=platz(canvas,tisch)
 const duo=parent!==window&&new URLSearchParams(location.search).has('duo')
@@ -28,7 +28,7 @@ for(const pad of [canvas,$('pad')]){
   pad.setPointerCapture(e.pointerId)
   const r=pad.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*550-275
   if(tisch){
-   const z=pad===canvas?y:s.b.y*(ich?-1:1)
+   const z=pad===canvas?(malen.y?.(y)??y):s.b.y*(ich?-1:1)
    wahl=reihen.reduce((j,v,n)=>Math.abs(z-v)<Math.abs(z-reihen[j])?n:j,0)
   }
   pointer.set(e.pointerId,{x:e.clientX,y:e.clientY,j:wahl,org:a[ich].r[wahl],pad})
@@ -37,7 +37,7 @@ for(const pad of [canvas,$('pad')]){
   const p=pointer.get(e.pointerId);if(!p)return
   const dx=e.clientX-p.x,dy=e.clientY-p.y,u=a[ich]
   if(tisch){
-   if(pad===canvas)u.r[p.j]=clamp(p.org+dx*360/pad.clientWidth,weg[p.j])
+   if(pad===canvas)u.r[p.j]=clamp(p.org+dx*360/pad.clientWidth/(malen.zoom||1),weg[p.j])
    else u.r=weg.map(w=>clamp(dx/58)*w)
    if(dy<-18&&!p.schuss){kick();p.schuss=true}
   }else{
@@ -111,7 +111,7 @@ window.KoopStart=w=>{
 function frame(t){
  requestAnimationFrame(frame)
  const dt=vor?Math.min(.18,(t-vor)/1000):0;vor=t
- if(!aktiv){if(t>=next){malen(s,0,-1);next=t+250}return}
+ if(!aktiv){if(t>=next){malen(s,0,-1,t,true);next=t+40}return}
  if(keys.size){
   const u=a[ich]
   u.x=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft'))
@@ -149,7 +149,10 @@ function frame(t){
   const h=Math.min((t-zuletzt)/1000,.045)
   bild={...s,b:{...s.b,x:clamp(s.b.x+h*s.b.u,152),y:clamp(s.b.y+h*s.b.v,242)}}
  }
- malen(bild,ich,wahl)
+ if(ich&&s.tor>=0&&!s.ende&&!warten){
+  bild={...s,pause:Math.max(0,s.pause-Math.min(.07,Math.max(0,t-zuletzt)/1000))}
+ }
+ malen(bild,ich,wahl,t)
 }
 if(duo)$('start').hidden=true
 document.body.classList.toggle("duo",duo)

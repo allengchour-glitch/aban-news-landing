@@ -24,6 +24,11 @@ export function ki(s,a,stark){
   if(stark&&zurueck&&!p.d)a.dash++
  }
 }
+// Nur beim Tor gehen die letzten 300 ms als Zeitlupe an die Gegenseite.
+const verlauf=new WeakMap()
+function moment(s){
+ return [s.b.x,s.b.y,...s.p.flatMap(p=>[p.k,p.d,...(s.tisch?p.r:[p.x,p.y])])]
+}
 export function schritt(s,inputs,dt=1/120){
  if(s.ende)return
  const b=s.b
@@ -31,7 +36,13 @@ export function schritt(s,inputs,dt=1/120){
  if(s.pause>0){
   s.pause-=dt
   if(s.pause>0)return
-  s.tor=-1;b.u=75*Math.sin(s.zeit*3);b.v=160*s.an
+  delete s.film;verlauf.delete(s);s.tor=-1;b.u=75*Math.sin(s.zeit*3);b.v=160*s.an
+ }
+ let bilder=verlauf.get(s)
+ if(!bilder){bilder=[];verlauf.set(s,bilder)}
+ if(!bilder.length||s.zeit-bilder.seit>=.032){
+  bilder.push(moment(s));bilder.seit=s.zeit
+  if(bilder.length>9)bilder.shift()
  }
  s.rest=Math.max(0,s.rest-dt)
  if(!s.rest&&s.tore[0]!==s.tore[1]){s.ende=true;return}
@@ -104,6 +115,7 @@ export function schritt(s,inputs,dt=1/120){
  if(Math.abs(b.y)>242){
   if(Math.abs(b.x)<(s.tisch?53:64)){
    const n=b.y>0?1:0
+   s.film=[...bilder,moment(s)].map(b=>b.map(v=>Math.round(v*100)/100))
    s.tore[n]++;s.tor=n;s.ende=s.tore[n]===5||!s.rest;s.an=n?-1:1;s.pause=1.55
    Object.assign(b,{x:0,y:0,u:0,v:0,spin:0})
    s.p.forEach(p=>Object.assign(p,{x:0,y:148,d:0,k:0}))
