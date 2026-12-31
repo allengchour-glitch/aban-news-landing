@@ -1,54 +1,52 @@
-# Hype-Recherche (automatisch, 2026-12-30 08:48 UTC)
+# Hype-Recherche (automatisch, 2026-12-31 06:03 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 3.0 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 3.3 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
-Gegenprobe: «Ladestation» findet 152 aktive (Verfahren sieht Treffer).
+Gegenprobe: «Ladestation» findet 154 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Dumpling-Clicker-Keychains (Fidget-Keychain) | Dumpling-Clicker 0 · Keychain 0 · Fidget 2 | 2 |  | ⚠️ |
-| Squishy-Skins + DIY-Squishy-Kits | Squishy 0 · Skin 10 · DIY-Kit 6 | 16 |  | ⚠️ |
-| Layered-Workout-Sets (Sport-Top + Shorts) | Workout-Set 0 · Sport-Top 11 · Shorts 245 | 256 | ja |  |
-| Beeswax-Bread-Bags (Wiederverwendbare Brotbeutel) | Brotbeutel 5 · Beeswax 0 · Wiederverwendbar 16 | 21 |  |  |
-| Puzzle-Binder (Flache Aufbewahrungs-Mappe für Puzzle) | Puzzle-Binder 0 · Mappe 0 · Aufbewahrung 321 | 321 | ja |  |
-| Stone-Drying-Mats (Diatomeen-Trocknungsmatte) | Trocknungsmatte 0 · Stone-Matte 0 · Diatomeen 1 | 1 |  |  |
-| Duck-Lamps (Silikon-Nachttisch-Lampe in Entenform) | Duck-Lampe 0 · Entenlampe 1 · Silikon 633 | 634 |  |  |
-| Wallet-Tracker-Cards (Bluetooth-Tracker für Geldbeutel) | Wallet-Tracker 0 · Tracker 48 · Bluetooth 773 | 821 | ja |  |
-| Night-Light-Projectors (Stern-/Galaxie-Projektoren) | Night-Light 0 · Projektor 116 · Stern 248 | 364 | ja |  |
-| Vibrating-Wrist-Alarms (Vibrations-Wecker-Armband) | Wrist-Alarm 0 · Vibrations-Wecker 1 · Armband 1531 | 1532 | ja |  |
-| Keyboard-Fidget-Toys (Mechanische-Tastatur-Key-Caps) | Keyboard-Toy 0 · Key-Caps 0 | 0 |  | ⚠️ |
-| Towel-Skirts / Body-Wraps (Handtuch-Umhänge) | Handtuch-Umhang 0 · Body-Wrap 0 · Towel 0 | 0 |  |  |
-| Loaded-Tea-Packets (Zuckerge-freie Tee-Mix-Päckchen) | Tea-Packet 0 · Tee-Mix 0 · Loaded 0 | 0 |  | ⚠️ |
-| Peptide-Hair-Serums (Haarserum-Produkt) | Hair-Serum 0 · Peptide 4 · Haarspray 1 | 5 |  | ⚠️ |
-| Fragrance-Discovery-Sets (Duft-Mini-Sets) | Fragrance-Set 0 · Duft-Set 0 · Discovery 0 | 0 |  |  |
+| Dumpling-Clicker-Keychains | Dumpling 3 · Keychain 0 · Clicker 1 | 4 |  |  |
+| Squishy-Skins + DIY-Squishy-Kits | Squishy 0 · Skins 0 · Kits 0 | 0 |  | ⚠️ |
+| Layered Workout Sets | Workout 3 · Set 2870 · Layer 11 | 2884 |  |  |
+| Beeswax Bread Bags | Brot 30 · Tücher 0 · Beeswax 0 | 30 |  |  |
+| Puzzle Binders | Puzzle 102 · Binder 1 · Ordner 3 | 106 | ja |  |
+| Loaded Tea Packets | Teepakete 0 · Load 0 · Packet 0 | 0 |  |  |
+| Stone Drying Mats | Trocknen 14 · Matratze 10 · Stone 3 | 27 |  |  |
+| Duck Lamps | Enten 13 · Lampe 94 · Silikon 635 | 742 |  |  |
+| Wallet Tracker Cards | Geldbörse 106 · Tracker 46 · Karte 171 | 323 | ja |  |
+| Towel Skirts / Body Wraps | Handtuch 43 · Umhang 31 · Bodywrap 0 | 74 | ja |  |
+| Vibrating Wrist Alarms | Wrist 0 · Alarm 36 · Vibration 97 | 133 |  |  |
+| Keyboard Fidget Toys | Tastatur 178 · Fidget 2 · Spielzeug 158 | 338 | ja | ⚠️ |
+| Night Light Projectors | Nachthimmel 1 · Projektor 116 · Licht 552 | 669 | ja |  |
+| Fragrance Discovery Sets | Duft 43 · Entdeckung 0 | 43 |  |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Beeswax-Bread-Bags (Wiederverwendbare Brotbeutel) (21), Stone-Drying-Mats (Diatomeen-Trocknungsmatte) (1), Duck-Lamps (Silikon-Nachttisch-Lampe in Entenform) (634)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Dumpling-Clicker-Keychains (4), Layered Workout Sets (2884), Beeswax Bread Bags (30), Stone Drying Mats (27), Duck Lamps (742), Vibrating Wrist Alarms (133), Fragrance Discovery Sets (43)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok-Made-Me-Buy-It / TikTok-Shop + Dropshipping-Trend-Listen (Dezember 2026)**  
+**Viral- und Dropshipping-Trends im Dezember 2026 (TikTok “Made me buy it” / TikTok Shop)**  
 
-| # | Produktart (keine Marke, kein Lebensmittel) | Quelle (URL) | Datum der Quelle |
-|---|---------------------------------------------|--------------|-------------------|
-| 1 | Dumpling-Clicker-Keychains (Fidget-Keychain) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-| 2 | Squishy-Skins + DIY-Squishy-Kits (Füll-Knete-Bälle) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-| 3 | Layered-Workout-Sets (Sport-Top + Shorts) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-| 4 | Beeswax-Bread-Bags (Wiederverwendbare Brotbeutel) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-| 5 | Puzzle-Binder (Flache Aufbewahrungs-Mappe für Puzzle) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-| 6 | Stone-Drying-Mats (Diatomeen-Trocknungsmatte) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-| 7 | Duck-Lamps (Silikon-Nachttisch-Lampe in Entenform) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-| 8 | Wallet-Tracker-Cards (Bluetooth-Tracker für Geldbeutel) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-| 9 | Night-Light-Projectors (Stern-/Galaxie-Projektoren) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-|10| Vibrating-Wrist-Alarms (Vibrations-Wecker-Armband) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-|11| Keyboard-Fidget-Toys (Mechanische-Tastatur-Key-Caps) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-|12| Towel-Skirts / Body-Wraps (Handtuch-Umhänge) | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-|13| Loaded-Tea-Packets (Zuckerge-freie Tee-Mix-Päckchen) – zwar Getränk, aber nicht als Lebensmittel klassifiziert | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-|14| Peptide-Hair-Serums (Haarserum-Produkt) – Beauty-Kategorie | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
-|15| Fragrance-Discovery-Sets (Duft-Mini-Sets) – ebenfalls Beauty, kein Lebensmittel | https://www.risingtrends.co/blog/tiktok-shop-trending-products | 22. Dez 2026 |
+| Produktart (ohne Marken- oder Lebensmittelangaben) | Warum viral / in Dropshipping-Listen – Quelle & Datum |
+|---|---|
+| Dumpling-Clicker-Keychains (kleine Knet-Dumplings, die beim Drücken klicken) | Aufgelistet als eines der am wenigsten umkämpften TikTok-Shop-Hits; über 3 600 US-Suchanfragen im Nov 2026, Preis ≈ 18 USD  (22. Dez 2026) |
+| Squishy-Skins + DIY-Squishy-Kits (leere TPR-Bälle zum Befüllen) | Schnellster Riser mit 22 200 US-Suchanfragen im Nov 2026; hohe Verkaufszahlen trotz niedriger Review-Zahl  (22. Dez 2026) |
+| Layered Workout-Sets (zwei-teilige Sport-Outfits) | Trend in TikTok-Shop-Fashion, 5 400 US-Suchanfragen im Nov 2026, geringe Konkurrenz  (22. Dez 2026) |
+| Beeswax-Bread-Bags (wiederverwendbare Brot-Tücher) | Größtes Suchvolumen auf der Seite – ≈ 50 000 US-Suchanfragen im Nov 2026, gut für Demonstrations-Videos  (22. Dez 2026) |
+| Puzzle-Binders (Flach-Ordner für Puzzles) | 3 600 US-Suchanfragen im Nov 2026, Preis-Ende-zu-Ende-Produkt  (22. Dez 2026) |
+| Loaded-Tea-Packets (zuckerfreie Getränkemischungen) | 12 100 US-Suchanfragen im Nov 2026, hohe Verkaufszahlen, aber bereits marken-dominiert  (22. Dez 2026) |
+| Stone-Drying-Mats (Diatomeenerde-Spülmatten) | 6 600 US-Suchanfragen, visuelle Demo-Wirkung  (22. Dez 2026) |
+| Duck-Lamps (Enten-Nachtlichter aus Silikon) | 4 400 US-Suchanfragen, gut für Kurzvideos  (22. Dez 2026) |
+| Wallet-Tracker-Cards (Bluetooth-Tracker für Geldbörsen) | 22 200 US-Suchanfragen, starkes Geschenk-Segment  (22. Dez 2026) |
+| Towel-Skirts / Body-Wraps (Handtuch-Umhänge) | 8 100 US-Suchanfragen, neu im Herbst-Trend  (22. Dez 2026) |
+| Vibrating-Wrist-Alarms (Silent-Alarm-Armbänder) | 8 100 US-Suchanfragen, virale „Wach-Geschichten“  (22. Dez 2026) |
+| Keyboard-Fidget-Toys (mechanische Tastatur-Key-Fidget-Spielzeuge) | 8 100 US-Suchanfragen, Klick-Sound für TikTok  (22. Dez 2026) |
+| Night-Light-Projectors (Stern-/Galaxy-Projektoren) | 14 800 US-Suchanfragen, visuell stark  (22. Dez 2026) |
+| Fragrance-Discovery-Sets (kleine Duft-Probier-Sets) | 9 900 US-Suchanfragen, beliebte Geschenk-Kategorie  (22. Dez 2026) |
 
-Alle genannten Produkte erscheinen in der von **Rising Trends** veröffentlichten Liste *“TikTok Shop Trending Products (December 2026): 15 Rising Picks to Sell”* (Stand 22. Dezember 2026). Die Liste basiert auf Google-Suchvolumen und Amazon-Verkaufsdaten, die als Indikator für virale TikTok-Trends und Dropshipping-Nachfrage gelten.
+Alle genannten Produkte stammen aus dem **Rising Trends-Blog „TikTok Shop Trending Products (December 2026)“**, veröffentlicht am **22. Dezember 2026** und erfüllen die Kriterien „unter 60 USD, leicht im Video zu zeigen, starkes Such- und Verkaufswachstum“. Diese Liste deckt sowohl TikTok-Shop-Virality als auch gängige Dropshipping-Trendlisten ab.
 
 ## Quellen
 
@@ -56,8 +54,8 @@ Alle genannten Produkte erscheinen in der von **Rising Trends** veröffentlich
 - https://www.nolyn.ai
 - https://astools.app
 - https://sourcingground.com
-- https://www.admapix.com
-- https://www.sellthetrend.com
+- https://transclipper.ai
 - https://jingsourcing.com
-- https://www.tapstitch.com
+- https://tiktokshoptrendingproducts.com
 - https://productlair.com
+- https://www.admapix.com
