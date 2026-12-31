@@ -69,3 +69,8 @@
 {"id": "15502534443393", "grund": "Markenname HUDA auf der Palette", "entwurf": ["marken-faelschung-nicht-live"]}
 {"id":"15500908724609","grund":"IPL-Haarentfernung: Blitzlampe 550-1200 nm, Medizinprodukt nach MepV Anhang 1","entwurf":["medizinprodukt-nicht-live"]}
 {"id":"16775655326087","grund":"IPL-Haarentfernung: Xenon-Blitzlampe 470-1100 nm, Medizinprodukt nach MepV Anhang 1","entwurf":["medizinprodukt-nicht-live"]}
+{"id": "15493777621377", "grund": "Wandtuch mit Porträt von Bob Marley, Recht am Bild und geschützter Name", "entwurf": ["lizenzfigur-nicht-live"]}
+{"id": "16768949649799", "grund": "Fremde Marken auf Büchern im Hintergrund (Chanel); sauberes Bild derselben Ware nach vorn", "bilder_weg": ["78402782069127", "78402781806983", "78402782134663"], "erstes": "78402782331271", "variante_bild": {"XS": "78402782331271", "S": "78402782331271", "M": "78402782331271", "L": "78402782331271", "XL": "78402782331271", "XXL": "78402782331271"}}
+{"id": "15454852284801", "grund": "Bilder zeigen Lila, bestellbar ist nur Grün", "bilder_weg": ["69941372387713", "69941372420481", "69941372453249", "69941372486017", "69941372551553", "69941372584321"]}
+{"id": "16759878582663", "grund": "Bild zeigt die weiss-rosa Ausführung, bestellbar ist nur Karamell", "bilder_weg": ["78349452280199", "78349434421639"]}
+{"id": "16653713768839", "grund": "Schwarz ist nicht bestellbar, dazu Revolver im Bild; geliefert wird das weisse Hemd", "bilder_weg": ["77783712039303", "77783712072071", "77783712104839", "77783712137607", "77783712203143", "77783712235911"]}
