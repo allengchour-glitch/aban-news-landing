@@ -5,6 +5,7 @@ Eine Zeile JSON je Fall in dropship/handentscheide/faelle.jsonl:
   {"id", "grund", "entwurf": ["marken-faelschung-nicht-live"]}             ganzer Artikel vom Netz (Tag endet auf -nicht-live, damit ihn nichts wiederbelebt)
   {"id", "grund", "weg": ["Wert der Ausführung" | "Wert / Wert", ..]}      nur diese Ausführungen entfernen (eine Kombination mit « / »), samt ihren Bildern, die keine andere Ausführung braucht
   {"id", "grund", "bilder_weg": ["Bild-Nummer", ..], "erstes": "Bild-Nummer"}   einzelne Bilder aus der Galerie (fremde Marke, verbotenes Gerät), «erstes» = wird Hauptbild; nie alle, nie das Bild einer Ausführung
+  {"id", "grund", "variante_bild": {"Schwarz": "Bild-Nummer", ..}}         Ausführung bekommt ein anderes Bild aus der Galerie (vertauscht oder das alte muss weg); zusammen mit bilder_weg möglich (seit 31.12.2026)
 Schranken: nie bei offener Bestellung auf der Ausführung, nie alle Ausführungen, alle Seiten der Ausführungsliste gelesen, Sicherung vor dem Löschen, Rücklesen danach. Zweiter Lauf = «schon so».
     python3 automation/handentscheide.py --selbsttest
     python3 automation/handentscheide.py [ID ..]             # Probelauf
@@ -45,18 +46,24 @@ def plan(p, z, offen=()):
             return "halt", "Tag muss auf -nicht-live enden"
         return ("entwurf", z["entwurf"]) if p["status"] == "ACTIVE" else ("schon", p["status"])
     V = p["variants"]["nodes"]; werte = set(z.get("weg") or [])
-    if z.get("bilder_weg") or z.get("erstes"):                                            # «erstes» allein galt bis 28.12.2026 still als «schon» (150 Hauptbilder nicht gesetzt)
+    if z.get("bilder_weg") or z.get("erstes") or z.get("variante_bild"):                                            # «erstes» allein galt bis 28.12.2026 still als «schon» (150 Hauptbilder nicht gesetzt)
         M = [m["id"] for m in (p.get("media") or {}).get("nodes") or []]; will = {str(b) for b in z.get("bilder_weg") or []}; nr = lambda m: m.split("/")[-1]
         x = [m for m in M if nr(m) in will]; erstes = next((m for m in M if nr(m) == str(z.get("erstes"))), None)
         if z.get("erstes") and (not erstes or erstes in x):
             return "halt", "Hauptbild «erstes» fehlt in der Galerie oder soll selbst weg"
-        if not x and (not erstes or M[0] == erstes):
+        um = {}
+        for wert, b in (z.get("variante_bild") or {}).items():
+            ziel = next((m for m in M if nr(m) == str(b)), None); tr = [v for v in V if wert in [o["value"] for o in v["selectedOptions"]] + [" / ".join(o["value"] for o in v["selectedOptions"])]]
+            if not ziel or ziel in x or not tr:
+                return "halt", f"Ausführung «{wert}» oder ihr neues Bild fehlt"
+            um.update({v["id"]: ([m["id"] for m in v["media"]["nodes"]], ziel) for v in tr if [m["id"] for m in v["media"]["nodes"]] != [ziel]})
+        if not x and not um and (not erstes or M[0] == erstes):
             return "schon", "keines der Bilder mehr da"
         if len(x) == len(M):
             return "halt", "alle Bilder betroffen"
-        if set(x) & {m["id"] for v in V for m in v["media"]["nodes"]}:
+        if set(x) & {m["id"] for v in V if v["id"] not in um for m in v["media"]["nodes"]}:
             return "halt", "Bild gehört zu einer Ausführung → zuerst die Ausführung klären"
-        return "bilder", {"bilder": x, "urls": [m.get("image", {}).get("url") for m in p["media"]["nodes"] if m["id"] in x], "erstes": erstes, "rest": len(M) - len(x)}
+        return "bilder", {"bilder": x, "urls": [m.get("image", {}).get("url") for m in p["media"]["nodes"] if m["id"] in x], "erstes": erstes, "rest": len(M) - len(x), "um": um}
     if not werte:
         return "halt", "Zeile ohne Auftrag (entwurf, weg, bilder_weg oder erstes)"
     x = [v for v in V if any(o["value"] in werte for o in v["selectedOptions"]) or " / ".join(o["value"] for o in v["selectedOptions"]) in werte]
@@ -88,16 +95,20 @@ def lauf(faelle, gql, offene, entwurf, scharf, sicher, melde=print, warte=time.s
             ok, w = entwurf(gql, p["id"], e)
         elif was == "bilder":
             r = []
-            if e["bilder"]:
+            for art, L in (("Detach", [{"variantId": a, "mediaIds": b[0]} for a, b in e["um"].items() if b[0]]), ("Append", [{"variantId": a, "mediaIds": [b[1]]} for a, b in e["um"].items()])):
+                if L and not r:
+                    r += gql(f"mutation($p:ID!,$v:[ProductVariant{art}MediaInput!]!){{productVariant{art}Media(productId:$p,variantMedia:$v){{userErrors{{message}}}}}}", {"p": p["id"], "v": L})[f"productVariant{art}Media"]["userErrors"]
+            if e["bilder"] and not r:
                 r += gql("mutation($p:ID!,$m:[ID!]!){productDeleteMedia(productId:$p,mediaIds:$m){deletedMediaIds mediaUserErrors{message}}}", {"p": p["id"], "m": e["bilder"]})["productDeleteMedia"]["mediaUserErrors"]
             if e["erstes"] and not r:
                 r += gql("mutation($p:ID!,$v:[MoveInput!]!){productReorderMedia(id:$p,moves:$v){mediaUserErrors{message}}}", {"p": p["id"], "v": [{"id": e["erstes"], "newPosition": "0"}]})["productReorderMedia"]["mediaUserErrors"]
             for k in range(6):      # Löschen und Umsortieren laufen bei Shopify nach
-                M = [m["id"] for m in lesen(gql, G + i)["media"]["nodes"]]
-                if not set(M) & set(e["bilder"]) and (not e["erstes"] or M[0] == e["erstes"]):
+                q = lesen(gql, G + i); M = [m["id"] for m in q["media"]["nodes"]]
+                um_ok = all([m["id"] for m in v["media"]["nodes"]] == [e["um"][v["id"]][1]] for v in q["variants"]["nodes"] if v["id"] in e["um"])
+                if um_ok and not set(M) & set(e["bilder"]) and (not e["erstes"] or M[0] == e["erstes"]):
                     break
                 warte(3)
-            ok, w = not r and len(M) == e["rest"] and (not e["erstes"] or M[0] == e["erstes"]), r or f"{len(M)} Bilder übrig, Hauptbild {M[:1]}"
+            ok, w = not r and um_ok and len(M) == e["rest"] and (not e["erstes"] or M[0] == e["erstes"]), r or f"{len(M)} Bilder übrig, Hauptbild {M[:1]}"
         else:
             r = gql("mutation($p:ID!,$v:[ID!]!){productVariantsBulkDelete(productId:$p,variantsIds:$v){userErrors{message}}}", {"p": p["id"], "v": [v["id"] for v in e["varianten"]]})["productVariantsBulkDelete"]["userErrors"]
             if e["bilder"] and not r:
@@ -122,6 +133,13 @@ def selbsttest():
     w, e = plan(P(k("1", "Rot", "S"), k("2", "Rot", "M"), k("3", "Blau", "S")), {"weg": ["Rot / S"]})
     ok("Kombination trifft nur diese eine", w == "weg" and [x["id"] for x in e["varianten"]] == ["1"])
     ok("alle weg hält an", plan(P(A, B), {"weg": ["Rot", "Blau"]})[0] == "halt")
+    PM = {**P(A, B), "media": {"nodes": [{"id": x} for x in ("m1", "m2", "m3", "m9")]}}
+    w, e = plan(PM, {"variante_bild": {"Rot": "m9"}, "bilder_weg": ["m1"]})
+    ok("Bild gewechselt, altes darf weg", w == "bilder" and e["um"] == {"a": (["m1"], "m9")} and e["bilder"] == ["m1"] and e["rest"] == 3)
+    ok("ohne Wechsel bleibt das Bild der Ausführung", plan(PM, {"bilder_weg": ["m1"]})[0] == "halt")
+    ok("neues Bild soll selbst weg", plan(PM, {"variante_bild": {"Rot": "m9"}, "bilder_weg": ["m9"]})[0] == "halt")
+    ok("unbekannte Ausführung hält an", plan(PM, {"variante_bild": {"Lila": "m9"}})[0] == "halt")
+    ok("Wechsel schon gemacht", plan(PM, {"variante_bild": {"Rot": "m1"}})[0] == "schon")
     S = [{**P(*[v(str(k), str(k)) for k in range(100)])}, {**P(v("100", "100"), v("101", "101"))}]
     S[0]["variants"] = {**S[0]["variants"], "pageInfo": {"hasNextPage": True, "endCursor": "x"}}
     ok("alle Seiten gelesen", len(lesen(lambda q, x: {"product": S[1 if x["c"] == "x" else 0]}, "g")["variants"]["nodes"]) == 102)

@@ -676,6 +676,23 @@
    "nicht_name": [
     "cr[eè]me?\\b|cream|kühlgel|\\bgel\\b|goggle|brille|wachs|\\bwax"
    ]
+  },
+  {
+   "n": "treibladung",
+   "grund": "Nagelgerät mit Treibladung (Pulver im Nagel): in der Schweiz bewilligungspflichtig, als Luftfracht verboten",
+   "wo": "name",
+   "alle": [
+    [
+     "射钉器|射钉弹|射钉枪|炮钉|消防圆?钉|紧固器炮",
+     "\\b(?:ceiling|powder[- ]?actuated) nail ?(?:gun|shooter|fixer)",
+     "\\bnail fixer\\b",
+     "\\bnails? guns?\\b.{0,12}\\brivet tool",
+     "nagelpistole|bolzensetzgerät|bolzenschussgerät"
+    ]
+   ],
+   "nicht_name": [
+    "druckluft|pneumat|\\bair (?:nail|gun)|elektr|electric|akku|cordless|lithium|气动|电动|\\btoys?\\b|spielzeug"
+   ]
   }
  ],
  "kanarien": [
@@ -2976,6 +2993,78 @@
    "compatible with most electric breast pumps",
    null,
    "gebaut (30.12.): die Pumpe steht nur in der Beschreibung"
+  ],
+  [
+   "Mini-Nagelpistole für Deckenmontage",
+   "Auspuffmodus: Seitlicher Auspuff",
+   "treibladung",
+   "echt 15495234912641"
+  ],
+  [
+   "Manuelle Nagelpistole aus Metall mit Zubehör",
+   "Set mit Puffernägeln",
+   "treibladung",
+   "echt 16609706213767"
+  ],
+  [
+   "Mini Ceiling Nail Gun Small Nagler",
+   "",
+   "treibladung",
+   "echt, englischer Name"
+  ],
+  [
+   "德国迷你吊顶神器射钉器泡钉小型打钉器装空调吊卡水泥墙紧固器炮",
+   "",
+   "treibladung",
+   "echt, chinesischer Name"
+  ],
+  [
+   "Manual Steel Nails Guns Rivet Tool Concrete Steel Wall Anchor Wire Slotting Device",
+   "",
+   "treibladung",
+   "echt, englischer Name"
+  ],
+  [
+   "Handnagler für 18-mm-Stahlnägel, ohne Druckluft",
+   "",
+   null,
+   "echt 16608455033223 (Federkraft)"
+  ],
+  [
+   "Cement steel nail gun",
+   "Manual nail gun",
+   null,
+   "echt, englischer Name 16608455033223"
+  ],
+  [
+   "手动钢钉射钉",
+   "",
+   null,
+   "echt, chinesischer Name 16608455033223"
+  ],
+  [
+   "Akku-Nagelpistole mit zwei Akkus",
+   "",
+   null,
+   "gebaut"
+  ],
+  [
+   "Druckluft-Nagelpistole für Streifennägel",
+   "",
+   null,
+   "gebaut"
+  ],
+  [
+   "气动射钉枪",
+   "",
+   null,
+   "gebaut (pneumatisch)"
+  ],
+  [
+   "泡钉沙发装饰钉",
+   "",
+   null,
+   "gebaut (Ziernägel)"
   ]
  ]
 }
