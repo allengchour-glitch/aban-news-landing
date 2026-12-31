@@ -1,6 +1,6 @@
 # ChatGPT-Kanal — Trichter und Lücke (Messgerät `automation/chatgpt_kanal_messen.py`)
 
-Stand 2026-12-31 00:37 UTC. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Länder: CH+LI, Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).
+Stand 2026-12-31 06:46 UTC. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Länder: CH+LI, Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).
 
 Lesart: ChatGPT bringt rund die Hälfte der echten Besucher und legt doppelt so oft in den Warenkorb wie alle anderen. Dass nur etwa jede fünfte mobile Kasse mit einem
 Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt unten) KEIN Zahlungsfehler: ChatGPT-Besucher, die ihre E-Mail eingeben, kaufen so oft wie alle
@@ -10,27 +10,27 @@ Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt un
 
 | Gruppe | Gerät | Sitzungen | Warenkorb | Kasse erreicht | Kauf | Warenkorb/Sitzung | Kasse/Warenkorb | Kauf/Kasse |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| ChatGPT | mobile | 511 | 23 | 13 | 5 | 4,5 % | 57 % | 38 % |
+| ChatGPT | mobile | 512 | 23 | 13 | 5 | 4,5 % | 57 % | 38 % |
 | ChatGPT | desktop | 87 | 4 | 2 | 1 | 4,6 % | 50 % | 50 % |
 | ChatGPT | tablet | 1 | 0 | 0 | 0 | 0,0 % | – | – |
-| übrige | mobile | 17766 | 28 | 15 | 7 | 0,2 % | 54 % | 47 % |
-| übrige | desktop | 178 | 10 | 10 | 4 | 5,6 % | 100 % | 40 % |
+| übrige | mobile | 18100 | 28 | 15 | 7 | 0,2 % | 54 % | 47 % |
+| übrige | desktop | 180 | 10 | 10 | 4 | 5,6 % | 100 % | 40 % |
 | übrige | tablet | 10 | 0 | 0 | 0 | 0,0 % | – | – |
 
 ### 60 Tage
 
 | Gruppe | Gerät | Sitzungen | Warenkorb | Kasse erreicht | Kauf | Warenkorb/Sitzung | Kasse/Warenkorb | Kauf/Kasse |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| ChatGPT | mobile | 1042 | 68 | 35 | 9 | 6,5 % | 51 % | 26 % |
+| ChatGPT | mobile | 1043 | 68 | 35 | 9 | 6,5 % | 51 % | 26 % |
 | ChatGPT | desktop | 172 | 9 | 3 | 2 | 5,2 % | 33 % | 67 % |
 | ChatGPT | tablet | 2 | 0 | 0 | 0 | 0,0 % | – | – |
-| übrige | mobile | 18144 | 40 | 24 | 11 | 0,2 % | 60 % | 46 % |
-| übrige | desktop | 308 | 18 | 13 | 6 | 5,8 % | 72 % | 46 % |
+| übrige | mobile | 18478 | 40 | 24 | 11 | 0,2 % | 60 % | 46 % |
+| übrige | desktop | 310 | 18 | 13 | 6 | 5,8 % | 72 % | 46 % |
 | übrige | tablet | 12 | 0 | 0 | 0 | 0,0 % | – | – |
 
 ### Wochen (Sitzungen ChatGPT, letzte = laufende Woche)
 
-`93 / 149 / 180 / 161 / 92 / 42`
+`93 / 149 / 180 / 161 / 92 / 43`
 
 ## Einzel-Kassen (Klaviyo, gemessen 04.12.): die Lücke liegt vor der E-Mail-Eingabe
 
