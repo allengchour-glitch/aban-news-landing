@@ -514,3 +514,4 @@ CJLY246255501AZ	2026-12-31	schnitt 3: UNGEEIGNET: kein sauberes Material (kein n
 CJLY188258101AZ	2026-12-31	JURY 6.17: Das Video zeigt auf der Puppe ein kurzärmeliges Kleid, während Caption und Endcard ein Langarm-Kleid bewerben. Der Wechs
 CJLY264967014NM	2026-12-31	schnitt 3: UNGEEIGNET: nur 2.1 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJCL293922101AZ	2026-12-31	FREMDMARKE: Fanta, Sprite, Coca-Cola
+CJLY194458101AZ	2026-12-31	JURY 6.67: Das Produkt ist sofort sichtbar, aber die Handy-/Spiegelaufnahme wirkt unscharf, dunkel und eher billig als hochwertig. 
