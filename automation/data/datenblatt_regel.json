@@ -570,6 +570,26 @@
    ]
   },
   {
+   "n": "ohr-reinigungsgeraet",
+   "grund": "Elektrisches Spül- oder Sauggerät für den Gehörgang: Medizinprodukt (MepV), Verletzungsgefahr",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bears?\\b|\\bear ?wax\\b",
+     "耳",
+     "\\bohr(?:en)?\\w*"
+    ],
+    [
+     "\\b(?:washer|washing|wash|irrigat\\w+|flush\\w*|vacuum|suction|electric\\w*|smart)\\b[^|]{0,60}\\b(?:clean\\w*|wash\\w*|remov\\w*|irrigat\\w*|picks?|spoon)\\b|\\bears?\\b[^|]{0,30}\\b(?:washer|washing|irrigat\\w+|flush\\w*|vacuum|suction)\\b",
+     "洗耳|冲耳|吸耳|电动(?:挖耳|掏耳|采耳|洁耳)|耳[^|]{0,6}(?:冲洗|清洗)器?",
+     "ohr(?:en)?(?:spül|dusch|saug)\\w*|(?:elektrisch|intelligent|akku|automatisch)\\w*[^|]{0,30}ohr(?:en)?(?:reinig|schmalz)\\w*|ohr(?:en)?(?:reinig|schmalz)\\w*[^|]{0,40}(?:elektrisch|spül|saug|akku)\\w*"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:earphones?|headphones?|headset|earbuds?|airpods?|earrings?|ear ?hooks?|earmuffs?|warmers?|heated|piercing|glasses|sunglasses|toy|dogs?|cats?|pets?|puppy|rabbit|cat ears?|rabbit ears?)\\b|宠物|狗|猫|耳机|耳环|耳罩|kopfhörer|ohrhörer|ohrring|ohrstecker|ohrenwärmer|brille|spielzeug|\\bhunde?\\b|\\bkatzen?\\b|haustier\\w*"
+   ]
+  },
+  {
    "n": "nagelpilz",
    "grund": "Mittel oder Laser gegen Nagelpilz: Heilmittel oder Medizinprodukt",
    "wo": "name",
@@ -3065,6 +3085,90 @@
    "",
    null,
    "gebaut (Ziernägel)"
+  ],
+  [
+   "Electric Ear Washer Portable Ear Cleaner",
+   "",
+   "ohr-reinigungsgeraet",
+   "gebaut nach 15454109270401 (31.12.)"
+  ],
+  [
+   "Elektrisches Ohrspülgerät zur Ohrreinigung",
+   "",
+   "ohr-reinigungsgeraet",
+   "echt 16741652038023 (31.12.)"
+  ],
+  [
+   "Elektrischer Ohrreiniger mit LED-Licht",
+   "",
+   "ohr-reinigungsgeraet",
+   "echt 15509402059137 (31.12.)"
+  ],
+  [
+   "Intelligenter Ohrreiniger für zuhause",
+   "",
+   "ohr-reinigungsgeraet",
+   "echt 15499302502785 (31.12.)"
+  ],
+  [
+   "Tool | [\"电动洗耳器\"]",
+   "",
+   "ohr-reinigungsgeraet",
+   "gebaut (31.12.)"
+  ],
+  [
+   "Ear Wax Vacuum Suction Remover",
+   "",
+   "ohr-reinigungsgeraet",
+   "gebaut (31.12.)"
+  ],
+  [
+   "Electric Heated Ear Warmers Washable",
+   "",
+   null,
+   "Gegenprobe: Ohrenwärmer (31.12.)"
+  ],
+  [
+   "Pet Ear Washing Cleaner For Dogs",
+   "",
+   null,
+   "Gegenprobe: Tierpflege (31.12.)"
+  ],
+  [
+   "Earbuds Cleaning Kit Electric Brush",
+   "",
+   null,
+   "Gegenprobe: Kopfhörer-Reinigung (31.12.)"
+  ],
+  [
+   "9-teiliges Ohrenschmalz-Entfernungsset aus Stahl",
+   "",
+   null,
+   "Gegenprobe: Ohrlöffel ohne Motor (31.12.)"
+  ],
+  [
+   "Electric Toothbrush Smart Cleaning",
+   "",
+   null,
+   "Gegenprobe: kein Ohr (31.12.)"
+  ],
+  [
+   "Silicone Storage Box",
+   "suitable for an electric ear washer and small parts",
+   null,
+   "gebaut: Ohrgerät nur im Text (31.12.)"
+  ],
+  [
+   "Tool Bag For Craftsmen",
+   "fits a powder-actuated nail gun and a ceiling nail gun",
+   null,
+   "gebaut: Nagelgerät nur im Text (31.12.)"
+  ],
+  [
+   "Concrete Nail Fixer Portable",
+   "",
+   "treibladung",
+   "gebaut: nur «nail fixer» (31.12.)"
   ]
  ]
 }
