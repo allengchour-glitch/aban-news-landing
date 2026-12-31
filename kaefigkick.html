@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="aban-nav" content="off">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a1c2e">
+<title>Käfigkick · Aban Arcade</title>
+<meta name="description" content="Straßenfußball im Flutlicht mit Sprint und Bandenpässen. Spiele gegen die KI oder online mit Freunden.">
+<link rel="canonical" href="https://abannews.com/kaefigkick">
+<link rel="stylesheet" href="/assets/platz/platz.css?v=fdd448077f1b">
+<script defer src="/js/arcade-presence.js?v=ecb174c46518"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<script type="module" src="/js/platz/spiel.mjs?v=cd8fed3b4ff9"></script>
+</head><body data-spiel="kaefigkick"><main>
+<header><a href="/spiele.html" id="menue" data-koop-menue aria-label="Zurück oder Spiel wechseln">‹</a><strong id="stand">0  –  0</strong><span id="zeit">90 s</span><button id="sound" aria-label="Ton">♫</button></header>
+<canvas id="feld" aria-label="Käfigkick"></canvas>
+<footer id="unten" hidden><div id="pad"><div id="knopf">✥</div></div>
+<button id="sprint" >Sprint</button><button class="gold" id="schuss">Schuss</button></footer>
+<div id="status" role="status"></div>
+<section id="start"><small>Aban Sport · 1 gegen 1</small>
+<h1>Käfigkick</h1><p>Mit dem Daumen laufen. Sprinte hinter den Ball und schieß ihn schräg über die Bande.</p>
+<small>Türkis spielt nach oben · bis 5 Tore</small>
+<div class="reihe"><button id="solo" class="gold">Allein spielen</button><button id="ki">KI · Locker</button></div>
+<div class="reihe"><a id="online" href="/spiele.html?einladen=kaefigkick">Freunde einladen</a><a href="/spiele.html?suche=kaefigkick">Gegner suchen</a></div></section>
+<section id="ende" hidden><h2 id="resultat"></h2><button class="gold" id="noch">Revanche</button></section>
+</main></body></html>

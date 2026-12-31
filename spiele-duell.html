@@ -240,7 +240,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 @media(max-height:480px){#stimme.imSpiel:not(.klein){top:18%}}
 body:has(#room:not([hidden])) main{padding-bottom:100px}
 </style>
-<script defer src="/js/spielmenue.js?v=d97c7b6bfb06"></script>
+<script defer src="/js/spielmenue.js?v=aa8f46f310af"></script>
 </head>
 <body data-menue="eigen">
 <header>
@@ -320,7 +320,7 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <small id="notizStatus" role="status"></small></div>
 <small id="duoHinweis" role="status"></small><form id="duoForm" class="row"><input id="duoInput" maxlength="160" autocomplete="off" aria-label="Private Nachricht" placeholder="Nachricht …" required><button id="duoSenden">Senden</button></form></dialog>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
-<script src="/js/arcade-presence.js?v=7bd14b0e644f"></script>
+<script src="/js/arcade-presence.js?v=ecb174c46518"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 <script src="/js/arcade.js?v=3c36dd127e80"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
@@ -331,7 +331,7 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <script src="/js/freundesraum.js?v=b08d27fa958a"></script>
 <script src="/js/arcade-stimme.js?v=8e9bd916293a"></script>
 <script src="/js/mp.js?v=0ede58b316d2"></script>
-<script src="/js/koop-wechsel.js?v=b514041d7bbd"></script>
+<script src="/js/koop-wechsel.js?v=15aa43a96f47"></script>
 <script type="module">
 import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=99fc16a6c057";
 gruppenliste(document.getElementById("gruppenListe"));
@@ -353,6 +353,8 @@ document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.i
 // Katalog für Updates. Neue Reihe mit Titel, Pfad, Bild, Genre, Spielerzahl und Modi ergänzen.
 // Bildnummern verweisen auf assets/spiele/cover-N.webp. Der Pfad ist zugleich der Favoritenschlüssel.
 const games=[
+ ['Tischkicker','tischkicker','platz/tischkicker.webp','Sport','1–2','solo online'],
+ ['Käfigkick','kaefigkick','platz/kaefigkick.webp','Sport','1–2','solo online'],
  ['City Empire','city-empire','city-empire/cover.webp','Strategie','1–6','solo online vier lokal'],
  ['Kritzelblitz','kritzelblitz','kritzelblitz/cover.svg','Party','1–2','solo online'],
  ['Rift Rush','rift-rush','rift-rush/v1/hero0.webp','Kampf','1–4','solo online vier'],
