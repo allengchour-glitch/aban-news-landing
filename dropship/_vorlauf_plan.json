@@ -3886,6 +3886,26 @@
    "termin_utc": "2027-01-07T11:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20270107T1715": {
+   "basis_utc": "2027-01-07T17:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "baum-des-lebens-anhanger-stein-kristall-saule-562496",
+   "handles": [
+    "baum-des-lebens-anhanger-stein-kristall-saule",
+    "baum-des-lebens-anhanger-stein-kristall-saule-562496",
+    "pid:15449425248641"
+   ],
+   "letzter_versuch": "2026-12-31T17:40:09Z",
+   "mc_ids": [
+    496561079,
+    496561106
+   ],
+   "reserviert_um": "2026-12-31T17:40:09Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-07T17:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -6811,6 +6831,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-31T16:26:22Z",
+ "stand": "2026-12-31T17:40:34Z",
  "version": 1
 }

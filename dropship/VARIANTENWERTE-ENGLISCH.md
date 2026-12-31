@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2026-12-31 16:29 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2026-12-31 17:43 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **1'247**
-- Optionen mit englischen Werten (Kandidaten): 15
+- Produkte gesehen: **2'427**
+- Optionen mit englischen Werten (Kandidaten): 41
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 28
+- Werte mit unbekanntem Wort (unverändert): 73
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 2
 
@@ -51,5 +51,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`degrees` 8, `rope` 8, `core` 4, `stierkopf` 2, `lotus` 2, `european` 2, `dudu` 2, `waist` 2, `spruch` 1, `sweet` 1, `heart` 1, `schulterdruck` 1, `reiter` 1, `mountain` 1, `bottom` 1, `highway` 1, `lock` 1, `melanin` 1, `surface` 1, `kaki` 1, `blume` 1, `size` 1, `code` 1, `peacock` 1, `chamomile` 1, `half` 1, `smoky` 1, `watch` 1
+`degrees` 8, `rope` 8, `core` 4, `machine` 4, `handle` 3, `one` 3, `c1color` 3, `c2color` 3, `c3color` 3, `c4color` 3, `c5color` 3, `sweet` 2, `stierkopf` 2, `lotus` 2, `kaki` 2, `european` 2, `dudu` 2, `waist` 2, `pinseltasche` 2, `smoke` 2, `making` 2, `use` 2, `copperplated` 2, `deep` 2, `c6color` 2, `spruch` 1, `heart` 1, `schulterdruck` 1, `reiter` 1, `mountain` 1, `bottom` 1, `highway` 1, `lock` 1, `melanin` 1, `surface` 1, `blume` 1, `size` 1, `code` 1, `peacock` 1, `chamomile` 1, `half` 1, `smoky` 1, `watch` 1, `extended` 1, `4er` 1, `obsidian` 1, `cool` 1, `hot` 1, `64gbp3` 1, `128gbp3` 1, `256gbp3` 1, `gesprenkelt` 1, `switch` 1, `key` 1, `remote` 1, `controls` 1, `two` 1, `portemonnaie` 1, `carbon` 1, `5cmlength120cm` 1
 
