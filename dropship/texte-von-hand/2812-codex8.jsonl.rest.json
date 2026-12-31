@@ -1,0 +1,319 @@
+{
+ "verboten": [
+  {
+   "id": "15479469998465",
+   "grund": "Kamera in der Uhrenkrone. Bild 2 und Bild 3 zeigen eine Linse im seitlichen Bedienelement, der Text nennt die Fotofunktion.",
+   "titel": "M99 Smartwatch mit grossem AMOLED-Display"
+  },
+  {
+   "id": "15453996908929",
+   "grund": "In das Uhrengehäuse integrierte, von aussen kaum erkennbare Kamera mit schwenkbarer Linse.",
+   "titel": "Smart Sportuhr mit Kamera"
+  },
+  {
+   "id": "15448879202689",
+   "grund": "Packungsaufdruck «Camera» bei einer Smartwatch mit integrierter, äusserlich nicht klar erkennbarer Kamera.",
+   "titel": "Smartwatch Multi-Armband-Kit"
+  },
+  {
+   "id": "15516196897153",
+   "grund": "Fitbit-Schriftzug direkt auf der abgebildeten Smartwatch. Die generische Produktkarte belegt keine Originalware.",
+   "titel": "Wasserdichte Smartwatch mit Herz- & Schlafüberwachung"
+  },
+  {
+   "id": "16741854740871",
+   "grund": "Die aktive Ausführung Weiss / Set C zeigt auf Bild 78873124700551 einen Nadelroller mit 0.25 mm. Weiteres Galeriebild 78227524878727 mit Heilversprechen. Set C und Bild separat klären.",
+   "titel": "EMS-RF-Gesichtspflegegerät"
+  }
+ ],
+ "melden": [
+  {
+   "id": "16743498514823",
+   "titel": "Reiserucksack mit Laptopfach und Fronttasche",
+   "art": "lieferumfang",
+   "was": "Schwarz und Blau sind wie Grün mit Bild 2 verknüpft. Die beiden fehlenden Farbabbildungen separat zuordnen."
+  },
+  {
+   "id": "15501946257793",
+   "titel": "Umhängetasche für Damen mit Klappe und Schnalle",
+   "art": "lieferumfang",
+   "was": "Die Farbwahl Braun zeigt eine weinrote Rückseite, Gelb wirkt orange. Farbzuordnung bestätigen."
+  },
+  {
+   "id": "16817637622151",
+   "titel": "Rucksack aus Rindsleder mit zwei Laschen, 18 Zoll",
+   "art": "lieferumfang",
+   "was": "Die Bezeichnung «Light Brown» passt nicht zum dunklen Braun auf dem zugeordneten Bild 5. Farbton klären."
+  },
+  {
+   "id": "16615206257031",
+   "titel": "Rucksack mit plastischem Löwenkopf und Nieten",
+   "art": "lieferumfang",
+   "was": "Silber verweist auf den goldfarbenen Löwenkopf in Bild 3 und Gold auf das silberfarbene Motiv in Bild 4. Zuordnung zu den Artikelnummern vor Änderung klären."
+  },
+  {
+   "id": "16652103156103",
+   "titel": "Schulrucksack mit Fronttasche und Seitenfächern",
+   "art": "lieferumfang",
+   "was": "Die aktuelle Wahl Schwarz oder Weiss fehlt auf der Karte. Beide Variantenbilder zeigen ein anderes Frontfach als Bild 4. Ausführung und Froschanhänger prüfen."
+  },
+  {
+   "id": "16614858260871",
+   "titel": "Rucksack mit Frontfach und Steckschnalle",
+   "art": "lieferumfang",
+   "was": "Angebot als Rucksackweste bezeichnet, auf allen Bildern ist nur ein Rucksack erkennbar. Ausführung klären."
+  },
+  {
+   "id": "16615819936135",
+   "titel": "Velotasche mit Rollverschluss und Steckschnalle",
+   "art": "lieferumfang",
+   "was": "Die Bilder zeigen eine Tasche mit Tragegurt. Vor Verkauf als Rucksack die Befestigung und mitgelieferten Gurte klären."
+  },
+  {
+   "id": "15508672217473",
+   "titel": "Velorucksack mit Hüftgurt und Reflexstreifen, 20 l",
+   "art": "lieferumfang",
+   "was": "Im bisherigen Text wird eine 2-l-Trinkblase genannt, die auf keinem Bild zu sehen ist. Lieferumfang bestätigen."
+  },
+  {
+   "id": "16614814843271",
+   "titel": "Werkzeugtasche mit festem Boden und Aussentaschen",
+   "art": "lieferumfang",
+   "was": "Auf den Bildern 2 und 3 ist eine separate Sortierbox abgebildet. Klären, ob sie mitgeliefert wird."
+  },
+  {
+   "id": "15522210021761",
+   "titel": "Smartwatch A58 Plus oder A59 Plus",
+   "art": "lieferumfang",
+   "was": "Alle sechs Varianten verweisen auf dasselbe verpixelte Bild. Die abgebildeten Uhren und Schmuckstücke sind im Lieferumfang nicht eindeutig belegt. Vor Freigabe je Modell und Farbe unzensiertes Original und Setinhalt abgleichen."
+  },
+  {
+   "id": "15525205541249",
+   "titel": "Quarzuhr für Herren mit Datum und drei Hilfsanzeigen",
+   "art": "lieferumfang",
+   "was": "Roségold mit schwarzem Zifferblatt verweist wie Blau-Roségold auf die blaue Uhr. Bild und Band der ersten Variante klären."
+  },
+  {
+   "id": "15524701864321",
+   "titel": "Quarzuhr mit Holzgehäuse und Lederband",
+   "art": "lieferumfang",
+   "was": "Bild 2 belegt nur die Widmung. Die Vorderansichten gehören zur Herren- und Damenausführung. Ein Foto der Geschenkversion von vorne fehlt."
+  },
+  {
+   "id": "16779020894599",
+   "titel": "Smartwatch-Armband aus Edelstahl mit Faltschliesse",
+   "art": "lieferumfang",
+   "was": "Kompatible Uhrenmodelle für die beiden Grössengruppen abklären. Die Gehäusegrösse allein belegt keinen passenden Anschluss."
+  },
+  {
+   "id": "15510340698497",
+   "titel": "Geschenkset für Herren mit Uhr und Portemonnaie",
+   "art": "lieferumfang",
+   "was": "Anders als im bisherigen Text ist in der Geschenkbox keine Brille erkennbar. Inhalt und Uhrwerk vorab bestätigen."
+  },
+  {
+   "id": "16800407388551",
+   "titel": "Geschenkbox für Herren mit Quarzuhr",
+   "art": "lieferumfang",
+   "was": "Bilder zeigen ausser der Uhr einen Flakon, Portemonnaie, Stift und Schlüsselanhänger. Setinhalt, Kennzeichnung des Parfums und Versandfähigkeit vor Verkauf klären."
+  },
+  {
+   "id": "15510319038849",
+   "titel": "Quarzuhr mit rechteckigem Holzgehäuse",
+   "art": "lieferumfang",
+   "was": "Bambusholz und «Romaji Bambus und Holz» nutzen beide Bild 2 mit Strichmarkierungen. Ausführung mit römischen Ziffern am Original abgleichen."
+  },
+  {
+   "id": "15525483184513",
+   "titel": "Armbanduhr mit Datumsfenster und Kontrastnähten",
+   "art": "anderes",
+   "was": "Bilder 3 und 4 tragen «AAA» auf dem Glas. Original ohne Aufkleber und Werktyp vor Verwendung klären."
+  },
+  {
+   "id": "15458699870593",
+   "titel": "Holzuhr mit Gliederarmband und römischen Ziffern",
+   "art": "lieferumfang",
+   "was": "Bild 5 zeigt helle Markierungen und ein Fenster links, Bilder 2 und 3 zeigen dunkle Ziffern und eine andere Öffnung. Variante abgleichen."
+  },
+  {
+   "id": "15496427504001",
+   "titel": "Damenuhr mit ovalem Zifferblatt und Edelstahlband",
+   "art": "fremdes-bild",
+   "was": "Alle vier Kartenfotos zeigen ein Band mit ZARA HOME. Foto 70511075983745 ausserhalb der Karte ist neutral, aber roségoldfarben. Für Gold ein eigenes neutrales Foto beschaffen."
+  },
+  {
+   "id": "15508412236161",
+   "titel": "Herrenquarzuhr mit Lederband und Armschmuck",
+   "art": "lieferumfang",
+   "was": "Die Fotos zeigen mehrere Armbänder, der Text nennt eines. Stückzahl vor Freigabe bestätigen."
+  },
+  {
+   "id": "15504119267713",
+   "titel": "Quarzuhr mit Kautschukband und Datumsfenster",
+   "art": "anderes",
+   "was": "Bild 2 ist der schwarzen Variante zugeordnet. Vor Entfernung durch eine neutrale Aufnahme derselben Farbe ersetzen."
+  },
+  {
+   "id": "15453997236609",
+   "titel": "Smartwatch mit Bluetooth-Anrufen und drei Bandarten",
+   "art": "gesundheit",
+   "was": "Variantenbilder 293057 und 933127 werben mit Blutdruckmessung. Beide Fotos vor Freigabe durch neutrale Fotos ersetzen."
+  },
+  {
+   "id": "15448878711169",
+   "titel": "Smartwatch im Set mit Bluetooth-Ohrhörern",
+   "art": "lieferumfang",
+   "was": "Alle vier Bilder zeigen nur dieselbe Schachtel. Anzahl der Bänder und Foto der jeweiligen Farbvariante fehlen."
+  },
+  {
+   "id": "16639259509127",
+   "titel": "Digitaluhr mit Kompass und Höhenmesser",
+   "art": "anderes",
+   "was": "Vor einer Verwendung als Taucheruhr die zulässige Tiefe und Herstellerfreigabe klären."
+  },
+  {
+   "id": "15448878645633",
+   "titel": "Smartwatch mit IPS-Display und Fotofernauslöser",
+   "art": "lieferumfang",
+   "was": "Die Schachtel zeigt weitere Uhren und Schmuck. Exakte Setbestandteile und Fotos der beiden Varianten fehlen."
+  },
+  {
+   "id": "16778183803271",
+   "titel": "Smartwatch mit 1.65-Zoll-Farbdisplay und Bandwahl",
+   "art": "lieferumfang",
+   "was": "Auf Bild 4 ist ein zusätzliches Armband zu sehen. Lieferumfang beider Varianten mit feinmaschigem Band klären."
+  },
+  {
+   "id": "16789763883399",
+   "titel": "Smartwatch mit 1.28-Zoll-Touchscreen und Schrittzähler",
+   "art": "lieferumfang",
+   "was": "Auf Bild 4 liegen lose Gehäuseringe neben den Uhren. Klären, ob die schwarze Ausführung mit Wechselringen kommt."
+  },
+  {
+   "id": "16820520944007",
+   "titel": "Smartwatch mit 1.75-Zoll-Touchscreen für Android",
+   "art": "anderes",
+   "was": "Rote Übermalungen verdecken Krone und unteren Displayrand. Unverdeckte Produktfotos aller Varianten vor Freigabe prüfen."
+  },
+  {
+   "id": "15479415538049",
+   "titel": "Smartwatch mit 1.91-Zoll-Display und Ladestation",
+   "art": "anderes",
+   "was": "Alle drei Variantenbilder enthalten Fremdpreise. Vor Entfernung neutrale Fotos jeder Farbe zuweisen. Bild 4 zeigt nur Weiss."
+  },
+  {
+   "id": "15524701897089",
+   "titel": "Smartwatch mit 1.65-Zoll-Display für Android und iOS",
+   "art": "anderes",
+   "was": "Silber und Gold verweisen beide auf das goldfarbene Bild 3. Foto der silberfarbenen Ausführung separat zuordnen."
+  },
+  {
+   "id": "15524359537025",
+   "titel": "Smartwatch mit rundem TFT-Display und NFC",
+   "art": "lieferumfang",
+   "was": "Die Fotos zeigen zwei Bänder je Farbe, der Text nennt dafür einen zusätzlichen Adapter. Bestandteile vor Freigabe abgleichen."
+  },
+  {
+   "id": "15480461918593",
+   "titel": "Sportuhr mit TFT-Touchscreen und Bluetooth-Telefonie",
+   "art": "lieferumfang",
+   "was": "Geliefert wird das orange Set. Klären, ob das separat abgebildete gerippte Wechselband enthalten ist."
+  },
+  {
+   "id": "16752142745991",
+   "titel": "Quarzuhr mit Leuchtzeigern und Tachymeterskala",
+   "art": "lieferumfang",
+   "was": "Nur die Variante «Set» mit Bild 935687 zeigt ein mögliches Feuerzeug neben der Uhr. Dieses Set bis zur Klärung sperren. Vier Einzelvarianten separat behandeln."
+  },
+  {
+   "id": "15448878317953",
+   "titel": "Smartwatch mit Schrittzähler und Schnallenarmband",
+   "art": "anderes",
+   "was": "Die grüne und die schwarze Variante verwenden beide das schwarze Bild 2. Grün braucht ein passendes Foto."
+  },
+  {
+   "id": "15516198175105",
+   "titel": "Fitnessarmband mit gewölbtem 1.91-Zoll-Touchscreen",
+   "art": "anderes",
+   "was": "Vor Entfernung von Bild 2 der schwarzen Variante Bild 4 zuweisen. Bezug zu Nr. 31 wegen ähnlichem Display prüfen."
+  },
+  {
+   "id": "15524004004225",
+   "titel": "Herrenquarzuhr mit Edelstahlband und Faltschliesse",
+   "art": "lieferumfang",
+   "was": "Titel und Text nennen Manschettenknöpfe und Kugelschreiber, die Fotos zeigen vier Schmuckarmbänder. Vor Freigabe tatsächliches Set klären."
+  },
+  {
+   "id": "15499053891969",
+   "titel": "Herrenuhr mit Skelettzifferblatt und Armbandwahl",
+   "art": "anderes",
+   "was": "Der Titel nennt ein mechanisches Werk, der Text ein Quarzwerk. Antrieb für beide Gehäusefarben klären."
+  },
+  {
+   "id": "15493874352513",
+   "titel": "Fräslift mit Einlegeplatte für 69-mm-Kantenfräsen",
+   "art": "lieferumfang",
+   "was": "Variante 69MM-29piece und Bild 5 zeigen ein Fräslift-Set ohne Maschine. Text nennt eine Oberfräse. Fräsmotor und Stückzahl vor Freigabe klären."
+  },
+  {
+   "id": "16768089981319",
+   "titel": "Gartengeräte-Set mit zwei Pflanzschaufeln im Koffer",
+   "art": "lieferumfang",
+   "was": "Die Fotos zeigen zwei Schaufeln und eine Sprühflasche, der Text nennt eine zusätzliche Kelle. Fünften Bestandteil klären."
+  },
+  {
+   "id": "15503955755393",
+   "titel": "Silikonform für herzförmige Kerzen",
+   "art": "lieferumfang",
+   "was": "Die Karte nennt eine Form, alle Fotos zeigen fertige Kerzen. Vor Ersatz von Bild 3 ein Foto der gelieferten Form beschaffen."
+  },
+  {
+   "id": "16606108549511",
+   "titel": "Feinschraubenzieher-Set mit Bits und Öffnungswerkzeug",
+   "art": "lieferumfang",
+   "was": "Der Titel nennt 170 Teile, der Text 170 Köpfe. Anzahl der Bits und Unterschied der 4-mm-Ausführung vor Freigabe klären."
+  },
+  {
+   "id": "15516217639297",
+   "titel": "Schraubenzieher-Set mit wendbaren Doppelklingen",
+   "art": "lieferumfang",
+   "was": "Die Fotos zeigen sieben Doppelklingen und einen Griff. Der Text nennt sieben Teile. Stückzahl vor Freigabe bestätigen."
+  },
+  {
+   "id": "16609706213767",
+   "titel": "Nagelsetzgerät und Befestiger zur Auswahl",
+   "art": "lieferumfang",
+   "was": "Bild 2 nennt 200 Rundkopfnägel, Text nennt 10 Nägel. Set und Einzelpackungen vor Freigabe abgrenzen."
+  },
+  {
+   "id": "16609706213767",
+   "titel": "Nagelsetzgerät und Befestiger zur Auswahl",
+   "art": "anderes",
+   "was": "Antriebsart und Zulässigkeit von Gerät und Nägeln vor Freigabe klären. Eine rein manuelle Funktionsweise ist nicht belegt."
+  },
+  {
+   "id": "15493277647233",
+   "titel": "Akku-Schlagbohrschrauber mit Rechts- und Linkslauf",
+   "art": "stecker",
+   "was": "Bild 4 zeigt einen US-Flachstecker. Ladegerät für die Schweiz und Netzspannung belegen."
+  },
+  {
+   "id": "15493277647233",
+   "titel": "Akku-Schlagbohrschrauber mit Rechts- und Linkslauf",
+   "art": "lieferumfang",
+   "was": "Variante nennt ein 23-teiliges Set im Koffer mit 21 V und 400 W, Fotos zeigen kein vollständiges Set. Lieferumfang und Typenschild prüfen."
+  },
+  {
+   "id": "16617699312007",
+   "titel": "Akkuschrauber in Stabform mit Drehmomentregelung",
+   "art": "anderes",
+   "was": "Die Schachtel zeigt WORX und Modell WX240.4. Der bisherige Titel nennt zusätzlich Vickers. Echtheit und Lieferumfang der Modelle bestätigen."
+  },
+  {
+   "id": "16733438607751",
+   "titel": "Schlüsselhalter aus Metall mit Klappmechanismus",
+   "art": "anderes",
+   "was": "Kompatibilität mit der genannten Ortungs-App und Berechtigung für die Kennzeichnung auf dem Gehäuse offen."
+  }
+ ]
+}
