@@ -1,7 +1,7 @@
 import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt,ballkontakt,uebung} from './physik.mjs?v=9fabcab20f1f';
 import {szene,farben} from './bild.mjs?v=97aafbee3945';
 import {geraeusch} from './klang.mjs?v=3';
-import {platz as golfplatz} from './platz.mjs?v=0ebdb5783280';
+import {platz as golfplatz} from './platz.mjs?v=fdfcf7bc64fa';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');
@@ -111,7 +111,7 @@ function zeige(t,...inhalt){
  if(!fenster.open)fenster.showModal();
 }
 function zurueck(){
- parkSchliessen();
+ filmLoeschen();parkSchliessen();
  if(team){parent.postMessage('mini-back',location.origin);return}
  bahnen=tour;
  kameraMenue(false);$('kamera').hidden=true;klangbild?.roll(0);
@@ -141,25 +141,30 @@ const reiseziel=k=>k===tropen?'Tropen':k[0].titel;
 // Die Bahnnummer im Park bleibt unabhängig vom Fortschritt einer Tour.
 const bezirke=[tour,gipfel,...reisen],titelPark=['Stadttour','Gipfelcup',...reisen.map(reiseziel)];
 const atlas=[...bezirke.flat(),uebung],einzel=atlas.map(b=>[b]);
+let stunde=0,abendBild=0,zwischen=null;
 let imPark=false,anlage,parkZeit=0,letztePost=0,parkNeu=true,sendNr=0,empfangNr=-1,wunsch=-1,postNeu=true,vorschlag=-1;
 const ort=i=>({x:i%2?.85:-.85,z:15+i*.5,tx:i%2?.85:-.85,tz:15+i*.5,winkel:0,cart:false});
 const orte=[0,1,2,3].map(i=>({...ort(i),look:i}));
-function outfit(i,j){
+function outfit(i,j,set=0){
+ if(!Number.isInteger(set)||set<0||set>3)set=0;
  if(!Number.isInteger(j)||j<0||j>3)return;
- if(orte[i].look!==j)parkNeu=true;
- orte[i].look=j;bild.trikot?.(i,j);
+ if(orte[i].look!==j||orte[i].set!==set)parkNeu=true;
+ orte[i].set=set;
+ orte[i].look=j;bild.trikot?.(i,j,set);
 }
 function anziehen(){
  const i=Math.max(0,platz),wahl=Number(lies(best+'.trikot')??i);
- outfit(i,wahl);
- if(raum&&verbunden)raum.send({art:'trikot',wahl});
+ const set=Number(lies(best+'.set')||0);
+ outfit(i,wahl,set);
+ if(raum&&verbunden)raum.send({art:'trikot',wahl,set});
 }
 anziehen();
 $('garderobe').onclick=()=>zeige('Deine Figur',...['Jade','Mandarine','Azur','Beere'].map((c,i)=>{
  const b=knopf(c,()=>{merke(best+'.trikot',i);anziehen()});
  b.style.borderLeft='16px solid '+['#099e9a','#f26938','#3976cf','#ae5290'][i];
  return b;
-}),knopf('Zurück',()=>{}));
+}),knopf('Ball & Schläger',()=>zeige('Ausrüstung',...['Klassik','Sonnengold','Lagune','Amethyst'].map((t,i)=>
+ knopf(t,()=>{merke(best+'.set',i);anziehen()},i===Number(lies(best+'.set')||0))),knopf('Zurück',()=>$('garderobe').click()))),knopf('Zurück',()=>{}));
 const ich=()=>orte[Math.max(0,platz)];
 function ortSenden(sicher=false){
  if(!imPark||!raum||!verbunden)return;
@@ -172,6 +177,7 @@ function parkOeffnen(){
  serie++;folge++;parkAnzeigen();sync();
 }
 function parkAnzeigen(){
+ filmLoeschen();
  unterbrechen();fenster.close();$('optionen').close();kameraMenue(false);
  if(!aktiv)namen=[name];
  aktiv=imPark=true;wartet=false;ball=null;vorschlag=wunsch=empfangNr=-1;parkNeu=postNeu=true;
@@ -180,10 +186,10 @@ function parkAnzeigen(){
  $('parkEinladen').hidden=!!raum;
  $('parkAus').hidden=false;
  $('parkAus').textContent=raum?(platz===0?'Startbahn':'Vorschlagen'):'Zurück';
- $('parkTitel').hidden=false;$('parkTitel').textContent='Golfpark · '+namen.length;
+ $('parkTitel').hidden=false;parkUhr();
  $('cart').setAttribute('aria-pressed',ich().cart);
  umgebung(true);
- if(bild.park)anlage??=bild.park(titelPark);
+ if(bild.park)anlage??=bild.park(titelPark,bezirke);
  parkZeit=performance.now();parkText();
  bild.groesse?.();
  $('cart').hidden=!anlage;
@@ -230,18 +236,33 @@ function bezirk(){
  if(z<-17)return 13;
  return 2*Math.max(0,Math.min(5,Math.round((15-z)/6)))+Number(x>0);
 }
+function parkUhr(){
+ $('parkTitel').textContent=['☀ Tag','◐ Abend','☾ Nacht'][stunde]+' · '+namen.length;
+ parkNeu=true;
+}
+$('parkTitel').onclick=()=>{stunde=(stunde+1)%3;parkUhr()};
+function amTee(){
+ const id=bezirk();
+ if(id>=12||Math.abs(ich().x)<3)return -1;
+ const j=Math.min(bezirke[id].length-1,Math.max(0,Math.round((Math.abs(ich().x)-4.5)/3.5)));
+ return atlas.indexOf(bezirke[id][j]);
+}
 function parkText(){
  const id=bezirk(),titel=id===12?'Training':id===13?'Clubhaus':titelPark[id];
- const ziel=vorschlag>=0?'Start · '+atlas[vorschlag].name:titel;
- const info=!verbunden?'Verbinde erneut …':wunsch>=0?'Vorgeschlagen · '+atlas[wunsch].name:vorschlag>=0?'Dein Gast schlägt vor':!anlage?'Wähle eine Bahn':Math.abs(ich().z)<1?'Geheimweg · Zum Wasserfall tippen':platz===1?'Tippen zum Laufen · Bahn vorschlagen':'Zum Laufen auf den Weg tippen';
+ const nr=amTee();
+ const ziel=vorschlag>=0?'Start · '+atlas[vorschlag].name:nr>=0?(platz===1?'Vorschlagen':'Spielen')+' · '+(nr+1)+' '+atlas[nr].name:titel;
+ const info=!verbunden?'Verbinde erneut …':wunsch>=0?'Vorgeschlagen · '+atlas[wunsch].name:vorschlag>=0?'Dein Gast schlägt vor':!anlage?'Wähle eine Bahn':nr>=0?titel+' · Par '+atlas[nr].par:Math.abs(ich().z)<1?'Geheimweg · Zum Wasserfall tippen':platz===1?'Tippen zum Laufen · Bahn vorschlagen':'Weg antippen · Seitlich zu den Bahnen';
+ const aus=Math.abs(ich().x)>2.2?'Allee':raum?(platz===0?'Startbahn':'Vorschlagen'):'Zurück';
+ if($('parkAus').textContent!==aus)$('parkAus').textContent=aus;
  if($('station').textContent!==ziel)$('station').textContent=ziel;
  if($('parkInfo').textContent!==info)$('parkInfo').textContent=info;
 }
 $('station').onclick=()=>{
  if(vorschlag>=0){parkStart(vorschlag);return}
  const id=bezirk();
+ if(amTee()>=0)return parkStart(amTee());
  if(id===12)return parkStart(111);
- if(id===13)return $('garderobe').click();
+ if(id===13)return clubhaus();
  bahnWahl(id);
 };
 $('katalog').onclick=()=>{vorschlag=-1;parkText();atlasWahl()};
@@ -251,12 +272,26 @@ $('parkEinladen').onclick=()=>{
  if(!eingebettet)try{sessionStorage.setItem('alpengolf.ziel',JSON.stringify([Date.now(),-1]))}catch{}
  $('online').click();
 };
-$('parkAus').onclick=()=>{if(raum){if(platz!==1)parkStart(0);else atlasWahl()}else zurueck()};
+$('parkAus').onclick=()=>{if(Math.abs(ich().x)>2.2){zwischen=null;ich().tx=0;return}if(raum){if(platz!==1)parkStart(0);else atlasWahl()}else zurueck()};
+function clubhaus(){
+ const auswahl=[knopf('Umkleide',()=>$('garderobe').click())];
+ if(platz!==1)auswahl.push(knopf('Gipfelcup · 3 Bahnen',()=>{
+  serie++;start(namen,gipfel);sync();
+ },true));
+ auswahl.push(knopf('Alle Bahnen',atlasWahl),knopf('Zur Terrasse',()=>{}));
+ zeige('Clubhaus',...auswahl);
+}
 function parkZiel(e){
  if(!anlage)return;
  const r=flaeche.getBoundingClientRect(),p=anlage.ziel(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height);
  if(!p)return;
- const a=ich();
+ const a=ich();zwischen=null;
+ // Auf der Nebenstraße ist nur die Längsrichtung frei. Über die Allee geht es ins nächste Tal.
+ if(Math.abs(a.x)>2.2){
+  const d=Math.sign(a.x),n=bezirke[bezirk()]?.length||1;
+  a.tx=d*Math.max(0,Math.min(4.5+3.5*(n-1),p.x*d));
+  a.tz=a.z;return;
+ }
  if(Math.abs(p.x)>2.55&&Math.abs(p.z)<=17.8){
   if(Math.abs(p.z)<.91&&Math.abs(a.z)<1.5){
    a.tx=-Math.sign(p.x)*2;a.tz=p.x>0?-15:15;
@@ -264,15 +299,19 @@ function parkZiel(e){
   }
   const id=2*Math.min(5,Math.max(0,Math.round((15-p.z)/6)))+Number(p.x>0);
   a.tx=Math.sign(p.x)*1.78;a.tz=15-6*Math.floor(id/2);
-  bahnWahl(id);return;
+  zwischen=Math.sign(p.x)*Math.max(4.5,Math.min(4.5+3.5*(bezirke[id].length-1),Math.abs(p.x)));
+  return;
  }
  a.tx=Math.max(-2.12,Math.min(2.12,p.x));a.tz=Math.max(-17.6,Math.min(19,p.z));
  if(p.z>19.6)parkStart(111);
- else if(p.z<-18)$('garderobe').click();
+ else if(p.z<-18)clubhaus();
 }
 function parkBild(t){
  const a=ich(),dt=Math.min(.12,(t-parkZeit)/1000);
  if(dt<=0)return;
+ if(zwischen!==null&&Math.hypot(a.tx-a.x,a.tz-a.z)<.015){
+  a.tx=zwischen;zwischen=null;
+ }
  parkZeit=t;
  for(const p of orte){
   const x=p.tx-p.x,z=p.tz-p.z,dist=Math.hypot(x,z);
@@ -287,8 +326,11 @@ function parkBild(t){
  if(raum&&verbunden&&((postNeu&&t-letztePost>80)||t-letztePost>1600)){
   letztePost=t;postNeu=false;ortSenden();
  }
- if(!parkNeu||!anlage)return;
- parkNeu=false;anlage.male(spar?0:t,orte.slice(0,namen.length),Math.max(0,platz));
+ // Am See und Bahnhof langsamer animieren, sonst im Stillstand keine GPU-Arbeit.
+ const belebt=Math.abs(a.z)>9&&Math.abs(a.x)<21;
+ if(!anlage||!parkNeu&&(spar||bild.software||!belebt||t-abendBild<(bild.klein?125:66)))return;
+ abendBild=t;
+ parkNeu=false;anlage.male(spar?0:t,orte.slice(0,namen.length),Math.max(0,platz),stunde);
 }
 
 // Die Trainingsbahn hat eine eigene Wertung. Ein einzelnes Loch darf nie die Tourbestzeit ersetzen.
@@ -422,6 +464,9 @@ function ergebnis(){
   punkte.length=stand.nr;
   naechste(stand.nr);
  }));
+ if(film?.bilder.length>1)teil.push(knopf('▶ Letzter Schlag in Zeitlupe',()=>{
+  wiedergabe=performance.now();$('filmStop').hidden=false;
+ }));
  zeige(titel,...teil,wertung(),knopf(team?'Zur Spielauswahl':'Zum Start',zurueck));
 }
 fenster.oncancel=e=>{if(aktiv&&ende())e.preventDefault()};
@@ -434,10 +479,12 @@ function start(liste,kurs=tour){
  naechste(0);
 }
 function naechste(nr){
+ filmLoeschen();
  protokoll=[[],[]];gegner=null;abgespielt=0;
  stand=neu(nr,namen.length);if(parallel())stand.wer=platz;folge++;ball=null;wartet=false;spur=[];funken=[];fenster.close();$('info').hidden=true;aufzug=0;
  bauen();richten();hud();
 }
+function filmLoeschen(){film=wiedergabe=null;$('filmStop').hidden=true}
 function bauen(){
  const gross=bahn().xxl;
  $('gesamt').hidden=!gross;
@@ -459,10 +506,11 @@ function linie(){
 }
 function hud(){
  const b=bahn();
- $('bahn').firstElementChild.textContent=(einzel.includes(bahnen)?'PARK ':b.titel?'BAHN ':b.tropen?'INSEL ':b.cup?'CUP ':'BAHN ')+(einzel.includes(bahnen)?1:b.nr+1)+'/'+bahnen.length+' · PAR '+b.par;
+ const nr=einzel.indexOf(bahnen);
+ $('bahn').firstElementChild.textContent=(nr===111?'Training':nr>=0?'PARK '+(nr+1)+'/111':(b.tropen?'INSEL ':b.cup?'CUP ':'BAHN ')+(b.nr+1)+'/'+bahnen.length)+' · PAR '+b.par;
  $('bahn').lastElementChild.textContent=b.name;
  $('punkte').replaceChildren(...namen.map((n,i)=>{
-  const e=document.createElement('span'),f=document.createElement('i');f.textContent='●';f.style.color=farben[i];
+  const e=document.createElement('span'),f=document.createElement('i');f.textContent='●';f.style.color=['','#ffcf4e','#6dfff4','#eda5ff'][orte[i].set]||farben[i];
   if(i===stand.wer)e.className='dran';
   const p=stand.balls[i];e.title=n;
   e.append(f,kurzname(n,i)+' · '+p.zahl+(p.loch?' ✓':p.aus?' –':''));return e;
@@ -474,7 +522,7 @@ function hud(){
  const wahl=raum&&platz===0&&bahnen===tour&&!stand.nr&&!ball&&!dran().zahl;
  $('kurse').hidden=!wahl;$('duotropen').disabled=$('duocup').disabled=!verbunden;$('tipp').hidden=!!wahl;
  $('zug').textContent=parallel()&&dran().aus&&verbunden&&!ende()?(dran().loch?'Im Ziel':'Limit erreicht'):!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
- $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?'Dein Gegenüber ist am Zug.':b.xxl?b.titel+' · '+Math.round(Math.hypot(b.ziel[0]-dran().pos[0],b.ziel[1]-dran().pos[1]))+' m zum Loch':b.titel?b.titel+' · '+(b.welt===4?'Leichte Schwerkraft':b.teile.some(o=>o[0]==='tor')?'Portal nutzen':b.teile.some(o=>o[0]==='rampe')?'Über die Rampe':b.teile.some(o=>o[0]==='loop')?'Looping':b.tipp.split(',')[0]):b.tropen?['Rechts außen um die Sperre.','Links vorbei, dann über die Bande.','Mit Schwung über die Lagune.','In Etappen durch die Kurven.','Der linke Tunnel kürzt ab.','Schwung für den Gipfel sparen.','Gerade durch den Looping.','Links springen, rechts vorbei.','Rechts liegt das erste Portal.'][b.nr]:b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
+ $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?raum&&bild.zuschauen&&!parallel()&&!ende()?'Zum Mitlaufen am Rand tippen.':'Dein Gegenüber ist am Zug.':b.xxl?b.titel+' · '+Math.round(Math.hypot(b.ziel[0]-dran().pos[0],b.ziel[1]-dran().pos[1]))+' m zum Loch':b.titel?b.titel+' · '+(b.welt===4?'Leichte Schwerkraft':b.teile.some(o=>o[0]==='tor')?'Portal nutzen':b.teile.some(o=>o[0]==='rampe')?'Über die Rampe':b.teile.some(o=>o[0]==='loop')?'Looping':b.tipp.split(',')[0]):b.tropen?['Rechts außen um die Sperre.','Links vorbei, dann über die Bande.','Mit Schwung über die Lagune.','In Etappen durch die Kurven.','Der linke Tunnel kürzt ab.','Schwung für den Gipfel sparen.','Gerade durch den Looping.','Links springen, rechts vorbei.','Rechts liegt das erste Portal.'][b.nr]:b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
  $('steuerung').disabled=!meins();tasten=false;linie();
 }
 function effekt(x,z,art){
@@ -487,9 +535,36 @@ function effekt(x,z,art){
  }
 }
 let gruppe,simZeit;
+let film=null,wiedergabe=null;
+function aufnahme(){
+ if(!film)return;
+ const {bilder}=film;
+ if(bilder.length&&simZeit-bilder.at(-1).t<.031)return;
+ bilder.push({t:simZeit,x:ball.x,y:ball.y,z:ball.z,weitere:gruppe.map(k=>k&&[k.x,k.z,k.y])});
+ if(bilder.length>125)bilder.shift();
+}
+function filmEnde(){
+ if(!wiedergabe)return;
+ wiedergabe=null;$('filmStop').hidden=true;
+ if(!fenster.open)fenster.showModal();
+}
+$('filmStop').onclick=filmEnde;
+function filmBild(t){
+ const {bilder,zustand,richtung}=film;
+ const zeit=bilder[0].t+(t-wiedergabe)*.00059;
+ const i=bilder.findIndex(k=>k.t>=zeit);
+ if(i<0){filmEnde();return}
+ const a=bilder[Math.max(i-1,0)],b=bilder[i],mix=(x,y)=>x+(y-x)*Math.max(0,(zeit-a.t)/(b.t-a.t||1));
+ const k={x:mix(a.x,b.x),y:mix(a.y,b.y),z:mix(a.z,b.z),t:zeit,film:true};
+ for(const [j,pos] of a.weitere.entries())if(pos&&j!==zustand.wer){
+  zustand.balls[j].pos=pos;zustand.balls[j].h=pos[2];
+ }
+ bild.male(t,zustand,k,[],[],bilder.slice(Math.max(0,i-7),i).map(f=>[f.x,f.z,f.y+.16]),richtung,0,zeit);
+}
 function rollen(a){
  aim=a;ball=schlag(bahn(),dran().pos,...aim);dran().zahl++;wartet=false;pfad=[];spur=[];standzeit=performance.now()+145;aufzug=0;treffer=false;
  simZeit=0;
+ film=bild.kamera&&!spar?{bilder:[],zustand:structuredClone(stand),richtung:a.slice()}:null;
  gruppe=stand.balls.map((p,i)=>{
   if(i===stand.wer)return ball;
   if(parallel()||p.aus||!p.zahl)return null;
@@ -533,6 +608,7 @@ function bildzeit(t){
  requestAnimationFrame(bildzeit);
  if(document.hidden)return;
  if(imPark){parkBild(t);return}
+ if(wiedergabe!==null){if(!fenster.open&&!$('optionen').open)filmBild(t);return}
  if(parallel()){
   if(verbunden&&t-letzterAbgleich>2200){cupSenden();letzterAbgleich=t}
   mitspielen(t);
@@ -565,6 +641,7 @@ function bildzeit(t){
      if(k.loch)p.aus=p.loch=true;
     }
    }
+   aufnahme();
    rollt=simZeit<24&&gruppe.some(k=>k&&!k.fertig);
   }
   if(!spar&&t>standzeit){spur.push([ball.x,ball.z,ball.y+.15]);if(spur.length>7)spur.shift()}
@@ -625,6 +702,12 @@ const flaeche=$('feld');
 flaeche.addEventListener('webglcontextrestored',()=>{parkNeu=true},true);
 flaeche.onpointerdown=e=>{
  if(imPark){parkZiel(e);return}
+ if(wiedergabe!==null){filmEnde();return}
+ if(raum&&verbunden&&stand.wer!==platz&&!parallel()&&!ende()&&bild.zuschauen){
+  const r=flaeche.getBoundingClientRect(),z=Math.max(-1,Math.min(1,2*(e.clientY-r.top)/r.height-1));
+  bild.zuschauen(platz,z);raum.send({art:'rand',serie,folge,z});return;
+ }
+ bild.ueberspringen?.();
  if(!meins()||finger||e.button!==0)return;
  const rect=flaeche.getBoundingClientRect();
  const direkt=ballpunkt&&Math.hypot(e.clientX-rect.left-rect.width*(1+ballpunkt.x)/2,e.clientY-rect.top-rect.height*(1-ballpunkt.y)/2)<30;
@@ -645,7 +728,7 @@ flaeche.onpointercancel=flaeche.onlostpointercapture=e=>{if(finger?.id===e.point
 flaeche.oncontextmenu=e=>e.preventDefault();
 function unterbrechen(){
  if(imPark){
-  const a=ich();a.tx=a.x;a.tz=a.z;
+  zwischen=null;const a=ich();a.tx=a.x;a.tz=a.z;
   if(a.lauf)ortSenden(true);
  }
  klangbild?.roll(0);
@@ -722,6 +805,9 @@ function cupEmpfang(m){
     !m.bisher.every(row=>Array.isArray(row)&&row.length===2&&row.every(v=>Number.isInteger(v)&&v>=1&&v<=limit)))return;
   if(r>serie||!parallel()||m.nr>stand.nr){
    serie=r;
+   if(imPark){
+    parkSchliessen();$('spiel').className='aktiv';$('runde').hidden=$('bahn').hidden=false;$('kamera').hidden=!bild.kamera;
+   }
    unterbrechen();bahnen=kurs;punkte=m.bisher;naechste(m.nr);
   }
   // Nach einem Neustart des Gastfensters eigene bereits gespielte Schläge nachholen.
@@ -782,7 +868,7 @@ function uebernehmen(m){
  }
  const laden=r!==serie||kurs!==bahnen||!aktiv||stand.nr!==m.stand.nr,neu=m.folge!==folge||laden;
  serie=r;bahnen=kurs;namen=m.namen;folge=m.folge;stand=m.stand;punkte=m.punkte;wartet=false;ball=null;spur=[];
- if(laden){fenster.close();$('info').hidden=true;aufzug=0;bauen()}
+ if(laden){filmLoeschen();fenster.close();$('info').hidden=true;aufzug=0;bauen()}
  if(neu||stand.wer!==platz)aim=m.aim;
  linie();hud();
  if(ende()&&neu)ergebnis();
@@ -795,12 +881,15 @@ window.KoopStart=s=>{
  anzeigen();
  s.onMessage(m=>{
   if(!m||!aktiv)return;
-  if(m.art==='trikot'){outfit(1-platz,m.wahl);return}
+  if(m.art==='rand'&&!imPark&&m.serie===serie&&m.folge===folge&&stand.wer===platz&&!parallel()&&Number.isFinite(m.z)&&Math.abs(m.z)<=1){
+   bild.zuschauen?.(1-platz,m.z);return;
+  }
+  if(m.art==='trikot'){outfit(1-platz,m.wahl,m.set);if(!imPark&&!finger)hud();return}
   if(m.art==='holen'&&platz===0){anziehen();sync();return}
   if(m.art==='park'&&platz===1&&Number.isSafeInteger(m.serie)&&m.serie>serie&&Number.isSafeInteger(m.folge)&&Array.isArray(m.namen)&&m.namen.length===2){
    serie=m.serie;folge=m.folge;namen=m.namen;parkAnzeigen();return;
   }
-  if(imPark&&m.art==='weg'&&m.serie===serie&&[m.x,m.z,m.winkel].every(Number.isFinite)&&Math.abs(m.x)<=2.2&&Math.abs(m.z)<=19){
+  if(imPark&&m.art==='weg'&&m.serie===serie&&[m.x,m.z,m.winkel].every(Number.isFinite)&&Math.abs(m.x)<=65&&Math.abs(m.z)<=19){
    if(Number.isSafeInteger(m.nr)){
     if(m.nr<=empfangNr)return;
     empfangNr=m.nr;
@@ -812,7 +901,7 @@ window.KoopStart=s=>{
   if(imPark&&platz===0&&m.art==='wunschBahn'&&m.serie===serie&&Number.isInteger(m.i)&&einzel[m.i]){
    vorschlag=m.i;parkText();return;
   }
-  if(m.art==='cup'&&!imPark){cupEmpfang(m);return}
+  if(m.art==='cup'&&(!imPark||platz===1&&m.serie>serie)){cupEmpfang(m);return}
   if(m.art==='stand'&&platz===1){uebernehmen(m);return}
   if(imPark||parallel())return;
   if(ende()||ball||m.folge!==folge||!passt(m.a))return;

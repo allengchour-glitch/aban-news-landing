@@ -1,8 +1,8 @@
-import {parkSzene} from './park.mjs?v=48d497e19123';
+import {parkSzene} from './park.mjs?v=e914ee581259';
 import {landschaft} from './landschaft.mjs?v=a4f8193ccac9';
 import {panorama,motive} from "./panorama.mjs?v=974417734666";
 import {inselwelt} from "./tropen.mjs?v=1";
-import {golfer,golfbaelle} from './golfer.mjs?v=d526162a20a2';
+import {golfer,golfbaelle} from './golfer.mjs?v=5c70c4524f8f';
 import {siedlung} from './siedlung.mjs?v=6';
 import {hoehe,bruecke,schlag,tick} from './physik.mjs?v=9fabcab20f1f';
 import {farben} from './bild.mjs?v=97aafbee3945';
@@ -50,7 +50,7 @@ export function platz(feld){
  const kulisse={...werkzeug,zyl:(p,c,x,y,z,r,h)=>mesh(p,pfosten,c,x,y,z,r,h,r),oval:(p,c,...a)=>mesh(p,kiesel,c,...a)};
  const leben=siedlung(werkzeug),insel=inselwelt(kulisse,welt),reise=panorama(kulisse,welt);
  const extras=motive(kulisse,welt);
- const mitspieler=[],outfits=[0,1,2,3];
+ const sets=[0,0,0,0],randweg=[],mitspieler=[],outfits=[0,1,2,3];
  let einflug=0,zoom=0;
  const ansichten=['stadt','person','ego','karte'];
  let sicht='stadt';
@@ -201,7 +201,7 @@ export function platz(feld){
  }
  function bauen(bahn){
   if(b===bahn){groesse();return}
-  b=bahn;folgen=true;schattenAb=0;
+  randweg.length=0;b=bahn;folgen=true;schattenAb=0;
   // Das Schattenfeld muss auch Abschlag und Grün der langen Bahnen erreichen.
   const radius=b.xxl?21:9;
   licht.position.set(5,9,-2).multiplyScalar(b.xxl?2:1);
@@ -225,6 +225,22 @@ export function platz(feld){
   licht.position.x*=b.nr%3===1?-1:1;
   extras.bauen(b,brett);einflug=performance.now();zoom=0;
   boden(b);
+  // Schotter, Blüten und Gras entlang der tatsächlichen Außenkante.
+  const bluete=['#ffe069','#ffa4cf','#67e6fa','#ff8354','#cfafff','#ffba43','#ff87ab','#edfaff','#00f9da'][b.welt]||'#ffe7af';
+  for(const [z,l,r] of b.profil){
+   for(const d of [-1,1]){
+    const a=d<0?l-.37:r+.37;
+    for(let j=0;j<5;j++){
+     const x=a+d*.19*Math.sin(j*7.1),v=z+.18*(j-2);
+     const y=hoehe(b,x,v);
+     if(j%2)mesh(brett,kiesel,'#a99787',x,y+.043,v,.09,.092,.13);
+     else{
+      mesh(brett,halm,'#528644',x,y+.11,v,.102,.32,.1).rotation.z=Math.sin(j+v)*.51;
+      mesh(brett,kiesel,bluete,x,y+.23,v,.082,.066,.074);
+     }
+    }
+   }
+  }
   const [x,z]=b.ziel;fahne.position.set(x,hoehe(b,x,z)+.013,z);
   zyl(brett,weiss,x,fahne.position.y,z,.369,.028);
   zyl(brett,schwarz,x,fahne.position.y+.017,z,.334,.027);
@@ -324,7 +340,7 @@ export function platz(feld){
   cx+=(vx-cx)*langsam;cz+=(vz-cz)*langsam;
   const breite=cam.aspect;
   const start=feld.parentElement.classList.contains('start');
-  const modus=start?'person':sicht;
+  const modus=ball?.film?'person':start?'person':sicht;
   const ego=modus==='ego'&&(!ball||zeit<.25);
   // Den Ball beim Landen begleiten, vor der Fahne sanft näher kommen.
   const distanz=Math.hypot(vx-b.ziel[0],vz-b.ziel[1]);
@@ -363,7 +379,7 @@ export function platz(feld){
    const weit=Math.max(1,Math.min(1.8,.56/breite));
    const f=ball?Math.min(1,Math.max(0,zeit*2.2)):0;
    const sprung=Math.min(2,Math.max(0,ball?.y||0));
-   const winkel=start?0:aim[0],h=(4.25+.85*f-.94*naehe)*weit+sprung*.57;
+   const winkel=start?0:ball?.film?0:aim[0],h=(4.25+.85*f-.94*naehe)*weit+sprung*.57;
    const dist=(5.08-1.24*naehe)*weit;
    cam.position.set(cx-Math.sin(winkel)*dist,h+hoehe(b,cx,cz),cz+Math.cos(winkel)*dist);
    cam.rotation.set((b.tropen||b.titel?-.449:-.507)-.109*f-.102*naehe,-winkel,0,'YXZ');
@@ -393,11 +409,14 @@ export function platz(feld){
   saum.needsUpdate=true;
   figur.visible=!p.aus&&(modus==="stadt"||!ball||zeit<.63);
   figur.position.set(x,hoehe(b,x,z),z);figur.rotation.y=-aim[0];
-  spieler.wechsel(outfits[i]);
+  spieler.wechsel(outfits[i],sets[i]);
   const kraft=aim[1]/100;
   const swing=ball?(zeit<0?Math.min(1,-zeit/.135):-Math.sin(Math.min(1,zeit/.55)*pi)):zug;
   arm.rotation.x=-swing*(.26+kraft*.81);
-  koerper.rotation.y=swing*kraft*.16;
+  koerper.rotation.y=swing*kraft*.29;
+  figur.position.x+=swing*.085*Math.cos(aim[0]);
+  figur.position.z+=swing*.085*Math.sin(aim[0]);
+  figur.position.y-=Math.abs(swing)*.051;
   kopf.rotation.x=start?-.45:0;
   kopf.rotation.z=(start?.12:-.22)+Math.sin(t*.003)*.024;
   kopf.rotation.y=(start?-1.21:-.23)+.08*Math.sin(t*.002);
@@ -408,10 +427,16 @@ export function platz(feld){
     const gast=golfer(werkzeug,welt);mitspieler[j]=gast;
    }
    const gast=mitspieler[j];if(!gast)continue;
-   gast.wechsel(outfits[j]);gast.wurzel.visible=!!stand.balls[j]&&j!==i&&modus!=='ego';
+   gast.wechsel(outfits[j],sets[j]);gast.wurzel.visible=!!stand.balls[j]&&j!==i&&modus!=='ego';
    if(!gast.wurzel.visible)continue;
    const seite=j%2?1:-1;
    gast.wurzel.position.set(seite*3.98,.04,Math.max(b.xxl?-16:-5,Math.min(b.xxl?16:5,cz+Math.floor(j/2)*1.46)));
+   if(randweg[j]){
+    const r=randweg[j],weg=r.ziel-r.z;
+    r.z+=Math.sign(weg)*Math.min(Math.abs(weg),dt*3.8);
+    gast.wurzel.position.z=r.z;
+    if(Math.abs(weg)>.05)gast.wurzel.position.y+=.11*Math.abs(Math.sin(t*.013));
+   }
    gast.wurzel.rotation.y=-seite*1.56;
    gast.kopf.rotation.x=.13*Math.cos(t*.002+j);
    gast.arm.rotation.x=jubel&&t?-1.37+.35*Math.sin(t*.023):0;
@@ -481,11 +506,19 @@ export function platz(feld){
   renderer.render(welt,cam);
   return punkt.copy(kugeln[i].position).project(cam);
  }
- return {groesse,trikot:(i,j)=>{outfits[i]=j},park:titel=>{groesse();schnitt.value=0;
-  const park=parkSzene(kulisse,renderer,buendeln,titel);
+ function zuschauen(i,z){
+  const limit=b.xxl?16:5;
+  randweg[i]={z:randweg[i]?.z??Math.max(-limit,Math.min(limit,cz)),ziel:z*limit};
+ }
+ function trikot(i,j,set){
+  outfits[i]=j;sets[i]=set;
+  kugeln[i].material.color.set(set?['','#ffcf4e','#6dfff4','#eda5ff'][set]:farben[i]);
+ }
+ return {groesse,zuschauen,trikot,ueberspringen:()=>{einflug=-2000},park:(titel,bezirke)=>{groesse();schnitt.value=0;
+  const park=parkSzene(kulisse,renderer,buendeln,titel,bezirke);
   let vorher=0;
-  return {ziel:park.ziel,male(t,orte,ich){
+  return {ziel:park.ziel,male(t,orte,ich,stunde){
    const dt=(t-vorher)*.001;vorher=t;
-   budget(dt,orte.some(p=>p.lauf));schnitt.value=0;park.male(t,orte,ich);
+   budget(dt,orte.some(p=>p.lauf));schnitt.value=0;park.male(t,orte,ich,stunde);
   }}},software,klein,bauen,vorschau,male,get ego(){return sicht==="ego"},kamera(wahl){if(ansichten.includes(wahl))sicht=wahl}};
 }

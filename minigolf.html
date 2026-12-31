@@ -10,10 +10,10 @@
 <meta property="og:image" content="https://abannews.com/assets/minigolf/dorfplatz.webp">
 <link rel="canonical" href="https://abannews.com/minigolf">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/minigolf/stil.css?v=b167d78f600c">
+<link rel="stylesheet" href="/assets/minigolf/stil.css?v=a467c7edb5f7">
 <link rel="preload" as="image" href="/assets/minigolf/simulation.webp">
 <script defer src="/js/vendor/three.min.js"></script>
-<script type="module" src="/js/minigolf/start.mjs?v=ae5488cc4b9f"></script>
+<script type="module" src="/js/minigolf/start.mjs?v=25b70638735f"></script>
 <script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
@@ -33,7 +33,7 @@
  <div role="group" id="feld" aria-label="Minigolfbahn. Seitwärts wischen zum Zielen. Zum Schlagen nach unten ziehen und loslassen."><canvas></canvas><canvas></canvas></div>
  <header>
   <a class="rund" href="/spiele.html" aria-label="Alle Spiele">‹</a>
-  <button id="garderobe" title="Deine Figur" aria-label="Deine Figur" class="rund">👕</button><strong id="parkTitel" hidden>Golfpark</strong><div id="logos">aban <em>Arcade</em></div>
+  <button id="garderobe" title="Deine Figur" aria-label="Deine Figur" class="rund">👕</button><button id="parkTitel" hidden title="Tageszeit wechseln">Golfpark</button><div id="logos">aban <em>Arcade</em></div>
   <div id="bahn" hidden><small></small><strong></strong></div>
   <button type="button" class="rund" id="kamera" aria-label="Kamera wählen" aria-controls="sicht" aria-expanded="false" hidden>
    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -55,6 +55,7 @@
   <button type="button" data-blick="person" aria-pressed="false">Person</button>
   <button type="button" data-blick="ego" aria-pressed="false">Ego</button>
  </div>
+ <button id="filmStop" hidden>Zeitlupe beenden ×</button>
  <div id="zugbild" hidden aria-hidden="true"><i></i><span></span></div>
  <div id="start">
   <div id="titel"><span>✦ &nbsp; 111 BAHNEN &nbsp; ✦</span><h1>Alpen<i>golf</i></h1></div>
@@ -62,7 +63,7 @@
    <button type="button" id="online" class="gold">Online-Duell <span>↗</span></button>
    <div class="paar"><button type="button" id="solo">Allein spielen</button><button type="button" id="lokal">2–4 am Gerät</button></div>
    <div class="paar"><button type="button" id="reise">Welten · 10</button><button type="button" id="kurz">Gipfelcup · 3</button></div>
-   <button id="parkStart">Golfpark · 111 Bahnen</button><p hidden id="rekord">Stadttour &nbsp; · &nbsp; Par 56</p>
+   <button id="parkStart">Golfresort · 111 Bahnen</button><p hidden id="rekord">Stadttour &nbsp; · &nbsp; Par 56</p>
   </div>
  </div>
  <section id="park" hidden class="glas">
