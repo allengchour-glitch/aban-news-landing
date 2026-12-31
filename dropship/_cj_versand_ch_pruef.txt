@@ -25937,3 +25937,9 @@ baby-hausschuhe-aus-lammfell-imitat-615900	2512020723041616100	16	10.70	ok	lande
 transparente-gesichtsmaske-a704b6	B927977F-1EED-48D6-85D6-F58B0DD5F360	0	-	KEINE CH-Option → DRAFT	landeseite
 baby-strickschuhe-mit-led-lichtern-624200	2511270350031624500	7	11.69	ok	landeseite
 gesichtsmaske-mit-photonenlicht-980cef	861EE39D-7DE6-48B4-83EF-C93EC3B6D50B	16	8.58	ok	landeseite
+ferngesteuertes-rennauto-fur-kinder-a4852a	D49654F2-A24A-4326-9889-048266CE88E9	7	9.80	ok	landeseite
+doppelnamen-armband-aus-edelstahl-614600	2606140334481615300	16	4.60	ok	landeseite
+leichte-mesh-sport-und-freizeitschuhe-fur-herr-422784	1579770396218503168	16	11.89	ok	landeseite
+volumen-glatteisen-mit-lcd-anzeige-518baa	1EB0FA79-57D2-4457-B872-264AEFB8A6ED	16	15.37	ok	landeseite
+kupfervergoldetes-18k-schwarz-nano-tennis-armb-606800	2606130136321607500	16	4.81	ok	landeseite
+elektrischer-glattburste-mit-led-display-ed8113	20C4E037-6538-4201-98BD-01405A522F70	16	17.88	ok	landeseite
