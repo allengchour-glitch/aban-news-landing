@@ -191,7 +191,14 @@ def ist_code(v):
 BEDEUTUNG = re.compile(r"(?<![a-z])(?:air\s?pods?|iphone|ipad|macbook|i?watch|samsung|galaxy|xiaomi|redmi|huawei|honor|oppo|vivo|realme|pixel|oneplus|"
                        r"m?sata|nvme|m\.2|ngff|ssd|ddr\d?|ram|usb|type[\s-]?c|lightning|magsafe|hdmi|switch|ps[345]|xbox|steam|quest|gopro|dji|dyson|"
                        r"tesla|bmw|audi|benz|toyota|honda|mazda|volkswagen|golf|pro|max|ultra|plus|generation|gen)(?![a-z])", re.I)
-BEDEUTUNG_TITEL = re.compile(r"\bssd\b|\bspeicher|\bram\b|festplatte|usb-stick|speicherkarte|\btesla\b|\bpowerbank\b", re.I)
+# 31.12.2026: Hinter «Modell 1–5» steckten Volvo V60 bis XC90, die Speichergrösse einer Türklingel und der Code einer Fernbedienung → bei solcher Ware bleibt der Name stehen
+BEDEUTUNG_TITEL = re.compile(r"\bssd\b|\bspeicher|\bram\b|festplatte|usb-stick|speicherkarte|\btesla\b|\bpowerbank\b"
+                             r"|\b(?:volvo|mazda|bmw|audi|toyota|honda|vw|volkswagen|mercedes|ford|opel|skoda|hyundai|kia|nissan|renault|peugeot|citro[eë]n|fiat|jeep|subaru|suzuki|mitsubishi|lexus|porsche)\b"
+                             r"|fernbedienung|t[üu]rklingel|überwachungskamera|e-?book-?reader|\btablet\b|tv-box|ersatzakku", re.I)
+GEWINDE = re.compile(r"^m\s?((?:[3-9]|1[0-9]|2[0-4]))$", re.I)                      # M10/M14 am Winkelschleifer: das Gewinde entscheidet, ob es passt
+GEWINDE_TITEL = re.compile(r"schleif|polier|schraub|bohr|gewinde|mutter|bolzen|flansch|adapter|fräs|trenn|werkzeug", re.I)
+FORMAT = re.compile(r"^a[2-7]$", re.I)                                             # Papierformat; A1 ist fast immer eine Musternummer (Notizbuch «A1, A2, A3»)
+FORMAT_TITEL = re.compile(r"puzzle|papier|poster|notizb|\bheft|block\b|mappe|schneid|leinwand|malbuch|zeichen|leuchttisch|laminier|bilderrahmen", re.I)
 
 
 def nummer_verliert(werte, titel=""):
@@ -420,6 +427,10 @@ def dim_de(werte, titel=""):
         g = [groesse(w) for w in kandidat]
         if all(g) and _eindeutig(g):
             return "Grösse", g
+        if GEWINDE_TITEL.search(titel or "") and all(GEWINDE.match(w.strip()) for w in kandidat) and _eindeutig([w.strip().upper() for w in kandidat]):
+            return "Gewinde", ["M" + GEWINDE.match(w.strip()).group(1) for w in kandidat]
+        if FORMAT_TITEL.search(titel or "") and all(FORMAT.match(w.strip()) for w in kandidat) and _eindeutig([w.strip().upper() for w in kandidat]):
+            return "Format", [w.strip().upper() for w in kandidat]
         m = [mass(w) for w in kandidat]
         if all(m) and _eindeutig([x[0] for x in m]):
             namen = {x[1] for x in m}
@@ -1059,6 +1070,13 @@ def selbsttest():
         if not ok:
             fehler += 1
             print(f"  ✗ {[v['variantKey'] for v in vs][:3]} → {ist!r} (soll {soll!r}; Grund {grund})")
+    for vs, titel, soll in ((_v("M10", "M14"), "Schlitzkopf für Winkelschleifer", [("Gewinde", ["M10", "M14"])]), (_v("M10", "M14"), "Magnetwimpern", [("Modell", ["Modell 1", "Modell 2"])]),
+                            (_v("LANG 40 A3", "LANG 40 A4", "LANG 40 A5"), "Holzpuzzle Wolf", [("Format", ["A3", "A4", "A5"])]), (_v("A1", "A2", "A3"), "Notizbuch", [("Modell", ["Modell 1", "Modell 2", "Modell 3"])]), (_v("A2", "A3", "A4"), "Stiftetui aus Canvas", [("Modell", ["Modell 1", "Modell 2", "Modell 3"])]),
+                            (_v("V60", "S60", "Xc60"), "Ladeschale für die Volvo-Mittelkonsole", None), (_v("V60", "S60", "Xc60"), "Brosche", [("Modell", ["Modell 1", "Modell 2", "Modell 3"])]),
+                            (_v("L1", "L1 32", "L1 64"), "WLAN-Türklingel", None), (_v("BN5901015A", "BN5901223A"), "TV-Fernbedienung", None)):
+        plan, grund = plane_optionen(vs, titel); ist = plan and plan["optionen"]
+        if ist != soll:
+            fehler += 1; print(f"  ✗ mit Titel «{titel}»: {ist!r} (soll {soll!r}; {grund})")
     gleich_ki = lambda _t, listen: [("Speicher", ["1 GB + 8 GB"] * len(d)) for d in listen]
     plan, grund = plane_optionen(_v("Purple-1and8G", "Red-1 8G"), "Kinder Tablet", ki=gleich_ki)
     if not plan or plan["optionen"] != [("Farbe", ["Violett", "Rot"])]:
