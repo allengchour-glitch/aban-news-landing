@@ -177,7 +177,7 @@
       const vorhanden=gemerkt?.bis>Date.now()&&/^[a-f0-9]{64}$/.test(gemerkt.token)?gemerkt.token:null;
       const token = alt?.token || vorhanden || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
       const status = lobby;
-      await ruf("join", { token, name, bild, spiel: wunsch || hier, lobby:status, auto:!duell && status==="frei" });
+      await ruf("join", { token, name, bild, spiel: hier==="menschheit" ? "" : wunsch || hier, lobby:status, auto:!duell && status==="frei" });
       if (stand !== wechsel) {
         if (sichtbar()?.token !== token) await ruf("leave",{token}).catch(()=>{});
         return false;
@@ -249,9 +249,8 @@
   const melde = () => dispatchEvent(new Event("arcade-leute"));
 
   async function takt() {
-    // Menschheit ist eine private Link-Einladung. Auch ein sichtbares Arcade-Profil
-    // veröffentlicht hier weder die Stadt noch ein zusätzliches KV-Lebenszeichen.
-    if (hier === "menschheit") return;
+    // In Menschheit nur bei geöffnetem Chat abrufen. Die private Insel bleibt unsichtbar.
+    if (hier === "menschheit" && !window.ArcadeChat?.offen()) return;
     clearTimeout(uhr);
     if (document.hidden) return;
     if (dran) { erneut = true; return; }
@@ -264,7 +263,7 @@
       // Lebenszeichen alle zwei Minuten und beim Wechsel in ein anderes Spiel.
       if (s && ((stadt&&!amPlatz) || Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier || gemeldet !== lobby)) {
         const status = lobby;
-        await ruf("join", { name: s.name, bild: s.bild, spiel: wunsch || hier, lobby:status, auto:!duell && status==="frei" });
+        await ruf("join", { name: s.name, bild: s.bild, spiel: hier==="menschheit" ? "" : wunsch || hier, lobby:status, auto:!duell && status==="frei" });
         gemeldet = status;
         const neu = sichtbar();
         if (neu?.token === s.token) leg(SICHTBAR, { ...neu, spiel: hier, time: jetzt });
