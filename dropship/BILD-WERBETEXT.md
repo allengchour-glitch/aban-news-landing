@@ -1,9 +1,9 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-31T00:54:18Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-31T00:57:39Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1434 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5310** in 1405 Produkten
-- Treffer (≥ 4 Wörter): **213** in 180 Produkten
+- Medien geprüft: **5431** in 1439 Produkten
+- Treffer (≥ 4 Wörter): **227** in 189 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **83**
 
@@ -20,6 +20,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Velolicht vorne mit Halterung, 350 Lumen `15448957223297` | [69862628753793](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6ec0a3dc-5ff7-4919-9833-ca59f27106b0_trans.jpg) | 34 | Smart gesture sensing Wave sensor lighting switch When | ENTFERNT |
 | Fahrradhelm für sicheres Radfahren `15453769073025` | [69926689276289](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7069a30b-403b-43cf-9d90-e5b3dbb7eea6_trans.jpg) | 31 | adjust the wrapping floating adjustment system design The | ENTFERNT |
 | Kabelloser Audio-Adapter für TV & Kopfhörer `15504083288449` | [70584177918337](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9165c63c-fb2b-4df7-b0c0-c45b2180e9f4.jpg) | 31 | Bluetooth Super Guarantee AUDIO DELAY with these super | offen |
+| Glättbürste kabellos mit Akku und Ionen, 243 g `15467141497217` | [70102249341313](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0e980472-5a8d-48c4-9822-e10fd296967b_trans.jpg) | 30 | Hairdressing Era Wireless the future here Small large | offen |
 | Massagekamm für die Kopfhaut mit Metallzinken `16656659251591` | [77801171419527](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e8722ab7-0012-4fe1-9acd-4b2a8a2c3711.jpg) | 29 | Scalp care device Hair follicle detection The ball | offen |
 | Anti-Bell-Gerät für Hunde `15453793026433` | [69926766379393](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8959a061-2a2d-431d-9f4b-533f2eea777b.jpg) | 28 | Upgrade Smart Chip Anti False Triggering With smart | offen |
 | Gaming-Konsole Silikonhülle `15453787914625` | [69926758252929](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/11ddebed-2105-475c-9551-19d8341fcd8d.jpg) | 27 | Comfortable Hand Feeling Environmentally friendly silicone feel very | ENTFERNT |
@@ -29,6 +30,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Aufblasbare Nackenstütze `15504011231617` | [70583674536321](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e273f284-0202-4442-8616-c72997e32732_trans.jpg) | 24 | Ergonomic Design Assist relieving cervical fatigue More fitting | offen |
 | Outdoor Sport Smartwatch mit Bluetooth-Anruffunk `15523936829825` | [70771944554881](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2402260207580325900.jpg) | 24 | waterproof life without fear waterproof daily and can | offen |
 | Schönheits- & Nacken-Pflege Memory Kopfkissen ·  `15453776609665` | [69926707757441](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/331c4e1a-bf63-464d-b0fa-0cc65a5b4259_trans.jpg) | 24 | Sleep your side keep your spine straight Side | offen |
+| Wärmegurt für Hunde mit Rotlicht und Timer `16732148498823` | [78170035093895](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8b4511d5-5e0c-44eb-9fac-58a71190f612_trans.jpg) | 24 | Warm daily care for your Red light warmth | offen |
 | 12-in-1 Fitness-Tool `15453769597313` | [69926689833345](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8a845c7d-c22a-4e42-8948-cc7028021594.jpg) | 23 | High elastic edges are windproof and not tight | offen |
 | Edelstahl-Trinkflasche «Hydro» 570 ml `15412899676545` | [69650083316097](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/edelstahl-trinkflasche-hydro-570-ml-edit.jpg) | 23 | Stainless Steel Tea Storage Drink tea with peace | ENTFERNT |
 | Smartwatch mit Herzfrequenz und Anruffunktion `15524886774145` | [70800820633985](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1720366426231017472.jpg) | 23 | Hyperuricemia risk assessment Uric acid The normal value | offen |
@@ -36,6 +38,10 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Militär-Rucksack mit vielen Aussenfächern und Hü `15519830540673` | [70708683800961](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2401200230260323800.jpg) | 23 | BACKPACK DETAILS igh Comfortable Handle Accessories Pocket Large | offen |
 | Velohelm mit magnetischem Visier `15453768810881` | [69926688948609](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94d8c59c-9774-43ab-b99c-f851e81e0a74.jpg) | 22 | SAFE TRAVEL Thousands safety safe the critical moment | ENTFERNT |
 | Massagekamm für die Kopfhaut mit Metallzinken `16656659251591` | [77801171452295](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/84bf2773-41db-4a57-8a38-44bf5deef9f5.jpg) | 22 | App Intelligent compatibl with Android and Red Lightwave | offen |
+| Wärmegurt für Hunde mit Rotlicht und Timer `16732148498823` | [78170035028359](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6e6aca8b-bf33-43cd-b46d-ae316da89adf_trans.jpg) | 22 | Warm daily care for your pet heating Three | offen |
+| Fusstrainer-Set aus Kork mit Rolle und Massageba `16811578294663` | [78686324064647](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/677fbd72-739a-4038-8199-a9f43b385e18_fine.jpg) | 22 | sustainable foot health comes from reactivating the natural | offen |
+| Kopfmassagegerät mit Luftkissen und Wärmefunktio `15458625094017` | [69968782131585](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/307b4014-cead-4a2e-8950-6492660529b2_trans.jpg) | 22 | Immerse new comfort this moment Quiet dreams quietly | offen |
+| Glättbürste kabellos mit Akku und Ionen, 243 g `15467141497217` | [70102249013633](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2d335055-f22f-4eb1-b82c-2e48fa939cd9_trans.jpg) | 22 | lightweight design Let beauty accompany every About the | offen |
 | Pinguin-Tuch zum Abwischen `15453791093121` | [69926763987329](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2591efa5-f7fd-4ddc-a6e2-fb67637ca6b7_trans.jpg) | 21 | Not easy shed hair Caring for the quality | ENTFERNT |
 | Steuerknüppel für DJI-Fernsteuerung · 2 Stück `15433464250753` | [69712351560065](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/406f332f-0d28-4363-b23b-80bd80122925_fine.jpg) | 21 | Remote control with screen and foldable joystick disassembly | ENTFERNT |
 | SouthMoon Mugwort Bein-Patches `15448822907265` | [69861107401089](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/271cdf1d-42bb-4d8d-a235-4901202c9bb1.jpg) | 21 | legs easily not easy stick your figure Post | ENTFERNT |
@@ -76,6 +82,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | 3-Wege-Frequenzweiche für Lautsprecher, zum Selb `15453788242305` | [69926758842753](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/30b1eb88-f052-4ee5-8831-3357661b1a25_trans.jpg) | 14 | crossover for and low frequencies Square dance speaker | offen |
 | Unterbrust-Korsett für Damen aus Netz mit Schnür `15447900258689` | [69852510617985](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c1626bf6-b95c-4707-a49c-ff24147da3de_trans.jpg) | 14 | defined waist enhances shaping sexy Focus applying pressure | offen |
 | Militär-Rucksack mit vielen Aussenfächern und Hü `15519830540673` | [70708683637121](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6cb70f79-1eee-4eba-b637-9e0bed625116.jpg) | 14 | BREATHABLE ERGONOMIC Velcro Customized Adjustable Sternum Fixed Strap | offen |
+| LED-Nachtlicht in Hundeform mit Farbwechsel `16800694436231` | [78622015881607](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/429135399156.jpg) | 14 | Only after being mother will know that the | offen |
 | Öle für Duftdiffuser `15453771661697` | [69926697304449](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/68ea0afb-6a45-4d84-8ebc-123850f919a2.jpg) | 13 | LAVENDER ESSENTIAL ESSENTIAL OIL THERAPEUTIC GRADE Essential oils | ENTFERNT |
 | In-Ear Gaming Headset mit Geräuschunterdrückung `15433463398785` | [69712350380417](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6bddeded-3685-4902-9816-b786891ec9e2_trans.jpg) | 13 | Gaming Bluetooth delay Dual Mode Cool Fantasy Breathing | ENTFERNT |
 | Kabellose Auto-Ladehalterung fürs Handy mit Klem `15500984058241` | [70551408705921](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3049674334524.jpg) | 13 | Pad Wireless Charging Board Adjustable Clamp Angle Adjust | ENTFERNT |
@@ -99,6 +106,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Wimpern ohne Kleber `15500157813121` | [70541742047617](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f98d12d0-b9a7-4517-9133-529303db99a0_trans.jpg) | 10 | Japanese magazi vitality makeup Animal Mouse Series Smart | offen |
 | Fahrradtasche für Mountainbikes `15453778018689` | [69926715261313](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/558ea824-0c7d-4549-a8df-4fe21f514035_fine.jpg) | 10 | Split front cover Waterproof fabric Hem buckle Taped | ENTFERNT |
 | Grillabdeckung aus Oxford-Gewebe `15448959910273` | [77485690421639](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ed80ed51-39b5-47ba-8846-64b676761daa.png) | 10 | Suitable for most machines with width Please ensure | offen |
+| LED-Deckenleuchte länglich für den Flur, dimmbar `16733439328647` | [78178048803207](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ed40b0a7-eda6-4d6e-8e88-34f1b199b380_trans.jpg) | 10 | Black Iron Aluminum Silicone ight LED Suitable and | offen |
 | Aerial Photography Drone 8K HD `15453744431489` | [69926294815105](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fd59f6e3-77ce-4e6d-876f-c97bfb20df80.jpg) | 9 | Long battery life Bidirectional electric optical flow obstacle | ENTFERNT |
 | 8K-Luftbild-Drohne `15453744300417` | [69926294487425](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c22c3423-4f47-4372-8567-aef18a6d44c5_trans.jpg) | 9 | player the aerial photography industry Easy fly and | ENTFERNT |
 | Interaktiver Ball mit 3 Modi & USB-Ladekugel für `15453763699073` | [69926634881409](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/82ba7971-236d-432c-88d8-73283cb00286.jpg) | 9 | AUTOMATIC PET JUMPING BALL Thickened and Extended battery | ENTFERNT |
@@ -139,6 +147,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Nachtlicht fürs Bett `15500373885313` | [70542712308097](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/52338691-b29a-405b-8683-acce7c278bec.jpg) | 8 | USB five holes night light will light will | offen |
 | Lidkleber in Stiftform mit Y-Applikator `15525142888833` | [70806862004609](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1092956481584.png) | 8 | Invisible Double Eyelids LIP BINOCULAR SKIN STEREOTYPE FROST | offen |
 | Augenserum mit Koffein und Pipette, 30 ml `16655377695111` | [77792882262407](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/49309064-b15b-4689-8858-04ea7155b34f.jpg) | 8 | LIGHTEN DARK CIRCLES AND GOOD BYE GCG Eye | offen |
+| LED-Gesichtsmaske mit Steuergerät und Katzenohre `16805298995591` | [78648063623559](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ce15251f-bb1f-4429-b8ab-e1b04ecb7345_trans.jpg) | 8 | lighter and Silicone full face fit new Dea | offen |
 | Ablage aus Nussbaumholz für Tamper und Kaffeezub `15453777428865` | [69926712443265](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bf44810f-69e4-4f5b-89d2-a563f833df37_trans.jpg) | 7 | Coffee solid wood tamping base Suitable for | ENTFERNT |
 | Baby Seitenliege- und Anti-Roll-Kissen `15453778510209` | [69926716539265](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/638aea21-8dbc-4e77-922a-d77677b291d2_trans.jpg) | 7 | Full and helps soothe sleep and prevents | ENTFERNT |
 | Gehhilfe für Senioren `15453730439553` | [69926176588161](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5c6a5c54-439a-4d29-8148-fdf8f6c2aec6_trans.jpg) | 7 | Crotch thickened chafing pad Wearable waist waist | ENTFERNT |
@@ -159,6 +168,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Smart Detector Kamera-Finder `15477388476801` | [77431979835783](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1784ae22-ab7b-4d7e-ad33-d830b0c96895_trans.jpg) | 7 | Vibration Sen Desig Push door and automatic | offen |
 | Automatisches Vibrations-Halsband für Tiere `15453792928129` | [69926766281089](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/402295f7-d606-4e60-8875-f3c18f406b87.jpg) | 7 | the teven len Very Safe and Conven | offen |
 | Topf 3 Liter aus Edelstahl, mit Sieb zum Frittie `15453784605057` | [69926746784129](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b5262e1d-374c-4890-91fa-fbe293eeba16_trans.jpg) | 7 | LIGHT FOOD FRYER Deepening straight tube fryer | offen |
+| Epilierer für Damen mit Batteriefach und Schalte `16769428849031` | [78406435438983](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/26880895450479.jpg) | 7 | Epilator head Indicator light Switch Battery compartment | offen |
 | Brotdose mit Deckel `15453785325953` | [69926750126465](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6fa32582-076e-4b80-843b-21fad0e3f076_trans.jpg) | 6 | toast box and models toast box | offen |
 | Faltbarer Quadrocopter mit Touch-Steuerung `15453743317377` | [69926292586881](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/452b1a45-07be-42ee-a86d-1f502df24b52_trans.jpg) | 6 | perception and obstacle avoidance forward Pathfinder | offen |
 | Yoga-Matte für Studios und Workouts `15453762650497` | [69926633439617](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/27505a5f-50fb-4818-b7f1-00d8510342f3_trans.jpg) | 6 | pain tion exe cise longer restricted | offen |
@@ -171,6 +181,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Kabelloser Fernbedienungs-Lichtschalter mit Aufl `15500960334209` | [70551213048193](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/077ddc62-b373-4967-8369-66c3dcbb8272_trans.jpg) | 6 | REMOTE CONTROL Infrared remote control receiver | offen |
 | Kau-Spielsachen für Hunde `15453772349825` | [69926698877313](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7ac60f8a-d29e-4171-8051-ee092493a114_trans.jpg) | 6 | Sound Toy Soft and gentle teeth | offen |
 | EMS-Gesichtsmassagegerät mit vier Kontaktflächen `15500461080961` | [70543129346433](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/591520fa-0570-44ef-9214-f105084e3a7a_trans.jpg) | 6 | Stimulate the regeneration dermal collagen the | offen |
+| LED-Nachtlicht in Hundeform mit Farbwechsel `16800694436231` | [78622015947143](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1939677574193.jpg) | 6 | Simply Tap Fix Your Favorite Light | offen |
 | Stiller Aroma Diffusor für Zuhause & Büro `15453774086529` | [69926701629825](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6d4977fb-27ff-4537-928a-345fe4d01923.jpg) | 5 | FOR YOU PROVIDE COMFORT FRAGRANCE | ENTFERNT |
 | Arm-Trainer für Zuhause `15453762584961` | [69926633308545](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/31de1ba0-7de4-4960-8285-f97d43eb8315_trans.jpg) | 5 | Strengthen your body Build muscles | offen |
 | Intelligenter Wasserspender für Katzen `15453765009793` | [69926640255361](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7886b754-4fb5-4cd4-867d-0c466afc290a_trans.jpg) | 5 | set satisfies all Container Extrajlarge | offen |
@@ -198,6 +209,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Magnetisches Schranklicht mit Bewegungssensor `16603589149063` | [77436047032711](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/197284af-6838-4d94-bde9-54e466ab19da_fine.jpg) | 5 | Magnetic Human Body Sensor Light | offen |
 | Griffverdickungen für Besteck und Stifte, 6 oder `16816961323399` | [78711036051847](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b3274936-9ee1-4338-9a29-f5ec40af86ef_fine.jpg) | 5 | WORKS WITH MOST EVERY OBJECTS | offen |
 | Kopfhaut-Massagebürste mit Rotlicht und Vibratio `15500487098753` | [70543278637441](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1722090673378824192.jpg) | 5 | detachable Medicine storage warehouse design | offen |
+| Cocktail-Smoker elektrisch, mit 6 Stück Räucherh `15461759353217` | [70040819106177](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2e555dec-bdbd-45f4-8956-9e7e4a588879_trans.jpg) | 5 | ate the sophistication easy for | offen |
 | Intelligente Drohne mit Dual-Kamera `15453743579521` | [69926293143937](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5cc44047-9a24-4841-86e2-5b3cbe033c66_trans.jpg) | 4 | Pro Max camera drone | offen |
 | Sparkling Augen-Schatten `15453767827841` | [69926687244673](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/46acf1d0-7f47-4253-9504-5389146d893f.jpg) | 4 | Rose Gold Eye Shadow | offen |
 | Robuste Arbeitsschuhe aus Rindsleder für Herren `15453775266177` | [69926703202689](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1b7186a8-0b50-4337-b8a7-1890840a6613_trans.jpg) | 4 | Suede leather breathable protection | offen |
@@ -224,6 +236,8 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Langer Griff für Türen `15453780738433` | [69926728663425](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/568ec57a-3bda-471d-a8a6-ec464862f0a6_trans.jpg) | 4 | Height Single Piece Width | offen |
 | USB-Ladegerät für AA/AAA-Batterien, 4 Slots `16732102394247` | [78207164973447](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/91300ae2-2622-4630-948a-01b5fc520cf0.jpg) | 4 | Suitable for Alkaline rechargeabie | offen |
 | Dekofigur: drei Elefanten auf einem Ast `16817747362183` | [78714465255815](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e5f90e74-e730-4342-864f-5831e7496363_trans.jpg) | 4 | Approximately length and Approximately | offen |
+| Kopfmassagegerät mit Luftkissen und Wärmefunktio `15458625094017` | [69968781738369](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f80eaf4d-5057-4278-a192-46edf3def84f_trans.jpg) | 4 | Airbag kneading Force Air | offen |
+| Kopfmassagegerät mit Luftkissen und Wärmefunktio `15458625094017` | [78927576203655](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f80eaf4d-5057-4278-a192-46edf3def84f_trans_3c9d3d47-046e-4bf1-8a4b-0491fac94da9.jpg) | 4 | Airbag kneading Force Air | offen |
 
 Kontaktbogen der ersten 24 Treffer: `dropship/bild_werbetext_kontaktbogen.jpg`
 

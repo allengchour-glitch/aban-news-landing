@@ -508,3 +508,7 @@ CJYE110142101AZ	2026-12-31	FREMDMARKE: TATTOO TALES
 CJLY179045816PK	2026-12-31	JURY 6.67: Das erste Bild zeigt zwar gross roten Stoff, aber das Kleid ist durch enge Kadrierung, Hanger/Plastik und Textbalken nic
 CJLY184774955CX	2026-12-31	HOOK 1.17 < 3.0
 CJNS132525301AZ	2026-12-31	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+CJYD195867001AZ	2026-12-31	FREMDMARKE: BEST CHOICE
+CJLY145327001AZ	2026-12-31	schnitt 3: UNGEEIGNET: nur 2.9 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJLY246255501AZ	2026-12-31	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+CJLY188258101AZ	2026-12-31	JURY 6.17: Das Video zeigt auf der Puppe ein kurzärmeliges Kleid, während Caption und Endcard ein Langarm-Kleid bewerben. Der Wechs
