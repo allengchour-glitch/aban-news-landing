@@ -164,7 +164,7 @@
   const normal = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const passt = (text, eingabe) => normal(eingabe).split(" ").every(w => normal(text).includes(w));
   const genre = {
-    tischkicker:"fussball fußball kicker tischfussball sport", kaefigkick:"fussball fußball straße sport käfig bolzplatz", cityempire:"stadt city empire immobilien handel brettspiel würfel", kritzelblitz:"malen kritzel zeichnen raten party", versteck:"verstecken prop hunt party 3d versteck dich", minigolf:"minigolf golf sport physik",
+    schnippkick:"chips fußball schnippen aufziehen",tischkicker:"schnippkick käfigkick kaefigkick aufziehen fussball fußball kicker tischfussball sport", kaefigkick:"fussball fußball straße sport käfig bolzplatz", cityempire:"stadt city empire immobilien handel brettspiel würfel", kritzelblitz:"malen kritzel zeichnen raten party", versteck:"verstecken prop hunt party 3d versteck dich", minigolf:"minigolf golf sport physik",
     rallye:"kart racing auto rennen coast rush", jump:"jump and run platformer hüpfen",
     wacht:"tower defense strategie", tempel:"puzzle rätsel plattform", rift:"kampf fighting",
     lebenspfad:"brettspiel würfel", minis:"minispiele duell", flug:"neon flug fliegen shooter",
@@ -172,7 +172,7 @@
     menschheit:"aufbau stadtbau strategie simulation geschichte steinzeit mittelalter gegenwart"
   };
   const modus = {
-    tischkicker:"Duell", kaefigkick:"Duell", cityempire:"Duell", kritzelblitz:"Koop", versteck:"Duell", minigolf:"Duell",
+    schnippkick:"Duell", tischkicker:"Duell", kaefigkick:"Duell", cityempire:"Duell", kritzelblitz:"Koop", versteck:"Duell", minigolf:"Duell",
     menschheit:"Koop", wacht:"Koop", rallye:"Koop · Duell", jump:"Koop",
     tempel:"Koop", rift:"Duell", lebenspfad:"Koop · Duell", flug:"Koop · Duell", orbital:"Duell",
     survivor:"Koop", traumhaus:"Koop", minis:"Duell", wort:"Duell", bruecke:"Duell",
@@ -189,13 +189,27 @@
     feld.onchange = () => waehlen(feld.value);
     return feld;
   }
+  const fussText = {"tischkicker": "Verschiebe die Stangen und wische zum Schuss nach oben.", "kaefigkick": "Sprinte zum Ball und schieß über die Bande ins Tor.", "schnippkick": "Zieh einen Chip zurück und lass ihn auf den Ball schnellen."};
+  const fussKarte=document.querySelector('.fusswahl')?.closest('.spiel');
+  function fussball(key){
+    const k=fussKarte;
+    k.dataset.spiel=key;
+    for(const b of k.querySelectorAll('[data-fuss]'))b.setAttribute('aria-pressed',String(b.dataset.fuss===key));
+    k.querySelector('.text p:not(.wer)').textContent=fussText[key];
+    k.querySelector('img').src='/assets/platz/'+key+'.webp';
+    for(const a of k.querySelectorAll('a[href]'))a.href='/'+key+'.html';
+    k.querySelector('[data-game-name]').dataset.gameName=O.SPIELE[key].n;
+    k.querySelector('.mehrOnline')?.setAttribute('aria-label',O.SPIELE[key].n+' · Freunde einladen und weitere Optionen');
+    male();
+  }
+  for(const b of document.querySelectorAll('[data-fuss]'))b.onclick=()=>fussball(b.dataset.fuss);
   const karten = [...document.querySelectorAll(".spiel")].map(k => {
     const id = k.dataset.spiel || k.querySelector(".bild").pathname;
     const name = k.querySelector("h2").textContent;
     const art = modus[id] || "";
     k.dataset.modus = art.toLowerCase();
     const wer = k.querySelector(".wer");
-    if (wer && art && id !== "versteck") wer.textContent = art + " · " + (k.hasAttribute("data-vier") ? "2–4 Spieler" : "2 Spieler");
+    if (wer && art && !["versteck","tischkicker"].includes(id)) wer.textContent = art + " · " + (k.hasAttribute("data-vier") ? "2–4 Spieler" : "2 Spieler");
     if (id === "minis") {
       const feld = miniWahl("minis", key => {
         if (key !== "minis") zusammen(key);
@@ -207,7 +221,7 @@
     const stern = knopf("★", () => {
       const p = ich();
       if (!p) return;
-      const vorher = p.sterne.map(key => ["wort","bruecke"].includes(id) && key === O.SPIELE[id].p ? id : key);
+      const vorher = [...new Set(p.sterne.map(key => id==="tischkicker" && Object.hasOwn(fussText,key) ? id : ["wort","bruecke"].includes(id) && key === O.SPIELE[id].p ? id : key))];
       p.sterne = vorher.includes(id) ? vorher.filter(v => v !== id) : [...vorher,id];
       if (!sichern()) {
         p.sterne = vorher;
@@ -224,7 +238,7 @@
     const sterne = ich()?.sterne || [], frage = $("finden").value;
     let n = 0;
     for (const {k,id,stern,text} of karten) {
-      const an = sterne.includes(id) || (["wort","bruecke"].includes(id) && sterne.includes(O.SPIELE[id].p));
+      const an = sterne.includes(id) || id==="tischkicker" && sterne.some(key=>Object.hasOwn(fussText,key)) || (["wort","bruecke"].includes(id) && sterne.includes(O.SPIELE[id].p));
       stern.setAttribute("aria-pressed",String(an));
       const g = document.documentElement.dataset.gruppe;
       k.hidden = ((g === "koop" || g === "duell") && !k.dataset.modus.includes(g)) || (nurSterne && !an) || !passt(text,frage);
@@ -232,6 +246,10 @@
     }
     $("lieblinge").setAttribute("aria-pressed",String(nurSterne));
     $("lieblinge").firstElementChild.textContent = sterne.length;
+    if(frage&&fussKarte){
+      const k=Object.keys(fussText).find(k=>normal(O.SPIELE[k].n).startsWith(normal(frage))||k.startsWith(normal(frage)));
+      if(k&&k!==fussKarte.dataset.spiel)fussball(k);
+    }
     $("treffer").hidden = !nurSterne && !frage && !document.documentElement.dataset.gruppe;
     $("treffer").firstElementChild.textContent = n ? n + (n === 1 ? " Spiel" : " Spiele") :
       nurSterne && !sterne.length ? "Tippe auf den Stern am Spiel, um es zu merken." : "Kein Treffer. Probiere ein anderes Stichwort.";
@@ -672,7 +690,7 @@
     O.heim();
     fenster.scrollTop = 0;
   }
-  const bildVon = (spiel) => spiel === "orbital" ? bildVon("flug") : O.SPIELE[spiel]?.mini ? bildVon("minis") : document.querySelector(`.spiel[data-spiel="${spiel}"] img`)?.getAttribute("src");
+  const bildVon = (spiel) => Object.hasOwn(fussText,spiel) ? "/assets/platz/"+spiel+".webp" : spiel === "orbital" ? bildVon("flug") : O.SPIELE[spiel]?.mini ? bildVon("minis") : document.querySelector(`.spiel[data-spiel="${spiel}"] img`)?.getAttribute("src");
   const mitTeam = (spiel) => window.AbanTeam?.verbunden && (O.SPIELE[spiel]?.t || ["tempel", "flug", "survivor", "lebenspfad", "jump", "rallye", "wacht", "rift", "menschheit"].includes(spiel));
 
   $("stadtbild")?.addEventListener("stadt-spielen", e => {
@@ -956,7 +974,7 @@
   }
   for (const b of document.querySelectorAll("[data-online]")) {
     const id=b.closest("[data-spiel]").dataset.spiel;
-    const mehr=knopf("•••",()=>zusammen(id==="flug" && document.documentElement.dataset.gruppe==="duell"?"orbital":id),"knopf mehrOnline");
+    const mehr=knopf("•••",()=>zusammen(id==="flug" && document.documentElement.dataset.gruppe==="duell"?"orbital":b.closest("[data-spiel]").dataset.spiel),"knopf mehrOnline");
     mehr.setAttribute("aria-label",O.SPIELE[id].n+" · Freunde einladen und weitere Optionen");
     b.after(mehr);
   }
@@ -985,7 +1003,7 @@
   } catch {}
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.(".library a[href]"), s = a?.closest(".spiel");
-    if (s) merken(a.getAttribute("href"), s.querySelector("h2").textContent);
+    if (s) merken(a.getAttribute("href"), s===fussKarte ? O.SPIELE[s.dataset.spiel].n : s.querySelector("h2").textContent);
   }, true);
 
   /* ---------- Auswahl der Karten ---------- */
@@ -1049,7 +1067,7 @@
   if (Object.keys(O.SPIELE).includes(suche)) {
     if (an.open) an.addEventListener("close",()=>gruppenwahl(suche==="minis"?minis[0][0]:suche),{once:true});
     else gruppenwahl(suche==="minis"?minis[0][0]:suche);
-  } else if (["minigolf","versteck","kritzelblitz","tischkicker","kaefigkick","cityempire"].includes(wunsch)) {
+  } else if (["minigolf","versteck","kritzelblitz","tischkicker","kaefigkick","schnippkick","cityempire"].includes(wunsch)) {
     const oeffne = () => zusammen(wunsch);
     if (an.open) an.addEventListener("close", oeffne, {once:true});
     else oeffne();

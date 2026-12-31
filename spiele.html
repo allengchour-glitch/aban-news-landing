@@ -31,10 +31,10 @@
 <link rel="stylesheet" href="/assets/arcade/hub.css?v=3">
 <link rel="stylesheet" href="/assets/arcade/portal.css?v=5">
 <noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
-<script defer src="/js/arcade-presence.js?v=ecb174c46518"></script>
-<script defer src="/js/arcade-team.js?v=274d29f6141c"></script>
+<script defer src="/js/arcade-presence.js?v=6c1cb22aca3b"></script>
+<script defer src="/js/arcade-team.js?v=8651255067c2"></script>
 <script defer src="/js/arcade-gruppen.js?v=0e5ada5eab33"></script>
-<script defer src="/js/arcade-hub.js?v=67d50ad5d1f4"></script>
+<script defer src="/js/arcade-hub.js?v=85feed28f4f3"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 <script type="module">
 import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=99fc16a6c057";
@@ -83,11 +83,14 @@ gruppenliste(document.getElementById("versteckGruppen"));
 #leute.spielerreihe button:disabled{opacity:.65}
 @media(max-width:420px){#online{padding:12px}#online h2{font-size:19px}#online #posten{font-size:14px;padding:8px 10px}#leute.spielerreihe button{gap:7px}#leute.spielerreihe .gesicht{width:38px;height:38px}}
 </style>
-<script defer src="/js/spielmenue.js?v=aa8f46f310af"></script>
+<script defer src="/js/spielmenue.js?v=8fe820b16593"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 <link rel="stylesheet" href="/js/versteck/party.css?v=884267e83d1f">
 <style>
-.spiel .text p:not(.wer){display:none}
+.spiel .text p:not(.wer){display:block;color:#cbd3e6;font-size:15px;line-height:1.42;margin:6px 0 0}
+.fusswahl{display:flex;gap:3px;padding:3px;border-radius:14px;background:#0d1226;margin:9px 0}
+.fusswahl button{flex:1;padding:2px;border:none;color:#dbe3ef;font:750 clamp(11px,3.35vw,14px) system-ui;min-height:42px;border-radius:11px;background:transparent}
+.fusswahl button[aria-pressed=true]{background:#55ead1;color:#09252c}
 .spiel .text h2{line-height:1.18;margin-bottom:5px}
 .spiel .text .wer{font-weight:650;line-height:1.36;font-size:15px}
 .spiel .bild img{transition:transform .34s ease}
@@ -209,24 +212,12 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
     <article class="spiel breit" data-spiel="tischkicker" data-allein>
       <a class="bild" href="/tischkicker.html" tabindex="-1" aria-hidden="true"><img src="/assets/platz/tischkicker.webp" alt="" width="720" height="400" fetchpriority="high"></a>
       <div class="text">
-        <h2>Tischkicker</h2>
-        <p class="wer">Sport · 1–2 Spieler</p>
-        <p>Vier Stangen, schnelle Paraden und gezielte Schüsse.</p>
+        <h2>Fußball</h2>
+        <p class="wer">Duell · 1–2 Spieler</p><div class="fusswahl"><button type="button" data-fuss="tischkicker" aria-pressed="true">Tischkicker</button><button type="button" data-fuss="kaefigkick" aria-pressed="false">Käfigkick</button><button type="button" data-fuss="schnippkick" aria-pressed="false">Schnippkick</button></div>
+        <p>Verschiebe die Stangen und wische zum Schuss nach oben.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/tischkicker.html" data-game-name="Tischkicker">Spielen</a>
-        <button type="button" class="knopf blau" data-online>Online</button>
-      </div>
-    </article>
-    <article class="spiel breit" data-spiel="kaefigkick" data-allein>
-      <a class="bild" href="/kaefigkick.html" tabindex="-1" aria-hidden="true"><img src="/assets/platz/kaefigkick.webp" alt="" width="720" height="400" fetchpriority="high"></a>
-      <div class="text">
-        <h2>Käfigkick</h2>
-        <p class="wer">Sport · 1–2 Spieler</p>
-        <p>Straßenfußball im Flutlicht mit Sprint und Bandenpässen.</p>
-      </div>
-      <div class="tun">
-        <a class="knopf gelb" href="/kaefigkick.html" data-game-name="Käfigkick">Spielen</a>
         <button type="button" class="knopf blau" data-online>Online</button>
       </div>
     </article>
@@ -235,7 +226,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>City Empire</h2>
         <p class="wer">Strategie · 1–6 Spieler</p>
-        <p>Ersteigere Grundstücke und baue deine Hafenstadt zur Metropole aus.</p>
+        <p>Ersteigere Grundstücke und baue deine Hafenstadt aus.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/city-empire.html" data-game-name="City Empire">Spielen</a>
@@ -247,7 +238,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Kritzelblitz</h2>
         <p class="wer">Online-Koop · Solo raten</p>
-        <p>Ein Wort, ein Stift, 60 Sekunden. Zeichnet und ratet abwechselnd für euren Teamrekord.</p>
+        <p>Zeichne einen Begriff, den dein Gegenüber erraten muss.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/kritzelblitz.html" data-game-name="Kritzelblitz">Spielen</a>
@@ -259,7 +250,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Versteck dich 3D</h2>
         <p class="wer">Öffentliche und private Gruppen · 2–12 Spieler</p>
-        <p>Welche Palme hat gerade gepfiffen? Versteckt euch als Gegenstände in 13 Welten.</p>
+        <p>Tarne dich als Gegenstand oder spüre die anderen auf.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/versteck.html" data-game-name="Versteck dich 3D">Spielen</a>
@@ -271,7 +262,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Alpengolf</h2>
         <p class="wer">Online-Duell · 1–4 an einem Gerät</p>
-        <p>18 Bahnen am Dorfrand von Menschheit. Spiele aus der Ego-Sicht oder behalte vom Dorf aus die ganze Bahn im Blick.</p>
+        <p>Putt mit Gefühl durch Kurven, Tunnel und Windmühlen.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/minigolf.html" data-game-name="Alpengolf">Spielen</a>
@@ -283,7 +274,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Nexus-Wacht</h2>
         <p class="wer">Allein oder online zu viert</p>
-        <p>Baue Türme, halte die Wellen auf und beschütze den Reaktor. 30 Einsätze, am Ende jedes Gebiets wartet ein Endgegner.</p>
+        <p>Verteidige den Reaktor mit geschickt platzierten Türmen.</p>
         <span class="rec" data-best="nexus_wacht_v1" data-json="sterne" data-prefix="" data-suffix=" von 90 Sternen"></span>
       </div>
       <div class="tun">
@@ -296,7 +287,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Menschheit</h2>
         <p class="wer">Aufbauspiel · Allein oder online zu zweit</p>
-        <p>Vom ersten Lagerfeuer bis zur Grossstadt. Begleite die Bewohner deiner Insel durch zehn Epochen.</p>
+        <p>Führe dein Dorf von der Steinzeit zur Großstadt.</p>
         <small>Mit einem Spielercode kannst du auf einem anderen Gerät weiterspielen.</small>
       </div>
       <div class="tun">
@@ -309,7 +300,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Prisma Rallye</h2>
         <p class="wer">Allein oder online zu viert</p>
-        <p>Drifte, flieg durch Ringe und wähle an der Gabelung Schild oder Turbo. 36 Läufe, dazu 13 Strecken zum freien Fahren.</p>
+        <p>Drifte durch Kurven und sammle unterwegs Turbos.</p>
         <span class="rec" data-best="prisma_rallye_v1" data-json="prismen" data-prefix="" data-suffix=" von 108 Prismen"></span>
       </div>
       <div class="tun">
@@ -322,7 +313,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Neon Jump</h2>
         <p class="wer">Allein oder online zu viert</p>
-        <p>Renne, gleite und schwinge dich durch 42 Level und befreie die Glimmer. Mit Baukasten für eigene Strecken.</p>
+        <p>Springe und gleite durch die Level, um die Glimmer zu befreien.</p>
         <span class="rec" data-best="neonjump_kampagne_v1" data-json="sterne" data-prefix="" data-suffix=" von 126 Sternen"></span>
       </div>
       <div class="tun">
@@ -335,7 +326,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Tempel der Zwei</h2>
         <p class="wer">Allein oder online zu zweit</p>
-        <p>Ember trägt das Feuer, Aqua das Wasser. Öffnet einander 25 Level lang den Weg und überlistet fünf Wächter.</p>
+        <p>Öffnet euch mit Feuer und Wasser den Weg durch den Tempel.</p>
         <span class="rec" data-best="tempel_kampagne_v1" data-json="sterne" data-prefix="" data-suffix=" von 75 Sternen"></span>
       </div>
       <div class="tun">
@@ -348,7 +339,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Rift Rush</h2>
         <p class="wer">Gegen die CPU oder online zu viert</p>
-        <p>Wähle aus 36 Helden und kämpfe in der Arena, alle gegen alle.</p>
+        <p>Wähle deinen Helden und gewinne den Kampf in der Arena.</p>
         <small>Stilisierte Gewalt. Blut und Körperteile sind abschaltbar.</small>
         <span class="rec" data-best="rift.stats" data-json="combo" data-prefix="Beste Kombo: " data-suffix=" Treffer"></span>
       </div>
@@ -362,7 +353,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Lebenspfad</h2>
         <p class="wer">Brettspiel, ein bis vier Spieler</p>
-        <p>Würfelt euch durch acht Lebenskapitel. Am Ende wird aus euren Entscheidungen eine Biografie.</p>
+        <p>Würfle und entscheide, wie dein Leben verläuft.</p>
         <span class="rec" data-best="lp_save1" data-json="round" data-prefix="Spielstand: Runde " data-suffix=""></span>
       </div>
       <div class="tun">
@@ -375,7 +366,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Aether Run</h2>
         <p class="wer">Allein oder online zu zweit</p>
-        <p>Flieg durch Schluchten und Stürme. Allein begleitet dich ein Autopilot, zu zweit rettet ihr euch gegenseitig.</p>
+        <p>Fliege durch Schluchten und weiche Hindernissen aus.</p>
         <span class="rec" data-best="aether-pilot" data-json="xp" data-prefix="Pilot: " data-suffix=" Flug-XP"></span>
       </div>
       <div class="tun">
@@ -388,7 +379,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Neon Survivor</h2>
         <p class="wer">Allein oder online zu zweit</p>
-        <p>Der Klassiker vor Nexus-Wacht: überlebt Welle um Welle und wählt nach jeder eine Verbesserung.</p>
+        <p>Überlebe Angriffswellen und verbessere deine Ausrüstung.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/neon-survivor.html" data-game-name="Neon Survivor">Spielen</a>
@@ -400,7 +391,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Traumhaus</h2>
         <p class="wer">Allein oder online zusammen</p>
-        <p>Richte dein Zuhause ein, erkunde die Stadt und begleite Max und Mia durch ihren Alltag.</p>
+        <p>Richte dein Zuhause ein und erkunde die Stadt.</p>
         <small>Ab 18 Jahren.</small>
       </div>
       <div class="tun">
@@ -413,7 +404,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Mix Arena</h2>
         <p class="wer">20 Minispiele zu zweit</p>
-        <p>Memory, Pong, Elfmeter und mehr. Spielt 3, 5 oder 7 Runden und krönt am Schluss einen Sieger.</p>
+        <p>Tretet in kurzen Spielen von Memory bis Elfmeter an.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/minispiele/" data-game-name="Mix Arena">Spielen</a>
@@ -438,7 +429,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Wortbrücke</h2>
         <p class="wer">Jeden Tag ein Rätsel</p>
-        <p>Finde das Wort, das beide Seiten verbindet: Garten, Haus, Tür.</p>
+        <p>Finde das Wort, das zwei Begriffe miteinander verbindet.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/wortbruecke.html" data-game-name="Wortbrücke">Spielen</a>
@@ -450,7 +441,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Neon Racer</h2>
         <p class="wer">Online zu zweit</p>
-        <p>Fahre weiter und sammle mehr Resonanzen.</p>
+        <p>Weiche aus und sammle auf der Strecke mehr Resonanzen.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/neon-racer.html" data-game-name="Neon Racer">Spielen</a>
@@ -462,7 +453,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Neon Jump · Klassiker</h2>
         <p class="wer">Online zu zweit</p>
-        <p>Wer schafft die drei Lichtschienen und das Portal schneller?</p>
+        <p>Erreiche über drei Lichtschienen als Erster das Portal.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/neon-jump.html" data-game-name="Neon Jump · Klassiker">Spielen</a>
@@ -474,7 +465,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Neon-Park</h2>
         <p class="wer">Online zu zweit</p>
-        <p>Erlebt die Fahrgeschäfte zusammen und zeigt euch den Weg.</p>
+        <p>Erkundet den Freizeitpark und fahrt gemeinsam Achterbahn.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/neon-park.html" data-game-name="Neon-Park">Spielen</a>
@@ -486,7 +477,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Neon Wildnis</h2>
         <p class="wer">Online zu zweit</p>
-        <p>Sammelt Rohstoffe und übersteht gemeinsam die Nacht.</p>
+        <p>Sammelt Vorräte und übersteht gemeinsam die Nacht.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/neon-wildnis.html" data-game-name="Neon Wildnis">Spielen</a>
@@ -498,7 +489,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Neon Dungeon</h2>
         <p class="wer">Online zu zweit</p>
-        <p>Kämpft zusammen durch die Katakomben.</p>
+        <p>Besiegt die Gegner in den Katakomben des Kolosses.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/neon-dungeon.html" data-game-name="Neon Dungeon">Spielen</a>
@@ -510,7 +501,7 @@ document.getElementById("appStadt").onclick=()=>document.getElementById("stadtLi
       <div class="text">
         <h2>Tempel · Klassiker</h2>
         <p class="wer">Online zu zweit</p>
-        <p>Löst die vier Kammern mit Feuer und Wasser.</p>
+        <p>Löst zu zweit die Rätsel der vier Tempelkammern.</p>
       </div>
       <div class="tun">
         <a class="knopf gelb" href="/neon-zusammen.html" data-game-name="Tempel · Klassiker">Spielen</a>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="aban-nav" content="off">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a1c2e">
+<title>Schnippkick · Aban Arcade</title>
+<meta name="description" content="Zieh einen Chip zurück und lass ihn auf den Ball schnellen. Spiele gegen die KI oder online mit Freunden.">
+<link rel="canonical" href="https://abannews.com/schnippkick">
+<link rel="stylesheet" href="/assets/platz/platz.css?v=152215cc5593">
+<script defer src="/js/arcade-presence.js?v=6c1cb22aca3b"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<script type="module" src="/js/platz/schnipp.mjs?v=0a7031608585"></script>
+</head><body data-spiel="schnippkick"><main>
+<header><a href="/spiele.html" id="menue" data-koop-menue aria-label="Zurück oder Spiel wechseln">‹</a><strong id="stand">0  –  0</strong><span id="zeit">Zug 1</span><button id="sound" aria-label="Ton">♫</button></header>
+<canvas id="feld" aria-label="Schnippkick"></canvas>
+<footer id="unten" hidden><strong id="ansage">Dein Zug</strong><progress id="kraft" max="100" value="0" aria-label="Schusskraft"></progress><span>Ziehen · Loslassen</span></footer>
+<div id="status" role="status"></div>
+<section id="start"><nav aria-label="Fußball auswählen"><a href="/tischkicker.html">Tischkicker</a><a href="/kaefigkick.html">Käfigkick</a><a href="/schnippkick.html" aria-current="page">Schnippkick</a></nav>
+<h1>Schnippkick</h1><p>Zieh einen Chip zurück und lass los. Je weiter du ziehst, desto stärker der Schuss.</p>
+<small>Abwechselnd · bis 3 Tore</small>
+<div class="reihe"><button id="solo" class="gold">Allein spielen</button><button id="ki">KI · Locker</button></div>
+<div class="reihe"><a id="online" href="/spiele.html?einladen=schnippkick">Freunde einladen</a><a href="/spiele.html?suche=schnippkick">Gegner suchen</a></div><button id="lokal">Zu zweit an einem Gerät</button></section>
+<section id="ende" hidden><h2 id="resultat"></h2><button class="gold" id="noch">Revanche</button></section>
+</main></body></html>

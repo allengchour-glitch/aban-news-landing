@@ -240,7 +240,7 @@ h2{font-size:22px;margin:20px 0 15px}#random{font-size:14px;padding:0}
 @media(max-height:480px){#stimme.imSpiel:not(.klein){top:18%}}
 body:has(#room:not([hidden])) main{padding-bottom:100px}
 </style>
-<script defer src="/js/spielmenue.js?v=aa8f46f310af"></script>
+<script defer src="/js/spielmenue.js?v=8fe820b16593"></script>
 </head>
 <body data-menue="eigen">
 <header>
@@ -320,7 +320,7 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <small id="notizStatus" role="status"></small></div>
 <small id="duoHinweis" role="status"></small><form id="duoForm" class="row"><input id="duoInput" maxlength="160" autocomplete="off" aria-label="Private Nachricht" placeholder="Nachricht …" required><button id="duoSenden">Senden</button></form></dialog>
 <dialog id="modal"><button class="close" aria-label="Schließen">✕</button><div id="content"></div></dialog>
-<script src="/js/arcade-presence.js?v=ecb174c46518"></script>
+<script src="/js/arcade-presence.js?v=6c1cb22aca3b"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 <script src="/js/arcade.js?v=3c36dd127e80"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
@@ -331,7 +331,7 @@ body:has(#room:not([hidden])) main{padding-bottom:100px}
 <script src="/js/freundesraum.js?v=b08d27fa958a"></script>
 <script src="/js/arcade-stimme.js?v=8e9bd916293a"></script>
 <script src="/js/mp.js?v=0ede58b316d2"></script>
-<script src="/js/koop-wechsel.js?v=15aa43a96f47"></script>
+<script src="/js/koop-wechsel.js?v=9544667deac6"></script>
 <script type="module">
 import {gruppenliste} from "/js/versteck/oeffentlich.mjs?v=99fc16a6c057";
 gruppenliste(document.getElementById("gruppenListe"));
@@ -352,9 +352,9 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path '+(['play','bol
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 // Katalog für Updates. Neue Reihe mit Titel, Pfad, Bild, Genre, Spielerzahl und Modi ergänzen.
 // Bildnummern verweisen auf assets/spiele/cover-N.webp. Der Pfad ist zugleich der Favoritenschlüssel.
+const kurz={"tischkicker": "Verschiebe die Stangen und wische zum Schuss nach oben.", "kaefigkick": "Sprinte zum Ball und schieß über die Bande ins Tor.", "schnippkick": "Zieh einen Chip zurück und lass ihn auf den Ball schnellen.", "city-empire": "Ersteigere Grundstücke und baue deine Hafenstadt aus.", "kritzelblitz": "Zeichne einen Begriff, den dein Gegenüber erraten muss.", "versteck": "Tarne dich als Gegenstand oder spüre die anderen auf.", "minigolf": "Putt mit Gefühl durch Kurven, Tunnel und Windmühlen.", "nexus-wacht": "Verteidige den Reaktor mit geschickt platzierten Türmen.", "menschheit": "Führe dein Dorf von der Steinzeit zur Großstadt.", "prisma-rallye": "Drifte durch Kurven und sammle unterwegs Turbos.", "neon-jump-kampagne": "Springe und gleite durch die Level, um die Glimmer zu befreien.", "tempel-kampagne": "Öffnet euch mit Feuer und Wasser den Weg durch den Tempel.", "rift-rush": "Wähle deinen Helden und gewinne den Kampf in der Arena.", "lebenspfad": "Würfle und entscheide, wie dein Leben verläuft.", "neon-flug": "Fliege durch Schluchten und weiche Hindernissen aus.", "neon-survivor": "Überlebe Angriffswellen und verbessere deine Ausrüstung.", "traumhaus": "Richte dein Zuhause ein und erkunde die Stadt.", "minispiele/": "Tretet in kurzen Spielen von Memory bis Elfmeter an.", "wort-des-tages": "Errate das Wort mit fünf Buchstaben in sechs Versuchen.", "wortbruecke": "Finde das Wort, das zwei Begriffe miteinander verbindet.", "neon-racer": "Weiche aus und sammle auf der Strecke mehr Resonanzen.", "neon-jump": "Erreiche über drei Lichtschienen als Erster das Portal.", "neon-park": "Erkundet den Freizeitpark und fahrt gemeinsam Achterbahn.", "neon-wildnis": "Sammelt Vorräte und übersteht gemeinsam die Nacht.", "neon-dungeon": "Besiegt die Gegner in den Katakomben des Kolosses.", "neon-zusammen": "Löst zu zweit die Rätsel der vier Tempelkammern."};
 const games=[
- ['Tischkicker','tischkicker','platz/tischkicker.webp','Sport','1–2','solo online'],
- ['Käfigkick','kaefigkick','platz/kaefigkick.webp','Sport','1–2','solo online'],
+ ['Fußball','tischkicker','platz/tischkicker.webp','Sport','1–2','solo online'],
  ['City Empire','city-empire','city-empire/cover.webp','Strategie','1–6','solo online vier lokal'],
  ['Kritzelblitz','kritzelblitz','kritzelblitz/cover.svg','Party','1–2','solo online'],
  ['Rift Rush','rift-rush','rift-rush/v1/hero0.webp','Kampf','1–4','solo online vier'],
@@ -388,8 +388,9 @@ const filters={alle:['Alle Spiele','grid'],online:['Online','globe'],vier:['4 Sp
 function read(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function save(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
 const favorites=new Set([read('arcadeFav')].flat().filter(x=>typeof x==='string'));
+for(const alt of ['/kaefigkick.html','/schnippkick.html'])if(favorites.delete(alt))favorites.add('/tischkicker.html');
 const lastHref=read('aban_last_game')?.href;
-const last=games.find(g=>g.href===lastHref);
+const last=games.find(g=>g.href===lastHref)||['kaefigkick','schnippkick'].map(path=>({path,href:'/'+path+'.html',name:path==='kaefigkick'?'Käfigkick':'Schnippkick'})).find(g=>g.href===lastHref);
 function bind(link,g){
  link.href=g.href;
  link.onclick=e=>{if(gemeinsam(g))e.preventDefault()};
@@ -428,7 +429,7 @@ function render(){
  const key=current(),q=$('query').value.trim().toLowerCase();
  for(const b of $('filters').children)b.setAttribute('aria-pressed',b.value===key);
  $('heading').textContent=q?'Suchergebnisse':filters[key][0];
- visible=games.filter(g=>(key==='alle'||(key==='fav'?favorites.has(g.href):g.tags.includes(key)))&&(g.name+' '+g.genre).toLowerCase().includes(q));
+ visible=games.filter(g=>(key==='alle'||(key==='fav'?favorites.has(g.href):g.tags.includes(key)))&&(g.name+' '+g.genre+(g.path==='tischkicker'?' fussball schnippkick tischkicker käfigkick kaefigkick':'')).toLowerCase().includes(q));
  $('grid').replaceChildren();
  $('count').textContent=visible.length;
  $('empty').hidden=!!visible.length;
@@ -465,6 +466,29 @@ function render(){
    offen.setAttribute("aria-label",g.name+" öffentlich spielen");
    offen.href=spiel?"/spiele?suche="+encodeURIComponent(spiel):"/spiele?suche=minis";
    card.append(offen);
+  }
+  const info=document.createElement('span');
+  info.style.cssText='display:block;line-height:1.38;color:#cdd4e4;font-size:14px;margin:5px 2px';
+  info.textContent=kurz[g.path]||window.MixCatalog?.find(m=>'minispiele/'+m.s===g.path)?.goal||'';
+  card.firstChild.append(info);
+  if(g.path==='tischkicker'){
+   const pick=document.createElement('select');
+   pick.style.cssText='width:100%;min-height:44px;background:#24354a;color:white;border-radius:12px';
+   pick.setAttribute('aria-label','Fußball auswählen');
+   for(const [k,n] of Object.entries({"tischkicker": "Tischkicker", "kaefigkick": "Käfigkick", "schnippkick": "Schnippkick"}))pick.add(new Option(n,k));
+   pick.onchange=()=>{
+    const path=pick.value;
+    bind(card.firstChild,{...g,path,href:'/'+path+'.html'});
+    info.textContent=kurz[path];
+    art.querySelector('img').src='/assets/platz/'+path+'.webp';
+    const offen=card.querySelector('.offenSpielen');
+    if(offen)offen.href='/spiele?suche='+path;
+   };
+   card.firstChild.after(pick);
+   if(q){
+    const hit=[...pick.options].find(o=>o.value.startsWith(q)||o.text.toLowerCase().startsWith(q));
+    if(hit){pick.value=hit.value;pick.onchange()}
+   }
   }
   $('grid').append(card);
  });
