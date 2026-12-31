@@ -219,21 +219,33 @@ for datei in _headers sw.js js/kit-preis.js js/kit-download.js js/checkout-confi
   fi
 done
 
-# Die Zahlungsprüfung muss auch bei hängenden Skriptabrufen starten.
-# Nur das geprüfte Browser-Skript einbetten, keine Paketdaten.
+# Kauf- und Zahlungsprüfung dürfen nicht auf einen zweiten Skriptabruf warten.
+# Nur die oben abgeglichenen öffentlichen Skripte einbetten, keine Paketdaten.
 python3 -I -B - <<'PY'
 from pathlib import Path
 
+import sys
+
 site = Path('_site')
-skript = (site / 'js/kit-download.js').read_text(encoding='utf-8')
-if not skript.strip() or '</script' in skript.lower():
-    raise SystemExit('ZIP-Prüfung fehlt oder kann nicht sicher eingebettet werden.')
-tag = '<script src="/js/kit-download.js"></script>'
-for seite in (site / 'danke-kit.html', site / 'en/danke-kit.html'):
-    html = seite.read_text(encoding='utf-8')
-    if html.count(tag) != 1:
-        raise SystemExit(f'{seite} muss die ZIP-Prüfung genau einmal laden.')
-    seite.write_text(html.replace(tag, f'<script data-kit-download>\n{skript}</script>'), encoding='utf-8')
+sys.path.insert(0, str(Path('tools/entwicklerbuero').resolve()))
+from verbund import eintrag
+
+def einbetten(name, seiten, vor):
+    skript = (site / f'js/{name}.js').read_text(encoding='utf-8')
+    if not skript.strip() or '</script' in skript.lower() or '<!--' in skript:
+        raise SystemExit(f'{name} fehlt oder kann nicht sicher eingebettet werden.')
+    tag = f'<script src="/js/{name}.js"></script>'
+    for pfad in seiten:
+        seite = site / pfad
+        html = seite.read_text(encoding='utf-8')
+        if html.count(tag) != 1 or f'<script data-{name}' in html or html.index(tag) >= html.find(vor):
+            raise SystemExit(f'{seite} muss {name} genau einmal vor der Prüfung laden.')
+        seite.write_text(html.replace(tag, f'<script data-{name}>\n{skript}</script>'), encoding='utf-8')
+
+einbetten('kit-download', ('danke-kit.html', 'en/danke-kit.html'), 'fetch(api,')
+# Dieselbe statische Prüfung wie im Projektregister. Ein leerer Wert aktiviert den Katalog.
+eintrag(site, 'checkout-config.js', 'AUDIT_BUY_URL')
+einbetten('checkout-config', ('ki-sichtbarkeit-audit.html',), 'window.ABAN_CHECKOUT.AUDIT_BUY_URL')
 PY
 
 # Erst die fertige Ausgabe abgleichen. Die Kaufkarten müssen auch in

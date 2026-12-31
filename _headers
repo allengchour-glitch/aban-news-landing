@@ -123,6 +123,22 @@
 /*.html
   Cache-Control: public, max-age=300, must-revalidate
 
+# Das Workbook enthält dieselbe aktuelle Konfiguration wie /js/checkout-config.js.
+/ki-sichtbarkeit-audit
+  ! Cache-Control
+  Cache-Control: private, no-store
+  Cloudflare-CDN-Cache-Control: no-store
+
+/ki-sichtbarkeit-audit/
+  ! Cache-Control
+  Cache-Control: private, no-store
+  Cloudflare-CDN-Cache-Control: no-store
+
+/ki-sichtbarkeit-audit.html
+  ! Cache-Control
+  Cache-Control: private, no-store
+  Cloudflare-CDN-Cache-Control: no-store
+
 # Index
 /
   Cache-Control: public, max-age=3600, must-revalidate
