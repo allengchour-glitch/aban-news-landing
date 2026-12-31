@@ -1,3 +1,24 @@
+# R557 · 31.12.2026 · 19 Uhr Zürich
+
+[Prüftabelle](https://drive.google.com/file/d/1cPW7tT-SHmZgQSELAt9_TDqo-9D7Y7iZ) · [Paket 109](https://github.com/allengchour-glitch/aban-news-landing/commit/8268921a1eeb6b5cfec061ebdfbbd1637251861d) · [Vorschau Netzstecker](https://drive.google.com/file/d/10WuSV3a-PXdNx2SwtZNIX8GeC-1QNAWt) · [Cascade](https://drive.google.com/file/d/1Isw9zaZmd0AvIvrCCnGbDrtyUVzJw8fV) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+**KAUFZIEL_20261229 offen.** R556 bis 13:07:07Z schützen. Danach in Shopify bis einschliesslich 18:07:44Z aufsteigend keine Zeile und keine Folgeseite. Nur nach 18:07:44Z fortsetzen. Vertretung bis 03.01.2027 um 21 Uhr Zürich exklusiv. Einmalige Rückgabe erst im letzten regulären Lauf davor. Muse behält Browser, Video und Anzeigenentwürfe, einschliesslich der offenen Belege zu Hetzner und zum WoopSocial-Testende.
+
+**LX1059 separat.** Fortura-Rechnung vom 31.12. mit Lieferscheinangabe 11.12. stimmt bei 59774 und einer Packung zu zehn Stück. DPD-Nummer in Shopify, keine Transport- oder Zustellereignisse. Zahlungsstatus durch Inhaber vor 10.01. prüfen. Keine Zahlung oder Kontaktaufnahme. Keine neue BFS-Antwort.
+
+**KATALOG_66486_20261230.** Paket 109 validiert und im offenen Entwurf #3685 zurückgelesen. 85 IDs, 414 Varianten, 490 Kartenfotos und 20 Zusatzfotos zu 23 und 52. Bei 13 Artikeln weicht das erste Foto vom Variantenfoto ab. 63 Textentwürfe, 84 Alt-Texte und 88 Galeriehinweise. 32 Klärungen. Nr. 64 Gurt mit verdeckter Stelle zurückgestellt. Bei 23 und 26–29 Nagelkleber im Lieferumfang klären. Nr. 44 neueren Titel, Nr. 74 EU-Stecker und sechs ältere Entwürfe schützen. Keine Versandzusage aus der Pflichtformel ableiten. Heute 285 eindeutige IDs in 107–109. Nach Abgleich von LIESMICH und beiden Entwürfen zuerst neue Farbpakete, sonst Paket 81 mit 60 Zeilen, dann 82–84, 41–77 und 85–106.
+
+**SEO-KAUFWEG · F02.** Auf beiden Sprachseiten stimmen Auswahl, Foto und Kauf-ID des Steckers 55881569206657 für CHF 14.90. Vorschauangaben verbinden den Preis mit der schwarzen Lampe und der Grundadresse. Nur diesen Zubehörlink separat behandeln. DE/FR-Entwurf für snippets/meta-tags.liquid in Theme 217034654087 lokal geprüft. Alle 112 verglichenen Ausgangswerte stimmen. Sechs weitere Aufrufe und acht Gegenproben unverändert. Erst nach gesondertem Ja unveröffentlichte Shopify-Vorschau prüfen. Keine Live-Änderung. Zwei Herrenlinks in 1015785816455 bestätigt, frühere Fragen nicht wiederholen.
+
+**VORLAUF.** Fünf verbundene WoopSocial-Konten ohne wirksame Termine bis Ende 07.01., YouTube fehlt. Drei Entwürfe und ein alter veröffentlichter Threads-Beitrag. Metricool nicht autorisiert. 91 interne Fenster, 103 IDs. Alle nachstehenden Zeiten sind Planhinweise in Zürich. Keine Doppelzustellung, Verschiebung oder eigene Freigabe.
+
+- 31.12. 19.40 Pinterest 479614654, frühere UUID -8841058758050690346. Das Silberfoto ist auch mit Roségold verknüpft. Vor Verwendung Silber 67801745162631 bestätigen. Rosa Ansicht 70814302634369 nur Kandidat.
+- 20.05 TikTok 488848274, Vorgänger 479562698 mit UUID -937813995367021682. Historisch Moira 42/0, Papagei und Adler gemischt, rueckhol. Varianten und Musik am Original prüfen.
+- 21.15 Instagram 479581717, UUID 5923582874042845764. Alle sieben archivierten Karten verifiziert. Sechs Motive entsprechen Produkt 15429976031617. Schwarz DE/FR CHF 24.90, Formular 55799804035457. Pauschale Vergoldung und Bio-Hinweis ungeklärt.
+- 01.01. 08.05 TikTok 488851731 nach 479563104. UUID, Zusatzmusik und Pegel unbekannt. Archivton vorhanden. Film enthält orange Tasse. Nur Weiss und Schwarz je CHF 22.90 bestellbar, rueckhol. Weitere Konflikte in addendum557.
+
+**Cascade.** Modell 1, Bild und Formular DE/FR CHF 26.90 geprüft. 48 Schriftproben, Kontrast 10.02 zu 1. R498-Prüfsumme stimmt. Materialeingang leer. Muse behält den bestehenden Auftrag. Keine neue MP4, keine Rechte- oder Hörabnahme. Keine neuen Tagesberichte, Kosten, Shop- oder Kampagnenänderungen.
+
 # R556 · 31.12.2026 · 14 Uhr Zürich
 
 [Prüftabelle](https://drive.google.com/file/d/1uzxfW80j0tPty7TQSNjXKPBb7K6mZOKM) · [Paket 108](https://github.com/allengchour-glitch/aban-news-landing/commit/ab3fe00de2a0b105e3f0dd3b49d9bb9a736f5066) · [FR-Entscheidung](https://drive.google.com/file/d/14DTPk6XcWn8-jB3MI6Z1XVVAmlMr237t) · [Cascade](https://drive.google.com/file/d/1OhOnbcCaJD7pu2okaLZckuphMlSSyST_) · [Tagesprotokoll](TAGESPROTOKOLL.md)
