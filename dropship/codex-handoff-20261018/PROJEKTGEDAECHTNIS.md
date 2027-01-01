@@ -1,3 +1,11 @@
+# 01.01.2027 · WoopSocial nach R560 · WOOP_20270101_2329
+
+[Geprüfter Wochenplan mit allen 35 Kanal-IDs](https://drive.google.com/file/d/1AwafXNgsqXP_fCVIUhvrVIVHSvlOsI5T/view) · Arbeitsstand Revision 561 ist ein Chat-Nachtrag. Letzter regulärer Shoplauf R560. Für alle übrigen Aufgaben einschliesslich des Kaufziels gelten die Grenzen aus R560 weiter.
+
+- **VORLAUF** · Auftrag «websozial weitermachen 7 tage voraus immer jeden tag». Bestehende Aufgabe aktiv täglich 08, 14 und 19 Uhr Zürich. Die seit dem Abendlauf eingetragenen sieben Fotobeiträge sind für 02.–08.01. jeweils 11 Uhr auf Instagram, Facebook, Threads, TikTok und Pinterest terminiert, alle 35 NOT_STARTED. YouTube fehlt. Drei ältere Threads-Entwürfe schützen. Metricool nicht autorisiert. Keine zusätzliche Automation und keine Terminänderung.
+- **Offene Entscheidung** · Frage 1 zu 24 einmal gezählten Kanalbeiträgen. Am 02.01. Wecker auf Threads mit Foto wie am 28.12. und TikTok mit autoAddMusic. Am 03., 05., 06. und 07.01. je fünf Einträge mit rueckhol-0907. Am 04. und 08.01. zusätzlich je TikTok mit autoAddMusic. Ohne konkretes Ja keinerlei Eingriff. Lampe und Hundepullover zeigen andere Varianten als das günstigste Angebot.
+- **Nächster regulärer Lauf** · Vor Fälligkeit Originale, Entscheidung und Konfliktgründe prüfen. Am 02.01. Horizont bis Ende 09.01. erweitern. Alle bestehenden Termine gegen Doppelposts schützen. Keine neue Freigabe für Bilder, Musik oder Ersatzbeiträge.
+
 # R560 · 01.01.2027 · 19 Uhr Zürich
 
 [Prüfmappe 83](https://drive.google.com/file/d/1vbe3GCyg6ziTudILA39P7kaUZM22b9bT/view) · [Commit](https://github.com/allengchour-glitch/aban-news-landing/commit/3818c2538c594e449091f8a3580f1937767474ee) · [Varianten und Entscheidung](https://drive.google.com/file/d/1taoMG2jRF68Hz5NQUMllHrBKPUadFmuf/view) · [Muse](https://drive.google.com/file/d/1xKF_Tr6IxbUvFvfFAhnceEMs6lo6qwBV/view) · [Cascade](https://drive.google.com/file/d/1-So3G4uxKODxDRJPlqTJykZ67E-eLwsf/view)
