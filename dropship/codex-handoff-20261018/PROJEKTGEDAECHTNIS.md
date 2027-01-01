@@ -1,3 +1,16 @@
+# R559 · 01.01.2027 · 14 Uhr Zürich
+
+[Prüfmappe 82](https://drive.google.com/file/d/1yLp4gp70iMx-d6mVIKGes5n3KhPAjWm8/view) · [Commit](https://github.com/allengchour-glitch/aban-news-landing/commit/18786d120c76fc9b081ca1678fa2e638f6019878) · [Kaufwege und Entscheidung](https://drive.google.com/file/d/1lTervt74moXDowwnUlE201Houx8vUqSN/view) · [Muse](https://drive.google.com/file/d/1zd3-D8qxmGiPAD4YoK5YoA5QbFbQi_VZ/view) · [Cascade](https://drive.google.com/file/d/1_iGvNj-7fmm5Ha0LaDGLJ_bRuMetTpnX/view)
+
+- **KAUFZIEL_20261229** bleibt offen. R558 bis 07:04:07Z geschützt. Im Anschluss bis einschliesslich 13:09:22Z keine Bestellzeile, keine Folgeseite. Nur im nächsten regulären Shoplauf nach diesem Zeitpunkt prüfen, sofern noch offen. #1059 separat weiter ohne DPD-Scan. Keine Kundenmails.
+- **KATALOG_66486_20261230** · Paket 82 in Entwurfs-PR #3685 als aus_82.jsonl, 60/60 sauber. 38 Texte mit SEO, 509 Namen, 880 Bildtexte. 10 Stände seit Ausgangsliste geändert. Nr. 42 neues Hauptfoto, älteren Bildtext nicht übertragen. Nr. 43 Modelle 15/16 offen. Bei Nr. 56 aktuellen Titel und alle fünf Auswahlen schützen. Weder Freigabe noch Live-Änderung. Zuerst neue 110+ prüfen, sonst 83. Keine neue Vollabfrage.
+- **SEO-KAUFWEG** · R559 fragt nur nach den sechs FR-Auswahltexten am Notizbuch 16817723834759. Die Frage in R558 zur Kinderuhr bleibt separat. Muse hat die Übergabe für den tatsächlichen Pin und den Motivwechsel für 479583564 im Postfach. Keine Wiederholung. SEO-HOODIE 1015890444679, R428, je Sprache zwei fehlerhafte Preislinks auf einen geprüften Setlink reduziert, nur lokale Probe. Produkt 15493919900033, Variante 56080811032961 CHF 39.90, rueckhol.
+- **VORLAUF** · WoopSocial 01.–08.01. ohne aktiv terminierte Beiträge auf fünf verbundenen Konten, YouTube fehlt. Alte Planung ab 14 Uhr 84 Fenster mit 96 IDs, Zustellung offen. Datum 08.01. jetzt mit Einträgen bis 13.05 Uhr. Kein Nachversand, auch bei 497398415, 497627268 und Konflikt 488873094. Tagesdaten von R558 schützen.
+- **Cascade** · A/B/C mindestens 330/240/210 Bilder bei 30 fps, einschliesslich je 30 Bildern Reserve. Die kürzeren Zeitangaben aus R558 gelten nur für das Ende der Ausschnitte. Feste Zuordnung B/A/C/A zusätzlich zur Länge prüfen. Rechte, Aufnahmen, Abnahme ausstehend. Keine Ausspielung.
+- Vertretung bis 03.01.2027 21 Uhr Zürich exklusiv. Einmalige Rückgabe an Claude erst im letzten regulären Shoplauf zuvor, einschliesslich Kaufzeitgrenzen und Katalog. Keine Parallelaufträge.
+
+[LUXESTYLE_R559_20270101_14H]
+
 # R558 · 01.01.2027 · 08 Uhr Zürich
 
 [Prüfmappe 81](https://drive.google.com/file/d/1NVgQ93IbjFD9CmeGhFJtwAKyttvk5Ie-/view) · [Entwurfs-Commit](https://github.com/allengchour-glitch/aban-news-landing/commit/dda41531e7331187b63598bcf1c51b670c5924f4) · [Kaufwege](https://drive.google.com/file/d/1bVCb1YTSTPXrtJhAVoOJWa1nrOWIUir6/view) · [Cascade](https://drive.google.com/file/d/1dnwPnaYzMEx7VqTei0IPrhldI30i5uQF/view)
