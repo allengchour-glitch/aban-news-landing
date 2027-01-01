@@ -44,19 +44,34 @@ async function seite(n, filter) {
 // Grenze sein. Eine LEERE Seite nach genau 50 000 Datensaetzen ist dagegen Judge.mes
 // undokumentierte Grenze — die sah am 1.1. aus wie das Ende der Liste und war keines.
 // Darum heisst sie `api-grenze`, nicht `leer`.
+// 🚨 GEMESSEN 1.1.2027 (Lauf 53214394982): Judge.me paginiert nur bis rund 10 000
+// Datensaetze und liefert danach BEREITS GELESENE erneut. Wer Zeilen zaehlt, bekommt
+// darum MAX_SEITEN x 100 und haelt das fuer eine Menge — genau so entstand die
+// «50 000». Darum bricht die Schleife ab, sobald eine ganze Seite nichts Neues
+// bringt, und zaehlt nur verschiedene Kennungen.
 const API_GRENZE = 50000;
 async function lesen(filter, laut) {
   const aus = [];
+  const gesehen = new Set();
   let grund = 'grenze';
+  let dubletten = 0;
   for (let n = 1; n <= MAX_SEITEN; n += 1) {
     const d = await seite(n, filter);
     const rs = d?.reviews ?? [];
     if (!rs.length) { grund = aus.length >= API_GRENZE ? 'api-grenze' : 'leer'; break; }
-    aus.push(...rs);
-    if (laut && n % 20 === 0) console.log(`  … ${aus.length} Bewertungen gelesen`);
+    let neu = 0;
+    for (const r of rs) {
+      const k = r.id ?? JSON.stringify([r.created_at, r.reviewer?.email, r.body]);
+      if (gesehen.has(k)) { dubletten += 1; continue; }
+      gesehen.add(k);
+      aus.push(r);
+      neu += 1;
+    }
+    if (laut && n % 20 === 0) console.log(`  … ${aus.length} verschiedene Bewertungen gelesen`);
+    if (neu === 0) { grund = 'wiederholt'; break; }
     if (rs.length < 100) { grund = 'teilseite'; break; }
   }
-  return { liste: aus, grund };
+  return { liste: aus, grund, dubletten };
 }
 
 const { liste: alle, grund: ENDE } = await lesen(null, true);
@@ -65,7 +80,8 @@ const z = zaehlen(alle);
 console.log(`\nGelesen: ${z.gesamt} Bewertungen (Judge.me, Shop ${DOMAIN.replace(/^[^.]+/, '***')})`);
 console.log(`Schleife endete: ${ENDE}`
   + (ENDE === 'grenze' ? '  🚨 ABGESCHNITTEN — MAX_SEITEN erhoehen!' : '')
-  + (ENDE === 'api-grenze' ? '  🚨 ABGESCHNITTEN an Judge.mes 50000er Grenze — mit GEGENTEST=2 teilen!' : '')
+  + (ENDE === 'api-grenze' ? '  🚨 ABGESCHNITTEN an einer Grenze der API.' : '')
+  + (ENDE === 'wiederholt' ? '  🚨 ABGESCHNITTEN: die API wiederholte eine ganze Seite — mehr gibt sie nicht her.' : '')
   + (ENDE === 'teilseite' || ENDE === 'leer' ? '  (echtes Ende der Liste)' : ''));
 console.log(`  echte Kaeuferbewertungen : ${z.echt}`);
 console.log(`  eingespielt (Lieferant)  : ${z.eingespielt}`);
@@ -110,7 +126,7 @@ if (process.env.GEGENTEST === '1') {
     const { liste, grund } = await lesen({ rating: r }, false);
     const zr = zaehlen(liste);
     summe += zr.gesamt;
-    if (grund === 'grenze' || grund === 'api-grenze') abgeschnitten = true;
+    if (grund !== 'teilseite' && grund !== 'leer') abgeschnitten = true;
     if (zr.echt) echtJeStern.push(`${r}★: ${zr.echt}`);
     console.log(`  ${r}★ ${String(zr.gesamt).padStart(6)}  echt ${zr.echt}  (Ende: ${grund})`);
   }
@@ -146,7 +162,7 @@ if (process.env.GEGENTEST === '2') {
       const { liste, grund } = await lesen({ rating: r, published: pub }, false);
       const zr = zaehlen(liste);
       summe += zr.gesamt;
-      if (grund === 'grenze' || grund === 'api-grenze') abgeschnitten = true;
+      if (grund !== 'teilseite' && grund !== 'leer') abgeschnitten = true;
       for (const rev of liste) {
         if (gesehen.has(rev.id)) continue;
         gesehen.add(rev.id);
