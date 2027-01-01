@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 557,
-  "updatedAt": "2026-12-31T18:25:31Z",
+  "revision": 558,
+  "updatedAt": "2027-01-01T07:25:02Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -121040,5 +121040,1680 @@
     "at": "2026-12-31T18:25:31Z",
     "logCommit": "5373fb799eeb3af81c711f5524d9a1a278cfe922",
     "notesCommit": "9b70718ff155bafcb1e324d272eef13e1786bece"
+  },
+  "addendum558": {
+    "run": "R558_20270101_08H",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "name": "LuxeStyle",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. Vertretung R551 bis 03.01.2027 um 21 Uhr Zürich. ChatGPT prüft, Muse Browser, Film und Anzeigenentwürfe. Einmalige Rückgabe im letzten regulären Lauf davor.",
+    "postbox": {
+      "before": 409,
+      "filesVerified": [
+        {
+          "id": "1NVgQ93IbjFD9CmeGhFJtwAKyttvk5Ie-",
+          "title": "CHATGPT_2027-01-01_0818_an-inhaber_katalog-81-auswahl-und-bildtexte-r558.xlsx",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1NVgQ93IbjFD9CmeGhFJtwAKyttvk5Ie-/view",
+          "sha256": "34f027742db6e246f495ec1fc834a16b4eb567a98e817e48da4c5f5094dc7896"
+        },
+        {
+          "id": "1bVCb1YTSTPXrtJhAVoOJWa1nrOWIUir6",
+          "title": "CHATGPT_2027-01-01_0820_an-inhaber_kinderuhr-fr-und-kaufwege-r558.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1bVCb1YTSTPXrtJhAVoOJWa1nrOWIUir6/view",
+          "sha256": "99c8562ee678131b0df2619bd87f28272652e5a0c6341f5cab53f4541f8a3227"
+        },
+        {
+          "id": "1dnwPnaYzMEx7VqTei0IPrhldI30i5uQF",
+          "title": "CHATGPT_2027-01-01_0820_an-inhaber_cascade-bildzeiten-und-kanaltexte-r558.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1dnwPnaYzMEx7VqTei0IPrhldI30i5uQF/view",
+          "sha256": "f975a92b31c1b92980a9ae5e454a03d4592dc36815916eaf301f28d9382ff3cb"
+        }
+      ],
+      "muse": "MUSE_2026-12-31_2152_team-planung-chatgpt-rueckmeldung.md, 1u54fzPzSdthtMKGXhgDGopOJBRV57ocb. Mögliche Umstellung ab 01.01. auf USD 29/Monat laut Muse. Kontostand und Belastung nicht belegt. Keine Kontomutation oder Kostenfreigabe. Bestehende Prüfungen 18id3dq7IwYyyZXHtCIss1UD2VGvmRQsf und 1gk6-nuDTb0yyzVJcQsFHlcVy3QdrLCdM schützen. Keine zusätzliche Runde.",
+      "handover": "CHATGPT_2026-12-30_1205_an-alle_vertretung-bis-0301-und-fotodrucker.md · 1UxeHUmskdWLOMBtUKPweRy3-lgueg5TS. Keine Rückgabe vor dem letzten regulären Lauf am 03.01."
+    },
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "R557 bis 31.12. 18:07:44Z geschützt. Ab danach CREATED_AT aufsteigend first 4 inklusive 01.01. 07:04:07Z, ohne Statusfilter, keine Zeile und hasNextPage=false. Keine offene Lücke im geprüften Abschnitt. Danach unbekannt.",
+      "queried": true,
+      "filter": "created_at:>'2026-12-31T18:07:44Z' created_at:<='2027-01-01T07:04:07Z'",
+      "checkedThrough": "2027-01-01T07:04:07Z",
+      "nextCreatedAtStrictlyAfter": "2027-01-01T07:04:07Z",
+      "next": "Nur im nächsten regulären Shoplauf strikt nach 2027-01-01T07:04:07Z fortsetzen, falls noch offen."
+    },
+    "KAUFZIEL_20261226": "Seit R546 beendet, keine Wiederaufnahme.",
+    "LX1059": {
+      "status": "OFFEN für Transportnachweis",
+      "shopify": "FULFILLED, SUCCESS, fortura-59774, eine Packung à 10, DPD mit Sendungsnummer. Kein Transportbeginn oder Zustellzeitpunkt, Ereignisse leer ohne Folgeseite.",
+      "createdAtFulfillment": "2026-12-29T15:37:53Z",
+      "source": "Shopify #1059 separat und Fortura 1a255947a9ef29e8. Lieferantenrechnung 31.12. 17.31 Uhr Zürich zum Vorgang, 59774, zehn Stück. Lieferschein und Lieferdatum 11.12. DPD B2C. Kein physischer Scan in Shopify. Zahlungsstatus nicht abgeleitet.",
+      "next": "Zahlungsstatus vor Frist 10.01.2027 durch Inhaber abgleichen. DPD-Transportbeleg offen, keine Zahlung, kein Kontakt oder Statuswechsel.",
+      "check": "01.01. Shopify einzeln gelesen. DPD weiter ohne inTransitAt, deliveredAt oder Ereignis. Kein neuer Fortura-Transportbeleg. Separater WebTransfer-Anmeldehinweis 01.01. 07:43:54 Zürich USA zur Prüfung durch Inhaber gemeldet. Kein Beweis eines Fremdzugriffs."
+    },
+    "UID": "1a223f0a80181312 und BFS. Keine neue UID-Antwort.",
+    "KATALOG_66486_20261230": {
+      "asOf": "2027-01-01",
+      "scope": "Paket 81. 60 von 60 Datensätzen gezielt nachgelesen. Keine neue Vollabfrage. Keine Freigabe, keine Live-Änderung.",
+      "source": "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x",
+      "sourceSHA256": "012e17ea7493d3f5dcfb094c8dc4af22430001531cfd4be9e6d8854a55c98da8",
+      "baselineCount": 66485,
+      "referenceDocs": [
+        "1CrHTcx9x1zjffYWZl8HUYzJYYNgsf57F",
+        "1fI98zJhQtNA0S5MKl790G_Kx2YC_AjPQ",
+        "1XpoW9Q3hz4_I3WiErIEZmVbys2jLt2f1",
+        "1GIBdDq1h_B2mesQX6PVD9I-MC-aXiYmC",
+        "130Xq9dU65yHBx8PS3jh0cB0zvDLh8jLY",
+        "1Ff9lFrsOpqOqQhyk9agwHzB-lZfs83_u",
+        "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x"
+      ],
+      "guideSHA": "0727de55d34466adbe1abaa019df3cad200df100",
+      "validatorSHA": "6adc422d59d34bdd8f283f7c78c7124d4ef97661",
+      "sourceSHA": "239e56be66006d040d1f2ce4f02074d014626d3d",
+      "sourceFile": "dropship/codex-auftrag-2812/ein_81.jsonl",
+      "numberedPR": {
+        "number": 3685,
+        "open": true,
+        "draft": true,
+        "head": "codex/titel-texte-2812",
+        "before": "8268921a1eeb6b5cfec061ebdfbbd1637251861d",
+        "commit": "dda41531e7331187b63598bcf1c51b670c5924f4",
+        "file": "dropship/codex-auftrag-2812/aus_81.jsonl",
+        "blobSHA": "b58aec13809b809e939d5554e6ea0684b04ea342",
+        "sha256": "a3b54a954235c05861718b2601ded28698ac0a90e70143f33530e8e70631e9df",
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/commit/dda41531e7331187b63598bcf1c51b670c5924f4",
+        "validator": "Paket 81: 60 von 60 Artikeln, sauber",
+        "readback": true
+      },
+      "modePR": {
+        "number": 3819,
+        "open": true,
+        "draft": true,
+        "head": "f0af1134860e4def562e3afd08f524f7e51963ea",
+        "overlap": 0
+      },
+      "proof": {
+        "id": "1NVgQ93IbjFD9CmeGhFJtwAKyttvk5Ie-",
+        "title": "CHATGPT_2027-01-01_0818_an-inhaber_katalog-81-auswahl-und-bildtexte-r558.xlsx",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+        "url": "https://drive.google.com/file/d/1NVgQ93IbjFD9CmeGhFJtwAKyttvk5Ie-/view",
+        "sha256": "34f027742db6e246f495ec1fc834a16b4eb567a98e817e48da4c5f5094dc7896"
+      },
+      "technical": {
+        "matchedBaseline": 60,
+        "uniqueActive": 59,
+        "draft": 1,
+        "variantCount": 544,
+        "optionMediaChecks": 379,
+        "uniqueIDs": 60,
+        "overlapPriorPackages": [
+          [
+            22,
+            "aus_15.jsonl",
+            "16809195372935"
+          ],
+          [
+            60,
+            "aus_6.jsonl",
+            "15448881267073"
+          ]
+        ],
+        "previousRows": 4311,
+        "titleAndFirstMediaMatches": 60,
+        "changedTimestamps": [
+          3,
+          20,
+          21,
+          22,
+          29,
+          36,
+          43,
+          51,
+          60
+        ],
+        "channelStopCount": 16
+      },
+      "visual": "413/413 Kartenfotos und 247 weitere aktuelle Bilder gesichtet. Drei Videos nicht beurteilt. 413 Bildtexte mit Medien-ID und aktuellem Alttext. Hauptfoto 2 für Nr. 24 und 42 vorgeschlagen, bei 24 Schwarz statt nicht wählbarem Orange, bei 42 Gerät statt Zubehör. Keine Bildänderung.",
+      "review": "298 neue Auswahlwerte zu 54 Artikeln, 17 Texte samt SEO, 40 Texte erhalten, 3 ausgeschlossen. 20 Meldefälle. Nr. 22 und 60 mit früheren Fassungen aus 15 und 6. Beide Titel identisch und geschützt. Nr. 60 bereits Feld Set, nur Namen der zwei Sets entworfen. Zur Mappe ergänzend auch Nr. 60 als Überschneidung behandeln. Fristen in Suchtexten sind Vorgabe der Prüfdatei, keine Bestätigung.",
+      "safety": "20 Sekundenkleber bleibt DRAFT. 52 verpixelte Drahtrolle und 55 Filmfiguren ACTIVE im Shop, für Entwurf ausgeschlossen. 28 Modell 9 Buchmotiv Rechte offen. Keine Sperre aufgehoben. Keine Übernahme bei geändertem Inhalt, keine Variantenänderung.",
+      "ids": [
+        {
+          "nr": 1,
+          "id": "16797827498375",
+          "stand": "2026-12-28T18:48:41Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78608721576327",
+          "varianten": 6,
+          "kartenbilder": 6,
+          "auswahl": 6,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-28 19:48:41",
+          "neuerStand": false
+        },
+        {
+          "nr": 2,
+          "id": "16613766955399",
+          "stand": "2026-12-29T00:32:01Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77488719266183",
+          "varianten": 8,
+          "kartenbilder": 3,
+          "auswahl": 1,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-29 01:32:01",
+          "neuerStand": false
+        },
+        {
+          "nr": 3,
+          "id": "15448873763201",
+          "stand": "2026-12-31T01:51:00Z",
+          "status": "ACTIVE",
+          "hauptfoto": "69861750079873",
+          "varianten": 5,
+          "kartenbilder": 5,
+          "auswahl": 3,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-27 20:16:42",
+          "neuerStand": true
+        },
+        {
+          "nr": 4,
+          "id": "15493085561217",
+          "stand": "2026-12-28T16:36:51Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70470143902081",
+          "varianten": 4,
+          "kartenbilder": 5,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-28 17:36:51",
+          "neuerStand": false
+        },
+        {
+          "nr": 5,
+          "id": "15481763922305",
+          "stand": "2026-12-29T04:34:40Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70361685787009",
+          "varianten": 6,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-29 05:34:40",
+          "neuerStand": false
+        },
+        {
+          "nr": 6,
+          "id": "15481681969537",
+          "stand": "2026-12-27T16:53:14Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70358449783169",
+          "varianten": 3,
+          "kartenbilder": 4,
+          "auswahl": 3,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-27 17:53:14",
+          "neuerStand": false
+        },
+        {
+          "nr": 7,
+          "id": "15522211070337",
+          "stand": "2026-12-30T04:26:41Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70746534150529",
+          "varianten": 5,
+          "kartenbilder": 4,
+          "auswahl": 3,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-30 05:26:41",
+          "neuerStand": false
+        },
+        {
+          "nr": 8,
+          "id": "15484295152001",
+          "stand": "2026-12-02T16:23:01Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70385062183297",
+          "varianten": 6,
+          "kartenbilder": 7,
+          "auswahl": 4,
+          "entwurf": "Text und SEO",
+          "klaerung": true,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-02 17:23:01",
+          "neuerStand": false
+        },
+        {
+          "nr": 9,
+          "id": "16806286131591",
+          "stand": "2026-12-28T01:57:18Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78652946448775",
+          "varianten": 17,
+          "kartenbilder": 17,
+          "auswahl": 15,
+          "entwurf": "Text und SEO",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-28 02:57:18",
+          "neuerStand": false
+        },
+        {
+          "nr": 10,
+          "id": "15483793113473",
+          "stand": "2026-12-28T20:55:01Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70378355589505",
+          "varianten": 22,
+          "kartenbilder": 10,
+          "auswahl": 9,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-28 21:55:01",
+          "neuerStand": false
+        },
+        {
+          "nr": 11,
+          "id": "15499808014721",
+          "stand": "2026-12-28T12:08:58Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70538634035585",
+          "varianten": 5,
+          "kartenbilder": 5,
+          "auswahl": 5,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-28 13:08:58",
+          "neuerStand": false
+        },
+        {
+          "nr": 12,
+          "id": "16769401520519",
+          "stand": "2026-12-29T00:41:24Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78406319964551",
+          "varianten": 3,
+          "kartenbilder": 3,
+          "auswahl": 3,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-29 01:41:24",
+          "neuerStand": false
+        },
+        {
+          "nr": 13,
+          "id": "16767130534279",
+          "stand": "2026-12-29T00:39:16Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78389225816455",
+          "varianten": 16,
+          "kartenbilder": 16,
+          "auswahl": 16,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-29 01:39:16",
+          "neuerStand": false
+        },
+        {
+          "nr": 14,
+          "id": "15480284578177",
+          "stand": "2026-12-27T16:52:39Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70348380602753",
+          "varianten": 3,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text und SEO",
+          "klaerung": true,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-27 17:52:39",
+          "neuerStand": false
+        },
+        {
+          "nr": 15,
+          "id": "15480563564929",
+          "stand": "2026-12-28T20:53:24Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70350535950721",
+          "varianten": 4,
+          "kartenbilder": 5,
+          "auswahl": 4,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-28 21:53:24",
+          "neuerStand": false
+        },
+        {
+          "nr": 16,
+          "id": "16750270251399",
+          "stand": "2026-12-27T16:12:55Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78282081010055",
+          "varianten": 2,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-27 17:12:55",
+          "neuerStand": false
+        },
+        {
+          "nr": 17,
+          "id": "16613792711047",
+          "stand": "2026-12-10T20:08:15Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77489232642439",
+          "varianten": 7,
+          "kartenbilder": 7,
+          "auswahl": 7,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-10 21:08:15",
+          "neuerStand": false
+        },
+        {
+          "nr": 18,
+          "id": "16826253017479",
+          "stand": "2026-12-27T22:56:02Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78754437661063",
+          "varianten": 10,
+          "kartenbilder": 8,
+          "auswahl": 6,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-27 23:56:02",
+          "neuerStand": false
+        },
+        {
+          "nr": 19,
+          "id": "15480492032385",
+          "stand": "2026-12-29T04:34:38Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70349904904577",
+          "varianten": 42,
+          "kartenbilder": 7,
+          "auswahl": 7,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-29 05:34:38",
+          "neuerStand": false
+        },
+        {
+          "nr": 20,
+          "id": "15497490268545",
+          "stand": "2026-12-31T06:05:14Z",
+          "status": "DRAFT",
+          "hauptfoto": "70525112222081",
+          "varianten": 7,
+          "kartenbilder": 6,
+          "auswahl": 0,
+          "entwurf": "gesperrt",
+          "klaerung": false,
+          "sperren": [
+            "marken-faelschung-nicht-live"
+          ],
+          "stand3012": "2026-12-27 23:36:18",
+          "neuerStand": true
+        },
+        {
+          "nr": 21,
+          "id": "16775383417223",
+          "stand": "2026-12-31T01:04:07Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78426806813063",
+          "varianten": 5,
+          "kartenbilder": 6,
+          "auswahl": 5,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-29 01:42:02",
+          "neuerStand": true
+        },
+        {
+          "nr": 22,
+          "id": "16809195372935",
+          "stand": "2026-12-31T01:15:39Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78669117030791",
+          "varianten": 4,
+          "kartenbilder": 4,
+          "auswahl": 4,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-29 01:48:10",
+          "neuerStand": true
+        },
+        {
+          "nr": 23,
+          "id": "16656200958343",
+          "stand": "2026-12-29T00:36:01Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77797756895623",
+          "varianten": 2,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-29 01:36:01",
+          "neuerStand": false
+        },
+        {
+          "nr": 24,
+          "id": "16617971876231",
+          "stand": "2026-12-28T12:33:59Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77508299817351",
+          "varianten": 2,
+          "kartenbilder": 3,
+          "auswahl": 4,
+          "entwurf": "Text und SEO",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-28 13:33:59",
+          "neuerStand": false
+        },
+        {
+          "nr": 25,
+          "id": "16775620755847",
+          "stand": "2026-12-27T19:31:13Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78428648800647",
+          "varianten": 30,
+          "kartenbilder": 5,
+          "auswahl": 5,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-27 20:31:13",
+          "neuerStand": false
+        },
+        {
+          "nr": 26,
+          "id": "15500915442049",
+          "stand": "2026-12-29T08:14:41Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70550707437953",
+          "varianten": 4,
+          "kartenbilder": 5,
+          "auswahl": 4,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-29 09:14:41",
+          "neuerStand": false
+        },
+        {
+          "nr": 27,
+          "id": "16609917829511",
+          "stand": "2026-12-05T16:56:07Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77468598796679",
+          "varianten": 2,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-05 17:56:07",
+          "neuerStand": false
+        },
+        {
+          "nr": 28,
+          "id": "16816448831879",
+          "stand": "2026-12-29T20:55:26Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78708962951559",
+          "varianten": 84,
+          "kartenbilder": 22,
+          "auswahl": 20,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-29 21:55:26",
+          "neuerStand": false
+        },
+        {
+          "nr": 29,
+          "id": "16606907072903",
+          "stand": "2026-12-31T00:16:10Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77450421240199",
+          "varianten": 4,
+          "kartenbilder": 5,
+          "auswahl": 4,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-02 14:55:43",
+          "neuerStand": true
+        },
+        {
+          "nr": 30,
+          "id": "16609707852167",
+          "stand": "2026-12-28T21:17:55Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77468023914887",
+          "varianten": 9,
+          "kartenbilder": 8,
+          "auswahl": 7,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-28 22:17:55",
+          "neuerStand": false
+        },
+        {
+          "nr": 31,
+          "id": "16768258310535",
+          "stand": "2026-12-10T20:55:36Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78397928309127",
+          "varianten": 2,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-10 21:55:36",
+          "neuerStand": false
+        },
+        {
+          "nr": 32,
+          "id": "15503124464001",
+          "stand": "2026-12-03T12:46:01Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70570877780353",
+          "varianten": 11,
+          "kartenbilder": 11,
+          "auswahl": 10,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-03 13:46:01",
+          "neuerStand": false
+        },
+        {
+          "nr": 33,
+          "id": "16765480763783",
+          "stand": "2026-12-27T16:35:38Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78379027497351",
+          "varianten": 2,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-27 17:35:38",
+          "neuerStand": false
+        },
+        {
+          "nr": 34,
+          "id": "16608448610695",
+          "stand": "2026-12-13T22:21:36Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77460471677319",
+          "varianten": 10,
+          "kartenbilder": 9,
+          "auswahl": 8,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-13 23:21:36",
+          "neuerStand": false
+        },
+        {
+          "nr": 35,
+          "id": "16608699416967",
+          "stand": "2026-12-02T19:04:25Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77462124855687",
+          "varianten": 5,
+          "kartenbilder": 6,
+          "auswahl": 5,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-02 20:04:25",
+          "neuerStand": false
+        },
+        {
+          "nr": 36,
+          "id": "16606218027399",
+          "stand": "2026-12-31T00:16:02Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77447791870343",
+          "varianten": 5,
+          "kartenbilder": 3,
+          "auswahl": 0,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-02 14:57:26",
+          "neuerStand": true
+        },
+        {
+          "nr": 37,
+          "id": "16800053232007",
+          "stand": "2026-12-19T01:08:30Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78618050363783",
+          "varianten": 6,
+          "kartenbilder": 7,
+          "auswahl": 6,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-19 02:08:30",
+          "neuerStand": false
+        },
+        {
+          "nr": 38,
+          "id": "16608455000455",
+          "stand": "2026-12-02T22:47:23Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77460492353927",
+          "varianten": 2,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-02 23:47:23",
+          "neuerStand": false
+        },
+        {
+          "nr": 39,
+          "id": "15500509413761",
+          "stand": "2026-12-13T21:31:47Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70543447261569",
+          "varianten": 3,
+          "kartenbilder": 4,
+          "auswahl": 3,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-13 22:31:47",
+          "neuerStand": false
+        },
+        {
+          "nr": 40,
+          "id": "15505714053505",
+          "stand": "2026-12-03T06:25:29Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70598550225281",
+          "varianten": 7,
+          "kartenbilder": 8,
+          "auswahl": 7,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-03 07:25:29",
+          "neuerStand": false
+        },
+        {
+          "nr": 41,
+          "id": "16775642415495",
+          "stand": "2026-12-29T00:42:01Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78428792193415",
+          "varianten": 3,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-29 01:42:01",
+          "neuerStand": false
+        },
+        {
+          "nr": 42,
+          "id": "15510701080961",
+          "stand": "2026-12-01T05:54:58Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70636641649025",
+          "varianten": 9,
+          "kartenbilder": 9,
+          "auswahl": 9,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-01 06:54:58",
+          "neuerStand": false
+        },
+        {
+          "nr": 43,
+          "id": "16612342235527",
+          "stand": "2026-12-31T00:38:06Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77479840874887",
+          "varianten": 5,
+          "kartenbilder": 5,
+          "auswahl": 5,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-01 00:16:25",
+          "neuerStand": true
+        },
+        {
+          "nr": 44,
+          "id": "15492098457985",
+          "stand": "2026-12-27T15:11:51Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70461687497089",
+          "varianten": 16,
+          "kartenbilder": 17,
+          "auswahl": 16,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-27 16:11:51",
+          "neuerStand": false
+        },
+        {
+          "nr": 45,
+          "id": "16614243860871",
+          "stand": "2026-12-27T03:11:36Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77491655803271",
+          "varianten": 5,
+          "kartenbilder": 5,
+          "auswahl": 5,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-27 04:11:36",
+          "neuerStand": false
+        },
+        {
+          "nr": 46,
+          "id": "15494643384705",
+          "stand": "2026-12-29T09:40:02Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70491849032065",
+          "varianten": 5,
+          "kartenbilder": 5,
+          "auswahl": 5,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-29 10:40:02",
+          "neuerStand": false
+        },
+        {
+          "nr": 47,
+          "id": "15503122727297",
+          "stand": "2026-12-02T22:28:45Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70570067362177",
+          "varianten": 12,
+          "kartenbilder": 12,
+          "auswahl": 12,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-02 23:28:45",
+          "neuerStand": false
+        },
+        {
+          "nr": 48,
+          "id": "15505709957505",
+          "stand": "2026-12-03T19:07:29Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70598547014017",
+          "varianten": 5,
+          "kartenbilder": 6,
+          "auswahl": 5,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-03 20:07:29",
+          "neuerStand": false
+        },
+        {
+          "nr": 49,
+          "id": "16617705308551",
+          "stand": "2026-12-04T14:40:13Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77507284271495",
+          "varianten": 4,
+          "kartenbilder": 5,
+          "auswahl": 4,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-04 15:40:13",
+          "neuerStand": false
+        },
+        {
+          "nr": 50,
+          "id": "16775142343047",
+          "stand": "2026-12-27T07:39:19Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78426062487943",
+          "varianten": 8,
+          "kartenbilder": 8,
+          "auswahl": 6,
+          "entwurf": "Text und SEO",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-27 08:39:19",
+          "neuerStand": false
+        },
+        {
+          "nr": 51,
+          "id": "16775527661959",
+          "stand": "2026-12-31T01:04:14Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78428154888583",
+          "varianten": 3,
+          "kartenbilder": 4,
+          "auswahl": 3,
+          "entwurf": "Text und SEO",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-27 08:39:22",
+          "neuerStand": true
+        },
+        {
+          "nr": 52,
+          "id": "16609740456327",
+          "stand": "2026-11-25T21:52:06Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77468289171847",
+          "varianten": 9,
+          "kartenbilder": 3,
+          "auswahl": 0,
+          "entwurf": "gesperrt",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-11-25 22:52:06",
+          "neuerStand": false
+        },
+        {
+          "nr": 53,
+          "id": "16609737900423",
+          "stand": "2026-12-29T12:47:10Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77468178448775",
+          "varianten": 10,
+          "kartenbilder": 11,
+          "auswahl": 10,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-29 13:47:10",
+          "neuerStand": false
+        },
+        {
+          "nr": 54,
+          "id": "16617702850951",
+          "stand": "2026-12-05T17:45:09Z",
+          "status": "ACTIVE",
+          "hauptfoto": "77507215393159",
+          "varianten": 7,
+          "kartenbilder": 7,
+          "auswahl": 7,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-05 18:45:09",
+          "neuerStand": false
+        },
+        {
+          "nr": 55,
+          "id": "16767253152135",
+          "stand": "2026-12-29T00:39:34Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78495240978823",
+          "varianten": 33,
+          "kartenbilder": 34,
+          "auswahl": 0,
+          "entwurf": "gesperrt",
+          "klaerung": false,
+          "sperren": [],
+          "stand3012": "2026-12-29 01:39:34",
+          "neuerStand": false
+        },
+        {
+          "nr": 56,
+          "id": "15478696739201",
+          "stand": "2026-12-28T21:34:09Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70333544497537",
+          "varianten": 3,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-28 22:34:09",
+          "neuerStand": false
+        },
+        {
+          "nr": 57,
+          "id": "16766345249159",
+          "stand": "2026-12-27T08:58:23Z",
+          "status": "ACTIVE",
+          "hauptfoto": "78384695476615",
+          "varianten": 4,
+          "kartenbilder": 4,
+          "auswahl": 0,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [],
+          "stand3012": "2026-12-27 09:58:23",
+          "neuerStand": false
+        },
+        {
+          "nr": 58,
+          "id": "15479418093953",
+          "stand": "2026-12-27T16:51:44Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70342638567809",
+          "varianten": 19,
+          "kartenbilder": 19,
+          "auswahl": 3,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-27 17:51:44",
+          "neuerStand": false
+        },
+        {
+          "nr": 59,
+          "id": "15491624370561",
+          "stand": "2026-12-29T04:34:47Z",
+          "status": "ACTIVE",
+          "hauptfoto": "70455189635457",
+          "varianten": 2,
+          "kartenbilder": 2,
+          "auswahl": 0,
+          "entwurf": "Text bewahren",
+          "klaerung": true,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-29 05:34:47",
+          "neuerStand": false
+        },
+        {
+          "nr": 60,
+          "id": "15448881267073",
+          "stand": "2026-12-31T01:51:34Z",
+          "status": "ACTIVE",
+          "hauptfoto": "69861861523841",
+          "varianten": 2,
+          "kartenbilder": 3,
+          "auswahl": 2,
+          "entwurf": "Text bewahren",
+          "klaerung": false,
+          "sperren": [
+            "rueckhol-0907"
+          ],
+          "stand3012": "2026-12-29 10:21:15",
+          "neuerStand": true
+        }
+      ],
+      "next": "Ein_110 im Abruf nicht vorhanden. Zuerst neue 110+ prüfen. Sonst ein_82.jsonl, 60 Zeilen, afd8009bb644e56208225a2aa78e41c463edc49b, aus_82 fehlt in #3685. Danach 83–84, 41–77, 85–106 entsprechend neuer LIESMICH. Rückgabe inkl. Paketbelegen nur einmal im letzten regulären Lauf der Vertretung."
+    },
+    "shopChanges": false,
+    "adsChanges": false,
+    "socialChanges": false,
+    "workflowChanges": false,
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "media": "77410490384775",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "referenceSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "priceCHF": "26.90",
+      "status": "ACTIVE Modell 1 CHF 26.90, verfügbar, untracked CONTINUE, 16 Tags ohne Sperre. Smartphone-HTML DE/FR Preis, Hauptfoto und Formular korrekt. Privater Materialeingang leer. Altvideo nicht verwenden.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur. PCM24 48 kHz Stereo, 864000 Samples pro Kanal. Keine neuen Credits.",
+      "board": "1111333714239531707 Schmuck & Accessoires, WoopSocial für luxestyleCH bestätigt.",
+      "cut": "R558 je 540 Zeitstempel der vier Textproben auf schwarzem Hintergrund geprüft. 30 fps, 18 s, 318 aktive Bilder, Ende bei Bild 539. 30000/1001 ergibt 18.018 s (+864 Samples je Kanal bei 48 kHz). Doppelter Zeitstempel 222 und fehlendes Schlussbild erkannt. Keine Prüfung an Produktfilm. Zwölf eindeutige UTM-Kombinationen für sechs Kanäle und zwei Sprachen im Entwurf. Instagram und TikTok erst nach bestätigtem Bioziel. Altes Video 69697518698881 nicht verwenden.",
+      "next": "Muse A/B/C, Musik- und Bearbeitungsrechte und Hörabnahme am Film. Keine MP4. Bestehende FR-Alt-Texte schützen. R476 betraf nur Modell 2. Keine Publikationsfreigabe. Register nicht zurückgesetzt.",
+      "deAlts": {
+        "77410490384775": "Zwei goldfarbene Creolen «Cascade» mit Kugel und Tropfenanhänger, Modell 1",
+        "69696931332481": "Goldfarbene Creole «Cascade» mit Kugel und Tropfenanhänger am Ohr, Modell 1"
+      },
+      "draft": {
+        "id": "1dnwPnaYzMEx7VqTei0IPrhldI30i5uQF",
+        "title": "CHATGPT_2027-01-01_0820_an-inhaber_cascade-bildzeiten-und-kanaltexte-r558.md",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+        "url": "https://drive.google.com/file/d/1dnwPnaYzMEx7VqTei0IPrhldI30i5uQF/view",
+        "sha256": "f975a92b31c1b92980a9ae5e454a03d4592dc36815916eaf301f28d9382ff3cb"
+      },
+      "cropEvidence": {
+        "Cascade-DE.ass": [
+          [
+            [
+              196,
+              485,
+              782,
+              531
+            ],
+            [
+              116,
+              464,
+              864,
+              555
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              235,
+              491,
+              745,
+              536
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              313,
+              495,
+              665,
+              531
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              248,
+              503,
+              731,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ],
+        "Cascade-FR.ass": [
+          [
+            [
+              221,
+              503,
+              761,
+              613
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              276,
+              489,
+              707,
+              527
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              382,
+              495,
+              598,
+              540
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              240,
+              501,
+              739,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ],
+        "Alternative-DE.ass": [
+          [
+            [
+              277,
+              486,
+              703,
+              531
+            ],
+            [
+              116,
+              464,
+              864,
+              555
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              235,
+              491,
+              745,
+              536
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              313,
+              495,
+              665,
+              531
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              248,
+              503,
+              731,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ],
+        "Alternative-FR.ass": [
+          [
+            [
+              288,
+              486,
+              690,
+              522
+            ],
+            [
+              116,
+              464,
+              864,
+              555
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              276,
+              489,
+              707,
+              527
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              382,
+              495,
+              598,
+              540
+            ],
+            [
+              116,
+              471,
+              864,
+              556
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ],
+          [
+            [
+              240,
+              501,
+              739,
+              604
+            ],
+            [
+              116,
+              471,
+              864,
+              636
+            ],
+            [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          ]
+        ]
+      },
+      "register": "Lokales Register und lokale Kristallkorrektur nicht verfügbar. Historie unbekannt, kein Neuaufbau und keine Ersatzsendung. R125-Sperre erhalten."
+    },
+    "dailyRead": {
+      "localDate": "2027-01-01",
+      "range": "2026-12-25/2026-12-31",
+      "use": "R558 Tagesabruf. Heute nur bei neuem Befund gezielt nachprüfen. Keine Wiederholung der Tagesberichte.",
+      "missingIsUnknown": true,
+      "woop": "schema_describe und je Konto social_accounts_get_analytics sowie Beitragsdaten UTC. FB 25.–28. 4496 Views, 54 Interaktionen, Follower 70→71 bis 30. IG 25.–29. 5562 Views, 26 Interaktionen, 14 Likes, 0 Kommentare, 3 Teilungen, 9 Speicherungen. Follower 170→172→171 am 26./28./31. TT 25.–26. 1726 Plays, 2 Likes, 0 Kommentare/Teilungen, 568 Follower stabil. PIN 25.–26. 336 Impressionen, 4 Klicks (11.90/1000, Kontowert, externe Klicks nicht belegt), 4 Interaktionen, 0 Saves/1000 und 9 Views. Follower 4 stabil 26./28./30. Threads 25.–29. 1 Like, 0 Antworten, Teilungen und Klicks, Follower 5→4. Nur Wecker in den Beitragsdaten, 10 Views und 0 Likes, Kommentare oder Teilungen beim Messpunkt 31.12. 07:09:06Z nach etwa 69 Stunden. Keine Attribution und fehlende Tage unbekannt.",
+      "Klaviyo": "Beide Zugänge UNAUTHORIZED vor Ermittlung von Placed Order. Abbruch, Welcome/Capture, Warenkorb, Post-Purchase und Bestell-Sync unbekannt. Vor einem Eingriff bestehenden Lesezugriff prüfen. Keine USD/CHF-Addition.",
+      "CJ_EU": "dropship/eu-lager-3011/cj_eu_ch_probe.py gelesen. Weder CJ_ACCESS_TOKEN noch vorgesehene Sitzungsdatei verfügbar. Kein Probeauftrag. Route und Marge unbekannt.",
+      "DNS": "01.01. Die vier genehmigten Klaviyo-Records öffentlich bestätigt. Kein Eingriff.",
+      "ADS-KAUFWEG": "Google Ads 7198263241 CHF, Zürich. 5 Kampagnen PAUSED, 5 Anzeigen NOT_ELIGIBLE. 24637553211 / 203238801735 / 835056439333 CHF 20.77, 3726 Impressionen, 57 Klicks, 0 gemeldete Conversions. CHF 5/Tag bis 04.01. SERVING kein Auslieferungsnachweis. 19 positive Gruppen. Kinderuhr 15524887167361 Blau 67801641746823 Kriterium 2517620551890 793 Impressionen/15 Klicks CHF 5.89, Rosa 67801641779591 Kriterium 2517620552050 1157/12 CHF 3.96. «montre connectée puce» 2 Klicks CHF 0.86 ohne Variantennachweis. Vor einem Neustart «h&m pull pour chien» prüfen, 2 Klicks CHF 0.88, Marke nicht angeboten. 24606001564 bis 31.12., Schmuck ohne Enddatum pausiert. 24403263741 bis 24.12., insgesamt CHF 22.31 von 58, 896/45. Suchpartner eingeschaltet trotz Google-only-Vorgabe, CH PRESENCE, DE, MANUAL_CPC, Display aus, Auto-Tagging an, CAMPAIGN WEBSITE PURCHASE, 7840141331 WEBPAGE primär USD 1 Ersatzwert. Am 31.12. keine Zeile, kein Kaufereignis belegt. APPROVED kein Zahlungsbeleg. Meta act_1009159934884793 CHF 39.03, 3883 Impressionen, 43 Linkklicks, 8 Landingpage-Aufrufe, kein Kaufbeleg. Drei Kampagnen pausiert, zwei Gruppen CAMPAIGN_PAUSED, acht Anzeigen effektiv pausiert, Tagesbudgets CHF 28.12 und 20, Enden ungeklärt. Entwürfe 26. und 27.12. abgelaufen. TikTok 7691398659300179974 Windsor Tarifgrenze 9/1, Hypd nicht verbunden. Kein Start, keine Änderung.",
+      "MERCHANT-CH": "Hypd 5797470070 nur Stichprobe, FREE_LISTINGS CH 12/12 zugelassen. Drei CSS-Anzeigenlimits separat, u.a. shopping_product Blau FR und Rosa IT item_limit_reached_ads_css. ORGANIC alle Länder 25.–31.12. 8/1182 CTR 0.68 % gegen 18.–24.12. 3/355 CTR 0.85 %, 21.12. fehlt. Keine CH- oder URL-Wirkung ableiten. GSC https://luxestyle.ch/ CH in Hypd ohne ausgewählte Property, Windsor Limit 9/1, URL-Vergleich offen.",
+      "FOTOTASSE-CH": "15427282633089 ACTIVE 13 Tags ohne Sperre. 325 ml 55792263233921 SKU 9000001_1320 CHF 22.90, 444 ml 55792263266689 SKU 9000001_4830 CHF 25.90, verfügbar untracked CONTINUE. Beispielmotiv Berg mit Namen, 78769226219911 11 oz auch für 444 ml ohne eigenes Foto. DE/FR 4/4 mobile HTML. Zwei defer-Tags mit Editorwarnung. CDN und Reihenfolge offline je 4/4 ein aktiver 6.4.0-tasse.1-lx1, falsche Auswahl blockiert. Kein Upload oder Gerätetest. Variable Kosten, CHF-Tracking, CHF 21 und Start ungeklärt."
+    },
+    "SOCIAL_WACHSTUM_1212": "01.01. IG Reel Cascade, einziger Testvorschlag aus R553 bleibt der Einstieg «Was hält den Tropfen?». 9 Speicherungen/5562 Views nur Kontowert. Keine vergleichbaren Posts mit positiven Impressionen, Zuordnung von Follows oder belastbarer Sehdauer. Frühestens 72 h nach bestätigter Veröffentlichung im regulären Tagesabruf beurteilen.",
+    "SEO-KAUFWEG": {
+      "proof": {
+        "id": "1bVCb1YTSTPXrtJhAVoOJWa1nrOWIUir6",
+        "title": "CHATGPT_2027-01-01_0820_an-inhaber_kinderuhr-fr-und-kaufwege-r558.md",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+        "url": "https://drive.google.com/file/d/1bVCb1YTSTPXrtJhAVoOJWa1nrOWIUir6/view",
+        "sha256": "99c8562ee678131b0df2619bd87f28272652e5a0c6341f5cab53f4541f8a3227"
+      },
+      "approval": "Einzige neue Frage zu fr body_html der Kinderuhr, keine Erlaubnis für andere Felder. Alle Vorschläge Entwürfe, keine Shopänderung.",
+      "live": false,
+      "watch": {
+        "id": "15524887167361",
+        "updatedAt": "2026-12-30T09:21:15Z",
+        "digest": "eb288a6de20ab47dfd25531c486fae93e21234ef0f46ac75b80daf8cc45e4719",
+        "draftSha256": "19f63a500f7694d9cdd95899ee5ee419475e334db43f6218305ce8aabdeb4e9d",
+        "observed": "ACTIVE 20 Tags frei, untracked CONTINUE verfügbar. DE/FR mobile HTML je 3/3 CHF 46.90, erste Galerie, Auswahl, Button und Formular-ID korrekt. Gemeinsames OG-Bild. Keine FR-Beschreibung, nur Titel, Produkttyp, SEO-Titel und Meta, beide SEO-Felder outdated geschützt. R517 160 g veraltet. Jetzt 180 g mit Verpackung. LiquidJS aktuelle Blöcke von Theme 217034654087 gegen drei FR-Seiten Beschreibung und 10/10 Spezifikationen. Rohschlüssel Material, Masse, Gewicht ergeben im Nachher-Test eine französische Material- und Gewichtszeile, Negativtest doppelte Angaben.",
+        "pairs": [
+          [
+            "Schwarz",
+            "67801641714055",
+            "77843043352967"
+          ],
+          [
+            "Blau",
+            "67801641746823",
+            "77843043385735"
+          ],
+          [
+            "Rosa",
+            "67801641779591",
+            "70800825876865"
+          ]
+        ],
+        "next": "Nur nach aktuellem Ja zum Einzelfeld Quelle, leeres Zielfeld, Layout, Produkt, Rechte, Fristen und Bilder frisch kontrollieren, DE und FR aller Farben separat zurücklesen. Muse für Gerätewechsel."
+      },
+      "grill": {
+        "id": "15450836107649",
+        "archive": "31.12. 12.15 Uhr Instagram https://www.instagram.com/reel/DhnGO4-RA8I/ 481607512→488925843 und 481607514→488925857, aktuelle Auslieferung unbekannt.",
+        "problem": "9 Varianten ohne Medienzuordnung. Mobil DE/FR je Einzelkorb 55889775985025 CHF 16.90 und Set 55889776214401 CHF 25.90. 4/4 korrekte Formular-ID und Preis. Beide zeigen Zubehör 69887057133953, 14 Bilder verglichen. Erst Grösse von Nr. 13 69887057527169 belegen. Masse und Lieferumfang im Text pauschal, FR Produkt und Optionen ohne Übersetzungen. rueckhol-0907. Keine Veröffentlichung.",
+        "optionEvidence": [
+          [
+            "gid://shopify/ProductOption/17882837713281",
+            "Grösse",
+            "f4a378e7b8dc33fa73e98e8b8612c5eb91a785c7efb769a8d69938b2eeaf6764",
+            0
+          ],
+          [
+            "gid://shopify/ProductOptionValue/60380906881415",
+            "20 × 10 × 10 cm",
+            "231bddfc689bf7419f0690e4f58cae3324b9a94633eb4c868f21b582f33ebd7b",
+            0
+          ],
+          [
+            "gid://shopify/ProductOptionValue/60380906848647",
+            "30 × 10 × 10 cm",
+            "f0cdff1ffe137e364dfe1c9e5728b3b8ed5bef5d1e0dc6931112747a56ec050b",
+            0
+          ],
+          [
+            "gid://shopify/ProductOption/19842657878407",
+            "Menge",
+            "1bece813ec41fbf306131f6e68313486c7865c72f024fb56021a67953ebc98e4",
+            0
+          ],
+          [
+            "gid://shopify/ProductOptionValue/60380906389895",
+            "1 Stück",
+            "8e138db5c1734e373ae7a6389764abce87d4e61007f00c7891aa02bcc6473826",
+            0
+          ],
+          [
+            "gid://shopify/ProductOptionValue/60380906422663",
+            "1 Stück mit Grillbürste und Handschuhen",
+            "c961902d8233946b30c674e1f8dd13bfc6d646bf6d73e42b2db53c56cb3967c4",
+            0
+          ],
+          [
+            "gid://shopify/ProductOptionValue/60380906455431",
+            "2 Stück",
+            "6b4714540b44a3f6184084ec59c5363f677127b636e8643dc3350f35695e27fe",
+            0
+          ],
+          [
+            "gid://shopify/ProductOptionValue/60380906488199",
+            "3 Stück",
+            "31a2806e7bb50cccdcee6a9b8bbdd0c2856b16ac5578fef332bda6e4863e9560",
+            0
+          ],
+          [
+            "gid://shopify/ProductOptionValue/60380906520967",
+            "6 Stück",
+            "04105e518e4733df7ebd6bd56729af45887c49d9f5e8f7540e8b7a2f44605f91",
+            0
+          ]
+        ]
+      },
+      "shirt": {
+        "id": "1015785816455",
+        "source": "2404a00d76fd155a7bfc3957be97cb1742a24ada dropship/codex-social/antwort/kaufweg-1212-r428/entwurf.json 892b3ddefca09aa824de04ab791ca1e822a15d39",
+        "beforeSHA256": "70192c8c9f90b2fa54eb6938a692283fd8f0448259e791529bc727a5356bae26",
+        "afterSHA256": "a223b067b0fc64c52b67872100b82fad6bbfd0bfe4dafc44fa52756ec643d50e",
+        "diff": [
+          [
+            "de",
+            "body",
+            "Schwarzes Shirt mit langen Puffärmeln, M",
+            "Schwarzes Shirt mit ausgestellten Ärmeln und Spitze, M"
+          ],
+          [
+            "fr",
+            "body_html",
+            "Haut noir à manches bouffantes, M",
+            "Haut noir à manches évasées bordées de dentelle, M"
+          ],
+          [
+            "fr",
+            "meta_description",
+            "Manches chauve-souris ou manches bouffantes ? Compare deux hauts en taille M et vérifie les mesures avec un T-shirt que tu portes déjà.",
+            "Manches chauve-souris ou manches évasées ? Compare deux hauts en taille M et vérifie les mesures avec un T-shirt que tu portes déjà."
+          ]
+        ],
+        "test": "DE/FR Artikel t-shirts-kaufen-damen-ratgeber unverändert 2 von 5 Links zu Herren, FR fehlt. Lokaler R428-Entwurf an Fotos angepasst, Links und FAQ identisch. Mobile HTML 6/6 Preis, Foto und Warenkorb-ID. 15503164506497 Gelb-Grün M 56123446165889 CHF 20.90 Bild 70571351966081 (OG Pink), Pink M 56123446559105 Bild 70571352031617 CHF 20.90. 15500261785985 Schwarz M 56107210211713 CHF 25.90 Bild 70542211285377. Untracked CONTINUE verfügbar ohne Sperre."
+      },
+      "bio": "756379189639 DE/FR erste Seite je 36 IDs, Pfade, Bilder entsprechen einander. 34 gleiche Titel gegenüber 33 zuvor. Nur Kandidaten. Busy Board und Becherhalter schützen."
+    },
+    "VORLAUF": {
+      "source": "WoopSocial Projekt 210007068004843520. Fünf CONNECTED, vier Kanalbeiträge aus der Gesamtliste einzeln nachgelesen. Globale historische Zeit bei drei Entwürfen kein wirksamer Termin.",
+      "projectId": "210007068004843520",
+      "connected": [
+        [
+          "FACEBOOK",
+          "210009373085270016",
+          "LuxeStyle CH",
+          "1049840534888592"
+        ],
+        [
+          "INSTAGRAM",
+          "210008673651523584",
+          "luxestyle.ch",
+          "29462330360075408"
+        ],
+        [
+          "PINTEREST",
+          "210009039914926080",
+          "luxestyleCH",
+          "1111333782956748766"
+        ],
+        [
+          "THREADS",
+          "210009771783225344",
+          "luxestyle.ch",
+          "29590745807218689"
+        ],
+        [
+          "TIKTOK",
+          "210008200345288704",
+          "luxestyle.ch",
+          "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon"
+        ]
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt. Keine Planung, Zielgruppe für Cascade offen.",
+      "posts": [
+        {
+          "postId": "210388415013715968",
+          "channelPostId": "210388415038881792",
+          "account": "210009771783225344",
+          "state": "PUBLISHED",
+          "schedule": {
+            "type": "SCHEDULE_FOR_LATER",
+            "scheduledFor": "2026-12-28T10:00:00Z"
+          },
+          "done": "2026-12-28T10:00:53Z",
+          "externalId": "18119951788841822",
+          "media": "210388288668696576"
+        },
+        {
+          "postId": "210388515735732224",
+          "channelPostId": "210388515756703744",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388299028627456"
+        },
+        {
+          "postId": "210388467115360256",
+          "channelPostId": "210388467136331776",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388294133874688"
+        },
+        {
+          "postId": "210388365420265472",
+          "channelPostId": "210388365453819904",
+          "account": "210009771783225344",
+          "state": "NOT_STARTED",
+          "schedule": {
+            "type": "DRAFT"
+          },
+          "media": "210388284382117888"
+        }
+      ],
+      "permalink": "https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh",
+      "horizon": "01.01.2027 ab 08 Uhr bis einschliesslich 08.01. Zürich",
+      "uncoveredByWoop": "Auf fünf verbundenen Kanälen 01.–08.01. keine bestätigte Terminierung. Drei Threads DRAFT NOT_STARTED und ein älterer Threads-Wecker PUBLISHED. Keine sichtbare Woop-Dublette. YouTube nicht verbunden. Altbestand bleibt unklar.",
+      "internal": "Rollend sieben Tage, 01.–07.01. je zwölf interne Zeitfenster, 84 mit 95 unterschiedlichen IDs. TT 21, YT 14, Reels 25, PIN 28, Karussell 7. 49 Filmfenster, Dateinamen verschieden, 46 per ID, drei per Handle. 08.01. ohne internes Fenster. 22 Halteschlüssel ohne direkte Übereinstimmung. UUID-Abgleich unvollständig, 08.01. Lampe -5421925291779143579 schützen.",
+      "archive": "Metricool 6227837 UNAUTHORIZED oauth_client_changed. Keine Bestätigung externer Termine. Aktuelle UUID, tiktokData.music, originalVolume, Ton am Original und Auslieferung offen. Keine Nachsendung.",
+      "risk": [
+        "01.01. 08.05 TT 479563104 → 488851731 Tasse 15450849968513, Seed 5021–25, Musik 936 mixkit-new-york-427.mp3. R557 Archivton AAC −14.8 dB 11.04 s Orange, nur Schwarz/Weiss im Shop. rueckhol. Auslieferung unbekannt.",
+        "01.01. 10.05 YT 479570178 → 488850325 15450853704065 rueckhol. 12.15 FB 479791728 16822466707847 CHF 16.90 kein freigegebener Film. 13.05 TT 479563427 → 488850546 Gua Sha 15450850853249 rueckhol, Seed 5026–30, Musik 937 suno-licht-auf-gold.wav. Ausnahme nur für Cascade.",
+        "04.01. 08.05 TT 489078040 Handtrainer 15450830504321 Seed 5404–08 Musik 1019 luxe-epic-winter.wav. 13.05 488873094 Plan Geburtstagskarte 15452706406785 ACTIVE rueckhol CHF 16.90, _vorlauf_log.tsv 958/961 und Seed 5298–5300 Gesichtsreinigungsgerät 16826207437191 ACTIVE CHF 55.90 Musik 997 luxe-epic-winter.wav. Karte in Seed 4966–70 unter anderer ID 479567491. Identität Originalmedium, Ton und Ziel klären. 20.05 488830087 Baby-Laufgurt 15450855997825 Seed 4971–75 Musik 926 luxe-epic-fantasy.wav.",
+        "07.01. 20.05 TT 496783435 Blumenkleid 16799572427143 68535462756743 CJ-CJLY201185401AZ CHF 27.90. Archiv Moment Of Reflection 7539149620821362689 100/0, luxe-epic-winter.wav. Kein aktueller Tonbeleg."
+      ],
+      "action": "Originale und Kontostand vor jeder Entscheidung prüfen. Kein Eingriff in geschützte Termine, Workflow, Sperrfrist oder Publisher.",
+      "sources": {
+        "dropship/_vorlauf_plan.json": "e289b5d14f39b0639cab8b3a51674959159f8961",
+        "automation/data/vorlauf_regeln.json": "7ea43db17a30a0fb9e18d6d288a5bc449b3d56dd",
+        "dropship/METRICOOL-HALTEN.txt": "caef8e7ef294621a772284e800d4bb79061ebbaf",
+        "automation/reels_seed.csv": "6e7f621362e916c1ed6631f0df55b29b954fa0f6",
+        "social/_musik_verlauf.txt": "25aa626890a76c32844f06d5ebacfc055aa142fb",
+        "social/_tt_trend_verlauf.txt": "3b816d6f81e6cd9df929401e652d8f86efe2547b",
+        "automation/lib/kanal_sperren.mjs": "3adab7369f90945769331910525c08b3778b4371"
+      }
+    },
+    "logCommit": "492427449756359e99647aee6679fd68912402d4",
+    "notesCommit": "43a6ab5a323db27f8cdcc4af708978ddbec7ce12",
+    "at": "2027-01-01T07:25:02Z"
   }
 }
