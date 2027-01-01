@@ -404,3 +404,16 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 80. **Ohne Auswahl gilt: Das Titelfoto ist das Versprechen.** Gibt es nur eine Ausführung, muss genau sie vorne stehen.
 81. **Ein neuer Name braucht die Wörter, nach denen sortiert wird.** Vor dem Umbenennen ganzer Kategorien die Regel lesen oder erweitern.
 82. **«A» bis «L» waren zwölf Sternzeichen.** Codes in der Auswahl immer am Foto der Ausführung auflösen.
+
+**Teil 16 (ab 23:30 Zürich): gibt es den Artikel beim Lieferanten noch?**
+
+- **Fund:** Beim Lesen der Datenblätter für Creolen und Boho-Schmuck fehlten 10 von 139. Der Lieferant antwortet für sie «Product has been removed from shelves» (Code 1602002). Im Shop waren alle bestellbar.
+- **Nachgeprüft:** alle 531 Artikel der Nummernreihen CJLX212 bis CJLX299. **68 sind ausgelistet**, fast nur Ohrringe aus einer Reihe. Alle 68 stehen auf Entwurf (Tag `cj-ausgelistet`) und leiten auf eine passende Kategorie weiter.
+- **Läuft:** `werkzeug/lieferbar/regal2.mjs` prüft die ersten 24 Artikel jeder Kategorie, in die ChatGPT Leute schickt (4 919 Artikel), samt jeder einzelnen Ausführung. Die ersten 600 waren bis auf den Schmuck alle noch da.
+- **Falle im Messgerät:** Fragt man nach «nicht mehr im Regal» (1602002) noch mit der zweiten Nummernart nach, kommt «nicht gefunden» (1602001). Nur die erste eindeutige Antwort zählt.
+- **14 alte Artikel mit eigener Nummer** (`LX-…`, von Juni 2026: Regen-Diffuser, Projektionslampe, Strohtasche, Gua-Sha-Set …) haben keine Verknüpfung zu einem Lieferanten. Einer davon wurde im September von Hand beschafft und ging raus (#1020). Bei einer neuen Bestellung zuerst die Bezugsquelle suchen.
+- **Landekategorien dazu:** Creolen, Boho-Schmuck, Hausschuhe, Lenkradbezüge, Perlenarmbänder, Tierkleidung, Organizer, Wanddeko: rund 260 Namen, 100 Texte, rund 75 Artikel mit lesbarer Auswahl.
+
+83. **«Im Shop bestellbar» heisst nicht «lieferbar».** Bei jedem Blick ins Datenblatt die Antwort «ausgelistet» ernst nehmen und gleich die ganze Nummernreihe prüfen.
+84. **Einmal lesen, mehrfach nutzen:** Die Lieferprüfung speichert Name, Ausführungen und Datenblatt mit, daraus entstehen später die Texte.
+

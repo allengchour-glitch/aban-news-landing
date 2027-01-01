@@ -167,3 +167,6 @@ for f in hp_tit.json ak_tit.json ak2_tit.json ks_tit.json ks2_tit.json gp_tit.js
 for f in einfarb.mjs einfarb_liste.py galgegen.py cjvbild.mjs mehrlive.mjs lebend.mjs; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
 for f in farbgegen.py farbblatt.py; do cp ../bildmodell/skripte/$f $Z/werkzeug/titelfotos/; done; cp ../bildmodell/skripte/einfarb_liste.py $Z/werkzeug/titelfotos/einfarb_gal.py
 for f in jn_tit.json uh_tit.json lst_tit.json sj_tit.json ku_tit.json nl_tit.json pr1_tit.json pr2_tit.json lst_opt.json sj_opt.json ku_opt.json nl_opt.json umz2_tag.json eb9.json eb10.json eb12.json eb13.json eb15.json eb16.json eb17.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# Ergaenzung 02.01. gegen 00:00 Zuerich: gibt es den Artikel beim Lieferanten noch, weitere Landekategorien
+mkdir -p $Z/werkzeug/lieferbar; for f in regalpruef.mjs regal2.mjs katvorn.mjs cjroh.mjs; do cp $f $Z/werkzeug/lieferbar/; done
+for f in bo_tit.json bo_opt.json lk_tit.json pt_tit.json ow_tit.json umz3_tag.json eb18.json eb19.json eb20.json eb21.json va40.json va41.json vm20.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done

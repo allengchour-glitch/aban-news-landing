@@ -1,4 +1,6 @@
-// Rohwerte der Ausfuehrungen: node cjroh.mjs handle … (nur lesen) → cjroh.json
-import {g} from '../tk/g.mjs';import {cjToken} from '../cjw/lib/cj_token.mjs';import fs from 'fs';const T=await cjToken();const O={};
-for(const h of process.argv.slice(2)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title variants(first:1){nodes{sku}}}}',{h});let s=p.variants.nodes[0].sku.replace(/^CJ-/,'');const w=/^\d{15,}$/.test(s)||/^[0-9A-F]{8}-/i.test(s)?'pid='+s:'productSku='+s;const r=await (await fetch('https://developers.cjdropshipping.com/api2.0/v1/product/query?'+w,{headers:{'CJ-Access-Token':T}})).json();const d=r.data;console.log('##',h,'|',p.title,'|',s,'|',d?.productNameEn,'|',d?.productKeyEn,'|',d?.variants.length,'| Rest',r.pointsInfo?.remaining);console.log('  ',(d?.variants||[]).map(v=>v.variantKey).join(' ; ').slice(0,1500));O[h]=(d?.variants||[]).map(v=>({k:v.variantKey,b:v.variantImage,ek:v.variantSellPrice}));await new Promise(z=>setTimeout(z,1100))}
-fs.writeFileSync('cjroh.json',JSON.stringify(O));
+// Rohantwort des Lieferanten (Code und Meldung) zu Artikelnummern: node cjroh.mjs sku …   (nur lesend)
+import {cjToken} from '../cjw/lib/cj_token.mjs';
+const T=await cjToken(),s=ms=>new Promise(r=>setTimeout(r,ms));
+for(const k of process.argv.slice(2))for(const art of ['variantSku','productSku']){
+ for(let i=0;i<8;i++){const a=Date.now();const r=await(await fetch('https://developers.cjdropshipping.com/api2.0/v1/product/query?'+art+'='+encodeURIComponent(k),{headers:{'CJ-Access-Token':T}})).json().catch(e=>({code:'fehler '+e.message}));
+  console.log(k,art,r.code,r.message,r.data?.productNameEn?.slice(0,60)||'',r.data?.status??'',(Date.now()-a)+'ms');await s(1200);if(r.code!==1600200)break}}
