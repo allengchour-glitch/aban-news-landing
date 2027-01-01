@@ -417,3 +417,16 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 83. **«Im Shop bestellbar» heisst nicht «lieferbar».** Bei jedem Blick ins Datenblatt die Antwort «ausgelistet» ernst nehmen und gleich die ganze Nummernreihe prüfen.
 84. **Einmal lesen, mehrfach nutzen:** Die Lieferprüfung speichert Name, Ausführungen und Datenblatt mit, daraus entstehen später die Texte.
 
+**Teil 17 (ab 00:05 Zürich): Schmuck, Wärme, Küche, Becher, Malen nach Zahlen**
+
+- **Schwache Namen finden:** `werkzeug/auswahl/schwach.py` liest den aktuellen Stand einer Kategorie und meldet Namen mit Werbewörtern, zu kurze Namen und Auswahllisten mit Kürzeln. So kamen die acht Schmuckkategorien (rund 150 Namen), Haushaltsgeräte, Küchen-Organizer, Teekannen, Thermobecher, Bad-Zubehör, Winterjacken und Wärmeartikel dran (rund 90 Namen, 30 Texte, 45 Auswahllisten).
+- **Malen nach Zahlen und Diamond Painting:** 163 Artikel nach dem Motiv benannt. Vorher hiessen sie «DIY Digital Painting Kit», «Komplett-Set» oder «Wohnzimmer Deko»; «Seepferdchen» waren galoppierende Pferde. In der Auswahl von 43 Artikeln steht jetzt «Eule» oder «Runde Steine» statt «Modell 7» oder «Kreis». 47 Titelfotos zeigen das Motiv statt der leeren Leinwand.
+- **Lose Perlenstränge** standen als «Perlenkette» bei den Halsketten. Ohne Verschluss ist es Bastelmaterial: neun Artikel umbenannt und zu Basteln verschoben.
+- **Vorsorglich auf Entwurf:** sieben Wärmegeräte (falsche Netzspannung, Netzbetrieb ohne Nachweis, Mikrostrom, Infrarot mit Heilversprechen), WC-Bürsten mit Reinigungsmittel ohne Gefahrenangaben, Sets, bei denen unklar ist, welches Motiv oder ob ein fertiger Artikel kommt, geschützte Figuren, eine ausgelistete Hundejacke, ein doppeltes Notizbuch.
+- **Lieferprüfung:** 1 700 von 4 919 Artikeln der Landekategorien gelesen, dort nur ein weiterer ausgelisteter Artikel. Der Rest läuft, sobald das Tageskontingent beim Lieferanten reicht.
+
+85. **«1 string» heisst Strang, nicht Kette.** Steht im Datenblatt «beads × 1 string», fehlt der Verschluss.
+86. **Auf der Packung lesen.** «DIY Sewing Kit» auf dem Foto heisst: Die Kundin muss selbst nähen. Der Shop versprach ein fertiges Stofftier.
+87. **Wer malt, sucht «Malen nach Zahlen» und das Motiv.** Ein englischer Setname bringt niemanden auf die Seite.
+88. **Zeigen alle Ausführungen dasselbe Foto, ist die Auswahl ein Ratespiel.** Auch der Lieferant hat dann oft nur ein Bild: lieber herausnehmen als raten.
+89. **`vonhand.py <name>` schreibt `<name>_kat.json` neu.** Eigene Kategorie-Listen darum anders benennen, sonst sind sie danach leer.

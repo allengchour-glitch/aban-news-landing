@@ -170,3 +170,6 @@ for f in jn_tit.json uh_tit.json lst_tit.json sj_tit.json ku_tit.json nl_tit.jso
 # Ergaenzung 02.01. gegen 00:00 Zuerich: gibt es den Artikel beim Lieferanten noch, weitere Landekategorien
 mkdir -p $Z/werkzeug/lieferbar; for f in regalpruef.mjs regal2.mjs katvorn.mjs cjroh.mjs; do cp $f $Z/werkzeug/lieferbar/; done
 for f in bo_tit.json bo_opt.json lk_tit.json pt_tit.json ow_tit.json umz3_tag.json eb18.json eb19.json eb20.json eb21.json va40.json va41.json vm20.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# Ergaenzung 02.01. gegen 00:50 Zuerich: Schmuck, Waerme, Kueche, Becher, Malen nach Zahlen und Diamond Painting
+cp schwach.py livemini.mjs $Z/werkzeug/auswahl/; cp paare.py $Z/werkzeug/titelfotos/
+for f in sw1a_tit.json sw1b_tit.json kk1_tit.json ow_tag.json ps_tag.json ps3_tag.json ps3_tit.json ps4k.json wk_tit.json sw2_tit.json sw2_on2.json mnall_tit.json mnall_on.json mnall_bw.json mnall_tag.json mnk2.json eb22.json eb23.json eb24.json mnall_eb.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
