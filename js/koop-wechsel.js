@@ -201,6 +201,9 @@
 
   function room(wire, retire) {
     const host = wire.role === "host";
+    // Nur die Spielleitung hält den vollständigen Stadtstand. Bei der Rückkehr
+    // darf auch der Gast das Spiel auswählen, ohne die Rollen zu tauschen.
+    let stadtRolle;
     const gruppe=wire.gruppe;
     function zurGruppe(){
       if(!disposed)wire.zurGruppe();
@@ -684,7 +687,9 @@
       return {
         paired: true,
         // Auf der Spieleseite ist Gastgeber, wer das Spiel antippt: ihr spielt in seiner Welt.
-        role: zentrale ? (o.incoming ? "join" : "host") : wire.role,
+        role: o.key === "cityempire" && stadtRolle
+          ? stadtRolle
+          : zentrale ? (o.incoming ? "join" : "host") : wire.role,
         code: wire.code,
         status: "connecting",
         listeners,
@@ -737,6 +742,7 @@
       }
       o.fit?.();
       if (game !== o.key && Object.hasOwn(games, game)) zuletzt = { key: game, um: Date.now() };
+      if (o.key === "cityempire") stadtRolle = o.session.role;
       game = o.key;
       id = o.id;
       active = o;
