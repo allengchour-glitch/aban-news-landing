@@ -168,10 +168,11 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 
 | Was | Umfang | Stand |
 | --- | --- | --- |
-| Kaufberatung je Kategorie (Einleitung, vier Punkte, Frage, Suchtext) | rund 440 von 763 Menü-Kategorien tragen eine aus dieser Reihe, am 01.01. kamen die 22 grössten dazu (Rucksäcke, Küche, Kinderschuhe, Babykleidung, Make-up, Licht, Stiefel …) | live, zurückgelesen |
+| Kaufberatung je Kategorie (Einleitung, vier Punkte, Frage, Suchtext) | **fertig:** 756 von 759 Menü-Kategorien haben eine Kaufberatung, rund 560 davon aus dieser Reihe. Bewusst ohne: `velohelme`, `sport-schutzausruestung` und `retro-handheld` (hängen an offenen Entscheiden des Besitzers) | live, zurückgelesen |
 | Alle Kategorie-Texte frisch gelesen (`guidecheck.mjs`): 763 Kategorien, 646 Links | 10 Funde, alle behoben; 17 Texte neu, weil die Ware seit den Räumungen vom 27. bis 31.12. fehlt (Gel, Harz, Gaskocher, Powerbanks, Batterien, Drohnen) oder Weihnachten vorbei ist | live |
 | Namen | 9 Kategorien, 6 Menüpunkte (deutsch, französisch, italienisch), 4 Menüpunkte zeigen direkt auf die Zielseite | live, 816 Einträge, 0 Abweichungen |
 | Kosmetik: Wirkversprechen und Texte aus der Lieferantensprache | 26 Texte, 29 Namen; 6 Geräte und Mittel ohne Papiere auf Entwurf mit Weiterleitung | live |
+| Beim Schreiben gefunden und behoben | 44 Artikel mit falschem Namen oder Wirkversprechen («Capri-Jeans» waren lange weite Jeans, eine «Minions-Kamera» eine gewöhnliche Lampenkamera, ein «Keramik-Aquarium» ein Tischbrunnen); 8 winzige «Aquarien» heissen jetzt Pflanzenbecken; 14 auf Entwurf (Absturzsicherungen ohne Nachweis, Sonnenschutz ohne Nachweis, Zahnkleber, Steckdosenschutz für US- und Schuko-Dosen, Mantel mit «Rabbit Fur» im Datenblatt, Schildkrötenglas) | live |
 | Drohnen | 97 hatte Muse am 29.12. auf Entwurf gesetzt, ohne Sperr-Tag und ohne Weiterleitung; nachgeholt: 84 Tags, 95 Weiterleitungen | live |
 | Importsperre (`automation/lib/recht_sperre.mjs`) | neu: Gasgeräte, Duftöle/Kleber/Harze, IPL auch im Text; 307 Prüfungen, Mutationsprobe 11 von 11; gegen alle aktiven Artikel vom 01.01. gefahren: 1 Fehlalarm (Waffeleisen «auf dem Gasherd») | im Repo |
 
@@ -232,3 +233,6 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 43. **Entwurf ohne Sperr-Tag und ohne Weiterleitung ist nur halb fertig:** Der tägliche Import könnte ihn zurückholen, und die alte Adresse endet im Leeren. `sperrnach.mjs` holt beides nach.
 44. **Nach einer Pause zuerst vergleichen, dann schreiben.** Von einem vorbereiteten Stapel Kosmetik hatten andere Sitzungen 15 von 44 Texten schon neu geschrieben. Der Vergleich «steht der alte Wortlaut noch da?» hat sie geschützt.
 45. **Neue Sperrwörter zuerst am echten Katalog probieren.** «Lackstift» steckt in «Nagellackstift», und ein Wok «für den Gasherd» ist kein Gasgerät: zwölf Fehlalarme auf einen Schlag, im Test sah alles gut aus.
+46. **Wer eine ganze Kategorie beschreibt, liest sie zum ersten Mal richtig.** Fast jede zehnte kleine Kategorie hatte einen Artikel, der nicht verkauft werden sollte oder falsch hiess. Vor dem Schreiben `aktivliste.mjs` ansehen, nicht nur sieben Beispiele.
+47. **Rechts- und Alltagswissen altert.** «SRF nicht mehr über UKW» war bis November 2026 richtig und ist seither falsch. Solche Sätze vor dem Schreiben kurz nachschlagen.
+48. **Was klein ist, ist nicht automatisch ein Aquarium.** Becken unter 54 Litern sind in der Schweiz kein Zuhause für Fische; als Pflanzenbecken sind sie ehrlich verkauft.
