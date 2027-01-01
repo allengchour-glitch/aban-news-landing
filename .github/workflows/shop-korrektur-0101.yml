@@ -69,8 +69,8 @@ jobs:
       - name: Sicherung übernehmen (nur für Rücknahme)
         if: inputs.modus == 'zurueck' && inputs.sicherung != ''
         env:
-          SICHERUNG_IN: ${{ inputs.sicherung }}
-        run: cp "$SICHERUNG_IN" "$SICHERUNG_PFAD"
+          SICHERUNG_QUELLE: ${{ inputs.sicherung }}
+        run: cp -- "$SICHERUNG_QUELLE" "$SICHERUNG_PFAD"
 
       - name: Lauf
         id: lauf
