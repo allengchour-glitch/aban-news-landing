@@ -136,6 +136,9 @@ jobs:
       - name: Landing-Page-Regeln pruefen
         run: node dropship/landingpage-0101/test.mjs
 
+      - name: Bewertungs-Regeln pruefen
+        run: node dropship/bewertungen-0101/test.mjs
+
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 
