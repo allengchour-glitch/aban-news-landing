@@ -144,3 +144,9 @@ cp ar_t6.py $Z/werkzeug/auswahl/
 for f in ar8_q.json ar8_opt.json re_kurz.json rf_kurz.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 # aw6_dr.json, aw7_dr.json, aw8_dr.json, gefahr*.json, en8*.jsonl, ge*.jsonl, pelz.jsonl, schm*.jsonl, nerz.jsonl, sku_index.json, watt*.json nicht: Artikel ohne Nachweis, Lieferantendaten
+
+# Ergaenzung 01.01. abends: schwache Titelfotos, erste Seite der Landekategorien, Artikel mit Namen wie "Modell 2"
+mkdir -p $Z/werkzeug/titelfotos
+for f in katerste.py titelblatt.py galidx.py varbild.py erstbild.mjs; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
+for f in mzt_tit.json sk_tit.json mdall_tit.json kl_tit.json emo_tit.json wb_tit.json mzt_opt.json sk_opt.json md_opt.json kl_opt.json emo_opt.json wb_opt.json uz_tag.json kat3_tag.json eb1.json eb2.json mzg_voll.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in erstbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done

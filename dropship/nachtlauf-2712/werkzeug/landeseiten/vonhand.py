@@ -17,7 +17,7 @@ for h,q in Q.items():
     if q.get('t') and len(q['t'])>70:print('lang',len(q['t']),q['t'])
     if q.get('e'):
         assert 60<=len(q['e'])<=560,(h,len(q['e']))
-        ende=re.search(r'<div style="background:#f7faf7|<h[2-4]>\s*Versand|<p[^>]*>\s*(?:🛡️|📦)|<p class="ls-liefer"',d);rest=d[ende.start():] if ende else ''
+        ende=re.search(r'<div style="background:#f7faf7|<h[2-4]>\s*Versand|<p[^>]*>\s*(?:🛡️|📦)|<p class="ls-liefer"',d);rest=(d[ende.start():] if ende else '').replace('✅ Geprüfte Angaben · ','')
         mitte=d[:ende.start()] if ende else d;tab=''.join(re.findall(r'<(?:details|table)[\s\S]*?</(?:details|table)>',mitte)) if not q.get('ohne_tab') else ''
         neu=f"<p>{E(q['e'])}</p><h3>Deine Vorteile</h3><ul>\n"+''.join(f'<li>{E(x)}</li>\n' for x in q['p'])+'</ul>\n'+tab+rest
         if not ende:print('ohne Ende-Block',h)
