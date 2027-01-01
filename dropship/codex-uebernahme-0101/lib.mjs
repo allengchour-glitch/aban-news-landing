@@ -72,3 +72,34 @@ export function aenderung(entwurf = {}, produkt = {}) {
   if (sT !== seoTitelAlt || sB !== seoTextAlt) felder.seo = { title: sT, description: sB };
   return felder;
 }
+
+// ---------------------------------------------------------------------------
+// Zweites Codex-Paket (`dropship/codex-auftrag-2812`): andere Form derselben Arbeit.
+// Es kennt nur `id` (kein handle), fast nie `seo_titel`, dafür `auswahl_neu`, `melden`,
+// `hauptbild` und `bild_weg`. Hier wird ausschliesslich der Textteil übernommen.
+// Markennamen im Titel («für Apple Watch») lässt die Prüfung NICHT durch: sie sind bei Zubehör
+// zwar üblich, aber Google wertet sie ohne Originalware als falsche Marke. Solche Zeilen werden
+// abgelehnt und im Protokoll genannt — 17 von 4 431 (Stand 1.1.2027).
+// ---------------------------------------------------------------------------
+
+/**
+ * Bringt eine Zeile aus beiden Paketen auf dieselbe Form.
+ * `seoTitelBauen` ist die erprobte Funktion aus automation/lib/seo_titel.mjs (wird übergeben,
+ * damit diese Datei ohne Netz und ohne weitere Abhängigkeit testbar bleibt).
+ * Zeilen ohne Titel (reine Bild- oder Meldezeilen) werden übersprungen, nicht abgelehnt.
+ */
+export function normalisiere(zeile = {}, seoTitelBauen = null) {
+  const titel = String(zeile.titel ?? '').trim();
+  if (!titel) return { ueberspringen: true, grund: 'keine Textzeile (nur Bild oder Meldung)' };
+  let sTitel = String(zeile.seo_titel ?? '').trim();
+  if (!sTitel && seoTitelBauen) sTitel = seoTitelBauen(titel).title || '';
+  return {
+    ueberspringen: false,
+    id: zeile.id ? String(zeile.id) : '',
+    handle: zeile.handle || '',
+    titel,
+    seo_titel: sTitel,
+    seo_text: String(zeile.seo_text ?? '').trim(),
+    melden: zeile.melden || [],
+  };
+}

@@ -10,7 +10,7 @@ on:
         options: [pruefen, schreiben, zurueck]
         default: pruefen
       eingabe:
-        description: 'Datei mit den Entwuerfen (jsonl)'
+        description: 'Datei(en) mit den Entwuerfen, mit Komma getrennt, oder ein Ordner'
         type: string
         default: dropship/codex-uebernahme-0101/aus_mode.jsonl
       grenze:
@@ -54,6 +54,9 @@ jobs:
           SICHERUNG_IN: ${{ inputs.sicherung }}
         run: |
           set +e
+          if [ -d "$EINGABE_IN" ]; then
+            EINGABE_IN=$(ls -1 "$EINGABE_IN"/*.jsonl | sort | paste -sd,)
+          fi
           export EINGABE="$EINGABE_IN" GRENZE="$GRENZE_IN"
           export SICHERUNG="${SICHERUNG_IN:-$RUNNER_TEMP/codex-sicherung.json}"
           [ "$MODUS" = "schreiben" ] && export LIVE=1

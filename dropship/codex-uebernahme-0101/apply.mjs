@@ -14,7 +14,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { shopifyGql } from '../../automation/lib/shopify_gql.mjs';
 import { shopifyClientSecret } from '../../automation/lib/shopify_secret.mjs';
 import { VERBOTEN } from '../../automation/lib/fakten_block.mjs';
-import { pruefe, aenderung } from './lib.mjs';
+import { seoTitel } from '../../automation/lib/seo_titel.mjs';
+import { pruefe, aenderung, normalisiere } from './lib.mjs';
 
 const LIVE = process.env.LIVE === '1';
 const ZURUECK = process.env.ZURUECK === '1';
@@ -33,12 +34,16 @@ const tok = (await r.json()).access_token;
 if (!tok) { console.error('Kein Token — Zugang abgelaufen?'); process.exit(2); }
 const q = (a, b) => shopifyGql(SHOP, '2025-01', tok, a, b);
 
-const LESEN = `query($h:String!){productByHandle(handle:$h){id title status tags descriptionHtml
-  seo{title description} options{name values}}}`;
+const FELDER = `id title status tags descriptionHtml seo{title description} options{name values}`;
+const LESEN_HANDLE = `query($h:String!){productByHandle(handle:$h){${FELDER}}}`;
+const LESEN_ID = `query($i:ID!){node(id:$i){... on Product{${FELDER}}}}`;
 
-async function lies(handle) {
-  const p = (await q(LESEN, { h: handle })).productByHandle;
-  return p ? { ...p, optionen: p.options } : null;
+/** Liest ein Produkt über den Handle oder, wenn das zweite Codex-Paket nur eine Nummer liefert, über die id. */
+async function lies({ handle, id }) {
+  let p = null;
+  if (handle) p = (await q(LESEN_HANDLE, { h: handle })).productByHandle;
+  else if (id) p = (await q(LESEN_ID, { i: id.startsWith('gid://') ? id : `gid://shopify/Product/${id}` })).node;
+  return p && p.id ? { ...p, optionen: p.options } : null;
 }
 
 if (ZURUECK) {
@@ -56,35 +61,41 @@ if (ZURUECK) {
   process.exit(0);
 }
 
-const zeilen = readFileSync(EINGABE, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
-console.log(`Eingabe ${EINGABE}: ${zeilen.length} Entwürfe${LIVE ? '' : ' (TROCKENLAUF)'}`);
+const dateien = EINGABE.split(',').map(x => x.trim()).filter(Boolean);
+const zeilen = dateien.flatMap(d => readFileSync(d, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)));
+console.log(`Eingabe ${dateien.length} Datei(en): ${zeilen.length} Zeilen${LIVE ? '' : ' (TROCKENLAUF)'}`);
 
-const sicherung = [], abgelehnt = [];
-let geprueft = 0, gleich = 0, geschrieben = 0, fehler = 0;
+const sicherung = [], abgelehnt = [], fragen = [];
+let geprueft = 0, gleich = 0, geschrieben = 0, fehler = 0, uebersprungen = 0;
 
-for (const e of zeilen.slice(0, GRENZE)) {
+for (const roh of zeilen.slice(0, GRENZE)) {
+  const e = normalisiere(roh, seoTitel);
+  if (e.ueberspringen) { uebersprungen++; continue; }
+  const name = e.handle || e.id;
+  for (const m of e.melden || []) fragen.push(`${name}: ${Array.isArray(m) ? m.join(' — ') : m}`);
   let p;
-  try { p = await lies(e.handle); } catch (x) { fehler++; abgelehnt.push(`${e.handle}: nicht lesbar (${x.message.slice(0, 60)})`); continue; }
+  try { p = await lies(e); } catch (x) { fehler++; abgelehnt.push(`${name}: nicht lesbar (${x.message.slice(0, 60)})`); continue; }
   const pr = pruefe(e, p, { verboten: VERBOTEN });
-  if (!pr.ok) { abgelehnt.push(`${e.handle}: ${pr.gruende.join(' | ')}`); continue; }
+  if (!pr.ok) { abgelehnt.push(`${name}: ${pr.gruende.join(' | ')}`); continue; }
   geprueft++;
   const felder = aenderung(e, p);
   if (!Object.keys(felder).length) { gleich++; continue; }
-  console.log(`   ${e.handle}`);
+  console.log(`   ${name}`);
   console.log(`     alt: «${p.title}»`);
   console.log(`     neu: «${e.titel}»${felder.seo ? ' + SEO' : ''}`);
   if (!LIVE) continue;
-  sicherung.push({ handle: e.handle, id: p.id, title: p.title, seo: p.seo });
+  sicherung.push({ handle: e.handle || name, id: p.id, title: p.title, seo: p.seo });
   writeFileSync(SICHERUNG, JSON.stringify(sicherung, null, 1));
   const u = (await q(`mutation($i:ProductInput!){productUpdate(input:$i){userErrors{message}}}`, { i: { id: p.id, ...felder } })).productUpdate;
-  if (u.userErrors.length) { fehler++; abgelehnt.push(`${e.handle}: ${JSON.stringify(u.userErrors)}`); continue; }
-  const frisch = await lies(e.handle);
+  if (u.userErrors.length) { fehler++; abgelehnt.push(`${name}: ${JSON.stringify(u.userErrors)}`); continue; }
+  const frisch = await lies(e);
   const offen = aenderung(e, frisch);
-  if (Object.keys(offen).length) { fehler++; abgelehnt.push(`${e.handle}: nach dem Schreiben weiter abweichend (${Object.keys(offen).join(', ')})`); continue; }
+  if (Object.keys(offen).length) { fehler++; abgelehnt.push(`${name}: nach dem Schreiben weiter abweichend (${Object.keys(offen).join(', ')})`); continue; }
   geschrieben++;
 }
 
-console.log(`\nGeprüft und frei: ${geprueft} · schon im Soll: ${gleich} · geschrieben: ${geschrieben} · Fehler: ${fehler} · abgelehnt: ${abgelehnt.length}`);
-if (abgelehnt.length) { console.log('\nAbgelehnt:'); for (const a of abgelehnt.slice(0, 60)) console.log(`   ✗ ${a}`); }
+console.log(`\nGeprüft und frei: ${geprueft} · schon im Soll: ${gleich} · geschrieben: ${geschrieben} · Fehler: ${fehler} · abgelehnt: ${abgelehnt.length} · keine Textzeile: ${uebersprungen}`);
+if (abgelehnt.length) { console.log('\nAbgelehnt:'); for (const a of abgelehnt.slice(0, 80)) console.log(`   ✗ ${a}`); }
+if (fragen.length) { console.log(`\nKlärungsfragen von Codex (${fragen.length}), erste 40 — sie ändern nichts:`); for (const f of fragen.slice(0, 40)) console.log(`   ? ${f}`); }
 if (LIVE && sicherung.length) console.log(`\nSicherung: ${SICHERUNG} (Rücknahme: ZURUECK=1 LIVE=1 SICHERUNG=${SICHERUNG})`);
 if (fehler) process.exitCode = 3;

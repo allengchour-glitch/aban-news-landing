@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Prüfungen der Übernahme-Regeln. Ohne Netz. Aufruf: node dropship/codex-uebernahme-0101/test.mjs */
 import { strict as assert } from 'node:assert';
-import { unbelegt, pruefe, aenderung, quellen, textAus, BEHAUPTUNG, CH_LAGER } from './lib.mjs';
+import { unbelegt, pruefe, aenderung, quellen, textAus, normalisiere, BEHAUPTUNG, CH_LAGER } from './lib.mjs';
 
 let n = 0; const p = (name, fn) => { fn(); n++; };
 const produkt = (x = {}) => ({ id: 'gid://1', status: 'ACTIVE', title: 'Altes Kleid', descriptionHtml: '<p>Ein Kleid aus Baumwolle.</p>', tags: [], options: [], seo: { title: '', description: '' }, optionen: [], ...x });
@@ -89,5 +89,32 @@ p('Shopify meldet gleichen SEO-Titel als leer', () => {
   const pr = produkt({ title: ok.titel, seo: { title: null, description: ok.seo_text } });
   const a = aenderung(ok, pr);
   assert.equal(a.seo.title, ok.seo_titel);
+});
+p('Zweites Paket: Zeile ohne Titel wird übersprungen', () => {
+  const r = normalisiere({ id: '1', melden: [['bild', 'Hauptbild tauschen']] });
+  assert.equal(r.ueberspringen, true);
+  assert.ok(r.grund.includes('keine Textzeile'));
+});
+p('Zweites Paket: Felder werden vereinheitlicht', () => {
+  const r = normalisiere({ id: '166', titel: ' Hüftgürtel mit Nieten ', seo_text: ' Kurz. ', melden: [['a', 'b']] });
+  assert.equal(r.ueberspringen, false);
+  assert.equal(r.id, '166'); assert.equal(r.titel, 'Hüftgürtel mit Nieten'); assert.equal(r.seo_text, 'Kurz.');
+  assert.equal(r.melden.length, 1);
+  assert.equal(r.seo_titel, '', 'ohne Baufunktion bleibt der SEO-Titel leer');
+});
+p('Zweites Paket: SEO-Titel wird gebaut, wenn er fehlt', () => {
+  const r = normalisiere({ id: '1', titel: 'Hüftgürtel mit Nieten' }, t => ({ title: t + ' | LuxeStyle CH' }));
+  assert.equal(r.seo_titel, 'Hüftgürtel mit Nieten | LuxeStyle CH');
+});
+p('Zweites Paket: eigener SEO-Titel schlägt die Baufunktion', () => {
+  const r = normalisiere({ id: '1', titel: 'A langer Titel', seo_titel: 'Eigener' }, () => ({ title: 'Gebaut' }));
+  assert.equal(r.seo_titel, 'Eigener');
+});
+p('Zweites Paket: numerische id wird zu Text', () => {
+  assert.equal(normalisiere({ id: 166033, titel: 'Ein Titel hier' }).id, '166033');
+});
+p('Normalisierte Zeile geht durch die Prüfung', () => {
+  const r = normalisiere({ id: '1', titel: 'Hemdkleid mit Punkten', seo_text: 'Hemdkleid mit Punkten. 30 Tage Rückgabe.' }, t => ({ title: t + ' | LuxeStyle CH' }));
+  assert.ok(pruefe(r, produkt()).ok);
 });
 console.log(`${n} Prüfgruppen bestanden.`);
