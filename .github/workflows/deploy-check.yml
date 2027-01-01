@@ -103,6 +103,8 @@ jobs:
         run: node functions/_arcade_online.test.mjs
       - name: Gitarrenstudio, Lehrertipps pruefen
         run: node automation/gitarre_tipps_aufnahme_test.mjs
+      - name: Shop-Korrektur 01.01.2027 pruefen
+        run: node dropship/korrektur-0101/test.mjs
 
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py

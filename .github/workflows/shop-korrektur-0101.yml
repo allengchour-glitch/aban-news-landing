@@ -1,0 +1,111 @@
+name: "Shop-Korrektur 01.01.2027 (Armband-Titel, Öl-Hinweis)"
+
+# Handstart, kein Zeitplan. Hintergrund: dropship/verkaufshebel-0101/README.md und
+# dropship/korrektur-0101/README.md. Zwei Korrekturen, beide vom Besitzer am 1.1. freigegeben
+# («mach alles fix»):
+#   1. Das beworbene Fitness-Armband heisst «Wasserdichtes …», ohne dass der Lieferant einen
+#      Prüfwert (IP-Klasse) liefert — dieselbe Wortsperre steht in automation/lib/fakten_block.mjs.
+#   2. Der Rizinusöl-Ratgeber schreibt «Das Öl ist nicht im Lieferumfang», verlinkt aber kein Öl.
+#
+# Dieser Workflow ist der einzige Schreibweg: Claudes Shopify-Connector ist abgemeldet und der
+# Client-Credentials-Grant antwortet in der Sitzung mit HTTP 400; in Actions sind dieselben
+# Zugangsdaten gültig (gemessen 1.1.: lager-waechter und merchant-versand liefen grün).
+#
+# Vorgabe ist «pruefen» — es wird nichts geschrieben, der Lauf zeigt nur, was im Shop steht.
+# «schreiben» setzt LIVE, liest jede Änderung frisch zurück und vergleicht sie mit dem Soll.
+# «zurueck» stellt den Stand aus dem Artefakt sicherung.json wieder her (SICHERUNG=<Pfad> nötig).
+# Die Sicherung liegt nur als Artefakt des Laufs (90 Tage), nicht im Repo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'pruefen = nur lesen · schreiben = LIVE · zurueck = Stand zurückschreiben'
+        type: choice
+        options: [pruefen, schreiben, zurueck]
+        default: pruefen
+      teil:
+        description: 'Was anfassen: beides, nur das Produkt oder nur den Ratgeber'
+        type: choice
+        options: [beides, produkt, artikel]
+        default: beides
+      sicherung:
+        description: 'Nur für «zurueck»: Pfad zur sicherung.json aus dem Artefakt des Live-Laufs'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shop-korrektur-0101
+  cancel-in-progress: false
+
+jobs:
+  korrektur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            automation/lib/shopify_gql.mjs
+            automation/lib/shopify_secret.mjs
+            automation/lib/shopify_host.mjs
+            dropship/korrektur-0101/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Regeln prüfen
+        run: node dropship/korrektur-0101/test.mjs
+
+      - name: Pfade festlegen
+        run: echo "SICHERUNG_PFAD=$RUNNER_TEMP/sicherung.json" >> "$GITHUB_ENV"
+
+      - name: Sicherung übernehmen (nur für Rücknahme)
+        if: inputs.modus == 'zurueck' && inputs.sicherung != ''
+        run: cp "${{ inputs.sicherung }}" "$SICHERUNG_PFAD"
+
+      - name: Lauf
+        id: lauf
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          LIVE: ${{ (inputs.modus == 'schreiben' || inputs.modus == 'zurueck') && '1' || '' }}
+          ZURUECK: ${{ inputs.modus == 'zurueck' && '1' || '' }}
+          NUR: ${{ inputs.teil == 'beides' && '' || inputs.teil }}
+          SICHERUNG: ${{ env.SICHERUNG_PFAD }}
+        run: |
+          set +e
+          node dropship/korrektur-0101/apply.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          rc=${PIPESTATUS[0]}
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Protokoll und Sicherung sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shop-korrektur-0101
+          path: |
+            ${{ runner.temp }}/protokoll.txt
+            ${{ runner.temp }}/sicherung.json
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 90
+
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          {
+            echo "### Shop-Korrektur 01.01.2027 — Modus \`${{ inputs.modus }}\`, Teil \`${{ inputs.teil }}\`"
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/protokoll.txt" 2>/dev/null || echo "kein Protokoll"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ "${{ steps.lauf.outputs.rc }}" = "0" ] || { echo "Lauf meldet Befund (Exit ${{ steps.lauf.outputs.rc }})"; exit 1; }
