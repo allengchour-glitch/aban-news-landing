@@ -120,6 +120,14 @@ window.FokusOhr=(()=>{
         for(let j=k-vor;j<k;j++){alt+=p[j]**2;hochAlt+=(p[j]-p[j-1])**2}
         for(let j=k;j<k+nach;j++){neu+=p[j]**2;hochNeu+=(p[j]-p[j-1])**2}
         if(neu/nach<alt/vor*2.15&&hochNeu/nach<hochAlt/vor*2.6)return;
+        // Beim Abdämpfen erzeugt die letzte Schwingung kurz viele Höhen.
+        // Ein neuer Anschlag hinterlässt auch nach der ersten Flanke Energie.
+        if(alt/vor>.0018**2&&neu/nach<alt/vor){
+          let rest=0;
+          const ab=Math.round(rate*.004);
+          for(let j=k+ab;j<k+nach;j++)rest+=p[j]**2;
+          if(rest/(nach-ab)<Math.min(.0018**2,alt/vor*.01))return;
+        }
       }
       r.zeiten.push(zeit);
       if(r.typ==='rhythmus')melden(r,zeit);

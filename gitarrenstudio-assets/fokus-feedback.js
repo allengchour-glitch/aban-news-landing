@@ -2,7 +2,7 @@
 // Die Messung verrät weder die benutzten Finger noch die Anschlagstärke.
 window.FokusFeedback=(()=>{
  'use strict';
- const ort=i=>'Takt '+(i<8?1:2)+' · '+(1+Math.floor(i%8/2))+(i%2?' und':'');
+ const ort=i=>'Takt '+(i<8?1:2)+' · Schlag '+(1+Math.floor(i%8/2))+(i%2?' und':'');
  function mittel(a){return a.reduce((s,v)=>s+v,0)/a.length}
  function auswerten(plan,zeiten,streng=false){
    const step=1000*plan.step,feld=t=>Math.max(0,Math.min(15,Math.round(t/step)));
@@ -41,13 +41,13 @@ window.FokusFeedback=(()=>{
      const dazwischen=[...frei].some(j=>Math.abs(Math.abs(ist[j]-h.t)-step/2)<Math.min(.05*step,14));
      if(dazwischen)return bericht('timing',i,ort(i)+' · zwischen zwei Achteln',
        'Ich kann den Einsatz nicht sicher zuordnen. Zähle die Achtel laut und spiele nur diese Stelle.');
-     return bericht('fehlt',i,ort(i)+' · '+(fehlt.length===1?'1 fehlt':fehlt.length+' fehlen')+(frei.size?' · '+frei.size+' extra':''),
+     return bericht('fehlt',i,ort(i)+' · '+(fehlt.length===1?'Anschlag fehlt':fehlt.length+' Anschläge fehlen')+(frei.size?' · '+frei.size+' extra':''),
        i%2?'Sprich die Zahl und das «und» gleich lang. Spiele erst auf «und».':
          'Zähle den Takt mit allen «und» durch. Spiele zuerst nur die markierte Zählzeit.');
    }
    if(frei.size){
      const i=feld(ist[frei.values().next().value]);
-     return bericht('extra',i,ort(i)+' · '+frei.size+' extra',
+     return bericht('extra',i,ort(i)+' · '+(frei.size===1?'Zusatzschlag':frei.size+' zusätzliche Schläge'),
        plan.pat[i]==='.'?'Lass diese Pause frei. Zähle das Achtel trotzdem laut mit.':
          'Ich höre hier einen zusätzlichen Einsatz. Spiele diese Zählzeit einmal und lass den Ton ausklingen.');
    }

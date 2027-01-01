@@ -442,7 +442,7 @@ function liveHinweis(plan,t){
  const ms=Math.round((t-plan.step*i)*1000),pause=plan.pat[i]==='.';
  const drin=!pause&&Math.abs(ms)<=Math.min(60,plan.step*220);
  zelle.classList.add(drin?'fmGut':'fmFehlt');
- const ort=(i<8?'1':'2')+' · '+(1+Math.floor(i%8/2))+(i%2?' und':'');
+ const ort='Takt '+(i<8?'1':'2')+' · Schlag '+(1+Math.floor(i%8/2))+(i%2?' und':'');
  meldung('Korrektur',pause?'Pause · '+ort:drin?'Im Puls · '+ort:ort+' · '+Math.abs(ms)+' ms '+(ms<0?'früh':'spät'));
 }
 async function meistern(n,sofort){
