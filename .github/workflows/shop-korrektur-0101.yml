@@ -68,7 +68,9 @@ jobs:
 
       - name: Sicherung übernehmen (nur für Rücknahme)
         if: inputs.modus == 'zurueck' && inputs.sicherung != ''
-        run: cp "${{ inputs.sicherung }}" "$SICHERUNG_PFAD"
+        env:
+          SICHERUNG_IN: ${{ inputs.sicherung }}
+        run: cp "$SICHERUNG_IN" "$SICHERUNG_PFAD"
 
       - name: Lauf
         id: lauf
@@ -101,9 +103,12 @@ jobs:
 
       - name: Zusammenfassung
         if: always()
+        env:
+          MODUS_IN: ${{ inputs.modus }}
+          TEIL_IN: ${{ inputs.teil }}
         run: |
           {
-            echo "### Shop-Korrektur 01.01.2027 — Modus \`${{ inputs.modus }}\`, Teil \`${{ inputs.teil }}\`"
+            echo "### Shop-Korrektur 01.01.2027 — Modus \`$MODUS_IN\`, Teil \`$TEIL_IN\`"
             echo '```'
             tail -n 40 "$RUNNER_TEMP/protokoll.txt" 2>/dev/null || echo "kein Protokoll"
             echo '```'
