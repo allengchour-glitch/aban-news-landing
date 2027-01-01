@@ -111,6 +111,9 @@ jobs:
       - name: Codex-Befunde pruefen
         run: node dropship/codex-befunde-0101/test.mjs
 
+      - name: Bilder- und Textkorrektur pruefen
+        run: node dropship/bilder-0101/test.mjs
+
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 
