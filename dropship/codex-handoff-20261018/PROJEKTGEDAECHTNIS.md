@@ -1,3 +1,15 @@
+# R558 · 01.01.2027 · 08 Uhr Zürich
+
+[Prüfmappe 81](https://drive.google.com/file/d/1NVgQ93IbjFD9CmeGhFJtwAKyttvk5Ie-/view) · [Entwurfs-Commit](https://github.com/allengchour-glitch/aban-news-landing/commit/dda41531e7331187b63598bcf1c51b670c5924f4) · [Kaufwege](https://drive.google.com/file/d/1bVCb1YTSTPXrtJhAVoOJWa1nrOWIUir6/view) · [Cascade](https://drive.google.com/file/d/1dnwPnaYzMEx7VqTei0IPrhldI30i5uQF/view)
+
+- **KAUFZIEL_20261229** bleibt offen. Geschützt bis 2027-01-01T07:04:07Z einschliesslich. Bei weiter offenem Ziel nur danach ansetzen. #1059 separat ohne neuen DPD-Transportbeleg. Fortura-Hinweis dem Inhaber gemeldet. Keine Kundenmails. Vertretung vor 03.01. 21 Uhr, Rückgabe einmalig im letzten regulären Lauf davor.
+- **KATALOG_66486_20261230** Paket 81 separat in #3685 als Entwurf bestätigt. 59 ACTIVE, ein DRAFT, 17 Texte, 298 Auswahlwerte, 413 Bildtexte. Nr. 20, 52, 55 ausgeschlossen. Vollständiger Abgleich mit 4’311 bisherigen Zeilen ergänzt die Mappe um den zweiten Überschneidungsfall Nr. 60 aus Paket 6 neben Nr. 22 aus Paket 15. Beide Titel unverändert. Neun neuere Zeitstempel schützen. Als Nächstes neue 110+ abgleichen, sonst 82. Keine Livefreigabe.
+- **SEO-KAUFWEG** Bei der Uhr 15524887167361 ausschliesslich fehlendes FR-Feld body_html zur Freigabe vorgelegt. R517 veraltet. DE 180 g mit Verpackung schützen und Rohschlüssel im Theme prüfen. Einzelkorb 55889775985025 und Zubehörset 55889776214401 zeigen identisches Setfoto. Bild 13 erst nach Grössenbeleg. Damenratgeber 1015785816455 mit drei lokalen Korrekturen zu den ausgestellten Ärmeln. Keine zweite Anfrage. Fototasse und Bio für heute geprüft.
+- **VORLAUF** WoopSocial 01.–08.01. für fünf verbundene Konten ohne aktive Termine. YouTube fehlt. Metricool unbekannt. 04.01. 13.05 Uhr TikTok 488873094 intern Karte gegen Gesichtsreinigungsgerät. Vor Wiederverwendung Original, Produkt, Ton, Sperren und Ziel abgleichen. Aus dem Hinweis von Muse zum möglichen Pro-Testende am 01.01. keine bestätigte Abbuchung ableiten. Keine Zusatzrunde oder Kontomutation.
+- **SOCIAL_WACHSTUM_1212** Vier Textproben für Cascade bestanden die Zeitprüfung. Keine Originale oder Rechtefreigabe. Nur Einstieg A als Hypothese. Frühestens 72 Stunden nach bestätigter Ausspielung prüfen. Tagesabfragen für 01.01. in addendum558 einschliesslich Lücken festgehalten. Keine Wiederholung. Keine Shop-, Flow-, DNS-, Social- oder Anzeigenänderung.
+
+[LUXESTYLE_R558_20270101_08H]
+
 # R557 · 31.12.2026 · 19 Uhr Zürich
 
 [Prüftabelle](https://drive.google.com/file/d/1cPW7tT-SHmZgQSELAt9_TDqo-9D7Y7iZ) · [Paket 109](https://github.com/allengchour-glitch/aban-news-landing/commit/8268921a1eeb6b5cfec061ebdfbbd1637251861d) · [Vorschau Netzstecker](https://drive.google.com/file/d/10WuSV3a-PXdNx2SwtZNIX8GeC-1QNAWt) · [Cascade](https://drive.google.com/file/d/1Isw9zaZmd0AvIvrCCnGbDrtyUVzJw8fV) · [Tagesprotokoll](TAGESPROTOKOLL.md)
