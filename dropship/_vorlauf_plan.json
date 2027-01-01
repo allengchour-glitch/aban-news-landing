@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2027-01-01T09:44:40Z",
+ "pruefer_stand": "2027-01-01T12:15:14Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -3959,6 +3959,26 @@
    "termin_utc": "2027-01-07T17:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20270108T1115": {
+   "basis_utc": "2027-01-08T11:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "selbstmischende-tasse-437120",
+   "handles": [
+    "pid:15450838401409",
+    "selbstmischende-tasse",
+    "selbstmischende-tasse-437120"
+   ],
+   "letzter_versuch": "2027-01-01T12:14:20Z",
+   "mc_ids": [
+    497627591,
+    497627595
+   ],
+   "reserviert_um": "2027-01-01T12:14:20Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-08T11:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -5850,6 +5870,24 @@
    "termin_utc": "2027-01-08T07:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270108T1205": {
+   "basis_utc": "2027-01-08T12:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "arm-shaping-sleeves-formt-und-strafft-3cdc5f",
+   "handles": [
+    "arm-shaping-sleeves-formt-und-strafft-3cdc5f",
+    "pid:15450836074881"
+   ],
+   "letzter_versuch": "2027-01-01T12:14:03Z",
+   "mc_ids": [
+    497627268
+   ],
+   "reserviert_um": "2027-01-01T12:14:03Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-08T12:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -6940,6 +6978,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-01T10:39:12Z",
+ "stand": "2027-01-01T12:15:14Z",
  "version": 1
 }

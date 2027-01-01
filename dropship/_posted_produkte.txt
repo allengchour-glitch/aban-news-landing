@@ -1953,3 +1953,9 @@ slug:2in1-olivenol-spruhflasche-mit-automatikversch
 slug:cjreel-cjjjcfcf01196-pink
 pid:15449430229377
 slug:portabler-usb-becher-mixer-2a9a3c
+name:armshapingsleeves
+pid:15450836074881
+slug:arm-shaping-sleeves-formt-und-strafft-3cdc5f
+name:selbstmischendetasse
+pid:15450838401409
+slug:selbstmischende-tasse
