@@ -4,11 +4,26 @@
   {
    "produkt": "15495899513217",
    "warum": "Ein Plueschrucksack fuer Kinder stand als Haustier-Transportbox (Pet Carriers & Crates) und in den Haustier-Kategorien. Google sperrt ihn darum unter «lebende Tiere». Die Taxonomie des Shops hat dafuer «Kinder- & Wickelrucksaecke»: «Rucksaecke fuer Kinder, oft mit Tier-, Pluesch- oder Cartoon-Motiv».",
-   "produktart": "PLATZHALTER",
+   "produktart": "Taschen",
    "gpc": "Luggage & Bags > Backpacks",
-   "kategorie": "PLATZHALTER",
-   "tags_raus": ["haustier", "hund", "katze", "pet", "sort-haustier", "sort-katzen", "sort-tier-pflege", "kat-haustier", "kat-katzen"],
-   "tags_rein": ["sort-rucksaecke", "sort-kinder-wickelrucksaecke", "kat-taschen"]
+   "kategorie": "gid://shopify/TaxonomyCategory/lb-1",
+   "tags_raus": [
+    "haustier",
+    "hund",
+    "katze",
+    "pet",
+    "sort-haustier",
+    "sort-katzen",
+    "sort-tier-pflege",
+    "kat-haustier",
+    "kat-katzen"
+   ],
+   "tags_rein": [
+    "sort-rucksaecke",
+    "sort-kinder-wickelrucksaecke",
+    "kat-taschen"
+   ],
+   "gemessen": "Referenzlauf 53219403970: richtig einsortierte Rucksaecke tragen Produktart «Taschen», Shopify-Kategorie lb-1 «Luggage & Bags > Backpacks» und dieselbe Google-Kategorie. Die Tags sort-rucksaecke, sort-kinder-wickelrucksaecke und kat-taschen sind im Repo belegt; kat-rucksaecke gibt es nicht."
   }
  ]
 }
