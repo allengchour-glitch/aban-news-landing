@@ -1,0 +1,2 @@
+import {cjToken} from '../cjw/lib/cj_token.mjs';const T=await cjToken();
+const r=await fetch('https://developers.cjdropshipping.com/api2.0/v1/product/query?pid='+process.argv[2],{headers:{'CJ-Access-Token':T}});const j=await r.json();const d=j.data;console.log(j.code,j.message,d&&[d.productNameEn,d.sellPrice,d.materialNameEn,d.status,d.variants?.length,(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,500)].join(' | '));

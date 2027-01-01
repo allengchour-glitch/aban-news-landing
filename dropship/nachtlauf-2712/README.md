@@ -211,6 +211,19 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 
 **Für die Entwürfe von ChatGPT gemessen (01.01., 16:17 UTC):** Von 4 459 Entwürfen steht bei 3 723 der vorgeschlagene Name schon im Shop. 172 sind seit dem Entwurf unverändert, 137 Artikel sind nicht im Verkauf, 307 Zeilen haben keinen Namen.
 
+## Teil 11: 01.01.2027 ab 17:45 UTC, Kategorien als Bildtafel, Auswahl nachgezogen
+
+**Nagel-Bereich ganz durchgesehen** (sechs Kategorien, jeder Artikel auf einer Bildtafel, `katblatt.py`): 15 Artikel aus dem Verkauf (UV-Nagelgele in Sets, Kosmetik ohne Zutatenliste, Heilversprechen gegen Nagelpilz, fremde Marke, US-Stecker), rund 175 neue Namen und Texte, 35 Auswahllisten lesbar. Danach Gaming und LED-Masken: 8 Namen, 4 Auswahllisten. 87 von einer anderen Sitzung überschriebene Namen zurückgeholt (`zurueck89.mjs`).
+
+**Artikel ohne Auswahl, obwohl der Lieferant mehrere Ausführungen führt.** Gemessen am Gedächtnis `dropship/cj_varianten_ledger.txt` und dem Katalog von 13:58 UTC: 11 279 aktive Artikel haben eine einzige Ausführung, bei 10 784 davon führt auch der Lieferant nur eine. Offen waren 242: 89 mit unsicherer Übersetzung, 89 mit mehr als 40 Ausführungen, 44 mit mehreren Steckern, 17 nicht zerlegbar, 3 wegen Ausfall der Übersetzung. Der nächtliche Lauf schiebt sie nur auf, weil er keine geprüften Namen hat.
+- **141 Artikel haben jetzt eine Auswahl** (5 686 Ausführungen  0 Fehler). Namen von Hand in `dropship/auswahl-handuebersetzt.json`, Werkzeuge in `werkzeug/auswahl/`. Der nächtliche Lauf liest dieselbe Datei.
+- **32 Geräte mit mehreren Steckern** tragen jetzt die Nummer der EU-Ausführung (`eusku.mjs`), vorher blieb die Bestellung hängen. Falsche Stecker- und Farbfotos gelöst, fünf Fotos neu.
+- **173 Namen und Texte** zu diesen Artikeln neu, jeder gegen das Titelfoto gehalten (`hblatt.py`).
+- **19 Artikel aus dem Verkauf**: Farben nicht zuordenbar, nur Bild der Händlertafel, loser Zwischenstecker, Etikett «Cashmere» ohne Nachweis, Lampe mit UV-Anteil fürs Gesicht, Haarwuchs-Versprechen, fremde Marke.
+- **Noch offen:** rund 45 aus der Liste `auswahl-ledger-0101.txt` nicht enthaltene Artikel mit Kürzeln, die das Foto allein nicht klärt.
+
+**Für den Inhaber gemessen:** Rund 1 300 aktive Kosmetik-Verbrauchsartikel (Creme, Lippenstift, Lidschatten, Foundation), nur 72 nennen Inhaltsstoffe im Text. Das ist eine Grundsatzfrage und nicht Sache einer Sitzung.
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -277,3 +290,8 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 54. **Fremde Figuren sitzen auf dem Display.** Eine Uhr kann im Text sauber sein und auf dem Foto eine bekannte Figur zeigen. Wer nur Titel prüft, findet das nie (`figuren.py`).
 55. **Zwei Sitzungen im selben Ratgeber ergeben zwei Wahrheiten.** Vor und nach einer Änderung den ganzen Artikel lesen, nicht nur die eigene Stelle.
 56. **Ein alter Entwurf ist kein neuer Auftrag.** Zwischen Entwurf und Übernahme kann jemand besser gearbeitet haben: zuerst mit dem Stand vergleichen, den der Entwurf gesehen hat.
+57. **Eine Kategorie als Bildtafel zeigt, was Listen verbergen.** UV-Gel steckte in «Nagelset», ein «Nagelreiniger» war selbst UV-Gel. Am Namen findet das niemand (`katblatt.py`).
+58. **Musternamen nie aus dem Kürzel übersetzen.** «Classical White» war eine Tischdecke mit schwarzem Muster, «Motiv A» der Stadtplan von Istanbul, «Form A» das Besteck mit Essstäbchen. Erst die Fotos der Ausführungen ansehen (`cjvarbild.py`), dann benennen.
+59. **«Übersprungen» heisst nicht «erledigt».** Der nächtliche Lauf war grün und schob 242 Artikel Woche für Woche vor sich her. Bei grünen Läufen auch die Zahl der Aufgeschobenen lesen.
+60. **Gleicher Preis für Einzelstück und Set ist ein Warnzeichen.** Vor dem Schreiben Kosten und Preis je Ausführung nebeneinanderlegen und im Zweifel nur das Set anbieten.
+61. **«EU» beim Lieferanten kann ein loser Zwischenstecker sein.** Zeigt das Foto einen Adapter neben dem Gerät, hat das Gerät keinen passenden Stecker.
