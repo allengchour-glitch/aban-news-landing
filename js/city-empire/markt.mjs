@@ -1,13 +1,13 @@
 // Die Runde läuft beim Gastgeber. Gastgeräte senden nur die gewünschte Aktion.
 export const welten=[
- ['Zürich','Limmatquai','Enge','Altstadt','Zürichberg','Oerlikon','Seefeld'],
- ['Dubai','Marina','The Palm','Deira','Jumeirah','Creek','Downtown'],
- ['New York','SoHo','Queens','Brooklyn','Midtown','Chelsea','Tribeca'],
- ['Tokio','Ginza','Shibuya','Akihabara','Asakusa','Ueno','Shinjuku'],
- ['Alpen','Talstation','Bergsee','Alpweide','Gipfel','Gletscher','Chaletdorf'],
- ['Tropen','Korallenriff','Lagune','Palmenstrand','Atoll','Sonnenbucht','Kap'],
- ['Venedig','Rialto','San Marco','Lido','Murano','Dorsoduro','Burano'],
- ['Nova','Helix','Orbit','Zenit','Aurora','Pulsar','Elysium']
+ ['Zürich','Limmatquai','Enge','Altstadt','Zürichberg','Oerlikon','Seefeld','Wiedikon','Altstetten'],
+ ['Dubai','Marina','The Palm','Deira','Jumeirah','Creek','Downtown','Business Bay','Jebel Ali'],
+ ['New York','SoHo','Queens','Brooklyn','Midtown','Chelsea','Tribeca','Harlem','Battery Park'],
+ ['Tokio','Ginza','Shibuya','Akihabara','Asakusa','Ueno','Shinjuku','Roppongi','Odaiba'],
+ ['Alpen','Talstation','Bergsee','Alpweide','Gipfel','Gletscher','Chaletdorf','Felsenpass','Sonnental'],
+ ['Tropen','Korallenriff','Lagune','Palmenstrand','Atoll','Sonnenbucht','Kap','Mangroven','Perleninsel'],
+ ['Venedig','Rialto','San Marco','Lido','Murano','Dorsoduro','Burano','Castello','Cannaregio'],
+ ['Nova','Helix','Orbit','Zenit','Aurora','Pulsar','Elysium','Kosmos','Solaria']
 ]
 export const modi=['Blitz','Schnellspiel','Klassisch','Rangduell','Team 2 : 2','Endlos']
 export const namen=['Lou','Kai','Nova','Milo','Ada','Rio']
@@ -15,7 +15,7 @@ export const farben=['#59ead0','#ff8667','#ffcf61','#cb99ff','#7dbaff','#ffa9db'
 export const stufen=['Bauland','Haus','Hotel','Hochhaus']
 export const ziele=['3 verschiedene Viertel','2 Hotels oder höher','3 Häuser oder höher','2 Geschäfte','2 Nachbargrundstücke','2.400 flüssig']
 export const zufall=n=>Math.floor(Math.random()*n)
-const typen=['Hafen','Wohnpark','Markt','Villa','Büro','Quartier','Börse','Park','Mall','Bahnhof','Ufer','Loft','Börse','Garten','Bank','Boulevard','Büro','Residenz']
+const typen=['Hafen','Wohnpark','Markt','Villa','Büro','Quartier','Börse','Park','Mall','Bahnhof','Ufer','Loft','Börse','Garten','Bank','Boulevard','Büro','Residenz','Promenade','Markthalle','Stadtpark','Museum','Galerie','Penthouse']
 export const frei=i=>![0,6,9,12].includes(i)
 export const titel=(s,i)=>frei(i)?welten[s.welt][1+Math.floor(i/3)]+' · '+typen[i]:typen[i]
 export const wert=(s,i)=>Math.round((140+35*((i*7+s.welt*3)%6))*(s.kurs+(s.bahn&&Math.abs(i-9)<=4?25:0))/100)
@@ -26,10 +26,10 @@ export function vermoegen(s,id){
  const p=s.leute[id]
  return p.geld-p.kredit+eigen(s,id).reduce((sum,q)=>sum+wert(s,q.i)+[0,95,260,495][q.level],0)
 }
-export function neu(welt,modus,liste){
+export function neu(welt,modus,liste,felder=18){
  const auftraege=ziele.map((_,i)=>i)
  return {welt,modus,limit:[6,12,30,15,16,0][modus],runde:1,zug:0,phase:'wurf',kurs:100,bahn:false,projekt:[],wuerfel:0,schritt:0,
-  land:typen.map((_,i)=>({i,id:-1,level:0})),
+  land:typen.slice(0,felder===24?24:18).map((_,i)=>({i,id:-1,level:0})),
   leute:liste.map((name,id)=>({name,id,geld:1000,kredit:0,pos:0,schutz:false,ziel:auftraege.splice(zufall(auftraege.length),1)[0],bonus:false,aus:false})),
   log:['Startkapital 1.000 pro Person'],rev:0}
 }
@@ -38,7 +38,7 @@ export const dran=s=>s.gebot?.wer??s.deal?.an??s.zug
 function bonus(s,p){
  if(p.bonus||p.aus)return
  const l=eigen(s,p.id)
- if([new Set(l.map(q=>Math.floor(q.i/3))).size>=3,l.filter(q=>q.level>=2).length>=2,l.filter(q=>q.level>0).length>=3,l.filter(q=>[2,4,8,14,16].includes(q.i)).length>=2,l.some(q=>s.land[q.i+1]?.id===p.id),p.geld>=2400][p.ziel]){
+ if([new Set(l.map(q=>Math.floor(q.i/3))).size>=3,l.filter(q=>q.level>=2).length>=2,l.filter(q=>q.level>0).length>=3,l.filter(q=>[2,4,8,14,16,19,22].includes(q.i)).length>=2,l.some(q=>s.land[q.i+1]?.id===p.id),p.geld>=2400][p.ziel]){
   p.geld+=300;p.bonus=true;notiz(s,p.name+' erfüllt den Auftrag · +300')
  }
 }
@@ -111,7 +111,7 @@ export function aktion(s,id,art,i,an,preis){
  }else if(art==='wurf'&&s.phase==='wurf'){
   s.wuerfel=zufall(6)+1;s.schritt++
   p.pos+=s.wuerfel
-  if(p.pos>=18){p.pos-=18;p.geld+=240-p.kredit;p.kredit=0;notiz(s,'Hafen +240 · Kredit verrechnet')}
+  if(p.pos>=s.land.length){p.pos-=s.land.length;p.geld+=240-p.kredit;p.kredit=0;notiz(s,'Hafen +240 · Kredit verrechnet')}
   notiz(s,p.name+' → '+titel(s,p.pos))
   ankunft(s,p)
  }else if(art==='kaufen'&&s.phase==='kauf'&&p.geld>=wert(s,p.pos)){

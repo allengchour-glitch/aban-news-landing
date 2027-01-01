@@ -1,8 +1,10 @@
-import {frei,farben} from './markt.mjs?v=4d40559a93c5'
-const tau=2*Math.PI,A=i=>i*tau/18,P=(i,r)=>[Math.sin(A(i))*r,Math.cos(A(i))*r]
+import {frei,farben} from './markt.mjs?v=0cc5ded2af13'
+const tau=2*Math.PI
 const klima=[['#246984','#67bb9c','#fc8466','#ffe4ae'],['#167497','#e7bb78','#ffac4e','#ffd281'],['#1a4466','#549a7a','#ff704b','#ffbb60'],['#283269','#98578e','#ff5390','#ffb7ee'],['#5186af','#e6faf9','#bb6347','#ffdf96'],['#098c95','#94cc60','#ff653e','#ffda7d'],['#247f91','#e2c390','#e37952','#ffdf9b'],['#16214c','#546493','#72effb','#d977fa']]
 const icons={0:'⚓',6:'%',9:'🚆',12:'%'}
 export function stadt(node,waehle){
+ let n=18
+ const A=i=>i*tau/n,P=(i,r)=>[Math.sin(A(i))*r,Math.cos(A(i))*r]
  const T=window.THREE
  let gl
  try{gl=new T.WebGLRenderer({canvas:node,alpha:true,antialias:devicePixelRatio<1.6&&!matchMedia('(pointer:coarse)').matches,powerPreference:'low-power'})}catch{return einfach(node,waehle)}
@@ -320,23 +322,24 @@ export function stadt(node,waehle){
   R('#f8c474',0,-.19,0,8.64,.067,8.64,0,true)
   R('#162e42',0,-.41,0,8.65,.292,8.65)
   for(let i=0;i<84;i++){
-   const [x,z]=P(i*18/84,5.36);B('#fff4ce',x,.09,z,.23,.018,.04,A(i*18/84))
+   const [x,z]=P(i*n/84,5.36);B('#fff4ce',x,.09,z,.23,.018,.04,A(i*n/84))
   }
-  for(let i=0;i<18;i++){
+  const breite=18/n
+  for(let i=0;i<n;i++){
    const a=A(i),[x,z]=P(i,7)
-   B('#153043',x,.087,z,2.18,.14,2.13,a)
-   B('#ffdda1',x,.139,z,2.132,.061,2.096,a)
-   B(frei(i)?['#83b893','#79ac89','#83b2b3'][Math.floor(i/3)%3]:rot,x,.165,z,2.08,.06,2.04,a)
+   B('#153043',x,.087,z,2.18*breite,.14,2.13,a)
+   B('#ffdda1',x,.139,z,2.132*breite,.061,2.096,a)
+   B(frei(i)?['#83b893','#79ac89','#83b2b3'][Math.floor(i/3)%3]:rot,x,.165,z,2.08*breite,.06,2.04,a)
    if(frei(i)){
     // Wege und vier eingelassene Ecksteine auf unbebauten Grundstücken.
     B('#e3d3ad',x,.198,z,.22,.006,1.99,a)
-    B('#e3d3ad',x,.198,z,2.03,.006,.22,a)
+    B('#e3d3ad',x,.198,z,2.03*breite,.006,.22,a)
     B('#f6e7bb',x,.203,z,.49,.008,.49,a+Math.PI/4)
     B('#608d79',x,.209,z,.325,.008,.325,a+Math.PI/4)
    }
    // Kaimauer, Poller und Überwege an den vier Sonderfeldern.
    const [kaiX,kaiZ]=P(i,8.46)
-   B('#a97857',kaiX,.062,kaiZ,2.92,.11,.19,a)
+   B('#a97857',kaiX,.062,kaiZ,2.92*breite,.11,.19,a)
    for(const d of [-1,1]){
     const [u,v]=P(i+d*.4,8.42)
     B(stahl,u,.11,v,.13,.42,.14,a)
@@ -356,7 +359,7 @@ export function stadt(node,waehle){
     B(gold,x,.53,z,.75,.18,.59,a,true)
    }
    const [u,v]=P(i,8.13)
-   B([gold,'#fc8966','#55e8c0','#a3a0ff','#ff98ce','#66ccff'][Math.floor(i/3)],u,.12,v,2.12,.08,.16,a,true)
+   B([gold,'#fc8966','#55e8c0','#a3a0ff','#ff98ce','#66ccff','#ffbd68','#a0de72'][Math.floor(i/3)],u,.12,v,2.12*breite,.08,.16,a,true)
    if([1,5,7].includes(welt))schirm(...P(i+.45,7.82))
    else gruen(...P(i+.45,7.82),.65+los()*.64)
    const [tx,tz]=P(i+.45,7.82)
@@ -384,7 +387,7 @@ export function stadt(node,waehle){
   }
   hafen(rot)
   for(let j=0;j<34;j++){
-   const r=3.05+los()*1.46,[x,z]=P(j*18/34,r)
+   const r=3.05+los()*1.46,[x,z]=P(j*n/34,r)
    if(Math.abs(z)>.65&&z>-.6)gruen(x,z,.74+los()*.82)
   }
   R(wasser,0,.092,1.94,1.96,.045,1.49)
@@ -524,14 +527,15 @@ export function stadt(node,waehle){
   insel=fertig();insel.add(grund);beleuchten(insel);beleuchten(zentrum);sc.add(insel)
  }
  function ausbau(){
+  const breite=18/n
   weg(stufen);seed=719;bauteile.length=0
   for(const q of s.land){
    if(q.id<0)continue
    const [x,z]=P(q.i,7),f=farben[q.id],a=A(q.i)
    const akzent=[f,'#fff4d8','#cc713e','#189f9e','#b5a0ff'][s.leute[q.id]?.firma?.farbe]||f
-   B(f,x,.217,z,2.09,.08,2.06,a,true)
-   B('#284355',x,.239,z,1.94,.039,1.94,a)
-   B('#e2c897',x,.248,z,1.85,.024,1.85,a)
+   B(f,x,.217,z,2.09*breite,.08,2.06,a,true)
+   B('#284355',x,.239,z,1.94*breite,.039,1.94,a)
+   B('#e2c897',x,.248,z,1.85*breite,.024,1.85,a)
    const [mx,mz]=P(q.i-.32,7.48)
    B(stahl,mx,.75,mz,.039,1,.039)
    B(f,mx+.2*Math.cos(a),1.13,mz-.2*Math.sin(a),.42,.24,.046,a,true)
@@ -670,14 +674,14 @@ export function stadt(node,waehle){
  }
  // Alle Schilder teilen sich eine Textur und werden zusammen gezeichnet.
  const labels=[],atlas=document.createElement('canvas'),kachel=document.createElement('canvas')
- atlas.width=672;atlas.height=216;kachel.width=112;kachel.height=72
+ atlas.width=672;atlas.height=288;kachel.width=112;kachel.height=72
  const tafel=new T.CanvasTexture(atlas),flaeche=new T.BufferGeometry()
- const ecken=new T.BufferAttribute(new Float32Array(18*12),3)
+ const ecken=new T.BufferAttribute(new Float32Array(24*12),3)
  const uv=[],index=[],kante=new T.Vector3(),blick=new T.Quaternion()
- for(let i=0;i<18;i++){
-  const [x,z]=P(i,7.92),u=i%6,v=Math.floor(i/6),n=i*4
-  labels.push({x,z,u,v})
-  for(let k=0;k<4;k++)uv.push((u+k%2)/6,1-(v+Math.floor(k/2))/3)
+ for(let i=0;i<24;i++){
+  const u=i%6,v=Math.floor(i/6),n=i*4
+  labels.push({u,v})
+  for(let k=0;k<4;k++)uv.push((u+k%2)/6,1-(v+Math.floor(k/2))/4)
   index.push(n,n+2,n+1,n+1,n+2,n+3)
  }
  flaeche.setIndex(index);flaeche.setAttribute('position',ecken)
@@ -689,7 +693,7 @@ export function stadt(node,waehle){
   blick.copy(cam.quaternion)
   for(let k=0;k<4;k++){
    kante.set(k%2?.765:-.765,k<2?.495:-.495,0).applyQuaternion(blick)
-   for(let i=0;i<18;i++){
+   for(let i=0;i<n;i++){
     const m=labels[i]
     ecken.setXYZ(i*4+k,m.x+kante.x,.45+kante.y,m.z+kante.z)
    }
@@ -775,7 +779,7 @@ export function stadt(node,waehle){
  const pinsel=glanz.getContext('2d'),lichtkreis=pinsel.createRadialGradient(24,24,0,24,24,24)
  for(const [r,f] of [[0,'#fff8bc'],[.23,'#ffc853ab'],[1,'#ffa62b00']])lichtkreis.addColorStop(r,f)
  pinsel.fillStyle=lichtkreis;pinsel.fillRect(0,0,48,48)
- const lampen=new T.Points(new T.BufferGeometry().setFromPoints(Array.from({length:6},(_,j)=>{
+ const lampen=new T.Points(new T.BufferGeometry().setFromPoints(Array.from({length:8},(_,j)=>{
   const [x,z]=P(j*3+1,4.89);return new T.Vector3(x,1.12,z)
  })),new T.PointsMaterial({map:new T.CanvasTexture(glanz),size:36,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))
  sc.add(lampen)
@@ -862,9 +866,24 @@ export function stadt(node,waehle){
  function anzeigen(state,intro,bewegung){
   // Lokale Runden ändern dasselbe Objekt, Online-Runden ersetzen es.
   // Der Vergleich braucht deshalb eine separate Momentaufnahme.
-  const gleich=!intro&&!start&&welt===state.welt&&s?.id===state.id&&vorher
+  const gleich=!intro&&!start&&n===state.land.length&&welt===state.welt&&s?.id===state.id&&vorher
   s=state;start=intro
-  if(welt!==s.welt){szene();besitz=''}
+  const wechsel=n!==s.land.length
+  if(wechsel||welt!==s.welt){
+   n=s.land.length
+   node.setAttribute('aria-label','Stadtplan mit '+n+' Feldern. Zum Drehen und Neigen wischen.')
+   for(let i=0;i<n;i++)[labels[i].x,labels[i].z]=P(i,7.92)
+   flaeche.setDrawRange(0,n*6)
+   blick.set(0,0,0,0)
+   rad.position.set(7*Math.sin(A(7)),1.01,7*Math.cos(A(7)));rad.rotation.y=A(7)
+   const pos=lampen.geometry.attributes.position
+   for(let i=0;i<n/3;i++){
+    const [x,z]=P(i*3+1,4.89)
+    pos.setXYZ(i,x,1.12,z)
+   }
+   pos.needsUpdate=true;lampen.geometry.setDrawRange(0,n/3)
+  }
+  if(wechsel||welt!==s.welt){szene();besitz=''}
   if(!gleich){zoom=zoomZiel=1;rueckkehr=0;halt=false;höhe=.9;zahlung=null;feier=0;sterne.visible=muenzen.visible=false;fokus=0}
   wachstum=start?1:Math.min(1,.14+s.land.reduce((n,q)=>n+(q.id<0?0:1+q.level),0)/20)
   lichtziel=[.04,.18,.49,.98,.67][((s.runde||1)-1)%5]
@@ -874,7 +893,7 @@ export function stadt(node,waehle){
   if(bewegung&&!spar&&s.log?.[0]?.startsWith(s.leute[bewegung.id].name+' zahlt ')){
    const i=s.leute[bewegung.id].pos,inhaber=s.leute[s.land[i].id]
    const ort=i=>{const [x,z]=P(i,6.31);return new T.Vector3(x,1.5,z)}
-   if(inhaber)zahlung={t:performance.now()+1260,a:ort(i),b:ort(inhaber.pos)}
+   if(inhaber)zahlung={t:performance.now()+2460,a:ort(i),b:ort(inhaber.pos)}
   }
   const sign=s.land.map(q=>q.id+':'+q.level).join()+s.bahn+'|'+s.leute.map(p=>p.firma?.farbe).join()
   if(sign!==besitz||!gleich){
@@ -888,7 +907,8 @@ export function stadt(node,waehle){
    vorher=s.land.map(({id,level})=>({id,level}))
   }
   schilder.visible=!start
-  for(const [i,m] of labels.entries()){
+  for(let i=0;i<n;i++){
+   const m=labels[i]
    const q=s.land[i]
    const logo=['◆','★','♛','♥','☀','✦'][s.leute[q.id]?.firma?.logo]||''
    if(m.besitzer===q.id&&m.logo===logo)continue
@@ -948,17 +968,17 @@ export function stadt(node,waehle){
   vorherAktiv=!!aktiv
   if(langsam>9&&ratio>.91){ratio=Math.max(.9,ratio-.2);langsam=0;groesse()}
   neu=false;letzter=t;zeit+=Math.min(dt,60)*.001
-  if((start||feier&&!halt)&&!spar)ziel+=Math.min(dt,65)*(feier?.00054:.000034)
-  if(animation&&t-animation.t>1480)animation=null
-  const u=animation?Math.max(0,(t-animation.t)/1000):2
-  const fahrt=weich((u-.51)/.92)
+  if((start||feier&&!halt)&&!spar)ziel+=Math.min(dt,65)*(feier?.00031:.000022)
+  if(animation&&t-animation.t>2700)animation=null
+  const u=animation?Math.max(0,(t-animation.t)/1000):3
+  const fahrt=weich((u-.72)/1.9)
   if(!halt){
-   const faktor=1-Math.exp(-Math.min(dt,70)*.009)
+   const faktor=1-Math.exp(-Math.min(dt,70)*.005)
    höhe+=(.9-höhe)*faktor;zoom+=(zoomZiel-zoom)*faktor
    if(Math.abs(zoom-zoomZiel)<.001)zoom=zoomZiel
   }
-  if(animation&&!halt&&animation.nach!=null)winkel=animation.von+(animation.ab-animation.von)*weich(u/.5)+(animation.nach-animation.ab)*fahrt
-  else winkel+=(ziel-winkel)*(1-Math.exp(-Math.min(dt,70)*.009))
+  if(animation&&!halt&&animation.nach!=null)winkel=animation.von+(animation.ab-animation.von)*weich(u/.71)+(animation.nach-animation.ab)*fahrt
+  else winkel+=(ziel-winkel)*(1-Math.exp(-Math.min(dt,70)*.005))
   const nah=effekt?.bau&&effekt.i===s.leute[s.zug].pos&&!halt&&!start&&!animation&&zoom===1
   if(nah){fx=effekt.x;fz=effekt.z}
   const grad=nah?1-weich((t-effekt.t-1690)/720):0
@@ -1015,7 +1035,7 @@ export function stadt(node,waehle){
    const seite=rang%2?1:-1
    const [x,z]=P(pos+seite*Math.ceil(rang/2)*.36,6.31)
    const bogen=(v*s.wuerfel)%1,hub=geht?4*bogen*(1-bogen):0
-   const feder=animation?.id===j?.10*Math.exp(-Math.pow((u-1.41)/.046,2)):0
+   const feder=animation?.id===j?.10*Math.exp(-Math.pow((u-2.6)/.046,2)):0
    f.position.set(x,.25+hub*.66+(j===s.zug&&!spar?.075+.065*Math.sin(zeit*4):0),z)
    if(j===s.zug){
     f.position.add(vorlauf)
@@ -1077,7 +1097,7 @@ export function stadt(node,waehle){
   const r=node.getBoundingClientRect(),ray=new T.Raycaster()
   ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},cam)
   const v=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-.2),new T.Vector3())
-  if(v&&Math.hypot(v.x,v.z)>5.5&&Math.hypot(v.x,v.z)<8.6)waehle((Math.round(Math.atan2(v.x,v.z)*18/tau)+18)%18)
+  if(v&&Math.hypot(v.x,v.z)>5.5&&Math.hypot(v.x,v.z)<8.6)waehle((Math.round(Math.atan2(v.x,v.z)*n/tau)+n)%n)
  }
  node.addEventListener('webglcontextrestored',()=>{weichlicht.needsUpdate=true;neu=true})
  requestAnimationFrame(bild)
@@ -1087,18 +1107,20 @@ export function stadt(node,waehle){
 }
 function einfach(node,waehle){
  const g=node.getContext('2d')
- let s,vorne=0
+ let s,vorne=0,n=18
+ const P=(i,r)=>[Math.sin(i*tau/n)*r,Math.cos(i*tau/n)*r]
  function anzeigen(state,intro){
+  n=state.land.length
   vorne=intro?0:state.leute[state.zug].pos
   s=state;node.width=node.height=740;g.fillStyle='#16344b';g.fillRect(0,0,740,740)
-  for(let i=0;i<18;i++){
+  for(let i=0;i<n;i++){
    const [x,z]=P(i-vorne,303),q=s.land[i]
-   g.fillStyle=farben[q.id]||'#ddcfa5';g.beginPath();g.arc(370+x,370+z,48,0,tau);g.fill()
+   g.fillStyle=farben[q.id]||'#ddcfa5';g.beginPath();g.arc(370+x,370+z,n===24?36:48,0,tau);g.fill()
    g.fillStyle='#132539';g.font='bold 26px sans-serif';g.textAlign='center';g.fillText(icons[i]||i,370+x,373+z)
    if(q.level)g.fillText('★'.repeat(q.level),370+x,400+z)
   }
   for(const p of s.leute){const [x,z]=P(p.pos-vorne,p.id===s.zug?224:178-p.id*29);g.fillStyle=farben[p.id];g.beginPath();g.arc(370+x,370+z,15,0,tau);g.fill()}
  }
- node.onclick=e=>waehle((Math.round(Math.atan2(e.offsetX/node.clientWidth-.5,e.offsetY/node.clientHeight-.5)*18/tau)+18+vorne)%18)
+ node.onclick=e=>waehle((Math.round(Math.atan2(e.offsetX/node.clientWidth-.5,e.offsetY/node.clientHeight-.5)*n/tau)+n+vorne)%n)
  return {anzeigen,zoom(){},reset(){}}
 }
