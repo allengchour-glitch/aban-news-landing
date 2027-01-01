@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2027-01-01T12:15:14Z",
+ "pruefer_stand": "2027-01-01T15:30:28Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2835,6 +2835,24 @@
    "reserviert_um": "2026-12-31T21:46:16Z",
    "status": "geplant",
    "termin_utc": "2027-01-07T20:50:00Z",
+   "versuche": 1
+  },
+  "pin-20270108T1340": {
+   "basis_utc": "2027-01-08T13:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16656788128135",
+    "quarzuhr-fur-damen-mit-armband"
+   ],
+   "letzter_versuch": "2027-01-01T15:29:06Z",
+   "mc_ids": [
+    497871571
+   ],
+   "reserviert_um": "2027-01-01T15:29:06Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-08T13:40:00Z",
    "versuche": 1
   },
   "reel_igfb-20261019T1015": {
@@ -6976,8 +6994,27 @@
    "status": "geplant",
    "termin_utc": "2027-01-08T09:05:00Z",
    "versuche": 1
+  },
+  "youtube-20270108T1505": {
+   "basis_utc": "2027-01-08T15:05:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "tassen-und-glaserreiniger-fur-die-kuche-617152",
+   "handles": [
+    "pid:15450829488513",
+    "tassen-und-glaserreiniger-fur-die-kuche",
+    "tassen-und-glaserreiniger-fur-die-kuche-617152"
+   ],
+   "letzter_versuch": "2027-01-01T15:28:49Z",
+   "mc_ids": [
+    497870607
+   ],
+   "reserviert_um": "2027-01-01T15:28:49Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-08T15:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2027-01-01T12:43:13Z",
+ "stand": "2027-01-01T15:30:28Z",
  "version": 1
 }
