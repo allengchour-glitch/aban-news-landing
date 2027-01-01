@@ -111,6 +111,12 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2027-01-01 (LuxeStyle, Shop-Sitzung; Besitzer 27.12. «mach weiter bis keine token», «speichere alles … andere session macht weiter»; Zweig `claude/shop-ratgeber-2712`; Doku `dropship/nachtlauf-2712/README.md` Teil 8, Übergabe `dropship/UEBERGABE-2712.md`):**
+- **LIVE, zurückgelesen:** rund 440 von 763 Menü-Kategorien tragen eine Kaufberatung (am 01.01. die 22 grössten: Rucksäcke, Küche, Kinderschuhe, Babykleidung, Make-up, Licht …). Alle Kategorie-Texte und 646 Links geprüft; 17 Texte neu, weil die Ware seit den Räumungen Ende Dezember fehlt; Geschenkseiten ohne Weihnachten. 26 Kosmetik-Texte und 29 Namen ohne Wirkversprechen. Drohnen aus der Muse-Welle vom 29.12.: Sperr-Tags und 95 Weiterleitungen nachgetragen.
+- **Importsperre erweitert** (`automation/lib/recht_sperre.mjs`): Gasgeräte, Duftöle/Kleber/Harze, IPL auch im Beschreibungstext. 307 Prüfungen, Mutationsprobe 11 von 11.
+- **Beim Besitzer:** Helme ohne Prüfnachweis und vier politische Kleidungsstücke aus dem Verkauf? Elf harmlose Artikel aus der Drohnen-Welle zurückholen?
+- **Ungemessen:** Wirkung auf Google und Käufe; die französischen Kategorie-Texte sind älter als die deutschen.
+- **Lehre:** Räumt jemand eine Warengruppe, stimmen danach Kategorie-Texte und Menünamen nicht mehr: `guidecheck.mjs` und `aktivfrisch.mjs` fahren.
 **📌 2026-12-30 früh (geplante Aufgabe «Seitenfabrik abannews», erster Lauf; Grundlage: Besitzer 27.12. «ja mach alles»; Zweig `claude/lucid-volta-1nrpqc`; Protokoll `dropship/wachstum/fabrik-abannews.md`):**
 - **Google-Klicks von abannews.com: nicht messbar**, darum nichts vermehrt. Es fehlt ein eigenes, kostenloses OpenSEO-Projekt (nur mit dem Ja des Besitzers).
 - **Behoben:** Zwei Seiten waren von aussen nie erreichbar, weil eine alte Regel in `_redirects` auf eine andere Seite führte: die Übersicht der Mustertexte (`/vorlagen`) und der Zinseszins-Rechner (rund 14 800 Suchanfragen im Monat in der Schweiz).

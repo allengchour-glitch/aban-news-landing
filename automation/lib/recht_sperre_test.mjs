@@ -10,6 +10,12 @@ ja('laserpointer', 'Laserpointer mit USB-Ladefunktion und Lichteffekten', 'Laser
 ja('repeater', 'Handy-Signalverstärker für Zuhause', 'GSM Repeater 900 MHz', '4G Booster');
 ja('funkgeraet', 'UV-16PLUSpro Outdoor Funkgerät 10W', 'Walkie-Talkie mit Frequenz-Scanning', 'Outdoor Handfunkgerät 50 Mini Pilot Version', 'Mini-Walkie-Talkie-Set für Kinder (2 Stück)');
 ja('ipl', 'IPL-Haarentfernungsgerät für Damen', 'Laser-Epiliergerät für Ganzkörper', 'Haarentfernungsgerät mit Lichtimpuls-Technologie', 'Multifunktionaler Laser zur Haarentfernung', 'IPL Akne Entferner mit blauem Licht');
+ja('ipl', 'Haarentfernungsgerät mit Eispunkt-Kühlung');
+n++; assert.equal(rechtSperre({ title: 'Augenmassagegerät gegen dunkle Ringe', description: '<p>Dieses Gerät kombiniert IPL, RF und EMS.</p>' })[0]?.kennung, 'ipl');
+n++; assert.deepEqual(rechtSperre({ title: 'Kühlende Gelmaske', description: '<p>Angenehm nach IPL oder einem Sonnentag.</p>' }), []);
+ja('gasgeraet', 'Camping-Gaskocher faltbar', 'Gasbrenner für Outdoor', 'Tragbarer Gasheizer', 'Campingkocher für Gaskartuschen', 'Outdoor-Kocher gasbetrieben', 'Heizstrahler, gasbetrieben');
+ja('chemikalie', 'Ätherisches Öl Lavendel 10 ml', 'Duftöl-Set 8 × 10 ml', 'Sekundenkleber 20 g', 'Epoxidharz-Set kristallklar 500 ml', 'UV-Harz 100 g', 'Lackstift fürs Auto');
+nein('Gusseiserner Wok für den Gasherd', 'Tragbare Grillplatte für Gaskocher', 'Elektronischer Gasherd-Zünder', 'Glühzünder für Gasherde mit Anschlusskabel', 'Marine-Thema Nachtlicht aus Epoxidharz', 'Tablett aus Nussbaumholz und Epoxidharz, rechteckig', 'Bartpflege-Set mit ätherischen Ölen', 'Nagellackstift für Haustiere – 12er-Set', 'Biogaskocher-Modell', 'Zubehör für UV-Harz', 'Schutzfolie für Gasherd', 'Windschutz für Gaskocher', 'Topfring für Gasherd', 'Silikonform für Epoxidharz', 'Pigmente für Epoxidharz', 'Aroma-Diffuser für ätherische Öle', 'Halskette aus UV-Harz', 'Untersetzer aus Epoxidharz', 'Spirituskocher aus Edelstahl', 'Hobo-Kocher für Holz', 'Elektrischer Tischgrill 450 W', 'Duftlampe aus Keramik', 'UV-Lampe für Epoxidharz-Schmuck');
 ja('kontaktlinsen', 'Mini Series Tageskontaktlinsen – Gold-Powder', 'Farbige Kontaktlinsen');
 ja('fett', 'Kavitations- und Ultraschall-Körperpflegegerät', 'Ultraschall-Fett-weg-Armband aus Silikon');
 ja('nadelgeraet', 'Microneedling-Gerät DG04 mit zwei Akkus', 'Elektrisches Microneedling-Gerät für die Hautpflege');

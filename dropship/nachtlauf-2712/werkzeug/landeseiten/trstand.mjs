@@ -1,0 +1,3 @@
+import { g } from '../tk/g.mjs';
+const sl=(await g('{shopLocales{locale primary published}}')).shopLocales;console.log(JSON.stringify(sl));
+for(const h of process.argv.slice(2)){const {c}=await g('query($h:String!){c:collectionByHandle(handle:$h){id}}',{h});const t=(await g('query($i:ID!){t:translatableResource(resourceId:$i){fr:translations(locale:"fr"){key value outdated} it:translations(locale:"it"){key value outdated} en:translations(locale:"en"){key value outdated}}}',{i:c.id})).t;for(const l of ['fr','it','en'])if(t[l].length)console.log(h,l,t[l].map(x=>x.key+(x.outdated?'(alt)':'')+':'+x.value.replace(/<[^>]+>/g,' ').slice(0,60).replace(/\s+/g,' ')).join(' || '))}
