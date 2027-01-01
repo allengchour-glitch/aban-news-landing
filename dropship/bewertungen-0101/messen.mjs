@@ -9,7 +9,7 @@
 import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { shopifyGql } from '../../automation/lib/shopify_gql.mjs';
 import { shopifyClientSecret } from '../../automation/lib/shopify_secret.mjs';
-import { bewertung, seitenBefund, urteil } from './lib.mjs';
+import { bewertung, seitenBefund, urteil, sterneMetafeld, feldUrteil } from './lib.mjs';
 
 const GRENZE = Number(process.env.GRENZE || 25);
 const CACHE = process.env.BULK_CACHE || '/tmp/bewertungen_bulk.jsonl';
@@ -24,7 +24,7 @@ async function bulk(q) {
   }
   const lauf = (await q(`{currentBulkOperation(type:QUERY){status}}`)).currentBulkOperation;
   if (lauf && ['CREATED', 'RUNNING'].includes(lauf.status)) throw new Error('Es läuft schon eine Bulk-Abfrage — abwarten');
-  const inner = `{ products(query:"status:active") { edges { node { id handle title metafield(namespace:"judgeme", key:"review_widget_data"){ value } } } } }`;
+  const inner = `{ products(query:"status:active") { edges { node { id handle title jm: metafield(namespace:"judgeme", key:"review_widget_data"){ value } std: metafield(namespace:"reviews", key:"rating"){ value } stdc: metafield(namespace:"reviews", key:"rating_count"){ value } } } } }`;
   const m = (await q(`mutation($q:String!){bulkOperationRunQuery(query:$q){bulkOperation{id} userErrors{message}}}`, { q: inner })).bulkOperationRunQuery;
   if (m.userErrors?.length) throw new Error(JSON.stringify(m.userErrors));
   for (let i = 0; i < 120; i++) {
@@ -55,8 +55,8 @@ async function main() {
     const o = JSON.parse(z);
     if (!o.id || !o.id.includes('/Product/')) continue;
     aktiv++;
-    const b = bewertung(o.metafield?.value);
-    if (b) mit.push({ handle: o.handle, title: o.title, ...b });
+    const b = bewertung(o.jm?.value);
+    if (b) mit.push({ handle: o.handle, title: o.title, ...b, std: sterneMetafeld(o.std?.value, o.stdc?.value) });
   }
   mit.sort((a, b) => b.c - a.c);
   const summe = mit.reduce((s, x) => s + x.c, 0);
@@ -65,6 +65,14 @@ async function main() {
   console.log(`Bewertungen insgesamt: ${summe}`);
   console.log(`Davon mit 4 Sternen oder mehr: ${mit.filter((x) => x.a >= 4).length}`);
   console.log(`Mit mindestens 3 Bewertungen: ${mit.filter((x) => x.c >= 3).length}`);
+
+  // 🚨 Die eigentliche Ursache: Shopifys `structured_data`-Filter baut `aggregateRating` aus
+  // den Standard-Metafeldern `reviews.rating` und `reviews.rating_count`, nicht aus Judge.mes
+  // eigenem Feld. Darum je Produkt beides vergleichen.
+  const felder = new Map();
+  for (const x of mit) felder.set(feldUrteil(x, x.std), (felder.get(feldUrteil(x, x.std)) || 0) + 1);
+  console.log('\nShopify-Standardfelder `reviews.rating` / `reviews.rating_count`:');
+  for (const [k, v] of [...felder].sort((a, b) => b[1] - a[1])) console.log(`  ${v} ${k}`);
 
   const probe = mit.slice(0, GRENZE);
   console.log(`\nStichprobe der ${probe.length} meistbewerteten Produkte (Seite gelesen):`);
@@ -82,7 +90,8 @@ async function main() {
     const u = urteil(p, s);
     zahl.set(u.art, (zahl.get(u.art) || 0) + 1);
     const badge = s?.badge ? `Badge ${s.badge.a}/${s.badge.c}` : (http === 200 ? 'kein Badge' : `HTTP ${http}`);
-    console.log(`  ${u.art.padEnd(14)} ${String(p.c).padStart(3)} Bew. ${String(p.a).padStart(5)} ★  ${badge.padEnd(18)} ${p.handle}`);
+    const diag = s ? `${s.echt ? 'echt' : 'KEINE-SEITE'} ${s.bytes}B` : `http ${http}`;
+    console.log(`  ${u.art.padEnd(14)} ${String(p.c).padStart(3)} Bew. ${String(p.a).padStart(5)} ★  ${badge.padEnd(18)} ${diag.padEnd(16)} ${p.handle}`);
     await schlaf(1500);
   }
   console.log('\nZusammenfassung der Stichprobe:');
