@@ -5831,6 +5831,25 @@
    "termin_utc": "2027-01-07T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270108T0705": {
+   "basis_utc": "2027-01-08T07:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "2in1-olivenol-spruhflasche-mit-automatikversch-551296",
+   "handles": [
+    "2in1-olivenol-spruhflasche-mit-automatikversch",
+    "2in1-olivenol-spruhflasche-mit-automatikversch-551296",
+    "pid:15449429541249"
+   ],
+   "letzter_versuch": "2027-01-01T08:13:52Z",
+   "mc_ids": [
+    497398415
+   ],
+   "reserviert_um": "2027-01-01T08:13:52Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-08T07:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -6903,6 +6922,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-01T06:45:11Z",
+ "stand": "2027-01-01T08:14:15Z",
  "version": 1
 }

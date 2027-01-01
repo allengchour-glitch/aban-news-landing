@@ -23670,3 +23670,61 @@ gid://shopify/Product/15427282764161	tasche	Stofftasche «Bärn» mit Bär im Ä
 gid://shopify/Product/15427282928001	tasche	Stofftasche «Basel» mit Basilisk
 gid://shopify/Product/15427282960769	tasche	Stofftasche «Berner Sennenhund» mit Hundekopf
 gid://shopify/Product/15427283059073	tasche	Stofftasche «Bernhardiner» mit Fässchen
+gid://shopify/Product/15427284140417	tasche	Stofftasche «Feierabig» in Pinselschrift
+gid://shopify/Product/15427284238721	tasche	Stofftasche «Fondue» mit Caquelon und Gabeln
+gid://shopify/Product/15427284337025	tasche	Stofftasche «Gäll» Mundart-Spruch
+gid://shopify/Product/15427284435329	tasche	Stofftasche «Göpfertami» Mundart-Spruch
+gid://shopify/Product/15427284500865	tasche	Stofftasche «Grüezi mitenand» mit Schweizerkreuz
+gid://shopify/Product/15427284599169	tasche	Stofftasche «Hä?» Mundart-Spruch
+gid://shopify/Product/15427284697473	tasche	Stofftasche «Härzlech willkomm» in Handschrift
+gid://shopify/Product/15427284795777	tasche	Stofftasche «Heidi» mit Zöpfen
+gid://shopify/Product/15427284992385	tasche	Stofftasche «Matterhorn» im runden Emblem
+gid://shopify/Product/15447952195969	shirt	Familien-Sweatshirt mit kleinen Kürbissen, Ärmel in Grün und Rostrot
+gid://shopify/Product/15447953342849	shirt	Sweatshirt «mama» oder «mini» mit Regenbogen, Partnerlook
+gid://shopify/Product/15447960682881	kleid	Familien-Partnerlook: Shirtkleid und T-Shirt mit Farbstreifen
+gid://shopify/Product/15447964516737	jacke	Kapuzenjacke und weite Jogginghose in Grau, einzeln oder als Set
+gid://shopify/Product/15448035459457	bluse	Kurze Damenbluse mit herzförmigem Ausschnitt
+gid://shopify/Product/15448040407425	bluse	Gepunktete Damenbluse mit Schluppe und Puffärmeln
+gid://shopify/Product/15448104665473	pullover	Damenkapuzenpullover mit breitem Querstreifen
+gid://shopify/Product/15448106598785	shirt	Sweatshirt mit Kirschblüten-Zweig
+gid://shopify/Product/15448495063425	shirt	Sweatshirt «Love is love» mit Regenbogenherz, Mutter und Kind
+gid://shopify/Product/15448607195521	rock	Midirock mit ausgestelltem Saum und Knopfverschluss
+gid://shopify/Product/15448654217601	hose	Weite Damenhose mit hohem Bund und Kordelzug
+gid://shopify/Product/15448666538369	jacke	Kurze Damenjacke mit Kragen und Rückenriegel
+gid://shopify/Product/15448666734977	jacke	Plüschjacke für Damen mit Kuhflecken und Reissverschluss
+gid://shopify/Product/15448671027585	jacke	Kurze Kunstfelljacke für Damen mit Stehkragen
+gid://shopify/Product/15448675156353	jacke	Kurze Plüschjacke für Damen, beidseitig tragbar
+gid://shopify/Product/15448675451265	jacke	Kurze Bikerjacke in Lederoptik mit Plüschkragen, Dunkelgrün
+gid://shopify/Product/15448703271297	jacke	Offene Damenstrickjacke mit Lochmuster
+gid://shopify/Product/15448877007233	armband	Sportarmband mit Sensor und Lochband
+gid://shopify/Product/15448891261313	matte	Tastenkappen oder Tischmatte mit Musikmotiven
+gid://shopify/Product/15448902926721	ohrring	Damenohrringe mit runden Metallelementen
+gid://shopify/Product/15448928452993	kissen	Tischkissen aus Memoryschaum mit Armaussparung
+gid://shopify/Product/15449481412993	rasierer	Folienrasierer mit Trimmer und Akkustandsanzeige
+gid://shopify/Product/15449491145089	becher	Kaffeebecher to go 500 ml mit Trinkhalm
+gid://shopify/Product/15450550632833	stiefel	Hohe Herrenstiefel aus Kunstleder mit Zierschnürung
+gid://shopify/Product/15452708798849	buerste	Heizbare Rundbürste mit integriertem Glätteisen
+gid://shopify/Product/15454038753665	spiegel	Runder Wandspiegel mit Makramee und Holzperlen
+gid://shopify/Product/15454117364097	spiegel	Ovaler Wandspiegel mit verziertem Rahmen
+gid://shopify/Product/15454161797505	kissen	Nackenkissen aus Memoryschaum mit Kopfmulde
+gid://shopify/Product/15454247944577	rucksack	Stadtrucksack mit Klappdeckel und Steckverschluss
+gid://shopify/Product/15497430729089	rucksack	Trinkrucksack für Velo und Motorrad mit Seitentaschen
+gid://shopify/Product/15497430827393	rucksack	Lederrucksack für Herren mit grosser Fronttasche
+gid://shopify/Product/15497444622721	maske	Leitfähige Tuchmasken für das Gesicht im Fünferpack
+gid://shopify/Product/15497447047553	matte	Badematte in Bubble-Tea-Form, 50 × 63 cm
+gid://shopify/Product/15497456484737	schraubenzieher	Feinschraubenzieher-Set mit 128 Bits, 145-teilig
+gid://shopify/Product/15500199592321	matte	Badematte mit Schriftzug «natural», waschbar
+gid://shopify/Product/15500200018305	kissen	Beinkissen aus Memoryschaum zum Hochlagern
+gid://shopify/Product/15500459671937	maske	Peel-off-Gesichtsmaske mit Pinsel zum Auftragen
+gid://shopify/Product/15500542411137	hemd	Kurzarmhemd mit Reverskragen und Zweigmotiven
+gid://shopify/Product/15500676202881	uhr	Quarzuhr mit rechteckigem Gehäuse und Datumsfenster
+gid://shopify/Product/15500953944449	maske	Gesichtsmasken in Tablettenform mit 32 Stück pro Packung
+gid://shopify/Product/15500954632577	topf	Dampfgartopf aus Edelstahl mit zwei Einsätzen
+gid://shopify/Product/15500971442561	decke	Sofadecke mit Streifen und Quasten, 130 × 170 cm
+gid://shopify/Product/15501899366785	teppich	Flechtteppich, rund mit 80 cm Durchmesser
+gid://shopify/Product/15503078588801	uhr	Holzuhr mit abgerundeten Ecken und Gliederarmband
+gid://shopify/Product/15503148482945	hemd	Herrenhemd mit Gemälde-Druck in Grün und Orange
+gid://shopify/Product/15503149760897	kopfhoerer	Bluetooth-Sportkopfhörer mit Ohrbügeln und Ladeetui
+gid://shopify/Product/15504142434689	armband	Fitnessarmband mit Farbdisplay und Schrittzähler
+gid://shopify/Product/15504151380353	kissen	Badewannenkissen mit Kopf- und Rückenteil
+gid://shopify/Product/15504172319105	rucksack	Wanderrucksack aus gewachster Baumwolle
