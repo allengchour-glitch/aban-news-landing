@@ -1,3 +1,4 @@
+import {empire} from './empire.mjs'
 import {Spiel,hash,gueltig,lesen,oeffne,limit} from './server.mjs'
 import {Runde} from './raum.mjs'
 
@@ -18,6 +19,14 @@ export default {
   if(pfad==='/status'&&req.method==='GET')return antwort(200,'Menschheit 1',erlaubte.includes(o)?o:'')
   if(!erlaubte.includes(o))return antwort(403,'Herkunft')
   if(req.method==='OPTIONS')return antwort(200,'',o)
+  const stadt=pfad.match(/^\/empire\/([a-f0-9]{32})(\/neu)?$/)
+  if(stadt){
+   if(req.method!=='POST'||req.headers.get('Content-Type')!=='application/json')return antwort(400,'Format',o)
+   const budget=stadt[2]?env.NEUE:env.LOGIN
+   if(!(await budget.limit({key:'empire/'+(req.headers.get('CF-Connecting-IP')||'lokal')})).success)return antwort(429,'Bitte kurz warten.',o)
+   const ziel=env.STAEDTE.get(env.STAEDTE.idFromName('empire/'+stadt[1]))
+   return ziel.fetch(app?new Request(url,req):req)
+  }
   const id=pfad.slice(1)
   if(!gueltig(id))return antwort(404,'Unbekannte Stadt',o)
   const anlegen=req.method==='POST'
@@ -67,6 +76,7 @@ export class Insel{
  async fetch(req){
   const o=req.headers.get('Origin'),s=this.spiel
   const id=new URL(req.url).pathname.slice(1)
+  if(id.startsWith('empire/'))return empire(req,this.ctx,o)
   if(req.method==='POST'){
    let d
    try{d=await oeffne(await lesen(req.body,limit))}catch{return antwort(400,'Paket nicht lesbar',o)}
