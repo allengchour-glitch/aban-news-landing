@@ -54,6 +54,7 @@ jobs:
             automation/lib/shopify_gql.mjs
             automation/lib/shopify_secret.mjs
             automation/lib/shopify_host.mjs
+            dropship/codex-befunde-0101/lib.mjs
             dropship/bilder-0101/
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
@@ -113,4 +114,4 @@ jobs:
             tail -n 40 "$RUNNER_TEMP/protokoll.txt" 2>/dev/null || echo "kein Protokoll"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          [ "${{ steps.lauf.outputs.rc }}" = "0" ] || { echo "Lauf meldet Befund (Exit ${{ steps.lauf.outputs.rc }})"; exit 1; }
+          [ "${{ steps.lauf.outputs.rc || 9 }}" = "0" ] || { echo "Lauf meldet Befund (Exit ${{ steps.lauf.outputs.rc || 9 }}; 9 heisst: der Lauf brach vorher ab)"; exit 1; }
