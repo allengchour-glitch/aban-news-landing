@@ -390,3 +390,17 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 77. **Der Lieferant übersetzt «Strick» mit «Wool».** Wolle nur nennen, wenn eine Zusammensetzung dasteht.
 78. **Auch ein Hundepullover kann eine Markenkopie sein.** Vier weisse Balken am Ärmel oder «London England» auf Karo gehören nicht in den Shop.
 79. **Duftzugaben verstecken sich in der Auswahl.** «Weiss Set» war ein Diffuser mit Duftöl. Solche Sets im Foto der Ausführung ansehen.
+
+**Nachtrag Teil 15 (ab 22:40 Zürich): zeigt das Titelfoto, was geliefert wird?**
+
+- **Anlass:** Bei einer Hip-Hop-Uhr ohne Auswahl zeigte das Titelfoto die goldene, geliefert wird die schwarz-goldene. Rund 12 100 Artikel haben keine Auswahl.
+- **Verfahren** (`werkzeug/titelfotos/einfarb.mjs`, `einfarb_liste.py`, `farbgegen.py`, `farbblatt.py`): beim Lieferanten lesen, welche Ausführung unter der Artikelnummer steht, ihr Foto mit Titelfoto und Galerie vergleichen (Bildmodell und Farbverteilung je zur Hälfte), die Treffer als Tafel «Lieferant, Titelfoto, Vorschlag» von Hand durchsehen.
+- **Ergebnis der ersten 1 043 Artikel** (Text nennt mindestens zwei Farben): 751 mit genau einer Ausführung verglichen, **rund 290 Titelfotos ersetzt**. Häufig falsche Farbe (Mikrofon gold statt silber, Sofabezug schwarz statt gemustert, Rucksack grau statt schwarz), Rückseite, Verpackung oder Stoffstück statt Artikel.
+- **Nebenbei gefunden:** Artikel mit falschem Namen («Bühnenhintergrund» war eine Schärpe, «Rubbelbuch» nur der Stift, «Schmuckperlen» ein Anhänger, fünf «Hundemützen» waren Pullover, ein «Armband» eine 60 cm lange Halskette) und 20 Artikel, die vorsorglich auf Entwurf stehen.
+- **Läuft weiter:** Liste 2 (2 991 Artikel, Text nennt eine Farbe) und danach Liste 3 (7 380). Rund 10 Punkte je Artikel beim Lieferanten.
+- **Landekategorien dazu:** Jeans, Herrenuhren, Lockenstäbe, Gliederarmbänder, Stern-, Mond- und Kreuzschmuck, Kupfer- und Edelstahlarmbänder, Nachtlichter, Tier-Accessoires: rund 330 Namen, 150 Texte, rund 90 Artikel mit lesbarer Auswahl.
+- **Kategorieregeln angepasst** (`dropship/mode-taxonomie-2610`): Die nächtliche Sortierung kennt jetzt auch «mit Rissen», «Flicken», «gewaschen» (Herrenjeans) und «Paillettenkleid», «Glitzerkleid», «Tüllkleid» (Abendkleider). Sonst wären umbenannte Artikel aus ihren Kategorien gefallen.
+
+80. **Ohne Auswahl gilt: Das Titelfoto ist das Versprechen.** Gibt es nur eine Ausführung, muss genau sie vorne stehen.
+81. **Ein neuer Name braucht die Wörter, nach denen sortiert wird.** Vor dem Umbenennen ganzer Kategorien die Regel lesen oder erweitern.
+82. **«A» bis «L» waren zwölf Sternzeichen.** Codes in der Auswahl immer am Foto der Ausführung auflösen.

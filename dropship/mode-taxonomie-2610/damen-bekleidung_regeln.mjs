@@ -99,7 +99,7 @@ const KLEIDER_U = [
   U('damen-kleider-mini', 'Minikleider', [A('mini'), W('kurzes')]),
   U('damen-kleider-midi', 'Midikleider', [A('midi|mid-?length|mittellang|knielang')]),
   U('damen-kleider-maxi', 'Maxikleider', [A('maxi|bodenlang|knöchellang|longkleid|langkleid'), W('langes')]),
-  U('damen-kleider-abend', 'Abendkleider & festliche Kleider', [A('abend|ballkleid|ball-?kleid|gala|abschlussball|festkleid|festlich|prom(?![a-zäöüß])|brautjungfer|hochzeit|trauzeugin')]),
+  U('damen-kleider-abend', 'Abendkleider & festliche Kleider', [A('abend|ballkleid|ball-?kleid|gala|abschlussball|festkleid|festlich|prom(?![a-zäöüß])|brautjungfer|hochzeit|trauzeugin|cocktail|paillettenkleid|glitzerkleid|tüllkleid')]),
   U('damen-kleider-cocktail', 'Cocktail- & Partykleider', [A('cocktail|party|clubkleid')]),
   U('damen-kleider-business', 'Business- & Etuikleider', [A('business|büro|office|bleistift|etui|workwear')]),
   U('damen-kleider-sommer', 'Sommerkleider', [A('sommer')]),

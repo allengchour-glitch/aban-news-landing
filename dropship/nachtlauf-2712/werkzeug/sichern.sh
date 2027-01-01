@@ -163,3 +163,7 @@ for f in zusammen.mjs farbspalt.mjs; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/;
 for f in grossbild.mjs; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
 mkdir -p $Z/werkzeug/texte; for f in trend.py textmass.py wortweg.mjs vonhand.py; do [ -f $f ] && cp $f $Z/werkzeug/texte/; done
 for f in hp_tit.json ak_tit.json ak2_tit.json ks_tit.json ks2_tit.json gp_tit.json gp2_tit.json df_tit.json dft_tit.json bk_tit.json bkq_tit.json ts_tit.json tsq_tit.json ts3_tit.json rg_tit.json rgq_tit.json al_tit.json alq_tit.json kiq_tit.json vg_opt.json gpo_opt.json df_opt.json bk_opt.json ts_opt.json ts3_opt.json rg_opt.json al_opt.json kj_opt.json zs1.json trend_plan.json silber_plan.json eb6.json eb7.json eb8.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# Ergaenzung 02.01. nach Mitternacht Zuerich: zeigt das Titelfoto, was geliefert wird
+for f in einfarb.mjs einfarb_liste.py galgegen.py cjvbild.mjs mehrlive.mjs lebend.mjs; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
+for f in farbgegen.py farbblatt.py; do cp ../bildmodell/skripte/$f $Z/werkzeug/titelfotos/; done; cp ../bildmodell/skripte/einfarb_liste.py $Z/werkzeug/titelfotos/einfarb_gal.py
+for f in jn_tit.json uh_tit.json lst_tit.json sj_tit.json ku_tit.json nl_tit.json pr1_tit.json pr2_tit.json lst_opt.json sj_opt.json ku_opt.json nl_opt.json umz2_tag.json eb9.json eb10.json eb12.json eb13.json eb15.json eb16.json eb17.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
