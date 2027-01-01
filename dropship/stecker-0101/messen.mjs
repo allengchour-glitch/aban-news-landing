@@ -19,6 +19,15 @@ import { steckerUrteil } from '../../automation/lib/stecker_cj.mjs';
 import { istCj, cjNummer, istPid } from '../../automation/lib/cj_wache.mjs';
 
 const ZIELE = JSON.parse(readFileSync(process.env.ZIELE || new URL('./ziele.json', import.meta.url), 'utf8'));
+
+// Eine nackte Zahl ist für Shopify keine Kennung: sie braucht das Präfix.
+export function kennung(z) {
+  const t = String(z ?? '').trim();
+  if (!t) throw new Error('leere Produktkennung in der Zielliste');
+  if (t.startsWith('gid://shopify/Product/')) return t;
+  if (/^\d+$/.test(t)) return `gid://shopify/Product/${t}`;
+  throw new Error(`Produktkennung nicht lesbar: ${t}`);
+}
 const AUS = process.env.AUSGABE || new URL('./messung.json', import.meta.url).pathname;
 const CJ = 'https://developers.cjdropshipping.com/api2.0/v1/';
 const PAUSE = 1200;
@@ -49,7 +58,8 @@ const LESEN = `query($id:ID!){node(id:$id){... on Product{
 }}}`;
 
 const aus = [];
-for (const id of ZIELE) {
+for (const roh of ZIELE) {
+  const id = kennung(roh);
   const p = (await q(LESEN, { id })).node;
   if (!p) { console.error(`✗ ${id} nicht gefunden`); continue; }
   const vs = (p.variants?.nodes || []).map((v) => ({ id: v.id, sku: v.sku || '', titel: v.title, kaufbar: v.availableForSale }));
