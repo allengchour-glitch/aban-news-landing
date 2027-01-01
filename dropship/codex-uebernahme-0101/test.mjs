@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Prüfungen der Übernahme-Regeln. Ohne Netz. Aufruf: node dropship/codex-uebernahme-0101/test.mjs */
 import { strict as assert } from 'node:assert';
-import { unbelegt, pruefe, aenderung, quellen, textAus, normalisiere, BEHAUPTUNG, CH_LAGER } from './lib.mjs';
+import { unbelegt, pruefe, aenderung, quellen, textAus, normalisiere, seoTitelStand, BEHAUPTUNG, CH_LAGER } from './lib.mjs';
 
 let n = 0; const p = (name, fn) => { fn(); n++; };
 const produkt = (x = {}) => ({ id: 'gid://1', status: 'ACTIVE', title: 'Altes Kleid', descriptionHtml: '<p>Ein Kleid aus Baumwolle.</p>', tags: [], options: [], seo: { title: '', description: '' }, optionen: [], ...x });
@@ -116,5 +116,20 @@ p('Zweites Paket: numerische id wird zu Text', () => {
 p('Normalisierte Zeile geht durch die Prüfung', () => {
   const r = normalisiere({ id: '1', titel: 'Hemdkleid mit Punkten', seo_text: 'Hemdkleid mit Punkten. 30 Tage Rückgabe.' }, t => ({ title: t + ' | LuxeStyle CH' }));
   assert.ok(pruefe(r, produkt()).ok);
+});
+p('Leerer SEO-Titel zaehlt als Produkttitel (Shopify-Normalform)', () => {
+  assert.equal(seoTitelStand({ title: 'Hemdkleid mit Punkten', seo: { title: null } }), 'Hemdkleid mit Punkten');
+  assert.equal(seoTitelStand({ title: 'Hemdkleid mit Punkten', seo: { title: 'Eigener' } }), 'Eigener');
+  assert.equal(seoTitelStand({ title: 'Nur Titel' }), 'Nur Titel');
+});
+p('Rueckgelesenes Produkt mit leerem SEO-Titel gilt als im Soll', () => {
+  const e = { titel: 'Hemdkleid mit Punkten', seo_titel: 'Hemdkleid mit Punkten', seo_text: 'Ein Text.' };
+  const frisch = { title: 'Hemdkleid mit Punkten', seo: { title: null, description: 'Ein Text.' } };
+  assert.deepEqual(aenderung(e, frisch), {}, 'sonst meldet das Ruecklesen ewig eine Abweichung');
+});
+p('Abweichender SEO-Titel wird weiterhin erkannt', () => {
+  const e = { titel: 'Hemdkleid mit Punkten', seo_titel: 'Anderer Titel', seo_text: 'Ein Text.' };
+  const frisch = { title: 'Hemdkleid mit Punkten', seo: { title: null, description: 'Ein Text.' } };
+  assert.ok(aenderung(e, frisch).seo, 'ein echter Unterschied darf nicht verschwinden');
 });
 console.log(`${n} Prüfgruppen bestanden.`);
