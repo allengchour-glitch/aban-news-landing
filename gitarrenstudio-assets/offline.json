@@ -1,12 +1,12 @@
 {
-  "version": "b39ee595a66cb9410499",
-  "bytes": 170129805,
+  "version": "72e10d8c6c657f423356",
+  "bytes": 170133672,
   "count": 362,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 60709,
-      "sha256": "8a06d07507d96bd9ac72b4b1a3921f8199a60741d4d4bdb8ed5aa0f4ed3098a7"
+      "bytes": 60790,
+      "sha256": "d4acda9a1904d679b623be197009b95a4be245d8f11a1b55f09f4169ff5f43d2"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -375,13 +375,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus.css",
-      "bytes": 21631,
-      "sha256": "b4802a431a62d775457bc8564416fb76cd12e4064e0cc40cd80bbe1dbab90d34"
+      "bytes": 22359,
+      "sha256": "c639db8ae862360d9df0cd91eb6a69f7b98909f3a304d42fe752422ff5f58ac4"
     },
     {
       "url": "/gitarrenstudio-assets/fokus.js",
-      "bytes": 50246,
-      "sha256": "cb4f9c30e961beb830c8d889f120f3ed1c3293fadc078d0e1d5b034c59a38bc7"
+      "bytes": 53304,
+      "sha256": "9e6219094eb8929d839d5b65f4c0047c7761d577130d3e5a71dc43412f38c754"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",

@@ -298,3 +298,15 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
 @media(max-height:610px){
  #fokus #fWege button{min-height:41px;font-size:13px}
 }
+
+/* Den Wechsel zwischen Vormachen und Nachspielen direkt an der Pausentaste anbieten. */
+#fokus .fTasten #fNochmal{padding:3px 9px;gap:6px;font-size:13px;line-height:1.12;min-width:110px}
+#fokus #fNochmal span{white-space:normal;max-width:6.5em;text-align:center}
+#fokus .fTasten #fNochmal[aria-pressed=true]{color:#062520;background:var(--mint)}
+#fokus .fTasten #fNochmal svg{width:19px;flex-shrink:0}
+@media(max-width:385px),(orientation:landscape) and (max-width:810px){
+ #fokus .fTasten{gap:5px}
+ #fokus .fTasten #fNochmal{padding:3px;gap:3px;min-width:102px;font-size:12px}
+ #fokus .fTasten #fStart:has(+ #fNochmal:not([hidden])){padding:0 4px;gap:4px;font-size:14px}
+ #fokus .fTasten #fWeiter{padding:0;min-width:44px}
+}
