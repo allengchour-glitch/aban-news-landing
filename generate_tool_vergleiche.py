@@ -109,7 +109,10 @@ footer a{color:var(--muted)}
 .hubgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
 @media(max-width:560px){.hubgrid{grid-template-columns:1fr}}
 .hubgrid a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:600}
-.hubgrid a:hover{border-color:var(--amber)}"""
+.hubgrid a:hover{border-color:var(--amber)}
+:focus-visible{outline:3px solid #d97706;outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0;z-index:10000;background:#1c2530;color:#fff;padding:.7rem 1rem;border-radius:0 0 14px 0;font-weight:700;text-decoration:none}
+.skip:focus{left:0}"""
 
 
 def col(t):
@@ -143,9 +146,11 @@ def page(A, B):
 <meta name="theme-color" content="#d97706"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>{CSS}</style>
 </head><body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<script>document.addEventListener("DOMContentLoaded",function(){{var s=document.querySelector("a.skip");if(s&&document.body.firstChild!==s){{document.body.insertBefore(s,document.body.firstChild);}}}});</script>
 <header class="site"><div class="wrap"><a href="/" class="brand">aban news</a>
 <a href="/welche-ki-fuer-was.html" class="btn ghost">Tool-Finder</a></div></header>
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <section class="hero">
     <h1><span class="a">{e(A['name'])}</span> vs {e(B['name'])}</h1>
     <p>Ehrlicher Vergleich für DACH — Worth-it-Score, Preis, DSGVO. Kein Affiliate-Hype, redaktionelle Einschätzung von aban news.</p>
@@ -182,9 +187,11 @@ def hub(items, by):
 <meta name="theme-color" content="#d97706"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>{CSS}</style>
 </head><body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<script>document.addEventListener("DOMContentLoaded",function(){{var s=document.querySelector("a.skip");if(s&&document.body.firstChild!==s){{document.body.insertBefore(s,document.body.firstChild);}}}});</script>
 <header class="site"><div class="wrap"><a href="/" class="brand">aban news</a>
 <a href="/welche-ki-fuer-was.html" class="btn ghost">Tool-Finder</a></div></header>
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <section class="hero">
     <h1><span class="a">KI-Tool-Vergleiche</span></h1>
     <p>{len(items)} ehrliche Duelle für DACH — Worth-it-Score, Preis, DSGVO, klares Urteil. Such dein Paar:</p>
