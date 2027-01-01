@@ -155,6 +155,123 @@ export function stadt(node,waehle){
    O(welt===3?'#dd568a':'#399366',x+.22*h,h*.62,z-.05*h,h*.26,h*.28,h*.28)
   }
  }
+ // Lokale Koordinaten der Modellgruppen direkt in den Instanzpuffer übernehmen.
+ function modell(x,y,z,a,skalierung,zeichnen){
+  const alt=versatz
+  versatz=new T.Matrix4().makeRotationY(a).scale(new T.Vector3(skalierung,skalierung,skalierung)).setPosition(x,y,z)
+  zeichnen()
+  versatz=alt
+ }
+ const tuch=new T.BufferGeometry()
+ tuch.setAttribute('position',new T.Float32BufferAttribute([0,0,0,1,0,.05,0,1,0, 0,1,0,1,0,.05,0,0,0],3))
+ tuch.computeVertexNormals()
+ function segler(f){
+  B('#152e44',0,.06,0,1.44,.17,.43)
+  B(sand,0,.18,0,1.59,.105,.5)
+  for(const d of [-1,1]){
+   O(sand,.765*d,.183,0,.32,.09,.254)
+   B(f,0,.138,d*.246,1.56,.056,.048)
+  }
+  B('#934729',-.36,.28,0,.49,.15,.32)
+  B(stahl,0,.96,0,.045,1.58,.045)
+  teil(tuch,'#fff7d8',.036,.32,0,.81,1.29,1,0,true)
+  teil(tuch,f,-.036,.42,0,.71,1.04,1,Math.PI,true)
+  B(f,-.14,1.71,0,.28,.145,.029,0,true)
+ }
+ function gondel(){
+  B('#162134',0,.054,0,1.79,.16,.37)
+  for(const d of [-1,1]){
+   O(stahl,d*.91,.124,0,.37,.14,.18)
+   B(gold,d*1.146,.238,0,.057,.36,.045)
+   B('#b53241',d*.39,.216,0,.28,.155,.32)
+   B(gold,0,.128,d*.18,1.73,.045,.032)
+  }
+  B('#b77b44',.57,.22,.27,.067,.06,1.06,-.65)
+  B(sand,.72,.39,0,.16,.37,.2);O(sand,.72,.69,0,.12,.13,.12)
+  R(gold,.72,.78,0,.21,.055,.21)
+ }
+ function faehre(f){
+  B(stahl,0,.087,0,2.48,.2,.77)
+  O(sand,1.17,.215,0,.49,.23,.449)
+  B(sand,0,.26,0,2.58,.2,.85)
+  for(let j=0;j<2;j++){
+   B(f,-.13,.5+j*.39,0,2.12-.48*j,.35,.67)
+   for(let k=-3+j;k<=3-j;k++)B('#22485d',k*.273-.13,.52+j*.39,0,.215,.163,.69)
+   B(sand,-.13,.69+j*.39,0,2.28-.48*j,.062,.79)
+  }
+  B(stahl,-.59,1.22,0,.31,.28,.28);B(f,-.59,1.39,0,.31,.081,.28)
+  B(stahl,.27,1.32,0,.033,.49,.033)
+  B(gold,.27,1.54,0,.091,.088,.088,0,true)
+ }
+ function anleger(d,rot){
+  B('#845338',12.78*d,-.11,0,2.46,.29,2.78)
+  for(let j=-6;j<=6;j++)B(j%2?'#c89061':'#b78059',d*(12.78+j*.18),.064,0,.17,.07,2.77)
+  for(const v of [-1,1])for(const k of [-1,1])B('#6a392a',d*12.78+v,-.074,k*1.26,.16,1.23,.16)
+  modell(12.69*d,.106,0,d*Math.PI*.5,1,()=>{
+   if(welt===3){
+    for(const k of [-1,1]){
+     B('#e74129',k*.65,.94,0,.16,1.86,.16)
+     B(stahl,k*.65,.19,0,.2,.39,.2)
+     O('#ffb542',k*.92,1.45,0,.124,.19,.124,0,true)
+    }
+    B('#ec3820',0,1.36,0,1.8,.115,.13);B('#ef4723',0,1.87,0,2.16,.17,.2)
+    B(stahl,0,2.01,0,2.34,.134,.23);B(gold,0,1.6,0,.25,.37,.15)
+   }else if(welt===7){
+    for(let i=0;i<14;i++){
+     const a=i*tau/14
+     B(i%2?see:'#ff8bff',.88*Math.cos(a),1+.88*Math.sin(a),0,.23,.23,.41,a,true)
+    }
+    B(stahl,0,.12,0,1.9,.22,.82);O(see,0,1,0,.39,.39,.39,0,true)
+   }else{
+    B('#994737',0,.42,.22,1.42,.79,.88)
+    B('#ffddae',0,.846,.22,1.6,.11,1.06)
+    for(const k of [-1,1]){
+     B(stahl,.646*k,1.16,.53,.079,.82,.075)
+     B('#512e2c',.52*k,.29,-.65,.114,.58,.104)
+     B(gold,.52*k,.59,-.65,.39,.083,.37)
+    }
+    for(let i=-3;i<=3;i++){
+     B(i%2?sand:rot,.24*i,1.6,.23,.237,.152,1.22)
+     B(i%2?sand:rot,.24*i,1.47,-.36,.238,.17,.06)
+     O([gold,'#f44f41','#90d759'][Math.abs(i)%3],.18*i,1.014,0,.097,.126,.09)
+    }
+   }
+  })
+ }
+ function hafen(rot){
+  for(const d of [-1,1]){
+   anleger(d,rot)
+   // Freie Fahrrinne für das motorisierte Boot zwischen Kai und Reede.
+   modell(4.64*d,-.646,10.63,-.42*d,.93,()=>{
+    if(welt===6)gondel()
+    else if(d===1&&[1,2,7].includes(welt))faehre(welt===2?'#ff9425':rot)
+    else segler(d===1?rot:'#ef5745')
+   })
+   modell(3.55*d,-.646,-9.51,.51*d,.82,()=>{
+    if(welt===6)gondel()
+    else if(d===1)segler(rot)
+    else faehre(welt===0?'#4798e1':rot)
+   })
+   // Markierungsbojen und unterbrochene Schaumkronen.
+   for(const z of [-6,6]){
+    const x=d*9.26
+    R(stahl,x,-.589,z,.21,.091,.21)
+    teil(dach,z<0?'#ff6846':'#50e98e',x,-.366,z,.154,.377,.154)
+    O(sand,x,-.134,z,.071,.073,.071,0,true)
+   }
+   // Blumenrabatten an der Promenade und zwei Schwäne am Brunnen.
+   for(let k=-2;k<=2;k++){
+    const x=d*(2.4+.13*k),z=1.34+.25*k
+    O('#287750',x,.19,z,.212,.14,.185)
+    for(let j=0;j<2;j++)O(j?gold:rot,x+.083*j,.314,z+.095*j,.079,.082,.074)
+   }
+   const x=1.33*d,z=1.95+d*.24
+   O('#fff5cd',x,.201,z,.251,.096,.136)
+   B(sand,x+.151*d,.3,z,.073,.236,.071)
+   O(sand,x+.165*d,.434,z,.099,.085,.082)
+   B('#ff803c',x+.258*d,.412,z,.112,.059,.067)
+  }
+ }
  function szene(){
   weg(insel);weg(zentrum);welt=s.welt;seed=welt+876
   const [wasser,land,rot]=klima[welt]
@@ -211,13 +328,14 @@ export function stadt(node,waehle){
   for(const d of [-1,1]){
    B(stahl,d*11,-.13,0,5.8,.28,1.13)
    for(let i=0;i<3;i++)B(sand,d*(9+i*2),-.3,0,.32,.8,1.26)
-   for(let k=0;k<5;k++)for(const v of [-1,1]){
+   for(let k=0;k<3;k++)for(const v of [-1,1]){
     B('#744333',d*(8.92+k*1.14),-.19,v*.53,.15,1.15,.15)
     B(sand,d*(8.92+k*1.14),.38,v*.53,.165,.08,.165)
    }
-   for(const v of [-1,1])B('#a97750',d*11.2,.25,v*.53,4.7,.054,.053)
+   for(const v of [-1,1])B('#a97750',d*10.13,.25,v*.53,2.5,.054,.053)
    for(let j=0;j<23;j++)B('#a98a77',d*(8.7+j*.22),.04,0,.09,.06,1.01)
   }
+  hafen(rot)
   for(let j=0;j<34;j++){
    const r=3.05+los()*1.46,[x,z]=P(j*18/34,r)
    if(Math.abs(z)>.65&&z>-.6)gruen(x,z,.74+los()*.82)
