@@ -69,3 +69,4 @@
 2026-12-29T20:17:34.989Z	metricool:492822343	gps-haustier-tracker-fur-katzen-und-hunde-180928
 2026-12-30T20:26:30.632Z	metricool:494892411	kabelloses-maus-und-tastatur-set-47eff1
 2026-12-31T20:26:35.636Z	metricool:496798428	kurze-steppjacke-mit-gerafftem-rundhals-627100
+2027-01-01T20:26:28.327Z	metricool:498310385	mini-projektor-1080p-yg300-kompakt-leicht-e96804
