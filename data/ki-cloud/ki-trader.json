@@ -1256,6 +1256,30 @@
     "btc": 49938.203125,
     "eth": 1594.556884765625
    }
+  },
+  {
+   "stand": "2026-12-31",
+   "zeit": "2027-01-01T12:53:44+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 755,
+   "kosten_usd": 0.021792,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Übergeordneter Abwärtstrend ist intakt: 90 T. -41,6 %, Kurs 27–29 % unter dem 150- und 200-Tage-Schnitt und 7,8 % unter dem 50-Tage-Schnitt. Kurzfristig hat sich der Kurs stabilisiert, nach dem Tief bei 43'018 bildet er höhere Tiefs um 48–50k. Angst&Gier 19 und MVRV 1,00 sprechen für eine Bodenzone. Das Funding ist moderat. Ich halte die kleine Long-Position unverändert, weil eine Änderung Gebühr kostet und kein klares neues Signal vorliegt.",
+    "sicherheit": 0.35
+   },
+   "eth": {
+    "position": 0.15,
+    "begruendung": "ETH ist relativ stärker als BTC: Der Kurs liegt wieder am 50-Tage-Schnitt (+0,1 %), über 7 T. +2,4 %, mit höheren Tiefs seit 1'328. MVRV 0,84 signalisiert Unterbewertung, die Stimmung ist extrem ängstlich. Der langfristige Trend bleibt klar negativ (-21 bis -24 % unter den langen Schnitten). Deshalb bleibt die moderate Long-Position unverändert, ohne Gebühr für eine Anpassung.",
+    "sicherheit": 0.38
+   },
+   "kommentar": "Beide Positionen bleiben unverändert: BTC +0,10, ETH +0,15. Bärenmarkt mit Stabilisierung und extremer Angst. Aufstocken erst, wenn BTC den 50-Tage-Schnitt zurückerobert. Bei einem Rückfall von BTC unter 46k bzw. ETH unter 1'450 auf flach gehen.",
+   "kurse": {
+    "btc": 49323.1875,
+    "eth": 1597.609375
+   }
   }
  ]
 }
