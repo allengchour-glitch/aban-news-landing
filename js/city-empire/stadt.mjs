@@ -9,6 +9,25 @@ export function stadt(node,waehle){
  const sc=new T.Scene(),cam=new T.OrthographicCamera(-10,10,10,-10,.1,125)
  const licht=new T.DirectionalLight(0xffdfa7,.8),himmel=new T.HemisphereLight(0xfffaff,0x928299,.88)
  licht.position.set(-10,16,6);sc.add(licht,himmel)
+ // Die Sonne steht fest. Ein Kameraschwenk braucht keine neue Schattenkarte.
+ const klein=navigator.deviceMemory<=2||gl.capabilities.maxTextureSize<2048
+ const weichlicht=gl.shadowMap
+ weichlicht.enabled=!klein;weichlicht.autoUpdate=false;weichlicht.type=T.PCFSoftShadowMap
+ licht.castShadow=!klein
+ licht.shadow.mapSize.set(1024,1024)
+ Object.assign(licht.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:42})
+ licht.shadow.camera.updateProjectionMatrix()
+ licht.shadow.bias=-.00045;licht.shadow.normalBias=.031
+ sc.fog=new T.Fog('#9cd4e6',36,54)
+ const dunst=new T.Color('#93c7d7'),nachtluft=new T.Color('#313259')
+ let schattenphase=-1
+ function beleuchten(gruppe){
+  gruppe.traverse(o=>{
+   if(!o.isInstancedMesh||o.material===hell)return
+   o.castShadow=true;o.receiveShadow=true
+  })
+  weichlicht.needsUpdate=true
+ }
  const box=new T.BoxGeometry(),rund=new T.CylinderGeometry(1,1,1,32),baum=new T.IcosahedronGeometry(1,0),dach=new T.ConeGeometry(1,1,6)
  const farbe=new T.MeshLambertMaterial(),hell=new T.MeshBasicMaterial()
  // Texturen einmal zeichnen. Auch in der Nahansicht braucht ein Fenster kein eigenes Mesh.
@@ -30,7 +49,7 @@ export function stadt(node,waehle){
    g.fillStyle='#ffffff59';g.fillRect(u,v,46,3)
   }
  })
- const fenster=new T.MeshLambertMaterial({map:raster,emissiveMap:raster,emissive:0xffffff,emissiveIntensity:.15})
+ const fenster=new T.MeshPhongMaterial({specular:0x819ab5,shininess:16,map:raster,emissiveMap:raster,emissive:0xffffff,emissiveIntensity:.15})
  const becken=new T.CircleGeometry(22,80);becken.rotateX(-Math.PI/2)
  const wasserbild=muster(512,(g,n)=>{
   const rand=g.createRadialGradient(256,256,0,256,256,256)
@@ -42,7 +61,26 @@ export function stadt(node,waehle){
   }
  })
  const meer=new T.Mesh(becken,new T.MeshLambertMaterial({map:wasserbild}))
- meer.position.y=-.66;sc.add(meer)
+ // Zwei gegenläufige Wellenmuster brechen das Sonnenlicht auf dem Wasser.
+ const fluss={value:0},strahl={value:new T.Color()},richtung={value:new T.Vector2()}
+ meer.material.onBeforeCompile=shader=>{
+  Object.assign(shader.uniforms,{fluss,strahl,richtung})
+  shader.fragmentShader='uniform float fluss;uniform vec3 strahl;uniform vec2 richtung;\n'+shader.fragmentShader
+   .replace('#include <map_fragment>',`
+    vec2 u=vUv-.5;
+    float quer=dot(u,vec2(richtung.y,-richtung.x));
+    float tiefe=dot(u,richtung);
+    float w=sin(u.x*76.+u.y*271.+fluss*1.6)+sin(u.y*391.-fluss*2.2+sin(u.x*97.));
+    vec2 bruch=vec2(.0015*w,.002*w);
+    diffuseColor*=texture2D(map,vUv+bruch);
+   `)
+   .replace('#include <emissivemap_fragment>',`
+    float funkeln=smoothstep(1.12,1.98,w);
+    float bahn=1.-smoothstep(.01,.18,abs(quer-.096+w*.003));
+    totalEmissiveRadiance+=strahl*(.042+funkeln*.49)*bahn*smoothstep(-.07,.21,tiefe);
+   `)
+ }
+ meer.receiveShadow=true;meer.position.y=-.66;sc.add(meer)
  const tmp=new T.Object3D(),c=new T.Color(),stapel=new Map()
  // Nur die Teile des aktuell entstehenden Gebäudes werden bewegt.
  let versatz=null,feldNr=-1,bauplatz=-1
@@ -312,7 +350,7 @@ export function stadt(node,waehle){
     haus(x,z,1.28,h,'#536787',0)
    }
   }
-  insel=fertig();insel.add(grund);sc.add(insel)
+  insel=fertig();insel.add(grund);beleuchten(insel);beleuchten(zentrum);sc.add(insel)
  }
  function ausbau(){
   weg(stufen);seed=719;bauteile.length=0
@@ -387,7 +425,7 @@ export function stadt(node,waehle){
   }
   feldNr=-1
   if(s.bahn)for(let i=0;i<2;i++)haus(2.7-i*5.4,-.8,.81,1.02,'#ff9e45',0)
-  stufen=fertig();sc.add(stufen)
+  stufen=fertig();beleuchten(stufen);sc.add(stufen)
  }
  // Fester Mast, schwenkbarer Ausleger, eigenes Hubseil und Last.
  const kran=new T.Group()
@@ -455,7 +493,7 @@ export function stadt(node,waehle){
    }
    splitter.instanceMatrix.needsUpdate=true
   }
-  if(u>=1){effekt=null;kran.visible=false;bauplatz=-1;bauteile.length=0}
+  if(u>=1){weichlicht.needsUpdate=true;effekt=null;kran.visible=false;bauplatz=-1;bauteile.length=0}
  }
  // Alle Schilder teilen sich eine Textur und werden zusammen gezeichnet.
  const labels=[],atlas=document.createElement('canvas'),kachel=document.createElement('canvas')
@@ -749,8 +787,14 @@ export function stadt(node,waehle){
   if(effekt)ablauf(t)
   const tempo=1-Math.exp(-Math.min(dt,80)*.0032)
   entwicklung+=(wachstum-entwicklung)*tempo;zentrum.scale.y=entwicklung
+  const phase=Math.round(entwicklung*6)+(effekt?.bau?10+Math.min(4,Math.floor((t-effekt.t)/430))*10:0)
+  if(phase!==schattenphase){weichlicht.needsUpdate=true;schattenphase=phase}
   abend+=(lichtziel-abend)*tempo
-  himmel.intensity=.64-.25*abend;licht.intensity=.62-.3*abend
+  sc.fog.color.copy(dunst).lerp(nachtluft,abend)
+  fluss.value=spar?0:zeit
+  strahl.value.copy(sonne).lerp(mond,abend)
+  richtung.value.set(Math.sin(winkel),-Math.cos(winkel))
+  himmel.intensity=.67-.26*abend;licht.intensity=.69-.32*abend
   licht.color.copy(sonne).lerp(daemmerung,Math.min(1,abend*2)).lerp(mond,Math.max(0,abend*2-1))
   fenster.emissiveIntensity=.14+.58*abend
   lampen.visible=abend>.14;lampen.material.opacity=abend
@@ -842,7 +886,7 @@ export function stadt(node,waehle){
   const v=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-.2),new T.Vector3())
   if(v&&Math.hypot(v.x,v.z)>5.5&&Math.hypot(v.x,v.z)<8.6)waehle((Math.round(Math.atan2(v.x,v.z)*18/tau)+18)%18)
  }
- node.addEventListener('webglcontextrestored',()=>{neu=true})
+ node.addEventListener('webglcontextrestored',()=>{weichlicht.needsUpdate=true;neu=true})
  requestAnimationFrame(bild)
  return {anzeigen,feiern(){if(!spar){halt=false;feier=performance.now();zoom=zoomZiel=1;neu=true}},
   ansehen(i){umsehen();rueckkehr+=2000;ziel=naechsterWinkel(-A(i));zoom=2.02;höhe=.77;neu=true},
