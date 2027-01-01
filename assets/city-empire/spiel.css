@@ -67,3 +67,11 @@ dialog::backdrop{background:#0412209e}
  .menue>.gold{min-height:42px}
  .paar>*{font-size:13px}
 }
+#freunde{background:linear-gradient(155deg,#227378,#124557);border-color:#60dfcc;color:#eefffc;box-shadow:inset 0 -3px #062936}
+#neu,#freunde{font-size:clamp(14px,4vw,17px);min-height:50px}
+@media(orientation:landscape) and (max-height:420px){
+ #start{overflow-y:auto;justify-content:safe center;pointer-events:auto}
+ #start .logo{margin-top:48px}
+ #start .menue{padding-bottom:16px}
+ #neu,#freunde{font-size:14px;min-height:44px}
+}

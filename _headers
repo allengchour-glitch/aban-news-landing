@@ -333,13 +333,13 @@
 /city-empire
   ! Content-Security-Policy
   ! X-Frame-Options
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' data:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://peerjs.92k.de wss://peerjs.92k.de; frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' data:; connect-src 'self' https://menschheit-inseln.allengchour.workers.dev https://0.peerjs.com wss://0.peerjs.com https://peerjs.92k.de wss://peerjs.92k.de; frame-ancestors 'self'; object-src 'none'; base-uri 'self'
   X-Frame-Options: SAMEORIGIN
 
 /city-empire.html
   ! Content-Security-Policy
   ! X-Frame-Options
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' data:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://peerjs.92k.de wss://peerjs.92k.de; frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' data:; connect-src 'self' https://menschheit-inseln.allengchour.workers.dev https://0.peerjs.com wss://0.peerjs.com https://peerjs.92k.de wss://peerjs.92k.de; frame-ancestors 'self'; object-src 'none'; base-uri 'self'
   X-Frame-Options: SAMEORIGIN
 
 /kritzelblitz
