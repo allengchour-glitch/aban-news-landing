@@ -2,6 +2,10 @@
 # Format: <from>  <to>  <status>
 # https://developers.cloudflare.com/pages/configuration/redirects/
 
+# Alter Entwurf der Startseite
+/v2.html          /                     301
+/v2               /                     301
+
 # Pretty URLs (no .html in URLs that users might type)
 /hype             /hype-filter.html     301
 /anti-hype        /anti-hype-texten.html  301
