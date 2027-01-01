@@ -11,7 +11,7 @@ function links(key,form){
   const bund=Number(tab[key][6-Math.floor(nr)]),x=64.8*2**(-bund/12)+.75;
   return {x,y:(nr-3.5)*(1.10-.40*x/64.8),z:1.14,breite:nr%1?1:0};
  });
- return Links.etude({dx:0,dy:0,ziele});
+ return Links.etude({dx:0,dy:key==='G7' ? .5 : 0,ziele});
 }
 function haltung(k,form){
  const key=form||k;

@@ -136,12 +136,20 @@ window.FokusMeister=(()=>{
  }
  function ergebnis(k,plan,r){
    const wert=FokusFeedback.auswerten(plan,r.zeiten,k.pruefung);
-   if(!r.griffe||!wert.anzahl||wert.art==='versatz')return wert;
+   if(!wert.anzahl||wert.art==='versatz')return wert;
+   const pruefeBeide=k.wechsel&&!k.kapo&&plan.bars.every(g=>FokusPlan.formen[g]);
+   if(k.wechsel&&wert.ok){
+     const abstand=Math.round(1000*(r.zeiten[1]-r.zeiten[0]-8*plan.step));
+     wert.kurz=abstand===0?'Wechsel im Puls':'Abstand · '+Math.abs(abstand)+' ms '+(abstand>0?'länger':'kürzer');
+     wert.rat=pruefeBeide?'Beide Akkorde im Takt. Lass die Hand beim Wechsel locker.':
+       'Beide Einsätze im Puls. Hier prüfe ich nur das Timing.';
+   }
+   if(!r.griffe&&!pruefeBeide)return wert;
    let erkannt=0;
    for(let i=0;i<2;i++){
      const ziel=plan.bars[i],zeit=i*8*plan.step;
      const j=r.zeiten.findIndex(t=>Math.abs(t-zeit)<Math.min(.16,.45*plan.step));
-     const klang=r.griffe[j];
+     const klang=r.griffe?.[j];
      if(!klang||klang==='?')continue;
      if(klang!==ziel){
        return {...wert,ok:false,art:'griff',fehlerIndex:i*8,kurz:'Takt '+(i+1)+' · '+klang+' statt '+ziel,
@@ -149,6 +157,8 @@ window.FokusMeister=(()=>{
      }
      erkannt++;
    }
+   if(wert.ok&&pruefeBeide&&erkannt<2)return {...wert,ok:false,art:'unklar',
+     kurz:'Im Puls · '+erkannt+'/2 Griffe erkannt',rat:'Lass beide Akkorde klar ausklingen. Ich konnte den Klang nicht sicher zuordnen.'};
    if(wert.ok)wert.kurz+=' · '+erkannt+'/2 Griffe erkannt';
    return wert;
  }
