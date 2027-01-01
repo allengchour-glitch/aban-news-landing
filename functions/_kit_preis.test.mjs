@@ -512,6 +512,14 @@ for (const [name, code, variable, produkte] of [
   ['en/shop', englisch, 'ABAN_SHOP_EN', [enA, enB]],
 ]) {
   const html = seite(name);
+  // Cloudflare kann vor dem nächsten Skript nach einer Mailadresse
+  // die blockierende Entschlüsselung einfügen.
+  const vorKontakt = html.split(/mailto:|\/cdn-cgi\/l\/email-protection|email-decode\.min\.js/i, 1)[0];
+  pruefe(vorKontakt.includes(code), name + ' zeigt die Karten vor der E-Mail-Hilfe');
+  const vorStart = html.slice(0, html.indexOf(code));
+  const ersatz = /<div [^>]*id="shop">([\s\S]*?)<\/div>/.exec(vorStart);
+  pruefe(vorStart.includes('id="shop-hinweis"') && ersatz && ersatz[1].includes('JavaScript') &&
+    !ersatz[1].includes('buy.stripe.com'), name + ' hat vor dem Start einen Hinweis ohne Direktkauf');
   const katalog = /<script id="shop-katalog">([\s\S]*?)<\/script>/.exec(html);
   pruefe(katalog && katalog.index < html.indexOf(code) && !html.includes('src="/js/shop-config'),
     name + ' lädt den Katalog vor dem Client ohne Skriptabruf');

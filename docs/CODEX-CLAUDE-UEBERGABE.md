@@ -1,5 +1,26 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Shopkarten vor der E-Mail-Hilfe anzeigen
+
+GEMESSEN am 01.01.2027 in Chromium mit Kopien von `/shop` und `/en/shop`.
+Cloudflare setzte `email-decode.min.js` vor den eingebetteten Katalog.
+Solange die Antwort im Test ausblieb, erschien kein Kaufknopf und der
+Browser fragte die Produktdatei gar nicht ab. Ein Ausfall bei Kunden
+oder ein entgangener Verkauf ist damit nicht belegt.
+
+Katalog und Anzeige starten jetzt direkt nach dem Kartenbereich, vor
+der Kontaktadresse. GEMESSEN im lokalen Test bei 320, 390 und 1440 Pixeln
+Breite. Auch wenn beide Antworten ausblieben, erschienen alle 32 deutschen
+und 20 englischen Kaufziele mit den Preisen aus dem jeweiligen Export.
+Nach Freigabe der Antworten blieben die Ziele gleich. Ohne JavaScript
+erklärt ein Hinweis, wie sich die Angebote laden lassen.
+
+Zur Gegenprobe beide Seiten mit angehaltener E-Mail-Hilfe und
+Produktdatei öffnen, dann beide Antworten freigeben. Bleiben Karten
+aus, die Reihenfolge im ausgelieferten HTML prüfen und den Katalog samt
+Anzeige wieder vor die erste Kontaktadresse setzen. Danach
+`node functions/_kit_preis.test.mjs` und die Browserprobe wiederholen.
+
 ## Kit-Download ohne Produktinhalt stoppen
 
 GEMESSEN am 01.01.2027 mit Kopien der öffentlichen Rückkehrseiten und
