@@ -39,15 +39,19 @@ async function seite(n, filter) {
   return null;
 }
 
-// Liest alle Seiten zu einem Filter. Gibt auch zurueck, WARUM die Schleife endete:
-// `leer` / `teilseite` sind ein echtes Ende, `grenze` heisst abgeschnitten.
+// Liest alle Seiten zu einem Filter. Gibt auch zurueck, WARUM die Schleife endete.
+// 🚨 Nur `teilseite` ist ein sicheres Ende: eine angebrochene letzte Seite kann keine
+// Grenze sein. Eine LEERE Seite nach genau 50 000 Datensaetzen ist dagegen Judge.mes
+// undokumentierte Grenze — die sah am 1.1. aus wie das Ende der Liste und war keines.
+// Darum heisst sie `api-grenze`, nicht `leer`.
+const API_GRENZE = 50000;
 async function lesen(filter, laut) {
   const aus = [];
   let grund = 'grenze';
   for (let n = 1; n <= MAX_SEITEN; n += 1) {
     const d = await seite(n, filter);
     const rs = d?.reviews ?? [];
-    if (!rs.length) { grund = 'leer'; break; }
+    if (!rs.length) { grund = aus.length >= API_GRENZE ? 'api-grenze' : 'leer'; break; }
     aus.push(...rs);
     if (laut && n % 20 === 0) console.log(`  … ${aus.length} Bewertungen gelesen`);
     if (rs.length < 100) { grund = 'teilseite'; break; }
@@ -59,7 +63,10 @@ const { liste: alle, grund: ENDE } = await lesen(null, true);
 
 const z = zaehlen(alle);
 console.log(`\nGelesen: ${z.gesamt} Bewertungen (Judge.me, Shop ${DOMAIN.replace(/^[^.]+/, '***')})`);
-console.log(`Schleife endete: ${ENDE}` + (ENDE === 'grenze' ? '  🚨 ABGESCHNITTEN — MAX_SEITEN erhoehen!' : '  (echtes Ende der Liste)'));
+console.log(`Schleife endete: ${ENDE}`
+  + (ENDE === 'grenze' ? '  🚨 ABGESCHNITTEN — MAX_SEITEN erhoehen!' : '')
+  + (ENDE === 'api-grenze' ? '  🚨 ABGESCHNITTEN an Judge.mes 50000er Grenze — mit GEGENTEST=2 teilen!' : '')
+  + (ENDE === 'teilseite' || ENDE === 'leer' ? '  (echtes Ende der Liste)' : ''));
 console.log(`  echte Kaeuferbewertungen : ${z.echt}`);
 console.log(`  eingespielt (Lieferant)  : ${z.eingespielt}`);
 console.log(`  von Hand bestaetigt      : ${z['von-hand']}`);
@@ -103,7 +110,7 @@ if (process.env.GEGENTEST === '1') {
     const { liste, grund } = await lesen({ rating: r }, false);
     const zr = zaehlen(liste);
     summe += zr.gesamt;
-    if (grund === 'grenze') abgeschnitten = true;
+    if (grund === 'grenze' || grund === 'api-grenze') abgeschnitten = true;
     if (zr.echt) echtJeStern.push(`${r}★: ${zr.echt}`);
     console.log(`  ${r}★ ${String(zr.gesamt).padStart(6)}  echt ${zr.echt}  (Ende: ${grund})`);
   }
@@ -119,4 +126,50 @@ if (process.env.GEGENTEST === '1') {
     console.log(`  Hinweis: ${z.gesamt - summe} Bewertungen ohne Sternzahl 1–5.`);
   }
   if (echtJeStern.length) console.log(`  Echte je Stern: ${echtJeStern.join(', ')}`);
+}
+
+// ── Zweite Teilung: rating × published ───────────────────────────────────────
+// Laeuft eine Sternzahl allein schon in die Grenze (5★ am 1.1.: 50 000 und leere
+// Seite), braucht es ein zweites Merkmal. `published` ist das einzige weitere
+// Listenmerkmal der API. Bleibt jede der zehn Teilmengen unter der Grenze, ist
+// die Summe die ECHTE Gesamtzahl — und die echten Kaeuferbewertungen darin sind
+// lueckenlos gezaehlt.
+if (process.env.GEGENTEST === '2') {
+  console.log('\n── Teilung rating × published ──');
+  let summe = 0;
+  let echt = 0;
+  let abgeschnitten = false;
+  const gesehen = new Set();
+  const echteZeilen = [];
+  for (const r of [1, 2, 3, 4, 5]) {
+    for (const pub of ['true', 'false']) {
+      const { liste, grund } = await lesen({ rating: r, published: pub }, false);
+      const zr = zaehlen(liste);
+      summe += zr.gesamt;
+      if (grund === 'grenze' || grund === 'api-grenze') abgeschnitten = true;
+      for (const rev of liste) {
+        if (gesehen.has(rev.id)) continue;
+        gesehen.add(rev.id);
+        const u = urteil(rev);
+        if (u.echt) {
+          echt += 1;
+          const t = rev.product_title || rev.product_handle
+            || (rev.product_external_id ? `Produkt ${rev.product_external_id}` : 'Shop-Bewertung');
+          echteZeilen.push(`    ${rev.rating}★ ${String(rev.created_at).slice(0, 10)} ${rev.source}/${rev.verified} ${String(t).slice(0, 55)}`);
+        }
+      }
+      console.log(`  ${r}★ published=${pub.padEnd(5)} ${String(zr.gesamt).padStart(6)}  (Ende: ${grund})`);
+    }
+  }
+  console.log(`\n  Summe der zehn Teilmengen: ${summe} (verschiedene Kennungen: ${gesehen.size})`);
+  console.log(`  ECHTE Kaeuferbewertungen : ${echt}`);
+  for (const zl of echteZeilen.sort().reverse()) console.log(zl);
+  if (abgeschnitten) {
+    console.log('\n  🚨 Eine Teilmenge ist weiter abgeschnitten — auch diese Zahl ist eine Untergrenze.');
+  } else {
+    console.log('\n  ✅ Keine Teilmenge lief in die Grenze — das ist die vollstaendige Zahl.');
+    console.log(echt >= SCHWELLE
+      ? `  Die Schwelle ${SCHWELLE} waere erreicht — der Entscheid gehoert dem Besitzer.`
+      : `  Schwelle ${SCHWELLE} nicht erreicht — die Sperre LX-STERNE-0712 bleibt.`);
+  }
 }

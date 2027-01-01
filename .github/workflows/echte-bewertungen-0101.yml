@@ -8,7 +8,7 @@ on:
         required: false
         default: '200'
       gegentest:
-        description: 'Gegentest: je Sternzahl einzeln zaehlen (1 = ja)'
+        description: 'Gegentest: 1 = je Sternzahl, 2 = rating x published (gegen die 50000er Grenze)'
         required: false
         default: ''
       weg:
