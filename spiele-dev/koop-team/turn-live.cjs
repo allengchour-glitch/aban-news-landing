@@ -93,31 +93,65 @@ function schritt(s){phase=s;console.log(s)}
   }
   await tonprobe();
   await lobby('Ton bereit '+Number(gast));await warten('Ton bereit '+Number(!gast));
-  schritt('Neon Racer');
-  if(!gast){await p.tap('#pick');await p.tap('[data-game=racer]')}
-  await p.waitForFunction(()=>KoopRaum.spiel==='racer');
-  await p.waitForTimeout(3000);
-  schritt('Wechsel zu Neon Jump');
-  if(!gast){await p.tap('#fold');await p.tap('#duoWechsel');await p.tap('[data-game=sprung]')}
-  else await p.getByText('Gemeinsam wechseln',{exact:true}).tap();
-  await p.waitForFunction(()=>KoopRaum.spiel==='sprung');
-  const senden=async t=>{await p.tap('#duoText');await p.fill('#duoInput',t);await p.tap('#duoSenden');await p.tap('#duoZu')};
-  const lesen=async t=>{await p.tap('#duoText');await p.locator('#duoLog').getByText(t).first().waitFor({timeout:90000});await p.tap('#duoZu')};
+  schritt('Metropole eröffnen');
+  if(!gast){await p.tap('#pick');await p.tap('[data-game=cityempire]')}
+  const spiel=async key=>{
+    await p.waitForFunction(k=>KoopRaum.spiel===k,key);
+    return p.frameLocator('iframe[src*="duo=1"]').first();
+  };
+  const f=await spiel('cityempire');
+  if(!gast){
+    await f.locator('#wechsel').tap();
+    await f.getByText('Neue Partie',{exact:true}).tap();
+    await f.getByRole('combobox',{name:'Karte'}).selectOption('1');
+    await f.getByText('Stadt eröffnen').tap();
+  }
+  const gross=async()=>f.locator('canvas[aria-label*="24 Feldern"]').waitFor();
+  await gross();
+  const zug=async()=>{
+    await f.getByText('Würfeln',{exact:true}).tap();
+    const kaufen=f.locator('#aktionen button').filter({hasText:/^Kaufen/});
+    const ende=f.getByText('Zug beenden',{exact:true});
+    await kaufen.or(ende).first().waitFor();
+    if(await kaufen.count())await kaufen.first().tap();
+    await ende.tap();
+  };
+  schritt('Zug Gastgeber');
+  if(!gast)await zug();
+  else await f.getByText('Würfeln',{exact:true}).waitFor();
   schritt('App-Wechsel simulieren');
   if(gast){
     const tab=await ctx.newCDPSession(p);
     await p.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});
     await ctx.setOffline(true);
     await tab.send('Page.setWebLifecycleState',{state:'frozen'});
-    await p.waitForTimeout(35000);
+    await p.waitForTimeout(20000);
     await tab.send('Page.setWebLifecycleState',{state:'active'});
     await ctx.setOffline(false);
     await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))});
-    await senden('Zurück');await lesen('Willkommen');
-  }else{await lesen('Zurück');await senden('Willkommen')}
-  schritt('Ton nach Rückkehr');
+    await p.waitForTimeout(2000);
+    schritt('Zug Gast');
+    await zug();
+  }
+  await f.locator('#daten').filter({hasText:'Runde 2 / 30'}).waitFor({timeout:95000});
+  const stand=async()=>Promise.all(['#daten','#leiste'].map(id=>f.locator(id).innerText()));
+  const vorher=await stand();
+  schritt('Runde 2 · Rückkehr bestätigt');
+  const wechsel=async(key,ich)=>{
+    if(ich){
+      await p.evaluate(()=>KoopRaum.auswahl());
+      await p.locator('[data-game='+key+']:visible').first().tap();
+    }else await p.getByText('Gemeinsam wechseln',{exact:true}).tap();
+    await spiel(key);
+    await p.waitForTimeout(3000);
+  };
+  await wechsel('kritzelblitz',!gast);
+  schritt('Kritzelblitz · Gast schlägt Metropole vor');
+  await wechsel('cityempire',gast);
+  console.log('Wieder im Spiel',await f.locator('#daten').innerText());
+  await gross();
+  assert.deepEqual(await stand(),vorher);
   await tonprobe();
-  await senden('Fertig '+Number(gast));await lesen('Fertig '+Number(!gast));
-  await p.waitForTimeout(2000);
+  await p.waitForTimeout(4000);
   schritt('Erfolgreich');
-})().catch(e=>{console.error(phase,e.name);process.exitCode=1}).finally(()=>browser?.close());
+})().catch(e=>{console.error(phase,e.name,e.message.split('\n')[0].slice(0,100));process.exitCode=1}).finally(()=>browser?.close());
