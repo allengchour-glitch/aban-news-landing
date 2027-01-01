@@ -75,6 +75,11 @@ jobs:
           python-version: '3.11'
       - name: Automatische Reparatur gegenprüfen
         run: python3 -B -m unittest discover -s tools/buero -p 'test_auto_reparatur.py'
+      - name: PDF-Werkzeuge nur bei Notfall-Ordner im deutschen Katalog laden
+        run: |
+          if grep -q '"notfall-ordner"' data/kit-catalog.json; then
+            python3 -I -m pip install --only-binary=:all: -r automation/requirements-notfall.txt
+          fi
       # ⚠️ Frueher kopierte dieser Schritt das Repo per rsync selbst. Das wich vom Server-Build ab:
       # ohne inject-engine (Navigation + JSON-LD fehlten), ohne Kit-ZIP-Bau, und server/ + game/
       # wurden mit veroeffentlicht. Jetzt DERSELBE Build wie auf dem Server (build-pages.sh).

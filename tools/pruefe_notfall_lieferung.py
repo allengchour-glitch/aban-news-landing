@@ -3,6 +3,7 @@
 Nur die vorhandenen Bauprogramme in einen leeren Ordner kopieren. Die
 Produktzuordnung gilt ausschliesslich dort. Kein Upload, kein Stripe-Aufruf.
 """
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -13,7 +14,8 @@ import tempfile
 import unittest
 import zipfile
 
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import NameObject, NumberObject
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "notfall-ordner"
@@ -72,58 +74,94 @@ class NotfallLieferung(unittest.TestCase):
 
             # Wie beim Seitenbau, aber mit einem eigenen, flüchtigen Testkatalog.
             (root / "data").mkdir()
-            (root / "data/kit-catalog.json").write_text(json.dumps([{"slug": SLUG, "standalone": True}]))
-            (root / "data/kit-catalog-en.json").write_text("[]")
+            de = root / "data/kit-catalog.json"
+            en = root / "data/kit-catalog-en.json"
+            eintrag = {"slug": SLUG, "standalone": True}
+            ziel = root / "downloads/kits"
+            bau = "automation/build_kit_zips.py"
+            abgleich = "automation/build_product_pack.py"
+            for deutsch, englisch in (([], []), ([], [eintrag]), ([{"slug": SLUG}], []),
+                                       ([dict(eintrag, available=False)], []),
+                                       ([dict(eintrag, bundle=True)], []), ([eintrag, eintrag], [])):
+                de.write_text(json.dumps(deutsch))
+                en.write_text(json.dumps(englisch))
+                with self.assertRaises(subprocess.CalledProcessError):
+                    bauen(bau)
+                self.assertFalse(ziel.exists())
+
+            de.write_text(json.dumps([eintrag]))
+            en.write_text("[]")
+            # Eine manuelle Kopie und der allgemeine ZIP-Export sind kein Lieferweg.
             paket = root / "content/packs/de" / SLUG
             paket.mkdir(parents=True)
+            (paket / "LIESMICH.txt").write_text("Test")
+            shutil.copyfile(ausgabe / f"{SLUG}-leseprobe.pdf", paket / pdf.name)
             with self.assertRaises(subprocess.CalledProcessError):
-                bauen("automation/build_kit_zips.py")
-            self.assertFalse((root / "downloads/kits").exists())
-
-            (paket / "LIESMICH.txt").write_text("Privater Test des ausfüllbaren PDF-Formulars.")
-            leseprobe = paket / f"{SLUG}-leseprobe.pdf"
-            shutil.copyfile(ausgabe / leseprobe.name, leseprobe)
-            with self.assertRaises(subprocess.CalledProcessError):
-                bauen("automation/build_kit_zips.py")
-            self.assertFalse((root / "downloads/kits").exists())
-
-            leseprobe.unlink()
-            # Der Name allein darf weder die Probe noch ein beschädigtes
-            # oder bereits ausgefülltes Formular als Vollversion freigeben.
-            ziel = root / "downloads/kits"
+                bauen(bau)
+            self.assertFalse(ziel.exists())
+            shutil.rmtree(paket)
+            leseprobe = (ausgabe / f"{SLUG}-leseprobe.pdf").read_bytes()
             volltext = pdf.read_bytes()
-            falsch_belegt = []
-            for alt, neu in ((b"/AS /Off", b"/AS /Yes"), (b"/V /Off", b"/V /Yes"),
-                             (b"/DV ()", b"/DV(X)"), (b"/V ()", b"/V(X)")):
-                # Gleiche Länge hält die PDF-Querverweise intakt.
-                self.assertEqual(len(alt), len(neu))
-                self.assertTrue(alt in volltext, "Testfeld fehlt im Formular")
-                falsch_belegt.append(volltext.replace(alt, neu, 1))
-            for falsch in ((ausgabe / leseprobe.name).read_bytes(), volltext[:1000], *falsch_belegt):
-                (paket / pdf.name).write_bytes(falsch)
-                with self.assertRaises(subprocess.CalledProcessError):
-                    bauen("automation/build_kit_zips.py")
-                self.assertFalse(ziel.exists())
-            shutil.copyfile(pdf, paket / pdf.name)
-            bauen("automation/build_kit_zips.py")
+            shutil.rmtree(ausgabe)
+            bauen(abgleich, "--slugs", SLUG)
+            self.assertFalse(ziel.exists())
+            self.assertFalse((root / "downloads/packs").exists())
+            bauen(bau)
             datei, = ziel.iterdir()
+            vorher = datei.read_bytes()
             with zipfile.ZipFile(datei) as archiv:
                 self.assertCountEqual(archiv.namelist(), [pdf.name, "LIESMICH.txt"])
-                self.assertTrue(archiv.read(pdf.name) == pdf.read_bytes(), "Vollversion weicht ab")
-            vorher = datei.read_bytes()
-            # Eine ausgefüllte Kopie neben dem leeren Original darf nicht mitreisen.
-            kopie = paket / "notfall-ordner-kopie.pdf"
-            kopie.write_bytes(falsch_belegt[-1])
+                self.assertTrue(archiv.read("LIESMICH.txt").strip())
+                geliefert = PdfReader(BytesIO(archiv.read(pdf.name)), strict=True)
+                self.assertEqual(len(geliefert.pages), 15)
+                self.assertEqual(len(geliefert.get_fields()), 233)
+                self.assertTrue(all(a.extract_text() == b.extract_text()
+                                    for a, b in zip(voll.pages, geliefert.pages)),
+                                "Inhalt weicht von der Vollversion ab")
+
+            def stoppt():
+                with self.assertRaises(subprocess.CalledProcessError):
+                    bauen(bau)
+                self.assertTrue(datei.read_bytes() == vorher, "Letztes geprüftes Paket wurde ersetzt")
+                self.assertFalse((root / "downloads/packs").exists())
+                self.assertFalse(ausgabe.exists())
+
+            # Falsche Generatorausgaben einschleusen, nur in der privaten Testkopie.
+            generator = root / quelle
+            generator.unlink()
+            stoppt()
+            generator.write_text("from pathlib import Path\n"
+                                 "def bauen(probe, *, ziel):\n"
+                                 "    ziel.write(Path('test.pdf').read_bytes())\n")
+            falsch = [leseprobe, volltext[:1000]]
+            for alt, neu in ((b"/AS /Off", b"/AS /Yes"), (b"/V /Off", b"/V /Yes"),
+                             (b"/DV ()", b"/DV(X)"), (b"/V ()", b"/V(X)")):
+                self.assertEqual(len(alt), len(neu))
+                self.assertTrue(alt in volltext, "Testfeld fehlt im Formular")
+                falsch.append(volltext.replace(alt, neu, 1))
+            # Schon ein nicht nutzbares Feld muss die Auslieferung stoppen.
+            for name, wert in (("/Ff", 1), ("/F", 6), ("/F", 36), ("/F", 0)):
+                writer = PdfWriter(clone_from=PdfReader(BytesIO(volltext)))
+                feld = next(ref.get_object() for seite in writer.pages for ref in seite.get("/Annots", []))
+                feld[NameObject(name)] = NumberObject(wert)
+                daten = BytesIO()
+                writer.write(daten)
+                falsch.append(daten.getvalue())
+            for daten in falsch:
+                (root / "test.pdf").write_bytes(daten)
+                stoppt()
             with self.assertRaises(subprocess.CalledProcessError):
-                bauen("automation/build_kit_zips.py")
-            self.assertTrue(datei.read_bytes() == vorher, "Letztes geprüftes Paket wurde ersetzt")
-            kopie.unlink()
-            shutil.copyfile(ausgabe / leseprobe.name, paket / pdf.name)
-            with self.assertRaises(subprocess.CalledProcessError):
-                bauen("automation/build_kit_zips.py")
-            self.assertTrue(datei.read_bytes() == vorher, "Letztes geprüftes Paket wurde ersetzt")
-            shutil.copyfile(pdf, paket / pdf.name)
-            bauen("automation/build_kit_zips.py")
+                bauen(abgleich, "--slugs", SLUG)
+
+            shutil.copyfile(ROOT / quelle, generator)
+            paket.mkdir()
+            (paket / "notfall-ordner-kopie.pdf").write_bytes(falsch[5])
+            stoppt()
+            shutil.rmtree(paket)
+            bauen(bau)
+            self.assertFalse((root / "downloads/packs").exists())
+            self.assertFalse(ausgabe.exists())
+            self.assertEqual(list(ziel.iterdir()), [datei])
             # Die echte Download-Funktion muss genau dieses Paket finden.
             node = shutil.which("node")
             self.assertIsNotNone(node, "Node fehlt für die Prüfung der Freigabe")

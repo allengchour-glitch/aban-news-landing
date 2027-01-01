@@ -31,7 +31,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "automation"))
 
 from build_product_pack import (  # noqa: E402
-    build_single, build_bundle, branchen_titel, hat_produktdatei, PFLICHTDATEIEN_DE,
+    build_single, build_bundle, branchen_titel, hat_produktdatei, notfall_paket, PFLICHTDATEIEN_DE,
 )
 
 KITS = REPO / "downloads" / "kits"
@@ -71,7 +71,12 @@ def build_for(catalog_path: Path, lang: str, salt: str, target: Path) -> int:
     # Einzel-Pakete zuerst (Bundle braucht sie).
     for slug in [s for s in slugs if s not in bundles] + [s for s in slugs if s in bundles]:
         try:
-            if slug in bundles:
+            ziel = target / f"{dl_hash(slug, salt)}.zip"
+            if slug == "notfall-ordner":
+                # Erst das geprüfte Paket im privaten Zwischenverzeichnis ablegen.
+                ziel.write_bytes(notfall_paket(products[slug], lang))
+                zip_path = ziel
+            elif slug in bundles:
                 zip_path = build_bundle(slug, members, lang)
             elif slug in standalone:
                 zip_path = build_single(slug, lang, require_curated=True)
@@ -93,7 +98,8 @@ def build_for(catalog_path: Path, lang: str, salt: str, target: Path) -> int:
                         raise ValueError("Bundle weicht von den geprüften Branchen-Kits ab")
                 elif slug in members:
                     erwartet.update(bundle_inhalt(archive, slug + "/"))
-            shutil.copy2(zip_path, target / f"{dl_hash(slug, salt)}.zip")
+            if zip_path != ziel:
+                shutil.copy2(zip_path, ziel)
             n += 1
         except Exception as e:  # noqa: BLE001
             # Keine internen Dateinamen, Hashes oder Inhalte in öffentliche Logs.

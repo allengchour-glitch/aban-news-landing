@@ -69,6 +69,11 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: PDF-Werkzeuge nur bei Notfall-Ordner im deutschen Katalog laden
+        run: |
+          if grep -q '"notfall-ordner"' data/kit-catalog.json; then
+            python3 -I -m pip install --only-binary=:all: -r automation/requirements-notfall.txt
+          fi
       - name: Kits bauen + Stripe einrichten
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

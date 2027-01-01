@@ -41,6 +41,13 @@ jobs:
           python3 tools/shop_jsonld.py --pruefen
           python3 -B -m unittest discover -s tools -p 'test_shop_fallback.py'
           node tools/pruefe_notfall_kaufziel.mjs
+          if ! git diff --quiet HEAD^ HEAD -- \
+              automation/{build_kit_zips.py,build_product_pack.py,requirements-notfall.txt} \
+              produkt-imperium/generate_{notfallordner,emergency_binder}.py \
+              tools/pruefe_{notfall_lieferung.py,kit_freigabe.mjs} data/kit-catalog.json; then
+            python3 -I -m pip install --only-binary=:all: -r automation/requirements-notfall.txt
+            python3 -I -B tools/pruefe_notfall_lieferung.py
+          fi
           python3 -B -m unittest discover -s tools/entwicklerbuero -p 'test_verbund.py' -k paketanfrage
           python3 -B -m unittest discover -s tools -p 'test_shop_buch.py'
 
