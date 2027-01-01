@@ -216,11 +216,13 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 **Nagel-Bereich ganz durchgesehen** (sechs Kategorien, jeder Artikel auf einer Bildtafel, `katblatt.py`): 15 Artikel aus dem Verkauf (UV-Nagelgele in Sets, Kosmetik ohne Zutatenliste, Heilversprechen gegen Nagelpilz, fremde Marke, US-Stecker), rund 175 neue Namen und Texte, 35 Auswahllisten lesbar. Danach Gaming und LED-Masken: 8 Namen, 4 Auswahllisten. 87 von einer anderen Sitzung überschriebene Namen zurückgeholt (`zurueck89.mjs`).
 
 **Artikel ohne Auswahl, obwohl der Lieferant mehrere Ausführungen führt.** Gemessen am Gedächtnis `dropship/cj_varianten_ledger.txt` und dem Katalog von 13:58 UTC: 11 279 aktive Artikel haben eine einzige Ausführung, bei 10 784 davon führt auch der Lieferant nur eine. Offen waren 242: 89 mit unsicherer Übersetzung, 89 mit mehr als 40 Ausführungen, 44 mit mehreren Steckern, 17 nicht zerlegbar, 3 wegen Ausfall der Übersetzung. Der nächtliche Lauf schiebt sie nur auf, weil er keine geprüften Namen hat.
-- **141 Artikel haben jetzt eine Auswahl** (5 686 Ausführungen  0 Fehler). Namen von Hand in `dropship/auswahl-handuebersetzt.json`, Werkzeuge in `werkzeug/auswahl/`. Der nächtliche Lauf liest dieselbe Datei.
-- **32 Geräte mit mehreren Steckern** tragen jetzt die Nummer der EU-Ausführung (`eusku.mjs`), vorher blieb die Bestellung hängen. Falsche Stecker- und Farbfotos gelöst, fünf Fotos neu.
-- **173 Namen und Texte** zu diesen Artikeln neu, jeder gegen das Titelfoto gehalten (`hblatt.py`).
-- **19 Artikel aus dem Verkauf**: Farben nicht zuordenbar, nur Bild der Händlertafel, loser Zwischenstecker, Etikett «Cashmere» ohne Nachweis, Lampe mit UV-Anteil fürs Gesicht, Haarwuchs-Versprechen, fremde Marke.
-- **Noch offen:** rund 45 aus der Liste `auswahl-ledger-0101.txt` nicht enthaltene Artikel mit Kürzeln, die das Foto allein nicht klärt.
+- **169 Artikel haben jetzt eine Auswahl** (6 075 Ausführungen, 0 Fehler). Namen von Hand in `dropship/auswahl-handuebersetzt.json`, Werkzeuge in `werkzeug/auswahl/`. Der nächtliche Lauf liest dieselbe Datei.
+- **41 Artikel, meist Geräte mit mehreren Steckern,** tragen jetzt die Nummer genau einer Ausführung (`eusku.mjs`), vorher blieb die Bestellung hängen. Falsche Stecker- und Farbfotos gelöst, sieben Fotos neu.
+- **206 Namen und Texte** zu diesen Artikeln neu, jeder gegen das Titelfoto gehalten (`hblatt.py`).
+- **26 Artikel aus dem Verkauf**: Farben nicht zuordenbar, nur Bild der Händlertafel, kein EU-Stecker oder nur loser Zwischenstecker, Etikett «Cashmere» ohne Nachweis, Lampe mit UV-Anteil fürs Gesicht, Haarwuchs-Versprechen, Kosmetik ohne Zutatenliste, fremde Marke.
+- **Werkzeug erweitert** (`automation/lib/cj_varianten.mjs`, 113 Prüfungen): `schnitt` in der Hand-Datei zerlegt Werte mit eigenem Bindestrich («Black -38-40MM»), und zwei Schreibweisen desselben Werts («48×48cm», «48x48cm») sind keine Auswahl mehr.
+- **Kategorien nachgezogen:** 485 umbenannte Artikel mit `umzug.mjs` geprüft, 17 neu einsortiert. 32 Stofftaschen bleiben bewusst in «Weitere Taschen».
+- **Noch offen:** nur das Armband mit ein bis drei Namen (`buchstaben-armband-aus-edelstahl-604700`), weil die Namen nicht beim Lieferanten ankommen.
 
 **Für den Inhaber gemessen:** Rund 1 300 aktive Kosmetik-Verbrauchsartikel (Creme, Lippenstift, Lidschatten, Foundation), nur 72 nennen Inhaltsstoffe im Text. Das ist eine Grundsatzfrage und nicht Sache einer Sitzung.
 
@@ -295,3 +297,5 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 59. **«Übersprungen» heisst nicht «erledigt».** Der nächtliche Lauf war grün und schob 242 Artikel Woche für Woche vor sich her. Bei grünen Läufen auch die Zahl der Aufgeschobenen lesen.
 60. **Gleicher Preis für Einzelstück und Set ist ein Warnzeichen.** Vor dem Schreiben Kosten und Preis je Ausführung nebeneinanderlegen und im Zweifel nur das Set anbieten.
 61. **«EU» beim Lieferanten kann ein loser Zwischenstecker sein.** Zeigt das Foto einen Adapter neben dem Gerät, hat das Gerät keinen passenden Stecker.
+62. **Das Gewicht verrät, was im Paket liegt.** «Malen nach Zahlen, mit Rahmen» wog 230 Gramm, die gerahmte Fassung 830. Geliefert wird also die gerollte Leinwand.
+63. **Fotos von Ausführungen können um eins verschoben sein.** Bei der Kühlmatte zeigte «Dinosaurier» Astronauten und «Abenteuer im All» ein graues Tuch. Solche Muster weglassen, statt zu raten.
