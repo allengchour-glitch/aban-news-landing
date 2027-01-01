@@ -106,3 +106,7 @@ for f in artedit.mjs ratpreise.mjs ratlinks.mjs kopfwort.py umzug.mjs umzugscan.
 for f in art1.json umz2_tag.json umz4_tag.json haus_tag.json umz_kat.json haus_kat.json nx_q.json ny_q.json nx_opt.json ny_opt.json nx_tag.json nx_kat.json nx_kat2.json vm1.json kopfwort.json en*_q.json en*_tit.json en*_opt.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in art-vorher.jsonl varmedia-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl kat-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 01.01.2027 16 Uhr: 95 Namen mit englischen Resten, 25 doppelte Artikel zusammengelegt, Fitnessarmband, Rizinusöl-Ratgeber
+mkdir -p $Z/werkzeug/namen; for f in nx1.py nx2.py nx_tags.py en1.py en1_tags.py dp1.py en_kurz.py bildzoom.py varein.py galdicht.py doppelt.py doppelinfo.mjs doppelbesuch.mjs doppelweg.mjs varaus.mjs artfredit.mjs fb_neu.py schau.cjs; do [ -f $f ] && cp $f $Z/werkzeug/namen/; done
+for f in en1_opt.json en1_tag.json en1_kat.json en1_kat2.json en1_bw.json en1_bw2.json dp1_q.json dp1_opt.json dp_tag2.json doppelplan.json fb_q.json riz.json rizfr.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in doppelweg-vorher.jsonl varaus-vorher.jsonl artfr-vorher.jsonl art-vorher.jsonl bildweg-vorher.jsonl kat-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
