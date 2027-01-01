@@ -234,8 +234,9 @@ function raster(plan,start,einzaehlen=false){
    label.textContent=index%2?'&':String(index/2+1);
    span.className=c==='.'?'leer':'';
    span.append(label,noten[c]);
+   if(plan.marke===j)span.classList.add('fmMarke');
    if(lang&&FokusMeister.finde(kurs.et)?.akzente.includes(j))span.classList.add('fmBetont');
-   if(lang&&'pima'.includes(c)){
+   if((lang||plan.marke!==undefined)&&'pima'.includes(c)){
      const h=plan.hits.find(h=>Math.round(h.zeit/plan.step)===j);
      if(h?.griff?.length){
        const [nr,bund]=h.griff[0],ton=document.createElement('small');
@@ -281,7 +282,7 @@ async function spielen(n,plan,kameraWunsch='rechts'){
  // Das Griffbild zählt ab Kapo. Die Aufnahme erklingt in der Originaltonart.
  const klang=kurs.kapo?plan.hits.map(h=>h.griff?
    {...h,griff:h.griff.map(([nr,bund])=>[nr,bund+kurs.kapo])}:h):plan.hits;
- const start=await Sound.vorspiel(klang,[],null,{etude:true});pruefen(n);
+ const start=await Sound.vorspiel(klang,plan.klicks||[],null,{etude:true});pruefen(n);
  if(start===null)throw Error('Kein Ton');
  blick(kameraWunsch);bild.spielen(plan,start);raster(plan,start);
  await bisTon(n,start+plan.dauer+.085);pruefen(n);
@@ -290,7 +291,7 @@ async function spielen(n,plan,kameraWunsch='rechts'){
 async function schueler(n,plan,typ){
  const puls=plan.step*2;
  const meister=plan.pat.length===16;
- const mitGriffen=meister&&!kurs.kapo&&(kurs.wechsel||['technik1','technik2'].includes(kurs.et))&&plan.bars.every(x=>P.formen[x]);
+ const mitGriffen=meister&&FokusMeister.mitGriffen(kurs,plan);
  kopf(ohr.aktiv?'Ich höre zu':'Zum Nachspielen','Einzählen',runde(),(P.istBeat(plan.typ)?'':plan.bars.join(' → ')+' · ')+(!ohr.aktiv?'Ohne Wertung':typ==='akkord'||mitGriffen?'Akkord und Timing':'Nur Timing'));
  const klick=await Sound.vorspiel([],[0,puls]);pruefen(n);
  if(klick===null)throw Error('Kein Puls');
@@ -567,12 +568,18 @@ async function erklaeren(n){
  await spielen(n,meisterPlan(),ansicht);
  return e.kontrolle;
 }
-function meister(quelle=kurs,gruppe){
+function meister(quelle=kurs,gruppe,vertiefen=false){
  stimmeLaden();
  blatt('Fortgeschritten');
+ const punkt=FokusMeister.wiederaufnahme();
+ if(punkt){
+   const b=taste('Stelle festigen',()=>starten('lernen',{ziel:{...punkt,lektionNr}}));
+   b.id='fmMerken';
+   element('small',punkt.kurs.title+' · Takt '+(punkt.feld<8?1:2),b);
+ }
  FokusMeister.auswahl(el('Inhalt'),quelle,quelle===kurs?takt:0,(k,tempo,erklaerung=false)=>{
    auswahl(k);bpm=tempo;starten(erklaerung?'vertiefen':'lernen');
- },gruppe);
+ },gruppe,vertiefen);
 }
 function meisterPlan(){
  return FokusEtueden.plan(FokusMeister.finde(kurs.et),kurs.chords,bpm);
@@ -621,9 +628,18 @@ async function meistern(n,bericht,sofort){
      if(!test)await sag(n,wert.rat);
      return wert.kurz+' · '+wert.rat+' Diese Runde bleibt ohne Wertung.';
    }
+   if(wert.art==='unklar'){
+     serie=0;letzter=wert.kurz+' · Ohne Wertung.';
+     if(!test){
+       kopf('Ohne Wertung',wert.kurz,runde(),wert.rat);
+       await sag(n,wert.rat);
+     }
+     continue;
+   }
    if(!wert.anzahl){
      if(++stille===2)return 'Kein klarer Anschlag. Die Stelle bleibt für dich bereit.';
    }else{
+     FokusMeister.merken(kurs,bpm,wert);
      stille=0;messungen++;bericht.notiere(wert.ok,wert.kurz+'. '+wert.rat,wert.fehlerIndex);
    }
    if(wert.ok){
@@ -646,7 +662,7 @@ async function meistern(n,bericht,sofort){
      const teil=wert.fehlerIndex!==null&&FokusMeister.ausschnitt(e,kurs.chords,bpm,wert.fehlerIndex);
      if(automatik&&!rueckkehr){bpm=tempo(bpm-6);speichern()}
      if(teil){
-       kopf('Zeitlupe','Hör auf diese Stelle',wert.kurz,wert.rat);
+       kopf('Zeitlupe',teil.hits.length?'Zwei Schläge mit Klick':'Nur der Klick',wert.kurz,wert.rat);
        await spielen(n,teil,blick);
      }
    }
@@ -690,7 +706,10 @@ async function hoerenSpielen(n){
    }
    const wert=e?FokusMeister.ergebnis(uebung,plan,r):null;
    const gut=wert?wert.ok:r.quote>=.8;
-   if(wert?.art!=='versatz'&&!(typ==='akkord'&&r.akkord==='?'))messen(gut);
+   if(!['versatz','unklar'].includes(wert?.art)&&!(typ==='akkord'&&r.akkord==='?')){
+     messen(gut);
+     if(e)FokusMeister.merken(uebung,bpm,wert);
+   }
    if(gut){
      zuletzt='';bild.freuen();
      kopf('Im Puls',wert?.kurz||r.treffer+' von '+plan.hits.length+' im Takt',runde());
@@ -1187,6 +1206,15 @@ function wunsch(s){
  if(w.wort){starten('begriff',w.wort);return}
  t=w.text;
  const a=P.normal(t);
+ const nummeriert=a.match(/^(?:zeigmir|erklar(?:e)?(?:mir)?|spiel(?:e)?|ube|starte)?(fingerstyle|technik|griffwechsel|wechsel|timing)([1-8])(?:uben|spielen)?$/);
+ const bereich={fingerstyle:'finger',timing:'timing',technik:'technik',griffwechsel:'technik',wechsel:'technik'};
+ const et=nummeriert?FokusMeister.finde(bereich[nummeriert[1]]+nummeriert[2]):
+   FokusEtueden.liste.find(e=>P.normal(e.titel)===a);
+ if(et){
+   const k=FokusMeister.lehrgang(et,et.chords,0,false);
+   auswahl(k);bpm=Math.min(et.bpm,Math.max(et.start,FokusMeister.bestwert(k)+4));
+   starten(a.startsWith('erklar')?'vertiefen':'lernen');return;
+ }
  if(/wechsel.*(?:uben|trainieren)|^(?:ube|trainiere).*wechsel|practi[cs]e.*(?:change|switch|wechsel)/.test(a)){
    const k=P.lesen(t);
    if(k?.chords.length===2&&k.chords[0]!==k.chords[1])wechselStart(k.chords,/\d+\s*bpm/i.test(t)?k.bpm:bpm,0);
@@ -1197,13 +1225,22 @@ function wunsch(s){
  if(!el('Bilanz').hidden&&!el('Ueben').hidden&&/^((?:die)?(?:schwierige)?stelle(?:festigen|uben)?|festigen|ubeschwachstelle|practicethatspot)$/.test(a)){
    el('Ueben').click();return;
  }
+ if(/^(meinestelle|meineschwachstelle|stellefestigen|ubeschwachstelle|practicethatspot)$/.test(a)){
+   const punkt=FokusMeister.wiederaufnahme();
+   if(punkt)starten('lernen',{ziel:{...punkt,lektionNr}});
+   else hinweis('Aus deinen Etüden ist gerade keine Stelle offen.');
+   return;
+ }
  if(/^(englischebegriffe|guitarenglish|englishterms|gitarrenenglisch)$/.test(a)){begriffe();return}
  if(/^(kurserklaren|erklarung|erklarmirdas|erklaremirdieubung|profierklarung)$/.test(a)){
    if(kurs.et)starten('vertiefen');
    else starten('antwort',kurs.pattern==='einmal'?grifftipp(kurs.chords[takt]):erklaerung());
    return;
  }
- if(/^(fortgeschrittene?|profi|meisterklasse|timing|wechsel|griffwechsel|fingerstyleprofi|prufung)$/.test(a)){
+ if(/^(?:meisterklasse|masterclass)(?:timing|fingerstyle|wechsel)?$/.test(a)){
+   meister(kurs,a.endsWith('timing')?'timing':a.endsWith('fingerstyle')?'finger':a.endsWith('wechsel')?'technik':undefined,true);return;
+ }
+ if(/^(fortgeschrittene?|profi|timing|wechsel|griffwechsel|fingerstyleprofi|prufung)$/.test(a)){
    meister(a==='prufung'?{...kurs,pruefung:true}:kurs,/wechsel/.test(a)?'technik':a==='timing'?'timing':a==='fingerstyleprofi'?'finger':undefined);return;
  }
  if(/^(profil|profilwechseln|profilerstellen|neuesprofil)$/.test(a)){

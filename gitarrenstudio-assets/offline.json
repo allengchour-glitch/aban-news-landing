@@ -1,12 +1,12 @@
 {
-  "version": "ed5e41e7cdb54c29d21c",
-  "bytes": 172253801,
+  "version": "4a9868802c28072e317e",
+  "bytes": 174622206,
   "count": 364,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 61692,
-      "sha256": "4cf098b0b58a935ab4f4b4f01ed3c23286b7e02030bc82a9ba70ab2f949b9938"
+      "sha256": "82b9f01cc117ac529e4b59ddd36108d849d5211b87bfd6bf4f8cf3ff435305cd"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -330,8 +330,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-etueden.js",
-      "bytes": 10021,
-      "sha256": "960cd188f6af064e9b23e7df54db7ba0a8af727fd903e49ece7378ba7214fb83"
+      "bytes": 19293,
+      "sha256": "5d3affb5db5704db6eea95e9a6fa5d0a6e544648d1dd23512b6cb1d2cecebc6c"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-feedback.js",
@@ -340,13 +340,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-kursstimme.js",
-      "bytes": 2086260,
-      "sha256": "01e4123d2290bf500766d822d93ae991ff462c8861a43efe2bd1c3479c18b08b"
+      "bytes": 4439354,
+      "sha256": "7f0c9837754147f4ddd35da9f361943db19dda73fc8e6ad9cd6966dc9a1fb364"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-meister.js",
-      "bytes": 7851,
-      "sha256": "1f60dd842c6f0c711918b42b638d1d53e5e5c32b795b46cc7416e48565d37ba8"
+      "bytes": 11537,
+      "sha256": "e703610160765ce8f21b40ffb9c5090638b0fa5548812e9a407c5747f88737a0"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-ohr.js",
@@ -385,13 +385,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus.css",
-      "bytes": 26659,
-      "sha256": "1f72effe626216eefc4059f3a84985e3640cb927202ff235483b45a3d19a21f3"
+      "bytes": 27244,
+      "sha256": "39625b63bd5a21d7e67a0ea1fbbcee37b1bacd3841dfb7aa511813126a070b95"
     },
     {
       "url": "/gitarrenstudio-assets/fokus.js",
-      "bytes": 66719,
-      "sha256": "2483f8ec56df0fb9cefc8c9ba1d152ad7de7c58c1796a65b81a7052f959aba31"
+      "bytes": 68487,
+      "sha256": "f6db8be88f273fdda511949daeacb968be6c3ebc49b9a24aa6cb3dad2bd23a10"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",
