@@ -36,6 +36,10 @@ window.FokusMeister=(()=>{
        <div id="fmVorschau" aria-label="Schlagfolge beider Takte"></div>
        <p id="fmStand"></p>
      </div>
+     <details id="fmDetail"><summary>Profi-Erklärung</summary>
+       <button id="fmHoeren">Erklären &amp; langsam vorspielen</button>
+       <p id="fmWarum"></p><p id="fmTechnik"></p><p id="fmKontrolle"></p>
+     </details>
      <div id="fmStil" class="fmZeile">
        <button id="fmCoach">Mit Tipps</button><button id="fmTest">Prüfung</button>
      </div>
@@ -82,6 +86,9 @@ window.FokusMeister=(()=>{
      }));
      el('Ziel').textContent=k.chords.join(' → ')+'  ·  '+e.titel;
      el('Text').textContent=e.ziel;
+     el('Warum').textContent=e.warum;
+     el('Technik').textContent=e.technik;
+     el('Kontrolle').textContent=e.kontrolle;
      const zeichen={D:'↓',U:'↑','.':'·'};
      el('Vorschau').replaceChildren(...e.muster.map((p,i)=>{
        const takt=document.createElement('div');
@@ -109,6 +116,7 @@ window.FokusMeister=(()=>{
    wechsel.onchange=zeigen;
    el('Coach').onclick=()=>{pruefung=false;zeigen()};
    el('Test').onclick=()=>{pruefung=true;zeigen()};
+   el('Hoeren').onclick=()=>beginnen(kurs(e),tempo(e),true);
    el('Start').onclick=()=>beginnen(kurs(e),tempo(e));
    zeigen();
  }

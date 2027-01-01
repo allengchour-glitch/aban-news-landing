@@ -1,5 +1,5 @@
 /* Daniels Ansagen in der Einzelstunde. Vorhandene Piper-Sprachclips zuerst.
-   Freie Sätze gehen nur an eine auf dem Gerät installierte deutsche Stimme. */
+   Freie Sätze gehen nur an eine auf dem Gerät installierte Stimme. */
 window.FokusStimme=(()=>{
   'use strict';
   const themen={
@@ -54,7 +54,7 @@ window.FokusStimme=(()=>{
   }
   function aufnahmen(){
     const bank=new Map();
-    for(const clip of [...Object.values(window.DanielAnsagen||{}),...Object.values(window.StueckStimme||{})]){
+    for(const clip of [...Object.values(window.DanielAnsagen||{}),...Object.values(window.StueckStimme||{}),...(window.FokusKursstimme||[])]){
       if(clip.text&&clip.audio)bank.set(clip.text,clip);
     }
     for(const [id,text] of Object.entries(griffe)){
@@ -197,9 +197,10 @@ window.FokusStimme=(()=>{
           if(!gueltig())return;
           aufraeumen();
           try{
-            const stimme=wahl||heimstimme();
+            const stimme=stil==='englisch'?
+              window.speechSynthesis?.getVoices?.().find(v=>v.localService&&/^en([-_]|$)/i.test(v.lang)):wahl||heimstimme();
             if(!stimme||!window.SpeechSynthesisUtterance){lesen();return}
-            const worte=lesetext(text);
+            const worte=stil==='englisch'?text:lesetext(text);
             rede=new window.SpeechSynthesisUtterance(worte);
             rede.voice=stimme;
             rede.lang=stimme.lang;
