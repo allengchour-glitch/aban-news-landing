@@ -1,0 +1,3 @@
+// Ausfuehrungen mit allen Optionen: node varzeig.mjs handle …
+import {g} from '../tk/g.mjs';for(const h of process.argv.slice(2)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id title options{name} variants(first:250){nodes{id sku price selectedOptions{name value} media(first:1){nodes{id}}}}}}',{h});console.log('## '+h+' | '+p.title+' | '+p.options.map(o=>o.name).join('+')+' | '+p.variants.nodes.length);
+const G={};for(const v of p.variants.nodes){const k=v.selectedOptions[0].value;(G[k]??=[]).push(v.selectedOptions.slice(1).map(o=>o.value).join('/')+(process.env.SKU?'='+v.sku:''))}for(const [k,x] of Object.entries(G))console.log('   ',k,'→',x.join(' ').slice(0,300))}
